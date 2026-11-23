@@ -188,7 +188,13 @@ void fn_80045ED0(Obj803E60B8 *arg0) {
     arg0->f0 |= 0x10000000;
 }
 
-typedef struct Vfn_80045FF4_arg0 { u8 p0[0x30]; Vec4_80048EF0 f30; u8 p34[0x1C]; Vec4_80048EF0 f50; } Vfn_80045FF4_arg0;
+typedef struct Vfn_80045FF4_arg0 {
+    u8 p0[0x30];
+    Vec4_80048EF0 f30;
+    Vec4_80048EF0 f40;
+    u8 p50[0xC];
+    Vec4_80048EF0 f50;
+} Vfn_80045FF4_arg0;
 typedef struct Vfn_80045FF4_1_arg0 { u8 p0[0x50]; Vec4_80048EF0 f50; } Vfn_80045FF4_1_arg0;
 void fn_80045FF4(Obj803E60B8 *arg0,f32 farg0) {
 s32 fn_80046294(Obj803E60B8 *,s32);
@@ -198,7 +204,7 @@ u32 raw,flags,start;
 u32 next;
 s32 changed;
 f32 duration,elapsed,remain,total;
-T_Obj803E60B8_64 *data;
+T_Obj803E60B8_64 *data; Vfn_80045FF4_arg0 *obj = (Vfn_80045FF4_arg0 *)arg0; Vfn_80045FF4_1_arg0 *self = (Vfn_80045FF4_1_arg0 *)arg0;
 flags=arg0->f0;
 if(!(flags&0x40000000)) {
 raw=arg0->f2C->f4;
@@ -210,7 +216,7 @@ while((elapsed=arg0->f70)>=(duration=arg0->f6C)) {
 raw=arg0->f64->f30;
 next=ABDA_SWAP32(raw);
 if(next==0) {
-((Vfn_80045FF4_arg0 *)arg0)->f30=((Vfn_80045FF4_1_arg0 *)arg0)->f50;
+obj->f30=self->f50;
 return;
 }
 arg0->f70-=arg0->f6C;
@@ -227,7 +233,7 @@ remain=duration-elapsed;
 arg0->f6C=remain;
 arg0->f70=farg0;
 if(0.0f==(total=arg0->f68)) {
-((Vfn_80045FF4_arg0 *)arg0)->f30=((Vfn_80045FF4_1_arg0 *)arg0)->f50;
+obj->f30=self->f50;
 return;
 }
 data=arg0->f64;
@@ -259,7 +265,6 @@ void fn_80046260(Obj803E60B8 *arg0, s32 arg1) {
 
 s32 fn_80046294(Obj803E60B8 *arg0, s32 arg1);
 typedef struct Vfn_80046294_arg0 { u8 p0[0x30]; Vec4_80048EF0 f30; u8 p34[0xC]; Vec4_80048EF0 f40; u8 p44[0xC]; Vec4_80048EF0 f50; } Vfn_80046294_arg0;
-typedef struct Vfn_80046294_1_arg0 { u8 p0[0x40]; Vec4_80048EF0 f40; u8 p44[0xC]; Vec4_80048EF0 f50; } Vfn_80046294_1_arg0;
 s32 fn_80046294(Obj803E60B8 *arg0, s32 arg1) {
     s32 fn_8038155C();
     f32 fn_80046558(Obj803E60B8 *, s32, f32, f32);
@@ -273,7 +278,7 @@ s32 fn_80046294(Obj803E60B8 *arg0, s32 arg1) {
     s32 x;
     s32 y;
     u16 base;
-    f64 t;
+    f64 t; Vfn_80045FF4_1_arg0 *self = (Vfn_80045FF4_1_arg0 *)arg0;
 
     off = 0;
     raw = arg0->f2C->f4;
@@ -295,7 +300,7 @@ s32 fn_80046294(Obj803E60B8 *arg0, s32 arg1) {
         break;
     }
     root = *(void **)arg0->f2C;
-    ((Vfn_80046294_1_arg0 *)arg0)->f40 = ((Vfn_80045FF4_1_arg0 *)arg0)->f50;
+    ((Vfn_80045FF4_arg0 *)arg0)->f40 = self->f50;
     arg0->f64 = root->f4[(s32)arg0->f60]->f4;
     if (arg1) {
         t = arg0->f68 = fn_80046558(arg0, off,
@@ -317,7 +322,7 @@ s32 fn_80046294(Obj803E60B8 *arg0, s32 arg1) {
         SwapF32p_8004747C(&arg0->f64->f24),
         SwapF32p_8004747C(&arg0->f64->f28));
     if (0.0f == SwapF32p_8004747C(&arg0->f64->f20)) {
-        ((Vfn_80046294_arg0 *)arg0)->f30 = ((Vfn_80045FF4_1_arg0 *)arg0)->f50;
+        ((Vfn_80046294_arg0 *)arg0)->f30 = self->f50;
         return 0;
     }
     return 1;

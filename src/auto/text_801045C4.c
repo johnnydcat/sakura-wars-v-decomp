@@ -36,12 +36,12 @@ typedef struct Obj803FAA60_f4C_f46C { Obj803FAA60_f4C_f46C_MEMBERS } Obj803FAA60
     s32 fF4;
 typedef struct Obj803FAA00_f4C_f46C { Obj803FAA00_f4C_f46C_MEMBERS } Obj803FAA00_f4C_f46C;
 /* Obj803FAA60_f4C: object pointed to by Obj803FAA60.f4C (pointee struct, s52) */
-#define Obj803FAA60_f4C_MEMBERS \
-    u8 p0[0x94]; \
-    s32 f94; \
-    u8 p98[0x3D4]; \
-    s32 f46C;
-typedef struct Obj803FAA60_f4C { Obj803FAA60_f4C_MEMBERS } Obj803FAA60_f4C;
+typedef struct Obj803FAA60_f4C {
+    u8 p0[0x94];
+    s32 f94;
+    u8 p98[0x3D4];
+    Obj803FAA60_f4C_f46C *f46C;
+} Obj803FAA60_f4C;
 /* Obj803FAA00_f4C: object pointed to by Obj803FAA00.f4C (pointee struct, s52) */
 #define Obj803FAA00_f4C_MEMBERS \
     u8 p0[0x46C]; \
@@ -233,11 +233,13 @@ s32 fn_801045C4(f32 *arg0) {
     return angle;
 }
 
-void *fn_801046A4(void *arg0) {
+/* T_fn_801046A4_arg0: what arg0 of fn_801046A4 points to */
+typedef struct T_fn_801046A4_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_801046A4_arg0;
+void *fn_801046A4(T_fn_801046A4_arg0 *arg0) {
     M2C_UNK fn_801A3E10();
     fn_801A3E10();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FAAC0);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FAAC0) + 0x38;
+    arg0->f10 = ((u8 *)lbl_803FAAC0);
+    arg0->f34 = ((u8 *)lbl_803FAAC0) + 0x38;
     return arg0;
 }
 
@@ -330,33 +332,33 @@ void fn_80104918(Obj803FAA60 *arg0) {
     f32 sp8[2];
     s32 temp_r3;
     s32 q;
-    s32 r;
+    Obj803FAA60_f4C_f46C *r;
 
     fn_8019667C();
     q = lbl_8056FFBC->fBB4;
     r = arg0->f4C->f46C;
-    if (q == 0 || r == 0) {
+    if (q == 0 || (s32)r == 0) {
         return;
     }
-    fn_803A1240((void *) sp8, (void *) (q + 0xBC), (void *) (r + 0xBC));
+    fn_803A1240((void *) sp8, (void *) (q + 0xBC), (void *) ((s32)r + 0xBC));
     sp8[1] = lbl_80572624;
     fn_803A1100(sp8, sp8);
     if (arg0->f4C->f94 == 0xBBA) {
         temp_r3 = fn_801045C4(sp8) - 0x4000;
-        ((Obj803FAA60_f4C_f46C *)r)->fEC = 0;
-        ((Obj803FAA60_f4C_f46C *)r)->fF0 = temp_r3;
-        ((Obj803FAA60_f4C_f46C *)r)->fF4 = 0;
-        ((Obj803FAA60_f4C_f46C *)r)->fA4 |= 0x02000000;
-        ((Obj803FAA60_f4C_f46C *)r)->fB0 |= 0x40;
+        r->fEC = 0;
+        r->fF0 = temp_r3;
+        r->fF4 = 0;
+        r->fA4 |= 0x02000000;
+        r->fB0 |= 0x40;
     } else {
         temp_r3 = fn_801045C4(sp8) + 0x4000;
-        ((Obj803FAA60_f4C_f46C *)r)->fEC = 0;
-        ((Obj803FAA60_f4C_f46C *)r)->fF0 = temp_r3;
-        ((Obj803FAA60_f4C_f46C *)r)->fF4 = 0;
-        ((Obj803FAA60_f4C_f46C *)r)->fA4 |= 0x02000000;
-        ((Obj803FAA60_f4C_f46C *)r)->fB0 |= 0x40;
+        r->fEC = 0;
+        r->fF0 = temp_r3;
+        r->fF4 = 0;
+        r->fA4 |= 0x02000000;
+        r->fB0 |= 0x40;
     }
-    ((Obj803FAA60_f4C_f46C *)r)->fB0 &= 0xF7FFFFFF;
+    r->fB0 &= 0xF7FFFFFF;
 }
 #pragma pop
 

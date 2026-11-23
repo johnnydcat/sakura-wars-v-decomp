@@ -112,8 +112,8 @@ typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
-static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) { Obj803E6CF8 *pT = (Obj803E6CF8 *)p;
-    ((T_SetVec4_80031B38_p *)p)->f0 = x;
+static inline void SetVec4_80031B38(T_SetVec4_80031B38_p *p, f32 x, f32 y, f32 z, f32 w) { Obj803E6CF8 *pT = (Obj803E6CF8 *)p;
+    p->f0 = x;
     pT->f4 = y;
     pT->f8 = z;
     pT->fC = w;
@@ -379,13 +379,13 @@ s32 fn_8005B1CC(Obj803E6CF8 *arg0, f32 arg1) {
     arr = (void * *)header->f4;
     arg0->f68 = ((T_8005AC64_9 *)arr[(s32)arg0->f64])->f4;
     arg0->f6C = SwapF32p_8004747C(&arg0->f68->f10);
-    SetVec4_80031B38(&arg0->f50,
+    SetVec4_80031B38((T_SetVec4_80031B38_p *)&arg0->f50,
                      SwapF32p_8004747C(&arg0->f68->f0),
                      SwapF32p_8004747C(&arg0->f68->f4),
                      SwapF32p_8004747C(&arg0->f68->f8),
                      1.0f);
     if (0.0f == arg0->f6C) {
-        SetVec4_80031B38(&arg0->f30,
+        SetVec4_80031B38((T_SetVec4_80031B38_p *)&arg0->f30,
                          arg0->f50, arg0->f54,
                          arg0->f58, arg0->f5C);
         return 0;

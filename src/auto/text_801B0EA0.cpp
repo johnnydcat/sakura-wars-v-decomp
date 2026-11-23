@@ -53,11 +53,13 @@ typedef struct S_Motion_Seg_801B0EA0 { S_Motion_Seg_801B0EA0_MEMBERS } S_Motion_
     s32 f90; \
     u8 p94[0x1C]; \
     u32 fB0; \
-    u8 pB4[0xF4]; \
+    u8 pB4[0xCC]; \
+    void *f180; \
+    u8 p184[0x24]; \
     Obj80439240 *f1A8; \
     void *f1AC; \
     u32 f1B0; \
-    u8 p1B4[0x4]; \
+    s32 f1B4; \
     s32 f1B8; \
     struct S_Motion_SegApplyFloats_801B0EA0_f1BC *f1BC; \
     u32 f1C0; \
@@ -67,7 +69,8 @@ typedef struct S_Motion_Seg_801B0EA0 { S_Motion_Seg_801B0EA0_MEMBERS } S_Motion_
     f32 f1D0; \
     u8 p1D4[0x4]; \
     f32 f1D8; \
-    u8 p1DC[0x40]; \
+    s32 f1DC; \
+    u8 p1E0[0x3C]; \
     u32 f21C; \
     u8 p220[0x18]; \
     u8 *f238; \
@@ -121,9 +124,7 @@ typedef struct T_fn_801B1B48_entry_f0 T_fn_801B1B48_entry_f0;
 typedef struct T_fn_801B1B48_query T_fn_801B1B48_query;
 typedef struct T_fn_801B1B48_entry_f3C T_fn_801B1B48_entry_f3C;
 typedef struct T_fn_801B1B48_arg2 T_fn_801B1B48_arg2;
-typedef struct T_fn_801B2B30_entry T_fn_801B2B30_entry;
 typedef struct T_fn_801B2C3C_prev T_fn_801B2C3C_prev;
-typedef struct T_fn_801B2C3C_temp_r3 T_fn_801B2C3C_temp_r3;
 typedef struct T_fn_801B2D10_p T_fn_801B2D10_p;
 typedef struct T_fn_801B2D98_p T_fn_801B2D98_p;
 typedef struct T_fn_801B2E58_p T_fn_801B2E58_p;
@@ -217,21 +218,11 @@ struct T_fn_801B1B48_entry_f3C { T_fn_801B1B48_entry_f3C_MEMBERS };
     f32 f8; \
     f32 fC;
 struct T_fn_801B1B48_arg2 { T_fn_801B1B48_arg2_MEMBERS };
-#define T_fn_801B2B30_entry_MEMBERS \
-    struct Obj80439240 *f0; \
-    s32 f4; \
-    s32 f8;
-struct T_fn_801B2B30_entry { T_fn_801B2B30_entry_MEMBERS };
 #define T_fn_801B2C3C_prev_MEMBERS \
     struct T_fn_801B2C3C_prev *f0; \
     s32 f4; \
     s32 f8;
 struct T_fn_801B2C3C_prev { T_fn_801B2C3C_prev_MEMBERS };
-#define T_fn_801B2C3C_temp_r3_MEMBERS \
-    struct T_fn_801B2C3C_prev *f0; \
-    s32 f4; \
-    s32 f8;
-struct T_fn_801B2C3C_temp_r3 { T_fn_801B2C3C_temp_r3_MEMBERS };
 #define T_fn_801B2D10_p_MEMBERS \
     struct T_fn_801B2D10_p *f0; \
     s32 f4; \
@@ -261,7 +252,8 @@ extern void *lbl_8056FF88;
 
 static inline BOOL Actor_IsOne(void *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==1; }
 
-s32 fn_801B2D10(void *, s32);
+struct S_Motion_SegApplyFloats_801B0EA0;
+s32 fn_801B2D10(struct S_Motion_SegApplyFloats_801B0EA0 *, s32);
 static inline u8 *Motion_Seg(S_Motion_Seg_801B0EA0 *set, u8 index) {
     if (index >= set->f8) return (u8 *) NULL;
     return set->f0 + index * 0x28;
@@ -291,7 +283,7 @@ static inline void *Actor_MotionRes(S_Actor_MotionRes_801B0EA0 *p, s32 id) {
     u32 index;
     if (!p->f21C) result = NULL;
     else {
-        index = fn_801B2D10(p, id);
+        index = fn_801B2D10((S_Motion_SegApplyFloats_801B0EA0 *)p, id);
         table = p->f21C;
         if (index >= table->f18->f8) entry = 0;
         else entry = (T_Actor_MotionRes_entry *)(table->f1C + index * 12);
@@ -341,7 +333,7 @@ static inline void V4_CopyFloats(struct V4 *d, const struct V4 *s) { f32 x,y,z,w
 static inline V4Words V4_Scale(const struct V4 *a, f32 f) { M2C_UNK fn_803A12B0(struct Quat *, struct Quat *, f32); return ((V4Words (*)(const struct V4 *, f32))fn_803A12B0)(a, f); }
 
 static inline V4Words V4_Add(const struct V4 *a, const struct V4 *b) { return ((V4Words (*)(const struct V4 *, s32))fn_803A11D0)(a, (s32)b); }
-static inline V4Words V4_Sub(const struct V4 *a, const void *b) { return ((V4Words (*)(const void *, const void *))fn_803A1240)(a, b); }
+static inline V4Words V4_Sub(const struct V4 *a, V4 *b) { return ((V4Words (*)(const void *, const void *))fn_803A1240)(a, b); }
 
 static inline BOOL Actor_fn_801C113C_Is0(void *arg0) {
     s32 fn_801C113C(void *);
@@ -526,24 +518,24 @@ s32 fn_801B1148(S_Motion_SegApplyFloats_801B0EA0 *arg0, s32 arg1, s32 arg2, s32 
 
     sel = -1;
     id = fn_801B2D10(arg0, arg1);
-    old = M2C_FIELD(arg0, s32 *, 0x1B4);
+    old = arg0->f1B4;
     arg0->f1B8 = old;
     obj = arg0->f1A8;
-    M2C_FIELD(arg0, u32 *, 0x1B4) = id;
-    M2C_FIELD(arg0, s32 *, 0x1DC) = obj->f40;
+    arg0->f1B4 = id;
+    arg0->f1DC = obj->f40;
     fn_801B39C0((s32)arg0, old);
     {
-        void *next; T_S_Actor_MotionRes_801B0EA0_21C *table;
+        S_Motion_SegApplyFloats_801B0EA0_f1BC *next; T_S_Actor_MotionRes_801B0EA0_21C *table;
         u32 index;
         arg0->f1C0 = ((u32)arg0->f1BC);
-        if (!arg0->f21C) next = NULL;
+        if (!arg0->f21C) next = 0;
         else {
             index = fn_801B2D10(arg0, id);
             table = (T_S_Actor_MotionRes_801B0EA0_21C *)((void *)arg0->f21C);
-            if (index >= table->f18->f8) next = NULL;
-            else next = table->f1C + index * 12;
+            if (index >= table->f18->f8) next = 0;
+            else next = (S_Motion_SegApplyFloats_801B0EA0_f1BC *)(table->f1C + index * 12);
         }
-        arg0->f1BC = (S_Motion_SegApplyFloats_801B0EA0_f1BC *)next;
+        arg0->f1BC = next;
         if (next == NULL) return 0;
     }
     zero = 0.0f;
@@ -589,13 +581,13 @@ s32 fn_801B1148(S_Motion_SegApplyFloats_801B0EA0 *arg0, s32 arg1, s32 arg2, s32 
         }
         if (seg != NULL && Actor_MotionRes((S_Actor_MotionRes_801B0EA0 *)arg0, 0) != NULL
             && ((u32)seg->f0) == *(u32 *)Actor_MotionRes((S_Actor_MotionRes_801B0EA0 *)arg0, 0)) {
-            if (M2C_FIELD(arg0, u32 *, 0x1DC) != ((u32)seg->f0) && arg0->f3EC != NULL
+            if (arg0->f1DC != ((u32)seg->f0) && arg0->f3EC != NULL
                 && Actor_ListAt((S_Actor_ListAt_801B0EA0 *)arg0, 0) != 0) {
                 fn_800AA45C(arg0->f3EC);
                 fn_800AA110(arg0->f3EC, Actor_ListAt((S_Actor_ListAt_801B0EA0 *)arg0, 0));
             }
-        } else if (Actor_MotionRes((S_Actor_MotionRes_801B0EA0 *)arg0, M2C_FIELD(arg0, s32 *, 0x1B4)) != NULL
-            && M2C_FIELD(arg0, u32 *, 0x1DC) != ((u32)seg->f0) && arg0->f3EC != NULL
+        } else if (Actor_MotionRes((S_Actor_MotionRes_801B0EA0 *)arg0, arg0->f1B4) != NULL
+            && arg0->f1DC != ((u32)seg->f0) && arg0->f3EC != NULL
             && Actor_ListAt((S_Actor_ListAt_801B0EA0 *)arg0, 1) != 0) {
             fn_800AA45C(arg0->f3EC);
             fn_800AA110(arg0->f3EC, Actor_ListAt((S_Actor_ListAt_801B0EA0 *)arg0, 1));
@@ -776,13 +768,13 @@ opacity=fn_801BC04C(arg0);
 distance=arg1->f20*(2.0f*arg0->f264+fn_8039DF18(arg0->f258-arg0->f248));
 fn_80174E00(query,0);
 table=arg0->f21C;
-if(!table)motion=0;else{index=fn_801B2D10(arg0,0);
+if(!table)motion=0;else{index=fn_801B2D10((S_Motion_SegApplyFloats_801B0EA0 *)arg0,0);
 table=arg0->f21C;
 if(index>=table->f18->f8)entry=0;
 else entry=(T_fn_801B1B48_entry *)(table->f1C+index*12);
 if(entry){if(!entry->f8)motion=0;else motion=entry->f0;}else motion=0;}
 if(motion){
-if(!table)motion=0;else{index=fn_801B2D10(arg0,0);
+if(!table)motion=0;else{index=fn_801B2D10((S_Motion_SegApplyFloats_801B0EA0 *)arg0,0);
 table=arg0->f21C;
 if(index>=table->f18->f8)entry=0;
 else entry=(T_fn_801B1B48_entry *)(table->f1C+index*12);
@@ -1012,19 +1004,19 @@ M2C_UNK fn_8036298C(s32, void *);
 void *fn_8036B098(void *, s32);
 void fn_8036B730(void *);
 extern s32 lbl_805709A0;
-s32 offset; u32 i; T_fn_801B2B30_entry *entry; s32 flag;
+s32 offset; u32 i; T_fn_801B1148_slot *entry; s32 flag;
 fn_801B2934(arg0,(Obj80439240 *)arg0->f1A8);
-fn_8036298C(lbl_805709A0,(u8*)arg0+0x150);
+fn_8036298C(lbl_805709A0,&arg0->f150);
 fn_8036B730((void *)arg0->f1A8);
 for(i=0,offset=0;i<(u32)arg0->f1B0;offset+=12,i++) {
-entry=(T_fn_801B2B30_entry *)(arg0->f1AC+offset);
+entry=(T_fn_801B1148_slot *)(arg0->f1AC+offset);
 fn_801B2934(arg0,entry->f0);
 flag=entry->f8;
 if(flag!=0 && (void *)arg0->f3EC!=0 && entry->f4>=0)
 fn_8036298C(lbl_805709A0,fn_800AA4B4((void *)arg0->f3EC,entry->f4,0));
 else if(flag==0 && entry->f4>=0)
 fn_8036298C(lbl_805709A0,fn_8036B098((void *)arg0->f1A8,entry->f4));
-else fn_8036298C(lbl_805709A0,(u8*)arg0+0x150);
+else fn_8036298C(lbl_805709A0,&arg0->f150);
 fn_8036B730(entry->f0);
 }
 }
@@ -1032,7 +1024,7 @@ fn_8036B730(entry->f0);
 s32 fn_801B2C3C(Obj803FB980 *arg0, s32 arg1, s32 arg2) {
     void *fn_8000D760(s32);
     M2C_UNK fn_8000D810(void *);
-    T_fn_801B2C3C_temp_r3 *temp_r3;
+    T_fn_801B2C3C_prev *temp_r3;
     T_fn_801B2C3C_prev *prev;
     T_fn_801B2C3C_prev *e;
 
@@ -1053,7 +1045,7 @@ s32 fn_801B2C3C(Obj803FB980 *arg0, s32 arg1, s32 arg2) {
         }
         prev = e;
     }
-    temp_r3 = (T_fn_801B2C3C_temp_r3 *)fn_8000D760(0xC);
+    temp_r3 = (T_fn_801B2C3C_prev *)fn_8000D760(0xC);
     if (temp_r3 == NULL) {
         return 0;
     }
@@ -1064,14 +1056,10 @@ s32 fn_801B2C3C(Obj803FB980 *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-typedef struct T_fn_801B2D10_arg0 {
-    u8 p0[0x180];
-    void *f180;
-} T_fn_801B2D10_arg0;
-s32 fn_801B2D10(void *arg0, s32 arg1) {
+s32 fn_801B2D10(S_Motion_SegApplyFloats_801B0EA0 *arg0, s32 arg1) {
     T_fn_801B2D10_p *p;
 
-    p = (T_fn_801B2D10_p *)((T_fn_801B2D10_arg0 *)arg0)->f180;
+    p = (T_fn_801B2D10_p *)(arg0)->f180;
     while (p != NULL) {
         if (p->f4 == arg1) {
             return p->f8;
@@ -1128,14 +1116,14 @@ fail:
 
 void fn_801B2E58(S800F4BA8 *arg0) {
     M2C_UNK fn_8037D0E8(void *, s32);
-    void *next;
+    T_fn_801B2E58_p *next;
     T_fn_801B2E58_p *p;
 
     p = (T_fn_801B2E58_p *)arg0->f1EC;
     while (p != NULL) {
         next = p->f0;
         fn_8037D0E8(p, 0);
-        p = (T_fn_801B2E58_p *)next;
+        p = next;
     }
     arg0->f1EC = NULL;
 }

@@ -23,14 +23,10 @@ typedef struct S803AF4B4 { S803AF4B4_MEMBERS } S803AF4B4;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80439F90_f0 Obj80439F90_f0;
 typedef struct T_ReleaseRefAEFF4_ref T_ReleaseRefAEFF4_ref;
-typedef struct T_fn_803AEEB8_obj T_fn_803AEEB8_obj;
 typedef struct T_fn_803AF1FC_p T_fn_803AF1FC_p;
-typedef struct T_fn_803AF1FC_p_f8 T_fn_803AF1FC_p_f8;
 typedef struct T_fn_803AF2B4_p T_fn_803AF2B4_p;
 typedef struct T_fn_803AF3B0_p T_fn_803AF3B0_p;
-typedef struct T_fn_803AF3B0_p_f8 T_fn_803AF3B0_p_f8;
 typedef struct T_fn_803AF4B4_node T_fn_803AF4B4_node;
-typedef struct T_fn_803AF53C_node T_fn_803AF53C_node;
 #define Obj80439F90_f0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
@@ -39,43 +35,27 @@ struct Obj80439F90_f0 { Obj80439F90_f0_MEMBERS };
     u8 p0[0x8]; \
     s32 f8;
 struct T_ReleaseRefAEFF4_ref { T_ReleaseRefAEFF4_ref_MEMBERS };
-#define T_fn_803AEEB8_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_803AEEB8_obj { T_fn_803AEEB8_obj_MEMBERS };
 #define T_fn_803AF1FC_p_MEMBERS \
     u8 p0[0x8]; \
-    struct T_fn_803AF1FC_p_f8 *f8; \
+    struct Obj80439F90_f0 *f8; \
     u8 pC[0xC]; \
     struct T_fn_803AF1FC_p *f18;
 struct T_fn_803AF1FC_p { T_fn_803AF1FC_p_MEMBERS };
-#define T_fn_803AF1FC_p_f8_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_803AF1FC_p_f8 { T_fn_803AF1FC_p_f8_MEMBERS };
 #define T_fn_803AF2B4_p_MEMBERS \
     u8 p0[0x18]; \
     struct T_fn_803AF2B4_p *f18;
 struct T_fn_803AF2B4_p { T_fn_803AF2B4_p_MEMBERS };
 #define T_fn_803AF3B0_p_MEMBERS \
     u8 p0[0x8]; \
-    struct T_fn_803AF3B0_p_f8 *f8; \
+    struct Obj80439F90_f0 *f8; \
     u8 pC[0xC]; \
     struct T_fn_803AF3B0_p *f18;
 struct T_fn_803AF3B0_p { T_fn_803AF3B0_p_MEMBERS };
-#define T_fn_803AF3B0_p_f8_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_803AF3B0_p_f8 { T_fn_803AF3B0_p_f8_MEMBERS };
 #define T_fn_803AF4B4_node_MEMBERS \
     u8 *f0; \
     u8 p4[0x10]; \
     struct T_fn_803AF4B4_node *f14;
 struct T_fn_803AF4B4_node { T_fn_803AF4B4_node_MEMBERS };
-#define T_fn_803AF53C_node_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_803AF53C_node { T_fn_803AF53C_node_MEMBERS };
 
 static inline void ReleaseRefAEFF4(void **slot) {
  M2C_UNK fn_8037D0E8(s32,M2C_UNK);
@@ -301,7 +281,7 @@ void *fn_803AEEB8(void *arg0) {
     extern const u32 lbl_803DBE28[4];
     const char *s;
     Obj803AEEB8 *self = arg0;
-    T_fn_803AEEB8_obj *obj;
+    T_ReleaseRefAEFF4_ref *obj;
     s32 len;
     s32 ret;
 
@@ -409,18 +389,18 @@ s32 fn_803AF1FC(S803AF1FC *arg0, s32 arg1) {
     extern u8 *lbl_8056FC10;
     s32 count;
     T_fn_803AF1FC_p *p;
-    T_fn_803AF1FC_p_f8 *s;
+    Obj80439F90_f0 *s;
 
     if (arg1 == 0) {
         return 0;
     }
     count = 0;
     for (p = (T_fn_803AF1FC_p *)arg0->f24; p != NULL; p = (T_fn_803AF1FC_p *)(((u8 *)p->f18))) {
-        s = (T_fn_803AF1FC_p_f8 *)(((u8 *)p->f8));
+        s = (Obj80439F90_f0 *)(((u8 *)p->f8));
         if ((s != NULL ? s->f4 : 0) == 0) {
-            fn_803AEDE8((Obj80439F90 *)(((u8 *)p) + 8));
+            fn_803AEDE8((Obj80439F90 *)&p->f8);
         }
-        s = (T_fn_803AF1FC_p_f8 *)(((u8 *)p->f8));
+        s = (Obj80439F90_f0 *)(((u8 *)p->f8));
         if (strcmp(s != NULL ? ((u8 *)s) + 0xC : lbl_8056FC10, arg1) == 0) {
             count++;
         }
@@ -451,7 +431,7 @@ void *fn_803AF2EC(S803AF1FC *arg0, s32 arg1, s32 arg2) {
     extern u8 *lbl_8056FC10;
     s32 count;
     T_fn_803AF1FC_p *p;
-    T_fn_803AF1FC_p_f8 *s;
+    Obj80439F90_f0 *s;
 
     count = arg2;
     p = (T_fn_803AF1FC_p *)arg0->f24;
@@ -459,11 +439,11 @@ void *fn_803AF2EC(S803AF1FC *arg0, s32 arg1, s32 arg2) {
         return NULL;
     }
     for (; p != NULL; p = (T_fn_803AF1FC_p *)(((u8 *)p->f18))) {
-        s = (T_fn_803AF1FC_p_f8 *)(((u8 *)p->f8));
+        s = (Obj80439F90_f0 *)(((u8 *)p->f8));
         if ((s != NULL ? s->f4 : 0) == 0) {
-            fn_803AEDE8((Obj80439F90 *)(((u8 *)p) + 8));
+            fn_803AEDE8((Obj80439F90 *)&p->f8);
         }
-        s = (T_fn_803AF1FC_p_f8 *)(((u8 *)p->f8));
+        s = (Obj80439F90_f0 *)(((u8 *)p->f8));
         if (strcmp(s != NULL ? ((u8 *)s) + 0xC : lbl_8056FC10, arg1) == 0) {
             if (--count < 0) {
                 break;
@@ -482,14 +462,14 @@ void *fn_803AF3B0(S803AF3B0 *arg0, s32 arg1) {
     s32 strcmp(u8 *, s32);
     extern u8 *lbl_8056FC10;
     T_fn_803AF3B0_p *p;
-    T_fn_803AF3B0_p_f8 *s;
+    Obj80439F90_f0 *s;
 
     for (p = (T_fn_803AF3B0_p *)arg0->f18; p != NULL; p = (T_fn_803AF3B0_p *)(((u8 *)p->f18))) {
-        s = (T_fn_803AF3B0_p_f8 *)(((u8 *)p->f8));
+        s = (Obj80439F90_f0 *)(((u8 *)p->f8));
         if ((s != NULL ? s->f4 : 0) == 0) {
-            fn_803AEDE8((Obj80439F90 *)(((u8 *)p) + 8));
+            fn_803AEDE8((Obj80439F90 *)&p->f8);
         }
-        s = (T_fn_803AF3B0_p_f8 *)(((u8 *)p->f8));
+        s = (Obj80439F90_f0 *)(((u8 *)p->f8));
         if (strcmp(s != NULL ? ((u8 *)s) + 0xC : lbl_8056FC10, arg1) == 0) {
             break;
         }
@@ -549,14 +529,14 @@ void fn_803AF53C(S803AF53C *arg0, const char *arg1, s32 *arg2) {
     s32 *prev = NULL;
     s32 *node;
     s32 *p;
-    T_fn_803AF53C_node *rep;
+    T_ReleaseRefAEFF4_ref *rep;
     s32 len;
     s32 res;
 
     node = arg0->f2C;
     empty = lbl_8056FC10;
     while (node != NULL) {
-        rep = (T_fn_803AF53C_node *)node[0];
+        rep = (T_ReleaseRefAEFF4_ref *)node[0];
         if (strcmp(rep ? ((u8 *)rep) + 12 : empty, (s32)arg1) == 0) {
             break;
         }
@@ -582,7 +562,7 @@ void fn_803AF53C(S803AF53C *arg0, const char *arg1, s32 *arg2) {
             node = p;
         }
     }
-    rep = (T_fn_803AF53C_node *)node[0];
+    rep = (T_ReleaseRefAEFF4_ref *)node[0];
     if (rep && --rep->f8 == 0) fn_8037D0E8((s32)rep, 0);
     if (arg1 && *arg1) {
         len = strlen(arg1);
@@ -594,9 +574,9 @@ void fn_803AF53C(S803AF53C *arg0, const char *arg1, s32 *arg2) {
     }
     node[3] = arg2[2];
     node[2] = arg2[1];
-    rep = (T_fn_803AF53C_node *)node[1];
+    rep = (T_ReleaseRefAEFF4_ref *)node[1];
     if (rep && --rep->f8 == 0) fn_8037D0E8((s32)rep, 0);
-    rep = (T_fn_803AF53C_node *)arg2[0];
+    rep = (T_ReleaseRefAEFF4_ref *)arg2[0];
     if (rep) rep->f8++;
     node[1] = (s32)rep;
 }

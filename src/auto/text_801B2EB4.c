@@ -112,7 +112,7 @@ EmbeddedAt14 *fn_801B2EB4(EmbeddedAt14 *arg0, Obj804063A8 *arg1, s32 arg2, s32 a
     M2C_UNK fn_8039E28C(s32);
     void fn_8001AC78(void *, s32, s32, s32, s32, s32);
 
-    s32 base;
+    s32 base; Obj80406AA8 *obj = (Obj80406AA8 *)arg0;
 
     base = (s32) arg1;
     if (arg1 != NULL) {
@@ -120,21 +120,21 @@ EmbeddedAt14 *fn_801B2EB4(EmbeddedAt14 *arg0, Obj804063A8 *arg1, s32 arg2, s32 a
     }
     fn_8019A248((s32) arg0, base);
     fn_8001A024(&arg0->sub, 1.0f);
-    ((Obj80406AA8 *)arg0)->f0 = lbl_80406AA8;
-    ((Obj80406AA8 *)arg0)->f18 = lbl_80406AA8 + 5;
-    ((Obj80406AA8 *)arg0)->fE8 = 0;
-    ((Obj80406AA8 *)arg0)->fE4 = arg2;
-    ((Obj80406AA8 *)arg0)->fEC = arg4;
-    ((Obj80406AA8 *)arg0)->fF0 = arg1->f90;
-    ((Obj80406AA8 *)arg0)->fF4 = 0;
-    ((Obj80406AA8 *)arg0)->fF8 = 0.0f;
-    ((Obj80406AA8 *)arg0)->fFC = 0.0f;
-    ((Obj80406AA8 *)arg0)->f100 = -1.0f;
-    ((Obj80406AA8 *)arg0)->f104 = 0;
-    ((Obj80406AA8 *)arg0)->f108 = 0;
-    ((Obj80406AA8 *)arg0)->f10C = 1;
-    ((Obj80406AA8 *)arg0)->f110 = 0x1B58;
-    ((Obj80406AA8 *)arg0)->f144 = 0;
+    obj->f0 = lbl_80406AA8;
+    obj->f18 = lbl_80406AA8 + 5;
+    obj->fE8 = 0;
+    obj->fE4 = arg2;
+    obj->fEC = arg4;
+    obj->fF0 = arg1->f90;
+    obj->fF4 = 0;
+    obj->fF8 = 0.0f;
+    obj->fFC = 0.0f;
+    obj->f100 = -1.0f;
+    obj->f104 = 0;
+    obj->f108 = 0;
+    obj->f10C = 1;
+    obj->f110 = 0x1B58;
+    obj->f144 = 0;
     fn_8039E28C((s32) arg0 + 0x114);
     fn_8001AC78(&arg0->sub, arg2, arg3, 0, 0, 0);
     return arg0;

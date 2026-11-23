@@ -61,7 +61,7 @@ static inline void Actor_MarkStarted(S_Actor_MarkStarted_801913E0 *p) {
 M2C_UNK fn_801BE2D0(void *);
 M2C_UNK fn_801BE340();
 
-static inline BOOL Actor_fn_801C113C_Is1(void *arg0) {
+static inline BOOL Actor_fn_801C113C_Is1(T80191518_e *arg0) {
     s32 fn_801C113C(void *);
 
     return fn_801C113C(arg0) == 1;

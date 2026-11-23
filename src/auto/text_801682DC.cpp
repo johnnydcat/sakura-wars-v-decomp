@@ -14,7 +14,7 @@ extern "C" {
     void *f34; \
     u8 p38[0x10]; \
     void * *f48; \
-    void *f4C;
+    struct Obj803DF4E0V * f4C;
 typedef struct Obj80403530 { Obj80403530_MEMBERS } Obj80403530;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF90 T_lbl_8056FF90;
@@ -33,7 +33,7 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     s32 f0;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 
-extern void *lbl_805709A0;
+extern S80362BB0 *lbl_805709A0;
 
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 
@@ -154,7 +154,7 @@ M2C_UNK fn_800BA014(void *);
 #pragma push
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_801684B0(Obj80403520 *arg0) {
-    extern void *lbl_805709A0;
+    extern S80362BB0 *lbl_805709A0;
     M2C_UNK fn_80362BB0(void *);
     M2C_UNK fn_800B9CC8(void *, s32, s32, s32, s32, s32, s32);
     M2C_UNK fn_800BA014(void *);
@@ -170,7 +170,7 @@ void fn_801684B0(Obj80403520 *arg0) {
     if ((flags & 1) || (((s32)arg0->f4) & 0x40000000)) return;
     prev = 0;
     if (flags & 2) {
-        mgr = (S80362BB0 *)lbl_805709A0;
+        mgr = lbl_805709A0;
         val = ((u32)arg0->fB0);
         prev = mgr->f120->f42;
         fn_80362BB0(mgr);
@@ -186,7 +186,7 @@ void fn_801684B0(Obj80403520 *arg0) {
     }
     fn_800BA014(self);
     if (self->fA4 & 2) {
-        mgr2 = (S80362BB0 *)lbl_805709A0;
+        mgr2 = lbl_805709A0;
         fn_80362BB0(mgr2);
         mgr2->f120->f42 = prev & (u64)0xFFFF;
     }
@@ -278,14 +278,6 @@ typedef struct T801688D0_e {
     u8 p0[0x8];
     s32 f8;
 } T801688D0_e;
-typedef struct T801688D0_e_2 {
-    u8 p0[0x98];
-    void *f98;
-} T801688D0_e_2;
-typedef struct T801688D0_e_3 {
-    u8 p0[0x98];
-    void *f98;
-} T801688D0_e_3;
 s32 fn_801688D0(Obj80403530 *arg0, u32 *arg1) {
     void *fn_8000D760(s32);
     void *fn_80168DAC(void *);
@@ -364,17 +356,17 @@ s32 fn_801688D0(Obj80403530 *arg0, u32 *arg1) {
     manager.p = lbl_8056FF88;
     storage.p = lbl_8056FF90;
     list = ((T801688D0_e *)storage.p)->f8;
-    fn_80184E94(manager.p ? ((T801688D0_e_2 *)manager.p)->f98 : NULL, fn_800BE474(list, 1));
+    fn_80184E94(manager.p ? ((T_lbl_8056FF88 *)manager.p)->f98 : NULL, fn_800BE474(list, 1));
     fn_80184E94(lbl_8056FF88 ? lbl_8056FF88->f98 : NULL, fn_800BE474(list, 2));
     fn_80184E94(lbl_8056FF88 ? lbl_8056FF88->f98 : NULL, fn_800BE474(list, 3));
     p = fn_8000D760(0x7C);
     if (p) p = fn_800AF588(p, 0, 0);
-    arg0->f4C = p;
+    arg0->f4C = (Obj803DF4E0V *)p;
     if (p == NULL) goto fail;
     arg1 = (u32 *)fn_800BE474((s32)arg1, 6);
     if (!fn_800AF6DC(arg0->f4C, (void *)fn_800BE474(list, 0), (s32)arg1)) goto fail;
     if (fn_800BE474(list, 1) && (lbl_8056FF88 ? lbl_8056FF88->f98 : NULL)) {
-        fn_8018401C(lbl_8056FF88 ? ((T801688D0_e_3 *)(*(void * const *)&lbl_8056FF88))->f98 : NULL, fn_800BE474(list, 1));
+        fn_8018401C(lbl_8056FF88 ? ((T_lbl_8056FF88 *)(*(void * const *)&lbl_8056FF88))->f98 : NULL, fn_800BE474(list, 1));
     } else {
         fn_8019DFC4(0);
         lbl_8056FFBC->f0 = 1;
@@ -396,10 +388,10 @@ void fn_80168C94(Obj80403530 *arg0) {
         delete owned;
         *arg0->f48 = NULL;
     }
-    owned = ((Obj803DF4E0V*)arg0->f4C);
+    owned = arg0->f4C;
     if (owned != NULL) {
         delete owned;
-        arg0->f4C = NULL;
+        arg0->f4C = 0;
     }
 }
 

@@ -7,11 +7,6 @@
     s32 f94;
 typedef struct Obj803F83B0 { Obj803F83B0_MEMBERS } Obj803F83B0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800F1F00_arg1 T_fn_800F1F00_arg1;
-#define T_fn_800F1F00_arg1_MEMBERS \
-    u8 p0[0x94]; \
-    s32 f94;
-struct T_fn_800F1F00_arg1 { T_fn_800F1F00_arg1_MEMBERS };
 
 extern void *lbl_803F83B0[];
 
@@ -24,7 +19,7 @@ void fn_800F0478(s32 arg0);
 s32 fn_800F054C(void);
 s32 fn_800F0554(void);
 s32 fn_800F055C(void);
-s32 fn_800F1F00(Obj803F83B0 *arg0, T_fn_800F1F00_arg1 *arg1);
+s32 fn_800F1F00(Obj803F83B0 *arg0, Obj803F83B0 *arg1);
 M2C_UNK fn_800F1F30(void *arg0, s32 arg1);
 void fn_800F1FA8(s32 arg0);
 M2C_UNK fn_801A47CC(s32);
@@ -87,7 +82,7 @@ void *fn_800F1EBC(T_fn_800F1EBC_arg0 *arg0) {
     return arg0;
 }
 
-s32 fn_800F1F00(Obj803F83B0 *arg0, T_fn_800F1F00_arg1 *arg1) {
+s32 fn_800F1F00(Obj803F83B0 *arg0, Obj803F83B0 *arg1) {
     s32 fn_801A7E28(s32, s32);
     s32 temp_r0;
 

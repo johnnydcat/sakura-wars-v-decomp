@@ -49,16 +49,12 @@ extern void *lbl_803EA928[];
 typedef struct Obj803EA928 { Obj803EA928_MEMBERS } Obj803EA928;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FE08 T_lbl_8056FE08;
-typedef struct T_lbl_803EA838 T_lbl_803EA838;
 typedef struct T_fn_8008EE00_copy T_fn_8008EE00_copy;
 typedef struct T_fn_8008F31C_q T_fn_8008F31C_q;
 #define T_lbl_8056FE08_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
 struct T_lbl_8056FE08 { T_lbl_8056FE08_MEMBERS };
-#define T_lbl_803EA838_MEMBERS \
-    u8 unused;
-struct T_lbl_803EA838 { T_lbl_803EA838_MEMBERS };
 #define T_fn_8008EE00_copy_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
@@ -70,25 +66,9 @@ struct T_fn_8008EE00_copy { T_fn_8008EE00_copy_MEMBERS };
     s32 fAC;
 struct T_fn_8008F31C_q { T_fn_8008F31C_q_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803EA838_2 T_lbl_803EA838_2;
-#define T_lbl_803EA838_2_MEMBERS \
-    u8 unused;
-struct T_lbl_803EA838_2 { T_lbl_803EA838_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803EA838_3 T_lbl_803EA838_3;
-#define T_lbl_803EA838_3_MEMBERS \
-    u8 unused;
-struct T_lbl_803EA838_3 { T_lbl_803EA838_3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803EA838_4 T_lbl_803EA838_4;
-#define T_lbl_803EA838_4_MEMBERS \
-    u8 unused;
-struct T_lbl_803EA838_4 { T_lbl_803EA838_4_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803EA838_5 T_lbl_803EA838_5;
-#define T_lbl_803EA838_5_MEMBERS \
-    u8 unused;
-struct T_lbl_803EA838_5 { T_lbl_803EA838_5_MEMBERS };
 
 void *fn_8008F27C(Obj803EA8E8 *arg0, s32 arg1);
 M2C_UNK fn_80017884(void *);
@@ -247,7 +227,7 @@ void *fn_8008F27C(Obj803EA8E8 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8008F31C(void *arg0) {
+void fn_8008F31C(Obj803EA928 *arg0) {
 M2C_UNK fn_8001788C(void *, char *, ...);
 s32 off; char *base; char **names; s32 i; T_fn_8008F31C_q *q; s32 count;
 base=lbl_803EA7D8;i=0;off=0;names=(char**)(base+0x48);
@@ -258,13 +238,9 @@ else fn_8001788C(arg0,base+0xA8,*names);
 i++;names++;off+=4;
 }while(i<6);
 }
-typedef struct V_fn_8008F3B4_p_child {
-    u8 p0[0x4];
-    u32 f4;
-} V_fn_8008F3B4_p_child;
 void fn_8008F3B4(Obj803EA928 *arg0) {
     void fn_8037EDD0(void *, void *, s32);
-    void fn_8008F31C(void *);
+    void fn_8008F31C(Obj803EA928 *);
     M2C_UNK fn_8001788C(void *, char *, ...);
     void fn_8009429C(void *, s32 *);
     void *fn_80095D1C(s32);
@@ -313,7 +289,7 @@ void fn_8008F3B4(Obj803EA928 *arg0) {
         fn_800A84D0(p->child, p->a[4], p->b[4]);
         arg0->f58 += 1;
     case 1:
-        if (!(((V_fn_8008F3B4_p_child *)p->child)->f4 & 0x80000000)) {
+        if (!(((T_lbl_8056FE08 *)p->child)->f4 & 0x80000000)) {
             fn_8001788C(arg0, lbl_803EA894);
             fn_8008F31C(arg0);
             zero = 0;

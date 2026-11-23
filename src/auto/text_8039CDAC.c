@@ -50,13 +50,6 @@ typedef struct S8039D0D4_view { S8039D0D4_view_MEMBERS } S8039D0D4_view;
     f32 f40; \
     f32 f44;
 typedef struct S8039D2CC_p { S8039D2CC_p_MEMBERS } S8039D2CC_p;
-/* S8039D42C_state: first parameter of pointer type inferred from use (tinf): fn_8039D42C:state, pointer type inferred from use (tinf): fn_8039D504:state, pointer type inferred from use (tinf): fn_8039D61C:state, pointer type inferred from use (tinf): fn_8039D6F4:state, pointer type inferred from use (tinf): fn_8039D7EC:state, pointer type inferred from use (tinf): fn_8039D8E4:state, pointer type inferred from use (tinf): fn_8039DA94:state */
-#define S8039D42C_state_MEMBERS \
-    u8 p0[0x20]; \
-    s32 f20; \
-    f32 f24; \
-    f32 f28;
-typedef struct S8039D42C_state { S8039D42C_state_MEMBERS } S8039D42C_state;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056E420 T_lbl_8056E420;
 #define T_lbl_8056E420_MEMBERS \
@@ -71,7 +64,7 @@ typedef struct Flags8039D224 { s32 reserved, first, second, third; } Flags8039D2
 
 extern s32 lbl_80570BC0;
 
-extern s32 lbl_8056E500[];
+extern S8039D0D4_view lbl_8056E500;
 
 typedef struct CursorRec39D { s32 id; u32 x; u32 y; s32 pad; } CursorRec39D;
 
@@ -323,7 +316,7 @@ S8039D0D4_base *base =(S8039D0D4_base *)((u8*)((s32 *)&lbl_8056E020));
 Vfn_8039D0D4_state *state = (Vfn_8039D0D4_state *)((u8 *)&lbl_8056E4A0);
 if(lbl_8056FC00) {
 Color4b color;
-S8039D0D4_view *view =(S8039D0D4_view *)lbl_8056E500;
+S8039D0D4_view *view =&lbl_8056E500;
 if(state->f8) {
 packed=base->fA4;
 color.r=packed;
@@ -495,7 +488,7 @@ void fn_8039D42C(f32 x, f32 y) {
 s32 i;
 const CursorRec39D *rec;
 s32 id;
-S8039D42C_state *state = (S8039D42C_state *)((s32 *)&lbl_8056E020);
+S8039CEF4_p *state = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 if(36000.0f==y && 400.0f==x) i=0;
 else if(60000.0f==y && 0.0f==x) i=1;
 else if(60000.0f==y && 800.0f==x) i=2;
@@ -516,7 +509,7 @@ void fn_8039D504(f32 x, f32 y) {
 s32 i;
 const CursorRec39D *rec;
 s32 id;
-S8039D42C_state *state = (S8039D42C_state *)((s32 *)&lbl_8056E020);
+S8039CEF4_p *state = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 if(lbl_80575AE0==y && 0.0f==x) i=0;
 else if(lbl_80575AE4==y && 1.0f==x) i=1;
 else if(lbl_80575AE4==y && lbl_80575AE8==x) i=2;
@@ -539,7 +532,7 @@ void fn_8039D61C(f32 x, f32 y) {
 s32 i;
 const CursorRec39D *rec;
 s32 id;
-S8039D42C_state *state = (S8039D42C_state *)((s32 *)&lbl_8056E020);
+S8039CEF4_p *state = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 if(lbl_80575AF8==y && lbl_80575AFC==x) i=0;
 else if(lbl_80575B00==y && lbl_80575AF4==x) i=1;
 else if(lbl_80575B00==y && lbl_80575B04==x) i=2;
@@ -556,7 +549,7 @@ void fn_8039D6F4(f32 x, f32 y);
 
 void fn_8039D6F4(f32 x, f32 y) {
 s32 i;
-S8039D42C_state *state = (S8039D42C_state *)((s32 *)&lbl_8056E020);
+S8039CEF4_p *state = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 if(lbl_80575AF8==y && lbl_80575AFC==x) i=0;
 else if(lbl_80575B08==y && 0.0f==x) i=1;
 else if(lbl_80575B00==y && 0.0f==x) i=2;
@@ -571,7 +564,7 @@ void fn_8039D7EC(f32 x, f32 y);
 
 void fn_8039D7EC(f32 x, f32 y) {
 s32 i;
-S8039D42C_state *state = (S8039D42C_state *)((s32 *)&lbl_8056E020);
+S8039CEF4_p *state = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 if(lbl_80575B00==y && 0.0f==x) i=0;
 else if(lbl_80575B0C==y && 1.0f==x) i=1;
 else if(lbl_80575B00==y && 1.0f==x) i=2;
@@ -586,7 +579,7 @@ void fn_8039D8E4(f32 x, f32 y);
 
 void fn_8039D8E4(f32 x, f32 y) {
 s32 i;
-S8039D42C_state *state = (S8039D42C_state *)((s32 *)&lbl_8056E020);
+S8039CEF4_p *state = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 if(lbl_80575B14==y && 0.0f==x) i=0;
 else if(lbl_80575B18==y && 0.0f==x) i=1;
 else if(lbl_80575B1C==y && 0.0f==x) i=2;
@@ -623,7 +616,7 @@ void fn_8039DA94(f32 x, f32 y);
 
 void fn_8039DA94(f32 x, f32 y) {
 s32 i;
-S8039D42C_state *state = (S8039D42C_state *)((s32 *)&lbl_8056E020);
+S8039CEF4_p *state = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 if(lbl_80575B00==y && lbl_80575B04==x) i=0;
 else if(lbl_80575B24==y && 0.0f==x) i=1;
 else if(lbl_80575B08==y && lbl_80575AE4==x) i=2;

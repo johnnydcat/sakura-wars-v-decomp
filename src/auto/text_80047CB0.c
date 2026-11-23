@@ -2,15 +2,14 @@
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_80047CB0_arg0 { u8 p0[0x4]; void *f4; u8 p8[0x6C]; s32 f74; } Vfn_80047CB0_arg0;
 /* Obj803E6238: vtable lbl_803E6238 (auto/text_80047CB0.c); ctor/dtor fn_80047CB0; alloc size 0x80 */
 #define Obj803E6238_MEMBERS \
-    u32 f0; \
-    f32 f4; \
+    union { u32 f0; f32 f0_f; }; \
+    void *f4; \
     f32 f8; \
     f32 fC; \
     u8 p10[0x1C]; \
-    u32 * *f2C; \
+    struct S80047E24_q *f2C; \
     f32 f30; \
     f32 f34; \
     f32 f38; \
@@ -44,17 +43,10 @@ typedef struct Obj803E6238 { Obj803E6238_MEMBERS } Obj803E6238;
     u32 f1C; \
     u32 f20;
 typedef struct Obj803E6238_f74 { Obj803E6238_f74_MEMBERS } Obj803E6238_f74;
-/* S80047E24_obj: pointer type inferred from use (tinf): fn_80047E24:obj */
-#define S80047E24_obj_MEMBERS \
-    u8 p0[0x10]; \
-    f32 f10; \
-    u8 p14[0x8]; \
-    u32 f1C;
-typedef struct S80047E24_obj { S80047E24_obj_MEMBERS } S80047E24_obj;
 /* S80047E24_p: pointer type inferred from use (tinf): fn_80047E24:p, fn_8004822C:header */
 #define S80047E24_p_MEMBERS \
     u32 f0; \
-    void *f4;
+    struct T_80047CB0_1 **f4;
 typedef struct S80047E24_p { S80047E24_p_MEMBERS } S80047E24_p;
 /* S80047E24_q: pointer type inferred from use (tinf): fn_80047E24:q, fn_8004822C:data */
 #define S80047E24_q_MEMBERS \
@@ -62,14 +54,10 @@ typedef struct S80047E24_p { S80047E24_p_MEMBERS } S80047E24_p;
     u32 f4;
 typedef struct S80047E24_q { S80047E24_q_MEMBERS } S80047E24_q;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
 typedef struct T_80047CB0_1 T_80047CB0_1;
-#define T_SetVec4_80031B38_p_MEMBERS \
-    f32 f0;
-struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
 #define T_80047CB0_1_MEMBERS \
     u8 p0[0x4]; \
-    void *f4;
+    struct Obj803E6238_f74 *f4;
 struct T_80047CB0_1 { T_80047CB0_1_MEMBERS };
 extern void *lbl_803E6238[16];
 
@@ -84,11 +72,11 @@ Ret80022978 fn_80022978();
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
-static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
-    ((T_SetVec4_80031B38_p *)p)->f0 = x;
-    ((Obj803E6238 *)p)->f4 = y;
-    ((Obj803E6238 *)p)->f8 = z;
-    ((Obj803E6238 *)p)->fC = w;
+static inline void SetVec4_80031B38(f32 *p, f32 x, f32 y, f32 z, f32 w) {
+    p[0] = x;
+    p[1] = y;
+    p[2] = z;
+    p[3] = w;
 }
 
 static inline u32 SwapU32p_8004747C(void *p) {
@@ -136,8 +124,8 @@ void *fn_80022978(); M2C_UNK fn_8004822C();
   
 u32 raw;
 fn_80022978(arg0,arg1,arg2,arg3);
-((Vfn_80047CB0_arg0 *)arg0)->f4=lbl_803E6238;
-raw=**arg0->f2C;
+arg0->f4=lbl_803E6238;
+raw=arg0->f2C->f0->f0;
 if((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))==0) { arg0->f0|=0x40000000; return arg0; }
 arg0->f60=1.0f;
 arg0->f64=1.0f;
@@ -184,8 +172,8 @@ void fn_80047E24(Obj803E6238 *arg0) {
     
     S80047E24_p *p; S80047E24_q *q;
     u32 i; u32 raw; u32 count;
-    f32 sum; u32 u0; f32 v0; s32 ok; S80047E24_obj *obj;
-    q = (S80047E24_q *)arg0->f2C;
+    f32 sum; u32 u0; f32 v0; s32 ok; Obj803E6238_f74 *obj;
+    q = arg0->f2C;
     raw = q->f4;
     p = q->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
@@ -194,7 +182,7 @@ void fn_80047E24(Obj803E6238 *arg0) {
     raw = p->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     for (i = 0; i < count; i++) {
-        obj = (S80047E24_obj *)(((T_80047CB0_1 *)((void **) p->f4)[i])->f4);
+        obj = p->f4[i]->f4;
         u0 = obj->f1C;
         if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) { ok = 0; break; }
         v0 = obj->f10;
@@ -237,7 +225,7 @@ arg0->f4C=arg0->f6C;
 goto apply;
 }
 arg0->f7C-=arg0->f78;
-n=**arg0->f2C;
+n=arg0->f2C->f0->f0;
 if(arg0->f70==ABDA_SWAP32(n)-1) arg0->f70=0;
 else arg0->f70++;
 if(start==arg0->f70) { arg0->f0|=0x40000000; return; }
@@ -293,16 +281,16 @@ s32 fn_8004822C(Obj803E6238 *arg0) {
 
     S80047E24_q *data;
     S80047E24_p *header;
-    void **arr;
+    T_80047CB0_1 **arr;
 
-    data = (S80047E24_q *)arg0->f2C;
+    data = arg0->f2C;
     header = data->f0;
     arg0->f50 = arg0->f60;
     arg0->f54 = arg0->f64;
     arg0->f58 = arg0->f68;
     arg0->f5C = arg0->f6C;
     arr = header->f4;
-    arg0->f74 = ((T_80047CB0_1 *)arr[(s32)arg0->f70])->f4;
+    arg0->f74 = arr[(s32)arg0->f70]->f4;
     arg0->f78 = SwapF32p_8004747C(&arg0->f74->f10);
     SetVec4_80031B38(&arg0->f60,
                      SwapF32p_8004747C(&arg0->f74->f0),
@@ -323,7 +311,7 @@ switch(arg1) {
 case 0:
 raw=arg0->f74->f20;
 if((s32)ABDA_SWAP32(raw)<0) return;
-n=**arg0->f2C;
+n=arg0->f2C->f0->f0;
 if(ABDA_SWAP32(raw)>=ABDA_SWAP32(n)) return;
 arg0->f70=ABDA_SWAP32(raw);
 arg0->f60=arg0->f40;
@@ -333,7 +321,7 @@ arg0->f6C=arg0->f4C;
 ((void (*)(void *))fn_8004822C)(arg0); return;
 case 1:
 if((s32)arg2<0) return;
-n=**arg0->f2C;
+n=arg0->f2C->f0->f0;
 if(arg2>=ABDA_SWAP32(n)) return;
 arg0->f70=arg2;
 arg0->f60=arg0->f40;

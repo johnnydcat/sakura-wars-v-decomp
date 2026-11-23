@@ -5,20 +5,23 @@
 typedef struct T_lbl_8056E008 T_lbl_8056E008;
 typedef struct T_lbl_8056EAF0 T_lbl_8056EAF0;
 typedef struct T_fn_8039AA1C_rmode T_fn_8039AA1C_rmode;
+/* lbl_8056E008: the two external frame buffers, the index of the one drawn into, and a drawing flag */
 #define T_lbl_8056E008_MEMBERS \
-    s32 f0; \
-    s32 f4; \
+    s32 f0[2]; \
     s32 f8; \
     u8 pC[0x4]; \
-    s32 f10;
+    s32 f10; \
+    u8 p14[0x4];
 struct T_lbl_8056E008 { T_lbl_8056E008_MEMBERS };
 #define T_lbl_8056EAF0_MEMBERS \
     s32 f0; \
     s32 f4; \
     s32 f8; \
     s32 fC; \
-    u8 p10[0xC]; \
-    s32 f1C;
+    s32 f10; \
+    u8 p14[0x8]; \
+    s32 f1C; \
+    u8 p20[0x2B0];
 struct T_lbl_8056EAF0 { T_lbl_8056EAF0_MEMBERS };
 #define T_fn_8039AA1C_rmode_MEMBERS \
     u8 p0[0x4]; \
@@ -32,12 +35,12 @@ void *fn_8039C840(void);
 f32 fn_8039C84C(void);
 f32 fn_8039C854(void);
 s32 GXGetTexBufferSize(u16,u16,s32,u8,s32);
-extern u8 lbl_8056EAF0[720];
-u8 *base; T_fn_8039AA1C_rmode *rmode; s32 size;
-rmode=fn_8039C840();base=lbl_8056EAF0;
-((T_lbl_8056EAF0 *)base)->f8=6;
-((T_lbl_8056EAF0 *)base)->fC=GXGetTexBufferSize(fn_8039C84C(),fn_8039C854(),((T_lbl_8056EAF0 *)base)->f8,0,0);
-size=((T_lbl_8056EAF0 *)base)->fC;
+extern T_lbl_8056EAF0 lbl_8056EAF0;
+T_lbl_8056EAF0 *base; T_fn_8039AA1C_rmode *rmode; s32 size;
+rmode=fn_8039C840();base=&lbl_8056EAF0;
+base->f8=6;
+base->fC=GXGetTexBufferSize(fn_8039C84C(),fn_8039C854(),base->f8,0,0);
+size=base->fC;
 size += ((rmode->f4+0xF)&0xFFF0)*rmode->f8*4;
 size += arg0[1];
 size += arg0[2];
@@ -49,16 +52,16 @@ return size+0x7400;
 
 void fn_8039AAF8(void) {
     M2C_UNK fn_8037CF7C(s32, M2C_UNK);
-    extern u8 lbl_8056E008[];
-    extern u8 lbl_8056EAF0[720];
+    extern T_lbl_8056E008 lbl_8056E008;
+    extern T_lbl_8056EAF0 lbl_8056EAF0;
     extern s32 lbl_80570BB0;
     extern s32 lbl_80570BB4;
 
-    ((T_lbl_8056E008 *)lbl_8056E008)->f0 = ((T_lbl_8056EAF0 *)lbl_8056EAF0)->f0;
-    ((T_lbl_8056E008 *)lbl_8056E008)->f4 = ((T_lbl_8056EAF0 *)lbl_8056EAF0)->f4;
-    ((T_lbl_8056E008 *)lbl_8056E008)->f8 = 0;
+    lbl_8056E008.f0[0] = lbl_8056EAF0.f0;
+    lbl_8056E008.f0[1] = lbl_8056EAF0.f4;
+    lbl_8056E008.f8 = 0;
     lbl_80570BB4 = 1;
-    ((T_lbl_8056E008 *)lbl_8056E008)->f10 = 0;
+    lbl_8056E008.f10 = 0;
     lbl_80570BB0 = (s32) fn_8037CF7C(0x4000, 0);
 }
 
@@ -72,16 +75,16 @@ void fn_8039AB64(void) {
     void GXInvalidateVtxCache(void);
     void GXInvalidateTexAll(void);
     void GXSetTevKColor(s32, s32 *);
-    extern u8 lbl_8056E008[];
+    extern T_lbl_8056E008 lbl_8056E008;
     extern s32 lbl_8056FBE8;
     extern s32 lbl_8056FBEC;
     extern s32 lbl_8056FBF0;
-    s32 *p = (s32 *) lbl_8056E008;
+    T_lbl_8056E008 *p = &lbl_8056E008;
     s32 sp10;
     s32 spC;
     s32 sp8;
 
-    if (p[4] != 0) {
+    if (p->f10 != 0) {
         fn_80382D68(4, 0x21);
         return;
     }
@@ -93,17 +96,17 @@ void fn_8039AB64(void) {
     GXSetTevKColor(1, &spC);
     sp8 = lbl_8056FBE8;
     GXSetTevKColor(3, &sp8);
-    p[4] = 1;
+    p->f10 = 1;
 }
 
 void fn_8039ABF8(void) {
-    extern u8 lbl_8056E008[];
+    extern T_lbl_8056E008 lbl_8056E008;
     void fn_80382D68(s32, s32);
     s32 fn_803A1930(void);
     extern void fn_803A1938(void);
-    s32 *p = (s32 *) lbl_8056E008;
+    T_lbl_8056E008 *p = &lbl_8056E008;
 
-    if (p[4] == 0) {
+    if (p->f10 == 0) {
         fn_80382D68(4, 0x22);
     } else if ((u32) fn_803A1930() != 0xFFFFFFFF && (u32) fn_803A1930() != 0xFFFFFFFF) {
         fn_803A1938();
@@ -142,20 +145,20 @@ void fn_8039ACBC(s32 arg0) {
     void fn_803A1824(void);
     s32 fn_803A0520(void);
     s32 fn_803A0560(void);
-    extern u8 lbl_8056E008[];
-    extern u8 lbl_8056EAF0[720];
+    extern T_lbl_8056E008 lbl_8056E008;
+    extern T_lbl_8056EAF0 lbl_8056EAF0;
     extern s32 lbl_80570BB4;
-    s32 *q;
-    s32 *p = (s32 *) lbl_8056E008;
+    T_lbl_8056EAF0 *q;
+    T_lbl_8056E008 *p = &lbl_8056E008;
     s32 zero;
 
     fn_8039B318();
     fn_8039ABF8();
     fn_803A1824();
     zero = 0;
-    p[4] = zero;
+    p->f10 = zero;
     fn_803A0560();
-    GXCopyDisp(p[p[2]], 0);
+    GXCopyDisp(p->f0[p->f8], 0);
     GXSetZMode(1, 7, 1);
     fn_803865B8();
     GXDrawDone();
@@ -163,36 +166,36 @@ void fn_8039ACBC(s32 arg0) {
         VISetBlack(0);
         lbl_80570BB4 = zero;
     }
-    VISetNextFrameBuffer(p[p[2]]);
-    q = (s32 *) lbl_8056EAF0;
-    fn_8039AC5C(q[4] + arg0);
+    VISetNextFrameBuffer(p->f0[p->f8]);
+    q = &lbl_8056EAF0;
+    fn_8039AC5C(q->f10 + arg0);
     VIFlush();
     VIWaitForRetrace();
     fn_803A0520();
-    q[4] = VIGetRetraceCount();
+    q->f10 = VIGetRetraceCount();
 }
 
 void fn_8039AD90(void) {
-    extern u8 lbl_8056E008[];
+    extern T_lbl_8056E008 lbl_8056E008;
     void fn_80382D68(s32, s32);
-    s32 *p = (s32 *) lbl_8056E008;
+    T_lbl_8056E008 *p = &lbl_8056E008;
 
-    if (p[4] != 0) {
+    if (p->f10 != 0) {
         fn_80382D68(4, 0x23);
     } else {
-        p[2] = 1 - p[2];
+        p->f8 = 1 - p->f8;
     }
 }
 
 void *fn_8039ADC0(void) {
-    extern u8 lbl_8056E008[];
+    extern T_lbl_8056E008 lbl_8056E008;
 
     return &lbl_8056E008;
 }
 
 s32 fn_8039ADCC(void) {
-    extern u8 lbl_8056EAF0[720];
-    return ((T_lbl_8056EAF0 *)lbl_8056EAF0)->f1C;
+    extern T_lbl_8056EAF0 lbl_8056EAF0;
+    return lbl_8056EAF0.f1C;
 }
 
 M2C_UNK fn_8039B318(void);
@@ -216,7 +219,7 @@ void fn_803A1938(void);
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];
 
-u8 lbl_8056E008[0x18] = {0};
+T_lbl_8056E008 lbl_8056E008 = {0};
 
 #pragma force_active on
 s32 lbl_80570BB0 = 0;  /* 0x80570BB0 */

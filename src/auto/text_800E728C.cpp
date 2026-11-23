@@ -282,16 +282,16 @@ M2C_UNK fn_800BB240(void *, void *);
 void fn_8037D0E8(void *, s32);
 
 extern void *lbl_8056FC10;
-void *str;
+T_fn_800E76A0_obj *str;
 void *text;
 T_fn_800E76A0_obj *obj;
 s32 count;
-str=NULL;
+str=0;
 fn_803AC664(&str,lbl_803BB998,arg0->f260+1,arg0->f264);
 fn_800B9C4C((void *)((s32)arg0+0x1B8));
 if(str) text=(u8 *)str+0xC; else text=lbl_8056FC10;
 fn_800BB240((u8 *)arg0+0x1B8,text);
-obj=(T_fn_800E76A0_obj *)str;
+obj=str;
 if(obj) {
 count=obj->f8-1;
 obj->f8=count;
@@ -312,10 +312,6 @@ typedef struct T_fn_800E773C_f98 {
     u32 f4;
 } T_fn_800E773C_f98;
 
-typedef struct T_fn_800E773C_f258 {
-    u8 pad0[0x4];
-    u32 f4;
-} T_fn_800E773C_f258;
 void fn_800E773C(Obj803F7620 *arg0) {
 
     void *fn_8001787C(s32);
@@ -324,7 +320,7 @@ void fn_800E773C(Obj803F7620 *arg0) {
     M2C_UNK fn_800179FC(s32, void *, ...);
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     M2C_UNK fn_800BC29C(s32, s32, s32);
-    void *p;
+    Obj803F7620_f94 *p;
     u32 f;
     void *tex;
     T_fn_800E773C_gtp *gtp;
@@ -340,11 +336,11 @@ void fn_800E773C(Obj803F7620 *arg0) {
         fn_8009429C(arg0, &err);
         break;
     case 0:
-        p = fn_8001787C(0x168);
+        p = (Obj803F7620_f94 *)fn_8001787C(0x168);
         if (p != NULL) {
-            p = fn_800AEEC0(p, (s32)arg0, (s32)(lbl_803BB998 + 8), (s32)(lbl_803BB998 + 0x1A), 1, 0, 0);
+            p = (Obj803F7620_f94 *)fn_800AEEC0(p, (s32)arg0, (s32)(lbl_803BB998 + 8), (s32)(lbl_803BB998 + 0x1A), 1, 0, 0);
         }
-        arg0->f94 = (Obj803F7620_f94 *)p;
+        arg0->f94 = p;
         arg0->f58++;
     case 1:
         f = arg0->f94->f4;
@@ -356,14 +352,14 @@ void fn_800E773C(Obj803F7620 *arg0) {
         ((void *(*)(void *, u32, void *)) fn_800A8C9C)(arg0->f94->f48, 0x41425253, arg0->f94->f4C);
         tex = ((void *(*)(void *, u32, void *)) fn_800A8C9C)(arg0->f94->f48, 0x48544558, arg0->f94->f4C);
         gtp = (T_fn_800E773C_gtp *)(unsigned char *)((void *(*)(void *, u32, void *)) fn_800A8C9C)(arg0->f94->f48, 0x47545041, arg0->f94->f4C);
-        p = fn_8001787C(0x164);
+        p = (Obj803F7620_f94 *)fn_8001787C(0x164);
         if (p != NULL) {
-            p = fn_800AE494(p, (s32)arg0, (s32)(lbl_803BB998 + 8), (s32)(lbl_803BB998 + 0x1A), 1);
+            p = (Obj803F7620_f94 *)fn_800AE494(p, (s32)arg0, (s32)(lbl_803BB998 + 8), (s32)(lbl_803BB998 + 0x1A), 1);
         }
         arg0->f98 = p;
-        p = fn_8001787C(0x48);
+        p = (Obj803F7620_f94 *)fn_8001787C(0x48);
         if (p != NULL) {
-            p = fn_800BC7FC(p, (s32)arg0, (s32)tex);
+            p = (Obj803F7620_f94 *)fn_800BC7FC(p, (s32)arg0, (s32)tex);
         }
         arg0->f258 = p;
         size = Swap32_B071C(gtp->f4) + Swap32_B071C(gtp->f8);
@@ -378,7 +374,7 @@ void fn_800E773C(Obj803F7620 *arg0) {
         f = ((T_fn_800E773C_f98 *)arg0->f98)->f4;
         if (f & 0x80000000) break;
         if ((f & 0x40000000) || !(f & 0x20000000)) goto fail;
-        f = ((T_fn_800E773C_f258 *)arg0->f258)->f4;
+        f = ((T_fn_800E773C_f98 *)arg0->f258)->f4;
         if (f & 0x80000000) break;
         if ((f & 0x40000000) || !(f & 0x20000000)) goto fail;
         fn_800BC29C((s32)arg0 + 0x1B8, arg0->fA0, 0);
@@ -415,7 +411,7 @@ static inline void CountActiveSlots(Obj803F7620 *self) {
     }
 }
 
-static inline void PlayUiSound105(void *self) {
+static inline void PlayUiSound105(Obj803F7620 *self) {
     M2C_UNK fn_8009497C(void *, s32, s32, f32 *);
     M2C_UNK fn_80094904(void *, s32, s32);
     s32 fn_80095D1C(s32);

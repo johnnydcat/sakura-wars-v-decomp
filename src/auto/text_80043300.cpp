@@ -67,7 +67,7 @@ extern s32 lbl_8056FDA0;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
-static inline void VBase4_v13(void *obj) { ((Obj803E5180V *)obj)->m80021C54(); }
+static inline void VBase4_v13(Obj803E5180V *obj) { obj->m80021C54(); }
 
 typedef void *Ret80022978;
 Ret80022978 fn_80022978(void *);
@@ -121,7 +121,7 @@ M2C_UNK fn_80043300(Obj803E5E38 *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
  found=(R_fn_8001FE80 *)fn_8001FE80(arg0->f8,ABDA_SWAP32(raw));
  raw=arg0->f2C->f8;
  if((s32)ABDA_SWAP32(raw)<found->f3C) {
- VBase4_v13(arg0); return (M2C_UNK)arg0;
+ VBase4_v13((Obj803E5180V *)arg0); return (M2C_UNK)arg0;
  }
  }
  }

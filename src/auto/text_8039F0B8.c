@@ -113,7 +113,7 @@ s32 fn_8039F23C(void) {
 
 void fn_8039F244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     int GXBegin(s32, s32, s32);
-    extern void *lbl_80570BEC;
+    extern T_lbl_80570BEC *lbl_80570BEC;
     s16 x0;
     s16 x1;
     s16 y0;
@@ -129,8 +129,8 @@ void fn_8039F244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     y1 = y0 + arg3;
     s0 = arg8;
     t0 = arg9;
-    s1 = arg8 + ((T_lbl_80570BEC *)lbl_80570BEC)->f10;
-    t1 = arg9 + ((T_lbl_80570BEC *)lbl_80570BEC)->f12;
+    s1 = arg8 + lbl_80570BEC->f10;
+    t1 = arg9 + lbl_80570BEC->f12;
     GXBegin(0x80, 0, 4);
 
     *(volatile s16 *) 0xCC008000 = x0;
@@ -178,11 +178,11 @@ void fn_8039F364(s32 arg0) {
     M2C_UNK GXInitTexObj(u8 *, s32, u16, u16, s32, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXInitTexObjLOD(u8 *, M2C_UNK, M2C_UNK, f32, f32, f32, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXLoadTexObj(u8 *, M2C_UNK);
-    extern void *lbl_80570BEC;
+    extern T_lbl_80570BEC *lbl_80570BEC;
     
     u8 obj[0x20];
 
-    GXInitTexObj(obj, arg0, ((T_lbl_80570BEC *)lbl_80570BEC)->f1E, ((T_lbl_80570BEC *)lbl_80570BEC)->f20, ((T_lbl_80570BEC *)lbl_80570BEC)->f18, 0, 0, 0);
+    GXInitTexObj(obj, arg0, lbl_80570BEC->f1E, lbl_80570BEC->f20, lbl_80570BEC->f18, 0, 0, 0);
     GXInitTexObjLOD(obj, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     GXLoadTexObj(obj, 0);
 }
@@ -192,15 +192,15 @@ void fn_8039F3DC(void) {
  M2C_UNK C_MTXOrtho(u8*,f32,f32,f32,f32,f32,f32);
  M2C_UNK PSMTXScale(void*,f32,f32,f32);
  f32 fn_8039C84C(); f32 fn_8039C854();
- extern void *lbl_80570BEC;
+ extern T_lbl_80570BEC *lbl_80570BEC;
  
  u8 sp68[0x40],sp38[0x30],sp8[0x30];
  f32 y, x;
  f32 width=fn_8039C84C();
  C_MTXOrtho(sp68,0.0f,fn_8039C854(),0.0f,width,0.0f,-100.0f);
  GXSetProjection(sp68,1);PSMTXIdentity(sp38);GXLoadPosMtxImm(sp38,0);GXSetCurrentMtx(0);GXSetZMode(1,7,1);
- y=1.0f/(f32)((T_lbl_80570BEC *)lbl_80570BEC)->f20;
- x=1.0f/(f32)((T_lbl_80570BEC *)lbl_80570BEC)->f1E;
+ y=1.0f/(f32)(lbl_80570BEC)->f20;
+ x=1.0f/(f32)(lbl_80570BEC)->f1E;
  PSMTXScale(sp8,x,y,1.0f);
  GXLoadTexMtxImm(sp8,30,1);GXSetNumTexGens(1);GXSetTexCoordGen2(0,1,4,30,0,125);
  GXSetNumChans(1);GXSetNumTevStages(1);GXSetTevOp(0,0);GXSetTevOrder(0,0,0,4);GXSetBlendMode(1,4,5,0);GXClearVtxDesc();
@@ -243,4 +243,4 @@ u8 lbl_803DF4E0[];
 s32 lbl_80570BE0 = 0;  /* 0x80570BE0 */
 s32 lbl_80570BE4 = 0;  /* 0x80570BE4 */
 s32 lbl_80570BE8 = 0;  /* 0x80570BE8 */
-void *lbl_80570BEC = 0;  /* 0x80570BEC */
+T_lbl_80570BEC *lbl_80570BEC = 0;  /* 0x80570BEC */

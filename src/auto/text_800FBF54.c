@@ -411,7 +411,7 @@ M2C_UNK fn_8036AEF4(s32,s32); f32 fn_8035FA74(s32);
 M2C_UNK fn_8039E750(void*,void*,void*); M2C_UNK fn_8039EBFC(void*,void*,s32);
 M2C_UNK fn_803A11D0(f32*,f32*,s32); M2C_UNK fn_801C19C8(void*,s32);
 Vec4f_ED64 oldpos,out,dir;
-u8 *base;
+u8 *base; Obj803F98F8 *self = (Obj803F98F8 *)arg0;
 struct {void **p;} list;
 u8 *p;
 s32 i;
@@ -420,7 +420,7 @@ u32 index; S801C19C8 *obj;
     T_fn_800FC6F0_entry *entry;
 f32 rate; u32 v3,v2,v1,v0;
 fn_803ABC68(arg0);
-p=(u8 *)((Obj803F98F8 *)arg0)->f4C;
+p=(u8 *)(self)->f4C;
 switch(((V_fn_800FC6F0_p *)p)->f94){
 case 1007:
 if(!((V_fn_800FC6F0_p *)p)->f21C)p=NULL;
@@ -447,13 +447,13 @@ else entry=(T_fn_800FC6F0_entry *)((u8*)table->f1C+index*12);
 if(entry){if(entry->f8 <= 2)p=NULL;else p=(u8*)entry->f0+80;}else p=NULL;
 }break;
 }
-fn_8036AEF4(((Obj80406E20 *)((Obj803F98F8 *)arg0)->f4C->f46C)->f1A8,((V_fn_800FC6F0_p *)p)->f4);
+fn_8036AEF4(((Obj80406E20 *)(self)->f4C->f46C)->f1A8,((V_fn_800FC6F0_p *)p)->f4);
 rate=((lbl_8056FFC8->f5C->f18&0xed00000)==0xed00000)?0.0f:lbl_8056FFC8->f50;
-((Obj803F98F8 *)arg0)->f88+=rate;
-if(((Obj803F98F8 *)arg0)->f88>=fn_8035FA74(((V_fn_800FC6F0_p *)p)->f4))((Obj803F98F8 *)arg0)->f88=0.0f;
+self->f88+=rate;
+if(self->f88>=fn_8035FA74(((V_fn_800FC6F0_p *)p)->f4))(self)->f88=0.0f;
 list.p=(void**)((u8*)lbl_8056FFBC+0xbb4);
 dir=sDir_800FC6F0;
-if(((Obj803F98F8 *)arg0)->f4C->f184)fn_8039E750(&dir,((Obj803F98F8 *)arg0)->f4C->f184,&dir);
+if(self->f4C->f184)fn_8039E750(&dir,self->f4C->f184,&dir);
 for(i=0;i<((u32)lbl_8056FFBC->fBB0);i++){
 obj=*list.p;
 oldpos.v[0]=obj->fBC;
@@ -464,18 +464,18 @@ if(dir.v[2]>0.800000012f)fn_8039EBFC(&out,(void*)&sTblA_800FC6F0[i],16);
 else if(dir.v[0]>0.8)fn_8039EBFC(&out,(void*)&sTblB_800FC6F0[i],16);
 else if(dir.v[0]<-0.8)fn_8039EBFC(&out,(void*)&sTblC_800FC6F0[i],16);
 else fn_8039EBFC(&out,(void*)&sTblD_800FC6F0[i],16);
-fn_803A11D0(out.v,out.v,(s32)(void *)((Obj803F98F8 *)arg0)->f4C->f46C+0xbc);
+fn_803A11D0(out.v,out.v,(s32)(void *)(self)->f4C->f46C+0xbc);
 obj=*list.p;
 obj->fBC=out.v[0];obj->fC0=out.v[1];obj->fC4=out.v[2];obj->fC8=out.v[3];
 obj->fA4|=0x2000000;obj->fB0|=0x40;
 list.p++;
 }
-obj=(S801C19C8 *)((Obj803F98F8 *)arg0)->f4C;
-if(obj && ((Obj803F98F8 *)arg0)->f8C>=0){
-switch(++((Obj803F98F8 *)arg0)->f8C){
+obj=(S801C19C8 *)(self)->f4C;
+if(obj && self->f8C>=0){
+switch(++self->f8C){
 case 15:fn_801C19C8(obj,6);break;
 case 45:fn_801C19C8(obj,6);break;
-case 80:fn_801C19C8(obj,6);((Obj803F98F8 *)arg0)->f8C=-1;break;
+case 80:fn_801C19C8(obj,6);self->f8C=-1;break;
 }
 }
 }

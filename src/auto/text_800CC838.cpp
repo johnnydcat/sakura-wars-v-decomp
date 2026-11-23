@@ -175,18 +175,18 @@ void fn_800CC904(Obj803ECDB8 *arg0) {
 }
 
 void fn_800CC95C(Obj803ECDB8 *arg0, void *unused) {
-u8 *p;
+Obj803ECDB8 *p;
 s32 i;
-u8 *q;
+Obj803ECDB8 *q;
 s32 j;
 Obj803DFE00V *obj;
-for(i=0,p=(u8*)arg0;i<11;i++,p+=4) {
-obj=((Obj803ECDB8 *)p)->f4C;
-if(obj) { delete obj; ((Obj803ECDB8 *)p)->f4C=0; }
+for(i=0,p=(Obj803ECDB8 *)((u8*)arg0);i<11;i++,p = (Obj803ECDB8 *)&p->f4) {
+obj=p->f4C;
+if(obj) { delete obj; p->f4C=0; }
 }
-for(j=0,q=(u8*)arg0;j<2;j++,q+=4) {
-obj=((Obj803ECDB8 *)q)->f40;
-if(obj) { delete obj; ((Obj803ECDB8 *)q)->f40=0; }
+for(j=0,q=(Obj803ECDB8 *)((u8*)arg0);j<2;j++,q = (Obj803ECDB8 *)&q->f4) {
+obj=q->f40;
+if(obj) { delete obj; q->f40=0; }
 }
 obj=arg0->f48;
 if(obj) { delete obj; arg0->f48=0; }
@@ -215,7 +215,7 @@ typedef struct V_fn_800CCB2C_arg0_f7C {
 } V_fn_800CCB2C_arg0_f7C;
 void fn_800CCB2C(Obj803ECDB8 *arg0) {
 extern void *lbl_8043B948[4];
-void *p; u32 flags; f32 dt;
+Obj803DFE00V *p; u32 flags; f32 dt;
 void *fn_8001787C(s32); void *fn_8000D760(s32);
 void *fn_80370FFC(void*,s32,s32);
 M2C_UNK fn_8000CD34(s32,s32,s32);
@@ -233,9 +233,9 @@ if(arg0->f7C) {
 arg0->f7C->m800074F8();
 arg0->f7C=0;
 }
-p=fn_8001787C(0x168);
-if(p) p=fn_800AEEC0(p,(s32)arg0,(s32)lbl_803B9E10,lbl_803ECCD8[arg0->f38],1,0,0);
-arg0->f7C=(Obj803DFE00V *)p;
+p=(Obj803DFE00V *)fn_8001787C(0x168);
+if(p) p=(Obj803DFE00V *)fn_800AEEC0(p,(s32)arg0,(s32)lbl_803B9E10,lbl_803ECCD8[arg0->f38],1,0,0);
+arg0->f7C=p;
 arg0->f34++;
 case 1:
 flags=((V_fn_800CCB2C_arg0_f7C *)arg0->f7C)->f4;
@@ -245,10 +245,10 @@ fn_800179FC((s32)arg0,(void *)lbl_803B9E24); goto failed;
 }
 arg0->f34++;
 case 2:
-p=arg0->f80;
+p=(Obj803DFE00V *)arg0->f80;
 if(!p) {
-p=fn_8000D760(0x48);
-if(p) p=fn_80370FFC(p,(s32)((V_fn_800CCB2C_arg0_f7C *)arg0->f7C)->f48,0);
+p=(Obj803DFE00V *)fn_8000D760(0x48);
+if(p) p=(Obj803DFE00V *)(fn_80370FFC(p,(s32)((V_fn_800CCB2C_arg0_f7C *)arg0->f7C)->f48,0));
 arg0->f80=(Obj80439350 *)p;
 break;
 }
@@ -301,13 +301,13 @@ M2C_UNK fn_80362980(void *); M2C_UNK fn_8039E28C();
 M2C_UNK fn_803629A8(void *,s32,s32);
 M2C_UNK fn_80362428(void *,s32,s32);
 M2C_UNK fn_80363074(void *); M2C_UNK fn_80362968(void *);
-extern void *lbl_805709A0;
+extern S800CCE88_mgr *lbl_805709A0;
 QuadVertex v[4];
 S800CCE88_mgr *mgr; void *state;
 u64 saved;
 if(arg0->f4&0x8000) {
 fn_8000FC28(); fn_8000FCF8();
-mgr=(S800CCE88_mgr *)lbl_805709A0;
+mgr=lbl_805709A0;
 fn_80362950(mgr); fn_80363004(mgr);
 saved=mgr->f120->f42;
 fn_80362BB0(mgr);

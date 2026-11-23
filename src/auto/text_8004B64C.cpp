@@ -19,16 +19,16 @@ typedef struct T_T_Obj803E64B8_2C_0 { T_T_Obj803E64B8_2C_0_MEMBERS } T_T_Obj803E
     f32 f14;
 typedef struct T_Obj803E64B8_2C { T_Obj803E64B8_2C_MEMBERS } T_Obj803E64B8_2C;
 /* Obj803E64B8: vtable lbl_803E64B8 (auto/text_8004B64C.c); ctor/dtor fn_8004B64C; alloc size 0x38 */
-#define Obj803E64B8_MEMBERS \
-    s32 f0; \
-    void *f4; \
-    u8 p8[0x14]; \
-    void *f1C; \
-    u8 p20[0xC]; \
-    T_Obj803E64B8_2C *f2C; \
-    struct Obj803E64B8_f30 *f30; \
+typedef struct Obj803E64B8 {
+    s32 f0;
+    void *f4;
+    u8 p8[0x14];
+    struct Obj803E64B8_f30 *f1C;
+    u8 p20[0xC];
+    T_Obj803E64B8_2C *f2C;
+    struct Obj803E64B8_f30 *f30;
     f32 f34;
-typedef struct Obj803E64B8 { Obj803E64B8_MEMBERS } Obj803E64B8;
+} Obj803E64B8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E64B8_f30 Obj803E64B8_f30;
 typedef struct T_fn_8004B8A0_arg0 T_fn_8004B8A0_arg0;
@@ -117,11 +117,11 @@ void *fn_8004B6DC(void *arg0, s32 arg1) {
 
 void fn_8004B734(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *fn_8004B64C(Obj803E64B8 *, void *, M2C_UNK, M2C_UNK);
-    void *ptr;
+    Obj803E64B8 *ptr;
 
-    ptr = (void *) fn_8001BB14(0x38);
+    ptr = (Obj803E64B8 *)fn_8001BB14(0x38);
     if (ptr != NULL) {
-        fn_8004B64C((Obj803E64B8 *)ptr, arg0, arg1, arg2);
+        fn_8004B64C(ptr, arg0, arg1, arg2);
     }
 }
 
@@ -132,7 +132,7 @@ s32 fn_8004B794(void) {
 void fn_8004B79C(Obj803E64B8 *arg0) {
     s32 fn_80022E70(void *);
 
-    arg0->f30 = (Obj803E64B8_f30 *)arg0->f1C;
+    arg0->f30 = arg0->f1C;
     while (arg0->f30 != NULL && fn_80022E70(arg0->f30) != 0) {
         arg0->f30 = arg0->f30->f1C;
     }

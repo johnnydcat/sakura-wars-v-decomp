@@ -34,7 +34,6 @@ typedef struct S803A3590 { S803A3590_MEMBERS } S803A3590;
 typedef struct T_fn_803A30BC_p T_fn_803A30BC_p;
 typedef struct T_fn_803A32C4_arg1 T_fn_803A32C4_arg1;
 typedef struct T_fn_803A3450_p T_fn_803A3450_p;
-typedef struct T_fn_803A3590_arg1 T_fn_803A3590_arg1;
 #define T_fn_803A30BC_p_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -52,12 +51,6 @@ struct T_fn_803A32C4_arg1 { T_fn_803A32C4_arg1_MEMBERS };
     s32 fD8; \
     u32 fDC;
 struct T_fn_803A3450_p { T_fn_803A3450_p_MEMBERS };
-#define T_fn_803A3590_arg1_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_fn_803A3590_arg1 { T_fn_803A3590_arg1_MEMBERS };
 
 static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
@@ -412,7 +405,7 @@ s32 fn_803A351C(V_fn_803A351C_arg0_a4 *arg0, u32 arg1) {
     return var_r31;
 }
 
-s32 fn_803A3590(S803A3590 *arg0, T_fn_803A3590_arg1 *arg1) {
+s32 fn_803A3590(S803A3590 *arg0, S803A3590 *arg1) {
     f32 v0;
     u32 u0;
     f32 v1;
@@ -444,7 +437,7 @@ s32 fn_803A3590(S803A3590 *arg0, T_fn_803A3590_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_803A3628(S803A3590 *arg0, T_fn_803A3590_arg1 *arg1) {
+s32 fn_803A3628(S803A3590 *arg0, S803A3590 *arg1) {
     f32 v0;
     u32 u0;
     f32 v1;

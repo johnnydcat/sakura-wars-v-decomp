@@ -48,7 +48,7 @@ typedef struct S80017C60 { S80017C60_MEMBERS } S80017C60;
     s32 f8; \
     s32 fC; \
     s32 f10; \
-    u8 p14[0x4]; \
+    s32 (*f14)(void); \
     s32 f18; \
     u32 f1C; \
     s32 f20; \
@@ -75,7 +75,7 @@ typedef struct S80017C60 { S80017C60_MEMBERS } S80017C60;
     f32 f74; \
     f32 f78; \
     s32 f7C; \
-    u8 p80[0x2EE0]; \
+    u8 f80[0x2EE0]; \
     s32 f2F60; \
     s32 f2F64; \
     s32 f2F68; \
@@ -287,7 +287,7 @@ void fn_80017DB8(S80017D64 *arg0) {
  M2C_UNK fn_8037A3FC(void*,s32,s32,s32);
  s32 fn_80010E2C(s32,s32);
  void TPLBind(void*);
- void fn_80018A4C(void*,S80017D64 *);
+ void fn_80018A4C(S80017D64 *,S80017D64 *);
  M2C_UNK fn_80019290(S80017D64 *,s32,s32);
  M2C_UNK HBMCreate(void*);
  void fn_80018AD0(S80017D64 *);
@@ -406,7 +406,7 @@ void fn_800182E4(S80017D64 *arg0) {
     extern s32 lbl_8056FCD8;
     extern s32 lbl_8056FCE0;
     
-    s32 fn_80019FEC(void); void fn_800189D0(S80017D64 *); void fn_80018B60(void*); void fn_800192D8(S80017D64 *);
+    s32 fn_80019FEC(void); void fn_800189D0(S80017D64 *); void fn_80018B60(S80017D64 *); void fn_800192D8(S80017D64 *);
     s32 fn_800BDBBC(void); void fn_800BDB70(void);
     s32 GetInstance__Q44nw4r3snd6detail9AxManagerFv(void); void SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(s32,s32,f32); void ClearEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBusi(s32,s32,s32);
     void GXSetTevKAlphaSel(s32,s32); void HBMDelete(void); void HBMDeleteSound(void); void HBMUpdateSound(void);
@@ -496,7 +496,7 @@ void fn_800182E4(S80017D64 *arg0) {
             case 2:                                 /* switch 1 */
                 HBMUpdateSound();
                 fn_80018B60(arg0);
-                if (HBMCalc((u8*)arg0 + 0x40) >= 0) {
+                if (HBMCalc(&arg0->f40) >= 0) {
                     OSReport((char*)lbl_803B7618 + 0x179, HBMGetSelectBtnNum());
                     OSReport((char*)lbl_803B7618 + 0x188, HBMIsReassignedControllers());
                     temp_r3_2 = HBMGetSelectBtnNum();
@@ -637,7 +637,7 @@ void fn_800189D0(S80017D64 *arg0) {
     M2C_UNK HBMSetAdjustFlag(s32);
     s32 temp_r6;
 
-    memset((u8 *) arg0 + 0x80, 0, 0x2C0);
+    memset(arg0->f80, 0, 0x2C0);
     temp_r6 = (s32) arg0 + 0x80;
     arg0->f40 = temp_r6;
     arg0->f50 = temp_r6 + 0xB0;
@@ -649,17 +649,13 @@ void fn_800189D0(S80017D64 *arg0) {
     HBMSetAdjustFlag(1);
 }
 
-void fn_80018A4C(void *arg0, S80017D64 *arg1);
+void fn_80018A4C(S80017D64 *arg0, S80017D64 *arg1);
 
-typedef struct V_fn_80018A4C_arg1 {
-    u8 p0[0x14];
-    s32 (*f14)(void);
-} V_fn_80018A4C_arg1;
-void fn_80018A4C(void *arg0,S80017D64 *arg1) {
+void fn_80018A4C(S80017D64 *arg0,S80017D64 *arg1) {
     s32 fn_80010E2C(s32, s32);
     s32 fn_80018AC8(void);
 
-    ((V_fn_80018A4C_arg1 *)arg1)->f14 = fn_80018AC8;
+    arg1->f14 = fn_80018AC8;
     arg1->f18 = 1;
     arg1->f20 = 0;
     arg1->f34 = 1.0f;
@@ -737,11 +733,11 @@ typedef struct V_fn_80018B60_p1_i_0x10__f40 {
     f32 f6C;
     f32 f70;
 } V_fn_80018B60_p1_i_0x10__f40;
-void fn_80018B60(void *arg0) {
+void fn_80018B60(S80017D64 *arg0) {
     s32 WPADProbe(s32, s32 *);
     s32 KPADRead(s32, void *, s32);
     s32 fn_80018DA0(s32, S80018CE8 *);
-    s32 fn_80018CE8(S80018CE8 *, void *, f32, f32);
+    s32 fn_80018CE8(S80018CE8 *, V_fn_80018B60_p1_i_0x10__f40 *, f32, f32);
     void VISetBlack(s32);
     void VIFlush(void);
     void *memcpy(void *, const void *, unsigned long);
@@ -762,8 +758,8 @@ void fn_80018B60(void *arg0) {
     pA = (u8 *) arg0 + 0x340;
     p1 = (u8 *) arg0;
     pB = (u8 *) arg0;
-    p2 = (u8 *) arg0 + 0x80;
-    p3 = (u8 *) arg0 + 0x44;
+    p2 = (u8 *)&arg0->f80;
+    p3 = (u8 *)&arg0->f44;
     for (i = 0; i < 4; i++) {
         ((V_fn_80018B60_p0_i_4 *)(p0 + i * 4))->f2F50 = WPADProbe(i, &sp8[i]);
         ((V_fn_80018B60_p1_i_0x10 *)(p1 + i * 0x10))->f4C = sp8[i];
@@ -816,9 +812,9 @@ f32 fn_80018CC0(f32 farg0, f32 farg1) {
     return var_f2;
 }
 
-s32 fn_80018CE8(S80018CE8 *arg0, void *arg1, f32 farg0, f32 farg1);
+s32 fn_80018CE8(S80018CE8 *arg0, V_fn_80018B60_p1_i_0x10__f40 *arg1, f32 farg0, f32 farg1);
 
-s32 fn_80018CE8(S80018CE8 *arg0, void *arg1, f32 farg0, f32 farg1) {
+s32 fn_80018CE8(S80018CE8 *arg0, V_fn_80018B60_p1_i_0x10__f40 *arg1, f32 farg0, f32 farg1) {
     f32 fn_80018CC0(f32, f32);
 
     f32 temp_f30;

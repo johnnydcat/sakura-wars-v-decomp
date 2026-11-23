@@ -25,7 +25,7 @@ typedef struct T_lbl_8056FF88 {
     u32 f4;
     u8 p8[0x7C];
     s32 f84;
-    void *f88;
+    Obj803DFE00V *f88;
     u8 p8C[0xC];
     void *f98;
 } T_lbl_8056FF88;
@@ -37,7 +37,6 @@ typedef struct T_lbl_8056FF88 {
 typedef struct Obj80404750_f2B0 { Obj80404750_f2B0_MEMBERS } Obj80404750_f2B0;
 /* Obj80404398: vtable lbl_80404398 (auto/text_8017C100.c) */
 #define Obj80404398_MEMBERS
-typedef struct Obj80404398 { u8 unused; } Obj80404398;
 /* Obj80404750: vtable lbl_80404750 (auto/text_8017C100.c) */
 #define Obj80404750_MEMBERS \
     void *f0; \
@@ -107,8 +106,11 @@ struct RefObj { T_fn_8017C1C4_obj_MEMBERS };
 struct T_8017C100_37 { T_8017C100_37_MEMBERS };
 /* Obj80404780: vtable lbl_80404780 (auto/text_8017C100.c) */
 #define Obj80404780_MEMBERS
-typedef struct Obj80404780 { u8 unused; } Obj80404780;
-extern u32 lbl_80404398[0xEE];
+/* a pointer-to-member constant as its three words {this offset, vtable slot (-1: not virtual), function} */
+typedef union PtmfConst { struct { u32 a, b, c; } words; Pmf fn; } PtmfConst;
+/* one record of the script command table lbl_80404398 */
+typedef struct SlgCommand8017C100 { u32 tag; u32 argc; PtmfConst method; const char *name; u32 end; } SlgCommand8017C100;
+extern SlgCommand8017C100 lbl_80404398[34];
 extern void *lbl_80404750[0xC];
 
 static inline s32 AnyPendingSlots8017E0D8(void **slots) {
@@ -132,9 +134,9 @@ struct VSlotObj {
     virtual void v0C(s32);
 };
 
-typedef struct {
-    u8 pad[4];
-    void *field;
+typedef struct Inner_80178FB4 {
+    u8 p0[0x4];
+    Obj80404750_f2B0 *field;
 } Inner_80178FB4;
 typedef struct {
     u8 pad0[0x29C];
@@ -142,12 +144,12 @@ typedef struct {
     u8 pad1[0xC];
     void *field2B0;
 } Obj_80178FB4;
-typedef struct {
+typedef struct Obj_8017E8B0 {
     void *vt;
-    u8 pad[0x2BC];
+    u8 p4[0x2BC];
     void *subVt;
-    u8 pad2[0x1C];
-    void *child;
+    u8 p2C4[0x1C];
+    Obj803DFE00V *child;
 } Obj_8017E8B0;
 
 void *fn_8017C110(s32 arg0) {
@@ -172,7 +174,7 @@ void *fn_8017C110(s32 arg0) {
         temp_r3->f2B0 = 0;
         fn_8019A248((s32) temp_r3 + 0x2C0, arg0);
         temp_r3->f0 = lbl_80404750;
-        temp_r3->f2C0 = (char *) lbl_80404750 + 0x1C;
+        temp_r3->f2C0 = &lbl_80404750[7];
     }
     return temp_r3;
 }
@@ -1358,18 +1360,18 @@ extern T_lbl_8056FFC8 *lbl_8056FFC8;
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 extern s32 lbl_8056F520;
  extern const char lbl_803C1AC0[];
-void **slots; Variant b,a;Obj803ECB10 *p;
+void **slots; Variant b,a;Obj803DFE00V *p;
     RefObj *obj; s32 count,busy; f32 dt;
 switch(arg0->f2D8){
 case 0:
 busy=AnyPendingSlots8017E0D8(lbl_8044AE00);
 if(busy)break;
-p=(Obj803ECB10 *)fn_8001787C(200);if(p)p=(Obj803ECB10 *)fn_800C83A8(p,lbl_8056FFC8->f5C,0,0,0);
-arg0->f2E0=p;if(!p)break;
+p=(Obj803DFE00V *)fn_8001787C(200);if(p)p=(Obj803DFE00V *)fn_800C83A8(p,lbl_8056FFC8->f5C,0,0,0);
+arg0->f2E0=(Obj803ECB10 *)p;if(!p)break;
 ((VSlotObj *)&arg0->f2C0)->v0C(0x55);
 lbl_8056F520=0;arg0->f2D8++;
 case 1:
-p=(Obj803ECB10 *)arg0->f2E0;
+p=(Obj803DFE00V *)arg0->f2E0;
 if(!(p->f4&0x20000000))break;
 fn_800C9F20(p,5,-1);arg0->f2D8++;
 case 2:
@@ -1380,12 +1382,12 @@ fn_800C9F70(arg0->f2E0);
 if(lbl_8056FFBC->f3C!=-1){fn_80011F34(lbl_8056FFBC->f3C,0.0f,1.0f);arg0->f2DC=30.0f;}
 arg0->f2D8++;
 case 3:
-p=(Obj803ECB10 *)arg0->f2E0;if(p->f4&0x80000000)break;
+p=(Obj803DFE00V *)arg0->f2E0;if(p->f4&0x80000000)break;
 if(arg0->f2DC>0.0f){
 if((lbl_8056FFC8->f5C->f18&0x0ED00000)==0x0ED00000){dt=0.0f;}else dt=lbl_8056FFC8->f50;
 arg0->f2DC-=dt;return;
 }
-if(p){((Obj803DFE00V*)p)->m800074F8();arg0->f2E0=0;}
+if(p){p->m800074F8();arg0->f2E0=0;}
 if(lbl_8056FFBC->f3C!=-1){fn_80011E6C(lbl_8056FFBC->f3C);fn_80011F40(1.0f);}
 if(fn_800D98EC()==0){fn_8000ED4C(lbl_803C1AC0+0x28,lbl_803C1AC0+0x3A,0x4F1);*(s32*)0=-1;}
 if(arg0->f2D4==0){
@@ -1393,7 +1395,7 @@ a.obj=(RefObj *)0;a.value.i=2;a.type=0;fn_800A6BDC(1,5,&a);
 if(&a.obj!=NULL){obj=(RefObj *)a.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)fn_8037D0E8(obj,0);}}
 fn_800160A8(fn_800160C8());
 }else if((u32)arg0->f2D4==1)fn_800160A8(1);
-p=(Obj803ECB10 *)fn_800A6B60();p->f18|=0x0EF08000;
+p=(Obj803DFE00V *)fn_800A6B60();p->f18|=0x0EF08000;
 fn_8001595C();lbl_8056F520=1;
 b.obj=(RefObj *)0;b.value.i=1;b.type=0;
 if(b.obj!=NULL){if(--b.obj->f8==0)fn_8037D0E8(0,0);}b.obj=(RefObj *)0;
@@ -1458,8 +1460,8 @@ case 0:
 a.obj=0; a.value.i=1; a.type=0;
 fn_800A6BDC(1,5,&a);
 if(&a.obj!=NULL) {obj=(RefObj *)a.obj; if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)fn_8037D0E8(obj,0);}}
-p=(Obj803DFE00V *)lbl_8056FF88->f88;
-if(p) {p->m800074F8();lbl_8056FF88->f88=NULL;}
+p=lbl_8056FF88->f88;
+if(p) {p->m800074F8();lbl_8056FF88->f88=0;}
 p=(Obj803DFE00V *)fn_8001787C(0xB4);
 if(p) {sub=(void*)lbl_8056FF88; if(sub)sub=(u8*)sub+0x34; p=(Obj803DFE00V *)fn_801C1D1C(p,lbl_8056FF88->f84,sub);}
 lbl_8056FF88->f88=p;
@@ -1524,12 +1526,12 @@ void *fn_8017E8B0(Obj80404750 *arg0, s32 arg1) {
     Inner_80178FB4 *temp;
 
     if (arg0 != NULL) {
-        child = (Obj803DFE00V *) p->child;
+        child = p->child;
         p->vt = lbl_80404750;
-        p->subVt = (char *) lbl_80404750 + 0x1C;
+        p->subVt = &lbl_80404750[7];
         if (child != NULL) {
             child->m800074F8();
-            p->child = NULL;
+            p->child = 0;
         }
         fn_8019A2F0(&p->subVt, 0);
         if (arg0 != NULL) {
@@ -1545,7 +1547,7 @@ void *fn_8017E8B0(Obj80404750 *arg0, s32 arg1) {
             }
             temp = (Inner_80178FB4 *)&arg0->f29C;
             if ((temp != NULL) && (&temp->field)) {
-                obj = (Obj80404750_f2B0 *)temp->field;
+                obj = temp->field;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
@@ -1600,115 +1602,114 @@ extern void fn_8019A3D0();
 /* fn_8017EA44 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table lbl_80404398
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x80404398, as the game has it; mwcc reaches it all from one base, so it is defined here. */
-typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 
 #pragma readonly_strings on
-u32 lbl_80404398[0xEE] = { /* 34 records of 7 words: {tag, n, ptmf (3 words, filled by fn_8017EA44), name, 0} */
-    0x40000000, 0x00000001, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysEndSlg", 0x00000000,
-    0x40010000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysIsOpenSelectStartMenu", 0x00000000,
-    0x40020800, 0x0000000A, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysSelectStartPoint", 0x00000000,
-    0x40030800, 0x00000001, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysStartBattle", 0x00000000,
-    0x40040000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysEndBattle", 0x00000000,
-    0x40050000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysExecEvent", 0x00000000,
-    0x40060000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysStartEvent", 0x00000000,
-    0x40070000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysEndEvent", 0x00000000,
-    0x40080000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysIsEvent", 0x00000000,
-    0x40090000, 0x00000001, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysGetEventExecNum", 0x00000000,
-    0x400A0000, 0x00000001, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysCheckState", 0x00000000,
-    0x400B0000, 0x00000001, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysSwitchMemoryPattern", 0x00000000,
-    0x400C0000, 0x00000006, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysRealSwap", 0x00000000,
-    0x400D0000, 0x00000001, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysHotSwapGarden", 0x00000000,
-    0x400E0000, 0x00000001, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysHotSwapMap", 0x00000000,
-    0x400F0000, 0x00000001, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysHotSwapCollision", 0x00000000,
-    0x40100000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysGetGlobalTurnNum", 0x00000000,
-    0x40110000, 0x00000001, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysFadeOut", 0x00000000,
-    0x40120000, 0x00000001, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysFadeIn", 0x00000000,
-    0x40130000, 0x00000001, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysWaitTime", 0x00000000,
-    0x40140000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysGarbageCollect", 0x00000000,
-    0x40150000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysGetBattleCategory", 0x00000000,
-    0x40160000, 0x00000001, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysSetBattleCategory", 0x00000000,
-    0x40170000, 0x00000001, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysAddEventExecNum", 0x00000000,
-    0x40180000, 0x00000001, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysFlagGet", 0x00000000,
-    0x40190000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysFlagSet", 0x00000000,
-    0x401A0800, 0x00000006, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysPolyFade", 0x00000000,
-    0x401B0000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysGetFieldNo", 0x00000000,
-    0x401C0000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysDisableEventBoot", 0x00000000,
-    0x401D0000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysContinue", 0x00000000,
-    0x401E0000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysSaveUnitSysSuspendParam", 0x00000000,
-    0x401F0000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysLoadUnitSysSuspendParam", 0x00000000,
-    0x40200000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysStartEventBootCheck", 0x00000000,
-    0x7FFF0000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+SlgCommand8017C100 lbl_80404398[34] = { /* 34 records {tag, argument count, method (filled by fn_8017EA44), name, 0} */
+    { 0x40000000, 1, { { 0, 0, 0 } }, "slgSysEndSlg", 0 },
+    { 0x40010000, 0, { { 0, 0, 0 } }, "slgSysIsOpenSelectStartMenu", 0 },
+    { 0x40020800, 10, { { 0, 0, 0 } }, "slgSysSelectStartPoint", 0 },
+    { 0x40030800, 1, { { 0, 0, 0 } }, "slgSysStartBattle", 0 },
+    { 0x40040000, 0, { { 0, 0, 0 } }, "slgSysEndBattle", 0 },
+    { 0x40050000, 2, { { 0, 0, 0 } }, "slgSysExecEvent", 0 },
+    { 0x40060000, 0, { { 0, 0, 0 } }, "slgSysStartEvent", 0 },
+    { 0x40070000, 0, { { 0, 0, 0 } }, "slgSysEndEvent", 0 },
+    { 0x40080000, 0, { { 0, 0, 0 } }, "slgSysIsEvent", 0 },
+    { 0x40090000, 1, { { 0, 0, 0 } }, "slgSysGetEventExecNum", 0 },
+    { 0x400A0000, 1, { { 0, 0, 0 } }, "slgSysCheckState", 0 },
+    { 0x400B0000, 1, { { 0, 0, 0 } }, "slgSysSwitchMemoryPattern", 0 },
+    { 0x400C0000, 6, { { 0, 0, 0 } }, "slgSysRealSwap", 0 },
+    { 0x400D0000, 1, { { 0, 0, 0 } }, "slgSysHotSwapGarden", 0 },
+    { 0x400E0000, 1, { { 0, 0, 0 } }, "slgSysHotSwapMap", 0 },
+    { 0x400F0000, 1, { { 0, 0, 0 } }, "slgSysHotSwapCollision", 0 },
+    { 0x40100000, 0, { { 0, 0, 0 } }, "slgSysGetGlobalTurnNum", 0 },
+    { 0x40110000, 1, { { 0, 0, 0 } }, "slgSysFadeOut", 0 },
+    { 0x40120000, 1, { { 0, 0, 0 } }, "slgSysFadeIn", 0 },
+    { 0x40130000, 1, { { 0, 0, 0 } }, "slgSysWaitTime", 0 },
+    { 0x40140000, 0, { { 0, 0, 0 } }, "slgSysGarbageCollect", 0 },
+    { 0x40150000, 0, { { 0, 0, 0 } }, "slgSysGetBattleCategory", 0 },
+    { 0x40160000, 1, { { 0, 0, 0 } }, "slgSysSetBattleCategory", 0 },
+    { 0x40170000, 1, { { 0, 0, 0 } }, "slgSysAddEventExecNum", 0 },
+    { 0x40180000, 1, { { 0, 0, 0 } }, "slgSysFlagGet", 0 },
+    { 0x40190000, 2, { { 0, 0, 0 } }, "slgSysFlagSet", 0 },
+    { 0x401A0800, 6, { { 0, 0, 0 } }, "slgSysPolyFade", 0 },
+    { 0x401B0000, 0, { { 0, 0, 0 } }, "slgSysGetFieldNo", 0 },
+    { 0x401C0000, 0, { { 0, 0, 0 } }, "slgSysDisableEventBoot", 0 },
+    { 0x401D0000, 0, { { 0, 0, 0 } }, "slgSysContinue", 0 },
+    { 0x401E0000, 0, { { 0, 0, 0 } }, "slgSysSaveUnitSysSuspendParam", 0 },
+    { 0x401F0000, 0, { { 0, 0, 0 } }, "slgSysLoadUnitSysSuspendParam", 0 },
+    { 0x40200000, 0, { { 0, 0, 0 } }, "slgSysStartEventBootCheck", 0 },
+    { 0x7FFF0000, 0, { { 0, 0, 0 } }, 0, 0 },
 };
 void *lbl_80404750[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_8017E8B0), (void *)fn_8017E9C8, (void *)fn_8008CA08, (void *)fn_8009C750, (void *)fn_8009CB30, (void *)0x00000000, (void *)0x00000000, (void *)fn_8017EEB8, (void *)fn_8019A3D0, (void *)fn_800F0240 };
 void *lbl_80404780[0xA] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_8017E9E8), (void *)((void (*)())fn_8017E9DC), (void *)((void (*)())fn_8017C110), (void *)0x00000000, (void *)0x00000000, (void *)fn_8017EEB0, (void *)fn_8019A3D0, (void *)fn_800F0240 };
-static PtmfConst lbl_80404398_ptmf410 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C1C4 };
-static PtmfConst lbl_80404398_ptmf41C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C2BC };
-static PtmfConst lbl_80404398_ptmf428 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C350 };
-static PtmfConst lbl_80404398_ptmf434 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C3E4 };
-static PtmfConst lbl_80404398_ptmf440 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C554 };
-static PtmfConst lbl_80404398_ptmf44C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C630 };
-static PtmfConst lbl_80404398_ptmf458 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C7CC };
-static PtmfConst lbl_80404398_ptmf464 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C928 };
-static PtmfConst lbl_80404398_ptmf470 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CA90 };
-static PtmfConst lbl_80404398_ptmf47C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CB34 };
-static PtmfConst lbl_80404398_ptmf488 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CD04 };
-static PtmfConst lbl_80404398_ptmf494 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CDEC };
-static PtmfConst lbl_80404398_ptmf4A0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CFB0 };
-static PtmfConst lbl_80404398_ptmf4AC = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D240 };
-static PtmfConst lbl_80404398_ptmf4B8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D334 };
-static PtmfConst lbl_80404398_ptmf4C4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D428 };
-static PtmfConst lbl_80404398_ptmf4D0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D4C0 };
-static PtmfConst lbl_80404398_ptmf4DC = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D564 };
-static PtmfConst lbl_80404398_ptmf4E8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D6BC };
-static PtmfConst lbl_80404398_ptmf4F4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D814 };
-static PtmfConst lbl_80404398_ptmf500 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D954 };
-static PtmfConst lbl_80404398_ptmf50C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D9FC };
-static PtmfConst lbl_80404398_ptmf518 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017DAA0 };
-static PtmfConst lbl_80404398_ptmf524 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CC28 };
-static PtmfConst lbl_80404398_ptmf530 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017DB80 };
-static PtmfConst lbl_80404398_ptmf53C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017DC74 };
-static PtmfConst lbl_80404398_ptmf548 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017DD8C };
-static PtmfConst lbl_80404398_ptmf554 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017DFA0 };
-static PtmfConst lbl_80404398_ptmf560 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E044 };
-static PtmfConst lbl_80404398_ptmf56C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E0D8 };
-static PtmfConst lbl_80404398_ptmf578 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E4C8 };
-static PtmfConst lbl_80404398_ptmf584 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E66C };
-static PtmfConst lbl_80404398_ptmf590 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E810 };
+static PtmfConst lbl_80404398_ptmf410 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C1C4 } };
+static PtmfConst lbl_80404398_ptmf41C = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C2BC } };
+static PtmfConst lbl_80404398_ptmf428 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C350 } };
+static PtmfConst lbl_80404398_ptmf434 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C3E4 } };
+static PtmfConst lbl_80404398_ptmf440 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C554 } };
+static PtmfConst lbl_80404398_ptmf44C = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C630 } };
+static PtmfConst lbl_80404398_ptmf458 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C7CC } };
+static PtmfConst lbl_80404398_ptmf464 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C928 } };
+static PtmfConst lbl_80404398_ptmf470 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CA90 } };
+static PtmfConst lbl_80404398_ptmf47C = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CB34 } };
+static PtmfConst lbl_80404398_ptmf488 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CD04 } };
+static PtmfConst lbl_80404398_ptmf494 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CDEC } };
+static PtmfConst lbl_80404398_ptmf4A0 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CFB0 } };
+static PtmfConst lbl_80404398_ptmf4AC = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D240 } };
+static PtmfConst lbl_80404398_ptmf4B8 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D334 } };
+static PtmfConst lbl_80404398_ptmf4C4 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D428 } };
+static PtmfConst lbl_80404398_ptmf4D0 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D4C0 } };
+static PtmfConst lbl_80404398_ptmf4DC = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D564 } };
+static PtmfConst lbl_80404398_ptmf4E8 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D6BC } };
+static PtmfConst lbl_80404398_ptmf4F4 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D814 } };
+static PtmfConst lbl_80404398_ptmf500 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D954 } };
+static PtmfConst lbl_80404398_ptmf50C = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D9FC } };
+static PtmfConst lbl_80404398_ptmf518 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017DAA0 } };
+static PtmfConst lbl_80404398_ptmf524 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CC28 } };
+static PtmfConst lbl_80404398_ptmf530 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017DB80 } };
+static PtmfConst lbl_80404398_ptmf53C = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017DC74 } };
+static PtmfConst lbl_80404398_ptmf548 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017DD8C } };
+static PtmfConst lbl_80404398_ptmf554 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017DFA0 } };
+static PtmfConst lbl_80404398_ptmf560 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E044 } };
+static PtmfConst lbl_80404398_ptmf56C = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E0D8 } };
+static PtmfConst lbl_80404398_ptmf578 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E4C8 } };
+static PtmfConst lbl_80404398_ptmf584 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E66C } };
+static PtmfConst lbl_80404398_ptmf590 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E810 } };
 
 void fn_8017EA44(void) {
-    *(Pmf *)((u8 *)lbl_80404398 + 0x8) = *(Pmf *)&lbl_80404398_ptmf410;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x24) = *(Pmf *)&lbl_80404398_ptmf41C;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x40) = *(Pmf *)&lbl_80404398_ptmf428;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x5C) = *(Pmf *)&lbl_80404398_ptmf434;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x78) = *(Pmf *)&lbl_80404398_ptmf440;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x94) = *(Pmf *)&lbl_80404398_ptmf44C;
-    *(Pmf *)((u8 *)lbl_80404398 + 0xB0) = *(Pmf *)&lbl_80404398_ptmf458;
-    *(Pmf *)((u8 *)lbl_80404398 + 0xCC) = *(Pmf *)&lbl_80404398_ptmf464;
-    *(Pmf *)((u8 *)lbl_80404398 + 0xE8) = *(Pmf *)&lbl_80404398_ptmf470;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x104) = *(Pmf *)&lbl_80404398_ptmf47C;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x120) = *(Pmf *)&lbl_80404398_ptmf488;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x13C) = *(Pmf *)&lbl_80404398_ptmf494;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x158) = *(Pmf *)&lbl_80404398_ptmf4A0;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x174) = *(Pmf *)&lbl_80404398_ptmf4AC;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x190) = *(Pmf *)&lbl_80404398_ptmf4B8;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x1AC) = *(Pmf *)&lbl_80404398_ptmf4C4;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x1C8) = *(Pmf *)&lbl_80404398_ptmf4D0;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x1E4) = *(Pmf *)&lbl_80404398_ptmf4DC;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x200) = *(Pmf *)&lbl_80404398_ptmf4E8;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x21C) = *(Pmf *)&lbl_80404398_ptmf4F4;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x238) = *(Pmf *)&lbl_80404398_ptmf500;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x254) = *(Pmf *)&lbl_80404398_ptmf50C;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x270) = *(Pmf *)&lbl_80404398_ptmf518;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x28C) = *(Pmf *)&lbl_80404398_ptmf524;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x2A8) = *(Pmf *)&lbl_80404398_ptmf530;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x2C4) = *(Pmf *)&lbl_80404398_ptmf53C;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x2E0) = *(Pmf *)&lbl_80404398_ptmf548;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x2FC) = *(Pmf *)&lbl_80404398_ptmf554;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x318) = *(Pmf *)&lbl_80404398_ptmf560;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x334) = *(Pmf *)&lbl_80404398_ptmf56C;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x350) = *(Pmf *)&lbl_80404398_ptmf578;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x36C) = *(Pmf *)&lbl_80404398_ptmf584;
-    *(Pmf *)((u8 *)lbl_80404398 + 0x388) = *(Pmf *)&lbl_80404398_ptmf590;
+    lbl_80404398[0].method.fn = lbl_80404398_ptmf410.fn;
+    lbl_80404398[1].method.fn = lbl_80404398_ptmf41C.fn;
+    lbl_80404398[2].method.fn = lbl_80404398_ptmf428.fn;
+    lbl_80404398[3].method.fn = lbl_80404398_ptmf434.fn;
+    lbl_80404398[4].method.fn = lbl_80404398_ptmf440.fn;
+    lbl_80404398[5].method.fn = lbl_80404398_ptmf44C.fn;
+    lbl_80404398[6].method.fn = lbl_80404398_ptmf458.fn;
+    lbl_80404398[7].method.fn = lbl_80404398_ptmf464.fn;
+    lbl_80404398[8].method.fn = lbl_80404398_ptmf470.fn;
+    lbl_80404398[9].method.fn = lbl_80404398_ptmf47C.fn;
+    lbl_80404398[10].method.fn = lbl_80404398_ptmf488.fn;
+    lbl_80404398[11].method.fn = lbl_80404398_ptmf494.fn;
+    lbl_80404398[12].method.fn = lbl_80404398_ptmf4A0.fn;
+    lbl_80404398[13].method.fn = lbl_80404398_ptmf4AC.fn;
+    lbl_80404398[14].method.fn = lbl_80404398_ptmf4B8.fn;
+    lbl_80404398[15].method.fn = lbl_80404398_ptmf4C4.fn;
+    lbl_80404398[16].method.fn = lbl_80404398_ptmf4D0.fn;
+    lbl_80404398[17].method.fn = lbl_80404398_ptmf4DC.fn;
+    lbl_80404398[18].method.fn = lbl_80404398_ptmf4E8.fn;
+    lbl_80404398[19].method.fn = lbl_80404398_ptmf4F4.fn;
+    lbl_80404398[20].method.fn = lbl_80404398_ptmf500.fn;
+    lbl_80404398[21].method.fn = lbl_80404398_ptmf50C.fn;
+    lbl_80404398[22].method.fn = lbl_80404398_ptmf518.fn;
+    lbl_80404398[23].method.fn = lbl_80404398_ptmf524.fn;
+    lbl_80404398[24].method.fn = lbl_80404398_ptmf530.fn;
+    lbl_80404398[25].method.fn = lbl_80404398_ptmf53C.fn;
+    lbl_80404398[26].method.fn = lbl_80404398_ptmf548.fn;
+    lbl_80404398[27].method.fn = lbl_80404398_ptmf554.fn;
+    lbl_80404398[28].method.fn = lbl_80404398_ptmf560.fn;
+    lbl_80404398[29].method.fn = lbl_80404398_ptmf56C.fn;
+    lbl_80404398[30].method.fn = lbl_80404398_ptmf578.fn;
+    lbl_80404398[31].method.fn = lbl_80404398_ptmf584.fn;
+    lbl_80404398[32].method.fn = lbl_80404398_ptmf590.fn;
 }
 
 /* ---- moved from auto/text_8017EEB0.c (functions 0x8017EEB0-0x8017EEC0: same original file) ---- */

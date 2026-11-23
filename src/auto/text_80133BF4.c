@@ -30,8 +30,6 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_80133BF4_var_r3 T_fn_80133BF4_var_r3;
-typedef struct T_fn_80133DC0_entry T_fn_80133DC0_entry;
-typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x68]; \
     struct Obj803EC3F8 *f68;
@@ -52,18 +50,6 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
     u8 p8[0x1]; \
     u8 f9;
 struct T_fn_80133BF4_var_r3 { T_fn_80133BF4_var_r3_MEMBERS };
-#define T_fn_80133DC0_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_80133DC0_entry { T_fn_80133DC0_entry_MEMBERS };
-#define T_SelValue8013AC4C_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
 
 extern void *lbl_803FF710[];
 extern void *lbl_803FF764[];
@@ -244,7 +230,7 @@ void fn_80133DC0(Obj803FF764 *arg0,s32 arg1) {
  u32 fn_801B2D10(void *,s32);
  void *fn_801B3700(void *,s32,s32,s32);
  extern s32 lbl_8056FFBC;
- Obj803EC3F8 *temp; T_fn_80133DC0_entry *entry;
+ Obj803EC3F8 *temp; T_fn_80133BF4_var_r3 *entry;
  u32 index;
  s32 value;
  fn_801BC2B8(arg0,arg1);
@@ -261,7 +247,7 @@ void fn_80133DC0(Obj803FF764 *arg0,s32 arg1) {
  index=fn_801B2D10(arg0,0x43);
  temp=arg0->f21C;
  if(index>=temp->f18->f8) entry=NULL;
- else entry=(T_fn_80133DC0_entry *)(temp->f1C+index*12);
+ else entry=(T_fn_80133BF4_var_r3 *)(temp->f1C+index*12);
  if(entry) {
  if(!entry->f9) value=0;
  else value=entry->f4;
@@ -390,7 +376,7 @@ void fn_8013416C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void * fn_801343E4(void *arg0);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80133BF4 *owner, s32 id, s32 variant) {
-    T_SelValue8013AC4C_entry *entry;
+    T_fn_80133BF4_var_r3 *entry;
     u32 index;
     Obj803EC3F8 *table;
 
@@ -398,7 +384,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80133BF4 *owner, s32 id, s
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
-    else entry = (T_SelValue8013AC4C_entry *)(table->f1C + index * 12);
+    else entry = (T_fn_80133BF4_var_r3 *)(table->f1C + index * 12);
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;

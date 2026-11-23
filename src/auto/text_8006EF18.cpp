@@ -142,7 +142,7 @@ void fn_8006F0B0(Obj803E7C28 *arg0) {
  void fn_8037D0E8(void*,s32); void *fn_8037EDD0(void*,void*,u32);
   extern void *lbl_8056FC10;
  s32 sp28,sp24; void *sp20,*sp1C; s32 sp18; u32 sp14,sp10,spC,sp8;
- u8 *base=((u8 *)lbl_803E7AE8); s32 flag1,flag2; void *obj;
+ u8 *base=((u8 *)lbl_803E7AE8); s32 flag1,flag2; Obj803EC2F0 *obj;
     void *str;
     Obj803EC2F0 *p;
     void *q;
@@ -161,14 +161,14 @@ void fn_8006F0B0(Obj803E7C28 *arg0) {
  ((Obj80406E20V*)p)->m800074F8();
  arg0->f98=0; }
  if((arg0->f4&0x8000) && arg0->f94==arg0->f38) {sp24=0;fn_8009429C(arg0,&sp24);break;}
- flag1=0;flag2=0;obj=fn_8001787C(0x168);
+ flag1=0;flag2=0;obj=(Obj803EC2F0 *)fn_8001787C(0x168);
  if(obj) {
  fn_8008EE00(&sp20,7,arg0->f38);flag1=1;
  if(sp20) str=(u8*)sp20+12; else str=lbl_8056FC10;
  fn_8008F074(&sp1C,7);flag2=1;
- obj=fn_800AEEC0(obj,arg0,sp1C?(u8*)sp1C+12:lbl_8056FC10,str,0,0,0);
+ obj=(Obj803EC2F0 *)fn_800AEEC0(obj,arg0,sp1C?(u8*)sp1C+12:lbl_8056FC10,str,0,0,0);
  }
- arg0->f98=(Obj803EC2F0 *)obj;
+ arg0->f98=obj;
  if(flag2) {p=(Obj803EC2F0 *)sp1C;if(p && --p->f8==0)fn_8037D0E8(p,0);}
  if(flag1) {p=(Obj803EC2F0 *)sp20;if(p && --p->f8==0)fn_8037D0E8(p,0);}
  arg0->f58++;
@@ -275,7 +275,7 @@ s32 fn_8006F64C(Obj803E7C28 *arg0, T_fn_8006F64C_arg1 *arg1, s32 arg2, s32 arg3)
     void fn_8000ED4C(void *, ...);
     s32 fn_8006F7E4(s32 *, s32);
 
-    u8 *base;
+    T_fn_8006F64C_base *base;
     s32 *table;
     s32 hi;
     s32 lo;
@@ -291,9 +291,9 @@ s32 fn_8006F64C(Obj803E7C28 *arg0, T_fn_8006F64C_arg1 *arg1, s32 arg2, s32 arg3)
     }
     raw = arg1->f8;
     lo = 0;
-    base = (u8 *) arg1 + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
-    table = (s32 *) (base + ((T_fn_8006F64C_base *)base)->f4);
-    hi = ((T_fn_8006F64C_base *)base)->f0 - 1;
+    base = (T_fn_8006F64C_base *)((u8 *) arg1 + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
+    table = (s32 *) (((u8 *)base) + base->f4);
+    hi = base->f0 - 1;
     mid = (hi + lo) / 2;
     while (lo <= hi && arg2 != (id = table[mid * 2])) {
         if (id > arg2) {
@@ -310,7 +310,7 @@ s32 fn_8006F64C(Obj803E7C28 *arg0, T_fn_8006F64C_arg1 *arg1, s32 arg2, s32 arg3)
         arg0->f4 = 0;
         return 0;
     }
-    arg0->f0 = (s32)(base + table[mid * 2 + 1]);
+    arg0->f0 = (s32)(((u8 *)base) + table[mid * 2 + 1]);
     arg0->f4 = 0;
     if (arg3 > 0) {
         fn_8006F7E4((s32 *)arg0, arg3);

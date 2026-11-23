@@ -100,11 +100,11 @@ void *fn_800436A0(void *arg0, s32 arg1) {
 
 void fn_800436F8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80043650(Obj803E5E78 *, void *, M2C_UNK, M2C_UNK);
-    void *ptr;
+    Obj803E5E78 *ptr;
 
-    ptr = (void *) fn_8001BB14(0x34);
+    ptr = (Obj803E5E78 *)fn_8001BB14(0x34);
     if (ptr != NULL) {
-        fn_80043650((Obj803E5E78 *)ptr, arg0, arg1, arg2);
+        fn_80043650(ptr, arg0, arg1, arg2);
     }
 }
 
@@ -146,7 +146,7 @@ void fn_80043760(Obj803E5E78 *arg0) {
     q2->fB8 = w;
     raw = *arg0->f2C;
     if (((raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 0) {
-        ((Obj803E5E78_f28 *)arg0->f28)->f58 |= 1;
+        (arg0->f28)->f58 |= 1;
     }
 }
 

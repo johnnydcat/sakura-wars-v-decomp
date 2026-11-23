@@ -23,9 +23,9 @@ typedef struct S800B193C { S800B193C_MEMBERS } S800B193C;
     struct Obj803EC370_f34 *f34; \
     s32 f38; \
     s32 f3C; \
-    u8 p40[0x8C]; \
+    u8 f40[0x8C]; \
     s32 fCC; \
-    u8 pD0[0xE4]; \
+    u8 fD0[0xE4]; \
     s32 f1B4; \
     s32 f1B8; \
     u8 p1BC[0x20]; \
@@ -35,7 +35,8 @@ typedef struct S800B193C { S800B193C_MEMBERS } S800B193C;
     s32 f1E8; \
     s32 f1EC; \
     s32 f1F0; \
-    s32 f1F4;
+    s32 f1F4; \
+    u8 f1F8[0x8];
 typedef struct Obj803EC370 { Obj803EC370_MEMBERS } Obj803EC370;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803EC370_f34 Obj803EC370_f34;
@@ -82,7 +83,7 @@ M2C_UNK fn_8001788C(s32,void *,...);
 extern s32 lbl_8056FE60;
 extern s32 lbl_8056FE64;
 extern s32 lbl_8056FE6C;
-s32 i;
+s32 i; Vfn_800B1700_tbl *obj = (Vfn_800B1700_tbl *)arg0;
 fn_800177E8(arg0,arg1);
 arg0->f10=lbl_803EC370;
 arg0->f34=0;
@@ -93,8 +94,8 @@ arg0->f1F4=-10;
 lbl_8056FE64=-128;
 lbl_8056FE6C=0;
 for(i=0;i<10;i++) {
-((Vfn_800B1700_tbl *)arg0)->f194[i]=0;
-((Vfn_800B1700_tbl *)arg0)->f1BC[i]=0;
+obj->f194[i]=0;
+obj->f1BC[i]=0;
 }
 if(lbl_8056FE60!=0) return (s32)arg0;
 lbl_8056FE60=(s32)arg0;
@@ -146,15 +147,15 @@ void fn_800B1898(Obj803EC370 *arg0) {
     fn_8001941C(1);
 }
 
-M2C_UNK fn_800B18EC(void *arg0);
-M2C_UNK fn_800B18EC(void *arg0) {
+M2C_UNK fn_800B18EC(Obj803EC370 *arg0);
+M2C_UNK fn_800B18EC(Obj803EC370 *arg0) {
     M2C_UNK fn_800173EC();
     M2C_UNK fn_800193F8();
     extern s32 lbl_8056FCE8;
 
-    if (((s32)((Obj803EC370 *)arg0)->f4) & 0x8000) {
+    if (((s32)(arg0)->f4) & 0x8000) {
         fn_800173EC();
-        ((Obj803EC370 *)arg0)->f4 &= ~0x8000;
+        arg0->f4 &= ~0x8000;
     }
     lbl_8056FCE8 = 0;
     fn_800193F8();
@@ -207,7 +208,7 @@ for(i=0;i<8;i++) {
 ((Vfn_800B19B0_0 *)((u8 *)arg0+i*4))->f194=0;
 ((Vfn_800B19B0_0 *)((u8 *)arg0+i*4))->f1BC=0;
 }
-for(i=0;i<((Obj803EC370_f34 *)arg0->f34)->f14;i++) {
+for(i=0;i<(arg0->f34)->f14;i++) {
 ((Vfn_800B19B0_0 *)((u8 *)arg0+i*4))->f194=arg3[i];
 ((Vfn_800B19B0_0 *)((u8 *)arg0+i*4))->f1BC=arg4[i];
 }
@@ -326,7 +327,7 @@ pa[0]=0;pa[1]=0;pa[2]=0;pa[3]=0;pa[4]=0;pa[5]=0;pa[6]=0;pa[7]=0;pa[8]=0;pa[9]=0;
 lbl_8056FE64=res1;
 lbl_8056FE6C=0;
 sprintf((s32)pa,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,lbl_803B91E0+0x1F);
-if(fn_800B379C(arg0,NANDGetStatusAsync(pa,(u8*)arg0+0x1F8,fn_800B370C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDGetStatusAsync(pa,arg0->f1F8,fn_800B370C,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 11:
@@ -341,7 +342,7 @@ pb[0]=0;pb[1]=0;pb[2]=0;pb[3]=0;pb[4]=0;pb[5]=0;pb[6]=0;pb[7]=0;pb[8]=0;pb[9]=0;
 lbl_8056FE64=res2;
 lbl_8056FE6C=0;
 sprintf((s32)pb,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,lbl_803B91E0+0x1F);
-if(fn_800B379C(arg0,NANDOpenAsync(pb,(u8*)arg0+0x40,1,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDOpenAsync(pb,arg0->f40,1,fn_800B36FC,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 21:
@@ -350,7 +351,7 @@ if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 arg0->f3C++;
 case 22:
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDReadAsync((u8*)arg0+0x40,(s32)lbl_8043BD40,((Obj803EC370_f34 *)arg0->f34)->f1C,fn_800B3744,(u8*)arg0+0xD0)))goto close;
+if(fn_800B379C(arg0,NANDReadAsync(arg0->f40,(s32)lbl_8043BD40,(arg0->f34)->f1C,fn_800B3744,arg0->fD0)))goto close;
 arg0->f3C++;
 case 23:
 if(lbl_8056FE6C!=1)break;
@@ -358,7 +359,7 @@ if(fn_800B379C(arg0,lbl_8056FE64))goto close;
 arg0->f3C++;
 case 24:
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDCloseAsync((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDCloseAsync(arg0->f40,fn_800B371C,arg0->fD0)))goto error;
 arg0->f3C++;
 case 25:
 if(lbl_8056FE6C!=1)break;
@@ -371,7 +372,7 @@ pc[0]=0;pc[1]=0;pc[2]=0;pc[3]=0;pc[4]=0;pc[5]=0;pc[6]=0;pc[7]=0;pc[8]=0;pc[9]=0;
 lbl_8056FE64=res3;
 lbl_8056FE6C=0;
 sprintf((s32)pc,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,((s32)((Obj803EC370_f34 *)arg0->f34)->f10));
-if(fn_800B379C(arg0,NANDDeleteAsync(pc,fn_800B376C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDDeleteAsync(pc,fn_800B376C,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 31:
@@ -387,7 +388,7 @@ pd[0]=0;pd[1]=0;pd[2]=0;pd[3]=0;pd[4]=0;pd[5]=0;pd[6]=0;pd[7]=0;pd[8]=0;pd[9]=0;
 lbl_8056FE64=res4;
 lbl_8056FE6C=0;
 sprintf((s32)pd,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,((s32)((Obj803EC370_f34 *)arg0->f34)->f10));
-if(fn_800B379C(arg0,NANDGetStatusAsync(pd,(u8*)arg0+0x1F8,fn_800B370C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDGetStatusAsync(pd,arg0->f1F8,fn_800B370C,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 41:
@@ -410,7 +411,7 @@ pe[0]=0;pe[1]=0;pe[2]=0;pe[3]=0;pe[4]=0;pe[5]=0;pe[6]=0;pe[7]=0;pe[8]=0;pe[9]=0;
 lbl_8056FE64=res5;
 lbl_8056FE6C=0;
 sprintf((s32)pe,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,((s32)((Obj803EC370_f34 *)arg0->f34)->f10));
-if(fn_800B379C(arg0,NANDDeleteAsync(pe,fn_800B376C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDDeleteAsync(pe,fn_800B376C,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 51:
@@ -429,7 +430,7 @@ lo+=(((u32)base->f14)*0x1200+0xA09F)>>14;
 lbl_8056FE64=res6;lbl_8056FE6C=clear;
 arg0->fCC=-1;
 fail=0;
-if(fn_800B379C(arg0,NANDCheckAsync((s32)lo,type,&arg0->fCC,fn_800B377C,(u8*)arg0+0xD0))){
+if(fn_800B379C(arg0,NANDCheckAsync((s32)lo,type,&arg0->fCC,fn_800B377C,arg0->fD0))){
 arg0->f1E8=fail;
 goto error;
 }
@@ -468,7 +469,7 @@ close:
 arg0->f3C=300;
 lbl_8056FE68=lbl_8056FE64;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDCloseAsync((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto doneError;
+if(fn_800B379C(arg0,NANDCloseAsync(arg0->f40,fn_800B371C,arg0->fD0)))goto doneError;
 arg0->f3C++;
 case 301:
 if(lbl_8056FE6C!=1)break;
@@ -512,8 +513,8 @@ case 20: arg0->f3C=20;
 path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
 lbl_8056FE64=result;
 lbl_8056FE6C=0;
-sprintf((s32)path,(void*)(lbl_803B91E0+0x191),((Obj803EC370_f34 *)arg0->f34)->f10);
-if(fn_800B379C(arg0,NANDCreateAsync(path,0x30,0,fn_800B36EC,(u8*)arg0+0xD0)))goto error;
+sprintf((s32)path,(void*)(lbl_803B91E0+0x191),(arg0->f34)->f10);
+if(fn_800B379C(arg0,NANDCreateAsync(path,0x30,0,fn_800B36EC,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 21: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -523,20 +524,20 @@ case 30: arg0->f3C=30;
 path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
 lbl_8056FE64=result;
 lbl_8056FE6C=0;
-sprintf((s32)path,(void*)(lbl_803B91E0+0x191),((Obj803EC370_f34 *)arg0->f34)->f10);
-if(fn_800B379C(arg0,NANDOpenAsync(path,(u8*)arg0+0x40,2,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
+sprintf((s32)path,(void*)(lbl_803B91E0+0x191),(arg0->f34)->f10);
+if(fn_800B379C(arg0,NANDOpenAsync(path,arg0->f40,2,fn_800B36FC,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 31: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 case 40: arg0->f3C=40;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDWriteAsync((u8*)arg0+0x40,((void *)arg0->f1B8),arg0->f1E0,fn_800B371C,(u8*)arg0+0xD0)))goto closeError;
+if(fn_800B379C(arg0,NANDWriteAsync(arg0->f40,((void *)arg0->f1B8),arg0->f1E0,fn_800B371C,arg0->fD0)))goto closeError;
 arg0->f3C++;
 
 case 41: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto closeError;
 case 50: arg0->f3C=50;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDCloseAsync((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDCloseAsync(arg0->f40,fn_800B371C,arg0->fD0)))goto error;
 arg0->f3C++;
 
 case 51: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -545,8 +546,8 @@ case 60: arg0->f3C=60;
 path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
 lbl_8056FE64=result;
 lbl_8056FE6C=0;
-sprintf((s32)path,(void*)(lbl_803B91E0+0x191),((Obj803EC370_f34 *)arg0->f34)->f10);
-if(fn_800B379C(arg0,NANDMoveAsync(path,lbl_8043BD00,fn_800B378C,(u8*)arg0+0xD0)))goto error;
+sprintf((s32)path,(void*)(lbl_803B91E0+0x191),(arg0->f34)->f10);
+if(fn_800B379C(arg0,NANDMoveAsync(path,lbl_8043BD00,fn_800B378C,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 61: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -558,7 +559,7 @@ path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;
 lbl_8056FE64=result;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x191),lbl_803B91E0+0x1F);
-if(fn_800B379C(arg0,NANDCreateAsync(path,0x30,0,fn_800B36EC,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDCreateAsync(path,0x30,0,fn_800B36EC,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 121: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -569,20 +570,20 @@ path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;
 lbl_8056FE64=result;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x191),lbl_803B91E0+0x1F);
-if(fn_800B379C(arg0,NANDOpenAsync(path,(u8*)arg0+0x40,2,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDOpenAsync(path,arg0->f40,2,fn_800B36FC,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 131: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 case 140: arg0->f3C=140;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
 fn_800B3604((S800B3604 *)lbl_8043BD40,arg0->f34,(void**)((u8*)arg0+0x194));
-if(fn_800B379C(arg0,NANDWriteAsync((u8*)arg0+0x40,lbl_8043BD40,((Obj803EC370_f34 *)arg0->f34)->f1C,fn_800B371C,(u8*)arg0+0xD0)))goto closeError;
+if(fn_800B379C(arg0,NANDWriteAsync(arg0->f40,lbl_8043BD40,(arg0->f34)->f1C,fn_800B371C,arg0->fD0)))goto closeError;
 arg0->f3C++;
 
 case 141: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto closeError;
 case 150: arg0->f3C=150;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDCloseAsync((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDCloseAsync(arg0->f40,fn_800B371C,arg0->fD0)))goto error;
 arg0->f3C++;
 
 case 151: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -592,7 +593,7 @@ path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;
 lbl_8056FE64=result;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x191),lbl_803B91E0+0x1F);
-if(fn_800B379C(arg0,NANDMoveAsync(path,lbl_8043BD00,fn_800B378C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDMoveAsync(path,lbl_8043BD00,fn_800B378C,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 161: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -603,7 +604,7 @@ case 100:error:
 arg0->f3C=100;fn_8001788C((s32)arg0,(void*)(lbl_803B91E0+0x199));fn_800B3568(arg0);fn_800B3584(arg0,0);break;
 case 300:closeError:
 arg0->f3C=300;lbl_8056FE68=lbl_8056FE64;lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDCloseAsync((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto doneError;
+if(fn_800B379C(arg0,NANDCloseAsync(arg0->f40,fn_800B371C,arg0->fD0)))goto doneError;
 arg0->f3C++;
 case 301:
 if(lbl_8056FE6C!=1)break;fn_800B379C(arg0,lbl_8056FE64);
@@ -633,8 +634,8 @@ arg0->f3C=20;
 {
 s32 path[16]={0};
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,((Obj803EC370_f34 *)arg0->f34)->f10);
-if(fn_800B379C(arg0,NANDOpenAsync(path,(u8*)arg0+0x40,1,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
+sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,(arg0->f34)->f10);
+if(fn_800B379C(arg0,NANDOpenAsync(path,arg0->f40,1,fn_800B36FC,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 21:
@@ -642,14 +643,14 @@ if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 case 30:
 arg0->f3C=30;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDReadAsync((u8*)arg0+0x40,arg0->f1B8,arg0->f1E0,fn_800B3744,(u8*)arg0+0xD0)))goto closeError;
+if(fn_800B379C(arg0,NANDReadAsync(arg0->f40,arg0->f1B8,arg0->f1E0,fn_800B3744,arg0->fD0)))goto closeError;
 arg0->f3C++;
 case 31:
 if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto closeError;
 if(lbl_8056FE68!=arg0->f1E0){lbl_8056FE64=-15;goto closeError;}
 case 40:
 arg0->f3C=40;lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDCloseAsync((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDCloseAsync(arg0->f40,fn_800B371C,arg0->fD0)))goto error;
 arg0->f3C++;
 case 41:
 if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -658,7 +659,7 @@ case 100:error:
 arg0->f3C=100;fn_8001788C((s32)arg0,(void*)(lbl_803B91E0+0x199));fn_800B3568(arg0);fn_800B3584(arg0,0);break;
 case 300:closeError:
 arg0->f3C=300;lbl_8056FE68=lbl_8056FE64;lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDCloseAsync((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto doneError;
+if(fn_800B379C(arg0,NANDCloseAsync(arg0->f40,fn_800B371C,arg0->fD0)))goto doneError;
 arg0->f3C++;
 case 301:
 if(lbl_8056FE6C!=1)break;fn_800B379C(arg0,lbl_8056FE64);
@@ -693,7 +694,7 @@ arg0->f3C=20;
 char path[64]={0};
 lbl_8056FE64=-128; lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,lbl_803B91E0+0x1F);
-if(fn_800B379C(arg0,NANDDeleteAsync(path,fn_800B376C,(u8*)arg0+0xD0))) goto error;
+if(fn_800B379C(arg0,NANDDeleteAsync(path,fn_800B376C,arg0->fD0))) goto error;
 arg0->f3C++;
 }
 case 21:
@@ -704,8 +705,8 @@ arg0->f3C=30;
 {
 char path[64]={0};
 lbl_8056FE64=-128; lbl_8056FE6C=0;
-sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,((Obj803EC370_f34 *)arg0->f34)->f10);
-if(fn_800B379C(arg0,NANDDeleteAsync(path,fn_800B376C,(u8*)arg0+0xD0))) goto error;
+sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,(arg0->f34)->f10);
+if(fn_800B379C(arg0,NANDDeleteAsync(path,fn_800B376C,arg0->fD0))) goto error;
 arg0->f3C++;
 }
 case 31:

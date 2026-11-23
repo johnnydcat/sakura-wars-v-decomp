@@ -37,7 +37,6 @@ typedef struct Obj803FD3A0_f48_f238 Obj803FD3A0_f48_f238;
 typedef struct T_lbl_8056FFBC_f54 T_lbl_8056FFBC_f54;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_8011AA04_node T_fn_8011AA04_node;
-typedef struct T_fn_8011AE58_p T_fn_8011AE58_p;
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x54]; \
     struct T_lbl_8056FFBC_f54 *f54;
@@ -67,10 +66,6 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
     u8 p0[0xE8]; \
     u32 fE8;
 struct T_fn_8011AA04_node { T_fn_8011AA04_node_MEMBERS };
-#define T_fn_8011AE58_p_MEMBERS \
-    u8 p0[0xE8]; \
-    u32 fE8;
-struct T_fn_8011AE58_p { T_fn_8011AE58_p_MEMBERS };
 extern const f32 lbl_805728D0;
 extern const f32 lbl_805728D4;
 extern const f32 lbl_805728D8;
@@ -215,7 +210,7 @@ void *fn_8011A4D4(Obj803FD3A0 *arg0, s32 arg1, Obj803F8594 *arg2, s32 arg3, s32 
 }
 
 void fn_8011A698(Obj803FD3A0 *arg0) {
-    void *p;
+    Obj803FD3A0_f10C *p;
     Obj80406E20V *obj;
 
     fn_801B3A84((s32)arg0->f48, arg0->fF0);
@@ -243,7 +238,7 @@ void fn_8011A72C(Obj803FD3A0 *arg0, void *arg1, s32 arg2) {
     Obj80439240 *p;
     Obj803FD3A0_f48_f238 *cfg;
     void *item;
-    void *buf;
+    Obj803FD3A0_f10C *buf;
     Obj80406E20V *child;
     f32 one;
     f32 zero;
@@ -252,8 +247,8 @@ void fn_8011A72C(Obj803FD3A0 *arg0, void *arg1, s32 arg2) {
     arg0->f98 = 1;
     arg0->f118 = 0;
     arg0->f114 = arg2;
-    buf = fn_8000D7B8(size);
-    arg0->f10C = (Obj803FD3A0_f10C *)buf;
+    buf = (Obj803FD3A0_f10C *)fn_8000D7B8(size);
+    arg0->f10C = buf;
     if (buf != NULL) {
         fn_8037EDD0((s32) buf, (s32) arg1, size);
         p = (Obj80439240 *)fn_8000D760(0x150);
@@ -363,7 +358,7 @@ void fn_8011AA04(Obj803FD3A0 *arg0) {
  M2C_UNK fn_8039E270(void *,void *);
  f32 fn_80063374(void *,void *,s32);
  f32 dt;
- T_fn_8011AA04_node *node; void *obj;
+ T_fn_8011AA04_node *node; Obj803F8594 *obj;
  s32 flags=(s32)arg0->f4;
  if(flags&0x20000000) {
  switch(flags&0x08000000) { default: break; case 0:
@@ -524,7 +519,7 @@ f32 matrix[12];
 UnkVec4_1045 copy;
 s32 angles[4];
 UnkVec4_1045 delta;
-T_fn_8011AE58_p *p;
+T_fn_8011AA04_node *p;
 if(arg0->f100>=0) ActorVt_ApplyEffect(arg0);
 if(arg0->fF4) {
 fn_803A1240(&delta,&arg0->fE0,&arg0->fD0);
@@ -534,7 +529,7 @@ fn_8039E28C(matrix);
 fn_8039E338(matrix,matrix,&arg0->fD0);
 fn_8039EA48(matrix,matrix,angles[0],angles[1],angles[2]);
 if(arg0->f48->f94==5) fn_801B3A84((s32)arg0->f48,arg0->fF0);
-p=(T_fn_8011AE58_p *)fn_801B3700(arg0->f48,arg0->fF4,arg0->fF8,0);
+p=(T_fn_8011AA04_node *)fn_801B3700(arg0->f48,arg0->fF4,arg0->fF8,0);
 if(p) {
 fn_8039E270((u8*)p+0x114,matrix);
 p->fE8|=2;
@@ -581,7 +576,7 @@ f32 matrix[12];
 UnkVec4_1045 pos, copy;
 Vec4i_ED64 angles;
 UnkVec4_1045 delta, result;
-void *owner;
+Obj803FD3A0_f48 *owner;
 switch(arg0->f98) {
 case 0:
 if(arg0->f120) {
@@ -593,10 +588,10 @@ fn_803A1240(&result,&pos,&arg0->fA0);
 *(UnkVec4_1045Words *)&delta = *(UnkVec4_1045Words *)&result;
 copy.x=delta.x; copy.y=delta.y; copy.z=delta.z; copy.w=delta.w;
 fn_80371F58(&angles,&copy);
-M2C_FIELD(arg0,UnkVec4_1045*,0xA0).x=pos.x;
-M2C_FIELD(arg0,UnkVec4_1045*,0xA0).y=pos.y;
-M2C_FIELD(arg0,UnkVec4_1045*,0xA0).z=pos.z;
-M2C_FIELD(arg0,UnkVec4_1045*,0xA0).w=pos.w;
+arg0->fA0=pos.x;
+arg0->fA4=pos.y;
+arg0->fA8=pos.z;
+arg0->fAC=pos.w;
 arg0->fB0=angles.v[0];
 arg0->fB4=angles.v[1];
 arg0->fB8=angles.v[2];

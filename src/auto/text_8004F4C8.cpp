@@ -5,19 +5,19 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E6778: vtable lbl_803E6778 (auto/text_8004F4C8.cpp); ctor/dtor fn_8004F4C8; alloc size 0x44 */
-#define Obj803E6778_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    u8 p8[0x14]; \
-    void *f1C; \
-    u8 p20[0xC]; \
-    struct Obj803E6778_f2C *f2C; \
-    struct Obj803E6778_f30 * f30; \
-    f32 f34; \
-    f32 f38; \
-    f32 f3C; \
+typedef struct Obj803E6778 {
+    u32 f0;
+    void *f4;
+    u8 p8[0x14];
+    struct Obj803E6778_f30 *f1C;
+    u8 p20[0xC];
+    struct Obj803E6778_f2C *f2C;
+    struct Obj803E6778_f30 *f30;
+    f32 f34;
+    f32 f38;
+    f32 f3C;
     f32 f40;
-typedef struct Obj803E6778 { Obj803E6778_MEMBERS } Obj803E6778;
+} Obj803E6778;
 /* Obj803E6778_f2C: pointer type inferred from use (tinf): pointee of Obj803E6778.f2C */
 #define Obj803E6778_f2C_MEMBERS \
     struct Obj803E6778_f2C_f0 *f0; \
@@ -150,7 +150,7 @@ s32 fn_8004F61C(void) {
 void fn_8004F624(Obj803E6778 *arg0) {
  s32 fn_80022E70(void *);
  f32 fn_8039DF18(f32);
- arg0->f30=(Obj803E6778_f30 *)arg0->f1C;
+ arg0->f30=arg0->f1C;
  while(arg0->f30 && fn_80022E70(arg0->f30)) {
  arg0->f30=arg0->f30->f1C;
  }

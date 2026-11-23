@@ -313,13 +313,13 @@ s32 fn_801644F4(Obj804033D0 *arg0, u32 arg1) {
     return 0;
 }
 
-void fn_801645AC(void *arg0, s32 arg1) {
+void fn_801645AC(Obj804033D0 *arg0, s32 arg1) {
     switch (arg1) {
     case 2:
-        fn_801644C4((Obj804033D0 *)arg0, (long)0);
+        fn_801644C4(arg0, (long)0);
         return;
     case 3:
-        fn_801644C4((Obj804033D0 *)arg0, (long)1);
+        fn_801644C4(arg0, (long)1);
         return;
     }
 }
@@ -330,8 +330,8 @@ void fn_801645D4(s32 arg0, s32 arg1) {
 }
 
 void fn_801645DC(s32 arg0, s32 arg1) {
-    void fn_801645AC(void *, s32);
-    fn_801645AC((void *) (arg0 - 0x34), arg1);
+    void fn_801645AC(Obj804033D0 *, s32);
+    fn_801645AC((Obj804033D0 *)((void *) (arg0 - 0x34)), arg1);
 }
 
 void * fn_801645E4(void *arg0, s32 arg1, s32 arg2);

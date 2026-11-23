@@ -3,7 +3,7 @@
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E6CB8: vtable lbl_803E6CB8 (auto/text_8005A500.c); ctor/dtor fn_8005A500; alloc size 0x80 */
 #define Obj803E6CB8_MEMBERS \
-    u32 f0; \
+    union { u32 f0; f32 f0_f; }; \
     f32 f4; \
     f32 f8; \
     f32 fC; \
@@ -60,11 +60,7 @@ typedef struct S8005A674_p { S8005A674_p_MEMBERS } S8005A674_p;
     u32 f4;
 typedef struct S8005A674_q { S8005A674_q_MEMBERS } S8005A674_q;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
 typedef struct T_8005A500_1 T_8005A500_1;
-#define T_SetVec4_80031B38_p_MEMBERS \
-    f32 f0;
-struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
 #define T_8005A500_1_MEMBERS \
     u8 p0[0x4]; \
     struct S8005A674_obj *f4;
@@ -87,7 +83,7 @@ typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
 static inline void SetVec4_80031B38(Obj803E6CB8 *p, f32 x, f32 y, f32 z, f32 w) {
-    ((T_SetVec4_80031B38_p *)p)->f0 = x;
+    p->f0_f = x;
     p->f4 = y;
     p->f8 = z;
     p->fC = w;

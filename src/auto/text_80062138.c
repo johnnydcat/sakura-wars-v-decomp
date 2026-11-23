@@ -116,7 +116,7 @@ s32 fn_80062138(void *arg0, void *arg1, s32 arg2, void *arg3)
       next = p->f80;
       fn_803A1240(&tmp, shape, p);
       copy = tmp;
-      p->f74 = fn_803A10FC(((u8 *) p) + 0x10, &copy);
+      p->f74 = fn_803A10FC(&p->f10, &copy);
       if (filter && (!((p->f74) > 0.0f)))
       {
         if (!(p->f7C))
@@ -174,9 +174,9 @@ s32 fn_8006234C(s32 arg0, s32 arg1) {
 s32 fn_80062384(void *arg0, s32 arg1, s32 arg2, T_fn_800629C8_arg3 *arg3) {
 void fn_803A1100(s32,s32);
 Vec4_80048EF0 sp28, sp18, sp8;
-f32 *self=(f32*)arg0;
+S80060C20 *self = (S80060C20 *)arg0;
 f32 dist = fn_803787CC(&sp28,self,arg1);
-if (dist > ((S80060C20 *)self)->f10) return 0;
+if (dist > self->f10) return 0;
 if (arg3 != NULL) {
 fn_803A1240(&sp8,self,&sp28);
 sp18=sp8;
@@ -189,7 +189,7 @@ arg3->f0=sp28.x;
 arg3->f4=sp28.y;
 arg3->f8=sp28.z;
 arg3->fC=sp28.w;
-arg3->f70=((S80060C20 *)self)->f10-dist;
+arg3->f70=self->f10-dist;
 arg3->f78=arg1;
 }
 return 1;
@@ -334,22 +334,22 @@ s32 fn_80062990(s32 arg0, s32 arg1) {
     return fn_80376954(arg1, arg0) != 0;
 }
 
-s32 fn_800629C8(f32 *arg0, s32 arg1, void *arg2, T_fn_800629C8_arg3 *arg3) {
+s32 fn_800629C8(S80060C20 *arg0, s32 arg1, void *arg2, T_fn_800629C8_arg3 *arg3) {
 f32 fn_80377D60(void *,void *,void *,s32);
 void fn_803A1100(s32,s32);
 Vec4_8003EB0C segment[2], sp58,sp48,sp38,sp28,sp18,sp8;
 f32 distance;
 f32 depth;
-f32 *self=arg0;
-segment[0].x=((S80060C20 *)self)->f0;
-segment[0].y=((S80060C20 *)self)->f4;
-segment[0].z=((S80060C20 *)self)->f8;
-segment[0].w=((S80060C20 *)self)->fC;
-fn_803A1240(&sp18,(u8 *)self+16,self);
+S80060C20 *self = arg0;
+segment[0].x=self->f0;
+segment[0].y=self->f4;
+segment[0].z=self->f8;
+segment[0].w=self->fC;
+fn_803A1240(&sp18,&self->f10,self);
 sp38=sp18;
 segment[1].x=sp38.x; segment[1].y=sp38.y; segment[1].z=sp38.z; segment[1].w=sp38.w;
 distance=fn_80377D60(&sp58,&sp48,segment,(s32)arg1);
-if(distance>((S80060C20 *)self)->f20) return 0;
+if(distance>self->f20) return 0;
 if(arg3) {
 fn_803A1240(&sp8,&sp58,&sp48);
 sp28=sp8;
@@ -362,7 +362,7 @@ arg3->f0=sp48.x;
 arg3->f4=sp48.y;
 arg3->f8=sp48.z;
 arg3->fC=sp48.w;
-depth=((S80060C20 *)self)->f20-distance;
+depth=self->f20-distance;
 arg3->f78=arg1;
 arg3->f70=depth;
 }

@@ -9,10 +9,10 @@ extern "C" {
 #define Obj80408820_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
-    void *f38; \
+    struct Obj803DFE00V * f38; \
     u8 p3C[0x4]; \
-    void *f40; \
-    void *f44; \
+    struct Obj803DFE00V * f40; \
+    struct Obj803DFE00V * f44; \
     char *f48; \
     char *f4C; \
     f32 f50; \
@@ -307,7 +307,7 @@ void *fn_801E234C(Obj80408820 *arg0, s32 arg1) {
 
 void fn_801E2A64(Obj80408820 *);
 void fn_801E2B7C(Obj80408820 *);
-void fn_801E2CC8(void *);
+void fn_801E2CC8(Obj80408820 *);
 void fn_801E2D8C(Obj80408820 *, s32);
 s32 fn_801E6190(void *);
 void fn_801E68A0(s32, M2C_UNK *);
@@ -324,9 +324,9 @@ if(arg0) {
 arg0->f10=lbl_80408820;
 fn_80010E90(arg0->f48,0);
 fn_80010E90(arg0->f4C,0);
-p=((Obj803DFE00V *)arg0->f40); if(p) { delete p; arg0->f40=NULL; }
-p=((Obj803DFE00V *)arg0->f44); if(p) { delete p; arg0->f44=NULL; }
-p=((Obj803DFE00V *)arg0->f38); if(p) { delete p; arg0->f38=NULL; }
+p=arg0->f40; if(p) { delete p; arg0->f40=0; }
+p=arg0->f44; if(p) { delete p; arg0->f44=0; }
+p=arg0->f38; if(p) { delete p; arg0->f38=0; }
 fn_80017824(arg0,0);
 if(arg1>0) fn_80017884(arg0);
 } return arg0;
@@ -345,11 +345,6 @@ typedef struct T_fn_801E2520_fn_8000FBB0 {
     s32 f28;
 } T_fn_801E2520_fn_8000FBB0;
 
-typedef struct T_fn_801E2520_f38 {
-    u8 pad0[0x14];
-    s32 f14;
-    s32 f18;
-} T_fn_801E2520_f38;
 
 void fn_801E2520(Obj80408820 *arg0) {
     void *fn_8000D760(s32);
@@ -381,7 +376,7 @@ void fn_801E2520(Obj80408820 *arg0) {
             v = ((T_fn_801E2520_fn_8000FBB0 *)fn_8000FBB0(1))->f28;
             p = (S801E241C_p *)fn_800B0CB4(p, ((T_fn_801E2520_fn_8000FBB0 *)fn_8000FBB0(1))->f24, v);
         }
-        arg0->f38 = p;
+        arg0->f38 = (Obj803DFE00V *)p;
         arg0->f48 = fn_80010E2C(0x108, 0);
         arg0->f4C = fn_80010E2C(0x108, 0);
         if (arg0->f48 == NULL || arg0->f4C == NULL) {
@@ -393,12 +388,12 @@ void fn_801E2520(Obj80408820 *arg0) {
         if (p != NULL) {
             p = (S801E241C_p *)fn_8037E314(p, arg0->f48, 3);
         }
-        arg0->f40 = p;
+        arg0->f40 = (Obj803DFE00V *)p;
         p = (S801E241C_p *)fn_8000D760(0x2C);
         if (p != NULL) {
             p = (S801E241C_p *)fn_8037E314(p, arg0->f4C, 3);
         }
-        arg0->f44 = p;
+        arg0->f44 = (Obj803DFE00V *)p;
         if (arg0->f38 == NULL || arg0->f40 == NULL || arg0->f44 == NULL) {
             fn_800179FC(arg0, (void *)"[AMV] AMCamera Error (_PHASE_INIT)");
             arg0->f70 = -1;
@@ -476,9 +471,9 @@ void fn_801E2520(Obj80408820 *arg0) {
         fn_800B15F8(arg0->f38, (void *)((s32)arg0 + 0x50));
         fn_800B167C(arg0->f38, (void *)((s32)arg0 + 0x60));
         fn_800B0EC8(arg0->f38);
-        t = ((T_fn_801E2520_f38 *)arg0->f38)->f14;
+        t = arg0->f38->f14;
         ((T_fn_801E2520_fn_8000FBB0 *)fn_8000FBB0(0))->f24 = t;
-        u = ((T_fn_801E2520_f38 *)arg0->f38)->f18;
+        u = arg0->f38->f18;
         ((T_fn_801E2520_fn_8000FBB0 *)fn_8000FBB0(0))->f28 = u;
         break;
     }
@@ -487,7 +482,7 @@ void fn_801E2520(Obj80408820 *arg0) {
 
 void fn_801E2960(Obj80408820 *arg0) {
     M2C_UNK fn_800B1034(void *);
-    void *temp;
+    Obj803DFE00V *temp;
 
     if (arg0->f88 != 0) {
         temp = arg0->f38;
@@ -628,7 +623,7 @@ void fn_801E2B7C(Obj80408820 *arg0) {
     }
 }
 
-void fn_801E2CC8(void *arg0) {
+void fn_801E2CC8(Obj80408820 *arg0) {
     typedef struct {
         u8 pad0[0x34];
         void *unk34;

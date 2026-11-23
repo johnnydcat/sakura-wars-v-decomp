@@ -105,10 +105,6 @@ typedef struct T8015D550_base {
     u32 f3C;
 typedef struct T8015D550_d { T8015D550_d_MEMBERS } T8015D550_d;
 /* S8015CF24: first parameter of fn_8015CF24 */
-#define S8015CF24_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-typedef struct S8015CF24 { S8015CF24_MEMBERS } S8015CF24;
 /* Obj80402D64: vtable lbl_80402D64 (auto/text_8015C634.c); ctor/dtor fn_8015C634; alloc size 0x9C */
 #define Obj80402D64_MEMBERS \
     s32 f0; \
@@ -355,15 +351,17 @@ struct Mtx34 {
     void rotY(f32 angle) { rotateY(this, angle); }
 };
 
-struct Node {
-    u8 pad[0x20];
-    Mtx34 mtx;
-    u8 pad50[0x8];
-    Model *model;
-    s32 unk5C;
-    f32 rotX;
+#define S8015CF24_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x18]; \
+    Mtx34 mtx; \
+    u8 p50[0x8]; \
+    Model *model; \
+    s32 unk5C; \
+    f32 rotX; \
     f32 rotY;
-};
+typedef struct S8015CF24 { S8015CF24_MEMBERS } S8015CF24;
 
 void fn_8015D018(Obj80402D58 *, u32);
 void fn_8015D2A8(Obj80402D58 *, T8015D1F0_arg2 *);
@@ -508,9 +506,9 @@ void fn_8015CCC0(Obj80402D58 *arg0) {
     flags = arg0->f4;
     if (!(flags & 0x40000000) && !(flags & 1)) {
         for (i = 0, off = 0; i < arg0->f54; off += 4, i++) {
-            void *child = *(void **)(arg0->f50 + off);
+            Obj80402D64 *child = (Obj80402D64 *)(*(void **)(arg0->f50 + off));
             if (child != NULL) {
-                fn_8015C6F0((Obj80402D64 *)child);
+                fn_8015C6F0(child);
             }
         }
     }
@@ -518,14 +516,14 @@ void fn_8015CCC0(Obj80402D58 *arg0) {
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-void fn_8015CD40(void *arg0) {
-extern void *lbl_805709A0;
+void fn_8015CD40(T8015CD40_self *arg0) {
+extern T8015CD40_g *lbl_805709A0;
 void fn_800B7CC8(s32, f32, f32, s32, s32, s32, void *, f32);
 void fn_80362950(void *);
 void fn_80362968(void *);
 void fn_8036298C(void *, void *);
 void fn_80362BB0(void *);
-T8015CD40_self *self =(T8015CD40_self *)arg0;
+T8015CD40_self *self =arg0;
 s32 mode;
 u32 mask;
 s32 old;
@@ -539,7 +537,7 @@ s32 saved;
 s32 off;
 T8015CD40_g *g;
 u32 i;
-g = (T8015CD40_g *)lbl_805709A0;
+g = lbl_805709A0;
 saved = g->f120->f42;
 fn_80362950(g);
 fn_8036298C(lbl_805709A0, self->f20);
@@ -581,11 +579,11 @@ void fn_8015CEE0(Obj80402D58 *arg0, s32 arg1) {
 s32 fn_800B8BF4(void *, s32);
 M2C_UNK fn_8039759C(void *, s32);
 M2C_UNK fn_8039E2A8(void *, void *, void *);
-void fn_8015CF24(Node *arg0) {
+void fn_8015CF24(S8015CF24 *arg0) {
     u8 mtx[0x30];
     Model *obj;
 
-    if (!(((S8015CF24 *)arg0)->f4 & 0x40000000)) {
+    if (!(arg0->f4 & 0x40000000)) {
         obj = arg0->model;
         if (obj != NULL) {
             obj->update();
@@ -609,15 +607,15 @@ void fn_8015D018(Obj80402D58 *arg0, u32 arg1) {
     extern const char lbl_803C04D8[];
     s32 off;
     u32 i;
-    void *obj;
+    Obj80402D64 *obj;
 
     arg0->f54 = arg1;
     arg0->f50 = (s32)fn_8000D7B8(arg1 * 4);
     if (((void *)arg0->f50) != NULL) {
         for (i = 0, off = 0; i < arg0->f54; off += 4, i++) {
-            obj = fn_8000D760(0x9C);
+            obj = (Obj80402D64 *)fn_8000D760(0x9C);
             if (obj != NULL) {
-                obj = fn_8015C634((Obj80402D64 *)obj);
+                obj = (Obj80402D64 *)fn_8015C634(obj);
             }
             *(void **) (arg0->f50 + off) = obj;
             if (*(void **) (arg0->f50 + off) == NULL) {
@@ -753,15 +751,11 @@ c->f3C=0x80000000;
 }
 }
 
-typedef struct T_fn_8015D498_a {
-    u8 pad0[0x14];
-    s32 f14;
-} T_fn_8015D498_a;
 s32 fn_8015D498(Obj80402D58 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     void fn_8015D550(Obj80402D58 *, s32);
     
     void **p;
-    T_fn_8015D498_a *a;
+    T_fn_8015D1F0_a *a;
     T8015D1F0_b *b;
     T8015D1F0_b *c;
     T8015D1F0_b *d;
@@ -769,7 +763,7 @@ s32 fn_8015D498(Obj80402D58 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     arg0->f18 = (void *)2;
     fn_8015CEE0(arg0, 4);
     p = ((void **)arg0->f50);
-    a = (T_fn_8015D498_a *)p[0];
+    a = (T_fn_8015D1F0_a *)p[0];
     b = (T8015D1F0_b *)p[1];
     c = (T8015D1F0_b *)p[2];
     d = (T8015D1F0_b *)p[3];
