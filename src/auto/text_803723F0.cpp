@@ -164,8 +164,8 @@ void fn_803725F0(s32 arg0, s32 arg1) {
     fn_8037D0E8(arg1, 0);
 }
 
-s32 fn_803725FC(void *arg0) {
-    ((T_fn_803725FC_arg0 *)arg0)->f4 = (s32) (((T_fn_803725FC_arg0 *)arg0)->f4 & 0xDFFFFFFF);
+s32 fn_803725FC(T_fn_803725FC_arg0 *arg0) {
+    arg0->f4 = (s32) (arg0->f4 & 0xDFFFFFFF);
     return 1;
 }
 

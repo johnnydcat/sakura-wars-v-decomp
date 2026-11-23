@@ -26,11 +26,11 @@ extern s32 lbl_8056FDA0;
 typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
-static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
+static inline void SetVec4_80031B38(Obj803E62B8 *p, f32 x, f32 y, f32 z, f32 w) {
     ((T_SetVec4_80031B38_p *)p)->f0 = x;
-    ((Obj803E62B8 *)p)->f4 = y;
-    ((Obj803E62B8 *)p)->f8 = z;
-    ((Obj803E62B8 *)p)->fC = w;
+    p->f4 = y;
+    p->f8 = z;
+    p->fC = w;
 }
 
 static inline u32 SwapU32p_8004747C(void *p) {
@@ -120,7 +120,7 @@ void fn_80048C38(s32 *arg0) {
 
 void fn_80048C48(Obj803E62B8 *arg0, f32 farg0) {
 
-    SetVec4_80031B38((char *) arg0 + 0x30, farg0 * SwapF32p_8004747C(&arg0->f2C[0]), farg0 * SwapF32p_8004747C(&arg0->f2C[1]), farg0 * SwapF32p_8004747C(&arg0->f2C[2]), 1.0f);
+    SetVec4_80031B38((Obj803E62B8 *)&arg0->f30, farg0 * SwapF32p_8004747C(&arg0->f2C[0]), farg0 * SwapF32p_8004747C(&arg0->f2C[1]), farg0 * SwapF32p_8004747C(&arg0->f2C[2]), 1.0f);
 }
 
 void fn_80048CC0(Obj803E62B8 *arg0) {
@@ -135,7 +135,7 @@ void fn_80048D00(Obj803E62B8 *arg0, s32 arg1) {
     M2C_UNK fn_8039E3D0(s32, s32, void *);
 
     if (arg0->f0 & 0x10000000) {
-        fn_8039E3D0(arg1, arg1, (char *) arg0 + 0x30);
+        fn_8039E3D0(arg1, arg1, &arg0->f30);
     }
 }
 

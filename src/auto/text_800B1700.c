@@ -134,13 +134,13 @@ void fn_800B187C(Obj803EC370 *arg0) {
     arg0->f1E4 = 1;
 }
 
-void fn_800B1898(void *arg0) {
+void fn_800B1898(Obj803EC370 *arg0) {
     M2C_UNK fn_8001741C();
     M2C_UNK fn_8001941C(M2C_UNK);
     extern s32 lbl_8056FCE8;
-    if (!(((s32)((Obj803EC370 *)arg0)->f4) & 0x8000)) {
+    if (!(((s32)arg0->f4) & 0x8000)) {
         fn_8001741C();
-        ((Obj803EC370 *)arg0)->f4 = (s32) (((s32)((Obj803EC370 *)arg0)->f4) | 0x8000);
+        arg0->f4 = (s32) (((s32)arg0->f4) | 0x8000);
     }
     lbl_8056FCE8 = 1;
     fn_8001941C(1);
@@ -241,11 +241,11 @@ void fn_800B3514(void);
 void fn_800B3518(void);
 void fn_800B351C(void);
 void fn_800B3584(Obj803EC370 *, s32);
-static void fn_800B1B44(void *arg0);
-static void fn_800B1B48(void *arg0);
+static void fn_800B1B44(Obj803EC370 *arg0);
+static void fn_800B1B48(Obj803EC370 *arg0);
 
-void fn_800B1AF8(void *arg0) {
-    switch (((u32)((Obj803EC370 *)arg0)->f38)) {
+void fn_800B1AF8(Obj803EC370 *arg0) {
+    switch (((u32)arg0->f38)) {
     case 0:
         fn_800B1B44(arg0);
         break;
@@ -276,15 +276,15 @@ void fn_800B1AF8(void *arg0) {
     }
 }
 
-static void fn_800B1B44(void *arg0) {}
+static void fn_800B1B44(Obj803EC370 *arg0) {}
 
-static void fn_800B1B48(void *arg0) { fn_800B3584(arg0, 1); }
+static void fn_800B1B48(Obj803EC370 *arg0) { fn_800B3584(arg0, 1); }
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800B1B50(Obj803EC370 *arg0){
 
-void fn_800B1898(void*);
+void fn_800B1898(Obj803EC370 *);
 s32 fn_803489A0(void*);
 s32 fn_800B379C(Obj803EC370 *,s32);
 void fn_800B3568(Obj803EC370 *);
@@ -429,7 +429,7 @@ lo+=(((u32)base->f14)*0x1200+0xA09F)>>14;
 lbl_8056FE64=res6;lbl_8056FE6C=clear;
 arg0->fCC=-1;
 fail=0;
-if(fn_800B379C(arg0,fn_80348EE0((s32)lo,type,(u8*)arg0+0xCC,fn_800B377C,(u8*)arg0+0xD0))){
+if(fn_800B379C(arg0,fn_80348EE0((s32)lo,type,&arg0->fCC,fn_800B377C,(u8*)arg0+0xD0))){
 arg0->f1E8=fail;
 goto error;
 }
@@ -490,9 +490,9 @@ out:
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_800B24E8(Obj803EC370 *arg0){
-void fn_800B1898(void*);s32 fn_803489A0(void*);s32 fn_800B379C(Obj803EC370 *,s32);void fn_800B3568(Obj803EC370 *);void fn_800B3584(Obj803EC370 *,s32);M2C_UNK fn_8001788C(s32,void*,...);
+void fn_800B1898(Obj803EC370 *);s32 fn_803489A0(void*);s32 fn_800B379C(Obj803EC370 *,s32);void fn_800B3568(Obj803EC370 *);void fn_800B3584(Obj803EC370 *,s32);M2C_UNK fn_8001788C(s32,void*,...);
 void fn_800B36EC(s32);void fn_800B36FC(s32);void fn_800B371C(s32);void fn_800B378C(s32);
-void fn_800B3604(void*,void*,void**);
+void fn_800B3604(S800B3604 *,Obj803EC370_f34 *,void**);
 s32 fn_80346CB0(void*,s32,s32,void*,void*);
 s32 fn_80347700(void*,void*,void*,void*);
 s32 NANDOpenAsync(void*,void*,s32,void*,void*);s32 fn_80347320(void*,void*,s32,void*,void*);s32 NANDCloseAsync(void*,void*,void*);
@@ -575,7 +575,7 @@ arg0->f3C++;
 case 131: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 case 140: arg0->f3C=140;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-fn_800B3604(lbl_8043BD40,arg0->f34,(void**)((u8*)arg0+0x194));
+fn_800B3604((S800B3604 *)lbl_8043BD40,arg0->f34,(void**)((u8*)arg0+0x194));
 if(fn_800B379C(arg0,fn_80347320((u8*)arg0+0x40,lbl_8043BD40,((Obj803EC370_f34 *)arg0->f34)->f1C,fn_800B371C,(u8*)arg0+0xD0)))goto closeError;
 arg0->f3C++;
 
@@ -615,7 +615,7 @@ fn_800B3584(arg0,0);break;
 #pragma opt_propagation reset
 
 void fn_800B2EC4(Obj803EC370 *arg0){
-void fn_800B1898(void*);s32 fn_803489A0(void*);s32 fn_800B379C(Obj803EC370 *,s32);void fn_800B3568(Obj803EC370 *);void fn_800B3584(Obj803EC370 *,s32);M2C_UNK fn_8001788C(s32,void*,...);
+void fn_800B1898(Obj803EC370 *);s32 fn_803489A0(void*);s32 fn_800B379C(Obj803EC370 *,s32);void fn_800B3568(Obj803EC370 *);void fn_800B3584(Obj803EC370 *,s32);M2C_UNK fn_8001788C(s32,void*,...);
 void fn_800B36FC(s32);void fn_800B371C(s32);void fn_800B3744(s32);
 s32 NANDOpenAsync(void*,void*,s32,void*,void*);s32 fn_80347230(void*,s32,s32,void*,void*);s32 NANDCloseAsync(void*,void*,void*);
 M2C_UNK sprintf(s32,void*,...);
@@ -670,7 +670,7 @@ fn_800B3584(arg0,0);break;
 }
 
 void fn_800B329C(Obj803EC370 *arg0) {
-void fn_800B1898(void*);
+void fn_800B1898(Obj803EC370 *);
 s32 fn_803489A0(void*);
 s32 fn_80347020(void*,void (*)(s32),void*);
 void fn_800B376C(s32);
@@ -790,24 +790,24 @@ s32 fn_800B35FC(void) {
     return lbl_8056FE60;
 }
 
-void fn_800B3604(void *arg0, void *arg1, void **arg2);
-void fn_800B3604(void *arg0, void *arg1, void **arg2) {
+void fn_800B3604(S800B3604 *arg0, Obj803EC370_f34 *arg1, void **arg2);
+void fn_800B3604(S800B3604 *arg0, Obj803EC370_f34 *arg1, void **arg2) {
     M2C_UNK fn_80348E00(void *, s32, void *, void *);
 
     s32 i;
     s32 n;
 
-    fn_80348E00(arg0, ((Obj803EC370_f34 *)arg1)->f24, lbl_803EC3A8, lbl_803EC3A8 + 0x18);
+    fn_80348E00(arg0, arg1->f24, lbl_803EC3A8, lbl_803EC3A8 + 0x18);
     memcpy((u8 *)arg0 + 0xA0, arg2[8], 0x6000);
-    for (i = 0; i < ((Obj803EC370_f34 *)arg1)->f14; i++) {
+    for (i = 0; i < arg1->f14; i++) {
         memcpy((u8 *)arg0 + 0x60A0 + i * 0x1200, arg2[i], 0x1200);
-        ((S800B3604 *)arg0)->f8 = (((S800B3604 *)arg0)->f8 & ~(3 << (i * 2))) | (((s32 *)arg1)[0xA + i] << (i * 2));
+        arg0->f8 = (arg0->f8 & ~(3 << (i * 2))) | (((s32 *)arg1)[0xA + i] << (i * 2));
     }
-    n = ((Obj803EC370_f34 *)arg1)->f14;
+    n = arg1->f14;
     if (n < 8) {
-        ((S800B3604 *)arg0)->f8 = ((S800B3604 *)arg0)->f8 & ~(3 << (n * 2));
+        arg0->f8 = arg0->f8 & ~(3 << (n * 2));
     }
-    ((S800B3604 *)arg0)->f4 |= ((u32)((Obj803EC370_f34 *)arg1)->f24);
+    arg0->f4 |= ((u32)arg1->f24);
 }
 
 void fn_800B36EC(s32 arg0);

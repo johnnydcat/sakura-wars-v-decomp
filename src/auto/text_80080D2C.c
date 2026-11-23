@@ -72,7 +72,7 @@ extern void fn_803ABC80();
 extern void fn_803ABC88();
 extern void *lbl_803E8F20[16];
 
-extern u8 lbl_8043B210[96];
+extern T_lbl_8043B210 lbl_8043B210;
 
 f32 fn_8039E128(f32);
 
@@ -217,8 +217,8 @@ void fn_800810D0(S800810A8 *arg0) {
  void *fn_8007F9D4(s32,s32);
  void *fn_8007FA0C(s32,void*,s32);
  f32 scale,first,last,hold,time,sum;
- s32 mgr; void *p,*obj; u32 flags;
- arg0->f18+=(f32)((T_lbl_8043B210 *)lbl_8043B210)->f0*((T_lbl_8043B210 *)lbl_8043B210)->f44;
+ s32 mgr; T_fn_800810D0_p *p; T80081260_obj *obj; u32 flags;
+ arg0->f18+=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
  if(fn_800810A8(arg0)) {
  time=arg0->f18; first=arg0->f4;
  if(time<first) scale=time/first;
@@ -230,12 +230,12 @@ void fn_800810D0(S800810A8 *arg0) {
  arg0->f20=scale*(fn_8039E128(2.0f*arg0->f14)-arg0->f14);
  mgr=fn_80095D1C(0x105);
  for(p=fn_8007F9D4(mgr,arg0->f0);p;p=fn_8007FA0C(mgr,p,arg0->f0)) {
- obj=((T_fn_800810D0_p *)p)->fBC;
- { f32 old=((T80081260_obj *)obj)->f9C; ((T80081260_obj *)obj)->f9C=arg0->f1C+old; }
- flags=((T80081260_obj *)obj)->fF0|0x80000000;
- ((T80081260_obj *)obj)->fF0=flags;
- { f32 old=((T80081260_obj *)obj)->fA0; ((T80081260_obj *)obj)->fA0=arg0->f20+old; }
- ((T80081260_obj *)obj)->fF0=flags;
+ obj=p->fBC;
+ { f32 old=obj->f9C; obj->f9C=arg0->f1C+old; }
+ flags=obj->fF0|0x80000000;
+ obj->fF0=flags;
+ { f32 old=obj->fA0; obj->fA0=arg0->f20+old; }
+ obj->fF0=flags;
  }
  arg0->f24=1;
  }

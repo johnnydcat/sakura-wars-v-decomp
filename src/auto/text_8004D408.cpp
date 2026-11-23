@@ -29,10 +29,10 @@ typedef struct Obj803E6638_f28 { Obj803E6638_f28_MEMBERS } Obj803E6638_f28;
     u8 p8[0x14]; \
     void *f1C; \
     u8 p20[0x4]; \
-    void *f24; \
+    struct Obj803E6638_f24 *f24; \
     struct Obj803E6638_f28 *f28; \
     struct Obj803E6638_f2C *f2C; \
-    void *f30; \
+    struct Obj803E6638_f30 *f30; \
     f32 f34; \
     f32 f38; \
     f32 f3C;
@@ -175,9 +175,9 @@ f32 fn_80022DB8(void *,u32);
 
 u32 raw;
 f32 t,scaled;
-arg0->f30=arg0->f1C;
+arg0->f30=(Obj803E6638_f30 *)arg0->f1C;
 while(arg0->f30!=0 && fn_80022E70(arg0->f30)!=0) {
-arg0->f30=((Obj803E6638_f30 *)arg0->f30)->f1C;
+arg0->f30=arg0->f30->f1C;
 }
 if(arg0->f30!=0) {
 fn_8004D894(arg0);
@@ -233,7 +233,7 @@ void fn_8004D754(Obj803E6638 *arg0) {
  u32 count;
  u32 i;
  u32 val;
- void *obj;
+ Obj803E5180V *obj;
  flags=arg0->f0;
  if((flags&0x40000000)||!(flags&0x10000000)) return;
  data=arg0->f2C;
@@ -252,8 +252,8 @@ void fn_8004D754(Obj803E6638 *arg0) {
  while (i < count) {
   val = ((Vfn_8004D754_1_0 *)((u8 *) arg0->f2C->f0->f4 + off))->f0;
   val = ((Vfn_8004D754_1_0 *)((u8 *) ((Vfn_8004D754_1_0 *)((u8 *) val + 4))->f0))->f0;
-  obj = arg0->f30;
-  ((Obj803E5180V *)obj)->m800233D8(((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), value);
+  obj = (Obj803E5180V *)arg0->f30;
+  obj->m800233D8(((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), value);
   off += 4;
   i += 1;
  }
@@ -276,7 +276,7 @@ void fn_8004D894(Obj803E6638 *arg0) {
  arg0->f3C=range*fn_800233F0(index)+base;
  break;
  case 1:
- low=((Obj803E6638_f24 *)arg0->f24)->f30;
+ low=arg0->f24->f30;
  seed=arg0->f28->f56;
  index=fn_8038155C(low);
  index+=seed;

@@ -101,7 +101,7 @@ void fn_8009429C(void *,s32 *);
 void *fn_800A6B60(void);
 void *fn_800A3CB4(void *,s32);
 
-extern u8 lbl_8043B210[];
+extern T_lbl_8043B210 lbl_8043B210;
 s32 sp8;
 s32 mask;
 s32 handle;
@@ -116,7 +116,7 @@ arg0->f94=0.0f;
 arg0->f58++;
 break;
 case 1:
-elapsed=arg0->f94+(f32)((T_lbl_8043B210 *)lbl_8043B210)->f0*((T_lbl_8043B210 *)lbl_8043B210)->f44;
+elapsed=arg0->f94+(f32)lbl_8043B210.f0*lbl_8043B210.f44;
 duration=arg0->f38;
 enabled=arg0->f3C;
 handle=arg0->f40;

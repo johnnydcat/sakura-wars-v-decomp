@@ -4,7 +4,6 @@
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_8005E8CC_1_0 { u8 p0[0x4]; f32 *f4; } Vfn_8005E8CC_1_0;
 typedef struct Vfn_8005E8CC_0 { void *f0; } Vfn_8005E8CC_0;
-typedef struct Vfn_8005E5E8_0 { void*f0; } Vfn_8005E5E8_0;
 /* Obj803E6EF8: vtable lbl_803E6EF8 (auto/text_8005E3B4.c); ctor/dtor fn_8005E3B4; alloc size 0xA0 */
 #define Obj803E6EF8_MEMBERS \
     u32 f0; \
@@ -12,7 +11,7 @@ typedef struct Vfn_8005E5E8_0 { void*f0; } Vfn_8005E5E8_0;
     u8 p8[0xC]; \
     u32 f14; \
     u8 p18[0x14]; \
-    void *f2C; \
+    struct T_8005E3B4_5 *f2C; \
     u8 p30[0x2C]; \
     f32 f5C; \
     f32 f60; \
@@ -26,7 +25,6 @@ typedef struct Obj803E6EF8_f2C Obj803E6EF8_f2C;
 typedef struct T_fn_8005E3B4_data T_fn_8005E3B4_data;
 typedef struct T_fn_8005E5E8_table T_fn_8005E5E8_table;
 typedef struct T_fn_8005E5E8_node T_fn_8005E5E8_node;
-typedef struct T_fn_8005E8CC_p T_fn_8005E8CC_p;
 typedef struct T_8005E3B4_5 T_8005E3B4_5;
 typedef struct T_8005E3B4_6 T_8005E3B4_6;
 #define Obj803E6EF8_f2C_MEMBERS \
@@ -45,15 +43,11 @@ struct T_fn_8005E5E8_table { T_fn_8005E5E8_table_MEMBERS };
     u8 p0[0x4]; \
     f32 *f4;
 struct T_fn_8005E5E8_node { T_fn_8005E5E8_node_MEMBERS };
-#define T_fn_8005E8CC_p_MEMBERS \
-    u32 f0; \
-    void *f4;
-struct T_fn_8005E8CC_p { T_fn_8005E8CC_p_MEMBERS };
 #define T_8005E3B4_5_MEMBERS \
     struct T_fn_8005E5E8_table *f0;
 struct T_8005E3B4_5 { T_8005E3B4_5_MEMBERS };
 #define T_8005E3B4_6_MEMBERS \
-    struct T_fn_8005E8CC_p *f0; \
+    struct T_fn_8005E5E8_table *f0; \
     u8 p4[0x8]; \
     u32 fC;
 struct T_8005E3B4_6 { T_8005E3B4_6_MEMBERS };
@@ -141,7 +135,7 @@ s32 kind;
 fn_80022978(arg0);
 arg0->f4=lbl_803E6EF8;
 fn_8037E2BC((u8 *)arg0+0x30);
-data=arg0->f2C;
+data=(T_fn_8005E3B4_data *)arg0->f2C;
 raw=**(u32 **)data;
 if(ABDA_SWAP32(raw)<2) {
 arg0->f0|=0x40000000;
@@ -156,7 +150,7 @@ arg0->f0|=1;
 arg0->f14|=0x40;
 }
 if(fn_80022E30(arg0)!=0) arg0->f14|=0x40;
-data=arg0->f2C;
+data=(T_fn_8005E3B4_data *)arg0->f2C;
 kind=(s32)ABDA_SWAP32(data->f8);
 switch(kind) {
 case -1: arg0->f9C=0; break;
@@ -210,14 +204,14 @@ u32 i;
 f32 *entry;
 f32 time;
 if(!(arg0->f0&0x40000000)) {
-count=ABDA_SWAP32(((T_8005E3B4_5 *)arg0->f2C)->f0->f0);
+count=ABDA_SWAP32(arg0->f2C->f0->f0);
 buffer=((u8*(*)(u32))fn_8000D7B8)(count*0x58);
 if(buffer) {
 time=0.0f;
 out=buffer;
 for(i=0,offset=0;i<count;offset+=4,out+=0x58,i++) {
-T_fn_8005E5E8_table *table=((T_8005E3B4_5 *)arg0->f2C)->f0;
-T_fn_8005E5E8_node *node=((Vfn_8005E5E8_0 *)((u8*)table->f4+offset))->f0;
+T_fn_8005E5E8_table *table=arg0->f2C->f0;
+T_fn_8005E5E8_node *node=((Vfn_8005E8CC_0 *)((u8*)table->f4+offset))->f0;
 entry=node->f4;
 time+=SwapF32p_8004747C(entry);
 fn_8037ED84(out,time,SwapF32p_8004747C(entry+1),SwapF32p_8004747C(entry+2),SwapF32p_8004747C(entry+3),SwapF32p_8004747C(entry+4),SwapF32p_8004747C(entry+5),SwapF32p_8004747C(entry+6),SwapF32p_8004747C(entry+7),SwapF32p_8004747C(entry+8));
@@ -240,7 +234,7 @@ void fn_8005E7F8(Obj803E6EF8 *arg0) {
 
     if ((arg0->f0 & 0x40000000) == 0) {
         raw = ((Obj803E6EF8_f2C *)arg0->f2C)->f4;
-        fn_8037EAF8((char *) arg0 + 0x30, (char *) arg0 + 0x5C, fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)));
+        fn_8037EAF8((char *) arg0 + 0x30, &arg0->f5C, fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)));
     }
 }
 
@@ -263,7 +257,7 @@ void fn_8005E898(Obj803E6EF8 *arg0, void *arg1) {
     if ((flags & 0x10000000) == 0 || (flags & 1) != 0) {
         return;
     }
-    fn_80022F6C(arg0, arg1, arg0->f9C, (void *) ((char *) arg0 + 0x5C), 0);
+    fn_80022F6C(arg0, arg1, arg0->f9C, (void *)&arg0->f5C, 0);
 }
 
 void fn_8005E8CC(Obj803E6EF8 *arg0, void *arg1) {
@@ -272,7 +266,7 @@ void fn_8005E8CC(Obj803E6EF8 *arg0, void *arg1) {
     
     extern char lbl_804396A0[];
     u32 ofs;
-    T_fn_8005E8CC_p *p;
+    T_fn_8005E5E8_table *p;
     u32 raw;
     f32 sum;
     u32 u0;
@@ -285,7 +279,7 @@ void fn_8005E8CC(Obj803E6EF8 *arg0, void *arg1) {
         return;
     }
     raw = ((T_8005E3B4_6 *)arg0->f2C)->fC;
-    fn_800230DC(arg0, arg1, arg0->f9C, (u8 *) arg0 + 0x5C, ABDA_SWAP32(raw));
+    fn_800230DC(arg0, arg1, arg0->f9C, &arg0->f5C, ABDA_SWAP32(raw));
     if (fn_80022E30(arg0) != 0) {
         sum = 0.0f;
         for (i = 0, ofs = 0; p = ((T_8005E3B4_6 *)arg0->f2C)->f0, i < ABDA_SWAP32(p->f0); ofs += 4, i++) {

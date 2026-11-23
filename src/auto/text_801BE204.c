@@ -165,13 +165,13 @@ void fn_801BE33C(s32 arg0) {
 }
 
 M2C_UNK fn_801BE340(Obj80406F80 *arg0) {
-    extern void *lbl_8056FFC8;
+    extern T_lbl_8056FFC8 *lbl_8056FFC8;
     
     u32 masked;
     f32 v;
 
-    masked = ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18 & 0x0ED00000;
-    v = masked == 0x0ED00000 ? 0.0f : ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
+    masked = lbl_8056FFC8->f5C->f18 & 0x0ED00000;
+    v = masked == 0x0ED00000 ? 0.0f : lbl_8056FFC8->f50;
     arg0->f5C = arg0->f5C + v;
 }
 

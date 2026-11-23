@@ -7,7 +7,7 @@ extern "C" {
 /* T_S_SelValue8013AC4C_80140A2C_21C: what S_SelValue8013AC4C_80140A2C.f21C points to (struct conversion, step 5) */
 #define T_S_SelValue8013AC4C_80140A2C_21C_MEMBERS \
     u8 p0[0x18]; \
-    void *f18; \
+    struct T_S_SelValue8013AC4C_80140A2C_21C_f18 *f18; \
     void *f1C;
 typedef struct T_S_SelValue8013AC4C_80140A2C_21C { T_S_SelValue8013AC4C_80140A2C_21C_MEMBERS } T_S_SelValue8013AC4C_80140A2C_21C;
 /* S_SelValue8013AC4C_80140A2C: first parameter of SelValue8013AC4C */
@@ -87,22 +87,22 @@ f32 fn_800B4758(s32);
 M2C_UNK fn_801B7410(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80140A2C *owner, s32 id, s32 variant) {
-    void *entry;
+    T_SelValue8013AC4C_entry *entry;
     u32 index;
     T_S_SelValue8013AC4C_80140A2C_21C *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= ((T_S_SelValue8013AC4C_80140A2C_21C_f18 *)table->f18)->f8) entry = NULL;
-    else entry = (u8 *)table->f1C + index * 12;
+    if (index >= table->f18->f8) entry = (T_SelValue8013AC4C_entry *)NULL;
+    else entry = (T_SelValue8013AC4C_entry *)table->f1C + index * 12;
     if (entry == NULL) return 0;
     if (variant != 0) {
-        if (((T_SelValue8013AC4C_entry *)entry)->f9 <= 1) return 0;
-        return ((T_SelValue8013AC4C_entry *)entry)->f4 + 12;
+        if (entry->f9 <= 1) return 0;
+        return entry->f4 + 12;
     }
-    if (((T_SelValue8013AC4C_entry *)entry)->f9 == 0) return 0;
-    return ((T_SelValue8013AC4C_entry *)entry)->f4;
+    if (entry->f9 == 0) return 0;
+    return entry->f4;
 }
 
 extern void *lbl_804010A8[];

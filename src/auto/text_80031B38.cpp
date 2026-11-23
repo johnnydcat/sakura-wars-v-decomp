@@ -13,9 +13,9 @@ typedef struct Vfn_80031E68_0 { u8 p0[0x30]; f32 f30; } Vfn_80031E68_0;
     f32 f8; \
     f32 fC; \
     u8 p10[0x10]; \
-    void *f20; \
+    struct Obj803E58E0_f20 *f20; \
     u8 p24[0x4]; \
-    void *f28; \
+    struct Obj803E58E0_f28 *f28; \
     struct Obj803E58E0_f2C *f2C; \
     f32 f30; \
     f32 f34; \
@@ -50,7 +50,9 @@ struct Obj803E58E0_f20 { Obj803E58E0_f20_MEMBERS };
     u8 p0[0x9C]; \
     f32 f9C; \
     f32 fA0; \
-    u8 pA4[0x24]; \
+    u8 pA4[0x8]; \
+    f32 fAC; \
+    u8 pB0[0x18]; \
     s32 fC8;
 struct Obj803E58E0_f28_f20 { Obj803E58E0_f28_f20_MEMBERS };
 #define T_SetVec4_80031B38_p_MEMBERS \
@@ -184,7 +186,7 @@ void fn_80031CF8(Obj803E58E0 *arg0) {
  u32 x, y;
  s32 mode;
  s32 ang;
- void *obj;
+ Obj803E58E0_f28_f20 *obj;
  f32 r;
  u32 flags;
  flags = arg0->f0;
@@ -193,23 +195,23 @@ void fn_80031CF8(Obj803E58E0 *arg0) {
  }
   r = arg0->f34;
   ang = fn_80381544(182.04445f * r);
-  obj = NULL;
+  obj = (Obj803E58E0_f28_f20 *)NULL;
   x = arg0->f2C->f18;
   mode = ABDA_SWAP32(x);
   if (mode == 0) {
-   obj = ((Obj803E58E0_f28 *)arg0->f28)->f20;
-   ((Obj803E58E0_f28 *)arg0->f28)->f24 = 5;
+   obj = arg0->f28->f20;
+   arg0->f28->f24 = 5;
    y = arg0->f2C->f14;
-   if (ABDA_SWAP32(y) != 0) ((Obj803E58E0_f28 *)arg0->f28)->f58 |= 1;
+   if (ABDA_SWAP32(y) != 0) arg0->f28->f58 |= 1;
   } else if (mode == 1) {
-   obj = ((Obj803E58E0_f20 *)arg0->f20)->f6C;
+   obj = arg0->f20->f6C;
   }
   if (obj == NULL) return;
-  ((Obj803E58E0_f28_f20 *)obj)->fC8 = 5;
+  obj->fC8 = 5;
   c = fn_8039DFF4(ang);
-  ((Obj803E58E0_f28_f20 *)obj)->f9C = fn_8039DFA8(ang);
-  ((Obj803E58E0_f28_f20 *)obj)->fA0 = c;
-  SetVec4_80046DF0((f32 *)((u8 *)obj + 0xAC), arg0->f30,
+  obj->f9C = fn_8039DFA8(ang);
+  obj->fA0 = c;
+  SetVec4_80046DF0(&obj->fAC, arg0->f30,
       SwapF32p_8004747C(((f32*)arg0->f2C)),
       SwapF32p_8004747C(((f32*)arg0->f2C) + 1),
       arg0->f38);

@@ -137,17 +137,17 @@ void fn_803A1100(s32,s32);
 M2C_UNK fn_803A1010();
 extern s32 lbl_805709A0;
 f32 vec[4],pos[4];
-void *data,*mgr,*obj;
+T_Obj803E67F8_2C *data; T_lbl_805709A0 *mgr; void *obj;
 s32 id;
 f32 scale;
 data=arg0->f2C;mgr=(void *)lbl_805709A0;
-switch((s32)SwapU32_80048E44(((T_Obj803E67F8_2C *)data)->f4)){
+switch((s32)SwapU32_80048E44(data->f4)){
 case 0:
 fn_8039E528(vec,arg1);fn_803A1100((s32)vec,(s32)vec);break;
 case 1:
-id=(s32)SwapU32_80048E44(((T_Obj803E67F8_2C *)data)->f8);
-if(id<0)obj=((T_lbl_805709A0 *)mgr)->f180->f28;
-else obj=(((T_fn_8004FF0C_f180 *)((T_lbl_805709A0 *)mgr)->f180)->fC[id]);
+id=(s32)SwapU32_80048E44(data->f8);
+if(id<0)obj=mgr->f180->f28;
+else obj=(((T_fn_8004FF0C_f180 *)mgr->f180)->fC[id]);
 if(!obj)return;
 switch(fn_80369D44(obj)){
 case 2:case 3:

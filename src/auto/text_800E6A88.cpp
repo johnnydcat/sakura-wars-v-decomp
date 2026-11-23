@@ -117,7 +117,7 @@ void fn_800E6B70(void) {
 
 }
 
-void fn_800E6B74(void *arg0) {
+void fn_800E6B74(Obj803F7508 *arg0) {
     M2C_UNK fn_8000FD20(void);
     M2C_UNK fn_800C124C(void *, void *);
     M2C_UNK fn_800BF484(void *);
@@ -138,7 +138,7 @@ void fn_800E6B74(void *arg0) {
     fn_800C124C(temp_r30, var_r31);
 }
 
-void fn_800E6C08(void *unused0) {
+void fn_800E6C08(Obj803F7508 *unused0) {
     s32 fn_800C136C(void);
     s32 fn_800C11BC(void *);
 
@@ -153,10 +153,10 @@ void fn_800E6C2C(void) {
     ((s32 (*)(void))fn_800C11D4)();
 }
 
-s32 fn_800E6C50(void *arg0, const s8 *arg1) {
+s32 fn_800E6C50(Obj803F7508 *arg0, const s8 *arg1) {
     void fn_8037D0E8(void *, s32);
     s32 v[5];
-    void *obj;
+    Obj803EBFB0_e *obj;
     s32 result;
     s32 count;
     if (arg1[4] < 0) return 1;
@@ -165,17 +165,17 @@ s32 fn_800E6C50(void *arg0, const s8 *arg1) {
     else if (v[4] == 1) result = (s32)*(f32 *)v;
     else result = 0;
     if (&v[1] != NULL) {
-        obj = (void *)v[1];
+        obj = (Obj803EBFB0_e *)v[1];
         if (obj != NULL) {
-            count = ((Obj803EBFB0_e *)obj)->f8 - 1;
-            ((Obj803EBFB0_e *)obj)->f8 = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) fn_8037D0E8(obj, 0);
         }
     }
     return (result & (1 << arg1[5])) != 0;
 }
 
-f32 fn_800E6D20(void *arg0, s32 arg1) {
+f32 fn_800E6D20(Obj803F7508 *arg0, s32 arg1) {
 
     if ((u32) (arg1 - 0x3FA) <= 5U) {
         return 60.0f;
@@ -240,10 +240,6 @@ typedef struct T_fn_800E6F10_x100F {
     u32 f4;
 } T_fn_800E6F10_x100F;
 
-typedef struct T_fn_800E6F10_x120 {
-    u8 pad0[0x4];
-    u32 f4;
-} T_fn_800E6F10_x120;
 void fn_800E6F10(Obj803F7508 *arg0) {
     s32 fn_80095D1C(s32);
     s32 fn_80010730(void);
@@ -254,7 +250,7 @@ void fn_800E6F10(Obj803F7508 *arg0) {
     s32 fn_80011C24(void);
     void fn_800943B0(s32, s32, s32 *);
     void fn_8009442C(s32, s32, void *, void *);
-    void fn_800E6B74(void *);
+    void fn_800E6B74(Obj803F7508 *);
     void fn_80202258(void);
     void fn_8020226C(void);
     s32 fn_80092B6C(s32, s32);
@@ -296,7 +292,7 @@ void fn_800E6F10(Obj803F7508 *arg0) {
         arg0->f58++;
     case 12:
         if (((T_fn_800E6F10_x100F *)fn_80095D1C(0x100F))->f4 & 0x80000000) break;
-        if (((T_fn_800E6F10_x120 *)fn_80095D1C(0x120))->f4 & 0x80000000) break;
+        if (((T_fn_800E6F10_x100F *)fn_80095D1C(0x120))->f4 & 0x80000000) break;
         if (fn_80011C24() == 0) break;
         off = arg0->f32C * sizeof(Ent);
         rows = (const u8 *)lbl_803BB958[arg0->f318][0];

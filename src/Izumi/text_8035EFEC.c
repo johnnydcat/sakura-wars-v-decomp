@@ -15,7 +15,7 @@ typedef struct S8035F110 { S8035F110_MEMBERS } S8035F110;
     u8 p0[0x4]; \
     s32 f4; \
     u8 p8[0x34]; \
-    void *f3C;
+    struct S8035F120_f3C *f3C;
 typedef struct S8035F120 { S8035F120_MEMBERS } S8035F120;
 /* pointee structs (pointer analysis, s58) */
 typedef struct S8035F120_f3C S8035F120_f3C;
@@ -46,7 +46,7 @@ void *fn_8035EFEC(Obj804389E0 *arg0, s32 arg1) {
     if (((s32)arg0->f4) & 0x40000000) {
         return arg0;
     }
-    if (fn_803A1608((u8 *) arg0 + 0x3C, arg0->f20) == 0) {
+    if (fn_803A1608(&arg0->f3C, arg0->f20) == 0) {
         arg0->f4 |= 0x40000000;
         fn_8036A57C(3, 0x4C);
         return arg0;
@@ -56,14 +56,14 @@ void *fn_8035EFEC(Obj804389E0 *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_8035F08C(void *arg0, s32 arg1) {
+void *fn_8035F08C(Obj80438A40 *arg0, s32 arg1) {
         M2C_UNK fn_8000D810(void *);
     extern void *lbl_804389E0[8];
 
     if (arg0 != NULL) {
-        ((Obj80438A40 *)arg0)->f10 = ((u8 *)lbl_804389E0);
-        if (((s32)((Obj80438A40 *)arg0)->f4) & 0x20000000) {
-            fn_803A1734((s8 *) arg0 + 0x3C);
+        arg0->f10 = ((u8 *)lbl_804389E0);
+        if (((s32)arg0->f4) & 0x20000000) {
+            fn_803A1734(&arg0->f3C);
         }
         fn_8035F3D4(arg0, 0);
         if (arg1 > 0) {
@@ -95,7 +95,7 @@ f32 fn_8035F120(S8035F120 *arg0) {
 
     temp_f1 = 0.0f;
     if (arg0->f4 & 0x20000000) {
-        temp_f1 = ((S8035F120_f3C *)arg0->f3C)->f4;
+        temp_f1 = arg0->f3C->f4;
     }
     return temp_f1;
 }
@@ -105,7 +105,7 @@ void fn_8035F13C(Obj804389E0 *arg0) {
     M2C_UNK fn_803A15F8(void *);
 
     arg0->f0 = 0x544D4348;
-    fn_803A15F8((u8 *) arg0 + 0x3C);
+    fn_803A15F8(&arg0->f3C);
     arg0->f4 &= ~0x20000000;
     ((Vfn_8035F13C_arg0 *)arg0)->f44 = 0.0f;
 }

@@ -132,7 +132,7 @@ void *fn_800564BC(Obj803E6AB8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3)
 {
   u32 *new_var2;
   s32 fn_80056F2C(Obj803E6AB8 *);
-  s32 fn_80056F8C(void *);
+  s32 fn_80056F8C(Obj803E6AB8 *);
   void fn_80056E44(Obj803E6AB8 *);
   Obj803E6AB8 *new_var;
 
@@ -409,37 +409,37 @@ s32 fn_80056F2C(Obj803E6AB8 *arg0) {
 
 s32 fn_8039E1C8(s32 n);
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-s32 fn_80056F8C(void *arg0);
-s32 fn_80056F8C(void *arg0) {
+s32 fn_80056F8C(Obj803E6AB8 *arg0);
+s32 fn_80056F8C(Obj803E6AB8 *arg0) {
     u32 a0, b0, a1, b1, a2, b2, a3, b3;
     s32 r, m;
-    s32 mode = *(s32 *)((u8 *)arg0 + 0x44);
+    s32 mode = arg0->f44;
     if (mode == 0) goto case0; /* goto ladder: a switch compiles to a different compare sequence */
     if (mode == 1) goto case1;
     if (mode == 2) goto case2;
     if (mode == 3) goto case3;
     goto def;
 case0:
-    a0 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x14);
-    b0 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x18);
+    a0 = *(u32 *)(*(u8 **)(&arg0->f2C) + 0x14);
+    b0 = *(u32 *)(*(u8 **)(&arg0->f2C) + 0x18);
     return fn_8039E1C8(abda_swap32s(b0) - abda_swap32s(a0) + 1) + abda_swap32s(a0);
 case1:
-    a1 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x14);
-    b1 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x18);
-    r = abda_swap32s(a1) + fn_8039E1C8(abda_swap32s(b1) + (*(s32 *)((u8 *)arg0 + 0x38) - abda_swap32s(a1)) + 1);
-    m = *(s32 *)((u8 *)arg0 + 0x38);
+    a1 = *(u32 *)(*(u8 **)(&arg0->f2C) + 0x14);
+    b1 = *(u32 *)(*(u8 **)(&arg0->f2C) + 0x18);
+    r = abda_swap32s(a1) + fn_8039E1C8(abda_swap32s(b1) + (arg0->f38 - abda_swap32s(a1)) + 1);
+    m = arg0->f38;
     if (r >= m) r -= m;
     return r;
 case2:
-    a2 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x18);
-    b2 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x14);
-    r = abda_swap32s(a2) + fn_8039E1C8(abda_swap32s(b2) + (*(s32 *)((u8 *)arg0 + 0x38) - abda_swap32s(a2)) + 1);
-    m = *(s32 *)((u8 *)arg0 + 0x38);
+    a2 = *(u32 *)(*(u8 **)(&arg0->f2C) + 0x18);
+    b2 = *(u32 *)(*(u8 **)(&arg0->f2C) + 0x14);
+    r = abda_swap32s(a2) + fn_8039E1C8(abda_swap32s(b2) + (arg0->f38 - abda_swap32s(a2)) + 1);
+    m = arg0->f38;
     if (r >= m) r -= m;
     return r;
 case3:
-    a3 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x18);
-    b3 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x14);
+    a3 = *(u32 *)(*(u8 **)(&arg0->f2C) + 0x18);
+    b3 = *(u32 *)(*(u8 **)(&arg0->f2C) + 0x14);
     return fn_8039E1C8(abda_swap32s(b3) - abda_swap32s(a3) + 1) + abda_swap32s(a3);
 def:
     return 1;

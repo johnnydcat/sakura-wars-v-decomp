@@ -26,7 +26,7 @@
     f32 f68; \
     f32 f6C; \
     s32 f70; \
-    void *f74; \
+    struct T_80043F84_8 *f74; \
     f32 f78; \
     f32 f7C;
 typedef struct Obj803E5F38 { Obj803E5F38_MEMBERS } Obj803E5F38;
@@ -163,18 +163,14 @@ f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2)
 
 void fn_800233D8(void);
 
-typedef struct V_fn_80043F84_arg0 {
-    u8 p0[0x4];
-    void * f4;
-} V_fn_80043F84_arg0;
 void *fn_80043F84(Obj803E5F38 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
-    void fn_80044504(void *);
+    void fn_80044504(Obj803E5F38 *);
 
     u32 raw;
 
     fn_80022978(arg0);
-    ((V_fn_80043F84_arg0 *)arg0)->f4 = lbl_803E5F38;
+    ((Obj803E5F78 *)arg0)->f4 = lbl_803E5F38;
     raw = **arg0->f2C;
     if (((raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
         arg0->f0 |= 0x40000000;
@@ -254,7 +250,7 @@ typedef struct V_fn_80044218_arg0_key {
     u32 f1C;
 } V_fn_80044218_arg0_key;
 void fn_80044218(Unk80044218 *arg0, f32 farg0) {
-void fn_80044504(void *);
+void fn_80044504(Obj803E5F38 *);
 s32 fn_80381544(f32);
 M2C_UNK fn_803A1308(void *,void *,void *);
 f32 fn_800232F0(void *,s32,s32,f32,f32,f32);
@@ -283,7 +279,7 @@ n=**((Obj803E5F38 *)arg0)->f2C;
 if(arg0->index==(__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7))-1) arg0->index=0;
 else arg0->index++;
 if(start==arg0->index) { arg0->flags|=0x40000000; return; }
-fn_80044504(arg0);
+fn_80044504((Obj803E5F38 *)arg0);
 }
 farg0=arg0->duration-arg0->elapsed;
 arg0->elapsed=1.0f;
@@ -326,40 +322,40 @@ void fn_800444D0(Obj803E5F38 *arg0, s32 arg1) {
  fn_8039EA48(arg1, arg1, arg0->f30, arg0->f34, arg0->f38);
 }
 
-void fn_80044504(void *arg0);
-void fn_80044504(void *arg0) {
+void fn_80044504(Obj803E5F38 *arg0);
+void fn_80044504(Obj803E5F38 *arg0) {
 
-    void *data;
-    void *header;
+    T_fn_80044504_data *data;
+    T_fn_80044504_header *header;
     void **arr;
 
-    data = ((void*)((Obj803E5F38 *)arg0)->f2C);
-    header = ((T_fn_80044504_data *)data)->f0;
-    ((Obj803E5F38 *)arg0)->f50 = ((Obj803E5F38 *)arg0)->f60;
-    ((Obj803E5F38 *)arg0)->f54 = ((Obj803E5F38 *)arg0)->f64;
-    ((Obj803E5F38 *)arg0)->f58 = ((Obj803E5F38 *)arg0)->f68;
-    ((Obj803E5F38 *)arg0)->f5C = ((Obj803E5F38 *)arg0)->f6C;
-    arr = ((T_fn_80044504_header *)header)->f4;
-    ((Obj803E5F38 *)arg0)->f74 = ((T_80043F84_7 *)arr[((Obj803E5F38 *)arg0)->f70])->f4;
-    ((Obj803E5F38 *)arg0)->f78 = SwapF32p_8004747C(&((T_80043F84_8 *)((Obj803E5F38 *)arg0)->f74)->f10);
-    SetVec4_80031B38((char *) arg0 + 0x60,
-                     SwapF32p_8004747C(&((T_80043F84_8 *)((Obj803E5F38 *)arg0)->f74)->f0),
-                     SwapF32p_8004747C(&((T_80043F84_8 *)((Obj803E5F38 *)arg0)->f74)->f4),
-                     SwapF32p_8004747C(&((T_80043F84_8 *)((Obj803E5F38 *)arg0)->f74)->f8),
+    data = ((void*)arg0->f2C);
+    header = (T_fn_80044504_header *)data->f0;
+    arg0->f50 = arg0->f60;
+    arg0->f54 = arg0->f64;
+    arg0->f58 = arg0->f68;
+    arg0->f5C = arg0->f6C;
+    arr = header->f4;
+    arg0->f74 = ((T_80043F84_7 *)arr[arg0->f70])->f4;
+    arg0->f78 = SwapF32p_8004747C(&arg0->f74->f10);
+    SetVec4_80031B38(&arg0->f60,
+                     SwapF32p_8004747C(&arg0->f74->f0),
+                     SwapF32p_8004747C(&arg0->f74->f4),
+                     SwapF32p_8004747C(&arg0->f74->f8),
                      1.0f);
-    if (0.0f == ((Obj803E5F38 *)arg0)->f78) {
-        SetVec4_80031B38((char *) arg0 + 0x40,
-                         ((Obj803E5F38 *)arg0)->f60, ((Obj803E5F38 *)arg0)->f64,
-                         ((Obj803E5F38 *)arg0)->f68, ((Obj803E5F38 *)arg0)->f6C);
+    if (0.0f == arg0->f78) {
+        SetVec4_80031B38(&arg0->f40,
+                         arg0->f60, arg0->f64,
+                         arg0->f68, arg0->f6C);
     }
 }
 
 void fn_800445E4(Obj803E5F38 *arg0,s32 arg1,u32 arg2) {
-void fn_80044504(void *);
+void fn_80044504(Obj803E5F38 *);
 u32 n,raw;
 switch(arg1) {
 case 0:
-raw=((T_80043F84_8 *)arg0->f74)->f20;
+raw=arg0->f74->f20;
 if((s32)ABDA_SWAP32(raw)<0) return;
 n=**arg0->f2C;
 if(ABDA_SWAP32(raw)>=ABDA_SWAP32(n)) return;

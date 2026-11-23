@@ -124,9 +124,9 @@ struct UnkSelectionOwner {
     UnkSelection selection;
 };
 
-static inline void SelectionChange(void *obj, s32 oldValue, s32 newValue) {
-    ((UnkSelectionOwner *)obj)->selection.v06(oldValue);
-    ((UnkSelectionOwner *)obj)->selection.v03(newValue, 1);
+static inline void SelectionChange(UnkSelectionOwner *obj, s32 oldValue, s32 newValue) {
+    obj->selection.v06(oldValue);
+    obj->selection.v03(newValue, 1);
 }
 
 M2C_UNK fn_801A47CC(s32);
@@ -138,7 +138,7 @@ void *fn_800FAAD8(Obj803F94A4 *arg0) {
     M2C_UNK fn_801A3E10(void *a);
     u32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, s32, s32, s32);
-    void *temp_r5;
+    Obj803F94A4_f21C *temp_r5;
     u32 temp_r3;
     s32 var_r4;
     void *var_r3;
@@ -153,11 +153,11 @@ void *fn_800FAAD8(Obj803F94A4 *arg0) {
         var_r4 = 0;
     } else {
         temp_r3 = fn_801B2D10(arg0, 0x43);
-        temp_r5 = arg0->f21C;
-        if (temp_r3 >= ((Obj803F94A4_f21C *)temp_r5)->f18->f8) {
+        temp_r5 = (Obj803F94A4_f21C *)arg0->f21C;
+        if (temp_r3 >= temp_r5->f18->f8) {
             var_r3 = NULL;
         } else {
-            var_r3 = (u8 *) ((Obj803F94A4_f21C *)temp_r5)->f1C + temp_r3 * 0xC;
+            var_r3 = (u8 *) temp_r5->f1C + temp_r3 * 0xC;
         }
         if (var_r3 != NULL) {
             if (((T_fn_800FAAD8_var_r3 *)var_r3)->f9 == 0) {
@@ -185,18 +185,18 @@ void *fn_800FABF4(Obj803F94A4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
     M2C_UNK fn_80192BB8(void *, void *, s32, s32, s32);
     
-    void *obj;
+    Obj80405854 *obj;
 
     if (arg0->f4 & 0x40000000) {
         return NULL;
     }
     if (arg1 == 0x15) {
-        obj = fn_8001787C(0x74);
+        obj = (Obj80405854 *)fn_8001787C(0x74);
         if (obj != NULL) {
             fn_80192BB8(obj, arg0, arg1, arg2, arg3);
-            ((Obj80405854 *)obj)->f10 = ((u8 *)lbl_803F9450);
-            ((Obj80405854 *)obj)->f34 = ((u8 *)lbl_803F9450) + 0x38;
-            ((Obj80405854 *)obj)->f48 |= 8;
+            obj->f10 = ((u8 *)lbl_803F9450);
+            obj->f34 = ((u8 *)lbl_803F9450) + 0x38;
+            obj->f48 |= 8;
         }
         return obj;
     }
@@ -235,7 +235,7 @@ void fn_800FAC98(s32 arg0, s32 arg1) {
         if (((Obj803F94A4 *)arg0)->f4CC != state) {
             obj = fn_801B4334(arg0,0xEA60);
             if (obj != 0) {
-                SelectionChange((void *)obj,((Obj803F94A4 *)arg0)->f4CC,state);
+                SelectionChange((UnkSelectionOwner *)obj,((Obj803F94A4 *)arg0)->f4CC,state);
                 ((Obj803F94A4 *)arg0)->f4CC = state;
             }
         }

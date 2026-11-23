@@ -15,14 +15,6 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     s32 f7C; \
     s32 f80;
 typedef struct T8008462C_temp_r3 { T8008462C_temp_r3_MEMBERS } T8008462C_temp_r3;
-/* T8008462C_temp_r3_2: object behind fn_8008462C:temp_r3_2 (inferred from its accesses, s51) */
-#define T8008462C_temp_r3_2_MEMBERS \
-    u8 p0[0x74]; \
-    s32 f74; \
-    s32 f78; \
-    s32 f7C; \
-    s32 f80;
-typedef struct T8008462C_temp_r3_2 { T8008462C_temp_r3_2_MEMBERS } T8008462C_temp_r3_2;
 /* T8008462C_temp_r4_2: object behind fn_8008462C:temp_r4_2 (inferred from its accesses, s51) */
 #define T8008462C_temp_r4_2_MEMBERS \
     u8 p0[0x11C]; \
@@ -47,7 +39,7 @@ typedef struct T800847F0_record { T800847F0_record_MEMBERS } T800847F0_record;
     u8 f40; \
     u8 p41[0xCF]; \
     s32 f110; \
-    void *f114;
+    struct Obj803DFE00V *f114;
 typedef struct T80084CEC_p { T80084CEC_p_MEMBERS } T80084CEC_p;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_800847F0_scan T_fn_800847F0_scan;
@@ -211,14 +203,14 @@ void fn_800844D0(Obj803E94F0 *arg0) {
 void fn_800845B8(Obj803E94F0 *arg0, s32 arg1, s32 arg2) {
     s16 temp_r4;
 
-    if ((arg1 == (s32) ((Obj803E94F0 *)arg0)->fB4) || (arg1 == -1)) {
+    if ((arg1 == (s32) arg0->fB4) || (arg1 == -1)) {
         if (arg2 < 0) {
-            ((Obj803E94F0 *)arg0)->fC0 = (s32) ((Obj803E94F0 *)arg0)->fC4;
+            arg0->fC0 = (s32) arg0->fC4;
             return;
         }
-        temp_r4 = ((Obj803E94F0 *)arg0)->fD4;
-        if ((s32) ((Obj803E94F0 *)arg0)->fC0 >= temp_r4) {
-            ((Obj803E94F0 *)arg0)->fC0 = (s32) (temp_r4 - 1);
+        temp_r4 = arg0->fD4;
+        if ((s32) arg0->fC0 >= temp_r4) {
+            arg0->fC0 = (s32) (temp_r4 - 1);
             return;
         }
         arg0->fC0 = arg2;
@@ -228,8 +220,8 @@ void fn_800845B8(Obj803E94F0 *arg0, s32 arg1, s32 arg2) {
 void fn_80084604(Obj803E94F0 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8007711C(s32, s32);
 
-    if ((arg1 == ((Obj803E94F0 *)arg0)->fB4) || (arg1 == -1)) {
-        ((Obj803E94F0 *)arg0)->fBC = arg2;
+    if ((arg1 == arg0->fB4) || (arg1 == -1)) {
+        arg0->fBC = arg2;
         fn_8007711C(arg0->fE4, arg2);
     }
 }
@@ -239,7 +231,7 @@ void fn_8008462C(Obj803E94F0 *arg0) {
     s16 temp_r4;
     s32 var_r3;
     T8008462C_temp_r3 *temp_r3;
-    T8008462C_temp_r3_2 *temp_r3_2;
+    T8008462C_temp_r3 *temp_r3_2;
     T8008462C_temp_r4_2 *temp_r4_2;
 
     if (arg0->f4 & 0x8000) {
@@ -268,7 +260,7 @@ void fn_8008462C(Obj803E94F0 *arg0) {
             temp_r3->f80 = (s32) ((temp_r3->f80 & 0xFFFFFF00) | 0x40);
             return;
         }
-        temp_r3_2 = (T8008462C_temp_r3_2 *)arg0->fA8;
+        temp_r3_2 = (T8008462C_temp_r3 *)arg0->fA8;
         temp_r3_2->f74 = (s32) ((temp_r3_2->f74 & 0xFFFFFF00) | 0xFF);
         temp_r3_2->f78 = (s32) ((temp_r3_2->f78 & 0xFFFFFF00) | 0xFF);
         temp_r3_2->f7C = (s32) ((temp_r3_2->f7C & 0xFFFFFF00) | 0xFF);
@@ -481,9 +473,9 @@ void fn_80084CEC(Obj803E94F0 *arg0) {
     s32 level, id;
     s32 var31, var30, arg44, var27;
     s32 res;
-    void *mgr;
+    T_fn_80084CEC_mgr *mgr;
     T80084CEC_p *p;
-    void *e8;
+    T80084CEC_p *e8;
 
     level = arg0->f34;
     id = arg0->f40;
@@ -507,8 +499,8 @@ void fn_80084CEC(Obj803E94F0 *arg0) {
             fn_8009429C(arg0, &sp1C);
             return;
         }
-        mgr = ((void *)arg0->fE0);
-        if (((T_fn_80084CEC_mgr *)mgr)->f4 & 0x4000) {
+        mgr = (T_fn_80084CEC_mgr *)arg0->fE0;
+        if (mgr->f4 & 0x4000) {
             arg0->fB8 = arg44;
             arg0->fBC = var31;
             fn_8007711C(arg0->fE4, var31);
@@ -524,8 +516,8 @@ void fn_80084CEC(Obj803E94F0 *arg0) {
         arg0->f58 = arg0->f58 + 1;
         break;
     case 1:
-        e8 = arg0->fE8;
-        if (!(((T80084CEC_p *)e8)->f40 & 0x20)) {
+        e8 = (T80084CEC_p *)arg0->fE8;
+        if (!(e8->f40 & 0x20)) {
             return;
         }
         if (var27 != 0) {
@@ -534,8 +526,8 @@ void fn_80084CEC(Obj803E94F0 *arg0) {
                 return;
             }
         }
-        e8 = arg0->fE8;
-        if (((T80084CEC_p *)e8)->f2C < 0) {
+        e8 = (T80084CEC_p *)arg0->fE8;
+        if (e8->f2C < 0) {
             arg0->f4 |= 0x2000;
         } else {
             arg0->f4 &= 0xFFFFDFFF;
@@ -543,7 +535,7 @@ void fn_80084CEC(Obj803E94F0 *arg0) {
             p = (T80084CEC_p *)arg0->fDC;
             p->f110 = res;
             if (p->f114 != 0) {
-                ((Obj803DFE00V *) p->f114)->m803ABC68();
+                p->f114->m803ABC68();
                 p->f114 = 0;
             }
             if (arg0->f4 & 0x1000) {

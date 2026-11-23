@@ -43,7 +43,6 @@ typedef struct Obj803FEC88 { Obj803FEC88_MEMBERS } Obj803FEC88;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_fn_8012DA98_var_r3 T_fn_8012DA98_var_r3;
-typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x88]; \
     s32 f88;
@@ -54,12 +53,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p8[0x1]; \
     u8 f9;
 struct T_fn_8012DA98_var_r3 { T_fn_8012DA98_var_r3_MEMBERS };
-#define T_SelValue8013AC4C_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
 
 extern void *lbl_803FEBD8[];
 extern void *lbl_803FEC34[];
@@ -336,11 +329,11 @@ void fn_8012DBA8(S8012DBA8 *arg0);
 void fn_8012DBA8(S8012DBA8 *arg0) {
     s32 fn_8019F284(s32, s32);
     extern s32 lbl_8056FFBC;
-    s32 temp_r3;
+    Obj80406E20 *temp_r3;
 
-    temp_r3 = fn_8019F284(lbl_8056FFBC + 0x64, arg0->fF0);
+    temp_r3 = (Obj80406E20 *)fn_8019F284(lbl_8056FFBC + 0x64, arg0->fF0);
     if (temp_r3 != 0) {
-        ((Obj80406E20 *)temp_r3)->fB0 |= 4;
+        temp_r3->fB0 |= 4;
     }
 }
 
@@ -463,7 +456,7 @@ void fn_8012DDF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 void * fn_8012DE60(void *arg0);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8012D81C *owner, s32 id, s32 variant) {
-    void *entry;
+    T_fn_8012DA98_var_r3 *entry;
     u32 index;
     Obj803FEC88_f4C_f21C *table;
 
@@ -471,14 +464,14 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8012D81C *owner, s32 id, s
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
-    else entry = (u8 *)table->f1C + index * 12;
+    else entry = (T_fn_8012DA98_var_r3 *)table->f1C + index * 12;
     if (entry == NULL) return 0;
     if (variant != 0) {
-        if (((T_SelValue8013AC4C_entry *)entry)->f9 <= 1) return 0;
-        return ((T_SelValue8013AC4C_entry *)entry)->f4 + 12;
+        if (entry->f9 <= 1) return 0;
+        return entry->f4 + 12;
     }
-    if (((T_SelValue8013AC4C_entry *)entry)->f9 == 0) return 0;
-    return ((T_SelValue8013AC4C_entry *)entry)->f4;
+    if (entry->f9 == 0) return 0;
+    return entry->f4;
 }
 
 /* data (moved from auto_data/sdata2_80572BA8.c) */

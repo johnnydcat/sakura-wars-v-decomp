@@ -120,9 +120,9 @@ typedef struct T8002A9C0_a {
     u8 p0[0x30];
     f32 f30[1];
 } T8002A9C0_a;
-void fn_8002A9C0(void *arg0, u32 arg1, f32 farg0) {
+void fn_8002A9C0(T8002A9C0_a *arg0, u32 arg1, f32 farg0) {
     if (arg1 < 4U) {
-        ((T8002A9C0_a *)arg0)->f30[arg1] += farg0;
+        arg0->f30[arg1] += farg0;
     }
 }
 

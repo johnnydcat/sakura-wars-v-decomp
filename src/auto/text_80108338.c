@@ -105,7 +105,7 @@ void *lbl_803FB3F4[0x39] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_
 
 extern s32 lbl_8056FFBC;
 
-extern void *lbl_8056FFC8;
+extern T_lbl_8056FFC8 *lbl_8056FFC8;
 
 void *fn_8001787C(s32);
 
@@ -162,7 +162,7 @@ void fn_80108470(Obj803FB3A0 *arg0) {
     M2C_UNK fn_801B2D98(s32, s32, s32);
     void fn_8038DAB0(s32, s32, s32);
     extern s32 lbl_8056FFBC;
-    extern void *lbl_8056FFC8;
+    extern T_lbl_8056FFC8 *lbl_8056FFC8;
     f32 var_f1;
     void *t;
     Obj80406E20 *obj;
@@ -170,10 +170,10 @@ void fn_80108470(Obj803FB3A0 *arg0) {
     void *q;
 
     fn_803ABC68(arg0);
-    if ((((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
+    if ((lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
         var_f1 = lbl_805726C8;
     } else {
-        var_f1 = ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
+        var_f1 = lbl_8056FFC8->f50;
     }
     arg0->f74 = arg0->f74 + var_f1;
     t = (void *)((Obj80406808 *)arg0->f4C)->f46C;

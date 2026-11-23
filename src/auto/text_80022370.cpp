@@ -93,13 +93,13 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-static inline void CallVTask03(void *p) { ((Obj803DFE00V *) p)->m803ABC68(); } 
+static inline void CallVTask03(Obj803DFE00V *p) { p->m803ABC68(); } 
 
 typedef struct T_fn_80022370_off {
     u8 pad0[0x28];
     s32 f28;
 } T_fn_80022370_off;
-void fn_80022370(S80022370 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fn_80022370(S80022370 *arg0, S80362C34 *arg1, s32 arg2, s32 arg3) {
 M2C_UNK fn_80362C34(void *);
 M2C_UNK fn_80369EA0(s32,s32,s32);
 M2C_UNK fn_80369E98(s32,s32);
@@ -113,7 +113,7 @@ return;
 }
 if(arg2<8) {
 fn_80362C34((void *)arg1);
-fn_80369EA0(((S80362C34 *)arg1)->f180,arg2,0);
+fn_80369EA0(arg1->f180,arg2,0);
 { u8 *entry=arg0->f8+arg3*0x6C;
 ((s32 *)(entry+0x2C))[arg2]=0; }
 } else {
@@ -125,7 +125,7 @@ v[2]=0.0f;
 fn_80369B04(*(void **)(arg0->f8+off),(s32)v);
 value=*arg0->fC;
 fn_80362C34((void *)arg1);
-fn_80369E98(((S80362C34 *)arg1)->f180,value);
+fn_80369E98(arg1->f180,value);
 ((T_fn_80022370_off *)(arg0->f8+off))->f28=0;
 }
 }
@@ -134,12 +134,12 @@ typedef struct T_fn_8002246C_arg1 {
     u8 pad0[0x4];
     s32 f4;
 } T_fn_8002246C_arg1;
-s32 fn_8002246C(s32 arg0, s32 arg1) {
-    if (((S8002246C *)arg0)->f0 & 0x40000000) {
+s32 fn_8002246C(S8002246C *arg0, s32 arg1) {
+    if (arg0->f0 & 0x40000000) {
         return 0;
     }
     if (arg1 < 8) {
-        return ((T_fn_8002246C_arg1 *)(((S8002246C *)arg0)->fC + (arg1 * 4)))->f4;
+        return ((T_fn_8002246C_arg1 *)(arg0->fC + (arg1 * 4)))->f4;
     }
     return *((T_fn_8002246C_arg0 *)arg0)->fC;
 }
@@ -150,10 +150,6 @@ typedef struct T_fn_800224A8_off {
     s32 f28;
 } T_fn_800224A8_off;
 
-typedef struct T_fn_800224A8_jj {
-    u8 pad0[0x4];
-    s32 f4;
-} T_fn_800224A8_jj;
 
 typedef struct T_fn_800224A8_off_2 {
     u8 pad0[0x4];
@@ -184,13 +180,13 @@ return;
 }
 j=0; jj=0;
 while (j<8) {
-((T_fn_800224A8_jj *)(p+jj))->f4=0;
+((T_fn_8002246C_arg1 *)(p+jj))->f4=0;
 if((v=fn_8000D760(0x98))!=0) v=(s32)fn_803696A4((void *)v);
 ((T_fn_800224A8_off_2 *)(arg0->f8+(jj+off)))->f4=v;
 ((T_fn_800224A8_off_2 *)(arg0->f8+(jj+off)))->f2C=0;
 ((T_fn_800224A8_off_2 *)(arg0->f8+(jj+off)))->f4C=1;
 p=(u8*)(off+((s32)arg0->f8));
-if(((T_fn_800224A8_jj *)(p+jj))->f4==0) {
+if(((T_fn_8002246C_arg1 *)(p+jj))->f4==0) {
 arg0->f0|=0x40000000;
 return;
 }
@@ -298,10 +294,6 @@ typedef struct T_fn_80022864_offset_2 {
     void * f4;
 } T_fn_80022864_offset_2;
 
-typedef struct T_fn_80022864_inner {
-    u8 pad0[0x4];
-    void * f4;
-} T_fn_80022864_inner;
 void fn_80022864(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, s32);
     s32 zero;
@@ -314,14 +306,14 @@ void fn_80022864(void *arg0) {
     for (i = 0, offset = 0; i < self->f10; offset += 0x6C, i++) {
         void *obj = ((T_fn_80022864_offset *)(self->f8 + offset))->f0;
         if (obj != NULL) {
-            CallVTask03(obj);
+            CallVTask03((Obj803DFE00V *)obj);
             ((T_fn_80022864_offset *)(self->f8 + offset))->f0 = (void *)zero;
         }
         for (j = 0, inner = 0; j < 8; j++, inner += 4) {
             obj = ((T_fn_80022864_offset_2 *)(self->f8 + (inner + offset)))->f4;
             if (obj != NULL) {
-                CallVTask03(obj);
-                ((T_fn_80022864_inner *)(self->f8 + offset + inner))->f4 = (void *)zero;
+                CallVTask03((Obj803DFE00V *)obj);
+                ((T_fn_80022864_offset_2 *)(self->f8 + offset + inner))->f4 = (void *)zero;
             }
         }
     }

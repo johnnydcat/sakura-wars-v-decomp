@@ -120,7 +120,7 @@ void fn_800E58E4(void) {
 
 }
 
-void fn_800E58E8(void *arg0) {
+void fn_800E58E8(Obj803F7328 *arg0) {
     M2C_UNK fn_8000FD20(void);
     M2C_UNK fn_800C124C(void *, void *);
     M2C_UNK fn_800BF484(void *);
@@ -212,7 +212,7 @@ void fn_800E597C(Obj803F7328 *arg0) {
 void fn_800E5B48(Obj803F7328 *arg0) {
 void fn_8009429C(void *,s32 *);
 M2C_UNK fn_8009497C(void *,s32,s32,f32 *);
-void fn_800E58E8(void *);
+void fn_800E58E8(Obj803F7328 *);
 s32 a,b,c;
 switch(arg0->f58) {
 case 0: arg0->f5A4=0;

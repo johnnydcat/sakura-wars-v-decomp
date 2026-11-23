@@ -88,7 +88,7 @@ extern void *lbl_8056FFBC;
 
 M2C_UNK fn_803ABC68();
 
-extern void *lbl_8056FF88;
+extern T_lbl_8056FF88 *lbl_8056FF88;
 
 s32 fn_801B3688(const void *, s32);
 
@@ -97,7 +97,7 @@ M2C_UNK fn_803ABC60(void *);
 M2C_UNK fn_801BE2D0(void *);
 M2C_UNK fn_801BE340();
 
-static inline void Actor_fn_801B3A84(void *arg0, s32 arg1) {
+static inline void Actor_fn_801B3A84(Obj80406F80_f4C *arg0, s32 arg1) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
     fn_801B3A84((s32) arg0, arg1);
 }
@@ -189,7 +189,7 @@ typedef struct T80193BB0_p {
     u8 p0[0xB0];
     u32 fB0;
     u8 pB4[0xF4];
-    void *f1A8;
+    struct T_80193AF0_8 *f1A8;
 } T80193BB0_p;
 void fn_80193BB0(Obj804058A8 *arg0) {
     M2C_UNK fn_803ABC60(void *);
@@ -201,13 +201,13 @@ void fn_80193BB0(Obj804058A8 *arg0) {
     void fn_801C3378(void *);
     s32 fn_801CC084(s32);
     extern void *lbl_8056FFBC;
-    extern void *lbl_8056FF88;
+    extern T_lbl_8056FF88 *lbl_8056FF88;
 
     s32 kind;
-    void *obj;
+    T80193BB0_obj *obj;
     s32 flag;
     s32 value;
-    void *p;
+    T80193BB0_p *p;
     s32 state;
 
     fn_803ABC60(arg0);
@@ -239,14 +239,14 @@ void fn_80193BB0(Obj804058A8 *arg0) {
         arg0->f60 = state;
         /* fallthrough */
     case 2:
-        obj = arg0->f4C;
+        obj = (T80193BB0_obj *)arg0->f4C;
         flag = 0;
-        if (((T80193BB0_obj *)obj)->fAC & 0x100) {
+        if (obj->fAC & 0x100) {
             flag = 1;
         } else {
             kind = 0;
-            if (fn_801CC084(((T80193BB0_obj *)obj)->f94) == 1
-                || fn_801CC084(((T80193BB0_obj *)obj)->f94) == 2) {
+            if (fn_801CC084(obj->f94) == 1
+                || fn_801CC084(obj->f94) == 2) {
                 kind = 1;
             }
             if (kind != 0) {
@@ -255,11 +255,11 @@ void fn_80193BB0(Obj804058A8 *arg0) {
                     flag = 1;
                 }
             } else {
-                p = arg0->f4C;
-                if (((T_80193AF0_8 *)((T80193BB0_p *)p)->f1A8)->f48 == 0) {
+                p = (T80193BB0_p *)arg0->f4C;
+                if (p->f1A8->f48 == 0) {
                     value = 1;
                 } else {
-                    value = ((T80193BB0_p *)p)->fB0 & 0x80000000;
+                    value = p->fB0 & 0x80000000;
                 }
                 if (value != 0 && fn_801B3688(arg0->f4C, 8) != 0) {
                     flag = 1;
@@ -286,9 +286,9 @@ void fn_80193BB0(Obj804058A8 *arg0) {
             break;
         }
     block_43:
-        value = lbl_8056FF88 != NULL ? ((T_lbl_8056FF88 *)lbl_8056FF88)->f88 : 0;
+        value = lbl_8056FF88 != NULL ? lbl_8056FF88->f88 : 0;
         fn_801C2F74((void *) value);
-        value = lbl_8056FF88 != NULL ? ((T_lbl_8056FF88 *)lbl_8056FF88)->f88 : 0;
+        value = lbl_8056FF88 != NULL ? lbl_8056FF88->f88 : 0;
         fn_801C3378((void *) value);
         arg0->f60 = arg0->f60 + 1;
         break;

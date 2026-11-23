@@ -57,8 +57,8 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
  return *(f32 *)&u;
 }
 
-static inline void LoadColor_8002F978(void *self, f32 *p) {
-    SetColor_8002F978(self, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), SwapF32p_8004747C(&p[3]));
+static inline void LoadColor_8002F978(Obj803E5760 *self, f32 *p) {
+    SetColor_8002F978((S_SetColor_8002F978_8002F87C *)self, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), SwapF32p_8004747C(&p[3]));
 }
 
 M2C_UNK fn_8001BB14(s32 arg0);

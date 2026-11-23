@@ -55,7 +55,7 @@ typedef struct Obj80438C08 {
     u8 pad8[0x118];
     void *f120;
     u8 pad124[0xD0];
-    void *f1F4;
+    struct Obj80439668 *f1F4;
     s32 f1F8;
     s32 f1FC;
     s32 f200;
@@ -549,14 +549,14 @@ void *fn_80367C8C(Obj80438C08 *arg0, s32 arg1) {
     arg0->f208 = -1;
     arg0->f20C = 0xCC000000;
     arg0->f214 = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F4) = 0;
+    arg0->f1F4 = 0;
     arg0->f210 = 0;
     arg0->f21C = 1;
     arg0->f220 = 0;
     arg0->f224 = 3;
     arg0->f218 = 1.0f;
     if (!(arg0->f4 & 0x40000000)) {
-        M2C_FIELD(arg0, s32 *, 0x1F4) = arg1;
+        arg0->f1F4 = (void *)arg1;
     }
     return arg0;
 }
@@ -618,16 +618,16 @@ else if(axis<=96 && axis>64) arg0->f200-=1;
 else if(axis<=-64 && axis>-96) arg0->f200+=1;
 else if(axis<=-96 && axis>=-128) arg0->f200+=6;
 }
-if(((Obj80439668 *)arg0->f1F4)->f48&0x440) {
-if((((Obj80439668 *)arg0->f1F4)->f50&0xA00) && arg0->f210>0) --arg0->f210;
-if((((Obj80439668 *)arg0->f1F4)->f50&0x41000) && arg0->f210<4) ++arg0->f210;
-if(((Obj80439668 *)arg0->f1F4)->f48&1) arg0->f200-=6;
-if(((Obj80439668 *)arg0->f1F4)->f48&2) arg0->f200+=6;
-if(((Obj80439668 *)arg0->f1F4)->f48&4) arg0->f1FC-=6;
-if(((Obj80439668 *)arg0->f1F4)->f48&8) arg0->f1FC+=6;
-if(((Obj80439668 *)arg0->f1F4)->f60&0x10080) ++arg0->f204;
-if((((Obj80439668 *)arg0->f1F4)->f60&0x20100) && ((u32)arg0->f204)>1) --arg0->f204;
-if(((Obj80439668 *)arg0->f1F4)->f50&0x200020) {
+if(arg0->f1F4->f48&0x440) {
+if((arg0->f1F4->f50&0xA00) && arg0->f210>0) --arg0->f210;
+if((arg0->f1F4->f50&0x41000) && arg0->f210<4) ++arg0->f210;
+if(arg0->f1F4->f48&1) arg0->f200-=6;
+if(arg0->f1F4->f48&2) arg0->f200+=6;
+if(arg0->f1F4->f48&4) arg0->f1FC-=6;
+if(arg0->f1F4->f48&8) arg0->f1FC+=6;
+if(arg0->f1F4->f60&0x10080) ++arg0->f204;
+if((arg0->f1F4->f60&0x20100) && ((u32)arg0->f204)>1) --arg0->f204;
+if(arg0->f1F4->f50&0x200020) {
 arg0->f204=12;
 arg0->f1FC=0;
 arg0->f200=0;
@@ -638,12 +638,12 @@ return 1;
 #pragma global_optimizer reset
 
 #pragma dont_inline on /* from here to the end of the file; needed for the target's code (pmin-verified) */
-void fn_803680E0(void *arg0, s32 *arg1) {
+void fn_803680E0(S80367E34 *arg0, s32 *arg1) {
     void fn_803677D4(s32, s32, s32, s32, s32, s32);
 
     arg1[2] += 8;
     arg1[3] += 8;
-    fn_803677D4(arg1[0] - 4, arg1[1] - 4, -1, arg1[2], arg1[3], ((S80367E34 *)arg0)->f20C);
+    fn_803677D4(arg1[0] - 4, arg1[1] - 4, -1, arg1[2], arg1[3], arg0->f20C);
 }
 
 void fn_80368114(Obj80438C08 *arg0, s32 x, s32 y, s32 *rect) {
@@ -772,11 +772,11 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     arg3[3] = count * 0x18;
     fn_80370F34();
     if (fn_80367D90(arg0, (s32 *) info, self->f214) != 0) {
-        if (!(((Obj80439668 *)self->f1F4)->f48 & 0x440)) {
-            if (((Obj80439668 *)self->f1F4)->f50 & 0x200020) {
+        if (!(self->f1F4->f48 & 0x440)) {
+            if (self->f1F4->f50 & 0x200020) {
                 self->f21C = (self->f21C == 0);
             }
-            if (((Obj80439668 *)self->f1F4)->f50 & 0x100010) {
+            if (self->f1F4->f50 & 0x100010) {
                 v = self->f220 == 0;
                 self->f220 = v;
                 if (v == 1) {
@@ -787,7 +787,7 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
                     }
                 }
             }
-            if (((Obj80439668 *)self->f1F4)->f60 & 0xA00) {
+            if (self->f1F4->f60 & 0xA00) {
                 if (self->f214 != 0) {
                     self->f214--;
                     lbl_805709D8 = 0;
@@ -795,34 +795,34 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
                     self->f218 = 1.0f;
                 }
             }
-            if (((Obj80439668 *)self->f1F4)->f60 & 0x20100) {
+            if (self->f1F4->f60 & 0x20100) {
                 f = self->f218;
                 if (f > 0.100000001f) {
                     self->f218 = f - 0.100000001f;
                 }
             }
-            if (((Obj80439668 *)self->f1F4)->f60 & 0x10080) {
+            if (self->f1F4->f60 & 0x10080) {
                 self->f218 += 0.100000001f;
             }
-            if (((Obj80439668 *)self->f1F4)->f48 & 1) {
+            if (self->f1F4->f48 & 1) {
                 v = lbl_805709D8 + 8;
                 if ((f32) info[4] * self->f218 - 256.0f >= (f32) v) {
                     lbl_805709D8 = v;
                 }
             }
-            if (((Obj80439668 *)self->f1F4)->f48 & 2) {
+            if (self->f1F4->f48 & 2) {
                 v = lbl_805709D8 - 8;
                 if (v >= 0) {
                     lbl_805709D8 = v;
                 }
             }
-            if (((Obj80439668 *)self->f1F4)->f48 & 4) {
+            if (self->f1F4->f48 & 4) {
                 v = lbl_805709D4 + 8;
                 if ((f32) info[3] * self->f218 - 256.0f >= (f32) v) {
                     lbl_805709D4 = v;
                 }
             }
-            if (((Obj80439668 *)self->f1F4)->f48 & 8) {
+            if (self->f1F4->f48 & 8) {
                 v = lbl_805709D4 - 8;
                 if (v >= 0) {
                     lbl_805709D4 = v;
@@ -883,7 +883,7 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
 #undef PRINT
 }
 
-void fn_80369160(Obj80438C08 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,void *arg5) {
+void fn_80369160(Obj80438C08 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,T_fn_8036888C_info *arg5) {
  f32 fn_80381588(u32);
  f32 fn_80381560(s32);
  void fn_80362BB0(void*);
@@ -897,8 +897,8 @@ void fn_80369160(Obj80438C08 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,void *arg
  s32 mode,flags;
  s32 savedMode;
  T_fn_80369160_state_2 *state;
- width=arg0->f218*fn_80381588(((T_fn_8036888C_info *)arg5)->fC);
- height=arg0->f218*fn_80381588(((T_fn_8036888C_info *)arg5)->f10);
+ width=arg0->f218*fn_80381588(arg5->fC);
+ height=arg0->f218*fn_80381588(arg5->f10);
  w=(s32)(width>=256.0f?256.0f:width);
  h=(s32)(height>=256.0f?256.0f:height);
  if(arg3<0) arg3=0;
@@ -924,7 +924,7 @@ void fn_80369160(Obj80438C08 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,void *arg
  state=arg0->f120;
  ((T_fn_80369160_state *)state)->f4D&=0xF8;
  ((QuadRenderFlags*)state)->mode=flags;
- fn_803629C0(arg0,((T_fn_8036888C_info *)arg5)->f24);
+ fn_803629C0(arg0,arg5->f24);
  fn_80362428(v,4,arg0->f21C);
  fn_80362BB0(arg0);
  ((T_fn_80369160_state *)arg0->f120)->f4C=savedMode;
@@ -982,7 +982,7 @@ s32 fn_80369468(Obj80438C08 *arg0) {
         }
         rect[1] = arg0->f200;
         rect[3] += arg0->f204;
-        fn_803680E0(arg0, rect);
+        fn_803680E0((S80367E34 *)arg0, rect);
         fn_80360EA0();
         if (mode != 0) fn_80360E0C();
         else fn_80360E08();
@@ -1022,20 +1022,20 @@ s32 fn_8036969C(void) {
     return 1;
 }
 
-void *fn_803696A4(void *arg0) {
+void *fn_803696A4(Obj80438C20 *arg0) {
     M2C_UNK fn_8035F2E4(void *, s32);
     void fn_803698A0(void *, u8 *);
 
     fn_8035F2E4(arg0, 0);
-    ((Obj80438C20 *)arg0)->f10 = (u8 *)lbl_80438C20;
+    arg0->f10 = (u8 *)lbl_80438C20;
     fn_803698A0(arg0, (u8 *)lbl_80438C20);
-    if (((s32)((Obj80438C20 *)arg0)->f4) & 0x40000000) {
+    if (((s32)arg0->f4) & 0x40000000) {
         return arg0;
     }
-    ((Obj80438C20 *)arg0)->f1C = 0;
+    arg0->f1C = 0;
     /* hack: the volatile read makes the target reload the flags word after the 0x1C store (`|=` reuses the
        earlier load, 4 bytes shorter) */
-    ((Obj80438C20 *)arg0)->f4 = (s32) (M2C_FIELD(arg0, volatile s32 *, 4) | 0x20000000);
+    arg0->f4 = (s32) (M2C_FIELD(arg0, volatile s32 *, 4) | 0x20000000);
     return arg0;
 }
 
@@ -1055,12 +1055,12 @@ void *fn_80369714(Obj80438C20 *arg0, s32 arg1, s32 arg2) {
     if (((s32)arg0->f4) & 0x40000000) {
         return arg0;
     }
-    if (fn_80387FCC((u8 *) arg0 + 0x3C, arg0->f20) == 0) {
+    if (fn_80387FCC(&arg0->f3C, arg0->f20) == 0) {
         arg0->f4 |= 0x40000000;
         fn_8036A57C(3, 0x4D);
         return arg0;
     }
-    state = fn_80388290((u8 *) arg0 + 0x3C);
+    state = fn_80388290(&arg0->f3C);
     if (state == 3) {
         fn_80369D3C(arg0, 2);
     } else if (state == 4) {
@@ -1082,7 +1082,7 @@ void *fn_8036981C(Obj80438A40 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = (u8 *)lbl_80438C20;
         if (((s32)arg0->f4) & 0x20000000) {
-            fn_803880F0((s8 *) arg0 + 0x3C);
+            fn_803880F0(&arg0->f3C);
         }
         fn_8035F3D4(arg0, 0);
         if (arg1 > 0) {

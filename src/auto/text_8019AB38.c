@@ -255,25 +255,25 @@ void fn_8019AEC4(void) {
     extern s32 lbl_8056FF70;
     extern s32 lbl_8056FF74;
     extern s32 lbl_805709A0;
-    s32 early;
+    S80362BB0 *early;
     s32 flags;
-    s32 p;
+    S80362BB0 *p;
     if (lbl_8056FF74 == 2) {
-        early = lbl_805709A0;
-        fn_80362BB0(early);
-        ((S80362BB0_f120 *)((S80362BB0 *)early)->f120)->f10 |= 0x40;
+        early = (S80362BB0 *)lbl_805709A0;
+        fn_80362BB0((long)early);
+        ((S80362BB0_f120 *)early->f120)->f10 |= 0x40;
     }
     if (lbl_8056FF70 != 0) {
         if (lbl_8056FF74 != 0) {
-            early = lbl_805709A0;
-            fn_80362BB0(early);
-            ((S80362BB0_f120 *)((S80362BB0 *)early)->f120)->f10 &= ~0x40;
+            early = (S80362BB0 *)lbl_805709A0;
+            fn_80362BB0((long)early);
+            ((S80362BB0_f120 *)early->f120)->f10 &= ~0x40;
         } else {
-            p = lbl_805709A0;
-            flags = ((S80362BB0_f120 *)((S80362BB0 *)p)->f120)->f10;
+            p = (S80362BB0 *)lbl_805709A0;
+            flags = ((S80362BB0_f120 *)p->f120)->f10;
             fn_8001A974(lbl_8056FF70);
-            fn_80362BB0(p);
-            fn_8035E06C(((s32)((S80362BB0 *)p)->f120), 0, flags | 0x40);
+            fn_80362BB0((long)p);
+            fn_8035E06C(((s32)p->f120), 0, flags | 0x40);
         }
     }
 }

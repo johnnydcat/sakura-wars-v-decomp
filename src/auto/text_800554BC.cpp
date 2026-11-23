@@ -103,7 +103,7 @@ obj=(void *)fn_8000D760(0x40);
 if(obj) obj=fn_80370B34(obj,0,0,0xf2000000,0,0,0);
 arg0->f34=obj;
 if(obj) {
-slot=(u8 *)arg0+0x34;
+slot=&arg0->f34;
 obj=(void *)fn_8000D760(0x48);
 if(obj) obj=fn_8037139C(obj,slot,1);
 arg0->f30=obj;

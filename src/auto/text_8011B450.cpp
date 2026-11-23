@@ -38,7 +38,7 @@ typedef struct S_ActorSubResFDC48_8011B450 { S_ActorSubResFDC48_8011B450_MEMBERS
 /* S8011B6F0: first parameter of fn_8011B6F0 */
 #define S8011B6F0_MEMBERS \
     u8 p0[0x4C]; \
-    void *f4C; \
+    struct T_8011B450_3 *f4C; \
     u8 p50[0x50]; \
     s32 fA0; \
     u8 pA4[0xF0]; \
@@ -383,13 +383,13 @@ return (u8*)entry->f0+(u8)variant*40;
 return 0;
 }
 
-static inline s32 GetActorEffectId17888(void *owner, s32 id, u32 n) {
+static inline s32 GetActorEffectId17888(S_ActorSubResFDC48_8011B450 *owner, s32 id, u32 n) {
     u32 index;
     S_ActorSubResFDC48_table *data;
     S_ActorSubResFDC48_entry *entry;
-    if (!((S_ActorSubResFDC48_8011B450 *)owner)->f21C) return 0;
+    if (!owner->f21C) return 0;
     index = fn_801B2D10(owner, id);
-    data = ((S_ActorSubResFDC48_8011B450 *)owner)->f21C;
+    data = owner->f21C;
     if (index >= data->f18->f8) entry = 0;
     else entry = (S_ActorSubResFDC48_entry *)((u8 *)data->f1C + index * 12);
     if (entry) {
@@ -448,7 +448,7 @@ void *fn_8011B450(void *arg0) {
 
 s32 fn_8011B494(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
  void *fn_8001787C(s32);
- void *fn_8011B618(void *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4); void *fn_8011B6F0(void *, void *, s32, s32, s32); void *fn_8011D1F0(void *, void *, s32, s32, s32); void *fn_8011D3D0(void *, void *, s32, s32, s32);
+ void *fn_8011B618(void *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4); void *fn_8011B6F0(void *, void *, s32, s32, s32); void *fn_8011D1F0(void *, void *, s32, s32, s32); void *fn_8011D3D0(T8011D3D0_arg0 *, void *, s32, s32, s32);
  s32 fn_801C113C(void *);
  void *p;
  s32 flag;
@@ -476,7 +476,7 @@ s32 fn_8011B494(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
  if(p) p=fn_8011D1F0(p,arg0,arg1,arg2,arg3);
  } else {
  p=fn_8001787C(0xA4);
- if(p) p=fn_8011D3D0(p,arg0,arg1,arg2,arg3);
+ if(p) p=fn_8011D3D0((T8011D3D0_arg0 *)p,arg0,arg1,arg2,arg3);
  }
  return (s32)p;
  }
@@ -536,7 +536,7 @@ void *fn_8011B6F0(S8011B6F0 *arg0) {
     arg0->f1B4 = lbl_805728EC;
     arg0->f1A4 = lbl_805728E8;
     arg0->f1B8 = lbl_805728EC;
-    arg0->fA0 = ((T_8011B450_3 *)arg0->f4C)->f1A8;
+    arg0->fA0 = arg0->f4C->f1A8;
     return arg0;
 }
 
@@ -647,7 +647,7 @@ arg0->f1C0=1;
 fn_8018CEA4(arg0);
 }
 
-void fn_8011D138(void*);
+void fn_8011D138(Obj803FD500 *);
 void fn_8011CFD4(M2C_UNK,Vec4*);
 typedef struct T_fn_8011BAE4_directionA {
     f32 f0;
@@ -660,16 +660,7 @@ typedef struct T_fn_8011BAE4_effect {
     u32 fA4;
 } T_fn_8011BAE4_effect;
 
-typedef struct T_fn_8011BAE4_directionB {
-    f32 f0;
-    u8 pad4[0x4];
-    f32 f8;
-} T_fn_8011BAE4_directionB;
 
-typedef struct T_fn_8011BAE4_effect2 {
-    u8 pad0[0xA4];
-    u32 fA4;
-} T_fn_8011BAE4_effect2;
 void fn_8011BAE4(Obj803FD500 *self, s32 event) {
 M2C_UNK fn_801B417C(s32,s32); M2C_UNK fn_801B4074(s32,s32,s32,s32); M2C_UNK fn_801B4100(s32,s32,s32); s32 fn_801B4334(s32,s32);
 
@@ -678,7 +669,7 @@ s32 fn_8039E0C4(f32,f32); s32 fn_8039E1C8(s32); s32 fn_801CC084(s32);
 EffectStep232D4 descriptors[2];
 EffectMatrix34 matrix;EffectStep232D4 desc2; Vec4 directionA,directionB; UnkVec4_1045 position;
 void *effect; S8011BAE4_lead *lead; S8011BAE4_node *node; u32 n; void **actors; u8 *slot; void *owner; u32 i; u32 total;
-void *effect2; S_ActorSubResFDC48_8011B450 *owner2; u32 n2; u8 *slot2; void **actors2; u32 i2;
+Obj803FD3A0 *effect2; S_ActorSubResFDC48_8011B450 *owner2; u32 n2; u8 *slot2; void **actors2; u32 i2;
 s32 resource,check; f32 b2,c2,d2,f2,e2,a2; f32 c,d,e,f,g,h,b,a;
 if(event==44)goto case44;if(event==45)goto case45;if(event==46)goto case46;if(event==47)goto case47;if(event==48)goto case48;if(event==49)goto case49;return; /* goto ladder: a switch compiles to a different compare sequence */
 case44:
@@ -742,7 +733,7 @@ descriptors[0].effect=GetActorEffectId17888(self->f4C,0x43,6);
 descriptors[0].rate=a;descriptors[0].mode=1;descriptors[0].flags=2;
 switch(i){case 0:descriptors[0].time=b;descriptors[0].rate=h;descriptors[0].scale=g;break;case 1:descriptors[0].time=f+fn_8039E128(lbl_805728F4);descriptors[0].scale=c;break;case 2:descriptors[0].time=e+fn_8039E128(lbl_805728F4);descriptors[0].scale=c;break;case 3:descriptors[0].time=d+fn_8039E128(lbl_805728F4);descriptors[0].scale=c;break;}
 effect=fn_8001787C(0x124);
-if(effect){owner=self->f4C;resource=GetActorEffectId17888(owner,0x44,1);effect=fn_8011A4D4(effect,(s32)owner,actors[i%n],i+0x4e20,resource,i);}
+if(effect){owner=self->f4C;resource=GetActorEffectId17888((S_ActorSubResFDC48_8011B450 *)owner,0x44,1);effect=fn_8011A4D4(effect,(s32)owner,actors[i%n],i+0x4e20,resource,i);}
 ((Obj803FD500 *)slot)->f88=(Obj803FD3A0 *)effect;fn_8011A72C(effect,&descriptors[0],1);
 ((Obj803FD500 *)slot)->f88->fF8=0xc350;
 effect=((Obj803FD500 *)slot)->f88;((Obj803FD3A0 *)effect)->f100=0x13;((Obj803FD3A0 *)effect)->f108=0;
@@ -755,7 +746,7 @@ descriptors[0].animation=GetActorAnimationA9B8(self->f4C,0x45,4);
 descriptors[0].effect=GetActorEffectId17888(self->f4C,0x43,5);
 descriptors[0].time=lbl_80572918;descriptors[0].rate=lbl_805728E8;descriptors[0].mode=1;descriptors[0].scale=lbl_8057291C;descriptors[0].flags=2;
 effect=fn_8001787C(0x124);
-if(effect){owner=self->f4C;resource=GetActorEffectId17888(owner,0x44,1);effect=fn_8011A4D4(effect,(s32)owner,actors[4%n],0x4e24,resource,4);}
+if(effect){owner=self->f4C;resource=GetActorEffectId17888((S_ActorSubResFDC48_8011B450 *)owner,0x44,1);effect=fn_8011A4D4(effect,(s32)owner,actors[4%n],0x4e24,resource,4);}
 self->f98=(Obj803FD3A0 *)effect;fn_8011A72C(effect,&descriptors[0],1);
 self->f98->fF8=0xc350;
 fn_8011AFD0(self->f98,lbl_80572914);
@@ -764,7 +755,7 @@ descriptors[0].animation=GetActorAnimationA9B8(self->f4C,0x45,5);
 descriptors[0].effect=GetActorEffectId17888(self->f4C,0x43,6);
 descriptors[0].time=lbl_80572920+fn_8039E128(lbl_805728F4);descriptors[0].rate=lbl_805728E8;descriptors[0].mode=1;descriptors[0].scale=lbl_80572908;descriptors[0].flags=2;
 effect=fn_8001787C(0x124);
-if(effect){owner=self->f4C;resource=GetActorEffectId17888(owner,0x44,1);effect=fn_8011A4D4(effect,(s32)owner,actors[4%n],0x4e24,resource,4);}
+if(effect){owner=self->f4C;resource=GetActorEffectId17888((S_ActorSubResFDC48_8011B450 *)owner,0x44,1);effect=fn_8011A4D4(effect,(s32)owner,actors[4%n],0x4e24,resource,4);}
 self->f9C=(Obj803FD3A0 *)effect;fn_8011A72C(effect,&descriptors[0],1);
 self->f9C->fF8=0xc350;
 effect=self->f9C;((Obj803FD3A0 *)effect)->f100=0x13;((Obj803FD3A0 *)effect)->f108=0;
@@ -775,8 +766,8 @@ fn_801B4100((s32)self->f4C,0x16,0x190);fn_801B4100((s32)self->f4C,0x16,0x1a4);
 fn_801B4074((s32)self->f4C,0x16,0x1b8,1);fn_801B417C((s32)self->f4C,0x29cc);return;
 case49:
 fn_801B3A84((s32)self->f4C,0x2710);fn_801B3A84((s32)self->f4C,0x271a);fn_801B3A84((s32)self->f4C,0x2724);fn_801B3A84((s32)self->f4C,0x272e);fn_801B3A84((s32)self->f4C,0xc35a);
-fn_8011CFD4((s32)self,&directionB);self->f4C->fF0=fn_8039E0C4(-((T_fn_8011BAE4_directionB *)(&directionB))->f0,-((T_fn_8011BAE4_directionB *)(&directionB))->f8);
-effect2=self->f4C;((T_fn_8011BAE4_effect2 *)effect2)->fA4|=0x2000000;((Obj803FD3A0 *)effect2)->fB0|=0x40;
+fn_8011CFD4((s32)self,&directionB);self->f4C->fF0=fn_8039E0C4(-((T_fn_8011BAE4_directionA *)(&directionB))->f0,-((T_fn_8011BAE4_directionA *)(&directionB))->f8);
+effect2=(Obj803FD3A0 *)self->f4C;((T_fn_8011BAE4_effect *)effect2)->fA4|=0x2000000;effect2->fB0|=0x40;
 total=self->f60+1;fn_8039E1C8(total);
 a2=lbl_80572924;slot2=(u8*)self;n2=((T_lbl_8056FFBC *)lbl_8056FFBC)->fBB0;actors2=(void**)(lbl_8056FFBC+0xbb4);
 b2=lbl_80572934;i2=0;c2=lbl_80572930;d2=lbl_8057292C;e2=lbl_80572928;f2=lbl_805728FC;
@@ -784,15 +775,15 @@ for(;i2<total;){
 desc2.animation=GetActorAnimationA9B8(self->f4C,0x45,i2);desc2.effect=GetActorEffectId17888(self->f4C,0x43,5);
 desc2.mode=1;desc2.scale=a2;desc2.flags=2;
 switch(i2){case 0:desc2.rate=e2;desc2.time=f2;break;case 1:desc2.time=d2+fn_8039E128(lbl_805728F4);break;case 2:desc2.time=c2+fn_8039E128(lbl_805728F4);break;case 3:desc2.time=b2+fn_8039E128(lbl_805728F4);break;}
-effect2=fn_8001787C(0x124);
-if(effect2){owner2=self->f4C;resource=ActorSubResFDC48(owner2,0x44);effect2=fn_8011A4D4(effect2,(s32)owner2,actors2[i2%n2],i2+0x4e20,resource,(s32)self->f60);}
-((Obj803FD500 *)slot2)->f88=(Obj803FD3A0 *)effect2;fn_8011A72C(effect2,&desc2,1);
+effect2=(Obj803FD3A0 *)fn_8001787C(0x124);
+if(effect2){owner2=self->f4C;resource=ActorSubResFDC48(owner2,0x44);effect2=(Obj803FD3A0 *)fn_8011A4D4(effect2,(s32)owner2,actors2[i2%n2],i2+0x4e20,resource,(s32)self->f60);}
+((Obj803FD500 *)slot2)->f88=effect2;fn_8011A72C(effect2,&desc2,1);
 ((Obj803FD500 *)slot2)->f88->fF8=0xc350;
-effect2=((Obj803FD500 *)slot2)->f88;((Obj803FD3A0 *)effect2)->f100=i2+0xf;((Obj803FD3A0 *)effect2)->f108=0;
+effect2=((Obj803FD500 *)slot2)->f88;effect2->f100=i2+0xf;effect2->f108=0;
 resource=GetActorEffectId17888(self->f4C,0x44,2);((Obj803FD500 *)slot2)->f88->fFC=resource;
 fn_8011AFD0(((Obj803FD500 *)slot2)->f88,lbl_80572914);
-effect2=((Obj803FD500 *)slot2)->f88;i2++;((Obj803FD3A0 *)effect2)->f50|=4;((Obj803FD500 *)slot2)->f88->f50|=8;
-effect2=((Obj803FD500 *)slot2)->f88;slot2+=4;((Obj803FD3A0 *)effect2)->f104=0xb;
+effect2=((Obj803FD500 *)slot2)->f88;i2++;effect2->f50|=4;((Obj803FD500 *)slot2)->f88->f50|=8;
+effect2=((Obj803FD500 *)slot2)->f88;slot2+=4;effect2->f104=0xb;
 }
 fn_801B4100((s32)self->f4C,0x16,0x190);fn_801B4100((s32)self->f4C,0x16,0x1a4);fn_801B4074((s32)self->f4C,0x16,0x1c2,1);
 actors2=((T_lbl_8056FFBC *)lbl_8056FFBC)->fD40;if(actors2)lead=(S8011BAE4_lead *)(*actors2);else lead=0;
@@ -859,7 +850,7 @@ typedef struct T_fn_8011D138_deref_var_r31 {
     u8 pad0[0x94];
     s32 f94;
 } T_fn_8011D138_deref_var_r31;
-void fn_8011D138(void *arg0) {
+void fn_8011D138(Obj803FD500 *arg0) {
     s32 fn_801CC084(s32);
     extern s32 lbl_8056FFBC;
     f32 temp_f31 = lbl_80572938;
@@ -948,12 +939,12 @@ typedef struct T_fn_8011D3D0_arg0 {
     u8 pad0[0x78];
     const void * f78;
 } T_fn_8011D3D0_arg0;
-void *fn_8011D3D0(void *arg0) {
+void *fn_8011D3D0(T8011D3D0_arg0 *arg0) {
     M2C_UNK fn_8018D934();
     
     fn_8018D934();
-    ((T8011D3D0_arg0 *)arg0)->f10 = ((u8 *)lbl_803FD3F0);
-    ((T8011D3D0_arg0 *)arg0)->f34 = ((u8 *)lbl_803FD3F0) + 0x38;
+    arg0->f10 = ((u8 *)lbl_803FD3F0);
+    arg0->f34 = ((u8 *)lbl_803FD3F0) + 0x38;
     ((T_fn_8011D3D0_arg0 *)arg0)->f78 = lbl_803BD090;
     return arg0;
 }

@@ -26,14 +26,6 @@ typedef struct S80396C2C { S80396C2C_MEMBERS } S80396C2C;
     f32 f24;
 typedef struct S80396C6C { S80396C6C_MEMBERS } S80396C6C;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80396C2C_arg1 T_fn_80396C2C_arg1;
-#define T_fn_80396C2C_arg1_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    u8 p8[0x8]; \
-    f32 f10; \
-    f32 f14;
-struct T_fn_80396C2C_arg1 { T_fn_80396C2C_arg1_MEMBERS };
 
 /* .rodata 0x803DB5C8-0x803DB600 */
 
@@ -76,10 +68,10 @@ void fn_80396BE0(void *arg0, f32 farg0, f32 farg1) {
 }
 
 void fn_80396C2C(S80396C2C *arg0, const void *arg1) {
-    arg0->f0 = ((T_fn_80396C2C_arg1 *)arg1)->f0;
-    arg0->f4 = ((T_fn_80396C2C_arg1 *)arg1)->f4;
-    arg0->f10 = ((T_fn_80396C2C_arg1 *)arg1)->f10;
-    arg0->f14 = ((T_fn_80396C2C_arg1 *)arg1)->f14;
+    arg0->f0 = ((S80396C2C *)arg1)->f0;
+    arg0->f4 = ((S80396C2C *)arg1)->f4;
+    arg0->f10 = ((S80396C2C *)arg1)->f10;
+    arg0->f14 = ((S80396C2C *)arg1)->f14;
 }
 
 void fn_80396C50(void *arg0) {
