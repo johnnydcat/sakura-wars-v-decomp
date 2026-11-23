@@ -44,26 +44,6 @@ typedef struct T803A5454_a {
     };
     u32 f4C;
 } T803A5454_a;
-/* S803A7B8C: first parameter of fn_803A7B8C */
-#define S803A7B8C_MEMBERS \
-    u8 p0[0x24]; \
-    u32 f24; \
-    u32 f28; \
-    u8 p2C[0x18]; \
-    u32 f44; \
-    u8 p48[0x28]; \
-    u32 f70; \
-    u32 f74; \
-    u32 f78; \
-    u8 p7C[0xA8]; \
-    u32 f124; \
-    u32 f128; \
-    u32 f12C; \
-    u8 p130[0x9C]; \
-    u32 f1CC; \
-    u32 f1D0; \
-    u32 f1D4;
-typedef struct S803A7B8C { S803A7B8C_MEMBERS } S803A7B8C;
 /* S803A8CBC: first parameter of fn_803A8CBC */
 #define S803A8CBC_MEMBERS \
     u8 p0[0xC]; \
@@ -2237,60 +2217,10 @@ return 1;
 }
 #pragma global_optimizer reset
 
-/* one of the two 0xB4-byte records that follow S803A7A7C (S803A31D4 + 0x64) */
-typedef struct S803A7A7C_rec {
-    u16 f0;
-    u16 f2;
-    u16 f4;
-    u8 p6[0x6];
-    s32 fC;
-    s32 f10;
-    s32 f14;
-    s32 f18;
-    f32 f1C;
-    f32 f20;
-    f32 f24;
-    f32 f28;
-    f32 f2C;
-    f32 f30;
-    f32 f34;
-    f32 f38;
-    f32 f3C;
-    f32 f40;
-    f32 f44;
-    f32 f48;
-    f32 f4C;
-    f32 f50;
-    f32 f54;
-    f32 f58;
-    f32 f5C;
-    f32 f60;
-    f32 f64;
-    f32 f68;
-    f32 f6C;
-    u8 p70[0x4];
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-    s32 f80;
-    s32 f84;
-    s32 f88;
-    f32 f8C;
-    f32 f90;
-    f32 f94;
-    f32 f98;
-    s32 f9C;
-    u8 pA0[0x4];
-    s32 fA4;
-    s32 fA8;
-    f32 fAC;
-    u8 fB0;
-    u8 pB1[0x3];
-} S803A7A7C_rec;
 /* S803A7A7C and the records after it */
 typedef struct S803A7A7C_ext {
     S803A7A7C h;
-    S803A7A7C_rec rec[2];
+    S803A31D4_rec rec[2];
 } S803A7A7C_ext;
 void fn_803A7A7C(S803A7A7C_ext *arg0) {
     s32 i;
@@ -2356,27 +2286,27 @@ void fn_803A7A7C(S803A7A7C_ext *arg0) {
     }
 }
 
-s32 fn_803A7B8C(S803A7B8C *arg0,s32 arg1,s32 arg2) { u32 type;
+s32 fn_803A7B8C(S803A31D4 *arg0,s32 arg1,s32 arg2) { u32 type;
  if(!arg0) return 0;
- arg0->f24=arg1;arg0->f28=arg2;arg0->f44=0;
-switch((u32)arg2) {case 11: {arg0->f70=1;arg0->f74=0;arg0->f78=0;arg0->f1CC=(u32)fn_803A69B4;arg0->f1D0=12;arg0->f1D4=16;break;}
-case 10: case 12: {arg0->f70=0;arg0->f74=0;arg0->f78=0;arg0->f1CC=(u32)fn_803A6004;arg0->f1D0=16;arg0->f1D4=20;break;}
-case 13: {arg0->f70=0;arg0->f74=0;arg0->f78=0;arg0->f1CC=(u32)fn_803A7760;arg0->f1D0=24;arg0->f1D4=24;break;}
+ arg0->f24=arg1;arg0->f28=arg2;arg0->f2C.f18=0;
+switch((u32)arg2) {case 11: {arg0->f64[0].fC=1;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f1CC=(void *)fn_803A69B4;arg0->f1D0=12;arg0->f1D4=16;break;}
+case 10: case 12: {arg0->f64[0].fC=0;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f1CC=(void *)fn_803A6004;arg0->f1D0=16;arg0->f1D4=20;break;}
+case 13: {arg0->f64[0].fC=0;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f1CC=(void *)fn_803A7760;arg0->f1D0=24;arg0->f1D4=24;break;}
 default: {type=((u32)arg1>>24)&15;
-switch(type) {case 0: case 1: {arg0->f70=0;arg0->f74=0;arg0->f78=0;arg0->f1CC=(u32)fn_803A5C04;arg0->f1D0=16;arg0->f1D4=20;break;}
-case 2: {arg0->f70=0;arg0->f74=0;arg0->f78=1;arg0->f1CC=(u32)fn_803A62DC;arg0->f1D0=12;arg0->f1D4=16;break;}
-case 3: {arg0->f70=1;arg0->f74=0;arg0->f78=0;arg0->f1CC=(u32)fn_803A667C;arg0->f1D0=12;arg0->f1D4=16;break;}
-case 4: {arg0->f70=1;arg0->f74=0;arg0->f78=1;arg0->f1CC=(u32)fn_803A6C6C;arg0->f1D0=8;arg0->f1D4=12;break;}
-case 5: {arg0->f70=0;arg0->f74=1;arg0->f78=1;arg0->f1CC=(u32)fn_803A6EF4;arg0->f1D0=8;arg0->f1D4=12;break;}
-case 6: {arg0->f70=1;arg0->f74=1;arg0->f78=1;arg0->f1CC=(u32)fn_803A715C;arg0->f1D0=4;arg0->f1D4=8;break;}
-case 7: {arg0->f44=1;arg0->f70=0;arg0->f74=0;arg0->f78=0;arg0->f124=0;arg0->f128=0;arg0->f12C=0;arg0->f1CC=(u32)fn_803A752C;arg0->f1D0=24;arg0->f1D4=24;break;} default: return 0;
+switch(type) {case 0: case 1: {arg0->f64[0].fC=0;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f1CC=(void *)fn_803A5C04;arg0->f1D0=16;arg0->f1D4=20;break;}
+case 2: {arg0->f64[0].fC=0;arg0->f64[0].f10=0;arg0->f64[0].f14=1;arg0->f1CC=(void *)fn_803A62DC;arg0->f1D0=12;arg0->f1D4=16;break;}
+case 3: {arg0->f64[0].fC=1;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f1CC=(void *)fn_803A667C;arg0->f1D0=12;arg0->f1D4=16;break;}
+case 4: {arg0->f64[0].fC=1;arg0->f64[0].f10=0;arg0->f64[0].f14=1;arg0->f1CC=(void *)fn_803A6C6C;arg0->f1D0=8;arg0->f1D4=12;break;}
+case 5: {arg0->f64[0].fC=0;arg0->f64[0].f10=1;arg0->f64[0].f14=1;arg0->f1CC=(void *)fn_803A6EF4;arg0->f1D0=8;arg0->f1D4=12;break;}
+case 6: {arg0->f64[0].fC=1;arg0->f64[0].f10=1;arg0->f64[0].f14=1;arg0->f1CC=(void *)fn_803A715C;arg0->f1D0=4;arg0->f1D4=8;break;}
+case 7: {arg0->f2C.f18=1;arg0->f64[0].fC=0;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f64[1].fC=0;arg0->f64[1].f10=0;arg0->f64[1].f14=0;arg0->f1CC=(void *)fn_803A752C;arg0->f1D0=24;arg0->f1D4=24;break;} default: return 0;
 }
 }} return 1;}
 
 void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
     
-    M2C_UNK fn_803A7B8C(S803A7B8C *, s32, s32);
+    M2C_UNK fn_803A7B8C(S803A31D4 *, s32, s32);
 
     fn_8039EBF0((M2C_UNK) arg0, 0x2DC);
     fn_803A7A7C((S803A7A7C_ext *)((u8 *) arg0 + 0x2C));

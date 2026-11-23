@@ -171,7 +171,7 @@ void *fn_800AEEC0(Obj803EC2F0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     if (var_r3 != 0) {
         var_r3 = fn_800A81E0(var_r3, (s32)arg0);
     }
-    arg0->f58 = var_r3;
+    arg0->f58 = (Obj803DFE00 *)var_r3;
     arg0->f5C = 0;
     arg0->f3C = 0;
     if (arg2 != 0) {
@@ -215,9 +215,9 @@ void *fn_800AEFCC(Obj803EC2F0 *arg0, s32 arg1) {
             delete p;
             arg0->f5C = 0;
         }
-        if (arg0->f58 != NULL) {
+        if (arg0->f58 != 0) {
             ((Obj803DFE00V *)arg0->f58)->m800074F8();
-            arg0->f58 = NULL;
+            arg0->f58 = 0;
         }
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
@@ -244,8 +244,7 @@ void fn_800AF0D8(Obj803EC2F0 *arg0) {
         }
         break;
     case 1:
-        p = (Obj80439418 *)arg0->f58;
-        w = p->f4;
+        w = arg0->f58->f4;
         if ((w & 0x80000000) == 0) {
             if (w & 0x40000000) {
                 arg0->f34 = 2;
@@ -322,7 +321,7 @@ void fn_800AF0D8(Obj803EC2F0 *arg0) {
         fn_800A8324(arg0->f58, arg0->f48, arg0->f4C, (s32) arg0->f68, arg0->f60, arg0->f64);
         arg0->f34 = 6;
     case 6:
-        w = ((Obj80439418 *)arg0->f58)->f4;
+        w = arg0->f58->f4;
         if ((w & 0x80000000) == 0) {
             if (w & 0x40000000) {
                 fn_8000ECA8(lbl_803B9168 + 6);
@@ -353,7 +352,7 @@ void fn_800AF0D8(Obj803EC2F0 *arg0) {
         fn_800A8400(arg0->f58, v, (s32) arg0->f68, arg0->f60, arg0->f64);
         arg0->f34 = 9;
     case 9:
-        w = ((Obj80439418 *)arg0->f58)->f4;
+        w = arg0->f58->f4;
         if ((w & 0x80000000) == 0) {
             if (w & 0x40000000) {
                 arg0->f34 = 2;

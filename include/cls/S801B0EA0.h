@@ -19,6 +19,16 @@ typedef struct T_T_S801B0EA0_21C_18 { T_T_S801B0EA0_21C_18_MEMBERS } T_T_S801B0E
     struct T_T_S801B0EA0_21C_18 *f18; \
     u8 *f1C;
 typedef struct T_S801B0EA0_21C { T_S801B0EA0_21C_MEMBERS } T_S801B0EA0_21C;
+/* S801B0EA0_f1F0_f3C: what S801B0EA0_f1F0.f3C points to (f3C: the collision model fn_80383AF0 tests) */
+typedef struct S801B0EA0_f1F0_f3C {
+    u8 p0[0x3C];
+    void *f3C;
+} S801B0EA0_f1F0_f3C;
+/* S801B0EA0_f1F0: one of the S801B0EA0.f218 hit objects listed in f1F0[] (fn_80061018 / fn_8006103C fill them) */
+typedef struct S801B0EA0_f1F0 {
+    u8 p0[0x3C];
+    S801B0EA0_f1F0_f3C *f3C;
+} S801B0EA0_f1F0;
 /* S801B0EA0: first parameter of fn_801B1968, fn_801B1B48 */
 #define S801B0EA0_MEMBERS \
     u8 p0[0x42]; \
@@ -43,12 +53,11 @@ typedef struct T_S801B0EA0_21C { T_S801B0EA0_21C_MEMBERS } T_S801B0EA0_21C;
     f32 f19C; \
     f32 f1A0; \
     f32 f1A4; \
-    void *f1A8; \
+    struct Obj80439240 *f1A8; \
     u8 p1AC[0x14]; \
     u32 f1C0; \
     u8 p1C4[0x2C]; \
-    void *f1F0; \
-    u8 p1F4[0x24]; \
+    S801B0EA0_f1F0 *f1F0[10]; /* f218 of them used */ \
     u32 f218; \
     struct T_S801B0EA0_21C *f21C; \
     u8 p220[0x18]; \

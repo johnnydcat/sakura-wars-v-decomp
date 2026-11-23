@@ -288,7 +288,7 @@ s32 WBCSetZEROPoint(f64 *arg0, u32 arg1) {
     return 0;
 }
 
-u32 WBCRead(void *arg0, f64 *arg1, u32 arg2) {
+u32 WBCRead(S802BF4D0 *arg0, f64 *arg1, u32 arg2) {
 extern volatile s32 lbl_80570310;
 extern s32 lbl_80570328;
 extern u16 lbl_804A6B78[4][3];
@@ -298,13 +298,13 @@ if(!lbl_80570310) return -2;
 if(arg2<4 || !arg0 || !arg1) return -4;
 table=lbl_804A6B78[0]; coef=lbl_804A6BA8[0]; sum=0;
 for(channel=0;channel<4;channel++) {
-raw=((S802BF4D0 *)arg0)->f2A; index=0;
+raw=arg0->f2A[0]; index=0;
 for(index=0,i=0;i<2;i++) { if(raw>table[i+1]) index++; }
 if(index==2) index--;
 segment=coef+index; scale=segment[0]; offset=segment[3]; value=(f64)(u32)raw; value-=offset; adjusted=value-coef[6];
 if(0.0==scale || 0.0==adjusted) *arg1=0.0;
 else *arg1=(adjusted/scale)/1000.0;
-sum+=raw-table[0]; arg0=(u8*)arg0+2; table+=3; coef+=7; arg1++;
+sum+=raw-table[0]; arg0=(S802BF4D0 *)((u8*)arg0+2); table+=3; coef+=7; arg1++;
 }
 lbl_80570328=sum;
 return sum>1000;

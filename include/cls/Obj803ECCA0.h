@@ -1,9 +1,33 @@
 #ifndef CLS_OBJ803ECCA0_H
 #define CLS_OBJ803ECCA0_H
 #include "cls/Obj803DFE00.h"
+/* Obj803ECCA0_flags: the Obj803DFE00 f4 task flags as bits (b0 = 0x80000000) */
+typedef struct Obj803ECCA0_flags {
+    u32 b0 : 1;
+    u32 b1 : 1;
+    u32 b2 : 1;
+    u32 b3 : 1;
+    u32 b4 : 1;
+    u32 pad : 24;
+    u32 b29 : 1;
+    u32 b30 : 1;
+    u32 b31 : 1;
+} Obj803ECCA0_flags;
 /* Obj803ECCA0: vtable lbl_803ECCA0 (auto/text_800CA060.cpp); ctor/dtor fn_800CAB6C, fn_800CAF2C; alloc size 0xC4/0x100; base Obj803DFE00 */
 #define Obj803ECCA0_MEMBERS \
-    Obj803DFE00_MEMBERS \
+    /* Obj803DFE00 members, with f4 also as bits */ \
+    s32 f0; \
+    union { u32 f4; Obj803ECCA0_flags f4_b; }; \
+    s32 f8; \
+    void *fC; \
+    void *f10; \
+    s32 f14; \
+    u32 f18; \
+    s32 f1C; \
+    f32 f20; \
+    void *f24; \
+    s32 f28; \
+    u8 p2C[0x8]; \
     s32 f34; \
     s32 f38; \
     s32 f3C; \
@@ -18,12 +42,8 @@
     void *f60; \
     s32 f64; \
     s32 f68; \
-    s32 f6C; \
-    s32 f70; \
-    s32 f74; \
-    s32 f78; \
-    s32 f7C; \
-    u8 p80[0x14]; \
+    union { struct { s32 f6C; s32 f70; s32 f74; s32 f78; s32 f7C; }; s32 f6C_a[5]; }; /* per-slot handle (slot i: fn_800078C4(i + 2)) */ \
+    s32 f80[5]; /* per-slot id (fn_800CB008(.., 1, i + 2) + 1) */ \
     s32 f94; \
     s32 f98; \
     s32 f9C; \

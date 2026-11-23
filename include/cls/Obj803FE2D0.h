@@ -1,5 +1,16 @@
 #ifndef CLS_OBJ803FE2D0_H
 #define CLS_OBJ803FE2D0_H
+/* Obj803FE2D0_f238_e: one 0xC-byte entry of the id table at Obj803FE2D0_f238 + 0x3B0 (fn_801BE074 .. fn_801BE1A8) */
+typedef struct Obj803FE2D0_f238_e {
+    s32 f0; /* id, < 0: none */
+    f32 f4;
+    s32 f8;
+} Obj803FE2D0_f238_e;
+/* Obj803FE2D0_f238: object pointed to by Obj803FE2D0.f238 */
+typedef struct Obj803FE2D0_f238 {
+    u8 p0[0x3B0];
+    Obj803FE2D0_f238_e f3B0[1];
+} Obj803FE2D0_f238;
 /* Obj803FE2D0: vtable lbl_803FE2D0 (auto/text_80125270.c); ctor/dtor fn_80125000; alloc size 0x4CC */
 #define Obj803FE2D0_MEMBERS \
     u8 p0[0x4]; \
@@ -15,7 +26,7 @@
     u8 pF4[0xB0]; \
     f32 f1A4; \
     u8 p1A8[0x90]; \
-    void *f238; \
+    Obj803FE2D0_f238 *f238; \
     u8 p23C[0x1BC]; \
     s32 f3F8;
 typedef struct Obj803FE2D0 { Obj803FE2D0_MEMBERS } Obj803FE2D0;

@@ -16,17 +16,12 @@ extern "C" {
     struct Obj803E5A20_f2C * f2C;
 typedef struct Obj803E5A20 { Obj803E5A20_MEMBERS } Obj803E5A20;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_Obj803E59E0_2C_f14 T_Obj803E59E0_2C_f14;
 typedef struct Obj803E5A20_f2C Obj803E5A20_f2C;
 typedef struct Obj803E5A20_f28 Obj803E5A20_f28;
 typedef struct Obj803E5A20_f20 Obj803E5A20_f20;
 typedef struct Obj803E5A20_f24 Obj803E5A20_f24;
 typedef struct T_fn_80033F1C_temp_r5 T_fn_80033F1C_temp_r5;
 typedef struct T_80032E5C_8 T_80032E5C_8;
-#define T_Obj803E59E0_2C_f14_MEMBERS \
-    u8 p0[0x4]; \
-    struct T_80032E5C_8 **f4;
-struct T_Obj803E59E0_2C_f14 { T_Obj803E59E0_2C_f14_MEMBERS };
 typedef struct Obj803E5A20_f2C {
     u8 p0[0xC];
     struct T_fn_80033F1C_temp_r5 *fC;
@@ -139,7 +134,7 @@ void *fn_80032E5C(Obj803E59E0 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  arg0->f30=0;
  x=p->f4;
  arg0->f38=ABDA_SWAP32(x);
- y=*p->f14;
+ y=p->f14->f0;
  arg0->f54=0.0f;
  arg0->f34=ABDA_SWAP32(y);
  v=p->f10;
@@ -475,7 +470,7 @@ void fn_80033738(Obj803E59E0 *arg0) {
         fn_8003362C(self);
         break;
     }
-    self->f3C = ((T_Obj803E59E0_2C_f14 *)self->f2C->f14)->f4[self->f30]->f4;
+    self->f3C = self->f2C->f14->f4[self->f30]->f4;
     if (self->fD0 >= 0.0f) {
         self->f0 &= ~8;
     } else {

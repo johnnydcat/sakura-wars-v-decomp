@@ -14,33 +14,13 @@ void fn_8035E898(void *, void *);
 typedef struct Obj803E5220 { Obj803E5220_MEMBERS } Obj803E5220;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
-typedef struct T_fn_80024224_p T_fn_80024224_p;
-typedef struct T_fn_80024560_ch T_fn_80024560_ch;
 typedef struct T_fn_80024AA8_arg1 T_fn_80024AA8_arg1;
 typedef struct T_fn_80024ABC_track T_fn_80024ABC_track;
-typedef struct T_fn_80024ABC_state T_fn_80024ABC_state;
 typedef struct T_80024224_6 T_80024224_6;
 #define T_lbl_805709A0_MEMBERS \
     u8 p0[0x24]; \
     s32 f24;
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
-#define T_fn_80024224_p_MEMBERS \
-    u8 p0[0x64]; \
-    s32 f64; \
-    u8 p68[0x8]; \
-    f32 f70; \
-    s32 f74;
-struct T_fn_80024224_p { T_fn_80024224_p_MEMBERS };
-#define T_fn_80024560_ch_MEMBERS \
-    f32 f0; \
-    u8 p4[0x8]; \
-    f32 fC; \
-    u32 f10; \
-    u8 p14[0x4]; \
-    f32 f18; \
-    f32 f1C; \
-    s32 f20;
-struct T_fn_80024560_ch { T_fn_80024560_ch_MEMBERS };
 #define T_fn_80024AA8_arg1_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -51,16 +31,6 @@ struct T_fn_80024AA8_arg1 { T_fn_80024AA8_arg1_MEMBERS };
     u32 f0; \
     struct T_80024224_6 **f4;
 struct T_fn_80024ABC_track { T_fn_80024ABC_track_MEMBERS };
-#define T_fn_80024ABC_state_MEMBERS \
-    u8 p0[0x54]; \
-    f32 f54; \
-    f32 f58; \
-    f32 f5C; \
-    f32 f60; \
-    u32 f64; \
-    f32 *f68; \
-    f32 f6C;
-struct T_fn_80024ABC_state { T_fn_80024ABC_state_MEMBERS };
 #define T_80024224_6_MEMBERS \
     u8 p0[0x4]; \
     f32 *f4;
@@ -142,7 +112,7 @@ void fn_80024ABC(Obj803E51E0 *,s32);
 s32 fn_8037D2CC(s32,s32,s32);
 
 s32 off,i;
-T_fn_80024224_p *p; T_Obj803E51E0_2C *data;
+Obj803E51E0_ch *p; T_Obj803E51E0_2C *data;
 u32 c,a,b;
 f32 zero;
 s32 count,mem;
@@ -163,10 +133,10 @@ arg0->f30=mem;
 i=0;
 off=0;
 do {
-p=(T_fn_80024224_p *)((char*)arg0+off);
-p->f64=0;
-p->f74=0;
-p->f70=0.0f;
+p=(Obj803E51E0_ch *)((char*)arg0->f54_ch+off);
+p->f10=0;
+p->f20=0;
+p->f1C=0.0f;
 fn_80024ABC(arg0,i);
 i++; off+=0x24;
 } while(i<4);
@@ -248,13 +218,6 @@ void fn_800244E8(Obj803E51E0 *arg0) {
     } while (i < 4);
 }
 
-typedef struct V_fn_80024560_arg0_f2C_a4_e {
-    u32 * f0;
-} V_fn_80024560_arg0_f2C_a4_e;
-typedef struct V_fn_80024560_arg0_f2C_a4 {
-    u8 p0[0x14];
-    V_fn_80024560_arg0_f2C_a4_e a[1];
-} V_fn_80024560_arg0_f2C_a4;
 void fn_80024560(Obj803E51E0 *arg0, void *arg1, f32 arg2) {
     extern T_lbl_805709A0 *lbl_805709A0;
     
@@ -278,7 +241,7 @@ void fn_80024560(Obj803E51E0 *arg0, void *arg1, f32 arg2) {
     s32 off, off2;
     s32 j;
     u32 *keys;
-    T_fn_80024560_ch *ch;
+    Obj803E51E0_ch *ch;
     f32 step, pos;
 
     if (!(*(volatile u32 *)&arg0->f0 & 0x40000000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
@@ -295,8 +258,8 @@ void fn_80024560(Obj803E51E0 *arg0, void *arg1, f32 arg2) {
                 fn_803A11D0(c, d, a);
             }
             for (i = 0; i < 4; i++) {
-                keys = ((V_fn_80024560_arg0_f2C_a4 *)arg0->f2C)->a[i].f0;
-                ch = (T_fn_80024560_ch *)((u8 *)&arg0->f54 + i * 0x24);
+                keys = arg0->f2C->f14_a[i];
+                ch = &arg0->f54_ch[i];
                 if (ch->f20 == 0) {
                     while (1) {
                         if (ch->f18 >= ch->f1C) {
@@ -387,22 +350,22 @@ void fn_80024ABC(Obj803E51E0 *arg0, s32 arg1) {
 u32 index;
 f32 duration;
 T_fn_80024ABC_track *track = (T_fn_80024ABC_track *)(((void **)arg0->f2C)[arg1+5]);
-T_fn_80024ABC_state *state = (T_fn_80024ABC_state *)((u8 *)arg0+arg1*0x24);
-f32 *data=track->f4[state->f64]->f4;
-state->f68=data;
-state->f6C=ReadSwapF32(data);
-state->f58=ReadSwapF32(state->f68+1);
-index=state->f64;
+Obj803E51E0_ch *state = &arg0->f54_ch[arg1];
+f32 *data=track->f4[state->f10]->f4;
+state->f14=data;
+state->f18=ReadSwapF32(data);
+state->f4=ReadSwapF32(state->f14+1);
+index=state->f10;
 if(index==SwapU32_80048E44(track->f0)-1) {
 if(SwapU32_80048E44(arg0->f2C->f24))
-state->f5C=ReadSwapF32(track->f4[0]->f4+1);
-else state->f5C=state->f58;
-} else state->f5C=ReadSwapF32(track->f4[index+1]->f4+1);
-duration=ReadSwapF32(state->f68);
+state->f8=ReadSwapF32(track->f4[0]->f4+1);
+else state->f8=state->f4;
+} else state->f8=ReadSwapF32(track->f4[index+1]->f4+1);
+duration=ReadSwapF32(state->f14);
 if(duration<9.99999975e-05f)
-state->f60=0.0f;
-else { duration=ReadSwapF32(state->f68); state->f60=(state->f5C-state->f58)/duration; }
-state->f54=state->f58;
+state->fC=0.0f;
+else { duration=ReadSwapF32(state->f14); state->fC=(state->f8-state->f4)/duration; }
+state->f0=state->f4;
 }
 #pragma global_optimizer reset
 

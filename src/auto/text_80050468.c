@@ -3,21 +3,6 @@
 #include "cls/Obj803E5180.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E6878_f24 Obj803E6878_f24;
-typedef struct Obj803E6878_f24_f40 Obj803E6878_f24_f40;
-typedef struct T_fn_80050628_node T_fn_80050628_node;
-#define Obj803E6878_f24_MEMBERS \
-    u8 p0[0x40]; \
-    struct Obj803E6878_f24_f40 *f40;
-struct Obj803E6878_f24 { Obj803E6878_f24_MEMBERS };
-#define Obj803E6878_f24_f40_MEMBERS \
-    u8 p0[0x4C]; \
-    f32 f4C;
-struct Obj803E6878_f24_f40 { Obj803E6878_f24_f40_MEMBERS };
-#define T_fn_80050628_node_MEMBERS \
-    u8 p0[0x4]; \
-    f32 *f4;
-struct T_fn_80050628_node { T_fn_80050628_node_MEMBERS };
 extern void *lbl_803E6878[16];
 
 extern s32 lbl_8056FDA0;
@@ -88,10 +73,10 @@ void *fn_80050468(Obj803E6878 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     arg0->f40 = 0;
     if (count != 0) {
         s32 p = fn_8037D2CC(lbl_8056FDA0, count * 4, 0);
-        arg0->f40 = p;
+        arg0->f40 = (s32 *)p;
         if (p != 0) {
             for (i = 0; i < arg0->f30; i++)
-                ((s32 *)arg0->f40)[i] = 0;
+                arg0->f40[i] = 0;
             return arg0;
         }
     }
@@ -106,7 +91,7 @@ void *fn_80050540(Obj803E6878 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f4 = lbl_803E6878;
         if (arg0->f40 != 0) {
-            fn_8037D388(lbl_8056FDA0, arg0->f40, 0);
+            fn_8037D388(lbl_8056FDA0, (s32)arg0->f40, 0);
         }
         fn_80022A28(arg0, 0);
         if (arg1 > 0) {
@@ -133,11 +118,11 @@ s32 fn_80050620(void) {
 void fn_80050628(Obj803E6878 *arg0) {
     f32 fn_8036AF70(void *);
     
-    Obj803E6878_f24 *motion;
-    Obj803E6878_f24_f40 *track;
+    Obj803E6878_owner *motion;
+    Obj803E6878_motion *track;
     T_T_Obj803E6878_2C_0 *table;
-    T_fn_80050628_node *node;
-    T_fn_80050628_node **nodes;
+    Obj803E6878_key *node;
+    Obj803E6878_key **nodes;
     s32 *done;
     f32 *entry;
     f32 t;
@@ -156,7 +141,7 @@ void fn_80050628(Obj803E6878 *arg0) {
         if (arg0->f38 < arg0->f3C) {
             for (i = 0; i < arg0->f30; i++) {
                 table = arg0->f2C->f0;
-                nodes = (T_fn_80050628_node **)table->f4;
+                nodes = table->f4;
                 node = nodes[i];
                 entry = node->f4;
                 if (SwapF32p_8004747C(entry) < 0.0f) {
@@ -167,20 +152,20 @@ void fn_80050628(Obj803E6878 *arg0) {
                 } else {
                     t = SwapF32p_8004747C(entry);
                 }
-                done = (s32 *)arg0->f40;
+                done = arg0->f40;
                 if (!done[i]) {
                     cb = (void (*)(s32, s32, s32, f32)) arg0->f20->f74;
                     if (cb) {
                         cb(3, (s32) SwapF32p_8004747C(entry + 1), (s32) SwapF32p_8004747C(entry + 2), t);
                     }
                 }
-                done = (s32 *)arg0->f40;
+                done = arg0->f40;
                 done[i] = 0;
             }
         }
         for (j = 0; j < arg0->f30; j++) {
             table = arg0->f2C->f0;
-            nodes = (T_fn_80050628_node **)table->f4;
+            nodes = table->f4;
             node = nodes[j];
             entry = node->f4;
             if (SwapF32p_8004747C(entry) < 0.0f) {
@@ -191,14 +176,14 @@ void fn_80050628(Obj803E6878 *arg0) {
             } else {
                 t = SwapF32p_8004747C(entry);
             }
-            done = (s32 *)arg0->f40;
+            done = arg0->f40;
             if (!done[j]
                 && arg0->f38 >= t) {
                 cb = (void (*)(s32, s32, s32, f32)) arg0->f20->f74;
                 if (cb) {
                     cb(3, (s32) SwapF32p_8004747C(entry + 1), (s32) SwapF32p_8004747C(entry + 2), t);
                 }
-                done = (s32 *)arg0->f40;
+                done = arg0->f40;
                 done[j] = 1;
             }
         }

@@ -121,7 +121,6 @@ typedef struct T_fn_801B1B48_arg1 T_fn_801B1B48_arg1;
 typedef struct T_fn_801B1B48_entry T_fn_801B1B48_entry;
 typedef struct T_fn_801B1B48_entry_f0 T_fn_801B1B48_entry_f0;
 typedef struct T_fn_801B1B48_query T_fn_801B1B48_query;
-typedef struct T_fn_801B1B48_entry_f3C T_fn_801B1B48_entry_f3C;
 typedef struct T_fn_801B1B48_arg2 T_fn_801B1B48_arg2;
 typedef struct T_fn_801B2C3C_prev T_fn_801B2C3C_prev;
 typedef struct T_fn_801B2D10_p T_fn_801B2D10_p;
@@ -184,7 +183,7 @@ struct T_fn_801B1B48_arg1 { T_fn_801B1B48_arg1_MEMBERS };
     u8 p4[0x4]; \
     u8 f8; \
     u8 p9[0x33]; \
-    struct T_fn_801B1B48_entry_f3C *f3C;
+    S801B0EA0_f1F0_f3C *f3C;
 struct T_fn_801B1B48_entry { T_fn_801B1B48_entry_MEMBERS };
 #define T_fn_801B1B48_entry_f0_MEMBERS \
     u32 f0;
@@ -193,10 +192,6 @@ struct T_fn_801B1B48_entry_f0 { T_fn_801B1B48_entry_f0_MEMBERS };
     u8 p0[0x40]; \
     s32 f40;
 struct T_fn_801B1B48_query { T_fn_801B1B48_query_MEMBERS };
-#define T_fn_801B1B48_entry_f3C_MEMBERS \
-    u8 p0[0x3C]; \
-    void *f3C;
-struct T_fn_801B1B48_entry_f3C { T_fn_801B1B48_entry_f3C_MEMBERS };
 #define T_fn_801B1B48_arg2_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -743,7 +738,7 @@ u32 count;
 void *matrix;
 S801B0EA0 *object; S801B1B48_collision *hit; Obj803EBFBC *resource;
 u32 i;
-S80175A60 *stage; S80175A60 *transform; T_fn_801B1B48_entry_f3C *res; T_fn_801B1B48_entry *entry; S801B1B48_collision *collision;
+S80175A60 *stage; S80175A60 *transform; S801B0EA0_f1F0_f3C *res; T_fn_801B1B48_entry *entry; S801B1B48_collision *collision;
 u32 j;
 s32 previous,result;
 u32 packed,rg,ba,n,index;
@@ -765,7 +760,7 @@ if(index>=table->f18->f8)entry=0;
 else entry=(T_fn_801B1B48_entry *)(table->f1C+index*12);
 if(entry){if(!entry->f8)motion=0;else motion=entry->f0;}else motion=0;}
 n=motion->f0;
-if(n==((u32)((Obj80439240 *)arg0->f1A8)->f40))resource=arg0->f3F0;
+if(n==((u32)arg0->f1A8->f40))resource=arg0->f3F0;
 else goto alternate;
 }else{alternate:resource=arg0->f3F4;}
 
@@ -783,11 +778,11 @@ if((((volatile S801B0EA0 *)arg0)->fB0&0x40)&&!lbl_8056FFBC->f44){ /* hack: volat
  sphere[0]=arg0->fBC;sphere[1]=arg0->fC0;sphere[2]=arg0->fC4;sphere[3]=arg0->fC8;sphere[4]=distance;
  arg0->f218=0;arg0->fB0&=~0x40;
  stage=lbl_8056FFBC->f60;previous=((s32)stage->f120);fn_80175A60(stage,arg0->f454);
- stage=lbl_8056FFBC->f60;entry=(T_fn_801B1B48_entry *)arg0->f1F0;transform=stage;if(stage)transform=(S80175A60 *)((u8*)((void *)stage)+0x104);
+ stage=lbl_8056FFBC->f60;entry=(T_fn_801B1B48_entry *)arg0->f1F0[0];transform=stage;if(stage)transform=(S80175A60 *)((u8*)((void *)stage)+0x104);
  result=fn_80061018((u8*)((void *)stage)+0x48,entry,0x1F4,transform,&sphere,(s32)arg4,1);
  if(result){arg0->f218++;
  while(result&&(n=arg0->f218)<10){
- result=fn_8006103C(((u8*)lbl_8056FFBC->f60)+0x48,((void**)arg0)[0x7C+n]);
+ result=fn_8006103C(((u8*)lbl_8056FFBC->f60)+0x48,arg0->f1F0[n]);
  if(!result)break;arg0->f218++;
  }}
  fn_80175A60(lbl_8056FFBC->f60,previous);
@@ -816,7 +811,7 @@ i=0;if(count){matrix=(u8*)arg0+0x150;for(;i<count;i++){
  stage=lbl_8056FFBC->f50;
  if(stage)entry=(T_fn_801B1B48_entry *)(stage->f20+((T_lbl_8056FF68 *)((void*)lbl_8056FF68))->f8*0x17C);else entry=0;
  if(entry)transform=(S80175A60 *)((u8*)((void *)entry)+0xD0);else transform=0;
- res=((T_fn_801B1B48_entry *)object->f1F0)->f3C;
+ res=object->f1F0[0]->f3C;
  if(!res)collision=0;else if(!res->f3C)collision=0;
  else{fn_8039FE84(transform);collision=(S801B1B48_collision *)(fn_80383AF0(res->f3C,test,(s32)arg4));}
  hit=collision;if(collision)break;

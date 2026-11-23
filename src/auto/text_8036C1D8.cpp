@@ -569,7 +569,7 @@ arg0->f14=0;
 list=(T_fn_8036CB48_arg1 *)arg0->f1C;
 list->f18=arg0;
 arg0->f24=0;arg0->f28=0;arg0->f2C = (void *)0;arg0->f30=0;arg0->f38=0;
-fn_80398268((u8*)arg0+0x3C);
+fn_80398268(arg0->f3C);
 if(arg3!=16 && arg3!=256){fn_8036A57C(3,0x3C);arg0->f4|=0x40000000;return arg0;}
 if((u32)arg2==1){size=2;if(arg3==16)format=0;else format=2;}
 else if((u32)arg2==2){size=4;if(arg3==16)format=1;else format=3;}
@@ -579,7 +579,7 @@ p=(T_fn_8036CB48_arg0 *)fn_803725D0(arg0->f1C,size);
 arg0->f2C=p;
 if(!p){fn_8036A57C(3,0x38);arg0->f4|=0x40000000;return arg0;}
 if(arg4)fn_8037EDD0(p,(void*)arg4,size);
-if(!fn_80398588((u8*)arg0+0x3C,format,arg0->f2C)){arg0->f4|=0x40000000;return arg0;}
+if(!fn_80398588(arg0->f3C,format,arg0->f2C)){arg0->f4|=0x40000000;return arg0;}
 arg0->f24=arg3;arg0->f28=arg2;arg0->f30=size;arg0->f38=format;
 return arg0;
 }

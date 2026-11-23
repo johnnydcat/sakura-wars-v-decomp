@@ -16,6 +16,7 @@
     void *f2C; \
     s32 f30; \
     u8 p34[0x4]; \
-    s32 f38;
+    s32 f38; \
+    u8 f3C[0x18]; /* palette object: fn_80398268 clears it, fn_80398588(f3C, format, f2C) fills it */
 typedef struct Obj80439290 { Obj80439290_MEMBERS } Obj80439290;
 #endif

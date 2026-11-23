@@ -13,7 +13,6 @@ typedef struct T_lbl_8048AA10 T_lbl_8048AA10;
 typedef struct S8028AAD4_f1C S8028AAD4_f1C;
 typedef struct T_fn_8028C220_arg1 T_fn_8028C220_arg1;
 typedef struct T_fn_8028CABC_sp8 T_fn_8028CABC_sp8;
-typedef struct T_fn_8028CABC_info T_fn_8028CABC_info;
 typedef struct T_fn_8028EA4C_arg1 T_fn_8028EA4C_arg1;
 typedef struct T_fn_8028EB38_rec T_fn_8028EB38_rec;
 typedef struct T_fn_802900BC_arg1 T_fn_802900BC_arg1;
@@ -44,11 +43,6 @@ struct T_fn_8028C220_arg1 { T_fn_8028C220_arg1_MEMBERS };
     u8 pC8[0x7D4]; \
     s32 f89C;
 struct T_fn_8028CABC_sp8 { T_fn_8028CABC_sp8_MEMBERS };
-#define T_fn_8028CABC_info_MEMBERS \
-    s32 f0; \
-    u8 p4[0x4]; \
-    s32 f8;
-struct T_fn_8028CABC_info { T_fn_8028CABC_info_MEMBERS };
 #define T_fn_8028EA4C_arg1_MEMBERS \
     void *f0; \
     s32 f4;
@@ -520,7 +514,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     u8 *obj;
     RFMAI_VOL *node;
     u8 *res;
-    T_fn_8028CABC_info *info;
+    IsoDirList *info;
     void *req;
     s32 n;
     s32 tmp;
@@ -695,16 +689,16 @@ checked_magic:;
     if (((T_fn_8028CABC_sp8 *)sp8)->f0 == 1) {
         return 0;
     }
-    info = (T_fn_8028CABC_info *)((u8 *) (s32)((S80289F34 *)obj)->f10);
+    info = ((S80289F34 *)obj)->f10;
     node = (RFMAI_VOL *)(fn_80290C60(sp8 + 0xCC));
     v8 = node->x08;
     v10 = ((s32)node->dir);
     flag = 0;
-    info->f8 = 0;
+    info->sector = 0;
     tmp = fn_8028A230((s32) obj, lbl_80570108->rdbuf, v8, (s32) info, v10);
     if (tmp != 0) {
         flag = tmp;
-    } else if (info->f0 == 0) {
+    } else if (info->count == 0) {
         flag = -0x69;
     }
     if (flag == -0x6D) {

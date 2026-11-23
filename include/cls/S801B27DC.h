@@ -43,7 +43,7 @@ typedef struct T_S801B27DC_1A8 { T_S801B27DC_1A8_MEMBERS } T_S801B27DC_1A8;
     u8 p1E4[0x4]; \
     s32 f1E8; \
     u8 p1EC[0x30]; \
-    void *f21C; \
+    struct Obj803EC3F8 *f21C; /* motion resource table */ \
     u8 p220[0x18]; \
     void *f238; \
     u8 p23C[0x290]; \

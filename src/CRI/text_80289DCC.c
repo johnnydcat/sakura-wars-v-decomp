@@ -46,23 +46,6 @@ typedef struct RofsDirStrings {
     /* 0x27 */ char seps[0x9];      /* path separators */
 } RofsDirStrings;
 
-typedef struct IsoDirEntry {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ s32 unk8;
-    /* 0x0C */ u8 flags;
-    /* 0x0D */ u8 hash;
-    /* 0x0E */ char name[0x22];
-} IsoDirEntry;
-
-/* a directory listing: header + up to `capacity` parsed entries */
-typedef struct IsoDirList {
-    /* 0x00 */ s32 count;
-    /* 0x04 */ s32 capacity;
-    /* 0x08 */ s32 sector;
-    /* 0x0C */ char name[12];
-    /* 0x18 */ IsoDirEntry entries[1];
-} IsoDirList;
 
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
 
@@ -161,12 +144,12 @@ s32 fn_80289F34(S80289F34 *arg0, s32 arg1, s32 arg2, IsoDirList *arg3, s32 arg4)
  if(!arg0 || !arg1 || !arg3) {
  fn_8028FD98(lbl_803D2880.file,0x14A,lbl_803D2880.getDirEnt,0,-100);return -100;
  }
- if(arg3->sector==arg2 && strcmp((const s8*)arg3->name,(s32)((u8*)arg0+22))==0) return 0;
- cache=(IsoDirList *)arg0->f10;
+ if(arg3->sector==arg2 && strcmp((const s8*)arg3->name,(s32)arg0->f16)==0) return 0;
+ cache=arg0->f10;
  if(cache->sector==arg2) {
  s32 n,err;
  arg3->sector=arg2;
- fn_80249918(arg3->name,9,(u8*)arg0+22);
+ fn_80249918(arg3->name,9,arg0->f16);
  n=arg3->capacity;
  if(cache->count>n) err=-109;
  else {n=cache->count;err=0;}
@@ -175,7 +158,7 @@ s32 fn_80289F34(S80289F34 *arg0, s32 arg1, s32 arg2, IsoDirList *arg3, s32 arg4)
  return err;
  }
  arg3->sector=arg2;
- fn_80249918(arg3->name,9,(u8*)arg0+22);
+ fn_80249918(arg3->name,9,arg0->f16);
  count=0;capacity=arg3->capacity;cur=(u8*)arg1;entry=arg3->entries;
  while(remaining>0) {
  blocks=2;

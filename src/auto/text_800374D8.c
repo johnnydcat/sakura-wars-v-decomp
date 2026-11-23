@@ -4,7 +4,6 @@
 #include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E5BA0_f20 Obj803E5BA0_f20;
 typedef struct Obj803E5BA0_f24 Obj803E5BA0_f24;
 typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
 typedef struct T_fn_800374D8_data T_fn_800374D8_data;
@@ -13,10 +12,6 @@ typedef struct T_fn_800376C4_table T_fn_800376C4_table;
 typedef struct T_fn_800376C4_node T_fn_800376C4_node;
 typedef struct T_fn_800382F8_resource T_fn_800382F8_resource;
 typedef struct T_800374D8_9 T_800374D8_9;
-#define Obj803E5BA0_f20_MEMBERS \
-    u8 p0[0x94]; \
-    s32 f94;
-struct Obj803E5BA0_f20 { Obj803E5BA0_f20_MEMBERS };
 #define Obj803E5BA0_f24_MEMBERS \
     u8 p0[0x30]; \
     f32 f30;
@@ -538,10 +533,10 @@ void fn_800382F8(Obj803E5BA0 *arg0) {
     raw=*arg0->f2C->f118;
     count=ABDA_SWAP32(raw);
     fn_80362950((void *)lbl_805709A0);
-    if(((Obj803E5BA0_f20 *)arg0->f20)->f94) {
+    if(arg0->f20->f94) {
         for(i=0,offset1=0;i<count;offset1+=0x30,i++) {
             output=(u8 *)arg0->f3C+offset1;
-            matrix=(u8 *)arg0->f20+0x30;
+            matrix=(u8 *)arg0->f20->f30;
             fn_8039E2A8(fn_80362980((void *)lbl_805709A0),(s32)matrix,output);
             fn_8036D040(arg0->f30);
         }

@@ -4,14 +4,8 @@
 #include "cls/S8039F67C.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_80041ED8_3_0 { u8 p0[0x4]; void*f4; } Vfn_80041ED8_3_0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_Obj803E5D78_2C_fC T_Obj803E5D78_2C_fC;
 typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
-#define T_Obj803E5D78_2C_fC_MEMBERS \
-    u32 f0; \
-    Vfn_80041ED8_3_0 **f4;
-struct T_Obj803E5D78_2C_fC { T_Obj803E5D78_2C_fC_MEMBERS };
 #define T_SetVec4_80031B38_p_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -104,7 +98,7 @@ void *fn_80041D64(Obj803E5D78 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     arg0->f64 = 0.0f;
     arg0->f60 = 0.0f;
     arg0->f6C = 1.0f;
-    arg0->f78 = (u8 *)0;
+    arg0->f78 = 0;
     arg0->f70 = 0;
     return arg0;
 }
@@ -159,8 +153,8 @@ M2C_UNK fn_80378670();
 void fn_8004277C(Obj803E5D78 *,void*,void*);
 void fn_800429C0(Obj803E5D78 *,void*,f32*,s32);
 
-extern u8 lbl_8043BA58[]; typedef struct { f32 pos[4]; s32 time; s32 mode; } PathPt_80041ED8;
-f32 delta[4],axis[4];s32 off3;T_Obj803E5D78_28 *hdr3;PathPt_80041ED8 *pts3;int i3;s32 se,sf,sb;struct{s32 v;}sw;
+extern u8 lbl_8043BA58[];
+f32 delta[4],axis[4];s32 off3;T_Obj803E5D78_28 *hdr3;Obj803E5D78_pt *pts3;int i3;s32 se,sf,sb;struct{s32 v;}sw;
 
 u32 ix; f32 ax; u32 iy; f32 ay; u32 iz; f32 az;
 u32 jx; f32 bx; u32 jy; f32 by; u32 jz; f32 bz;
@@ -173,7 +167,7 @@ int si;
 s32 sum;
 u32 closed;
 s32 offset;
-void *node; T_Obj803E5D78_2C *initial; T_Obj803E5D78_28 *header;
+T_Obj803E5D78_74 *node; T_Obj803E5D78_2C *initial; T_Obj803E5D78_28 *header;
 struct {T_Obj803E5D78_2C *value;} data;
 u8 *points;
 f32 z,y,x;
@@ -182,41 +176,41 @@ u32 tw,tv;
 u32 sv,siz,siy,six,sjz,sjy,sjx;
 if(self->f28->f54<=1)return;
 initial=self->f2C;
-self->f70=SwapU32_80048E44(((T_Obj803E5D78_2C_fC *)initial->fC)->f0);
+self->f70=SwapU32_80048E44(initial->fC->f0);
 closed=initial->f0;
 if ((!SwapU32_80048E44(closed) && self->f70<=1) || (SwapU32_80048E44(closed) && self->f70<=2)) return;
 if(SwapU32_80048E44(closed))self->f70++;
-self->f78 = (u8 *)(fn_8037D2CC(lbl_8056FDA0,self->f70*24,0));
+self->f78 = (Obj803E5D78_pt *)(fn_8037D2CC(lbl_8056FDA0,self->f70*24,0));
 if((void*)self->f78) {
 for(i=0;i<(s32)(cnt=self->f70);i++) {
 data.value=self->f2C;
 if(SwapU32_80048E44(data.value->f0) && i==(s32)cnt-1) {
-node=((T_Obj803E5D78_2C_fC *)data.value->fC)->f4[3]->f4;
+node=data.value->fC->f4[3]->f4;
 self->f74=node;
-az=((f32*)node)[2];siz=__lwbrx(&az,0);iz=siz;z=*(f32*)&iz;ay=((f32*)node)[1];siy=__lwbrx(&ay,0);iy=siy;y=*(f32*)&iy;ax=((f32*)node)[0];ix=__lwbrx(&ax,0);x=*(f32*)&ix;
-SetVec4_80031B38((T_SetVec4_80031B38_p *)(&((PathPt_80041ED8 *)self->f78)[i]),x,y,z,1.0f);
+az=node->f8;siz=__lwbrx(&az,0);iz=siz;z=*(f32*)&iz;ay=node->f4;siy=__lwbrx(&ay,0);iy=siy;y=*(f32*)&iy;ax=node->f0;ix=__lwbrx(&ax,0);x=*(f32*)&ix;
+SetVec4_80031B38((T_SetVec4_80031B38_p *)(&self->f78[i]),x,y,z,1.0f);
 } else {
-node=((T_Obj803E5D78_2C_fC *)data.value->fC)->f4[i]->f4;
+node=data.value->fC->f4[i]->f4;
 self->f74=node;
-bz=((f32*)node)[2];sjz=__lwbrx(&bz,0);jz=sjz;z=*(f32*)&jz;by=((f32*)node)[1];sjy=__lwbrx(&by,0);jy=sjy;y=*(f32*)&jy;bx=((f32*)node)[0];jx=__lwbrx(&bx,0);x=*(f32*)&jx;
-SetVec4_80031B38((T_SetVec4_80031B38_p *)(&((PathPt_80041ED8 *)self->f78)[i]),x,y,z,1.0f);
+bz=node->f8;sjz=__lwbrx(&bz,0);jz=sjz;z=*(f32*)&jz;by=node->f4;sjy=__lwbrx(&by,0);jy=sjy;y=*(f32*)&jy;bx=node->f0;jx=__lwbrx(&bx,0);x=*(f32*)&jx;
+SetVec4_80031B38((T_SetVec4_80031B38_p *)(&self->f78[i]),x,y,z,1.0f);
 }
-SetTime_80041ED8(&((PathPt_80041ED8 *)self->f78)[i].time,self->f74->fC);
-SetTime_80041ED8(&((PathPt_80041ED8 *)self->f78)[i].mode,self->f74->f10);
+SetTime_80041ED8(&self->f78[i].time,self->f74->fC);
+SetTime_80041ED8(&self->f78[i].mode,self->f74->f10);
 }
 segment=0;
 remaining=0.0f;
 distance=remaining;
 if(!SwapU32_80048E44(self->f2C->f4)) {
 for(j=0,step=0;j<self->f70-1;step+=24,j++) {
-points=self->f78;fn_803A1240(delta,&((PathPt_80041ED8*)points)[j+1],points+step);
+points=(u8 *)self->f78;fn_803A1240(delta,&self->f78[j+1],points+step);
 remaining+=fn_803A1194(delta);
 }
 if(SwapU32_80048E44(self->f2C->f0))
 {header=self->f28;remaining=remaining*(f32)header->f56/(f32)header->f54;}
 else {header=self->f28;remaining=remaining*(f32)header->f56/(f32)((u32)header->f54-1);}
 for(j=0,step=0;j<self->f70-1;step+=24,j++){
-points=self->f78;fn_803A1240(delta,&((PathPt_80041ED8*)points)[j+1],points+step);
+points=(u8 *)self->f78;fn_803A1240(delta,&self->f78[j+1],points+step);
 length=fn_803A1194(delta);
 distance=remaining;
 remaining-=length;
@@ -226,29 +220,29 @@ if(remaining<=0.0001f){segment=j;break;}
 sb=cnt-1;sum=0;si=0;
 if(sb>0){
 se=cnt-9;if(sb>8){sf=0;sw.v=sb;if(sb>=0){if(*(s32*)&sw<=0x7FFFFFFE)sf=1;}
-if(sf){for(;si<se;si+=8){sum+=((PathPt_80041ED8*)self->f78)[si].time;sum+=((PathPt_80041ED8*)self->f78)[si+1].time;sum+=((PathPt_80041ED8*)self->f78)[si+2].time;sum+=((PathPt_80041ED8*)self->f78)[si+3].time;sum+=((PathPt_80041ED8*)self->f78)[si+4].time;sum+=((PathPt_80041ED8*)self->f78)[si+5].time;sum+=((PathPt_80041ED8*)self->f78)[si+6].time;sum+=((PathPt_80041ED8*)self->f78)[si+7].time;}}
+if(sf){for(;si<se;si+=8){sum+=self->f78[si].time;sum+=self->f78[si+1].time;sum+=self->f78[si+2].time;sum+=self->f78[si+3].time;sum+=self->f78[si+4].time;sum+=self->f78[si+5].time;sum+=self->f78[si+6].time;sum+=self->f78[si+7].time;}}
 }
-for(;si<(cnt=self->f70)-1;si++)sum+=((PathPt_80041ED8*)self->f78)[si].time;
+for(;si<(cnt=self->f70)-1;si++)sum+=self->f78[si].time;
 }
 elapsed=0;hdr3=self->f28;hdr3=(T_Obj803E5D78_28*)(u32)hdr3; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
 for(i3=0,off3=0;i3<(s32)cnt-1;off3+=24,i3++){
-pts3=(PathPt_80041ED8*)self->f78;
+pts3=self->f78;
 elapsed+=pts3[i3].time;
 if(hdr3->f56<elapsed){
 segment=i3;elapsed-=pts3[i3].time;break;}
 }
 offset=segment*24;
-points=self->f78;
-fn_803A1240(delta,points+(segment+1)*24,points+offset);
-length=fn_803A1194(delta);distance=length*(f32)(self->f28->f56-elapsed)/(f32)((PathPt_80041ED8 *)(self->f78+offset))->time;
+points=(u8 *)self->f78;
+fn_803A1240(delta,&self->f78[segment+1],points+offset);
+length=fn_803A1194(delta);distance=length*(f32)(self->f28->f56-elapsed)/(f32)((Obj803E5D78_pt *)((u8 *)self->f78+offset))->time;
 }
 offset=segment*24;
-points=self->f78;
-fn_803A1240(delta,points+(segment+1)*24,points+offset);
+points=(u8 *)self->f78;
+fn_803A1240(delta,&self->f78[segment+1],points+offset);
 fn_803A1100((s32)delta,(s32)delta);
 if(distance<0.0001f)distance=0.1f;
 fn_803A12B0(delta,delta,distance);
-fn_803A11D0(&self->f30,self->f78+offset,delta);
+fn_803A11D0(&self->f30,(u8 *)self->f78+offset,delta);
 total=SwapU32_80048E44(self->f2C->f8);
 if(total==0)goto axis0;if(total==1)goto axis1;if(total==2)goto axis2;if(total==3)goto axis3;if(total==4)goto axis4;if(total==5)goto axis5;goto axisEnd;{ /* goto ladder: a switch compiles to a different compare sequence */
 axis0:SetVec4_80031B38((T_SetVec4_80031B38_p *)axis,10000.0f,0.0f,0.0f,1.0f);goto axisEnd;
@@ -265,7 +259,7 @@ fn_803A12B0(&self->f50,&self->f50,10.0f);
 fn_80378670(&self->f60,lbl_8043BA58,&self->f50,delta);
 fn_803A1100((s32)&self->f60,(s32)&self->f60);
 fn_803A12B0(&self->f60,&self->f60,10.0f);
-total=((PathPt_80041ED8 *)(self->f78+offset))->mode;
+total=((Obj803E5D78_pt *)((u8 *)self->f78+offset))->mode;
 if(total==1)goto rotateEnd;if(total==2)goto rotatePlus;if(total==3)goto rotateMinus; /* goto ladder: a switch compiles to a different compare sequence */
 self->f48=0;self->f44=0;self->f40=0;return;
 rotatePlus:fn_800429C0(self,delta,(f32*)(&self->f60),0x4000);goto rotateEnd;

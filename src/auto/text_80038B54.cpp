@@ -319,11 +319,11 @@ void fn_80038CA8(Obj803E5BE0 *arg0, void *arg1) {
     Obj803DFE00V *child;
 
     if (arg0->fCC != 0) {
-        fn_8037D388(lbl_8056FDA0, arg0->fCC, 0);
+        fn_8037D388(lbl_8056FDA0, (s32)arg0->fCC, 0);
         arg0->fCC = 0;
     }
     if (arg0->fD8 != 0) {
-        fn_8037D388(lbl_8056FDA0, arg0->fD8, 0);
+        fn_8037D388(lbl_8056FDA0, (s32)arg0->fD8, 0);
         arg0->fD8 = 0;
     }
     child = (Obj803DFE00V *)arg0->fDC;
@@ -419,7 +419,7 @@ void fn_80038DA4(Obj803E5BE0 *arg0) {
         }
     }
     raw = arg0->f2C->f6C;
-    if ((arg0->fCC = fn_8037D2CC(lbl_8056FDA0, ABDA_SWAP32(raw) * 0x78, 0)) == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
+    if ((arg0->fCC = (Obj803E5BE0_fD0 *)fn_8037D2CC(lbl_8056FDA0, ABDA_SWAP32(raw) * 0x78, 0)) == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
     raw = arg0->f2C->fE0;
     raw2 = *arg0->f28->f30->f4[ABDA_SWAP32(raw)];
     if ((arg0->fC8 = (s32) fn_8001FE80(((T_fn_80038DA4_arg0 *)arg0)->f8, ABDA_SWAP32(raw2))) == 0) goto fail;
@@ -432,7 +432,7 @@ void fn_80038DA4(Obj803E5BE0 *arg0) {
     raw = p->f0;
     if ((s32) ABDA_SWAP32(raw) == 2) {
         raw = p->f6C;
-        if ((arg0->fD8 = fn_8037D2CC(lbl_8056FDA0, ABDA_SWAP32(raw) * 0x30, 0)) == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
+        if ((arg0->fD8 = (f32 (*)[3][4])fn_8037D2CC(lbl_8056FDA0, ABDA_SWAP32(raw) * 0x30, 0)) == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
     }
     fn_8003BE84(arg0);
     cfg = arg0->f2C;
@@ -626,7 +626,7 @@ s32 fn_800398CC(Obj803E5BE0 *arg0, Obj803E5BE0_fD0 *arg1, s32 arg2) {
         SetVec4_80031B38((T_fn_8003C680_arg1 *)direction,((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,SwapF32Pair_8005F35C((f32 *)arg0->f2C+1),SwapF32Pair_8005F35C((f32 *)arg0->f2C+2)),((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,SwapF32Pair_8005F35C((f32 *)arg0->f2C+3),SwapF32Pair_8005F35C((f32 *)arg0->f2C+4)),((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,SwapF32Pair_8005F35C((f32 *)arg0->f2C+5),SwapF32Pair_8005F35C((f32 *)arg0->f2C+6)),lbl_805711C8[0]);
         fn_803A1100((s32)direction,(s32)direction);
         fn_8003AAA0(arg0,rotation,lbl_803B7B38,direction);
-        fn_8039F828((u8 *)arg0->fD8+arg1->f60*0x30,rotation);
+        fn_8039F828(arg0->fD8[arg1->f60],rotation);
     }
 
     cfg=arg0->f2C;
@@ -1144,12 +1144,6 @@ s32 fn_8003BB8C(Obj803E5BE0 *arg0) {
 }
 
 #pragma opt_common_subs reset
-typedef struct T_fn_8003BE84_off {
-    u8 pad0[0x60];
-    s32 f60;
-    u8 pad64[0x10];
-    s32 f74;
-} T_fn_8003BE84_off;
 
 void fn_8003BE84(Obj803E5BE0 *arg0) {
     s32 off;
@@ -1158,16 +1152,16 @@ void fn_8003BE84(Obj803E5BE0 *arg0) {
     u32 raw;
 
     for (i = 0, off = 0; raw = arg0->f2C->f6C, i < (s32) ABDA_SWAP32(raw); off += 0x78, i++) {
-        ((T_fn_8003BE84_off *)((u8 *)arg0->fCC + off))->f60 = i;
+        ((Obj803E5BE0_fD0 *)((u8 *)arg0->fCC + off))->f60 = i;
         raw = arg0->f2C->f6C;
         if (i == (s32) ABDA_SWAP32(raw) - 1) {
-            ((T_fn_8003BE84_off *)((u8 *)arg0->fCC + off))->f74 = 0;
+            ((Obj803E5BE0_fD0 *)((u8 *)arg0->fCC + off))->f74 = 0;
         } else {
             base = (u8 *)arg0->fCC;
             ((T_fn_8003A9C4_cur *)(base + off))->f74 = base + (u32) (i + 1) * 0x78;
         }
     }
-    arg0->fD4 = (Obj803E5BE0_fD0 *)arg0->fCC;
+    arg0->fD4 = arg0->fCC;
     arg0->fD0 = 0;
 }
 
@@ -1258,7 +1252,7 @@ v[3][0]=nx; v[3][1]=arg1->f1C*scale[1]; v[3][2]=nz; v[3][3]=lbl_805711C8[0];
  if(ABDA_SWAP32(arg0->f2C->f88)==0) fn_8039EA04(m,m,arg1->f68);
  mode=arg0->f2C->f0;
  if(ABDA_SWAP32(mode)==0) fn_8039E2A8((s32)m,(s32)m,arg0->f30);
- else if((s32)ABDA_SWAP32(mode)==2) fn_8039E2A8((s32)m,(s32)m,(u8*)arg0->fD8+arg1->f60*0x30);
+ else if((s32)ABDA_SWAP32(mode)==2) fn_8039E2A8((s32)m,(s32)m,arg0->fD8[arg1->f60]);
  if((s32)ABDA_SWAP32(arg0->f2C->f88)>=2) { s32 r=fn_8003B87C(arg0,&arg1->f30); arg1->f68=r; fn_8039EA04(m,m,r); }
  fn_8003C5A4(arg0,arg1,dt);
  arg1->f54+=dt;

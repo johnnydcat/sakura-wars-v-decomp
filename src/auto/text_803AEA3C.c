@@ -184,7 +184,7 @@ s32 fn_803AECAC(Obj80439F90 *arg0) {
     if (type == 0) {
         return arg0->f4;
     } else if (type == 1) {
-        return M2C_FIELD(arg0, f32 *, 4);
+        return arg0->f4_f;
     } else if (type == 2) {
         rep = arg0->f0;
         if (rep != NULL) {
@@ -215,7 +215,7 @@ f32 fn_803AED40(Obj80439F90 *arg0) {
     if (type == 0) {
         return arg0->f4;
     } else if (type == 1) {
-        return M2C_FIELD(arg0, f32 *, 4);
+        return arg0->f4_f;
     } else if (type == 2) {
         rep = arg0->f0;
         if (rep != NULL) {
@@ -238,7 +238,7 @@ M2C_UNK fn_803AEDE8(Obj80439F90 *arg0) {
     if (type == 0) {
         fn_803AC664((s32)arg0, (s32)(((const char *)lbl_803DBE28) + 2), arg0->f4);
     } else if (type == 1) {
-        fn_803AC664((s32)arg0, (s32)(((const char *)lbl_803DBE28) + 5), M2C_FIELD(arg0, f32 *, 4));
+        fn_803AC664((s32)arg0, (s32)(((const char *)lbl_803DBE28) + 5), arg0->f4_f);
     }
 }
 
@@ -269,7 +269,7 @@ void fn_803AEE30(Obj80439F90 *arg0) {
         } else {
             str = lbl_8056FC10;
         }
-        M2C_FIELD(arg0, f32 *, 4) = atof(str);
+        arg0->f4_f = atof(str);
     }
 }
 

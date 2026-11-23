@@ -21,15 +21,6 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
 /* Obj803EC190_f50_2: object pointed to by Obj803EC190.f50 (pointee struct, s52); merged with 1 other struct of this unit with a compatible layout (s52) */
 typedef struct Obj803EC190_f50_2 { u32 f0; u32 f4; u32 f8; u16 fC; } Obj803EC190_f50_2;
 /* Obj803EC190_f50_2: first parameter of GetFlagU16_ABB80 */
-/* S800AA6C8: first parameter of fn_800AA6C8 */
-typedef struct S800AA6C8_entry { u8 p0[0x6C]; s32 f6C; u8 p70[0x10]; } S800AA6C8_entry;
-#define S800AA6C8_MEMBERS \
-    u8 p0[0x14]; \
-    u32 f14; \
-    S800AA6C8_entry *f18; \
-    u8 p1C[0x4]; \
-    s32 f20;
-typedef struct S800AA6C8 { S800AA6C8_MEMBERS } S800AA6C8;
 /* Obj803EC118: vtable lbl_803EC118 (auto/text_800AA45C.c) */
 #define Obj803EC118_MEMBERS
 /* Obj803EC190: vtable lbl_803EC190 (auto/text_800AA45C.c); ctor/dtor fn_800ABAC8, fn_800AC1F0; alloc size 0x58; base Obj803DFE00 */
@@ -57,26 +48,8 @@ typedef struct Obj803EC190 {
     s32 f54;
 } Obj803EC190;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800AA4B4_p T_fn_800AA4B4_p;
 typedef struct T_fn_800AAAB8_sp8 T_fn_800AAAB8_sp8;
 typedef struct T_fn_800AB130_pad T_fn_800AB130_pad;
-typedef struct T_fn_800AA4B4_p {
-    u8 p0[0x10];
-    s32 f10;
-    s32 f14;
-    s32 f18;
-    u8 p1C[0x4];
-    u8 f20[0x10];
-    u8 f30[0x30];
-    s32 f60;
-    u8 p64[0x4];
-    u32 f68;
-    u32 f6C;
-    u32 f70;
-    u32 f74;
-    f32 f78;
-    f32 f7C;
-} T_fn_800AA4B4_p;
 #define T_fn_800AAAB8_sp8_MEMBERS \
     u8 p0[0x8]; \
     f32 f8; \
@@ -191,13 +164,13 @@ M2C_UNK fn_8039EA48(void*,void*,s32,s32,s32);
 M2C_UNK fn_8039E3D0(void*,void*,void*);
 f32 f31, f30;
 s32 index, a, b;
-T_fn_800AA4B4_p *p; S8036AFC8 *q;
+S800AA4B4_entry *p; S8036AFC8 *q;
 if(arg0->f4&0x40000000) return 0;
 if((u32)arg1>=arg0->f14) return 0;
 q=arg0->f1C;
 a=q->f40;
 b=q->f48;
-p=(T_fn_800AA4B4_p *)(arg0->f18+(arg1<<7));
+p=&arg0->f18[arg1];
 f31=q->f4C;
 f30=q->f68;
 if(!a || !b || (index=p->f60)<0 || index>=fn_8036AFC8(q)) return 0;
@@ -226,7 +199,7 @@ void fn_800AA680(S800AA4B4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void fn_800AA6C8(S800AA6C8 *arg0) {
+void fn_800AA6C8(S800AA4B4 *arg0) {
     M2C_UNK fn_8039E270(u32, u32);
     u32 i;
 

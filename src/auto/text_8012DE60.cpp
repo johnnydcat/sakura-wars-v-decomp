@@ -996,7 +996,7 @@ void fn_8012ED10(Obj803FEF5C *arg0) {
             value = 0;
         } else {
             idx = fn_801B2D10(o7b, 0x46);
-            table = (Obj803EC3F8 *)(o7b->f21C);
+            table = o7b->f21C;
             if (idx >= table->f18->f8) entry = 0;
             else entry = &table->f1C[idx];
             if (entry != NULL) {

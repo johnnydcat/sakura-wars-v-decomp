@@ -641,10 +641,6 @@ void fn_80175938(void) {
     fn_801757AC();
 }
 
-typedef struct T_fn_8017593C_idx {
-    u8 pad0[0x60];
-    u32 f60;
-} T_fn_8017593C_idx;
 void fn_8017593C(Obj80403858 *arg0) {
     extern T_lbl_8056FF68 *lbl_8056FF68;
     extern T_lbl_8056FFBC *lbl_8056FFBC;
@@ -670,7 +666,7 @@ void fn_8017593C(Obj80403858 *arg0) {
                 anim = obj->f3EC;
                 if (anim != NULL) {
                     idx = entry->f94;
-                    if ((idx >= anim->f14 ? 1 : ((T_fn_8017593C_idx *)(anim->f18 + (idx << 7)))->f60 >> 31) == 0) {
+                    if ((idx >= anim->f14 ? 1 : anim->f18[idx].f60 >> 31) == 0) {
                         res = fn_800AA4B4(anim, idx, 0);
                         if (res != 0) {
                             fn_8039E270(entry->f4, res);

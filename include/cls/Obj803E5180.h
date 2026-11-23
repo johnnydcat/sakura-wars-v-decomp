@@ -12,12 +12,21 @@ typedef struct Obj803E5180 { Obj803E5180_MEMBERS } Obj803E5180;
     u32 f8; \
     f32 fC; \
     u32 f10; \
-    u32 *f14; \
-    u32 *f18; \
-    u32 *f1C; \
-    u32 *f20; \
+    union { struct { u32 *f14; u32 *f18; u32 *f1C; u32 *f20; }; u32 *f14_a[4]; }; /* the 4 channels' key tracks */ \
     u32 f24; \
     u32 f28;
+/* Obj803E51E0_ch: one 0x24-byte animation channel of Obj803E51E0 (0x54 + i * 0x24) */
+typedef struct Obj803E51E0_ch {
+    f32 f0;   /* current value */
+    f32 f4;   /* key value */
+    f32 f8;   /* next key value */
+    f32 fC;   /* rate */
+    u32 f10;  /* key index */
+    f32 *f14; /* key data */
+    f32 f18;
+    f32 f1C;
+    s32 f20;
+} Obj803E51E0_ch;
 typedef struct T_Obj803E51E0_2C { T_Obj803E51E0_2C_MEMBERS } T_Obj803E51E0_2C;
 /* Obj803E51E0: vtable lbl_803E51E0 (auto/text_80024224.cpp); ctor/dtor fn_80024224, fn_800243F4; alloc size 0xE4; base Obj803E5180 */
 #define Obj803E51E0_MEMBERS \
@@ -33,13 +42,7 @@ typedef struct T_Obj803E51E0_2C { T_Obj803E51E0_2C_MEMBERS } T_Obj803E51E0_2C;
     f32 f48; \
     f32 f4C; \
     f32 f50; \
-    f32 f54; \
-    u8 p58[0x20]; \
-    f32 f78; \
-    u8 p7C[0x20]; \
-    f32 f9C; \
-    u8 pA0[0x20]; \
-    f32 fC0;
+    union { struct { f32 f54; u8 p58[0x20]; f32 f78; u8 p7C[0x20]; f32 f9C; u8 pA0[0x20]; f32 fC0; }; Obj803E51E0_ch f54_ch[4]; };
 typedef struct Obj803E51E0 { Obj803E51E0_MEMBERS } Obj803E51E0;
 /* T_Obj803E5260_2C: what Obj803E5260.f2C points to (struct conversion, step 5) */
 #define T_Obj803E5260_2C_MEMBERS \
@@ -113,21 +116,25 @@ typedef struct Obj803E5260 { Obj803E5260_MEMBERS } Obj803E5260;
     f32 fC; \
     u32 f10; \
     u32 f14; \
-    u8 p18[0x4]; \
+    f32 f18; \
     u32 f1C; \
     u32 f20; \
     u32 f24; \
     f32 f28; \
     f32 f2C; \
     f32 f30; \
-    u8 p34[0xC]; \
+    f32 f34; /* first colour rgb */ \
+    f32 f38; \
+    f32 f3C; \
     f32 f40; \
     u8 p44[0xC]; \
     u32 f50; \
     f32 f54; \
     f32 f58; \
     f32 f5C; \
-    u8 p60[0xC]; \
+    f32 f60; /* second colour rgb */ \
+    f32 f64; \
+    f32 f68; \
     f32 f6C; \
     u8 p70[0xC]; \
     f32 f7C; \
@@ -141,6 +148,10 @@ typedef struct T_Obj803E52A0_2C { T_Obj803E52A0_2C_MEMBERS } T_Obj803E52A0_2C;
     u8 p0[0x40]; \
     void *f40;
 typedef struct T_Obj803E52A0_24 { T_Obj803E52A0_24_MEMBERS } T_Obj803E52A0_24;
+/* Obj803E52A0_vtx: one 0x18-byte strip vertex of Obj803E52A0.f30 (position, uv, colour) */
+typedef struct Obj803E52A0_vtx { f32 f0; f32 f4; f32 f8; f32 fC; f32 f10; u32 f14; } Obj803E52A0_vtx;
+/* Obj803E52A0_pair: the two vertices of one strip segment (f30 seen in pairs) */
+typedef struct Obj803E52A0_pair { f32 f0; f32 f4; f32 f8; f32 fC; f32 f10; u32 f14; f32 f18; f32 f1C; f32 f20; f32 f24; f32 f28; u32 f2C; } Obj803E52A0_pair;
 /* Obj803E52A0: vtable lbl_803E52A0 (auto/text_80026AFC.cpp); ctor/dtor fn_80026AFC, fn_80026B8C; alloc size 0x94; base Obj803E5180 */
 #define Obj803E52A0_MEMBERS \
     Obj803E5180_MEMBERS \
@@ -153,9 +164,9 @@ typedef struct T_Obj803E52A0_24 { T_Obj803E52A0_24_MEMBERS } T_Obj803E52A0_24;
     struct T_Obj803E52A0_24 *f24; \
     void *f28; \
     struct T_Obj803E52A0_2C *f2C; \
-    void *f30; \
+    union { Obj803E52A0_pair *f30; Obj803E52A0_vtx *f30_v; }; /* f5C vertices */ \
     s32 f34; \
-    void *f38; \
+    s32 *f38; /* f5C alpha values */ \
     s32 f3C; \
     s32 f40; \
     s32 f44; \
@@ -163,7 +174,7 @@ typedef struct T_Obj803E52A0_24 { T_Obj803E52A0_24_MEMBERS } T_Obj803E52A0_24;
     s32 f4C; \
     s32 f50; \
     s32 f54; \
-    s32 f58; \
+    s32 *f58; /* f68 words */ \
     s32 f5C; \
     s32 f60; \
     s32 f64; \
@@ -480,13 +491,18 @@ typedef struct Obj803E59A0 { Obj803E59A0_MEMBERS } Obj803E59A0;
     f32 f14;
 typedef struct T_Obj803E59E0_3C { T_Obj803E59E0_3C_MEMBERS } T_Obj803E59E0_3C;
 /* T_Obj803E59E0_2C: what Obj803E59E0.f2C points to (struct conversion, step 5) */
+/* T_Obj803E59E0_2C_f14: what T_Obj803E59E0_2C.f14 points to: the key list (f4[i]->f4: key i's data) */
+typedef struct T_Obj803E59E0_2C_f14 {
+    u32 f0; /* key count */
+    struct T_80032E5C_8 **f4;
+} T_Obj803E59E0_2C_f14;
 #define T_Obj803E59E0_2C_MEMBERS \
     u32 f0; \
     u32 f4; \
     u32 f8; \
     u32 fC; \
     f32 f10; \
-    u32 *f14; \
+    T_Obj803E59E0_2C_f14 *f14; \
     u32 f18; \
     u32 f1C; \
     u32 f20; \
@@ -653,18 +669,60 @@ typedef struct T_T_Obj803E5B60_2C_14 { T_T_Obj803E5B60_2C_14_MEMBERS } T_T_Obj80
     u32 f10; \
     struct T_T_Obj803E5B60_2C_14 *f14;
 typedef struct T_Obj803E5B60_2C { T_Obj803E5B60_2C_MEMBERS } T_Obj803E5B60_2C;
+/* Obj803E5B60_vtx: one 0x30-byte vertex pair of the strip (f34, fn_80036E70: two positions with uv and colour) */
+typedef struct Obj803E5B60_vtx {
+    f32 f0;
+    f32 f4;
+    f32 f8;
+    f32 fC;
+    f32 f10;
+    u32 f14; /* colour */
+    f32 f18;
+    f32 f1C;
+    f32 f20;
+    f32 f24;
+    f32 f28;
+    u32 f2C; /* colour */
+} Obj803E5B60_vtx;
+/* Obj803E5B60_pt: one 0x28-byte path point (f38, filled by fn_8003677C from the byte-swapped data) */
+typedef struct Obj803E5B60_pt {
+    s32 f0; /* bone id */
+    f32 f4;
+    f32 f8;
+    f32 fC;
+    f32 f10;
+    f32 f14; /* half width */
+    f32 f18; /* colour rgba */
+    f32 f1C;
+    f32 f20;
+    f32 f24;
+} Obj803E5B60_pt;
+/* Obj803E5B60_seg: one 8-byte strip segment (f3C): the path point it is at and how far towards the next */
+typedef struct Obj803E5B60_seg {
+    s32 f0;
+    f32 f4;
+} Obj803E5B60_seg;
+/* Obj803E5B60_f8_f10: what Obj803E5B60_f8.f10 points to */
+typedef struct Obj803E5B60_f8_f10 { u8 p0[0x18]; s32 f18; /* 1, 2: the bone matrix source */ } Obj803E5B60_f8_f10;
+/* Obj803E5B60_f8: what Obj803E5B60.f8 points to */
+typedef struct Obj803E5B60_f8 { u8 p0[0x10]; Obj803E5B60_f8_f10 *f10; } Obj803E5B60_f8;
+/* Obj803E5B60_f24: what Obj803E5B60.f24 points to */
+typedef struct Obj803E5B60_f24 { u8 p0[0x40]; s32 f40; /* model */ } Obj803E5B60_f24;
 /* Obj803E5B60: vtable lbl_803E5B60 (auto/text_80036588.c); ctor/dtor fn_80036608, fn_80036664; alloc size 0x68; base Obj803E5180 */
 #define Obj803E5B60_MEMBERS \
     Obj803E5180_MEMBERS \
-    u8 p8[0xC]; \
+    Obj803E5B60_f8 *f8; \
+    u8 pC[0x8]; \
     s32 f14; \
-    u8 p18[0x10]; \
+    u8 p18[0x8]; \
+    s32 f20; \
+    Obj803E5B60_f24 *f24; \
     void *f28; \
     struct T_Obj803E5B60_2C *f2C; \
     s32 f30; \
-    s32 f34; \
-    u8 *f38; \
-    u8 *f3C; \
+    Obj803E5B60_vtx *f34; /* f50 vertex pairs */ \
+    Obj803E5B60_pt *f38; /* f44 path points */ \
+    Obj803E5B60_seg *f3C; /* f50 segments */ \
     s32 f40; \
     s32 f44; \
     u32 f48; \
@@ -771,6 +829,13 @@ typedef struct T_Obj803E5BA0_2C { T_Obj803E5BA0_2C_MEMBERS } T_Obj803E5BA0_2C;
     u8 p0[0x56]; \
     u16 f56;
 typedef struct T_Obj803E5BA0_28 { T_Obj803E5BA0_28_MEMBERS } T_Obj803E5BA0_28;
+/* Obj803E5BA0_f20: what Obj803E5BA0.f20 points to (f30: its matrix, f94: use it) */
+typedef struct Obj803E5BA0_f20 {
+    u8 p0[0x30];
+    f32 f30[3][4];
+    u8 p60[0x34];
+    s32 f94;
+} Obj803E5BA0_f20;
 /* Obj803E5BA0: vtable lbl_803E5BA0 (auto/text_800374D8.c); ctor/dtor fn_800374D8, fn_800375F0; alloc size 0x98; base Obj803E5180 */
 #define Obj803E5BA0_MEMBERS \
     Obj803E5180_MEMBERS \
@@ -779,7 +844,7 @@ typedef struct T_Obj803E5BA0_28 { T_Obj803E5BA0_28_MEMBERS } T_Obj803E5BA0_28;
     u8 p10[0x4]; \
     u32 f14; \
     u8 p18[0x8]; \
-    void *f20; \
+    Obj803E5BA0_f20 *f20; \
     void *f24; \
     struct T_Obj803E5BA0_28 *f28; \
     struct T_Obj803E5BA0_2C *f2C; \
@@ -955,21 +1020,23 @@ typedef struct Obj803E5BE0_fD0 { Obj803E5BE0_fD0_MEMBERS } Obj803E5BE0_fD0;
     f32 fC0; \
     u32 fC4; \
     s32 fC8; \
-    s32 fCC; \
+    struct Obj803E5BE0_fD0 *fCC; /* the pool: f2C->f6C records (fn_80038DA4) */ \
     struct Obj803E5BE0_fD0 *fD0; \
     struct Obj803E5BE0_fD0 *fD4; \
-    s32 fD8; \
+    f32 (*fD8)[3][4]; /* one matrix per pool record (record f60) */ \
     s32 fDC;
 typedef struct Obj803E5BE0 { Obj803E5BE0_MEMBERS } Obj803E5BE0;
 /* T_T_Obj803E5C58_2C_40: what T_Obj803E5C58_2C.f40 points to (struct conversion, step 5) */
+/* Obj803E5C58_key: a key node of the T_T_Obj803E5C58_2C_40 / _B8 tables (f4: the byte-swapped key data) */
+typedef struct Obj803E5C58_key { u8 p0[0x4]; f32 *f4; } Obj803E5C58_key;
 #define T_T_Obj803E5C58_2C_40_MEMBERS \
     u32 f0; \
-    void **f4;
+    Obj803E5C58_key **f4;
 typedef struct T_T_Obj803E5C58_2C_40 { T_T_Obj803E5C58_2C_40_MEMBERS } T_T_Obj803E5C58_2C_40;
 /* T_T_Obj803E5C58_2C_B8: what T_Obj803E5C58_2C.fB8 points to (struct conversion, step 5) */
 #define T_T_Obj803E5C58_2C_B8_MEMBERS \
     u32 f0; \
-    void **f4;
+    Obj803E5C58_key **f4;
 typedef struct T_T_Obj803E5C58_2C_B8 { T_T_Obj803E5C58_2C_B8_MEMBERS } T_T_Obj803E5C58_2C_B8;
 /* T_Obj803E5C58_2C: what Obj803E5C58.f2C points to (struct conversion, step 5) */
 #define T_Obj803E5C58_2C_MEMBERS \
@@ -1009,7 +1076,7 @@ typedef struct T_Obj803E5C58_2C { T_Obj803E5C58_2C_MEMBERS } T_Obj803E5C58_2C;
 /* T_T_Obj803E5C58_28_30: what T_Obj803E5C58_28.f30 points to (struct conversion, step 5) */
 #define T_T_Obj803E5C58_28_30_MEMBERS \
     u32 f0; \
-    void *f4;
+    u32 **f4;
 typedef struct T_T_Obj803E5C58_28_30 { T_T_Obj803E5C58_28_30_MEMBERS } T_T_Obj803E5C58_28_30;
 /* T_Obj803E5C58_28: what Obj803E5C58.f28 points to (struct conversion, step 5) */
 #define T_Obj803E5C58_28_MEMBERS \
@@ -1071,12 +1138,12 @@ typedef struct Obj803E5C58_f9C { Obj803E5C58_f9C_MEMBERS } Obj803E5C58_f9C;
     s32 f8C; \
     s32 f90; \
     s32 f94; \
-    s32 f98; \
+    struct Obj803E5C58_f9C *f98; /* the pool (f2C->f50 elements) */ \
     struct Obj803E5C58_f9C *f9C; \
     struct Obj803E5C58_f9C *fA0; \
     s32 fA4;
 typedef struct Obj803E5C58 { Obj803E5C58_MEMBERS } Obj803E5C58;
-/* T_Obj803E5C98_2C: what Obj803E5C98.f2C points to (struct conversion, step 5) */
+/* T_Obj803E5C98_2C: what Obj803E5C98.f2C points to: the byte-swapped emitter definition (fn_80040754 reads 0x1C..0xD0) */
 #define T_Obj803E5C98_2C_MEMBERS \
     u32 f0; \
     f32 f4; \
@@ -1085,9 +1152,50 @@ typedef struct Obj803E5C58 { Obj803E5C58_MEMBERS } Obj803E5C58;
     u32 f10; \
     f32 f14; \
     u32 f18; \
-    u8 p1C[0x4]; \
+    f32 f1C; \
     u32 f20; \
-    u8 p24[0xA8]; \
+    u32 f24; \
+    f32 f28; \
+    f32 f2C; \
+    f32 f30; \
+    u32 f34; \
+    union { u32 f38; f32 f38_f; }; \
+    f32 f3C; \
+    f32 f40; \
+    f32 f44; \
+    f32 f48; \
+    f32 f4C; \
+    f32 f50; \
+    f32 f54; \
+    f32 f58; \
+    f32 f5C; \
+    u32 f60; \
+    f32 f64; \
+    f32 f68; \
+    f32 f6C; \
+    f32 f70; \
+    f32 f74; \
+    f32 f78; \
+    f32 f7C; \
+    f32 f80; \
+    f32 f84; \
+    f32 f88; \
+    f32 f8C; \
+    f32 f90; \
+    f32 f94; \
+    f32 f98; \
+    u32 f9C; \
+    u32 fA0; \
+    u32 fA4; \
+    u32 fA8; \
+    u32 fAC; \
+    u32 fB0; \
+    u32 fB4; \
+    u32 fB8; \
+    u32 fBC; \
+    u32 fC0; \
+    u32 fC4; \
+    u32 fC8; \
     u32 fCC; \
     f32 fD0; \
     f32 fD4; \
@@ -1095,6 +1203,40 @@ typedef struct Obj803E5C58 { Obj803E5C58_MEMBERS } Obj803E5C58;
     f32 fDC; \
     f32 fE0;
 typedef struct T_Obj803E5C98_2C { T_Obj803E5C98_2C_MEMBERS } T_Obj803E5C98_2C;
+/* Obj803E5C98_part: one 0xC0-byte record of the particle array Obj803E5C98.f40 */
+typedef struct Obj803E5C98_part {
+    u32 f0;     /* 0x80000000: ... */
+    void *f4;   /* next in the list */
+    void *f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    f32 f18;
+    s32 f1C;
+    f32 f20;    /* age */
+    s32 f24;    /* active */
+    u8 f28[0x30];   /* matrix */
+    f32 f58;    /* position */
+    f32 f5C;
+    f32 f60;
+    f32 f64;
+    f32 f68[4]; /* velocity */
+    f32 f78[4]; /* acceleration */
+    f32 f88;
+    f32 f8C;
+    f32 f90;
+    u8 p94[0x4];
+    s32 f98;    /* rotation */
+    s32 f9C;
+    s32 fA0;
+    u8 pA4[0x4];
+    s32 fA8;    /* rotation speed */
+    s32 fAC;
+    s32 fB0;
+    u8 pB4[0x4];
+    f32 fB8;
+    f32 fBC;
+} Obj803E5C98_part;
 /* Obj803E5C98: vtable lbl_803E5C98 (auto/text_8003FA48.c); ctor/dtor fn_8003FA48, fn_8003FB48; alloc size 0x58; base Obj803E5180 */
 #define Obj803E5C98_MEMBERS \
     Obj803E5180_MEMBERS \
@@ -1109,19 +1251,25 @@ typedef struct T_Obj803E5C98_2C { T_Obj803E5C98_2C_MEMBERS } T_Obj803E5C98_2C;
     s32 f34; \
     s32 f38; \
     s32 f3C; \
-    u8 *f40; \
+    Obj803E5C98_part *f40; /* f2C->f0 (byte-swapped) particles */ \
     s32 f44; \
     s32 f48; \
     s32 f4C; \
     f32 f50; \
     f32 f54;
 typedef struct Obj803E5C98 { Obj803E5C98_MEMBERS } Obj803E5C98;
+/* T_Obj803E5D78_2C_fC: what T_Obj803E5D78_2C.fC points to: the path's point list (byte-swapped data) */
+typedef struct T_Obj803E5D78_2C_fC_e { u8 p0[0x4]; struct T_Obj803E5D78_74 *f4; } T_Obj803E5D78_2C_fC_e;
+typedef struct T_Obj803E5D78_2C_fC {
+    u32 f0; /* count */
+    T_Obj803E5D78_2C_fC_e **f4;
+} T_Obj803E5D78_2C_fC;
 /* T_Obj803E5D78_2C: what Obj803E5D78.f2C points to (struct conversion, step 5) */
 #define T_Obj803E5D78_2C_MEMBERS \
     u32 f0; \
     u32 f4; \
     u32 f8; \
-    void *fC;
+    T_Obj803E5D78_2C_fC *fC;
 typedef struct T_Obj803E5D78_2C { T_Obj803E5D78_2C_MEMBERS } T_Obj803E5D78_2C;
 /* T_Obj803E5D78_28: what Obj803E5D78.f28 points to (struct conversion, step 5) */
 #define T_Obj803E5D78_28_MEMBERS \
@@ -1131,10 +1279,14 @@ typedef struct T_Obj803E5D78_2C { T_Obj803E5D78_2C_MEMBERS } T_Obj803E5D78_2C;
 typedef struct T_Obj803E5D78_28 { T_Obj803E5D78_28_MEMBERS } T_Obj803E5D78_28;
 /* T_Obj803E5D78_74: what Obj803E5D78.f74 points to (struct conversion, step 5) */
 #define T_Obj803E5D78_74_MEMBERS \
-    u8 p0[0xC]; \
+    f32 f0; /* position (byte-swapped) */ \
+    f32 f4; \
+    f32 f8; \
     u32 fC; \
     u32 f10;
 typedef struct T_Obj803E5D78_74 { T_Obj803E5D78_74_MEMBERS } T_Obj803E5D78_74;
+/* Obj803E5D78_pt: one 0x18-byte path point (Obj803E5D78.f78, fn_80041ED8) */
+typedef struct Obj803E5D78_pt { f32 pos[4]; s32 time; s32 mode; } Obj803E5D78_pt;
 /* Obj803E5D78: vtable lbl_803E5D78 (auto/text_80041D64.c); ctor/dtor fn_80041D64, fn_80041DF0; alloc size 0x7C; base Obj803E5180 */
 #define Obj803E5D78_MEMBERS \
     Obj803E5180_MEMBERS \
@@ -1161,7 +1313,7 @@ typedef struct T_Obj803E5D78_74 { T_Obj803E5D78_74_MEMBERS } T_Obj803E5D78_74;
     f32 f6C; \
     s32 f70; \
     struct T_Obj803E5D78_74 *f74; \
-    u8 *f78;
+    Obj803E5D78_pt *f78; /* f70 points */
 typedef struct Obj803E5D78 { Obj803E5D78_MEMBERS } Obj803E5D78;
 /* Obj803E61F8: vtable lbl_803E61F8 (auto/text_80047A64.c); ctor/dtor fn_80047A64, fn_80047AB4; alloc size 0x40; base Obj803E5180 */
 #define Obj803E61F8_MEMBERS \
@@ -1173,10 +1325,16 @@ typedef struct Obj803E5D78 { Obj803E5D78_MEMBERS } Obj803E5D78;
     f32 f38; \
     f32 f3C;
 typedef struct Obj803E61F8 { Obj803E61F8_MEMBERS } Obj803E61F8;
+/* Obj803E6878_key: a key node of the T_T_Obj803E6878_2C_0 / T_T_Obj803E68B8_2C_0 tables (f4: the byte-swapped key data, f4[0] = time) */
+typedef struct Obj803E6878_key { u8 p0[0x4]; f32 *f4; } Obj803E6878_key;
+/* Obj803E6878_motion: the current motion of Obj803E6878_owner (f4C: its frame) */
+typedef struct Obj803E6878_motion { u8 p0[0x4C]; f32 f4C; } Obj803E6878_motion;
+/* Obj803E6878_owner: what Obj803E6878.f24 / Obj803E68B8.f24 point to */
+typedef struct Obj803E6878_owner { u8 p0[0x40]; Obj803E6878_motion *f40; } Obj803E6878_owner;
 /* T_T_Obj803E6878_2C_0: what T_Obj803E6878_2C.f0 points to (struct conversion, step 5) */
 #define T_T_Obj803E6878_2C_0_MEMBERS \
     u8 p0[0x4]; \
-    void *f4;
+    Obj803E6878_key **f4; /* Obj803E6878.f30 keys */
 typedef struct T_T_Obj803E6878_2C_0 { T_T_Obj803E6878_2C_0_MEMBERS } T_T_Obj803E6878_2C_0;
 /* T_Obj803E6878_2C: what Obj803E6878.f2C points to (struct conversion, step 5) */
 #define T_Obj803E6878_2C_MEMBERS \
@@ -1192,19 +1350,19 @@ typedef struct T_Obj803E6878_20 { T_Obj803E6878_20_MEMBERS } T_Obj803E6878_20;
     Obj803E5180_MEMBERS \
     u8 p8[0x18]; \
     struct T_Obj803E6878_20 *f20; \
-    void *f24; \
+    Obj803E6878_owner *f24; \
     u8 p28[0x4]; \
     struct T_Obj803E6878_2C *f2C; \
-    s32 f30; \
+    s32 f30; /* key count */ \
     u8 p34[0x4]; \
     f32 f38; \
     f32 f3C; \
-    s32 f40;
+    s32 *f40; /* per-key fired flags */
 typedef struct Obj803E6878 { Obj803E6878_MEMBERS } Obj803E6878;
 /* T_T_Obj803E68B8_2C_0: what T_Obj803E68B8_2C.f0 points to (struct conversion, step 5) */
 #define T_T_Obj803E68B8_2C_0_MEMBERS \
     u8 p0[0x4]; \
-    void *f4;
+    Obj803E6878_key **f4; /* Obj803E68B8.f30 keys */
 typedef struct T_T_Obj803E68B8_2C_0 { T_T_Obj803E68B8_2C_0_MEMBERS } T_T_Obj803E68B8_2C_0;
 /* T_Obj803E68B8_2C: what Obj803E68B8.f2C points to (struct conversion, step 5) */
 #define T_Obj803E68B8_2C_MEMBERS \
@@ -1220,13 +1378,13 @@ typedef struct T_Obj803E68B8_20 { T_Obj803E68B8_20_MEMBERS } T_Obj803E68B8_20;
     Obj803E5180_MEMBERS \
     u8 p8[0x18]; \
     struct T_Obj803E68B8_20 *f20; \
-    void *f24; \
+    Obj803E6878_owner *f24; \
     u8 p28[0x4]; \
     struct T_Obj803E68B8_2C *f2C; \
-    s32 f30; \
+    s32 f30; /* key count */ \
     f32 f34; \
     f32 f38; \
-    s32 f3C;
+    s32 *f3C; /* per-key fired flags */
 typedef struct Obj803E68B8 { Obj803E68B8_MEMBERS } Obj803E68B8;
 /* T_T_Obj803E6978_2C_38: what T_Obj803E6978_2C.f38 points to (struct conversion, step 5) */
 #define T_T_Obj803E6978_2C_38_MEMBERS \
@@ -1369,21 +1527,8 @@ typedef struct Obj803E6978_f34 { Obj803E6978_f34_MEMBERS } Obj803E6978_f34;
     f32 fB8; \
     s32 fBC;
 typedef struct Obj803E6978 { Obj803E6978_MEMBERS } Obj803E6978;
-/* T_Obj803E69B8_34: what Obj803E69B8.f34 points to (struct conversion, step 5) */
-#define T_Obj803E69B8_34_MEMBERS \
-    u8 p0[0xC]; \
-    f32 fC; \
-    f32 f10; \
-    u8 p14[0x10]; \
-    f32 f24; \
-    f32 f28; \
-    u8 p2C[0x10]; \
-    f32 f3C; \
-    f32 f40; \
-    u8 p44[0x10]; \
-    f32 f54; \
-    f32 f58;
-typedef struct T_Obj803E69B8_34 { T_Obj803E69B8_34_MEMBERS } T_Obj803E69B8_34;
+/* T_Obj803E69B8_34: one 0x18-byte quad vertex; Obj803E69B8.f34 points to 4 of them (fn_80054C94 fills them) */
+typedef struct T_Obj803E69B8_34 { f32 x, y, z, u, v; u32 color; } T_Obj803E69B8_34;
 /* T_Obj803E69B8_2C: what Obj803E69B8.f2C points to (struct conversion, step 5) */
 #define T_Obj803E69B8_2C_MEMBERS \
     u32 f0; \
@@ -1410,6 +1555,32 @@ typedef struct T_Obj803E69B8_2C { T_Obj803E69B8_2C_MEMBERS } T_Obj803E69B8_2C;
     u8 p24[0x34]; \
     u16 f58;
 typedef struct T_Obj803E69B8_28 { T_Obj803E69B8_28_MEMBERS } T_Obj803E69B8_28;
+/* Obj803E69B8_track: one 4-component linear interpolation track (0x5C bytes); Obj803E69B8.f38 / f3C point to 4 of them */
+typedef struct Obj803E69B8_track {
+    s32 f0;     /* active */
+    f32 f4;     /* start value */
+    f32 f8;
+    f32 fC;
+    f32 f10;
+    f32 f14;    /* end value */
+    f32 f18;
+    f32 f1C;
+    f32 f20;
+    f32 f24;    /* current value */
+    f32 f28;
+    f32 f2C;
+    f32 f30;
+    f32 f34;    /* end - start, scaled */
+    f32 f38;
+    f32 f3C;
+    f32 f40;
+    s32 f44;    /* start frame */
+    s32 f48;    /* end frame */
+    u32 f4C;
+    s32 f50;    /* duration */
+    f32 f54;    /* frames left */
+    f32 f58;    /* last step */
+} Obj803E69B8_track;
 /* Obj803E69B8: vtable lbl_803E69B8 (auto/text_80054184.c); ctor/dtor fn_80054334, fn_80054390; alloc size 0x70; base Obj803E5180 */
 #define Obj803E69B8_MEMBERS \
     Obj803E5180_MEMBERS \
@@ -1424,8 +1595,8 @@ typedef struct T_Obj803E69B8_28 { T_Obj803E69B8_28_MEMBERS } T_Obj803E69B8_28;
     struct T_Obj803E69B8_2C *f2C; \
     s32 f30; \
     struct T_Obj803E69B8_34 *f34; \
-    void *f38; \
-    void *f3C; \
+    Obj803E69B8_track *f38; /* 4 tracks */ \
+    Obj803E69B8_track *f3C; /* 4 tracks */ \
     s32 f40; \
     s32 f44; \
     f32 f48; \
@@ -1521,6 +1692,51 @@ typedef struct T_Obj803E6BB8_2C { T_Obj803E6BB8_2C_MEMBERS } T_Obj803E6BB8_2C;
     u8 p48[0x10]; \
     u16 f58;
 typedef struct T_Obj803E6BB8_28 { T_Obj803E6BB8_28_MEMBERS } T_Obj803E6BB8_28;
+/* Obj803E6BB8_vtx: one 0x18-byte vertex of the strip at Obj803E6BB8.f6C (position, texture coordinate s at 0x10) */
+typedef struct Obj803E6BB8_vtx { f32 x, y, z, w; f32 s; f32 t; } Obj803E6BB8_vtx;
+/* Obj803E6BB8_f6C: the two vertices of one strip segment (Obj803E6BB8.f6C seen in pairs) */
+typedef struct Obj803E6BB8_f6C {
+    f32 f0;
+    f32 f4;
+    f32 f8;
+    f32 fC;
+    f32 f10;
+    u32 f14;
+    f32 f18;
+    f32 f1C;
+    f32 f20;
+    f32 f24;
+    f32 f28;
+    u32 f2C;
+} Obj803E6BB8_f6C;
+/* Obj803E6BB8_f70: one 0x4C-byte strip point (Obj803E6BB8.f70, f74 of them) */
+typedef struct Obj803E6BB8_f70 {
+    u8 p0[0x10];
+    f32 f10;
+    f32 f14;
+    f32 f18;
+    f32 f1C;
+    u8 f20[0x10];
+    u32 f30;
+    f32 f34;
+    u8 f38[0x10];
+    s32 f48;
+} Obj803E6BB8_f70;
+/* Obj803E6BB8_track: one 0x30-byte colour track at Obj803E6BB8 + 0x84 / 0xB4 / 0xE4 (current value, then two key vectors) */
+typedef struct Obj803E6BB8_track {
+    f32 f0;
+    f32 f4;
+    f32 f8;
+    f32 fC;
+    f32 f10;
+    f32 f14;
+    f32 f18;
+    f32 f1C;
+    f32 f20;
+    f32 f24;
+    f32 f28;
+    f32 f2C;
+} Obj803E6BB8_track;
 /* Obj803E6BB8: vtable lbl_803E6BB8 (auto/text_800582EC.c); ctor/dtor fn_800582EC, fn_80058688; alloc size 0x184; base Obj803E5180 */
 #define Obj803E6BB8_MEMBERS \
     Obj803E5180_MEMBERS \
@@ -1537,30 +1753,13 @@ typedef struct T_Obj803E6BB8_28 { T_Obj803E6BB8_28_MEMBERS } T_Obj803E6BB8_28;
     s32 f60; \
     u32 f64; \
     s32 f68; \
-    s32 f6C; \
-    s32 f70; \
+    union { Obj803E6BB8_f6C *f6C; Obj803E6BB8_vtx *f6C_v; }; /* f74 vertex pairs */ \
+    Obj803E6BB8_f70 *f70; /* f74 points */ \
     u32 f74; \
     f32 f78; \
     f32 f7C; \
     f32 f80; \
-    f32 f84; \
-    f32 f88; \
-    f32 f8C; \
-    f32 f90; \
-    f32 f94[4]; \
-    f32 fA4[4]; \
-    f32 fB4; \
-    f32 fB8; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4[4]; \
-    f32 fD4[4]; \
-    f32 fE4; \
-    f32 fE8; \
-    f32 fEC; \
-    f32 fF0; \
-    f32 fF4[4]; \
-    f32 f104[4]; \
+    union { struct { f32 f84; f32 f88; f32 f8C; f32 f90; f32 f94[4]; f32 fA4[4]; f32 fB4; f32 fB8; f32 fBC; f32 fC0; f32 fC4[4]; f32 fD4[4]; f32 fE4; f32 fE8; f32 fEC; f32 fF0; f32 fF4[4]; f32 f104[4]; }; Obj803E6BB8_track f84_t[3]; }; /* 3 colour tracks */ \
     f32 f114[3][4]; /* matrix */ \
     u32 f144; \
     s32 f148; \

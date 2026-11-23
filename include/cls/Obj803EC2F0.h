@@ -13,7 +13,7 @@
     s32 f4C; \
     s32 f50; \
     s32 f54; \
-    void *f58; \
+    struct Obj803DFE00 *f58; /* Obj803EC050 (alloc 0x158, ctor fn_800A81E0, base Obj803DFE00) */ \
     struct Obj80439418 *f5C; \
     s32 f60; \
     s32 f64; \

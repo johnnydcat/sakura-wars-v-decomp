@@ -105,11 +105,6 @@ typedef struct T801BDD0C_arg0 { T801BDD0C_arg0_MEMBERS } T801BDD0C_arg0;
     u8 p0[0xF0]; \
     s32 fF0;
 typedef struct S801BD8C8 { S801BD8C8_MEMBERS } S801BD8C8;
-/* S801BE14C: first parameter of fn_801BE14C; merged with 1 other struct of this unit with a compatible layout (s52) */
-#define S801BE14C_MEMBERS \
-    u8 p0[0x238]; \
-    struct T_fn_801BE0F0_f238 *f238;
-typedef struct S801BE14C { S801BE14C_MEMBERS } S801BE14C;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
@@ -121,7 +116,6 @@ typedef struct T_fn_801BD6F0_p T_fn_801BD6F0_p;
 typedef struct T_fn_801BD9DC_arg1 T_fn_801BD9DC_arg1;
 typedef struct T_fn_801BD9DC_node T_fn_801BD9DC_node;
 typedef struct T_fn_801BD9DC_p T_fn_801BD9DC_p;
-typedef struct T_fn_801BE074_temp_r8 T_fn_801BE074_temp_r8;
 typedef struct T_fn_801BE074_b T_fn_801BE074_b;
 #define T_lbl_8056FF68_MEMBERS \
     s32 f0; \
@@ -247,12 +241,6 @@ struct T_fn_801BD9DC_node { T_fn_801BD9DC_node_MEMBERS };
     s32 f0; \
     s32 f4;
 struct T_fn_801BD9DC_p { T_fn_801BD9DC_p_MEMBERS };
-#define T_fn_801BE074_temp_r8_MEMBERS \
-    u8 p0[0x3B0]; \
-    s32 f3B0; \
-    f32 f3B4; \
-    s32 f3B8;
-struct T_fn_801BE074_temp_r8 { T_fn_801BE074_temp_r8_MEMBERS };
 #define T_fn_801BE074_b_MEMBERS \
     u8 p0[0x4C]; \
     s32 f4C;
@@ -895,30 +883,21 @@ typedef struct T_fn_801BE074_deref_lbl_8056FF88 {
 s32 fn_801BE074(Obj803FE2D0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 fn_801A0C20(s32,s32,s32,s32,s32,f32);
 extern T_lbl_8056FF88 *lbl_8056FF88;
-T_fn_801BE074_temp_r8 *temp_r8;
+Obj803FE2D0_f238_e *temp_r8;
 T_lbl_8056FF88 *mgr;
 void *a;
 T_fn_801BE074_b *b;
 s32 id;
-temp_r8=(T_fn_801BE074_temp_r8 *)((u8*)arg0->f238+arg1*0xC);
-id=temp_r8->f3B0;
+temp_r8=&arg0->f238->f3B0[arg1];
+id=temp_r8->f0;
 if(id<0) return -1;
 mgr=lbl_8056FF88;
 if(mgr) a=((void*)mgr->f9C); else a=0;
 if(!a) return -1;
 if(mgr) b=(T_fn_801BE074_b *)(((T_fn_801BE074_deref_lbl_8056FF88 *)(*(void * volatile *)&lbl_8056FF88))->f9C); else b=0; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-return ((s32 (*)(f32,s32,s32,s32,s32,s32))fn_801A0C20)(temp_r8->f3B4,b->f4C,id,temp_r8->f3B8,arg2,arg3);
+return ((s32 (*)(f32,s32,s32,s32,s32,s32))fn_801A0C20)(temp_r8->f4,b->f4C,id,temp_r8->f8,arg2,arg3);
 }
 
-typedef struct T_fn_801BE0F0_f238_e3B0 {
-    s32 f0;
-    u8 pad4[0x8];
-} T_fn_801BE0F0_f238_e3B0;
-
-typedef struct T_fn_801BE0F0_f238 {
-    u8 pad0[0x3B0];
-    T_fn_801BE0F0_f238_e3B0 f3B0[1];
-} T_fn_801BE0F0_f238;
 
 typedef struct T_fn_801BE0F0_deref_lbl_8056FF88 {
     u8 pad0[0x9C];
@@ -930,7 +909,7 @@ void fn_801BE0F0(Obj803FE2D0 *arg0, s32 arg1) {
  T_lbl_8056FF88 *base;
  s32 first;
  T_fn_801BE074_b *second;
- s32 value = (((T_fn_801BE0F0_f238 *)arg0->f238)->f3B0[arg1].f0);
+ s32 value = (arg0->f238->f3B0[arg1].f0);
  if (value < 0) return;
  base = lbl_8056FF88;
  if (base != NULL) first = base->f9C; else first = 0;
@@ -942,7 +921,7 @@ void fn_801BE0F0(Obj803FE2D0 *arg0, s32 arg1) {
 
 
 
-void fn_801BE14C(S801BE14C *arg0, s32 arg1, f32 farg0) {
+void fn_801BE14C(Obj803FE2D0 *arg0, s32 arg1, f32 farg0) {
  void fn_801A0F9C(s32, s32, f32);
  extern T_lbl_8056FF88 *lbl_8056FF88;
  T_lbl_8056FF88 *base;
@@ -960,7 +939,7 @@ void fn_801BE14C(S801BE14C *arg0, s32 arg1, f32 farg0) {
 
 
 
-void fn_801BE1A8(S801BE14C *arg0, s32 arg1, f32 farg0, f32 farg1) {
+void fn_801BE1A8(Obj803FE2D0 *arg0, s32 arg1, f32 farg0, f32 farg1) {
  void fn_801A1038(s32, s32, f32, f32);
  extern T_lbl_8056FF88 *lbl_8056FF88;
  T_lbl_8056FF88 *base;

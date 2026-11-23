@@ -16,7 +16,7 @@
     f32 f54; \
     u8 *f58; \
     s32 f5C; \
-    void * *f60; \
+    struct Obj80403420 **f60; /* model parts (fn_8015DD94 uses [0], [3], [5]) */ \
     s32 f64; \
     void *f68; \
     s32 f6C; \

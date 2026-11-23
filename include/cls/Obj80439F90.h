@@ -3,7 +3,7 @@
 /* Obj80439F90: vtable lbl_80439F90 (auto/text_803AEA3C.c); ctor/dtor fn_803AEFB4, fn_803AEFF4; alloc size 0x30 */
 #define Obj80439F90_MEMBERS \
     u8 *f0; \
-    s32 f4; \
+    union { s32 f4; f32 f4_f; }; /* value, by f8: 0 int (f4), 1 float (f4_f), 2 string (f0) */ \
     u32 f8; \
     s32 fC; \
     s32 f10; \

@@ -614,20 +614,7 @@ void fn_803AA9CC(T_fn_803AA9CC_arg0 *arg0) {
     union { u64 q; u32 w[2]; } swapped;
     SwPair sw2;
     u32 word1, word0;
-    struct {
-        s32 u0;
-        s32 base;
-        s32 u8;
-        s32 uC;
-        s32 u10;
-        s32 u14;
-        s32 u18;
-        s32 u1C;
-        s32 u20[3];
-        u8 u2C[0x34];
-        s32 u60;
-        u8 rest[0x278];
-    } ctx;
+    Obj80439F84 ctx;
     s32 base;
     u8 *grp;
     s32 koff;
@@ -656,12 +643,12 @@ void fn_803AA9CC(T_fn_803AA9CC_arg0 *arg0) {
             for (k = 0, koff = 0; k < *(u32 *)grp; koff += 0x10, k++) {
                 ent = *(u8 **)(grp + 4) + koff;
                 fn_803A7E00(&ctx, *(s32 *)(set + 4), arg0->f34);
-                ctx.uC = base + 0x57FFA8;
+                ctx.fC_w = base + 0x57FFA8;
                 ctxe = (u8 *)&ctx;
-                ctx.base = base;
-                ctx.u1C = base + 0x53FFAC;
-                ctx.u14 = base + 0x59FFA6;
-                ctx.u60 = *(u32 *)ent;
+                ctx.f4 = base;
+                ctx.f1C = base + 0x53FFAC;
+                ctx.f14 = base + 0x59FFA6;
+                ctx.f60 = *(u32 *)ent;
                 for (m = 0, moff = 0; m < *(u32 *)ent; moff += 0x10, ctxe += 0xB4, m++) {
                     el = *(u8 **)(ent + 4) + moff;
                     obj = *(u8 **)(el + 8);
@@ -675,7 +662,7 @@ void fn_803AA9CC(T_fn_803AA9CC_arg0 *arg0) {
                     res = (void *)fn_803AA5C4((Obj80439F30 *)(&ctx), kind, *(void **)(el + 0xC));
                     *(void **)(el + 0xC) = res;
                     if (res != NULL) {
-                        res->f4 = fn_803A3048(ctx.u2C, m);
+                        res->f4 = fn_803A3048(ctx.f2C, m);
                         data = *(u8 **)(el + 8);
                         if (data != NULL) {
                             value = *(u64 *)(data + 0x10);
@@ -690,7 +677,7 @@ void fn_803AA9CC(T_fn_803AA9CC_arg0 *arg0) {
                 }
                 for (n = 0, noff = 0; n < *(u32 *)(ent + 8); noff += 0xC, n++) {
                     q = *(u8 **)(ent + 0xC) + noff;
-                    *(s32 *)(q + 8) = fn_803AA668((Obj80439F84 *)(&ctx), kind, *(s32 *)(q + 8));
+                    *(s32 *)(q + 8) = fn_803AA668(&ctx, kind, *(s32 *)(q + 8));
                 }
             }
         }
@@ -753,20 +740,7 @@ void fn_803AAD04(T_fn_803AA9CC_arg0 *arg0) {
     union { u64 q; u32 w[2]; } swapped;
     SwPair sw2;
     u32 word1, word0;
-    struct {
-        s32 u0;
-        s32 base;
-        s32 u8;
-        s32 uC;
-        s32 u10;
-        s32 u14;
-        s32 u18;
-        s32 u1C;
-        s32 u20[3];
-        u8 u2C[0x34];
-        s32 u60;
-        u8 rest[0x278];
-    } ctx;
+    Obj80439F84 ctx;
     s32 base;
     u8 *grp;
     s32 koff;
@@ -795,12 +769,12 @@ void fn_803AAD04(T_fn_803AA9CC_arg0 *arg0) {
             for (k = 0, koff = 0; k < *(u32 *)grp; koff += 0x10, k++) {
                 ent = *(u8 **)(grp + 4) + koff;
                 fn_803A7E00(&ctx, *(s32 *)(set + 4), arg0->f34);
-                ctx.uC = base + 0x57FFA8;
+                ctx.fC_w = base + 0x57FFA8;
                 ctxe = (u8 *)&ctx;
-                ctx.base = base;
-                ctx.u1C = base + 0x53FFAC;
-                ctx.u14 = base + 0x59FFA6;
-                ctx.u60 = *(u32 *)ent;
+                ctx.f4 = base;
+                ctx.f1C = base + 0x53FFAC;
+                ctx.f14 = base + 0x59FFA6;
+                ctx.f60 = *(u32 *)ent;
                 for (m = 0, moff = 0; m < *(u32 *)ent; moff += 0x10, ctxe += 0xB4, m++) {
                     el = *(u8 **)(ent + 4) + moff;
                     obj = *(u8 **)(el + 8);
@@ -814,7 +788,7 @@ void fn_803AAD04(T_fn_803AA9CC_arg0 *arg0) {
                     res = (void *)fn_803AA5C4((Obj80439F30 *)(&ctx), kind, *(void **)(el + 0xC));
                     *(void **)(el + 0xC) = res;
                     if (res != NULL) {
-                        res->f4 = fn_803A3048(ctx.u2C, m);
+                        res->f4 = fn_803A3048(ctx.f2C, m);
                         data = *(u8 **)(el + 8);
                         if (data != NULL) {
                             value = *(u64 *)(data + 0x10);
@@ -829,7 +803,7 @@ void fn_803AAD04(T_fn_803AA9CC_arg0 *arg0) {
                 }
                 for (n = 0, noff = 0; n < *(u32 *)(ent + 8); noff += 0xC, n++) {
                     q = *(u8 **)(ent + 0xC) + noff;
-                    *(s32 *)(q + 8) = fn_803AA668((Obj80439F84 *)(&ctx), kind, *(s32 *)(q + 8));
+                    *(s32 *)(q + 8) = fn_803AA668(&ctx, kind, *(s32 *)(q + 8));
                 }
             }
         }
@@ -884,17 +858,17 @@ void fn_803AAF30(S803AABF8 *arg0) {
 }
 
 void fn_803AB03C(S803AB03C *arg0, s32 arg1, s32 arg2) {
-    u8 sp8[0x2E8];
+    Obj80439F84 sp8;
     s32 temp_r31;
 
     temp_r31 = ((s32 (*)(void)) fn_803A27C0)();
-    fn_803A7E00(sp8, arg1, arg2);
-    ((S803AB440 *)sp8)->fC = temp_r31 + 0x57FFA8;
-    ((Obj80439F84 *)sp8)->f4 = temp_r31;
-    ((Obj80439F84 *)sp8)->f1C = temp_r31 + 0x53FFAC;
-    ((Obj80439F84 *)sp8)->f14 = temp_r31 + 0x59FFA6;
-    ((Obj80439F84 *)sp8)->f60 = 0;
-    arg0->f10 = fn_803AA668((Obj80439F84 *)sp8, -1, (s32) arg0);
+    fn_803A7E00(&sp8, arg1, arg2);
+    sp8.fC_w = temp_r31 + 0x57FFA8;
+    sp8.f4 = temp_r31;
+    sp8.f1C = temp_r31 + 0x53FFAC;
+    sp8.f14 = temp_r31 + 0x59FFA6;
+    sp8.f60 = 0;
+    arg0->f10 = fn_803AA668(&sp8, -1, (s32) arg0);
 }
 
 void fn_803AB0E0(S803AB03C *arg0) {
