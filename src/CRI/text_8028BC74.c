@@ -614,7 +614,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
         return (s32) res;
     }
     obj->x04 = sp8.f89C;
-    memcpy(obj->pad2C, sp8.f838, 8);
+    memcpy(obj->x2C, sp8.f838, 8);
     n = CriReadOffsetCABC(obj->x04, sp8.f24);
     node = (RFMAI_VOL *)((u8 *) lbl_80570108->rdbuf);
     tmp = RFMAI_ReadWG((S80289F34 *)(obj), n, 1, (s32 *) node);
@@ -1246,7 +1246,7 @@ s32 fn_8028EB38(void *arg0, void *arg1, s32 arg2) {
     extern RFMAI_WORK *lbl_80570108;
     u8 sp18[0x200], sp8[16];
     RFMAI_VOL *entry;
-    IsoDirEntry *rec; /* = RFMAI_DIRENT (its x08 is still padding in cri/rofs.h) */
+    RFMAI_DIRENT *rec;
     s32 n, val, other;
     void *r30;
     if (!fn_8028BC74(sp8, sp18, 9, 0x200, arg0)) {
@@ -1311,9 +1311,9 @@ s32 fn_8028EB38(void *arg0, void *arg1, s32 arg2) {
             lbl_8057010C = -107;
             return -107;
         }
-        rec = (IsoDirEntry *)entry->dir->ent;
+        rec = entry->dir->ent;
         rec += n - 1;
-        if (!(rec->flags & 2)) {
+        if (!(rec->x0C & 2)) {
             const u8 *a = lbl_803D2B50.s1A4, *b = lbl_803D2B50.s1A;
             if (!lbl_80570108) { lbl_8057010C = -203; return -203; }
             if (lbl_80570108->errfunc) {
@@ -1323,8 +1323,8 @@ s32 fn_8028EB38(void *arg0, void *arg1, s32 arg2) {
             lbl_8057010C = -106;
             return -106;
         }
-        val = rec->unk8;
-        other = rec->unk0;
+        val = rec->x08;
+        other = rec->x00;
     }
     return fn_8028A230((s32) entry, lbl_80570108->rdbuf, val, (s32) r30, other);
 }

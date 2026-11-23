@@ -160,7 +160,11 @@ typedef struct SFD_STMCFG {
 } SFD_STMCFG;
 /* time queue of a stream record (SFD_STM.u.x.v.s.q): a ring of time entries (fn_8027D928 clears it,
  * fn_8027DA1C puts, fn_8027DB18 gets, fn_8027DC7C searches) */
-typedef struct CriQueueEntry { s64 time; s32 value, flags; } CriQueueEntry;
+typedef struct CriQueueEntry {
+    /* 0x00 */ s64 time;  /* time stamp of the data (-1: none) */
+    /* 0x08 */ s32 f8;    /* queue: address of the data in the stream buffer; hook record: the byte count */
+    /* 0x0C */ s32 size;  /* queue: bytes of the data at f8 */
+} CriQueueEntry;
 typedef struct CriQueue {
     /* 0x00 */ CriQueueEntry *entries;
     /* 0x04 */ s32 cap;
@@ -486,8 +490,7 @@ typedef struct SFD_OBJ {
             /* 0x00B4 */ s32 xB4;
             /* 0x00B8 */ u8 padB8[0x2C];
             /* 0x00E4 */ SFD_AHDR xE4;      /* audio header information */
-            /* 0x0118 */ s32 x118;
-            /* 0x011C */ u8 pad11C[0x800];
+            /* 0x0118 .. 0x091C: hdr.f90 (bytes valid) and hdr.f94 (the copied header sector) */
         };
     };
     union {

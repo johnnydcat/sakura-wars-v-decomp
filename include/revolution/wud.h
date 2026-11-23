@@ -95,7 +95,7 @@ typedef struct WUDWbcNandRec {
     /* 0x06 */ u8 linkKey[16];
     /* 0x16 */ char devName[64];
     /* 0x56 */ u8 pad56[0x2A];
-    /* 0x80 */ u8 crc[4];               /* checksum (written with memcpy) */
+    /* 0x80 */ u8 checksum[4];          /* additive checksum of the first 0x80 bytes (written with memcpy) */
     /* 0x84 */ u8 pad84[0x1C];
 } WUDWbcNandRec; /* size 0xA0 */
 

@@ -9,7 +9,7 @@
 typedef struct RFMAI_DIRENT {
     /* 0x00 */ u32 x00;
     /* 0x04 */ u32 x04;
-    /* 0x08 */ u8 pad8[0x4];
+    /* 0x08 */ u32 x08;
     /* 0x0C */ u8 x0C;
     /* 0x0D */ u8 padD[0x1];
     /* 0x0E */ char name[0x22];
@@ -45,7 +45,7 @@ typedef struct RFMAI_VOL {
     /* 0x1F */ u8 pad1F[0x1];
     /* 0x20 */ s32 x20;
     /* 0x24 */ u8 x24[0x8];
-    /* 0x2C */ u8 pad2C[0x8];
+    /* 0x2C */ u8 x2C[0x8];           /* 8 bytes copied from the volume header at mount (fn_8028CABC) */
 } RFMAI_VOL;
 
 /* file handle (0x3C bytes) */

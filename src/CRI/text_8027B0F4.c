@@ -1546,8 +1546,8 @@ s32 fn_8027DC7C(CriQueue *arg0, u32 arg1, u32 arg2, s32 arg3) {
     idx = arg0->rd;
     for (; i < count; i++) {
         entry = &arg0->entries[idx];
-        start = entry->value;
-        stop = start + entry->flags;
+        start = entry->f8;
+        stop = start + entry->size;
         if (stop <= end) {
             if (start <= arg1 && arg1 < stop) {
                 return i;

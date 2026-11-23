@@ -386,7 +386,7 @@ hi=lbl_805703BC>>16;lo=lbl_805703BC;
 words=(u16*)&lbl_804AB1A0;
 for(i=0;i<64;i++){v=*words++;hi+=v;lo+=~v;}
 checksum=(hi<<16)|lo;
-memcpy(lbl_804AB1A0.crc,&checksum,4);
+memcpy(lbl_804AB1A0.checksum,&checksum,4);
 }
 lbl_804AB240[dev->devHandle]=(s32)(dev->devAddr);
 return 7;
@@ -990,7 +990,7 @@ static inline void SetLinkConfig802CE200(u8 *addr, u8 *key, u8 *name) {
   hi=lbl_805703BC>>16;lo=lbl_805703BC;
   for(i=0;i<64;i++){v=*words++;hi+=v;lo=(lo+~v)&0xFFFF;}
  checksum=(hi<<16)|lo;
- memcpy(lbl_804AB1A0.crc,&checksum,4);
+ memcpy(lbl_804AB1A0.checksum,&checksum,4);
 }
 #pragma global_optimizer off
 
@@ -1478,7 +1478,7 @@ u8 __wudGetDevInfoFromWiiFit(void) {
         break;
     case 4:
         memcpy(&lbl_804AB1A0,&lbl_805703B8->rec,128);
-        memcpy(&stored,lbl_805703B8->rec.crc,4);
+        memcpy(&stored,lbl_805703B8->rec.checksum,4);
         WUD_DEBUGPrint((s32)(str+0x678),stored,stored);
         lbl_805703BC=RestoreChecksumCF140(lbl_805703B8->body,sizeof(lbl_805703B8->body),0);
         checksum=RestoreChecksumCF140(&lbl_805703B8->rec,128,lbl_805703BC);

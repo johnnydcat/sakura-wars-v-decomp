@@ -570,7 +570,7 @@ s32 fn_80271E20(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
             size = n;
         }
         fn_8026C190(arg0->hdr.f94, (void *)(p - 0xC), (u32)size);
-        arg0->x118 = size;
+        arg0->hdr.f90 = size;
         temp = fn_80282778((s32)arg0->hdr.f94, size, buffer2);
         if (temp == 0) {
             SFLIB_SetErr(0, 0xFF000232);
@@ -643,7 +643,7 @@ void fn_802720B4(SFD_OBJ *arg0) {
     }
     if (state) {
         *&arg0->hdr = *state;
-        temp_r3 = fn_80282778((s32) arg0->pad11C, arg0->x118, buffer);
+        temp_r3 = fn_80282778((s32) arg0->hdr.f94, arg0->hdr.f90, buffer);
         if (temp_r3 == 0) {
             SFLIB_SetErr(0, 0xFF000232);
         } else {

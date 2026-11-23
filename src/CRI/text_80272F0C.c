@@ -792,18 +792,18 @@ p1=info[0];n1=info[1];p2=info[2];n2=info[3];extra=info[5];
 if(arg3>n1+n2) return 0;
 if(arg1==1) {
 if(lbl_80489FE4) {
-cb1.time=arg4;cb1.value=arg3;
+cb1.time=arg4;cb1.f8=arg3;
 if(lbl_80489FE4(&arg0->x1374,&cb1)==-1) return 0;
 }
 if(arg4>=0) {
 if(fn_8027DD24(arg0,arg1)!=0) return 0;
-entry.time=arg4;entry.value=p1;entry.flags=arg3;
+entry.time=arg4;entry.f8=p1;entry.size=arg3;
 ret=fn_8027DA1C(arg0,arg1,&entry,&out);
 if(ret!=0) return ret;
 }
 } else if(arg1==2) {
 if(lbl_80489FE4) {
-cb2.time=arg4;cb2.value=arg3;
+cb2.time=arg4;cb2.f8=arg3;
 if(lbl_80489FE4(&arg0->x1368,&cb2)==-1) return 0;
 }
 }
