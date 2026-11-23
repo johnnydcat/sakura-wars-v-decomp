@@ -23,7 +23,7 @@ static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32
  p->x=x; p->y=y; p->z=z; p->u=u; p->v=v; p->color=color;
 }
 
-extern M2C_UNK lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
 
 
@@ -89,7 +89,7 @@ void fn_800BFF80(void) {
 
 void fn_800BFF84(Obj803EC918 *arg0) {
 u32 __cvt_fp2unsigned(f32);
-extern M2C_UNK lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
 s32 state;
 u32 value;
@@ -102,7 +102,7 @@ arg0->f78=255;
 arg0->f80=arg0->f7C;
 arg0->f38=state+1;
 case 1:
-time=arg0->f80-arg0->f60*((f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44);
+time=arg0->f80-arg0->f60*((f32)(u32)((M2C_UNK *)&lbl_8043B210)[0]*lbl_8043B210.f44);
 arg0->f80=time;
 if(time<0.0f) arg0->f80=0.0f;
 value=__cvt_fp2unsigned(255.0f*(arg0->f80/arg0->f7C));

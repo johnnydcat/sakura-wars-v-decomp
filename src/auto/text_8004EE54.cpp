@@ -5,22 +5,22 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E6738: vtable lbl_803E6738 (auto/text_8004EE54.c); ctor/dtor fn_8004EE54; alloc size 0x48 */
-#define Obj803E6738_MEMBERS \
-    s32 f0; \
-    void *f4; \
-    u8 p8[0x14]; \
-    void *f1C; \
-    u8 p20[0x4]; \
-    struct Obj803E6738_f24 *f24; \
-    struct Obj803E6738_f28 *f28; \
-    struct Obj803E6738_f2C *f2C; \
-    struct Obj803E6738_f30 *f30; \
-    f32 f34; \
-    f32 f38; \
-    f32 f3C; \
-    f32 f40; \
+typedef struct Obj803E6738 {
+    s32 f0;
+    void *f4;
+    u8 p8[0x14];
+    struct Obj803E6738_f30 *f1C;
+    u8 p20[0x4];
+    struct Obj803E6738_f24 *f24;
+    struct Obj803E6738_f28 *f28;
+    struct Obj803E6738_f2C *f2C;
+    struct Obj803E6738_f30 *f30;
+    f32 f34;
+    f32 f38;
+    f32 f3C;
+    f32 f40;
     f32 f44;
-typedef struct Obj803E6738 { Obj803E6738_MEMBERS } Obj803E6738;
+} Obj803E6738;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E6738_f30 Obj803E6738_f30;
 typedef struct Obj803E6738_f2C Obj803E6738_f2C;
@@ -162,7 +162,7 @@ void fn_8004EF3C(void *arg0, void *arg1, M2C_UNK arg2) {
     M2C_UNK fn_8004EE54(Obj803E6738 *, void *, M2C_UNK, M2C_UNK);
     Obj803E6738 *ptr;
 
-    ptr = (Obj803E6738 *)(void *) fn_8001BB14(0x48);
+    ptr = (Obj803E6738 *)fn_8001BB14(0x48);
     if (ptr != NULL) {
         fn_8004EE54(ptr, arg0, (M2C_UNK) arg1, arg2);
     }
@@ -177,7 +177,7 @@ void fn_8004EFA4(Obj803E6738 *arg0) {
     void fn_8004F1D0(Obj803E6738 *);
     void fn_8004F454(Obj803E6738 *);
 
-    arg0->f30 = (Obj803E6738_f30 *)arg0->f1C;
+    arg0->f30 = arg0->f1C;
     while (arg0->f30 != NULL && fn_80022E70(arg0->f30) != 0) {
         arg0->f30 = arg0->f30->f1C;
     }
@@ -229,7 +229,7 @@ void fn_8004F0F8(Obj803E6738 *arg0) {
     }
     i = 0;
     off = 0;
-    raw = ((Obj803E6738_f2C_f0 *)((u32 *)arg0->f2C->f0))->f0;
+    raw = (arg0->f2C->f0)->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     while (i < count) {
         p = (T_fn_8004F0F8_p *)(*(void **)((u8 *) ((Obj803E6738_f2C_f0 *)((u32 *)arg0->f2C->f0))->f4 + off));

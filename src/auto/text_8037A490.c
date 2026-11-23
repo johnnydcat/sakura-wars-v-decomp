@@ -7,7 +7,9 @@
 /* S8037ABB4: first parameter of fn_8037ABB4; merged: S8037B64C */
 /* S8037AE48: first parameter of fn_8037AE48; merged: S8037B8E0 */
 #define S8037AE48_MEMBERS \
-    u8 p0[0x16]; \
+    u8 p0[0x8]; \
+    s32 f8; \
+    u8 pC[0xA]; \
     s16 f16; \
     u8 p18[0xC]; \
     s32 f24; \
@@ -31,16 +33,16 @@ typedef struct T_fn_8037B180_obj T_fn_8037B180_obj;
     u8 p0[0x1C]; \
     struct Obj804395E4_f34 *f1C;
 struct Obj804395E4_f34 { Obj804395E4_f34_MEMBERS };
-#define T_fn_8037A844_top_MEMBERS \
-    u8 p0[0x60]; \
-    s32 f60; \
-    u8 p64[0xC]; \
-    s32 f70; \
-    s32 f74; \
-    s32 f78; \
-    s32 f7C; \
+typedef struct T_fn_8037A844_top {
+    u8 p0[0x60];
+    s32 f60;
+    u8 f64[0xC];
+    s32 f70;
+    s32 f74;
+    s32 f78;
+    s32 f7C;
     s32 f80;
-struct T_fn_8037A844_top { T_fn_8037A844_top_MEMBERS };
+} T_fn_8037A844_top;
 #define T_fn_8037B180_obj_MEMBERS \
     s32 f0; \
     u8 p4[0x4]; \
@@ -216,7 +218,7 @@ M2C_UNK fn_8037A5AC(Obj804395E4 *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-s32 fn_8037A67C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 fn_8037A67C(void *arg0, Cmd12 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     typedef struct Key {
         u32 words[3];
     } Key;
@@ -290,10 +292,10 @@ s32 fn_8037A7E4(void *arg0);
 s32 fn_8037A7E4(void *arg0) {
     void fn_8037D0E8(s32, s32);
     Obj804395E4_f34 *p;
-    void *next;
+    Obj804395E4_f34 *next;
     Obj804395E4 *obj = (Obj804395E4 *)arg0;
 
-    p = ((void *)(obj)->f34);
+    p = ((void *)obj->f34);
     while (p != NULL) {
         next = p->f1C;
         fn_8037D0E8((s32)p, 0);
@@ -329,7 +331,7 @@ if(arg0->f5C>0) {
 --arg0->f5C;
 top=(T_fn_8037A844_top *)((u8*)arg0+arg0->f5C*0x24);
 arg0->f38=top->f60;
-((StreamCmd *)((u8*)arg0+0x3C))->head=((StreamCmd *)((u8*)top+0x64))->head;
+((StreamCmd *)((u8*)arg0+0x3C))->head=((StreamCmd *)top->f64)->head;
 arg0->f48=top->f70;
 arg0->f4C=top->f74;
 arg0->f50=top->f78;
@@ -383,8 +385,8 @@ s32 fn_8037A984(void *arg0,StreamCmdHead *arg1, s32 arg2, s32 arg3, s32 arg4, s3
 s32 fn_8037AA3C(S8037AE48 *arg0, s32 arg1) {
     M2C_UNK fn_8037A7E4();
     Obj804393A0 *obj = (Obj804393A0 *)arg0;
-    ((Obj804395E4 *)arg0)->f8 = arg1;
-    obj->f4 = (s32) (((s32)(obj)->f4) | 0x40000000);
+    arg0->f8 = arg1;
+    obj->f4 = (s32) (((s32)obj->f4) | 0x40000000);
     fn_8037A7E4();
     arg0->f5C = 0;
     return 1;
@@ -813,7 +815,7 @@ state1:
 }
 
 M2C_UNK fn_8037BD24(s32 arg0) {
-    s32 fn_8037A67C(void *, void *, s32, s32, s32, s32);
+    s32 fn_8037A67C(void *, Cmd12 *, s32, s32, s32, s32);
     extern Cmd12 lbl_80439578;
     S8037A748 *obj = (void *) arg0;
     Cmd12 tmp;
@@ -826,7 +828,7 @@ M2C_UNK fn_8037BD24(s32 arg0) {
 }
 
 M2C_UNK fn_8037BDA4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 fn_8037A67C(void *, void *, s32, s32, s32, s32);
+    s32 fn_8037A67C(void *, Cmd12 *, s32, s32, s32, s32);
     extern Cmd12 lbl_80439584;
     S8037A748 *obj = (void *) arg0;
     Cmd12 tmp;
@@ -841,7 +843,7 @@ M2C_UNK fn_8037BDA4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 fn_8037BE24(S8037A748 *arg0) {
     /* Cmd12: file-scope type */
     extern Cmd12 lbl_804395B4;
-    s32 fn_8037A67C(void *, void *, s32, s32, s32, s32);
+    s32 fn_8037A67C(void *, Cmd12 *, s32, s32, s32, s32);
     s32 fn_8037A844(S8037A748 *);
     Cmd12 cmd;
     s32 ret;
@@ -864,7 +866,7 @@ s32 fn_8037BE24(S8037A748 *arg0) {
 s32 fn_8037BED4(S8037A748 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     /* Cmd12: file-scope type */
     extern Cmd12 lbl_804395C0;
-    s32 fn_8037A67C(void *, void *, s32, s32, s32, s32);
+    s32 fn_8037A67C(void *, Cmd12 *, s32, s32, s32, s32);
     s32 fn_8037A844(S8037A748 *);
     Cmd12 cmd;
     s32 ret;

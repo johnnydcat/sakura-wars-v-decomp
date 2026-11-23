@@ -260,26 +260,26 @@ void fn_801B3B30(void *arg0, void *arg1);
 
 extern void *lbl_80406BD0[20];
 
-void *fn_801B9E38(Obj80406BD0 *arg0, s32 arg1) {
+void *fn_801B9E38(Obj80406BD0 *arg0,S_Actor_SetPosFrom_801B9E38 *arg1) {
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_8019A248(s32, s32);
 
     s32 src;
 
-    fn_800177E8(arg0, arg1);
-    src = arg1;
+    fn_800177E8(arg0, (s32)arg1);
+    src = (s32)arg1;
     if (arg1 != 0) {
-        src = arg1 + 0x34;
+        src = (s32)arg1 + 0x34;
     }
     fn_8019A248((s32) arg0 + 0x34, src);
     arg0->f10 = lbl_80406BD0;
     arg0->f34 = lbl_80406BD0 + 14;
     arg0->f0 = 0x434D5553;
-    arg0->f48 = (S_Actor_SetPosFrom_801B9E38 *)((struct S_Actor_SetPosFrom_801B9E38 *)arg1);
+    arg0->f48 = arg1;
     arg0->f50 = 0;
-    arg0->f54 = (Obj80407188 *)((void *)0);
+    arg0->f54 = (Obj80407188 *)0;
     arg0->f58 = 960.0f;
-    arg0->f5C = (Obj803EC830 *)((void *)0);
+    arg0->f5C = (Obj803EC830 *)0;
     arg0->f4C = 0;
     return arg0;
 }
@@ -355,7 +355,7 @@ void fn_801BA068(Obj80406BD0 *arg0) {
         arg0->f50++;
     case 2:
         if (fn_80188810()) { fn_801BACF8(arg0); break; }
-        p = (Obj80407188 *)arg0->f54;
+        p = arg0->f54;
         if (p->f4 & 0x80000000) break;
         if ((s32)arg0->f48->f228 != 0 || (s32)arg0->f48->f234 != 0) {
             if (!fn_80020690((s32)arg0->f48->f234, (s32)fn_800BE474(((void *)p->f3C), 3), 0)) break;
@@ -417,7 +417,7 @@ void fn_801BA068(Obj80406BD0 *arg0) {
             s32 st;
             s32 address=arg0->f48->f238;
             address += slot * 8;
-            p=(Obj80407188 *)((void*)(address+0x554));
+            p=(Obj80407188 *)(address+0x554);
             st = fn_8019F8C0(&arg0->f34);
             if (p && st != 0x15 && st != 0x16) {
                 fn_801A2CF0(lbl_8056FF88 ? lbl_8056FF88->fA8 : 0, p->f0, 0, ((T801BA068_p *)p)->f4);
@@ -459,7 +459,7 @@ void fn_801BA644(void) {
 
 void fn_801BA648(Obj80406BD0 *arg0) {
  void fn_801BACF8(Obj80406BD0 *);
- extern void *lbl_80570010;
+ extern T_lbl_80570010 *lbl_80570010;
  extern T_lbl_8056FFBC *lbl_8056FFBC;
 extern T_lbl_8056FFC8 *lbl_8056FFC8;
  
@@ -468,7 +468,7 @@ extern T_lbl_8056FFC8 *lbl_8056FFC8;
  state=arg0->f50;
  switch(state) { case 0:
  if(arg0->f48->f3F8!=6 ||
- !(lbl_80570010 ? ((T_lbl_80570010 *)lbl_80570010)->f58&1:0) ||
+ !(lbl_80570010 ? lbl_80570010->f58&1:0) ||
  lbl_8056FFBC->f10!=0 ||
  lbl_8056FFBC->f4!=0) {
  arg0->f58=960.0f; return;
@@ -585,7 +585,7 @@ M2C_UNK fn_801BAA1C(Obj80406BD0 *arg0) {
 #pragma global_optimizer reset
 
 void fn_801BAAD8(Obj80406BD0 *arg0) {
-S_Actor_SetPosFrom_801B9E38 *p; void *handle;
+S_Actor_SetPosFrom_801B9E38 *p; Obj803EC830 *handle;
 if(arg0->f48->f234) {
 p=(S_Actor_SetPosFrom_801B9E38 *)arg0->f54;
 if(p) {
@@ -593,17 +593,17 @@ handle=p->f3C;
 if(handle) while(!fn_80020690((s32)arg0->f48->f234,(s32)fn_800BE474(handle,3),0))
 OSSleepTicks(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
 }
-p=(S_Actor_SetPosFrom_801B9E38 *)arg0->f48;
+p=arg0->f48;
 fn_801B3B30(p,p->f234);
 fn_800B469C((void*)arg0->f48->f21C,7);
-p=(S_Actor_SetPosFrom_801B9E38 *)arg0->f48->f234;
+p=arg0->f48->f234;
 if(p) { delete (DelObj4*)p; arg0->f48->f234=0; }
 }
 if(arg0->f48->f228) {
 while(!fn_800B065C((s32)arg0->f48->f228))
 OSSleepTicks(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
 fn_800B4568((void*)arg0->f48->f21C,7);
-p=(S_Actor_SetPosFrom_801B9E38 *)arg0->f48->f228;
+p=arg0->f48->f228;
 if(p) { delete (DelObj*)p; arg0->f48->f228=0; }
 }
 p=(S_Actor_SetPosFrom_801B9E38 *)arg0->f54;
@@ -640,17 +640,12 @@ void fn_801BACF8(Obj80406BD0 *arg0) {
     arg0->f4C = 1;
 }
 
-typedef struct T801BADA4_data {
-    u8 p0[0x18];
-    struct T_801B9E38_9 * f18;
-    void* f1C;
-} T801BADA4_data;
 void fn_801BADA4(Obj80406BD0 *arg0,s32 arg1) {
 s32 fn_801B2D10(void*,s32);
 void fn_801BACF8(Obj80406BD0 *);
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 
-S_Actor_SetPosFrom_801B9E38 *actor; T801BADA4_data *data; T_fn_801BADA4_record *record;
+S_Actor_SetPosFrom_801B9E38 *actor; T_S_Actor_SubResource_801B9E38_21C *data; T_fn_801BADA4_record *record;
 u32 index;
 s32 value;
 u32 flags;
@@ -661,7 +656,7 @@ case 0x3F:
 if(!(void*)actor->f21C) value=0;
 else {
 index=fn_801B2D10(actor,0x36);
-data=(T801BADA4_data *)actor->f21C;
+data=actor->f21C;
 if(index>=data->f18->f8) record=0;
 else record=(T_fn_801BADA4_record *)((u8*)data->f1C+index*12);
 if(record) {
@@ -729,6 +724,6 @@ extern const char lbl_803C3550[144] =
     "[Error][SLG][MyTurnNc] Cannot allocate resident resource memory.\0"
     "[SLG][MyTurnNc] Release resource.\0\0";
 
-void *lbl_80570010 = 0;
+T_lbl_80570010 *lbl_80570010 = 0;
 
 } /* extern "C" */

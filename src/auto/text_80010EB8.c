@@ -5,10 +5,10 @@
 #include "cls/Obj80439648.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S80010EB8: first parameter of fn_80010EB8, fn_80010EF4, fn_80010F94, fn_80011094, fn_80010FF0 */
-#define S80010EB8_MEMBERS \
-    s32 f0; \
+typedef struct S80010EB8 {
+    struct T_fn_80010FF0_e *f0;
     s32 f4;
-typedef struct S80010EB8 { S80010EB8_MEMBERS } S80010EB8;
+} S80010EB8;
 /* S80011194: first parameter of fn_80011194 */
 #define S80011194_MEMBERS \
     void *f0; \
@@ -19,35 +19,28 @@ typedef struct T_fn_80010EF4_p T_fn_80010EF4_p;
 typedef struct T_fn_80010F94_arg1 T_fn_80010F94_arg1;
 typedef struct T_fn_80010FF0_e T_fn_80010FF0_e;
 typedef struct T_fn_80010FF0_node T_fn_80010FF0_node;
-typedef struct T_fn_80011094_node T_fn_80011094_node;
 typedef struct T_fn_80011094_tail T_fn_80011094_tail;
 typedef struct T_fn_80011194_node T_fn_80011194_node;
 typedef struct T_fn_80011194_node_f8 T_fn_80011194_node_f8;
-#define T_fn_80010EF4_p_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8; \
+typedef struct T_fn_80010EF4_p {
+    u8 p0[0x8];
+    struct T_fn_80010F94_arg1 *f8;
     struct T_fn_80010EF4_p *fC;
-struct T_fn_80010EF4_p { T_fn_80010EF4_p_MEMBERS };
-#define T_fn_80010F94_arg1_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10;
-struct T_fn_80010F94_arg1 { T_fn_80010F94_arg1_MEMBERS };
+} T_fn_80010EF4_p;
+typedef struct T_fn_80010F94_arg1 {
+    u8 p0[0x10];
+    T_fn_80010F94_arg1 *f10;
+} T_fn_80010F94_arg1;
 #define T_fn_80010FF0_e_MEMBERS \
     s32 f0; \
     s32 f4; \
     s32 f8; \
-    s32 fC;
+    T_fn_80010FF0_e *fC;
 struct T_fn_80010FF0_e { T_fn_80010FF0_e_MEMBERS };
 #define T_fn_80010FF0_node_MEMBERS \
     u8 p0[0xC]; \
     s32 fC;
 struct T_fn_80010FF0_node { T_fn_80010FF0_node_MEMBERS };
-#define T_fn_80011094_node_MEMBERS \
-    s32 f0; \
-    u8 p4[0x4]; \
-    s32 f8; \
-    s32 fC;
-struct T_fn_80011094_node { T_fn_80011094_node_MEMBERS };
 #define T_fn_80011094_tail_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -151,14 +144,14 @@ M2C_UNK fn_80010EF4(S80010EB8 *arg0, s32 arg1) {
     M2C_UNK fn_80010F94(S80010EB8 *, T_fn_80010F94_arg1 *);
     M2C_UNK fn_8037D388(s32, s32, s32);
     T_fn_80010EF4_p *p;
-    void *next;
+    T_fn_80010EF4_p *next;
 
     if (arg0 != 0) {
         if (arg0->f4 != 0) {
             p = ((void*)arg0->f0);
             while (p != NULL) {
                 next = p->fC;
-                fn_80010F94((S80010EB8 *)((long)arg0), (T_fn_80010F94_arg1 *)p->f8);
+                fn_80010F94(arg0, p->f8);
                 fn_8037D388(arg0->f4, (s32) p, 0);
                 p = next;
             }
@@ -177,13 +170,13 @@ M2C_UNK fn_80010F94(S80010EB8 *arg0, T_fn_80010F94_arg1 *arg1);
 #pragma cplusplus reset
 M2C_UNK fn_80010F94(S80010EB8 *arg0, T_fn_80010F94_arg1 *arg1) {
     M2C_UNK fn_8037D388(s32, s32, s32);
-    s32 next;
+    T_fn_80010F94_arg1 *next;
 
     if (arg0->f4 != 0) {
         while (arg1 != 0) {
             next = arg1->f10;
             fn_8037D388(arg0->f4, (long)arg1, 0);
-            arg1 = (T_fn_80010F94_arg1 *)next;
+            arg1 = next;
         }
     }
 }
@@ -193,23 +186,23 @@ void fn_80010FF0(S80010EB8 *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_80010FF0(S80010EB8 *arg0, s32 arg1, s32 arg2) {
     s32 fn_8037D2CC(s32, s32, s32);
-    s32 node;
+    T_fn_80010FF0_node *node;
     T_fn_80010FF0_e *e;
-    s32 next;
+    T_fn_80010FF0_node *next;
 
     if (arg0->f4 != 0) {
-        node = arg0->f0;
+        node = (T_fn_80010FF0_node *)arg0->f0;
         e = (T_fn_80010FF0_e *)fn_8037D2CC(arg0->f4, 0x10, 0);
         e->f0 = arg1;
         e->f4 = arg2;
         e->f8 = 0;
         e->fC = 0;
         if (node == 0) {
-            arg0->f0 = (long)e;
+            arg0->f0 = e;
         } else {
-            for (; (next = ((T_fn_80010FF0_node *)node)->fC) != 0; node = next) {
+            for (; (next = (T_fn_80010FF0_node *)node->fC) != 0; node = next) {
             }
-            ((T_fn_80010FF0_node *)node)->fC = (long)e;
+            node->fC = (long)e;
         }
     }
 }
@@ -223,23 +216,23 @@ s32 fn_8037D194(s32,s32);
 s32 fn_8037D1A4(s32,s32);
 s32 fn_8037D4B4(s32,s32);
 s32 fn_8037D2CC(s32,s32,s32);
-s32 node; T_fn_80011094_tail *tail; T_fn_80011094_tail *e; s32 item;
+T_fn_80010FF0_e *node; T_fn_80011094_tail *tail; T_fn_80011094_tail *e; s32 item;
 if (arg0->f4) {
-for(node=arg0->f0;node;node=((T_fn_80011094_node *)node)->fC) {
-fn_80010F94((S80010EB8 *)((long)arg0),(T_fn_80010F94_arg1 *)(((T_fn_80011094_node *)node)->f8));
-((T_fn_80011094_node *)node)->f8=0;
+for(node=arg0->f0;node;node=node->fC) {
+fn_80010F94(arg0,(T_fn_80010F94_arg1 *)(node->f8));
+node->f8=0;
 }
-for(node=arg0->f0;node;node=((T_fn_80011094_node *)node)->fC) {
-tail=(T_fn_80011094_tail *)(((T_fn_80011094_node *)node)->f8);
-for(item=fn_8037D4B4(((T_fn_80011094_node *)node)->f0,0);item;item=fn_8037D1A4(item,0)) {
+for(node=arg0->f0;node;node=node->fC) {
+tail=(T_fn_80011094_tail *)(node->f8);
+for(item=fn_8037D4B4(node->f0,0);item;item=fn_8037D1A4(item,0)) {
 e=(T_fn_80011094_tail *)fn_8037D2CC(arg0->f4,20,0);
 e->f0=item;
 e->f4=fn_8037D184(item,0);
 e->f8=fn_8037D194(item,0);
 e->fC=0;
 e->f10=0;
-if(!tail) {((T_fn_80011094_node *)node)->f8=(long)e;tail=(T_fn_80011094_tail *)((long)e);}
-else {tail->f10=(long)e;tail=(T_fn_80011094_tail *)((long)e);}
+if(!tail) {node->f8=(long)e;tail=e;}
+else {tail->f10=(long)e;tail=e;}
 }
 }
 }

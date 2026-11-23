@@ -25,8 +25,6 @@ typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct Obj80406F80_f4C Obj80406F80_f4C;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_Actor_SetRotFrom_src T_Actor_SetRotFrom_src;
-typedef struct T_Actor_SetPosFrom_src T_Actor_SetPosFrom_src;
 typedef struct T_fn_80193BA8_arg0 T_fn_80193BA8_arg0;
 typedef struct T_fn_80193E88_arg0 T_fn_80193E88_arg0;
 typedef struct T_80193AF0_8 T_80193AF0_8;
@@ -48,18 +46,6 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_Actor_SetRotFrom_src_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_Actor_SetRotFrom_src { T_Actor_SetRotFrom_src_MEMBERS };
-#define T_Actor_SetPosFrom_src_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC;
-struct T_Actor_SetPosFrom_src { T_Actor_SetPosFrom_src_MEMBERS };
 #define T_fn_80193BA8_arg0_MEMBERS \
     u8 p0[0x4C]; \
     s32 f4C;
@@ -78,13 +64,13 @@ struct T_80193AF0_8 { T_80193AF0_8_MEMBERS };
 typedef struct Obj80193AF0 { s32 id; u8 pad04[12]; u8 *vptr; u8 pad14[32]; u8 *stateVptr; u8 pad38[40]; s32 timer; f32 elapsed; } Obj80193AF0;
 
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
-static inline s32 StageHasPending193BB0(void *stage) {
+static inline s32 StageHasPending193BB0(S_StageHasPending193BB0_80193AF0 *stage) {
     s32 active=0;
-    if(((S_StageHasPending193BB0_80193AF0 *)stage)->f4!=0 || ((S_StageHasPending193BB0_80193AF0 *)stage)->f8!=0)active=1;
+    if(stage->f4!=0 || stage->f8!=0)active=1;
     return active;
 }
 
-extern void *lbl_8056FFBC;
+extern S_StageHasPending193BB0_80193AF0 *lbl_8056FFBC;
 
 M2C_UNK fn_803ABC68();
 
@@ -146,9 +132,9 @@ void *lbl_804058A8[22] = {
     &fn_800F02DC, 0
 };  /* 0x804058A8 size 0x58 */
 
-void *fn_80193AF0(void *arg0) {
+void *fn_80193AF0(Obj80193AF0 *arg0) {
  
- Obj80193AF0 *obj = (Obj80193AF0 *)arg0;
+ Obj80193AF0 *obj = arg0;
  u8 *p;
  f32 v;
  ((M2C_UNK (*)(void *))fn_801BE204)(arg0);
@@ -159,7 +145,7 @@ void *fn_80193AF0(void *arg0) {
  obj->id=0x4E544445;
  obj->timer=0;
  obj->elapsed=v;
- ((StateObj *)((u8*)arg0+0x34))->SetState(0x56);
+ ((StateObj *)(&arg0->stateVptr))->SetState(0x56);
  return arg0;
 }
 
@@ -200,7 +186,7 @@ void fn_80193BB0(Obj804058A8 *arg0) {
     void fn_801C2F74(void *);
     void fn_801C3378(void *);
     s32 fn_801CC084(s32);
-    extern void *lbl_8056FFBC;
+    extern S_StageHasPending193BB0_80193AF0 *lbl_8056FFBC;
     extern T_lbl_8056FF88 *lbl_8056FF88;
 
     s32 kind;
@@ -302,14 +288,14 @@ void fn_80193E5C(void *arg0) {
 
 void fn_80193E88(T_fn_80193E88_arg0 *arg0) {
     M2C_UNK fn_801BE340();
-    extern void *lbl_8056FFC8;
+    extern T_lbl_8056FFC8 *lbl_8056FFC8;
     
     f32 v;
     T_lbl_8056FFC8 *p;
 
     fn_801BE340();
     if ((arg0->f48 & 3) == 0) {
-        p = (T_lbl_8056FFC8 *)lbl_8056FFC8;
+        p = lbl_8056FFC8;
         if ((p->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
             v = 0.0f;
         } else {

@@ -2,13 +2,31 @@
 #include "common.h"
 #include "cls/Obj80438A40.h"
 #include "cls/Obj80439668.h"
-/* S80367E34: pointer type inferred from use (tinf): fn_80367E34:arg0, fn_803680E0:arg0, fn_80368114:arg0, fn_80368424:arg0, fn_8036858C:arg0, fn_80368624:arg0, fn_80369468:arg0 */
-#define S80367E34_MEMBERS \
-    u8 p0[0x28]; \
-    void *f28; \
-    u8 p2C[0x1E0]; \
+/* Obj80438C08: pointer type inferred from use (tinf): fn_80367E34:arg0, fn_803680E0:arg0, fn_80368114:arg0, fn_80368424:arg0, fn_8036858C:arg0, fn_80368624:arg0, fn_80369468:arg0 */
+typedef struct Obj80438C08 {
+    u8 p0[0x4];
+    s32 f4;
+    u8 p8[0x8];
+    void *f10;
+    u8 p14[0x14];
+    void *f28;
+    u8 p2C[0xF4];
+    struct T_fn_80369160_state *f120;
+    u8 p124[0xD0];
+    struct Obj80439668 *f1F4;
+    s32 f1F8;
+    s32 f1FC;
+    s32 f200;
+    s32 f204;
+    s32 f208;
     s32 f20C;
-typedef struct S80367E34 { S80367E34_MEMBERS } S80367E34;
+    s32 f210;
+    s32 f214;
+    f32 f218;
+    s32 f21C;
+    s32 f220;
+    s32 f224;
+} Obj80438C08;
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80368424_info T_fn_80368424_info;
@@ -30,11 +48,7 @@ struct T_fn_80368424_info { T_fn_80368424_info_MEMBERS };
     s32 f90; \
     s32 f94;
 struct T_fn_80368624_info { T_fn_80368624_info_MEMBERS };
-#define T_fn_80369160_state_MEMBERS \
-    u8 p0[0x4C]; \
-    u8 f4C; \
-    u8 f4D;
-struct T_fn_80369160_state { T_fn_80369160_state_MEMBERS };
+typedef struct T_fn_80369160_state { u8 p0[0x4C]; s8 f4C; u8 f4D; } T_fn_80369160_state;
 #define T_fn_8036888C_info_MEMBERS \
     u8 p0[0xC]; \
     u32 fC; \
@@ -43,32 +57,7 @@ struct T_fn_80369160_state { T_fn_80369160_state_MEMBERS };
     s32 f24;
 struct T_fn_8036888C_info { T_fn_8036888C_info_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80369160_state_2 T_fn_80369160_state_2;
-#define T_fn_80369160_state_2_MEMBERS \
-    u8 p0[0x4C]; \
-    s8 f4C;
-struct T_fn_80369160_state_2 { T_fn_80369160_state_2_MEMBERS };
 
-typedef struct Obj80438C08 {
-    u8 pad0[0x4];
-    s32 f4;
-    u8 pad8[0x118];
-    void *f120;
-    u8 pad124[0xD0];
-    struct Obj80439668 *f1F4;
-    s32 f1F8;
-    s32 f1FC;
-    s32 f200;
-    s32 f204;
-    s32 f208;
-    s32 f20C;
-    s32 f210;
-    s32 f214;
-    f32 f218;
-    s32 f21C;
-    s32 f220;
-    s32 f224;
-} Obj80438C08;
 typedef struct TexturedQuadVertex { f32 x,y,z,u,v; u32 color; } TexturedQuadVertex;
 typedef struct QuadRenderFlags { u8 pad[0x4D]; u8 upper:5; u8 mode:3; } QuadRenderFlags;
 M2C_UNK fn_8039F0F0(void *, ...);
@@ -299,7 +288,7 @@ s32 fn_80367690(s32 arg0) {
     extern u64 lbl_805709C8;
     extern u32 lbl_805709D0;
     s32 fn_80369468(Obj80438C08 *);
-    s32 fn_8036965C(void *);
+    s32 fn_8036965C(Obj80438C08 *);
     u64 fn_80382C50(void);
     u64 fn_80382C54(u64);
     s32 ret = 0;
@@ -541,7 +530,7 @@ void *fn_80367C8C(Obj80438C08 *arg0, s32 arg1) {
     M2C_UNK fn_803624D8(void *, s32);
 
     fn_803624D8(arg0, 0x40);
-    ((Obj804392A0 *)arg0)->f10 = (u8 *)lbl_80438C08;
+    arg0->f10 = (u8 *)lbl_80438C08;
     arg0->f1F8 = 0;
     arg0->f204 = 0xC;
     arg0->f1FC = 0;
@@ -638,7 +627,7 @@ return 1;
 #pragma global_optimizer reset
 
 #pragma dont_inline on /* from here to the end of the file; needed for the target's code (pmin-verified) */
-void fn_803680E0(S80367E34 *arg0, s32 *arg1) {
+void fn_803680E0(Obj80438C08 *arg0, s32 *arg1) {
     void fn_803677D4(s32, s32, s32, s32, s32, s32);
 
     arg1[2] += 8;
@@ -896,7 +885,7 @@ void fn_80369160(Obj80438C08 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,T_fn_8036
  s32 savedFlags;
  s32 mode,flags;
  s32 savedMode;
- T_fn_80369160_state_2 *state;
+ T_fn_80369160_state *state;
  width=arg0->f218*fn_80381588(arg5->fC);
  height=arg0->f218*fn_80381588(arg5->f10);
  w=(s32)(width>=256.0f?256.0f:width);
@@ -915,22 +904,22 @@ void fn_80369160(Obj80438C08 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,T_fn_8036
  v[0].z=v[1].z=v[2].z=v[3].z=-1.0f;
  v[0].color=v[1].color=v[2].color=v[3].color=-1;
  state=arg0->f120;
- savedMode=state->f4C;savedFlags=((T_fn_80369160_state *)state)->f4D&7;
+ savedMode=state->f4C;savedFlags=state->f4D&7;
  mode=arg0->f224;
  fn_80362BB0(arg0);
- ((T_fn_80369160_state *)arg0->f120)->f4C=mode;
+ arg0->f120->f4C=mode;
  flags=arg0->f220;
  fn_80362BB0(arg0);
  state=arg0->f120;
- ((T_fn_80369160_state *)state)->f4D&=0xF8;
+ state->f4D&=0xF8;
  ((QuadRenderFlags*)state)->mode=flags;
  fn_803629C0(arg0,arg5->f24);
  fn_80362428(v,4,arg0->f21C);
  fn_80362BB0(arg0);
- ((T_fn_80369160_state *)arg0->f120)->f4C=savedMode;
+ arg0->f120->f4C=savedMode;
  fn_80362BB0(arg0);
  state=arg0->f120;
- ((T_fn_80369160_state *)state)->f4D&=0xF8;
+ state->f4D&=0xF8;
  ((QuadRenderFlags*)state)->mode=savedFlags;
 }
 
@@ -982,21 +971,21 @@ s32 fn_80369468(Obj80438C08 *arg0) {
         }
         rect[1] = arg0->f200;
         rect[3] += arg0->f204;
-        fn_803680E0((S80367E34 *)arg0, rect);
+        fn_803680E0(arg0, rect);
         fn_80360EA0();
         if (mode != 0) fn_80360E0C();
         else fn_80360E08();
-        ((S80367E34 *)arg0)->f28 = lbl_805709BC;
+        arg0->f28 = lbl_805709BC;
         ((struct DrawObj *)arg0)->draw(1);
         lbl_805709A0 = saved;
     }
     return 1;
 }
 
-s32 fn_8036965C(void *arg0) {
+s32 fn_8036965C(Obj80438C08 *arg0) {
     s32 flag;
 
-    flag = M2C_FIELD(arg0, s32 *, 4) & 0x40000000;
+    flag = arg0->f4 & 0x40000000;
     return !flag;
 }
 

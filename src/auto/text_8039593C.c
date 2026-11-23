@@ -25,8 +25,6 @@ typedef struct S80395978 { S80395978_MEMBERS } S80395978;
 typedef struct S80395980 { S80395980_MEMBERS } S80395980;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056E020 T_lbl_8056E020;
-typedef struct T_fn_80395988_arg2 T_fn_80395988_arg2;
-typedef struct T_fn_803959B8_arg2 T_fn_803959B8_arg2;
 typedef struct T_fn_803959E0_data T_fn_803959E0_data;
 typedef struct T_fn_80395B10_temp_r5 T_fn_80395B10_temp_r5;
 #define T_lbl_8056E020_MEMBERS \
@@ -34,16 +32,6 @@ typedef struct T_fn_80395B10_temp_r5 T_fn_80395B10_temp_r5;
     f32 f78; \
     f32 f7C;
 struct T_lbl_8056E020 { T_lbl_8056E020_MEMBERS };
-#define T_fn_80395988_arg2_MEMBERS \
-    u8 p0[0xC]; \
-    f32 fC; \
-    f32 f10;
-struct T_fn_80395988_arg2 { T_fn_80395988_arg2_MEMBERS };
-#define T_fn_803959B8_arg2_MEMBERS \
-    u8 p0[0x14]; \
-    f32 f14; \
-    f32 f18;
-struct T_fn_803959B8_arg2 { T_fn_803959B8_arg2_MEMBERS };
 typedef struct T_fn_803959E0_data { u32 f0; union { f32 f4; u32 f4_1; }; u64 *f8; } T_fn_803959E0_data;
 #define T_fn_80395B10_temp_r5_MEMBERS \
     u8 p0[0x4]; \
@@ -93,14 +81,14 @@ f32 fn_80395980(S80395980 *arg0) {
     return arg0->f8;
 }
 
-void fn_80395988(f32 *arg0, f32 *arg1, const void *arg2) {
+void fn_80395988(f32 *arg0, f32 *arg1,const S8039593C *arg2) {
     extern T_lbl_8056E020 lbl_8056E020;
 
-    *arg0 = 0.5f * lbl_8056E020.f78 + ((T_fn_80395988_arg2 *)arg2)->fC;
-    *arg1 = 0.5f * lbl_8056E020.f7C + ((T_fn_80395988_arg2 *)arg2)->f10;
+    *arg0 = 0.5f * lbl_8056E020.f78 + arg2->fC;
+    *arg1 = 0.5f * lbl_8056E020.f7C + arg2->f10;
 }
 
-void fn_803959B8(f32 *arg0, f32 *arg1, T_fn_803959B8_arg2 *arg2) {
+void fn_803959B8(f32 *arg0, f32 *arg1, S80395964 *arg2) {
     *arg0 = arg2->f14;
     *arg1 = arg2->f18;
 }

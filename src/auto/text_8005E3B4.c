@@ -5,31 +5,31 @@
 typedef struct Vfn_8005E8CC_1_0 { u8 p0[0x4]; f32 *f4; } Vfn_8005E8CC_1_0;
 typedef struct Vfn_8005E8CC_0 { void *f0; } Vfn_8005E8CC_0;
 /* Obj803E6EF8: vtable lbl_803E6EF8 (auto/text_8005E3B4.c); ctor/dtor fn_8005E3B4; alloc size 0xA0 */
-#define Obj803E6EF8_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    u8 p8[0xC]; \
-    u32 f14; \
-    u8 p18[0x14]; \
-    struct T_8005E3B4_5 *f2C; \
-    u8 p30[0x2C]; \
-    f32 f5C; \
-    f32 f60; \
-    f32 f64; \
-    f32 f68; \
-    u8 p6C[0x30]; \
+typedef struct Obj803E6EF8 {
+    u32 f0;
+    void *f4;
+    u8 p8[0xC];
+    u32 f14;
+    u8 p18[0x14];
+    struct Obj803E6EF8_f2C *f2C;
+    u8 f30[0x2C];
+    f32 f5C;
+    f32 f60;
+    f32 f64;
+    f32 f68;
+    u8 f6C[0x30];
     s32 f9C;
-typedef struct Obj803E6EF8 { Obj803E6EF8_MEMBERS } Obj803E6EF8;
+} Obj803E6EF8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E6EF8_f2C Obj803E6EF8_f2C;
 typedef struct T_fn_8005E3B4_data T_fn_8005E3B4_data;
 typedef struct T_fn_8005E5E8_table T_fn_8005E5E8_table;
 typedef struct T_fn_8005E5E8_node T_fn_8005E5E8_node;
-typedef struct T_8005E3B4_5 T_8005E3B4_5;
-typedef struct T_8005E3B4_6 T_8005E3B4_6;
 #define Obj803E6EF8_f2C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
+    struct T_fn_8005E5E8_table *f0; \
+    u32 f4; \
+    u8 p8[0x4]; \
+    u32 fC;
 struct Obj803E6EF8_f2C { Obj803E6EF8_f2C_MEMBERS };
 #define T_fn_8005E3B4_data_MEMBERS \
     u8 p0[0x8]; \
@@ -43,14 +43,6 @@ struct T_fn_8005E5E8_table { T_fn_8005E5E8_table_MEMBERS };
     u8 p0[0x4]; \
     f32 *f4;
 struct T_fn_8005E5E8_node { T_fn_8005E5E8_node_MEMBERS };
-#define T_8005E3B4_5_MEMBERS \
-    struct T_fn_8005E5E8_table *f0;
-struct T_8005E3B4_5 { T_8005E3B4_5_MEMBERS };
-#define T_8005E3B4_6_MEMBERS \
-    struct T_fn_8005E5E8_table *f0; \
-    u8 p4[0x8]; \
-    u32 fC;
-struct T_8005E3B4_6 { T_8005E3B4_6_MEMBERS };
 extern void *lbl_803E6EF8[16];
 
     M2C_UNK fn_8039E270();
@@ -134,7 +126,7 @@ u32 raw;
 s32 kind;
 fn_80022978(arg0);
 arg0->f4=lbl_803E6EF8;
-fn_8037E2BC((u8 *)arg0+0x30);
+fn_8037E2BC(arg0->f30);
 data=(T_fn_8005E3B4_data *)arg0->f2C;
 raw=**(u32 **)data;
 if(ABDA_SWAP32(raw)<2) {
@@ -216,10 +208,10 @@ entry=node->f4;
 time+=SwapF32p_8004747C(entry);
 fn_8037ED84(out,time,SwapF32p_8004747C(entry+1),SwapF32p_8004747C(entry+2),SwapF32p_8004747C(entry+3),SwapF32p_8004747C(entry+4),SwapF32p_8004747C(entry+5),SwapF32p_8004747C(entry+6),SwapF32p_8004747C(entry+7),SwapF32p_8004747C(entry+8));
 }
-fn_8037E458((u8*)arg0+0x30,buffer,count);
+fn_8037E458((u8*)&arg0->f30,buffer,count);
 ((void(*)(void*))fn_8000D82C)(buffer);
 if(fn_80022E30(arg0)) {
-fn_8039E270((u8*)arg0+0x6C,arg1);
+fn_8039E270(arg0->f6C,arg1);
 if(arg0->f9C==1) fn_8039E29C((s32)arg0+0x6C);
 }
 arg0->f0|=0x10000000;
@@ -233,8 +225,8 @@ void fn_8005E7F8(Obj803E6EF8 *arg0) {
     u32 raw;
 
     if ((arg0->f0 & 0x40000000) == 0) {
-        raw = ((Obj803E6EF8_f2C *)arg0->f2C)->f4;
-        fn_8037EAF8((char *) arg0 + 0x30, &arg0->f5C, fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)));
+        raw = (arg0->f2C)->f4;
+        fn_8037EAF8((char *)&arg0->f30, &arg0->f5C, fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)));
     }
 }
 
@@ -278,19 +270,19 @@ void fn_8005E8CC(Obj803E6EF8 *arg0, void *arg1) {
     if ((flags & 0x40000000) || (flags & 0x10000000) == 0) {
         return;
     }
-    raw = ((T_8005E3B4_6 *)arg0->f2C)->fC;
+    raw = (arg0->f2C)->fC;
     fn_800230DC(arg0, arg1, arg0->f9C, &arg0->f5C, ABDA_SWAP32(raw));
     if (fn_80022E30(arg0) != 0) {
         sum = 0.0f;
-        for (i = 0, ofs = 0; p = ((T_8005E3B4_6 *)arg0->f2C)->f0, i < ABDA_SWAP32(p->f0); ofs += 4, i++) {
+        for (i = 0, ofs = 0; p = (arg0->f2C)->f0, i < ABDA_SWAP32(p->f0); ofs += 4, i++) {
             v0 = *((Vfn_8005E8CC_1_0 *)(((Vfn_8005E8CC_0 *)((u8 *) p->f4 + ofs))->f0))->f4;
             u0 = __lwbrx(&v0, 0);
             sum += *(f32 *) &u0;
         }
         if (((u32)arg0->f9C) <= 1) {
-            fn_8002346C((u8 *) arg0 + 0x30, (u8 *) arg0 + 0x6C, 100, -1, sum);
+            fn_8002346C((u8 *)&arg0->f30, (u8 *)&arg0->f6C, 100, -1, sum);
         } else if (arg0->f9C == 2) {
-            fn_8002346C((u8 *) arg0 + 0x30, lbl_804396A0, 100, -1, sum);
+            fn_8002346C((u8 *)&arg0->f30, lbl_804396A0, 100, -1, sum);
         }
     }
 }

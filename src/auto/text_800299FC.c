@@ -260,22 +260,23 @@ s32 fn_80029C5C(void) {
 }
 
 typedef struct V_fn_80029C64_p {
-    u8 p0[0x6C];
+    u8 p0[0x24];
+    u8 f24[0x48];
     f32 f6C;
 } V_fn_80029C64_p;
 void fn_80029C64(Obj803E5420 *arg0) {
     f32 fn_80022DB8(void *, u32);
-    u8 *p;
+    V_fn_80029C64_p *p;
     s32 i;
     u32 raw;
 
     i = 0;
-    p = (u8 *)arg0;
+    p = (V_fn_80029C64_p *)arg0;
     do {
         raw = arg0->f2C->f1C;
-        ((V_fn_80029C64_p *)p)->f6C = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        p->f6C = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
         i++;
-        p += 0x24;
+        p = (V_fn_80029C64_p *)(p->f24);
     } while (i < 3);
 }
 
@@ -349,7 +350,7 @@ void fn_80029CDC(Obj803E5420 *arg0, void *arg1, f32 arg2) {
         }
         for (j = 0; j < 3; j++) {
             track = ((V_fn_80029CDC_arg0_f2C_a4 *)arg0->f2C)->a[j].f0;
-            lane.p = (u8 *) arg0 + 0x50 + j * 0x24;
+            lane.p = (u8 *)&arg0->f50 + j * 0x24;
             if (((V_fn_80029CDC_lane_p *)lane.p)->f20 == 0) {
                 for (;;) {
                     f = ((V_fn_80029CDC_lane_p *)lane.p)->f18;
@@ -437,7 +438,7 @@ void fn_80029CDC(Obj803E5420 *arg0, void *arg1, f32 arg2) {
                 ((V_fn_80029CDC_arg0_f40_i_16 *)(arg0->f40 + i * 16))->fC = d;
             }
         }
-        fn_803629CC((void *) lbl_805709A0, (u8 *) arg0 + 0x30);
+        fn_803629CC((void *) lbl_805709A0, &arg0->f30);
         return;
     }
     arg0->f0 |= 0x40000000;

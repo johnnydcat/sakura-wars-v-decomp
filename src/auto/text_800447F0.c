@@ -2,25 +2,25 @@
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E5FB8: vtable lbl_803E5FB8 (auto/text_800447F0.c); ctor/dtor fn_800447F0; alloc size 0x70 */
-#define Obj803E5FB8_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    u8 p8[0x24]; \
-    struct S80044958_q *f2C; \
-    s32 f30; \
-    s32 f34; \
-    s32 f38; \
-    s32 f3C; \
-    u8 p40[0x10]; \
-    s32 f50; \
-    s32 f54; \
-    s32 f58; \
-    s32 f5C; \
-    u32 f60; \
-    struct Obj803E5FB8_f64 *f64; \
-    f32 f68; \
+typedef struct Obj803E5FB8 {
+    u32 f0;
+    void *f4;
+    u8 p8[0x24];
+    struct S80044958_q *f2C;
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+    u8 f40[0x10];
+    s32 f50;
+    s32 f54;
+    s32 f58;
+    s32 f5C;
+    u32 f60;
+    struct Obj803E5FB8_f64 *f64;
+    f32 f68;
     f32 f6C;
-typedef struct Obj803E5FB8 { Obj803E5FB8_MEMBERS } Obj803E5FB8;
+} Obj803E5FB8;
 /* Obj803E5FB8_f64: pointer type inferred from use (tinf): pointee of Obj803E5FB8.f64 */
 #define Obj803E5FB8_f64_MEMBERS \
     f32 f0; \
@@ -270,7 +270,7 @@ v2=rawf; index=__lwbrx(&v2,0); u2=index; duration=*(f32*)&u2;
 v1=rawf; u1=__lwbrx(&v1,0);
 raw=arg0->f64->fC;
 fn_800232F0(arg0,ABDA_SWAP32(raw),ABDA_SWAP32(mode),*(f32*)&u1-remain,duration,curve);
-fn_803A0F2C(&arg0->f30,(u8*)arg0+0x40,&arg0->f50);
+fn_803A0F2C(&arg0->f30,arg0->f40,&arg0->f50);
 }
 }
 

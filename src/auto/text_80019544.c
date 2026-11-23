@@ -173,7 +173,7 @@ void fn_80019774(S800195F0 *arg0);
 
 void fn_80019774(S800195F0 *arg0) {
 
-extern s32 lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 void fn_80019A58(S800195F0 *);
 s32 DVDGetDriveStatus(void);
 s32 fn_800BDBBC(void);
@@ -202,7 +202,7 @@ fn_80011CAC(0,1); fn_80011CAC(1,1); fn_80011F84(1);
 if(fn_800BDBBC()) { arg0->f38=1; fn_800BDBA0(1); }
 arg0->f10=1; arg0->f14=15.0f;
 case 1:
-time=arg0->f14-(f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44;
+time=arg0->f14-(f32)(u32)((s32 *)&lbl_8043B210)[0]*lbl_8043B210.f44;
 arg0->f14=time;
 if(time<0.0f) { arg0->f10=2; arg0->fD=255; }
 else arg0->fD=(s32)(255.9f*(1.0f-time/15.0f));
@@ -211,7 +211,7 @@ case 2:
 if(state!=0 && state!=1) break;
 arg0->f10=3; arg0->f14=15.0f;
 case 3:
-time=arg0->f14-(f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44;
+time=arg0->f14-(f32)(u32)((s32 *)&lbl_8043B210)[0]*lbl_8043B210.f44;
 arg0->f14=time;
 if(time<0.0f) {
 arg0->f4=0; arg0->f10=0; arg0->f14=0.0f; arg0->fD=0;

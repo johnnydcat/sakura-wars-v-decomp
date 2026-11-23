@@ -266,6 +266,7 @@ void fn_8009598C(Obj803EAC18 *arg0, s32 arg1, s8 *arg2) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80095AB4(Obj803EAC18 *arg0) {
+    ScriptOwner *self = (ScriptOwner *)arg0;
  ScriptPair src;
  ScriptWord t1, t2;
  ScriptWord copy;
@@ -282,19 +283,19 @@ void fn_80095AB4(Obj803EAC18 *arg0) {
  p=((ScriptPair *)arg0->f38);
  src.hi=p->hi; src.lo=p->lo;
  t1.v=fn_803AD5E0(&src,0);
- ((ScriptOwner*)arg0)->value=t1.p;
+ self->value=t1.p;
  arg0->f58++;
  state1:
- if(fn_803AD36C(&((ScriptOwner*)arg0)->value)!=0xc0) {
- obj=(ScriptChild *)fn_800958D0(arg0,fn_803AD450(&((ScriptOwner*)arg0)->value));
+ if(fn_803AD36C(&self->value)!=0xc0) {
+ obj=(ScriptChild *)fn_800958D0(arg0,fn_803AD450(&self->value));
  if(obj) {
- copy.p=((ScriptOwner*)arg0)->value;
+ copy.p=self->value;
  obj->value=copy.p;
  ptr=&obj->value;
  fn_8009497C(arg0,obj,3,&ptr);
  }
- t2.v=fn_803AD7F8(&((ScriptOwner*)arg0)->value);
- ((ScriptOwner*)arg0)->value=t2.p;
+ t2.v=fn_803AD7F8(&self->value);
+ self->value=t2.p;
  return;
  }
  arg0->f58++;
@@ -303,7 +304,7 @@ void fn_80095AB4(Obj803EAC18 *arg0) {
 }
 #pragma global_optimizer reset
 
-void fn_80095BD4(void *arg0, u16 *arg1, s32 arg2) {
+void fn_80095BD4(T_fn_80095848_arg0 *arg0, u16 *arg1, s32 arg2) {
     s32 fn_80095848(T_fn_80095848_arg0 *, u32);
     u16 *p;
     s32 i;
@@ -311,7 +312,7 @@ void fn_80095BD4(void *arg0, u16 *arg1, s32 arg2) {
 
     p = arg1;
     for (i = 0; i < arg2; i++) {
-        obj = (T_fn_80095C58_obj *)fn_80095848((T_fn_80095848_arg0 *)arg0, *p);
+        obj = (T_fn_80095C58_obj *)fn_80095848(arg0, *p);
         if (obj != NULL) {
             obj->f18 |= 0x0EF08000;
         }
@@ -319,7 +320,7 @@ void fn_80095BD4(void *arg0, u16 *arg1, s32 arg2) {
     }
 }
 
-void fn_80095C58(void *arg0, u16 *arg1, s32 arg2) {
+void fn_80095C58(T_fn_80095848_arg0 *arg0, u16 *arg1, s32 arg2) {
     s32 fn_80095848(T_fn_80095848_arg0 *, u32);
     u32 mask;
     u16 *p;
@@ -329,7 +330,7 @@ void fn_80095C58(void *arg0, u16 *arg1, s32 arg2) {
     mask = 0xF10F7FFF;
     p = arg1;
     for (i = 0; i < arg2; i++) {
-        obj = (T_fn_80095C58_obj *)fn_80095848((T_fn_80095848_arg0 *)arg0, *p);
+        obj = (T_fn_80095C58_obj *)fn_80095848(arg0, *p);
         if (obj != NULL) {
             obj->f18 &= mask;
         }
@@ -340,11 +341,11 @@ void fn_80095C58(void *arg0, u16 *arg1, s32 arg2) {
 void fn_80095CC8(void *arg0) {
     M2C_UNK fn_80095508(Obj803EAC18 *, void *);
     s32 fn_8001787C(s32);
-    void *ptr;
+    Obj803EAC18 *ptr;
 
-    ptr = (void *) fn_8001787C(0xA4);
+    ptr = (Obj803EAC18 *)fn_8001787C(0xA4);
     if (ptr != NULL) {
-        fn_80095508((Obj803EAC18 *)ptr, arg0);
+        fn_80095508(ptr, arg0);
     }
 }
 

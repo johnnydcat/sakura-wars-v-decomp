@@ -52,7 +52,8 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     s32 fA4; \
     u8 pA8[0x8]; \
     s32 fB0; \
-    u8 pB4[0xC]; \
+    u8 pB4[0x8]; \
+    f32 fBC; \
     f32 fC0; \
     f32 fC4; \
     f32 fC8; \
@@ -300,12 +301,12 @@ bl_8056FFBC;
       q = lbl_803BC8E8;
       fn_803A11D0(&q.x, &q.x, (((arg0->f4C))->f46C) + 0xBC);
       p = lbl_8056FFBC->fBB4;
-      M2C_FIELD(p, f32 *, (0xBC & 0xFFu)) = q.x;
+      p->fBC = q.x;
       p->fC0 = q.y;
       p->fC4 = q.z;
       p->fC8 = q.w;
-      a = *(struct Flag *)((u8*)p+0xA4);
-      b = *(struct Flag *)((u8*)p+0xB0);
+      a = *(struct Flag *)&p->fA4;
+      b = *(struct Flag *)&p->fB0;
       p->fEC = 0;
       p->fF0 = 0xA000;
       p->fF4 = 0;

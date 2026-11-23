@@ -117,7 +117,7 @@ typedef struct Plaa801D4150 {
     f32 f1D8;
     s32 f1DC;
     Gauge801D4150 *f1E0;
-    struct T801D5278_p *f1E4;
+    struct Obj803DFE00V * f1E4;
     f32 f1E8;
     s32 f1EC;
     s32 f1F0;
@@ -199,7 +199,7 @@ void fn_8037D0E8(void *, s32);
 static inline void StrRef_init(StrObj801D4150 **self, const char *s) {
     u32 flag;
     s32 len;
-    s32 ret;
+    StrObj801D4150 *ret;
 
     flag = s != NULL;
     if (flag != 0) {
@@ -210,12 +210,12 @@ static inline void StrRef_init(StrObj801D4150 **self, const char *s) {
         if (s == NULL || len <= 0) {
             ret = 0;
         } else {
-            ret = fn_803ACD98(self, s, len, 0);
+            ret = (StrObj801D4150 *)(fn_803ACD98(self, s, len, 0));
         }
     } else {
         ret = 0;
     }
-    *self = (StrObj801D4150 *) ret;
+    *self = ret;
 }
 static inline void StrRef_release(StrObj801D4150 **self) {
     s32 count;
@@ -311,7 +311,7 @@ c=((Obj803DFE00V *)arg0->f9C);
 if(c) { c->m800074F8(); arg0->f9C=0; }
 d=((Obj803DFE00V *)arg0->f1E0);
 if(d) { d->m800074F8(); arg0->f1E0=0; }
-e=((Obj803DFE00V *)arg0->f1E4);
+e=arg0->f1E4;
 if(e) { e->m800074F8(); arg0->f1E4=0; }
 fn_80011F78((s32)&arg0->f1F0);
 fn_800121FC((s32)&arg0->f1F0);
@@ -647,8 +647,8 @@ void *fn_801D6E34(void *,void *); void fn_801D6F6C(void *,s32,s32);
 void *fn_801D73BC(void *,void *); void fn_801D74F8(void *,s32);
 void fn_801D6B84(s32,s32);
 void fn_80096DC8(s32,s32,void *,void *);
-s32 fail; void (*callback)(s32,s32); void *context; s32 done;
-void *p;
+s32 fail; void (*callback)(s32,s32); Plaa801D4150 *context; s32 done;
+Obj803DFE00V *p;
 T801D5278_p *file;
 s32 spr,tex,data,res,gtpa;
 s32 spr2,tex2; s32 spr3,tex3;
@@ -662,8 +662,8 @@ fail=-1;fn_8009429C(arg0,&fail);
 break;
 case 0:
 fn_801D42DC(arg0);fn_801D4290(arg0);
-p=fn_8001787C(0x168);
-if(p)p=fn_800AEEC0(p,arg0,lbl_803C4FFC+0x1E,lbl_803C4FFC+0x2B,1,0,0);
+p=(Obj803DFE00V *)(fn_8001787C(0x168));
+if(p)p=(Obj803DFE00V *)(fn_800AEEC0(p,arg0,lbl_803C4FFC+0x1E,lbl_803C4FFC+0x2B,1,0,0));
 arg0->f98=(T801D5278_p *)p;
 arg0->f58++;
 case 1:
@@ -674,63 +674,63 @@ fn_800179FC(arg0,lbl_803C4FFC+0x39);goto reset;
 }
 arg0->f58++;
 case 2:
-p=fn_8001787C(0x164);
-if(p)p=fn_80097004(p,arg0,12);
+p=(Obj803DFE00V *)(fn_8001787C(0x164));
+if(p)p=(Obj803DFE00V *)(fn_80097004(p,arg0,12));
 arg0->f94=(Layout801D4150 *)p;
 file=arg0->f98;
 spr=fn_800A8C9C(file->f48,0x48535052,file->f4C);
 file=arg0->f98;
 tex=fn_800A8C9C(file->f48,0x48544558,file->f4C);
 if(!spr || !tex) {fn_800179FC(arg0,lbl_803C4FFC+0x48);goto reset;}
-p=fn_8001787C(0x3C);
-if(p)p=fn_800985C4(p,arg0,spr,tex,lbl_803C4FFC+0x54);
+p=(Obj803DFE00V *)(fn_8001787C(0x3C));
+if(p)p=(Obj803DFE00V *)(fn_800985C4(p,arg0,spr,tex,lbl_803C4FFC+0x54));
 fn_8009625C(arg0->f94->f40,0,p,1);
 file=arg0->f98;
 data=fn_800A8C9C(file->f48,0x41424441,file->f4C);
 file=arg0->f98;
 res=fn_800A8C9C(file->f48,0x41425253,file->f4C);
 if(!data || !res) {fn_800179FC(arg0,lbl_803C4FFC+0x48);goto reset;}
-p=fn_8001787C(0x3C);
-if(p)p=fn_80097D50(p,arg0,data,res,lbl_803C4FFC+0x54);
+p=(Obj803DFE00V *)(fn_8001787C(0x3C));
+if(p)p=(Obj803DFE00V *)(fn_80097D50(p,arg0,data,res,lbl_803C4FFC+0x54));
 fn_8009625C(arg0->f94->f40,1,p,1);
 file=arg0->f98;
 gtpa=fn_800A8C9C(file->f48,0x47545041,file->f4C);
 if(!gtpa) {fn_800179FC(arg0,lbl_803C4FFC+0x48);goto reset;}
-p=fn_8001787C(0x40);
-if(p)p=fn_80098C14(p,arg0,gtpa,0);
+p=(Obj803DFE00V *)(fn_8001787C(0x40));
+if(p)p=(Obj803DFE00V *)(fn_80098C14(p,arg0,gtpa,0));
 fn_8009625C(arg0->f94->f40,2,p,1);
 file=arg0->f98;
 spr2=fn_800A8D38(file->f48,0x48535052,1,file->f4C);
 file=arg0->f98;
 tex2=fn_800A8D38(file->f48,0x48544558,1,file->f4C);
 if(!spr2 || !tex2) {fn_800179FC(arg0,lbl_803C4FFC+0x48);goto reset;}
-p=fn_8001787C(0x3C);
-if(p)p=fn_800985C4(p,arg0,spr2,tex2,lbl_803C4FFC+0x54);
+p=(Obj803DFE00V *)(fn_8001787C(0x3C));
+if(p)p=(Obj803DFE00V *)(fn_800985C4(p,arg0,spr2,tex2,lbl_803C4FFC+0x54));
 fn_8009625C(arg0->f94->f40,3,p,1);
 file=arg0->f98;
 spr3=fn_800A8D38(file->f48,0x48535052,1,file->f4C);
 file=arg0->f98;
 tex3=fn_800A8D38(file->f48,0x48544558,1,file->f4C);
 if(!spr3 || !tex3) {fn_800179FC(arg0,lbl_803C4FFC+0x48);goto reset;}
-p=fn_8001787C(0x5C);
-if(p)p=fn_800B82D0(p,arg0,spr3,tex3);
-arg0->f1E4=(T801D5278_p *)p;
+p=(Obj803DFE00V *)(fn_8001787C(0x5C));
+if(p)p=(Obj803DFE00V *)(fn_800B82D0(p,arg0,spr3,tex3));
+arg0->f1E4=p;
 arg0->f58++;
 case 3:
 if(arg0->f94->f40->f4&0x80000000)break;
 if(arg0->f1E4->f4&0x80000000)break;
-p=fn_8001787C(0x4C);
-if(p)p=fn_801D6E34(p,arg0);
+p=(Obj803DFE00V *)(fn_8001787C(0x4C));
+if(p)p=(Obj803DFE00V *)(fn_801D6E34(p,arg0));
 arg0->f1E0=(Gauge801D4150 *)p;
 fn_801D6F6C(arg0->f1E0,((s32)arg0->f1E4),fn_80095D1C(0x1000));
-p=arg0->f98;
+p=(Obj803DFE00V *)arg0->f98;
 if(p) {
-((Obj803DFE00V*)p)->m800074F8();
+p->m800074F8();
 arg0->f98=0;
 }
 fn_800972B8(arg0->f94,12,lbl_80407778,0x50,3);
-p=fn_8001787C(0x60);
-if(p)p=fn_801D73BC(p,arg0);
+p=(Obj803DFE00V *)(fn_8001787C(0x60));
+if(p)p=(Obj803DFE00V *)(fn_801D73BC(p,arg0));
 arg0->f9C=(Gauge801D4150 *)p;
 fn_801D74F8(p,(s32)arg0->f94->f38[2]);
 context=arg0; callback=fn_801D6B84;
@@ -1109,7 +1109,7 @@ void fn_801D67D0(Plaa801D4150 *arg0, f32 farg0, f32 farg1) {
     temp_r3->fA0 = farg1;
     flags = flags | 0x80000000;
     temp_r3->fF0 = (s32) flags;
-    temp_r3_2 = (T_fn_801D67D0_temp_r3_2 *)(void *) fn_80095D1C(0x1000);
+    temp_r3_2 = (T_fn_801D67D0_temp_r3_2 *)fn_80095D1C(0x1000);
     temp_r3_2->fF8 = farg0;
     temp_r3_2->fFC = farg1;
 }
@@ -1265,10 +1265,10 @@ static inline u32 swap32(u32 v) {
 void fn_801D6D70(void) {
     lbl_80407778[5].f10 = swap32(0x41484E52);
     lbl_80407778[6].f10 = swap32(0x41464141);
-    (*(Unk801D6D70Table *)((M2C_UNK *)lbl_804078C8)).entries[0].v = (*(S3 *)((u8 *)lbl_804079E8));
-    (*(Unk801D6D70Table *)((M2C_UNK *)lbl_804078C8)).entries[1].v = (*(S3 *)((u8 *)lbl_804079F4));
-    (*(Unk801D6D70Table *)((M2C_UNK *)lbl_804078C8)).entries[2].v = (*(S3 *)((u8 *)lbl_80407A00));
-    (*(Unk801D6D70Table *)((M2C_UNK *)lbl_804078C8)).entries[3].v = lbl_803C9750;
+    (*(Unk801D6D70Table *)lbl_804078C8).entries[0].v = (*(S3 *)lbl_804079E8);
+    (*(Unk801D6D70Table *)lbl_804078C8).entries[1].v = (*(S3 *)lbl_804079F4);
+    (*(Unk801D6D70Table *)lbl_804078C8).entries[2].v = (*(S3 *)lbl_80407A00);
+    (*(Unk801D6D70Table *)lbl_804078C8).entries[3].v = lbl_803C9750;
 }
 
 #pragma force_active on

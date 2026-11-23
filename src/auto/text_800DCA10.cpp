@@ -21,17 +21,12 @@ typedef struct Obj803ED8C0 {
     u8 p2C[0x8];
     s32 f34;
     s32 f38;
-    void *f3C;
-    struct Obj803ED8C0_f40 *f40;
+    struct Obj803DFCB0 * f3C;
+    Obj803DFE00V *f40;
     struct VEntry *f44;
     s32 f48;
 } Obj803ED8C0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803ED8C0_f40 Obj803ED8C0_f40;
-#define Obj803ED8C0_f40_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj803ED8C0_f40 { Obj803ED8C0_f40_MEMBERS };
 #include "cls/Obj80439668.h"
 extern const char lbl_803BA640[];
 
@@ -135,13 +130,13 @@ extern void fn_803ABC7C();
 void fn_800DCB30(Obj803ED8C0 *arg0) {
 void *fn_8001787C(s32);
 s32 fn_8001B544(s32);
-void *p;
-if(lbl_8056FEE8 && (((Obj803DFCB0 *)arg0->f3C)->f50&0x41000)) arg0->f48=1;
+Obj803DFE00V *p;
+if(lbl_8056FEE8 && (arg0->f3C->f50&0x41000)) arg0->f48=1;
 switch(((u32)arg0->f34)) {
 case 0:
-p=fn_8001787C(0x80);
-if(p) p=fn_8000A7C0(p,arg0,0,lbl_803BA640,lbl_803BA640+13,2);
-arg0->f40=(Obj803ED8C0_f40 *)p;
+p=(Obj803DFE00V *)fn_8001787C(0x80);
+if(p) p=(Obj803DFE00V *)fn_8000A7C0(p,arg0,0,lbl_803BA640,lbl_803BA640+13,2);
+arg0->f40=p;
 arg0->f34=1;
 case 1:
 if(!(arg0->f40->f4&0x20000000)) break;
@@ -203,7 +198,7 @@ if(!fn_8001B544((s32)arg0->f44)) break;
 arg0->f4&=0x7fffffff;
 if(arg0->f48) arg0->f4|=0x04000000;
 lbl_8056FEE8=1;
-((Obj803DFE00V *)arg0->f40)->m800074F8();
+arg0->f40->m800074F8();
 arg0->f40=0;
 arg0->f34=11;
 }

@@ -95,13 +95,15 @@ M2C_UNK fn_801B3040(void *, s32, s32);
 
 s32 fn_8019F2E8(s32, s32, s32);
 
-void *fn_801156CC(void *arg0) {
+/* T_fn_801156CC_arg0: what arg0 of fn_801156CC points to */
+typedef struct T_fn_801156CC_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x494]; s32 f4CC; } T_fn_801156CC_arg0;
+void *fn_801156CC(T_fn_801156CC_arg0 *arg0) {
     M2C_UNK fn_801A3E10();
 
     fn_801A3E10();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FC8AC);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FC8AC) + 0x38;
-    *(s32 *)((char *)arg0 + 0x4CC) = 0;
+    arg0->f10 = ((u8 *)lbl_803FC8AC);
+    arg0->f34 = ((u8 *)lbl_803FC8AC) + 0x38;
+    arg0->f4CC = 0;
     return arg0;
 }
 
@@ -182,7 +184,7 @@ case 4012: fn_8039E9C0(matrix,matrix,49152); break;
 case 4013: fn_8039E9C0(matrix,matrix,40960); break;
 }
 fn_801B3040(effect,((Obj80406E20 *)arg0->f4C->f46C)->f90,-1);
-fn_8039E270((u8*)effect+0x114,matrix);
+fn_8039E270(&effect->f114,matrix);
 effect->fE8|=2;
 arg0->f78=1;
 }

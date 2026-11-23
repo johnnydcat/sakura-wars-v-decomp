@@ -289,7 +289,7 @@ void fn_8022BEFC(s32,u32,s32);
 s32 ADXF_GetStat(s32);
 s32 fn_8037A088(void *);
 s32 fn_80379FB4(void *,u8 *,u32);
-Obj804393A0_f24 *p=(Obj804393A0_f24 *)((void *)arg0->f24);
+Obj804393A0_f24 *p=(Obj804393A0_f24 *)arg0->f24;
 Obj804393A0_f8C *child;
 u32 size;
 switch(arg0->f38) {

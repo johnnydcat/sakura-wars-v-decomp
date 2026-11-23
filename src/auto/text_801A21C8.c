@@ -7,16 +7,6 @@
     u8 p0[0x8]; \
     s32 f8;
 typedef struct T801A2270_obj { T801A2270_obj_MEMBERS } T801A2270_obj;
-/* T801A23DC_obj: object behind fn_801A23DC:obj (inferred from its accesses, s51) */
-#define T801A23DC_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct T801A23DC_obj { T801A23DC_obj_MEMBERS } T801A23DC_obj;
-/* T801A24E0_obj: object behind fn_801A24E0:obj (inferred from its accesses, s51) */
-#define T801A24E0_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct T801A24E0_obj { T801A24E0_obj_MEMBERS } T801A24E0_obj;
 /* S_fn_80197728_801A21C8: first parameter of fn_80197728 */
 #define S_fn_80197728_801A21C8_MEMBERS \
     u8 p0[0x4C]; \
@@ -34,7 +24,6 @@ typedef struct Obj80406300 { Obj80406300_MEMBERS } Obj80406300;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_fn_801A21D0_obj T_fn_801A21D0_obj;
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -45,10 +34,6 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_fn_801A21D0_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_801A21D0_obj { T_fn_801A21D0_obj_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
@@ -91,7 +76,7 @@ s32 fn_801A21D0(s32 arg0) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     Variant v;
-    T_fn_801A21D0_obj *obj;
+    T801A2270_obj *obj;
     s32 result;
     s32 count;
 
@@ -150,7 +135,7 @@ M2C_UNK fn_800A6BDC(s32,s32,void*);
 M2C_UNK fn_8037D0E8(void*,M2C_UNK);
 Variant a,b;
 s32 value,count;
-T801A23DC_obj *obj;
+T801A2270_obj *obj;
 fn_800A6B68(&a,0,arg0);
 if(a.type==0) value=a.value.i;
 else if(a.type==1) value=(s32)a.value.f;
@@ -184,7 +169,7 @@ M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 Variant a;
 Variant b;
 s32 value;
-T801A24E0_obj *obj;
+T801A2270_obj *obj;
 s32 count;
 fn_800A6B68(&a,1,arg0);
 if(a.type==0) value=a.value.i;

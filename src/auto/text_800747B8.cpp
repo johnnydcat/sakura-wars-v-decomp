@@ -9,43 +9,33 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
 
 /* structs of this unit (struct conversion, hgen) */
 /* T80074BE0_p: object behind PushFloatArg80074BE0:list, PushIntArg80074BE0:list, PushIntArg80074BE0:q, fn_80074BE0:p (inferred from its accesses, s51) */
-#define T80074BE0_p_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    void *f8; \
-    s32 fC; \
+typedef struct T80074BE0_p {
+    u8 p0[0x4];
+    s32 f4;
+    struct T80074BE0_p_f8 *f8;
+    s32 fC;
     s32 f10;
-typedef struct T80074BE0_p { T80074BE0_p_MEMBERS } T80074BE0_p;
+} T80074BE0_p;
 /* TPushFloatArg80074BE0_q: object behind PushFloatArg80074BE0:q (inferred from its accesses, s51) */
 typedef struct TPushFloatArg80074BE0_q {
     u8 p0[0x4];
     s32 f4;
-    struct TPushFloatArg80074BE0_q_f8 *f8;
+    struct T80074BE0_p_f8 *f8;
     f32 fC;
     s32 f10;
 } TPushFloatArg80074BE0_q;
 #include "cls/Obj80438A40.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T80074BE0_p_f8 T80074BE0_p_f8;
-typedef struct TPushFloatArg80074BE0_q_f8 TPushFloatArg80074BE0_q_f8;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
-typedef struct Obj80439F90_f8 Obj80439F90_f8;
 #define T80074BE0_p_f8_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
 struct T80074BE0_p_f8 { T80074BE0_p_f8_MEMBERS };
-#define TPushFloatArg80074BE0_q_f8_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct TPushFloatArg80074BE0_q_f8 { TPushFloatArg80074BE0_q_f8_MEMBERS };
 #define T_lbl_805709A0_MEMBERS \
     u8 p0[0x28]; \
     struct Obj804392A0 *f28;
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
-#define Obj80439F90_f8_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct Obj80439F90_f8 { Obj80439F90_f8_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 extern void *lbl_803E8380[];
@@ -58,13 +48,13 @@ static inline void PushIntArg80074BE0(T80074BE0_p *list, s32 v) {
     T80074BE0_p *q = (T80074BE0_p *)fn_803AF448(list);
     T80074BE0_p_f8 *str;
     q->f4 = 0; q->f10 = 0; q->fC = v;
-    str = (T80074BE0_p_f8 *)q->f8;
+    str = q->f8;
     if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
-    q->f8 = NULL;
+    q->f8 = 0;
 }
 static inline void PushFloatArg80074BE0(T80074BE0_p *list, f32 v) {
     TPushFloatArg80074BE0_q *q = (TPushFloatArg80074BE0_q *)fn_803AF448(list);
-    TPushFloatArg80074BE0_q_f8 *str;
+    T80074BE0_p_f8 *str;
     q->f4 = 0; q->f10 = 1; q->fC = v;
     str = q->f8;
     if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
@@ -200,7 +190,7 @@ void fn_80074A1C(Obj803E83A8 *arg0) {
     u8 state[0x18];
     f32 w, h, sw, sh, x, y;
     Obj804392A0 *screen;
-    void *p;
+    Obj803DFE00V *p;
     Obj803DFE00V *child;
     if (arg0->fA0 <= 0.0f) {
         child = (Obj803DFE00V *)arg0->f94;
@@ -211,9 +201,9 @@ void fn_80074A1C(Obj803E83A8 *arg0) {
         return;
     }
     if (arg0->f94 == NULL) {
-        p = fn_8000D760(0x40);
-        if (p != NULL) p = fn_80370B34(p, 0, 0, 0xF2000000, 0, 0, 0);
-        arg0->f94 = (Obj803DFE00V *)p;
+        p = (Obj803DFE00V *)fn_8000D760(0x40);
+        if (p != NULL) p = (Obj803DFE00V *)fn_80370B34(p, 0, 0, 0xF2000000, 0, 0, 0);
+        arg0->f94 = p;
     }
     fn_800AED0C(state, arg0->f98, arg0->f9C, 1, 1);
     screen = lbl_805709A0->f28;
@@ -262,18 +252,18 @@ void fn_80074A1C(Obj803E83A8 *arg0) {
 
 void fn_80074BE0(Obj803E83A8 *arg0, void *arg1, s8 *arg2) {
     T80074BE0_p *p;
-    Obj80439F90_f8 *str;
+    T80074BE0_p_f8 *str;
     s32 len;
     p = (T80074BE0_p *)fn_803AF448(arg1);
     p->f4 = 1; p->f10 = 2;
-    str = (Obj80439F90_f8 *)p->f8;
+    str = p->f8;
     if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
     if (arg2 && *arg2) {
         len = strlen((s32)arg2);
         if (!arg2 || len <= 0) str = 0;
-        else str = (Obj80439F90_f8 *)fn_803ACD98((s32 *)&p->f8, (s32)arg2, len, 0);
+        else str = (T80074BE0_p_f8 *)fn_803ACD98((s32 *)&p->f8, (s32)arg2, len, 0);
         p->f8 = str;
-    } else p->f8 = NULL;
+    } else p->f8 = 0;
     PushIntArg80074BE0(p, (u16)arg0->f4);
     PushIntArg80074BE0(p, arg0->f98);
     PushIntArg80074BE0(p, arg0->f9C);

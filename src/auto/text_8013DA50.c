@@ -2,11 +2,11 @@
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_S_SelValue8013AC4C_8013DA50_21C: what S_SelValue8013AC4C_8013DA50.f21C points to (struct conversion, step 5) */
-#define T_S_SelValue8013AC4C_8013DA50_21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_S_SelValue8013AC4C_8013DA50_21C_f18 *f18; \
-    void *f1C;
-typedef struct T_S_SelValue8013AC4C_8013DA50_21C { T_S_SelValue8013AC4C_8013DA50_21C_MEMBERS } T_S_SelValue8013AC4C_8013DA50_21C;
+typedef struct T_S_SelValue8013AC4C_8013DA50_21C {
+    u8 p0[0x18];
+    struct T_S_SelValue8013AC4C_8013DA50_21C_f18 *f18;
+    struct T_SelValue8013AC4C_entry *f1C;
+} T_S_SelValue8013AC4C_8013DA50_21C;
 /* S_SelValue8013AC4C_8013DA50: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8013DA50_MEMBERS \
     u8 p0[0x21C]; \
@@ -159,7 +159,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013DA50 *owner, s32 id, s
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
-    else entry = (T_SelValue8013AC4C_entry *)table->f1C + index * 12;
+    else entry = table->f1C + index * 12;
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;
@@ -298,7 +298,7 @@ void fn_8013DBF8(Obj8040096C *arg0, s32 arg1)
 
     case 16:
     {
-      f32 *v = (f32 *)(&arg0->fBC);
+      f32 *v = (&arg0->fBC);
       f32 z = v[2] + lbl_80572E20[0];
       f32 x = v[0] + lbl_80572E20[0];
       f32 y = v[1] + lbl_80572E24[0];
@@ -319,13 +319,15 @@ void fn_8013DBF8(Obj8040096C *arg0, s32 arg1)
 
 }
 
-void *fn_8013DD10(void *arg0) {
+/* T_fn_8013DD10_arg0: what arg0 of fn_8013DD10 points to */
+typedef struct T_fn_8013DD10_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x10]; s32 f48; } T_fn_8013DD10_arg0;
+void *fn_8013DD10(T_fn_8013DD10_arg0 *arg0) {
     M2C_UNK fn_80192BB8();
     
     fn_80192BB8();
-    *(void **)((char *)arg0 + 0x10) = lbl_80400918;
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_80400918) + 0x38;
-    *(s32 *)((char *)arg0 + 0x48) = *(s32 *)((char *)arg0 + 0x48) | 8;
+    arg0->f10 = lbl_80400918;
+    arg0->f34 = ((u8 *)lbl_80400918) + 0x38;
+    arg0->f48 = arg0->f48 | 8;
     return arg0;
 }
 

@@ -33,7 +33,7 @@ s32 fn_800F054C(void);
 s32 fn_800F0554(void);
 void fn_800FABB8(s32 arg0);
 void * fn_800FABF4(Obj803F94A4 *arg0, s32 arg1, s32 arg2, s32 arg3);
-void fn_800FAC98(s32 arg0, s32 arg1);
+void fn_800FAC98(Obj803F94A4 *arg0, s32 arg1);
 s32 fn_800FADF8(void *arg0, s32 arg1);
 M2C_UNK fn_800FAE70(void *arg0, s32 arg1);
 void fn_800FAEE0(s32 arg0, s32 arg1);
@@ -130,7 +130,7 @@ void *fn_800FAAD8(Obj803F94A4 *arg0) {
     Obj803EC3F8 *temp_r5;
     u32 temp_r3;
     s32 var_r4;
-    void *var_r3;
+    T_fn_800FAAD8_var_r3 *var_r3;
     void *p;
     M2C_UNK fn_801B3040(void *,s32,s32);
 
@@ -144,15 +144,15 @@ void *fn_800FAAD8(Obj803F94A4 *arg0) {
         temp_r3 = fn_801B2D10(arg0, 0x43);
         temp_r5 = arg0->f21C;
         if (temp_r3 >= temp_r5->f18->f8) {
-            var_r3 = NULL;
+            var_r3 = 0;
         } else {
-            var_r3 = temp_r5->f1C + temp_r3 * 0xC;
+            var_r3 = (T_fn_800FAAD8_var_r3 *)(temp_r5->f1C + temp_r3 * 0xC);
         }
         if (var_r3 != NULL) {
-            if (((T_fn_800FAAD8_var_r3 *)var_r3)->f9 == 0) {
+            if (var_r3->f9 == 0) {
                 var_r4 = 0;
             } else {
-                var_r4 = ((T_fn_800FAAD8_var_r3 *)var_r3)->f4;
+                var_r4 = var_r3->f4;
             }
         } else {
             var_r4 = 0;
@@ -194,7 +194,7 @@ void *fn_800FABF4(Obj803F94A4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_800FAC98(s32 arg0, s32 arg1) {
+void fn_800FAC98(Obj803F94A4 *arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8(void *, s32);
     s32 fn_801B4334(s32,s32);
     f64 floor(f64);
@@ -205,27 +205,27 @@ void fn_800FAC98(s32 arg0, s32 arg1) {
     f32 value;
     f32 ratio;
     s32 state;
-    s32 obj;
+    UnkSelectionOwner *obj;
     fn_801BC2B8((void *)arg0,arg1);
     if (arg1 == 14) {
-        value = ((Obj803F94A4 *)arg0)->f3D8;
+        value = arg0->f3D8;
         if (value < 0.0f) delta = -(f32)floor(-value);
         else delta = (f32)floor(value);
-        total = fn_80381560(((Obj803F94A4 *)arg0)->f6E);
+        total = fn_80381560(arg0->f6E);
         total += delta;
         if (total <= 0.0f) state = 3;
         else {
-            ratio = total / fn_80381560(((Obj803F94A4 *)arg0)->f6C);
+            ratio = total / fn_80381560(arg0->f6C);
             if (ratio > 1.0f) ratio = 1.0f;
             if (ratio < 0.0f) ratio = 0.0f;
             if (0.333333343f >= ratio) state = 2;
             else state = 0.666666687f >= ratio;
         }
-        if (((Obj803F94A4 *)arg0)->f4CC != state) {
-            obj = fn_801B4334(arg0,0xEA60);
+        if (arg0->f4CC != state) {
+            obj = (UnkSelectionOwner *)fn_801B4334((s32)arg0,0xEA60);
             if (obj != 0) {
-                SelectionChange((UnkSelectionOwner *)obj,((Obj803F94A4 *)arg0)->f4CC,state);
-                ((Obj803F94A4 *)arg0)->f4CC = state;
+                SelectionChange(obj,arg0->f4CC,state);
+                arg0->f4CC = state;
             }
         }
     }
@@ -274,7 +274,7 @@ void fn_800FAEE0(s32 arg0, s32 arg1) {
 }
 
 void fn_800FAEE8(s32 arg0) {
-    void fn_800FAC98(s32, s32);
+    void fn_800FAC98(Obj803F94A4 *, s32);
     ((void (*)(s32))fn_800FAC98)(arg0 - 0x34);
 }
 

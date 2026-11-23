@@ -5,22 +5,22 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E65B8: vtable lbl_803E65B8 (auto/text_8004C920.c); ctor/dtor fn_8004C920; alloc size 0x50 */
-#define Obj803E65B8_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    u8 p8[0x14]; \
-    void *f1C; \
-    u8 p20[0xC]; \
-    struct S8004C920_p *f2C; \
-    union { struct Obj803E65B8_f30 *f30; s32 f30_s; }; \
-    f32 f34; \
-    f32 f38; \
-    f32 f3C; \
-    u32 f40; \
-    union { struct Obj803E65B8_f44 *f44; s32 f44_s; }; \
-    f32 f48; \
+typedef struct Obj803E65B8 {
+    u32 f0;
+    void *f4;
+    u8 p8[0x14];
+    struct Obj803E65B8_f30 *f1C;
+    u8 p20[0xC];
+    struct S8004C920_p *f2C;
+    union { struct Obj803E65B8_f30 *f30; s32 f30_s; };
+    f32 f34;
+    f32 f38;
+    f32 f3C;
+    u32 f40;
+    union { struct Obj803E65B8_f44 *f44; s32 f44_s; };
+    f32 f48;
     f32 f4C;
-typedef struct Obj803E65B8 { Obj803E65B8_MEMBERS } Obj803E65B8;
+} Obj803E65B8;
 /* S8004C920_p: pointer type inferred from use (tinf): fn_8004C920:p, fn_8004CAB8:q */
 #define S8004C920_p_MEMBERS \
     struct S8004CAB8_p *f0; \
@@ -173,11 +173,11 @@ void *fn_8004C9F8(void *arg0, s32 arg1) {
 
 void fn_8004CA50(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_8004C920(Obj803E65B8 *, void *, M2C_UNK, M2C_UNK);
-    void *ptr;
+    Obj803E65B8 *ptr;
 
-    ptr = (void *) fn_8001BB14(0x50);
+    ptr = (Obj803E65B8 *)fn_8001BB14(0x50);
     if (ptr != NULL) {
-        fn_8004C920((Obj803E65B8 *)ptr, arg0, arg1, arg2);
+        fn_8004C920(ptr, arg0, arg1, arg2);
     }
 }
 
@@ -193,19 +193,19 @@ void fn_8004CAB8(Obj803E65B8 *arg0) {
     S8004CAB8_p *p; S8004C920_p *q;
     u32 i; u32 count;
     f32 sum; f32 v0; s32 ok; S8004CAB8_obj *obj; u8 *a;
-    arg0->f30 = (Obj803E65B8_f30 *)arg0->f1C;
+    arg0->f30 = arg0->f1C;
     while (arg0->f30 && fn_80022E70(arg0->f30)) {
         arg0->f30 = arg0->f30->f1C;
     }
     if (arg0->f30) {
-    q = (S8004C920_p *)arg0->f2C;
+    q = arg0->f2C;
     count = SwapU32_80048E44(q->f8);
     p = q->f0;
     arg0->f4C = fn_80022DB8(arg0, count);
     sum = 0.0f; ok = 1;
     count = SwapU32_80048E44(p->f0);
     for (i = 0; i < count; i++) {
-        obj = (S8004CAB8_obj *)((T_8004C920_3 *)((void **) p->f4)[i])->f4;
+        obj = (p->f4[i])->f4;
         if (SwapU32_80048E44(obj->f14) == 0) { ok = 0; break; }
         a = obj->f8;
         if ((a < (u8 *)0x80760720 || a > (u8 *)0x817E3840) && (a < (u8 *)0x90000800 || a > (u8 *)0x93E00800)) {
@@ -242,7 +242,7 @@ void fn_8004CC70(Obj803E65B8 *arg0, f32 farg0) {
     start = arg0->f40;
     changed = 0;
     while (arg0->f4C >= arg0->f48) {
-        if (SwapU32_80048E44(((Obj803E65B8_f44 *)arg0->f44)->f14) == 0) {
+        if (SwapU32_80048E44((arg0->f44)->f14) == 0) {
             arg0->f34 = arg0->f3C;
             return;
         }
@@ -261,18 +261,18 @@ void fn_8004CC70(Obj803E65B8 *arg0, f32 farg0) {
     remain = arg0->f48 - arg0->f4C;
     arg0->f4C = farg0;
     arg0->f48 = remain;
-    rawf = ((Obj803E65B8_f44 *)arg0->f44)->f8;
+    rawf = (arg0->f44)->f8;
     v0 = rawf; u0 = __lwbrx(&v0, 0);
     curve = *(f32 *)&u0;
     if (0.0f == curve) {
         arg0->f34 = arg0->f3C;
         return;
     }
-    v3 = ((Obj803E65B8_f44 *)arg0->f44)->fC; index = __lwbrx(&v3, 0); u3 = index; curve = *(f32 *)&u3;
-    mode = ((Obj803E65B8_f44 *)arg0->f44)->f10;
+    v3 = (arg0->f44)->fC; index = __lwbrx(&v3, 0); u3 = index; curve = *(f32 *)&u3;
+    mode = (arg0->f44)->f10;
     v2 = rawf; index = __lwbrx(&v2, 0); u2 = index; duration = *(f32 *)&u2;
     v1 = rawf; u1 = __lwbrx(&v1, 0);
-    raw = ((Obj803E65B8_f44 *)arg0->f44)->f4;
+    raw = (arg0->f44)->f4;
     r = fn_800232F0(arg0, SwapU32_80048E44(raw), SwapU32_80048E44(mode), *(f32 *)&u1 - remain, duration, curve);
     arg0->f34 = r * (arg0->f3C - arg0->f38) + arg0->f38;
 }
@@ -301,10 +301,10 @@ void fn_8004CEB0(Obj803E65B8 *arg0) {
     }
     i = 0;
     off = 0;
-    raw = ((S8004CAB8_p *)((u32 *)arg0->f2C->f0))->f0;
+    raw = (arg0->f2C->f0)->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     while (i < count) {
-        p = (S8004CEB0_p *)(*(void **)((u8 *) ((u32)((S8004CAB8_p *)((u32 *)arg0->f2C->f0))->f4) + off));
+        p = (S8004CEB0_p *)(*(void **)((u8 *) ((S8004CAB8_p *)((u32 *)arg0->f2C->f0))->f4 + off));
         p = p->f4;
         val = p->f0;
         obj = (Obj803E5180V *)arg0->f30;
@@ -321,7 +321,7 @@ s32 fn_8004CF88(Obj803E65B8 *arg0) {
     list = arg0->f2C->f4;
     arg0->f38 = arg0->f3C;
     arg0->f44 = list->f4[(s32)arg0->f40]->f4;
-    arg0->f48 = SwapF32p_8004747C(&((Obj803E65B8_f44 *)arg0->f44)->f8);
+    arg0->f48 = SwapF32p_8004747C(&(arg0->f44)->f8);
     arg0->f3C = SwapF32p_8004747C(((f32 *)arg0->f44));
     if (0.0f == arg0->f48) {
         arg0->f34 = arg0->f3C;
@@ -339,7 +339,7 @@ if(arg1==0) goto first; /* goto ladder: a switch compiles to a different compare
 if(arg1==1) goto second;
 return;
 first:
-raw=((Obj803E65B8_f44 *)arg0->f44)->f18;
+raw=(arg0->f44)->f18;
 if((s32)ABDA_SWAP32(raw)>=0) {
 count=*((u32 *)arg0->f2C->f4);
 if(ABDA_SWAP32(raw)<ABDA_SWAP32(count)) {

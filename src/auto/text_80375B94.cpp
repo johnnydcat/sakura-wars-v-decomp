@@ -89,13 +89,13 @@ void *fn_8037CF7C(s32,s32); void fn_8028C410(void *); void fn_80229AA0(s32); voi
 struct {s32 n,m,k; void *memory;} cfg;
 
 char *a=0,*b=0;
-void *obj;
+Obj804393E8 *obj;
 s32 n,m,k;
 if(!arg0) return 0;
 if(lbl_80570A58) {fn_80379EB8((char *)lbl_803D9ED8); return 1;}
 fn_8037EEDC(&init75B94,0,0x20); fn_8037EEDC(lbl_80510450,0,0x100); fn_8037EEDC(lbl_80510550,0,0x100);
 lbl_80570A64=0; lbl_80570A68=0;
-obj=fn_8000D760(0x1C); if(obj) obj=fn_80375F08((Obj804393E8 *)obj); lbl_80570A60=obj;
+obj=(Obj804393E8 *)fn_8000D760(0x1C); if(obj) obj=(Obj804393E8 *)fn_80375F08(obj); lbl_80570A60=obj;
 init75B94.a=arg0->a;
 init75B94.b=arg0->b;
 init75B94.enabled=arg0->enabled;
@@ -207,12 +207,12 @@ void *fn_80375F40(Obj804393E8 *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     extern void * lbl_804393E8[];
     extern u8 lbl_803DF4E0[];
-    void *p;
+    T80376020_temp_r3 *p;
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_804393E8;
-        while ((p = arg0->f18) != NULL) {
-            arg0->f18 = ((T80376020_temp_r3 *)p)->f8;
+        while ((p = (T80376020_temp_r3 *)arg0->f18) != NULL) {
+            arg0->f18 = p->f8;
             fn_8000D810(p);
         }
         if (arg0 != NULL) {
@@ -230,7 +230,7 @@ void fn_80375FD8(S80375FD8 *arg0) {
     void fn_803763D4(void *);
     T80376098_var_r5 *p;
 
-    for (p = arg0->f18; p != NULL; p = (T80376098_var_r5 *)p->f8) {
+    for (p = arg0->f18; p != NULL; p = p->f8) {
         if (p->f0 != NULL) {
             fn_803763D4(p->f0);
         }
@@ -248,7 +248,7 @@ s32 fn_80376020(Obj804393E8 *arg0, s32 arg1) {
     if (arg1 != 0) {
         temp_r3 = (T80376020_temp_r3 *)fn_8000D760(0xC);
         temp_r3->f0 = arg1;
-        temp_r3->f8 = (void *) arg0->f18;
+        temp_r3->f8 = arg0->f18;
         temp_r0 = ((s32)arg0->f14);
         temp_r3->f4 = temp_r0;
         temp_r0_2 = temp_r0 + 1;
@@ -281,7 +281,7 @@ void fn_80376098(S80375FD8 *arg0, void *arg1) {
                 return;
             }
             var_r5 = var_r6;
-            var_r6 = (T80376098_var_r5 *)var_r6->f8;
+            var_r6 = var_r6->f8;
         }
     }
 }

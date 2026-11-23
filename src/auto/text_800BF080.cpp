@@ -79,7 +79,7 @@ M2C_UNK fn_800BF080(Obj803EC888 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_80370B34(void *, s32, s32, u32, s32, s32, s32);
     M2C_UNK fn_8000FC40();
 
-    extern void *lbl_805709A0;
+    extern S80362BB0 *lbl_805709A0;
 
     f32 sp1C;
     f32 sp18;
@@ -94,7 +94,7 @@ M2C_UNK fn_800BF080(Obj803EC888 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f10 = lbl_803EC888;
     fn_8000FC28();
     fn_8000FB90(arg2);
-    var_r31 = ((S80362BB0 *)lbl_805709A0)->f28;
+    var_r31 = lbl_805709A0->f28;
     fn_8036EB8C(var_r31, &sp1C, &sp18);
     fn_8036ED10(var_r31, &sp14, &sp10);
     fn_8036ECD0(var_r31, &spC, &sp8);
@@ -137,13 +137,14 @@ M2C_UNK fn_800BF1D8(Obj803EC888 *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 void fn_800BF260(VTask *arg0) {
-    switch (((T_fn_800BF260_arg0 *)arg0)->f64) {
+    T_fn_800BF260_arg0 *obj = (T_fn_800BF260_arg0 *)arg0;
+    switch (obj->f64) {
     case 1:
         arg0->v12();
         break;
     case 3:
     case 4:
-        ((T_fn_800BF260_arg0 *)arg0)->f64 = 4;
+        obj->f64 = 4;
         arg0->v13();
         break;
     }
@@ -166,23 +167,23 @@ M2C_UNK fn_80362BB0(void *); M2C_UNK fn_80362998(void *,s32);
 M2C_UNK fn_80362950(void *); M2C_UNK fn_80362988(void *);
 M2C_UNK fn_8039E28C(void);
 M2C_UNK fn_80362420(QuadVertex *,s32,s32,s32);
-extern void *lbl_805709A0;
+extern S80362BB0 *lbl_805709A0;
 QuadVertex v[4];
 u64 value;
 u64 saved;
-void *mgr;
+S80362BB0 *mgr;
 fn_8000FC28();
 fn_8000FB90(arg0->f6C);
 fn_80363004(lbl_805709A0);
 mgr=lbl_805709A0;
 value=arg0->f70;
-saved=((S80362BB0 *)mgr)->f120->f42;
+saved=mgr->f120->f42;
 fn_80362BB0(mgr);
-((S80362BB0 *)mgr)->f120->f42=value&0xffff;
+mgr->f120->f42=value&0xffff;
 {
-u32 restore=(u32)lbl_805709A0;
+S80362BB0 *restore = (S80362BB0 *)lbl_805709A0;
 fn_80362BB0((void *)restore);
-((S80362BB0 *)((void *)restore))->f120->f4D&=0xf8;
+restore->f120->f4D&=0xf8;
 }
 fn_80362998(lbl_805709A0,arg0->f34);
 fn_80362950(lbl_805709A0);
@@ -202,9 +203,9 @@ case 4: TaskCall14((VTask *)arg0); break;
 }
 fn_80362968(lbl_805709A0);
 {
-u32 restore=(u32)lbl_805709A0;
+S80362BB0 *restore = (S80362BB0 *)lbl_805709A0;
 fn_80362BB0((void *)restore);
-((S80362BB0 *)((void *)restore))->f120->f42=saved&0xffff;
+restore->f120->f42=saved&0xffff;
 }
 fn_80363074(lbl_805709A0);
 fn_8000FC40();

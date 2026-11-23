@@ -102,7 +102,7 @@ M2C_UNK fn_800AED0C(Obj803EC2B0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_8000FC28();
     fn_8000FB90(arg1);
     arg0->f14 = (void *)(lbl_805709A0->f120->f42);
-    mgr = (S80362BB0 *)lbl_805709A0;
+    mgr = lbl_805709A0;
     fn_80362BB0(mgr);
     value = (u32)arg2;
     mgr->f120->f42 = value & 0xFFFF;
@@ -128,7 +128,7 @@ if(arg0){
 arg0->f10=lbl_803EC2B0;
 if(arg0->f4&0x4000) fn_80363074(lbl_805709A0);
 if(arg0->f4&0x8000) fn_80362968(lbl_805709A0);
-p=(S80362BB0 *)lbl_805709A0;
+p=lbl_805709A0;
 value=(u32)arg0->f14;
 fn_80362BB0(p);
 p->f120->f42=value & 0xFFFF;
@@ -193,10 +193,10 @@ void *fn_800AEEC0(Obj803EC2F0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
 
 void *fn_800AEFCC(Obj803EC2F0 *arg0, s32 arg1) {
 
-    void *p;
+    DelObjC *p;
 
     if (arg0 != NULL) {
-        p = (void *)arg0->f3C;
+        p = (DelObjC *)arg0->f3C;
         arg0->f10 = lbl_803EC2F0;
         if (p != NULL) {
             fn_80010E90((s32) p, 0);
@@ -210,9 +210,9 @@ void *fn_800AEFCC(Obj803EC2F0 *arg0, s32 arg1) {
             fn_8001169C((void *)arg0->f48);
             arg0->f48 = (s32)NULL;
         }
-        p = arg0->f5C;
+        p = (DelObjC *)arg0->f5C;
         if (p != NULL) {
-            delete (DelObjC *) p;
+            delete p;
             arg0->f5C = 0;
         }
         if ((Obj803DFE00V *)arg0->f58 != NULL) {
@@ -259,7 +259,7 @@ void fn_800AF0D8(Obj803EC2F0 *arg0) {
     case 2:
         p = (Obj80439418 *)fn_8000D760(0x10);
         if (p != NULL) {
-            p = (Obj80439418 *)fn_8037A0D0(p, (const char *) (void *)arg0->f3C, arg0->f40, 0);
+            p = (Obj80439418 *)fn_8037A0D0(p, (const char *) arg0->f3C, arg0->f40, 0);
         }
         arg0->f5C = p;
         if (fn_8037A394(p) != 0) {

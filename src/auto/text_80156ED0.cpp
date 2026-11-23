@@ -10,15 +10,15 @@ typedef struct Vfn_80157160_0 { u8 p0[0x1A0]; f32 f1A0; } Vfn_80157160_0;
 typedef struct Vfn_80157160_arg0 { u8 p0[0x4]; volatile u32 f4; } Vfn_80157160_arg0;
 typedef struct Vfn_80156ED8_0 { s32 f0; } Vfn_80156ED8_0;
 /* S80156ED8_table: pointer type inferred from use (tinf): fn_80156ED8:table */
-#define S80156ED8_table_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    u8 pC[0x8]; \
-    s32 f14; \
-    s32 f18; \
+typedef struct S80156ED8_table {
+    f32 f0;
+    f32 f4;
+    f32 f8;
+    u8 fC[0x8];
+    s32 f14;
+    s32 f18;
     s32 f1C;
-typedef struct S80156ED8_table { S80156ED8_table_MEMBERS } S80156ED8_table;
+} S80156ED8_table;
 /* S80157160_obj: pointer type inferred from use (tinf): fn_80157160:obj */
 #define S80157160_obj_MEMBERS \
     u8 p0[0x54]; \
@@ -29,17 +29,18 @@ typedef struct S80156ED8_table { S80156ED8_table_MEMBERS } S80156ED8_table;
     f32 f1A0;
 typedef struct S80157160_obj { S80157160_obj_MEMBERS } S80157160_obj;
 /* S80157160_world: pointer type inferred from use (tinf): fn_80157160:world */
-#define S80157160_world_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    s32 f8; \
-    u8 pC[0x44]; \
-    f32 f50; \
-    u8 p54[0x8]; \
-    void *f5C; \
-    u8 p60[0x24]; \
+typedef struct S80157160_world {
+    u8 p0[0x4];
+    s32 f4;
+    s32 f8;
+    u8 pC[0x44];
+    f32 f50;
+    u8 p54[0x8];
+    struct S80157160_world_f5C *f5C;
+    u8 p60[0x4];
+    u8 f64[0x20];
     s32 f84;
-typedef struct S80157160_world { S80157160_world_MEMBERS } S80157160_world;
+} S80157160_world;
 /* pointee structs (pointer analysis, s58) */
 typedef struct S80157160_world_f5C S80157160_world_f5C;
 typedef struct T_lbl_8056FFE8 T_lbl_8056FFE8;
@@ -255,8 +256,8 @@ void *fn_80156ED8(Obj80402B20 *arg0, s32 arg1, s32 arg2)
     arg0->f194 = 0;
     arg0->f198 = 0;
     arg0->f19C = 0;
-    table = (S80156ED8_table *)(((u8 *) arg0) + 0x1a0);
-    for (i = 0; i < 9; i++, table = (S80156ED8_table *)((u8 *)table + 12))
+    table = (S80156ED8_table *)arg0->f1A0;
+    for (i = 0; i < 9; i++, table = (S80156ED8_table *)table->fC)
     {
       table->f0 = 0.0f;
       table->f4 = 0.0f;
@@ -304,7 +305,7 @@ void fn_801570F4(Obj80402B20 *arg0) {
     extern const u8 lbl_803C0310[];
     Obj803DFE00V *obj;
 
-    fn_8000ECA8(((u8 *)lbl_803C0310) + 0x25, ((u8 *)lbl_803C0310));
+    fn_8000ECA8(((u8 *)lbl_803C0310) + 0x25, (lbl_803C0310));
     obj = ((Obj803DFE00V *)arg0->f224);
     if (obj != NULL) {
         obj->m800074F8();
@@ -316,6 +317,7 @@ void fn_801570F4(Obj80402B20 *arg0) {
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80157160(Obj80402B20 *arg0) {
+    Vfn_80157160_arg0 *self = (Vfn_80157160_arg0 *)arg0;
     void *fn_8019F284(void *, s32);
     M2C_UNK fn_8000ECA8(void *, ...);
     void fn_80157C7C(void *);
@@ -338,8 +340,8 @@ void fn_80157160(Obj80402B20 *arg0) {
     void fn_8015B0A8(void *);
     void fn_8015A0F0(void *, s32, f32, s32);
     void fn_8015A74C(void *);
-    extern void *lbl_8056FFBC;
-    extern void *lbl_8056FFC8;
+    extern S80157160_world *lbl_8056FFBC;
+    extern S80157160_world *lbl_8056FFC8;
     extern T_lbl_8056FFE8 *lbl_8056FFE8;
     extern const u8 lbl_803C0310[];
     
@@ -360,7 +362,7 @@ void fn_80157160(Obj80402B20 *arg0) {
     if (flag == 0) {
         return;
     }
-    actor = (T_fn_80157160_actor *)fn_8019F284((u8 *) lbl_8056FFBC + 0x64, arg0->f198);
+    actor = (T_fn_80157160_actor *)fn_8019F284(lbl_8056FFBC->f64, arg0->f198);
     if (actor != NULL) {
         switch (arg0->f4C) {
         case 2:
@@ -401,7 +403,7 @@ void fn_80157160(Obj80402B20 *arg0) {
             if (fn_8014BFF0(arg0) == 0) {
                 break;
             }
-            world = (S80157160_world *)lbl_8056FFBC;
+            world = lbl_8056FFBC;
             flag = 0;
             if (world->f4 != 0 || world->f8 != 0) {
                 flag = 1;
@@ -414,7 +416,7 @@ void fn_80157160(Obj80402B20 *arg0) {
             }
             fn_8000ECA8(((u8 *)lbl_803C0310) + 0x11C);
             fn_801581B0(arg0);
-            obj = (S80157160_obj *)fn_8019F284((u8 *) lbl_8056FFBC + 0x64, arg0->f198);
+            obj = (S80157160_obj *)fn_8019F284(lbl_8056FFBC->f64, arg0->f198);
             if (obj->f54 & 1) {
                 arg0->f4C = 9;
                 arg0->f54 = 4.0f;
@@ -433,18 +435,18 @@ void fn_80157160(Obj80402B20 *arg0) {
             break;
         case 10:
             if (arg0->f4 & 1) {
-                arg0->f4 = ((Vfn_80157160_arg0 *)arg0)->f4 & ~1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+                arg0->f4 = self->f4 & ~1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                 fn_80159660(arg0, 1);
                 fn_8015AAB8(arg0, 1);
                 fn_8015A540(arg0, 0.0f);
             } else if (arg0->f4 & 2) {
-                arg0->f4 = ((Vfn_80157160_arg0 *)arg0)->f4 & ~2; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+                arg0->f4 = self->f4 & ~2; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                 fn_80159660(arg0, 2);
                 fn_8015A98C(arg0, 1);
                 fn_8015AAB8(arg0, 1);
                 fn_8015A540(arg0, 0.0f);
             } else if (arg0->f4 & 4) {
-                arg0->f4 = ((Vfn_80157160_arg0 *)arg0)->f4 & ~4; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+                arg0->f4 = self->f4 & ~4; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                 fn_80159660(arg0, 4);
                 fn_8015A540(arg0, 0.0f);
             }
@@ -455,10 +457,10 @@ void fn_80157160(Obj80402B20 *arg0) {
                     fn_80159B94(arg0, 3, 5.0f);
                     fn_80159B94(arg0, 4, 5.0f);
             } else {
-                world = (S80157160_world *)lbl_8056FFC8;
+                world = lbl_8056FFC8;
                 {
                     f32 speed;
-                    if ((((S80157160_world_f5C *)world->f5C)->f18 & 0x0ED00000) == 0x0ED00000) {
+                    if ((world->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
                         speed = 0.0f;
                     } else {
                         speed = world->f50;
@@ -485,7 +487,7 @@ void fn_80157160(Obj80402B20 *arg0) {
                 if (lbl_8056FFE8 == NULL) {
                     other = NULL;
                 } else {
-                    void *o = fn_8019F284((u8 *) lbl_8056FFBC + 0x64, lbl_8056FFE8->fD8);
+                    void *o = fn_8019F284(lbl_8056FFBC->f64, lbl_8056FFE8->fD8);
                     other = o;
                 }
                 fn_8015B1E0(arg0, other);
@@ -650,22 +652,22 @@ static inline s32 SwapTag(s32 tag) {
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80157B44(void) {
 
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->f80 = SwapTag(0x41474741);
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->f9C = SwapTag(0x41474742);
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->fD4 = SwapTag(0x41474741);
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->fF0 = SwapTag(0x41474742);
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->f128 = SwapTag(0x41474252);
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->f144 = SwapTag(0x41474252);
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->f17C = SwapTag(0x4147424D);
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->f198 = SwapTag(0x41474252);
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->f1B4 = SwapTag(0x41474252);
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->f1D0 = SwapTag(0x41474252);
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->f1EC = SwapTag(0x41474252);
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->f208 = SwapTag(0x41474252);
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->f224 = SwapTag(0x41474252);
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->f240 = SwapTag(0x41474252);
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->f25C = SwapTag(0x41474252);
-    ((T_lbl_80402800 *)((u8 *)lbl_80402800))->f2B0 = SwapTag(0x41474252);
+    ((T_lbl_80402800 *)lbl_80402800)->f80 = SwapTag(0x41474741);
+    ((T_lbl_80402800 *)lbl_80402800)->f9C = SwapTag(0x41474742);
+    ((T_lbl_80402800 *)lbl_80402800)->fD4 = SwapTag(0x41474741);
+    ((T_lbl_80402800 *)lbl_80402800)->fF0 = SwapTag(0x41474742);
+    ((T_lbl_80402800 *)lbl_80402800)->f128 = SwapTag(0x41474252);
+    ((T_lbl_80402800 *)lbl_80402800)->f144 = SwapTag(0x41474252);
+    ((T_lbl_80402800 *)lbl_80402800)->f17C = SwapTag(0x4147424D);
+    ((T_lbl_80402800 *)lbl_80402800)->f198 = SwapTag(0x41474252);
+    ((T_lbl_80402800 *)lbl_80402800)->f1B4 = SwapTag(0x41474252);
+    ((T_lbl_80402800 *)lbl_80402800)->f1D0 = SwapTag(0x41474252);
+    ((T_lbl_80402800 *)lbl_80402800)->f1EC = SwapTag(0x41474252);
+    ((T_lbl_80402800 *)lbl_80402800)->f208 = SwapTag(0x41474252);
+    ((T_lbl_80402800 *)lbl_80402800)->f224 = SwapTag(0x41474252);
+    ((T_lbl_80402800 *)lbl_80402800)->f240 = SwapTag(0x41474252);
+    ((T_lbl_80402800 *)lbl_80402800)->f25C = SwapTag(0x41474252);
+    ((T_lbl_80402800 *)lbl_80402800)->f2B0 = SwapTag(0x41474252);
 }
 /* ---- moved from auto/text_80157C6C.c (functions 0x80157C6C-0x80157C7C: same original file) ---- */
 void fn_80157C6C(s32 arg0) {

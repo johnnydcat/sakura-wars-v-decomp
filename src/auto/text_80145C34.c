@@ -11,7 +11,7 @@ typedef struct Vfn_80145E5C_n { u8 p0[0x8]; void *f8; } Vfn_80145E5C_n;
     u8 p0[0x14]; \
     struct T_fn_80145DE0_arg0_f1C *f14; \
     u8 p18[0x4]; \
-    s16 *f1C;
+    struct T_fn_80145DE0_arg0_f1C * f1C;
 struct T_fn_80145DE0_arg0 { T_fn_80145DE0_arg0_MEMBERS };
 /* R_fn_8000D760: object returned by fn_8000D760 (s52) */
 #define R_fn_8000D760_MEMBERS \
@@ -54,7 +54,7 @@ typedef struct S_SelValue8013AC4C_80145C34 { S_SelValue8013AC4C_80145C34_MEMBERS
 /* S80145E14: first parameter of fn_80145E14 */
 #define S80145E14_MEMBERS \
     u8 p0[0x1C]; \
-    s16 *f1C;
+    struct T_fn_80145E14_temp_r6 * f1C;
 typedef struct S80145E14 { S80145E14_MEMBERS } S80145E14;
 /* S80145F0C: first parameter of fn_80145F0C */
 #define S80145F0C_MEMBERS \
@@ -209,12 +209,12 @@ s32 fn_80145DE0(T_fn_80145DE0_arg0 *arg0, s16 *arg1, s16 *arg2) {
     s16 *temp_r6;
 
     temp_r6 = ((s16 *)arg0->f14);
-    arg0->f1C = temp_r6;
+    arg0->f1C = (T_fn_80145DE0_arg0_f1C *)temp_r6;
     if (temp_r6 == NULL) {
         return 0;
     }
     *arg1 = *temp_r6;
-    *arg2 = ((T_fn_80145DE0_arg0_f1C *)((s16 *)arg0->f1C))->f2;
+    *arg2 = arg0->f1C->f2;
     return 1;
 }
 
@@ -222,21 +222,21 @@ s32 fn_80145E14(S80145E14 *arg0, s16 *arg1, s16 *arg2) {
     T_fn_80145E14_temp_r6 *temp_r6;
     s16 *temp_r6_2;
 
-    temp_r6 = (T_fn_80145E14_temp_r6 *)arg0->f1C;
+    temp_r6 = arg0->f1C;
     if (temp_r6 == NULL) {
         return 0;
     }
     temp_r6_2 = ((s16 *)temp_r6->f8);
-    arg0->f1C = temp_r6_2;
+    arg0->f1C = (T_fn_80145E14_temp_r6 *)temp_r6_2;
     if (temp_r6_2 == NULL) {
         return 0;
     }
     *arg1 = *temp_r6_2;
-    *arg2 = ((T_fn_80145E14_temp_r6 *)arg0->f1C)->f2;
+    *arg2 = arg0->f1C->f2;
     return 1;
 }
 
-void fn_80145E5C(void *arg0) {
+void fn_80145E5C(Obj80401228 *arg0) {
     s32 fn_80145F0C(S80145F0C *, s16, s16, s16, s16);
     M2C_UNK fn_80146250(Obj80401228 *, void *);
     Obj803ECAB0 *a;
@@ -244,10 +244,10 @@ void fn_80145E5C(void *arg0) {
     void *next;
     Vfn_80145E5C_n *n;
 
-    a = ((Obj80401228 *)arg0)->f14;
-    while (a != (b = ((Obj80401228 *)arg0)->f18)) {
+    a = arg0->f14;
+    while (a != (b = arg0->f18)) {
         while (b != (void *)a->f8) {
-            if (fn_80145F0C(arg0, ((Vfn_80145E5C_a *)a)->f0, ((Vfn_80145E5C_a *)a)->f2, ((T_fn_80145E5C_b *)b)->f0, ((T_fn_80145E5C_b *)b)->f2) != 0) {
+            if (fn_80145F0C((S80145F0C *)arg0, ((Vfn_80145E5C_a *)a)->f0, ((Vfn_80145E5C_a *)a)->f2, ((T_fn_80145E5C_b *)b)->f0, ((T_fn_80145E5C_b *)b)->f2) != 0) {
                 n = (void *)a->f8;
                 while (n != b) {
                     next = n->f8;

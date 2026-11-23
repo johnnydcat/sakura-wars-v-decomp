@@ -8,7 +8,6 @@
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8035E844_arg1 T_fn_8035E844_arg1;
 typedef struct T_fn_8035E924_arg1 T_fn_8035E924_arg1;
-typedef struct T_fn_8035E7B8_arg2 T_fn_8035E7B8_arg2;
 #define T_fn_8035E844_arg1_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -20,11 +19,6 @@ struct T_fn_8035E844_arg1 { T_fn_8035E844_arg1_MEMBERS };
     f32 f4; \
     f32 f8;
 struct T_fn_8035E924_arg1 { T_fn_8035E924_arg1_MEMBERS };
-#define T_fn_8035E7B8_arg2_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8;
-struct T_fn_8035E7B8_arg2 { T_fn_8035E7B8_arg2_MEMBERS };
 
 typedef struct CameraVec4 { f32 x, y, z, w; } CameraVec4;
 
@@ -134,7 +128,7 @@ void *fn_8035E734(Obj80438A40 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_804389C0);
         if (((s32)arg0->f4) & 0x20000000) {
-            fn_803A1454((s8 *) arg0 + 0x3C);
+            fn_803A1454(&arg0->f3C);
         }
         fn_8035F3D4(arg0, 0);
         if (arg1 > 0) {
@@ -154,7 +148,7 @@ void fn_8035E7B4(void) {
 
 void fn_8035E7B8(void *arg0, void *arg1, void *arg2, s32 arg3) {
     void fn_8035E834(M2C_UNK, T_fn_8035E924_arg1 *);
-    void fn_8035E888(M2C_UNK, T_fn_8035E7B8_arg2 *);
+    void fn_8035E888(M2C_UNK, T_fn_8035E924_arg1 *);
     void fn_8035E8BC(Obj804389C0 *, s32);
 
     fn_8035E834((M2C_UNK)arg0, arg1);
@@ -192,8 +186,8 @@ void fn_8035E868(Obj804389C0 *arg0, f32 farg0, f32 farg1, f32 farg2) {
     arg0->fF4 = 1;
 }
 
-void fn_8035E888(M2C_UNK arg0, T_fn_8035E7B8_arg2 *arg1);
-void fn_8035E888(M2C_UNK arg0, T_fn_8035E7B8_arg2 *arg1) {
+void fn_8035E888(M2C_UNK arg0, T_fn_8035E924_arg1 *arg1);
+void fn_8035E888(M2C_UNK arg0, T_fn_8035E924_arg1 *arg1) {
     void fn_8035E868(Obj804389C0 *, f32, f32, f32);
 
     fn_8035E868((void *)arg0, arg1->f0, arg1->f4, arg1->f8);
@@ -230,21 +224,21 @@ void fn_8035E8EC(Obj804389C0 *arg0) {
     arg0->fF4 = 1;
 }
 
-void fn_8035E924(s32 arg0, T_fn_8035E924_arg1 *arg1) {
+void fn_8035E924(Obj804389C0 *arg0, T_fn_8035E924_arg1 *arg1) {
     M2C_UNK fn_8035ECF4(Obj804389C0 *, f32, f32, f32, s32, s32);
 
-    fn_8035ECF4((Obj804389C0 *)arg0, arg1->f0, arg1->f4, arg1->f8, 1, 0);
+    fn_8035ECF4(arg0, arg1->f0, arg1->f4, arg1->f8, 1, 0);
 }
 
-void fn_8035E93C(s32 arg0, T_fn_8035E924_arg1 *arg1) {
+void fn_8035E93C(Obj804389C0 *arg0, T_fn_8035E924_arg1 *arg1) {
     M2C_UNK fn_8035ED58(Obj804389C0 *, f32, f32, f32, s32, s32);
 
-    fn_8035ED58((Obj804389C0 *)arg0, arg1->f0, arg1->f4, arg1->f8, 1, 0);
+    fn_8035ED58(arg0, arg1->f0, arg1->f4, arg1->f8, 1, 0);
 }
 
-void fn_8035E954(s32 arg0, T_fn_8035E924_arg1 *arg1) {
+void fn_8035E954(Obj804389C0 *arg0, T_fn_8035E924_arg1 *arg1) {
     M2C_UNK fn_8035ECF4(Obj804389C0 *, f32, f32, f32, s32, s32);
-    fn_8035ECF4((Obj804389C0 *)arg0, arg1->f0, arg1->f4, arg1->f8, 0, 1);
+    fn_8035ECF4(arg0, arg1->f0, arg1->f4, arg1->f8, 0, 1);
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
@@ -455,28 +449,29 @@ M2C_UNK fn_8035EE54(void *arg0) {
 
 M2C_UNK fn_8035EF20(void *arg0, u8 *arg1);
 M2C_UNK fn_8035EF20(void *arg0, u8 *arg1) {
+    Obj804389C0 *obj = (Obj804389C0 *)arg0;
     M2C_UNK fn_803A1358(void *);
     static const f32 pos[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     static const f32 dir[4] = {0.0f, 0.0f, -1.0f, 0.0f};
     static const f32 up[4] = {0.0f, 1.0f, 0.0f, 0.0f};
 
-    ((Obj804389C0 *)arg0)->f0 = 0x4D414348;
-    ((Obj804389C0 *)arg0)->fF4 = 1;
-    ((Obj804389C0 *)arg0)->fC0 = pos[0];
-    ((Obj804389C0 *)arg0)->fC4 = pos[1];
-    ((Obj804389C0 *)arg0)->fC8 = pos[2];
-    ((Obj804389C0 *)arg0)->fCC = pos[3];
-    ((Obj804389C0 *)arg0)->fD0 = dir[0];
-    ((Obj804389C0 *)arg0)->fD4 = dir[1];
-    ((Obj804389C0 *)arg0)->fD8 = dir[2];
-    ((Obj804389C0 *)arg0)->fDC = dir[3];
-    ((Obj804389C0 *)arg0)->fE0 = up[0];
-    ((Obj804389C0 *)arg0)->fE4 = up[1];
-    ((Obj804389C0 *)arg0)->fE8 = up[2];
-    ((Obj804389C0 *)arg0)->fEC = up[3];
-    ((Obj804389C0 *)arg0)->fF0 = 0;
+    obj->f0 = 0x4D414348;
+    obj->fF4 = 1;
+    obj->fC0 = pos[0];
+    obj->fC4 = pos[1];
+    obj->fC8 = pos[2];
+    obj->fCC = pos[3];
+    obj->fD0 = dir[0];
+    obj->fD4 = dir[1];
+    obj->fD8 = dir[2];
+    obj->fDC = dir[3];
+    obj->fE0 = up[0];
+    obj->fE4 = up[1];
+    obj->fE8 = up[2];
+    obj->fEC = up[3];
+    obj->fF0 = 0;
     fn_803A1358((u8 *) arg0 + 0x3C);
-    ((Obj804389C0 *)arg0)->f4 &= ~0x20000000;
+    obj->f4 &= ~0x20000000;
 }
 
 f32 fn_8035F118(void *arg0);

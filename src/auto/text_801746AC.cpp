@@ -15,18 +15,19 @@ typedef struct T_fn_80174CE8_result T_fn_80174CE8_result;
     struct T_lbl_8056FFBC_f68 *f68;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 
-#define T_lbl_8056FFBC_f68_MEMBERS \
-    u8 p0[0xF0]; \
-    s32 fF0; \
-    u8 pF4[0x144]; \
-    u8 *f238; \
-    u8 p23C[0x17C]; \
-    s32 f3B8; \
-    u8 p3BC[0x98]; \
-    s32 f454; \
-    u8 p458[0x14]; \
+typedef struct T_lbl_8056FFBC_f68 {
+    u8 p0[0xF0];
+    s32 fF0;
+    u8 pF4[0x5C];
+    u8 f150[0xE8];
+    u8 *f238;
+    u8 p23C[0x17C];
+    s32 f3B8;
+    u8 p3BC[0x98];
+    s32 f454;
+    u8 p458[0x14];
     void *f46C;
-struct T_lbl_8056FFBC_f68 { T_lbl_8056FFBC_f68_MEMBERS };
+} T_lbl_8056FFBC_f68;
 #define T_fn_80174CE8_result_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
@@ -82,7 +83,7 @@ void fn_801746AC(Obj804037E8 *arg0) {
     void *s;
     T_lbl_8056FFBC_f68 *g;
     u8 *base;
-    u8 *p;
+    Obj803EC338 *p;
     void *m;
     QuatA040 qa;
     QuatA040 qb;
@@ -96,10 +97,10 @@ void fn_801746AC(Obj804037E8 *arg0) {
     if (lbl_8056FFBC->f68->f3B8 == 3) {
         return;
     }
-    p = ((u8*)arg0->f50);
+    p = arg0->f50;
     base = lbl_8056FFBC->f68->f238 + 0x348;
     {
-        f32 *v = (f32 *)(((Obj803EC338 *)p)->fE8 ? p + 0x110 : p + 0x90);
+        f32 *v = (f32 *)(p->fE8 ? (u8 *)&p->f110 : (u8 *)&p->f90);
         arg0->fD0 = v[0];
         arg0->fD4 = v[1];
         arg0->fD8 = v[2];
@@ -112,16 +113,16 @@ void fn_801746AC(Obj804037E8 *arg0) {
         m = (u8 *)s + 0x150;
     } else {
         fn_801C8D28(g);
-        m = (u8 *)g + 0x150;
+        m = g->f150;
     }
     fn_8039E5C8((u8 *)arg0 + 0xE0, m, base + 0x10);
-    p = ((u8*)arg0->f50);
-    arg0->fC8 = fn_80377728(((Obj803EC338 *)p)->fE8 ? p + 0x100 : p + 0x50,
-                                               ((Obj803EC338 *)p)->fE8 ? p + 0x110 : p + 0x90);
+    p = arg0->f50;
+    arg0->fC8 = fn_80377728(p->fE8 ? (u8 *)&p->f100 : (u8 *)&p->f50,
+                                               p->fE8 ? (u8 *)&p->f110 : (u8 *)&p->f90);
     arg0->fCC = fn_80377728(base, base + 0x10);
-    p = ((u8*)arg0->f50);
-    fn_803A1240(&t1, ((Obj803EC338 *)p)->fE8 ? p + 0x100 : p + 0x50,
-                     ((Obj803EC338 *)p)->fE8 ? p + 0x110 : p + 0x90);
+    p = arg0->f50;
+    fn_803A1240(&t1, p->fE8 ? (u8 *)&p->f100 : (u8 *)&p->f50,
+                     p->fE8 ? (u8 *)&p->f110 : (u8 *)&p->f90);
     *(QuatA040Words *)&qa = *(QuatA040Words *)&t1;
     fn_803A1240(&t2, base, base + 0x10);
     *(QuatA040Words *)&qb = *(QuatA040Words *)&t2;
@@ -132,7 +133,7 @@ void fn_801746AC(Obj804037E8 *arg0) {
         m = (u8 *)s + 0x150;
     } else {
         fn_801C8D28(g);
-        m = (u8 *)g + 0x150;
+        m = (u8 *)&g->f150;
     }
     fn_8039E750(&qb, m, &qb);
     fn_80371F58((u8 *)arg0 + 0x98, &qa);
@@ -310,6 +311,8 @@ void fn_80174CD8(Obj804037E8 *arg0) {
 typedef struct T80174CE8_a {
     u8 p0[0x1B8];
     void *f1B8[1];
+    u8 p1BC[0x188];
+    s32 f344;
 } T80174CE8_a;
 void fn_80174CE8(void *arg0) {
 
@@ -331,7 +334,7 @@ void fn_80174CE8(void *arg0) {
     } else {
         owner = (T80174CE8_a *)obj->f1D4;
         if (owner != NULL) {
-            result = (T_fn_80174CE8_result *)(owner->f1B8[((S8019C7D0_f88_f80_f1D4 *)owner)->f344]);
+            result = (T_fn_80174CE8_result *)(owner->f1B8[owner->f344]);
         } else {
             result = (T_fn_80174CE8_result *)NULL;
         }

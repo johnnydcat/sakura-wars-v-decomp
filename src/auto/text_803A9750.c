@@ -158,23 +158,24 @@ s32 fn_803A9860(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
 }
 
 s32 fn_803A9AE4(s32 arg0, s32 arg1, const void *arg2, u8 *arg3) {
+    T_fn_803A9AE4_arg2 *obj = (T_fn_803A9AE4_arg2 *)arg2;
     s32 fn_803A9860(s32, s32, s32, u8 *);
-    u8 *p;
+    T_fn_803A9AE4_arg2_f8 *p;
     s32 i;
     s32 result;
     s32 v;
 
-    p = ((u8 *)((T_fn_803A9AE4_arg2 *)arg2)->f8);
-    ((T_fn_803A9AE4_arg2 *)arg2)->f7 = 0;
-    result = ((T_fn_803A9AE4_arg2 *)arg2)->f6;
-    for (i = 0; i < ((T_fn_803A9AE4_arg2 *)arg2)->f6; i++, p += 8) {
-        v = ((T_fn_803A9AE4_arg2_f8 *)p)->f4;
+    p = obj->f8;
+    obj->f7 = 0;
+    result = obj->f6;
+    for (i = 0; i < obj->f6; i++, p++) {
+        v = p->f4;
         if (v != 0) {
             result = i;
             if (fn_803A9860(arg0, arg1, v, arg3) == 0) {
                 return -1;
             }
-            ((T_fn_803A9AE4_arg2 *)arg2)->f7++;
+            obj->f7++;
         }
     }
     return result;
