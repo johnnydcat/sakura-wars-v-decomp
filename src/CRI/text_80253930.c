@@ -215,7 +215,7 @@ s32 MWSFSVR_MainThrdProc(s32 arg0) {
  sj=p->uni_sj;
  if(SJ_GetNumData(sj,1)<=3) {
  sj=p->uni_sj;
- SJ_PutChunk(sj,1,(SJCK *)&p->x530);
+ SJ_PutChunk(sj,1,&p->uni_ck);
  }
  }
  }
@@ -298,7 +298,7 @@ s32 MWSFSVR_DecodeServer(s32 arg0) {
     base = MWSFLIB_GetLibWorkPtr();
     if (((s32 (*)(void *))MWSFSVM_TestAndSet)(&base->svr_flg) != 1) return 0;
     w = (MWSFD_LIBWORK *)(MWSFLIB_GetLibWorkPtr());
-    cb = (void (*)(s32))w->pre_func;
+    cb = w->pre_func;
     cbarg = w->pre_obj;
     if (cb != NULL) cb(cbarg);
     found = 0;
@@ -312,12 +312,12 @@ s32 MWSFSVR_DecodeServer(s32 arg0) {
     w = (MWSFD_LIBWORK *)(MWSFLIB_GetLibWorkPtr());
     w->svr_flg = 0;
     w = (MWSFD_LIBWORK *)(MWSFLIB_GetLibWorkPtr());
-    cb = (void (*)(s32))w->post_func;
+    cb = w->post_func;
     cbarg = w->post_obj;
     if (cb != NULL) cb(cbarg);
     if (found != 1 && MWSFLIB_GetLibWorkPtr()->svr_bdr != 1) {
         w = (MWSFD_LIBWORK *)(MWSFLIB_GetLibWorkPtr());
-        cb = (void (*)(s32))w->idle_func;
+        cb = w->idle_func;
         cbarg = w->idle_obj;
         if (cb != NULL) cb(cbarg);
     }

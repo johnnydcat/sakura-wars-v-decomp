@@ -4,34 +4,6 @@
 #include "cri/sj.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8028AAD4: first parameter of criProcess8026E334 */
-/* S80289258: first parameter of ROFS_Seek, ROFS_Tell (merged) */
-#define S80289258_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    s32 f18; \
-    u8 p1C[0x18]; \
-    s16 f34;
-typedef struct S80289258 { S80289258_MEMBERS } S80289258;
-/* S8028ABDC: first parameter of fn_8028ABDC, fn_8028AC9C, fn_8028AD0C, RFHN_GetStatG, ROFS_GetNumTr, RFHN_IsAvailableRetryG (merged) */
-#define S8028ABDC_MEMBERS \
-    u32 f0; \
-    s32 f4; \
-    struct RFMAI_WORK *f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14; \
-    u32 f18; \
-    s32 *f1C; \
-    s32 f20; \
-    s32 f24; \
-    s32 f28; \
-    s32 f2C; \
-    s32 f30; \
-    s16 f34; \
-    s16 f36; \
-    s16 f38; \
-    s16 f3A;
-typedef struct S8028ABDC { S8028ABDC_MEMBERS } S8028ABDC;
 /* S8028AD60: first parameter of fn_8028AD60 */
 #define S8028AD60_MEMBERS \
     s32 f0; \
@@ -39,31 +11,6 @@ typedef struct S8028ABDC { S8028ABDC_MEMBERS } S8028ABDC;
     s32 f8;
 typedef struct S8028AD60 { S8028AD60_MEMBERS } S8028AD60;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8028B088_arg0 T_fn_8028B088_arg0;
-typedef struct T_fn_8028B088_arg0_f1C T_fn_8028B088_arg0_f1C;
-#define T_fn_8028B088_arg0_MEMBERS \
-    u8 p0[0x8]; \
-    struct RFMAI_WORK *f8; \
-    u8 pC[0x4]; \
-    s32 f10; \
-    s32 f14; \
-    s32 f18; \
-    struct T_fn_8028B088_arg0_f1C *f1C; \
-    s32 f20; \
-    s32 f24; \
-    s32 f28; \
-    s32 f2C; \
-    s32 f30; \
-    s16 f34; \
-    s16 f36; \
-    s16 f38;
-struct T_fn_8028B088_arg0 { T_fn_8028B088_arg0_MEMBERS };
-#define T_fn_8028B088_arg0_f1C_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    u8 p8[0xC]; \
-    s16 f14;
-struct T_fn_8028B088_arg0_f1C { T_fn_8028B088_arg0_f1C_MEMBERS };
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
@@ -99,7 +46,7 @@ s32 fn_8028AAD4(RFHN_OBJ *arg0) {
     fn_8028E498();
     do {
         RFPFS_IF *obj = arg0->work->pfsif;
-        ((void (*)(RFPFS_IF *))obj->ExecServer)(obj);
+        obj->ExecServer(obj);
         fn_8028B868();
         fn_80291BC4();
         if (arg0 == NULL) {
@@ -123,11 +70,11 @@ s32 fn_8028AAD4(RFHN_OBJ *arg0) {
         default:
             return -0x3E8;
         }
-    } while (fn_8028E4E0(*((s32 *)arg0->vol)) == 1);
+    } while (fn_8028E4E0(arg0->vol->x00) == 1);
     return -0xC9;
 }
 
-void fn_8028ABDC(S8028ABDC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 *arg6) {
+void fn_8028ABDC(RFHN_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, RFMAI_VOL *arg6) {
     void fn_80290094(s32, s32, s32 *, s32 *);
     s32 spC;
     s32 sp8;
@@ -135,48 +82,48 @@ void fn_8028ABDC(S8028ABDC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
 
     fn_80290094(arg4, arg5, &spC, &sp8);
     if (arg0 != NULL) {
-        arg0->f34 = 1;
-        arg0->fC = arg1;
-        arg0->f10 = arg2;
-        arg0->f14 = 0;
+        arg0->used = 1;
+        arg0->x0C = arg1;
+        arg0->fsct = arg2;
+        arg0->pos = 0;
         size = sp8;
-        arg0->f0 = size;
-        arg0->f4 = spC;
-        arg0->f18 = (size + 0x7FF) >> 11;
-        arg0->f1C = arg6;
-        arg0->f20 = 0;
-        arg0->f24 = 0;
-        arg0->f28 = 0;
-        arg0->f2C = 0;
-        arg0->f30 = 0;
-        arg0->f36 = 0;
-        arg0->f38 = 0;
-        arg0->f3A = 0;
+        arg0->fsize = size;
+        arg0->x04 = spC;
+        arg0->nsct = (size + 0x7FF) >> 11;
+        arg0->vol = arg6;
+        arg0->rqsct = 0;
+        arg0->trsct = 0;
+        arg0->trbyte = 0;
+        arg0->rdsct = 0;
+        arg0->buf = 0;
+        arg0->stat = 0;
+        arg0->x38 = 0;
+        arg0->x3A = 0;
     }
 }
 
-void *fn_8028AC9C(S8028ABDC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 *arg6) {
+void *fn_8028AC9C(RFHN_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, RFMAI_VOL *arg6) {
     void fn_8028ABDC();
 
     if (arg0 == NULL || arg6 == NULL) {
         return NULL;
     }
-    if (arg0->f34 != 0) {
+    if (arg0->used != 0) {
         return NULL;
     }
-    if (*arg6 == 0) {
+    if (arg6->x00 == 0) {
         return NULL;
     }
     fn_8028ABDC(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
     return arg0;
 }
 
-void *fn_8028AD0C(S8028ABDC *arg0, s32 arg1, s32 arg2, s64 arg3, void *arg4) {
+void *fn_8028AD0C(RFHN_OBJ *arg0, s32 arg1, s32 arg2, s64 arg3, void *arg4) {
     void fn_8028ABDC();
     if (arg0 == NULL) {
         return NULL;
     }
-    if ((s16) arg0->f36 == 1) {
+    if ((s16) arg0->stat == 1) {
         return NULL;
     }
     fn_8028ABDC();
@@ -214,7 +161,7 @@ s32 fn_8028ADD4(RFHN_OBJ *arg0, u32 arg1) {
     }
     owner = arg0->work;
     count = owner->nhn;
-    entry = (RFHN_OBJ *)((u8 *)owner + 0x108C);
+    entry = owner->hntbl;
     for (i = 0; i < count; i++) {
         if (entry->stat == 1) {
             p = entry->vol;
@@ -251,30 +198,30 @@ void fn_8028AE84(RFHN_OBJ *arg0) {
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 ROFS_Seek(S80289258 *arg0,s32 arg1,s32 arg2) {
+s32 ROFS_Seek(RFHN_OBJ *arg0,s32 arg1,s32 arg2) {
  s32 size;
  void fn_8028FE80(void);
  s32 fn_8028FD98(con32,s32);
  extern const char lbl_803D28B0[];
  fn_8028FE80();
  if(!arg0) return fn_8028FD98(lbl_803D28B0,0x12E,lbl_803D28B0+0x18,0,-101);
- if(arg0->f34!=1) return fn_8028FD98(lbl_803D28B0,0x131,lbl_803D28B0+0x18,0,-101);
- size=arg0->f18;
+ if(arg0->used!=1) return fn_8028FD98(lbl_803D28B0,0x131,lbl_803D28B0+0x18,0,-101);
+ size=arg0->nsct;
  if(arg2==0) goto zero; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
  if(arg2==1) goto current;
  if(arg2==2) goto end;
  goto invalid;
  zero: arg1=arg1; goto bounds; /* optimizer-off code: the self-assign keeps case 0 a block of its own (the target has a dead b); switch and if-chain forms differ */
- current: arg1=arg0->f14+arg1; goto bounds;
+ current: arg1=arg0->pos+arg1; goto bounds;
  end: arg1=size+arg1; goto bounds;
  invalid: return fn_8028FD98(lbl_803D28B0,0x144,lbl_803D28B0+0x18,0,-205);
  bounds:
  if(arg1<0 || arg1>size) return fn_8028FD98(lbl_803D28B0,0x149,lbl_803D28B0+0x18,0,-205);
- arg0->f14=arg1; return arg1;
+ arg0->pos=arg1; return arg1;
 }
 #pragma global_optimizer reset
 
-s32 ROFS_Tell(S80289258 *arg0) {
+s32 ROFS_Tell(RFHN_OBJ *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_8028FE80();
     extern const char lbl_803D28B0[];
@@ -283,27 +230,27 @@ s32 ROFS_Tell(S80289258 *arg0) {
     if (arg0 == NULL) {
         return fn_8028FD98(lbl_803D28B0, 0x15C, lbl_803D28B0 + 0x22, 0, -0x65);
     }
-    if (arg0->f34 != 1) {
+    if (arg0->used != 1) {
         return fn_8028FD98(lbl_803D28B0, 0x15F, lbl_803D28B0 + 0x22, 0, -0x65);
     }
-    return arg0->f14;
+    return arg0->pos;
 }
 
 s32 RFHN_ReqRdG(void *h, s32 arg1, s32 arg2) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D28B0[];
-    T_fn_8028B088_arg0 *arg0 = (void *)h;
-    T_fn_8028B088_arg0_f1C *f;
+    RFHN_OBJ *arg0 = h;
+    RFMAI_VOL *f;
     s32 cur, end, ret;
     s32 busy;
 
     if (arg0 == NULL) {
         return fn_8028FD98(lbl_803D28B0, 0x16F, lbl_803D28B0 + 0x2C, 0, -0x65);
     }
-    if (arg0->f34 != 1) {
+    if (arg0->used != 1) {
         return fn_8028FD98(lbl_803D28B0, 0x172, lbl_803D28B0 + 0x2C, 0, -0x65);
     }
-    if (arg0->f36 == 1) {
+    if (arg0->stat == 1) {
         return -0xC8;
     }
     if (arg0 == NULL) {
@@ -315,10 +262,10 @@ s32 RFHN_ReqRdG(void *h, s32 arg1, s32 arg2) {
         RFMAI_VOL *p;
         s32 count;
         s32 i;
-        key = *((u32 *)arg0->f1C);
-        owner = arg0->f8;
+        key = arg0->vol->x00;
+        owner = arg0->work;
         count = owner->nhn;
-        entry = (RFHN_OBJ *)((u8 *)owner + 0x108C);
+        entry = owner->hntbl;
         for (i = 0; i < count; i++) {
             if (entry->stat == 1) {
                 p = entry->vol;
@@ -338,41 +285,41 @@ done:
     if (busy == 1) {
         return -0xC8;
     }
-    f = arg0->f1C;
+    f = arg0->vol;
     if (f == NULL) {
         return fn_8028FD98(lbl_803D28B0, 0x17F, lbl_803D28B0 + 0x2C, 0, -0x65);
     }
-    if (f->f14 > 0) {
+    if (f->x14 > 0) {
         return -0xC8;
     }
-    cur = arg0->f10 + arg0->f14;
-    end = arg0->f10 + arg0->f18;
+    cur = arg0->fsct + arg0->pos;
+    end = arg0->fsct + arg0->nsct;
     if (cur >= end) {
-        arg0->f38 = 1;
+        arg0->x38 = 1;
         return 0;
     }
     if (cur + arg1 > end) {
         arg1 = end - cur;
     }
     if (arg1 <= 0) {
-        arg0->f38 = 1;
+        arg0->x38 = 1;
         return 0;
     }
-    ret = ((s32 (*)(s32, s32, s32, s32, s32))arg0->f8->pfsif->x30)(
-        f->f4, f->f0, cur, arg1, arg2);
+    ret = arg0->work->pfsif->x30(
+        f->x04, f->x00, cur, arg1, arg2);
     if (ret < 0) {
         return -0xC8;
     }
     if (ret != 0) {
-        arg0->f20 = arg1;
-        arg0->f38 = 2;
-        arg0->f36 = 1;
-        arg0->f24 = 0;
-        arg0->f28 = 0;
-        arg0->f2C = ret;
-        arg0->f30 = arg2;
+        arg0->rqsct = arg1;
+        arg0->x38 = 2;
+        arg0->stat = 1;
+        arg0->trsct = 0;
+        arg0->trbyte = 0;
+        arg0->rdsct = ret;
+        arg0->buf = arg2;
     } else {
-        arg0->f38 = 1;
+        arg0->x38 = 1;
     }
     if (ret != 0) {
         return ret;
@@ -380,7 +327,7 @@ done:
     return -0xCC;
 }
 
-s32 RFHN_GetStatG(S8028ABDC *arg0) {
+s32 RFHN_GetStatG(RFHN_OBJ *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D28B0[];
 
@@ -388,14 +335,14 @@ s32 RFHN_GetStatG(S8028ABDC *arg0) {
         fn_8028FD98(lbl_803D28B0, 0x1CF, lbl_803D28B0 + 0xA, 0, -0x65);
         return 3;
     }
-    if (arg0->f34 == 0) {
+    if (arg0->used == 0) {
         fn_8028FD98(lbl_803D28B0, 0x1D3, lbl_803D28B0 + 0xA, 0, -0x65);
         return 3;
     }
-    return arg0->f38;
+    return arg0->x38;
 }
 
-s32 ROFS_GetNumTr(S8028ABDC *arg0) {
+s32 ROFS_GetNumTr(RFHN_OBJ *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_8028FE80();
     extern const char lbl_803D28B0[];
@@ -404,10 +351,10 @@ s32 ROFS_GetNumTr(S8028ABDC *arg0) {
     if (arg0 == NULL) {
         return fn_8028FD98(lbl_803D28B0, 0x1E5, lbl_803D28B0 + 0x38, 0, -0x65);
     }
-    if (arg0->f34 == 0) {
+    if (arg0->used == 0) {
         return fn_8028FD98(lbl_803D28B0, 0x1E8, lbl_803D28B0 + 0x38, 0, -0x65);
     }
-    return arg0->f28 + (arg0->f24 << 11);
+    return arg0->trbyte + (arg0->trsct << 11);
 }
 
 M2C_UNK RFHN_StopTrG(RFHN_OBJ *arg0);
@@ -417,7 +364,7 @@ void fn_8028FD70(void *);
 void fn_8028FD84(void *);
 s32 fn_8028FD98(const char *,s32,const char *,s32,s32);
 extern const char lbl_803D28B0[];
-s32 *data;
+RFMAI_VOL *data;
 RFPFS_IF *table;
 if(arg0==0) { fn_8028FD98(lbl_803D28B0,0x228,lbl_803D28B0+0x82,0,-101); return; }
 if(arg0->used==0) { fn_8028FD98(lbl_803D28B0,0x22C,lbl_803D28B0+0x82,0,-101); return; }
@@ -425,14 +372,14 @@ if(arg0->vol==0) { fn_8028FD98(lbl_803D28B0,0x230,lbl_803D28B0+0x82,0,-101); ret
 if(arg0->x38!=2) { arg0->x38=0; return; }
 if(arg0->stat!=1) { arg0->stat=2; return; }
 fn_8028FD70(arg0);
-data=(s32 *)arg0->vol;
+data=arg0->vol;
 table=arg0->work->pfsif;
-((void (*)(s32, RFPFS_IF *, s32 *))table->StopTr)(*data,table,data);
+table->StopTr(data->x00,table,data);
 arg0->stat=2;
 fn_8028FD84(arg0);
 }
 
-s32 RFHN_IsAvailableRetryG(S8028ABDC *arg0) {
+s32 RFHN_IsAvailableRetryG(RFHN_OBJ *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D28B0[];
     RFPFS_IF *temp;
@@ -441,12 +388,12 @@ s32 RFHN_IsAvailableRetryG(S8028ABDC *arg0) {
         fn_8028FD98(lbl_803D28B0, 0x24D, lbl_803D28B0 + 0x8F, 0, -0x65);
         return 0;
     }
-    if (arg0->f34 != 1) {
+    if (arg0->used != 1) {
         fn_8028FD98(lbl_803D28B0, 0x252, lbl_803D28B0 + 0x8F, 0, -0x65);
         return 0;
     }
-    temp = arg0->f8->pfsif;
-    return ((s32 (*)(s32, RFPFS_IF *))temp->x3C)(*arg0->f1C, temp);
+    temp = arg0->work->pfsif;
+    return temp->x3C(arg0->vol->x00, temp);
 }
 
 void fn_8028B868(void);

@@ -3,79 +3,8 @@
 #include "cri/sfd.h"
 #include "cri/sj.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_criProcess8026E334_80280634: first parameter of criProcess8026E334, fn_80280898, fn_80280A64 (merged: same object) */
-#define S_criProcess8026E334_80280634_MEMBERS \
-    u8 p0[0x9C8]; \
-    s64 f9C8; \
-    s64 f9D0; \
-    u8 p9D8[0x8]; \
-    s64 f9E0; \
-    s64 f9E8; \
-    u8 p9F0[0x1D0]; \
-    s32 fBC0; \
-    s32 fBC4; \
-    u8 pBC8[0x83C]; \
-    s32 f1404; \
-    s32 f1408; \
-    u8 p140C[0x6C]; \
-    s32 f1478; \
-    s32 f147C; \
-    u8 p1480[0x6C]; \
-    s32 f14EC; \
-    s32 f14F0; \
-    u8 p14F4[0x6C]; \
-    s32 f1560; \
-    s32 f1564; \
-    u8 p1568[0x6C]; \
-    s32 f15D4; \
-    s32 f15D8; \
-    u8 p15DC[0x6C]; \
-    s32 f1648; \
-    s32 f164C; \
-    u8 p1650[0x6C]; \
-    s32 f16BC; \
-    s32 f16C0; \
-    u8 p16C4[0x6C]; \
-    s32 f1730; \
-    s32 f1734; \
-    u8 p1738[0x8B4]; \
-    s32 f1FEC; \
-    u8 p1FF0[0x3C]; \
-    s32 f202C; \
-    s32 f2030; \
-    s32 f2034; \
-    s32 f2038; \
-    u8 p203C[0x34]; \
-    s32 f2070; \
-    s32 f2074; \
-    u8 p2078[0x34]; \
-    struct Obj803D1C28_f20AC *f20AC; \
-    u8 p20B0[0x4]; \
-    s32 f20B4; \
-    s32 f20B8; \
-    u8 p20BC[0x3C]; \
-    s32 f20F8; \
-    s32 f20FC; \
-    u8 p2100[0x3C]; \
-    s32 f213C; \
-    s32 f2140; \
-    u8 p2144[0x3C]; \
-    s32 f2180; \
-    u8 p2184[0x40]; \
-    s32 f21C4; \
-    u8 p21C8[0x40]; \
-    s32 f2208;
-typedef struct S_criProcess8026E334_80280634 { S_criProcess8026E334_80280634_MEMBERS } S_criProcess8026E334_80280634;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803D1C28_f20AC Obj803D1C28_f20AC;
-
 typedef struct T_fn_802807A4_src T_fn_802807A4_src;
-#define Obj803D1C28_f20AC_MEMBERS \
-    void *f0; \
-    void *f4; \
-    u8 p8[0x3C]; \
-    s32 f44;
-struct Obj803D1C28_f20AC { Obj803D1C28_f20AC_MEMBERS };
 
 #define T_fn_802807A4_src_MEMBERS \
     u8 p0[0x4]; \
@@ -155,7 +84,7 @@ loop_1:
 }
 
 s32 fn_802807A4(s32 arg0, s32 *arg1, s32 **arg2) {
-s32 fn_80280898(S_criProcess8026E334_80280634 *, T_fn_802807A4_src *);
+s32 fn_80280898(SFD_OBJ *, T_fn_802807A4_src *);
 s32 SFLIB_SetErr(s32,s32);
 s32 *src;
 s32 *base=*arg2;
@@ -174,82 +103,82 @@ if(fn_80280898((void*)arg0,(T_fn_802807A4_src *)(base))!=0) return SFLIB_SetErr(
 return 0;
 }
 
-s32 fn_80280898(S_criProcess8026E334_80280634 *arg0,T_fn_802807A4_src *arg1);
+s32 fn_80280898(SFD_OBJ *arg0,T_fn_802807A4_src *arg1);
 
-s32 fn_80280898(S_criProcess8026E334_80280634 *arg0,T_fn_802807A4_src *arg1) {
-void fn_80280A64(S_criProcess8026E334_80280634 *,T_fn_802807A4_src *);
+s32 fn_80280898(SFD_OBJ *arg0,T_fn_802807A4_src *arg1) {
+void fn_80280A64(SFD_OBJ *,T_fn_802807A4_src *);
 if(arg1->f4) {
-arg0->f1FEC=0;
-arg0->f1404=0;
+arg0->tr[0].bufout=0;
+arg0->stm[0].u.x.f4C=0;
 fn_80280A64((void*)arg0,arg1);
 } else if(arg1->f8) {
-arg0->f1FEC=1;
-arg0->f1478=0;
-arg0->f147C=2;
-arg0->f2070=1;
-arg0->f2074=3;
-arg0->f1560=2;
+arg0->tr[0].bufout=1;
+arg0->stm[1].u.x.f4C=0;
+arg0->stm[1].u.x.f50=2;
+arg0->tr[2].bufin=1;
+arg0->tr[2].bufout=3;
+arg0->stm[3].u.x.f4C=2;
 if(arg1->f10) {
-arg0->f1564=4;
-arg0->f20F8=3;
-arg0->f20FC=5;
-arg0->f1648=4;
-arg0->f164C=6;
-arg0->f2180=5;
+arg0->stm[3].u.x.f50=4;
+arg0->tr[4].bufin=3;
+arg0->tr[4].bufout=5;
+arg0->stm[5].u.x.f4C=4;
+arg0->stm[5].u.x.f50=6;
+arg0->tr[6].bufin=5;
 } else {
-arg0->f1564=6;
-arg0->f2180=3;
+arg0->stm[3].u.x.f50=6;
+arg0->tr[6].bufin=3;
 }
 SFSET_SetCond((s32)arg0,6,0);
-arg0->fBC4=0;
+arg0->cond_def[6]=0;
 } else if(arg1->fC) {
-arg0->f1FEC=2;
-arg0->f14EC=0;
-arg0->f14F0=3;
-arg0->f20B4=2;
-arg0->f20B8=4;
-arg0->f15D4=3;
+arg0->tr[0].bufout=2;
+arg0->stm[2].u.x.f4C=0;
+arg0->stm[2].u.x.f50=3;
+arg0->tr[3].bufin=2;
+arg0->tr[3].bufout=4;
+arg0->stm[4].u.x.f4C=3;
 if(arg1->f14) {
-arg0->f15D8=5;
-arg0->f213C=4;
-arg0->f2140=6;
-arg0->f16BC=5;
-arg0->f16C0=7;
-arg0->f21C4=6;
+arg0->stm[4].u.x.f50=5;
+arg0->tr[5].bufin=4;
+arg0->tr[5].bufout=6;
+arg0->stm[6].u.x.f4C=5;
+arg0->stm[6].u.x.f50=7;
+arg0->tr[7].bufin=6;
 } else {
-arg0->f15D8=7;
-arg0->f21C4=4;
+arg0->stm[4].u.x.f50=7;
+arg0->tr[7].bufin=4;
 }
 SFSET_SetCond((s32)arg0,5,0);
-arg0->fBC0=0;
+arg0->cond_def[5]=0;
 } else if(arg1->f20) {
-arg0->f1FEC=7;
-arg0->f1730=0;
-arg0->f1734=8;
-arg0->f2208=7;
+arg0->tr[0].bufout=7;
+arg0->stm[7].u.x.f4C=0;
+arg0->stm[7].u.x.f50=8;
+arg0->tr[8].bufin=7;
 SFSET_SetCond((s32)arg0,6,0);
 SFSET_SetCond((s32)arg0,5,0);
-arg0->fBC4=0;
-arg0->fBC0=0;
+arg0->cond_def[6]=0;
+arg0->cond_def[5]=0;
 } else return -1;
 return 0;
 }
 
-void fn_80280A64(S_criProcess8026E334_80280634 *arg0, T_fn_802807A4_src *arg1);
+void fn_80280A64(SFD_OBJ *arg0, T_fn_802807A4_src *arg1);
 
-void fn_80280A64(S_criProcess8026E334_80280634 *arg0, T_fn_802807A4_src *arg1) {
-arg0->f1408=1; arg0->f202C=0;
+void fn_80280A64(SFD_OBJ *arg0, T_fn_802807A4_src *arg1) {
+arg0->stm[0].u.x.f50=1; arg0->tr[1].bufin=0;
 if(arg1->f8) {
-arg0->f2030=1; arg0->f1478=1; arg0->f147C=2; arg0->f2070=1; arg0->f2074=3; arg0->f1560=2;
-if(arg1->f10) { arg0->f1564=4; arg0->f20F8=3; arg0->f20FC=5; arg0->f1648=4; arg0->f164C=6; arg0->f2180=5; }
-else {arg0->f1564=6;arg0->f2180=3;}
-} else { SFSET_SetCond((s32)arg0,5,0); arg0->fBC0=0; }
+arg0->tr[1].bufout=1; arg0->stm[1].u.x.f4C=1; arg0->stm[1].u.x.f50=2; arg0->tr[2].bufin=1; arg0->tr[2].bufout=3; arg0->stm[3].u.x.f4C=2;
+if(arg1->f10) { arg0->stm[3].u.x.f50=4; arg0->tr[4].bufin=3; arg0->tr[4].bufout=5; arg0->stm[5].u.x.f4C=4; arg0->stm[5].u.x.f50=6; arg0->tr[6].bufin=5; }
+else {arg0->stm[3].u.x.f50=6;arg0->tr[6].bufin=3;}
+} else { SFSET_SetCond((s32)arg0,5,0); arg0->cond_def[5]=0; }
 if(arg1->fC) {
-arg0->f2034=2;arg0->f14EC=1;arg0->f14F0=3;arg0->f20B4=2;arg0->f20B8=4;arg0->f15D4=3;
-if(arg1->f14) {arg0->f15D8=5;arg0->f213C=4;arg0->f2140=6;arg0->f16BC=5;arg0->f16C0=7;arg0->f21C4=6;}
-else {arg0->f15D8=7;arg0->f21C4=4;}
-} else {SFSET_SetCond((s32)arg0,6,0);arg0->fBC4=0;}
-if(arg1->f20) {arg0->f2038=7;arg0->f1730=1;arg0->f1734=8;arg0->f2208=7;}
+arg0->tr[1].bufout2=2;arg0->stm[2].u.x.f4C=1;arg0->stm[2].u.x.f50=3;arg0->tr[3].bufin=2;arg0->tr[3].bufout=4;arg0->stm[4].u.x.f4C=3;
+if(arg1->f14) {arg0->stm[4].u.x.f50=5;arg0->tr[5].bufin=4;arg0->tr[5].bufout=6;arg0->stm[6].u.x.f4C=5;arg0->stm[6].u.x.f50=7;arg0->tr[7].bufin=6;}
+else {arg0->stm[4].u.x.f50=7;arg0->tr[7].bufin=4;}
+} else {SFSET_SetCond((s32)arg0,6,0);arg0->cond_def[6]=0;}
+if(arg1->f20) {arg0->tr[1].bufout3=7;arg0->stm[7].u.x.f4C=1;arg0->stm[7].u.x.f50=8;arg0->tr[8].bufin=7;}
 }
 
 s32 fn_80280BE8(SFD_OBJ *arg0, s32 arg1) {

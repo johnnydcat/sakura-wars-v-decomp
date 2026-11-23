@@ -5,28 +5,11 @@
 #include "cls/S8024EBDC.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8024EB04: first parameter of criProcess8026E334 */
-/* S8024EC00: first parameter of fn_8024EC00 */
-#define S8024EC00_MEMBERS \
-    u8 p0[0x28]; \
-    s32 f28; \
-    u8 p2C[0x498]; \
-    s32 f4C4; \
-    s32 f4C8;
-typedef struct S8024EC00 { S8024EC00_MEMBERS } S8024EC00;
-/* S8024EFDC_p: first parameter of pointer type inferred from use (tinf): fn_8024EFDC:p, pointer type inferred from use (tinf): fn_8024F338:p */
-#define S8024EFDC_p_MEMBERS \
-    u8 p0[0xE0]; \
-    s32 fE0; \
-    u8 pE4[0x14]; \
-    s32 fF8; \
-    u8 pFC[0x8]; \
-    s32 f104;
-typedef struct S8024EFDC_p { S8024EFDC_p_MEMBERS } S8024EFDC_p;
 /* S_criProcess8026E334_vt: pointer type inferred from use (tinf): criProcess8026E334:vt, criProcess8026E334:vt2, criUpdate8026E334:vt */
 
 M2C_UNK memcpy();
 
-s32 SJRBF_Create(s32, s32, s32);
+SJ SJRBF_Create(s32, s32, s32);
 
 M2C_UNK MWSFSVM_Error(s32, ...);
 
@@ -95,15 +78,15 @@ s32 fn_8024EBDC(S8024EBDC *arg0) {
     return 0;
 }
 
-s32 fn_8024EC00(S8024EC00 *arg0) {
+SJ fn_8024EC00(MWPLY_OBJ *arg0) {
     extern s8 lbl_803CF0A8[];
     M2C_UNK MWSFSVM_Error(s32, ...);
     M2C_UNK mwSfdDestroy(void *);
     s32 temp_r0;
     s32 var_r0;
-    s32 var_r3;
+    SJ var_r3;
 
-    temp_r0 = arg0->f28;
+    temp_r0 = arg0->prm.compo;
     if (temp_r0 == 0 || temp_r0 == 0x101) {
         var_r0 = 1;
     } else {
@@ -112,7 +95,7 @@ s32 fn_8024EC00(S8024EC00 *arg0) {
     if (var_r0 != 1) {
         return 0;
     }
-    var_r3 = SJRBF_Create(arg0->f4C4, arg0->f4C8, 0);
+    var_r3 = SJRBF_Create(arg0->x4C4, arg0->x4C8, 0);
     if (var_r3 == 0) {
         MWSFSVM_Error((s32)(lbl_803CF0A8 + 0x362));
         mwSfdDestroy(arg0);
@@ -178,7 +161,7 @@ void fn_8024ED78(MWPLY_OBJ *arg0) {
     s32 temp_r0;
     void *temp_r31;
 
-    if ((s32)arg0->x4C0 != 0) {
+    if (arg0->x4C0 != 0) {
         fn_8024EE30(arg0);
         temp_r0 = arg0->x4DC;
         temp_r31 = arg0->sfx;
@@ -231,7 +214,7 @@ void fn_8024EFDC(MWPLY_OBJ *arg0,void *arg1,s32 *arg2,s32 *arg3) {
 extern s8 lbl_803CF0A8[];
 M2C_UNK fn_802868F8();
 void fn_802869A4(void*,s32*,s32*); void fn_802869D4(); s32 fn_8028910C(void*,s32);
-s32 *a=arg1; s32 data[38],x,y; s32 v; s32 *q; S8024EFDC_p *p; void *handle=arg0->sfx;
+s32 *a=arg1; s32 data[38],x,y; s32 v; s32 *q; MWSFD_SFHREC *p; void *handle=arg0->sfx;
 memset(data,0,0x98);
 switch(a[2]){case 1:v=1;break;case 2:v=2;break;case 3:v=3;break;default:MWSFSVM_Error((s32)lbl_803CF0A8);v=3;break;}
 data[0]=v;fn_8024EA40(arg0,arg1,data);data[19]=a[15];
@@ -243,14 +226,14 @@ data[26]=arg0->xB0;data[27]=arg0->xB4;data[28]=arg0->xB8;
 v=1;switch(arg0->chromapos_h){case 0:v=0;break;case 1:v=1;break;default:MWSFSVM_Error((s32)(lbl_803CF0A8+0x6E));break;}data[29]=v;
 v=1;switch(arg0->chromapos_v){case 0:v=0;break;case 1:v=1;break;default:MWSFSVM_Error((s32)(lbl_803CF0A8+0x6E));break;}data[30]=v;
 data[34]=a[40];data[35]=a[41];
-p=(S8024EFDC_p *)((u8*)arg0+(a[14]%8)*56);
-if(p->fE0!=1)v=0;else v=p->fF8;
+p=&arg0->sfh[a[14]%8];
+if(p->valid!=1)v=0;else v=p->x18;
 v=v==1;if(a[40])v=fn_8028910C((void*)a[40],a[41])==1;data[36]=v;
-p=(S8024EFDC_p *)((u8*)arg0+(a[14]%8)*56);
-if(p->fE0!=1)v=17;else v=p->f104;data[37]=v;
+p=&arg0->sfh[a[14]%8];
+if(p->valid!=1)v=17;else v=p->compo;data[37]=v;
 v=arg0->compo_fix;
-if(v==0){p=(S8024EFDC_p *)((u8*)arg0+(a[14]%8)*56);
-if(p->fE0!=1)v=17;else v=p->f104;
+if(v==0){p=&arg0->sfh[a[14]%8];
+if(p->valid!=1)v=17;else v=p->compo;
 if(v!=-1){arg0->compo=v;q=(s32*)(&arg0->compo);}else{arg0->compo=17;q=(s32*)(&arg0->compo);}v=*q;
 }
 fn_802868F8((s32)arg0->sfx,v);
@@ -264,7 +247,7 @@ void fn_80286FCC(void*,s32);
 void sfxcnv_ChkCompoByCbFunc(void*,void*,void*);
 M2C_UNK fn_802868F8();
 void fn_802869A4(void*,s32*,s32*); void fn_802869D4(); s32 fn_8028910C(void*,s32);
-s32 *a=(s32*)arg1; s32 data[38],output[26],y,x; s32 v; s32 *q; S8024EFDC_p *p; s32 start,size; void *handle;
+s32 *a=(s32*)arg1; s32 data[38],output[26],y,x; s32 v; s32 *q; MWSFD_SFHREC *p; s32 start,size; void *handle;
 size=a[4]; start=a[3]; handle=arg0->sfx;
 memset(data,0,0x98);
 switch(a[2]){case 1:v=1;break;case 2:v=2;break;case 3:v=3;break;default:MWSFSVM_Error((s32)lbl_803CF0A8);v=3;break;}
@@ -277,14 +260,14 @@ data[26]=arg0->xB0;data[27]=arg0->xB4;data[28]=arg0->xB8;
 v=1;switch(arg0->chromapos_h){case 0:v=0;break;case 1:v=1;break;default:MWSFSVM_Error((s32)(lbl_803CF0A8+0x6E));break;}data[29]=v;
 v=1;switch(arg0->chromapos_v){case 0:v=0;break;case 1:v=1;break;default:MWSFSVM_Error((s32)(lbl_803CF0A8+0x6E));break;}data[30]=v;
 data[34]=a[40];data[35]=a[41];
-p=(S8024EFDC_p *)((u8*)arg0+(a[14]%8)*56);
-if(p->fE0!=1)v=0;else v=p->fF8;
+p=&arg0->sfh[a[14]%8];
+if(p->valid!=1)v=0;else v=p->x18;
 v=v==1;if(a[40])v=fn_8028910C((void*)a[40],a[41])==1;data[36]=v;
-p=(S8024EFDC_p *)((u8*)arg0+(a[14]%8)*56);
-if(p->fE0!=1)v=17;else v=p->f104;data[37]=v;
+p=&arg0->sfh[a[14]%8];
+if(p->valid!=1)v=17;else v=p->compo;data[37]=v;
 v=arg0->compo_fix;
-if(v==0){p=(S8024EFDC_p *)((u8*)arg0+(a[14]%8)*56);
-if(p->fE0!=1)v=17;else v=p->f104;
+if(v==0){p=&arg0->sfh[a[14]%8];
+if(p->valid!=1)v=17;else v=p->compo;
 if(v!=-1){arg0->compo=v;q=(s32*)(&arg0->compo);}else{arg0->compo=17;q=(s32*)(&arg0->compo);}v=*q;
 }
 fn_802868F8((s32)arg0->sfx,v);

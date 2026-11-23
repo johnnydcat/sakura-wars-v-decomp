@@ -21,7 +21,6 @@ typedef struct S80273844 { S80273844_MEMBERS } S80273844;
     s32 *f2068;
 typedef struct S80274DF8 { S80274DF8_MEMBERS } S80274DF8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80272F88_channel T_fn_80272F88_channel;
 typedef struct T_fn_80273898_q T_fn_80273898_q;
 typedef struct T_fn_802739F4_state T_fn_802739F4_state;
 typedef struct T_fn_802739F4_obj T_fn_802739F4_obj;
@@ -29,10 +28,6 @@ typedef struct T_fn_802739F4_obj_f0 T_fn_802739F4_obj_f0;
 typedef struct T_fn_80273EA0_arg2 T_fn_80273EA0_arg2;
 typedef struct T_fn_80274FBC_temp_r8 T_fn_80274FBC_temp_r8;
 typedef struct T_fn_80274968_p T_fn_80274968_p;
-#define T_fn_80272F88_channel_MEMBERS \
-    u8 p0[0x13D4]; \
-    s32 f13D4;
-struct T_fn_80272F88_channel { T_fn_80272F88_channel_MEMBERS };
 #define T_fn_80273898_q_MEMBERS \
     u8 p0[0x13C8]; \
     s32 f13C8; \
@@ -241,7 +236,7 @@ s32 fn_80272F88(SFD_OBJ *p){
 extern SFD_TRACER *lbl_8047726C[];
 extern SFTRC_FN lbl_80414E88;
 s32 fn_802732B0(SFD_OBJ *);void fn_80274750(SFD_OBJ *,s32*,s32*);void fn_802747E8(u8*);void fn_8027488C(SFD_OBJ *);s32 fn_80280CC4(s32,s32);void SFSET_SetCond(s32,s32,s32);
-s32 a,b; T_fn_80272F88_channel *channel; s32 flags,result,limit,value; s32 *state; SFD_TRACER *obj;
+s32 a,b; SFD_STM *channel; s32 flags,result,limit,value; s32 *state; SFD_TRACER *obj;
 obj=lbl_8047726C[0];
 if(obj){lbl_80414E88.call.arg[0].val=p;obj->vtbl->Trace(obj,&lbl_80414E88.call);}
 flags=1;
@@ -257,9 +252,9 @@ if(p->tr[1].bufout2!=8)flags=fn_802709A0((s32)p,p->tr[1].bufout2);
 if(p->tr[1].bufout!=8)flags|=fn_802709A0((s32)p,p->tr[1].bufout);
 if(p->tr[1].bufout3!=8)flags|=fn_802709A0((s32)p,p->tr[1].bufout3);
 if(flags!=1 && fn_802709A0((s32)p,p->tr[1].bufin)==1){
-channel=(T_fn_80272F88_channel *)((u8*)p+p->tr[1].bufin*0x74);
+channel=&p->stm[p->tr[1].bufin];
 value=p->x8;limit=p->cond[22];
-if(value<=0)value=channel->f13D4;
+if(value<=0)value=channel->u.x.v.r.f1C;
 if(value<=0)value=limit;
 if(value<limit)limit=value;
 if(fn_80270808(p,0)>=limit){
@@ -315,17 +310,12 @@ result=CriAccountInput(arg0,sp18);
 if(result) break;
 done=sp18+(done+sp10);
 } while(limit==-1 || done<limit);
-fn_80270A2C(arg0->x13CC,&sp8,&spC);
+fn_80270A2C(arg0->stm[0].u.x.v.s.c.info.f4,&sp8,&spC);
 arg0->plyinf.s_flow=fn_80270B2C(arg0->plyinf.s_flow,sp8);
 return result;
 }
 
 s32 fn_80273418(SFD_OBJ *arg0, u32 *arg1, s32 *arg2, s32 arg3, s32 *arg4);
-/* unit-local structs (m2 fork A) */
-#define N_fn_80273418_arg0_MEMBERS \
-    u8 p0[0x39A0]; \
-    void (*f39A0)(s32,u32,s32);
-typedef struct N_fn_80273418_arg0 { N_fn_80273418_arg0_MEMBERS } N_fn_80273418_arg0;
 s32 fn_80273418(SFD_OBJ *arg0, u32 *arg1, s32 *arg2, s32 arg3, s32 *arg4) {
     s32 info[8];
     s32 result;
@@ -341,7 +331,7 @@ s32 fn_80273418(SFD_OBJ *arg0, u32 *arg1, s32 *arg2, s32 arg3, s32 *arg4) {
     *arg2 = info[1];
     *arg4 = info[1] + info[3];
     if (*arg2 >= 0x800 && *arg1 != arg0->x39AC && !(((u32)arg0->x39A8) & 0x7FF)) {
-        callback = ((N_fn_80273418_arg0 *)arg0)->f39A0;
+        callback = arg0->x39A0;
         context = arg0->x39A4;
         if (callback) callback(context,*arg1,*arg2);
         arg0->x39AC = *arg1;
@@ -349,7 +339,7 @@ s32 fn_80273418(SFD_OBJ *arg0, u32 *arg1, s32 *arg2, s32 arg3, s32 *arg4) {
     return 0;
 }
 
-void fn_802734F8(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
+void fn_802734F8(SFD_OBJ *arg0, void (*arg1)(s32, u32, s32), s32 arg2) {
     if (arg0 != NULL) {
         arg0->x39A0 = arg1;
         arg0->x39A4 = arg2;

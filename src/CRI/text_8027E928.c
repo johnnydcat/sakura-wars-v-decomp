@@ -7,7 +7,6 @@
 #include "cls/Obj803D1778.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_8027F814_0 { u8 p0[0xD98]; s32 fD98; } Vfn_8027F814_0;
 /* S_criProcess8026E334_8027E928: first parameter of criProcess8026E334 */
 /* S8027ECB0: first parameter of fn_8027ECB0 */
 #define S8027ECB0_MEMBERS \
@@ -731,7 +730,7 @@ void fn_8027EDBC(void) {
         if (ok) p->x106C += step;
         if (fn_8027E748((s32) p, 0x47) != 1) continue;
         SFLIB_LockCs(&lockB);
-        cb = ((s32 (**)(SFD_OBJ *, s32 *, s32 *)) ((u8 *) p + 0xD98))[fn_8027E748((s32) p, 0xF)];
+        cb = p->timefn[fn_8027E748((s32) p, 0xF)];
         if (cb == NULL) cb = fn_8027F380;
         cb(p, &x, &y);
         SFLIB_UnlockCs(&lockB);
@@ -1077,8 +1076,8 @@ s32 fn_8027F77C(S8026E948 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-void fn_8027F814(s32 arg0, s32 arg1, s32 arg2) {
-    ((Vfn_8027F814_0 *)((arg0 + (arg2 * 4))))->fD98 = arg1;
+void fn_8027F814(SFD_OBJ *arg0, SFD_TIMEFN arg1, s32 arg2) {
+    arg0->timefn[arg2] = arg1;
 }
 
 void fn_8027F824(s32 *arg0, s32 *arg1, s32 *arg2) {

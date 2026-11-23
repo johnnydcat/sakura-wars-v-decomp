@@ -249,7 +249,7 @@ s32 fn_8027E1B4(S8026E948 *arg0, s32 arg1) {
     if (p == NULL) {
         return 0;
     }
-    p->xDD4 = arg1;
+    p->trec[0].valid = arg1;
     return 0;
 }
 

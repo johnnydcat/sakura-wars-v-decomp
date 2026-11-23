@@ -110,7 +110,7 @@ s32 fn_80280E78(SFD_OBJ *arg0) {
     u8 *q;
     s32 temp_r27;
 
-    p = (u8 *) arg0 + 0x2638;
+    p = (u8 *) &arg0->x2638;
     zero = 0;
     arg0->tr[8].hn = (u8 *)p;
     temp_r27 = arg0->tr[8].bufin;

@@ -2,7 +2,6 @@
 #include "common.h"
 #include "cri/adx.h"
 #include "cri/sj.h"
-#include "cls/S80233FB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* ADXB_OBJ: first parameter of adxb_DefGetWr, adxb_DefAddWr, ADXB_DecodeHeaderAdx, ADXB_DecodeHeader, adxb_SetKey, fn_802353C0, ADXB_SetDefPrm, ADXB_GetPcmBuf, ADXB_GetOutBps, ADXB_GetLpStartPos, ADXB_GetLpStartOfst, ADXB_GetLpEndPos, ADXB_GetAinfLen, ADXB_GetDefOutVol, ADXB_Reset, ADXB_GetNumChan, ADXB_Stop */
 /* ADXB_OBJ: first parameter of ADXB_Destroy */
@@ -262,7 +261,7 @@ if(((u32)data&1)&&!*(s32*)lbl_80453AB8){ADXERR_CallErrFunc2((s32)lbl_803CC4C0,(s
 p->x02=1;
 if(ADX_DecodeInfo(data,size,&result,(u8 *)&p->x0c,(u8 *)&p->bps,(u8 *)&p->x0f,(u8 *)&p->nch,&p->sfreq,&p->total_nsmpl,&p->fmt)<0)return 0;
 if(p->x0c>4){
-if(!p->nsmpl){ADXERR_CallErrFunc2((s32)(lbl_803CC4C0+0x3e),(s32)(lbl_803CC4C0+0x5e));return -1;}
+if(!p->ahx){ADXERR_CallErrFunc2((s32)(lbl_803CC4C0+0x3e),(s32)(lbl_803CC4C0+0x5e));return -1;}
 ((u8*)p)[13]=8;((u8*)p)[15]=((u8*)p)[14]*0xc0;p->fmt=0x60;
 p->x98=10;
 p->x1c=0;p->x24=0;p->x26=0;
@@ -270,7 +269,7 @@ p->x20=0;p->x28=0;p->x2c=0;p->x30=0;p->x34=0;p->x88=0;
 if(ADX_DecodeInfoExVer(data,size,(u8 *)&p->xEC,(u8 *)&p->xED)<0)return 0;
 params[0]=0;
 if(adxb_SetKey(p,p->total_nsmpl,params+1,params+2,params+3)<0)return -1;
-if(lbl_80453AA4[0])((void(*)(s32,s16*))lbl_80453AA4[0])(p->nsmpl,params);
+if(lbl_80453AA4[0])((void(*)(void *,s16*))lbl_80453AA4[0])(p->ahx,params);
 }else{
 if(ADX_DecodeInfoExVer(data,size,(u8 *)&p->xEC,(u8 *)&p->xED)<0)return 0;
 if(adxb_SetKey(p,p->total_nsmpl,&x,&y,&z)<0)return -1;
@@ -472,12 +471,12 @@ s16 ADXB_GetDefPan(ADXB_OBJ *arg0, s32 arg1) {
 }
 
 M2C_UNK ADXB_TakeSnapshot(ADXB_OBJ *arg0) {
-    ADXPD_GetDly(arg0->pd, &arg0->xB0, &arg0->ahx);
+    ADXPD_GetDly(arg0->pd, &arg0->xB0, &arg0->xB4);
     ADXPD_GetExtPrm(arg0->pd, &arg0->extprm[0], &arg0->extprm[1], &arg0->extprm[2]);
 }
 
 void ADXB_RestoreSnapshot(ADXB_OBJ *arg0) {
-    ADXPD_SetDly(arg0->pd, (u8 *)&arg0->xB0, (u8 *)&arg0->ahx);
+    ADXPD_SetDly(arg0->pd, (u8 *)&arg0->xB0, (u8 *)&arg0->xB4);
     ADXPD_SetExtPrm(arg0->pd, arg0->extprm[0], arg0->extprm[1], arg0->extprm[2]);
 }
 
@@ -716,7 +715,7 @@ void ADXB_ExecOneAdx(ADXB_OBJ *arg0) {
     void ADXCRS_Lock(void);
     void ADXCRS_Unlock(void);
     s32 i;
-    u8 *info;
+    ADXPD info;
 
     if (arg0->stat == 1 && ADXPD_GetStat(arg0->pd) == 0) {
         arg0->getwr_func(arg0->getwr_obj, &arg0->wr_pos, &arg0->wr_nsmpl, &arg0->wr_x70);
@@ -727,10 +726,10 @@ void ADXB_ExecOneAdx(ADXB_OBJ *arg0) {
         ADXPD_ExecHndl(arg0->pd);
         if (ADXPD_GetStat(arg0->pd) == 3) {
             if (arg0->xdc != 0) {
-                info = ((u8 *)arg0->pd);
+                info = arg0->pd;
                 ADXCRS_Lock();
-                for (i = 0; i < ((S80233FB0_f8 *)info)->f10 * 32; i++) {
-                    lbl_80453AA8(arg0, ((S80233FB0_f8 *)info)->f20[i], &((S80233FB0_f8 *)info)->f20[i], &((S80233FB0_f8 *)info)->f24[i]);
+                for (i = 0; i < info->nblk * 32; i++) {
+                    lbl_80453AA8(arg0, info->out0[i], &info->out0[i], &info->out1[i]);
                 }
                 ADXCRS_Unlock();
             }

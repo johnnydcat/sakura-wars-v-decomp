@@ -45,7 +45,7 @@ s32 fn_80238474(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK ADXT_Stop();
     M2C_UNK ADXERR_CallErrFunc1(s32);
     void fn_8023A540(void);
-    s32 fn_8023A62C(s32, s32, s32, s32, s32);
+    void *fn_8023A62C(s32, s32, s32, s32, s32);
     void fn_80248F80(void);
     void fn_80248F84(void);
     void fn_802385D8(ADXT_OBJ *);
@@ -58,15 +58,15 @@ s32 fn_80238474(s32 arg0, s32 arg1, s32 arg2) {
     extern const u8 lbl_803CC630[];
     extern void (*lbl_80453668[])(void *);
     extern void (*lbl_80453A9C[])(s32);
-    extern void (*lbl_80453A98[])(s32);
-    extern void (*lbl_80453A94[])(s32, s32);
-    extern void (*lbl_80453A90[])(s32, s32);
+    extern void (*lbl_80453A98[])(void *);
+    extern void (*lbl_80453A94[])(void *, s32);
+    extern void (*lbl_80453A90[])(void *, s32);
     extern void (*lbl_80453AA4[])(s32 *);
     void (*cb)(void *);
     ADXT_OBJ *ctx;
     ADXSJD_OBJ *temp_r29;
     ADXB_OBJ *temp_r30;
-    s32 result;
+    void *result;
 
     ctx = (void *) arg0;
     if (arg0 == 0 || arg1 == 0) {
@@ -91,14 +91,14 @@ s32 fn_80238474(s32 arg0, s32 arg1, s32 arg2) {
         return;
     }
     fn_80248F80();
-    temp_r30->nsmpl = result;
+    temp_r30->ahx = result;
     lbl_80453668[0] = (void (*)(void *)) fn_802385D8;
     lbl_80453A9C[0] = (void (*)(s32)) fn_80238668;
-    lbl_80453A98[0] = (void (*)(s32)) fn_80238664;
-    lbl_80453A94[0] = (void (*)(s32, s32)) fn_80238660;
-    lbl_80453A90[0] = (void (*)(s32, s32)) fn_8023A8B8;
+    lbl_80453A98[0] = (void (*)(void *)) fn_80238664;
+    lbl_80453A94[0] = (void (*)(void *, s32)) fn_80238660;
+    lbl_80453A90[0] = fn_8023A8B8;
     lbl_80453AA4[0] = (void (*)(s32 *)) fn_8023ACC8;
-    fn_8023ACBC((void *) result, (s32)temp_r29->outfn, temp_r29->outobj);
+    fn_8023ACBC(result, (s32)temp_r29->outfn, temp_r29->outobj);
     fn_80248F84();
 }
 
@@ -122,12 +122,12 @@ void fn_802385D8(ADXT_OBJ *arg0) {
     }
     ADXT_Stop(arg0);
     obj = arg0->sjd->adxb;
-    sub = (void *)obj->nsmpl;
+    sub = obj->ahx;
     if (sub != NULL) {
         fn_80248F80();
         fn_8023A944(sub);
         fn_8023A838(sub);
-        obj->nsmpl = 0;
+        obj->ahx = 0;
         fn_80248F84();
         fn_8023A5EC();
     }
@@ -163,7 +163,7 @@ void fn_80238668(ADXB_OBJ *arg0) {
     void *p;
     s32 old, delta, value;
     fn_80248F80();
-    p=(void *)arg0->nsmpl;
+    p=arg0->ahx;
     if(fn_8023A8AC(p)==0) {
         arg0->dec_nsmpl=0;
         arg0->x88=0;
@@ -195,7 +195,7 @@ void fn_8023A540(void);
 
 void fn_8023A5EC(void);
 
-s32 fn_8023A62C(s32 arg0,s32 count,s32 values,s32 work,s32 size);
+void *fn_8023A62C(s32 arg0,s32 count,s32 values,s32 work,s32 size);
 
 void fn_8023A838(void *arg0);
 

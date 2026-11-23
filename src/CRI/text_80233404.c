@@ -128,7 +128,7 @@ s32 ADXPD_GetStat(ADXPD_OBJ *arg0) {
     return arg0->stat;
 }
 
-s32 ADXPD_EntryMono(ADXPD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 ADXPD_EntryMono(ADXPD_OBJ *arg0, s32 arg1, s32 arg2, s16 *arg3, s16 *arg4) {
     if ((s32) arg0->stat == 0) {
         arg0->mode = 1;
         arg0->in = arg1;
@@ -140,7 +140,7 @@ s32 ADXPD_EntryMono(ADXPD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return 0;
 }
 
-s32 ADXPD_EntrySte(ADXPD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 ADXPD_EntrySte(ADXPD_OBJ *arg0, s32 arg1, s32 arg2, s16 *arg3, s16 *arg4) {
     if ((s32) arg0->stat == 0) {
         arg0->mode = 2;
         arg0->in = arg1;
@@ -152,7 +152,7 @@ s32 ADXPD_EntrySte(ADXPD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return 0;
 }
 
-s32 ADXPD_EntryPl2(ADXPD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 ADXPD_EntryPl2(ADXPD_OBJ *arg0, s32 arg1, s32 arg2, s16 *arg3, s16 *arg4) {
     if ((s32) arg0->stat == 0) {
         arg0->mode = 1;
         arg0->in = arg1;
@@ -189,15 +189,15 @@ s32 ADXPD_GetNumBlk(ADXPD_OBJ *arg0) {
 }
 
 void ADXPD_ExecHndl(ADXPD_OBJ *p) {
- s32 fn_802371EC(s32,s32,s32,void *,s16,s16,void *,s16,s16);
- void fn_80237848(s32,s32,s32,s32,s32,s32,s32,s32,s32,s16,s16);
+ s32 fn_802371EC(s32,s32,s16 *,void *,s16,s16,void *,s16,s16);
+ s32 fn_80237848(s32,s32,s16 *,void *,s16 *,void *,s16,s16,void *,s16,s16);
  s32 result;
  if(p->stat==1) p->stat=2;
  if(p->stat==2) {
  if(p->mode==1) {
  p->nblk=fn_802371EC(p->in,p->nblk_in,p->out0,p->dly[0],p->k1,p->k2,&p->ext1,p->ext2,p->ext3);
  } else {
- result=((s32 (*)(s32,s32,s32,void *,s32,void *,s16,s16,void *,s16,s16))fn_80237848)(p->in,p->nblk_in,p->out0,p->dly[0],p->out1,p->dly[1],p->k1,p->k2,&p->ext1,p->ext2,p->ext3);
+ result=fn_80237848(p->in,p->nblk_in,p->out0,p->dly[0],p->out1,p->dly[1],p->k1,p->k2,&p->ext1,p->ext2,p->ext3);
  p->nblk=result;
  if(result%2==1) lbl_80453A88[0]=1;
  }
@@ -205,9 +205,9 @@ void ADXPD_ExecHndl(ADXPD_OBJ *p) {
  }
 }
 
-s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, void *arg6, s16 arg7, s16 arg_sp8);
+s32 fn_802371EC(s32 arg0, s32 arg1, s16 *arg2, void *arg3, s16 arg4, s16 arg5, void *arg6, s16 arg7, s16 arg_sp8);
 
-void fn_80237848(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s16 arg9, s16 arg10);
+s32 fn_80237848(s32 arg0, s32 arg1, s16 *arg2, void *arg3, s16 *arg4, void *arg5, s16 arg6, s16 arg7, void *arg8, s16 arg9, s16 arg10);
 
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 

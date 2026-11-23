@@ -24,8 +24,8 @@ typedef struct ADXPD_OBJ {
     /* 0x14 */ s32 mode;           /* 1 mono, 2 stereo */
     /* 0x18 */ s32 in;
     /* 0x1C */ s32 nblk_in;
-    /* 0x20 */ s32 out0;
-    /* 0x24 */ s32 out1;
+    /* 0x20 */ s16 *out0;          /* output PCM per channel */
+    /* 0x24 */ s16 *out1;
     /* 0x28 */ s16 dly[2][2];      /* decoder history per channel */
     /* 0x30 */ s16 k1;             /* prediction coefficients */
     /* 0x32 */ s16 k2;
@@ -89,8 +89,8 @@ typedef struct ADXB_OBJ {
     /* 0xA6 */ s16 extprm[3];      /* decoder extension parameters */
     /* 0xAC */ s32 xAC;
     /* 0xB0 */ s32 xB0;
-    /* 0xB4 */ void *ahx;
-    /* 0xB8 */ s32 nsmpl;
+    /* 0xB4 */ s32 xB4;          /* second ADXPD delay word (snapshot) */
+    /* 0xB8 */ void *ahx;          /* AHX decoder handle (fn_8023A62C) */
     /* 0xBC */ s32 nsmpl96;
     /* 0xC0 */ s32 xC0;
     /* 0xC4 */ s32 ainf_len;

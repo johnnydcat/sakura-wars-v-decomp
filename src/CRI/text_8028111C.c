@@ -4,8 +4,6 @@
 #include "cri/sj.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_802811F4_arg0 { u8 p0[0x107C]; void (*f107C)(s32,s32 *,s32 *); } Vfn_802811F4_arg0;
-typedef struct Vfn_8028111C_arg0 { u8 p0[0x107C]; void (*f107C)(s32, s32 *, s32 *); } Vfn_8028111C_arg0;
 /* S_criProcess8026E334_8028111C: first parameter of criProcess8026E334 */
 /* S802812E0: first parameter of fn_802812E0 */
 #define S802812E0_MEMBERS \
@@ -51,7 +49,6 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 u64 fn_8028111C(SFD_OBJ *arg0) {
-    Vfn_8028111C_arg0 *self = (Vfn_8028111C_arg0 *)arg0;
     s32 fn_802868B4(void);
     u64 fn_802868E4(void);
     u64 fn_80286870(void);
@@ -65,7 +62,7 @@ u64 fn_8028111C(SFD_OBJ *arg0) {
         return fn_80286870();
     }
     if (arg0 != NULL && arg0->x54 != 0) {
-        cb = self->f107C;
+        cb = arg0->x107C;
         if (cb != NULL) {
             cb(arg0->x1090, &spC, &sp8);
             lbl_8048A000 = (u64)sp8;
@@ -77,7 +74,6 @@ u64 fn_8028111C(SFD_OBJ *arg0) {
 }
 
 u64 fn_802811F4(SFD_OBJ *arg0) {
-    Vfn_802811F4_arg0 *self = (Vfn_802811F4_arg0 *)arg0;
 s32 fn_802868B4(void);
 u64 fn_802868E4(void);
 u64 fn_80286870(void);
@@ -89,7 +85,7 @@ if(lbl_8048A000==0) {
 if(fn_802868B4()==0) {
 lbl_8048A000=fn_802868E4();
 fn_80286870();
-} else if(arg0!=NULL && arg0->x54!=0 && (cb=self->f107C)!=NULL) {
+} else if(arg0!=NULL && arg0->x54!=0 && (cb=arg0->x107C)!=NULL) {
 cb(arg0->x1090,&spC,&sp8);
 lbl_8048A000=(u64)sp8;
 } else {
@@ -110,13 +106,7 @@ void fn_802812E0(S802812E0 *arg0) {
     arg0->f18 = 0;
 }
 
-void fn_80281310(void *arg0, s64 arg1) {
-    struct Stat {
-        s64 total;
-        s64 min;
-        s64 max;
-        s32 count;
-    } *p = arg0;
+void fn_80281310(SFD_STAT *p, s64 arg1) {
 
     p->total += arg1;
     p->min = arg1 < p->min ? arg1 : p->min;

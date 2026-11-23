@@ -36,7 +36,6 @@
 typedef struct S8027C31C { S8027C31C_MEMBERS } S8027C31C;
 /* SFD_OBJ: first parameter of fn_8027C818, fn_8027D928, fn_8027D5B0, fn_8027DD5C, fn_8027B134, SFD_RelFrm, fn_8027D944, CriResetStateB220, CriStopState_8027C940, fn_8027CC84_stop, fn_8027D3B8, fn_8027D4B8, fn_8027C098 */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8027BD80_obj T_fn_8027BD80_obj;
 typedef struct T_fn_8027CDF8_cfg T_fn_8027CDF8_cfg;
 typedef struct CriQueueEntry { s64 time; s32 value, flags; } CriQueueEntry;
 /* CriQueue: the ring of time entries in each SFD buffer record (at SFD_OBJ + 0x13F0 + n * 0x74) */
@@ -50,12 +49,6 @@ typedef struct CriQueue {
 typedef struct T_fn_8027DA1C_p T_fn_8027DA1C_p;
 typedef struct T_fn_8027DB18_p T_fn_8027DB18_p;
 typedef struct T_fn_8027DD24_p T_fn_8027DD24_p;
-#define T_fn_8027BD80_obj_MEMBERS \
-    u8 p0[0x13CC]; \
-    SJ f13CC; \
-    u8 p13D0[0x4]; \
-    s32 f13D4;
-struct T_fn_8027BD80_obj { T_fn_8027BD80_obj_MEMBERS };
 #define T_fn_8027CDF8_cfg_MEMBERS \
     u8 p0[0xDC4]; \
     s32 fDC4; \
@@ -490,10 +483,10 @@ s32 fn_8027B6A0(SFD_OBJ *arg0, s32 arg1) {
     obj = lbl_8047726C[0];
     if (obj) {
         lbl_80415318.call.arg[0].val = arg0;
-        lbl_80415318.call.arg[1].val = (u8 *) arg0 + 0xA30;
-        lbl_80415318.call.arg[2].val = (u8 *) arg0 + 0xA34;
-        lbl_80415318.call.arg[3].val = (u8 *) arg0 + 0xA58;
-        lbl_80415318.call.arg[4].val = (u8 *) arg0 + 0xA80;
+        lbl_80415318.call.arg[1].val = &arg0->cond[5];
+        lbl_80415318.call.arg[2].val = &arg0->cond[6];
+        lbl_80415318.call.arg[3].val = &arg0->cond[15];
+        lbl_80415318.call.arg[4].val = &arg0->cond[25];
         obj->vtbl->Trace(obj, &lbl_80415318.call);
     }
     switch (var_r31) {
@@ -590,7 +583,7 @@ s32 fn_8027F368(void*,s32*,s32*);
 s32 fn_80286470(s32,s32,s32,s32);
 s32 fn_802865DC(s32,s32,s32);
 s32 spC,sp8,i,found,ret,v,a,b;
-T_fn_8027BD80_obj *obj;
+SFD_STM *obj;
 SJ p;
 s32 (*fn)(SJ,s32);
 if(fn_8027E748(((s32)arg0),0x43)==0) return 0;
@@ -606,11 +599,11 @@ if(fn_8027E748(((s32)arg0),5)==1 && arg0->plyinf.x28==0) return 0;
 if(fn_8027E748(((s32)arg0),6)==1 && fn_802709F8(((s32)arg0),2)>0) return 0;
 if(fn_80280CF4(((s32)arg0),1)!=0 && fn_802709F8(((s32)arg0),0)>0) return 0;
 if(fn_8027E748(((s32)arg0),5)==1) {
-obj=(T_fn_8027BD80_obj *)((u8*)arg0+arg0->tr[2].bufin*0x74);
-p=obj->f13CC;
+obj=&arg0->stm[arg0->tr[2].bufin];
+p=obj->u.x.v.s.c.info.f4;
 fn=p->vtbl->GetNumData;
 v=fn(p,1);
-if(v>=obj->f13D4*0x50/100 || v>=fn_8027E748(((s32)arg0),0x46)) ret=1;else ret=0;
+if(v>=obj->u.x.v.s.c.info.fC*0x50/100 || v>=fn_8027E748(((s32)arg0),0x46)) ret=1;else ret=0;
 if(ret) return 0;
 }
 fn_8027F368((void*)arg0,&spC,&sp8);
@@ -637,7 +630,7 @@ s32 fn_8027BD80(SFD_OBJ *arg0) {
     s32 ret;
     s32 v;
     s32 a, b;
-    T_fn_8027BD80_obj *obj;
+    SFD_STM *obj;
     SJ p;
     s32 (*fn)(SJ, s32);
 
@@ -659,11 +652,11 @@ done:
         return 1;
     }
     if (fn_8027E748(((s32)arg0), 5) == 1) {
-        obj = (T_fn_8027BD80_obj *)((u8 *) arg0 + arg0->tr[2].bufin * 0x74);
-        p = obj->f13CC;
+        obj = &arg0->stm[arg0->tr[2].bufin];
+        p = obj->u.x.v.s.c.info.f4;
         fn = p->vtbl->GetNumData;
         v = fn(p, 1);
-        if (v >= obj->f13D4 * 0x50 / 100 || v >= fn_8027E748(((s32)arg0), 0x46)) {
+        if (v >= obj->u.x.v.s.c.info.fC * 0x50 / 100 || v >= fn_8027E748(((s32)arg0), 0x46)) {
             ret = 1;
         } else {
             ret = 0;
@@ -673,11 +666,11 @@ done:
         }
     }
     if (fn_8027E748(((s32)arg0), 6) == 1) {
-        obj = (T_fn_8027BD80_obj *)((u8 *) arg0 + arg0->tr[3].bufin * 0x74);
-        p = obj->f13CC;
+        obj = &arg0->stm[arg0->tr[3].bufin];
+        p = obj->u.x.v.s.c.info.f4;
         fn = p->vtbl->GetNumData;
         v = fn(p, 1);
-        if (v >= obj->f13D4 * 0x50 / 100) {
+        if (v >= obj->u.x.v.s.c.info.fC * 0x50 / 100) {
             return 1;
         }
     }
@@ -774,8 +767,8 @@ M2C_UNK fn_8027C1F0(SFD_OBJ *arg0, s32 arg1) {
         } else {
             v = 0x7FFFFC17;
         }
-        if (arg0->xDD4 != 0) {
-            arg1 = arg0->xDFC;
+        if (arg0->trec[0].valid != 0) {
+            arg1 = arg0->trec[0].rate;
             if (arg1 != 1) {
                 if (arg1 >= 0x3E8) {
                     v2 = (1 - (0x7FFFFFFF / arg1)) * -0x3E8;
@@ -848,7 +841,7 @@ s32 fn_8027C594(S8027C31C *arg0,s32 arg1) {
  s32 fn_802807A4(s32,s32*,s32**); s32 fn_80280BE8(s32,s32);
  void fn_802812E0(void *); void fn_802822F0(void *);
  extern SFLIB_WORK lbl_80477270;
- SFD_OBJ *obj; u8 *base; s32 i; u8 *p; u32 size,words;
+ SFD_OBJ *obj; u8 *base; s32 i; SFD_STAT *p; u32 size,words;
  base=(u8*)arg0->f44; size=arg0->f48; words=size>>2;
  if(!base)return 0;
  if((s32)size<=0 || size>0x73A0)return 0;
@@ -878,8 +871,8 @@ s32 fn_8027C594(S8027C31C *arg0,s32 arg1) {
  obj->x940=-1;
  obj->x944=-1;
  obj->x948=-1;
- fn_8027C818(&obj->plyinf); fn_80286564((u8 *)obj+0x26A0,0,0x38);
- p=(u8 *)obj+0x26A0; for(i=0;i<5;i++){fn_802812E0(p);p+=0x20;}
+ fn_8027C818(&obj->plyinf); fn_80286564(obj->stat,0,0x38);
+ p=obj->stat; for(i=0;i<5;i++){fn_802812E0(p);p++;}
  fn_802812E0(&obj->x2740);
  obj->x2760=0;
  obj->x276C=0;
@@ -889,8 +882,8 @@ s32 fn_8027C594(S8027C31C *arg0,s32 arg1) {
  obj->x277C=lbl_803D1E8C;
  SFLIB_InitErrInf(&obj->err); fn_8026C190(obj->cond,lbl_80477270.cond,0x190); fn_8026C190(obj->cond_def,lbl_80477270.cond,0x190);
  memset(&obj->xD3C,0,0x5C); obj->xD8C=0x7FFFFFFF;
- fn_8027E92C(obj,&obj->xD98);
- if(fn_8026FB30((s32)obj,(u8 *)obj+0x13B8,(s32 *)arg0))return 0;
+ fn_8027E92C(obj,obj->timefn);
+ if(fn_8026FB30((s32)obj,obj->stm,(s32 *)arg0))return 0;
  ((s32 (*)(s32,s32*,S8027C31C *,s32))fn_802807A4)((s32)obj,(s32*)obj->tr,arg0,arg1);
  fn_802822F0(&obj->x2680); fn_8027DD5C((SFD_OBJ *)&obj->x2670);
  if(fn_80280BE8((s32)obj,3))return 0;
@@ -1637,11 +1630,11 @@ void fn_8027DDD8(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
 
     temp_r3 = (SFD_OBJ *)arg0->x2670;
     if (temp_r3 != NULL) {
-        if ((s32) temp_r3->xDB8 < 0) {
-            temp_r3->xDB8 = arg1;
+        if ((s32) temp_r3->tm.x04 < 0) {
+            temp_r3->tm.x04 = arg1;
         }
-        if ((s32) temp_r3->xDBC < 0) {
-            temp_r3->xDBC = arg2;
+        if ((s32) temp_r3->tm.x08 < 0) {
+            temp_r3->tm.x08 = arg2;
         }
     }
 }

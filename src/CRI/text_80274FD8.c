@@ -771,7 +771,7 @@ s32 tmp[8]; s32 count; s32 n,t; s32 rate,amount; s32 hi;
 SFD_TRACER *obj; T_fn_80276340_obj *state; s32 *base,*sub; s32 delta; MWSFD_TRREC *log;
 state=arg0->tr[2].hn;
 if(fn_8027E748((s32)arg0,6)==0) {
-sub=(s32*)((u8*)arg0+0xE00); base=&arg0->xDD4;
+sub=&arg0->trec[1].valid; base=&arg0->trec[0].valid;
 if(*sub==0) delta=0;
 else {
 fn_802778A8(sub+1,tmp);tmp[6]=0;fn_8027F824(tmp,&t,&n);
@@ -784,7 +784,7 @@ if(fn_80270DE8((s32)arg0,&amount,&rate)==0) delta=-1;
 else {
 convert:
 arg0->xF8C+=amount;
-delta=fn_802865DC(arg0->xF8C,arg0->xDFC,rate)-arg0->xEFC;
+delta=fn_802865DC(arg0->xF8C,arg0->trec[0].rate,rate)-arg0->xEFC;
 if(delta<0)delta=0;
 }
 count=delta;
@@ -800,12 +800,12 @@ log->in.arg[0].val=arg0;
 log->in.arg[1].val=&state->f10;
 log->in.arg[2].val=&count;
 log->in.arg[3].val=&arg0->xEFC;
-log->in.arg[4].val=(u8*)arg0+0xEF8;
+log->in.arg[4].val=&arg0->xEF8;
 obj->vtbl->Trace(obj,&log->in);
 }
 }
-fn_8027ECB0(&arg0->xDD4,0x7FFFFFFF);
-fn_8027ECB0((u8*)arg0+0xE00,-1);
+fn_8027ECB0(&arg0->trec[0],0x7FFFFFFF);
+fn_8027ECB0(&arg0->trec[1],-1);
 state->f8=0xC0;return 0;
 }
 s32 fn_80276504(void *self, s32 *input, s32 stream, s32 flags, s32 *status);

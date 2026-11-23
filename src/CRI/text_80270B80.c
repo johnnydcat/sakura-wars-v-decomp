@@ -67,7 +67,7 @@ void fn_80270CBC(SFD_OBJ *arg0, s32 arg1) {
     s32 count;
     s32 total;
 
-    base = (SFD_D98 *)&arg0->xD98;
+    base = (SFD_D98 *)arg0->timefn;
     SFLIB_LockCs(sp8);
     count = base->count + 1;
     total = base->total + arg1;
@@ -86,7 +86,7 @@ M2C_UNK fn_80270D38(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
     s32 total;
     s32 read;
 
-    base = (SFD_D98 *)&arg0->xD98;
+    base = (SFD_D98 *)arg0->timefn;
     SFLIB_LockCs(sp8);
     read = base->f1FC;
     count = base->f1F8;
@@ -114,7 +114,7 @@ s32 fn_80270DE8(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     SFD_D98 *base;
     s32 result;
 
-    base = (SFD_D98 *)&arg0->xD98;
+    base = (SFD_D98 *)arg0->timefn;
     SFLIB_LockCs(sp8);
     if (base->f1F8 - base->f1FC <= 0) {
         *arg1 = -1;

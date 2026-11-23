@@ -5,21 +5,42 @@
  * laid out as RFMAI_WORK, then the handle table, the volume table and the per-volume work), RFMAI_MountG /
  * RFMAI_OpenRangeG and the handle functions; names follow the functions' roles. */
 
-/* directory record of a mounted volume (RFMAI_VOL.dir) */
+/* directory entry (0x30 bytes) */
+typedef struct RFMAI_DIRENT {
+    /* 0x00 */ u32 x00;
+    /* 0x04 */ u32 x04;
+    /* 0x08 */ u8 pad8[0x4];
+    /* 0x0C */ u8 x0C;
+    /* 0x0D */ u8 padD[0x1];
+    /* 0x0E */ char name[0x22];
+} RFMAI_DIRENT;
+
+/* directory record of a mounted volume (RFMAI_VOL.dir): a header and the entries */
 typedef struct RFMAI_DIR {
     /* 0x00 */ s32 nfile;
     /* 0x04 */ s32 maxfile;
     /* 0x08 */ s32 x08;
+    /* 0x0C */ char name[0xC];
+    /* 0x18 */ RFMAI_DIRENT ent[1]; /* maxfile entries */
 } RFMAI_DIR;
+
+/* one entry of the RFMAI_GetDirInfG output (0x10 bytes) */
+typedef struct RFMAI_DIRINF {
+    /* 0x00 */ u32 x00;
+    /* 0x04 */ u32 x04;
+    /* 0x08 */ char *name;
+    /* 0x0C */ u8 x0C;
+    /* 0x0D */ u8 padD[0x3];
+} RFMAI_DIRINF;
 
 /* mounted volume (0x34 bytes) */
 typedef struct RFMAI_VOL {
-    /* 0x00 */ s32 x00;
-    /* 0x04 */ u8 pad4[0x4];
+    /* 0x00 */ s32 x00;            /* PFS file handle */
+    /* 0x04 */ s32 x04;            /* start sector of the volume */
     /* 0x08 */ s32 x08;
     /* 0x0C */ s32 x0C;
     /* 0x10 */ RFMAI_DIR *dir;
-    /* 0x14 */ u8 pad14[0x2];
+    /* 0x14 */ s16 x14;
     /* 0x16 */ s8 name[9];
     /* 0x1F */ u8 pad1F[0x1];
     /* 0x20 */ s32 x20;
@@ -29,35 +50,43 @@ typedef struct RFMAI_VOL {
 
 /* file handle (0x3C bytes) */
 typedef struct RFHN_OBJ {
-    /* 0x00 */ u8 pad0[0x8];
+    /* 0x00 */ u32 fsize;          /* bytes */
+    /* 0x04 */ s32 x04;
     /* 0x08 */ struct RFMAI_WORK *work;
-    /* 0x0C */ u8 padC[0x10];
+    /* 0x0C */ s32 x0C;
+    /* 0x10 */ s32 fsct;           /* first sector of the file */
+    /* 0x14 */ s32 pos;            /* read position (sectors from fsct) */
+    /* 0x18 */ s32 nsct;           /* file size in sectors */
     /* 0x1C */ RFMAI_VOL *vol;
-    /* 0x20 */ u8 pad20[0x14];
+    /* 0x20 */ s32 rqsct;          /* sectors of the current request */
+    /* 0x24 */ s32 trsct;          /* sectors transferred */
+    /* 0x28 */ s32 trbyte;         /* bytes into the sector being transferred */
+    /* 0x2C */ s32 rdsct;          /* sectors of the read in progress (x30 result) */
+    /* 0x30 */ s32 buf;            /* destination buffer */
     /* 0x34 */ s16 used;
-    /* 0x36 */ s16 stat;
-    /* 0x38 */ s16 x38;
-    /* 0x3A */ s16 x3A;
+    /* 0x36 */ s16 stat;           /* 1: transfer in progress */
+    /* 0x38 */ s16 x38;            /* 0 stop, 1 end, 2 reading, 3 error */
+    /* 0x3A */ s16 x3A;            /* error code */
 } RFHN_OBJ;
 
 /* PFS interface of the disc file layer (dcf*: the table RFMAI keeps in RFMAI_WORK.pfsif, 0x40 bytes) */
 typedef struct RFPFS_IF {
-    /* 0x00 */ void *Init;
-    /* 0x04 */ void *Finish;
-    /* 0x08 */ void *Seek;
+    /* 0x00 */ s32 (*Init)(struct RFPFS_IF *pfsif);
+    /* 0x04 */ void (*Finish)(struct RFPFS_IF *pfsif);
+    /* 0x08 */ s32 (*Seek)(s32 hn, s32 pos, s32 type);
     /* 0x0C */ void *Tell;
     /* 0x10 */ void *ReqRd;
-    /* 0x14 */ void *StopTr;
-    /* 0x18 */ void *ExecServer;
-    /* 0x1C */ void *GetStat;
+    /* 0x14 */ void (*StopTr)(s32 hn, struct RFPFS_IF *pfsif, RFMAI_VOL *vol);
+    /* 0x18 */ void (*ExecServer)(struct RFPFS_IF *pfsif);
+    /* 0x1C */ s32 (*GetStat)(s32 hn, struct RFPFS_IF *pfsif);
     /* 0x20 */ void *GetSctLen;
     /* 0x24 */ void *GetNumTr;
     /* 0x28 */ void *x28;
     /* 0x2C */ void *x2C;
-    /* 0x30 */ void *x30;
+    /* 0x30 */ s32 (*x30)(s32 x04, s32 hn, s32 sct, s32 nsct, s32 buf); /* read request */
     /* 0x34 */ void *x34;
-    /* 0x38 */ void *x38;
-    /* 0x3C */ void *x3C;
+    /* 0x38 */ s64 (*x38)(s32 hn, struct RFPFS_IF *pfsif); /* bytes transferred */
+    /* 0x3C */ s32 (*x3C)(s32 hn, struct RFPFS_IF *pfsif); /* retry available */
 } RFPFS_IF;
 
 /* device interface the PFS driver registers (fn_80291C20; laid out like the CVFS device interface) */
@@ -98,6 +127,8 @@ typedef struct RFMAI_WORK {
     /* 0x40 */ s32 errfunc;           /* error callback: void (*)(s32 obj, char *msg, s32 err) */
     /* 0x44 */ s32 errobj;
     /* 0x48 */ s32 rdbuf;             /* 64-aligned sector buffer inside the work */
+    /* 0x4C */ u8 rdwork[0x1040];     /* room for rdbuf */
+    /* 0x108C */ RFHN_OBJ hntbl[1];   /* nhn handles (hn = &hntbl[0], usrhn = &hntbl[1]), then the volume table */
 } RFMAI_WORK;
 
 /* ROFS interface table (lbl_803D2AEC, 25 entries): ROFS_* (text_8028B55C) calls RFMAI through it */

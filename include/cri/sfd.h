@@ -5,6 +5,8 @@
  * keep the SDK layout (0x44 bytes: prepflg, termflg, hn, trif, bufin, bufout ...) but start at 0x1FD8 here
  * (0x1F30 in the GameCube library), so the fields before them are not mapped to SDK names (xNNN). */
 
+#include "cri/sj.h"
+
 typedef s32 (*SFD_TR_FUNC)();
 
 /* transfer driver interface: 14 functions (Init, Finish, ExecServer, Create, Destroy, Standby, Start, Stop,
@@ -34,9 +36,33 @@ typedef struct SFD_TR {
 
 /* decoded frame slot (0x110 bytes) */
 typedef struct SFD_FRMSLOT {
-    /* 0x00 */ u8 pad0[0x64];
+    /* 0x00 */ s32 stat;          /* 0 free, 1 taken, 2 decoded, 3, 4 */
+    /* 0x04 */ s32 x04;
+    /* 0x08 */ s32 x08;
+    /* 0x0C */ s16 x0C;
+    /* 0x0E */ s16 x0E;
+    /* 0x10 */ s16 x10;
+    /* 0x12 */ s16 x12;
+    /* 0x14 */ s32 x14;
+    /* 0x18 */ u8 x18[0x2C];      /* a time record (SFD_TREC) */
+    /* 0x44 */ s32 x44;
+    /* 0x48 */ s32 x48;
+    /* 0x4C */ s32 x4C;
+    /* 0x50 */ s32 x50;
+    /* 0x54 */ s32 x54;
+    /* 0x58 */ s32 x58;
+    /* 0x5C */ s32 x5C;
+    /* 0x60 */ u8 *x60;
     /* 0x64 */ s32 id;
-    /* 0x68 */ u8 pad68[0xA8];
+    /* 0x68 */ u8 x68[0x80];
+    /* 0xE8 */ s32 xE8;
+    /* 0xEC */ s32 xEC;
+    /* 0xF0 */ s32 xF0;
+    /* 0xF4 */ s32 xF4;
+    /* 0xF8 */ s32 xF8;
+    /* 0xFC */ s32 xFC;
+    /* 0x100 */ s16 x100;
+    /* 0x102 */ u8 pad102[0xE];
 } SFD_FRMSLOT;
 
 #define SFD_FRMSLOT_NUM 16
@@ -95,6 +121,87 @@ typedef struct SFD_TRACER_IF {
 typedef struct SFD_TRACER {
     /* 0x00 */ SFD_TRACER_IF *vtbl;
 } SFD_TRACER;
+
+/* min / max / total statistics (0x20 bytes; fn_802812E0 clears, fn_80281310 adds a sample) */
+typedef struct SFD_STAT {
+    /* 0x00 */ s64 total;
+    /* 0x08 */ s64 min;
+    /* 0x10 */ s64 max;
+    /* 0x18 */ s32 count;
+    /* 0x1C */ u8 pad1C[0x4];
+} SFD_STAT;
+
+/* stream joint information of a stream record (0x18 bytes) */
+typedef struct SFD_STMINFO { s32 f0; SJ f4; s32 f8, fC, f10, f14; } SFD_STMINFO;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+} SFD_STMENT;
+/* 0x88-byte record (SFD_OBJ.x1758; a buffer record's f20 points to one) */
+typedef struct SFD_X1758 {
+    s32 f0;
+    u8 p4[0x84];
+} SFD_X1758;
+typedef struct SFD_STMCFG {
+    /* 0x00 */ SFD_STMINFO info;
+    /* 0x18 */ s32 w[4];
+} SFD_STMCFG;
+/* stream record of the SFD handle (0x74 bytes; SFD_OBJ.stm, initialised by fn_8026FB30) */
+typedef struct SFD_STM {
+    /* 0x00 */ s32 state;
+    /* 0x04 */ s32 kind;
+    /* 0x08 */ s32 f8;
+    /* 0x0C */ s32 fC;
+    /* 0x10 */ union {
+        struct {
+            /* 0x10 */ union {
+                struct {
+                    /* 0x10 */ SFD_STMCFG c;          /* stream joint record (fn_8026FCFC) */
+                    /* 0x38 */ s32 sub[5];
+                } s;
+                struct {
+                    /* 0x10 */ s32 f10;
+                    /* 0x14 */ s32 f14;
+                    /* 0x18 */ s32 f18;
+                    /* 0x1C */ s32 f1C;
+                    /* 0x20 */ struct SFD_X1758 *f20;
+                    /* 0x24 */ s32 f24[10];
+                } r;                                  /* buffer record (fn_8026FF2C, fn_8027000C) */
+            } v;
+            /* 0x4C */ s32 f4C;
+            /* 0x50 */ s32 f50;
+        } x;
+        SFD_STMENT ent[6];
+    } u;
+    /* 0x70 */ s32 f70;
+} SFD_STM;
+
+struct SFD_OBJ;
+typedef s32 (*SFD_TIMEFN)(struct SFD_OBJ *obj, s32 *time, s32 *rate);
+
+/* picture time (0x20 bytes) */
+typedef struct SFD_TIME {
+    /* 0x00 */ s32 x00;
+    /* 0x04 */ s32 x04;
+    /* 0x08 */ s32 x08;
+    /* 0x0C */ s32 x0C;
+    /* 0x10 */ s32 x10;
+    /* 0x14 */ s32 x14;
+    /* 0x18 */ s32 x18;
+    /* 0x1C */ s16 x1C;
+    /* 0x1E */ s16 x1E;
+} SFD_TIME;
+
+/* time record (0x2C bytes): a picture time with its converted value */
+typedef struct SFD_TREC {
+    /* 0x00 */ s32 valid;
+    /* 0x04 */ s32 tm[8];         /* an SFD_TIME */
+    /* 0x24 */ s32 time;
+    /* 0x28 */ s32 rate;
+} SFD_TREC;
 
 typedef struct SFD_OBJ {
     /* 0x0000 */ void *x0;
@@ -175,44 +282,22 @@ typedef struct SFD_OBJ {
     /* 0x0D50 */ s32 xD50;
     /* 0x0D54 */ u8 padD54[0x8];
     /* 0x0D5C */ s32 xD5C;
-    /* 0x0D60 */ u8 padD60[0x8];
+    /* 0x0D60 */ u8 padD60[0x4];
+    /* 0x0D64 */ void (*xD64)(s32 obj, s32 data, s32 len); /* called with xD68 */
     /* 0x0D68 */ s32 xD68;
     /* 0x0D6C */ u8 padD6C[0x8];
     /* 0x0D74 */ void *xD74;
     /* 0x0D78 */ s32 xD78;
-    /* 0x0D7C */ u8 padD7C[0x4];
+    /* 0x0D7C */ s32 (*xD7C)(s32 obj);
     /* 0x0D80 */ s32 xD80;
     /* 0x0D84 */ u8 padD84[0x8];
     /* 0x0D8C */ s32 xD8C;
     /* 0x0D90 */ s32 xD90;
     /* 0x0D94 */ s32 xD94;
-    /* 0x0D98 */ void *xD98;
-    /* 0x0D9C */ void *xD9C;
-    /* 0x0DA0 */ s32 xDA0;
-    /* 0x0DA4 */ void *xDA4;
-    /* 0x0DA8 */ void *xDA8;
-    /* 0x0DAC */ void *xDAC;
+    /* 0x0D98 */ SFD_TIMEFN timefn[6]; /* time sources, indexed by condition 0xF (filled by fn_8027E92C) */
     /* 0x0DB0 */ u8 padDB0[0x4];
-    /* 0x0DB4 */ s32 xDB4;
-    /* 0x0DB8 */ s32 xDB8;
-    /* 0x0DBC */ s32 xDBC;
-    /* 0x0DC0 */ s32 xDC0;
-    /* 0x0DC4 */ s32 xDC4;
-    /* 0x0DC8 */ s32 xDC8;
-    /* 0x0DCC */ s32 xDCC;
-    /* 0x0DD0 */ s16 xDD0;
-    /* 0x0DD2 */ s16 xDD2;
-    /* 0x0DD4 */ s32 xDD4;
-    /* 0x0DD8 */ u8 padDD8[0x20];
-    /* 0x0DF8 */ s32 xDF8;
-    /* 0x0DFC */ s32 xDFC;
-    /* 0x0E00 */ u8 padE00[0x24];
-    /* 0x0E24 */ s32 xE24;
-    /* 0x0E28 */ u8 padE28[0x50];
-    /* 0x0E78 */ s32 xE78;
-    /* 0x0E7C */ s32 xE7C;
-    /* 0x0E80 */ s32 xE80;
-    /* 0x0E84 */ u8 padE84[0x2C];
+    /* 0x0DB4 */ SFD_TIME tm;          /* time of the current picture */
+    /* 0x0DD4 */ SFD_TREC trec[5];     /* time records */
     /* 0x0EB0 */ s32 xEB0;
     /* 0x0EB4 */ u8 padEB4[0x20];
     /* 0x0ED4 */ s32 xED4;
@@ -222,7 +307,7 @@ typedef struct SFD_OBJ {
     /* 0x0EE4 */ u8 padEE4[0x4];
     /* 0x0EE8 */ s64 xEE8;
     /* 0x0EF0 */ s64 xEF0;
-    /* 0x0EF8 */ u8 padEF8[0x4];
+    /* 0x0EF8 */ s32 xEF8;
     /* 0x0EFC */ s32 xEFC;
     /* 0x0F00 */ u8 padF00[0x8C];
     /* 0x0F8C */ s32 xF8C;
@@ -247,7 +332,7 @@ typedef struct SFD_OBJ {
     /* 0x1070 */ s32 x1070;
     /* 0x1074 */ s32 (*x1074)();
     /* 0x1078 */ s32 x1078;
-    /* 0x107C */ s32 x107C;
+    /* 0x107C */ void (*x107C)(s32 obj, s32 *time, s32 *rate); /* external time source (called with x1090) */
     /* 0x1080 */ u8 pad1080[0x4];
     /* 0x1084 */ s32 x1084;
     /* 0x1088 */ s32 x1088;
@@ -259,9 +344,9 @@ typedef struct SFD_OBJ {
     /* 0x1388 */ s32 x1388;
     /* 0x138C */ s32 x138C;
     /* 0x1390 */ s32 x1390;
-    /* 0x1394 */ u8 pad1394[0x38];
-    /* 0x13CC */ void *x13CC;
-    /* 0x13D0 */ u8 pad13D0[0xC08];
+    /* 0x1394 */ u8 pad1394[0x24];
+    /* 0x13B8 */ SFD_STM stm[8];       /* stream records */
+    /* 0x1758 */ SFD_X1758 x1758[16];
     /* 0x1FD8 */ SFD_TR tr[9];  /* transfer driver slots (SFD_TR_NUM) */
     /* 0x223C */ u8 pad223C[0x3FC];
     /* 0x2638 */ s32 x2638;
@@ -274,27 +359,32 @@ typedef struct SFD_OBJ {
     /* 0x2688 */ u32 x2688;
     /* 0x268C */ u8 pad268C[0xC];
     /* 0x2698 */ u32 x2698;
-    /* 0x269C */ u8 pad269C[0xA4];
-    /* 0x2740 */ u8 x2740;
-    /* 0x2741 */ u8 pad2741[0x1F];
+    /* 0x269C */ u8 pad269C[0x4];
+    /* 0x26A0 */ SFD_STAT stat[5];      /* fn_802812E0 / fn_80281310 */
+    /* 0x2740 */ SFD_STAT x2740;
     /* 0x2760 */ s64 x2760;
     /* 0x2768 */ u32 x2768;
     /* 0x276C */ u32 x276C;
     /* 0x2770 */ u64 x2770;
     /* 0x2778 */ s32 x2778;
     /* 0x277C */ f32 x277C;
-    /* 0x2780 */ u8 pad2780[0x6C];
+    /* 0x2780 */ u32 x2780[9];        /* saved and restored with x27A4 / x27AC (fn_80279DD0, fn_80279E98) */
+    /* 0x27A4 */ u8 x27A4[8];
+    /* 0x27AC */ s32 x27AC[16];        /* initial x08 of the frame slots */
     /* 0x27EC */ s32 x27EC;
     /* 0x27F0 */ s32 x27F0;
     /* 0x27F4 */ s32 x27F4;
-    /* 0x27F8 */ u8 pad27F8[0x1100];
+    /* 0x27F8 */ SFD_FRMSLOT frm[16];  /* decoded frame slots (SFD_FRMSLOT_NUM) */
     /* 0x38F8 */ s32 x38F8;
     /* 0x38FC */ s32 x38FC;
     /* 0x3900 */ s32 x3900;
     /* 0x3904 */ s32 x3904;
     /* 0x3908 */ s32 x3908;
-    /* 0x390C */ u8 pad390C[0x94];
-    /* 0x39A0 */ s32 x39A0;
+    /* 0x390C */ u8 pad390C[0x84];
+    /* 0x3990 */ s32 x3990;
+    /* 0x3994 */ s32 x3994;
+    /* 0x3998 */ u8 pad3998[0x8];
+    /* 0x39A0 */ void (*x39A0)(s32 ctx, u32 pos, s32 size); /* called with x39A4 */
     /* 0x39A4 */ s32 x39A4;
     /* 0x39A8 */ s32 x39A8;
     /* 0x39AC */ u32 x39AC;

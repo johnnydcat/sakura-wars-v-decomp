@@ -289,21 +289,21 @@ obj->vtbl->Reset(obj);
 }
 
 void fn_80254F70(MWSST_OBJ *arg0) {
- MWSST_ENTRY *entry; void *handle; SJ resource; MWSST_IF *table; s32 valid;
+ MWSST_ENTRY *entry; s32 handle; SJ resource; MWSST_IF *table; s32 valid;
  entry=&lbl_80471D98[arg0->kind];
  if(!entry->ifc)valid=0;else if(arg0->used!=1)valid=0;else valid=arg0->hn!=0;
  if(valid==1) {
- handle=((void*)arg0->hn);resource=(SJ)arg0->sj;
+ handle=arg0->hn;resource=(SJ)arg0->sj;
  if(handle) {
  MWSFSVM_GotoIdleBorder();
  if(!lbl_80471D98[arg0->kind].ifc)valid=0;else if(arg0->used!=1)valid=0;else valid=arg0->hn!=0;
  if(valid==1) {
- void *h=((void*)arg0->hn);table=arg0->ifc;
- if(h&&table) {void (*stop)(void*)=(void (*)(void*))table->Stop;if(stop)stop(h);}
+ s32 h=arg0->hn;table=arg0->ifc;
+ if(h&&table) {void (*stop)(s32)=table->Stop;if(stop)stop(h);}
  }
  arg0->used=0;
  table=entry->ifc;
- if(handle&&table) {void (*destroy)(void*)=(void (*)(void*))table->x10;if(destroy)destroy(handle);}
+ if(handle&&table) {void (*destroy)(s32)=table->Destroy;if(destroy)destroy(handle);}
  resource->vtbl->Destroy(resource);
  arg0->hn=0;
  table=entry->ifc;
@@ -311,7 +311,7 @@ void fn_80254F70(MWSST_OBJ *arg0) {
  s32 refs=entry->refs;
  if(refs) {
  refs--;entry->refs=refs;
- if(!refs) {void (*finish)(void)=(void (*)(void))table->x04;if(finish)finish();}
+ if(!refs) {void (*finish)(void)=table->Finish;if(finish)finish();}
  }
  }
  }

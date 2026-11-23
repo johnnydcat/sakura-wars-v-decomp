@@ -7,13 +7,9 @@
 /* ADXT_OBJ: first parameter of adxt_eos_entry */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80232AA0_p T_fn_80232AA0_p;
-typedef struct T_fn_8023317C_obj T_fn_8023317C_obj;
 #define T_fn_80232AA0_p_MEMBERS \
     void *f0;
 struct T_fn_80232AA0_p { T_fn_80232AA0_p_MEMBERS };
-#define T_fn_8023317C_obj_MEMBERS \
-struct T8023317C_e * f0;
-struct T_fn_8023317C_obj { T_fn_8023317C_obj_MEMBERS };
 /* .bss of this file (0x804536B8-0x804536C8), in ROM order */
 void (*lbl_804536B8)(void*,s32,s32,s32) = 0;
 s32 lbl_804536BC[1] = {0};
@@ -384,7 +380,6 @@ void fn_80232ED0(ADXT_OBJ *arg0) {
     void *objp;
     s32 i;
     s32 size;
-    ADXT_OBJ *p; /* sjo[i] read through the handle shifted by i words */
     SJ obj;
 
     stream = (void *)arg0->rna;
@@ -405,14 +400,12 @@ void fn_80232ED0(ADXT_OBJ *arg0) {
     }
     if (ADXSJD_GetStat(arg0->sjd) == 3) {
         n = ADXT_GetNumChan(arg0);
-        p = arg0;
         size = arg0->maxdecsmpl * n * 2;
         for (i = 0; i < n; i++) {
-            obj = p->sjo[0];
+            obj = arg0->sjo[i];
             SJ_GetChunk(obj, 0, size, &buf);
             memset(buf.data, 0, buf.len);
             SJ_PutChunk(obj, 1, &buf);
-            p = (ADXT_OBJ *)((u8 *)p + 4);
         }
     }
     arg0->x73 = 0;
@@ -455,18 +448,12 @@ void fn_80233038(ADXT_OBJ *arg0) {
     }
 }
 
-typedef s32 (*Fn)(void *, s32);
-typedef struct T8023317C_e {
-    u8 p0[0x24];
-    Fn f24;
-} T8023317C_e;
 void fn_8023317C(ADXT_OBJ *arg0) {
     void fn_80233038(ADXT_OBJ *);
     void ADXRNA_SetTransSw();
     s32 n;
-    ADXT_OBJ *p; /* sjo[i] read through the handle shifted by i words */
     s32 i;
-    T_fn_8023317C_obj *obj;
+    SJ obj;
 
     if (((s8)arg0->lpsw) == 0 && arg0->xc0 != 0 &&
         ADXSJD_GetDecDtLen(arg0->sjd) >= arg0->xc0) {
@@ -475,14 +462,12 @@ void fn_8023317C(ADXT_OBJ *arg0) {
     if (ADXSJD_GetStat(arg0->sjd) == 3) {
         n = ADXSJD_GetNumChan(arg0->sjd);
         lbl_804536BC[0] = n;
-        p = arg0;
         for (i = 0; i < n; i++) {
-            obj = (void *)p->sjo[0];
-            lbl_804536C0[0] = obj->f0->f24(obj, 1);
+            obj = arg0->sjo[i];
+            lbl_804536C0[0] = SJ_GetNumData(obj, 1);
             if (lbl_804536C0[0] >= 0x40) {
                 break;
             }
-            p = (ADXT_OBJ *)((u8 *)p + 4);
         }
         if (i == n) {
             ADXRNA_SetTransSw(arg0->rna, 0);

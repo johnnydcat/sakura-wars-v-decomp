@@ -328,7 +328,7 @@ s32 RFMAI_GetVolumeInfG(s32 arg0, void *arg1);
 
 s32 fn_8028EB38(void *arg0, void *arg1, s32 arg2);
 
-s32 fn_8028EFCC(s32 arg0, u8 *arg1);
+s32 fn_8028EFCC(s32 arg0, RFMAI_DIR *arg1);
 
 s32 fn_8028F258(s32 arg0, s32 arg1, s32 arg2);
 
@@ -336,7 +336,7 @@ s32 fn_8028F3BC(s32 arg0);
 
 s32 fn_8028F530(s32 arg0);
 
-s32 RFMAI_GetDirInfG(s32 arg0,u8 *out,s32 max);
+s32 RFMAI_GetDirInfG(s32 arg0,RFMAI_DIRINF *out,s32 max);
 
 void fn_8028F994(s32 arg0, s32 arg1);
 

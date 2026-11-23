@@ -346,7 +346,7 @@ case -3: case -2: sprintf(lbl_80471C88,(char*)lbl_803CFFB0+0xE0,arg1);break;
 case (s32)0xFF000431: case (s32)0xFF000F5B: sprintf(lbl_80471C88,(char*)lbl_803CFFB0+0xF1,arg1,fn_802728C4());break;
 case (s32)0xFF000F17: case (s32)0xFF000F18:
 valid=0;w=0;h=0;
-if(arg0 && arg0->xE0==1) {w=arg0->xE8;h=arg0->xEC;if(w>0 && h>0) valid=1;}
+if(arg0 && arg0->sfh[0].valid==1) {w=arg0->sfh[0].width;h=arg0->sfh[0].height;if(w>0 && h>0) valid=1;}
 if(!valid) sprintf(lbl_80471C88,(char*)lbl_803CFFB0+0x105,arg1);
 else sprintf(lbl_80471C88,(char*)lbl_803CFFB0+0x163,arg1,w,h);
 break;

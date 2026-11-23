@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cri/sj.h"
 #include "cri/mwsfd.h"
+#include "cri/sfd.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8024BC74: first parameter of criProcess8026E334 */
 /* MWPLY_OBJ: first parameter of fn_8024CAB8 */
@@ -36,26 +37,11 @@
     s8 f6E;
 typedef struct S8024BC74_obj { S8024BC74_obj_MEMBERS } S8024BC74_obj;
 /* MWS_FRM: pointer type inferred from use (tinf): mwPlyGetCurFrm:arg1, fn_8024BF14:arg2, fn_8024C39C:arg2, fn_8024C42C:arg2, fn_8024E94C:arg1 */
-/* S8024BF14_temp_r3_2: pointer type inferred from use (tinf): fn_8024BF14:temp_r3_2 */
-#define S8024BF14_temp_r3_2_MEMBERS \
-    u8 p0[0xE0]; \
-    s32 fE0; \
-    u8 pE4[0xC]; \
-    s32 fF0; \
-    s32 fF4;
-typedef struct S8024BF14_temp_r3_2 { S8024BF14_temp_r3_2_MEMBERS } S8024BF14_temp_r3_2;
 /* S8024C39C_temp_r4: pointer type inferred from use (tinf): fn_8024C39C:temp_r4, fn_8024C42C:entry */
 #define S8024C39C_temp_r4_MEMBERS \
     s32 f0; \
     s32 f4;
 typedef struct S8024C39C_temp_r4 { S8024C39C_temp_r4_MEMBERS } S8024C39C_temp_r4;
-/* S8024C5E8_entry: pointer type inferred from use (tinf): fn_8024C5E8:entry */
-#define S8024C5E8_entry_MEMBERS \
-    u8 p0[0xE0]; \
-    s32 fE0; \
-    u8 pE4[0x1C]; \
-    s32 f100;
-typedef struct S8024C5E8_entry { S8024C5E8_entry_MEMBERS } S8024C5E8_entry;
 /* S8024C624_p2: pointer type inferred from use (tinf): fn_8024C624:info */
 #define S8024C624_p2_MEMBERS \
     u8 p0[0x10]; \
@@ -87,63 +73,7 @@ typedef struct S8024C624_p2 { S8024C624_p2_MEMBERS } S8024C624_p2;
     s32 f10C; \
     s64 f110;
 typedef struct S8024CACC_e { S8024CACC_e_MEMBERS } S8024CACC_e;
-/* S8024CDC4_e: pointer type inferred from use (tinf): fn_8024CDC4:e */
-#define S8024CDC4_e_MEMBERS \
-    u8 p0[0x2A4]; \
-    s32 f2A4; \
-    s32 f2A8; \
-    s32 f2AC; \
-    s32 f2B0;
-typedef struct S8024CDC4_e { S8024CDC4_e_MEMBERS } S8024CDC4_e;
-/* S8024CF28_handle: pointer type inferred from use (tinf): fn_8024CF28:handle */
-#define S8024CF28_handle_MEMBERS \
-    u8 p0[0x3990]; \
-    s32 f3990; \
-    s32 f3994;
-typedef struct S8024CF28_handle { S8024CF28_handle_MEMBERS } S8024CF28_handle;
-/* S8024D278_entry: pointer type inferred from use (tinf): mwPlyGetPlayingHdrInf:entry */
-#define S8024D278_entry_MEMBERS \
-    u8 p0[0xE8]; \
-    u32 fE8; \
-    u32 fEC; \
-    u32 fF0; \
-    u32 fF4; \
-    u8 pF8[0x8]; \
-    u32 f100; \
-    u32 f104; \
-    u32 f108; \
-    u32 f10C; \
-    u32 f110; \
-    u32 f114;
-typedef struct S8024D278_entry { S8024D278_entry_MEMBERS } S8024D278_entry;
-/* S8024D278_p: pointer type inferred from use (tinf): mwPlyGetPlayingHdrInf:p */
-#define S8024D278_p_MEMBERS \
-    u8 p0[0x2AC]; \
-    s32 f2AC; \
-    s32 f2B0;
-typedef struct S8024D278_p { S8024D278_p_MEMBERS } S8024D278_p;
 /* MWS_FRM: pointer type inferred from use (tinf): mwPlyGetPlayingHdrInf:arg1 */
-/* S8024E94C_entry: pointer type inferred from use (tinf): fn_8024E94C:entry */
-#define S8024E94C_entry_MEMBERS \
-    u8 p0[0xE0]; \
-    s32 fE0; \
-    u8 pE4[0x14]; \
-    s32 fF8;
-typedef struct S8024E94C_entry { S8024E94C_entry_MEMBERS } S8024E94C_entry;
-/* S8024E9D0_entry: pointer type inferred from use (tinf): fn_8024E9D0:entry */
-#define S8024E9D0_entry_MEMBERS \
-    u8 p0[0xE0]; \
-    s32 fE0; \
-    u8 pE4[0x18]; \
-    s32 fFC;
-typedef struct S8024E9D0_entry { S8024E9D0_entry_MEMBERS } S8024E9D0_entry;
-/* S8024EA08_entry: pointer type inferred from use (tinf): fn_8024EA08:entry */
-#define S8024EA08_entry_MEMBERS \
-    u8 p0[0xE0]; \
-    s32 fE0; \
-    u8 pE4[0x20]; \
-    s32 f104;
-typedef struct S8024EA08_entry { S8024EA08_entry_MEMBERS } S8024EA08_entry;
 /* S_criProcess8026E334_vt: pointer type inferred from use (tinf): criProcess8026E334:vt, criProcess8026E334:vt2, criUpdate8026E334:vt */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8024DEF4_arg0 T_fn_8024DEF4_arg0;
@@ -249,8 +179,8 @@ void fn_80248F78(void);
 
 void mwPlyGetCurFrm(MWPLY_OBJ *arg0, MWS_FRM *arg1) {
     void fn_8024BF14(MWPLY_OBJ *, S8024BC74_obj *, MWS_FRM *, void *);
-    s32 fn_8024E94C(void *, MWS_FRM *);
-    s32 fn_8024E9D0(void *, s32);
+    s32 fn_8024E94C(MWPLY_OBJ *, MWS_FRM *);
+    s32 fn_8024E9D0(MWPLY_OBJ *, s32);
     void fn_8024ED78(void *);
     void fn_8024EFDC(void *, void *, s32 *, s32 *);
     s32 mwPlyGetSfdHn(void *);
@@ -352,7 +282,7 @@ void fn_8024BF14(MWPLY_OBJ *arg0, S8024BC74_obj *arg1, MWS_FRM *arg2, void *unus
  s32 fn_8027FE28(void *,s32 *);
  s32 fn_802865DC(s32,s32,s32);
  s32 fn_802890B8(void *,s32);
- s32 fn_8024EA08(void *,s32);
+ s32 fn_8024EA08(MWPLY_OBJ *,s32);
  s32 mwPlyFxGetCompoMode(s32);
  s32 MWSFD_GetUsePicUsr(void);
  extern const char lbl_803CEA50[];
@@ -389,7 +319,7 @@ void fn_8024BF14(MWPLY_OBJ *arg0, S8024BC74_obj *arg1, MWS_FRM *arg2, void *unus
     s32 var_r4_2;
     u32 temp_r0;
     u32 temp_r4;
-    S8024BF14_temp_r3_2 *temp_r3_2;
+    MWSFD_SFHREC *temp_r3_2;
 
     temp_r6 = arg1->f1C;
     var_r18 = arg0->sfd;
@@ -455,10 +385,10 @@ var_r29_done:
     temp_r0 = (temp_r21 << 0x1D) - temp_r4;
     sp14 = fn_802865DC(temp_r24, var_r4_2, temp_r25 * var_r0_2);
     var_r18 = 0;
-    temp_r3_2 = (S8024BF14_temp_r3_2 *)((u8 *)arg0 + (temp_r21 % 8) * 0x38);
-    if ((s32) temp_r3_2->fE0 == 1) {
-        var_r20 = temp_r3_2->fF0;
-        var_r19 = temp_r3_2->fF4;
+    temp_r3_2 = &arg0->sfh[temp_r21 % 8];
+    if ((s32) temp_r3_2->valid == 1) {
+        var_r20 = temp_r3_2->x10;
+        var_r19 = temp_r3_2->x14;
         if ((var_r20 == 0) || (var_r19 == 0)) {
             var_r20 = temp_r28;
             var_r19 = temp_r27;
@@ -641,12 +571,12 @@ void mwPlyRelCurFrm(MWPLY_OBJ *arg0) {
 }
 
 s32 fn_8024C5E8(MWPLY_OBJ *arg0) {
-    S8024C5E8_entry *entry = (S8024C5E8_entry *)((u8 *)arg0 + (arg0->sfh_cur % 8) * 0x38);
+    MWSFD_SFHREC *entry = &arg0->sfh[arg0->sfh_cur % 8];
 
-    if (entry->fE0 != 1) {
+    if (entry->valid != 1) {
         return 0;
     }
-    return entry->f100;
+    return entry->fps;
 }
 
 void fn_8024C624(s32 arg0, s32 arg1, S8024C624_p2 *info) {
@@ -747,121 +677,121 @@ s32 i;
 arg0->sfh_cnt=0;
 arg0->sfh_cur=0;
 arg0->sfh_wr=0;
-arg0->xE0=0;
-arg0->xE4=0;
-arg0->xF8=0;
-arg0->xFC=0;
-arg0->x100=0;
-arg0->x104=17;
-arg0->x118=0;
-arg0->x11C=0;
-arg0->x130=0;
-arg0->x134=0;
-arg0->x138=0;
-arg0->x13C=17;
-arg0->x150=0;
-arg0->x154=0;
-arg0->x168=0;
-arg0->x16C=0;
-arg0->x170=0;
-arg0->x174=17;
-arg0->x188=0;
-arg0->x18C=0;
-arg0->x1A0=0;
-arg0->x1A4=0;
-arg0->x1A8=0;
-arg0->x1AC=17;
-arg0->x1C0=0;
-arg0->x1C4=0;
-arg0->x1D8=0;
-arg0->x1DC=0;
-arg0->x1E0=0;
-arg0->x1E4=17;
-arg0->x1F8=0;
-arg0->x1FC=0;
-arg0->x210=0;
-arg0->x214=0;
-arg0->x218=0;
-arg0->x21C=17;
-arg0->x230=0;
-arg0->x234=0;
-arg0->x248=0;
-arg0->x24C=0;
-arg0->x250=0;
-arg0->x254=17;
-arg0->x268=0;
-arg0->x26C=0;
-arg0->x280=0;
-arg0->x284=0;
-arg0->x288=0;
-arg0->x28C=17;
+arg0->sfh[0].valid=0;
+arg0->sfh[0].no=0;
+arg0->sfh[0].x18=0;
+arg0->sfh[0].x1C=0;
+arg0->sfh[0].fps=0;
+arg0->sfh[0].compo=17;
+arg0->sfh[1].valid=0;
+arg0->sfh[1].no=0;
+arg0->sfh[1].x18=0;
+arg0->sfh[1].x1C=0;
+arg0->sfh[1].fps=0;
+arg0->sfh[1].compo=17;
+arg0->sfh[2].valid=0;
+arg0->sfh[2].no=0;
+arg0->sfh[2].x18=0;
+arg0->sfh[2].x1C=0;
+arg0->sfh[2].fps=0;
+arg0->sfh[2].compo=17;
+arg0->sfh[3].valid=0;
+arg0->sfh[3].no=0;
+arg0->sfh[3].x18=0;
+arg0->sfh[3].x1C=0;
+arg0->sfh[3].fps=0;
+arg0->sfh[3].compo=17;
+arg0->sfh[4].valid=0;
+arg0->sfh[4].no=0;
+arg0->sfh[4].x18=0;
+arg0->sfh[4].x1C=0;
+arg0->sfh[4].fps=0;
+arg0->sfh[4].compo=17;
+arg0->sfh[5].valid=0;
+arg0->sfh[5].no=0;
+arg0->sfh[5].x18=0;
+arg0->sfh[5].x1C=0;
+arg0->sfh[5].fps=0;
+arg0->sfh[5].compo=17;
+arg0->sfh[6].valid=0;
+arg0->sfh[6].no=0;
+arg0->sfh[6].x18=0;
+arg0->sfh[6].x1C=0;
+arg0->sfh[6].fps=0;
+arg0->sfh[6].compo=17;
+arg0->sfh[7].valid=0;
+arg0->sfh[7].no=0;
+arg0->sfh[7].x18=0;
+arg0->sfh[7].x1C=0;
+arg0->sfh[7].fps=0;
+arg0->sfh[7].compo=17;
 arg0->x2A0=0;
 for(i=0;i<2;i++) {
-arg0->x2A4=0;
-arg0->x2A8=0;
-arg0->x2AC=0;
-arg0->x2B0=0;
-arg0->x2B4=0;
-arg0->x2B8=0;
-arg0->x2BC=0;
-arg0->x2C0=0;
-arg0->x2C4=0;
-arg0->x2C8=0;
-arg0->x2CC=0;
-arg0->x2D0=0;
-arg0->x2D4=0;
-arg0->x2D8=0;
-arg0->x2DC=0;
-arg0->x2E0=0;
-arg0->x2E4=0;
-arg0->x2E8=0;
-arg0->x2EC=0;
-arg0->x2F0=0;
-arg0->x2F4=0;
-arg0->x2F8=0;
-arg0->x2FC=0;
-arg0->x300=0;
-arg0->x304=0;
-arg0->x308=0;
-arg0->x30C=0;
-arg0->x310=0;
-arg0->x314=0;
-arg0->x318=0;
-arg0->x31C=0;
-arg0->x320=0;
-arg0->x324=0;
-arg0->x328=0;
-arg0->x32C=0;
-arg0->x330=0;
-arg0->x334=0;
-arg0->x338=0;
-arg0->x33C=0;
-arg0->x340=0;
-arg0->x344=0;
-arg0->x348=0;
-arg0->x34C=0;
-arg0->x350=0;
-arg0->x354=0;
-arg0->x358=0;
-arg0->x35C=0;
-arg0->x360=0;
-arg0->x364=0;
-arg0->x368=0;
-arg0->x36C=0;
-arg0->x370=0;
-arg0->x374=0;
-arg0->x378=0;
-arg0->x37C=0;
-arg0->x380=0;
-arg0->x384=0;
-arg0->x388=0;
-arg0->x38C=0;
-arg0->x390=0;
-arg0->x394=0;
-arg0->x398=0;
-arg0->x39C=0;
-arg0->x3A0=0;
-arg0=(MWPLY_OBJ *)&arg0->x100; /* the second 0x100-byte block, seen through a shifted handle */
+arg0->ach[0].valid=0;
+arg0->ach[0].type=0;
+arg0->ach[0].x08=0;
+arg0->ach[0].x0C=0;
+arg0->ach[1].valid=0;
+arg0->ach[1].type=0;
+arg0->ach[1].x08=0;
+arg0->ach[1].x0C=0;
+arg0->ach[2].valid=0;
+arg0->ach[2].type=0;
+arg0->ach[2].x08=0;
+arg0->ach[2].x0C=0;
+arg0->ach[3].valid=0;
+arg0->ach[3].type=0;
+arg0->ach[3].x08=0;
+arg0->ach[3].x0C=0;
+arg0->ach[4].valid=0;
+arg0->ach[4].type=0;
+arg0->ach[4].x08=0;
+arg0->ach[4].x0C=0;
+arg0->ach[5].valid=0;
+arg0->ach[5].type=0;
+arg0->ach[5].x08=0;
+arg0->ach[5].x0C=0;
+arg0->ach[6].valid=0;
+arg0->ach[6].type=0;
+arg0->ach[6].x08=0;
+arg0->ach[6].x0C=0;
+arg0->ach[7].valid=0;
+arg0->ach[7].type=0;
+arg0->ach[7].x08=0;
+arg0->ach[7].x0C=0;
+arg0->ach[8].valid=0;
+arg0->ach[8].type=0;
+arg0->ach[8].x08=0;
+arg0->ach[8].x0C=0;
+arg0->ach[9].valid=0;
+arg0->ach[9].type=0;
+arg0->ach[9].x08=0;
+arg0->ach[9].x0C=0;
+arg0->ach[10].valid=0;
+arg0->ach[10].type=0;
+arg0->ach[10].x08=0;
+arg0->ach[10].x0C=0;
+arg0->ach[11].valid=0;
+arg0->ach[11].type=0;
+arg0->ach[11].x08=0;
+arg0->ach[11].x0C=0;
+arg0->ach[12].valid=0;
+arg0->ach[12].type=0;
+arg0->ach[12].x08=0;
+arg0->ach[12].x0C=0;
+arg0->ach[13].valid=0;
+arg0->ach[13].type=0;
+arg0->ach[13].x08=0;
+arg0->ach[13].x0C=0;
+arg0->ach[14].valid=0;
+arg0->ach[14].type=0;
+arg0->ach[14].x08=0;
+arg0->ach[14].x0C=0;
+arg0->ach[15].valid=0;
+arg0->ach[15].type=0;
+arg0->ach[15].x08=0;
+arg0->ach[15].x0C=0;
+arg0=(MWPLY_OBJ *)((MWSFD_ACHINF *)arg0+16); /* the second 0x100-byte block, seen through a shifted handle */
 }
 }
 
@@ -962,20 +892,20 @@ void fn_8024CDC4(MWPLY_OBJ *arg0, void *arg1) {
     s32 spC;
     s32 sp8;
     s32 val;
-    S8024CDC4_e *e;
+    MWSFD_ACHINF *e;
     u8 id;
     u32 i;
 
     if (arg0->x2A0 != 1) {
         for (i = 0; i < 0x20; i++) {
             id = i + 0xC0;
-            e = (S8024CDC4_e *)((u8 *) arg0 + (u8) i * 16);
-            e->f2A4 = 0;
-            e->f2A8 = 0;
-            e->f2AC = 0;
-            e->f2B0 = 0;
+            e = &arg0->ach[(u8) i];
+            e->valid = 0;
+            e->type = 0;
+            e->x08 = 0;
+            e->x0C = 0;
             if (fn_802829DC(arg1, id, &sp14) == 1 && sp14 == 1) {
-                e->f2A4 = 1;
+                e->valid = 1;
                 if (fn_80282C44(arg1, id, &sp10) == 1) {
                     switch (sp10) {
                     case 1: val = 1; break;
@@ -985,13 +915,13 @@ void fn_8024CDC4(MWPLY_OBJ *arg0, void *arg1) {
                     case 8: val = 5; break;
                     default: val = 0; break;
                     }
-                    e->f2A8 = val;
+                    e->type = val;
                 }
                 if (fn_80282C8C(arg1, id, &spC) == 1) {
-                    e->f2AC = spC;
+                    e->x08 = spC;
                 }
                 if (fn_80282CB0(arg1, id, &sp8) == 1) {
-                    e->f2B0 = sp8;
+                    e->x0C = sp8;
                 }
             }
         }
@@ -1001,16 +931,6 @@ void fn_8024CDC4(MWPLY_OBJ *arg0, void *arg1) {
 }
 
 void fn_8024CF28(MWPLY_OBJ *arg0);
-typedef struct T_fn_8024CF28_arg0_e2A4 {
-    s32 f0;
-    s32 f4;
-    u8 pad8[0x8];
-} T_fn_8024CF28_arg0_e2A4;
-
-typedef struct T_fn_8024CF28_arg0 {
-    u8 pad0[0x2A4];
-    T_fn_8024CF28_arg0_e2A4 f2A4[1];
-} T_fn_8024CF28_arg0;
 void fn_8024CF28(MWPLY_OBJ *arg0) {
  s32 mwPlyGetSfdHn(void *);
  void fn_80254834(s32,s32,s32);
@@ -1022,32 +942,32 @@ void fn_8024CF28(MWPLY_OBJ *arg0) {
  s32 type;
  s32 valid;
  s32 a;
- S8024CF28_handle *handle;
+ SFD_OBJ *handle;
  s32 first;
  s32 second;
  s32 i;
  s32 b;
- MWPLY_OBJ *p; T_fn_8024CF28_arg0 *obj = (T_fn_8024CF28_arg0 *)arg0;
- handle=(S8024CF28_handle *)mwPlyGetSfdHn(arg0);
+ MWSFD_ACHINF *p;
+ handle=(SFD_OBJ *)mwPlyGetSfdHn(arg0);
  first=0; b=-1;
  if(arg0->sst[0].used==1 && arg0->sst[0].x18==1) {
- b=arg0->sst[0].x1C; p=(MWPLY_OBJ *)((u8*)arg0+b*16);
- if(p->x2A4==1 && p->x2A8==5) {fn_80254834((s32)arg0,0,b);first=1;}
+ b=arg0->sst[0].x1C; p=&arg0->ach[b];
+ if(p->valid==1 && p->type==5) {fn_80254834((s32)arg0,0,b);first=1;}
  if(first!=1){b=-1;fn_802548E0(arg0,0);}
  }
  second=0;a=-1;
  if(arg0->sst[1].used==1 && arg0->sst[1].x18==1){
  a=arg0->sst[1].x1C;
- if((obj->f2A4[a].f0)==1){fn_80254834((s32)arg0,1,a);second=1;}
+ if((arg0->ach[a].valid)==1){fn_80254834((s32)arg0,1,a);second=1;}
  if(second!=1){a=-1;fn_802548E0(arg0,1);}
  }
  valid=0;SFD_GetCond((s32)handle,30,&index);
- if(index==-1){for(i=0,p=(MWPLY_OBJ *)((u8 *)arg0);i<32;p = (MWPLY_OBJ *)((u8 *)p + 16),i++){if(p->x2A4==1 && i!=b && i!=a){index=i;break;}}}
+ if(index==-1){for(i=0;i<32;i++){if(arg0->ach[i].valid==1 && i!=b && i!=a){index=i;break;}}}
  if(index!=-1 && index!=b && index!=a){
- type=(obj->f2A4[index].f4);
+ type=(arg0->ach[index].type);
  if(type==1)valid=1;
- if(type==2 && handle->f3990==1)valid=1;
- if(type==0 && handle->f3994==1)valid=1;
+ if(type==2 && handle->x3990==1)valid=1;
+ if(type==0 && handle->x3994==1)valid=1;
  }
  if(valid==0)fn_80253178(arg0,0);
  if(first==1 || second==1)MWSFD_SetCond(arg0,0x43,0);
@@ -1088,7 +1008,7 @@ extern const char lbl_803CEA50[];
 CriInfo64 info;
 s32 value;
 s32 ring;
-void *handle; S8024D278_p *p; S8024D278_entry *entry; MWPLY_OBJ *scan;
+void *handle; MWPLY_OBJ *p; MWPLY_OBJ *entry; MWPLY_OBJ *scan;
 s32 type,i;
 u32 high,low;
 s32 found;
@@ -1102,30 +1022,30 @@ fn_8027E764(handle,&info);
 ring=arg0->sfh_cur%8;
 found=-1;
 scan=arg0;
-for(i=0;i<32;scan=(MWPLY_OBJ *)((u8*)scan+16),i++) {
-if(scan->x2A4==1) {found=i;break;}
+for(i=0;i<32;scan=(MWPLY_OBJ *)((MWSFD_ACHINF *)scan+1),i++) {
+if(scan->ach[0].valid==1) {found=i;break;}
 }
 arg1->bufadr=1;
 arg1->fmt=arg0->prm.mode;
 ring*=0x38;
-entry=(S8024D278_entry *)((u8*)arg0+ring);
-arg1->width=entry->fE8;
-arg1->height=entry->fEC;
-arg1->x10=entry->fF0;
-arg1->x14=entry->fF4;
+entry=(MWPLY_OBJ *)((u8*)arg0+ring); /* sfh[sfh_cur % 8] through a shifted handle */
+arg1->width=entry->sfh[0].width;
+arg1->height=entry->sfh[0].height;
+arg1->x10=entry->sfh[0].x10;
+arg1->x14=entry->sfh[0].x14;
 arg1->pstruct=value;
-arg1->fps=entry->f100;
-arg1->time=entry->f104;
-arg1->x24=entry->f108;
-arg1->x3C=entry->f10C;
-high=entry->f110; low=entry->f114;
+arg1->fps=entry->sfh[0].fps;
+arg1->time=entry->sfh[0].compo;
+arg1->x24=entry->sfh[0].x28;
+arg1->x3C=entry->sfh[0].x2C;
+high=entry->sfh[0].ts_hi; low=entry->sfh[0].ts_lo;
 arg1->usrlen=low; arg1->usrdat=high;
 arg1->frmno=info.words[10];
 arg1->tblsrc=info.words[9];
 if(found!=-1) {
-p=(S8024D278_p *)((u8*)arg0+found*16);
-arg1->x34=p->f2B0;
-arg1->x38=p->f2AC;
+p=(MWPLY_OBJ *)((MWSFD_ACHINF *)arg0+found);
+arg1->x34=p->ach[0].x0C;
+arg1->x38=p->ach[0].x08;
 }
 }
 }
@@ -1852,17 +1772,17 @@ void fn_8024E948(void) {
     fn_80287BC4();
 }
 
-s32 fn_8024E94C(void *arg0, MWS_FRM *arg1);
-s32 fn_8024E94C(void *arg0, MWS_FRM *arg1) {
+s32 fn_8024E94C(MWPLY_OBJ *arg0, MWS_FRM *arg1);
+s32 fn_8024E94C(MWPLY_OBJ *arg0, MWS_FRM *arg1) {
     s32 fn_8028910C(void *, s32);
-    S8024E94C_entry *entry = (S8024E94C_entry *)((u8 *)arg0 + (arg1->x38 % 8) * 0x38);
+    MWSFD_SFHREC *entry = &arg0->sfh[arg1->x38 % 8];
     s32 count;
     s32 result;
 
-    if (entry->fE0 != 1) {
+    if (entry->valid != 1) {
         count = 0;
     } else {
-        count = entry->fF8;
+        count = entry->x18;
     }
     result = count == 1;
     if ((void *)arg1->xA0 != NULL) {
@@ -1871,24 +1791,24 @@ s32 fn_8024E94C(void *arg0, MWS_FRM *arg1) {
     return result;
 }
 
-s32 fn_8024E9D0(void *arg0, s32 arg1);
-s32 fn_8024E9D0(void *arg0, s32 arg1) {
-    S8024E9D0_entry *entry = (S8024E9D0_entry *)((u8 *)arg0 + (arg1 % 8) * 0x38);
+s32 fn_8024E9D0(MWPLY_OBJ *arg0, s32 arg1);
+s32 fn_8024E9D0(MWPLY_OBJ *arg0, s32 arg1) {
+    MWSFD_SFHREC *entry = &arg0->sfh[arg1 % 8];
 
-    if (entry->fE0 != 1) {
+    if (entry->valid != 1) {
         return 0;
     }
-    return entry->fFC;
+    return entry->x1C;
 }
 
-s32 fn_8024EA08(void *arg0, s32 arg1);
-s32 fn_8024EA08(void *arg0, s32 arg1) {
-    S8024EA08_entry *entry = (S8024EA08_entry *)((u8 *)arg0 + (arg1 % 8) * 0x38);
+s32 fn_8024EA08(MWPLY_OBJ *arg0, s32 arg1);
+s32 fn_8024EA08(MWPLY_OBJ *arg0, s32 arg1) {
+    MWSFD_SFHREC *entry = &arg0->sfh[arg1 % 8];
 
-    if (entry->fE0 != 1) {
+    if (entry->valid != 1) {
         return 0x11;
     }
-    return entry->f104;
+    return entry->compo;
 }
 
 void fn_8024EA40(void *arg0, s32 *arg1, s32 *arg2) {

@@ -12,9 +12,9 @@
 /* pointee structs (pointer analysis, s58) */
 /* .bss of this file (0x80453A90-0x80453AA0), in ROM order */
 
-void (*lbl_80453A90[1])(s32, s32) = {0};
-void (*lbl_80453A94[1])(s32, s32) = {0};
-void (*lbl_80453A98[1])(s32) = {0};
+void (*lbl_80453A90[1])(void *, s32) = {0};
+void (*lbl_80453A94[1])(void *, s32) = {0};
+void (*lbl_80453A98[1])(void *) = {0};
 void (*lbl_80453A9C[1])(s32) = {0};
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -95,7 +95,7 @@ void ADXAMP_SetSfreq(ADXAMP_OBJ *arg0, s32 arg1) {
 }
 
 void ADXB_SetAhxInSj(ADXB_OBJ *arg0, s32 arg1) {
-    s32 temp = arg0->nsmpl;
+    void *temp = arg0->ahx;
 
     if (temp != 0) {
         lbl_80453A90[0](temp, arg1);
@@ -103,7 +103,7 @@ void ADXB_SetAhxInSj(ADXB_OBJ *arg0, s32 arg1) {
 }
 
 void ADXB_SetAhxDecSmpl(ADXB_OBJ *arg0, s32 arg1) {
-    s32 temp = arg0->nsmpl;
+    void *temp = arg0->ahx;
 
     if (temp != 0) {
         lbl_80453A94[0](temp, arg1);
@@ -121,7 +121,7 @@ void ADXB_ExecOneAhx(s32 arg0) {
 }
 
 void ADXB_AhxTermSupply(ADXB_OBJ *arg0) {
-    s32 temp = arg0->nsmpl;
+    void *temp = arg0->ahx;
 
     if (temp != 0) {
         lbl_80453A98[0](temp);

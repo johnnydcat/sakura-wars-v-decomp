@@ -56,7 +56,7 @@ s32 ADXF_GetFnameRangeEx(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 
 M2C_UNK LSC_Stop(s32 arg0);
 
-void fn_8024C624(s32 arg0, s32 arg1, void *info);
+void fn_8024C624(u8 *arg0, s32 arg1, void *info);
 
 void fn_8024C8CC(void *arg0);
 
@@ -136,7 +136,7 @@ void mw_sfd_start_ex(MWPLY_OBJ *arg0) {
  if(fn_8024ECB0(arg0)){MWSFSVM_Error((s32)("E201213 mw_sfd_start_ex: can't set AddInfSJ"));return;}
  fn_8024ED3C(arg0);fn_8024C8CC(arg0);
  }
- callback=(void (*)(s32))arg0->x680;if(callback)callback(arg0->x67C);
+ callback=arg0->x680;if(callback)callback(arg0->x67C);
  arg0->x684=-1;arg0->x688=-1;arg0->x68C=-1;
  arg0->ngetfrm=0;arg0->nrelfrm=0;
  if((s32)arg0->linkstm==1){
@@ -236,7 +236,7 @@ void fn_80252708(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void mwPlyStartMem(MWPLY_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3);
+void mwPlyStartMem(MWPLY_OBJ *arg0, u8 *arg1, s32 arg2, s32 arg3);
 
 void poolfill_80252228_3(void) {
     MWSFSVM_Error((s32)"E08111003 memory entry is over 16.");
@@ -245,7 +245,7 @@ void poolfill_80252228_3(void) {
     MWSFSVM_Error((s32)"E08111005 mwPlyStartMemSeamless: can't play file type MPV. Use memory file system(MFS).");
 }
 
-void mwPlyStartMem(MWPLY_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void mwPlyStartMem(MWPLY_OBJ *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     s32 MWSFD_IsEnableHndl(s32 *);
     void fn_802546A4(s32);
@@ -273,22 +273,22 @@ void mwPlyStartMem(MWPLY_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
     mwPlyLinkStm(arg0, arg3);
     mwSfdStop(arg0);
     arg0->x538 = arg3;
-    arg0->x530 = arg1;
+    arg0->uni_ck.data = arg1;
     if ((u32) arg2 == 0xFFFFFFFF) {
         fn_8024C624(arg1, 0x5000, &sp8);
         v = sp8.f1C == -1 ? 0 : sp8.f44;
-        arg0->x534 = v;
+        arg0->uni_ck.len = v;
         if (v == 0) {
             MWSFSVM_Error((s32) ("E08111001 failed to get file size form sofdec header."));
             return;
         }
     } else {
-        arg0->x534 = arg2;
+        arg0->uni_ck.len = arg2;
     }
     obj = arg0->uni_sj;
     SJ_Reset(obj);
     obj = arg0->uni_sj;
-    SJ_PutChunk(obj, 1, (SJCK *)&arg0->x530);
+    SJ_PutChunk(obj, 1, &arg0->uni_ck);
     arg0->file_sj = (s32)arg0->uni_sj;
     mw_sfd_start_ex(arg0);
     fn_802546A4(0);
@@ -355,8 +355,8 @@ M2C_UNK mwSfdStop(MWPLY_OBJ *arg0) {
         }
         obj = arg0->uni_sj;
         arg0->x538 = 0;
-        arg0->x530 = 0;
-        arg0->x534 = 0;
+        arg0->uni_ck.data = 0;
+        arg0->uni_ck.len = 0;
         arg0->x53C = 0;
         if (obj != 0) {
             SJ_Reset(obj);

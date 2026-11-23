@@ -6,7 +6,6 @@
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8026FA8C: first parameter of criProcess8026E334 */
 
-typedef struct { s32 f0; SJ f4; s32 f8, fC, f10, f14; } CriStreamInfo;
 
 SJ SJRBF_Create(s32, s32, s32);
 s32 SFLIB_SetErr();
@@ -14,55 +13,6 @@ s32 SFLIB_SetErr();
 extern s32 lbl_804761A8[];
 extern s32 lbl_804761AC[];
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-} Unk10;
-typedef struct T8026FF2C_a_elem {
-    s32 f0;
-    u8 p4[0x84];
-} T8026FF2C_a_elem;
-typedef struct SFD_STMCFG {
-    /* 0x00 */ CriStreamInfo info;
-    /* 0x18 */ s32 w[4];
-} SFD_STMCFG;
-/* stream record of the SFD handle (0x74 bytes; SFD handle + 0x13B8, 8 records, see out/header_requests.txt) */
-typedef struct SFD_STM {
-    /* 0x00 */ s32 state;
-    /* 0x04 */ s32 kind;
-    /* 0x08 */ s32 f8;
-    /* 0x0C */ s32 fC;
-    /* 0x10 */ union {
-        struct {
-            /* 0x10 */ union {
-                struct {
-                    /* 0x10 */ SFD_STMCFG c;          /* stream joint record (fn_8026FCFC) */
-                    /* 0x38 */ s32 sub[5];
-                } s;
-                struct {
-                    /* 0x10 */ s32 f10;
-                    /* 0x14 */ s32 f14;
-                    /* 0x18 */ s32 f18;
-                    /* 0x1C */ s32 f1C;
-                    /* 0x20 */ struct T8026FF2C_a_elem *f20;
-                    /* 0x24 */ s32 f24[10];
-                } r;                                  /* buffer record (fn_8026FF2C, fn_8027000C) */
-            } v;
-            /* 0x4C */ s32 f4C;
-            /* 0x50 */ s32 f50;
-        } x;
-        Unk10 ent[6];
-    } u;
-    /* 0x70 */ s32 f70;
-} SFD_STM;
-/* view of the SFD handle's stream records and frame work (members missing in include/cri/sfd.h SFD_OBJ) */
-typedef struct SFD_OBJ_STM {
-    /* 0x0000 */ u8 pad0[0x13B8];
-    /* 0x13B8 */ SFD_STM stm[8];
-    /* 0x1758 */ T8026FF2C_a_elem x1758[16];
-} SFD_OBJ_STM;
 
 SJ SJMEM_Create(s32 arg0, s32 arg1);
 
@@ -125,9 +75,9 @@ void fn_8026FB2C(void *arg0) {
 
 }
 
-s32 fn_8026FB30(SFD_OBJ_STM *arg0, SFD_STM *arg1, s32 *arg2) {
+s32 fn_8026FB30(SFD_OBJ *arg0, SFD_STM *arg1, s32 *arg2) {
     s32 fn_8026FCFC(SFD_STM *, s32 *, s32 *, s32, s32);
-    void fn_8026FF2C(SFD_OBJ_STM *, void *, s32 *, s32 *, s32);
+    void fn_8026FF2C(SFD_OBJ *, void *, s32 *, s32 *, s32);
     void fn_8027000C(void *, s32 *, s32 *, s32);
     s32 offs[8];
     s32 acc;
@@ -199,7 +149,7 @@ s32 fn_8026FCFC(SFD_STM *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
     s32 state;
     s32 err;
     s32 lock[2];
-    CriStreamInfo info;
+    SFD_STMINFO info;
     s32 size;
     arg0 += arg3;
     size = arg2[arg3];
@@ -247,9 +197,9 @@ s32 fn_8026FCFC(SFD_STM *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
     return 0;
 }
 
-void fn_8026FE60(SFD_OBJ_STM *arg0) {
+void fn_8026FE60(SFD_OBJ *arg0) {
     SFD_STM *rec;
-    CriStreamInfo *slot;
+    SFD_STMINFO *slot;
     struct SJ_OBJ *obj;
 
     rec = &arg0->stm[0];
@@ -280,8 +230,8 @@ void fn_8026FE60(SFD_OBJ_STM *arg0) {
         }
     }
 }
-void fn_8026FF2C(SFD_OBJ_STM *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4);
-void fn_8026FF2C(SFD_OBJ_STM *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+void fn_8026FF2C(SFD_OBJ *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4);
+void fn_8026FF2C(SFD_OBJ *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     SFD_STM *temp_r10;
     s32 flag;
     s32 i;
@@ -343,9 +293,9 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     SFD_STM *rec;
     s32 self = arg0;
     SFD_STMCFG *dst;
-    SFD_OBJ_STM *o;
+    SFD_OBJ *o;
 
-    o = (SFD_OBJ_STM *)self;
+    o = (SFD_OBJ *)self;
     if (CheckCfg_80270088(arg1) != 0) {
         return SFLIB_SetErr(self, 0xFF000408);
     }
@@ -357,7 +307,7 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     self = (u32)arg1[1] != 0;
     SFLIB_LockCs((M2C_UNK *)&sp8);
     rec->kind = self;
-    dst->info = *(CriStreamInfo *)arg1;
+    dst->info = *(SFD_STMINFO *)arg1;
     dst->w[0] = 0;
     dst->w[1] = 0;
     dst->w[2] = 0;
@@ -367,7 +317,7 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     return 0;
 }
 
-s32 fn_8027023C(SFD_OBJ_STM *arg0) {
+s32 fn_8027023C(SFD_OBJ *arg0) {
     s32 fn_80280CF4(s32, s32);
     s32 var_r0;
     s32 temp_r3;
@@ -391,13 +341,13 @@ s32 fn_8027023C(SFD_OBJ_STM *arg0) {
     return 1;
 }
 
-void fn_802702E0(SFD_OBJ_STM *arg0, s32 arg1, s32 arg2, Unk10 *arg3) {
+void fn_802702E0(SFD_OBJ *arg0, s32 arg1, s32 arg2, SFD_STMENT *arg3) {
     SFD_STM *p = &arg0->stm[arg1];
 
     p->u.ent[arg2] = *arg3;
 }
 
-void fn_80270314(SFD_OBJ_STM *arg0, s32 arg1, s32 arg2, Unk10 *arg3) {
+void fn_80270314(SFD_OBJ *arg0, s32 arg1, s32 arg2, SFD_STMENT *arg3) {
     SFD_STM *p = &arg0->stm[arg1];
 
     *arg3 = p->u.ent[arg2];
@@ -414,8 +364,8 @@ s32 fn_80270350(s32 arg0, s32 arg1, s32 arg2) {
     return fn_80270358(arg0, arg1, arg2, 1);
 }
 
-s32 fn_80270358(SFD_OBJ_STM *arg0, s32 arg1, s32 *arg2, s32 arg3);
-s32 fn_80270358(SFD_OBJ_STM *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+s32 fn_80270358(SFD_OBJ *arg0, s32 arg1, s32 *arg2, s32 arg3);
+s32 fn_80270358(SFD_OBJ *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     SJCK b;
     SJCK a;
     s32 n;
@@ -464,7 +414,7 @@ s32 fn_802704A8(s32 arg0, s32 arg1, s32 arg2) {
 #pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 s32 fn_802704B0(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3);
 s32 fn_802704B0(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3){
-    SFD_OBJ_STM *o = (SFD_OBJ_STM *)arg0;
+    SFD_OBJ *o = arg0;
  SJCK range, extra, second, first;
  SJ other;
  s32 opposite,total,result,left;
@@ -504,7 +454,7 @@ s32 fn_802704B0(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3){
  return result;
 }
 
-void fn_80270728(SFD_OBJ_STM *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+void fn_80270728(SFD_OBJ *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     M2C_UNK SFLIB_LockCs(M2C_UNK *);
     M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
     SFD_STM *entry= &arg0->stm[arg1];
@@ -516,7 +466,7 @@ void fn_80270728(SFD_OBJ_STM *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     SFLIB_UnlockCs(sp8);
 }
 
-void fn_8027078C(SFD_OBJ_STM *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fn_8027078C(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK SFLIB_LockCs(M2C_UNK *);
     M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
     SFD_STM *entry= &arg0->stm[arg1];
@@ -528,15 +478,15 @@ void fn_8027078C(SFD_OBJ_STM *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SFLIB_UnlockCs(sp8);
 }
 
-s32 fn_802707E8(SFD_OBJ_STM *arg0, s32 arg1) {
+s32 fn_802707E8(SFD_OBJ *arg0, s32 arg1) {
     return arg0->stm[arg1].u.x.v.s.c.info.fC;
 }
 
-s32 fn_802707F8(SFD_OBJ_STM *arg0, s32 arg1) {
+s32 fn_802707F8(SFD_OBJ *arg0, s32 arg1) {
     return arg0->stm[arg1].u.x.v.s.c.w[3];
 }
 
-s32 fn_80270808(SFD_OBJ_STM *arg0, s32 arg1) {
+s32 fn_80270808(SFD_OBJ *arg0, s32 arg1) {
     M2C_UNK SFLIB_LockCs(M2C_UNK *);
     M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
     SFD_STM *entry= &arg0->stm[arg1];
@@ -559,8 +509,8 @@ s32 fn_80270808(SFD_OBJ_STM *arg0, s32 arg1) {
     return result;
 }
 
-s32 fn_8027089C(SFD_OBJ_STM *arg0, s32 arg1, s32 *arg2);
-s32 fn_8027089C(SFD_OBJ_STM *arg0, s32 arg1, s32 *arg2) {
+s32 fn_8027089C(SFD_OBJ *arg0, s32 arg1, s32 *arg2);
+s32 fn_8027089C(SFD_OBJ *arg0, s32 arg1, s32 *arg2) {
     M2C_UNK SFLIB_SetErr();
     SFD_STM *entry= &arg0->stm[arg1];
 
@@ -572,7 +522,7 @@ s32 fn_8027089C(SFD_OBJ_STM *arg0, s32 arg1, s32 *arg2) {
     return 0;
 }
 
-void fn_802708D4(SFD_OBJ_STM *arg0, s32 arg1, s32 arg2) {
+void fn_802708D4(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
     SFD_STM *entry= &arg0->stm[arg1];
     s32 value = entry->u.x.v.s.c.w[3];
 
@@ -581,7 +531,7 @@ void fn_802708D4(SFD_OBJ_STM *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-s32 fn_802708F4(SFD_OBJ_STM *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+s32 fn_802708F4(SFD_OBJ *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 fn_80280C78(void *, M2C_UNK, M2C_UNK, s32 *, M2C_UNK);
     SFD_STM *entry= &arg0->stm[arg1];
 
@@ -592,7 +542,7 @@ s32 fn_802708F4(SFD_OBJ_STM *arg0, s32 arg1, s32 *arg2, s32 arg3) {
 }
 
 s32 fn_80270924(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SFD_OBJ_STM *o = (SFD_OBJ_STM *)arg0;
+    SFD_OBJ *o = arg0;
     s32 fn_80280C78(void *, M2C_UNK, M2C_UNK, s32 *, M2C_UNK);
     SFD_STM *entry;
     s32 result;
@@ -606,29 +556,29 @@ s32 fn_80270924(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return result;
 }
 
-void fn_80270988(SFD_OBJ_STM *arg0, s32 arg1, s32 arg2);
-void fn_80270988(SFD_OBJ_STM *arg0, s32 arg1, s32 arg2) {
+void fn_80270988(SFD_OBJ *arg0, s32 arg1, s32 arg2);
+void fn_80270988(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
     if (arg1 != 8) {
         arg0->stm[arg1].f8 = arg2;
     }
 }
 
-s32 fn_802709A0(SFD_OBJ_STM *arg0, s32 arg1);
-s32 fn_802709A0(SFD_OBJ_STM *arg0, s32 arg1) {
+s32 fn_802709A0(SFD_OBJ *arg0, s32 arg1);
+s32 fn_802709A0(SFD_OBJ *arg0, s32 arg1) {
     if (arg1 == 8) {
         return 0;
     }
     return arg0->stm[arg1].f8;
 }
 
-void fn_802709C0(SFD_OBJ_STM *arg0, s32 arg1, s32 arg2) {
+void fn_802709C0(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
     if (arg1 != 8) {
         arg0->stm[arg1].fC = arg2;
     }
 }
 
-s32 fn_802709D8(SFD_OBJ_STM *arg0, s32 arg1);
-s32 fn_802709D8(SFD_OBJ_STM *arg0, s32 arg1) {
+s32 fn_802709D8(SFD_OBJ *arg0, s32 arg1);
+s32 fn_802709D8(SFD_OBJ *arg0, s32 arg1) {
     if (arg1 == 8) {
         return 1;
     }

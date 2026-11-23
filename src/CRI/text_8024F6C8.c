@@ -61,7 +61,7 @@ void LSC_SetStmHndl(void *arg0, s32 arg1);
 
 #pragma sdata2_threshold 0
 
-s32 SJUNI_Create(s32 arg0, s32 arg1, s32 arg2);
+SJ SJUNI_Create(s32 arg0, s32 arg1, s32 arg2);
 
 void fn_8024C624(s32 arg0, s32 arg1, void *info);
 
@@ -83,7 +83,7 @@ void fn_8024EAFC(void *arg0);
 
 s32 fn_8024EBDC(void *arg0);
 
-s32 fn_8024EC00(void *arg0);
+SJ fn_8024EC00(MWPLY_OBJ *arg0);
 
 void fn_8024EC90(void *arg0);
 
@@ -663,7 +663,7 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  s32 sp20,sp1C,sp18,sp14,sp10,spC,sp8;
  MWSFD_LIBWORK *state; MWSFD_LIBWORK *base; MWPLY_OBJ *p;
  s32 i,ok,handle,flag;
- s32 tmp504,tmp524,tmp5c,tmpc8;
+ s32 tmp504,tmp5c,tmpc8; SJ tmp524;
  MWSFD_LIBWORK *obj;
 
  if (arg0==NULL) { MWSFSVM_Error((s32)(lbl_803CF5AC+0x3C0)); return 0; }
@@ -770,7 +770,7 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
   return 0;
  }
  tmp524=SJUNI_Create(1,p->uni_buf,p->uni_wksize);
- p->uni_sj= (void *)(tmp524);
+ p->uni_sj= tmp524;
  if (tmp524==0) {
   MWSFSVM_Error((s32)(lbl_803CF5AC+0x506));
   mwPlyRequestStop(p);
@@ -865,7 +865,7 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  }
  p->sfx= (void *)(tmpc8);
  ((void (*)(void *,s32))fn_8024EAFC)(p,p->prm.compo);
- p->x4C0= (void *)(fn_8024EC00(p));
+ p->x4C0= fn_8024EC00(p);
  if (fn_8024ECB0(p)!=0) {
   MWSFSVM_Error((s32)(lbl_803CF5AC+0x54A));
   mwPlyRequestStop(p);
