@@ -24,7 +24,7 @@ typedef struct Obj803DFC78_Stream {
     f32 f14; /* fade speed */
     char f18[0x100]; /* file name */
 } Obj803DFC78_Stream;
-/* GnkMsManager: vtable GnkMsManager_vtbl (auto/text_80011DF4.cpp); ctor/dtor GnkMsManager_ctor, GnkMsManager_dtor; alloc size 0x7A0; base GnkTask */
+/* GnkMsManager: vtable GnkMsManager_vtbl (auto/gnk_ms_manager.cpp); ctor/dtor GnkMsManager_ctor, GnkMsManager_dtor; alloc size 0x7A0; base GnkTask */
 #define Obj803DFC78_MEMBERS \
     Obj803DFE00_MEMBERS \
     u32 f34; \

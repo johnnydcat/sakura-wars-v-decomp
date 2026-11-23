@@ -38,9 +38,9 @@ typedef struct T_lbl_8056FF88 {
     u8 p0[0x8]; \
     s32 f8;
 typedef struct Obj80404750_f2B0 { Obj80404750_f2B0_MEMBERS } Obj80404750_f2B0;
-/* Obj80404398: vtable SlgEventScrSysCmdTable (auto/text_8017C100.c) */
+/* Obj80404398: vtable SlgEventScrSysCmdTable (auto/slg_event_scr_inst_sys.cpp) */
 #define Obj80404398_MEMBERS
-/* SlgEventScrInstSys: vtable SlgEventScrInstSys_vtbl (auto/text_8017C100.c) */
+/* SlgEventScrInstSys: vtable SlgEventScrInstSys_vtbl (auto/slg_event_scr_inst_sys.cpp) */
 #define Obj80404750_MEMBERS \
     void *f0; \
     void *f4; \
@@ -83,7 +83,7 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
     u32 f3C; \
     s32 f40;
 struct T_8017C100_37 { T_8017C100_37_MEMBERS };
-/* SlgEventScrInstSysSet: vtable SlgEventScrInstSysSet_vtbl (auto/text_8017C100.c) */
+/* SlgEventScrInstSysSet: vtable SlgEventScrInstSysSet_vtbl (auto/slg_event_scr_inst_sys.cpp) */
 #define Obj80404780_MEMBERS
 /* a pointer-to-member constant as its three words {this offset, vtable slot (-1: not virtual), function} */
 typedef union PtmfConst { struct { u32 a, b, c; } words; Pmf fn; } PtmfConst;

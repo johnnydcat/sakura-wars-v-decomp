@@ -147,7 +147,7 @@ auto/text_800117D0.c:
 	.rodata     start:0x803B4130 end:0x803B4168
 	.sbss       start:0x8056FCD0 end:0x8056FCF0
 
-auto/text_80011DF4.cpp:
+auto/gnk_ms_manager.cpp:
 	.text       start:0x80011BC4 end:0x800145BC
 	.rodata     start:0x803B4168 end:0x803B70A0
 	.data       start:0x803DFC78 end:0x803DFCB0
@@ -208,7 +208,7 @@ auto/text_80017BA8.c:
 	.text       start:0x80017BA8 end:0x80017BB8
 	.sbss       start:0x8056FD58 end:0x8056FD60
 
-auto/text_80017BB8.cpp:
+auto/homebutton.cpp:
 	.text       start:0x80017BB8 end:0x80019338
 	.rodata     start:0x803B75C0 end:0x803B77E0
 	.data       start:0x803DFE38 end:0x803DFE60
@@ -2339,7 +2339,7 @@ auto/text_8017A33C.c:
 	.data       start:0x80403FD8 end:0x80404398
 	.sdata2     start:0x805732A8 end:0x805732C8
 
-auto/text_8017C100.cpp:
+auto/slg_event_scr_inst_sys.cpp:
 	.text       start:0x8017C110 end:0x8017EEC0
 	.ctors      start:0x803B313C end:0x803B3140
 	.rodata     start:0x803C1808 end:0x803C1C10
