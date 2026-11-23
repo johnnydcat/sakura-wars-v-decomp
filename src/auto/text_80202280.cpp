@@ -712,7 +712,7 @@ void fn_802029FC(Obj8040A4C4 *arg0, s32 arg1) {
         if (s != NULL) {
             RcStr_Assign(&str, s);
         } else {
-            s = ((s8 *)&lbl_803C9200 + 0x14);
+            s = (s8 *)lbl_803C9200.s14;
             RcStr_Assign(&str, s);
         }
     } else {
@@ -892,11 +892,13 @@ f32 fn_80203464(Obj8040A4C4 *arg0, s32 arg1, s32 arg2) {
 
     if (arg1 < arg2) {
         for (i = arg1; i < arg2; i++) {
-            sum += ((V_fn_80203464_arg0_i_0x28 *)((u8 *)arg0 + i * 0x28))->fBC + fn_80203544(arg0, ((V_fn_80203464_arg0_i_0x28 *)((u8 *)arg0 + i * 0x28))->fA4, ((V_fn_80203464_arg0_i_0x28 *)((u8 *)arg0 + i * 0x28))->fCC);
+            V_fn_80203464_arg0_i_0x28 *vV_fn_80203464_arg0_i_0x28 = (V_fn_80203464_arg0_i_0x28 *)((u8 *)arg0 + i * 0x28);
+            sum += vV_fn_80203464_arg0_i_0x28->fBC + fn_80203544(arg0, vV_fn_80203464_arg0_i_0x28->fA4, vV_fn_80203464_arg0_i_0x28->fCC);
         }
     } else {
         for (i = arg1; i > arg2; i--) {
-            sum -= ((V_fn_80203464_arg0_i_0x28 *)((u8 *)arg0 + i * 0x28))->f94 + fn_80203544(arg0, ((V_fn_80203464_arg0_i_0x28 *)((u8 *)arg0 + i * 0x28))->f7C, ((V_fn_80203464_arg0_i_0x28 *)((u8 *)arg0 + i * 0x28))->fA4);
+            V_fn_80203464_arg0_i_0x28 *vV_fn_80203464_arg0_i_0x282 = (V_fn_80203464_arg0_i_0x28 *)((u8 *)arg0 + i * 0x28);
+            sum -= vV_fn_80203464_arg0_i_0x282->f94 + fn_80203544(arg0, vV_fn_80203464_arg0_i_0x282->f7C, vV_fn_80203464_arg0_i_0x282->fA4);
         }
     }
     return sum;
@@ -1160,12 +1162,12 @@ v=fn_800B0A58(parser,0x29,6,0);arg0->f1144=(v&0xff000000)|(v&0xff00)|((v<<16)&0x
 v=fn_800B0A58(parser,0x2a,6,0);arg0->f1148=(v&0xff000000)|(v&0xff00)|((v<<16)&0xff0000)|((v>>16)&0xff);
 p=arg0->fA0;
 if(p){
-((Obj803DFE00V*)p)->m800074F8();
+((Obj803DFE00V *)p)->m800074F8();
 arg0->fA0=0;
 }
 p=arg0->f94;
 if(p){
-((Obj803DFE00V*)p)->m800074F8();
+((Obj803DFE00V *)p)->m800074F8();
 arg0->f94=0;
 }
 arg0->f58++;
@@ -1206,10 +1208,12 @@ t1.v=fn_803AD5E0(&src,0);x=t1;
 arg0->f1170=0;
 while(fn_803AD36C(&x)!=0xC0){
 t2.v=fn_803AD394(&x);
-((V_fn_80203F10_arg0_arg0_f1170_4 *)((char *)arg0+arg0->f1170*4))->f1158=t2.i.lo;
+V_fn_80203F10_arg0_arg0_f1170_4 *vV_fn_80203F10_arg0_arg0_f1170_4 = (V_fn_80203F10_arg0_arg0_f1170_4 *)((char *)arg0+arg0->f1170*4);
+vV_fn_80203F10_arg0_arg0_f1170_4->f1158=t2.i.lo;
 t3.v=fn_803AD7F8(&x);x=t3;
 t4.v=fn_803AD394(&x);
-((V_fn_80203F10_arg0_arg0_f1170_4 *)((char *)arg0+arg0->f1170*4))->f115A=t4.i.lo;
+V_fn_80203F10_arg0_arg0_f1170_4 *vV_fn_80203F10_arg0_arg0_f1170_42 = (V_fn_80203F10_arg0_arg0_f1170_4 *)((char *)arg0+arg0->f1170*4);
+vV_fn_80203F10_arg0_arg0_f1170_42->f115A=t4.i.lo;
 t5.v=fn_803AD7F8(&x);x=t5;
 arg0->f1170++;
 }
@@ -1232,6 +1236,7 @@ static inline s32 Menu_Repeat(S_Menu_Repeat_80202280 *self, u64 mask) {
 }
 
 void fn_80204020(Obj8040A4C4 *arg0) {
+    volatile Obj8040A4C4 *varg0 = arg0;
     M2C_UNK fn_8009429C(void *, s32 *);
     void fn_80096DC8(s32, s32, s32 *, s32 *);
     void fn_80096D40(s32, s32, s32 *);
@@ -1261,7 +1266,7 @@ reset:
     case 0:
         if (arg0->f4&0x40000000)goto reset;
         {
-            arg0->f4 = ((volatile Obj8040A4C4 *)arg0)->f4 | 0x8000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+            arg0->f4 = varg0->f4 | 0x8000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             { s32 textId0,enabled0; enabled0=0; textId0=0;
             fn_80096DC8((arg0->f98->f38)->f4, 2, &textId0, &enabled0); }
             fn_8000CD34(4, 0, 0);
@@ -1384,7 +1389,7 @@ while (!fn_802027D4(arg0, arg0->f1174)) arg0->f1174--;
 
         if(Menu_Repeat((S_Menu_Repeat_80202280 *)arg0, (unsigned long long)0x10000000) && (arg0->f1138!=arg0->f1150||0.0f!=arg0->f113C)){
             if(!(arg0->f4&0x4000)){
-                arg0->f4=(((volatile Obj8040A4C4 *)arg0)->f4&~0x2000)|0x4000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+                arg0->f4=(varg0->f4&~0x2000)|0x4000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                 fn_80203208(arg0, (T80203208_arg1 *)(&arg0->f16C));
                 { s32 textId,enabled; enabled=1; textId=0x14; fn_80096DC8((arg0->f98->f38)->f24,2,&textId,&enabled); }
 { s32 textId,enabled; enabled=1; textId=0x19; fn_80096DC8((arg0->f98->f38)->f28,2,&textId,&enabled); }
@@ -1394,7 +1399,7 @@ while (!fn_802027D4(arg0, arg0->f1174)) arg0->f1174--;
             }
         }else if(Menu_Repeat((S_Menu_Repeat_80202280 *)arg0, (unsigned long long)0x20000000) && (arg0->f1138!=arg0->f1154||0.0f!=arg0->f113C)){
             if(!(arg0->f4&0x2000)){
-                arg0->f4=(((volatile Obj8040A4C4 *)arg0)->f4&~0x4000)|0x2000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+                arg0->f4=(varg0->f4&~0x4000)|0x2000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                 fn_80203208(arg0, (T80203208_arg1 *)(&arg0->f16C));
                 { s32 textId,enabled; enabled=1; textId=0x14; fn_80096DC8((arg0->f98->f38)->f24,2,&textId,&enabled); }
 { s32 textId,enabled; enabled=1; textId=0x19; fn_80096DC8((arg0->f98->f38)->f28,2,&textId,&enabled); }

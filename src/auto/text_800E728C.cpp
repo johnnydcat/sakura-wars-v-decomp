@@ -27,7 +27,8 @@ typedef struct T_fn_800E773C_gtp T_fn_800E773C_gtp;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800E76A0_obj_MEMBERS \
     u8 p0[0x8]; \
-    s32 f8;
+    s32 f8; \
+    u8 fC[1]; /* the characters */
 struct T_fn_800E76A0_obj { T_fn_800E76A0_obj_MEMBERS };
 #define T_fn_800E773C_gtp_MEMBERS \
     u8 p0[0x4]; \
@@ -290,7 +291,7 @@ s32 count;
 str=0;
 fn_803AC664(&str,lbl_803BB998.s0,arg0->f260+1,arg0->f264);
 fn_800B9C4C((void *)((s32)arg0+0x1B8));
-if(str) text=(u8 *)str+0xC; else text=lbl_8056FC10;
+if(str) text=str->fC; else text=lbl_8056FC10;
 fn_800BB240((u8 *)arg0+0x1B8,text);
 obj=str;
 if(obj) {
@@ -372,10 +373,12 @@ void fn_800E773C(Obj803F7620 *arg0) {
         fn_8037EDD0(arg0->fA0, (s32)gtp, size);
         arg0->f58++;
     case 3:
-        f = ((T_fn_800E773C_f98 *)arg0->f98)->f4;
+        T_fn_800E773C_f98 *vT_fn_800E773C_f98 = (T_fn_800E773C_f98 *)arg0->f98;
+        f = vT_fn_800E773C_f98->f4;
         if (f & 0x80000000) break;
         if ((f & 0x40000000) || !(f & 0x20000000)) goto fail;
-        f = ((T_fn_800E773C_f98 *)arg0->f258)->f4;
+        T_fn_800E773C_f98 *vT_fn_800E773C_f982 = (T_fn_800E773C_f98 *)arg0->f258;
+        f = vT_fn_800E773C_f982->f4;
         if (f & 0x80000000) break;
         if ((f & 0x40000000) || !(f & 0x20000000)) goto fail;
         fn_800BC29C((s32)arg0 + 0x1B8, arg0->fA0, 0);
@@ -523,7 +526,8 @@ void fn_800E79F4(Obj803F7620 *arg0) {
         arg0->f58++;
         break;
     case 18:
-        dt = (f32)(u32)lbl_8043B210[0] * ((T_lbl_8043B210 *)lbl_8043B210)->f44;
+        T_lbl_8043B210 *vT_lbl_8043B210 = (T_lbl_8043B210 *)lbl_8043B210;
+        dt = (f32)(u32)lbl_8043B210[0] * vT_lbl_8043B210->f44;
         arg0->f270 -= dt;
         if (arg0->f270 > 0.0f) {
             break;
@@ -546,7 +550,8 @@ void fn_800E79F4(Obj803F7620 *arg0) {
         arg0->f58++;
         break;
     case 19:
-        dt = (f32)(u32)lbl_8043B210[0] * ((T_lbl_8043B210 *)lbl_8043B210)->f44;
+        T_lbl_8043B210 *vT_lbl_8043B2102 = (T_lbl_8043B210 *)lbl_8043B210;
+        dt = (f32)(u32)lbl_8043B210[0] * vT_lbl_8043B2102->f44;
         arg0->f270 -= dt;
         if (arg0->f270 > 0.0f) {
             break;
@@ -580,7 +585,8 @@ void fn_800E79F4(Obj803F7620 *arg0) {
         arg0->f58++;
         break;
     case 23:
-        dt = (f32)(u32)lbl_8043B210[0] * ((T_lbl_8043B210 *)lbl_8043B210)->f44;
+        T_lbl_8043B210 *vT_lbl_8043B2103 = (T_lbl_8043B210 *)lbl_8043B210;
+        dt = (f32)(u32)lbl_8043B210[0] * vT_lbl_8043B2103->f44;
         arg0->f270 -= dt;
         if (arg0->f270 > 0.0f) {
             break;
@@ -603,7 +609,8 @@ void fn_800E79F4(Obj803F7620 *arg0) {
         arg0->f58++;
         break;
     case 24:
-        dt = (f32)(u32)lbl_8043B210[0] * ((T_lbl_8043B210 *)lbl_8043B210)->f44;
+        T_lbl_8043B210 *vT_lbl_8043B2104 = (T_lbl_8043B210 *)lbl_8043B210;
+        dt = (f32)(u32)lbl_8043B210[0] * vT_lbl_8043B2104->f44;
         arg0->f270 -= dt;
         if (arg0->f270 > 0.0f) {
             break;
@@ -618,7 +625,8 @@ void fn_800E79F4(Obj803F7620 *arg0) {
         arg0->f58++;
         break;
     case 51:
-        dt = (f32)(u32)lbl_8043B210[0] * ((T_lbl_8043B210 *)lbl_8043B210)->f44;
+        T_lbl_8043B210 *vT_lbl_8043B2105 = (T_lbl_8043B210 *)lbl_8043B210;
+        dt = (f32)(u32)lbl_8043B210[0] * vT_lbl_8043B2105->f44;
         arg0->f270 -= dt;
         if (arg0->f270 > 0.0f) {
             break;

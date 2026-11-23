@@ -170,7 +170,7 @@ void fn_80011F28(s32 arg0);
 void fn_80011F84(s32 arg0);
 
 extern s32 lbl_8043B210[24];
-extern void *lbl_8043B948[4];
+extern Obj803DFCB0 *lbl_8043B948[4];
 
 void fn_80017BB8(void) {
     M2C_UNK fn_8000ECA8(const void *, ...);
@@ -395,12 +395,8 @@ case 5: strcpy(arg1,lbl_803B7618.s169); break;
 
 void fn_800182E4(S80017D64 *arg0);
 
-typedef struct V_fn_800182E4_lbl_8043B948_0 {
-    u8 p0[0x50];
-    u32 f50;
-} V_fn_800182E4_lbl_8043B948_0;
 void fn_800182E4(S80017D64 *arg0) {
-    extern void *lbl_8043B948[4]; extern Str803B7618 lbl_803B7618; extern s32 lbl_8043B210[24];
+    extern Obj803DFCB0 *lbl_8043B948[4]; extern Str803B7618 lbl_803B7618; extern s32 lbl_8043B210[24];
     extern s32 lbl_8056FCD8;
     extern s32 lbl_8056FCE0;
     
@@ -426,14 +422,14 @@ void fn_800182E4(S80017D64 *arg0) {
     s32 var_r30;
     s32 var_r30_4;
     s32 var_r3;
-    void **var_r30_2;
-    void **var_r30_3;
+    Obj803DFCB0 **var_r30_2;
+    Obj803DFCB0 **var_r30_3;
     s32 var_r29;
     s32 var_r29_2;
     S800182E4_temp_r3 *temp_r3;
 
     var_r30 = 0;
-    if (((s32) arg0->f2F68 == 0) && (fn_80019FEC() == 0) && (((V_fn_800182E4_lbl_8043B948_0 *)lbl_8043B948[0])->f50 & 0x100)) {
+    if (((s32) arg0->f2F68 == 0) && (fn_80019FEC() == 0) && (lbl_8043B948[0]->f50_w[0] & 0x100)) {
         var_r30 = 1;
     }
     var_r3 = 0;
@@ -569,7 +565,8 @@ block_43:
                 arg0->f2F78 = 1;
                 arg0->f2F7C = (f32) 15.0f;
             case 1:                                 /* switch 3 */
-                temp_f2_2 = arg0->f2F7C - ((f32) (u32)lbl_8043B210[0] * ((T_lbl_8043B210 *)lbl_8043B210)->f44);
+                T_lbl_8043B210 *vT_lbl_8043B210 = (T_lbl_8043B210 *)lbl_8043B210;
+                temp_f2_2 = arg0->f2F7C - ((f32) (u32)lbl_8043B210[0] * vT_lbl_8043B210->f44);
                 arg0->f2F7C = temp_f2_2;
                 if (temp_f2_2 < 0.0f) {
                     arg0->f2F78 = 2;
@@ -582,7 +579,8 @@ block_43:
             }
             break;
         case 2:                                     /* switch 3 */
-            temp_f1 = arg0->f2F7C - ((f32) (u32)lbl_8043B210[0] * ((T_lbl_8043B210 *)lbl_8043B210)->f44);
+            T_lbl_8043B210 *vT_lbl_8043B2102 = (T_lbl_8043B210 *)lbl_8043B210;
+            temp_f1 = arg0->f2F7C - ((f32) (u32)lbl_8043B210[0] * vT_lbl_8043B2102->f44);
             arg0->f2F7C = temp_f1;
             if (temp_f1 < 0.0f) {
                 arg0->f2F78 = 3;
@@ -591,7 +589,8 @@ block_43:
             }
             break;
         case 3:                                     /* switch 3 */
-            temp_f2_3 = arg0->f2F7C - ((f32) (u32)lbl_8043B210[0] * ((T_lbl_8043B210 *)lbl_8043B210)->f44);
+            T_lbl_8043B210 *vT_lbl_8043B2103 = (T_lbl_8043B210 *)lbl_8043B210;
+            temp_f2_3 = arg0->f2F7C - ((f32) (u32)lbl_8043B210[0] * vT_lbl_8043B2103->f44);
             arg0->f2F7C = temp_f2_3;
             if (temp_f2_3 < 0.0f) {
                 arg0->f2F74 = 0;
@@ -636,7 +635,7 @@ void fn_800189D0(S80017D64 *arg0) {
     s32 temp_r6;
 
     memset(arg0->f80, 0, 0x2C0);
-    temp_r6 = (s32) arg0 + 0x80;
+    temp_r6 = (s32)&arg0->f80;
     arg0->f40 = temp_r6;
     arg0->f50 = temp_r6 + 0xB0;
     arg0->f60 = temp_r6 + 0x160;
@@ -759,36 +758,41 @@ void fn_80018B60(S80017D64 *arg0) {
     p2 = (u8 *)&arg0->f80;
     p3 = (u8 *)&arg0->f44;
     for (i = 0; i < 4; i++) {
-        ((V_fn_80018B60_p0_i_4 *)(p0 + i * 4))->f2F50 = WPADProbe(i, &sp8[i]);
-        ((V_fn_80018B60_p1_i_0x10 *)(p1 + i * 0x10))->f4C = sp8[i];
+        V_fn_80018B60_p0_i_4 *vV_fn_80018B60_p0_i_4 = (V_fn_80018B60_p0_i_4 *)(p0 + i * 4);
+        vV_fn_80018B60_p0_i_4->f2F50 = WPADProbe(i, &sp8[i]);
+        V_fn_80018B60_p1_i_0x10 *vV_fn_80018B60_p1_i_0x10 = (V_fn_80018B60_p1_i_0x10 *)(p1 + i * 0x10);
+        vV_fn_80018B60_p1_i_0x10->f4C = sp8[i];
         status = KPADRead(i, pA + i * 0xB00, 0x10);
-        ((V_fn_80018B60_p0_i_4 *)(p0 + i * 4))->f2F40 = status;
+        V_fn_80018B60_p0_i_4 *vV_fn_80018B60_p0_i_42 = (V_fn_80018B60_p0_i_4 *)(p0 + i * 4);
+        vV_fn_80018B60_p0_i_42->f2F40 = status;
         if (status != 0) {
             memcpy(p2 + i * 0xB0, pA + i * 0xB00, 0xB0);
         }
-        status = ((V_fn_80018B60_p0_i_4 *)(p0 + i * 4))->f2F50;
+        status = vV_fn_80018B60_p0_i_42->f2F50;
         if ((u32) (status + 4) <= 2 || status == -7 || status == 0) {
-            ((V_fn_80018B60_p1_i_0x10 *)(p1 + i * 0x10))->f40 = (V_fn_80018B60_p1_i_0x10__f40 *)(p2 + i * 0xB0);
-            t = fn_80018DA0(((V_fn_80018B60_p2_i_0xB0 *)(p2 + i * 0xB0))->f60,
+            vV_fn_80018B60_p1_i_0x10->f40 = (V_fn_80018B60_p1_i_0x10__f40 *)(p2 + i * 0xB0);
+            V_fn_80018B60_p2_i_0xB0 *vV_fn_80018B60_p2_i_0xB0 = (V_fn_80018B60_p2_i_0xB0 *)(p2 + i * 0xB0);
+            t = fn_80018DA0(vV_fn_80018B60_p2_i_0xB0->f60,
                             (S80018CE8 *)(p3 + i * 0x10));
             t2 = fn_80018CE8((S80018CE8 *)(p3 + i * 0x10),
-                             ((V_fn_80018B60_p1_i_0x10 *)(p1 + i * 0x10))->f40,
-                             ((V_fn_80018B60_p1_i_0x10 *)(p1 + i * 0x10))->f40->f6C,
-                             ((V_fn_80018B60_p1_i_0x10 *)(p1 + i * 0x10))->f40->f70);
+                             vV_fn_80018B60_p1_i_0x10->f40,
+                             vV_fn_80018B60_p1_i_0x10->f40->f6C,
+                             vV_fn_80018B60_p1_i_0x10->f40->f70);
             if ((t | t2) == 0) {
-                if (((V_fn_80018B60_p1_i_0x10 *)(p1 + i * 0x10))->f40->f5E > 0) {
-                    ((V_fn_80018B60_p1_i_0x10 *)(p1 + i * 0x10))->f44 =
-                        ((V_fn_80018B60_p1_i_0x10 *)(p1 + i * 0x10))->f40->f20;
-                    ((V_fn_80018B60_p1_i_0x10 *)(p1 + i * 0x10))->f48 =
-                        ((V_fn_80018B60_p1_i_0x10 *)(p1 + i * 0x10))->f40->f24;
+                if (vV_fn_80018B60_p1_i_0x10->f40->f5E > 0) {
+                    vV_fn_80018B60_p1_i_0x10->f44 =
+                        vV_fn_80018B60_p1_i_0x10->f40->f20;
+                    vV_fn_80018B60_p1_i_0x10->f48 =
+                        vV_fn_80018B60_p1_i_0x10->f40->f24;
                 }
             }
-            if (((V_fn_80018B60_pB_i_0xB0 *)(pB + i * 0xB0))->f84 == 0x200) {
+            V_fn_80018B60_pB_i_0xB0 *vV_fn_80018B60_pB_i_0xB0 = (V_fn_80018B60_pB_i_0xB0 *)(pB + i * 0xB0);
+            if (vV_fn_80018B60_pB_i_0xB0->f84 == 0x200) {
                 VISetBlack(0);
                 VIFlush();
             }
         } else {
-            ((V_fn_80018B60_p1_i_0x10 *)(p1 + i * 0x10))->f40 = zero;
+            vV_fn_80018B60_p1_i_0x10->f40 = zero;
             memset(p2 + i * 0xB0, 0, 0xB0);
         }
     }

@@ -6,6 +6,16 @@
 #include "cls/S80362BB0.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803BA588 {
+    /* 0x000 */ char s0[0xD]; /* "def+IF/SMENU" */
+    /* 0x00D */ char sD[0xE]; /* "startmenu.dia" */
+    /* 0x01B */ char s1B[0x18]; /* "bg:%s%02d.htx Not Found" */
+    /* 0x033 */ char s33[0x2]; /* "m" */
+    /* 0x035 */ char s35[0xB]; /* "%s%02d.htx" */
+    /* 0x040 */ char s40[0x28]; /* "[SYS]SysStartMenu:error CAMERA Explain\n" */
+    /* 0x068 */ char s68[0x29]; /* "[SYS]SysStartMenu:error BACKLOG Explain\n" */
+    /* 0x091 */ u8 pad91[0x7];
+} Str803BA588;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S800DA68C: first parameter of fn_800DA68C, fn_800DB120 */
@@ -97,7 +107,7 @@ struct Obj803ED658_f50 { Obj803ED658_f50_MEMBERS };
     f32 f44; \
     u8 p48[0x18];
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-extern const char lbl_803BA588[];
+extern const Str803BA588 lbl_803BA588;
 
 void *fn_800D88EC(void);
 
@@ -274,7 +284,7 @@ s32 n;
 switch(arg0->f4C) {
 case 0:
 p=fn_8001787C(0x80);
-if(p) p=fn_8000A7C0(p,arg0,arg0->f58,lbl_803BA588,lbl_803BA588+13,3);
+if(p) p=fn_8000A7C0(p,arg0,arg0->f58,lbl_803BA588.s0,lbl_803BA588.sD,3);
 arg0->f5C=(Obj803DFE00 *)p;
 fn_8000B440(p,1000);
 arg0->f4C++;
@@ -282,9 +292,9 @@ break;
 case 1:
 if(arg0->f5C->f4&0x20000000) {
 n=fn_800081A4()?0:fn_80008058();
-if(n<0 || 8<n) { fn_800179FC((s32)arg0,(void*)(lbl_803BA588+0x1b),lbl_803BA588+0x33,n); n=0; }
-snprintf(lbl_8044ADF0,15,lbl_803BA588+0x35,lbl_803BA588+0x33,n);
-fn_8000B1DC(arg0->f5C,lbl_803BA588,lbl_8044ADF0,1,0);
+if(n<0 || 8<n) { fn_800179FC((s32)arg0,(void*)lbl_803BA588.s1B,lbl_803BA588.s33,n); n=0; }
+snprintf(lbl_8044ADF0,15,lbl_803BA588.s35,lbl_803BA588.s33,n);
+fn_8000B1DC(arg0->f5C,lbl_803BA588.s0,lbl_8044ADF0,1,0);
 arg0->f4C++;
 } break;
 case 2:
@@ -567,11 +577,11 @@ m1:
    else type=2;
    goto done;
 m2:
-   OSReport(lbl_803BA588+0x40);
+   OSReport(lbl_803BA588.s40);
    type=4;
    goto done;
 m3:
-   OSReport(lbl_803BA588+0x68);
+   OSReport(lbl_803BA588.s68);
    type=6;
    goto done;
 m4:
@@ -850,7 +860,15 @@ extern void fn_800074F8();
 u32 lbl_803ED6F0[14] = { 0x0, 0x0, (u32)fn_800DA3B0, (u32)fn_800DB6EC, (u32)fn_800DB6B4, (u32)fn_800DB638, (u32)fn_800DB600, (u32)fn_800DB5C0, (u32)fn_800DB588, (u32)fn_800DB550, (u32)fn_800DB518, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8 };
 
 /* .rodata 803BA588-803BA620 */
-extern const char lbl_803BA588[152] = "def+IF/SMENU\0startmenu.dia\0" "bg:%s%02d.htx Not Found\0m\0%s%02d.htx\0[SYS]SysStartMenu:error CAMERA Explain\n\0[SYS]SysStartMenu:error BACKLOG Explain\n";
+extern const Str803BA588 lbl_803BA588 = {
+    "def+IF/SMENU",
+    "startmenu.dia",
+    "bg:%s%02d.htx Not Found",
+    "m",
+    "%s%02d.htx",
+    "[SYS]SysStartMenu:error CAMERA Explain\n",
+    "[SYS]SysStartMenu:error BACKLOG Explain\n"
+};
 
 s32 lbl_8056FED8 = 0;
 Obj803DFE00V *lbl_8056FEDC = 0;

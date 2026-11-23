@@ -52,7 +52,13 @@ void fn_80232460(void *arg0) {
 }
 /* ---- end of moved functions ---- */
 
-extern u8 lbl_803CBC18[];
+typedef struct Str803CBC18 {
+    /* 0x000 */ char s0[0x2A]; /* "E8101201 adxt_trap_entry: not enough data" */
+    /* 0x02A */ char s2A[0x3F]; /* "E9081001 adxt_stat_decinfo: can't play this number of channe" */
+    /* 0x069 */ char s69[0x29]; /* "E02080842 adxt_ExecHndl: parameter error" */
+    /* 0x092 */ u8 pad92[0x6];
+} Str803CBC18;
+extern Str803CBC18 lbl_803CBC18;
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
@@ -167,7 +173,7 @@ void adxt_trap_entry(ADXT_OBJ * arg0) {
     }
     SJ_GetChunk(temp_r30, 1, self->lpendmod, &buf);
     if (buf.len < self->lpendmod) {
-        ADXERR_CallErrFunc1((s32)lbl_803CBC18);
+        ADXERR_CallErrFunc1((s32)lbl_803CBC18.s0);
     }
     SJ_PutChunk(temp_r30, 0, &buf);
     ADXSJD_SetTrapCnt(temp_r31, 0);
@@ -312,7 +318,7 @@ channels=ADXSJD_GetNumChan(stream);
 {u8 channelByte=(u8)arg0->maxnch;limit=(s8)channelByte;}
 if(channels>limit){
 ADXERR_ItoA2(channels,limit,message,16);
-ADXERR_CallErrFunc2((s32)lbl_803CBC18+0x2A,(s32)message);
+ADXERR_CallErrFunc2((s32)lbl_803CBC18.s2A,(s32)message);
 ADXT_Stop(arg0);return;
 }
 rate=ADXSJD_GetSfreq(stream);
@@ -494,7 +500,7 @@ void adxt_ExecHndl(ADXT_OBJ * arg0) {
  void fn_80232ED0(ADXT_OBJ *);
  s32 LSC_GetStat(void *);
  s32 state;
- if(arg0==0) {ADXERR_CallErrFunc1((s32)(lbl_803CBC18+0x69));return;}
+ if(arg0==0) {ADXERR_CallErrFunc1((s32)(lbl_803CBC18.s69));return;}
  state=(s8)arg0->stat;
  if(state==3) fn_8023317C(arg0);
  else if(state==1) adxt_stat_decinfo(arg0);
@@ -557,5 +563,9 @@ void ADXRNA_SetTotalNumSmpl(void);
 s32 ADXRNA_SetStmHdInfo(void);
 
 /* .rodata of this file (0x803CBC18-0x803CBCB0), in ROM order; after the code so that the functions see only their extern declarations */
-__declspec(section ".rodata") u8 lbl_803CBC18[0x98] = "E8101201 adxt_trap_entry: not enough data\0E9081001 adxt_stat_decinfo: can't play this number of channels\0E02080842 adxt_ExecHndl: parameter error\0\0\0\0\0\0";
+__declspec(section ".rodata") Str803CBC18 lbl_803CBC18 = {
+    "E8101201 adxt_trap_entry: not enough data",
+    "E9081001 adxt_stat_decinfo: can't play this number of channels",
+    "E02080842 adxt_ExecHndl: parameter error"
+};
 

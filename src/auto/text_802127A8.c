@@ -14,7 +14,13 @@ struct T_fn_80212E34_str { T_fn_80212E34_str_MEMBERS };
     u8 p0[0x1C]; \
     s32 f1C;
 struct T_fn_8021302C_temp_r3 { T_fn_8021302C_temp_r3_MEMBERS };
-extern const char lbl_803C9674[];
+typedef struct Str803C9674 {
+    /* 0x000 */ char s0[0x1B]; /* "[ADV][SE]Force Stop No %d." */
+    /* 0x01B */ char s1B[0xC]; /* "SE NUM FULL" */
+    /* 0x027 */ char s27[0xE]; /* "SE Play Error" */
+    /* 0x035 */ u8 pad35[0x7];
+} Str803C9674;
+extern const Str803C9674 lbl_803C9674;
 void fn_8037D0E8(void *,s32);
 void *fn_803ACD98(void *,const s8 *,s32,s32);
 s32 strlen(const s8 *);
@@ -87,7 +93,11 @@ static Ptmf_802131C4 lbl_8040B398 = { 0, -1, (s32)fn_802130A4 };
 static Ptmf_802131C4 lbl_8040B3A4 = { 0, -1, (s32)fn_80212FB0 };
 static Ptmf_802131C4 lbl_8040B3B0 = { 0, -1, (s32)fn_8021302C };
 /* string pool of the code below */
-const char lbl_803C9674[0x3C] = "[ADV][SE]Force Stop No %d.\0SE NUM FULL\0SE Play Error";
+const Str803C9674 lbl_803C9674 = {
+    "[ADV][SE]Force Stop No %d.",
+    "SE NUM FULL",
+    "SE Play Error"
+};
 
 void *fn_802127A8(u8 *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
@@ -219,7 +229,7 @@ void fn_80212994(Owner80212C0C *arg0)
       fn_80011F78(cursor->entries[0].data);
       if (force)
       {
-        fn_8001788C(owner, lbl_803C9674, cursor->entries[0].id);
+        fn_8001788C(owner, lbl_803C9674.s0, cursor->entries[0].id);
       }
       last = owner->count - 1;
       if (i < last)
@@ -269,23 +279,35 @@ s32 fn_80212B20(S80212B20 *arg0, s32 arg1) {
     M2C_UNK fn_8000CD34(s32, s32 *, s32);
     M2C_UNK fn_800179FC(void *, const char *, ...);
     s32 fn_80212E2C();
-    extern const char lbl_803C9674[];
+    extern const Str803C9674 lbl_803C9674;
 
     if (arg0->fD4 >= 8) {
-        fn_800179FC(arg0, lbl_803C9674 + 0x1B);
+        fn_800179FC(arg0, lbl_803C9674.s1B);
         return 0;
     }
     if (fn_80212E2C(arg0, arg1) != 0) {
         return 0;
     }
-    ((V_fn_80212B20_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8))->f94 = arg1;
-    fn_8000CD34(arg1, ((V_fn_80212B20_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8))->f98, 0);
-    if (*((V_fn_80212B20_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8))->f98 == 0) {
-        fn_800179FC(arg0, lbl_803C9674 + 0x27);
+    {
+    V_fn_80212B20_arg0_arg0_fD4_8 *vV_fn_80212B20_arg0_arg0_fD4_8 = (V_fn_80212B20_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8);
+    vV_fn_80212B20_arg0_arg0_fD4_8->f94 = arg1;
+    }
+    {
+    V_fn_80212B20_arg0_arg0_fD4_8 *vV_fn_80212B20_arg0_arg0_fD4_82 = (V_fn_80212B20_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8);
+    fn_8000CD34(arg1, vV_fn_80212B20_arg0_arg0_fD4_82->f98, 0);
+    }
+    {
+    V_fn_80212B20_arg0_arg0_fD4_8 *vV_fn_80212B20_arg0_arg0_fD4_83 = (V_fn_80212B20_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8);
+    if (*vV_fn_80212B20_arg0_arg0_fD4_83->f98 == 0) {
+        fn_800179FC(arg0, lbl_803C9674.s27);
         return 0;
     }
+    }
     arg0->fD4 += 1;
-    return ((V_fn_80212B20_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8))->f94;
+    {
+    V_fn_80212B20_arg0_arg0_fD4_8 *vV_fn_80212B20_arg0_arg0_fD4_84 = (V_fn_80212B20_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8);
+    return vV_fn_80212B20_arg0_arg0_fD4_84->f94;
+    }
 }
 
 void fn_80212C0C(Owner80212C0C *obj, s32 arg1) {

@@ -11,9 +11,9 @@ typedef struct S_fn_80100EFC_arg0 {
 /* Obj803FA0F0: vtable lbl_803FA0F0 (auto/text_801006E8.c); ctor/dtor fn_80100944; alloc size 0x104 */
 #define Obj803FA0F0_MEMBERS \
     u8 p0[0x10]; \
-    u8 *f10; \
+    void **f10; \
     u8 p14[0x20]; \
-    u8 *f34; \
+    void **f34; \
     u8 p38[0x10]; \
     u32 f48; \
     struct Obj803FA0F0_f4C *f4C; \
@@ -241,7 +241,7 @@ void *fn_801006E8(T_fn_801006E8_arg0 *arg0) {
 
     fn_801A3E10();
     arg0->f10 = ((u8 *)lbl_803FA14C);
-    arg0->f34 = ((u8 *)lbl_803FA14C) + 0x38;
+    arg0->f34 = (u8 *)&lbl_803FA14C[14];
     arg0->f4CC = -1;
     return arg0;
 }
@@ -349,8 +349,8 @@ M2C_UNK fn_80100944(Obj803FA0F0 *arg0, Obj803FA14C *arg1, s32 arg2, s32 arg3, s3
 
     fn_8018C9F0();
     temp_r30 = arg0->f4C;
-    arg0->f10 = ((u8 *)lbl_803FA0F0);
-    arg0->f34 = ((u8 *)lbl_803FA0F0) + 0x38;
+    arg0->f10 = lbl_803FA0F0;
+    arg0->f34 = &lbl_803FA0F0[14];
     if (temp_r30->f21C == NULL) {
         var_r4 = 0;
     } else {

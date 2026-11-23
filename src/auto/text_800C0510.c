@@ -212,10 +212,22 @@ dst=(QuadVertex*)(arg0->f80+offset);
 CopyQuadC0658(dst,&v[0]);
 dst=(QuadVertex*)(arg0->f80+offset+0x30);
 CopyQuadC0658(dst,&v[1]);
-((V_fn_800C0658_arg0_f80_offset *)(arg0->f80+offset))->f60=255;
-((V_fn_800C0658_arg0_f80_offset *)(arg0->f80+offset))->f64=255;
-((V_fn_800C0658_arg0_f80_offset *)(arg0->f80+offset))->f68=255;
-((V_fn_800C0658_arg0_f80_offset *)(arg0->f80+offset))->f6C=255;
+{
+V_fn_800C0658_arg0_f80_offset *vV_fn_800C0658_arg0_f80_offset = (V_fn_800C0658_arg0_f80_offset *)(arg0->f80+offset);
+vV_fn_800C0658_arg0_f80_offset->f60=255;
+}
+{
+V_fn_800C0658_arg0_f80_offset *vV_fn_800C0658_arg0_f80_offset2 = (V_fn_800C0658_arg0_f80_offset *)(arg0->f80+offset);
+vV_fn_800C0658_arg0_f80_offset2->f64=255;
+}
+{
+V_fn_800C0658_arg0_f80_offset *vV_fn_800C0658_arg0_f80_offset3 = (V_fn_800C0658_arg0_f80_offset *)(arg0->f80+offset);
+vV_fn_800C0658_arg0_f80_offset3->f68=255;
+}
+{
+V_fn_800C0658_arg0_f80_offset *vV_fn_800C0658_arg0_f80_offset4 = (V_fn_800C0658_arg0_f80_offset *)(arg0->f80+offset);
+vV_fn_800C0658_arg0_f80_offset4->f6C=255;
+}
 }
 if(j-1>=0 && j-1<arg0->f7C){
 s32 previous=(j-1)*0x70;
@@ -465,12 +477,15 @@ extern "C" s32 fn_800C11D4(S800C11D4 *arg0) {
     if (temp_r4 == NULL) {
         return 0;
     }
-    if (((S800BF544 *)temp_r4)->f64 == 5) {
+    {
+    S800BF544 *vS800BF544 = (S800BF544 *)temp_r4;
+    if (vS800BF544->f64 == 5) {
         if (temp_r4 != NULL) {
             temp_r4->m800074F8();
             arg0->f34 = NULL;
         }
         return 0;
+    }
     }
     return fn_800BF544(temp_r4);
 }
@@ -493,11 +508,14 @@ s32 fn_800C124C(Obj803EC9F0 *arg0, void *arg1) {
 extern "C" void fn_800C12B8(Obj803EC9F0 *arg0) {
     Obj803DFE00V *temp_r4 = (Obj803DFE00V *)arg0->f34;
 
-    if (temp_r4 != NULL && ((Obj803EC888 *)temp_r4)->f64 == 5) {
+    {
+    Obj803EC888 *vObj803EC888 = (Obj803EC888 *)temp_r4;
+    if (temp_r4 != NULL && vObj803EC888->f64 == 5) {
         if (temp_r4 != NULL) {
             temp_r4->m800074F8();
             arg0->f34 = NULL;
         }
+    }
     }
 }
 #pragma pop

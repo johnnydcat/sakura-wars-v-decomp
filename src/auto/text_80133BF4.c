@@ -154,7 +154,7 @@ void *fn_80133BF4(Obj803FF764 *arg0) {
 
     fn_801A3E10(arg0);
     arg0->f10 = ((u8 *)lbl_803FF764);
-    arg0->f34 = ((u8 *)lbl_803FF764) + 0x38;
+    arg0->f34 = &lbl_803FF764[14];
     if (arg0->f21C == NULL) {
         var_r4 = 0;
     } else {
@@ -227,7 +227,10 @@ void fn_80133DC0(Obj803FF764 *arg0,s32 arg1) {
  switch(arg1) {
  case 12:
  temp=(Obj803EC3F8 *)lbl_8056FFBC->f68;
- if(temp && ((Vfn_80133DC0_temp *)temp)->f3B8==3) fn_801B3A84((s32)arg0,0x186A0);
+ {
+ Vfn_80133DC0_temp *vVfn_80133DC0_temp = (Vfn_80133DC0_temp *)temp;
+ if(temp && vVfn_80133DC0_temp->f3B8==3) fn_801B3A84((s32)arg0,0x186A0);
+ }
  break;
  case 13:
  if(!fn_801B4334((s32)arg0,0x186A0)) {

@@ -377,8 +377,9 @@ void fn_800AAAB8(Obj803EC0E0 *arg0) {
  s32 i;
  fn_800AA900(arg0);
  fn_800B3E2C(sp8,0);
- f31=((T_fn_800AAAB8_sp8 *)sp8)->f8-72.0f;
- f30=((T_fn_800AAAB8_sp8 *)sp8)->fC-72.0f;
+ T_fn_800AAAB8_sp8 *vT_fn_800AAAB8_sp8 = (T_fn_800AAAB8_sp8 *)sp8;
+ f31=vT_fn_800AAAB8_sp8->f8-72.0f;
+ f30=vT_fn_800AAAB8_sp8->fC-72.0f;
  arg0->f44=(s32)(2.0f*(f31/20.0f));
  arg0->f48=(s32)(f30/20.0f);
  p=(Obj803EC450 *)fn_8000D760(0x110);
@@ -921,7 +922,8 @@ void fn_800ABB80(Obj803EC190 *arg0) {
         swapped = (u16) ((v >> 8) | (v << 8));
         swapped &= ~0x400;
         p->fC = (swapped >> 8) | (swapped << 8);
-        ((Obj803EC830 *)arg0->f54)->f4 = Swap32_B071C(hdr[0]);
+        Obj803EC830 *vObj803EC830 = (Obj803EC830 *)arg0->f54;
+        vObj803EC830->f4 = Swap32_B071C(hdr[0]);
         arg0->f38++;
     case 11:
         obj = arg0->f48;

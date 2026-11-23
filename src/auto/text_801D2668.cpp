@@ -5,6 +5,19 @@
 #include "cls/S80362BB0.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803C4F40 {
+    /* 0x000 */ char s0[0xE]; /* "illigal chunk" */
+    /* 0x00E */ char sE[0x15]; /* "Photo Size Too Large" */
+    /* 0x023 */ char s23[0x12]; /* "Work out of range" */
+    /* 0x035 */ char s35[0x17]; /* "Photo num out of range" */
+    /* 0x04C */ char s4C[0x17]; /* "save buffer not enough" */
+    /* 0x063 */ char s63[0xE]; /* "film %d empty" */
+    /* 0x071 */ char s71[0xE]; /* "CameraPicture" */
+    /* 0x07F */ char s7F[0x6]; /* "Scene" */
+    /* 0x085 */ char s85[0x6]; /* "focus" */
+    /* 0x08B */ char s8B[0x14]; /* "Render not Prepared" */
+    /* 0x09F */ u8 pad9F[0x1];
+} Str803C4F40;
 extern "C" {
 typedef struct {
     u32 thisDelta;
@@ -143,7 +156,7 @@ void fn_801D299C(void *, s32, s32);
 void fn_801D3028(Obj804076F0 *);
 void fn_800179FC(void *, const char *, ...);
 u8 *fn_8000A770(s32);
-extern const char lbl_803C4F40[];
+extern const Str803C4F40 lbl_803C4F40;
 extern const s32 lbl_8044B838[];
 extern s32 lbl_8056FDF0;
 
@@ -238,14 +251,14 @@ void fn_801D2874(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     fn_801D299C(arg0, arg1, arg2);
     if (arg3 != NULL) {
         if (arg3[0] != 0x4748534C) {
-            fn_800179FC(arg0, lbl_803C4F40);
+            fn_800179FC(arg0, lbl_803C4F40.s0);
             return;
         }
         b = arg3[2];
         a = arg3[1];
         size = BSWAP32(a) + BSWAP32(b);
         if (size > 0x400) {
-            fn_800179FC(arg0, lbl_803C4F40 + 0xE);
+            fn_800179FC(arg0, lbl_803C4F40.sE);
             return;
         }
         dst = fn_801D2A28(arg0, arg1, arg2);
@@ -288,11 +301,11 @@ void fn_801D299C(void *arg0, s32 arg1, s32 arg2) {
 
 s32 *fn_801D2A28(void *arg0, u32 arg1, s32 arg2) {
     if (arg1 > 2) {
-        fn_800179FC(arg0, lbl_803C4F40 + 0x23);
+        fn_800179FC(arg0, lbl_803C4F40.s23);
         return (s32 *) NULL;
     }
     if (arg2 < 0 || arg2 >= lbl_803C4F28[arg1]) {
-        fn_800179FC(arg0, lbl_803C4F40 + 0x35);
+        fn_800179FC(arg0, lbl_803C4F40.s35);
         return (s32 *) NULL;
     }
     return (s32 *)(((arg2 + lbl_8044B838[arg1]) << 10) + (s32)fn_8000A770(2));
@@ -459,7 +472,7 @@ s32 fn_801D3280(void *arg0, T801D3280_arg1 *arg1, s32 arg2, s32 arg3) {
     u32 a2, b2, offset2;
     s32 result;
     if (fn_801D3580(arg0,arg2)>arg3) {
-        fn_800179FC(arg0,lbl_803C4F40+0x4C);
+        fn_800179FC(arg0,lbl_803C4F40.s4C);
         return -1;
     }
     n=lbl_803C4F28[arg2];
@@ -593,26 +606,26 @@ void fn_801D36B0(Obj804076F0 *arg0) {
     case 0:
         if(!(arg0->f4&0x8000)) fn_801D2F90(arg0);
         if(!fn_801D2958(arg0,0,id)) {
-            fn_800179FC(arg0,lbl_803C4F40+0x63,id);
+            fn_800179FC(arg0,lbl_803C4F40.s63,id);
             error=-1; fn_8009429C(arg0,&error); return;
         }
         arg0->f58++;
     case 1:
         fn_803AD26C(&src1);
         fn_803AD31C(&src1,fn_801D2958(arg0,0,id));
-        t1.v=fn_803AD6E0(&src1,lbl_803C4F40+0x71,0); x1=t1;
-        t2.v=fn_803AD6E0(&x1,lbl_803C4F40+0x7F,0);
+        t1.v=fn_803AD6E0(&src1,lbl_803C4F40.s71,0); x1=t1;
+        t2.v=fn_803AD6E0(&x1,lbl_803C4F40.s7F,0);
         y1=t2;
         copy.i.hi=y1.i.hi; copy.i.lo=y1.i.lo;
         obj->f88=copy;
-        param=(s32)obj+0x88; fn_800943B0(obj,3,&param);
+        param=(s32)&obj->f88; fn_800943B0(obj,3,&param);
         arg0->f58++; break;
     case 2:
         if(!(obj->f4&0x80000000)) {
             fn_803AD26C(&src2);
             fn_803AD31C(&src2,fn_801D2958(arg0,0,id));
-            t3.v=fn_803AD6E0(&src2,lbl_803C4F40+0x71,0); x2=t3;
-            t4.v=fn_803ADAB8(&x2,lbl_803C4F40+0x85);
+            t3.v=fn_803AD6E0(&src2,lbl_803C4F40.s71,0); x2=t3;
+            t4.v=fn_803ADAB8(&x2,lbl_803C4F40.s85);
             zero=0; value=t4.f.lo; idparam=id;
             fn_80094F68(arg0,0x100D1000,&idparam,&value,&zero);
             arg0->f58++;
@@ -702,7 +715,7 @@ void fn_801D3A10(S801D3A10 *arg0) {
     switch (arg0->f58) {
     case 0:
         if (!(va->f4 & 0x8000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-            fn_800179FC(arg0, lbl_803C4F40 + 0x8B);
+            fn_800179FC(arg0, lbl_803C4F40.s8B);
             spC = -1;
             fn_8009429C(arg0, &spC);
             break;
@@ -731,7 +744,7 @@ void fn_801D3A10(S801D3A10 *arg0) {
             str = (T801D3A10_str *)fn_803AF448(obj);
             str->f4 = 1;
             str->f10 = 2;
-            text = lbl_803C4F40 + 0x71;
+            text = lbl_803C4F40.s71;
             r = (Obj803DFE00V *)str->f8;
             if (r != NULL) {
                 if (--r->f8 == 0) {
@@ -752,7 +765,7 @@ void fn_801D3A10(S801D3A10 *arg0) {
             arg.str = (T801D3A10_str *)NULL;
             arg.value = scale;
             arg.type = 1;
-            fn_803AF53C(str, lbl_803C4F40 + 0x85, &arg);
+            fn_803AF53C(str, lbl_803C4F40.s85, &arg);
             if (&arg != NULL) {
                 r = (Obj803DFE00V *)arg.str;
                 if (r != NULL) {
@@ -761,7 +774,7 @@ void fn_801D3A10(S801D3A10 *arg0) {
                     }
                 }
             }
-            mgr->v12(str, lbl_803C4F40 + 0x7F);
+            mgr->v12(str, lbl_803C4F40.s7F);
             fn_803AE0A4(data, obj, 0, 0x40000);
             delete (DelObjAt0 *)obj;
             fn_801D2874(arg0, 0, idx, data[0]);
@@ -899,17 +912,18 @@ __declspec(section ".ctors") static void (*const lbl_803B314C)(void) = fn_801D40
 
 extern const s32 lbl_803C4F28[3] = { 8, 40, 3 };
 __declspec(section ".rodata") char lbl_803C4F34[9] = "makefilm";
-extern const char lbl_803C4F40[160] = 
-    "illigal chunk\0"
-    "Photo Size Too Large\0"
-    "Work out of range\0"
-    "Photo num out of range\0"
-    "save buffer not enough\0"
-    "film %d empty\0"
-    "CameraPicture\0"
-    "Scene\0"
-    "focus\0"
-    "Render not Prepared\0";
+extern const Str803C4F40 lbl_803C4F40 = {
+    "illigal chunk",
+    "Photo Size Too Large",
+    "Work out of range",
+    "Photo num out of range",
+    "save buffer not enough",
+    "film %d empty",
+    "CameraPicture",
+    "Scene",
+    "focus",
+    "Render not Prepared"
+};
 
 __declspec(section ".data") const s32 lbl_8044B838[4] = {0}; /* read-only to this file */
 

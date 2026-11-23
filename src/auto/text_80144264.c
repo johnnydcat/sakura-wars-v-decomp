@@ -3,6 +3,7 @@
 #include "cls/Obj80406178.h"
 #include "cls/Obj80406E20.h"
 #include "cls/S80142D30.h"
+#include "cls/GameGlobals.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_80144264: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_80144264_MEMBERS \
@@ -10,20 +11,12 @@
     void *f21C;
 typedef struct S_SelValue8013AC4C_80144264 { S_SelValue8013AC4C_80144264_MEMBERS } S_SelValue8013AC4C_80144264;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj80406E20_f4 Obj80406E20_f4;
 typedef struct Obj80401200_f44 Obj80401200_f44;
 typedef struct T_fn_80144624_r T_fn_80144624_r;
-typedef struct T_fn_80144624_ev T_fn_80144624_ev;
 typedef struct T_fn_80145118_cell T_fn_80145118_cell;
 typedef struct T_fn_80144624_n1 T_fn_80144624_n1;
 typedef struct T_fn_80144624_n2 T_fn_80144624_n2;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x68]; \
-    struct Obj80406E20 *f68; \
-    u8 p6C[0x348]; \
-    u32 f3B4;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define Obj80406E20_f4_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
@@ -42,13 +35,6 @@ struct Obj80401200_f44 { Obj80401200_f44_MEMBERS };
     u8 p0[0x94]; \
     s32 f94;
 struct T_fn_80144624_r { T_fn_80144624_r_MEMBERS };
-#define T_fn_80144624_ev_MEMBERS \
-    u8 p0[0x6A58]; \
-    void *f6A58; \
-    void *f6A5C; \
-    void *f6A60; \
-    void *f6A64;
-struct T_fn_80144624_ev { T_fn_80144624_ev_MEMBERS };
 #define T_fn_80145118_cell_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -88,7 +74,7 @@ extern "C" M2C_UNK fn_8000ECA8(void *, ...);
 
 void fn_800F0240(void);
 
-s32 fn_8019F284(s32, s32);
+s32 fn_8019F284(S8019F284 *, s32);
 
 const s32 lbl_803BCA40[];
 
@@ -140,9 +126,9 @@ s32 fn_80144264(Obj80401200 *arg0, void *arg1) {
         base = (u8 *) arg1 + 0x34;
     }
     fn_8019A248((s32) arg0, (s32) base);
-    fn_8000D868((s32) arg0 + 0x14, 0);
+    fn_8000D868((s32)&arg0->f14, 0);
     arg0->f0 = ((u8 *)lbl_80401200);
-    arg0->f24 = ((u8 *)lbl_80401200) + 0x14;
+    arg0->f24 = &lbl_80401200[5];
     arg0->f34 = arg1;
     arg0->f186A54 = (void *)(arg0->f186A64 =
         arg0->f186A60 = arg0->f186A5C =
@@ -162,7 +148,7 @@ void *fn_80144310(Obj80401200 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->f0 = ((u8 *)lbl_80401200);
-        arg0->f24 = ((u8 *)lbl_80401200) + 0x14;
+        arg0->f24 = &lbl_80401200[5];
         fn_8000ECA8((void *)lbl_803BF800.s1D);
         fn_8000D95C(arg0->f14, 0);
         fn_8019A2F0(arg0, 0);
@@ -187,10 +173,6 @@ void fn_801443A8(Obj80401200 *arg0) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct V_fn_801443AC_cursor {
-    u8 p0[0x46C];
-    void* f46C;
-} V_fn_801443AC_cursor;
 void fn_801443AC(Obj80401200 *arg0) {
  s32 fn_8000D760(s32); void *fn_8037D1B4(void *,void *,s32,s32);
  s32 fn_801BFF68(s32,s32); void fn_80144038(void *);
@@ -200,7 +182,7 @@ void fn_801443AC(Obj80401200 *arg0) {
  void fn_80144624(Obj80401200 *,void *);
  extern T_lbl_8056FFBC *lbl_8056FFBC;
  Obj80406E20 *actor; Obj80401200_f44 *data; void *heap; Obj80406E20 *obj; u32 count; void **list,**cursor; void *owner; u32 i; void *owner2; u32 j; Obj80406E20 *currentActor;
- obj=lbl_8056FFBC->f68; arg0->f38=obj;
+ obj=lbl_8056FFBC->f64_s.f4; arg0->f38=obj;
  data=((void *)obj->f23C); arg0->f44=data;
  arg0->f48=data->f1C;
  arg0->f4C=data->f20;
@@ -208,13 +190,13 @@ void fn_801443AC(Obj80401200 *arg0) {
  heap=(void *)fn_8000D760(0x24); if(heap) heap=fn_8037D1B4(heap,arg0->f54,0x186A00,4);
  arg0->f186A54=heap;
  if(heap) {
- count=lbl_8056FFBC->f3B4; list=(void **)((s32)lbl_8056FFBC + 0x228);
+ count=lbl_8056FFBC->f3B4; list=lbl_8056FFBC->f64_s.f1C4;
  #pragma cplusplus on
  if(fn_801BFF68(((s32)arg0->f38),1)) {
  ((Obj80406E20V*)arg0->f38)->m801C01AC();
  currentActor=arg0->f38; owner=currentActor->f46C; if(!owner) owner=currentActor;
  for(cursor=list,i=0;i<count;cursor++,i++) {
- if(((V_fn_801443AC_cursor *)(*cursor))->f46C==owner && fn_801BFF68((s32)*cursor,1)) ((Obj80406E20V *)*cursor)->m801C01AC();
+ if(((Obj80406E20 *)*cursor)->f46C==owner && fn_801BFF68((s32)*cursor,1)) ((Obj80406E20V *)*cursor)->m801C01AC();
  }
  }
  fn_80144038(arg0->f34);
@@ -228,7 +210,7 @@ void fn_801443AC(Obj80401200 *arg0) {
  ((Obj80406E20V*)arg0->f38)->m801BFFF8();
  currentActor=arg0->f38; owner2=currentActor->f46C; if(!owner2) owner2=currentActor;
  for(j=0;j<count;list++,j++) {
- if(((V_fn_801443AC_cursor *)(*list))->f46C==owner2 && fn_801BFF68((s32)*list,1)) ((Obj80406E20V *)*list)->m801BFFF8();
+ if(((Obj80406E20 *)*list)->f46C==owner2 && fn_801BFF68((s32)*list,1)) ((Obj80406E20V *)*list)->m801BFFF8();
  }
  }
  heap=arg0->f186A54;
@@ -330,10 +312,6 @@ typedef struct V_fn_80144624_arg1 {
     s16 fC;
     u8 fE;
 } V_fn_80144624_arg1;
-typedef struct V_fn_80144624_arg0_0x180000 {
-    u8 p0[0x6A54];
-    s32 f6A54;
-} V_fn_80144624_arg0_0x180000;
 extern "C" void fn_80144624(Obj80401200 *arg0, Obj80406E20 *arg1){
     V_fn_80144624_arg1 *self = (V_fn_80144624_arg1 *)arg1;
 s32 fn_80142D30(void*,s16,s32);
@@ -341,7 +319,7 @@ void fn_80142AF8(void*,void*,s16,s32,s32);
 s32 fn_80145118(Obj80401200 *,s16,s16,s16,s16,s32);
 s32 fn_8014525C(Obj80401200 *,s32,s32,s32,s32,s32);
 f32 fn_8039DF18(f32);
-s32 fn_8019F284(s32,s32);
+s32 fn_8019F284(S8019F284 *,s32);
 void fn_801C7A68(void *, void *, s32, s32);
 void fn_801C7B98(void *, s32, s32, s32);
 s32 fn_803767F0(void *,s32);
@@ -367,7 +345,6 @@ struct {TileActor *v;} ctl;
 TileVec pos; TileVec d;
 TileCapsule buf;
 T_fn_80144624_n1 *ob1;
-T_fn_80144624_ev *ev;
 u8 dir;
 Obj80406E20_f4 *link;
 TileSphere v;
@@ -456,7 +433,7 @@ if(p->f94==0x74&&(tflags&0x10)&&!p->m800F02EC(0,0)){
 for(n1=*(void***)cell.ptr;n1;n1=(void**)n1[1]){
 ob1=(T_fn_80144624_n1 *)n1[0];
 if(!ob1->f84&&ob1->f82>=0){
-r=(T_fn_80144624_r *)fn_8019F284((s32)lbl_8056FFBC + 0x64,ob1->f82);
+r=(T_fn_80144624_r *)fn_8019F284(&lbl_8056FFBC->f64_s,ob1->f82);
 if(r&&r->f94==0x4E23){fn_801C7A68(ctl.v,r,1,5000-depth);break;}
 }
 }
@@ -486,7 +463,7 @@ for(n3=*(void***)cell.ptr;n3;n3=(void**)n3[1]){
 ob3=(T_fn_80144624_n1 *)n3[0];
 if(ob3->f84)continue;
 if(ob3->f82<0)continue;
-r3.v=(void*)fn_8019F284((s32)lbl_8056FFBC + 0x64,ob3->f82);
+r3.v=(void*)fn_8019F284(&lbl_8056FFBC->f64_s,ob3->f82);
 if(!r3.v)continue;
 if(linkedFlags.value){
 if(arg0->f38->f3B4!=2)fn_801C06D0(arg0->f38,2);
@@ -522,13 +499,12 @@ if(!(dir&8)&&(m||x<arg0->f34->f78-1))fn_801453A0(arg0,x+1,y,4,(s32)cell.ptr,nd,f
 if(!(dir&2)&&y<arg0->f34->f7A-1)fn_801453A0(arg0,x,y+1,1,(s32)cell.ptr,nd,flag);
 }
 done:
-ev=(T_fn_80144624_ev *)((u8*)arg0+0x180000);
-if(ev->f6A58==arg1){
-if(!(ev->f6A58=((void*)arg1->f0)))(ev)->f6A5C=NULL;
+if(arg0->f186A58==arg1){
+if(!(arg0->f186A58=((void*)arg1->f0)))arg0->f186A5C=0;
 }else{
-if(!(ev->f6A60=((void*)arg1->f0)))(ev)->f6A64=NULL;
+if(!(arg0->f186A60=((void*)arg1->f0)))arg0->f186A64=0;
 }
-fn_8037D388(((V_fn_80144624_arg0_0x180000 *)((u8*)arg0+0x180000))->f6A54,(s32)arg1,0);
+fn_8037D388((s32)arg0->f186A54,(s32)arg1,0);
 if(!link)cell.ptr->f4&=~0x0C000000;
 }
 

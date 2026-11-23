@@ -5,8 +5,12 @@
 #include "cls/Obj803F7780.h"
 /* structs of this unit (struct conversion, hgen) */
 
+typedef struct Str803BB9D8 {
+    /* 0x000 */ char s0[0x10]; /* "def+LONGDAY/POT" */
+    /* 0x010 */ char s10[0x10]; /* "ld_pot_menu.bf1" */
+} Str803BB9D8;
 extern "C" {
-extern const u8 lbl_803BB9D8[];
+extern const Str803BB9D8 lbl_803BB9D8;
 
 extern u8 lbl_803B9758[];
 
@@ -115,7 +119,7 @@ case 0:
 p=(Obj803DFE00V *)arg0->f94;
 if(p) { p->m800074F8(); arg0->f94=0; }
 p=(Obj803DFE00V *)(fn_8001787C(0x5C));
-if(p) p=(Obj803DFE00V *)(fn_800EC924(p,(s32)arg0,(s32)lbl_803BB9D8,(s32)(lbl_803BB9D8+0x10)));
+if(p) p=(Obj803DFE00V *)(fn_800EC924(p,(s32)arg0,(s32)lbl_803BB9D8.s0,(s32)(lbl_803BB9D8.s10)));
 arg0->f94=(Obj803DFE00 *)p;
 arg0->f58++;
 case 1:
@@ -170,9 +174,9 @@ break;
 M2C_UNK fn_800EF33C(void *arg0, M2C_UNK arg1);
 
 /* .rodata 803BB9D8-803BB9F8 */
-extern const u8 lbl_803BB9D8[32] = {
-    0x64, 0x65, 0x66, 0x2B, 0x4C, 0x4F, 0x4E, 0x47, 0x44, 0x41, 0x59, 0x2F, 0x50, 0x4F, 0x54, 0,
-    0x6C, 0x64, 0x5F, 0x70, 0x6F, 0x74, 0x5F, 0x6D, 0x65, 0x6E, 0x75, 0x2E, 0x62, 0x66, 0x31, 0
+extern const Str803BB9D8 lbl_803BB9D8 = {
+    "def+LONGDAY/POT",
+    "ld_pot_menu.bf1"
 };
 
 } /* extern "C" */

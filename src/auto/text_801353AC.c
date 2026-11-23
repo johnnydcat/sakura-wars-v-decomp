@@ -1,5 +1,6 @@
 /* Functions from 0x801353AC to 0x8013743C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
@@ -513,7 +514,7 @@ f32 dx,dz;
     } else {
         var_r3=(s32)((void *(*)(void *))fn_801C116C)(temp_r3);
         fn_8016A040(var_r3,&rot[0], (u8*)&temp_r3->fBC);
-        if (fn_8019F8C0((s32)arg0 + 0x34) == 0x12) {
+        if (fn_8019F8C0((s32)&arg0->f34) == 0x12) {
             if (temp_r3->fC4 >= 0.0f) {
                 temp_r3_2 = rot[1] + 0x8000;
                 rot[1] = temp_r3_2;
@@ -548,7 +549,10 @@ extern "C" void *fn_80135870(Obj803FFB4C *arg0, Obj803FFBA0 *owner, s32 type, s3
     arg0->f34 = &lbl_803FFAF8[14];
     arg0->f64 = 0;
     if (arg0->f70 != 0) {
-        ((Obj80406E20V *)arg0->f4C)->m801BE074(0x19, 1, -1);
+        {
+        Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0->f4C;
+        vObj80406E20V->m801BE074(0x19, 1, -1);
+        }
     } else {
         arg0->f64 = 3;
     }
@@ -581,7 +585,10 @@ extern "C" void fn_80135970(Obj803FFAF8 *arg0) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     s32 temp_r3;
 
-    ((Obj80406E20V *)arg0->f4C)->m801BE0F0(0x1A);
+    {
+    Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0->f4C;
+    vObj80406E20V->m801BE0F0(0x1A);
+    }
     if (arg0->f70 != 0) {
         temp_r3 = fn_8019F284((s32)&lbl_8056FFBC->f64, arg0->f6C);
         if (temp_r3 != 0) {
@@ -603,7 +610,7 @@ extern T_lbl_8056FF68 *lbl_8056FF68;extern S8019C7D0 *lbl_8056FF88;
 Obj80406E20 *target; Obj80406808 *actor; Obj803EC3F8_entry *entry; Obj803EC3F8 *table; S801CBC9C *effect; Obj80406808 *parent; void *position;u32 n;s32 data,pressed;f32 delta;
 fn_80194C3C(arg0);
 if(arg0->f4&0x40000000)return;
-target=(void*)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f6C);
+target=(void*)fn_8019F284((s32)&lbl_8056FFBC->f64,arg0->f6C);
 switch(arg0->f64){
 case 0:
 if(fn_801B3688((s32)arg0->f4C,0x42)==0){
@@ -628,7 +635,10 @@ fn_8039E270(effect->f114,position);
 effect->fE8|=2;
 #pragma cplusplus on
 ((Obj80406E20V *)arg0->f4C)->m801BE0F0(0x19);
-((Obj80406E20V *)arg0->f4C)->m801BE074(0x1A,1,-1);
+{
+Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0->f4C;
+vObj80406E20V->m801BE074(0x1A,1,-1);
+}
 #pragma cplusplus reset
 if(lbl_8056FF68->f8!=(u32)target->f454)fn_8019C7D0((void*)lbl_8056FF88,(u32)target->f454,0);
 fn_8016FB80(2);fn_8016F954(arg0->f6C);
@@ -677,7 +687,10 @@ void fn_80135DD4(s32 arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_80135E0C(Obj803FFAA4 *arg0) {
-    ((Obj80406E20V *)arg0->f4C)->m801BE0F0(0x1A);
+    {
+    Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0->f4C;
+    vObj80406E20V->m801BE0F0(0x1A);
+    }
     fn_801B3A84(((s32)arg0->f4C), 0x2C24);
     fn_80194C34(arg0);
 }
@@ -716,7 +729,10 @@ void fn_80135E60(Obj803FFAA4 *arg0) {
  effect=(S801CBC9C *)fn_801B3700(arg0->f4C,value,0x2c24,0);
  fn_801C8D28(target);fn_8039E270((u8*)&effect->f114,&target->f150);
  effect->fE8|=2;
- ((Obj80406E20V*)arg0->f4C)->m801BE074(0x1a,1,-1);
+ {
+ Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0->f4C;
+ vObj80406E20V->m801BE074(0x1a,1,-1);
+ }
  arg0->f68=0.0f;
  arg0->f64++;
  case 2:
@@ -821,33 +837,33 @@ if(!total){fn_8000ED4C((char*)"[SLG][Gene] There is 0 definition in garden.");re
 required=1;
 switch(fn_8019F8C0((s32)arg0+0x34)){
 case 11:
- count=fn_8019F364(((s32)lbl_8056FFBC)+0x64,0x74);
+ count=fn_8019F364((s32)&lbl_8056FFBC->f64,0x74);
  if(count>=4){if(chance<=0.1f)(arg1)->f0=0x74;}
  else if(count>=2){if(chance<=0.5f)(arg1)->f0=0x74;}
  else arg1->f0=0x74;
  if(!arg1->f0){
- count=fn_8019F364(((s32)lbl_8056FFBC)+0x64,0x68);
+ count=fn_8019F364((s32)&lbl_8056FFBC->f64,0x68);
  if(count>=4){if(chance<=0.3f)(arg1)->f0=0x68;}
  else if(chance<=0.7f)(arg1)->f0=0x68;
  }break;
 case 14:
  weight=0.0f;
- p=(void*)fn_8019F2E8(((s32)lbl_8056FFBC)+0x64,3,0);if(p && !(p->fAC&0x1000))weight+=1.0f;
-p=(void*)fn_8019F2E8(((s32)lbl_8056FFBC)+0x64,4,0);if(p && !(p->fAC&0x1000))weight+=1.0f;
-p=(void*)fn_8019F2E8(((s32)lbl_8056FFBC)+0x64,5,0);if(p && !(p->fAC&0x1000))weight+=1.0f;
-p=(void*)fn_8019F2E8(((s32)lbl_8056FFBC)+0x64,6,0);if(p && !(p->fAC&0x1000))weight+=1.0f;
+ p=(void*)fn_8019F2E8((s32)&lbl_8056FFBC->f64,3,0);if(p && !(p->fAC&0x1000))weight+=1.0f;
+p=(void*)fn_8019F2E8((s32)&lbl_8056FFBC->f64,4,0);if(p && !(p->fAC&0x1000))weight+=1.0f;
+p=(void*)fn_8019F2E8((s32)&lbl_8056FFBC->f64,5,0);if(p && !(p->fAC&0x1000))weight+=1.0f;
+p=(void*)fn_8019F2E8((s32)&lbl_8056FFBC->f64,6,0);if(p && !(p->fAC&0x1000))weight+=1.0f;
  if(chance<=0.1f*weight+0.2f){
  variant=arg1->fC;index=fn_8039E1C8(total);
  p=SelectionEntry36434(index,variant);arg1->f0=p->f1C;
  }break;
 case 17:
- count=fn_8019F364(((s32)lbl_8056FFBC)+0x64,0x75);left=count;
- for(i=0;i<count;i++){p=(void*)fn_8019F2E8(((s32)lbl_8056FFBC)+0x64,0x75,i);if(p->f454)left--;}
+ count=fn_8019F364((s32)&lbl_8056FFBC->f64,0x75);left=count;
+ for(i=0;i<count;i++){p=(void*)fn_8019F2E8((s32)&lbl_8056FFBC->f64,0x75,i);if(p->f454)left--;}
  if(left<=3)(arg1)->f0=0x75;
  else if(chance<=0.4f)(arg1)->f0=0x75;
  else if(chance<=0.7f)(arg1)->f0=0x70;
  arg1->f8=0;
- arg1->f20=fn_8019F2E8(((s32)lbl_8056FFBC)+0x64,0x4e26,0);
+ arg1->f20=fn_8019F2E8((s32)&lbl_8056FFBC->f64,0x4e26,0);
  index=fn_8039E1C8(4);
  CopyVec80136CB0((f32*)&arg1->f10,lbl_803BF2E0+index*4);
  break;
@@ -1101,7 +1117,7 @@ void fn_801373A4(s32 arg0) {
 }
 
 void fn_801373AC(s32 arg0, s32 arg1) {
-    fn_80135900((Obj803FFB4C *)(arg0 - 0x34), arg1);
+    fn_80135900((Obj803FFB4C *)(arg0 - offsetof(Obj803FFB4C, f34)), arg1);
 }
 
 void fn_801373B4(s32 arg0) {
@@ -1109,7 +1125,7 @@ void fn_801373B4(s32 arg0) {
 }
 
 void fn_801373BC(s32 arg0, s32 arg1) {
-    fn_801372C4((Obj803FFAA4 *)(arg0 - 0x34), arg1);
+    fn_801372C4((Obj803FFAA4 *)(arg0 - offsetof(Obj803FFAA4, f34)), arg1);
 }
 
 void fn_801373C4(s32 arg0, s32 arg1) {

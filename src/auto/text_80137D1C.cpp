@@ -1,5 +1,6 @@
 /* Functions from 0x80137D1C to 0x8013843C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/Obj804013B8.h"
 #include "cpp/Obj80406E20.hpp"
@@ -280,7 +281,8 @@ owner=(Obj80406808 *)(lbl_8056FF88?lbl_8056FF88->f88:0);
 if(!owner) return;
 angle=-fn_800B4758(arg0->f2C->f238+0x7ac);
 for(j=0;j<(u32)*count;selected++,j++) {
-fn_801AF724(owner,arg0->f2C->f90,((Obj80406808 *)(*selected))->f90,0,1,0.0f,angle,0.0f);
+Obj80406808 *vObj80406808 = (Obj80406808 *)(*selected);
+fn_801AF724(owner,arg0->f2C->f90,vObj80406808->f90,0,1,0.0f,angle,0.0f);
 }
 ((Obj80406E20V *)arg0->f2C)->m801BE074(0x19,1,-1);
 arg0->f38_f=0.0f;
@@ -384,17 +386,17 @@ void *fn_80138348(void *arg0, s32 arg1) {
 }
 void fn_801383B4(s32 arg0, s32 arg1) {
     M2C_UNK fn_801382D0(Obj80406E20 *, s32);
-    fn_801382D0((Obj80406E20 *)(arg0 - 0x34), arg1);
+    fn_801382D0((Obj80406E20 *)(arg0 - offsetof(Obj80406E20, f34)), arg1);
 }
 
 void fn_801383BC(s32 arg0, s32 arg1) {
     M2C_UNK fn_80137E30(Obj803DF4E0 *, s32);
-    fn_80137E30((Obj803DF4E0 *)(arg0 - 0x14), arg1);
+    fn_80137E30((Obj803DF4E0 *)(arg0 - offsetof(Obj803DF4E0, f14)), arg1);
 }
 
 void fn_801383C4(s32 arg0, s32 arg1) {
     void *fn_80138348(void *, s32);
-    fn_80138348((char *) arg0 - 0x34, arg1);
+    fn_80138348((char *) arg0 - offsetof(Obj803FFDC0, f34), arg1);
 }
 
 void fn_801383CC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

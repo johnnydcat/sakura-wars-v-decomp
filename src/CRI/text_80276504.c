@@ -916,16 +916,21 @@ void fn_80276F54(u8 *arg0, T_fn_80276504_packet *arg1, s32 arg2) { SFD_OBJ *obj 
             previous=&ring[k];
             pa = previous->a; KEEP(s32, pa);
             if (pa != -1) {
-                ((RingEnt *)((s32)ring + o4))->b = pa + previous->b;
+                {
+                RingEnt *vRingEnt = (RingEnt *)((s32)ring + o4);
+                vRingEnt->b = pa + previous->b;
+                }
                 break;
             }
         }
     }
-    obj->tm.x1E = ((RingEnt *)((s32)ring + o4))->b;
+    {
+    RingEnt *vRingEnt2 = (RingEnt *)((s32)ring + o4);
+    obj->tm.x1E = vRingEnt2->b;
     if (arg1->f18 == 3 && e->a != 0) {
         p = (Obj803D1C28_f2068_fE8 *)((u8 *)mgr->fEC);
         if (p != NULL) {
-            { RingEnt *q = &ring[p->f7C % 64]; q = (RingEnt *)(u32)q; v = e->a + ((RingEnt *)((s32)ring + o4))->b; q->b = v; }
+            { RingEnt *q = &ring[p->f7C % 64]; q = (RingEnt *)(u32)q; v = e->a + vRingEnt2->b; q->b = v; }
             mgr->fEC->f3A = v;
             p = (Obj803D1C28_f2068_fE8 *)((u8 *)mgr->fEC);
             fn_8027F824((s32 *)(p->f1C), &sp8, &spC);
@@ -947,6 +952,7 @@ void fn_80276F54(u8 *arg0, T_fn_80276504_packet *arg1, s32 arg2) { SFD_OBJ *obj 
                 obj->x1024 = p->f48;
             }
         }
+    }
     }
 }
 #undef KEEP
@@ -1052,12 +1058,13 @@ outT->f14=last.value;
 #pragma opt_propagation off
 void fn_802778A8(S802778A8 *arg0,T_fn_802776D0_out *arg1);
 void fn_802778A8(S802778A8 *arg0,T_fn_802776D0_out *arg1) {
+    volatile S802778A8 *varg0 = arg0;
 s32 half,type,hours,minutes,seconds,frames,field,rate,v,w; S802778A8 *obj = arg0; T_fn_802776D0_out *obj1 = arg1;
 hours=obj->f8;
 minutes=obj->fC;
 seconds=obj->f10;
 type=obj->f0;
-v=((volatile S802778A8 *)arg0)->f1E;
+v=varg0->f1E;
 w=obj->f1C;
 half=w+v;
 rate=lbl_803D1C64[type];
@@ -1357,13 +1364,16 @@ s32 fn_80278088(void *arg0, s32 *arg1) {
         goto end;
     }
     ok = 0;
-    switch (((T_fn_802783C8_state *)(self)->tr[2].hn)->f4) {
+    {
+    T_fn_802783C8_state *vT_fn_802783C8_state = (T_fn_802783C8_state *)(self)->tr[2].hn;
+    switch (vT_fn_802783C8_state->f4) {
     case 2:
         if ((u32)(kind - 2) <= 1) ok = 1;
         break;
     case 3:
         if (kind == 3) ok = 1;
         break;
+    }
     }
     if (ok) {
         obj = lbl_8047726C[0];
@@ -2387,8 +2397,14 @@ slot=CriFindFrameSlotA23C(arg0,p);
 slot->f0=1;
 arg0->x27F4=p;
 *arg1=&slot->buf;arg3(arg0,p,&slot->buf);
-obj->x1018=((SFD_FRMBUF *)*arg1)->x14;
-obj->x101C=((SFD_FRMBUF *)*arg1)->x18;
+{
+SFD_FRMBUF *vSFD_FRMBUF = (SFD_FRMBUF *)*arg1;
+obj->x1018=vSFD_FRMBUF->x14;
+}
+{
+SFD_FRMBUF *vSFD_FRMBUF2 = (SFD_FRMBUF *)*arg1;
+obj->x101C=vSFD_FRMBUF2->x18;
+}
 if(fn_8027FECC(arg0,*arg1)==0) {*arg1=0;return 0;}
 if(fn_80280398(arg0)==0) {*arg1=0;return 0;}
 if(obj->x68==2) {

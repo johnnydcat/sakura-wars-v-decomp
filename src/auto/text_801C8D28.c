@@ -270,7 +270,7 @@ struct ActorVt {
     virtual s32 v52(void *arg); virtual s32 v53(void *arg); virtual s32 v54(void *arg);
 };
 
-extern "C" { static inline void ActorFinish951B4(Obj80406808 *p) { ((ActorVt*)p)->v42(); } }
+extern "C" { static inline void ActorFinish951B4(Obj80406808 *p) { { ((ActorVt *)p)->v42(); } } }
 extern "C" { static inline void ActorUpdate22(ActorVt *p) { p->v22(); } }
 
 
@@ -380,9 +380,12 @@ Ret801C8D28 fn_801C8D28(void *arg0) {
             }
         } else {
             fn_801C8F18(arg0);
-            if (((T_fn_801C8D28_mgr *)obj->f8C)->f4 == arg0) {
+            {
+            T_fn_801C8D28_mgr *vT_fn_801C8D28_mgr = (T_fn_801C8D28_mgr *)obj->f8C;
+            if (vT_fn_801C8D28_mgr->f4 == arg0) {
                 ActorUpdate22(arg0);
                 fn_801B8538((s32)arg0);
+            }
             }
         }
     }
@@ -448,6 +451,7 @@ fn_8039E5C8(arg0->f4AC,mat,(u8*)arg0->f238+0x79C);
 }
 
 void fn_801C92AC(Obj80406808 *actor,struct V4 *movement) {
+    volatile Obj80406808 *vactor = actor;
 void fn_801CAC58(Obj80406808 *);
 M2C_UNK fn_801CAD48();
 void fn_801B7C8C(s32);
@@ -471,7 +475,7 @@ T_lbl_8056FFBC_f60 *world; T_lbl_8056FFBC_f60 *sub; T_fn_801C92AC_hit *hit;
 struct V4 *chosen;
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 if(actor->f248<=actor->f258)chosen=(struct V4*)&actor->f244;else chosen=(struct V4*)&actor->f254;
-pos.x=chosen->x;mx=movement->x;pos.y=chosen->y;my=movement->y;pos.z=chosen->z;mz=movement->z;pos.w=chosen->w;mw=movement->w;((volatile Obj80406808 *)actor)->f3BC=mx;((volatile Obj80406808 *)actor)->f3C0=my;actor->f3C4=mz;((volatile Obj80406808 *)actor)->f3C8=mw;
+pos.x=chosen->x;mx=movement->x;pos.y=chosen->y;my=movement->y;pos.z=chosen->z;mz=movement->z;pos.w=chosen->w;mw=movement->w;vactor->f3BC=mx;vactor->f3C0=my;actor->f3C4=mz;vactor->f3C8=mw;
 test=((s32(*)(void*))fn_801C113C)(actor)==0;
 if(test){
 fn_80174E00(&first,0);
@@ -502,12 +506,14 @@ else fn_801BB434(actor,&actor->f2E0,&actor->f3BC,&pos,flags,1,-1);
 }
 }
 sum=V4_Add((struct V4*)&actor->fBC,(struct V4*)&actor->f3BC);V4_CopyFloats(&pos,&sum);
+{
+struct V4 *vV4 = (struct V4 *)&actor->fBC;
 if(actor->f8C->f4!=actor){
-((struct V4*)&actor->fBC)->x=pos.x;((struct V4*)&actor->fBC)->y=pos.y;((struct V4*)&actor->fBC)->z=pos.z;((struct V4*)&actor->fBC)->w=pos.w;fn_801CAC58(actor);
+vV4->x=pos.x;vV4->y=pos.y;vV4->z=pos.z;vV4->w=pos.w;fn_801CAC58(actor);
 }else {
 health=fn_801BEDF0(actor,(f32*)&pos);
 if(health<actor->f7A){
-((struct V4*)&actor->fBC)->x=pos.x;((struct V4*)&actor->fBC)->y=pos.y;((struct V4*)&actor->fBC)->z=pos.z;((struct V4*)&actor->fBC)->w=pos.w;
+vV4->x=pos.x;vV4->y=pos.y;vV4->z=pos.z;vV4->w=pos.w;
 actor->f7C=actor->f7A-health;fn_801CAC58(actor);
 }else{
 kind=*fn_801C116C(actor);
@@ -526,13 +532,14 @@ if(hit){
 correction=V4_Scale((struct V4*)hit->f60,hit->f70);
 { x=actor->f3BC+correction.x;y=actor->f3C0+correction.y;z=actor->f3C4+correction.z;actor->f3BC=x;actor->f3C0=y;actor->f3C4=z; }
 }
-if(hit){zero=lbl_805738BC;one=lbl_805738C0;((volatile Obj80406808 *)actor)->f3C4=zero;((volatile Obj80406808 *)actor)->f3C0=zero;actor->f3BC=zero;((volatile Obj80406808 *)actor)->f3C8=one;}
+if(hit){zero=lbl_805738BC;one=lbl_805738C0;vactor->f3C4=zero;vactor->f3C0=zero;actor->f3BC=zero;vactor->f3C8=one;}
 else{
-fn_801CAD48((s32)actor,(s32)&dest,(s32)actor+0x444,(s32)actor+0x434,(s32)actor+0x404);
+fn_801CAD48((s32)actor,(s32)&dest,(s32)&actor->f444,(s32)&actor->f434,(s32)&actor->f404);
 delta=V4_Sub((T_fn_801CB5FC_pointArg *)(&dest),&actor->fBC);V4_CopyFloats((struct V4*)&actor->f3BC,&delta);
 }
 { x=actor->fBC+actor->f3BC;y=actor->fC0+actor->f3C0;z=actor->fC4+actor->f3C4;actor->fBC=x;actor->fC0=y;actor->fC4=z; }
 actor->f7C=0;
+}
 }
 }
 fn_80061DD8(&actor->f2E0,&actor->fBC);fn_80060A94((u8*)actor+0x32C,&actor->fBC);
@@ -774,7 +781,7 @@ void fn_801CAC58(Obj80406808 *arg0) {
         v.z = arg0->fC4;
         v.w = arg0->fC8;
     }
-    fn_801CAD48((s32) arg0, (s32) &v, (s32) ((void *)arg0) + 0x444, (s32)&arg0->f434, (s32) ((void *)arg0) + 0x404);
+    fn_801CAD48((s32) arg0, (s32) &v, (s32) &arg0->f444, (s32)&arg0->f434, (s32) &arg0->f404);
     temp = ((s32 (*)(void *)) fn_801C113C)(arg0) == 1;
     if (!temp || arg0->f45C != 0) {
         arg0->fBC = v.x;

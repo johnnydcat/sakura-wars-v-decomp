@@ -6,6 +6,11 @@
 #include "cls/Obj803EC338.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803C0540 {
+    /* 0x000 */ char s0[0x2E]; /* "[SLG][SlgArmsProtectsHelpMeBase] Initialized." */
+    /* 0x02E */ char s2E[0x2B]; /* "[SLG][SlgArmsProtectsHelpMeBase] Released." */
+    /* 0x059 */ u8 pad59[0x7];
+} Str803C0540;
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
@@ -216,7 +221,7 @@ void *fn_8015D690(Obj80402E70 *arg0) {
     M2C_UNK fn_8037EEDC(void *, s32, s32);
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern void *lbl_80402E70[];
-    extern const char lbl_803C0540[];
+    extern const Str803C0540 lbl_803C0540;
     s32 zero;
 
     fn_8014B41C(arg0);
@@ -235,7 +240,7 @@ void *fn_8015D690(Obj80402E70 *arg0) {
     arg0->f1C8 = zero;
     arg0->f1CC = 0.0f;
     arg0->f1D0 = (void *)zero;
-    fn_8000ECA8(lbl_803C0540);
+    fn_8000ECA8(lbl_803C0540.s0);
     return arg0;
 }
 
@@ -258,7 +263,7 @@ void fn_8015D788(Obj80402E70 *arg0) {
     void fn_8015DCDC(Obj80402E70 *);
     M2C_UNK fn_8016FB80(s32);
     M2C_UNK fn_8019C7D0(s32, s32, s32);
-    extern const char lbl_803C0540[];
+    extern const Str803C0540 lbl_803C0540;
     extern T_lbl_8056FF68 *lbl_8056FF68;
     extern s32 lbl_8056FF88;
     extern T_lbl_8056FFBC *lbl_8056FFBC;
@@ -274,7 +279,7 @@ void fn_8015D788(Obj80402E70 *arg0) {
         fn_8019C7D0(lbl_8056FF88, ((s32)temp_r4->f454), 0);
     }
     fn_8016FB80(1);
-    fn_8000ECA8(lbl_803C0540 + 0x2E);
+    fn_8000ECA8(lbl_803C0540.s2E);
     arg0->f18 |= 0x80000000;
 }
 
@@ -1165,7 +1170,10 @@ extern __declspec(section ".ctors") void (*const lbl_803B3128)(void) = fn_8015EF
 
 /* data (moved from auto_data/rodata_803C0250.c) */
 extern const GaugeRect8015 lbl_803C0520 = { { 0, 0, 0, 1093664768, 1114374144, 0, 1114374144, 1093664768 } };
-extern const char lbl_803C0540[96] = "[SLG][SlgArmsProtectsHelpMeBase] Initialized.\000[SLG][SlgArmsProtectsHelpMeBase] Released.";
+extern const Str803C0540 lbl_803C0540 = {
+    "[SLG][SlgArmsProtectsHelpMeBase] Initialized.",
+    "[SLG][SlgArmsProtectsHelpMeBase] Released."
+};
 
 u32 lbl_8056F508 = 0xFF646464;
 u32 lbl_8056F50C = 0xFF646464;

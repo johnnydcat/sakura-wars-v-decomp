@@ -501,7 +501,7 @@ void fn_800E4204(Obj803F72C0 *arg0)
   file = arg0->fC0;
   if (file)
   {
-    ((Obj803DFE00V *) file)->m800074F8();
+    ((Obj803DFE00V *)file)->m800074F8();
     arg0->fC0 = 0;
   }
   arg0->f4 |= 0x8000;
@@ -646,7 +646,7 @@ void fn_800E47B8(Obj803F72C0 *arg0) {
         fn_803ACA8C(&str);
         fn_800B9C4C(&arg0->fCC[1]);
         if (str != NULL) {
-            text = (u8 *) str + 0xC;
+            text = &str->fC;
         } else {
             text = lbl_8056FC10;
         }
@@ -706,6 +706,7 @@ void fn_800E4A34(Obj803F72C0 *arg0) {
 
 #pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_800E4A6C(Obj803F72C0 *arg0) {
+    volatile Obj803F72C0 *varg0 = arg0;
 
 void fn_800E486C(Obj803F72C0 *);void fn_800E476C(Obj803F72C0 *);void fn_800E47B8(Obj803F72C0 *);
 Obj803ECB10 *p;
@@ -719,7 +720,7 @@ M2C_UNK fn_800C9F70(s32);
 void fn_8009429C(void*,s32*);
     T800E4A6C_arg0 *obj = (T800E4A6C_arg0 *)arg0;
 
-if(!(((volatile Obj803F72C0 *)arg0)->f4&0x8000))return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+if(!(varg0->f4&0x8000))return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 switch(obj->f58){
 case 0:
 arg0->f9C=arg0->f38/9;
@@ -755,7 +756,7 @@ arg0->f58=5;
 for(i=0;i<4;i++){value=(T_fn_800E4A6C_value *)lbl_8044AE00[i];if(value && value->f3C==1 && value->f40==0){busy=1;goto checked;}}
 busy=0;
 checked: if(busy)break;
-if(arg0->f220){((Obj803DFE00V*)arg0->f220)->m800074F8();arg0->f220=0;}
+if(arg0->f220){((Obj803DFE00V *)arg0->f220)->m800074F8();arg0->f220=0;}
 p=(Obj803ECB10 *)(fn_8001787C(0xC8));
 if(p)p=(Obj803ECB10 *)(fn_800C83A8(p,(s32)arg0,(s32)(lbl_803BAA1C.s29),(s32)(lbl_803BAA1C.s38),0));
 arg0->f220=p;
@@ -765,7 +766,7 @@ if(!fn_800C9FA4(arg0->f220))break;
 fn_800C9F70((s32)arg0->f220);arg0->f58++;break;
 case 7:
 p=(Obj803ECB10 *)(arg0->f220);if(p->f4&0x80000000)break;
-if(p){((Obj803DFE00V*)p)->m800074F8();arg0->f220=0;}
+if(p){((Obj803DFE00V *)p)->m800074F8();arg0->f220=0;}
 case 10:case 26:case 31:
 ready: arg0->f58=10;arg0->f4|=0x6000;
 if(arg0->fA8>9){

@@ -5,6 +5,11 @@
 #include "cls/S80362BB0.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803BA000 {
+    /* 0x000 */ char s0[0xE]; /* "def+IF/ECATCH" */
+    /* 0x00E */ char sE[0xD]; /* "saveload.dia" */
+    /* 0x01B */ u8 pad1B[0x5];
+} Str803BA000;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803ED0F0: vtable lbl_803ED0F0 (auto/text_800D1A60.c); ctor/dtor fn_800D28EC */
@@ -55,7 +60,7 @@ struct T_fn_800D3114_ent { T_fn_800D3114_ent_MEMBERS };
 struct T_fn_800D3968_slot { T_fn_800D3968_slot_MEMBERS };
 extern const char lbl_803B9FB0[];
 extern const char lbl_803B9FD4[];
-extern const char lbl_803BA000[];
+extern const Str803BA000 lbl_803BA000;
 extern s32 lbl_803ED0F0[];
 extern void *lbl_803ED120[];
 
@@ -304,9 +309,9 @@ p->f30=12.0f;
 p->f34=6.0f;
 { void *timer = fn_800D88EC(); Obj803DFCB0 *snd = arg0->f50; snd->f1B0 = timer; }
 p=(Obj803DFCB0 *)arg0->f64;
-if(p) { ((Obj803DFE00V*)p)->m800074F8(); arg0->f64 = 0; }
+if(p) { ((Obj803DFE00V *)p)->m800074F8(); arg0->f64 = 0; }
 p=(Obj803DFCB0 *)(fn_8001787C(0x80));
-if(p) p=(Obj803DFCB0 *)(fn_8000A7C0(p,arg0,arg0->f60,lbl_803BA000,lbl_803BA000+14,2));
+if(p) p=(Obj803DFCB0 *)(fn_8000A7C0(p,arg0,arg0->f60,lbl_803BA000.s0,lbl_803BA000.sE,2));
 arg0->f64 = (s32)p;
 arg0->f468 = (Obj803ECB10 *)fn_800D6754();
 arg0->f40=1;
@@ -980,14 +985,15 @@ fn_8001B8D0(*base,1,201,(s8)(number%10));
 row=arg2*128; col=arg3*16;
 rowbase=(u32)arg0+row;
 tab=rowbase+0x150;
-if(((T800D3114_e *)(tab+col))->f0) {
-fn_8001B7E4(*base,1,202,(s8)(((T800D3114_e *)(tab+col))->f0-1));
-if(((T800D3114_e *)(tab+col))->f0==8) fn_8001B8D0(*base,1,202,1);
+T800D3114_e *vT800D3114_e = (T800D3114_e *)(tab+col);
+if(vT800D3114_e->f0) {
+fn_8001B7E4(*base,1,202,(s8)(vT800D3114_e->f0-1));
+if(vT800D3114_e->f0==8) fn_8001B8D0(*base,1,202,1);
 else fn_8001B8D0(*base,1,202,0);
 rowbase=(u32)arg0+row;
 ent=(T_fn_800D3114_ent *)(rowbase+col);
 fn_8001B8D0(*base,1,208,(s8)ent->f158);
-fn_8001B7E4(*base,1,209,(s8)(((T800D3114_e *)(tab+col))->f0-1));
+fn_8001B7E4(*base,1,209,(s8)(vT800D3114_e->f0-1));
 rowbase=(u32)arg0+row;
 ent=(T_fn_800D3114_ent *)(rowbase+col);
 a=fn_800D9CD8(ent->f154);
@@ -1018,7 +1024,7 @@ void fn_800D33B8(Obj803ED060 *arg0) {
     arg0->f6C = temp;
     fn_8001B8D0(temp, 0x13, 0, arg0->f58 + 1);
     fn_8001B8D0(arg0->f6C, 0xA, 0, 6);
-    ((VMotion*)arg0->f6C)->v06(0xE);
+    ((VMotion *)arg0->f6C)->v06(0xE);
 }
 
 
@@ -1087,7 +1093,7 @@ void fn_800D35D8(Obj803ED060 *arg0) {
     }
     ((VMotion *)arg0->f70_a[arg0->f54])->v03(13,1);
     fn_8001B480(arg0->f70_a[arg0->f54],12,1,0);
-    ((VMotion*)arg0->f6C)->v03(14,1);
+    ((VMotion *)arg0->f6C)->v03(14,1);
     fn_8001B480(arg0->f6C,14,1,arg0->f54);
 }
 
@@ -1171,14 +1177,17 @@ void fn_800D3AC0(Obj803ED060 *arg0, u32 arg1, s32 arg2) {
     u8 *cur;
 
     cur=(u8*)arg0+(arg0->f58<<5);
-    ((T800D3AC0_e *)(cur + offset))->f90->v03(-1, 1);
+    T800D3AC0_e *vT800D3AC0_e = (T800D3AC0_e *)(cur + offset);
+    vT800D3AC0_e->f90->v03(-1, 1);
     fn_800D2ECC(arg0, arg0->f58, arg1);
     if ((s32) arg0->f54 == (s32) arg1) {
         row=(u8*)arg0+(arg0->f58<<5);
-        fn_800D8C1C(((T_fn_800D3968_slot *)(row + offset))->f90, lbl_803B9FB0, 1, -1, arg2 ? 1 : 2);
+        T_fn_800D3968_slot *vT_fn_800D3968_slot = (T_fn_800D3968_slot *)(row + offset);
+        fn_800D8C1C(vT_fn_800D3968_slot->f90, lbl_803B9FB0, 1, -1, arg2 ? 1 : 2);
     } else {
         row=(u8*)arg0+(arg0->f58<<5);
-        fn_800D8C1C(((T_fn_800D3968_slot *)(row + offset))->f90, lbl_803B9FB0, 1, -1, arg2 ? 7 : 8);
+        T_fn_800D3968_slot *vT_fn_800D3968_slot2 = (T_fn_800D3968_slot *)(row + offset);
+        fn_800D8C1C(vT_fn_800D3968_slot2->f90, lbl_803B9FB0, 1, -1, arg2 ? 7 : 8);
     }
 }
 
@@ -1392,6 +1401,9 @@ void *lbl_803ED120[14] = {
 /* .rodata 803B9FB0-803BA020 */
 extern const char lbl_803B9FB0[36] = { 0x00, 0x00, 0x00, 0x64, 0x00, 0x00, 0x00, 0x65, 0x00, 0x00, 0x00, 0x66, 0x00, 0x00, 0x00, 0x67, 0x00, 0x00, 0x00, 0x68, 0x00, 0x00, 0x00, 0x69, 0x00, 0x00, 0x00, 0x6A, 0x00, 0x00, 0x00, 0x6B, 0xFF, 0xFF, 0xFF, 0xFF };
 extern const char lbl_803B9FD4[44] = { 0x00, 0x00, 0x00, 0xC8, 0x00, 0x00, 0x00, 0xC9, 0x00, 0x00, 0x00, 0xCA, 0x00, 0x00, 0x00, 0xCB, 0x00, 0x00, 0x00, 0xCC, 0x00, 0x00, 0x00, 0xCD, 0x00, 0x00, 0x00, 0xCE, 0x00, 0x00, 0x00, 0xCF, 0x00, 0x00, 0x00, 0xD0, 0x00, 0x00, 0x00, 0xD1, 0xFF, 0xFF, 0xFF, 0xFF };
-extern const char lbl_803BA000[32] = "def+IF/ECATCH\0saveload.dia";
+extern const Str803BA000 lbl_803BA000 = {
+    "def+IF/ECATCH",
+    "saveload.dia"
+};
 
 } /* extern "C" */

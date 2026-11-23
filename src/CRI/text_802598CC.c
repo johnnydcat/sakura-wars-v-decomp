@@ -151,7 +151,10 @@ s32 count = lbl_80471F20[0x15];
 u8 *p = (u8 *)lbl_80471F20[0x16];
 s32 i;
 for(i=0;i<count;i++) {
-if(((S802581E4 *)p)->fB08==1) return p;
+{
+S802581E4 *vS802581E4 = (S802581E4 *)p;
+if(vS802581E4->fB08==1) return p;
+}
 p += 0xDC0;
 }
 return NULL;
@@ -253,7 +256,10 @@ s32 fn_802598CC(s32 arg0, void *arg1) {
         s32 count = lbl_80471F20[21];
         u8 *p = (u8 *)lbl_80471F20[22];
         for (i = 0; i < count; i++) {
-            ((S802581E4 *)p)->fB08 = 1;
+            {
+            S802581E4 *vS802581E4 = (S802581E4 *)p;
+            vS802581E4->fB08 = 1;
+            }
             p += 0xDC0;
         }
     }
@@ -295,7 +301,7 @@ void fn_80259B20(void) {
  for(i=0;i<384;i++) *p++=0;
  for(i=0;i<256;i++) *p++=i;
  for(i=0;i<384;i++) *p++=255;
- lbl_80472380=(s32)(lbl_80471F80+384);
+ lbl_80472380=(s32)&lbl_80471F80[384];
 }
 
 void fn_80259DFC(S80259DFC *arg0) {
@@ -474,7 +480,13 @@ p=(u8 *)lbl_80471F20[0x16];
 count=lbl_80471F20[0x15];
 dest=(u8 *)((s32)dest+(s32)p);
 for(i=0;i<count;i++) {
-if(((S802581E4 *)p)->fB08==2) ((T_fn_8025A244_dest *)dest)->fB10=arg2;
+{
+S802581E4 *vS802581E4 = (S802581E4 *)p;
+{
+T_fn_8025A244_dest *vT_fn_8025A244_dest = (T_fn_8025A244_dest *)dest;
+if(vS802581E4->fB08==2) vT_fn_8025A244_dest->fB10=arg2;
+}
+}
 dest+=0xDC0;
 p+=0xDC0;
 }

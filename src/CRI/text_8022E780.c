@@ -698,6 +698,11 @@ void adxstmf_stat_exec(ADXSTM_OBJ *arg0) {
  }
 }
 
+typedef struct Str803CB2D8 {
+    /* 0x000 */ char s0[0x29]; /* "E02110501 adxstmf_stat_exec: can't open " */
+    /* 0x029 */ char s29[0x29]; /* "E05072801 adxstmf_stat_exec: can't open " */
+    /* 0x052 */ u8 pad52[0x6];
+} Str803CB2D8;
 void ADXSTMF_ExecHndl(ADXSTM_OBJ *arg0) {
     void adxstmf_stat_exec(ADXSTM_OBJ *);
    void ADXCRS_Unlock(void);
@@ -710,7 +715,7 @@ void ADXSTMF_ExecHndl(ADXSTM_OBJ *arg0) {
     s32 cvFsSeek(void *, s32, s32);
     s32 cvFsGetStat(void *);
     M2C_UNK ADXERR_CallErrFunc2(s32, s32);
-    extern u8 lbl_803CB2D8[];
+    extern Str803CB2D8 lbl_803CB2D8;
     s32 count;
     s64 value;
     void *p;
@@ -750,7 +755,7 @@ void ADXSTMF_ExecHndl(ADXSTM_OBJ *arg0) {
                 arg0->fs = p;
 
                 if (p == NULL) {
-                    ADXERR_CallErrFunc2((s32) lbl_803CB2D8, arg0->fname);
+                    ADXERR_CallErrFunc2((s32) lbl_803CB2D8.s0, arg0->fname);
                     arg0->stat = 4;
                     arg0->bound = 0;
                     arg0->bind_req = 0;
@@ -799,7 +804,7 @@ common:
         ADXCRS_Leave();
         arg0->bind_req = 0;
         if (cvFsGetStat(((void *)arg0->fs)) == 3) {
-            ADXERR_CallErrFunc2((s32) (lbl_803CB2D8 + 0x29), arg0->fname);
+            ADXERR_CallErrFunc2((s32) (lbl_803CB2D8.s29), arg0->fname);
             p = ((void *)arg0->fs);
             if (p != NULL) {
                 arg0->fs = 0;
@@ -945,7 +950,10 @@ void fn_8022FEB0(s32 arg0) {
 }
 
 M2C_UNK fn_8022FEE8(s32 arg0) {
-    return ((ADXSTM_OBJ *)((void *)arg0))->bound;
+    {
+    ADXSTM_OBJ *vADXSTM_OBJ = (ADXSTM_OBJ *)((void *)arg0);
+    return vADXSTM_OBJ->bound;
+    }
 }
 
 void fn_8022FEF4(void *arg0, s32 arg1, s32 arg2) {
@@ -990,8 +998,9 @@ void SJ_SplitChunk(SJCK *src, s32 max, SJCK *out, SJCK *rest);
 
 s32 SVM_TestAndSet(s32 *arg0);
 
-__declspec(section ".rodata") u8 lbl_803CB2D8[88] = 
-    "E02110501 adxstmf_stat_exec: can't open \0"
-    "E05072801 adxstmf_stat_exec: can't open \0\0\0\0\0\0";
+__declspec(section ".rodata") Str803CB2D8 lbl_803CB2D8 = {
+    "E02110501 adxstmf_stat_exec: can't open ",
+    "E05072801 adxstmf_stat_exec: can't open "
+};
 
 s32 lbl_8040C3E8[4] = { 24, 24, 16, 0 };

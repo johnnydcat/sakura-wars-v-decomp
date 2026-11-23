@@ -250,11 +250,12 @@ void *fn_803ABBE4(void *, u32, void *);
  else fn_8000ECA8(lbl_803B7268.s15);
  if(arg0->f40[index].create) {
  ((void **)arg0->f48)[index]=arg0->f40[index].create(arg0->f3C);
- ((u32 *)arg0->f4C)[index]=((T_80015480_0 *)((void **)arg0->f48)[index])->f14;
+ T_80015480_0 *vT_80015480_0 = (T_80015480_0 *)((void **)arg0->f48)[index];
+ ((u32 *)arg0->f4C)[index]=vT_80015480_0->f14;
  } else { fn_8000ECA8(lbl_803B7268.s2F); arg0->f50=3; break; }
  arg0->f50=2;
  case 2:
- if(((T_80015480_0 *)((void **)arg0->f48)[index])->f4&0x20000000) {
+ T_80015480_0 *vT_80015480_02 = (T_80015480_0 *)((void **)arg0->f48)[index]; if(vT_80015480_02->f4&0x20000000) {
  fn_8000ECA8(lbl_803B7268.s4F); arg0->f50=3;
  } break;
  case 3:
@@ -282,7 +283,7 @@ void *fn_803ABBE4(void *, u32, void *);
  arg0->f4C=0;
  arg0->f50=8;
  case 8:
- ((VTask*)arg0)->v11();
+ ((VTask *)arg0)->v11();
  arg0->f50=9; break;
  }
 }

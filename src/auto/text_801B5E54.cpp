@@ -1,5 +1,6 @@
 /* Functions from 0x801B5E54 to 0x801B7410, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/Obj80406E20.h"
 #include "cls/S801B69D8.h"
@@ -310,9 +311,9 @@ s32 p,q;
 fn_800177E8(arg0,(s32)arg1);
 src=(s32)arg1;
 if(arg1) src=(s32)arg1+0x34;
-fn_8019A248((s32)arg0+0x34,src);
+fn_8019A248((s32)&arg0->f34,src);
 arg0->f10=lbl_80406B44;
-arg0->f34=(u8 *)lbl_80406B44+0x38;
+arg0->f34=&lbl_80406B44[14];
 arg0->f48=arg1;
 arg0->f9C=lbl_805736C0[0];
 arg0->f94=lbl_805736C4[0];
@@ -323,9 +324,11 @@ arg0->fAC=1;
 arg0->fB0=1;
 arg0->f7C=0;
 arg0->f80=0;
-p=((V_fn_801B5E54_arg1_f8C *)*arg1->f8C)->f7C;
+V_fn_801B5E54_arg1_f8C *vV_fn_801B5E54_arg1_f8C = (V_fn_801B5E54_arg1_f8C *)*arg1->f8C;
+p=vV_fn_801B5E54_arg1_f8C->f7C;
 arg0->f7C=p;
-q=((V_fn_801B5E54_arg1_f8C *)*arg1->f8C)->f84;
+V_fn_801B5E54_arg1_f8C *vV_fn_801B5E54_arg1_f8C2 = (V_fn_801B5E54_arg1_f8C *)*arg1->f8C;
+q=vV_fn_801B5E54_arg1_f8C2->f84;
 arg0->f80=q;
 if(p && q) {
 fn_8036FD1C(p,0);
@@ -747,7 +750,8 @@ distance=fn_80377728(actor->fBC,eye);
 i=0; offset=0;
 while(i<count) {
 owner=(T_lbl_8056FFBC_f68 *)arg0->f48;
-other=(T_fn_801B7178_other *)(((V_fn_801B7178_owner__f8C_offset *)((u8*)owner->f8C+offset))->f1C4);
+V_fn_801B7178_owner__f8C_offset *vV_fn_801B7178_owner__f8C_offset = (V_fn_801B7178_owner__f8C_offset *)((u8*)owner->f8C+offset);
+other=(T_fn_801B7178_other *)(vV_fn_801B7178_owner__f8C_offset->f1C4);
 if(other->f464 && ((void *)other)!=owner && fn_80377728(other->fBC,eye)<distance) arg0->fA0-=lbl_805736FC[0];
 offset+=4; i++;
 }
@@ -802,7 +806,7 @@ Obj80406E20 *fn_801B73A0(Obj80406E20 *arg0, s32 arg1) {
 
 void fn_801B7408(s32 arg0, s32 arg1) {
     Obj80406E20 *fn_801B73A0(Obj80406E20 *, s32);
-    fn_801B73A0((Obj80406E20 *)(arg0 - 0x34), arg1);
+    fn_801B73A0((Obj80406E20 *)(arg0 - offsetof(Obj80406E20, f34)), arg1);
 }
 
 extern void fn_803ABC64();

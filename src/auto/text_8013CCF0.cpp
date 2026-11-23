@@ -1,10 +1,12 @@
 /* Functions from 0x8013CCF0 to 0x8013DA50, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/Obj803EC3F8.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406808.h"
 #include "cls/S80362BB0.h"
 #include "cpp/Obj80406E20.hpp"
+#include "cls/GameGlobals.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -21,25 +23,6 @@ typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF88_f9C T_lbl_8056FF88_f9C;
 typedef struct T_fn_8013CE0C_other T_fn_8013CE0C_other;
 typedef struct T_fn_8013D62C_entry T_fn_8013D62C_entry;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x3C]; \
-    s32 f3C; \
-    u8 p40[0x204]; \
-    s32 f244; \
-    s32 f248; \
-    s32 f24C;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8; \
-    u8 pC[0x4]; \
-    s32 f10; \
-    u8 p14[0x54]; \
-    void *f68; \
-    u8 p6C[0x1BC]; \
-    u8 f228[0x18C]; \
-    u32 f3B4;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x80]; \
     struct Obj804050C8 *f80; \
@@ -241,7 +224,7 @@ extern s32 lbl_8056FF6C;
 extern T_lbl_8056FF68 *lbl_8056FF68;
 fn_801A3E10(arg0);
 arg0->f10=((u8 *)lbl_80400830);
-arg0->f34=((u8 *)lbl_80400830)+0x38;
+arg0->f34=&lbl_80400830[14];
 arg0->f4CC=0;
 arg0->f4D0=0;
 arg0->f4D4=0.0f;
@@ -289,7 +272,7 @@ fn_8035E06C(manager->f120,-1,0x10);
 arg0->f4E4=0;
 nearest=10000.0f;
 count=lbl_8056FFBC->f3B4;
-list=(void **)((s32)lbl_8056FFBC + 0x228);
+list=lbl_8056FFBC->f64_s.f1C4;
 for(i=0;i<count;list++,i++){
 other=(T_fn_8013CE0C_other *)(*list);
 if(!(other->f60&0x40))continue;
@@ -301,7 +284,7 @@ if(other->fC0>0.1f)continue;
 fn_801C8D28(other); fn_801C8D28(arg0);fn_801C8D28(other);fn_801C8D28(arg0);
 dist=other->f264;
 dist=fn_8039DF9C(arg0->f268-other->f268,arg0->f270-other->f270)-dist;
-if(lbl_8056FFBC->f68==other && IsTypeCategory(other->f94,0) && dist<arg0->f264)arg0->f4E4=1;
+if(lbl_8056FFBC->f64_s.f4==other && IsTypeCategory(other->f94,0) && dist<arg0->f264)arg0->f4E4=1;
 if(dist<nearest){
 nearest=dist;
 if(dist<0.0f && arg0->f4E4!=0){nearest=0.0f;break;}
@@ -360,7 +343,7 @@ s32 sum;
     Obj80406E20V *obj = (Obj80406E20V *)arg0;
 
     fn_803ABC68(arg0);
-    temp_r31 = (Obj80406808 *)lbl_8056FFBC->f68;
+    temp_r31 = (Obj80406808 *)lbl_8056FFBC->f64_s.f4;
     if (temp_r31 != 0) {
         temp_r0 = arg0->f4CC;
         if ((u32)temp_r0 <= 1) goto state01;
@@ -546,7 +529,7 @@ void fn_8013D62C(Obj80400830 *arg0,s32 arg1) {
  case 15:
  if(arg0->f4CC==0) {
  count=((s32)lbl_8056FFBC->f3B4);
- list=(void**)(lbl_8056FFBC->f228);
+ list=lbl_8056FFBC->f64_s.f1C4;
  for(i=0;i<count;i++,list++) {
  entry=(T_fn_8013D62C_entry *)(*list);
  if(entry->f94==0x4E4C && (entry->fA4&0x01000000)) {
@@ -658,7 +641,7 @@ void fn_8013D9D0(s32 arg0) {
 
 void fn_8013D9D8(s32 arg0, s32 arg1) {
     void fn_8013D62C(Obj80400830 *, s32);
-    fn_8013D62C((Obj80400830 *)(arg0 - 0x34), arg1);
+    fn_8013D62C((Obj80400830 *)(arg0 - offsetof(Obj80400830, f34)), arg1);
 }
 
 void fn_8013D9E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

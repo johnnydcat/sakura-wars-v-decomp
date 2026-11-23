@@ -1,5 +1,6 @@
 /* Functions from 0x801682DC to 0x80168DAC, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "stdarg.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803EC724.h"
@@ -143,7 +144,8 @@ void fn_801683D0(Obj80403520 *arg0) {
             model->slot4();
             mtx = model->f44;
             if (((u32)arg0->fA4) & 0x10) {
-                bone = ((VModel*)arg0->fBC)->slot3(arg0->fC8);
+                VModel *vVModel = (VModel *)arg0->fBC;
+                bone = vVModel->slot3(arg0->fC8);
             } else {
                 bone = arg0->fC4;
             }
@@ -430,7 +432,7 @@ void *fn_80168D3C(Obj80403530 *arg0, s32 arg1) {
 
 void fn_80168DA4(s32 arg0, s32 arg1) {
     void *fn_80168D3C(Obj80403530 *, s32);
-    fn_80168D3C((Obj80403530 *)(arg0 - 0x34), arg1);
+    fn_80168D3C((Obj80403530 *)(arg0 - offsetof(Obj80403530, f34)), arg1);
 }
 
 void *fn_80168DAC(void *);

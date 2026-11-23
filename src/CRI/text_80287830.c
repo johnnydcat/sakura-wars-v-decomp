@@ -160,9 +160,15 @@ void fn_8028790C(void *arg0, s32 arg1) {
     lbl_8048A048.errobj = arg1;
 }
 
+typedef struct Str803D2494 {
+    /* 0x000 */ char s0[0x29]; /* "E201194: sfx_InitHn: work size is short." */
+    /* 0x029 */ char s29[0x1F]; /* "E201281: SfxZHn: can't create." */
+    /* 0x048 */ char s48[0x1F]; /* "E202011: SfxAHn: can't create." */
+    /* 0x067 */ u8 pad67[0x5];
+} Str803D2494;
 s32 fn_80287920(u8 *arg0, s32 arg1) {
     extern LIB_8048A048 lbl_8048A048;
-    extern char lbl_803D2494[];
+    extern Str803D2494 lbl_803D2494;
     u8 *fn_80287E70(void);
     u8 *fn_80287CB8(void);
     void fn_80287B1C(MWOBJ_80287 *, u8 *, s32);
@@ -174,14 +180,14 @@ s32 fn_80287920(u8 *arg0, s32 arg1) {
         return (s32)p;
     }
     if (CheckSize_80287920(arg1) != 1) {
-        const char *msg = lbl_803D2494;
+        const char *msg = lbl_803D2494.s0;
         Error2_80287920(0, 0, msg);
         return 0;
     }
     fn_80287B1C(p, arg0, arg1);
     r = fn_80287E70();
     if (r == NULL) {
-        const char *msg = lbl_803D2494 + 0x29;
+        const char *msg = lbl_803D2494.s29;
         Error2_80287920(0, 0, msg);
         Free_80287920(p);
         return 0;
@@ -189,7 +195,7 @@ s32 fn_80287920(u8 *arg0, s32 arg1) {
     p->f24 = r;
     r = fn_80287CB8();
     if (r == NULL) {
-        const char *msg = lbl_803D2494 + 0x48;
+        const char *msg = lbl_803D2494.s48;
         Error2_80287920(0, 0, msg);
         Free_80287920(p);
         return 0;
@@ -285,4 +291,8 @@ void fn_8028906C(void);
 
 /* .rodata of this file (0x803D2460-0x803D2500), in ROM order; after the code so that the functions see only their extern declarations */
 __declspec(section ".rodata") u8 lbl_803D2460[0x32] = "\nCRI SFX/WII Ver.2.48 Build:Oct 28 2009 11:38:06\n";
-__declspec(section ".rodata") char lbl_803D2494[0x6C] = "E201194: sfx_InitHn: work size is short.\0E201281: SfxZHn: can't create.\0E202011: SfxAHn: can't create.\0\0\0\0\0";
+__declspec(section ".rodata") Str803D2494 lbl_803D2494 = {
+    "E201194: sfx_InitHn: work size is short.",
+    "E201281: SfxZHn: can't create.",
+    "E202011: SfxAHn: can't create."
+};

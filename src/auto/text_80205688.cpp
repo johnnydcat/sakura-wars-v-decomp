@@ -4,6 +4,20 @@
 #include "cls/Obj803EAB08.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803C92E8 {
+    /* 0x000 */ u8 s0[0x1]; /* "" */
+    /* 0x001 */ u8 s1[0x5]; /* "Face" */
+    /* 0x006 */ u8 s6[0x10]; /* "def+ADV/MESSAGE" */
+    /* 0x016 */ u8 s16[0x10]; /* "ADV_MESSAGE.BFX" */
+    /* 0x026 */ u8 s26[0xF]; /* "Fail Load File" */
+    /* 0x035 */ u8 s35[0xC]; /* "Chunk Error" */
+    /* 0x041 */ u8 s41[0x13]; /* "lipsync not loaded" */
+    /* 0x054 */ u8 s54[0x13]; /* "Meswin not Display" */
+    /* 0x067 */ u8 s67[0xC]; /* "Meswin Lips" */
+    /* 0x073 */ u8 s73[0x1A]; /* "Face Effect Id %d invalid" */
+    /* 0x08D */ u8 s8D[0x20]; /* "Face Effect Id %d Interal Error" */
+    /* 0x0AD */ u8 padAD[0x3];
+} Str803C92E8;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* T8020596C_arg0: object behind fn_8020596C:arg0, fn_80206C74:arg0 (inferred from its accesses, s51) */
@@ -430,7 +444,7 @@ void fn_802057B0(Obj8040A770 *arg0) {
     M2C_UNK fn_8037D0E8(void *, s32);
     void *fn_803ACD98(void *, char *, s32, s32);
     s32 strlen(const char *);
-    extern const u8 lbl_803C92E8[176];
+    extern const Str803C92E8 lbl_803C92E8;
     T8020923C_temp_r3 *s;
         
     s32 len;
@@ -449,7 +463,7 @@ void fn_802057B0(Obj8040A770 *arg0) {
     arg0->f108 = 0;
     arg0->fB4 = 0;
     s = (T8020923C_temp_r3 *)arg0->fB8;
-    str = (char *) lbl_803C92E8;
+    str = (char *)lbl_803C92E8.s0;
     if (s != NULL && --s->f8 == 0) {
         fn_8037D0E8(s, 0);
     }
@@ -465,7 +479,7 @@ void fn_802057B0(Obj8040A770 *arg0) {
         arg0->fB8 = NULL;
     }
     s = (T8020923C_temp_r3 *)arg0->fBC;
-    str = (char *) lbl_803C92E8;
+    str = (char *)lbl_803C92E8.s0;
     if (s != NULL && --s->f8 == 0) {
         fn_8037D0E8(s, 0);
     }
@@ -627,7 +641,7 @@ StringNode *fn_803AF448(void *);
 M2C_UNK fn_8037D0E8(void *,s32);
 void *fn_803ACD98(void *,char *,s32,s32);
 s32 strlen(const char *);
-extern const u8 lbl_803C92E8[176];
+extern const Str803C92E8 lbl_803C92E8;
 StringNode *q;
 T8020923C_temp_r3 *s;
 s32 len;
@@ -656,7 +670,7 @@ q->str=NULL;
 obj=(T8020923C_temp_r3 *)arg0->fB0;
 if(obj!=NULL) {
 obj=(T8020923C_temp_r3 *)obj->f38;
-((ScriptObject *)obj)->m12(p,lbl_803C92E8+1);
+((ScriptObject *)obj)->m12(p,lbl_803C92E8.s1);
 }
 }
 void fn_802061C0(T80208E28_self *arg0) {
@@ -851,7 +865,7 @@ void fn_803AD27C(Pair*,s32);
 void fn_8020596C(void*);
 M2C_UNK fn_800179FC(void*,const u8*,...);
 M2C_UNK fn_8009429C(void*,s32*);
-extern const u8 lbl_803C92E8[176];
+extern const Str803C92E8 lbl_803C92E8;
 
 extern const char *lbl_8056F57C;
 Pair pair;
@@ -873,13 +887,13 @@ case 0:
 fn_8020596C(arg0);
 fn_802057B0(arg0);
 p=(ScriptObject *)fn_8001787C(0x168);
-if(p)p=(ScriptObject *)fn_800AEEC0(p,arg0,lbl_803C92E8+6,lbl_803C92E8+0x16,0,0,0);
+if(p)p=(ScriptObject *)fn_800AEEC0(p,arg0,lbl_803C92E8.s6,lbl_803C92E8.s16,0,0,0);
 arg0->fA8=(T80206618_p *)p;
 arg0->f58++;
 case 1:
 flags=arg0->fA8->f4;
 if(flags&0x80000000)return;
-if(!(flags&0x20000000)||(flags&0x40000000)){fn_800179FC(arg0,lbl_803C92E8+0x26);goto fail;}
+if(!(flags&0x20000000)||(flags&0x40000000)){fn_800179FC(arg0,lbl_803C92E8.s26);goto fail;}
 p=(ScriptObject *)fn_8001787C(0x58);
 if(p)p=(ScriptObject *)fn_800ABAC8(p,arg0,arg0->fA8->f48,arg0->fA8->f4C,0);
 arg0->f100=(T80206618_p *)p;
@@ -896,21 +910,21 @@ if(p)p=(ScriptObject *)fn_80097004(p,arg0,9);
 arg0->fA4=(T80206618_p *)p;
 spr1=fn_800A8C9C(fn_800AC05C(arg0->f100),0x48535052,fn_800AC080(arg0->f100));
 tex=fn_800A8C9C(fn_800AC05C(arg0->f100),0x48544558,fn_800AC080(arg0->f100));
-if(!spr1||!tex){fn_800179FC(arg0,lbl_803C92E8+0x35);goto fail;}
+if(!spr1||!tex){fn_800179FC(arg0,lbl_803C92E8.s35);goto fail;}
 p=(ScriptObject *)fn_8001787C(0x3c);
-if(p)p=(ScriptObject *)fn_800985C4(p,arg0,spr1,tex,lbl_803C92E8);
+if(p)p=(ScriptObject *)fn_800985C4(p,arg0,spr1,tex,lbl_803C92E8.s0);
 fn_8009625C(arg0->fA4->f40,0,p,1);
 spr=fn_800A8C9C(fn_800AC05C(arg0->f100),0x41424441,fn_800AC080(arg0->f100));
 tex=fn_800A8C9C(fn_800AC05C(arg0->f100),0x41425253,fn_800AC080(arg0->f100));
-if(!spr||!tex){fn_800179FC(arg0,lbl_803C92E8+0x35);goto fail;}
+if(!spr||!tex){fn_800179FC(arg0,lbl_803C92E8.s35);goto fail;}
 p=(ScriptObject *)fn_8001787C(0x3c);
-if(p)p=(ScriptObject *)fn_80097D50(p,arg0,spr,tex,lbl_803C92E8);
+if(p)p=(ScriptObject *)fn_80097D50(p,arg0,spr,tex,lbl_803C92E8.s0);
 fn_8009625C(arg0->fA4->f40,1,p,1);
 spr=fn_800A8D38(fn_800AC05C(arg0->f100),0x41424441,1,fn_800AC080(arg0->f100));
 tex=fn_800A8D38(fn_800AC05C(arg0->f100),0x41425253,1,fn_800AC080(arg0->f100));
-if(!spr||!tex){fn_800179FC(arg0,lbl_803C92E8+0x35);goto fail;}
+if(!spr||!tex){fn_800179FC(arg0,lbl_803C92E8.s35);goto fail;}
 p=(ScriptObject *)fn_8001787C(0x3c);
-if(p)p=(ScriptObject *)fn_80097D50(p,arg0,spr,tex,lbl_803C92E8);
+if(p)p=(ScriptObject *)fn_80097D50(p,arg0,spr,tex,lbl_803C92E8.s0);
 fn_8009625C(arg0->fA4->f40,2,p,1);
 p=(ScriptObject *)fn_8001787C(0x3c);
 if(p)p=(ScriptObject *)fn_80070AD0(p,arg0,7);
@@ -987,7 +1001,7 @@ void fn_80206CB4(Obj8040A788 *arg0) {
  void fn_8009497C(void *,void *,s32,void **);
  s32 fn_80208E28(T80208E28_self *,s32);
  M2C_UNK fn_8009429C(void *,s32 *);
- extern const u8 lbl_803C92E8[176];
+ extern const Str803C92E8 lbl_803C92E8;
  Pair src;
  Word x;
  Word t1;
@@ -1009,7 +1023,7 @@ void fn_80206CB4(Obj8040A788 *arg0) {
  t2.v=fn_803AD394(&x);
  arg0->fD4=t2.i.lo;
  fn_80208E28((T80208E28_self *)arg0,0);
- t3.v=fn_803AD6E0(&src,lbl_803C92E8+1,0);
+ t3.v=fn_803AD6E0(&src,lbl_803C92E8.s1,0);
  x=t3;
  if(fn_803AD36C(&x)!=0xC0) {
  obj=(T_fn_80206CB4_obj *)arg0->fB0->f38;
@@ -1123,7 +1137,7 @@ void fn_80207050(Obj8040A7A0 *arg0) {
     M2C_UNK fn_80096D40(s32, s32, s32 *);
 
     extern void *lbl_8056FC10;
-    extern const u8 lbl_803C92E8[176];
+    extern const Str803C92E8 lbl_803C92E8;
     typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
     Variant v1, v2, v;
     void *p29; T_fn_80207050_p30 *p30;
@@ -1236,7 +1250,7 @@ void fn_800A38A4(void*,void*,s32);M2C_UNK fn_8009429C(void*,s32*);
             if (m->f4 & 0x8000) r = fn_8008F528(1);
             else r = NULL;
             if (r == NULL) {
-                fn_800179FC(arg0, lbl_803C92E8 + 0x41);
+                fn_800179FC(arg0, lbl_803C92E8.s41);
             } else if (fn_8006F64C(arg0->fCC, r, i27, 0) != 0) {
                 arg0->f4 |= 8;
             }
@@ -1531,7 +1545,7 @@ void fn_80208BE4(Obj8040A7AC *arg0) {
 M2C_UNK fn_800179FC(void *,const u8 *,...);
 M2C_UNK fn_8009429C(void *,s32 *);
 M2C_UNK fn_80096D40(s32,s32,s32 *);
-extern const u8 lbl_803C92E8[176];
+extern const Str803C92E8 lbl_803C92E8;
 
 s32 a,b,c,d,e,f,g,h;
 s32 flags,bit;
@@ -1539,10 +1553,10 @@ f32 value;
 switch(arg0->f58) {
 case 0:
 flags=arg0->f4;
-if(!(flags&0x40)) {fn_800179FC(arg0,lbl_803C92E8+0x54);a=-1;fn_8009429C(arg0,&a);return;}
+if(!(flags&0x40)) {fn_800179FC(arg0,lbl_803C92E8.s54);a=-1;fn_8009429C(arg0,&a);return;}
 bit=flags&0x10;
-if(bit && arg0->f38==0) {fn_800179FC(arg0,lbl_803C92E8+0x67);b=-1;fn_8009429C(arg0,&b);return;}
-if(!bit && arg0->f38!=0) {fn_800179FC(arg0,lbl_803C92E8+0x67);c=-1;fn_8009429C(arg0,&c);return;}
+if(bit && arg0->f38==0) {fn_800179FC(arg0,lbl_803C92E8.s67);b=-1;fn_8009429C(arg0,&b);return;}
+if(!bit && arg0->f38!=0) {fn_800179FC(arg0,lbl_803C92E8.s67);c=-1;fn_8009429C(arg0,&c);return;}
 arg0->f58++;
 case 1:
 if(arg0->f38!=0) {
@@ -1580,7 +1594,7 @@ s32 fn_80208E28(T80208E28_self *arg0,s32 arg1) {
  void fn_803AD26C(Pair*); void fn_803AD31C(Pair*,s32);
  s32 fn_803AD36C(Word*); u64 fn_803AD6E0(Pair*,const void*,s32);
  u64 fn_803AD888(Word*,const void*); u64 fn_803ADAB8(Word*,const void*);
- extern const u8 lbl_803C92E8[176];
+ extern const Str803C92E8 lbl_803C92E8;
  extern const s32 lbl_803C92D8[4];
  extern const char *lbl_8056F568;
  extern const char *lbl_8056F56C;
@@ -1612,7 +1626,7 @@ s32 fn_80208E28(T80208E28_self *arg0,s32 arg1) {
  if(t2.i.lo==self->fF0)break;
  t3.v=fn_803AD888(&x,lbl_8056F568);x=t3;
  }
- if(fn_803AD36C(&x)==0xc0) {fn_800179FC(self,lbl_803C92E8+0x73,self->fF0);return 0;}
+ if(fn_803AD36C(&x)==0xc0) {fn_800179FC(self,lbl_803C92E8.s73,self->fF0);return 0;}
  zero=0;
  active[1]=zero;active[2]=zero;active[3]=zero;
  t4.v=fn_803AD6E0((Pair*)&x,lbl_8056F56C,0);x=t4;
@@ -1620,12 +1634,12 @@ s32 fn_80208E28(T80208E28_self *arg0,s32 arg1) {
  t5.v=fn_803ADAB8(&x,lbl_8056F570);id=t5.i.lo;
  t6.v=fn_803ADAB8(&x,lbl_8056F574);kind=t6.i.lo;
  fn_803ADAB8(&x,lbl_8056F578);
- if(kind-1>2) {fn_800179FC(self,lbl_803C92E8+0x8d,self->fF0);return 0;}
+ if(kind-1>2) {fn_800179FC(self,lbl_803C92E8.s8D,self->fF0);return 0;}
  p=(T8020923C_temp_r3 *)fn_80096314(self->fA4->f40,2)->f38;
  if(p->f4&0x20000000)script=p->f34;else script=0;
  count=fn_8001ED38(script);
  for(i=0;i<count;i++)if(id==fn_8001FEB8(script,i))break;
- if(i==count)fn_800179FC(self,lbl_803C92E8+0x8d,self->fF0);
+ if(i==count)fn_800179FC(self,lbl_803C92E8.s8D,self->fF0);
  else {
  change=1;
  if(fn_80096CC0(self->fA4->f38->h[lbl_803C92D8[kind]],0x105)==0 &&
@@ -1710,17 +1724,18 @@ __declspec(section ".ctors") static void (*const lbl_803B318C)(void) = fn_802092
 
 extern const u16 lbl_803C92BC[14] = { 2007, 2008, 2009, 2010, 2011, 2012, 2501, 2502, 2503, 2504, 2505, 2506, 2507, 2508 };
 extern const s32 lbl_803C92D8[4] = { -1, 3, 5, 6 };
-extern const u8 lbl_803C92E8[176] = 
-    "\0"
-    "Face\0"
-    "def+ADV/MESSAGE\0"
-    "ADV_MESSAGE.BFX\0"
-    "Fail Load File\0"
-    "Chunk Error\0"
-    "lipsync not loaded\0"
-    "Meswin not Display\0"
-    "Meswin Lips\0"
-    "Face Effect Id %d invalid\0"
-    "Face Effect Id %d Interal Error\0\0\0";
+extern const Str803C92E8 lbl_803C92E8 = {
+    "",
+    "Face",
+    "def+ADV/MESSAGE",
+    "ADV_MESSAGE.BFX",
+    "Fail Load File",
+    "Chunk Error",
+    "lipsync not loaded",
+    "Meswin not Display",
+    "Meswin Lips",
+    "Face Effect Id %d invalid",
+    "Face Effect Id %d Interal Error"
+};
 
 } /* extern "C" */

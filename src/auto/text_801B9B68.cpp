@@ -3,6 +3,7 @@
 #include "cls/Obj80406B90.h"
 #include "cls/Obj80406E20.h"
 #include "cpp/Obj80406E20.hpp"
+#include "cls/GameGlobals.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -83,7 +84,7 @@ struct T_fn_801B9D28_arg1 { T_fn_801B9D28_arg1_MEMBERS };
 
 void *fn_8000D760(s32);
 
-extern void *lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 extern void *lbl_8056FF88;
 
@@ -106,7 +107,7 @@ static void fn_80197728(S_fn_80197728_801B9B68 *arg0) {
     fn_801B3A84(arg0->f4C, 0x2A94);
 }
 
-s32 fn_8019F1A4(void *arg0, u32 arg1);
+s32 fn_8019F1A4(S8019F284 *arg0, u32 arg1);
 
 extern const char lbl_803C2BB0[];
 
@@ -118,14 +119,14 @@ void * fn_801B9A90(void *arg0, s32 arg1);
 
 void fn_801B9B68(S801B9B68 *arg0) {
 void fn_801B9DB8(void *,T_fn_801B9B68_p *);
-extern void *lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 f32 limit; s32 take; T_fn_801B9B68_obj *obj; T_fn_801B9B68_p *p; T_fn_801B9B68_p *q;
 limit=0.0f;
 p=arg0->f44;
 while(p) {
 if(p->f0<=limit && p->f18==0) {
-obj=(T_fn_801B9B68_obj *)fn_8019F1A4((u8*)lbl_8056FFBC+0x64,p->f4);
+obj=(T_fn_801B9B68_obj *)fn_8019F1A4(&lbl_8056FFBC->f64_s,p->f4);
 if(obj && !obj->f400->IsReady()) goto next;
 q=p->f1C; take=1;
 while(q) {
@@ -192,13 +193,13 @@ M2C_UNK fn_801B9D28(s32 arg0, T_fn_801B9D28_arg1 *arg1) {
 }
 
 void fn_801B9DB8(void *arg0, T_fn_801B9B68_p *arg1) {
-    void *fn_8019F1A4(s32, s32);
+    void *fn_8019F1A4(S8019F284 *, s32);
     void fn_801A5B68(void *, s32, s32, s32);
-    extern void *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *lbl_8056FFBC;
     Obj80406E20 *p;
 
     T_fn_801B9B68_p *arg1_s = (T_fn_801B9B68_p *)arg1;
-    p = (Obj80406E20 *)fn_8019F1A4((s32) lbl_8056FFBC + (unsigned)0x64, ((s32)arg1->f4));
+    p = (Obj80406E20 *)fn_8019F1A4(&lbl_8056FFBC->f64_s, ((s32)arg1->f4));
     if (p != NULL) {
         if (p->f3F8 != arg1_s->f8) {
             fn_801A5B68(p, arg1->f8, arg1->fC, arg1->f10);

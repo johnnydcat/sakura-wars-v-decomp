@@ -244,46 +244,61 @@ void fn_801F1088(S801F1088 *arg0, s32 arg1) {
     fn_8039E750(arg0, mtx, arg0);
 }
 
+typedef struct Str803C6FC0 {
+    /* 0x000 */ char s0[0x6]; /* "Taiga" */
+    /* 0x006 */ char s6[0x7]; /* "Taiga2" */
+    /* 0x00D */ char sD[0x7]; /* "Taiga3" */
+    /* 0x014 */ char s14[0x7]; /* "Gemini" */
+    /* 0x01B */ char s1B[0x8]; /* "Gemini2" */
+    /* 0x023 */ char s23[0x8]; /* "Sagitta" */
+    /* 0x02B */ char s2B[0x5]; /* "Rika" */
+    /* 0x030 */ char s30[0x6]; /* "Diana" */
+    /* 0x036 */ char s36[0x7]; /* "Subaru" */
+    /* 0x03D */ char s3D[0x8]; /* "Ratchet" */
+    /* 0x045 */ char s45[0x5]; /* "None" */
+    /* 0x04A */ u8 pad4A[0x6];
+} Str803C6FC0;
 char *fn_801F10FC(u32 arg0) {
-    extern char lbl_803C6FC0[];
+    extern Str803C6FC0 lbl_803C6FC0;
 
     switch (arg0) {
     case 0:
-        return lbl_803C6FC0;
+        return lbl_803C6FC0.s0;
     case 1:
-        return lbl_803C6FC0 + 0x6;
+        return lbl_803C6FC0.s6;
     case 2:
-        return lbl_803C6FC0 + 0xD;
+        return lbl_803C6FC0.sD;
     case 3:
-        return lbl_803C6FC0 + 0x14;
+        return lbl_803C6FC0.s14;
     case 4:
-        return lbl_803C6FC0 + 0x1B;
+        return lbl_803C6FC0.s1B;
     case 5:
-        return lbl_803C6FC0 + 0x23;
+        return lbl_803C6FC0.s23;
     case 6:
-        return lbl_803C6FC0 + 0x2B;
+        return lbl_803C6FC0.s2B;
     case 7:
-        return lbl_803C6FC0 + 0x30;
+        return lbl_803C6FC0.s30;
     case 8:
-        return lbl_803C6FC0 + 0x36;
+        return lbl_803C6FC0.s36;
     case 9:
-        return lbl_803C6FC0 + 0x3D;
+        return lbl_803C6FC0.s3D;
     default:
-        return lbl_803C6FC0 + 0x45;
+        return lbl_803C6FC0.s45;
     }
 }
 
 __declspec(section ".rodata") M2C_UNK lbl_803C6F90[6] = { 0, 11, 22, 28, 35, 44 };
 __declspec(section ".rodata") M2C_UNK lbl_803C6FA8[6] = { 5, 5, 4, 5, 6, 5 };
-__declspec(section ".rodata") char lbl_803C6FC0[80] = 
-    "Taiga\0"
-    "Taiga2\0"
-    "Taiga3\0"
-    "Gemini\0"
-    "Gemini2\0"
-    "Sagitta\0"
-    "Rika\0"
-    "Diana\0"
-    "Subaru\0"
-    "Ratchet\0"
-    "None\0\0\0\0\0\0";
+__declspec(section ".rodata") Str803C6FC0 lbl_803C6FC0 = {
+    "Taiga",
+    "Taiga2",
+    "Taiga3",
+    "Gemini",
+    "Gemini2",
+    "Sagitta",
+    "Rika",
+    "Diana",
+    "Subaru",
+    "Ratchet",
+    "None"
+};

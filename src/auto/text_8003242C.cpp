@@ -206,7 +206,8 @@ void fn_80032560(Obj803E5960 *arg0) {
                     offset = 0;
                     while (i < count) {
                         table = arg0->f2C->f0;
-                        node = (T_fn_80032560_node *)(((T_fn_80032560_offset *)((u8 *) table->f4 + offset))->f0);
+                        T_fn_80032560_offset *vT_fn_80032560_offset = (T_fn_80032560_offset *)((u8 *) table->f4 + offset);
+                        node = (T_fn_80032560_node *)(vT_fn_80032560_offset->f0);
                         entry = node->f4;
                         fn_8039E28C((void *) out);
                         SetVec4W_80050C8C(&va, SwapF32p_8004747C(entry), SwapF32p_8004747C(entry + 1), SwapF32p_8004747C(entry + 2));
@@ -346,7 +347,8 @@ void fn_80032AB8(Obj803E59A0 *arg0) {
  arg0->f40 = ABDA_SWAP32(raw);
  arg0->f48 = (Obj803E59A0_ent *)fn_8037D2CC(lbl_8056FDA0,(u32)arg0->f40*0x14,0);
  for (i = 0; i < arg0->f40; i++) {
-  node = (T_fn_80032AB8_node *)(((T_8003242C_11 *)arg0->f2C->f0->f4[i])->f4);
+  T_8003242C_11 *vT_8003242C_11 = (T_8003242C_11 *)arg0->f2C->f0->f4[i];
+  node = (T_fn_80032AB8_node *)(vT_8003242C_11->f4);
   arg0->f30 = (T_Obj803E59A0_30 *)node;
   raw = node->f0;
   arg0->f48[i].f0 = ABDA_SWAP32(raw);

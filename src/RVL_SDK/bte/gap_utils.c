@@ -81,9 +81,12 @@ static void btm_cback(UINT16 index, void* p_data) {
 
     switch (p_cb->event) {
     case GAP_EVT_INQUIRY_COMPLETE:
-        inq_cmpl.num_results = ((tBTM_INQUIRY_CMPL*)p_data)->num_resp;
+        {
+        tBTM_INQUIRY_CMPL *vtBTM_INQUIRY_CMPL = (tBTM_INQUIRY_CMPL *)p_data;
+        inq_cmpl.num_results = vtBTM_INQUIRY_CMPL->num_resp;
 
-        inq_cmpl.status = (((tBTM_INQUIRY_CMPL*)p_data)->status == BTM_SUCCESS) ? BT_PASS : GAP_ERR_PROCESSING;
+        inq_cmpl.status = (vtBTM_INQUIRY_CMPL->status == BTM_SUCCESS) ? BT_PASS : GAP_ERR_PROCESSING;
+        }
 
         p_data = &inq_cmpl;
 
@@ -100,9 +103,15 @@ static void btm_cback(UINT16 index, void* p_data) {
         break;
 
     case GAP_EVT_REM_NAME_COMPLETE:
-        ((tGAP_REMOTE_DEV_NAME*)p_data)->status = gap_convert_btm_status(((tBTM_REMOTE_DEV_NAME*)p_data)->status);
+        {
+        tGAP_REMOTE_DEV_NAME *vtGAP_REMOTE_DEV_NAME = (tGAP_REMOTE_DEV_NAME *)p_data;
+        {
+        tBTM_REMOTE_DEV_NAME *vtBTM_REMOTE_DEV_NAME = (tBTM_REMOTE_DEV_NAME *)p_data;
+        vtGAP_REMOTE_DEV_NAME->status = gap_convert_btm_status(vtBTM_REMOTE_DEV_NAME->status);
+        }
 
-        GAP_TRACE(EVENT, "   GAP Remote Name Complete Event (status 0x%04x)", ((tGAP_REMOTE_DEV_NAME*)p_data)->status);
+        GAP_TRACE(EVENT, "   GAP Remote Name Complete Event (status 0x%04x)", vtGAP_REMOTE_DEV_NAME->status);
+        }
 
         break;
     };

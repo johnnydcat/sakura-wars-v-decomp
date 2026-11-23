@@ -324,6 +324,7 @@ M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
 #pragma opt_propagation reset
 
 void fn_80166BF0(Obj804034D0 *arg0) {
+    volatile Obj804034D0 *varg0 = arg0;
     Obj804034D0 *q = arg0;
     Obj804034D0 *p = arg0;
     Obj804034D0 *self = arg0;
@@ -349,7 +350,7 @@ u32 flags;
         arg0->f60[2]->fE8 = 0x69;
         arg0->f60[3]->fF0 |= 0x1000;
         arg0->f60[3]->fE8 = 0x6A;
-        if (((volatile Obj804034D0 *)arg0)->f4 & 1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        if (varg0->f4 & 1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             flags=arg0->f4;
 arg0->f4C = 2;
 arg0->f4=flags&~1;
@@ -565,7 +566,7 @@ void fn_80167294(Obj804034D0 *arg0) {
     fn_801677AC(arg0, 2, 8, 9);
     fn_801673B4(arg0);
     fn_801676D4(arg0);
-    ((Sub34V *) (&arg0->f34))->m8019A3D0(0x70);
+    ((Sub34V *)(&arg0->f34))->m8019A3D0(0x70);
 }
 
 void fn_801673B4(Obj804034D0 *arg0) {
@@ -588,7 +589,8 @@ p->f4|=2;
 fn_8015CEE0(arg0->f68[i],3);
 tag=id;
 { u32 swapped=__lwbrx(&tag,0);
-result=((VModel *)arg0->f60[0])->slot3(swapped);
+VModel *vVModel = (VModel *)arg0->f60[0];
+result=vVModel->slot3(swapped);
 }
 fn_801652EC(arg0->f60[0],arg0->f68[i],result);
 }
@@ -679,7 +681,8 @@ fn_80165394(obj,arg4,0,-1,0.0f,0.0f);
 switch(arg1) {case 0:index=0;break;case 1:index=1;break;case 2:index=2;break;}
 tag=index*2+0x534C5341;
 u32 swapped=__lwbrx(&tag,0);
-s32 id=((VModel *)arg0->f60[0])->slot3(swapped);
+VModel *vVModel2 = (VModel *)arg0->f60[0];
+s32 id=vVModel2->slot3(swapped);
 fn_80164F2C(arg0->f60[0],obj,id);
 obj->f1E8=44.0f*(quotient-1);
 obj->f1EC=-24.0f;
@@ -798,7 +801,7 @@ void fn_80167E58(Obj804034D0 *arg0) {
     fn_80165394(arg0->f60[2], 0xC, 1, -1, 0.0f, 0.0f);
     temp = arg0->f60[3];
     temp->fF0 &= ~0x8000;
-    ((Sub34V *) (&arg0->f34))->m8019A3D0(0x71);
+    ((Sub34V *)(&arg0->f34))->m8019A3D0(0x71);
 }
 
 M2C_UNK fn_8019E710(void *, void *, s32);

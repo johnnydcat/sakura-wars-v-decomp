@@ -172,7 +172,7 @@ void fn_80102964(Obj803FA5A8 *arg0, s32 arg1) {
 
     owner = lbl_8056FF88 != 0 ? lbl_8056FF88->f88 : NULL;
     n = lbl_8056FFBC->fBB0;
-    objs = (void **)((s32)lbl_8056FFBC + 0xBB4);
+    objs = lbl_8056FFBC->f64_s.fB50;
     switch (arg1) {
     case 0x2C:
     case 0x2D:

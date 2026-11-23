@@ -1,5 +1,6 @@
 /* Functions from 0x80192420 to 0x8019291C, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
@@ -98,7 +99,10 @@ extern "C" void *fn_80192420(Obj80405728 *arg0) {
     arg0->f4C->fB4 |= 2;
     arg0->f60 = 0;
     arg0->f64 = 12.0f;
-    ((StateHolder *) arg0)->state.SetState(0x47);
+    {
+    StateHolder *vStateHolder = (StateHolder *)arg0;
+    vStateHolder->state.SetState(0x47);
+    }
     return arg0;
 }
 #pragma cplusplus reset
@@ -113,7 +117,10 @@ extern "C" void fn_80192608(Obj80405728 *);
 extern "C" void fn_801924D8(Obj80405728 *arg0) {
     fn_80192608(arg0);
     arg0->f4C->fB4 &= ~2;
-    ((StateObj *)&arg0->f34)->SetState(0x48);
+    {
+    StateObj *vStateObj = (StateObj *)&arg0->f34;
+    vStateObj->SetState(0x48);
+    }
 }
 #pragma cplusplus reset
 
@@ -226,7 +233,7 @@ void *fn_801928A8(Obj80405728 *arg0, s32 arg1) {
 
 void fn_80192914(s32 arg0, s32 arg1) {
     void *fn_801928A8(Obj80405728 *, s32);
-    fn_801928A8((Obj80405728 *)((char *) arg0 - 0x34), arg1);
+    fn_801928A8((Obj80405728 *)((char *)arg0 - offsetof(Obj80405728, f34)), arg1);
 }
 
 static void fn_80197728(Obj80405728 *arg0) {

@@ -676,7 +676,10 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
         case 0:
             if (*text == 0x3C) {
                 fn_803AD000((Iter80073 *)attr);
-                ((Obj80439F84 *)attr)->f0 = lbl_80439F78;
+                {
+                Obj80439F84 *vObj80439F84 = (Obj80439F84 *)attr;
+                vObj80439F84->f0 = lbl_80439F78;
+                }
                 fn_803AD064(attr, &it);
                 if (fn_80090750(&it, (s32)&lbl_8056EFC4) != 0) {
                     fw = k1 * fn_800909CC(&it);

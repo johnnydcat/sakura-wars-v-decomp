@@ -165,7 +165,7 @@ void *fn_801CE104(Obj80407208 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         p = fn_800ABAC8(p, arg0, arg2, 0, 0);
     }
     arg0->f4C = p;
-    fn_8037EDD0((s32)arg0 + 0x3C, arg3, 0x10);
+    fn_8037EDD0((s32)&arg0->f3C, arg3, 0x10);
     arg0->f5C = 0;
     arg0->f4 |= 0x80000000;
     return arg0;

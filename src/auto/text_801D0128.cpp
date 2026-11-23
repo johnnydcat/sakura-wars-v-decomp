@@ -7,6 +7,15 @@
 #include "cls/Obj80407208.h"
 #include "cpp/Obj80406E20.hpp"
 
+typedef struct Str803C4E48 {
+    /* 0x000 */ char s0[0x11]; /* "CAMERA(%d,%d,%d)" */
+    /* 0x011 */ char s11[0xB]; /* "FOCES (%f)" */
+    /* 0x01C */ char s1C[0xF]; /* "def+ADV/CAMERA" */
+    /* 0x02B */ char s2B[0xF]; /* "ADV_CAMERA.BFX" */
+    /* 0x03A */ char s3A[0xF]; /* "Fail Load File" */
+    /* 0x049 */ char s49[0x27]; /* "Camera Suspend Script:module not found" */
+    /* 0x070 */ char s70[0x28]; /* "Camera Suspend Script:module not finish" */
+} Str803C4E48;
 extern "C" {
 s32 fn_80094A88(s32, s32, s32, void *, void *, void *);
 void fn_800A60B4(void *);
@@ -345,7 +354,7 @@ M2C_UNK fn_801D0244(Obj804074C8 *arg0) {
         d->m800074F8();
         arg0->fD0_1 = NULL;
     }
-    fn_80011F78((s32) arg0 + 0xD4);
+    fn_80011F78((s32)&arg0->fD4);
     fn_800121FC(arg0->fD4);
     if (fn_80095D1C(0x100D) != NULL) {
         fn_801D3028();
@@ -446,14 +455,14 @@ void fn_801D2BC0(void *,f32 *,s32);
 M2C_UNK fn_80360E18(s32); M2C_UNK fn_80360E3C(void); M2C_UNK fn_80360EA0(void);
 s32 fn_80362980(s32); M2C_UNK fn_8039E28C(s32);
 M2C_UNK fn_8039F0F0(const char *,...);
-extern const char lbl_803C4E48[];
+extern const Str803C4E48 lbl_803C4E48;
 extern s32 lbl_805709A0;
 
 u8 state[0x18]; f32 rect[4]; void *p;
 if(arg0->f4&2) {
 fn_80360E3C(); fn_80360E18(12);
-((M2C_UNK (*)(const char *,s32,s32,s32,f32,f32,...))fn_8039F0F0)(lbl_803C4E48,(s32)arg0->f94,(s32)arg0->f98,(s32)arg0->f9C,400.0f,60.0f);
-((M2C_UNK (*)(const char *,f32,f32,f32,...))fn_8039F0F0)(lbl_803C4E48+0x11,400.0f,72.0f,arg0->fB4);
+((M2C_UNK (*)(const char *,s32,s32,s32,f32,f32,...))fn_8039F0F0)(lbl_803C4E48.s0,(s32)arg0->f94,(s32)arg0->f98,(s32)arg0->f9C,400.0f,60.0f);
+((M2C_UNK (*)(const char *,f32,f32,f32,...))fn_8039F0F0)(lbl_803C4E48.s11,400.0f,72.0f,arg0->fB4);
 fn_80360EA0();
 }
 if(arg0->f4&0x8000) {
@@ -643,7 +652,7 @@ void *fn_8001787C(s32);
 void *fn_800AEEC0(void*,void*,const char*,const char*,s32,s32,s32);
 M2C_UNK fn_800179FC(void*,const char*,...);
 M2C_UNK fn_8009429C(void*,s32*);
-extern const char lbl_803C4E48[];
+extern const Str803C4E48 lbl_803C4E48;
 
 f32 rect[4];
 s32 fail,done;
@@ -658,14 +667,14 @@ fail=-1;fn_8009429C(arg0,&fail);break;
 case 0:
 fn_801D0244(arg0);fn_801D020C(obj);
 p=(Obj80407208 *)fn_8001787C(0x168);
-if(p)p=(Obj80407208 *)fn_800AEEC0(p,arg0,lbl_803C4E48+0x1C,lbl_803C4E48+0x2B,1,0,0);
+if(p)p=(Obj80407208 *)fn_800AEEC0(p,arg0,lbl_803C4E48.s1C,lbl_803C4E48.s2B,1,0,0);
 arg0->fC4=(Obj803EC2F0 *)p;
 arg0->f58++;
 case 1:
 flags=arg0->fC4->f4;
 if(flags&0x80000000)break;
 if(!(flags&0x20000000)||(flags&0x40000000)){
-fn_800179FC(arg0,lbl_803C4E48+0x3A);
+fn_800179FC(arg0,lbl_803C4E48.s3A);
 goto reset;
 }
 arg0->f58++;
@@ -685,7 +694,7 @@ if(arg0->fCC->f4&0x80000000)break;
 if(arg0->fC8->f4&0x80000000)break;
 p=(Obj80407208 *)arg0->fC4;
 if(p){
-((Obj80406E20V*)p)->m800074F8();
+((Obj80406E20V *)p)->m800074F8();
 arg0->fC4=0;
 }
 done=0;fn_8009429C(arg0,&done);
@@ -757,7 +766,7 @@ typedef struct V_fn_801D0FF0_arg0 {
 } V_fn_801D0FF0_arg0;
 void fn_801D0FF0(Obj804074E0 *arg0) {
             
-    extern const char lbl_803C4E48[];
+    extern const Str803C4E48 lbl_803C4E48;
     extern T_lbl_8043B210 lbl_8043B210;
     void *fn_80095D1C(s32);
     void *fn_800A6B60(void);
@@ -814,7 +823,7 @@ void fn_801D0FF0(Obj804074E0 *arg0) {
             list = fn_800A3B68(ctx, p44, (const char *)p4c, 0, p48);
             ent = (Obj803EBFBC *)fn_800A3CB4(ctx, list);
             if (ent == NULL) {
-                fn_800179FC(arg0, lbl_803C4E48 + 0x49);
+                fn_800179FC(arg0, lbl_803C4E48.s49);
             } else {
                 ent->f4 |= 0x1000;
                 for (i = 0; i < 10; i++) {
@@ -824,7 +833,7 @@ void fn_801D0FF0(Obj804074E0 *arg0) {
                     }
                 }
                 if (!(ent->f4 & 0x8000000)) {
-                    fn_800179FC(arg0, lbl_803C4E48 + 0x70);
+                    fn_800179FC(arg0, lbl_803C4E48.s70);
                     v = -1;
                 } else if (ent->f30 == 0) {
                     v = ent->f20;
@@ -969,6 +978,7 @@ extern const f32 lbl_80573A5C;
 extern const f32 lbl_80573A60;
 extern const f32 lbl_80573A64;
 void fn_801D1618(Obj804074F8 *arg0){
+    volatile Obj804074F8 *varg0 = arg0;
  void *fn_80096C94(void*); s32 __cvt_fp2unsigned(f32);
  M2C_UNK fn_8009429C(void*,s32*); M2C_UNK fn_80094E5C(void*,s32,s32*);
  M2C_UNK fn_8000CD34(s32,s32,s32); void fn_801D2F90(void*);
@@ -980,7 +990,7 @@ void fn_801D1618(Obj804074F8 *arg0){
  fn_80095D1C(0x105);manager=fn_80095D1C(0x100D);
  switch(arg0->f58){
  case 0:
- if(((volatile Obj804074F8 *)arg0)->f4&0x200){fail=-1;fn_8009429C(arg0,&fail);return;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+ if(varg0->f4&0x200){fail=-1;fn_8009429C(arg0,&fail);return;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  arg0->f4|=0x600;
  fn_801CFE44(arg0->fCC,1,0,0);
  p=(T_fn_801D1618_p *)(fn_80096C94(arg0->fCC->f34->f38->f0));p->fAC=320.0f;p->fF0|=0x80000000;
@@ -1087,14 +1097,15 @@ void fn_801D1B10(void) {
 __declspec(section ".ctors") static void (*const lbl_803B3144)(void) = (void (*)(void))fn_801D1B10;
 #pragma force_active reset
 
-extern const char lbl_803C4E48[152] = 
-    "CAMERA(%d,%d,%d)\0"
-    "FOCES (%f)\0"
-    "def+ADV/CAMERA\0"
-    "ADV_CAMERA.BFX\0"
-    "Fail Load File\0"
-    "Camera Suspend Script:module not found\0"
-    "Camera Suspend Script:module not finish";
+extern const Str803C4E48 lbl_803C4E48 = {
+    "CAMERA(%d,%d,%d)",
+    "FOCES (%f)",
+    "def+ADV/CAMERA",
+    "ADV_CAMERA.BFX",
+    "Fail Load File",
+    "Camera Suspend Script:module not found",
+    "Camera Suspend Script:module not finish"
+};
 
 f32 lbl_8056F538 = 0.949999988f;
 f32 lbl_8056F53C = 0.00800000038f;

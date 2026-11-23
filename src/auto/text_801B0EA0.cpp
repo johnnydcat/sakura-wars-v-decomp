@@ -387,7 +387,8 @@ void fn_801B0EA0(u8 *arg0) {
     r31 = (u8 *)lbl_805709A0;
     b30 = 0;
     b29 = 0;
-    if (((Obj80406E20V *)arg0)->m801C03C4() == 0) {
+    Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0;
+    if (vObj80406E20V->m801C03C4() == 0) {
         return;
     }
     if (*(s32 *)(arg0 + 0x3F8) == 0x17) {
@@ -741,6 +742,7 @@ struct T_fn_801B1B48_query {
 };
 
 void fn_801B1B48(S801B0EA0 *arg0,T_fn_801B1B48_arg1 *arg1,T_fn_801B1B48_arg2 *arg2,void *arg3,void *arg4) {
+    volatile S801B0EA0 *varg0 = arg0;
 void fn_80174E00(void*,s32);M2C_UNK fn_80174E6C(void*,s32);void fn_8006063C(void*,void*);
 f32 fn_801BC04C(const void*);f32 fn_8039DF18(f32);s32 fn_8037EF34(u32);void fn_800A89D4(void*,s32);s32 fn_800A8AD0(void*,ReqB*,u32,void*);
 void fn_80175A60(void*,s32);s32 fn_80061018(void*,void*,s32,void*,void*,s32,s32);s32 fn_8006103C(void*,void*);
@@ -803,7 +805,7 @@ vertices[3]=0.0f;vertices[4]=0.0f;
 vertices[9]=0.0f;vertices[10]=1.0f;
 vertices[15]=1.0f;vertices[16]=0.0f;
 vertices[21]=1.0f;vertices[22]=1.0f;
-if((((volatile S801B0EA0 *)arg0)->fB0&0x40)&&!lbl_8056FFBC->f44){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+if((varg0->fB0&0x40)&&!lbl_8056FFBC->f44){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  stage=lbl_8056FFBC->f60;
  if(!stage||!(stage->f4&0x20000000)){fn_80174E6C(&query,-1);return;}
  sphere[0]=arg0->fBC;sphere[1]=arg0->fC0;sphere[2]=arg0->fC4;sphere[3]=arg0->fC8;sphere[4]=distance;

@@ -194,7 +194,10 @@ s32 *fn_800A90C8(s32 *arg0, s32 *arg1) {
     s32 fn_800A91A0();
 
     if (arg0 != arg1) {
-        ((S800A8E30 *)arg0)->f4 = self->f4;
+        {
+        S800A8E30 *vS800A8E30 = (S800A8E30 *)arg0;
+        vS800A8E30->f4 = self->f4;
+        }
         *arg0 = fn_800A9120(arg0, fn_800A91A0(arg1, *arg1));
     }
     return arg0;
@@ -364,7 +367,10 @@ u16 fn_800A9910(S800A9274 *arg0, s32 arg1, s32 arg2) {
         fn_8000ED4C(lbl_803B8E98.s0, arg1, arg2);
         return 0x7516;
     }
-    return ((Vfn_800A9910_0 *)(entry->fC + arg2 * 8))->f4;
+    {
+    Vfn_800A9910_0 *vVfn_800A9910_0 = (Vfn_800A9910_0 *)(entry->fC + arg2 * 8);
+    return vVfn_800A9910_0->f4;
+    }
 }
 
 void * fn_800A9994(S800A9274 *arg0, s32 arg1);
@@ -439,7 +445,10 @@ s32 fn_800A9B78(void **arg0, s32 arg1) {
         fn_8000ED4C(lbl_803B8E98.s26, arg1);
         return -1;
     }
-    return (((Vfn_800A9B78_0 *)(*arg0))->f4 * 8 + 0x2F) & ~0xF;
+    {
+    Vfn_800A9B78_0 *vVfn_800A9B78_0 = (Vfn_800A9B78_0 *)(*arg0);
+    return (vVfn_800A9B78_0->f4 * 8 + 0x2F) & ~0xF;
+    }
 }
 
 s32 fn_800A9BEC(void **arg0, s32 arg1, T_fn_800A9BEC_arg2 *arg2, s32 arg3) {

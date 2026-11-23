@@ -242,21 +242,30 @@ M2C_UNK fn_8009AE54(s32 arg0, Variant *arg1);
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
+typedef struct Str803B8A98 {
+    /* 0x000 */ char s0[0x3]; /* "%d" */
+    /* 0x003 */ char s3[0x3]; /* "%f" */
+    /* 0x006 */ char s6[0x5]; /* "\"%s\"" */
+    /* 0x00B */ char sB[0x8]; /* "(ERROR)" */
+    /* 0x013 */ char s13[0xE]; /* "Fatal Error!!" */
+    /* 0x021 */ char s21[0x1E]; /* "[ERR][Flag] save data invalid" */
+    /* 0x03F */ u8 pad3F[0x1];
+} Str803B8A98;
 void fn_8009AFF8(void **arg0,Variant *value) {
 Variant *arg1=value;
 M2C_UNK fn_803AC664(void **,const char *,...);
 s32 fn_803ACD98(void *,const char *,s32,M2C_UNK);
-extern char lbl_803B8A98[];
+extern Str803B8A98 lbl_803B8A98;
 const char *p;void *result; S8009B1B0_obj *obj;s32 n;
 *arg0=0;
 if(arg1->type==0)goto c0;
 if(arg1->type==1)goto c1;
 if(arg1->type==2)goto c2;
 goto def;
-c0: fn_803AC664(arg0,lbl_803B8A98,VariantInt(arg1));goto done;
-c1: fn_803AC664(arg0,lbl_803B8A98+3,VariantFormatFloat(arg1));goto done;
-c2: fn_803AC664(arg0,lbl_803B8A98+6,VariantFormatString(arg1));goto done;
-def: p=lbl_803B8A98+11;obj=*arg0;
+c0: fn_803AC664(arg0,lbl_803B8A98.s0,VariantInt(arg1));goto done;
+c1: fn_803AC664(arg0,lbl_803B8A98.s3,VariantFormatFloat(arg1));goto done;
+c2: fn_803AC664(arg0,lbl_803B8A98.s6,VariantFormatString(arg1));goto done;
+def: p=lbl_803B8A98.sB;obj=*arg0;
 if(obj){if(--obj->f8==0)fn_8037D0E8(obj,0);}
 if(p && *(s8 *)p){n=strlen(p);result=StrRef_create(arg0,p,n);*arg0=result;}else *arg0=0;
 done:;
@@ -523,7 +532,7 @@ s32 fn_8009BE50(S8009BE50 *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4
     s32 fn_800A9BEC(void *, s32, void *, u32);
     M2C_UNK fn_8037EDD0(s32, void *, u32);
     S8009BE50_end *rec;
-    extern char lbl_803B8A98[];
+    extern Str803B8A98 lbl_803B8A98;
     extern s32 lbl_8056FC10;
     S8009BE50_p3 *base = arg3;
     S8009BE50_hdr *hdr = (S8009BE50_hdr *)(((u8 *)base) + 0x10);
@@ -588,7 +597,7 @@ s32 fn_8009BE50(S8009BE50 *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4
     }
     base->f4 = Swap32(aligned);
     if (arg4 < Swap32(base->f4) + Swap32(base->f8)) {
-        fn_8000ED4C(lbl_803B8A98 + 0x13);
+        fn_8000ED4C(lbl_803B8A98.s13);
     }
     return Swap32(base->f4) + Swap32(base->f8);
 }
@@ -597,19 +606,19 @@ s32 fn_8009C12C(Vfn_8009B8D8_arg0 *arg0,S8009C12C_p1 *arg1) {
  M2C_UNK fn_8000ED4C(const char *,...);
  s32 fn_800A9D0C(s32,void *);
  void fn_8009B8D8(Vfn_8009B8D8_arg0 *,s32,s32,Variant *);
- extern char lbl_803B8A98[];
+ extern Str803B8A98 lbl_803B8A98;
  Variant v;
  void *str;
  s32 j;
  S8009BE50_hdr *base; S8009BE50_end *item; T_fn_8009C12C_entry *entry;
  s32 i;
  S8009B1B0_obj *obj;
- if(arg1->f0!=0x53464C47) {fn_8000ED4C(lbl_803B8A98+0x21);return 0;}
+ if(arg1->f0!=0x53464C47) {fn_8000ED4C(lbl_803B8A98.s21);return 0;}
  base=(S8009BE50_hdr *)((u8 *)arg1+Swap32(arg1->f8));
  item=(S8009BE50_end *)(((u8 *)base)+base->f8);
  entry=(T_fn_8009C12C_entry *)(((u8 *)base)+base->f0);
  for(i=0;i<base->f4;entry++,i++) {
- if(!fn_800A9D0C((s32)arg0,((u8 *)base)+entry->f0)) {fn_8000ED4C(lbl_803B8A98+0x21);return 0;}
+ if(!fn_800A9D0C((s32)arg0,((u8 *)base)+entry->f0)) {fn_8000ED4C(lbl_803B8A98.s21);return 0;}
  }
  j=0;
  if(base->fC>0) {
@@ -631,7 +640,7 @@ s32 fn_8009C12C(Vfn_8009B8D8_arg0 *arg0,S8009C12C_p1 *arg1) {
 }
 
 s32 fn_8009C378(void *arg0, u32 *arg1) {
-    extern char lbl_803B8A98[];
+    extern Str803B8A98 lbl_803B8A98;
     M2C_UNK fn_8000ED4C(const char *, ...);
     s32 fn_800A9E84(void *, void *);
     u32 v;
@@ -640,7 +649,7 @@ s32 fn_8009C378(void *arg0, u32 *arg1) {
     S8009BDB0_node_f8 *hdr;
 
     if (*arg1 != 0x53464C47) {
-        fn_8000ED4C(lbl_803B8A98 + 0x21);
+        fn_8000ED4C(lbl_803B8A98.s21);
         return 0;
     }
     v = arg1[2];
@@ -648,7 +657,7 @@ s32 fn_8009C378(void *arg0, u32 *arg1) {
     p = (T_fn_8009C12C_entry *)(((u8 *)hdr) + hdr->f0);
     for (i = 0; i < hdr->f4; i++) {
         if (fn_800A9E84(arg0, ((u8 *)hdr) + p->f0) == 0) {
-            fn_8000ED4C(lbl_803B8A98 + 0x21);
+            fn_8000ED4C(lbl_803B8A98.s21);
             return 0;
         }
         p++;
@@ -661,4 +670,11 @@ M2C_UNK fn_8037EDD0(s32, void *, u32);
 s32 fn_8000ED4C(const char *,...);
 
 /* .rodata 803B8A98-803B8AD8 */
-__declspec(section ".rodata") char lbl_803B8A98[0x40] = "%d\0%f\0\"%s\"\0(ERROR)\0" "Fatal Error!!\0[ERR][Flag] save data invalid";
+__declspec(section ".rodata") Str803B8A98 lbl_803B8A98 = {
+    "%d",
+    "%f",
+    "\"%s\"",
+    "(ERROR)",
+    "Fatal Error!!",
+    "[ERR][Flag] save data invalid"
+};

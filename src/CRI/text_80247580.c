@@ -162,6 +162,40 @@ void axrna_voice_drop(u32 arg0) {
     }
 }
 
+typedef struct Str803CE2E0 {
+    /* 0x000 */ char s0[0x28]; /* "E1070301:Invalid parameter(maxnch<=0).\n" */
+    /* 0x028 */ char s28[0x26]; /* "E1070302:Invalid parameter(sj=null).\n" */
+    /* 0x04E */ char s4E[0x28]; /* "E1070303:Invalid parameter(sj[]=null).\n" */
+    /* 0x076 */ char s76[0x21]; /* "E1070304:Not enough RNA handle.\n" */
+    /* 0x097 */ char s97[0x1B]; /* "E1070306:Can't create SJ.\n" */
+    /* 0x0B2 */ char sB2[0x23]; /* "E1070307:Can't acquire voice(AX).\n" */
+    /* 0x0D5 */ char sD5[0x36]; /* "E2071701:DMA transfer(data) to A-RAM did not finish.\n" */
+    /* 0x10B */ char s10B[0x37]; /* "E2071701:DMA transfer(flash) to A-RAM did not finish.\n" */
+    /* 0x142 */ char s142[0x21]; /* "E1070308:Invalid parameter(sw).\n" */
+    /* 0x163 */ char s163[0x21]; /* "E1070309:Invalid parameter(sw).\n" */
+    /* 0x184 */ char s184[0x28]; /* "E8020801:Invalid parameter(work=NULL).\n" */
+    /* 0x1AC */ char s1AC[0x33]; /* "E8020802:Invalid parameter(size or max_unit_len).\n" */
+    /* 0x1DF */ char s1DF[0x2A]; /* "E8020803:ADXWII_InitTS() was not called.\n" */
+    /* 0x209 */ char s209[0x30]; /* "E8022501:Invalid parameter(60<=unit_len<=100).\n" */
+    /* 0x239 */ char s239[0x28]; /* "E8020804:Invalid parameter(work=NULL).\n" */
+    /* 0x261 */ char s261[0x33]; /* "E8020805:Invalid parameter(size or max_unit_len).\n" */
+    /* 0x294 */ char s294[0x28]; /* "E8020806:Invalid parameter(adxt=NULL).\n" */
+    /* 0x2BC */ char s2BC[0x28]; /* "E8020807:Invalid parameter(adxt=NULL).\n" */
+    /* 0x2E4 */ char s2E4[0x2A]; /* "E8020808:ADXWII_InitTS() was not called.\n" */
+    /* 0x30E */ char s30E[0x28]; /* "E8020809:Invalid parameter(adxt=NULL).\n" */
+    /* 0x336 */ char s336[0x3A]; /* "E8020811:Invalid parameter(unit_len<60 or unit_len>100).\n" */
+    /* 0x370 */ char s370[0x2C]; /* "E8022001:ADXWII_AttachTS() was not called.\n" */
+    /* 0x39C */ char s39C[0x36]; /* "E8022502:Invalid parameter(unit_len > max_unit_len).\n" */
+    /* 0x3D2 */ char s3D2[0x2A]; /* "E8021902:ADXWII_InitTS() was not called.\n" */
+    /* 0x3FC */ char s3FC[0x28]; /* "E8021903:Invalid parameter(adxt=NULL).\n" */
+    /* 0x424 */ char s424[0x2C]; /* "E8022002:ADXWII_AttachTS() was not called.\n" */
+    /* 0x450 */ char s450[0x38]; /* "E8021901:Too many channels(Time Stretch is only mono).\n" */
+    /* 0x488 */ char s488[0x2D]; /* "E8021902:TS output buffer is discontinuous.\n" */
+    /* 0x4B5 */ char s4B5[0x2F]; /* "E6112701:Invalid sampling frequency(32028Hz).\n" */
+    /* 0x4E4 */ char s4E4[0x33]; /* "E8043001:Invalid parameter(wpadno<0 or wpadno>3).\n" */
+    /* 0x517 */ char s517[0x33]; /* "E8043002:Invalid parameter(wpadno<0 or wpadno>3).\n" */
+    /* 0x54A */ u8 pad54A[0x6];
+} Str803CE2E0;
 s32 AXRNA_Create(s32 *arg0, s32 arg1, s32 arg2) {
 s32 SJRBF_Create(s32,s32,s32);
 M2C_UNK AXRNA_Destroy(AXRNA *);
@@ -171,7 +205,7 @@ void fn_80248E40(AXRNA *,s32);
 M2C_UNK MIXSetPan(s32,s32);
 void MIXInitChannel(s32,s32,s32,s32,s32,s32,s32,s32,s32);
 s32 AXAcquireVoice(s32,void (*)(u32),s32);
-extern const u8 lbl_803CE2E0[];
+extern const Str803CE2E0 lbl_803CE2E0;
 extern s32 lbl_8041240C[];
 extern s32 lbl_80412408[];
 u32 i;
@@ -180,14 +214,14 @@ s32 *src;
 u32 j;
 s32 buffer;
 AXRNA *p;
-if(arg1<=0){RNAERR_CallErrFunc((s32)lbl_803CE2E0);return 0;}
-if(!arg0){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x28));return 0;}
+if(arg1<=0){RNAERR_CallErrFunc((s32)lbl_803CE2E0.s0);return 0;}
+if(!arg0){RNAERR_CallErrFunc((s32)(lbl_803CE2E0.s28));return 0;}
 src=arg0;
 for(i=0;i<(u32)arg1;i++,src++){
-if(!*src){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x4e));return 0;}
+if(!*src){RNAERR_CallErrFunc((s32)(lbl_803CE2E0.s4E));return 0;}
 }
 for(i=0;i<16;i++)if(lbl_80461350[i].used==0)break;
-if(i==16){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x76));return 0;}
+if(i==16){RNAERR_CallErrFunc((s32)(lbl_803CE2E0.s76));return 0;}
 p=&lbl_80461350[i];
 p->nch=arg1;p->maxnch=arg1;
 for(j=0;j<(u32)p->maxnch;arg0++,j++)p->sjin[j]=(SJ)*arg0;
@@ -202,10 +236,10 @@ p->abuf[i]=arg2+i*0x2000;
 p->bufsmpl=0x1000;
 result=SJRBF_Create(p->abuf[i],0x2000,0);
 p->sjout[i]=(SJ)result;
-if(!result){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x97));AXRNA_Destroy(p);return 0;}
+if(!result){RNAERR_CallErrFunc((s32)(lbl_803CE2E0.s97));AXRNA_Destroy(p);return 0;}
 result=AXAcquireVoice(0x1f,axrna_voice_drop,0);
 p->voice[i]=result;
-if(!result){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0xb2));AXRNA_Destroy(p);return 0;}
+if(!result){RNAERR_CallErrFunc((s32)(lbl_803CE2E0.sB2));AXRNA_Destroy(p);return 0;}
 GCRNA_LockCs();
 if(p->voice[i])MIXInitChannel(p->voice[i],3,p->outvol,p->f8C,p->f90,p->f94,0x40,p->f88,p->fader);
 GCRNA_UnlockCs();
@@ -268,7 +302,7 @@ memset((void *)arg0,0,sizeof(AXRNA));
 void AXRNA_SetTransSw(AXRNA *arg0,s32 arg1);
 
 void AXRNA_SetTransSw(AXRNA *arg0,s32 arg1) {
- extern const u8 lbl_803CE2E0[];
+ extern const Str803CE2E0 lbl_803CE2E0;
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
  AXRNA *base=arg0;
  AXRNA *p;
@@ -295,12 +329,12 @@ void AXRNA_SetTransSw(AXRNA *arg0,s32 arg1) {
  }else if(arg1==0) {
  for(i=0,p=base;i<base->nch;i++) {
  for(j=0;j<200;j++)if(p->busy[i].v==0)break;
- if(j==200){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0xd5));return;}
+ if(j==200){RNAERR_CallErrFunc((s32)(lbl_803CE2E0.sD5));return;}
  for(j=0;j<200;j++)if(p->fbusy[i].v==0)break;
- if(j==200){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x10b));return;}
+ if(j==200){RNAERR_CallErrFunc((s32)(lbl_803CE2E0.s10B));return;}
  }
  base->flags&=2;
- }else RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x142));
+ }else RNAERR_CallErrFunc((s32)(lbl_803CE2E0.s142));
 }
 
 Ret80247EFC AXRNA_SetPlaySw();
@@ -311,7 +345,7 @@ Ret80247EFC AXRNA_SetPlaySw(AXRNA *arg0, s32 arg1) {
 void GCRNA_LockCs(void); void GCRNA_UnlockCs(void);
 M2C_UNK AXSetVoiceState(s32, s32);
 M2C_UNK AXSetVoiceAddr(s32, u16 *);
-extern const u8 lbl_803CE2E0[];
+extern const Str803CE2E0 lbl_803CE2E0;
 u16 cmd[8];
 u32 current;
 s32 size;
@@ -364,7 +398,7 @@ p = (AXRNA *)((s32 *)p + 1);
 }
 arg0->flags &= 1;
 } else {
-RNAERR_CallErrFunc((s32)(lbl_803CE2E0 + 0x163));
+RNAERR_CallErrFunc((s32)(lbl_803CE2E0.s163));
 }
 GCRNA_UnlockCs();
 }
@@ -476,7 +510,7 @@ void fn_802482AC(AXRNA *arg0) {
 void fn_802484B8(AXRNA *arg0) {
  M2C_UNK memcpy();
  M2C_UNK memset();
- extern const u8 lbl_803CE2E0[];
+ extern const Str803CE2E0 lbl_803CE2E0;
  void RNAERR_CallErrFunc(s32);
  void fn_802499DC(s16 *,s32,s16 *,s32);
  SJCK src,a,ar,b,br;
@@ -485,7 +519,7 @@ void fn_802484B8(AXRNA *arg0) {
  r25=arg0->tsunit;
  r24=(r25*arg0->tsrate/100)&~3;
  if(arg0->nch>1) {
-  RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x450));
+  RNAERR_CallErrFunc((s32)(lbl_803CE2E0.s450));
   return;
  }
  for(i=0;i<arg0->nch;i++) {
@@ -496,7 +530,7 @@ void fn_802484B8(AXRNA *arg0) {
     o=arg0->sjts[i];
     SJ_GetChunk(o, 0,r24*2,&b);
     if((u32)b.len<(u32)(r24*2)) {
-     RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x488));
+     RNAERR_CallErrFunc((s32)(lbl_803CE2E0.s488));
      o=arg0->sjts[i];
      SJ_UngetChunk(o, 0,&b);
      return;
@@ -609,10 +643,10 @@ void AXRNA_SetSfreq(AXRNA *arg0,s32 arg1);
 
 void AXRNA_SetSfreq(AXRNA *arg0,s32 arg1){
  void fn_D980(s32,u16 *);
- extern const u8 lbl_803CE2E0[];
+ extern const Str803CE2E0 lbl_803CE2E0;
  s16 buf[7]; AXRNA *p; s32 whole; u16 frac; s32 i;
  if(arg0!=NULL){
- if(arg1==0x7D1C)RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x4B5));
+ if(arg1==0x7D1C)RNAERR_CallErrFunc((s32)(lbl_803CE2E0.s4B5));
  arg0->sfreq=arg1;
  whole=arg1/32000;frac=(u16)((arg1<<8)/125);p=arg0;
  for(i=0;i<arg0->maxnch;i++){
@@ -706,7 +740,7 @@ void fn_80248D7C(AXRNA *arg0, u32 arg1, s32 arg2);
 
 void fn_80248D7C(AXRNA *arg0, u32 arg1, s32 arg2) {
     M2C_UNK MIXRmtSetFader(s32, u32, s32);
-    extern const u8 lbl_803CE2E0[];
+    extern const Str803CE2E0 lbl_803CE2E0;
     s32 vol;
     s32 temp;
     s32 *q;
@@ -715,7 +749,7 @@ void fn_80248D7C(AXRNA *arg0, u32 arg1, s32 arg2) {
 
     if (arg0 != NULL) {
         if (arg1 > 3) {
-            RNAERR_CallErrFunc((s32) (lbl_803CE2E0 + 0x4E4));
+            RNAERR_CallErrFunc((s32) (lbl_803CE2E0.s4E4));
             return;
         }
         vol = -0x3C0;
@@ -796,7 +830,39 @@ void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3);
 /* .rodata of this file (0x803CE2B0-0x803CE830), in ROM order; after the code so that the functions see only their extern declarations */
 const char lbl_803CE2B0[0x2C] = "\nAXRNA Ver.1.15 Build:Oct 28 2009 21:11:24\n";
 __declspec(section ".rodata") const char *const volatile lbl_803CE2DC = lbl_803CE2B0;
-const u8 lbl_803CE2E0[0x550] = "E1070301:Invalid parameter(maxnch<=0).\n\0E1070302:Invalid parameter(sj=null).\n\0E1070303:Invalid parameter(sj[]=null).\n\0E1070304:Not enough RNA handle.\n\0E1070306:Can't create SJ.\n\0E1070307:Can't acquire voice(AX).\n\0E2071701:DMA transfer(data) to A-RAM did not finish.\n\0E2071701:DMA transfer(flash) to A-RAM did not finish.\n\0E1070308:Invalid parameter(sw).\n\0E1070309:Invalid parameter(sw).\n\0E8020801:Invalid parameter(work=NULL).\n\0E8020802:Invalid parameter(size or max_unit_len).\n\0E8020803:ADXWII_InitTS() was not called.\n\0E8022501:Invalid parameter(60<=unit_len<=100).\n\0E8020804:Invalid parameter(work=NULL).\n\0E8020805:Invalid parameter(size or max_unit_len).\n\0E8020806:Invalid parameter(adxt=NULL).\n\0E8020807:Invalid parameter(adxt=NULL).\n\0E8020808:ADXWII_InitTS() was not called.\n\0E8020809:Invalid parameter(adxt=NULL).\n\0E8020811:Invalid parameter(unit_len<60 or unit_len>100).\n\0E8022001:ADXWII_AttachTS() was not called.\n\0E8022502:Invalid parameter(unit_len > max_unit_len).\n\0E8021902:ADXWII_InitTS() was not called.\n\0E8021903:Invalid parameter(adxt=NULL).\n\0E8022002:ADXWII_AttachTS() was not called.\n\0E8021901:Too many channels(Time Stretch is only mono).\n\0E8021902:TS output buffer is discontinuous.\n\0E6112701:Invalid sampling frequency(32028Hz).\n\0E8043001:Invalid parameter(wpadno<0 or wpadno>3).\n\0E8043002:Invalid parameter(wpadno<0 or wpadno>3).\n\0\0\0\0\0\0";
+const Str803CE2E0 lbl_803CE2E0 = {
+    "E1070301:Invalid parameter(maxnch<=0).\n",
+    "E1070302:Invalid parameter(sj=null).\n",
+    "E1070303:Invalid parameter(sj[]=null).\n",
+    "E1070304:Not enough RNA handle.\n",
+    "E1070306:Can't create SJ.\n",
+    "E1070307:Can't acquire voice(AX).\n",
+    "E2071701:DMA transfer(data) to A-RAM did not finish.\n",
+    "E2071701:DMA transfer(flash) to A-RAM did not finish.\n",
+    "E1070308:Invalid parameter(sw).\n",
+    "E1070309:Invalid parameter(sw).\n",
+    "E8020801:Invalid parameter(work=NULL).\n",
+    "E8020802:Invalid parameter(size or max_unit_len).\n",
+    "E8020803:ADXWII_InitTS() was not called.\n",
+    "E8022501:Invalid parameter(60<=unit_len<=100).\n",
+    "E8020804:Invalid parameter(work=NULL).\n",
+    "E8020805:Invalid parameter(size or max_unit_len).\n",
+    "E8020806:Invalid parameter(adxt=NULL).\n",
+    "E8020807:Invalid parameter(adxt=NULL).\n",
+    "E8020808:ADXWII_InitTS() was not called.\n",
+    "E8020809:Invalid parameter(adxt=NULL).\n",
+    "E8020811:Invalid parameter(unit_len<60 or unit_len>100).\n",
+    "E8022001:ADXWII_AttachTS() was not called.\n",
+    "E8022502:Invalid parameter(unit_len > max_unit_len).\n",
+    "E8021902:ADXWII_InitTS() was not called.\n",
+    "E8021903:Invalid parameter(adxt=NULL).\n",
+    "E8022002:ADXWII_AttachTS() was not called.\n",
+    "E8021901:Too many channels(Time Stretch is only mono).\n",
+    "E8021902:TS output buffer is discontinuous.\n",
+    "E6112701:Invalid sampling frequency(32028Hz).\n",
+    "E8043001:Invalid parameter(wpadno<0 or wpadno>3).\n",
+    "E8043002:Invalid parameter(wpadno<0 or wpadno>3).\n"
+};
 
 __declspec(section ".data") s32 lbl_80412408[1] = { 1 };
 s32 lbl_8041240C[31] = { /* pan table: -15..15 -> 0..0x7F */

@@ -22,11 +22,39 @@ static void ReleaseSlot_8026FE60(s32 type, void **slot) {
     }
 }
 
+typedef struct Str803CDBF8 {
+    /* 0x000 */ u8 s0[0xC]; /* "SJMEM Error" */
+    /* 0x00C */ u8 sC[0x1B]; /* " : NULL pointer is passed." */
+    /* 0x027 */ u8 s27[0xC]; /* "E2004090237" */
+    /* 0x033 */ u8 s33[0x20]; /* " : Specified handle is invalid." */
+    /* 0x053 */ u8 s53[0xC]; /* "E2004090238" */
+    /* 0x05F */ u8 s5F[0xC]; /* "E2004090231" */
+    /* 0x06B */ u8 s6B[0xC]; /* "E2004090232" */
+    /* 0x077 */ u8 s77[0xC]; /* "E2004090233" */
+    /* 0x083 */ u8 s83[0xC]; /* "E2004090234" */
+    /* 0x08F */ u8 s8F[0xC]; /* "E2004090235" */
+    /* 0x09B */ u8 s9B[0xC]; /* "E2004090236" */
+    /* 0x0A7 */ u8 sA7[0xC]; /* "E2004090239" */
+    /* 0x0B3 */ u8 sB3[0xC]; /* "E2004090240" */
+    /* 0x0BF */ u8 sBF[0xC]; /* "E2004090241" */
+    /* 0x0CB */ u8 sCB[0xC]; /* "E2004090242" */
+    /* 0x0D7 */ u8 sD7[0xC]; /* "E2004090243" */
+    /* 0x0E3 */ u8 sE3[0xC]; /* "E2004090244" */
+    /* 0x0EF */ u8 sEF[0xC]; /* "E2004090245" */
+    /* 0x0FB */ u8 sFB[0xC]; /* "E2004090246" */
+    /* 0x107 */ u8 s107[0xC]; /* "E2004090247" */
+    /* 0x113 */ u8 s113[0xC]; /* "E2004090248" */
+    /* 0x11F */ u8 s11F[0xC]; /* "E2004090249" */
+    /* 0x12B */ u8 s12B[0xC]; /* "E2004090250" */
+    /* 0x137 */ u8 s137[0xC]; /* "E2004090251" */
+    /* 0x143 */ u8 s143[0xC]; /* "E2004090252" */
+    /* 0x14F */ u8 pad14F[0x1];
+} Str803CDBF8;
 void SJMEM_Error(void) {
     void SJERR_CallErr(void *);
-    extern u8 lbl_803CDBF8[336];
+    extern Str803CDBF8 lbl_803CDBF8;
 
-    SJERR_CallErr(lbl_803CDBF8);
+    SJERR_CallErr(lbl_803CDBF8.s0);
 }
 
 void SJMEM_Init(void) {
@@ -78,7 +106,7 @@ SJMEM_OBJ *fn_802419A0(u8 *buf, s32 bsize) {
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
-    extern u8 lbl_803CDBF8[336];
+    extern Str803CDBF8 lbl_803CDBF8;
     u8 sp48[64], sp8[64];
     u8 *message;
     SJMEM_OBJ *p, *sj;
@@ -98,13 +126,13 @@ SJMEM_OBJ *fn_802419A0(u8 *buf, s32 bsize) {
     sj->errfunc = (SJ_ERRFN)SJMEM_Error;
     sj->errobj = sj;
     if (!sj) {
-        message = lbl_803CDBF8 + 0xC;
-        fn_80249918(sp8, 64, lbl_803CDBF8 + 0x27);
+        message = lbl_803CDBF8.sC;
+        fn_80249918(sp8, 64, lbl_803CDBF8.s27);
         fn_8024992C(sp8, 64, message);
         SJERR_CallErr(sp8);
     } else if (!sj->used) {
-        message = lbl_803CDBF8 + 0x33;
-        fn_80249918(sp48, 64, lbl_803CDBF8 + 0x53);
+        message = lbl_803CDBF8.s33;
+        fn_80249918(sp48, 64, lbl_803CDBF8.s53);
         fn_8024992C(sp48, 64, message);
         SJERR_CallErr(sp48);
     } else {
@@ -119,19 +147,19 @@ void SJMEM_Destroy(SJMEM_OBJ *sj) {
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
-    extern u8 lbl_803CDBF8[336];
+    extern Str803CDBF8 lbl_803CDBF8;
     u8 sp48[64], sp8[64];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     u8 *message;
     SJCRS_Lock();
     if (!sj) {
-        message = lbl_803CDBF8 + 12;
-        fn_80249918(sp8, 64, lbl_803CDBF8 + 0x5F);
+        message = lbl_803CDBF8.sC;
+        fn_80249918(sp8, 64, lbl_803CDBF8.s5F);
         fn_8024992C(sp8, 64, message);
         SJERR_CallErr(sp8);
     } else if (!sj->used) {
-        message = lbl_803CDBF8 + 0x33;
-        fn_80249918(sp48, 64, lbl_803CDBF8 + 0x6B);
+        message = lbl_803CDBF8.s33;
+        fn_80249918(sp48, 64, lbl_803CDBF8.s6B);
         fn_8024992C(sp48, 64, message);
         SJERR_CallErr(sp48);
     } else { memset(sj, 0, 0x24); sj->used = 0; }
@@ -143,20 +171,20 @@ const SJUUID *SJMEM_GetUuid(SJMEM_OBJ *sj) {
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
-    extern u8 lbl_803CDBF8[336];
+    extern Str803CDBF8 lbl_803CDBF8;
     u8 sp48[64], sp8[64];
     const SJUUID *result;
     u8 *message;
     SJCRS_Lock();
     if (!sj) {
-        message = lbl_803CDBF8 + 12;
-        fn_80249918(sp8, 64, lbl_803CDBF8 + 0x77);
+        message = lbl_803CDBF8.sC;
+        fn_80249918(sp8, 64, lbl_803CDBF8.s77);
         fn_8024992C(sp8, 64, message);
         SJERR_CallErr(sp8);
         result = 0;
     } else if (!sj->used) {
-        message = lbl_803CDBF8 + 0x33;
-        fn_80249918(sp48, 64, lbl_803CDBF8 + 0x83);
+        message = lbl_803CDBF8.s33;
+        fn_80249918(sp48, 64, lbl_803CDBF8.s83);
         fn_8024992C(sp48, 64, message);
         SJERR_CallErr(sp48);
         result = 0;
@@ -170,18 +198,18 @@ void SJMEM_EntryErrFunc(SJMEM_OBJ *sj, SJ_ERRFN func, void *obj) {
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
-    extern u8 lbl_803CDBF8[336];
+    extern Str803CDBF8 lbl_803CDBF8;
     u8 sp48[64], sp8[64];
     u8 *message;
     SJCRS_Lock();
     if (!sj) {
-        message = lbl_803CDBF8 + 0xc;
-        fn_80249918(sp8, 64, lbl_803CDBF8 + 0x8F);
+        message = lbl_803CDBF8.sC;
+        fn_80249918(sp8, 64, lbl_803CDBF8.s8F);
         fn_8024992C(sp8, 64, message);
         SJERR_CallErr(sp8);
     } else if (!sj->used) {
-        message = lbl_803CDBF8 + 0x33;
-        fn_80249918(sp48, 64, lbl_803CDBF8 + 0x9B);
+        message = lbl_803CDBF8.s33;
+        fn_80249918(sp48, 64, lbl_803CDBF8.s9B);
         fn_8024992C(sp48, 64, message);
         SJERR_CallErr(sp48);
     } else {
@@ -196,18 +224,18 @@ void SJMEM_Reset(SJMEM_OBJ *sj) {
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
-    extern u8 lbl_803CDBF8[336];
+    extern Str803CDBF8 lbl_803CDBF8;
     u8 sp48[64], sp8[64];
     u8 *message;
     SJCRS_Lock();
     if (!sj) {
-        message = lbl_803CDBF8 + 0xc;
-        fn_80249918(sp8, 64, lbl_803CDBF8 + 0x27);
+        message = lbl_803CDBF8.sC;
+        fn_80249918(sp8, 64, lbl_803CDBF8.s27);
         fn_8024992C(sp8, 64, message);
         SJERR_CallErr(sp8);
     } else if (!sj->used) {
-        message = lbl_803CDBF8 + 0x33;
-        fn_80249918(sp48, 64, lbl_803CDBF8 + 0x53);
+        message = lbl_803CDBF8.s33;
+        fn_80249918(sp48, 64, lbl_803CDBF8.s53);
         fn_8024992C(sp48, 64, message);
         SJERR_CallErr(sp48);
     } else {
@@ -223,21 +251,21 @@ s32 SJMEM_GetNumData(SJMEM_OBJ *sj, s32 id) {
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
-    extern u8 lbl_803CDBF8[336];
+    extern Str803CDBF8 lbl_803CDBF8;
     u8 sp48[64], sp8[64];
     u8 *message;
     s32 result;
     SJ_ERRFN callback;
     SJCRS_Lock();
     if (!sj) {
-        message = lbl_803CDBF8 + 0xC;
-        fn_80249918(sp8, 64, lbl_803CDBF8 + 0xA7);
+        message = lbl_803CDBF8.sC;
+        fn_80249918(sp8, 64, lbl_803CDBF8.sA7);
         fn_8024992C(sp8, 64, message);
         SJERR_CallErr(sp8);
         result = 0;
     } else if (!sj->used) {
-        message = lbl_803CDBF8 + 0x33;
-        fn_80249918(sp48, 64, lbl_803CDBF8 + 0xB3);
+        message = lbl_803CDBF8.s33;
+        fn_80249918(sp48, 64, lbl_803CDBF8.sB3);
         fn_8024992C(sp48, 64, message);
         SJERR_CallErr(sp48);
         result = 0;
@@ -268,21 +296,21 @@ void fn_80241FF0(SJMEM_OBJ *arg0, s32 id, s32 nbyte, SJCK *arg3) {
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
-    extern u8 lbl_803CDBF8[336];
+    extern Str803CDBF8 lbl_803CDBF8;
     u8 sp48[64], sp8[64];
     void *message;
     SJMEM_OBJ *sj = arg0;
     SJCK *ck = arg3;
     if (!sj) {
-        message = lbl_803CDBF8 + 0xC;
-        fn_80249918(sp48, 64, lbl_803CDBF8 + 0xBF);
+        message = lbl_803CDBF8.sC;
+        fn_80249918(sp48, 64, lbl_803CDBF8.sBF);
         fn_8024992C(sp48, 64, message);
         SJERR_CallErr(sp48);
         return;
     }
     if (!sj->used) {
-        message = lbl_803CDBF8 + 0x33;
-        fn_80249918(sp8, 64, lbl_803CDBF8 + 0xCB);
+        message = lbl_803CDBF8.s33;
+        fn_80249918(sp8, 64, lbl_803CDBF8.sCB);
         fn_8024992C(sp8, 64, message);
         SJERR_CallErr(sp8);
         return;
@@ -319,22 +347,22 @@ void fn_8024217C(SJMEM_OBJ *sj, s32 id, SJCK *ck) {
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
-    extern u8 lbl_803CDBF8[];
+    extern Str803CDBF8 lbl_803CDBF8;
     u8 sp48[64], sp8[64];
     u8 *message;
     u8 *arg;
     SJ_ERRFN callback;
     if (!sj) {
-        message = lbl_803CDBF8 + 0xC;
-        arg = lbl_803CDBF8 + 0xD7;
+        message = lbl_803CDBF8.sC;
+        arg = lbl_803CDBF8.sD7;
         fn_80249918(sp48, 64, arg);
         fn_8024992C(sp48, 64, message);
         SJERR_CallErr(sp48);
         return;
     }
     if (!sj->used) {
-        message = lbl_803CDBF8 + 0x33;
-        arg = lbl_803CDBF8 + 0xE3;
+        message = lbl_803CDBF8.s33;
+        arg = lbl_803CDBF8.sE3;
         fn_80249918(sp8, 64, arg);
         fn_8024992C(sp8, 64, message);
         SJERR_CallErr(sp8);
@@ -365,13 +393,13 @@ void fn_802422D0(SJMEM_OBJ *sj, s32 id, SJCK *ck) {
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
-    extern u8 lbl_803CDBF8[336];
+    extern Str803CDBF8 lbl_803CDBF8;
     u8 sp48[64], sp8[64];
     u8 *message;
     s32 n, remain, total, limit, result;
     SJ_ERRFN cb;
-    if (!sj) { message = lbl_803CDBF8 + 12; fn_80249918(sp48, 64, lbl_803CDBF8 + 0xEF); fn_8024992C(sp48, 64, message); SJERR_CallErr(sp48); return; }
-    if (!sj->used) { message = lbl_803CDBF8 + 0x33; fn_80249918(sp8, 64, lbl_803CDBF8 + 0xFB); fn_8024992C(sp8, 64, message); SJERR_CallErr(sp8); return; }
+    if (!sj) { message = lbl_803CDBF8.sC; fn_80249918(sp48, 64, lbl_803CDBF8.sEF); fn_8024992C(sp48, 64, message); SJERR_CallErr(sp48); return; }
+    if (!sj->used) { message = lbl_803CDBF8.s33; fn_80249918(sp8, 64, lbl_803CDBF8.sFB); fn_8024992C(sp8, 64, message); SJERR_CallErr(sp8); return; }
     n = ck->len;
     if (n <= 0 || !ck->data) return;
     if (id == 0) { cb = sj->errfunc; if (cb) cb(sj->errobj, -3); }
@@ -407,21 +435,21 @@ s32 fn_802424CC(SJMEM_OBJ *sj, s32 id, s32 nbyte, s32 *rbyte) {
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
-    extern u8 lbl_803CDBF8[336];
+    extern Str803CDBF8 lbl_803CDBF8;
     u8 sp48[64], sp8[64];
     s32 result, available;
     u8 *message;
     SJ_ERRFN cb;
     if (!sj) {
-        message = lbl_803CDBF8 + 0xC;
-        fn_80249918(sp48, 64, lbl_803CDBF8 + 0x107);
+        message = lbl_803CDBF8.sC;
+        fn_80249918(sp48, 64, lbl_803CDBF8.s107);
         fn_8024992C(sp48, 64, message);
         SJERR_CallErr(sp48);
         return 0;
     }
     if (!sj->used) {
-        message = lbl_803CDBF8 + 0x33;
-        fn_80249918(sp8, 64, lbl_803CDBF8 + 0x113);
+        message = lbl_803CDBF8.s33;
+        fn_80249918(sp8, 64, lbl_803CDBF8.s113);
         fn_8024992C(sp8, 64, message);
         SJERR_CallErr(sp8);
         return 0;
@@ -445,20 +473,20 @@ s32 SJMEM_GetBufSize(SJMEM_OBJ *sj) {
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
-    extern u8 lbl_803CDBF8[336];
+    extern Str803CDBF8 lbl_803CDBF8;
     u8 sp48[64], sp8[64];
     s32 result;
     u8 *msg;
     SJCRS_Lock();
     if (!sj) {
-        msg = lbl_803CDBF8 + 12;
-        fn_80249918(sp8, 64, lbl_803CDBF8 + 0x137);
+        msg = lbl_803CDBF8.sC;
+        fn_80249918(sp8, 64, lbl_803CDBF8.s137);
         fn_8024992C(sp8, 64, msg);
         SJERR_CallErr(sp8);
         result = 0;
     } else if (!sj->used) {
-        msg = lbl_803CDBF8 + 0x33;
-        fn_80249918(sp48, 64, lbl_803CDBF8 + 0x143);
+        msg = lbl_803CDBF8.s33;
+        fn_80249918(sp48, 64, lbl_803CDBF8.s143);
         fn_8024992C(sp48, 64, msg);
         SJERR_CallErr(sp48);
         result = 0;
@@ -483,6 +511,32 @@ void fn_8024992C(void *arg0, s32 arg1, void *arg2);
 
 /* .rodata of this file (0x803CDBE8-0x803CDD48), in ROM order; after the code so that the functions see only their extern declarations */
 __declspec(section ".rodata") const SJUUID lbl_803CDBE8 = { 0xdd, 0x9e, 0xee, 0x41, 0x16, 0x79, 0x11, 0xd2, 0x93, 0x6c, 0, 0x60, 8, 0x94, 0x48, 0xbc };
-__declspec(section ".rodata") u8 lbl_803CDBF8[0x150] = "SJMEM Error\0 : NULL pointer is passed.\0E2004090237\0 : Specified handle is invalid.\0E2004090238\0E2004090231\0E2004090232\0E2004090233\0E2004090234\0E2004090235\0E2004090236\0E2004090239\0E2004090240\0E2004090241\0E2004090242\0E2004090243\0E2004090244\0E2004090245\0E2004090246\0E2004090247\0E2004090248\0E2004090249\0E2004090250\0E2004090251\0E2004090252\0";
+__declspec(section ".rodata") Str803CDBF8 lbl_803CDBF8 = {
+    "SJMEM Error",
+    " : NULL pointer is passed.",
+    "E2004090237",
+    " : Specified handle is invalid.",
+    "E2004090238",
+    "E2004090231",
+    "E2004090232",
+    "E2004090233",
+    "E2004090234",
+    "E2004090235",
+    "E2004090236",
+    "E2004090239",
+    "E2004090240",
+    "E2004090241",
+    "E2004090242",
+    "E2004090243",
+    "E2004090244",
+    "E2004090245",
+    "E2004090246",
+    "E2004090247",
+    "E2004090248",
+    "E2004090249",
+    "E2004090250",
+    "E2004090251",
+    "E2004090252"
+};
 
 __declspec(section ".data") void *lbl_80411FB8[12] = { 0, 0, 0, &SJMEM_Destroy, &SJMEM_GetUuid, &SJMEM_Reset, &SJMEM_GetChunk, &SJMEM_UngetChunk, &SJMEM_PutChunk, &SJMEM_GetNumData, &SJMEM_IsGetChunk, &SJMEM_EntryErrFunc };

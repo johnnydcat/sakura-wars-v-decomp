@@ -1,5 +1,6 @@
 /* Functions from 0x8013A974 to 0x8013B4D8, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/Obj804013B8.h"
 #include "cls/Obj80406808.h"
 #include "cpp/Obj80406E20.hpp"
@@ -594,7 +595,7 @@ void fn_8013B450(s32 arg0, s32 arg1) {
 
 void fn_8013B458(s32 arg0, s32 arg1) {
     M2C_UNK fn_8013ABBC(Obj80400474 *, s32);
-    fn_8013ABBC((Obj80400474 *)(arg0 - 0x14), arg1);
+    fn_8013ABBC((Obj80400474 *)(arg0 - offsetof(Obj80400474, f14)), arg1);
 }
 
 void fn_8013B460(s32 arg0) {

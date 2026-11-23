@@ -1,5 +1,12 @@
 /* Functions from 0x801CDA38 to 0x801CDD3C, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* lbl_803C4C58 .rodata (0xA0 bytes):
+ *  s0 "[Error}[SLG][GameInfo] Not found same symbol: %s"
+ *  s55 "(%f,%f,%f)"
+ *  s60 "((%f,%f,%f),%f)"
+ *  s70 "((%f,%f,%f), (%f,%f,%f),%f)"
+ *  s8C "((%f,%f,%f), %f)" */
+typedef struct Pool_803C4C58 { char s0[0x55]; char s55[0xB]; char s60[0x10]; char s70[0x1C]; char s8C[0x14]; } Pool_803C4C58;
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -71,7 +78,7 @@ u64 fn_801CD824(void *arg0, const void *arg1);
 void fn_801CDA38(void *arg0, f32 *arg1) {
     M2C_UNK fn_801CD7AC(void *arg0);
     M2C_UNK sscanf(s32, const char *, ...);
-    extern const char lbl_803C4C58[];
+    extern const Pool_803C4C58 lbl_803C4C58;
     extern const f32 lbl_80573920;
     f32 sp10;
     f32 spC;
@@ -80,7 +87,7 @@ void fn_801CDA38(void *arg0, f32 *arg1) {
     f32 y;
     f32 z;
 
-    sscanf(fn_801CD7AC(arg0), lbl_803C4C58 + 0x55, &sp10, &spC, &sp8);
+    sscanf(fn_801CD7AC(arg0), lbl_803C4C58.s55, &sp10, &spC, &sp8);
     z = sp8;
     y = spC;
     x = sp10;
@@ -93,14 +100,14 @@ void fn_801CDA38(void *arg0, f32 *arg1) {
 void fn_801CDAA4(void *arg0, s32 *arg1) {
     M2C_UNK fn_801CD7AC(void *arg0);
     M2C_UNK sscanf(s32, const char *, ...);
-    extern const char lbl_803C4C58[];
+    extern const Pool_803C4C58 lbl_803C4C58;
     f32 sp10;
     f32 spC;
     f32 sp8;
     s32 temp_r31;
     s32 temp_r30;
 
-    sscanf(fn_801CD7AC(arg0), lbl_803C4C58 + 0x55, &sp10, &spC, &sp8);
+    sscanf(fn_801CD7AC(arg0), lbl_803C4C58.s55, &sp10, &spC, &sp8);
     temp_r30 = ScaleToInt(sp8);
     temp_r31 = ScaleToInt(spC);
     arg1[0] = ScaleToInt(sp10);
@@ -111,23 +118,23 @@ void fn_801CDAA4(void *arg0, s32 *arg1) {
 void fn_801CDB44(void *arg0, f32 *arg1) {
     M2C_UNK fn_801CD7AC(void *arg0);
     M2C_UNK sscanf(s32, const char *, ...);
-    extern const char lbl_803C4C58[];
+    extern const Pool_803C4C58 lbl_803C4C58;
 
-    sscanf(fn_801CD7AC(arg0), lbl_803C4C58 + 0x60, arg1, arg1 + 1, arg1 + 2, arg1 + 4);
+    sscanf(fn_801CD7AC(arg0), lbl_803C4C58.s60, arg1, arg1 + 1, arg1 + 2, arg1 + 4);
 }
 
 void fn_801CDB94(void *arg0, f32 *arg1) {
     M2C_UNK fn_801CD7AC(void *arg0);
     M2C_UNK sscanf(s32, const char *, ...);
-    extern const char lbl_803C4C58[];
+    extern const Pool_803C4C58 lbl_803C4C58;
 
-    sscanf(fn_801CD7AC(arg0), lbl_803C4C58 + 0x70, arg1, arg1 + 1, arg1 + 2, arg1 + 4, arg1 + 5, arg1 + 6, arg1 + 8);
+    sscanf(fn_801CD7AC(arg0), lbl_803C4C58.s70, arg1, arg1 + 1, arg1 + 2, arg1 + 4, arg1 + 5, arg1 + 6, arg1 + 8);
 }
 
 void fn_801CDBF4(void *arg0, T_fn_801CDBF4_arg1 *arg1) {
     M2C_UNK fn_801CD7AC(void *arg0);
     M2C_UNK sscanf(s32, const char *, ...);
-    extern const char lbl_803C4C58[];
+    extern const Pool_803C4C58 lbl_803C4C58;
     extern const f32 lbl_80573920;
     f32 sp14;
     f32 sp10;
@@ -137,7 +144,7 @@ void fn_801CDBF4(void *arg0, T_fn_801CDBF4_arg1 *arg1) {
     f32 y;
     f32 z;
 
-    sscanf(fn_801CD7AC(arg0), lbl_803C4C58 + 0x8C, &sp14, &sp10, &spC, &sp8);
+    sscanf(fn_801CD7AC(arg0), lbl_803C4C58.s8C, &sp14, &sp10, &spC, &sp8);
     z = spC;
     y = sp10;
     x = sp14;

@@ -125,7 +125,7 @@ M2C_UNK fn_8002C5A8(Obj803E5620 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0, arg1, arg2, arg3);
     arg0->f4 = lbl_803E5620;
-    ((Obj803E5180V *) arg0)->m80021C54();
+    ((Obj803E5180V *)arg0)->m80021C54();
     arg0->f14 |= 0x40;
     return (M2C_UNK) arg0;
 }
@@ -172,7 +172,8 @@ fn_80369C7C(fn_8002246C(arg0->f20->f64,idx),arg0->f38,arg0->f3C);
 
 void fn_8002C738(void *arg0, u32 arg1, f32 farg0) {
     if (arg1 < 2U) {
-        ((Vfn_8002C738_0 *)((s8 *) arg0 + arg1 * 4))->f30 += farg0;
+        Vfn_8002C738_0 *vVfn_8002C738_0 = (Vfn_8002C738_0 *)((s8 *) arg0 + arg1 * 4);
+        vVfn_8002C738_0->f30 += farg0;
     }
 }
 
@@ -193,7 +194,8 @@ void *fn_8002C768(Obj803E5660 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     arg0->f34 = 0;
     arg0->f38 = -1;
     arg0->f14 |= 0x40;
-    raw = ((Obj803E5660_f2C *)arg0->f2C)->f4;
+    Obj803E5660_f2C *vObj803E5660_f2C = (Obj803E5660_f2C *)arg0->f2C;
+    raw = vObj803E5660_f2C->f4;
     if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) >= 8) {
         arg0->f0 |= 0x40000000;
         return arg0;

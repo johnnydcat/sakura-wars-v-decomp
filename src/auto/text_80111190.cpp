@@ -1,5 +1,6 @@
 /* Functions from 0x801110B4 to 0x80111B10, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
@@ -501,17 +502,17 @@ s32 fn_80111A18(void *arg0, s32 arg1) {
 
 void fn_80111A88(s32 arg0, s32 arg1) {
     M2C_UNK fn_801119A0(void *, s32);
-    fn_801119A0((char *)arg0 - 0x34, arg1);
+    fn_801119A0((char *)arg0 - offsetof(Obj803FC0FC, f34), arg1);
 }
 
 void fn_80111A90(s32 arg0, s32 arg1) {
     void fn_80111408(s32, s32);
-    fn_80111408(arg0 - 0x34, arg1);
+    fn_80111408(arg0 - offsetof(Obj803FC0FC, f34), arg1);
 }
 
 void fn_80111A98(s32 arg0, s32 arg1) {
     M2C_UNK fn_80111A18(void *, s32);
-    fn_80111A18((char *)arg0 - 0x34, arg1);
+    fn_80111A18((char *)arg0 - offsetof(Obj803FC0A8, f34), arg1);
 }
 
 void fn_80111AA0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

@@ -653,7 +653,7 @@ void fn_8014A4C4(Obj80401BA0 *arg0)
     }
     if (id)
     {
-      ((Sub34V *) (&arg0->f34))->m8019A3D0(0x7A);
+      ((Sub34V *)(&arg0->f34))->m8019A3D0(0x7A);
     }
   }
 }
@@ -669,7 +669,8 @@ void fn_8014A8C8(Obj80401BA0 *arg0) {
  if(lbl_8056FFBC->f90) return;
  index=*(volatile s32 *)&lbl_80401940[0].slot; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  obj=(Obj80403420 *)actor_items(arg0,lbl_80401940[0].slot);
- if(((Obj80406E20V *)arg0->f194)->m801A8DE0(1)) {
+ Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0->f194;
+ if(vObj80406E20V->m801A8DE0(1)) {
  if(!(arg0->f4&2) || !(obj->fF0&0x8000)) {
  s32 flags=arg0->f4;
  arg0->f4C=1;
@@ -783,7 +784,7 @@ void fn_8014ADEC(Obj80401BA0 *arg0) {
         p = 0;
     }
     p->f4C &= ~8;
-    ((Sub34V *) (&arg0->f34))->m8019A3D0(0x7B);
+    ((Sub34V *)(&arg0->f34))->m8019A3D0(0x7B);
 }
 
 void fn_8014AEB8(Obj80401BA0 *arg0, s32 arg1) {

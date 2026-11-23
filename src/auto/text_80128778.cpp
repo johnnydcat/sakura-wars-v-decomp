@@ -1,5 +1,6 @@
 /* Functions from 0x80128CFC to 0x8012B42C, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj803FD3A0.h"
@@ -1448,7 +1449,7 @@ void fn_8012A770(M2C_UNK arg0, Vec4 *arg1) {
         v[3] = temp_r30->f284;
         fn_801C8D28(temp_r30);
         fn_801C8D28(temp_r30);
-        fn_803A1240(&t, (void *) ((u32) temp_r30 + 0x288), (void *) ((u32) temp_r30 + 0x278));
+        fn_803A1240(&t, (void *) ((u32)&temp_r30->f288), (void *) ((u32)&temp_r30->f278));
         *(Vec4Words *)&w = *(Vec4Words *)&t;
         v[4] = w.x;
         v[5] = w.y;
@@ -1893,9 +1894,9 @@ void fn_8012AE5C(Obj803FE3B8 *arg0) {
   table=lbl_8056FFBC->fBB4;
   for(i=0;i<count;table++,i++) fn_801AF724(id,arg0->f4C->f90,(*table)->f90,0,1,lbl_80572B60,lbl_80572B04,lbl_80572B04);
   obj=arg0->f4C;
-  ((Obj80406E20V*)obj)->m801BE074(0x19,1,-1);
+  ((Obj80406E20V *)obj)->m801BE074(0x19,1,-1);
   obj=arg0->f4C;
-  ((Obj80406E20V*)obj)->m801BE074(0x1A,1,-1);
+  ((Obj80406E20V *)obj)->m801BE074(0x1A,1,-1);
  }
 }
 
@@ -2013,7 +2014,7 @@ void fn_8012B3A4(s32 arg0) {
 }
 void fn_8012B3AC(s32 arg0, s32 arg1) {
     void fn_80129560(Obj803FE440 *, s32);
-    fn_80129560((Obj803FE440 *)(arg0 - 0x34), arg1);
+    fn_80129560((Obj803FE440 *)(arg0 - offsetof(Obj803FE440, f34)), arg1);
 }
 void fn_8012B3B4(s32 arg0, s32 arg1) {
     M2C_UNK fn_8012B31C(void *, s32);
