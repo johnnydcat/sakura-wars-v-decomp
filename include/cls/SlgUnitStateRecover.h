@@ -21,7 +21,7 @@ typedef struct T_Obj80405CD0_4C_46C { T_Obj80405CD0_4C_46C_MEMBERS } T_Obj80405C
     u8 pB4[0xF4]; \
     void *f1A8; \
     u8 p1AC[0x70]; \
-    struct Obj803EC3F8 *f21C; /* motion table (cls/Obj803EC3F8.h) */ \
+    struct GnuMdlInfo *f21C; /* motion table (cls/GnuMdlInfo.h) */ \
     u8 p220[0x198]; \
     s32 f3B8; \
     u8 p3BC[0x20]; \

@@ -2,12 +2,12 @@
 #include "common.h"
 #include "cls/GameGlobals.h"
 #include "cls/SlgUnitStateBase.h"
-#include "cls/Obj80406808.h"
+#include "cls/SlgFreeCursorUnit.h"
 #include "cls/S801B3630.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 #include "cls/SlgFile.h"
-#include "cpp/Obj803DFE00.hpp"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/GnkTask.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -37,8 +37,8 @@ void *GnuGro3_ctor(void *, void *, void *);
 s32 AbkNew(s32);
 void *AbkData_ctor(void *, void *);
 M2C_UNK AbkLoadResource(s32, s32, s32);
-void fn_800B43DC(void *, s32, void *);
-void fn_800B4614(void *, s32, void *);
+void GnuMdlInfo_AttachGro3(void *, s32, void *);
+void GnuMdlInfo_AttachData(void *, s32, void *);
 
 s32 SlgUnits_FindById(void *, s32);
 
@@ -54,27 +54,27 @@ M2C_UNK IzTask_Phase2Pre();
 extern T_lbl_8056FF68 *gSlgFlag;
 extern T_lbl_8056FF88 *gSlgMain;
 
-s32 fn_80020690(s32,s32,s32);
-s32 fn_800B065C(s32);
-void *fn_800BE474(void *,u32);
+s32 AbkData_IsResourceReady(s32,s32,s32);
+s32 GnuGro3_IsReady(s32);
+void *GnuChunk_GetChild(void *,u32);
 void OSSleepTicks(s64);
 
-static inline BOOL Actor_IsZero(Obj80406808 *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==0; }
+static inline BOOL Actor_IsZero(SlgFreeCursorUnit *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==0; }
 
 M2C_UNK IzTask_Phase1Pre();
 
-void fn_800B4568(void *, u32);
-void fn_800B469C(void *, u32);
+void GnuMdlInfo_DetachGro3(void *, u32);
+void GnuMdlInfo_DetachData(void *, u32);
 
 M2C_UNK SlgUnitStateBase_Kill();
 M2C_UNK SlgUnitStateBase_Phase4Pre();
 
-static inline void Actor_fn_801B3A84(Obj80406808 *arg0, s32 arg1) {
+static inline void Actor_fn_801B3A84(SlgFreeCursorUnit *arg0, s32 arg1) {
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     SlgUnit_DeleteAbk((s32) arg0, arg1);
 }
 
-static inline BOOL Actor_fn_801C113C_Is1(Obj80406808 *arg0) {
+static inline BOOL Actor_fn_801C113C_Is1(SlgFreeCursorUnit *arg0) {
     s32 fn_801C113C(void *);
 
     return fn_801C113C(arg0) == 1;
@@ -82,7 +82,7 @@ static inline BOOL Actor_fn_801C113C_Is1(Obj80406808 *arg0) {
 
 void *SlgUnit_FindFirstAbk(void *, s32);
 
-M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
+M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
 
 
 void fn_801C16CC(Obj80406E20V *arg0, s32 arg1);
@@ -97,13 +97,13 @@ struct DelObj4 : ObjBase4 {
 
 void *SlgUnits_FindByCharId(void *, s32, s32);
 s32 SlgUnits_CountByCharId(void *, s32);
-void fn_801B4214(void *, s32);
+void SlgUnit_ResumeAbk(void *, s32);
 
 #include "cls/Variant.h"
 
 void SlgUnitStateBase_Phase3Pre();
 
-void fn_801B41DC(void *arg0, s32 arg1);
+void SlgUnit_PauseAbk(void *arg0, s32 arg1);
 
 M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
 
@@ -113,15 +113,15 @@ static void fn_80197728(SlgUnitStateProtect *arg0) {
     SlgUnit_DeleteAbk((s32)arg0->f4C, 0x2A94);
 }
 
-extern void fn_800F02DC();
+extern void SlgUnitStateBase_CanChangeState();
 void SlgUnitStateProtect_Kill(SlgUnitStateProtect *arg0);
-void fn_8019927C(SlgUnitStateProtect *arg0);
+void SlgUnitStateProtect_Slot4C(SlgUnitStateProtect *arg0);
 void SlgUnitStateProtect_Phase2Pre(SlgUnitStateProtect *arg0);
 void SlgUnitStateProtect_Procedure(SlgUnitStateProtect *arg0,s32 arg1);
 M2C_UNK SlgUnitStateProtect_dtor(s32 arg0, s32 arg1);
 void SlgUnitStateProtect_dtor_thunk(s32 arg0, s32 arg1);
 void SlgUnitStateProtect_Procedure_thunk(s32 arg0, s32 arg1);
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -133,8 +133,8 @@ void *SlgUnitStateProtect_vtbl[22] = {
     &IzTask_Phase1Post, &SlgUnitStateProtect_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateBase_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateProtect_Kill, 0, 0,
-    &SlgUnitStateProtect_dtor_thunk, &fn_8019A3D0, &SlgUnitStateProtect_Procedure_thunk, &fn_8019927C,
-    &fn_800F02DC, &SlgUnitStateProtect_Procedure
+    &SlgUnitStateProtect_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgUnitStateProtect_Procedure_thunk, &SlgUnitStateProtect_Slot4C,
+    &SlgUnitStateBase_CanChangeState, &SlgUnitStateProtect_Procedure
 };  /* 0x80405C78 size 0x58 */
 
 void *SlgUnitStateProtect_ctor(SlgUnitStateProtect *arg0){
@@ -142,16 +142,16 @@ M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);M2C_UNK ScrReadFlag(vo
 M2C_UNK IzFree(void*,s32);
 void *GnkNew(s32);s32 AbkNew(s32);
 void *GnuGro3_ctor(void*,void*,void*);void *AbkData_ctor(void*,void*);
-M2C_UNK AbkLoadResource(s32,s32,s32);void fn_800B43DC(void*,s32,void*);void fn_800B4614(void*,s32,void*);
-void fn_801B41DC(void*,s32);
+M2C_UNK AbkLoadResource(s32,s32,s32);void GnuMdlInfo_AttachGro3(void*,s32,void*);void GnuMdlInfo_AttachData(void*,s32,void*);
+void SlgUnit_PauseAbk(void*,s32);
 extern s32 lbl_8056FF6C;
 Variant a,b;
-s32 value,key; T_fn_80198E78_released *released; Obj80406808 *actor; u32 id; Obj80406808 *obj; void *resource; void *part; void *q; void *p;
+s32 value,key; T_fn_80198E78_released *released; SlgFreeCursorUnit *actor; u32 id; SlgFreeCursorUnit *obj; void *resource; void *part; void *q; void *p;
 ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
 arg0->f10=SlgUnitStateProtect_vtbl;arg0->f34=&SlgUnitStateProtect_vtbl[14];
 arg0->f0 = 0x434B5441;arg0->f68 = 0;
 value=gSlgFlag->f288;
-arg0->f68=(Obj80406808 *)SlgUnits_FindByCharId(gSlgWork->f64,value,0);
+arg0->f68=(SlgFreeCursorUnit *)SlgUnits_FindByCharId(gSlgWork->f64,value,0);
 key=value*16+7;
 ScrReadFlag(&a,1,key);
 if(a.type==0)value=a.value.i;else if(a.type==1)value=(s32)a.value.f;else value=0;
@@ -164,24 +164,24 @@ if(!lbl_8056FF6C)gSlgFlag->f298++;
 }else if(!lbl_8056FF6C)gSlgFlag->f28--;
 resource=(void *)arg0->f4C->f4BC->f3C;
 p=(void*)GnkNew(0x7C);
-if(p){part=fn_800BE474(resource,2);p=GnuGro3_ctor(p,fn_800BE474(resource,0),part);}
+if(p){part=GnuChunk_GetChild(resource,2);p=GnuGro3_ctor(p,GnuChunk_GetChild(resource,0),part);}
 arg0->f4C->f228 = p;
 q=(void*)AbkNew(0x3C);
-if(q)q=AbkData_ctor(q,fn_800BE474(resource,1));
+if(q)q=AbkData_ctor(q,GnuChunk_GetChild(resource,1));
 arg0->f4C->f234 = q;
-part=fn_800BE474(resource,3);
+part=GnuChunk_GetChild(resource,3);
 AbkLoadResource((s32)arg0->f4C->f234,(s32)part,0);
-while(!fn_800B065C((s32)arg0->f4C->f228))OSSleepTicks((u32)(*(u32*)0x800000F8/4)/1000000);
-while(!fn_80020690((s32)arg0->f4C->f234,(s32)fn_800BE474(resource,3),1))OSSleepTicks((u32)(*(u32*)0x800000F8/4)/1000000);
-obj=arg0->f4C;fn_800B43DC(obj->f21C,4,obj->f228);
-obj=arg0->f4C;fn_800B4614(obj->f21C,4,obj->f234);
+while(!GnuGro3_IsReady((s32)arg0->f4C->f228))OSSleepTicks((u32)(*(u32*)0x800000F8/4)/1000000);
+while(!AbkData_IsResourceReady((s32)arg0->f4C->f234,(s32)GnuChunk_GetChild(resource,3),1))OSSleepTicks((u32)(*(u32*)0x800000F8/4)/1000000);
+obj=arg0->f4C;GnuMdlInfo_AttachGro3(obj->f21C,4,obj->f228);
+obj=arg0->f4C;GnuMdlInfo_AttachData(obj->f21C,4,obj->f234);
 actor=arg0->f4C;
 arg0->f60 = actor->f454;
 id=arg0->f68->f454;
 if(actor->f454!=id){
 fn_801C16CC((Obj80406E20V*)actor,id);
 }
-fn_801B41DC(arg0->f4C,0x283C);return arg0;
+SlgUnit_PauseAbk(arg0->f4C,0x283C);return arg0;
 }
 
 void fn_801BD2D4(void *);
@@ -190,8 +190,8 @@ void SlgUnitStateProtect_Kill(SlgUnitStateProtect *arg0) {
     DelObj4 *owned4;
 
     Actor_fn_801B3A84(arg0->f4C, arg0->f64);
-    fn_800B4568(arg0->f4C->f21C, 4);
-    fn_800B469C(arg0->f4C->f21C, 4);
+    GnuMdlInfo_DetachGro3(arg0->f4C->f21C, 4);
+    GnuMdlInfo_DetachData(arg0->f4C->f21C, 4);
     owned = (Obj803DFE00V *)arg0->f4C->f228;
     if (owned != NULL) {
         delete owned;
@@ -206,23 +206,23 @@ void SlgUnitStateProtect_Kill(SlgUnitStateProtect *arg0) {
     ((void (*)(void *)) SlgUnitStateBase_Kill)(arg0);
 }
 
-void fn_8019927C(SlgUnitStateProtect *arg0) {
+void SlgUnitStateProtect_Slot4C(SlgUnitStateProtect *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
-    Obj80406808 *actor;
+    SlgFreeCursorUnit *actor;
     u32 count;
     u32 i;
-    Obj80406E20 *obj;
+    SlgUnit *obj;
 
     actor = arg0->f4C;
     if ((u32)arg0->f60 != actor->f454) {
         fn_801C16CC((Obj80406E20V *) actor, arg0->f60);
     }
-    fn_801B4214(arg0->f4C, 0x283C);
+    SlgUnit_ResumeAbk(arg0->f4C, 0x283C);
     arg0->f68->fB0 &= ~2;
     arg0->f4C->fB0 &= ~2;
     count = SlgUnits_CountByCharId(gSlgWork->f64, 0x1770);
     for (i = 0; i < count; i++) {
-        obj = (Obj80406E20 *)SlgUnits_FindByCharId(gSlgWork->f64, 0x1770, i);
+        obj = (SlgUnit *)SlgUnits_FindByCharId(gSlgWork->f64, 0x1770, i);
         if (obj != NULL && (obj->fAC & 2)) {
             obj->fB0 &= ~2;
         }
@@ -232,8 +232,8 @@ void fn_8019927C(SlgUnitStateProtect *arg0) {
 
 void SlgUnitStateProtect_Phase2Pre(SlgUnitStateProtect *arg0) {
     M2C_UNK IzTask_Phase2Pre();
-    Obj80406808 *src;
-    Obj80406808 *dst;
+    SlgFreeCursorUnit *src;
+    SlgFreeCursorUnit *dst;
 
     IzTask_Phase2Pre();
     if (!((s32)arg0->f48 & 3)) {
@@ -280,16 +280,16 @@ void SlgUnitStateProtect_Procedure(SlgUnitStateProtect *arg0,s32 arg1) {
  obj=(S801B3630 *)SlgUnit_FindFirstAbk(arg0->f4C,arg0->f64);
  if(obj) SlgUnitAbk_SetCallback(obj,(s32)fn_8019958C);
  p=(T_fn_80199420_p *)(gSlgMain?gSlgMain->f9C:NULL);
- fn_801A0C20(p->f48,0x1D,0,1,-1,0.0f);
+ SlgSound_Play(p->f48,0x1D,0,1,-1,0.0f);
  }
 }
 
 void fn_8019958C(S8019958C *arg0) {
     s32 SlgUnits_FindById(void *, s32);
     extern T_lbl_8056FFBC *gSlgWork;
-    Obj80406E20 *temp_r3;
+    SlgUnit *temp_r3;
 
-    temp_r3 = (Obj80406E20 *)SlgUnits_FindById(gSlgWork->f64, arg0->fF0);
+    temp_r3 = (SlgUnit *)SlgUnits_FindById(gSlgWork->f64, arg0->fF0);
     if (temp_r3 != 0) {
         temp_r3->fB0 &= ~2;
     }

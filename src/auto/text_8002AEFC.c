@@ -1,6 +1,6 @@
 /* Functions from 0x8002AEFC to 0x8002C5A8, a part of text_8002AEFC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
+#include "cls/AbkAction.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_Obj803E55E0_2C: what AbkAction352.f2C points to (struct conversion, step 5) */
 #define T_Obj803E55E0_2C_MEMBERS \
@@ -121,7 +121,7 @@ M2C_UNK HyEnv_PushAttr(void*);
 M2C_UNK HyEnv_PopAttr(void*);
 void HyScreen_Project(s32,s32,s32,f32*,f32*);
 M2C_UNK HyScreen_GetCenter(s32,f32*,f32*);
-M2C_UNK fn_8036ED10(s32,f32*,f32*);
+M2C_UNK HyScreen_GetViewportSize(s32,f32*,f32*);
 M2C_UNK HyCamera_GetPosition(s32,f32*);
 
 M2C_UNK IzVec_Sub(void*,void*,void*);
@@ -130,11 +130,11 @@ f32 IzVec_Length(void*);
 u32 IzTexInfo_GetWidth(void*);
 u32 IzTexInfo_GetHeight(void*);
 M2C_UNK HyEnv_SetMatrix(void*,void*);
-M2C_UNK fn_803629A8(void*,s32,s32);
+M2C_UNK HyEnv_SetDrawTextureIndexed(void*,s32,s32);
 M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 M2C_UNK HyEnv_CommitAttr(void*);
 M2C_UNK IzMtx_Identity(void*);
-M2C_UNK IzMtx_SetIdentity(),IzMtx_CopyRot(),IzMtx_MultVecRot(),fn_80362420(),fn_80362408();
+M2C_UNK IzMtx_SetIdentity(),IzMtx_CopyRot(),IzMtx_MultVecRot(),HyDrawTexPolysEx(),HyDrawColorPolysEx();
 f32 HyScreen_GetWidth(),HyScreen_GetHeight();
 
 static inline u32 PackColor8002B424(f32 scale, const f32 *c) {
@@ -155,7 +155,7 @@ static inline void SetQuad8002B424(QuadVertex8001D424 *v, f32 x0, f32 y0, f32 x1
     v[3].x=x1;v[3].y=y1;v[3].z=lbl_805710A8[0];v[3].u=lbl_805710AC[0];v[3].v=lbl_805710AC[0];v[3].color=color;
 }
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -298,10 +298,10 @@ void *AbkAction613_dtor(AbkAction613 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f4 = AbkAction613_vtbl;
         if (arg0->fBC != 0) {
-            IzHeap_Free(lbl_8056FDA0, arg0->fBC, 0);
+            IzHeap_Free(gAbkWorkHeap, arg0->fBC, 0);
         }
         if (arg0->fC0 != 0) {
-            IzHeap_Free(lbl_8056FDA0, arg0->fC0, 0);
+            IzHeap_Free(gAbkWorkHeap, arg0->fC0, 0);
         }
         if (arg0->f30 != 0) {
             arg0->f30 = 0;
@@ -346,9 +346,9 @@ void AbkAction613_CalcEnter(AbkAction613 *arg0) {
  arg0->fA8=__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7);
  arg0->f30=fn_800241D8(arg0->f28);
  arg0->fB4=ReadSwapF32(&arg0->f2C->f8);
- arg0->fBC=IzHeap_Alloc(lbl_8056FDA0,arg0->fA8*16,0);
+ arg0->fBC=IzHeap_Alloc(gAbkWorkHeap,arg0->fA8*16,0);
  if(arg0->fBC) {
- arg0->fC0=IzHeap_Alloc(lbl_8056FDA0,arg0->fA8*4,0);
+ arg0->fC0=IzHeap_Alloc(gAbkWorkHeap,arg0->fA8*4,0);
  if(arg0->fC0) {
  for(i=0;i<arg0->fA8;i++) {
  self = (T_8002AEFC_11 *)arg0->f2C->f24->f4[i];
@@ -427,7 +427,7 @@ M2C_UNK HyEnv_PushAttr(void*);
 M2C_UNK HyEnv_PopAttr(void*);
 void HyScreen_Project(s32,s32,s32,f32*,f32*);
 M2C_UNK HyScreen_GetCenter(s32,f32*,f32*);
-M2C_UNK fn_8036ED10(s32,f32*,f32*);
+M2C_UNK HyScreen_GetViewportSize(s32,f32*,f32*);
 M2C_UNK HyCamera_GetPosition(s32,f32*);
 void IzVec_Normalize(s32,s32);
 M2C_UNK IzVec_Sub(void*,void*,void*);
@@ -436,11 +436,11 @@ f32 IzVec_Length(void*);
 u32 IzTexInfo_GetWidth(void*);
 u32 IzTexInfo_GetHeight(void*);
 M2C_UNK HyEnv_SetMatrix(void*,void*);
-M2C_UNK fn_803629A8(void*,s32,s32);
+M2C_UNK HyEnv_SetDrawTextureIndexed(void*,s32,s32);
 M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 M2C_UNK HyEnv_CommitAttr(void*);
 M2C_UNK IzMtx_Identity(void*);
-M2C_UNK IzMtx_SetIdentity(),IzMtx_CopyRot(),IzMtx_MultVecRot(),fn_80362420(),fn_80362408();
+M2C_UNK IzMtx_SetIdentity(),IzMtx_CopyRot(),IzMtx_MultVecRot(),HyDrawTexPolysEx(),HyDrawColorPolysEx();
 f32 HyScreen_GetWidth(),HyScreen_GetHeight();
     f32 matrix[12], rotation[12], screen[16], temp[4], delta[4], origin[4], view[4], color[4], translate[4];
     f32 cx,cy,x,y,sx,sy, radius,px,py,width,height,cameraWidth,distance,totalDistance,falloff;
@@ -467,7 +467,7 @@ f32 HyScreen_GetWidth(),HyScreen_GetHeight();
 
     HyScreen_Project(camera,(s32)matrix,(s32)&arg0->f94,&x,&y);
     HyScreen_GetCenter(camera,&cx,&cy);
-    fn_8036ED10(camera,&sx,&sy);
+    HyScreen_GetViewportSize(camera,&sx,&sy);
     cameraWidth=HyScreen_GetWidth(camera);radius=cameraWidth*lbl_805710B0[0];
     HyCamera_GetPosition(context->f24,origin);
     c=(f32*)arg0->f28;
@@ -556,10 +556,10 @@ arg0->f4C/=sx;arg0->f50/=sy;
 arg0->f64/=sx;arg0->f68/=sy;
 arg0->f7C/=sx;arg0->f80/=sy;
 
-fn_803629A8(context,arg0->f30,arg0->fAC);
+HyEnv_SetDrawTextureIndexed(context,arg0->f30,arg0->fAC);
 translate[2]=arg0->fB4;translate[0]=lbl_805710A8[0];translate[1]=lbl_805710A8[0];translate[3]=lbl_805710AC[0];
 { s32 m=HyEnv_GetMatrix(gHyCurrentEnv); IzMtx_CopyTranslate(m,m,(s32)translate); }
-fn_80362420(&arg0->f34,4,4,1);
+HyDrawTexPolysEx(&arg0->f34,4,4,1);
 entry=arg0->fA4;
 d=SwapF32p_8004747C(&entry->fC);
 if(d>=lbl_805710A8[0] && arg0->fB8>=d)
@@ -576,7 +576,7 @@ screen[0]=lbl_805710A8[0];screen[1]=lbl_805710A8[0];screen[2]=lbl_805710A8[0];((
 screen[4]=lbl_805710A8[0];screen[5]=height;screen[6]=lbl_805710A8[0];((u32*)screen)[7]=packed;
 screen[8]=width;screen[9]=lbl_805710A8[0];screen[10]=lbl_805710A8[0];((u32*)screen)[11]=packed;
 screen[12]=width;screen[13]=height;screen[14]=lbl_805710A8[0];((u32*)screen)[15]=packed;
-fn_80362408(screen,4,4,1);HyEnv_PopMatrix(context);HyEnv_CommitAttr(context);context->f120->f4C=saved;HyEnv_PopAttr(context);
+HyDrawColorPolysEx(screen,4,4,1);HyEnv_PopMatrix(context);HyEnv_CommitAttr(context);context->f120->f4C=saved;HyEnv_PopAttr(context);
 }
 
 void AbkAction613_CalcHold(AbkAction613 *arg0) {

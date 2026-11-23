@@ -4,12 +4,12 @@
 extern "C" {
 void IzCurve_EvalChannels(void *, void *, f32, f32);
 /* structs of this unit (struct conversion, hgen) */
-/* S8038DC78: first parameter of fn_8038DC78 */
+/* S8038DC78: first parameter of HyMotionData_Load */
 #define S8038DC78_MEMBERS \
     u8 p0[0x4]; \
     void *f4;
 typedef struct S8038DC78 { S8038DC78_MEMBERS } S8038DC78;
-/* S8038DE78: first parameter of fn_8038DE78 */
+/* S8038DE78: first parameter of HyMotionData_Release */
 #define S8038DE78_MEMBERS \
     s32 f0; \
     s32 f4;
@@ -68,7 +68,7 @@ typedef struct T_fn_8038DC78_chunk {
     u16 fC;
 } T_fn_8038DC78_chunk;
 
-s32 fn_8038DC78(S8038DC78 *arg0, u8 *arg1) {
+s32 HyMotionData_Load(S8038DC78 *arg0, u8 *arg1) {
 s32 IzChunk_GetMagic(s32 *);
 u8 *IzChunk_GetData(u8 *);
 void IzChunk_Relocate(u8 *,s32);
@@ -126,14 +126,14 @@ HyReportError(3,7); return 0;
 }
 #pragma pop
 
-void fn_8038DE78(S8038DE78 *arg0) {
+void HyMotionData_Release(S8038DE78 *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 inputCount, f32 arg4) {
+M2C_UNK IzMotion_EvalNodes(s32 output, void *const *arg1, void *const *arg2, s32 inputCount, f32 arg4) {
  void IzStdMemcpy(void *, void *, s32);
  
  void IzQuat_FromEuler(f32 *,f32 *);
@@ -172,7 +172,7 @@ M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 inputC
  }
 }
 
-s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
+s32 IzMotion_EvalNode(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
     
     void IzQuat_FromEuler(f32 *, f32 *);
 
@@ -201,7 +201,7 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
     return 1;
 }
 
-void fn_8038E078(f32 * __restrict out, const f32 * __restrict a, const f32 * __restrict b, s32 count, f32 t) {
+void IzMotion_BlendNodes(f32 * __restrict out, const f32 * __restrict a, const f32 * __restrict b, s32 count, f32 t) {
  
  f32 s;
  if(t>1.0f) t=1.0f; else if(t<0.0f) t=0.0f;

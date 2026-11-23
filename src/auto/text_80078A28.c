@@ -61,7 +61,7 @@ typedef struct Pair82114 { s32 hi, lo; } Pair82114;
 
 void *MrsMosaic_ctor(MrsMosaic *arg0, M2C_UNK arg1) {
     void MrsUnit_ctor(void *, M2C_UNK, s32);
-    s32 fn_8000FD20(void);
+    s32 GnkEnvGetLastIndex(void);
 
     MrsUnit_ctor(arg0, arg1, 0x11D);
     arg0->f10 = MrsMosaic_vtbl;
@@ -70,19 +70,19 @@ void *MrsMosaic_ctor(MrsMosaic *arg0, M2C_UNK arg1) {
     arg0->fA4 = 0.0f;
     arg0->fA8 = 0.0f;
     arg0->fAC = 0.0f;
-    arg0->f94 = fn_8000FD20();
+    arg0->f94 = GnkEnvGetLastIndex();
     arg0->f98 = 0;
     return arg0;
 }
 
 void *MrsMosaic_dtor(MrsMosaic *arg0, s32 arg1) {
     M2C_UNK GnkTask_Delete(void *);
-    void fn_80078B00(MrsMosaic *, f32);
+    void MrsMosaic_SetLevel(MrsMosaic *, f32);
     M2C_UNK MrsUnit_dtor(void *, M2C_UNK);
 
     if (arg0 != NULL) {
         arg0->f10 = MrsMosaic_vtbl;
-        fn_80078B00(arg0, 0.0f);
+        MrsMosaic_SetLevel(arg0, 0.0f);
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -91,15 +91,15 @@ void *MrsMosaic_dtor(MrsMosaic *arg0, s32 arg1) {
     return arg0;
 }
 
-/* `(f32)(double)x < 1.0f` here and in fn_80078C18: the target rounds the value (frsp) before the compare; a plain
+/* `(f32)(double)x < 1.0f` here and in MrsMosaic_FadeTo: the target rounds the value (frsp) before the compare; a plain
    compare leaves that instruction out. */
-void fn_80078B00(MrsMosaic *arg0, f32 value) {
-M2C_UNK fn_8007E92C(void *, M2C_UNK, f32, f32);
-M2C_UNK fn_8007EBE0(void *);
+void MrsMosaic_SetLevel(MrsMosaic *arg0, f32 value) {
+M2C_UNK MrsRender_Start(void *, M2C_UNK, f32, f32);
+M2C_UNK MrsRender_Stop(void *);
 void *MrsGetUnit(M2C_UNK);
 
 s32 flag;
-void *a; Obj803DFE00 *b;
+void *a; GnkTask *b;
 a=MrsGetUnit(0x11C); b=MrsGetUnit(0x105);
 if(a) {
 if(value>255.0f) value=255.0f;
@@ -107,18 +107,18 @@ if(value<0.0f) value=0.0f;
 arg0->f9C=value;
 flag=arg0->f4&0x4000;
 if(flag && (f32)(double)value<1.0f) {
-fn_8007EBE0(a);
+MrsRender_Stop(a);
 b->f4&=~0x8000;
 arg0->f4&=~0x4000;
 } else if(!flag && arg0->f9C>=1.0f) {
-fn_8007E92C(a,1,256.0f,192.0f);
+MrsRender_Start(a,1,256.0f,192.0f);
 b->f4|=0x8000;
 arg0->f4|=0x4000;
 }
 }
 }
 
-void fn_80078C18(MrsMosaic *arg0, f32 value, f32 duration) {
+void MrsMosaic_FadeTo(MrsMosaic *arg0, f32 value, f32 duration) {
 
 f32 current=arg0->f9C;
 if(current>255.0f)current=255.0f;
@@ -134,15 +134,15 @@ arg0->f4|=0x8000;
 }
 
 void MrsMosaic_Phase2Pre(MrsMosaic *arg0) {
-    void fn_80078B00(MrsMosaic *, f32);
-    extern T_lbl_8043B210 lbl_8043B210;
+    void MrsMosaic_SetLevel(MrsMosaic *, f32);
+    extern T_lbl_8043B210 gGnkSequenceParam;
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f2;
     f32 temp_f3;
 
     if (arg0->f4 & 0x8000) {
-        temp_f2 = (f32) lbl_8043B210.f0 * lbl_8043B210.f44;
+        temp_f2 = (f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
         arg0->fAC = arg0->fAC + temp_f2;
         if (arg0->fAC > arg0->fA8) {
             arg0->fAC = arg0->fA8;
@@ -150,7 +150,7 @@ void MrsMosaic_Phase2Pre(MrsMosaic *arg0) {
         temp_f0 = arg0->fA0;
         temp_f1 = arg0->fA4;
         temp_f3 = arg0->fAC / arg0->fA8;
-        fn_80078B00(arg0, temp_f3 * (temp_f0 - temp_f1) + temp_f1);
+        MrsMosaic_SetLevel(arg0, temp_f3 * (temp_f0 - temp_f1) + temp_f1);
         if (arg0->fAC == arg0->fA8) {
             arg0->f4 = arg0->f4 & 0xFFFF7FFF;
         }
@@ -160,13 +160,13 @@ void MrsMosaic_Phase2Pre(MrsMosaic *arg0) {
 void MrsMosaic_Phase3Pre(MrsMosaic *arg0) {
     typedef struct { f32 v[24]; } Quad78D50;
     void *MrsGetUnit(M2C_UNK);
-    s32 fn_8007ECAC(void);
-    M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
-    M2C_UNK fn_800AEDE4(void *, s32);
-    M2C_UNK fn_800B3E2C(f32 *, s32);
-    M2C_UNK fn_80362428(void *, s32, s32);
+    s32 MrsRender_Render(void);
+    M2C_UNK GnuEnvChange_ctor(void *, s32, s32, s32, s32);
+    M2C_UNK GnuEnvChange_dtor(void *, s32);
+    M2C_UNK GnuGetScreenRect(f32 *, s32);
+    M2C_UNK HyDrawTexPoly(void *, s32, s32);
     M2C_UNK HyEnv_GetMatrix(void *);
-    M2C_UNK fn_80362998(void *, s32);
+    M2C_UNK HyEnv_SetDrawTexture(void *, s32);
     M2C_UNK HyEnv_CommitAttr(void *);
     M2C_UNK IzMtx_Identity(void);
     extern const u32 lbl_803B8558[24]; /* 4 vertices {x, y, z, u, v, colour} */
@@ -190,12 +190,12 @@ void MrsMosaic_Phase3Pre(MrsMosaic *arg0) {
     p->scale = scale;
     u = (p->width * scale) / (f32)p->texWidth;
     v = (p->height * p->scale) / (f32)p->texHeight;
-    tex = fn_8007ECAC();
+    tex = MrsRender_Render();
     if (tex != 0) {
-        fn_800AED0C(obj, arg0->f94, arg0->f98, 1, 1);
-        fn_800B3E2C(col, 0);
+        GnuEnvChange_ctor(obj, arg0->f94, arg0->f98, 1, 1);
+        GnuGetScreenRect(col, 0);
         gfx = gHyCurrentEnv;
-        fn_80362998(gfx, tex);
+        HyEnv_SetDrawTexture(gfx, tex);
         HyEnv_CommitAttr(gfx);
         gfx->f120->f4D &= 0xF8;
         HyEnv_GetMatrix(gHyCurrentEnv);
@@ -213,8 +213,8 @@ void MrsMosaic_Phase3Pre(MrsMosaic *arg0) {
         quad.v[19] = col[3];
         quad.v[21] = u;
         quad.v[22] = v;
-        fn_80362428(&quad, 4, 1);
-        fn_800AEDE4(obj, -1);
+        HyDrawTexPoly(&quad, 4, 1);
+        GnuEnvChange_dtor(obj, -1);
     }
 }
 
@@ -313,7 +313,7 @@ typedef struct {
     s32 unk4;
     void *unk8;
 } S3;
-extern S3 lbl_803E8830;
+extern S3 MrsMosaic_LoadHslPtmf;
 
 /* T8007943C_lbl_803E87C8: MrsMosaic_CommandTable, a record with two pointer-to-member slots filled by MrsMosaic_SInit */
 typedef struct T8007943C_lbl_803E87C8 {
@@ -328,7 +328,7 @@ extern T8007943C_lbl_803E87C8 MrsMosaic_CommandTable;
 void MrsMosaic_SInit(void) {
     extern S3 lbl_803C9750;
 
-    MrsMosaic_CommandTable.f8 = lbl_803E8830;
+    MrsMosaic_CommandTable.f8 = MrsMosaic_LoadHslPtmf;
     MrsMosaic_CommandTable.f1C = lbl_803C9750;
 }
 
@@ -359,7 +359,7 @@ void *MrsMosaic_vtbl[16] = {
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill, &MrsMosaic_SaveHsl, &MrsUnit_PrintStatus
 };
-S3 lbl_803E8830 = { 0, -1, &MrsMosaic_loadhsl };
+S3 MrsMosaic_LoadHslPtmf = { 0, -1, &MrsMosaic_loadhsl };
 
 const u32 lbl_803B8558[24] = {
     0, 0, 0, 0, 0, 0xFFFFFFFF, 0, 0,

@@ -1,7 +1,7 @@
 /* Functions from 0x80010514 to 0x80010CC0, a part of text_8000FAB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/S80010514.h"
 #include "cls/Obj803B34A0.h"
 #include "cls/S80362C34.h"
@@ -27,14 +27,14 @@ struct Pool_lbl_803B4040 {
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S80010204: first parameter of fn_8001026C */
+/* S80010204: first parameter of GnkEnvManager_Clear */
 #define S80010204_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     s32 f8; \
     s32 fC;
 typedef struct S80010204 { S80010204_MEMBERS } S80010204;
-/* S80010348: first parameter of fn_80010348 */
+/* S80010348: first parameter of GnkEnvManager_GetCurrent */
 #define S80010348_MEMBERS \
     u8 p0[0x14]; \
     s32 f14;
@@ -52,22 +52,22 @@ typedef struct S8001039C { S8001039C_MEMBERS } S8001039C;
     s32 *fC; \
     s32 f10;
 typedef struct S80010404 { S80010404_MEMBERS } S80010404;
-/* S80010468: first parameter of fn_80010468 */
+/* S80010468: first parameter of GnkEnvManager_SetEnable */
 #define S80010468_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
 typedef struct S80010468 { S80010468_MEMBERS } S80010468;
-/* S80010500: first parameter of fn_80010500 */
+/* S80010500: first parameter of GnkEnvManager_GetLastIndex */
 #define S80010500_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S80010500 { S80010500_MEMBERS } S80010500;
-/* S8001050C: first parameter of fn_8001050C */
+/* S8001050C: first parameter of GnkEnvManager_IsLastOnly */
 #define S8001050C_MEMBERS \
     u8 p0[0x18]; \
     s32 f18;
 typedef struct S8001050C { S8001050C_MEMBERS } S8001050C;
-/* Obj803DFC40: vtable GnkFirstRead_vtbl (auto/text_8000FAB4.c); ctor/dtor GnkFirstRead_ctor; alloc size 0x40; base Obj803DFE00 */
+/* Obj803DFC40: vtable GnkFirstRead_vtbl (auto/text_8000FAB4.c); ctor/dtor GnkFirstRead_ctor; alloc size 0x40; base GnkTask */
 #define Obj803DFC40_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -99,7 +99,7 @@ s32 GnkNew(s32);
 
 extern s32 gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 extern const u32 lbl_803B3E58[4];
 
@@ -134,38 +134,38 @@ s32 GnkEnvInit(void);
 void GnkEnvRelease(void);
 void GnkEnvRelease(void);
 
-s32 fn_8000FB90(s32 arg0);
+s32 GnkEnvSelect(s32 arg0);
 
-s32 fn_8000FBB0(s32 arg0);
+s32 GnkEnvGet(s32 arg0);
 
-s32 fn_8000FBD0(void);
+s32 GnkEnvGetLast(void);
 
-s32 fn_8000FC10(void);
+s32 GnkEnvGetCount(void);
 
 s32 GnkEnvPush(void);
 
 s32 GnkEnvPop(void);
 
-void fn_8000FC58(s32 arg0, s32 arg1);
+void GnkEnvSetEnable(s32 arg0, s32 arg1);
 
-s32 fn_8000FC7C(s32 arg0);
+s32 GnkEnvIsEnabled(s32 arg0);
 
-void fn_8000FC9C(s32 arg0, s32 arg1);
+void GnkEnvSetDrawArg(s32 arg0, s32 arg1);
 
-s32 fn_8000FCC0(s32 arg0);
+s32 GnkEnvGetDrawArg(s32 arg0);
 
-s32 fn_8000FCE0(void);
+s32 GnkEnvGetCurrent(void);
 
-void fn_8000FCF8(void);
+void GnkEnvSelectLast(void);
 
-void fn_8000FD0C(void);
-void fn_8000FD0C(void);
+void GnkEnvSelectFirst(void);
+void GnkEnvSelectFirst(void);
 
-s32 fn_8000FD20(void);
+s32 GnkEnvGetLastIndex(void);
 
-s32 fn_8000FD38(void);
+s32 GnkEnvIsLastOnly(void);
 
-s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 GnkEnvEntry_Init(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 s32 GnkEnvManager_Init(s32 arg0, void *input, s32 arg2);
 s32 GnkEnvManager_Init(s32 arg0, void *input, s32 arg2);
@@ -173,20 +173,20 @@ s32 GnkEnvManager_Init(s32 arg0, void *input, s32 arg2);
 M2C_UNK GnkEnvManager_Release(void *arg0, s32 arg1);
 M2C_UNK GnkEnvManager_Release(void *arg0, s32 arg1);
 
-void fn_8001026C(S80010204 *arg0);
-void fn_8001026C(S80010204 *arg0);
+void GnkEnvManager_Clear(S80010204 *arg0);
+void GnkEnvManager_Clear(S80010204 *arg0);
 
-s32 fn_8001030C(void *arg0, s32 arg1);
-s32 fn_8001030C(void *arg0, s32 arg1);
+s32 GnkEnvManager_Select(void *arg0, s32 arg1);
+s32 GnkEnvManager_Select(void *arg0, s32 arg1);
 
-s32 fn_80010348(S80010348 *arg0);
-s32 fn_80010348(S80010348 *arg0);
+s32 GnkEnvManager_GetCurrent(S80010348 *arg0);
+s32 GnkEnvManager_GetCurrent(S80010348 *arg0);
 
-s32 fn_80010350(Obj803DFC40 *arg0, s32 arg1);
-s32 fn_80010350(Obj803DFC40 *arg0, s32 arg1);
+s32 GnkEnvManager_GetEnv(Obj803DFC40 *arg0, s32 arg1);
+s32 GnkEnvManager_GetEnv(Obj803DFC40 *arg0, s32 arg1);
 
-s32 fn_80010380(Obj803DFC40 *arg0);
-s32 fn_80010380(Obj803DFC40 *arg0);
+s32 GnkEnvManager_GetCount(Obj803DFC40 *arg0);
+s32 GnkEnvManager_GetCount(Obj803DFC40 *arg0);
 
 s32 GnkEnvManager_Push(S8001039C *arg0);
 s32 GnkEnvManager_Push(S8001039C *arg0);
@@ -194,29 +194,29 @@ s32 GnkEnvManager_Push(S8001039C *arg0);
 s32 GnkEnvManager_Pop(S80010404 *arg0);
 s32 GnkEnvManager_Pop(S80010404 *arg0);
 
-void fn_80010468(S80010468 *arg0, s32 arg1, s32 arg2);
-void fn_80010468(S80010468 *arg0, s32 arg1, s32 arg2);
+void GnkEnvManager_SetEnable(S80010468 *arg0, s32 arg1, s32 arg2);
+void GnkEnvManager_SetEnable(S80010468 *arg0, s32 arg1, s32 arg2);
 
-s32 fn_8001047C(S80010468 *arg0, s32 arg1);
-s32 fn_8001047C(S80010468 *arg0, s32 arg1);
+s32 GnkEnvManager_IsEnabled(S80010468 *arg0, s32 arg1);
+s32 GnkEnvManager_IsEnabled(S80010468 *arg0, s32 arg1);
 
-void fn_80010490(S80010468 *arg0, s32 arg1, s32 arg2);
-void fn_80010490(S80010468 *arg0, s32 arg1, s32 arg2);
+void GnkEnvManager_SetDrawArg(S80010468 *arg0, s32 arg1, s32 arg2);
+void GnkEnvManager_SetDrawArg(S80010468 *arg0, s32 arg1, s32 arg2);
 
-s32 fn_800104A4(S80010468 *arg0, s32 arg1);
-s32 fn_800104A4(S80010468 *arg0, s32 arg1);
+s32 GnkEnvManager_GetDrawArg(S80010468 *arg0, s32 arg1);
+s32 GnkEnvManager_GetDrawArg(S80010468 *arg0, s32 arg1);
 
-void fn_800104B8(Obj803DFC40 *arg0);
-void fn_800104B8(Obj803DFC40 *arg0);
+void GnkEnvManager_SelectLast(Obj803DFC40 *arg0);
+void GnkEnvManager_SelectLast(Obj803DFC40 *arg0);
 
-void fn_800104DC(Obj803DFC40 *arg0);
-void fn_800104DC(Obj803DFC40 *arg0);
+void GnkEnvManager_SelectFirst(Obj803DFC40 *arg0);
+void GnkEnvManager_SelectFirst(Obj803DFC40 *arg0);
 
-s32 fn_80010500(S80010500 *arg0);
-s32 fn_80010500(S80010500 *arg0);
+s32 GnkEnvManager_GetLastIndex(S80010500 *arg0);
+s32 GnkEnvManager_GetLastIndex(S80010500 *arg0);
 
-s32 fn_8001050C(S8001050C *arg0);
-s32 fn_8001050C(S8001050C *arg0);
+s32 GnkEnvManager_IsLastOnly(S8001050C *arg0);
+s32 GnkEnvManager_IsLastOnly(S8001050C *arg0);
 
 s32 GnkFileInit(const S80010514 *arg0);
 s32 GnkFileInit(const S80010514 *arg0) {
@@ -284,16 +284,16 @@ void GnkFileRelease(void) {
     IzAdxFinish();
 }
 
-void fn_800106AC(void);
-void fn_800106AC(void) {
+void GnkFileUpdate(void);
+void GnkFileUpdate(void) {
     M2C_UNK IzFileServer_Update();
     IzFileServer_Update();
 }
 
 void fn_800106B0(void);
 void fn_800106B0(void) {
-    M2C_UNK fn_80375E78();
-    fn_80375E78();
+    M2C_UNK IzAdxUpdate();
+    IzAdxUpdate();
 }
 
 void fn_800106B4(void);
@@ -416,7 +416,7 @@ void GnkFirstRead_Phase2Pre(Obj803DFC40 *arg0) {
     M2C_UNK GnkErrorf(void *, ...);
     void *IzFile_ctor(void *, char *, s32, s32);
     M2C_UNK IzFile_Read(void *, s32, s32, s32);
-    void *fn_800BE474(s32, s32);
+    void *GnuChunk_GetChild(s32, s32);
     M2C_UNK IzMemCopy(void *, void *, s32);
     extern struct Pool_lbl_803B4040 lbl_803B4040;
     extern s32 lbl_8056FCA4;
@@ -475,7 +475,7 @@ void GnkFirstRead_Phase2Pre(Obj803DFC40 *arg0) {
         } else {
             base = GnkMemMapGetAddr(1);
             for (i = 0; entry[0]; entry += 2, i++) {
-                hdr = (T_fn_800109EC_hdr *)(fn_800BE474(base, i));
+                hdr = (T_fn_800109EC_hdr *)(GnuChunk_GetChild(base, i));
                 if (hdr) {
                     size = hdr->f4;
                     size = ((size << 8) & 0xFF0000) | (size << 24) | ((size >> 8) & 0xFF00) | ((size >> 24) & 0xFF);
@@ -524,12 +524,12 @@ s32 GnkMainHeapAlloc(s32 arg0, s32 arg1);
 void GnkMainHeapFree(s32 arg0, s32 arg1);
 
 extern s32 gGnkRootTask;
-extern s32 lbl_8056FD10;
+extern s32 gGnkTaskSystem;
 extern char lbl_803B72F0[];
 
 s32 GnkGetSystemParam(void);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 extern u8 GnkSystemMonitor_vtbl[];
 extern void *gGnkSystemMonitor;
@@ -545,11 +545,11 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-void fn_8036ECC4(void *,f32,f32);
+void HyScreen_SetViewportPos(void *,f32,f32);
 
 void HyScreen_SetScale(void *, f32, f32);
 
-void fn_8036ED04(void *, f32, f32);
+void HyScreen_SetViewportSize(void *, f32, f32);
 
 void HyScreen_SetCenter(void *, f32, f32);
 

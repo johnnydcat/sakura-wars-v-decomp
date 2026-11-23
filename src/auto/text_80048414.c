@@ -63,7 +63,7 @@ struct T_fn_80048578_obj { T_fn_80048578_obj_MEMBERS };
 struct T_80048414_2 { T_80048414_2_MEMBERS };
 extern void *AbkAction48_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -113,12 +113,12 @@ s32 fn_80022D84(void *arg0);
 
 f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
-f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
+f32 AbkCalcEase(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
 void AbkAction_AddParam(void);
 
 M2C_UNK AbkAction48_ctor(AbkAction48 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    s32 fn_80048934(AbkAction48 *);
+    s32 AbkAction48_LoadKey(AbkAction48 *);
 
     u32 raw;
 
@@ -136,7 +136,7 @@ M2C_UNK AbkAction48_ctor(AbkAction48 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
     arg0->f60 = 0;
     arg0->f6C = 0.0f;
     arg0->f64 = (struct T_Obj803E6278_64 *)0;
-    fn_80048934(arg0);
+    AbkAction48_LoadKey(arg0);
     return (M2C_UNK) arg0;
 }
 
@@ -217,8 +217,8 @@ void AbkAction48_CalcEnter(AbkAction48 *arg0) {
 }
 
 void AbkAction48_CalcUpdate(AbkAction48 *arg0,f32 dt) {
-s32 fn_80048934(AbkAction48 *);
-f32 fn_800232F0(void *,s32,s32,f32,f32,f32);
+s32 AbkAction48_LoadKey(AbkAction48 *);
+f32 AbkCalcEase(void *,s32,s32,f32,f32,f32);
 M2C_UNK IzVec_Lerp();
 
 u32 u0; f32 v0;
@@ -247,7 +247,7 @@ index=arg0->f60;
 if(index==ABDA_SWAP32(count)-1) arg0->f60=0;
 else arg0->f60=index+1;
 }
-changed|=fn_80048934(arg0);
+changed|=AbkAction48_LoadKey(arg0);
 if(initial==arg0->f60 && !changed) {
 arg0->f0|=0x40000000;
 return;
@@ -271,7 +271,7 @@ mode=arg0->f64->f18;
 v2=rawf; index=__lwbrx(&v2,0); u2=index; duration=*(f32*)&u2;
 v1=rawf; u1=__lwbrx(&v1,0);
 raw=arg0->f64->fC;
-t=fn_800232F0(arg0,ABDA_SWAP32(raw),ABDA_SWAP32(mode),*(f32*)&u1-remain,duration,curve);
+t=AbkCalcEase(arg0,ABDA_SWAP32(raw),ABDA_SWAP32(mode),*(f32*)&u1-remain,duration,curve);
 IzVec_Lerp(&arg0->f30,&arg0->f40,&arg0->f50,t);
 }
 }
@@ -291,8 +291,8 @@ if ((flags&0x40000000) || !(flags&0x10000000)) return;
 IzMtx_CopyScale(arg1,arg1,&arg0->f30);
 }
 
-s32 fn_80048934(AbkAction48 *arg0);
-s32 fn_80048934(AbkAction48 *arg0) {
+s32 AbkAction48_LoadKey(AbkAction48 *arg0);
+s32 AbkAction48_LoadKey(AbkAction48 *arg0) {
 
     T_Obj803E6278_2C *data;
     T_T_Obj803E6278_2C_0 *header;
@@ -335,7 +335,7 @@ return;
  if((((raw>>24)|((raw>>8)&0xFF00)) | ((raw<<24)|((raw<<8)&0xFF0000)))>=(((count>>24)|((count>>8)&0xFF00)) | ((count<<24)|((count<<8)&0xFF0000))))return;
  arg0->f60=(((raw>>24)|((raw>>8)&0xFF00)) | ((raw<<24)|((raw<<8)&0xFF0000)));
  { f32 w,z,y,x; x=arg0->f30; y=arg0->f34; z=arg0->f38; w=arg0->f3C; arg0->f50=x; arg0->f54=y; arg0->f58=z; arg0->f5C=w; }
- fn_80048934(arg0);
+ AbkAction48_LoadKey(arg0);
  return;
  from_argument:
  if(arg2<0)return;
@@ -343,7 +343,7 @@ return;
  if((u32)arg2>=(((count>>24)|((count>>8)&0xFF00)) | ((count<<24)|((count<<8)&0xFF0000))))return;
  arg0->f60=arg2;
  { f32 w,z,y,x; x=arg0->f30; y=arg0->f34; z=arg0->f38; w=arg0->f3C; arg0->f50=x; arg0->f54=y; arg0->f58=z; arg0->f5C=w; }
- fn_80048934(arg0);
+ AbkAction48_LoadKey(arg0);
  return;
  }
 }

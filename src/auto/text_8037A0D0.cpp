@@ -1,7 +1,7 @@
 /* Functions from 0x8037A0D0 to 0x8037A490, a part of text_80379718.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/IzFile.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 typedef struct StrPool_803DA0D8 { u8 s0[28]; u8 s1C[27]; u8 s37[25]; u8 s50[56]; } StrPool_803DA0D8;
 
 extern "C" {
@@ -24,9 +24,9 @@ M2C_UNK IzWarning(void *, ...);
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_80570A64;
-extern s32 lbl_80570A68;
+extern s32 gIzAdxOpenCount;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 extern class StreamTarget;;
 typedef s32 (StreamTarget::*StreamMethod)();

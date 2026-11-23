@@ -1,6 +1,6 @@
 /* Functions from 0x80041D64 to 0x80042AF4, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
+#include "cls/AbkAction.h"
 #include "cls/S8039F67C.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
@@ -26,7 +26,7 @@ M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 
 void IzVec_Scale(void*,void*,f32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -107,12 +107,12 @@ void *AbkAction63_dtor(AbkAction63 *arg0, s32 arg1) {
     M2C_UNK IzHeap_Free(s32, s32, s32);
     M2C_UNK AbkAction_dtor(void *, s32);
     void AbkDelete();
-    extern s32 lbl_8056FDA0;
+    extern s32 gAbkWorkHeap;
 
     if (arg0 != NULL) {
         arg0->f4 = AbkAction63_vtbl;
         if ((s32)arg0->f78 != 0) {
-            IzHeap_Free(lbl_8056FDA0, (s32)arg0->f78, 0);
+            IzHeap_Free(gAbkWorkHeap, (s32)arg0->f78, 0);
         }
         AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -180,7 +180,7 @@ self->f70=SwapU32_80048E44(initial->fC->f0);
 closed=initial->f0;
 if ((!SwapU32_80048E44(closed) && self->f70<=1) || (SwapU32_80048E44(closed) && self->f70<=2)) return;
 if(SwapU32_80048E44(closed))self->f70++;
-self->f78 = (Obj803E5D78_pt *)(IzHeap_Alloc(lbl_8056FDA0,self->f70*24,0));
+self->f78 = (Obj803E5D78_pt *)(IzHeap_Alloc(gAbkWorkHeap,self->f70*24,0));
 if((void*)self->f78) {
 for(i=0;i<(s32)(cnt=self->f70);i++) {
 data.value=self->f2C;

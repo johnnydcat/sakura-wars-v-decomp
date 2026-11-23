@@ -2,7 +2,7 @@
 #include "common.h"
 typedef struct StrPool_803B3DD0 { char s0[35]; char s23[30]; char s41[23]; char s58[23]; char s6F[25]; } StrPool_803B3DD0;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 M2C_UNK GnkPrintf(const void *arg0, ...);
 
@@ -43,9 +43,9 @@ extern u32 gIzMem1Base;
 extern u32 gIzMem2Base;
 extern StrPool_803B3DD0 lbl_803B3DD0;
 
-void fn_80388BF0(s32,s32);
-void fn_803B0DFC(s32);
-void fn_80398640(s32);
+void IzScratch_Init(s32,s32);
+void MlSfdSetWorkArea(s32);
+void IzScreenFx_SetBuffer(s32);
 u32 i,a,b; s32 end; s32 offset; s32 base; s32 length;
 gGnkMemMap[3]=0x16BD000;
 for(i=0;i<22;i++) {if(!((s32(*)[2])gGnkMemMap)[i][1]) {GnkErrorf(lbl_803B3DD0.s0);return;}}
@@ -66,11 +66,11 @@ case 1:case 10:case 11:case 17:goto aligned;
 case 0:case 2:case 3:case 4:case 5:case 6:case 7:case 8:case 9:case 12:case 13:case 14:case 15:case 16:case 18:case 19:case 20:case 21:goto normal;
 }
 done:
-fn_80388BF0(GnkMemMapGetAddr(16),gGnkMemMap[33]-0x258000);
+IzScratch_Init(GnkMemMapGetAddr(16),gGnkMemMap[33]-0x258000);
 end=GnkMemMapGetSize(16);
 base=GnkMemMapGetAddr(16); length=end-0x130000; end=length+0x4000; end=base+end;
-fn_803B0DFC(end);
-fn_80398640(end-0x12C000);
+MlSfdSetWorkArea(end);
+IzScreenFx_SetBuffer(end-0x12C000);
 }
 #pragma pop
 

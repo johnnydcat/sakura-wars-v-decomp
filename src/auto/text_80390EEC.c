@@ -19,7 +19,7 @@ typedef struct { f32 x, y, z, w; } V4_EEC;
 /* Natural form (b13x): the copies are plain statements. mtx/in are const-pointee parameters, the camera is read
  * through a const view, so mwcc's scheduler issues all loads of a copy before its stores; the camera's trailing
  * 16-word member is ONE struct assignment (a single statement the hidden 100-instruction block split cannot cut). */
-s32 fn_80390EEC(f32 *p0, const Mtx34_EEC *arg1, const V4_EEC *in, u32 n, void *arg4) {
+s32 IzCull_ClassifyBox(f32 *p0, const Mtx34_EEC *arg1, const V4_EEC *in, u32 n, void *arg4) {
     M2C_UNK IzMtx_MultVec(f32 *, s32, f32 *);
 
     f32 reciprocal;
@@ -147,13 +147,13 @@ clipped:
     return 3;
 }
 
-void fn_8039317C(s32 arg0, s32 arg1, s32 arg2);
+void HyPrimList_AddSprites(s32 arg0, s32 arg1, s32 arg2);
 
 void fn_803914A0(s32 arg0, T_fn_803914A0_arg1 *arg1) {
-    fn_8039317C(arg0, arg1->f8, arg1->fC);
+    HyPrimList_AddSprites(arg0, arg1->f8, arg1->fC);
 }
 
-s32 fn_803914B0(s32 *arg0) {
+s32 IzParticle_CalcSize(s32 *arg0) {
     if (arg0 == NULL) {
         return 0;
     }

@@ -51,7 +51,7 @@ extern const f32 lbl_805714C8[1];
 #pragma explicit_zero_data on
 const f32 lbl_805714C8[1] = {0.0f};
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 

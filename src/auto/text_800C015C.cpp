@@ -1,12 +1,12 @@
 /* Functions from 0x800C015C to 0x800C0510, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803EC960: vtable lbl_803EC960 (auto/text_800C015C.c); ctor/dtor fn_800C015C; alloc size 0x94 */
-#define Obj803EC960_MEMBERS \
+/* GnuWipeColorFade: vtable GnuWipeColorFade_vtbl (auto/text_800C015C.c); ctor/dtor GnuWipeColorFade_ctor; alloc size 0x94 */
+#define GnuWipeColorFade_MEMBERS \
     u8 p0[0x10]; \
     void *f10; \
     u8 p14[0x20]; \
@@ -31,9 +31,9 @@ extern "C" {
     f32 f88; \
     f32 f8C; \
     u32 f90;
-typedef struct Obj803EC960 { Obj803EC960_MEMBERS } Obj803EC960;
+typedef struct GnuWipeColorFade { GnuWipeColorFade_MEMBERS } GnuWipeColorFade;
 /* pointee structs (pointer analysis, s58) */
-extern void *lbl_803EC960[];
+extern void *GnuWipeColorFade_vtbl[];
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -45,7 +45,7 @@ static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32
 typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
 static inline void ColorVertex_Set(ColorVertex *p,f32 x,f32 y,f32 z,u32 color) { p->x=x; p->y=y; p->z=z; p->color=color; }
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 M2C_UNK GnkTask_Delete(void *);
 
@@ -72,15 +72,15 @@ extern u8 lbl_803B9758[];
 
 M2C_UNK GnuWipe_NextState(void *arg0);
 
-void *fn_800C015C(Obj803EC960 *arg0) {
+void *GnuWipeColorFade_ctor(GnuWipeColorFade *arg0) {
     M2C_UNK GnuWipe_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
     ((M2C_UNK (*)(void))GnuWipe_ctor)();
-    arg0->f10 = lbl_803EC960;
+    arg0->f10 = GnuWipeColorFade_vtbl;
     return arg0;
 }
 
-void *fn_800C0198(void *arg0, s32 arg1) {
+void *GnuWipeColorFade_dtor(void *arg0, s32 arg1) {
     M2C_UNK GnuWipe_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
 
@@ -93,21 +93,21 @@ void *fn_800C0198(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800C01F0(Obj803EC960 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
+void GnuWipeColorFade_SetParam(GnuWipeColorFade *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
     arg0->f80 = farg0;
     arg0->f84 = farg1;
     arg0->f88 = farg2;
     arg0->f90 = arg1;
 }
 
-void fn_800C0204(void) {
+void GnuWipeColorFade_Prepare(void) {
     M2C_UNK GnuWipe_NextState(void *arg0);
     ((M2C_UNK (*)(void))GnuWipe_NextState)();
 }
 
-void fn_800C0208(Obj803EC960 *arg0) {
+void GnuWipeColorFade_Update(GnuWipeColorFade *arg0) {
 u32 __cvt_fp2unsigned(f32);
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 s32 state;
 u32 value,delta;
@@ -123,7 +123,7 @@ arg0->f7C=0;
 arg0->f8C=0.0f;
 arg0->f38=state+1;
 case 1:
-time=arg0->f8C+arg0->f60*((f32)lbl_8043B210.f0*lbl_8043B210.f44);
+time=arg0->f8C+arg0->f60*((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);
 arg0->f8C=time;
 if(time<arg0->f80) {
 value=__cvt_fp2unsigned(255.0f*(time/arg0->f80));
@@ -147,13 +147,13 @@ GnuWipe_NextState(arg0);
 }
 }
 
-void fn_800C0378(Obj803EC960 *arg0) {
+void GnuWipeColorFade_Draw(GnuWipeColorFade *arg0) {
 M2C_UNK HyPrim_Begin();
 M2C_UNK HyPrim_End();
-s32 fn_8036E4CC(s32,u32);
+s32 HyPrim_BeginPacket(s32,u32);
 M2C_UNK HyPrim_SetTexture(s32);
-M2C_UNK fn_8036E6F8(s32,s32,s32);
-void fn_8036E734(void*,s32,s32);
+M2C_UNK HyPrim_AddTexVerts(s32,s32,s32);
+void HyPrim_AddColorVerts(void*,s32,s32);
 QuadVertex tex[4];
 ColorVertex plain[4];
 u32 color;
@@ -162,24 +162,24 @@ HyPrim_Begin();
 if(arg0->f78>0) {
 color=(u32)arg0->f78<<24;
 color = (arg0->f90&0xffffff) | (color & 0xff000000);
-fn_8036E4CC(3,1); HyPrim_SetTexture(arg0->f34);
+HyPrim_BeginPacket(3,1); HyPrim_SetTexture(arg0->f34);
 QuadVertex_Set(&tex[0],arg0->f3C,arg0->f40,arg0->f4C,arg0->f50,arg0->f54,color);
 QuadVertex_Set(&tex[1],arg0->f3C,arg0->f48,arg0->f4C,arg0->f50,arg0->f5C,color);
 QuadVertex_Set(&tex[2],arg0->f44,arg0->f40,arg0->f4C,arg0->f58,arg0->f54,color);
 QuadVertex_Set(&tex[3],arg0->f44,arg0->f48,arg0->f4C,arg0->f58,arg0->f5C,color);
 
-fn_8036E6F8((s32)tex,4,4);
+HyPrim_AddTexVerts((s32)tex,4,4);
 }
 if(arg0->f7C>0) {
 color=(u32)arg0->f7C<<24;
 color = (arg0->f90&0xffffff) | (color & 0xff000000);
-fn_8036E4CC(4,1);
+HyPrim_BeginPacket(4,1);
 ColorVertex_Set(&plain[0],arg0->f3C,arg0->f40,arg0->f4C,color);
 ColorVertex_Set(&plain[1],arg0->f3C,arg0->f48,arg0->f4C,color);
 ColorVertex_Set(&plain[2],arg0->f44,arg0->f40,arg0->f4C,color);
 ColorVertex_Set(&plain[3],arg0->f44,arg0->f48,arg0->f4C,color);
 
-fn_8036E734(plain,4,4);
+HyPrim_AddColorVerts(plain,4,4);
 }
 HyPrim_End();
 }
@@ -195,12 +195,12 @@ void IzTask_Phase4Pre();
 void IzTask_Phase4Post();
 void IzTask_CanDelete();
 void IzTask_Slot30();
-void *lbl_803EC960[18] = {
-    0, 0, &fn_800C0198, &IzTask_Phase1Pre,
+void *GnuWipeColorFade_vtbl[18] = {
+    0, 0, &GnuWipeColorFade_dtor, &IzTask_Phase1Pre,
     &IzTask_Phase1Post, &GnuWipe_Phase2Pre, &IzTask_Phase2Post, &GnuWipe_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
-    &IzTask_Slot30, &IzTask_Kill, &fn_800C0204, &fn_800C0208,
-    &fn_800C0378, 0
+    &IzTask_Slot30, &IzTask_Kill, &GnuWipeColorFade_Prepare, &GnuWipeColorFade_Update,
+    &GnuWipeColorFade_Draw, 0
 };
 
 } /* extern "C" */

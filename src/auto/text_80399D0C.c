@@ -52,25 +52,25 @@ typedef struct Color4b {
     u8 a;
 } Color4b;
 
-void fn_8038D268(s32 arg0);
+void IzModel_DrawStatic(s32 arg0);
 
-M2C_UNK fn_8038D328(ObjRef arg0, ObjRef arg1, f32 farg0);
+M2C_UNK IzModel_DrawMotion(ObjRef arg0, ObjRef arg1, f32 farg0);
 
-void fn_8038D420(void * const *arg0, s32 arg1, s32 arg2);
+void IzModel_DrawStaticMtx(void * const *arg0, s32 arg1, s32 arg2);
 
-void fn_8038D6C0(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f32 farg2);
+void IzModel_DrawMotionBlend(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f32 farg2);
 
-M2C_UNK fn_8038D85C(void *arg0, void *arg1);
+M2C_UNK IzModel_DrawPose(void *arg0, void *arg1);
 
-s32 fn_80392878(s32 arg0);
+s32 HyIsRenderPass(s32 arg0);
 
-s32 fn_80398648(void);
+s32 IzScreenFx_GetBuffer(void);
 
 void IzGetViewport(void *arg0);
 
 /* This file's own data (.bss 0x8056DF70, .sdata 0x8056FBD0, .sbss 0x80570B98) */
-T_lbl_8056DF70 lbl_8056DF70;
-u8 lbl_8056DFE8[0x20];
+T_lbl_8056DF70 gIzScreenFx;
+u8 gIzScreenFxTexObj[0x20];
 s32 lbl_8056FBD0 = 3;
 static s32 lbl_80570B98 = 0;
 static s32 lbl_80570B9C = 0;
@@ -78,94 +78,94 @@ static s32 lbl_80570B9C = 0;
 void fn_80399D0C(const f32 *arg0) {
     void IzMtx_MultVecRot();
     void fn_8039B90C();
-    extern T_lbl_8056DF70 lbl_8056DF70;
+    extern T_lbl_8056DF70 gIzScreenFx;
     extern u8 gIzViewMtx[48];
     f32 q[4];
 
-    lbl_8056DF70.f68 = arg0[0];
-    lbl_8056DF70.f6C = arg0[1];
-    lbl_8056DF70.f70 = arg0[2];
-    lbl_8056DF70.f74 = arg0[3];
+    gIzScreenFx.f68 = arg0[0];
+    gIzScreenFx.f6C = arg0[1];
+    gIzScreenFx.f70 = arg0[2];
+    gIzScreenFx.f74 = arg0[3];
     IzMtx_MultVecRot(q, gIzViewMtx, arg0);
     fn_8039B90C(q);
-    lbl_8056DF70.f68 = q[0];
-    lbl_8056DF70.f6C = q[1];
-    lbl_8056DF70.f70 = q[2];
-    lbl_8056DF70.f74 = q[3];
+    gIzScreenFx.f68 = q[0];
+    gIzScreenFx.f6C = q[1];
+    gIzScreenFx.f70 = q[2];
+    gIzScreenFx.f74 = q[3];
 }
 
-void fn_80399D94(void) {
-    extern T_lbl_8056DF70 lbl_8056DF70;
+void IzScreenFx_SaveModelMtx(void) {
+    extern T_lbl_8056DF70 gIzScreenFx;
     extern u8 gIzModelMtx[48];
     extern s32 lbl_8056FB10;
     struct Mat {
         s32 m[12];
     };
 
-    lbl_8056FB10 = lbl_8056DF70.fC;
-    *(struct Mat *)(((u8 *)&lbl_8056DF70) + 0x38) = *(struct Mat *)gIzModelMtx;
+    lbl_8056FB10 = gIzScreenFx.fC;
+    *(struct Mat *)(((u8 *)&gIzScreenFx) + 0x38) = *(struct Mat *)gIzModelMtx;
 }
 
-void fn_80399E34(void) {
-    extern T_lbl_8056DF70 lbl_8056DF70;
+void IzScreenFx_RestoreModelMtx(void) {
+    extern T_lbl_8056DF70 gIzScreenFx;
     extern u8 gIzModelMtx[48];
     extern s32 lbl_8056FB10;
     struct Mat {
         s32 m[12];
     };
 
-    *(struct Mat *)gIzModelMtx = *(struct Mat *)(((u8 *)&lbl_8056DF70) + 0x38);
+    *(struct Mat *)gIzModelMtx = *(struct Mat *)(((u8 *)&gIzScreenFx) + 0x38);
     lbl_8056FB10 = -1;
 }
 
 M2C_UNK fn_80399ECC(s32 arg0) {
-    void fn_80399D94(void);
-    void fn_80399E34(void);
-    void fn_8038D268(s32);
+    void IzScreenFx_SaveModelMtx(void);
+    void IzScreenFx_RestoreModelMtx(void);
+    void IzModel_DrawStatic(s32);
 
-    fn_80399D94();
-    fn_8038D268(arg0);
-    fn_80399E34();
+    IzScreenFx_SaveModelMtx();
+    IzModel_DrawStatic(arg0);
+    IzScreenFx_RestoreModelMtx();
 }
 
 void fn_80399F04(void *arg0, s32 arg1, s32 arg2) {
-    void fn_80399D94(void);
-    void fn_80399E34(void);
-    void fn_8038D420();
+    void IzScreenFx_SaveModelMtx(void);
+    void IzScreenFx_RestoreModelMtx(void);
+    void IzModel_DrawStaticMtx();
 
-    fn_80399D94();
-    fn_8038D420(arg0, arg1, arg2);
-    fn_80399E34();
+    IzScreenFx_SaveModelMtx();
+    IzModel_DrawStaticMtx(arg0, arg1, arg2);
+    IzScreenFx_RestoreModelMtx();
 }
 
 void fn_80399F5C(void *arg0, void *arg1, f32 farg0) {
-    void fn_80399D94(void);
-    void fn_80399E34(void);
-    M2C_UNK fn_8038D328(ObjRef, ObjRef, f32);
+    void IzScreenFx_SaveModelMtx(void);
+    void IzScreenFx_RestoreModelMtx(void);
+    M2C_UNK IzModel_DrawMotion(ObjRef, ObjRef, f32);
 
-    fn_80399D94();
-    fn_8038D328(arg0, arg1, farg0);
-    fn_80399E34();
+    IzScreenFx_SaveModelMtx();
+    IzModel_DrawMotion(arg0, arg1, farg0);
+    IzScreenFx_RestoreModelMtx();
 }
 
 void fn_80399FB4(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1, f32 farg2) {
-    void fn_80399D94(void);
-    void fn_80399E34(void);
+    void IzScreenFx_SaveModelMtx(void);
+    void IzScreenFx_RestoreModelMtx(void);
 
-    fn_80399D94();
-    fn_8038D6C0(arg0, arg1, arg2, farg0, farg1, farg2);
-    fn_80399E34();
+    IzScreenFx_SaveModelMtx();
+    IzModel_DrawMotionBlend(arg0, arg1, arg2, farg0, farg1, farg2);
+    IzScreenFx_RestoreModelMtx();
 }
 
 s32 fn_8039A03C(void *arg0, void *arg1) {
-    void fn_80399D94(void);
-    void fn_80399E34(void);
-    M2C_UNK fn_8038D85C(void *, void *);
+    void IzScreenFx_SaveModelMtx(void);
+    void IzScreenFx_RestoreModelMtx(void);
+    M2C_UNK IzModel_DrawPose(void *, void *);
     s32 temp_r31;
 
-    fn_80399D94();
-    temp_r31 = fn_8038D85C(arg0, arg1);
-    fn_80399E34();
+    IzScreenFx_SaveModelMtx();
+    temp_r31 = IzModel_DrawPose(arg0, arg1);
+    IzScreenFx_RestoreModelMtx();
     return temp_r31;
 }
 
@@ -196,7 +196,7 @@ void GXSetColorUpdate(s32); void GXSetAlphaUpdate(s32); void GXSetZMode(s32,s32,
 void GXSetChanMatColor(s32,Color4b);
 M2C_UNK C_MTXOrtho(u8*,f32,f32,f32,f32,f32,f32);
 M2C_UNK GXSetProjection(u8*,s32);
-extern u8 lbl_8056DFE8[];
+extern u8 gIzScreenFxTexObj[];
 extern s32 lbl_8056FBD0;
 /* Only this function references these six objects (DOL scan: no other r13-relative access, never written, address
    never stored): they are function-local statics - the FIFO stores carry no dependence on their loads. */
@@ -212,7 +212,7 @@ f32 x,y;
 GXSetCullMode(0);GXSetColorUpdate(1);GXSetAlphaUpdate(0);GXSetZMode(0,lbl_8056FBD0,0);
 GXSetNumTexGens(1);GXSetNumChans(1);GXSetNumTevStages(1);
 GXSetChanCtrl(4,0,0,0,0,0,2);GXSetTevSwapMode(0,0,0);GXSetTevOrder(0,0,0,4);
-GXSetTexCoordGen2(0,1,4,0x3C,0,0x7D);GXLoadTexObj(lbl_8056DFE8,0);
+GXSetTexCoordGen2(0,1,4,0x3C,0,0x7D);GXLoadTexObj(gIzScreenFxTexObj,0);
 GXSetTevColorIn(0,8,15,10,15);GXSetTevColorOp(0,8,0,0,1,0);
 GXSetTevAlphaIn(0,6,7,6,5);GXSetTevAlphaOp(0,0,0,0,1,0);GXSetBlendMode(1,0,3,5);
 c=*arg0;
@@ -250,8 +250,8 @@ void GXSetColorUpdate(s32);
 void GXSetAlphaUpdate(s32);
 void GXSetZMode(s32,s32,s32);
 M2C_UNK IzGxSetCopyClear();
-extern T_lbl_8056DF70 lbl_8056DF70;
-extern u8 lbl_8056DFE8[];
+extern T_lbl_8056DF70 gIzScreenFx;
+extern u8 gIzScreenFxTexObj[];
 extern s32 lbl_80570B98;
 extern s32 lbl_80570B9C;
 extern s32 lbl_8056FBD0;
@@ -263,19 +263,19 @@ lbl_80570B98=1;
 IzGetViewport(v);
 GXSetTexCopySrc((u16)v[0],(u16)v[1],(u16)v[2],(u16)v[3]);
 GXSetTexCopyDst((u16)v[2],(u16)v[3],0x27,0);
-lbl_8056DF70.f28=__cvt_fp2unsigned(v[2]);
-lbl_8056DF70.f2C=__cvt_fp2unsigned(v[3]);
+gIzScreenFx.f28=__cvt_fp2unsigned(v[2]);
+gIzScreenFx.f2C=__cvt_fp2unsigned(v[3]);
 c=lbl_803DB790;
 IzGxSetCopyClear(&c);
-if(lbl_8056DF70.f10) {
+if(gIzScreenFx.f10) {
 GXSetColorUpdate(0); GXSetAlphaUpdate(0); GXSetZMode(0,lbl_8056FBD0,0);
 } else {
 GXSetColorUpdate(0); GXSetAlphaUpdate(1); GXSetZMode(0,lbl_8056FBD0,0);
 }
 GXCopyTex(lbl_80570B9C,1);
 GXPixModeSync();
-GXInitTexObj(lbl_8056DFE8,lbl_80570B9C,(u16)lbl_8056DF70.f28,(u16)lbl_8056DF70.f2C,1,0,0,0);
-GXInitTexObjLOD(lbl_8056DFE8,1,1,0.0f,0.0f,0.0f,0,0,0);
+GXInitTexObj(gIzScreenFxTexObj,lbl_80570B9C,(u16)gIzScreenFx.f28,(u16)gIzScreenFx.f2C,1,0,0,0);
+GXInitTexObjLOD(gIzScreenFxTexObj,1,1,0.0f,0.0f,0.0f,0,0,0);
 }
 }
 
@@ -286,9 +286,9 @@ void IzScreenFx_Begin(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void GXSetZMode(s32, s32, s32);
     void GXSetAlphaCompare(s32, s32, s32, s32, s32);
     void GXSetZCompLoc(s32);
-    M2C_UNK fn_80386258();
+    M2C_UNK IzGx_ClearEfb();
     M2C_UNK IzGxSetCopyClear();
-    extern T_lbl_8056DF70 lbl_8056DF70;
+    extern T_lbl_8056DF70 gIzScreenFx;
     extern T_lbl_8056E500 lbl_8056E500;
     extern s32 lbl_8056FBD0;
     extern s32 lbl_80570B98;
@@ -296,23 +296,23 @@ void IzScreenFx_Begin(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern u8 lbl_80570BA8;
     s32 t[4];
 
-    lbl_8056DF70.fC = arg4;
-    if (fn_80392878(arg4) != 0) {
-        lbl_80570B9C = fn_80398648();
+    gIzScreenFx.fC = arg4;
+    if (HyIsRenderPass(arg4) != 0) {
+        lbl_80570B9C = IzScreenFx_GetBuffer();
         lbl_80570B98 = 0;
-        lbl_8056DF70.f0 = arg0;
-        lbl_8056DF70.f4 = arg1;
-        lbl_8056DF70.f8 = arg2;
-        lbl_8056DF70.fC = arg4;
-        lbl_8056DF70.f10 = arg3;
-        lbl_8056DF70.f28 = __cvt_fp2unsigned(lbl_8056E500.f8);
-        lbl_8056DF70.f2C = __cvt_fp2unsigned(lbl_8056E500.fC);
+        gIzScreenFx.f0 = arg0;
+        gIzScreenFx.f4 = arg1;
+        gIzScreenFx.f8 = arg2;
+        gIzScreenFx.fC = arg4;
+        gIzScreenFx.f10 = arg3;
+        gIzScreenFx.f28 = __cvt_fp2unsigned(lbl_8056E500.f8);
+        gIzScreenFx.f2C = __cvt_fp2unsigned(lbl_8056E500.fC);
         t[0] = 0;
         t[1] = 0;
         t[2] = 0;
         t[3] = 0;
         IzGxSetCopyClear(t);
-        fn_80386258(lbl_8056DF70.fC);
+        IzGx_ClearEfb(gIzScreenFx.fC);
         GXSetColorUpdate(lbl_80570BA8);
         GXSetAlphaUpdate(1);
         GXSetZMode(1, lbl_8056FBD0, 0);
@@ -322,17 +322,17 @@ void IzScreenFx_Begin(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 void IzScreenFx_End(void) {
-    s32 fn_80392878(s32);
+    s32 HyIsRenderPass(s32);
     void IzScreenFx_CopyEfb(s32, s32, s32);
     M2C_UNK GXSetBlendMode(s32, s32, s32, s32);
     void GXSetColorUpdate(s32);
     void GXSetAlphaUpdate(s32);
     void GXSetZMode(s32, s32, s32);
-    extern T_lbl_8056DF70 lbl_8056DF70;
+    extern T_lbl_8056DF70 gIzScreenFx;
     extern s32 lbl_8056FBD0;
 
-    if (fn_80392878(lbl_8056DF70.fC) != 0) {
-        IzScreenFx_CopyEfb(0, lbl_8056DF70.f20, lbl_8056DF70.f14);
+    if (HyIsRenderPass(gIzScreenFx.fC) != 0) {
+        IzScreenFx_CopyEfb(0, gIzScreenFx.f20, gIzScreenFx.f14);
         GXSetBlendMode(0, 1, 0, 5);
         GXSetColorUpdate(1);
         GXSetAlphaUpdate(1);
@@ -340,16 +340,16 @@ void IzScreenFx_End(void) {
     }
 }
 
-void fn_8039A7D8(void) {
-    s32 fn_80392878(s32);
+void IzScreenFx_BeginMask(void) {
+    s32 HyIsRenderPass(s32);
     void GXSetColorUpdate(s32);
     void GXSetAlphaUpdate(s32);
     void GXSetZMode(s32, s32, s32);
-    extern T_lbl_8056DF70 lbl_8056DF70;
+    extern T_lbl_8056DF70 gIzScreenFx;
     extern s32 lbl_8056E020[];
     extern s32 lbl_8056FBD0;
 
-    if (fn_80392878(lbl_8056DF70.fC) != 0) {
+    if (HyIsRenderPass(gIzScreenFx.fC) != 0) {
         GXSetColorUpdate(1);
         GXSetAlphaUpdate(0);
         GXSetZMode(1, lbl_8056FBD0, 0);
@@ -358,17 +358,17 @@ void fn_8039A7D8(void) {
     }
 }
 
-void fn_8039A840(void) {
-    s32 fn_80392878(s32);
+void IzScreenFx_EndMask(void) {
+    s32 HyIsRenderPass(s32);
     M2C_UNK GXSetCullMode(s32);
     void GXSetColorUpdate(s32);
     void GXSetAlphaUpdate(s32);
     void GXSetZMode(s32, s32, s32);
-    extern T_lbl_8056DF70 lbl_8056DF70;
+    extern T_lbl_8056DF70 gIzScreenFx;
     extern s32 lbl_8056E020[];
     extern s32 lbl_8056FBD0;
 
-    if (fn_80392878(lbl_8056DF70.fC) != 0) {
+    if (HyIsRenderPass(gIzScreenFx.fC) != 0) {
         GXSetCullMode(0);
         GXSetColorUpdate(1);
         GXSetAlphaUpdate(1);
@@ -378,7 +378,7 @@ void fn_8039A840(void) {
     }
 }
 
-s32 fn_8039A8B0(s32 arg0, s32 arg1) {
+s32 IzScreenFx_SetupTevStage(s32 arg0, s32 arg1) {
     M2C_UNK GXSetTexCoordGen2(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXLoadTexObj(u8 *, M2C_UNK);
     M2C_UNK GXSetTevColorIn(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -387,15 +387,15 @@ s32 fn_8039A8B0(s32 arg0, s32 arg1) {
     M2C_UNK GXSetTevAlphaOp(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevSwapMode(s32, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevOrder(s32, M2C_UNK, M2C_UNK, M2C_UNK);
-    s32 fn_80392878(s32);
-    extern T_lbl_8056DF70 lbl_8056DF70;
-    extern u8 lbl_8056DFE8[];
+    s32 HyIsRenderPass(s32);
+    extern T_lbl_8056DF70 gIzScreenFx;
+    extern u8 gIzScreenFxTexObj[];
     static s32 lbl_8056FBE4 = 1; /* referenced only here (DOL scan); function-local static: its load floats above the prologue stores */
-    if (lbl_8056FBE4 != 0 && fn_80392878(lbl_8056DF70.fC) != 0) {
+    if (lbl_8056FBE4 != 0 && HyIsRenderPass(gIzScreenFx.fC) != 0) {
         GXSetTevSwapMode(arg0, 0, 0);
         GXSetTevOrder(arg0, arg1, 7, 0xFF);
         GXSetTexCoordGen2(arg1, 0, 0, 0x30, 0, 0x7D);
-        GXLoadTexObj(lbl_8056DFE8, 7);
+        GXLoadTexObj(gIzScreenFxTexObj, 7);
         GXSetTevColorIn(arg0, 8, 0xF, 0, 0xF);
         GXSetTevColorOp(arg0, 8, 0, 0, 1, 0);
         GXSetTevAlphaIn(arg0, 4, 7, 0, 7);
@@ -405,12 +405,12 @@ s32 fn_8039A8B0(s32 arg0, s32 arg1) {
     return 0;
 }
 
-void fn_8039A9CC(s32 arg0) {
-    s32 fn_80392878(s32);
+void IzScreenFx_DrawColor(s32 arg0) {
+    s32 HyIsRenderPass(s32);
     void IzScreenFx_DrawQuad(s32);
-    extern T_lbl_8056DF70 lbl_8056DF70;
+    extern T_lbl_8056DF70 gIzScreenFx;
 
-    if (fn_80392878(lbl_8056DF70.fC) != 0) {
+    if (HyIsRenderPass(gIzScreenFx.fC) != 0) {
         IzScreenFx_DrawQuad(arg0);
     }
 }
@@ -419,7 +419,7 @@ void fn_8039AA14(void) {
 
 }
 
-void fn_8039AA18(void) {
+void IzScreenFx_Exit(void) {
     fn_8039AA14();
 }
 

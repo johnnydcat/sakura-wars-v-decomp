@@ -38,7 +38,7 @@ struct T_SavedNode8006103C_group { T_SavedNode8006103C_group_MEMBERS };
     struct T_SavedNode8006103C_group **f4;
 struct T_80061018_2 { T_80061018_2_MEMBERS };
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -72,11 +72,11 @@ static inline void *SavedNode8006103C(S_SavedNode8006103C_80061018 *self, T_Save
 }
 s32 fn_8006103C(S_SavedNode8006103C_80061018 *arg0,s32 arg1);
 s32 fn_8006103C(S_SavedNode8006103C_80061018 *arg0,s32 arg1) {
-    s32 fn_8035F198(void);
-    s32 fn_8035F190(void);
-    void fn_8035F194(s32);
-    void fn_8035F18C(s32);
-    s32 fn_8035DE9C(s32,s32,void *,s32,s32,s32);
+    s32 HyColl_GetBackfaceCull(void);
+    s32 HyColl_IsFirstHitOnly(void);
+    void HyColl_SetBackfaceCull(s32);
+    void HyColl_SetFirstHitOnly(s32);
+    s32 HyCollider_BuildCache(s32,s32,void *,s32,s32,s32);
     T_SavedNode8006103C_group_f48 *end;
     u32 count,offset;
     T_SavedNode8006103C_group_f48 *node;
@@ -87,10 +87,10 @@ s32 fn_8006103C(S_SavedNode8006103C_80061018 *arg0,s32 arg1) {
     s32 context;
     T_SavedNode8006103C_group *group;
     self=arg0; context=arg1;
-    old1=fn_8035F198();
-    fn_8035F194(self->fAC&8);
-    old2=fn_8035F190();
-    fn_8035F18C(self->fAC&16);
+    old1=HyColl_GetBackfaceCull();
+    HyColl_SetBackfaceCull(self->fAC&8);
+    old2=HyColl_IsFirstHitOnly();
+    HyColl_SetFirstHitOnly(self->fAC&16);
     i=self->f10;
     count=self->f8->f0;
     offset=i*4;
@@ -101,18 +101,18 @@ s32 fn_8006103C(S_SavedNode8006103C_80061018 *arg0,s32 arg1) {
             end=&group->f70;
             for(;node!=end;node=node->f48) {
                 if(node!=self->f4 && node->f40==2 &&
-                  ((self->fAC&1) || fn_8035DE9C(context,node->f30,node,self->fB0,self->fC,self->fB4))) {
+                  ((self->fAC&1) || HyCollider_BuildCache(context,node->f30,node,self->fB0,self->fC,self->fB4))) {
                     self->f10=i;
                     self->f14=node->f48;
-                    fn_8035F194(old1);
-                    fn_8035F18C(old2);
+                    HyColl_SetBackfaceCull(old1);
+                    HyColl_SetFirstHitOnly(old2);
                     return 1;
                 }
             }
         }
     }
-    fn_8035F194(old1);
-    fn_8035F18C(old2);
+    HyColl_SetBackfaceCull(old1);
+    HyColl_SetFirstHitOnly(old2);
     return 0;
 }
 

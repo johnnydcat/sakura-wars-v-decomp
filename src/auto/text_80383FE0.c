@@ -1,17 +1,17 @@
 /* Functions from 0x80383FE0 to 0x80386300, a part of text_80382E3C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80439B38.h"
-#include "cls/Obj80439B58.h"
+#include "cls/IzCollCapsule.h"
+#include "cls/IzCollSphere.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80383FE0: first parameter of fn_80383FE0, fn_80384414, fn_80384504 */
+/* S80383FE0: first parameter of IzColl_TestMesh, IzColl_TestMeshGroup, IzColl_TestNodes */
 typedef struct S80383FE0 S80383FE0;
-/* S80383FE0_mesh: pointer type inferred from use (tinf): fn_80383FE0:mesh */
+/* S80383FE0_mesh: pointer type inferred from use (tinf): IzColl_TestMesh:mesh */
 #define S80383FE0_mesh_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C; \
     u16 *f20;
 typedef struct S80383FE0_mesh { S80383FE0_mesh_MEMBERS } S80383FE0_mesh;
-/* S80383FE0_p1: pointer type inferred from use (tinf): fn_80383FE0:arg1 */
+/* S80383FE0_p1: pointer type inferred from use (tinf): IzColl_TestMesh:arg1 */
 #define S80383FE0_p1_MEMBERS \
     s16 f0; \
     u8 p2[0x2]; \
@@ -21,7 +21,7 @@ typedef struct S80383FE0_p1 { S80383FE0_p1_MEMBERS } S80383FE0_p1;
 typedef struct { u8 pad[0xC]; } TagSub;
 typedef struct { s32 f0; u32 key; u32 count; TagSub *subs; } TagItem;
 typedef struct { u32 count; TagItem *items; } TagTable;
-/* S80384504_node: pointer type inferred from use (tinf): fn_80384504:node */
+/* S80384504_node: pointer type inferred from use (tinf): IzColl_TestNodes:node */
 typedef struct S80384504_node {
     u8 p0[0x4];
     u32 f4;
@@ -35,7 +35,7 @@ typedef struct S80384504_node {
     u32 f54;
     u8 p58[0x8];
 } S80384504_node;
-/* S80384504_p1: pointer type inferred from use (tinf): fn_80384504:arg1, fn_8038464C:arg1, fn_803846C0:p */
+/* S80384504_p1: pointer type inferred from use (tinf): IzColl_TestNodes:arg1, IzColl_TestModelNodes:arg1, IzColl_TestModel:p */
 #define S80384504_p1_MEMBERS \
     u32 f0; \
     s16 f4; \
@@ -45,7 +45,7 @@ typedef struct S80384504_node {
     s32 f10; \
     s16 f14;
 typedef struct S80384504_p1 { S80384504_p1_MEMBERS } S80384504_p1;
-/* S80385214: pointer type inferred from use (tinf): fn_80385214:arg0 */
+/* S80385214: pointer type inferred from use (tinf): IzColl_SegmentTriangleHit:arg0 */
 #define S80385214_MEMBERS \
     u8 p0[0x4]; \
     struct S80385214_f4 *f4; \
@@ -66,7 +66,7 @@ typedef struct S80385214 { S80385214_MEMBERS } S80385214;
     u8 p14[0x8]; \
     f32 f1C;
 typedef struct S80385214_f4 { S80385214_f4_MEMBERS } S80385214_f4;
-/* S803861A4_temp_r30: first parameter of pointer type inferred from use (tinf): fn_803861A4:temp_r30, pointer type inferred from use (tinf): fn_80386258:temp_r30 */
+/* S803861A4_temp_r30: first parameter of pointer type inferred from use (tinf): IzGx_ClearEfbIfPass:temp_r30, pointer type inferred from use (tinf): IzGx_ClearEfb:temp_r30 */
 #define S803861A4_temp_r30_MEMBERS \
     u8 p0[0x4]; \
     u16 f4; \
@@ -95,13 +95,13 @@ typedef union Mtx48W { struct { u32 w; } w0; u32 w[12]; } Mtx48W; /* a 3x4 matri
 extern Mtx48W lbl_8056CF70[32];
 
 extern const f32 lbl_80575870;
-void fn_8038B6A8(void *, void *, void *);
-void *fn_80388CAC(s32);
+void IzMesh_SkinPositions(void *, void *, void *);
+void *IzScratch_Alloc(s32);
 
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 typedef struct { u8 pad0[0x28]; s32 unk28, unk2C; u8 data[0x30]; } Entry60;
 typedef struct HitRecord60 HitRecord60;
 #pragma cplusplus on
@@ -162,9 +162,9 @@ u8 HyTexCapture_vtbl[];
 
 #pragma dont_inline on
 
-M2C_UNK * fn_80383F80(void);
+M2C_UNK * IzColl_IsFirstHitOnly(void);
 
-void fn_80383FCC(void *arg0);
+void IzColl_NotifyHit(void *arg0);
 
 #pragma push
 #pragma cplusplus on
@@ -173,11 +173,11 @@ typedef struct { u32 w; } W4;
 #pragma cplusplus reset
 #pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 #pragma opt_propagation off
-extern "C" s32 fn_80383FE0(S80383FE0 *arg0, S80383FE0_p1 *arg1, Mtx48W *arg2) {
+extern "C" s32 IzColl_TestMesh(S80383FE0 *arg0, S80383FE0_p1 *arg1, Mtx48W *arg2) {
     HitTest *arg0_s = (HitTest *)arg0;
-extern Entry60 lbl_8056B770[64];
-extern s32 lbl_80570AC0;
-extern void (*lbl_80570AC4)(void *);
+extern Entry60 gIzCollHits[64];
+extern s32 gIzCollHitCount;
+extern void (*gIzCollHitCallback)(void *);
 CollVec4 tri[3];
 u16 dstIndex, srcIndex;
 u16 *indices;
@@ -196,8 +196,8 @@ nearest=lbl_80575870;
 for(u32 j=0;j<(u32)arg1->f0;j++){
 u16 *pair=arg1->f4+j*2;u16 sv;dstIndex=pair[1];u32 d=(u16)__lhbrx(&dstIndex,0);sv=arg1->f4[j*2];srcIndex=sv;u32 s=(u16)__lhbrx(&srcIndex,0);lbl_8056CF70[d].w0=arg2[s].w0;lbl_8056CF70[d].w[1]=arg2[s].w[1];lbl_8056CF70[d].w[2]=arg2[s].w[2];lbl_8056CF70[d].w[3]=arg2[s].w[3];lbl_8056CF70[d].w[4]=arg2[s].w[4];lbl_8056CF70[d].w[5]=arg2[s].w[5];lbl_8056CF70[d].w[6]=arg2[s].w[6];lbl_8056CF70[d].w[7]=arg2[s].w[7];lbl_8056CF70[d].w[8]=arg2[s].w[8];lbl_8056CF70[d].w[9]=arg2[s].w[9];lbl_8056CF70[d].w[10]=arg2[s].w[10];lbl_8056CF70[d].w[11]=arg2[s].w[11];}
 if(mesh->f1C){
-vertices=(CollVec4*)fn_80388CAC(0);
-fn_8038B6A8(vertices,mesh,lbl_8056CF70);
+vertices=(CollVec4*)IzScratch_Alloc(0);
+IzMesh_SkinPositions(vertices,mesh,lbl_8056CF70);
 indices=mesh->f20;
 u32 count=(u32)mesh->f1C;
 
@@ -252,7 +252,7 @@ arg0->f60=((f32*)tri)[10];
 arg0->f64=((f32*)tri)[11];
 arg0->f34=arg0->f6C;
 arg0->f30=arg0->f70;
-dst=(HitRecord60*)&lbl_8056B770[lbl_80570AC0];
+dst=(HitRecord60*)&gIzCollHits[gIzCollHitCount];
 dst->v0=arg0->f8;
 dst->v10=arg0->f18;
 dst->words[8]=arg0->f28;
@@ -262,13 +262,13 @@ dst->tag=arg0->f34;
 dst->f30=arg0->v38;
 dst->f40=arg0->v48;
 dst->f50=arg0->v58;
-if(lbl_80570AC4)fn_80383FCC(dst);
+if(gIzCollHitCallback)IzColl_NotifyHit(dst);
 if(nearest>arg0->f2C){
 nearest=arg0->f2C;result=1;
-arg0->f68=&lbl_8056B770[lbl_80570AC0];
+arg0->f68=&gIzCollHits[gIzCollHitCount];
 }
-if(++lbl_80570AC0>=64)break;
-if(fn_80383F80())break;
+if(++gIzCollHitCount>=64)break;
+if(IzColl_IsFirstHitOnly())break;
 }
 }
 }
@@ -277,8 +277,8 @@ return result;
 }
 #pragma pop
 
-s32 fn_80384414(S80383FE0 *arg0, TagTable *arg1, s32 arg2) {
-    s32 fn_80383FE0(S80383FE0 *, S80383FE0_p1 *, Mtx48W *);
+s32 IzColl_TestMeshGroup(S80383FE0 *arg0, TagTable *arg1, s32 arg2) {
+    s32 IzColl_TestMesh(S80383FE0 *, S80383FE0_p1 *, Mtx48W *);
     u32 mask;
     u32 match;
     TagItem *item;
@@ -301,8 +301,8 @@ s32 fn_80384414(S80383FE0 *arg0, TagTable *arg1, s32 arg2) {
         if (match == (key & mask)) {
             arg0->f70 = key;
             for (j = 0; j < item->count; j++) {
-                if (fn_80383FE0(arg0, (S80383FE0_p1 *)(&item->subs[j]), (Mtx48W *)arg2) != 0) {
-                    if (fn_80383F80() != 0) {
+                if (IzColl_TestMesh(arg0, (S80383FE0_p1 *)(&item->subs[j]), (Mtx48W *)arg2) != 0) {
+                    if (IzColl_IsFirstHitOnly() != 0) {
                         return 1;
                     }
                     result = 1;
@@ -313,7 +313,7 @@ s32 fn_80384414(S80383FE0 *arg0, TagTable *arg1, s32 arg2) {
     return result;
 }
 
-void fn_80384504(S80383FE0 *arg0,const S80384504_p1 *arg1, s32 arg2, s32 arg3, s32 flags) {
+void IzColl_TestNodes(S80383FE0 *arg0,const S80384504_p1 *arg1, s32 arg2, s32 arg3, s32 flags) {
  void IzMtx_Concat(s32,s32,u8 *);
  S80384504_node *node;
  s32 count;
@@ -340,10 +340,10 @@ void fn_80384504(S80383FE0 *arg0,const S80384504_p1 *arg1, s32 arg2, s32 arg3, s
  arg0->f6C=value;
  filter=(unsigned long *)arg0->f74;
  if(filter[1]==(value&filter[0])) {
- if(!(node->f4&0x800000)) result=fn_80384414((void*)arg0,&node->f20[0],arg2);
- if(!(node->f4&0x400000)) result=fn_80384414((void*)arg0,&node->f20[1],arg2);
- if(!(node->f4&0x200000)) result=fn_80384414((void*)arg0,&node->f20[2],arg2);
- if(result != 0) { if(fn_80383F80()!=0) return; }
+ if(!(node->f4&0x800000)) result=IzColl_TestMeshGroup((void*)arg0,&node->f20[0],arg2);
+ if(!(node->f4&0x400000)) result=IzColl_TestMeshGroup((void*)arg0,&node->f20[1],arg2);
+ if(!(node->f4&0x200000)) result=IzColl_TestMeshGroup((void*)arg0,&node->f20[2],arg2);
+ if(result != 0) { if(IzColl_IsFirstHitOnly()!=0) return; }
  }
  }
  }
@@ -351,25 +351,25 @@ void fn_80384504(S80383FE0 *arg0,const S80384504_p1 *arg1, s32 arg2, s32 arg3, s
  }
 }
 
-void fn_8038464C(S80383FE0 *arg0, const S80384504_p1 *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void fn_80384504(S80383FE0 *, const S80384504_p1 *, s32, s32, s32);
-    M2C_UNK fn_8038E4B0(s32);
+void IzColl_TestModelNodes(S80383FE0 *arg0, const S80384504_p1 *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void IzColl_TestNodes(S80383FE0 *, const S80384504_p1 *, s32, s32, s32);
+    M2C_UNK IzPose_ApplyNodeLinks(s32);
 
     if ((arg1->f0 & 0xF0000000u) >> 28 == 3) {
         if (arg1->f14 != 0) {
-            fn_8038E4B0(arg3);
+            IzPose_ApplyNodeLinks(arg3);
         }
-        fn_80384504(arg0, arg1, arg2, arg3, arg4);
+        IzColl_TestNodes(arg0, arg1, arg2, arg3, arg4);
     }
 }
 
-s32 fn_803846C0(s32 *arg0, S80383FE0 *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 arg5, s32 arg6, s32 arg7) {
-    M2C_UNK fn_80388C98();
-    void *fn_80388CAC(s32);
-    void fn_8038E668(u16 *, u16 *, s32);
-    void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
+s32 IzColl_TestModel(s32 *arg0, S80383FE0 *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 arg5, s32 arg6, s32 arg7) {
+    M2C_UNK IzScratch_Reset();
+    void *IzScratch_Alloc(s32);
+    void IzNodeFlags_Copy(u16 *, u16 *, s32);
+    void IzPose_CalcWorldMatrices(s32, s32, s32, s32, s32, s32 *);
     extern u8 gIzModelMtx[48];
-    extern s32 lbl_80570AC0;
+    extern s32 gIzCollHitCount;
     u8 *buf;
     s32 n;
     void *idx;
@@ -378,31 +378,31 @@ s32 fn_803846C0(s32 *arg0, S80383FE0 *arg1, void *arg2, s32 *arg3, s32 *arg4, s3
 
     p = (void *) *arg0;
     arg1->f68 = NULL;
-    lbl_80570AC0 = 0;
-    fn_80388C98();
+    gIzCollHitCount = 0;
+    IzScratch_Reset();
     n = p->f4 + p->f14;
-    buf = fn_80388CAC(n * 0x60);
-    idx = fn_80388CAC(p->f4 * 2);
-    fn_8038E668(idx, p->f8, p->f4);
-    fn_8038E8B8((s32) buf, p->f10, (s32)p->fC, (s32) idx, p->f4, (s32 *) gIzModelMtx);
-    fn_8038464C(arg1, p, (s32) buf, (s32) (buf + n * 0x30), (s32) idx);
+    buf = IzScratch_Alloc(n * 0x60);
+    idx = IzScratch_Alloc(p->f4 * 2);
+    IzNodeFlags_Copy(idx, p->f8, p->f4);
+    IzPose_CalcWorldMatrices((s32) buf, p->f10, (s32)p->fC, (s32) idx, p->f4, (s32 *) gIzModelMtx);
+    IzColl_TestModelNodes(arg1, p, (s32) buf, (s32) (buf + n * 0x30), (s32) idx);
     q = arg1->f68;
     if (q != NULL) {
-        q->f20 = lbl_80570AC0;
+        q->f20 = gIzCollHitCount;
     }
-    return lbl_80570AC0;
+    return gIzCollHitCount;
 }
 
-s32 fn_80384784(Obj80439B38 *obj,CollVec4 *a,CollVec4 *b,CollVec4 *c,CollVec4 *d,f32 radius){
+s32 IzColl_EdgeCapsuleHit(IzCollCapsule *obj,CollVec4 *a,CollVec4 *b,CollVec4 *c,CollVec4 *d,f32 radius){
 M2C_UNK IzVec_Sub(void*,s32,s32);f32 IzVec_Dot(f32*,f32*);f32 IzFAbs(f32);void IzVec_Scale(void*,void*,f32);M2C_UNK IzVec_Add(f32*,void*,void*);
 extern const f32 lbl_80575874;
 extern const f32 lbl_80575878;
 extern const f32 lbl_8057587C;
 CollVec4 u,v,w,delta;CollVec4 t1,t2,t3,t7,t6,t5,t4,t9,t8,t11,t10,t13,t12,t15,t14,t16,t17,t19,t18,t21,t20,t22,t23,t25,t24;CollVec4 raw1,raw2,raw3,raw5,raw4,raw6,raw7,raw8,raw9,raw10,raw11,raw12,raw13,raw14,raw15,raw16,raw17,raw18,raw19,raw20,raw21,raw22,raw23,raw24,raw25;
 f32 lastS;f32 rr,aa,ab,bb,aw,bw,det,s,t,dist,firstS,firstT,firstDist,parallelT,parallelDist;
-IzVec_Sub(&raw1,(s32)b,(s32)a);t1=raw1;u.x=t1.x;u.y=t1.y;u.z=t1.z;u.w=t1.w;IzVec_Sub(&raw2,(s32)d,(s32)c);t2=raw2;v.x=t2.x;v.y=t2.y;v.z=t2.z;v.w=t2.w;rr=radius*radius;aa=IzVec_Dot(&u.x,&u.x);ab=IzVec_Dot(&u.x,&v.x);bb=IzVec_Dot(&v.x,&v.x);IzVec_Sub(&raw3,(s32)c,(s32)a);t3=raw3;w.x=t3.x;w.y=t3.y;w.z=t3.z;w.w=t3.w;aw=IzVec_Dot(&u.x,&w.x);bw=IzVec_Dot(&v.x,&w.x);det=aa*bb-ab*ab;if(IzFAbs(det)>lbl_80575874){firstS=(bb*aw-ab*bw)/det;firstT=(ab*aw-aa*bw)/det;if(firstS>=lbl_80575878&&firstS<=lbl_8057587C&&firstT>=lbl_80575878&&firstT<=lbl_8057587C){IzVec_Scale(&raw4,&u,firstS);t4=raw4;IzVec_Scale(&raw5,&v,firstT);t5=raw5;IzVec_Sub(&raw6,(s32)&t5,(s32)&t4);t6=raw6;IzVec_Add(&raw7.x,&t6,&w);t7=raw7;delta.x=t7.x;delta.y=t7.y;delta.z=t7.z;delta.w=t7.w;firstDist=IzVec_Dot(&delta.x,&delta.x);if(firstDist<=rr){IzVec_Scale(&raw8,&u,firstS);t8=raw8;IzVec_Add(&raw9.x,a,&t8);t9=raw9;obj->f8=t9.x;obj->fC=t9.y;obj->f10=t9.z;obj->f14=t9.w;obj->f2C=firstDist;return 1;}return 0;}}else{f32 k=ab/aa;parallelT=aw/aa;if((k>=lbl_80575878&&k+parallelT>=lbl_80575878&&parallelT-lbl_8057587C<=lbl_80575878)||(k<lbl_80575878&&parallelT>=lbl_80575878&&parallelT-k-lbl_8057587C<=lbl_80575878)){IzVec_Scale(&raw10,&u,parallelT);t10=raw10;IzVec_Sub(&raw11,(s32)&w,(s32)&t10);t11=raw11;delta.x=t11.x;delta.y=t11.y;delta.z=t11.z;delta.w=t11.w;parallelDist=IzVec_Dot(&delta.x,&delta.x);if(parallelDist<=rr){IzVec_Scale(&raw12,&u,parallelT);t12=raw12;IzVec_Add(&raw13.x,a,&t12);t13=raw13;obj->f8=t13.x;obj->fC=t13.y;obj->f10=t13.z;obj->f14=t13.w;obj->f2C=parallelDist;return 1;}return 0;}}t=-bw/bb;if(t<lbl_80575878)t=lbl_80575878;else if(t>lbl_8057587C)t=lbl_8057587C;IzVec_Scale(&raw14,&v,t);t14=raw14;IzVec_Add(&raw15.x,&w,&t14);t15=raw15;delta.x=t15.x;delta.y=t15.y;delta.z=t15.z;delta.w=t15.w;dist=IzVec_Dot(&delta.x,&delta.x);if(dist<=rr){{f32 w,z,y,x;x=a->x;y=a->y;z=a->z;w=a->w;((volatile Obj80439B38 *)obj)->f8=x;obj->fC=y;obj->f10=z;((volatile Obj80439B38 *)obj)->f14=w;}obj->f2C=dist;return 1;}IzVec_Sub(&raw16,(s32)b,(s32)c);t16=raw16;delta.x=t16.x;delta.y=t16.y;delta.z=t16.z;delta.w=t16.w;t=IzVec_Dot(&delta.x,&v.x)/bb;if(t<lbl_80575878)t=lbl_80575878;else if(t>lbl_8057587C)t=lbl_8057587C;IzVec_Scale(&raw17,&v,t);t17=raw17;delta.x-=t17.x;delta.y-=t17.y;delta.z-=t17.z;dist=IzVec_Dot(&delta.x,&delta.x);if(dist<=rr){{f32 w,z,y,x;x=b->x;y=b->y;z=b->z;w=b->w;((volatile Obj80439B38 *)obj)->f8=x;obj->fC=y;obj->f10=z;((volatile Obj80439B38 *)obj)->f14=w;}obj->f2C=dist;return 1;}bb=aw/aa;if(bb<lbl_80575878)bb=lbl_80575878;else if(bb>lbl_8057587C)bb=lbl_8057587C;IzVec_Scale(&raw18,&u,bb);t18=raw18;IzVec_Sub(&raw19,(s32)&t18,(s32)&w);t19=raw19;delta.x=t19.x;delta.y=t19.y;delta.z=t19.z;delta.w=t19.w;dist=IzVec_Dot(&delta.x,&delta.x);if(dist<=rr){IzVec_Scale(&raw20,&u,bb);t20=raw20;IzVec_Add(&raw21.x,a,&t20);t21=raw21;obj->f8=t21.x;obj->fC=t21.y;obj->f10=t21.z;obj->f14=t21.w;obj->f2C=dist;return 1;}IzVec_Sub(&raw22,(s32)d,(s32)a);t22=raw22;delta.x=t22.x;delta.y=t22.y;delta.z=t22.z;delta.w=t22.w;lastS=IzVec_Dot(&delta.x,&u.x)/aa;if(lastS<lbl_80575878)lastS=lbl_80575878;else if(lastS>lbl_8057587C)lastS=lbl_8057587C;IzVec_Scale(&raw23,&u,lastS);t23=raw23;delta.x-=t23.x;delta.y-=t23.y;delta.z-=t23.z;dist=IzVec_Dot(&delta.x,&delta.x);if(dist<=rr){IzVec_Scale(&raw24,&u,lastS);t24=raw24;IzVec_Add(&raw25.x,a,&t24);t25=raw25;obj->f8=t25.x;obj->fC=t25.y;obj->f10=t25.z;obj->f14=t25.w;obj->f2C=dist;return 1;}return 0;} /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+IzVec_Sub(&raw1,(s32)b,(s32)a);t1=raw1;u.x=t1.x;u.y=t1.y;u.z=t1.z;u.w=t1.w;IzVec_Sub(&raw2,(s32)d,(s32)c);t2=raw2;v.x=t2.x;v.y=t2.y;v.z=t2.z;v.w=t2.w;rr=radius*radius;aa=IzVec_Dot(&u.x,&u.x);ab=IzVec_Dot(&u.x,&v.x);bb=IzVec_Dot(&v.x,&v.x);IzVec_Sub(&raw3,(s32)c,(s32)a);t3=raw3;w.x=t3.x;w.y=t3.y;w.z=t3.z;w.w=t3.w;aw=IzVec_Dot(&u.x,&w.x);bw=IzVec_Dot(&v.x,&w.x);det=aa*bb-ab*ab;if(IzFAbs(det)>lbl_80575874){firstS=(bb*aw-ab*bw)/det;firstT=(ab*aw-aa*bw)/det;if(firstS>=lbl_80575878&&firstS<=lbl_8057587C&&firstT>=lbl_80575878&&firstT<=lbl_8057587C){IzVec_Scale(&raw4,&u,firstS);t4=raw4;IzVec_Scale(&raw5,&v,firstT);t5=raw5;IzVec_Sub(&raw6,(s32)&t5,(s32)&t4);t6=raw6;IzVec_Add(&raw7.x,&t6,&w);t7=raw7;delta.x=t7.x;delta.y=t7.y;delta.z=t7.z;delta.w=t7.w;firstDist=IzVec_Dot(&delta.x,&delta.x);if(firstDist<=rr){IzVec_Scale(&raw8,&u,firstS);t8=raw8;IzVec_Add(&raw9.x,a,&t8);t9=raw9;obj->f8=t9.x;obj->fC=t9.y;obj->f10=t9.z;obj->f14=t9.w;obj->f2C=firstDist;return 1;}return 0;}}else{f32 k=ab/aa;parallelT=aw/aa;if((k>=lbl_80575878&&k+parallelT>=lbl_80575878&&parallelT-lbl_8057587C<=lbl_80575878)||(k<lbl_80575878&&parallelT>=lbl_80575878&&parallelT-k-lbl_8057587C<=lbl_80575878)){IzVec_Scale(&raw10,&u,parallelT);t10=raw10;IzVec_Sub(&raw11,(s32)&w,(s32)&t10);t11=raw11;delta.x=t11.x;delta.y=t11.y;delta.z=t11.z;delta.w=t11.w;parallelDist=IzVec_Dot(&delta.x,&delta.x);if(parallelDist<=rr){IzVec_Scale(&raw12,&u,parallelT);t12=raw12;IzVec_Add(&raw13.x,a,&t12);t13=raw13;obj->f8=t13.x;obj->fC=t13.y;obj->f10=t13.z;obj->f14=t13.w;obj->f2C=parallelDist;return 1;}return 0;}}t=-bw/bb;if(t<lbl_80575878)t=lbl_80575878;else if(t>lbl_8057587C)t=lbl_8057587C;IzVec_Scale(&raw14,&v,t);t14=raw14;IzVec_Add(&raw15.x,&w,&t14);t15=raw15;delta.x=t15.x;delta.y=t15.y;delta.z=t15.z;delta.w=t15.w;dist=IzVec_Dot(&delta.x,&delta.x);if(dist<=rr){{f32 w,z,y,x;x=a->x;y=a->y;z=a->z;w=a->w;((volatile IzCollCapsule *)obj)->f8=x;obj->fC=y;obj->f10=z;((volatile IzCollCapsule *)obj)->f14=w;}obj->f2C=dist;return 1;}IzVec_Sub(&raw16,(s32)b,(s32)c);t16=raw16;delta.x=t16.x;delta.y=t16.y;delta.z=t16.z;delta.w=t16.w;t=IzVec_Dot(&delta.x,&v.x)/bb;if(t<lbl_80575878)t=lbl_80575878;else if(t>lbl_8057587C)t=lbl_8057587C;IzVec_Scale(&raw17,&v,t);t17=raw17;delta.x-=t17.x;delta.y-=t17.y;delta.z-=t17.z;dist=IzVec_Dot(&delta.x,&delta.x);if(dist<=rr){{f32 w,z,y,x;x=b->x;y=b->y;z=b->z;w=b->w;((volatile IzCollCapsule *)obj)->f8=x;obj->fC=y;obj->f10=z;((volatile IzCollCapsule *)obj)->f14=w;}obj->f2C=dist;return 1;}bb=aw/aa;if(bb<lbl_80575878)bb=lbl_80575878;else if(bb>lbl_8057587C)bb=lbl_8057587C;IzVec_Scale(&raw18,&u,bb);t18=raw18;IzVec_Sub(&raw19,(s32)&t18,(s32)&w);t19=raw19;delta.x=t19.x;delta.y=t19.y;delta.z=t19.z;delta.w=t19.w;dist=IzVec_Dot(&delta.x,&delta.x);if(dist<=rr){IzVec_Scale(&raw20,&u,bb);t20=raw20;IzVec_Add(&raw21.x,a,&t20);t21=raw21;obj->f8=t21.x;obj->fC=t21.y;obj->f10=t21.z;obj->f14=t21.w;obj->f2C=dist;return 1;}IzVec_Sub(&raw22,(s32)d,(s32)a);t22=raw22;delta.x=t22.x;delta.y=t22.y;delta.z=t22.z;delta.w=t22.w;lastS=IzVec_Dot(&delta.x,&u.x)/aa;if(lastS<lbl_80575878)lastS=lbl_80575878;else if(lastS>lbl_8057587C)lastS=lbl_8057587C;IzVec_Scale(&raw23,&u,lastS);t23=raw23;delta.x-=t23.x;delta.y-=t23.y;delta.z-=t23.z;dist=IzVec_Dot(&delta.x,&delta.x);if(dist<=rr){IzVec_Scale(&raw24,&u,lastS);t24=raw24;IzVec_Add(&raw25.x,a,&t24);t25=raw25;obj->f8=t25.x;obj->fC=t25.y;obj->f10=t25.z;obj->f14=t25.w;obj->f2C=dist;return 1;}return 0;} /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
 
-s32 fn_80385214(S80385214 *arg0,CollVec4 *a1,CollVec4 *a2, CollVec4 *a3) {
+s32 IzColl_SegmentTriangleHit(S80385214 *arg0,CollVec4 *a1,CollVec4 *a2, CollVec4 *a3) {
  M2C_UNK IzVec_Sub(void*,s32,s32); M2C_UNK IzVec_Cross(s32,void*,void*);
  M2C_UNK IzVec_Normalize(f32*,f32*); f32 IzVec_Dot(f32*,f32*); f32 IzFAbs(f32);
  void IzVec_Scale(void*,void*,f32); M2C_UNK IzVec_Add(f32*,void*,void*);
@@ -444,7 +444,7 @@ s32 fn_80385214(S80385214 *arg0,CollVec4 *a1,CollVec4 *a2, CollVec4 *a3) {
  }return 0;
 }
 
-s32 fn_803855D0(Obj80439B58 *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restrict arg3) {
+s32 IzColl_SphereTriangleHit(IzCollSphere *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restrict arg3) {
  M2C_UNK IzVec_Sub(void*,s32,s32);
  M2C_UNK IzVec_Cross(s32,void*,void*);
  M2C_UNK IzVec_Normalize(f32*,f32*);
@@ -497,8 +497,8 @@ s32 fn_803855D0(Obj80439B58 *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restric
  len2=d.x*d.x+d.y*d.y+d.z*d.z;
  if(len2<=*arg3**arg3) {
  qx=arg1[0].x;qy=arg1[0].y;qz=arg1[0].z;qw=arg1[0].w;
- ((volatile Obj80439B58 *)arg0)->f8=qx;arg0->fC=qy; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
- arg0->f10=qz;((volatile Obj80439B58 *)arg0)->f14=qw;
+ ((volatile IzCollSphere *)arg0)->f8=qx;arg0->fC=qy; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+ arg0->f10=qz;((volatile IzCollSphere *)arg0)->f14=qw;
  arg0->f18=normal.x;arg0->f1C=normal.y;
  arg0->f20=normal.z;arg0->f24=normal.w;
  arg0->f2C=len2;
@@ -510,8 +510,8 @@ s32 fn_803855D0(Obj80439B58 *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restric
  len2_2=d.x*d.x+d.y*d.y+d.z*d.z;
  if(len2_2<=*arg3**arg3) {
  qx_2=arg1[1].x;qy_2=arg1[1].y;qz_2=arg1[1].z;qw_2=arg1[1].w;
- ((volatile Obj80439B58 *)arg0)->f8=qx_2;arg0->fC=qy_2;
- arg0->f10=qz_2;((volatile Obj80439B58 *)arg0)->f14=qw_2;
+ ((volatile IzCollSphere *)arg0)->f8=qx_2;arg0->fC=qy_2;
+ arg0->f10=qz_2;((volatile IzCollSphere *)arg0)->f14=qw_2;
  arg0->f18=normal.x;arg0->f1C=normal.y;
  arg0->f20=normal.z;arg0->f24=normal.w;
  arg0->f2C=len2_2;
@@ -523,8 +523,8 @@ s32 fn_803855D0(Obj80439B58 *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restric
  len2_3=d.x*d.x+d.y*d.y+d.z*d.z;
  if(len2_3<=*arg3**arg3) {
  qx_3=arg1[2].x;qy_3=arg1[2].y;qz_3=arg1[2].z;qw_3=arg1[2].w;
- ((volatile Obj80439B58 *)arg0)->f8=qx_3;arg0->fC=qy_3;
- arg0->f10=qz_3;((volatile Obj80439B58 *)arg0)->f14=qw_3;
+ ((volatile IzCollSphere *)arg0)->f8=qx_3;arg0->fC=qy_3;
+ arg0->f10=qz_3;((volatile IzCollSphere *)arg0)->f14=qw_3;
  arg0->f18=normal.x;arg0->f1C=normal.y;
  arg0->f20=normal.z;arg0->f24=normal.w;
  arg0->f2C=len2_3;
@@ -548,8 +548,8 @@ s32 fn_803855D0(Obj80439B58 *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restric
  if(dd>=r2)return 0;
  de=dd;
  px=arg1[0].x;py=arg1[0].y;pz=arg1[0].z;pw=arg1[0].w;
- ((volatile Obj80439B58 *)arg0)->f8=px;arg0->fC=py;
- arg0->f10=pz;((volatile Obj80439B58 *)arg0)->f14=pw;
+ ((volatile IzCollSphere *)arg0)->f8=px;arg0->fC=py;
+ arg0->f10=pz;((volatile IzCollSphere *)arg0)->f14=pw;
  } else {
  IzVec_Scale(&raw13,&e,s);t13=raw13;
  IzVec_Add(&raw14.x,&t13,arg1);t14=raw14;
@@ -579,8 +579,8 @@ s32 fn_803855D0(Obj80439B58 *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restric
  if(dd>=r2)return 0;
  de=dd;
  px=arg1[0].x;py=arg1[0].y;pz=arg1[0].z;pw=arg1[0].w;
- ((volatile Obj80439B58 *)arg0)->f8=px;arg0->fC=py;
- arg0->f10=pz;((volatile Obj80439B58 *)arg0)->f14=pw;
+ ((volatile IzCollSphere *)arg0)->f8=px;arg0->fC=py;
+ arg0->f10=pz;((volatile IzCollSphere *)arg0)->f14=pw;
  } else {
  IzVec_Scale(&raw17,&e,s);t17=raw17;
  IzVec_Add(&raw18.x,&t17,arg1);t18=raw18;
@@ -610,8 +610,8 @@ s32 fn_803855D0(Obj80439B58 *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restric
  if(dd>=r2)return 0;
  de=dd;
  px=arg1[1].x;py=arg1[1].y;pz=arg1[1].z;pw=arg1[1].w;
- ((volatile Obj80439B58 *)arg0)->f8=px;arg0->fC=py;
- arg0->f10=pz;((volatile Obj80439B58 *)arg0)->f14=pw;
+ ((volatile IzCollSphere *)arg0)->f8=px;arg0->fC=py;
+ arg0->f10=pz;((volatile IzCollSphere *)arg0)->f14=pw;
  } else {
  IzVec_Scale(&raw21,&e,s);t21=raw21;
  IzVec_Add(&raw22.x,&t21,arg1+1);t22=raw22;
@@ -635,8 +635,8 @@ void fn_803861A0(void) {
 
 }
 
-void fn_803861A4(void) {
-    s32 fn_80392878();
+void IzGx_ClearEfbIfPass(void) {
+    s32 HyIsRenderPass();
     void GXSetColorUpdate(s32);
     void GXSetAlphaUpdate(s32);
     void GXSetZMode(s32, s32, s32);
@@ -647,7 +647,7 @@ void fn_803861A4(void) {
     S803861A4_temp_r30 *temp_r30;
     T_fn_803861A4_temp_r31 *temp_r31;
 
-    if (fn_80392878() != 0) {
+    if (HyIsRenderPass() != 0) {
         GXSetColorUpdate(0);
         GXSetAlphaUpdate(0);
         GXSetZMode(1, 7, 1);
@@ -662,7 +662,7 @@ void fn_803861A4(void) {
     }
 }
 
-void fn_80386258(void) {
+void IzGx_ClearEfb(void) {
     void GXSetColorUpdate(s32);
     void GXSetAlphaUpdate(s32);
     void GXSetZMode(s32, s32, s32);

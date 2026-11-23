@@ -1,14 +1,14 @@
 /* Functions from 0x801475F8 to 0x8014796C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DF4E0.h"
-#include "cls/Obj80406E20.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cls/IzBase.h"
+#include "cls/SlgUnit.h"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* S_SelValue8013AC4C_801475F8: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_801475F8_MEMBERS \
     u8 p0[0x21C]; \
-    struct Obj803EC3F8 *f21C;
+    struct GnuMdlInfo *f21C;
 typedef struct S_SelValue8013AC4C_801475F8 { S_SelValue8013AC4C_801475F8_MEMBERS } S_SelValue8013AC4C_801475F8;
 /* SlgThinkManager: first parameter of SlgThinkManager_Reset */
 typedef struct SlgThinkManager {
@@ -45,7 +45,7 @@ typedef struct SlgThinkManager {
     s32 f78;
     s32 f7C;
 } SlgThinkManager;
-/* SlgThinkManager: vtable SlgThinkManager_vtbl (auto/text_801475F8.c); ctor/dtor SlgThinkManager_ctor, SlgThinkManager_dtor; alloc size 0x30; base Obj803DF4E0 */
+/* SlgThinkManager: vtable SlgThinkManager_vtbl (auto/text_801475F8.c); ctor/dtor SlgThinkManager_ctor, SlgThinkManager_dtor; alloc size 0x30; base IzBase */
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj804013E8_f28 Obj804013E8_f28;
 #define Obj804013E8_f28_MEMBERS \
@@ -54,31 +54,31 @@ typedef struct Obj804013E8_f28 Obj804013E8_f28;
 struct Obj804013E8_f28 { Obj804013E8_f28_MEMBERS };
 
 extern void *SlgThinkManager_vtbl[];
-M2C_UNK fn_801C19C8(void *, s32);
+M2C_UNK SlgUnit_Vibrate(void *, s32);
 
-void fn_800F0240(void);
+void SlgMsgNode_OnMessage(void);
 M2C_UNK SlgThinkManager_dtor(SlgThinkManager *arg0, s32 arg1);
 void SlgThinkManager_dtor_thunk(s32 arg0);
-extern void fn_8019A3D0();
-void *SlgThinkManager_vtbl[0x8] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkManager_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkManager_dtor_thunk, (void *)fn_8019A3D0, (void *)fn_800F0240 };
+extern void SlgMsgNode_BroadcastMessage();
+void *SlgThinkManager_vtbl[0x8] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkManager_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkManager_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
 
 extern s32 gSlgWork;
 
-M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
 
 void fn_801BFED8(void *, s16);
 
-u32 fn_801B2D10(void *, s32);
+u32 SlgUnit_RemapResId(void *, s32);
 
 M2C_UNK GnkDelete(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_801475F8 *owner, s32 id, s32 variant) {
-    Obj803EC3F8_entry *entry;
+    GnuMdlInfo_entry *entry;
     u32 index;
-    Obj803EC3F8 *table;
+    GnuMdlInfo *table;
 
     if (owner->f21C == NULL) return 0;
-    index = fn_801B2D10(owner, id);
+    index = SlgUnit_RemapResId(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = 0;
     else entry = &table->f1C[index];
@@ -210,19 +210,19 @@ void *SlgThinkManager_AddThink(SlgThinkManager *arg0, s32 arg1) {
     void *fn_801C7EB0(s32, s32, void *);
     Obj804013E8_f28 *p = (Obj804013E8_f28 *)arg0->f28;
     Obj803DFE00V *node;
-    Obj80406E20 *cur;
-    Obj80406E20 *next;
+    SlgUnit *cur;
+    SlgUnit *next;
 
     node = (Obj803DFE00V *)fn_801C7EB0(p->f468, arg1, p);
     if (node == NULL) {
         return NULL;
     }
-    cur = (Obj80406E20 *)arg0->f2C;
+    cur = (SlgUnit *)arg0->f2C;
     if (cur == NULL) {
         arg0->f2C = node;
         return node;
     }
-    while ((next = (Obj80406E20 *)cur->f28) != NULL) {
+    while ((next = (SlgUnit *)cur->f28) != NULL) {
         cur = next;
     }
     cur->f28 = (s32)node;

@@ -6,7 +6,7 @@
 #include "cls/S801A67E0.h"
 #include "cls/S801B444C.h"
 #include "cls/SlgMassUnit.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 #include "cls/SlgWorkRef.h"
 #include "cls/S801B3040.h"
 #include "cls/S80362BB0.h"
@@ -16,7 +16,7 @@ extern "C" {
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_801B3C70_0 { u8 p0[0x3E0]; void*f3E0; } Vfn_801B3C70_0;
 typedef struct Vfn_801B3780_0 { u8 p0[0x13C]; u32 f13C; } Vfn_801B3780_0;
-/* S801A5624: first parameter of fn_801B424C; merged: S801A5778, S801B1148, S801B3BDC, S801B3FF8, S801B42C4 */
+/* S801A5624: first parameter of SlgUnit_SendAbkMessage; merged: S801A5778, S801B1148, S801B3BDC, S801B3FF8, S801B42C4 */
 typedef struct S801A5624 {
     u8 p0[0x3E0];
     struct N_fn_801B3FF8_p *f3E0;
@@ -170,7 +170,7 @@ extern void *gSlgMain;
 
 M2C_UNK HyEnv_CommitAttr(s32);
 
-Vfn_801B3780_0 *fn_801C116C(void *);
+Vfn_801B3780_0 *SlgUnit_GetTeamData(void *);
 
 typedef struct EmbeddedAt14 {
     u8 pad[0x14];
@@ -224,21 +224,21 @@ extern const char lbl_803C2BB0[];
 
 EmbeddedAt14 * SlgUnitAbk_ctor(EmbeddedAt14 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void fn_801B3080(void *arg0, f32 delta);
+void SlgUnitAbk_Calc(void *arg0, f32 delta);
 
-void fn_801B33BC(void *arg0, f32 farg0);
+void SlgUnitAbk_Draw(void *arg0, f32 farg0);
 
 void SlgUnitAbk_Update(void *arg0);
 
 void fn_801B3608(void *arg0, s32 arg1);
 
 s32 SlgUnit_IsAbkFinished(const void *arg0, s32 arg1) {
-    s32 fn_8001B544(void *);
+    s32 AbkPlayer_IsFinished(void *);
     T_fn_801B3688_var_r31 *var_r31;
 
     var_r31 = (T_fn_801B3688_var_r31 *)(*(void *const *) ((const u8 *) arg0 + 0x3E0));
     while (var_r31 != NULL) {
-        if (arg1 == var_r31->fEC && !(var_r31->fE8 & 0x80) && fn_8001B544(var_r31->f14) == 0) {
+        if (arg1 == var_r31->fEC && !(var_r31->fE8 & 0x80) && AbkPlayer_IsFinished(var_r31->f14) == 0) {
             return 0;
         }
         var_r31 = var_r31->fF4;
@@ -291,7 +291,7 @@ prev=(N_fn_801B3780_cur *)cur; cur=(S801B3040 *)(cur->fF4);
 if(!prev) arg0->f3E0=p;
 else prev->fF4=p;
 p->fF4=cur;
-index=fn_801C116C(arg0)->f13C;
+index=SlgUnit_GetTeamData(arg0)->f13C;
 table=gSlgWork->f54;
 if(table) {
 data=table->f48;
@@ -326,8 +326,8 @@ if(flags&16) obj->fE8|=0x20;
 return obj;
 }
 
-u32 fn_8000FCE0(void);
-M2C_UNK fn_8000FB90(M2C_UNK);
+u32 GnkEnvGetCurrent(void);
+M2C_UNK GnkEnvSelect(M2C_UNK);
 /* unit-local structs (m2 fork A) */
 typedef struct N_fn_801B39C0_e {
     u8 p0[0xE8];
@@ -342,7 +342,7 @@ void SlgUnit_DeleteAbks(S801A5624 *arg0, s32 arg1) {
     N_fn_801B3780_cur *prev;
     N_fn_801B39C0_e *e;
 
-    level = fn_8000FCE0();
+    level = GnkEnvGetCurrent();
     e = (N_fn_801B39C0_e *)arg0->f3E0;
     prev = (N_fn_801B3780_cur *)NULL;
     while (e != NULL) {
@@ -360,8 +360,8 @@ void SlgUnit_DeleteAbks(S801A5624 *arg0, s32 arg1) {
             e = (N_fn_801B39C0_e *)next;
         }
     }
-    if (level != fn_8000FCE0()) {
-        fn_8000FB90(level);
+    if (level != GnkEnvGetCurrent()) {
+        GnkEnvSelect(level);
     }
 }
 
@@ -372,7 +372,7 @@ void SlgUnit_DeleteAbk(S801A67E0 *arg0, s32 arg1) {
     N_fn_801B3780_cur *prev;
     T_fn_801B3A84_prev *e;
 
-    level = fn_8000FCE0();
+    level = GnkEnvGetCurrent();
     e = (T_fn_801B3A84_prev *)arg0->f3E0;
     prev = (N_fn_801B3780_cur *)NULL;
     while (e != NULL) {
@@ -389,8 +389,8 @@ void SlgUnit_DeleteAbk(S801A67E0 *arg0, s32 arg1) {
         }
         e = next;
     }
-    if (level != fn_8000FCE0()) {
-        fn_8000FB90(level);
+    if (level != GnkEnvGetCurrent()) {
+        GnkEnvSelect(level);
     }
 }
 
@@ -401,7 +401,7 @@ void SlgUnit_DeleteAbkByOwner(S801A67E0 *arg0, void *arg1) {
     N_fn_801B3780_cur *prev;
     T_fn_801B3B30_prev *e;
 
-    level = fn_8000FCE0();
+    level = GnkEnvGetCurrent();
     e = (T_fn_801B3B30_prev *)arg0->f3E0;
     prev = (N_fn_801B3780_cur *)NULL;
     while (e != NULL) {
@@ -418,8 +418,8 @@ void SlgUnit_DeleteAbkByOwner(S801A67E0 *arg0, void *arg1) {
         }
         e = next;
     }
-    if (level != fn_8000FCE0()) {
-        fn_8000FB90(level);
+    if (level != GnkEnvGetCurrent()) {
+        GnkEnvSelect(level);
     }
 }
 
@@ -429,7 +429,7 @@ void SlgUnit_DeleteAllAbk(S801A5624 *arg0) {
     u32 level;
     N_fn_801B3780_cur *e;
 
-    level = fn_8000FCE0();
+    level = GnkEnvGetCurrent();
     e = (N_fn_801B3780_cur *)arg0->f3E0;
     while (e != NULL) {
         next = (N_fn_801B3780_cur *)e->fF4;
@@ -437,14 +437,14 @@ void SlgUnit_DeleteAllAbk(S801A5624 *arg0) {
         e = next;
     }
     arg0->f3E0 = 0;
-    if (level != fn_8000FCE0()) {
-        fn_8000FB90(level);
+    if (level != GnkEnvGetCurrent()) {
+        GnkEnvSelect(level);
     }
 }
 
-s32 fn_8001B544(void *);
+s32 AbkPlayer_IsFinished(void *);
 /* unit-local structs (m2 fork A) */
-void fn_801B3C70(S801A57C4 *arg0,s32 arg1) {
+void SlgUnit_CalcAbk(S801A57C4 *arg0,s32 arg1) {
 extern s32 gHyCurrentEnv;
 extern T_lbl_8056FFC8 *gSlgRoot;
 
@@ -452,7 +452,7 @@ struct { u32 value; } level; SlgUnitAbk *next; SlgUnitAbk *e; N_fn_801B3780_cur 
 e=arg0->f3E0; prev=(N_fn_801B3780_cur *)NULL;
 level.value=(u32)arg0;
 arg0=(S801A57C4 *)arg1;
-arg1=fn_8000FCE0();
+arg1=GnkEnvGetCurrent();
 {
 u32 state;
 zero=0.0f;
@@ -460,14 +460,14 @@ S80362BB0 *vS80362BB0 = (S80362BB0 *)gHyCurrentEnv;
 state=vS80362BB0->f120->f42;
 while(e) {
 if((s32)arg0==e->f104) {
-if(!(e->fE8&0x20) && fn_8001B544(&e->f14)) goto remove;
+if(!(e->fE8&0x20) && AbkPlayer_IsFinished(&e->f14)) goto remove;
 {
 s32 expired=0;
 f32 limit=e->f100;
 if(limit>zero && e->fF8>=limit) expired=1;
 if(expired) goto remove;
 }
-{ f32 delta = (gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f:gSlgRoot->f50; fn_801B3080(e,delta); }
+{ f32 delta = (gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f:gSlgRoot->f50; SlgUnitAbk_Calc(e,delta); }
 }
 prev=(N_fn_801B3780_cur *)e; e=(SlgUnitAbk *)e->fF4; continue;
 remove:
@@ -477,7 +477,7 @@ if(prev) prev->fF4=next; else vVfn_801B3C70_0->f3E0=next;
 delete (ListObj*)e;
 e=next;
 }
-if((u32)arg1!=fn_8000FCE0()) fn_8000FB90(arg1);
+if((u32)arg1!=GnkEnvGetCurrent()) GnkEnvSelect(arg1);
 mgr=gHyCurrentEnv;
     S80362BB0 *mgr_s = (S80362BB0 *)mgr;
 if(state!=(mgr_s->f120)->f42) {
@@ -487,10 +487,10 @@ HyEnv_CommitAttr(mgr);
 }
 }
 /* unit-local structs (m2 fork A) */
-M2C_UNK fn_801B3DF0(S801A5624 *arg0) {
-u32 fn_8000FCE0(void);
-void fn_8000FB90(u32);
-void fn_801B33BC(void *,f32);
+M2C_UNK SlgUnit_DrawAbk(S801A5624 *arg0) {
+u32 GnkEnvGetCurrent(void);
+void GnkEnvSelect(u32);
+void SlgUnitAbk_Draw(void *,f32);
 void HyEnv_CommitAttr(void *);
 extern s32 gHyCurrentEnv;
 u32 saved[4];
@@ -499,21 +499,21 @@ u32 old;
 S80362BB0 *p =(S80362BB0 *)arg0->f3E0;
 S80362BB0_f120 *state;
 f32 value;
-old=fn_8000FCE0();
+old=GnkEnvGetCurrent();
 for(s32 i=0;i<4;i++) {
-fn_8000FB90(i);
+GnkEnvSelect(i);
 S80362BB0 *vS80362BB02 = (S80362BB0 *)gHyCurrentEnv;
 state=vS80362BB02->f120;
 saved[i]=state->f42;
 values[i]=state->f3C;
 }
 while(p) {
-fn_801B33BC(p,values[p->f10C]);
+SlgUnitAbk_Draw(p,values[p->f10C]);
 p=p->fF4;
 }
 for(s32 i=0;i<4;i++) {
 u32 sv;
-fn_8000FB90(i);
+GnkEnvSelect(i);
 sv=saved[i];
 p=(S80362BB0 *)gHyCurrentEnv;
 if(sv!=p->f120->f42) {
@@ -527,7 +527,7 @@ HyEnv_CommitAttr(p);
 p->f120->f3C=value;
 }
 }
-if(old!=fn_8000FCE0()) fn_8000FB90(old);
+if(old!=GnkEnvGetCurrent()) GnkEnvSelect(old);
 }
 void SlgUnit_UpdateAbks(S801A57C4 *arg0) {
     SlgUnitAbk *p;
@@ -587,7 +587,7 @@ void fn_801B4100(T_fn_801B4100_arg0 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_801B417C(S801A67E0 *arg0, s32 arg1) {
+void SlgUnit_RestartAbk(S801A67E0 *arg0, s32 arg1) {
     M2C_UNK AbkPlayer_Restart(void *);
     T_fn_801B3B30_prev *p;
 
@@ -598,7 +598,7 @@ void fn_801B417C(S801A67E0 *arg0, s32 arg1) {
     }
 }
 
-void fn_801B41DC(Obj80406E20 *arg0, s32 arg1) {
+void SlgUnit_PauseAbk(SlgUnit *arg0, s32 arg1) {
     T_fn_801B41DC_p *p;
 
     for (p = (T_fn_801B41DC_p *)arg0->f3E0; p != NULL; p = p->fF4) {
@@ -608,7 +608,7 @@ void fn_801B41DC(Obj80406E20 *arg0, s32 arg1) {
     }
 }
 
-void fn_801B4214(S801A67E0 *arg0, s32 arg1) {
+void SlgUnit_ResumeAbk(S801A67E0 *arg0, s32 arg1) {
     T_fn_801B4214_p *p;
 
     for (p = (T_fn_801B4214_p *)arg0->f3E0; p != NULL; p = p->fF4) {
@@ -619,7 +619,7 @@ void fn_801B4214(S801A67E0 *arg0, s32 arg1) {
 }
 
 /* unit-local structs (m2 fork A) */
-void fn_801B424C(S801A5624 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void SlgUnit_SendAbkMessage(S801A5624 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK AbkPlayer_SendMessage(void *, s32, s32, s32, s32);
     N_fn_801B3FF8_p *p;
 
@@ -642,7 +642,7 @@ void fn_801B42C4(S801A5624 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-void *SlgUnit_FindFirstAbk(Obj80406E20 *arg0, s32 arg1) {
+void *SlgUnit_FindFirstAbk(SlgUnit *arg0, s32 arg1) {
     T_fn_801B4334_p *p;
 
     arg0->f3E4 = arg1;

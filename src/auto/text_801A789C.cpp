@@ -1,7 +1,7 @@
 /* Functions from 0x801A789C to 0x801A9248, a part of text_801A789C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameState.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 s32 fn_801C113C(void *);
@@ -344,9 +344,9 @@ static inline BOOL Game_IsBusy(void) {
 s32 fn_801BFF68(void *, s32);
 
 static inline BOOL isUnset(s32 arg0) {
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
 
-    return fn_801CC084(arg0) == 0;
+    return SlgGetCharCategory(arg0) == 0;
 }
 
 struct Quat {
@@ -355,7 +355,7 @@ struct Quat {
 
 M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
 
-s32 fn_8019F8C0(void *);
+s32 SlgGetBattleIndex(void *);
 
 static inline BOOL Actor_fn_801C113C_Is0(void *arg0) {
     s32 fn_801C113C(void *);
@@ -363,7 +363,7 @@ static inline BOOL Actor_fn_801C113C_Is0(void *arg0) {
     return fn_801C113C(arg0) == 0;
 }
 
-Ret801C8D28 fn_801C8D28(void *);
+Ret801C8D28 SlgUnit_UpdateTransform(void *);
 
 s32 fn_801C0B18(const void *);
 
@@ -566,7 +566,7 @@ s32 fn_801A7D74(S801A7D74 *arg0, T_fn_801A7E28_arg1 *arg1) {
     }
     temp_r0_2 = arg0->f3B8;
     if (temp_r0_2 == 2) {
-        temp_r3 = fn_8019F8C0(arg0->f34);
+        temp_r3 = SlgGetBattleIndex(arg0->f34);
         if (temp_r3 == 4 || temp_r3 == 0x12) {
             return 1;
         }
@@ -649,7 +649,7 @@ s32 fn_801A80F4(T_fn_801A80F4_arg0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
  s32 adjust;
  s16 rem,count,step;
  Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0;
- if(arg0->f94==1 && gSlgFlag->f30==7 && fn_8019F8C0(arg0->f34)>20 && !fn_801C128C(arg0)) return vObj80406E20V->m801A8AB8(arg1,arg2,arg3);
+ if(arg0->f94==1 && gSlgFlag->f30==7 && SlgGetBattleIndex(arg0->f34)>20 && !fn_801C128C(arg0)) return vObj80406E20V->m801A8AB8(arg1,arg2,arg3);
  if(arg2) {
  if(!(arg0->fA8&1)) return 0;
  if(gSlgWork->f10) return 0;
@@ -760,8 +760,8 @@ s32 fn_801A8578(T_fn_801A8578_arg0 *arg0) {
     if (arg0->f454 != obj->f454) {
         return 0;
     }
-    fn_801C8D28(obj);
-    fn_801C8D28(arg0);
+    SlgUnit_UpdateTransform(obj);
+    SlgUnit_UpdateTransform(arg0);
     IzVec_Sub(&a, (s32) arg0 + 0x29C, (s32) ((void *)obj) + 0x29C);
     b = a;
     if (Actor_IsZero(arg0)) {
@@ -778,7 +778,7 @@ s32 fn_801A8578(T_fn_801A8578_arg0 *arg0) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_801A86D4(S801A67E0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
-s32 fn_8019F8C0(void *);
+s32 SlgGetBattleIndex(void *);
 s32 fn_801C1074(void *,void *);
 M2C_UNK ScrReadFlag(void *,s32,s32);
 M2C_UNK IzFree(void *,M2C_UNK);
@@ -802,7 +802,7 @@ if(!(actor->f60&2)) return 0;
 if(fn_801C0B18(actor)==2) return 0;
 id=gSlgFlag->f30;
 if(id==7) {
-if(fn_8019F8C0(&actor->f34)==20) {
+if(SlgGetBattleIndex(&actor->f34)==20) {
 return ((Obj80406E20V*)actor)->m801A8AB8(paired,arg2,checkPartner);
 }
 return 0;
@@ -863,7 +863,7 @@ return 1;
 
 s32 fn_801A8AB8(S801A67E0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
  extern T_lbl_8056FF68 *gSlgFlag;
- s32 fn_8016CD18(void *,s32);
+ s32 SlgGarden_FindUnitEntry(void *,s32);
  s32 fn_801C1074(void *,void *);
  s32 id,adjust;
  T_fn_801A8AB8_other *other;
@@ -872,7 +872,7 @@ s32 fn_801A8AB8(S801A67E0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
  if(arg0->f94!=1) return 0;
  id=gSlgFlag->f30;
  if(id!=7) return 0;
- if(fn_8019F8C0(&arg0->f34)<20) return 0;
+ if(SlgGetBattleIndex(&arg0->f34)<20) return 0;
  if(arg2) {
  if(!(arg0->fA8&1)) return 0;
  if(gSlgWork->f10) return 0;
@@ -880,7 +880,7 @@ s32 fn_801A8AB8(S801A67E0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
  if(!(arg0->f60&2)) return 0;
  if(fn_801C0B18(arg0)==2) return 0;
  other=(T_fn_801A8AB8_other *)SlgUnits_FindByCharId(&gSlgWork->f64,id,0);
- if(!fn_8016CD18(gSlgWork->f64,id)) return 0;
+ if(!SlgGarden_FindUnitEntry(gSlgWork->f64,id)) return 0;
  if(arg0->fA4&0x10) return 0;
  step=arg0->f7E; count=arg0->f7A;
  rem=count%step; adjust=rem?(s32)rem:(s32)step;
@@ -938,22 +938,22 @@ s32 fn_801A8D50(T_fn_801A8D50_arg0 *arg0) {
 s32 fn_801A8DE0(T_fn_801A8DE0_arg0 *arg0, s32 arg1) {
     extern T_lbl_8056FF68 *gSlgFlag;
     extern T_lbl_8056FFBC *gSlgWork;
-    s32 fn_8019F8C0(void *);
-    s32 fn_801A60F4(void *);
-    s32 fn_801CC084(s32);
+    s32 SlgGetBattleIndex(void *);
+    s32 SlgUnit_GetAreaEntry(void *);
+    s32 SlgGetCharCategory(s32);
     s32 temp;
 
     if (gSlgWork->f10 != 0) {
         return 0;
     }
-    temp = fn_801CC084(arg0->f94) == 0;
+    temp = SlgGetCharCategory(arg0->f94) == 0;
     if (!temp) {
         return 0;
     }
-    if (fn_8019F8C0(arg0->f34) == 4 && gSlgFlag->f248 == 0) {
+    if (SlgGetBattleIndex(arg0->f34) == 4 && gSlgFlag->f248 == 0) {
         return 0;
     }
-    if (fn_801A60F4(arg0) == 0) {
+    if (SlgUnit_GetAreaEntry(arg0) == 0) {
         return 0;
     }
     if (arg1 != 0) {
@@ -970,7 +970,7 @@ s32 fn_801A8DE0(T_fn_801A8DE0_arg0 *arg0, s32 arg1) {
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void *fn_801A8EBC(T_fn_801A8EBC_self *selfArg) {
     s32 fn_801A9228(s32);
-    s32 fn_8019F8C0(void *);
+    s32 SlgGetBattleIndex(void *);
     s32 fn_80169A2C(s32, s32, s32);
     s32 IzIRand(s32);
     M2C_UNK ScrReadFlag(void *, s32, s32);
@@ -994,7 +994,7 @@ void *fn_801A8EBC(T_fn_801A8EBC_self *selfArg) {
     player = gSlgWork->f68;
     if (((void *)player) == self) return NULL;
     if (fn_801A9228(8) != 0) return NULL;
-    st = fn_8019F8C0(self->f34);
+    st = SlgGetBattleIndex(self->f34);
     if (enabled.value == 0) return NULL;
     if (st == 5 && type == 4) return NULL;
     if (type == 7) return NULL;

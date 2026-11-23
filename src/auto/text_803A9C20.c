@@ -34,7 +34,7 @@ q=n/wl;r=n%wl;m=cl*q;if(r>cl)r=cl;m+=r;
 }
 m*=32>>vl;bits=m*(vn+1);rem=bits%32;if(rem)bits+=32-rem;return bits/8;
 }
-s32 fn_803A9C20(s32 arg0,s32 arg1,struct StA9C20 *state,const u8 *data,s32 count) {
+s32 IzVif_ExecuteConvert(s32 arg0,s32 arg1,struct StA9C20 *state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; T_fn_803A9C20_state *dst; s32 *values; s32 *outp,*rowv,*colv;
 s32 n2,vn; u32 kind,hdr;

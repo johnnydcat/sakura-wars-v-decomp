@@ -1,4 +1,4 @@
-/* Functions from 0x801DEE7C to 0x801DF408 (incl. its static initialiser fn_801DF368, was text_801DF368.c). */
+/* Functions from 0x801DEE7C to 0x801DF408 (incl. its static initialiser AdvStick_SInit, was text_801DF368.c). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 #include "cls/MrsUnit.h"
@@ -15,7 +15,7 @@ typedef struct AdvStick {
     u8 pCC[0xC];
     u32 fD8;    /* text colour */
 } AdvStick;
-/* .sdata2 names of the command table lbl_804083F0 */
+/* .sdata2 names of the command table AdvStick_CommandTable */
 const char lbl_80573E30[6] = "start";
 const char lbl_80573E38[5] = "stop";
 const char lbl_80573E40[5] = "lips";
@@ -28,7 +28,7 @@ const volatile f32 lbl_80573E54 = 400.0f;
 const volatile f32 lbl_80573E58 = 140.0f;
 typedef struct { u32 a, b, c; } Ptmf_801DF368;
 typedef struct { u32 id; const char *name; Ptmf_801DF368 fn; } Ent_801DF368;
-extern const Ent_801DF368 lbl_804083F0[4];
+extern const Ent_801DF368 AdvStick_CommandTable[4];
 extern u32 AdvStick_vtbl[0x10];
 #pragma readonly_strings on
 #pragma pool_strings on
@@ -45,7 +45,7 @@ extern void *gHyCurrentEnv;
 void *AdvStick_ctor(AdvStick *arg0, s32 arg1) {
     M2C_UNK MrsUnit_ctor(void *, s32, s32);
     M2C_UNK GnuTextBuf_ctor(void *, s32, s32);
-    M2C_UNK fn_800B9AD4(void *, s32, s32);
+    M2C_UNK GnuTextBuf_Resize(void *, s32, s32);
     M2C_UNK GnuTextBuf_Print(void *, void *, f32, f32, f32);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
     f32 a;
@@ -56,7 +56,7 @@ void *AdvStick_ctor(AdvStick *arg0, s32 arg1) {
     MrsUnit_ctor(arg0, arg1, 0x1008);
     arg0->f10 = AdvStick_vtbl;
     GnuTextBuf_ctor(arg0->f98, 1, 1);
-    fn_800B9AD4(arg0->f98, 0x28, 5);
+    GnuTextBuf_Resize(arg0->f98, 0x28, 5);
     a = lbl_80573E4C;
     b = lbl_80573E50;
     c = lbl_80573E54;
@@ -66,7 +66,7 @@ void *AdvStick_ctor(AdvStick *arg0, s32 arg1) {
     arg0->fC4 = c;
     arg0->fC8 = d;
     GnuTextBuf_Print(arg0->f98, "@fs25:@fs24:@fm0:@fa1:@dc0:@lm3:@la1:", c, b, a);
-    MrsUnit_AddCommandTable(arg0, (void *)lbl_804083F0);
+    MrsUnit_AddCommandTable(arg0, (void *)AdvStick_CommandTable);
     return arg0;
 }
 
@@ -85,30 +85,30 @@ AdvStick *AdvStick_dtor(AdvStick *arg0, s32 arg1) {
 }
 
 void AdvStick_Phase3Pre(AdvStick *arg0) {
-    void fn_800AED0C(void *, s32, s32, s32, s32);
-    void fn_800AEDE4(void *, s32);
-    void fn_800BA014(void *);
+    void GnuEnvChange_ctor(void *, s32, s32, s32, s32);
+    void GnuEnvChange_dtor(void *, s32);
+    void GnuTextBuf_Draw(void *);
     void *HyEnv_GetMatrix(void *);
     void IzMtx_Identity(void *);
     void IzMtx_CopyTranslate(void *, void *, void *);
-    void fn_80362410(void *, s32, s32);
+    void HyDrawColorPoly(void *, s32, s32);
     DrawQuad v;
     u8 state[0x18];
     s32 a[4], b[4];
     void *m;
     if (arg0->f4 & 0x8000) {
-        fn_800AED0C(state, 3, 0x50, 1, 1);
+        GnuEnvChange_ctor(state, 3, 0x50, 1, 1);
         IzMtx_Identity(HyEnv_GetMatrix(gHyCurrentEnv));
         m = HyEnv_GetMatrix(gHyCurrentEnv);
         a[2] = 0; a[0] = 0; a[1] = 0; a[3] = 0; *(f32 *)&a[2] = -1.0f;
         IzMtx_CopyTranslate(m,m,&a);
         v = lbl_803C57E0;
-        fn_80362410(&v,4,1);
+        HyDrawColorPoly(&v,4,1);
         m = HyEnv_GetMatrix(gHyCurrentEnv);
         b[2] = 0; b[0] = 0; b[1] = 0; b[3] = 0; *(f32 *)&b[2] = 0.5f;
         IzMtx_CopyTranslate(m,m,&b);
-        fn_800BA014(arg0->f98);
-        fn_800AEDE4(state,-1);
+        GnuTextBuf_Draw(arg0->f98);
+        GnuEnvChange_dtor(state,-1);
     }
 }
 
@@ -134,7 +134,7 @@ void AdvStick_State1(AdvStick *arg0) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void AdvStick_State2(AdvStick *arg0) {
     extern void *lbl_803C5820[];
-    s32 fn_80092B6C(s32, s32);
+    s32 MrsPad_IsTrigger(s32, s32);
     void MrsUnit_SetResult(void *, s32 *);
     M2C_UNK MrsUnit_PostCommand1(s32, s32, s32 *);
     s32 MrsGetUnit(s32);
@@ -170,15 +170,15 @@ L_zero:
     arg0->f58 = state + 1;
 L_one:
     m = 0x01000000;
-    if (fn_80092B6C(0, m) != 0) goto L_ten;
+    if (MrsPad_IsTrigger(0, m) != 0) goto L_ten;
     m = 0x10000000;
-    if (fn_80092B6C(0, m) != 0) {
+    if (MrsPad_IsTrigger(0, m) != 0) {
         v = arg0->f94 - 1;
         arg0->f94 = v;
         if (v < 0) arg0->f94 = 0;
     }
     m = 0x20000000;
-    if (fn_80092B6C(0, m) != 0) {
+    if (MrsPad_IsTrigger(0, m) != 0) {
         v = arg0->f94 + 1;
         arg0->f94 = v;
         if (v >= 3) arg0->f94 = 3;
@@ -238,7 +238,7 @@ extern void MrsUnit_PrintStatus();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
-__declspec(section ".data") const Ent_801DF368 lbl_804083F0[4] = {
+__declspec(section ".data") const Ent_801DF368 AdvStick_CommandTable[4] = {
     { 0x1, lbl_80573E30, { 0, 0, 0 } },
     { 0x2, lbl_80573E38, { 0, 0, 0 } },
     { 0x10081000, lbl_80573E40, { 0, 0, 0 } },
@@ -251,8 +251,8 @@ static Ptmf_801DF368 lbl_80408498 = { 0x0, 0xFFFFFFFF, (u32)AdvStick_State2 };
 
 extern const Ptmf_801DF368 lbl_803C9750;
 
-void fn_801DF368(void) {
-    Ent_801DF368 *table = (Ent_801DF368 *)lbl_804083F0;
+void AdvStick_SInit(void) {
+    Ent_801DF368 *table = (Ent_801DF368 *)AdvStick_CommandTable;
     table[0].fn = lbl_80408480;
     table[1].fn = lbl_8040848C;
     table[2].fn = lbl_80408498;
@@ -260,4 +260,4 @@ void fn_801DF368(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3160)(void) = fn_801DF368;
+__declspec(section ".ctors") static void (*const lbl_803B3160)(void) = AdvStick_SInit;

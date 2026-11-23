@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ803EC724_H
 #define CLS_OBJ803EC724_H
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 /* GnuTextBuf_cell: one character cell of the text grid GnuTextBuf.f14 ((f1C + 1) * f20 cells, row-major) */
 typedef struct GnuTextBuf_cell {
     u8 f0;      /* the character byte (0x0A ends the line) */
@@ -18,7 +18,7 @@ typedef struct GnuTextBuf_line {
     u16 f14;
     u8 p16[0x2];
 } GnuTextBuf_line;
-/* GnuTextBuf: vtable GnuTextBuf_vtbl (auto/text_800B8F94.c); ctor/dtor GnuTextBuf_ctor, GnuTextBuf_dtor; alloc size 0xA0/0xD0/0x390; base Obj803DF4E0
+/* GnuTextBuf: vtable GnuTextBuf_vtbl (auto/text_800B8F94.c); ctor/dtor GnuTextBuf_ctor, GnuTextBuf_dtor; alloc size 0xA0/0xD0/0x390; base IzBase
    (the base members are spelled out, typed as this class uses them; f64 links the instances) */
 #define GnuTextBuf_MEMBERS \
     s32 f0; \

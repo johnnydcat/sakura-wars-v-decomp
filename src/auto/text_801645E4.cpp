@@ -30,7 +30,7 @@ typedef struct S80164F2C {
     u8 p0[0x1CC];
     struct T_fn_801656AC_p *f1CC;
 } S80164F2C;
-/* S801647BC_p: pointer type inferred from use (tinf): fn_801647BC:p */
+/* S801647BC_p: pointer type inferred from use (tinf): SlgArmsSprite_Update:p */
 #define S801647BC_p_MEMBERS \
     s32 f0; \
     f32 f4; \
@@ -39,7 +39,7 @@ typedef struct S80164F2C {
     f32 f10; \
     f32 f14;
 typedef struct S801647BC_p { S801647BC_p_MEMBERS } S801647BC_p;
-/* S801647BC_pp: pointer type inferred from use (tinf): fn_801647BC:pp */
+/* S801647BC_pp: pointer type inferred from use (tinf): SlgArmsSprite_Update:pp */
 #define S801647BC_pp_MEMBERS \
     s32 f0; \
     f32 f4; \
@@ -48,7 +48,7 @@ typedef struct S801647BC_p { S801647BC_p_MEMBERS } S801647BC_p;
     s32 f10; \
     s32 f14;
 typedef struct S801647BC_pp { S801647BC_pp_MEMBERS } S801647BC_pp;
-/* S80164E5C_p: pointer type inferred from use (tinf): fn_80164E5C:p */
+/* S80164E5C_p: pointer type inferred from use (tinf): SlgArmsSprite_Draw:p */
 typedef struct S80164E5C_p {
     u8 p0[0x14];
     S80164E5C_p *f14;
@@ -110,7 +110,7 @@ struct DelBase10 { u8 pad[0x10]; };
 
 M2C_UNK GnkErrorf(const char *, ...);
 
-s32 fn_800B8BF4(void *, s32);
+s32 GnuSpriteParts_GetNode(void *, s32);
 M2C_UNK IzMtx_FromAffine2(void *, s32);
 M2C_UNK IzMtx_Concat(void *, void *, void *);
 M2C_UNK IzMtx_GetTrans(void *, void *);
@@ -189,12 +189,12 @@ void *SlgArmsSprite_dtor(SlgArmsSprite *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK GnkDeleteArray(s32);
     M2C_UNK GnuSpriteParts_dtor(void *, s32);
-    void fn_80165224(SlgArmsSprite *);
+    void SlgArmsSprite_ClearChildSprites(SlgArmsSprite *);
     extern void *SlgArmsSprite_vtbl[];
 
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)SlgArmsSprite_vtbl);
-        fn_80165224(arg0);
+        SlgArmsSprite_ClearChildSprites(arg0);
         arg0->f1D4 = 0;
         arg0->f1D8 = 0;
         arg0->f1DC = 0;
@@ -213,15 +213,15 @@ void *SlgArmsSprite_dtor(SlgArmsSprite *arg0, s32 arg1) {
 
 #pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-void fn_801647BC(SlgArmsSprite *arg0) {
+void SlgArmsSprite_Update(SlgArmsSprite *arg0) {
     SlgArmsSprite *self = arg0;
-    s32 fn_8014B3B8(void *);
-    M2C_UNK fn_80165394(SlgArmsSprite *, s32, s32, s32, f32, f32);
+    s32 SlgArmsTimer_Update(void *);
+    M2C_UNK SlgArmsSprite_SetAction(SlgArmsSprite *, s32, s32, s32, f32, f32);
     M2C_UNK GnkDeleteArray(s32);
     void SlgArmsSprite_CoordinateSprite(SlgArmsSprite *, void *);
-    void fn_8015CF24(void *);
-    void fn_801683D0(void *);
-    void fn_8015CCC0(void *);
+    void SlgArmsPrimitiveGauge_Coordinate(void *);
+    void SlgArmsText_Coordinate(void *);
+    void SlgArmsPrimitiveGauge_Update(void *);
     f32 IzItoF(s32);
     s32 IzFtoI(f32);
     s32 IzColor_Lerp(s32, s32, f32);
@@ -241,13 +241,13 @@ void fn_801647BC(SlgArmsSprite *arg0) {
         arg0->f150 = arg0->f150 - f1;
         if (arg0->f150 <= 0.0f) {
             arg0->f150 = -1.0f;
-            fn_80165394(arg0, arg0->f154, 0, -1, (f32) arg0->f158, (f32) arg0->f15C);
+            SlgArmsSprite_SetAction(arg0, arg0->f154, 0, -1, (f32) arg0->f158, (f32) arg0->f15C);
         }
     } else {
         if (arg0->f160 != 0 && same) {
             arg0->f168 += 1;
             if ((u32)arg0->f164 > arg0->f168) {
-                fn_80165394(arg0, ((Vfn_801647BC_0 *)(arg0->f160 + arg0->f168 * 4))->f0, 0, -1, 0.0f, 0.0f);
+                SlgArmsSprite_SetAction(arg0, ((Vfn_801647BC_0 *)(arg0->f160 + arg0->f168 * 4))->f0, 0, -1, 0.0f, 0.0f);
             } else {
                 arg0->f168 = 0;
                 arg0->f164 = 0;
@@ -266,7 +266,7 @@ void fn_801647BC(SlgArmsSprite *arg0) {
     p = (S801647BC_p *)&arg0->f16C;
     i = 0;
     do {
-        if (fn_8014B3B8(p)) {
+        if (SlgArmsTimer_Update(p)) {
             s32 done;
             f32 v;
             p->f4 += p->f8;
@@ -287,7 +287,7 @@ void fn_801647BC(SlgArmsSprite *arg0) {
         s32 b;
         f32 t;
         pp = (S801647BC_pp *)&arg0->f19C;
-        if (fn_8014B3B8(pp)) {
+        if (SlgArmsTimer_Update(pp)) {
             pp->f4 += pp->f8;
             if (pp->f4 >= 1.0f || pp->f4 <= -1.0f) done = 1; else done = 0;
             if (done) { pp->f0 = 0; v = pp->f14; }
@@ -304,7 +304,7 @@ void fn_801647BC(SlgArmsSprite *arg0) {
         s32 a, b;
         f32 t;
         pp = (S801647BC_pp *)&arg0->f1B4;
-        if (fn_8014B3B8(pp)) {
+        if (SlgArmsTimer_Update(pp)) {
             pp->f4 += pp->f8;
             if (pp->f4 >= 1.0f || pp->f4 <= -1.0f) done = 1; else done = 0;
             if (done) { pp->f0 = 0; v = pp->f14; }
@@ -372,19 +372,19 @@ void fn_801647BC(SlgArmsSprite *arg0) {
             }
             q = arg0->f1DC;
             while (q != NULL) {
-                fn_8015CF24(q);
+                SlgArmsPrimitiveGauge_Coordinate(q);
                 q = (SlgArmsSprite *)q->f14;
             }
             q = arg0->f1D4;
             while (q != NULL) {
-                fn_801683D0(q);
+                SlgArmsText_Coordinate(q);
                 q = q->fA0_p;
             }
         }
     }
     q = arg0->f1DC;
     while (q != NULL) {
-        fn_8015CCC0(q);
+        SlgArmsPrimitiveGauge_Update(q);
         q = (SlgArmsSprite *)q->f14;
     }
     arg0->f144 = arg0->f114;
@@ -394,7 +394,7 @@ void fn_801647BC(SlgArmsSprite *arg0) {
 }
 #pragma opt_lifetimes reset
 
-s32 fn_80164D80(SlgArmsInfoCoop *arg0) {
+s32 SlgArmsSprite_IsOffScreen(SlgArmsInfoCoop *arg0) {
     f32 HySystem_GetScreenWidth();
     f32 HySystem_GetScreenHeight();
     
@@ -421,23 +421,23 @@ s32 fn_80164D80(SlgArmsInfoCoop *arg0) {
     return 0;
 }
 
-s32 fn_80164E5C(SlgArmsInfoCoop *arg0) {
+s32 SlgArmsSprite_Draw(SlgArmsInfoCoop *arg0) {
     M2C_UNK GnuParts_DrawRoot(void *);
-    M2C_UNK fn_8015CD40(void *);
-    s32 fn_80164D80(SlgArmsInfoCoop *);
-    void fn_801684B0(void *);
+    M2C_UNK SlgArmsPrimitiveGauge_Draw(void *);
+    s32 SlgArmsSprite_IsOffScreen(SlgArmsInfoCoop *);
+    void SlgArmsText_Draw(void *);
     S80164E5C_p *p;
 
     arg0->f13C &= ~1;
-    if (fn_80164D80(arg0) != 0) {
+    if (SlgArmsSprite_IsOffScreen(arg0) != 0) {
         return 0;
     }
     GnuParts_DrawRoot(arg0);
     for (p = (S80164E5C_p *)arg0->f1DC; p != NULL; p = p->f14) {
-        fn_8015CD40(p);
+        SlgArmsPrimitiveGauge_Draw(p);
     }
     for (p = (S80164E5C_p *)arg0->f1D4; p != NULL; p = p->fA0) {
-        fn_801684B0(p);
+        SlgArmsText_Draw(p);
     }
     return 1;
 }
@@ -452,28 +452,28 @@ void fn_80164EF0(S80164EF0 *arg0) {
     arg0->f11C = masked == 0x0ED00000 ? 0.0f : gSlgRoot->f50;
 }
 
-void fn_80164F2C(S80164F2C *arg0, T_fn_801656AC_p *arg1, s32 arg2) {
+void SlgArmsSprite_AttachSpriteToBone(S80164F2C *arg0, T_fn_801656AC_p *arg1, s32 arg2) {
     s32 SlgArmsSprite_SetupCoordinateSprite(S80164F2C *, void *);
-    void fn_80165724(SlgArmsSprite *, Vfn_80165724_arg1 *);
+    void SlgArmsSprite_AddChildSprite(SlgArmsSprite *, Vfn_80165724_arg1 *);
 
     if (SlgArmsSprite_SetupCoordinateSprite(arg0, arg1) != 0) {
         arg1->f1E4 = arg2;
         arg1->f140 = 1;
-        fn_80165724((SlgArmsSprite *)arg0, (Vfn_80165724_arg1 *)arg1);
+        SlgArmsSprite_AddChildSprite((SlgArmsSprite *)arg0, (Vfn_80165724_arg1 *)arg1);
     }
 }
 
-void fn_80164F90(S80164F2C *arg0, T_fn_801656AC_p *arg1) {
+void SlgArmsSprite_AttachSprite(S80164F2C *arg0, T_fn_801656AC_p *arg1) {
     s32 SlgArmsSprite_SetupCoordinateSprite(S80164F2C *, void *);
-    void fn_80165724(SlgArmsSprite *, Vfn_80165724_arg1 *);
+    void SlgArmsSprite_AddChildSprite(SlgArmsSprite *, Vfn_80165724_arg1 *);
 
     if (SlgArmsSprite_SetupCoordinateSprite(arg0, arg1) != 0) {
         arg1->f140 = 2;
-        fn_80165724((SlgArmsSprite *)arg0, (Vfn_80165724_arg1 *)arg1);
+        SlgArmsSprite_AddChildSprite((SlgArmsSprite *)arg0, (Vfn_80165724_arg1 *)arg1);
     }
 }
 
-void fn_80164FE4(SlgArmsSprite *arg0, void *arg1) {
+void SlgArmsSprite_RemoveChildSprite(SlgArmsSprite *arg0, void *arg1) {
     SlgArmsSprite *next;
     SlgArmsSprite *p;
 
@@ -504,7 +504,7 @@ void fn_80164FE4(SlgArmsSprite *arg0, void *arg1) {
 void SlgArmsSprite_CoordinateSprite(SlgArmsSprite *arg0,GnuSpriteParts *arg1) {
     VModel *self = (VModel *)arg1;
 
-extern Str803C0888 lbl_803C0888;
+extern Str803C0888 SlgArmsSpriteStrings;
 u8 matrix[0x30],combined[0x30];
 f32 pos[4];
 S80165058_bone *bone;
@@ -512,7 +512,7 @@ f32 scale;
 switch(arg0->f140) {
 case 1:
 self->slot4();
-bone=(S80165058_bone *)fn_800B8BF4(arg1,arg0->f1E4);
+bone=(S80165058_bone *)GnuSpriteParts_GetNode(arg1,arg0->f1E4);
 IzMtx_FromAffine2(matrix,(s32)bone);
 IzMtx_Concat(combined,&arg1->f44,matrix);
 IzMtx_GetTrans(pos,combined);
@@ -540,7 +540,7 @@ f32 z=arg1->fA4,y=arg1->fA0,x=arg1->f9C;
 pos[0]=x;pos[1]=y;pos[2]=z;pos[3]=1.0f;
 break;
 }
-default: GnkErrorf(lbl_803C0888.s0); return;
+default: GnkErrorf(SlgArmsSpriteStrings.s0); return;
 }
 {
 f32 x=pos[0]+arg0->f1E8;
@@ -553,19 +553,19 @@ arg0->f13C|=1;
 }
 }
 
-void fn_80165224(SlgArmsSprite *arg0) {
+void SlgArmsSprite_ClearChildSprites(SlgArmsSprite *arg0) {
     arg0->f1CC = 0;
     arg0->f1D0 = 0;
 }
 
 void SlgArmsSprite_SetupCoordinateText(SlgArmsSprite *arg0, S80165234_p1 *arg1) {
-    extern Str803C0888 lbl_803C0888;
+    extern Str803C0888 SlgArmsSpriteStrings;
     Vfn_80165234_p *p;
 
     if (arg1 != NULL) {
         for (p = (Vfn_80165234_p *)arg0->f1D4; p != NULL; p = (Vfn_80165234_p *)p->fA0) {
             if (((void *)p) == arg1) {
-                GnkErrorf(lbl_803C0888.s2F);
+                GnkErrorf(SlgArmsSpriteStrings.s2F);
             }
         }
         if (arg0->f1D4 != NULL) {
@@ -581,13 +581,13 @@ void SlgArmsSprite_SetupCoordinateText(SlgArmsSprite *arg0, S80165234_p1 *arg1) 
 }
 
 void SlgArmsSprite_SetupCoordinatePrim(SlgArmsSprite *arg0, Vfn_801652EC_arg1 *arg1, s32 arg2) {
-    extern Str803C0888 lbl_803C0888;
+    extern Str803C0888 SlgArmsSpriteStrings;
     SlgArmsSprite *p;
 
     if (arg1 != NULL) {
         for (p = arg0->f1DC; p != NULL; p = (SlgArmsSprite *)p->f14) {
             if (p == ((void *)arg1)) {
-                GnkErrorf(lbl_803C0888.s6D);
+                GnkErrorf(SlgArmsSpriteStrings.s6D);
             }
         }
         arg1->f58 = arg0;
@@ -605,9 +605,9 @@ void SlgArmsSprite_SetupCoordinatePrim(SlgArmsSprite *arg0, Vfn_801652EC_arg1 *a
     }
 }
 
-M2C_UNK fn_800B8B6C(void *, f32);
+M2C_UNK GnuSpriteParts_SetFrame(void *, f32);
 M2C_UNK GnuSpriteParts_SetAction(void *, s32);
-M2C_UNK fn_80165394(SlgArmsSprite *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
+M2C_UNK SlgArmsSprite_SetAction(SlgArmsSprite *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
     VModel *self = (VModel *)arg0;
 
 f32 sp48[12]; f32 sp18[12]; f32 sp8[3]; void *p;
@@ -615,14 +615,14 @@ if(arg3 != -1) {
 self->slot4();
 p=&arg0->f44;
 if(p != NULL) {
-IzMtx_FromAffine2(sp48,fn_800B8BF4(arg0,arg3));
+IzMtx_FromAffine2(sp48,GnuSpriteParts_GetNode(arg0,arg3));
 IzMtx_Concat(sp18,p,sp48);
 IzMtx_GetTrans(sp8,sp18);
 arg0->f9C=sp8[0];
 arg0->fF0|=0x80000000;
 }}
 arg0->fF0|=0x8000;
-fn_800B8B6C(arg0,farg0);
+GnuSpriteParts_SetFrame(arg0,farg0);
 arg0->f128|=0x8000;
 GnuSpriteParts_SetAction(arg0,arg1);
 if(0.0f != farg1) arg0->f124=farg1;
@@ -631,7 +631,7 @@ if(arg2 != 0) arg0->f13C|=2;
 arg0->f150=-1.0f;
 }
 
-void fn_801654C8(SlgArmsSprite *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
+void SlgArmsSprite_SetActionDelayed(SlgArmsSprite *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
     
     s32 flags;
 
@@ -649,7 +649,7 @@ void fn_801654C8(SlgArmsSprite *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, 
     }
 }
 
-void fn_80165530(SlgArmsSprite *arg0, s32 arg1, s32 arg2) {
+void SlgArmsSprite_SetActionList(SlgArmsSprite *arg0, s32 arg1, s32 arg2) {
     s32 GnkNewArray(s32);
     M2C_UNK GnkDeleteArray(s32);
     M2C_UNK IzMemCopy(s32, s32, s32);
@@ -666,7 +666,7 @@ void fn_80165530(SlgArmsSprite *arg0, s32 arg1, s32 arg2) {
     arg0->f168 = 0;
     arg0->f160 = GnkNewArray(arg2 * 4);
     IzMemCopy(arg0->f160, arg1, arg0->f164 * 4);
-    fn_80165394(arg0, *(s32 *)arg0->f160, 0, -1, 0.0f, 0.0f);
+    SlgArmsSprite_SetAction(arg0, *(s32 *)arg0->f160, 0, -1, 0.0f, 0.0f);
     arg0->f13C |= 1;
     arg0->f13C &= ~2;
 }
@@ -674,7 +674,7 @@ void fn_80165530(SlgArmsSprite *arg0, s32 arg1, s32 arg2) {
 void fn_80165600(SlgArmsSprite *arg0, s32 arg1, f32 farg0) {
     M2C_UNK GnkDeleteArray(s32);
     M2C_UNK GnuSpriteParts_SetAction(void *, s32);
-    M2C_UNK fn_800B8B6C(void *, f32);
+    M2C_UNK GnuSpriteParts_SetFrame(void *, f32);
 
     arg0->f150 = -1.0f;
     if (arg0->f160 != 0) {
@@ -682,7 +682,7 @@ void fn_80165600(SlgArmsSprite *arg0, s32 arg1, f32 farg0) {
         arg0->f160 = 0;
     }
     arg0->fF0 |= 0x8000;
-    fn_800B8B6C(arg0, farg0);
+    GnuSpriteParts_SetFrame(arg0, farg0);
     arg0->f128 &= 0x7FFF;
     GnuSpriteParts_SetAction(arg0, arg1);
     arg0->f13C = ((s32)arg0->f13C | 1) & ~2;
@@ -690,7 +690,7 @@ void fn_80165600(SlgArmsSprite *arg0, s32 arg1, f32 farg0) {
 
 s32 SlgArmsSprite_SetupCoordinateSprite(S80164F2C *arg0, void *arg1) {
     M2C_UNK GnkErrorf(const char *, ...);
-    extern Str803C0888 lbl_803C0888;
+    extern Str803C0888 SlgArmsSpriteStrings;
     T_fn_801656AC_p *p;
 
     if (arg1 == NULL) {
@@ -701,14 +701,14 @@ s32 SlgArmsSprite_SetupCoordinateSprite(S80164F2C *arg0, void *arg1) {
     }
     for (p = arg0->f1CC; p != NULL; p = p->f134) {
         if (p == arg1) {
-            GnkErrorf(lbl_803C0888.sAB);
+            GnkErrorf(SlgArmsSpriteStrings.sAB);
             return 0;
         }
     }
     return 1;
 }
 
-void fn_80165724(SlgArmsSprite *arg0, Vfn_80165724_arg1 *arg1) {
+void SlgArmsSprite_AddChildSprite(SlgArmsSprite *arg0, Vfn_80165724_arg1 *arg1) {
     SlgArmsSprite *temp_r0;
 
     temp_r0 = arg0->f1CC;
@@ -723,22 +723,22 @@ void fn_80165724(SlgArmsSprite *arg0, Vfn_80165724_arg1 *arg1) {
     arg0->f13C = (s32) ((s32)arg0->f13C | 1);
 }
 
-void fn_801683D0(void *arg0);
+void SlgArmsText_Coordinate(void *arg0);
 
-void fn_801684B0(void *arg0);
+void SlgArmsText_Draw(void *arg0);
 
 /* data (moved from auto_data/data_80403330.c) */
 extern void GnuSpriteParts_Draw();
-extern void fn_800B8F0C();
-extern void fn_800B8C88();
+extern void GnuSpriteParts_GetNodeMatrix();
+extern void GnuSpriteParts_GetNodeIndex();
 extern void GnuParts_CalcMatrix();
 void *SlgArmsSprite_vtbl[8] = {
     0, 0, &SlgArmsSprite_dtor, &GnuSpriteParts_Draw,
-    &fn_800B8F0C, &fn_800B8C88, &GnuParts_CalcMatrix, 0
+    &GnuSpriteParts_GetNodeMatrix, &GnuSpriteParts_GetNodeIndex, &GnuParts_CalcMatrix, 0
 };
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-__declspec(section ".rodata") Str803C0888 lbl_803C0888 = {
+__declspec(section ".rodata") Str803C0888 SlgArmsSpriteStrings = {
     "[SLG][SlgArmsSprite] CoordinateSprite() error.",
     "[SLG][SlgArmsSprite] SetupCoordinateText() Double coordinate.",
     "[SLG][SlgArmsSprite] SetupCoordinatePrim() Double coordinate.",

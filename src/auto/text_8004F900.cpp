@@ -1,6 +1,6 @@
 /* Functions from 0x8004F900 to 0x8004FE04, a part of text_8004F900.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cpp/Obj803E5180.hpp"
+#include "cpp/AbkAction.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -57,7 +57,7 @@ extern const f32 lbl_805714C0[1] = {0.0f};
 
 M2C_UNK IzKeyCurve_Eval(void*,void*,f32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -166,7 +166,7 @@ typedef struct T_fn_8004FAA0_offset {
     void* f0;
 } T_fn_8004FAA0_offset;
 void AbkAction710_CalcEnter(AbkAction710 *arg0) {
-void fn_8037ED84(void *,f32,f32,f32,f32,f32,f32,f32,f32,f32);
+void IzKeyCurve_SetKey(void *,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 void IzKeyCurve_SetKeys(void *,void *,u32);
 
 u32 count;
@@ -189,7 +189,7 @@ for(i=0,offset=0;i<count;offset+=4,out+=0x58,i++){
 T_T_Obj803E67B8_2C_4 *table=arg0->f2C->f4;
 T_fn_8004FAA0_node *node = (T_fn_8004FAA0_node *)(((T_fn_8004FAA0_offset *)((u8*)table->f4+offset))->f0);
 entry=node->f4;
-fn_8037ED84(out,time,SwapF32p_8004747C(entry+1),lbl_805714C0[0],lbl_805714C0[0],SwapF32p_8004747C(entry+2),SwapF32p_8004747C(entry+3),SwapF32p_8004747C(entry+4),SwapF32p_8004747C(entry+5),SwapF32p_8004747C(entry+6));
+IzKeyCurve_SetKey(out,time,SwapF32p_8004747C(entry+1),lbl_805714C0[0],lbl_805714C0[0],SwapF32p_8004747C(entry+2),SwapF32p_8004747C(entry+3),SwapF32p_8004747C(entry+4),SwapF32p_8004747C(entry+5),SwapF32p_8004747C(entry+6));
 time+=SwapF32p_8004747C(entry);
 }
 IzKeyCurve_SetKeys(arg0->f38,buffer,count);

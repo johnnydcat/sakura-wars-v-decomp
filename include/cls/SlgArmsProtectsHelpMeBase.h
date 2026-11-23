@@ -3,15 +3,15 @@
 /* Obj80402E70_part: what the SlgArmsProtectsHelpMeBase.f58 pointers (f5C of them) and the f1A8 item pointers point to */
 typedef struct Obj80402E70_part {
     u8 p0[0x90];
-    s32 f90; /* passed to fn_8016F954 (fn_8015EA38) */
+    s32 f90; /* passed to SlgCameraSysSetTargetUnit (SlgArmsProtectsHelpMeBase_FocusSelected) */
     s32 f94; /* id */
     u8 p98[0xC];
-    u32 fA4; /* flags (b0: hidden, b2: tested by fn_8015DD94) */
+    u32 fA4; /* flags (b0: hidden, b2: tested by SlgArmsProtectsHelpMeBase_Setup) */
     u8 pA8[0x14];
     s32 fBC;
     s32 fC0; /* index into f60 */
     u8 pC4[0x390];
-    u32 f454; /* compared with gSlgFlag->f8 (fn_8015EA38) */
+    u32 f454; /* compared with gSlgFlag->f8 (SlgArmsProtectsHelpMeBase_FocusSelected) */
 } Obj80402E70_part;
 /* SlgArmsProtectsHelpMeBase: vtable SlgArmsProtectsHelpMeBase_vtbl (auto/text_8015D690.cpp); ctor/dtor SlgArmsProtectsHelpMeBase_ctor */
 #define Obj80402E70_MEMBERS \
@@ -29,7 +29,7 @@ typedef struct Obj80402E70_part {
     f32 f54; \
     struct Obj80402E70_part **f58; /* f5C parts */ \
     s32 f5C; \
-    struct SlgArmsSprite **f60; /* model parts (fn_8015DD94 uses [0], [3], [5]) */ \
+    struct SlgArmsSprite **f60; /* model parts (SlgArmsProtectsHelpMeBase_Setup uses [0], [3], [5]) */ \
     s32 f64; \
     void *f68; \
     s32 f6C; \

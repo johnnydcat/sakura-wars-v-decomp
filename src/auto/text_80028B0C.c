@@ -25,7 +25,7 @@ M2C_UNK HyCamera_GetPosition(s32,f32*);
 
 extern T_lbl_805709A0 *gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef struct Unk80028C20 {
     u8 pad0[0x2C];

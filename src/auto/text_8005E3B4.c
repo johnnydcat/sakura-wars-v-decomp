@@ -49,7 +49,7 @@ extern void *AbkAction9_vtbl[16];
 
 M2C_UNK IzKeyCurve_Eval(void*,void*,f32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -184,7 +184,7 @@ s32 AbkAction9_GetType(void) {
 }
 
 void AbkAction9_CalcEnter(AbkAction9 *arg0,s32 arg1) {
-void fn_8037ED84(void *,f32,f32,f32,f32,f32,f32,f32,f32,f32);
+void IzKeyCurve_SetKey(void *,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 void IzKeyCurve_SetKeys(void *,void *,u32);
 M2C_UNK IzMtx_Copy();
 M2C_UNK IzMtx_ClearRot();
@@ -206,7 +206,7 @@ T_fn_8005E5E8_table *table=arg0->f2C->f0;
 T_fn_8005E5E8_node *node=*(T_fn_8005E5E8_node **)((u8*)table->f4+offset);
 entry=node->f4;
 time+=SwapF32p_8004747C(entry);
-fn_8037ED84(out,time,SwapF32p_8004747C(entry+1),SwapF32p_8004747C(entry+2),SwapF32p_8004747C(entry+3),SwapF32p_8004747C(entry+4),SwapF32p_8004747C(entry+5),SwapF32p_8004747C(entry+6),SwapF32p_8004747C(entry+7),SwapF32p_8004747C(entry+8));
+IzKeyCurve_SetKey(out,time,SwapF32p_8004747C(entry+1),SwapF32p_8004747C(entry+2),SwapF32p_8004747C(entry+3),SwapF32p_8004747C(entry+4),SwapF32p_8004747C(entry+5),SwapF32p_8004747C(entry+6),SwapF32p_8004747C(entry+7),SwapF32p_8004747C(entry+8));
 }
 IzKeyCurve_SetKeys((u8*)&arg0->f30,buffer,count);
 ((void(*)(void*))GnkDeleteArray)(buffer);
@@ -256,7 +256,7 @@ void AbkAction9_DrawPost(AbkAction9 *arg0, void *arg1) {
     void fn_800230DC(void *, void *, s32, void *, s32);
     void fn_8002346C(void *, void *, u32, s32, f32);
     
-    extern char lbl_804396A0[];
+    extern char gIzIdentityMtx[];
     u32 ofs;
     T_fn_8005E5E8_table *p;
     u32 raw;
@@ -282,7 +282,7 @@ void AbkAction9_DrawPost(AbkAction9 *arg0, void *arg1) {
         if (((u32)arg0->f9C) <= 1) {
             fn_8002346C((u8 *)&arg0->f30, (u8 *)&arg0->f6C, 100, -1, sum);
         } else if (arg0->f9C == 2) {
-            fn_8002346C((u8 *)&arg0->f30, lbl_804396A0, 100, -1, sum);
+            fn_8002346C((u8 *)&arg0->f30, gIzIdentityMtx, 100, -1, sum);
         }
     }
 }

@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/GameGlobals.h"
 #include "cls/SlgUnitStateBase.h"
-#include "cls/Obj80406808.h"
+#include "cls/SlgFreeCursorUnit.h"
 /* S_fn_80197728_80195D74: first parameter of fn_80197728 */
 #define S_fn_80197728_80195D74_MEMBERS \
     u8 p0[0x4C]; \
@@ -33,16 +33,16 @@ M2C_UNK IzTask_Phase2Pre();
 
 extern void *gSlgMain;
 
-s32 fn_801B2D10(void *, s32);
+s32 SlgUnit_RemapResId(void *, s32);
 
-static inline void *Actor_SubResource(Obj80406808 *p, s32 id) {
-    Obj803EC3F8 *table;
+static inline void *Actor_SubResource(SlgFreeCursorUnit *p, s32 id) {
+    GnuMdlInfo *table;
     T_Actor_SubResource_entry *entry;
     void *result;
     u32 index;
     if (!p->f21C) result = NULL;
     else {
-        index = fn_801B2D10(p, id);
+        index = SlgUnit_RemapResId(p, id);
         table = p->f21C;
         if (index >= table->f18->f8) entry = (T_Actor_SubResource_entry *)NULL;
         else entry = (T_Actor_SubResource_entry *)&table->f1C[index];
@@ -72,13 +72,13 @@ M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
 
 static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { return ((struct V4 (*)(const void *, const void *))IzVec_Sub)(a, b); }
 
-static inline void Actor_fn_801B3A84(Obj80406808 *arg0, s32 arg1) {
+static inline void Actor_fn_801B3A84(SlgFreeCursorUnit *arg0, s32 arg1) {
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     SlgUnit_DeleteAbk((s32) arg0, arg1);
 }
 
 #pragma cplusplus on
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 
 extern "C" { static inline void Actor_v44(Obj80406E20V *p, s32 a, s32 b, s32 c) { p->m801BE074(a, b, c); }
@@ -93,16 +93,16 @@ M2C_UNK SlgUnitStateBase_ctor();
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-extern void fn_800F0240();
-extern void fn_800F02DC();
+extern void SlgMsgNode_OnMessage();
+extern void SlgUnitStateBase_CanChangeState();
 M2C_UNK SlgUnitStateJump_dtor(s32);
 void SlgUnitStateJump_Kill(void);
-void fn_80196240(SlgUnitStateJump *arg0);
+void SlgUnitStateJump_Slot4C(SlgUnitStateJump *arg0);
 void SlgUnitStateJump_Phase1Pre(SlgUnitStateJump *arg0);
 void SlgUnitStateJump_Phase2Pre(SlgUnitStateJump *arg0);
 void SlgUnitStateJump_Phase3Pre(void *arg0);
 void SlgUnitStateJump_dtor_thunk(s32 arg0);
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -114,13 +114,13 @@ void *SlgUnitStateJump_vtbl[22] = {
     &IzTask_Phase1Post, &SlgUnitStateJump_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateJump_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateJump_Kill, 0, 0,
-    &SlgUnitStateJump_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_80196240,
-    &fn_800F02DC, 0
+    &SlgUnitStateJump_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgUnitStateJump_Slot4C,
+    &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405B10 size 0x58 */
 
 void *SlgUnitStateJump_ctor(SlgUnitStateJump *arg0,s32 arg1,s32 arg2,s32 arg3,u32 arg4) {
 void IzKeyCurve_ctor(void*); void IzKeyCurve_SetKeys(void*,void*,u32);
-void fn_8037ED84(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
+void IzKeyCurve_SetKey(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 f32 IzFAbs(f32); void fn_801CBC9C(void*,const void*);
 void *SlgUnit_CreateAbkFromDesc(void*,void*,s32,s32); void SlgUnitAbk_AttachToUnit(void*,s32,s32);
 
@@ -133,7 +133,7 @@ u8 points[4][0x58];
 struct V4 delta;
 f32 extra,y,scale;
 T_lbl_8056FFBC *target;
-Obj80406808 *actor; void *effect; void *resource;
+SlgFreeCursorUnit *actor; void *effect; void *resource;
 SlgUnitStateBase_ctor(arg0,arg1,arg2,arg3,arg4);
 arg0->f10=SlgUnitStateJump_vtbl;
 arg0->f34=&SlgUnitStateJump_vtbl[14];
@@ -148,21 +148,21 @@ typeDone:
 target=gSlgWork;
 delta=V4_Sub((struct V4 *)&target->f74,&arg0->f4C->fBC);
 actor=arg0->f4C;
-fn_8037ED84(points[0],lbl_80573470,actor->fBC,actor->fC0,actor->fC4,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
+IzKeyCurve_SetKey(points[0],lbl_80573470,actor->fBC,actor->fC0,actor->fC4,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
 scale=lbl_80573474;
 if(arg4==0){
 y=delta.y;
 extra=y>=lbl_80573470?lbl_80573470:lbl_80573478*IzFAbs(y);
-fn_8037ED84(points[1],arg0->f8C*scale,delta.x*scale+actor->fBC,(delta.y*scale+actor->fC0)+(y=extra),delta.z*scale+actor->fC4,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
+IzKeyCurve_SetKey(points[1],arg0->f8C*scale,delta.x*scale+actor->fBC,(delta.y*scale+actor->fC0)+(y=extra),delta.z*scale+actor->fC4,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
 y=delta.y;extra=lbl_80573470;scale=lbl_8057347C;
 if(y>=extra)extra=lbl_80573478*IzFAbs(y);
-fn_8037ED84(points[2],arg0->f8C*scale,delta.x*scale+actor->fBC,(delta.y*scale+actor->fC0)+(y=extra),delta.z*scale+actor->fC4,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
+IzKeyCurve_SetKey(points[2],arg0->f8C*scale,delta.x*scale+actor->fBC,(delta.y*scale+actor->fC0)+(y=extra),delta.z*scale+actor->fC4,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
 }else{
-fn_8037ED84(points[1],arg0->f8C*scale,delta.x*scale+actor->fBC,lbl_80573480+actor->fC0,delta.z*scale+actor->fC4,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
-fn_8037ED84(points[2],arg0->f8C*lbl_8057347C,delta.x*lbl_8057347C+actor->fBC,lbl_80573480+actor->fC0,delta.z*lbl_8057347C+actor->fC4,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
+IzKeyCurve_SetKey(points[1],arg0->f8C*scale,delta.x*scale+actor->fBC,lbl_80573480+actor->fC0,delta.z*scale+actor->fC4,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
+IzKeyCurve_SetKey(points[2],arg0->f8C*lbl_8057347C,delta.x*lbl_8057347C+actor->fBC,lbl_80573480+actor->fC0,delta.z*lbl_8057347C+actor->fC4,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
 }
 target=gSlgWork;
-fn_8037ED84(points[3],arg0->f8C,target->f74,target->f78,target->f7C,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
+IzKeyCurve_SetKey(points[3],arg0->f8C,target->f74,target->f78,target->f7C,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
 IzKeyCurve_SetKeys(arg0->f60,points,4);
 fn_801CBC9C(arg0->f4C,&gSlgWork->f74);
 Actor_fn_801B3A84(arg0->f4C,12);
@@ -190,11 +190,11 @@ void SlgUnitStateJump_Kill(void) {
     SlgUnitStateBase_Kill();
 }
 
-void fn_80196240(SlgUnitStateJump *arg0) {
+void SlgUnitStateJump_Slot4C(SlgUnitStateJump *arg0) {
     T_lbl_8056FFBC *srcp;
     M2C_UNK fn_801B43D8(void *, s32);
     extern T_lbl_8056FFBC *gSlgWork;
-    Obj80406808 *dst;
+    SlgFreeCursorUnit *dst;
     void *src;
 
     fn_801B43D8(arg0->f4C, 0xD2);
@@ -222,7 +222,7 @@ void SlgUnitStateJump_Phase2Pre(SlgUnitStateJump *arg0) {
     M2C_UNK IzTask_Phase2Pre();
     M2C_UNK IzKeyCurve_Eval(void *, f32 *, f32);
     f32 sp8[4];
-    Obj80406808 *dst;
+    SlgFreeCursorUnit *dst;
 
     IzTask_Phase2Pre();
     if (!(arg0->f48 & 3)) {

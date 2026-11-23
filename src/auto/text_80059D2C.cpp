@@ -1,7 +1,7 @@
 /* Functions from 0x80059D2C to 0x80059E94, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
-#include "cpp/Obj803E5180.hpp"
+#include "cls/AbkAction.h"
+#include "cpp/AbkAction.hpp"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80059E68_p T_fn_80059E68_p;
@@ -13,7 +13,7 @@ struct T_fn_80059E68_p { T_fn_80059E68_p_MEMBERS };
 extern "C" {
 extern void *AbkAction650_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor(void *, void *, s32, s32);

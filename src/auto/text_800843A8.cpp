@@ -1,7 +1,7 @@
 /* Functions from 0x800843A8 to 0x800850CC, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
@@ -29,7 +29,7 @@ typedef struct T800847F0_record {
     u8 fC[0x2];
     s16 fE;
 } T800847F0_record;
-/* T80084CEC_p: object behind MrsFace_load:request, fn_80084CEC:p (inferred from its accesses, s51) */
+/* T80084CEC_p: object behind MrsFace_load:request, MrsFace_CmdChange:p (inferred from its accesses, s51) */
 #define T80084CEC_p_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C; \
@@ -122,12 +122,12 @@ static PtmfConst lbl_803E9448_ptmf118 = { 0x00000000, 0xFFFFFFFF, (u32)MrsFace_l
 
 void *MrsFace_ctor(MrsFace *arg0, M2C_UNK arg1) {
     M2C_UNK MrsLayer_ctor(void *, M2C_UNK, s32);
-    void fn_80084434(MrsFace *);
+    void MrsFace_Clear(MrsFace *);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
     MrsLayer_ctor(arg0, arg1, 0x10D);
     arg0->f10 = ((M2C_UNK *)MrsFace_vtbl);
-    fn_80084434(arg0);
+    MrsFace_Clear(arg0);
     arg0->fB4 = -1;
     arg0->fB8 = -1;
     arg0->fC8 = -1;
@@ -140,7 +140,7 @@ void *MrsFace_ctor(MrsFace *arg0, M2C_UNK arg1) {
     return arg0;
 }
 
-void fn_80084434(MrsFace *arg0) {
+void MrsFace_Clear(MrsFace *arg0) {
     arg0->fCC = -1;
     arg0->fD0 = 0;
     arg0->fD4 = 0;
@@ -155,11 +155,11 @@ void fn_80084434(MrsFace *arg0) {
 void *MrsFace_dtor(MrsFace *arg0, s32 arg1) {
     M2C_UNK MrsLayer_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void fn_800844D0(MrsFace *);
+    void MrsFace_Release(MrsFace *);
 
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)MrsFace_vtbl);
-        fn_800844D0(arg0);
+        MrsFace_Release(arg0);
         MrsLayer_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -168,11 +168,11 @@ void *MrsFace_dtor(MrsFace *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8007CF80(s32, s32, s32);
-s32 fn_8007E744(s32, s32);
+void MrsParts_ReleaseFace(s32, s32, s32);
+s32 MrsPartsMgr_Contains(s32, s32);
 void MrsUnit_DetachMessage(void *, void *);
 s32 MrsGetUnit(s32);
-void fn_800844D0(MrsFace *arg0) {
+void MrsFace_Release(MrsFace *arg0) {
     Obj803DFE00V *a;
     Obj803DFE00V *b;
     void *c;
@@ -195,14 +195,14 @@ void fn_800844D0(MrsFace *arg0) {
     }
     if (arg0->f4 & 0x1000) {
         mgr = MrsGetUnit(0x10A);
-        if (mgr != 0 && fn_8007E744(mgr, arg0->fE0) != 0) {
-            fn_8007CF80(arg0->fE0, arg0->fB4, arg0->fB8);
+        if (mgr != 0 && MrsPartsMgr_Contains(mgr, arg0->fE0) != 0) {
+            MrsParts_ReleaseFace(arg0->fE0, arg0->fB4, arg0->fB8);
         }
     }
     arg0->f4 &= 0xFFFF4FFF;
 }
 
-void fn_800845B8(MrsFace *arg0, s32 arg1, s32 arg2) {
+void MrsFace_SetMouth(MrsFace *arg0, s32 arg1, s32 arg2) {
     s16 temp_r4;
 
     if ((arg1 == (s32) arg0->fB4) || (arg1 == -1)) {
@@ -219,17 +219,17 @@ void fn_800845B8(MrsFace *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_80084604(MrsFace *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8007711C(s32, s32);
+void MrsFace_SetEye(MrsFace *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK MrsBlink_SetMode(s32, s32);
 
     if ((arg1 == arg0->fB4) || (arg1 == -1)) {
         arg0->fBC = arg2;
-        fn_8007711C(arg0->fE4, arg2);
+        MrsBlink_SetMode(arg0->fE4, arg2);
     }
 }
 
 void MrsFace_Phase2Pre(MrsFace *arg0) {
-    s32 fn_80077060(s32);
+    s32 MrsBlink_GetFrame(s32);
     s16 temp_r4;
     s32 var_r3;
     T8008462C_temp_r3 *temp_r3;
@@ -241,7 +241,7 @@ void MrsFace_Phase2Pre(MrsFace *arg0) {
         if ((s32) arg0->fC0 >= temp_r4) {
             arg0->fC0 = (s32) (temp_r4 - 1);
         }
-        ((T8008462C_temp_r4_2 *)arg0->fDC)->f11C = (s32) ((arg0->fC0 * arg0->fD6) + fn_80077060(arg0->fE4));
+        ((T8008462C_temp_r4_2 *)arg0->fDC)->f11C = (s32) ((arg0->fC0 * arg0->fD6) + MrsBlink_GetFrame(arg0->fE4));
     }
     temp_r4_2 = (T8008462C_temp_r4_2 *)arg0->fDC;
     if (temp_r4_2 != NULL) {
@@ -279,13 +279,13 @@ void MrsFace_start(void *arg0) {
 }
 
 void MrsFace_stop(MrsFace *arg0) {
-    void fn_800844D0(MrsFace *);
-    void fn_80084434(MrsFace *);
+    void MrsFace_Release(MrsFace *);
+    void MrsFace_Clear(MrsFace *);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_800844D0(arg0);
-    fn_80084434(arg0);
+    MrsFace_Release(arg0);
+    MrsFace_Clear(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
@@ -296,10 +296,10 @@ typedef struct V_fn_800847F0_owner_index_4 {
 } V_fn_800847F0_owner_index_4;
 void MrsFace_load(MrsFace *arg0) {
  void *GnkNew(s32); void *GnkTask_New(s32);
- void fn_800179FC(void*,...);
+ void GnkTagErrorf(void*,...);
  void *MrsBlink_ctor(void*,void*,s16,s32,f32);
- s32 fn_8007CF30(s32,s32,s32);
- void fn_800844D0(MrsFace *);
+ s32 MrsParts_FindFace(s32,s32,s32);
+ void MrsFace_Release(MrsFace *);
  void MrsUnit_SetResult(void*,s32*);
  M2C_UNK MrsUnit_PostCommand2(void*,s32,s32*,s32*);
  M2C_UNK MrsUnit_AttachMessage(void*,void*);
@@ -315,7 +315,7 @@ void MrsFace_load(MrsFace *arg0) {
  u8 *table; T_fn_800847F0_entry *entry;
  switch(arg0->f58) {
  case 0:
- fn_800844D0(arg0);
+ MrsFace_Release(arg0);
  owner=((void *)arg0->f38);
  arg0->fE0=(s32)owner;
  table=((u8 *)arg0->f48);
@@ -349,7 +349,7 @@ void MrsFace_load(MrsFace *arg0) {
  if(arg0->fC8==vT_800843A8_42->f2)break;
  }
  if(i==n) {
- fn_800179FC(arg0,lbl_803E94C0,arg0->fB4,arg0->fB8);
+ GnkTagErrorf(arg0,lbl_803E94C0,arg0->fB4,arg0->fB8);
  i=0;
  T_800843A8_4 *vT_800843A8_4 = (T_800843A8_4 *)arg0->fD0;
  arg0->fC8=vT_800843A8_4->f2;
@@ -374,7 +374,7 @@ void MrsFace_load(MrsFace *arg0) {
  request=(T80084CEC_p *)arg0->fE8;
  if(!(request->f40&0x20))break;
  if(request->f2C<0) {
- fn_800179FC(arg0,lbl_803E94C0,arg0->fB4,arg0->fB8);
+ GnkTagErrorf(arg0,lbl_803E94C0,arg0->fB4,arg0->fB8);
  arg0->f4|=0x2000;
  MrsUnit_DetachMessage(arg0,arg0->fE8);
  arg0->fE8=NULL;
@@ -384,7 +384,7 @@ void MrsFace_load(MrsFace *arg0) {
  MrsUnit_DetachMessage(arg0,request);
  arg0->fE8=NULL;
  obj=GnkNew(0x128);
- if(obj) obj=DivCg_ctor(obj,(void*)fn_8007CF30(arg0->fE0,arg0->fB4,arg0->fC8),arg0->fD8);
+ if(obj) obj=DivCg_ctor(obj,(void*)MrsParts_FindFace(arg0->fE0,arg0->fB4,arg0->fC8),arg0->fD8);
  arg0->fDC=obj;
  GnuParts_SetParent(obj,arg0->fA8);
  arg0->f58++;
@@ -399,9 +399,9 @@ void MrsFace_load(MrsFace *arg0) {
  }
 }
 void MrsFace_lock(MrsFace *arg0) {
-    void fn_80077298(s32);
-    void fn_800772B8(s32);
-    s32 fn_800772C8(s32);
+    void MrsBlink_Lock(s32);
+    void MrsBlink_Unlock(s32);
+    s32 MrsBlink_IsLocked(s32);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp10;
     s32 spC;
@@ -415,19 +415,19 @@ void MrsFace_lock(MrsFace *arg0) {
             break;
         }
         if (arg0->f38 != 0) {
-            fn_80077298(arg0->fE4);
+            MrsBlink_Lock(arg0->fE4);
         } else {
-            fn_800772B8(arg0->fE4);
+            MrsBlink_Unlock(arg0->fE4);
         }
         arg0->f58 = arg0->f58 + 1;
     case 1:
         if (arg0->f38 != 0) {
-            if (fn_800772C8(arg0->fE4) != 0) {
+            if (MrsBlink_IsLocked(arg0->fE4) != 0) {
                 spC = 0;
                 MrsUnit_SetResult(arg0, &spC);
             }
         } else {
-            if (fn_800772C8(arg0->fE4) == 0) {
+            if (MrsBlink_IsLocked(arg0->fE4) == 0) {
                 sp8 = 0;
                 MrsUnit_SetResult(arg0, &sp8);
             }
@@ -437,10 +437,10 @@ void MrsFace_lock(MrsFace *arg0) {
 }
 
 void MrsFace_command(MrsFace *arg0) {
-    void fn_80084CEC(MrsFace *arg0);
-    void fn_80084F74(MrsFace *arg0);
-    void fn_80084FBC(MrsFace *arg0);
-    void fn_800179FC(void *, ...);
+    void MrsFace_CmdChange(MrsFace *arg0);
+    void MrsFace_CmdMouth(MrsFace *arg0);
+    void MrsFace_CmdEye(MrsFace *arg0);
+    void GnkTagErrorf(void *, ...);
     void MrsUnit_SetResult(void *, s32 *);
     
     s32 spC;
@@ -453,16 +453,16 @@ void MrsFace_command(MrsFace *arg0) {
     }
     switch (arg0->f3C) {
     case 0:
-        fn_80084CEC(arg0);
+        MrsFace_CmdChange(arg0);
         return;
     case 2:
-        fn_80084F74(arg0);
+        MrsFace_CmdMouth(arg0);
         return;
     case 3:
-        fn_80084FBC(arg0);
+        MrsFace_CmdEye(arg0);
         return;
     default:
-        fn_800179FC(arg0, lbl_803E94E0);
+        GnkTagErrorf(arg0, lbl_803E94E0);
         sp8 = -1;
         MrsUnit_SetResult(arg0, &sp8);
         return;
@@ -470,13 +470,13 @@ void MrsFace_command(MrsFace *arg0) {
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_80084CEC(MrsFace *arg0) {
+void MrsFace_CmdChange(MrsFace *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
-    M2C_UNK fn_8007711C(s32, s32);
+    M2C_UNK MrsBlink_SetMode(s32, s32);
     M2C_UNK MrsUnit_PostCommand2(void *, s32, s32 *, s32 *);
     M2C_UNK MrsUnit_AttachMessage(void *, void *);
-    s32 fn_8007CF30(s32, s32, s32);
-    void fn_8007CF80(s32, s32, s32);
+    s32 MrsParts_FindFace(s32, s32, s32);
+    void MrsParts_ReleaseFace(s32, s32, s32);
     void MrsUnit_DetachMessage(void *, void *);
     s32 ScrSystem_Get(void);
     void *ScrSystem_FindHandle(s32, s32);
@@ -514,7 +514,7 @@ void fn_80084CEC(MrsFace *arg0) {
         if (mgr->f4 & 0x4000) {
             arg0->fB8 = arg44;
             arg0->fBC = var31;
-            fn_8007711C(arg0->fE4, var31);
+            MrsBlink_SetMode(arg0->fE4, var31);
             sp18 = 0;
             MrsUnit_SetResult(arg0, &sp18);
             return;
@@ -542,7 +542,7 @@ void fn_80084CEC(MrsFace *arg0) {
             arg0->f4 |= 0x2000;
         } else {
             arg0->f4 &= 0xFFFFDFFF;
-            res = fn_8007CF30(arg0->fE0, arg0->fB4, arg44);
+            res = MrsParts_FindFace(arg0->fE0, arg0->fB4, arg44);
             p = (T80084CEC_p *)arg0->fDC;
             p->f110 = res;
             if (p->f114 != 0) {
@@ -550,7 +550,7 @@ void fn_80084CEC(MrsFace *arg0) {
                 p->f114 = 0;
             }
             if (arg0->f4 & 0x1000) {
-                fn_8007CF80(arg0->fE0, arg0->fB4, arg0->fC8);
+                MrsParts_ReleaseFace(arg0->fE0, arg0->fB4, arg0->fC8);
             }
             arg0->fC8 = arg44;
             arg0->f4 |= 0x1000;
@@ -559,7 +559,7 @@ void fn_80084CEC(MrsFace *arg0) {
         arg0->fE8 = 0;
         arg0->fB8 = arg44;
         arg0->fBC = var31;
-        fn_8007711C(arg0->fE4, var31);
+        MrsBlink_SetMode(arg0->fE4, var31);
         arg0->fC0 = var30;
         arg0->fC4 = var30;
         if (arg0->f4 & 0x2000) {
@@ -573,22 +573,22 @@ void fn_80084CEC(MrsFace *arg0) {
     }
 }
 
-void fn_80084F74(MrsFace *arg0) {
-    void fn_800845B8(MrsFace *, s32, s32);
+void MrsFace_CmdMouth(MrsFace *arg0) {
+    void MrsFace_SetMouth(MrsFace *, s32, s32);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_800845B8(arg0, arg0->f40, arg0->f44);
+    MrsFace_SetMouth(arg0, arg0->f40, arg0->f44);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
 
-void fn_80084FBC(MrsFace *arg0) {
-    void fn_80084604(MrsFace *, s32, s32);
+void MrsFace_CmdEye(MrsFace *arg0) {
+    void MrsFace_SetEye(MrsFace *, s32, s32);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_80084604(arg0, arg0->f40, arg0->f44);
+    MrsFace_SetEye(arg0, arg0->f40, arg0->f44);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }

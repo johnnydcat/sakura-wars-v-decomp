@@ -1,9 +1,9 @@
 /* Functions from 0x801A1A18 to 0x801A21C8, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
-#include "cls/Obj803ED438.h"
+#include "cls/GnkTask.h"
+#include "cls/SysTaskBase.h"
 #include "cls/S801A67E0.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -19,7 +19,7 @@ typedef struct S_fn_80197728_801A1A18 { S_fn_80197728_801A1A18_MEMBERS } S_fn_80
     u8 p0[0x80]; \
     struct S_fn_801A1DEC_InRange_801A1A18_f80 *f80;
 typedef struct S_fn_801A1DEC_InRange_801A1A18 { S_fn_801A1DEC_InRange_801A1A18_MEMBERS } S_fn_801A1DEC_InRange_801A1A18;
-/* SlgStartMenu: vtable SlgStartMenu_vtbl (auto/text_801A1A18.cpp); ctor/dtor SlgStartMenu_ctor; alloc size 0x50; base Obj803DFE00 */
+/* SlgStartMenu: vtable SlgStartMenu_vtbl (auto/text_801A1A18.cpp); ctor/dtor SlgStartMenu_ctor; alloc size 0x50; base GnkTask */
 #define Obj804062B0_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
@@ -27,7 +27,7 @@ typedef struct S_fn_801A1DEC_InRange_801A1A18 { S_fn_801A1DEC_InRange_801A1A18_M
     s32 f48; \
     struct Obj80406E20V * f4C;
 typedef struct SlgStartMenu { Obj804062B0_MEMBERS } SlgStartMenu;
-/* S801A1DEC_p: pointer type inferred from use (tinf): fn_801A1DEC:p, fn_801A1F48:p, fn_801A1FB8:p */
+/* S801A1DEC_p: pointer type inferred from use (tinf): SlgStartMenu_CanOpen:p, SlgStartMenu_PauseTasks:p, SlgStartMenu_ResumeTasks:p */
 #define S801A1DEC_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -90,7 +90,7 @@ void *ScrSystem_Get(void);
 
 void *GnkTask_New(s32);
 
-s32 fn_80188764(void);
+s32 SlgPadSys_IsInputEnabled(void);
 
 
 
@@ -106,9 +106,9 @@ struct StateHolder {
 
 M2C_UNK GnkPrintf(const char *, ...);
 
-s32 fn_801CC084(s32);
+s32 SlgGetCharCategory(s32);
 
-void fn_801A5B18(void *, s32, s32, s32, s32, f32);
+void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
 static void fn_80197728(S_fn_80197728_801A1A18 *arg0) {
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
@@ -120,13 +120,13 @@ M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
-s32 fn_8019CEF0(void *arg0, s32 *arg1);
+s32 SlgMain_SaveSuspend(void *arg0, s32 *arg1);
 
 extern const char lbl_803C2BB0[];
 
-extern void fn_800F0240();
+extern void SlgMsgNode_OnMessage();
 void *SlgStartMenu_dtor(SlgStartMenu *arg0, s32 arg1);
 void SlgStartMenu_Kill(SlgStartMenu *arg0);
 void SlgStartMenu_Phase1Pre(SlgStartMenu *arg0);
@@ -144,7 +144,7 @@ void *SlgStartMenu_vtbl[20] = {
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgStartMenu_Kill, 0, 0,
-    &SlgStartMenu_dtor_thunk, &fn_8019A3D0, &fn_800F0240, 0
+    &SlgStartMenu_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, 0
 };  /* 0x804062B0 size 0x50 */
 
 typedef struct Str803C2CC0 {
@@ -201,8 +201,8 @@ void SlgStartMenu_Kill(SlgStartMenu *arg0) {
 
 void SlgStartMenu_Phase1Pre(SlgStartMenu *arg0) {
     StateHolder *self = (StateHolder *)arg0;
-s32 fn_801A1DEC(void); void fn_801A1F48(void); void fn_801A1FB8(void);
-s32 fn_800D9798(void); s32 fn_800D97D4(void);
+s32 SlgStartMenu_CanOpen(void); void SlgStartMenu_PauseTasks(void); void SlgStartMenu_ResumeTasks(void);
+s32 SysSuspendWork_GetSlgWork(void); s32 SysSuspendWork_GetSlgWorkSize(void);
 s32 GnkGetBufferHeap(void);
 void *SysStartMenu_ctor(void *,void *,s32,s32,s32);
 M2C_UNK GnkErrorf(char *,...);
@@ -214,18 +214,18 @@ Obj80406E20V *p; u32 size; s32 active;
 if(arg0->f4&0x40000000) return;
 switch(arg0->f48) {
 case 0:
-if(!fn_801A1DEC()) break;
-if(!gSlgPadSys || !fn_80188764()) active=0;
+if(!SlgStartMenu_CanOpen()) break;
+if(!gSlgPadSys || !SlgPadSys_IsInputEnabled()) active=0;
 else active=(gSlgPadSys->f80&0x41000ULL)!=0;
 if(!active) break;
 p=gSlgRoot->f5C;
 if(p) {
-size=fn_8019CEF0(p,(s32*)(fn_800D9798()+0x980))+0x980;
-if(size>(u32)fn_800D97D4()) { GnkErrorf((char *)lbl_803C2CC0.s35,size,fn_800D97D4()); return; }
-GnkPrintf(lbl_803C2CC0.s71,size,fn_800D97D4());
+size=SlgMain_SaveSuspend(p,(s32*)(SysSuspendWork_GetSlgWork()+0x980))+0x980;
+if(size>(u32)SysSuspendWork_GetSlgWorkSize()) { GnkErrorf((char *)lbl_803C2CC0.s35,size,SysSuspendWork_GetSlgWorkSize()); return; }
+GnkPrintf(lbl_803C2CC0.s71,size,SysSuspendWork_GetSlgWorkSize());
 }
 p=gSlgWork->f68;
-if(p->f3F8!=6) fn_801A5B18(p,6,0,0,1,0.0f);
+if(p->f3F8!=6) SlgUnit_RequestState(p,6,0,0,1,0.0f);
 p=(Obj80406E20V *)GnkTask_New(0xCC);
 if(p) p=(Obj80406E20V *)SysStartMenu_ctor(p,arg0,GnkGetBufferHeap(),4,1);
 arg0->f4C=(Obj80406E20V *)(((Obj803ED5F8 *)p));
@@ -236,14 +236,14 @@ arg0->f48=1;
 break;
 case 1:
 if(!(arg0->f4C->f4&0x80000000)) {
-((void (*)(void *))fn_801A1F48)(arg0);
+((void (*)(void *))SlgStartMenu_PauseTasks)(arg0);
 self->state.SetState(0x17);
 arg0->f48=2;
 }
 break;
 case 2:
 if(arg0->f4C->f4&0x80000000) {
-((void (*)(void *))fn_801A1FB8)(arg0);
+((void (*)(void *))SlgStartMenu_ResumeTasks)(arg0);
 self->state.SetState(0x18);
 arg0->f48=3;
 }
@@ -275,11 +275,11 @@ inline BOOL fn_801A1DEC_InRange(S_fn_801A1DEC_InRange_801A1A18 *q) {
     }
 }
 
-s32 fn_801A1DEC(void) {
+s32 SlgStartMenu_CanOpen(void) {
     extern T_lbl_8056FFBC *gSlgWork;
     extern T_lbl_8056FFC8 *gSlgRoot;
     extern T_lbl_8056FF88 *gSlgMain;
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     s32 fn_801C128C(void *);
     BOOL busy;
     BOOL check;
@@ -312,7 +312,7 @@ s32 fn_801A1DEC(void) {
     if (actor == NULL) {
         return 0;
     }
-    check = fn_801CC084(actor->f94) == 0;
+    check = SlgGetCharCategory(actor->f94) == 0;
     if (!check) {
         return 0;
     }
@@ -329,7 +329,7 @@ typedef struct T801A1F48_e {
     u8 p0[0x18];
     u32 f18;
 } T801A1F48_e;
-void fn_801A1F48(void) {
+void SlgStartMenu_PauseTasks(void) {
     void *ScrSystem_Get(void);
     extern T_lbl_8056FFC8 *gSlgRoot;
     S801A1DEC_p *p;
@@ -347,7 +347,7 @@ void fn_801A1F48(void) {
     e->f18 |= 0x0EF08000;
 }
 
-void fn_801A1FB8(void) {
+void SlgStartMenu_ResumeTasks(void) {
     void *ScrSystem_Get(void);
     extern T_lbl_8056FFC8 *gSlgRoot;
     S801A1DEC_p *p;
@@ -366,11 +366,11 @@ void fn_801A1FB8(void) {
 }
 
 s32 fn_801A2034(void) {
-    s32 fn_800160C8();
+    s32 GnkGetSequenceId();
     extern T_lbl_8056FFBC *gSlgWork;
     s32 busy;
 
-    if (fn_800160C8() / 1000 != 2) {
+    if (GnkGetSequenceId() / 1000 != 2) {
         return 0;
     }
     if (gSlgWork == NULL) {
@@ -384,11 +384,11 @@ s32 fn_801A2034(void) {
 }
 
 s32 fn_801A20D0(void) {
-    s32 fn_800160C8();
+    s32 GnkGetSequenceId();
     extern T_lbl_8056FFBC *gSlgWork;
     s32 busy;
 
-    if (fn_800160C8() / 1000 != 2) {
+    if (GnkGetSequenceId() / 1000 != 2) {
         return 0;
     }
     if (gSlgWork == NULL) {

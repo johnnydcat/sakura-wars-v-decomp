@@ -16,10 +16,10 @@ typedef struct S_fn_801067D8_arg0 {
     u8 p14[0x20];
     void * f34;
 } S_fn_801067D8_arg0;
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/S801B3040.h"
-#include "cls/Obj80406808.h"
+#include "cls/SlgFreeCursorUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T8010692C_p: object behind SlgUnitKusakageLeftArmStateAtkNormal_Phase2Pre:p (inferred from its accesses, s51) */
 #define T8010692C_p_MEMBERS \
@@ -55,7 +55,7 @@ typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
     u8 p0[0x10]; \
     s32 f10; \
     u8 p14[0x54]; \
-    struct Obj80406808 *f68; \
+    struct SlgFreeCursorUnit *f68; \
     u8 p6C[0xB48]; \
     struct T_lbl_8056FFBC_fBB4 *fBB4;
 
@@ -105,17 +105,17 @@ extern void *SlgUnitKusakageLeftArmStateAtkNormal_vtbl[];
 extern void *SlgUnitKusakageLeftArmStateLockon_vtbl[];
 extern void *SlgUnitKusakageLeftArm_vtbl[];
 
-void fn_800F0240(void);
-s32 fn_800F02DC(void);
+void SlgMsgNode_OnMessage(void);
+s32 SlgUnitStateBase_CanChangeState(void);
 s32 SlgUnit_SuspendChar(void);
-s32 fn_800F02EC(void);
-s32 fn_800F02F4(void *arg0);
-void fn_800F0310(void);
+s32 SlgUnit_ScriptCommand(void);
+s32 SlgUnit_IsTurnSide(void *arg0);
+void SlgUnit_PreDraw(void);
 void SlgUnit_BroadcastMessageThunk(s32 arg0);
 s32 SlgUnit_ResumeChar(void);
 s32 SlgUnit_CreateThinker(void);
-void fn_800F0D20(void);
-s32 fn_800F6B98(void);
+void SlgUnitStateAtkNormal_BeginStep(void);
+s32 SlgUnitStateLockon_IsRangeVisible(void);
 void SlgUnitStateLockon_OnMessageThunk(s32 arg0);
 s32 SlgUnitKusakageLeftArm_CreateState(SlgUnitKusakageLeftArm *arg0, s32 arg1, s32 arg2, s32 arg3);
 void SlgUnitKusakageLeftArm_OnMessage(SlgUnitKusakageLeftArm *arg0, s32 arg1);
@@ -134,26 +134,26 @@ void SlgUnitKusakageLeftArmStateLockon_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitKusakageLeftArmStateAtkNormal_dtorThunk(s32 arg0);
 void SlgUnitKusakageLeftArmStateAtkNormal_OnMessageThunk(s32 arg0);
 void SlgUnitKusakageLeftArmStateDestroy_dtorThunk(s32 arg0, s32 arg1);
-M2C_UNK fn_8018CD3C(void *);
+M2C_UNK SlgUnitStateAtkNormal_Slot4C(void *);
 void SlgUnitStateAtkNormal_Phase1Pre();
 M2C_UNK SlgUnit_Kill(s32);
 M2C_UNK fn_801B7410(void *);
 M2C_UNK IzTask_Phase2Pre(void *);
 extern void SlgUnitStateAtkNormal_Phase3Pre();
 extern void SlgUnitStateAtkNormal_Phase4Pre();
-extern void fn_8018D578();
+extern void SlgUnitStateAtkNormal_Slot58();
 extern void SlgUnitStateDestroy_Kill();
-extern void fn_80192CDC();
+extern void SlgUnitStateDestroy_Slot4C();
 extern void SlgUnitStateDestroy_Phase1Pre();
 extern void SlgUnitStateDestroy_Phase3Pre();
 extern void SlgUnitStateDestroy_Phase4Pre();
 extern void SlgUnitStateLockon_Kill();
-extern void fn_801965AC();
+extern void SlgUnitStateLockon_Slot4C();
 extern void SlgUnitStateLockon_Phase3Pre();
 extern void SlgUnitStateLockon_Phase4Pre();
 extern void SlgUnitStateLockon_Procedure();
-extern void fn_8019773C();
-extern void fn_8019A3D0();
+extern void SlgUnitStateLockon_Slot5C();
+extern void SlgMsgNode_BroadcastMessage();
 extern void SlgUnit_Phase1Pre();
 extern void SlgUnit_Phase1Post();
 extern void SlgUnit_Phase2Post();
@@ -176,17 +176,17 @@ extern void fn_801A8AB8();
 extern void fn_801A8D50();
 extern void fn_801A8DE0();
 extern void fn_801A8EBC();
-extern void fn_801B2B30();
+extern void SlgUnit_Draw();
 extern void fn_801B9138();
-extern void fn_801BC388();
-extern void fn_801BD9DC();
-extern void fn_801BDD0C();
-extern void fn_801BE074();
-extern void fn_801BE0F0();
+extern void SlgUnit_BroadcastMessage();
+extern void SlgUnit_SaveState();
+extern void SlgUnit_LoadState();
+extern void SlgUnit_PlaySe();
+extern void SlgUnit_StopSe();
 extern void fn_801BF250();
 extern void fn_801BFB38();
-extern void fn_801BFFF8();
-extern void fn_801C01AC();
+extern void SlgUnit_EnableCollision();
+extern void SlgUnit_DisableCollision();
 extern void fn_801C0258();
 extern void fn_801C03C4();
 extern void IzTask_Phase1Pre();
@@ -197,20 +197,20 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *SlgUnitKusakageLeftArmStateDestroy_vtbl[0x16] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArmStateDestroy_dtor, (void *)SlgUnitStateDestroy_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgUnitKusakageLeftArmStateDestroy_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateDestroy_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateDestroy_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitStateDestroy_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArmStateDestroy_dtorThunk, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)fn_80192CDC, (void *)fn_800F02DC, (void *)0x00000000 };
-void *SlgUnitKusakageLeftArmStateAtkNormal_vtbl[0x18] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArmStateAtkNormal_dtor, (void *)SlgUnitStateAtkNormal_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgUnitKusakageLeftArmStateAtkNormal_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateAtkNormal_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateAtkNormal_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitKusakageLeftArmStateAtkNormal_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArmStateAtkNormal_dtorThunk, (void *)fn_8019A3D0, (void *)SlgUnitKusakageLeftArmStateAtkNormal_OnMessageThunk, (void *)fn_8018CD3C, (void *)fn_800F02DC, (void *)fn_800F0D20, (void *)fn_8018D578, (void *)SlgUnitKusakageLeftArmStateAtkNormal_OnMessage };
-void *SlgUnitKusakageLeftArmStateLockon_vtbl[0x18] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArmStateLockon_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgUnitKusakageLeftArmStateLockon_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateLockon_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateLockon_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitStateLockon_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArmStateLockon_dtorThunk, (void *)fn_8019A3D0, (void *)SlgUnitStateLockon_OnMessageThunk, (void *)fn_801965AC, (void *)fn_800F02DC, (void *)SlgUnitStateLockon_Procedure, (void *)fn_800F6B98, (void *)fn_8019773C };
-void *SlgUnitKusakageLeftArm_vtbl[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArm_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)IzTask_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnit_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArm_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnitKusakageLeftArm_OnMessageThunk, (void *)SlgUnitKusakageLeftArm_OnMessage, (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)SlgUnitKusakageLeftArm_CreateState, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)fn_801BE074, (void *)fn_801BE0F0, (void *)SlgUnit_CreateThinker, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC, (void *)fn_801C0258, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar, (void *)0x00000000 };
+void *SlgUnitKusakageLeftArmStateDestroy_vtbl[0x16] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArmStateDestroy_dtor, (void *)SlgUnitStateDestroy_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgUnitKusakageLeftArmStateDestroy_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateDestroy_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateDestroy_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitStateDestroy_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArmStateDestroy_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgUnitStateDestroy_Slot4C, (void *)SlgUnitStateBase_CanChangeState, (void *)0x00000000 };
+void *SlgUnitKusakageLeftArmStateAtkNormal_vtbl[0x18] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArmStateAtkNormal_dtor, (void *)SlgUnitStateAtkNormal_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgUnitKusakageLeftArmStateAtkNormal_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateAtkNormal_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateAtkNormal_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitKusakageLeftArmStateAtkNormal_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArmStateAtkNormal_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgUnitKusakageLeftArmStateAtkNormal_OnMessageThunk, (void *)SlgUnitStateAtkNormal_Slot4C, (void *)SlgUnitStateBase_CanChangeState, (void *)SlgUnitStateAtkNormal_BeginStep, (void *)SlgUnitStateAtkNormal_Slot58, (void *)SlgUnitKusakageLeftArmStateAtkNormal_OnMessage };
+void *SlgUnitKusakageLeftArmStateLockon_vtbl[0x18] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArmStateLockon_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgUnitKusakageLeftArmStateLockon_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateLockon_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateLockon_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitStateLockon_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArmStateLockon_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgUnitStateLockon_OnMessageThunk, (void *)SlgUnitStateLockon_Slot4C, (void *)SlgUnitStateBase_CanChangeState, (void *)SlgUnitStateLockon_Procedure, (void *)SlgUnitStateLockon_IsRangeVisible, (void *)SlgUnitStateLockon_Slot5C };
+void *SlgUnitKusakageLeftArm_vtbl[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArm_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)IzTask_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnit_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKusakageLeftArm_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnitKusakageLeftArm_OnMessageThunk, (void *)SlgUnitKusakageLeftArm_OnMessage, (void *)SlgUnit_BroadcastMessage, (void *)SlgUnit_Draw, (void *)SlgUnit_PreDraw, (void *)SlgUnitKusakageLeftArm_CreateState, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)SlgUnit_IsTurnSide, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)SlgUnit_PlaySe, (void *)SlgUnit_StopSe, (void *)SlgUnit_CreateThinker, (void *)SlgUnit_ScriptCommand, (void *)SlgUnit_EnableCollision, (void *)SlgUnit_DisableCollision, (void *)fn_801C0258, (void *)SlgUnit_SaveState, (void *)SlgUnit_LoadState, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar, (void *)0x00000000 };
 
 extern T_lbl_8056FFBC *gSlgWork;
 
-M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
 
-M2C_UNK fn_801AF97C(void *,s32);
+M2C_UNK SlgUnitSys_FlushDamage(void *,s32);
 
 extern T_lbl_8056FFC8 *gSlgRoot;
 
-u32 fn_801B2D10(void *, s32);
+u32 SlgUnit_RemapResId(void *, s32);
 
 typedef struct UnkVec3 {
     f32 x;
@@ -230,11 +230,11 @@ void *GnkTask_New(s32);
 
 M2C_UNK SlgUnit_DeleteAbk(s32, s32);
 
-M2C_UNK fn_801C19FC(s32);
+M2C_UNK SlgUnit_StopVibration(s32);
 
 static inline void Actor_Call19C8(T8010692C_p *arg0, s32 arg1) {
-    M2C_UNK fn_801C19C8();
-    fn_801C19C8(arg0, arg1);
+    M2C_UNK SlgUnit_Vibrate();
+    SlgUnit_Vibrate(arg0, arg1);
 }
 
 extern T_lbl_8056FF88 *gSlgMain;
@@ -270,7 +270,7 @@ s32 SlgUnitKusakageLeftArm_CreateState(SlgUnitKusakageLeftArm *arg0, s32 arg1, s
     void *SlgUnitKusakageLeftArmStateLockon_ctor();
     void *SlgUnitKusakageLeftArmStateAtkNormal_ctor();
     void *SlgUnitKusakageLeftArmStateDestroy_ctor();
-    u32 fn_801B2D10(void *, s32);
+    u32 SlgUnit_RemapResId(void *, s32);
     M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
     M2C_UNK SlgUnit_DeleteAbk(s32, s32);
@@ -279,8 +279,8 @@ s32 SlgUnitKusakageLeftArm_CreateState(SlgUnitKusakageLeftArm *arg0, s32 arg1, s
     s32 var_r3;
     s32 var_r4;
     u32 temp_r3;
-    Obj803EC3F8 *temp_r5;
-    Obj803EC3F8_entry *var_r3_2;
+    GnuMdlInfo *temp_r5;
+    GnuMdlInfo_entry *var_r3_2;
     void *result;
 
     if (arg0->f4 & 0x40000000) {
@@ -305,7 +305,7 @@ s32 SlgUnitKusakageLeftArm_CreateState(SlgUnitKusakageLeftArm *arg0, s32 arg1, s
             if (arg0->f21C == NULL) {
                 var_r4 = 0;
             } else {
-                temp_r3 = fn_801B2D10(arg0, 0x43);
+                temp_r3 = SlgUnit_RemapResId(arg0, 0x43);
                 temp_r5 = arg0->f21C;
                 if (temp_r3 >= temp_r5->f18->f8) {
                     var_r3_2 = NULL;
@@ -355,13 +355,13 @@ s32 SlgUnitKusakageLeftArm_CreateState(SlgUnitKusakageLeftArm *arg0, s32 arg1, s
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void SlgUnitKusakageLeftArm_OnMessage(SlgUnitKusakageLeftArm *arg0, s32 arg1) {
-M2C_UNK fn_801BC2B8();
+M2C_UNK SlgUnit_OnMessage();
 s32 fn_801C113C(void *);
 extern T_lbl_8056FFBC *gSlgWork;
-Obj80406808 *p; Obj80406808 *q; u32 idle;
-fn_801BC2B8(arg0,arg1);
+SlgFreeCursorUnit *p; SlgFreeCursorUnit *q; u32 idle;
+SlgUnit_OnMessage(arg0,arg1);
 if (arg1 == 0x10) {
-q=(Obj80406808 *)gSlgWork->f68;
+q=(SlgFreeCursorUnit *)gSlgWork->f68;
 if ((arg0->fA4&0x1000000) && q && (idle = fn_801C113C(q) == 0)) {
 p=arg0->f46C;
 p->fBC=lbl_80572670;
@@ -425,11 +425,11 @@ void *SlgUnitKusakageLeftArmStateAtkNormal_ctor(SlgUnitKusakageLeftArmStateAtkNo
 
 void SlgUnitKusakageLeftArmStateAtkNormal_Kill(SlgUnitKusakageLeftArmStateAtkNormal *arg0) {
     M2C_UNK SlgUnitStateAtkNormal_Kill();
-    M2C_UNK fn_801C19FC(s32);
+    M2C_UNK SlgUnit_StopVibration(s32);
 
     SlgUnitStateAtkNormal_Kill();
     if (((s32)arg0->f4C) != 0) {
-        fn_801C19FC(((s32)arg0->f4C));
+        SlgUnit_StopVibration(((s32)arg0->f4C));
     }
 }
 
@@ -462,8 +462,8 @@ void SlgUnitKusakageLeftArmStateAtkNormal_OnMessage(SlgUnitKusakageLeftArmStateA
     M2C_UNK IzVec_Add(f32 *, f32 *, s32);
     s32 SlgUnits_FindByCharId(s32, s32, s32);
     M2C_UNK fn_801B4074(s32, s32, s32, s32);
-    M2C_UNK fn_801AF97C(void *, s32);
-    M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
+    M2C_UNK SlgUnitSys_FlushDamage(void *, s32);
+    M2C_UNK SlgUnitSys_AddDamage(void *, s32, s32, s32, s32, f32, f32, f32);
     extern T_lbl_8056FFBC *gSlgWork;
     extern const UnkVec3 lbl_803BC9D8;
     Vec4 q;
@@ -533,10 +533,10 @@ void SlgUnitKusakageLeftArmStateAtkNormal_OnMessage(SlgUnitKusakageLeftArmStateA
             obj = gSlgMain != 0 ? gSlgMain->f88 : NULL;
             if (obj != NULL) {
                 v = lbl_803BC9D8;
-                fn_801AF97C(obj, 0);
+                SlgUnitSys_FlushDamage(obj, 0);
                 fp = (f32 *) &v;
                 for (i = 0; i < 3; i++) {
-                    fn_801AF724(obj, arg0->f4C->f90, vT_lbl_8056FFBC_fBB46->f90, 0, 1,
+                    SlgUnitSys_AddDamage(obj, arg0->f4C->f90, vT_lbl_8056FFBC_fBB46->f90, 0, 1,
                                 *fp, lbl_80572680, lbl_80572680);
                     fp++;
                 }
@@ -550,7 +550,7 @@ void SlgUnitKusakageLeftArmStateAtkNormal_OnMessage(SlgUnitKusakageLeftArmStateA
 void * SlgUnitKusakageLeftArmStateDestroy_ctor(SlgUnitKusakageLeftArmStateDestroy *arg0);
 void *SlgUnitKusakageLeftArmStateDestroy_ctor(SlgUnitKusakageLeftArmStateDestroy *arg0) {
     M2C_UNK SlgUnitStateDestroy_ctor(void *);
-    M2C_UNK fn_801C19C8(s32, s32, void *);
+    M2C_UNK SlgUnit_Vibrate(s32, s32, void *);
 
     f32 v;
     u8 *p;
@@ -562,7 +562,7 @@ void *SlgUnitKusakageLeftArmStateDestroy_ctor(SlgUnitKusakageLeftArmStateDestroy
     arg0->f34 = (void *)(p + 0x38);
     arg0->f74 = v;
     arg0->f78 = 0;
-    fn_801C19C8((s32)arg0->f4C, 0x14, p + 0x38);
+    SlgUnit_Vibrate((s32)arg0->f4C, 0x14, p + 0x38);
     return arg0;
 }
 

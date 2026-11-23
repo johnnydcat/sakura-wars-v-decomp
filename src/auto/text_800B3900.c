@@ -1,8 +1,8 @@
 /* Functions from 0x800B3900 to 0x800B3FA8, a part of text_800B3900.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DF4D0.h"
+#include "cls/GnkBatch.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S800B3BD8: first parameter of fn_800B3BD8, fn_800B3C3C (merged) */
+/* S800B3BD8: first parameter of GnuMtx44ToMtx, GnuMtxToMtx44 (merged) */
 #define S800B3BD8_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -66,7 +66,7 @@ struct T_fn_800B3E2C_arg0 { T_fn_800B3E2C_arg0_MEMBERS };
     f32 f28; \
     f32 f2C;
 struct T_fn_800B3CA0_arg3 { T_fn_800B3CA0_arg3_MEMBERS };
-extern void *lbl_803EC3E8[];
+extern void *GnuMemCopyTask_vtbl[];
 
 f32 IzFSqrt(f32);
 
@@ -82,20 +82,20 @@ extern Triple SysOption_State1_pmf;
 
 M2C_UNK IzMemCopy(s32,s32,s32);
 
-void * fn_800A736C(void *arg0, s32 arg1);
+void * GnuMemCopyTask_dtor(void *arg0, s32 arg1);
 
 void *GnkNew(s32);
 
 u8 DivCg_vtbl[];
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
-void *fn_800B3900(Obj803EC3E8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void *GnuMemCopyTask_ctor(GnuMemCopyTask *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK GnkBatch_ctor(void *, s32);
 
     GnkBatch_ctor(arg0, 0);
     arg0->f20 = arg1;
-    arg0->f10 = lbl_803EC3E8;
+    arg0->f10 = GnuMemCopyTask_vtbl;
     arg0->f0 = 0x54434D47;
     arg0->f4 |= 0x80000000;
     arg0->f24 = arg2;
@@ -103,7 +103,7 @@ void *fn_800B3900(Obj803EC3E8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-void fn_800B3988(Obj803EC3E8 *arg0) {
+void GnuMemCopyTask_Run(GnuMemCopyTask *arg0) {
     M2C_UNK IzMemCopy(s32, s32, s32);
     IzMemCopy(arg0->f20, arg0->f24, arg0->f28);
     arg0->f4 = (s32) ((((s32)arg0->f4) & 0x7FFFFFFF) | 0x08000000);
@@ -115,7 +115,7 @@ void fn_800B39D0(f32 *arg0, s32 arg1) {
     extern const f32 lbl_80571DC0;
     f32 HyScreen_GetFocalLength(s32);
     M2C_UNK HyScreen_GetCenter(s32, f32 *, f32 *);
-    M2C_UNK fn_8036ECD0(s32, f32 *, f32 *);
+    M2C_UNK HyScreen_GetViewportPos(s32, f32 *, f32 *);
     M2C_UNK HyScreen_GetScale(s32, f32 *, f32 *);
     f32 x, y;
     f32 ox, oy;
@@ -124,7 +124,7 @@ void fn_800B39D0(f32 *arg0, s32 arg1) {
     f32 a,b;
 
     HyScreen_GetCenter(arg1, &x, &y);
-    fn_8036ECD0(arg1, &ox, &oy);
+    HyScreen_GetViewportPos(arg1, &ox, &oy);
     HyScreen_GetScale(arg1, &sx, &sy);
     s = HyScreen_GetFocalLength(arg1);
     x -= ox;
@@ -155,13 +155,13 @@ void fn_800B3ACC(f32 *m, s32 arg1) {
     extern const f32 lbl_80571DC0;
     f32 HyScreen_GetFocalLength(s32);
     M2C_UNK HyScreen_GetCenter(s32, f32 *, f32 *);
-    M2C_UNK fn_8036ECD0(s32, f32 *, f32 *);
+    M2C_UNK HyScreen_GetViewportPos(s32, f32 *, f32 *);
     M2C_UNK HyScreen_GetScale(s32, f32 *, f32 *);
     f32 x0, y0, x1, y1, w, h;
     f32 sx, sy, s;
 
     HyScreen_GetCenter(arg1, &x0, &y0);
-    fn_8036ECD0(arg1, &x1, &y1);
+    HyScreen_GetViewportPos(arg1, &x1, &y1);
     HyScreen_GetScale(arg1, &w, &h);
     s = HyScreen_GetFocalLength(arg1);
     x0 -= x1;
@@ -186,7 +186,7 @@ void fn_800B3ACC(f32 *m, s32 arg1) {
     m[15] = lbl_80571DB8;
 }
 
-void fn_800B3BD8(S800B3BD8 *arg0, T_fn_800B3BD8_arg1 *arg1) {
+void GnuMtx44ToMtx(S800B3BD8 *arg0, T_fn_800B3BD8_arg1 *arg1) {
     arg0->f0 = (f32) arg1->f0;
     arg0->f4 = (f32) arg1->f10;
     arg0->f8 = (f32) arg1->f20;
@@ -201,7 +201,7 @@ void fn_800B3BD8(S800B3BD8 *arg0, T_fn_800B3BD8_arg1 *arg1) {
     arg0->f2C = (f32) arg1->f38;
 }
 
-void fn_800B3C3C(S800B3BD8 *arg0, T_fn_800B3CA0_arg3 *arg1) {
+void GnuMtxToMtx44(S800B3BD8 *arg0, T_fn_800B3CA0_arg3 *arg1) {
     arg0->f0 = (f32) arg1->f0;
     arg0->f10 = (f32) arg1->f4;
     arg0->f20 = (f32) arg1->f8;
@@ -221,7 +221,7 @@ void HyCamera_GetViewMatrix(s32,void*);
 M2C_UNK IzMtx_Identity();
 void MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(void*);
 void C_MTX44Inverse(void*,void*);
-M2C_UNK fn_8036ED10(s32,f32*,f32*);
+M2C_UNK HyScreen_GetViewportSize(s32,f32*,f32*);
 void IzMtx44Concat(void*,void*);
 void PSMTX44Scale(void*,f32,f32,f32);
 extern const f32 lbl_80571DBC;
@@ -235,13 +235,13 @@ MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(sp1C0);
 MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(sp140);
 MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(sp80);
 MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(spC0);
-fn_800B3C3C((S800B3BD8 *)sp140,(T_fn_800B3CA0_arg3 *)sp10);
-fn_800B3C3C((S800B3BD8 *)spC0,arg4);
-fn_800B3C3C((S800B3BD8 *)sp80,arg3);
+GnuMtxToMtx44((S800B3BD8 *)sp140,(T_fn_800B3CA0_arg3 *)sp10);
+GnuMtxToMtx44((S800B3BD8 *)spC0,arg4);
+GnuMtxToMtx44((S800B3BD8 *)sp80,arg3);
 C_MTX44Inverse(sp140,sp180);
 fn_800B39D0(sp200,arg1);
 fn_800B3ACC(sp1C0,arg1);
-fn_8036ED10(arg1,&spC,&sp8);
+HyScreen_GetViewportSize(arg1,&spC,&sp8);
 MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(sp100);
 IzMtx44Concat(sp100,sp180);
 IzMtx44Concat(sp100,sp1C0);
@@ -253,13 +253,13 @@ IzMtx44Concat(sp100,sp40);
 IzMtx44Concat(sp100,sp200);
 IzMtx44Concat(sp100,sp140);
 IzMtx44Concat(sp100,sp80);
-fn_800B3BD8(arg0,(T_fn_800B3BD8_arg1 *)sp100);
+GnuMtx44ToMtx(arg0,(T_fn_800B3BD8_arg1 *)sp100);
 }
 
-void fn_800B3E2C(T_fn_800B3E2C_arg0 *arg0, s32 arg1) {
+void GnuGetScreenRect(T_fn_800B3E2C_arg0 *arg0, s32 arg1) {
     M2C_UNK HyScreen_GetSize(s32, f32 *, f32 *);
-    M2C_UNK fn_8036ECD0(s32, f32 *, f32 *);
-    M2C_UNK fn_8036ED10(s32, f32 *, f32 *);
+    M2C_UNK HyScreen_GetViewportPos(s32, f32 *, f32 *);
+    M2C_UNK HyScreen_GetViewportSize(s32, f32 *, f32 *);
     extern T_lbl_805709A0 *gHyCurrentEnv;
     f32 sp1C;
     f32 sp18;
@@ -274,15 +274,15 @@ void fn_800B3E2C(T_fn_800B3E2C_arg0 *arg0, s32 arg1) {
         var_r31 = gHyCurrentEnv->f28;
     }
     HyScreen_GetSize(var_r31, &sp1C, &sp18);
-    fn_8036ED10(var_r31, &sp14, &sp10);
-    fn_8036ECD0(var_r31, &spC, &sp8);
+    HyScreen_GetViewportSize(var_r31, &sp14, &sp10);
+    HyScreen_GetViewportPos(var_r31, &spC, &sp8);
     arg0->f0 = (f32) -spC;
     arg0->f4 = (f32) -sp8;
     arg0->f8 = (f32) (-spC + (sp1C / sp14));
     arg0->fC = (f32) (-sp8 + (sp18 / sp10));
 }
 
-void fn_800B3EF0(Obj803EC3E8 *arg0, f32 farg0, f32 farg1, f32 farg2) {
+void GnuVecToAngles(GnuMemCopyTask *arg0, f32 farg0, f32 farg1, f32 farg2) {
     f64 asin(f32, f32);
     s32 IzFtoI(f32);
     f32 IzFSqrt(f32);
@@ -296,8 +296,8 @@ void fn_800B3EF0(Obj803EC3E8 *arg0, f32 farg0, f32 farg1, f32 farg2) {
 u8 GnuMovie_vtbl[];
 
 /* .data 803EC3E8-803EC3F8 */
-void *lbl_803EC3E8[4] = {
-    0, 0, &fn_800A736C, &fn_800B3988
+void *GnuMemCopyTask_vtbl[4] = {
+    0, 0, &GnuMemCopyTask_dtor, &GnuMemCopyTask_Run
 };
 
 /* .sdata2 80571DB8-80571DC8 */

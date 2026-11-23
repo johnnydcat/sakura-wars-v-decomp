@@ -1,6 +1,6 @@
 /* Functions from 0x800E1BD0 to 0x800E21C8, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/S800E1CC0.h"
+#include "cls/SysNowLoading.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S800E1BD0: first parameter of SysNowLoading_ctor */
 #define S800E1BD0_MEMBERS \
@@ -80,7 +80,7 @@ lbl_8044AE10[6]=Loading_06_tpl;
 return (s32 *)arg0;
 }
 
-void SysNowLoading_Calc(S800E1CC0 *arg0) {
+void SysNowLoading_Calc(SysNowLoading *arg0) {
 
     f32 timer;
 
@@ -120,7 +120,7 @@ void SysNowLoading_Calc(S800E1CC0 *arg0) {
     }
 }
 
-void SysNowLoading_BindTpl(S800E1CC0 *arg0) {
+void SysNowLoading_BindTpl(SysNowLoading *arg0) {
 void SysNowLoadingBindTpl(void);
 M2C_UNK TPLBind(s32);
 M2C_UNK DCStoreRange(s32,s32);
@@ -157,8 +157,8 @@ default: return;
 }
 }
 
-void SysNowLoading_Update(S800E1CC0 *arg0) {
-void SysNowLoading_Calc(S800E1CC0 *);
+void SysNowLoading_Update(SysNowLoading *arg0) {
+void SysNowLoading_Calc(SysNowLoading *);
 
     f32 temp_f0;
     f32 temp_f0_2;
@@ -223,7 +223,7 @@ void SysNowLoading_Calc(S800E1CC0 *);
     }
 }
 
-void SysNowLoading_Draw(S800E1CC0 *arg0) {
+void SysNowLoading_Draw(SysNowLoading *arg0) {
 M2C_UNK SysStrap_LoadTexture(M2C_UNK *,s32,M2C_UNK);
 M2C_UNK SysStrap_SetupGX();
 M2C_UNK GXLoadTexObj(M2C_UNK *,M2C_UNK);

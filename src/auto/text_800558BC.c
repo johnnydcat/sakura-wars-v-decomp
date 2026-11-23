@@ -1,6 +1,6 @@
 /* Functions from 0x800558BC to 0x80055D68, a part of text_80054184.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_Obj803E6A38_2C: what AbkAction255.f2C points to (struct conversion, step 5) */
 #define T_Obj803E6A38_2C_MEMBERS \
@@ -46,7 +46,7 @@ typedef struct T_fn_80055B7C_p T_fn_80055B7C_p;
 struct T_fn_80055B7C_p { T_fn_80055B7C_p_MEMBERS };
 extern void *AbkAction255_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -61,7 +61,7 @@ M2C_UNK AbkNew(s32 arg0);
 
 void AbkDelete(void);
 
-void * fn_8001FE80(void *arg0, s32 arg1);
+void * AbkData_GetResource(void *arg0, s32 arg1);
 
 void AbkAction_ResetParams(void);
 
@@ -175,8 +175,8 @@ typedef struct T_fn_80055B7C_f34 {
     void* f4;
 } T_fn_80055B7C_f34;
 s32 fn_80055B7C(AbkAction255 *arg0) {
- void *fn_8001FE80(void*,s32);
- M2C_UNK fn_8036AF20(s32,s32);
+ void *AbkData_GetResource(void*,s32);
+ M2C_UNK HyObject_SetF44(s32,s32);
  u32 bits; f32 raw;
  u32 count2,idx2,id2;
  T_T_Obj803E6A38_28_30 *table2;
@@ -192,15 +192,15 @@ s32 fn_80055B7C(AbkAction255 *arg0) {
  idx=p->f4; count=table->f0;
  if(ABDA_SWAP32(idx)>=ABDA_SWAP32(count)) { arg0->f0|=0x40000000; return 0; }
  id=*table->f4[ABDA_SWAP32(idx)];
- arg0->f28->f34=fn_8001FE80(arg0->f8,ABDA_SWAP32(id));
+ arg0->f28->f34=AbkData_GetResource(arg0->f8,ABDA_SWAP32(id));
  arg0->f28->f38=0;
  } else if(parent->f20) {
  table2=parent->f30;
  idx2=p->f4; count2=table2->f18;
  if(ABDA_SWAP32(idx2)>=ABDA_SWAP32(count2)) { arg0->f0|=0x40000000; return 0; }
  id2=*table2->f1C[ABDA_SWAP32(idx2)];
- { void *result=fn_8001FE80(arg0->f8,ABDA_SWAP32(id2));
- fn_8036AF20(arg0->f28->f20,(s32)result); }
+ { void *result=AbkData_GetResource(arg0->f8,ABDA_SWAP32(id2));
+ HyObject_SetF44(arg0->f28->f20,(s32)result); }
  }
  arg0->f0&=0xBFFFFFFF;
  return 0.0f!=arg0->f38;

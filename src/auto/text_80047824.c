@@ -20,7 +20,7 @@ typedef struct T_80047824_0 T_80047824_0;
 struct T_80047824_0 { T_80047824_0_MEMBERS };
 extern void *AbkAction42_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();

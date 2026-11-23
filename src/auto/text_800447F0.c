@@ -73,7 +73,7 @@ typedef void Ret803A0F2C;
 
 s32 IzFtoI(f32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 static inline void SetInt3_80044D10(s32 *p,s32 x,s32 y,s32 z) { p[0]=x; p[1]=y; p[2]=z; }
 
@@ -126,13 +126,13 @@ s32 fn_80022D84(void *arg0);
 
 f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
-f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
+f32 AbkCalcEase(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
 void AbkAction_AddParam(void);
 
 M2C_UNK AbkAction28_ctor(AbkAction28 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
-    s32 fn_80044D10(AbkAction28 *);
+    s32 AbkAction28_LoadKey(AbkAction28 *);
 
     u32 raw;
 
@@ -148,7 +148,7 @@ M2C_UNK AbkAction28_ctor(AbkAction28 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
     arg0->f60 = 0;
     arg0->f6C = 0.0f;
     arg0->f64 = 0;
-    fn_80044D10(arg0);
+    AbkAction28_LoadKey(arg0);
     return (M2C_UNK) arg0;
 }
 
@@ -231,7 +231,7 @@ typedef struct Obj803E5FB8_800447F0 {
 } Obj803E5FB8_800447F0;
 void AbkAction28_CalcUpdate(AbkAction28 *arg0, f32 farg0) {
 Obj803E5FB8_800447F0 *self = (Obj803E5FB8_800447F0 *)arg0;
-s32 fn_80044D10(AbkAction28 *);
+s32 AbkAction28_LoadKey(AbkAction28 *);
 Ret803A0F2C IzVec3i_Lerp(void *,void *,void *);
 
 u32 u0; f32 v0;
@@ -253,7 +253,7 @@ arg0->f6C-=arg0->f68;
 raw=**(u32 * *)arg0->f2C;
 if(arg0->f60==ABDA_SWAP32(raw)-1) arg0->f60=0;
 else arg0->f60++;
-changed|=fn_80044D10(arg0);
+changed|=AbkAction28_LoadKey(arg0);
 if(start==arg0->f60&&changed==0) { arg0->f0|=0x40000000; return; }
 }
 remain=arg0->f68-arg0->f6C;
@@ -270,7 +270,7 @@ mode=arg0->f64->f18;
 v2=rawf; index=__lwbrx(&v2,0); u2=index; duration=*(f32*)&u2;
 v1=rawf; u1=__lwbrx(&v1,0);
 raw=arg0->f64->fC;
-fn_800232F0(arg0,ABDA_SWAP32(raw),ABDA_SWAP32(mode),*(f32*)&u1-remain,duration,curve);
+AbkCalcEase(arg0,ABDA_SWAP32(raw),ABDA_SWAP32(mode),*(f32*)&u1-remain,duration,curve);
 IzVec3i_Lerp(&arg0->f30,arg0->f40,&arg0->f50);
 }
 }
@@ -291,9 +291,9 @@ void AbkAction28_CalcPost(AbkAction28 *arg0, s32 arg1) {
     }
 }
 
-s32 fn_80044D10(AbkAction28 *arg0);
+s32 AbkAction28_LoadKey(AbkAction28 *arg0);
 
-s32 fn_80044D10(AbkAction28 *arg0) {
+s32 AbkAction28_LoadKey(AbkAction28 *arg0) {
 Obj803E5FB8_800447F0 *self = (Obj803E5FB8_800447F0 *)arg0;
 s32 IzFtoI(f32);
 
@@ -316,7 +316,7 @@ return 1;
 #pragma global_optimizer off
 
 void AbkAction28_OnMessage(AbkAction28 *arg0,s32 arg1,s32 arg2) {
- s32 fn_80044D10(AbkAction28 *);
+ s32 AbkAction28_LoadKey(AbkAction28 *);
  u32 raw;
  u32 count;
  if(arg1==0) goto first;
@@ -332,7 +332,7 @@ void AbkAction28_OnMessage(AbkAction28 *arg0,s32 arg1,s32 arg2) {
  arg0->f54=arg0->f34;
  arg0->f58=arg0->f38;
  arg0->f5C=arg0->f3C;
- fn_80044D10(arg0);
+ AbkAction28_LoadKey(arg0);
  return;
  second:
  if(arg2<0)return;
@@ -343,7 +343,7 @@ void AbkAction28_OnMessage(AbkAction28 *arg0,s32 arg1,s32 arg2) {
  arg0->f54=arg0->f34;
  arg0->f58=arg0->f38;
  arg0->f5C=arg0->f3C;
- fn_80044D10(arg0);
+ AbkAction28_LoadKey(arg0);
  return;
 }
 

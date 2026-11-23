@@ -192,7 +192,7 @@ M2C_UNK IzRState_Init(void) {
     IzLight_Init();
 }
 
-void fn_8039B290(void) {
+void IzRState_Exit(void) {
     void IzLight_Invalidate();
     void fn_8039BFA0();
     void fn_8039B5FC();

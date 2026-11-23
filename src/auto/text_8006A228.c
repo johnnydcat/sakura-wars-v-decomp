@@ -1,6 +1,6 @@
 /* Functions from 0x8006A228 to 0x8006B620, a part of text_8006A228.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/Obj803B34F0.h"
 #include "cls/Obj803B82F8.h"
 #include "cls/MrsUnit.h"
@@ -19,7 +19,7 @@ typedef struct T8006B308_ref { T8006B308_ref_MEMBERS } T8006B308_ref;
     u8 p0[0x4]; \
     u32 f4;
 typedef struct S8006A878 { S8006A878_MEMBERS } S8006A878;
-/* S8006ACBC: first parameter of fn_8006ACBC */
+/* S8006ACBC: first parameter of MrsFlagLogLine_dtor */
 #define S8006ACBC_MEMBERS \
     void *f0;
 typedef struct S8006ACBC { S8006ACBC_MEMBERS } S8006ACBC;
@@ -30,7 +30,7 @@ typedef struct S8006ACBC { S8006ACBC_MEMBERS } S8006ACBC;
     u8 p14[0x20]; \
     s32 f34;
 typedef struct MrsScriptSystem { MrsScriptSystem_MEMBERS } MrsScriptSystem;
-/* MrsCore: vtable MrsCore_vtbl (auto/text_8006A228.c); ctor/dtor MrsCore_ctor, MrsCore_dtor; alloc size 0x3C; base Obj803DFE00 */
+/* MrsCore: vtable MrsCore_vtbl (auto/text_8006A228.c); ctor/dtor MrsCore_ctor, MrsCore_dtor; alloc size 0x3C; base GnkTask */
 #define MrsCore_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -38,7 +38,7 @@ typedef struct MrsScriptSystem { MrsScriptSystem_MEMBERS } MrsScriptSystem;
 typedef struct MrsCore { MrsCore_MEMBERS } MrsCore;
 /* Obj803E7620: vtable lbl_803E7620 (auto/text_8006A228.c) */
 #define Obj803E7620_MEMBERS
-/* MrsFlagLogView: vtable MrsFlagLogView_vtbl (auto/text_8006A228.c); ctor/dtor MrsFlagLogView_ctor, MrsFlagLogView_dtor; alloc size 0x54; base Obj803DFE00 */
+/* MrsFlagLogView: vtable MrsFlagLogView_vtbl (auto/text_8006A228.c); ctor/dtor MrsFlagLogView_ctor, MrsFlagLogView_dtor; alloc size 0x54; base GnkTask */
 #define MrsFlagLogView_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -62,7 +62,7 @@ s32 GnkNew(s32);
 
 extern s32 gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 extern char lbl_8056ED20[7];
 extern char lbl_8056ED28[7];
@@ -80,7 +80,7 @@ typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
 extern char *gIzEmptyString;
 
 #pragma cplusplus on
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" M2C_UNK GnkTask_dtor(void *, s32);
 extern "C" M2C_UNK GnkTask_Delete(void *);
@@ -95,7 +95,7 @@ s32 GnkDelete(void *arg0);
 
 M2C_UNK GnkLogPuts(M2C_UNK arg0, s32 arg1);
 
-s32 fn_8000FD20(void);
+s32 GnkEnvGetLastIndex(void);
 
 M2C_UNK HyDbgPrint_Push();
 M2C_UNK HyDbgPrint_SetSize();
@@ -379,7 +379,7 @@ extern void *MrsFlagLogView_vtbl[];
 
 void *MrsCore_ctor(MrsCore *arg0) {
     M2C_UNK GnkTask_ctor2(void *);
-    M2C_UNK fn_800179FC(void *, void *, ...);
+    M2C_UNK GnkTagErrorf(void *, void *, ...);
 
     GnkTask_ctor2(arg0);
     arg0->f10 = (u8 *)MrsCore_vtbl;
@@ -390,7 +390,7 @@ void *MrsCore_ctor(MrsCore *arg0) {
         gMrsCore = (s32) arg0;
         arg0->f4 |= 0x80000000;
     } else {
-        fn_800179FC(arg0, "Don't Create Multiple");
+        GnkTagErrorf(arg0, "Don't Create Multiple");
         arg0->f4 |= 0x40000000;
         arg0->f18 |= 0x0EF08000;
     }
@@ -466,7 +466,7 @@ typedef struct ScriptSystem {
     union { void (*f44)(s32, s32, s32, s32); s32 f44_1; };
 } ScriptSystem;
 
-/* MrsCore: Obj803DFE00 as this unit uses it (the header struct plus the members this unit accesses) */
+/* MrsCore: GnkTask as this unit uses it (the header struct plus the members this unit accesses) */
 void *MrsCore_Create(s32 arg0) {
  void *GnkTask_New(s32);
  s32 GnkNew(s32);
@@ -474,7 +474,7 @@ void *MrsCore_Create(s32 arg0) {
  M2C_UNK GnkTask_ctor2();
  ScriptSystem *ScrSystem_Get(void);
  s32 ScrSystem_RegisterModule(void *,void *);
- M2C_UNK fn_800179FC(void *, void *, ...);
+ M2C_UNK GnkTagErrorf(void *, void *, ...);
  extern u8 MrsScriptModule_vtbl[];
  MrsCore *obj; ScriptSystem *manager; MrsCore *result,*p;
  result=GnkTask_New(0x3C);
@@ -491,7 +491,7 @@ void *MrsCore_Create(s32 arg0) {
  if(p) p->f0=(s32)MrsScriptModule_vtbl;
  obj->f34=ScrSystem_RegisterModule(manager,p);
  } else {
- fn_800179FC(obj,lbl_803E7598);
+ GnkTagErrorf(obj,lbl_803E7598);
  obj->f34=0;
  }
  }
@@ -587,14 +587,14 @@ void *MrsFlagLogView_ctor(MrsFlagLogView *arg0, MrsFlagLog *parent) {
 
 void *MrsFlagLogView_dtor(MrsFlagLogView *arg0, s32 arg1) {
     M2C_UNK __destroy_new_array(s32, void *(*)(void *, s32));
-    void *fn_8006ACBC(void *, s32);
+    void *MrsFlagLogLine_dtor(void *, s32);
     s32 temp_r0;
 
     if (arg0 != NULL) {
         temp_r0 = arg0->f34;
         arg0->f10 = MrsFlagLogView_vtbl;
         if (temp_r0 != 0) {
-            __destroy_new_array(temp_r0, fn_8006ACBC);
+            __destroy_new_array(temp_r0, MrsFlagLogLine_dtor);
             arg0->f34 = 0;
         }
         GnkTask_dtor(arg0, 0);
@@ -605,8 +605,8 @@ void *MrsFlagLogView_dtor(MrsFlagLogView *arg0, s32 arg1) {
     return arg0;
 }
 
-void * fn_8006ACBC(void *arg0, s32 arg1);
-void *fn_8006ACBC(void *arg0, s32 arg1) {
+void * MrsFlagLogLine_dtor(void *arg0, s32 arg1);
+void *MrsFlagLogLine_dtor(void *arg0, s32 arg1) {
     S8006ACBC *self = (S8006ACBC *)arg0;
     M2C_UNK GnkDelete(void *);
     M2C_UNK IzFree(void *, s32);
@@ -628,23 +628,23 @@ void *fn_8006ACBC(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8006AD34(MrsFlagLogView *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void MrsFlagLogView_Setup(MrsFlagLogView *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 GnkNewArray(s32);
     M2C_UNK __destroy_new_array(s32, void *(*)(void *, s32));
     s32 __construct_new_array(s32, void (*)(s32 *), void *(*)(void *, s32), s32, s32);
-    void *fn_8006ACBC(void *, s32);
-    void fn_8006ADF4(s32 *);
+    void *MrsFlagLogLine_dtor(void *, s32);
+    void MrsFlagLogLine_ctor(s32 *);
     s32 p;
 
     p = arg0->f34;
     if (p != 0) {
-        __destroy_new_array(p, fn_8006ACBC);
+        __destroy_new_array(p, MrsFlagLogLine_dtor);
         arg0->f34 = 0;
     }
     if (arg1 <= 0) {
         arg0->f38 = 0;
     } else {
-        arg0->f34 = __construct_new_array(GnkNewArray((arg1 * 8) + 0x10), fn_8006ADF4, fn_8006ACBC, 8, arg1);
+        arg0->f34 = __construct_new_array(GnkNewArray((arg1 * 8) + 0x10), MrsFlagLogLine_ctor, MrsFlagLogLine_dtor, 8, arg1);
         arg0->f38 = arg1;
     }
     arg0->f3C = 0;
@@ -655,8 +655,8 @@ void fn_8006AD34(MrsFlagLogView *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
     arg0->f50 = arg5;
 }
 
-void fn_8006ADF4(s32 *arg0);
-void fn_8006ADF4(s32 *arg0) {
+void MrsFlagLogLine_ctor(s32 *arg0);
+void MrsFlagLogLine_ctor(s32 *arg0) {
     *arg0 = 0;
 }
 
@@ -664,7 +664,7 @@ typedef struct V_fn_8006AE00_arg0_f34_arg0_f40_8 {
     u8 p0[0x4];
     s32 f4;
 } V_fn_8006AE00_arg0_f34_arg0_f40_8;
-void fn_8006AE00(MrsFlagLogView *arg0, void **arg1, s32 arg2) {
+void MrsFlagLogView_AddLine(MrsFlagLogView *arg0, void **arg1, s32 arg2) {
     M2C_UNK IzFree(void *, s32);
     u8 *base;
     s32 off;
@@ -707,11 +707,11 @@ M2C_UNK HyDbgPrint_SetSize();
 M2C_UNK HyDbgPrint_SetColor();
 M2C_UNK HyDbgPrint_Pop();
 void IzDbgPrint(f32,f32,const char *,...);
-s32 fn_8000FD20();
-M2C_UNK fn_800AED0C(void *,s32,s32,s32,s32);
-M2C_UNK fn_800AEDE4(void *,s32);
+s32 GnkEnvGetLastIndex();
+M2C_UNK GnuEnvChange_ctor(void *,s32,s32,s32,s32);
+M2C_UNK GnuEnvChange_dtor(void *,s32);
 s32 HyEnv_GetMatrix(void *);
-M2C_UNK fn_80362410(void *,s32,s32);
+M2C_UNK HyDrawColorPoly(void *,s32,s32);
 extern s32 gHyCurrentEnv;
 u8 state[24];
 ColorVertex v[4];
@@ -733,7 +733,7 @@ y+=arg0->f4C;
 if(i>=arg0->f38) i=0;
 }
 HyDbgPrint_Pop();
-fn_800AED0C(state,fn_8000FD20(),65535,1,1);
+GnuEnvChange_ctor(state,GnkEnvGetLastIndex(),65535,1,1);
 IzMtx_Identity((void*)HyEnv_GetMatrix((void*)gHyCurrentEnv));
 step=arg0->f4C;
 left=arg0->f44;
@@ -744,8 +744,8 @@ y0=(f32)top-(f32)step/2.0f;
 y1=(f32)(top+arg0->f38*step)+(f32)step/2.0f;
 v[0]=lbl_803B8420[0];v[1]=lbl_803B8420[1];v[2]=lbl_803B8420[2];v[3]=lbl_803B8420[3];
 v[0].x=x0;v[0].y=y0;v[1].x=x0;v[1].y=y1;v[2].x=x1;v[2].y=y0;v[3].x=x1;v[3].y=y1;
-fn_80362410(v,4,1);
-fn_800AEDE4(state,-1);
+HyDrawColorPoly(v,4,1);
+GnuEnvChange_dtor(state,-1);
 }
 }
 
@@ -753,11 +753,11 @@ void * MrsFlagLog_ctor(MrsFlagLog *arg0, void *arg1);
 void *MrsFlagLog_ctor(MrsFlagLog *arg0, void *arg1) {
 void MrsUnit_ctor(void *,void *,s32);
 ScriptSystem *ScrSystem_Get(void);
-M2C_UNK fn_800179FC(void *, void *, ...);
-M2C_UNK fn_8001788C(void *, void *, ...);
+M2C_UNK GnkTagErrorf(void *, void *, ...);
+M2C_UNK GnkTagPrintf(void *, void *, ...);
 void *MrsFlagLogView_ctor(MrsFlagLogView *,MrsFlagLog *);
 void MrsFlagLogCallback(s32,s32,s32,s32);
-void fn_8006AD34(MrsFlagLogView *,s32,s32,s32,s32,s32);
+void MrsFlagLogView_Setup(MrsFlagLogView *,s32,s32,s32,s32,s32);
 ScriptSystem *manager;
 void *p;
 MrsUnit_ctor(arg0,arg1,0x123);
@@ -765,18 +765,18 @@ arg0->f10=MrsFlagLog_vtbl;
 arg0->f0=0x474c464d;
 gMrsFlagLog=(s32)arg0;
 manager=ScrSystem_Get();
-if(!manager) fn_800179FC(arg0,"Script System Not Exist!");
-else {manager->f44=MrsFlagLogCallback; fn_8001788C(arg0,"Flag Log Callback Initialized");}
+if(!manager) GnkTagErrorf(arg0,"Script System Not Exist!");
+else {manager->f44=MrsFlagLogCallback; GnkTagPrintf(arg0,"Flag Log Callback Initialized");}
 p=GnkTask_New(0x54);
 if(p) p=MrsFlagLogView_ctor(p,arg0);
 arg0->f94=p;
-fn_8006AD34(p,8,0x140,0x3c,0xe,0x17);
+MrsFlagLogView_Setup(p,8,0x140,0x3c,0xe,0x17);
 return arg0;
 }
 
 void *MrsFlagLog_dtor(MrsFlagLog *arg0, s32 arg1) {
-    M2C_UNK fn_8001788C(void *, void *, ...);
-    M2C_UNK fn_800179FC(void *, void *, ...);
+    M2C_UNK GnkTagPrintf(void *, void *, ...);
+    M2C_UNK GnkTagErrorf(void *, void *, ...);
     M2C_UNK MrsUnit_dtor(void *, s32);
     ScriptSystem *ScrSystem_Get();
     s32 zero;
@@ -788,10 +788,10 @@ void *MrsFlagLog_dtor(MrsFlagLog *arg0, s32 arg1) {
         zero = 0;
         gMrsFlagLog = zero;
         if (system == 0) {
-            fn_800179FC(arg0, "Script System Not Exist!");
+            GnkTagErrorf(arg0, "Script System Not Exist!");
         } else {
             ScrSystem_Get()->f44_1 = zero;
-            fn_8001788C(arg0, "Flag Log Callback Released");
+            GnkTagPrintf(arg0, "Flag Log Callback Released");
         }
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -855,7 +855,7 @@ IzString_AppendFormat(&text,lbl_8056ED58,str);goto append;
 rightDefault:ref=text;if(ref && --ref->f8==0)IzFree(ref,0);return;
 append:
 
-fn_8006AE00(arg0->f94,&text,-1);
+MrsFlagLogView_AddLine(arg0->f94,&text,-1);
 ref=text;if(ref && --ref->f8==0)IzFree(ref,0);
 }
 
@@ -863,9 +863,9 @@ void MrsUnit_SaveHsl(void) {
 
 }
 
-M2C_UNK fn_8001788C(void *arg0, void *fmt, ...);
+M2C_UNK GnkTagPrintf(void *arg0, void *fmt, ...);
 
-M2C_UNK fn_800179FC(void *arg0,void *fmt,...);
+M2C_UNK GnkTagErrorf(void *arg0,void *fmt,...);
 
 void MrsUnit_PrintStatus();
 void MrsUnit_Phase1Pre();

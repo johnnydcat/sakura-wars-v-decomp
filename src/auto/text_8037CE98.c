@@ -1,8 +1,8 @@
 /* Functions from 0x8037CE98 to 0x8037D4C8, a part of text_80379718.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S8037D48C.h"
-#include "cls/Obj803DF4E0.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/IzBase.h"
+#include "cls/GnkTask.h"
 #include "cls/IzHeap.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S80065DF8: first parameter of IzHeap_GetInfo, IzHeap_GetFirstBlock; merged: S8037D4A0 */
@@ -37,9 +37,9 @@ typedef void Fn_8037D88C_t(void *, s32);
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_80570A64;
-extern s32 lbl_80570A68;
+extern s32 gIzAdxOpenCount;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 ;
 ;
@@ -291,7 +291,7 @@ void *IzHeap_ctor(IzHeap *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-void *IzHeap_dtor(Obj803DF4E0 *arg0, s32 arg1) {
+void *IzHeap_dtor(IzBase *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     extern u8 IzBase_vtbl[];
 

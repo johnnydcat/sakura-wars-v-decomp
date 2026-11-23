@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80405F50_H
 #define CLS_OBJ80405F50_H
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 /* Obj80405F50_f48_f64: what Obj80405F50_f48.f64 points to (moved here from auto/text_8019B438.cpp) */
 typedef struct Obj80405F50_f48_f64 { u8 p0[0x1C]; s32 f1C; u8 p20[0x54]; s32 f74; } Obj80405F50_f48_f64;
 typedef struct Obj80405F50_f48 Obj80405F50_f48;
@@ -38,7 +38,7 @@ typedef struct Obj80405F50_f9C Obj80405F50_f9C;
     u8 p0[0x48]; \
     void *f48;
 struct Obj80405F50_f9C { Obj80405F50_f9C_MEMBERS };
-/* SlgMain: vtable SlgMain_vtbl (auto/text_8019B438.cpp); ctor/dtor SlgMain_ctor; alloc size 0xBC; base Obj803DFE00 */
+/* SlgMain: vtable SlgMain_vtbl (auto/text_8019B438.cpp); ctor/dtor SlgMain_ctor; alloc size 0xBC; base GnkTask */
 #define Obj80405F50_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \

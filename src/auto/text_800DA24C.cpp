@@ -1,11 +1,11 @@
 /* Functions from 0x800DA24C to 0x800DB724, a part of text_800DA24C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803ED438.h"
-#include "cls/Obj803ECDB8.h"
+#include "cls/SysTaskBase.h"
+#include "cls/SysExplanation.h"
 #include "cls/IzPadClient.h"
 #include "cls/S80362BB0.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 typedef struct Str803BA588 {
     /* 0x000 */ char s0[0xD]; /* "def+IF/SMENU" */
@@ -41,7 +41,7 @@ extern "C" {
     s32 fB4; \
     s32 fB8;
 typedef struct S800DA68C { S800DA68C_MEMBERS } S800DA68C;
-/* S800DB4EC: first parameter of fn_800DB4EC */
+/* S800DB4EC: first parameter of SysStartMenu_IsAlive */
 #define S800DB4EC_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
@@ -67,7 +67,7 @@ typedef struct S800DB4EC { S800DB4EC_MEMBERS } S800DB4EC;
     s32 fA8; \
     s32 fAC[1]; \
     u8 pB0[0x18]; \
-    Obj803ECDB8 *fC8;
+    SysExplanation *fC8;
 typedef struct Obj803ED658 { Obj803ED658_MEMBERS } Obj803ED658;
 /* SysStartMenu: vtable SysStartMenu_vtbl (auto/text_800DA24C.c); ctor/dtor SysStartMenu_dtor */
 #define Obj803ED6F0_MEMBERS \
@@ -106,16 +106,16 @@ extern const Str803BA588 lbl_803BA588;
 void *fn_800D88EC(void);
 
 M2C_UNK GnkEnvPush();
-M2C_UNK fn_8000FCF8();
+M2C_UNK GnkEnvSelectLast();
 M2C_UNK GnkEnvPop();
 
-void fn_80011F40(f32);
+void GnkMsSetBGMMasterVolume(f32);
 
 void GnkMsStopBGM(void *);
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 void *GnkTask_New(s32);
 
@@ -135,7 +135,7 @@ struct VMotion {
 
 M2C_UNK IzMtx_Identity();
 
-M2C_UNK fn_800179FC(s32, void *, ...);
+M2C_UNK GnkTagErrorf(s32, void *, ...);
 
 M2C_UNK fn_8001B480(s32, s32, s32, s32);
 
@@ -160,7 +160,7 @@ void fn_8000B440(void *,s32);
 
 M2C_UNK HyEnv_GetMatrix(void *);
 
-M2C_UNK fn_800BA014(void *arg0);
+M2C_UNK GnuTextBuf_Draw(void *arg0);
 
 extern u8 GnuMovie_vtbl[];
 
@@ -183,7 +183,7 @@ void *SysOption_ctor(void *, void *, s32);
 s32 AbkGetHeap(void);
 s32 AbkSetHeap(s32);
 
-M2C_UNK fn_800D7EF0(void *arg0, void *arg1, f32 farg0);
+M2C_UNK SysTaskBase_DecWait(void *arg0, void *arg1, f32 farg0);
 
 M2C_UNK SysTaskBase_RunState(void *ptr);
 
@@ -206,7 +206,7 @@ extern u32 SysStartMenu_vtbl[];
   extern s32 SysStartMenu_StateLoad_pmf[3];
 
 extern s32 gSysStartMenu;
-Obj803DFCB0 *p;
+GnkPadClient *p;
 s32 i;
     Obj803ED5F8_800DA24C *obj = (Obj803ED5F8_800DA24C *)arg0;
 SysTaskBase_ctor(arg0,arg1);
@@ -222,8 +222,8 @@ arg0->fC4=0;
 arg0->fC8=0;
 p=arg0->f50;
 if(p) { delete (Obj803DFE00V *)p; arg0->f50=0; }
-p=(Obj803DFCB0 *)(GnkNew(0x218));
-if(p) p=(Obj803DFCB0 *)(GnkPadClient_ctor(p,0));
+p=(GnkPadClient *)(GnkNew(0x218));
+if(p) p=(GnkPadClient *)(GnkPadClient_ctor(p,0));
 arg0->f50=p;
 p->f30=26.0f;
 p->f34=12.0f;
@@ -267,7 +267,7 @@ void *SysStartMenu_dtor(SysStartMenu *arg0, s32 arg1) {
 }
 #pragma opt_common_subs reset
 void SysStartMenu_StateLoad(Obj803ED5F8 *arg0) {
-s32 fn_800081A4(void); s32 fn_80008058(void);
+s32 SysIsLongestDaySequence(void); s32 SysGetEpisode(void);
 s32 snprintf(char*,s32,const char*,...);
 void fn_8000B1DC(void*,const char*,char*,s32,s32);
 
@@ -279,14 +279,14 @@ switch(arg0->f4C) {
 case 0:
 p=GnkTask_New(0x80);
 if(p) p=SysDiamantePlayer_ctor(p,arg0,arg0->f58,lbl_803BA588.s0,lbl_803BA588.sD,3);
-arg0->f5C=(Obj803DFE00 *)p;
+arg0->f5C=(GnkTask *)p;
 fn_8000B440(p,1000);
 arg0->f4C++;
 break;
 case 1:
 if(arg0->f5C->f4&0x20000000) {
-n=fn_800081A4()?0:fn_80008058();
-if(n<0 || 8<n) { fn_800179FC((s32)arg0,(void*)lbl_803BA588.s1B,lbl_803BA588.s33,n); n=0; }
+n=SysIsLongestDaySequence()?0:SysGetEpisode();
+if(n<0 || 8<n) { GnkTagErrorf((s32)arg0,(void*)lbl_803BA588.s1B,lbl_803BA588.s33,n); n=0; }
 snprintf(lbl_8044ADF0,15,lbl_803BA588.s35,lbl_803BA588.s33,n);
 fn_8000B1DC(arg0->f5C,lbl_803BA588.s0,lbl_8044ADF0,1,0);
 arg0->f4C++;
@@ -499,13 +499,13 @@ arg0->elapsed=0.0f;
 arg0->state=next;
 break;
 case 11:
-t=(f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44;
+t=(f32)(u32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 arg0->elapsed+=t;
 if(arg0->elapsed<arg0->duration)
-fn_80011F40(1.0f-arg0->elapsed/arg0->duration);
+GnkMsSetBGMMasterVolume(1.0f-arg0->elapsed/arg0->duration);
 else {
 GnkMsStopBGM((void*)-1);
-fn_80011F40(1.0f);
+GnkMsSetBGMMasterVolume(1.0f);
 next=arg0->state+1;
 arg0->timer=120.0f-arg0->duration;
 arg0->state=next;
@@ -533,8 +533,8 @@ void SysStartMenu_StateExplain(Obj803ED658 *arg0) {
  M2C_UNK fn_800DB2A4(Obj803ED658 *);
  void fn_800DB414(Obj803ED658 *);
  s32 fn_800075F8(void);
- s32 fn_800081A4(void);
- s32 fn_80008058(void);
+ s32 SysIsLongestDaySequence(void);
+ s32 SysGetEpisode(void);
  void *SysExplanation_ctor(void *, s32, s32);
  void OSReport(const char *, ...);
 
@@ -561,13 +561,13 @@ case 1:
   if (mode == 3) goto m3;
   if (mode == 4) goto m4;
   if (mode == 5) goto m5;
-   if (fn_800081A4()) {
+   if (SysIsLongestDaySequence()) {
     if (fn_800075F8()) type=0xB; else type=0xA;
    } else if (fn_800075F8()) type=1; else type=0;
    goto done;
 m1:
-   if (fn_800081A4()) type=0xC;
-   else if (fn_80008058()==1) type=3;
+   if (SysIsLongestDaySequence()) type=0xC;
+   else if (SysGetEpisode()==1) type=3;
    else type=2;
    goto done;
 m2:
@@ -590,7 +590,7 @@ done:
   if(p) { p->m800074F8(); self->fC8=0; }
   p=(Obj803DFE00V *)(GnkTask_New(0x8C));
   if(p) p=(Obj803DFE00V *)(SysExplanation_ctor(p,(s32)self,type));
-  self->fC8=(Obj803ECDB8 *)p;
+  self->fC8=(SysExplanation *)p;
   self->f44=30.0f;
   self->f4C+=1;
   return;
@@ -658,7 +658,7 @@ if(!(p->f4&0x80000000)) arg0->fA0=3;
 
 void SysStartMenu_Draw(SysStartMenu *arg0) {
     M2C_UNK GnkEnvPush();
-    M2C_UNK fn_8000FCF8();
+    M2C_UNK GnkEnvSelectLast();
     M2C_UNK GnkEnvPop();
     M2C_UNK HyEnv_PushMatrix(void *);
     M2C_UNK HyEnv_PushAttr(void *);
@@ -667,7 +667,7 @@ void SysStartMenu_Draw(SysStartMenu *arg0) {
     M2C_UNK IzMtx_Identity();
     M2C_UNK HyEnv_PopAttr(void *);
     M2C_UNK HyEnv_PopMatrix(void *);
-    M2C_UNK fn_800BA014(void *);
+    M2C_UNK GnuTextBuf_Draw(void *);
     extern S80362BB0 *gHyCurrentEnv;
     S80362BB0_f120 *obj;
     SysStartMenu *p;
@@ -675,7 +675,7 @@ void SysStartMenu_Draw(SysStartMenu *arg0) {
     S80362BB0 *mgr;
 
     GnkEnvPush();
-    fn_8000FCF8();
+    GnkEnvSelectLast();
     mgr = gHyCurrentEnv;
     HyEnv_PushMatrix(mgr);
     HyEnv_PushAttr(mgr);
@@ -690,7 +690,7 @@ void SysStartMenu_Draw(SysStartMenu *arg0) {
     p = (SysStartMenu *)((u8 *) arg0);
     for (i = 0; i < 12; i++) {
         if (p->f70[0] != NULL) {
-            fn_800BA014(p->f70[0]);
+            GnuTextBuf_Draw(p->f70[0]);
         }
         p = (SysStartMenu *)(p->f4);
     }
@@ -764,16 +764,16 @@ fn_8001B480((s32)(obj)->f60,14,1,6);
 fn_8001B480((s32)(obj)->f60,obj->fAC[obj->f68],1,7);
 }
 
-s32 fn_800DB4EC(S800DB4EC *arg0) {
+s32 SysStartMenu_IsAlive(S800DB4EC *arg0) {
     return !(arg0->f4 & 0x80000000);
 }
 
-s32 fn_800DB500(void) {
-    s32 fn_800DB4EC(S800DB4EC *);
+s32 SysStartMenu_IsOpen(void) {
+    s32 SysStartMenu_IsAlive(S800DB4EC *);
     extern s32 gSysStartMenu;
 
     if (gSysStartMenu != 0) {
-        return fn_800DB4EC((S800DB4EC *)gSysStartMenu);
+        return SysStartMenu_IsAlive((S800DB4EC *)gSysStartMenu);
     }
     return 0;
 }
@@ -820,14 +820,14 @@ void SysStartMenu_Phase2Post(SysStartMenu *arg0) {
 void SysStartMenu_Phase2Pre(SysStartMenu *arg0) {
     s32 AbkGetHeap(void);
     s32 AbkSetHeap(s32);
-    M2C_UNK fn_800D7EF0(void *, void *, f32);
+    M2C_UNK SysTaskBase_DecWait(void *, void *, f32);
     M2C_UNK SysTaskBase_RunState(void *);
 
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
 
     arg0->fC4 = AbkGetHeap();
     AbkSetHeap(arg0->f58);
-    fn_800D7EF0(arg0, &lbl_8043B210, (f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44);
+    SysTaskBase_DecWait(arg0, &gGnkSequenceParam, (f32) (u32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
     SysTaskBase_RunState(arg0);
     SysOption_Create(arg0);
 }

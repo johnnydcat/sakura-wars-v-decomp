@@ -1,6 +1,6 @@
 /* Functions from 0x80054184 to 0x800554BC, a part of text_80054184.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
+#include "cls/AbkAction.h"
 #include "cls/S80362BB0.h"
 #include "cls/S8036B8D8.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -46,12 +46,12 @@ s32 HyEnv_GetMatrix(void*);
 M2C_UNK HyEnv_PushAttr(void*);
 M2C_UNK HyEnv_PopAttr(void*);
 
-M2C_UNK fn_8036ED10(s32,f32*,f32*);
+M2C_UNK HyScreen_GetViewportSize(s32,f32*,f32*);
 
 u32 IzTexInfo_GetWidth(void*);
 u32 IzTexInfo_GetHeight(void*);
 M2C_UNK HyEnv_SetMatrix(void*,void*);
-M2C_UNK fn_803629A8(void*,s32,s32);
+M2C_UNK HyEnv_SetDrawTextureIndexed(void*,s32,s32);
 M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 M2C_UNK HyEnv_CommitAttr(void*);
 M2C_UNK IzMtx_Identity(void*);
@@ -63,7 +63,7 @@ f32 IzUtoF(u32);
 extern S80362BB0 *gHyCurrentEnv;
 
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 f32 HySystem_GetScreenWidth(void);
 f32 HySystem_GetScreenHeight(void);
@@ -184,13 +184,13 @@ void *AbkAction611_dtor(AbkAction611 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f4 = AbkAction611_vtbl;
         if ((s32)arg0->f34 != 0) {
-            IzHeap_Free(lbl_8056FDA0, (s32)arg0->f34, 0);
+            IzHeap_Free(gAbkWorkHeap, (s32)arg0->f34, 0);
         }
         if ((s32)arg0->f38 != 0) {
-            IzHeap_Free(lbl_8056FDA0, (s32)arg0->f38, 0);
+            IzHeap_Free(gAbkWorkHeap, (s32)arg0->f38, 0);
         }
         if ((s32)arg0->f3C != 0) {
-            IzHeap_Free(lbl_8056FDA0, (s32)arg0->f3C, 0);
+            IzHeap_Free(gAbkWorkHeap, (s32)arg0->f3C, 0);
         }
         AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -218,13 +218,13 @@ void AbkAction611_CalcEnter(AbkAction611 *arg0, s32 arg1) {
     s32 IzHeap_Alloc(s32, s32, s32);
     u32 IzTexInfo_GetWidth(void *);
     u32 IzTexInfo_GetHeight(void *);
-    s32 fn_80372FFC(void);
+    s32 HySystem_GetViewMode(void);
     f32 HySystem_GetScreenWidth(void);
     f32 HySystem_GetScreenHeight(void);
     f32 IzUtoF(u32);
-    M2C_UNK fn_8036ED10(s32, f32 *, f32 *);
+    M2C_UNK HyScreen_GetViewportSize(s32, f32 *, f32 *);
     void fn_80054C94(AbkAction611 *, s32, s32);
-    extern s32 lbl_8056FDA0;
+    extern s32 gAbkWorkHeap;
     extern S80362BB0 *gHyCurrentEnv;
 
     f32 *pC;
@@ -252,13 +252,13 @@ void AbkAction611_CalcEnter(AbkAction611 *arg0, s32 arg1) {
         temp_r3 = fn_800241D8(arg0->f28);
         arg0->f30 = (Obj803E69B8_f30 *)temp_r3;
         if (temp_r3 != 0) {
-            temp_r3_2 = (T_Obj803E69B8_34 *)IzHeap_Alloc(lbl_8056FDA0, 0x60, 0);
+            temp_r3_2 = (T_Obj803E69B8_34 *)IzHeap_Alloc(gAbkWorkHeap, 0x60, 0);
             arg0->f34 = temp_r3_2;
             if (temp_r3_2 != 0) {
-                temp_r3_3 = IzHeap_Alloc(lbl_8056FDA0, 0x170, 0);
+                temp_r3_3 = IzHeap_Alloc(gAbkWorkHeap, 0x170, 0);
                 arg0->f38 = (Obj803E69B8_track *)temp_r3_3;
                 if (temp_r3_3 != 0) {
-                    temp_r3_4 = IzHeap_Alloc(lbl_8056FDA0, 0x170, 0);
+                    temp_r3_4 = IzHeap_Alloc(gAbkWorkHeap, 0x170, 0);
                     arg0->f3C = (Obj803E69B8_track *)temp_r3_4;
                     if (temp_r3_4 != 0) {
                         temp_r4 = arg0->f2C;
@@ -324,10 +324,10 @@ void AbkAction611_CalcEnter(AbkAction611 *arg0, s32 arg1) {
                                 temp_r0 = 0;
                             }
                             f26 = IzUtoF((u32)temp_r0);
-                            if (fn_80372FFC() == 0) {
+                            if (HySystem_GetViewMode() == 0) {
                                 f26 *= lbl_80571558[0];
                             }
-                            fn_8036ED10(gHyCurrentEnv->f28, &spA8, &spA4);
+                            HyScreen_GetViewportSize(gHyCurrentEnv->f28, &spA8, &spA4);
                             f27 = HySystem_GetScreenWidth() / f27;
                             f26 = HySystem_GetScreenHeight() / f26;
                             f31 *= f27;
@@ -480,7 +480,7 @@ void fn_80054C94(AbkAction611 *arg0,s32 arg1,s32 arg2) {
 u8 __cvt_fp2unsigned(f32);
 s32 HyCamera_GetViewMatrixPtr(s32);
 M2C_UNK HyObject_GetNodeWorldMatrix();
-M2C_UNK fn_8036ED10(s32,f32*,f32*);
+M2C_UNK HyScreen_GetViewportSize(s32,f32*,f32*);
 f32 HyScreen_GetNear(s32);
 f32 HyScreen_GetFar(s32);
 M2C_UNK HyScreen_ProjectToVec(s32,s32,f32*,f32*);
@@ -517,7 +517,7 @@ if((s32)arg0->f6C) {
 colorData=(V_fn_80054C94_colorData *)arg0->f28;
 color=__cvt_fp2unsigned(lbl_80571560[0]*colorData->f10) | (__cvt_fp2unsigned(lbl_80571560[0]*colorData->f14)<<8) | ((__cvt_fp2unsigned(lbl_80571560[0]*colorData->f1C)<<24) | (__cvt_fp2unsigned(lbl_80571560[0]*colorData->f18)<<16));
 }
-fn_8036ED10(gHyCurrentEnv->f28,&width,&height);
+HyScreen_GetViewportSize(gHyCurrentEnv->f28,&width,&height);
 for(i=0;i<4;i++){
 arg0->f34[i].x=screen[0]+arg0->f38[i].f24;
 arg0->f34[i].y=screen[1]+arg0->f38[i].f28;
@@ -579,9 +579,9 @@ void AbkAction611_DrawUpdate(AbkAction611 *arg0) {
  M2C_UNK HyEnv_PushAttr(void *); M2C_UNK HyEnv_PopAttr(void *);
  M2C_UNK HyEnv_CommitAttr(void *); M2C_UNK HyAttr_SetFlags(s32,s32,s32);
  M2C_UNK HyEnv_PushMatrix(void *); M2C_UNK HyEnv_PopMatrix(void *); M2C_UNK HyEnv_SetMatrix(void *,void *);
- M2C_UNK fn_803629A8(void *,s32,s32); s32 HyEnv_GetMatrix(void *);
+ M2C_UNK HyEnv_SetDrawTextureIndexed(void *,s32,s32); s32 HyEnv_GetMatrix(void *);
  s32 HyObject_GetF50(void *); M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
- M2C_UNK fn_80362428(void *,s32,s32);
+ M2C_UNK HyDrawTexPoly(void *,s32,s32);
  f32 vertices[24], matrix[12], pos[4];
  extern S80362BB0 *gHyCurrentEnv;
  S80362BB0 *ctx; S80362BB0_f120 *p; T_Obj803E69B8_34 *v; s32 slot,depth,index,m; f32 z;
@@ -614,7 +614,7 @@ void AbkAction611_DrawUpdate(AbkAction611 *arg0) {
  index=0; p=arg0->f28->f20;
  if(p) {index=HyObject_GetF50(p);
     obj = arg0->f30; if(index>=obj->f3C) index=0; if(index<0) index=0;}
- fn_803629A8(ctx,(s32)arg0->f30,index);
+ HyEnv_SetDrawTextureIndexed(ctx,(s32)arg0->f30,index);
  if(arg0->f40>=1) {HyEnv_PushMatrix(ctx);HyEnv_SetMatrix(ctx,matrix);}
  z=arg0->f48; pos[0]=lbl_80571548[0];pos[1]=lbl_80571548[0];pos[2]=z;pos[3]=lbl_8057155C[0];
  m=HyEnv_GetMatrix((void*)gHyCurrentEnv);IzMtx_CopyTranslate(m,m,(s32)pos);
@@ -643,7 +643,7 @@ vertices[20]=v[2].z;
 vertices[21]=v[2].u;
 vertices[22]=v[2].v;
 ((u32*)vertices)[23]=v[2].color;
- fn_80362428(vertices,4,1);
+ HyDrawTexPoly(vertices,4,1);
  if(arg0->f40>=1) HyEnv_PopMatrix(ctx);
  HyEnv_PopAttr(ctx);
  }
@@ -658,7 +658,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
+/* MrsDebugScene_SInit is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E69B8-0x803E69F8 */
 void *AbkAction611_vtbl[16] = {

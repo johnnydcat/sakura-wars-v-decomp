@@ -3,9 +3,9 @@
 
 #include "ActorSpawnVt.h"
 #include "cls/SlgUnitStateBase.h"
-#include "cls/Obj80406808.h"
-#include "cls/Obj80406E20.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cls/SlgFreeCursorUnit.h"
+#include "cls/SlgUnit.h"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -49,26 +49,26 @@ M2C_UNK SlgUnitStateBase_Phase4Pre();
 
 void fn_801C02F0(void *,s32);
 s32 fn_801C0B18(const void *);
-void fn_801C19C8(void *,s32);
-void fn_801CBE8C(void *);
-M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
+void SlgUnit_Vibrate(void *,s32);
+void SlgUnit_SaveTurnStartPos(void *);
+M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
 
 
-M2C_UNK fn_801C19FC(s32);
+M2C_UNK SlgUnit_StopVibration(s32);
 
 void SlgUnitStateBase_Phase3Pre(s32);
 
 M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
 
-extern void fn_800F0240();
-extern void fn_800F02DC();
+extern void SlgMsgNode_OnMessage();
+extern void SlgUnitStateBase_CanChangeState();
 void SlgUnitStateGuard_Kill(void);
-void fn_80194EE4(SlgUnitStateGuard *arg0);
+void SlgUnitStateGuard_Slot4C(SlgUnitStateGuard *arg0);
 void SlgUnitStateGuard_Phase1Pre(SlgUnitStateGuard *arg0);
 void SlgUnitStateGuard_Phase3Pre(void *arg0);
 M2C_UNK SlgUnitStateGuard_dtor(SlgUnitStateBase *arg0, s32 arg1);
 void SlgUnitStateGuard_dtor_thunk(s32 arg0);
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -80,8 +80,8 @@ void *SlgUnitStateGuard_vtbl[22] = {
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateGuard_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateGuard_Kill, 0, 0,
-    &SlgUnitStateGuard_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_80194EE4,
-    &fn_800F02DC, 0
+    &SlgUnitStateGuard_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgUnitStateGuard_Slot4C,
+    &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405A08 size 0x58 */
 
 typedef struct T80194D98_a_elem {
@@ -98,27 +98,27 @@ void *SlgUnitStateGuard_ctor(SlgUnitStateGuard *arg0,s32 arg1,s32 arg2,s32 arg3,
 extern T_lbl_8056FFBC_2 *gSlgWork;
 extern T_lbl_8056FF88 *gSlgMain;
 
-s32 value; Obj80406E20 *p; s32 index;
+s32 value; SlgUnit *p; s32 index;
 SlgUnitStateBase_ctor(arg0,arg1,arg2,arg3,arg4);
 arg0->f10 = SlgUnitStateGuard_vtbl;
 arg0->f34 = &SlgUnitStateGuard_vtbl[14];
 arg0->f0=0x44525547;
-p=(Obj80406E20 *)(gSlgWork->f50);
+p=(SlgUnit *)(gSlgWork->f50);
 if(p==NULL) value=0; else value=p->f1F8;
-p=(Obj80406E20 *)arg0->f4C;
+p=(SlgUnit *)arg0->f4C;
 p->fA0+=value;
 SlgUnit_CheckMdlNumber((s32)arg0->f4C,20,0,-1);
 fn_801C02F0(arg0->f4C,5);
-p=(Obj80406E20 *)arg0->f4C;
+p=(SlgUnit *)arg0->f4C;
 p->fA4|=4;
 index=fn_801C0B18(arg0->f4C);
 fn_801BFED8(arg0->f4C,gSlgWork->f50->f220[index].f2);
 if(!(arg0->f48&0x11)) {
-if(gSlgMain) p=(Obj80406E20 *)(gSlgMain->f9C); else p=(Obj80406E20 *)NULL;
-fn_801A0C20(p->f48,23,0,1,-1,0.0f);
+if(gSlgMain) p=(SlgUnit *)(gSlgMain->f9C); else p=(SlgUnit *)NULL;
+SlgSound_Play(p->f48,23,0,1,-1,0.0f);
 }
-if(!(arg0->f48&0x101)) fn_801C19C8(arg0->f4C,3);
-fn_801CBE8C(arg0->f4C);
+if(!(arg0->f48&0x101)) SlgUnit_Vibrate(arg0->f4C,3);
+SlgUnit_SaveTurnStartPos(arg0->f4C);
 ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x27);
 return arg0;
 }
@@ -129,8 +129,8 @@ void SlgUnitStateGuard_Kill(void) {
     SlgUnitStateBase_Kill();
 }
 
-void fn_80194EE4(SlgUnitStateGuard *arg0) {
-    fn_801C19FC((s32)arg0->f4C);
+void SlgUnitStateGuard_Slot4C(SlgUnitStateGuard *arg0) {
+    SlgUnit_StopVibration((s32)arg0->f4C);
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x28);
 }
 
@@ -140,7 +140,7 @@ void SlgUnitStateGuard_Phase1Pre(SlgUnitStateGuard *arg0) {
     void fn_801BFC14(s32);
     s32 fn_801C113C(void *);
     s32 var_r0;
-    Obj80406808 *temp_r4;
+    SlgFreeCursorUnit *temp_r4;
     s32 temp;
 
     IzTask_Phase1Pre();

@@ -2,10 +2,10 @@
 #include "common.h"
 #include "local/offsetof.h"
 #include "stdarg.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/GnuTextBuf.h"
 #include "cls/S80362BB0.h"
-#include "cpp/Obj803DF4E0.hpp"
+#include "cpp/IzBase.hpp"
 struct Pool_lbl_803C0C08 {
     char s0[43];
     char s2B[32];
@@ -14,7 +14,7 @@ struct Pool_lbl_803C0C08 {
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* SlgBs1: vtable SlgBs1_vtbl (auto/text_801682DC.c); ctor/dtor SlgBs1_ctor; alloc size 0x50; base Obj803DFE00 */
+/* SlgBs1: vtable SlgBs1_vtbl (auto/text_801682DC.c); ctor/dtor SlgBs1_ctor; alloc size 0x50; base GnkTask */
 #define Obj80403530_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
@@ -53,9 +53,9 @@ void *GnkNew(s32);
 void *GnuGro3_ctor(void *, s32, s32);
 M2C_UNK GnkPrintf(const char *, ...);
 
-void fn_80168C94(SlgBs1 *);
+void SlgBs1_Release(SlgBs1 *);
 
-s32 fn_800B8BF4(void *, s32);
+s32 GnuSpriteParts_GetNode(void *, s32);
 M2C_UNK IzMtx_FromAffine2(void *, s32);
 M2C_UNK IzMtx_Concat(void *, void *, void *);
 M2C_UNK IzMtx_GetTrans(void *, void *);
@@ -130,7 +130,7 @@ void *SlgArmsText_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801683D0(SlgArmsText *arg0) {
+void SlgArmsText_Coordinate(SlgArmsText *arg0) {
     u8 sp48[0x30];
     u8 sp18[0x30];
     f32 sp8[4];
@@ -149,7 +149,7 @@ void fn_801683D0(SlgArmsText *arg0) {
             } else {
                 bone = arg0->fC4;
             }
-            IzMtx_FromAffine2(sp48, fn_800B8BF4(((void*)arg0->fBC), bone));
+            IzMtx_FromAffine2(sp48, GnuSpriteParts_GetNode(((void*)arg0->fBC), bone));
             IzMtx_Concat(sp18, mtx, sp48);
             IzMtx_GetTrans(sp8, sp18);
             arg0->f24 = sp8[0] + arg0->fA8;
@@ -159,16 +159,16 @@ void fn_801683D0(SlgArmsText *arg0) {
 }
 
 M2C_UNK HyEnv_CommitAttr(void *);
-M2C_UNK fn_800B9CC8(void *, s32, s32, s32, s32, s32, s32);
-M2C_UNK fn_800BA014(void *);
+M2C_UNK GnuTextBuf_SetRectColor(void *, s32, s32, s32, s32, s32, s32);
+M2C_UNK GnuTextBuf_Draw(void *);
 
 #pragma push
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_801684B0(SlgArmsText *arg0) {
+void SlgArmsText_Draw(SlgArmsText *arg0) {
     extern S80362BB0 *gHyCurrentEnv;
     M2C_UNK HyEnv_CommitAttr(void *);
-    M2C_UNK fn_800B9CC8(void *, s32, s32, s32, s32, s32, s32);
-    M2C_UNK fn_800BA014(void *);
+    M2C_UNK GnuTextBuf_SetRectColor(void *, s32, s32, s32, s32, s32, s32);
+    M2C_UNK GnuTextBuf_Draw(void *);
     S80362BB0 *mgr;
     u64 val;
     u64 prev;
@@ -189,13 +189,13 @@ void fn_801684B0(SlgArmsText *arg0) {
     }
     if (self->fA4 & 4) {
         ((volatile SlgArmsText *)self)->fA4 &= ~4; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-        fn_800B9CC8(self, 0, 0, self->f1C, self->f20, ((s32)self->fB4), 0);
+        GnuTextBuf_SetRectColor(self, 0, 0, self->f1C, self->f20, ((s32)self->fB4), 0);
     }
     if (self->fA4 & 8) {
         ((volatile SlgArmsText *)self)->fA4 &= ~8; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-        fn_800B9CC8(self, 0, 0, self->f1C, self->f20, ((s32)self->fB8), 1);
+        GnuTextBuf_SetRectColor(self, 0, 0, self->f1C, self->f20, ((s32)self->fB8), 1);
     }
-    fn_800BA014(self);
+    GnuTextBuf_Draw(self);
     if (self->fA4 & 2) {
         mgr2 = gHyCurrentEnv;
         HyEnv_CommitAttr(mgr2);
@@ -208,27 +208,27 @@ void fn_801684B0(SlgArmsText *arg0) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 SlgArmsText_Print(T801685E8_arg0 *arg0,s32 arg1,s32 arg2) {
-s32 fn_80168760(GnuTextBuf *,void *,...);
+s32 SlgArmsText_Error(GnuTextBuf *,void *,...);
 void GnuTextBuf_Clear(void *);
 s32 GnuTextBuf_SetText(void *,s32,s32);
-s32 fn_800BC65C(void *,s32,s32);
-s32 fn_800B071C(void *,s32);
-s32 fn_800B0A58(void *,s32,s32,s32);
-extern const char lbl_803C0B80[];
+s32 GnuTextGtpaPrint(void *,s32,s32);
+s32 GnuGtpa_Init(void *,s32);
+s32 GnuGtpa_GetParamInt(void *,s32,s32,s32);
+extern const char SlgArmsTextStrings[];
 s32 tmp[2]; s32 result; s32 resource;
-if(arg1==0)return fn_80168760((GnuTextBuf *)arg0, (void *)(lbl_803C0B80));
+if(arg1==0)return SlgArmsText_Error((GnuTextBuf *)arg0, (void *)(SlgArmsTextStrings));
 resource=arg1;
 GnuTextBuf_Clear(arg0);
-if(GnuTextBuf_SetText(arg0,resource,arg2)==0)return fn_80168760((GnuTextBuf *)arg0, (void *)(((char *)lbl_803C0B80)+0x21));
-if(fn_800BC65C(arg0,resource,arg2)==0)return fn_80168760((GnuTextBuf *)arg0, (void *)(((char *)lbl_803C0B80)+0x54));
+if(GnuTextBuf_SetText(arg0,resource,arg2)==0)return SlgArmsText_Error((GnuTextBuf *)arg0, (void *)(((char *)SlgArmsTextStrings)+0x21));
+if(GnuTextGtpaPrint(arg0,resource,arg2)==0)return SlgArmsText_Error((GnuTextBuf *)arg0, (void *)(((char *)SlgArmsTextStrings)+0x54));
 arg0->fCC=arg2;
 arg0->fA8=arg0->f24;
 arg0->fAC=arg0->f28;
 arg0->fD0=arg0->f40;
 arg0->fD4=arg0->f44;
-fn_800B071C(tmp,resource);
-arg0->fD8=fn_800B0A58(tmp,arg2,0x13,0);
-result=fn_800B0A58(tmp,arg2,0x14,0);
+GnuGtpa_Init(tmp,resource);
+arg0->fD8=GnuGtpa_GetParamInt(tmp,arg2,0x13,0);
+result=GnuGtpa_GetParamInt(tmp,arg2,0x14,0);
 arg0->fDC=result;
 arg0->fC4=result;
 arg0->fC0=arg0->fD8;
@@ -250,7 +250,7 @@ void fn_80168740(SlgArmsText *arg0, u32 arg1) {
     }
 }
 
-s32 fn_80168760(GnuTextBuf *arg0, void *fmt, ...) {
+s32 SlgArmsText_Error(GnuTextBuf *arg0, void *fmt, ...) {
 M2C_UNK vsprintf(char *, void *, va_list);
 va_list ap;
 char buf[0x200];
@@ -281,14 +281,14 @@ void *SlgBs1_ctor(SlgBs1 *arg0, s32 arg1, s32 arg2) {
 }
 
 void SlgBs1_Kill(SlgBs1 *arg0) {
-    fn_80168C94(arg0);
+    SlgBs1_Release(arg0);
     arg0->f18 = (u32)(s32) (((s32)arg0->f18) | 0x80000000);
 }
 
 s32 SlgBs1_Load(SlgBs1 *arg0, u32 *arg1) {
     void *GnkNew(s32);
     void *SlgGameInfo_ctor(void *);
-    s32 fn_800BE474(s32, s32);
+    s32 GnuChunk_GetChild(s32, s32);
     void *IzMalloc(s32, s32);
     M2C_UNK IzMemCopy(s32, s32, s32);
     M2C_UNK GnkDecryptChunk(s32, s32);
@@ -297,12 +297,12 @@ s32 SlgBs1_Load(SlgBs1 *arg0, u32 *arg1) {
     s32 fn_801CCFB4(void *, s32);
     M2C_UNK GnkErrorf(const char *, ...);
     M2C_UNK GnkPrintf(const char *, ...);
-    M2C_UNK fn_80184E94(void *, s32);
-    M2C_UNK fn_8018401C(void *, s32);
-    M2C_UNK fn_8019DFC4(s32);
+    M2C_UNK SlgEvent_SwapScriptHeader(void *, s32);
+    M2C_UNK SlgEvent_LoadScript(void *, s32);
+    M2C_UNK SlgMem_ChangePattern(s32);
     extern T_lbl_8056FF88 *gSlgMain;
-    extern T_lbl_8056FF90 *lbl_8056FF90;
-    extern const struct Pool_lbl_803C0C08 lbl_803C0C08;
+    extern T_lbl_8056FF90 *gSlgMemFixArea;
+    extern const struct Pool_lbl_803C0C08 SlgBs1Strings;
     void *bufA;
     void *bufB;
     u32 *b;
@@ -325,8 +325,8 @@ s32 SlgBs1_Load(SlgBs1 *arg0, u32 *arg1) {
     } else {
         return 0;
     }
-    a = (u32 *)fn_800BE474((s32)arg1, 4);
-    b = (u32 *)fn_800BE474((s32)arg1, 5);
+    a = (u32 *)GnuChunk_GetChild((s32)arg1, 4);
+    b = (u32 *)GnuChunk_GetChild((s32)arg1, 5);
     hi = a[2];
     lo = a[1];
     size = (((hi >> 24) | ((hi >> 8) & 0xFF00)) | ((hi << 24) | ((hi << 8) & 0xFF0000))) +
@@ -355,39 +355,39 @@ s32 SlgBs1_Load(SlgBs1 *arg0, u32 *arg1) {
         bufB = NULL;
     }
     size = fn_801CCFB4(arg1, 3);
-    if (size > lbl_8056FF90->fC) {
-        GnkErrorf(lbl_803C0C08.s0);
+    if (size > gSlgMemFixArea->fC) {
+        GnkErrorf(SlgBs1Strings.s0);
         goto fail;
     }
-    IzMemCopy(lbl_8056FF90->f8, (s32)arg1, size);
+    IzMemCopy(gSlgMemFixArea->f8, (s32)arg1, size);
     manager.p = gSlgMain;
-    storage.p = lbl_8056FF90;
+    storage.p = gSlgMemFixArea;
     list = storage.p->f8;
-    fn_80184E94(manager.p ? manager.p->f98 : NULL, fn_800BE474(list, 1));
-    fn_80184E94(gSlgMain ? gSlgMain->f98 : NULL, fn_800BE474(list, 2));
-    fn_80184E94(gSlgMain ? gSlgMain->f98 : NULL, fn_800BE474(list, 3));
+    SlgEvent_SwapScriptHeader(manager.p ? manager.p->f98 : NULL, GnuChunk_GetChild(list, 1));
+    SlgEvent_SwapScriptHeader(gSlgMain ? gSlgMain->f98 : NULL, GnuChunk_GetChild(list, 2));
+    SlgEvent_SwapScriptHeader(gSlgMain ? gSlgMain->f98 : NULL, GnuChunk_GetChild(list, 3));
     p = GnkNew(0x7C);
     if (p) p = GnuGro3_ctor(p, 0, 0);
     arg0->f4C = (Obj803DF4E0V *)p;
     if (p == NULL) goto fail;
-    arg1 = (u32 *)fn_800BE474((s32)arg1, 6);
-    if (!GnuGro3_Setup(arg0->f4C, (void *)fn_800BE474(list, 0), (s32)arg1)) goto fail;
-    if (fn_800BE474(list, 1) && (gSlgMain ? gSlgMain->f98 : NULL)) {
-        fn_8018401C(gSlgMain ? (*(T_lbl_8056FF88 * const *)&gSlgMain)->f98 : NULL, fn_800BE474(list, 1));
+    arg1 = (u32 *)GnuChunk_GetChild((s32)arg1, 6);
+    if (!GnuGro3_Setup(arg0->f4C, (void *)GnuChunk_GetChild(list, 0), (s32)arg1)) goto fail;
+    if (GnuChunk_GetChild(list, 1) && (gSlgMain ? gSlgMain->f98 : NULL)) {
+        SlgEvent_LoadScript(gSlgMain ? (*(T_lbl_8056FF88 * const *)&gSlgMain)->f98 : NULL, GnuChunk_GetChild(list, 1));
     } else {
-        fn_8019DFC4(0);
+        SlgMem_ChangePattern(0);
         gSlgWork->f0 = 1;
     }
-    GnkPrintf(lbl_803C0C08.s2B);
+    GnkPrintf(SlgBs1Strings.s2B);
     return 1;
 fail:
-    GnkErrorf(lbl_803C0C08.s4B);
+    GnkErrorf(SlgBs1Strings.s4B);
     if (bufA) IzFree(bufA, 0);
     if (bufB) IzFree(bufB, 0);
     return 0;
 }
 
-void fn_80168C94(SlgBs1 *arg0) {
+void SlgBs1_Release(SlgBs1 *arg0) {
     Obj803DF4E0V *owned;
 
     owned = *((Obj803DF4E0V**)arg0->f48);
@@ -403,16 +403,16 @@ void fn_80168C94(SlgBs1 *arg0) {
 }
 
 s32 fn_80168D1C(void *arg0) {
-    M2C_UNK fn_800BE474(s32, M2C_UNK);
-    extern T_lbl_8056FF90 *lbl_8056FF90;
-    return fn_800BE474(lbl_8056FF90->f8, 2);
+    M2C_UNK GnuChunk_GetChild(s32, M2C_UNK);
+    extern T_lbl_8056FF90 *gSlgMemFixArea;
+    return GnuChunk_GetChild(gSlgMemFixArea->f8, 2);
 }
 
 void fn_80168D2C(void) {
-    M2C_UNK fn_800BE474(s32, M2C_UNK);
-    extern T_lbl_8056FF90 *lbl_8056FF90;
+    M2C_UNK GnuChunk_GetChild(s32, M2C_UNK);
+    extern T_lbl_8056FF90 *gSlgMemFixArea;
 
-    fn_800BE474(lbl_8056FF90->f8, 3);
+    GnuChunk_GetChild(gSlgMemFixArea->f8, 3);
 }
 
 void *SlgBs1_dtor(SlgBs1 *arg0, s32 arg1) {
@@ -450,8 +450,8 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-extern void fn_8019A3D0();
-extern void fn_800F0240();
+extern void SlgMsgNode_BroadcastMessage();
+extern void SlgMsgNode_OnMessage();
 void *SlgArmsText_vtbl[4] = {
     0, 0, &SlgArmsText_dtor, 0
 };
@@ -460,12 +460,12 @@ void *SlgBs1_vtbl[20] = {
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgBs1_Kill, 0, 0,
-    &SlgBs1_dtor_thunk, &fn_8019A3D0, &fn_800F0240, 0
+    &SlgBs1_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, 0
 };
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const char lbl_803C0B80[136] = "[SLG][SlgArmsText] pCnk is NULL.\000[SLG][SlgArmsText] GnuTextGtpaInitParam it failed.\000[SLG][SlgArmsText] GnuTextGtpaPrint it failed.";
-extern const struct Pool_lbl_803C0C08 lbl_803C0C08 = {
+extern const char SlgArmsTextStrings[136] = "[SLG][SlgArmsText] pCnk is NULL.\000[SLG][SlgArmsText] GnuTextGtpaInitParam it failed.\000[SLG][SlgArmsText] GnuTextGtpaPrint it failed.";
+extern const struct Pool_lbl_803C0C08 SlgBs1Strings = {
     "[Error][SLG][BS1] File size is over memory",
     "[SLG][BS1 ] Load BS1 completed.",
     "[Error][SLG][BS1 ] Load BS1 failed.\0"

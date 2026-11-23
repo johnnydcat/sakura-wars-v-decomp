@@ -1,7 +1,7 @@
 /* Functions from 0x80034B20 to 0x80036588, a part of text_80034410.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cls/AbkAction.h"
+#include "cpp/GnkTask.hpp"
 #include "cls/HyBase.h"
 #include "cls/S80362C34.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -36,7 +36,7 @@ s32 IzFtoI(f32);
 
 extern S80362C34 *gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -75,7 +75,7 @@ M2C_UNK AbkNew(s32 arg0);
 
 void AbkDelete(void *);
 
-void * fn_8001FE80(void *arg0, s32 arg1);
+void * AbkData_GetResource(void *arg0, s32 arg1);
 
 void AbkAction_ResetParams(void);
 
@@ -103,9 +103,9 @@ f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
 void AbkAction_AddParam(void);
 
-u8 fn_800233DC(s32 arg0);
+u8 AbkGetRandomByte(s32 arg0);
 
-void fn_80024060(void *arg0, s32 arg1, s32 arg2);
+void AbkSprite_SetAnim(void *arg0, s32 arg1, s32 arg2);
 
 f32 HyMotion_GetFrameCount(void *);
 
@@ -391,7 +391,7 @@ void AbkAction500_CalcHold(s32 *arg0) {
 
 void fn_80035290(AbkAction500 *arg0) {
     f32 AbkAction_GetLocalTime(void *);
-    u8 fn_800233DC(s32);
+    u8 AbkGetRandomByte(s32);
     s32 IzIRand(s32);
     T_Obj803E5B20_28 *obj;
     Obj803E5B20_f24 *other;
@@ -408,7 +408,7 @@ void fn_80035290(AbkAction500 *arg0) {
         off = obj->f56;
         AbkAction_GetLocalTime(arg0);
         v = ((s32 (*)(void))IzFtoU)();
-        arg0->f30 = fn_800233DC(v + off) % arg0->f34;
+        arg0->f30 = AbkGetRandomByte(v + off) % arg0->f34;
         break;
     }
     case 1: {
@@ -417,7 +417,7 @@ void fn_80035290(AbkAction500 *arg0) {
         obj = arg0->f28;
         off = obj->f56;
         v = IzFtoU(obj, other, other->f30);
-        arg0->f30 = fn_800233DC(v + off) % arg0->f34;
+        arg0->f30 = AbkGetRandomByte(v + off) % arg0->f34;
         break;
     }
     case 2:
@@ -469,7 +469,7 @@ u32 item = entry->f4;
 value = ABDA_SWAP32(item);
 }
 arg0->f58 = value;
-fn_80024060(arg0->f28->f28,(s32)arg0->f70,value);
+AbkSprite_SetAnim(arg0->f28->f28,(s32)arg0->f70,value);
 arg0->f28->f28->f24 = arg0->f40;
 if(arg0->f58 >= HySprite_GetAnimCount(arg0->f28->f28->f8)) arg0->f0 |= 0x40000000;
 }
@@ -477,7 +477,7 @@ if(arg0->f58 >= HySprite_GetAnimCount(arg0->f28->f28->f8)) arg0->f0 |= 0x4000000
 void fn_80035500(AbkAction500 *arg0, void *arg1);
 
 void fn_80035500(AbkAction500 *arg0, void *arg1) {
-void *fn_8001FE80(void *,s32);
+void *AbkData_GetResource(void *,s32);
 void *HyCamera_ctor(void *);
 M2C_UNK HyCamera_SetPosition(s32, f32 *);
 M2C_UNK HyCamera_SetTarget(s32, void *);
@@ -502,7 +502,7 @@ raw=*(u32 *)arg0->f3C;
 table=arg0->f54;
 if(ABDA_SWAP32(table->f0)>ABDA_SWAP32(raw)) {
 id=table->f4[ABDA_SWAP32(raw)]->f0;
-obj=(HyCamera *)fn_8001FE80(arg0->f8,ABDA_SWAP32(id));
+obj=(HyCamera *)AbkData_GetResource(arg0->f8,ABDA_SWAP32(id));
 arg0->f6C=obj;
 if(!obj) return;
 gHyCurrentEnv->f24=obj;
@@ -532,7 +532,7 @@ HyCamera_SetTarget((s32)obj,b);
 
 void fn_800356D4(AbkAction500 *arg0) {
     s32 GnkNew(s32);
-    void *fn_8001FE80(void *, s32);
+    void *AbkData_GetResource(void *, s32);
     M2C_UNK HyEnv_CommitLight(void *);
     void *HyLight_ctor(void *);
     M2C_UNK HyLight_ApplyMotion(s32, s32);
@@ -570,7 +570,7 @@ void fn_800356D4(AbkAction500 *arg0) {
         if (SwapU32_80048E44(r8p->f0) > SwapU32_80048E44(r3p->f0)) {
             elem = r8p->f4[SwapU32_80048E44(r3p->f0)];
             raw = elem->f0;
-            result = (s32) fn_8001FE80(arg0->f8, SwapU32_80048E44(raw));
+            result = (s32) AbkData_GetResource(arg0->f8, SwapU32_80048E44(raw));
             arg0->f6C = (void *)result;
             if (result == 0) {
                 return;
@@ -599,7 +599,7 @@ void fn_8003595C(AbkAction500 *arg0);
 
 void fn_8003595C(AbkAction500 *arg0) {
     Obj803E5B20_f70 *vObj803E5B20_f70;
-void *fn_8001FE80(void *,s32);
+void *AbkData_GetResource(void *,s32);
 void *HyScreen_ctor(void *);
 void HyScreen_ApplyMotion(void *,void *,u32);
 extern S80362C34 *gHyCurrentEnv;
@@ -618,7 +618,7 @@ table=arg0->f54;
 raw=*(u32 *)arg0->f3C;
 if(table->f0>ABDA_SWAP32(raw)) {
 id=table->f4[ABDA_SWAP32(raw)]->f0;
-obj=fn_8001FE80(arg0->f8,ABDA_SWAP32(id));
+obj=AbkData_GetResource(arg0->f8,ABDA_SWAP32(id));
 arg0->f6C=obj;
 if(!obj) return;
 gHyCurrentEnv->f28=obj;
@@ -690,8 +690,8 @@ typedef struct T_fn_80035C10_x28 {
 void fn_80035C10(AbkAction500 *arg0, s32 arg1) {
     void fn_80035290(AbkAction500 *);
     void fn_8003649C(AbkAction500 *);
-    void *fn_8001FE80(void *, s32);
-    f32 HyMotion_GetFrameCount(void *); f32 HyMorphMotion_GetFrameCount(void *); f32 fn_8036FD98(void *);
+    void *AbkData_GetResource(void *, s32);
+    f32 HyMotion_GetFrameCount(void *); f32 HyMorphMotion_GetFrameCount(void *); f32 HySprite_GetAnimEnd(void *);
     f32 HyCameraMotion_GetFrameCount(void *); f32 HyScreenMotion_GetFrameCount(void *);
     f32 IzFAbs(f32); f32 AbkAction_GetTime(void *,u32);
     f64 atan2(f32,f32); f64 floor(f64);
@@ -727,38 +727,38 @@ void fn_80035C10(AbkAction500 *arg0, s32 arg1) {
         if(ABDA_SWAP32(arg0->f3C->f14)==0) {
         data=(T_fn_80035C10_data_2 *)(arg0->f3C);bank=arg0->f54;
         if(SwapGE_80035C10(bank->f8, data->f0)) { arg0->f0|=0x40000000;return; }
-        arg0->f70=fn_8001FE80(arg0->f8,SwapU32_80048E44(bank->fC[SwapU32_80048E44(data->f0)]->f0));
+        arg0->f70=AbkData_GetResource(arg0->f8,SwapU32_80048E44(bank->fC[SwapU32_80048E44(data->f0)]->f0));
         length=HyMotion_GetFrameCount(arg0->f70);
             fn_8003649C(arg0);
         } else {
         data=(T_fn_80035C10_data_2 *)(arg0->f3C);bank=arg0->f54;
         if(SwapGE_80035C10(bank->f10, data->f0)) { arg0->f0|=0x40000000;return; }
-        arg0->f70=fn_8001FE80(arg0->f8,SwapU32_80048E44(bank->f14[SwapU32_80048E44(data->f0)]->f0));
+        arg0->f70=AbkData_GetResource(arg0->f8,SwapU32_80048E44(bank->f14[SwapU32_80048E44(data->f0)]->f0));
         length=HyMorphMotion_GetFrameCount(arg0->f70);
         }
         break;
     case 4:
         data=(T_fn_80035C10_data_2 *)(arg0->f3C);bank=arg0->f54;
         if(SwapGE_80035C10(bank->f0, data->f0)) { arg0->f0|=0x40000000;return; }
-        arg0->f70=fn_8001FE80(arg0->f8,SwapU32_80048E44(bank->f4[SwapU32_80048E44(data->f0)]->f0));
-        length=fn_8036FD98(arg0->f70);
+        arg0->f70=AbkData_GetResource(arg0->f8,SwapU32_80048E44(bank->f4[SwapU32_80048E44(data->f0)]->f0));
+        length=HySprite_GetAnimEnd(arg0->f70);
         break;
     case 5:
         data=(T_fn_80035C10_data_2 *)(arg0->f3C);bank=arg0->f54;
         if(SwapGE_80035C10(bank->f8, data->f0)) { arg0->f0|=0x40000000;return; }
-        arg0->f70=fn_8001FE80(arg0->f8,SwapU32_80048E44(bank->fC[SwapU32_80048E44(data->f0)]->f0));
+        arg0->f70=AbkData_GetResource(arg0->f8,SwapU32_80048E44(bank->fC[SwapU32_80048E44(data->f0)]->f0));
         length=HyCameraMotion_GetFrameCount(arg0->f70);
         break;
     case 7:
         data=(T_fn_80035C10_data_2 *)(arg0->f3C);bank=arg0->f54;
         if(SwapGE_80035C10(bank->f8, data->f0)) { arg0->f0|=0x40000000;return; }
-        arg0->f70=fn_8001FE80(arg0->f8,SwapU32_80048E44(bank->fC[SwapU32_80048E44(data->f0)]->f0));
+        arg0->f70=AbkData_GetResource(arg0->f8,SwapU32_80048E44(bank->fC[SwapU32_80048E44(data->f0)]->f0));
         length=HyCameraMotion_GetFrameCount(arg0->f70);
         break;
     case 6:
         data=(T_fn_80035C10_data_2 *)(arg0->f3C);bank=arg0->f54;
         if(SwapGE_80035C10(bank->f8, data->f0)) { arg0->f0|=0x40000000;return; }
-        arg0->f70=fn_8001FE80(arg0->f8,SwapU32_80048E44(bank->fC[SwapU32_80048E44(data->f0)]->f0));
+        arg0->f70=AbkData_GetResource(arg0->f8,SwapU32_80048E44(bank->fC[SwapU32_80048E44(data->f0)]->f0));
         length=HyScreenMotion_GetFrameCount(arg0->f70);
         break;
     default: arg0->f0|=0x40000000;return;

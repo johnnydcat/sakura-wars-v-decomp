@@ -2,9 +2,9 @@
 #include "common.h"
 #include "cls/Variant.h"
 #include "cls/GameGlobals.h"
-#include "cls/Obj803ED438.h"
+#include "cls/SysTaskBase.h"
 #include "cls/SlgEvent.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 typedef struct Str803C1AC0 {
     /* 0x000 */ char s0[0x28]; /* "[Error][SLG][Script] Already in battle." */
@@ -38,7 +38,7 @@ typedef struct T_lbl_8056FF88 {
     u8 p0[0x8]; \
     s32 f8;
 typedef struct Obj80404750_f2B0 { Obj80404750_f2B0_MEMBERS } Obj80404750_f2B0;
-/* Obj80404398: vtable lbl_80404398 (auto/text_8017C100.c) */
+/* Obj80404398: vtable SlgEventScrSysCmdTable (auto/text_8017C100.c) */
 #define Obj80404398_MEMBERS
 /* SlgEventScrInstSys: vtable SlgEventScrInstSys_vtbl (auto/text_8017C100.c) */
 #define Obj80404750_MEMBERS \
@@ -83,13 +83,13 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
     u32 f3C; \
     s32 f40;
 struct T_8017C100_37 { T_8017C100_37_MEMBERS };
-/* Obj80404780: vtable lbl_80404780 (auto/text_8017C100.c) */
+/* SlgEventScrInstSysSet: vtable SlgEventScrInstSysSet_vtbl (auto/text_8017C100.c) */
 #define Obj80404780_MEMBERS
 /* a pointer-to-member constant as its three words {this offset, vtable slot (-1: not virtual), function} */
 typedef union PtmfConst { struct { u32 a, b, c; } words; Pmf fn; } PtmfConst;
-/* one record of the script command table lbl_80404398 */
+/* one record of the script command table SlgEventScrSysCmdTable */
 typedef struct SlgCommand8017C100 { u32 tag; u32 argc; PtmfConst method; const char *name; u32 end; } SlgCommand8017C100;
-extern SlgCommand8017C100 lbl_80404398[34];
+extern SlgCommand8017C100 SlgEventScrSysCmdTable[34];
 extern void *SlgEventScrInstSys_vtbl[0xC];
 
 static inline s32 AnyPendingSlots8017E0D8(void **slots) {
@@ -108,7 +108,7 @@ static inline s32 VariantInt(const Variant *v) {
 
 void *GnkTask_New(s32);
 void *SlgUnitSys_ctor(void *,s32,void *);
-void fn_8019C7D0(void *,s32,s32);
+void SlgMain_ChangeField(void *,s32,s32);
 void ScrWriteFlag(s32,s32,Variant *);
 struct VSlotObj {
     virtual void v08();
@@ -133,13 +133,13 @@ typedef struct Obj_8017E8B0 {
     Obj803DFE00V *child;
 } Obj_8017E8B0;
 
-void *SlgEventScrInstSys_ctor(s32 arg0) {
+void *SlgEventScrInstSysSet_Create(s32 arg0) {
     M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     void *GnkNew(s32);
-    extern M2C_UNK fn_800735AC[];
-    extern M2C_UNK fn_80007508[];
-    extern M2C_UNK lbl_803EB318[7];
+    extern M2C_UNK Variant_ctor[];
+    extern M2C_UNK Variant_dtor[];
+    extern M2C_UNK ScrInst_vtbl[7];
     SlgEventScrInstSys *temp_r3;
 
     temp_r3 = (SlgEventScrInstSys *)GnkNew(0x2E4);
@@ -147,8 +147,8 @@ void *SlgEventScrInstSys_ctor(s32 arg0) {
         if (arg0 != 0) {
             arg0 += 4;
         }
-        temp_r3->f0 = lbl_803EB318;
-        __construct_array(&temp_r3->f14, fn_800735AC, fn_80007508, 0x14, 0x20);
+        temp_r3->f0 = ScrInst_vtbl;
+        __construct_array(&temp_r3->f14, Variant_ctor, Variant_dtor, 0x14, 0x20);
         temp_r3->f2A0 = 0;
         temp_r3->f29C = 0;
         temp_r3->f2AC = 0;
@@ -160,7 +160,7 @@ void *SlgEventScrInstSys_ctor(s32 arg0) {
     return temp_r3;
 }
 
-void fn_8017C1C4(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysEndSlg(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK GnkSetNextSequence(s32);
@@ -207,7 +207,7 @@ void fn_8017C1C4(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017C2BC(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysIsOpenSelectStartMenu(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -237,7 +237,7 @@ void fn_8017C2BC(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017C350(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysSelectStartPoint(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -267,12 +267,12 @@ void fn_8017C350(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017C3E4(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysStartBattle(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     void GnkErrorf(const char *, ...);
     s32 fn_800D987C(void);
-    M2C_UNK fn_8019ADDC(void);
+    M2C_UNK SlgFlag_Restore(void);
     M2C_UNK fn_801C4808(void *);
     extern const Str803C1AC0 lbl_803C1AC0;
     extern T_lbl_8056FFBC *gSlgWork;
@@ -302,7 +302,7 @@ void fn_8017C3E4(SlgEventScrInstSys *arg0) {
         GnkErrorf(lbl_803C1AC0.s28, lbl_803C1AC0.s3A, 0x19F);
         *(s32 *) 0 = -1;
     }
-    fn_8019ADDC();
+    SlgFlag_Restore();
 skip:
     ((VSlotObj *)&arg0->f2C0)->v0C(0);
     if (gSlgMain != 0) {
@@ -333,7 +333,7 @@ skip:
         }
     }
 }
-void fn_8017C554(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysEndBattle(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     void GnkErrorf(const char *, ...);
@@ -370,9 +370,9 @@ void fn_8017C554(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017C630(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysExecEvent(SlgEventScrInstSys *arg0) {
     M2C_UNK SlgFlag_Set(s32, s32);
-    M2C_UNK fn_801849BC(void *, void *);
+    M2C_UNK SlgEvent_ExecEvent(void *, void *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
@@ -396,7 +396,7 @@ void fn_8017C630(SlgEventScrInstSys *arg0) {
             if (name) name = (u8 *) name + 0xC;
             else name = gIzEmptyString;
         }
-        fn_801849BC(param, name);
+        SlgEvent_ExecEvent(param, name);
         arg0->f2D4 |= 1;
         return;
     }
@@ -426,7 +426,7 @@ void fn_8017C630(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017C7CC(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysStartEvent(SlgEventScrInstSys *arg0) {
 M2C_UNK ScrValue_Assign(s32, Variant *);
 M2C_UNK IzFree(void *, M2C_UNK);
 void GnkErrorf(const char *, ...);
@@ -453,7 +453,7 @@ if (&a.obj_r != NULL) { obj = a.obj_r; if (obj != NULL) { count = obj->f8-1; obj
 }
 }
 
-void fn_8017C928(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysEndEvent(SlgEventScrInstSys *arg0) {
 M2C_UNK ScrValue_Assign(s32, Variant *);
 M2C_UNK IzFree(void *, M2C_UNK);
 void GnkErrorf(const char *, ...);
@@ -480,7 +480,7 @@ if (&a.obj_r != NULL) { obj = a.obj_r; if (obj != NULL) { count = obj->f8-1; obj
 }
 }
 
-void fn_8017CA90(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysIsEvent(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FFBC *gSlgWork;
@@ -513,7 +513,7 @@ void fn_8017CA90(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017CB34(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysGetEventExecNum(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     u8 SlgFlag_Get(s32);
@@ -557,7 +557,7 @@ void fn_8017CB34(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017CC28(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysAddEventExecNum(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK SlgFlag_Set(s32, s32);
@@ -597,7 +597,7 @@ void fn_8017CC28(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017CD04(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysCheckState(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FFBC *gSlgWork;
@@ -638,10 +638,10 @@ void fn_8017CD04(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017CDEC(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysSwitchMemoryPattern(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
-    M2C_UNK fn_8019CDD4(T_lbl_8056FF88 *, s32);
+    M2C_UNK SlgMain_SwitchMemoryPattern(T_lbl_8056FF88 *, s32);
     extern T_lbl_8056FF68 *gSlgFlag;
     extern T_lbl_8056FF88 *gSlgMain;
     Variant b;
@@ -667,7 +667,7 @@ void fn_8017CDEC(SlgEventScrInstSys *arg0) {
             if (type == 0) value = arg0->f14[0].value.i;
             else if (type == 1) value = (s32)arg0->f14[0].value.f;
             else value = 0;
-            fn_8019CDD4(gSlgMain, value);
+            SlgMain_SwitchMemoryPattern(gSlgMain, value);
             arg0->f2D4 |= 1;
         }
     } else if (gSlgMain->f4 & 0x20000000) {
@@ -680,10 +680,10 @@ void fn_8017CDEC(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017CFB0(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysRealSwap(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
-    M2C_UNK fn_8019C804(T_lbl_8056FF88 *, s32, s32, s32, s32, s32, s32, s32);
+    M2C_UNK SlgMain_Swap(T_lbl_8056FF88 *, s32, s32, s32, s32, s32, s32, s32);
     extern T_lbl_8056FF88 *gSlgMain;
     Variant b;
     Variant a;
@@ -692,7 +692,7 @@ void fn_8017CFB0(SlgEventScrInstSys *arg0) {
     s32 result;
 
     if (!(arg0->f2D4 & 1)) {
-        result = fn_8019C804(gSlgMain,
+        result = SlgMain_Swap(gSlgMain,
                         VariantInt(&arg0->f14[0]),
                         VariantInt(&arg0->f14[1]),
                         VariantInt(&arg0->f14[2]),
@@ -718,10 +718,10 @@ void fn_8017CFB0(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017D240(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysHotSwapGarden(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
-    M2C_UNK fn_8019C804(T_lbl_8056FF88 *, s32, s32, s32, s32, s32, s32, s32);
+    M2C_UNK SlgMain_Swap(T_lbl_8056FF88 *, s32, s32, s32, s32, s32, s32, s32);
     extern T_lbl_8056FF88 *gSlgMain;
     Variant v;
     RefObj *obj;
@@ -735,7 +735,7 @@ void fn_8017D240(SlgEventScrInstSys *arg0) {
     } else {
         value = 0;
     }
-    fn_8019C804(gSlgMain, -1, -1, -1, -1, -1, value, 0);
+    SlgMain_Swap(gSlgMain, -1, -1, -1, -1, -1, value, 0);
     v.obj_r = 0;
     v.value.i = 1;
     v.type = 0;
@@ -759,10 +759,10 @@ void fn_8017D240(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017D334(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysHotSwapMap(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
-    M2C_UNK fn_8019C804(T_lbl_8056FF88 *, s32, s32, s32, s32, s32, s32, s32);
+    M2C_UNK SlgMain_Swap(T_lbl_8056FF88 *, s32, s32, s32, s32, s32, s32, s32);
     extern T_lbl_8056FF88 *gSlgMain;
     Variant v;
     RefObj *obj;
@@ -776,7 +776,7 @@ void fn_8017D334(SlgEventScrInstSys *arg0) {
     } else {
         value = 0;
     }
-    fn_8019C804(gSlgMain, -1, -1, -1, value, -1, -1, 0);
+    SlgMain_Swap(gSlgMain, -1, -1, -1, value, -1, -1, 0);
     v.obj_r = 0;
     v.value.i = 1;
     v.type = 0;
@@ -800,7 +800,7 @@ void fn_8017D334(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017D428(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysHotSwapCollision(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -830,7 +830,7 @@ void fn_8017D428(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017D4C0(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysGetGlobalTurnNum(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF68 *gSlgFlag;
@@ -863,8 +863,8 @@ void fn_8017D4C0(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017D564(SlgEventScrInstSys *arg0) {
-    M2C_UNK fn_8019CE94(T_lbl_8056FF88 *, f32, f32);
+void SlgEventScrInstSys_slgSysFadeOut(SlgEventScrInstSys *arg0) {
+    M2C_UNK SlgMain_StartFade(T_lbl_8056FF88 *, f32, f32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
@@ -888,7 +888,7 @@ void fn_8017D564(SlgEventScrInstSys *arg0) {
         }
         arg0->f2DC = var_f0;
         var_f1 = 0.0f;
-        fn_8019CE94(gSlgMain, var_f1, arg0->f2DC);
+        SlgMain_StartFade(gSlgMain, var_f1, arg0->f2DC);
         arg0->f2D4 |= 1;
     }
     if (arg0->f2DC <= 0.0f) {
@@ -923,8 +923,8 @@ void fn_8017D564(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017D6BC(SlgEventScrInstSys *arg0) {
-    M2C_UNK fn_8019CE94(T_lbl_8056FF88 *, f32, f32);
+void SlgEventScrInstSys_slgSysFadeIn(SlgEventScrInstSys *arg0) {
+    M2C_UNK SlgMain_StartFade(T_lbl_8056FF88 *, f32, f32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
@@ -948,7 +948,7 @@ void fn_8017D6BC(SlgEventScrInstSys *arg0) {
         }
         arg0->f2DC = var_f0;
         var_f1 = 1.0f;
-        fn_8019CE94(gSlgMain, var_f1, arg0->f2DC);
+        SlgMain_StartFade(gSlgMain, var_f1, arg0->f2DC);
         arg0->f2D4 |= 1;
     }
     if (arg0->f2DC <= 0.0f) {
@@ -983,8 +983,8 @@ void fn_8017D6BC(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017D814(SlgEventScrInstSys *arg0) {
-    M2C_UNK fn_8019CE94(T_lbl_8056FF88 *, f32, f32);
+void SlgEventScrInstSys_slgSysWaitTime(SlgEventScrInstSys *arg0) {
+    M2C_UNK SlgMain_StartFade(T_lbl_8056FF88 *, f32, f32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
@@ -1041,7 +1041,7 @@ void fn_8017D814(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017D954(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysGarbageCollect(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK fn_8036C3AC(void);
@@ -1075,7 +1075,7 @@ void fn_8017D954(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017D9FC(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysGetBattleCategory(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF68 *gSlgFlag;
@@ -1108,7 +1108,7 @@ void fn_8017D9FC(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017DAA0(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysSetBattleCategory(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern s32 lbl_8056FF6C;
@@ -1151,7 +1151,7 @@ void fn_8017DAA0(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017DB80(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysFlagGet(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF68 *gSlgFlag;
@@ -1195,7 +1195,7 @@ void fn_8017DB80(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017DC74(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysFlagSet(SlgEventScrInstSys *arg0) {
 M2C_UNK ScrValue_Assign(s32,Variant *);
 M2C_UNK IzFree(void *,M2C_UNK);
 extern s32 lbl_8056FF6C;
@@ -1231,10 +1231,10 @@ if(count==0) IzFree(obj,0);
 }
 }
 
-void fn_8017DD8C(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysPolyFade(SlgEventScrInstSys *arg0) {
 M2C_UNK ScrValue_Assign(s32,Variant *);
 M2C_UNK IzFree(void *,M2C_UNK);
-void fn_8019FC44(u32,s32,f32);
+void SlgFade_Start(u32,s32,f32);
 
 Variant v; RefObj *obj; s32 count;
 s32 a,b,c,d,e; u32 color; f32 amount;
@@ -1248,7 +1248,7 @@ if(arg0->f10>5) e=VariantInt(&arg0->f14[5]);
 if(arg0->f14[0].type==0) amount=(f32)arg0->f14[0].value.i;
 else if(arg0->f14[0].type==1) amount=arg0->f14[0].value.f;
 else amount=0.0f;
-fn_8019FC44(color,e,amount);
+SlgFade_Start(color,e,amount);
 v.obj_r=0;v.value.i=1;v.type=0;
 if(v.obj_r!=NULL){
 if(--v.obj_r->f8==0)IzFree(0,0);
@@ -1266,7 +1266,7 @@ if(count==0)IzFree(obj,0);
 }
 }
 
-void fn_8017DFA0(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysGetFieldNo(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF68 *gSlgFlag;
@@ -1299,7 +1299,7 @@ void fn_8017DFA0(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017E044(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysDisableEventBoot(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -1329,13 +1329,13 @@ void fn_8017E044(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017E0D8(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysContinue(SlgEventScrInstSys *arg0) {
 M2C_UNK ScrValue_Assign(s32,Variant*); M2C_UNK IzFree(void*,M2C_UNK);
 void *SysCaution_ctor(void*,void*,s32,s32,s32);
 void SysCaution_ReqCmdPrint(void*,s32,s32); s32 SysCaution_GetResult(void*); void SysCaution_ReqCmdClose(void*);
-void fn_80011F34(s32,f32,f32); void GnkMsStopBGM(s32); void fn_80011F40(f32);
+void GnkMsFadeBGM(s32,f32,f32); void GnkMsStopBGM(s32); void GnkMsSetBGMMasterVolume(f32);
 s32 fn_800D98EC(); void GnkErrorf(const char*,...);
-s32 fn_800160C8(); M2C_UNK GnkSetNextSequence(s32); M2C_UNK GnkChangeSequence(); void *ScrSystem_Get();
+s32 GnkGetSequenceId(); M2C_UNK GnkSetNextSequence(s32); M2C_UNK GnkChangeSequence(); void *ScrSystem_Get();
 extern void *lbl_8044AE00[4];
 extern T_lbl_8056FFC8 *gSlgRoot;
 extern T_lbl_8056FFBC *gSlgWork;
@@ -1360,7 +1360,7 @@ if(SysCaution_GetResult(arg0->f2E0)!=1 && SysCaution_GetResult(arg0->f2E0)!=2)br
 if(SysCaution_GetResult(arg0->f2E0)==1)arg0->f2D4=0;
 else if(SysCaution_GetResult(arg0->f2E0)==2)arg0->f2D4=1;
 SysCaution_ReqCmdClose(arg0->f2E0);
-if(gSlgWork->f3C!=-1){fn_80011F34(gSlgWork->f3C,0.0f,1.0f);arg0->f2DC=30.0f;}
+if(gSlgWork->f3C!=-1){GnkMsFadeBGM(gSlgWork->f3C,0.0f,1.0f);arg0->f2DC=30.0f;}
 arg0->f2D8++;
 case 3:
 p=(Obj803DFE00V *)arg0->f2E0;if(p->f4&0x80000000)break;
@@ -1369,12 +1369,12 @@ if((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000){dt=0.0f;}else dt=gSlgRoot->f50;
 arg0->f2DC-=dt;return;
 }
 if(p){p->m800074F8();arg0->f2E0=0;}
-if(gSlgWork->f3C!=-1){GnkMsStopBGM(gSlgWork->f3C);fn_80011F40(1.0f);}
+if(gSlgWork->f3C!=-1){GnkMsStopBGM(gSlgWork->f3C);GnkMsSetBGMMasterVolume(1.0f);}
 if(fn_800D98EC()==0){GnkErrorf(lbl_803C1AC0.s28,lbl_803C1AC0.s3A,0x4F1);*(s32*)0=-1;}
 if(arg0->f2D4==0){
 a.obj_r=(RefObj *)0;a.value.i=2;a.type=0;ScrWriteFlag(1,5,&a);
 if(&a.obj_r!=NULL){obj=(RefObj *)a.obj_r;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
-GnkSetNextSequence(fn_800160C8());
+GnkSetNextSequence(GnkGetSequenceId());
 }else if((u32)arg0->f2D4==1)GnkSetNextSequence(1);
 p=(Obj803DFE00V *)ScrSystem_Get();p->f18|=0x0EF08000;
 GnkChangeSequence();lbl_8056F520=1;
@@ -1391,9 +1391,9 @@ void SlgEventScrInstSys_Save(SlgEventScrInstSys *arg0) {
     M2C_UNK IzFree(void *, M2C_UNK);
     void GnkErrorf(const char *, ...);
     void GnkPrintf(const char *, ...);
-    s32 fn_800D9798(void);
-    u32 fn_800D97D4(void);
-    s32 fn_8019CEF0(T_lbl_8056FF88 *, s32);
+    s32 SysSuspendWork_GetSlgWork(void);
+    u32 SysSuspendWork_GetSlgWorkSize(void);
+    s32 SlgMain_SaveSuspend(T_lbl_8056FF88 *, s32);
     extern const Str803C1AC0 lbl_803C1AC0;
     extern T_lbl_8056FF88 *gSlgMain;
     extern s32 lbl_8056FF6C;
@@ -1405,9 +1405,9 @@ void SlgEventScrInstSys_Save(SlgEventScrInstSys *arg0) {
     u32 size;
 
     mgr = gSlgMain;
-    size = fn_8019CEF0(mgr, fn_800D9798() + 0x980) + 0x980;
-    if (size > fn_800D97D4()) {
-        GnkErrorf(lbl_803C1AC0.sD7, size, fn_800D97D4());
+    size = SlgMain_SaveSuspend(mgr, SysSuspendWork_GetSlgWork() + 0x980) + 0x980;
+    if (size > SysSuspendWork_GetSlgWorkSize()) {
+        GnkErrorf(lbl_803C1AC0.sD7, size, SysSuspendWork_GetSlgWorkSize());
         b.obj_r = 0; b.value.i = 0; b.type = 0;
         if (b.obj_r != NULL) { if (--b.obj_r->f8 == 0) IzFree(0, 0); }
         b.obj_r = 0;
@@ -1417,7 +1417,7 @@ void SlgEventScrInstSys_Save(SlgEventScrInstSys *arg0) {
     } else {
         lbl_8056FF6C = 1;
         gSlgMain->f4 |= 8;
-        GnkPrintf(lbl_803C1AC0.s113, size, fn_800D97D4());
+        GnkPrintf(lbl_803C1AC0.s113, size, SysSuspendWork_GetSlgWorkSize());
         a.obj_r = 0; a.value.i = 1; a.type = 0;
         if (a.obj_r != NULL) { if (--a.obj_r->f8 == 0) IzFree(0, 0); }
         a.obj_r = 0;
@@ -1427,7 +1427,7 @@ void SlgEventScrInstSys_Save(SlgEventScrInstSys *arg0) {
     }
 }
 
-void fn_8017E66C(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysLoadUnitSysSuspendParam(SlgEventScrInstSys *arg0) {
 M2C_UNK ScrValue_Assign(s32,Variant *);
 M2C_UNK IzFree(void *,M2C_UNK);
 extern T_lbl_8056FF88 *gSlgMain;
@@ -1447,7 +1447,7 @@ p=(Obj803DFE00V *)GnkTask_New(0xB4);
 if(p) {sub=(void*)gSlgMain; if(sub)sub=(u8*)sub+0x34; p=(Obj803DFE00V *)SlgUnitSys_ctor(p,gSlgMain->f84,sub);}
 gSlgMain->f88=p;
 if(gSlgMain->f88==NULL)break;
-fn_8019C7D0((void*)gSlgMain,gSlgFlag->f8,1);
+SlgMain_ChangeField((void*)gSlgMain,gSlgFlag->f8,1);
 arg0->f2D8++;
 case 1:
 if(gSlgMain->f4&0x20000000) {
@@ -1462,7 +1462,7 @@ break;
 }
 }
 
-void fn_8017E810(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_slgSysStartEventBootCheck(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FFBC *gSlgWork;
@@ -1498,7 +1498,7 @@ M2C_UNK SlgMsgNode_dtor(void *, s32);
 M2C_UNK IzFree(void *, M2C_UNK);
 M2C_UNK GnkDelete(void *);
 M2C_UNK __destroy_arr(void *, void *, s32, s32);
-M2C_UNK fn_80007508();
+M2C_UNK Variant_dtor();
 void *SlgEventScrInstSys_dtor(SlgEventScrInstSys *arg0, s32 arg1) {
     Obj_80178FB4 *arg0_s = (Obj_80178FB4 *)arg0;
     Obj_8017E8B0 *p = (Obj_8017E8B0 *) arg0;
@@ -1538,7 +1538,7 @@ void *SlgEventScrInstSys_dtor(SlgEventScrInstSys *arg0, s32 arg1) {
                     }
                 }
             }
-            __destroy_arr(&arg0->f14, (void *) fn_80007508, 0x14, 0x20);
+            __destroy_arr(&arg0->f14, (void *) Variant_dtor, 0x14, 0x20);
         }
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -1547,18 +1547,18 @@ void *SlgEventScrInstSys_dtor(SlgEventScrInstSys *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8017E9C8(SlgEventScrInstSys *arg0) {
+void SlgEventScrInstSys_Init(SlgEventScrInstSys *arg0) {
     arg0->f2D4 = 0;
     arg0->f2D8 = 0;
     arg0->f2E0 = 0;
 }
 
-void *fn_8017E9DC(void) {
+void *SlgEventScrInstSysSet_GetCmdTable(void) {
 
-    return &lbl_80404398;
+    return &SlgEventScrSysCmdTable;
 }
 
-void *fn_8017E9E8(void *arg0, s32 arg1) {
+void *SlgEventScrInstSysSet_dtor(void *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
@@ -1573,20 +1573,20 @@ void *fn_8017E9E8(void *arg0, s32 arg1) {
 
 /* pragma state of the code above reset to the defaults */
 /* ---- text_8017EA44.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
-extern void fn_8008CA08();
-extern void fn_8009C750();
-extern void fn_8009CB30();
-extern void fn_800F0240();
+extern void ScrInst_Slot10();
+extern void ScrInst_LogCall();
+extern void ScrInst_LogResult();
+extern void SlgMsgNode_OnMessage();
 
-extern void fn_8017EEB0(s32);
+extern void SlgEventScrInstSysSet_dtor_thunk(s32);
 extern void SlgEventScrInstSys_dtor_thunk(s32);
-extern void fn_8019A3D0();
-/* fn_8017EA44 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table lbl_80404398
+extern void SlgMsgNode_BroadcastMessage();
+/* SlgEventScrInstSys_SInit is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table SlgEventScrSysCmdTable
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x80404398, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 
 #pragma readonly_strings on
-SlgCommand8017C100 lbl_80404398[34] = { /* 34 records {tag, argument count, method (filled by fn_8017EA44), name, 0} */
+SlgCommand8017C100 SlgEventScrSysCmdTable[34] = { /* 34 records {tag, argument count, method (filled by SlgEventScrInstSys_SInit), name, 0} */
     { 0x40000000, 1, { { 0, 0, 0 } }, "slgSysEndSlg", 0 },
     { 0x40010000, 0, { { 0, 0, 0 } }, "slgSysIsOpenSelectStartMenu", 0 },
     { 0x40020800, 10, { { 0, 0, 0 } }, "slgSysSelectStartPoint", 0 },
@@ -1622,81 +1622,81 @@ SlgCommand8017C100 lbl_80404398[34] = { /* 34 records {tag, argument count, meth
     { 0x40200000, 0, { { 0, 0, 0 } }, "slgSysStartEventBootCheck", 0 },
     { 0x7FFF0000, 0, { { 0, 0, 0 } }, 0, 0 },
 };
-void *SlgEventScrInstSys_vtbl[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())SlgEventScrInstSys_dtor), (void *)fn_8017E9C8, (void *)fn_8008CA08, (void *)fn_8009C750, (void *)fn_8009CB30, (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstSys_dtor_thunk, (void *)fn_8019A3D0, (void *)fn_800F0240 };
-void *lbl_80404780[0xA] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_8017E9E8), (void *)((void (*)())fn_8017E9DC), (void *)((void (*)())SlgEventScrInstSys_ctor), (void *)0x00000000, (void *)0x00000000, (void *)fn_8017EEB0, (void *)fn_8019A3D0, (void *)fn_800F0240 };
-static PtmfConst lbl_80404398_ptmf410 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C1C4 } };
-static PtmfConst lbl_80404398_ptmf41C = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C2BC } };
-static PtmfConst lbl_80404398_ptmf428 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C350 } };
-static PtmfConst lbl_80404398_ptmf434 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C3E4 } };
-static PtmfConst lbl_80404398_ptmf440 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C554 } };
-static PtmfConst lbl_80404398_ptmf44C = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C630 } };
-static PtmfConst lbl_80404398_ptmf458 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C7CC } };
-static PtmfConst lbl_80404398_ptmf464 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C928 } };
-static PtmfConst lbl_80404398_ptmf470 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CA90 } };
-static PtmfConst lbl_80404398_ptmf47C = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CB34 } };
-static PtmfConst lbl_80404398_ptmf488 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CD04 } };
-static PtmfConst lbl_80404398_ptmf494 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CDEC } };
-static PtmfConst lbl_80404398_ptmf4A0 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CFB0 } };
-static PtmfConst lbl_80404398_ptmf4AC = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D240 } };
-static PtmfConst lbl_80404398_ptmf4B8 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D334 } };
-static PtmfConst lbl_80404398_ptmf4C4 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D428 } };
-static PtmfConst lbl_80404398_ptmf4D0 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D4C0 } };
-static PtmfConst lbl_80404398_ptmf4DC = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D564 } };
-static PtmfConst lbl_80404398_ptmf4E8 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D6BC } };
-static PtmfConst lbl_80404398_ptmf4F4 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D814 } };
-static PtmfConst lbl_80404398_ptmf500 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D954 } };
-static PtmfConst lbl_80404398_ptmf50C = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017D9FC } };
-static PtmfConst lbl_80404398_ptmf518 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017DAA0 } };
-static PtmfConst lbl_80404398_ptmf524 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017CC28 } };
-static PtmfConst lbl_80404398_ptmf530 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017DB80 } };
-static PtmfConst lbl_80404398_ptmf53C = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017DC74 } };
-static PtmfConst lbl_80404398_ptmf548 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017DD8C } };
-static PtmfConst lbl_80404398_ptmf554 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017DFA0 } };
-static PtmfConst lbl_80404398_ptmf560 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E044 } };
-static PtmfConst lbl_80404398_ptmf56C = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E0D8 } };
+void *SlgEventScrInstSys_vtbl[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())SlgEventScrInstSys_dtor), (void *)SlgEventScrInstSys_Init, (void *)ScrInst_Slot10, (void *)ScrInst_LogCall, (void *)ScrInst_LogResult, (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstSys_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
+void *SlgEventScrInstSysSet_vtbl[0xA] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())SlgEventScrInstSysSet_dtor), (void *)((void (*)())SlgEventScrInstSysSet_GetCmdTable), (void *)((void (*)())SlgEventScrInstSysSet_Create), (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstSysSet_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
+static PtmfConst lbl_80404398_ptmf410 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysEndSlg } };
+static PtmfConst lbl_80404398_ptmf41C = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysIsOpenSelectStartMenu } };
+static PtmfConst lbl_80404398_ptmf428 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysSelectStartPoint } };
+static PtmfConst lbl_80404398_ptmf434 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysStartBattle } };
+static PtmfConst lbl_80404398_ptmf440 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysEndBattle } };
+static PtmfConst lbl_80404398_ptmf44C = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysExecEvent } };
+static PtmfConst lbl_80404398_ptmf458 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysStartEvent } };
+static PtmfConst lbl_80404398_ptmf464 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysEndEvent } };
+static PtmfConst lbl_80404398_ptmf470 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysIsEvent } };
+static PtmfConst lbl_80404398_ptmf47C = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysGetEventExecNum } };
+static PtmfConst lbl_80404398_ptmf488 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysCheckState } };
+static PtmfConst lbl_80404398_ptmf494 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysSwitchMemoryPattern } };
+static PtmfConst lbl_80404398_ptmf4A0 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysRealSwap } };
+static PtmfConst lbl_80404398_ptmf4AC = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysHotSwapGarden } };
+static PtmfConst lbl_80404398_ptmf4B8 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysHotSwapMap } };
+static PtmfConst lbl_80404398_ptmf4C4 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysHotSwapCollision } };
+static PtmfConst lbl_80404398_ptmf4D0 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysGetGlobalTurnNum } };
+static PtmfConst lbl_80404398_ptmf4DC = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysFadeOut } };
+static PtmfConst lbl_80404398_ptmf4E8 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysFadeIn } };
+static PtmfConst lbl_80404398_ptmf4F4 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysWaitTime } };
+static PtmfConst lbl_80404398_ptmf500 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysGarbageCollect } };
+static PtmfConst lbl_80404398_ptmf50C = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysGetBattleCategory } };
+static PtmfConst lbl_80404398_ptmf518 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysSetBattleCategory } };
+static PtmfConst lbl_80404398_ptmf524 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysAddEventExecNum } };
+static PtmfConst lbl_80404398_ptmf530 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysFlagGet } };
+static PtmfConst lbl_80404398_ptmf53C = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysFlagSet } };
+static PtmfConst lbl_80404398_ptmf548 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysPolyFade } };
+static PtmfConst lbl_80404398_ptmf554 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysGetFieldNo } };
+static PtmfConst lbl_80404398_ptmf560 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysDisableEventBoot } };
+static PtmfConst lbl_80404398_ptmf56C = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysContinue } };
 static PtmfConst lbl_80404398_ptmf578 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_Save } };
-static PtmfConst lbl_80404398_ptmf584 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E66C } };
-static PtmfConst lbl_80404398_ptmf590 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E810 } };
+static PtmfConst lbl_80404398_ptmf584 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysLoadUnitSysSuspendParam } };
+static PtmfConst lbl_80404398_ptmf590 = { { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys_slgSysStartEventBootCheck } };
 
-void fn_8017EA44(void) {
-    lbl_80404398[0].method.fn = lbl_80404398_ptmf410.fn;
-    lbl_80404398[1].method.fn = lbl_80404398_ptmf41C.fn;
-    lbl_80404398[2].method.fn = lbl_80404398_ptmf428.fn;
-    lbl_80404398[3].method.fn = lbl_80404398_ptmf434.fn;
-    lbl_80404398[4].method.fn = lbl_80404398_ptmf440.fn;
-    lbl_80404398[5].method.fn = lbl_80404398_ptmf44C.fn;
-    lbl_80404398[6].method.fn = lbl_80404398_ptmf458.fn;
-    lbl_80404398[7].method.fn = lbl_80404398_ptmf464.fn;
-    lbl_80404398[8].method.fn = lbl_80404398_ptmf470.fn;
-    lbl_80404398[9].method.fn = lbl_80404398_ptmf47C.fn;
-    lbl_80404398[10].method.fn = lbl_80404398_ptmf488.fn;
-    lbl_80404398[11].method.fn = lbl_80404398_ptmf494.fn;
-    lbl_80404398[12].method.fn = lbl_80404398_ptmf4A0.fn;
-    lbl_80404398[13].method.fn = lbl_80404398_ptmf4AC.fn;
-    lbl_80404398[14].method.fn = lbl_80404398_ptmf4B8.fn;
-    lbl_80404398[15].method.fn = lbl_80404398_ptmf4C4.fn;
-    lbl_80404398[16].method.fn = lbl_80404398_ptmf4D0.fn;
-    lbl_80404398[17].method.fn = lbl_80404398_ptmf4DC.fn;
-    lbl_80404398[18].method.fn = lbl_80404398_ptmf4E8.fn;
-    lbl_80404398[19].method.fn = lbl_80404398_ptmf4F4.fn;
-    lbl_80404398[20].method.fn = lbl_80404398_ptmf500.fn;
-    lbl_80404398[21].method.fn = lbl_80404398_ptmf50C.fn;
-    lbl_80404398[22].method.fn = lbl_80404398_ptmf518.fn;
-    lbl_80404398[23].method.fn = lbl_80404398_ptmf524.fn;
-    lbl_80404398[24].method.fn = lbl_80404398_ptmf530.fn;
-    lbl_80404398[25].method.fn = lbl_80404398_ptmf53C.fn;
-    lbl_80404398[26].method.fn = lbl_80404398_ptmf548.fn;
-    lbl_80404398[27].method.fn = lbl_80404398_ptmf554.fn;
-    lbl_80404398[28].method.fn = lbl_80404398_ptmf560.fn;
-    lbl_80404398[29].method.fn = lbl_80404398_ptmf56C.fn;
-    lbl_80404398[30].method.fn = lbl_80404398_ptmf578.fn;
-    lbl_80404398[31].method.fn = lbl_80404398_ptmf584.fn;
-    lbl_80404398[32].method.fn = lbl_80404398_ptmf590.fn;
+void SlgEventScrInstSys_SInit(void) {
+    SlgEventScrSysCmdTable[0].method.fn = lbl_80404398_ptmf410.fn;
+    SlgEventScrSysCmdTable[1].method.fn = lbl_80404398_ptmf41C.fn;
+    SlgEventScrSysCmdTable[2].method.fn = lbl_80404398_ptmf428.fn;
+    SlgEventScrSysCmdTable[3].method.fn = lbl_80404398_ptmf434.fn;
+    SlgEventScrSysCmdTable[4].method.fn = lbl_80404398_ptmf440.fn;
+    SlgEventScrSysCmdTable[5].method.fn = lbl_80404398_ptmf44C.fn;
+    SlgEventScrSysCmdTable[6].method.fn = lbl_80404398_ptmf458.fn;
+    SlgEventScrSysCmdTable[7].method.fn = lbl_80404398_ptmf464.fn;
+    SlgEventScrSysCmdTable[8].method.fn = lbl_80404398_ptmf470.fn;
+    SlgEventScrSysCmdTable[9].method.fn = lbl_80404398_ptmf47C.fn;
+    SlgEventScrSysCmdTable[10].method.fn = lbl_80404398_ptmf488.fn;
+    SlgEventScrSysCmdTable[11].method.fn = lbl_80404398_ptmf494.fn;
+    SlgEventScrSysCmdTable[12].method.fn = lbl_80404398_ptmf4A0.fn;
+    SlgEventScrSysCmdTable[13].method.fn = lbl_80404398_ptmf4AC.fn;
+    SlgEventScrSysCmdTable[14].method.fn = lbl_80404398_ptmf4B8.fn;
+    SlgEventScrSysCmdTable[15].method.fn = lbl_80404398_ptmf4C4.fn;
+    SlgEventScrSysCmdTable[16].method.fn = lbl_80404398_ptmf4D0.fn;
+    SlgEventScrSysCmdTable[17].method.fn = lbl_80404398_ptmf4DC.fn;
+    SlgEventScrSysCmdTable[18].method.fn = lbl_80404398_ptmf4E8.fn;
+    SlgEventScrSysCmdTable[19].method.fn = lbl_80404398_ptmf4F4.fn;
+    SlgEventScrSysCmdTable[20].method.fn = lbl_80404398_ptmf500.fn;
+    SlgEventScrSysCmdTable[21].method.fn = lbl_80404398_ptmf50C.fn;
+    SlgEventScrSysCmdTable[22].method.fn = lbl_80404398_ptmf518.fn;
+    SlgEventScrSysCmdTable[23].method.fn = lbl_80404398_ptmf524.fn;
+    SlgEventScrSysCmdTable[24].method.fn = lbl_80404398_ptmf530.fn;
+    SlgEventScrSysCmdTable[25].method.fn = lbl_80404398_ptmf53C.fn;
+    SlgEventScrSysCmdTable[26].method.fn = lbl_80404398_ptmf548.fn;
+    SlgEventScrSysCmdTable[27].method.fn = lbl_80404398_ptmf554.fn;
+    SlgEventScrSysCmdTable[28].method.fn = lbl_80404398_ptmf560.fn;
+    SlgEventScrSysCmdTable[29].method.fn = lbl_80404398_ptmf56C.fn;
+    SlgEventScrSysCmdTable[30].method.fn = lbl_80404398_ptmf578.fn;
+    SlgEventScrSysCmdTable[31].method.fn = lbl_80404398_ptmf584.fn;
+    SlgEventScrSysCmdTable[32].method.fn = lbl_80404398_ptmf590.fn;
 }
 
 /* ---- moved from auto/text_8017EEB0.c (functions 0x8017EEB0-0x8017EEC0: same original file) ---- */
-void fn_8017EEB0(s32 arg0) {
-    ((M2C_UNK (*)(s32))fn_8017E9E8)(arg0 - 4);
+void SlgEventScrInstSysSet_dtor_thunk(s32 arg0) {
+    ((M2C_UNK (*)(s32))SlgEventScrInstSysSet_dtor)(arg0 - 4);
 }
 
 void SlgEventScrInstSys_dtor_thunk(s32 arg0) {
@@ -1705,7 +1705,7 @@ void SlgEventScrInstSys_dtor_thunk(s32 arg0) {
 /* ---- end of moved functions (pragma state balanced) ---- */
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B313C)(void) = (void (*)(void))fn_8017EA44;
+__declspec(section ".ctors") static void (*const lbl_803B313C)(void) = (void (*)(void))SlgEventScrInstSys_SInit;
 #pragma force_active reset
 /* data (moved from auto_data/rodata_803C0250.c) */
 extern const Str803C1AC0 lbl_803C1AC0 = {

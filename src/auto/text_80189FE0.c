@@ -4,8 +4,8 @@
 #include "local/offsetof.h"
 
 #include "cls/SlgUnitStateBase.h"
-#include "cls/Obj80406808.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgFreeCursorUnit.h"
+#include "cls/SlgUnit.h"
 #include "cls/SlgFile.h"
 #include "cls/S801CBC9C.h"
 #include "cls/SlgMain.h"
@@ -22,7 +22,7 @@ typedef struct T8018A8E0_actorA { T8018A8E0_actorA_MEMBERS } T8018A8E0_actorA;
     s32 f18;
 typedef struct R_fn_800A6B60 { R_fn_800A6B60_MEMBERS } R_fn_800A6B60;
 /* Obj804053F0_f6C: object pointed to by SlgUnitStateAtkCoop.f6C (pointee struct, s52) */
-#include "cls/Obj803EC3F8.h"
+#include "cls/GnuMdlInfo.h"
 #include "cls/S801A67E0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
@@ -43,7 +43,7 @@ typedef union Vec4Bits8018 { f32 f[4]; u32 i[4]; } Vec4Bits8018;
     struct T_lbl_8056FFBC_f64 *f64; \
     u8 p68[0xB48]; \
     u32 fBB0; \
-    struct Obj80406E20 *fBB4; \
+    struct SlgUnit *fBB4; \
     u8 pBB8[0x23BC]; \
     s32 f2F74; \
     u8 p2F78[0x8]; \
@@ -103,7 +103,7 @@ typedef const void *Arg801CD344;
 s32 SlgMakeUnitResPath(Arg801CD344, s32);
 void *SlgFile_ctor(void *, void *, const char *, s32);
 s32 GnkGetBufferHeap(void);
-void fn_801CCE20(void *, s32, s32);
+void SlgFile_Read(void *, s32, s32);
 s32 fn_801CCFB4(void *, u32);
 void *IzMalloc(s32, s32);
 M2C_UNK IzMemCopy(s32, s32, s32);
@@ -111,8 +111,8 @@ void *GnuGro3_ctor(void *, void *, void *);
 s32 AbkNew(s32);
 void *AbkData_ctor(void *, void *);
 M2C_UNK AbkLoadResource(s32, s32, s32);
-void fn_800B43DC(void *, s32, void *);
-void fn_800B4614(void *, s32, void *);
+void GnuMdlInfo_AttachGro3(void *, s32, void *);
+void GnuMdlInfo_AttachData(void *, s32, void *);
 
 s32 SlgUnits_FindById(void *, s32);
 void *SlgUnit_AddAbk(void *, s32, s32, s32, s32);
@@ -136,35 +136,35 @@ extern SlgMain *gSlgMain;
 
 extern T_lbl_8056FF40 *gSlgPadSys;
 
-void fn_801A0DC8(s32,s32);
-void fn_801A30D0(void *);
-void fn_801AF97C(void *,s32);
-void fn_8019CE94(void *,f32,f32);
+void SlgSound_Stop(s32,s32);
+void SlgVoiceMan_StopAll(void *);
+void SlgUnitSys_FlushDamage(void *,s32);
+void SlgMain_StartFade(void *,f32,f32);
 void *ScrSystem_Get(void);
 
 s32 SlgUnit_IsAbkFinished(const void *, s32);
 
-s32 fn_80020690(s32,s32,s32);
-s32 fn_800B065C(s32);
-void *fn_800BE474(void *,u32);
+s32 AbkData_IsResourceReady(s32,s32,s32);
+s32 GnuGro3_IsReady(s32);
+void *GnuChunk_GetChild(void *,u32);
 void OSSleepTicks(s64);
 
 void *GnkTask_New(s32);
 
 static inline BOOL IsKind2To6(s32 kind) { BOOL r = 0; if (kind >= 2) { if (kind < 7) { r = 1; } } return r; }
-static inline BOOL Actor_IsOne(Obj80406808 *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==1; }
-static inline BOOL Actor_IsZero(Obj80406808 *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==0; }
+static inline BOOL Actor_IsOne(SlgFreeCursorUnit *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==1; }
+static inline BOOL Actor_IsZero(SlgFreeCursorUnit *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==0; }
 
-s32 fn_801B2D10(void *, s32);
+s32 SlgUnit_RemapResId(void *, s32);
 
-static inline void *Actor_SubResource(Obj80406808 *p, s32 id) {
-    Obj803EC3F8 *table;
-    Obj803EC3F8_entry *entry;
+static inline void *Actor_SubResource(SlgFreeCursorUnit *p, s32 id) {
+    GnuMdlInfo *table;
+    GnuMdlInfo_entry *entry;
     void *result;
     u32 index;
     if (!p->f21C) result = NULL;
     else {
-        index = fn_801B2D10(p, id);
+        index = SlgUnit_RemapResId(p, id);
         table = p->f21C;
         if (index >= table->f18->f8) entry = 0;
         else entry = &table->f1C[index];
@@ -175,14 +175,14 @@ static inline void *Actor_SubResource(Obj80406808 *p, s32 id) {
     }
     return result;
 }
-static inline void *Actor_PartRes(Obj80406808 *p, s32 id, u8 idx) {
-    Obj803EC3F8 *table;
-    Obj803EC3F8_entry *entry;
+static inline void *Actor_PartRes(SlgFreeCursorUnit *p, s32 id, u8 idx) {
+    GnuMdlInfo *table;
+    GnuMdlInfo_entry *entry;
     void *result;
     u32 index;
     if (!p->f21C) result = NULL;
     else {
-        index = fn_801B2D10(p, id);
+        index = SlgUnit_RemapResId(p, id);
         table = p->f21C;
         if (index >= table->f18->f8) entry = 0;
         else entry = &table->f1C[index];
@@ -201,10 +201,10 @@ M2C_UNK HyObject_SetFrame(s32, f32);
 M2C_UNK IzTask_Phase1Pre();
 void fn_801BFC14(s32);
 
-void fn_800B4568(void *, u32);
-void fn_800B469C(void *, u32);
+void GnuMdlInfo_DetachGro3(void *, u32);
+void GnuMdlInfo_DetachData(void *, u32);
 
-s32 fn_80188764(void);
+s32 SlgPadSys_IsInputEnabled(void);
 
 void IzMemSet(void *, s32, s32);
 
@@ -217,7 +217,7 @@ struct Quat {
     s32 v[4];
 };
 
-static inline BOOL Actor_fn_801C113C_Is1(Obj80406808 *arg0) {
+static inline BOOL Actor_fn_801C113C_Is1(SlgFreeCursorUnit *arg0) {
     s32 fn_801C113C(void *);
 
     return fn_801C113C(arg0) == 1;
@@ -225,19 +225,19 @@ static inline BOOL Actor_fn_801C113C_Is1(Obj80406808 *arg0) {
 
 #pragma cplusplus on
 
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
-extern "C" Ret801C8D28 fn_801C8D28(void *);
+extern "C" Ret801C8D28 SlgUnit_UpdateTransform(void *);
 
 extern "C" void IzMtx_CopyTranslate(void *,void *,void *);
 
 extern "C" void IzMtx_Concat(s32,s32,void *);
 
-extern "C" void fn_801CBE8C(void *);
-extern "C" M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
+extern "C" void SlgUnit_SaveTurnStartPos(void *);
+extern "C" M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
 
 typedef void ActorDeltaReturn;
-extern "C" ActorDeltaReturn fn_801C0774(Obj80406E20V *);
+extern "C" ActorDeltaReturn SlgUnit_ApplyDamage(Obj80406E20V *);
 extern "C" { static inline void ActorCommand951B4(Obj80406E20V *p,s32 command) { p->m8019A3D0(command); } }
 
 
@@ -289,7 +289,7 @@ struct StateHolder {
     StateObj state;
 };
 
-extern "C" void fn_801B4214(void *, s32);
+extern "C" void SlgUnit_ResumeAbk(void *, s32);
 
 extern "C" {
 static inline void LoaderSetState191A08(StateHolder *p,s32 state) { p->state.SetState(state); }
@@ -317,7 +317,7 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
     M2C_UNK SlgUnitStateBase_ctor();
     void *fn_8019F630(void *, s32);
     s32 fn_801C3EDC(void *, s32, void *);
-    s32 fn_801A23B4(s32, s32);
+    s32 SlgGetCooperationId(s32, s32);
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK ScrWriteFlag(s32, s32, void *);
     M2C_UNK IzFree(void *, M2C_UNK);
@@ -337,11 +337,11 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
     T_lbl_8056FFBC_f50 *stage2;
     R_fn_800A6B60 *obj;
     void *actor;
-    Obj80406E20 *sel;
+    SlgUnit *sel;
     T_VariantRelease_obj *released;
     Obj804053F0_f8C *actorB;
     Obj804053F0_f88 *actorA;
-    Obj80406808 *body;
+    SlgFreeCursorUnit *body;
     Obj804053F0_f6C *motion;
     s32 *list;
     u32 count;
@@ -377,7 +377,7 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
         actorB = arg0->f8C;
         kind = actorB->f94;
         if (IsKind2To6(kind)) {
-            result = fn_801A23B4(actorA->f94, actorB->f94);
+            result = SlgGetCooperationId(actorA->f94, actorB->f94);
             stage = gSlgWork->f50;
             if (result >= 0
                 && (u32) gSlgFlag->w[(arg0->f4C->f94 * 16) + 4]
@@ -414,14 +414,14 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
     body = arg0->f4C;
     motion = arg0->f6C;
     body->f3DC += (f32) (-motion->f0);
-    fn_801C0774((void *)arg0->f4C);
+    SlgUnit_ApplyDamage((void *)arg0->f4C);
     sel = fn_8019F630(&gSlgWork->f64, 0);
     motion = arg0->f6C; sel->f3DC += (f32) (-motion->f2);
 
-    fn_801C0774(((void *)sel));
+    SlgUnit_ApplyDamage(((void *)sel));
     fn_801BFED8(arg0->f4C,
                 (s16) (arg0->f70->f1A * arg0->f4C->f7E));
-    fn_801CBE8C(arg0->f4C);
+    SlgUnit_SaveTurnStartPos(arg0->f4C);
     last = arg0->f4C->f3B8;
     if (!lbl_8056FF6C) gSlgFlag->f3C = last;
 #pragma cplusplus on
@@ -431,33 +431,33 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
 #pragma pop
 
 void SlgUnitStateAtkCoop_Kill(void *arg0) {
-    void fn_8018A680(struct BattleSlots8018 *);
+    void SlgUnitStateAtkCoop_ReleaseResource(struct BattleSlots8018 *);
     
     
     R_fn_800A6B60 *obj;
 
-    fn_8018A680(arg0);
+    SlgUnitStateAtkCoop_ReleaseResource(arg0);
     obj = ScrSystem_Get();
     obj->f18 = (s32) (obj->f18 & 0xF10F7FFF);
     SlgUnitStateBase_Kill(arg0);
 }
 
 #pragma cplusplus on
-extern "C" void fn_8018A4A4(SlgUnitStateAtkCoop *arg0) {
+extern "C" void SlgUnitStateAtkCoop_Slot4C(SlgUnitStateAtkCoop *arg0) {
 extern SlgMain *gSlgMain;
 
 SlgUnitStateAtkCoop *p;
 s32 i;
-fn_801A0DC8(GetUnk9C()->f48,0x25);
-fn_801A0DC8(GetUnk9C()->f48,0x26);
-fn_801A0DC8(GetUnk9C()->f48,0x2F);
-fn_801A0DC8(GetUnk9C()->f48,0x2C);
-fn_801A0DC8(GetUnk9C()->f48,0x27);
-fn_801A30D0(gSlgMain?gSlgMain->fA8:0);
+SlgSound_Stop(GetUnk9C()->f48,0x25);
+SlgSound_Stop(GetUnk9C()->f48,0x26);
+SlgSound_Stop(GetUnk9C()->f48,0x2F);
+SlgSound_Stop(GetUnk9C()->f48,0x2C);
+SlgSound_Stop(GetUnk9C()->f48,0x27);
+SlgVoiceMan_StopAll(gSlgMain?gSlgMain->fA8:0);
 p=(SlgUnitStateAtkCoop *)((u8*)arg0);i=0;
-do {void *obj=p->f88;if(obj)fn_801B4214(obj,0x283C);i++;p = (SlgUnitStateAtkCoop *)&p->f4;}while(i<3);
-fn_801AF97C(gSlgMain?gSlgMain->f88:0,1);
-fn_8019CE94(gSlgMain,1.0f,0.0f);
+do {void *obj=p->f88;if(obj)SlgUnit_ResumeAbk(obj,0x283C);i++;p = (SlgUnitStateAtkCoop *)&p->f4;}while(i<3);
+SlgUnitSys_FlushDamage(gSlgMain?gSlgMain->f88:0,1);
+SlgMain_StartFade(gSlgMain,1.0f,0.0f);
 {
 Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0->f4C;
 vObj80406E20V->m8019A3D0(0x3C);
@@ -476,38 +476,38 @@ vObj80406E20V3->m8019A3D0(0xE);
 }
 }
 
-extern "C" s32 lbl_8056FFD0;
-extern "C" void fn_8018A820(SlgUnitStateAtkCoop *);
-extern "C" void fn_8018C740(SlgUnitStateAtkCoop *, s32);
-extern "C" M2C_UNK fn_801A2748(void *);
+extern "C" s32 gSlgVibration;
+extern "C" void SlgUnitStateAtkCoop_DeleteAbks(SlgUnitStateAtkCoop *);
+extern "C" void SlgUnitStateAtkCoop_WaitLoad(SlgUnitStateAtkCoop *, s32);
+extern "C" M2C_UNK SlgVibration_Stop(void *);
 extern "C" M2C_UNK IzFree(void *, M2C_UNK);
 
 /* SlgUnitStateAtkCoop's three combatant slots as arrays: resource (f7C), actor (f88), effect (f94) */
-typedef struct BattleSlots8018 { u8 p0[0x7C]; void *f7C[3]; Obj80406E20 *f88[3]; union { Obj803DFE00V *f94[3]; Obj80406F80_f94 *f94_o[3]; /* the same three objects, read as data */ }; } BattleSlots8018;
-extern "C" void fn_8018A680(BattleSlots8018 *arg0) {
+typedef struct BattleSlots8018 { u8 p0[0x7C]; void *f7C[3]; SlgUnit *f88[3]; union { Obj803DFE00V *f94[3]; Obj80406F80_f94 *f94_o[3]; /* the same three objects, read as data */ }; } BattleSlots8018;
+extern "C" void SlgUnitStateAtkCoop_ReleaseResource(BattleSlots8018 *arg0) {
     s32 var_r29;
-    Obj80406E20 *temp_r28; SlgUnitStateAtkCoop *obj = (SlgUnitStateAtkCoop *)arg0;
+    SlgUnit *temp_r28; SlgUnitStateAtkCoop *obj = (SlgUnitStateAtkCoop *)arg0;
 
-    fn_8018A820(obj);
+    SlgUnitStateAtkCoop_DeleteAbks(obj);
     {
         SlgMain *g = (SlgMain *)gSlgMain;
         s32 v = g ? ((s32)g->fB4) : 0;
         if (v) {
-            s32 q = lbl_8056FFD0;
+            s32 q = gSlgVibration;
             if (q) {
-                fn_801A2748((void *) q);
+                SlgVibration_Stop((void *) q);
             }
         }
     }
     switch (obj->f60) {
     case 2:
-        fn_8018C740(obj, 0);
+        SlgUnitStateAtkCoop_WaitLoad(obj, 0);
         break;
     case 5:
-        fn_8018C740(obj, 1);
+        SlgUnitStateAtkCoop_WaitLoad(obj, 1);
         break;
     case 8:
-        fn_8018C740(obj, 2);
+        SlgUnitStateAtkCoop_WaitLoad(obj, 2);
         break;
     }
     var_r29 = 0;
@@ -516,8 +516,8 @@ extern "C" void fn_8018A680(BattleSlots8018 *arg0) {
         if (temp_r28) {
             void *p21 = temp_r28->f21C;
             if (p21) {
-                fn_800B4568(p21, 3);
-                fn_800B469C(temp_r28->f21C, 3);
+                GnuMdlInfo_DetachGro3(p21, 3);
+                GnuMdlInfo_DetachData(temp_r28->f21C, 3);
             }
             {
                 DelObj *p228 = ((DelObj *)temp_r28->f228);
@@ -561,7 +561,7 @@ extern "C" void fn_8018A680(BattleSlots8018 *arg0) {
 }
 #pragma cplusplus reset
 
-void fn_8018A820(SlgUnitStateAtkCoop *arg0) {
+void SlgUnitStateAtkCoop_DeleteAbks(SlgUnitStateAtkCoop *arg0) {
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     s32 temp_r31;
     s32 temp_r31_2;
@@ -593,16 +593,16 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
     extern SlgMain *gSlgMain;
     extern T_lbl_8056FFBC *gSlgWork;
     void fn_801C04AC(void *, s32, s32);
-    void fn_801A5B18(void *, s32, s32, s32, s32, f32);
-    s32 fn_8018C2FC(SlgUnitStateAtkCoop *, s32);
-    s32 fn_8018C398(SlgUnitStateAtkCoop *, s32);
+    void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
+    s32 SlgUnitStateAtkCoop_OpenUnitFile(SlgUnitStateAtkCoop *, s32);
+    s32 SlgUnitStateAtkCoop_LoadResource(SlgUnitStateAtkCoop *, s32);
     s32 fn_8018C560(SlgUnitStateAtkCoop *, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, void *, s32, s32);
-    s32 fn_801A23B4(s32, s32);
+    s32 SlgGetCooperationId(s32, s32);
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK ScrWriteFlag(s32, s32, void *);
 
-    extern s32 lbl_8056FFD0;
+    extern s32 gSlgVibration;
     void *GnkNew(s32); void *HyObject_ctor(void *);
     M2C_UNK HyObject_SetModel(void *,s32); M2C_UNK HyObject_SetMotion(void *,s32);
     M2C_UNK HyObject_GetNodeMatrix(void *,void *,s32);
@@ -610,10 +610,10 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
     M2C_UNK IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
     S3_801AE0DC HyVecToAnglesV(void *);
     f32 fn_8018C6A8();
-    void fn_8018A820(SlgUnitStateAtkCoop *);
-    void fn_801B41DC(void *,s32);
+    void SlgUnitStateAtkCoop_DeleteAbks(SlgUnitStateAtkCoop *);
+    void SlgUnit_PauseAbk(void *,s32);
     void fn_801C0CC0();
-    void fn_801A2734(void *,s32,f32); void fn_801AFCEC(void *);
+    void SlgVibration_Request(void *,s32,f32); void SlgUnitSys_UnholdDamage(void *);
     f32 matBase[12], matEffect[12], matFinal[12], matAnim[12], matOffset[12];
     Variant b, a, d, c; BattleSlots8018 *self = (BattleSlots8018 *)arg0;
     struct {void **slot;} reference;
@@ -621,7 +621,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
     S3_801AE0DC angles;
     Vec4Bits8018 offset1,offset2,offset3;
     s32 i, index, ready;
-    void *actor, *linked, *transform; Obj803EC3F8_entry *entry; Obj803EC3F8_item *resource; void *effect;
+    void *actor, *linked, *transform; GnuMdlInfo_entry *entry; GnuMdlInfo_item *resource; void *effect;
     void *actor13;
     u8 *cursor;
     u8 *cursor2;
@@ -629,14 +629,14 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
     void *stage;
     s32 base, value, count, kind, idx3;
     s32 okv0,okv1,okv2,okv3; s32 ty0,ty1,ty2,ty3;
-    Obj80406808 *mgr; S801CBC9C *v; T8018A8E0_actorA *actorA; void *p; S801A67E0_f238_snd *snd; Obj804053F0_f90 *actorB; Obj804053F0_f90 *actorB2;
+    SlgFreeCursorUnit *mgr; S801CBC9C *v; T8018A8E0_actorA *actorA; void *p; S801A67E0_f238_snd *snd; Obj804053F0_f90 *actorB; Obj804053F0_f90 *actorB2;
     IzTask_Phase1Pre();
     if (arg0->f48 & 3) return;
-    if (gSlgPadSys == 0 || fn_80188764() == 0) kind=0;
+    if (gSlgPadSys == 0 || SlgPadSys_IsInputEnabled() == 0) kind=0;
     else kind = ((u64)gSlgPadSys->f84 & 0x200020ULL) > 0ULL;
     if (kind) {
-        fn_801A5B18(arg0->f8C, 2, 0, 0, 1, 0.0f);
-        if (arg0->f90) fn_801A5B18(arg0->f90, 2, 0, 0, 1, 0.0f);
+        SlgUnit_RequestState(arg0->f8C, 2, 0, 0, 1, 0.0f);
+        if (arg0->f90) SlgUnit_RequestState(arg0->f90, 2, 0, 0, 1, 0.0f);
         value = arg0->f4C->f3B8;
         if (!lbl_8056FF6C) gSlgFlag->f3C = value;
         fn_801C04AC(arg0->f4C, 0, 0);
@@ -648,16 +648,16 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         v = SlgUnit_AddAbk(arg0->f4C, gSlgWork->f64->f70, 0xE, 0x28A0, 0);
         if (v) v->f10C = 2;
         if (!(arg0->f48 & 0x11))
-            fn_801A0C20(GetUnk9C()->f48, 0x25, 0, 1, -1, 0.0f);
+            SlgSound_Play(GetUnk9C()->f48, 0x25, 0, 1, -1, 0.0f);
         arg0->f68 = 0.0f;
         Actor_v19(((void *)arg0));
         arg0->f60++;
     case 1:
-        if (!fn_8018C2FC(arg0, 0)) break;
+        if (!SlgUnitStateAtkCoop_OpenUnitFile(arg0, 0)) break;
         arg0->f60++;
     case 2:
         if (arg0->f64->f4 & 0x80000000) break;
-        if (!fn_8018C398(arg0, 0)) break;
+        if (!SlgUnitStateAtkCoop_LoadResource(arg0, 0)) break;
         if (arg0->f64) {
             LoaderDestroy191A08(arg0->f64);
             arg0->f64 = NULL;
@@ -674,17 +674,17 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         }
         SlgVoiceMan_Play((gSlgMain ? gSlgMain->fA8 : 0), snd->f0, 0, snd->f4);
         if (!(arg0->f48 & 0x11))
-            fn_801A0C20(GetUnk9C()->f48, 0x26, 0, 1, -1, 0.0f);
-        { Obj804053F0_f6C *cfg = arg0->f6C; fn_8019CE94(gSlgMain, cfg->f4, cfg->f8); }
+            SlgSound_Play(GetUnk9C()->f48, 0x26, 0, 1, -1, 0.0f);
+        { Obj804053F0_f6C *cfg = arg0->f6C; SlgMain_StartFade(gSlgMain, cfg->f4, cfg->f8); }
 
         arg0->f68 = 0.0f;
         arg0->f60++;
     case 4:
-        if (!fn_8018C2FC(arg0, 1)) break;
+        if (!SlgUnitStateAtkCoop_OpenUnitFile(arg0, 1)) break;
         arg0->f60++;
     case 5:
         if (arg0->f64->f4 & 0x80000000) break;
-        if (!fn_8018C398(arg0, 1)) break;
+        if (!SlgUnitStateAtkCoop_LoadResource(arg0, 1)) break;
         if (arg0->f64) {
             LoaderDestroy191A08(arg0->f64);
             arg0->f64 = NULL;
@@ -701,15 +701,15 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         }
         SlgVoiceMan_Play((gSlgMain ? gSlgMain->fA8 : 0), snd->f0, 0, snd->f4);
         if (!(arg0->f48 & 0x11))
-            fn_801A0C20(GetUnk9C()->f48, 0x26, 0, 1, -1, 0.0f);
+            SlgSound_Play(GetUnk9C()->f48, 0x26, 0, 1, -1, 0.0f);
         if (!arg0->f74) goto L_case10;
         arg0->f60++;
     case 7:
-        if (!fn_8018C2FC(arg0, 2)) break;
+        if (!SlgUnitStateAtkCoop_OpenUnitFile(arg0, 2)) break;
         arg0->f60++;
     case 8:
         if (arg0->f64->f4 & 0x80000000) break;
-        if (!fn_8018C398(arg0, 2)) break;
+        if (!SlgUnitStateAtkCoop_LoadResource(arg0, 2)) break;
         if (arg0->f64) {
             LoaderDestroy191A08(arg0->f64);
             arg0->f64 = NULL;
@@ -740,7 +740,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
             okv0=0; if ((ty0 = actorA->f94) >= 2 && ty0 < 7) okv0=1; if (okv0) {
                 actorB=arg0->f90;
                 okv1=0; if ((ty1 = actorB->f94) >= 2 && ty1 < 7) okv1=1; if (okv1) {
-                    kind9a = fn_801A23B4(actorA->f94, actorB->f94);
+                    kind9a = SlgGetCooperationId(actorA->f94, actorB->f94);
                     if (kind9a >= 0
                         && (u32) gSlgFlag->w[(s32)(((arg0->f4C)->f94 * 16) + 5)]
  < (u32) stage9->f188) {
@@ -759,7 +759,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
             okv2=0; if ((ty2 = actorA->f94) >= 2 && ty2 < 7) okv2=1; if (okv2) {
                 actorB2=arg0->f90;
                 okv3=0; if ((ty3 = actorB2->f94) >= 2 && ty3 < 7) okv3=1; if (okv3) {
-                    kind9b = fn_801A23B4(actorB2->f94, actorA->f94);
+                    kind9b = SlgGetCooperationId(actorB2->f94, actorA->f94);
                     if (kind9b >= 0
                         && (u32) gSlgFlag->w[(s32)(((arg0->f4C)->f94 * 16) + 5)]
  < (u32) stage9->f188) {
@@ -787,11 +787,11 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         snd=&arg0->f90->f238->f5CC;
         SlgVoiceMan_Play((gSlgMain ? gSlgMain->fA8 : 0), snd->f0, 0, snd->f4);
         if (!(arg0->f48 & 0x11))
-            fn_801A0C20(GetUnk9C()->f48, 0x25, 0, 1, -1, 0.0f);
+            SlgSound_Play(GetUnk9C()->f48, 0x25, 0, 1, -1, 0.0f);
         goto L_case11;
     }
     case 10:
-    L_case10: {Obj80406808 *mgr10;
+    L_case10: {SlgFreeCursorUnit *mgr10;
         arg0->f60 = 10;
         if (!(arg0->f4 & 1) && arg0->f68 >= 90.0f) {
             mgr10 = arg0->f4C;
@@ -805,13 +805,13 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
                 arg0->f4 |= 1;
             }
             if (!(arg0->f48 & 0x11))
-                fn_801A0C20(GetUnk9C()->f48, 0x2F, 0, 1, -1, 0.0f);
+                SlgSound_Play(GetUnk9C()->f48, 0x2F, 0, 1, -1, 0.0f);
         }
         if (arg0->f68 >= 110.0f) goto L_case12;
         break;
     }
     case 11:
-    L_case11: {Obj80406808 *mgr;
+    L_case11: {SlgFreeCursorUnit *mgr;
         arg0->f60 = 11;
         if (!(arg0->f4 & 1) && arg0->f68 >= 140.0f) {
             mgr = arg0->f4C;
@@ -825,21 +825,21 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
                 arg0->f4 |= 1;
             }
             if (!(arg0->f48 & 0x11))
-                fn_801A0C20(GetUnk9C()->f48, 0x2F, 0, 1, -1, 0.0f);
+                SlgSound_Play(GetUnk9C()->f48, 0x2F, 0, 1, -1, 0.0f);
         }
         if (!(arg0->f68 >= 140.0f)) break;
 
     }
     case 12:
     L_case12: {
-        Obj80406808 *mgr; Obj80406E20 *actor;
+        SlgFreeCursorUnit *mgr; SlgUnit *actor;
         BattleSlots8018 *cursor;
         s32 i, i2;
-        Obj80406E20 *actor2;
+        SlgUnit *actor2;
         s32 index;
-        Obj803EC3F8_item *resource; Obj80406808 *mgr3; Obj80406808 *actor3; Obj80406808 *linked; void *transform; Obj80406808 *mgr4; Obj80406808 *actor4; Obj80406808 *linked4; void *transform4;
+        GnuMdlInfo_item *resource; SlgFreeCursorUnit *mgr3; SlgFreeCursorUnit *actor3; SlgFreeCursorUnit *linked; void *transform; SlgFreeCursorUnit *mgr4; SlgFreeCursorUnit *actor4; SlgFreeCursorUnit *linked4; void *transform4;
         s32 ready;
-        Obj803EC3F8_entry *entry; S801CBC9C *effect;
+        GnuMdlInfo_entry *entry; S801CBC9C *effect;
         s32 ready2;
         S801CBC9C *effect2;
         arg0->f60=12;
@@ -866,8 +866,8 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         } else if(arg0->f68<165.0f) break;
         mgr=arg0->f4C;
         ActorCommand951B4(((void *)mgr),0x3B);
-        fn_8019CE94(gSlgMain,1.0f,0.0f);
-        fn_8018A820(arg0);
+        SlgMain_StartFade(gSlgMain,1.0f,0.0f);
+        SlgUnitStateAtkCoop_DeleteAbks(arg0);
         mgr=arg0->f4C;
         if(mgr->fA4&0x80000000) {
             ActorCommand951B4(((void *)mgr),0x10);
@@ -892,9 +892,9 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         for(i2=0;i2<3;i2++) {
             actor2=self->f88[i2];
             if(actor2) {
-                fn_801B41DC(actor2,0x283C);
+                SlgUnit_PauseAbk(actor2,0x283C);
                 if(i2==0) SlgUnit_CheckMdlNumber((s32)actor2,0x24,0,-1);
-                else fn_801A5B18(actor2,0x12,0,0,1,0.0f);
+                else SlgUnit_RequestState(actor2,0x12,0,0,1,0.0f);
                 if(Actor_IsOne(arg0->f4C)) {
                     p=GnkNew(0x150);if(p)p=HyObject_ctor(p);
                     self->f94[i2]=p;
@@ -902,9 +902,9 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
                         index=i2+(arg0->f74?3:0);
                         if (!actor2->f21C) resource = NULL;
                         else {
-                            Obj803EC3F8 *table;
+                            GnuMdlInfo *table;
                             u32 slot;
-                            slot = fn_801B2D10(actor2, 0x25);
+                            slot = SlgUnit_RemapResId(actor2, 0x25);
                             table = actor2->f21C;
                             if (slot >= table->f18->f8) entry = NULL;
                             else entry = &table->f1C[slot];
@@ -928,8 +928,8 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
             effect=SlgUnit_CreateAbkFromDesc(arg0->f4C,resource,0x28A3,1);
             if(effect) {
                 actor3=arg0->f4C;linked=actor3->f46C_p;
-                if(linked){fn_801C8D28(linked);transform=linked->f150;}
-                else {fn_801C8D28(actor3);transform=actor3->f150;}
+                if(linked){SlgUnit_UpdateTransform(linked);transform=linked->f150;}
+                else {SlgUnit_UpdateTransform(actor3);transform=actor3->f150;}
                 {f32 h=fn_8018C6A8(arg0);
                 offset1.i[0]=0;offset1.i[1]=0;offset1.i[2]=0;offset1.i[3]=0;offset1.f[1]=h;}
                 IzMtx_CopyTranslate(matEffect,transform,offset1.f);
@@ -938,21 +938,21 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
             }
             if(!(arg0->f48&0x11)) {
                 if(!gSlgWork->f2F74)
-                    fn_801A0C20(GetUnk9C()->f48,0x2C,0,1,-1,0.0f);
-                else fn_801A0C20(GetUnk9C()->f48,0x30,0,1,-1,0.0f);
+                    SlgSound_Play(GetUnk9C()->f48,0x2C,0,1,-1,0.0f);
+                else SlgSound_Play(GetUnk9C()->f48,0x30,0,1,-1,0.0f);
             }
         } else if(!(arg0->f48&0x11))
-            fn_801A0C20(GetUnk9C()->f48,0x27,0,1,-1,0.0f);
+            SlgSound_Play(GetUnk9C()->f48,0x27,0,1,-1,0.0f);
         mgr4=arg0->f4C;
         effect2=(S801CBC9C *)SlgUnit_CreateAbkFromDesc(arg0->f4C,Actor_SubResource(mgr4,0x25),0x28A3,0); effect2 = (S801CBC9C *)((u8 *)(u32)effect2); /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
         p=(void*)(gSlgMain ? gSlgMain->fB4 : 0);
         ready2=gSlgWork->f2F74==0;
-        if(p && lbl_8056FFD0) fn_801A2734((void*)lbl_8056FFD0,0x5E,30.0f);
+        if(p && gSlgVibration) SlgVibration_Request((void*)gSlgVibration,0x5E,30.0f);
         if(effect2 && Actor_IsOne(arg0->f4C)) {
             actor4=arg0->f4C;linked4=actor4->f46C_p;
-            if(linked4){fn_801C8D28(linked4);transform4=linked4->f150;}
+            if(linked4){SlgUnit_UpdateTransform(linked4);transform4=linked4->f150;}
 
-            else {fn_801C8D28(actor4);transform4=actor4->f150;}
+            else {SlgUnit_UpdateTransform(actor4);transform4=actor4->f150;}
             {f32 h=fn_8018C6A8(arg0);
             offset2.i[0]=0;offset2.i[1]=0;offset2.i[2]=0;offset2.i[3]=0;offset2.f[1]=h;}
             IzMtx_CopyTranslate(matFinal,transform4,offset2.f);
@@ -962,27 +962,27 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
 #pragma cplusplus on
                 ((ClipObj*)(effect2->f14))->v03(0x58,1);
 #pragma cplusplus reset
-                if(lbl_8056FFD0)fn_801A2734((void*)lbl_8056FFD0,0x5E,70.0f);
+                if(gSlgVibration)SlgVibration_Request((void*)gSlgVibration,0x5E,70.0f);
             } else {
 #pragma cplusplus on
                 ((ClipObj*)(effect2->f14))->v03(0x63,1);
 #pragma cplusplus reset
-                if(lbl_8056FFD0)fn_801A2734((void*)lbl_8056FFD0,0x5E,92.0f);
+                if(gSlgVibration)SlgVibration_Request((void*)gSlgVibration,0x5E,92.0f);
             }
         }
-        fn_801AFCEC((gSlgMain ? gSlgMain->f88 : 0));
+        SlgUnitSys_UnholdDamage((gSlgMain ? gSlgMain->f88 : 0));
         arg0->f68=0.0f;
         arg0->f60++;
     }
-    case 13: {void *transform;Obj80406E20 *p;BattleSlots8018 *cursor13;Obj80406808 *linked;s32 i13;Obj80406E20 *actor13;u32 flags;
+    case 13: {void *transform;SlgUnit *p;BattleSlots8018 *cursor13;SlgFreeCursorUnit *linked;s32 i13;SlgUnit *actor13;u32 flags;
         if(Actor_IsOne(arg0->f4C)) {
             for(cursor13=self,i13=0;i13<3;i13++,cursor13 = (BattleSlots8018 *)&cursor13->p0[4]) {
                 actor13=cursor13->f88[0];
                 if(actor13 && cursor13->f94_o[0]) {
                     HyObject_GetNodeMatrix(cursor13->f94_o[0],matAnim,0);
                     p=gSlgWork->fBB4;linked=p->f46C;
-                    if(linked){fn_801C8D28(linked);transform=linked->f150;}
-                    else{fn_801C8D28(p);transform=p->f150;}
+                    if(linked){SlgUnit_UpdateTransform(linked);transform=linked->f150;}
+                    else{SlgUnit_UpdateTransform(p);transform=p->f150;}
                     {f32 h=fn_8018C6A8(arg0);
                     offset3.i[0]=0;offset3.i[1]=0;offset3.i[2]=0;offset3.i[3]=0;offset3.f[1]=h;}
                     IzMtx_CopyTranslate(matOffset,transform,offset3.f);
@@ -994,13 +994,13 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
             if(gSlgWork->f2F74==1 && !(arg0->f48&0x11)) {
                 flags=arg0->f4;
                 if(!(flags&8) && arg0->f68>=30.0f) {
-                    fn_801A0C20(GetUnk9C()->f48,0x31,0,1,-1,0.0f);
+                    SlgSound_Play(GetUnk9C()->f48,0x31,0,1,-1,0.0f);
                     arg0->f4|=8;
                 } else if(!(flags&16) && arg0->f68>=60.0f) {
-                    fn_801A0C20(GetUnk9C()->f48,0x32,0,1,-1,0.0f);
+                    SlgSound_Play(GetUnk9C()->f48,0x32,0,1,-1,0.0f);
                     arg0->f4|=16;
                 } else if(!(flags&32) && arg0->f68>=91.0f) {
-                    fn_801A0C20(GetUnk9C()->f48,0x33,0,1,-1,0.0f);
+                    SlgSound_Play(GetUnk9C()->f48,0x33,0,1,-1,0.0f);
                     arg0->f4|=32;
                 }
             }
@@ -1013,10 +1013,10 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         }
         if(!SlgUnit_IsAbkFinished(arg0->f4C,0x28A3))break;
         fn_801C0CC0(arg0->f8C);
-        fn_801A5B18(arg0->f8C,2,0,0,1,0.0f);
+        SlgUnit_RequestState(arg0->f8C,2,0,0,1,0.0f);
         if(arg0->f90) {
             fn_801C0CC0(arg0->f90);
-            fn_801A5B18(arg0->f90,2,0,0,1,0.0f);
+            SlgUnit_RequestState(arg0->f90,2,0,0,1,0.0f);
         }
         value=arg0->f4C->f3B8;
         if(!lbl_8056FF6C)gSlgFlag->f3C=value;
@@ -1073,8 +1073,8 @@ arg0->f68+=elapsed;
 extern const f32 lbl_80573388[2];
 const f32 lbl_80573388[2] = {40.0f, 73.0f};
 
-void fn_8018C1BC(SlgUnitStateAtkCoop *arg0) {
-void *fn_801AF724(s32,s32,s32,s32,s32,f32,f32,f32);
+void SlgUnitStateAtkCoop_Slot54(SlgUnitStateAtkCoop *arg0) {
+void *SlgUnitSys_AddDamage(s32,s32,s32,s32,s32,f32,f32,f32);
 f32 fn_801AFD10(s32,void *,void *,s32,s32,s32);
 f32 IzVecDistance(void *,void *);
 extern SlgMain *gSlgMain;
@@ -1101,17 +1101,17 @@ scale=0.04f;
 for(i=0;i<count;list++,i++) {
 actor=*list;
 distance=scale*IzVecDistance(&pos,&actor->fBC)+base;
-fn_801AF724(obj,arg0->f4C->f90,actor->f90,1,1,distance,fn_801AFD10(obj,arg0->f4C,actor,5,0,1),0.0f);
+SlgUnitSys_AddDamage(obj,arg0->f4C->f90,actor->f90,1,1,distance,fn_801AFD10(obj,arg0->f4C,actor,5,0,1),0.0f);
 }
 }
 }
 }
-s32 fn_8018C2FC(SlgUnitStateAtkCoop *arg0, s32 arg1);
-s32 fn_8018C2FC(SlgUnitStateAtkCoop *arg0, s32 arg1) {
+s32 SlgUnitStateAtkCoop_OpenUnitFile(SlgUnitStateAtkCoop *arg0, s32 arg1);
+s32 SlgUnitStateAtkCoop_OpenUnitFile(SlgUnitStateAtkCoop *arg0, s32 arg1) {
     s32 GnkGetBufferHeap();
     void *GnkTask_New(s32);
     void *SlgFile_ctor(void *, void *, const char *, s32);
-    void fn_801CCE20(void *, s32, s32);
+    void SlgFile_Read(void *, s32, s32);
     s32 SlgMakeUnitResPath();
     extern const char lbl_803C2210[];
     s32 temp_r31;
@@ -1126,13 +1126,13 @@ s32 fn_8018C2FC(SlgUnitStateAtkCoop *arg0, s32 arg1) {
     if (var_r3 == NULL) {
         return 0;
     }
-    fn_801CCE20(arg0->f64, GnkGetBufferHeap(), 0);
+    SlgFile_Read(arg0->f64, GnkGetBufferHeap(), 0);
     return 1;
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-s32 fn_8018C398(SlgUnitStateAtkCoop *arg0, s32 arg1);
-s32 fn_8018C398(SlgUnitStateAtkCoop *arg0, s32 arg1) {
+s32 SlgUnitStateAtkCoop_LoadResource(SlgUnitStateAtkCoop *arg0, s32 arg1);
+s32 SlgUnitStateAtkCoop_LoadResource(SlgUnitStateAtkCoop *arg0, s32 arg1) {
 s32 fn_801CCFB4(void *,u32);
 void *IzMalloc(s32,s32);
 M2C_UNK IzMemCopy(s32,s32,s32);
@@ -1141,13 +1141,13 @@ void *GnuGro3_ctor(void *,void *,void *);
 s32 AbkNew(s32);
 void *AbkData_ctor(void *,void *);
 M2C_UNK AbkLoadResource(s32,s32,s32);
-void fn_800B43DC(void *,s32,void *);
-void fn_800B4614(void *,s32,void *);
+void GnuMdlInfo_AttachGro3(void *,s32,void *);
+void GnuMdlInfo_AttachData(void *,s32,void *);
 s32 size;
 BattleSlots8018 *slot;
 void *p;
 s32 offset;
-Obj80406E20 *obj;
+SlgUnit *obj;
 void *handle;
 s32 ready;
 offset=arg1*4;
@@ -1155,11 +1155,11 @@ obj=arg0->f88_a[arg1];
 ready=0;
 handle=(void *)arg0->f64->f3C;
 if(obj->f228) {
-if(!fn_800B065C(obj->f228)) return 0;
+if(!GnuGro3_IsReady(obj->f228)) return 0;
 ready=1;
 }
 if(obj->f234) {
-if(!fn_80020690(obj->f234,(s32)fn_800BE474(handle,3),0)) return 0;
+if(!AbkData_IsResourceReady(obj->f234,(s32)GnuChunk_GetChild(handle,3),0)) return 0;
 ready=1;
 }
 if(ready) return 1;
@@ -1171,31 +1171,31 @@ slot->f7C[0]=p;
 if(!p) return 0;
 IzMemCopy((s32)p,(s32)handle,size);
 p=GnkNew(0x7C);
-if(p) p=GnuGro3_ctor(p,fn_800BE474(slot->f7C[0],0),fn_800BE474(handle,2));
+if(p) p=GnuGro3_ctor(p,GnuChunk_GetChild(slot->f7C[0],0),GnuChunk_GetChild(handle,2));
 obj->f228=(s32)p;
 if(!p) return 0;
 p=(void *)AbkNew(0x3C);
-if(p) p=AbkData_ctor(p,fn_800BE474(slot->f7C[0],1));
+if(p) p=AbkData_ctor(p,GnuChunk_GetChild(slot->f7C[0],1));
 obj->f234=(s32)p;
 if(!p) return 0;
-AbkLoadResource(obj->f234,(s32)fn_800BE474(handle,3),0);
-fn_800B43DC(obj->f21C,3,((void *)obj->f228));
-fn_800B4614(obj->f21C,3,((void *)obj->f234));
+AbkLoadResource(obj->f234,(s32)GnuChunk_GetChild(handle,3),0);
+GnuMdlInfo_AttachGro3(obj->f21C,3,((void *)obj->f228));
+GnuMdlInfo_AttachData(obj->f21C,3,((void *)obj->f234));
 return 0;
 }
 #pragma global_optimizer reset
 
 #pragma cplusplus on
 extern "C" s32 fn_8018C560(SlgUnitStateAtkCoop *arg0,s32 arg1) {
-s32 fn_801B2D10(void *,s32);
+s32 SlgUnit_RemapResId(void *,s32);
 void *SlgUnit_CreateAbkFromDesc(void *,void *,s32,s32);
-Obj80406E20 *obj =arg0->f88_a[arg1];
-Obj803EC3F8_entry *entry; S801CBC9C *p; Obj803EC3F8 *data;
+SlgUnit *obj =arg0->f88_a[arg1];
+GnuMdlInfo_entry *entry; S801CBC9C *p; GnuMdlInfo *data;
 u32 index;
 s32 resource;
 if(!obj->f21C) resource=0;
 else {
-index=fn_801B2D10(obj,0x23);
+index=SlgUnit_RemapResId(obj,0x23);
 data=obj->f21C;
 if(index>=data->f18->f8) entry=0;
 else entry=&data->f1C[index];
@@ -1229,11 +1229,11 @@ return 1;
 f32 fn_8018C6A8(void);
 f32 fn_8018C6A8(void) {
     s32 fn_801C113C(void *);
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     s32 fn_801CC724(s32);
     extern T_lbl_8056FFBC *gSlgWork;
 
-    Obj80406E20 *temp_r31;
+    SlgUnit *temp_r31;
     s32 check;
 
     temp_r31 = gSlgWork->fBB4;
@@ -1241,7 +1241,7 @@ f32 fn_8018C6A8(void) {
     if (check) {
         return 0.0f;
     }
-    check = fn_801CC084(temp_r31->f94) == 3;
+    check = SlgGetCharCategory(temp_r31->f94) == 3;
     if (check) {
         switch (fn_801CC724(temp_r31->f94)) {
         case 1:
@@ -1255,12 +1255,12 @@ f32 fn_8018C6A8(void) {
     return -520.0f;
 }
 
-void fn_8018C740(SlgUnitStateAtkCoop *arg0, s32 arg1) {
- s32 fn_80020690(s32,s32,s32);
- s32 fn_800B065C(s32);
- void *fn_800BE474(void *,u32);
+void SlgUnitStateAtkCoop_WaitLoad(SlgUnitStateAtkCoop *arg0, s32 arg1) {
+ s32 AbkData_IsResourceReady(s32,s32,s32);
+ s32 GnuGro3_IsReady(s32);
+ void *GnuChunk_GetChild(void *,u32);
  void OSSleepTicks(s64);
- Obj80406E20 *p = arg0->f88_a[arg1];
+ SlgUnit *p = arg0->f88_a[arg1];
  SlgFile *q;
  void *handle;
  if(p) {
@@ -1268,10 +1268,10 @@ void fn_8018C740(SlgUnitStateAtkCoop *arg0, s32 arg1) {
  if(!(q->f4&0x80000000)) {
  handle=q->f3C_p;
  if(p->f228)
- while(!fn_800B065C(p->f228))
+ while(!GnuGro3_IsReady(p->f228))
  OSSleepTicks(((s64)5*((*(u32 *)0x800000F8/4)/125000))/8);
  if(p->f234)
- while(!fn_80020690(p->f234,(s32)fn_800BE474(handle,3),0))
+ while(!AbkData_IsResourceReady(p->f234,(s32)GnuChunk_GetChild(handle,3),0))
  OSSleepTicks(((s64)5*((*(u32 *)0x800000F8/4)/125000))/8);
  }
  }
@@ -1299,33 +1299,33 @@ void SlgUnitStateAtkCoop_dtor_thunk(s32 arg0, s32 arg1) {
     SlgUnitStateAtkCoop_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
-void fn_801B41DC(void *arg0, s32 arg1);
+void SlgUnit_PauseAbk(void *arg0, s32 arg1);
 
 void fn_801C04AC(void *arg0, s32 arg1, s32 arg2);
 
 M2C_UNK SlgUnitStateBase_ctor();
 
-void fn_801A5B18(void *, s32, s32, s32, s32, f32);
+void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 void * fn_8019F630(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
 
-s32 fn_801A23B4(s32 arg0, s32 arg1);
+s32 SlgGetCooperationId(s32 arg0, s32 arg1);
 
-void fn_801A2734(void *arg0, s32 arg1, f32 farg0);
+void SlgVibration_Request(void *arg0, s32 arg1, f32 farg0);
 
 void *HyObject_ctor(void *);
 M2C_UNK HyObject_SetModel(void *, s32);
 M2C_UNK HyObject_SetMotion(void *, s32);
 
-void * fn_801AF724(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1, f32 farg2);
+void * SlgUnitSys_AddDamage(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1, f32 farg2);
 
-void fn_801AFCEC(void *arg0);
+void SlgUnitSys_UnholdDamage(void *arg0);
 
 f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
 
@@ -1347,16 +1347,16 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 
-extern void fn_800F0240();
+extern void SlgMsgNode_OnMessage();
 
-extern void fn_800F02DC();
+extern void SlgUnitStateBase_CanChangeState();
 void *SlgUnitStateAtkCoop_vtbl[22] = {
     0, 0, &SlgUnitStateAtkCoop_dtor, &SlgUnitStateAtkCoop_Phase1Pre,
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateAtkCoop_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateAtkCoop_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateAtkCoop_Kill, 0, 0,
-    &SlgUnitStateAtkCoop_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_8018A4A4,
-    &fn_800F02DC, &fn_8018C1BC
+    &SlgUnitStateAtkCoop_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgUnitStateAtkCoop_Slot4C,
+    &SlgUnitStateBase_CanChangeState, &SlgUnitStateAtkCoop_Slot54
 };
 
 /* data (moved from auto_data/rodata_803C0250.c) */

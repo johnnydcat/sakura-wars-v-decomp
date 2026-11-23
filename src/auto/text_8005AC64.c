@@ -103,7 +103,7 @@ extern void *AbkAction8_vtbl[16];
 
 M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
@@ -155,7 +155,7 @@ s32 fn_80022D84(void *arg0);
 
 f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
-f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
+f32 AbkCalcEase(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
 void AbkAction_AddParam(void);
 
@@ -175,7 +175,7 @@ typedef struct T_fn_8005AC64_arg0 {
 M2C_UNK AbkAction8_ctor(AbkAction8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {    T_fn_8005AC64_arg0 *arg0_s;
 
     void *AbkAction_ctor();
-    s32 fn_8005B1CC(AbkAction8 *, f32);
+    s32 AbkAction8_LoadKey(AbkAction8 *, f32);
     
     u32 raw;
 
@@ -195,7 +195,7 @@ M2C_UNK AbkAction8_ctor(AbkAction8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3
     arg0->f70 = 0.0f;
     arg0->f68 = (struct T_Obj803E6CF8_68 *)0;
     arg0->f60 = 1;
-    fn_8005B1CC(arg0, 0.0f);
+    AbkAction8_LoadKey(arg0, 0.0f);
     return (M2C_UNK) arg0;
 }
 
@@ -273,8 +273,8 @@ void AbkAction8_CalcEnter(AbkAction8 *arg0) {
 typedef const Vec4_8003EB0C Arg8005B4CC;
 
 void AbkAction8_CalcUpdate(AbkAction8 *arg0,s32 arg1,f32 dt) {
-s32 fn_8005B1CC(AbkAction8 *, f32);
-f32 fn_800232F0(void *,s32,s32,f32,f32,f32);
+s32 AbkAction8_LoadKey(AbkAction8 *, f32);
+f32 AbkCalcEase(void *,s32,s32,f32,f32,f32);
 M2C_UNK IzVec_Lerp();
 void fn_8005B3FC(AbkAction8 *, T_fn_8005B3FC_arg1 *, M2C_UNK *, T_fn_8005B3FC_arg3 *);
 void fn_8005B4CC(AbkAction8 *, Vec4_8003EB0C *, s32, Arg8005B4CC *);
@@ -302,7 +302,7 @@ arg0->f70-=arg0->f6C;
 raw=**(u32**)(void*)arg0->f2C;
 if(arg0->f64==ABDA_SWAP32(raw)-1) arg0->f64=0;
 else arg0->f64++;
-changed|=((s32 (*)(void *))fn_8005B1CC)(arg0);
+changed|=((s32 (*)(void *))AbkAction8_LoadKey)(arg0);
 if(initial==arg0->f64 && !changed) {
 arg0->f0|=0x40000000;
 return;
@@ -325,7 +325,7 @@ mode=arg0->f68->f18;
 v2=rawf; index=__lwbrx(&v2,0); u2=index; t2=*(f32*)&u2;
 v1=rawf; u1=__lwbrx(&v1,0); t1=*(f32*)&u1;
 raw=arg0->f68->fC;
-fn_800232F0(arg0,ABDA_SWAP32(raw),ABDA_SWAP32(mode),t1-arg0->f6C,t2,t3);
+AbkCalcEase(arg0,ABDA_SWAP32(raw),ABDA_SWAP32(mode),t1-arg0->f6C,t2,t3);
 IzVec_Lerp(&arg0->f30,&a,&b);
 }
 }
@@ -356,8 +356,8 @@ void AbkAction8_CalcPost(AbkAction8 *arg0, s32 arg1) {
     }
 }
 
-s32 fn_8005B1CC(AbkAction8 *arg0, f32 arg1);
-s32 fn_8005B1CC(AbkAction8 *arg0, f32 arg1) {
+s32 AbkAction8_LoadKey(AbkAction8 *arg0, f32 arg1);
+s32 AbkAction8_LoadKey(AbkAction8 *arg0, f32 arg1) {
 
     Obj803E6CF8_f2C *data;
     Obj803E6CF8_f2C_f0 *header;
@@ -398,7 +398,7 @@ s32 fn_8005B1CC(AbkAction8 *arg0, f32 arg1) {
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void AbkAction8_OnMessage(AbkAction8 *arg0, s32 arg1, s32 arg2) {
-    s32 fn_8005B1CC(AbkAction8 *, f32);
+    s32 AbkAction8_LoadKey(AbkAction8 *, f32);
     u32 n;
     u32 raw;
 
@@ -417,7 +417,7 @@ void AbkAction8_OnMessage(AbkAction8 *arg0, s32 arg1, s32 arg2) {
         arg0->f54 = arg0->f34;
         arg0->f58 = arg0->f38;
         arg0->f5C = arg0->f3C;
-        ((void (*)(void *))fn_8005B1CC)(arg0);
+        ((void (*)(void *))AbkAction8_LoadKey)(arg0);
         return;
     case 1:
         if (arg2 < 0) {
@@ -432,7 +432,7 @@ void AbkAction8_OnMessage(AbkAction8 *arg0, s32 arg1, s32 arg2) {
         arg0->f54 = arg0->f34;
         arg0->f58 = arg0->f38;
         arg0->f5C = arg0->f3C;
-        ((void (*)(void *))fn_8005B1CC)(arg0);
+        ((void (*)(void *))AbkAction8_LoadKey)(arg0);
         return;
     }
 }

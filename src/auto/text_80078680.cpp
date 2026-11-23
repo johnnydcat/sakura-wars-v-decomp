@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/MrsUnit.h"
 #include "cls/GnuParts.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct MrsLayer_fA4 MrsLayer_fA4;
@@ -58,7 +58,7 @@ void *MrsLayer_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)Mr
 void *MrsLayer_ctor(MrsLayer *arg0, s32 arg1, s32 arg2) {
     M2C_UNK MrsUnit_ctor(void *, s32, s32);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
-    void fn_80078818(MrsLayer *);
+    void MrsLayer_Clear(MrsLayer *);
     void *GnkNew(s32);
     void *GnuParts_ctor(void *);
 
@@ -69,7 +69,7 @@ void *MrsLayer_ctor(MrsLayer *arg0, s32 arg1, s32 arg2) {
     arg0->f10 = ((u8 *)MrsLayer_vtbl);
     arg0->f0 = 0x52594C4D;
     MrsUnit_AddCommandTable(arg0, MrsLayer_CommandTable);
-    fn_80078818(arg0);
+    MrsLayer_Clear(arg0);
     arg0->f94 = 0;
     arg0->f9C = 0xFF;
     arg0->f98 = 1;
@@ -87,24 +87,24 @@ void *MrsLayer_ctor(MrsLayer *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void fn_80078750(MrsLayer *arg0, s32 arg1) {
-    s32 fn_800787D8(MrsLayer *);
-    u32 fn_800787F8(MrsLayer *);
+void MrsLayer_SetSortKey(MrsLayer *arg0, s32 arg1) {
+    s32 MrsLayer_GetBlend(MrsLayer *);
+    u32 MrsLayer_GetPriority(MrsLayer *);
     s32 a;
     s32 b;
     s32 c;
     MrsLayer_fA4 *self;
     GnuParts *obj;
 
-    a = fn_800787D8(arg0);
+    a = MrsLayer_GetBlend(arg0);
     self = (MrsLayer_fA4 *)arg0->fA4;
     b = self->fA8;
-    c = fn_800787F8(arg0);
+    c = MrsLayer_GetPriority(arg0);
     obj = (GnuParts *)arg0->fA8;
     obj->fE8 = (a << 13) | (b << 11) | (c << 7) | (arg1 << 2) | arg0->f98;
 }
 
-s32 fn_800787D8(MrsLayer *arg0) {
+s32 MrsLayer_GetBlend(MrsLayer *arg0) {
     s32 temp_r0;
     MrsLayer_fA4 *self;
 
@@ -116,7 +116,7 @@ s32 fn_800787D8(MrsLayer *arg0) {
     return temp_r0;
 }
 
-u32 fn_800787F8(MrsLayer *arg0) {
+u32 MrsLayer_GetPriority(MrsLayer *arg0) {
     u32 temp_r0;
     MrsLayer_fA4 *self;
 
@@ -128,21 +128,21 @@ u32 fn_800787F8(MrsLayer *arg0) {
     return temp_r0;
 }
 
-void fn_80078818(MrsLayer *arg0) {
+void MrsLayer_Clear(MrsLayer *arg0) {
     arg0->fAC = 0;
 }
 
-void fn_800788BC(void);
-M2C_UNK fn_8007BB70(void *, void *);
+void MrsLayer_Release(void);
+M2C_UNK MrsPlane_RemoveLayer(void *, void *);
 M2C_UNK MrsUnit_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
 
 void *MrsLayer_dtor(MrsLayer *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)MrsLayer_vtbl);
-        fn_800788BC();
+        MrsLayer_Release();
         delete ((Obj803DFE00V *)arg0->fA8);
-        fn_8007BB70(arg0->fA4, arg0);
+        MrsPlane_RemoveLayer(arg0->fA4, arg0);
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -151,7 +151,7 @@ void *MrsLayer_dtor(MrsLayer *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800788BC(void) {
+void MrsLayer_Release(void) {
 
 }
 
@@ -164,13 +164,13 @@ void MrsLayer_start(void *arg0) {
 }
 
 void MrsLayer_stop(MrsLayer *arg0) {
-    void fn_800788BC(void);
-    void fn_80078818(MrsLayer *);
+    void MrsLayer_Release(void);
+    void MrsLayer_Clear(MrsLayer *);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_800788BC();
-    fn_80078818(arg0);
+    MrsLayer_Release();
+    MrsLayer_Clear(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }

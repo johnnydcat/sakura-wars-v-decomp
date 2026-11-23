@@ -1,12 +1,12 @@
 #pragma readonly_strings on
 /* Functions from 0x8001E134 to 0x80022370, a part of text_8001E134.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 #include "cls/S80022A98.h"
 #include "cls/S80362C34.h"
-#include "cpp/Obj803DFE00.hpp"
-#include "cpp/Obj803E50C8.hpp"
-#include "cpp/Obj803E5180.hpp"
+#include "cpp/GnkTask.hpp"
+#include "cpp/AbkBase.hpp"
+#include "cpp/AbkAction.hpp"
 #include "cls/S80022C50.h"
 
 extern "C" {
@@ -32,7 +32,7 @@ typedef struct T80021654_ctx { T80021654_ctx_MEMBERS } T80021654_ctx;
     u8 p0[0xC]; \
     s32 *fC;
 typedef struct S_Apply_800222C8_8001E134 { S_Apply_800222C8_8001E134_MEMBERS } S_Apply_800222C8_8001E134;
-/* S8001ED08: first parameter of fn_8001ED08; merged: S8001ED38, S8001FEB8 */
+/* S8001ED08: first parameter of AbkData_HasChunk; merged: S8001ED38, S8001FEB8 */
 #define S8001ED08_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
@@ -220,7 +220,7 @@ s32 GnkNew(s32);
 
 extern T80021654_ctx *gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 extern void *AbkData_vtbl[];
 
@@ -292,7 +292,7 @@ void AbkDelete(void *);
 
 s32 IzHeap_Alloc(s32, s32, s32);
 
-void fn_80020A60(AbkObject *, s8, s8);
+void AbkObject_CreateBody(AbkObject *, s8, s8);
 
 s32 AbkSetupABDA(s32 arg0);
 
@@ -369,18 +369,18 @@ arg0->f34 = 0;
 
 void *AbkData_dtor(AbkData *arg0, s32 arg1) {
 void AbkDelete(void *);
-s32 fn_8001FDAC(AbkData *,u32,s32);
+s32 AbkData_UnbindResourceById(AbkData *,u32,s32);
 s32 fn_8001EADC(AbkData *,s32,s32);
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 u32 i;
 if(arg0) {
 arg0->f4=AbkData_vtbl;
-fn_8001FDAC(arg0,0,1);
-if(arg0->f1C_v) IzHeap_Free(lbl_8056FDA0,(s32)arg0->f1C_v,0);
-if(arg0->f20) IzHeap_Free(lbl_8056FDA0,(s32)arg0->f20,0);
-if(arg0->f24) IzHeap_Free(lbl_8056FDA0,(s32)arg0->f24,0);
-if(arg0->f28) IzHeap_Free(lbl_8056FDA0,(s32)arg0->f28,0);
-if(arg0->f2C) IzHeap_Free(lbl_8056FDA0,(s32)arg0->f2C,0);
+AbkData_UnbindResourceById(arg0,0,1);
+if(arg0->f1C_v) IzHeap_Free(gAbkWorkHeap,(s32)arg0->f1C_v,0);
+if(arg0->f20) IzHeap_Free(gAbkWorkHeap,(s32)arg0->f20,0);
+if(arg0->f24) IzHeap_Free(gAbkWorkHeap,(s32)arg0->f24,0);
+if(arg0->f28) IzHeap_Free(gAbkWorkHeap,(s32)arg0->f28,0);
+if(arg0->f2C) IzHeap_Free(gAbkWorkHeap,(s32)arg0->f2C,0);
 for(i=0;i<AbkGetABDAChunkCount((AbkData *)arg0->f8);i++) {
 s32 p=AbkGetABDASubChunk(arg0->f8,i);
 arg0->fC= (Obj803E5148_fC *)(p);
@@ -393,28 +393,28 @@ return arg0;
 }
 
 void AbkData_BindResources(void *arg0, s32 *res, s32 index, s32 arg3) {
-    typedef struct { u32 flags; u8 pad[0x18]; Obj803DFE00 **objs; s32 *types; s32 *extra; u8 pad2[4]; u8 *marks; u8 pad3[8]; s32 state; } ResSet;
+    typedef struct { u32 flags; u8 pad[0x18]; GnkTask **objs; s32 *types; s32 *extra; u8 pad2[4]; u8 *marks; u8 pad3[8]; s32 state; } ResSet;
     s32 GnkNew(s32);
-    u32 fn_8037EF34(u32);
-    Obj803DFE00 *HyModel_ctor(void *, s32 *);
-    Obj803DFE00 *HyMotion_ctor(void *, s32 *);
-    Obj803DFE00 *HyMorphMotion_ctor(void *, s32 *);
-    Obj803DFE00 *HyTexture_ctor(void *, s32 *, s32);
-    Obj803DFE00 *HySprite_ctor(void *, s32 *);
-    Obj803DFE00 *HyCamera_ctor3(void *, s32 *);
-    Obj803DFE00 *HyCameraMotion_ctor(void *, s32 *);
-    Obj803DFE00 *HyLight_ctor2(void *, s32 *, s32);
-    Obj803DFE00 *HyLightMotion_ctor(void *, s32 *);
-    Obj803DFE00 *HyScreen_ctor2(void *, s32 *);
-    Obj803DFE00 *HyScreenMotion_ctor(void *, s32 *);
-    Obj803DFE00 *obj;
+    u32 IzFourCC(u32);
+    GnkTask *HyModel_ctor(void *, s32 *);
+    GnkTask *HyMotion_ctor(void *, s32 *);
+    GnkTask *HyMorphMotion_ctor(void *, s32 *);
+    GnkTask *HyTexture_ctor(void *, s32 *, s32);
+    GnkTask *HySprite_ctor(void *, s32 *);
+    GnkTask *HyCamera_ctor3(void *, s32 *);
+    GnkTask *HyCameraMotion_ctor(void *, s32 *);
+    GnkTask *HyLight_ctor2(void *, s32 *, s32);
+    GnkTask *HyLightMotion_ctor(void *, s32 *);
+    GnkTask *HyScreen_ctor2(void *, s32 *);
+    GnkTask *HyScreenMotion_ctor(void *, s32 *);
+    GnkTask *obj;
     ResSet *set = (ResSet *)arg0;
 
     if (res != NULL && !(set->flags & 0x40000000)) {
-        switch (fn_8037EF34(*res)) {
+        switch (IzFourCC(*res)) {
         case 0x484D444C:
         case 0x48425350:
-            obj = (Obj803DFE00 *)GnkNew(0x98);
+            obj = (GnkTask *)GnkNew(0x98);
             if (obj != NULL) {
                 obj = HyModel_ctor(obj, res);
             }
@@ -422,7 +422,7 @@ void AbkData_BindResources(void *arg0, s32 *res, s32 index, s32 arg3) {
             set->types[index] = 0x484D444C;
             break;
         case 0x484D4F54:
-            obj = (Obj803DFE00 *)GnkNew(0x48);
+            obj = (GnkTask *)GnkNew(0x48);
             if (obj != NULL) {
                 obj = HyMotion_ctor(obj, res);
             }
@@ -430,7 +430,7 @@ void AbkData_BindResources(void *arg0, s32 *res, s32 index, s32 arg3) {
             set->types[index] = 0x484D4F54;
             break;
         case 0x484D5250:
-            obj = (Obj803DFE00 *)GnkNew(0x150);
+            obj = (GnkTask *)GnkNew(0x150);
             if (obj != NULL) {
                 obj = HyMorphMotion_ctor(obj, res);
             }
@@ -438,7 +438,7 @@ void AbkData_BindResources(void *arg0, s32 *res, s32 index, s32 arg3) {
             set->types[index] = 0x484D5254;
             break;
         case 0x48544558:
-            obj = (Obj803DFE00 *)GnkNew(0x48);
+            obj = (GnkTask *)GnkNew(0x48);
             if (obj != NULL) {
                 obj = HyTexture_ctor(obj, res, arg3);
             }
@@ -446,7 +446,7 @@ void AbkData_BindResources(void *arg0, s32 *res, s32 index, s32 arg3) {
             set->types[index] = 0x48544558;
             break;
         case 0x48535052:
-            obj = (Obj803DFE00 *)GnkNew(0x80);
+            obj = (GnkTask *)GnkNew(0x80);
             if (obj != NULL) {
                 obj = HySprite_ctor(obj, res);
             }
@@ -454,7 +454,7 @@ void AbkData_BindResources(void *arg0, s32 *res, s32 index, s32 arg3) {
             set->types[index] = 0x48535052;
             break;
         case 0x4843414D:
-            obj = (Obj803DFE00 *)GnkNew(0xF8);
+            obj = (GnkTask *)GnkNew(0xF8);
             if (obj != NULL) {
                 obj = HyCamera_ctor3(obj, res);
             }
@@ -462,7 +462,7 @@ void AbkData_BindResources(void *arg0, s32 *res, s32 index, s32 arg3) {
             set->types[index] = 0x4843414D;
             break;
         case 0x48434D54:
-            obj = (Obj803DFE00 *)GnkNew(0x48);
+            obj = (GnkTask *)GnkNew(0x48);
             if (obj != NULL) {
                 obj = HyCameraMotion_ctor(obj, res);
             }
@@ -470,7 +470,7 @@ void AbkData_BindResources(void *arg0, s32 *res, s32 index, s32 arg3) {
             set->types[index] = 0x48434D54;
             break;
         case 0x484C4954:
-            obj = (Obj803DFE00 *)GnkNew(0x98);
+            obj = (GnkTask *)GnkNew(0x98);
             if (obj != NULL) {
                 obj = HyLight_ctor2(obj, res, 2);
             }
@@ -478,7 +478,7 @@ void AbkData_BindResources(void *arg0, s32 *res, s32 index, s32 arg3) {
             set->types[index] = 0x484C4954;
             break;
         case 0x484C4D54:
-            obj = (Obj803DFE00 *)GnkNew(0x48);
+            obj = (GnkTask *)GnkNew(0x48);
             if (obj != NULL) {
                 obj = HyLightMotion_ctor(obj, res);
             }
@@ -486,7 +486,7 @@ void AbkData_BindResources(void *arg0, s32 *res, s32 index, s32 arg3) {
             set->types[index] = 0x484C4D54;
             break;
         case 0x48534352:
-            obj = (Obj803DFE00 *)GnkNew(0x88);
+            obj = (GnkTask *)GnkNew(0x88);
             if (obj != NULL) {
                 obj = HyScreen_ctor2(obj, res);
             }
@@ -494,7 +494,7 @@ void AbkData_BindResources(void *arg0, s32 *res, s32 index, s32 arg3) {
             set->types[index] = 0x48534352;
             break;
         case 0x4853434D:
-            obj = (Obj803DFE00 *)GnkNew(0x48);
+            obj = (GnkTask *)GnkNew(0x48);
             if (obj != NULL) {
                 obj = HyScreenMotion_ctor(obj, res);
             }
@@ -616,7 +616,7 @@ return 1;
 return 0;
 }
 
-s32 fn_8001ED08(S8001ED08 *arg0) {
+s32 AbkData_HasChunk(S8001ED08 *arg0) {
     s32 AbkGetABDASubChunk(s32, u32);
     return ((s32 (*)(s32))AbkGetABDASubChunk)(arg0->f8) != 0;
 }
@@ -945,7 +945,7 @@ s32 fn_80023DD8(void *, u32);
 u32 fn_80023E70(void *);
 s32 IzHeap_Alloc(s32,s32,s32);
 void *IzMemSet(void *,s32,u32);
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 u32 count;
 void *data;
 u32 size;
@@ -961,15 +961,15 @@ data=AbkSetupABRS(arg1);
 count=fn_80023E70(data);
 if(arg0->f1C_s==0) {
 size=count*4;
-if((arg0->f1C_v=(void **)IzHeap_Alloc(lbl_8056FDA0,size,0))!=0) IzMemSet(arg0->f1C_v,0,size);
+if((arg0->f1C_v=(void **)IzHeap_Alloc(gAbkWorkHeap,size,0))!=0) IzMemSet(arg0->f1C_v,0,size);
 else { arg0->f0|=0x40000000; arg0->f38=8; }
-if((arg0->f20=(s32 *)IzHeap_Alloc(lbl_8056FDA0,size,0))!=0) IzMemSet(arg0->f20,0,size);
+if((arg0->f20=(s32 *)IzHeap_Alloc(gAbkWorkHeap,size,0))!=0) IzMemSet(arg0->f20,0,size);
 else { arg0->f0|=0x40000000; arg0->f38=8; }
-if((arg0->f24=(u32 *)IzHeap_Alloc(lbl_8056FDA0,size,0))!=0) IzMemSet(arg0->f24,0,size);
+if((arg0->f24=(u32 *)IzHeap_Alloc(gAbkWorkHeap,size,0))!=0) IzMemSet(arg0->f24,0,size);
 else { arg0->f0|=0x40000000; arg0->f38=8; }
-if((arg0->f28=(s32 *)IzHeap_Alloc(lbl_8056FDA0,size,0))!=0) IzMemSet(arg0->f28,0xFF,size);
+if((arg0->f28=(s32 *)IzHeap_Alloc(gAbkWorkHeap,size,0))!=0) IzMemSet(arg0->f28,0xFF,size);
 else { arg0->f0|=0x40000000; arg0->f38=8; }
-if((arg0->f2C=(u8 *)IzHeap_Alloc(lbl_8056FDA0,count,0))!=0) IzMemSet((void*)arg0->f2C,0,count);
+if((arg0->f2C=(u8 *)IzHeap_Alloc(gAbkWorkHeap,count,0))!=0) IzMemSet((void*)arg0->f2C,0,count);
 else { arg0->f0|=0x40000000; arg0->f38=8; }
 arg0->f30=count;
 }
@@ -993,7 +993,7 @@ return arg0->f34;
 return 0;
 }
 
-s32 fn_8001FDAC(AbkData *arg0, u32 arg1, s32 arg2) {
+s32 AbkData_UnbindResourceById(AbkData *arg0, u32 arg1, s32 arg2) {
     Obj803E5148V *self = (Obj803E5148V *)arg0;
     u32 i;
     u32 *entries;
@@ -1010,7 +1010,7 @@ s32 fn_8001FDAC(AbkData *arg0, u32 arg1, s32 arg2) {
     return 1;
 }
 
-void *fn_8001FE80(AbkData *arg0, s32 arg1) {
+void *AbkData_GetResource(AbkData *arg0, s32 arg1) {
     if (arg1 == 0xFFFFFFFF) {
         return NULL;
     }
@@ -1025,7 +1025,7 @@ void fn_8001FEB8(S8001ED08 *arg0) {
     ((M2C_UNK (*)(s32))fn_8001E134)(arg0->f8);
 }
 
-s32 fn_8001FEC0(AbkData *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 AbkData_RebindResource(AbkData *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 i;
     s32 result;
 
@@ -1042,7 +1042,7 @@ s32 fn_8001FEC0(AbkData *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return result;
 }
-s32 fn_8001FFA0(AbkData *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 AbkData_SetResource(AbkData *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Obj803E5148V *self = (Obj803E5148V *)arg0;
     u32 i;
     s32 result;
@@ -1068,32 +1068,32 @@ s32 fn_80020070(AbkData *arg0, T_fn_80020070_arg1 *arg1) {
 u32 i,v;
 switch(arg1->f80){
 case 0:
-for(i=0;i<SwapU32_80048E44(arg1->f84);i++){v=arg1->f88[i]->f0;if(fn_8001FE80(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
-for(i=0;i<SwapU32_80048E44(arg1->f8C);i++){v=arg1->f90[i]->f0;if(fn_8001FE80(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
-for(i=0;i<SwapU32_80048E44(arg1->f94);i++){v=arg1->f98[i]->f0;if(fn_8001FE80(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
-for(i=0;i<SwapU32_80048E44(arg1->f9C);i++){v=arg1->fA0[i]->f0;if(fn_8001FE80(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
+for(i=0;i<SwapU32_80048E44(arg1->f84);i++){v=arg1->f88[i]->f0;if(AbkData_GetResource(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
+for(i=0;i<SwapU32_80048E44(arg1->f8C);i++){v=arg1->f90[i]->f0;if(AbkData_GetResource(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
+for(i=0;i<SwapU32_80048E44(arg1->f94);i++){v=arg1->f98[i]->f0;if(AbkData_GetResource(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
+for(i=0;i<SwapU32_80048E44(arg1->f9C);i++){v=arg1->fA0[i]->f0;if(AbkData_GetResource(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
 break;
 case 4:
-for(i=0;i<SwapU32_80048E44(arg1->f84);i++){v=arg1->f88[i]->f0;if(fn_8001FE80(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
-for(i=0;i<SwapU32_80048E44(arg1->f8C);i++){v=arg1->f90[i]->f0;if(fn_8001FE80(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
+for(i=0;i<SwapU32_80048E44(arg1->f84);i++){v=arg1->f88[i]->f0;if(AbkData_GetResource(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
+for(i=0;i<SwapU32_80048E44(arg1->f8C);i++){v=arg1->f90[i]->f0;if(AbkData_GetResource(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
 break;
 case 5:
-for(i=0;i<SwapU32_80048E44(arg1->f84);i++){v=arg1->f88[i]->f0;if(fn_8001FE80(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
-for(i=0;i<SwapU32_80048E44(arg1->f8C);i++){v=arg1->f90[i]->f0;if(fn_8001FE80(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
+for(i=0;i<SwapU32_80048E44(arg1->f84);i++){v=arg1->f88[i]->f0;if(AbkData_GetResource(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
+for(i=0;i<SwapU32_80048E44(arg1->f8C);i++){v=arg1->f90[i]->f0;if(AbkData_GetResource(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
 break;
 case 6:
-for(i=0;i<SwapU32_80048E44(arg1->f84);i++){v=arg1->f88[i]->f0;if(fn_8001FE80(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
-for(i=0;i<SwapU32_80048E44(arg1->f8C);i++){v=arg1->f90[i]->f0;if(fn_8001FE80(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
+for(i=0;i<SwapU32_80048E44(arg1->f84);i++){v=arg1->f88[i]->f0;if(AbkData_GetResource(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
+for(i=0;i<SwapU32_80048E44(arg1->f8C);i++){v=arg1->f90[i]->f0;if(AbkData_GetResource(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
 break;
 case 7:
-for(i=0;i<SwapU32_80048E44(arg1->f84);i++){v=arg1->f88[i]->f0;if(fn_8001FE80(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
-for(i=0;i<SwapU32_80048E44(arg1->f8C);i++){v=arg1->f90[i]->f0;if(fn_8001FE80(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
+for(i=0;i<SwapU32_80048E44(arg1->f84);i++){v=arg1->f88[i]->f0;if(AbkData_GetResource(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
+for(i=0;i<SwapU32_80048E44(arg1->f8C);i++){v=arg1->f90[i]->f0;if(AbkData_GetResource(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
 break;
 case 8:
-for(i=0;i<SwapU32_80048E44(arg1->f84);i++){v=arg1->f88[i]->f0;if(fn_8001FE80(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
+for(i=0;i<SwapU32_80048E44(arg1->f84);i++){v=arg1->f88[i]->f0;if(AbkData_GetResource(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
 break;
 case 9:
-for(i=0;i<SwapU32_80048E44(arg1->f84);i++){v=arg1->f88[i]->f0;if(fn_8001FE80(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
+for(i=0;i<SwapU32_80048E44(arg1->f84);i++){v=arg1->f88[i]->f0;if(AbkData_GetResource(arg0,(s32)SwapU32_80048E44(v))==0)goto fail;}
 break;
 default:
 goto fail;
@@ -1103,7 +1103,7 @@ fail:
 return 0;
 }
 
-s32 fn_80020690(AbkData *arg0) {
+s32 AbkData_IsResourceReady(AbkData *arg0) {
 s32 HyTexture_IsReady(void *);
 u32 i;
 for(i=0;i<arg0->f30;i++) {
@@ -1130,7 +1130,7 @@ typedef struct T_fn_80020754_p {
 
 void *AbkObject_ctor(AbkObject *arg0,T_fn_80020754_arg1 *arg1,Obj803E5160_fBC *arg2,T_fn_80020754_arg3 *arg3) {
 void AbkBase_ctor(void*);
-void fn_80020A60(AbkObject *,s8,s8);
+void AbkObject_CreateBody(AbkObject *,s8,s8);
 void AbkObject_CreateActions(AbkObject *arg0, u16 unused1, u16 unused2);
 M2C_UNK IzMtx_Identity(void*);
 f32 IzFRand(f32); f64 floor(f64);
@@ -1190,44 +1190,44 @@ arg0->fA0=0;
 arg0->fA4=0;
 arg0->fA8=0;
 arg0->fB0=0.0f;
-fn_80020A60(arg0,(s8)arg3->fC,(s8)arg3->fD);
+AbkObject_CreateBody(arg0,(s8)arg3->fC,(s8)arg3->fD);
 ((void (*)(void *, s32, s32))AbkObject_CreateActions)(arg0,arg3->f0,arg3->f4);
 return arg0;
 }
 
 void *AbkObject_dtor(AbkObject *arg0,s32 arg1) {
-void fn_800211C4(AbkObject *);
-void fn_80020C60(AbkObject *);
-void fn_80020F0C(AbkObject *);
+void AbkObject_DeleteActions(AbkObject *);
+void AbkObject_DeleteModel(AbkObject *);
+void AbkObject_DeleteSprite(AbkObject *);
 void AbkDelete(void *);
 extern void *AbkObject_vtbl[];
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 if(arg0) {
 arg0->f4=AbkObject_vtbl;
-fn_800211C4(arg0);
-if(arg0->fD0) {IzHeap_Free(lbl_8056FDA0,arg0->fD0,0);arg0->fD0=0;}
-if(arg0->fCC) {IzHeap_Free(lbl_8056FDA0,arg0->fCC,0);arg0->fCC=0;}
-if(((s32)arg0->fD4)) {IzHeap_Free(lbl_8056FDA0,((s32)arg0->fD4),0);arg0->fD4=0;}
+AbkObject_DeleteActions(arg0);
+if(arg0->fD0) {IzHeap_Free(gAbkWorkHeap,arg0->fD0,0);arg0->fD0=0;}
+if(arg0->fCC) {IzHeap_Free(gAbkWorkHeap,arg0->fCC,0);arg0->fCC=0;}
+if(((s32)arg0->fD4)) {IzHeap_Free(gAbkWorkHeap,((s32)arg0->fD4),0);arg0->fD4=0;}
 switch(arg0->f94->f80) {
-case 0:fn_80020C60(arg0);break;
-case 4:fn_80020F0C(arg0);break;
+case 0:AbkObject_DeleteModel(arg0);break;
+case 4:AbkObject_DeleteSprite(arg0);break;
 }
 AbkBase_dtor(arg0,0);
 if(arg1>0)AbkDelete(arg0);
 }return arg0;
 }
 
-void fn_80020A60(AbkObject *arg0, s8 arg1, s8 arg2) {
-    void fn_80020AB4(AbkObject *, s8, s8);
-    void fn_80020D7C(AbkObject *, s8);
+void AbkObject_CreateBody(AbkObject *arg0, s8 arg1, s8 arg2) {
+    void AbkObject_CreateModel(AbkObject *, s8, s8);
+    void AbkObject_CreateSprite(AbkObject *, s8);
     void fn_80020FC8(AbkObject *, s8);
 
     switch (arg0->f94->f80) {
     case 0:
-        fn_80020AB4(arg0, arg1, arg2);
+        AbkObject_CreateModel(arg0, arg1, arg2);
         break;
     case 4:
-        fn_80020D7C(arg0, arg2);
+        AbkObject_CreateSprite(arg0, arg2);
         break;
     case 8:
         fn_80020FC8(arg0, arg2);
@@ -1238,9 +1238,9 @@ void fn_80020A60(AbkObject *arg0, s8 arg1, s8 arg2) {
     }
 }
 
-void fn_80020AB4(AbkObject *arg0,s8 arg1,s8 arg2) {
+void AbkObject_CreateModel(AbkObject *arg0,s8 arg1,s8 arg2) {
 void OSSleepTicks(u64);
-void fn_80020C60(AbkObject *);
+void AbkObject_DeleteModel(AbkObject *);
 void *HyObject_ctor4(void *,void *,void *);
 s32 i;
 T_fn_80020AB4_first *first=0;
@@ -1248,13 +1248,13 @@ T_fn_80020AB4_second *second=0;
 u32 flag;
 Obj803E5148_f14 *data;
 Obj803E5160_f58 *obj;
-fn_80020C60(arg0);
+AbkObject_DeleteModel(arg0);
 data=arg0->f94;
 flag=ABDA_SWAP32(data->f84);
-if(flag) first=(T_fn_80020AB4_first *)fn_8001FE80(arg0->fC0,ABDA_SWAP32(*data->f88[arg1]));
+if(flag) first=(T_fn_80020AB4_first *)AbkData_GetResource(arg0->fC0,ABDA_SWAP32(*data->f88[arg1]));
 data=arg0->f94;
 flag=ABDA_SWAP32(data->f9C);
-if(flag) second=(T_fn_80020AB4_second *)fn_8001FE80(arg0->fC0,ABDA_SWAP32(*data->fA0[arg2]));
+if(flag) second=(T_fn_80020AB4_second *)AbkData_GetResource(arg0->fC0,ABDA_SWAP32(*data->fA0[arg2]));
 if(first) {
 while(!first->f90) OSSleepTicks((*(u32*)0x800000F8/4)/1000000);
 }
@@ -1272,7 +1272,7 @@ arg0->f58=obj;
 }
 }
 
-void fn_80020C60(AbkObject *arg0) {
+void AbkObject_DeleteModel(AbkObject *arg0) {
     Obj803DFE00V *child = ((Obj803DFE00V *)arg0->f58);
 
     if (child != NULL) {
@@ -1281,12 +1281,12 @@ void fn_80020C60(AbkObject *arg0) {
     }
 }
 
-void fn_80020CB0(AbkObject *arg0) {
-    u8 fn_803634A0(void *, u16);
+void AbkObject_DrawModel(AbkObject *arg0) {
+    u8 HyEnv_GetVolumeMode(void *, u16);
     void HyObject_Draw(void *);
-    void fn_8036B788(void *);
-    void fn_8036B7F8(void *);
-    void fn_8036B7C0(void *);
+    void HyObject_DrawFx(void *);
+    void HyObject_DrawVolumeModel(void *);
+    void HyObject_DrawFxDir(void *);
     extern T80021654_ctx *gHyCurrentEnv;
     s32 state;
     u32 mode;
@@ -1296,38 +1296,38 @@ void fn_80020CB0(AbkObject *arg0) {
         if (arg0->f94->f6C == 0) {
             HyObject_Draw(arg0->f58);
         } else {
-            mode = fn_803634A0(gHyCurrentEnv, gHyCurrentEnv->f120->f42);
+            mode = HyEnv_GetVolumeMode(gHyCurrentEnv, gHyCurrentEnv->f120->f42);
             state = arg0->f94->f6C;
-            if (state == 1 && (u32)(mode - 1) <= 1) fn_8036B788(arg0->f58);
-            else if (state == 2 && mode == 2) fn_8036B7F8(arg0->f58);
-            else if (state == 3 && (u32)(mode - 1) <= 1) fn_8036B7C0(arg0->f58);
+            if (state == 1 && (u32)(mode - 1) <= 1) HyObject_DrawFx(arg0->f58);
+            else if (state == 2 && mode == 2) HyObject_DrawVolumeModel(arg0->f58);
+            else if (state == 3 && (u32)(mode - 1) <= 1) HyObject_DrawFxDir(arg0->f58);
         }
     }
 }
-/* fn_80020D7C at its address position (was defined last); the second cplusplus off survives the prototype's reset */
+/* AbkObject_CreateSprite at its address position (was defined last); the second cplusplus off survives the prototype's reset */
 #pragma push
-void fn_80020D7C(AbkObject *arg0,s8 arg1) {
+void AbkObject_CreateSprite(AbkObject *arg0,s8 arg1) {
 void OSSleepTicks(u64);
-void fn_80020F0C(AbkObject *);
-Obj803E51D0 *fn_80023EB4(void *,s32,s32,s32);
+void AbkObject_DeleteSprite(AbkObject *);
+AbkSprite *AbkSprite_ctor(void *,s32,s32,s32);
 s32 i;
 void *first=0;
 T_fn_80020AB4_second *second=0;
 u32 value=0;
 u32 flag;
 Obj803E5148_f14 *data;
-Obj803E51D0 *obj;
-fn_80020F0C(arg0);
+AbkSprite *obj;
+AbkObject_DeleteSprite(arg0);
 data=arg0->f94;
 flag=ABDA_SWAP32(data->f84);
 if(flag) {
-first=fn_8001FE80(arg0->fC0,ABDA_SWAP32(*data->f88[0]));
+first=AbkData_GetResource(arg0->fC0,ABDA_SWAP32(*data->f88[0]));
 data=arg0->f94;
 value=ABDA_SWAP32(data->f88[0][1]);
 }
 flag=ABDA_SWAP32(data->f8C);
 if(flag)
-second=(T_fn_80020AB4_second *)fn_8001FE80(arg0->fC0,ABDA_SWAP32(*data->f90[arg1]));
+second=(T_fn_80020AB4_second *)AbkData_GetResource(arg0->fC0,ABDA_SWAP32(*data->f90[arg1]));
 if(second) {
 i=0;
 while(i<second->f3C) {
@@ -1336,13 +1336,13 @@ OSSleepTicks((*(u32 *)0x800000f8/4)/1000000);
 i++;
 }}
 if(first && second) {
-obj=(Obj803E51D0 *)AbkNew(0x34);
-if(obj) obj=fn_80023EB4(obj,(s32)first,(s32)second,value);
+obj=(AbkSprite *)AbkNew(0x34);
+if(obj) obj=AbkSprite_ctor(obj,(s32)first,(s32)second,value);
 arg0->f60=obj;
 }
 }
 #pragma pop
-void fn_80020F0C(AbkObject *arg0) {
+void AbkObject_DeleteSprite(AbkObject *arg0) {
     DelObj4 *child = ((DelObj4 *)arg0->f60);
 
     if (child != NULL) {
@@ -1351,17 +1351,17 @@ void fn_80020F0C(AbkObject *arg0) {
     arg0->f60 = 0;
 }
 
-void fn_80020F64(AbkObject *arg0) {
-    void fn_800240FC(void *, const void *);
-    M2C_UNK fn_80023FAC(void *);
+void AbkObject_DrawSprite(AbkObject *arg0) {
+    void AbkSprite_SetColor(void *, const void *);
+    M2C_UNK AbkSprite_Draw(void *);
     void *p;
 
     p = arg0->f60;
     if (p != NULL) {
         if (arg0->fB8->f80 != 0 || (arg0->f90 & 2)) {
-            fn_800240FC(p, &arg0->f38);
+            AbkSprite_SetColor(p, &arg0->f38);
         }
-        fn_80023FAC(arg0->f60);
+        AbkSprite_Draw(arg0->f60);
     }
 }
 
@@ -1375,7 +1375,7 @@ void fn_80020FC8(AbkObject *arg0,s8 arg1) {
     raw=data->f84;
     if((s32)ABDA_SWAP32(raw)!=0) {
         raw=*(data->f88[arg1]);
-        obj=(T_fn_80020AB4_second *)fn_8001FE80(arg0->fC0,ABDA_SWAP32(raw));
+        obj=(T_fn_80020AB4_second *)AbkData_GetResource(arg0->fC0,ABDA_SWAP32(raw));
         arg0->f6C=obj;
         if(obj) {
             i=0;
@@ -1403,7 +1403,7 @@ void fn_80020FC8(AbkObject *arg0,s8 arg1) {
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void AbkObject_CreateActions(AbkObject *arg0, u16 unused1, u16 unused2) {
- void fn_800211C4(AbkObject *);
+ void AbkObject_DeleteActions(AbkObject *);
  s32 AbkActionFactory_Find(void *,u32);
  u32 i;
  Obj803E5160_fC8 *prev;
@@ -1415,14 +1415,14 @@ void AbkObject_CreateActions(AbkObject *arg0, u16 unused1, u16 unused2) {
  fn_8001F8E8(arg0->fC0, (unsigned long)arg0->fD8, i);
  create=(void *(*)(void*,s32,void*))AbkActionFactory_Find(arg0->fB8->f68,arg0->fC0->f18_p->f4);
  obj=(Obj803E5160_fC8 *)(create(arg0->fB8,((s32)arg0->fBC),&arg0->f38));
- if(!obj) { fn_800211C4(arg0); arg0->f0|=0x40000000; return; }
+ if(!obj) { AbkObject_DeleteActions(arg0); arg0->f0|=0x40000000; return; }
  if(i==0) { arg0->fC8=obj; prev=obj; }
  else { prev->f1C=obj; prev=obj; }
  }
 }
 #pragma pop
 
-void fn_800211C4(AbkObject *arg0) {
+void AbkObject_DeleteActions(AbkObject *arg0) {
     DelObj4 *node;
     DelObj4 *next;
 
@@ -1439,11 +1439,11 @@ void fn_800211C4(AbkObject *arg0) {
 s32 fn_80021234(AbkObject *arg0) {
     s32 IzHeap_Alloc(s32, M2C_UNK, M2C_UNK);
     M2C_UNK IzMtx_Identity(void*);
-    extern s32 lbl_8056FDA0;
+    extern s32 gAbkWorkHeap;
     s32 temp_r3;
 
     if ((s32) arg0->fCC == 0) {
-        temp_r3 = IzHeap_Alloc(lbl_8056FDA0, 0x30, 0);
+        temp_r3 = IzHeap_Alloc(gAbkWorkHeap, 0x30, 0);
         arg0->fCC = temp_r3;
         if (temp_r3 != 0) {
             IzMtx_Identity((void *)temp_r3);
@@ -1549,7 +1549,7 @@ void AbkObject_Calc(AbkObject *arg0, void *arg1) {
         AbkAction_RunCalc(n, (s32)arg0->f8, scale);
     }
     if ((arg0->f90 & 4) && !arg0->fD4) {
-        arg0->fD4 = (void *)IzHeap_Alloc(lbl_8056FDA0, 0x30, 0);
+        arg0->fD4 = (void *)IzHeap_Alloc(gAbkWorkHeap, 0x30, 0);
         if (arg0->fD4) IzMtx_Copy((unsigned long)(arg0->fD4), (unsigned long)arg1);
     }
     if (arg0->f94->f80 == 8) (arg0->fBC)->f48++;
@@ -1648,7 +1648,7 @@ AbkAction_RunDraw(node,matrix,scale);
 {Obj803E5148_f14 *data = arg0->f94;
 if(!(data->f0&2)){
 s32 kind=data->f80;
-if(kind!=8){if(kind==0)fn_80020CB0(arg0);else if(kind==4)fn_80020F64(arg0);}
+if(kind!=8){if(kind==0)AbkObject_DrawModel(arg0);else if(kind==4)AbkObject_DrawSprite(arg0);}
 else if(((s32)arg0->fBC->f4C)){
 Obj803E5160_fBC *list;Obj803E5160_fBC *targetList;f32 distance;
 HyCamera_GetPosition(ctx->f24,origin);
@@ -1724,11 +1724,11 @@ void AbkAction_ResetParams(void) {
 s32 fn_80021C58(S80021C58 *arg0) {
     s32 IzHeap_Alloc(s32, M2C_UNK, M2C_UNK);
     M2C_UNK IzMtx_Identity(void*);
-    extern s32 lbl_8056FDA0;
+    extern s32 gAbkWorkHeap;
     s32 temp_r3;
 
     if ((s32) arg0->fD0 == 0) {
-        temp_r3 = IzHeap_Alloc(lbl_8056FDA0, 0x30, 0);
+        temp_r3 = IzHeap_Alloc(gAbkWorkHeap, 0x30, 0);
         arg0->fD0 = temp_r3;
         if (temp_r3 != 0) {
             IzMtx_Identity((void *)temp_r3);
@@ -1742,7 +1742,7 @@ M2C_UNK IzMtx_Copy(u32, u32);
 M2C_UNK IzMtx_Concat(s32, s32, s32);
 M2C_UNK IzMtx_ClearRot(void *);
 s32 HyObject_GetNodeMatrix(void*,void*,s32);
-s32 fn_8002412C(void*,s32,s32);
+s32 AbkSprite_GetNodeMatrix(void*,s32,s32);
 f32 matrix[12];
 s32 m;
 T_fn_80020754_arg1 *p;
@@ -1750,7 +1750,7 @@ if (!(arg0->f0&0x40000000)) {
 p=(T_fn_80020754_arg1 *)fn_8001F808(arg0->fC0, arg1);
 if(p) {
 arg0->fD8=arg1;
-fn_800211C4(arg0);
+AbkObject_DeleteActions(arg0);
 if(p->f8) {
 m=fn_80021234(arg0);
 if(!m) goto fail;
@@ -1759,7 +1759,7 @@ if(((u32)p->f8)==2) {
 if(arg0->f58) {
 if(HyObject_GetNodeMatrix(arg0->f58,matrix,p->f10)) IzMtx_Concat(m, m, (long)matrix);
 } else if(arg0->f60) {
-if(fn_8002412C(arg0->f60,(s32)matrix,p->f10)) IzMtx_Concat(m, m, (long)matrix);
+if(AbkSprite_GetNodeMatrix(arg0->f60,(s32)matrix,p->f10)) IzMtx_Concat(m, m, (long)matrix);
 }
 }
 if(!p->fC) IzMtx_ClearRot((void *)m);
@@ -1786,9 +1786,9 @@ M2C_UNK AbkObject_SendMessage(AbkObject *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void *AbkLightServer_ctor(Obj803E5170 *arg0) {
+void *AbkLightServer_ctor(AbkLightServer *arg0) {
     void AbkBase_ctor(void *);
-    void fn_80021F4C(Obj803E5170 *, s32);
+    void AbkLightServer_Setup(AbkLightServer *, s32);
     extern void *AbkLightServer_vtbl[];
 
     AbkBase_ctor(arg0);
@@ -1796,21 +1796,21 @@ void *AbkLightServer_ctor(Obj803E5170 *arg0) {
     arg0->f14 = 0;
     arg0->f8 = 0;
     arg0->f10 = 0;
-    fn_80021F4C(arg0, 0x14);
+    AbkLightServer_Setup(arg0, 0x14);
     arg0->fC = arg0->f8;
     arg0->f0 &= 0x3FFFFFFF;
     return arg0;
 }
 
-void *AbkLightServer_dtor(Obj803E5170 *arg0, s32 arg1) {
+void *AbkLightServer_dtor(AbkLightServer *arg0, s32 arg1) {
     void *AbkBase_dtor(void *, s32);
-    void fn_80022864(void *arg0);
+    void AbkLightServer_ReleaseLights(void *arg0);
     void AbkDelete(void *);
     extern void *AbkLightServer_vtbl[];
 
     if (arg0 != NULL) {
         arg0->f4 = AbkLightServer_vtbl;
-        ((void (*)(void *, void *))fn_80022864)(arg0, AbkLightServer_vtbl);
+        ((void (*)(void *, void *))AbkLightServer_ReleaseLights)(arg0, AbkLightServer_vtbl);
         AbkBase_dtor(arg0, 0);
         if (arg1 > 0) {
             AbkDelete(arg0);
@@ -1826,14 +1826,14 @@ void AbkLightServer_Reset(AbkData *arg0) {
     }
 }
 
-void fn_80021F4C(Obj803E5170 *arg0, s32 arg1) {
-    void fn_800224A8(void *);
-    void fn_80022864(void *arg0);
+void AbkLightServer_Setup(AbkLightServer *arg0, s32 arg1) {
+    void AbkLightServer_CreateLights(void *);
+    void AbkLightServer_ReleaseLights(void *arg0);
     s32 IzMalloc(s32, M2C_UNK);
     s32 temp_r3;
 
     if (!(((s32)arg0->f0) & 0x40000000)) {
-        fn_80022864(arg0);
+        AbkLightServer_ReleaseLights(arg0);
         arg0->f10 = arg1;
         temp_r3 = IzMalloc(arg1 * 0x6C, 0);
         arg0->f8 = (Obj803E5170_joint *)temp_r3;
@@ -1841,12 +1841,12 @@ void fn_80021F4C(Obj803E5170 *arg0, s32 arg1) {
             arg0->f0 = (s32) (((s32)arg0->f0) | 0x40000000);
             return;
         }
-        fn_800224A8(arg0);
+        AbkLightServer_CreateLights(arg0);
     }
 }
 
 s32 AbkLightServer_Push(UnkStack80021FC4 *arg0) {
-    void fn_800225F0(void *, LightRec8001E134 *, LightRec8001E134 *);
+    void AbkLightServer_PushLight(void *, LightRec8001E134 *, LightRec8001E134 *);
     void IzWarning(u8 *, ...);
     s32 n;
     LightRec8001E134 *base;
@@ -1862,12 +1862,12 @@ s32 AbkLightServer_Push(UnkStack80021FC4 *arg0) {
     }
     base = arg0->base;
     arg0->cur = &base[n];
-    fn_800225F0(arg0, arg0->cur, &base[n - 1]);
+    AbkLightServer_PushLight(arg0, arg0->cur, &base[n - 1]);
     return 1;
 }
 
 s32 AbkLightServer_Pop(UnkStack80021FC4 *arg0) {
-    void fn_80022728(void *, LightRec8001E134 *, s32);
+    void AbkLightServer_PopLight(void *, LightRec8001E134 *, s32);
     void IzWarning(u8 *, ...);
     s32 n;
 
@@ -1884,7 +1884,7 @@ s32 AbkLightServer_Pop(UnkStack80021FC4 *arg0) {
         return 0;
     }
     arg0->cur = &arg0->base[n];
-    fn_80022728(arg0, arg0->cur, arg0->base[(s32)(n - 1)].f24); /* the cast keeps (n - 1) * 0x6C unfolded, as the target computes it */
+    AbkLightServer_PopLight(arg0, arg0->cur, arg0->base[(s32)(n - 1)].f24); /* the cast keeps (n - 1) * 0x6C unfolded, as the target computes it */
     return 1;
 }
 
@@ -1937,13 +1937,13 @@ void fn_800222C8(S800222C8 *arg0, s32 arg1) {
     Apply_800222C8((S_Apply_800222C8_8001E134 *)arg0, arg1);
 }
 
-void fn_800224A8(void *arg0);
+void AbkLightServer_CreateLights(void *arg0);
 
-void fn_800225F0(void *arg0, LightRec8001E134 *arg1, LightRec8001E134 *arg2);
+void AbkLightServer_PushLight(void *arg0, LightRec8001E134 *arg1, LightRec8001E134 *arg2);
 
-void fn_80022728(void *arg0, LightRec8001E134 *arg1, s32 arg2);
+void AbkLightServer_PopLight(void *arg0, LightRec8001E134 *arg1, s32 arg2);
 
-void fn_80022864(void *arg0);
+void AbkLightServer_ReleaseLights(void *arg0);
 
 void AbkAction_SendMessage(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
@@ -1961,13 +1961,13 @@ s32 fn_80023DD8(void *arg0, u32 arg1);
 
 u32 fn_80023E70(void *arg0);
 
-Obj803E51D0 * fn_80023EB4(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+AbkSprite * AbkSprite_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-M2C_UNK fn_80023FAC(void *arg0);
+M2C_UNK AbkSprite_Draw(void *arg0);
 
-void fn_800240FC(void *arg0, const void *arg1);
+void AbkSprite_SetColor(void *arg0, const void *arg1);
 
-s32 fn_8002412C(void *arg0, s32 arg1, s32 arg2);
+s32 AbkSprite_GetNodeMatrix(void *arg0, s32 arg1, s32 arg2);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;

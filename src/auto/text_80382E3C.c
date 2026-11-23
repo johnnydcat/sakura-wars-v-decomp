@@ -1,11 +1,11 @@
 /* Functions from 0x80382E3C to 0x80383FE0, a part of text_80382E3C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80439B58.h"
-#include "cls/Obj80439B38.h"
+#include "cls/IzCollSphere.h"
+#include "cls/IzCollCapsule.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S803838E4: first parameter of fn_803838E4 */
+/* S803838E4: first parameter of IzCollCache_TestEntry */
 typedef struct S803838E4 S803838E4;
-/* S80383AD8: first parameter of fn_80383AD8, fn_80383D20, fn_80383FCC (merged) */
+/* S80383AD8: first parameter of IzCollCache_IsValid, IzCollCache_Init, IzColl_NotifyHit (merged) */
 typedef struct S80383AD8 {
     s32 f0;
     u8 p4[0x4];
@@ -21,16 +21,16 @@ typedef struct S80383AD8 {
     s32 f38;
     s32 f3C;
 } S80383AD8;
-/* S80383F1C: first parameter of fn_80383F1C */
+/* S80383F1C: first parameter of IzCollCache_InitHeader */
 #define S80383F1C_MEMBERS \
     s32 f0; \
     s32 f4;
 typedef struct S80383F1C { S80383F1C_MEMBERS } S80383F1C;
-/* Obj80439B48: vtable lbl_80439B48 (auto/text_80382E3C.c) */
+/* IzCollSegment: vtable IzCollSegment_vtbl (auto/text_80382E3C.c) */
 #define Obj80439B48_MEMBERS \
     u8 p0[0x78]; \
     s32 f78;
-typedef struct Obj80439B48 { Obj80439B48_MEMBERS } Obj80439B48;
+typedef struct IzCollSegment { Obj80439B48_MEMBERS } IzCollSegment;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056B740 T_lbl_8056B740;
 #define T_lbl_8056B740_MEMBERS \
@@ -47,9 +47,9 @@ struct T_lbl_8056B740 { T_lbl_8056B740_MEMBERS };
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_80570A64;
-extern s32 lbl_80570A68;
+extern s32 gIzAdxOpenCount;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 typedef struct { u8 pad0[0x28]; s32 unk28, unk2C; u8 data[0x30]; } Entry60;
 typedef struct HitRecord60 HitRecord60;
 #pragma cplusplus on
@@ -80,7 +80,7 @@ typedef struct CollVec4 {
     f32 z;
     f32 w;
 } CollVec4;
-/* one hit of fn_803838E4 (0x60 bytes): the probe position and normal, the hit triangle */
+/* one hit of IzCollCache_TestEntry (0x60 bytes): the probe position and normal, the hit triangle */
 typedef struct HitRecord60 { CollVec4 pos; CollVec4 normal; u32 f20; f32 distance; u32 id; u32 tag; CollVec4 tri[3]; } HitRecord60;
 typedef struct S803838E4 {
     u8 p0[0x8];
@@ -122,10 +122,10 @@ u8 HyTexCapture_vtbl[];
 
 #pragma pop
 
-void *fn_80382E3C(const CollShape80382E3C *arg0,s32 arg1,void *arg2) {
-s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
-extern void * lbl_80439B38[];
-extern T_lbl_8056B740 lbl_8056B740;
+void *IzColl_QueryCapsule(const CollShape80382E3C *arg0,s32 arg1,void *arg2) {
+s32 IzColl_TestModel(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
+extern void * IzCollCapsule_vtbl[];
+extern T_lbl_8056B740 gIzCollSettings;
 extern s32 lbl_8056B760[];
 Param80382E3C s;
 if(!arg1 || !arg0)return NULL;
@@ -135,25 +135,25 @@ s.shape=*arg0;
 s.param=arg2;
 s.zero2=0;
 s.zero1=0;
-s.a=lbl_80439B38;
-s.b=&lbl_8056B740;
+s.a=IzCollCapsule_vtbl;
+s.b=&gIzCollSettings;
 s.result=NULL;
-if(((s32 (*)(s32 *,void **))fn_803846C0)(s.shape.w,&s.a) && s.result)
+if(((s32 (*)(s32 *,void **))IzColl_TestModel)(s.shape.w,&s.a) && s.result)
  s.result->f24=IzFSqrt(s.result->f24);
 return s.result;
 }
 
-s32 IzCollTriangleHit(Obj80439B38 *,CollVec4*,CollVec4*,f32*);
-M2C_UNK fn_80385214(void*,M2C_UNK,s32,s32);
+s32 IzCollTriangleHit(IzCollCapsule *,CollVec4*,CollVec4*,f32*);
+M2C_UNK IzColl_SegmentTriangleHit(void*,M2C_UNK,s32,s32);
 
-s32 fn_80382F54(Obj80439B38 *arg0, CollVec4 *arg1) {
+s32 IzCollCapsule_TestTriangle(IzCollCapsule *arg0, CollVec4 *arg1) {
 M2C_UNK IzVec_Sub(void*,s32,s32);
 M2C_UNK IzVec_Cross(s32,void*,void*);
 M2C_UNK IzVec_Normalize(f32*,f32*);
 M2C_UNK IzVec_Add(f32*,void*,void*);
 f32 IzVec_Dot(f32*,f32*);
 f32 IzFSqrt(f32);
-s32 fn_80384784(void*,CollVec4*,CollVec4*,CollVec4*,CollVec4*,f32);
+s32 IzColl_EdgeCapsuleHit(void*,CollVec4*,CollVec4*,CollVec4*,CollVec4*,f32);
 extern const f32 lbl_80575858;
 extern const f32 lbl_8057585C;
 extern const f32 lbl_80575860;
@@ -191,15 +191,15 @@ IzVec_Sub(&raw9,(s32)p,(s32)&center);t9=raw9;diff.x=t9.x;diff.y=t9.y;diff.z=t9.z
 r2=IzFSqrt(lengths[0]>lengths[1]?lengths[0]:(lengths[1]>lengths[2]?lengths[1]:lengths[2]));
 IzVec_Sub(&raw10,(s32)&mid,(s32)&center);t10=raw10;delta.x=t10.x;delta.y=t10.y;delta.z=t10.z;delta.w=t10.w;
 if(IzFSqrt(IzVec_Dot(&delta.x,&delta.x))>r1+r2)return 0;
-if(fn_80385214(arg0,(s32)arg1,(s32)a,(s32)b))return 1;
+if(IzColl_SegmentTriangleHit(arg0,(s32)arg1,(s32)a,(s32)b))return 1;
 if(IzCollTriangleHit(arg0,arg1,a,&radius->x))return 1;
 if(IzCollTriangleHit(arg0,arg1,b,&radius->x))return 1;
-if(fn_80384784(arg0,arg1,arg1+1,a,b,radius->x))return 1;
-if(fn_80384784(arg0,arg1+1,arg1+2,a,b,radius->x))return 1;
-return fn_80384784(arg0,arg1+2,arg1,a,b,radius->x)!=0;
+if(IzColl_EdgeCapsuleHit(arg0,arg1,arg1+1,a,b,radius->x))return 1;
+if(IzColl_EdgeCapsuleHit(arg0,arg1+1,arg1+2,a,b,radius->x))return 1;
+return IzColl_EdgeCapsuleHit(arg0,arg1+2,arg1,a,b,radius->x)!=0;
 }
 
-s32 IzCollTriangleHit(Obj80439B38 *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
+s32 IzCollTriangleHit(IzCollCapsule *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
  M2C_UNK IzVec_Sub(void*,s32,s32);
  M2C_UNK IzVec_Cross(s32,void*,void*);
  M2C_UNK IzVec_Normalize(f32*,f32*);
@@ -246,10 +246,10 @@ s32 IzCollTriangleHit(Obj80439B38 *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3)
  return 0;
 }
 
-void *fn_803837CC(const CollShape80382E3C *arg0,s32 arg1,void *arg2) {
-s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
-extern void * lbl_80439B48[];
-extern T_lbl_8056B740 lbl_8056B740;
+void *IzColl_QuerySegment(const CollShape80382E3C *arg0,s32 arg1,void *arg2) {
+s32 IzColl_TestModel(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
+extern void * IzCollSegment_vtbl[];
+extern T_lbl_8056B740 gIzCollSettings;
 extern s32 lbl_8056B760[];
 Param80382E3C s;
 if(!arg1 || !arg0)return NULL;
@@ -259,27 +259,27 @@ s.shape=*arg0;
 s.param=arg2;
 s.zero2=0;
 s.zero1=0;
-s.a=lbl_80439B48;
-s.b=&lbl_8056B740;
+s.a=IzCollSegment_vtbl;
+s.b=&gIzCollSettings;
 s.result=NULL;
-if(((s32 (*)(s32 *,void **))fn_803846C0)(s.shape.w,&s.a) && s.result)
+if(((s32 (*)(s32 *,void **))IzColl_TestModel)(s.shape.w,&s.a) && s.result)
  s.result->f24=IzFSqrt(s.result->f24);
 return s.result;
 }
 
 #pragma push
 #pragma cplusplus on
-extern "C" s32 fn_803838E4(S803838E4 *arg0, const s32 *arg1) {
+extern "C" s32 IzCollCache_TestEntry(S803838E4 *arg0, const s32 *arg1) {
     HitTest *self = (HitTest *)arg0;
-extern Entry60 lbl_8056B770[64];
-extern s32 lbl_80570AC0;
+extern Entry60 gIzCollHits[64];
+extern s32 gIzCollHitCount;
 u32 count;
 f32 *tri;
 u32 i;
 HitRecord60 *dst;
 tri=(f32*)((u8*)arg1+arg1[6]*16);
 count=arg1[4];
-lbl_80570AC0=0;
+gIzCollHitCount=0;
 i=0;
 for(;i<count;tri+=12,i++) {
 if(self->test(tri)) {
@@ -322,7 +322,7 @@ arg0->tri[2].w=v11;
 arg0->f34=arg0->f6C;
 arg0->f30=arg0->f70;
 arg0->f2C=IzFSqrt(arg0->f2C);
-dst=(HitRecord60*)&lbl_8056B770[lbl_80570AC0];
+dst=(HitRecord60*)&gIzCollHits[gIzCollHitCount];
 dst->pos=arg0->f8;
 dst->normal=arg0->f18;
 dst->f20=arg0->f28;
@@ -333,15 +333,15 @@ dst->tri[0]=arg0->tri[0];
 dst->tri[1]=arg0->tri[1];
 dst->tri[2]=arg0->tri[2];
 arg0->f68=dst;
-lbl_80570AC0++;
+gIzCollHitCount++;
 break;
 }
 }
-return lbl_80570AC0;
+return gIzCollHitCount;
 }
 #pragma pop
 
-s32 fn_80383AD8(S80383AD8 *arg0) {
+s32 IzCollCache_IsValid(S80383AD8 *arg0) {
     s32 result;
 
     result = 0;
@@ -357,10 +357,10 @@ static inline s32 *fn_80383AF0_next(s32 *entry) {
     return (next != 0) ? entry + next * 4 : 0;
 }
 
-s32 fn_80383AF0(S80383AD8 *arg0, void *arg1, s32 *arg2) {
+s32 IzCollCache_QuerySegment(S80383AD8 *arg0, void *arg1, s32 *arg2) {
 
-    extern void * lbl_80439B48[];
-    extern T_lbl_8056B740 lbl_8056B740;
+    extern void * IzCollSegment_vtbl[];
+    extern T_lbl_8056B740 gIzCollSettings;
     struct {
         void *a;
         void *b;
@@ -373,20 +373,20 @@ s32 fn_80383AF0(S80383AD8 *arg0, void *arg1, s32 *arg2) {
     } s;
     s32 *entry;
 
-    if (fn_80383AD8(arg0) == 0) {
+    if (IzCollCache_IsValid(arg0) == 0) {
         return 0;
     }
     s.mask = arg2;
     s.unk70 = 0;
     s.unk6C = 0;
-    s.a = lbl_80439B48;
+    s.a = IzCollSegment_vtbl;
     s.obj = arg1;
-    s.b = &lbl_8056B740;
+    s.b = &gIzCollSettings;
     s.result = 0;
     entry = &arg0->f20;
     do {
         if (entry[4] != 0 && ((entry[1] & arg2[0]) ^ arg2[1]) == 0 && ((entry[3] & arg2[2]) ^ arg2[3]) == 0) {
-            if (fn_803838E4((S803838E4 *)&s, entry) != 0) {
+            if (IzCollCache_TestEntry((S803838E4 *)&s, entry) != 0) {
                 break;
             }
         }
@@ -395,18 +395,18 @@ s32 fn_80383AF0(S80383AD8 *arg0, void *arg1, s32 *arg2) {
     return s.result;
 }
 
-void fn_80383BF0(Obj80439B48 *arg0, M2C_UNK arg1) {
-    M2C_UNK fn_80385214(void *, M2C_UNK, s32, s32);
+void IzCollSegment_TestTriangle(IzCollSegment *arg0, M2C_UNK arg1) {
+    M2C_UNK IzColl_SegmentTriangleHit(void *, M2C_UNK, s32, s32);
     s32 temp_r5;
 
     temp_r5 = arg0->f78;
-    fn_80385214(arg0, arg1, temp_r5, temp_r5 + 0x10);
+    IzColl_SegmentTriangleHit(arg0, arg1, temp_r5, temp_r5 + 0x10);
 }
 
-M2C_UNK fn_80383BFC(const CollShape80382E3C *arg0,s32 arg1,void *arg2) {
-s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
-extern void * lbl_80439B58[];
-extern T_lbl_8056B740 lbl_8056B740;
+M2C_UNK IzColl_QuerySphere(const CollShape80382E3C *arg0,s32 arg1,void *arg2) {
+s32 IzColl_TestModel(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
+extern void * IzCollSphere_vtbl[];
+extern T_lbl_8056B740 gIzCollSettings;
 extern s32 lbl_8056B760[];
 Param80382E3C s;
 if(!arg1 || !arg0)return 0;
@@ -416,23 +416,23 @@ s.shape=*arg0;
 s.param=arg2;
 s.zero2=0;
 s.zero1=0;
-s.a=lbl_80439B58;
-s.b=&lbl_8056B740;
+s.a=IzCollSphere_vtbl;
+s.b=&gIzCollSettings;
 s.result=NULL;
-if(((s32 (*)(s32 *,void **))fn_803846C0)(s.shape.w,&s.a) && s.result)
+if(((s32 (*)(s32 *,void **))IzColl_TestModel)(s.shape.w,&s.a) && s.result)
  s.result->f24=IzFSqrt(s.result->f24);
 return (s32)s.result;
 }
 
-void fn_80383D14(Obj80439B58 *arg0, M2C_UNK arg1) {
-    M2C_UNK fn_803855D0();
+void IzCollSphere_TestTriangle(IzCollSphere *arg0, M2C_UNK arg1) {
+    M2C_UNK IzColl_SphereTriangleHit();
     s32 temp_r5;
 
     temp_r5 = arg0->f78;
-    fn_803855D0(arg0, arg1, temp_r5, temp_r5 + 0x10);
+    IzColl_SphereTriangleHit(arg0, arg1, temp_r5, temp_r5 + 0x10);
 }
 
-void fn_80383D20(S80383AD8 *arg0, s32 arg1) {
+void IzCollCache_Init(S80383AD8 *arg0, s32 arg1) {
     M2C_UNK IzStdMemcpy(void *, s32, s32);
     extern const f32 lbl_80575868[2];
 
@@ -450,7 +450,7 @@ void fn_80383D20(S80383AD8 *arg0, s32 arg1) {
     arg0->f3C = 0;
 }
 
-s32 fn_80383D94(void *arg0) {
+s32 IzCollCache_StoreHits(void *arg0) {
     typedef struct {
         s32 unk0;
         u32 unk4;
@@ -466,12 +466,12 @@ s32 fn_80383D94(void *arg0) {
         s32 unk3C;
         u8 data[1][0x30];
     } Hdr;
-    extern Entry60 lbl_8056B770[64];
-    extern s32 lbl_80570AC0;
+    extern Entry60 gIzCollHits[64];
+    extern s32 gIzCollHitCount;
     M2C_UNK IzStdMemcpy(void *, s32, s32);
     Hdr *hdr = arg0;
     s32 result = 0;
-    s32 count = lbl_80570AC0;
+    s32 count = gIzCollHitCount;
     u8 *dst;
     s32 i;
 
@@ -482,12 +482,12 @@ s32 fn_80383D94(void *arg0) {
         hdr->unk3C = 0;
         if (count != 0) {
             dst = (u8 *) hdr->data;
-            hdr->unk24 = lbl_8056B770[0].unk2C;
+            hdr->unk24 = gIzCollHits[0].unk2C;
             hdr->unk20 = 0;
-            hdr->unk2C = lbl_8056B770[0].unk28;
+            hdr->unk2C = gIzCollHits[0].unk28;
             hdr->unk28 = 0;
             for (i = 0; i < count; i++) {
-                IzStdMemcpy(dst, (s32) lbl_8056B770[i].data, 0x30);
+                IzStdMemcpy(dst, (s32) gIzCollHits[i].data, 0x30);
                 dst += 0x30;
             }
             result = 1;
@@ -496,13 +496,13 @@ s32 fn_80383D94(void *arg0) {
     return result;
 }
 
-void fn_80383E68(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    fn_80383D20((void *) arg0, arg2);
-    ((void (*)(s32, s32, s32))fn_80383BFC)(arg1, arg2, arg3);
-    fn_80383D94((void *) arg0);
+void IzCollCache_Build(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    IzCollCache_Init((void *) arg0, arg2);
+    ((void (*)(s32, s32, s32))IzColl_QuerySphere)(arg1, arg2, arg3);
+    IzCollCache_StoreHits((void *) arg0);
 }
 
-s32 fn_80383ED4(s32 arg0) {
+s32 IzCollCache_CalcSize(s32 arg0) {
     u32 var_r4;
 
     var_r4 = arg0 / 30;
@@ -512,7 +512,7 @@ s32 fn_80383ED4(s32 arg0) {
     return ((var_r4 * 0x2C) + 2) * 0x10;
 }
 
-void fn_80383F1C(S80383F1C *arg0, s32 arg1) {
+void IzCollCache_InitHeader(S80383F1C *arg0, s32 arg1) {
     M2C_UNK IzStdMemZero(void *, s32);
 
     IzStdMemZero(arg0, 0x20);
@@ -521,50 +521,50 @@ void fn_80383F1C(S80383F1C *arg0, s32 arg1) {
     arg0->f4 = arg1 >> 4;
 }
 
-void fn_80383F70(void) {
+void IzColl_Exit(void) {
 
 }
 
-void fn_80383F74(s32 arg0) {
-    extern T_lbl_8056B740 lbl_8056B740;
-    ((s32 *)&lbl_8056B740)[0] = arg0;
+void IzColl_SetFirstHitOnly(s32 arg0) {
+    extern T_lbl_8056B740 gIzCollSettings;
+    ((s32 *)&gIzCollSettings)[0] = arg0;
 }
 
-M2C_UNK *fn_80383F80(void) {
-    extern T_lbl_8056B740 lbl_8056B740;
+M2C_UNK *IzColl_IsFirstHitOnly(void) {
+    extern T_lbl_8056B740 gIzCollSettings;
 
-    return *(M2C_UNK **) &lbl_8056B740;
+    return *(M2C_UNK **) &gIzCollSettings;
 }
 
-void fn_80383F8C(s32 arg0) {
-    extern T_lbl_8056B740 lbl_8056B740;
+void IzColl_SetBackfaceCull(s32 arg0) {
+    extern T_lbl_8056B740 gIzCollSettings;
 
-    lbl_8056B740.f4 = arg0;
+    gIzCollSettings.f4 = arg0;
 }
 
-s32 fn_80383F9C(void) {
-    extern T_lbl_8056B740 lbl_8056B740;
-    return lbl_8056B740.f4;
+s32 IzColl_GetBackfaceCull(void) {
+    extern T_lbl_8056B740 gIzCollSettings;
+    return gIzCollSettings.f4;
 }
 
-void fn_80383FAC(f32 farg0) {
-    extern T_lbl_8056B740 lbl_8056B740;
-    T_lbl_8056B740 *p = &lbl_8056B740;
+void IzColl_SetMargin(f32 farg0) {
+    extern T_lbl_8056B740 gIzCollSettings;
+    T_lbl_8056B740 *p = &gIzCollSettings;
 
     p->f1C = farg0;
 }
 
 void fn_80383FBC(s32 arg0) {
-    extern T_lbl_8056B740 lbl_8056B740;
-    ((s32 *)&lbl_8056B740)[5] = arg0;
+    extern T_lbl_8056B740 gIzCollSettings;
+    ((s32 *)&gIzCollSettings)[5] = arg0;
 }
 
-void fn_80383FCC(S80383AD8 *arg0) {
-    extern s32 lbl_80570AC0;
-    extern void (*lbl_80570AC4)(void *);
+void IzColl_NotifyHit(S80383AD8 *arg0) {
+    extern s32 gIzCollHitCount;
+    extern void (*gIzCollHitCallback)(void *);
 
-    arg0->f20 = lbl_80570AC0;
-    lbl_80570AC4(arg0);
+    arg0->f20 = gIzCollHitCount;
+    gIzCollHitCallback(arg0);
 }
 
 
@@ -578,20 +578,20 @@ const f32 lbl_80575868[2] = { 0.0f, 0.0f };
 
 #pragma pop
 
-void *lbl_80439B38[4] = {
-    0, 0, &fn_80382F54, 0
+void *IzCollCapsule_vtbl[4] = {
+    0, 0, &IzCollCapsule_TestTriangle, 0
 };
-void *lbl_80439B48[4] = {
-    0, 0, &fn_80383BF0, 0
+void *IzCollSegment_vtbl[4] = {
+    0, 0, &IzCollSegment_TestTriangle, 0
 };
-void *lbl_80439B58[4] = {
-    0, 0, &fn_80383D14, 0
+void *IzCollSphere_vtbl[4] = {
+    0, 0, &IzCollSphere_TestTriangle, 0
 };
 
 #pragma force_active on
-s32 lbl_80570AC0 = 0;  /* 0x80570AC0 */
-void (*lbl_80570AC4)(void *) = 0;  /* 0x80570AC4 */
+s32 gIzCollHitCount = 0;  /* 0x80570AC0 */
+void (*gIzCollHitCallback)(void *) = 0;  /* 0x80570AC4 */
 
-T_lbl_8056B740 lbl_8056B740 = {0};  /* 0x8056B740 */
+T_lbl_8056B740 gIzCollSettings = {0};  /* 0x8056B740 */
 s32 lbl_8056B760[4] = {0};  /* 0x8056B760 */
-Entry60 lbl_8056B770[64] = {0};  /* 0x8056B770 */
+Entry60 gIzCollHits[64] = {0};  /* 0x8056B770 */

@@ -1,7 +1,7 @@
 /* Functions from 0x80165764 to 0x8016678C, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameGlobals.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/S801663DC.h"
 #include "cls/S8014B3B8.h"
 #include "cls/SlgUnitStateBase.h"
@@ -45,13 +45,13 @@ typedef struct S_Ramp_set_80165764 { S_Ramp_set_80165764_MEMBERS } S_Ramp_set_80
     u8 p5C[0x18]; \
     void *f74;
 typedef struct S80165A94 { S80165A94_MEMBERS } S80165A94;
-/* S80165DB8: first parameter of fn_80165DB8 */
+/* S80165DB8: first parameter of SlgArmsSystem_IsResourceReady */
 typedef struct S80165DB8 {
     u8 p0[0x4];
     u8 f4[0x44];
     void *f48;
 } S80165DB8;
-/* SlgArmsSystem: vtable SlgArmsSystem_vtbl (auto/text_80165764.c); ctor/dtor SlgArmsSystem_ctor; alloc size 0xB8; base Obj803DFE00 */
+/* SlgArmsSystem: vtable SlgArmsSystem_vtbl (auto/text_80165764.c); ctor/dtor SlgArmsSystem_ctor; alloc size 0xB8; base GnkTask */
 typedef struct SlgArmsSystem {
     s32 f0;
     u32 f4;
@@ -205,7 +205,7 @@ static inline void Ramp_set(S_Ramp_set_80165764 *arg0, f32 end, f32 start, f32 z
 
 #pragma cplusplus off
 
-/* T_fn_8000FBB0_ret: the object fn_8000FBB0 returns */
+/* T_fn_8000FBB0_ret: the object GnkEnvGet returns */
 typedef struct T_fn_8000FBB0_ret {
     u8 p0[0x28];
     union { void *f28; s32 f28_s; };
@@ -214,11 +214,11 @@ void *SlgArmsSystem_ctor(SlgArmsSystem *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkTask_ctor2(void *);
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     M2C_UNK IzMemSet(s32, s32, s32);
-    T_fn_8000FBB0_ret *fn_8000FBB0(s32);
+    T_fn_8000FBB0_ret *GnkEnvGet(s32);
     M2C_UNK HyScreen_GetCenter(void *, void *, void *);
     M2C_UNK GnkPrintf(const char *, ...);
     extern void *SlgArmsSystem_vtbl[];
-    extern const struct Pool_lbl_803C0978 lbl_803C0978;
+    extern const struct Pool_lbl_803C0978 SlgArmsSystemStrings;
 
     GnkTask_ctor2(arg0);
     SlgMsgNode_ctor((s32)&arg0->f34, arg2);
@@ -240,10 +240,10 @@ void *SlgArmsSystem_ctor(SlgArmsSystem *arg0, s32 arg1, s32 arg2) {
     arg0->f9C = 0.0f;
     arg0->fA0 = 0.0f;
     arg0->fA4 = 0.0f;
-    HyScreen_GetCenter(fn_8000FBB0(1)->f28, &arg0->unkA8, &arg0->unkAC);
+    HyScreen_GetCenter(GnkEnvGet(1)->f28, &arg0->unkA8, &arg0->unkAC);
     arg0->fB0 = arg0->unkA8;
     arg0->fB4 = arg0->unkAC;
-    GnkPrintf(lbl_803C0978.s0);
+    GnkPrintf(SlgArmsSystemStrings.s0);
     return arg0;
 }
 
@@ -264,17 +264,17 @@ void *SlgArmsSystem_dtor(SlgUnitStateBase *arg0, s32 arg1) {
 
 void SlgArmsSystem_Kill(SlgArmsSystem *arg0) {
     M2C_UNK GnkPrintf(const char *, ...);
-    void fn_80165FF8(SlgArmsSystem *);
-    extern const struct Pool_lbl_803C0978 lbl_803C0978;
+    void SlgArmsSystem_Release(SlgArmsSystem *);
+    extern const struct Pool_lbl_803C0978 SlgArmsSystemStrings;
 
-    fn_80165FF8(arg0);
-    GnkPrintf(lbl_803C0978.s22);
+    SlgArmsSystem_Release(arg0);
+    GnkPrintf(SlgArmsSystemStrings.s22);
     arg0->f18 |= 0x80000000;
 }
 
 void SlgArmsSystem_Phase2Post(SlgArmsSystem *arg0){
-s32 fn_8014B3B8(void*);
-T_fn_8000FBB0_ret *fn_8000FBB0(s32);
+s32 SlgArmsTimer_Update(void*);
+T_fn_8000FBB0_ret *GnkEnvGet(s32);
 void HyScreen_SetCenter(s32,f32,f32);
 
 f32 lo,hi;
@@ -282,7 +282,7 @@ S8014B3B8 *p =(S8014B3B8 *)&arg0->f78;
 s32 changed=0;
 s32 i=0;
 hi=1.0f;lo=(-1.0f);
-do {if(fn_8014B3B8(p)){
+do {if(SlgArmsTimer_Update(p)){
 s32 done; f32 v;
 if(i==0){p->f4+=p->f8;
 if(p->f4>=hi || p->f4<=lo) done=1; else done=0;
@@ -295,7 +295,7 @@ else {f32 b,t,a;b=p->f14;a=p->f10;t=p->f4;v=t*(b-a)+a;}
 arg0->fB4=v;}
 changed=1;
 }i++;p++;}while(i<2);
-if(changed)HyScreen_SetCenter(fn_8000FBB0(1)->f28_s,arg0->fB0,arg0->fB4);
+if(changed)HyScreen_SetCenter(GnkEnvGet(1)->f28_s,arg0->fB0,arg0->fB4);
 }
 
 static inline s32 GetArg80165A94(S_GetArg80165A94_80165764 *args, u32 n) {
@@ -312,7 +312,7 @@ extern "C" s32 SlgArmsSystem_CreateResourceInGarden(S80165A94 *arg0,const T_GetA
     void *HyTexture_ctor(void *, s32, s32);
     s32 HyTexture_IsReady(void *);
     M2C_UNK OSSleepTicks(s32, u32);
-    extern const struct Pool_lbl_803C0978 lbl_803C0978;
+    extern const struct Pool_lbl_803C0978 SlgArmsSystemStrings;
     S80165A94 *p;
     s32 i;
     void *obj;
@@ -321,7 +321,7 @@ extern "C" s32 SlgArmsSystem_CreateResourceInGarden(S80165A94 *arg0,const T_GetA
 
     n = arg1c->f68;
     if (n != 11) {
-        GnkErrorf(lbl_803C0978.s40, n, 11);
+        GnkErrorf(SlgArmsSystemStrings.s40, n, 11);
         arg0->f4 |= 0x40000000;
         return 0;
     }
@@ -378,7 +378,7 @@ extern "C" s32 SlgArmsSystem_CreateResourceInGarden(S80165A94 *arg0,const T_GetA
 }
 #pragma cplusplus off
 
-s32 fn_80165DB8(S80165DB8 *arg0) { s32 i; for(i=0;i<5;i++){ T_fn_80165DB8_p *p=arg0->f48; u32 flags; if(p==NULL)return 0; flags=p->f4; if(flags&0x40000000)return 0; if(!(flags&0x20000000))return 0; arg0=(S80165DB8 *)arg0->f4; } return 1; }
+s32 SlgArmsSystem_IsResourceReady(S80165DB8 *arg0) { s32 i; for(i=0;i<5;i++){ T_fn_80165DB8_p *p=arg0->f48; u32 flags; if(p==NULL)return 0; flags=p->f4; if(flags&0x40000000)return 0; if(!(flags&0x20000000))return 0; arg0=(S80165DB8 *)arg0->f4; } return 1; }
 
 M2C_UNK SlgArmsSystem_CreateResourcePreLoad(s32 arg0, s32 arg1) {    SlgArmsSystem *arg0_s;
 
@@ -387,33 +387,33 @@ M2C_UNK SlgArmsSystem_CreateResourcePreLoad(s32 arg0, s32 arg1) {    SlgArmsSyst
     void *GnkTask_New(s32);
     void *SlgArmsRes_ctor(void *, s32, const char *, s32);
     extern T_lbl_8056FFBC *gSlgWork;
-    extern const struct Pool_lbl_803C0978 lbl_803C0978;
+    extern const struct Pool_lbl_803C0978 SlgArmsSystemStrings;
     const char *name;
     s32 id;
     void *obj;
 
     SlgArmsSystem_DeleteResourcePreLoad(arg0, arg1);
     arg0_s = (SlgArmsSystem *)arg0;
-    name = lbl_803C0978.sA7;
+    name = SlgArmsSystemStrings.sA7;
     id = SlgMakeArmsPath(arg1, gSlgWork->f68);
     obj = GnkTask_New(0x5C);
     if (obj != NULL) {
         obj = SlgArmsRes_ctor(obj, arg0, name, id);
     }
     arg0_s->f5C[arg1] = obj;
-    GnkPrintf(lbl_803C0978.sB4, id);
+    GnkPrintf(SlgArmsSystemStrings.sB4, id);
 }
 
 #pragma cplusplus on
 extern "C" void SlgArmsSystem_DeleteResourcePreLoad(s32 arg0, s32 arg1) {
-    extern const struct Pool_lbl_803C0978 lbl_803C0978;
+    extern const struct Pool_lbl_803C0978 SlgArmsSystemStrings;
     VChild *child;
     SlgArmsSystem *base;
 
     base = (SlgArmsSystem *)arg0;
     child = ((VChild *)base->f5C[arg1]);
     if (child) {
-        GnkPrintf(lbl_803C0978.sEE);
+        GnkPrintf(SlgArmsSystemStrings.sEE);
     }
     child = ((VChild *)base->f5C[arg1]);
     if (child) {
@@ -422,7 +422,7 @@ extern "C" void SlgArmsSystem_DeleteResourcePreLoad(s32 arg0, s32 arg1) {
     }
 }
 
-extern "C" void fn_80165FF8(SlgArmsSystem *arg0) {
+extern "C" void SlgArmsSystem_Release(SlgArmsSystem *arg0) {
     s32 i;
 
     for (i = 0; i < 5; i++) {
@@ -454,7 +454,7 @@ extern "C" void fn_80165FF8(SlgArmsSystem *arg0) {
 
 #pragma cplusplus reset
 
-void fn_801660D4(s32 arg0) {
+void ArmsSysCreateResourcePreLoad(s32 arg0) {
     M2C_UNK SlgArmsSystem_CreateResourcePreLoad(s32, s32);
     extern T_lbl_8056FF88 *gSlgMain;
     T_lbl_8056FF88 *var_r5;
@@ -477,7 +477,7 @@ void fn_801660D4(s32 arg0) {
     }
 }
 
-void fn_80166118(s32 arg0) {
+void ArmsSysDeleteResourcePreLoad(s32 arg0) {
     void SlgArmsSystem_DeleteResourcePreLoad(s32, s32);
     extern T_lbl_8056FF88 *gSlgMain;
     T_lbl_8056FF88 *var_r5;
@@ -500,7 +500,7 @@ void fn_80166118(s32 arg0) {
     }
 }
 
-void fn_8016615C(void) {
+void ArmsSysDeleteAllResourcePreLoad(void) {
     void SlgArmsSystem_DeleteResourcePreLoad(s32, s32);
     extern T_lbl_8056FF88 *gSlgMain;
     s32 var_r0;
@@ -528,13 +528,13 @@ void fn_8016615C(void) {
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-s32 fn_801661D0(s32 arg0) { T_lbl_8056FF88 *mgr=gSlgMain; T_lbl_8056FF88_f90 *sub; T_fn_80165DB8_p *obj; u32 flags; sub=mgr?mgr->f90:NULL; if(sub==NULL) return 0; sub=mgr?gSlgMain->f90:NULL; obj=sub->f5C[arg0]; if(obj==NULL) return 0; flags=obj->f4; return (flags & 0x40000000)?0:(flags & 0x20000000); }
+s32 ArmsSysIsResourcePreLoadReady(s32 arg0) { T_lbl_8056FF88 *mgr=gSlgMain; T_lbl_8056FF88_f90 *sub; T_fn_80165DB8_p *obj; u32 flags; sub=mgr?mgr->f90:NULL; if(sub==NULL) return 0; sub=mgr?gSlgMain->f90:NULL; obj=sub->f5C[arg0]; if(obj==NULL) return 0; flags=obj->f4; return (flags & 0x40000000)?0:(flags & 0x20000000); }
 
 typedef struct V_fn_80166244_b_arg0_4 {
     u8 p0[0x5C];
     s32 f5C;
 } V_fn_80166244_b_arg0_4;
-s32 fn_80166244(s32 arg0) {
+s32 ArmsSysGetResourcePreLoad(s32 arg0) {
 extern T_lbl_8056FF88 *gSlgMain;
 s32 a,b;
 T_lbl_8056FF88 *mgr=gSlgMain;
@@ -582,7 +582,7 @@ sub->f84=0.0f;
 Ramp_set((S_Ramp_set_80165764 *)&sub->f90,y,sub->fB4,0.0f,0.25f);
 }
 }
-/* T_fn_801C116C_ret: the unit's data block fn_801C116C returns */
+/* T_fn_801C116C_ret: the unit's data block SlgUnit_GetTeamData returns */
 typedef struct T_fn_801C116C_ret {
     s32 f0;
     u8 p4[0x9C];
@@ -591,14 +591,14 @@ typedef struct T_fn_801C116C_ret {
     s32 f100;
 } T_fn_801C116C_ret;
 void ArmsSysSetScreenCenterTypeCoop(S801663DC *arg0) {
-T_fn_801C116C_ret *fn_801C116C(void *);
+T_fn_801C116C_ret *SlgUnit_GetTeamData(void *);
 f64 asin(f32,f32);
 s32 IzFtoI(f32);
 f32 IzItoF(s32);
 M2C_UNK IzMtx_Inverse(void*,void*);
 M2C_UNK IzMtx_MultVecRot(void*,void*,void*);
 
-extern const struct Pool_lbl_803C0978 lbl_803C0978;
+extern const struct Pool_lbl_803C0978 SlgArmsSystemStrings;
 f32 mat[12];
 QuatA040 q;
 T_lbl_8056FFBC_f50 *data; T_lbl_8056FF88_f90 *sub;
@@ -606,13 +606,13 @@ s32 state,angle,dir,flag;
 f32 x,y,z;
 if(!Mgr_getSub2()) return;
 data=gSlgWork->f50;
-state=fn_801C116C(arg0)->f0;
+state=SlgUnit_GetTeamData(arg0)->f0;
 if((u32)(state-1)>1) { if(state==0) {sub=Mgr_getSub2(); y=data->f97C;x=data->f978;z=sub->fB0;
 sub->f78=0;sub->f7C=0.0f;sub->f78=1;sub->f88=z;sub->f8C=x;sub->f80=0.25f;sub->f84=0.0f;
 Ramp_set((S_Ramp_set_80165764 *)sub->f90,y,sub->fB4,0.0f,0.25f);} return; }
-if(fn_801C116C(arg0)->f0==1) {
+if(SlgUnit_GetTeamData(arg0)->f0==1) {
 q=conjugateA040((QuatA040*)arg0->f434);
-sub=(T_lbl_8056FF88_f90 *)fn_801C116C(arg0)->fA0;
+sub=(T_lbl_8056FF88_f90 *)SlgUnit_GetTeamData(arg0)->fA0;
 IzMtx_Inverse(mat,sub);
 IzMtx_MultVecRot(&q,mat,&q);
 y=q.y; x=q.x;
@@ -620,16 +620,16 @@ dir=IzFtoI(10430.378f*(f32)asin(x,y));
 angle=(s32)(0.005493164f*IzItoF(arg0->fF0));
 if(-dir<0) { if((u32)(angle-90)<=179) flag=1;else flag=0; }
 else if((u32)(angle-90)<=179 || angle<=-90) flag=0;else flag=1;
-} else flag=fn_801C116C(arg0)->f100==0;
+} else flag=SlgUnit_GetTeamData(arg0)->f100==0;
 if(flag) {sub=Mgr_getSub2(); y=data->f98C;x=data->f988;z=sub->fB0;
 sub->f78=0;sub->f7C=0.0f;sub->f78=1;sub->f88=z;sub->f8C=x;sub->f80=1.0f;sub->f84=0.0f;
-Ramp_set((S_Ramp_set_80165764 *)&sub->f90,y,sub->fB4,0.0f,1.0f); GnkPrintf(lbl_803C0978.s124);}
+Ramp_set((S_Ramp_set_80165764 *)&sub->f90,y,sub->fB4,0.0f,1.0f); GnkPrintf(SlgArmsSystemStrings.s124);}
 else {sub=Mgr_getSub2(); y=data->f984;x=data->f980;z=sub->fB0;
 sub->f78=0;sub->f7C=0.0f;sub->f78=1;sub->f88=z;sub->f8C=x;sub->f80=1.0f;sub->f84=0.0f;
-Ramp_set((S_Ramp_set_80165764 *)&sub->f90,y,sub->fB4,0.0f,1.0f); GnkPrintf(lbl_803C0978.s161);}
+Ramp_set((S_Ramp_set_80165764 *)&sub->f90,y,sub->fB4,0.0f,1.0f); GnkPrintf(SlgArmsSystemStrings.s161);}
 }
 
-void fn_801666F4(void) {
+void ArmsSysResetScreenCenter(void) {
 
     T_lbl_8056FF88 *mgr = gSlgMain;
     T_fn_801666F4_sub *sub;
@@ -664,18 +664,18 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-extern void fn_8019A3D0();
-extern void fn_800F0240();
+extern void SlgMsgNode_BroadcastMessage();
+extern void SlgMsgNode_OnMessage();
 void *SlgArmsSystem_vtbl[20] = {
     0, 0, &SlgArmsSystem_dtor, &IzTask_Phase1Pre,
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &SlgArmsSystem_Phase2Post, &IzTask_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgArmsSystem_Kill, 0, 0,
-    &SlgArmsSystem_dtor_thunk, &fn_8019A3D0, &fn_800F0240, 0
+    &SlgArmsSystem_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, 0
 };
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-const struct Pool_lbl_803C0978 lbl_803C0978 = {
+const struct Pool_lbl_803C0978 SlgArmsSystemStrings = {
     "[SLG][SlgArmsSystem] Initialized.",
     "[SLG][SlgArmsSystem] Release.",
     "[SLG][SlgArmsSystem] CreateResourceInGarden() The number of resources is different.(Gro3=%d. Define=%d",

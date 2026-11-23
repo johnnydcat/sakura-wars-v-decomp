@@ -33,7 +33,7 @@ struct T_fn_8002FA44_obj { T_fn_8002FA44_obj_MEMBERS };
 struct T_8002F87C_1 { T_8002F87C_1_MEMBERS };
 extern void *AbkAction200_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();

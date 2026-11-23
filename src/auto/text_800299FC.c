@@ -1,7 +1,7 @@
 /* Functions from 0x800299FC to 0x8002A794, a part of text_800299FC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5460.h"
-#include "cls/Obj803E5180.h"
+#include "cls/AbkAction602.h"
+#include "cls/AbkAction.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_Obj803E54A0_2C: what AbkAction609.f2C points to (struct conversion, step 5) */
 #define T_Obj803E54A0_2C_MEMBERS \
@@ -100,7 +100,7 @@ void IzVec_Scale(void*,void*,f32);
 
 extern T_lbl_805709A0 *gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -137,7 +137,7 @@ void AbkDelete(void);
 
 s32 IzHeap_Alloc(s32, s32, s32);
 
-void * fn_8001FE80(void *arg0, s32 arg1);
+void * AbkData_GetResource(void *arg0, s32 arg1);
 
 void AbkAction_ResetParams(void);
 
@@ -171,9 +171,9 @@ void AbkAction_AddParam(void);
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *AbkAction619_ctor(AbkAction619 *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
-void fn_8002A190(AbkAction619 *,s32);
+void AbkAction619_LoadKey(AbkAction619 *,s32);
 s32 IzHeap_Alloc(s32,s32,s32);
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 u32 initial;
 u32 count;
@@ -190,7 +190,7 @@ initial=*(u32 *)arg0->f2C->f8;
 count=((initial<<8)&0xFF0000)|(initial<<24)|((initial>>8)&0xFF00)|((initial>>24)&0xFF);
 if(count>=1) {
 arg0->f34=count;
-mem=IzHeap_Alloc(lbl_8056FDA0,count*16,0);
+mem=IzHeap_Alloc(gAbkWorkHeap,count*16,0);
 arg0->f40=mem;
 if(mem) {
 arg0->f30=mem;
@@ -200,7 +200,7 @@ q=(T_fn_800299FC_q *)((char *)arg0+offset);
 q->f60=0;
 q->f70=0;
 q->f6C=0.0f;
-fn_8002A190(arg0,i);
+AbkAction619_LoadKey(arg0,i);
 i++; offset+=0x24;
 } while(i<3);
 p=arg0->f2C;
@@ -228,12 +228,12 @@ M2C_UNK AbkAction619_dtor(AbkAction619 *arg0, s32 arg1) {
     M2C_UNK IzHeap_Free(s32, s32, s32);
     M2C_UNK AbkAction_dtor(void *, s32);
     void AbkDelete();
-    extern s32 lbl_8056FDA0;
+    extern s32 gAbkWorkHeap;
 
     if (arg0 != NULL) {
         arg0->f4 = AbkAction619_vtbl;
         if (arg0->f40 != 0) {
-            IzHeap_Free(lbl_8056FDA0, arg0->f40, 0);
+            IzHeap_Free(gAbkWorkHeap, arg0->f40, 0);
         }
         arg0->f40 = 0;
         arg0->f30 = 0;
@@ -305,8 +305,8 @@ void AbkAction619_CalcUpdate(AbkAction619 *arg0, void *arg1, f32 arg2) {
     f32 IzVec_Dot(void *, void *);
     void IzVec_Scale(void *, void *, f32);
     M2C_UNK IzVec_Add();
-    void fn_803629CC(void *, void *);
-    void fn_8002A190(AbkAction619 *, s32);
+    void HyEnv_ClearDepth(void *, void *);
+    void AbkAction619_LoadKey(AbkAction619 *, s32);
     f32 IzVecDistance(void *, void *);
     extern T_lbl_805709A0 *gHyCurrentEnv;
     
@@ -367,7 +367,7 @@ void AbkAction619_CalcUpdate(AbkAction619 *arg0, void *arg1, f32 arg2) {
                     } else {
                         self->f10.i = self->f10.i + 1;
                     }
-                    fn_8002A190(arg0, j);
+                    AbkAction619_LoadKey(arg0, j);
                 }
             }
         }
@@ -433,15 +433,15 @@ void AbkAction619_CalcUpdate(AbkAction619 *arg0, void *arg1, f32 arg2) {
                 ((V_fn_80029CDC_arg0_f40_i_16 *)(arg0->f40 + i * 16))->fC = d;
             }
         }
-        fn_803629CC((void *) gHyCurrentEnv, &arg0->f30);
+        HyEnv_ClearDepth((void *) gHyCurrentEnv, &arg0->f30);
         return;
     }
     arg0->f0 |= 0x40000000;
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_8002A190(AbkAction619 *arg0, s32 arg1);
-void fn_8002A190(AbkAction619 *arg0, s32 arg1) {
+void AbkAction619_LoadKey(AbkAction619 *arg0, s32 arg1);
+void AbkAction619_LoadKey(AbkAction619 *arg0, s32 arg1) {
 
 u32 index;
 T_fn_8002A190_track *track =((void **)arg0->f2C)[arg1+3];
@@ -469,7 +469,7 @@ state->f50=state->f54;
 }
 #pragma global_optimizer on /* hack: the target is optimizer-off code here; no natural form found */
 
-M2C_UNK AbkAction602_ctor(Obj803E5460 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+M2C_UNK AbkAction602_ctor(AbkAction602 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
 
     AbkAction_ctor(arg0);
@@ -492,7 +492,7 @@ void *AbkAction602_dtor(void *arg0, s32 arg1) {
 }
 
 void AbkAction602_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK AbkAction602_ctor(Obj803E5460 *, void *, M2C_UNK, M2C_UNK);
+    M2C_UNK AbkAction602_ctor(AbkAction602 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
     ptr = (void *) AbkNew(0x34);
@@ -505,7 +505,7 @@ s32 AbkAction602_GetType(void) {
     return 0x25A;
 }
 
-void AbkAction602_CalcPost(Obj803E5460 *arg0) {
+void AbkAction602_CalcPost(AbkAction602 *arg0) {
     f32 AbkAction_GetTime(void *, u32);
     u32 raw;
     f32 t;
@@ -521,7 +521,7 @@ void AbkAction602_CalcPost(Obj803E5460 *arg0) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *AbkAction609_ctor(AbkAction609 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
- void *fn_8001FE80(void *,s32);
+ void *AbkData_GetResource(void *,s32);
  
  T_Obj803E54A0_28 *data; u32 count; T_fn_8002A4B8_found *found;
  u32 index; T_Obj803E54A0_28_f30 *table; u32 raw;
@@ -534,7 +534,7 @@ void *AbkAction609_ctor(AbkAction609 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
   count=table->f18;
   if(ABDA_SWAP32(index)<ABDA_SWAP32(count)) {
    raw=*table->f1C[ABDA_SWAP32(index)];
-   found=fn_8001FE80(arg0->f8,ABDA_SWAP32(raw));
+   found=AbkData_GetResource(arg0->f8,ABDA_SWAP32(raw));
    raw=arg0->f2C->f8;
    if((s32)ABDA_SWAP32(raw)<found->f3C) {
     return arg0;
@@ -574,8 +574,8 @@ s32 AbkAction609_GetType(void) {
 }
 
 void AbkAction609_CalcUpdate(AbkAction609 *arg0) {
-void *fn_8001FE80(void *,s32);
-void fn_8036AFA8(void *,u32,void *,u32);
+void *AbkData_GetResource(void *,s32);
+void HyObject_SetTextureSlot(void *,u32,void *,u32);
 void *result;
 u32 raw;
 u32 raw2;
@@ -583,10 +583,10 @@ if ((arg0->f0&0x40000000) || arg0->f28->f20==0) return;
 {
 arg0->f28->f24=2;
 raw=*(arg0->f28->f30)->f1C[ABDA_SWAP32(arg0->f2C->f4)];
-result=fn_8001FE80(arg0->f8,ABDA_SWAP32(raw));
+result=AbkData_GetResource(arg0->f8,ABDA_SWAP32(raw));
 raw2=arg0->f2C->f8;
 raw=arg0->f2C->f0;
-fn_8036AFA8((void *)arg0->f28->f20,ABDA_SWAP32(raw),result,ABDA_SWAP32(raw2));
+HyObject_SetTextureSlot((void *)arg0->f28->f20,ABDA_SWAP32(raw),result,ABDA_SWAP32(raw2));
 if (ABDA_SWAP32(arg0->f2C->fC) != 0) {
 arg0->f28->f58|=1;
 }

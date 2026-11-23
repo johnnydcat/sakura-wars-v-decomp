@@ -1,7 +1,7 @@
 /* Functions from 0x800DF8CC to 0x800E0908, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/IzPadClient.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 #include "cls/IzFile.h"
 
 extern "C" {
@@ -29,7 +29,7 @@ typedef struct S800DF8D8 { S800DF8D8_MEMBERS } S800DF8D8;
     u8 p14[0x20]; \
     s32 f34; \
     s32 f38; \
-    struct Obj803DFCB0 *f3C; \
+    struct GnkPadClient *f3C; \
     struct IzFile *f40; \
     s32 f44; \
     s32 *f48; \
@@ -51,13 +51,13 @@ typedef struct S800DF8D8 { S800DF8D8_MEMBERS } S800DF8D8;
     s32 fFC;
 typedef struct SysTrustChart { Obj803EDB70_MEMBERS } SysTrustChart;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800DF998_e T_fn_800DF998_e;
+typedef struct T_SysTrustChart_ctor_e T_SysTrustChart_ctor_e;
 typedef struct T_800DF8CC_2 T_800DF8CC_2;
-#define T_fn_800DF998_e_MEMBERS \
+#define T_SysTrustChart_ctor_e_MEMBERS \
     u8 p0[0x84]; \
     s32 f84; \
     s32 f88;
-struct T_fn_800DF998_e { T_fn_800DF998_e_MEMBERS };
+struct T_SysTrustChart_ctor_e { T_SysTrustChart_ctor_e_MEMBERS };
 #define T_800DF8CC_2_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -103,7 +103,7 @@ struct VEntry {
 M2C_UNK GnkBufferHeapFree(void *);
 
 M2C_UNK fn_8001B480(s32, s32, s32, s32);
-void fn_800D8980(u32, s32, s32);
+void SysSE_Play(u32, s32, s32);
 
 s32 SysDiamantePlayer_CreatePlayer(s32, s32);
 
@@ -124,7 +124,7 @@ void *SysDiamantePlayer_ctor(void *,void *,s32,const char *,const char *,s32);
 
 extern u8 GnuMovie_vtbl[];
 
-s32 * fn_800BE548(s32 *arg0, s32 arg1);
+s32 * GnuChunk_GetNth(s32 *arg0, s32 arg1);
 
 extern u8 lbl_803B9758[];
 
@@ -141,11 +141,11 @@ void IzFile_Read(void *, s32, s32, s32);
 s32 IzFile_GetSize(void *);
 s32 fn_800081D0(void);
 
-s32 fn_80007FC0(void);
+s32 SysGetStoryProgress(void);
 
-M2C_UNK fn_8001FEC0(s32, s32, s32, s32);
+M2C_UNK AbkData_RebindResource(s32, s32, s32, s32);
 
-s32 fn_800DA240(void);
+s32 SysGameInfo_GetData(void);
 
 void fn_800DF8CC(S800DF8CC *arg0) {
     arg0->f34 = 6;
@@ -187,13 +187,13 @@ void *fn_800DF958(void *arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct V_fn_800DF998_obj_off {
+typedef struct V_SysTrustChart_ctor_obj_off {
     u8 p0[0x8C];
     s32 f8C;
     s32 f90;
     s32 f94;
     s32 f98;
-} V_fn_800DF998_obj_off;
+} V_SysTrustChart_ctor_obj_off;
 void *SysTrustChart_ctor(SysTrustChart *arg0, void *arg1, s32 arg2,T_800DF8CC_2 *arg3) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     M2C_UNK __construct_array(void*,void*,void*,s32,s32);
@@ -202,13 +202,13 @@ void *SysTrustChart_ctor(SysTrustChart *arg0, void *arg1, s32 arg2,T_800DF8CC_2 
     void *GnkPadClient_ctor(void *,s32);
     void *fn_800D88EC(void);
     M2C_UNK fn_800081D0(void);
-    s32 fn_80008058(void);
-    void fn_80008738(void);
-    s32 fn_80007D5C(void);
-    void fn_80007DF4(s32);
-    void fn_80007BE4(s32 *, s32);
-    s32 fn_800077F8(s32);
-    s32 fn_80008090(void);
+    s32 SysGetEpisode(void);
+    void SysUpdateMaxTrust(void);
+    s32 SysGetMaxEpisode(void);
+    void SysSetMaxEpisode(s32);
+    void SysSortHeroinesByTrust(s32 *, s32);
+    s32 SysIsHeroineMet(s32);
+    s32 SysIsLastPartOfEpisode(void);
     s32 fn_80007BA4(s32);
     void fn_800DFD18(void *, s32);
     void fn_800DFD4C(void *, s32);
@@ -224,9 +224,9 @@ void *SysTrustChart_ctor(SysTrustChart *arg0, void *arg1, s32 arg2,T_800DF8CC_2 
     s32 *p;
     s32 off;
     u32 v;
-    T_fn_800DF998_e *e;
+    T_SysTrustChart_ctor_e *e;
     s32 i;
-    Obj803DFCB0 *q;
+    GnkPadClient *q;
     f32 zero;
 
     GnkTask_ctor2(arg0, (s32)arg1);
@@ -246,9 +246,9 @@ void *SysTrustChart_ctor(SysTrustChart *arg0, void *arg1, s32 arg2,T_800DF8CC_2 
     self->f58 = 0;
     self->f5C = 0;
     fn_800DFDF0(self);
-    q = (Obj803DFCB0 *)GnkNew(0x218);
+    q = (GnkPadClient *)GnkNew(0x218);
     if (q != NULL) {
-        q = (Obj803DFCB0 *)GnkPadClient_ctor(q, 0);
+        q = (GnkPadClient *)GnkPadClient_ctor(q, 0);
     }
     self->f3C = q;
     zero = 35.0f;
@@ -256,9 +256,9 @@ void *SysTrustChart_ctor(SysTrustChart *arg0, void *arg1, s32 arg2,T_800DF8CC_2 
     q->f34 = zero;
     self->f3C->f1B0 = fn_800D88EC();
     self->f60 = fn_800081D0();
-    self->f64 = fn_80008058() == 1 ? 0 : fn_800081D0();
-    fn_80008738();
-    v = fn_80007D5C();
+    self->f64 = SysGetEpisode() == 1 ? 0 : fn_800081D0();
+    SysUpdateMaxTrust();
+    v = SysGetMaxEpisode();
     self->f6C = v;
     if (self->f60 != 0) {
         v = v > ((u32 (*)(void *))fn_800DFDB4)(obj) ? v : ((u32 (*)(void *))fn_800DFDB4)(obj);
@@ -266,25 +266,25 @@ void *SysTrustChart_ctor(SysTrustChart *arg0, void *arg1, s32 arg2,T_800DF8CC_2 
     self->f74 = v;
     self->f70 = v != ((u32)self->f6C);
     if (self->f60 != 0) {
-        fn_80007DF4(v);
+        SysSetMaxEpisode(v);
     }
     self->f78 = ((s32 (*)(void *))fn_800DFDD8)(obj);
     self->f7C = ((s32 (*)(void *))fn_800DFDE0)(obj);
     self->f80 = ((s32 (*)(void *))fn_800DFDE8)(obj);
     {
         struct Ids { s32 values[5]; } table = *(const struct Ids *)lbl_803BA698;
-        fn_80007BE4(table.values, 5);
+        SysSortHeroinesByTrust(table.values, 5);
         p = table.values;
         for (i = 0, off = 0; i < 5; i++, p++, off += 0x18) {
-            e = (T_fn_800DF998_e *)(obj + off);
-            e->f84 = fn_800077F8(*p);
+            e = (T_SysTrustChart_ctor_e *)(obj + off);
+            e->f84 = SysIsHeroineMet(*p);
             e->f88 = *p - 2;
-            ((V_fn_800DF998_obj_off *)(obj + off))->f8C = fn_80008090() ? 1 : fn_80007BA4(*p);
-            V_fn_800DF998_obj_off *vV_fn_800DF998_obj_off = (V_fn_800DF998_obj_off *)(obj + off);
+            ((V_SysTrustChart_ctor_obj_off *)(obj + off))->f8C = SysIsLastPartOfEpisode() ? 1 : fn_80007BA4(*p);
+            V_SysTrustChart_ctor_obj_off *vV_fn_800DF998_obj_off = (V_SysTrustChart_ctor_obj_off *)(obj + off);
             vV_fn_800DF998_obj_off->f90 = ((s32 (*)(void *, s32))fn_800DFD18)(obj, *p);
-            V_fn_800DF998_obj_off *vV_fn_800DF998_obj_off2 = (V_fn_800DF998_obj_off *)(obj + off);
+            V_SysTrustChart_ctor_obj_off *vV_fn_800DF998_obj_off2 = (V_SysTrustChart_ctor_obj_off *)(obj + off);
             vV_fn_800DF998_obj_off2->f94 = ((s32 (*)(void *, s32))fn_800DFD4C)(obj, *p);
-            V_fn_800DF998_obj_off *vV_fn_800DF998_obj_off3 = (V_fn_800DF998_obj_off *)(obj + off);
+            V_SysTrustChart_ctor_obj_off *vV_fn_800DF998_obj_off3 = (V_SysTrustChart_ctor_obj_off *)(obj + off);
             vV_fn_800DF998_obj_off3->f98 = ((s32 (*)(void *, s32))fn_800DFD80)(obj, *p);
         }
     }
@@ -320,7 +320,7 @@ void fn_800DFD18(void *arg0, s32 arg1) {
     M2C_UNK fn_80169420(M2C_UNK, s32);
     M2C_UNK tmp;
 
-    tmp = fn_800DA240();
+    tmp = SysGameInfo_GetData();
     fn_80169420(tmp, arg1);
 }
 
@@ -330,7 +330,7 @@ void fn_800DFD4C(void *arg0, s32 arg1) {
     M2C_UNK fn_8016951C(M2C_UNK, s32);
     M2C_UNK tmp;
 
-    tmp = fn_800DA240();
+    tmp = SysGameInfo_GetData();
     fn_8016951C(tmp, arg1);
 }
 
@@ -340,17 +340,17 @@ void fn_800DFD80(void *arg0, s32 arg1) {
     M2C_UNK fn_80169618(M2C_UNK, s32);
     M2C_UNK tmp;
 
-    tmp = fn_800DA240();
+    tmp = SysGameInfo_GetData();
     fn_80169618(tmp, arg1);
 }
 
 void fn_800DFDB4(void);
 
 void fn_800DFDB4(void) {
-    M2C_UNK fn_800DA240(void);
+    M2C_UNK SysGameInfo_GetData(void);
     M2C_UNK fn_80169F08(void);
 
-    fn_800DA240();
+    SysGameInfo_GetData();
     fn_80169F08();
 }
 
@@ -390,10 +390,10 @@ void SysTrustChart_Phase2Pre(SysTrustChart *arg0) {
     void *GnkNew(s32);
     void *IzFile_ctor(void *, const char *, s32, s32);
     s32 IzFile_IsError(void *);
-    M2C_UNK fn_80007FC0(void);
-    M2C_UNK fn_80007758(s32);
+    M2C_UNK SysGetStoryProgress(void);
+    M2C_UNK SysGetHeroineState(s32);
     M2C_UNK fn_800081D0(void);
-    M2C_UNK fn_8001FEC0(s32, s32, s32, s32);
+    M2C_UNK AbkData_RebindResource(s32, s32, s32, s32);
     M2C_UNK SysDiamantePlayer_DeletePlayer(s32, s32);
     M2C_UNK SysCaution_ReqCmdClose(s32);
 
@@ -447,43 +447,43 @@ void SysTrustChart_Phase2Pre(SysTrustChart *arg0) {
     case 4:
         if (!(varg0->f4 & 0x10000000)) break; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->f4 |= 0x80000000;
-        fn_800D8980(0x9C44, 0, 0);
+        SysSE_Play(0x9C44, 0, 0);
         arg0->f5C = (VEntry *)SysDiamantePlayer_CreatePlayer(arg0->f54, 0);
         fn_8001B480(((s32)arg0->f5C), 0x1E, 1, 3);
         arg0->f5C->v03(arg0->f6C + 0x33, 1);
         if (arg0->f60 == 0) {
-            a = fn_80007FC0() / 100;
-            b = fn_80007FC0() % 100;
+            a = SysGetStoryProgress() / 100;
+            b = SysGetStoryProgress() % 100;
             if (a == 1 && b == 1) k = 0; else k = 1;
         } else {
             k = 2;
         }
-        fn_8001FEC0(arg0->f58, (s32)fn_800BE548(arg0->f48, k), 6, 0);
-        fn_8001FEC0(arg0->f58, (s32)fn_800BE548(arg0->f48, arg0->f78 + 0x2C), 0x24, 0);
-        fn_8001FEC0(arg0->f58, (s32)fn_800BE548(arg0->f48, arg0->f7C + 0x2C), 0x2E, 0);
-        fn_8001FEC0(arg0->f58, (s32)fn_800BE548(arg0->f48, arg0->f80 + 0x2C), 0x38, 0);
+        AbkData_RebindResource(arg0->f58, (s32)GnuChunk_GetNth(arg0->f48, k), 6, 0);
+        AbkData_RebindResource(arg0->f58, (s32)GnuChunk_GetNth(arg0->f48, arg0->f78 + 0x2C), 0x24, 0);
+        AbkData_RebindResource(arg0->f58, (s32)GnuChunk_GetNth(arg0->f48, arg0->f7C + 0x2C), 0x2E, 0);
+        AbkData_RebindResource(arg0->f58, (s32)GnuChunk_GetNth(arg0->f48, arg0->f80 + 0x2C), 0x38, 0);
         for (i = 0; i < 5; i++) {
             if (arg0->f84[i].f0) {
                 arg0->f5C->v03(i + 1, 1);
                 arg0->f5C->v03(i + 0xB, 1);
                 if (arg0->f60 == 0) {
-                    if (arg0->f84[i].f4 == 0 && fn_80007758(2) == 2) k = 3;
+                    if (arg0->f84[i].f4 == 0 && SysGetHeroineState(2) == 2) k = 3;
                     else k = (arg0->f84[i].f4 + 1) * 6;
                 } else {
                     k = arg0->f84[i].f4 * 6 + 9;
                 }
-                fn_8001FEC0(arg0->f58, (s32)fn_800BE548(arg0->f48, k + arg0->f84[i].f8), i + 1, 0);
-                fn_8001FEC0(arg0->f58, (s32)fn_800BE548(arg0->f48, arg0->f84[i].f4 + 0x24), i + 0xB, 0);
-                fn_8001FEC0(arg0->f58, (s32)fn_800BE548(arg0->f48, arg0->f84[i].f8 + 0x29), i + 0x15, 0);
-                fn_8001FEC0(arg0->f58, (s32)fn_800BE548(arg0->f48, arg0->f84[i].fC + 0x2C), i + 0x1F, 0);
-                fn_8001FEC0(arg0->f58, (s32)fn_800BE548(arg0->f48, arg0->f84[i].f10 + 0x2C), i + 0x29, 0);
-                fn_8001FEC0(arg0->f58, (s32)fn_800BE548(arg0->f48, arg0->f84[i].f14 + 0x2C), i + 0x33, 0);
+                AbkData_RebindResource(arg0->f58, (s32)GnuChunk_GetNth(arg0->f48, k + arg0->f84[i].f8), i + 1, 0);
+                AbkData_RebindResource(arg0->f58, (s32)GnuChunk_GetNth(arg0->f48, arg0->f84[i].f4 + 0x24), i + 0xB, 0);
+                AbkData_RebindResource(arg0->f58, (s32)GnuChunk_GetNth(arg0->f48, arg0->f84[i].f8 + 0x29), i + 0x15, 0);
+                AbkData_RebindResource(arg0->f58, (s32)GnuChunk_GetNth(arg0->f48, arg0->f84[i].fC + 0x2C), i + 0x1F, 0);
+                AbkData_RebindResource(arg0->f58, (s32)GnuChunk_GetNth(arg0->f48, arg0->f84[i].f10 + 0x2C), i + 0x29, 0);
+                AbkData_RebindResource(arg0->f58, (s32)GnuChunk_GetNth(arg0->f48, arg0->f84[i].f14 + 0x2C), i + 0x33, 0);
                 {
                     s32 *res;
                     k = 0x3F;
                     res = arg0->f48;
                     if ((u32)(arg0->f84[i].f4 + 2) != 6) k = 0x3E;
-                    fn_8001FEC0(arg0->f58, (s32)fn_800BE548(res, k), i + 0x65, 0);
+                    AbkData_RebindResource(arg0->f58, (s32)GnuChunk_GetNth(res, k), i + 0x65, 0);
                 }
             } else {
                 arg0->f5C->v03(i + 0x15, 1);
@@ -496,7 +496,7 @@ void SysTrustChart_Phase2Pre(SysTrustChart *arg0) {
     case 5:
         if (arg0->f38 > 0) { arg0->f38--; break; }
         if (arg0->f70 == 0) { arg0->f34 = 6; arg0->f38 = 0; break; }
-        fn_800D8980(0x9C49, 0, 0);
+        SysSE_Play(0x9C49, 0, 0);
         arg0->f5C->v03(0x1F, 1);
         fn_8001B480(((s32)arg0->f5C), arg0->f6C + 0x33, 1, 4);
         arg0->f5C->v03(arg0->f74 + 0x33, 1);
@@ -514,7 +514,7 @@ void SysTrustChart_Phase2Pre(SysTrustChart *arg0) {
         x = (arg0->f3C)->f60;
         if (((x & 0x100010) || arg0->fFC) && arg0->f64) {
             arg0->fFC = 0;
-            fn_800D8980(0x9C45, 0, 0);
+            SysSE_Play(0x9C45, 0, 0);
             if (arg0->f68 == 0) {
                 arg0->f68 = 1;
                 fn_8001B480(((s32)arg0->f5C), arg0->f74 + 0x33, 1, 1);
@@ -536,7 +536,7 @@ void SysTrustChart_Phase2Pre(SysTrustChart *arg0) {
             break;
         }
         if (!(x & 0x200020)) break;
-        fn_800D8980(0x9C45, 0, 0);
+        SysSE_Play(0x9C45, 0, 0);
         fn_8001B480(((s32)arg0->f5C), 6, 1, arg0->f68 + 3);
         fn_8001B480(((s32)arg0->f5C), 0x10, 1, arg0->f68 + 3);
         if (arg0->f68 == 0) fn_8001B480(((s32)arg0->f5C), arg0->f74 + 0x33, 1, 3);

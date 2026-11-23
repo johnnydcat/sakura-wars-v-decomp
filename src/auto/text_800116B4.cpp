@@ -19,9 +19,9 @@ typedef struct S80011194 { S80011194_MEMBERS } S80011194;
 
 s32 GnkNew(s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
-s32 fn_800160C8(void);
+s32 GnkGetSequenceId(void);
 
 struct DelObj10 {
     u8 pad[0x10];
@@ -210,25 +210,25 @@ s32 GnkMsSetMovieTable(s32 arg0, s32 arg1);
 
 void GnkMsPlayMovie(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_80011D6C(s32 arg0);
+void GnkMsAddMovie(s32 arg0);
 
 void fn_80011D78(void);
 
 void GnkMsStopMovie(void);
 
-void fn_80011D88(s32 arg0);
+void GnkMsPauseMovie(s32 arg0);
 
 void fn_80011D94(void);
 
-void fn_80011D9C(void);
+void GnkMsIsMovieEnd(void);
 
-void fn_80011DA4(void);
+void GnkMsIsMoviePlaying(void);
 
 void fn_80011DAC(s32 arg0);
 
 void GnkMsGetMovie(void);
 
-void fn_80011DC0(s32 arg0, f32 farg0);
+void GnkMsSetMovieVolume(s32 arg0, f32 farg0);
 
 s32 GnkMsSetBgmTable(s32 arg0, s32 arg1);
 
@@ -251,7 +251,7 @@ void GnkHbmCreate(void);
 s32 GnkHbmUpdate(void);
 s32 GnkHbmIsActive(void);
 
-void fn_80019518(void);
+void GnkHbmReset(void);
 
 void WdcCreate(void);
 

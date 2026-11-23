@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ80405DF0_H
 #define CLS_OBJ80405DF0_H
-#include "cls/Obj803DFE00.h"
-/* SlgEnvCtrl: vtable SlgEnvCtrl_vtbl (auto/text_8019A0C4.cpp); ctor/dtor SlgEnvCtrl_ctor; alloc size 0x80; base Obj803DFE00 */
+#include "cls/GnkTask.h"
+/* SlgEnvCtrl: vtable SlgEnvCtrl_vtbl (auto/text_8019A0C4.cpp); ctor/dtor SlgEnvCtrl_ctor; alloc size 0x80; base GnkTask */
 #define Obj80405DF0_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \

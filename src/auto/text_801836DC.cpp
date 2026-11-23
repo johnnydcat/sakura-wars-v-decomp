@@ -3,16 +3,16 @@
 #include "cls/GameGlobals.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/SlgEvent.h"
-#include "cls/Obj803DF4E0.h"
-#include "cls/Obj803ECB00.h"
-#include "cls/Obj803ECAB0.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/IzBase.h"
+#include "cls/AbsManager.h"
+#include "cls/AbsFile.h"
+#include "cls/GnkTask.h"
 #include "cls/SlgFile.h"
 #include "cls/S800A4098.h"
 #include "cls/S800A40AC.h"
-#include "cpp/Obj803DF4E0.hpp"
-#include "cpp/Obj803DFE00.hpp"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/IzBase.hpp"
+#include "cpp/GnkTask.hpp"
+#include "cpp/SlgUnit.hpp"
 
 typedef struct Str803C1FE0 {
     /* 0x000 */ char s0[0x1A]; /* "[SLG][Event] Initialized." */
@@ -25,7 +25,7 @@ typedef struct Str803C1FE0 {
 } Str803C1FE0;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S801848C8: first parameter of fn_801848C8, fn_80184B1C, fn_80184964, fn_80184A00, fn_80184AB8 (merged) */
+/* S801848C8: first parameter of SlgEvent_AddSimpleNotice, SlgEvent_PlayLinkedSe, SlgEvent_HasSimpleNotice, SlgEvent_LinkSeToNotice, SlgEvent_UnlinkSeFromNotice (merged) */
 typedef struct S801848C8 {
     u8 p0[0x5C];
     struct T_fn_80184964_e *f5C;
@@ -116,7 +116,7 @@ struct T_fn_80184E94_arg1 { T_fn_80184E94_arg1_MEMBERS };
 
 void *SlgFile_ctor(void *, void *, const char *, s32);
 s32 GnkGetBufferHeap(void);
-void fn_801CCE20(void *, s32, s32);
+void SlgFile_Read(void *, s32, s32);
 
 void *GnkNew(s32);
 
@@ -129,17 +129,17 @@ extern T_lbl_8056FF88 *gSlgMain;
 
 void *ScrSystem_Get(void);
 void ScrSystem_UnregisterModule(void *, s32);
-void fn_80184870(SlgEvent *);
-void fn_80184BB8(SlgEvent *);
-void fn_80184358(SlgEvent *);
-void fn_80184194(SlgEvent *);
+void SlgEvent_ClearSimpleNotices(SlgEvent *);
+void SlgEvent_ClearSeLinks(SlgEvent *);
+void SlgEvent_ReleaseEventScript(SlgEvent *);
+void SlgEvent_ReleaseScript(SlgEvent *);
 s32 HyObjManager_GetHeap(void);
 s32 HyTexSystem_GetHeap(void);
 M2C_UNK IzHeap_Free(s32,s32,s32);
 
 void *GnkTask_New(s32);
 
-M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
+M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
 
 static inline void *GetUnk9C(void) {
     extern T_lbl_8056FF88 *gSlgMain;
@@ -166,11 +166,11 @@ void *SlgEvent_ctor(SlgEvent *arg0, s32 arg1, void *arg2) {
     void fn_80184C34(s32);
     extern void *SlgEvent_vtbl[];
     extern u8 lbl_803E7620[];
-    extern void *lbl_80404780[];
-    extern void *lbl_80404D58[];
-    extern void *lbl_80403CB8[];
-    extern void *lbl_80404270[];
-    extern void *lbl_80403F68[];
+    extern void *SlgEventScrInstSysSet_vtbl[];
+    extern void *SlgEventScrInstUnitSet_vtbl[];
+    extern void *SlgEventScrInstAbsSet_vtbl[];
+    extern void *SlgEventScrInstSoundSet_vtbl[];
+    extern void *SlgEventScrInstCamSet_vtbl[];
     extern const Str803C1FE0 lbl_803C1FE0;
     extern s32 gSlgEvent;
     S800A4098 *mgr;
@@ -217,8 +217,8 @@ void *SlgEvent_ctor(SlgEvent *arg0, s32 arg1, void *arg2) {
         parent = (s32)arg0; if (arg0) parent = (s32)&arg0->f34;
         p->f0 = lbl_803E7620;
         SlgMsgNode_ctor((s32)&p->f4, parent);
-        p->f0 = lbl_80404780;
-        p->f4 = &lbl_80404780[5];
+        p->f0 = SlgEventScrInstSysSet_vtbl;
+        p->f4 = &SlgEventScrInstSysSet_vtbl[5];
     }
     if (!(arg0->f80 = ScrSystem_RegisterModule(mgr, p))) goto fail;
 
@@ -227,8 +227,8 @@ void *SlgEvent_ctor(SlgEvent *arg0, s32 arg1, void *arg2) {
         parent = (s32)arg0; if (arg0) parent = (s32)&arg0->f34;
         p->f0 = lbl_803E7620;
         SlgMsgNode_ctor((s32)&p->f4, parent);
-        p->f0 = lbl_80404D58;
-        p->f4 = &lbl_80404D58[5];
+        p->f0 = SlgEventScrInstUnitSet_vtbl;
+        p->f4 = &SlgEventScrInstUnitSet_vtbl[5];
     }
     if (!(arg0->f84 = ScrSystem_RegisterModule(mgr, p))) goto fail;
 
@@ -237,8 +237,8 @@ void *SlgEvent_ctor(SlgEvent *arg0, s32 arg1, void *arg2) {
         parent = (s32)arg0; if (arg0) parent = (s32)&arg0->f34;
         p->f0 = lbl_803E7620;
         SlgMsgNode_ctor((s32)&p->f4, parent);
-        p->f0 = lbl_80403CB8;
-        p->f4 = &lbl_80403CB8[5];
+        p->f0 = SlgEventScrInstAbsSet_vtbl;
+        p->f4 = &SlgEventScrInstAbsSet_vtbl[5];
     }
     if (!(arg0->f88 = ScrSystem_RegisterModule(mgr, p))) goto fail;
 
@@ -247,8 +247,8 @@ void *SlgEvent_ctor(SlgEvent *arg0, s32 arg1, void *arg2) {
         parent = (s32)arg0; if (arg0) parent = (s32)&arg0->f34;
         p->f0 = lbl_803E7620;
         SlgMsgNode_ctor((s32)&p->f4, parent);
-        p->f0 = lbl_80404270;
-        p->f4 = &lbl_80404270[5];
+        p->f0 = SlgEventScrInstSoundSet_vtbl;
+        p->f4 = &SlgEventScrInstSoundSet_vtbl[5];
     }
     if (!(arg0->f8C = ScrSystem_RegisterModule(mgr, p))) goto fail;
 
@@ -257,8 +257,8 @@ void *SlgEvent_ctor(SlgEvent *arg0, s32 arg1, void *arg2) {
         parent = (s32)arg0; if (arg0) parent = (s32)&arg0->f34;
         p->f0 = lbl_803E7620;
         SlgMsgNode_ctor((s32)&p->f4, parent);
-        p->f0 = lbl_80403F68;
-        p->f4 = &lbl_80403F68[5];
+        p->f0 = SlgEventScrInstCamSet_vtbl;
+        p->f4 = &SlgEventScrInstCamSet_vtbl[5];
     }
     if (!(arg0->f90 = ScrSystem_RegisterModule(mgr, p))) goto fail;
 
@@ -290,7 +290,7 @@ handle=arg0->f78;
 if(handle) {IzHeap_Free(HyObjManager_GetHeap(),handle,0);arg0->f78=0;}
 handle=arg0->f7C;
 if(handle) {IzHeap_Free(HyTexSystem_GetHeap(),handle,0);arg0->f7C=0;}
-fn_80184870(arg0);fn_80184BB8(arg0);fn_80184358(arg0);fn_80184194(arg0);
+SlgEvent_ClearSimpleNotices(arg0);SlgEvent_ClearSeLinks(arg0);SlgEvent_ReleaseEventScript(arg0);SlgEvent_ReleaseScript(arg0);
 manager=(S800A40AC *)ScrSystem_Get();
 manager->f18&=0xF10F7FFF;
 p=arg0;i=0;
@@ -306,40 +306,40 @@ arg0->f18|=0x80000000;
 
 void SlgEvent_Phase1Pre(SlgEvent *arg0) {
 void *SlgFile_ctor(void *,void *,const char *,s32);
-void fn_801CCE20(void *,s32,s32);
+void SlgFile_Read(void *,s32,s32);
 char *SlgMakeStageEventDir(u32);
 s32 GnkGetMainHeap();
-void fn_80184E94(SlgEvent *,void *);
-s32 fn_80184268(SlgEvent *,s32,s32);
+void SlgEvent_SwapScriptHeader(SlgEvent *,void *);
+s32 SlgEvent_LoadEventScript(SlgEvent *,s32,s32);
 s32 AbsCheckStreamingFile(void *,s32);
-void fn_800C7938(void *,s32);
-void fn_8019EEBC(void *);
+void AbsManager_PlayStart(void *,s32);
+void SlgMovie_Resume(void *);
 void *MrsGetUnit(s32);
 void fn_80202730();
 void AbsPhase1Pre(void *,f32);
 void *ScrSystem_FindHandle(void *,s32);
-extern s32 lbl_8056FFA0;
+extern s32 gSlgEvtHeap;
 extern T_lbl_8056FFC8 *gSlgRoot;
 extern const f32 lbl_805732F0;
 SlgFile *p;
 s32 handle;
 gSlgWork->f18=0;
-fn_80184870(arg0);
+SlgEvent_ClearSimpleNotices(arg0);
 switch(arg0->state) {
 case 1:
 p=(SlgFile *)GnkTask_New(0x58);
 if(p) p=(SlgFile *)SlgFile_ctor(p,arg0,SlgMakeStageEventDir(gSlgFlag->f0),(s32)gSlgWork->f1C);
 arg0->loader=p;
 if(!p) goto fail;
-fn_801CCE20(arg0->loader,GnkGetMainHeap(),0);
+SlgFile_Read(arg0->loader,GnkGetMainHeap(),0);
 (arg0->loader)->f50=1;
 arg0->state++;
 case 2:
 p=arg0->loader;
 if(!(p->f4&0x80000000)) {
 arg0->f50=p->f3C;
-fn_80184E94(arg0,(void*)arg0->f50);
-fn_80184268(arg0,arg0->f50,(s32)gSlgWork->f1C);
+SlgEvent_SwapScriptHeader(arg0,(void*)arg0->f50);
+SlgEvent_LoadEventScript(arg0,arg0->f50,(s32)gSlgWork->f1C);
 p=arg0->loader;
 if(p) {
 ((Obj803DFE00V*)p)->m800074F8();
@@ -352,7 +352,7 @@ p=(SlgFile *)GnkTask_New(0x58);
 if(p) p=(SlgFile *)SlgFile_ctor(p,arg0,SlgMakeStageEventDir(gSlgFlag->f0),(s32)gSlgWork->f1C);
 arg0->loader=p;
 if(!p) goto fail;
-fn_801CCE20(p,lbl_8056FFA0,0);
+SlgFile_Read(p,gSlgEvtHeap,0);
 (arg0->loader)->f50=1;
 arg0->state++;
 case 4:
@@ -360,7 +360,7 @@ p=arg0->loader;
 if(p->f4&0x80000000) break;
 arg0->f54=p->f3C;
 if(!AbsCheckStreamingFile(arg0->f58,arg0->f54)) goto fail;
-fn_800C7938(arg0->f58,arg0->f6C);
+AbsManager_PlayStart(arg0->f58,arg0->f6C);
 p=arg0->loader;
 if(p) {
 ((Obj803DFE00V*)p)->m800074F8();
@@ -375,9 +375,9 @@ arg0->state++;
 } break;
 case 7:
 gSlgWork->fC=0;
-fn_80184358(arg0);
+SlgEvent_ReleaseEventScript(arg0);
 arg0->f64=0;
-fn_8019EEBC(gSlgRoot->f64);
+SlgMovie_Resume(gSlgRoot->f64);
 if(MrsGetUnit(0x1003)) fn_80202730();
 arg0->state=0;
 break;
@@ -442,7 +442,7 @@ void SlgEvent_Phase4Pre(SlgEvent *arg0) {
     }
 }
 
-s32 fn_8018401C(SlgEvent *arg0,s32 arg1) {
+s32 SlgEvent_LoadScript(SlgEvent *arg0,s32 arg1) {
  extern const Str803C1FE0 lbl_803C1FE0;
  extern T_lbl_8056FFBC *gSlgWork;
  void *ScrSystem_Get(void);
@@ -476,9 +476,9 @@ s32 fn_8018401C(SlgEvent *arg0,s32 arg1) {
  return 0;
 }
 
-void fn_80184194(SlgEvent *arg0) {
+void SlgEvent_ReleaseScript(SlgEvent *arg0) {
     void *ScrSystem_Get(void);
-    void fn_800A3CDC(void *, s32);
+    void ScrSystem_DeleteHandle(void *, s32);
     void ScrSystem_ReleaseBinary(void *, s32);
     extern T_lbl_8056FFBC *gSlgWork;
     void *obj;
@@ -487,7 +487,7 @@ void fn_80184194(SlgEvent *arg0) {
     obj = ScrSystem_Get();
     temp = arg0->f98;
     if (temp != 0) {
-        fn_800A3CDC(obj, temp);
+        ScrSystem_DeleteHandle(obj, temp);
         arg0->f98 = 0;
     }
     temp = arg0->f94;
@@ -498,7 +498,7 @@ void fn_80184194(SlgEvent *arg0) {
     gSlgWork->f4C = 0;
 }
 
-void fn_8018420C(SlgEvent *arg0) {
+void SlgEvent_SuspendScript(SlgEvent *arg0) {
     void *ScrSystem_FindHandle(void *, s32);
     void *ScrSystem_Get(void);
     void *obj;
@@ -513,7 +513,7 @@ void fn_8018420C(SlgEvent *arg0) {
     }
 }
 
-s32 fn_80184268(SlgEvent *arg0, s32 arg1, s32 arg2) {
+s32 SlgEvent_LoadEventScript(SlgEvent *arg0, s32 arg1, s32 arg2) {
     extern const Str803C1FE0 lbl_803C1FE0;
     void *ScrSystem_Get(void);
     void *ScrSystem_FindHandle(void *, s32);
@@ -547,13 +547,13 @@ s32 fn_80184268(SlgEvent *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-void fn_80184358(SlgEvent *arg0) {
+void SlgEvent_ReleaseEventScript(SlgEvent *arg0) {
     void *ScrSystem_Get(void);
-    void fn_800A3CDC(void *, s32);
+    void ScrSystem_DeleteHandle(void *, s32);
     void ScrSystem_ReleaseBinary(void *, s32);
     M2C_UNK IzHeap_Free(s32, s32, s32);
     s32 GnkGetMainHeap(void);
-    extern s32 lbl_8056FFA0;
+    extern s32 gSlgEvtHeap;
     void *obj;
     s32 temp;
     s32 temp2;
@@ -561,7 +561,7 @@ void fn_80184358(SlgEvent *arg0) {
     obj = ScrSystem_Get();
     temp = arg0->fA0;
     if (temp != 0) {
-        fn_800A3CDC(obj, temp);
+        ScrSystem_DeleteHandle(obj, temp);
         arg0->fA0 = 0;
     }
     temp = arg0->f9C;
@@ -571,7 +571,7 @@ void fn_80184358(SlgEvent *arg0) {
     }
     temp = arg0->f54;
     if (temp != 0) {
-        IzHeap_Free(lbl_8056FFA0, temp, 0);
+        IzHeap_Free(gSlgEvtHeap, temp, 0);
         arg0->f54 = 0;
     }
     temp2 = arg0->f50;
@@ -585,7 +585,7 @@ void SlgEvent_Procedure(SlgEvent *arg0, u32 arg1) {
     extern T_lbl_8056FFBC *gSlgWork;
     extern T_lbl_8056FF68 *gSlgFlag;
     extern s32 lbl_8056FF6C;
-    void fn_80184BB8(SlgEvent *);
+    void SlgEvent_ClearSeLinks(SlgEvent *);
     T_lbl_8056FFBC_f68 *p; T_lbl_8056FFBC *q;
     switch (arg1) {
     case 2:
@@ -593,7 +593,7 @@ if (gSlgWork->f10==2 && lbl_8056FF6C==0)
             gSlgFlag->f2A8=1;
         break;
     case 3:
-fn_80184BB8(arg0);
+SlgEvent_ClearSeLinks(arg0);
         arg0->state=7;
         break;
     case 6:
@@ -627,45 +627,45 @@ gSlgWork->f18|=0x100; break;
 gSlgWork->f18|=0x200; break;
     }
 }
-void fn_80184590(SlgEvent *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void SlgEvent_AbsPlayStart(SlgEvent *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  void *GnkNew(s32);
  void *AbsManager_ctor(void *);
- void *fn_8000FBB0(s32);
- void fn_800C7B58(void *,void *,s32,s32);
+ void *GnkEnvGet(s32);
+ void AbsManager_AddCamera(void *,void *,s32,s32);
  s32 SlgEvent_LoadAbr(SlgEvent *,s32);
- void fn_8019AA9C(void *);
+ void SlgEnvCtrl_RequestGarbageCollection(void *);
  char *SlgMakeStageEventDir(u32);
  void strncpy(s32,s32,s32);
  char *strcpy(char *,const char *);
- void fn_80184C18(s32,s32,s32,f32);
- extern void (*lbl_8056FE98)(s32,s32,s32,f32);
+ void SlgEvent_SimpleNoticeCallback(s32,s32,s32,f32);
+ extern void (*gAbsMessageCallback)(s32,s32,s32,f32);
  extern T_lbl_8056FF68 *gSlgFlag;
  extern T_lbl_8056FFBC *gSlgWork;
  extern T_lbl_8056FFC8 *gSlgRoot;
- Obj803ECB00 *p;
- Obj803ECAB0 *q;
+ AbsManager *p;
+ AbsFile *q;
  if(arg2) arg0->f4|=1; else arg0->f4&=~1;
- p=(Obj803ECB00 *)GnkNew(0x84);if(p) p=(Obj803ECB00 *)AbsManager_ctor(p);
+ p=(AbsManager *)GnkNew(0x84);if(p) p=(AbsManager *)AbsManager_ctor(p);
  arg0->f58=p;
  if(p) {
- fn_8019AA9C(gSlgRoot?gSlgRoot->f6C:0);
+ SlgEnvCtrl_RequestGarbageCollection(gSlgRoot?gSlgRoot->f6C:0);
  SlgEvent_LoadAbr(arg0,arg4);
  strncpy((s32)arg0->f58->f7C->fileName,(s32)SlgMakeStageEventDir(gSlgFlag->f0),31);
  p=arg0->f58;p->f64=10;
  q=p->f7C;q->fD4=10;
- lbl_8056FE98=fn_80184C18;
- fn_800C7B58(arg0->f58,fn_8000FBB0(0),-1,10000);
- fn_800C7B58(arg0->f58,fn_8000FBB0(1),0,10000);
- fn_800C7B58(arg0->f58,fn_8000FBB0(2),1,10000);
+ gAbsMessageCallback=SlgEvent_SimpleNoticeCallback;
+ AbsManager_AddCamera(arg0->f58,GnkEnvGet(0),-1,10000);
+ AbsManager_AddCamera(arg0->f58,GnkEnvGet(1),0,10000);
+ AbsManager_AddCamera(arg0->f58,GnkEnvGet(2),1,10000);
  strcpy((char*)gSlgWork->f1C,(char*)arg1);
  arg0->f6C=arg3;arg0->state=3;
  }
 }
 
-void fn_8019AA9C(void *);
+void SlgEnvCtrl_RequestGarbageCollection(void *);
 
-void fn_801846FC(SlgEvent *arg0) {
-    extern s32 lbl_8056FFA0;
+void SlgEvent_AbsPlayEnd(SlgEvent *arg0) {
+    extern s32 gSlgEvtHeap;
     extern T_lbl_8056FFC8 *gSlgRoot;
     Obj803DF4E0V *obj;
     s32 temp;
@@ -681,7 +681,7 @@ void fn_801846FC(SlgEvent *arg0) {
     }
     temp = arg0->f54;
     if (temp != 0) {
-        IzHeap_Free(lbl_8056FFA0, temp, 0);
+        IzHeap_Free(gSlgEvtHeap, temp, 0);
         arg0->f54 = 0;
     }
     obj = arg0->f70;
@@ -704,12 +704,12 @@ void fn_801846FC(SlgEvent *arg0) {
         IzHeap_Free(HyTexSystem_GetHeap(), temp2, 0);
         arg0->f7C = 0;
     }
-    fn_8019AA9C(gSlgRoot != NULL ? gSlgRoot->f6C : NULL);
+    SlgEnvCtrl_RequestGarbageCollection(gSlgRoot != NULL ? gSlgRoot->f6C : NULL);
     arg0->f4 &= ~3;
     ((StateObj *) &arg0->f34)->SetState(5);
 }
 
-void fn_80184870(SlgEvent *arg0) {
+void SlgEvent_ClearSimpleNotices(SlgEvent *arg0) {
     M2C_UNK GnkDelete(void *);
     void *next;
     void *e;
@@ -723,12 +723,12 @@ void fn_80184870(SlgEvent *arg0) {
     arg0->f5C = NULL;
 }
 
-M2C_UNK fn_801848C8(S801848C8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5) {
+M2C_UNK SlgEvent_AddSimpleNotice(S801848C8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5) {
     void *GnkNew(s32);
-    void fn_80184B1C(s32, s32, s32);
+    void SlgEvent_PlayLinkedSe(s32, s32, s32);
     T_fn_801848C8_temp_r3 *temp_r3;
 
-    fn_80184B1C((s32)arg0, arg2, arg3);
+    SlgEvent_PlayLinkedSe((s32)arg0, arg2, arg3);
     temp_r3 = (T_fn_801848C8_temp_r3 *)GnkNew(0x14);
     if (temp_r3 == NULL) {
         return 0;
@@ -742,7 +742,7 @@ M2C_UNK fn_801848C8(S801848C8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32
     return 1;
 }
 
-s32 fn_80184964(S801848C8 *arg0, s32 arg1, s32 arg2) {
+s32 SlgEvent_HasSimpleNotice(S801848C8 *arg0, s32 arg1, s32 arg2) {
     T_fn_80184964_e *e;
 
     for (e = arg0->f5C; e != NULL; e = e->f0) {
@@ -762,7 +762,7 @@ void fn_801849A0(S801849A0 *arg0) {
     }
 }
 
-void fn_801849BC(SlgEvent *arg0, s32 arg1) {
+void SlgEvent_ExecEvent(SlgEvent *arg0, s32 arg1) {
     void strncpy(s32, s32, s32);
     extern T_lbl_8056FFBC *gSlgWork;
 
@@ -771,7 +771,7 @@ void fn_801849BC(SlgEvent *arg0, s32 arg1) {
     arg0->state = 1;
 }
 
-s32 fn_80184A00(S801848C8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 SlgEvent_LinkSeToNotice(S801848C8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkNew(s32);
     T_fn_80184A00_e *temp_r3;
     T_fn_80184A00_e *e;
@@ -797,7 +797,7 @@ s32 fn_80184A00(S801848C8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 typedef struct T_fn_80184AB8_prev {
     void * f0;
 } T_fn_80184AB8_prev;
-void fn_80184AB8(S801848C8 *arg0, s32 arg1, s32 arg2) {
+void SlgEvent_UnlinkSeFromNotice(S801848C8 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkDelete(void *);
     T_fn_80184A00_e *e;
     T_fn_80184AB8_prev *prev;
@@ -823,19 +823,19 @@ void fn_80184AB8(S801848C8 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_80184B1C(S801848C8 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
+void SlgEvent_PlayLinkedSe(S801848C8 *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK SlgSound_Play(s32, s32, s32, s32, s32, f32);
     extern const f32 lbl_805732F4;
     T_fn_80184B1C_e *e;
 
     for (e = (T_fn_80184B1C_e *)arg0->f60; e != NULL; e = e->f0) {
         if (e->f4 == arg1 && e->f8 == arg2) {
-            fn_801A0C20(((T_GetUnk9C_ret *)GetUnk9C())->f50, e->fC, 0, 1, -1, lbl_805732F4);
+            SlgSound_Play(((T_GetUnk9C_ret *)GetUnk9C())->f50, e->fC, 0, 1, -1, lbl_805732F4);
         }
     }
 }
 
-void fn_80184BB8(SlgEvent *arg0) {
+void SlgEvent_ClearSeLinks(SlgEvent *arg0) {
     M2C_UNK GnkDelete(void *);
     void *next;
     void *e;
@@ -851,10 +851,10 @@ void fn_80184BB8(SlgEvent *arg0) {
     arg0->f60 = 0;
 }
 
-void fn_80184C18(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
-    M2C_UNK fn_801848C8(S801848C8 *, s32, s32, s32, s32, f32);
+void SlgEvent_SimpleNoticeCallback(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
+    M2C_UNK SlgEvent_AddSimpleNotice(S801848C8 *, s32, s32, s32, s32, f32);
     extern s32 gSlgEvent;
-    fn_801848C8((S801848C8 *)gSlgEvent, arg0, arg1, arg2, arg0, arg3);
+    SlgEvent_AddSimpleNotice((S801848C8 *)gSlgEvent, arg0, arg1, arg2, arg0, arg3);
 }
 
 void fn_80184C34(s32 arg0) {
@@ -867,13 +867,13 @@ s32 SlgEvent_LoadAbr(SlgEvent *arg0, s32 arg1) {
  M2C_UNK GnkErrorf(const char *, ...);
  s32 GnkGetMainHeap(void);
  s32 GnkGetBufferHeap();
- void fn_800C3114(void *, s32, s32, s32);
+ void AbsHeap_AddHeap(void *, s32, s32, s32);
  s32 IzHeap_ctor(void *, s32, s32, s32);
  s32 IzHeap_Alloc(s32, s32, s32);
  extern const Str803C1FE0 lbl_803C1FE0;
  extern const s32 lbl_803C1F40[];
- extern T_lbl_8056FF94 *lbl_8056FF94;
- extern s32 lbl_8056FFA0;
+ extern T_lbl_8056FF94 *gSlgMemPattern;
+ extern s32 gSlgEvtHeap;
  s32 *e;
  Obj803DF4E0V *p;
  if (arg0->f58 == 0) return 0;
@@ -881,12 +881,12 @@ s32 SlgEvent_LoadAbr(SlgEvent *arg0, s32 arg1) {
  if (e[0]) {
   s32 n = 0;
   if (e[0] == 2) n = e[1];
-  fn_800C3114(&arg0->f58->f18, GnkGetMainHeap(), n, 0);
+  AbsHeap_AddHeap(&arg0->f58->f18, GnkGetMainHeap(), n, 0);
  }
  if (e[2]) {
   s32 n = 0;
-  if (e[2] == 1) n = lbl_8056FF94->f1C;
-  fn_800C3114(&arg0->f58->f30, lbl_8056FFA0, n, 0);
+  if (e[2] == 1) n = gSlgMemPattern->f1C;
+  AbsHeap_AddHeap(&arg0->f58->f30, gSlgEvtHeap, n, 0);
  }
  if (e[4]) {
   s32 n = 0;
@@ -896,10 +896,10 @@ s32 SlgEvent_LoadAbr(SlgEvent *arg0, s32 arg1) {
    p = (Obj803DF4E0V *)GnkNew(0x24);
    if (p) p = (Obj803DF4E0V *)IzHeap_ctor(p, arg0->f78, n, 0x40);
    arg0->f70 = p;
-   fn_800C3114(&arg0->f58->f30, (s32)p, -1, 0);
+   AbsHeap_AddHeap(&arg0->f58->f30, (s32)p, -1, 0);
   } else {
    GnkErrorf(lbl_803C1FE0.s61);
-   fn_800C3114(&arg0->f58->f30, HyObjManager_GetHeap(), n, 0);
+   AbsHeap_AddHeap(&arg0->f58->f30, HyObjManager_GetHeap(), n, 0);
   }
  }
  if (e[6]) {
@@ -910,21 +910,21 @@ s32 SlgEvent_LoadAbr(SlgEvent *arg0, s32 arg1) {
    p = (Obj803DF4E0V *)GnkNew(0x24);
    if (p) p = (Obj803DF4E0V *)IzHeap_ctor(p, arg0->f7C, n, 0x40);
    arg0->f74 = p;
-   fn_800C3114(&arg0->f58->f30, (s32)p, -1, 0);
+   AbsHeap_AddHeap(&arg0->f58->f30, (s32)p, -1, 0);
   } else {
    GnkErrorf(lbl_803C1FE0.s9A);
-   fn_800C3114(&arg0->f58->f30, HyTexSystem_GetHeap(), n, 0);
+   AbsHeap_AddHeap(&arg0->f58->f30, HyTexSystem_GetHeap(), n, 0);
   }
  }
  if (e[8]) {
   s32 n = 0;
   if (e[8] == 3) n = -1;
-  fn_800C3114(&arg0->f58->f30, GnkGetBufferHeap(), n, 1);
+  AbsHeap_AddHeap(&arg0->f58->f30, GnkGetBufferHeap(), n, 1);
  }
  return 1;
 }
 
-void fn_80184E94(SlgEvent *arg0, T_fn_80184E94_arg1 *arg1) {
+void SlgEvent_SwapScriptHeader(SlgEvent *arg0, T_fn_80184E94_arg1 *arg1) {
  u32 a,b,c,d,e,f,g,h,i,j,k,l,m;
  u32 x=arg1->f8;
  u32 *p=(u32*)((u8*)arg1+(__rlwimi((x>>8)&0xFF00,x,8,24,31)|__rlwimi((x<<8)&0xFF0000,x,24,0,7)));
@@ -988,9 +988,9 @@ M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
-void fn_8019EEBC(void *arg0);
+void SlgMovie_Resume(void *arg0);
 
 extern const char lbl_803C2BB0[];
 
@@ -1013,7 +1013,7 @@ void *SlgEvent_vtbl[20] = {
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgEvent_Phase3Pre,
     &IzTask_Phase3Post, &SlgEvent_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgEvent_Kill, 0, 0,
-    &SlgEvent_dtor_thunk, &fn_8019A3D0, &SlgEvent_Procedure_thunk, &SlgEvent_Procedure
+    &SlgEvent_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgEvent_Procedure_thunk, &SlgEvent_Procedure
 };
 
 /* data (moved from auto_data/sdata2_805732F0.c) */

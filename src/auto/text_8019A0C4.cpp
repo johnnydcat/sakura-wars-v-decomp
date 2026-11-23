@@ -1,10 +1,10 @@
 /* Functions from 0x8019A0C4 to 0x8019A698, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 #include "cls/SlgWorkRef.h"
 #include "cls/SlgEnvCtrl.h"
 #include "cls/SlgUnitStateBase.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -39,8 +39,8 @@ void *GnkNew(s32);
 
 extern void *gSlgMain;
 
-void fn_8019AA40(void *, s32);
-s32 fn_8019A894(void *);
+void SlgEnvCtrl_SetEnvParams(void *, s32);
+s32 SlgEnvCtrl_CreateSurfaces(void *);
 s32 SlgUnit_IsAbkFinished(const void *, s32);
 
 M2C_UNK IzTask_Phase1Pre();
@@ -55,7 +55,7 @@ static inline BOOL Actor_fn_801C113C_Is0(void *arg0) {
 }
 
 
-M2C_UNK fn_801C19FC(s32);
+M2C_UNK SlgUnit_StopVibration(s32);
 
 struct ObjBase {
     u8 pad[0x10];
@@ -82,17 +82,17 @@ static void fn_80197728(SlgEnvCtrl *arg0) {
 }
 
 void SlgUnitStateYell_Kill(SlgUnitStateYell *arg0) {
-    M2C_UNK fn_801C123C(void *);
+    M2C_UNK SlgUnit_DeleteStatusGauge(void *);
     M2C_UNK SlgUnitStateBase_Kill(void *);
 
-    fn_801C123C(arg0->f4C);
+    SlgUnit_DeleteStatusGauge(arg0->f4C);
     SlgUnitStateBase_Kill(arg0);
 }
 
 void fn_801B8538(s32);
 void fn_801B7C8C(s32);
-void fn_8019A0FC(SlgUnitStateYell *arg0) {
-    fn_801C19FC(((s32)arg0->f4C));
+void SlgUnitStateYell_Slot4C(SlgUnitStateYell *arg0) {
+    SlgUnit_StopVibration(((s32)arg0->f4C));
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x22);
     ((Obj80406E20V *)arg0->f4C)->m801BF250();
     fn_801B8538(((s32)arg0->f4C));
@@ -143,9 +143,9 @@ void SlgUnitStateYell_dtor_thunk(s32 arg0) {
     SlgUnitStateYell_dtor(arg0 - 0x34);
 }
 
-extern void fn_800F0240();
+extern void SlgMsgNode_OnMessage();
 M2C_UNK SlgMsgNode_dtor(SlgMsgNode *arg0, s32 arg1);
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 void SlgEnvCtrl_Kill(SlgEnvCtrl *arg0);
 void SlgEnvCtrl_Phase2Pre(SlgEnvCtrl *arg0);
 void SlgEnvCtrl_Phase3Pre(void *arg0);
@@ -161,15 +161,15 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 void *SlgMsgNode_vtbl[6] = {
-    0, 0, &SlgMsgNode_dtor, &fn_8019A3D0,
-    &fn_800F0240, 0
+    0, 0, &SlgMsgNode_dtor, &SlgMsgNode_BroadcastMessage,
+    &SlgMsgNode_OnMessage, 0
 };  /* 0x80405DD8 size 0x18 */
 void *SlgEnvCtrl_vtbl[20] = {
     0, 0, &SlgEnvCtrl_dtor, &IzTask_Phase1Pre,
     &IzTask_Phase1Post, &SlgEnvCtrl_Phase2Pre, &IzTask_Phase2Post, &SlgEnvCtrl_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgEnvCtrl_Kill, 0, 0,
-    &SlgEnvCtrl_dtor_thunk, &fn_8019A3D0, &SlgEnvCtrl_Procedure_thunk, &SlgEnvCtrl_Procedure
+    &SlgEnvCtrl_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgEnvCtrl_Procedure_thunk, &SlgEnvCtrl_Procedure
 };  /* 0x80405DF0 size 0x50 */
 
 typedef struct V_fn_8019A248_arg1 {
@@ -247,7 +247,7 @@ typedef struct V_fn_8019A3A0_arg1 {
     u8 pC[0x4];
     UpdateObj* f10;
 } V_fn_8019A3A0_arg1;
-UpdateObj *fn_8019A3A0(void *arg0, V_fn_8019A3A0_arg1 *arg1) {
+UpdateObj *SlgMsgNode_Next(void *arg0, V_fn_8019A3A0_arg1 *arg1) {
     UpdateObj *next;
 
     next = arg1->f8;
@@ -264,10 +264,10 @@ UpdateObj *fn_8019A3A0(void *arg0, V_fn_8019A3A0_arg1 *arg1) {
     return next;
 }
 extern UpdateObj *gSlgMsgNodeRoot;
-void fn_8019A3D0(void *arg0, s32 arg1) {
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1) {
     UpdateObj *obj;
 
-    for (obj = gSlgMsgNodeRoot; obj != NULL; obj = fn_8019A3A0(arg0, (V_fn_8019A3A0_arg1 *)obj)) {
+    for (obj = gSlgMsgNodeRoot; obj != NULL; obj = SlgMsgNode_Next(arg0, (V_fn_8019A3A0_arg1 *)obj)) {
         obj->v02(arg1);
     }
 }
@@ -285,7 +285,7 @@ void *SlgEnvCtrl_ctor(SlgEnvCtrl *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
  void *GnkNew(s32);
  void *HyTexSurface_ctor2(void *,s32,s32,u32,s32,s32,s32);
  void fn_8001BA78(void *);
- void *fn_8000FBB0(s32);
+ void *GnkEnvGet(s32);
  void *fn_800BDDF8(void *,void *);
  M2C_UNK GnkPrintf(const char *,...);
  M2C_UNK GnkErrorf(char *,...);
@@ -314,8 +314,8 @@ void *SlgEnvCtrl_ctor(SlgEnvCtrl *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
  arg0->f74=0;
  arg0->f78=0;
  arg0->f7C=0;
- fn_8019AA40(arg0,1);
- fn_8019A894(arg0);
+ SlgEnvCtrl_SetEnvParams(arg0,1);
+ SlgEnvCtrl_CreateSurfaces(arg0);
  HyCalcScreenTexSize(&spC,&sp8,0x11);
  p=GnkNew(0x40);
  if(p) p=HyTexSurface_ctor2(p,spC,sp8,0xF3000011,0,0,0);
@@ -323,7 +323,7 @@ void *SlgEnvCtrl_ctor(SlgEnvCtrl *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
  if(p) {
  fn_8001BA78(p);
  q=GnkNew(0x58);
- if(q) q=fn_800BDDF8(q,fn_8000FBB0(1));
+ if(q) q=fn_800BDDF8(q,GnkEnvGet(1));
  arg0->f64 = (s32)q;
  if(q) {
  arg0->f4|=0x20000000;
@@ -336,7 +336,7 @@ void *SlgEnvCtrl_ctor(SlgEnvCtrl *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
  return arg0;
 }
 
-void fn_8019A814(void *);
+void SlgEnvCtrl_ReleaseSurfaces(void *);
 
 void SlgEnvCtrl_Kill(SlgEnvCtrl *arg0) {
     DelObj *owned;
@@ -352,8 +352,8 @@ void SlgEnvCtrl_Kill(SlgEnvCtrl *arg0) {
         child->m803ABC68();
         arg0->f50 = (s32)NULL;
     }
-    fn_8019A814(arg0);
-    fn_8019AA40(arg0, 0);
+    SlgEnvCtrl_ReleaseSurfaces(arg0);
+    SlgEnvCtrl_SetEnvParams(arg0, 0);
     arg0->f18 |= 0x80000000;
 }
 
@@ -373,7 +373,7 @@ void * SlgWorkRef_ctor(void *arg0);
 
 void * SlgWorkRef_dtor(void *arg0, s32 arg1);
 
-extern const s32 lbl_803C24D0[2][4] = { { 1, 1, 1, 1 }, { 1, 1, 1, 1 } }; /* used by text_8019A698 */
+extern const s32 SlgEnvCtrlEnvParamTable[2][4] = { { 1, 1, 1, 1 }, { 1, 1, 1, 1 } }; /* used by text_8019A698 */
 
 extern const struct Pool_lbl_803C24F0 lbl_803C24F0 = {
     "[SLG][EnvCtrl] Initialized.",

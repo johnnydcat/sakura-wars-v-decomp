@@ -501,7 +501,7 @@ void IzHslElement_AddChild(IzHslElement *arg0) {
 void *IzHslElement_GetAttr(S803AF4B4 *arg0, s32 arg1) {
     s32 strcmp(u8 *, s32);
     extern u8 *gIzEmptyString;
-    extern u8 lbl_8056EB9C[0xC];
+    extern u8 gIzHslEmptyAttr[0xC];
     u8 *empty;
     u8 *rep;
     T_fn_803AF4B4_node *node;
@@ -515,7 +515,7 @@ void *IzHslElement_GetAttr(S803AF4B4 *arg0, s32 arg1) {
         }
         node = (T_fn_803AF4B4_node *)(((u8 *)node->f14));
     }
-    return lbl_8056EB9C;
+    return gIzHslEmptyAttr;
 }
 
 void IzHslElement_SetAttr(S803AF53C *arg0, const char *arg1, s32 *arg2) {
@@ -583,15 +583,15 @@ void IzHslElement_SetAttr(S803AF53C *arg0, const char *arg1, s32 *arg2) {
 
 /* ---- was auto/text_803AF6FC.c ---- */
 
-void fn_803AF6FC(void) {
+void IzHslElement_sinit(void) {
     M2C_UNK __register_global_object(void *, void *, void *);
     unsigned long strlen(const char *);
     s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     void fn_8006CC90();
     extern const u32 lbl_803DBE28[4];
     extern u8 lbl_8056EB90[0xC];
-    extern u8 lbl_8056EB9C[0xC];
-    s32 *self = (s32 *)lbl_8056EB9C;
+    extern u8 gIzHslEmptyAttr[0xC];
+    s32 *self = (s32 *)gIzHslEmptyAttr;
     const char *str = ((const char *)lbl_803DBE28) + 0xD;
     u32 flag;
     s32 len;
@@ -616,10 +616,10 @@ void fn_803AF6FC(void) {
     self[0] = ret;
     self[1] = 0;
     self[2] = 2;
-    __register_global_object(lbl_8056EB9C, fn_8006CC90, lbl_8056EB90);
+    __register_global_object(gIzHslEmptyAttr, fn_8006CC90, lbl_8056EB90);
 }
 #pragma force_active on
-__declspec(section ".ctors") void (*const lbl_803B31F0)(void) = fn_803AF6FC;
+__declspec(section ".ctors") void (*const lbl_803B31F0)(void) = IzHslElement_sinit;
 
 void *IzHslElement_vtbl[4] = {
     0, 0, &IzHslElement_dtor, 0
@@ -630,4 +630,4 @@ const u32 lbl_803DBE28[4] = {
 };  /* 0x803DBE28 size 0x10 */
 
 u8 lbl_8056EB90[0xC] = {0};  /* 0x8056EB90 */
-u8 lbl_8056EB9C[0xC] = {0};  /* 0x8056EB9C */
+u8 gIzHslEmptyAttr[0xC] = {0};  /* 0x8056EB9C */

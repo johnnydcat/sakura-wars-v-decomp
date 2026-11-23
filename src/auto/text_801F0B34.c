@@ -1,14 +1,14 @@
 /* Functions from 0x801F0B34 to 0x801F11C8, a part of text_801EE264.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S801F1088: first parameter of fn_801F1088 */
+/* S801F1088: first parameter of AmvAngleToVec */
 #define S801F1088_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8; \
     f32 fC;
 typedef struct S801F1088 { S801F1088_MEMBERS } S801F1088;
-f32 lbl_80408AF0[52][3][4] = {
+f32 AmvPlacePosTable[52][3][4] = {
     { { 0.0f, 0.0f, 152.0f, 0.0f }, { 5.0f, 0.0f, 120.0f, 0.0f }, { -7.0f, 0.0f, 158.0f, 0.0f } },
     { { 0.0f, 0.0f, 130.0f, 0.0f }, { 5.0f, 0.0f, 130.0f, 0.0f }, { -7.0f, 0.0f, 140.0f, 0.0f } },
     { { 0.0f, 0.0f, 6.0f, 0.0f }, { 11.0f, 0.0f, -1.0f, 0.0f }, { -7.0f, 0.0f, 4.0f, 0.0f } },
@@ -62,7 +62,7 @@ f32 lbl_80408AF0[52][3][4] = {
     { { 128.0f, 0.0f, -3.0f, 0.0f }, { 119.0f, 0.0f, -6.0f, 0.0f }, { 136.0f, 0.0f, -9.0f, 0.0f } },
     { { 122.0f, 0.0f, -170.0f, 0.0f }, { 112.0f, 0.0f, -166.0f, 0.0f }, { 126.0f, 0.0f, -173.0f, 0.0f } },
 };  /* 0x80408AF0 size 0x9C0 */
-s32 lbl_804094B0[52] = {
+s32 AmvPlaceHostAngleTable[52] = {
     0x00007DDD, 0x00007DDD, 0, 0x00004000, 0xFFFFFC72, 0x00004000, 0, 0x00001555,
     0, 0x00001555, 0x00002000, 0x00004000, 0x00004000, 0x00004000, 0x000038E3, 0x0000071C,
     0x000038E3, 0xFFFFE38F, 0x000038E3, 0x00007DDD, 0, 0x00004000, 0x00007C71, 0x00007C71,
@@ -71,7 +71,7 @@ s32 lbl_804094B0[52] = {
     0x00000AAA, 0xFFFFF556, 0xFFFFF8E4, 0, 0xFFFFF1C8, 0xFFFFF1C8, 0, 0x000038E3,
     0x00001555, 0x00002AAA, 0xFFFFF1C8, 0xFFFFF8E4
 };  /* 0x804094B0 size 0xD0 */
-s32 lbl_80409580[52] = {
+s32 AmvPlaceCompanionAngleTable[52] = {
     0x00007DDD, 0x00007DDD, 0, 0x00004000, 0xFFFFFC72, 0x00004000, 0, 0x00001555,
     0, 0x00001555, 0x00002000, 0x00004000, 0x00004000, 0x00004000, 0x000038E3, 0x0000071C,
     0x000038E3, 0x00000AAA, 0x000038E3, 0x00007DDD, 0, 0x00004000, 0x00007C71, 0x00007C71,
@@ -81,9 +81,9 @@ s32 lbl_80409580[52] = {
     0x00002AAA, 0x00001C71, 0xFFFFF1C8, 0xFFFFF8E4
 };  /* 0x80409580 size 0xD0 */
 
-s32 fn_801F083C(s32 arg0);
+s32 AmvGetPlaceIndex(s32 arg0);
 
-s32 fn_801F0B34(s32 arg0,s32 arg1) {
+s32 AmvGetPlaceTagIndex(s32 arg0,s32 arg1) {
  s32 value;
  switch(arg0) {
  case 100: return -1;
@@ -152,43 +152,43 @@ case 605: value=29;break;
  return value;
 }
 
-void *fn_801F0ED0(s32 arg0, s32 arg1) {
-    s32 fn_801F083C();
+void *AmvGetPlacePos(s32 arg0, s32 arg1) {
+    s32 AmvGetPlaceIndex();
     
     s32 idx;
 
     idx = arg0;
     if (idx >= 0x64) {
-        idx = fn_801F083C();
+        idx = AmvGetPlaceIndex();
     }
-    return lbl_80408AF0[idx][arg1];
+    return AmvPlacePosTable[idx][arg1];
 }
 
-s32 fn_801F0F1C(s32 arg0) {
-    s32 fn_801F083C();
+s32 AmvGetPlaceHostAngle(s32 arg0) {
+    s32 AmvGetPlaceIndex();
     
     s32 idx;
 
     idx = arg0;
     if (idx >= 0x64) {
-        idx = fn_801F083C();
+        idx = AmvGetPlaceIndex();
     }
-    return lbl_804094B0[idx];
+    return AmvPlaceHostAngleTable[idx];
 }
 
-s32 fn_801F0F54(s32 arg0) {
-    s32 fn_801F083C();
+s32 AmvGetPlaceCompanionAngle(s32 arg0) {
+    s32 AmvGetPlaceIndex();
     
     s32 idx;
 
     idx = arg0;
     if (idx >= 0x64) {
-        idx = fn_801F083C();
+        idx = AmvGetPlaceIndex();
     }
-    return lbl_80409580[idx];
+    return AmvPlaceCompanionAngleTable[idx];
 }
 
-s32 fn_801F0F8C(s32 arg0) {
+s32 AmvGetAreaFirstPlace(s32 arg0) {
     extern M2C_UNK lbl_803C6F90[];
     return lbl_803C6F90[arg0];
 }
@@ -198,7 +198,7 @@ s32 fn_801F0FA0(s32 arg0) {
     return lbl_803C6FA8[arg0];
 }
 
-s32 fn_801F0FB4(f32 *arg0) {
+s32 AmvVecToAngle(f32 *arg0) {
     M2C_UNK IzVec_Cross(f32 *, f32 *, f32 *);
     f32 IzVec_Dot(f32 *, f32 *);
     f32 IzFSqrt(f32);
@@ -228,7 +228,7 @@ s32 fn_801F0FB4(f32 *arg0) {
     return angle;
 }
 
-void fn_801F1088(S801F1088 *arg0, s32 arg1) {
+void AmvAngleToVec(S801F1088 *arg0, s32 arg1) {
     M2C_UNK IzMtx_Identity(f32 *);
     M2C_UNK IzMtx_MultVecRot(void *, f32 *, void *);
     M2C_UNK IzMtx_CopyRotY(f32 *, f32 *, s32);

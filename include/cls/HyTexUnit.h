@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80439390_H
 #define CLS_OBJ80439390_H
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 /* Obj80439390_f3C: (moved here from auto/text_80373770.cpp, was S80373D78_p1) */
 typedef struct Obj80439390_f3C {
     u8 p0[0x1C];
@@ -10,9 +10,9 @@ typedef struct Obj80439390_f3C {
     u8 p28[0x10];
     s32 f38;
 } Obj80439390_f3C;
-/* HyTexUnit: vtable HyTexUnit_vtbl (auto/text_80373770.cpp); ctor/dtor HyTexUnit_ctor, HyTexUnit_ctor2, HyTexUnit_ctor3, HyTexUnit_dtor; alloc size 0xE8; base Obj803DF4E0 */
+/* HyTexUnit: vtable HyTexUnit_vtbl (auto/text_80373770.cpp); ctor/dtor HyTexUnit_ctor, HyTexUnit_ctor2, HyTexUnit_ctor3, HyTexUnit_dtor; alloc size 0xE8; base IzBase */
 #define Obj80439390_MEMBERS \
-    /* Obj803DF4E0 (cls) members, with f48/f4C as this class uses them */ \
+    /* IzBase (cls) members, with f48/f4C as this class uses them */ \
     s32 f0; \
     u32 f4; \
     s32 f8; \
@@ -20,7 +20,7 @@ typedef struct Obj80439390_f3C {
     void *f10; \
     union { \
         struct { void *f14; void *f18; s32 f1C; s32 f20; }; \
-        u8 f14_o[0x10]; /* an embedded 0x10-byte object (fn_8039840C) */ \
+        u8 f14_o[0x10]; /* an embedded 0x10-byte object (IzTexObj_Bind) */ \
     }; \
     s32 f24; \
     s32 f28; \

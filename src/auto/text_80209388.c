@@ -2,8 +2,8 @@
 #include "common.h"
 #include "cls/Variant.h"
 #include "cls/MrsUnit.h"
-#include "cls/Obj80407208.h"
-#include "cls/Obj803ED188.h"
+#include "cls/AdvCameraCollision.h"
+#include "cls/SysAfterEnding.h"
 #include "cls/Obj8040A4D0.h"
 #include "cls/S802063A0.h"
 #include "cls/S80212B20.h"
@@ -122,7 +122,7 @@ typedef struct S8020A370 {
     u8 p2BE[0x2];
     s32 f2C0;
 } S8020A370;
-/* S8020B724: first parameter of fn_8020A5E8 */
+/* S8020B724: first parameter of AdvScrInst_ExecLips */
 /* S8020AC54: first parameter of AdvScrInst_ALips */
 typedef struct S8020AC54 {
     u8 p0[0x18];
@@ -337,7 +337,7 @@ typedef struct AdvScrInst {
     u8 p2BE[0x2];
     s32 f2C0;
     u8 p2C4[0x18];
-    struct Obj803ED188 * f2DC;
+    struct SysAfterEnding * f2DC;
 } AdvScrInst;
 typedef S_ReleaseObject09AF4_80209388 S80209388_obj;
 /* S80209388_p: pointer type inferred from use (tinf): AdvScrInst_Print:p */
@@ -508,7 +508,7 @@ static inline const char *VariantStr80209388(S_VariantStr80209388_80209388 *self
 }
 
 #pragma cplusplus on
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 typedef struct StrPool_803C962C { char s0[23]; char s17[10]; char s21[1]; char s22[26]; } StrPool_803C962C;
 struct VInit {
     virtual void v0();
@@ -527,13 +527,13 @@ void AdvScrInst_Print(S_VariantStr80209388_80209388 *arg0) {
     M2C_UNK MrsUnit_PostCommand0(s32, s32);
     M2C_UNK MrsUnit_PostCommand6(s32, s32, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
-    s32 fn_80090578(S_ReleaseObject09AF4_80209388 **);
-    M2C_UNK fn_8009008C(S_ReleaseObject09AF4_80209388 **, S_ReleaseObject09AF4_80209388 **, void *);
-    M2C_UNK fn_8008F8D0(S_ReleaseObject09AF4_80209388 **, S_ReleaseObject09AF4_80209388 **, void *);
-    s32 fn_8007100C(s32, const char *);
-    M2C_UNK fn_802026A8(s32, void *);
+    s32 MrsMesHasFlagTag(S_ReleaseObject09AF4_80209388 **);
+    M2C_UNK MrsMesExpandTextPlain(S_ReleaseObject09AF4_80209388 **, S_ReleaseObject09AF4_80209388 **, void *);
+    M2C_UNK MrsMesExpandText(S_ReleaseObject09AF4_80209388 **, S_ReleaseObject09AF4_80209388 **, void *);
+    s32 MrsMesLog_AddString(s32, const char *);
+    M2C_UNK AdvLogWin_AddLog(s32, void *);
     s32 fn_80009854(void);
-    s32 fn_80090650(const char *);
+    s32 MrsMesHasBangTag(const char *);
     s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     s32 strlen(const char *);
     extern void *gIzEmptyString;
@@ -593,20 +593,20 @@ void AdvScrInst_Print(S_VariantStr80209388_80209388 *arg0) {
             info.a = arg0->f1C;
             info.b = arg0->f20;
             s2C = NewString8020E2E4(&s2C, VariantStr80209388(arg0));
-            x = fn_80090578(&s2C);
+            x = MrsMesHasFlagTag(&s2C);
             ReleaseObject09AF4(s2C);
             if (x != 0) {
                 info.a = 0;
                 s28 = NewString8020E2E4(&s28, VariantStr80209388(arg0));
-                fn_8009008C(&s24, &s28, arg0->f294);
-                info.b = fn_8007100C(t, s24 != NULL ? (char *)s24->fC : (char *)gIzEmptyString);
+                MrsMesExpandTextPlain(&s24, &s28, arg0->f294);
+                info.b = MrsMesLog_AddString(t, s24 != NULL ? (char *)s24->fC : (char *)gIzEmptyString);
                 ReleaseObject09AF4(s24);
                 ReleaseObject09AF4(s28);
             }
-            fn_802026A8(r, &info);
+            AdvLogWin_AddLog(r, &info);
         }
         s20 = NewString8020E2E4(&s20, VariantStr80209388(arg0));
-        fn_8008F8D0(&s30, &s20, arg0->f294);
+        MrsMesExpandText(&s30, &s20, arg0->f294);
         ReleaseObject09AF4(s20);
         {
             const char *name = s30 != NULL ? (char *)s30->fC : (char *)gIzEmptyString;
@@ -637,7 +637,7 @@ void AdvScrInst_Print(S_VariantStr80209388_80209388 *arg0) {
         f6 = arg0->f1C;
         MrsUnit_PostCommand6((s32)p, 0x10001000, &f6, &f5, &f4, &f3, &f2, &f1);
         arg0->f294->f650->f1C++;
-        if (fn_80090650(s30 != NULL ? (char *)s30->fC : (char *)gIzEmptyString) == 0) {
+        if (MrsMesHasBangTag(s30 != NULL ? (char *)s30->fC : (char *)gIzEmptyString) == 0) {
             if (arg0->f4C == 0) z = arg0->f3C;
             else if (arg0->f4C == 1) z = (s32)arg0->f3C_1;
             else z = 0;
@@ -908,7 +908,7 @@ break;
 
 void AdvScrInst_LipChara(S8020B724 *arg0) {
     s32 MrsGetUnit(s32);
-    M2C_UNK fn_80209200(s32, s32);
+    M2C_UNK AdvMessage_SetLipChara(s32, s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -925,7 +925,7 @@ void AdvScrInst_LipChara(S8020B724 *arg0) {
     } else {
         value = 0;
     }
-    fn_80209200(param, value);
+    AdvMessage_SetLipChara(param, value);
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
@@ -947,7 +947,7 @@ void AdvScrInst_Voice(S8020A370 *arg0) {
  s32 MrsGetUnit(s32);
  M2C_UNK MrsUnit_PostCommand2(s32,s32,s32*,s32*);
  M2C_UNK MrsUnit_PostCommand3(s32,s32,s32*,s32*,s32*);
- M2C_UNK fn_80209200(s32,s32);
+ M2C_UNK AdvMessage_SetLipChara(s32,s32);
  M2C_UNK ScrValue_Assign(s32,Variant*);
  M2C_UNK IzFree(void*,M2C_UNK);
  extern u32 lbl_8056ED60[2];
@@ -971,7 +971,7 @@ void AdvScrInst_Voice(S8020A370 *arg0) {
  if(&a.obj!=NULL){obj=a.obj;if(obj!=NULL){ref=obj->f8-1;obj->f8=ref;if(ref==0)IzFree(obj,0);}}
  break;
  }
- if(arg0->f10>=3)fn_80209200((s32)handle,VariantInt(&arg0->f3C));
+ if(arg0->f10>=3)AdvMessage_SetLipChara((s32)handle,VariantInt(&arg0->f3C));
  t=VariantInt(&arg0->f14);
  if(arg0->f28.type!=2)str=lbl_8056ED60;
  else {o=arg0->f28.obj;if(o)str=o->fC;else str=gIzEmptyString;}
@@ -989,19 +989,19 @@ void AdvScrInst_Voice(S8020A370 *arg0) {
 }
 
 void AdvScrInst_Lips(s32 arg0) {
-    void fn_8020A5E8(s32, s32);
+    void AdvScrInst_ExecLips(s32, s32);
 
-    fn_8020A5E8(arg0, 0);
+    AdvScrInst_ExecLips(arg0, 0);
 }
 
 void AdvScrInst_OnlyLips(s32 arg0) {
-    void fn_8020A5E8();
+    void AdvScrInst_ExecLips();
 
-    fn_8020A5E8(arg0, 1);
+    AdvScrInst_ExecLips(arg0, 1);
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_8020A5E8(S8020B724 *arg0, s32 arg1) {
+void AdvScrInst_ExecLips(S8020B724 *arg0, s32 arg1) {
 s32 MrsGetUnit(s32);
 M2C_UNK MrsUnit_PostCommand0(s32,s32);
 M2C_UNK MrsUnit_PostCommand2(s32,s32,s32*,s32*);
@@ -1076,8 +1076,8 @@ void AdvScrInst_ALips(S8020AC54 *arg0) {
     M2C_UNK MrsUnit_PostCommand5(s32, s32, f32 *, s32 *, s32 *, s32 *, s32 *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     Variant ScrReadFlag(s32, s32);
-    M2C_UNK fn_801D4B58(s32, void *, void *, void *, void *, void *, void *);
-    M2C_UNK fn_801D48D8(s32);
+    M2C_UNK AdvAnalogLips_SetTexts(s32, void *, void *, void *, void *, void *, void *);
+    M2C_UNK AdvAnalogLips_ResetParam(s32);
     M2C_UNK IzFree(void *, M2C_UNK);
 
     extern u32 lbl_8056ED60[2];
@@ -1156,7 +1156,7 @@ void AdvScrInst_ALips(S8020AC54 *arg0) {
             if (o) str = o->fC;
             else str = gIzEmptyString;
         }
-        fn_801D4B58((s32)p, arg0->f294, str, str, str, str, str);
+        AdvAnalogLips_SetTexts((s32)p, arg0->f294, str, str, str, str, str);
         if (arg0->f38 == 0) ta = (f32)arg0->f28;
         else if (arg0->f38 == 1) ta = arg0->f28_1;
         else ta = 0.0f;
@@ -1177,7 +1177,7 @@ void AdvScrInst_ALips(S8020AC54 *arg0) {
             q->f4 &= ~0x8000;
             value = p->f80;
             MrsUnit_PostCommand0((s32)p, 2);
-            fn_801D48D8((s32)p);
+            AdvAnalogLips_ResetParam((s32)p);
             v.obj = NULL;
             v.value.i = value;
             v.type = 0;
@@ -1203,8 +1203,8 @@ void AdvScrInst_ALips2(S8020B080 *arg0) {
     M2C_UNK MrsUnit_PostCommand5(s32, s32, f32 *, s32 *, s32 *, s32 *, s32 *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     Variant ScrReadFlag(s32, s32);
-    M2C_UNK fn_801D4B58(s32, void *, void *, void *, void *, void *, void *);
-    M2C_UNK fn_801D48D8(s32);
+    M2C_UNK AdvAnalogLips_SetTexts(s32, void *, void *, void *, void *, void *, void *);
+    M2C_UNK AdvAnalogLips_ResetParam(s32);
     M2C_UNK IzFree(void *, M2C_UNK);
 
     extern u32 lbl_8056ED60[2];
@@ -1291,7 +1291,7 @@ if (arg0->f60 != 2) str4=lbl_8056ED60;
 else {S_ReleaseObject09AF4_80209388 *o=arg0->f54;if(o)str4=o->fC;else str4=gIzEmptyString;}
 if (arg0->f74 != 2) str5=lbl_8056ED60;
 else {S_ReleaseObject09AF4_80209388 *o=arg0->f68;if(o)str5=o->fC;else str5=gIzEmptyString;}
-fn_801D4B58((s32)p, arg0->f294, str, str2, str3, str4, str5);
+AdvAnalogLips_SetTexts((s32)p, arg0->f294, str, str2, str3, str4, str5);
         if (arg0->f88 == 0) ta = (f32)arg0->f78;
         else if (arg0->f88 == 1) ta = arg0->f78_1;
         else ta = 0.0f;
@@ -1312,7 +1312,7 @@ fn_801D4B58((s32)p, arg0->f294, str, str2, str3, str4, str5);
             q->f4 &= ~0x8000;
             value = p->f80;
             MrsUnit_PostCommand0((s32)p, 2);
-            fn_801D48D8((s32)p);
+            AdvAnalogLips_ResetParam((s32)p);
             v.obj = NULL;
             v.value.i = value;
             v.type = 0;
@@ -1599,7 +1599,7 @@ extern StrPool_803C962C lbl_803C962C;
 void AdvScrInst_CheckDl(S8020C704 *arg0) {
     s32 MrsGetUnit(s32);
     s32 AdvWLips_CheckDl(void);
-    s32 fn_80098FE8(s32, s32);
+    s32 ScrFuncRef_GetLabel(s32, s32);
     void IzWarning(const char *, ...);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
@@ -1618,7 +1618,7 @@ void AdvScrInst_CheckDl(S8020C704 *arg0) {
         } else {
             value = 0;
         }
-        result = fn_80098FE8((s32)arg0->f294 + 0x630, value);
+        result = ScrFuncRef_GetLabel((s32)arg0->f294 + 0x630, value);
         if (result < 0) {
             IzWarning(lbl_803C962C.s0);
         } else {
@@ -2166,7 +2166,7 @@ break;
 }
 
 void AdvScrInst_CameraPlane(S8020B724 *arg0) {
-s32 MrsGetUnit(s32);s32 fn_8007F8AC(s32,s32);
+s32 MrsGetUnit(s32);s32 MrsScene_FindPlane(s32,s32);
 M2C_UNK MrsUnit_PostCommand5(s32,s32,f32*,s32*,s32*,s32*,s32*);
 M2C_UNK MrsUnit_PostCommand6(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*);
 
@@ -2180,7 +2180,7 @@ manager=(S8020D5B0_p *)MrsGetUnit(0x1009);other=MrsGetUnit(0x105);
 if(arg0->f24==0)n=arg0->f14;
 else if(arg0->f24==1)n=(s32)arg0->f14_1;
 else n=0;
-found=fn_8007F8AC(other,n);
+found=MrsScene_FindPlane(other,n);
 switch(arg0->f2C0) {
 case 0:
 if(!found) {
@@ -2339,8 +2339,8 @@ s32 MrsGetUnit(s32);
 f32 AdvCameraCollision_GetRate(s32,s32,s32);
 M2C_UNK ScrValue_Assign(s32,Variant *);
 
-Variant v; S_ReleaseObject09AF4_80209388 *obj; Obj80407208 *p; s32 a; s32 b; s32 count; s32 type; f32 value;
-p=(Obj80407208 *)MrsGetUnit(0x1009);
+Variant v; S_ReleaseObject09AF4_80209388 *obj; AdvCameraCollision *p; s32 a; s32 b; s32 count; s32 type; f32 value;
+p=(AdvCameraCollision *)MrsGetUnit(0x1009);
 type=arg0->f24;
 if(type==0) a=arg0->f14;
 else if(type==1) a=(s32)arg0->f14_1;
@@ -2820,7 +2820,7 @@ if(&v.obj!=NULL){obj=v.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFre
 }
 
 void AdvScrInst_Se(S8020B724 *arg0) {
-    s32 fn_8000CD24();
+    s32 SysSoundIsReady();
     s32 MrsGetUnit(s32);
     s32 AdvSound_PlaySe(s32, s32, s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
@@ -2831,7 +2831,7 @@ void AdvScrInst_Se(S8020B724 *arg0) {
     s32 count;
     s32 value;
 
-    if (fn_8000CD24() != 0) {
+    if (SysSoundIsReady() != 0) {
         p = (S80212B20 *)MrsGetUnit(0x100F);
         if (!(p->f4 & 0x80000000)) {
             if (arg0->f24 == 0) {
@@ -2861,7 +2861,7 @@ void AdvScrInst_Se(S8020B724 *arg0) {
 }
 
 void AdvScrInst_SeOff(S8020B724 *arg0) {
-    s32 fn_8000CD24();
+    s32 SysSoundIsReady();
     s32 MrsGetUnit(s32);
     M2C_UNK AdvSound_StopSe(s32, s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
@@ -2872,7 +2872,7 @@ void AdvScrInst_SeOff(S8020B724 *arg0) {
     s32 count;
     s32 value;
 
-    if (fn_8000CD24() != 0) {
+    if (SysSoundIsReady() != 0) {
         p = (S8020D5B0_p *)MrsGetUnit(0x100F);
         if (!(p->f4 & 0x80000000)) {
             if (arg0->f24 == 0) {
@@ -2903,7 +2903,7 @@ void AdvScrInst_SeOff(S8020B724 *arg0) {
 }
 
 void AdvScrInst_SeWait(S_VariantStr80209388_80209388 *arg0) {
-    s32 fn_8000CD24(void);
+    s32 SysSoundIsReady(void);
     s32 MrsGetUnit(s32);
     M2C_UNK MrsUnit_PostCommand2(s32, s32, s32 *, s32 *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
@@ -2916,7 +2916,7 @@ void AdvScrInst_SeWait(S_VariantStr80209388_80209388 *arg0) {
     s32 value;
     s32 param;
 
-    if (fn_8000CD24() != 0) {
+    if (SysSoundIsReady() != 0) {
         param = MrsGetUnit(0x100F);
         if (arg0->f24 == 0) {
             value = arg0->f14;
@@ -3051,16 +3051,16 @@ void AdvScrInst_AdxBgmStop(S8020CB90 *arg0) {
 
 void AdvScrInst_Movie(S8020FCAC *arg0) {
     s32 MrsGetUnit(s32);
-    s32 fn_8007FA44(s32);
+    s32 MrsScene_CountActivePlanes(s32);
     M2C_UNK MrsUnit_PostCommand0(s32, s32);
     M2C_UNK MrsUnit_PostCommand2(s32, s32, s32 *, s32 *);
     M2C_UNK MrsUnit_PostCommand5(s32, s32, f32 *, s32 *, s32 *, s32 *, s32 *);
     M2C_UNK MrsUnit_PostCommand1(s32, s32, s32 *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     Variant ScrReadFlag(s32, s32);
-    s32 fn_80092B6C(s32, s32);
-    void fn_80202258(void);
-    void fn_8020226C(void);
+    s32 MrsPad_IsTrigger(s32, s32);
+    void AdvSystemPause(void);
+    void AdvSystemResume(void);
     M2C_UNK IzFree(void *, M2C_UNK);
     
     Variant t;
@@ -3080,7 +3080,7 @@ void AdvScrInst_Movie(S8020FCAC *arg0) {
     f32 fa, fb;
     s32 ta, tb, tc, td, te;
     s32 rel;
-    Obj803DFE00 *o;
+    GnkTask *o;
 
     r = (S8020D5B0_p *)MrsGetUnit(0x105);
     q = (S8020D5B0_p *)MrsGetUnit(0x1000);
@@ -3098,14 +3098,14 @@ void AdvScrInst_Movie(S8020FCAC *arg0) {
             }
             arg0->args[i].obj = NULL;
         }
-        if (!fn_8007FA44((s32)r)) goto set;
+        if (!MrsScene_CountActivePlanes((s32)r)) goto set;
         MrsUnit_PostCommand0((s32)r, 0x01051004);
         arg0->f2C0 += 1;
     case 1:
         if (r->f4 & 0x80000000) break;
-        o = (Obj803DFE00 *)MrsGetUnit(0x100F);
+        o = (GnkTask *)MrsGetUnit(0x100F);
         if (o->f4 & 0x80000000) break;
-        o = (Obj803DFE00 *)MrsGetUnit(0x120);
+        o = (GnkTask *)MrsGetUnit(0x120);
         if (o->f4 & 0x80000000) break;
     set:
         arg0->f2C0 = 1;
@@ -3187,15 +3187,15 @@ void AdvScrInst_Movie(S8020FCAC *arg0) {
         break;
     case 4:
         if (!(p->f4 & 0x2000)) break;
-        fn_80202258();
+        AdvSystemPause();
         arg0->f2C0 += 1;
     case 5:
-        if (!(VariantInt(&arg0->args[1]) && fn_80092B6C(0, 0x41000))) {
+        if (!(VariantInt(&arg0->args[1]) && MrsPad_IsTrigger(0, 0x41000))) {
             if (!(p->f4 & 0x400)) break;
         }
     case 10:
         arg0->f2C0 = 10;
-        fn_8020226C();
+        AdvSystemResume();
         fz = 0.0f;
         MrsUnit_PostCommand1((s32)r, 0x01051002, (s32 *)&fz);
         arg0->f2C0 += 1;
@@ -3397,14 +3397,14 @@ skip:
 }
 
 void AdvScrInst_Cooperation(S8020B724 *arg0) {
- s32 fn_800160C8(void); s32 AdvGetCooperationId(s32,s32);
+ s32 GnkGetSequenceId(void); s32 AdvGetCooperationId(s32,s32);
  Variant ScrReadFlag(s32,s32); void ScrWriteFlag(s32,s32,Variant*);
  s32 MrsGetUnit(s32); void AdvTrustLog_AddCooperation(s32,s32,s32,s32); void SysRequestAdvSE(s32,s32,s32);
  Variant value,out,empty;
  s32 a,b,c,id,total,handle,count;
  S_ReleaseObject09AF4_80209388 *obj;
  s32 sound=0;
- if(fn_800160C8()/1000==2) {
+ if(GnkGetSequenceId()/1000==2) {
  if(arg0->f10<4)sound=1;
  else {if(arg0->f60==0)a=arg0->f50;else if(arg0->f60==1)a=(s32)arg0->f50_1;else a=0;sound=a==0;}
  }
@@ -3472,7 +3472,7 @@ void AdvScrInst_TagMessage(S_VariantStr80209388_80209388 *arg0) {
 
 void AdvScrInst_LogMessage(S8020B724 *arg0) {
     M2C_UNK IzFree(void *, M2C_UNK);
-    M2C_UNK fn_8020552C(s32, void *, s32);
+    M2C_UNK AdvLogMessage(s32, void *, s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     extern u32 lbl_8056ED60[2];
     extern void *gIzEmptyString;
@@ -3494,7 +3494,7 @@ void AdvScrInst_LogMessage(S8020B724 *arg0) {
     if (type == 0) b = arg0->f3C;
     else if (type == 1) b = (s32) arg0->f3C_1;
     else b = 0;
-    fn_8020552C(a, p, b);
+    AdvLogMessage(a, p, b);
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
@@ -3513,7 +3513,7 @@ void AdvScrInst_LogMessage(S8020B724 *arg0) {
 void AdvScrInst_ReplaceLogName(S8020CB90 *arg0) {
     s32 MrsGetUnit(s32);
     M2C_UNK AdvLogWin_ReplaceLogName(s32, u16, u16);
-    M2C_UNK fn_80202628(s32, u16);
+    M2C_UNK AdvLogWin_RemoveReplaceName(s32, u16);
     Variant v;
     s32 p;
     S_ReleaseObject09AF4_80209388 *obj;
@@ -3522,7 +3522,7 @@ void AdvScrInst_ReplaceLogName(S8020CB90 *arg0) {
     if (VariantInt(&arg0->f14) != VariantInt(&arg0->f28)) {
         AdvLogWin_ReplaceLogName(p, VariantInt(&arg0->f14), VariantInt(&arg0->f28));
     } else {
-        fn_80202628(p, VariantInt(&arg0->f14));
+        AdvLogWin_RemoveReplaceName(p, VariantInt(&arg0->f14));
     }
     v.obj = NULL;
     v.value.i = 0;
@@ -3618,7 +3618,7 @@ extern "C" void AdvScrInst_AfterEnding(AdvScrInst *arg0) {
         if (p != NULL) {
             p = (Obj803DFE00V *) SysAfterEnding_ctor(p, ScrSystem_Get());
         }
-        arg0->f2DC = (Obj803ED188 *)p;
+        arg0->f2DC = (SysAfterEnding *)p;
         arg0->f2C0++;
     case 1:
         p = ((Obj803DFE00V *)arg0->f2DC);
@@ -3650,13 +3650,13 @@ extern "C" void AdvScrInst_AfterLongday(AdvScrInst *arg0) {
     Variant v;
     S_ReleaseObject09AF4_80209388 *obj;
     s32 count;
-    Obj803ED188 *child;
+    SysAfterEnding *child;
 
     switch (arg0->f2C0) {
     case 0:
-        child = (Obj803ED188 *)GnkTask_New(0x78);
+        child = (SysAfterEnding *)GnkTask_New(0x78);
         if (child != NULL) {
-            child = (Obj803ED188 *)SysAfterLongday_ctor(child, ScrSystem_Get());
+            child = (SysAfterEnding *)SysAfterLongday_ctor(child, ScrSystem_Get());
         }
         arg0->f2DC = child;
         arg0->f2C0++;
@@ -3691,9 +3691,9 @@ void *AdvScrInstSet_GetCmdTable(void) {
 #pragma cplusplus on
 extern "C" M2C_UNK __construct_array(void *, void *, void *, s32, s32);
 extern "C" void *GnkNew(s32);
-extern "C" M2C_UNK fn_800735AC[];
-extern "C" M2C_UNK fn_80007508[];
-extern "C" M2C_UNK lbl_803EB318[7];
+extern "C" M2C_UNK Variant_ctor[];
+extern "C" M2C_UNK Variant_dtor[];
+extern "C" M2C_UNK ScrInst_vtbl[7];
 extern "C" void *AdvScrInstSet_Create(void) {
     VInit *temp_r3p;
     S8021163C_temp_r3 *temp_r3;
@@ -3701,8 +3701,8 @@ extern "C" void *AdvScrInstSet_Create(void) {
     temp_r3 = (S8021163C_temp_r3 *)(GnkNew(0x2E0));
     temp_r3p = (VInit *)temp_r3;
     if (temp_r3 != NULL) {
-        temp_r3->f0 = lbl_803EB318;
-        __construct_array((char *)temp_r3->f14, fn_800735AC, fn_80007508, 0x14, 0x20);
+        temp_r3->f0 = ScrInst_vtbl;
+        __construct_array((char *)temp_r3->f14, Variant_ctor, Variant_dtor, 0x14, 0x20);
         temp_r3->f2A0 = 0;
         temp_r3->f29C = 0;
         temp_r3->f2AC = 0;
@@ -3763,7 +3763,7 @@ extern "C" void *AdvScrInst_dtor(AdvScrInst *arg0, s32 arg1) {
                     }
                 }
             }
-            __destroy_arr((char *)arg0->f14, (void *) fn_80007508, 0x14, 0x20);
+            __destroy_arr((char *)arg0->f14, (void *) Variant_dtor, 0x14, 0x20);
         }
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -3784,8 +3784,8 @@ void *AdvScrInstSet_dtor(void *arg0, s32 arg1) {
 }
 
 /* ---- the file's static initialiser (was auto/text_80211860.c) ---- */
-extern void fn_8009C750();
-extern void fn_8009CB30();
+extern void ScrInst_LogCall();
+extern void ScrInst_LogResult();
 extern u8 lbl_803C9398[];
 extern u8 lbl_803C93A4[];
 extern u8 lbl_803C93B0[];
@@ -3830,7 +3830,7 @@ extern u8 lbl_803C95F8[];
 extern u8 lbl_803C960C[];
 extern u8 lbl_803C9620[];
 
-/* fn_80211860 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table jumptable_8040A7C8
+/* AdvScrInst_SInit is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table jumptable_8040A7C8
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x8040A7C8, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 extern const char lbl_80574960[6];
@@ -3924,7 +3924,7 @@ CmdEntry8040A800 AdvScrCmdTable[66] __attribute__((aligned(8))) = {
     { 0x7FFF0000, 0, { 0, 0, 0 }, 0, 0 },
 };
 void *AdvScrInstSet_vtbl[0x5] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvScrInstSet_dtor, (void *)AdvScrInstSet_GetCmdTable, (void *)AdvScrInstSet_Create };
-void *AdvScrInst_vtbl[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvScrInst_dtor, (void *)AdvScrInst_Init, (void *)AdvScrInst_Uninit, (void *)fn_8009C750, (void *)fn_8009CB30 };
+void *AdvScrInst_vtbl[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvScrInst_dtor, (void *)AdvScrInst_Init, (void *)AdvScrInst_Uninit, (void *)ScrInst_LogCall, (void *)ScrInst_LogResult };
 static PtmfConst jumptable_8040A7C8_ptmf7A0 = { 0x00000000, 0xFFFFFFFF, (u32)AdvScrInst_Print };
 static PtmfConst jumptable_8040A7C8_ptmf7AC = { 0x00000000, 0xFFFFFFFF, (u32)AdvScrInst_Face };
 static PtmfConst jumptable_8040A7C8_ptmf7B8 = { 0x00000000, 0xFFFFFFFF, (u32)AdvScrInst_FaceOff };
@@ -3991,7 +3991,7 @@ static PtmfConst jumptable_8040A7C8_ptmfA88 = { 0x00000000, 0xFFFFFFFF, (u32)Adv
 static PtmfConst jumptable_8040A7C8_ptmfA94 = { 0x00000000, 0xFFFFFFFF, (u32)AdvScrInst_Extra };
 static PtmfConst jumptable_8040A7C8_ptmfAA0 = { 0x00000000, 0xFFFFFFFF, (u32)AdvScrInst_SetupExtra };
 
-void fn_80211860(void) {
+void AdvScrInst_SInit(void) {
     AdvScrCmdTable[0].handler = jumptable_8040A7C8_ptmf7A0;
     AdvScrCmdTable[1].handler = jumptable_8040A7C8_ptmf7AC;
     AdvScrCmdTable[2].handler = jumptable_8040A7C8_ptmf7B8;
@@ -4060,7 +4060,7 @@ void fn_80211860(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3190)(void) = (void (*)(void))fn_80211860;
+__declspec(section ".ctors") static void (*const lbl_803B3190)(void) = (void (*)(void))AdvScrInst_SInit;
 #pragma force_active reset
 
 const char lbl_80574960[6] = "Print";  /* 0x80574960 */

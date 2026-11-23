@@ -5,7 +5,7 @@
     u8 p0[0x4C]; \
     s32 f4C; \
     u8 p50[0x10]; \
-    struct Obj803EDC10 *f60; \
+    struct SysStrap *f60; \
     s32 f64; \
     u8 p68[0x1C]; \
     s32 f84; \

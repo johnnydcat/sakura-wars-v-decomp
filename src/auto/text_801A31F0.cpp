@@ -1,6 +1,6 @@
 /* Functions from 0x801A31F0 to 0x801A3E10, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 
@@ -14,7 +14,7 @@ typedef void Ret801BC2B8;
 #include "cls/S80362BB0.h"
 #include "cls/S801B3040.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S801A31F0: first parameter of fn_801A31F0 */
+/* S801A31F0: first parameter of SlgMassUnitMember_ctor */
 #define S801A31F0_MEMBERS \
     u8 f0; \
     u8 p1[0x3]; \
@@ -56,14 +56,14 @@ typedef void Ret801BC2B8;
     f32 f104; \
     f32 f108;
 typedef struct S801A31F0 { S801A31F0_MEMBERS } S801A31F0;
-/* S801A3328: first parameter of fn_801A3328 */
+/* S801A3328: first parameter of SlgMassUnitMember_dtor */
 #define S801A3328_MEMBERS \
     u8 p0[0x24]; \
     void *f24; \
     u8 p28[0x34]; \
     u8 f5C[0x88];
 typedef struct S801A3328 { S801A3328_MEMBERS } S801A3328;
-/* S801A33A8: first parameter of fn_801A33A8; merged with 1 other struct of this unit with a compatible layout (s52) */
+/* S801A33A8: first parameter of SlgMassUnitMember_CreateModel; merged with 1 other struct of this unit with a compatible layout (s52) */
 #define S801A33A8_MEMBERS \
     u8 f0; \
     u8 p1[0x23]; \
@@ -197,21 +197,21 @@ static inline void V4_CopyFloats(struct V4 *d, const struct V4 *s) { f32 x,y,z,w
 
 static inline V4Words V4_Sub(const struct V4 *a, const void *b) { return ((V4Words (*)(const void *, const void *))IzVec_Sub)(a, b); }
 
-M2C_UNK fn_80175CB0(s32, u8 *, s32);
-s32 fn_801BDD0C();
+M2C_UNK SlgCollision_RemoveObject(s32, u8 *, s32);
+s32 SlgUnit_LoadState();
 
 static inline void Actor_fn_801B3A84(SlgMassUnit *arg0, s32 arg1) {
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     SlgUnit_DeleteAbk((s32) arg0, arg1);
 }
 
-Ret801C8D28 fn_801C8D28(void *);
+Ret801C8D28 SlgUnit_UpdateTransform(void *);
 
-M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
+M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
 
 
 
-M2C_UNK fn_80175CA0(s32, void *, s32, s32);
+M2C_UNK SlgCollision_AddObject(s32, void *, s32, s32);
 
 M2C_UNK IzMtx_Copy(void *, s32);
 
@@ -221,32 +221,32 @@ M2C_UNK HyEnv_SetMatrix(s32,void*);
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019B1C4(void);
+void SlgLight_Push(void);
 
-void fn_8019B20C(void);
+void SlgLight_Pop(void);
 
-void fn_8019B254(void);
+void SlgLight_ClearLights(void);
 
 extern const char lbl_803C2BB0[];
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void *fn_801A31F0(S801A31F0 *arg0,T_fn_801A31F0_arg1 *arg1,T_fn_801A31F0_arg2 *arg2,S801CE068 *arg3) {
+void *SlgMassUnitMember_ctor(S801A31F0 *arg0,T_fn_801A31F0_arg1 *arg1,T_fn_801A31F0_arg2 *arg2,S801CE068 *arg3) {
 void SlgCollisionObj_ctor(void*,s32);
-void fn_801CE068(void*,s32);
+void SlgMtxMakeTransRotScale(void*,s32);
 void IzMtx_MultVec(void*,void*,void*);
 
 s32 id;
 s16 shortId;
 f32 radius;
 s32 h,g,f,e,d,c,b,a;
-void fn_8006063C(void*,void*);
+void CollCalcBounds(void*,void*);
 SlgCollisionObj_ctor(&arg0->f5C,0);
 arg0->f0=0;
 arg0->f24=0;
 arg0->f28=0;
 arg0->f108=0.0f;
-fn_801CE068(arg3,(s32)(arg0->f2C));
+SlgMtxMakeTransRotScale(arg3,(s32)(arg0->f2C));
 arg0->f8=0;
 arg0->fC=arg0->f2C;
 arg0->f4=0;
@@ -277,7 +277,7 @@ arg0->f74=g;
 arg0->f78=h;
 arg0->f7C=radius;
 arg0->f9C=1;
-fn_8006063C(arg0->fA8,&arg0->f5C);
+CollCalcBounds(arg0->fA8,&arg0->f5C);
 id=arg1->f90;
 arg0->fDE=id;
 arg0->fDC=id;
@@ -287,7 +287,7 @@ return arg0;
 }
 #pragma global_optimizer reset
 M2C_UNK SlgCollisionObj_ctor2(void *, s32);
-void *fn_801A3328(S801A3328 *arg0, s32 arg1) {
+void *SlgMassUnitMember_dtor(S801A3328 *arg0, s32 arg1) {
     Obj80406E20V *child;
 
     if (arg0 != NULL) {
@@ -307,8 +307,8 @@ void *fn_801A3328(S801A3328 *arg0, s32 arg1) {
 void *HyObject_ctor(void *);
 M2C_UNK HyObject_SetModel(void *, s32);
 M2C_UNK HyObject_SetMotion(void *, s32);
-M2C_UNK fn_8036AF20(void *, s32);
-s32 fn_801A33A8(S801A33A8 *arg0, Obj804063A8_f1A8 *arg1) {
+M2C_UNK HyObject_SetF44(void *, s32);
+s32 SlgMassUnitMember_CreateModel(S801A33A8 *arg0, Obj804063A8_f1A8 *arg1) {
     void *var_r3;
 
     var_r3 = GnkNew(0x150);
@@ -321,12 +321,12 @@ s32 fn_801A33A8(S801A33A8 *arg0, Obj804063A8_f1A8 *arg1) {
     }
     HyObject_SetModel(var_r3, arg1->f40);
     HyObject_SetMotion(arg0->f24, arg1->f48);
-    fn_8036AF20(arg0->f24, arg1->f44);
+    HyObject_SetF44(arg0->f24, arg1->f44);
     arg0->f0 |= 1;
     return 1;
 }
 
-void fn_801A3434(S801A33A8 *arg0) {
+void SlgMassUnitMember_DeleteModel(S801A33A8 *arg0) {
     Obj80406E20V *child;
 
     child = (Obj80406E20V *)arg0->f24;
@@ -360,7 +360,7 @@ Actor801A3494::Actor801A3494(s32 arg1, s32 arg2, s32 arg3, const Param801A3494 &
         IzMemSet(mItems, 0, mCount * 4);
         for (i = 0; i < mCount; i++) {
             obj = GnkNew(0x10C);
-            if (obj != NULL) obj = fn_801A31F0((S801A31F0 *)obj, (T_fn_801A31F0_arg1 *)this, (T_fn_801A31F0_arg2 *)M2C_FIELD(this, void **, 0x238), &arg4 . entries[i].f0);
+            if (obj != NULL) obj = SlgMassUnitMember_ctor((S801A31F0 *)obj, (T_fn_801A31F0_arg1 *)this, (T_fn_801A31F0_arg2 *)M2C_FIELD(this, void **, 0x238), &arg4 . entries[i].f0);
             mItems[i] = obj;
             if (mItems[i] == NULL) goto fail;
         }
@@ -381,7 +381,7 @@ void SlgMassUnit_Kill(SlgMassUnit *arg0) {
     if (arg0->f4CC != NULL) {
         for (i = 0; i < arg0->f4D0; i++) {
             if (arg0->f4CC[i] != NULL) {
-                fn_801A3328((S801A3328 *)(arg0->f4CC[i]), 1);
+                SlgMassUnitMember_dtor((S801A3328 *)(arg0->f4CC[i]), 1);
                 arg0->f4CC[i] = (void *)zero;
             }
         }
@@ -414,7 +414,7 @@ if(arg0->f4&0x40000000) return;
 if(!(arg0->f54&0x20000)) return;
 actor=gSlgWork->f68;
 if(!actor) return;
-fn_801C8D28(actor);
+SlgUnit_UpdateTransform(actor);
 bounds=(T_fn_801A365C_bounds *)actor->f244;
 player[0].x=bounds->f0;
 player[0].y=bounds->f4;
@@ -428,7 +428,7 @@ for(i=0,offset=0;i<arg0->f4D0;offset+=4,i++) {
 item=*(S801A33A8 **)((u8 *)arg0->f4CC+offset);
 if(item->f0&2) continue;
 if(item->f0&1) {
-if(SlgUnit_IsAbkFinished(arg0,i)) {Actor_fn_801B3A84(arg0,i);fn_801A3434(item);}
+if(SlgUnit_IsAbkFinished(arg0,i)) {Actor_fn_801B3A84(arg0,i);SlgMassUnitMember_DeleteModel(item);}
 continue;
 }
 trigger[0].x=item->fE4;
@@ -443,8 +443,8 @@ item->f108 = 0.0f;
 if((gSlgRoot->f5C->f18&0x0ed00000)==0x0ed00000) dt=0.0f;
 else dt=gSlgRoot->f50;
 item->f108+=dt;
-} else if(fn_801A33A8(item,(Obj804063A8_f1A8 *)arg0->f1A8)) {
-fn_80175CB0(gSlgWork->f60,item->f5C,0);
+} else if(SlgMassUnitMember_CreateModel(item,(Obj804063A8_f1A8 *)arg0->f1A8)) {
+SlgCollision_RemoveObject(gSlgWork->f60,item->f5C,0);
 created=(S801B3040 *)SlgUnit_AddAbk(arg0,gSlgWork->f64->f70,0x1b,i,0);
 item->f28 = created;
 if(created) {
@@ -453,22 +453,22 @@ created->fE8|=2;
 fn_801B3054(item->f28,(s32)(item)->f24,-1);
 }
 if(gSlgMain) audio=(T_fn_801A365C_audio *)(gSlgMain->f9C);else audio=0;
-fn_801A0C20(audio->f48,0x1f,0,1,-1,0.0f);
+SlgSound_Play(audio->f48,0x1f,0,1,-1,0.0f);
 }
 }
 }
 
-void fn_801A39A0(SlgMassUnit *arg0) {
+void SlgMassUnit_Draw(SlgMassUnit *arg0) {
 M2C_UNK AbkPlayer_Draw(s32);
-void fn_8019B1C4(void);
-void fn_8019B20C(void);
-void fn_8019B254(void);
+void SlgLight_Push(void);
+void SlgLight_Pop(void);
+void SlgLight_ClearLights(void);
 M2C_UNK HyAttr_SetFlags(s32,s32,s32);
 s32 HyEnv_GetMatrix(s32);
 M2C_UNK HyEnv_SetMatrix(s32,void *);
 M2C_UNK HyEnv_CommitAttr(s32);
 void HyObject_Draw(void *);
-M2C_UNK fn_8036B878(s32,void *);
+M2C_UNK HyObject_DrawWithMatrix(s32,void *);
 M2C_UNK IzMtx_Identity(s32);
 extern s32 lbl_8056F518;
 extern s32 lbl_8056FF78;
@@ -496,10 +496,10 @@ tail=node;
 }
 }
 if(head) {
-fn_8019B1C4();fn_8019B254();
+SlgLight_Push();SlgLight_ClearLights();
 if(lbl_8056FF78) {lbl_8056F518=0;AbkPlayer_Draw(lbl_8056FF78);}
-fn_8036B878((s32)arg0->f1A8,head);
-fn_8019B20C();
+HyObject_DrawWithMatrix((s32)arg0->f1A8,head);
+SlgLight_Pop();
 }
 if(special) {
 ctx=gHyCurrentEnv;
@@ -515,7 +515,7 @@ HyObject_Draw(item->f24);
 }
 }
 
-void fn_801A3B08(SlgMassUnit *arg0) {
+void SlgMassUnit_EnableCollision(SlgMassUnit *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     s32 temp_r30;
     u32 i;
@@ -526,14 +526,14 @@ void fn_801A3B08(SlgMassUnit *arg0) {
         for (i = 0; i < arg0->f4D0; i++) {
             entry = (S801A33A8 *)arg0->f4CC[i];
             if (!(entry->f0 & 1) && !(entry->f0 & 2)) {
-                fn_80175CA0(temp_r30, entry->f5C, 0, (s32)arg0->f454);
+                SlgCollision_AddObject(temp_r30, entry->f5C, 0, (s32)arg0->f454);
             }
         }
         arg0->fB4 |= 0x21;
     }
 }
 
-void fn_801A3BC0(SlgMassUnit *arg0) {
+void SlgMassUnit_DisableCollision(SlgMassUnit *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     s32 temp_r30;
     u32 i;
@@ -542,19 +542,19 @@ void fn_801A3BC0(SlgMassUnit *arg0) {
     if (temp_r30 != 0 && (arg0->fB4 & 1)) {
         for (i = 0; i < arg0->f4D0; i++) {
             S801A33A8 *entry = (S801A33A8 *)arg0->f4CC[i];
-            fn_80175CB0(temp_r30, entry->f5C, 0);
+            SlgCollision_RemoveObject(temp_r30, entry->f5C, 0);
         }
         arg0->fB4 &= ~0x21;
     }
 }
 
-s32 fn_801BD9DC(void *, u8 *);
-s32 fn_801A3C64(SlgMassUnit *arg0, u8 *arg1) {
+s32 SlgUnit_SaveState(void *, u8 *);
+s32 SlgMassUnit_SaveState(SlgMassUnit *arg0, u8 *arg1) {
     s32 base;
     u8 *dst;
     u32 i;
 
-    base = fn_801BD9DC(arg0, arg1);
+    base = SlgUnit_SaveState(arg0, arg1);
     dst = arg1 + base;
     for (i = 0; i < arg0->f4D0; i++) {
         S801A33A8 *entry = (S801A33A8 *)arg0->f4CC[i];
@@ -563,7 +563,7 @@ s32 fn_801A3C64(SlgMassUnit *arg0, u8 *arg1) {
     return (base + arg0->f4D0 + 0xF) & ~0xF;
 }
 
-s32 fn_801A3CE0(SlgMassUnit *arg0, s32 arg1) {
+s32 SlgMassUnit_LoadState(SlgMassUnit *arg0, s32 arg1) {
     extern T_lbl_8056FFBC *gSlgWork;
     s32 temp_r3;
     s32 var_r30;
@@ -572,16 +572,16 @@ s32 fn_801A3CE0(SlgMassUnit *arg0, s32 arg1) {
     u8 *temp_r27;
     u8 temp_r3_2;
 
-    temp_r3 = fn_801BDD0C();
+    temp_r3 = SlgUnit_LoadState();
     var_r29 = (u8 *) arg1 + temp_r3;
     for (i = 0, var_r30 = 0; i < arg0->f4D0; var_r30 += 4, i++, var_r29++) {
         temp_r27 = *(u8 **) ((u8 *)arg0->f4CC + var_r30);
         *temp_r27 = *var_r29;
         temp_r3_2 = *temp_r27;
         if ((temp_r3_2 & 2) || (temp_r3_2 & 1)) {
-            fn_801A3434((S801A33A8 *)temp_r27);
+            SlgMassUnitMember_DeleteModel((S801A33A8 *)temp_r27);
             if (arg0->fB4 & 1) {
-                fn_80175CB0(gSlgWork->f60, temp_r27 + 0x5C, 0);
+                SlgCollision_RemoveObject(gSlgWork->f60, temp_r27 + 0x5C, 0);
             }
         }
     }
@@ -668,13 +668,13 @@ void fn_801B7410(void *arg0);
 
 s32 fn_801B9138(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3);
 
-Ret801BC2B8 fn_801BC2B8(void *arg0, s32 arg1);
+Ret801BC2B8 SlgUnit_OnMessage(void *arg0, s32 arg1);
 
-void fn_801BC388(void *arg0, s32 arg1);
+void SlgUnit_BroadcastMessage(void *arg0, s32 arg1);
 
-s32 fn_801BE074(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 SlgUnit_PlaySe(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void fn_801BE0F0(void *arg0, s32 arg1);
+void SlgUnit_StopSe(void *arg0, s32 arg1);
 
 void fn_801BF250(void *arg0);
 
@@ -686,12 +686,12 @@ s32 fn_801C03C4(void *arg0);
 
 extern s32 lbl_8056FF6C;
 
-void fn_801CE068(void *arg0, s32 arg1);
+void SlgMtxMakeTransRotScale(void *arg0, s32 arg1);
 
 extern void SlgUnit_SuspendChar();
-extern void fn_800F02EC();
-extern void fn_800F02F4();
-extern void fn_800F0310();
+extern void SlgUnit_ScriptCommand();
+extern void SlgUnit_IsTurnSide();
+extern void SlgUnit_PreDraw();
 extern void SlgUnit_OnMessageThunk();
 extern void SlgUnit_BroadcastMessageThunk();
 extern void SlgUnit_ResumeChar();
@@ -705,16 +705,16 @@ void *SlgMassUnit_vtbl[58] = {
     &SlgUnit_Phase1Post, &SlgMassUnit_Phase2Pre, &SlgUnit_Phase2Post, &SlgUnit_Phase3Pre,
     &SlgUnit_Phase3Post, &IzTask_Phase4Pre, &SlgUnit_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgMassUnit_Kill, 0, 0,
-    &SlgMassUnit_dtor_thunk, &SlgUnit_BroadcastMessageThunk, &SlgUnit_OnMessageThunk, &fn_801BC2B8,
-    &fn_801BC388, &fn_801A39A0, &fn_800F0310, &SlgUnit_CreateState,
-    &fn_801BF250, &fn_801BFB38, &fn_800F02F4, &fn_801C03C4,
+    &SlgMassUnit_dtor_thunk, &SlgUnit_BroadcastMessageThunk, &SlgUnit_OnMessageThunk, &SlgUnit_OnMessage,
+    &SlgUnit_BroadcastMessage, &SlgMassUnit_Draw, &SlgUnit_PreDraw, &SlgUnit_CreateState,
+    &fn_801BF250, &fn_801BFB38, &SlgUnit_IsTurnSide, &fn_801C03C4,
     &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
     &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
     &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
     &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
-    &fn_801B7410, &fn_801A7E28, &fn_801BE074, &fn_801BE0F0,
-    &SlgUnit_CreateThinker, &fn_800F02EC, &fn_801A3B08, &fn_801A3BC0,
-    &fn_801C0258, &fn_801A3C64, &fn_801A3CE0, &SlgUnit_SuspendChar,
+    &fn_801B7410, &fn_801A7E28, &SlgUnit_PlaySe, &SlgUnit_StopSe,
+    &SlgUnit_CreateThinker, &SlgUnit_ScriptCommand, &SlgMassUnit_EnableCollision, &SlgMassUnit_DisableCollision,
+    &fn_801C0258, &SlgMassUnit_SaveState, &SlgMassUnit_LoadState, &SlgUnit_SuspendChar,
     &SlgUnit_ResumeChar, 0
 };  /* 0x804063A8 size 0xE8 */
 

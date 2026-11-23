@@ -1,6 +1,6 @@
 #ifndef CLS_S801CE068_H
 #define CLS_S801CE068_H
-/* S801CE068: first parameter of fn_801CE068 */
+/* S801CE068: first parameter of SlgMtxMakeTransRotScale */
 #define S801CE068_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \

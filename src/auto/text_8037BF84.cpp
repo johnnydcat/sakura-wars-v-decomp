@@ -1,6 +1,6 @@
 /* Functions from 0x8037BF84 to 0x8037CE98, a part of text_80379718.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -9,7 +9,7 @@ extern "C" {
     u8 p0[0x18]; \
     struct T_fn_8037CBC0_node *f18;
 typedef struct S8037CBC0 { S8037CBC0_MEMBERS } S8037CBC0;
-/* IzFileServer: vtable IzFileServer_vtbl (auto/text_8037BF84.cpp); ctor/dtor IzFileServer_ctor, IzFileServer_dtor; alloc size 0x28; base Obj803DF4E0 */
+/* IzFileServer: vtable IzFileServer_vtbl (auto/text_8037BF84.cpp); ctor/dtor IzFileServer_ctor, IzFileServer_dtor; alloc size 0x28; base IzBase */
 typedef struct IzFileServer {
     s32 f0;
     u32 f4;
@@ -104,9 +104,9 @@ typedef struct MountNode8037 { char *name; s32 type, mode; char *path; struct Mo
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_80570A64;
-extern s32 lbl_80570A68;
+extern s32 gIzAdxOpenCount;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 extern class StreamTarget;;
 typedef s32 (StreamTarget::*StreamMethod)();
@@ -327,7 +327,7 @@ s32 IzFileServer_ProcessFiles(IzFileServer *arg0) {
     return 1;
 }
 
-s32 fn_8037C364(T_fn_8037C364_arg0 *arg0) {
+s32 IzFileServer_CloseIdleFile(T_fn_8037C364_arg0 *arg0) {
     Obj *p;
 
     for (p = arg0->f14; p != NULL; p = p->f18) {
@@ -551,7 +551,7 @@ s32 IzFileServer_GetDeviceType(IzFileServer *arg0, s32 arg1) {
     return 0;
 }
 
-void fn_8037CAE8(char *dst, char *path, char *tail, s32 absolute) {
+void IzFileServer_JoinPath(char *dst, char *path, char *tail, s32 absolute) {
     char c;
     s32 started;
 
@@ -613,7 +613,7 @@ if(((char*)arg2)[n]==0){
 out=(char *)IzMalloc(strlen((s32)arg2)+strlen((s32)arg3)+3,0);
 *(char**)arg1=out;
 if(!out){IzWarning(lbl_803DA1F8.s151);return -1;}
-fn_8037CAE8(out,(char*)arg2,(char*)arg3,1);
+IzFileServer_JoinPath(out,(char*)arg2,(char*)arg3,1);
 return 0;
 }
 buf[n]=0;
@@ -642,7 +642,7 @@ while(*dst)dst++;
 if((u32)(node->f8-1)>1)absolute=1;
 else if(strlen(node->fC)==0 || node->f4==5)absolute=0;
 else absolute=1;
-fn_8037CAE8(dst,(char*)arg2,(char*)arg3,absolute);
+IzFileServer_JoinPath(dst,(char*)arg2,(char*)arg3,absolute);
 }
 return node->f4;
 }

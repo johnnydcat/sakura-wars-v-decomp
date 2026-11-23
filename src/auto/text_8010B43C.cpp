@@ -1,12 +1,12 @@
 /* Functions from 0x8010B43C to 0x8010C708, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameState.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 #include "cls/SlgThinkBase.h"
-#include "cls/Obj80406808.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgFreeCursorUnit.h"
+#include "cls/SlgUnit.h"
 #include "cls/SlgUnitStateBase.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -39,7 +39,7 @@ typedef struct SlgUnitYubiroboStateAtkNormal2 {
     s32 fEC;
     u8 pF0[0x24];
     u8 f114[0x108];
-    struct Obj803EC3F8 *f21C;
+    struct GnuMdlInfo *f21C;
 } SlgUnitYubiroboStateAtkNormal2;
 #include "cls/SlgThinkCtrl.h"
 /* pointee structs (pointer analysis, s58) */
@@ -143,26 +143,26 @@ extern void *SlgUnitYubiroboStateAtkNormal_vtbl[];
 extern void *SlgUnitYubiroboStateAtkNormal2_vtbl[];
 extern void *SlgUnitYubirobo_vtbl[];
 
-void fn_800F0240(void);
-void fn_800F02D4(void);
-void fn_800F02D8(void);
-s32 fn_800F02DC(void);
-s32 fn_800F02EC(void);
-s32 fn_800F02F4(void *arg0);
-void fn_800F0310(void);
+void SlgMsgNode_OnMessage(void);
+void SlgThinkBase_Phase4(void);
+void SlgThinkBase_Phase3(void);
+s32 SlgUnitStateBase_CanChangeState(void);
+s32 SlgUnit_ScriptCommand(void);
+s32 SlgUnit_IsTurnSide(void *arg0);
+void SlgUnit_PreDraw(void);
 void SlgUnit_BroadcastMessageThunk(s32 arg0);
-void fn_800F0D20(void);
+void SlgUnitStateAtkNormal_BeginStep(void);
 s32 SlgUnitYubirobo_CreateState(SlgUnitYubirobo *arg0, s32 arg1, s32 arg2, s32 arg3);
 void * SlgUnitYubirobo_CreateThinker(s32 arg0);
 void SlgUnitYubirobo_OnMessage(SlgUnitYubirobo *arg0, s32 arg1);
-void fn_8010B7D4(SlgUnitYubirobo *arg0);
-void fn_8010B860(SlgUnitYubirobo *arg0);
-s32 fn_8010B8E8(s32 arg0, s32 arg1);
+void SlgUnitYubirobo_Slot60(SlgUnitYubirobo *arg0);
+void SlgUnitYubirobo_SlotD0(SlgUnitYubirobo *arg0);
+s32 SlgUnitYubirobo_CanAttack(s32 arg0, s32 arg1);
 s32 SlgUnitYubirobo_SuspendChar(SlgUnitYubirobo *arg0, s32 *arg1);
 s32 SlgUnitYubirobo_ResumeChar(SlgUnitYubirobo *arg0, s32 *arg1);
-void SlgUnitYubiroboStateAtkNormal2_Kill(Obj803FF070 *arg0);
+void SlgUnitYubiroboStateAtkNormal2_Kill(SlgUnitChar10002StateAtkNormal *arg0);
 void SlgUnitYubiroboStateAtkNormal2_OnMessage(SlgUnitYubiroboStateAtkNormal2 *arg0,s32 arg1);
-void fn_8010BD14(SlgUnitYubiroboStateAtkNormal2 *arg0);
+void SlgUnitYubiroboStateAtkNormal2_Hit(SlgUnitYubiroboStateAtkNormal2 *arg0);
 void SlgUnitYubiroboStateAtkNormal_Kill(SlgUnitYubiroboStateAtkNormal *arg0);
 void SlgUnitYubiroboStateAtkNormal_Phase1Pre(SlgUnitYubiroboStateAtkNormal *arg0);
 void SlgUnitYubiroboStateAtkNormal_OnMessage(SlgUnitYubiroboStateAtkNormal *arg0, s32 arg1);
@@ -171,7 +171,7 @@ M2C_UNK SlgThinkYubirobo_dtor(SlgThinkYubirobo *arg0, s32 arg1);
 void SlgThinkYubirobo_Execute(SlgThinkYubirobo *arg0);
 s32 SlgUnitYubiroboThinker_GetThinkCost(s32 arg0, s32 arg1);
 s32 SlgUnitYubiroboThinker_CreateThink(SlgUnitYubiroboThinker *arg0, s32 arg1);
-M2C_UNK SlgUnitYubirobo_dtor(Obj80406E20 *arg0, s32 arg1);
+M2C_UNK SlgUnitYubirobo_dtor(SlgUnit *arg0, s32 arg1);
 M2C_UNK SlgUnitYubiroboStateAtkNormal2_dtor(SlgUnitStateBase *arg0, s32 arg1);
 M2C_UNK SlgUnitYubiroboStateAtkNormal_dtor(SlgUnitStateBase *arg0, s32 arg1);
 M2C_UNK SlgUnitYubiroboThinker_dtor(s32 arg0, s32 arg1);
@@ -183,15 +183,15 @@ void SlgUnitYubiroboStateAtkNormal_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitYubiroboStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1);
 void SlgThinkYubirobo_dtorThunk(s32 arg0);
 void SlgUnitYubiroboThinker_dtorThunk(s32 arg0, s32 arg1);
-M2C_UNK fn_8018CD3C(void *);
+M2C_UNK SlgUnitStateAtkNormal_Slot4C(void *);
 void SlgUnitStateAtkNormal_Phase1Pre();
 M2C_UNK SlgUnit_Kill(s32);
 M2C_UNK fn_801B7410(void *);
 M2C_UNK IzTask_Phase2Pre(void *);
 extern void SlgUnitStateAtkNormal_Phase3Pre();
 extern void SlgUnitStateAtkNormal_Phase4Pre();
-extern void fn_8018D578();
-extern void fn_8019A3D0();
+extern void SlgUnitStateAtkNormal_Slot58();
+extern void SlgMsgNode_BroadcastMessage();
 extern void SlgUnit_Phase1Pre();
 extern void SlgUnit_Phase1Post();
 extern void SlgUnit_Phase2Post();
@@ -213,22 +213,22 @@ extern void fn_801A8AB8();
 extern void fn_801A8D50();
 extern void fn_801A8DE0();
 extern void fn_801A8EBC();
-extern void fn_801B2B30();
+extern void SlgUnit_Draw();
 extern void fn_801B9138();
-extern void fn_801BC388();
-extern void fn_801BD9DC();
-extern void fn_801BDD0C();
-extern void fn_801BE074();
-extern void fn_801BE0F0();
+extern void SlgUnit_BroadcastMessage();
+extern void SlgUnit_SaveState();
+extern void SlgUnit_LoadState();
+extern void SlgUnit_PlaySe();
+extern void SlgUnit_StopSe();
 extern void fn_801BFB38();
-extern void fn_801BFFF8();
-extern void fn_801C01AC();
+extern void SlgUnit_EnableCollision();
+extern void SlgUnit_DisableCollision();
 extern void fn_801C03C4();
 extern void SlgThinkCtrl_Kill();
 extern void SlgThinkCtrl_Phase2Pre();
 extern void SlgThinkCtrl_Phase3Pre();
 extern void SlgThinkCtrl_Phase4Pre();
-extern void fn_801C7CC8();
+extern void SlgThinkCtrl_EvaluateTarget();
 extern void IzTask_Phase1Pre();
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -237,31 +237,31 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *SlgUnitYubiroboThinker_vtbl[0x17] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubiroboThinker_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgThinkCtrl_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgThinkCtrl_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgThinkCtrl_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgThinkCtrl_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubiroboThinker_dtorThunk, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)SlgUnitYubiroboThinker_CreateThink, (void *)SlgUnitYubiroboThinker_IsThinkEnabled, (void *)SlgUnitYubiroboThinker_GetThinkCost, (void *)fn_801C7CC8 };
-void *SlgThinkYubirobo_vtbl[0xB] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkYubirobo_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkYubirobo_dtorThunk, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)SlgThinkYubirobo_Execute, (void *)fn_800F02D8, (void *)fn_800F02D4 };
-void *SlgUnitYubiroboStateAtkNormal_vtbl[0x18] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubiroboStateAtkNormal_dtor, (void *)SlgUnitYubiroboStateAtkNormal_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateAtkNormal_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateAtkNormal_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitYubiroboStateAtkNormal_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubiroboStateAtkNormal_dtorThunk, (void *)fn_8019A3D0, (void *)SlgUnitYubiroboStateAtkNormal_OnMessageThunk, (void *)fn_8018CD3C, (void *)fn_800F02DC, (void *)fn_800F0D20, (void *)fn_8018D578, (void *)SlgUnitYubiroboStateAtkNormal_OnMessage };
-void *SlgUnitYubiroboStateAtkNormal2_vtbl[0x18] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubiroboStateAtkNormal2_dtor, (void *)SlgUnitStateAtkNormal_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateAtkNormal_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateAtkNormal_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitYubiroboStateAtkNormal2_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubiroboStateAtkNormal2_dtorThunk, (void *)fn_8019A3D0, (void *)SlgUnitYubiroboStateAtkNormal2_OnMessageThunk, (void *)fn_8018CD3C, (void *)fn_800F02DC, (void *)fn_800F0D20, (void *)fn_8010BD14, (void *)SlgUnitYubiroboStateAtkNormal2_OnMessage };
-void *SlgUnitYubirobo_vtbl[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubirobo_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)IzTask_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnit_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubirobo_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnitYubirobo_OnMessageThunk, (void *)SlgUnitYubirobo_OnMessage, (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)SlgUnitYubirobo_CreateState, (void *)fn_8010B7D4, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_8010B8E8, (void *)fn_801BE074, (void *)fn_801BE0F0, (void *)SlgUnitYubirobo_CreateThinker, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC, (void *)fn_8010B860, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)SlgUnitYubirobo_SuspendChar, (void *)SlgUnitYubirobo_ResumeChar, (void *)0x00000000 };
+void *SlgUnitYubiroboThinker_vtbl[0x17] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubiroboThinker_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgThinkCtrl_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgThinkCtrl_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgThinkCtrl_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgThinkCtrl_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubiroboThinker_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgUnitYubiroboThinker_CreateThink, (void *)SlgUnitYubiroboThinker_IsThinkEnabled, (void *)SlgUnitYubiroboThinker_GetThinkCost, (void *)SlgThinkCtrl_EvaluateTarget };
+void *SlgThinkYubirobo_vtbl[0xB] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkYubirobo_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkYubirobo_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgThinkYubirobo_Execute, (void *)SlgThinkBase_Phase3, (void *)SlgThinkBase_Phase4 };
+void *SlgUnitYubiroboStateAtkNormal_vtbl[0x18] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubiroboStateAtkNormal_dtor, (void *)SlgUnitYubiroboStateAtkNormal_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateAtkNormal_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateAtkNormal_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitYubiroboStateAtkNormal_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubiroboStateAtkNormal_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgUnitYubiroboStateAtkNormal_OnMessageThunk, (void *)SlgUnitStateAtkNormal_Slot4C, (void *)SlgUnitStateBase_CanChangeState, (void *)SlgUnitStateAtkNormal_BeginStep, (void *)SlgUnitStateAtkNormal_Slot58, (void *)SlgUnitYubiroboStateAtkNormal_OnMessage };
+void *SlgUnitYubiroboStateAtkNormal2_vtbl[0x18] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubiroboStateAtkNormal2_dtor, (void *)SlgUnitStateAtkNormal_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateAtkNormal_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateAtkNormal_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitYubiroboStateAtkNormal2_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubiroboStateAtkNormal2_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgUnitYubiroboStateAtkNormal2_OnMessageThunk, (void *)SlgUnitStateAtkNormal_Slot4C, (void *)SlgUnitStateBase_CanChangeState, (void *)SlgUnitStateAtkNormal_BeginStep, (void *)SlgUnitYubiroboStateAtkNormal2_Hit, (void *)SlgUnitYubiroboStateAtkNormal2_OnMessage };
+void *SlgUnitYubirobo_vtbl[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubirobo_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)IzTask_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnit_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitYubirobo_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnitYubirobo_OnMessageThunk, (void *)SlgUnitYubirobo_OnMessage, (void *)SlgUnit_BroadcastMessage, (void *)SlgUnit_Draw, (void *)SlgUnit_PreDraw, (void *)SlgUnitYubirobo_CreateState, (void *)SlgUnitYubirobo_Slot60, (void *)fn_801BFB38, (void *)SlgUnit_IsTurnSide, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)SlgUnitYubirobo_CanAttack, (void *)SlgUnit_PlaySe, (void *)SlgUnit_StopSe, (void *)SlgUnitYubirobo_CreateThinker, (void *)SlgUnit_ScriptCommand, (void *)SlgUnit_EnableCollision, (void *)SlgUnit_DisableCollision, (void *)SlgUnitYubirobo_SlotD0, (void *)SlgUnit_SaveState, (void *)SlgUnit_LoadState, (void *)SlgUnitYubirobo_SuspendChar, (void *)SlgUnitYubirobo_ResumeChar, (void *)0x00000000 };
 
 extern T_lbl_8056FFBC *gSlgWork;
 
-M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
 f32 fn_801AFD10(void *,void *,void *,s32,s32,s32);
-M2C_UNK fn_801AF97C(void *,s32);
+M2C_UNK SlgUnitSys_FlushDamage(void *,s32);
 f32 IzFRand(f32);
 
-s32 fn_801CC084(s32);
+s32 SlgGetCharCategory(s32);
 
 void IzMtx_GetTrans(void *, void *);
 
 void fn_801BFED8(void *, s16);
 
-u32 fn_801B2D10(void *, s32);
+u32 SlgUnit_RemapResId(void *, s32);
 
 M2C_UNK SlgUnitStateAtkNormal_Kill(void *);
 
 void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
-M2C_UNK fn_801C8D28(void *);
+M2C_UNK SlgUnit_UpdateTransform(void *);
 
 M2C_UNK IzMtx_Copy(void *, void *);
 
@@ -277,8 +277,8 @@ M2C_UNK GnkDelete(void *);
 M2C_UNK SlgUnit_DeleteAbk(s32, s32);
 
 static inline void Actor_CallC8D28(void *arg0) {
-    M2C_UNK fn_801C8D28(void *);
-    fn_801C8D28(arg0);
+    M2C_UNK SlgUnit_UpdateTransform(void *);
+    SlgUnit_UpdateTransform(arg0);
 }
 
 extern T_lbl_8056FF88 *gSlgMain;
@@ -287,7 +287,7 @@ s32 SlgUnits_FindById(s32, s32);
 
 M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
 
-s32 fn_801C8110(void *, s32);
+s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
 M2C_UNK SlgUnit_ctor(void *a);
 
@@ -355,14 +355,14 @@ void *SlgUnitYubirobo_CreateThinker(s32 arg0) {
 }
 
 void SlgUnitYubirobo_OnMessage(SlgUnitYubirobo *arg0, s32 arg1) {
-    M2C_UNK fn_801BC2B8(void *, s32);
+    M2C_UNK SlgUnit_OnMessage(void *, s32);
     s32 SlgUnits_FindByCharId(s32, s32, s32);
-    s32 fn_801BE694(void *, void *);
-    M2C_UNK fn_801BE51C(void *);
-    M2C_UNK fn_801AF86C(s32, s32, s32, f32);
+    s32 SlgUnit_IsBoardedOn(void *, void *);
+    M2C_UNK SlgUnit_Unboard(void *);
+    M2C_UNK SlgUnitSys_AddKill(s32, s32, s32, f32);
     extern T_lbl_8056FFBC *gSlgWork;
     extern T_lbl_8056FF68 *gSlgFlag;
-    Obj80406808 *obj;
+    SlgFreeCursorUnit *obj;
     Obj803FB980_f46C *dst;
     void *src;
     s32 b;
@@ -372,13 +372,13 @@ void SlgUnitYubirobo_OnMessage(SlgUnitYubirobo *arg0, s32 arg1) {
     if (arg1 == 0x10 && (arg0->fAC & 2) != 0) {
         obj = arg0->f46C;
         if (obj != NULL) {
-            fn_801C8D28(obj);
+            SlgUnit_UpdateTransform(obj);
             IzMtx_GetTrans(&arg0->fBC, &obj->f150);
             arg0->fA4 |= 0x02000000;
             arg0->fB0 |= 0x40;
         }
     }
-    fn_801BC2B8(arg0, arg1);
+    SlgUnit_OnMessage(arg0, arg1);
     switch (arg1) {
     case 0x10:
         if ((arg0->fAC & 2) != 0 && (((s32)arg0->fA4) & 0x01000000) != 0) {
@@ -400,28 +400,28 @@ void SlgUnitYubirobo_OnMessage(SlgUnitYubirobo *arg0, s32 arg1) {
                     dst->fF8 = arg0->fF8;
                     dst->fA4 = a;
                     dst->fB0 = b;
-                    fn_801C8D28(dst);
+                    SlgUnit_UpdateTransform(dst);
                 }
             }
         }
         break;
     case 0x44:
-        if (fn_801BE694(arg0, (void *) gSlgWork->f6C) != 0) {
-            fn_801AF86C(gSlgMain != 0 ? ((s32)gSlgMain->f88) : 0,
+        if (SlgUnit_IsBoardedOn(arg0, (void *) gSlgWork->f6C) != 0) {
+            SlgUnitSys_AddKill(gSlgMain != 0 ? ((s32)gSlgMain->f88) : 0,
                         (gSlgWork->f6C)->f4C0,
                         arg0->f90, lbl_80572758);
         }
         break;
     case 0x4D:
         r = (void *) SlgUnits_FindByCharId((s32)gSlgWork + 0x64, gSlgFlag->f2A0, 0);
-        if (r != NULL && fn_801BE694(arg0, r) != 0) {
-            fn_801BE51C(arg0);
+        if (r != NULL && SlgUnit_IsBoardedOn(arg0, r) != 0) {
+            SlgUnit_Unboard(arg0);
         }
         break;
     }
 }
 
-void fn_8010B7D4(SlgUnitYubirobo *arg0) {
+void SlgUnitYubirobo_Slot60(SlgUnitYubirobo *arg0) {
     s32 fn_8010BA78(SlgUnitYubirobo *);
     M2C_UNK fn_801BF250(void *);
     extern T_lbl_8056FFBC *gSlgWork;
@@ -446,7 +446,7 @@ void fn_8010B7D4(SlgUnitYubirobo *arg0) {
     }
 }
 
-void fn_8010B860(SlgUnitYubirobo *arg0) {
+void SlgUnitYubirobo_SlotD0(SlgUnitYubirobo *arg0) {
     M2C_UNK fn_801C0258(void *);
     extern const f32 lbl_803C4938[4];
     Obj803FB980_f8C *temp_r5;
@@ -473,10 +473,10 @@ void fn_8010B860(SlgUnitYubirobo *arg0) {
     temp_r5->f4F8 = lbl_803C4938[3];
 }
 
-s32 fn_8010B8E8(s32 arg0, s32 arg1) {
+s32 SlgUnitYubirobo_CanAttack(s32 arg0, s32 arg1) {
     s32 fn_801A7E28(s32, s32);
-    s32 fn_801BE694(void *, void *);
-    if (fn_801BE694((void *)arg0, (void *)arg1) != 0) {
+    s32 SlgUnit_IsBoardedOn(void *, void *);
+    if (SlgUnit_IsBoardedOn((void *)arg0, (void *)arg1) != 0) {
         return 0;
     }
     return fn_801A7E28(arg0, arg1);
@@ -489,14 +489,14 @@ typedef struct Str803BCA90 {
 } Str803BCA90;
 s32 SlgUnitYubirobo_SuspendChar(SlgUnitYubirobo *arg0, s32 *arg1) {
     M2C_UNK GnkErrorf(char *, ...);
-    s32 fn_801BE694(void *, void *);
+    s32 SlgUnit_IsBoardedOn(void *, void *);
     extern const Str803BCA90 SlgUnitYubirobo_strings;
     Obj803FB980_f46C *temp_r31;
 
     *arg1 = -1;
     if (arg0->fAC & 2) {
         temp_r31 = (Obj803FB980_f46C *)arg0->f46C;
-        if (fn_801BE694(arg0, temp_r31) != 0) {
+        if (SlgUnit_IsBoardedOn(arg0, temp_r31) != 0) {
             *arg1 = temp_r31->f90;
         } else {
             GnkErrorf((char *) SlgUnitYubirobo_strings.s0, *arg1);
@@ -509,7 +509,7 @@ s32 SlgUnitYubirobo_ResumeChar(SlgUnitYubirobo *arg0, s32 *arg1) {
     volatile SlgUnitYubirobo *varg0 = arg0;
     M2C_UNK GnkErrorf(char *, ...);
     s32 SlgUnits_FindById(s32, s32);
-    M2C_UNK fn_801BE438(s32, s32);
+    M2C_UNK SlgUnit_Board(s32, s32);
     extern const Str803BCA90 SlgUnitYubirobo_strings;
     extern T_lbl_8056FFBC *gSlgWork;
     s32 temp_r3;
@@ -518,7 +518,7 @@ s32 SlgUnitYubirobo_ResumeChar(SlgUnitYubirobo *arg0, s32 *arg1) {
         temp_r3 = SlgUnits_FindById((s32)gSlgWork + 0x64, *arg1);
         if ((varg0->fAC & 2) && temp_r3 != 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             arg0->fAC &= ~2;
-            fn_801BE438((s32) arg0, temp_r3);
+            SlgUnit_Board((s32) arg0, temp_r3);
         } else {
             GnkErrorf((char *) SlgUnitYubirobo_strings.s32, *arg1);
         }
@@ -534,7 +534,7 @@ typedef struct V_fn_8010BA78_p {
 } V_fn_8010BA78_p;
 s32 fn_8010BA78(SlgUnitYubirobo *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     u32 GnuValue_GetInt(void *);
     T_fn_8010BA78_obj *obj;
     T_lbl_8056FFBC *mgr;
@@ -553,7 +553,7 @@ s32 fn_8010BA78(SlgUnitYubirobo *arg0) {
     } else {
         obj = 0;
     }
-    flag = fn_801CC084(obj->f94) == 0;
+    flag = SlgGetCharCategory(obj->f94) == 0;
     if (!flag) {
         return 0;
     }
@@ -592,7 +592,7 @@ void *SlgUnitYubiroboStateAtkNormal2_ctor(T_fn_8010BB70_arg0 *arg0, SlgUnitYubir
     return arg0;
 }
 
-void SlgUnitYubiroboStateAtkNormal2_Kill(Obj803FF070 *arg0) {
+void SlgUnitYubiroboStateAtkNormal2_Kill(SlgUnitChar10002StateAtkNormal *arg0) {
     M2C_UNK SlgUnit_DeleteAbk(s32, s32);
     M2C_UNK SlgUnitStateAtkNormal_Kill(void *);
 
@@ -602,14 +602,14 @@ void SlgUnitYubiroboStateAtkNormal2_Kill(Obj803FF070 *arg0) {
 
 void SlgUnitYubiroboStateAtkNormal2_OnMessage(SlgUnitYubiroboStateAtkNormal2 *arg0,s32 arg1) {
  M2C_UNK SlgUnit_DeleteAbk(s32,s32);
- u32 fn_801B2D10(void*,s32);
+ u32 SlgUnit_RemapResId(void*,s32);
  void *SlgUnit_CreateAbkFromDesc(void*,s32,s32,s32);
  M2C_UNK fn_801B4074(s32,s32,s32,s32);
- M2C_UNK fn_801C8D28(void*);
+ M2C_UNK SlgUnit_UpdateTransform(void*);
  M2C_UNK IzMtx_Copy(void*,void*);
   SlgUnitYubiroboStateAtkNormal2 *node;
- Obj803EC3F8 *p;
- Obj803EC3F8_entry *q;
+ GnuMdlInfo *p;
+ GnuMdlInfo_entry *q;
  u32 index;
  s32 id;
  if((u32)(arg1-0x2C)<=2) {
@@ -617,7 +617,7 @@ void SlgUnitYubiroboStateAtkNormal2_OnMessage(SlgUnitYubiroboStateAtkNormal2 *ar
  node=arg0->f4C;
  if(node->f21C==0) id=0;
  else {
- index=fn_801B2D10(node,0x43);
+ index=SlgUnit_RemapResId(node,0x43);
  p=node->f21C;
  if(index>=p->f18->f8) q=0;
  else q=&p->f1C[index];
@@ -627,18 +627,18 @@ void SlgUnitYubiroboStateAtkNormal2_OnMessage(SlgUnitYubiroboStateAtkNormal2 *ar
  if(node) {
  fn_801B4074((s32)arg0->f4C,node->fEC,arg0->f60*10+300,1);
  arg0=arg0->f4C;
- fn_801C8D28(arg0);
+ SlgUnit_UpdateTransform(arg0);
  IzMtx_Copy(node->f114,(u8*)arg0+0x150);
  node->fE8|=2;
  }
  }
 }
 
-void fn_8010BD14(SlgUnitYubiroboStateAtkNormal2 *arg0) {
+void SlgUnitYubiroboStateAtkNormal2_Hit(SlgUnitYubiroboStateAtkNormal2 *arg0) {
     f32 IzFRand(f32);
     f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
-    M2C_UNK fn_801AF97C(void *, s32);
-    M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
+    M2C_UNK SlgUnitSys_FlushDamage(void *, s32);
+    M2C_UNK SlgUnitSys_AddDamage(void *, s32, s32, s32, s32, f32, f32, f32);
     extern T_lbl_8056FFBC *gSlgWork;
     u32 count;
     s32 j;
@@ -660,7 +660,7 @@ void fn_8010BD14(SlgUnitYubiroboStateAtkNormal2 *arg0) {
         mgr = NULL;
     }
     if (mgr != NULL) {
-        fn_801AF97C(mgr, 0);
+        SlgUnitSys_FlushDamage(mgr, 0);
         step = lbl_8057276C;
         one = lbl_80572770;
         for (i = 0; i < count; i++) {
@@ -681,7 +681,7 @@ void fn_8010BD14(SlgUnitYubiroboStateAtkNormal2 *arg0) {
                 for (j = 0; j < 8; j++) {
                     a = lo + IzFRand(range * step);
                     b = j == 0 ? t : lbl_80572758;
-                    fn_801AF724(mgr, arg0->f4C->f90, item->f90, 0, 1,
+                    SlgUnitSys_AddDamage(mgr, arg0->f4C->f90, item->f90, 0, 1,
                                 a, b, lbl_80572758);
                     lo += range * step;
                 }
@@ -690,7 +690,7 @@ void fn_8010BD14(SlgUnitYubiroboStateAtkNormal2 *arg0) {
                 o = arg0->f4C;
                 ia = o->f90;
                 ib = item->f90;
-                fn_801AF724(mgr, ia, ib, 0, 1,
+                SlgUnitSys_AddDamage(mgr, ia, ib, 0, 1,
                             one, fn_801AFD10(mgr, o, item, 0, mode, 1), lbl_80572758);
                 break;
             }
@@ -714,12 +714,12 @@ void *SlgUnitYubiroboStateAtkNormal_ctor(T_fn_8010BEE0_arg0 *arg0, SlgUnitYubiro
 }
 
 M2C_UNK fn_8010C0B4(SlgUnitYubiroboStateAtkNormal *);
-M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
+M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 void SlgUnitYubiroboStateAtkNormal_Kill(SlgUnitYubiroboStateAtkNormal *arg0) {
 
     fn_8010C0B4(arg0);
     arg0->f4C->m801BE0F0(0x19);
-    fn_801A5B18((void *)arg0->f4C, 5, 0, 0, 1, lbl_80572758);
+    SlgUnit_RequestState((void *)arg0->f4C, 5, 0, 0, 1, lbl_80572758);
     SlgUnit_DeleteAbk((s32)arg0->f4C, 0x44);
     ((void (*)(void *)) SlgUnitStateAtkNormal_Kill)(arg0);
 }
@@ -758,13 +758,13 @@ void SlgUnitYubiroboStateAtkNormal_OnMessage(SlgUnitYubiroboStateAtkNormal *arg0
 
 M2C_UNK fn_8010C0B4(SlgUnitYubiroboStateAtkNormal *arg0) {
     M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
-    M2C_UNK fn_801BE438(s32, s32);
+    M2C_UNK SlgUnit_Board(s32, s32);
     extern T_lbl_8056FFBC *gSlgWork;
     Obj803FB8C0_f4C *temp_r3;
     if (!(((volatile u32 *)((u8 *)&arg0->f4))[0] & 1)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->f4 |= 1;
         SlgUnit_CheckMdlNumber((s32)arg0->f4C, 0x45, 0, -1);
-        fn_801BE438((s32)arg0->f4C, gSlgWork->fBB4);
+        SlgUnit_Board((s32)arg0->f4C, gSlgWork->fBB4);
         temp_r3 = (Obj803FB8C0_f4C *)arg0->f4C;
         temp_r3->fA4 |= 0x02000000;
         temp_r3->fB0 |= 0x40;
@@ -777,12 +777,12 @@ typedef struct V_fn_8010C13C_arg0_arg1_2 {
     s32 f60;
 } V_fn_8010C13C_arg0_arg1_2;
 s32 SlgUnitYubiroboThinker_IsThinkEnabled(SlgUnitYubiroboThinker *arg0, s32 arg1) {
-s32 fn_801C8110(void *, s32);
+s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 switch(arg1) {
 case 3: if(arg0->f4C->fAC&2) return 0; break;
 case 10: return !(arg0->f4C->fAC&2) ? 0 : ((V_fn_8010C13C_arg0_arg1_2 *)((u8 *)arg0+(arg1<<2)))->f60<=0;
 }
-return fn_801C8110(arg0,arg1);
+return SlgThinkCtrl_IsThinkEnabled(arg0,arg1);
 }
 
 M2C_UNK SlgThinkBase_ctor(void *, s32, s32, s32);
@@ -820,17 +820,17 @@ M2C_UNK SlgThinkYubirobo_dtor(SlgThinkYubirobo *arg0, s32 arg1) {
 
 void SlgThinkYubirobo_Execute(SlgThinkYubirobo *arg0) {
     f32 GnuValue_GetFloat(s32);
-    M2C_UNK fn_801A5B18(void *,s32,s32,s32,s32,f32);
-    M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+    M2C_UNK SlgUnit_RequestState(void *,s32,s32,s32,s32,f32);
+    M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
     M2C_UNK SlgUnit_IsAbkFinished(s32,s32);
     extern T_lbl_8056FF88 *gSlgMain;    extern T_lbl_8056FFBC *gSlgWork;
-    Obj80406808 *obj;
+    SlgFreeCursorUnit *obj;
     void *owner;
     f32 angle;
     Obj80406808_f46C *self;
     switch(arg0->f34) {
     case 0:
-        fn_801A5B18(arg0->f2C,6,0,0,1,lbl_80572758);
+        SlgUnit_RequestState(arg0->f2C,6,0,0,1,lbl_80572758);
         obj=arg0->f2C;
         fn_801BFED8(obj,obj->f7E);
         arg0->f34++;
@@ -841,7 +841,7 @@ void SlgThinkYubirobo_Execute(SlgThinkYubirobo *arg0) {
             owner=gSlgMain ? gSlgMain->f88:0;
             obj=arg0->f2C;
     self = (Obj80406808_f46C *)obj->f46C;
-            fn_801AF724(owner,obj->f90,self->f90,0,1,lbl_80572758,angle,lbl_80572758);
+            SlgUnitSys_AddDamage(owner,obj->f90,self->f90,0,1,lbl_80572758,angle,lbl_80572758);
             obj=arg0->f2C;
             ((Obj80406E20V *)obj)->m8019A3D0(0xE);
             arg0->f34++;
@@ -849,7 +849,7 @@ void SlgThinkYubirobo_Execute(SlgThinkYubirobo *arg0) {
         break;
     case 2:
         if(gSlgWork->f10!=2) {
-            fn_801A5B18(arg0->f2C,5,0,0,1,lbl_80572758);
+            SlgUnit_RequestState(arg0->f2C,5,0,0,1,lbl_80572758);
             arg0->f4|=0x08000000;
             arg0->f34++;
         }
@@ -858,12 +858,12 @@ void SlgThinkYubirobo_Execute(SlgThinkYubirobo *arg0) {
 }
 
 s32 SlgUnitYubiroboThinker_GetThinkCost(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801C8284();
+    M2C_UNK SlgThinkCtrl_GetThinkCost();
 
     if (arg1 == 0xA) {
         return 0;
     }
-    return fn_801C8284();
+    return SlgThinkCtrl_GetThinkCost();
 }
 
 s32 SlgUnitYubiroboThinker_CreateThink(SlgUnitYubiroboThinker *arg0, s32 arg1) {
@@ -886,7 +886,7 @@ out:
     return (s32)temp_r3;
 }
 
-M2C_UNK SlgUnitYubirobo_dtor(Obj80406E20 *arg0, s32 arg1) {
+M2C_UNK SlgUnitYubirobo_dtor(SlgUnit *arg0, s32 arg1) {
     M2C_UNK SlgCollisionObj_ctor2(void *, s32);
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
@@ -960,8 +960,8 @@ M2C_UNK SlgUnitYubiroboThinker_dtor(s32 arg0, s32 arg1) {
 }
 
 void SlgUnitYubirobo_dtorThunk(s32 arg0, s32 arg1) {
-    M2C_UNK SlgUnitYubirobo_dtor(Obj80406E20 *, s32);
-    SlgUnitYubirobo_dtor((Obj80406E20 *)(arg0 - 0x34), arg1);
+    M2C_UNK SlgUnitYubirobo_dtor(SlgUnit *, s32);
+    SlgUnitYubirobo_dtor((SlgUnit *)(arg0 - 0x34), arg1);
 }
 
 void SlgUnitYubirobo_OnMessageThunk(s32 arg0) {
@@ -1015,7 +1015,7 @@ s32 SlgUnitTn2_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 SlgUnits_FindByCharId(s32, s32, s32);
 
 f32 GnuValue_GetFloat(s32);
-M2C_UNK fn_801AF86C(s32, s32, s32, f32);
+M2C_UNK SlgUnitSys_AddKill(s32, s32, s32, f32);
 
 /* data (moved from auto_data/sdata2_805725B0.c) */
 extern const f32 lbl_80572758 = 0.0f;  /* 0x80572758 */

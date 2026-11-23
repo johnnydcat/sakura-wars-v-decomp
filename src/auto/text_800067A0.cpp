@@ -1,7 +1,7 @@
 /* Functions from 0x800067A0 to 0x80009D9C, a part of text_800067A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Variant.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -69,7 +69,7 @@ typedef struct { s32 entries[5]; } ChoiceList083A4;
 
 extern const IdPair lbl_803B3238[];
 extern const IdPair lbl_803B3258[];
-extern const s8 lbl_80570C40[8] = { 4, 6, 6, 4, 5, 4, 7, 3 };
+extern const s8 SysEpisodePartCounts[8] = { 4, 6, 6, 4, 5, 4, 7, 3 };
 
 void AbkControl_Create(s32 arg0) {
     void *AbkControl_ctor(AbkControl *, s32);
@@ -86,7 +86,7 @@ void AbkControl_Create(s32 arg0) {
 
 void *AbkControl_dtor(AbkControl *, s32);
 void AbkControl_Phase2Pre(AbkControl *);
-void IzTask_Kill(Obj803DFE00 *);
+void IzTask_Kill(GnkTask *);
 void IzTask_Phase1Pre(); void IzTask_Phase1Post(); void IzTask_Phase2Post(); void IzTask_Phase3Pre(); void IzTask_Phase3Post();
 void IzTask_Phase4Pre(); void IzTask_Phase4Post(); void IzTask_CanDelete(); void IzTask_Slot30();
 void *AbkControl_vtbl[14] = {
@@ -287,7 +287,7 @@ M2C_UNK AbkControl_RegisterActionTypes(AbkControl *arg0) {
     AbkActionFactory_Register(arg0->f34, AbkAction712_Create, AbkAction712_GetType);
 }
 
-void IzTask_Kill(Obj803DFE00 *arg0) {
+void IzTask_Kill(GnkTask *arg0) {
     arg0->f18 = arg0->f18 | 0x80000000;
 }
 
@@ -295,7 +295,7 @@ typedef struct T_fn_80007508_arg0_6 {
     u8 pad0[0x4];
     RefObj * f4;
 } T_fn_80007508_arg0_6;
-void *fn_80007508(T_fn_80007508_arg0_6 *arg0, s32 arg1) {
+void *Variant_dtor(T_fn_80007508_arg0_6 *arg0, s32 arg1) {
     M2C_UNK IzFree(void *, s32);
     M2C_UNK GnkDelete(void *);
     RefObj *obj;
@@ -319,7 +319,7 @@ void *fn_80007508(T_fn_80007508_arg0_6 *arg0, s32 arg1) {
 typedef struct T_fn_80007584_arg0_6 {
     RefObj * f0;
 } T_fn_80007584_arg0_6;
-void *fn_80007584(T_fn_80007584_arg0_6 *arg0, s32 arg1) {
+void *ScrObjRef_dtor(T_fn_80007584_arg0_6 *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK IzFree(void *, s32);
     RefObj *obj;
@@ -398,7 +398,7 @@ s32 fn_8000769C(s32 arg0) {
     return (result & (1 << (arg0 - 2))) != 0;
 }
 
-s32 fn_80007758(s32 arg0) {
+s32 SysGetHeroineState(s32 arg0) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -427,10 +427,10 @@ s32 fn_80007758(s32 arg0) {
     return result;
 }
 
-s32 fn_800077F8(s32 arg0) {
-    s32 fn_80007758(s32);
+s32 SysIsHeroineMet(s32 arg0) {
+    s32 SysGetHeroineState(s32);
 
-    return fn_80007758(arg0) > 0;
+    return SysGetHeroineState(arg0) > 0;
 }
 
 s32 fn_80007824(s32 arg0) {
@@ -468,7 +468,7 @@ s32 fn_800078C4(s32 arg0) {
     return fn_80007824(arg0) > 0;
 }
 
-s32 fn_800078F0(s32 arg0) {
+s32 SysGetTrust(s32 arg0) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -547,11 +547,11 @@ s32 fn_80007BA4(void) {
     return var_r3;
 }
 
-void fn_80007BE4(s32 *arg0, s32 arg1) {
+void SysSortHeroinesByTrust(s32 *arg0, s32 arg1) {
  M2C_UNK ScrReadFlag(void *, s32, s32);
  M2C_UNK IzFree(void *, s32);
- s32 fn_800077F8(s32);
- s32 fn_800078F0(s32);
+ s32 SysIsHeroineMet(s32);
+ s32 SysGetTrust(s32);
  Variant v;
  s32 selected;
  s32 *p;
@@ -569,8 +569,8 @@ void fn_80007BE4(s32 *arg0, s32 arg1) {
  while(changed) {
  p=base; changed=0;
  for(i=0;i<arg1-1;p++,i++){
- a=fn_800077F8(p[0])?fn_800078F0(p[0]):-1000000;
- b=fn_800077F8(p[1])?fn_800078F0(p[1]):-1000000;
+ a=SysIsHeroineMet(p[0])?SysGetTrust(p[0]):-1000000;
+ b=SysIsHeroineMet(p[1])?SysGetTrust(p[1]):-1000000;
  if(selected==p[0]) a=1000000;
  if(selected==p[1]) b=1000000;
  c=a*10; d=b*10;
@@ -581,7 +581,7 @@ void fn_80007BE4(s32 *arg0, s32 arg1) {
  }
  }
 }
-s32 fn_80007D5C(void) {
+s32 SysGetMaxEpisode(void) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -610,7 +610,7 @@ s32 fn_80007D5C(void) {
     return result;
 }
 
-void fn_80007DF4(s32 arg0) {
+void SysSetMaxEpisode(s32 arg0) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK ScrWriteFlag(s32, s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
@@ -673,7 +673,7 @@ void fn_80007DF4(s32 arg0) {
     }
 }
 
-s32 fn_80007FC0(void) {
+s32 SysGetStoryProgress(void) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -702,38 +702,38 @@ s32 fn_80007FC0(void) {
     return result;
 }
 
-u32 fn_80008058(void) {
-    return fn_80007FC0() / 100;
+u32 SysGetEpisode(void) {
+    return SysGetStoryProgress() / 100;
 }
 
-s32 fn_80008090(void) {
-    s32 fn_80007FC0();
-    int a = fn_80007FC0() / 100;
-    s32 b = fn_80007FC0() % 100;
+s32 SysIsLastPartOfEpisode(void) {
+    s32 SysGetStoryProgress();
+    int a = SysGetStoryProgress() / 100;
+    s32 b = SysGetStoryProgress() % 100;
 
     if (1 > a || a > 8) {
         return 0;
     }
-    return lbl_80570C40[a - 1] == b;
+    return SysEpisodePartCounts[a - 1] == b;
 }
 
-s32 fn_8000812C(void) {
-    s32 fn_800160C8();
-    s32 x = fn_800160C8();
+s32 SysIsAdvSequence(void) {
+    s32 GnkGetSequenceId();
+    s32 x = GnkGetSequenceId();
 
     return 1000 <= x && x <= 1999;
 }
 
-s32 fn_80008168(void) {
-    s32 fn_800160C8();
-    s32 x = fn_800160C8();
+s32 SysIsSlgSequence(void) {
+    s32 GnkGetSequenceId();
+    s32 x = GnkGetSequenceId();
 
     return 2000 <= x && x <= 2999;
 }
 
-s32 fn_800081A4(void) {
-    s32 fn_800160C8();
-    return (fn_800160C8() - 0x44C) == 0;
+s32 SysIsLongestDaySequence(void) {
+    s32 GnkGetSequenceId();
+    return (GnkGetSequenceId() - 0x44C) == 0;
 }
 
 s32 fn_800081D0(void) {
@@ -826,7 +826,7 @@ s32 fn_8000830C(void) {
 }
 
 s32 fn_800083A4(void) {
-M2C_UNK ScrReadFlag(void *,s32,s32); M2C_UNK IzFree(void *,s32); void fn_80007BE4(s32 *,s32);
+M2C_UNK ScrReadFlag(void *,s32,s32); M2C_UNK IzFree(void *,s32); void SysSortHeroinesByTrust(s32 *,s32);
 
 extern const ChoiceList083A4 lbl_803B3220;
 ChoiceList083A4 list; Variant v; s32 result; RefObj *obj; s32 count; s32 selected;
@@ -834,24 +834,24 @@ ScrReadFlag(&v,1,0x10);
 if(v.type==0) result=v.value.i; else if(v.type==1) result=(s32)v.value.f; else result=0;
 if(&v.obj_r!=NULL) { obj=v.obj_r; if(obj) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 list=lbl_803B3220;
-fn_80007BE4(list.entries,5);
+SysSortHeroinesByTrust(list.entries,5);
 selected=list.entries[0];
 if(result==7) return 13;
-if(fn_800077F8(selected)) {
-if(fn_800081D0()==0 && selected==2 && fn_80007758(2)==2) return 2;
+if(SysIsHeroineMet(selected)) {
+if(fn_800081D0()==0 && selected==2 && SysGetHeroineState(2)==2) return 2;
 result=(selected-2)*2+3;
 if(fn_800081D0()) result++;
 return result;
 }
 return 1;
 }
-s32 fn_800084E8(void) {
-    s32 fn_80007FC0();
-    s32 fn_80008168(void);
-    s32 a = fn_80007FC0() / 100;
-    s32 b = fn_80007FC0() % 100;
+s32 SysGetSuspendType(void) {
+    s32 SysGetStoryProgress();
+    s32 SysIsSlgSequence(void);
+    s32 a = SysGetStoryProgress() / 100;
+    s32 b = SysGetStoryProgress() % 100;
 
-    if (fn_80008168() != 0) {
+    if (SysIsSlgSequence() != 0) {
         return 3;
     }
     if (a == 1 && b == 1) {
@@ -882,7 +882,7 @@ void fn_80008580(void) {
     }
 }
 
-s32 fn_800085EC(s32 arg0) {
+s32 SysGetMaxTrust(s32 arg0) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -911,7 +911,7 @@ s32 fn_800085EC(s32 arg0) {
     return result;
 }
 
-void fn_8000868C(s32 arg0, s32 arg1) {
+void SysSetMaxTrust(s32 arg0, s32 arg1) {
     M2C_UNK ScrWriteFlag(s32, s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -934,33 +934,33 @@ void fn_8000868C(s32 arg0, s32 arg1) {
     }
 }
 
-void fn_800086F8(void) {
-    void fn_8000868C(s32, s32);
+void SysResetMaxTrust(void) {
+    void SysSetMaxTrust(s32, s32);
     s32 var_r31;
 
     var_r31 = 2;
     do {
-        fn_8000868C(var_r31, -1);
+        SysSetMaxTrust(var_r31, -1);
         var_r31 += 1;
     } while (var_r31 <= 6);
 }
 
-void fn_80008738(void) {
-    s32 fn_800078F0(s32);
-    s32 fn_800085EC(s32);
-    void fn_8000868C(s32, s32);
+void SysUpdateMaxTrust(void) {
+    s32 SysGetTrust(s32);
+    s32 SysGetMaxTrust(s32);
+    void SysSetMaxTrust(s32, s32);
     s32 temp;
     s32 i;
 
     for (i = 2; i <= 6; i++) {
-        temp = fn_800085EC(i);
-        fn_8000868C(i, fn_800078F0(i) > temp ? fn_800078F0(i) : fn_800085EC(i));
+        temp = SysGetMaxTrust(i);
+        SysSetMaxTrust(i, SysGetTrust(i) > temp ? SysGetTrust(i) : SysGetMaxTrust(i));
     }
 }
 
-void fn_800087B0(void) {
-s32 fn_80007D5C(void);
-s32 fn_800085EC(s32);
+void SysSaveClearData(void) {
+s32 SysGetMaxEpisode(void);
+s32 SysGetMaxTrust(s32);
 M2C_UNK ScrReadFlag(void *,s32,s32);
 M2C_UNK ScrWriteFlag(s32,s32,Variant *);
 M2C_UNK IzFree(void *,s32);
@@ -968,27 +968,27 @@ Variant a,b,c,d,e,f,g,h,j;
 s32 value, i;
 s32 count;
 RefObj *obj;
-if(fn_80007D5C() > 8) count=8; else count=fn_80007D5C();
+if(SysGetMaxEpisode() > 8) count=8; else count=SysGetMaxEpisode();
 a.obj_r=0; a.value.i=count; a.type=0;
 ScrWriteFlag(0,144,&a);
 if (&a.obj_r != NULL) { obj=a.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
-b.value.i = fn_800085EC(2);
+b.value.i = SysGetMaxTrust(2);
 b.obj_r=0; b.type=0;
 ScrWriteFlag(0,145,&b);
 if (&b.obj_r != NULL) { obj=b.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
-c.value.i = fn_800085EC(3);
+c.value.i = SysGetMaxTrust(3);
 c.obj_r=0; c.type=0;
 ScrWriteFlag(0,146,&c);
 if (&c.obj_r != NULL) { obj=c.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
-d.value.i = fn_800085EC(4);
+d.value.i = SysGetMaxTrust(4);
 d.obj_r=0; d.type=0;
 ScrWriteFlag(0,147,&d);
 if (&d.obj_r != NULL) { obj=d.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
-e.value.i = fn_800085EC(5);
+e.value.i = SysGetMaxTrust(5);
 e.obj_r=0; e.type=0;
 ScrWriteFlag(0,148,&e);
 if (&e.obj_r != NULL) { obj=e.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
-f.value.i = fn_800085EC(6);
+f.value.i = SysGetMaxTrust(6);
 f.obj_r=0; f.type=0;
 ScrWriteFlag(0,149,&f);
 if (&f.obj_r != NULL) { obj=f.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
@@ -1040,14 +1040,14 @@ s32 fn_80008B0C(void) {
     return result;
 }
 
-void fn_80008BB0(void) {
+void SysLoadClearData(void) {
 s32 i;
-fn_80007DF4(VarTmp08BB0(0,0x90).Int() > 8 ? 8 : VarTmp08BB0(0,0x90).Int());
-fn_8000868C(2,VarTmp08BB0(0,0x91).Int());
-fn_8000868C(3,VarTmp08BB0(0,0x92).Int());
-fn_8000868C(4,VarTmp08BB0(0,0x93).Int());
-fn_8000868C(5,VarTmp08BB0(0,0x94).Int());
-fn_8000868C(6,VarTmp08BB0(0,0x95).Int());
+SysSetMaxEpisode(VarTmp08BB0(0,0x90).Int() > 8 ? 8 : VarTmp08BB0(0,0x90).Int());
+SysSetMaxTrust(2,VarTmp08BB0(0,0x91).Int());
+SysSetMaxTrust(3,VarTmp08BB0(0,0x92).Int());
+SysSetMaxTrust(4,VarTmp08BB0(0,0x93).Int());
+SysSetMaxTrust(5,VarTmp08BB0(0,0x94).Int());
+SysSetMaxTrust(6,VarTmp08BB0(0,0x95).Int());
 for(i=0;i<=9;i++) {
 s32 value = VarTmp08BB0(0,i+0x96).Int();
 ScrWriteFlag(1,i+0xA0,&VarTmp08BB0(value).data);
@@ -1055,21 +1055,21 @@ ScrWriteFlag(1,i+0xA0,&VarTmp08BB0(value).data);
 ScrWriteFlag(1,0x1F,&VarTmp08BB0(1).data);
 }
 
-void fn_8000905C(s32 arg0) {
+void SysOptionApply(s32 arg0) {
     void fn_80009360(s32);
     s32 fn_800093DC(void);
     void fn_80009480(s32);
     s32 fn_800094F8(void);
     void fn_80009598(s32);
     s32 fn_80009614(void);
-    void fn_800096B8(s32);
-    s32 fn_80009740(void);
+    void SysOptionSetSoundMode(s32);
+    s32 SysOptionGetSoundMode(void);
     void fn_800097E0(s32);
     s32 fn_80009854(void);
     void fn_800098F4(s32);
     s32 fn_8000997C(void);
-    void fn_80009A1C(s32);
-    s32 fn_80009A94(void);
+    void SysOptionSetRingtone(s32);
+    s32 SysOptionGetRingtone(void);
     M2C_UNK GetInstance__Q44nw4r3snd6detail9AxManagerFv();
     s32 GetOutputMode__Q44nw4r3snd6detail9AxManagerFv();
     s32 var_r31;
@@ -1093,21 +1093,21 @@ void fn_8000905C(s32 arg0) {
         var_r31 = fn_800093DC();
         var_r30 = fn_800094F8();
         var_r29 = fn_80009614();
-        var_r28 = fn_80009740();
+        var_r28 = SysOptionGetSoundMode();
         var_r27 = fn_80009854();
         var_r26 = fn_8000997C();
-        var_r25 = fn_80009A94();
+        var_r25 = SysOptionGetRingtone();
     }
     fn_80009360(var_r31);
     fn_80009480(var_r30);
     fn_80009598(var_r29);
-    fn_800096B8(var_r28);
+    SysOptionSetSoundMode(var_r28);
     fn_800097E0(var_r27);
     fn_800098F4(var_r26);
-    fn_80009A1C(var_r25);
+    SysOptionSetRingtone(var_r25);
 }
 
-s32 fn_80009128(const IdPair *arg0, s32 arg1) {
+s32 SysOptionValueToIndex(const IdPair *arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; arg0[i].unk0 != -1; i++) {
@@ -1148,7 +1148,7 @@ void fn_80009360(s32 arg0) {
     RefObj *obj;
     s32 count;
 
-    v.value.i = fn_80009128(lbl_803B3238, arg0);
+    v.value.i = SysOptionValueToIndex(lbl_803B3238, arg0);
     v.obj_r = 0;
     v.type = 0;
     ScrWriteFlag(0, 0xB1, &v);
@@ -1255,7 +1255,7 @@ void fn_80009598(s32 arg0) {
     RefObj *obj;
     s32 count;
 
-    v.value.i = fn_80009128(lbl_803B3258, arg0);
+    v.value.i = SysOptionValueToIndex(lbl_803B3258, arg0);
     v.obj_r = 0;
     v.type = 0;
     ScrWriteFlag(0, 9, &v);
@@ -1301,7 +1301,7 @@ s32 fn_80009614(void) {
     return fn_80009168(lbl_803B3258, result);
 }
 
-void fn_800096B8(s32 arg0) {
+void SysOptionSetSoundMode(s32 arg0) {
     M2C_UNK ScrWriteFlag(s32, s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK GnkMsSetOutputMode(s32);
@@ -1328,7 +1328,7 @@ void fn_800096B8(s32 arg0) {
     GnkMsSetOutputMode(flag == 0);
 }
 
-s32 fn_80009740(void) {
+s32 SysOptionGetSoundMode(void) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -1413,7 +1413,7 @@ s32 fn_80009854(void) {
 void fn_800098F4(s32 arg0) {
     M2C_UNK ScrWriteFlag(s32, s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
-    M2C_UNK fn_800BDB84(s32);
+    M2C_UNK GnuVibSetEnable(s32);
     Variant v;
     RefObj *obj;
     s32 flag;
@@ -1434,7 +1434,7 @@ void fn_800098F4(s32 arg0) {
             }
         }
     }
-    fn_800BDB84(flag == 0);
+    GnuVibSetEnable(flag == 0);
 }
 
 s32 fn_8000997C(void) {
@@ -1466,7 +1466,7 @@ s32 fn_8000997C(void) {
     return result != 0;
 }
 
-void fn_80009A1C(s32 arg0) {
+void SysOptionSetRingtone(s32 arg0) {
     M2C_UNK ScrWriteFlag(s32, s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern const IdPair lbl_803B3278[];
@@ -1474,7 +1474,7 @@ void fn_80009A1C(s32 arg0) {
     RefObj *obj;
     s32 count;
 
-    v.value.i = fn_80009128(lbl_803B3278, arg0);
+    v.value.i = SysOptionValueToIndex(lbl_803B3278, arg0);
     v.obj_r = 0;
     v.type = 0;
     ScrWriteFlag(0, 0xB7, &v);
@@ -1490,7 +1490,7 @@ void fn_80009A1C(s32 arg0) {
     }
 }
 
-s32 fn_80009A94(void) {
+s32 SysOptionGetRingtone(void) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern const IdPair lbl_803B3278[];
@@ -1520,14 +1520,14 @@ s32 fn_80009A94(void) {
     return fn_80009168(lbl_803B3278, result);
 }
 
-s32 fn_80009B38(s32 arg0) {
-    s32 fn_80009C68(s32);
-    M2C_UNK fn_80009CB8(s32);
+s32 SysGetRingtoneSeByIndex(s32 arg0) {
+    s32 SysRingtoneIndexToId(s32);
+    M2C_UNK SysGetRingtoneSe(s32);
 
-    return fn_80009CB8(fn_80009C68(arg0));
+    return SysGetRingtoneSe(SysRingtoneIndexToId(arg0));
 }
 
-s32 fn_80009B5C(u32 arg0) {
+s32 SysIsRingtoneUnlocked(u32 arg0) {
 M2C_UNK ScrReadFlag(void *,s32,s32); M2C_UNK IzFree(void *,s32);
 s32 v[5]; RefObj *obj; s32 result; s32 count;
 ScrReadFlag(v,0,0x24);
@@ -1547,37 +1547,37 @@ default:return 0;
 }
 }
 
-s32 fn_80009C68(s32 arg0) {
-    extern const IdEntry lbl_803B32F8[];
-    const IdEntry *p = lbl_803B32F8;
+s32 SysRingtoneIndexToId(s32 arg0) {
+    extern const IdEntry SysRingtoneTable[];
+    const IdEntry *p = SysRingtoneTable;
     s32 i;
 
     for (i = 0; i < 9; p++, i++) {
         if (arg0 == p->a) {
-            return lbl_803B32F8[i].b;
+            return SysRingtoneTable[i].b;
         }
     }
-    return fn_80009C68(0);
+    return SysRingtoneIndexToId(0);
 }
 
-M2C_UNK fn_80009CB8(s32 arg0) {
-    extern const IdEntry lbl_803B32F8[];
-    s32 fn_80009C68(s32);
-    M2C_UNK fn_80009A94();
+M2C_UNK SysGetRingtoneSe(s32 arg0) {
+    extern const IdEntry SysRingtoneTable[];
+    s32 SysRingtoneIndexToId(s32);
+    M2C_UNK SysOptionGetRingtone();
     s32 i;
 
     if (arg0 == 0) {
-        arg0 = fn_80009C68(fn_80009A94());
+        arg0 = SysRingtoneIndexToId(SysOptionGetRingtone());
     }
     for (i = 0; i < 9; i++) {
-        if (arg0 == lbl_803B32F8[i].b) {
-            return lbl_803B32F8[i].c;
+        if (arg0 == SysRingtoneTable[i].b) {
+            return SysRingtoneTable[i].c;
         }
     }
-    return fn_80009CB8(1);
+    return SysGetRingtoneSe(1);
 }
 
-void fn_80009D30(void) {
+void SysSetSystemDataMagic(void) {
     M2C_UNK ScrWriteFlag(s32, s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -1606,7 +1606,7 @@ extern const IdPair lbl_803B3258[4] = { { 0, 0 }, { 1, 1 }, { 2, 2 }, { -1, 0 } 
 extern const IdPair lbl_803B3278[10] = { { 0, 0 }, { 1, 1 }, { 3, 2 }, { 4, 3 }, { 5, 4 }, { 6, 5 }, { 7, 6 }, { 8, 7 }, { 2, 8 }, { -1, 0 } };
 extern const f32 lbl_803B32C8[3] = { 4.0f, 2.0f, 0.0f };
 extern const f32 lbl_803B32D4[3][3] = { { 80.0f, 60.0f, 40.0f }, { 80.0f, 60.0f, 40.0f }, { 120.0f, 100.0f, 80.0f } };
-extern const IdEntry lbl_803B32F8[9] = { { 0, 1, 1 }, { 1, 2, 2 }, { 2, 3, 3 }, { 3, 4, 4 }, { 4, 5, 5 }, { 5, 6, 6 }, { 6, 7, 7 }, { 7, 8, 8 }, { 8, 9, 9 } };
+extern const IdEntry SysRingtoneTable[9] = { { 0, 1, 1 }, { 1, 2, 2 }, { 2, 3, 3 }, { 3, 4, 4 }, { 4, 5, 5 }, { 5, 6, 6 }, { 6, 7, 7 }, { 7, 8, 8 }, { 8, 9, 9 } };
 
 /* .sbss */
 void *gAbkControl = NULL; /* the object AbkControl_Create creates */

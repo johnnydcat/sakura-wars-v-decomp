@@ -1,8 +1,8 @@
 /* Functions from 0x803B0058 to 0x803B0BC0, a part of text_803AF7D8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80439FD0.h"
+#include "cls/MlSfdDraw.h"
 #include "cls/S80362BB0.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -14,22 +14,22 @@ typedef struct T_fn_803B27B0_ret { u8 p0[0x8]; s32 f8; s32 fC; u32 f10; u8 p14[0
     u8 p0[0x18]; \
     s32 f18;
 typedef struct S803B00DC { S803B00DC_MEMBERS } S803B00DC;
-/* S803B0318: first parameter of fn_803B0318 */
+/* S803B0318: first parameter of MlSfdDraw_SetDrawWidth */
 #define S803B0318_MEMBERS \
     u8 p0[0x10]; \
     f32 f10;
 typedef struct S803B0318 { S803B0318_MEMBERS } S803B0318;
-/* S803B0320: first parameter of fn_803B0320 */
+/* S803B0320: first parameter of MlSfdDraw_SetDrawHeight */
 #define S803B0320_MEMBERS \
     u8 p0[0x14]; \
     f32 f14;
 typedef struct S803B0320 { S803B0320_MEMBERS } S803B0320;
-/* S803B033C: first parameter of fn_803B033C */
+/* S803B033C: first parameter of MlSfdDraw_SetEnv */
 #define S803B033C_MEMBERS \
     u8 p0[0x38]; \
     s32 f38;
 typedef struct S803B033C { S803B033C_MEMBERS } S803B033C;
-/* S803B0344: first parameter of fn_803B0344 */
+/* S803B0344: first parameter of MlSfdDraw_SetAlpha */
 #define S803B0344_MEMBERS \
     u8 p0[0x40]; \
     s32 f40;
@@ -68,7 +68,7 @@ void MlSfdBase_SetTtl(S803B00B0 *arg0, s32 arg1) {
     arg0->f14 = arg1;
 }
 
-u32 MlSfdBase_TickTtl(Obj80439FD0 *arg0) {
+u32 MlSfdBase_TickTtl(MlSfdDraw *arg0) {
     if (arg0->f4 & 0x8000) {
         arg0->f14 = (u32) (arg0->f14 - 1);
     }
@@ -80,11 +80,11 @@ void MlSfdBase_SetId(S803B00DC *arg0, s32 arg1) {
 }
 
 /* unit-local structs (m2 fork A) */
-M2C_UNK MlSfdDraw_ctor(Obj80439FD0 *arg0, s32 arg1) {
+M2C_UNK MlSfdDraw_ctor(MlSfdDraw *arg0, s32 arg1) {
     extern void *MlSfdDraw_vtbl[20];
 
     M2C_UNK MlSfdControl_ctor(void *);
-    u32 fn_8037EF34(u32);
+    u32 IzFourCC(u32);
     f32 HySystem_GetScreenWidth(void);
     f32 HySystem_GetScreenHeight(void);
     u32 x;
@@ -96,7 +96,7 @@ M2C_UNK MlSfdDraw_ctor(Obj80439FD0 *arg0, s32 arg1) {
     arg0->f48 = ((u8 *)MlSfdDraw_vtbl);
     arg0->f0->f10 = &MlSfdDraw_vtbl[7];
     arg0->f0->f160 = (u8 *) arg0 + 0x50 - ((u8 *)arg0->f0);
-    x = fn_8037EF34(0x53464444);
+    x = IzFourCC(0x53464444);
     arg0->f0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     arg0->f4 = 0;
     arg0->f8 = 0.0f;
@@ -118,8 +118,8 @@ M2C_UNK MlSfdDraw_ctor(Obj80439FD0 *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-void *fn_803B01F0(VInit *arg0, s32 arg1) {
-    Obj80439FD0 *self = (Obj80439FD0 *)arg0;
+void *MlSfdDraw_dtor(VInit *arg0, s32 arg1) {
+    MlSfdDraw *self = (MlSfdDraw *)arg0;
     extern void *MlSfdDraw_vtbl[20];
 
     if (arg0 != NULL) {
@@ -150,30 +150,30 @@ s32 MlSfdDraw_GetHeight(s32 *arg0) {
     return MlSfdControl_GetCreateParam(*arg0)->fC;
 }
 
-void fn_803B0318(S803B0318 *arg0, f32 farg0) {
+void MlSfdDraw_SetDrawWidth(S803B0318 *arg0, f32 farg0) {
     arg0->f10 = farg0;
 }
 
-void fn_803B0320(S803B0320 *arg0, f32 farg0) {
+void MlSfdDraw_SetDrawHeight(S803B0320 *arg0, f32 farg0) {
     arg0->f14 = farg0;
 }
 
-void MlSfdDraw_SetColor(Obj80439FD0 *arg0, s32 arg1) {
+void MlSfdDraw_SetColor(MlSfdDraw *arg0, s32 arg1) {
     arg0->f28 = arg1;
     arg0->f2C = arg1;
     arg0->f30 = arg1;
     arg0->f34 = arg1;
 }
 
-void fn_803B033C(S803B033C *arg0, s32 arg1) {
+void MlSfdDraw_SetEnv(S803B033C *arg0, s32 arg1) {
     arg0->f38 = arg1;
 }
 
-void fn_803B0344(S803B0344 *arg0, s32 arg1) {
+void MlSfdDraw_SetAlpha(S803B0344 *arg0, s32 arg1) {
     arg0->f40 = arg1;
 }
 
-s32 fn_803B034C(Obj80439FD0 *arg0) {
+s32 MlSfdDraw_GetTexture(MlSfdDraw *arg0) {
     return arg0->f4;
 }
 
@@ -182,7 +182,7 @@ s32 fn_803B034C(Obj80439FD0 *arg0) {
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 /* unit-local structs (m2 fork A) */
-void MlSfdDraw_Draw(Obj80439FD0 *arg0) {
+void MlSfdDraw_Draw(MlSfdDraw *arg0) {
     extern S80362BB0 *gHyCurrentEnv;
 
     M2C_UNK HyAttr_SetFlags(void *, s32, s32);
@@ -194,9 +194,9 @@ void MlSfdDraw_Draw(Obj80439FD0 *arg0) {
     M2C_UNK HyEnv_PopAttr(void *);
     s32 HyPrim_Begin(void);
     M2C_UNK HyPrim_End(void);
-    M2C_UNK fn_8036E4CC(s32, s32);
+    M2C_UNK HyPrim_BeginPacket(s32, s32);
     M2C_UNK HyPrim_SetTexture(s32);
-    M2C_UNK fn_8036E6F8(void *, s32, s32);
+    M2C_UNK HyPrim_AddTexVerts(void *, s32, s32);
     M2C_UNK IzMtx_Identity(s32);
     M2C_UNK IzMtx_CopyTranslate(s32, s32, f32 *);
     s32 MlSfdDraw_GetWidth(const s32 *);
@@ -352,9 +352,9 @@ void MlSfdDraw_Draw(Obj80439FD0 *arg0) {
             flag = 1;
         }
         if (HyPrim_Begin()) {
-            fn_8036E4CC(3, flag);
+            HyPrim_BeginPacket(3, flag);
             HyPrim_SetTexture(arg0->f4);
-            fn_8036E6F8(verts, 4, 4);
+            HyPrim_AddTexVerts(verts, 4, 4);
             HyPrim_End();
         }
         HyEnv_PopMatrix(cur);
@@ -364,7 +364,7 @@ void MlSfdDraw_Draw(Obj80439FD0 *arg0) {
 }
 #pragma pop
 
-s32 fn_803B09DC(Obj80439FD0 *arg0) {
+s32 MlSfdDraw_CreateTexture(MlSfdDraw *arg0) {
     void *GnkNew(s32);
     void *HyTexSurface_ctor2(void *,s32,u32,u32,s32,s32,s32);
     T_fn_803B27B0_ret *MlSfdControl_GetCreateParam(s32);
@@ -400,7 +400,7 @@ s32 fn_803B09DC(Obj80439FD0 *arg0) {
 fail:
     return 0;
 }
-void fn_803B0B20(Obj80439FD0 *arg0) {
+void MlSfdDraw_ReleaseTexture(MlSfdDraw *arg0) {
     Obj803DFE00V *child;
 
     child = ((Obj803DFE00V *)arg0->f4);
@@ -410,7 +410,7 @@ void fn_803B0B20(Obj80439FD0 *arg0) {
     }
 }
 
-/* fn_803B0B70..fn_803B0BAC: Obj803B0058's virtual-base thunks, emitted by the compiler (see VBase803B.h) */
+/* MlSfdDraw_ReleaseTextureThunk..MlSfdDraw_dtorThunk: Obj803B0058's virtual-base thunks, emitted by the compiler (see VBase803B.h) */
 #include "VBase803B.h"
 void Obj803B0058::key() {}
 
@@ -420,15 +420,15 @@ void MlSfdControl_Update(FlagObj *arg0);
 T_fn_803B27B0_ret *MlSfdControl_GetCreateParam(s32 arg0);
 
 #pragma force_active on
-extern void fn_803B0B70();
-extern void fn_803B0B84();
-extern void fn_803B0B98();
-extern void fn_803B0BAC();
+extern void MlSfdDraw_ReleaseTextureThunk();
+extern void MlSfdDraw_GetTextureThunk();
+extern void MlSfdDraw_CreateTextureThunk();
+extern void MlSfdDraw_dtorThunk();
 void *MlSfdDraw_vtbl[20] = {
-    0, 0, &fn_803B01F0, &fn_803B09DC,
-    &fn_803B0B20, &fn_803B034C, &MlSfdDraw_Draw, 0,
-    0, &fn_803B0BAC, &MlSfdBase_RequestDelete, &fn_803B0B70,
-    &MlSfdControl_Update, &MlSfdControl_Stop, &fn_803B0B98, &fn_803B0B84,
+    0, 0, &MlSfdDraw_dtor, &MlSfdDraw_CreateTexture,
+    &MlSfdDraw_ReleaseTexture, &MlSfdDraw_GetTexture, &MlSfdDraw_Draw, 0,
+    0, &MlSfdDraw_dtorThunk, &MlSfdBase_RequestDelete, &MlSfdDraw_ReleaseTextureThunk,
+    &MlSfdControl_Update, &MlSfdControl_Stop, &MlSfdDraw_CreateTextureThunk, &MlSfdDraw_GetTextureThunk,
     0, 0, 0, 0
 };  /* 0x80439FD0 size 0x50 */
 

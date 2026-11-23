@@ -1,8 +1,8 @@
 /* Functions from 0x8019F928 to 0x8019FD04, a part of text_8019E8AC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 /* structs of this unit (struct conversion, hgen) */
-/* SlgFade: vtable SlgFade_vtbl (auto/text_8019F928.c); ctor/dtor SlgFade_ctor; alloc size 0x84; base Obj803DFE00 */
+/* SlgFade: vtable SlgFade_vtbl (auto/text_8019F928.c); ctor/dtor SlgFade_ctor; alloc size 0x84; base GnkTask */
 typedef struct SlgFade {
     s32 f0;
     u32 f4;
@@ -158,9 +158,9 @@ void SlgFade_Phase2Pre(void *arg0) {
 
 static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
 {
-  M2C_UNK fn_8000FB90(s32);
-  M2C_UNK fn_800B3E2C(void *, s32);
-  void fn_80362410(void *, s32, s32);
+  M2C_UNK GnkEnvSelect(s32);
+  M2C_UNK GnuGetScreenRect(void *, s32);
+  void HyDrawColorPoly(void *, s32, s32);
   M2C_UNK HyEnv_PushMatrix(s32);
   M2C_UNK HyEnv_GetMatrix(s32);
   M2C_UNK HyEnv_PopMatrix(s32);
@@ -173,9 +173,9 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
   s32 mode;
   u32 old;
   u32 limit = 65536;
-  fn_8000FB90(i);
+  GnkEnvSelect(i);
   ctx = (void *) gHyCurrentEnv;
-  fn_800B3E2C(rect, ctx->f28);
+  GnuGetScreenRect(rect, ctx->f28);
   top = rect[1];
   left = rect[0];
   bottom = rect[3];
@@ -211,7 +211,7 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
   HyEnv_PushMatrix(gHyCurrentEnv);
   HyEnv_GetMatrix(gHyCurrentEnv);
   IzMtx_Identity();
-  fn_80362410(&v, 4, 1);
+  HyDrawColorPoly(&v, 4, 1);
   HyEnv_PopMatrix(gHyCurrentEnv);
   if (mode != 3)
   {
@@ -245,7 +245,7 @@ void SlgFade_Phase3Pre(SlgFade *p)
   GnkEnvPop();
 }
 
-M2C_UNK fn_8000FB90(M2C_UNK);
+M2C_UNK GnkEnvSelect(M2C_UNK);
 
 /* ---- functions from auto/text_8019FB7C.c (same original file: merged) ---- */
 
@@ -270,7 +270,7 @@ void SlgFade_Phase4Pre(void *arg0) {
     }
 }
 
-void fn_8019FC44(s32 arg0, s32 arg1, f32 farg0) {
+void SlgFade_Start(s32 arg0, s32 arg1, f32 farg0) {
     extern s32 gSlgFade;
 
     T_fn_8019FC44_p *p;

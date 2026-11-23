@@ -70,7 +70,7 @@ extern u8 lbl_80570B6C;
 
 extern const s32 lbl_803DB7A0[12];
 
-void fn_8038ED64(void);
+void HyShader_ClearTable(void);
 
 #pragma auto_inline off
 
@@ -85,7 +85,7 @@ void IzF32ToU32(void);
 void fn_8039B1F8(void);
 
 M2C_UNK IzRState_Init(void);
-void fn_8039B290(void);
+void IzRState_Exit(void);
 
 void IzVideo_ConfigureRenderMode(void);
 
@@ -148,7 +148,7 @@ void IzRender_ResetModelMtx(void) {
     IzStdMemcpy(gIzModelMtx, (lbl_803DB7A0), 0x30);
 }
 
-void fn_8039FE80(void) {
+void IzRender_ExitModelMtx(void) {
 
 }
 
@@ -179,7 +179,7 @@ void IzRender_ResetViewMtx(void) {
     IzStdMemcpy(gIzViewInvMtx, (lbl_803DB7A0), 0x30);
 }
 
-void fn_8039FF04(void) {
+void IzRender_ExitViewMtx(void) {
 
 }
 
@@ -195,67 +195,67 @@ void IzRender_SetViewMtx(s32 arg0) {
     lbl_8056E020[0xB0 / 4] |= 2;
 }
 
-void fn_8039FF68(void) {
-    extern s32 lbl_80570BF4;
-    extern s32 lbl_80570BF8;
-    extern u8 lbl_8056EB30[0x10];
+void IzRender_ResetTexList(void) {
+    extern s32 gIzRenderTexList;
+    extern s32 gIzRenderTexCount;
+    extern u8 gIzRenderTexSlots[0x10];
 
-    lbl_80570BF4 = 0;
-    lbl_80570BF8 = 0;
-    ((M2C_UNK *)lbl_8056EB30)[0] = 0;
-    ((M2C_UNK *)lbl_8056EB30)[1] = 0;
-    ((M2C_UNK *)lbl_8056EB30)[2] = 0;
-    ((M2C_UNK *)lbl_8056EB30)[3] = 0;
+    gIzRenderTexList = 0;
+    gIzRenderTexCount = 0;
+    ((M2C_UNK *)gIzRenderTexSlots)[0] = 0;
+    ((M2C_UNK *)gIzRenderTexSlots)[1] = 0;
+    ((M2C_UNK *)gIzRenderTexSlots)[2] = 0;
+    ((M2C_UNK *)gIzRenderTexSlots)[3] = 0;
 }
 
-void fn_8039FF90(void) {
+void IzRender_ExitTexList(void) {
 
 }
 
-void fn_8039FF94(s32 arg0, s32 arg1) {
-    extern s32 lbl_80570BF4;
-    extern s32 lbl_80570BF8;
-    lbl_80570BF4 = arg0;
-    lbl_80570BF8 = arg1;
+void IzRender_SetTexList(s32 arg0, s32 arg1) {
+    extern s32 gIzRenderTexList;
+    extern s32 gIzRenderTexCount;
+    gIzRenderTexList = arg0;
+    gIzRenderTexCount = arg1;
 }
 
-s32 fn_8039FFA0(u32 arg0) {
-    extern s32 lbl_80570BF4;
-    extern s32 lbl_80570BF8;
+s32 IzRender_GetTexListEntry(u32 arg0) {
+    extern s32 gIzRenderTexList;
+    extern s32 gIzRenderTexCount;
 
-    if (arg0 >= (u32) lbl_80570BF8) {
+    if (arg0 >= (u32) gIzRenderTexCount) {
         return 0;
     }
-    return ((s32 *) lbl_80570BF4)[arg0];
+    return ((s32 *) gIzRenderTexList)[arg0];
 }
 
-void fn_8039FFC4(s32 arg0, s32 arg1) {
-    extern u8 lbl_8056EB30[0x10];
-    ((M2C_UNK *)lbl_8056EB30)[arg0] = arg1;
+void IzRender_SetTexSlot(s32 arg0, s32 arg1) {
+    extern u8 gIzRenderTexSlots[0x10];
+    ((M2C_UNK *)gIzRenderTexSlots)[arg0] = arg1;
 }
 
-s32 fn_8039FFD8(s32 arg0) {
-    extern u8 lbl_8056EB30[0x10];
-    return ((M2C_UNK *)lbl_8056EB30)[arg0];
+s32 IzRender_GetTexSlot(s32 arg0) {
+    extern u8 gIzRenderTexSlots[0x10];
+    return ((M2C_UNK *)gIzRenderTexSlots)[arg0];
 }
 
 void IzRender_InitMtxState(void) {
     void IzRender_ResetViewMtx(void);
-    void fn_8039FF68(void);
+    void IzRender_ResetTexList(void);
 
     fn_8039FE48();
     fn_8039FE50();
     IzRender_ResetModelMtx();
     IzRender_ResetViewMtx();
     fn_8039FE98();
-    fn_8039FF68();
+    IzRender_ResetTexList();
 }
 
 void IzRender_ExitMtxState(void) {
-    fn_8039FF90();
+    IzRender_ExitTexList();
     fn_8039FEB0();
-    fn_8039FF04();
-    fn_8039FE80();
+    IzRender_ExitViewMtx();
+    IzRender_ExitModelMtx();
     fn_8039FE5C();
     fn_8039FE4C();
 }
@@ -264,18 +264,18 @@ void fn_803A0054(void) {
 
 }
 
-void fn_803A0058(void) {
-    extern u8 lbl_8056EB50[0x10];
+void IzVideo_InitCallbacks(void) {
+    extern u8 gIzVideoCallbacks[0x10];
 
-    ((s32 *)lbl_8056EB50)[0] = 0;
-    ((s32 *)lbl_8056EB50)[1] = 0;
+    ((s32 *)gIzVideoCallbacks)[0] = 0;
+    ((s32 *)gIzVideoCallbacks)[1] = 0;
 }
 
-void fn_803A0070(void) {
-    extern u8 lbl_8056EB50[0x10];
+void IzVideo_ExitCallbacks(void) {
+    extern u8 gIzVideoCallbacks[0x10];
 
-    ((s32 *)lbl_8056EB50)[0] = 0;
-    ((s32 *)lbl_8056EB50)[1] = 0;
+    ((s32 *)gIzVideoCallbacks)[0] = 0;
+    ((s32 *)gIzVideoCallbacks)[1] = 0;
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
@@ -434,7 +434,7 @@ s32 IzSys_Init(s32 arg0, s32 arg1) {
     return 1;
 }
 
-void fn_803A0484(void) {
+void IzSys_Exit(void) {
 
 }
 
@@ -448,7 +448,7 @@ void IzGfx_Init(void) {
     IzRender_InitMtxState();
     IzRState_Init();
     HyErrorInit();
-    fn_803A0058();
+    IzVideo_InitCallbacks();
     fn_80399D08();
     fn_803A0054();
 }
@@ -461,32 +461,32 @@ void IzGfx_Exit(void) {
     void fn_803A1350();
     void fn_803A1354();
 
-    fn_803A0070();
-    fn_80383F70();
-    fn_8038ED64();
+    IzVideo_ExitCallbacks();
+    IzColl_Exit();
+    HyShader_ClearTable();
     fn_803A1350();
     fn_803A1354();
-    fn_8039B290();
+    IzRState_Exit();
     IzRender_ExitMtxState();
     IzFrame_Exit();
 }
 
 void IzVideo_SetPreCopyCallback(s32 arg0) {
-    extern u8 lbl_8056EB50[0x10];
-    ((s32 *)lbl_8056EB50)[1] = arg0;
+    extern u8 gIzVideoCallbacks[0x10];
+    ((s32 *)gIzVideoCallbacks)[1] = arg0;
 }
 
 void IzVideo_SetRetraceCallback(s32 arg0) {
-    extern u8 lbl_8056EB50[0x10];
-    ((s32 *)lbl_8056EB50)[0] = arg0;
+    extern u8 gIzVideoCallbacks[0x10];
+    ((s32 *)gIzVideoCallbacks)[0] = arg0;
 }
 
 s32 IzVideo_CallRetraceCallback(void) {
-    extern u8 lbl_8056EB50[0x10];
+    extern u8 gIzVideoCallbacks[0x10];
     extern u8 lbl_80570C08[8];
     void (*cb)(s32, void *);
 
-    cb = (void (*)(s32, void *)) ((s32 *)lbl_8056EB50)[0];
+    cb = (void (*)(s32, void *)) ((s32 *)gIzVideoCallbacks)[0];
     if (cb != NULL) {
         cb(1, lbl_80570C08);
     }
@@ -494,18 +494,18 @@ s32 IzVideo_CallRetraceCallback(void) {
 }
 
 s32 IzVideo_CallPreCopyCallback(void) {
-    extern u8 lbl_8056EB50[0x10];
+    extern u8 gIzVideoCallbacks[0x10];
     extern u8 lbl_80570C08[8];
     void (*cb)(s32, void *);
 
-    cb = (void (*)(s32, void *)) ((s32 *)lbl_8056EB50)[1];
+    cb = (void (*)(s32, void *)) ((s32 *)gIzVideoCallbacks)[1];
     if (cb != NULL) {
         cb(2, lbl_80570C08);
     }
     return 0;
 }
 
-void fn_803A05A4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+void IzHtsf_CopyImage(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     void IzStdMemcpy();
     IzStdMemcpy(arg0, arg2, arg3 * arg4 * arg6);
 }
@@ -525,7 +525,7 @@ s32 IzHtsf_Build(u32 *destination, const Texture05B4 *input) {
         HyReportError(3,4);
         return 0;
     }
-    fn_803A05A4(out+8,format,data,width,height,0,4);
+    IzHtsf_CopyImage(out+8,format,data,width,height,0,4);
     a=0x46535448; out[0]=__lwbrx(&a,0);
     size=width*height*4;
     b=size+0x10; out[1]=__lwbrx(&b,0);
@@ -547,14 +547,14 @@ s32 IzHtsf_CalcSize(S803A0718 *arg0) {
     return (arg0->f4 * arg0->f6 * 4) + 0x30;
 }
 
-void fn_803A0730(s32 arg0) {
-    void fn_803A091C(s32, s32);
-    void fn_803A0AD0();
-    fn_803A0AD0();
-    fn_803A091C(arg0, arg0);
+void IzMtx_BillboardXZ(s32 arg0) {
+    void IzMtx_BillboardZ(s32, s32);
+    void IzMtx_BillboardX();
+    IzMtx_BillboardX();
+    IzMtx_BillboardZ(arg0, arg0);
 }
 
-void fn_803A0768(void *arg0, void *arg1) {
+void IzMtx_BillboardY(void *arg0, void *arg1) {
     void IzMtx_Identity();
     void IzVec_Cross(f32 *, f32 *, f32 *);
     f32 IzVec_Dot(const f32 *, const f32 *);
@@ -593,9 +593,9 @@ void fn_803A0768(void *arg0, void *arg1) {
     IzMtx_Concat((s32)arg0, (s32)m, (s32)arg1);
 }
 
-void fn_803A091C(s32 arg0, s32 arg1);
+void IzMtx_BillboardZ(s32 arg0, s32 arg1);
 
-void fn_803A091C(s32 arg0, s32 arg1) {
+void IzMtx_BillboardZ(s32 arg0, s32 arg1) {
     void IzMtx_Identity();
     void IzVec_Cross(f32 *, f32 *, f32 *);
     f32 IzVec_Dot(const f32 *, const f32 *);
@@ -634,9 +634,9 @@ void fn_803A091C(s32 arg0, s32 arg1) {
     IzMtx_Concat((s32)arg0, (s32)m, (s32)arg1);
 }
 
-void fn_803A0AD0(void *arg0, void *arg1);
+void IzMtx_BillboardX(void *arg0, void *arg1);
 
-void fn_803A0AD0(void *arg0, void *arg1) {
+void IzMtx_BillboardX(void *arg0, void *arg1) {
     void IzMtx_Identity();
     void IzVec_Cross(f32 *, f32 *, f32 *);
     f32 IzVec_Dot(const f32 *, const f32 *);
@@ -707,7 +707,7 @@ return low | high;
 }
 #pragma global_optimizer reset
 
-u32 fn_803A0E70(u32 arg0, u32 arg1) {
+u32 IzColor_Modulate(u32 arg0, u32 arg1) {
     u32 r = (((arg0 & 0xFF) * (arg1 & 0xFF)) + 0xFF) >> 8;
     u32 g = ((((arg0 >> 8) & 0xFF) * ((arg1 >> 8) & 0xFF)) + 0xFF) >> 8;
     u32 b = ((((arg0 >> 16) & 0xFF) * ((arg1 >> 16) & 0xFF)) + 0xFF) >> 8;
@@ -815,8 +815,8 @@ u8 IzBase_vtbl[];
 
 #pragma force_active on
 s32 lbl_80570BF0 = 0;  /* 0x80570BF0 */
-s32 lbl_80570BF4 = 0;  /* 0x80570BF4 */
-s32 lbl_80570BF8 = 0;  /* 0x80570BF8 */
+s32 gIzRenderTexList = 0;  /* 0x80570BF4 */
+s32 gIzRenderTexCount = 0;  /* 0x80570BF8 */
 u8 lbl_80570C00[0x8] = {0};  /* 0x80570C00 */
 u8 lbl_80570C08[8] = {0};  /* 0x80570C08 */
 s32 gIzMem1Base = 0;  /* 0x80570C10 */
@@ -844,6 +844,6 @@ u8 lbl_8056EA60[0x30] = {0};  /* 0x8056EA60 */
 u8 gIzViewMtx[0x30] = {0};  /* 0x8056EA90 */
 u8 gIzViewInvMtx[0x30] = {0};  /* 0x8056EAC0 */
 T_lbl_8056EAF0 gIzVideo = {0};  /* 0x8056EAF0 */
-u8 lbl_8056EB30[0x10] = {0};  /* 0x8056EB30 */
+u8 gIzRenderTexSlots[0x10] = {0};  /* 0x8056EB30 */
 u8 lbl_8056EB40[0x10] = {0};  /* 0x8056EB40 */
-u8 lbl_8056EB50[0x10] = {0};  /* 0x8056EB50 */
+u8 gIzVideoCallbacks[0x10] = {0};  /* 0x8056EB50 */

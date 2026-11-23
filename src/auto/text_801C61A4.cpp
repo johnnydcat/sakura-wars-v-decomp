@@ -1,9 +1,9 @@
 /* Functions from 0x801C61A4 to 0x801C8D28, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameState.h"
-#include "cls/Obj803FBA68.h"
-#include "cls/Obj803FEBD8.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnitTn2Thinker.h"
+#include "cls/SlgUnitChar10023Thinker.h"
+#include "cls/SlgUnit.h"
 #include "cls/SlgThinkCtrl.h"
 
 extern "C" {
@@ -23,7 +23,7 @@ typedef struct S801C6278_f54 {
     s32 f7C;
 } S801C6278_f54;
 typedef struct Vfn_801C6B74_0 { u8 p0[0x34]; f32 f34; f32 f38; u8 p3C[0x4]; u32 f40; s32 f44; s32 f48; f32 f4C; s32 f50; s32 f54; s32 f58; } Vfn_801C6B74_0;
-/* TileSearchC835C: first parameter of fn_801C62B0, fn_801C8B90 */
+/* TileSearchC835C: first parameter of SlgThinkCtrl_Release, SlgThinkCtrl_DeletePath */
 #define T_fn_801C6F0C_found_MEMBERS \
     union { struct T_fn_801C6F0C_found_f0 *f0; u32 f0_id; }; \
     s32 f4; \
@@ -44,7 +44,7 @@ typedef struct TileSearchC835C {
     union { void *path; struct DelObj *f58; };
     u8 p5C[0x4];
     union {
-        s32 f60[16]; /* per-command use counters, indexed by command id (cleared by fn_801C65B4) */
+        s32 f60[16]; /* per-command use counters, indexed by command id (cleared by SlgThinkCtrl_StartThink) */
         struct {
             s32 f60_0;
             s32 f64;
@@ -67,7 +67,7 @@ typedef struct TileSearchC835C {
     u32 f290;
 } TileSearchC835C;
 /* TileSearchC835C: first parameter of fn_801C6F0C */
-/* S801C65B4: first parameter of fn_801C65B4; merged: S801C65F4, S801C6608 */
+/* S801C65B4: first parameter of SlgThinkCtrl_StartThink; merged: S801C65F4, S801C6608 */
 #define S801C65B4_MEMBERS \
     u8 p0[0x48]; \
     s32 f48; \
@@ -80,7 +80,7 @@ typedef struct S801C65B4 { S801C65B4_MEMBERS } S801C65B4;
     struct T_fn_801C6F0C_found fA0[30]; \
     u32 f280;
 typedef struct S801C7A68 { S801C7A68_MEMBERS } S801C7A68;
-/* S801C7EB0: first parameter of fn_801C7F0C */
+/* S801C7EB0: first parameter of SlgThinkCtrl_CreateThinkNode */
 #define S801C7EB0_MEMBERS \
     u8 p0[0x34]; \
     u8 f34[0x18]; \
@@ -354,7 +354,7 @@ struct V4 {
     f32 x, y, z, w;
 };
 
-Ret801C8D28 fn_801C8D28(void *);
+Ret801C8D28 SlgUnit_UpdateTransform(void *);
 
 s32 fn_801C0B18(const void *);
 
@@ -444,11 +444,11 @@ struct VtActionSelector : Vt10Obj {
     virtual s32 SelectScore(u32, s32);
 };
 
-s32 fn_8018667C(void *arg0, s32 arg1);
+s32 SlgMapSys_GetFieldCollision(void *arg0, s32 arg1);
 
 M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 u8 SlgFlag_Get(u32 arg0);
 
@@ -509,16 +509,16 @@ void *SlgThinkCtrl_ctor(SlgThinkCtrl *arg0,T_fn_801C61A4_arg1 *arg1) {
 }
 
 void SlgThinkCtrl_Kill(TileSearchC835C *arg0) {
-    void fn_801C62B0(TileSearchC835C *);
-    fn_801C62B0(arg0);
+    void SlgThinkCtrl_Release(TileSearchC835C *);
+    SlgThinkCtrl_Release(arg0);
     arg0->f18 = (s32) (arg0->f18 | 0x80000000);
 }
 
-M2C_UNK fn_801C8B90(TileSearchC835C *);
-void fn_801C62B0(TileSearchC835C *arg0) {
+M2C_UNK SlgThinkCtrl_DeletePath(TileSearchC835C *);
+void SlgThinkCtrl_Release(TileSearchC835C *arg0) {
     DelObj *child;
 
-    fn_801C8B90(arg0);
+    SlgThinkCtrl_DeletePath(arg0);
     child = ((DelObj *)arg0->f50);
     if (child != NULL) {
         delete child;
@@ -527,10 +527,10 @@ void fn_801C62B0(TileSearchC835C *arg0) {
 }
 
 void SlgThinkCtrl_Phase2Pre(TileSearchC835C *arg0) {
-void fn_800173EC(void); void fn_8001741C(void);
-s32 SlgGrid_StartCalcDist(s32); void fn_801441C0(s32); s32 fn_80144228(s32);
+void GnkSequenceUnlock(void); void GnkSequenceLock(void);
+s32 SlgGrid_StartCalcDist(s32); void SlgGrid_ReleaseCalcDist(s32); s32 SlgGrid_IsCalcDistDone(s32);
 void SlgThinkManager_Phase2(void*); void SlgThinkManager_Reset(void*);
-s32 fn_801866F0(void*,s32); void fn_801C6F0C(TileSearchC835C *);
+s32 SlgMapSys_GetFieldGrid(void*,s32); void fn_801C6F0C(TileSearchC835C *);
 extern T_lbl_8056FF88 *gSlgMain;
 s32 busy,value; T_fn_801C6308_world *world; T_fn_801C6308_world *world2; void *manager;
 switch(arg0->f48) {
@@ -545,17 +545,17 @@ if(world2->f4||world2->f8) busy=1;
 if(busy) break;
 arg0->f280=0;
 manager=gSlgMain ? gSlgMain->f80:0;
-value=fn_801866F0(manager,arg0->f4C->f454);
+value=SlgMapSys_GetFieldGrid(manager,arg0->f4C->f454);
 arg0->f54= (S801C6278_f54 *)(value);
 if(value && (arg0->f4C->f60&0x40)) {
-fn_8001741C(); if(!SlgGrid_StartCalcDist(((s32)arg0->f54))) break;
+GnkSequenceLock(); if(!SlgGrid_StartCalcDist(((s32)arg0->f54))) break;
 }
 arg0->f48++;
 case 3:
 value=((s32)arg0->f54);
 if(value && (arg0->f4C->f60&0x40)) {
-if(!fn_80144228(value)) break;
-fn_801441C0(((s32)arg0->f54)); fn_800173EC();
+if(!SlgGrid_IsCalcDistDone(value)) break;
+SlgGrid_ReleaseCalcDist(((s32)arg0->f54)); GnkSequenceUnlock();
 }
 SlgThinkManager_Reset(arg0->f50);
 arg0->f50->f4&=~0x08000000;
@@ -601,18 +601,18 @@ void SlgThinkCtrl_Phase4Pre(T_fn_801C6584_arg0 *arg0) {
     SlgThinkManager_Phase4(arg0->f50);
 }
 
-void fn_801C65B4(S801C65B4 *arg0) {
+void SlgThinkCtrl_StartThink(S801C65B4 *arg0) {
     void IzMemSet(void *, s32, s32);
 
     IzMemSet(arg0->f60, 0, sizeof(arg0->f60));
     arg0->f48 = 1;
 }
 
-s32 fn_801C65F4(S801C65B4 *arg0) {
+s32 SlgThinkCtrl_IsThinkDone(S801C65B4 *arg0) {
     return (arg0->f48 - 5) == 0;
 }
 
-void fn_801C6608(S801C65B4 *arg0) {
+void SlgThinkCtrl_EndThink(S801C65B4 *arg0) {
     arg0->f48 = 6;
 }
 
@@ -620,10 +620,10 @@ void fn_801C6608(S801C65B4 *arg0) {
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_loop_invariants off
 
-s32 fn_801C6614(Obj80406E20 *arg0) {
+s32 fn_801C6614(SlgUnit *arg0) {
 extern T_lbl_8056FFBC *gSlgWork; extern T_lbl_8044AF00 lbl_8044AF00; extern const f32 lbl_80573880;
-s32 fn_801C6B74(Obj80406E20 *); u32 fn_801C1CD4(void*,void*); s32 fn_801C113C(void *);
-Ret801C8D28 fn_801C8D28(void*);f32 IzVecDistance(void*,void*);f32 IzItoF(s32);
+s32 fn_801C6B74(SlgUnit *); u32 fn_801C1CD4(void*,void*); s32 fn_801C113C(void *);
+Ret801C8D28 SlgUnit_UpdateTransform(void*);f32 IzVecDistance(void*,void*);f32 IzItoF(s32);
 T_lbl_8044AF00 *base; Obj80406E20_f23C *config; void **list; u32 count; s32 old; void **p;
 s32 paired,kind;
 f32 margin,radius,range,distance; SelectVt *obj = (SelectVt *)arg0;
@@ -676,7 +676,7 @@ for(i=0;i<count;p++,i++) {
 other=(T_fn_801C6614_dst_f0 *)(*p);
 if((mode==2 || fn_801C1CD4(arg0,other)) && obj->v43(other)) {
 s32 one;radius=other->f298;
-fn_801C8D28(other);fn_801C8D28(arg0);
+SlgUnit_UpdateTransform(other);SlgUnit_UpdateTransform(arg0);
 distance=IzVecDistance(&arg0->f29C,&other->f29C);
 one=fn_801C113C(arg0)==1;
 if(one || distance-radius<range) {
@@ -703,12 +703,12 @@ return lbl_8044AF00.f630!=0;
 #pragma push
 #pragma opt_loop_invariants off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_common_subs off
-s32 fn_801C6B74(Obj80406E20 *arg0) {
+s32 fn_801C6B74(SlgUnit *arg0) {
 extern const f32 lbl_80573884;
 extern const f32 lbl_80573888;
 extern const f32 lbl_8057388C;
-s32 fn_800A8A70(void*,u32);
-s32 fn_800A8AD0(void*,ReqB*,u32,void*);
+s32 GnuCcol_GetShapeAttr(void*,u32);
+s32 GnuCcol_GetShapeWorld(void*,ReqB*,u32,void*);
 s32 IzCollCapsuleCapsule(void*,void*);
 ReqB value;
 void **list2;
@@ -790,7 +790,7 @@ if(settings.p->f50>=0 && !SlgFlag_Get(settings.p->f50))return 0;
  T_fn_801C6B74_resource *resource;
  id=obj->f454;
  base=gSlgMain ? gSlgMain->f80:0;
- resource=(T_fn_801C6B74_resource *)fn_8018667C(base,id);
+ resource=(T_fn_801C6B74_resource *)SlgMapSys_GetFieldCollision(base,id);
  if(resource){
  T_lbl_8056FFBC_f50 *table =gSlgWork->f50;
  struct StageRow801C61A4 *entry=table ? &table->f20[id]:0;
@@ -800,9 +800,9 @@ if(settings.p->f50>=0 && !SlgFlag_Get(settings.p->f50))return 0;
  param=entry ? entry->fD0:0;
  n=resource->f30;
  for(j=0;j<n;j++){
- u32 flags=fn_800A8A70(resource->f14,j);
- if((flags&mask) && fn_800A8AD0(resource->f14,&value,j,param)){
- fn_801C8D28(obj);
+ u32 flags=GnuCcol_GetShapeAttr(resource->f14,j);
+ if((flags&mask) && GnuCcol_GetShapeWorld(resource->f14,&value,j,param)){
+ SlgUnit_UpdateTransform(obj);
  if(IzCollCapsuleCapsule(obj->f244,&value)){found=1;break;}
  }
  }
@@ -823,7 +823,7 @@ void fn_801C6F0C(TileSearchC835C *arg0) {
     void *SlgThinkManager_AddThink(void *, s32);
     s32 SlgThinkCtrl_SelectTarget(void *, T_fn_801C6F0C_found_f0 *, s32);
     s32 SlgThinkCtrl_SelectGoal(TileSearchC835C *, s16, s16);
-    void fn_80145E5C(void *);
+    void SlgGridMoveList_Smooth(void *);
     s32 fn_801C0B18(const void *);
     s32 IzIRand(s32); VtActionSelector *self = (VtActionSelector *)arg0;
     typedef struct { u32 id; f32 dist; s32 score; s32 kind; } Sel;
@@ -922,7 +922,7 @@ void fn_801C6F0C(TileSearchC835C *arg0) {
                 }
                 }
                 if (result != 0) {
-                    fn_80145E5C(arg0->f58);
+                    SlgGridMoveList_Smooth(arg0->f58);
                     found = entry;
                     break;
                 }
@@ -1180,7 +1180,7 @@ arg0->f280++;
 return 1;
 }
 
-s32 fn_801C7CC8(Obj803FEBD8 *arg0,S801A67E0 *arg1,s32 arg2) {
+s32 SlgThinkCtrl_EvaluateTarget(SlgUnitChar10023Thinker *arg0,S801A67E0 *arg1,s32 arg2) {
 s32 fn_8016951C(s32,s32);
 f32 IzVec2_Length(f32,f32);
 s32 IzIRand(s32);
@@ -1210,7 +1210,7 @@ total+=IzFtoI(weights->fC*IzItoF(base+sum));
 actor=(Obj803FEBD8_f4C *)arg0->f4C;
 term=actor->f3D0*IzItoF(actor->f7A);
 range=term+actor->f3A4;
-fn_801C8D28(arg1);
+SlgUnit_UpdateTransform(arg1);
 p=(Obj803FEBD8_f4C *)arg0->f4C;
 distance=IzVec2_Length(p->fBC-arg1->fBC,p->fC4-arg1->fC4)-arg1->f298;
 if(range>=distance) total+=IzFtoI((lbl_80573890*(weights->f0*(range-distance)))/range);
@@ -1220,13 +1220,13 @@ if(arg1->f94==gSlgFlag->f30) total+=IzIRand(weights->f18);
 return total;
 }
 
-M2C_UNK fn_801C7F0C(S801C7EB0 *, s32);
+M2C_UNK SlgThinkCtrl_CreateThinkNode(S801C7EB0 *, s32);
 void fn_801C7EB0(ActorVt *arg0, s32 arg1) {
     s32 ret = arg0->v17();
     if (ret != 0) {
         ret = 0;
     } else {
-        fn_801C7F0C((S801C7EB0 *)arg0, arg1);
+        SlgThinkCtrl_CreateThinkNode((S801C7EB0 *)arg0, arg1);
     }
 }
 #pragma optimization_level reset
@@ -1239,7 +1239,7 @@ void *SlgThinkYell_ctor(void*,void*,void*);
 void *SlgThinkEndTurn_ctor(void*,void*,void*);
 void *SlgThinkGenerateUnit_ctor(void*,void*,void*);
 void *SlgThinkCannonForceAttack_ctor(void*,void*,void*);
-M2C_UNK fn_801C7F0C(S801C7EB0 *arg0,s32 arg1) {
+M2C_UNK SlgThinkCtrl_CreateThinkNode(S801C7EB0 *arg0,s32 arg1) {
 void *p;
 void *parent;
 switch((u32)arg1){
@@ -1327,7 +1327,7 @@ default:return 0;
 }
 }
 
-s32 fn_801C8110(T_fn_801C8110_arg0 *arg0, s32 arg1) {
+s32 SlgThinkCtrl_IsThinkEnabled(T_fn_801C8110_arg0 *arg0, s32 arg1) {
     extern T_lbl_8056FFBC *gSlgWork;
 
     if (arg0->f60[arg1] != 0) {
@@ -1367,7 +1367,7 @@ s32 fn_801C8110(T_fn_801C8110_arg0 *arg0, s32 arg1) {
     }
 }
 
-s16 fn_801C8284(T_fn_801C8284_arg0 *arg0, s32 arg1) {
+s16 SlgThinkCtrl_GetThinkCost(T_fn_801C8284_arg0 *arg0, s32 arg1) {
     extern T_lbl_8056FFBC *gSlgWork;
     T_fn_801C8284_arg0_f4C *temp;
     s32 idx;
@@ -1402,12 +1402,12 @@ static inline void *CellAt801C8958(S801C6278_f54 *map, s32 x, s32 y) {
  else cell = &map->f4C[idx];
  return cell;
 }
-void *fn_80145C34(void *, void *);
-s32 fn_80145D54(void *, s32, s32);
+void *SlgGridMoveList_ctor(void *, void *);
+s32 SlgGridMoveList_Push(void *, s32, s32);
 
 void SlgGrid_PosToCell(void *,s16 *,s16 *,void *);
 f64 ceil(f64);
-M2C_UNK fn_80142AF8(s32,s32,s16,s16,M2C_UNK);
+M2C_UNK SlgGrid_CellToPos(s32,s32,s16,s16,M2C_UNK);
 
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
@@ -1448,7 +1448,7 @@ if(mode==0)mask=0x400;else if(mode==1)mask=0x800;else if(mode==2)mask=0x1000;
 SlgGrid_PosToCell(arg0->map,&cx,&cy,mgr->fBC);
 switch(arg2){case 0:arg2=2;break;case 1:arg2=0;break;case 2:arg2=3;break;}
 if(arg2!=mgr->f3B4) fn_801C06D0((ActorVt*)mgr,arg2);
-fn_801C8D28(arg1);
+SlgUnit_UpdateTransform(arg1);
 rect[0]=arg1->f29C;rect[1]=arg1->f2A0;rect[2]=arg1->f2A4;rect[3]=arg1->f2A8;
 if(Actor_IsZero(arg0->actor)){
 radius=arg1->f298;
@@ -1486,22 +1486,22 @@ c=(T_fn_801C8958_cell *)CellAt801C8958(arg0->map,(s16)x,(s16)y);
 u32 flags=c->f4;
 if(!(flags&0x02000000))continue;
 if((s16)x!=cx || (s16)y!=cy){if(flags&0x0C000000)continue;if((flags&mask)!=1)continue;}
-fn_80142AF8((s32)arg0->map,(s32)pos,(s16)x,(s16)y,0);
+SlgGrid_CellToPos((s32)arg0->map,(s32)pos,(s16)x,(s16)y,0);
 if(!arg0->actor->CanPair(arg1,(s32)pos,0))continue;
 if(best<0 || best>c->fE){best=c->fE;bestx=x;besty=y;chosen=c;}
 }}
 if(old!=mgr->f3B4)fn_801C06D0((ActorVt*)mgr,old);
 if(!chosen)return 0;
-fn_801C8B90(arg0);
+SlgThinkCtrl_DeletePath(arg0);
 obj=GnkNew(0x24);
-if(obj)obj=fn_80145C34(obj,arg0->map);
+if(obj)obj=SlgGridMoveList_ctor(obj,arg0->map);
 arg0->path=obj;
 if(!obj)return 0;
 wmap.p=arg0->map;wrap2=wmap.p->f7C;
 cell=(T_fn_801C8958_cell *)CellAt801C8958(wmap.p,(s16)bestx,(s16)besty);
 best2=cell->fE;
 do{
-fn_80145D54(arg0->path,(s16)bestx,(s16)besty);
+SlgGridMoveList_Push(arg0->path,(s16)bestx,(s16)besty);
 for(i=0;i<4;i++){
 wnx.v=bestx+lbl_80573898[i];wny.v=besty+lbl_805738A0[i];
 if(wny.v<0)continue;
@@ -1524,7 +1524,7 @@ chosen->f4|=0x40000000;
 GnkPrintf(lbl_803C48B8.s0,arg1->f90,(s16)bestx,(s16)besty);
 return 1;
 fail:
-fn_801C8B90(arg0);return 0;
+SlgThinkCtrl_DeletePath(arg0);return 0;
 }
 
 s32 SlgThinkCtrl_SelectGoal(TileSearchC835C *arg0, s16 arg1, s16 arg2) {
@@ -1544,9 +1544,9 @@ idx=SlgGrid_GetCellIndex(map,arg1,arg2);
 if(idx<0 || idx>=map->f48) entry=0;
 else entry=&map->f4C[idx];
 if(entry->fE<0)return 0;
-fn_801C8B90(arg0);
+SlgThinkCtrl_DeletePath(arg0);
 obj=(DelObj *)GnkNew(0x24);
-if(obj) obj=(DelObj *)fn_80145C34(obj,arg0->f54);
+if(obj) obj=(DelObj *)SlgGridMoveList_ctor(obj,arg0->f54);
 arg0->f58=obj;
 if(!obj)return 0;
 map=arg0->f54;
@@ -1558,7 +1558,7 @@ best=entry->fE;
 x=arg1;y=arg2;
 do {
 T_fn_801C8958_cell *cell;
-fn_80145D54(arg0->f58,x,y);
+SlgGridMoveList_Push(arg0->f58,x,y);
 for(i=0;i<4;i++){
 nx=(s16)(x+lbl_805738A8[i]);
 ny=(s16)(y+lbl_805738B0[i]);
@@ -1588,11 +1588,11 @@ success:
 GnkPrintf(lbl_803C48B8.s37,(s16)x,(s16)y);
 return 1;
 fail:
-fn_801C8B90(arg0);
+SlgThinkCtrl_DeletePath(arg0);
 return 0;
 }
 
-M2C_UNK fn_801C8B90(TileSearchC835C *arg0) {
+M2C_UNK SlgThinkCtrl_DeletePath(TileSearchC835C *arg0) {
     DelObj *child = arg0->f58;
 
     if (child != NULL) {
@@ -1601,9 +1601,9 @@ M2C_UNK fn_801C8B90(TileSearchC835C *arg0) {
     }
 }
 
-s32 fn_801C8BE8(SlgThinkCtrl *arg0,V4 *arg1) {
-    M2C_UNK fn_80142AF8(s32, s32, s16, s16, M2C_UNK);
-    s32 fn_80145DE0(s32, s16 *, s16 *);
+s32 SlgThinkCtrl_GetFirstPathPos(SlgThinkCtrl *arg0,V4 *arg1) {
+    M2C_UNK SlgGrid_CellToPos(s32, s32, s16, s16, M2C_UNK);
+    s32 SlgGridMoveList_GetFirst(s32, s16 *, s16 *);
     M2C_UNK fn_801CAD48(s32 arg0, struct V4 *arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4);
     s16 spA;
     s16 sp8;
@@ -1613,17 +1613,17 @@ s32 fn_801C8BE8(SlgThinkCtrl *arg0,V4 *arg1) {
     if (temp_r0 == 0) {
         return 0;
     }
-    if (fn_80145DE0(temp_r0, &spA, &sp8) == 0) {
+    if (SlgGridMoveList_GetFirst(temp_r0, &spA, &sp8) == 0) {
         return 0;
     }
-    fn_80142AF8(((s32)arg0->f54), (s32)arg1, spA, sp8, 0);
+    SlgGrid_CellToPos(((s32)arg0->f54), (s32)arg1, spA, sp8, 0);
     fn_801CAD48(arg0->f4C, arg1, (long)0, (long)0, (long)0);
     return 1;
 }
 
-s32 fn_801C8C84(SlgThinkCtrl *arg0,V4 *arg1) {
-    M2C_UNK fn_80142AF8(s32, s32, s16, s16, M2C_UNK);
-    s32 fn_80145E14(s32, s16 *, s16 *);
+s32 SlgThinkCtrl_GetNextPathPos(SlgThinkCtrl *arg0,V4 *arg1) {
+    M2C_UNK SlgGrid_CellToPos(s32, s32, s16, s16, M2C_UNK);
+    s32 SlgGridMoveList_GetNext(s32, s16 *, s16 *);
     M2C_UNK fn_801CAD48(s32 arg0, struct V4 *arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4);
     s16 spA;
     s16 sp8;
@@ -1633,24 +1633,24 @@ s32 fn_801C8C84(SlgThinkCtrl *arg0,V4 *arg1) {
     if (temp_r0 == 0) {
         return 0;
     }
-    if (fn_80145E14(temp_r0, &spA, &sp8) == 0) {
+    if (SlgGridMoveList_GetNext(temp_r0, &spA, &sp8) == 0) {
         return 0;
     }
-    fn_80142AF8(((s32)arg0->f54), (s32)arg1, spA, sp8, 0);
+    SlgGrid_CellToPos(((s32)arg0->f54), (s32)arg1, spA, sp8, 0);
     fn_801CAD48(arg0->f4C, arg1, (long)0, (long)0, (long)0);
     return 1;
 }
 
 void SlgThinkCtrl_dtor_thunk(s32 arg0, s32 arg1) {
-    M2C_UNK fn_800EF798(s32, s32);
-    fn_800EF798(arg0 - 0x34, arg1);
+    M2C_UNK SlgThinkCtrl_dtor(s32, s32);
+    SlgThinkCtrl_dtor(arg0 - 0x34, arg1);
 }
 
 s32 fn_801CAD48(s32 arg0, struct V4 *arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4);
 
-M2C_UNK fn_800EF798(s32, s32);
-extern void fn_800F0240();
-extern void fn_800F453C();
+M2C_UNK SlgThinkCtrl_dtor(s32, s32);
+extern void SlgMsgNode_OnMessage();
+extern void SlgThinkCtrl_CreateThink();
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -1658,12 +1658,12 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 void *SlgThinkCtrl_vtbl[24] = {
-    0, 0, &fn_800EF798, &IzTask_Phase1Pre,
+    0, 0, &SlgThinkCtrl_dtor, &IzTask_Phase1Pre,
     &IzTask_Phase1Post, &SlgThinkCtrl_Phase2Pre, &IzTask_Phase2Post, &SlgThinkCtrl_Phase3Pre,
     &IzTask_Phase3Post, &SlgThinkCtrl_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgThinkCtrl_Kill, 0, 0,
-    &SlgThinkCtrl_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_800F453C,
-    &fn_801C8110, &fn_801C8284, &fn_801C7CC8, 0
+    &SlgThinkCtrl_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgThinkCtrl_CreateThink,
+    &SlgThinkCtrl_IsThinkEnabled, &SlgThinkCtrl_GetThinkCost, &SlgThinkCtrl_EvaluateTarget, 0
 };  /* 0x804070A8 size 0x60 */
 
 extern const f32 lbl_80573880 = 0.00100000005f;  /* 0x80573880 */

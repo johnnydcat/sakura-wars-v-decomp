@@ -7,7 +7,7 @@
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 #include "stdarg.h"
 

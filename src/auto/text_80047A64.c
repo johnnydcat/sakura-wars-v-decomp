@@ -1,6 +1,6 @@
 /* Functions from 0x80047A64 to 0x80047CB0, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
+#include "cls/AbkAction.h"
 /* structs of this unit (struct conversion, hgen) */
 /* ScaleData8004: what AbkAction41.f2C points to (big-endian file data) */
 typedef struct ScaleData8004 {
@@ -9,7 +9,7 @@ typedef struct ScaleData8004 {
 } ScaleData8004;
 extern void *AbkAction41_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -147,7 +147,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
+/* MrsDebugScene_SInit is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E61F8-0x803E6238 */
 void *AbkAction41_vtbl[16] = {

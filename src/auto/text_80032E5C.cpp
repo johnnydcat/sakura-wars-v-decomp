@@ -1,7 +1,7 @@
 /* Functions from 0x80032E5C to 0x8003402C, a part of text_8003242C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
-#include "cpp/Obj803E5180.hpp"
+#include "cls/AbkAction.h"
+#include "cpp/AbkAction.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -57,7 +57,7 @@ s32 IzFtoU(void *, void *, f64);
 
     M2C_UNK IzMtx_Copy(u32, u32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
@@ -80,7 +80,7 @@ M2C_UNK AbkNew(s32 arg0);
 
 void AbkDelete(void *);
 
-void * fn_8001FE80(void *arg0, s32 arg1);
+void * AbkData_GetResource(void *arg0, s32 arg1);
 
 void AbkAction_ResetParams(void);
 
@@ -114,12 +114,12 @@ f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
 void AbkAction_AddParam(void);
 
-u8 fn_800233DC(s32 arg0);
+u8 AbkGetRandomByte(s32 arg0);
 
 void *AbkAction501_ctor(AbkAction501 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  M2C_UNK IzMtx_Copy(u32, u32);
  
- extern char lbl_804396A0[];
+ extern char gIzIdentityMtx[];
  u32 u;
  f32 v;
  T_Obj803E59E0_2C *p;
@@ -141,8 +141,8 @@ void *AbkAction501_ctor(AbkAction501 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
  u=__lwbrx(&v,0);
  arg0->f64=0;
  arg0->f58=1.0f / (f32)*(f32*)&u;
- IzMtx_Copy((unsigned long)arg0->f68, (unsigned long)lbl_804396A0);
- IzMtx_Copy((unsigned long)arg0->f98, (unsigned long)lbl_804396A0);
+ IzMtx_Copy((unsigned long)arg0->f68, (unsigned long)gIzIdentityMtx);
+ IzMtx_Copy((unsigned long)arg0->f98, (unsigned long)gIzIdentityMtx);
  VBase4_v13((Obj803E5180V *)arg0);
  arg0->fC8=0;
  if(arg0->f34!=0) return arg0;
@@ -348,7 +348,7 @@ void AbkAction501_CalcPost(AbkAction501 *arg0, s32 arg1) {
 
 void fn_8003362C(AbkAction501 *arg0) {
     f32 AbkAction_GetLocalTime(void *);
-    u8 fn_800233DC(s32);
+    u8 AbkGetRandomByte(s32);
     s32 IzIRand(s32);
     T_Obj803E59E0_28 *obj;
     Obj803E59E0_f24 *other;
@@ -365,7 +365,7 @@ void fn_8003362C(AbkAction501 *arg0) {
         off = obj->f56;
         AbkAction_GetLocalTime(arg0);
         v = ((s32 (*)(void))IzFtoU)();
-        arg0->f30 = fn_800233DC(v + off) % arg0->f34;
+        arg0->f30 = AbkGetRandomByte(v + off) % arg0->f34;
         break;
     }
     case 1: {
@@ -374,7 +374,7 @@ void fn_8003362C(AbkAction501 *arg0) {
         obj = arg0->f28;
         off = obj->f56;
         v = IzFtoU(obj, other, other->f30);
-        arg0->f30 = fn_800233DC(v + off) % arg0->f34;
+        arg0->f30 = AbkGetRandomByte(v + off) % arg0->f34;
         break;
     }
     case 2:
@@ -416,7 +416,7 @@ void fn_80033738(AbkAction501 *arg0) {
     void fn_80033C74(AbkAction501 *);
     f32 HyMotion_GetFrameCount(void *);
     f32 HyMorphMotion_GetFrameCount(void *);
-    void *fn_8001FE80(void *, s32);
+    void *AbkData_GetResource(void *, s32);
     M2C_UNK HyObject_SetMotion(s32, u32);
     M2C_UNK HyObject_SetMorphMotion(s32, u32);
     M2C_UNK HyObject_SetFrame(s32, void *, f32);
@@ -488,7 +488,7 @@ void fn_80033738(AbkAction501 *arg0) {
                 self->f0 |= 0x40000000;
             } else {
                 raw = *t->fC[ABDA_SWAP32(a)];
-                self->fD4 = fn_8001FE80(self->f8, ABDA_SWAP32(raw));
+                self->fD4 = AbkData_GetResource(self->f8, ABDA_SWAP32(raw));
                 dur = HyMotion_GetFrameCount(self->fD4);
                 HyObject_SetMotion(self->f28->f20, (u32)self->fD4);
                 fn_80033C74(self);
@@ -501,7 +501,7 @@ void fn_80033738(AbkAction501 *arg0) {
                 self->f0 |= 0x40000000;
             } else {
                 raw = *t->f14[ABDA_SWAP32(a)];
-                self->fD4 = fn_8001FE80(self->f8, ABDA_SWAP32(raw));
+                self->fD4 = AbkData_GetResource(self->f8, ABDA_SWAP32(raw));
                 dur = HyMorphMotion_GetFrameCount(self->fD4);
                 HyObject_SetMorphMotion(self->f28->f20, (u32)self->fD4);
             }
@@ -646,7 +646,7 @@ s32 AbkAction618_GetType(void) {
 
 void AbkAction618_CalcPost(AbkAction618 *arg0) {
     f32 AbkAction_GetTime(void *, u32);
-    M2C_UNK fn_8036BD48(s32, s32, s32);
+    M2C_UNK HyObject_SetNodeFlag(s32, s32, s32);
     u32 spC;
     f32 sp8;
     f32 temp_f1;
@@ -681,7 +681,7 @@ void AbkAction618_CalcPost(AbkAction618 *arg0) {
                 temp_r8 = temp_r5->f8;
                 temp_s4 = ((temp_r7 >> 24) | ((temp_r7 >> 8) & 0xFF00)) | ((temp_r7 << 24) | ((temp_r7 << 8) & 0xFF0000));
                 temp_s8 = ((temp_r8 >> 24) | ((temp_r8 >> 8) & 0xFF00)) | ((temp_r8 << 24) | ((temp_r8 << 8) & 0xFF0000));
-                fn_8036BD48(var_r3, temp_s4, temp_s8);
+                HyObject_SetNodeFlag(var_r3, temp_s4, temp_s8);
                 arg0->f0 |= 1;
             }
         }

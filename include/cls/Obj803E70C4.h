@@ -12,7 +12,7 @@
     s32 f40; \
     s32 f44; \
     s32 f48; \
-    u8 f4C[0x20]; /* embedded 0x20-byte object: fn_8006063C(&f4C, this) */ \
+    u8 f4C[0x20]; /* embedded 0x20-byte object: CollCalcBounds(&f4C, this) */ \
     void *f6C;
 typedef struct Obj803E70C4 { Obj803E70C4_MEMBERS } Obj803E70C4;
 /* Obj803E70B8: vtable lbl_803E70B8 (auto/text_8005FFA0.cpp); ctor/dtor fn_800604DC; alloc size 0xE4; base Obj803E70C4 */

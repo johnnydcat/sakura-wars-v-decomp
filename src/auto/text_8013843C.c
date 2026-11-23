@@ -4,7 +4,7 @@
 #include "cls/GameGlobals.h"
 #include "cls/S801CBC9C.h"
 #include "cls/SlgThinkBase.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 #include "cls/SlgUnitStateBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_8013843C: first parameter of SelValue8013AC4C */
@@ -17,7 +17,7 @@ typedef struct S_SelValue8013AC4C_8013843C { S_SelValue8013AC4C_8013843C_MEMBERS
     u8 p0[0x4C]; \
     struct Obj803FFF30_f4C *f4C;
 typedef struct SlgUnitKodokuThinker { Obj803FFF30_MEMBERS } SlgUnitKodokuThinker;
-#include "cls/Obj80406808.h"
+#include "cls/SlgFreeCursorUnit.h"
 #include "cls/SlgThinkCtrl.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
@@ -78,16 +78,16 @@ extern void *SlgUnitKodokuThinker_vtbl[];
 extern void *SlgThinkKodokuOsen_vtbl[];
 extern void *SlgUnitKodokuStateDestroy_vtbl[];
 extern void *SlgUnitKodoku_vtbl[];
-M2C_UNK fn_801C19C8(void *, s32);
+M2C_UNK SlgUnit_Vibrate(void *, s32);
 
-void fn_800F0240(void);
-void fn_800F02D4(void);
-void fn_800F02D8(void);
-s32 fn_800F02DC(void);
+void SlgMsgNode_OnMessage(void);
+void SlgThinkBase_Phase4(void);
+void SlgThinkBase_Phase3(void);
+s32 SlgUnitStateBase_CanChangeState(void);
 s32 SlgUnit_SuspendChar(void);
-s32 fn_800F02EC(void);
-s32 fn_800F02F4(void *arg0);
-void fn_800F0310(void);
+s32 SlgUnit_ScriptCommand(void);
+s32 SlgUnit_IsTurnSide(void *arg0);
+void SlgUnit_PreDraw(void);
 void SlgUnit_BroadcastMessageThunk(s32 arg0);
 s32 SlgUnit_ResumeChar(void);
 void SlgUnitKodoku_Kill(s32 arg0);
@@ -101,7 +101,7 @@ void *SlgThinkKodokuOsen_dtor(SlgThinkKodokuOsen *arg0, s32 arg1);
 void SlgThinkKodokuOsen_Execute(SlgThinkKodokuOsen *arg0);
 s32 SlgUnitKodokuThinker_GetThinkCost(s32 arg0, s32 arg1);
 s32 SlgUnitKodokuThinker_CreateThink(T_lbl_8056FF88_f80 *arg0, s32 arg1);
-M2C_UNK SlgUnitKodoku_dtor(Obj80406E20 *arg0, s32 arg1);
+M2C_UNK SlgUnitKodoku_dtor(SlgUnit *arg0, s32 arg1);
 M2C_UNK SlgUnitKodokuStateDestroy_dtor(SlgUnitStateBase *arg0, s32 arg1);
 void * SlgUnitKodokuThinker_dtor(SlgUnitStateBase *arg0, s32 arg1);
 void SlgUnitKodoku_dtorThunk(s32 arg0, s32 arg1);
@@ -112,10 +112,10 @@ void SlgUnitKodokuThinker_dtorThunk(s32 arg0, s32 arg1);
 M2C_UNK fn_801B7410(void *);
 M2C_UNK IzTask_Phase2Pre(void *);
 extern void SlgUnitStateDestroy_Kill();
-extern void fn_80192CDC();
+extern void SlgUnitStateDestroy_Slot4C();
 extern void SlgUnitStateDestroy_Phase3Pre();
 extern void SlgUnitStateDestroy_Phase4Pre();
-extern void fn_8019A3D0();
+extern void SlgMsgNode_BroadcastMessage();
 extern void SlgUnit_Phase1Pre();
 extern void SlgUnit_Phase1Post();
 extern void SlgUnit_Phase2Post();
@@ -138,24 +138,24 @@ extern void fn_801A8AB8();
 extern void fn_801A8D50();
 extern void fn_801A8DE0();
 extern void fn_801A8EBC();
-extern void fn_801B2B30();
+extern void SlgUnit_Draw();
 extern void fn_801B9138();
-extern void fn_801BC388();
-extern void fn_801BD9DC();
-extern void fn_801BDD0C();
-extern void fn_801BE074();
-extern void fn_801BE0F0();
+extern void SlgUnit_BroadcastMessage();
+extern void SlgUnit_SaveState();
+extern void SlgUnit_LoadState();
+extern void SlgUnit_PlaySe();
+extern void SlgUnit_StopSe();
 extern void fn_801BF250();
 extern void fn_801BFB38();
-extern void fn_801BFFF8();
-extern void fn_801C01AC();
+extern void SlgUnit_EnableCollision();
+extern void SlgUnit_DisableCollision();
 extern void fn_801C0258();
 extern void fn_801C03C4();
 extern void SlgThinkCtrl_Kill();
 extern void SlgThinkCtrl_Phase2Pre();
 extern void SlgThinkCtrl_Phase3Pre();
 extern void SlgThinkCtrl_Phase4Pre();
-extern void fn_801C7CC8();
+extern void SlgThinkCtrl_EvaluateTarget();
 extern void IzTask_Phase1Pre();
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -164,30 +164,30 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *SlgUnitKodokuThinker_vtbl[0x17] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKodokuThinker_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgThinkCtrl_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgThinkCtrl_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgThinkCtrl_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgThinkCtrl_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKodokuThinker_dtorThunk, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)SlgUnitKodokuThinker_CreateThink, (void *)SlgUnitKodokuThinker_IsThinkEnabled, (void *)SlgUnitKodokuThinker_GetThinkCost, (void *)fn_801C7CC8 };
-void *SlgThinkKodokuOsen_vtbl[0xB] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkKodokuOsen_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkKodokuOsen_dtorThunk, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)SlgThinkKodokuOsen_Execute, (void *)fn_800F02D8, (void *)fn_800F02D4 };
-void *SlgUnitKodokuStateDestroy_vtbl[0x15] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKodokuStateDestroy_dtor, (void *)SlgUnitKodokuStateDestroy_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateDestroy_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateDestroy_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitStateDestroy_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKodokuStateDestroy_dtorThunk, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)fn_80192CDC, (void *)fn_800F02DC };
-void *SlgUnitKodoku_vtbl[0x39] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKodoku_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)SlgUnitKodoku_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitKodoku_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKodoku_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnitKodoku_OnMessageThunk, (void *)SlgUnitKodoku_OnMessage, (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)SlgUnitKodoku_CreateState, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)fn_801BE074, (void *)fn_801BE0F0, (void *)SlgUnitKodoku_CreateThinker, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC, (void *)fn_801C0258, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar };
+void *SlgUnitKodokuThinker_vtbl[0x17] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKodokuThinker_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgThinkCtrl_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgThinkCtrl_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgThinkCtrl_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgThinkCtrl_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKodokuThinker_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgUnitKodokuThinker_CreateThink, (void *)SlgUnitKodokuThinker_IsThinkEnabled, (void *)SlgUnitKodokuThinker_GetThinkCost, (void *)SlgThinkCtrl_EvaluateTarget };
+void *SlgThinkKodokuOsen_vtbl[0xB] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkKodokuOsen_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkKodokuOsen_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgThinkKodokuOsen_Execute, (void *)SlgThinkBase_Phase3, (void *)SlgThinkBase_Phase4 };
+void *SlgUnitKodokuStateDestroy_vtbl[0x15] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKodokuStateDestroy_dtor, (void *)SlgUnitKodokuStateDestroy_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateDestroy_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateDestroy_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitStateDestroy_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKodokuStateDestroy_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgUnitStateDestroy_Slot4C, (void *)SlgUnitStateBase_CanChangeState };
+void *SlgUnitKodoku_vtbl[0x39] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKodoku_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)SlgUnitKodoku_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitKodoku_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitKodoku_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnitKodoku_OnMessageThunk, (void *)SlgUnitKodoku_OnMessage, (void *)SlgUnit_BroadcastMessage, (void *)SlgUnit_Draw, (void *)SlgUnit_PreDraw, (void *)SlgUnitKodoku_CreateState, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)SlgUnit_IsTurnSide, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)SlgUnit_PlaySe, (void *)SlgUnit_StopSe, (void *)SlgUnitKodoku_CreateThinker, (void *)SlgUnit_ScriptCommand, (void *)SlgUnit_EnableCollision, (void *)SlgUnit_DisableCollision, (void *)fn_801C0258, (void *)SlgUnit_SaveState, (void *)SlgUnit_LoadState, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar };
 
 extern s32 gSlgWork;
 
-M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
 
 extern s32 lbl_8056FF6C;
 
 extern T_lbl_8056FF40 *gSlgPadSys;
 extern T_lbl_8056FFC8 *gSlgRoot;
 
-s32 fn_80188764(void);
+s32 SlgPadSys_IsInputEnabled(void);
 void fn_801BFED8(void *, s16);
 
-u32 fn_801B2D10(void *, s32);
+u32 SlgUnit_RemapResId(void *, s32);
 
 #pragma cplusplus on
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
-extern "C" M2C_UNK fn_801C8D28(void *);
+extern "C" M2C_UNK SlgUnit_UpdateTransform(void *);
 
 extern "C" M2C_UNK IzMtx_Copy(void *, void *);
 
@@ -235,13 +235,13 @@ extern "C" M2C_UNK SlgUnit_DeleteAbk(s32, s32);
 
 extern T_lbl_8056FF88 *gSlgMain;
 
-s32 fn_801C8110(void *, s32);
+s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
 M2C_UNK SlgUnit_ctor(void *a);
 
 const s32 lbl_803BCA40[];
 
-M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
+M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
 M2C_UNK SlgThinkBase_ctor(void *, s32, s32, s32);
 
@@ -250,12 +250,12 @@ f32 GnuValue_GetFloat(s32);
 void *SlgUnitKodoku_ctor(SlgUnitKodoku *arg0) {
     
     M2C_UNK SlgUnit_ctor();
-    u32 fn_801B2D10(void *, s32);
+    u32 SlgUnit_RemapResId(void *, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
-    Obj803EC3F8 *temp_r5;
+    GnuMdlInfo *temp_r5;
     u32 temp_r3;
     s32 var_r4;
-    Obj803EC3F8_entry *var_r3;
+    GnuMdlInfo_entry *var_r3;
     T_fn_8013843C_obj *obj;
 
     SlgUnit_ctor(arg0);
@@ -264,7 +264,7 @@ void *SlgUnitKodoku_ctor(SlgUnitKodoku *arg0) {
     if (arg0->f21C == NULL) {
         var_r4 = 0;
     } else {
-        temp_r3 = fn_801B2D10(arg0, 0x43);
+        temp_r3 = SlgUnit_RemapResId(arg0, 0x43);
         temp_r5 = arg0->f21C;
         if (temp_r3 >= temp_r5->f18->f8) {
             var_r3 = NULL;
@@ -297,7 +297,7 @@ void SlgUnitKodoku_Kill(s32 arg0) {
 void SlgUnitKodoku_Phase2Pre(s32 arg0) {
     M2C_UNK SlgUnit_FindFirstAbk(s32, s32);
     s32 fn_801385D8();
-    M2C_UNK fn_801C8D28(void *);
+    M2C_UNK SlgUnit_UpdateTransform(void *);
     M2C_UNK IzMtx_Copy(void *, void *);
     M2C_UNK IzTask_Phase2Pre(void *);
     T_fn_80138540_p *p;
@@ -309,7 +309,7 @@ void SlgUnitKodoku_Phase2Pre(s32 arg0) {
             return;
         }
         p->fE8 &= ~8;
-        fn_801C8D28((void *)arg0);
+        SlgUnit_UpdateTransform((void *)arg0);
         IzMtx_Copy((void *)((s32)p + 0x114), (void *)(arg0 + 0x150));
         p->fE8 |= 2;
         IzTask_Phase2Pre((void *)arg0);
@@ -341,12 +341,12 @@ s32 fn_801385D8(void) {
 }
 
 void SlgUnitKodoku_OnMessage(SlgUnitKodoku *arg0, s32 arg1) {
-    M2C_UNK fn_801BC2B8(s32);
+    M2C_UNK SlgUnit_OnMessage(s32);
     void fn_801386A0(SlgUnitKodoku *);
     extern T_lbl_8056FF68 *gSlgFlag;
     extern s32 lbl_8056FF6C;
 
-    fn_801BC2B8((s32)arg0);
+    SlgUnit_OnMessage((s32)arg0);
     switch (arg1) {
     case 0:
         fn_801386A0(arg0);
@@ -446,10 +446,10 @@ void *SlgUnitKodokuStateDestroy_ctor(SlgUnitKodokuStateDestroy *arg0, SlgUnitKod
 
 void SlgUnitKodokuStateDestroy_Phase1Pre(SlgUnitKodokuStateDestroy *arg0) {
     typedef struct { f32 x, y, z, w; } Vec4f;
-    s32 fn_8001B354(void *, s32);
+    s32 AbkPlayer_IsScenePlaying(void *, s32);
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
     M2C_UNK SlgUnitStateDestroy_Phase1Pre(void *);
-    M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
+    M2C_UNK SlgSePlay(s32, s32, s32, s32, f32);
     extern T_lbl_8056FFC8 *gSlgRoot;
     extern const u32 lbl_803BF458[];
     extern const f32 lbl_80572D58;
@@ -477,11 +477,11 @@ void SlgUnitKodokuStateDestroy_Phase1Pre(SlgUnitKodokuStateDestroy *arg0) {
         if (n > 3) n = 3;
         if (n < 0) n = 0;
         fn_8001B480((s32)((u8 *)&obj->f14), 0x3E9, 0x64, n);
-        fn_801A1818(0x1F, 0, 1, -1, lbl_80572D58);
+        SlgSePlay(0x1F, 0, 1, -1, lbl_80572D58);
         arg0->f74++;
         break;
     case 1:
-        if (fn_8001B354((u8 *)&obj->f14, 0x3E9) != 0) break;
+        if (AbkPlayer_IsScenePlaying((u8 *)&obj->f14, 0x3E9) != 0) break;
         arg0->f7C = lbl_80572D58;
         arg0->f74++;
     case 2:
@@ -514,12 +514,12 @@ void SlgUnitKodokuStateDestroy_Phase1Pre(SlgUnitKodokuStateDestroy *arg0) {
 }
 
 s32 SlgUnitKodokuThinker_IsThinkEnabled(SlgUnitKodokuThinker *arg0, s32 arg1) {
-    M2C_UNK fn_801C8110();
+    M2C_UNK SlgThinkCtrl_IsThinkEnabled();
 
     if (arg1 == 10) {
         return arg0->f4C->f9C <= 3;
     }
-    return fn_801C8110(arg0, arg1);
+    return SlgThinkCtrl_IsThinkEnabled(arg0, arg1);
 }
 
 #pragma cplusplus on
@@ -614,13 +614,13 @@ extern "C" void SlgThinkKodokuOsen_Execute(SlgThinkKodokuOsen *arg0) {
 
     switch (arg0->f34) {
     case 0:
-        fn_801A5B18(arg0->f2C, 6, 0, 0, 1, lbl_80572D58);
+        SlgUnit_RequestState(arg0->f2C, 6, 0, 0, 1, lbl_80572D58);
         fn_801BFED8(arg0->f2C, arg0->f2C_a->f7E);
         arg0->f34++;
         arg0->f38_f = lbl_80572D58;
     case 1:
         if (arg0->f38_f >= lbl_80572D70) {
-            if (!gSlgPadSys || !fn_80188764()) flag = 0;
+            if (!gSlgPadSys || !SlgPadSys_IsInputEnabled()) flag = 0;
             else flag = (gSlgPadSys->f80 & 0x200020) != 0;
             if (flag) {
                 t = (S801CBC9C *) SlgUnit_FindFirstAbk((s32) arg0->f2C, 0x2710);
@@ -645,12 +645,12 @@ extern "C" void SlgThinkKodokuOsen_Execute(SlgThinkKodokuOsen *arg0) {
 #pragma pop
 
 s32 SlgUnitKodokuThinker_GetThinkCost(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801C8284();
+    M2C_UNK SlgThinkCtrl_GetThinkCost();
 
     if (arg1 == 0xA) {
         return 0;
     }
-    return fn_801C8284();
+    return SlgThinkCtrl_GetThinkCost();
 }
 
 s32 SlgUnitKodokuThinker_CreateThink(T_lbl_8056FF88_f80 *arg0, s32 arg1) {
@@ -673,7 +673,7 @@ out:
     return (s32) temp_r3;
 }
 
-M2C_UNK SlgUnitKodoku_dtor(Obj80406E20 *arg0, s32 arg1) {
+M2C_UNK SlgUnitKodoku_dtor(SlgUnit *arg0, s32 arg1) {
     M2C_UNK SlgCollisionObj_ctor2(void *, s32);
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
@@ -725,8 +725,8 @@ void *SlgUnitKodokuThinker_dtor(SlgUnitStateBase *arg0, s32 arg1) {
     return arg0;
 }
 void SlgUnitKodoku_dtorThunk(s32 arg0, s32 arg1) {
-    M2C_UNK SlgUnitKodoku_dtor(Obj80406E20 *, s32);
-    SlgUnitKodoku_dtor((Obj80406E20 *)(arg0 - offsetof(Obj80406E20, f34)), arg1);
+    M2C_UNK SlgUnitKodoku_dtor(SlgUnit *, s32);
+    SlgUnitKodoku_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 void SlgUnitKodoku_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitKodoku_OnMessage(SlgUnitKodoku *, s32);
@@ -761,12 +761,12 @@ void SlgUnitKodokuGene_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void * SlgUnitKodokuGene_ctor(void *arg0);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013843C *owner, s32 id, s32 variant) {
-    Obj803EC3F8_entry *entry;
+    GnuMdlInfo_entry *entry;
     u32 index;
-    Obj803EC3F8 *table;
+    GnuMdlInfo *table;
 
     if (owner->f21C == NULL) return 0;
-    index = fn_801B2D10(owner, id);
+    index = SlgUnit_RemapResId(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
     else entry = &table->f1C[index];
@@ -779,7 +779,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013843C *owner, s32 id, s
     return entry->f4;
 }
 
-s32 fn_8001B354(void *,s32);
+s32 AbkPlayer_IsScenePlaying(void *,s32);
 
 /* data (moved from auto_data/rodata_803BEFD0.c) */
 const u32 lbl_803BF458[4] = {

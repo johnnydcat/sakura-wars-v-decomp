@@ -1,17 +1,17 @@
 /* Functions from 0x80096048 to 0x80096514, a part of text_80096048.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/MrsResource.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-/* S80096314: first parameter of fn_80096314 */
+/* S80096314: first parameter of MrsResList_FindResource */
 typedef struct S80096314 {
     u8 p0[0x34];
     struct T_fn_80096314_p *f34;
 } S80096314;
-/* MrsResList: vtable MrsResList_vtbl (auto/text_80096048.c); ctor/dtor MrsResList_ctor, MrsResList_dtor; alloc size 0x3C; base Obj803DFE00 */
+/* MrsResList: vtable MrsResList_vtbl (auto/text_80096048.c); ctor/dtor MrsResList_ctor, MrsResList_dtor; alloc size 0x3C; base GnkTask */
 #define MrsResList_MEMBERS \
     Obj803DFE00_MEMBERS \
     struct AttachEntry * f34; \
@@ -61,8 +61,8 @@ typedef struct RefHolder {
     T_fn_800960FC_obj *ref;
 } RefHolder;
 
-M2C_UNK fn_800179FC(void *, const char *, ...);
-void fn_800975D4(void *, s32);
+M2C_UNK GnkTagErrorf(void *, const char *, ...);
+void MrsResSet_ReloadSlots(void *, s32);
 extern const char lbl_803B8838[];
 struct AttachEntry {
     Obj *obj;
@@ -72,9 +72,9 @@ struct AttachEntry {
 };
 M2C_UNK GnkDelete(void *);
 
-void fn_8009753C(void *, s32);
-void fn_80096344(MrsResList *arg0, s32 arg1);
-void fn_800963D8(MrsResList *arg0);
+void MrsResSet_ReleaseSlots(void *, s32);
+void MrsResList_Detach(MrsResList *arg0, s32 arg1);
+void MrsResList_DetachAll(MrsResList *arg0);
 void *GnkNew(s32);
 
 void *MrsResource_ctor(MrsResource *arg0, s32 arg1, s32 arg2) {
@@ -149,7 +149,7 @@ void *MrsResList_dtor(MrsResList *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->f10 = MrsResList_vtbl;
-        fn_800963D8(arg0);
+        MrsResList_DetachAll(arg0);
         GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -160,11 +160,11 @@ void *MrsResList_dtor(MrsResList *arg0, s32 arg1) {
 
 void MrsResList_Attach(MrsResList *arg0, s32 arg1, T_fn_8009625C_arg2 *arg2, s32 arg3) {
     void *GnkNew(s32);
-    M2C_UNK fn_800179FC(void *, const char *, ...);
+    M2C_UNK GnkTagErrorf(void *, const char *, ...);
     extern const char lbl_803B8838[];
     struct E8009625C { void *a; s32 b; s32 c; void *d; } *e;
 
-    fn_80096344(arg0, arg1);
+    MrsResList_Detach(arg0, arg1);
     e = (E8009625C *)GnkNew(0x10);
     e->a = arg2;
     e->b = arg3;
@@ -175,12 +175,12 @@ void MrsResList_Attach(MrsResList *arg0, s32 arg1, T_fn_8009625C_arg2 *arg2, s32
         arg0->f4 = (arg0->f4 & 0xDFFFFFFF) | 0x80000000;
     }
     if (arg2->f4 & 0x40000000) {
-        fn_800179FC(arg0, lbl_803B8838);
-        fn_80096344(arg0, arg1);
+        GnkTagErrorf(arg0, lbl_803B8838);
+        MrsResList_Detach(arg0, arg1);
     }
 }
 
-s32 fn_80096314(S80096314 *arg0, s32 arg1) {
+s32 MrsResList_FindResource(S80096314 *arg0, s32 arg1) {
     T_fn_80096314_p *p;
 
     p = arg0->f34;
@@ -193,7 +193,7 @@ s32 fn_80096314(S80096314 *arg0, s32 arg1) {
     return 0;
 }
 
-void fn_80096344(MrsResList *arg0, s32 arg1) {
+void MrsResList_Detach(MrsResList *arg0, s32 arg1) {
     AttachEntry *prev = 0;
     AttachEntry *e = arg0->f34;
 
@@ -204,7 +204,7 @@ void fn_80096344(MrsResList *arg0, s32 arg1) {
             } else {
                 prev->next = e->next;
             }
-            fn_8009753C(arg0->f38, e->id);
+            MrsResSet_ReleaseSlots(arg0->f38, e->id);
             e->obj->destroy();
             GnkDelete(e);
             return;
@@ -214,14 +214,14 @@ void fn_80096344(MrsResList *arg0, s32 arg1) {
     }
 }
 
-void fn_800963D8(MrsResList *arg0) {
+void MrsResList_DetachAll(MrsResList *arg0) {
     AttachEntry *e;
     AttachEntry *next;
 
     e = arg0->f34;
     while (e != 0) {
         next = e->next;
-        fn_8009753C(arg0->f38, e->id);
+        MrsResSet_ReleaseSlots(arg0->f38, e->id);
         e->obj->destroy();
         GnkDelete(e);
         e = next;
@@ -243,10 +243,10 @@ void MrsResList_Phase2Pre(MrsResList *arg0) {
                 return;
             }
             if (flags & 0x40000000) {
-                fn_800179FC(arg0, lbl_803B8838);
-                fn_80096344(arg0, e->id);
+                GnkTagErrorf(arg0, lbl_803B8838);
+                MrsResList_Detach(arg0, e->id);
             } else {
-                fn_800975D4(arg0->f38, e->id);
+                MrsResSet_ReloadSlots(arg0->f38, e->id);
             }
             e = next;
         }

@@ -1,9 +1,9 @@
 /* Functions from 0x800AF588 to 0x800B065C, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 #include "cls/GnuGro3.h"
 #include "cls/HyBase.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 /* structs of this unit (struct conversion, hgen) */
 
 extern "C" {
@@ -118,27 +118,27 @@ void *GnuGro3_dtor(GnuGro3 *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_800AF76C(GnuGro3 *, s32 *);
+s32 GnuGro3_SetupContainer(GnuGro3 *, s32 *);
 s32 GnuGro3_Setup(GnuGro3 *arg0, s32 *arg1, s32 *arg2) {
-    s32 fn_800AF76C(GnuGro3 *, s32 *);
+    s32 GnuGro3_SetupContainer(GnuGro3 *, s32 *);
 
-    if ((arg1 == NULL || (*arg1 == 0x47524F33 && fn_800AF76C(arg0, arg1) != 0))
+    if ((arg1 == NULL || (*arg1 == 0x47524F33 && GnuGro3_SetupContainer(arg0, arg1) != 0))
         && (arg2 == NULL || (*arg2 == 0x47524F33 &&
- fn_800AF76C(arg0, arg2)
+ GnuGro3_SetupContainer(arg0, arg2)
  != 0))) {
         return 1;
     }
     return 0;
 }
 
-s32 fn_800AF76C(GnuGro3 *arg0,s32 *arg1) {
-s32 fn_800AFD60(GnuGro3 *,s32*);
-s32 fn_800AFEDC(GnuGro3 *,s32*);
-s32 fn_800B0058(GnuGro3 *,s32*);
-s32 fn_800B01D4(GnuGro3 *,s32*);
-s32 fn_800B035C(GnuGro3 *,s32*);
-s32 fn_800B04DC(GnuGro3 *,s32*);
-s32 *fn_800BE5A4(s32*);
+s32 GnuGro3_SetupContainer(GnuGro3 *arg0,s32 *arg1) {
+s32 GnuGro3_SetupModels(GnuGro3 *,s32*);
+s32 GnuGro3_SetupMotions(GnuGro3 *,s32*);
+s32 GnuGro3_SetupMorphMotions(GnuGro3 *,s32*);
+s32 GnuGro3_SetupTextures(GnuGro3 *,s32*);
+s32 GnuGro3_SetupG3ER(GnuGro3 *,s32*);
+s32 GnuGro3_SetupG3EN(GnuGro3 *,s32*);
+s32 *GnuChunk_Next(s32*);
 s32 result;
 u32 a=arg1[1];
 u32 b=arg1[2];
@@ -157,36 +157,36 @@ end=size+(u32)p;
 while(p && (u32)p<end) {
 result=0;
 switch((u32)*p) {
-case 0x47334d44: result=fn_800AFD60(arg0, p); break;
-case 0x47334d54: result=fn_800AFEDC(arg0, p); break;
-case 0x47334d4f: result=fn_800B0058(arg0, p); break;
-case 0x47335458: result=fn_800B01D4(arg0, p); break;
-case 0x47334552: result=fn_800B035C(arg0, p); break;
-case 0x4733454e: result=fn_800B04DC(arg0, p); break;
+case 0x47334d44: result=GnuGro3_SetupModels(arg0, p); break;
+case 0x47334d54: result=GnuGro3_SetupMotions(arg0, p); break;
+case 0x47334d4f: result=GnuGro3_SetupMorphMotions(arg0, p); break;
+case 0x47335458: result=GnuGro3_SetupTextures(arg0, p); break;
+case 0x47334552: result=GnuGro3_SetupG3ER(arg0, p); break;
+case 0x4733454e: result=GnuGro3_SetupG3EN(arg0, p); break;
 }
 if(!result) return 0;
-p=fn_800BE5A4(p);
+p=GnuChunk_Next(p);
 }
 return 1;
 }
 void GnuGro3_Release(GnuGro3 *arg0) {
-    void fn_800AF908(GnuGro3 *);
-    void fn_800AF9D4(GnuGro3 *);
-    void fn_800AFAA0(GnuGro3 *);
-    void fn_800AFB6C(GnuGro3 *);
-    void fn_800AFC38(GnuGro3 *);
-    void fn_800AFCCC(GnuGro3 *);
+    void GnuGro3_ReleaseModels(GnuGro3 *);
+    void GnuGro3_ReleaseMotions(GnuGro3 *);
+    void GnuGro3_ReleaseMorphMotions(GnuGro3 *);
+    void GnuGro3_ReleaseTextures(GnuGro3 *);
+    void GnuGro3_ReleaseG3ER(GnuGro3 *);
+    void GnuGro3_ReleaseG3EN(GnuGro3 *);
 
-    fn_800AF908(arg0);
-    fn_800AF9D4(arg0);
-    fn_800AFAA0(arg0);
-    fn_800AFB6C(arg0);
-    fn_800AFC38(arg0);
-    fn_800AFCCC(arg0);
+    GnuGro3_ReleaseModels(arg0);
+    GnuGro3_ReleaseMotions(arg0);
+    GnuGro3_ReleaseMorphMotions(arg0);
+    GnuGro3_ReleaseTextures(arg0);
+    GnuGro3_ReleaseG3ER(arg0);
+    GnuGro3_ReleaseG3EN(arg0);
     arg0->f4 &= 0xFFFF0000;
 }
 
-void fn_800AF908(GnuGro3 *arg0) {
+void GnuGro3_ReleaseModels(GnuGro3 *arg0) {
 u32 i;
 Obj803DFE00V *p;
 if(((s32)arg0->f18)) {
@@ -200,7 +200,7 @@ if(arg0->f1C) {GnkDeleteArray(arg0->f1C);arg0->f1C=0;}
 if(arg0->f20) {GnkDeleteArray(arg0->f20);arg0->f20=0;}
 arg0->f14 = 0;
 }
-void fn_800AF9D4(GnuGro3 *arg0) {
+void GnuGro3_ReleaseMotions(GnuGro3 *arg0) {
     M2C_UNK GnkDeleteArray(s32);
     u32 i;
     Obj803DFE00V *p;
@@ -221,7 +221,7 @@ void fn_800AF9D4(GnuGro3 *arg0) {
     }
     arg0->f24 = 0;
 }
-void fn_800AFAA0(GnuGro3 *arg0) {
+void GnuGro3_ReleaseMorphMotions(GnuGro3 *arg0) {
 M2C_UNK GnkDeleteArray(s32);
 u32 i;
 Obj803DFE00V *p;
@@ -236,7 +236,7 @@ if(arg0->f3C) {GnkDeleteArray(arg0->f3C);arg0->f3C=0;}
 if(arg0->f40) {GnkDeleteArray(arg0->f40);arg0->f40=0;}
 arg0->f34 = 0;
 }
-void fn_800AFB6C(GnuGro3 *arg0) {
+void GnuGro3_ReleaseTextures(GnuGro3 *arg0) {
     M2C_UNK GnkDeleteArray(s32);
     u32 i;
 
@@ -261,7 +261,7 @@ void fn_800AFB6C(GnuGro3 *arg0) {
 }
 
 /* unit-local structs (m2 fork A) */
-void fn_800AFC38(GnuGro3 *arg0) {
+void GnuGro3_ReleaseG3ER(GnuGro3 *arg0) {
     M2C_UNK GnkDeleteArray(s32);
 
     if (arg0->f5C != 0) {
@@ -284,7 +284,7 @@ void fn_800AFC38(GnuGro3 *arg0) {
 }
 
 /* unit-local structs (m2 fork A) */
-void fn_800AFCCC(GnuGro3 *arg0) {
+void GnuGro3_ReleaseG3EN(GnuGro3 *arg0) {
     M2C_UNK GnkDeleteArray(s32);
 
     if (arg0->f70 != 0) {
@@ -316,20 +316,20 @@ r=((v>>8)&0xff00)|(r&0xffff00ff);
 return (v>>24)|(r&0xffffff00);
 }
 
-s32 fn_800AFD60(GnuGro3 *arg0,Chunk800AF588 *arg1) {
-s32 fn_800BE65C(s32 *);
+s32 GnuGro3_SetupModels(GnuGro3 *arg0,Chunk800AF588 *arg1) {
+s32 GnuChunk_CountChildren(s32 *);
 s32 GnkNewArray(s32);
 void *GnkNew(s32);
 void *HyModel_ctor(void *,s32 *);
 M2C_UNK IzMemCopy(s32,s32,s32);
-s32 *fn_800BE5A4(s32 *);
+s32 *GnuChunk_Next(s32 *);
 u8 *table;
 s32 *end;
 s32 *cur;
 s32 i;
 u32 size;
 HyModel *p;
-s32 count=fn_800BE65C((s32 *)arg1);
+s32 count=GnuChunk_CountChildren((s32 *)arg1);
 arg0->f14 = (void *)count;
 if(!count) return 1;
 if(!(arg0->f18 = (void *)GnkNewArray(count*4))) goto fail;
@@ -352,27 +352,27 @@ p=(HyModel *)((void**)arg0->f18)[i];
 if(!p || (p->f4&0x40000000)) goto fail;
 }
 i++;
-cur=fn_800BE5A4(cur);
+cur=GnuChunk_Next(cur);
 }
 return 1;
 fail:
 return 0;
 }
 
-s32 fn_800AFEDC(GnuGro3 *arg0,Chunk800AF588 *arg1) {
-s32 fn_800BE65C(s32 *);
+s32 GnuGro3_SetupMotions(GnuGro3 *arg0,Chunk800AF588 *arg1) {
+s32 GnuChunk_CountChildren(s32 *);
 s32 GnkNewArray(s32);
 void *GnkNew(s32);
 void *HyMotion_ctor(void *,s32 *);
 M2C_UNK IzMemCopy(s32,s32,s32);
-s32 *fn_800BE5A4(s32 *);
+s32 *GnuChunk_Next(s32 *);
 u8 *table;
 s32 *end;
 s32 *cur;
 s32 i;
 u32 size;
 HyMotion *p;
-s32 count=fn_800BE65C((s32 *)arg1);
+s32 count=GnuChunk_CountChildren((s32 *)arg1);
 arg0->f24=count;
 if(!count) return 1;
 if(!(arg0->f28=GnkNewArray(count*4))) goto fail;
@@ -395,27 +395,27 @@ p=(HyMotion *)((void**)arg0->f28)[i];
 if(!p || (p->f4&0x40000000)) goto fail;
 }
 i++;
-cur=fn_800BE5A4(cur);
+cur=GnuChunk_Next(cur);
 }
 return 1;
 fail:
 return 0;
 }
 
-s32 fn_800B0058(GnuGro3 *arg0,Chunk800AF588 *arg1) {
-s32 fn_800BE65C(s32 *);
+s32 GnuGro3_SetupMorphMotions(GnuGro3 *arg0,Chunk800AF588 *arg1) {
+s32 GnuChunk_CountChildren(s32 *);
 s32 GnkNewArray(s32);
 void *GnkNew(s32);
 void *HyMorphMotion_ctor(void *,s32 *);
 M2C_UNK IzMemCopy(s32,s32,s32);
-s32 *fn_800BE5A4(s32 *);
+s32 *GnuChunk_Next(s32 *);
 u8 *table;
 s32 *end;
 s32 *cur;
 s32 i;
 u32 size;
 HyMorphMotion *p;
-s32 count=fn_800BE65C((s32 *)arg1);
+s32 count=GnuChunk_CountChildren((s32 *)arg1);
 arg0->f34=count;
 if(!count) return 1;
 if(!(arg0->f38=GnkNewArray(count*4))) goto fail;
@@ -438,20 +438,20 @@ p=(HyMorphMotion *)((void**)arg0->f38)[i];
 if(!p || (p->f4&0x40000000)) goto fail;
 }
 i++;
-cur=fn_800BE5A4(cur);
+cur=GnuChunk_Next(cur);
 }
 return 1;
 fail:
 return 0;
 }
 
-s32 fn_800B01D4(GnuGro3 *arg0,Chunk800AF588 *arg1) {
-s32 fn_800BE65C(s32 *);
+s32 GnuGro3_SetupTextures(GnuGro3 *arg0,Chunk800AF588 *arg1) {
+s32 GnuChunk_CountChildren(s32 *);
 s32 GnkNewArray(s32);
 void *GnkNew(s32);
 void *HyTexture_ctor(void *,s32,s32);
 M2C_UNK IzMemCopy(s32,s32,s32);
-s32 *fn_800BE5A4(s32 *);
+s32 *GnuChunk_Next(s32 *);
 u8 *table;
 s32 *end;
 s32 *cur;
@@ -459,7 +459,7 @@ s32 i;
 u32 size;
 HyTexture *p;
 u32 offset;
-s32 count=fn_800BE65C((s32 *)arg1);
+s32 count=GnuChunk_CountChildren((s32 *)arg1);
 arg0->f44=count;
 if(!count) return 1;
 if(!(arg0->f48=GnkNewArray(count*4))) goto fail;
@@ -486,7 +486,7 @@ p=(HyTexture *)((void**)arg0->f48)[i];
 if(!p || (p->f4&0x40000000)) goto fail;
 }
 i++;
-cur=fn_800BE5A4(cur);
+cur=GnuChunk_Next(cur);
 }
 return 1;
 fail:
@@ -495,17 +495,17 @@ return 0;
 
 #pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 /* unit-local structs (m2 fork A) */
-s32 fn_800B035C(GnuGro3 *arg0,Chunk800AF588 *arg1) {
-s32 fn_800BE65C(s32 *);
+s32 GnuGro3_SetupG3ER(GnuGro3 *arg0,Chunk800AF588 *arg1) {
+s32 GnuChunk_CountChildren(s32 *);
 s32 GnkNewArray(s32);
 M2C_UNK IzMemCopy(s32,s32,s32);
-s32 *fn_800BE5A4(s32 *);
+s32 *GnuChunk_Next(s32 *);
 s32 index;
 u8 *table;
 u32 end;
 u32 a,b,offset,size;
 s32 *p;
-s32 count=fn_800BE65C((s32 *)arg1);
+s32 count=GnuChunk_CountChildren((s32 *)arg1);
 arg0->f54=count;
 if(!count) return 1;
 arg0->f5C=GnkNewArray(count*4);
@@ -536,24 +536,24 @@ if(*p==0x4E554C4C) {
 ((void **)arg0->f58)[index]=p;
 }
 index++;
-p=fn_800BE5A4(p);
+p=GnuChunk_Next(p);
 }
 return 1;
 fail: return 0;
 }
 
 /* unit-local structs (m2 fork A) */
-s32 fn_800B04DC(GnuGro3 *arg0,Chunk800AF588 *arg1) {
-s32 fn_800BE65C(s32 *);
+s32 GnuGro3_SetupG3EN(GnuGro3 *arg0,Chunk800AF588 *arg1) {
+s32 GnuChunk_CountChildren(s32 *);
 s32 GnkNewArray(s32);
 M2C_UNK IzMemCopy(s32,s32,s32);
-s32 *fn_800BE5A4(s32 *);
+s32 *GnuChunk_Next(s32 *);
 s32 index;
 u8 *table;
 u32 end;
 u32 a,b,offset,size;
 s32 *p;
-s32 count=fn_800BE65C((s32 *)arg1);
+s32 count=GnuChunk_CountChildren((s32 *)arg1);
 arg0->f68=count;
 if(!count) return 1;
 arg0->f70=GnkNewArray(count*4);
@@ -584,19 +584,19 @@ if(*p==0x4E554C4C) {
 ((void **)arg0->f6C)[index]=p;
 }
 index++;
-p=fn_800BE5A4(p);
+p=GnuChunk_Next(p);
 }
 return 1;
 fail: return 0;
 }
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 extern u8 GnuMovie_vtbl[];
 
-s32 * fn_800BE5A4(s32 *arg0);
+s32 * GnuChunk_Next(s32 *arg0);
 
-s32 fn_800BE65C(s32 *arg0);
+s32 GnuChunk_CountChildren(s32 *arg0);
 
 /* .data 803EC328-803EC338 */
 void *GnuGro3_vtbl[4] = {

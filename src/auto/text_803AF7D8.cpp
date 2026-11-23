@@ -2,8 +2,8 @@
 #include "common.h"
 #include "cls/MlSfdAnalyze.h"
 #include "cls/MlSfdBase.h"
-#include "cpp/Obj803DF4E0.hpp"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/IzBase.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -20,7 +20,7 @@ s32 MlSfdAnalyze_GetHeaderSize(void) {
 }
 
 void *MlSfdAnalyze_ctor(MlSfdAnalyze *arg0, void *arg1, s32 arg2) {
-    u32 fn_8037EF34(u32);
+    u32 IzFourCC(u32);
     void MlSfdAnalyze_Clear(MlSfdAnalyze *);
     extern void *MlSfdAnalyze_vtbl[4];
     extern const u32 lbl_803DBE38[14];
@@ -32,7 +32,7 @@ void *MlSfdAnalyze_ctor(MlSfdAnalyze *arg0, void *arg1, s32 arg2) {
     arg0->f8 = zero;
     arg0->fC = zero;
     arg0->f10 = ((u8 *)MlSfdAnalyze_vtbl);
-    x = fn_8037EF34(0x53464441);
+    x = IzFourCC(0x53464441);
     arg0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     MlSfdAnalyze_Clear(arg0);
     if (arg2 == 0) {
@@ -46,7 +46,7 @@ void *MlSfdAnalyze_ctor(MlSfdAnalyze *arg0, void *arg1, s32 arg2) {
 }
 
 void *MlSfdAnalyze_ctor2(MlSfdAnalyze *arg0, s32 arg1, s32 arg2) {
-    u32 fn_8037EF34(u32);
+    u32 IzFourCC(u32);
     void MlSfdAnalyze_Clear(MlSfdAnalyze *);
     extern void *MlSfdAnalyze_vtbl[4];
     u32 x;
@@ -56,7 +56,7 @@ void *MlSfdAnalyze_ctor2(MlSfdAnalyze *arg0, s32 arg1, s32 arg2) {
     arg0->f8 = 0;
     arg0->fC = 0;
     arg0->f10 = ((u8 *)MlSfdAnalyze_vtbl);
-    x = fn_8037EF34(0x53464441);
+    x = IzFourCC(0x53464441);
     arg0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     MlSfdAnalyze_Clear(arg0);
     if (arg1 == 0) {
@@ -70,7 +70,7 @@ void *MlSfdAnalyze_ctor2(MlSfdAnalyze *arg0, s32 arg1, s32 arg2) {
 }
 
 void *MlSfdAnalyze_ctor3(MlSfdAnalyze *arg0, s32 arg1, u32 arg2) {
-    u32 fn_8037EF34(u32);
+    u32 IzFourCC(u32);
     void MlSfdAnalyze_Clear(MlSfdAnalyze *);
     extern void *MlSfdAnalyze_vtbl[4];
     u32 x;
@@ -80,7 +80,7 @@ void *MlSfdAnalyze_ctor3(MlSfdAnalyze *arg0, s32 arg1, u32 arg2) {
     arg0->f8 = 0;
     arg0->fC = 0;
     arg0->f10 = ((u8 *)MlSfdAnalyze_vtbl);
-    x = fn_8037EF34(0x53464441);
+    x = IzFourCC(0x53464441);
     arg0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     MlSfdAnalyze_Clear(arg0);
     if (arg1 == 0 || arg2 < (u32) MlSfdAnalyze_GetHeaderSize()) {
@@ -261,7 +261,7 @@ void MlSfdAnalyze_FreeBuffer(MlSfdAnalyze *arg0) {
 }
 
 void *MlSfdBase_ctor(MlSfdBase *arg0) {
-    u32 fn_8037EF34(u32);
+    u32 IzFourCC(u32);
     s32 MlSfdSystem_Regist(s32);
     extern void *MlSfdBase_vtbl[8];
     s32 zero;
@@ -273,7 +273,7 @@ void *MlSfdBase_ctor(MlSfdBase *arg0) {
     arg0->f8 = zero;
     arg0->fC = zero;
     arg0->f10 = ((u8 *)MlSfdBase_vtbl);
-    x = fn_8037EF34(0x53464442);
+    x = IzFourCC(0x53464442);
     arg0->f14 = (void *)zero;
     arg0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     arg0->f18 = (void *)-1;
@@ -315,7 +315,7 @@ s32 MlSfdSystem_Regist(s32 arg0);
 
 void MlSfdSystem_Unregist(s32 arg0);
 
-u32 fn_8037EF34(u32);
+u32 IzFourCC(u32);
 M2C_UNK IzMemSet(void *, s32, s32);
 
 s32 IzMallocAlign(s32, s32, s32);

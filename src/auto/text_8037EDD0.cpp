@@ -1,7 +1,7 @@
 /* Functions from 0x8037EDD0 to 0x8037F9D0, a part of text_8037EDD0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/IzPadClient.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 typedef struct Str803DA6D8 {
     /* 0x000 */ char s0[0x15]; /* "Illegal port number." */
@@ -84,9 +84,9 @@ virtual s16 axis(s32);
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_80570A64;
-extern s32 lbl_80570A68;
+extern s32 gIzAdxOpenCount;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 class StreamTarget;
 typedef s32 (StreamTarget::*StreamMethod)();
@@ -142,12 +142,12 @@ M2C_UNK IzMemSet(void *arg0, s32 arg1, s32 arg2) {
     return (M2C_UNK) p;
 }
 
-u32 fn_8037EF34(u32 arg0) {
+u32 IzFourCC(u32 arg0) {
     return arg0;
 }
 
 void *IzPadClient_ctor(IzPadClient *arg0,u32 arg1) {
- void fn_8037F57C(Obj80439668_axis *);s32 IzPadServer_Get(void);
+ void IzPadAxis_Reset(Obj80439668_axis *);s32 IzPadServer_Get(void);
  extern void * IzPadClient_vtbl[]; extern const T_lbl_803DA528 lbl_803DA528[]; extern const u8 lbl_803DA5E8[]; extern const Str803DA6D8 lbl_803DA6D8;
 
  Obj80439668_axis *end, *axis; u8 *p;IzPadClient *prev; Obj80439668_f14 *mgr; s32 i,zero;
@@ -155,7 +155,7 @@ void *IzPadClient_ctor(IzPadClient *arg0,u32 arg1) {
  axis=arg0->f70;end=&arg0->f70[8];
  arg0->f0=0x45534142;arg0->f4=0;
  arg0->f8=0;arg0->fC=0;arg0->f10=(u8 *)IzPadClient_vtbl;
- do {fn_8037F57C(axis);axis++;}while(axis<end);
+ do {IzPadAxis_Reset(axis);axis++;}while(axis<end);
  arg0->f0=0x43444150;zero=0;
  arg0->f18= (IzPadClient *)(zero);arg0->f1C= (IzPadClient *)(zero);
  arg0->f20=arg1;
@@ -238,7 +238,7 @@ typedef struct T_fn_8037F260_i {
 } T_fn_8037F260_i;
 
 s32 IzPadClient_Update(IzPadClient *arg0) {
-u64 fn_8037F52C(IzPadClient *,u64);
+u64 IzPadClient_MapButtons(IzPadClient *,u64);
 u64 IzPadAxis_ToButtons(Obj80439668_axis *);
 void IzPadAxis_CalcFloat(Obj80439668_axis *,s32);
 
@@ -270,7 +270,7 @@ arg0->f70[i].raw=neutral;
 }
 IzPadAxis_CalcFloat(axis,(s32)table);
 }
-mask|=fn_8037F52C(arg0,arg0->f48|mask);
+mask|=IzPadClient_MapButtons(arg0,arg0->f48|mask);
 arg0->f48|=mask;
 if(PadReset8037(config)) {
 PadClearReset8037(config);
@@ -302,7 +302,7 @@ arg0->f28=-1.0f;
 }
 return 1;
 }
-u64 fn_8037F52C(IzPadClient *arg0, u64 mask) {
+u64 IzPadClient_MapButtons(IzPadClient *arg0, u64 mask) {
     u64 result = 0;
     u64 *entry = (u64 *)arg0->f1B0; /* pairs (buttons, extra buttons), ended by 0 (lbl_803DA5E8) */
 
@@ -317,7 +317,7 @@ u64 fn_8037F52C(IzPadClient *arg0, u64 mask) {
     return result;
 }
 
-void fn_8037F57C(Obj80439668_axis *arg0) {
+void IzPadAxis_Reset(Obj80439668_axis *arg0) {
 
     f32 zero = 0.0f;
     s16 izero = 0;
@@ -373,22 +373,22 @@ void IzPadAxis_CalcFloat(Obj80439668_axis *arg0, s32 arg1) {
     arg0->valueScaled = IzPadAxis_Normalize(arg1, arg0->value);
 }
 
-s16 fn_8037F71C(IzPadClient *arg0, s32 arg1) {
+s16 IzPadClient_GetAxisRaw(IzPadClient *arg0, s32 arg1) {
     s32 IzPadClient_MapAxis(IzPadClient *arg0, s32 arg1);
     return arg0->f70[IzPadClient_MapAxis(arg0, arg1)].raw;
 }
 
-s16 fn_8037F754(IzPadClient *arg0, s32 arg1) {
+s16 IzPadClient_GetAxis(IzPadClient *arg0, s32 arg1) {
     s32 IzPadClient_MapAxis(IzPadClient *arg0, s32 arg1);
     return arg0->f70[IzPadClient_MapAxis(arg0, arg1)].value;
 }
 
-f32 fn_8037F78C(IzPadClient *arg0, s32 arg1) {
+f32 IzPadClient_GetAxisRawF(IzPadClient *arg0, s32 arg1) {
     s32 IzPadClient_MapAxis(IzPadClient *arg0, s32 arg1);
     return arg0->f70[IzPadClient_MapAxis(arg0, arg1)].rawScaled;
 }
 
-f32 fn_8037F7C4(IzPadClient *arg0, s32 arg1) {
+f32 IzPadClient_GetAxisF(IzPadClient *arg0, s32 arg1) {
     s32 IzPadClient_MapAxis(IzPadClient *arg0, s32 arg1);
     return arg0->f70[IzPadClient_MapAxis(arg0, arg1)].valueScaled;
 }
@@ -414,7 +414,7 @@ s32 fn_8037F864(S8037F864 *arg0, s32 arg1) {
     return 1;
 }
 
-s32 fn_8037F874(IzPadClient *arg0) {
+s32 IzPadClient_IsConnected(IzPadClient *arg0) {
     T_fn_8037F874_temp_r4 *temp_r4;
 
     if (arg0->f4 & 0x40000000) {
@@ -427,22 +427,22 @@ s32 fn_8037F874(IzPadClient *arg0) {
     return temp_r4->f1A & 0x40;
 }
 
-s32 fn_8037F8BC(IzPadClient *arg0, s32 arg1) {
+s32 IzPadClient_HasAxis(IzPadClient *arg0, s32 arg1) {
     if (arg0->f4 & 0x40000000) {
         return 0;
     }
     return arg0->f14_p[arg0->f20].unk48[arg1] != 0;
 }
 
-s64 fn_8037F8F8(IzPadClient *arg0) {
+s64 IzPadClient_GetRawButtons(IzPadClient *arg0) {
     return arg0->f14_p[arg0->f20].f28;
 }
 
-s16 fn_8037F914(IzPadClient *arg0, s32 arg1) {
+s16 IzPadClient_GetRawAxis(IzPadClient *arg0, s32 arg1) {
     return arg0->f14_p[arg0->f20].unk30[arg1];
 }
 
-void fn_8037F934(IzPadClient *arg0, f32 *arg1, f32 *arg2) {
+void IzPadClient_GetPointerPos(IzPadClient *arg0, f32 *arg1, f32 *arg2) {
     T_fn_8037F934_temp_r3 *temp_r3;
 
     temp_r3 = (T_fn_8037F934_temp_r3 *)(arg0->f14 + (arg0->f20 * 0x118));
@@ -454,7 +454,7 @@ typedef struct T_fn_8037F958_x118 {
     u8 pad0[0x120];
     s32 f120;
 } T_fn_8037F958_x118;
-s32 fn_8037F958(IzPadClient *arg0) {
+s32 IzPadClient_IsPointerValid(IzPadClient *arg0) {
     return ((T_fn_8037F958_x118 *)(arg0->f14 + (arg0->f20 * 0x118)))->f120;
 }
 
@@ -499,7 +499,7 @@ extern const Str803DA6D8 lbl_803DA6D8 = {
 
 void *IzPadClient_vtbl[6] = {
     0, 0, &IzPadClient_dtor, &IzPadClient_Update,
-    &fn_8037F8F8, &fn_8037F914
+    &IzPadClient_GetRawButtons, &IzPadClient_GetRawAxis
 };
 
 } /* extern "C" */

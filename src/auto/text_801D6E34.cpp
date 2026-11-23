@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/HySysParam.h"
 #include "cls/GnuParts.h"
-#include "cpp/Obj803DF4E0.hpp"
+#include "cpp/IzBase.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -133,7 +133,7 @@ void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2) {
 void fn_801D7060(Obj80407A10 *arg0) {
     s32 MrsGetUnit(s32); void MrsUnit_PostCommand1(s32,s32,void*);
     void GnuSpriteParts_SetAction(void*,s32); f32 IzCosIdx(s32); s32 IzColor_Lerp(s32,u32,f32);
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
     extern s32 lbl_8056F558;
     
     s32 handle;
@@ -159,7 +159,7 @@ void fn_801D7060(Obj80407A10 *arg0) {
     GnuSpriteParts *var_r29;
 
     if (arg0->f4 & 0x4000) {
-        temp_f1 = arg0->f44 + ((f32) lbl_8043B210.f0 * lbl_8043B210.f44);
+        temp_f1 = arg0->f44 + ((f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
         arg0->f44 = temp_f1;
         
         if (temp_f1 >= 40.0f) {

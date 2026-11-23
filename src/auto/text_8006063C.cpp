@@ -4,12 +4,12 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-/* S80060674: first parameter of fn_80060674; merged: S800606C4, S800607BC */
+/* S80060674: first parameter of CollCalcBoundsSphere; merged: S800606C4, S800607BC */
 #define S80060674_MEMBERS \
     u8 p0[0x10]; \
     f32 f10;
 typedef struct S80060674 { S80060674_MEMBERS } S80060674;
-/* S8006085C: first parameter of fn_8006085C */
+/* S8006085C: first parameter of CollCalcBoundsBox */
 #define S8006085C_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -30,7 +30,7 @@ typedef struct S8006085C { S8006085C_MEMBERS } S8006085C;
     f32 f14; \
     f32 f18;
 typedef struct S80060A94 { S80060A94_MEMBERS } S80060A94;
-/* Obj803E70D0: first parameter of fn_80060E00 */
+/* Obj803E70D0: first parameter of CollQuery_Begin */
 typedef struct Obj803E70D0 {
     s32 f0;
     union { void *f4; s32 f4_1; struct S_SavedNode80060E50_node *f4_n; };
@@ -52,7 +52,7 @@ typedef struct Obj803E70D0 {
     u32 f0; \
     struct T_SavedNode80060E50_group **f4;
 typedef struct Obj803E70D0_f8 { Obj803E70D0_f8_MEMBERS } Obj803E70D0_f8;
-/* S80060674_p1: pointer type inferred from use (tinf): fn_80060674:arg1 */
+/* S80060674_p1: pointer type inferred from use (tinf): CollCalcBoundsSphere:arg1 */
 #define S80060674_p1_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -60,13 +60,13 @@ typedef struct Obj803E70D0_f8 { Obj803E70D0_f8_MEMBERS } Obj803E70D0_f8;
     u8 pC[0x4]; \
     f32 f10;
 typedef struct S80060674_p1 { S80060674_p1_MEMBERS } S80060674_p1;
-/* S80060D60_var_r31: pointer type inferred from use (tinf): fn_80060D60:var_r31, fn_80060E50:old, fn_80060E50:result */
+/* S80060D60_var_r31: pointer type inferred from use (tinf): CollQuery_NewResult:var_r31, CollQuery_Next:old, CollQuery_Next:result */
 #define S80060D60_var_r31_MEMBERS \
     u8 p0[0x84]; \
     s32 f84; \
     struct S80060D60_var_r31 *f88;
 typedef struct S80060D60_var_r31 { S80060D60_var_r31_MEMBERS } S80060D60_var_r31;
-/* S_SavedNode80060E50_node: pointer type inferred from use (tinf): SavedNode80060E50:node, fn_80060E50:node */
+/* S_SavedNode80060E50_node: pointer type inferred from use (tinf): SavedNode80060E50:node, CollQuery_Next:node */
 #define S_SavedNode80060E50_node_MEMBERS \
     u8 p0[0x48]; \
     struct S_SavedNode80060E50_node *f48; \
@@ -106,13 +106,13 @@ void IzVec_Scale(void*,void*,f32);
 
 s32 GnkNew(s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 
 struct PmfObj_8006063C;
 typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
 typedef struct { s32 delta; s32 slot; void *fn; } PmfRaw_8006063C;
-extern const PmfRaw_8006063C lbl_803B7BB8[];
+extern const PmfRaw_8006063C CollCalcBoundsTable[];
 
 /* C++ would assign a float struct member by member (lfs/stfs); the game's code copies it as words */
 typedef struct Vec4Words_80048EF0 { u32 w[4]; } Vec4Words_80048EF0;
@@ -139,11 +139,11 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-void fn_8006063C(PmfObj_8006063C *arg0,T_fn_8006063C_arg1 *arg1) {
-    (arg0->*((const PmfFn_8006063C *)lbl_803B7BB8)[arg1->f40])(arg1);
+void CollCalcBounds(PmfObj_8006063C *arg0,T_fn_8006063C_arg1 *arg1) {
+    (arg0->*((const PmfFn_8006063C *)CollCalcBoundsTable)[arg1->f40])(arg1);
 }
 
-void fn_80060674(S80060674 *arg0,const S80060674_p1 *arg1) {
+void CollCalcBoundsSphere(S80060674 *arg0,const S80060674_p1 *arg1) {
     
     f32 r;
 
@@ -152,7 +152,7 @@ void fn_80060674(S80060674 *arg0,const S80060674_p1 *arg1) {
     SetVec4_80046DF0(&arg0->f10, arg1->f0 + r, arg1->f4 + r, arg1->f8 + r, 1.0f);
 }
 
-void fn_800606C4(S80060674 *arg0,T_fn_800606C4_arg1 *arg1) {
+void CollCalcBoundsCapsule(S80060674 *arg0,T_fn_800606C4_arg1 *arg1) {
 M2C_UNK IzVec_Add(void *, void *, void *);
 void IzVec_Scale(void *,void *,f32);
 f32 IzVecDistance(void *,void *);
@@ -168,7 +168,7 @@ SetVec4_80046DF0((f32 *)arg0,sp38.x-r,sp38.y-r,sp38.z-r,1.0f);
 SetVec4_80046DF0(&arg0->f10,sp38.x+r,sp38.y+r,sp38.z+r,1.0f);
 }
 
-void fn_800607BC(S80060674 *arg0,T_fn_800607BC_arg1 *arg1) {
+void CollCalcBoundsMesh(S80060674 *arg0,T_fn_800607BC_arg1 *arg1) {
     M2C_UNK IzMtx_GetTrans(f32 *, void *);
     f32 fn_8035F70C(s32);
     
@@ -191,7 +191,7 @@ typedef struct S_fn_8006085C_arg1 {
     Vec4_80048EF0 f20;
     Vec4_80048EF0 f30;
 } S_fn_8006085C_arg1;
-void fn_8006085C(S8006085C *arg0, S_fn_8006085C_arg1 *arg1) {
+void CollCalcBoundsBox(S8006085C *arg0, S_fn_8006085C_arg1 *arg1) {
     M2C_UNK IzVec_Add(void *, void *, void *);
     f32 IzVec_Length(void *);
     void IzVec_Scale(void *, void *, f32);
@@ -225,7 +225,7 @@ void fn_8006085C(S8006085C *arg0, S_fn_8006085C_arg1 *arg1) {
     arg0->f1C = 1.0f;
 }
 
-void fn_800609A0(f32 *arg0, void *arg1) {
+void CollCalcBoundsLine(f32 *arg0, void *arg1) {
 
 f32 *p=(f32*)arg1;
 f32 d,w,z,y,x;
@@ -281,10 +281,10 @@ arg0->f18+=sp58.z;
 #pragma global_optimizer reset
 
 void *fn_80060BCC(Obj803E70D0 *arg0) {
-    M2C_UNK fn_80061720(void *);
+    M2C_UNK CollResult_Init(void *);
 
     arg0->fB8 = lbl_803E70D0;
-    fn_80061720((char *)arg0->f18);
+    CollResult_Init((char *)arg0->f18);
     arg0->fA0 = 0;
     arg0->fA4 = 0;
     arg0->fA8 = 0;
@@ -308,13 +308,13 @@ void *fn_80060C20(void *arg0, s32 arg1) {
 void *fn_80060C78(Obj803E70D0 *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK fn_800617C8(void *, s32);
-    M2C_UNK fn_80060CE8(Obj803E70D0 *arg0);
+    M2C_UNK CollQuery_FreeResults(Obj803E70D0 *arg0);
     
     void *temp_r3;
 
     if (arg0 != NULL) {
         arg0->fB8 = lbl_803E70D0;
-        fn_80060CE8(arg0);
+        CollQuery_FreeResults(arg0);
         temp_r3 = (u8 *)&arg0->f18;
         if (temp_r3 != NULL) {
             fn_800617C8(temp_r3, 0);
@@ -326,7 +326,7 @@ void *fn_80060C78(Obj803E70D0 *arg0, s32 arg1) {
     return arg0;
 }
 
-M2C_UNK fn_80060CE8(Obj803E70D0 *arg0) {
+M2C_UNK CollQuery_FreeResults(Obj803E70D0 *arg0) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK fn_800617C8(void *, s32);
     S80060C20 *e;
@@ -345,15 +345,15 @@ M2C_UNK fn_80060CE8(Obj803E70D0 *arg0) {
     arg0->fA4 = (S80060D60_var_r31 *)NULL;
 }
 
-void *fn_80060D60(Obj803E70D0 *arg0) {
+void *CollQuery_NewResult(Obj803E70D0 *arg0) {
     s32 GnkNew(s32);
-    M2C_UNK fn_80061720(void *);
+    M2C_UNK CollResult_Init(void *);
     S80060D60_var_r31 *var_r31;
 
     if (((s32)arg0->fAC & 4) && arg0->fA4 != NULL) {
         var_r31 = (S80060D60_var_r31 *)GnkNew(0x8C);
         if (var_r31 != NULL) {
-            fn_80061720(var_r31);
+            CollResult_Init(var_r31);
         }
         if (var_r31 == NULL) {
             return NULL;
@@ -369,17 +369,17 @@ void *fn_80060D60(Obj803E70D0 *arg0) {
     return var_r31;
 }
 
-void fn_80060E00(Obj803E70D0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_80060CE8(Obj803E70D0 *arg0);
-    void *fn_80060E50(Obj803E70D0 *);
+void CollQuery_Begin(Obj803E70D0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK CollQuery_FreeResults(Obj803E70D0 *arg0);
+    void *CollQuery_Next(Obj803E70D0 *);
     arg0->f0 = arg4;
     arg0->f8_1 = arg1;
     arg0->fC = arg3;
     arg0->f4_1 = arg2;
     arg0->f10_1 = 0;
     arg0->f14_1 = 0;
-    fn_80060CE8(arg0);
-    fn_80060E50(arg0);
+    CollQuery_FreeResults(arg0);
+    CollQuery_Next(arg0);
 }
 
 static inline void *SavedNode80060E50(Obj803E70D0 *self,T_SavedNode80060E50_group *group, u32 i) {
@@ -391,17 +391,17 @@ static inline void *SavedNode80060E50(Obj803E70D0 *self,T_SavedNode80060E50_grou
     return group->f48;
 }
 
-void *fn_80060E50(Obj803E70D0 *arg0) {
- s32 fn_8035F198(void); s32 fn_8035F190(void);
- void fn_8035F194(s32); void fn_8035F18C(s32);
- s32 fn_80061D94(void *,void *,s32,s32);
+void *CollQuery_Next(Obj803E70D0 *arg0) {
+ s32 HyColl_GetBackfaceCull(void); s32 HyColl_IsFirstHitOnly(void);
+ void HyColl_SetBackfaceCull(s32); void HyColl_SetFirstHitOnly(s32);
+ s32 CollTest(void *,void *,s32,s32);
  M2C_UNK fn_800617C8(void *,s32);
  u32 count; s32 sel; u32 offset; S_SavedNode80060E50_node *node; Obj803E70D0 *self;
  s32 old1; s32 old2; S80060D60_var_r31 *old; S80060D60_var_r31 *result; u32 i; T_SavedNode80060E50_group *group;
  self=arg0;
- old1=fn_8035F198(); fn_8035F194(self->fAC&8);
- old2=fn_8035F190(); fn_8035F18C(self->fAC&16);
- old=self->fA4; result=(S80060D60_var_r31 *)(fn_80060D60(self));
+ old1=HyColl_GetBackfaceCull(); HyColl_SetBackfaceCull(self->fAC&8);
+ old2=HyColl_IsFirstHitOnly(); HyColl_SetFirstHitOnly(self->fAC&16);
+ old=self->fA4; result=(S80060D60_var_r31 *)(CollQuery_NewResult(self));
  i=self->f10; count=self->f8->f0;
  offset=i*4;
  for(;i<count;offset+=4,i++) {
@@ -413,11 +413,11 @@ void *fn_80060E50(Obj803E70D0 *arg0) {
  if(node!=self->f4&&TestCollision80060E50((CollisionNode80060E50 *)(self->f4),node,self->fC)&&
  ((self->fAC&2)||fn_80060A8C(self->f4_n->f4C,node->f4C))) {
  if(!(self->fAC&1)) {
- if(!fn_80061D94(self->f4,node,self->fC,(s32)result)) continue;
+ if(!CollTest(self->f4,node,self->fC,(s32)result)) continue;
  result->f84=1;
  }
  self->f10=i; self->f14=node->f48;
- fn_8035F194(old1);fn_8035F18C(old2);return result;
+ HyColl_SetBackfaceCull(old1);HyColl_SetFirstHitOnly(old2);return result;
  }
  }
  }
@@ -426,10 +426,10 @@ void *fn_80060E50(Obj803E70D0 *arg0) {
  if(result) {if(result) {fn_800617C8(result,0);GnkDelete(result);}}
  old->f88=0;
  }
- fn_8035F194(old1);fn_8035F18C(old2);return 0;
+ HyColl_SetBackfaceCull(old1);HyColl_SetFirstHitOnly(old2);return 0;
 }
 
-M2C_UNK fn_80061720(void *arg0);
+M2C_UNK CollResult_Init(void *arg0);
 
 /* .data 0x803E70D0-0x803E70E0 */
 void *lbl_803E70D0[4] = {
@@ -438,12 +438,12 @@ void *lbl_803E70D0[4] = {
 
 /* the file's .rodata: pointer-to-member constants {this delta, vtable slot (-1: not virtual), function},
    as the game has them (folded from auto_data/rodata_803B7BB8.c); defined after the code */
-extern const PmfRaw_8006063C lbl_803B7BB8[5] = {
-    { 0, -1, (void *)fn_80060674 },
-    { 0, -1, (void *)fn_800606C4 },
-    { 0, -1, (void *)fn_800607BC },
-    { 0, -1, (void *)fn_8006085C },
-    { 0, -1, (void *)fn_800609A0 }
+extern const PmfRaw_8006063C CollCalcBoundsTable[5] = {
+    { 0, -1, (void *)CollCalcBoundsSphere },
+    { 0, -1, (void *)CollCalcBoundsCapsule },
+    { 0, -1, (void *)CollCalcBoundsMesh },
+    { 0, -1, (void *)CollCalcBoundsBox },
+    { 0, -1, (void *)CollCalcBoundsLine }
 };
 
 } /* extern "C" */

@@ -1,10 +1,10 @@
 /* Functions from 0x8014796C to 0x80147DFC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EC3F8.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnuMdlInfo.h"
+#include "cls/GnkTask.h"
 #include "cls/SlgArmsAcrobata.h"
 #include "cls/S80362BB0.h"
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -12,9 +12,9 @@ extern "C" {
 /* S_SelValue8013AC4C_8014796C: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8014796C_MEMBERS \
     u8 p0[0x21C]; \
-    struct Obj803EC3F8 *f21C;
+    struct GnuMdlInfo *f21C;
 typedef struct S_SelValue8013AC4C_8014796C { S_SelValue8013AC4C_8014796C_MEMBERS } S_SelValue8013AC4C_8014796C;
-/* S80147AE4: first parameter of fn_80147AE4 */
+/* S80147AE4: first parameter of SlgArmsAcrobata_Start */
 #define S80147AE4_MEMBERS \
     u8 p0[0x34]; \
     struct AbkPlayer *f34;
@@ -35,7 +35,7 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 
 extern void *SlgArmsAcrobata_vtbl[];
 
-M2C_UNK fn_801C19C8(void *, s32);
+M2C_UNK SlgUnit_Vibrate(void *, s32);
 
 void * SlgArmsAcrobata_dtor(void *arg0, s32 arg1);
 void SlgArmsAcrobata_Kill(SlgArmsAcrobata *arg0);
@@ -53,13 +53,13 @@ void *SlgArmsAcrobata_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (voi
 
 extern s32 gSlgWork;
 
-M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
 
 extern T_lbl_8056FFC8 *gSlgRoot;
 
 void fn_801BFED8(void *, s16);
 
-u32 fn_801B2D10(void *, s32);
+u32 SlgUnit_RemapResId(void *, s32);
 
 struct DelObj {
     u8 pad[4];
@@ -67,12 +67,12 @@ struct DelObj {
 };
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8014796C *owner, s32 id, s32 variant) {
-    Obj803EC3F8_entry *entry;
+    GnuMdlInfo_entry *entry;
     u32 index;
-    Obj803EC3F8 *table;
+    GnuMdlInfo *table;
 
     if (owner->f21C == NULL) return 0;
-    index = fn_801B2D10(owner, id);
+    index = SlgUnit_RemapResId(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = 0;
     else entry = &table->f1C[index];
@@ -137,7 +137,7 @@ void SlgArmsAcrobata_Kill(SlgArmsAcrobata *arg0) {
     arg0->f18 = (s32) ((s32)arg0->f18 | 0x80000000);
 }
 
-s32 fn_80147AE4(S80147AE4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 SlgArmsAcrobata_Start(S80147AE4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 AbkPlayer_Start(void *, s32, s32, s32, s32, s32);
     AbkPlayer *p = arg0->f34;
 
@@ -149,11 +149,11 @@ s32 fn_80147AE4(S80147AE4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void SlgArmsAcrobata_Phase1Pre(SlgArmsAcrobata *arg0) {
     M2C_UNK AbkPlayer_Restart(AbkPlayer *);
-    s32 fn_8001B544(AbkPlayer *);
+    s32 AbkPlayer_IsFinished(AbkPlayer *);
     
     s32 (*temp_r12)(void *);
 
-    if (!((s32)arg0->f4 & 0x40000000) && !(arg0->f38 > 0.0f) && (fn_8001B544(arg0->f34) != 0)) {
+    if (!((s32)arg0->f4 & 0x40000000) && !(arg0->f38 > 0.0f) && (AbkPlayer_IsFinished(arg0->f34) != 0)) {
         if ((s32)arg0->f4 & 1) {
             AbkPlayer_Restart(arg0->f34);
         }
@@ -166,8 +166,8 @@ void SlgArmsAcrobata_Phase1Pre(SlgArmsAcrobata *arg0) {
 }
 
 void SlgArmsAcrobata_Phase2Pre(SlgArmsAcrobata *arg0) {
-M2C_UNK fn_8000FB90(s32);
-s32 fn_8000FCE0(void);
+M2C_UNK GnkEnvSelect(s32);
+s32 GnkEnvGetCurrent(void);
 M2C_UNK AbkPlayer_Calc(AbkPlayer *,f32);
 M2C_UNK HyEnv_CommitAttr(void *);
 extern T_lbl_8056FFC8 *gSlgRoot;
@@ -179,8 +179,8 @@ u32 old;
 u32 current;
 S80362BB0 *mgr;
 if (!(arg0->f4&0x40000000) && !(arg0->f38>0.0f)) {
-saved=fn_8000FCE0();
-fn_8000FB90(arg0->f44);
+saved=GnkEnvGetCurrent();
+GnkEnvSelect(arg0->f44);
 mgr=(S80362BB0 *)gHyCurrentEnv;
 current=arg0->f48;
 old=mgr->f120->f42;
@@ -195,13 +195,13 @@ if (arg0->f48!=old) {
 HyEnv_CommitAttr(mgr);
 mgr->f120->f42 = (u64)old&0xFFFFULL;
 }
-fn_8000FB90(saved);
+GnkEnvSelect(saved);
 }
 }
 
 void SlgArmsAcrobata_Phase3Pre(SlgArmsAcrobata *arg0) {
-M2C_UNK fn_8000FB90(s32);
-s32 fn_8000FCE0(void);
+M2C_UNK GnkEnvSelect(s32);
+s32 GnkEnvGetCurrent(void);
 M2C_UNK AbkPlayer_Draw(AbkPlayer *);
 M2C_UNK HyEnv_CommitAttr(void *);
 extern s32 gHyCurrentEnv;
@@ -212,8 +212,8 @@ S80362BB0 *mgr;
 s32 saved;
 f32 rot;
 if (!(arg0->f4&0x40000000) && !(arg0->f38>0.0f)) {
-saved=fn_8000FCE0();
-fn_8000FB90(arg0->f44);
+saved=GnkEnvGetCurrent();
+GnkEnvSelect(arg0->f44);
 mgr=(S80362BB0 *)gHyCurrentEnv;
 current=arg0->f48;
 old=mgr->f120->f42;
@@ -235,12 +235,12 @@ if (arg0->f48!=old) {
 HyEnv_CommitAttr(mgr);
 mgr->f120->f42 = (u64)old&0xFFFFULL;
 }
-fn_8000FB90(saved);
+GnkEnvSelect(saved);
 }
 }
 
 void SlgArmsAcrobata_Phase4Pre(SlgArmsAcrobata *arg0) {
-    M2C_UNK fn_8001AAF0(AbkPlayer *);
+    M2C_UNK AbkPlayer_Update(AbkPlayer *);
     extern T_lbl_8056FFC8 *gSlgRoot;
     
     f32 step;
@@ -254,7 +254,7 @@ void SlgArmsAcrobata_Phase4Pre(SlgArmsAcrobata *arg0) {
             }
             arg0->f38 -= step;
         } else {
-            fn_8001AAF0(arg0->f34);
+            AbkPlayer_Update(arg0->f34);
         }
     }
 }

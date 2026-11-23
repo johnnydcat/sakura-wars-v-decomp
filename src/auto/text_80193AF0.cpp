@@ -1,8 +1,8 @@
 /* Functions from 0x80193AF0 to 0x80193EFC, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803FF848.h"
+#include "cls/SlgUnitChar10015StateEndTurn.h"
 #include "cls/SlgUnitStateEndTurn.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -90,32 +90,32 @@ static inline void Actor_fn_801B3A84(Obj80406F80_f4C *arg0, s32 arg1) {
 
 void fn_801C02F0(void *,s32);
 
-void fn_801C19C8(void *,s32);
+void SlgUnit_Vibrate(void *,s32);
 
 
-M2C_UNK fn_801C19FC(s32);
+M2C_UNK SlgUnit_StopVibration(s32);
 
 struct StateObj {
     virtual void v00();
     virtual void SetState(s32 state);
 };
 
-s32 fn_801CC084(s32);
+s32 SlgGetCharCategory(s32);
 
 void SlgUnitStateBase_Phase3Pre(s32);
 
 M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
 
-extern void fn_800F0240();
-extern void fn_800F02DC();
+extern void SlgMsgNode_OnMessage();
+extern void SlgUnitStateBase_CanChangeState();
 M2C_UNK SlgUnitStateEndTurn_dtor(s32);
 void SlgUnitStateEndTurn_Kill(SlgUnitStateBase *arg0);
-void fn_80193BA8(T_fn_80193BA8_arg0 *arg0);
+void SlgUnitStateEndTurn_Slot4C(T_fn_80193BA8_arg0 *arg0);
 void SlgUnitStateEndTurn_Phase1Pre(SlgUnitStateEndTurn *arg0);
 void SlgUnitStateEndTurn_Phase3Pre(void *arg0);
 void SlgUnitStateEndTurn_Phase4Pre(T_fn_80193E88_arg0 *arg0);
 void SlgUnitStateEndTurn_dtor_thunk(s32 arg0);
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -127,8 +127,8 @@ void *SlgUnitStateEndTurn_vtbl[22] = {
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateEndTurn_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateEndTurn_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateEndTurn_Kill, 0, 0,
-    &SlgUnitStateEndTurn_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_80193BA8,
-    &fn_800F02DC, 0
+    &SlgUnitStateEndTurn_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgUnitStateEndTurn_Slot4C,
+    &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x804058A8 size 0x58 */
 
 void *SlgUnitStateEndTurn_ctor(Obj80193AF0 *arg0) {
@@ -157,9 +157,9 @@ void SlgUnitStateEndTurn_Kill(SlgUnitStateBase *arg0) {
     SlgUnitStateBase_Kill(arg0);
 }
 
-void fn_80193BA8(T_fn_80193BA8_arg0 *arg0) {
-    M2C_UNK fn_801C19FC(s32);
-    fn_801C19FC(arg0->f4C);
+void SlgUnitStateEndTurn_Slot4C(T_fn_80193BA8_arg0 *arg0) {
+    M2C_UNK SlgUnit_StopVibration(s32);
+    SlgUnit_StopVibration(arg0->f4C);
 }
 
 typedef struct Obj804058A8_f4C {
@@ -184,7 +184,7 @@ void SlgUnitStateEndTurn_Phase1Pre(SlgUnitStateEndTurn *arg0) {
     void fn_801BE980(void *);
     void fn_801C2F74(void *);
     void SlgUnitSys_NextUnitTurn(void *);
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     extern S_StageHasPending193BB0_80193AF0 *gSlgWork;
     extern T_lbl_8056FF88 *gSlgMain;
 
@@ -217,7 +217,7 @@ void SlgUnitStateEndTurn_Phase1Pre(SlgUnitStateEndTurn *arg0) {
             ((Obj80406E20V *) arg0->f4C)->m801BE074(1, 1, -1);
         }
         if ((arg0->f48 & 0x101) == 0) {
-            fn_801C19C8(arg0->f4C, 1);
+            SlgUnit_Vibrate(arg0->f4C, 1);
         }
         state = arg0->f60 + 1;
         arg0->f64 = 0.0f;
@@ -230,8 +230,8 @@ void SlgUnitStateEndTurn_Phase1Pre(SlgUnitStateEndTurn *arg0) {
             flag = 1;
         } else {
             kind = 0;
-            if (fn_801CC084(obj->f94) == 1
-                || fn_801CC084(obj->f94) == 2) {
+            if (SlgGetCharCategory(obj->f94) == 1
+                || SlgGetCharCategory(obj->f94) == 2) {
                 kind = 1;
             }
             if (kind != 0) {

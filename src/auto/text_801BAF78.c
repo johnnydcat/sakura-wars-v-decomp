@@ -1,8 +1,8 @@
 /* Functions from 0x801BAF78 to 0x801BC2B8, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S801A54EC.h"
-#include "cls/Obj80406808.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgFreeCursorUnit.h"
+#include "cls/SlgUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_fn_80197728_801BAF78: first parameter of fn_80197728 */
 #define S_fn_80197728_801BAF78_MEMBERS \
@@ -129,7 +129,7 @@ v->x=x; v->y=y; v->z=z; v->w=w;
 
 typedef struct T_fn_801C1198_ret { u8 p0[0x20]; f32 f20; } T_fn_801C1198_ret;
 typedef struct T_fn_801C116C_ret { s32 f0; u8 p4[0x9C]; f32 fA0[12]; } T_fn_801C116C_ret;
-T_fn_801C116C_ret *fn_801C116C(void *);
+T_fn_801C116C_ret *SlgUnit_GetTeamData(void *);
 
 struct Quat {
     s32 v[4];
@@ -211,7 +211,7 @@ void * SlgUnitStateRecover_ctor(void *arg0);
 
 void * SlgUnitStateStay_ctor(void *arg0);
 
-s32 fn_801C11E8(void *);
+s32 SlgUnit_CreateStatusGauge(void *);
 
 void * SlgUnitStateYell_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
@@ -223,7 +223,7 @@ f32 IzVec_Length(struct Quat *);
 
 s32 fn_801B6A84(void *arg0);
 
-void fn_801B6AAC(void *arg0);
+void SlgUnitStatusGauge_Stop(void *arg0);
 
 void *SlgUnitState_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkTask_New(s32);
@@ -408,10 +408,10 @@ void *SlgUnitState_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-s32 fn_801BB434(Obj80406808 *arg0, void *arg1, T_fn_801BB434_arg2 *arg2, void *arg3, void *arg4, s32 arg5, s32 arg6) {
-void *fn_80060BCC(void*);void *fn_80060C78(void*,s32);void *fn_80060E00(void*,void*,void*,void*,s32);
-M2C_UNK fn_80061DD8(void*,void*);M2C_UNK fn_80060A94(void*,void*);
-s32 fn_801C113C(void*);s32 SlgUnits_FindById(void*,s32);Ret801C8D28 fn_801C8D28(void*);
+s32 fn_801BB434(SlgFreeCursorUnit *arg0, void *arg1, T_fn_801BB434_arg2 *arg2, void *arg3, void *arg4, s32 arg5, s32 arg6) {
+void *fn_80060BCC(void*);void *fn_80060C78(void*,s32);void *CollQuery_Begin(void*,void*,void*,void*,s32);
+M2C_UNK CollSetTransform(void*,void*);M2C_UNK fn_80060A94(void*,void*);
+s32 fn_801C113C(void*);s32 SlgUnits_FindById(void*,s32);Ret801C8D28 SlgUnit_UpdateTransform(void*);
 void fn_801C92AC(void*,void*);f32 IzPointLineDistance(void*,void*,f32*);
 f32 IzVec_Length(struct Quat*);f32 IzVec_Dot(f32*,void*);f32 IzFAbs(f32);
 M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);
@@ -460,7 +460,7 @@ M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);
     f32 var_f26;
     u32 var_r31;
     s32 var_r30;
-    Obj80406808 *var_r29;
+    SlgFreeCursorUnit *var_r29;
     T_fn_801BB434_var_r28 *var_r28;
     BOOL actorZero;
     s32 var_r4;
@@ -503,19 +503,19 @@ M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);
     (void)0.5f; (void)0.25f; /* the pool has 0.5 and 0.25 before 0.01 */
     temp_f31 = 0.00999999978f;
 loop_4:
-    fn_80061DD8(arg1,&v218);
+    CollSetTransform(arg1,&v218);
     fn_80060A94((u8*)arg1 + 0x4C, &v218);
     var_r4 = gSlgWork->f60;
     if (var_r4 != 0) {
         var_r4 += 0x104;
     }
-    var_r28 = fn_80060E00(&query, (void*)var_r4, arg1, arg4, arg6);
+    var_r28 = CollQuery_Begin(&query, (void*)var_r4, arg1, arg4, arg6);
     if (var_r28 == 0) {
         var_r30 = 1;
         v258.x += v248.x;
         v258.y += v248.y;
         v258.z += v248.z;
-    } else if ((actorZero=fn_801C113C(arg0)==0,actorZero) && (temp_r3_2 = var_r28->f78, (((temp_r3_2->f78 & 1) == 0) == 0)) && ((s16) temp_r3_2->f82 >= 0) && (var_r29 = (void*)SlgUnits_FindById(gSlgWork->f64,temp_r3_2->f82), ((var_r29 == 0) == 0)) && !(((volatile Obj80406808 *)var_r29)->fAC & 0x80) && ((u32) var_r29->f8C->f4 != (u32) var_r29)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    } else if ((actorZero=fn_801C113C(arg0)==0,actorZero) && (temp_r3_2 = var_r28->f78, (((temp_r3_2->f78 & 1) == 0) == 0)) && ((s16) temp_r3_2->f82 >= 0) && (var_r29 = (void*)SlgUnits_FindById(gSlgWork->f64,temp_r3_2->f82), ((var_r29 == 0) == 0)) && !(((volatile SlgFreeCursorUnit *)var_r29)->fAC & 0x80) && ((u32) var_r29->f8C->f4 != (u32) var_r29)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 var_r29->fAC |= 0x80;
  Vec4Copy_Set((Vec4Copy*)&v1E8,var_r29->f244-v218.x,temp_f28,var_r29->f24C-v218.z,temp_f29);
  temp_f27 = var_r29->f264;
@@ -531,7 +531,7 @@ var_r29->fAC |= 0x80;
         if (var_r4_2 != 0) {
             var_r4_2 += 0x104;
         }
-        var_r28 = fn_80060E00(&query, (void*)var_r4_2, arg1, arg4, arg6);
+        var_r28 = CollQuery_Begin(&query, (void*)var_r4_2, arg1, arg4, arg6);
             if (var_r28 == 0) {
             v258.x += v248.x;
             v258.y += v248.y;
@@ -555,13 +555,13 @@ block_19:
         v218.y = v178.y;
         v218.z = v178.z;
         v218.w = v178.w;
-        fn_80061DD8(arg1,&v218);
+        CollSetTransform(arg1,&v218);
         fn_80060A94((u8*)arg1 + 0x4C, &v218);
         var_r4_3 = gSlgWork->f60;
         if (var_r4_3 != 0) {
             var_r4_3 += 0x104;
         }
-        temp_r3_5 = fn_80060E00(&query, (void*)var_r4_3, arg1, arg4, arg6);
+        temp_r3_5 = CollQuery_Begin(&query, (void*)var_r4_3, arg1, arg4, arg6);
         if (temp_r3_5 != 0) {
             v1F8.x = temp_r3_5->f60;
             v1F8.y = temp_r3_5->f64;
@@ -583,13 +583,13 @@ block_19:
         v218.y = v148.y;
         v218.z = v148.z;
         v218.w = v148.w;
-        fn_80061DD8(arg1,&v218);
+        CollSetTransform(arg1,&v218);
         fn_80060A94((u8*)arg1 + 0x4C, &v218);
         var_r4_4 = gSlgWork->f60;
         if (var_r4_4 != 0) {
             var_r4_4 += 0x104;
         }
-        temp_r3_6 = fn_80060E00(&query, (void*)var_r4_4, arg1, arg4, arg6);
+        temp_r3_6 = CollQuery_Begin(&query, (void*)var_r4_4, arg1, arg4, arg6);
         if (temp_r3_6 != 0) {
             v1F8.x = temp_r3_6->f60;
             v1F8.y = temp_r3_6->f64;
@@ -602,7 +602,7 @@ block_19:
             v218.y = v128.y;
             v218.z = v128.z;
             v218.w = v128.w;
-            fn_80061DD8(arg1,&v218);
+            CollSetTransform(arg1,&v218);
             fn_80060A94((u8*)arg1 + 0x4C, &v218);
         } else {
             var_r30 = 1;
@@ -617,7 +617,7 @@ block_19:
 if(var_r29 && !(arg0->fAC&0x80)){
 v268[0].x=v218.x;v268[0].z=v218.z;v268[0].w=v218.w;
 v268[1].x=v248.x;v268[1].z=v248.z;v268[1].w=v248.w;
-v268[0].y=temp_f28;v268[1].y=temp_f28;fn_801C8D28(var_r29);
+v268[0].y=temp_f28;v268[1].y=temp_f28;SlgUnit_UpdateTransform(var_r29);
 v1C8.x=var_r29->f268;v1C8.y=var_r29->f26C;v1C8.z=var_r29->f270;v1C8.w=var_r29->f274;v1C8.y=temp_f28;
 if(IzPointLineDistance(&v1C8,&v268[0],0)<var_r29->f264)goto finish;
 }
@@ -657,7 +657,7 @@ if(IzPointLineDistance(&v1C8,&v268[0],0)<var_r29->f264)goto finish;
         }
     }
 finish:
-    fn_80061DD8(arg1, arg3);
+    CollSetTransform(arg1, arg3);
     fn_80060A94((u8*)arg1 + 0x4C, arg3);
     if (var_r30 == 0) {
         arg2->f8 = (f32) 0.0f;
@@ -676,15 +676,15 @@ finish:
 }
 #pragma pop
 
-void fn_801BBE88(Obj80406E20 *arg0) {
-    T_fn_801C116C_ret *fn_801C116C(void *);
+void fn_801BBE88(SlgUnit *arg0) {
+    T_fn_801C116C_ret *SlgUnit_GetTeamData(void *);
     T_fn_801C1198_ret *fn_801C1198(void *);
     void fn_801CAC58(void *);
-    void fn_801CBE8C(void *);
+    void SlgUnit_SaveTurnStartPos(void *);
     void IzMtx_CopyTranslate(void *, void *, void *);
     void IzMtx_MultVec(void *, void *, void *);
     void IzMtx_CopyRotZ(void *, void *, s32);
-    Ret801C8D28 fn_801C8D28();
+    Ret801C8D28 SlgUnit_UpdateTransform();
     s32 rot[4];
     u8 mtx[0x30];
     s32 state;
@@ -694,7 +694,7 @@ void fn_801BBE88(Obj80406E20 *arg0) {
     Obj80406E20_f240 *src;
     f32 y;
 
-    state = fn_801C116C(arg0)->f0;
+    state = SlgUnit_GetTeamData(arg0)->f0;
     if ((u32) (state - 1) > 1U) {
         if (state == 0) {
             p = arg0->f240;
@@ -704,10 +704,10 @@ void fn_801BBE88(Obj80406E20 *arg0) {
             arg0->fD8 = p->f24;
         }
     } else if (arg0->f45C == 0) {
-        IzMtx_MultVec(&arg0->fCC, fn_801C116C(arg0)->fA0,
+        IzMtx_MultVec(&arg0->fCC, SlgUnit_GetTeamData(arg0)->fA0,
                     &arg0->f240->f18);
     } else {
-        IzMtx_CopyRotZ(mtx, fn_801C116C(arg0)->fA0,
+        IzMtx_CopyRotZ(mtx, SlgUnit_GetTeamData(arg0)->fA0,
                     arg0->f240->f48);
         if (!(((u32)arg0->f54) & 0x400)) {
             y = fn_801C1198(arg0)->f20;
@@ -743,13 +743,13 @@ void fn_801BBE88(Obj80406E20 *arg0) {
     arg0->f128 = g3;
     arg0->fA4 |= 0x02000000;
     arg0->fB0 |= 0x40;
-    fn_801C8D28(arg0);
+    SlgUnit_UpdateTransform(arg0);
     fn_801CAC58(arg0);
-    fn_801CBE8C(arg0);
+    SlgUnit_SaveTurnStartPos(arg0);
 }
 
 f32 fn_801BC04C(const T_fn_801BC04C_arg0 *arg0) {
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     extern T_lbl_8056FFBC *gSlgWork;
 
     s32 flags;
@@ -764,7 +764,7 @@ f32 fn_801BC04C(const T_fn_801BC04C_arg0 *arg0) {
     if (flags & 4) {
         return gSlgWork->f40;
     }
-    check = fn_801CC084(arg0->f94) == 6;
+    check = SlgGetCharCategory(arg0->f94) == 6;
     if (check) {
         scale = gSlgWork->f40;
         rate = gSlgWork->f5C;
@@ -781,10 +781,10 @@ void fn_801BC0DC(S801A54EC *arg0)
   extern T_lbl_8056FF88 *gSlgMain;
 
   s32 fn_801B6A84(void *);
-  void fn_801B6AAC(void *);
+  void SlgUnitStatusGauge_Stop(void *);
   s32 fn_801C113C(void *);
-  s32 fn_801C11E8(void *);
-  M2C_UNK fn_801C123C(void *);
+  s32 SlgUnit_CreateStatusGauge(void *);
+  M2C_UNK SlgUnit_DeleteStatusGauge(void *);
   f32 IzVecDistance(void *, void *);
   T_lbl_8056FFBC_f68 *leader;
   T_lbl_8056FFBC *manager;
@@ -806,7 +806,7 @@ void fn_801BC0DC(S801A54EC *arg0)
     {
       if (fn_801B6A84(p) == 0)
       {
-        fn_801C123C(arg0);
+        SlgUnit_DeleteStatusGauge(arg0);
       }
     }
     return;
@@ -822,12 +822,12 @@ void fn_801BC0DC(S801A54EC *arg0)
 body:
       if (((((gSlgMain->f98)->f64) != 0) || ((leader->f48) != 0)) || (fn_801C113C(arg0) != fn_801C113C(leader)))
       {
-        fn_801C123C(arg0);
+        SlgUnit_DeleteStatusGauge(arg0);
         return;
       }
       if ((kind == 5) || (kind == 24))
       {
-        fn_801C123C(arg0);
+        SlgUnit_DeleteStatusGauge(arg0);
         return;
       }
       if ((kind == 7) || (kind == 6))
@@ -852,27 +852,27 @@ body:
           }
           if (IzVecDistance(((u8 *) leader) + 0xBC, ((u8 *) arg0) + 0xBC) < range)
           {
-            p = (void *) fn_801C11E8(arg0);
+            p = (void *) SlgUnit_CreateStatusGauge(arg0);
             if (((s32) p) != 0)
             {
-              fn_801B6AAC(p);
+              SlgUnitStatusGauge_Stop(p);
             }
           }
           else
           {
-            fn_801C123C(arg0);
+            SlgUnit_DeleteStatusGauge(arg0);
           }
         }
         else
         {
-          fn_801C123C(arg0);
+          SlgUnit_DeleteStatusGauge(arg0);
         }
       }
 }
 
 T_fn_801C1198_ret *fn_801C1198(void *arg0);
 
-M2C_UNK fn_801C123C(void *arg0);
+M2C_UNK SlgUnit_DeleteStatusGauge(void *arg0);
 
 void fn_801CAC58(void *arg0);
 

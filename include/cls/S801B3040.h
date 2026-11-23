@@ -1,6 +1,6 @@
 #ifndef CLS_S801B3040_H
 #define CLS_S801B3040_H
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 /* S801B3040: first parameter of SlgUnitAbk_AttachToUnit */
 #define S801B3040_MEMBERS \
     void *f0; \
@@ -45,6 +45,6 @@
     s32 f148; \
     s32 f14C; \
     u8 p150[0xCC]; \
-    struct Obj803EC3F8 *f21C;
+    struct GnuMdlInfo *f21C;
 typedef struct S801B3040 { S801B3040_MEMBERS } S801B3040;
 #endif

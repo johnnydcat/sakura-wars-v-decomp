@@ -25,9 +25,9 @@ typedef struct S8036FA90 { S8036FA90_MEMBERS } S8036FA90;
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_80570A64;
-extern s32 lbl_80570A68;
+extern s32 gIzAdxOpenCount;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 ;
 ;
@@ -64,7 +64,7 @@ M2C_UNK HyBase_dtor(void *, s32);
 
 void *HyMorphMotion_ctor(HyMorphMotion *arg0, s32 arg1) {
     M2C_UNK HyBase_ctor(void *, s32);
-    s32 fn_8038F500(void *, s32);
+    s32 HyMorphMotionData_Load(void *, s32);
     M2C_UNK HyError(s32, s32);
     s32 state = 0;
 
@@ -75,7 +75,7 @@ void *HyMorphMotion_ctor(HyMorphMotion *arg0, s32 arg1) {
     if (((s32)arg0->f4) & 0x40000000) {
         return arg0;
     }
-    if (fn_8038F500(&arg0->f3C, arg0->f20) != 0) {
+    if (HyMorphMotionData_Load(&arg0->f3C, arg0->f20) != 0) {
         arg0->f14C = 1;
     } else {
         HyError(3, 0x45);
@@ -89,14 +89,14 @@ void *HyMorphMotion_ctor(HyMorphMotion *arg0, s32 arg1) {
 }
 
 void *HyMorphMotion_dtor(HyMorphMotion *arg0, s32 arg1) {
-    M2C_UNK fn_8038F78C(void *);
+    M2C_UNK HyMorphMotionData_Release(void *);
     M2C_UNK HyBase_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
         arg0->f10 = HyMorphMotion_vtbl;
         if (arg0->f14C != 0) {
-            fn_8038F78C(&arg0->f3C);
+            HyMorphMotionData_Release(&arg0->f3C);
             arg0->f14C = 0;
         }
         HyBase_dtor(arg0, 0);
@@ -107,11 +107,11 @@ void *HyMorphMotion_dtor(HyMorphMotion *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8036F778(void) {
+void HyMorphMotion_Slot0C(void) {
 
 }
 
-void fn_8036F77C(HyMorphMotion *arg0, s32 arg1, s32 arg2) {
+void HyMorphMotion_Slot10(HyMorphMotion *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8038F354(void *, s32, s32);
 
     if (arg1 != 0 && arg2 != 0 && arg0->f14C != 0) {
@@ -120,75 +120,75 @@ void fn_8036F77C(HyMorphMotion *arg0, s32 arg1, s32 arg2) {
 }
 
 f32 HyMorphMotion_GetFrameCount(S8036F7A4 *arg0) {
-    f32 fn_8038F944(void *);
+    f32 HyMorphMotionData_GetFrameCount(void *);
     f32 ret = lbl_80575760;
 
     if (arg0->f14C != 0) {
-        return fn_8038F944(arg0->f3C);
+        return HyMorphMotionData_GetFrameCount(arg0->f3C);
     }
     return ret;
 }
 
 void HyPose_GetSize(HyBase *arg0) {
-    M2C_UNK fn_80390094(s32);
-    fn_80390094((s32)&arg0->f40);
+    M2C_UNK IzPose_CalcSize(s32);
+    IzPose_CalcSize((s32)&arg0->f40);
 }
 
 void HyPose_SetBindPose(s32 arg0, HyBase *arg1) {
-    M2C_UNK fn_803900B8(s32, s32);
-    M2C_UNK fn_803900E0(s32, s32);
+    M2C_UNK IzPose_Init(s32, s32);
+    M2C_UNK IzPose_SetBindPose(s32, s32);
 
-    fn_803900B8(arg0, (s32)&arg1->f40);
-    fn_803900E0(arg0, (s32)&arg1->f40);
+    IzPose_Init(arg0, (s32)&arg1->f40);
+    IzPose_SetBindPose(arg0, (s32)&arg1->f40);
 }
 
 void HyPose_CalcMotion(s32 arg0, HyBase *arg1, HyBase *arg2, f32 farg0) {
-    M2C_UNK fn_803900B8(s32, s32);
-    M2C_UNK fn_80390154(s32, s32, s32, f32);
+    M2C_UNK IzPose_Init(s32, s32);
+    M2C_UNK IzPose_CalcMotion(s32, s32, s32, f32);
 
-    fn_803900B8(arg0, (s32)&arg1->f40);
-    fn_80390154(arg0, (s32)&arg1->f40, (s32)&arg2->f3C, farg0);
+    IzPose_Init(arg0, (s32)&arg1->f40);
+    IzPose_CalcMotion(arg0, (s32)&arg1->f40, (s32)&arg2->f3C, farg0);
 }
 
 void HyPose_CalcMotionBlend(s32 arg0, HyBase *arg1, HyBase *arg2, HyBase *arg3, f32 farg0, f32 farg1, f32 farg2) {
-    M2C_UNK fn_803900B8(s32, s32);
-    M2C_UNK fn_80390234(s32, s32, s32, s32, f32, f32, f32);
+    M2C_UNK IzPose_Init(s32, s32);
+    M2C_UNK IzPose_CalcMotionBlend(s32, s32, s32, s32, f32, f32, f32);
 
-    fn_803900B8(arg0, (s32)&arg1->f40);
-    fn_80390234(arg0, (s32)&arg1->f40, (s32)&arg2->f3C, (s32)&arg3->f3C, farg0, farg1, farg2);
+    IzPose_Init(arg0, (s32)&arg1->f40);
+    IzPose_CalcMotionBlend(arg0, (s32)&arg1->f40, (s32)&arg2->f3C, (s32)&arg3->f3C, farg0, farg1, farg2);
 }
 
 s32 HyPose_GetNodeMatrix(s32 arg0, s32 arg1) {
-    s32 fn_803907A8(s32, s32);
-    return fn_803907A8(arg0, arg1);
+    s32 IzPose_GetNodeMatrix(s32, s32);
+    return IzPose_GetNodeMatrix(arg0, arg1);
 }
 
-s32 fn_8036F914(s32 arg0, HyBase *arg1, s32 arg2, s32 arg3) {
-    s32 fn_803908F0(s32, void *, s32, s32);
-    return fn_803908F0(arg0, &arg1->f40, arg2, arg3);
+s32 HyPose_SetNodeMatrix(s32 arg0, HyBase *arg1, s32 arg2, s32 arg3) {
+    s32 IzPose_UpdateNodeTree(s32, void *, s32, s32);
+    return IzPose_UpdateNodeTree(arg0, &arg1->f40, arg2, arg3);
 }
 
 void HyPose_CalcLocalMotion(s32 arg0, HyBase *arg1, HyBase *arg2, f32 farg0) {
-    M2C_UNK fn_8039040C(s32, s32);
-    M2C_UNK fn_80390434(s32, s32, s32, f32);
+    M2C_UNK IzPose_InitLocal(s32, s32);
+    M2C_UNK IzPose_CalcLocalMotion(s32, s32, s32, f32);
 
-    fn_8039040C(arg0, (s32)&arg1->f40);
-    fn_80390434(arg0, (s32)&arg1->f40, (s32)&arg2->f3C, farg0);
+    IzPose_InitLocal(arg0, (s32)&arg1->f40);
+    IzPose_CalcLocalMotion(arg0, (s32)&arg1->f40, (s32)&arg2->f3C, farg0);
 }
 
 void HyPose_CalcLocalMotionBlend(s32 arg0, HyBase *arg1, HyBase *arg2, HyBase *arg3, f32 farg0, f32 farg1, f32 farg2) {
-    M2C_UNK fn_8039040C(s32, s32);
-    M2C_UNK fn_803904C0(s32, s32, s32, s32, f32, f32, f32);
+    M2C_UNK IzPose_InitLocal(s32, s32);
+    M2C_UNK IzPose_CalcLocalMotionBlend(s32, s32, s32, s32, f32, f32, f32);
 
-    fn_8039040C(arg0, (s32)&arg1->f40);
-    fn_803904C0(arg0, (s32)&arg1->f40, (s32)&arg2->f3C, (s32)&arg3->f3C, farg0, farg1, farg2);
+    IzPose_InitLocal(arg0, (s32)&arg1->f40);
+    IzPose_CalcLocalMotionBlend(arg0, (s32)&arg1->f40, (s32)&arg2->f3C, (s32)&arg3->f3C, farg0, farg1, farg2);
 }
 
 void HyPose_LocalToWorld(s32 arg0, HyBase *arg1, s32 arg2) {
-    M2C_UNK fn_803900B8(s32, s32);
-    M2C_UNK fn_80390640(s32, s32, s32);
-    fn_803900B8(arg0, (s32)&arg1->f40);
-    fn_80390640(arg0, (s32)&arg1->f40, arg2);
+    M2C_UNK IzPose_Init(s32, s32);
+    M2C_UNK IzPose_LocalToWorld(s32, s32, s32);
+    IzPose_Init(arg0, (s32)&arg1->f40);
+    IzPose_LocalToWorld(arg0, (s32)&arg1->f40, arg2);
 }
 
 void fn_8036FA74(void *arg0, HyBase *arg1, void *arg2, HyBase *arg3, f32 weight, f32 blend) {
@@ -196,15 +196,15 @@ void fn_8036FA74(void *arg0, HyBase *arg1, void *arg2, HyBase *arg3, f32 weight,
     fn_803906C0(arg0, (s32)&arg1->f40, arg2, (s32)&arg3->f3C);
 }
 
-void fn_8036FA80(s32 arg0, s32 arg1, HyBase *arg2, f32 weight) {
-    M2C_UNK fn_8039099C(s32, s32, s32);
-    fn_8039099C(arg0, (s32)&arg2->f3C, arg1);
+void HyPose_ApplyMorphMotion(s32 arg0, s32 arg1, HyBase *arg2, f32 weight) {
+    M2C_UNK HyMorphMotion_EvalNodes(s32, s32, s32);
+    HyMorphMotion_EvalNodes(arg0, (s32)&arg2->f3C, arg1);
 }
 
 s32 HySprite_DrawCallback(S8036FA90 *arg0, s32 arg1) {
     M2C_UNK HyEnv_ApplyPrimAttr(s32, s32);
     M2C_UNK HyTexture_Load(s32, s32);
-    M2C_UNK fn_8039290C(void *, s32);
+    M2C_UNK HyPrimList_Draw(void *, s32);
     S8039290C *temp_r31;
 
     temp_r31 = *arg0->f8;
@@ -212,7 +212,7 @@ s32 HySprite_DrawCallback(S8036FA90 *arg0, s32 arg1) {
     if (temp_r31->f4C != 0) {
         HyTexture_Load(temp_r31->f4C, 1);
     }
-    fn_8039290C(temp_r31, (s32)arg0->fC->f30);
+    HyPrimList_Draw(temp_r31, (s32)arg0->fC->f30);
     return 1;
 }
 
@@ -231,7 +231,7 @@ extern void HyBase_GetType();
 extern void HyBase_Release();
 
 void *HyMorphMotion_vtbl[8] = {
-    0, 0, &HyMorphMotion_dtor, &fn_8036F778,
-    &fn_8036F77C, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    0, 0, &HyMorphMotion_dtor, &HyMorphMotion_Slot0C,
+    &HyMorphMotion_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };
 

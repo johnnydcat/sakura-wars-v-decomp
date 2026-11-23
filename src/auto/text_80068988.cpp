@@ -2,8 +2,8 @@
 #include "common.h"
 #include "cls/HySysParam.h"
 typedef struct StrPool_803B8218 { char s0[10]; char sA[14]; char s18[3]; char s1B[15]; char s2A[12]; char s36[5]; char s3B[11]; char s46[11]; char s51[11]; char s5C[11]; char s67[13]; char s74[13]; char s81[11]; char s8C[11]; char s97[11]; char sA2[3]; char sA5[11]; char sB0[11]; char sBB[11]; char sC6[10]; char sD0[9]; char sD9[7]; } StrPool_803B8218;
-#include "cls/Obj803E71D0.h"
-#include "cpp/Obj803E71D0.hpp"
+#include "cls/GnkDebugMenuBase.h"
+#include "cpp/GnkDebugMenuBase.hpp"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
@@ -38,11 +38,11 @@ extern void *GnkDebugScreen_vtbl[20];
     f32 HyScreen_GetFar(s32);
 
 M2C_UNK HyScreen_GetCenter(s32,f32*,f32*);
-M2C_UNK fn_8036ED10(s32,f32*,f32*);
+M2C_UNK HyScreen_GetViewportSize(s32,f32*,f32*);
 
 extern T_lbl_805709A0 *gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 f32 HySystem_GetScreenWidth(void);
 f32 HySystem_GetScreenHeight(void);
@@ -52,8 +52,8 @@ typedef struct Unk80064A44Value { u32 value; s32 type; } Unk80064A44Value;
 M2C_UNK GnkDebugMenuBase_dtor(void *, s32);
 
 void GnkDebugMenu_Phase2Pre(void *);
-void fn_8006905C(GnkDebugScreen *);
-void fn_8006965C(GnkDebugScreen *);
+void GnkDebugScreen_SetDefaults(GnkDebugScreen *);
+void GnkDebugScreen_Apply(GnkDebugScreen *);
 s32 GnuValue_GetInt(void *);
 f32 GnuValue_GetFloat(void *);
 void HyScreen_SetFov(void *, s32);
@@ -62,11 +62,11 @@ M2C_UNK GnkTask_Delete(void *);
 
 void *GnkTask_New(s32);
 
-struct T800696C4_e *fn_8000FBB0(s32 arg0);
+struct T800696C4_e *GnkEnvGet(s32 arg0);
 
-s32 fn_8000FC10(void);
+s32 GnkEnvGetCount(void);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 typedef struct T80069B04_arg0 {
     u8 p0[0x130];
@@ -87,11 +87,11 @@ void GnkDebugMenu_Phase3Pre(void *arg0);
 
 void GnkDebugMenu_Phase3Post(void *arg0);
 
-void fn_80063A90(void);
+void GnkDebugMenu_OnActivate(void);
 
 void GnkDebugMenu_Input(void *arg0);
 
-s32 fn_80063C24(void);
+s32 GnkDebugMenuBase_Slot44(void);
 
 void GnkDebugMenuBase_SetValue(void *arg0, void *arg1);
 
@@ -108,7 +108,7 @@ void * GnkDebugMenuFloat_ctor(void *arg0, s32 a, s32 b, s32 c, char *d, s32 e, f
 void * GnkDebugMenuSwitch_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 void *GnkDebugScreen_ctor(GnkDebugScreen *arg0,s32 arg1,s32 arg2,s32 arg3) {
-f32 HySystem_GetScreenWidth(void);f32 HySystem_GetScreenHeight(void);void fn_80069318(void*);
+f32 HySystem_GetScreenWidth(void);f32 HySystem_GetScreenHeight(void);void GnkDebugScreen_ReadScreen(void*);
 
 GnkDebugMenu_ctor(arg0,arg1,arg2,arg3);
 arg0->f10=GnkDebugScreen_vtbl;
@@ -227,7 +227,7 @@ obj18=GnkTask_New(0xf0);
 if(obj18)obj18=GnkDebugMenuLabel_ctor(obj18,(s32)arg0,-0x28f1,(s32)(lbl_803B8218.sD9));
 arg0->f140=obj18;
 }
-fn_80069318(arg0);return arg0;
+GnkDebugScreen_ReadScreen(arg0);return arg0;
 }
 
 void *GnkDebugScreen_dtor(void *arg0, s32 arg1) {
@@ -257,7 +257,7 @@ void GnkDebugScreen_Phase2Pre(GnkDebugScreen *arg0) {
         obj = ((Obj803E71D0V*)arg0->fF4);
         val = obj->m80063C40();
         if (GnuValue_GetInt(&val) != 0) {
-            fn_8006965C(arg0);
+            GnkDebugScreen_Apply(arg0);
         }
     } else {
         flag = 0;
@@ -265,9 +265,9 @@ void GnkDebugScreen_Phase2Pre(GnkDebugScreen *arg0) {
             flag = 1;
         }
         if (flag != 0 && p->f34 + 0x2904 == 0x13) {
-            fn_8006905C(arg0);
+            GnkDebugScreen_SetDefaults(arg0);
         }
-        fn_8006965C(arg0);
+        GnkDebugScreen_Apply(arg0);
     }
 }
 
@@ -283,16 +283,16 @@ void GnkDebugScreen_Phase3Pre(GnkDebugScreen *arg0) {
     }
 }
 
-void fn_8006905C(GnkDebugScreen *arg0) {
-    extern T_lbl_8043B210 lbl_8043B210;
+void GnkDebugScreen_SetDefaults(GnkDebugScreen *arg0) {
+    extern T_lbl_8043B210 gGnkSequenceParam;
     Unk80064A44Value v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16;
 
     Obj803E71D0V *p0 = ((Obj803E71D0V*)arg0->fFC);
-    v0.value = lbl_8043B210.f4;
+    v0.value = gGnkSequenceParam.f4;
     v0.type = 1;
     p0->m80063C2C(&v0);
     Obj803E71D0V *p1 = ((Obj803E71D0V*)arg0->f100);
-    v1.value = lbl_8043B210.f6;
+    v1.value = gGnkSequenceParam.f6;
     v1.type = 1;
     p1->m80063C2C(&v1);
     Obj803E71D0V *p2 = ((Obj803E71D0V*)arg0->f104);
@@ -336,20 +336,20 @@ void fn_8006905C(GnkDebugScreen *arg0) {
     v10.type = 2;
     p10->m80063C2C(&v10);
     Obj803E71D0V *p11 = ((Obj803E71D0V*)arg0->f128);
-    *(f32 *) &v11.value = lbl_8043B210.f8;
+    *(f32 *) &v11.value = gGnkSequenceParam.f8;
     v11.type = 2;
     p11->m80063C2C(&v11);
     Obj803E71D0V *p12 = ((Obj803E71D0V*)arg0->f12C);
-    *(f32 *) &v12.value = lbl_8043B210.fC;
+    *(f32 *) &v12.value = gGnkSequenceParam.fC;
     v12.type = 2;
     p12->m80063C2C(&v12);
     T80069B04_arg0 *vT80069B04_arg0 = (T80069B04_arg0 *)arg0;
     Obj803E71D0V *p13 = vT80069B04_arg0->f130;
-    *(f32 *) &v13.value = lbl_8043B210.f10;
+    *(f32 *) &v13.value = gGnkSequenceParam.f10;
     v13.type = 2;
     p13->m80063C2C(&v13);
     Obj803E71D0V *p14 = ((Obj803E71D0V*)arg0->f134);
-    *(f32 *) &v14.value = lbl_8043B210.f14;
+    *(f32 *) &v14.value = gGnkSequenceParam.f14;
     v14.type = 2;
     p14->m80063C2C(&v14);
     Obj803E71D0V *p15 = ((Obj803E71D0V*)arg0->f138);
@@ -364,12 +364,12 @@ void fn_8006905C(GnkDebugScreen *arg0) {
 
 s32 HyScreen_GetFov(s32);
 
-M2C_UNK fn_8036ECD0(s32,f32*,f32*);
+M2C_UNK HyScreen_GetViewportPos(s32,f32*,f32*);
 M2C_UNK HyScreen_GetScale(s32,f32*,f32*);
 
 M2C_UNK HyScreen_GetViewport(s32,f32*,f32*);
 
-void fn_80069318(T80069B04_arg0 *arg0){
+void GnkDebugScreen_ReadScreen(T80069B04_arg0 *arg0){
 extern T_lbl_805709A0 *gHyCurrentEnv;
 extern const f32 lbl_805717C0;
 f32 xy[2],zw[2];
@@ -391,7 +391,7 @@ Obj803E71D0V *p3=((Obj803E71D0V*)(obj)->f108);
 *(f32*)&v3.value=xy[0];v3.type=2;p3->m80063C2C(&v3);
 Obj803E71D0V *p4=((Obj803E71D0V*)(obj)->f10C);
 *(f32*)&v4.value=xy[1];v4.type=2;p4->m80063C2C(&v4);
-fn_8036ECD0(target,&xy[0],&xy[1]);
+HyScreen_GetViewportPos(target,&xy[0],&xy[1]);
 Obj803E71D0V *p5=((Obj803E71D0V*)(obj)->f110);
 *(f32*)&v5.value=xy[0];v5.type=2;p5->m80063C2C(&v5);
 Obj803E71D0V *p6=((Obj803E71D0V*)(obj)->f114);
@@ -410,7 +410,7 @@ Obj803E71D0V *p11=((Obj803E71D0V*)(obj)->f128);
 *(f32*)&v11.value=xy[0];v11.type=2;p11->m80063C2C(&v11);
 Obj803E71D0V *p12=((Obj803E71D0V*)(obj)->f12C);
 *(f32*)&v12.value=xy[1];v12.type=2;p12->m80063C2C(&v12);
-fn_8036ED10(target,&xy[0],&xy[1]);
+HyScreen_GetViewportSize(target,&xy[0],&xy[1]);
 Obj803E71D0V *p13=arg0->f130;
 *(f32*)&v13.value=xy[0];v13.type=2;p13->m80063C2C(&v13);
 Obj803E71D0V *p14=((Obj803E71D0V*)(obj)->f134);
@@ -423,29 +423,29 @@ Obj803E71D0V *p16=((Obj803E71D0V*)(obj)->f13C);
 *(f32*)&v16.value=f16;v16.type=2;p16->m80063C2C(&v16);
 }
 
-void fn_8006965C(GnkDebugScreen *arg0) {
-    void fn_800696C0();
-    void fn_800696C4(GnkDebugScreen *);
-    void fn_8006977C(GnkDebugScreen *);
-    void fn_80069844(GnkDebugScreen *);
-    void fn_8006990C(GnkDebugScreen *);
-    void fn_80069A3C(GnkDebugScreen *);
-    void fn_80069B04(void *);
-    void fn_80069BCC(GnkDebugScreen *);
+void GnkDebugScreen_Apply(GnkDebugScreen *arg0) {
+    void GnkDebugScreen_ApplyDisplaySize();
+    void GnkDebugScreen_ApplyPerspective(GnkDebugScreen *);
+    void GnkDebugScreen_ApplyCenter3D(GnkDebugScreen *);
+    void GnkDebugScreen_ApplyCenter2D(GnkDebugScreen *);
+    void GnkDebugScreen_ApplyRect(GnkDebugScreen *);
+    void GnkDebugScreen_ApplyAspect3D(GnkDebugScreen *);
+    void GnkDebugScreen_ApplyAspect2D(void *);
+    void GnkDebugScreen_ApplyClip(GnkDebugScreen *);
 
-    fn_800696C0();
-    fn_800696C4(arg0);
-    fn_8006977C(arg0);
-    fn_80069844(arg0);
-    fn_8006990C(arg0);
-    fn_80069A3C(arg0);
-    fn_80069B04(arg0);
-    fn_80069BCC(arg0);
+    GnkDebugScreen_ApplyDisplaySize();
+    GnkDebugScreen_ApplyPerspective(arg0);
+    GnkDebugScreen_ApplyCenter3D(arg0);
+    GnkDebugScreen_ApplyCenter2D(arg0);
+    GnkDebugScreen_ApplyRect(arg0);
+    GnkDebugScreen_ApplyAspect3D(arg0);
+    GnkDebugScreen_ApplyAspect2D(arg0);
+    GnkDebugScreen_ApplyClip(arg0);
 }
 
-void fn_800696C0(void);
+void GnkDebugScreen_ApplyDisplaySize(void);
 
-void fn_800696C0(void) {
+void GnkDebugScreen_ApplyDisplaySize(void) {
 
 }
 
@@ -453,16 +453,16 @@ typedef struct T800696C4_e {
     u8 p0[0x28];
     void *f28;
 } T800696C4_e;
-void fn_800696C4(GnkDebugScreen *arg0) {
+void GnkDebugScreen_ApplyPerspective(GnkDebugScreen *arg0) {
     void *target;
     Obj803E71D0V *obj;
     u32 count;
     u32 i;
     u64 val;
 
-    count = fn_8000FC10();
+    count = GnkEnvGetCount();
     for (i = 0; i < count; i++) {
-        target = fn_8000FBB0(i)->f28;
+        target = GnkEnvGet(i)->f28;
         Obj803E71D0V *vObj803E71D0V = (Obj803E71D0V *)arg0->f104;
         val = vObj803E71D0V->m80063C40();
         HyScreen_SetFov(target, (s32) (182.04445f * GnuValue_GetFloat(&val)));
@@ -470,7 +470,7 @@ void fn_800696C4(GnkDebugScreen *arg0) {
 }
 
 void HyScreen_SetCenter(void *, f32, f32);
-void fn_8006977C(GnkDebugScreen *arg0) {
+void GnkDebugScreen_ApplyCenter3D(GnkDebugScreen *arg0) {
     void *target;
     u32 count;
     u32 i;
@@ -478,9 +478,9 @@ void fn_8006977C(GnkDebugScreen *arg0) {
     u64 val1;
     f32 a;
 
-    count = fn_8000FC10();
+    count = GnkEnvGetCount();
     for (i = 0; i < count; i++) {
-        target = fn_8000FBB0(i)->f28;
+        target = GnkEnvGet(i)->f28;
         Obj803E71D0V *vObj803E71D0V2 = (Obj803E71D0V *)arg0->f10C;
         val1 = vObj803E71D0V2->m80063C40();
         a = GnuValue_GetFloat(&val1);
@@ -490,36 +490,36 @@ void fn_8006977C(GnkDebugScreen *arg0) {
     }
 }
 
-void fn_8036ECC4(void *,f32,f32);
-void fn_80069844(GnkDebugScreen *arg0) {
+void HyScreen_SetViewportPos(void *,f32,f32);
+void GnkDebugScreen_ApplyCenter2D(GnkDebugScreen *arg0) {
 void *target;
 u32 count;
 u32 i;
 u64 val2;
 u64 val1;
 f32 value;
-count=fn_8000FC10();
+count=GnkEnvGetCount();
 for(i=0;i<count;i++) {
-target=fn_8000FBB0(i)->f28;
+target=GnkEnvGet(i)->f28;
 Obj803E71D0V *vObj803E71D0V4 = (Obj803E71D0V *)arg0->f114;
 val1=vObj803E71D0V4->m80063C40();
 value=GnuValue_GetFloat(&val1);
 Obj803E71D0V *vObj803E71D0V5 = (Obj803E71D0V *)arg0->f110;
 val2=vObj803E71D0V5->m80063C40();
-fn_8036ECC4(target,GnuValue_GetFloat(&val2),value);
+HyScreen_SetViewportPos(target,GnuValue_GetFloat(&val2),value);
 }
 }
 
 void HyScreen_SetViewport(void *,f32,f32,f32,f32);
-void fn_8006990C(GnkDebugScreen *arg0) {
+void GnkDebugScreen_ApplyRect(GnkDebugScreen *arg0) {
 void *target;
 u32 count;
 u32 i;
 u64 val4,val3,val2,val1;
 f32 c,b,a;
-count=fn_8000FC10();
+count=GnkEnvGetCount();
 for(i=0;i<count;i++) {
-target=fn_8000FBB0(i)->f28;
+target=GnkEnvGet(i)->f28;
 Obj803E71D0V *vObj803E71D0V6 = (Obj803E71D0V *)arg0->f124;
 val1=vObj803E71D0V6->m80063C40();
 c=GnuValue_GetFloat(&val1);
@@ -536,16 +536,16 @@ HyScreen_SetViewport(target,GnuValue_GetFloat(&val4),a,b,c);
 }
 
 void HyScreen_SetScale(void *, f32, f32);
-void fn_80069A3C(GnkDebugScreen *arg0) {
+void GnkDebugScreen_ApplyAspect3D(GnkDebugScreen *arg0) {
     void *target;
     u32 count;
     u32 i;
     u64 val2;
     u64 val1;
     f32 second;
-    count = fn_8000FC10();
+    count = GnkEnvGetCount();
     for (i = 0; i < count; i++) {
-        target = fn_8000FBB0(i)->f28;
+        target = GnkEnvGet(i)->f28;
         Obj803E71D0V *vObj803E71D0V10 = (Obj803E71D0V *)arg0->f12C;
         val1 = vObj803E71D0V10->m80063C40();
         second = GnuValue_GetFloat(&val1);
@@ -555,37 +555,37 @@ void fn_80069A3C(GnkDebugScreen *arg0) {
     }
 }
 
-void fn_8036ED04(void *, f32, f32);
-void fn_80069B04(T80069B04_arg0 *arg0) {
+void HyScreen_SetViewportSize(void *, f32, f32);
+void GnkDebugScreen_ApplyAspect2D(T80069B04_arg0 *arg0) {
 void *target;
 u32 count;
 u32 i;
 u64 val2;
 u64 val1;
 f32 value;
-count=fn_8000FC10();
+count=GnkEnvGetCount();
 for(i=0;i<count;i++) {
-target=fn_8000FBB0(i)->f28;
+target=GnkEnvGet(i)->f28;
 GnkDebugScreen *vObj803E75102 = (GnkDebugScreen *)arg0;
 Obj803E71D0V *vObj803E71D0V12 = (Obj803E71D0V *)vObj803E75102->f134;
 val1=vObj803E71D0V12->m80063C40();
 value=GnuValue_GetFloat(&val1);
 val2=arg0->f130->m80063C40();
-fn_8036ED04(target,GnuValue_GetFloat(&val2),value);
+HyScreen_SetViewportSize(target,GnuValue_GetFloat(&val2),value);
 }
 }
 
 void HyScreen_SetNear(void *, f32);
 void HyScreen_SetFar(void *, f32);
-void fn_80069BCC(GnkDebugScreen *arg0) {
+void GnkDebugScreen_ApplyClip(GnkDebugScreen *arg0) {
 void *target;
 u32 count;
 u32 i;
 u64 val1;
 u64 val2;
-count=fn_8000FC10();
+count=GnkEnvGetCount();
 for(i=0;i<count;i++) {
-target=fn_8000FBB0(i)->f28;
+target=GnkEnvGet(i)->f28;
 Obj803E71D0V *vObj803E71D0V13 = (Obj803E71D0V *)arg0->f138;
 val1=vObj803E71D0V13->m80063C40();
 HyScreen_SetNear(target,GnuValue_GetFloat(&val1));
@@ -601,7 +601,7 @@ void *GnkDebugScreen_vtbl[20] = {
     &IzTask_Phase1Post, &GnkDebugScreen_Phase2Pre, &IzTask_Phase2Post, &GnkDebugScreen_Phase3Pre,
     &GnkDebugMenu_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &GnkDebugMenuBase_Kill, &GnkDebugMenu_Input, &GnkDebugMenuBase_GetValue,
-    &GnkDebugMenuBase_SetValue, &fn_80063C24, &fn_80063A90, 0
+    &GnkDebugMenuBase_SetValue, &GnkDebugMenuBase_Slot44, &GnkDebugMenu_OnActivate, 0
 };
 
 /* .rodata 0x803B8218-0x803B82F8 */

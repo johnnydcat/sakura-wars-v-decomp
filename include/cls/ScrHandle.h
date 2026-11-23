@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ803EBFBC_H
 #define CLS_OBJ803EBFBC_H
-#include "cls/Obj803DF4E0.h"
-/* ScrHandle: vtable ScrHandle_vtbl (auto/text_800A2FC0.c); ctor/dtor ScrHandle_ctor, ScrHandle_ctor2, ScrHandle_dtor; alloc size 0x48; base Obj803DF4E0
+#include "cls/IzBase.h"
+/* ScrHandle: vtable ScrHandle_vtbl (auto/text_800A2FC0.c); ctor/dtor ScrHandle_ctor, ScrHandle_ctor2, ScrHandle_dtor; alloc size 0x48; base IzBase
    (own member list: the object ends at 0x48, inside the 0x80 bytes Obj803DF4E0_MEMBERS declares) */
 #define ScrHandle_MEMBERS \
     s32 f0; \
@@ -9,7 +9,7 @@
     s32 f8; \
     s32 fC; \
     void *f10; \
-    u32 f14; /* node id (fn_800A40E0) */ \
+    u32 f14; /* node id (ScrSystem_NewHandleId) */ \
     struct ScrProcess *f18; /* first script of the node (the f654 chain) */ \
     union { s32 f1C; f32 f1C_f; }; \
     union { s32 f20; f32 f20_f; }; \

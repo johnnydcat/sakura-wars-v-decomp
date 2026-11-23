@@ -1,17 +1,17 @@
-/* Functions from 0x80388290 to 0x80388B9C, a part of text_80387FCC.c cut where an original source file begins (its data is first in its sections); fn_80388A78 (the twin of fn_80388968, sharing its .sdata constant lbl_8056FB08) was a separate unit before. */
+/* Functions from 0x80388290 to 0x80388B9C, a part of text_80387FCC.c cut where an original source file begins (its data is first in its sections); IzModel_DrawCulledMtx (the twin of IzModel_DrawCulled, sharing its .sdata constant lbl_8056FB08) was a separate unit before. */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80388290: first parameter of fn_80388290 */
+/* S80388290: first parameter of HyLightData_GetType */
 #define S80388290_MEMBERS \
     u8 p0[0xC]; \
     s32 fC;
 typedef struct S80388290 { S80388290_MEMBERS } S80388290;
-/* S803882CC: first parameter of fn_803882CC, fn_80388408 */
+/* S803882CC: first parameter of HyLightMotionData_Init, HyLightMotionData_Release */
 #define S803882CC_MEMBERS \
     s32 f0; \
     s32 f4;
 typedef struct S803882CC { S803882CC_MEMBERS } S803882CC;
-/* S80388418: first parameter of fn_80388418 */
+/* S80388418: first parameter of HyLightMotionData_Eval */
 #define S80388418_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -25,7 +25,7 @@ typedef struct S803882CC { S803882CC_MEMBERS } S803882CC;
 typedef struct S80388418 { S80388418_MEMBERS } S80388418;
 /* Slot: one of the three per-record slots of S8038852C */
 typedef struct Slot { s32 a; s32 b; } Slot;
-/* S8038852C: first parameter of fn_8038852C, fn_80388700 */
+/* S8038852C: first parameter of IzModel_DrawNodeMeshes, IzModel_DrawNodeMeshesEx */
 typedef struct S8038852C {
     u8 p0[0x18];
     s32 f18;
@@ -36,7 +36,7 @@ typedef struct S8038852C {
     s16 f5A;
     s32 f5C;
 } S8038852C;
-/* S803885D4: first parameter of fn_803885D4, fn_803887BC */
+/* S803885D4: first parameter of IzModel_DrawNodes, IzModel_DrawNodesEx */
 #define S803885D4_MEMBERS \
     u32 f0; \
     s16 f4; \
@@ -47,7 +47,7 @@ typedef struct S8038852C {
     s16 f14; \
     s16 f16;
 typedef struct S803885D4 { S803885D4_MEMBERS } S803885D4;
-/* S803886F0: first parameter of fn_803886F0 */
+/* S803886F0: first parameter of IzModel_DrawMeshEx */
 #define S803886F0_MEMBERS \
     u8 p0[0x10]; \
     s32 f10;
@@ -91,7 +91,7 @@ static inline u64 SwapU64LocalA(u64 v) {
     return r.q;
 }
 
-s32 fn_80388290(S80388290 *arg0) {
+s32 HyLightData_GetType(S80388290 *arg0) {
     s32 result;
     u8 temp_r0;
 
@@ -107,7 +107,7 @@ s32 fn_80388290(S80388290 *arg0) {
     return result;
 }
 
-void fn_803882CC(S803882CC *arg0) {
+void HyLightMotionData_Init(S803882CC *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
 }
@@ -119,7 +119,7 @@ typedef struct T803882DC_header {
     u8 p0[0xC];
     u16 fC;
 } T803882DC_header;
-s32 fn_803882DC(u32 *arg0, u8 *arg1) {
+s32 HyLightMotionData_LoadChunk(u32 *arg0, u8 *arg1) {
     s32 IzChunk_GetMagic(s32 *);
     u8 *IzChunk_GetData(u8 *);
     void IzChunk_Relocate(u8 *, s32);
@@ -155,12 +155,12 @@ s32 fn_803882DC(u32 *arg0, u8 *arg1) {
 }
 #pragma pop
 
-void fn_80388408(S803882CC *arg0) {
+void HyLightMotionData_Release(S803882CC *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
 }
 
-void fn_80388418(S80388418 *arg0, void *const *arg1, f32 farg2) {
+void HyLightMotionData_Eval(S80388418 *arg0, void *const *arg1, f32 farg2) {
     M2C_UNK IzVec_Normalize(f32 *, f32 *);
     T_fn_80388418_temp_r5 *temp_r5 = *arg1;
     u32 type;
@@ -192,13 +192,13 @@ void fn_80388418(S80388418 *arg0, void *const *arg1, f32 farg2) {
     }
 }
 
-void fn_803884E8(s32 *arg0) {
+void HyModelData_BindBsp(s32 *arg0) {
     M2C_UNK HyBspData_Bind();
     *arg0 = 0;
     HyBspData_Bind();
 }
 
-void fn_803884F4(s32 *arg0) {
+void HyModelData_ReleaseBsp(s32 *arg0) {
     void HyBspData_Release(s32 *);
 
     HyBspData_Release(arg0);
@@ -206,14 +206,14 @@ void fn_803884F4(s32 *arg0) {
 }
 
 
-void fn_80388528(void *arg0, void *arg1, s32 arg2, u32 arg3) {
-    void fn_8038C190();
-    fn_8038C190(arg0, arg1, arg2, arg3);
+void IzModel_DrawMesh(void *arg0, void *arg1, s32 arg2, u32 arg3) {
+    void IzModel_DrawMeshGroup();
+    IzModel_DrawMeshGroup(arg0, arg1, arg2, arg3);
 }
 
 
-void fn_8038852C(S8038852C *arg0, S8038852C *end, s32 *arg2, s32 arg3) {
-    s32 fn_80392878(s32);
+void IzModel_DrawNodeMeshes(S8038852C *arg0, S8038852C *end, s32 *arg2, s32 arg3) {
+    s32 HyIsRenderPass(s32);
     s32 *obj;
     u32 i;
     Slot *slot;
@@ -223,19 +223,19 @@ void fn_8038852C(S8038852C *arg0, S8038852C *end, s32 *arg2, s32 arg3) {
             slot = arg0->f20;
             obj = arg2;
             for (i = 0; i < 3; i++) {
-                if (slot[i].a != 0 && fn_80392878(obj[i]) != 0) {
-                    fn_80388528((void *)obj[i], (void *)((s32)slot + i * 8), arg3, i);
+                if (slot[i].a != 0 && HyIsRenderPass(obj[i]) != 0) {
+                    IzModel_DrawMesh((void *)obj[i], (void *)((s32)slot + i * 8), arg3, i);
                 }
             }
         }
     }
 }
 
-void fn_803885D4(S803885D4 *arg0,void *arg1,void *arg2){
+void IzModel_DrawNodes(S803885D4 *arg0,void *arg1,void *arg2){
 extern s32 lbl_80570BB0;
 void fn_8039B420(s32*,s32*,s32*);
-s32 fn_80390EEC(s32,s32,s32,s32,void*);
-s32 fn_80390CDC(s32,s32,s32,s32,void*);
+s32 IzCull_ClassifyBox(s32,s32,s32,s32,void*);
+s32 IzCull_ClipPoints(s32,s32,s32,s32,void*);
 s32 saved[3];
 s32 bytes;
 s32 q;
@@ -247,26 +247,26 @@ p=arg0->fC;
 q=(s32)arg1;
 end=p+arg0->f4;
 while(p!=end){
-result=fn_80390EEC(context,q,p->f5C,p->f5A,lbl_8056E420);
+result=IzCull_ClassifyBox(context,q,p->f5C,p->f5A,lbl_8056E420);
 if(result==1){s32 n; n=p->f58+1;p+=n;q+=n*0x30;}
-else if(result==0){n=p->f58+1;bytes=n*sizeof(S8038852C);fn_8038852C(p,(S8038852C *)((u8 *)p+bytes),saved,(s32)arg1);p=(S8038852C *)((u8 *)p+bytes);q+=n*0x30;}
+else if(result==0){n=p->f58+1;bytes=n*sizeof(S8038852C);IzModel_DrawNodeMeshes(p,(S8038852C *)((u8 *)p+bytes),saved,(s32)arg1);p=(S8038852C *)((u8 *)p+bytes);q+=n*0x30;}
 else{
 if(p->f18){
-fn_80390CDC(context,q,p->f1C,p->f18,lbl_8056E420);
-fn_8038852C(p,p+1,saved,(s32)arg1);}
+IzCull_ClipPoints(context,q,p->f1C,p->f18,lbl_8056E420);
+IzModel_DrawNodeMeshes(p,p+1,saved,(s32)arg1);}
 p++;q+=0x30;
 }
 }
 }
 
-void fn_803886F0(S803886F0 *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5) {
-    M2C_UNK fn_8038CCEC();
+void IzModel_DrawMeshEx(S803886F0 *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5) {
+    M2C_UNK IzModel_DrawMeshGroupEx();
 
-    fn_8038CCEC(arg0->f10, arg2, arg3);
+    IzModel_DrawMeshGroupEx(arg0->f10, arg2, arg3);
 }
 
-void fn_80388700(S8038852C *arg0, S8038852C *end, S80388290 *arg2, s32 arg3, s32 arg4) {
-    s32 fn_80392878(s32);
+void IzModel_DrawNodeMeshesEx(S8038852C *arg0, S8038852C *end, S80388290 *arg2, s32 arg3, s32 arg4) {
+    s32 HyIsRenderPass(s32);
     void **obj;
     s32 count;
     u32 i;
@@ -278,21 +278,21 @@ void fn_80388700(S8038852C *arg0, S8038852C *end, S80388290 *arg2, s32 arg3, s32
             slot = arg0->f20;
             obj = (void **)arg2;
             for (i = 0; i < 3; i++) {
-                if (slot[i].a != 0 && fn_80392878(((S803886F0 *)obj[i])->f10) != 0) {
-                    fn_803886F0(obj[i], count, (s32)slot + i * 8, arg3, i, arg4);
+                if (slot[i].a != 0 && HyIsRenderPass(((S803886F0 *)obj[i])->f10) != 0) {
+                    IzModel_DrawMeshEx(obj[i], count, (s32)slot + i * 8, arg3, i, arg4);
                 }
             }
         }
     }
 }
 
-void fn_803887BC(S803885D4 *arg0, void *arg1, void *arg2) {
+void IzModel_DrawNodesEx(S803885D4 *arg0, void *arg1, void *arg2) {
 extern s32 lbl_80570BB0;
 extern s32 lbl_80570C00;
 extern S8038F81C lbl_8056EB40;
 void fn_8039B500(s32*,s32*,s32*);
-s32 fn_80390EEC(s32,s32,s32,s32,void*);
-s32 fn_80390CDC(s32,s32,s32,s32,void*);
+s32 IzCull_ClassifyBox(s32,s32,s32,s32,void*);
+s32 IzCull_ClipPoints(s32,s32,s32,s32,void*);
 
 s32 saved[4];
 s32 bytes;
@@ -308,14 +308,14 @@ else saved[0]=saved[1]=saved[2]=lbl_8056EB40.f4;
 p=arg0->fC; q=(s32)arg1;
 end=p+arg0->f4;
 while(p!=end){
-result=fn_80390EEC(context,q,p->f5C,p->f5A,lbl_8056E420);
+result=IzCull_ClassifyBox(context,q,p->f5C,p->f5A,lbl_8056E420);
 if(result==1){s32 n; n=p->f58+1;p+=n;q+=n*0x30;}
-else if(result==0){n=p->f58+1;bytes=n*sizeof(S8038852C);fn_80388700(p,(S8038852C *)((u8 *)p+bytes),(S80388290 *)saved,(s32)arg1,result);p=(S8038852C *)((u8 *)p+bytes);q+=n*0x30;}
+else if(result==0){n=p->f58+1;bytes=n*sizeof(S8038852C);IzModel_DrawNodeMeshesEx(p,(S8038852C *)((u8 *)p+bytes),(S80388290 *)saved,(s32)arg1,result);p=(S8038852C *)((u8 *)p+bytes);q+=n*0x30;}
 else{
 if(p->f18){
-result=fn_80390CDC(context,q,p->f1C,p->f18,lbl_8056E420);
-if(result==0)fn_80388700(p,p+1,(S80388290 *)saved,(s32)arg1,result);
-else if(result!=1)fn_80388700(p,p+1,(S80388290 *)saved,(s32)arg1,result);
+result=IzCull_ClipPoints(context,q,p->f1C,p->f18,lbl_8056E420);
+if(result==0)IzModel_DrawNodeMeshesEx(p,p+1,(S80388290 *)saved,(s32)arg1,result);
+else if(result!=1)IzModel_DrawNodeMeshesEx(p,p+1,(S80388290 *)saved,(s32)arg1,result);
 }
 p++;q+=0x30;
 }
@@ -323,14 +323,14 @@ p++;q+=0x30;
 }
 
 
-void fn_80388968(void **arg0) {
-void fn_80388C98(void);
-s32 fn_80388CAC(s32);
-void fn_8038E668(u16 *,u16 *,s32);
-void fn_8038E8B8(s32,s32,s32,s32,s32,s32 *);
-void fn_8038D0F4();
-void fn_803885D4(S803885D4 *,void *,void *);
-void fn_803887BC(S803885D4 *,void *,void *);
+void IzModel_DrawCulled(void **arg0) {
+void IzScratch_Reset(void);
+s32 IzScratch_Alloc(s32);
+void IzNodeFlags_Copy(u16 *,u16 *,s32);
+void IzPose_CalcWorldMatrices(s32,s32,s32,s32,s32,s32 *);
+void IzModel_BeginDraw();
+void IzModel_DrawNodes(S803885D4 *,void *,void *);
+void IzModel_DrawNodesEx(S803885D4 *,void *,void *);
 extern s32 lbl_8056E500[];
 extern u8 gIzModelMtx[48];
 extern f32 lbl_8056FB08;
@@ -341,27 +341,27 @@ u16 *idx;
 S803885D4 *p;
 f32 saved;
 p=*arg0;
-fn_80388C98();
+IzScratch_Reset();
 n=p->f4+p->f14;
-buf=(u8*)fn_80388CAC(n*0x60);
+buf=(u8*)IzScratch_Alloc(n*0x60);
 end=buf+n*0x30;
-idx=(u16*)fn_80388CAC(p->f4*2);
-fn_8038E668(idx,p->f8,p->f4);
-fn_8038E8B8((s32)buf,p->f10,((s32)p->fC),(s32)idx,p->f4,(s32*)gIzModelMtx);
+idx=(u16*)IzScratch_Alloc(p->f4*2);
+IzNodeFlags_Copy(idx,p->f8,p->f4);
+IzPose_CalcWorldMatrices((s32)buf,p->f10,((s32)p->fC),(s32)idx,p->f4,(s32*)gIzModelMtx);
 saved=((f32*)lbl_8056E500)[16];
 ((f32*)lbl_8056E500)[16]=lbl_8056FB08;
-((void (*)(void*))fn_8038D0F4)(buf+p->f16*0x30);
-if(p->f0&0x8000) fn_803887BC(p,buf,end);
-else fn_803885D4(p,buf,end);
+((void (*)(void*))IzModel_BeginDraw)(buf+p->f16*0x30);
+if(p->f0&0x8000) IzModel_DrawNodesEx(p,buf,end);
+else IzModel_DrawNodes(p,buf,end);
 ((f32*)lbl_8056E500)[16]=saved;
 }
 
-void fn_80388A78(void **arg0, s32 arg1, s32 arg2) {
-void fn_80388C98(void);
-s32 fn_80388CAC(s32);
-void fn_8038E668(u16*,u16*,s32);
-void fn_8038E8B8(s32,s32,s32,s32,s32,s32*);
-void fn_8038D0F4();
+void IzModel_DrawCulledMtx(void **arg0, s32 arg1, s32 arg2) {
+void IzScratch_Reset(void);
+s32 IzScratch_Alloc(s32);
+void IzNodeFlags_Copy(u16*,u16*,s32);
+void IzPose_CalcWorldMatrices(s32,s32,s32,s32,s32,s32*);
+void IzModel_BeginDraw();
 void IzMtx_Concat(s32,s32,s32);
 extern u8 gIzModelMtx[48];
 extern f32 lbl_8056FB08;
@@ -375,45 +375,45 @@ s32 n;
 u8 *buf;
 s32 idx;
 S803885D4 *p = *arg0;
-fn_80388C98();
+IzScratch_Reset();
 n = p->f4 + p->f14;
-buf = (u8*)fn_80388CAC(n*0x60);
-idx = fn_80388CAC(p->f4*2);
-fn_8038E668((u16*)idx,p->f8,p->f4);
+buf = (u8*)IzScratch_Alloc(n*0x60);
+idx = IzScratch_Alloc(p->f4*2);
+IzNodeFlags_Copy((u16*)idx,p->f8,p->f4);
 scale = ((f32*)lbl_8056E500)[16];
 ((f32*)lbl_8056E500)[16] = lbl_8056FB08;
 end = buf+n*0x30;
 buf2 = buf;
-fn_8038D0F4(gIzModelMtx);
+IzModel_BeginDraw(gIzModelMtx);
 while(arg2>0) {
 IzMtx_Concat((s32)mtx,(s32)gIzModelMtx,arg1);
-fn_8038E8B8((s32)buf2,p->f10,((s32)p->fC),idx,p->f4,mtx);
-if(p->f0&0x8000) fn_803887BC(p,buf2,end);
-else fn_803885D4(p,buf2,end);
+IzPose_CalcWorldMatrices((s32)buf2,p->f10,((s32)p->fC),idx,p->f4,mtx);
+if(p->f0&0x8000) IzModel_DrawNodesEx(p,buf2,end);
+else IzModel_DrawNodes(p,buf2,end);
 arg2--; arg1+=0x30;
 }
 ((f32*)lbl_8056E500)[16] = scale;
 }
 
-void fn_80388C98(void);
+void IzScratch_Reset(void);
 
-s32 fn_80388CAC(s32 arg0);
+s32 IzScratch_Alloc(s32 arg0);
 
-void fn_8038C190(void *arg0, u32 * __restrict arg1, s32 arg2);
+void IzModel_DrawMeshGroup(void *arg0, u32 * __restrict arg1, s32 arg2);
 
-M2C_UNK fn_8038CCEC(s32 arg0, EntryList * __restrict arg1, s32 arg2);
+M2C_UNK IzModel_DrawMeshGroupEx(s32 arg0, EntryList * __restrict arg1, s32 arg2);
 
-void fn_8038D0F4(void *arg0);
+void IzModel_BeginDraw(void *arg0);
 
-void fn_8038E668(u16 *arg0, u16 *arg1, s32 arg2);
+void IzNodeFlags_Copy(u16 *arg0, u16 *arg1, s32 arg2);
 
-void fn_8038E8B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5);
+void IzPose_CalcWorldMatrices(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5);
 
-s32 fn_80390CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+s32 IzCull_ClipPoints(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 
-s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4);
+s32 IzCull_ClassifyBox(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4);
 
-s32 fn_80392878(s32 arg0);
+s32 HyIsRenderPass(s32 arg0);
 
 void IzChunk_Relocate(u8 *arg0, s32 arg1);
 

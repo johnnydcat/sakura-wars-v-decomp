@@ -1,6 +1,6 @@
 /* Functions from 0x8036A04C to 0x8036A5C0, a part of text_80369938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 #include "cls/S8036A1C8.h"
 #include "cls/HyBase.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -16,10 +16,10 @@ typedef struct S8036A1C0 { S8036A1C0_MEMBERS } S8036A1C0;
     u8 p20[0x4]; \
     s32 f24;
 typedef struct S8036A3C8 { S8036A3C8_MEMBERS } S8036A3C8;
-/* Obj80438C60: vtable HyMatrixStack_vtbl (auto/text_8036A04C.c); ctor/dtor HyMatrixStack_dtor; base Obj803DF4E0 */
+/* HyMatrixStack: vtable HyMatrixStack_vtbl (auto/text_8036A04C.c); ctor/dtor HyMatrixStack_dtor; base IzBase */
 #define Obj80438C60_MEMBERS \
     Obj803DF4E0_MEMBERS
-typedef struct Obj80438C60 { Obj80438C60_MEMBERS } Obj80438C60;
+typedef struct HyMatrixStack { Obj80438C60_MEMBERS } HyMatrixStack;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8036A57C_p T_fn_8036A57C_p;
 #define T_fn_8036A57C_p_MEMBERS \
@@ -151,12 +151,12 @@ extern void HyBase_GetSubType();
 extern void HyBase_GetType();
 extern void HyBase_Release();
 void * HyLightMotion_dtor(HyLightMotion *arg0, s32 arg1);
-void fn_8036A168(void);
-void fn_8036A16C(void);
-void * HyMatrixStack_dtor(Obj80438C60 *arg0, s32 arg1);
+void HyLightMotion_Slot0C(void);
+void HyLightMotion_Slot10(void);
+void * HyMatrixStack_dtor(HyMatrixStack *arg0, s32 arg1);
 void *HyLightMotion_vtbl[8] = {
-    0, 0, &HyLightMotion_dtor, &fn_8036A168,
-    &fn_8036A16C, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    0, 0, &HyLightMotion_dtor, &HyLightMotion_Slot0C,
+    &HyLightMotion_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };
 void *HyMatrixStack_vtbl[4] = {
     0, 0, &HyMatrixStack_dtor, 0
@@ -291,9 +291,9 @@ s32 HyErrorMessages[360] = {
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_80570A64;
-extern s32 lbl_80570A68;
+extern s32 gIzAdxOpenCount;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 ;
 ;
@@ -341,7 +341,7 @@ M2C_UNK GnkDelete(void *);
 void *HyLightMotion_ctor(HyLightMotion *arg0, s32 arg1) {
     M2C_UNK HyBase_ctor(void *, s32);
     void HyLightMotion_Init(HyLightMotion *);
-    s32 fn_803882DC(void *, s32);
+    s32 HyLightMotionData_LoadChunk(void *, s32);
     M2C_UNK HyError(s32, s32);
     extern void *HyLightMotion_vtbl[];
 
@@ -351,7 +351,7 @@ void *HyLightMotion_ctor(HyLightMotion *arg0, s32 arg1) {
     if (((s32)arg0->f4) & 0x40000000) {
         return arg0;
     }
-    if (fn_803882DC((u8 *)&arg0->f3C, arg0->f20) == 0) {
+    if (HyLightMotionData_LoadChunk((u8 *)&arg0->f3C, arg0->f20) == 0) {
         arg0->f4 |= 0x40000000;
         HyError(3, 0x4E);
         return arg0;
@@ -362,7 +362,7 @@ void *HyLightMotion_ctor(HyLightMotion *arg0, s32 arg1) {
 }
 
 void *HyLightMotion_dtor(HyLightMotion *arg0, s32 arg1) {
-    M2C_UNK fn_80388408(void *);
+    M2C_UNK HyLightMotionData_Release(void *);
     M2C_UNK HyBase_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
     extern void *HyLightMotion_vtbl[];
@@ -370,7 +370,7 @@ void *HyLightMotion_dtor(HyLightMotion *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = HyLightMotion_vtbl;
         if (((s32)arg0->f4) & 0x20000000) {
-            fn_80388408((s8 *)&arg0->f3C);
+            HyLightMotionData_Release((s8 *)&arg0->f3C);
         }
         HyBase_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -380,22 +380,22 @@ void *HyLightMotion_dtor(HyLightMotion *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8036A168(void) {
+void HyLightMotion_Slot0C(void) {
 
 }
 
-void fn_8036A16C(void) {
+void HyLightMotion_Slot10(void) {
 
 }
 
 void HyLightMotion_Init(HyLightMotion *arg0);
 
 void HyLightMotion_Init(HyLightMotion *arg0) {
-    M2C_UNK fn_803882CC(void *);
+    M2C_UNK HyLightMotionData_Init(void *);
     extern const f32 lbl_805756E8;
 
     arg0->f0 = 0x544D4C48;
-    fn_803882CC((u8 *)&arg0->f3C);
+    HyLightMotionData_Init((u8 *)&arg0->f3C);
     arg0->f4 &= ~0x20000000;
     arg0->f44 = lbl_805756E8;
 }
@@ -439,7 +439,7 @@ EsabPool *HyMatrixStack_ctor(EsabPool *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void *HyMatrixStack_dtor(Obj80438C60 *arg0, s32 arg1) {
+void *HyMatrixStack_dtor(HyMatrixStack *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     void IzFree(s32, s32);
     M2C_UNK IzHeap_Free(s32, s32, s32);

@@ -71,23 +71,23 @@ typedef struct {
 
 typedef const Msg800988B0 *MsgArg988BE0;
 
-Obj800988B0 *fn_800988B0(Obj800988B0 *arg0) {
+Obj800988B0 *MrsTextObj_ctor(Obj800988B0 *arg0) {
     MrsTextObj *self = (MrsTextObj *)arg0;
     M2C_UNK MrsResObject_ctor(void *);
     M2C_UNK GnuTextParts_ctor(s32);
     M2C_UNK GnuTextBuf_ctor(s32, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_800BC1CC(s32, s32);
+    M2C_UNK GnuTextParts_AddBuf(s32, s32);
 
     MrsResObject_ctor(arg0);
     self->f10 = MrsTextObj_vtbl;
     GnuTextParts_ctor((s32) arg0->sub1C);
     GnuTextBuf_ctor((s32) arg0->sub, 1, 1);
     arg0->unk18 = (u8 *)MrsTextObj_CommandTable;
-    fn_800BC1CC((s32) arg0->sub1C, (s32) arg0->sub);
+    GnuTextParts_AddBuf((s32) arg0->sub1C, (s32) arg0->sub);
     return arg0;
 }
 
-s32 fn_8009891C(s32 arg0, s32 arg1) {
+s32 MrsTextObj_dtor(s32 arg0, s32 arg1) {
     M2C_UNK GnkDelete(s32);
     M2C_UNK MrsResObject_dtor(s32, M2C_UNK);
     M2C_UNK GnuTextBuf_dtor(s32, M2C_UNK);
@@ -106,7 +106,7 @@ s32 fn_8009891C(s32 arg0, s32 arg1) {
 s32 MrsTextObj_init(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
     M2C_UNK GnkErrorf(const char *, ...);
     M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
-    M2C_UNK fn_800BC65C(s32, s32, s32);
+    M2C_UNK GnuTextGtpaPrint(s32, s32, s32);
     extern const char lbl_803B8948[];
     T_fn_80098990_unk8 *unk8; S80098990 *obj = (S80098990 *)arg0;
 
@@ -117,17 +117,17 @@ s32 MrsTextObj_init(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
         return 0;
     }
     GnuTextBuf_SetText((s32) arg0->sub, arg0->unk1D0, arg1->fC);
-    fn_800BC65C((s32) arg0->sub, arg0->unk1D0, arg1->fC);
+    GnuTextGtpaPrint((s32) arg0->sub, arg0->unk1D0, arg1->fC);
     obj->f10C = obj->f10C & ~0x8000;
     return 1;
 }
 
 s32 MrsTextObj_put(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
     M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
-    M2C_UNK fn_800BC65C(s32, s32, s32);
+    M2C_UNK GnuTextGtpaPrint(s32, s32, s32);
 
     GnuTextBuf_SetText((s32) arg0->sub, arg0->unk1D0, arg1->unk8);
-    fn_800BC65C((s32) arg0->sub, arg0->unk1D0, arg1->unk8);
+    GnuTextGtpaPrint((s32) arg0->sub, arg0->unk1D0, arg1->unk8);
     return 1;
 }
 
@@ -209,7 +209,7 @@ GnuTextBuf_SetSpeed(arg0->f130,1,x,y);
 return 1;
 }
 
-s32 fn_80098BE0(Obj800988B0 *arg0, MsgArg988BE0 arg1) {
+s32 MrsTextObj_initparam(Obj800988B0 *arg0, MsgArg988BE0 arg1) {
     M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
     GnuTextBuf_SetText((s32)&arg0->sub, arg0->unk1D0, arg1->unk8);
     return 1;
@@ -218,7 +218,7 @@ s32 fn_80098BE0(Obj800988B0 *arg0, MsgArg988BE0 arg1) {
 void MrsResource_ctor(void *, void *, s32);
 void *GnkNewArray(u32);
 void *GnkNew(u32);
-void *fn_800B071C(void *, void *);
+void *GnuGtpa_Init(void *, void *);
 void IzMemCopy(void *, void *, u32);
 void *MrsTextRes_ctor(MrsTextRes *arg0, void *arg1, T_fn_80098C14_arg2 *arg2, s32 arg3) {
     u32 a;
@@ -239,7 +239,7 @@ void *MrsTextRes_ctor(MrsTextRes *arg0, void *arg1, T_fn_80098C14_arg2 *arg2, s3
         IzMemCopy(mem, arg2, size);
         obj = GnkNew(8);
         if (obj != NULL) {
-            obj = fn_800B071C(obj, ((void *)arg0->f38));
+            obj = GnuGtpa_Init(obj, ((void *)arg0->f38));
         }
         arg0->f3C = (s32)(obj);
         arg0->f4 |= 0x20000000;
@@ -277,7 +277,7 @@ s32 MrsTextRes_IsType(M2C_UNK arg0, s32 arg1) {
     return arg1 == 3;
 }
 
-s32 fn_80098DA8(s32 arg0) {
+s32 MrsTextObj_GetParts(s32 arg0) {
     return arg0 + 0x1C;
 }
 
@@ -305,7 +305,7 @@ extern void IzTask_Kill();
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
 __declspec(section ".data") const u32 MrsTextObj_CommandTable[0x32] = { 0x1, (u32)&lbl_80571B10, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_80571B18, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_80571B1C, 0x0, 0x0, 0x0, 0x100, (u32)&lbl_803B8930, 0x0, 0x0, 0x0, 0x101, (u32)&lbl_80571B24, 0x0, 0x0, 0x0, 0x102, (u32)&lbl_80571B2C, 0x0, 0x0, 0x0, 0x103, (u32)&lbl_80571B34, 0x0, 0x0, 0x0, 0x104, (u32)&lbl_80571B3C, 0x0, 0x0, 0x0, 0x105, (u32)&lbl_803B893C, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
 __declspec(section ".data") u32 MrsTextRes_vtbl[0x10] = { 0x0, 0x0, (u32)MrsTextRes_dtor, (u32)IzTask_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsTextRes_IsType, 0x0 };
-__declspec(section ".data") u32 MrsTextObj_vtbl[0x4] = { 0x0, 0x0, (u32)fn_8009891C, (u32)fn_80098DA8 };
+__declspec(section ".data") u32 MrsTextObj_vtbl[0x4] = { 0x0, 0x0, (u32)MrsTextObj_dtor, (u32)MrsTextObj_GetParts };
 static Ptmf_80098DB0 lbl_803EB238 = { 0x0, 0xFFFFFFFF, (u32)MrsTextObj_init };
 static Ptmf_80098DB0 lbl_803EB244 = { 0x0, 0xFFFFFFFF, (u32)MrsTextObj_put };
 static Ptmf_80098DB0 lbl_803EB250 = { 0x0, 0xFFFFFFFF, (u32)MrsTextObj_status };
@@ -314,7 +314,7 @@ static Ptmf_80098DB0 lbl_803EB268 = { 0x0, 0xFFFFFFFF, (u32)MrsTextObj_print };
 static Ptmf_80098DB0 lbl_803EB274 = { 0x0, 0xFFFFFFFF, (u32)MrsTextObj_putall };
 static Ptmf_80098DB0 lbl_803EB280 = { 0x0, 0xFFFFFFFF, (u32)MrsTextObj_clear };
 static Ptmf_80098DB0 lbl_803EB28C = { 0x0, 0xFFFFFFFF, (u32)MrsTextObj_speed };
-static Ptmf_80098DB0 lbl_803EB298 = { 0x0, 0xFFFFFFFF, (u32)fn_80098BE0 };
+static Ptmf_80098DB0 lbl_803EB298 = { 0x0, 0xFFFFFFFF, (u32)MrsTextObj_initparam };
 
 extern const Ptmf_80098DB0 lbl_803C9750;
 

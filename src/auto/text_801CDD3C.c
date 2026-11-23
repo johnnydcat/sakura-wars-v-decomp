@@ -16,7 +16,7 @@ typedef struct S_fn_80197728_801CDD3C { S_fn_80197728_801CDD3C_MEMBERS } S_fn_80
     u8 p0[0x120]; \
     struct S801CDF04_f120 *f120;
 typedef struct S801CDF04 { S801CDF04_MEMBERS } S801CDF04;
-/* S801CE010: first parameter of fn_801CE010 */
+/* S801CE010: first parameter of SlgMtxMakeTransRotY */
 #define S801CE010_MEMBERS \
     u8 p0[0x10]; \
     s32 f10;
@@ -132,7 +132,7 @@ void fn_801CDF04(S801CDF04 *arg0, f32 arg1) {
     }
 }
 
-void fn_801CDF8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+void SlgMtxMakeFromAxes(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     M2C_UNK IzMtx_SetColumn(s32, s32, s32);
     M2C_UNK IzMtx_SetTrans(s32, void *);
 
@@ -142,7 +142,7 @@ void fn_801CDF8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     IzMtx_SetTrans(arg0, arg4);
 }
 
-void fn_801CE010(S801CE010 *arg0, s32 arg1) {
+void SlgMtxMakeTransRotY(S801CE010 *arg0, s32 arg1) {
     M2C_UNK IzMtx_Identity(s32);
     M2C_UNK IzMtx_SetTrans(s32, void *);
     M2C_UNK IzMtx_CopyRotY(s32, s32, s32);
@@ -151,7 +151,7 @@ void fn_801CE010(S801CE010 *arg0, s32 arg1) {
     IzMtx_CopyRotY(arg1, arg1, arg0->f10);
 }
 
-void fn_801CE068(S801CE068 *arg0, s32 arg1) {
+void SlgMtxMakeTransRotScale(S801CE068 *arg0, s32 arg1) {
     M2C_UNK IzMtx_Identity(s32);
     M2C_UNK IzMtx_SetTrans(s32, void *);
     M2C_UNK IzMtx_CopyRotZYX(s32, s32, s32, s32, s32);
@@ -168,14 +168,14 @@ void *fn_801CE0D8(void) {
     return &lbl_803C4CF8;
 }
 
-f32 fn_801CE0E4(f32 farg0, f32 farg1) {
+f32 SlgFMin(f32 farg0, f32 farg1) {
     if (!(farg0 < farg1)) {
         return farg1;
     }
     return farg0;
 }
 
-f32 fn_801CE0F4(f32 farg0, f32 farg1) {
+f32 SlgFMax(f32 farg0, f32 farg1) {
     if (!(farg0 > farg1)) {
         return farg1;
     }

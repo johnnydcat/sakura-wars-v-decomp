@@ -1,17 +1,17 @@
 #ifndef CLS_OBJ80406F80_H
 #define CLS_OBJ80406F80_H
-#include "cls/Obj803DFE00.h"
-#include "cls/Obj80406E20.h"
-#include "cls/Obj80406808.h"
-/* SlgUnitStateBase: vtable SlgUnitStateBase_vtbl (auto/text_801BE204.c); ctor/dtor SlgUnitStateBase_ctor; base Obj803DFE00 */
+#include "cls/GnkTask.h"
+#include "cls/SlgUnit.h"
+#include "cls/SlgFreeCursorUnit.h"
+/* SlgUnitStateBase: vtable SlgUnitStateBase_vtbl (auto/text_801BE204.c); ctor/dtor SlgUnitStateBase_ctor; base GnkTask */
 #define Obj80406F80_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
     u8 p38[0x10]; \
     u32 f48; \
     union { \
-        struct Obj80406808 *f4C; /* the owning actor */ \
-        struct Obj80406E20 *f4C_a; /* the same, as the actor base class */ \
+        struct SlgFreeCursorUnit *f4C; /* the owning actor */ \
+        struct SlgUnit *f4C_a; /* the same, as the actor base class */ \
         struct SlgUnitIwaB *f4C_rec; /* SlgUnitIwaBStateAtkNormal: the record actor */ \
     }; \
     s32 f50; \
@@ -42,7 +42,7 @@ typedef struct SlgUnitDoukokuIStateAtkNormal { Obj803F84EC_MEMBERS } SlgUnitDouk
     void *f34; \
     u8 p38[0x10]; \
     u32 f48; \
-    struct Obj80406E20 *f4C; \
+    struct SlgUnit *f4C; \
     s32 f50; \
     s32 f54; \
     s32 f58; \
@@ -108,9 +108,9 @@ typedef struct Obj804053F0_f6C { Obj804053F0_f6C_MEMBERS } Obj804053F0_f6C;
     union { struct { s16 f7C; s16 f7E; u8 p80[0x8]; }; void *f7C_a[3]; }; \
     union { \
         struct { struct Obj804053F0_f88 *f88; struct Obj804053F0_f8C *f8C; struct Obj804053F0_f90 *f90; }; \
-        struct Obj80406E20 *f88_a[3]; /* the actors */ \
+        struct SlgUnit *f88_a[3]; /* the actors */ \
     }; \
-    union { u8 f94[0xC]; struct Obj803DFE00 *f94_a[3]; /* their scene objects */ }; \
+    union { u8 f94[0xC]; struct GnkTask *f94_a[3]; /* their scene objects */ }; \
     u8 pA0[0x4]; \
     u32 fA4; \
     u8 pA8[0x4]; \
@@ -135,7 +135,7 @@ typedef struct Obj804053F0_f6C { Obj804053F0_f6C_MEMBERS } Obj804053F0_f6C;
     s32 f468; \
     u8 *f46C; \
     u8 p470[0x4]; \
-    f32 f474[4]; /* the actor's V4 at 0x474 (Obj80406E20.f474) */
+    f32 f474[4]; /* the actor's V4 at 0x474 (SlgUnit.f474) */
 typedef struct SlgUnitStateAtkCoop { Obj804053F0_MEMBERS } SlgUnitStateAtkCoop;
 /* SlgUnitStateAtkCooped: vtable SlgUnitStateAtkCooped_vtbl (auto/text_8018C8FC.c); ctor/dtor SlgUnitStateAtkCooped_ctor; base SlgUnitStateBase */
 #define Obj80405448_MEMBERS \
@@ -189,8 +189,8 @@ typedef struct SlgUnitStateAtkSpecial { Obj80405540_MEMBERS } SlgUnitStateAtkSpe
     void *f68; \
     struct SlgFile *f6C; \
     s32 f70; \
-    struct Obj80406808 *f74; \
-    struct Obj80406808 *f78; \
+    struct SlgFreeCursorUnit *f74; \
+    struct SlgFreeCursorUnit *f78; \
     void *f7C; \
     void *f80; \
     s32 f84;
@@ -279,7 +279,7 @@ typedef struct SlgUnitStateLockon { Obj80405B68_MEMBERS } SlgUnitStateLockon;
     void *f34; \
     u8 p38[0x10]; \
     u32 f48; \
-    struct Obj80406E20 *f4C; \
+    struct SlgUnit *f4C; \
     s32 f50; \
     s32 f54; \
     s32 f58; \
@@ -295,7 +295,7 @@ typedef struct SlgUnitStateMyturnStay { Obj80405C20_MEMBERS } SlgUnitStateMyturn
     Obj80406F80_MEMBERS \
     s32 f60; \
     s32 f64; \
-    struct Obj80406808 *f68;
+    struct SlgFreeCursorUnit *f68;
 typedef struct SlgUnitStateProtect { Obj80405C78_MEMBERS } SlgUnitStateProtect;
 /* SlgUnitStateYell: vtable SlgUnitStateYell_vtbl (auto/text_80199F04.cpp); ctor/dtor SlgUnitStateYell_ctor; base SlgUnitStateBase */
 #define Obj80405D80_MEMBERS \
@@ -390,7 +390,7 @@ typedef struct SlgUnitGaranLeftArm2StateDestroy { Obj803F9DB0_MEMBERS } SlgUnitG
 /* SlgUnitGaranLeftArm2StateAtkNormal: vtable SlgUnitGaranLeftArm2StateAtkNormal_vtbl (auto/text_800FE48C.c); ctor/dtor SlgUnitGaranLeftArm2StateAtkNormal_ctor; alloc size 0x94; base SlgUnitStateAtkNormal */
 #define Obj803F9E08_MEMBERS \
     Obj804054A0_MEMBERS \
-    struct Obj80406E20 *f88; /* the unit taken from gSlgWork's unit table */ \
+    struct SlgUnit *f88; /* the unit taken from gSlgWork's unit table */ \
     s32 f8C; \
     f32 f90;
 typedef struct SlgUnitGaranLeftArm2StateAtkNormal { Obj803F9E08_MEMBERS } SlgUnitGaranLeftArm2StateAtkNormal;
@@ -403,7 +403,7 @@ typedef struct SlgUnitGaran1003StateDestroy { Obj803F9F50_MEMBERS } SlgUnitGaran
 /* SlgUnitIwaBStateAtkSpecial: vtable SlgUnitIwaBStateAtkSpecial_vtbl (auto/text_80102CBC.cpp); ctor/dtor SlgUnitIwaBStateAtkSpecial_ctor; alloc size 0xB8; base SlgUnitStateAtkSpecial */
 #define Obj803FA6F0_MEMBERS \
     Obj80405540_MEMBERS \
-    struct Obj80406E20 **fA4; /* the unit table (gSlgWork + 0xBB4), fAC entries */ \
+    struct SlgUnit **fA4; /* the unit table (gSlgWork + 0xBB4), fAC entries */ \
     s32 fA8; \
     u32 fAC; \
     s32 fB0; \
@@ -412,7 +412,7 @@ typedef struct SlgUnitIwaBStateAtkSpecial { Obj803FA6F0_MEMBERS } SlgUnitIwaBSta
 /* SlgUnitIwaBStateAtkNormal: vtable SlgUnitIwaBStateAtkNormal_vtbl (auto/text_80102CBC.cpp); ctor/dtor SlgUnitIwaBStateAtkNormal_ctor; alloc size 0x94; base SlgUnitStateAtkNormal */
 #define Obj803FA778_MEMBERS \
     Obj804054A0_MEMBERS \
-    struct Obj80406E20 **f88; /* the unit table (gSlgWork + 0xBB4), f8C entries */ \
+    struct SlgUnit **f88; /* the unit table (gSlgWork + 0xBB4), f8C entries */ \
     u32 f8C; \
     s32 f90;
 typedef struct SlgUnitIwaBStateAtkNormal { Obj803FA778_MEMBERS } SlgUnitIwaBStateAtkNormal;
@@ -605,7 +605,7 @@ typedef struct SlgUnitUkikumo4003StateDestroy { Obj803FD268_MEMBERS } SlgUnitUki
     void *f34; \
     u8 p38[0x10]; \
     u32 f48; \
-    struct Obj803FD3A0 *f4C; \
+    struct SlgUnitShot *f4C; \
     s32 f50; \
     s32 f54; \
     s32 f58; \
@@ -620,7 +620,7 @@ typedef struct SlgUnitUkikumo4003StateDestroy { Obj803FD268_MEMBERS } SlgUnitUki
     s32 f7C; \
     s32 *f80; \
     s32 f84; \
-    struct Obj80406E20 *f88[5];
+    struct SlgUnit *f88[5];
 typedef struct SlgUnitGeminiStateAtkNormal { Obj803FD720_MEMBERS } SlgUnitGeminiStateAtkNormal;
 /* SlgUnitRikarittaStateAtkSpecial: vtable SlgUnitRikarittaStateAtkSpecial_vtbl (auto/text_8011FEEC.cpp); ctor/dtor SlgUnitRikarittaStateAtkSpecial_ctor; alloc size 0xA8; base SlgUnitStateAtkSpecial */
 #define Obj803FDAB0_MEMBERS \
@@ -630,7 +630,7 @@ typedef struct SlgUnitRikarittaStateAtkSpecial { Obj803FDAB0_MEMBERS } SlgUnitRi
 /* SlgUnitRikarittaStateAtkSpecial2: vtable SlgUnitRikarittaStateAtkSpecial2_vtbl (auto/text_8011FEEC.cpp); ctor/dtor SlgUnitRikarittaStateAtkSpecial2_ctor; alloc size 0xB0; base SlgUnitStateAtkSpecial */
 #define Obj803FDB38_MEMBERS \
     Obj80405540_MEMBERS \
-    struct Obj80406E20 **fA4; /* gSlgWork's unit table, fA8 entries */ \
+    struct SlgUnit **fA4; /* gSlgWork's unit table, fA8 entries */ \
     s32 fA8; \
     s32 fAC;
 typedef struct SlgUnitRikarittaStateAtkSpecial2 { Obj803FDB38_MEMBERS } SlgUnitRikarittaStateAtkSpecial2;
@@ -644,7 +644,7 @@ typedef struct Obj803FDBC0_f88 {
     Obj804054A0_MEMBERS \
     union { \
         struct Obj803FDBC0_f88 *f88; \
-        struct Obj803FD3A0 *f88_a[15]; /* 5 groups of 3 fn_8011A4D4 objects */ \
+        struct SlgUnitShot *f88_a[15]; /* 5 groups of 3 SlgUnitShot_ctor objects */ \
     }; \
     union { \
         s32 fC4[5]; /* per-group start time */ \
@@ -686,7 +686,7 @@ typedef struct SlgUnitSagiittaStateAtkNormal { Obj803FE160_MEMBERS } SlgUnitSagi
 /* SlgUnitTaigaStateAtkNormal: vtable SlgUnitTaigaStateAtkNormal_vtbl (auto/text_80128778.cpp); ctor/dtor SlgUnitTaigaStateAtkNormal_ctor; alloc size 0x88/0xA0; base SlgUnitStateAtkNormal */
 #define Obj803FE440_MEMBERS \
     Obj804054A0_MEMBERS \
-    struct Obj803FD3A0 *f88[5]; /* f88[4] is the fn_8011A4D4 object */ \
+    struct SlgUnitShot *f88[5]; /* f88[4] is the SlgUnitShot_ctor object */ \
     s32 f9C;
 typedef struct SlgUnitTaigaStateAtkNormal { Obj803FE440_MEMBERS } SlgUnitTaigaStateAtkNormal;
 /* SlgUnitChar10009StateAtkNormal: vtable SlgUnitChar10009StateAtkNormal_vtbl (auto/text_8012C514.cpp); ctor/dtor SlgUnitChar10009StateAtkNormal_ctor; alloc size 0x60/0x7C/0xBC; base SlgUnitStateAtkNormal */
@@ -712,7 +712,7 @@ typedef struct SlgUnitChar10009StateAtkNormal { Obj803FE9E4_MEMBERS } SlgUnitCha
     s32 f70; \
     f32 f74;
 typedef struct SlgUnitChar10009StateLockon { Obj803FEA40_MEMBERS } SlgUnitChar10009StateLockon;
-/* Obj803FF070: vtable SlgUnitChar10002StateAtkNormal_vtbl (auto/text_801300FC.c); ctor/dtor SlgUnitChar10002StateAtkNormal_ctor; alloc size 0xAC; base SlgUnitStateAtkNormal */
+/* SlgUnitChar10002StateAtkNormal: vtable SlgUnitChar10002StateAtkNormal_vtbl (auto/text_801300FC.c); ctor/dtor SlgUnitChar10002StateAtkNormal_ctor; alloc size 0xAC; base SlgUnitStateAtkNormal */
 #define Obj803FF070_MEMBERS \
     Obj804054A0_MEMBERS \
     f32 f88; \
@@ -726,7 +726,7 @@ typedef struct SlgUnitChar10009StateLockon { Obj803FEA40_MEMBERS } SlgUnitChar10
     f32 fA8; \
     u8 pAC[0x2C]; \
     s32 fD8;
-typedef struct Obj803FF070 { Obj803FF070_MEMBERS } Obj803FF070;
+typedef struct SlgUnitChar10002StateAtkNormal { Obj803FF070_MEMBERS } SlgUnitChar10002StateAtkNormal;
 /* SlgUnitChar10001StateAtkNormal: vtable SlgUnitChar10001StateAtkNormal_vtbl (auto/text_80132168.cpp); ctor/dtor SlgUnitChar10001StateAtkNormal_ctor; alloc size 0xAC; base SlgUnitStateAtkNormal */
 #define Obj803FF3A0_MEMBERS \
     Obj804054A0_MEMBERS \

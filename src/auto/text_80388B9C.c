@@ -17,12 +17,12 @@ struct T_fn_80388BA4_temp_r4 { T_fn_80388BA4_temp_r4_MEMBERS };
     s32 f4;
 struct T_fn_80388BCC_temp_r4 { T_fn_80388BCC_temp_r4_MEMBERS };
 
-void fn_80388B9C(s32 arg0) {
-    extern s32 lbl_80570AE8;
-    lbl_80570AE8 = arg0;
+void IzModel_SetNodeCallback(s32 arg0) {
+    extern s32 gIzNodeCallback;
+    gIzNodeCallback = arg0;
 }
 
-s32 fn_80388BA4(s32 **arg0, s32 arg1, s32 arg2) {
+s32 IzModel_EnableNodeCallback(s32 **arg0, s32 arg1, s32 arg2) {
     T_fn_80388BA4_temp_r4 *temp_r4;
 
     temp_r4 = (T_fn_80388BA4_temp_r4 *)((u8 *) ((Vfn_80388BCC_0 *)(*arg0))->fC + arg1 * 0x60);
@@ -31,7 +31,7 @@ s32 fn_80388BA4(s32 **arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-s32 fn_80388BCC(s32 **arg0, s32 arg1) {
+s32 IzModel_DisableNodeCallback(s32 **arg0, s32 arg1) {
     T_fn_80388BCC_temp_r4 *temp_r4;
 
     temp_r4 = (T_fn_80388BCC_temp_r4 *)((u8 *) ((Vfn_80388BCC_0 *)(*arg0))->fC + arg1 * 0x60);
@@ -39,79 +39,79 @@ s32 fn_80388BCC(s32 **arg0, s32 arg1) {
     return 1;
 }
 
-void fn_80388BF0(s32 arg0, u32 arg1) {
+void IzScratch_Init(s32 arg0, u32 arg1) {
     M2C_UNK memset(M2C_UNK, s32, M2C_UNK);
-    s32 fn_803AA9C0(void);
-    extern s32 lbl_8056D5F0[];
+    s32 IzVu_GetWorkSize(void);
+    extern s32 gIzScratch[];
     s32 temp_r3;
     u32 temp_r7;
 
-    memset((M2C_UNK) lbl_8056D5F0, 0, 0x30);
-    lbl_8056D5F0[11] = arg1;
-    temp_r3 = fn_803AA9C0();
+    memset((M2C_UNK) gIzScratch, 0, 0x30);
+    gIzScratch[11] = arg1;
+    temp_r3 = IzVu_GetWorkSize();
     temp_r7 = arg1 - temp_r3;
-    lbl_8056D5F0[9] = temp_r3;
-    lbl_8056D5F0[8] = arg0;
-    lbl_8056D5F0[2] = temp_r7 >> 1;
-    lbl_8056D5F0[1] = arg0 + temp_r3;
-    lbl_8056D5F0[5] = 0;
-    temp_r7 -= lbl_8056D5F0[2];
-    lbl_8056D5F0[4] = temp_r7;
-    lbl_8056D5F0[3] = lbl_8056D5F0[1] + lbl_8056D5F0[2];
-    lbl_8056D5F0[6] = lbl_8056D5F0[1];
-    lbl_8056D5F0[7] = lbl_8056D5F0[3];
+    gIzScratch[9] = temp_r3;
+    gIzScratch[8] = arg0;
+    gIzScratch[2] = temp_r7 >> 1;
+    gIzScratch[1] = arg0 + temp_r3;
+    gIzScratch[5] = 0;
+    temp_r7 -= gIzScratch[2];
+    gIzScratch[4] = temp_r7;
+    gIzScratch[3] = gIzScratch[1] + gIzScratch[2];
+    gIzScratch[6] = gIzScratch[1];
+    gIzScratch[7] = gIzScratch[3];
 }
 
-s32 fn_80388C88(void) {
-    extern s32 lbl_8056D5F0[];
-    return lbl_8056D5F0[8];
+s32 IzScratch_GetBase(void) {
+    extern s32 gIzScratch[];
+    return gIzScratch[8];
 }
 
-void fn_80388C98(void) {
-    extern s32 lbl_8056D5F0[];
-    lbl_8056D5F0[0] = lbl_8056D5F0[1];
+void IzScratch_Reset(void) {
+    extern s32 gIzScratch[];
+    gIzScratch[0] = gIzScratch[1];
 }
 
-s32 fn_80388CAC(s32 arg0) {
-    extern s32 lbl_8056D5F0[];
+s32 IzScratch_Alloc(s32 arg0) {
+    extern s32 gIzScratch[];
     s32 old;
 
-    old = lbl_8056D5F0[0];
-    lbl_8056D5F0[0] = old + ((arg0 + 0x1F) & ~0x1F);
+    old = gIzScratch[0];
+    gIzScratch[0] = old + ((arg0 + 0x1F) & ~0x1F);
     return old;
 }
 
-void fn_80388CC8(void) {
-    extern s32 lbl_8056D5F0[];
-    lbl_8056D5F0[10] = lbl_8056D5F0[0];
+void IzScratch_Mark(void) {
+    extern s32 gIzScratch[];
+    gIzScratch[10] = gIzScratch[0];
 }
 
-s32 fn_803AA9C0(void);
+s32 IzVu_GetWorkSize(void);
 
-void fn_80388CDC(void) {
-    extern s32 lbl_8056D5F0[];
-    lbl_8056D5F0[0] = lbl_8056D5F0[10];
+void IzScratch_Restore(void) {
+    extern s32 gIzScratch[];
+    gIzScratch[0] = gIzScratch[10];
 }
 
-s32 fn_80388CF0(s32 arg0) {
-    extern s32 lbl_8056D5F0[];
+s32 IzScratch_AllocRing(s32 arg0) {
+    extern s32 gIzScratch[];
     s32 temp_r3;
     s32 temp_r6;
 
     temp_r6 = arg0 + 0x1F;
     temp_r6 &= ~0x1F;
-    if ((u32) (lbl_8056D5F0[5] + temp_r6) > (u32) lbl_8056D5F0[4]) {
-        lbl_8056D5F0[5] = 0;
+    if ((u32) (gIzScratch[5] + temp_r6) > (u32) gIzScratch[4]) {
+        gIzScratch[5] = 0;
     }
-    temp_r3 = lbl_8056D5F0[3] + lbl_8056D5F0[5];
-    lbl_8056D5F0[5] += temp_r6;
+    temp_r3 = gIzScratch[3] + gIzScratch[5];
+    gIzScratch[5] += temp_r6;
     return temp_r3;
 }
 
-void fn_80388D3C(s32 arg0) {
-    s32 fn_80388CAC(M2C_UNK);
+void IzScratch_BuildDList(s32 arg0) {
+    s32 IzScratch_Alloc(M2C_UNK);
     M2C_UNK IzDList_BuildIndexed(s32, s32, M2C_UNK);
-    IzDList_BuildIndexed(arg0, fn_80388CAC(0), 0x100000);
+    IzDList_BuildIndexed(arg0, IzScratch_Alloc(0), 0x100000);
 }
 
 s32 IzDList_BuildIndexed(s32 arg0, s32 arg1, s32 arg2);
@@ -120,6 +120,6 @@ u8 IzTaskSystem_vtbl[];
 u8 IzBase_vtbl[];
 
 #pragma force_active on
-s32 lbl_80570AE8 = 0;  /* 0x80570AE8 */
+s32 gIzNodeCallback = 0;  /* 0x80570AE8 */
 
-s32 lbl_8056D5F0[12] = {0};  /* 0x8056D5F0 */
+s32 gIzScratch[12] = {0};  /* 0x8056D5F0 */

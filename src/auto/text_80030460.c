@@ -48,7 +48,7 @@ extern void *AbkAction202_vtbl[16];
 
 s32 IzFtoU();
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -104,7 +104,7 @@ M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4)
 
 void AbkAction_AddParam(void);
 
-f32 fn_800233F0(s32 arg0);
+f32 AbkGetRandom(s32 arg0);
 
 /* Restore the surrounding C compilation state. */
 
@@ -148,24 +148,24 @@ s32 AbkAction202_GetType(void) {
 }
 
 void AbkAction202_CalcEnter(AbkAction202 *arg0) {
-    void fn_80030700(AbkAction202 *);
+    void AbkAction202_LoadKey(AbkAction202 *);
     u32 raw;
 
     raw = arg0->f2C->f20;
     if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 3) {
-        fn_80030700(arg0);
+        AbkAction202_LoadKey(arg0);
     }
     arg0->f0 |= 0x10000000;
 }
 
 void AbkAction202_CalcUpdate(AbkAction202 *arg0, f32 farg0) {
-    void fn_80030700(AbkAction202 *);
+    void AbkAction202_LoadKey(AbkAction202 *);
     
     u32 raw;
 
     raw = arg0->f2C->f20;
     if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 3 && 0.0f != farg0) {
-        fn_80030700(arg0);
+        AbkAction202_LoadKey(arg0);
     }
 }
 
@@ -197,10 +197,10 @@ void AbkAction202_CalcPost(AbkAction202 *arg0) {
     }
 }
 
-void fn_80030700(AbkAction202 *arg0);
-void fn_80030700(AbkAction202 *arg0) {
+void AbkAction202_LoadKey(AbkAction202 *arg0);
+void AbkAction202_LoadKey(AbkAction202 *arg0) {
     f32 AbkAction_GetLocalTime(void *);
-    f32 fn_800308DC(AbkAction202 *, s32, f32, f32);
+    f32 AbkAction202_RandRange(AbkAction202 *, s32, f32, f32);
     s32 IzFtoU();
     T_Obj803E57E0_28 *obj;
     Obj803E57E0_f24 *other;
@@ -232,12 +232,12 @@ void fn_80030700(AbkAction202 *arg0) {
         off = converted + base;
         break;
     }
-    SetColorRaw_800312B0(arg0, fn_800308DC(arg0, off, SwapF32p_8004747C(&arg0->f2C->f0), SwapF32p_8004747C(&arg0->f2C->f4)), fn_800308DC(arg0, off + 1, SwapF32p_8004747C(&arg0->f2C->f8), SwapF32p_8004747C(&arg0->f2C->fC)), fn_800308DC(arg0, off + 2, SwapF32p_8004747C(&arg0->f2C->f10), SwapF32p_8004747C(&arg0->f2C->f14)), fn_800308DC(arg0, off + 3, SwapF32p_8004747C(&arg0->f2C->f18), SwapF32p_8004747C(&arg0->f2C->f1C)));
+    SetColorRaw_800312B0(arg0, AbkAction202_RandRange(arg0, off, SwapF32p_8004747C(&arg0->f2C->f0), SwapF32p_8004747C(&arg0->f2C->f4)), AbkAction202_RandRange(arg0, off + 1, SwapF32p_8004747C(&arg0->f2C->f8), SwapF32p_8004747C(&arg0->f2C->fC)), AbkAction202_RandRange(arg0, off + 2, SwapF32p_8004747C(&arg0->f2C->f10), SwapF32p_8004747C(&arg0->f2C->f14)), AbkAction202_RandRange(arg0, off + 3, SwapF32p_8004747C(&arg0->f2C->f18), SwapF32p_8004747C(&arg0->f2C->f1C)));
 }
 
-f32 fn_800308DC(AbkAction202 *arg0, s32 arg1, f32 farg0, f32 farg1);
-f32 fn_800308DC(AbkAction202 *arg0, s32 arg1, f32 farg0, f32 farg1) {
-    f32 fn_800233F0(s32);
+f32 AbkAction202_RandRange(AbkAction202 *arg0, s32 arg1, f32 farg0, f32 farg1);
+f32 AbkAction202_RandRange(AbkAction202 *arg0, s32 arg1, f32 farg0, f32 farg1) {
+    f32 AbkGetRandom(s32);
     f32 IzFRand(f32);
     T_Obj803E57E0_2C *obj;
     u32 raw;
@@ -251,7 +251,7 @@ f32 fn_800308DC(AbkAction202 *arg0, s32 arg1, f32 farg0, f32 farg1) {
     switch (type) {
     case 0:
     case 1:
-        return farg0 + diff * fn_800233F0(arg1);
+        return farg0 + diff * AbkGetRandom(arg1);
     case 2:
     case 3:
         return farg0 + IzFRand(diff);

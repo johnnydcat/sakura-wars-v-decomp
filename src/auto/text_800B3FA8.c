@@ -1,7 +1,7 @@
 /* Functions from 0x800B3FA8 to 0x800B49B4, a part of text_800B3900.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EC3F8.h"
-#include "cls/Obj803EC338.h"
+#include "cls/GnuMdlInfo.h"
+#include "cls/GnuCameraCtrl.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_800B4718_arg0 T_fn_800B4718_arg0;
@@ -9,7 +9,7 @@ typedef struct T_fn_800B4718_arg0 T_fn_800B4718_arg0;
     f32 f0;
 struct T_fn_800B4718_arg0 { T_fn_800B4718_arg0_MEMBERS };
 
-extern void *lbl_803EC3F8[];
+extern void *GnuMdlInfo_vtbl[];
 
 static inline u32 Swap32_B071C(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
 
@@ -33,12 +33,12 @@ M2C_UNK GnkDelete(void *);
 
 M2C_UNK IzMemCopy(s32,s32,s32);
 
-void fn_800B3FA8(Obj803EC3F8 *arg0) {
+void GnuMdlInfo_ctor(GnuMdlInfo *arg0) {
 
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = lbl_803EC3F8;
+    arg0->f10 = GnuMdlInfo_vtbl;
     arg0->f0 = 0x4C444D47;
     arg0->f14 = 0;
     arg0->f18 = 0;
@@ -47,15 +47,15 @@ void fn_800B3FA8(Obj803EC3F8 *arg0) {
     arg0->f24 = 0;
 }
 
-void *fn_800B3FE8(Obj803EC3F8 *arg0, s32 arg1) {
-    void fn_800B4350(Obj803EC3F8 *);
+void *GnuMdlInfo_dtor(GnuMdlInfo *arg0, s32 arg1) {
+    void GnuMdlInfo_Release(GnuMdlInfo *);
     M2C_UNK GnkDelete(void *);
 
     extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803EC3F8;
-        fn_800B4350(arg0);
+        arg0->f10 = GnuMdlInfo_vtbl;
+        GnuMdlInfo_Release(arg0);
         if (arg0 != NULL) {
             arg0->f10 = (void *)IzBase_vtbl;
             arg0->f0 = 0x44414544;
@@ -67,14 +67,14 @@ void *fn_800B3FE8(Obj803EC3F8 *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_800B4068(Obj803EC3F8 *arg0, Obj803EC3F8_f14 *arg1) {
+s32 GnuMdlInfo_Load(GnuMdlInfo *arg0, GnuMdlInfo_f14 *arg1) {
     s32 GnkNewArray(s32);
     M2C_UNK IzMemCopy(s32, s32, s32);
-    void fn_800B4350(Obj803EC3F8 *);
+    void GnuMdlInfo_Release(GnuMdlInfo *);
     u32 off;
-    Obj803EC3F8_f14 *p;
-    Obj803EC3F8_f18 *v;
-    Obj803EC3F8_entry *base;
+    GnuMdlInfo_f14 *p;
+    GnuMdlInfo_f18 *v;
+    GnuMdlInfo_entry *base;
     u8 *end;
     u32 i;
     u32 j;
@@ -89,7 +89,7 @@ s32 fn_800B4068(Obj803EC3F8 *arg0, Obj803EC3F8_f14 *arg1) {
     u8 *t1;
     u8 *t2;
     u8 *e;
-    Obj803EC3F8_item *rec;
+    GnuMdlInfo_item *rec;
 
     if (arg1 == 0) {
         return 0;
@@ -102,22 +102,22 @@ s32 fn_800B4068(Obj803EC3F8 *arg0, Obj803EC3F8_f14 *arg1) {
     IzMemCopy((s32) arg0->f14, (s32) arg1, size);
     p = arg0->f14;
     hdr = p->f8;
-    v = (Obj803EC3F8_f18 *)((u8 *) p + Swap32_B071C(hdr));
+    v = (GnuMdlInfo_f18 *)((u8 *) p + Swap32_B071C(hdr));
     arg0->f18 = v;
     t1 = ((u8 *)v) + 0x10;
     v->f0 = t1;
     t2 = t1 + arg0->f18->fC * 4;
     arg0->f18->f4 = t2;
-    base = (Obj803EC3F8_entry *)(t2 + arg0->f18->fC * 4);
+    base = (GnuMdlInfo_entry *)(t2 + arg0->f18->fC * 4);
     sp1C = arg0->f18->f8;
     arg0->f18->f8 = __lwbrx(&sp1C, 0);
     for (i = 0; i < arg0->f18->fC; i++) {
         ((void **) arg0->f18->f0)[i] = base;
-        base = (Obj803EC3F8_entry *)((u8 *)base + 0x20);
+        base = (GnuMdlInfo_entry *)((u8 *)base + 0x20);
     }
     for (i = 0; i < arg0->f18->fC; i++) {
         ((void **) arg0->f18->f4)[i] = base;
-        base = (Obj803EC3F8_entry *)((u8 *)base + 0x20);
+        base = (GnuMdlInfo_entry *)((u8 *)base + 0x20);
     }
     if (arg0->f18->fC != 0) {
         arg0->f20 = (s32 *)GnkNewArray(arg0->f18->fC * 4);
@@ -135,33 +135,33 @@ s32 fn_800B4068(Obj803EC3F8 *arg0, Obj803EC3F8_f14 *arg1) {
         if (base->f8 != 0) {
             u32 k;
 
-            base->f0 = (Obj803EC3F8_item *)end;
+            base->f0 = (GnuMdlInfo_item *)end;
             for (k = 0, off = 0; k < base->f8; off += 0x28, k++) {
-                rec = (Obj803EC3F8_item *)((u8 *) base->f0 + off);
+                rec = (GnuMdlInfo_item *)((u8 *) base->f0 + off);
                 sp18 = rec->f10;
                 rec->f10 = __lwbrx(&sp18, 0);
-                rec = (Obj803EC3F8_item *)((u8 *) base->f0 + off);
+                rec = (GnuMdlInfo_item *)((u8 *) base->f0 + off);
                 sp14 = rec->f14;
                 rec->f14 = __lwbrx(&sp14, 0);
-                rec = (Obj803EC3F8_item *)((u8 *) base->f0 + off);
+                rec = (GnuMdlInfo_item *)((u8 *) base->f0 + off);
                 sp10 = rec->f18;
                 rec->f18 = __lwbrx(&sp10, 0);
-                rec = (Obj803EC3F8_item *)((u8 *) base->f0 + off);
+                rec = (GnuMdlInfo_item *)((u8 *) base->f0 + off);
                 spC = rec->f1C;
                 rec->f1C = __lwbrx(&spC, 0);
             }
             end += base->f8 * 0x28;
         }
         if (base->f9 != 0) {
-            base->f4_p = (Obj803EC3F8_rec *)end;
+            base->f4_p = (GnuMdlInfo_rec *)end;
             for (j = 0, off = 0; j < base->f9; off += 0xC, j++) {
                 e = (u8 *) base->f4_p + off;
                 {
-                Obj803EC3F8_rec *vObj803EC3F8_rec = (Obj803EC3F8_rec *)e;
+                GnuMdlInfo_rec *vObj803EC3F8_rec = (GnuMdlInfo_rec *)e;
                 sp8 = vObj803EC3F8_rec->f4;
                 }
                 {
-                Obj803EC3F8_rec *vObj803EC3F8_rec2 = (Obj803EC3F8_rec *)e;
+                GnuMdlInfo_rec *vObj803EC3F8_rec2 = (GnuMdlInfo_rec *)e;
                 vObj803EC3F8_rec2->f4 = __lwbrx(&sp8, 0);
                 }
             }
@@ -171,13 +171,13 @@ s32 fn_800B4068(Obj803EC3F8 *arg0, Obj803EC3F8_f14 *arg1) {
     }
     return 1;
 fail:
-    fn_800B4350(arg0);
+    GnuMdlInfo_Release(arg0);
     return 0;
 }
 
-void fn_800B4350(Obj803EC3F8 *arg0);
+void GnuMdlInfo_Release(GnuMdlInfo *arg0);
 
-void fn_800B4350(Obj803EC3F8 *arg0) {
+void GnuMdlInfo_Release(GnuMdlInfo *arg0) {
     M2C_UNK GnkDeleteArray(s32);
     s32 temp_r0;
 
@@ -200,12 +200,12 @@ void fn_800B4350(Obj803EC3F8 *arg0) {
     arg0->f18 = 0;
 }
 
-void fn_800B43DC(Obj803EC3F8 *arg0, u8 arg1, Obj803EC338 *arg2) {
+void GnuMdlInfo_AttachGro3(GnuMdlInfo *arg0, u8 arg1, GnuCameraCtrl *arg2) {
     u32 i;
-    Obj803EC3F8_entry *grp;
+    GnuMdlInfo_entry *grp;
     u32 j;
     s8 idx;
-    Obj803EC3F8_item *e;
+    GnuMdlInfo_item *e;
     s32 *tbl;
     s32 v;
 
@@ -239,16 +239,16 @@ void fn_800B43DC(Obj803EC3F8 *arg0, u8 arg1, Obj803EC338 *arg2) {
     arg0->f24[arg1] = arg2;
 }
 
-void fn_800B4568(Obj803EC3F8 *arg0, u32 arg1) {
+void GnuMdlInfo_DetachGro3(GnuMdlInfo *arg0, u32 arg1) {
     u32 i;
-    Obj803EC3F8_entry *g;
+    GnuMdlInfo_entry *g;
     u32 j;
 
     for (i = 0; i < arg0->f18->f8; i++) {
         g = &arg0->f1C[i];
 
         for (j = 0; j < g->f8; j++) {
-            Obj803EC3F8_item *e = &g->f0[j];
+            GnuMdlInfo_item *e = &g->f0[j];
 
             if (arg1 == e->f20) {
                 e->f0 = 0;
@@ -267,9 +267,9 @@ void fn_800B4568(Obj803EC3F8 *arg0, u32 arg1) {
     arg0->f24[(u8) arg1] = 0;
 }
 
-void fn_800B4614(Obj803EC3F8 *arg0, u32 arg1, s32 arg2) {
+void GnuMdlInfo_AttachData(GnuMdlInfo *arg0, u32 arg1, s32 arg2) {
     u32 i;
-    Obj803EC3F8_entry *g;
+    GnuMdlInfo_entry *g;
     u32 j;
 
     if (arg2 == 0) {
@@ -279,7 +279,7 @@ void fn_800B4614(Obj803EC3F8 *arg0, u32 arg1, s32 arg2) {
         g = &arg0->f1C[i];
 
         for (j = 0; j < g->f9; j++) {
-            Obj803EC3F8_rec *e = &g->f4_p[j];
+            GnuMdlInfo_rec *e = &g->f4_p[j];
 
             if (arg1 == e->f8 && e->f9 >= 0) {
                 e->f0 = arg2;
@@ -289,16 +289,16 @@ void fn_800B4614(Obj803EC3F8 *arg0, u32 arg1, s32 arg2) {
     arg0->f20[(u8) arg1] = arg2;
 }
 
-void fn_800B469C(Obj803EC3F8 *arg0, u32 arg1) {
+void GnuMdlInfo_DetachData(GnuMdlInfo *arg0, u32 arg1) {
     u32 i;
-    Obj803EC3F8_entry *g;
+    GnuMdlInfo_entry *g;
     u32 j;
 
     for (i = 0; i < arg0->f18->f8; i++) {
         g = &arg0->f1C[i];
 
         for (j = 0; j < g->f9; j++) {
-            Obj803EC3F8_rec *e = &g->f4_p[j];
+            GnuMdlInfo_rec *e = &g->f4_p[j];
 
             if (arg1 == e->f8) {
                 e->f0 = 0;
@@ -308,7 +308,7 @@ void fn_800B469C(Obj803EC3F8 *arg0, u32 arg1) {
     arg0->f20[(u8) arg1] = 0;
 }
 
-s32 GnuValue_GetInt(Obj803EC3F8 *arg0) {
+s32 GnuValue_GetInt(GnuMdlInfo *arg0) {
     T_fn_800B4718_arg0 *self = (T_fn_800B4718_arg0 *)arg0;
     s32 IzFtoI(f32);
     s32 atoi(s32);
@@ -325,7 +325,7 @@ s32 GnuValue_GetInt(Obj803EC3F8 *arg0) {
     }
 }
 
-f32 GnuValue_GetFloat(Obj803EC3F8 *arg0) {
+f32 GnuValue_GetFloat(GnuMdlInfo *arg0) {
     T_fn_800B4718_arg0 *self = (T_fn_800B4718_arg0 *)arg0;
     f64 atof(s32);
     f32 IzItoF(s32);
@@ -343,17 +343,17 @@ f32 GnuValue_GetFloat(Obj803EC3F8 *arg0) {
     }
 }
 
-s32 fn_800B47BC(Obj803EC3F8 *arg0) {
+s32 GnuValue_GetString(GnuMdlInfo *arg0) {
     if (arg0->f4 == 3) {
         return arg0->f0;
     }
     return 0;
 }
 
-s32 GnuValue_Equals(Obj803EC3F8 *arg0, Obj803EC3F8 *arg1) {
-    s32 GnuValue_GetInt(Obj803EC3F8 *);
-    f32 GnuValue_GetFloat(Obj803EC3F8 *);
-    s32 fn_800B47BC(Obj803EC3F8 *);
+s32 GnuValue_Equals(GnuMdlInfo *arg0, GnuMdlInfo *arg1) {
+    s32 GnuValue_GetInt(GnuMdlInfo *);
+    f32 GnuValue_GetFloat(GnuMdlInfo *);
+    s32 GnuValue_GetString(GnuMdlInfo *);
     s32 strcmp(void *, void *);
     f32 temp_f31;
     f32 temp_f1;
@@ -366,7 +366,7 @@ s32 GnuValue_Equals(Obj803EC3F8 *arg0, Obj803EC3F8 *arg1) {
         return temp_f1 == temp_f31;
     }
     if (arg0->f4 == 3 && arg1->f4 == 3) {
-        return strcmp((void *) arg0->f0, (void *) fn_800B47BC(arg1)) == 0;
+        return strcmp((void *) arg0->f0, (void *) GnuValue_GetString(arg1)) == 0;
     }
     if (arg0->f4 != 0) {
         temp_r31 = GnuValue_GetInt(arg1);
@@ -376,36 +376,36 @@ s32 GnuValue_Equals(Obj803EC3F8 *arg0, Obj803EC3F8 *arg1) {
     return 0;
 }
 
-s32 fn_800B48AC(void) {
+s32 GnuValue_NotEquals(void) {
     s32 GnuValue_Equals();
     return GnuValue_Equals() == 0;
 }
 
-void *fn_800B48D4(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 arg1) {
-    s32 GnuValue_GetInt(Obj803EC3F8 *);
-    f32 GnuValue_GetFloat(Obj803EC3F8 *);
+void *GnuValue_Add(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 arg1) {
+    s32 GnuValue_GetInt(GnuMdlInfo *);
+    f32 GnuValue_GetFloat(GnuMdlInfo *);
 
     if (arg0->type == 2) {
-        arg0->v.f += GnuValue_GetFloat((Obj803EC3F8 *)arg1);
+        arg0->v.f += GnuValue_GetFloat((GnuMdlInfo *)arg1);
         return arg0;
     }
     if (arg0->type == 1) {
-        arg0->v.i += GnuValue_GetInt((Obj803EC3F8 *)arg1);
+        arg0->v.i += GnuValue_GetInt((GnuMdlInfo *)arg1);
         return arg0;
     }
     return arg0;
 }
 
-void *fn_800B4944(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 arg1) {
-    s32 GnuValue_GetInt(Obj803EC3F8 *);
-    f32 GnuValue_GetFloat(Obj803EC3F8 *);
+void *GnuValue_Sub(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 arg1) {
+    s32 GnuValue_GetInt(GnuMdlInfo *);
+    f32 GnuValue_GetFloat(GnuMdlInfo *);
 
     if (arg0->type == 2) {
-        arg0->v.f -= GnuValue_GetFloat((Obj803EC3F8 *)arg1);
+        arg0->v.f -= GnuValue_GetFloat((GnuMdlInfo *)arg1);
         return arg0;
     }
     if (arg0->type == 1) {
-        arg0->v.i -= GnuValue_GetInt((Obj803EC3F8 *)arg1);
+        arg0->v.i -= GnuValue_GetInt((GnuMdlInfo *)arg1);
         return arg0;
     }
     return arg0;
@@ -416,8 +416,8 @@ void * GnuKeyFrame_ctor(struct { void *vt; f32 unk4; s32 unk8; s32 unkC; s32 unk
 u8 GnuMovie_vtbl[];
 
 /* .data 803EC3F8-803EC408 */
-void *lbl_803EC3F8[4] = {
-    0, 0, &fn_800B3FE8, 0
+void *GnuMdlInfo_vtbl[4] = {
+    0, 0, &GnuMdlInfo_dtor, 0
 };
 
 /* .sdata2 80571DC8-80571DD0 */

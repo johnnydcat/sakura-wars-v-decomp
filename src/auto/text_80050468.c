@@ -1,11 +1,11 @@
 /* Functions from 0x80050468 to 0x80050900, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
+#include "cls/AbkAction.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 extern void *AbkAction603_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -60,7 +60,7 @@ void AbkAction_AddParam(void);
 
 void *AbkAction603_ctor(AbkAction603 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     s32 IzHeap_Alloc(s32, s32, s32);
-    extern s32 lbl_8056FDA0;
+    extern s32 gAbkWorkHeap;
 
     s32 count;
     s32 i;
@@ -72,7 +72,7 @@ void *AbkAction603_ctor(AbkAction603 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
     arg0->f30 = count;
     arg0->f40 = 0;
     if (count != 0) {
-        s32 p = IzHeap_Alloc(lbl_8056FDA0, count * 4, 0);
+        s32 p = IzHeap_Alloc(gAbkWorkHeap, count * 4, 0);
         arg0->f40 = (s32 *)p;
         if (p != 0) {
             for (i = 0; i < arg0->f30; i++)
@@ -91,7 +91,7 @@ void *AbkAction603_dtor(AbkAction603 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f4 = AbkAction603_vtbl;
         if (arg0->f40 != 0) {
-            IzHeap_Free(lbl_8056FDA0, (s32)arg0->f40, 0);
+            IzHeap_Free(gAbkWorkHeap, (s32)arg0->f40, 0);
         }
         AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {

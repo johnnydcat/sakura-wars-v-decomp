@@ -36,7 +36,7 @@ void IzVec_Scale(void*,void*,f32);
 
 f32 IzUtoF(u32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();

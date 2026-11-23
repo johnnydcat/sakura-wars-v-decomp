@@ -4,7 +4,7 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* T8037860C_arg1: object behind fn_8037860C:arg1, fn_803788CC:p1, fn_80378D00:arg1 (inferred from its accesses, s51) */
+/* T8037860C_arg1: object behind IzTriangleCross:arg1, IzPointInTriangle:p1, IzLineTriangleIntersect:arg1 (inferred from its accesses, s51) */
 #define T8037860C_arg1_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -28,7 +28,7 @@ typedef struct T8037860C_arg1 { T8037860C_arg1_MEMBERS } T8037860C_arg1;
     f32 f14; \
     f32 f18;
 typedef struct T8037872C_arg1 { T8037872C_arg1_MEMBERS } T8037872C_arg1;
-/* S803767F0: first parameter of IzCollCapsuleCapsule, fn_803793C8, IzVecAbsDot, IzVecDistanceSq, fn_80377A4C, IzLineGetParam, fn_80378D00 */
+/* S803767F0: first parameter of IzCollCapsuleCapsule, IzTriangleFromPoints, IzVecAbsDot, IzVecDistanceSq, IzLinePlaneIntersect, IzLineGetParam, IzLineTriangleIntersect */
 #define S803767F0_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -56,7 +56,7 @@ struct T_fn_80378D00_var_r21_2 { T_fn_80378D00_var_r21_2_MEMBERS };
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 extern const f32 lbl_805757B0 = 0.0f;
 extern const f32 lbl_805757B4 = 1.0f;
@@ -139,7 +139,7 @@ s32 IzCollSphereCapsule(const CollSphere *arg0, const CollCapsule *arg1) {
 #pragma push
 #pragma dont_inline off
 
-s32 fn_80376954(const f32 *arg0, const f32 *arg1)
+s32 IzCollObbCapsule(const f32 *arg0, const f32 *arg1)
 {
   f32 IzVec_Length(void *);
   M2C_UNK IzVec_Normalize(f32 *, f32 *);
@@ -221,7 +221,7 @@ s32 fn_80376954(const f32 *arg0, const f32 *arg1)
 }
 #pragma pop
 
-s32 fn_80376CE4(f32 *arg0,f32 *arg1) {
+s32 IzCollObbSphere(f32 *arg0,f32 *arg1) {
 M2C_UNK IzVec_Normalize(f32 *,f32 *);
 extern const f32 lbl_805757B0;
 f32 d[4],q[4],a[4],b[4],c[4];
@@ -245,12 +245,12 @@ if(q[2]<-z) {t=q[2]+z;total+=t*t;} else if(q[2]>z) {t=q[2]-z;total+=t*t;}
 return IzFSqrt(total)<=arg1[4];
 }
 
-s32 fn_80376F40(CollVec4 *arg0, CollSphere *arg1) {
+s32 IzCollBoxSphere(CollVec4 *arg0, CollSphere *arg1) {
 f32 IzVecDistance(S8037686C *,S8037686C *);
-f32 fn_803778A8(const S803767F0 *arg0, const f32 *arg1, CollVec4 *out);
-void fn_8037860C(s32,s32);
-s32 fn_803788CC(void *,void *);
-void fn_803793C8(S803767F0 *,S8037686C *,S8037686C *,S8037686C *);
+f32 IzPointPlaneDistance(const S803767F0 *arg0, const f32 *arg1, CollVec4 *out);
+void IzTriangleCross(s32,s32);
+s32 IzPointInTriangle(void *,void *);
+void IzTriangleFromPoints(S803767F0 *,S8037686C *,S8037686C *,S8037686C *);
 f32 IzVec_Dot(f32 *,f32 *);
 M2C_UNK IzVec_Normalize(f32 *,f32 *);
 M2C_UNK IzVec_Sub(void *,s32,s32);
@@ -275,13 +275,13 @@ for(i=0;i<8;i++,vertex++) {
 }
 normal=normals; dotNormal=normal; distance=&distances.x;
 for(face=0;face<6;face++,normal++,dotNormal++) {
-if(face==0)fn_803793C8((S803767F0 *)triangle,(S8037686C *)(arg0+0),(S8037686C *)(arg0+1),(S8037686C *)(arg0+2));
-if(face==1)fn_803793C8((S803767F0 *)triangle,(S8037686C *)(arg0+4),(S8037686C *)(arg0+6),(S8037686C *)(arg0+5));
-if(face==2)fn_803793C8((S803767F0 *)triangle,(S8037686C *)(arg0+0),(S8037686C *)(arg0+4),(S8037686C *)(arg0+1));
-if(face==3)fn_803793C8((S803767F0 *)triangle,(S8037686C *)(arg0+2),(S8037686C *)(arg0+6),(S8037686C *)(arg0+3));
-if(face==4)fn_803793C8((S803767F0 *)triangle,(S8037686C *)(arg0+0),(S8037686C *)(arg0+3),(S8037686C *)(arg0+4));
-if(face==5)fn_803793C8((S803767F0 *)triangle,(S8037686C *)(arg0+1),(S8037686C *)(arg0+5),(S8037686C *)(arg0+2));
-fn_8037860C((s32)normal,(s32)triangle);
+if(face==0)IzTriangleFromPoints((S803767F0 *)triangle,(S8037686C *)(arg0+0),(S8037686C *)(arg0+1),(S8037686C *)(arg0+2));
+if(face==1)IzTriangleFromPoints((S803767F0 *)triangle,(S8037686C *)(arg0+4),(S8037686C *)(arg0+6),(S8037686C *)(arg0+5));
+if(face==2)IzTriangleFromPoints((S803767F0 *)triangle,(S8037686C *)(arg0+0),(S8037686C *)(arg0+4),(S8037686C *)(arg0+1));
+if(face==3)IzTriangleFromPoints((S803767F0 *)triangle,(S8037686C *)(arg0+2),(S8037686C *)(arg0+6),(S8037686C *)(arg0+3));
+if(face==4)IzTriangleFromPoints((S803767F0 *)triangle,(S8037686C *)(arg0+0),(S8037686C *)(arg0+3),(S8037686C *)(arg0+4));
+if(face==5)IzTriangleFromPoints((S803767F0 *)triangle,(S8037686C *)(arg0+1),(S8037686C *)(arg0+5),(S8037686C *)(arg0+2));
+IzTriangleCross((s32)normal,(s32)triangle);
 IzVec_Normalize(&normal->x,&normal->x);
 IzVec_Sub(&delta,(s32)arg1,(s32)triangle);
 if(IzVec_Dot(&delta.x,&dotNormal->x)<lbl_805757B0) {
@@ -290,28 +290,28 @@ if(IzVec_Dot(&delta.x,&dotNormal->x)<lbl_805757B0) {
 } else {
  plane[0].x=triangle[0].x;plane[0].y=triangle[0].y;plane[0].z=triangle[0].z;
  plane[1].x=normal->x;plane[1].y=normal->y;plane[1].z=normal->z;
- d=fn_803778A8((S803767F0 *)(((f32*)arg1)), ((f32*)plane), &hit);
+ d=IzPointPlaneDistance((S803767F0 *)(((f32*)arg1)), ((f32*)plane), &hit);
  *distance=d;
  if((f32)(f64)d>arg1->radius)return 0;
  distance++;
- if(fn_803788CC(&hit,triangle))return 1;
-if(face==0)fn_803793C8((S803767F0 *)triangle,(S8037686C *)(arg0+0),(S8037686C *)(arg0+3),(S8037686C *)(arg0+2));
-if(face==1)fn_803793C8((S803767F0 *)triangle,(S8037686C *)(arg0+4),(S8037686C *)(arg0+6),(S8037686C *)(arg0+7));
-if(face==2)fn_803793C8((S803767F0 *)triangle,(S8037686C *)(arg0+1),(S8037686C *)(arg0+5),(S8037686C *)(arg0+4));
-if(face==3)fn_803793C8((S803767F0 *)triangle,(S8037686C *)(arg0+3),(S8037686C *)(arg0+7),(S8037686C *)(arg0+6));
-if(face==4)fn_803793C8((S803767F0 *)triangle,(S8037686C *)(arg0+3),(S8037686C *)(arg0+4),(S8037686C *)(arg0+7));
-if(face==5)fn_803793C8((S803767F0 *)triangle,(S8037686C *)(arg0+2),(S8037686C *)(arg0+6),(S8037686C *)(arg0+5));
- if(fn_803788CC(&hit,triangle))return 1;
+ if(IzPointInTriangle(&hit,triangle))return 1;
+if(face==0)IzTriangleFromPoints((S803767F0 *)triangle,(S8037686C *)(arg0+0),(S8037686C *)(arg0+3),(S8037686C *)(arg0+2));
+if(face==1)IzTriangleFromPoints((S803767F0 *)triangle,(S8037686C *)(arg0+4),(S8037686C *)(arg0+6),(S8037686C *)(arg0+7));
+if(face==2)IzTriangleFromPoints((S803767F0 *)triangle,(S8037686C *)(arg0+1),(S8037686C *)(arg0+5),(S8037686C *)(arg0+4));
+if(face==3)IzTriangleFromPoints((S803767F0 *)triangle,(S8037686C *)(arg0+3),(S8037686C *)(arg0+7),(S8037686C *)(arg0+6));
+if(face==4)IzTriangleFromPoints((S803767F0 *)triangle,(S8037686C *)(arg0+3),(S8037686C *)(arg0+4),(S8037686C *)(arg0+7));
+if(face==5)IzTriangleFromPoints((S803767F0 *)triangle,(S8037686C *)(arg0+2),(S8037686C *)(arg0+6),(S8037686C *)(arg0+5));
+ if(IzPointInTriangle(&hit,triangle))return 1;
 }
 }
 return arg1->radius*arg1->radius >= distances.z*distances.z+(distances.x*distances.x+distances.y*distances.y);
 }
 
-s32 fn_80377264(CollVec4 *arg0, CollCapsule *arg1) {
+s32 IzCollBoxCapsule(CollVec4 *arg0, CollCapsule *arg1) {
 f32 IzVecDistance(S8037686C *,S8037686C *);
-void fn_8037860C(s32,s32);
-s32 fn_80378D00(S803767F0 *,T8037860C_arg1 *,f32*);
-void fn_803793C8(S803767F0 *,S8037686C *,S8037686C *,S8037686C *);
+void IzTriangleCross(s32,s32);
+s32 IzLineTriangleIntersect(S803767F0 *,T8037860C_arg1 *,f32*);
+void IzTriangleFromPoints(S803767F0 *,S8037686C *,S8037686C *,S8037686C *);
 M2C_UNK IzStdMemcpy(void*,s32,s32);
 f32 IzVec_Dot(f32*,f32*);
 M2C_UNK IzVec_Sub(void*,s32,s32);
@@ -336,7 +336,7 @@ CollVec4 *edge2,*normal2,*dotNormal2;
 s32 k;
 if(IzVecDistance((S8037686C *)arg1,(S8037686C *)(&arg1->end))<lbl_805757BC){
 IzStdMemcpy(&sphere,(s32)arg1,16);sphere[4]=arg1->radius;
-return fn_80376F40(arg0,(CollSphere*)sphere);
+return IzCollBoxSphere(arg0,(CollSphere*)sphere);
 }
 {
 f32 ez,ey,ex,z,y,x;
@@ -346,13 +346,13 @@ ex=arg1->end.x;ey=arg1->end.y;ez=arg1->end.z;
 *(volatile f32*)&segment[1].x=ex;*(volatile f32*)&segment[1].y=ey;*(volatile f32*)&segment[1].z=ez;
 }
 for(i=0;i<12;i++){
-fn_803793C8((S803767F0 *)triangle,(S8037686C *)(arg0+a[i]),(S8037686C *)(arg0+b[i]),(S8037686C *)(arg0+c[i]));
-fn_80378D00((S803767F0 *)segment,(T8037860C_arg1 *)triangle,&distance);
+IzTriangleFromPoints((S803767F0 *)triangle,(S8037686C *)(arg0+a[i]),(S8037686C *)(arg0+b[i]),(S8037686C *)(arg0+c[i]));
+IzLineTriangleIntersect((S803767F0 *)segment,(T8037860C_arg1 *)triangle,&distance);
 if(distance<=arg1->radius)return 1;
 }
 for(i=0;i<12;i+=2){
-fn_803793C8((S803767F0 *)triangle,(S8037686C *)(arg0+a[i]),(S8037686C *)(arg0+b[i]),(S8037686C *)(arg0+c[i]));
-fn_8037860C((s32)&normals[i/2],(s32)triangle);
+IzTriangleFromPoints((S803767F0 *)triangle,(S8037686C *)(arg0+a[i]),(S8037686C *)(arg0+b[i]),(S8037686C *)(arg0+c[i]));
+IzTriangleCross((s32)&normals[i/2],(s32)triangle);
 }
 IzVec_Sub(&delta[0],(s32)arg1,(s32)arg0);
 IzVec_Sub(&edges[0],(s32)&arg0[4],(s32)arg0);
@@ -377,9 +377,9 @@ if(IzVec_Dot(&normal2->x,&delta[1].x)<lbl_805757B0)return 0;
 return 1;
 }
 
-void fn_8037771C(s32 arg0, s32 arg1) {
-    s32 fn_80379434(const f32 *arg0, const f32 *arg1);
-    fn_80379434((const float *)(arg0 + 0x10), (const float *)(arg1 + 0x10));
+void IzLineIsParallel(s32 arg0, s32 arg1) {
+    s32 IzVecIsParallel(const f32 *arg0, const f32 *arg1);
+    IzVecIsParallel((const float *)(arg0 + 0x10), (const float *)(arg1 + 0x10));
 }
 
 f32 IzVecDistance(S8037686C *arg0, S8037686C *arg1) {
@@ -431,7 +431,7 @@ f32 IzPointLineDistance(const f32 *p,const f32 *q,f32 *arg2) {
 
 #pragma push
 #pragma dont_inline off
-f32 fn_803778A8(const S803767F0 *arg0, const f32 *arg1, CollVec4 *out) {
+f32 IzPointPlaneDistance(const S803767F0 *arg0, const f32 *arg1, CollVec4 *out) {
 f32 IzFAbs(f32);
 extern const f32 lbl_805757B4;
 extern const f32 lbl_805757BC;
@@ -454,11 +454,11 @@ return distance;
 
 #pragma pop
 
-f32 fn_80377A4C(const S803767F0 *arg0, f32 *arg1,S8037686C *arg2) {
+f32 IzLinePlaneIntersect(const S803767F0 *arg0, f32 *arg1,S8037686C *arg2) {
     M2C_UNK IzVec_Normalize(f32 *, f32 *);
     f32 IzVec_Dot(f32 *, f32 *);
     f32 IzFAbs(f32);
-    f32 fn_803778A8(const S803767F0 *arg0, const f32 *arg1, CollVec4 *out);
+    f32 IzPointPlaneDistance(const S803767F0 *arg0, const f32 *arg1, CollVec4 *out);
     extern const f32 lbl_805757B0;
     extern const f32 lbl_805757B4;
     extern const f32 lbl_805757BC;
@@ -476,7 +476,7 @@ f32 fn_80377A4C(const S803767F0 *arg0, f32 *arg1,S8037686C *arg2) {
     d1 = IzVec_Dot(sp8, (f32*)arg0);
     d2 = IzVec_Dot(sp8, (f32*)arg0 + 4);
     if (IzFAbs(d2) < lbl_805757BC) {
-        return fn_803778A8(arg0, arg1, 0);
+        return IzPointPlaneDistance(arg0, arg1, 0);
     }
     if (arg2 != NULL) {
         t = (d0 - d1) / d2;
@@ -491,8 +491,8 @@ f32 fn_80377A4C(const S803767F0 *arg0, f32 *arg1,S8037686C *arg2) {
     return lbl_805757B0;
 }
 
-f32 fn_80377B68(S803767F0 *arg0, f32 *arg1, f32 *arg2) {
-    s32 fn_80379434(const f32 *arg0, const f32 *arg1);
+f32 IzPlanePlaneIntersect(S803767F0 *arg0, f32 *arg1, f32 *arg2) {
+    s32 IzVecIsParallel(const f32 *arg0, const f32 *arg1);
     M2C_UNK IzVec_Cross(s32, void *, void *);
     f32 IzVec_Dot(f32 *, f32 *);
     extern const f32 lbl_805757B0;
@@ -503,7 +503,7 @@ f32 fn_80377B68(S803767F0 *arg0, f32 *arg1, f32 *arg2) {
     f32 d1;
     f32 det;
 
-    if (fn_80379434(&arg0->f10, &arg1[4]) != 0) {
+    if (IzVecIsParallel(&arg0->f10, &arg1[4]) != 0) {
         if (arg2 != NULL) {
             arg2[0] = lbl_805757B0;
             arg2[1] = lbl_805757B0;
@@ -514,7 +514,7 @@ f32 fn_80377B68(S803767F0 *arg0, f32 *arg1, f32 *arg2) {
             arg2[6] = lbl_805757B0;
             arg2[7] = lbl_805757B4;
         }
-        return fn_803778A8(arg0, arg1, 0);
+        return IzPointPlaneDistance(arg0, arg1, 0);
     }
     if (arg2 != NULL) {
         IzVec_Cross((s32)&arg2[4], &arg0->f10, &arg1[4]);
@@ -547,7 +547,7 @@ f32 IzPointSegmentDistance(void *,S8037686C *,T8037872C_arg1 *);
 f32 IzLineGetParam(S803767F0 *,T8037872C_arg1 *);
 f32 IzVecDistance(S8037686C *,S8037686C *);
 f32 IzPointLineDistance(void *, void *, f32 *);
-s32 fn_80379434(const f32 *arg0, const f32 *arg1);
+s32 IzVecIsParallel(const f32 *arg0, const f32 *arg1);
 f32 IzFAbs(f32);
 M2C_UNK IzVec_Copy(void *,void *);
 f32 IzVec_Dot(f32 *,f32 *);
@@ -638,7 +638,7 @@ extern const f32 lbl_805757C0;
         return var_f1;
     }
     temp_f27 = (temp_f29 * temp_f1) - (temp_f30 * temp_f30);
-    if ((fn_80379434(&sp88[4], &sp68[4]) != 0) || (IzFAbs(temp_f27) < lbl_805757BC)) {
+    if ((IzVecIsParallel(&sp88[4], &sp68[4]) != 0) || (IzFAbs(temp_f27) < lbl_805757BC)) {
         temp_f1_2 = IzVec_Dot(sp58, &sp88[4]) / temp_f29;
         temp_f2_2 = temp_f28 / temp_f1;
 
@@ -802,7 +802,7 @@ extern const f32 lbl_805757C0;
     return var_f1;
 }
 
-void fn_8037860C(s32 arg0, s32 arg1) {
+void IzTriangleCross(s32 arg0, s32 arg1) {
     M2C_UNK IzVec_Cross(s32, void *, void *);
     M2C_UNK IzVec_Sub(void *, s32, s32);
     u8 sp18[0x10];
@@ -828,7 +828,7 @@ void IzTriangleNormal(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     arg0[2] = (ax * by) - (ay * bx);
 }
 
-void fn_803786D4(void *arg0, s32 arg1, s32 arg2) {
+void IzLineFromPoints(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK IzStdMemcpy(void *, s32, s32);
     M2C_UNK IzVec_Sub(void *, s32, s32);
 
@@ -886,7 +886,7 @@ M2C_UNK IzLineFromSegment(void *arg0, void *arg1) {
     IzVec_Sub(&dst->f10, (s32)&src->f10, (s32)src);
 }
 
-s32 fn_803788CC(void *p0, void *p1) {
+s32 IzPointInTriangle(void *p0, void *p1) {
 extern const f32 lbl_805757B0;
 extern const f32 lbl_805757C8;
 f32 normal[4], x[4], y[4], slope[3], intercept[3], center[2];
@@ -894,7 +894,7 @@ s32 a,b,c;
 f32 *arg1=(float *)p1;
 f32 *arg0=(float *)p0;
 c=0;b=0;a=0;
-fn_8037860C((s32)normal,(s32)arg1);
+IzTriangleCross((s32)normal,(s32)arg1);
 if (__fabs(normal[0]) >= __fabs(normal[1]) && __fabs(normal[0]) >= __fabs(normal[2])) {
 x[0]=arg1[1]; y[0]=arg1[2];
 x[1]=arg1[5]; y[1]=arg1[6];
@@ -943,7 +943,7 @@ if(slope[2]*x[3]+intercept[2]<y[3]) return 0;
 return 1;
 }
 
-s32 fn_80378D00(const S803767F0 *arg0, T8037860C_arg1 *arg1, f32 *arg2) {
+s32 IzLineTriangleIntersect(const S803767F0 *arg0, T8037860C_arg1 *arg1, f32 *arg2) {
 f32 IzFAbs(f32);
 f32 IzSegmentDistance(s32,s32,void *,void *);
 M2C_UNK IzVec_Copy(void *,void *);
@@ -995,8 +995,8 @@ M2C_UNK IzVec_Copy(void *,void *);
     f32 *var_r21;
 
     var_f31 = lbl_805757B0;
-    fn_803786D4(&ray[0], (s32)(arg0), (s32)(&arg0->f10));
-    fn_8037860C((s32)normal, (s32)arg1);
+    IzLineFromPoints(&ray[0], (s32)(arg0), (s32)(&arg0->f10));
+    IzTriangleCross((s32)normal, (s32)arg1);
     plane[0] = arg1->f0;
     plane[1] = arg1->f4;
     temp_f3 = arg1->f8;
@@ -1004,9 +1004,9 @@ M2C_UNK IzVec_Copy(void *,void *);
     plane[4] = normal[0];
     plane[5] = normal[1];
     plane[6] = normal[2];
-    fn_803786D4(&edges[0][0], (s32)(arg1), (s32)((u8 *)&arg1->f10));
-    fn_803786D4(&edges[1][0], (s32)((u8 *)&arg1->f10), (s32)((u8 *)&arg1->f20));
-    fn_803786D4(&edges[2][0], (s32)((u8 *)&arg1->f20), (s32)(arg1));
+    IzLineFromPoints(&edges[0][0], (s32)(arg1), (s32)((u8 *)&arg1->f10));
+    IzLineFromPoints(&edges[1][0], (s32)((u8 *)&arg1->f10), (s32)((u8 *)&arg1->f20));
+    IzLineFromPoints(&edges[2][0], (s32)((u8 *)&arg1->f20), (s32)(arg1));
     temp_f29 = lbl_805757B0;
     var_r21 = &edges[0][0];
     temp_f30 = lbl_805757BC;
@@ -1024,7 +1024,7 @@ M2C_UNK IzVec_Copy(void *,void *);
         k += 1;
         var_r21 += 8;
     } while (k < 3);
-    if (fn_80377A4C((S803767F0 *)(&ray[0]), &plane[0], (S8037686C *)(&points[0])) < lbl_805757BC) {
+    if (IzLinePlaneIntersect((S803767F0 *)(&ray[0]), &plane[0], (S8037686C *)(&points[0])) < lbl_805757BC) {
         if (lbl_805757B0 != ray[4]) {
             var_f31 = (points[0] - ray[0]) / ray[4];
         } else if (lbl_805757B0 != ray[5]) {
@@ -1037,7 +1037,7 @@ M2C_UNK IzVec_Copy(void *,void *);
         }
         if (lbl_805757B0 < var_f31) {
                 if (var_f31 <= lbl_805757B4) {
-                if (fn_803788CC(&points[0], arg1) != 0) {
+                if (IzPointInTriangle(&points[0], arg1) != 0) {
                     if ((s32)arg2 != 0) {
                         *arg2 = lbl_805757B0;
                     }
@@ -1104,9 +1104,9 @@ block_25:
                 testRay[4] = normal[0];
                 testRay[5] = normal[1];
                 testRay[6] = normal[2];
-                fn_80377A4C((S803767F0 *)(&testRay[0]), &plane[0], (S8037686C *)(&hit[0]));
-                if (fn_803788CC(&hit[0], arg1) != 0) {
-                    distances[3] = fn_803778A8(arg0, &plane[0], 0);
+                IzLinePlaneIntersect((S803767F0 *)(&testRay[0]), &plane[0], (S8037686C *)(&hit[0]));
+                if (IzPointInTriangle(&hit[0], arg1) != 0) {
+                    distances[3] = IzPointPlaneDistance(arg0, &plane[0], 0);
                 } else {
                     distances[3] = invalid;
                 }
@@ -1116,9 +1116,9 @@ block_25:
                 testRay[0] = temp_f2;
                 testRay[1] = temp_f1;
                 testRay[2] = temp_f0;
-                fn_80377A4C((S803767F0 *)(&testRay[0]), &plane[0], (S8037686C *)(&hit[0]));
-                if (fn_803788CC(&hit[0], arg1) != 0) {
-                    distances[4] = fn_803778A8((S803767F0 *)((&arg0->f10)), &plane[0], 0);
+                IzLinePlaneIntersect((S803767F0 *)(&testRay[0]), &plane[0], (S8037686C *)(&hit[0]));
+                if (IzPointInTriangle(&hit[0], arg1) != 0) {
+                    distances[4] = IzPointPlaneDistance((S803767F0 *)((&arg0->f10)), &plane[0], 0);
                 } else {
                     distances[4] = invalid;
                 }
@@ -1151,9 +1151,9 @@ block_25:
         fallback[4] = normal[0];
         fallback[5] = normal[1];
         fallback[6] = normal[2];
-        fn_80377A4C((S803767F0 *)(&fallback[0]), &plane[0], (S8037686C *)(&hit2[0]));
-        if (fn_803788CC(&hit2[0], arg1) != 0) {
-            *arg2 = fn_803778A8(arg0, &plane[0], 0);
+        IzLinePlaneIntersect((S803767F0 *)(&fallback[0]), &plane[0], (S8037686C *)(&hit2[0]));
+        if (IzPointInTriangle(&hit2[0], arg1) != 0) {
+            *arg2 = IzPointPlaneDistance(arg0, &plane[0], 0);
             return 0;
         }
         {
@@ -1165,9 +1165,9 @@ block_25:
         fallback[1] = y;
         fallback[2] = z;
         }
-        fn_80377A4C((S803767F0 *)(&fallback[0]), &plane[0], (S8037686C *)(&hit2[0]));
-        if (fn_803788CC(&hit2[0], arg1) != 0) {
-            *arg2 = fn_803778A8((S803767F0 *)((&arg0->f10)), &plane[0], 0);
+        IzLinePlaneIntersect((S803767F0 *)(&fallback[0]), &plane[0], (S8037686C *)(&hit2[0]));
+        if (IzPointInTriangle(&hit2[0], arg1) != 0) {
+            *arg2 = IzPointPlaneDistance((S803767F0 *)((&arg0->f10)), &plane[0], 0);
             return 0;
         }
         IzVec_Copy(&edgeRay[0], arg1);
@@ -1209,7 +1209,7 @@ block_73:
     return 0;
 }
 
-void fn_803793C8(S803767F0 *arg0, S8037686C *arg1, S8037686C *arg2, S8037686C *arg3) {
+void IzTriangleFromPoints(S803767F0 *arg0, S8037686C *arg1, S8037686C *arg2, S8037686C *arg3) {
     extern const f32 lbl_805757B4;
 
     {
@@ -1253,7 +1253,7 @@ void fn_803793C8(S803767F0 *arg0, S8037686C *arg1, S8037686C *arg2, S8037686C *a
     }
 }
 
-s32 fn_80379434(const f32 *arg0, const f32 *arg1) {
+s32 IzVecIsParallel(const f32 *arg0, const f32 *arg1) {
     f32 IzFAbs(f32);
     extern const f32 lbl_805757B0;
     extern const f32 lbl_805757BC;

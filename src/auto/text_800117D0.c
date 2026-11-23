@@ -18,9 +18,9 @@ typedef struct S80011194 { S80011194_MEMBERS } S80011194;
 
 s32 GnkNew(s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
-s32 fn_800160C8(void);
+s32 GnkGetSequenceId(void);
 
 s32 fn_8000D5A4(void);
 
@@ -131,20 +131,20 @@ void GnkMainLoop(s32 arg0, s32 arg1) {
     void GnkCheckReturnToMenu(void);
     void GnkCheckReturnToDataManager(void);
     s32 GnkRootInit(s32, s32);
-    void fn_80015A54(void);
+    void GnkBeginFrame(void);
     s32 GnkRootTask_Frame(void);
-    void fn_80015CE4(void);
+    void GnkEndFrame(void);
     s32 GnkRootRelease(void);
     s32 GnkGetNextSequence(void);
-    void fn_800160B8(s32);
-    s32 fn_800160C8(void);
+    void GnkSetPrevSequenceId(s32);
+    s32 GnkGetSequenceId(void);
     void fn_800160D0(s32);
-    s32 fn_80016F4C(void);
-    s32 fn_80016F70(void *);
+    s32 GnkCheckReinitRequest(void);
+    s32 GnkReinitSystem(void *);
     s32 GnkInit(void *);
     s32 GnkRelease(void);
-    void fn_800173D4(void);
-    s32 fn_80017464(void);
+    void GnkRequestSequenceEnd(void);
+    s32 GnkIsSequenceEnd(void);
     void GnkHbmCreate(void);
     s32 GnkHbmUpdate(void);
     s32 GnkHbmIsActive(void);
@@ -153,12 +153,12 @@ void GnkMainLoop(s32 arg0, s32 arg1) {
     s32 WdcIsActive(void);
     void SysNowLoadingCreate(void);
     void SysNowLoadingExec(void);
-    extern s32 lbl_8056FCD0;
-    extern s32 lbl_8056FCD4;
+    extern s32 gGnkArgc;
+    extern s32 gGnkArgv;
     extern StrPool_803B4130 lbl_803B4130;
 
-    lbl_8056FCD0 = arg0;
-    lbl_8056FCD4 = arg1;
+    gGnkArgc = arg0;
+    gGnkArgv = arg1;
     {
     s32 sp8[21] = {0};
     sp8[0] = fn_8000D5A4();
@@ -190,25 +190,25 @@ void GnkMainLoop(s32 arg0, s32 arg1) {
         if (GnkRootInit(sp8[0], sp8[11]) != 0) {
             GnkPrintf(lbl_803B4130.s0);
             do {
-                if (fn_80016F4C() != 0) {
-                    fn_80016F70(sp8);
+                if (GnkCheckReinitRequest() != 0) {
+                    GnkReinitSystem(sp8);
                 }
                 if (GnkHbmIsActive() == 0 && WdcIsActive() == 0) {
-                    fn_80015A54();
+                    GnkBeginFrame();
                     if (GnkRootTask_Frame() == 0) {
-                        fn_800173D4();
+                        GnkRequestSequenceEnd();
                     }
                 }
                 GnkHbmUpdate();
                 WdcUpdate();
                 SysNowLoadingExec();
-                fn_80015CE4();
+                GnkEndFrame();
                 GnkCheckRestart();
                 GnkCheckShutdown();
                 GnkCheckReturnToMenu();
                 GnkCheckReturnToDataManager();
-            } while (fn_80017464() == 0);
-            fn_800160B8(fn_800160C8());
+            } while (GnkIsSequenceEnd() == 0);
+            GnkSetPrevSequenceId(GnkGetSequenceId());
             fn_800160D0(1);
             GnkRootRelease();
             GnkRelease();
@@ -226,16 +226,16 @@ void GnkMainLoop(s32 arg0, s32 arg1) {
 
 s32 GnkGetArgc(void);
 s32 GnkGetArgc(void) {
-    extern s32 lbl_8056FCD0;
-    return lbl_8056FCD0;
+    extern s32 gGnkArgc;
+    return gGnkArgc;
 }
 
 #pragma cplusplus off
 s32 GnkGetArgv(void);
 #pragma cplusplus reset
 s32 GnkGetArgv(void) {
-    extern s32 lbl_8056FCD4;
-    return lbl_8056FCD4;
+    extern s32 gGnkArgv;
+    return gGnkArgv;
 }
 
 #pragma cplusplus off
@@ -243,7 +243,7 @@ void GnkResetCallback(void);
 #pragma cplusplus reset
 void GnkResetCallback(void) {
     s32 GnkHbmIsActive();
-    void fn_80019518();
+    void GnkHbmReset();
     M2C_UNK HBMStartBlackOut();
     extern s32 lbl_8056FCD8;
 
@@ -251,7 +251,7 @@ void GnkResetCallback(void) {
         if (GnkHbmIsActive() != 0) {
             HBMStartBlackOut();
         } else {
-            fn_80019518();
+            GnkHbmReset();
             lbl_8056FCD8 = 1;
         }
     }
@@ -415,25 +415,25 @@ s32 GnkMsSetMovieTable(s32 arg0, s32 arg1);
 
 void GnkMsPlayMovie(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_80011D6C(s32 arg0);
+void GnkMsAddMovie(s32 arg0);
 
 void fn_80011D78(void);
 
 void GnkMsStopMovie(void);
 
-void fn_80011D88(s32 arg0);
+void GnkMsPauseMovie(s32 arg0);
 
 void fn_80011D94(void);
 
-void fn_80011D9C(void);
+void GnkMsIsMovieEnd(void);
 
-void fn_80011DA4(void);
+void GnkMsIsMoviePlaying(void);
 
 void fn_80011DAC(s32 arg0);
 
 void GnkMsGetMovie(void);
 
-void fn_80011DC0(s32 arg0, f32 farg0);
+void GnkMsSetMovieVolume(s32 arg0, f32 farg0);
 
 s32 GnkMsSetBgmTable(s32 arg0, s32 arg1);
 
@@ -453,38 +453,38 @@ void GnkMsManager_PauseVoice(void *arg0, s32 arg1, s32 arg2);
 
 s32 GnkRootInit(s32 a,s32 b);
 
-void fn_80015A54(void);
+void GnkBeginFrame(void);
 
 s32 GnkRootTask_Frame(void);
 
-void fn_80015CE4(void);
+void GnkEndFrame(void);
 
 s32 GnkRootRelease(void);
 
 s32 GnkGetNextSequence(void);
 
-void fn_800160B8(s32 arg0);
+void GnkSetPrevSequenceId(s32 arg0);
 
 void fn_800160D0(s32 arg0);
 
-s32 fn_80016F4C(void);
+s32 GnkCheckReinitRequest(void);
 
-s32 fn_80016F70(void *arg0);
+s32 GnkReinitSystem(void *arg0);
 
 s32 GnkInit(void *arg0);
 
 s32 GnkRelease(void);
 
-void fn_800173D4(void);
+void GnkRequestSequenceEnd(void);
 
-s32 fn_80017464(void);
+s32 GnkIsSequenceEnd(void);
 
 void GnkHbmCreate(void);
 
 s32 GnkHbmUpdate(void);
 s32 GnkHbmIsActive(void);
 
-void fn_80019518(void);
+void GnkHbmReset(void);
 
 void WdcCreate(void);
 
@@ -509,8 +509,8 @@ extern const char lbl_803B40A8[136];
 __declspec(section ".rodata") StrPool_803B4130 lbl_803B4130 = { "[Gnk]Main loop start.", "[Gnk][Err]Main loop can't run!!.\000" };
 
 /* .sbss of this file */
-s32 lbl_8056FCD0 = 0;
-s32 lbl_8056FCD4 = 0;
+s32 gGnkArgc = 0;
+s32 gGnkArgv = 0;
 s32 lbl_8056FCD8 = 0;
 s32 lbl_8056FCDC = 0;
 s32 lbl_8056FCE0 = 0;

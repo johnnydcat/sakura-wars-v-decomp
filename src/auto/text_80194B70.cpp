@@ -1,10 +1,10 @@
 /* Functions from 0x80194B70 to 0x80194D98, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameGlobals.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/SlgUnitStateBase.h"
-#include "cls/Obj80406808.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cls/SlgFreeCursorUnit.h"
+#include "cpp/SlgUnit.hpp"
 /* structs of this unit (struct conversion, hgen) */
 
 extern "C" {
@@ -42,7 +42,7 @@ M2C_UNK fn_801BFED8(void *, s32);
 M2C_UNK SlgUnitStateBase_Kill();
 M2C_UNK SlgUnitStateBase_Phase4Pre();
 
-void fn_801CBE8C(void *);
+void SlgUnit_SaveTurnStartPos(void *);
 
 
 static inline void Actor_v18(Obj80406E20V *p, s32 arg) { p->m8019A3D0(arg); } 
@@ -51,15 +51,15 @@ void SlgUnitStateBase_Phase3Pre(s32);
 
 M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
 
-extern void fn_800F0240();
-extern void fn_800F02DC();
+extern void SlgMsgNode_OnMessage();
+extern void SlgUnitStateBase_CanChangeState();
 M2C_UNK SlgUnitStateGenerate_dtor(s32);
 void SlgUnitStateGenerate_Kill(void);
-void fn_80194C38(void);
+void SlgUnitStateGenerate_Slot4C(void);
 void SlgUnitStateGenerate_Phase1Pre(SlgUnitStateGenerate *arg0);
 void SlgUnitStateGenerate_Phase3Pre(void *arg0);
 void SlgUnitStateGenerate_dtor_thunk(s32 arg0);
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -71,8 +71,8 @@ void *SlgUnitStateGenerate_vtbl[22] = {
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateGenerate_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateGenerate_Kill, 0, 0,
-    &SlgUnitStateGenerate_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_80194C38,
-    &fn_800F02DC, 0
+    &SlgUnitStateGenerate_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgUnitStateGenerate_Slot4C,
+    &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x804059B0 size 0x58 */
 
 void *SlgUnitStateGenerate_ctor(SlgUnitStateGenerate *arg0) {
@@ -91,7 +91,7 @@ void *SlgUnitStateGenerate_ctor(SlgUnitStateGenerate *arg0) {
     arg0->f4C->fA0 += val;
     SlgUnit_CheckMdlNumber((s32)arg0->f4C, 0x42, 0, -1);
     fn_801BFED8(arg0->f4C, arg0->f4C->f7E);
-    fn_801CBE8C(arg0->f4C);
+    SlgUnit_SaveTurnStartPos(arg0->f4C);
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x50);
     return arg0;
 }
@@ -102,7 +102,7 @@ void SlgUnitStateGenerate_Kill(void) {
     SlgUnitStateBase_Kill();
 }
 
-void fn_80194C38(void) {
+void SlgUnitStateGenerate_Slot4C(void) {
 
 }
 
@@ -112,7 +112,7 @@ void SlgUnitStateGenerate_Phase1Pre(SlgUnitStateGenerate *arg0) {
     void fn_801BFC14(s32);
     s32 fn_801C113C(void *);
     s32 var_r0;
-    Obj80406808 *temp_r4;
+    SlgFreeCursorUnit *temp_r4;
     s32 temp;
 
     IzTask_Phase1Pre();

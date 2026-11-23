@@ -51,9 +51,9 @@ s32 IzFtoI(f32);
 extern S80362BB0 *gHyCurrentEnv;
 M2C_UNK fn_80069D28(Obj803E7560 *, T_fn_80069D28_arg1 *, S80362BB0 *);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
-f32 fn_8037F7C4(void *);
+f32 IzPadClient_GetAxisF(void *);
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
@@ -182,7 +182,7 @@ M2C_UNK fn_80069D28(Obj803E7560 *arg0, T_fn_80069D28_arg1 *arg1,S80362BB0 *arg2)
 }
 #pragma global_optimizer reset
 
-/* the controller object IzPadClient_GetDeviceType / fn_8037F7C4 query */
+/* the controller object IzPadClient_GetDeviceType / IzPadClient_GetAxisF query */
 typedef struct T_fn_8006A040_arg1 {
     u8 pad0[0x54];
     u32 f54;
@@ -218,8 +218,8 @@ M2C_UNK fn_8006A040(Obj803E7560 *arg0, T_fn_8006A040_arg1 *arg1, T_fn_80069D28_a
     switch (IzPadClient_GetDeviceType(arg1)) {
     case 1:
         if (arg1->f54 & 0x20) {
-            t = ((f32 (*)(T_fn_8006A040_arg1 *, s32))fn_8037F7C4)(arg1, 0);
-            v[0] = ((f32 (*)(T_fn_8006A040_arg1 *, s32))fn_8037F7C4)(arg1, 1);
+            t = ((f32 (*)(T_fn_8006A040_arg1 *, s32))IzPadClient_GetAxisF)(arg1, 0);
+            v[0] = ((f32 (*)(T_fn_8006A040_arg1 *, s32))IzPadClient_GetAxisF)(arg1, 1);
             v[1] = t;
             v[2] = 0.0f;
             v[3] = 1.0f;
@@ -231,8 +231,8 @@ M2C_UNK fn_8006A040(Obj803E7560 *arg0, T_fn_8006A040_arg1 *arg1, T_fn_80069D28_a
         }
         break;
     case 2:
-        t = ((f32 (*)(T_fn_8006A040_arg1 *, s32))fn_8037F7C4)(arg1, 4);
-        v[0] = ((f32 (*)(T_fn_8006A040_arg1 *, s32))fn_8037F7C4)(arg1, 5);
+        t = ((f32 (*)(T_fn_8006A040_arg1 *, s32))IzPadClient_GetAxisF)(arg1, 4);
+        v[0] = ((f32 (*)(T_fn_8006A040_arg1 *, s32))IzPadClient_GetAxisF)(arg1, 5);
         v[1] = t;
         v[2] = 0.0f;
         v[3] = 1.0f;

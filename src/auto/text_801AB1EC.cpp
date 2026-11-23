@@ -1,10 +1,10 @@
 /* Functions from 0x801AB1EC to 0x801AC8C0, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameGlobals.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 #include "cls/SlgCursorInvol.h"
 #include "cls/SlgUnitCursorBase.h"
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 #include "cls/S8019F284.h"
 
 typedef struct Str803C3328 {
@@ -217,7 +217,7 @@ typedef struct V4Words { u32 w[sizeof(struct V4) / 4]; } V4Words; /* V4 as words
 struct V4 IzVec_Add(const struct V4 *, s32);
 M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
 
-Ret801C8D28 fn_801C8D28(void *);
+Ret801C8D28 SlgUnit_UpdateTransform(void *);
 
 void IzMtx_CopyTranslate(void *,void *,void *);
 M2C_UNK IzMtx_CopyScale(s32,s32,void *);
@@ -250,7 +250,7 @@ M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 extern const char lbl_803C2BB0[];
 
@@ -266,7 +266,7 @@ void SlgUnitCursorBase_Phase1Pre(SlgUnitCursorBase *arg0);
 void SlgUnitCursorBase_Phase2Pre(SlgUnitCursorBase *arg0);
 M2C_UNK SlgUnitCursorBase_Phase3Pre(SlgUnitCursorBase *arg0);
 M2C_UNK SlgUnitCursorBase_Procedure(SlgUnitCursorBase *arg0, s32 arg1);
-void *SlgUnitCursorBase_dtor(Obj80406E20 *arg0, s32 arg1);
+void *SlgUnitCursorBase_dtor(SlgUnit *arg0, s32 arg1);
 void SlgUnitCursorBase_dtor_thunk(s32 arg0, s32 arg1);
 void SlgUnitCursorBase_Procedure_thunk(s32 arg0, s32 arg1);
 extern void IzTask_Phase1Post();
@@ -281,7 +281,7 @@ void *SlgUnitCursorBase_vtbl[20] = {
     &IzTask_Phase1Post, &SlgUnitCursorBase_Phase2Pre, &IzTask_Phase2Post, &SlgUnitCursorBase_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitCursorBase_Kill, 0, 0,
-    &SlgUnitCursorBase_dtor_thunk, &fn_8019A3D0, &SlgUnitCursorBase_Procedure_thunk, &SlgUnitCursorBase_Procedure
+    &SlgUnitCursorBase_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgUnitCursorBase_Procedure_thunk, &SlgUnitCursorBase_Procedure
 };  /* 0x80406768 size 0x50 */
 
 s32 SlgUnitCursorBase_ctor(SlgUnitCursorBase *arg0,T_fn_801AB1EC_arg1 *arg1) {
@@ -390,8 +390,8 @@ void SlgUnitCursorBase_Phase1Pre(SlgUnitCursorBase *arg0) {
 
 void SlgUnitCursorBase_Phase2Pre(SlgUnitCursorBase *arg0){
  void fn_801AC5E4(SlgUnitCursorBase *);void fn_801ABF18(SlgUnitCursorBase *,void*);s32 fn_801AC0AC(SlgUnitCursorBase *,T_fn_801AC0AC_arg1 *);
- T_fn_801AC3BC_cam *fn_8000FBB0(s32); Ret801C8D28 fn_801C8D28(void*);
- M2C_UNK fn_800AED0C(void*,s32,s32,s32,s32);M2C_UNK fn_800AEDE4(void*,s32);
+ T_fn_801AC3BC_cam *GnkEnvGet(s32); Ret801C8D28 SlgUnit_UpdateTransform(void*);
+ M2C_UNK GnuEnvChange_ctor(void*,s32,s32,s32,s32);M2C_UNK GnuEnvChange_dtor(void*,s32);
  M2C_UNK AbkPlayer_Calc(void*,f32);
  M2C_UNK IzVec_Scale(struct Quat*,struct Quat*,f32);M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);
  f32 IzVecDistance(void*,void*);
@@ -428,19 +428,19 @@ y=arg0->f50+step.y;
 z=arg0->f54+step.z;
 arg0->f4C=x;arg0->f50=y;arg0->f54=z;
 }
- fn_800AED0C(state,1,0x1B59,0,0);
+ GnuEnvChange_ctor(state,1,0x1B59,0,0);
  table=gSlgWork->f50;
  if(table)row=&table->f20[gSlgFlag->f8];else row=0;
  if(row)mode=row->f0;else mode=0;
  if(mode && (arg0->fBC->f1C&2)){
- cam=fn_8000FBB0(1)->f24;
+ cam=GnkEnvGet(1)->f24;
  actor=gSlgWork->f68;
  if(gSlgWork->f90){
  scene=gSlgFreeCursor;
  if(scene)active=scene->f140;else active=0;
  if(active){if(scene)actor=((T_lbl_8056FFBC_f68 *)gSlgFreeCursor->f140);else actor=0;}
  }
- fn_801C8D28(actor);
+ SlgUnit_UpdateTransform(actor);
  distance=IzVecDistance(&cam->fC0,actor->f4AC);
  if(distance<IzVecDistance(&cam->fC0,&arg0->f4C)){
  IzVec_Sub((struct Quat*)&direction,(s32)&arg0->f4C,(s32)&cam->fC0);IzVec_Normalize((struct Quat*)&direction,(struct Quat*)&direction);
@@ -458,26 +458,26 @@ arg0->f4C=x;arg0->f50=y;arg0->f54=z;
  IzMtx_Copy((u8*)arg0->model+0x10,(s32)arg0->mtx);
  if((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000)finalSpeed=0.0f;else finalSpeed=gSlgRoot->f50;
  AbkPlayer_Calc(arg0->model,finalSpeed);
- fn_800AEDE4(state,-1);
+ GnuEnvChange_dtor(state,-1);
  }
 }
 #pragma pop
 
 M2C_UNK SlgUnitCursorBase_Phase3Pre(SlgUnitCursorBase *arg0) {
     void fn_801AC5E4(SlgUnitCursorBase *);
-    M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
-    M2C_UNK fn_800AEDE4(void *, s32);
+    M2C_UNK GnuEnvChange_ctor(void *, s32, s32, s32, s32);
+    M2C_UNK GnuEnvChange_dtor(void *, s32);
     M2C_UNK AbkPlayer_Draw(AbkPlayer *);
-    M2C_UNK fn_8001AAF0(AbkPlayer *);
+    M2C_UNK AbkPlayer_Update(AbkPlayer *);
     u8 sp8[0x20];
 
     arg0->fD4 &= ~2;
     fn_801AC5E4(arg0);
     if ((arg0->fD4 & 2) && arg0->model != 0) {
-        fn_800AED0C(sp8, 1, 0x1B59, 0, 0);
+        GnuEnvChange_ctor(sp8, 1, 0x1B59, 0, 0);
         AbkPlayer_Draw(arg0->model);
-        fn_8001AAF0(arg0->model);
-        fn_800AEDE4(sp8, -1);
+        AbkPlayer_Update(arg0->model);
+        GnuEnvChange_dtor(sp8, -1);
     }
 }
 
@@ -497,7 +497,7 @@ void SlgUnitCursorBase_StartTrunk(SlgUnitCursorBase *arg0, s32 arg1, s32 arg2, s
     M2C_UNK fn_8001B480(void *, s32, s32, s32);
     M2C_UNK GnkErrorf(char *, ...);
     T_lbl_8056FFBC_f68 *SlgUnits_FindById(void *, s32);
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     extern const Str803C3328 lbl_803C3328;
     extern T_lbl_8056FF68 *gSlgFlag;
 
@@ -568,7 +568,7 @@ void SlgUnitCursorBase_StartTrunk(SlgUnitCursorBase *arg0, s32 arg1, s32 arg2, s
                 ratio = 0.0f;
             }
         }
-        zero = fn_801CC084(owner->f94) == 0;
+        zero = SlgGetCharCategory(owner->f94) == 0;
         if (zero) {
             if (ratio < 0.3f) {
                 mode = 4;
@@ -598,8 +598,8 @@ void SlgUnitCursorBase_StartTrunk(SlgUnitCursorBase *arg0, s32 arg1, s32 arg2, s
 
 void fn_801ABB94(SlgCursorInvol *arg0) {
     T_lbl_8056FFBC_f68 *SlgUnits_FindById(void *, s32);
-    Ret801C8D28 fn_801C8D28(void *);
-    M2C_UNK fn_80061720(void *);
+    Ret801C8D28 SlgUnit_UpdateTransform(void *);
+    M2C_UNK CollResult_Init(void *);
     M2C_UNK fn_800617C8(void *, s32);
     M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
     M2C_UNK IzVec_Normalize(struct Quat *, struct Quat *);
@@ -641,7 +641,7 @@ void fn_801ABB94(SlgCursorInvol *arg0) {
         q = (p != 0 ? &p->f20[gSlgFlag->f8] : 0);
         if ((q != 0 ? q->f0 : 0) == 0) {
             obj = SlgUnits_FindById(base->f64, arg0->fD8);
-            fn_801C8D28(obj);
+            SlgUnit_UpdateTransform(obj);
             z = 0.5f * (obj->f280 + obj->f290);
             m = obj->f27C > obj->f28C ? obj->f27C : obj->f28C;
             Vec4Copy_Set((Vec4Copy *)&arg0->f5C, 0.5f * (obj->f278 + obj->f288), obj->f298 + m, z, 1.0f);
@@ -660,16 +660,16 @@ void fn_801ABB94(SlgCursorInvol *arg0) {
         pp = mgr->fCDC;
         other = (T_lbl_8056FFBC_f68 *)(pp != 0 ? *pp : 0);
         if (other != 0) {
-            fn_80061720(ctx);
+            CollResult_Init(ctx);
             a = SlgUnits_FindById(&gSlgWork->f64_s, arg0->fD8);
-            fn_801C8D28(a);
-            fn_801C8D28((void *)other);
+            SlgUnit_UpdateTransform(a);
+            SlgUnit_UpdateTransform((void *)other);
             q1.x = other->f29C;
             q1.y = other->f2A0;
             q1.z = other->f2A4;
             q1.w = other->f2A8;
             other = SlgUnits_FindById(&gSlgWork->f64_s, arg0->fD8);
-            fn_801C8D28((void *)other);
+            SlgUnit_UpdateTransform((void *)other);
             tx.x = other->f29C;
             ty.y = other->f2A0;
             tz.z = other->f2A4;
@@ -684,7 +684,7 @@ void fn_801ABB94(SlgCursorInvol *arg0) {
             box[7] = a->f294;
             h = obj->f298;
             box[8] = a->f298 + h;
-            fn_801C8D28(obj);
+            SlgUnit_UpdateTransform(obj);
             q2.x = obj->f29C;
             q2.y = obj->f2A0;
             q2.z = obj->f2A4;
@@ -714,7 +714,7 @@ void fn_801ABB94(SlgCursorInvol *arg0) {
 void fn_801ABF18(SlgUnitCursorBase *arg0, void *arg1);
 
 void fn_801ABF18(SlgUnitCursorBase *arg0, void *arg1) {
-T_fn_801AC3BC_cam *fn_8000FBB0(s32);
+T_fn_801AC3BC_cam *GnkEnvGet(s32);
 void IzMtx_GetTrans(f32 *, void *);
 void HyCamera_GetViewMatrix(s32, void *);
 void IzMtx_Transpose(void *, void *);
@@ -745,7 +745,7 @@ if(type==0){
 arg0=0;
 }else{
 IzMtx_GetTrans((f32*)&pos,arg1);
-cam=fn_8000FBB0(1)->f24;
+cam=GnkEnvGet(1)->f24;
 HyCamera_GetViewMatrix((s32)cam,mat);
 IzMtx_Transpose(mat,mat);
 IzMtx_GetColumn(&y,mat,1);
@@ -771,9 +771,9 @@ s32 fn_801AC0AC(SlgUnitCursorBase *arg0, T_fn_801AC0AC_arg1 *arg1);
 
 s32 fn_801AC0AC(SlgUnitCursorBase *arg0,T_fn_801AC0AC_arg1 *arg1) {
     T_lbl_8056FFBC_f68 *SlgUnits_FindById(void *, s32);
-    T_fn_801AC3BC_cam *fn_8000FBB0(s32);
-    Ret801C8D28 fn_801C8D28(void *);
-    M2C_UNK fn_80061720(void *);
+    T_fn_801AC3BC_cam *GnkEnvGet(s32);
+    Ret801C8D28 SlgUnit_UpdateTransform(void *);
+    M2C_UNK CollResult_Init(void *);
     M2C_UNK fn_800617C8(void *, s32);
     M2C_UNK IzVec_Copy(struct V4 *);
     M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
@@ -786,7 +786,7 @@ s32 fn_801AC0AC(SlgUnitCursorBase *arg0,T_fn_801AC0AC_arg1 *arg1) {
     extern T_lbl_8056FFBC *gSlgWork;
     extern T_lbl_8056FF68 *gSlgFlag;
     
-    struct { struct V4 pos; u8 rest[0x74]; } ctx; /* fn_80061720's work area, the hit position first */
+    struct { struct V4 pos; u8 rest[0x74]; } ctx; /* CollResult_Init's work area, the hit position first */
     struct Quat m28;
     struct Quat m18;
     struct Quat v8;
@@ -810,8 +810,8 @@ s32 fn_801AC0AC(SlgUnitCursorBase *arg0,T_fn_801AC0AC_arg1 *arg1) {
         return 0;
     }
     base = (p != 0 ? &p->f20[gSlgFlag->f8] : 0);
-    fn_80061720(&ctx);
-    cam = fn_8000FBB0(1)->f24;
+    CollResult_Init(&ctx);
+    cam = GnkEnvGet(1)->f24;
     ((void (*)(void *, void *)) IzVec_Copy)(&m18, &cam->fC0);
     IzVec_Sub(&m28, (s32)&cam->fD0, (s32) &m18);
     IzVec_Normalize(&m28, &m28);
@@ -820,11 +820,11 @@ s32 fn_801AC0AC(SlgUnitCursorBase *arg0,T_fn_801AC0AC_arg1 *arg1) {
     if (result != 0) {
         if (SlgUnits_FindById(&gSlgWork->f64_s, arg0->fD8) != 0) {
             obj = SlgUnits_FindById(&gSlgWork->f64_s, arg0->fD8);
-            fn_801C8D28((void *) obj);
+            SlgUnit_UpdateTransform((void *) obj);
             part = &obj->f278_p;
         } else {
             obj2 = gSlgWork->f68;
-            fn_801C8D28((void *) obj2);
+            SlgUnit_UpdateTransform((void *) obj2);
             part = &obj2->f278_p;
         }
         ((void (*)(void *, void *, void *)) IzVec_Add)(&v8, (void *) part, (void *) part->f10);
@@ -853,7 +853,7 @@ s32 fn_801AC0AC(SlgUnitCursorBase *arg0,T_fn_801AC0AC_arg1 *arg1) {
 s32 fn_801AC2D0(SlgUnitCursorBase *arg0, ReqA *arg1, ReqB *arg2, void *arg3);
 
 s32 fn_801AC2D0(SlgUnitCursorBase *arg0,ReqA *arg1,ReqB *arg2, void *arg3) {
-    s32 fn_800629C8(void *, void *, s32);
+    s32 CollCapsuleLine(void *, void *, s32);
     volatile Req req;
     ReqA *a = arg1;
     ReqB *b = arg2;
@@ -913,14 +913,14 @@ s32 fn_801AC2D0(SlgUnitCursorBase *arg0,ReqA *arg1,ReqB *arg2, void *arg3) {
     req.b.h = b_h;
     req.b.i = b_i;
     req.one = 1;
-    return ((s32 (*)(void *, void *, s32, void *))fn_800629C8)((void *)&req.b, (void *)&req.a, 0, arg3);
+    return ((s32 (*)(void *, void *, s32, void *))CollCapsuleLine)((void *)&req.b, (void *)&req.a, 0, arg3);
 }
 #pragma global_optimizer reset
 void fn_801AC3BC(SlgCursorInvol *arg0, struct V4 *arg1, T_lbl_8056FFBC_f68 *arg2);
 
 void fn_801AC3BC(SlgCursorInvol *arg0, struct V4 *arg1,T_lbl_8056FFBC_f68 *arg2) {
-    T_fn_801AC3BC_cam *fn_8000FBB0(s32);
-    Ret801C8D28 fn_801C8D28(void *);
+    T_fn_801AC3BC_cam *GnkEnvGet(s32);
+    Ret801C8D28 SlgUnit_UpdateTransform(void *);
     M2C_UNK IzVec_Normalize(struct Quat *, struct Quat *);
     struct V4 IzVec_Add(const struct V4 *, s32);
     M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
@@ -930,22 +930,22 @@ void fn_801AC3BC(SlgCursorInvol *arg0, struct V4 *arg1,T_lbl_8056FFBC_f68 *arg2)
     struct Quat v;
     T_fn_801AC3BC_cam *cam;
 
-    fn_801C8D28(arg2);
+    SlgUnit_UpdateTransform(arg2);
     q.x = arg2->f29C;
     q.y = arg2->f2A0;
     q.z = arg2->f2A4;
     q.w = arg2->f2A8;
-    cam = fn_8000FBB0(1);
+    cam = GnkEnvGet(1);
     IzVec_Sub(&v, (s32)&cam->f24->fC0, (s32) &q);
     IzVec_Normalize(&v, &v);
-    fn_801C8D28(arg2);
+    SlgUnit_UpdateTransform(arg2);
     IzVec_Scale(&v, &v, 2.0f * arg2->f298);
     ((void (*)(struct V4 *, struct Quat *, struct V4 *)) IzVec_Add)(arg1, &v, &q);
 }
 
 void fn_801AC474(void *arg0, struct V4 *arg1, T_lbl_8056FFBC_f68 *arg2) {
-    T_fn_801AC3BC_cam *fn_8000FBB0(s32);
-    Ret801C8D28 fn_801C8D28(void *);
+    T_fn_801AC3BC_cam *GnkEnvGet(s32);
+    Ret801C8D28 SlgUnit_UpdateTransform(void *);
     M2C_UNK IzVec_Copy(struct V4 *);
     M2C_UNK IzVec_Normalize(struct Quat *, struct Quat *);
     struct V4 IzVec_Add(const struct V4 *, s32);
@@ -957,7 +957,7 @@ void fn_801AC474(void *arg0, struct V4 *arg1, T_lbl_8056FFBC_f68 *arg2) {
     struct Cam801AB1EC *temp_r31;
 
     if (arg2 != NULL) {
-        fn_801C8D28(arg2);
+        SlgUnit_UpdateTransform(arg2);
         q.x = arg2->f29C;
         q.y = arg2->f2A0;
         q.z = arg2->f2A4;
@@ -965,7 +965,7 @@ void fn_801AC474(void *arg0, struct V4 *arg1, T_lbl_8056FFBC_f68 *arg2) {
     } else {
         IzVec_Copy(&q);
     }
-    temp_r31 = fn_8000FBB0(1)->f24;
+    temp_r31 = GnkEnvGet(1)->f24;
     IzVec_Sub(&v, (s32) &q, (s32)&temp_r31->fC0);
     IzVec_Normalize(&v, &v);
     IzVec_Scale(&v, &v, 100.0f);
@@ -1049,7 +1049,7 @@ if(state==7) arg0->fD4&=~2;
 if(actor->fAC&0x100) arg0->fD4&=~2;
 }
 
-void *SlgUnitCursorBase_dtor(Obj80406E20 *arg0, s32 arg1) {
+void *SlgUnitCursorBase_dtor(SlgUnit *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
@@ -1065,8 +1065,8 @@ void *SlgUnitCursorBase_dtor(Obj80406E20 *arg0, s32 arg1) {
 }
 
 void SlgUnitCursorBase_dtor_thunk(s32 arg0, s32 arg1) {
-    void *SlgUnitCursorBase_dtor(Obj80406E20 *, s32);
-    SlgUnitCursorBase_dtor((Obj80406E20 *)(arg0 - 0x34), arg1);
+    void *SlgUnitCursorBase_dtor(SlgUnit *, s32);
+    SlgUnitCursorBase_dtor((SlgUnit *)(arg0 - 0x34), arg1);
 }
 
 void SlgUnitCursorBase_Procedure_thunk(s32 arg0, s32 arg1) {

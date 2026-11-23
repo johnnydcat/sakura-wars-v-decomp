@@ -4,16 +4,16 @@
 #include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80212E34_str T_fn_80212E34_str;
-typedef struct T_fn_8021302C_temp_r3 T_fn_8021302C_temp_r3;
-#define T_fn_80212E34_str_MEMBERS \
+typedef struct T_AdvSound_SaveHsl_str T_AdvSound_SaveHsl_str;
+typedef struct T_AdvSound_State2_temp_r3 T_AdvSound_State2_temp_r3;
+#define T_AdvSound_SaveHsl_str_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-struct T_fn_80212E34_str { T_fn_80212E34_str_MEMBERS };
-#define T_fn_8021302C_temp_r3_MEMBERS \
+struct T_AdvSound_SaveHsl_str { T_AdvSound_SaveHsl_str_MEMBERS };
+#define T_AdvSound_State2_temp_r3_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C;
-struct T_fn_8021302C_temp_r3 { T_fn_8021302C_temp_r3_MEMBERS };
+struct T_AdvSound_State2_temp_r3 { T_AdvSound_State2_temp_r3_MEMBERS };
 typedef struct Str803C9674 {
     /* 0x000 */ char s0[0x1B]; /* "[ADV][SE]Force Stop No %d." */
     /* 0x01B */ char s1B[0xC]; /* "SE NUM FULL" */
@@ -52,11 +52,11 @@ typedef struct Owner80212C0C {
 
 M2C_UNK GnkTask_Delete(void *);
 
-/* This file's data (values from the DOL). Defined here, after fn_80212240, so its jump table comes first in .data
- * and the small strings land in .sdata2 between fn_80212240's float literals and fn_802128FC's 1.0f. */
+/* This file's data (values from the DOL). Defined here, after AdvSequence_Phase2Pre, so its jump table comes first in .data
+ * and the small strings land in .sdata2 between AdvSequence_Phase2Pre's float literals and AdvSound_Init's 1.0f. */
 void *AdvSound_dtor(u8 *arg0, s32 arg1);
 void AdvSound_Phase2Pre(Owner80212C0C *arg0);
-void AdvSound_Slot38(AdvSound *arg0, void *arg1, s8 *arg2);
+void AdvSound_SaveHsl(AdvSound *arg0, void *arg1, s8 *arg2);
 void AdvSound_State0(AdvSound *arg0);
 void AdvSound_State1(AdvSound *arg0);
 void AdvSound_State2(AdvSound *arg0);
@@ -76,7 +76,7 @@ void MrsUnit_PrintStatus(void);
 Key8056F580 lbl_8056F580 = {"BankId", 0};
 /* {id, name, pointer-to-member} table filled by the static initialiser at the end of the file; const so mwcc lets
  * the initialiser's epilogue restores pass its stores (a C++ table of PTMFs in the original). */
-__declspec(section ".data") const M2C_UNK lbl_8040B308[20] = {
+__declspec(section ".data") const M2C_UNK AdvSound_CommandTable[20] = {
     3, (s32)"loadhsl", 0, 0, 0,
     0x100F1000, (s32)"loadbank", 0, 0, 0,
     0x100F1001, (s32)"wait", 0, 0, 0,
@@ -85,7 +85,7 @@ __declspec(section ".data") const M2C_UNK lbl_8040B308[20] = {
 M2C_UNK AdvSound_vtbl[16] = {
     0, 0, (s32)AdvSound_dtor, (s32)MrsUnit_Phase1Pre, (s32)IzTask_Phase1Post, (s32)AdvSound_Phase2Pre, (s32)IzTask_Phase2Post,
     (s32)IzTask_Phase3Pre, (s32)IzTask_Phase3Post, (s32)IzTask_Phase4Pre, (s32)IzTask_Phase4Post, (s32)IzTask_CanDelete, (s32)IzTask_Slot30,
-    (s32)IzTask_Kill, (s32)AdvSound_Slot38, (s32)MrsUnit_PrintStatus,
+    (s32)IzTask_Kill, (s32)AdvSound_SaveHsl, (s32)MrsUnit_PrintStatus,
 };
 typedef struct { s32 a, b, c; } Ptmf_802131C4;
 typedef struct { s32 id; s32 name; Ptmf_802131C4 fn; } Ent_802131C4;
@@ -101,7 +101,7 @@ const Str803C9674 lbl_803C9674 = {
 
 void *AdvSound_ctor(u8 *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
-    void fn_802128FC(AdvSound *);
+    void AdvSound_Init(AdvSound *);
     s32 *GnkNew(s32);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
     s32 *temp_r3;
@@ -111,7 +111,7 @@ void *AdvSound_ctor(u8 *arg0, M2C_UNK arg1) {
 
     MrsUnit_ctor(arg0, arg1, 0x100F);
     obj->f10 = AdvSound_vtbl;
-    fn_802128FC(obj);
+    AdvSound_Init(obj);
     i = 0;
     off = 0;
     zero = 0;
@@ -124,12 +124,12 @@ void *AdvSound_ctor(u8 *arg0, M2C_UNK arg1) {
         *(s32 **)(arg0 + off + 0x98) = temp_r3;
         off += 8;
     } while (i < 8);
-    MrsUnit_AddCommandTable(arg0, (void *)lbl_8040B308);
+    MrsUnit_AddCommandTable(arg0, (void *)AdvSound_CommandTable);
     return arg0;
 }
 
 void *AdvSound_dtor(u8 *arg0, s32 arg1) {
-    void fn_8021291C(AdvSound *);
+    void AdvSound_Release(AdvSound *);
     M2C_UNK DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
     M2C_UNK GnkDelete(void *);
     M2C_UNK MrsUnit_dtor(void *, s32);
@@ -141,7 +141,7 @@ void *AdvSound_dtor(u8 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         obj->f10 = AdvSound_vtbl;
-        fn_8021291C(obj);
+        AdvSound_Release(obj);
         i = 0;
         off = 0;
         zero = 0;
@@ -165,33 +165,33 @@ void *AdvSound_dtor(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_802128FC(AdvSound *arg0);
-void fn_802128FC(AdvSound *arg0) {
+void AdvSound_Init(AdvSound *arg0);
+void AdvSound_Init(AdvSound *arg0) {
     arg0->fD4 = 0;
     arg0->fD8 = -1;
     arg0->fDC = -1;
     arg0->fE0 = 1.0f;
 }
 
-void fn_8021291C(AdvSound *arg0);
-typedef struct V_fn_8021291C_p {
+void AdvSound_Release(AdvSound *arg0);
+typedef struct V_AdvSound_Release_p {
     u8 p0[0x8];
     u8 f8[0x90];
     s32 f98;
-} V_fn_8021291C_p;
-void fn_8021291C(AdvSound *arg0) {
+} V_AdvSound_Release_p;
+void AdvSound_Release(AdvSound *arg0) {
     M2C_UNK GnkMsStopSound(s32);
     M2C_UNK GnkMsReleaseSoundHandle(s32);
     void AdvSound_StopAdxBgm(AdvSound *);
-    V_fn_8021291C_p *p;
+    V_AdvSound_Release_p *p;
     s32 i;
 
     i = 0;
-    p = (V_fn_8021291C_p *)arg0;
+    p = (V_AdvSound_Release_p *)arg0;
     while (i < arg0->fD4) {
         GnkMsStopSound(p->f98);
         GnkMsReleaseSoundHandle(p->f98);
-        p = (V_fn_8021291C_p *)(p->f8);
+        p = (V_AdvSound_Release_p *)(p->f8);
         i++;
     }
     arg0->fD4 = 0;
@@ -200,11 +200,11 @@ void fn_8021291C(AdvSound *arg0) {
 
 void AdvSound_Phase2Pre(Owner80212C0C *arg0)
 {
-  s32 fn_8000F1B8(void);
-  s32 fn_80092B34(u64);
+  s32 GnkIsDebugMode(void);
+  s32 MrsPad_IsHold(u64);
   s32 GnkMsIsSoundFree(s32);
   M2C_UNK GnkMsStopSound(s32);
-  void fn_8001788C(void *, const char *, ...);
+  void GnkTagPrintf(void *, const char *, ...);
   void IzMemCopy(void *, void *, s32);
   s32 GnkMsIsVoicePlaying(s32);
   s32 GnkMsIsVoicePlayEnd(s32);
@@ -218,7 +218,7 @@ void AdvSound_Phase2Pre(Owner80212C0C *arg0)
   Entry80212C0C saved;
   s32 last;
 
-  force = (fn_8000F1B8() != 0) && (owner->count > 0) && (fn_80092B34(0x440000ULL) != 0) && (fn_80092B34(0x880000ULL) != 0);
+  force = (GnkIsDebugMode() != 0) && (owner->count > 0) && (MrsPad_IsHold(0x440000ULL) != 0) && (MrsPad_IsHold(0x880000ULL) != 0);
   cursor = owner;
   entry = owner->entries;
   i = 0;
@@ -229,7 +229,7 @@ void AdvSound_Phase2Pre(Owner80212C0C *arg0)
       GnkMsStopSound(cursor->entries[0].data);
       if (force)
       {
-        fn_8001788C(owner, lbl_803C9674.s0, cursor->entries[0].id);
+        GnkTagPrintf(owner, lbl_803C9674.s0, cursor->entries[0].id);
       }
       last = owner->count - 1;
       if (i < last)
@@ -270,42 +270,42 @@ void AdvSound_Phase2Pre(Owner80212C0C *arg0)
   }
 }
 
-typedef struct V_fn_80212B20_arg0_arg0_fD4_8 {
+typedef struct V_AdvSound_PlaySe_arg0_arg0_fD4_8 {
     u8 p0[0x94];
     s32 f94;
     s32 * f98;
-} V_fn_80212B20_arg0_arg0_fD4_8;
+} V_AdvSound_PlaySe_arg0_arg0_fD4_8;
 s32 AdvSound_PlaySe(S80212B20 *arg0, s32 arg1) {
     M2C_UNK SysRequestAdvSE(s32, s32 *, s32);
-    M2C_UNK fn_800179FC(void *, const char *, ...);
+    M2C_UNK GnkTagErrorf(void *, const char *, ...);
     s32 fn_80212E2C();
     extern const Str803C9674 lbl_803C9674;
 
     if (arg0->fD4 >= 8) {
-        fn_800179FC(arg0, lbl_803C9674.s1B);
+        GnkTagErrorf(arg0, lbl_803C9674.s1B);
         return 0;
     }
     if (fn_80212E2C(arg0, arg1) != 0) {
         return 0;
     }
     {
-    V_fn_80212B20_arg0_arg0_fD4_8 *vV_fn_80212B20_arg0_arg0_fD4_8 = (V_fn_80212B20_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8);
+    V_AdvSound_PlaySe_arg0_arg0_fD4_8 *vV_fn_80212B20_arg0_arg0_fD4_8 = (V_AdvSound_PlaySe_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8);
     vV_fn_80212B20_arg0_arg0_fD4_8->f94 = arg1;
     }
     {
-    V_fn_80212B20_arg0_arg0_fD4_8 *vV_fn_80212B20_arg0_arg0_fD4_82 = (V_fn_80212B20_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8);
+    V_AdvSound_PlaySe_arg0_arg0_fD4_8 *vV_fn_80212B20_arg0_arg0_fD4_82 = (V_AdvSound_PlaySe_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8);
     SysRequestAdvSE(arg1, vV_fn_80212B20_arg0_arg0_fD4_82->f98, 0);
     }
     {
-    V_fn_80212B20_arg0_arg0_fD4_8 *vV_fn_80212B20_arg0_arg0_fD4_83 = (V_fn_80212B20_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8);
+    V_AdvSound_PlaySe_arg0_arg0_fD4_8 *vV_fn_80212B20_arg0_arg0_fD4_83 = (V_AdvSound_PlaySe_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8);
     if (*vV_fn_80212B20_arg0_arg0_fD4_83->f98 == 0) {
-        fn_800179FC(arg0, lbl_803C9674.s27);
+        GnkTagErrorf(arg0, lbl_803C9674.s27);
         return 0;
     }
     }
     arg0->fD4 += 1;
     {
-    V_fn_80212B20_arg0_arg0_fD4_8 *vV_fn_80212B20_arg0_arg0_fD4_84 = (V_fn_80212B20_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8);
+    V_AdvSound_PlaySe_arg0_arg0_fD4_8 *vV_fn_80212B20_arg0_arg0_fD4_84 = (V_AdvSound_PlaySe_arg0_arg0_fD4_8 *)((u8 *) arg0 + arg0->fD4 * 8);
     return vV_fn_80212B20_arg0_arg0_fD4_84->f94;
     }
 }
@@ -344,17 +344,17 @@ void AdvSound_StopSe(Owner80212C0C *obj, s32 arg1) {
     }
 }
 
-typedef struct V_fn_80212CD8_arg0_a8_e {
+typedef struct V_AdvSound_IsSePlaying_arg0_a8_e {
     s32 f0;
     s32 f4;
-} V_fn_80212CD8_arg0_a8_e;
-typedef struct V_fn_80212CD8_arg0_a8 {
+} V_AdvSound_IsSePlaying_arg0_a8_e;
+typedef struct V_AdvSound_IsSePlaying_arg0_a8 {
     u8 p0[0x94];
-    V_fn_80212CD8_arg0_a8_e a[1];
+    V_AdvSound_IsSePlaying_arg0_a8_e a[1];
     u8 p9C[0x38];
     s32 fD4;
-} V_fn_80212CD8_arg0_a8;
-s32 fn_80212CD8(V_fn_80212CD8_arg0_a8 *arg0, s32 arg1) {
+} V_AdvSound_IsSePlaying_arg0_a8;
+s32 AdvSound_IsSePlaying(V_AdvSound_IsSePlaying_arg0_a8 *arg0, s32 arg1) {
     s32 GnkMsIsSoundFree(s32);
     s32 i;
 
@@ -395,7 +395,7 @@ void AdvSound_StopAdxBgm(AdvSound *arg0) {
     arg0->f4 = (s32) (arg0->f4 & 0xFFFF7FFF);
 }
 
-void fn_80212E0C(AdvSound *arg0, f32 arg1) {
+void AdvSound_SetBgmVolume(AdvSound *arg0, f32 arg1) {
     M2C_UNK GnkMsSetVoiceVolume(s32, f32);
 
     arg0->fE0 = arg1;
@@ -409,17 +409,17 @@ s32 fn_80212E2C(void) {
     return 0;
 }
 
-typedef struct V_fn_80212E34_cursor {
+typedef struct V_AdvSound_SaveHsl_cursor {
     u8 p0[0x8];
     u8 f8[0x8C];
     s32 f94;
-} V_fn_80212E34_cursor;
-void AdvSound_Slot38(AdvSound *arg0,void *arg1,s8 *arg2) {
+} V_AdvSound_SaveHsl_cursor;
+void AdvSound_SaveHsl(AdvSound *arg0,void *arg1,s8 *arg2) {
 Event12E34 *p;
 Event12E34 *q;
-T_fn_80212E34_str *str;
+T_AdvSound_SaveHsl_str *str;
 s32 len,v;
-V_fn_80212E34_cursor *cursor;
+V_AdvSound_SaveHsl_cursor *cursor;
 s32 i;
 p=IzHslElement_AddChild(arg1);
 p->unk4=1; p->unk10=2;
@@ -441,8 +441,8 @@ str=temp.str;
 if(str && --str->f8==0) IzFree(str,0);
 }
 }
-cursor=(V_fn_80212E34_cursor *)arg0;
-for(i=0;i<arg0->fD4;cursor = (V_fn_80212E34_cursor *)(cursor->f8),i++) {
+cursor=(V_AdvSound_SaveHsl_cursor *)arg0;
+for(i=0;i<arg0->fD4;cursor = (V_AdvSound_SaveHsl_cursor *)(cursor->f8),i++) {
 v=cursor->f94;
 q=IzHslElement_AddChild(p);
 q->unk4=0; q->unk10=0; q->unkC=v;
@@ -453,8 +453,8 @@ q->str=0;
 }
 
 void AdvSound_State1(AdvSound *arg0) {
-    s32 fn_8000CD24();
-    M2C_UNK fn_8000CD50(s32);
+    s32 SysSoundIsReady();
+    M2C_UNK SysSoundRequest(s32);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
     s32 temp_r0;
@@ -462,11 +462,11 @@ void AdvSound_State1(AdvSound *arg0) {
     temp_r0 = arg0->f58;
     switch (temp_r0) {                              /* irregular */
     case 0:
-        fn_8000CD50(arg0->f38);
+        SysSoundRequest(arg0->f38);
         arg0->f58 = (s32) (arg0->f58 + 1);
         /* fallthrough */
     case 1:
-        if (fn_8000CD24() != 0) {
+        if (SysSoundIsReady() != 0) {
             arg0->fD8 = (s32) arg0->f38;
             sp8 = 0;
             MrsUnit_SetResult(arg0, &sp8);
@@ -476,14 +476,14 @@ void AdvSound_State1(AdvSound *arg0) {
 }
 
 void AdvSound_State2(AdvSound *arg0) {
-    s32 fn_80212CD8();
+    s32 AdvSound_IsSePlaying();
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     void *ScrSystem_Get(void);
     void *ScrSystem_FindHandle(void *, s32);
     s32 sp8;
-    T_fn_8021302C_temp_r3 *temp_r3;
+    T_AdvSound_State2_temp_r3 *temp_r3;
 
-    if (fn_80212CD8(arg0, arg0->f38) == 0) {
+    if (AdvSound_IsSePlaying(arg0, arg0->f38) == 0) {
         if (arg0->f34 >= 2) {
             temp_r3 = ScrSystem_FindHandle(ScrSystem_Get(), arg0->f3C);
             if (temp_r3 != NULL) {
@@ -511,7 +511,7 @@ Pair130A4 *src=((Pair130A4 *)arg0->f38);
 base.a=src->a; base.b=src->b;
 switch(arg0->f58){
 case 0:
-fn_8021291C(arg0);
+AdvSound_Release(arg0);
 a.v=IzHslNode_GetAttr(&base,(s32)lbl_8056F580.name);
 if(a.p.b>=0) {out=a.p.b; MrsUnit_InsertCommand1(arg0,0x100F1000,&out); arg0->f58++; break;}
 arg0->f58++;
@@ -528,12 +528,12 @@ zero=0;MrsUnit_SetResult(arg0,&zero);break;
 /* ---- the file's static initialiser (was auto/text_802131C4.c) ---- */
 extern const Ptmf_802131C4 lbl_803C9750;
 
-void fn_802131C4(void) {
-    ((Ent_802131C4 *)lbl_8040B308)[0].fn = lbl_8040B398;
-    ((Ent_802131C4 *)lbl_8040B308)[1].fn = lbl_8040B3A4;
-    ((Ent_802131C4 *)lbl_8040B308)[2].fn = lbl_8040B3B0;
-    ((Ent_802131C4 *)lbl_8040B308)[3].fn = lbl_803C9750;
+void AdvSound_SInit(void) {
+    ((Ent_802131C4 *)AdvSound_CommandTable)[0].fn = lbl_8040B398;
+    ((Ent_802131C4 *)AdvSound_CommandTable)[1].fn = lbl_8040B3A4;
+    ((Ent_802131C4 *)AdvSound_CommandTable)[2].fn = lbl_8040B3B0;
+    ((Ent_802131C4 *)AdvSound_CommandTable)[3].fn = lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3194)(void) = fn_802131C4;
+__declspec(section ".ctors") static void (*const lbl_803B3194)(void) = AdvSound_SInit;

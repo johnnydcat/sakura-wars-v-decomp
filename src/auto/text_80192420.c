@@ -3,8 +3,8 @@
 #include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/SlgUnitStateBase.h"
-#include "cls/Obj80406808.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgFreeCursorUnit.h"
+#include "cls/SlgUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* R_fn_8019F208: object returned by SlgUnits_FindEntryByCharId (s52) */
 #define R_fn_8019F208_MEMBERS \
@@ -58,7 +58,7 @@ M2C_UNK IzTask_Phase1Pre();
 M2C_UNK SlgUnitStateBase_Kill();
 M2C_UNK SlgUnitStateBase_Phase4Pre();
 
-s32 fn_8019F8C0(void *);
+s32 SlgGetBattleIndex(void *);
 
 #pragma cplusplus on
 
@@ -114,7 +114,7 @@ void SlgUnitStateCaptainCommand_Kill(void) {
 
 #pragma cplusplus on
 extern "C" void SlgUnitStateCaptainCommand_SelectConsentVoice(SlgUnitStateCaptainCommand *);
-extern "C" void fn_801924D8(SlgUnitStateCaptainCommand *arg0) {
+extern "C" void SlgUnitStateCaptainCommand_Slot4C(SlgUnitStateCaptainCommand *arg0) {
     SlgUnitStateCaptainCommand_SelectConsentVoice(arg0);
     arg0->f4C->fB4 &= ~2;
     {
@@ -158,29 +158,29 @@ void SlgUnitStateCaptainCommand_SelectConsentVoice(SlgUnitStateCaptainCommand *a
  s32 SlgUnits_FindEntryByCharId(void *,s32,s32);
  extern T_lbl_8056FF68 *gSlgFlag;
 
- Obj80406E20 *items[5];
+ SlgUnit *items[5];
  s32 selected;
  u32 count;
  const s32 *row,*value;
- Obj80406E20 **item;
+ SlgUnit **item;
  u32 needed,i,j,hits,k;
  s32 lookup;
  struct { s32 n; } actor;
  R_fn_8019F208 *p; void *data; T_lbl_8056FF68 *entry;
  if(!(gSlgMain?gSlgMain->fA8:0)) return;
  selected=-1;
- if(fn_8019F8C0(&arg0->f34)==14) {
+ if(SlgGetBattleIndex(&arg0->f34)==14) {
  count=0;
  p=(R_fn_8019F208 *)SlgUnits_FindEntryByCharId(&gSlgWork->f64,2,0);
- if(p && !(p->fAC&0x1000)) items[count++]=(Obj80406E20 *)p;
+ if(p && !(p->fAC&0x1000)) items[count++]=(SlgUnit *)p;
 p=(R_fn_8019F208 *)SlgUnits_FindEntryByCharId(&gSlgWork->f64,3,0);
- if(p && !(p->fAC&0x1000)) items[count++]=(Obj80406E20 *)p;
+ if(p && !(p->fAC&0x1000)) items[count++]=(SlgUnit *)p;
 p=(R_fn_8019F208 *)SlgUnits_FindEntryByCharId(&gSlgWork->f64,4,0);
- if(p && !(p->fAC&0x1000)) items[count++]=(Obj80406E20 *)p;
+ if(p && !(p->fAC&0x1000)) items[count++]=(SlgUnit *)p;
 p=(R_fn_8019F208 *)SlgUnits_FindEntryByCharId(&gSlgWork->f64,5,0);
- if(p && !(p->fAC&0x1000)) items[count++]=(Obj80406E20 *)p;
+ if(p && !(p->fAC&0x1000)) items[count++]=(SlgUnit *)p;
 p=(R_fn_8019F208 *)SlgUnits_FindEntryByCharId(&gSlgWork->f64,6,0);
- if(p && !(p->fAC&0x1000)) items[count++]=(Obj80406E20 *)p;
+ if(p && !(p->fAC&0x1000)) items[count++]=(SlgUnit *)p;
  for(i=0,row=&lbl_803C22B0[0][0];i<16;i++,row+=7) {
  needed=row[5];
  if(count==needed) {
@@ -244,7 +244,7 @@ static void fn_80197728(SlgUnitStateCaptainCommand *arg0) {
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
 
@@ -256,16 +256,16 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 
-extern void fn_800F0240();
+extern void SlgMsgNode_OnMessage();
 
-extern void fn_800F02DC();
+extern void SlgUnitStateBase_CanChangeState();
 void *SlgUnitStateCaptainCommand_vtbl[22] = {
     0, 0, &SlgUnitStateCaptainCommand_dtor, &SlgUnitStateCaptainCommand_Phase1Pre,
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateCaptainCommand_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateCaptainCommand_Kill, 0, 0,
-    &SlgUnitStateCaptainCommand_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_801924D8,
-    &fn_800F02DC, 0
+    &SlgUnitStateCaptainCommand_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgUnitStateCaptainCommand_Slot4C,
+    &SlgUnitStateBase_CanChangeState, 0
 };
 
 /* data (moved from auto_data/rodata_803C0250.c) */

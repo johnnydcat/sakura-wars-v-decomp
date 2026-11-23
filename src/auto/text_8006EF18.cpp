@@ -1,7 +1,7 @@
 /* Functions from 0x8006EF18 to 0x8006F940, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
@@ -144,9 +144,9 @@ void MrsLipsync_stop(MrsLipsync *arg0) {
     MrsUnit_SetResult(arg0, &sp8);
 }
 void MrsLipsync_load(MrsLipsync *arg0) {
- void *GnkTask_New(u32); void fn_8001788C(void*,void*,...); void fn_800179FC(void*,void*,...);
- void MrsMakePath(S803AF2B4_f8 **,s32,...); void fn_8008F074(S803AF2B4_f8 **,s32);
- u32 fn_8008F504(s32); void *fn_8008F528(s32); void MrsUnit_SetResult(void*,s32*);
+ void *GnkTask_New(u32); void GnkTagPrintf(void*,void*,...); void GnkTagErrorf(void*,void*,...);
+ void MrsMakePath(S803AF2B4_f8 **,s32,...); void MrsGetPathname(S803AF2B4_f8 **,s32);
+ u32 MrsMemory_GetAreaSize(s32); void *MrsMemory_GetAreaAddr(s32); void MrsUnit_SetResult(void*,s32*);
  void *GnuFile_ctor(void*,void*,void*,void*,s32,s32,s32);
  void IzFree(void*,s32); void *IzMemCopy(void*,void*,u32);
   extern void *gIzEmptyString;
@@ -174,7 +174,7 @@ void MrsLipsync_load(MrsLipsync *arg0) {
  if(obj) {
  MrsMakePath(&sp20,7,arg0->f38);flag1=1;
  if(sp20) str=sp20->fC; else str=gIzEmptyString;
- fn_8008F074(&sp1C,7);flag2=1;
+ MrsGetPathname(&sp1C,7);flag2=1;
  obj=(GnuFile *)GnuFile_ctor(obj,arg0,sp1C?sp1C->fC:gIzEmptyString,str,0,0,0);
  }
  arg0->f98=obj;
@@ -184,9 +184,9 @@ void MrsLipsync_load(MrsLipsync *arg0) {
  case 1:
  p=arg0->f98;flags=p->f4;
  if(flags&0x80000000)break;
- if(!(flags&0x20000000)||(flags&0x40000000)) {fn_800179FC(arg0,base->s64,arg0->f38);goto fail;}
+ if(!(flags&0x20000000)||(flags&0x40000000)) {GnkTagErrorf(arg0,base->s64,arg0->f38);goto fail;}
  hdr=(GnuFile_f48 *)((p->f48));
- if(!hdr || hdr->f0!=0x474C4950) {fn_800179FC(arg0,base->s80);goto fail;}
+ if(!hdr || hdr->f0!=0x474C4950) {GnkTagErrorf(arg0,base->s80);goto fail;}
  q=hdr->f8;
  hdr=(GnuFile_f48 *)((u8*)hdr+(((u32)q>>24)|(((u32)q>>8)&0xFF00)|(((u32)q<<24)|(((u32)q<<8)&0xFF0000))));
  sp14=hdr->f0;hdr->f0=__lwbrx(&sp14,0);
@@ -200,13 +200,13 @@ void MrsLipsync_load(MrsLipsync *arg0) {
  arg0->f58++;
  case 2:
  p=arg0->f98;size=((u32)p->f4C);
- if(size>fn_8008F504(1)) {fn_800179FC(arg0,base->s9C,fn_8008F504(1),((u32)arg0->f98->f4C));goto fail;}
- copy=arg0->f98;IzMemCopy(fn_8008F528(1),((void*)copy->f48),((u32)copy->f4C));
+ if(size>MrsMemory_GetAreaSize(1)) {GnkTagErrorf(arg0,base->s9C,MrsMemory_GetAreaSize(1),((u32)arg0->f98->f4C));goto fail;}
+ copy=arg0->f98;IzMemCopy(MrsMemory_GetAreaAddr(1),((void*)copy->f48),((u32)copy->f4C));
  p=arg0->f98;if(p) { 
  ((Obj80406E20V*)p)->m800074F8();
  arg0->f98=0; }
  arg0->f94=arg0->f38; arg0->f4|=0x8000;
- fn_8001788C(arg0,base->sC8,arg0->f38);
+ GnkTagPrintf(arg0,base->sC8,arg0->f38);
  sp18=0;MrsUnit_SetResult(arg0,&sp18);
  }
 }

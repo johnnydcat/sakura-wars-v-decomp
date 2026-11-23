@@ -7,13 +7,13 @@ s32 GnkNew(s32);
 
 extern S80019320 *gGnkHbm;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 void * GnkHbm_ctor(s32 arg0);
 
 M2C_UNK GnkHbm_Update(void *arg0);
 
-void fn_800192D8(void *arg0);
+void GnkHbm_Reset(void *arg0);
 
 void fn_80019320(void *arg0, s32 arg1);
 
@@ -45,7 +45,7 @@ s32 GnkHbmIsActive(void) {
     return 0;
 }
 
-s32 fn_800193C0(void) {
+s32 GnkHbmIsEnabled(void) {
     extern S80019320 *gGnkHbm;
     if (gGnkHbm != NULL) {
         s32 result = 0;
@@ -57,7 +57,7 @@ s32 fn_800193C0(void) {
     return 0;
 }
 
-s32 fn_800193F8(void) {
+s32 GnkHbmEnable(void) {
     extern S80019320 *gGnkHbm;
     if (gGnkHbm != NULL) {
         gGnkHbm->f2F64 = 1;
@@ -66,7 +66,7 @@ s32 fn_800193F8(void) {
     return 0;
 }
 
-s32 fn_8001941C(s32 arg0) {
+s32 GnkHbmDisable(s32 arg0) {
     extern S80019320 *gGnkHbm;
     if (gGnkHbm != NULL) {
         gGnkHbm->f2F64 = 0;
@@ -113,16 +113,16 @@ s32 fn_800194F4(void) {
     return 0;
 }
 
-void fn_80019518(void) {
-    void fn_800192D8(void *);
+void GnkHbmReset(void) {
+    void GnkHbm_Reset(void *);
     extern S80019320 *gGnkHbm;
 
     if (gGnkHbm != NULL) {
-        fn_800192D8(gGnkHbm);
+        GnkHbm_Reset(gGnkHbm);
     }
 }
 
-s32 fn_8001952C(void) {
+s32 GnkHbmGetState(void) {
     extern S80019320 *gGnkHbm;
     s32 result;
 

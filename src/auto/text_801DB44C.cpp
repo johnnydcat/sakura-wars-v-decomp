@@ -1,7 +1,7 @@
 /* Functions from 0x801DB44C to 0x801DEE7C, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 /* S801DB44C: first parameter of fn_801DB44C, fn_801DB6C4 */
 #define S801DB44C_MEMBERS \
     s32 f0; \
@@ -61,12 +61,12 @@ typedef struct Obj804083E0 {
     u8 p86[0xA];
     u8 f90;
     u8 p91[0x3];
-    union { struct T801DB44C_arg7 *f94; struct T801DC3C0_p *f94_1; struct Obj803DFE00V *f94_1_1; };
-    union { struct T801DC3C0_p *f98; struct Obj803DFE00V *f98_1; };
-    union { struct Obj804083E0 *f9C; struct T801DC3C0_p *f9C_1; struct Obj803DFE00V *f9C_1_1; };
-    union { struct Obj804083E0 *fA0; struct T801DC3C0_p *fA0_1; struct Obj803DFE00V *fA0_1_1; };
-    union { struct T801DC3C0_p *fA4; struct Obj803DFE00V *fA4_1; };
-    union { struct T801DBF30_obj *fA8; void *fA8_1; };
+    union { struct T801DB44C_arg7 *f94; struct T_AdvStickLips_StateLoad_p *f94_1; struct Obj803DFE00V *f94_1_1; };
+    union { struct T_AdvStickLips_StateLoad_p *f98; struct Obj803DFE00V *f98_1; };
+    union { struct Obj804083E0 *f9C; struct T_AdvStickLips_StateLoad_p *f9C_1; struct Obj803DFE00V *f9C_1_1; };
+    union { struct Obj804083E0 *fA0; struct T_AdvStickLips_StateLoad_p *fA0_1; struct Obj803DFE00V *fA0_1_1; };
+    union { struct T_AdvStickLips_StateLoad_p *fA4; struct Obj803DFE00V *fA4_1; };
+    union { struct T_AdvStickLips_SetupText_obj *fA8; void *fA8_1; };
     s32 fAC;
     char *fB0;
     f32 fB4;
@@ -83,7 +83,7 @@ typedef struct Obj804083E0 {
     s32 f1B0;
     s32 f1B4;
 } Obj804083E0;
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -92,19 +92,19 @@ extern "C" {
     u8 p0[0x38]; \
     struct T801DB44C_arg7_f38 *f38;
 typedef struct T801DB44C_arg7 { T801DB44C_arg7_MEMBERS } T801DB44C_arg7;
-/* Obj804083E0: object behind fn_801DBBC8:arg0 (inferred from its accesses, s51) */
-/* Obj804083E0: object behind fn_801DBBF0:arg0, AdvStickLips_State1:arg0 (inferred from its accesses, s51) */
-/* T801DBF30_obj: object behind AdvStickLips_SetupText:obj (inferred from its accesses, s51) */
-#define T801DBF30_obj_MEMBERS \
+/* Obj804083E0: object behind AdvStickLips_Init:arg0 (inferred from its accesses, s51) */
+/* Obj804083E0: object behind AdvStickLips_Release:arg0, AdvStickLips_State1:arg0 (inferred from its accesses, s51) */
+/* T_AdvStickLips_SetupText_obj: object behind AdvStickLips_SetupText:obj (inferred from its accesses, s51) */
+#define T_AdvStickLips_SetupText_obj_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     s32 f8; \
     char fC[0x2C]; /* text */ \
     f32 f38; \
     f32 f3C;
-typedef struct T801DBF30_obj { T801DBF30_obj_MEMBERS } T801DBF30_obj;
-/* T801DC3C0_p: object behind AdvStickLips_StateLoad:p (inferred from its accesses, s51) */
-typedef struct T801DC3C0_p {
+typedef struct T_AdvStickLips_SetupText_obj { T_AdvStickLips_SetupText_obj_MEMBERS } T_AdvStickLips_SetupText_obj;
+/* T_AdvStickLips_StateLoad_p: object behind AdvStickLips_StateLoad:p (inferred from its accesses, s51) */
+typedef struct T_AdvStickLips_StateLoad_p {
     u8 p0[0x4];
     u32 f4;
     u8 p8[0x30];
@@ -114,7 +114,7 @@ typedef struct T801DC3C0_p {
     u8 p44[0x4];
     s32 f48;
     s32 f4C;
-} T801DC3C0_p;
+} T_AdvStickLips_StateLoad_p;
 /* T801DD7E4_o: object behind fn_801DD7E4:o (inferred from its accesses, s51) */
 typedef struct T801DD7E4_o {
     u8 p0[0x18];
@@ -130,8 +130,8 @@ typedef struct T801DD7E4_o {
     s32 f58;
     s32 f5C;
 } T801DD7E4_o;
-/* T801DE220_obj: object behind fn_801DB44C:obj, fn_801DB7A0:temp_r3, fn_801DBCE0:temp_r3, fn_801DE220:obj (inferred from its accesses, s51) */
-#define T801DE220_obj_MEMBERS \
+/* T_AdvStickLips_Draw_obj: object behind fn_801DB44C:obj, fn_801DB7A0:temp_r3, AdvStickLips_SetCursorPos:temp_r3, AdvStickLips_Draw:obj (inferred from its accesses, s51) */
+#define T_AdvStickLips_Draw_obj_MEMBERS \
     u8 p0[0x74]; \
     u32 f74; \
     u32 f78; \
@@ -144,10 +144,10 @@ typedef struct T801DD7E4_o {
     s32 fD4; \
     u8 pD8[0x18]; \
     s32 fF0;
-typedef struct T801DE220_obj { T801DE220_obj_MEMBERS } T801DE220_obj;
+typedef struct T_AdvStickLips_Draw_obj { T_AdvStickLips_Draw_obj_MEMBERS } T_AdvStickLips_Draw_obj;
 /* Obj804083E0: vtable lbl_804083C8 (auto/text_801DB44C.c) */
 /* Obj804083E0: vtable lbl_804083E0 (auto/text_801DB44C.c) */
-/* S801DE220_p: pointer type inferred from use (tinf): fn_801DE220:p */
+/* S801DE220_p: pointer type inferred from use (tinf): AdvStickLips_Draw:p */
 #define S801DE220_p_MEMBERS \
     u8 p0[0x6C]; \
     u8 f6C[0x68]; \
@@ -171,9 +171,9 @@ typedef struct T801DB44C_arg7_f38 T801DB44C_arg7_f38;
 typedef struct T_lbl_803C5368 T_lbl_803C5368;
 typedef struct Obj803DFE00_f40 Obj803DFE00_f40;
 typedef struct Obj803DFE00_f38 Obj803DFE00_f38;
-typedef struct T_fn_801DBB24_temp_r3 T_fn_801DBB24_temp_r3;
-typedef struct T_fn_801DBCE0_temp_r3_2 T_fn_801DBCE0_temp_r3_2;
-typedef struct T_fn_801DE220_ent T_fn_801DE220_ent;
+typedef struct T_AdvStickLips_dtor_temp_r3 T_AdvStickLips_dtor_temp_r3;
+typedef struct T_AdvStickLips_SetCursorPos_temp_r3_2 T_AdvStickLips_SetCursorPos_temp_r3_2;
+typedef struct T_AdvStickLips_Draw_ent T_AdvStickLips_Draw_ent;
 #define T801DB44C_arg7_f38_MEMBERS \
     s32 h[17]; /* handles */
 struct T801DB44C_arg7_f38 { T801DB44C_arg7_f38_MEMBERS };
@@ -191,21 +191,21 @@ struct Obj803DFE00_f40 { Obj803DFE00_f40_MEMBERS };
     s32 f8; \
     s32 fC;
 struct Obj803DFE00_f38 { Obj803DFE00_f38_MEMBERS };
-#define T_fn_801DBB24_temp_r3_MEMBERS \
+#define T_AdvStickLips_dtor_temp_r3_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-struct T_fn_801DBB24_temp_r3 { T_fn_801DBB24_temp_r3_MEMBERS };
-#define T_fn_801DBCE0_temp_r3_2_MEMBERS \
+struct T_AdvStickLips_dtor_temp_r3 { T_AdvStickLips_dtor_temp_r3_MEMBERS };
+#define T_AdvStickLips_SetCursorPos_temp_r3_2_MEMBERS \
     u8 p0[0xF8]; \
     f32 fF8; \
     f32 fFC;
-struct T_fn_801DBCE0_temp_r3_2 { T_fn_801DBCE0_temp_r3_2_MEMBERS };
-#define T_fn_801DE220_ent_MEMBERS \
+struct T_AdvStickLips_SetCursorPos_temp_r3_2 { T_AdvStickLips_SetCursorPos_temp_r3_2_MEMBERS };
+#define T_AdvStickLips_Draw_ent_MEMBERS \
     u8 p0[0x14]; \
     s32 f14; \
     s32 f18; \
     u32 f1C;
-struct T_fn_801DE220_ent { T_fn_801DE220_ent_MEMBERS };
+struct T_AdvStickLips_Draw_ent { T_AdvStickLips_Draw_ent_MEMBERS };
 extern void *AdvStickLips_vtbl[];
 extern void *lbl_804083C8[];
 extern void *lbl_804083D4[];
@@ -251,10 +251,10 @@ extern const struct Pool_lbl_803C5788 lbl_803C5788 = {
     "Chunk Error",
     "\0"
 };
-/* lbl_80408070: 19 part records (7 words) read by fn_800972B8; the static initialiser stores the part codes (f10) */
+/* AdvStickLips_PartTable: 19 part records (7 words) read by MrsResSet_Setup; the static initialiser stores the part codes (f10) */
 typedef struct Part801DB44C { s32 f0; s32 f4; s32 f8; s32 fC; u32 f10; s32 f14; s32 f18; } Part801DB44C;
 typedef struct PartTable801DB44C { Part801DB44C parts[19]; u32 end; } PartTable801DB44C;
-PartTable801DB44C lbl_80408070 = { {
+PartTable801DB44C AdvStickLips_PartTable = { {
     { 5, -1, 0, -1, -1, 0x20, 0 },
     { 2, 1, 4, 0, -1, -1, 0 },
     { 5, -1, 0, 4, 1, 0x50, 0 },
@@ -275,11 +275,11 @@ PartTable801DB44C lbl_80408070 = { {
     { 2, 1, 3, 4, 1, -1, 0 },
     { 2, 1, 5, 4, 1, -1, 0 }
 }, 0 };
-/* lbl_80408288: command table {id, name, member function} passed to MrsUnit_AddCommandTable; the PTMFs are filled by the
+/* AdvStickLips_CommandTable: command table {id, name, member function} passed to MrsUnit_AddCommandTable; the PTMFs are filled by the
    static initialiser (C++ copies a float struct member by member (lfs/stfs); the game's C copies words) */
 typedef struct Vec3Words { u32 w[3]; } Vec3Words;
 typedef struct Cmd801DB44C { u32 id; const char *name; Vec3Words pmf; } Cmd801DB44C;
-Cmd801DB44C lbl_80408288[4] = {
+Cmd801DB44C AdvStickLips_CommandTable[4] = {
     { 1, "start", { 0, 0, 0 } },
     { 2, "stop", { 0, 0, 0 } },
     { 0x100C1000, "lips", { 0, 0, 0 } },
@@ -300,7 +300,7 @@ void fn_801DB44C(S801DB44C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
 {
   void MrsResSlot_Command1(s32, s32, f32 *);
   void MrsResSlot_Command2(s32, s32, s32 *, s32 *);
-  M2C_UNK fn_80096C94(s32);
+  M2C_UNK MrsResSlot_GetParts(s32);
 
   s32 sp24;
   s32 sp20;
@@ -312,7 +312,7 @@ void fn_801DB44C(S801DB44C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
   s32 sp8;
   s32 (*tbl)[8];
   s32 (*tbl2)[8];
-  T801DE220_obj *obj;
+  T_AdvStickLips_Draw_obj *obj;
   s32 i;
   s32 zero;
   s32 start;
@@ -353,7 +353,7 @@ void fn_801DB44C(S801DB44C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
       sp18 = 1;
       sp1C = tbl[arg0->f14][1];
       MrsResSlot_Command2(arg0->f68->f38->h[arg0->f4], 2, &sp1C, &sp18);
-      obj = (T801DE220_obj *) fn_80096C94(arg0->f68->f38->h[arg0->f4]);
+      obj = (T_AdvStickLips_Draw_obj *) MrsResSlot_GetParts(arg0->f68->f38->h[arg0->f4]);
       obj->f74 = ((obj->f74) & 0xFFFFFF) | 0xFF000000;
       obj->f78 = ((obj->f78) & 0xFFFFFF) | 0xFF000000;
       obj->f7C = ((obj->f7C) & 0xFFFFFF) | 0xFF000000;
@@ -401,7 +401,7 @@ void fn_801DB6C4(Obj804083E0 *arg0, s32 arg1) {
 }
 
 void fn_801DB7A0(Obj804083E0 *arg0) {
- M2C_UNK fn_80096C94(s32);
+ M2C_UNK MrsResSlot_GetParts(s32);
  void MrsResSlot_Command2(s32,s32,s32*,s32*);
  void fn_801DB6C4(Obj804083E0 *,s32);
     s32 sp34;
@@ -420,11 +420,11 @@ void fn_801DB7A0(Obj804083E0 *arg0) {
     s32 temp_r3_2;
     T801DB44C_arg7_f38 *temp_r4;
     s32 temp_r5;
-    T801DE220_obj *temp_r3;
+    T_AdvStickLips_Draw_obj *temp_r3;
 
     temp_r4 = arg0->f68->f38;
     temp_r5 = 0x4000-arg0->f20;
-    temp_r3 = (T801DE220_obj *)fn_80096C94(temp_r4->h[arg0->f8]);
+    temp_r3 = (T_AdvStickLips_Draw_obj *)MrsResSlot_GetParts(temp_r4->h[arg0->f8]);
     temp_r3->fD4 = (s32) temp_r5;
     temp_r3->fF0 = (s32) (temp_r3->fF0 | 0x80000000);
     if ((s32) arg0->f58 > 0) {
@@ -523,36 +523,36 @@ void fn_801DB7A0(Obj804083E0 *arg0) {
 }
 void *AdvStickLips_ctor(Obj804083E0 *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
-    void fn_801DBBC8(Obj804083E0 *arg0);
+    void AdvStickLips_Init(Obj804083E0 *arg0);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
     MrsUnit_ctor(arg0, arg1, 0x100C);
     arg0->f10_1 = ((M2C_UNK *)AdvStickLips_vtbl);
     arg0->fA8_1 = 0;
     arg0->f1B4 = 0;
-    fn_801DBBC8(arg0);
-    MrsUnit_AddCommandTable(arg0, ((M2C_UNK *)lbl_80408288));
+    AdvStickLips_Init(arg0);
+    MrsUnit_AddCommandTable(arg0, ((M2C_UNK *)AdvStickLips_CommandTable));
     return arg0;
 }
 
 void *AdvStickLips_dtor(Obj804083E0 *arg0, s32 arg1) {
-    M2C_UNK fn_801DBBF0(Obj804083E0 *);
+    M2C_UNK AdvStickLips_Release(Obj804083E0 *);
     M2C_UNK DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
     void IzFree(void *, s32);
     void MrsUnit_dtor(void *, s32);
     void GnkTask_Delete(void *);
     
     s32 temp_r0;
-    T_fn_801DBB24_temp_r3 *temp_r3;
+    T_AdvStickLips_dtor_temp_r3 *temp_r3;
 
     if (arg0 != NULL) {
         arg0->f10_1 = ((M2C_UNK *)AdvStickLips_vtbl);
-        fn_801DBBF0(arg0);
+        AdvStickLips_Release(arg0);
         if (&arg0->f1B4 != NULL) {
             DetachSound__Q34nw4r3snd11SoundHandleFv((u8 *)&arg0->f1B4);
         }
         if ((&arg0->fA8 != NULL) && (arg0->fA8_1 != NULL)) {
-            temp_r3 = (T_fn_801DBB24_temp_r3 *)(arg0->fA8_1);
+            temp_r3 = (T_AdvStickLips_dtor_temp_r3 *)(arg0->fA8_1);
             temp_r0 = temp_r3->f8 - 1;
             temp_r3->f8 = temp_r0;
             if (temp_r0 == 0) {
@@ -567,7 +567,7 @@ void *AdvStickLips_dtor(Obj804083E0 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801DBBC8(Obj804083E0 *arg0) {
+void AdvStickLips_Init(Obj804083E0 *arg0) {
     arg0->f94_1 = 0;
     arg0->f98 = 0;
     arg0->f9C_1 = 0;
@@ -576,7 +576,7 @@ void fn_801DBBC8(Obj804083E0 *arg0) {
     arg0->f4_1 = (s32) (arg0->f4_1 & 0xFFFF0000);
 }
 
-M2C_UNK fn_801DBBF0(Obj804083E0 *arg0) {
+M2C_UNK AdvStickLips_Release(Obj804083E0 *arg0) {
     Obj803DFE00V *a;
     Obj803DFE00V *b;
     Obj803DFE00V *c;
@@ -612,20 +612,20 @@ M2C_UNK fn_801DBBF0(Obj804083E0 *arg0) {
     GnkMsReleaseSoundHandle((void *) ((s32) arg0 + 0x1B4));
 }
 
-void fn_801DBCE0(Obj804083E0 *arg0, f32 farg0, f32 farg1) {
-    M2C_UNK fn_80096C94(s32);
+void AdvStickLips_SetCursorPos(Obj804083E0 *arg0, f32 farg0, f32 farg1) {
+    M2C_UNK MrsResSlot_GetParts(s32);
     M2C_UNK MrsGetUnit(s32);
-    T801DE220_obj *temp_r3;
-    T_fn_801DBCE0_temp_r3_2 *temp_r3_2;
+    T_AdvStickLips_Draw_obj *temp_r3;
+    T_AdvStickLips_SetCursorPos_temp_r3_2 *temp_r3_2;
     u32 flags;
 
-    temp_r3 = (T801DE220_obj *) fn_80096C94(arg0->f94->f38->h[0]);
+    temp_r3 = (T_AdvStickLips_Draw_obj *) MrsResSlot_GetParts(arg0->f94->f38->h[0]);
     temp_r3->f9C = farg0;
     flags = (u32) temp_r3->fF0;
     temp_r3->fA0 = farg1;
     flags = flags | 0x80000000;
     temp_r3->fF0 = (s32) flags;
-    temp_r3_2 = (T_fn_801DBCE0_temp_r3_2 *)MrsGetUnit(0x1000);
+    temp_r3_2 = (T_AdvStickLips_SetCursorPos_temp_r3_2 *)MrsGetUnit(0x1000);
     temp_r3_2->fF8 = farg0;
     temp_r3_2->fFC = farg1;
 }
@@ -634,13 +634,13 @@ void fn_801DBCE0(Obj804083E0 *arg0, f32 farg0, f32 farg1) {
 void AdvStickLips_Phase2Pre(Obj804083E0 *arg0) {
  void fn_801DBECC(Obj804083E0 *);
     void MrsResSlot_Command1(s32,s32,f32 *);
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
 
     s32 a,b;
     f32 old,next,v;
     if(arg0->f4&0x2000) {
         fn_801DBECC(arg0);
-        next=arg0->f1AC+((f32)lbl_8043B210.f0*lbl_8043B210.f44);
+        next=arg0->f1AC+((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);
         if(arg0->f1AC<40.0f && next>=40.0f) {
             a=0;
             MrsResSlot_Command1(arg0->f94->f38->h[15],3,(f32 *)&a);
@@ -653,9 +653,9 @@ void AdvStickLips_Phase2Pre(Obj804083E0 *arg0) {
         arg0->f1AC=next;
     }
     v=arg0->fD0.f60;
-    if(v>0.0f) arg0->fD0.f60=v-((f32)lbl_8043B210.f0*lbl_8043B210.f44);
+    if(v>0.0f) arg0->fD0.f60=v-((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);
     v=arg0->f13C.f60;
-    if(v>0.0f) arg0->f13C.f60=v-((f32)lbl_8043B210.f0*lbl_8043B210.f44);
+    if(v>0.0f) arg0->f13C.f60=v-((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);
 }
 #pragma fp_contract reset
 void fn_801DBECC(Obj804083E0 *arg0) {
@@ -681,7 +681,7 @@ s32 AdvStickLips_SetupText(Obj804083E0 *arg0,u32 *arg1,u32 *arg2){
  void *IzStringRep_Create(void*,const char*,s32,s32);
  unsigned long strlen(const char*);
  s32 memcmp(const char*,const char*,s32);
- void fn_800179FC(void*,const char*,...);
+ void GnkTagErrorf(void*,const char*,...);
 
  extern char *gIzEmptyString;
  
@@ -689,15 +689,15 @@ s32 AdvStickLips_SetupText(Obj804083E0 *arg0,u32 *arg1,u32 *arg2){
  char *text,*name,*input;
  u32 j,i;
  s32 length;
- T801DBF30_obj *obj,*value,*old;
+ T_AdvStickLips_SetupText_obj *obj,*value,*old;
  if(arg0->fAC==0){
- obj=(T801DBF30_obj *)arg0->f9C;
+ obj=(T_AdvStickLips_SetupText_obj *)arg0->f9C;
  if(obj->f3C/obj->f38>0.5f){
  old=arg0->fA8;text=((char *)arg0->f3C);
  if(old&&--old->f8==0)IzFree(old,0);
  if(text&&(s8)*text){
  length=strlen(text);
- if(!text||length<=0)value=0;else value=(T801DBF30_obj *)(IzStringRep_Create((u8*)&arg0->fA8,text,length,0));
+ if(!text||length<=0)value=0;else value=(T_AdvStickLips_SetupText_obj *)(IzStringRep_Create((u8*)&arg0->fA8,text,length,0));
  arg0->fA8=value;
  }else arg0->fA8=0;
  value=arg0->fA8;
@@ -721,7 +721,7 @@ for(i=0,entry=(T_lbl_803C5368 *)(((const u8 *)lbl_803C5368));i<33;i++,entry++){
  arg0->fB0+=length;break;
  }
  }
- if(i==33){fn_800179FC(arg0,lbl_803C5788.s7);return 0;}
+ if(i==33){GnkTagErrorf(arg0,lbl_803C5788.s7);return 0;}
 for(;;){
  input=arg0->fB0;
  if(!memcmp(input,lbl_803C5788.s0,1)){arg0->fB0++;continue;}
@@ -729,7 +729,7 @@ for(;;){
  
  break;
  }
-if(memcmp(input,lbl_803C5788.s1C,1)){fn_800179FC(arg0,lbl_803C5788.s7);return 0;}
+if(memcmp(input,lbl_803C5788.s1C,1)){GnkTagErrorf(arg0,lbl_803C5788.s7);return 0;}
  arg0->fB0++;
 for(;;){
  input=arg0->fB0;
@@ -747,7 +747,7 @@ for(j=0,entry=(T_lbl_803C5368 *)(((const u8 *)lbl_803C5368));j<33;j++,entry++){
  arg0->fB0+=length;break;
  }
  }
- if(j==33){fn_800179FC(arg0,lbl_803C5788.s7);return 0;}
+ if(j==33){GnkTagErrorf(arg0,lbl_803C5788.s7);return 0;}
 for(;;){
  input=arg0->fB0;
  if(!memcmp(input,lbl_803C5788.s0,1)){arg0->fB0++;continue;}
@@ -757,7 +757,7 @@ for(;;){
  }
 if(!memcmp(input,lbl_803C5788.s1E,1)){arg0->fB0++;return 1;}
  if(!memcmp(input,lbl_803C5788.s5,1)){value=arg0->fA8;arg0->fB0=value?value->fC:gIzEmptyString;return 1;}
- fn_800179FC(arg0,lbl_803C5788.s7);return 0;
+ GnkTagErrorf(arg0,lbl_803C5788.s7);return 0;
 }
 #pragma global_optimizer reset
 void AdvStickLips_StateLoad(Obj804083E0 *arg0) {
@@ -766,22 +766,22 @@ void AdvStickLips_StateLoad(Obj804083E0 *arg0) {
  void *MrsResSet_ctor(void*,void*,s32);
  void *MrsSpriteRes_ctor(void*,void*,s32,s32,const char*);
  void *MrsEffectRes_ctor(void*,void*,s32,s32,const char*);
- s32 fn_800A8C9C(s32,u32,s32);
- s32 fn_800A8D38(s32,u32,s32,s32);
+ s32 GnuChunk_Find(s32,u32,s32);
+ s32 GnuChunk_FindNth(s32,u32,s32,s32);
  void MrsResList_Attach(void*,s32,void*,s32);
- void fn_800972B8(void*,s32,void*,s32,s32);
+ void MrsResSet_Setup(void*,s32,void*,s32,s32);
  void *MrsTextRes_ctor(void*,void*,void*,s32);
  void *GnuSprite_ctor2(void*,void*,void*,void*);
- M2C_UNK fn_801DBBF0(Obj804083E0 *);
- void fn_801DBBC8(Obj804083E0 *);
+ M2C_UNK AdvStickLips_Release(Obj804083E0 *);
+ void AdvStickLips_Init(Obj804083E0 *);
  void *fn_801D6E34(void*,void*);
  void fn_801D6F6C(void*,void*,s32);
  void *fn_801D73BC(void*,void*);
  void fn_801D74F8(void*,s32);
  void MrsResSlot_Command2(s32,s32,s32*,s32*);
- void fn_801DE210(s32,s32);
+ void AdvStickLips_DrawCallback(s32,s32);
  s32 MrsGetUnit(s32);
- void fn_800179FC(void*,const char*,...);
+ void GnkTagErrorf(void*,const char*,...);
  M2C_UNK MrsUnit_SetResult(void*,s32*);
 
  s32 fail;
@@ -795,66 +795,66 @@ void AdvStickLips_StateLoad(Obj804083E0 *arg0) {
  case -1:
  reset:
   arg0->f58=-1;
-  fn_801DBBF0(arg0);fn_801DBBC8(arg0);
+  AdvStickLips_Release(arg0);AdvStickLips_Init(arg0);
   fail=-1;MrsUnit_SetResult(arg0,&fail);
   break;
  case 0:
-  fn_801DBBF0(arg0);fn_801DBBC8(arg0);
+  AdvStickLips_Release(arg0);AdvStickLips_Init(arg0);
   p=(Obj803DFE00V *)(GnkTask_New(0x168));
   if(p)p=(Obj803DFE00V *)(GnuFile_ctor(p,arg0,lbl_803C5788.s20,lbl_803C5788.s2D,1,0,0));
-  arg0->f98=(T801DC3C0_p *)p;
+  arg0->f98=(T_AdvStickLips_StateLoad_p *)p;
   arg0->f58++;
  case 1:
   flags=arg0->f98->f4;
   if(flags&0x80000000)break;
-  if(!(flags&0x20000000)||(flags&0x40000000)){fn_800179FC(arg0,lbl_803C5788.s3B);goto reset;}
+  if(!(flags&0x20000000)||(flags&0x40000000)){GnkTagErrorf(arg0,lbl_803C5788.s3B);goto reset;}
   arg0->f58++;
  case 2:
   p=(Obj803DFE00V *)(GnkTask_New(0x164));
   if(p)p=(Obj803DFE00V *)(MrsResSet_ctor(p,arg0,0x13));
-  arg0->f94_1=(T801DC3C0_p *)p;
-  spr=fn_800A8C9C(arg0->f98->f48,0x48535052,arg0->f98->f4C);
-  tex=fn_800A8C9C(arg0->f98->f48,0x48544558,arg0->f98->f4C);
-  if(!spr||!tex){fn_800179FC(arg0,lbl_803C5788.s4A);goto reset;}
+  arg0->f94_1=(T_AdvStickLips_StateLoad_p *)p;
+  spr=GnuChunk_Find(arg0->f98->f48,0x48535052,arg0->f98->f4C);
+  tex=GnuChunk_Find(arg0->f98->f48,0x48544558,arg0->f98->f4C);
+  if(!spr||!tex){GnkTagErrorf(arg0,lbl_803C5788.s4A);goto reset;}
   p=(Obj803DFE00V *)(GnkTask_New(0x3C));
   if(p)p=(Obj803DFE00V *)(MrsSpriteRes_ctor(p,arg0,spr,tex,lbl_803C5788.s56));
   MrsResList_Attach(arg0->f94_1->f40,0,p,1);
-  data=fn_800A8C9C(arg0->f98->f48,0x41424441,arg0->f98->f4C);
-  res=fn_800A8C9C(arg0->f98->f48,0x41425253,arg0->f98->f4C);
-  if(!data||!res){fn_800179FC(arg0,lbl_803C5788.s4A);goto reset;}
+  data=GnuChunk_Find(arg0->f98->f48,0x41424441,arg0->f98->f4C);
+  res=GnuChunk_Find(arg0->f98->f48,0x41425253,arg0->f98->f4C);
+  if(!data||!res){GnkTagErrorf(arg0,lbl_803C5788.s4A);goto reset;}
   p=(Obj803DFE00V *)(GnkTask_New(0x3C));
   if(p)p=(Obj803DFE00V *)(MrsEffectRes_ctor(p,arg0,data,res,lbl_803C5788.s56));
   MrsResList_Attach(arg0->f94_1->f40,1,p,1);
-  gt=fn_800A8C9C(arg0->f98->f48,0x47545041,arg0->f98->f4C);
-  if(!gt){fn_800179FC(arg0,lbl_803C5788.s4A);goto reset;}
+  gt=GnuChunk_Find(arg0->f98->f48,0x47545041,arg0->f98->f4C);
+  if(!gt){GnkTagErrorf(arg0,lbl_803C5788.s4A);goto reset;}
   p=(Obj803DFE00V *)(GnkTask_New(0x40));
   if(p)p=(Obj803DFE00V *)(MrsTextRes_ctor(p,arg0,(void*)gt,0));
   MrsResList_Attach(arg0->f94_1->f40,2,p,1);
-  spr2=fn_800A8D38(arg0->f98->f48,0x48535052,1,arg0->f98->f4C);
-  tex2=fn_800A8D38(arg0->f98->f48,0x48544558,1,arg0->f98->f4C);
-  if(!spr2||!tex2){fn_800179FC(arg0,lbl_803C5788.s4A);goto reset;}
+  spr2=GnuChunk_FindNth(arg0->f98->f48,0x48535052,1,arg0->f98->f4C);
+  tex2=GnuChunk_FindNth(arg0->f98->f48,0x48544558,1,arg0->f98->f4C);
+  if(!spr2||!tex2){GnkTagErrorf(arg0,lbl_803C5788.s4A);goto reset;}
   p=(Obj803DFE00V *)(GnkTask_New(0x5C));
   if(p)p=(Obj803DFE00V *)(GnuSprite_ctor2(p,arg0,(void*)spr2,(void*)tex2));
-  arg0->fA4=(T801DC3C0_p *)p;
+  arg0->fA4=(T_AdvStickLips_StateLoad_p *)p;
   arg0->f58++;
  case 3:
   if(arg0->f94_1->f40->f4&0x80000000)break;
   if(arg0->fA4->f4&0x80000000)break;
   p=(Obj803DFE00V *)(GnkTask_New(0x4C));
   if(p)p=(Obj803DFE00V *)(fn_801D6E34(p,arg0));
-  arg0->fA0_1=(T801DC3C0_p *)p;
+  arg0->fA0_1=(T_AdvStickLips_StateLoad_p *)p;
   fn_801D6F6C(arg0->fA0_1,arg0->fA4,MrsGetUnit(0x1000));
   p=(Obj803DFE00V *)arg0->f98;
   if(p){
    p->m800074F8();
    arg0->f98=0;
   }
-  fn_800972B8(arg0->f94_1,0x13,lbl_80408070.parts,0x50,3);
+  MrsResSet_Setup(arg0->f94_1,0x13,AdvStickLips_PartTable.parts,0x50,3);
   p=(Obj803DFE00V *)(GnkTask_New(0x60));
   if(p)p=(Obj803DFE00V *)(fn_801D73BC(p,arg0));
-  arg0->f9C_1=(T801DC3C0_p *)p;
+  arg0->f9C_1=(T_AdvStickLips_StateLoad_p *)p;
   fn_801D74F8(p,arg0->f94_1->f38->f8);
-  cb=fn_801DE210;
+  cb=AdvStickLips_DrawCallback;
   argptr=arg0;
   MrsResSlot_Command2(arg0->f94_1->f38->fC,0x100,(s32*)&cb,(s32*)&argptr);
   done=0;MrsUnit_SetResult(arg0,&done);
@@ -863,11 +863,11 @@ void AdvStickLips_StateLoad(Obj804083E0 *arg0) {
 }
 
 void AdvStickLips_State1(Obj804083E0 *arg0) {
-    M2C_UNK fn_801DBBF0(Obj804083E0 *);
+    M2C_UNK AdvStickLips_Release(Obj804083E0 *);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_801DBBF0(arg0);
+    AdvStickLips_Release(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
@@ -888,15 +888,15 @@ void AdvStickLips_State2(Obj804083E0 *arg0) {
     s32 fn_801DD798(Obj804083E0 *);
     void SysRequestAdvSE(s32,void*,s32);
     
-    void fn_800BDB64(s32);
+    void GnuVibPlay(s32);
     f32 IzFRand(f32);
     s32 MrsResSlot_Command0(s32,s32);
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
                     
     void fn_801DD7E4(Obj804083E0 *,T801DD7E4_o *,u32,f32,f32);
-    u8 fn_80092D70(s32);
-    f32 fn_80092C14(s32);
-    u32 fn_80092B34(u64);
+    u8 MrsPad_GetDeviceType(s32);
+    f32 MrsPad_GetAxis(s32);
+    u32 MrsPad_IsHold(u64);
     void IzMemCopy(void*,void*,s32);
 
     u32 b1,b2,b4,b8;
@@ -910,7 +910,7 @@ void AdvStickLips_State2(Obj804083E0 *arg0) {
     Obj804083E0 *timer;
     u32 flags;
     Obj804083E0 *p;
-    T801DBF30_obj *str;
+    T_AdvStickLips_SetupText_obj *str;
     char *s;
     s32 len;
 
@@ -934,7 +934,7 @@ void AdvStickLips_State2(Obj804083E0 *arg0) {
         if (s && *s) {
             len = strlen(s);
             if (!s || len <= 0) str = 0;
-            else str = (T801DBF30_obj *)(IzStringRep_Create((u8 *)&arg0->fA8, s, len, 0));
+            else str = (T_AdvStickLips_SetupText_obj *)(IzStringRep_Create((u8 *)&arg0->fA8, s, len, 0));
             arg0->fA8 = str;
         } else {
             arg0->fA8 = 0;
@@ -979,15 +979,15 @@ void AdvStickLips_State2(Obj804083E0 *arg0) {
         break;
     case 2:
         old=arg0->f1A8;
-        arg0->f1A8=old-(f32)lbl_8043B210.f0*lbl_8043B210.f44;
-        if(old>30.0f && arg0->f1A8<=30.0f) fn_800BDB64(1);
+        arg0->f1A8=old-(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
+        if(old>30.0f && arg0->f1A8<=30.0f) GnuVibPlay(1);
         if(arg0->f1A8>0.0f && arg0->f1A8<=20.0f) {
             y=IzFRand(4.0f)-2.0f;
             x=IzFRand(4.0f)-2.0f;
-            fn_801DBCE0(arg0,x,y);
+            AdvStickLips_SetCursorPos(arg0,x,y);
         }
         if(arg0->f1A8>0.0f) break;
-        fn_801DBCE0(arg0,0.0f,0.0f);
+        AdvStickLips_SetCursorPos(arg0,0.0f,0.0f);
         arg0->f1A8=0.0f;
         l=1;k=1; MrsResSlot_Command2(((s32*)(arg0->f94)->f38)[4],2,&k,&l);
         arg0->f4|=0x2000;
@@ -1007,7 +1007,7 @@ void AdvStickLips_State2(Obj804083E0 *arg0) {
         arg0->f58++;
         break;
     case 11:
-        arg0->f1A8+=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
+        arg0->f1A8+=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
         if(arg0->f1A8<=5.0f) break;
         if(!AdvStickLips_SetupText(arg0,&out0,&out1)) goto finish;
         fn_801DB44C(&arg0->fD0, (long)12, (long)5, (long)7, (long)9, (long)7, (long)out0, arg0->f94);
@@ -1038,10 +1038,10 @@ case 13:
  }else if((arg0->fD0.f54&0x20020000)&&(arg0->f13C.f54&0x20020000)){
   arg0->fD0.f60=10.0f;arg0->f13C.f60=10.0f;arg0->fD0.f5C=3;arg0->f13C.f5C=3;SysRequestAdvSE(0x4e2b,0,0);goto success;
  }
- switch(fn_80092D70(0)){
+ switch(MrsPad_GetDeviceType(0)){
  case 0:case 1:
-  y=fn_80092C14(0);x=fn_80092C14(1);fn_801DD7E4(arg0,(T801DD7E4_o *)&arg0->fD0,0,x,y);
-  b1=fn_80092B34(1);b2=fn_80092B34(2);b4=fn_80092B34(4);b8=fn_80092B34(8);
+  y=MrsPad_GetAxis(0);x=MrsPad_GetAxis(1);fn_801DD7E4(arg0,(T801DD7E4_o *)&arg0->fD0,0,x,y);
+  b1=MrsPad_IsHold(1);b2=MrsPad_IsHold(2);b4=MrsPad_IsHold(4);b8=MrsPad_IsHold(8);
   if(b2==1){
    if(b4==1){x=-0.707106769f;y=x;}
    else if(b8==1){x=0.707106769f;y=-0.707106769f;}
@@ -1055,8 +1055,8 @@ case 13:
   else{x=0.0f;y=x;}
   fn_801DD7E4(arg0,(T801DD7E4_o *)&arg0->f13C,0,x,y);break;
  case 2:
-  y=fn_80092C14(2);x=fn_80092C14(3);fn_801DD7E4(arg0,(T801DD7E4_o *)&arg0->fD0,1,x,y);
-  y=fn_80092C14(4);x=fn_80092C14(5);fn_801DD7E4(arg0,(T801DD7E4_o *)&arg0->f13C,1,x,y);break;
+  y=MrsPad_GetAxis(2);x=MrsPad_GetAxis(3);fn_801DD7E4(arg0,(T801DD7E4_o *)&arg0->fD0,1,x,y);
+  y=MrsPad_GetAxis(4);x=MrsPad_GetAxis(5);fn_801DD7E4(arg0,(T801DD7E4_o *)&arg0->f13C,1,x,y);break;
  }
  fn_801DB7A0((Obj804083E0 *)&arg0->fD0);fn_801DB7A0((Obj804083E0 *)&arg0->f13C);
  x=arg0->fB4-arg0->fCC;if(x>1.0f)x=1.0f;if(x<0.0f)x=0.0f; arg0->fB4=x;
@@ -1094,21 +1094,21 @@ finish:
  sp38=0;MrsResSlot_Command1(((s32*)(arg0->f94)->f38)[16],0x104,(f32*)&sp38);
  sp34=0;MrsResSlot_Command1(((s32*)(arg0->f94)->f38)[17],3,(f32*)&sp34);
  sp2c=5;sp30=1;MrsResSlot_Command2(((s32*)(arg0->f94)->f38)[4],2,&sp30,&sp2c);
- if(fn_801DD798(arg0)==1){sp28=0;MrsResSlot_Command1(((s32*)(arg0->f94)->f38)[18],3,(f32*)&sp28);fn_800BDB64(5);}
+ if(fn_801DD798(arg0)==1){sp28=0;MrsResSlot_Command1(((s32*)(arg0->f94)->f38)[18],3,(f32*)&sp28);GnuVibPlay(5);}
  arg0->f1A8=0.0f;arg0->f58++;
 case 41:
  IzMemCopy(arg0->fD0.f2C,&arg0->fD0.f2C[1],0x24);arg0->fD0.f2C[9]=0;IzMemCopy(arg0->f13C.f2C,&arg0->f13C.f2C[1],0x24);arg0->f13C.f2C[9]=0;
  if(fn_801DD798(arg0)==1){
-  y=IzFRand(8.0f)-4.0f;x=IzFRand(8.0f)-4.0f;fn_801DBCE0(arg0,x,y);
+  y=IzFRand(8.0f)-4.0f;x=IzFRand(8.0f)-4.0f;AdvStickLips_SetCursorPos(arg0,x,y);
  }
- arg0->f1A8+=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
+ arg0->f1A8+=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 
  if(arg0->f1A8<40.0f)arg0->fBC=IzFAbs(arg0->f1A8-20.0f)/20.0f;
  else if(arg0->f1A8<80.0f)arg0->fBC=IzFAbs(arg0->f1A8-60.0f)/20.0f;
  else if(arg0->f1A8<100.0f)arg0->fBC=IzFAbs(arg0->f1A8-100.0f)/20.0f;
  else{arg0->fBC=IzFAbs(arg0->f1A8-100.0f)/40.0f;if(arg0->fBC>1.0f)arg0->fBC=1.0f;}
  if(!MrsResSlot_Command0(((s32*)(arg0->f94)->f38)[11],0x103))break;
- fn_801DBCE0(arg0,0.0f,0.0f);
+ AdvStickLips_SetCursorPos(arg0,0.0f,0.0f);
  sp20=0;sp24=2;MrsResSlot_Command2(((s32*)(arg0->f94)->f38)[4],2,&sp24,&sp20);
  sp18=0;sp1c=9;MrsResSlot_Command2(((s32*)(arg0->f94)->f38)[9],2,&sp1c,&sp18);
  sp10=0;sp14=18;MrsResSlot_Command2(((s32*)(arg0->f94)->f38)[10],2,&sp14,&sp10);
@@ -1409,33 +1409,33 @@ void fn_801DE120(Obj804083E0 *arg0, s32 *arg1, s32 *arg2, f32 x) {
     }
 }
 
-void fn_801DE210(s32 arg0, s32 arg1) {
-    void fn_801DE220(Obj804083E0 *, s32);
-    fn_801DE220((Obj804083E0 *)arg1, arg0);
+void AdvStickLips_DrawCallback(s32 arg0, s32 arg1) {
+    void AdvStickLips_Draw(Obj804083E0 *, s32);
+    AdvStickLips_Draw((Obj804083E0 *)arg1, arg0);
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_801DE220(Obj804083E0 *arg0, s32 arg1) {
+void AdvStickLips_Draw(Obj804083E0 *arg0, s32 arg1) {
     void fn_801DEAE8(Obj804083E0 *);
     void fn_801DE7F4(Obj804083E0 *, s32, s32, s32, f32);
     M2C_UNK fn_800B7588(s32, s32, f32, f32, f32, f32, f32, f32);
-    void fn_800B75A8(s32, s32, s32, s32, s32, s32, f32);
+    void GnuDrawArc(s32, s32, s32, s32, s32, s32, f32);
     s32 IzColor_Lerp(s32, s32, f32);
     f32 IzFAbs(f32);
-    M2C_UNK fn_80096C94(s32);
+    M2C_UNK MrsResSlot_GetParts(s32);
     
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
 
     u8 buf[0x20];
     u8 alpha;
     S801DE220_p *p;
     s32 i;
-    T_fn_801DE220_ent *ent;
+    T_AdvStickLips_Draw_ent *ent;
     s32 sum;
  s32 j;
     s32 color;
  s32 drawColor;
-    T801DE220_obj *obj;
+    T_AdvStickLips_Draw_obj *obj;
     f32 t;
     f32 dt;
 
@@ -1448,10 +1448,10 @@ void fn_801DE220(Obj804083E0 *arg0, s32 arg1) {
         } else {
             fn_800B7588((s32)buf, 0x400, 468.5f, 391.5f, 46.5f, 46.5f, 35.5f, 35.5f);
         }
-        fn_800B75A8((s32)buf, 0, 0x10000, 0xFF09141B, 0xFF09141B, 1, -0.5f);
+        GnuDrawArc((s32)buf, 0, 0x10000, 0xFF09141B, 0xFF09141B, 1, -0.5f);
         if (!(arg0->f4 & 0x100) || (p->f124 & 0x20000)) continue;
-        ent = (T_fn_801DE220_ent *)(((const u8 *)lbl_803C5368) + (p->fE4 << 5));
-        dt = (f32)lbl_8043B210.f0 * lbl_8043B210.f44;
+        ent = (T_AdvStickLips_Draw_ent *)(((const u8 *)lbl_803C5368) + (p->fE4 << 5));
+        dt = (f32)gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
         p->f134 = p->f134 + dt;
         if (p->f134 > 60.0f) {
             p->f134 = p->f134 - 60.0f;
@@ -1465,40 +1465,40 @@ void fn_801DE220(Obj804083E0 *arg0, s32 arg1) {
             }
             t = IzFAbs(t / 15.0f - 1.0f);
             drawColor = IzColor_Lerp(0xFF8F4730, 0xFFFFA06C, t);
-            fn_800B75A8((s32)buf, ent->f14, ent->f14 + ent->f18, drawColor, drawColor, 1, -0.300000012f);
+            GnuDrawArc((s32)buf, ent->f14, ent->f14 + ent->f18, drawColor, drawColor, 1, -0.300000012f);
             drawColor = IzColor_Lerp(0xFF8F4730, 0xFFFFA06C, 1.0f - t);
-            fn_800B75A8((s32)buf, ent->f14 + 0x8000, ent->f14 + 0x8000 + ent->f18, drawColor, drawColor, 1, -0.300000012f);
+            GnuDrawArc((s32)buf, ent->f14 + 0x8000, ent->f14 + 0x8000 + ent->f18, drawColor, drawColor, 1, -0.300000012f);
         } else {
             drawColor = IzColor_Lerp(0xFF8F4730, 0xFFFFA06C, IzFAbs(p->f134 / 30.0f - 1.0f));
-            fn_800B75A8((s32)buf, ent->f14, ent->f14 + ent->f18, drawColor, drawColor, 1, -0.300000012f);
+            GnuDrawArc((s32)buf, ent->f14, ent->f14 + ent->f18, drawColor, drawColor, 1, -0.300000012f);
         }
         sum=0;
  for(j=0;j<10;j++) sum+=p->fFC[j];
         if (p->f12C == 1) {
             if (p->f124 & 0x01000000) {
                 if (p->f124 & 0x80000) {
-                    fn_800B75A8((s32)buf, ent->f14, ent->f14 + ent->f18, 0xFF9F7F3E, 0xFF9F7F3E, 1, -0.200000003f);
+                    GnuDrawArc((s32)buf, ent->f14, ent->f14 + ent->f18, 0xFF9F7F3E, 0xFF9F7F3E, 1, -0.200000003f);
                 }
                 if (p->f124 & 0x40000) {
-                    fn_800B75A8((s32)buf, ent->f14 + 0x8000, ent->f14 + 0x8000 + ent->f18, 0xFF9F7F3E, 0xFF9F7F3E, 1, -0.200000003f);
+                    GnuDrawArc((s32)buf, ent->f14 + 0x8000, ent->f14 + 0x8000 + ent->f18, 0xFF9F7F3E, 0xFF9F7F3E, 1, -0.200000003f);
                 }
             } else if (!(p->f124 & 0x04000000)) {
                 if (p->f130 > 0.0f) {
                     drawColor = IzColor_Lerp(0xFFEBF6DF, 0xFF09141B, (10.0f - p->f130) / 10.0f);
-                    fn_800B75A8((s32)buf, ent->f14, ent->f14 + ent->f18, drawColor, drawColor, 1, -0.200000003f);
+                    GnuDrawArc((s32)buf, ent->f14, ent->f14 + ent->f18, drawColor, drawColor, 1, -0.200000003f);
                 } else {
-                    fn_800B75A8((s32)buf, p->fE8, p->fE8 + p->fF8, 0xFF9F7F3E, 0xFF9F7F3E, 1, -0.200000003f);
+                    GnuDrawArc((s32)buf, p->fE8, p->fE8 + p->fF8, 0xFF9F7F3E, 0xFF9F7F3E, 1, -0.200000003f);
                 }
             }
             if (!(p->f124 & 0x01000000)) {
-                fn_800B75A8((s32)buf, p->fF0 - sum, p->fF0, 0xEBF6DF, 0xFFEBF6DF, 1, -0.100000001f);
+                GnuDrawArc((s32)buf, p->fF0 - sum, p->fF0, 0xEBF6DF, 0xFFEBF6DF, 1, -0.100000001f);
             }
         }
         if (p->f12C == 3) {
             if (p->f130 > 0.0f) {
                 color = IzColor_Lerp(0xFFEBF6DF, 0xFF09141B, (10.0f - p->f130) / 10.0f);
                 alpha = (u8)(s32)(255.0f * ((10.0f - p->f130) / 10.0f));
-                obj = (T801DE220_obj *)fn_80096C94(arg0->f94->f38->h[p->fD4]);
+                obj = (T_AdvStickLips_Draw_obj *)MrsResSlot_GetParts(arg0->f94->f38->h[p->fD4]);
                 obj->f74 &= 0xFFFFFF;
  obj->f74 |= (alpha << 24);
                 obj->f78 = (obj->f78 & 0xFFFFFF) | (alpha << 24);
@@ -1506,16 +1506,16 @@ void fn_801DE220(Obj804083E0 *arg0, s32 arg1) {
                 obj->f80 = (obj->f80 & 0xFFFFFF) | (alpha << 24);
             } else {
                 color = 0xFF000000;
-                obj = (T801DE220_obj *)fn_80096C94(arg0->f94->f38->h[p->fD4]);
+                obj = (T_AdvStickLips_Draw_obj *)MrsResSlot_GetParts(arg0->f94->f38->h[p->fD4]);
                 obj->f74 &= 0xFFFFFF;
                 obj->f78 &= 0xFFFFFF;
                 obj->f7C &= 0xFFFFFF;
                 obj->f80 &= 0xFFFFFF;
             }
-            fn_800B75A8((s32)buf, ent->f14, ent->f14 + ent->f18, color, color, 1, -0.200000003f);
+            GnuDrawArc((s32)buf, ent->f14, ent->f14 + ent->f18, color, color, 1, -0.200000003f);
         }
         if (p->f12C == 2 && p->f128 == 0) {
-            fn_800B75A8((s32)buf, p->fF0 - sum, p->fF0, 0x487CF2, 0xFF6FBFFF, 1, -0.100000001f);
+            GnuDrawArc((s32)buf, p->fF0 - sum, p->fF0, 0x487CF2, 0xFF6FBFFF, 1, -0.100000001f);
         }
     }
 }
@@ -1523,7 +1523,7 @@ void fn_801DE220(Obj804083E0 *arg0, s32 arg1) {
 
 void fn_801DE7F4(Obj804083E0 *arg0,s32 arg1,s32 arg2,s32 arg3,f32 phase) {
 s32 IzColor_Lerp(s32,s32,f32);
-void fn_800B75A8(s32,s32,s32,s32,s32,s32,f32);
+void GnuDrawArc(s32,s32,s32,s32,s32,s32,f32);
 
 s32 positions[32],colors[32];
 s32 negative=0;
@@ -1554,14 +1554,14 @@ while(t>=0x4000)t-=0x4000;
 if(t<0x3800)blend=1.0f-(f32)t/14336.0f;
 else blend=(f32)(t-0x3800)/2048.0f;
 colors[n]=IzColor_Lerp(0xff8f4730,-0x5f94,blend);
-if(!negative){for(i=0;i<n;i++)fn_800B75A8(arg1,arg2+positions[i],arg2+positions[i+1],colors[i],colors[i+1],1,-0.300000012f);}
-else{for(i=0;i<n;i++)fn_800B75A8(arg1,arg2-positions[i],arg2-positions[i+1],colors[i],colors[i+1],1,-0.300000012f);}
+if(!negative){for(i=0;i<n;i++)GnuDrawArc(arg1,arg2+positions[i],arg2+positions[i+1],colors[i],colors[i+1],1,-0.300000012f);}
+else{for(i=0;i<n;i++)GnuDrawArc(arg1,arg2-positions[i],arg2-positions[i+1],colors[i],colors[i+1],1,-0.300000012f);}
 }
 void fn_801DEAE8(Obj804083E0 *arg0) {
 M2C_UNK HyPrim_Begin(void);
 M2C_UNK HyPrim_End(void);
-s32 fn_8036E4CC(s32,u32);
-void fn_8036E734(void*,s32,s32);
+s32 HyPrim_BeginPacket(s32,u32);
+void HyPrim_AddColorVerts(void*,s32,s32);
 s32 IzColor_Lerp(s32,s32,f32);
 void fn_801DE120(Obj804083E0 *,s32*,s32*,f32);
 
@@ -1579,7 +1579,7 @@ arg0->fB8 = t;
 if (t > 1.0f) t = 1.0f;
 if (t < 0.0f) t = 0.0f;
 HyPrim_Begin();
-fn_8036E4CC(4,1);
+HyPrim_BeginPacket(4,1);
 v[0].x=v[2].x=v[4].x=322.0f;
 v[1].x=v[3].x=v[6].x=357.5f;
 v[5].x=v[7].x=v[8].x=393.0f;
@@ -1591,7 +1591,7 @@ fn_801DE120(arg0,&c1,&c2,t);
 rate=arg0->fBC;
 v[0].color=v[1].color=v[3].color=v[6].color=v[7].color=IzColor_Lerp(c1,0xFFDAF8FF,rate);
 v[2].color=v[4].color=v[5].color=v[8].color=IzColor_Lerp(c2,0xFF65BCE5,arg0->fBC);
-fn_8036E734(v,9,3);
+HyPrim_AddColorVerts(v,9,3);
 v[0].x=v[1].x=322.0f;
 v[2].x=v[3].x=357.5f;
 v[4].x=v[5].x=393.0f;
@@ -1601,14 +1601,14 @@ v[1].y=v[5].y=436.0f - 78.0f * t;
 v[3].y=(436.0f - 78.0f * t) - 8.0f;
 v[0].z=v[1].z=v[2].z=v[3].z=v[4].z=v[5].z=0.0f;
 v[1].color=v[3].color=v[5].color=v[0].color=v[2].color=v[4].color=0xFF00002A;
-fn_8036E734(v,6,6);
+HyPrim_AddColorVerts(v,6,6);
 v[0].y = v[1].y - 2.0f;
 v[2].y = v[3].y - 2.0f;
 v[4].y = v[5].y - 2.0f;
 color = 0xFF5B5BCC;
 if (arg0->f4 & 0x400) color = 0xFF1919E0;
 v[0].color=v[1].color=v[2].color=v[3].color=v[4].color=v[5].color=color;
-fn_8036E734(v,6,6);
+HyPrim_AddColorVerts(v,6,6);
 HyPrim_End();
 }
 
@@ -1622,20 +1622,20 @@ static inline u32 swap32(u32 value) {
 }
 
 extern const Vec3Words lbl_803C9750;
-void fn_801DED7C(void) {
-    lbl_80408070.parts[5].f10 = swap32('SLPL');
-    lbl_80408070.parts[6].f10 = swap32('SLPR');
-    lbl_80408070.parts[7].f10 = swap32('SLPL');
-    lbl_80408070.parts[8].f10 = swap32('SLPR');
-    lbl_80408070.parts[12].f10 = swap32('SLPL');
-    lbl_80408070.parts[13].f10 = swap32('SLPR');
-    lbl_80408288[0].pmf = *(Vec3Words *)lbl_804083C8;
-    lbl_80408288[1].pmf = *(Vec3Words *)lbl_804083D4;
-    lbl_80408288[2].pmf = *(Vec3Words *)lbl_804083E0;
-    lbl_80408288[3].pmf = lbl_803C9750;
+void AdvStickLips_SInit(void) {
+    AdvStickLips_PartTable.parts[5].f10 = swap32('SLPL');
+    AdvStickLips_PartTable.parts[6].f10 = swap32('SLPR');
+    AdvStickLips_PartTable.parts[7].f10 = swap32('SLPL');
+    AdvStickLips_PartTable.parts[8].f10 = swap32('SLPR');
+    AdvStickLips_PartTable.parts[12].f10 = swap32('SLPL');
+    AdvStickLips_PartTable.parts[13].f10 = swap32('SLPR');
+    AdvStickLips_CommandTable[0].pmf = *(Vec3Words *)lbl_804083C8;
+    AdvStickLips_CommandTable[1].pmf = *(Vec3Words *)lbl_804083D4;
+    AdvStickLips_CommandTable[2].pmf = *(Vec3Words *)lbl_804083E0;
+    AdvStickLips_CommandTable[3].pmf = lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B315C)(void) = fn_801DED7C;
+__declspec(section ".ctors") static void (*const lbl_803B315C)(void) = AdvStickLips_SInit;
 
 } /* extern "C" */

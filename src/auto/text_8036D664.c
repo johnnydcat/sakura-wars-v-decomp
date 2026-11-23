@@ -49,7 +49,7 @@ void HyEnv_CommitAttr(void *);
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 ;
 ;
@@ -76,7 +76,7 @@ typedef struct ChainObj {
 } ChainObj;
 
 s32 HyDrawEllipse(S8036D664 *arg0,s32 arg1) {
-s32 fn_80362440(void *,s32,s32);
+s32 HyDrawLines(void *,s32,s32);
 void HyEnv_CommitAttr(void *);
 s32 HyFrameAlloc(s32);
 f32 IzSinIdx(s32);
@@ -116,7 +116,7 @@ p[1]=buf[1];p[2]=buf[2];p[3]=buf[3];
 saved=ctx->f120->f20;
 HyEnv_CommitAttr(ctx);
 ctx->f120->f20=n;
-result=fn_80362440(buf,total,arg1);
+result=HyDrawLines(buf,total,arg1);
 HyEnv_CommitAttr(ctx);
 ctx->f120->f20=saved;
 return result;
@@ -147,7 +147,7 @@ s32 HyDrawCircle(const f32 *arg0, s32 arg1, s32 arg2) {
 
 s32 HyDrawBox(S8036D84C *arg0,s32 arg1) {
 s32 HyFrameAlloc(s32); M2C_UNK IzStdMemcpy(void *,s32,s32);
-s32 fn_80362440(void *,s32,s32); s32 fn_80362438(void *,s32,s32,s32); void HyEnv_CommitAttr(void *);
+s32 HyDrawLines(void *,s32,s32); s32 HyDrawLinesEx(void *,s32,s32,s32); void HyEnv_CommitAttr(void *);
 extern S80362BB0 *gHyCurrentEnv;
 f32 low[4],high[4]; S80362BB0 *ctx; s32 color,saved,r1,r2; f32 *buf;
 f32 w;
@@ -193,8 +193,8 @@ buf[63]=1.0f;
 saved=ctx->f120->f20;
 HyEnv_CommitAttr(ctx);
 ctx->f120->f20=color;
-r1=fn_80362440(buf,10,arg1);
-r2=fn_80362438(buf+40,6,2,arg1);
+r1=HyDrawLines(buf,10,arg1);
+r2=HyDrawLinesEx(buf+40,6,2,arg1);
 HyEnv_CommitAttr(ctx);
 ctx->f120->f20=saved;
 if(r1 && r2) return 1;
@@ -221,7 +221,7 @@ s32 HyDrawSphere(const S8036DAF8 *arg0, s32 arg1) {
 
 s32 HyDrawSpherePart(const S8036DAF8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) {
 s32 HyFrameAlloc(s32);
-s32 fn_80362438(void*,s32,s32,s32);
+s32 HyDrawLinesEx(void*,s32,s32,s32);
 s32 fn_80362468(void*,s32,s32,s32);
 void HyEnv_CommitAttr(void*);
 f32 IzSinIdx(s32);
@@ -348,10 +348,10 @@ pos+=pstep;
 }
 if(inner>0){
 if(sp8!=0)r14=fn_80362468(buf,inner*(n2+1),n2+1,arg1);
-else r14=fn_80362438(buf,inner*(n2+1),n2+1,arg1);
+else r14=HyDrawLinesEx(buf,inner*(n2+1),n2+1,arg1);
 }else r14=1;
 if(sp8!=0)r3=fn_80362468(base,nv,rows,arg1);
-else r3=fn_80362438(base,nv,rows,arg1);
+else r3=HyDrawLinesEx(base,nv,rows,arg1);
 if(r14!=0&&r3!=0)return 1;
 return 0;
 }
@@ -361,15 +361,15 @@ s32 HyPrim_DrawCallback(S8036E17C *arg0,s32 arg1) {
  M2C_UNK HyEnv_LoadModelMatrix(s32,s32,s32);
  M2C_UNK HyTexUnit_Load(s32,s32);
  M2C_UNK HyTexture_Load(s32,s32);
- M2C_UNK fn_8039290C(void *,s32);
- M2C_UNK fn_8039FF94(void *,s32);
+ M2C_UNK HyPrimList_Draw(void *,s32);
+ M2C_UNK IzRender_SetTexList(void *,s32);
  u32 lastA,lastB; S8039290C *node;
  node=*arg0->f8;
  if(!node->f0) return 0;
  HyEnv_ApplyPrimAttr(arg1,node->f8);
  if(node->fC) HyEnv_LoadModelMatrix(arg1,node->fC,0x3ff);
  lastA=0; lastB=0;
- fn_8039FF94(0,0);
+ IzRender_SetTexList(0,0);
  node=node->f4;
  while(node) {
  u32 p=((u32)node->f50);
@@ -380,7 +380,7 @@ s32 HyPrim_DrawCallback(S8036E17C *arg0,s32 arg1) {
  lastA=0;
  if(p!=lastB) {lastB=p;HyTexture_Load(p,1);}
  }
- fn_8039290C(node,arg0->fC+0x30);
+ HyPrimList_Draw(node,arg0->fC+0x30);
  node=((void*)node->f48);
  }
  return 1;

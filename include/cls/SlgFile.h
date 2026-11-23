@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ80407188_H
 #define CLS_OBJ80407188_H
-#include "cls/Obj803DFE00.h"
-/* SlgFile: vtable SlgFile_vtbl (auto/text_801C8D28.c); ctor/dtor SlgFile_ctor; alloc size 0x58; base Obj803DFE00 */
+#include "cls/GnkTask.h"
+/* SlgFile: vtable SlgFile_vtbl (auto/text_801C8D28.c); ctor/dtor SlgFile_ctor; alloc size 0x58; base GnkTask */
 #define Obj80407188_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \

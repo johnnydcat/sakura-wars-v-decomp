@@ -23,7 +23,7 @@
     s32 fF0; \
     s32 fF4; \
     u8 pF8[0x24]; \
-    f32 f11C[2]; /* with f124: a vector (fn_801C8D28) */ \
+    f32 f11C[2]; /* with f124: a vector (SlgUnit_UpdateTransform) */ \
     f32 f124; \
     u8 p128[0x28]; \
     f32 f150[3][4]; /* matrix */ \
@@ -59,7 +59,7 @@
     u8 p304[0x1C]; \
     s32 f320; \
     u8 p324[0x8]; \
-    u8 f32C[0xC0]; /* embedded object (fn_8006063C) */ \
+    u8 f32C[0xC0]; /* embedded object (CollCalcBounds) */ \
     void *f3EC; \
     u8 p3F0[0x64]; \
     u32 f454; \

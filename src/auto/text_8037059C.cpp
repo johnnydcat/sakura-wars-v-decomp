@@ -1,8 +1,8 @@
 /* Functions from 0x8037059C to 0x803709B8, a part of text_8036E288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 #include "cls/HyBase.h"
-#include "cpp/Obj803DF4E0.hpp"
+#include "cpp/IzBase.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -13,7 +13,7 @@ extern "C" {
     u8 p1C[0xC]; \
     struct T_fn_8037074C_child *f28;
 typedef struct S80370814 { S80370814_MEMBERS } S80370814;
-/* HyTexCapture: vtable HyTexCapture_vtbl (auto/text_8037059C.c); ctor/dtor HyTexCapture_ctor, HyTexCapture_dtor; alloc size 0x34; base Obj803DF4E0 */
+/* HyTexCapture: vtable HyTexCapture_vtbl (auto/text_8037059C.c); ctor/dtor HyTexCapture_ctor, HyTexCapture_dtor; alloc size 0x34; base IzBase */
 typedef struct HyTexCapture {
     s32 f0;
     u32 f4;
@@ -63,7 +63,7 @@ struct T_fn_8037074C_child { T_fn_8037074C_child_MEMBERS };
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 typedef struct {
     u32 magic, flags;

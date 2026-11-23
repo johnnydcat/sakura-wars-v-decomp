@@ -64,9 +64,9 @@ struct T_fn_80011194_node_f8 { T_fn_80011194_node_f8_MEMBERS };
 
 s32 GnkNew(s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
-s32 fn_800160C8(void);
+s32 GnkGetSequenceId(void);
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 

@@ -1,9 +1,9 @@
 /* Functions from 0x801D78C8 to 0x801D9CC8, a part of text_801D6E34.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -12,25 +12,25 @@ typedef struct Vfn_801D95DC_1 { u8 p0[0xBC]; char *fBC; } Vfn_801D95DC_1;
 typedef struct Vfn_801D95DC_2 { u8 p0[0xC0]; s32 fC0; } Vfn_801D95DC_2;
 typedef struct Vfn_801D8390_1 { u8 p0[0x40]; char *f40; s32 f44; } Vfn_801D8390_1;
 typedef struct Vfn_801D8390_3 { u8 p0[0xA4]; s32 fA4; } Vfn_801D8390_3;
-/* T801D7ACC_arg0: object behind fn_801D7AA0:arg0 (inferred from its accesses, s51) */
-typedef struct T801D7ACC_arg0 {
+/* T_AdvNLips_Release_arg0: object behind AdvNLips_Init:arg0 (inferred from its accesses, s51) */
+typedef struct T_AdvNLips_Release_arg0 {
     u8 p0[0x4];
     union { u32 f4; s32 f4_1; };
     u8 p8[0x50];
     s32 f58;
     u8 p5C[0x38];
-    union { Obj803DFE00V *f94; struct T801D7DB4_p *f94_1; };
-    union { Obj803DFE00V *f98; struct T801D7DB4_p *f98_1; };
+    union { Obj803DFE00V *f94; struct T_AdvNLips_StateLoad_p *f94_1; };
+    union { Obj803DFE00V *f98; struct T_AdvNLips_StateLoad_p *f98_1; };
     u8 p9C[0x48];
-    union { Obj803DFE00V *fE4; struct T801D7DB4_p *fE4_1; };
-    union { Obj803DFE00V *fE8; struct T801D7DB4_p *fE8_1; };
-    union { Obj803DFE00V *fEC; struct T801D7DB4_p *fEC_1; };
+    union { Obj803DFE00V *fE4; struct T_AdvNLips_StateLoad_p *fE4_1; };
+    union { Obj803DFE00V *fE8; struct T_AdvNLips_StateLoad_p *fE8_1; };
+    union { Obj803DFE00V *fEC; struct T_AdvNLips_StateLoad_p *fEC_1; };
     u8 fF0[0x4];
     s32 fF4;
-} T801D7ACC_arg0;
-/* T801D7ACC_arg0: object behind fn_801D7ACC:arg0, AdvNLips_State1:arg0 (inferred from its accesses, s51) */
-/* T801D7DB4_p: object behind AdvNLips_StateLoad:p (inferred from its accesses, s51) */
-typedef struct T801D7DB4_p {
+} T_AdvNLips_Release_arg0;
+/* T_AdvNLips_Release_arg0: object behind AdvNLips_Release:arg0, AdvNLips_State1:arg0 (inferred from its accesses, s51) */
+/* T_AdvNLips_StateLoad_p: object behind AdvNLips_StateLoad:p (inferred from its accesses, s51) */
+typedef struct T_AdvNLips_StateLoad_p {
     u8 p0[0x4];
     u32 f4;
     u8 p8[0x30];
@@ -40,8 +40,8 @@ typedef struct T801D7DB4_p {
     u8 p44[0x4];
     s32 f48;
     s32 f4C;
-} T801D7DB4_p;
-/* T801D8234_obj: object behind fn_801D7D4C:temp_r3, fn_801D8234:obj (inferred from its accesses, s51) */
+} T_AdvNLips_StateLoad_p;
+/* T801D8234_obj: object behind AdvNLips_SetCursorPos:temp_r3, fn_801D8234:obj (inferred from its accesses, s51) */
 #define T801D8234_obj_MEMBERS \
     u8 p0[0x9C]; \
     f32 f9C; \
@@ -61,13 +61,13 @@ typedef struct T801D97B0_arg0 {
     s32 fBC;
     s32 fC0;
 } T801D97B0_arg0;
-/* S801D797C: first parameter of fn_801D797C */
+/* S801D797C: first parameter of AdvNLips_TextRefDtor */
 #define S801D797C_MEMBERS \
     struct AdvNLips *f0;
 typedef struct S801D797C { S801D797C_MEMBERS } S801D797C;
 /* StrIdx801D: a (string, index) entry of the two lists at 0xA0 / 0xBC */
-typedef struct StrIdx801D { struct T_fn_801D98C0_value *str; s32 idx; } StrIdx801D;
-/* S801D7D4C: first parameter of fn_801D7D4C, fn_801D8234, fn_801D95DC, fn_801D974C */
+typedef struct StrIdx801D { struct T_AdvNLips_PadChoiceText_value *str; s32 idx; } StrIdx801D;
+/* S801D7D4C: first parameter of AdvNLips_SetCursorPos, fn_801D8234, fn_801D95DC, fn_801D974C */
 typedef struct S801D7D4C {
     u8 p0[0x4];
     u32 f4;
@@ -94,7 +94,7 @@ typedef struct S801D7D4C {
     u8 fF0[0x4];
     s32 fF4;
 } S801D7D4C;
-/* T801D7ACC_arg0: vtable lbl_80407DB8 (auto/text_801D78C8.c) */
+/* T_AdvNLips_Release_arg0: vtable lbl_80407DB8 (auto/text_801D78C8.c) */
 /* Obj80407DD0: vtable lbl_80407DD0 (auto/text_801D78C8.c) */
 typedef struct Obj80407DD0 {
     u8 p0[0x58];
@@ -119,9 +119,9 @@ typedef struct Obj803DFE00_f40 Obj803DFE00_f40;
 typedef struct T801D97B0_arg0_f94 T801D97B0_arg0_f94;
 typedef struct T801D97B0_arg0_f94_f38 T801D97B0_arg0_f94_f38;
 typedef struct AdvMessage AdvMessage;
-typedef struct T_fn_801D8390_slot T_fn_801D8390_slot;
-typedef struct T_fn_801D8390_next T_fn_801D8390_next;
-typedef struct T_fn_801D98C0_value T_fn_801D98C0_value;
+typedef struct T_AdvNLips_State2_slot T_AdvNLips_State2_slot;
+typedef struct T_AdvNLips_State2_next T_AdvNLips_State2_next;
+typedef struct T_AdvNLips_PadChoiceText_value T_AdvNLips_PadChoiceText_value;
 #define Obj803DFE00_f40_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -137,7 +137,7 @@ struct T801D97B0_arg0_f94 { T801D97B0_arg0_f94_MEMBERS };
     s32 f10;
 /* the handle table (f38) of the object at f94 */
 struct T801D97B0_arg0_f94_f38 { union { struct { T801D97B0_arg0_f94_f38_MEMBERS }; s32 h[0x20]; }; };
-typedef struct T_fn_801D8390_slot {
+typedef struct T_AdvNLips_State2_slot {
     u8 p0[0x8];
     u8 f8[0x90];
     void *f98;
@@ -146,25 +146,25 @@ typedef struct T_fn_801D8390_slot {
     s32 fA4;
     u8 pA8[0x14];
     void *fBC;
-} T_fn_801D8390_slot;
-#define T_fn_801D8390_next_MEMBERS \
+} T_AdvNLips_State2_slot;
+#define T_AdvNLips_State2_next_MEMBERS \
     void *f0; \
     u8 p4[0x4];
-struct T_fn_801D8390_next { T_fn_801D8390_next_MEMBERS };
+struct T_AdvNLips_State2_next { T_AdvNLips_State2_next_MEMBERS };
 /* a reference-counted string (f8 the count, fC the text) */
-#define T_fn_801D98C0_value_MEMBERS \
+#define T_AdvNLips_PadChoiceText_value_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
     s32 f8; \
     char fC[1];
-struct T_fn_801D98C0_value { T_fn_801D98C0_value_MEMBERS };
+struct T_AdvNLips_PadChoiceText_value { T_AdvNLips_PadChoiceText_value_MEMBERS };
 /* {0, -1, fn}: a pointer-to-member-function constant (C++ copies it the way the game did) */
 struct PmfClass_801D9B80;
 typedef void (PmfClass_801D9B80::*InitTriple)();
 typedef struct { u32 id; char *name; InitTriple action; } InitRecord;
-extern InitRecord lbl_80407C98[];
+extern InitRecord AdvNLips_CommandTable[];
 #pragma pool_strings on
-extern void *lbl_80407A80[];
+extern void *AdvNLips_PartTable[];
 extern void *AdvNLips_vtbl[];
 extern void *lbl_80407DB8[];
 extern void *lbl_80407DC4[];
@@ -183,16 +183,16 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *lbl_80407A80[0x86] = { (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000020, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000003, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000003, (void *)0x00000001, (void *)0x00000050, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000005, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000003, (void *)0x00000002, (void *)0x00000000, (void *)0x00000003, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000003, (void *)0x00000002, (void *)0x00000000, (void *)0x00000003, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000003, (void *)0x00000002, (void *)0x00000000, (void *)0x00000003, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x0000001D, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000000, (void *)0x00000003, (void *)0x00000001, (void *)0x00000070, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000002, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000 };
+void *AdvNLips_PartTable[0x86] = { (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000020, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000003, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000003, (void *)0x00000001, (void *)0x00000050, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000005, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000003, (void *)0x00000002, (void *)0x00000000, (void *)0x00000003, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000003, (void *)0x00000002, (void *)0x00000000, (void *)0x00000003, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000003, (void *)0x00000002, (void *)0x00000000, (void *)0x00000003, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x0000001D, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000000, (void *)0x00000003, (void *)0x00000001, (void *)0x00000070, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000002, (void *)0x00000003, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000 };
 #pragma push
 #pragma pool_strings off
-InitRecord lbl_80407C98[4] = { { 0x00000001, "start" }, { 0x00000002, "stop" }, { 0x10041000, "lips" }, { 0x00000000, "" } };
+InitRecord AdvNLips_CommandTable[4] = { { 0x00000001, "start" }, { 0x00000002, "stop" }, { 0x10041000, "lips" }, { 0x00000000, "" } };
 #pragma pop
 
 extern void *IzStringRep_Create(void **, char *, s32, s32);
 extern void *IzStringRep_Append(void **, void *, char *, s32);
 
-static inline void *StrCat_801D98C0(void **self, T_fn_801D98C0_value *cur, char *s, s32 n) {
+static inline void *StrCat_801D98C0(void **self, T_AdvNLips_PadChoiceText_value *cur, char *s, s32 n) {
     if (s == 0 || n <= 0) return cur;
     if (cur == 0) return IzStringRep_Create(self,s,n,0);
     return IzStringRep_Append(self,cur,s,n);
@@ -203,9 +203,9 @@ void GnkMsStopSound(void *);
 void GnkMsReleaseSoundHandle(void *);
 
 static inline f32 FrameStep_801D7708(void) {
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
 
-    return (f32) lbl_8043B210.f0 * lbl_8043B210.f44;
+    return (f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
 }
 
 void * fn_801D6E34(void *arg0, void *owner);
@@ -219,26 +219,26 @@ void fn_801D74F8(void *arg0,s32 arg1);
 void *AdvNLips_ctor(AdvNLips *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
     M2C_UNK __construct_array(void *, void *, void *, s32, s32);
-    void fn_801D7970(s32 *);
-    void *fn_801D797C(S801D797C *, s32);
-    void fn_801D7AA0(T801D7ACC_arg0 *);
+    void AdvNLips_TextRefCtor(s32 *);
+    void *AdvNLips_TextRefDtor(S801D797C *, s32);
+    void AdvNLips_Init(T_AdvNLips_Release_arg0 *);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
     MrsUnit_ctor(arg0, arg1, 0x1004);
     arg0->f10 = ((M2C_UNK *)AdvNLips_vtbl);
-    __construct_array(arg0->fA0_a, fn_801D7970, fn_801D797C, 8, 3);
-    __construct_array(arg0->fBC_a, fn_801D7970, fn_801D797C, 8, 3);
+    __construct_array(arg0->fA0_a, AdvNLips_TextRefCtor, AdvNLips_TextRefDtor, 8, 3);
+    __construct_array(arg0->fBC_a, AdvNLips_TextRefCtor, AdvNLips_TextRefDtor, 8, 3);
     arg0->fF0 = 0;
-    fn_801D7AA0((T801D7ACC_arg0 *)arg0);
-    MrsUnit_AddCommandTable(arg0, ((M2C_UNK *)lbl_80407C98));
+    AdvNLips_Init((T_AdvNLips_Release_arg0 *)arg0);
+    MrsUnit_AddCommandTable(arg0, ((M2C_UNK *)AdvNLips_CommandTable));
     return arg0;
 }
 
-void fn_801D7970(s32 *arg0) {
+void AdvNLips_TextRefCtor(s32 *arg0) {
     *arg0 = 0;
 }
 
-void *fn_801D797C(S801D797C *arg0, s32 arg1) {
+void *AdvNLips_TextRefDtor(S801D797C *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK IzFree(void *, s32);
     AdvNLips *obj;
@@ -260,21 +260,21 @@ void *fn_801D797C(S801D797C *arg0, s32 arg1) {
 }
 
 void *AdvNLips_dtor(AdvNLips *arg0, s32 arg1) {
-    M2C_UNK fn_801D7ACC(T801D7ACC_arg0 *);
+    M2C_UNK AdvNLips_Release(T_AdvNLips_Release_arg0 *);
     M2C_UNK DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
     M2C_UNK MrsUnit_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void *fn_801D797C(S801D797C *, s32);
+    void *AdvNLips_TextRefDtor(S801D797C *, s32);
 
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)AdvNLips_vtbl);
-        fn_801D7ACC((T801D7ACC_arg0 *)arg0);
+        AdvNLips_Release((T_AdvNLips_Release_arg0 *)arg0);
         if (&arg0->fF0 != NULL) {
             DetachSound__Q34nw4r3snd11SoundHandleFv((u8 *)&arg0->fF0);
         }
-        __destroy_arr(arg0->fBC_a, fn_801D797C, 8, 3);
-        __destroy_arr(arg0->fA0_a, fn_801D797C, 8, 3);
+        __destroy_arr(arg0->fBC_a, AdvNLips_TextRefDtor, 8, 3);
+        __destroy_arr(arg0->fA0_a, AdvNLips_TextRefDtor, 8, 3);
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -283,7 +283,7 @@ void *AdvNLips_dtor(AdvNLips *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801D7AA0(T801D7ACC_arg0 *arg0) {
+void AdvNLips_Init(T_AdvNLips_Release_arg0 *arg0) {
     arg0->f94_1 = 0;
     arg0->f98_1 = 0;
     arg0->fE4_1 = 0;
@@ -294,7 +294,7 @@ void fn_801D7AA0(T801D7ACC_arg0 *arg0) {
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-M2C_UNK fn_801D7ACC(T801D7ACC_arg0 *arg0) {
+M2C_UNK AdvNLips_Release(T_AdvNLips_Release_arg0 *arg0) {
     Obj803DFE00V *p;
 
     if (arg0->f94 != NULL) {
@@ -327,7 +327,7 @@ M2C_UNK fn_801D7ACC(T801D7ACC_arg0 *arg0) {
 }
 #pragma opt_common_subs reset
 
-void fn_801D7BC8(S801D7D4C *arg0, s32 *arr, s32 n) {
+void AdvNLips_ShuffleChoices(S801D7D4C *arg0, s32 *arr, s32 n) {
     M2C_UNK IzFree(void *, s32);
     f32 IzFRand(f32);
     s32 tmp[2];
@@ -387,14 +387,14 @@ void fn_801D7BC8(S801D7D4C *arg0, s32 *arr, s32 n) {
     }
 }
 
-void fn_801D7D4C(S801D7D4C *arg0, f32 farg0, f32 farg1) {
-    M2C_UNK fn_80096C94(s32);
+void AdvNLips_SetCursorPos(S801D7D4C *arg0, f32 farg0, f32 farg1) {
+    M2C_UNK MrsResSlot_GetParts(s32);
     M2C_UNK MrsGetUnit(s32);
     T801D8234_obj *temp_r3;
     AdvMessage *temp_r3_2;
     u32 flags;
 
-    temp_r3 = (T801D8234_obj *) fn_80096C94(arg0->f94->f38->f0);
+    temp_r3 = (T801D8234_obj *) MrsResSlot_GetParts(arg0->f94->f38->f0);
     temp_r3->f9C = farg0;
     flags = (u32) temp_r3->fF0;
     temp_r3->fA0 = farg1;
@@ -407,7 +407,7 @@ void fn_801D7D4C(S801D7D4C *arg0, f32 farg0, f32 farg1) {
 
 #pragma push
 
-void AdvNLips_StateLoad(T801D7ACC_arg0 *arg0) {
+void AdvNLips_StateLoad(T_AdvNLips_Release_arg0 *arg0) {
 void *GnkTask_New(s32);
 void *GnuFile_ctor(void*,void*,const char*,const char*,s32,s32,s32);
 void *MrsResSet_ctor(void*,void*,s32);
@@ -415,16 +415,16 @@ void *MrsSpriteRes_ctor(void*,void*,s32,s32,const char*);
 void *MrsEffectRes_ctor(void*,void*,s32,s32,const char*);
 void *MrsTextRes_ctor(void*,void*,s32,s32);
 void *GnuSprite_ctor2(void*,void*,s32,s32);
-s32 fn_800A8C9C(s32,u32,s32);
-s32 fn_800A8D38(s32,u32,s32,s32);
+s32 GnuChunk_Find(s32,u32,s32);
+s32 GnuChunk_FindNth(s32,u32,s32,s32);
 void MrsResList_Attach(void*,s32,void*,s32);
-void fn_800972B8(void*,s32,void*,s32,s32);
+void MrsResSet_Setup(void*,s32,void*,s32,s32);
 s32 MrsGetUnit(s32);
-M2C_UNK fn_800179FC(void*,const char*,...);
+M2C_UNK GnkTagErrorf(void*,const char*,...);
 M2C_UNK MrsUnit_SetResult(void*,s32*);
 
 s32 fail,done;
-T801D7DB4_p *p;
+T_AdvNLips_StateLoad_p *p;
 s32 spr,tex,data,res,gtpa;
 s32 spr2,tex2;
 u32 flags;
@@ -432,63 +432,63 @@ switch(arg0->f58) {
 case -1:
 reset:
 arg0->f58=-1;
-fn_801D7ACC(arg0);fn_801D7AA0(arg0);
+AdvNLips_Release(arg0);AdvNLips_Init(arg0);
 fail=-1;MrsUnit_SetResult(arg0,&fail);
 break;
 case 0:
-fn_801D7ACC(arg0);fn_801D7AA0(arg0);
-p=(T801D7DB4_p *)GnkTask_New(0x168);
-if(p)p=(T801D7DB4_p *)GnuFile_ctor(p,arg0,"def+ADV/LIPS","ADV_NLIPS.BFX",1,0,0);
+AdvNLips_Release(arg0);AdvNLips_Init(arg0);
+p=(T_AdvNLips_StateLoad_p *)GnkTask_New(0x168);
+if(p)p=(T_AdvNLips_StateLoad_p *)GnuFile_ctor(p,arg0,"def+ADV/LIPS","ADV_NLIPS.BFX",1,0,0);
 arg0->f98_1=p;
 arg0->f58++;
 case 1:
 flags=arg0->f98_1->f4;
 if(flags&0x80000000)break;
 if(!(flags&0x20000000)||(flags&0x40000000)) {
-fn_800179FC(arg0,"Fail Load File");goto reset;
+GnkTagErrorf(arg0,"Fail Load File");goto reset;
 }
 arg0->f58++;
 case 2:
-p=(T801D7DB4_p *)GnkTask_New(0x164);
-if(p)p=(T801D7DB4_p *)MrsResSet_ctor(p,arg0,19);
+p=(T_AdvNLips_StateLoad_p *)GnkTask_New(0x164);
+if(p)p=(T_AdvNLips_StateLoad_p *)MrsResSet_ctor(p,arg0,19);
 arg0->f94_1=p;
 p=arg0->f98_1;
-spr=fn_800A8C9C(p->f48,0x48535052,p->f4C);
+spr=GnuChunk_Find(p->f48,0x48535052,p->f4C);
 p=arg0->f98_1;
-tex=fn_800A8C9C(p->f48,0x48544558,p->f4C);
-if(!spr || !tex) {fn_800179FC(arg0,"Chunk Error");goto reset;}
-p=(T801D7DB4_p *)GnkTask_New(0x3C);
-if(p)p=(T801D7DB4_p *)MrsSpriteRes_ctor(p,arg0,spr,tex,"");
+tex=GnuChunk_Find(p->f48,0x48544558,p->f4C);
+if(!spr || !tex) {GnkTagErrorf(arg0,"Chunk Error");goto reset;}
+p=(T_AdvNLips_StateLoad_p *)GnkTask_New(0x3C);
+if(p)p=(T_AdvNLips_StateLoad_p *)MrsSpriteRes_ctor(p,arg0,spr,tex,"");
 MrsResList_Attach(arg0->f94_1->f40,0,p,1);
 p=arg0->f98_1;
-data=fn_800A8C9C(p->f48,0x41424441,p->f4C);
+data=GnuChunk_Find(p->f48,0x41424441,p->f4C);
 p=arg0->f98_1;
-res=fn_800A8C9C(p->f48,0x41425253,p->f4C);
-if(!data || !res) {fn_800179FC(arg0,"Chunk Error");goto reset;}
-p=(T801D7DB4_p *)GnkTask_New(0x3C);
-if(p)p=(T801D7DB4_p *)MrsEffectRes_ctor(p,arg0,data,res,"");
+res=GnuChunk_Find(p->f48,0x41425253,p->f4C);
+if(!data || !res) {GnkTagErrorf(arg0,"Chunk Error");goto reset;}
+p=(T_AdvNLips_StateLoad_p *)GnkTask_New(0x3C);
+if(p)p=(T_AdvNLips_StateLoad_p *)MrsEffectRes_ctor(p,arg0,data,res,"");
 MrsResList_Attach(arg0->f94_1->f40,1,p,1);
 p=arg0->f98_1;
-gtpa=fn_800A8C9C(p->f48,0x47545041,p->f4C);
-if(!gtpa) {fn_800179FC(arg0,"Chunk Error");goto reset;}
-p=(T801D7DB4_p *)GnkTask_New(0x40);
-if(p)p=(T801D7DB4_p *)MrsTextRes_ctor(p,arg0,gtpa,0);
+gtpa=GnuChunk_Find(p->f48,0x47545041,p->f4C);
+if(!gtpa) {GnkTagErrorf(arg0,"Chunk Error");goto reset;}
+p=(T_AdvNLips_StateLoad_p *)GnkTask_New(0x40);
+if(p)p=(T_AdvNLips_StateLoad_p *)MrsTextRes_ctor(p,arg0,gtpa,0);
 MrsResList_Attach(arg0->f94_1->f40,2,p,1);
 p=arg0->f98_1;
-spr2=fn_800A8D38(p->f48,0x48535052,1,p->f4C);
+spr2=GnuChunk_FindNth(p->f48,0x48535052,1,p->f4C);
 p=arg0->f98_1;
-tex2=fn_800A8D38(p->f48,0x48544558,1,p->f4C);
-if(!spr2 || !tex2) {fn_800179FC(arg0,"Chunk Error");goto reset;}
-p=(T801D7DB4_p *)GnkTask_New(0x5C);
-if(p)p=(T801D7DB4_p *)GnuSprite_ctor2(p,arg0,spr2,tex2);
+tex2=GnuChunk_FindNth(p->f48,0x48544558,1,p->f4C);
+if(!spr2 || !tex2) {GnkTagErrorf(arg0,"Chunk Error");goto reset;}
+p=(T_AdvNLips_StateLoad_p *)GnkTask_New(0x5C);
+if(p)p=(T_AdvNLips_StateLoad_p *)GnuSprite_ctor2(p,arg0,spr2,tex2);
 arg0->fEC_1=p;
 arg0->f58++;
 case 3:
 p=arg0->f94_1;
 if(p->f40->f4&0x80000000)break;
 if(arg0->fEC_1->f4&0x80000000)break;
-p=(T801D7DB4_p *)GnkTask_New(0x4C);
-if(p)p=(T801D7DB4_p *)fn_801D6E34(p,arg0);
+p=(T_AdvNLips_StateLoad_p *)GnkTask_New(0x4C);
+if(p)p=(T_AdvNLips_StateLoad_p *)fn_801D6E34(p,arg0);
 arg0->fE8_1=p;
 fn_801D6F6C(arg0->fE8_1,((s32)arg0->fEC_1),MrsGetUnit(0x1000));
 p=arg0->f98_1;
@@ -496,9 +496,9 @@ if(p) {
 ((Obj803DFE00V*)p)->m800074F8();
 arg0->f98_1=0;
 }
-fn_800972B8(arg0->f94_1,19,((u8 *)lbl_80407A80),0x50,3);
-p=(T801D7DB4_p *)GnkTask_New(0x60);
-if(p)p=(T801D7DB4_p *)fn_801D73BC(p,arg0);
+MrsResSet_Setup(arg0->f94_1,19,((u8 *)AdvNLips_PartTable),0x50,3);
+p=(T_AdvNLips_StateLoad_p *)GnkTask_New(0x60);
+if(p)p=(T_AdvNLips_StateLoad_p *)fn_801D73BC(p,arg0);
 arg0->fE4_1=p;
 fn_801D74F8(p,arg0->f94_1->f38->f8);
 done=0;MrsUnit_SetResult(arg0,&done);
@@ -508,7 +508,7 @@ break;
 #pragma pop
 
 void fn_801D8234(T801D97B0_arg0 *arg0) {
-    M2C_UNK fn_80096C94(s32);
+    M2C_UNK MrsResSlot_GetParts(s32);
     void MrsResSlot_Command0(s32,s32);
     s32 MrsResSlot_Command1(s32,s32,void *);
     extern u32 lbl_8044B848[][3];
@@ -528,18 +528,18 @@ void fn_801D8234(T801D97B0_arg0 *arg0) {
         MrsResSlot_Command1(*(s32 *)((u8 *)&arg0->f94->f38->h[5]+offset),0x101,&a);
         b=0;
         MrsResSlot_Command1(*(s32 *)((u8 *)&arg0->f94->f38->h[5]+offset),3,&b);
-        obj=(T801D8234_obj *)fn_80096C94(*(s32 *)((u8 *)&arg0->f94->f38->h[5]+offset));
+        obj=(T801D8234_obj *)MrsResSlot_GetParts(*(s32 *)((u8 *)&arg0->f94->f38->h[5]+offset));
         c=M2C_FIELD((u8 *)lbl_8044B848[arg0->fB8]+offset,s32 *,-12);
         obj->fDC=MrsResSlot_Command1(root,0x102,&c);
     }
 }
 
-void AdvNLips_State1(T801D7ACC_arg0 *arg0) {
-    M2C_UNK fn_801D7ACC(T801D7ACC_arg0 *);
+void AdvNLips_State1(T_AdvNLips_Release_arg0 *arg0) {
+    M2C_UNK AdvNLips_Release(T_AdvNLips_Release_arg0 *);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_801D7ACC(arg0);
+    AdvNLips_Release(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
@@ -556,19 +556,19 @@ void AdvNLips_State2(void *arg0) {
     M2C_UNK MrsResSlot_Command4(s32, M2C_UNK, s32 *, s32 *, f32 *, f32 *);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     M2C_UNK IzFree(void *, s32);
-    M2C_UNK fn_8008F8D0(void **, void **, s32);
-    void fn_801D98C0(void **, char *);
-    void fn_801D7BC8(S801D7D4C *, s32 *, s32);
+    M2C_UNK MrsMesExpandText(void **, void **, s32);
+    void AdvNLips_PadChoiceText(void **, char *);
+    void AdvNLips_ShuffleChoices(S801D7D4C *, s32 *, s32);
     M2C_UNK SysRequestAdvSE(s32, s32, s32);
-    M2C_UNK fn_800BDB64(s32);
-    s32 fn_80092B6C(s32, s32);
+    M2C_UNK GnuVibPlay(s32);
+    s32 MrsPad_IsTrigger(s32, s32);
     void fn_80011FAC(void *, f32);
     void GnkMsStopSound(void *);
     void fn_801D95DC(S801D7D4C *, s32);
     void fn_801D974C(S801D7D4C *, s32);
     void fn_801D97B0(T801D97B0_arg0 *);
     f32 IzFRand(f32);
-    void fn_801D7D4C(S801D7D4C *, f32, f32);
+    void AdvNLips_SetCursorPos(S801D7D4C *, f32, f32);
     void *IzStringRep_Create(void **, char *, s32, s32);
     s32 strlen(const char *);
     
@@ -587,17 +587,17 @@ void AdvNLips_State2(void *arg0) {
     s32 i;
     S801D7D4C *self;
     char *s;
-    T_fn_801D8390_slot *slot;
+    T_AdvNLips_State2_slot *slot;
     s32 a, b;
     s32 cA, cB, selected, total;
     s32 h;
-    union { T_fn_801D98C0_value *s; S801D8390_p *o; void *v; } p; void *res;
+    union { T_AdvNLips_PadChoiceText_value *s; S801D8390_p *o; void *v; } p; void *res;
     f32 old, t;
     u32 flag;
     s32 len;
     s32 idx;
     s32 k;
-#define PRESSED(m) ((s32 (*)(u64)) fn_80092B6C)(m)
+#define PRESSED(m) ((s32 (*)(u64)) MrsPad_IsTrigger)(m)
 #define ARR(k) self->f94->f38->h[k]
 #define ARR_AT(o) *(s32 *)((u8 *)&self->f94->f38->h[10] + (o))
 #define BUILD(CNT, ARRO, IDX, T0, T1, T2) \
@@ -609,10 +609,10 @@ void AdvNLips_State2(void *arg0) {
         if (sv.p == 0 || len <= 0) res = 0; \
         else res = IzStringRep_Create((void **)&T0, sv.p, len, 0); \
     } else res = 0; \
-    T0 = (T_fn_801D98C0_value *)res; \
-    fn_8008F8D0((void **)&T1, (void **)&T0, 0); \
-    fn_801D98C0((void **)&T2, T1 ? T1->fC : (char *)gIzEmptyString); \
-    slot = (T_fn_801D8390_slot *)((u8 *)self + self->CNT * 8); \
+    T0 = (T_AdvNLips_PadChoiceText_value *)res; \
+    MrsMesExpandText((void **)&T1, (void **)&T0, 0); \
+    AdvNLips_PadChoiceText((void **)&T2, T1 ? T1->fC : (char *)gIzEmptyString); \
+    slot = (T_AdvNLips_State2_slot *)((u8 *)self + self->CNT * 8); \
     p.v = slot->ARRO; \
     if (p.v != NULL && --p.s->f8 == 0) IzFree(p.v, 0); \
     p.v = T2; \
@@ -659,16 +659,16 @@ void AdvNLips_State2(void *arg0) {
         self->f9C = 0;
         for (i = 0, k = 0; i < n; k += 2, i++) {
             if (self->f40_i[k + 1] != 0) {
-                T_fn_801D98C0_value *t0, *t1, *t2;
+                T_AdvNLips_PadChoiceText_value *t0, *t1, *t2;
                 BUILD(f9C, fA0, fA0_a, t0, t1, t2)
             } else {
-                T_fn_801D98C0_value *u0, *u1, *u2;
+                T_AdvNLips_PadChoiceText_value *u0, *u1, *u2;
                 BUILD(fB8, fBC, fBC_a, u0, u1, u2)
             }
         }
         if (self->f3C != 0) {
-            fn_801D7BC8(self, (s32 *)&self->fA0, self->f9C);
-            fn_801D7BC8(self, (s32 *)self->fBC, self->fB8);
+            AdvNLips_ShuffleChoices(self, (s32 *)&self->fA0, self->f9C);
+            AdvNLips_ShuffleChoices(self, (s32 *)self->fBC, self->fB8);
         }
         self->fF4 = 0;
         self->f58++;
@@ -720,14 +720,14 @@ void AdvNLips_State2(void *arg0) {
         t = old - FrameStep_801D7708();
         self->fD8 = t;
         if (old > 30.0f && t <= 30.0f) {
-            fn_800BDB64(1);
+            GnuVibPlay(1);
         }
         if (self->fD8 > 0.0f && self->fD8 <= 20.0f) {
             r = IzFRand(4.0f) - 2.0f;
-            fn_801D7D4C(self, IzFRand(4.0f) - 2.0f, r);
+            AdvNLips_SetCursorPos(self, IzFRand(4.0f) - 2.0f, r);
         }
         if (self->fD8 > 0.0f) break;
-        fn_801D7D4C(self, 0.0f, 0.0f);
+        AdvNLips_SetCursorPos(self, 0.0f, 0.0f);
         self->f58++;
     }
     case 3:
@@ -777,13 +777,13 @@ void AdvNLips_State2(void *arg0) {
             if (p.v != NULL && --p.s->f8 == 0) IzFree(p.v, 0);
             p.v = self->fA0;
             if (p.v != NULL) p.s->f8++;
-            e->str = (T_fn_801D98C0_value *)p.v;
+            e->str = (T_AdvNLips_PadChoiceText_value *)p.v;
             e->idx = self->fA4; }
         }
-        { T_fn_801D8390_next *next;
+        { T_AdvNLips_State2_next *next;
         s32 j;
-        slot = (T_fn_801D8390_slot *)self->f8;
-        next = (T_fn_801D8390_next *)self->fA8;
+        slot = (T_AdvNLips_State2_slot *)self->f8;
+        next = (T_AdvNLips_State2_next *)self->fA8;
         for (j = 1; j < self->f9C; ) {
             p.v = slot->f98;
             if (p.v != NULL && --p.s->f8 == 0) IzFree(p.v, 0);
@@ -793,7 +793,7 @@ void AdvNLips_State2(void *arg0) {
             next++;
             j++;
             slot->f9C = slot->fA4;
-            slot = (T_fn_801D8390_slot *)slot->f8;
+            slot = (T_AdvNLips_State2_slot *)slot->f8;
         }
         }
         cA=self->f9C;
@@ -975,7 +975,7 @@ void AdvNLips_State2(void *arg0) {
         }
         fn_801D97B0((T801D97B0_arg0 *)self);
         SysRequestAdvSE(0x14, 0, 0);
-        fn_800BDB64(2);
+        GnuVibPlay(2);
         self->fD8 = 75.0f;
         self->f58++;
         break;
@@ -985,10 +985,10 @@ void AdvNLips_State2(void *arg0) {
         self->fD8 = t;
         if (t > 0.0f) {
             r = IzFRand(8.0f) - 4.0f;
-            fn_801D7D4C(self, IzFRand(8.0f) - 4.0f, r);
+            AdvNLips_SetCursorPos(self, IzFRand(8.0f) - 4.0f, r);
             break;
         }
-        fn_801D7D4C(self, 0.0f, 0.0f);
+        AdvNLips_SetCursorPos(self, 0.0f, 0.0f);
         self->f58++;
     case 32:
         {
@@ -1127,38 +1127,38 @@ void fn_801D97B0(T801D97B0_arg0 *arg) {
 }
 
 #pragma global_optimizer reset
-void fn_801D98C0(void **arg0, char *arg1) {
+void AdvNLips_PadChoiceText(void **arg0, char *arg1) {
 s32 strlen(const char *);
 
-T_fn_801D98C0_value *value;
+T_AdvNLips_PadChoiceText_value *value;
 s32 length;
 char *str;
 s32 valid = arg1 != 0;
 if(valid) valid = (s8)*arg1 != 0;
 if(valid) {
 s32 n = strlen(arg1);
-T_fn_801D98C0_value *result;
+T_AdvNLips_PadChoiceText_value *result;
 if(arg1 == 0 || n <= 0) result = 0;
-else result = (T_fn_801D98C0_value *)IzStringRep_Create(arg0,arg1,n,0);
+else result = (T_AdvNLips_PadChoiceText_value *)IzStringRep_Create(arg0,arg1,n,0);
 value=result;
 } else value = 0;
 *arg0 = value;
 length = value ? value->f4 : 0;
 if(length <= 12) {
 str = "\201@\201@";
-if(str && *str) { value = (T_fn_801D98C0_value *)StrCat_801D98C0(arg0,value,str,strlen(str)); *arg0=value; }
+if(str && *str) { value = (T_AdvNLips_PadChoiceText_value *)StrCat_801D98C0(arg0,value,str,strlen(str)); *arg0=value; }
 }
 else if(length <= 16) {
 str = "\201@ ";
-if(str && *str) { value = (T_fn_801D98C0_value *)StrCat_801D98C0(arg0,value,str,strlen(str)); *arg0=value; }
+if(str && *str) { value = (T_AdvNLips_PadChoiceText_value *)StrCat_801D98C0(arg0,value,str,strlen(str)); *arg0=value; }
 }
 else if(length <= 20) {
 str = "\201@";
-if(str && *str) { value = (T_fn_801D98C0_value *)StrCat_801D98C0(arg0,value,str,strlen(str)); *arg0=value; }
+if(str && *str) { value = (T_AdvNLips_PadChoiceText_value *)StrCat_801D98C0(arg0,value,str,strlen(str)); *arg0=value; }
 }
 else if(length <= 24) {
 str = " ";
-if(str && *str) { value = (T_fn_801D98C0_value *)StrCat_801D98C0(arg0,value,str,strlen(str)); *arg0=value; }
+if(str && *str) { value = (T_AdvNLips_PadChoiceText_value *)StrCat_801D98C0(arg0,value,str,strlen(str)); *arg0=value; }
 }
 }
 
@@ -1173,7 +1173,7 @@ extern InitTriple lbl_803C9750;
 
 static inline u32 SwapInitTag(u32 tag) { return __lwbrx(&tag,0); }
 
-void fn_801D9B80(void) {
+void AdvNLips_SInit(void) {
 lbl_8044B848[0][0]=SwapInitTag(0x4E464142);
 lbl_8044B848[0][1]=SwapInitTag(0x58585858);
 lbl_8044B848[0][2]=SwapInitTag(0x58585858);
@@ -1183,14 +1183,14 @@ lbl_8044B848[1][2]=SwapInitTag(0x58585858);
 lbl_8044B848[2][0]=SwapInitTag(0x4E464141);
 lbl_8044B848[2][1]=SwapInitTag(0x4E464142);
 lbl_8044B848[2][2]=SwapInitTag(0x4E464143);
-lbl_80407C98[0].action=(*(InitTriple *)lbl_80407DB8);
-lbl_80407C98[1].action=(*(InitTriple *)lbl_80407DC4);
-lbl_80407C98[2].action=(*(InitTriple *)lbl_80407DD0);
-lbl_80407C98[3].action=lbl_803C9750;
+AdvNLips_CommandTable[0].action=(*(InitTriple *)lbl_80407DB8);
+AdvNLips_CommandTable[1].action=(*(InitTriple *)lbl_80407DC4);
+AdvNLips_CommandTable[2].action=(*(InitTriple *)lbl_80407DD0);
+AdvNLips_CommandTable[3].action=lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3154)(void) = (void (*)(void))fn_801D9B80;
+__declspec(section ".ctors") static void (*const lbl_803B3154)(void) = (void (*)(void))AdvNLips_SInit;
 #pragma force_active reset
 
 u32 lbl_8044B848[3][3] = {0};

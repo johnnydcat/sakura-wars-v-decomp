@@ -157,28 +157,28 @@ extern T_lbl_8056FF68 *gSlgFlag;
 extern T_lbl_8056FFBC *gSlgWork;
 
 extern T_lbl_8056FF40 *gSlgPadSys;
-s32 fn_80188764();
+s32 SlgPadSys_IsInputEnabled();
 
 static inline s32 PadHeld73718(u32 mask) {
-    if (gSlgPadSys == NULL || fn_80188764() == 0) return 0;
+    if (gSlgPadSys == NULL || SlgPadSys_IsInputEnabled() == 0) return 0;
     return (gSlgPadSys->f80 & mask) != 0;
 }
 
-void fn_8016FB80(s32);
+void SlgCameraSysSetMode(s32);
 
 void IzVec_Add(void *, void *, void *);
 void IzVec_Normalize(void *, void *);
 void IzVec_Scale(void *, void *, f32);
 
-M2C_UNK fn_8016F840(void *arg0, s32 arg1);
+M2C_UNK SlgCameraSys_SetMoveFrames(void *arg0, s32 arg1);
 
 void fn_8016F920(void *arg0, s32 arg1);
 
-void fn_8016FB9C(void *arg0);
+void SlgCameraSys_PushState(void *arg0);
 
-void fn_8016FC8C(void *arg0);
+void SlgCameraSys_PopState(void *arg0);
 
-void fn_8016FDC8(void *arg0);
+void SlgCameraSys_Update(void *arg0);
 
 void fn_80170408(void *self);
 
@@ -195,8 +195,8 @@ void fn_801732D0(SlgCameraSys *arg0) {
 
 extern T_lbl_8056FFC8 *gSlgRoot;
 extern T_lbl_8056FF30 *gSlgCameraSys;
-s32 IzFtoI(f32); M2C_UNK fn_800B167C(struct Obj803EC338 *, void *); M2C_UNK fn_800B15F8(struct Obj803EC338 *, void *); void fn_80171F90(void*,void*,void*,void*);
-s32 IzPadClient_GetDeviceType(s32); s32 fn_801887C4(void);
+s32 IzFtoI(f32); M2C_UNK GnuCameraCtrl_SetTarget(struct GnuCameraCtrl *, void *); M2C_UNK GnuCameraCtrl_SetEye(struct GnuCameraCtrl *, void *); void fn_80171F90(void*,void*,void*,void*);
+s32 IzPadClient_GetDeviceType(s32); s32 SlgPadSys_IsStickInput(void);
 f32 pos[4],rot[4];
 T_lbl_8056FFBC_f68 *target; T_lbl_8056FFC8 *clock; Obj804037E8_cam *prm; u32 flags; s32 changed,active,held,angle,wrapped,delta; u8 mode; f32 scale,rate,axis,value,zero;
 if(!(arg0->f4&0x20000000))return;
@@ -212,17 +212,17 @@ if(!target)return;
 changed=0;
 active=gSlgCameraSys?gSlgCameraSys->f4C&8:0;
 if(active){
-if(!gSlgPadSys||!fn_80188764())held=0;else held=(gSlgPadSys->f78&0x410)!=0;
+if(!gSlgPadSys||!SlgPadSys_IsInputEnabled())held=0;else held=(gSlgPadSys->f78&0x410)!=0;
 if(held){
 mode=gSlgPadSys?IzPadClient_GetDeviceType(gSlgPadSys->f4C):0;
 if(mode==1){
-if(!gSlgPadSys||!fn_80188764())held=0;else held=(gSlgPadSys->f78&0x20)!=0;
+if(!gSlgPadSys||!SlgPadSys_IsInputEnabled())held=0;else held=(gSlgPadSys->f78&0x20)!=0;
 if(held)goto follow;
 }
 mode=gSlgPadSys?IzPadClient_GetDeviceType(gSlgPadSys->f4C):0;
 if(mode==2){
 follow:
-if(!fn_801887C4()){
+if(!SlgPadSys_IsStickInput()){
 angle=target->fF0-32768;
 wrapped=(angle&65535)|0xffff0000;if(angle>=0)wrapped=angle&65535;if(wrapped>=32768)wrapped=wrapped-65536+1;else if(wrapped< -32768)wrapped=wrapped+65536-1;
 angle=wrapped-arg0->f70;
@@ -259,8 +259,8 @@ arg0->f70=wrapped;
 if(changed){
 if(arg0->f4&0x80)fn_80171F90(arg0,target,pos,rot);
 else fn_80171598(arg0,target,pos,rot);
-fn_800B167C(arg0->f50,rot);
-fn_800B15F8(arg0->f50,pos);
+GnuCameraCtrl_SetTarget(arg0->f50,rot);
+GnuCameraCtrl_SetEye(arg0->f50,pos);
 arg0->f4|=2;
 }
 }
@@ -270,7 +270,7 @@ arg0->f4|=2;
 
 void fn_80173718(SlgCameraSys *arg0) {
 extern T_lbl_8056FF30 *gSlgCameraSys;
-s32 IzPadClient_GetDeviceType(s32);s32 IzFtoI(f32);s32 fn_801887C4(void);M2C_UNK fn_80173150(void*);
+s32 IzPadClient_GetDeviceType(s32);s32 IzFtoI(f32);s32 SlgPadSys_IsStickInput(void);M2C_UNK fn_80173150(void*);
 u8 mode; s32 held,active; void *target; Obj804037E8_cam *prm; f32 axis; s32 lower,upper,limit,angle,wrapped; f32 value;
 if(!(arg0->f4&0x20000000))return;
 mode=gSlgPadSys?IzPadClient_GetDeviceType(gSlgPadSys->f4C):0;
@@ -289,7 +289,7 @@ case 2:target=SlgUnits_FindById(gSlgWork->f64,arg0->f68);break;
 case 3:target=gSlgFreeCursor?gSlgFreeCursor->f140:NULL;break;
 }
 if(!target)return;
-if(fn_801887C4()==0 && 0.0f==(value=gSlgWork->f30A8)){
+if(SlgPadSys_IsStickInput()==0 && 0.0f==(value=gSlgWork->f30A8)){
 arg0->f6C=0;arg0->f70=0;
 }else{
 active=gSlgCameraSys?gSlgCameraSys->f4C&8:0;
@@ -334,13 +334,13 @@ f32 rate,axis,axis2,rate2,speed;
 if(!(arg0->f4&0x20000000))return;
 mode=gSlgPadSys?IzPadClient_GetDeviceType(gSlgPadSys->f4C):0;
 if(mode==1){
-if(!gSlgPadSys||!fn_80188764())held=0;else held=(gSlgPadSys->f78&0x20)!=0;
+if(!gSlgPadSys||!SlgPadSys_IsInputEnabled())held=0;else held=(gSlgPadSys->f78&0x20)!=0;
 if(held)goto toggle;
 }
 mode=gSlgPadSys?IzPadClient_GetDeviceType(gSlgPadSys->f4C):0;
 if(mode==2){
 toggle:
-if(!gSlgPadSys||!fn_80188764())held=0;else held=(gSlgPadSys->f78&0x410)!=0;
+if(!gSlgPadSys||!SlgPadSys_IsInputEnabled())held=0;else held=(gSlgPadSys->f78&0x410)!=0;
 if(held){fn_80170D1C(arg0);return;}
 }
 data=gSlgWork->f50;
@@ -420,20 +420,20 @@ void fn_8017433C(SlgCameraSys *);
 void fn_801744B8(SlgCameraSys *);
 void fn_80170D1C(void *);
 void fn_801744FC(SlgCameraSys *);
-void fn_801746AC(void *);
-void fn_80174988(void);
-void fn_8017498C(void);
-void fn_80174990(void *);
-void fn_80174A5C(void *);
-void fn_80174A9C(void *);
-void fn_80174B6C(void *);
+void SlgCameraSys_OnMsg51(void *);
+void SlgCameraSys_OnMsg52(void);
+void SlgCameraSys_OnMsg54(void);
+void SlgCameraSys_OnMsg92(void *);
+void SlgCameraSys_OnMsg93(void *);
+void SlgCameraSys_OnMsg94(void *);
+void SlgCameraSys_OnMsg95(void *);
 void fn_80174284(SlgCameraSys *);
-void fn_80174BAC(void *);
-void fn_80174C20(void *);
-void fn_80174C58(void *);
-void fn_80174CD8(void *);
-void fn_80174D80(void);
-void fn_80174CE8(void *);
+void SlgCameraSys_OnMsg71(void *);
+void SlgCameraSys_OnMsg72(void *);
+void SlgCameraSys_OnMsg76(void *);
+void SlgCameraSys_OnMsg78(void *);
+void SlgCameraSys_OnMsg100(void);
+void SlgCameraSys_OnMsg111(void *);
 void *mgr, *data, *entry, *obj;
 switch(arg1) {
 case 0:
@@ -471,33 +471,33 @@ fn_801742EC(arg0); return;
 case 91:
 fn_801744FC(arg0); return;
 case 51:
-fn_801746AC(arg0); return;
+SlgCameraSys_OnMsg51(arg0); return;
 case 52:
-fn_80174988(); return;
+SlgCameraSys_OnMsg52(); return;
 case 54:
-fn_8017498C(); return;
+SlgCameraSys_OnMsg54(); return;
 case 4:
 arg0->f4|=1;return;
 case 5:
 arg0->f4&=~1;return;
 case 92:
-fn_80174990(arg0); return;
+SlgCameraSys_OnMsg92(arg0); return;
 case 93:
-fn_80174A5C(arg0); return;
+SlgCameraSys_OnMsg93(arg0); return;
 case 94:
-fn_80174A9C(arg0); return;
+SlgCameraSys_OnMsg94(arg0); return;
 case 95:
-fn_80174B6C(arg0); return;
+SlgCameraSys_OnMsg95(arg0); return;
 case 70:
 fn_80174284(arg0); return;
 case 71:
-fn_80174BAC(arg0); return;
+SlgCameraSys_OnMsg71(arg0); return;
 case 72:
-fn_80174C20(arg0); return;
+SlgCameraSys_OnMsg72(arg0); return;
 case 76:
-fn_80174C58(arg0); return;
+SlgCameraSys_OnMsg76(arg0); return;
 case 78:
-fn_80174CD8(arg0); return;
+SlgCameraSys_OnMsg78(arg0); return;
 case 107:
 arg0->f4|=0x100;return;
 case 109:
@@ -507,14 +507,14 @@ arg0->f4&=~0x100;return;
 case 110:
 arg0->f4&=~0x200;return;
 case 100:
-fn_80174D80(); return;
+SlgCameraSys_OnMsg100(); return;
 case 111:
-fn_80174CE8(arg0); return;
+SlgCameraSys_OnMsg111(arg0); return;
 case 119:
 arg0->fF4=arg0->f60; arg0->f60=3; return;
 case 120:
 case 121:
-arg0->f60=arg0->fF4; fn_80174CE8(arg0); return;
+arg0->f60=arg0->fF4; SlgCameraSys_OnMsg111(arg0); return;
 default: return;
 }
 }
@@ -550,12 +550,12 @@ void fn_80174140(SlgCameraSys *arg0) {
 }
 
 void fn_80174190(SlgCameraSys *arg0) {
-    M2C_UNK fn_8016F840(void *, s32);
-    void fn_8016FB80(M2C_UNK);
+    M2C_UNK SlgCameraSys_SetMoveFrames(void *, s32);
+    void SlgCameraSysSetMode(M2C_UNK);
 
     fn_8016F920(arg0, 2);
-    fn_8016F840(arg0, arg0->f54->f4);
-    fn_8016FB80(1);
+    SlgCameraSys_SetMoveFrames(arg0, arg0->f54->f4);
+    SlgCameraSysSetMode(1);
 }
 
 void fn_801741D8(SlgCameraSys *arg0) {
@@ -594,12 +594,12 @@ void fn_80174280(SlgCameraSys *arg0) {
 
 void fn_80174284(SlgCameraSys *arg0);
 void fn_80174284(SlgCameraSys *arg0) {
-    void fn_8016FDC8();
+    void SlgCameraSys_Update();
     s32 temp_r31;
 
     temp_r31 = arg0->f80;
     fn_8016F920(arg0, 0);
-    fn_8016FDC8(arg0);
+    SlgCameraSys_Update(arg0);
     fn_8016F920(arg0, temp_r31);
 }
 
@@ -612,14 +612,14 @@ void fn_801742D8(void) {
 }
 
 void fn_801742DC(SlgCameraSys *arg0) {
-    void fn_8016FB9C(void *);
+    void SlgCameraSys_PushState(void *);
     arg0->f4 = (u32)(s32) (((s32)arg0->f4) | 0x1040);
-    fn_8016FB9C(arg0);
+    SlgCameraSys_PushState(arg0);
 }
 
 void fn_801742EC(SlgCameraSys *arg0) {
-    void fn_8016FC8C(void *);
-    fn_8016FC8C(arg0);
+    void SlgCameraSys_PopState(void *);
+    SlgCameraSys_PopState(arg0);
     arg0->f4 &= ~0x40;
     fn_8016F920(arg0, 2);
     arg0->f4 &= ~0x1000;
@@ -705,7 +705,7 @@ void fn_801744FC(SlgCameraSys *arg0) {
         arg0->f70 = 0;
         arg0->f6C = 0;
     }
-    fn_8016FDC8(arg0);
+    SlgCameraSys_Update(arg0);
     t = (T_lbl_8056FFBC_f50 *)arg0->f50;
     a = t->fE8 ? &t->f110 : (&t->f90);
     t->f70 = a[0];
@@ -738,28 +738,28 @@ void fn_801744FC(SlgCameraSys *arg0) {
     t->f6C = 1;
 }
 
-void fn_801746AC(void *arg0);
+void SlgCameraSys_OnMsg51(void *arg0);
 
-void fn_80174988(void);
+void SlgCameraSys_OnMsg52(void);
 
-void fn_8017498C(void);
+void SlgCameraSys_OnMsg54(void);
 
-void fn_80174990(void *arg0);
+void SlgCameraSys_OnMsg92(void *arg0);
 
-void fn_80174A5C(void *arg0);
+void SlgCameraSys_OnMsg93(void *arg0);
 
-void fn_80174A9C(void *arg0);
+void SlgCameraSys_OnMsg94(void *arg0);
 
-void fn_80174B6C(void *arg0);
+void SlgCameraSys_OnMsg95(void *arg0);
 
-void fn_80174BAC(void *arg0);
+void SlgCameraSys_OnMsg71(void *arg0);
 
-void fn_80174C20(void *arg0);
+void SlgCameraSys_OnMsg72(void *arg0);
 
-void fn_80174C58(void *arg0);
+void SlgCameraSys_OnMsg76(void *arg0);
 
-void fn_80174CD8(void *arg0);
+void SlgCameraSys_OnMsg78(void *arg0);
 
-void fn_80174CE8(void *arg0);
+void SlgCameraSys_OnMsg111(void *arg0);
 
-void fn_80174D80(void);
+void SlgCameraSys_OnMsg100(void);

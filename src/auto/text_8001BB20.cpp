@@ -1,6 +1,6 @@
 /* Functions from 0x8001BB20 to 0x8001DC68, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -70,7 +70,7 @@ struct T_fn_8001BFA0_arg1 { T_fn_8001BFA0_arg1_MEMBERS };
 #define T_fn_8001C034_q_MEMBERS \
     u8 p0[0x6C]; \
     void *f6C; \
-    struct Obj803E51D0 *f70; \
+    struct AbkSprite *f70; \
     u8 p74[0x8]; \
     f32 f7C; \
     u8 p80[0x18]; \
@@ -81,7 +81,7 @@ typedef struct T_fn_8001C034_node {
     u8 f8[0x50];
     void *f58;
     u8 p5C[0x4];
-    struct Obj803E51D0 *f60;
+    struct AbkSprite *f60;
 } T_fn_8001C034_node;
 #define T_fn_8001C848_first_MEMBERS \
     u8 p0[0x8]; \
@@ -101,7 +101,7 @@ typedef struct T_fn_8001CB5C_arg1 {
     u8 f8[0x50];
     void *f58;
     u8 p5C[0x4];
-    struct Obj803E51D0 *f60;
+    struct AbkSprite *f60;
     u8 p64[0x30];
     struct T_lbl_8056FDAC *f94;
     u8 p98[0x4];
@@ -242,7 +242,7 @@ rg=(rg&~0xFF00)|(((s32)(scale*node->f3C)<<8)&0xFF00);
 return rg|(((s32)(scale*node->f44)<<24)|(((s32)(scale*node->f40)<<16)&0xFF0000));
 }
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 extern T_lbl_8043BA18 lbl_8043BA18;
 
@@ -287,7 +287,7 @@ s32 IzHeap_Alloc(s32, s32, s32);
 
 s32 AbkScene_ctor(AbkScene *arg0, Obj803E5138_f88 *arg1, s32 arg2, s32 arg3) {
 
-    extern s32 lbl_8056FDA0;
+    extern s32 gAbkWorkHeap;
 
     s32 zero;
     AbkData *p;
@@ -310,18 +310,18 @@ f32 initial;
     arg0->f90 = p->f10;
     arg0->fAC = p->f10->f40;
     arg0->f94 = arg2;
-    a98 = (AbkObject **) IzHeap_Alloc(lbl_8056FDA0, arg0->fAC * 4, 0);
+    a98 = (AbkObject **) IzHeap_Alloc(gAbkWorkHeap, arg0->fAC * 4, 0);
     initial=0.0f;
     arg0->f98 = a98;
     size=arg0->fAC*4;
     arg0->f9C = zero;
     arg0->fA0 = initial;
-    aA4 = (void *) IzHeap_Alloc(lbl_8056FDA0, size, 0);
+    aA4 = (void *) IzHeap_Alloc(gAbkWorkHeap, size, 0);
     arg0->fA4 = (f32 *) aA4;
-    aA8 = (void *) IzHeap_Alloc(lbl_8056FDA0, arg0->fAC * 4, 0);
+    aA8 = (void *) IzHeap_Alloc(gAbkWorkHeap, arg0->fAC * 4, 0);
     size=arg0->fAC*12;
     arg0->fA8 = (void **) aA8;
-    aB0 = (void *) IzHeap_Alloc(lbl_8056FDA0, size, 0);
+    aB0 = (void *) IzHeap_Alloc(gAbkWorkHeap, size, 0);
     arg0->fB0 = (Obj803E5138_fB0 *) aB0;
     if (arg0->fB0 != 0) {
         for (i = 0; i < arg0->fAC; i++) {
@@ -398,7 +398,7 @@ M2C_UNK fn_8001BE48(AbkScene *arg0) {
     s32 fn_8001DBB4(AbkScene *arg0);
     void fn_8001BFA0(void *, struct DelObj4 *, s32);
     M2C_UNK IzMtx_Copy(u32, u32);
-    extern s32 lbl_8056FDA0;
+    extern s32 gAbkWorkHeap;
     s32 temp;
     u32 i;
 
@@ -415,23 +415,23 @@ M2C_UNK fn_8001BE48(AbkScene *arg0) {
             }
         }
         if (arg0->f84 != 0) {
-            IzHeap_Free(lbl_8056FDA0, arg0->f84, 0);
+            IzHeap_Free(gAbkWorkHeap, arg0->f84, 0);
             arg0->f84 = 0;
         }
         if (arg0->fA4 != 0) {
-            IzHeap_Free(lbl_8056FDA0, (s32)arg0->fA4, 0);
+            IzHeap_Free(gAbkWorkHeap, (s32)arg0->fA4, 0);
             arg0->fA4 = 0;
         }
         if (arg0->fA8 != 0) {
-            IzHeap_Free(lbl_8056FDA0, (s32)arg0->fA8, 0);
+            IzHeap_Free(gAbkWorkHeap, (s32)arg0->fA8, 0);
             arg0->fA8 = 0;
         }
         if (arg0->f98 != 0) {
-            IzHeap_Free(lbl_8056FDA0, (s32)arg0->f98, 0);
+            IzHeap_Free(gAbkWorkHeap, (s32)arg0->f98, 0);
             arg0->f98 = 0;
         }
         if (arg0->fB0 != 0) {
-            IzHeap_Free(lbl_8056FDA0, (s32)arg0->fB0, 0);
+            IzHeap_Free(gAbkWorkHeap, (s32)arg0->fB0, 0);
             arg0->fB0 = 0;
         }
         arg0->f0 |= 0x08000000;
@@ -460,9 +460,9 @@ M2C_UNK HyObject_GetNodeWorldMatrix(s32, s32, s32, s32);
 M2C_UNK IzMtx_Copy(u32, u32);
 M2C_UNK IzMtx_ClearRot(void *);
 M2C_UNK IzMtx_Concat(s32, s32, s32);
-s32 fn_8002412C(void *,s32,s32);
+s32 AbkSprite_GetNodeMatrix(void *,s32,s32);
 
-T_fn_8001C034_node *node; void *firstA; Obj803E51D0 *firstB; void *a; Obj803E51D0 *b; T_fn_8001C034_q *q; Obj803E5148_f10 *p;
+T_fn_8001C034_node *node; void *firstA; AbkSprite *firstB; void *a; AbkSprite *b; T_fn_8001C034_q *q; Obj803E5148_f10 *p;
 s32 type, firstIndex, index;
 p=arg0->f90;
 type=p->f18;
@@ -486,7 +486,7 @@ return;
 }
 firstB=q->f70;
 if(firstB) {
-fn_8002412C(firstB,(s32)lbl_8043B9E8,firstIndex);
+AbkSprite_GetNodeMatrix(firstB,(s32)lbl_8043B9E8,firstIndex);
 if(arg0->f90->f24==0) IzMtx_ClearRot(lbl_8043B9E8);
 IzMtx_Concat((long)arg0->f38, (long)arg0->f38, (long)lbl_8043B9E8);
 }
@@ -502,7 +502,7 @@ if(a) {
 HyObject_GetNodeMatrix((long)a, (void *)lbl_8043B9E8, index);
 if(arg0->f90->f24==0) IzMtx_ClearRot(lbl_8043B9E8);
 } else if(b) {
-fn_8002412C(b,(s32)lbl_8043B9E8,index);
+AbkSprite_GetNodeMatrix(b,(s32)lbl_8043B9E8,index);
 if(arg0->f90->f24==0) IzMtx_ClearRot(lbl_8043B9E8);
 }
 IzMtx_Copy((unsigned long)arg0->f38, (unsigned long)(node->f8));
@@ -517,7 +517,7 @@ if(arg0->f90->f24==0) IzMtx_ClearRot(arg0->f38);
 }
 }
 
-void fn_8001C25C(AbkScene *arg0) {
+void AbkScene_CheckVisible(AbkScene *arg0) {
 #pragma global_optimizer reset
     s32 HyCamera_GetViewMatrixPtr(s32);
     s32 HyScreen_IsSphereVisible(s32, s32, f32 *, f32);
@@ -538,7 +538,7 @@ void fn_8001C25C(AbkScene *arg0) {
     }
 }
 
-void fn_8001C2F8(AbkScene *arg0) {
+void AbkScene_CheckDistance(AbkScene *arg0) {
     M2C_UNK HyCamera_GetPosition(s32, f32 *);
     f32 IzVecDistanceSq(f32 *, f32 *);
     M2C_UNK IzMtx_GetTrans(f32 *, void *);
@@ -722,7 +722,7 @@ void fn_8001CB5C(AbkScene *arg0,T_fn_8001CB5C_arg1 *arg1, void *arg2, s32 arg3) 
  M2C_UNK IzMtx_ClearRot(void *);
  M2C_UNK IzMtx_Copy(u32, u32);
  M2C_UNK IzMtx_Concat(s32, s32, s32);
- s32 fn_8002412C(void *,s32,s32);
+ s32 AbkSprite_GetNodeMatrix(void *,s32,s32);
  void *matrix, *other; T_lbl_8056FDAC *data; T_fn_8001CB5C_arg1 *child;
  s32 type;
 
@@ -746,7 +746,7 @@ void fn_8001CB5C(AbkScene *arg0,T_fn_8001CB5C_arg1 *arg1, void *arg2, s32 arg3) 
  IzMtx_Concat((long)lbl_8056FDB0, (long)lbl_8056FDB0, (long)lbl_8043BA28);
  } else HyObject_GetNodeWorldMatrix((long)(arg1->f58), (long)matrix, (long)((u8 *)&arg1->f8), lbl_8056FDAC->f64);
  } else if(type==4) {
- fn_8002412C(arg1->f60,(s32)lbl_8043BA28,lbl_8056FDAC->f64);
+ AbkSprite_GetNodeMatrix(arg1->f60,(s32)lbl_8043BA28,lbl_8056FDAC->f64);
  if(lbl_8056FDAC->f60==0) IzMtx_ClearRot(lbl_8043BA28);
  }
  fn_8001CB5C(arg0,arg1->fA4,lbl_8056FDB0,arg3+1);
@@ -836,8 +836,8 @@ void fn_8001CE78(AbkScene *arg0, void **arg1) {
 
 void AbkScene_Calc(AbkScene *arg0) {
     void fn_8001C034(AbkScene *);
-    void fn_8001C25C(AbkScene *);
-    void fn_8001C2F8(AbkScene *);
+    void AbkScene_CheckVisible(AbkScene *);
+    void AbkScene_CheckDistance(AbkScene *);
     void fn_8001C848(AbkScene *, T_fn_8001C848_arg1 *, s32, Obj803E5160_fA0 *);
     void fn_8001CB5C(AbkScene *, T_fn_8001CB5C_arg1 *, void *, s32);
     void fn_8001DBD8(AbkScene *, T_fn_8001DBD8_arg1 *, u32, s32, u32);
@@ -871,13 +871,13 @@ void AbkScene_Calc(AbkScene *arg0) {
             IzMtx_Copy((unsigned long)((u8 *)&arg0->f38), (unsigned long)(arg0->f8));
         }
         fn_8001C034(obj);
-        fn_8001C25C(obj);
+        AbkScene_CheckVisible(obj);
         if (obj->f90->f0 & 8) {
             if (obj->f9C & 1) {
                 return;
             }
         }
-        fn_8001C2F8(obj);
+        AbkScene_CheckDistance(obj);
         if (obj->f90->f0 & 0x40) {
             if (obj->f9C & 2) {
                 return;
@@ -946,17 +946,17 @@ top--; lo=lows[top]; hi=highs[top];
 void AbkScene_Draw(AbkScene *arg0)
 {
   extern S80362BB0 *gHyCurrentEnv;
-  extern s32 lbl_8056FDA0;
+  extern s32 gAbkWorkHeap;
   M2C_UNK HyEnv_PushMatrix(void *);
   M2C_UNK HyEnv_PopMatrix(void *);
   s32 HyEnv_GetMatrix(void *);
   M2C_UNK HyEnv_CommitAttr(void *);
   M2C_UNK HyPrim_Begin(void);
   M2C_UNK HyPrim_End(void);
-  M2C_UNK fn_8036E4CC(s32, s32);
+  M2C_UNK HyPrim_BeginPacket(s32, s32);
   M2C_UNK HyPrim_SetTextureUnit(s32, u32);
-  M2C_UNK fn_8036E664(s32);
-  M2C_UNK fn_8036E7B4(void *, s32, s32, void *);
+  M2C_UNK HyPrim_SetBlendMode(s32);
+  M2C_UNK HyPrim_AddTexVertsMtx(void *, s32, s32, void *);
   s32 IzHeap_Alloc(s32, s32, s32);
   u32 oldbit;
   S80362BB0 *ctx;
@@ -1019,12 +1019,12 @@ void AbkScene_Draw(AbkScene *arg0)
     }
     if (arg0->f84)
     {
-      IzHeap_Free(lbl_8056FDA0, arg0->f84, 0);
+      IzHeap_Free(gAbkWorkHeap, arg0->f84, 0);
       arg0->f84 = 0;
     }
     if (arg0->f80)
     {
-      arg0->f84 = IzHeap_Alloc(lbl_8056FDA0, (arg0->f80) * 8, 0);
+      arg0->f84 = IzHeap_Alloc(gAbkWorkHeap, (arg0->f80) * 8, 0);
       arg0->f80 = 0;
     }
     for (i = 0, offset = 0; i < (arg0->fAC); offset += 4, i++)
@@ -1039,10 +1039,10 @@ void AbkScene_Draw(AbkScene *arg0)
       HyEnv_PushMatrix(ctx);
       IzMtx_Identity((void *) HyEnv_GetMatrix(ctx));
       HyPrim_Begin();
-      fn_8036E4CC(1, 1);
+      HyPrim_BeginPacket(1, 1);
       arr = (Unk8001D20CEntry *) (((void *)arg0->f84));
       fn_8001D2AC(arg0, arr, ((u32)arg0->f80));
-      fn_8036E664(3);
+      HyPrim_SetBlendMode(3);
       scale = 255.0f;
       new_var = ctx;
       for (j = 0; j < (((u32)arg0->f80)); arr++, j++)
@@ -1062,11 +1062,11 @@ void AbkScene_Draw(AbkScene *arg0)
         renderdesc = node->f94;
         if ((renderdesc->f0) & 0x100)
         {
-          fn_8036E664(renderdesc->f58);
+          HyPrim_SetBlendMode(renderdesc->f58);
         }
         else
         {
-          fn_8036E664(3);
+          HyPrim_SetBlendMode(3);
         }
         desc = node->f94;
         y = desc->f7C;
@@ -1109,7 +1109,7 @@ void AbkScene_Draw(AbkScene *arg0)
         x = node->f7C;
         lbl_803E50D8[3].u = x;
         lbl_803E50D8[3].v = y;
-        fn_8036E7B4(lbl_803E50D8, 4, 4, ((u8 *) node) + 8);
+        HyPrim_AddTexVertsMtx(lbl_803E50D8, 4, 4, ((u8 *) node) + 8);
       }
 
       HyPrim_End();
@@ -1134,7 +1134,7 @@ void AbkScene_Draw(AbkScene *arg0)
 #pragma global_optimizer reset
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_8001D834(AbkScene *arg0) {
+void AbkScene_Update(AbkScene *arg0) {
 
 s32 fn_8001DBB4(AbkScene *);
 M2C_UNK IzMtx_Copy(u32, u32);
@@ -1181,7 +1181,7 @@ void fn_8001DA38(AbkScene *arg0) {
 
 void AbkScene_SendMessageTree(AbkScene *arg0, s32 arg1, s32 arg2, s32 arg3, AbkObject *arg4, u32 arg5);
 
-s32 fn_8001DA3C(AbkScene *arg0) {
+s32 AbkScene_HasObjects(AbkScene *arg0) {
     s32 *p;
     u32 i;
 
@@ -1285,7 +1285,7 @@ s32 fn_80021CB0(void *arg0, s32 arg1);
 
 M2C_UNK AbkObject_SendMessage(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_8002412C(void *arg0, s32 arg1, s32 arg2);
+s32 AbkSprite_GetNodeMatrix(void *arg0, s32 arg1, s32 arg2);
 
 /* .data 0x803E50D8-0x803E5148 */
 QuadVertex lbl_803E50D8[4] = {

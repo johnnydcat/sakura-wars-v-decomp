@@ -4,9 +4,9 @@
 #include "cls/Obj804074E0.h"
 #include "cls/MrsUnit.h"
 #include "cls/ScrHandle.h"
-#include "cls/Obj803ECDB8.h"
-#include "cls/Obj80407208.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cls/SysExplanation.h"
+#include "cls/AdvCameraCollision.h"
+#include "cpp/SlgUnit.hpp"
 
 typedef struct Str803C4E48 {
     /* 0x000 */ char s0[0x11]; /* "CAMERA(%d,%d,%d)" */
@@ -19,7 +19,7 @@ typedef struct Str803C4E48 {
 } Str803C4E48;
 extern "C" {
 s32 MrsUnit_PostCommandWait3(s32, s32, s32, void *, void *, void *);
-void fn_800A60B4(void *);
+void ScrHandle_Run(void *);
 /* structs of this unit (struct conversion, hgen) */
 /* the part of AdvCameraIf (auto/text_801CF340.cpp, made by AdvCameraIf_ctor) this unit uses */
 typedef struct Obj80407358_menu {
@@ -39,7 +39,7 @@ typedef struct Obj804074C8 {
     s32 f58;
     u8 p5C[0x68];
     struct GnuFile *fC4; /* the AMF file */
-    struct Obj80407208 *fC8;
+    struct AdvCameraCollision *fC8;
     struct Obj80407358_menu *fCC;
     union { Obj80406E20V *fD0; void *fD0_1; };
     u8 fD4[0x4];
@@ -105,14 +105,14 @@ typedef struct Obj80407510 { Obj80407510_MEMBERS } Obj80407510;
 typedef struct Obj80407488_fC8 Obj80407488_fC8;
 typedef struct Obj80407488_f34 Obj80407488_f34;
 typedef struct Obj80407488_f34_f38 Obj80407488_f34_f38;
-typedef struct T_fn_801D0330_obj T_fn_801D0330_obj;
-typedef struct T_fn_801D0330_arg2 T_fn_801D0330_arg2;
-typedef struct T_fn_801D0330_obj_fB8 T_fn_801D0330_obj_fB8;
-typedef struct T_fn_801D0330_obj_fC8 T_fn_801D0330_obj_fC8;
-typedef struct T_fn_801D082C_pad T_fn_801D082C_pad;
-typedef struct T_fn_801D0B54_node T_fn_801D0B54_node;
-typedef struct T_fn_801D0F50_temp_r3 T_fn_801D0F50_temp_r3;
-typedef struct T_fn_801D1618_p T_fn_801D1618_p;
+typedef struct T_AdvCamera_CheckCollision_obj T_AdvCamera_CheckCollision_obj;
+typedef struct T_AdvCamera_CheckCollision_arg2 T_AdvCamera_CheckCollision_arg2;
+typedef struct T_AdvCamera_CheckCollision_obj_fB8 T_AdvCamera_CheckCollision_obj_fB8;
+typedef struct T_AdvCamera_CheckCollision_obj_fC8 T_AdvCamera_CheckCollision_obj_fC8;
+typedef struct T_AdvCamera_UpdatePad_pad T_AdvCamera_UpdatePad_pad;
+typedef struct T_AdvCamera_ResolveCollisions_node T_AdvCamera_ResolveCollisions_node;
+typedef struct T_AdvCamera_State3_temp_r3 T_AdvCamera_State3_temp_r3;
+typedef struct T_AdvCamera_State4_p T_AdvCamera_State4_p;
 #define Obj80407488_fC8_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
@@ -124,22 +124,22 @@ struct Obj80407488_f34 { Obj80407488_f34_MEMBERS };
 #define Obj80407488_f34_f38_MEMBERS \
     void *f0;
 struct Obj80407488_f34_f38 { Obj80407488_f34_f38_MEMBERS };
-#define T_fn_801D0330_obj_MEMBERS \
+#define T_AdvCamera_CheckCollision_obj_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x94]; \
     s32 f9C; \
     u8 pA0[0x18]; \
-    struct T_fn_801D0330_obj_fB8 *fB8; \
+    struct T_AdvCamera_CheckCollision_obj_fB8 *fB8; \
     u8 pBC[0xC]; \
-    struct T_fn_801D0330_obj_fC8 *fC8;
-struct T_fn_801D0330_obj { T_fn_801D0330_obj_MEMBERS };
-#define T_fn_801D0330_arg2_MEMBERS \
+    struct T_AdvCamera_CheckCollision_obj_fC8 *fC8;
+struct T_AdvCamera_CheckCollision_obj { T_AdvCamera_CheckCollision_obj_MEMBERS };
+#define T_AdvCamera_CheckCollision_arg2_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8;
-struct T_fn_801D0330_arg2 { T_fn_801D0330_arg2_MEMBERS };
-#define T_fn_801D0330_obj_fB8_MEMBERS \
+struct T_AdvCamera_CheckCollision_arg2 { T_AdvCamera_CheckCollision_arg2_MEMBERS };
+#define T_AdvCamera_CheckCollision_obj_fB8_MEMBERS \
     u8 p0[0x44]; \
     u8 f44[0x58]; \
     f32 f9C; \
@@ -152,17 +152,17 @@ struct T_fn_801D0330_arg2 { T_fn_801D0330_arg2_MEMBERS };
     f32 fC0; \
     u8 pC4[0x2C]; \
     u32 fF0;
-struct T_fn_801D0330_obj_fB8 { T_fn_801D0330_obj_fB8_MEMBERS };
-#define T_fn_801D0330_obj_fC8_MEMBERS \
+struct T_AdvCamera_CheckCollision_obj_fB8 { T_AdvCamera_CheckCollision_obj_fB8_MEMBERS };
+#define T_AdvCamera_CheckCollision_obj_fC8_MEMBERS \
     u8 p0[0xAC]; \
     s16 fAC; \
     s16 fAE;
-struct T_fn_801D0330_obj_fC8 { T_fn_801D0330_obj_fC8_MEMBERS };
-#define T_fn_801D082C_pad_MEMBERS \
+struct T_AdvCamera_CheckCollision_obj_fC8 { T_AdvCamera_CheckCollision_obj_fC8_MEMBERS };
+#define T_AdvCamera_UpdatePad_pad_MEMBERS \
     u8 p0[0x48]; \
     u64 f48;
-struct T_fn_801D082C_pad { T_fn_801D082C_pad_MEMBERS };
-#define T_fn_801D0B54_node_MEMBERS \
+struct T_AdvCamera_UpdatePad_pad { T_AdvCamera_UpdatePad_pad_MEMBERS };
+#define T_AdvCamera_ResolveCollisions_node_MEMBERS \
     s32 f0; \
     f32 f4; \
     f32 f8; \
@@ -170,13 +170,13 @@ struct T_fn_801D082C_pad { T_fn_801D082C_pad_MEMBERS };
     f32 f10; \
     u8 p14[0x140]; \
     u32 f154; \
-    struct T_fn_801D0B54_node *f158;
-struct T_fn_801D0B54_node { T_fn_801D0B54_node_MEMBERS };
-#define T_fn_801D0F50_temp_r3_MEMBERS \
+    struct T_AdvCamera_ResolveCollisions_node *f158;
+struct T_AdvCamera_ResolveCollisions_node { T_AdvCamera_ResolveCollisions_node_MEMBERS };
+#define T_AdvCamera_State3_temp_r3_MEMBERS \
     u8 p0[0x9C]; \
     u32 f9C;
-struct T_fn_801D0F50_temp_r3 { T_fn_801D0F50_temp_r3_MEMBERS };
-#define T_fn_801D1618_p_MEMBERS \
+struct T_AdvCamera_State3_temp_r3 { T_AdvCamera_State3_temp_r3_MEMBERS };
+#define T_AdvCamera_State4_p_MEMBERS \
     u8 p0[0x74]; \
     u32 f74; \
     u32 f78; \
@@ -190,8 +190,8 @@ struct T_fn_801D0F50_temp_r3 { T_fn_801D0F50_temp_r3_MEMBERS };
     f32 fC0; \
     u8 pC4[0x2C]; \
     u32 fF0;
-struct T_fn_801D1618_p { T_fn_801D1618_p_MEMBERS };
-extern void *lbl_80407390[];
+struct T_AdvCamera_State4_p { T_AdvCamera_State4_p_MEMBERS };
+extern void *AdvCamera_CommandTable[];
 extern void *AdvCamera_vtbl[];
 extern void *lbl_804074C8[];
 extern void *lbl_804074D4[];
@@ -216,7 +216,7 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *lbl_80407390[0x28] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10091000, (void *)"exec", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10091001, (void *)"addinfo", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10091002, (void *)"begin", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10091003, (void *)"lens", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10091004, (void *)"bgid", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+void *AdvCamera_CommandTable[0x28] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10091000, (void *)"exec", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10091001, (void *)"addinfo", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10091002, (void *)"begin", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10091003, (void *)"lens", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10091004, (void *)"bgid", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
@@ -233,7 +233,7 @@ v->x=x; v->y=y; v->z=z; v->w=w;
 }
 
 /* PosVelObj_owner: what PosVelObj.owner points to */
-typedef struct PosVelObj_owner { u8 p0[0x34]; T_fn_801D0B54_node *f34; } PosVelObj_owner;
+typedef struct PosVelObj_owner { u8 p0[0x34]; T_AdvCamera_ResolveCollisions_node *f34; } PosVelObj_owner;
 typedef struct PosVelObj {
     u8 p0[0x94];
     f32 pos[2];
@@ -245,7 +245,7 @@ typedef struct PosVelObj {
 
 void *MrsGetUnit(s32);
 
-void *fn_8007F8AC(void *,s32);
+void *MrsScene_FindPlane(void *,s32);
 
 M2C_UNK IzMtx_Identity(s32);
 
@@ -265,21 +265,21 @@ void AdvCameraCollision_AddInfo(void *arg0, u32 arg1, f32 farg0, f32 farg1, f32 
 
 void * AdvCameraIf_ctor(void *arg0, s32 arg1, s32 arg2);
 
-void fn_801CFE44(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void AdvCameraIf_SetVisible(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void fn_801CFFB0(void *arg0, s32 arg1, f32 farg0);
+void AdvCameraIf_SetFocus(void *arg0, s32 arg1, f32 farg0);
 
 void *AdvCamera_ctor(AdvCamera *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
-    void fn_801D020C(AdvCamera *);
+    void AdvCamera_Init(AdvCamera *);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
     MrsUnit_ctor(arg0, arg1, 0x1009);
     arg0->f10 = ((M2C_UNK *)AdvCamera_vtbl);
     arg0->fD4 = 0;
-    fn_801D020C(arg0);
+    AdvCamera_Init(arg0);
     arg0->fD8 = 0;
-    MrsUnit_AddCommandTable(arg0, ((M2C_UNK *)lbl_80407390));
+    MrsUnit_AddCommandTable(arg0, ((M2C_UNK *)AdvCamera_CommandTable));
     return arg0;
 }
 
@@ -287,13 +287,13 @@ void *AdvCamera_dtor(AdvCamera *arg0, s32 arg1) {
     M2C_UNK MrsUnit_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
     M2C_UNK DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
-    M2C_UNK fn_801D0244(Obj804074C8 *);
+    M2C_UNK AdvCamera_Release(Obj804074C8 *);
     
     void *temp_r3;
 
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)AdvCamera_vtbl);
-        fn_801D0244((Obj804074C8 *)arg0);
+        AdvCamera_Release((Obj804074C8 *)arg0);
         temp_r3 = &arg0->fD4;
         if (temp_r3 != NULL) {
             DetachSound__Q34nw4r3snd11SoundHandleFv(temp_r3);
@@ -306,9 +306,9 @@ void *AdvCamera_dtor(AdvCamera *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801D020C(AdvCamera *arg0);
+void AdvCamera_Init(AdvCamera *arg0);
 
-void fn_801D020C(AdvCamera *arg0) {
+void AdvCamera_Init(AdvCamera *arg0) {
 
     arg0->fC4 = 0;
     arg0->fC8 = 0;
@@ -321,9 +321,9 @@ void fn_801D020C(AdvCamera *arg0) {
 }
 
 M2C_UNK GnkMsStopSound(s32);
-M2C_UNK fn_801D3028();
+M2C_UNK AdvCameraPicture_EndCapture();
 
-M2C_UNK fn_801D0244(Obj804074C8 *arg0) {
+M2C_UNK AdvCamera_Release(Obj804074C8 *arg0) {
     Obj80406E20V *a;
     Obj80406E20V *b;
     Obj80406E20V *c;
@@ -352,27 +352,27 @@ M2C_UNK fn_801D0244(Obj804074C8 *arg0) {
     GnkMsStopSound((s32)&arg0->fD4);
     GnkMsReleaseSoundHandle(arg0->fD4);
     if (MrsGetUnit(0x100D) != NULL) {
-        fn_801D3028();
+        AdvCameraPicture_EndCapture();
     }
     arg0->f4 &= 0xFFFF0007;
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-s32 fn_801D0330(AdvCamera *arg0, T_fn_801D0B54_node *arg1, T_fn_801D0330_arg2 *arg2, f32 *arg3, f32 *arg4) {
+s32 AdvCamera_CheckCollision(AdvCamera *arg0, T_AdvCamera_ResolveCollisions_node *arg1, T_AdvCamera_CheckCollision_arg2 *arg2, f32 *arg3, f32 *arg4) {
 extern f32 lbl_8056F54C;
 extern f32 lbl_8056F550;
 
 s32 AdvCamera_GetFocus(AdvCamera *);
-void fn_801CFFB0(void *,s32,f32);
+void AdvCameraIf_SetFocus(void *,s32,f32);
 Vec4Copy points[2];
 f32 scale, factor;
-T_fn_801D0330_obj *obj;
-T_fn_801D0330_obj_fB8 *node;
-T_fn_801D0330_obj_fC8 *size;
+T_AdvCamera_CheckCollision_obj *obj;
+T_AdvCamera_CheckCollision_obj_fB8 *node;
+T_AdvCamera_CheckCollision_obj_fC8 *size;
 u32 flags;
 s32 result=1;
-obj=(T_fn_801D0330_obj *)fn_8007F8AC(MrsGetUnit(0x105),arg1->f0);
+obj=(T_AdvCamera_CheckCollision_obj *)MrsScene_FindPlane(MrsGetUnit(0x105),arg1->f0);
 if(!obj || !(obj->f4&0x8000)) return 1;
 if(obj->f9C==0) scale=lbl_8056F54C/(arg1->fC-arg2->f8);
 else scale=lbl_8056F550/(arg1->fC-arg2->f8);
@@ -391,7 +391,7 @@ node->fBC=arg1->f10*scale;
 node->fF0=flags;
 node->fC0=arg1->f10*scale;
 node->fF0=flags;
-fn_801CFFB0(arg0->fCC,AdvCamera_GetFocus(arg0),arg0->fB4);
+AdvCameraIf_SetFocus(arg0->fCC,AdvCamera_GetFocus(arg0),arg0->fB4);
 *arg4=*arg3=0.0f;
 if(((s32)arg1->f154)) {
 ((Obj80406E20V*)node)->m803ABC6C();
@@ -409,8 +409,8 @@ if((arg1->f154&16) && points[1].x<639.0f) { result=0; *arg3=(639.0f-points[1].x)
  #pragma global_optimizer reset
 
 void AdvCamera_Phase2Pre(AdvCamera *arg0) {
-    s32 fn_801D082C(AdvCamera *);
-    void fn_801D0B54(PosVelObj *self);
+    s32 AdvCamera_UpdatePad(AdvCamera *);
+    void AdvCamera_ResolveCollisions(PosVelObj *self);
     M2C_UNK SysRequestAdvSE(s32, s32, s32);
     M2C_UNK GnkMsStopSound(s32);
     s32 flags;
@@ -419,10 +419,10 @@ void AdvCamera_Phase2Pre(AdvCamera *arg0) {
     flags = ((s32)arg0->f4);
     arg0->f4 = flags & ~0x100;
     if (flags & 0x8000) {
-        if (fn_801D082C(arg0) == 0) {
+        if (AdvCamera_UpdatePad(arg0) == 0) {
             arg0->f4 |= 8;
         }
-        fn_801D0B54((PosVelObj *)arg0);
+        AdvCamera_ResolveCollisions((PosVelObj *)arg0);
     }
     if (((s32)arg0->f4) & 0x100) {
         if (arg0->fD4 == 0) {
@@ -443,8 +443,8 @@ void AdvCamera_Phase2Pre(AdvCamera *arg0) {
 
 void AdvCamera_Phase3Pre(AdvCamera *arg0) {
 void *MrsGetUnit(s32);
-M2C_UNK fn_800AED0C(void *,s32,s32,s32,s32);
-M2C_UNK fn_800AEDE4(void *,s32);
+M2C_UNK GnuEnvChange_ctor(void *,s32,s32,s32,s32);
+M2C_UNK GnuEnvChange_dtor(void *,s32);
 void fn_801D2AD8(void *,f32 *,f32);
 void fn_801D2BC0(void *,f32 *,s32);
 M2C_UNK HyDbgPrint_SetSize(s32); M2C_UNK HyDbgPrint_Push(void); M2C_UNK HyDbgPrint_Pop(void);
@@ -461,26 +461,26 @@ HyDbgPrint_Push(); HyDbgPrint_SetSize(12);
 HyDbgPrint_Pop();
 }
 if(arg0->f4&0x8000) {
-fn_800AED0C(state,3,1,1,1);
+GnuEnvChange_ctor(state,3,1,1,1);
 IzMtx_Identity(HyEnv_GetMatrix(gHyCurrentEnv));
 p=MrsGetUnit(0x100D);
 rect[0]=191.0f; rect[1]=129.0f; rect[2]=447.0f; rect[3]=321.0f;
 if(arg0->f4&0x2000) fn_801D2BC0(p,rect,arg0->fC0);
 else fn_801D2AD8(p,rect,arg0->fB4);
-fn_800AEDE4(state,-1);
+GnuEnvChange_dtor(state,-1);
 }
 }
 
-s32 fn_801D082C(AdvCamera *arg0);
+s32 AdvCamera_UpdatePad(AdvCamera *arg0);
 
-s32 fn_801D082C(AdvCamera *arg0) {
+s32 AdvCamera_UpdatePad(AdvCamera *arg0) {
     extern void *gGnkPads[4];
         
     extern f32 lbl_8056F538;
     extern f32 lbl_8056F53C;
     extern f32 lbl_8056F540;
     extern f32 lbl_8056F544;
-    f32 fn_8037F7C4(void *, s32);
+    f32 IzPadClient_GetAxisF(void *, s32);
     typedef struct {
         u8 pad0[0x94];
         f32 px, py, pz;
@@ -494,18 +494,18 @@ s32 fn_801D082C(AdvCamera *arg0) {
     } Mover;
     Mover *m = (Mover *)arg0;
     struct { f32 x, y, z; } v;
-    T_fn_801D082C_pad *pad;
+    T_AdvCamera_UpdatePad_pad *pad;
     f32 oldY;
     f32 oldRot;
 
-    pad = (T_fn_801D082C_pad *)gGnkPads[0];
+    pad = (T_AdvCamera_UpdatePad_pad *)gGnkPads[0];
     oldY = m->pz;
     oldRot = m->rot;
     if (arg0->f4 & 0x400) {
         v.x = v.y = v.z = 0.0f;
     } else {
-        v.x = arg0->fE4 * -fn_8037F7C4(pad, 1);
-        v.y = arg0->fE4 * fn_8037F7C4(pad, 0);
+        v.x = arg0->fE4 * -IzPadClient_GetAxisF(pad, 1);
+        v.y = arg0->fE4 * IzPadClient_GetAxisF(pad, 0);
         if (arg0->f4 & 0x10) {
             if (0.0f != v.x) {
                 return 0;
@@ -579,22 +579,22 @@ s32 fn_801D082C(AdvCamera *arg0) {
     return 1;
 }
 
-void fn_801D0B54(PosVelObj *self);
+void AdvCamera_ResolveCollisions(PosVelObj *self);
 
-void fn_801D0B54(PosVelObj *self) {
-    s32 fn_801D0330(AdvCamera *, T_fn_801D0B54_node *, T_fn_801D0330_arg2 *, f32 *, f32 *);
+void AdvCamera_ResolveCollisions(PosVelObj *self) {
+    s32 AdvCamera_CheckCollision(AdvCamera *, T_AdvCamera_ResolveCollisions_node *, T_AdvCamera_CheckCollision_arg2 *, f32 *, f32 *);
     f32 spC;
     f32 sp8;
     f32 zero;
     s32 i;
     s32 hit;
-    T_fn_801D0B54_node *node;
+    T_AdvCamera_ResolveCollisions_node *node;
 
     zero = 0.0f;
     for (i = 0; i < 3; i++) {
         hit = 0;
         for (node = self->owner->f34; node != NULL; node = node->f158) {
-            if (fn_801D0330((AdvCamera *)self, node, (T_fn_801D0330_arg2 *)self->pos, &spC, &sp8) == 0) {
+            if (AdvCamera_CheckCollision((AdvCamera *)self, node, (T_AdvCamera_CheckCollision_arg2 *)self->pos, &spC, &sp8) == 0) {
                 f32 dx = spC;
                 f32 dy;
                 if (zero != dx) {
@@ -641,53 +641,53 @@ s32 AdvCamera_GetFocus(AdvCamera *arg0) {
 }
 
 void AdvCamera_StateLoad(Obj804074C8 *arg0){
-M2C_UNK fn_801D0244(Obj804074C8 *);
-void fn_801D020C(AdvCamera *);
+M2C_UNK AdvCamera_Release(Obj804074C8 *);
+void AdvCamera_Init(AdvCamera *);
 void *GnkTask_New(s32);
 void *GnuFile_ctor(void*,void*,const char*,const char*,s32,s32,s32);
-M2C_UNK fn_800179FC(void*,const char*,...);
+M2C_UNK GnkTagErrorf(void*,const char*,...);
 M2C_UNK MrsUnit_SetResult(void*,s32*);
 extern const Str803C4E48 lbl_803C4E48;
 
 f32 rect[4];
 s32 fail,done;
-Obj80407208 *p;
+AdvCameraCollision *p;
 u32 flags; AdvCamera *obj = (AdvCamera *)arg0;
 switch(arg0->f58){
 case -1:
 reset:
 arg0->f58=-1;
-fn_801D0244(arg0);fn_801D020C(obj);
+AdvCamera_Release(arg0);AdvCamera_Init(obj);
 fail=-1;MrsUnit_SetResult(arg0,&fail);break;
 case 0:
-fn_801D0244(arg0);fn_801D020C(obj);
-p=(Obj80407208 *)GnkTask_New(0x168);
-if(p)p=(Obj80407208 *)GnuFile_ctor(p,arg0,lbl_803C4E48.s1C,lbl_803C4E48.s2B,1,0,0);
+AdvCamera_Release(arg0);AdvCamera_Init(obj);
+p=(AdvCameraCollision *)GnkTask_New(0x168);
+if(p)p=(AdvCameraCollision *)GnuFile_ctor(p,arg0,lbl_803C4E48.s1C,lbl_803C4E48.s2B,1,0,0);
 arg0->fC4=(GnuFile *)p;
 arg0->f58++;
 case 1:
 flags=arg0->fC4->f4;
 if(flags&0x80000000)break;
 if(!(flags&0x20000000)||(flags&0x40000000)){
-fn_800179FC(arg0,lbl_803C4E48.s3A);
+GnkTagErrorf(arg0,lbl_803C4E48.s3A);
 goto reset;
 }
 arg0->f58++;
 case 2:
 rect[0]=191.0f;rect[1]=129.0f;rect[2]=447.0f;rect[3]=321.0f;
-p=(Obj80407208 *)GnkTask_New(0x94);
-if(p)p=(Obj80407208 *)AdvCameraIf_ctor(p,(s32)arg0,arg0->fC4->f48);
+p=(AdvCameraCollision *)GnkTask_New(0x94);
+if(p)p=(AdvCameraCollision *)AdvCameraIf_ctor(p,(s32)arg0,arg0->fC4->f48);
 arg0->fCC=(Obj80407358_menu *)p;
 arg0->fCC->f4C=0.0f;
-p=(Obj80407208 *)GnkTask_New(0x60);
-if(p)p=(Obj80407208 *)AdvCameraCollision_ctor(p,(s32)arg0,arg0->fC4->f48,(s32)rect);
+p=(AdvCameraCollision *)GnkTask_New(0x60);
+if(p)p=(AdvCameraCollision *)AdvCameraCollision_ctor(p,(s32)arg0,arg0->fC4->f48,(s32)rect);
 arg0->fC8=p;
 p->f5C=arg0->fD8;
 arg0->f58++;
 case 3:
 if(arg0->fCC->f4&0x80000000)break;
 if(arg0->fC8->f4&0x80000000)break;
-p=(Obj80407208 *)arg0->fC4;
+p=(AdvCameraCollision *)arg0->fC4;
 if(p){
 ((Obj80406E20V *)p)->m800074F8();
 arg0->fC4=0;
@@ -698,13 +698,13 @@ break;
 }
 
 void AdvCamera_State1(AdvCamera *arg0) {
-    M2C_UNK fn_801D0244(Obj804074C8 *);
-    void fn_801D020C(AdvCamera *);
+    M2C_UNK AdvCamera_Release(Obj804074C8 *);
+    void AdvCamera_Init(AdvCamera *);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_801D0244((Obj804074C8 *)arg0);
-    fn_801D020C(arg0);
+    AdvCamera_Release((Obj804074C8 *)arg0);
+    AdvCamera_Init(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
@@ -730,14 +730,14 @@ void AdvCamera_State6(Obj80407510 *arg0) {
 }
 
 void AdvCamera_State3(Obj804074EC *arg0) {
-    void *fn_8007F8AC(void *, s32);
+    void *MrsScene_FindPlane(void *, s32);
     void *MrsGetUnit(M2C_UNK);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
-    T_fn_801D0F50_temp_r3 *temp_r3;
+    T_AdvCamera_State3_temp_r3 *temp_r3;
 
     if (arg0->f34 < 6) {
-        temp_r3 = (T_fn_801D0F50_temp_r3 *)fn_8007F8AC(MrsGetUnit(0x105), arg0->f38);
+        temp_r3 = (T_AdvCamera_State3_temp_r3 *)MrsScene_FindPlane(MrsGetUnit(0x105), arg0->f38);
         if (temp_r3 != NULL && temp_r3->f9C == 1U) {
             arg0->f4C = 0x40;
         } else {
@@ -753,27 +753,27 @@ void AdvCamera_State3(Obj804074EC *arg0) {
 
 void *SysExplanation_ctor(void *, s32, s32);
 
-typedef struct V_fn_801D0FF0_arg0 {
+typedef struct V_AdvCamera_StateSuspendScript_arg0 {
     u8 p0[0xA4];
     f32 fA4;
     u8 pA8[0x18];
     s32 fC0;
-} V_fn_801D0FF0_arg0;
+} V_AdvCamera_StateSuspendScript_arg0;
 void AdvCamera_StateSuspendScript(Obj804074E0 *arg0) {
             
     extern const Str803C4E48 lbl_803C4E48;
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
     void *MrsGetUnit(s32);
     void *ScrSystem_Get(void);
     s32 ScrSystem_CreateHandle(void *, s32, const char *, s32, s32);
     void *ScrSystem_FindHandle(void *, s32);
-    void fn_800A3CDC(void *, s32);
+    void ScrSystem_DeleteHandle(void *, s32);
     void *GnkTask_New(s32);
     M2C_UNK SysRequestAdvSE(s32, s32, s32);
-    M2C_UNK fn_800179FC(void *, const char *, ...);
+    M2C_UNK GnkTagErrorf(void *, const char *, ...);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     M2C_UNK MrsUnit_InsertCommand1(void *, s32, s32 *);
-    s32 fn_80092B6C(u64);
+    s32 MrsPad_IsTrigger(u64);
     s32 p44, p48;
     int list;
     void *ctx;
@@ -782,7 +782,7 @@ void AdvCamera_StateSuspendScript(Obj804074E0 *arg0) {
     s8 *p4c;
     s32 i;
     s32 v;
-    Obj80406E20V *node; V_fn_801D0FF0_arg0 *obj = (V_fn_801D0FF0_arg0 *)arg0;
+    Obj80406E20V *node; V_AdvCamera_StateSuspendScript_arg0 *obj = (V_AdvCamera_StateSuspendScript_arg0 *)arg0;
 
     ctx = MrsGetUnit(0x100D);
     ok = arg0->f34 >= 6;
@@ -812,23 +812,23 @@ void AdvCamera_StateSuspendScript(Obj804074E0 *arg0) {
     case 2:
     state2:
         arg0->f58 = 2;
-        fn_801CFE44(arg0->fCC, 1, 1, 1);
+        AdvCameraIf_SetVisible(arg0->fCC, 1, 1, 1);
         ctx = ScrSystem_Get();
         if (ok && ctx) {
             list = ScrSystem_CreateHandle(ctx, p44, (const char *)p4c, 0, p48);
             ent = (ScrHandle *)ScrSystem_FindHandle(ctx, list);
             if (ent == NULL) {
-                fn_800179FC(arg0, lbl_803C4E48.s49);
+                GnkTagErrorf(arg0, lbl_803C4E48.s49);
             } else {
                 ent->f4 |= 0x1000;
                 for (i = 0; i < 10; i++) {
-                    fn_800A60B4(ent);
+                    ScrHandle_Run(ent);
                     if (ent->f4 & 0x8000000) {
                         break;
                     }
                 }
                 if (!(ent->f4 & 0x8000000)) {
-                    fn_800179FC(arg0, lbl_803C4E48.s70);
+                    GnkTagErrorf(arg0, lbl_803C4E48.s70);
                     v = -1;
                 } else if (ent->f30 == 0) {
                     v = ent->f20;
@@ -837,7 +837,7 @@ void AdvCamera_StateSuspendScript(Obj804074E0 *arg0) {
                 } else {
                     v = 0;
                 }
-                fn_800A3CDC(ctx, list);
+                ScrSystem_DeleteHandle(ctx, list);
                 if (0 <= v) {
                     s32 t = v;
                     MrsUnit_SetResult(arg0, &t);
@@ -858,7 +858,7 @@ void AdvCamera_StateSuspendScript(Obj804074E0 *arg0) {
             arg0->f4 |= 0x400;
             break;
         }
-        if (!(arg0->f4 & 4) && !(arg0->f4 & 0x400) && fn_80092B6C(0x300)) {
+        if (!(arg0->f4 & 4) && !(arg0->f4 & 0x400) && MrsPad_IsTrigger(0x300)) {
             if (arg0->f4 & 0x20) {
                 s32 t = 3;
                 MrsUnit_SetResult(arg0, &t);
@@ -875,11 +875,11 @@ void AdvCamera_StateSuspendScript(Obj804074E0 *arg0) {
             obj->fA4 = 0.0f;
             goto stateA;
         }
-        if (fn_80092B6C(0xC0)) {
+        if (MrsPad_IsTrigger(0xC0)) {
             arg0->fCC->f70 = 1;
             goto state14;
         }
-        if ((arg0->f4 & 0x800) && fn_80092B6C(0x200020)) {
+        if ((arg0->f4 & 0x800) && MrsPad_IsTrigger(0x200020)) {
             s32 t;
             SysRequestAdvSE(2, 0, 0);
             t = 2;
@@ -888,7 +888,7 @@ void AdvCamera_StateSuspendScript(Obj804074E0 *arg0) {
             break;
         }
         {
-            f32 d = (f32)lbl_8043B210.f0 * lbl_8043B210.f44;
+            f32 d = (f32)gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
             arg0->fBC += d;
         }
         if ((arg0->f3C >= 0.0f && arg0->fBC >= arg0->f3C) ||
@@ -910,7 +910,7 @@ void AdvCamera_StateSuspendScript(Obj804074E0 *arg0) {
         f32 f;
         s32 c;
         arg0->fCC->f5C = 1.0f;
-        fn_801CFE44(arg0->fCC, 1, 0, 0);
+        AdvCameraIf_SetVisible(arg0->fCC, 1, 0, 0);
         SysRequestAdvSE(0x4E64, 0, 0);
         c = 1;
         f = arg0->fB4;
@@ -937,7 +937,7 @@ void AdvCamera_StateSuspendScript(Obj804074E0 *arg0) {
     state14:
         arg0->f58 = 0x14;
         arg0->f4 |= 0x400;
-        fn_801CFE44(arg0->fCC, 1, 1, 0);
+        AdvCameraIf_SetVisible(arg0->fCC, 1, 1, 0);
         node = (Obj80406E20V *)GnkTask_New(0x8C);
         if (node) {
             enum { NormalNode = 4, ExtendedNode = 5 };
@@ -955,7 +955,7 @@ void AdvCamera_StateSuspendScript(Obj804074E0 *arg0) {
             arg0->fD0 = NULL;
         }
         arg0->f4 &= ~0x400;
-        fn_801CFE44(arg0->fCC, 1, 1, 1);
+        AdvCameraIf_SetVisible(arg0->fCC, 1, 1, 1);
         goto state2;
     }
 }
@@ -974,53 +974,53 @@ extern const f32 lbl_80573A60;
 extern const f32 lbl_80573A64;
 void AdvCamera_State4(Obj804074F8 *arg0){
     volatile Obj804074F8 *varg0 = arg0;
- void *fn_80096C94(void*); s32 __cvt_fp2unsigned(f32);
+ void *MrsResSlot_GetParts(void*); s32 __cvt_fp2unsigned(f32);
  M2C_UNK MrsUnit_SetResult(void*,s32*); M2C_UNK MrsUnit_InsertCommand1(void*,s32,s32*);
- M2C_UNK SysRequestAdvSE(s32,s32,s32); void fn_801D2F90(void*);
+ M2C_UNK SysRequestAdvSE(s32,s32,s32); void AdvCameraPicture_BeginCapture(void*);
  f32 IzFRand(f32);
- extern T_lbl_8043B210 lbl_8043B210;
+ extern T_lbl_8043B210 gGnkSequenceParam;
 
- s32 fail,one,done; void *manager; T_fn_801D1618_p *p; f32 x,t,zero,unit,step;
+ s32 fail,one,done; void *manager; T_AdvCamera_State4_p *p; f32 x,t,zero,unit,step;
  f32 angle;
  MrsGetUnit(0x105);manager=MrsGetUnit(0x100D);
  switch(arg0->f58){
  case 0:
  if(varg0->f4&0x200){fail=-1;MrsUnit_SetResult(arg0,&fail);return;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  arg0->f4|=0x600;
- fn_801CFE44(arg0->fCC,1,0,0);
- p=(T_fn_801D1618_p *)(fn_80096C94(arg0->fCC->f34->f38->f0));p->fAC=320.0f;p->fF0|=0x80000000;
- p=(T_fn_801D1618_p *)(fn_80096C94(arg0->fCC->f34->f38->f0));p->fB0=240.0f;p->fF0|=0x80000000;
- p=(T_fn_801D1618_p *)(fn_80096C94(arg0->fCC->f34->f38->f0));
+ AdvCameraIf_SetVisible(arg0->fCC,1,0,0);
+ p=(T_AdvCamera_State4_p *)(MrsResSlot_GetParts(arg0->fCC->f34->f38->f0));p->fAC=320.0f;p->fF0|=0x80000000;
+ p=(T_AdvCamera_State4_p *)(MrsResSlot_GetParts(arg0->fCC->f34->f38->f0));p->fB0=240.0f;p->fF0|=0x80000000;
+ p=(T_AdvCamera_State4_p *)(MrsResSlot_GetParts(arg0->fCC->f34->f38->f0));
  unit=1.0f;
  p->f74&=0xFFFFFF;p->f78&=0xFFFFFF;p->f7C&=0xFFFFFF;p->f80&=0xFFFFFF;
  arg0->fCC->f5C=unit;
- fn_801D2F90(manager);
+ AdvCameraPicture_BeginCapture(manager);
 if(arg0->f34>=1)x=arg0->f38;else x=IzFRand(2000.0f)-1000.0f;arg0->f94=x;
 if(arg0->f34>=2)x=arg0->f3C;else x=IzFRand(2000.0f)-1000.0f;arg0->f98=x;
 if(arg0->f34>=3)x=arg0->f40;else x=IzFRand(100.0f)-250.0f;arg0->f9C=x;
 if(arg0->f34>=4)angle=arg0->f44;else angle=(f32)(IzFRand(1.0f)-2.5f);arg0->fB4=angle;
-fn_801CFFB0(arg0->fCC,0,(f32)(f64)angle);
+AdvCameraIf_SetFocus(arg0->fCC,0,(f32)(f64)angle);
  zero=0.0f;unit=1.0f;
  arg0->fA4=zero;arg0->fA8=zero;arg0->fAC=zero;arg0->fB0=unit;arg0->fBC=zero;
  SysRequestAdvSE(0x4E72,0,0);arg0->f58++;
  case 1:
- step=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
+ step=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
  arg0->fBC+=(f32)step;
  if(arg0->fBC<12.0f)return;
  {s32 state=arg0->f58+1;arg0->fBC=0.0f;arg0->f58=state;}
  case 2:
- step=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
+ step=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
  arg0->fBC+=(f32)step;
  if(arg0->fBC>16.0f)arg0->fBC=16.0f;
  t=arg0->fBC*lbl_80573A58;
  arg0->fCC->f4C=t;
- p=(T_fn_801D1618_p *)(fn_80096C94(arg0->fCC->f34->f38->f0));
+ p=(T_AdvCamera_State4_p *)(MrsResSlot_GetParts(arg0->fCC->f34->f38->f0));
 p->f74=(p->f74&0xFFFFFF)|(__cvt_fp2unsigned(lbl_80573A5C*t)<<24);
 p->f78=(p->f78&0xFFFFFF)|(__cvt_fp2unsigned(lbl_80573A5C*t)<<24);
 p->f7C=(p->f7C&0xFFFFFF)|(__cvt_fp2unsigned(lbl_80573A5C*t)<<24);
 p->f80=(p->f80&0xFFFFFF)|(__cvt_fp2unsigned(lbl_80573A5C*t)<<24);
-p=(T_fn_801D1618_p *)(fn_80096C94(arg0->fCC->f34->f38->f0));p->fBC=lbl_80573A60-lbl_80573A64*t;p->fF0|=0x80000000;
- p=(T_fn_801D1618_p *)(fn_80096C94(arg0->fCC->f34->f38->f0));p->fC0=lbl_80573A60-lbl_80573A64*t;p->fF0|=0x80000000;
+p=(T_AdvCamera_State4_p *)(MrsResSlot_GetParts(arg0->fCC->f34->f38->f0));p->fBC=lbl_80573A60-lbl_80573A64*t;p->fF0|=0x80000000;
+ p=(T_AdvCamera_State4_p *)(MrsResSlot_GetParts(arg0->fCC->f34->f38->f0));p->fC0=lbl_80573A60-lbl_80573A64*t;p->fF0|=0x80000000;
  if(arg0->fBC<16.0f)return;
  arg0->f4|=0x8000;one=1;MrsUnit_InsertCommand1(arg0,0x10091003,&one);arg0->f58++;
  break;
@@ -1077,19 +1077,19 @@ typedef struct Unk801D1B10Table {
 
 extern Vec3u32 lbl_803C9750;
 
-void fn_801D1B10(void) {
-    (*(Unk801D1B10Table *)lbl_80407390).entries[0].v = (*(Vec3u32 *)lbl_804074C8);
-    (*(Unk801D1B10Table *)lbl_80407390).entries[1].v = (*(Vec3u32 *)lbl_804074D4);
-    (*(Unk801D1B10Table *)lbl_80407390).entries[2].v = (*(Vec3u32 *)lbl_804074E0);
-    (*(Unk801D1B10Table *)lbl_80407390).entries[3].v = (*(Vec3u32 *)lbl_804074EC);
-    (*(Unk801D1B10Table *)lbl_80407390).entries[4].v = (*(Vec3u32 *)lbl_804074F8);
-    (*(Unk801D1B10Table *)lbl_80407390).entries[5].v = (*(Vec3u32 *)lbl_80407504);
-    (*(Unk801D1B10Table *)lbl_80407390).entries[6].v = (*(Vec3u32 *)lbl_80407510);
-    (*(Unk801D1B10Table *)lbl_80407390).entries[7].v = lbl_803C9750;
+void AdvCamera_SInit(void) {
+    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[0].v = (*(Vec3u32 *)lbl_804074C8);
+    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[1].v = (*(Vec3u32 *)lbl_804074D4);
+    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[2].v = (*(Vec3u32 *)lbl_804074E0);
+    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[3].v = (*(Vec3u32 *)lbl_804074EC);
+    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[4].v = (*(Vec3u32 *)lbl_804074F8);
+    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[5].v = (*(Vec3u32 *)lbl_80407504);
+    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[6].v = (*(Vec3u32 *)lbl_80407510);
+    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[7].v = lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3144)(void) = (void (*)(void))fn_801D1B10;
+__declspec(section ".ctors") static void (*const lbl_803B3144)(void) = (void (*)(void))AdvCamera_SInit;
 #pragma force_active reset
 
 extern const Str803C4E48 lbl_803C4E48 = {

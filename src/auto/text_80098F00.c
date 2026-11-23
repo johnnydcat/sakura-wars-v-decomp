@@ -1,7 +1,7 @@
 /* Functions from 0x80098F00 to 0x8009A154, a part of text_80098F00.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 typedef struct StrPool_803B8960 { char s0[1]; char s1[15]; char s10[20]; char s24[9]; char s2D[9]; char s36[9]; char s3F[18]; char s51[20]; char s65[27]; char s80[14]; char s8E[15]; char s9D[43]; } StrPool_803B8960;
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/Obj803B34A0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S8009920C: first parameter of ScrMesMark_Add */
@@ -9,7 +9,7 @@ typedef struct StrPool_803B8960 { char s0[1]; char s1[15]; char s10[20]; char s2
     u8 p0[0x4]; \
     u32 f4;
 typedef struct S8009920C { S8009920C_MEMBERS } S8009920C;
-/* S80099F74: first parameter of fn_80099F74 */
+/* S80099F74: first parameter of ScrBitArray_GetSaveSize */
 #define S80099F74_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
@@ -19,23 +19,23 @@ typedef struct S80099F74 { S80099F74_MEMBERS } S80099F74;
     u8 p0[0x34]; \
     s32 f34;
 typedef struct S8009A2A0 { S8009A2A0_MEMBERS } S8009A2A0;
-/* S8009A3D0: first parameter of fn_8009A3D0; merged: S8009A400, S8009A570 */
+/* S8009A3D0: first parameter of ScrBinaryList_FindData; merged: S8009A400, S8009A570 */
 #define S8009A3D0_MEMBERS \
     u8 p0[0x34]; \
     void *f34;
 typedef struct S8009A3D0 { S8009A3D0_MEMBERS } S8009A3D0;
-/* S8009A554: first parameter of fn_8009A554 */
+/* S8009A554: first parameter of ScrBinaryList_GetFirstId */
 #define S8009A554_MEMBERS \
     u8 p0[0x34]; \
     s32 *f34;
 typedef struct S8009A554 { S8009A554_MEMBERS } S8009A554;
-/* ScrBinaryList: vtable ScrBinaryList_vtbl (auto/text_80098F00.c); ctor/dtor ScrBinaryList_ctor, ScrBinaryList_dtor; alloc size 0x3C; base Obj803DFE00 */
+/* ScrBinaryList: vtable ScrBinaryList_vtbl (auto/text_80098F00.c); ctor/dtor ScrBinaryList_ctor, ScrBinaryList_dtor; alloc size 0x3C; base GnkTask */
 #define ScrBinaryList_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
     u32 f38;
 typedef struct ScrBinaryList { ScrBinaryList_MEMBERS } ScrBinaryList;
-/* MrsDebugFlagEditor: vtable MrsDebugFlagEditor_vtbl (auto/text_80098F00.c); ctor/dtor MrsDebugFlagEditor_ctor, MrsDebugFlagEditor_dtor; alloc size 0x248; base Obj803DFE00 */
+/* MrsDebugFlagEditor: vtable MrsDebugFlagEditor_vtbl (auto/text_80098F00.c); ctor/dtor MrsDebugFlagEditor_ctor, MrsDebugFlagEditor_dtor; alloc size 0x248; base GnkTask */
 #define MrsDebugFlagEditor_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -109,7 +109,7 @@ struct T_fn_8009920C_info { T_fn_8009920C_info_MEMBERS };
     s32 f20; \
     u8 f24[1]; /* flag bits */
 struct T_fn_8009920C_dest { T_fn_8009920C_dest_MEMBERS };
-/* T_fn_800998A0_arg1: chunk header written by fn_800998A0 / fn_80099F84 (tag, byte-swapped size and data offset) */
+/* T_fn_800998A0_arg1: chunk header written by ScrMesMark_Save / ScrBitArray_Save (tag, byte-swapped size and data offset) */
 #define T_fn_800998A0_arg1_MEMBERS \
     u32 f0; \
     u32 f4; \
@@ -199,21 +199,21 @@ static inline void StrRef_release(void **self) {
     }
 }
 
-void fn_80098F00(MrsDebugFlagEditor *arg0) {
+void ScrCodeReader_ctor(MrsDebugFlagEditor *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
 }
 
-void fn_80098F10(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2) {
-    void *fn_800A5A90(s32, s32);
+void ScrCodeReader_Setup(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2) {
+    void *ScrProcess_GetFunction(s32, s32);
     T_fn_80098F10_temp_r3 *temp_r3;
 
     arg0->f0 = 0;
-    temp_r3 = fn_800A5A90(arg1, arg2);
+    temp_r3 = ScrProcess_GetFunction(arg1, arg2);
     arg0->f4 = (u32)((u8 *) temp_r3 + temp_r3->fC);
 }
 
-u32 fn_80098F58(MrsDebugFlagEditor *arg0) {
+u32 ScrCodeReader_ReadU32(MrsDebugFlagEditor *arg0) {
     u32 result;
     u8 *p;
 
@@ -223,7 +223,7 @@ u32 fn_80098F58(MrsDebugFlagEditor *arg0) {
     return result;
 }
 
-u16 fn_80098F94(MrsDebugFlagEditor *arg0) {
+u16 ScrCodeReader_ReadU16(MrsDebugFlagEditor *arg0) {
     u16 result;
     u16 value;
 
@@ -233,22 +233,22 @@ u16 fn_80098F94(MrsDebugFlagEditor *arg0) {
     return result;
 }
 
-void fn_80098FC8(MrsDebugFlagEditor *arg0) {
+void ScrFuncRef_ctor(MrsDebugFlagEditor *arg0) {
     arg0->f0 = 0;
     arg0->f4 = -1;
 }
 
-void fn_80098FDC(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2) {
+void ScrFuncRef_Set(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2) {
     arg0->f0 = arg1;
     arg0->f4 = arg2;
 }
 
-s32 fn_80098FE8(const MrsDebugFlagEditor *arg0, s32 arg1) {
-    void *fn_800A5A90(s32, s32);
+s32 ScrFuncRef_GetLabel(const MrsDebugFlagEditor *arg0, s32 arg1) {
+    void *ScrProcess_GetFunction(s32, s32);
     T_fn_80098FE8_temp_r3 *temp_r3;
     u32 value;
 
-    temp_r3 = fn_800A5A90(arg0->f0, arg0->f4);
+    temp_r3 = ScrProcess_GetFunction(arg0->f0, arg0->f4);
     if (arg1 < 0 || arg1 >= temp_r3->f8) {
         return -1;
     }
@@ -256,15 +256,15 @@ s32 fn_80098FE8(const MrsDebugFlagEditor *arg0, s32 arg1) {
     return (value << 24) | ((value << 8) & 0xFF0000) | ((value >> 8) & 0xFF00) | (value >> 24);
 }
 
-void fn_80099060(s32 *arg0) {
+void ScrBinRef_ctor(s32 *arg0) {
     *arg0 = 0;
 }
 
-void fn_8009906C(s32 *arg0, s32 arg1) {
+void ScrBinRef_Set(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
-s32 fn_80099074(s32 *arg0, s32 arg1) {
+s32 ScrBinRef_GetString(s32 *arg0, s32 arg1) {
     s32 ScrSystem_Get(void);
     u8 *ScrSystem_GetBinaryData(s32, s32);
     extern const StrPool_803B8960 lbl_803B8960;
@@ -284,10 +284,10 @@ s32 fn_80099074(s32 *arg0, s32 arg1) {
     return (s32) (base + ((s32 *) base)[arg1]);
 }
 
-s32 fn_800990F8(s32 *arg0, s32 arg1) {
+s32 ScrBinRef_FindFunction(s32 *arg0, s32 arg1) {
     s32 ScrSystem_Get(void);
     u8 *ScrSystem_GetBinaryData(s32, s32);
-    s32 fn_80099074(s32 *, s32);
+    s32 ScrBinRef_GetString(s32 *, s32);
     s32 strcmp(s32, s32);
     T_fn_800990F8_temp_r3 *temp_r3;
     u8 *entries;
@@ -305,7 +305,7 @@ s32 fn_800990F8(s32 *arg0, s32 arg1) {
     hi = temp_r3->f14 - 1;
     while (lo <= hi) {
         mid = (lo + hi) / 2;
-        cmp = strcmp(fn_80099074(arg0, *(s32 *)(entries + mid * 16)), arg1);
+        cmp = strcmp(ScrBinRef_GetString(arg0, *(s32 *)(entries + mid * 16)), arg1);
         if (cmp == 0) {
             return mid;
         }
@@ -319,12 +319,12 @@ s32 fn_800990F8(s32 *arg0, s32 arg1) {
     return -1;
 }
 
-void fn_800991B0(MrsDebugFlagEditor *arg0) {
+void ScrMesMark_ctor(MrsDebugFlagEditor *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
 }
 
-void *fn_800991C0(void *arg0, s32 arg1) {
+void *ScrMesMark_dtor(void *arg0, s32 arg1) {
     void GnkDelete(void);
 
     if ((arg0 != NULL) && (arg1 > 0)) {
@@ -333,20 +333,20 @@ void *fn_800991C0(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80099200(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80099BC4();
+void ScrMesMark_Init(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK ScrMesMark_ClearEntry();
     arg0->f0 = arg1;
     arg0->f4 = arg2;
-    fn_80099BC4();
+    ScrMesMark_ClearEntry();
 }
 
 s32 ScrMesMark_Add(S8009920C *arg0,s32 arg1) {
-void *fn_80099A44(s32);
-void fn_80099AA4(void **,s32);
-u32 fn_80099B90(s32);
+void *ScrMesMark_GetBinaryInfo(s32);
+void ScrMesMark_GetBinaryName(void **,s32);
+u32 ScrMesMark_GetBinarySignature(s32);
 void *ScrMesMark_Check(void **,s32);
-s32 fn_80099D4C(void **);
-s32 fn_80099BC4(s32,s32);
+s32 ScrMesMark_GetEnd(void **);
+s32 ScrMesMark_ClearEntry(s32,s32);
 M2C_UNK GnkErrorf(const char *,...);
 M2C_UNK GnkPrintf(const char *,...);
 M2C_UNK IzFree(void *,M2C_UNK);
@@ -360,16 +360,16 @@ T_fn_8009920C_info *info; T_fn_8009920C_dest *dest;
 u32 total;
 void *str;
 s32 len;
-info=fn_80099A44(arg1);
-fn_80099AA4((void **)&ref,arg1);
-id=fn_80099B90(arg1);
+info=ScrMesMark_GetBinaryInfo(arg1);
+ScrMesMark_GetBinaryName((void **)&ref,arg1);
+id=ScrMesMark_GetBinarySignature(arg1);
 len=ref ? ref->f4 : 0;
 if(len<=0) {{Str80098F00 *p=ref; if(p && --p->f8==0) IzFree(p,0);} return 0;}
 if(ScrMesMark_Check(((void * *)arg0),arg1)) {{Str80098F00 *p=ref; if(p && --p->f8==0) IzFree(p,0);} return 0;}
 if(!info) {GnkErrorf(lbl_803B8960.s1); {Str80098F00 *p=ref; if(p && --p->f8==0) IzFree(p,0);} return 0;}
 bits=info->f18;
 bytes=(((bits+7)/8)+0x27)&~3;
-dest=(void *)fn_80099D4C(((void * *)arg0));
+dest=(void *)ScrMesMark_GetEnd(((void * *)arg0));
 total=(bytes+((u8*)dest-(u8*)*((void * *)arg0))+0x33)&~15;
 if(total>arg0->f4) {
 GnkErrorf(lbl_803B8960.s10);
@@ -388,60 +388,60 @@ IzMemCopy((s32)dest,str,len+1);
 dest->f18=id;
 dest->f1C=bits;
 dest->f20=bytes;
-fn_80099BC4((s32)arg0,(s32)dest+bytes);
+ScrMesMark_ClearEntry((s32)arg0,(s32)dest+bytes);
 {Str80098F00 *p=ref; if(p && --p->f8==0) IzFree(p,0);}
 return 1;
 }
 
 void ScrMesMark_Get(void **arg0,s32 arg1,s32 arg2,s32 arg3) {
- void fn_80099AA4(void**,s32);
+ void ScrMesMark_GetBinaryName(void**,s32);
  void *ScrMesMark_Check(void**,s32);
- s32 fn_80099A24(s32,s32*,s32*);
+ s32 ScrMesMark_GetBitPos(s32,s32*,s32*);
  M2C_UNK GnkErrorf(const char*,...);
  extern const StrPool_803B8960 lbl_803B8960;
  Str80098F00 *ref;
  s32 byte;
  s32 bit;
  T_fn_8009920C_dest *entry;
- fn_80099AA4((void **)&ref,arg1);
+ ScrMesMark_GetBinaryName((void **)&ref,arg1);
  if((ref?ref->f4:0)<=0) {{Str80098F00 *p=ref; if(p && --p->f8==0) IzFree(p,0);} return;}
  entry=ScrMesMark_Check(arg0,arg1);
  if(!entry) {GnkErrorf(lbl_803B8960.s51); {Str80098F00 *p=ref; if(p && --p->f8==0) IzFree(p,0);} return;}
  if(arg2<0 || arg2>=entry->f1C) {GnkErrorf(lbl_803B8960.s65); {Str80098F00 *p=ref; if(p && --p->f8==0) IzFree(p,0);} return;}
- if(!fn_80099A24(arg2,&byte,&bit)) {{Str80098F00 *p=ref; if(p && --p->f8==0) IzFree(p,0);} return;}
+ if(!ScrMesMark_GetBitPos(arg2,&byte,&bit)) {{Str80098F00 *p=ref; if(p && --p->f8==0) IzFree(p,0);} return;}
  if(arg3) entry->f24[byte]=(1<<bit)|entry->f24[byte];
  else entry->f24[byte]&=~(1<<bit);
  {Str80098F00 *p=ref; if(p && --p->f8==0) IzFree(p,0);}
 }
 
 s32 ScrMesMark_Get2(void **arg0,s32 arg1,s32 arg2) {
-void fn_80099AA4(void **,s32); void *ScrMesMark_Check(void**,s32); s32 fn_80099A24(s32,s32*,s32*); M2C_UNK GnkErrorf(const char*,...);
+void ScrMesMark_GetBinaryName(void **,s32); void *ScrMesMark_Check(void**,s32); s32 ScrMesMark_GetBitPos(s32,s32*,s32*); M2C_UNK GnkErrorf(const char*,...);
 
 extern const StrPool_803B8960 lbl_803B8960;
 Str80098F00 *sp10; s32 spC; s32 sp8; T_fn_8009920C_dest *obj; Str80098F00 *ref; s32 result;
-fn_80099AA4((void **)&sp10,arg1);
+ScrMesMark_GetBinaryName((void **)&sp10,arg1);
 if ((sp10 ? sp10->f4:0)<=0) {ref=sp10; if (ref != NULL && --ref->f8==0) IzFree(ref,0); return 0;}
 obj=ScrMesMark_Check(arg0,arg1);
 if(!obj) {GnkErrorf(lbl_803B8960.s51); ref=sp10; if (ref != NULL && --ref->f8==0) IzFree(ref,0); return 0;}
 if(arg2<0 || arg2>=obj->f1C) {GnkErrorf(lbl_803B8960.s65); ref=sp10; if (ref != NULL && --ref->f8==0) IzFree(ref,0); return 0;}
-if(!fn_80099A24(arg2,&spC,&sp8)) {ref=sp10; if (ref != NULL && --ref->f8==0) IzFree(ref,0); return 0;}
+if(!ScrMesMark_GetBitPos(arg2,&spC,&sp8)) {ref=sp10; if (ref != NULL && --ref->f8==0) IzFree(ref,0); return 0;}
 result=((1<<sp8)&obj->f24[spC])!=0;
 ref=sp10; if (ref != NULL && --ref->f8==0) IzFree(ref,0); return result;
 }
 
-s32 fn_80099864(s32 *arg0) {
-    s32 fn_80099D4C();
-    return ((fn_80099D4C() - *arg0) + 0x43) & 0xFFFFFFF0;
+s32 ScrMesMark_GetSaveSize(s32 *arg0) {
+    s32 ScrMesMark_GetEnd();
+    return ((ScrMesMark_GetEnd() - *arg0) + 0x43) & 0xFFFFFFF0;
 }
 
-s32 fn_800998A0(s32 *arg0, T_fn_800998A0_arg1 *arg1, s32 arg2) {
+s32 ScrMesMark_Save(s32 *arg0, T_fn_800998A0_arg1 *arg1, s32 arg2) {
     M2C_UNK IzMemCopy(s32, void *, u32);
     M2C_UNK IzMemSet(s32, s32, s32);
     s32 size;
     u32 len;
     u32 off;
 
-    size = fn_80099864(arg0);
+    size = ScrMesMark_GetSaveSize(arg0);
     if (arg2 < size) {
         return -1;
     }
@@ -482,7 +482,7 @@ s32 ScrMesMark_Load(MrsDebugFlagEditor *arg0, T_fn_80099970_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_80099A24(s32 arg0, s32 *arg1, s32 *arg2) {
+s32 ScrMesMark_GetBitPos(s32 arg0, s32 *arg1, s32 *arg2) {
     s32 q;
 
     q = arg0 / 8;
@@ -491,7 +491,7 @@ s32 fn_80099A24(s32 arg0, s32 *arg1, s32 *arg2) {
     return 1;
 }
 
-void *fn_80099A44(s32 arg0) {
+void *ScrMesMark_GetBinaryInfo(s32 arg0) {
     s32 ScrSystem_Get();
     void *ScrSystem_GetBinary(s32, s32);
     T_fn_80099A44_obj *obj;
@@ -505,16 +505,16 @@ void *fn_80099A44(s32 arg0) {
     return (u8 *) obj + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24));
 }
 
-void fn_80099AA4(void **arg0, s32 arg1) {
+void ScrMesMark_GetBinaryName(void **arg0, s32 arg1) {
     s32 ScrSystem_Get();
-    void **fn_800A41EC(s32, s32);
+    void **ScrSystem_GetBinaryName(s32, s32);
     M2C_UNK IzString_Left(void **, void **, s32);
     void *tmp;
     T_fn_80098FE8_temp_r3 *obj;
     s32 count;
     s32 len;
 
-    obj = *fn_800A41EC(ScrSystem_Get(), arg1);
+    obj = *ScrSystem_GetBinaryName(ScrSystem_Get(), arg1);
     if (obj != NULL) {
         obj->f8 = obj->f8 + 1;
     }
@@ -550,14 +550,14 @@ void fn_80099AA4(void **arg0, s32 arg1) {
     }
 }
 
-u32 fn_80099B90(s32 arg0) {
+u32 ScrMesMark_GetBinarySignature(s32 arg0) {
     s32 ScrSystem_Get();
-    M2C_UNK fn_800A41F4(s32, s32);
+    M2C_UNK ScrSystem_GetBinarySignature(s32, s32);
 
-    return fn_800A41F4(ScrSystem_Get(), arg0);
+    return ScrSystem_GetBinarySignature(ScrSystem_Get(), arg0);
 }
 
-s32 fn_80099BC4(s32 arg0, s32 arg1) {
+s32 ScrMesMark_ClearEntry(s32 arg0, s32 arg1) {
     M2C_UNK IzMemSet(s32, s32, s32);
 
     IzMemSet(arg1, 0, 0x24);
@@ -568,7 +568,7 @@ s32 strcmp(s32,s32);
 M2C_UNK GnkErrorf(const char*,...);
 M2C_UNK IzMemCopy(s32,void*,u32);
 extern const StrPool_803B8960 lbl_803B8960;
-u32 fn_80099B90(s32);
+u32 ScrMesMark_GetBinarySignature(s32);
 void *tmp;
 u32 id;
 const char *text;
@@ -576,8 +576,8 @@ s32 empty;
 s32 step;
 Str80098F00 *name;
 T_fn_8009920C_dest *entry;
-fn_80099AA4(&tmp,arg1);
-id=fn_80099B90(arg1);
+ScrMesMark_GetBinaryName(&tmp,arg1);
+id=ScrMesMark_GetBinarySignature(arg1);
 entry=*arg0;
 name=(Str80098F00 *)tmp; text=name->fC; /* the text address is taken once */
 empty=gIzEmptyString;
@@ -612,7 +612,7 @@ entry=(T_fn_8009920C_dest *)((u8*)entry+step);
 return NULL;
 }
 
-s32 fn_80099D4C(void **arg0) {
+s32 ScrMesMark_GetEnd(void **arg0) {
     T_fn_80099BD4_end *p;
 
     p = *arg0;
@@ -622,13 +622,13 @@ s32 fn_80099D4C(void **arg0) {
     return (s32)p;
 }
 
-void fn_80099D68(MrsDebugFlagEditor *arg0) {
+void ScrBitArray_ctor(MrsDebugFlagEditor *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
     arg0->f8 = 0;
 }
 
-s32 *fn_80099D7C(s32 *arg0, s32 arg1) {
+s32 *ScrBitArray_dtor(s32 *arg0, s32 arg1) {
     M2C_UNK GnkDeleteArray(s32);
     void GnkDelete();
 
@@ -644,7 +644,7 @@ s32 *fn_80099D7C(s32 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80099DE4(s32 *arg0, s32 arg1) {
+void ScrBitArray_Alloc(s32 *arg0, s32 arg1) {
     M2C_UNK GnkDeleteArray(s32);
     s32 GnkNewArray(s32);
     M2C_UNK IzMemSet(s32, s32, s32);
@@ -664,7 +664,7 @@ void fn_80099DE4(s32 *arg0, s32 arg1) {
     IzMemSet(arg0[0], 0, arg0[2]);
 }
 
-void fn_80099E74(u8 **arg0, s32 arg1, s32 arg2) {
+void ScrBitArray_Set(u8 **arg0, s32 arg1, s32 arg2) {
     s32 idx;
     s32 bit;
 
@@ -680,14 +680,14 @@ void fn_80099E74(u8 **arg0, s32 arg1, s32 arg2) {
     }
 }
 
-s32 fn_80099EF4(T_fn_80099EF4_arg0 *arg0, s32 arg1) {
+s32 ScrBitArray_Get(T_fn_80099EF4_arg0 *arg0, s32 arg1) {
     if (arg1 < 0 || arg1 >= arg0->f4) {
         return 0;
     }
     return (arg0->f0[arg1 / 8] & (1 << (arg1 % 8))) != 0;
 }
 
-void fn_80099F50(s32 *arg0) {
+void ScrBitArray_Clear(s32 *arg0) {
     M2C_UNK IzMemSet(s32, s32, s32);
 
     if (arg0[1] > 1) {
@@ -695,11 +695,11 @@ void fn_80099F50(s32 *arg0) {
     }
 }
 
-s32 fn_80099F74(S80099F74 *arg0) {
+s32 ScrBitArray_GetSaveSize(S80099F74 *arg0) {
     return (arg0->f8 + 0x27) & 0xFFFFFFF0;
 }
 
-s32 fn_80099F84(s32 *arg0, T_fn_800998A0_arg1 *arg1, s32 arg2) {
+s32 ScrBitArray_Save(s32 *arg0, T_fn_800998A0_arg1 *arg1, s32 arg2) {
     M2C_UNK IzMemCopy(s32, void *, u32);
     M2C_UNK IzMemSet(s32, s32, s32);
     s32 size;
@@ -707,7 +707,7 @@ s32 fn_80099F84(s32 *arg0, T_fn_800998A0_arg1 *arg1, s32 arg2) {
     u32 off;
     s32 *body;
 
-    size = fn_80099F74((S80099F74 *)arg0);
+    size = ScrBitArray_GetSaveSize((S80099F74 *)arg0);
     if (size > arg2) {
         return -1;
     }
@@ -767,21 +767,21 @@ void ScrBinaryList_Clear(ScrBinaryList *arg0);
 
 M2C_UNK ScrBinaryList_Load(S8009A2A0 *arg0, s32 arg1, s32 arg2, u8 *arg3);
 
-void * fn_8009A3D0(S8009A3D0 *arg0, u32 arg1);
+void * ScrBinaryList_FindData(S8009A3D0 *arg0, u32 arg1);
 
 #pragma opt_propagation off
-void ** fn_8009A400(S8009A3D0 *arg0, u32 arg1);
+void ** ScrBinaryList_GetName(S8009A3D0 *arg0, u32 arg1);
 void ScrBinaryList_Release(S8009A3D0 *arg0, u32 arg1);
 
-s32 fn_8009A554(S8009A554 *arg0);
+s32 ScrBinaryList_GetFirstId(S8009A554 *arg0);
 
-u32 fn_8009A570(S8009A3D0 *arg0, u32 arg1);
+u32 ScrBinaryList_GetNextId(S8009A3D0 *arg0, u32 arg1);
 
-s32 fn_8009A5AC(void);
+s32 ScrBinaryList_GetSignature(void);
 
-s32 fn_8009A5FC(s32 arg0, s32 arg1, s32 arg2);
+s32 ScrBinaryList_CheckSignature(s32 arg0, s32 arg1, s32 arg2);
 
-u32 fn_8009A634(void *arg0);
+u32 ScrBinaryList_NewId(void *arg0);
 
 M2C_UNK MrsDebugFlagEditor_ctor(MrsDebugFlagEditor *arg0, s32 arg1);
 
@@ -791,7 +791,7 @@ void MrsDebugFlagEditor_Phase2Pre(MrsDebugFlagEditor *arg0);
 
 void MrsDebugFlagEditor_Phase3Pre(MrsDebugFlagEditor *arg0);
 
-M2C_UNK fn_8009AAB0(MrsDebugFlagEditor *arg0);
+M2C_UNK MrsDebugFlagEditor_UpdateProcess(MrsDebugFlagEditor *arg0);
 
 void fn_8009AB04(void *arg0);
 
@@ -805,23 +805,23 @@ void fn_8009ABB8(void *arg0);
 
 s32 fn_8009ABBC(void *arg0);
 
-void fn_8009ABC4(MrsDebugFlagEditor *arg0);
+void MrsDebugFlagEditor_InitLayout(MrsDebugFlagEditor *arg0);
 
 void fn_8009AC10(void);
 
-void fn_8009AC14(MrsDebugFlagEditor *arg0);
+void MrsDebugFlagEditor_BeginPrint(MrsDebugFlagEditor *arg0);
 
-void fn_8009AC60(void *arg0);
+void MrsDebugFlagEditor_EndPrint(void *arg0);
 
-M2C_UNK fn_8009AC64(MrsDebugFlagEditor *arg0);
+M2C_UNK MrsDebugFlagEditor_DrawBackground(MrsDebugFlagEditor *arg0);
 
 void MrsDebugFlagEditor_Create(s32 arg0);
 
-s32 fn_8009AE4C(void);
+s32 MrsDebugFlagEditor_Get(void);
 
 M2C_UNK ScrValue_Assign(s32 arg0, Variant *arg1);
 
-void fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2);
+void ScrValue_SetBinaryString(Variant *arg0, s32 arg1, s32 arg2);
 
 M2C_UNK GnkDeleteArray(s32);
 
@@ -850,4 +850,4 @@ void IzTask_Kill();
 extern void *ScrBinaryList_vtbl[14];
 extern void *MrsDebugFlagEditor_vtbl[14];
 
-extern s32 lbl_8056FE30;
+extern s32 gMrsDebugFlagEditor;

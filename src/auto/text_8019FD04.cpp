@@ -1,8 +1,8 @@
 /* Functions from 0x8019FD04 to 0x801A0478, a part of text_8019FB7C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
-#include "cpp/Obj80406E20.hpp"
-#include "cpp/Obj803DFE00.hpp"
+#include "cls/GnkTask.h"
+#include "cpp/SlgUnit.hpp"
+#include "cpp/GnkTask.hpp"
 
 typedef struct Str803C2A58 {
     /* 0x000 */ char s0[0x19]; /* "[SLG][Root] Initialized." */
@@ -25,7 +25,7 @@ typedef struct T_Obj804061C0_78 { T_Obj804061C0_78_MEMBERS } T_Obj804061C0_78;
     u8 p0[0x18]; \
     u32 f18;
 typedef struct T_Obj804061C0_68 { T_Obj804061C0_68_MEMBERS } T_Obj804061C0_68;
-/* SlgRoot: vtable SlgRoot_vtbl (auto/text_8019FD04.c); ctor/dtor SlgRoot_ctor; alloc size 0x7C; base Obj803DFE00 */
+/* SlgRoot: vtable SlgRoot_vtbl (auto/text_8019FD04.c); ctor/dtor SlgRoot_ctor; alloc size 0x7C; base GnkTask */
 typedef struct SlgRoot {
     s32 f0;
     u32 f4;
@@ -83,23 +83,23 @@ M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 void * SlgEnvCtrl_ctor(void *arg0, void *arg1, void *arg2);
 
 s32 SlgFlag_Init(void);
 
-void fn_8019AD44(void);
+void SlgFlag_Release(void);
 
 void * SlgMain_ctor(void *arg0,void *arg1,void *arg2);
 
 s32 SlgMem_Init(void);
 
-void fn_8019DB58(void);
+void SlgMem_Release(void);
 
 s32 SlgMem_AllocMars(void);
 
-void * SlgBgm_ctor(void *arg0);
+void * SlgMovie_ctor(void *arg0);
 
 M2C_UNK SlgRoot_Create(s32 arg0) {
     void *GnkTask_New(s32);
@@ -122,7 +122,7 @@ void * SlgRoot_ctor(SlgRoot *arg0, s32 arg1);
 
 void SlgRoot_Kill(SlgRoot *arg0);
 
-void fn_8019FEE4(SlgRoot *arg0);
+void SlgRoot_KillChildren(SlgRoot *arg0);
 
 void SlgRoot_Phase1Pre(SlgRoot *arg0);
 
@@ -146,7 +146,7 @@ void SlgRoot_dtor_thunk(s32 arg0, s32 arg1);
 
 void * SlgStartMenu_ctor(void *arg0, s32 arg1, s32 arg2);
 
-M2C_UNK fn_8000FB90(M2C_UNK);
+M2C_UNK GnkEnvSelect(M2C_UNK);
 
 void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 
@@ -165,7 +165,7 @@ static void fn_80197728_B(SlgRoot *arg0) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-extern void fn_800F0240();
+extern void SlgMsgNode_OnMessage();
 
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
@@ -174,7 +174,7 @@ void *SlgRoot_vtbl[20] = {
     &SlgRoot_Phase1Post, &SlgRoot_Phase2Pre, &SlgRoot_Phase2Post, &SlgRoot_Phase3Pre,
     &SlgRoot_Phase3Post, &SlgRoot_Phase4Pre, &SlgRoot_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgRoot_Kill, 0, 0,
-    &SlgRoot_dtor_thunk, &fn_8019A3D0, &fn_800F0240, 0
+    &SlgRoot_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, 0
 };  /* 0x804061C0 size 0x50 */
 
 void *SlgRoot_ctor(SlgRoot *arg0, s32 arg1) {
@@ -241,17 +241,17 @@ void *SlgRoot_ctor(SlgRoot *arg0, s32 arg1) {
 #pragma global_optimizer reset
 
 void SlgRoot_Kill(SlgRoot *arg0) {
-    void fn_8019FEE4(SlgRoot *);
+    void SlgRoot_KillChildren(SlgRoot *);
     M2C_UNK HySystem_SetClearColor(const char *);
     extern const char lbl_803C4968[];
 
-    fn_8019FEE4(arg0);
-    fn_8019AD44();
+    SlgRoot_KillChildren(arg0);
+    SlgFlag_Release();
     HySystem_SetClearColor(lbl_803C4968);
     arg0->f18 |= 0x80000000;
 }
 
-void fn_8019FEE4(SlgRoot *arg0) {
+void SlgRoot_KillChildren(SlgRoot *arg0) {
 extern void *lbl_8044AE00[];
 Obj80406E20V *p;
 Obj803DFE00V *owned;
@@ -272,11 +272,11 @@ if(p) { p->m800074F8(); arg0->f68=0; }
 owned=(Obj803DFE00V*)arg0->f78;
 if(owned) { delete owned; arg0->f78=0; }
 lbl_8044AE00[0]=0;
-fn_8019DB58();
+SlgMem_Release();
 }
 
 void SlgRoot_Phase1Pre(SlgRoot *arg0) {
-    M2C_UNK fn_8000FB90(M2C_UNK);
+    M2C_UNK GnkEnvSelect(M2C_UNK);
     M2C_UNK GnkEnvPush();
     void *MrsGetUnit(M2C_UNK);
     s32 fn_802065C0();
@@ -286,7 +286,7 @@ void SlgRoot_Phase1Pre(SlgRoot *arg0) {
     void *temp_r3;
 
     GnkEnvPush();
-    fn_8000FB90(1);
+    GnkEnvSelect(1);
     HyDbgPrint_Push();
     HyDbgPrint_SetSize(0xC);
     temp_r31 = (T_fn_801A0048_temp_r31 *)MrsGetUnit(0x1003);
@@ -311,7 +311,7 @@ typedef struct T801A010C_e {
     u32 f4;
 } T801A010C_e;
 void SlgRoot_Phase2Pre(SlgRoot *arg0) {
-M2C_UNK fn_8000FB90(s32);
+M2C_UNK GnkEnvSelect(s32);
 M2C_UNK GnkEnvPush(void);
 M2C_UNK HyDbgPrint_Push(void);
 M2C_UNK HyDbgPrint_SetSize(s32);
@@ -320,11 +320,11 @@ void *GnkTask_New(s32);
 M2C_UNK GnkTask_ctor2(void *,s32);
 void *SlgStartMenu_ctor(void *,s32,s32);
 void *SlgMain_ctor(void *,void *,void *);
-void *SlgBgm_ctor(void *arg0);
+void *SlgMovie_ctor(void *arg0);
 s32 state;
 T_Obj804061C0_68 *obj; void *sub; T_Obj804061C0_78 *child; T_Obj804061C0_68 *owner;
 u32 value;
-GnkEnvPush();fn_8000FB90(1);HyDbgPrint_Push();HyDbgPrint_SetSize(12);
+GnkEnvPush();GnkEnvSelect(1);HyDbgPrint_Push();HyDbgPrint_SetSize(12);
 state=arg0->f54;
 switch (state) {
 case -1:arg0->f54=-1;return;
@@ -343,7 +343,7 @@ obj=(T_Obj804061C0_68 *)GnkTask_New(0xBC);
 if(obj){sub=arg0;if(arg0)sub=(u8*)&arg0->f34;obj=(T_Obj804061C0_68 *)SlgMain_ctor(obj,arg0->f58,sub);}
 arg0->f5C=(T801A010C_e *)obj;
 obj=(T_Obj804061C0_68 *)GnkTask_New(0x5C);
-if(obj)obj=(T_Obj804061C0_68 *)(((void * (*)(void *, void *))SlgBgm_ctor)(obj,arg0));
+if(obj)obj=(T_Obj804061C0_68 *)(((void * (*)(void *, void *))SlgMovie_ctor)(obj,arg0));
 arg0->f64=obj;
 arg0->f54++;
 case 4:
@@ -375,8 +375,8 @@ void SlgRoot_Phase2Post(void) {
 }
 
 void SlgRoot_Phase3Pre(SlgRoot *arg0) {
-    s32 fn_8000F1B8();
-    M2C_UNK fn_8000FB90(M2C_UNK);
+    s32 GnkIsDebugMode();
+    M2C_UNK GnkEnvSelect(M2C_UNK);
     M2C_UNK GnkEnvPush();
     M2C_UNK HyDbgPrint_SetSize(M2C_UNK);
     M2C_UNK HyDbgPrint_Push();
@@ -388,11 +388,11 @@ void SlgRoot_Phase3Pre(SlgRoot *arg0) {
     u32 temp_r0;
 
     GnkEnvPush();
-    fn_8000FB90(1);
+    GnkEnvSelect(1);
     HyEnv_PushAttr(gHyCurrentEnv);
     HyDbgPrint_Push();
     HyDbgPrint_SetSize(0xC);
-    if ((fn_8000F1B8() != 0) && (arg0->f48 != 0)) {
+    if ((GnkIsDebugMode() != 0) && (arg0->f48 != 0)) {
         temp_r0 = arg0->f4C + 1;
         arg0->f4C = temp_r0;
         if (temp_r0 < 0x1E) {

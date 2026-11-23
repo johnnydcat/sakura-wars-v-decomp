@@ -36,7 +36,7 @@ extern void *AbkAction300_vtbl[16];
 
 extern S80362BB0 *gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -297,7 +297,7 @@ void AbkAction300_CalcPost(void *arg0)
   }
 }
 
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
+/* MrsDebugScene_SInit is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E6F78-0x803E6FB8 */
 void *AbkAction300_vtbl[16] = {

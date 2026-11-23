@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/GnuWipe.h"
 #include "cls/S80362BB0.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 s32 HyEnv_PopMatrix(void *);
@@ -34,7 +34,7 @@ static inline void TaskCall14(VTask *p) { p->v14(); }
 M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
 
-M2C_UNK fn_800179FC(s32, void *, ...);
+M2C_UNK GnkTagErrorf(s32, void *, ...);
 
 typedef struct Triple {
     s32 unk0;
@@ -51,10 +51,10 @@ extern u8 GnuMovie_vtbl[];
 M2C_UNK GnuWipe_ctor(GnuWipe *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     M2C_UNK GnkEnvPush();
-    M2C_UNK fn_8000FB90(s32);
+    M2C_UNK GnkEnvSelect(s32);
     M2C_UNK HyScreen_GetSize(s32, f32 *, f32 *);
-    M2C_UNK fn_8036ED10(s32, f32 *, f32 *);
-    M2C_UNK fn_8036ECD0(s32, f32 *, f32 *);
+    M2C_UNK HyScreen_GetViewportSize(s32, f32 *, f32 *);
+    M2C_UNK HyScreen_GetViewportPos(s32, f32 *, f32 *);
     void *GnkNew(s32);
     void *HyTexSurface_ctor2(void *, s32, s32, u32, s32, s32, s32);
     M2C_UNK GnkEnvPop();
@@ -73,11 +73,11 @@ M2C_UNK GnuWipe_ctor(GnuWipe *arg0, s32 arg1, s32 arg2, s32 arg3) {
     GnkTask_ctor2(arg0, arg1);
     arg0->f10 = GnuWipe_vtbl;
     GnkEnvPush();
-    fn_8000FB90(arg2);
+    GnkEnvSelect(arg2);
     var_r31 = gHyCurrentEnv->f28;
     HyScreen_GetSize(var_r31, &sp1C, &sp18);
-    fn_8036ED10(var_r31, &sp14, &sp10);
-    fn_8036ECD0(var_r31, &spC, &sp8);
+    HyScreen_GetViewportSize(var_r31, &sp14, &sp10);
+    HyScreen_GetViewportPos(var_r31, &spC, &sp8);
     obj = GnkNew(0x40);
     if (obj) obj = HyTexSurface_ctor2(obj, 0, 0, 0xF2000000, 0, 0, 0);
     arg0->f34 = (s32)obj;
@@ -141,19 +141,19 @@ void GnuWipe_Update(void) {
 }
 
 void GnuWipe_Phase3Pre(GnuWipe *arg0) {
-M2C_UNK GnkEnvPush(void); M2C_UNK GnkEnvPop(void); M2C_UNK fn_8000FB90(s32);
+M2C_UNK GnkEnvPush(void); M2C_UNK GnkEnvPop(void); M2C_UNK GnkEnvSelect(s32);
 M2C_UNK HyEnv_PushAttr(void *); M2C_UNK HyEnv_PopAttr(void *);
-M2C_UNK HyEnv_CommitAttr(void *); M2C_UNK fn_80362998(void *,s32);
+M2C_UNK HyEnv_CommitAttr(void *); M2C_UNK HyEnv_SetDrawTexture(void *,s32);
 M2C_UNK HyEnv_PushMatrix(void *); M2C_UNK fn_80362988(void *);
 M2C_UNK IzMtx_Identity(void);
-M2C_UNK fn_80362420(QuadVertex *,s32,s32,s32);
+M2C_UNK HyDrawTexPolysEx(QuadVertex *,s32,s32,s32);
 extern S80362BB0 *gHyCurrentEnv;
 QuadVertex v[4];
 u64 value;
 u64 saved;
 S80362BB0 *mgr;
 GnkEnvPush();
-fn_8000FB90(arg0->f6C);
+GnkEnvSelect(arg0->f6C);
 HyEnv_PushAttr(gHyCurrentEnv);
 mgr=gHyCurrentEnv;
 value=arg0->f70;
@@ -165,7 +165,7 @@ S80362BB0 *restore = (S80362BB0 *)gHyCurrentEnv;
 HyEnv_CommitAttr((void *)restore);
 restore->f120->f4D&=0xf8;
 }
-fn_80362998(gHyCurrentEnv,arg0->f34);
+HyEnv_SetDrawTexture(gHyCurrentEnv,arg0->f34);
 HyEnv_PushMatrix(gHyCurrentEnv);
 HyEnv_GetMatrix(gHyCurrentEnv);
 IzMtx_Identity();
@@ -176,7 +176,7 @@ QuadVertex_Set(&v[0],arg0->x0,arg0->y0,arg0->z,arg0->u0,arg0->v0,-1);
 QuadVertex_Set(&v[1],arg0->x0,arg0->y1,arg0->z,arg0->u0,arg0->v1,-1);
 QuadVertex_Set(&v[2],arg0->x1,arg0->y0,arg0->z,arg0->u1,arg0->v0,-1);
 QuadVertex_Set(&v[3],arg0->x1,arg0->y1,arg0->z,arg0->u1,arg0->v1,-1);
-fn_80362420(v,4,4,1);
+HyDrawTexPolysEx(v,4,4,1);
 }
 break;
 case 4: TaskCall14((VTask *)arg0); break;
@@ -203,7 +203,7 @@ s32 GnuWipe_SetVisible(GnuWipe *arg0, s32 arg1) {
 M2C_UNK GnuWipe_Start(GnuWipe *arg0) {
     VTask *self = (VTask *)arg0;
     if (arg0->phase != 0) {
-        fn_800179FC((s32) arg0, (char *)lbl_803B9758);
+        GnkTagErrorf((s32) arg0, (char *)lbl_803B9758);
         return 0;
     }
     arg0->phase = 1;
@@ -213,10 +213,10 @@ M2C_UNK GnuWipe_Start(GnuWipe *arg0) {
 }
 
 M2C_UNK GnuWipe_StartOut(GnuWipe *arg0) {
-    M2C_UNK fn_800179FC(s32, void *, ...);
+    M2C_UNK GnkTagErrorf(s32, void *, ...);
 
     if (arg0->phase != 2) {
-        fn_800179FC((s32) arg0, (void *)lbl_803B9758);
+        GnkTagErrorf((s32) arg0, (void *)lbl_803B9758);
         return 0;
     }
     arg0->visible = 1;
@@ -256,7 +256,7 @@ void fn_800BF59C(void) {
 }
 #pragma pop
 
-u32 fn_800BF5A0(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
+u32 GnuWipe_ScaleAlpha(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
     
     u32 var_r3;
 

@@ -1,14 +1,14 @@
 /* Functions from 0x800554BC to 0x800558BC, a part of text_80054184.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cls/AbkAction.h"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 extern void *AbkAction252_vtbl[16];
 
 s32 GnkNew(s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 f32 HySystem_GetScreenWidth(void);
 f32 HySystem_GetScreenHeight(void);
@@ -93,8 +93,8 @@ void *HyTexture_ctor2(void *,void *,s32);
 s32 HyTexture_IsReady(void *);
 void OSSleepTicks(u64);
 void fn_8005583C(AbkAction252 *);
-void fn_8036AFA8(void *,u32,void *,u32);
-M2C_UNK fn_8036AF20(s32,s32);
+void HyObject_SetTextureSlot(void *,u32,void *,u32);
+M2C_UNK HyObject_SetF44(s32,s32);
 void *obj;
 T_Obj803E69F8_28 *parent;
 void *slot;
@@ -117,8 +117,8 @@ arg0->f28->f38=0;
 } else if(parent->f20) {
 raw=*arg0->f2C;
 if((s32)ABDA_SWAP32(raw)>=0)
-fn_8036AFA8(parent->f20,ABDA_SWAP32(raw),arg0->f30,0);
-else fn_8036AF20((s32)parent->f20,(s32)arg0->f30);
+HyObject_SetTextureSlot(parent->f20,ABDA_SWAP32(raw),arg0->f30,0);
+else HyObject_SetF44((s32)parent->f20,(s32)arg0->f30);
 }
 arg0->f28->f58|=8;
 return;
@@ -178,7 +178,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
+/* MrsDebugScene_SInit is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E69F8-0x803E6A38 */
 void *AbkAction252_vtbl[16] = {

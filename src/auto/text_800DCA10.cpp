@@ -1,11 +1,11 @@
 /* Functions from 0x800DCA10 to 0x800DCE94, a part of text_800DA24C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cls/GnkTask.h"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* SysLogo: vtable SysLogo_vtbl (auto/text_800DCA10.c); ctor/dtor SysLogo_ctor, SysLogo_dtor; alloc size 0x4C; base Obj803DFE00 */
+/* SysLogo: vtable SysLogo_vtbl (auto/text_800DCA10.c); ctor/dtor SysLogo_ctor, SysLogo_dtor; alloc size 0x4C; base GnkTask */
 typedef struct SysLogo {
     s32 f0;
     u32 f4;
@@ -21,7 +21,7 @@ typedef struct SysLogo {
     u8 p2C[0x8];
     s32 f34;
     s32 f38;
-    struct Obj803DFCB0 * f3C;
+    struct GnkPadClient * f3C;
     Obj803DFE00V *f40;
     struct VEntry *f44;
     s32 f48;
@@ -77,17 +77,17 @@ void *SysLogo_ctor(SysLogo *arg0, s32 arg1) {
     void *GnkPadClient_ctor(void *, s32);
     extern u32 SysLogo_vtbl[14];
 
-    Obj803DFCB0 *temp_r3;
-    Obj803DFCB0 *var_r5;
+    GnkPadClient *temp_r3;
+    GnkPadClient *var_r5;
 
     GnkTask_ctor2(arg0, arg1);
     arg0->f10 = SysLogo_vtbl;
     arg0->f34 = 0;
     arg0->f38 = 0;
-    temp_r3 = (Obj803DFCB0 *)GnkNew(0x218);
+    temp_r3 = (GnkPadClient *)GnkNew(0x218);
     var_r5 = temp_r3;
     if (temp_r3 != NULL) {
-        var_r5 = (Obj803DFCB0 *)GnkPadClient_ctor(temp_r3, 0);
+        var_r5 = (GnkPadClient *)GnkPadClient_ctor(temp_r3, 0);
     }
     arg0->f3C = var_r5;
     arg0->f40 = 0;
@@ -129,7 +129,7 @@ extern void IzTask_Phase4Post();
 
 void SysLogo_Phase2Pre(SysLogo *arg0) {
 void *GnkTask_New(s32);
-s32 fn_8001B544(s32);
+s32 AbkPlayer_IsFinished(s32);
 Obj803DFE00V *p;
 if(lbl_8056FEE8 && (arg0->f3C->f50&0x41000)) arg0->f48=1;
 switch(((u32)arg0->f34)) {
@@ -169,7 +169,7 @@ arg0->f44->v06(1);
 arg0->f34=10;
 break;
 }
-if(!fn_8001B544((s32)arg0->f44)) break;
+if(!AbkPlayer_IsFinished((s32)arg0->f44)) break;
 arg0->f44->v03(2,1);
 arg0->f34=8;
 arg0->f38=30;
@@ -180,7 +180,7 @@ arg0->f44->v06(2);
 arg0->f34=10;
 break;
 }
-if(!fn_8001B544((s32)arg0->f44)) break;
+if(!AbkPlayer_IsFinished((s32)arg0->f44)) break;
 arg0->f44->v03(8,1);
 arg0->f34=9;
 arg0->f38=30;
@@ -191,10 +191,10 @@ arg0->f44->v06(8);
 arg0->f34=10;
 break;
 }
-if(!fn_8001B544((s32)arg0->f44)) break;
+if(!AbkPlayer_IsFinished((s32)arg0->f44)) break;
 arg0->f34=10;
 case 10:
-if(!fn_8001B544((s32)arg0->f44)) break;
+if(!AbkPlayer_IsFinished((s32)arg0->f44)) break;
 arg0->f4&=0x7fffffff;
 if(arg0->f48) arg0->f4|=0x04000000;
 lbl_8056FEE8=1;

@@ -1,6 +1,6 @@
 /* Functions from 0x80140C68 to 0x80141A98, cut from text_80140A2C.c: an original source file of their own (they follow the end of the previous file's compiler-generated tail). */
 #include "common.h"
-#include "cls/Obj803EC3F8.h"
+#include "cls/GnuMdlInfo.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_GetTableEntry_80140C68_80140C68: first parameter of GetTableEntry_80140C68 */
 #define S_GetTableEntry_80140C68_80140C68_MEMBERS \
@@ -11,7 +11,7 @@ typedef struct S_GetTableEntry_80140C68_80140C68 { S_GetTableEntry_80140C68_8014
 /* S_SelValue8013AC4C_80140C68: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_80140C68_MEMBERS \
     u8 p0[0x21C]; \
-    struct Obj803EC3F8 *f21C;
+    struct GnuMdlInfo *f21C;
 typedef struct S_SelValue8013AC4C_80140C68 { S_SelValue8013AC4C_80140C68_MEMBERS } S_SelValue8013AC4C_80140C68;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80140C68_entry T_fn_80140C68_entry;
@@ -19,15 +19,15 @@ typedef struct T_fn_80140C68_entry T_fn_80140C68_entry;
     u8 p0[0x1C]; \
     s32 f1C;
 struct T_fn_80140C68_entry { T_fn_80140C68_entry_MEMBERS };
-M2C_UNK fn_801C19C8(void *, s32);
+M2C_UNK SlgUnit_Vibrate(void *, s32);
 
 extern s32 gSlgWork;
 
-M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
 
 void fn_801BFED8(void *, s16);
 
-u32 fn_801B2D10(void *, s32);
+u32 SlgUnit_RemapResId(void *, s32);
 
 void *GnkTask_New(s32);
 
@@ -121,7 +121,7 @@ const s32 lbl_803BCA40[];
 
 void SlgUnitYubirobo_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
+M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
 void SlgUnitTn2_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
@@ -208,12 +208,12 @@ void SlgUnitThundercloud_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma push
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80140C68 *owner, s32 id, s32 variant) {
-    Obj803EC3F8_entry *entry;
+    GnuMdlInfo_entry *entry;
     u32 index;
-    Obj803EC3F8 *table;
+    GnuMdlInfo *table;
 
     if (owner->f21C == NULL) return 0;
-    index = fn_801B2D10(owner, id);
+    index = SlgUnit_RemapResId(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
     else entry = &table->f1C[index];

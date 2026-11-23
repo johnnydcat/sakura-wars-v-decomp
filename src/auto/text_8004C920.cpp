@@ -1,6 +1,6 @@
 /* Functions from 0x8004C920 to 0x8004D0E8, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cpp/Obj803E5180.hpp"
+#include "cpp/AbkAction.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -77,7 +77,7 @@ struct T_8004C920_3 { T_8004C920_3_MEMBERS };
 struct T_8004C920_4 { T_8004C920_4_MEMBERS };
 extern void *AbkAction708_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -128,7 +128,7 @@ void fn_80022E60(void *arg0);
 
 s32 fn_80022E70(void *arg0);
 
-f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
+f32 AbkCalcEase(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
 void AbkAction_AddParam(void);
 
@@ -137,7 +137,7 @@ void AbkAction_AddParam(void);
 M2C_UNK AbkAction708_ctor(AbkAction708 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  void *AbkAction_ctor(void *, void *, s32, s32);
  void fn_80022E60(void *);
- M2C_UNK fn_8004CF88(AbkAction708 *);
+ M2C_UNK AbkAction708_LoadKey(AbkAction708 *);
 
  u32 x;
  u32 **p;
@@ -154,7 +154,7 @@ M2C_UNK AbkAction708_ctor(AbkAction708 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
  arg0->f40=0;
  arg0->f4C=0.0f;
  arg0->f44_s=0;
- fn_8004CF88(arg0);
+ AbkAction708_LoadKey(arg0);
  return (M2C_UNK) arg0;
 }
 
@@ -223,8 +223,8 @@ void AbkAction708_CalcEnter(AbkAction708 *arg0) {
 }
 
 void AbkAction708_CalcUpdate(AbkAction708 *arg0, f32 farg0) {
-    f32 fn_800232F0(void *, s32, s32, f32, f32, f32);
-    s32 fn_8004CF88(AbkAction708 *);
+    f32 AbkCalcEase(void *, s32, s32, f32, f32, f32);
+    s32 AbkAction708_LoadKey(AbkAction708 *);
     
     u32 u0; f32 v0;
     u32 u1; f32 v1;
@@ -252,7 +252,7 @@ void AbkAction708_CalcUpdate(AbkAction708 *arg0, f32 farg0) {
         } else {
             arg0->f40++;
         }
-        changed |= fn_8004CF88(arg0);
+        changed |= AbkAction708_LoadKey(arg0);
         if (start == arg0->f40 && changed == 0) {
             arg0->f0 |= 0x40000000;
             return;
@@ -273,7 +273,7 @@ void AbkAction708_CalcUpdate(AbkAction708 *arg0, f32 farg0) {
     v2 = rawf; index = __lwbrx(&v2, 0); u2 = index; duration = *(f32 *)&u2;
     v1 = rawf; u1 = __lwbrx(&v1, 0);
     raw = (arg0->f44)->f4;
-    r = fn_800232F0(arg0, SwapU32_80048E44(raw), SwapU32_80048E44(mode), *(f32 *)&u1 - remain, duration, curve);
+    r = AbkCalcEase(arg0, SwapU32_80048E44(raw), SwapU32_80048E44(mode), *(f32 *)&u1 - remain, duration, curve);
     arg0->f34 = r * (arg0->f3C - arg0->f38) + arg0->f38;
 }
 
@@ -314,7 +314,7 @@ void AbkAction708_CalcPost(AbkAction708 *arg0) {
     }
 }
 
-s32 fn_8004CF88(AbkAction708 *arg0) {
+s32 AbkAction708_LoadKey(AbkAction708 *arg0) {
     
     S8004C920_p_f4 *list;
 
@@ -333,7 +333,7 @@ s32 fn_8004CF88(AbkAction708 *arg0) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void AbkAction708_OnMessage(AbkAction708 *arg0,s32 arg1,s32 arg2) {
-s32 fn_8004CF88(AbkAction708 *);
+s32 AbkAction708_LoadKey(AbkAction708 *);
 u32 count, raw;
 if(arg1==0) goto first; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg1==1) goto second;
@@ -345,7 +345,7 @@ count=*((u32 *)arg0->f2C->f4);
 if(ABDA_SWAP32(raw)<ABDA_SWAP32(count)) {
 arg0->f3C=arg0->f34;
 arg0->f40=ABDA_SWAP32(raw);
-fn_8004CF88(arg0);
+AbkAction708_LoadKey(arg0);
 }
 }
 goto done;
@@ -355,7 +355,7 @@ count=*((u32 *)arg0->f2C->f4);
 if((u32)arg2<ABDA_SWAP32(count)) {
 arg0->f40=arg2;
 arg0->f3C=arg0->f34;
-fn_8004CF88(arg0);
+AbkAction708_LoadKey(arg0);
 }
 }
 done:

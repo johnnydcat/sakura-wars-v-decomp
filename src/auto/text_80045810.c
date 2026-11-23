@@ -56,7 +56,7 @@ s32 IzFtoU();
 
 s32 IzFtoI(f32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -110,7 +110,7 @@ f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
 void AbkAction_AddParam(void);
 
-f32 fn_800233F0(s32 arg0);
+f32 AbkGetRandom(s32 arg0);
 
 M2C_UNK AbkAction24_ctor(AbkAction24 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
@@ -151,9 +151,9 @@ s32 AbkAction24_GetType(void) {
 }
 
 void AbkAction24_CalcEnter(AbkAction24 *arg0) {
-void fn_80045B3C(AbkAction24 *); f32 AbkAction_GetTime(void *,u32); s32 IzFtoI(f32);
+void AbkAction24_LoadKey(AbkAction24 *); f32 AbkAction_GetTime(void *,u32); s32 IzFtoI(f32);
 f32 t; s32 y; s32 z; u32 raw;
-fn_80045B3C(arg0);
+AbkAction24_LoadKey(arg0);
 raw=arg0->f2C->f1C;
 t=AbkAction_GetTime(arg0,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
 z=IzFtoI(lbl_80571380[0]*(arg0->f48*t));
@@ -165,7 +165,7 @@ arg0->f0|=0x10000000;
 }
 
 void AbkAction24_CalcUpdate(AbkAction24 *arg0, f32 farg0) {
-    void fn_80045B3C(AbkAction24 *);
+    void AbkAction24_LoadKey(AbkAction24 *);
     s32 IzFtoI(f32);
     u32 raw;
     u32 flags;
@@ -174,7 +174,7 @@ void AbkAction24_CalcUpdate(AbkAction24 *arg0, f32 farg0) {
     if (flags & 1) {
         raw = arg0->f2C->f18;
         if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 3 && lbl_80571384[0] != farg0) {
-            fn_80045B3C(arg0);
+            AbkAction24_LoadKey(arg0);
         }
         arg0->f30 = arg0->f30 + IzFtoI(lbl_80571380[0] * (arg0->f40 * farg0));
         arg0->f34 = arg0->f34 + IzFtoI(lbl_80571380[0] * (arg0->f44 * farg0));
@@ -199,10 +199,10 @@ void AbkAction24_CalcPost(AbkAction24 *arg0, s32 arg1) {
     }
 }
 
-void fn_80045B3C(AbkAction24 *arg0);
-void fn_80045B3C(AbkAction24 *arg0) {
+void AbkAction24_LoadKey(AbkAction24 *arg0);
+void AbkAction24_LoadKey(AbkAction24 *arg0) {
     s32 IzFtoU();
-    f32 fn_80045CC8(AbkAction24 *, s32, f32, f32);
+    f32 AbkAction24_RandRange(AbkAction24 *, s32, f32, f32);
     T_fn_80045B3C_obj *obj;
     T_fn_80045B3C_other *other;
     u32 raw;
@@ -229,12 +229,12 @@ void fn_80045B3C(AbkAction24 *arg0) {
         off = converted + base;
         break;
     }
-    SetVec4_80031B38((AbkAction24 *)&arg0->f40, fn_80045CC8(arg0, off, SwapF32p_8004747C(&arg0->f2C->f0), SwapF32p_8004747C(&arg0->f2C->fC)), fn_80045CC8(arg0, off + 1, SwapF32p_8004747C(&arg0->f2C->f4), SwapF32p_8004747C(&arg0->f2C->f10)), fn_80045CC8(arg0, off + 2, SwapF32p_8004747C(&arg0->f2C->f8), SwapF32p_8004747C(&arg0->f2C->f14)), lbl_80571388[0]);
+    SetVec4_80031B38((AbkAction24 *)&arg0->f40, AbkAction24_RandRange(arg0, off, SwapF32p_8004747C(&arg0->f2C->f0), SwapF32p_8004747C(&arg0->f2C->fC)), AbkAction24_RandRange(arg0, off + 1, SwapF32p_8004747C(&arg0->f2C->f4), SwapF32p_8004747C(&arg0->f2C->f10)), AbkAction24_RandRange(arg0, off + 2, SwapF32p_8004747C(&arg0->f2C->f8), SwapF32p_8004747C(&arg0->f2C->f14)), lbl_80571388[0]);
 }
 
-f32 fn_80045CC8(AbkAction24 *arg0, s32 arg1, f32 farg0, f32 farg1);
-f32 fn_80045CC8(AbkAction24 *arg0, s32 arg1, f32 farg0, f32 farg1) {
-    f32 fn_800233F0(s32);
+f32 AbkAction24_RandRange(AbkAction24 *arg0, s32 arg1, f32 farg0, f32 farg1);
+f32 AbkAction24_RandRange(AbkAction24 *arg0, s32 arg1, f32 farg0, f32 farg1) {
+    f32 AbkGetRandom(s32);
     f32 IzFRand(f32);
     T_fn_80045CC8_obj *obj;
     u32 raw;
@@ -248,7 +248,7 @@ f32 fn_80045CC8(AbkAction24 *arg0, s32 arg1, f32 farg0, f32 farg1) {
     switch (type) {
     case 0:
     case 1:
-        return farg0 + diff * fn_800233F0(arg1);
+        return farg0 + diff * AbkGetRandom(arg1);
     case 2:
     case 3:
         return farg0 + IzFRand(diff);

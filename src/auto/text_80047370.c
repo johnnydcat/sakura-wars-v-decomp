@@ -36,7 +36,7 @@ void IzVec_Scale(void*,void*,f32);
 
 s32 IzFtoI(f32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 f32 IzSinIdx(s32);
 

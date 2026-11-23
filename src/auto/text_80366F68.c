@@ -316,21 +316,21 @@ void HyDebugViewer_SetEnable(s32 arg0) {
     }
 }
 
-void fn_80367774(s32 arg0) {
+void HyDebugViewer_SetPage(s32 arg0) {
     extern HyDebugViewer *gHyDebugViewer;
     if ((gHyDebugViewer != NULL) && !(gHyDebugViewer->f4 & 0x40000000)) {
         gHyDebugViewer->f204 = arg0;
     }
 }
 
-void fn_80367794(s32 arg0) {
+void HyDebugViewer_SetTextColor(s32 arg0) {
     extern HyDebugViewer *gHyDebugViewer;
     if ((gHyDebugViewer != NULL) && !(gHyDebugViewer->f4 & 0x40000000)) {
         gHyDebugViewer->f208 = arg0;
     }
 }
 
-void fn_803677B4(s32 arg0) {
+void HyDebugViewer_SetBgColor(s32 arg0) {
     extern HyDebugViewer *gHyDebugViewer;
     if ((gHyDebugViewer != NULL) && !(gHyDebugViewer->f4 & 0x40000000)) {
         gHyDebugViewer->f20C = arg0;
@@ -345,7 +345,7 @@ void HyDebugViewer_DrawRect(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
 
 void HyDebugViewer_DrawRectScaled(s32 arg0,s32 arg1,s32 arg2,u32 arg3,u32 arg4,s32 arg5,f32 farg0,f32 farg1) {
  typedef struct Vertex {f32 x,y,z; s32 color;} Vertex;
- M2C_UNK fn_80362410(void *,s32,s32);
+ M2C_UNK HyDrawColorPoly(void *,s32,s32);
  Vertex v[4]; f32 z,y1,x1;
  v[0].x=arg0; v[0].y=arg1;
  x1=v[0].x+arg3*farg0; y1=v[0].y+arg4*farg1; z=arg2;
@@ -354,7 +354,7 @@ void HyDebugViewer_DrawRectScaled(s32 arg0,s32 arg1,s32 arg2,u32 arg3,u32 arg4,s
  v[1].x=v[0].x; v[2].x=x1; v[1].y=y1; v[2].y=v[0].y;
  v[3].z=z; v[2].z=z; v[1].z=z; v[0].z=z;
  v[3].color=arg5; v[2].color=arg5; v[1].color=arg5; v[0].color=arg5;
- fn_80362410(v,4,1);
+ HyDrawColorPoly(v,4,1);
 }
 
 /* .rodata: name tables (ROM order) */
@@ -590,18 +590,18 @@ s32 HyDebugViewer_GetTextureInfo(void *arg0, s32 *arg1, s32 arg2) {
 
 #pragma global_optimizer off /* needed for the target's code (pmin-verified) */
 s32 HyDebugViewer_ReadStick(HyDebugViewer *arg0) {
-s16 fn_8037F754(s32);
-s32 fn_8037F8BC(void*,M2C_UNK);
+s16 IzPadClient_GetAxis(s32);
+s32 IzPadClient_HasAxis(void*,M2C_UNK);
 s16 axis;
-if(fn_8037F8BC(arg0->f1F4,1)) {
-axis=((s16(*)(void*,s32))fn_8037F754)(arg0->f1F4,1);
+if(IzPadClient_HasAxis(arg0->f1F4,1)) {
+axis=((s16(*)(void*,s32))IzPadClient_GetAxis)(arg0->f1F4,1);
 if(axis>96) arg0->f1FC+=6;
 else if(axis<=96 && axis>64) arg0->f1FC+=1;
 else if(axis<=-64 && axis>-96) arg0->f1FC-=1;
 else if(axis<=-96 && axis>=-128) arg0->f1FC-=6;
 }
-if(fn_8037F8BC(arg0->f1F4,0)) {
-axis=((s16(*)(void*,s32))fn_8037F754)(arg0->f1F4,0);
+if(IzPadClient_HasAxis(arg0->f1F4,0)) {
+axis=((s16(*)(void*,s32))IzPadClient_GetAxis)(arg0->f1F4,0);
 if(axis>96) arg0->f200-=6;
 else if(axis<=96 && axis>64) arg0->f200-=1;
 else if(axis<=-64 && axis>-96) arg0->f200+=1;
@@ -876,8 +876,8 @@ void HyDebugViewer_DrawTexture(HyDebugViewer *arg0,s32 arg1,s32 arg2,s32 arg3,s3
  f32 IzUtoF(u32);
  f32 IzItoF(s32);
  void HyEnv_CommitAttr(void*);
- void fn_803629C0(void*,s32);
- void fn_80362428(void*,s32,s32);
+ void HyEnv_LoadTextureUnit(void*,s32);
+ void HyDrawTexPoly(void*,s32,s32);
  
  TexturedQuadVertex v[4];
  f32 width,height;
@@ -913,8 +913,8 @@ void HyDebugViewer_DrawTexture(HyDebugViewer *arg0,s32 arg1,s32 arg2,s32 arg3,s3
  state=arg0->f120;
  state->f4D&=0xF8;
  state->f4D_b.mode=flags;
- fn_803629C0(arg0,arg5->f24);
- fn_80362428(v,4,arg0->f21C);
+ HyEnv_LoadTextureUnit(arg0,arg5->f24);
+ HyDrawTexPoly(v,4,arg0->f21C);
  HyEnv_CommitAttr(arg0);
  arg0->f120->f4C=savedMode;
  HyEnv_CommitAttr(arg0);
@@ -1000,12 +1000,12 @@ s32 HyLight_InitSystem(void) {
 }
 
 void *HyLight_dtor(HyBase *arg0, s32 arg1);
-void fn_80369898(void);
-void fn_8036989C(void);
+void HyLight_Slot0C(void);
+void HyLight_Slot10(void);
 void HyBase_Release();
 void HyBase_GetType();
 void HyBase_GetSubType();
-void *HyLight_vtbl[8] = { 0, 0, (void *)HyLight_dtor, (void *)fn_80369898, (void *)fn_8036989C, (void *)HyBase_Release, (void *)HyBase_GetType, (void *)HyBase_GetSubType };
+void *HyLight_vtbl[8] = { 0, 0, (void *)HyLight_dtor, (void *)HyLight_Slot0C, (void *)HyLight_Slot10, (void *)HyBase_Release, (void *)HyBase_GetType, (void *)HyBase_GetSubType };
 
 s32 HyLight_ExitSystem(void) {
     return 1;
@@ -1033,8 +1033,8 @@ void *HyLight_ctor(HyLight *arg0) {
 void *HyLight_ctor2(HyLight *arg0, s32 arg1, s32 arg2) {
     M2C_UNK HyBase_ctor(void *, s32);
     void HyLight_Init(void *, u8 *);
-    s32 fn_80387FCC(void *, s32);
-    s32 fn_80388290(void *);
+    s32 HyLightData_LoadChunk(void *, s32);
+    s32 HyLightData_GetType(void *);
     void HyLight_SetType(void *, s32);
     M2C_UNK HyError(s32, s32);
     s32 state;
@@ -1045,12 +1045,12 @@ void *HyLight_ctor2(HyLight *arg0, s32 arg1, s32 arg2) {
     if (((s32)arg0->f4) & 0x40000000) {
         return arg0;
     }
-    if (fn_80387FCC(&arg0->f3C, arg0->f20) == 0) {
+    if (HyLightData_LoadChunk(&arg0->f3C, arg0->f20) == 0) {
         arg0->f4 |= 0x40000000;
         HyError(3, 0x4D);
         return arg0;
     }
-    state = fn_80388290(&arg0->f3C);
+    state = HyLightData_GetType(&arg0->f3C);
     if (state == 3) {
         HyLight_SetType(arg0, 2);
     } else if (state == 4) {
@@ -1065,14 +1065,14 @@ void *HyLight_ctor2(HyLight *arg0, s32 arg1, s32 arg2) {
 }
 #pragma global_optimizer reset
 void *HyLight_dtor(HyBase *arg0, s32 arg1) {
-    M2C_UNK fn_803880F0(void *);
+    M2C_UNK HyLightData_Release(void *);
     M2C_UNK HyBase_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
         arg0->f10 = (u8 *)HyLight_vtbl;
         if (((s32)arg0->f4) & 0x20000000) {
-            fn_803880F0(&arg0->f3C);
+            HyLightData_Release(&arg0->f3C);
         }
         HyBase_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -1082,11 +1082,11 @@ void *HyLight_dtor(HyBase *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80369898(void) {
+void HyLight_Slot0C(void) {
 
 }
 
-void fn_8036989C(void) {
+void HyLight_Slot10(void) {
 
 }
 

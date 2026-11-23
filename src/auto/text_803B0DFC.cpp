@@ -1,9 +1,9 @@
 /* Functions from 0x803B0DFC to 0x803B1DF0, a part of text_803B0BC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 #include "cls/MlSfdBase.h"
 #include "cls/S8037D48C.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -23,7 +23,7 @@ typedef struct T803B18B8_node {
     u8 p0[0x4]; \
     T803B18B8_node *f4;
 typedef struct S803B1594 { S803B1594_MEMBERS } S803B1594;
-/* MlSfdSystem: vtable MlSfdSystem_vtbl (auto/text_803B0DFC.c); ctor/dtor MlSfdSystem_ctor, MlSfdSystem_dtor; alloc size 0x5C; base Obj803DF4E0 */
+/* MlSfdSystem: vtable MlSfdSystem_vtbl (auto/text_803B0DFC.c); ctor/dtor MlSfdSystem_ctor, MlSfdSystem_dtor; alloc size 0x5C; base IzBase */
 typedef struct MlSfdSystem {
     s32 f0;
     u32 f4;
@@ -65,8 +65,8 @@ typedef struct MlSfdSystem {
     u8 p14[0x14C]; \
     s32 f160;
 struct Obj8043A098_f0 { Obj8043A098_f0_MEMBERS };
-/* Obj8043A098: vtable MlSfdWork_vtbl (auto/text_803B0DFC.c); ctor/dtor MlSfdWork_ctor, fn_803B14DC */
-typedef struct Obj8043A098 {
+/* MlSfdWork: vtable MlSfdWork_vtbl (auto/text_803B0DFC.c); ctor/dtor MlSfdWork_ctor, MlSfdWork_dtor */
+typedef struct MlSfdWork {
     struct Obj8043A098_f0 *f0;
     struct Obj8043A098_f4 *f4;
     struct Obj8043A098_f8 *f8;
@@ -74,7 +74,7 @@ typedef struct Obj8043A098 {
     void *f10;
     u8 p14[0x4];
     struct Obj8043A098_f0 f18; /* the embedded heap f0 points to */
-} Obj8043A098;
+} MlSfdWork;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj8043A098_f0 Obj8043A098_f0;
 typedef struct Obj8043A098_f4 Obj8043A098_f4;
@@ -251,19 +251,19 @@ u32 MlSfdBase_TickTtl(void *arg0);
 
 void MlSfdBase_SetId(void *arg0, s32 arg1);
 
-void fn_803B0D7C(void *arg0);
+void MlSfdPlayer_FreeThunk(void *arg0);
 
-s32 fn_803B0D90(void *arg0, u32 arg1, u32 arg2);
+s32 MlSfdPlayer_AllocThunk(void *arg0, u32 arg1, u32 arg2);
 
-s32 fn_803B0DA4(u8 *arg0, u32 arg1);
+s32 MlSfdPlayer_CanReleaseThunk(u8 *arg0, u32 arg1);
 
-void fn_803B0DFC(s32 arg0) {
-    extern s32 lbl_80570C34;
-    lbl_80570C34 = arg0;
+void MlSfdSetWorkArea(s32 arg0) {
+    extern s32 gMlSfdWorkArea;
+    gMlSfdWorkArea = arg0;
 }
-s32 fn_803B0E04(void) {
-    extern s32 lbl_80570C34;
-    return lbl_80570C34;
+s32 MlSfdGetWorkArea(void) {
+    extern s32 gMlSfdWorkArea;
+    return gMlSfdWorkArea;
 }
 
 s32 MlSfdSystem_Create(s32 arg0, f32 farg0) {
@@ -339,7 +339,7 @@ s32 MlSfdSystem_IsBusy(void) {
 }
 
 void *MlSfdSystem_ctor(MlSfdSystem *arg0, s32 arg1, f32 arg2) {
-    u32 fn_8037EF34(u32);
+    u32 IzFourCC(u32);
     M2C_UNK IzMemSet(void *, M2C_UNK, M2C_UNK);
     M2C_UNK mwPlyInitSfdFx(void *);
     M2C_UNK fn_80253774(s32);
@@ -361,7 +361,7 @@ void *MlSfdSystem_ctor(MlSfdSystem *arg0, s32 arg1, f32 arg2) {
     arg0->f8 = 0;
     arg0->fC = 0;
     arg0->f10 = ((u8 *)MlSfdSystem_vtbl);
-    x = fn_8037EF34(0x53464453);
+    x = IzFourCC(0x53464453);
     arg0->f0 = (s32)(((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
     arg0->f14 = (void *)0x10;
     IzMemSet(&arg0->f18, 0, 0x40);
@@ -529,10 +529,10 @@ s32 MlSfdSystem_HasObjects(MlSfdSystem *arg0) {
     return 0;
 }
 
-void *MlSfdWork_ctor(Obj8043A098 *arg0, s32 arg1) {
+void *MlSfdWork_ctor(MlSfdWork *arg0, s32 arg1) {
     extern void *MlSfdWork_vtbl[18];
     M2C_UNK MlSfdControl_ctor(void *);
-    u32 fn_8037EF34(u32);
+    u32 IzFourCC(u32);
     u32 x;
 
     if (arg1 != 0) {
@@ -542,7 +542,7 @@ void *MlSfdWork_ctor(Obj8043A098 *arg0, s32 arg1) {
     arg0->f10 = MlSfdWork_vtbl;
     arg0->f0->f10 = &MlSfdWork_vtbl[6];
     arg0->f0->f160 = (u8 *)&arg0->f18 - (u8 *)arg0->f0;
-    x = fn_8037EF34(0x53464457);
+    x = IzFourCC(0x53464457);
     arg0->f0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     arg0->f4 = 0;
     arg0->f8 = 0;
@@ -550,13 +550,13 @@ void *MlSfdWork_ctor(Obj8043A098 *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_803B14DC(Obj8043A098 *arg0, s32 arg1) {
+void *MlSfdWork_dtor(MlSfdWork *arg0, s32 arg1) {
     extern void *MlSfdWork_vtbl[18];
     extern const u32 lbl_803DBFA8[154];
     M2C_UNK GnkDelete(void *);
     M2C_UNK IzWarning(const char *, ...);
-    M2C_UNK MlSfdWork_UnregistHeaps(Obj8043A098 *);
-    M2C_UNK MlSfdWork_UnregistMemories(Obj8043A098 *);
+    M2C_UNK MlSfdWork_UnregistHeaps(MlSfdWork *);
+    M2C_UNK MlSfdWork_UnregistMemories(MlSfdWork *);
     M2C_UNK MlSfdControl_dtor(void *, s32);
 
     if (arg0 != NULL) {
@@ -670,18 +670,18 @@ block_26:
     return 1;
 }
 
-s32 MlSfdWork_UnregistHeaps(Obj8043A098 *arg0);
+s32 MlSfdWork_UnregistHeaps(MlSfdWork *arg0);
 
-s32 MlSfdWork_UnregistHeaps(Obj8043A098 *arg0) {
+s32 MlSfdWork_UnregistHeaps(MlSfdWork *arg0) {
     M2C_UNK IzFree(void *, M2C_UNK);
-    s32 fn_803B1D20(Obj8043A098 *, void **);
+    s32 MlSfdWork_UnregistHeap(MlSfdWork *, void **);
     extern const u32 lbl_803DBFA8[154];
     Obj8043A098_f4 *p;
     Obj8043A098_f4 *next;
 
     p = arg0->f4;
     while (p != NULL) {
-        if (fn_803B1D20(arg0, (void **)p) != 0) {
+        if (MlSfdWork_UnregistHeap(arg0, (void **)p) != 0) {
             IzWarning((const char *) lbl_803DBFA8 + 0x22);
             return 0;
         }
@@ -695,18 +695,18 @@ s32 MlSfdWork_UnregistHeaps(Obj8043A098 *arg0) {
     return 1;
 }
 
-s32 MlSfdWork_UnregistMemories(Obj8043A098 *arg0);
+s32 MlSfdWork_UnregistMemories(MlSfdWork *arg0);
 
-s32 MlSfdWork_UnregistMemories(Obj8043A098 *arg0) {
+s32 MlSfdWork_UnregistMemories(MlSfdWork *arg0) {
     M2C_UNK IzFree(void *, M2C_UNK);
-    s32 fn_803B1D98(Obj8043A098 *, Obj8043A098_f8 *);
+    s32 MlSfdWork_UnregistMemory(MlSfdWork *, Obj8043A098_f8 *);
     extern const u32 lbl_803DBFA8[154];
     Obj8043A098_f8 *p;
     Obj8043A098_f8 *next;
 
     p = arg0->f8;
     while (p != NULL) {
-        if (fn_803B1D98(arg0, p) != 0) {
+        if (MlSfdWork_UnregistMemory(arg0, p) != 0) {
             IzWarning((const char *) lbl_803DBFA8 + 0x42);
             return 0;
         }
@@ -720,7 +720,7 @@ s32 MlSfdWork_UnregistMemories(Obj8043A098 *arg0) {
     return 1;
 }
 
-s32 fn_803B18B8(T_fn_803B18B8_arg0 *arg0,u32 arg1,u32 arg2){
+s32 MlSfdWork_Alloc(T_fn_803B18B8_arg0 *arg0,u32 arg1,u32 arg2){
  void *IzMalloc(s32,s32);
  M2C_UNK IzMemSet(void*,s32,s32);
  u32 IzHeap_GetAlign(s32,s32);
@@ -773,7 +773,7 @@ s32 fn_803B18B8(T_fn_803B18B8_arg0 *arg0,u32 arg1,u32 arg2){
  return 0;
 }
 
-void fn_803B1B38(T_fn_803B1B38_arg0 *arg0,u32 arg1) {
+void MlSfdWork_Free(T_fn_803B1B38_arg0 *arg0,u32 arg1) {
 extern const u32 lbl_803DBFA8[154];
 M2C_UNK IzHeap_Free(s32,s32,s32);
 s32 IzHeap_GetSize(void *,M2C_UNK);
@@ -816,7 +816,7 @@ else prev->f14=node->f14;
 IzFree(node,0);
 }
 
-s32 fn_803B1CC8(T_fn_803B1CC8_arg0 *arg0, u32 arg1) {
+s32 MlSfdWork_CanRelease(T_fn_803B1CC8_arg0 *arg0, u32 arg1) {
     T_fn_803B1CC8_arg0_f4 *node;
     T_fn_803B1CC8_arg0_f8 *node2;
 
@@ -833,9 +833,9 @@ s32 fn_803B1CC8(T_fn_803B1CC8_arg0 *arg0, u32 arg1) {
     return 1;
 }
 
-s32 fn_803B1D20(Obj8043A098 *arg0, void **arg1);
+s32 MlSfdWork_UnregistHeap(MlSfdWork *arg0, void **arg1);
 
-s32 fn_803B1D20(Obj8043A098 *arg0, void **arg1) {
+s32 MlSfdWork_UnregistHeap(MlSfdWork *arg0, void **arg1) {
     s32 IzHeap_GetSize(void *, M2C_UNK);
     S8037D48C *temp_r5;
     Obj8043A098_fC *var_r31;
@@ -855,9 +855,9 @@ s32 fn_803B1D20(Obj8043A098 *arg0, void **arg1) {
     return 0;
 }
 
-s32 fn_803B1D98(Obj8043A098 *arg0, Obj8043A098_f8 *arg1);
+s32 MlSfdWork_UnregistMemory(MlSfdWork *arg0, Obj8043A098_f8 *arg1);
 
-s32 fn_803B1D98(Obj8043A098 *arg0, Obj8043A098_f8 *arg1) {
+s32 MlSfdWork_UnregistMemory(MlSfdWork *arg0, Obj8043A098_f8 *arg1) {
     Obj8043A098_fC *p;
     u32 start = arg1->f0;
     u32 end = start + arg1->f4;
@@ -872,12 +872,12 @@ s32 fn_803B1D98(Obj8043A098 *arg0, Obj8043A098_f8 *arg1) {
     return 0;
 }
 
-/* fn_803B1DDC: Obj803B0DFC's virtual-base thunk for its destructor, emitted by the compiler (see VBase803B.h); its
+/* MlSfdWork_dtorThunk: Obj803B0DFC's virtual-base thunk for its destructor, emitted by the compiler (see VBase803B.h); its
    other thunks are the same weak functions as Obj803B0BC0's in text_803B0BC0.c, which the linker keeps */
 #include "VBase803B.h"
 void Obj803B0DFC::key() {}
 
-u32 fn_8037EF34(u32);
+u32 IzFourCC(u32);
 M2C_UNK IzMemSet(void *, s32, s32);
 M2C_UNK MlSfdControl_ctor(void *arg0);
 
@@ -889,18 +889,18 @@ s32 IzMallocAlign(s32, s32, s32);
 
 #pragma force_active on
 s32 gMlSfdSystem = 0;  /* 0x80570C30 */
-s32 lbl_80570C34 = 0;  /* 0x80570C34 */
+s32 gMlSfdWorkArea = 0;  /* 0x80570C34 */
 
-extern void fn_803B1DDC();
+extern void MlSfdWork_dtorThunk();
 void *MlSfdSystem_vtbl[4] = {
     0, 0, &MlSfdSystem_dtor, 0
 };  /* 0x8043A088 size 0x10 */
 void *MlSfdWork_vtbl[18] = {
-    0, 0, &fn_803B14DC, &fn_803B18B8,
-    &fn_803B1B38, &fn_803B1CC8, 0, 0,
-    &fn_803B1DDC, &MlSfdBase_RequestDelete, 0, &MlSfdControl_Update,
-    &MlSfdControl_Stop, 0, 0, &fn_803B0DA4,
-    &fn_803B0D90, &fn_803B0D7C
+    0, 0, &MlSfdWork_dtor, &MlSfdWork_Alloc,
+    &MlSfdWork_Free, &MlSfdWork_CanRelease, 0, 0,
+    &MlSfdWork_dtorThunk, &MlSfdBase_RequestDelete, 0, &MlSfdControl_Update,
+    &MlSfdControl_Stop, 0, 0, &MlSfdPlayer_CanReleaseThunk,
+    &MlSfdPlayer_AllocThunk, &MlSfdPlayer_FreeThunk
 };  /* 0x8043A098 size 0x48 */
 
 extern const u32 lbl_803DBEC0[58] = {

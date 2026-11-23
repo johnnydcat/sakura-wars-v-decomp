@@ -1,12 +1,12 @@
 /* Functions from 0x8010A540 to 0x8010B43C, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/SlgUnitStateBase.h"
-#include "cls/Obj80406808.h"
+#include "cls/SlgFreeCursorUnit.h"
 #include "cls/S801B3040.h"
-#include "cls/Obj803EC3F8.h"
-#include "cls/Obj80406E20.h"
+#include "cls/GnuMdlInfo.h"
+#include "cls/SlgUnit.h"
 #include "cls/S801CBC9C.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -20,7 +20,7 @@ typedef struct R_GetActorAnimationA9B8 { R_GetActorAnimationA9B8_MEMBERS } R_Get
 /* S_GetActorAnimationA9B8_8010A540: first parameter of GetActorAnimationA9B8 */
 #define S_GetActorAnimationA9B8_8010A540_MEMBERS \
     u8 p0[0x21C]; \
-    struct Obj803EC3F8 *f21C;
+    struct GnuMdlInfo *f21C;
 typedef struct S_GetActorAnimationA9B8_8010A540 { S_GetActorAnimationA9B8_8010A540_MEMBERS } S_GetActorAnimationA9B8_8010A540;
 /* SlgUnitTn1Te: vtable SlgUnitTn1Te_vtbl (auto/text_8010A540.c) */
 #define Obj803FB750_MEMBERS \
@@ -31,7 +31,7 @@ typedef struct S_GetActorAnimationA9B8_8010A540 { S_GetActorAnimationA9B8_8010A5
     u8 p90[0x4]; \
     s32 f94; \
     u8 p98[0x184]; \
-    struct Obj803EC3F8 *f21C;
+    struct GnuMdlInfo *f21C;
 typedef struct SlgUnitTn1Te { Obj803FB750_MEMBERS } SlgUnitTn1Te;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803FB750_f8C Obj803FB750_f8C;
@@ -89,14 +89,14 @@ extern const f32 lbl_80572750;
 
 extern T_lbl_8056FFBC *gSlgWork;
 
-M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
 f32 fn_801AFD10(void *,void *,void *,s32,s32,s32);
-M2C_UNK fn_801AF97C(void *,s32);
+M2C_UNK SlgUnitSys_FlushDamage(void *,s32);
 f32 IzFRand(f32);
 
 typedef struct { f32 x, y, z, w; } UnkVec4_1045;
 
-u32 fn_801B2D10(void *, s32);
+u32 SlgUnit_RemapResId(void *, s32);
 
 extern const UnkVec4_1045 lbl_803BCA30;
 
@@ -105,7 +105,7 @@ M2C_UNK SlgUnitStateAtkNormal_Kill(void *);
 void SlgUnitStateAtkNormal_Phase1Pre();
 
 void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
-M2C_UNK fn_801C8D28(void *);
+M2C_UNK SlgUnit_UpdateTransform(void *);
 
 M2C_UNK IzMtx_Copy(void *, void *);
 
@@ -115,16 +115,16 @@ void *GnkTask_New(s32);
 struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
 M2C_UNK SlgUnit_Kill(s32);
 
-M2C_UNK fn_8018CD3C(void *);
+M2C_UNK SlgUnitStateAtkNormal_Slot4C(void *);
 
 M2C_UNK SlgUnit_DeleteAbk(s32, s32);
 M2C_UNK IzTask_Phase2Pre(void *);
 
 static inline void *GetActorAnimationA9B8(S_GetActorAnimationA9B8_8010A540 *owner,s32 id,s32 variant) {
 if(!owner->f21C) return 0;
-u32 index=fn_801B2D10(owner,id);
-Obj803EC3F8 *data=owner->f21C;
-Obj803EC3F8_entry *entry;
+u32 index=SlgUnit_RemapResId(owner,id);
+GnuMdlInfo *data=owner->f21C;
+GnuMdlInfo_entry *entry;
 if(index>=data->f18->f8) entry=0;
 else entry=&data->f1C[index];
 if(entry) {
@@ -136,15 +136,15 @@ return 0;
 
 extern T_lbl_8056FF88 *gSlgMain;
 
-s32 fn_800F02DC(void);
+s32 SlgUnitStateBase_CanChangeState(void);
 
 s32 SlgUnit_SuspendChar(void);
 
-s32 fn_800F02EC(void);
+s32 SlgUnit_ScriptCommand(void);
 
-s32 fn_800F02F4(void *arg0);
+s32 SlgUnit_IsTurnSide(void *arg0);
 
-void fn_800F0310(void);
+void SlgUnit_PreDraw(void);
 
 void SlgUnit_OnMessageThunk(s32 arg0);
 
@@ -152,7 +152,7 @@ s32 SlgUnit_ResumeChar(void);
 
 s32 SlgUnit_CreateThinker(void);
 
-void fn_800F0D20(void);
+void SlgUnitStateAtkNormal_BeginStep(void);
 
 M2C_UNK SlgUnit_ctor(void *a);
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
@@ -182,8 +182,8 @@ s32 SlgUnitTn1Te_CreateState(SlgUnitTn1Te *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r4;
     s32 n;
     u32 idx;
-    Obj803EC3F8 *tbl;
-    Obj803EC3F8_entry *entry;
+    GnuMdlInfo *tbl;
+    GnuMdlInfo_entry *entry;
     SlgUnitTn1TeStateAtkNormal *r;
 
     if (arg0->f4 & 0x40000000) {
@@ -195,7 +195,7 @@ s32 SlgUnitTn1Te_CreateState(SlgUnitTn1Te *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 if (arg0->f21C == NULL) {
                     var_r4 = 0;
                 } else {
-                    idx = fn_801B2D10(arg0, 0x43);
+                    idx = SlgUnit_RemapResId(arg0, 0x43);
                     tbl = arg0->f21C;
                     if (idx >= tbl->f18->f8) {
                         entry = 0;
@@ -237,8 +237,8 @@ void SlgUnitTn1Te_BroadcastMessage(SlgUnitTn1TeStateAtkNormal *arg0, s32 arg1) {
     M2C_UNK IzMtx_CopyRotZYX(void *, void *, s32, s32, s32);
     M2C_UNK IzMtx_Inverse(void *, void *);
     M2C_UNK IzMtx_Concat(void *, void *, void *);
-    M2C_UNK fn_8019A3D0(void *, s32);
-    M2C_UNK fn_801BC388(s32);
+    M2C_UNK SlgMsgNode_BroadcastMessage(void *, s32);
+    M2C_UNK SlgUnit_BroadcastMessage(s32);
     extern T_lbl_8056FFBC *gSlgWork;
     f32 matrix[12];
     struct { s32 x; s32 y; s32 z; s32 w; } v;
@@ -265,10 +265,10 @@ void SlgUnitTn1Te_BroadcastMessage(SlgUnitTn1TeStateAtkNormal *arg0, s32 arg1) {
         IzMtx_CopyRotZYX(base->fB80, base->fB80, owner->fEC, owner->fF0, owner->fF4);
         IzMtx_Inverse(base->fB80, base->fB80);
         IzMtx_Concat(base->fB80, matrix, base->fB80);
-        fn_8019A3D0(&arg0->f34, arg1);
+        SlgMsgNode_BroadcastMessage(&arg0->f34, arg1);
         return;
     }
-    ((M2C_UNK (*)(void *, s32)) fn_801BC388)(arg0, arg1);
+    ((M2C_UNK (*)(void *, s32)) SlgUnit_BroadcastMessage)(arg0, arg1);
 }
 
 void *SlgUnitTn1TeStateAtkNormal_ctor(SlgUnitTn1TeStateAtkNormal *arg0, SlgUnitTn1Te *unused1, s32 unused2, s32 unused3, s32 unused4) {
@@ -316,33 +316,33 @@ M2C_UNK SlgUnitAbk_AttachToUnit(void *,s32,s32);
 M2C_UNK fn_801B4074(s32,s32,s32,s32);
 M2C_UNK HyObject_SetModel(s32,s32);
 M2C_UNK HyObject_SetMotion(s32,s32);
-M2C_UNK fn_8036AF20(s32,s32);
-M2C_UNK fn_801C0370(s32);
-M2C_UNK fn_801C19C8(void *,s32);
+M2C_UNK HyObject_SetF44(s32,s32);
+M2C_UNK SlgUnit_ResetMotionFrame(s32);
+M2C_UNK SlgUnit_Vibrate(void *,s32);
 M2C_UNK IzMtx_CopyScale(s32,s32,void *);
 extern const s32 lbl_803BCA40[];
 u8 mat[0x30]; UnkVec4_1045 vec;
-s32 variant0,variant; R_GetActorAnimationA9B8 *anim0; void *anim; S801B3040 *effect0; S801CBC9C *effect; Obj803EC3F8_entry *entry; Obj803EC3F8 *data; Obj80406E20 *owner1; Obj80406E20 *owner2; Obj80406808 *owner3; Obj80406808 *owner4; Obj80406808 *owner5; Obj80406808 *owner6; Obj80406808 *owner7; void *owner0; u32 index; s32 variant1;
+s32 variant0,variant; R_GetActorAnimationA9B8 *anim0; void *anim; S801B3040 *effect0; S801CBC9C *effect; GnuMdlInfo_entry *entry; GnuMdlInfo *data; SlgUnit *owner1; SlgUnit *owner2; SlgFreeCursorUnit *owner3; SlgFreeCursorUnit *owner4; SlgFreeCursorUnit *owner5; SlgFreeCursorUnit *owner6; SlgFreeCursorUnit *owner7; void *owner0; u32 index; s32 variant1;
 if ((u32)(arg1-0x2C)<=4) {
 anim0=(R_GetActorAnimationA9B8 *)GetActorAnimationA9B8((S_GetActorAnimationA9B8_8010A540 *)arg0->f4C,0x44,arg0->f88);
 if(anim0) {
-owner1=(Obj80406E20 *)arg0->f4C; owner1->f1B8 = owner1->f1B4;
+owner1=(SlgUnit *)arg0->f4C; owner1->f1B8 = owner1->f1B4;
 arg0->f4C->f1B4 = 0x44;
-owner2=(Obj80406E20 *)arg0->f4C; owner2->f1C0 = owner2->f1BC;
+owner2=(SlgUnit *)arg0->f4C; owner2->f1C0 = owner2->f1BC;
 owner3=arg0->f4C;
 if(!owner3->f21C) entry=0; else {
-index=fn_801B2D10(owner3,0x44); data=owner3->f21C;
+index=SlgUnit_RemapResId(owner3,0x44); data=owner3->f21C;
 if(index>=(data->f18)->f8) entry=0; else entry=&data->f1C[index];
 }
 arg0->f4C->f1BC = (s32)entry;
 HyObject_SetModel((s32)arg0->f4C->f1A8,anim0->f0);
 HyObject_SetMotion((s32)arg0->f4C->f1A8,anim0->f4);
-fn_8036AF20((s32)arg0->f4C->f1A8,anim0->fC);
+HyObject_SetF44((s32)arg0->f4C->f1A8,anim0->fC);
 owner4=arg0->f4C; owner4->fA4|=0x2000000; owner4->fB0|=0x40;
-fn_801C0370((s32)arg0->f4C);
+SlgUnit_ResetMotionFrame((s32)arg0->f4C);
 owner5=arg0->f4C; variant1=arg0->f88;
 if(!owner5->f21C) anim=0; else {
-index=fn_801B2D10(owner5,0x44); data=owner5->f21C;
+index=SlgUnit_RemapResId(owner5,0x44); data=owner5->f21C;
 if(index>=(data->f18)->f8) entry=0; else entry=&data->f1C[index];
 if(entry) { if((u8)variant1>=entry->f9) anim=0; else anim=&entry->f4_p[(u8)variant1]; } else anim=0;
 }
@@ -351,7 +351,7 @@ if(effect0) { if(arg1==0x30) fn_801B4074((s32)arg0->f4C,effect0->fEC,arg0->f88+1
 SlgUnit_DeleteAbk((s32)arg0->f4C,0x186A0);
 owner6=arg0->f4C;
 if(!owner6->f21C) anim=0; else {
-index=fn_801B2D10(owner6,0x43); data=owner6->f21C;
+index=SlgUnit_RemapResId(owner6,0x43); data=owner6->f21C;
 if(index>=(data->f18)->f8) entry=0; else entry=&data->f1C[index];
 if(entry) { if(entry->f9==0) anim=0; else anim=entry->f4_p; } else anim=0;
 }
@@ -360,15 +360,15 @@ if(effect) {
 fn_801B4074((s32)arg0->f4C,effect->fEC,arg0->f88+10,1);
 owner7=arg0->f4C;
 if(owner7->f94==0x1771) {
-fn_801C8D28(owner7); *(UnkVec4_1045Words *)&vec = *(UnkVec4_1045Words *)&lbl_803BCA30; vec.x=lbl_8057271C;
+SlgUnit_UpdateTransform(owner7); *(UnkVec4_1045Words *)&vec = *(UnkVec4_1045Words *)&lbl_803BCA30; vec.x=lbl_8057271C;
 IzMtx_CopyScale((s32)mat,(s32)&owner7->f150,&vec);
 IzMtx_Copy(&effect->f114,mat); effect->fE8|=2;
-} else { fn_801C8D28(owner7); IzMtx_Copy(&effect->f114,&owner7->f150); effect->fE8|=2; }
+} else { SlgUnit_UpdateTransform(owner7); IzMtx_Copy(&effect->f114,&owner7->f150); effect->fE8|=2; }
 }
 variant=arg0->f88;
 if(variant>=0 && (u32)variant<10) {
 ((Obj80406E20V *)arg0->f4C)->m801BE074(lbl_803BCA40[variant*2],1,-1);
-fn_801C19C8(arg0->f4C,lbl_803BCA40[arg0->f88*2+1]);
+SlgUnit_Vibrate(arg0->f4C,lbl_803BCA40[arg0->f88*2+1]);
 }
 }
 }
@@ -399,7 +399,7 @@ s32 fn_8010ADE0(SlgUnitTn1TeStateAtkNormal *arg0) {
     return result;
 }
 
-void fn_8010AF74(SlgUnitTn1TeStateAtkNormal *arg0) {
+void SlgUnitTn1TeStateAtkNormal_Hit(SlgUnitTn1TeStateAtkNormal *arg0) {
 extern T_lbl_8056FF88 *gSlgMain;
 extern const f32 lbl_80572720;
 extern const f32 lbl_80572724;
@@ -432,7 +432,7 @@ list=(void**)&gSlgWork->fBB4;
 if(gSlgMain)ctx=gSlgMain->f88;else ctx=NULL;
 if(ctx){
 arg0->f88=fn_8010ADE0(arg0);
-fn_801AF97C(ctx,0);
+SlgUnitSys_FlushDamage(ctx,0);
 for(i=0;i<count;list++,i++){
 actor=(T_fn_8010AF74_actor *)(*list);
 kind=arg0->f88;
@@ -444,7 +444,7 @@ k728=lbl_80572728;
 if(mode==4)ang0+=k728;
 a1=arg0->f4C->f90;b1=actor->f90;
 distance=fn_801AFD10(ctx,arg0->f4C,actor,0,mode,1);
-fn_801AF724(ctx,a1,b1,0,1,ang0,distance,lbl_80572720);
+SlgUnitSys_AddDamage(ctx,a1,b1,0,1,ang0,distance,lbl_80572720);
 break; }
 case 1:case 3:case 6:case 8:
 start=(kind==1 || kind==6)?lbl_8057272C:lbl_80572730;
@@ -456,7 +456,7 @@ dist1=fn_801AFD10(ctx,arg0->f4C,actor,0,mode,1);
 ang1=end-start;
 for(j=0;j<8;j++){
 value=start+IzFRand(ang1*lbl_8057273C);
-fn_801AF724(ctx,arg0->f4C->f90,actor->f90,0,1,value,j==0?dist1:lbl_80572720,lbl_80572720);
+SlgUnitSys_AddDamage(ctx,arg0->f4C->f90,actor->f90,0,1,value,j==0?dist1:lbl_80572720,lbl_80572720);
 start+=ang1*lbl_8057273C;
 }
 break;
@@ -470,14 +470,14 @@ k728=lbl_80572728;
 if(mode==4)ang2+=k728;
 b2=actor->f90;a2=arg0->f4C->f90;
 distance=fn_801AFD10(ctx,arg0->f4C,actor,0,mode,1);
-fn_801AF724(ctx,a2,b2,0,1,ang2,distance,lbl_80572720);
+SlgUnitSys_AddDamage(ctx,a2,b2,0,1,ang2,distance,lbl_80572720);
 break; }
 }
 }
 }
 }
 
-M2C_UNK SlgUnitTn1Te_dtor(Obj80406E20 *arg0, s32 arg1) {
+M2C_UNK SlgUnitTn1Te_dtor(SlgUnit *arg0, s32 arg1) {
     M2C_UNK SlgCollisionObj_ctor2(void *, s32);
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
@@ -514,8 +514,8 @@ M2C_UNK SlgUnitTn1TeStateAtkNormal_dtor(SlgUnitTn1TeStateAtkNormal *arg0, s32 ar
 }
 
 void SlgUnitTn1Te_dtorThunk(s32 arg0, s32 arg1) {
-    M2C_UNK SlgUnitTn1Te_dtor(Obj80406E20 *, s32);
-    SlgUnitTn1Te_dtor((Obj80406E20 *)(arg0 - 0x34), arg1);
+    M2C_UNK SlgUnitTn1Te_dtor(SlgUnit *, s32);
+    SlgUnitTn1Te_dtor((SlgUnit *)(arg0 - 0x34), arg1);
 }
 
 void SlgUnitTn1Te_BroadcastMessageThunk(s32 arg0, s32 arg1) {
@@ -548,11 +548,11 @@ void * SlgUnitYubirobo_ctor(void *arg0);
 
 M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
 
-M2C_UNK fn_801C19C8(void *, s32);
+M2C_UNK SlgUnit_Vibrate(void *, s32);
 
 M2C_UNK HyObject_SetModel(s32, s32);
 M2C_UNK HyObject_SetMotion(s32, s32);
-M2C_UNK fn_8036AF20(s32, s32);
+M2C_UNK HyObject_SetF44(s32, s32);
 
 M2C_UNK IzMtx_Concat(void *a, void *b, void *c);
 
@@ -568,7 +568,7 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 
-M2C_UNK fn_8019A3D0(void *, s32);
+M2C_UNK SlgMsgNode_BroadcastMessage(void *, s32);
 
 extern void SlgUnit_Phase1Pre();
 extern void SlgUnit_Phase1Post();
@@ -577,8 +577,8 @@ extern void SlgUnit_Phase3Pre();
 extern void SlgUnit_Phase3Post();
 extern void IzTask_Phase4Pre();
 extern void SlgUnit_Phase4Post();
-extern void fn_801BC2B8();
-extern void fn_801B2B30();
+extern void SlgUnit_OnMessage();
+extern void SlgUnit_Draw();
 extern void fn_801BF250();
 extern void fn_801BFB38();
 extern void fn_801C03C4();
@@ -599,36 +599,36 @@ extern void fn_801A8D50();
 extern void fn_801A8DE0();
 extern void fn_801A8EBC();
 extern void fn_801A7E28();
-extern void fn_801BE074();
-extern void fn_801BE0F0();
-extern void fn_801BFFF8();
-extern void fn_801C01AC();
+extern void SlgUnit_PlaySe();
+extern void SlgUnit_StopSe();
+extern void SlgUnit_EnableCollision();
+extern void SlgUnit_DisableCollision();
 extern void fn_801C0258();
-extern void fn_801BD9DC();
-extern void fn_801BDD0C();
+extern void SlgUnit_SaveState();
+extern void SlgUnit_LoadState();
 void *SlgUnitTn1TeStateAtkNormal_vtbl[24] = {
     0, 0, &SlgUnitTn1TeStateAtkNormal_dtor, &SlgUnitStateAtkNormal_Phase1Pre,
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateAtkNormal_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateAtkNormal_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitTn1TeStateAtkNormal_Kill, 0, 0,
-    &SlgUnitTn1TeStateAtkNormal_dtorThunk, &fn_8019A3D0, &SlgUnitTn1TeStateAtkNormal_OnMessageThunk, &fn_8018CD3C,
-    &fn_800F02DC, &fn_800F0D20, &fn_8010AF74, &SlgUnitTn1TeStateAtkNormal_OnMessage
+    &SlgUnitTn1TeStateAtkNormal_dtorThunk, &SlgMsgNode_BroadcastMessage, &SlgUnitTn1TeStateAtkNormal_OnMessageThunk, &SlgUnitStateAtkNormal_Slot4C,
+    &SlgUnitStateBase_CanChangeState, &SlgUnitStateAtkNormal_BeginStep, &SlgUnitTn1TeStateAtkNormal_Hit, &SlgUnitTn1TeStateAtkNormal_OnMessage
 };
 void *SlgUnitTn1Te_vtbl[58] = {
     0, 0, &SlgUnitTn1Te_dtor, &SlgUnit_Phase1Pre,
     &SlgUnit_Phase1Post, &IzTask_Phase2Pre, &SlgUnit_Phase2Post, &SlgUnit_Phase3Pre,
     &SlgUnit_Phase3Post, &IzTask_Phase4Pre, &SlgUnit_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitTn1Te_Kill, 0, 0,
-    &SlgUnitTn1Te_dtorThunk, &SlgUnitTn1Te_BroadcastMessageThunk, &SlgUnit_OnMessageThunk, &fn_801BC2B8,
-    &SlgUnitTn1Te_BroadcastMessage, &fn_801B2B30, &fn_800F0310, &SlgUnitTn1Te_CreateState,
-    &fn_801BF250, &fn_801BFB38, &fn_800F02F4, &fn_801C03C4,
+    &SlgUnitTn1Te_dtorThunk, &SlgUnitTn1Te_BroadcastMessageThunk, &SlgUnit_OnMessageThunk, &SlgUnit_OnMessage,
+    &SlgUnitTn1Te_BroadcastMessage, &SlgUnit_Draw, &SlgUnit_PreDraw, &SlgUnitTn1Te_CreateState,
+    &fn_801BF250, &fn_801BFB38, &SlgUnit_IsTurnSide, &fn_801C03C4,
     &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
     &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
     &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
     &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
-    &fn_801B7410, &fn_801A7E28, &fn_801BE074, &fn_801BE0F0,
-    &SlgUnit_CreateThinker, &fn_800F02EC, &fn_801BFFF8, &fn_801C01AC,
-    &fn_801C0258, &fn_801BD9DC, &fn_801BDD0C, &SlgUnit_SuspendChar,
+    &fn_801B7410, &fn_801A7E28, &SlgUnit_PlaySe, &SlgUnit_StopSe,
+    &SlgUnit_CreateThinker, &SlgUnit_ScriptCommand, &SlgUnit_EnableCollision, &SlgUnit_DisableCollision,
+    &fn_801C0258, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
     &SlgUnit_ResumeChar, 0
 };
 

@@ -1,7 +1,7 @@
 /* Functions from 0x8019AB38 to 0x8019AFF0, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameState.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_fn_80197728_8019AB38: first parameter of fn_80197728 */
 #define S_fn_80197728_8019AB38_MEMBERS \
@@ -10,7 +10,7 @@
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_8019AB38 { S_fn_80197728_8019AB38_MEMBERS } S_fn_80197728_8019AB38;
-/* Obj80405E40: vtable lbl_80405E40 (auto/text_8019AB38.c); ctor/dtor fn_8019ADFC; alloc size 0x48; base Obj803DFE00 */
+/* Obj80405E40: vtable lbl_80405E40 (auto/text_8019AB38.c); ctor/dtor fn_8019ADFC; alloc size 0x48; base GnkTask */
 #define Obj80405E40_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34;
@@ -54,7 +54,7 @@ M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 typedef struct StrPool_803C2540 {
     char s0[0x31];
@@ -63,12 +63,12 @@ typedef struct StrPool_803C2540 {
     char pad71[0x7];
 } StrPool_803C2540;
 s32 SlgFlag_Init(void){
-s32 fn_800D9798(void);
-s32 fn_800D97D4(void);
+s32 SysSuspendWork_GetSlgWork(void);
+s32 SysSuspendWork_GetSlgWorkSize(void);
 M2C_UNK ScrReadFlag(void*,s32,s32);
 M2C_UNK IzFree(void*,s32);
 void IzMemSet(void*,s32,s32);
-void fn_8019ADEC(void);
+void SlgFlag_Backup(void);
 extern T_lbl_8056FF68 *gSlgFlag;
 extern s32 lbl_8056FF6C;
 extern const StrPool_803C2540 lbl_803C2540;
@@ -76,9 +76,9 @@ Variant a,b;
 s32 value;
 T_fn_8019AB38_obj *obj;
 gSlgFlag=0;
-gSlgFlag=(T_lbl_8056FF68 *)fn_800D9798();
+gSlgFlag=(T_lbl_8056FF68 *)SysSuspendWork_GetSlgWork();
 if(gSlgFlag){
-GnkPrintf(lbl_803C2540.s0,gSlgFlag,fn_800D97D4());
+GnkPrintf(lbl_803C2540.s0,gSlgFlag,SysSuspendWork_GetSlgWorkSize());
 if(lbl_8056FF6C==0){
 ScrReadFlag(&a,1,5);
 if(a.type==0)value=a.value.i;
@@ -86,7 +86,7 @@ else if(a.type==1)value=(s32)a.value.f;
 else value=0;
 if(&a.obj!=NULL){obj=a.obj;if(obj && --obj->f8==0)IzFree(obj,0);}
 if(value==0){
-IzMemSet((void*)gSlgFlag,0,fn_800D97D4());
+IzMemSet((void*)gSlgFlag,0,SysSuspendWork_GetSlgWorkSize());
 if(lbl_8056FF6C==0)gSlgFlag->f4=-1;
 if(lbl_8056FF6C==0)gSlgFlag->f8=-1;
 if(lbl_8056FF6C==0)gSlgFlag->f2C=-1;
@@ -98,7 +98,7 @@ if(b.type==0)value=b.value.i;
 else if(b.type==1)value=(s32)b.value.f;
 else value=0;
 if(&b.obj!=NULL){obj=b.obj;if(obj && --obj->f8==0)IzFree(obj,0);}
-if(value==2)fn_8019ADEC();
+if(value==2)SlgFlag_Backup();
 else GnkPrintf(lbl_803C2540.s31);
 }
 }
@@ -107,7 +107,7 @@ return 1;
 return 0;
 }
 
-void fn_8019AD44(void) {
+void SlgFlag_Release(void) {
     extern T_lbl_8056FF68 *gSlgFlag;
     gSlgFlag = 0;
 }
@@ -137,15 +137,15 @@ p[0]=p[0]+arg1;
 }
 }
 
-void fn_8019ADDC(void) {
+void SlgFlag_Restore(void) {
     M2C_UNK IzMemCopy(s32, s32, M2C_UNK);
     extern T_lbl_8056FF68 *gSlgFlag;
     IzMemCopy((s32)(gSlgFlag + 1), (s32)gSlgFlag, sizeof(T_lbl_8056FF68));
 }
 
-void fn_8019ADEC(void);
+void SlgFlag_Backup(void);
 
-void fn_8019ADEC(void) {
+void SlgFlag_Backup(void) {
     M2C_UNK IzMemCopy(s32, s32, M2C_UNK);
     extern T_lbl_8056FF68 *gSlgFlag;
     IzMemCopy((s32)gSlgFlag, (s32)(gSlgFlag + 1), sizeof(T_lbl_8056FF68));
@@ -169,7 +169,7 @@ void *lbl_80405E40[20] = {
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill, 0, 0,
-    &fn_8019AFE0, &fn_8019A3D0, &fn_8019AFE8, &fn_8019AE68
+    &fn_8019AFE0, &SlgMsgNode_BroadcastMessage, &fn_8019AFE8, &fn_8019AE68
 };  /* 0x80405E40 size 0x50 */
 
 void *fn_8019ADFC(Obj80405E40 *arg0, s32 arg1, s32 arg2) {

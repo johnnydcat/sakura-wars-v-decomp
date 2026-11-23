@@ -3,15 +3,15 @@
 #include "cls/GameGlobals.h"
 #include "cls/SlgCameraSys.h"
 #include "cls/Obj803E70C4.h"
-#include "cls/Obj803DF4E0.h"
-#include "cls/Obj803EC338.h"
+#include "cls/IzBase.h"
+#include "cls/GnuCameraCtrl.h"
 #include "cls/S8037686C.h"
-#include "cpp/Obj803DFE00.hpp"
-#include "cls/Obj803DFE00.h"
-#include "cls/Obj80406E20.h"
+#include "cpp/GnkTask.hpp"
+#include "cls/GnkTask.h"
+#include "cls/SlgUnit.h"
 typedef struct StrPool_803C11B8 { u8 s0[30]; u8 s1E[48]; u8 s4E[26]; } StrPool_803C11B8;
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803EC338: object behind fn_8016FC8C:p (inferred from its accesses, s51) */
+/* GnuCameraCtrl: object behind SlgCameraSys_PopState:p (inferred from its accesses, s51) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
@@ -94,7 +94,7 @@ void *SlgUnits_FindById(void *, s32);
 extern T_lbl_8056FF68 *gSlgFlag;
 extern T_lbl_8056FFBC *gSlgWork;
 
-M2C_UNK fn_801C8D28(void *);
+M2C_UNK SlgUnit_UpdateTransform(void *);
 
 M2C_UNK GnkErrorf(const char *, ...);
 
@@ -112,16 +112,16 @@ M2C_UNK IzVec_Sub(void *, void *, void *);
 void *SlgCameraSys_ctor(SlgCameraSys *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkTask_ctor2(void *);
     M2C_UNK SlgMsgNode_ctor(s32, s32);
-    M2C_UNK fn_800B0CB4(void *, s32, s32);
+    M2C_UNK GnuCameraCtrl_ctor(void *, s32, s32);
     void fn_8016F920(SlgCameraSys *, s32);
     extern u8 SlgCameraSys_vtbl[];
     extern const f32 lbl_805731F0;
     extern T_lbl_8056FFBC *gSlgWork;
     extern SlgCameraSys *gSlgCameraSys;
     extern T_lbl_805709A0 *gHyCurrentEnv;
-    extern const StrPool_803C11B8 lbl_803C11B8;
+    extern const StrPool_803C11B8 SlgCameraSysStrings;
     void *temp;
-    Obj803EC338 *mem;
+    GnuCameraCtrl *mem;
 
     GnkTask_ctor2(arg0);
     SlgMsgNode_ctor((s32) &arg0->f34, arg2);
@@ -144,24 +144,24 @@ void *SlgCameraSys_ctor(SlgCameraSys *arg0, s32 arg1, s32 arg2) {
     arg0->f80 = 2;
     arg0->f84 = 0;
     arg0->fF0 = 0;
-    mem = (Obj803EC338 *)(GnkNew(0x148));
+    mem = (GnuCameraCtrl *)(GnkNew(0x148));
     if (mem != 0) {
-        mem = (Obj803EC338 *)fn_800B0CB4(mem, gHyCurrentEnv->f24, gHyCurrentEnv->f28);
+        mem = (GnuCameraCtrl *)GnuCameraCtrl_ctor(mem, gHyCurrentEnv->f24, gHyCurrentEnv->f28);
     }
     arg0->f50 = mem;
     if (mem != 0) {
         fn_8016F920(arg0, arg0->f80);
-        GnkPrintf((const char *)lbl_803C11B8.s0);
+        GnkPrintf((const char *)SlgCameraSysStrings.s0);
         return arg0;
     }
-    GnkErrorf((const char *)lbl_803C11B8.s1E);
+    GnkErrorf((const char *)SlgCameraSysStrings.s1E);
     arg0->f4 |= 0x40000000;
     return arg0;
 }
 
 void SlgCameraSys_Kill(SlgCameraSys *arg0) {
     extern SlgCameraSys *gSlgCameraSys;
-    extern const StrPool_803C11B8 lbl_803C11B8;
+    extern const StrPool_803C11B8 SlgCameraSysStrings;
     Obj803DFE00V *owned;
 
     owned = ((Obj803DFE00V*)arg0->f50);
@@ -171,25 +171,25 @@ void SlgCameraSys_Kill(SlgCameraSys *arg0) {
     }
     gSlgCameraSys = (SlgCameraSys *)NULL;
     arg0->f18 |= 0x80000000;
-    GnkPrintf((const char *)lbl_803C11B8.s4E);
+    GnkPrintf((const char *)SlgCameraSysStrings.s4E);
 }
 
 void SlgCameraSys_Phase2Pre(SlgCameraSys *arg0) {
-    void fn_8016FDC8(void *);
+    void SlgCameraSys_Update(void *);
     s32 flags = ((s32)arg0->f4);
 
     if (flags & 0x20000000) {
         if (!(flags & 1)) {
-            fn_8016FDC8(arg0);
+            SlgCameraSys_Update(arg0);
         }
     }
 }
 
 void SlgCameraSys_Phase3Pre(SlgCameraSys *arg0) {
-    M2C_UNK fn_800B1034(s32);
+    M2C_UNK GnuCameraCtrl_DrawDebug(s32);
 
     if (arg0->f4 & 0x20000000) {
-        fn_800B1034(((s32)arg0->f50));
+        GnuCameraCtrl_DrawDebug(((s32)arg0->f50));
     }
 }
 
@@ -210,9 +210,9 @@ void SlgCameraSys_Phase4Pre(SlgCameraSys *arg0) {
     }
 }
 
-void fn_8016F398(SlgCameraSys *arg0) {
-M2C_UNK fn_8016F840(SlgCameraSys *, s32);
-s32 fn_801887C4(void);
+void SlgCameraSys_UpdateControl(SlgCameraSys *arg0) {
+M2C_UNK SlgCameraSys_SetMoveFrames(SlgCameraSys *, s32);
+s32 SlgPadSys_IsStickInput(void);
 void fn_801732D0(void *);
 void fn_80173718(void *);
 void fn_80173AAC(void *);
@@ -235,15 +235,15 @@ if(mode <= 8) goto high;
 return;
 active:
 if(flags & 0x10) {
-if(fn_801887C4()!=0 || lbl_805731F4 != (value=gSlgWork->f30A8)) {
+if(SlgPadSys_IsStickInput()!=0 || lbl_805731F4 != (value=gSlgWork->f30A8)) {
 arg0->f4&=~0x10;
-fn_8016F840(arg0,arg0->f54->f4);
+SlgCameraSys_SetMoveFrames(arg0,arg0->f54->f4);
 }
-} else if((flags & 0x20) && fn_801887C4()==0) {
+} else if((flags & 0x20) && SlgPadSys_IsStickInput()==0) {
 arg0->f4|=0x10;
-fn_8016F840(arg0,arg0->f54->f8);
+SlgCameraSys_SetMoveFrames(arg0,arg0->f54->f8);
 }
-if(fn_801887C4()==0) arg0->f4&=~0x20;
+if(SlgPadSys_IsStickInput()==0) arg0->f4&=~0x20;
 else arg0->f4|=0x20;
 data=gSlgWork->f50;
 entry=data ? (s32*)(data->f20+gSlgFlag->f8*0x17C) : 0;
@@ -260,8 +260,8 @@ high: fn_80173AAC(arg0);
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8016F50C(void *unused,SlgUnitTn2 *actor,S8037686C *out,T_fn_8016F50C_pos *pos,s32 index) {
- T_fn_8016F50C_cfg *fn_801C116C(void*);
- M2C_UNK fn_801C8D28(void*);
+ T_fn_8016F50C_cfg *SlgUnit_GetTeamData(void*);
+ M2C_UNK SlgUnit_UpdateTransform(void*);
  f32 IzVecDistance(void*,void*);
  void IzMtx_Copy(void*,s32);
  M2C_UNK IzMtx_SetTrans(void*,void*);
@@ -281,15 +281,15 @@ void fn_8016F50C(void *unused,SlgUnitTn2 *actor,S8037686C *out,T_fn_8016F50C_pos
  table=gSlgWork->f50->f20;
  row=(T8016F50C_a *)((u8*)table+gSlgFlag->f8*0x17c);
  entry=(T_fn_8016F50C_entry *)row->f140[index];
- fn_801C8D28(actor);
+ SlgUnit_UpdateTransform(actor);
  p.x=actor->f4AC;p.y=actor->f4B0;p.z=actor->f4B4;p.w=actor->f4B8;
- cfg=fn_801C116C(actor);flip=0;
+ cfg=SlgUnit_GetTeamData(actor);flip=0;
  if(actor->f45C!=2){
  if(actor->f46C){
- fn_801C8D28(actor);distance=IzVecDistance((u8*)&actor->f4AC,(u8*)&actor->f444);
+ SlgUnit_UpdateTransform(actor);distance=IzVecDistance((u8*)&actor->f4AC,(u8*)&actor->f444);
  }else distance=IzVecDistance((u8*)&actor->fBC,(u8*)&actor->f444);
  IzVec_Cross(&d,(u8*)&actor->f434,(u8*)cfg->f80);
- if((fn_801C116C(actor)->f100==0 && d.y>=lbl_805731F4) || (fn_801C116C(actor)->f100!=0 && d.y<lbl_805731F4)){
+ if((SlgUnit_GetTeamData(actor)->f100==0 && d.y>=lbl_805731F4) || (SlgUnit_GetTeamData(actor)->f100!=0 && d.y<lbl_805731F4)){
  IzVec_Scale(&t1,(u8*)&actor->f434,cfg->f6C-distance);*(QuatA040Words *)&v1=*(QuatA040Words *)&t1;p.x-=v1.x;p.y-=v1.y;p.z-=v1.z;
  }else if(gSlgFlag->f0==9 && gSlgFlag->f8==1){
  IzVec_Scale(&t2,(u8*)&actor->f434,cfg->f6C-distance);*(QuatA040Words *)&v2=*(QuatA040Words *)&t2;p.x-=v2.x;p.y-=v2.y;p.z-=v2.z;
@@ -299,7 +299,7 @@ void fn_8016F50C(void *unused,SlgUnitTn2 *actor,S8037686C *out,T_fn_8016F50C_pos
  }
  if(pos){pos->f0=p.x;pos->f4=p.y;pos->f8=p.z;pos->fC=p.w;}
  if(out){
- fn_801C8D28(actor);IzMtx_Copy(mat,(s32)&actor->f404);
+ SlgUnit_UpdateTransform(actor);IzMtx_Copy(mat,(s32)&actor->f404);
  if(flip)IzMtx_CopyRotY(mat,mat,0x8000);
  IzMtx_SetTrans(mat,&p);
  depth=entry->f30;zero=lbl_805731F4;
@@ -308,10 +308,10 @@ void fn_8016F50C(void *unused,SlgUnitTn2 *actor,S8037686C *out,T_fn_8016F50C_pos
  }
 }
 #pragma global_optimizer reset
-M2C_UNK fn_8016F840(SlgCameraSys *arg0, s32 arg1) {
+M2C_UNK SlgCameraSys_SetMoveFrames(SlgCameraSys *arg0, s32 arg1) {
     f32 IzUtoF(u32);
     extern const f32 lbl_805731F8;
-    Obj803EC338 *p;
+    GnuCameraCtrl *p;
 
     arg0->f84 = arg1;
     p = arg0->f50;
@@ -333,18 +333,18 @@ void fn_8016F920(SlgCameraSys *arg0, s32 arg1) {
 }
 
 void fn_8016F948(SlgCameraSys *arg0, s32 arg1, f32 farg0) {
-    void fn_8016FDC8(void *);
+    void SlgCameraSys_Update(void *);
     arg0->f70 = arg1;
     arg0->f7C = farg0;
-    fn_8016FDC8(arg0);
+    SlgCameraSys_Update(arg0);
 }
 
-void fn_8016F954(s32 arg0) {
- M2C_UNK fn_80173150(void*);M2C_UNK fn_801C8D28(void*);
+void SlgCameraSysSetTargetUnit(s32 arg0) {
+ M2C_UNK fn_80173150(void*);M2C_UNK SlgUnit_UpdateTransform(void*);
  void HyCamera_GetTarget(void*,void*); M2C_UNK IzVec_Sub();
  void *SlgCollisionObj_ctor(void*,s8);void *SlgCollisionObj_ctor2(void*,s32);
- void fn_8006063C(void*,void*);
- s32 fn_80060E00(s32,void*,s32,s32,s32);
+ void CollCalcBounds(void*,void*);
+ s32 CollQuery_Begin(s32,void*,s32,s32,s32);
  extern SlgCameraSys *gSlgCameraSys;
  extern T_lbl_8056FF68 *gSlgFlag;
  SlgCollisionObj shape;
@@ -361,7 +361,7 @@ void fn_8016F954(s32 arg0) {
  gSlgCameraSys->f4|=0x800;return;
  }
  HyCamera_GetTarget(gSlgCameraSys->f50->f14,&camera);
- fn_801C8D28(actor);
+ SlgUnit_UpdateTransform(actor);
  assignA040(&position,&actor->f4AC);
  world=gSlgWork->f60;
  if(world) {
@@ -373,9 +373,9 @@ void fn_8016F954(s32 arg0) {
  SlgCollisionObj_ctor(&shape,3);
  *(QuatA040Words *)&shape=*(QuatA040Words *)&origin;*(QuatA040Words *)&shape.f10=*(QuatA040Words *)&direction;
  shape.f40=4;
- fn_8006063C(shape.f4C,&shape);
+ CollCalcBounds(shape.f4C,&shape);
  p=world;if(world)p=world->f104;
- if(fn_80060E00((s32)(world->f48),p,(s32)&shape,(s32)hit,1)){
+ if(CollQuery_Begin((s32)(world->f48),p,(s32)&shape,(s32)hit,1)){
  gSlgCameraSys->f4|=0x800;
  SlgCollisionObj_ctor2(&shape,-1);return;
  }
@@ -383,7 +383,7 @@ void fn_8016F954(s32 arg0) {
  }
 }
 
-void fn_8016FB80(s32 arg0) {
+void SlgCameraSysSetMode(s32 arg0) {
     extern SlgCameraSys *gSlgCameraSys;
     M2C_UNK fn_80173150(void *);
 
@@ -393,9 +393,9 @@ void fn_8016FB80(s32 arg0) {
     }
 }
 
-void fn_8016FB9C(SlgCameraSys *arg0) {
+void SlgCameraSys_PushState(SlgCameraSys *arg0) {
     f32 *var_r5;
-    Obj803EC338 *temp;
+    GnuCameraCtrl *temp;
 
     arg0->fF4 = arg0->f60;
     arg0->f118 = arg0->f6C;
@@ -429,8 +429,8 @@ void fn_8016FB9C(SlgCameraSys *arg0) {
     arg0->fF0 += 1;
 }
 
-void fn_8016FC8C(SlgCameraSys *arg0) {
-Obj803EC338 *p;
+void SlgCameraSys_PopState(SlgCameraSys *arg0) {
+GnuCameraCtrl *p;
 s32 v;
 arg0->f60=arg0->fF4;
 p=arg0->f50;
@@ -475,7 +475,7 @@ p->fE4=1;
 arg0->fF0--;
 }
 
-void fn_8016FDC8(void *arg0);
+void SlgCameraSys_Update(void *arg0);
 
 M2C_UNK fn_80173150(void *arg0);
 void fn_801732D0(void *arg0);
@@ -494,7 +494,7 @@ extern const f32 lbl_805731F4 = 0.0f;
 extern const f32 lbl_805731F8 = 1.0f;
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const StrPool_803C11B8 lbl_803C11B8 = { "[SLG][CameraSys] Initialized.", "[Error][SLG][CameraSys] Fail in initialization.", "[SLG][CameraSys] Release." };
+extern const StrPool_803C11B8 SlgCameraSysStrings = { "[SLG][CameraSys] Initialized.", "[Error][SLG][CameraSys] Fail in initialization.", "[SLG][CameraSys] Release." };
 
 SlgCameraSys *gSlgCameraSys = 0;
 

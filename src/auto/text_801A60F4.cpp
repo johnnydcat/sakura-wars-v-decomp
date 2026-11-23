@@ -5,7 +5,7 @@
 #include "cls/Obj80406490.h"
 #include "cls/S8016A040.h"
 #include "cls/S80362BB0.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 #include "cls/SlgFile.h"
 
 typedef struct Str803C2EF8 {
@@ -15,7 +15,7 @@ typedef struct Str803C2EF8 {
 } Str803C2EF8;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S801A60F4: first parameter of fn_801A60F4 */
+/* S801A60F4: first parameter of SlgUnit_GetAreaEntry */
 typedef struct S801A60F4 {
     u8 p0[0x34];
     u8 f34[0x234];
@@ -43,7 +43,7 @@ typedef struct S801A62EC {
     s32 f48C;
     s32 f490;
 } S801A62EC;
-/* S801A672C: first parameter of fn_801A672C */
+/* S801A672C: first parameter of SlgUnit_LoadAreaMoveRes */
 #define S801A672C_MEMBERS \
     u8 p0[0xB4]; \
     u32 fB4; \
@@ -155,7 +155,7 @@ typedef const void *Arg801CD344;
 s32 SlgMakeUnitResPath(Arg801CD344, s32);
 void *SlgFile_ctor(void *, void *, const char *, s32);
 s32 GnkGetBufferHeap(void);
-void fn_801CCE20(void *, s32, s32);
+void SlgFile_Read(void *, s32, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -175,7 +175,7 @@ typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
 
 M2C_UNK IzTask_Phase1Pre();
 
-s32 *fn_801C116C(void *);
+s32 *SlgUnit_GetTeamData(void *);
 
 static inline BOOL Game_IsBusy(void) {
     extern T_lbl_8056FFBC *gSlgWork;
@@ -190,12 +190,12 @@ static inline BOOL Game_IsBusy(void) {
 void IzMemSet(void *, s32, s32);
 
 static inline BOOL isUnset(s32 arg0) {
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
 
-    return fn_801CC084(arg0) == 0;
+    return SlgGetCharCategory(arg0) == 0;
 }
 
-s32 fn_8019F8C0(void *);
+s32 SlgGetBattleIndex(void *);
 
 static inline BOOL Actor_fn_801C113C_Is0(void *arg0) {
     s32 fn_801C113C(void *);
@@ -203,35 +203,35 @@ static inline BOOL Actor_fn_801C113C_Is0(void *arg0) {
     return fn_801C113C(arg0) == 0;
 }
 
-void fn_8035F18C(s32);
+void HyColl_SetFirstHitOnly(s32);
 
 extern s32 gHyCurrentEnv;
 
 
 static inline s32 Actor_v39(Obj80406E20V *p) { return p->m801A8D50(); } 
 
-s32 fn_801866F0(void *, s32);
+s32 SlgMapSys_GetFieldGrid(void *, s32);
 
 void *SlgUnits_FindByCharId(void *, s32, s32);
 
-s32 fn_801CC084(s32);
+s32 SlgGetCharCategory(s32);
 
-s32 fn_80186608(void *arg0, s32 arg1);
+s32 SlgMapSys_GetFieldModel(void *arg0, s32 arg1);
 
 M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 M2C_UNK GnkErrorf(const char *, ...);
-s32 fn_80142D94(void *, void *, void *, void *, s32, s32, f32);
+s32 SlgGrid_FindFreePos(void *, void *, void *, void *, s32, s32, f32);
 M2C_UNK fn_8016A040(void *, void *, void *);
 s32 fn_801CC868(s32, s32);
 f32 IzFRand(f32);
-s32 fn_801A60F4(S801A60F4 *arg0) {
+s32 SlgUnit_GetAreaEntry(S801A60F4 *arg0) {
 s32 fn_801B8264(void *,s32,void *);
-Ret801C8D28 fn_801C8D28(void *);
-void fn_8035F194(s32);void fn_8035F18C(s32);
-s32 fn_8035F1AC(s32,void *,void *,void *);
+Ret801C8D28 SlgUnit_UpdateTransform(void *);
+void HyColl_SetBackfaceCull(s32);void HyColl_SetFirstHitOnly(s32);
+s32 HyColl_QuerySegment(s32,void *,void *,void *);
 extern T_lbl_8056FF88 *gSlgMain;
 
 Vec4Copy points[2];
@@ -242,23 +242,23 @@ s32 world; T_fn_801A60F4_result *result;
 BOOL zero;
 
 count=gSlgWork->f50->f44;
-if(fn_8019F8C0(arg0->f34)==0x12){
+if(SlgGetBattleIndex(arg0->f34)==0x12){
 for(i=0;i<count;i++){
 entry=(T_fn_801A60F4_entry *)((u8 *)gSlgWork->f50->f48+i*0x9C);
 if(arg0->f454==3 && entry->f80==3 && entry->f84==arg0->f458)return (s32)entry;
 }
 }
-world=((s32 (*)(void *,u32))fn_80186608)(gSlgMain?gSlgMain->f80:0,((s32)arg0->f454));
+world=((s32 (*)(void *,u32))SlgMapSys_GetFieldModel)(gSlgMain?gSlgMain->f80:0,((s32)arg0->f454));
 if(!world)return 0;
 zero=Actor_IsZero(arg0);
 if(zero){
-fn_801C8D28(arg0);
+SlgUnit_UpdateTransform(arg0);
 points[0].x=arg0->f268;points[0].y=arg0->f26C;points[0].z=arg0->f270;points[0].w=arg0->f274;
 points[1].x=points[0].x;points[1].z=points[0].z;points[1].w=points[0].w;points[1].y=points[0].y-1000.0f;
 hit[4]=0;hit[0]=0;hit[1]=0;hit[2]=0;hit[3]=0;
-fn_8035F194(0);fn_8035F18C(1);
-result=(T_fn_801A60F4_result *)fn_8035F1AC(world,(u8 *)fn_801C116C(arg0)+0xD0,points,hit);
-}else result=(T_fn_801A60F4_result *)fn_801B8264(arg0,world,(u8 *)fn_801C116C(arg0)+0xD0);
+HyColl_SetBackfaceCull(0);HyColl_SetFirstHitOnly(1);
+result=(T_fn_801A60F4_result *)HyColl_QuerySegment(world,(u8 *)SlgUnit_GetTeamData(arg0)+0xD0,points,hit);
+}else result=(T_fn_801A60F4_result *)fn_801B8264(arg0,world,(u8 *)SlgUnit_GetTeamData(arg0)+0xD0);
 if(!result)return 0;
 id=result->f2C;
 for(i=0;i<count;i++){
@@ -359,7 +359,7 @@ s32 SlgUnit_AreaMove(S801A62EC *arg0, void *__restrict arg1) {
     } else {
         list = NULL;
     }
-    {void *obj = (void *) fn_801866F0(list, id);
+    {void *obj = (void *) SlgMapSys_GetFieldGrid(list, id);
     if (obj == NULL) {
         return 0;
     }
@@ -378,7 +378,7 @@ s32 SlgUnit_AreaMove(S801A62EC *arg0, void *__restrict arg1) {
     } else {
         model = tbl[idx];
     }
-    if (fn_80142D94(obj, pos, (u8 *) model + 0x294, pos, 0,
+    if (SlgGrid_FindFreePos(obj, pos, (u8 *) model + 0x294, pos, 0,
                     fn_801CC868(flag != 0, arg0->f94),
                     1.10000002f) == 0) {
         GnkErrorf(lbl_803C2EF8.s0);
@@ -456,11 +456,11 @@ if(!lbl_8056FFD8) { lbl_8056FFE0[0]=0;lbl_8056FFE0[1]=1;lbl_8056FFD8=1; }
 return (s32)lbl_8056FFE0;
 }
 
-s32 fn_801A672C(volatile S801A672C *arg0) {
+s32 SlgUnit_LoadAreaMoveRes(volatile S801A672C *arg0) {
     s32 GnkGetBufferHeap();
     void *GnkTask_New(s32);
     void *SlgFile_ctor(void *, void *, const char *, s32);
-    void fn_801CCE20(void *, s32, s32);
+    void SlgFile_Read(void *, s32, s32);
     s32 SlgMakeUnitResPath(Arg801CD344, s32);
     extern const Str803C2EF8 lbl_803C2EF8;
     s32 temp_r31;
@@ -472,10 +472,10 @@ s32 fn_801A672C(volatile S801A672C *arg0) {
     if (var_r3 != NULL) var_r3 = (SlgFile *)(SlgFile_ctor(var_r3, ((S801A672C *)arg0), lbl_803C2EF8.s27, temp_r31));
     arg0->f4BC = var_r3;
     if (var_r3 == NULL) return 0;
-    fn_801CCE20(arg0->f4BC, GnkGetBufferHeap(), 0);
+    SlgFile_Read(arg0->f4BC, GnkGetBufferHeap(), 0);
     return 1;
 }
-void fn_801A67E0(S801A67E0 *arg0) {
+void SlgUnit_ReleaseAreaMoveRes(S801A67E0 *arg0) {
     Obj80406E20V *obj;
 
     if (((s32)arg0->fB4) & 8) {
@@ -488,11 +488,11 @@ void fn_801A67E0(S801A67E0 *arg0) {
     }
 }
 
-s32 fn_801A6844(Obj80406E20 *arg0) {
+s32 SlgUnit_IsAreaMoveResRequested(SlgUnit *arg0) {
     return arg0->fB4 & 8;
 }
 
-s32 fn_801A6850(Obj80406E20 *arg0) {
+s32 SlgUnit_IsAreaMoveResLoaded(SlgUnit *arg0) {
     SlgFile *temp_r3;
 
     if (!(arg0->fB4 & 8)) {
@@ -516,7 +516,7 @@ void *lbl_80406490[20] = {
     &IzTask_Phase1Post, &fn_801A694C, &IzTask_Phase2Post, &IzTask_Phase3Pre,
     &fn_801A6A88, &fn_801A6B88, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &fn_801A6914, 0, 0,
-    &fn_801A788C, &fn_8019A3D0, &fn_801A7894, &fn_801A6EDC
+    &fn_801A788C, &SlgMsgNode_BroadcastMessage, &fn_801A7894, &fn_801A6EDC
 };  /* 0x80406490 size 0x50 */
 
 void *fn_801A6888(Obj80406490 *arg0, s32 arg1, s32 arg2) {

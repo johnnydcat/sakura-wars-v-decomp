@@ -1,7 +1,7 @@
 /* Functions from 0x80092DF0 to 0x80095508, a part of text_8009253C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S800951E0.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 #include "cls/Obj804074E0.h"
 #include "cls/Obj80407660.h"
 #include "cls/Obj8040A4D0.h"
@@ -213,7 +213,7 @@ void MrsPalette_ctor(MrsPalette *arg0) {
     arg0->f14 = 0;
 }
 
-void *MrsPalette_dtor(Obj803DF4E0 *arg0, s32 arg1) {
+void *MrsPalette_dtor(IzBase *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     extern u8 IzBase_vtbl[];
 
@@ -251,7 +251,7 @@ void MrsUnit_RemoveQueuedMessage(u8 *arg0, u8 *arg1);
 /* ---- functions from auto/text_80092E80.c (same original file: merged) ---- */
 #include "common.h"
 
-void fn_80092E80(s32 arg0,T_fn_80093988_p *arg1) {
+void MrsPalette_Setup(s32 arg0,T_fn_80093988_p *arg1) {
 void *IzMemCopy(void *,const void *,u32);
 void *IzMemSet(void *,s32,u32);
 f64 pow(f32,f32);
@@ -438,13 +438,13 @@ arg0=(S800930F8 *)(arg0->f4);
 }
 }
 
-void fn_80093988(s32 arg0, s32 arg1) {
+void MrsPalette_LoadHsl(s32 arg0, s32 arg1) {
     typedef union {
         u64 v;
         struct { s32 hi; s32 lo; } i;
         struct { s32 hi; f32 lo; } f;
     } Word;
-    void fn_80092E80(s32, T_fn_80093988_p *);
+    void MrsPalette_Setup(s32, T_fn_80093988_p *);
     u64 IzHslNode_GetValue(Word *);
     u64 IzHslNode_GetChild(s32, s32);
     u64 IzHslNode_GetNext(Word *);
@@ -468,7 +468,7 @@ void fn_80093988(s32 arg0, s32 arg1) {
         t4.v = IzHslNode_GetValue(&x);
         *++p = t4.f.lo;
     }
-    fn_80092E80(arg0, (T_fn_80093988_p *)buf);
+    MrsPalette_Setup(arg0, (T_fn_80093988_p *)buf);
 }
 
 M2C_UNK MrsMsg_Init(S80093A40 *arg0) {

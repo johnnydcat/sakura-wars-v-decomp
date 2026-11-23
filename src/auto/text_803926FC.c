@@ -1,6 +1,6 @@
 /* Functions from 0x803926FC to 0x8039593C, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* Tex80392E38: the texture header fn_80392E38 detiles (format bits at 0x20, image at 0x2C, done flag at 0x58) */
+/* Tex80392E38: the texture header IzTex_Split4x4 detiles (format bits at 0x20, image at 0x2C, done flag at 0x58) */
 typedef struct Tex80392E38 {
     u8 p0[0x4];
     u16 f4; /* width */
@@ -12,16 +12,16 @@ typedef struct Tex80392E38 {
     u8 p30[0x28];
     s32 f58; /* detiled */
 } Tex80392E38;
-/* Vtx80395254: a 24-byte vertex {position, texture coordinate, RGBA colour} drawn by fn_80395254 */
+/* Vtx80395254: a 24-byte vertex {position, texture coordinate, RGBA colour} drawn by HyPrimList_DrawTexVerts */
 struct Vtx80395254 { f32 x, y, z, u, v; u32 color; };
-/* VtxC8039544C: a 16-byte vertex {position, RGBA colour} drawn by fn_8039544C, fn_80395500 */
+/* VtxC8039544C: a 16-byte vertex {position, RGBA colour} drawn by HyPrimList_DrawColorVertsProj, HyPrimList_DrawColorVerts */
 struct VtxC8039544C { f32 x, y, z; u32 color; };
-/* Sprite80395690: a billboard drawn by fn_80395690 {centre, half size, uv rectangle, RGBA colour, rotation} */
+/* Sprite80395690: a billboard drawn by HyPrimList_DrawSprite {centre, half size, uv rectangle, RGBA colour, rotation} */
 struct Sprite80395690 { f32 x, y, z, w, h, u0, v0, u1, v1; u32 color; s32 angle; };
 #include "cls/S8039289C.h"
 #include "cls/S8039290C.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80392C3C: first parameter of fn_80392C3C */
+/* S80392C3C: first parameter of HyPrimList_Append */
 typedef struct S80392C3C {
     void *f0;
     struct S80392C3C_f4 *f4;
@@ -34,18 +34,18 @@ typedef struct T_lbl_8056DE40 {
     s32 fC; /* entries per block */
     s32 f10;
 } T_lbl_8056DE40;
-/* S80392D14: first parameter of fn_80392D14; merged: S80392D70 */
+/* S80392D14: first parameter of IzTex_SelectTile; merged: S80392D70 */
 #define S80392D14_MEMBERS \
     s32 f0; \
     u16 f4; \
     u16 f6;
 typedef struct S80392D14 { S80392D14_MEMBERS } S80392D14;
-/* S80395830: first parameter of fn_80395830 */
+/* S80395830: first parameter of HyScreenData_Copy */
 #define S80395830_MEMBERS \
     u8 p0[0x20]; \
     s32 f20;
 typedef struct S80395830 { S80395830_MEMBERS } S80395830;
-/* S80395880: first parameter of fn_80395880 */
+/* S80395880: first parameter of HyScreenData_LoadChunk */
 #define S80395880_MEMBERS \
     u8 p0[0x20]; \
     u8 *f20;
@@ -250,30 +250,30 @@ typedef struct Color4b {
 extern Color4b lbl_80570B04;
 extern Color4b lbl_80570B00;
 
-void fn_80388C98(void);
+void IzScratch_Reset(void);
 
-s32 fn_80388CAC(s32 arg0);
+s32 IzScratch_Alloc(s32 arg0);
 
 
-void fn_803926FC(s32 arg0) {
+void HySetDefaultBlendMode(s32 arg0) {
     extern T_lbl_8056E020 lbl_8056E020;
-    extern s32 lbl_80570B54;
-    lbl_80570B54 = arg0;
+    extern s32 gHyPrimBlendMode;
+    gHyPrimBlendMode = arg0;
     lbl_8056E020.f44 = arg0;
 }
 
-void fn_80392710(s32 arg0) {
+void HySetDefaultTexFilter(s32 arg0) {
     extern T_lbl_8056E4A0 lbl_8056E4A0;
-    extern s32 lbl_80570B58;
+    extern s32 gHyPrimTexFilter;
     M2C_UNK IzRState_Invalidate(M2C_UNK);
     lbl_8056E4A0.f2C = arg0;
     IzRState_Invalidate(1);
-    lbl_80570B58 = arg0;
+    gHyPrimTexFilter = arg0;
 }
 
-void fn_80392750(s32 arg0) {
+void HySetDefaultTexWrap(s32 arg0) {
     extern T_lbl_8056E020 lbl_8056E020;
-    extern s64 lbl_80570B60;
+    extern s64 gHyPrimTexWrap;
     s32 var_r4;
 
     if (arg0 == 0) {
@@ -288,12 +288,12 @@ void fn_80392750(s32 arg0) {
         return;
     }
     lbl_8056E020.f48 = var_r4;
-    lbl_80570B60 = var_r4;
+    gHyPrimTexWrap = var_r4;
 }
 
-void fn_803927B0(s64 arg0) {
+void HySetDefaultTexWrap64(s64 arg0) {
     extern T_lbl_8056E020 lbl_8056E020;
-    extern s64 lbl_80570B60;
+    extern s64 gHyPrimTexWrap;
     s32 var_r4;
 
     if (arg0 == 0) {
@@ -308,57 +308,57 @@ void fn_803927B0(s64 arg0) {
         return;
     }
     lbl_8056E020.f48 = var_r4;
-    lbl_80570B60 = var_r4;
+    gHyPrimTexWrap = var_r4;
 }
 
-s32 fn_80393074(s32 arg0, s32 arg1, s64 arg2);
+s32 HyPrimList_AddState(s32 arg0, s32 arg1, s64 arg2);
 
-void fn_8039281C(s32 arg0, s32 arg1) {
-    extern s32 lbl_80570B50;
-    lbl_80570B50 = arg1;
-    fn_80393074(arg0, 9, arg1);
+void HyPrimList_SetZMode(s32 arg0, s32 arg1) {
+    extern s32 gHyPrimZMode;
+    gHyPrimZMode = arg1;
+    HyPrimList_AddState(arg0, 9, arg1);
 }
 
-void fn_80392830(s32 arg0, s32 arg1) {
-    extern s32 lbl_80570B54;
-    lbl_80570B54 = arg1;
-    fn_80393074(arg0, 3, arg1);
+void HyPrimList_SetBlendMode(s32 arg0, s32 arg1) {
+    extern s32 gHyPrimBlendMode;
+    gHyPrimBlendMode = arg1;
+    HyPrimList_AddState(arg0, 3, arg1);
 }
 
-void fn_80392844(s32 arg0, s32 arg1) {
-    extern s32 lbl_80570B58;
-    lbl_80570B58 = arg1;
-    fn_80393074(arg0, 5, arg1);
+void HyPrimList_SetTexFilter(s32 arg0, s32 arg1) {
+    extern s32 gHyPrimTexFilter;
+    gHyPrimTexFilter = arg1;
+    HyPrimList_AddState(arg0, 5, arg1);
 }
 
-void fn_80392858(s32 arg0, s32 arg1) {
-    extern s64 lbl_80570B60;
+void HyPrimList_SetTexWrap(s32 arg0, s32 arg1) {
+    extern s64 gHyPrimTexWrap;
     s64 value = arg1;
 
-    lbl_80570B60 = value;
-    fn_80393074(arg0, 4, value);
+    gHyPrimTexWrap = value;
+    HyPrimList_AddState(arg0, 4, value);
 }
 
-void fn_80392870(s32 arg0) {
-    extern s32 lbl_80570B68;
-    lbl_80570B68 = arg0;
+void HySetRenderPass(s32 arg0) {
+    extern s32 gHyRenderPass;
+    gHyRenderPass = arg0;
 }
 
 
-s32 fn_80392878(s32 arg0) {
-    extern s32 lbl_80570B68;
+s32 HyIsRenderPass(s32 arg0) {
+    extern s32 gHyRenderPass;
 
-    if (lbl_80570B68 == 3) {
+    if (gHyRenderPass == 3) {
         return 1;
     }
-    return arg0 == lbl_80570B68;
+    return arg0 == gHyRenderPass;
 }
 
-void fn_8039289C(S8039289C *arg0, s32 arg1, s32 arg2) {
-    extern void fn_803A1938(void);
+void HyPrimList_Init(S8039289C *arg0, s32 arg1, s32 arg2) {
+    extern void IzDispBuf_Flush(void);
 
     if (arg0 != NULL) {
-        fn_803A1938();
+        IzDispBuf_Flush();
         arg0->f0 = 0;
         arg0->f4 = 0;
         arg0->f8 = arg1;
@@ -368,25 +368,25 @@ void fn_8039289C(S8039289C *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_80392908(void) {
+void HyPrimList_End(void) {
 
 }
 
-void fn_8039290C(S8039290C *arg0, void *arg1) {
-    s32 fn_80392878(s32);
+void HyPrimList_Draw(S8039290C *arg0, void *arg1) {
+    s32 HyIsRenderPass(s32);
     M2C_UNK GXSetChanCtrl();
-    s32 fn_8039FFA0(u32);
-    void fn_80394D28(S8039290C *, s32, s32, s32);
-    void fn_80394E74(T_fn_803942C4_arg1_2 *);
-    void fn_80395004(s32 *);
-    void fn_80395104(s32, struct Vtx80395254 *, u32);
-    void fn_80395254(S8039290C *, struct Vtx80395254 *, s32);
-    void fn_8039544C(S8039290C *, struct VtxC8039544C *, u32);
-    void fn_80395500(S8039290C *, struct VtxC8039544C *, u32);
-    void fn_80395690(S8039290C *, struct Sprite80395690 *, f32 *);
-    void fn_80392D14(S80392D14 *, void **, s32);
-    void fn_80392D70(S80392D14 *, void **);
-    s32 fn_80392E38(Tex80392E38 *);
+    s32 IzRender_GetTexListEntry(u32);
+    void HyPrimList_SetupRender(S8039290C *, s32, s32, s32);
+    void HyPrim_SetupTev(T_fn_803942C4_arg1_2 *);
+    void HyPrimList_ApplyState(s32 *);
+    void HyPrimList_DrawTexVertsProj(s32, struct Vtx80395254 *, u32);
+    void HyPrimList_DrawTexVerts(S8039290C *, struct Vtx80395254 *, s32);
+    void HyPrimList_DrawColorVertsProj(S8039290C *, struct VtxC8039544C *, u32);
+    void HyPrimList_DrawColorVerts(S8039290C *, struct VtxC8039544C *, u32);
+    void HyPrimList_DrawSprite(S8039290C *, struct Sprite80395690 *, f32 *);
+    void IzTex_SelectTile(S80392D14 *, void **, s32);
+    void IzTex_RestoreTile(S80392D14 *, void **);
+    s32 IzTex_Split4x4(Tex80392E38 *);
     extern const s32 lbl_8056FB94;
     extern s32 lbl_80570B74;
     
@@ -397,7 +397,7 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
     S8039290C_f0 *node;
     void *out;
 
-    if (lbl_8056FB94 != 0 && fn_80392878(arg0->f10) != 0) {
+    if (lbl_8056FB94 != 0 && HyIsRenderPass(arg0->f10) != 0) {
         primary = -1;
         secondary = -1;
         switch (arg0->f8) {
@@ -434,7 +434,7 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
         current = 0;
         active = 1;
         if (secondary != 0) {
-            current = fn_8039FFA0(0);
+            current = IzRender_GetTexListEntry(0);
         }
         node = ((void *)arg0->f0);
         arg1 = arg1 ? arg1 : (lbl_803DB7A0);
@@ -443,46 +443,46 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
             lbl_80570B74 = (s32) arg1;
             out = ((s32 *)lbl_803DB7A0);
         }
-        fn_80394D28(arg0, primary, secondary, (s32) out);
+        HyPrimList_SetupRender(arg0, primary, secondary, (s32) out);
         while (node != NULL) {
             switch (node->f0) {
             case 1:
                 if (active != 0) {
                     last = current;
                     active = 0;
-                    fn_80394E74((T_fn_803942C4_arg1_2 *)last);
+                    HyPrim_SetupTev((T_fn_803942C4_arg1_2 *)last);
                 }
                 if (primary != 0) {
-                    fn_80395254(arg0, (struct Vtx80395254 *)node->fC, node->f8);
+                    HyPrimList_DrawTexVerts(arg0, (struct Vtx80395254 *)node->fC, node->f8);
                 } else {
-                    fn_80395104((s32) arg0, (struct Vtx80395254 *) node->fC, node->f8);
+                    HyPrimList_DrawTexVertsProj((s32) arg0, (struct Vtx80395254 *) node->fC, node->f8);
                 }
                 break;
             case 2:
                 if (active != 0) {
                     last = current;
                     active = 0;
-                    fn_80394E74((T_fn_803942C4_arg1_2 *)last);
+                    HyPrim_SetupTev((T_fn_803942C4_arg1_2 *)last);
                 }
                 if (primary != 0) {
-                    fn_80395500(arg0, (struct VtxC8039544C *) node->fC, node->f8);
+                    HyPrimList_DrawColorVerts(arg0, (struct VtxC8039544C *) node->fC, node->f8);
                 } else {
-                    fn_8039544C(arg0, (struct VtxC8039544C *) node->fC, node->f8);
+                    HyPrimList_DrawColorVertsProj(arg0, (struct VtxC8039544C *) node->fC, node->f8);
                 }
                 break;
             case 3: {
                 S8039290C_f0_fC *part = node->fC;
-                current = fn_8039FFA0(part->f2C);
+                current = IzRender_GetTexListEntry(part->f2C);
                 if (active != 0 || last != current) {
                     last = current;
                     active = 0;
-                    fn_80394E74((T_fn_803942C4_arg1_2 *)last);
+                    HyPrim_SetupTev((T_fn_803942C4_arg1_2 *)last);
                 }
-                fn_80395690(arg0, (struct Sprite80395690 *) part, (f32 *) out);
+                HyPrimList_DrawSprite(arg0, (struct Sprite80395690 *) part, (f32 *) out);
                 break;
             }
             case 6:
-                current = fn_8039FFA0((u32) node->fC);
+                current = IzRender_GetTexListEntry((u32) node->fC);
                 if (last != current) {
                     active = 1;
                 }
@@ -492,13 +492,13 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
                     last = current;
                     active = 0;
                 }
-                ((s32 (*)(void *, s32)) fn_80392E38)((void *) ((T_fn_8039290C_last *)((void *) last))->f0, (s32) node->fC);
-                ((void (*)(void *, void *, void *, s32)) fn_80392D14)(sp8, (void *) last, node->fC, node->f8);
-                fn_80394E74((T_fn_803942C4_arg1_2 *)last);
-                ((void (*)(void *, void *)) fn_80392D70)(sp8, (void *) last);
+                ((s32 (*)(void *, s32)) IzTex_Split4x4)((void *) ((T_fn_8039290C_last *)((void *) last))->f0, (s32) node->fC);
+                ((void (*)(void *, void *, void *, s32)) IzTex_SelectTile)(sp8, (void *) last, node->fC, node->f8);
+                HyPrim_SetupTev((T_fn_803942C4_arg1_2 *)last);
+                ((void (*)(void *, void *)) IzTex_RestoreTile)(sp8, (void *) last);
                 break;
             case 7:
-                fn_80395004((s32 *) node);
+                HyPrimList_ApplyState((s32 *) node);
                 active = 1;
                 break;
             }
@@ -507,16 +507,16 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
     }
 }
 
-void fn_80392BF0(s32 arg0) {
+void HyPrimList_AllocMem(s32 arg0) {
     void *IzDispBuf_Alloc(s32, s32);
 
     IzDispBuf_Alloc(arg0, 0);
 }
 
-void *fn_80392BF8(s32 arg0) {
+void *HyPrimList_NewCmd(s32 arg0) {
     S80392C3C_f4 *p;
 
-    p = ((void *(*)(s32))fn_80392BF0)(0x10);
+    p = ((void *(*)(s32))HyPrimList_AllocMem)(0x10);
     p->f4 = 0;
     p->f0 = arg0;
     p->f8 = 0;
@@ -524,7 +524,7 @@ void *fn_80392BF8(s32 arg0) {
     return p;
 }
 
-void fn_80392C3C(S80392C3C *arg0, S80392C3C_f4 *arg1) {
+void HyPrimList_Append(S80392C3C *arg0, S80392C3C_f4 *arg1) {
     if (arg0->f0 == NULL) {
         arg0->f0 = arg1;
         arg0->f4 = arg1;
@@ -534,29 +534,29 @@ void fn_80392C3C(S80392C3C *arg0, S80392C3C_f4 *arg1) {
     arg0->f4 = arg1;
 }
 
-s32 fn_80392C64(s32 arg0, s32 arg1) {
-    void *fn_80392BF8(s32);
+s32 HyPrimList_AddTexture(s32 arg0, s32 arg1) {
+    void *HyPrimList_NewCmd(s32);
     S80392C3C_f4 *p;
 
-    p = fn_80392BF8(6);
+    p = HyPrimList_NewCmd(6);
     p->fC = arg1;
-    fn_80392C3C((void *)arg0, p);
+    HyPrimList_Append((void *)arg0, p);
     return 1;
 }
 
-s32 fn_80392CB4(s32 arg0, s32 arg1, s32 arg2) {
-    void *fn_80392BF8(s32);
+s32 HyPrimList_AddTextureTile(s32 arg0, s32 arg1, s32 arg2) {
+    void *HyPrimList_NewCmd(s32);
     S80392C3C_f4 *p;
 
-    p = fn_80392BF8(8);
+    p = HyPrimList_NewCmd(8);
     p->fC = arg1;
     p->f8 = arg2;
-    fn_80392C3C((void *)arg0, p);
+    HyPrimList_Append((void *)arg0, p);
     return 1;
 }
 
-void fn_80392D14(S80392D14 *arg0, void **arg1, s32 arg2);
-void fn_80392D14(S80392D14 *arg0, void **arg1, s32 arg2) {
+void IzTex_SelectTile(S80392D14 *arg0, void **arg1, s32 arg2);
+void IzTex_SelectTile(S80392D14 *arg0, void **arg1, s32 arg2) {
     u16 w;
     u16 h;
     T_fn_80392D14_p *p;
@@ -572,8 +572,8 @@ void fn_80392D14(S80392D14 *arg0, void **arg1, s32 arg2) {
     p->f2C += arg2 * (p->f20 * (w * h) / 8);
 }
 
-void fn_80392D70(S80392D14 *arg0, void **arg1);
-void fn_80392D70(S80392D14 *arg0, void **arg1) {
+void IzTex_RestoreTile(S80392D14 *arg0, void **arg1);
+void IzTex_RestoreTile(S80392D14 *arg0, void **arg1) {
     T_fn_80392D70_temp_r4 *temp_r4;
 
     temp_r4 = *arg1;
@@ -582,7 +582,7 @@ void fn_80392D70(S80392D14 *arg0, void **arg1) {
     temp_r4->f6 = (u16) arg0->f6;
 }
 
-s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
+s32 IzTex_TileOffset(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     u32 mask;
     if (arg0 == 8) {
         return (((arg3 >> 3) + (arg4 >> 2) * ((arg1 + 7) >> 3)) << 5) + ((arg3 & 7) + ((arg4 & 3) << 3));
@@ -597,8 +597,8 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
 
 extern s32 lbl_80570B70;
 
-s32 fn_80392E38(Tex80392E38 *arg0);
-s32 fn_80392E38(Tex80392E38 *arg0) {
+s32 IzTex_Split4x4(Tex80392E38 *arg0);
+s32 IzTex_Split4x4(Tex80392E38 *arg0) {
  M2C_UNK memcpy(); void DCFlushRange(void *,u32);
  u32 so; u32 sy,y,x; s32 step,bpp; u32 w,h,i; s32 size,rowSize; u32 sx,syb; u8 *src,*dst; u16 fullHeight,fullWidth; u8 fmt;
  if (arg0->f58!=0) return 0;
@@ -607,78 +607,78 @@ s32 fn_80392E38(Tex80392E38 *arg0) {
  if(step<=0)step=1; bpp=fmt>>3; if(bpp<=0)bpp=1;
  size=fullWidth * fullHeight * fmt/8;
  rowSize=(u32)(w*h*fmt)>>3;
- fn_80388C98(); dst=(u8*)fn_80388CAC(size); lbl_80570B70=(s32)dst; src=arg0->f2C;
+ IzScratch_Reset(); dst=(u8*)IzScratch_Alloc(size); lbl_80570B70=(s32)dst; src=arg0->f2C;
  for(i=0;i<16;i++){sx=w*(i&3);syb=h*(i>>2);
  for(y=0;y<h;y++){sy=syb+y;for(x=0;x<w;x+=step){
  u32 d;
- so=fn_80392D90(arg0->f20,arg0->f4,arg0->f6,sx+x,sy);
- d=fn_80392D90(arg0->f20,w,h,x,y);
+ so=IzTex_TileOffset(arg0->f20,arg0->f4,arg0->f6,sx+x,sy);
+ d=IzTex_TileOffset(arg0->f20,w,h,x,y);
  {s32 k; for(k=0;k<bpp;k++) dst[d+k]=src[so+k];}
  }}dst+=rowSize;}
  memcpy(src,lbl_80570B70,size);DCFlushRange(src,size);return 0;
 }
 
-s32 fn_80393074(s32 arg0, s32 arg1, s64 arg2) {
-    void *fn_80392BF8(s32);
+s32 HyPrimList_AddState(s32 arg0, s32 arg1, s64 arg2) {
+    void *HyPrimList_NewCmd(s32);
     S80392C3C_f4 *p;
 
-    p = fn_80392BF8(7);
+    p = HyPrimList_NewCmd(7);
     p->f8 = arg1;
     p->fC = arg2;
-    fn_80392C3C((void *)arg0, p);
+    HyPrimList_Append((void *)arg0, p);
     return 1;
 }
 
-s32 fn_803930D4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void *fn_80392BF8(s32);
+s32 HyPrimList_AddData(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void *HyPrimList_NewCmd(s32);
     void IzStdMemcpy();
     s32 size;
     S80392C3C_f4 *p;
 
     size = arg3 * arg2;
-    p = fn_80392BF8(arg4);
+    p = HyPrimList_NewCmd(arg4);
     p->f4 = 0;
     p->f8 = arg2;
-    p->fC = (s32)(((void *(*)(s32))fn_80392BF0)(size));
+    p->fC = (s32)(((void *(*)(s32))HyPrimList_AllocMem)(size));
     if (p == NULL || ((void *)p->fC) == NULL) {
         return 0;
     }
     if (arg1 != NULL) {
         IzStdMemcpy(((void *)p->fC), arg1, size);
     }
-    fn_80392C3C(arg0, p);
+    HyPrimList_Append(arg0, p);
     return 1;
 }
 
-void fn_8039316C(M2C_UNK arg0, Vertex8039318C *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    M2C_UNK fn_8039318C(M2C_UNK, Vertex8039318C *, M2C_UNK, M2C_UNK, M2C_UNK);
-    fn_8039318C(arg0, arg1, arg2, arg3, 0);
+void HyPrimList_AddTexVerts(M2C_UNK arg0, Vertex8039318C *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    M2C_UNK HyPrimList_AddTexVertsMtx(M2C_UNK, Vertex8039318C *, M2C_UNK, M2C_UNK, M2C_UNK);
+    HyPrimList_AddTexVertsMtx(arg0, arg1, arg2, arg3, 0);
 }
 
-void fn_80393174(M2C_UNK arg0, const struct VtxC8039544C *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    M2C_UNK fn_803932D0(M2C_UNK, const struct VtxC8039544C *, M2C_UNK, M2C_UNK, M2C_UNK);
-    fn_803932D0(arg0, arg1, arg2, arg3, 0);
+void HyPrimList_AddColorVerts(M2C_UNK arg0, const struct VtxC8039544C *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    M2C_UNK HyPrimList_AddColorVertsMtx(M2C_UNK, const struct VtxC8039544C *, M2C_UNK, M2C_UNK, M2C_UNK);
+    HyPrimList_AddColorVertsMtx(arg0, arg1, arg2, arg3, 0);
 }
 
-void fn_8039317C(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80393404();
-    fn_80393404(arg0, arg1, arg2, 0);
+void HyPrimList_AddSprites(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK HyPrimList_AddSpritesMtx();
+    HyPrimList_AddSpritesMtx(arg0, arg1, arg2, 0);
 }
 
-void fn_80393184(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_803934F8(s32, const struct VtxC8039544C *, s32, s32, s32, s32);
+void HyPrimList_AddFlatVerts(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK HyPrimList_AddFlatVertsMtx(s32, const struct VtxC8039544C *, s32, s32, s32, s32);
 
-    fn_803934F8(arg0, arg1, arg2, arg3, arg4, 0);
+    HyPrimList_AddFlatVertsMtx(arg0, arg1, arg2, arg3, arg4, 0);
 }
 
-s32 fn_8039318C(s32 arg0, Vertex8039318C *arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 fn_8039318C(s32 arg0, Vertex8039318C *arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 HyPrimList_AddTexVertsMtx(s32 arg0, Vertex8039318C *arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 HyPrimList_AddTexVertsMtx(s32 arg0, Vertex8039318C *arg1, s32 arg2, s32 arg3, s32 arg4) {
    M2C_UNK IzMtx_MultVec();
   Vertex8039318C *dst; Vertex8039318C *src; s32 total; s32 k; s32 i; s32 j;
  f32 v[3]; Vertex8039318C buf[256];
  total=0;
  if(arg4==0) {
- for(k=0;k<arg2;k+=arg3) { total+=fn_803930D4((void *)arg0,(void *)arg1,arg3,0x18,1); arg1+=arg3; }
+ for(k=0;k<arg2;k+=arg3) { total+=HyPrimList_AddData((void *)arg0,(void *)arg1,arg3,0x18,1); arg1+=arg3; }
  } else if(arg3<256) {
  for(i=0;i<arg2;i+=arg3) {
  dst=buf;
@@ -688,14 +688,14 @@ s32 fn_8039318C(s32 arg0, Vertex8039318C *arg1, s32 arg2, s32 arg3, s32 arg4) {
  IzMtx_MultVec(v,arg4,v);
  dst->x=v[0]; dst->y=v[1]; dst->z=v[2]; dst->u=src->u; dst->v=src->v; dst->c=src->c; dst++;
  }
- total+=fn_803930D4((void *)arg0,buf,arg3,sizeof(Vertex8039318C),1);
+ total+=HyPrimList_AddData((void *)arg0,buf,arg3,sizeof(Vertex8039318C),1);
  }
  }
  return total;
 }
 
-s32 fn_803932D0(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 fn_803932D0(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 HyPrimList_AddColorVertsMtx(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 HyPrimList_AddColorVertsMtx(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s32 arg4) {
     typedef struct VtxC8039544C V;
     M2C_UNK IzMtx_MultVec();
     s32 i;
@@ -709,7 +709,7 @@ s32 fn_803932D0(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s
     total = 0;
     if (arg4 == 0) {
         for (i = 0; i < arg2; i += arg3) {
-            total += fn_803930D4((void *)arg0, (void *)arg1, arg3, 0x10, 2);
+            total += HyPrimList_AddData((void *)arg0, (void *)arg1, arg3, 0x10, 2);
             arg1 += arg3;
         }
     } else if (arg3 < 0x100) {
@@ -732,13 +732,13 @@ s32 fn_803932D0(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s
                 buf[j].z = v[2];
                 buf[j].color = src->color;
             }
-            total += fn_803930D4((void *)arg0, buf, arg3, 0x10, 2);
+            total += HyPrimList_AddData((void *)arg0, buf, arg3, 0x10, 2);
         }
     }
     return total;
 }
-M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3);
-M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
+M2C_UNK HyPrimList_AddSpritesMtx(s32 arg0, Params *arg1, s32 arg2, s32 arg3);
+M2C_UNK HyPrimList_AddSpritesMtx(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
     M2C_UNK IzMtx_MultVec();
     Params tmp;
     Params *p;
@@ -752,14 +752,14 @@ M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
         if (arg3 != 0) {
             IzMtx_MultVec((f32 *) &tmp, arg3, (f32 *) arg1);
         }
-        sum += fn_803930D4((void *) arg0, &tmp, 1, 0x30, 3);
+        sum += HyPrimList_AddData((void *) arg0, &tmp, 1, 0x30, 3);
         p++;
     }
     return sum;
 }
 
-s32 fn_803934F8(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-s32 fn_803934F8(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 HyPrimList_AddFlatVertsMtx(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+s32 HyPrimList_AddFlatVertsMtx(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK IzMtx_MultVec();
     f32 vec[3];
     struct VtxC8039544C buf[256];
@@ -796,41 +796,41 @@ s32 fn_803934F8(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s
                 q->color = arg4;
                 q++;
             }
-            total += fn_803930D4((void *) arg0, buf, arg3, 0x10, 2);
+            total += HyPrimList_AddData((void *) arg0, buf, arg3, 0x10, 2);
         }
     }
     return total;
 }
 
-s32 fn_803935F0(S80392C3C *arg0, s32 arg1) {
-    extern T_lbl_8056DE40 lbl_8056DE40;
+s32 HyPrimBatch_Begin(S80392C3C *arg0, s32 arg1) {
+    extern T_lbl_8056DE40 gHyPrimBatch;
 
-    lbl_8056DE40.f0 = arg0;
-    lbl_8056DE40.f4 = 0;
-    lbl_8056DE40.fC = arg1;
+    gHyPrimBatch.f0 = arg0;
+    gHyPrimBatch.f4 = 0;
+    gHyPrimBatch.fC = arg1;
     return 1;
 }
 
-s32 fn_80393610(S80392C3C *arg0) {
-    extern T_lbl_8056DE40 lbl_8056DE40;
+s32 HyPrimBatch_BeginNoSize(S80392C3C *arg0) {
+    extern T_lbl_8056DE40 gHyPrimBatch;
 
-    lbl_8056DE40.f0 = arg0;
-    lbl_8056DE40.f4 = 0;
-    lbl_8056DE40.fC = 0;
+    gHyPrimBatch.f0 = arg0;
+    gHyPrimBatch.f4 = 0;
+    gHyPrimBatch.fC = 0;
     return 1;
 }
 
-s32 fn_80393630(s32 arg0, f32 a, f32 b, f32 c, f32 d, f32 e) {
+s32 HyPrimBatch_AddVertex(s32 arg0, f32 a, f32 b, f32 c, f32 d, f32 e) {
     typedef struct {
         f32 a, b, c, d, e;
         s32 f;
     } Entry;
-    extern T_lbl_8056DE40 lbl_8056DE40;
-    T_lbl_8056DE40 *state = &lbl_8056DE40;
+    extern T_lbl_8056DE40 gHyPrimBatch;
+    T_lbl_8056DE40 *state = &gHyPrimBatch;
     Entry *entry;
 
     if (state->f4 == 0) {
-        fn_803930D4(state->f0, NULL, state->fC, sizeof(Entry), 1);
+        HyPrimList_AddData(state->f0, NULL, state->fC, sizeof(Entry), 1);
     }
     entry = (Entry *) state->f0->f4->fC + state->f4;
     entry->a = a;
@@ -846,8 +846,8 @@ s32 fn_80393630(s32 arg0, f32 a, f32 b, f32 c, f32 d, f32 e) {
     return 1;
 }
 
-void fn_80393700(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
-    M2C_UNK fn_80393630(s32, f32, f32, f32, f32, f32);
+void HyPrimBatch_AddVertexMtx(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
+    M2C_UNK HyPrimBatch_AddVertex(s32, f32, f32, f32, f32, f32);
     M2C_UNK IzMtx_MultVec();
     f32 vec[3];
 
@@ -855,12 +855,12 @@ void fn_80393700(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3,
     vec[1] = farg1;
     vec[2] = farg2;
     IzMtx_MultVec(vec, arg1, vec);
-    fn_80393630(arg0, vec[0], vec[1], vec[2], farg3, farg4);
+    HyPrimBatch_AddVertex(arg0, vec[0], vec[1], vec[2], farg3, farg4);
 }
 
-s32 fn_80393784(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7, f32 farg8) {
-    M2C_UNK fn_80393404(s32, Params *, s32, s32);
-    extern T_lbl_8056DE40 lbl_8056DE40;
+s32 HyPrimBatch_AddSprite(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7, f32 farg8) {
+    M2C_UNK HyPrimList_AddSpritesMtx(s32, Params *, s32, s32);
+    extern T_lbl_8056DE40 gHyPrimBatch;
     Params params;
 
     params.i[0] = arg0;
@@ -875,19 +875,19 @@ s32 fn_80393784(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f
     params.f[6] = farg6;
     params.f[7] = farg7;
     params.f[8] = farg8;
-    fn_80393404((s32)lbl_8056DE40.f0, &params, 1, 0);
+    HyPrimList_AddSpritesMtx((s32)gHyPrimBatch.f0, &params, 1, 0);
     return 1;
 }
 
-s32 fn_803937F0(void) {
+s32 HyPrimBatch_End(void) {
     return 1;
 }
 
-s32 fn_803937F8(void) {
+s32 HyPrimBatch_EndNoSize(void) {
     return 1;
 }
 
-void fn_80393800(s32 arg0) {
+void HyPrim_SetZMode(s32 arg0) {
     M2C_UNK HySetZMode(s32);
 
     switch (arg0) {
@@ -1072,7 +1072,7 @@ M2C_UNK HySetZMode(s32 arg0) {
     }
 }
 
-void fn_80393BDC(void) {
+void HyTev_Reset(void) {
     extern T_lbl_8056DE54 lbl_8056DE54;
 
     lbl_8056DE54.f88 = 0;
@@ -1247,23 +1247,23 @@ void fn_803941C8(void) {
     }
 }
 
-void fn_80394D28(S8039290C *arg0, s32 arg1, s32 arg2, s32 arg3);
+void HyPrimList_SetupRender(S8039290C *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void fn_80394E74(T_fn_803942C4_arg1_2 *arg0);
+void HyPrim_SetupTev(T_fn_803942C4_arg1_2 *arg0);
 
-void fn_80395004(s32 *arg0);
+void HyPrimList_ApplyState(s32 *arg0);
 
-void fn_80395104(s32 arg0, struct Vtx80395254 *arg1, u32 arg2);
+void HyPrimList_DrawTexVertsProj(s32 arg0, struct Vtx80395254 *arg1, u32 arg2);
 
-void fn_80395254(S8039290C *arg0, struct Vtx80395254 *vertices, s32 arg2);
+void HyPrimList_DrawTexVerts(S8039290C *arg0, struct Vtx80395254 *vertices, s32 arg2);
 
-void fn_8039544C(S8039290C *arg0, struct VtxC8039544C *arg1, u32 arg2);
+void HyPrimList_DrawColorVertsProj(S8039290C *arg0, struct VtxC8039544C *arg1, u32 arg2);
 
-void fn_80395500(S8039290C *arg0, struct VtxC8039544C *arg1, u32 arg2);
+void HyPrimList_DrawColorVerts(S8039290C *arg0, struct VtxC8039544C *arg1, u32 arg2);
 
-void fn_80395690(S8039290C *arg0, struct Sprite80395690 *arg1, f32 *arg2);
+void HyPrimList_DrawSprite(S8039290C *arg0, struct Sprite80395690 *arg1, f32 *arg2);
 
-s32 fn_8039A8B0(s32 arg0, s32 arg1);
+s32 IzScreenFx_SetupTevStage(s32 arg0, s32 arg1);
 
 s32 IzChunk_GetMagic(s32 *arg0);
 
@@ -1289,11 +1289,11 @@ M2C_UNK IzStdMemZero(M2C_UNK arg0, M2C_UNK arg1);
 
 void IzStdMemcpy(void);
 
-s32 fn_8039FFA0(u32 arg0);
+s32 IzRender_GetTexListEntry(u32 arg0);
 
 void * IzDispBuf_Alloc(s32 arg0, s32 arg1);
 
-void fn_803A1938(void);
+void IzDispBuf_Flush(void);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
@@ -1325,7 +1325,7 @@ extern const f32 lbl_805759D0[2];
 
 #pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 #pragma opt_common_subs off
-void fn_803942C4(s32 arg0, T_fn_803942C4_arg1_2 *arg1, u32 arg2) {
+void HyTev_SetupTexture(s32 arg0, T_fn_803942C4_arg1_2 *arg1, u32 arg2) {
 M2C_UNK GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);
 M2C_UNK GXInitTexObj(GXTexObj_803926FC *, s32, u16, u16, s32, s32, s32, s32);
 M2C_UNK GXInitTexObjCI(GXTexObj_803926FC *, s32, u16, u16, s32, s32, s32, s32, s32);
@@ -1527,7 +1527,7 @@ GXSetProjection((u8*)lbl_8056DEF0,1);
 }
 }
 
-void fn_80394D28(S8039290C *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void HyPrimList_SetupRender(S8039290C *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern T_lbl_8056E558 lbl_8056E558;
     M2C_UNK HySetProjection(M2C_UNK);
     void IzFog_Apply(void);
@@ -1575,16 +1575,16 @@ void fn_80394D28(S8039290C *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma pop
 
-void fn_80394E74(T_fn_803942C4_arg1_2 *arg0) {
+void HyPrim_SetupTev(T_fn_803942C4_arg1_2 *arg0) {
     M2C_UNK GXSetNumTexGens(u8);
     M2C_UNK GXSetNumChans(M2C_UNK);
     M2C_UNK GXSetNumTevStages(u8);
-    void fn_803942C4(s32, T_fn_803942C4_arg1_2 *, u32);
+    void HyTev_SetupTexture(s32, T_fn_803942C4_arg1_2 *, u32);
     extern T_lbl_8056DE54 lbl_8056DE54;
     T_lbl_8056DE54 *p;
 
-    fn_80393BDC();
-    fn_803942C4(0, arg0, 0);
+    HyTev_Reset();
+    HyTev_SetupTexture(0, arg0, 0);
     fn_80393EFC();
     GXSetNumChans(1);
     p = &lbl_8056DE54;
@@ -1592,13 +1592,13 @@ void fn_80394E74(T_fn_803942C4_arg1_2 *arg0) {
     GXSetNumTevStages((u8) p->f94);
 }
 
-void fn_80394EDC(s32 count, s32 *values, u32 *flags) {
-    void fn_80393BDC(void);
+void HyTev_SetupMaterial(s32 count, s32 *values, u32 *flags) {
+    void HyTev_Reset(void);
     
     void fn_803941C8(void);
     void fn_803940E4(void);
-    void fn_803942C4(s32, T_fn_803942C4_arg1_2 *, u32);
-    s32 fn_8039A8B0(s32,s32);
+    void HyTev_SetupTexture(s32, T_fn_803942C4_arg1_2 *, u32);
+    s32 IzScreenFx_SetupTevStage(s32,s32);
     M2C_UNK GXSetNumChans(M2C_UNK);
     M2C_UNK GXSetNumTexGens(u8);
     M2C_UNK GXSetNumTevStages(u8);
@@ -1607,10 +1607,10 @@ void fn_80394EDC(s32 count, s32 *values, u32 *flags) {
     s32 a;
     T_lbl_8056DE54 *base;
     s32 all=1, i;
-    fn_80393BDC();
+    HyTev_Reset();
     for(i=0;i<count;flags++,values++,i++) {
         if(*flags==0x80) all=0;
-        fn_803942C4(i,(T_fn_803942C4_arg1_2 *)(*values),*flags);
+        HyTev_SetupTexture(i,(T_fn_803942C4_arg1_2 *)(*values),*flags);
     }
     if(all) fn_80393EFC();
     fn_803941C8();
@@ -1618,7 +1618,7 @@ void fn_80394EDC(s32 count, s32 *values, u32 *flags) {
     if(lbl_8056E020.f58) {
         base=&lbl_8056DE54;
         a=fn_80393C0C(0,base->f88);
-        if(fn_8039A8B0(fn_80393BFC(0,base->f94),a)) {
+        if(IzScreenFx_SetupTevStage(fn_80393BFC(0,base->f94),a)) {
             base->f88++;
             base->f94++;
         }
@@ -1639,10 +1639,10 @@ void fn_80394FFC(s32 arg0) {
     lbl_8056FB90 = arg0;
 }
 
-void fn_80395004(s32 *arg0) {
+void HyPrimList_ApplyState(s32 *arg0) {
     switch ((u32)arg0[2]) {
     case 9:
-        fn_80393800(arg0[3]);
+        HyPrim_SetZMode(arg0[3]);
         break;
     case 3:
         HySetBlendMode(arg0[3]);
@@ -1656,7 +1656,7 @@ void fn_80395004(s32 *arg0) {
     }
 }
 
-void fn_80395050(f32 *arg0, f32 *arg1) {
+void HyPrim_ProjectVertex(f32 *arg0, f32 *arg1) {
     M2C_UNK IzMtx_MultVec();
     f64 m;
     f32 k;
@@ -1674,7 +1674,7 @@ void fn_80395050(f32 *arg0, f32 *arg1) {
     arg0[2] = arg0[2] * lbl_8056FBB4;
 }
 
-void fn_80395104(s32 arg0, struct Vtx80395254 *arg1, u32 arg2) {
+void HyPrimList_DrawTexVertsProj(s32 arg0, struct Vtx80395254 *arg1, u32 arg2) {
     f32 v[3];
     u32 i;
     u32 alpha;
@@ -1690,7 +1690,7 @@ void fn_80395104(s32 arg0, struct Vtx80395254 *arg1, u32 arg2) {
     GXBegin(0x98,0,(u16)arg2);
     for(i=0;i<arg2;i++,arg1++) {
         alpha = arg1->color >> 24;
-        if(arg0) fn_80395050(v,&arg1->x);
+        if(arg0) HyPrim_ProjectVertex(v,&arg1->x);
         else {v[0]=arg1->x; v[1]=arg1->y; v[2]=arg1->z;}
         z=v[2]; y=v[1]; x=v[0];
         *(volatile f32 *)0xCC008000=x;
@@ -1707,7 +1707,7 @@ void fn_80395104(s32 arg0, struct Vtx80395254 *arg1, u32 arg2) {
     }
 }
 
-void fn_80395254(S8039290C *arg0, struct Vtx80395254 *vertices, s32 arg2) {
+void HyPrimList_DrawTexVerts(S8039290C *arg0, struct Vtx80395254 *vertices, s32 arg2) {
 u32 i,alpha,color;
 
 f32 x,y,z,u,t;
@@ -1724,7 +1724,7 @@ color=vertices->color;
 t=vertices->v;u=vertices->u;*(volatile f32*)0xCC008000=u;*(volatile f32*)0xCC008000=t;
 }}
 
-void fn_8039544C(S8039290C *arg0, struct VtxC8039544C *arg1, u32 arg2) {
+void HyPrimList_DrawColorVertsProj(S8039290C *arg0, struct VtxC8039544C *arg1, u32 arg2) {
     f32 v[3];
     u32 i;
     u32 color;
@@ -1732,7 +1732,7 @@ void fn_8039544C(S8039290C *arg0, struct VtxC8039544C *arg1, u32 arg2) {
 
     GXBegin(0x98, 0, (u16)arg2);
     for (i = 0; i < arg2; i++) {
-        fn_80395050(v, &arg1->x);
+        HyPrim_ProjectVertex(v, &arg1->x);
         z = v[2];
         y = v[1];
         x = v[0];
@@ -1748,7 +1748,7 @@ void fn_8039544C(S8039290C *arg0, struct VtxC8039544C *arg1, u32 arg2) {
     }
 }
 
-void fn_80395500(S8039290C *arg0, struct VtxC8039544C *arg1, u32 arg2) {
+void HyPrimList_DrawColorVerts(S8039290C *arg0, struct VtxC8039544C *arg1, u32 arg2) {
 s32 i; u32 color; f32 x,y,z;
 GXBegin(0x98,0,(u16)arg2);
 for(i=0;i<arg2;i++) {
@@ -1764,12 +1764,12 @@ color=arg1->color; arg1++;
 }
 }
 
-void fn_80395690(S8039290C *arg0, struct Sprite80395690 *arg1, f32 *arg2) {
+void HyPrimList_DrawSprite(S8039290C *arg0, struct Sprite80395690 *arg1, f32 *arg2) {
 void IzMtx_Inverse();
 void IzMtx_ClearTrans(void *);
 void IzMtx_CopyRotZ(s32,s32,s32);
 void IzMtx_MultVecArray(f32 (*)[4],s32,f32 (*)[4],s32);
-void fn_80395254(S8039290C *,struct Vtx80395254 *,s32);
+void HyPrimList_DrawTexVerts(S8039290C *,struct Vtx80395254 *,s32);
 struct Vtx80395254 v[4];
 f32 p[4][4];
 f32 m[12], n[12];
@@ -1795,10 +1795,10 @@ v[0].u=u; v[0].v=t;
 b=arg1->v1; v[1].v=b; v[1].u=u;
 u=arg1->u1; v[2].u=u; v[2].v=t;
 v[3].u=u; v[3].v=b;
-fn_80395254(arg0,v,4);
+HyPrimList_DrawTexVerts(arg0,v,4);
 }
 
-s32 fn_80395830(S80395830 *arg0, void *arg1) {
+s32 HyScreenData_Copy(S80395830 *arg0, void *arg1) {
     M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
     void IzStdMemcpy();
 
@@ -1811,7 +1811,7 @@ s32 fn_80395830(S80395830 *arg0, void *arg1) {
     return 1;
 }
 
-s32 fn_80395880(S80395880 *arg0, u8 *arg1) {
+s32 HyScreenData_LoadChunk(S80395880 *arg0, u8 *arg1) {
     M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
     void IzStdMemcpy();
     s32 IzChunk_GetMagic(s32 *);
@@ -1832,7 +1832,7 @@ s32 fn_80395880(S80395880 *arg0, u8 *arg1) {
     return 0;
 }
 
-void fn_80395928(void) {
+void HyScreenData_Release(void) {
 
 }
 
@@ -1881,13 +1881,13 @@ s32 lbl_80570B78;  /* 0x80570B78 */
 s32 lbl_80570B74;  /* 0x80570B74 */
 s32 lbl_80570B70;  /* 0x80570B70 */
 u8 lbl_80570B6C;  /* 0x80570B6C */
-s32 lbl_80570B68;  /* 0x80570B68 */
-s64 lbl_80570B60;  /* 0x80570B60 */
-s32 lbl_80570B58;  /* 0x80570B58 */
-s32 lbl_80570B54;  /* 0x80570B54 */
-s32 lbl_80570B50;  /* 0x80570B50 */
+s32 gHyRenderPass;  /* 0x80570B68 */
+s64 gHyPrimTexWrap;  /* 0x80570B60 */
+s32 gHyPrimTexFilter;  /* 0x80570B58 */
+s32 gHyPrimBlendMode;  /* 0x80570B54 */
+s32 gHyPrimZMode;  /* 0x80570B50 */
 
-T_lbl_8056DE40 lbl_8056DE40 = {0};  /* 0x8056DE40 */
+T_lbl_8056DE40 gHyPrimBatch = {0};  /* 0x8056DE40 */
 T_lbl_8056DE54 lbl_8056DE54 = {0};  /* 0x8056DE54 */
 f32 lbl_8056DEF0[16] = {0};  /* 0x8056DEF0 */
 f32 lbl_8056DF30[16] = {0};  /* 0x8056DF30 */

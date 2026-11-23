@@ -1,14 +1,14 @@
 /* Functions from 0x8019E8AC to 0x8019F928, a part of text_8019E8AC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameGlobals.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/S8019F284.h"
 #include "cls/S8019F2E8.h"
 #include "cls/SlgArmsAreaView.h"
 #include "cls/SlgWorkRef.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-/* SlgBgm: vtable SlgBgm_vtbl (auto/text_8019E8AC.c); ctor/dtor SlgBgm_ctor; alloc size 0x5C; base Obj803DFE00 */
+/* SlgMovie: vtable SlgMovie_vtbl (auto/text_8019E8AC.c); ctor/dtor SlgMovie_ctor; alloc size 0x5C; base GnkTask */
 #define Obj80406140_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -21,7 +21,7 @@
     f32 f50; \
     s32 f54; \
     s32 f58;
-typedef struct SlgBgm { Obj80406140_MEMBERS } SlgBgm;
+typedef struct SlgMovie { Obj80406140_MEMBERS } SlgMovie;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
@@ -110,14 +110,14 @@ s32 fn_801888A0(void);
 
 M2C_UNK IzFree(void *, M2C_UNK);
 
-void fn_8019EE44(SlgBgm *);
+void SlgMovie_Stop(SlgMovie *);
 
 M2C_UNK GnkDelete(void *);
 
-void SlgBgm_Kill(SlgBgm *arg0);
-void SlgBgm_Phase2Pre(SlgBgm *arg0);
-void SlgBgm_Phase4Pre(SlgBgm *arg0);
-void *SlgBgm_dtor(void *arg0, s32 arg1);
+void SlgMovie_Kill(SlgMovie *arg0);
+void SlgMovie_Phase2Pre(SlgMovie *arg0);
+void SlgMovie_Phase4Pre(SlgMovie *arg0);
+void *SlgMovie_dtor(void *arg0, s32 arg1);
 void *SlgWorkRef_dtor(SlgWorkRef *arg0, s32 arg1);
 
 extern void IzTask_Phase1Post();
@@ -127,22 +127,22 @@ extern void IzTask_Phase3Post();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *SlgBgm_vtbl[14] = {
-    0, 0, &SlgBgm_dtor, &IzTask_Phase1Pre,
-    &IzTask_Phase1Post, &SlgBgm_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
-    &IzTask_Phase3Post, &SlgBgm_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
-    &IzTask_Slot30, &SlgBgm_Kill
+void *SlgMovie_vtbl[14] = {
+    0, 0, &SlgMovie_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &SlgMovie_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &SlgMovie_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &SlgMovie_Kill
 };  /* 0x80406140 size 0x38 */
 void *SlgWorkRef_vtbl[4] = {
     0, 0, &SlgWorkRef_dtor, 0
 };  /* 0x80406178 size 0x10 */
   /* 0x80406188 size 0x38 */
 
-void *SlgBgm_ctor(SlgBgm *arg0) {
+void *SlgMovie_ctor(SlgMovie *arg0) {
     M2C_UNK GnkTask_ctor2();
 
     GnkTask_ctor2(arg0);
-    arg0->f10 = SlgBgm_vtbl;
+    arg0->f10 = SlgMovie_vtbl;
     arg0->f34 = 0;
     arg0->f4C = 1.0f;
     arg0->f50 = 0.0f;
@@ -155,7 +155,7 @@ void *SlgBgm_ctor(SlgBgm *arg0) {
     return arg0;
 }
 
-void SlgBgm_Kill(SlgBgm *arg0) {
+void SlgMovie_Kill(SlgMovie *arg0) {
     M2C_UNK GnkMsStopMovie();
     if ((s32) arg0->f44 >= 0) {
         GnkMsStopMovie();
@@ -163,14 +163,14 @@ void SlgBgm_Kill(SlgBgm *arg0) {
     arg0->f18 = (s32) (((s32)arg0->f18) | 0x80000000);
 }
 
-void SlgBgm_Phase2Pre(SlgBgm *arg0) {
-    M2C_UNK fn_8000FBD0();
+void SlgMovie_Phase2Pre(SlgMovie *arg0) {
+    M2C_UNK GnkEnvGetLast();
     M2C_UNK GnkMsPlayMovie(s32, s32, s32);
-    M2C_UNK fn_80011D88(s32);
+    M2C_UNK GnkMsPauseMovie(s32);
     M2C_UNK fn_80011DAC();
     s32 GnkMsGetMovie();
     M2C_UNK MlSfdDraw_SetColor(s32, s32);
-    M2C_UNK fn_803B0344(s32, s32);
+    M2C_UNK MlSfdDraw_SetAlpha(s32, s32);
 
     s32 flags;
     s32 p;
@@ -185,11 +185,11 @@ void SlgBgm_Phase2Pre(SlgBgm *arg0) {
             break;
         }
         GnkMsPlayMovie(arg0->f44, flags & 1, 0);
-        fn_8000FBD0();
+        GnkEnvGetLast();
         fn_80011DAC();
         p = GnkMsGetMovie();
         if (p != 0) {
-            fn_803B0344(p, 0);
+            MlSfdDraw_SetAlpha(p, 0);
         }
         arg0->f34 += 1;
         break;
@@ -197,7 +197,7 @@ void SlgBgm_Phase2Pre(SlgBgm *arg0) {
         if (flags & 1) {
             break;
         }
-        fn_80011D88(0);
+        GnkMsPauseMovie(0);
         arg0->f34 += 1;
     case 4:
         MlSfdDraw_SetColor(GnkMsGetMovie(), arg0->f38);
@@ -205,12 +205,12 @@ void SlgBgm_Phase2Pre(SlgBgm *arg0) {
     }
 }
 
-void SlgBgm_Phase4Pre(SlgBgm *arg0) {
-    s32 fn_80011D9C();
+void SlgMovie_Phase4Pre(SlgMovie *arg0) {
+    s32 GnkMsIsMovieEnd();
     M2C_UNK GnkMsStopMovie();
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
-    void fn_8019EE44(SlgBgm *);
+    void SlgMovie_Stop(SlgMovie *);
     u32 IzColor_Lerp(f32, s32, u32);
     extern T_lbl_8056FFC8 *gSlgRoot;
 
@@ -235,7 +235,7 @@ void SlgBgm_Phase4Pre(SlgBgm *arg0) {
         }
         break;
     case 2:
-        if (fn_80011D9C() != 0) {
+        if (GnkMsIsMovieEnd() != 0) {
             if (((s32)arg0->f4) & 2) {
                 GnkMsStopMovie();
                 arg0->f4 &= ~2;
@@ -278,7 +278,7 @@ void SlgBgm_Phase4Pre(SlgBgm *arg0) {
                 }
             }
             if (result > 0 && fn_801888A0() != 0) {
-                fn_8019EE44(arg0);
+                SlgMovie_Stop(arg0);
                 break;
             }
         }
@@ -301,8 +301,8 @@ void SlgBgm_Phase4Pre(SlgBgm *arg0) {
     }
 }
 
-void fn_8019ECE0(SlgBgm *arg0, s32 arg1, s32 arg2, f32 farg0) {
-    extern void fn_8019EE44(SlgBgm *);
+void SlgMovie_LoadStart(SlgMovie *arg0, s32 arg1, s32 arg2, f32 farg0) {
+    extern void SlgMovie_Stop(SlgMovie *);
 
     switch (arg0->f34) {
     case 0:
@@ -323,7 +323,7 @@ void fn_8019ECE0(SlgBgm *arg0, s32 arg1, s32 arg2, f32 farg0) {
         }
         /* fallthrough */
     case 4:
-        fn_8019EE44(arg0);
+        SlgMovie_Stop(arg0);
         break;
     }
     arg0->f40 = farg0;
@@ -350,7 +350,7 @@ void fn_8019ECE0(SlgBgm *arg0, s32 arg1, s32 arg2, f32 farg0) {
     }
 }
 
-void fn_8019EE44(SlgBgm *arg0) {
+void SlgMovie_Stop(SlgMovie *arg0) {
     M2C_UNK GnkMsStopMovie();
 
     if (arg0->f34 == 2) {
@@ -363,23 +363,23 @@ void fn_8019EE44(SlgBgm *arg0) {
     arg0->f3C = 10.0f;
 }
 
-void fn_8019EEA4(SlgBgm *arg0) {
-    M2C_UNK fn_80011D88(s32);
+void SlgMovie_Pause(SlgMovie *arg0) {
+    M2C_UNK GnkMsPauseMovie(s32);
 
     if (arg0->f34 == 4) {
-        fn_80011D88(1);
+        GnkMsPauseMovie(1);
     }
 }
 
-void fn_8019EEBC(SlgBgm *arg0) {
-    extern M2C_UNK fn_80011D88(M2C_UNK);
+void SlgMovie_Resume(SlgMovie *arg0) {
+    extern M2C_UNK GnkMsPauseMovie(M2C_UNK);
 
     if (arg0->f34 == 4) {
-        fn_80011D88(0);
+        GnkMsPauseMovie(0);
     }
 }
 
-void fn_8019EED4(SlgBgm *arg0, f32 farg0) {
+void SlgMovie_FadeIn(SlgMovie *arg0, f32 farg0) {
 
     arg0->f54 = 0xFFFFFF;
     arg0->f58 = -1;
@@ -394,7 +394,7 @@ void fn_8019EED4(SlgBgm *arg0, f32 farg0) {
     arg0->f38 = 0xFFFFFF;
 }
 
-void fn_8019EF2C(SlgBgm *arg0, s32 arg1, f32 farg0) {
+void SlgMovie_Fade(SlgMovie *arg0, s32 arg1, f32 farg0) {
 
     s32 temp_r0;
 
@@ -422,29 +422,29 @@ void fn_8019EF80(s32 arg0) {
     fn_80011D78();
 }
 
-s32 fn_8019EF84(SlgBgm *arg0) {
-    s32 fn_80011D9C();
+s32 SlgMovie_IsLoaded(SlgMovie *arg0) {
+    s32 GnkMsIsMovieEnd();
     s32 var_r31;
 
     var_r31 = 0;
-    if ((fn_80011D9C() != 0) || ((s32) arg0->f34 == 3) || ((s32) arg0->f44 < 0)) {
+    if ((GnkMsIsMovieEnd() != 0) || ((s32) arg0->f34 == 3) || ((s32) arg0->f44 < 0)) {
         var_r31 = 1;
     }
     return var_r31;
 }
 
-s32 fn_8019EFE4(SlgBgm *arg0) {
-    s32 fn_80011DA4();
+s32 SlgMovie_IsPlayEnd(SlgMovie *arg0) {
+    s32 GnkMsIsMoviePlaying();
     s32 var_r31;
 
     var_r31 = 0;
-    if ((fn_80011DA4() != 0) || ((s32) arg0->f34 == 0)) {
+    if ((GnkMsIsMoviePlaying() != 0) || ((s32) arg0->f34 == 0)) {
         var_r31 = 1;
     }
     return var_r31;
 }
 
-void *SlgBgm_dtor(void *arg0, s32 arg1) {
+void *SlgMovie_dtor(void *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
 
@@ -494,7 +494,7 @@ void *SlgWorkRef_dtor(SlgWorkRef *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_8019F184(void) {
+s32 SlgGetActiveUnitState(void) {
     extern T_lbl_8056FFBC *gSlgWork;
     T_lbl_8056FFBC_f68 *temp_r3;
 
@@ -742,15 +742,15 @@ IzMtx_MultVec(arg1,m,arg1);
 }
 }
 
-s32 fn_8019F8C0(void *arg0) {
-    extern const s32 lbl_803C2988[26][2];
+s32 SlgGetBattleIndex(void *arg0) {
+    extern const s32 SlgBattleIndexTable[26][2];
     extern T_lbl_8056FF68 *gSlgFlag;
     const s32 *p;
     s32 x;
     s32 y;
     s32 i;
 
-    p = lbl_803C2988[0];
+    p = SlgBattleIndexTable[0];
     x = gSlgFlag->f0;
     y = gSlgFlag->fC;
     i = 0;
@@ -772,7 +772,7 @@ extern s32 lbl_8056FF6C;
 
 extern M2C_UNK ScrReadFlag(void *,s32,s32);
 
-const s32 lbl_803C2988[26][2] = { { 0, 0 }, { 0, 3 }, { 0, 1 }, { 1, 0 }, { 1, 1 }, { 2, 0 }, { 3, 0 }, { 3, 1 }, { 4, 0 }, { 4, 1 }, { 4, 2 }, { 5, 0 }, { 5, 1 }, { 5, 2 }, { 6, 0 }, { 6, 1 }, { 7, 0 }, { 8, 0 }, { 9, 0 }, { 10, 0 }, { 10, 1 }, { 11, 0 }, { 11, 1 }, { 11, 2 }, { 12, 0 }, { 13, 0 } };
+const s32 SlgBattleIndexTable[26][2] = { { 0, 0 }, { 0, 3 }, { 0, 1 }, { 1, 0 }, { 1, 1 }, { 2, 0 }, { 3, 0 }, { 3, 1 }, { 4, 0 }, { 4, 1 }, { 4, 2 }, { 5, 0 }, { 5, 1 }, { 5, 2 }, { 6, 0 }, { 6, 1 }, { 7, 0 }, { 8, 0 }, { 9, 0 }, { 10, 0 }, { 10, 1 }, { 11, 0 }, { 11, 1 }, { 11, 2 }, { 12, 0 }, { 13, 0 } };
 
 s32 gSlgWorkRefCount = 0;
 T_lbl_8056FFBC *gSlgWork = 0;

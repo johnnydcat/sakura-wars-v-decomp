@@ -1,8 +1,8 @@
 /* Functions from 0x80373770 to 0x803750B8, a part of text_80373770.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 #include "cls/HyTexUnit.h"
-#include "cpp/Obj803DF4E0.hpp"
+#include "cpp/IzBase.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -93,7 +93,7 @@ typedef struct HyTexSystem {
     s32 f14;
 typedef struct S80373AEC { S80373AEC_MEMBERS } S80373AEC;
 /* Vfn_80374E8C_arg0: first parameter of HyTexUnit_NeedsPalette, HyTexUnit_SetPalette */
-/* HyTexSystem: vtable HyTexSystem_vtbl (auto/text_80373770.c); ctor/dtor HyTexSystem_ctor, HyTexSystem_dtor; alloc size 0x44; base Obj803DF4E0 */
+/* HyTexSystem: vtable HyTexSystem_vtbl (auto/text_80373770.c); ctor/dtor HyTexSystem_ctor, HyTexSystem_dtor; alloc size 0x44; base IzBase */
 /* S80373D78_src: pointer type inferred from use (tinf): HyTexUnit_ctor:src */
 typedef struct S80373D78_src {
     u8 p0[0x4];
@@ -144,12 +144,12 @@ typedef s64 Counter80570A20;
 
 M2C_UNK IzWarning(void *, ...);
 
-u32 fn_8037EF34(u32);
+u32 IzFourCC(u32);
 
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -353,7 +353,7 @@ void HyTexSystem_Free(s32 arg0, s32 arg1) {
     IzFree(arg1, 0);
 }
 
-void fn_80373B18(s32 arg0, s32 arg1) {
+void HyTexUnit_AddMemRef(s32 arg0, s32 arg1) {
     void IzMemAddRef(void *, s32);
 
     IzMemAddRef((void *) arg1, 0);
@@ -362,7 +362,7 @@ void fn_80373B18(s32 arg0, s32 arg1) {
 s32 HyTexture_Load(HyTexUnit *arg0, s32 arg1) {
     M2C_UNK HyError(s32, s32);
     M2C_UNK HyTexUnit_InitTexObj(Vfn_80374E8C_arg0 *, s32);
-    M2C_UNK fn_8039FF94(void *, s32);
+    M2C_UNK IzRender_SetTexList(void *, s32);
     s32 i;
     Vfn_80374E8C_arg0 **p;
 
@@ -376,7 +376,7 @@ s32 HyTexture_Load(HyTexUnit *arg0, s32 arg1) {
             HyTexUnit_InitTexObj(*p, arg1);
         }
     }
-    fn_8039FF94((void *)arg0->f40, arg0->f3C);
+    IzRender_SetTexList((void *)arg0->f40, arg0->f3C);
     return 1;
 }
 
@@ -515,7 +515,7 @@ void *HyTexUnit_ctor(HyTexUnit *arg0, void *arg1,T_fn_80373D78_src *arg2) {
     for (src=(S80373D78_src *)arg2, i = 0, off = 0; i < 2; i++, src = (S80373D78_src *)src->f4, off += 4) {
         if (src->f48 != 0) {
             p = (S80373D78_src *)((u8 *)arg0 + off);
-            q = (void *)((s32 (*)(s32, s32))fn_80373B18)(arg0->f3C, src->f48);
+            q = (void *)((s32 (*)(s32, s32))HyTexUnit_AddMemRef)(arg0->f3C, src->f48);
             p->f48 = (s32)q;
             if ((s32)q == 0) {
                 HyError(3, 0x20);
@@ -799,7 +799,7 @@ IzTexInfo_Clear(arg0->f68_o);IzClutInfo_Clear(arg0->fC4);
 HyTexUnit_LinkOwner(arg0);HyTexUnit_Link(arg0);
 obj->f24=&arg0->f14;
 magic=arg2->f0;
-if(magic!=fn_8037EF34(0x48545346)) {
+if(magic!=IzFourCC(0x48545346)) {
 HyError(3,0x1D);arg0->f4|=0x40000000;return arg0;
 }
 IzChunk_GetData((void*)arg2);
@@ -984,7 +984,7 @@ void *HyTexUnit_dtor(HyTexUnit *arg0, s32 arg1) {
 s32 HyTexUnit_Load(Vfn_80374E8C_arg0 *arg0, s32 arg1) {
     M2C_UNK HyTexUnit_InitTexObj(Vfn_80374E8C_arg0 *, s32);
     M2C_UNK HyError(s32, s32);
-    M2C_UNK fn_8039FF94(void *, s32);
+    M2C_UNK IzRender_SetTexList(void *, s32);
     s32 flags = arg0->f4;
 
     if ((flags & 0x8000) || (flags & 0x4000)) {
@@ -993,7 +993,7 @@ s32 HyTexUnit_Load(Vfn_80374E8C_arg0 *arg0, s32 arg1) {
     }
     HyTexUnit_InitTexObj(arg0, arg1);
     if (arg0->f4 & 0x1000) {
-        fn_8039FF94(arg0->f24, 1);
+        IzRender_SetTexList(arg0->f24, 1);
     }
     return 1;
 }
@@ -1004,27 +1004,27 @@ M2C_UNK HyTexUnit_InitTexObj(Vfn_80374E8C_arg0 *arg0, s32 arg1) {
     s32 HyTexUnit_LockBuffer(HyTexUnit *);
     void HyTexUnit_UnlockBuffer(Vfn_80374E8C_arg0 *);
     s32 HyTexUnit_NeedsPalette(Vfn_80374E8C_arg0 *);
-    M2C_UNK fn_8039840C(void *, void *, void *);
+    M2C_UNK IzTexObj_Bind(void *, void *, void *);
     HyPalette *temp;
 
     if ((arg0->f40 & 0xFF000000) == 0xF3000000) {
         if (arg0->f4 & 0x400) {
-            fn_8039840C(arg0->f14, arg0->f68, arg0->fC4);
+            IzTexObj_Bind(arg0->f14, arg0->f68, arg0->fC4);
         } else {
-            fn_8039840C(arg0->f14, arg0->f68, NULL);
+            IzTexObj_Bind(arg0->f14, arg0->f68, NULL);
         }
     } else if (HyTexUnit_NeedsPalette(arg0) != 0 &&
                (temp = (HyPalette *)(arg0->f64)) != NULL) {
-        fn_8039840C(arg0->f14, arg0->f68,
+        IzTexObj_Bind(arg0->f14, arg0->f68,
                     (u8 *)temp->f3C + 0x3C);
     } else if (arg0->f4 & 0x400) {
-        fn_8039840C(arg0->f14, arg0->f68, arg0->fC4);
+        IzTexObj_Bind(arg0->f14, arg0->f68, arg0->fC4);
     } else if ((arg0->f40 & 0xFF000000) == 0xF4000000) {
         arg0->f94 = HyTexUnit_LockBuffer((HyTexUnit *)arg0);
-        fn_8039840C(arg0->f14, arg0->f68, NULL);
+        IzTexObj_Bind(arg0->f14, arg0->f68, NULL);
         HyTexUnit_UnlockBuffer(arg0);
     } else {
-        fn_8039840C(arg0->f14, arg0->f68, NULL);
+        IzTexObj_Bind(arg0->f14, arg0->f68, NULL);
     }
     return 1;
 }
@@ -1039,10 +1039,10 @@ s32 HyTexUnit_GetFormat(const HyTexUnit *arg0) {
 }
 
 s32 HyTexUnit_GetSize(HyTexUnit *arg0) {
-    s32 fn_803983A8(void *);
-    s32 fn_803983B0(void *);
+    s32 IzClutInfo_GetDataSize(void *);
+    s32 IzTexInfo_GetDataSize(void *);
 
-    return fn_803983B0(arg0->f68_o) + fn_803983A8(arg0->fC4);
+    return IzTexInfo_GetDataSize(arg0->f68_o) + IzClutInfo_GetDataSize(arg0->fC4);
 }
 
 /* HyTexUnit_SetupChunk's argument: the texture object and its load parameter */

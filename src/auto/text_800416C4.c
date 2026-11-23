@@ -31,7 +31,7 @@ M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 
 void IzMtx_CopyRotZ(void*,void*,s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 

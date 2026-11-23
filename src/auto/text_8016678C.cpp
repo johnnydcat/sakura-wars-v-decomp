@@ -4,7 +4,7 @@
 #include "cls/SlgArmsAcrobata.h"
 #include "cls/S8019E6A8.h"
 #include "cls/S801A67E0.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 #include "cpp/Sub34.hpp"
 
 extern "C" {
@@ -14,7 +14,7 @@ extern "C" {
     u8 p0[0x4C]; \
     s32 f4C;
 typedef struct S_FinishStage66BF0_8016678C { S_FinishStage66BF0_8016678C_MEMBERS } S_FinishStage66BF0_8016678C;
-/* SlgArmsTactics: first parameter of fn_80167254 */
+/* SlgArmsTactics: first parameter of SlgArmsTactics_GetSelect */
 /* SlgArmsTactics: vtable SlgArmsTactics_vtbl (auto/text_8016678C.c); ctor/dtor SlgArmsTactics_ctor; alloc size 0x1A0 */
 #define Obj804034D0_MEMBERS \
     s32 f0; \
@@ -40,7 +40,7 @@ typedef struct S_FinishStage66BF0_8016678C { S_FinishStage66BF0_8016678C_MEMBERS
     struct SlgArmsAcrobata * f198; \
     struct SlgArmsAcrobata * f19C;
 typedef struct SlgArmsTactics { Obj804034D0_MEMBERS } SlgArmsTactics;
-/* S801676D4_temp: pointer type inferred from use (tinf): fn_801676D4:temp */
+/* S801676D4_temp: pointer type inferred from use (tinf): SlgArmsTactics_UpdateGauge:temp */
 #define S801676D4_temp_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -144,7 +144,7 @@ typedef struct T_lbl_8056FF40_2 T_lbl_8056FF40_2;
     u32 f84;
 struct T_lbl_8056FF40_2 { T_lbl_8056FF40_2_MEMBERS };
 
-void fn_80164F2C(void *, void *, s32);
+void SlgArmsSprite_AttachSpriteToBone(void *, void *, s32);
 
 typedef struct { u32 v[8]; } Params673B4;
 
@@ -173,37 +173,37 @@ static inline void FinishStage66BF0(S_FinishStage66BF0_8016678C *arg0, T_FinishS
 
 typedef struct { s32 zero, owner, id; f32 value; s32 enabled, tail; } Event6678C;
 extern void *SlgArmsTactics_vtbl[];
-extern const char lbl_803C0B38[];
+extern const char SlgArmsTacticsStrings[];
 
 extern S8019E6A8 *gSlgMesWin;
 
 extern T_lbl_8056FF40 *gSlgPadSys;
-s32 fn_80188764();
+s32 SlgPadSys_IsInputEnabled();
 
-M2C_UNK fn_801C8D28(void *);
+M2C_UNK SlgUnit_UpdateTransform(void *);
 
 struct DelBase10 { u8 pad[0x10]; };
 
 M2C_UNK GnkPrintf(const char *, ...);
-void fn_80166118(s32);
+void ArmsSysDeleteResourcePreLoad(s32);
 
 
-M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
-s32 fn_8014BFF0(void *);
+M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
+s32 SlgArmsBase_CountDown(void *);
 void SlgArmsBase_CreateSpr(void *, s32, s32, s32);
-void fn_801660D4(s32);
+void ArmsSysCreateResourcePreLoad(s32);
 void SlgMesWin_IsEndDisplay(void *);
 s32 SlgMakeAbcomAdxPath(s32);
 void SlgVoiceMan_PlayFile(void *, s32, s32, f32);
-void fn_801A302C(void *, s32);
-void fn_801A5B18(void *, s32, s32, s32, s32, f32);
-s32 fn_8001B544(AbkPlayer *);
-void fn_80186400(void *, f32, f32);
+void SlgVoiceMan_StopFile(void *, s32);
+void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
+s32 AbkPlayer_IsFinished(AbkPlayer *);
+void SlgMapSys_StartFade(void *, f32, f32);
 void fn_801C3994(void *, f32, f32);
-void fn_80167294(SlgArmsTactics *);
-void fn_80167B3C(SlgArmsTactics *);
-void fn_80167D9C(SlgArmsTactics *);
-void fn_80167E58(SlgArmsTactics *);
+void SlgArmsTactics_Setup(SlgArmsTactics *);
+void SlgArmsTactics_CreateEffect(SlgArmsTactics *);
+void SlgArmsTactics_Open(SlgArmsTactics *);
+void SlgArmsTactics_Close(SlgArmsTactics *);
 struct VModel : DelBase10 {
     virtual void slot0(); virtual void slot1(); virtual void slot2();
     virtual s32 slot3(s32);
@@ -218,9 +218,9 @@ void IzMtx_Copy(void *, s32);
 
 void SlgArmsSprite_SetupCoordinatePrim(void *arg0, void *arg1, s32 arg2);
 
-s32 fn_801661D0(s32 arg0);
+s32 ArmsSysIsResourcePreLoadReady(s32 arg0);
 
-s32 fn_80166244(s32 arg0);
+s32 ArmsSysGetResourcePreLoad(s32 arg0);
 
 void *SlgArmsTactics_ctor(SlgArmsTactics *arg0) {
 void SlgArmsBase_ctor(void *);
@@ -246,7 +246,7 @@ if(gSlgMesWin) { b.zero=0; b.owner=owner; b.id=0x115; b.value=20.0f; b.enabled=1
 case 2:
 if(gSlgMesWin) { c.zero=0; c.owner=owner; c.id=0x116; c.value=20.0f; c.enabled=1; c.tail=0; SlgMesWin_StartDisplayText(gSlgMesWin,&c); } break;
 }
-GnkPrintf(((char *)lbl_803C0B38));
+GnkPrintf(((char *)SlgArmsTacticsStrings));
 return arg0;
 }
 
@@ -264,10 +264,10 @@ void *SlgArmsTactics_dtor(void *arg0, s32 arg1) {
 }
 
 void SlgArmsTactics_Kill(SlgArmsTactics *arg0) {
-    extern const char lbl_803C0B38[];
+    extern const char SlgArmsTacticsStrings[];
     Obj803DFE00V *child;
 
-    GnkPrintf(((char *)((char *)lbl_803C0B38)) + 0x23);
+    GnkPrintf(((char *)((char *)SlgArmsTacticsStrings)) + 0x23);
     child = ((Obj803DFE00V *)arg0->f194);
     if (child != NULL) {
         child->m800074F8();
@@ -283,7 +283,7 @@ void SlgArmsTactics_Kill(SlgArmsTactics *arg0) {
         child->m800074F8();
         arg0->f19C = 0;
     }
-    fn_80166118(4);
+    ArmsSysDeleteResourcePreLoad(4);
     arg0->f18 |= 0x80000000;
 }
 
@@ -291,9 +291,9 @@ void SlgArmsTactics_Kill(SlgArmsTactics *arg0) {
 #pragma optimize_for_size on
 
 void SlgArmsTactics_Phase1Pre(SlgArmsTactics *arg0) {
-void fn_80167F00(SlgArmsTactics *,s32);
-s32 fn_801680F0(SlgArmsTactics *);
-M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
+void SlgArmsTactics_MoveSelect(SlgArmsTactics *,s32);
+s32 SlgArmsTactics_Decide(SlgArmsTactics *);
+M2C_UNK SlgSePlay(s32,s32,s32,s32,f32);
  extern T_lbl_8056FF40 *gSlgPadSys;
  
  s32 n;
@@ -305,20 +305,20 @@ M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
  T_lbl_8056FF40_2 *input;
  if((self->f4&0x40000000) || self->f4C==9) return;
  if(self->f4C!=5) return;
- if(!gSlgPadSys || !fn_80188764())v=0;
+ if(!gSlgPadSys || !SlgPadSys_IsInputEnabled())v=0;
  else { input=(T_lbl_8056FF40_2 *)gSlgPadSys; mask=0x100000; bits=input->f84&(mask+16); v=bits ? 1 : 0; }
- if(v){if(fn_801680F0(self)){self->f18|=0x08000000;}return;}
- if(!gSlgPadSys || !fn_80188764())v=0;
+ if(v){if(SlgArmsTactics_Decide(self)){self->f18|=0x08000000;}return;}
+ if(!gSlgPadSys || !SlgPadSys_IsInputEnabled())v=0;
  else { v=(gSlgPadSys->f80&0x200020ULL)!=0; }
- if(v){self->f4C=7;if(gSlgMesWin)SlgMesWin_IsEndDisplay(gSlgMesWin);fn_801A1818(3,0,1,-1,0.0f);return;}
+ if(v){self->f4C=7;if(gSlgMesWin)SlgMesWin_IsEndDisplay(gSlgMesWin);SlgSePlay(3,0,1,-1,0.0f);return;}
  n=0;
- if(!gSlgPadSys || !fn_80188764())v=0;
+ if(!gSlgPadSys || !SlgPadSys_IsInputEnabled())v=0;
  else { v=(gSlgPadSys->f90&0x200000002ULL)!=0; }
  if(v)n=1;
- if(!gSlgPadSys || !fn_80188764())v=0;
+ if(!gSlgPadSys || !SlgPadSys_IsInputEnabled())v=0;
  else { v=(gSlgPadSys->f90&0x100000001ULL)!=0; }
  if(v)n--;
- if(n)fn_80167F00(self,n<=0);
+ if(n)SlgArmsTactics_MoveSelect(self,n<=0);
 }
 #pragma optimize_for_size reset
 #pragma opt_propagation reset
@@ -342,8 +342,8 @@ u32 flags;
     }
     switch ((u32)arg0->f4C) {
     case 0:
-        if (fn_801661D0(3) == 0) break;
-        SlgArmsBase_CreateSpr(arg0, 10, fn_80166244(3), 0);
+        if (ArmsSysIsResourcePreLoadReady(3) == 0) break;
+        SlgArmsBase_CreateSpr(arg0, 10, ArmsSysGetResourcePreLoad(3), 0);
         arg0->f60[1]->fF0 |= 0x1000;
         arg0->f60[1]->fE8 = 100;
         arg0->f60[2]->fF0 |= 0x1000;
@@ -359,30 +359,30 @@ arg0->f4=flags&~1;
         }
         break;
     case 2:
-        fn_801660D4(4);
-        fn_80167294(arg0);
+        ArmsSysCreateResourcePreLoad(4);
+        SlgArmsTactics_Setup(arg0);
         arg0->f4C = 3;
         arg0->f54 = 8.0f;
     case 3:
-        if (fn_8014BFF0(arg0) == 0) break;
-        fn_80167D9C(arg0);
+        if (SlgArmsBase_CountDown(arg0) == 0) break;
+        SlgArmsTactics_Open(arg0);
         arg0->f4C = 4;
         arg0->f54 = 4.0f;
     case 4:
-        if (fn_8014BFF0(arg0) == 0) break;
+        if (SlgArmsBase_CountDown(arg0) == 0) break;
         arg0->f4C = 5;
         break;
     case 6:
-        if (fn_8014BFF0(arg0) == 0) break;
+        if (SlgArmsBase_CountDown(arg0) == 0) break;
         arg0->f4C = 5;
         break;
     case 7:
-        fn_80167E58(arg0);
+        SlgArmsTactics_Close(arg0);
         arg0->f4C = 8;
         arg0->f54 = 12.0f;
         break;
     case 8:
-        if (fn_8014BFF0(arg0) != 0) {
+        if (SlgArmsBase_CountDown(arg0) != 0) {
             sub = (T_FinishStage66BF0_sub *)(gSlgMain != NULL ? gSlgMain->f88 : NULL);
             FinishStage66BF0((S_FinishStage66BF0_8016678C *)arg0,sub);
         }
@@ -396,35 +396,35 @@ arg0->f4=flags&~1;
 arg0->f4C = 11;
 arg0->f4=flags|2;
     case 11:
-        if (fn_801661D0(4) == 0) break;
+        if (ArmsSysIsResourcePreLoadReady(4) == 0) break;
         obj = gSlgMain != NULL ? gSlgMain->fA8 : NULL;
         SlgVoiceMan_PlayFile(obj, SlgMakeAbcomAdxPath(arg0->f50), 0, 0.0f);
-        fn_801A5B18(gSlgWork->f68, 0x16, 0, 0, 1, 0.0f);
+        SlgUnit_RequestState(gSlgWork->f68, 0x16, 0, 0, 1, 0.0f);
         arg0->f4C = 12;
         break;
     case 12:
-        fn_80167B3C(arg0);
-        fn_80167E58(arg0);
+        SlgArmsTactics_CreateEffect(arg0);
+        SlgArmsTactics_Close(arg0);
         mgr = gSlgMain; sub = (T_FinishStage66BF0_sub *)(mgr ? mgr->f80 : NULL);
-        if (sub) fn_80186400(mgr ? (*(T_lbl_8056FF88 * const *)&gSlgMain)->f80 : NULL, 0.0f, 5.0f);
+        if (sub) SlgMapSys_StartFade(mgr ? (*(T_lbl_8056FF88 * const *)&gSlgMain)->f80 : NULL, 0.0f, 5.0f);
         mgr = gSlgMain; sub = (T_FinishStage66BF0_sub *)(mgr ? mgr->f88 : NULL);
         if (sub) fn_801C3994(mgr ? (*(T_lbl_8056FF88 * const *)&gSlgMain)->f88 : NULL, 0.0f, 5.0f);
         arg0->f4C = 13;
     case 13:
         flag = 0;
         rate = 0.0f;
-        if (!gSlgPadSys || !fn_80188764()) held=0;
+        if (!gSlgPadSys || !SlgPadSys_IsInputEnabled()) held=0;
 else held=(gSlgPadSys->f80&0x200020ULL)!=0;
 if (held) {
             rate = 0.0f;
             flag = 1;
-        } else if (fn_8001B544(arg0->f194->f34)) {
+        } else if (AbkPlayer_IsFinished(arg0->f194->f34)) {
             flag = 1;
             rate = 5.0f;
         }
         if (!flag) break;
         obj = gSlgMain != NULL ? gSlgMain->fA8 : NULL;
-        fn_801A302C(obj, SlgMakeAbcomAdxPath(arg0->f50));
+        SlgVoiceMan_StopFile(obj, SlgMakeAbcomAdxPath(arg0->f50));
         if (arg0->f194 != NULL) {
             ((Obj803DFE00V *)arg0->f194)->m800074F8();
             arg0->f194 = 0;
@@ -438,14 +438,14 @@ if (held) {
             arg0->f19C = 0;
         }
         mgr = gSlgMain; sub = (T_FinishStage66BF0_sub *)(mgr ? mgr->f80 : NULL);
-        if (sub) fn_80186400(mgr ? (*(T_lbl_8056FF88 * const *)&gSlgMain)->f80 : NULL, 1.0f, rate);
+        if (sub) SlgMapSys_StartFade(mgr ? (*(T_lbl_8056FF88 * const *)&gSlgMain)->f80 : NULL, 1.0f, rate);
         mgr = gSlgMain; sub = (T_FinishStage66BF0_sub *)(mgr ? mgr->f88 : NULL);
         if (sub) fn_801C3994(mgr ? (*(T_lbl_8056FF88 * const *)&gSlgMain)->f88 : NULL, 1.0f, rate);
         arg0->f4C = 14;
         arg0->f54 = rate;
     case 14:
-        if (fn_8014BFF0(arg0) == 0) break;
-        fn_801A5B18(gSlgWork->f68, 6, 0, 0, 1, 0.0f);
+        if (SlgArmsBase_CountDown(arg0) == 0) break;
+        SlgUnit_RequestState(gSlgWork->f68, 6, 0, 0, 1, 0.0f);
         arg0->f4C = 8;
         arg0->f54 = 0.0f;
         break;
@@ -516,7 +516,7 @@ void SlgArmsTactics_Procedure(s32 arg0, s32 arg1) {
     }
 }
 
-s32 fn_80167254(SlgArmsTactics *arg0) {
+s32 SlgArmsTactics_GetSelect(SlgArmsTactics *arg0) {
     s32 temp_r0;
 
     temp_r0 = arg0->f50;
@@ -532,14 +532,14 @@ s32 fn_80167254(SlgArmsTactics *arg0) {
     }
 }
 
-void fn_801673B4(SlgArmsTactics *);
-void fn_8014BD84(void *,s32); void fn_8014BE10(void *,s32);
+void SlgArmsTactics_SetupGauge(SlgArmsTactics *);
+void SlgArmsBase_CreatePrimitiveGauge(void *,s32); void fn_8014BE10(void *,s32);
 void fn_800B7980(void *,void *,void *,void *,void *);
-void fn_8015CEE0(void *,s32);
-void fn_801676D4(SlgArmsTactics *);
+void SlgArmsPrimitiveGauge_resetRect(void *,s32);
+void SlgArmsTactics_UpdateGauge(SlgArmsTactics *);
 void fn_801677AC(SlgArmsTactics *, s32, s32, s32);
 s32 fn_801C0B18(s32);
-void fn_80167294(SlgArmsTactics *arg0) {
+void SlgArmsTactics_Setup(SlgArmsTactics *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     
     SlgArmsSprite *temp;
@@ -557,28 +557,28 @@ void fn_80167294(SlgArmsTactics *arg0) {
         arg0->f50 = 2;
         break;
     }
-    fn_80165394(arg0->f60[0], 0, 0, -1, 0.0f, 0.0f);
-    fn_80165394(arg0->f60[2], 0xB, 0, -1, 0.0f, 0.0f);
+    SlgArmsSprite_SetAction(arg0->f60[0], 0, 0, -1, 0.0f, 0.0f);
+    SlgArmsSprite_SetAction(arg0->f60[2], 0xB, 0, -1, 0.0f, 0.0f);
     temp = arg0->f60[3];
     temp->fF0 &= ~0x8000;
     fn_801677AC(arg0, 0, 4, 5);
     fn_801677AC(arg0, 1, 6, 7);
     fn_801677AC(arg0, 2, 8, 9);
-    fn_801673B4(arg0);
-    fn_801676D4(arg0);
+    SlgArmsTactics_SetupGauge(arg0);
+    SlgArmsTactics_UpdateGauge(arg0);
     ((Sub34V *)(&arg0->f34))->m8019A3D0(0x70);
 }
 
-void fn_801673B4(SlgArmsTactics *arg0) {
-void fn_8014BD84(void *,s32); void fn_8014BE10(void *,s32);
+void SlgArmsTactics_SetupGauge(SlgArmsTactics *arg0) {
+void SlgArmsBase_CreatePrimitiveGauge(void *,s32); void fn_8014BE10(void *,s32);
 void fn_800B7980(void *,void *,void *,void *,void *);
-void fn_8015CEE0(void *,s32);
+void SlgArmsPrimitiveGauge_resetRect(void *,s32);
 Params673B4 params;
 u32 tag;
 u32 id; s32 i;
 S801676D4_temp *p; T_fn_801673B4_mgr *mgr; s32 result;
 S801676D4_temp *self;
-fn_8014BD84(arg0,3); fn_8014BE10(arg0,1);
+SlgArmsBase_CreatePrimitiveGauge(arg0,3); fn_8014BE10(arg0,1);
 params=lbl_803C0B18;
 fn_800B7980(arg0->f70[0],&params.v[0],&params.v[2],&params.v[4],&params.v[6]);
 for(i=0,id=0x534C5341;i<3;i++,id+=2){
@@ -586,7 +586,7 @@ self = arg0->f68[i];
 self->f1C_p=arg0->f70[0];
 p=arg0->f68[i];
 p->f4|=2;
-fn_8015CEE0(arg0->f68[i],3);
+SlgArmsPrimitiveGauge_resetRect(arg0->f68[i],3);
 tag=id;
 { u32 swapped=__lwbrx(&tag,0);
 VModel *vVModel = (VModel *)arg0->f60[0];
@@ -623,7 +623,7 @@ p->f3C=0x80000000;
 }
 }
 
-void fn_801676D4(SlgArmsTactics *arg0) {
+void SlgArmsTactics_UpdateGauge(SlgArmsTactics *arg0) {
 
     f32 off;
     f32 on;
@@ -677,13 +677,13 @@ index=0;
 if(divisor != 0) {
 quotient=arg2/divisor;
 if((u16)((s32)quotient-1)>9U) { obj->fF0&=~0x8000; return; }
-fn_80165394(obj,arg4,0,-1,0.0f,0.0f);
+SlgArmsSprite_SetAction(obj,arg4,0,-1,0.0f,0.0f);
 switch(arg1) {case 0:index=0;break;case 1:index=1;break;case 2:index=2;break;}
 tag=index*2+0x534C5341;
 u32 swapped=__lwbrx(&tag,0);
 VModel *vVModel2 = (VModel *)arg0->f60[0];
 s32 id=vVModel2->slot3(swapped);
-fn_80164F2C(arg0->f60[0],obj,id);
+SlgArmsSprite_AttachSpriteToBone(arg0->f60[0],obj,id);
 obj->f1E8=44.0f*(quotient-1);
 obj->f1EC=-24.0f;
 obj->fE8=arg5;
@@ -703,14 +703,14 @@ default: first=8; second=9; break;
 }
 if(i==arg0->f50){
 obj=arg0->f60[first];
-if(obj->fF0&0x8000) fn_80165394(obj,0x10,0,-1,0.0f,0.0f);
+if(obj->fF0&0x8000) SlgArmsSprite_SetAction(obj,0x10,0,-1,0.0f,0.0f);
 obj=arg0->f60[second];
-if(obj->fF0&0x8000) fn_80165394(obj,0x12,0,-1,0.0f,0.0f);
+if(obj->fF0&0x8000) SlgArmsSprite_SetAction(obj,0x12,0,-1,0.0f,0.0f);
 }else{
 obj=arg0->f60[first];
-if(obj->fF0&0x8000) fn_80165394(obj,0x11,0,-1,0.0f,0.0f);
+if(obj->fF0&0x8000) SlgArmsSprite_SetAction(obj,0x11,0,-1,0.0f,0.0f);
 obj=arg0->f60[second];
-if(obj->fF0&0x8000) fn_80165394(obj,0x13,0,-1,0.0f,0.0f);
+if(obj->fF0&0x8000) SlgArmsSprite_SetAction(obj,0x13,0,-1,0.0f,0.0f);
 }
 i++;
 }while(i<3);
@@ -718,19 +718,19 @@ i++;
 
 void *GnkTask_New(s32);
 void *SlgArmsAcrobata_ctor(void *, void *);
-M2C_UNK fn_80147AE4(void *, s32, s32, s32);
+M2C_UNK SlgArmsAcrobata_Start(void *, s32, s32, s32);
 
 M2C_UNK HyObject_GetNodeWorldMatrix(void *, void *, void *, s32);
 
 M2C_UNK fn_8001AEA4(void *, void *);
-void fn_80167B3C(SlgArmsTactics *arg0) {
+void SlgArmsTactics_CreateEffect(SlgArmsTactics *arg0) {
  
  u8 sp8[0x30];
  T_fn_80167B3C_info *info;
  s32 res;
  T_lbl_8056FFBC_f68 *cam;
  SlgArmsAcrobata *p;
- info = (T_fn_80167B3C_info *)fn_80166244(4);
+ info = (T_fn_80167B3C_info *)ArmsSysGetResourcePreLoad(4);
  if (info->f4C == NULL || info->f50 == 0) res = 0;
  else res = *info->f4C;
  if (arg0->f194) {
@@ -743,7 +743,7 @@ void fn_80167B3C(SlgArmsTactics *arg0) {
  p->f18 &= 0xF10F7FFF;
  arg0->f194->f48 = 0;
  arg0->f194->f44 = 3;
- fn_80147AE4(arg0->f194, res, arg0->f50, 0);
+ SlgArmsAcrobata_Start(arg0->f194, res, arg0->f50, 0);
  if (arg0->f198) {
   ((Obj803DFE00V *)arg0->f198)->m800074F8();
   arg0->f198 = 0;
@@ -754,9 +754,9 @@ void fn_80167B3C(SlgArmsTactics *arg0) {
  p->f18 &= 0xF10F7FFF;
  arg0->f198->f48 = 0;
  arg0->f198->f44 = 1;
- fn_80147AE4(arg0->f198, res, arg0->f50 + 3, 0);
+ SlgArmsAcrobata_Start(arg0->f198, res, arg0->f50 + 3, 0);
  cam = gSlgWork->f68;
- fn_801C8D28(cam);
+ SlgUnit_UpdateTransform(cam);
  HyObject_GetNodeWorldMatrix(cam->f1A8, sp8, cam->f150, 0);
  IzMtx_Copy((u8 *)arg0->f198->f34 + 0x10, (s32)sp8);
  if (fn_801C113C(cam) == 0) {
@@ -770,44 +770,44 @@ void fn_80167B3C(SlgArmsTactics *arg0) {
   p->f18 &= 0xF10F7FFF;
   arg0->f19C->f48 = 0x1B57;
   arg0->f19C->f44 = 1;
-  fn_80147AE4(arg0->f19C, res, 6, 0);
+  SlgArmsAcrobata_Start(arg0->f19C, res, 6, 0);
   IzMtx_Copy((u8 *)arg0->f19C->f34 + 0x10, (s32)sp8);
   fn_8001AEA4(arg0->f19C->f34, cam->f1A8);
   arg0->f19C->f38 = 12.0f;
  }
 }
 
-void fn_80167D9C(SlgArmsTactics *arg0) {
-    M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
+void SlgArmsTactics_Open(SlgArmsTactics *arg0) {
+    M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
     
     SlgArmsSprite *temp;
 
-    fn_80165394(arg0->f60[1], arg0->f50 + 2, 0, -1, 0.0f, 0.0f);
+    SlgArmsSprite_SetAction(arg0->f60[1], arg0->f50 + 2, 0, -1, 0.0f, 0.0f);
     temp = arg0->f60[1];
     temp->f128 |= 0x4000;
-    fn_80165394(arg0->f60[2], arg0->f50 + 8, 0, -1, 0.0f, 0.0f);
-    fn_80165394(arg0->f60[3], arg0->f50 + 0xD, 0, -1, 0.0f, 0.0f);
+    SlgArmsSprite_SetAction(arg0->f60[2], arg0->f50 + 8, 0, -1, 0.0f, 0.0f);
+    SlgArmsSprite_SetAction(arg0->f60[3], arg0->f50 + 0xD, 0, -1, 0.0f, 0.0f);
     temp = arg0->f60[3];
     temp->f128 |= 0x4000;
 }
 
-void fn_80167E58(SlgArmsTactics *arg0) {
+void SlgArmsTactics_Close(SlgArmsTactics *arg0) {
     
     SlgArmsSprite *temp;
 
-    fn_80165394(arg0->f60[0], 1, 1, -1, 0.0f, 0.0f);
+    SlgArmsSprite_SetAction(arg0->f60[0], 1, 1, -1, 0.0f, 0.0f);
     temp = arg0->f60[1];
     temp->fF0 &= ~0x8000;
-    fn_80165394(arg0->f60[2], 0xC, 1, -1, 0.0f, 0.0f);
+    SlgArmsSprite_SetAction(arg0->f60[2], 0xC, 1, -1, 0.0f, 0.0f);
     temp = arg0->f60[3];
     temp->fF0 &= ~0x8000;
     ((Sub34V *)(&arg0->f34))->m8019A3D0(0x71);
 }
 
 M2C_UNK SlgMesWin_SetDisplayText(void *, void *, s32);
-M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
+M2C_UNK SlgSePlay(s32, s32, s32, s32, f32);
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_80167F00(SlgArmsTactics *arg0, s32 arg1) {
+void SlgArmsTactics_MoveSelect(SlgArmsTactics *arg0, s32 arg1) {
 
     s32 temp_r30;
     s32 temp_r3_2;
@@ -823,17 +823,17 @@ void fn_80167F00(SlgArmsTactics *arg0, s32 arg1) {
             ((s32 *)arg0)[0x14] = 0;
         }
     }
-    fn_80165394(arg0->f60[1], arg0->f50 + 2, 0, -1, 0.0f, 0.0f);
-    fn_80165394(arg0->f60[2], arg0->f50 + 8, 0, -1, 0.0f, 0.0f);
+    SlgArmsSprite_SetAction(arg0->f60[1], arg0->f50 + 2, 0, -1, 0.0f, 0.0f);
+    SlgArmsSprite_SetAction(arg0->f60[2], arg0->f50 + 8, 0, -1, 0.0f, 0.0f);
     temp_r3 = arg0->f60[2];
     temp_r3->f128 |= 0x4000;
-    fn_80165394(arg0->f60[3], arg0->f50 + 0xD, 0, -1, 0.0f, 0.0f);
+    SlgArmsSprite_SetAction(arg0->f60[3], arg0->f50 + 0xD, 0, -1, 0.0f, 0.0f);
     temp_r4 = arg0->f60[3];
     temp_r4->f128 |= 0x4000;
-    fn_801676D4(arg0);
+    SlgArmsTactics_UpdateGauge(arg0);
     fn_801679F0(arg0);
-    fn_801A1818(5, 0, 1, -1, 0.0f);
-    temp_r30 = fn_80167254(arg0);
+    SlgSePlay(5, 0, 1, -1, 0.0f);
+    temp_r30 = SlgArmsTactics_GetSelect(arg0);
     temp_r3_2 = fn_801C0B18(((s32)gSlgWork->f68));
     temp_r4 = (SlgArmsSprite *)(gSlgWork->f64->f64);
     if (temp_r30 == 0) goto L0; /* goto ladder: a switch compiles to a different compare sequence */
@@ -859,9 +859,9 @@ end:
     arg0->f54 = 2.0f;
 }
 #pragma global_optimizer reset
-s32 fn_801680F0(SlgArmsTactics *arg0) {
+s32 SlgArmsTactics_Decide(SlgArmsTactics *arg0) {
     void SlgMesWin_StartDisplayText(void *, void *);
-    M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
+    M2C_UNK SlgSePlay(s32,s32,s32,s32,f32);
     M2C_UNK fn_801C0A04(s32,s32);
     s32 fn_801C0B18(s32);
 
@@ -869,12 +869,12 @@ s32 fn_801680F0(SlgArmsTactics *arg0) {
     s32 owner, selection, manager;
     SlgArmsSprite *p;
     manager=((s32)gSlgWork->f68);
-    selection=fn_80167254(arg0);
+    selection=SlgArmsTactics_GetSelect(arg0);
     if(selection==fn_801C0B18(manager)) {
-        fn_801A1818(4,0,1,-1,0.0f); return 0;
+        SlgSePlay(4,0,1,-1,0.0f); return 0;
     }
     fn_801C0A04(manager,selection);
-    fn_80165394(arg0->f60[1],arg0->f50+5,0,-1,0.0f,0.0f);
+    SlgArmsSprite_SetAction(arg0->f60[1],arg0->f50+5,0,-1,0.0f,0.0f);
     p=arg0->f60[1];
     p->f128&=0xBFFF;
     p=arg0->f60[2];
@@ -889,7 +889,7 @@ s32 fn_801680F0(SlgArmsTactics *arg0) {
     case 1: b.zero=1; b.owner=owner; b.id=0x118; b.value=0.0f; b.enabled=1; b.tail=0; SlgMesWin_StartDisplayText(gSlgMesWin,&b); break;
     case 2: c.zero=1; c.owner=owner; c.id=0x119; c.value=0.0f; c.enabled=1; c.tail=0; SlgMesWin_StartDisplayText(gSlgMesWin,&c); break;
     }
-    fn_801A1818(2,0,1,-1,0.0f);
+    SlgSePlay(2,0,1,-1,0.0f);
     return 1;
 }
 
@@ -910,17 +910,17 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 
-extern void fn_8019A3D0();
+extern void SlgMsgNode_BroadcastMessage();
 void *SlgArmsTactics_vtbl[20] = {
     0, 0, &SlgArmsTactics_dtor, &SlgArmsTactics_Phase1Pre,
     &IzTask_Phase1Post, &SlgArmsTactics_Phase2Pre, &SlgArmsTactics_Phase2Post, &SlgArmsTactics_Phase3Pre,
     &SlgArmsTactics_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgArmsTactics_Kill, 0, 0,
-    &SlgArmsTactics_dtor_thunk, &fn_8019A3D0, &SlgArmsTactics_Procedure_thunk, &SlgArmsTactics_Procedure
+    &SlgArmsTactics_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgArmsTactics_Procedure_thunk, &SlgArmsTactics_Procedure
 };
 
 /* data (moved from auto_data/rodata_803C0250.c) */
 extern const Params673B4 lbl_803C0B18 = { { 0, 0, 0, 0x41E80000, 0x43DD0000, 0, 0x43DD0000, 0x41E80000 } };
-extern const char lbl_803C0B38[72] = "[SLG][SlgArmsTactics] Initialized.\000[SLG][SlgArmsTactics] Released.";
+extern const char SlgArmsTacticsStrings[72] = "[SLG][SlgArmsTactics] Initialized.\000[SLG][SlgArmsTactics] Released.";
 
 } /* extern "C" */

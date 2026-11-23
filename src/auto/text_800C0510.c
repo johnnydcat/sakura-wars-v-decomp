@@ -1,7 +1,7 @@
 /* Functions from 0x800C0510 to 0x800C1374, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/Obj803B34F0.h"
 #include "cls/GnuWipe.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -10,12 +10,12 @@
     u8 p0[0x34]; \
     s32 f34;
 typedef struct S800C11A4 { S800C11A4_MEMBERS } S800C11A4;
-/* S800C11D4: first parameter of GnuWipeManager_IsBusy, fn_800C1318 (merged) */
+/* S800C11D4: first parameter of GnuWipeManager_IsBusy, GnuWipeManager_SetSpeed (merged) */
 #define S800C11D4_MEMBERS \
     u8 p0[0x34]; \
     void *f34;
 typedef struct S800C11D4 { S800C11D4_MEMBERS } S800C11D4;
-/* GnuWipeManager: vtable GnuWipeManager_vtbl (auto/text_800C0510.c); ctor/dtor GnuWipeManager_ctor, GnuWipeManager_dtor; alloc size 0x3C; base Obj803DFE00 */
+/* GnuWipeManager: vtable GnuWipeManager_vtbl (auto/text_800C0510.c); ctor/dtor GnuWipeManager_ctor, GnuWipeManager_dtor; alloc size 0x3C; base GnkTask */
 #define GnuWipeManager_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
@@ -59,10 +59,10 @@ extern const f32 lbl_80571F4C;
 
 static inline void CopyQuadC0658(QuadVertex *d,const QuadVertex *s) { d->x=s->x;d->y=s->y;d->z=s->z;d->u=s->u;d->v=s->v;d->color=s->color; }
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 #pragma cplusplus on
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" M2C_UNK GnkTask_dtor(void *, s32);
 extern "C" M2C_UNK GnkTask_Delete(void *);
@@ -106,7 +106,7 @@ s32 GnuWipe_IsBusy(void *arg0);
 
 M2C_UNK GnuWipe_NextState(void *arg0);
 
-u32 fn_800BF5A0(void *arg0, u32 arg1, u32 arg2, u32 arg3);
+u32 GnuWipe_ScaleAlpha(void *arg0, u32 arg1, u32 arg2, u32 arg3);
 
 void *GnuWipeLine_ctor(GnuWipeLine *arg0) {
     M2C_UNK GnuWipe_ctor();
@@ -139,7 +139,7 @@ void *GnuWipeLine_dtor(GnuWipeLine *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800C05D8(GnuWipeLine *arg0, s32 arg1, s32 arg2, u32 arg3) {
+void GnuWipeLine_SetParam(GnuWipeLine *arg0, s32 arg1, s32 arg2, u32 arg3) {
     extern const f32 lbl_80571F38;
     extern const f32 lbl_80571F3C;
 
@@ -261,7 +261,7 @@ void GnuWipeLine_Update(GnuWipeLine *arg0) {
     off = 0;
     count = 0;
     i = 0;
-    arg0->f84 = arg0->speed * ((f32) lbl_8043B210.f0 * lbl_8043B210.f44) + arg0->f84;
+    arg0->f84 = arg0->speed * ((f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44) + arg0->f84;
     while (i < arg0->f7C) {
         f2 = 1.0f - ((arg0->f84 - (f32) i / arg0->f88) / (f32) arg0->f8C);
         f24 = 1.0f - ((arg0->f84 - (f32) (i + 1) / arg0->f88) / (f32) arg0->f8C);
@@ -293,25 +293,25 @@ void GnuWipeLine_Update(GnuWipeLine *arg0) {
 void GnuWipeLine_Draw(GnuWipeLine *arg0) {
 M2C_UNK HyPrim_Begin();
 M2C_UNK HyPrim_End();
-M2C_UNK fn_8036E4CC(s32,u32);
+M2C_UNK HyPrim_BeginPacket(s32,u32);
 M2C_UNK HyPrim_SetTexture(s32);
-M2C_UNK fn_8036E6F8(s32,s32,s32);
+M2C_UNK HyPrim_AddTexVerts(s32,s32,s32);
 s32 offset;
 s32 i;
 s32 value0,value1;
 u32 a,b;
 T_fn_800C0C98_p *p;
 HyPrim_Begin();
-fn_8036E4CC(3,1);
+HyPrim_BeginPacket(3,1);
 HyPrim_SetTexture(arg0->f34);
 for(i=0,offset=0;i<arg0->f7C;offset+=0x70,i++){
 p=(T_fn_800C0C98_p *)(arg0->f80+offset);
 value0=p->f60;
 value1=((s32)p->f64);
 if(value0!=0 || value1!=0){
-a=fn_800BF5A0(arg0,p->f68,value0,255);
+a=GnuWipe_ScaleAlpha(arg0,p->f68,value0,255);
 p=(T_fn_800C0C98_p *)(arg0->f80+offset);
-b=fn_800BF5A0(arg0,p->f6C,p->f64,255);
+b=GnuWipe_ScaleAlpha(arg0,p->f6C,p->f64,255);
 p=(T_fn_800C0C98_p *)(arg0->f80+offset);
 p->f68=((u32)p->f60);
 p=(T_fn_800C0C98_p *)(arg0->f80+offset);
@@ -321,7 +321,7 @@ p->f14=(p->f14&0xFFFFFF)|(a<<24);
 p->f2C=(p->f2C&0xFFFFFF)|(b<<24);
 p->f44=(a<<24)|(p->f44&0xFFFFFF);
 p->f5C=(b<<24)|(p->f5C&0xFFFFFF);
-if(a || b)fn_8036E6F8((s32)arg0->f80+offset,4,4);
+if(a || b)HyPrim_AddTexVerts((s32)arg0->f80+offset,4,4);
 }
 }
 HyPrim_End();
@@ -330,7 +330,7 @@ HyPrim_End();
 s32 GnuWipeLine_CalcLine(GnuWipeLine *arg0, f32 *p, f32 *d, f32 *out);
 
 s32 GnuWipeLine_CalcLine(GnuWipeLine *arg0, f32 *p, f32 *d, f32 *out) {
-    M2C_UNK fn_800179FC(s32, void *, ...);
+    M2C_UNK GnkTagErrorf(s32, void *, ...);
     extern const f32 lbl_80571F48;
     extern const f32 lbl_80571F4C;
 
@@ -378,7 +378,7 @@ s32 GnuWipeLine_CalcLine(GnuWipeLine *arg0, f32 *p, f32 *d, f32 *out) {
     }
     if (n == 0) return 0;
     if (n != 2) {
-        fn_800179FC((s32)arg0, (void *)lbl_803B9788);
+        GnkTagErrorf((s32)arg0, (void *)lbl_803B9788);
         return 0;
     }
     if (out[2] < out[0] || (out[0] == out[2] && out[3] < out[1])) {
@@ -394,7 +394,7 @@ s32 GnuWipeLine_CalcLine(GnuWipeLine *arg0, f32 *p, f32 *d, f32 *out) {
 M2C_UNK GnuWipeManager_ctor(GnuWipeManager *arg0, s32 arg1) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     void *GnkTask_New(s32);
-    s32 fn_8000FD20();
+    s32 GnkEnvGetLastIndex();
     M2C_UNK GnuWipe_ctor();
 
     extern s32 gGnuWipeManager;
@@ -407,7 +407,7 @@ M2C_UNK GnuWipeManager_ctor(GnuWipeManager *arg0, s32 arg1) {
     temp_r3 = GnkTask_New(0x74);
     var_r31 = temp_r3;
     if (temp_r3 != NULL) {
-        var_r31 = (void *) GnuWipe_ctor(temp_r3, arg1, fn_8000FD20(), 0);
+        var_r31 = (void *) GnuWipe_ctor(temp_r3, arg1, GnkEnvGetLastIndex(), 0);
     }
     arg0->f38 = var_r31;
     if (gGnuWipeManager == 0) {
@@ -519,7 +519,7 @@ extern "C" void GnuWipeManager_Phase2Pre(GnuWipeManager *arg0) {
 }
 #pragma pop
 
-void fn_800C1318(S800C11D4 *arg0, f32 farg0) {
+void GnuWipeManager_SetSpeed(S800C11D4 *arg0, f32 farg0) {
     GnuWipe *temp_r3;
 
     temp_r3 = arg0->f34;

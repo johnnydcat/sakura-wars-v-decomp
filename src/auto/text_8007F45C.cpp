@@ -1,7 +1,7 @@
 /* Functions from 0x8007F45C to 0x80080D2C, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
@@ -15,7 +15,7 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     u8 p90[0x28]; \
     s32 fB8;
 typedef struct T8007F658_found { T8007F658_found_MEMBERS } T8007F658_found;
-/* T8007F8AC_node: object behind fn_8007F8AC:node, fn_8007FA0C:arg1, fn_8007FA44:node, fn_8007FAB4:node (+13 more) (inferred from its accesses, s51) */
+/* T8007F8AC_node: object behind MrsScene_FindPlane:node, MrsScene_GetNextPlane:arg1, MrsScene_CountActivePlanes:node, MrsScene_CountPlanes:node (+13 more) (inferred from its accesses, s51) */
 /* TPushIntArgOld_q: object behind PushIntArgOld:q (inferred from its accesses, s51) */
 #define TPushIntArgOld_q_MEMBERS \
     u8 p0[0x4]; \
@@ -24,7 +24,7 @@ typedef struct T8007F658_found { T8007F658_found_MEMBERS } T8007F658_found;
     s32 fC; \
     s32 f10;
 typedef struct TPushIntArgOld_q { TPushIntArgOld_q_MEMBERS } TPushIntArgOld_q;
-/* TPushIntArgOld_str: object behind PushIntArgOld:str, fn_8007F9D4:node, fn_8007FA0C:node, fn_8007FB18:q (+1 more) (inferred from its accesses, s51) */
+/* TPushIntArgOld_str: object behind PushIntArgOld:str, MrsScene_GetFirstPlane:node, MrsScene_GetNextPlane:node, MrsScene_SetupFadePalette:q (+1 more) (inferred from its accesses, s51) */
 #define TPushIntArgOld_str_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
@@ -45,7 +45,7 @@ typedef struct TPushIntArgOld_str { TPushIntArgOld_str_MEMBERS } TPushIntArgOld_
     u8 p0[0x3D4]; \
     s32 f3D4;
 typedef struct S8007F658 { S8007F658_MEMBERS } S8007F658;
-/* S8007F7F8: first parameter of fn_8007F7F8, MrsScene_fade, MrsScene_face, MrsScene_facereq, MrsScene_load, MrsScene_loadid, MrsScene_lock */
+/* S8007F7F8: first parameter of MrsScene_DeletePlane, MrsScene_fade, MrsScene_face, MrsScene_facereq, MrsScene_load, MrsScene_loadid, MrsScene_lock */
 #include "cls/GnuParts.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8007FB18_found T_fn_8007FB18_found;
@@ -83,7 +83,7 @@ struct Obj : ObjBase {
     virtual void dispatch(void *, u8 *);
 };
 
-void fn_8007F5A8(MrsScene *arg0);
+void MrsScene_DeletePlanes(MrsScene *arg0);
 void *MrsScene_dtor(MrsScene *arg0, s32 arg1);
 M2C_UNK GnkTask_Delete(void *);
 M2C_UNK MrsPalette_dtor(void *, s32);
@@ -101,38 +101,38 @@ extern u32 MrsScene_vtbl[0x10];
 void *MrsScene_ctor(MrsScene *arg0, void *arg1) {
     M2C_UNK MrsUnit_ctor(void *, void *, s32);
     M2C_UNK MrsPalette_ctor(void *);
-    void fn_8007F504(MrsScene *);
+    void MrsScene_InitPlanes(MrsScene *);
     void *GnkNew(s32);
     void *GnuParts_ctor(void *);
-    s32 fn_8000FD20(void);
+    s32 GnkEnvGetLastIndex(void);
     M2C_UNK MrsUnit_AddCommandTable(void *, u8 *);
     void *child;
 
     MrsUnit_ctor(arg0, arg1, 0x105);
     arg0->f10 = (void *)MrsScene_vtbl;
     MrsPalette_ctor(arg0->f9C);
-    fn_8007F504(arg0);
+    MrsScene_InitPlanes(arg0);
     arg0->f98 = 1;
     child = GnkNew(0x110);
     if (child != 0) {
         child = GnuParts_ctor(child);
     }
     arg0->f3D4 = child;
-    arg0->f3D0 = fn_8000FD20() - 1;
+    arg0->f3D0 = GnkEnvGetLastIndex() - 1;
     { GnuParts *panel = (GnuParts *)arg0->f3D4; panel->fF0 &= ~0x2000; }
     arg0->f0 = 0x4E43534D;
     MrsUnit_AddCommandTable((void *)arg0, (u8 *)MrsScene_CommandTable);
     return arg0;
 }
 
-void fn_8007F504(MrsScene *arg0) {
+void MrsScene_InitPlanes(MrsScene *arg0) {
     arg0->f94 = 0;
 }
 
 void *MrsScene_dtor(MrsScene *arg0, s32 arg1) {
     if (arg0 != 0) {
         arg0->f10 = (u8 *)MrsScene_vtbl;
-        fn_8007F5A8(arg0);
+        MrsScene_DeletePlanes(arg0);
         delete ((Obj803DFE00V *)arg0->f3D4);
         MrsPalette_dtor(arg0->f9C, -1);
         MrsUnit_dtor(arg0, 0);
@@ -147,7 +147,7 @@ typedef struct V_fn_8007F5A8_node {
     u8 p0[0x21C];
     Obj* f21C;
 } V_fn_8007F5A8_node;
-void fn_8007F5A8(MrsScene *arg0) {
+void MrsScene_DeletePlanes(MrsScene *arg0) {
     V_fn_8007F5A8_node *node;
     Obj *cur;
 
@@ -161,7 +161,7 @@ void fn_8007F5A8(MrsScene *arg0) {
 }
 
 void MrsScene_Phase3Pre(MrsScene *arg0) {
-    M2C_UNK fn_8000FB90(s32);
+    M2C_UNK GnkEnvSelect(s32);
     M2C_UNK GnkEnvPush();
     M2C_UNK GnkEnvPop();
     M2C_UNK MrsScene_AddPlane(S8007F658 *arg0);
@@ -169,37 +169,37 @@ void MrsScene_Phase3Pre(MrsScene *arg0) {
     MrsScene_AddPlane((S8007F658 *)arg0);
     if (!(arg0->f4 & 0x8000)) {
         GnkEnvPush();
-        fn_8000FB90(arg0->f3D0);
+        GnkEnvSelect(arg0->f3D0);
         GnuParts_DrawRoot(((s32)arg0->f3D4));
         GnkEnvPop();
     }
 }
 
 s32 MrsScene_AddPlane(S8007F658 *arg0) {
-    void *fn_8007F9D4(MrsScene *, s32);
-    void *fn_8007FA0C(void *, void *, s32);
-    void *fn_8007F8AC(MrsScene *, u32);
-    void *fn_80079A30(void *, s32);
-    s32 fn_80079A64(void *, s32, s32);
-    void fn_80078750(void *, s32);
+    void *MrsScene_GetFirstPlane(MrsScene *, s32);
+    void *MrsScene_GetNextPlane(void *, void *, s32);
+    void *MrsScene_FindPlane(MrsScene *, u32);
+    void *MrsPlane_GetFirstLayer(void *, s32);
+    s32 MrsPlane_GetNextLayer(void *, s32, s32);
+    void MrsLayer_SetSortKey(void *, s32);
     M2C_UNK GnuParts_SetParent(s32, s32);
-    M2C_UNK fn_800179FC(void *, ...);
+    M2C_UNK GnkTagErrorf(void *, ...);
     s32 n;
     MrsPlane *node;
     T8007F658_found *found;
     s32 item;
 
     n = 0x1F;
-    node = (MrsPlane *)fn_8007F9D4((MrsScene *)arg0, -1);
+    node = (MrsPlane *)MrsScene_GetFirstPlane((MrsScene *)arg0, -1);
     while (node != 0) {
         if (n < 0) {
-            fn_800179FC(arg0, lbl_803E8E54);
+            GnkTagErrorf(arg0, lbl_803E8E54);
             n = 0;
         }
         if (node->fB0 == 0) {
             GnuParts_SetParent(((s32)node->fBC), arg0->f3D4);
         } else {
-            found = (T8007F658_found *)fn_8007F8AC((MrsScene *)arg0, node->fB0);
+            found = (T8007F658_found *)MrsScene_FindPlane((MrsScene *)arg0, node->fB0);
             if (found != 0) {
                 GnuParts_SetParent(((s32)node->fBC), found->fB8);
             } else {
@@ -207,18 +207,18 @@ s32 MrsScene_AddPlane(S8007F658 *arg0) {
                 node->fB0 = 0;
             }
         }
-        for (item = (s32)fn_80079A30(node, -1); item != 0; item = fn_80079A64(node, item, -1)) {
-            fn_80078750((void *)item, n);
+        for (item = (s32)MrsPlane_GetFirstLayer(node, -1); item != 0; item = MrsPlane_GetNextLayer(node, item, -1)) {
+            MrsLayer_SetSortKey((void *)item, n);
         }
-        node = (MrsPlane *)fn_8007FA0C(arg0, node, -1);
+        node = (MrsPlane *)MrsScene_GetNextPlane(arg0, node, -1);
         n--;
     }
 }
 
-s32 fn_8007F764(MrsScene *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 MrsScene_CreatePlane(MrsScene *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkTask_New(s32);
     void *MrsPlane_ctor(void *, void *, s32, s32, s32, s32);
-    M2C_UNK fn_80079978(void *, void *);
+    M2C_UNK MrsPlane_SetScene(void *, void *);
     M2C_UNK GnuParts_SetParent(s32, s32);
     MrsPlane *node;
 
@@ -226,7 +226,7 @@ s32 fn_8007F764(MrsScene *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (node != 0) {
         node = (MrsPlane *)MrsPlane_ctor(node, arg0, arg1, arg2, arg3, arg0->f98++);
     }
-    fn_80079978(node, arg0);
+    MrsPlane_SetScene(node, arg0);
     GnuParts_SetParent(((s32)node->fBC), ((s32)arg0->f3D4));
     node->f21C = (s32)arg0->f94;
     arg0->f94 = node;
@@ -243,7 +243,7 @@ typedef struct V_fn_8007F7F8_node {
     u8 pA4[0x178];
     Obj* f21C;
 } V_fn_8007F7F8_node;
-void fn_8007F7F8(V_fn_8007F7F8_arg0 *arg0, u32 arg1) {
+void MrsScene_DeletePlane(V_fn_8007F7F8_arg0 *arg0, u32 arg1) {
     V_fn_8007F5A8_node *prev;
     Obj *node;
     V_fn_8007F7F8_node *cur;
@@ -270,17 +270,17 @@ void fn_8007F7F8(V_fn_8007F7F8_arg0 *arg0, u32 arg1) {
     }
 }
 
-void *fn_8007F8AC(MrsScene *arg0, u32 arg1) {
-    void *fn_8007F9D4(MrsScene *, s32);
-    void *fn_8007FA0C(void *, void *, s32);
+void *MrsScene_FindPlane(MrsScene *arg0, u32 arg1) {
+    void *MrsScene_GetFirstPlane(MrsScene *, s32);
+    void *MrsScene_GetNextPlane(void *, void *, s32);
     MrsPlane *node;
 
-    node = (MrsPlane *)fn_8007F9D4(arg0, -1);
+    node = (MrsPlane *)MrsScene_GetFirstPlane(arg0, -1);
     while (node != 0) {
         if (arg1 == node->fA0) {
             return node;
         }
-        node = (MrsPlane *)fn_8007FA0C(arg0, node, -1);
+        node = (MrsPlane *)MrsScene_GetNextPlane(arg0, node, -1);
     }
     return 0;
 }
@@ -291,12 +291,12 @@ typedef struct V_fn_8007F920_node {
     s32 f98;
     u32 f9C;
 } V_fn_8007F920_node;
-void *fn_8007F920(MrsScene *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_8007F9D4(MrsScene *, s32);
-    void *fn_8007FA0C(void *, void *, s32);
+void *MrsScene_FindPlaneByParams(MrsScene *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *MrsScene_GetFirstPlane(MrsScene *, s32);
+    void *MrsScene_GetNextPlane(void *, void *, s32);
     V_fn_8007F920_node *node;
 
-    for (node = (V_fn_8007F920_node *)fn_8007F9D4(arg0, -1); node != 0; node = (V_fn_8007F920_node *)((fn_8007FA0C)(arg0, node, -1))) {
+    for (node = (V_fn_8007F920_node *)MrsScene_GetFirstPlane(arg0, -1); node != 0; node = (V_fn_8007F920_node *)((MrsScene_GetNextPlane)(arg0, node, -1))) {
         if (arg1 == node->f94 && (arg2 == 0 || arg2 == node->f98) &&
             (arg3 == 3 || arg3 == node->f9C)) {
             return node;
@@ -305,7 +305,7 @@ void *fn_8007F920(MrsScene *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-void *fn_8007F9D4(MrsScene *arg0, s32 arg1) {
+void *MrsScene_GetFirstPlane(MrsScene *arg0, s32 arg1) {
 TPushIntArgOld_str *node=(TPushIntArgOld_str *)(arg0)->f94;
 while(node != 0) {
 if((u32)(arg1+0x10000)==0xFFFF || (u32)arg1==node->fA0) return node;
@@ -314,7 +314,7 @@ node=(TPushIntArgOld_str *)node->f21C;
 return 0;
 }
 
-void *fn_8007FA0C(void *arg0, void *arg1, s32 arg2) {
+void *MrsScene_GetNextPlane(void *arg0, void *arg1, s32 arg2) {
 TPushIntArgOld_str *cur=(TPushIntArgOld_str *)arg1;
 TPushIntArgOld_str *node=cur->f21C;
 while(node != 0) {
@@ -323,14 +323,14 @@ node=(TPushIntArgOld_str *)node->f21C;
 }
 return 0;
 }
-s32 fn_8007FA44(MrsScene *arg0) {
-    void *fn_8007F9D4(MrsScene *, s32);
-    void *fn_8007FA0C(void *, void *, s32);
+s32 MrsScene_CountActivePlanes(MrsScene *arg0) {
+    void *MrsScene_GetFirstPlane(MrsScene *, s32);
+    void *MrsScene_GetNextPlane(void *, void *, s32);
     s32 count;
     MrsPlane *node;
 
     count = 0;
-    for (node = (MrsPlane *)fn_8007F9D4(arg0, -1); node != 0; node = (MrsPlane *)fn_8007FA0C(arg0, node, -1)) {
+    for (node = (MrsPlane *)MrsScene_GetFirstPlane(arg0, -1); node != 0; node = (MrsPlane *)MrsScene_GetNextPlane(arg0, node, -1)) {
         if (!(node->f4 & 0x8000)) {
             count += 1;
         }
@@ -338,14 +338,14 @@ s32 fn_8007FA44(MrsScene *arg0) {
     return count;
 }
 
-s32 fn_8007FAB4(MrsScene *arg0) {
-    void *fn_8007F9D4(MrsScene *, s32);
-    void *fn_8007FA0C(void *, void *, s32);
+s32 MrsScene_CountPlanes(MrsScene *arg0) {
+    void *MrsScene_GetFirstPlane(MrsScene *, s32);
+    void *MrsScene_GetNextPlane(void *, void *, s32);
     s32 count;
     MrsPlane *node;
 
     count = 0;
-    for (node = (MrsPlane *)fn_8007F9D4(arg0, -1); node != 0; node = (MrsPlane *)fn_8007FA0C(arg0, node, -1)) {
+    for (node = (MrsPlane *)MrsScene_GetFirstPlane(arg0, -1); node != 0; node = (MrsPlane *)MrsScene_GetNextPlane(arg0, node, -1)) {
         count += 1;
     }
     return count;
@@ -353,12 +353,12 @@ s32 fn_8007FAB4(MrsScene *arg0) {
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_8007FB18(MrsScene *arg0,s32 arg1) {
-void *fn_8007F9D4(MrsScene *,s32); void *fn_8007FA0C(void *,void *,s32);
-void fn_8007FCE8(MrsScene *,void *); void fn_8007FCF0(MrsScene *); void *memcpy(void *,const void *,u32);
+void MrsScene_SetupFadePalette(MrsScene *arg0,s32 arg1) {
+void *MrsScene_GetFirstPlane(MrsScene *,s32); void *MrsScene_GetNextPlane(void *,void *,s32);
+void MrsScene_SetPalette(MrsScene *,void *); void MrsScene_ApplyPalette(MrsScene *); void *memcpy(void *,const void *,u32);
 u32 data[8]; u32 zero[8]; u32 tmp; f32 f;
 MrsScene *self = arg0; T_fn_8007FB18_found *found =0; s32 mode=arg1; f32 *src; u32 *dst; MrsPlane *p; TPushIntArgOld_str *q; s32 empty; s32 i; u32 x;
-for(p=(MrsPlane *)fn_8007F9D4(self,-1);p;p=(MrsPlane *)fn_8007FA0C(self,p,-1)) {
+for(p=(MrsPlane *)MrsScene_GetFirstPlane(self,-1);p;p=(MrsPlane *)MrsScene_GetNextPlane(self,p,-1)) {
 if(p->f9C==0 && ((mode && (p->f4&0x40)) || (!mode && !(p->f4&0x40)))) {
 q=(TPushIntArgOld_str *)p->fB8; empty=1;
 if(q->f74>>24) empty=0;
@@ -371,25 +371,25 @@ if(found) { x=found->f8;
 memcpy(data,(u8*)found+(((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000))),32);
 tmp=data[0]; data[0]=__lwbrx(&tmp,0);
 src=(f32*)data; dst=data+1; for(i=0;i<7;i++) {f=*++src; *dst++=__lwbrx(&f,0);}
-fn_8007FCE8(self,data);
-} else {zero[0]=0; zero[1]=0; zero[2]=0; zero[3]=0; zero[4]=0; zero[5]=0; zero[6]=0; zero[7]=0; fn_8007FCE8(self,zero);}
-fn_8007FCF0(self);
+MrsScene_SetPalette(self,data);
+} else {zero[0]=0; zero[1]=0; zero[2]=0; zero[3]=0; zero[4]=0; zero[5]=0; zero[6]=0; zero[7]=0; MrsScene_SetPalette(self,zero);}
+MrsScene_ApplyPalette(self);
 }
 #pragma pop
 
-void fn_8007FCE8(MrsScene *arg0, void *arg1) {
-    M2C_UNK fn_80092E80(void *, void *);
-    fn_80092E80(arg0->f9C, arg1);
+void MrsScene_SetPalette(MrsScene *arg0, void *arg1) {
+    M2C_UNK MrsPalette_Setup(void *, void *);
+    MrsPalette_Setup(arg0->f9C, arg1);
 }
 
-void fn_8007FCF0(MrsScene *arg0) {
-    M2C_UNK fn_80079B64(void *);
-    void *fn_8007F9D4(MrsScene *, s32);
-    void *fn_8007FA0C(void *, void *, s32);
+void MrsScene_ApplyPalette(MrsScene *arg0) {
+    M2C_UNK MrsPlane_ApplyPalette(void *);
+    void *MrsScene_GetFirstPlane(MrsScene *, s32);
+    void *MrsScene_GetNextPlane(void *, void *, s32);
     void *node;
 
-    for (node = fn_8007F9D4(arg0, -1); node != 0; node = (fn_8007FA0C)(arg0, node, -1)) {
-        fn_80079B64(node);
+    for (node = MrsScene_GetFirstPlane(arg0, -1); node != 0; node = (MrsScene_GetNextPlane)(arg0, node, -1)) {
+        MrsPlane_ApplyPalette(node);
     }
 }
 
@@ -432,36 +432,36 @@ PushIntArgOld(p, arg0->f3D0);
 PushIntArgOld(p, arg0->f98);
 PushIntArgOld(p, arg0->f4 & 0xFFFF);
 MrsPalette_SaveHsl(arg0->f9C,p);
-count=fn_8007FAB4(arg0);
+count=MrsScene_CountPlanes(arg0);
 list=(Obj**)__alloca(count*4);
-node=(Obj *)(fn_8007F9D4(arg0,-1));
-for(i=0;i<count;i++) { (list+(count-i))[-1]=node; node=(Obj *)(fn_8007FA0C(arg0,node,-1)); }
+node=(Obj *)(MrsScene_GetFirstPlane(arg0,-1));
+for(i=0;i<count;i++) { (list+(count-i))[-1]=node; node=(Obj *)(MrsScene_GetNextPlane(arg0,node,-1)); }
 for(i=0;i<count;i++) { (*list)->dispatch(p,lbl_8056F1AC); list++; }
 }
 
-void fn_8007FFAC(MrsScene *arg0, s32 arg1, s32 arg2) {
-    void *fn_8007F9D4(MrsScene *, s32);
-    void *fn_8007FA0C(void *, void *, s32);
-    M2C_UNK fn_8007BA4C(void *, s32, s32);
+void MrsScene_SetMouth(MrsScene *arg0, s32 arg1, s32 arg2) {
+    void *MrsScene_GetFirstPlane(MrsScene *, s32);
+    void *MrsScene_GetNextPlane(void *, void *, s32);
+    M2C_UNK MrsPlane_SetMouth(void *, s32, s32);
     void *node;
 
-    node = fn_8007F9D4(arg0, -1);
+    node = MrsScene_GetFirstPlane(arg0, -1);
     while (node != 0) {
-        fn_8007BA4C(node, arg1, arg2);
-        node = fn_8007FA0C(arg0, node, -1);
+        MrsPlane_SetMouth(node, arg1, arg2);
+        node = MrsScene_GetNextPlane(arg0, node, -1);
     }
 }
 
-void fn_80080030(MrsScene *arg0, s32 arg1, s32 arg2) {
-    void *fn_8007F9D4(MrsScene *, s32);
-    void *fn_8007FA0C(void *, void *, s32);
-    M2C_UNK fn_8007BAD0(void *, s32, s32);
+void MrsScene_SetEye(MrsScene *arg0, s32 arg1, s32 arg2) {
+    void *MrsScene_GetFirstPlane(MrsScene *, s32);
+    void *MrsScene_GetNextPlane(void *, void *, s32);
+    M2C_UNK MrsPlane_SetEye(void *, s32, s32);
     void *node;
 
-    node = fn_8007F9D4(arg0, -1);
+    node = MrsScene_GetFirstPlane(arg0, -1);
     while (node != 0) {
-        fn_8007BAD0(node, arg1, arg2);
-        node = fn_8007FA0C(arg0, node, -1);
+        MrsPlane_SetEye(node, arg1, arg2);
+        node = MrsScene_GetNextPlane(arg0, node, -1);
     }
 }
 
@@ -474,12 +474,12 @@ void MrsScene_start(void *arg0) {
 }
 
 void MrsScene_stop(MrsScene *arg0) {
-    void fn_8007F504(MrsScene *);
+    void MrsScene_InitPlanes(MrsScene *);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_8007F5A8(arg0);
-    fn_8007F504(arg0);
+    MrsScene_DeletePlanes(arg0);
+    MrsScene_InitPlanes(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
@@ -488,14 +488,14 @@ void MrsScene_loadhsl(MrsScene *arg0) {
  u64 IzHslNode_GetChild(ScriptPair*,s32);u64 IzHslNode_GetValue(ScriptWord*);u64 IzHslNode_GetNext(ScriptWord*);
  u64 IzHslNode_GetChildNamed(ScriptPair*,void*,s32);u64 IzHslNode_GetNextNamed(ScriptWord*,void*);
  s32 IzHslNode_GetKind(ScriptWord*);
- void fn_80093988(void*,ScriptPair*);
+ void MrsPalette_LoadHsl(void*,ScriptPair*);
  void MrsUnit_PostCommandWait1(void*,void*,s32,s32*);
  void MrsUnit_SetResult(void*,s32*);
  ScriptPair src; ScriptWord x,y,t1,t2,t3,t4,t5,t6,t7;
  ScriptPair copy; ScriptWord t8,t9,copy2; s32 zero;void *handle;ScriptPair *p;T8007F658_found *node;
  switch(arg0->f58) {
  case 0:
- fn_8007F5A8(arg0);fn_8007F504(arg0);
+ MrsScene_DeletePlanes(arg0);MrsScene_InitPlanes(arg0);
  p=((ScriptPair *)arg0->f38);src.hi=p->hi;src.lo=p->lo;
  t1.v=IzHslNode_GetChild(&src,0);x=t1;
  t2.v=IzHslNode_GetValue(&x);arg0->f3D0=t2.i.lo;
@@ -504,10 +504,10 @@ void MrsScene_loadhsl(MrsScene *arg0) {
  t5.v=IzHslNode_GetNext(&x);x=t5;
  t6.v=IzHslNode_GetValue(&x);arg0->f4|=(u16)t6.i.lo;
  t7.v=IzHslNode_GetChildNamed(&src,lbl_8056F1B8,0);y=t7;
- if(IzHslNode_GetKind(&y)!=0xc0) {copy=y.i;fn_80093988(arg0->f9C,&copy);}
+ if(IzHslNode_GetKind(&y)!=0xc0) {copy=y.i;MrsPalette_LoadHsl(arg0->f9C,&copy);}
  t8.v=IzHslNode_GetChildNamed(&src,lbl_8056F1AC,0);y=t8;
  while(IzHslNode_GetKind(&y)!=0xc0) {
- node=(T8007F658_found *)(fn_8007F8AC(arg0,fn_8007F764(arg0,0,0,0)));
+ node=(T8007F658_found *)(MrsScene_FindPlane(arg0,MrsScene_CreatePlane(arg0,0,0,0)));
  copy2.i.hi=y.i.hi;copy2.i.lo=y.i.lo;{s32 *word=&node->f88;*word=copy2.v>>32;node->f8C=(u32)copy2.v;handle=word;}
  MrsUnit_PostCommandWait1(arg0,node,3,(s32*)&handle);
  t9.v=IzHslNode_GetNextNamed(&y,lbl_8056F1AC);y=t9;
@@ -528,9 +528,9 @@ if(arg0->f34<3) arg0->f40=0;
 if(arg0->f34<4) arg0->f44=-1;
 if(arg0->f34<5) arg0->f48=0;
 if(arg0->f34<6) arg0->f4C=0;
-node=fn_8007F9D4(arg0,arg0->f44);
+node=MrsScene_GetFirstPlane(arg0,arg0->f44);
 if(node==0) {sp20=0; MrsUnit_SetResult(arg0,&sp20); break;}
-for(;node!=0;node=fn_8007FA0C(arg0,node,arg0->f44)) {
+for(;node!=0;node=MrsScene_GetNextPlane(arg0,node,arg0->f44)) {
 spC=arg0->f4C;
 sp10=arg0->f48;
 sp14=arg0->f40;
@@ -545,8 +545,8 @@ case 1: sp8=0; MrsUnit_SetResult(arg0,&sp8); break;
 }
 
 void MrsScene_facereq(MrsScene *arg0) {
-void *fn_8007F9D4(MrsScene *,s32);
-void *fn_8007FA0C(void *,void *,s32);
+void *MrsScene_GetFirstPlane(MrsScene *,s32);
+void *MrsScene_GetNextPlane(void *,void *,s32);
 void MrsUnit_SetResult(void *,s32 *);
 void MrsUnit_PostCommandWait4(void *,void *,s32,s32 *,s32 *,s32 *,s32 *);
 s32 a,b,c,d,e,f;
@@ -556,9 +556,9 @@ case 0:
 if(arg0->f34<3) arg0->f40=0;
 if(arg0->f34<4) arg0->f44=0;
 if(arg0->f34<5) arg0->f48=-1;
-p=fn_8007F9D4(arg0,arg0->f48);
+p=MrsScene_GetFirstPlane(arg0,arg0->f48);
 if(!p){a=0;MrsUnit_SetResult(arg0,&a);break;}
-for(;p;p=fn_8007FA0C(arg0,p,arg0->f48)){
+for(;p;p=MrsScene_GetNextPlane(arg0,p,arg0->f48)){
 e=arg0->f44;
 d=arg0->f40;
 c=arg0->f3C;
@@ -571,7 +571,7 @@ case 1:f=0;MrsUnit_SetResult(arg0,&f);break;
 }
 
 void MrsScene_fade(MrsScene *arg0) {
- void *fn_8007F9D4(MrsScene *,s32);void *fn_8007FA0C(void*,void*,s32);void fn_8007F7F8(V_fn_8007F7F8_arg0 *,u32);
+ void *MrsScene_GetFirstPlane(MrsScene *,s32);void *MrsScene_GetNextPlane(void*,void*,s32);void MrsScene_DeletePlane(V_fn_8007F7F8_arg0 *,u32);
  void MrsUnit_SetResult(void*,s32*);void MrsUnit_PostCommandWait0(void*,void*,s32);void MrsUnit_PostCommandWait1(void*,void*,s32,s32*);
  void MrsUnit_PostCommandWait2(void*,void*,s32,s32*,s32*);void MrsUnit_PostCommandWait3(void*,void*,s32,s32*,s32*,s32*);
  void *ScrSystem_Get(void);void *ScrSystem_FindHandle(void*,s32);
@@ -581,10 +581,10 @@ void MrsScene_fade(MrsScene *arg0) {
  case 0:
  if(arg0->f34<4)arg0->f44=-1;
  if(arg0->f34<5)arg0->f48=0;
- for(node=(MrsPlane *)fn_8007F9D4(arg0,arg0->f44);node;node=(MrsPlane *)fn_8007FA0C(arg0,node,arg0->f44))
+ for(node=(MrsPlane *)MrsScene_GetFirstPlane(arg0,arg0->f44);node;node=(MrsPlane *)MrsScene_GetNextPlane(arg0,node,arg0->f44))
  if(node->f4&0x80000000)return;
- fn_8007FB18(arg0,arg0->f3C!=0);
- for(node=(MrsPlane *)fn_8007F9D4(arg0,arg0->f44);node;node=(MrsPlane *)fn_8007FA0C(arg0,node,arg0->f44)){
+ MrsScene_SetupFadePalette(arg0,arg0->f3C!=0);
+ for(node=(MrsPlane *)MrsScene_GetFirstPlane(arg0,arg0->f44);node;node=(MrsPlane *)MrsScene_GetNextPlane(arg0,node,arg0->f44)){
  volatile MrsPlane *vnode=node; /* hack: a volatile read keeps the target's load/store order; the plain access compiles differently */
  if(vnode->f4&0x8000){
  node->f4|=0x4000;
@@ -598,11 +598,11 @@ void MrsScene_fade(MrsScene *arg0) {
  }
  arg0->f58++;break;
  case 1:
- node=(MrsPlane *)fn_8007F9D4(arg0,-1);
+ node=(MrsPlane *)MrsScene_GetFirstPlane(arg0,-1);
  while(node){
  if((node->f4&0x40)&&(node->f4&0x4000)){
- next=(MrsPlane *)fn_8007FA0C(arg0,node,-1);fn_8007F7F8((V_fn_8007F7F8_arg0 *)arg0,node->fA0);node=next;
- }else{node->f4&=~0x4000;node=(MrsPlane *)fn_8007FA0C(arg0,node,-1);}
+ next=(MrsPlane *)MrsScene_GetNextPlane(arg0,node,-1);MrsScene_DeletePlane((V_fn_8007F7F8_arg0 *)arg0,node->fA0);node=next;
+ }else{node->f4&=~0x4000;node=(MrsPlane *)MrsScene_GetNextPlane(arg0,node,-1);}
  }
  node=(MrsPlane *)(arg0->f48);
  if(node){object=(MrsPlane *)ScrSystem_FindHandle(ScrSystem_Get(),(s32)node);if(object)object->f1C--;}
@@ -625,8 +625,8 @@ void MrsScene_load(MrsScene *arg0) {
  if(n>=3) c=arg0->f40; else c=b!=0;
  switch(arg0->f58) {
  case 0:
- node=fn_8007F920(arg0,a,b,c);
- if(node==0) node=fn_8007F8AC(arg0,fn_8007F764(arg0,a,b,c));
+ node=MrsScene_FindPlaneByParams(arg0,a,b,c);
+ if(node==0) node=MrsScene_FindPlane(arg0,MrsScene_CreatePlane(arg0,a,b,c));
  MrsUnit_PostCommandWait0(arg0,node,0x01061000);
  arg0->f58++;
  break;
@@ -634,8 +634,8 @@ void MrsScene_load(MrsScene *arg0) {
  }
 }
 void MrsScene_loadid(MrsScene *arg0) {
-    void *fn_8007F9D4(MrsScene *, s32);
-    void *fn_8007FA0C(void *, void *, s32);
+    void *MrsScene_GetFirstPlane(MrsScene *, s32);
+    void *MrsScene_GetNextPlane(void *, void *, s32);
     void MrsUnit_SetResult(void *, s32 *);
     void MrsUnit_PostCommandWait0(void *, void *, s32);
     s32 spC;
@@ -647,13 +647,13 @@ void MrsScene_loadid(MrsScene *arg0) {
     }
     switch (arg0->f58) {
     case 0:
-        var_r30 = fn_8007F9D4(arg0, arg0->f38);
+        var_r30 = MrsScene_GetFirstPlane(arg0, arg0->f38);
         if (var_r30 == 0) {
             spC = 0;
             MrsUnit_SetResult(arg0, &spC);
             break;
         }
-        for (; var_r30 != 0; var_r30 = fn_8007FA0C(arg0, var_r30, arg0->f38)) {
+        for (; var_r30 != 0; var_r30 = MrsScene_GetNextPlane(arg0, var_r30, arg0->f38)) {
             MrsUnit_PostCommandWait0(arg0, var_r30, 0x01061000);
         }
         arg0->f58 += 1;
@@ -665,23 +665,23 @@ void MrsScene_loadid(MrsScene *arg0) {
     }
 }
 
-void fn_80080A48(MrsScene *arg0) {
-    void fn_8007F7F8(V_fn_8007F7F8_arg0 *, u32);
-    void *fn_8007F9D4(MrsScene *, s32);
-    void *fn_8007FA0C(void *, void *, s32);
+void MrsScene_purge(MrsScene *arg0) {
+    void MrsScene_DeletePlane(V_fn_8007F7F8_arg0 *, u32);
+    void *MrsScene_GetFirstPlane(MrsScene *, s32);
+    void *MrsScene_GetNextPlane(void *, void *, s32);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
     MrsPlane *node;
     MrsPlane *next;
 
-    node = (MrsPlane *)fn_8007F9D4(arg0, -1);
+    node = (MrsPlane *)MrsScene_GetFirstPlane(arg0, -1);
     while (node != 0) {
         if (node->f4 & 0x40) {
-            next = (MrsPlane *)(fn_8007FA0C(arg0, node, -1));
-            fn_8007F7F8((V_fn_8007F7F8_arg0 *)arg0, node->fA0);
+            next = (MrsPlane *)(MrsScene_GetNextPlane(arg0, node, -1));
+            MrsScene_DeletePlane((V_fn_8007F7F8_arg0 *)arg0, node->fA0);
             node = next;
         } else {
-            node = (MrsPlane *)fn_8007FA0C(arg0, node, -1);
+            node = (MrsPlane *)MrsScene_GetNextPlane(arg0, node, -1);
         }
     }
     sp8 = 0;
@@ -689,8 +689,8 @@ void fn_80080A48(MrsScene *arg0) {
 }
 
 void MrsScene_lock(MrsScene *arg0) {
-    void *fn_8007F9D4(MrsScene *, s32);
-    void *fn_8007FA0C(void *, void *, s32);
+    void *MrsScene_GetFirstPlane(MrsScene *, s32);
+    void *MrsScene_GetNextPlane(void *, void *, s32);
     void MrsUnit_SetResult(void *, s32 *);
     void MrsUnit_PostCommandWait1(void *, void *, s32, s32 *);
     s32 spC;
@@ -699,7 +699,7 @@ void MrsScene_lock(MrsScene *arg0) {
 
     switch (arg0->f58) {
     case 0:
-        for (var_r30 = fn_8007F9D4(arg0, -1); var_r30 != 0; var_r30 = fn_8007FA0C(arg0, var_r30, -1)) {
+        for (var_r30 = MrsScene_GetFirstPlane(arg0, -1); var_r30 != 0; var_r30 = MrsScene_GetNextPlane(arg0, var_r30, -1)) {
             spC = arg0->f38;
             MrsUnit_PostCommandWait1(arg0, var_r30, 0x01061006, &spC);
         }
@@ -757,7 +757,7 @@ static PmfU_8007F45C lbl_803E8D78_ptmf160 = { { 0x00000000, 0xFFFFFFFF, (u32)Mrs
 static PmfU_8007F45C lbl_803E8D78_ptmf16C = { { 0x00000000, 0xFFFFFFFF, (u32)MrsScene_fade } };
 static PmfU_8007F45C lbl_803E8D78_ptmf178 = { { 0x00000000, 0xFFFFFFFF, (u32)MrsScene_load } };
 static PmfU_8007F45C lbl_803E8D78_ptmf184 = { { 0x00000000, 0xFFFFFFFF, (u32)MrsScene_loadid } };
-static PmfU_8007F45C lbl_803E8D78_ptmf190 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_80080A48 } };
+static PmfU_8007F45C lbl_803E8D78_ptmf190 = { { 0x00000000, 0xFFFFFFFF, (u32)MrsScene_purge } };
 static PmfU_8007F45C lbl_803E8D78_ptmf19C = { { 0x00000000, 0xFFFFFFFF, (u32)MrsScene_lock } };
 
 void MrsScene_SInit(void);

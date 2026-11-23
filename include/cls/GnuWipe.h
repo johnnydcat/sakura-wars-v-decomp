@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ803EC888_H
 #define CLS_OBJ803EC888_H
-#include "cls/Obj803DFE00.h"
-/* GnuWipe: vtable GnuWipe_vtbl (auto/text_800BF080.cpp); ctor/dtor GnuWipe_ctor, GnuWipe_dtor; alloc size 0x74; base Obj803DFE00 */
+#include "cls/GnkTask.h"
+/* GnuWipe: vtable GnuWipe_vtbl (auto/text_800BF080.cpp); ctor/dtor GnuWipe_ctor, GnuWipe_dtor; alloc size 0x74; base GnkTask */
 #define GnuWipe_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -15,7 +15,7 @@
     f32 v0; \
     f32 u1; \
     f32 v1; \
-    f32 speed;   /* scales the frame time (fn_800C1318 sets it) */ \
+    f32 speed;   /* scales the frame time (GnuWipeManager_SetSpeed sets it) */ \
     s32 phase;   /* 0 idle, 1 opening, 2 open, 3/4 closing, 5 closed (GnuWipe_Start, GnuWipe_StartOut, GnuWipe_NextState) */ \
     s32 visible; /* draw the quad (GnuWipe_SetVisible) */ \
     s32 f6C; \
@@ -48,14 +48,14 @@ typedef struct GnuWipeTexture { GnuWipeTexture_MEMBERS } GnuWipeTexture;
     u8 *f8C; \
     f32 f90;
 typedef struct GnuWipeCircle { GnuWipeCircle_MEMBERS } GnuWipeCircle;
-/* Obj803EC918: vtable lbl_803EC918 (auto/text_800BFEDC.c); ctor/dtor fn_800BFEDC; alloc size 0x84/0x1000; base GnuWipe */
-#define Obj803EC918_MEMBERS \
+/* GnuWipeFade: vtable GnuWipeFade_vtbl (auto/text_800BFEDC.c); ctor/dtor GnuWipeFade_ctor; alloc size 0x84/0x1000; base GnuWipe */
+#define GnuWipeFade_MEMBERS \
     GnuWipe_MEMBERS \
     u32 f74; \
     u32 f78; \
     f32 f7C; \
     f32 f80;
-typedef struct Obj803EC918 { Obj803EC918_MEMBERS } Obj803EC918;
+typedef struct GnuWipeFade { GnuWipeFade_MEMBERS } GnuWipeFade;
 /* GnuWipeLine: vtable GnuWipeLine_vtbl (auto/text_800C0510.c); ctor/dtor GnuWipeLine_ctor, GnuWipeLine_dtor; alloc size 0x90; base GnuWipe */
 #define GnuWipeLine_MEMBERS \
     GnuWipe_MEMBERS \

@@ -1,7 +1,7 @@
 /* Functions from 0x801A27D4 to 0x801A31F0, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cls/GnkTask.h"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -18,7 +18,7 @@ typedef struct S_fn_80197728_801A27D4 { S_fn_80197728_801A27D4_MEMBERS } S_fn_80
     u8 f4[0x30]; \
     union { struct SlgVoice *f34; struct SlgVoice *f34_a[2]; struct Obj803DFE00V *f34_v[2]; struct Obj80406370V *f34_o[2]; };
 typedef struct S801A2CF0 { S801A2CF0_MEMBERS } S801A2CF0;
-/* SlgVoiceMan: vtable SlgVoiceMan_vtbl (auto/text_801A27D4.c); ctor/dtor SlgVoiceMan_ctor; alloc size 0x3C; base Obj803DFE00 */
+/* SlgVoiceMan: vtable SlgVoiceMan_vtbl (auto/text_801A27D4.c); ctor/dtor SlgVoiceMan_ctor; alloc size 0x3C; base GnkTask */
 typedef struct SlgVoiceMan {
     s32 f0;
     u32 f4;
@@ -34,7 +34,7 @@ typedef struct SlgVoiceMan {
     u8 p2C[0x8];
     union { struct { Obj803DFE00V *f34; s32 f38; }; Obj803DFE00V *f34_v[2]; };
 } SlgVoiceMan;
-/* SlgVoice: vtable SlgVoice_vtbl (auto/text_801A27D4.c); ctor/dtor SlgVoice_ctor; alloc size 0x14C; base Obj803DFE00 */
+/* SlgVoice: vtable SlgVoice_vtbl (auto/text_801A27D4.c); ctor/dtor SlgVoice_ctor; alloc size 0x14C; base GnkTask */
 #define Obj80406370_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -70,11 +70,11 @@ struct T_fn_801A2FA0_p { T_fn_801A2FA0_p_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
-void fn_801A2FA0(S801A2CF0 *, s32);
+void SlgVoiceMan_Stop(S801A2CF0 *, s32);
 
 extern void *gSlgMain;
 
-void fn_801A30D0(SlgVoiceMan *);
+void SlgVoiceMan_StopAll(SlgVoiceMan *);
 
 void *GnkTask_New(s32);
 
@@ -137,8 +137,8 @@ void *SlgVoice_ctor(SlgVoice *arg0, s32 arg1) {
 }
 
 void SlgVoice_Kill(SlgVoice *arg0) {
-    void fn_801A2B74(SlgVoice *arg0);
-    fn_801A2B74(arg0);
+    void SlgVoice_Stop(SlgVoice *arg0);
+    SlgVoice_Stop(arg0);
     arg0->f18 = (s32) (arg0->f18 | 0x80000000);
 }
 
@@ -151,7 +151,7 @@ void SlgVoice_Phase2Pre(SlgVoice *arg0) {
     M2C_UNK GnkMsPauseVoice(s32, s32);
     s32 GnkMsIsVoicePlaying(s32);
     s32 GnkMsIsVoicePlayEnd(s32);
-    void fn_801A2B74(SlgVoice *arg0);
+    void SlgVoice_Stop(SlgVoice *arg0);
     f32 dt;
 
     if ((arg0->f4 & 0x40000000) == 0) {
@@ -184,7 +184,7 @@ void SlgVoice_Phase2Pre(SlgVoice *arg0) {
             arg0->f34++;
         case 3:
             if (GnkMsIsVoicePlayEnd(arg0->f144) != 0) {
-                fn_801A2B74(arg0);
+                SlgVoice_Stop(arg0);
             }
             break;
         }
@@ -194,14 +194,14 @@ void SlgVoice_Phase2Pre(SlgVoice *arg0) {
 s32 SlgVoice_Play(SlgVoice *arg0, s32 arg1, s32 arg2, f32 farg0) {
     extern const Str803C2D68 lbl_803C2D68;
     s32 GnkMsPlayVoiceById(s32, s32, s32);
-    void fn_801A2B74(SlgVoice *arg0);
+    void SlgVoice_Stop(SlgVoice *arg0);
     M2C_UNK GnkPrintf(const char *, ...);
 
     if (arg1 < 0) {
         arg0->f4 |= 0x40000000;
         return -1;
     }
-    fn_801A2B74(arg0);
+    SlgVoice_Stop(arg0);
     arg0->f148 = arg2;
     arg0->f144 = GnkMsPlayVoiceById(arg1, 1, 0);
     arg0->f3C = farg0;
@@ -218,14 +218,14 @@ s32 SlgVoice_PlayFile(SlgVoice *arg0, const char *arg1, s32 arg2, f32 farg0) {
     u32 IzStrLen(const char *);
     void IzStrCpy(void *, const char *);
     s32 GnkMsPlayVoice(const void *, void *, s32, s32);
-    void fn_801A2B74(SlgVoice *arg0);
+    void SlgVoice_Stop(SlgVoice *arg0);
     M2C_UNK GnkPrintf(const char *, ...);
 
     if (arg1 == NULL || IzStrLen(arg1) >= 0x100) {
         arg0->f4 |= 0x40000000;
         return -1;
     }
-    fn_801A2B74(arg0);
+    SlgVoice_Stop(arg0);
     arg0->f148 = arg2;
     arg0->f144 = GnkMsPlayVoice(lbl_803C2D68.f0, (void *) arg1, 1, 0);
     arg0->f3C = farg0;
@@ -237,9 +237,9 @@ s32 SlgVoice_PlayFile(SlgVoice *arg0, const char *arg1, s32 arg2, f32 farg0) {
     return arg0->f144;
 }
 
-void fn_801A2B74(SlgVoice *arg0);
+void SlgVoice_Stop(SlgVoice *arg0);
 
-void fn_801A2B74(SlgVoice *arg0) {
+void SlgVoice_Stop(SlgVoice *arg0) {
     M2C_UNK GnkMsStopVoice(s32);
     s32 temp;
     struct { u32 hi : 1; u32 pad : 2; u32 bit3 : 1; u32 rest : 28; } flags;
@@ -267,8 +267,8 @@ void *SlgVoiceMan_ctor(SlgVoiceMan *arg0) {
 }
 
 void SlgVoiceMan_Kill(SlgVoiceMan *arg0) {
-    void fn_801A30D0(SlgVoiceMan *);
-    fn_801A30D0(arg0);
+    void SlgVoiceMan_StopAll(SlgVoiceMan *);
+    SlgVoiceMan_StopAll(arg0);
     arg0->f18 = (s32) (arg0->f18 | 0x80000000);
 }
 
@@ -303,7 +303,7 @@ SlgVoice *p;
 void *created;
 S801A2CF0 *scan;
 if(arg1<0) return -1;
-fn_801A2FA0(arg0,arg1);
+SlgVoiceMan_Stop(arg0,arg1);
 scan=arg0;
 for(i=0;i<2;scan=(S801A2CF0 *)(scan->f4),i++) {
 if(!scan->f34) {
@@ -329,7 +329,7 @@ return -1;
 #pragma opt_strength_reduction reset
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 s32 SlgVoiceMan_PlayFile(S801A2CF0 *arg0, const char *arg1, s32 arg2, f32 farg0) {
-    void fn_801A302C(S801A2CF0 *, s32);
+    void SlgVoiceMan_StopFile(S801A2CF0 *, s32);
     void *GnkTask_New(s32);
     M2C_UNK GnkErrorf(char *, ...);
     extern const Str803C2D68 lbl_803C2D68;
@@ -341,7 +341,7 @@ s32 SlgVoiceMan_PlayFile(S801A2CF0 *arg0, const char *arg1, s32 arg2, f32 farg0)
     if (arg1 == 0) {
         return -1;
     }
-    fn_801A302C(arg0, (s32) arg1);
+    SlgVoiceMan_StopFile(arg0, (s32) arg1);
     scan = arg0;
     for (i = 0; i < 2; scan = (S801A2CF0 *)(scan->f4), i++) {
         if (!scan->f34) {
@@ -366,7 +366,7 @@ s32 SlgVoiceMan_PlayFile(S801A2CF0 *arg0, const char *arg1, s32 arg2, f32 farg0)
 }
 #pragma opt_strength_reduction reset
 
-void fn_801A2FA0(S801A2CF0 *arg0, s32 arg1) {
+void SlgVoiceMan_Stop(S801A2CF0 *arg0, s32 arg1) {
     u32 i;
     Obj80406370V *p;
 
@@ -381,7 +381,7 @@ void fn_801A2FA0(S801A2CF0 *arg0, s32 arg1) {
     }
 }
 
-void fn_801A302C(S801A2CF0 *arg0, s32 arg1) {
+void SlgVoiceMan_StopFile(S801A2CF0 *arg0, s32 arg1) {
     s32 IzStrCmp(void *, s32);
     u32 i;
     Obj80406370V *p;
@@ -400,7 +400,7 @@ void fn_801A302C(S801A2CF0 *arg0, s32 arg1) {
     }
 }
 
-void fn_801A30D0(SlgVoiceMan *arg0) {
+void SlgVoiceMan_StopAll(SlgVoiceMan *arg0) {
     Obj803DFE00V *zero;
     SlgVoiceMan *p;
     u32 i;

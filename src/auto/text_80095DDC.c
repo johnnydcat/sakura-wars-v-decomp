@@ -76,12 +76,12 @@ void *MrsWait_dtor(void *arg0, s32 arg1) {
 #pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_propagation off
 void MrsWait_Wait(Obj803EACE8 *arg0) {
-s32 fn_80092B6C(s32,s32);
+s32 MrsPad_IsTrigger(s32,s32);
 void MrsUnit_SetResult(void *,s32 *);
 void *ScrSystem_Get(void);
 void *ScrSystem_FindHandle(void *,s32);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 s32 sp8;
 s32 mask;
 s32 handle;
@@ -96,12 +96,12 @@ arg0->f94=0.0f;
 arg0->f58++;
 break;
 case 1:
-elapsed=arg0->f94+(f32)lbl_8043B210.f0*lbl_8043B210.f44;
+elapsed=arg0->f94+(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 duration=arg0->f38;
 enabled=arg0->f3C;
 handle=arg0->f40;
 arg0->f94=elapsed;
-if(elapsed>=duration || (enabled!=0 && (mask=0x1000000,fn_80092B6C(0,mask)!=0))) {
+if(elapsed>=duration || (enabled!=0 && (mask=0x1000000,MrsPad_IsTrigger(0,mask)!=0))) {
 obj=ScrSystem_FindHandle(ScrSystem_Get(),handle);
 if(obj!=NULL) obj->f1C--;
 sp8=0;

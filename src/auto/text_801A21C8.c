@@ -1,6 +1,6 @@
 /* Functions from 0x801A21C8 to 0x801A27D4, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T801A2270_obj: object behind fn_801A2270:obj (inferred from its accesses, s51) */
 #define T801A2270_obj_MEMBERS \
@@ -14,13 +14,13 @@ typedef struct T801A2270_obj { T801A2270_obj_MEMBERS } T801A2270_obj;
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_801A21C8 { S_fn_80197728_801A21C8_MEMBERS } S_fn_80197728_801A21C8;
-/* Obj80406300: vtable lbl_80406300 (auto/text_801A21C8.c); ctor/dtor fn_801A25E8; alloc size 0x40; base Obj803DFE00 */
+/* SlgVibration: vtable SlgVibration_vtbl (auto/text_801A21C8.c); ctor/dtor SlgVibration_ctor; alloc size 0x40; base GnkTask */
 #define Obj80406300_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
     s32 f38; \
     f32 f3C;
-typedef struct Obj80406300 { Obj80406300_MEMBERS } Obj80406300;
+typedef struct SlgVibration { Obj80406300_MEMBERS } SlgVibration;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
@@ -59,8 +59,8 @@ void fn_801A21C8(void) {
 }
 
 void fn_801A21CC(void) {
-    M2C_UNK fn_800078F0();
-    fn_800078F0();
+    M2C_UNK SysGetTrust();
+    SysGetTrust();
 }
 
 s32 fn_801A21D0(s32 arg0) {
@@ -111,7 +111,7 @@ ScrWriteFlag(1,index,&b);
 if(&b.obj != NULL) { obj=b.obj; if(obj != NULL) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 }
 
-s32 fn_801A23B4(s32 arg0, s32 arg1) {
+s32 SlgGetCooperationId(s32 arg0, s32 arg1) {
     s32 AdvGetCooperationId(s32, s32);
 
     if ((u32) (arg0 - 2) > 4 || (u32) (arg1 - 2) > 4) {
@@ -188,15 +188,15 @@ if(count==0) IzFree(obj,0);
 }
 }
 
-void fn_801A25E4(void) {
+void SlgSeq_Create(void) {
     M2C_UNK SlgRoot_Create();
     SlgRoot_Create();
 }
 
-void fn_801A263C(Obj80406300 *arg0);
-void fn_801A267C(Obj80406300 *arg0);
-void fn_801A26E4(Obj80406300 *arg0);
-void *fn_801A277C(void *arg0, s32 arg1);
+void SlgVibration_Kill(SlgVibration *arg0);
+void SlgVibration_Phase2Pre(SlgVibration *arg0);
+void SlgVibration_Phase4Pre(SlgVibration *arg0);
+void *SlgVibration_dtor(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Pre();
@@ -204,49 +204,49 @@ extern void IzTask_Phase3Post();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *lbl_80406300[14] = {
-    0, 0, &fn_801A277C, &IzTask_Phase1Pre,
-    &IzTask_Phase1Post, &fn_801A267C, &IzTask_Phase2Post, &IzTask_Phase3Pre,
-    &IzTask_Phase3Post, &fn_801A26E4, &IzTask_Phase4Post, &IzTask_CanDelete,
-    &IzTask_Slot30, &fn_801A263C
+void *SlgVibration_vtbl[14] = {
+    0, 0, &SlgVibration_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &SlgVibration_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &SlgVibration_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &SlgVibration_Kill
 };  /* 0x80406300 size 0x38 */
 
-void *fn_801A25E8(Obj80406300 *arg0, s32 arg1) {
+void *SlgVibration_ctor(SlgVibration *arg0, s32 arg1) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     
-    extern s32 lbl_8056FFD0;
+    extern s32 gSlgVibration;
 
     GnkTask_ctor2(arg0, arg1);
-    arg0->f10 = lbl_80406300;
-    lbl_8056FFD0 = (s32) arg0;
+    arg0->f10 = SlgVibration_vtbl;
+    gSlgVibration = (s32) arg0;
     arg0->f34 = 0;
     arg0->f38 = 0;
     arg0->f3C = 0.0f;
     return arg0;
 }
 
-void fn_801A263C(Obj80406300 *arg0) {
-    M2C_UNK fn_801A2748(Obj80406300 *);
-    extern s32 lbl_8056FFD0;
+void SlgVibration_Kill(SlgVibration *arg0) {
+    M2C_UNK SlgVibration_Stop(SlgVibration *);
+    extern s32 gSlgVibration;
 
-    fn_801A2748(arg0);
-    lbl_8056FFD0 = 0;
+    SlgVibration_Stop(arg0);
+    gSlgVibration = 0;
     arg0->f18 = (s32) (arg0->f18 | 0x80000000);
 }
 
-void fn_801A267C(Obj80406300 *arg0) {
-    M2C_UNK fn_800BDB70();
-    M2C_UNK fn_800BDB64(s32);
+void SlgVibration_Phase2Pre(SlgVibration *arg0) {
+    M2C_UNK GnuVibStop();
+    M2C_UNK GnuVibPlay(s32);
 
     if (!(arg0->f4 & 0x40000000) && arg0->f34 == 1
         && !(arg0->f3C > 0.0f)) {
-        fn_800BDB70();
-        fn_800BDB64(arg0->f38);
+        GnuVibStop();
+        GnuVibPlay(arg0->f38);
         arg0->f34 += 1;
     }
 }
 
-void fn_801A26E4(Obj80406300 *arg0) {
+void SlgVibration_Phase4Pre(SlgVibration *arg0) {
     extern T_lbl_8056FFC8 *gSlgRoot;
     
     f32 step;
@@ -263,19 +263,19 @@ void fn_801A26E4(Obj80406300 *arg0) {
     }
 }
 
-void fn_801A2734(Obj80406300 *arg0, s32 arg1, f32 farg0) {
+void SlgVibration_Request(SlgVibration *arg0, s32 arg1, f32 farg0) {
     arg0->f38 = arg1;
     arg0->f3C = farg0;
     arg0->f34 = 1;
 }
 
-M2C_UNK fn_801A2748(Obj80406300 *arg0) {
-    M2C_UNK fn_800BDB70();
-    fn_800BDB70();
+M2C_UNK SlgVibration_Stop(SlgVibration *arg0) {
+    M2C_UNK GnuVibStop();
+    GnuVibStop();
     arg0->f34 = 0;
 }
 
-void *fn_801A277C(void *arg0, s32 arg1) {
+void *SlgVibration_dtor(void *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
 
@@ -288,4 +288,4 @@ void *fn_801A277C(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 lbl_8056FFD0 = 0;
+s32 gSlgVibration = 0;

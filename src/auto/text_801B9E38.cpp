@@ -1,10 +1,10 @@
 /* Functions from 0x801B9E38 to 0x801BAF78, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80406E20.h"
-#include "cls/Obj803EC3F8.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/SlgUnit.h"
+#include "cls/GnuMdlInfo.h"
+#include "cls/GnkTask.h"
 #include "cls/SlgFile.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 #include "cls/Obj803EC830.h"
 typedef struct StrPool_803C3550 { char s0[13]; char sD[30]; char s2B[65]; char s6C[36]; } StrPool_803C3550;
 
@@ -35,7 +35,7 @@ extern "C" {
     s32 fF4; \
     s32 fF8; \
     u8 pFC[0x120]; \
-    struct Obj803EC3F8 *f21C; \
+    struct GnuMdlInfo *f21C; \
     u8 p220[0x8]; \
     S_Actor_SetPosFrom_801B9E38 *f228; \
     u8 p22C[0x8]; \
@@ -44,7 +44,7 @@ extern "C" {
     u8 p23C[0x1BC]; \
     s32 f3F8;
 typedef struct S_Actor_SetPosFrom_801B9E38 { S_Actor_SetPosFrom_801B9E38_MEMBERS } S_Actor_SetPosFrom_801B9E38;
-/* Obj803EC3F8: what S_Actor_SetPosFrom_801B9E38.f21C points to (struct conversion, step 5) */
+/* GnuMdlInfo: what S_Actor_SetPosFrom_801B9E38.f21C points to (struct conversion, step 5) */
 /* S_fn_80197728_801B9E38: first parameter of fn_80197728 */
 #define S_fn_80197728_801B9E38_MEMBERS \
     u8 p0[0x4C]; \
@@ -64,7 +64,7 @@ typedef struct T_S801BA994_48 { T_S801BA994_48_MEMBERS } T_S801BA994_48;
     u8 p0[0x48]; \
     T_S801BA994_48 *f48;
 typedef struct S801BA994 { S801BA994_MEMBERS } S801BA994;
-/* SlgMyTurnNc: vtable SlgMyTurnNc_vtbl (auto/text_801B9E38.c); ctor/dtor SlgMyTurnNc_ctor; base Obj803DFE00 */
+/* SlgMyTurnNc: vtable SlgMyTurnNc_vtbl (auto/text_801B9E38.c); ctor/dtor SlgMyTurnNc_ctor; base GnkTask */
 #define Obj80406BD0_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
@@ -130,7 +130,7 @@ typedef const void *Arg801CD344;
 s32 SlgMakeUnitResPath(Arg801CD344, s32);
 void *SlgFile_ctor(void *, void *, const char *, s32);
 s32 GnkGetBufferHeap(void);
-void fn_801CCE20(void *, s32, s32);
+void SlgFile_Read(void *, s32, s32);
 s32 fn_801CCFB4(void *, u32);
 void *IzMalloc(s32, s32);
 M2C_UNK IzMemCopy(s32, s32, s32);
@@ -138,8 +138,8 @@ void *GnuGro3_ctor(void *, void *, void *);
 s32 AbkNew(s32);
 void *AbkData_ctor(void *, void *);
 M2C_UNK AbkLoadResource(s32, s32, s32);
-void fn_800B43DC(void *, s32, void *);
-void fn_800B4614(void *, s32, void *);
+void GnuMdlInfo_AttachGro3(void *, s32, void *);
+void GnuMdlInfo_AttachData(void *, s32, void *);
 
 s32 SlgVoiceMan_Play(void *, s32, s32, f32);
 
@@ -151,25 +151,25 @@ M2C_UNK IzTask_Phase2Pre();
 
 extern T_lbl_8056FF88 *gSlgMain;
 
-s32 fn_80020690(s32,s32,s32);
-s32 fn_800B065C(s32);
-void *fn_800BE474(void *,u32);
+s32 AbkData_IsResourceReady(s32,s32,s32);
+s32 GnuGro3_IsReady(s32);
+void *GnuChunk_GetChild(void *,u32);
 void OSSleepTicks(s64);
 
 void *GnkTask_New(s32);
 
 f32 IzItoF(s32);
 
-s32 fn_801B2D10(void *, s32);
+s32 SlgUnit_RemapResId(void *, s32);
 
 static inline void *Actor_SubResource(S_Actor_SetPosFrom_801B9E38 *p, s32 id) {
-    Obj803EC3F8 *table;
-    Obj803EC3F8_entry *entry;
+    GnuMdlInfo *table;
+    GnuMdlInfo_entry *entry;
     void *result;
     u32 index;
     if (!p->f21C) result = NULL;
     else {
-        index = fn_801B2D10(p, id);
+        index = SlgUnit_RemapResId(p, id);
         table = p->f21C;
         if (index >= table->f18->f8) entry = 0;
         else entry = &table->f1C[index];
@@ -181,10 +181,10 @@ static inline void *Actor_SubResource(S_Actor_SetPosFrom_801B9E38 *p, s32 id) {
     return result;
 }
 
-void fn_800B4568(void *, u32);
-void fn_800B469C(void *, u32);
+void GnuMdlInfo_DetachGro3(void *, u32);
+void GnuMdlInfo_DetachData(void *, u32);
 
-s32 fn_8019F8C0(void *);
+s32 SlgGetBattleIndex(void *);
 
 void *SlgUnit_FindFirstAbk(void *, s32);
 
@@ -214,9 +214,9 @@ struct StateObj {
 
 M2C_UNK GnkPrintf(const char *, ...);
 
-s32 fn_801CC084(s32);
+s32 SlgGetCharCategory(s32);
 
-s32 fn_80188810(void);
+s32 SlgPadSys_IsAnyInput(void);
 
 M2C_UNK IzFree(void *, M2C_UNK);
 
@@ -230,7 +230,7 @@ M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 void * SlgUnit_CreateAbkFromDesc(void *arg0, void *arg1, s32 arg2, s32 arg3);
 
@@ -278,9 +278,9 @@ void SlgMyTurnNc_Kill(SlgMyTurnNc *arg0) {
  p=arg0->f48;
  if(p->f228!=0 || p->f234!=0) {
  handle=q->f3C_p;
- while(!fn_80020690((s32)arg0->f48->f234,(s32)fn_800BE474(handle,3),0))
+ while(!AbkData_IsResourceReady((s32)arg0->f48->f234,(s32)GnuChunk_GetChild(handle,3),0))
  OSSleepTicks(((s64)5*((*(u32 *)0x800000F8/4)/125000))/8);
- while(!fn_800B065C((s32)arg0->f48->f228))
+ while(!GnuGro3_IsReady((s32)arg0->f48->f228))
  OSSleepTicks(((s64)5*((*(u32 *)0x800000F8/4)/125000))/8);
  }
  }
@@ -331,15 +331,15 @@ void SlgMyTurnNc_Phase1Pre(SlgMyTurnNc *arg0) {
         if (p) p = (SlgFile *)SlgFile_ctor(p, arg0, lbl_803C3550.s0, (s32)cfg);
         arg0->f54 = p;
         if (p == NULL) goto failed;
-        fn_801CCE20(arg0->f54, GnkGetBufferHeap(), 0);
+        SlgFile_Read(arg0->f54, GnkGetBufferHeap(), 0);
         arg0->f50++;
     case 2:
-        if (fn_80188810()) { fn_801BACF8(arg0); break; }
+        if (SlgPadSys_IsAnyInput()) { fn_801BACF8(arg0); break; }
         p = arg0->f54;
         if (p->f4 & 0x80000000) break;
         if ((s32)arg0->f48->f228 != 0 || (s32)arg0->f48->f234 != 0) {
-            if (!fn_80020690((s32)arg0->f48->f234, (s32)fn_800BE474(p->f3C_p, 3), 0)) break;
-            if (!fn_800B065C((s32)arg0->f48->f228)) break;
+            if (!AbkData_IsResourceReady((s32)arg0->f48->f234, (s32)GnuChunk_GetChild(p->f3C_p, 3), 0)) break;
+            if (!GnuGro3_IsReady((s32)arg0->f48->f228)) break;
             goto child_block;
         } else {
             SlgMyTurnNc_SetResource(arg0, p->f3C_p);
@@ -383,7 +383,7 @@ void SlgMyTurnNc_Phase1Pre(SlgMyTurnNc *arg0) {
                     if (vObj80406E20V->m801A86D4(0, 1, 1) || ((Obj80406E20V *)arg0->f48)->m801A8AB8(0, 1, 1)) mode = 3;
                     else mode = 1;
                 } else {
-                    zero = fn_801CC084(a->f94) == 0;
+                    zero = SlgGetCharCategory(a->f94) == 0;
                     if (zero) {
                         if (fn_80007BA4(arg0->f48->f94) == 2) {
                             mode = 3;
@@ -400,7 +400,7 @@ void SlgMyTurnNc_Phase1Pre(SlgMyTurnNc *arg0) {
             s32 address=arg0->f48->f238;
             address += slot * 8;
             p=(SlgFile *)(address+0x554);
-            st = fn_8019F8C0(&arg0->f34);
+            st = SlgGetBattleIndex(&arg0->f34);
             if (p && st != 0x15 && st != 0x16) {
                 T801BA068_p *vT801BA068_p = (T801BA068_p *)p;
                 SlgVoiceMan_Play(gSlgMain ? gSlgMain->fA8 : 0, p->f0, 0, vT801BA068_p->f4);
@@ -414,14 +414,14 @@ void SlgMyTurnNc_Phase1Pre(SlgMyTurnNc *arg0) {
             arg0->f50 = s + 1;
         }
     case 4:
-        if (fn_80188810()) { fn_801BACF8(arg0); break; }
+        if (SlgPadSys_IsAnyInput()) { fn_801BACF8(arg0); break; }
         if (arg0->f58 > 0.0f) break;
         arg0->f58 = 80.0f;
         StateObj *vStateObj2 = (StateObj *)(&arg0->f34);
         vStateObj2->SetState(0x5D);
         arg0->f50++;
     case 5:
-        if (fn_80188810()) fn_801BACF8(arg0);
+        if (SlgPadSys_IsAnyInput()) fn_801BACF8(arg0);
         break;
     case 6:
         if (arg0->f58 > 0.0f) break;
@@ -482,13 +482,13 @@ s32 SlgMyTurnNc_SetResource(SlgMyTurnNc *arg0, void *arg1) {
     void *IzMalloc(s32, s32);
     M2C_UNK IzMemCopy(s32, s32, M2C_UNK);
     void *GnkNew(s32);
-    void *fn_800BE474(void *, u32);
+    void *GnuChunk_GetChild(void *, u32);
     void *GnuGro3_ctor(void *, void *, void *);
     s32 AbkNew(s32);
     void *AbkData_ctor(void *, void *);
     M2C_UNK AbkLoadResource(s32, s32, s32);
-    void fn_800B43DC(void *, s32, void *);
-    void fn_800B4614(void *, s32, void *);
+    void GnuMdlInfo_AttachGro3(void *, s32, void *);
+    void GnuMdlInfo_AttachData(void *, s32, void *);
     M2C_UNK GnkPrintf(const char *, ...);
     M2C_UNK GnkErrorf(char *, ...);
     void fn_801BAAD8(SlgMyTurnNc *);
@@ -503,19 +503,19 @@ s32 SlgMyTurnNc_SetResource(SlgMyTurnNc *arg0, void *arg1) {
         IzMemCopy((s32)arg0->f5C, (s32)arg1, size);
         p = (S_Actor_SetPosFrom_801B9E38 *)GnkNew(0x7C);
         if (p != NULL) {
-            p = (S_Actor_SetPosFrom_801B9E38 *)GnuGro3_ctor(p, fn_800BE474(arg0->f5C, 0), fn_800BE474(arg1, 2));
+            p = (S_Actor_SetPosFrom_801B9E38 *)GnuGro3_ctor(p, GnuChunk_GetChild(arg0->f5C, 0), GnuChunk_GetChild(arg1, 2));
         }
         arg0->f48->f228 = p;
         if (arg0->f48->f228 != NULL) {
             q = (S_Actor_SetPosFrom_801B9E38 *)AbkNew(0x3C);
             if (q != NULL) {
-                q = (S_Actor_SetPosFrom_801B9E38 *)AbkData_ctor(q, fn_800BE474(arg0->f5C, 1));
+                q = (S_Actor_SetPosFrom_801B9E38 *)AbkData_ctor(q, GnuChunk_GetChild(arg0->f5C, 1));
             }
             arg0->f48->f234 = q;
             if (arg0->f48->f234 != NULL) {
-                AbkLoadResource((s32)arg0->f48->f234, (s32)fn_800BE474(arg1, 3), 0);
-                fn_800B43DC((void *)arg0->f48->f21C, 7, arg0->f48->f228);
-                fn_800B4614((void *)arg0->f48->f21C, 7, arg0->f48->f234);
+                AbkLoadResource((s32)arg0->f48->f234, (s32)GnuChunk_GetChild(arg1, 3), 0);
+                GnuMdlInfo_AttachGro3((void *)arg0->f48->f21C, 7, arg0->f48->f228);
+                GnuMdlInfo_AttachData((void *)arg0->f48->f21C, 7, arg0->f48->f234);
                 GnkPrintf(lbl_803C3550.sD);
                 return 1;
             }
@@ -528,8 +528,8 @@ s32 SlgMyTurnNc_SetResource(SlgMyTurnNc *arg0, void *arg1) {
 }
 
 s32 fn_801BA994(S801BA994 *arg0, s32 arg1) {
-    s32 fn_80020690(s32, s32, s32);
-    s32 fn_800B065C(s32);
+    s32 AbkData_IsResourceReady(s32, s32, s32);
+    s32 GnuGro3_IsReady(s32);
     T_S801BA994_48 *temp_r5;
 
     temp_r5 = arg0->f48;
@@ -537,12 +537,12 @@ s32 fn_801BA994(S801BA994 *arg0, s32 arg1) {
         return 1;
     }
     if (temp_r5->f234 != 0) {
-        if (fn_80020690(temp_r5->f234, arg1, 0) == 0) {
+        if (AbkData_IsResourceReady(temp_r5->f234, arg1, 0) == 0) {
             return 0;
         }
     }
     if (arg0->f48->f228 != 0) {
-        if (fn_800B065C(arg0->f48->f228) == 0) {
+        if (GnuGro3_IsReady(arg0->f48->f228) == 0) {
             return 0;
         }
     }
@@ -576,19 +576,19 @@ if(arg0->f48->f234) {
 p=(S_Actor_SetPosFrom_801B9E38 *)arg0->f54;
 if(p) {
 handle=p->f3C;
-if(handle) while(!fn_80020690((s32)arg0->f48->f234,(s32)fn_800BE474(handle,3),0))
+if(handle) while(!AbkData_IsResourceReady((s32)arg0->f48->f234,(s32)GnuChunk_GetChild(handle,3),0))
 OSSleepTicks(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
 }
 p=arg0->f48;
 SlgUnit_DeleteAbkByOwner(p,p->f234);
-fn_800B469C((void*)arg0->f48->f21C,7);
+GnuMdlInfo_DetachData((void*)arg0->f48->f21C,7);
 p=arg0->f48->f234;
 if(p) { delete (DelObj4*)p; arg0->f48->f234=0; }
 }
 if(arg0->f48->f228) {
-while(!fn_800B065C((s32)arg0->f48->f228))
+while(!GnuGro3_IsReady((s32)arg0->f48->f228))
 OSSleepTicks(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
-fn_800B4568((void*)arg0->f48->f21C,7);
+GnuMdlInfo_DetachGro3((void*)arg0->f48->f21C,7);
 p=arg0->f48->f228;
 if(p) { delete (DelObj*)p; arg0->f48->f228=0; }
 }
@@ -628,11 +628,11 @@ void fn_801BACF8(SlgMyTurnNc *arg0) {
 }
 
 void SlgMyTurnNc_Procedure(SlgMyTurnNc *arg0,s32 arg1) {
-s32 fn_801B2D10(void*,s32);
+s32 SlgUnit_RemapResId(void*,s32);
 void fn_801BACF8(SlgMyTurnNc *);
 extern T_lbl_8056FFBC *gSlgWork;
 
-S_Actor_SetPosFrom_801B9E38 *actor; Obj803EC3F8 *data; Obj803EC3F8_entry *record;
+S_Actor_SetPosFrom_801B9E38 *actor; GnuMdlInfo *data; GnuMdlInfo_entry *record;
 u32 index;
 s32 value;
 u32 flags;
@@ -642,7 +642,7 @@ switch(arg1) {
 case 0x3F:
 if(!(void*)actor->f21C) value=0;
 else {
-index=fn_801B2D10(actor,0x36);
+index=SlgUnit_RemapResId(actor,0x36);
 data=actor->f21C;
 if(index>=data->f18->f8) record=0;
 else record=&data->f1C[index];
@@ -666,7 +666,7 @@ case 0x5F: gSlgWork->f84=0; break;
 }
 }
 
-Obj80406E20 *SlgMyTurnNc_dtor(Obj80406E20 *arg0, s32 arg1) {
+SlgUnit *SlgMyTurnNc_dtor(SlgUnit *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
@@ -682,8 +682,8 @@ Obj80406E20 *SlgMyTurnNc_dtor(Obj80406E20 *arg0, s32 arg1) {
 }
 
 void SlgMyTurnNc_dtor_thunk(s32 arg0, s32 arg1) {
-    Obj80406E20 *SlgMyTurnNc_dtor(Obj80406E20 *, s32);
-    SlgMyTurnNc_dtor((Obj80406E20 *)(arg0 - 0x34), arg1);
+    SlgUnit *SlgMyTurnNc_dtor(SlgUnit *, s32);
+    SlgMyTurnNc_dtor((SlgUnit *)(arg0 - 0x34), arg1);
 }
 
 void SlgMyTurnNc_Procedure_thunk(s32 arg0, s32 arg1) {
@@ -702,7 +702,7 @@ void *SlgMyTurnNc_vtbl[20] = {
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgMyTurnNc_Phase3Pre,
     &IzTask_Phase3Post, &SlgMyTurnNc_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgMyTurnNc_Kill, 0, 0,
-    &SlgMyTurnNc_dtor_thunk, &fn_8019A3D0, &SlgMyTurnNc_Procedure_thunk, &SlgMyTurnNc_Procedure
+    &SlgMyTurnNc_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMyTurnNc_Procedure_thunk, &SlgMyTurnNc_Procedure
 };  /* 0x80406BD0 size 0x50 */
 
 extern const StrPool_803C3550 lbl_803C3550 = { "def+SLG/UNIT", "[SLG][MyTurnNc] Set resource.", "[Error][SLG][MyTurnNc] Cannot allocate resident resource memory.", "[SLG][MyTurnNc] Release resource.\000\000" };

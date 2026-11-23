@@ -1,6 +1,6 @@
 #ifndef CLS_S8038D90C_H
 #define CLS_S8038D90C_H
-/* S8038D90C: first parameter of fn_8038D90C, HyModelData_SetupObject */
+/* S8038D90C: first parameter of HyModelData_FixStrips, HyModelData_SetupObject */
 #define S8038D90C_MEMBERS \
     u32 f0; \
     s16 f4; \

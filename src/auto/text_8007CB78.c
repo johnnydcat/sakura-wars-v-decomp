@@ -44,7 +44,7 @@ typedef struct T8007DF10_arg0 { T8007DF10_arg0_MEMBERS } T8007DF10_arg0;
     s32 fC; \
     struct T8007DF10_node *f10;
 typedef struct T8007DF10_node { T8007DF10_node_MEMBERS } T8007DF10_node;
-/* T8007E744_p: object behind ChunkSwap32:value, fn_8007CD44:next, fn_8007CD44:node, fn_8007CEE4:arg1 (+32 more) (inferred from its accesses, s51) */
+/* T8007E744_p: object behind ChunkSwap32:value, MrsParts_Release:next, MrsParts_Release:node, MrsParts_KillFace:arg1 (+32 more) (inferred from its accesses, s51) */
 #define T8007E744_p_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -69,7 +69,7 @@ typedef struct S_ChunkNext_8007CB78 { S_ChunkNext_8007CB78_MEMBERS } S_ChunkNext
     u8 p0[0x8]; \
     u32 f8;
 typedef struct S_ChunkPayload_8007CB78 { S_ChunkPayload_8007CB78_MEMBERS } S_ChunkPayload_8007CB78;
-/* S8007E744: first parameter of fn_8007E744 */
+/* S8007E744: first parameter of MrsPartsMgr_Contains */
 #define S8007E744_MEMBERS \
     u8 p0[0x94]; \
     T8007E744_p *f94;
@@ -118,31 +118,31 @@ struct Node8007E : Base8007E {
     s32 refcount;
     Node8007E *next;
 };
-extern "C" void fn_8007CD44(MrsParts *);
-extern "C" void fn_8007CEE4(MrsParts *, T8007E744_p *);
+extern "C" void MrsParts_Release(MrsParts *);
+extern "C" void MrsParts_KillFace(MrsParts *, T8007E744_p *);
 extern "C" M2C_UNK GnkDelete(void *);
 extern "C" M2C_UNK GnkMainHeapFree(void *, s32);
 extern "C" void *MrsPartsMgr_dtor(MrsPartsMgr *arg0, s32 arg1);
-/* the list owner of fn_8007E6CC: Node8007E list head at 0x94 */
+/* the list owner of MrsPartsMgr_Release: Node8007E list head at 0x94 */
 typedef struct T_fn_8007E6CC_arg0 {
     u8 p0[0x94];
     Node8007E *f94;
 } T_fn_8007E6CC_arg0;
-extern "C" void fn_8007E6CC(T_fn_8007E6CC_arg0 *arg0, Node8007E *arg1);
+extern "C" void MrsPartsMgr_Release(T_fn_8007E6CC_arg0 *arg0, Node8007E *arg1);
 extern "C" M2C_UNK MrsUnit_dtor(void *, s32);
 extern "C" M2C_UNK GnkTask_Delete(void *);
 #pragma cplusplus reset
 
 void *MrsParts_ctor(MrsParts *arg0, M2C_UNK arg1, s32 arg2) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
-    void fn_8007CBF8(MrsParts *);
+    void MrsParts_Clear(MrsParts *);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
     extern M2C_UNK MrsParts_vtbl[];
     extern M2C_UNK MrsParts_CommandTable[25];
 
     MrsUnit_ctor(arg0, arg1, 0x107);
     arg0->f10 = MrsParts_vtbl;
-    fn_8007CBF8(arg0);
+    MrsParts_Clear(arg0);
     arg0->f544 = arg2;
     arg0->f548 = 0;
     arg0->f54C = 0;
@@ -151,7 +151,7 @@ void *MrsParts_ctor(MrsParts *arg0, M2C_UNK arg1, s32 arg2) {
     return arg0;
 }
 
-void fn_8007CBF8(MrsParts *arg0) {
+void MrsParts_Clear(MrsParts *arg0) {
     void IzMemSet(void *, s32, s32);
 
     arg0->f94 = 0;
@@ -196,12 +196,12 @@ void fn_8007CBF8(MrsParts *arg0) {
 void *MrsParts_dtor(MrsParts *arg0, s32 arg1) {
     M2C_UNK MrsUnit_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void fn_8007CD44();
+    void MrsParts_Release();
     extern M2C_UNK MrsParts_vtbl[];
 
     if (arg0 != NULL) {
         arg0->f10 = MrsParts_vtbl;
-        fn_8007CD44(arg0, MrsParts_vtbl);
+        MrsParts_Release(arg0, MrsParts_vtbl);
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -216,7 +216,7 @@ typedef struct V_fn_8007CD44_slot {
     u8 f4[0xE4];
     void*fE8;
 } V_fn_8007CD44_slot;
-extern "C" void fn_8007CD44(MrsParts *arg0) {
+extern "C" void MrsParts_Release(MrsParts *arg0) {
 Node8007E *p;
 T8007E744_p *next;
 T8007E744_p *node;
@@ -236,7 +236,7 @@ if(arg0->fE0) { GnkMainHeapFree(arg0->fE0,0); arg0->fE0=0; }
 node=(T8007E744_p *)arg0->fD4;
 while(node) {
 next=(T8007E744_p *)node->f10;
-fn_8007CEE4(arg0,node);
+MrsParts_KillFace(arg0,node);
 if(node) GnkDelete(node);
 node=next;
 }
@@ -250,7 +250,7 @@ slot->fE8=0;
 }
 arg0->f4&=0xFFFF3FFF;
 }
-extern "C" void fn_8007CEE4(MrsParts *arg0, T8007E744_p *arg1) {
+extern "C" void MrsParts_KillFace(MrsParts *arg0, T8007E744_p *arg1) {
     Node8007E *temp_r3;
 
     temp_r3 = ((Node8007E *)(arg1)->f8);
@@ -261,7 +261,7 @@ extern "C" void fn_8007CEE4(MrsParts *arg0, T8007E744_p *arg1) {
 }
 #pragma cplusplus reset
 
-s32 fn_8007CF30(MrsParts *arg0, s32 arg1, s32 arg2) {
+s32 MrsParts_FindFace(MrsParts *arg0, s32 arg1, s32 arg2) {
     T8007E744_p *p;
 
     p = arg0->fD4;
@@ -277,7 +277,7 @@ s32 fn_8007CF30(MrsParts *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-void fn_8007CF80(MrsParts *arg0, s32 arg1, s32 arg2) {
+void MrsParts_ReleaseFace(MrsParts *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkDelete(void *);
     T8007E744_p *e;
     T8007E744_p *prev;
@@ -290,13 +290,13 @@ void fn_8007CF80(MrsParts *arg0, s32 arg1, s32 arg2) {
                 if (--e->fC <= 0) {
                     if (prev == NULL) {
                         arg0->fD4 = e->f10;
-                        fn_8007CEE4(arg0, e);
+                        MrsParts_KillFace(arg0, e);
                         if (e != NULL) {
                             GnkDelete(e);
                         }
                     } else {
                         prev->f10 = e->f10;
-                        fn_8007CEE4(arg0, e);
+                        MrsParts_KillFace(arg0, e);
                         if (e != NULL) {
                             GnkDelete(e);
                         }
@@ -319,13 +319,13 @@ void MrsParts_start(void *arg0) {
 }
 
 void MrsParts_stop(void *arg0) {
-    void fn_8007CD44();
-    void fn_8007CBF8(MrsParts *);
+    void MrsParts_Release();
+    void MrsParts_Clear(MrsParts *);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_8007CD44(arg0);
-    fn_8007CBF8(arg0);
+    MrsParts_Release(arg0);
+    MrsParts_Clear(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
@@ -335,10 +335,10 @@ typedef struct V_fn_8007D0B8_p {
     s16 f2;
 } V_fn_8007D0B8_p;
 void MrsParts_load(void *arg0){
-void *GnkTask_New(s32);void *GnkNew(s32);void *GnkMainHeapAlloc(s32,s32);void *fn_80077FA8(void*);
-void *MrsGrLoader_ctor(void*,void*,s32,s32,s32,s32);void *fn_800AC25C(void*,void*,void*);void *GnuEffectFile_ctor(void*,void*,void*,void*);
-void *fn_800A8C9C();void *fn_800A8D38(void*,s32,s32,s32);void MrsUnit_SetResult(void*,s32*);
-void fn_800179FC(void*,void*,...);void IzMemCopy(void*,void*,s32);
+void *GnkTask_New(s32);void *GnkNew(s32);void *GnkMainHeapAlloc(s32,s32);void *MrsGrLoader_GetData(void*);
+void *MrsGrLoader_ctor(void*,void*,s32,s32,s32,s32);void *DivCgData_ctor(void*,void*,void*);void *GnuEffectFile_ctor(void*,void*,void*,void*);
+void *GnuChunk_Find();void *GnuChunk_FindNth(void*,s32,s32,s32);void MrsUnit_SetResult(void*,s32*);
+void GnkTagErrorf(void*,void*,...);void IzMemCopy(void*,void*,s32);
 extern M2C_UNK MrsParts_CommandTable[25];
 
 T8007E744_p *chunk; u8 *end;
@@ -362,15 +362,15 @@ MrsParts_plane *new_var;
 switch(obj->f58){
 case -1:
 error:
-obj->f58=-1;fn_8007CD44(obj);fn_8007CBF8(obj);resultError=-1;MrsUnit_SetResult(obj,&resultError);break;
+obj->f58=-1;MrsParts_Release(obj);MrsParts_Clear(obj);resultError=-1;MrsUnit_SetResult(obj,&resultError);break;
 case 0:
 if(obj->f4&0x8000){resultEarly=0;MrsUnit_SetResult(obj,&resultEarly);break;}
-fn_8007CD44(obj);p=(V_fn_8007D0B8_p *)((u8*)GnkTask_New(0x58));if(p)p=(V_fn_8007D0B8_p *)((u8*)MrsGrLoader_ctor(p,obj,obj->f94,obj->f98,obj->f9C,1));obj->f538=p;obj->f58++;
+MrsParts_Release(obj);p=(V_fn_8007D0B8_p *)((u8*)GnkTask_New(0x58));if(p)p=(V_fn_8007D0B8_p *)((u8*)MrsGrLoader_ctor(p,obj,obj->f94,obj->f98,obj->f9C,1));obj->f538=p;obj->f58++;
 case 1:
 {MrsUnit *plane=obj->f538;flags=((u32)plane->f4);}if(flags&0x80000000)break;
-if(!(flags&0x20000000)||(flags&0x40000000)){fn_800179FC(obj,"Fail Create Plane");goto error;}
+if(!(flags&0x20000000)||(flags&0x40000000)){GnkTagErrorf(obj,"Fail Create Plane");goto error;}
 if(flags&0x80)obj->f4|=0x4000;
-obj->f540=fn_80077FA8(obj->f538);obj->f58++;
+obj->f540=MrsGrLoader_GetData(obj->f538);obj->f58++;
 case 10:
 dispatch:
 obj->f58=10;
@@ -381,7 +381,7 @@ if(flags==0x4d434349)goto camera;
 if(flags==0x4d50414c)goto palette;
 if(flags==0x4d534e43)goto sync;
 if(flags==0x454f4643)goto done;
-fn_800179FC(obj,"Illegal Chunk");
+GnkTagErrorf(obj,"Illegal Chunk");
 obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;
 case 20:
 plane:
@@ -421,7 +421,7 @@ if(flags==0x4d444347)goto graphic; /* goto ladder: a switch compiles to a differ
 if(flags==0x4d4e4341)goto animation;
 if(flags==0x454f4643)break;
 goto unknown;
-graphic:{p=(V_fn_8007D0B8_p *)((u8*)GnkTask_New(0x50));if(p)p=(V_fn_8007D0B8_p *)((u8*)fn_800AC25C(p,obj,chunk));obj->fD0=p;}
+graphic:{p=(V_fn_8007D0B8_p *)((u8*)GnkTask_New(0x50));if(p)p=(V_fn_8007D0B8_p *)((u8*)DivCgData_ctor(p,obj,chunk));obj->fD0=p;}
 continue;
 animation:{
 entry=(MrsParts_anim *)(ChunkPayload((S_ChunkPayload_8007CB78 *)chunk));
@@ -440,9 +440,9 @@ obj->fE8[obj->fE4]=GnkMainHeapAlloc(size,0);
 IzMemCopy(obj->fE8[obj->fE4],entry,size);
 if(obj->f4&0x4000){
 obj->fE8[obj->fE4]->f4=obj->f94;
-found=(u8*)fn_800A8D38((u8 *)entry+entry->f0,0x4d444347,0,0);
+found=(u8*)GnuChunk_FindNth((u8 *)entry+entry->f0,0x4d444347,0,0);
 node=(T8007E744_p *)((u8*)GnkNew(20));node->f0=entry->f4;node->f4=items->f2;
-p=(V_fn_8007D0B8_p *)((u8*)GnkTask_New(0x50));if(p)p=(V_fn_8007D0B8_p *)((u8*)fn_800AC25C(p,obj,found));node->f8=(T8007E744_p *)p;
+p=(V_fn_8007D0B8_p *)((u8*)GnkTask_New(0x50));if(p)p=(V_fn_8007D0B8_p *)((u8*)DivCgData_ctor(p,obj,found));node->f8=(T8007E744_p *)p;
 node->fC=1;node->f10=obj->fD4;obj->fD4=node;
 }else if(obj->f34>=2){
 count=obj->f38;p=(V_fn_8007D0B8_p *)((obj->f3C));
@@ -452,52 +452,52 @@ count=entry->f8;it=items;for(j=0;j<count;it++,j++)if(id2==it->f2)break;
 if(j==count){j=0;id2=items->f2;}
 for(node=obj->fD4;node;node=node->f10){if(node->f0==id1&&node->f4==id2)break;}
 if(!node){
-found=(u8*)fn_800A8D38((u8 *)entry+entry->f0,0x4d444347,j,0);
+found=(u8*)GnuChunk_FindNth((u8 *)entry+entry->f0,0x4d444347,j,0);
 node=(T8007E744_p *)((u8*)GnkNew(20));node->f0=id1;node->f4=id2;
-p=(V_fn_8007D0B8_p *)((u8*)GnkTask_New(0x50));if(p)p=(V_fn_8007D0B8_p *)((u8*)fn_800AC25C(p,obj,found));node->f8=(T8007E744_p *)p;
+p=(V_fn_8007D0B8_p *)((u8*)GnkTask_New(0x50));if(p)p=(V_fn_8007D0B8_p *)((u8*)DivCgData_ctor(p,obj,found));node->f8=(T8007E744_p *)p;
 node->fC=0;node->f10=obj->fD4;obj->fD4=node;
 }
 }
 }
 obj->fE4++;
 }continue;
-unknown:fn_800179FC(obj,"Illegal Chunk");break;
+unknown:GnkTagErrorf(obj,"Illegal Chunk");break;
 }
 obj->f58++;break;
 case 21:
 {MrsUnit *graphic=obj->fD0;flags=((u32)graphic->f4);}if(flags&0x80000000)break;
 if(flags&0x40000000){
-fn_800179FC(obj,"Fail Read Body(%d,%d)",obj->f94,obj->f98);
+GnkTagErrorf(obj,"Fail Read Body(%d,%d)",obj->f94,obj->f98);
 p=obj->fD0;if(p){
 #pragma cplusplus on
 ((Node8007E*)p)->destroy();
 #pragma cplusplus reset
 obj->fD0=0;}}
 node=obj->fD4;prev=(T8007E744_p *)0;while(node){flags=((u32)node->f8->f4);if(flags&0x80000000)return;
-if(flags&0x40000000){fn_800179FC(obj,"Fail Read Face(%d,%d)",obj->f94,obj->f98);
+if(flags&0x40000000){GnkTagErrorf(obj,"Fail Read Face(%d,%d)",obj->f94,obj->f98);
 if(prev)prev->f10=node->f10;else obj->fD4=node->f10;
-fn_8007CEE4(obj,node);if(node)GnkDelete(node);if(prev)node=(T8007E744_p *)prev->f10;else node=obj->fD4;
+MrsParts_KillFace(obj,node);if(node)GnkDelete(node);if(prev)node=(T8007E744_p *)prev->f10;else node=obj->fD4;
 }else{prev=node;node=(T8007E744_p *)node->f10;}}
 obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;
 case 30:
 effect:{
 u8 *effectResources,*effectObject,*effectHeader;
 obj->f58=30;
-if(obj->fD8){fn_800179FC(obj,"Create Multiple Effect");obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;}
+if(obj->fD8){GnkTagErrorf(obj,"Create Multiple Effect");obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;}
 effectHeader=ChunkPayload((S_ChunkPayload_8007CB78 *)obj->f540);
-effectObject=(u8*)GnkTask_New(0x164);if(effectObject){effectObject=(u8*)GnuEffectFile_ctor(effectObject,obj,fn_800A8C9C(effectHeader,0x41424441,0),((u8*)fn_800A8C9C(effectHeader,0x41425253,0)));}
+effectObject=(u8*)GnkTask_New(0x164);if(effectObject){effectObject=(u8*)GnuEffectFile_ctor(effectObject,obj,GnuChunk_Find(effectHeader,0x41424441,0),((u8*)GnuChunk_Find(effectHeader,0x41425253,0)));}
 obj->fD8=effectObject;obj->f58++;break;
 }
 case 31:
 flags=((u32)((MrsUnit *)obj->fD8)->f4);if(flags&0x80000000)break;
-if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC(obj,"Fail Create Effect");obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;}
+if((flags&0x40000000)||!(flags&0x20000000)){GnkTagErrorf(obj,"Fail Create Effect");obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;}
 obj->f58++;break;
 case 32:
 obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;
 case 40:
 camera:
 obj->f58=40;
-if(obj->f534){fn_800179FC(obj,"Create Multiple Click");obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;}
+if(obj->f534){GnkTagErrorf(obj,"Create Multiple Click");obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;}
 header=(MrsParts_plane *)obj->f540;size=ChunkSize((S_ChunkNext_8007CB78 *)header);
 p=(V_fn_8007D0B8_p *)((u8*)GnkMainHeapAlloc(size,0));obj->f534=p;if(p)IzMemCopy(p,obj->f540,size);
 new_var=(MrsParts_plane *)(ChunkPayload(obj->f534));header=new_var;
@@ -508,7 +508,7 @@ obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;
 case 50:
 palette:
 obj->f58=50;
-if(obj->fE0){fn_800179FC(obj,"Create Multiple Palette");obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;}
+if(obj->fE0){GnkTagErrorf(obj,"Create Multiple Palette");obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;}
 header=(MrsParts_plane *)obj->f540;size=ChunkSize((S_ChunkNext_8007CB78 *)header);
 p=(V_fn_8007D0B8_p *)((u8*)GnkMainHeapAlloc(size,0));obj->fE0=p;if(p)IzMemCopy(p,obj->f540,size);
 obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;
@@ -532,13 +532,13 @@ obj->f4|=0x8000;resultDone=0;MrsUnit_SetResult(obj,&resultDone);break;
 void MrsParts_face(void *arg0_) {
     void *GnkTask_New(s32);
     void *GnkNew(s32);
-    void *fn_80077FA8(void *);
-    void *fn_800A8C9C(void *, s32, s32);
-    void *fn_800A8D38(void *, s32, s32, s32);
-    void *fn_800AC25C(void *, void *, void *);
+    void *MrsGrLoader_GetData(void *);
+    void *GnuChunk_Find(void *, s32, s32);
+    void *GnuChunk_FindNth(void *, s32, s32, s32);
+    void *DivCgData_ctor(void *, void *, void *);
     void *MrsGrLoader_ctor(void *, void *, s32, s32, s32, s32);
     void MrsUnit_SetResult(void *, s32 *);
-    void fn_800179FC(void *, void *, ...);
+    void GnkTagErrorf(void *, void *, ...);
     s32 sp64, sp60, sp5C, sp58, sp54, sp50, sp4C;
     u32 v0, v1;
     f32 f0, f1, f2, f3, f4, f5;
@@ -619,7 +619,7 @@ void MrsParts_face(void *arg0_) {
         busy = arg0->f538->f4 & 0x80000000;
         if (busy) return;
         if (arg0->f538->f4 & 0x40000000) {
-            fn_800179FC(arg0, "Fail Create Plane");
+            GnkTagErrorf(arg0, "Fail Create Plane");
             p = (T8007DF10_node *)arg0->f538;
             if (p != NULL) {
 #pragma cplusplus on
@@ -634,7 +634,7 @@ void MrsParts_face(void *arg0_) {
     case 10:
         arg0->f58 = 0xA;
         if (arg0->f538 != NULL) {
-            plchunk = fn_80077FA8(arg0->f538);
+            plchunk = MrsGrLoader_GetData(arg0->f538);
             raw = plchunk->f8;
             pay = (MrsParts_plane *)(((u8 *)plchunk) + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
             v0 = pay->f0; pay->f0 = __lwbrx(&v0, 0);
@@ -652,7 +652,7 @@ void MrsParts_face(void *arg0_) {
             v2 = pay->f28; pay->f28 = __lwbrx(&v2, 0);
             v3 = pay->f2C; pay->f2C = __lwbrx(&v3, 0);
             tag = 0x4D4E0000;
-            chunk.value = fn_800A8C9C(((u8 *)pay) + pay->f4, tag + 0x4341, 0);
+            chunk.value = GnuChunk_Find(((u8 *)pay) + pay->f4, tag + 0x4341, 0);
             pa = &a; pb = &b; pc = &c;
             found = NULL;
             while (chunk.value != NULL) {
@@ -671,15 +671,15 @@ void MrsParts_face(void *arg0_) {
                         if (id2 == q->f2) break;
                     }
                     if (j == anim->f8) break;
-                    chunk.value = fn_800A8D38((u8 *) anim + anim->f0, 0x4D444347, j, 0);
+                    chunk.value = GnuChunk_FindNth((u8 *) anim + anim->f0, 0x4D444347, j, 0);
                     p = (T8007DF10_node *)GnkTask_New(0x50);
                     if (p != NULL) {
-                        p = (T8007DF10_node *)fn_800AC25C(p, arg0, chunk.value);
+                        p = (T8007DF10_node *)DivCgData_ctor(p, arg0, chunk.value);
                     }
                     found = p;
                     break;
                 }
-                chunk.value = fn_800A8D38(chunk.value, tag + 0x4341, 1, 0);
+                chunk.value = GnuChunk_FindNth(chunk.value, tag + 0x4341, 1, 0);
             }
             if (found == NULL) {
                 p = (T8007DF10_node *)arg0->f538;
@@ -755,7 +755,7 @@ void MrsParts_Kill(MrsParts *arg0) {
     arg0->f18 = (s32) (arg0->f18 | 0x80000000);
 }
 
-void *fn_8007E5F0(MrsParts *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void *MrsPartsMgr_Acquire(MrsParts *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkTask_New(s32);
     MrsParts *var_r3;
     MrsParts *var_r7;
@@ -781,7 +781,7 @@ void *fn_8007E5F0(MrsParts *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma cplusplus on
-void fn_8007E6CC(T_fn_8007E6CC_arg0 *arg0, Node8007E *arg1) {
+void MrsPartsMgr_Release(T_fn_8007E6CC_arg0 *arg0, Node8007E *arg1) {
     Node8007E *cur;
     Node8007E *prev;
 
@@ -809,7 +809,7 @@ check:
 }
 #pragma cplusplus reset
 
-s32 fn_8007E744(S8007E744 *arg0, void *arg1) {
+s32 MrsPartsMgr_Contains(S8007E744 *arg0, void *arg1) {
     T8007E744_p *p;
 
     for (p = arg0->f94; p != NULL; p = p->f54C) {

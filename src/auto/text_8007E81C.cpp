@@ -1,7 +1,7 @@
 /* Functions from 0x8007E81C to 0x8007F45C, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
@@ -15,7 +15,7 @@ typedef struct T8007EF44_p {
     s32 fC;
     s32 f10;
 } T8007EF44_p;
-/* T8007EF44_str: object behind PushFloatArg8007EF44:str, PushIntArg8007EF44:str, fn_8007ECAC:node, MrsRender_SaveHsl:str (inferred from its accesses, s51) */
+/* T8007EF44_str: object behind PushFloatArg8007EF44:str, PushIntArg8007EF44:str, MrsRender_Render:node, MrsRender_SaveHsl:str (inferred from its accesses, s51) */
 #define T8007EF44_str_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
@@ -85,12 +85,12 @@ struct RenderObj7ECAC : ObjBase {
  virtual void slot1() = 0;
  virtual void render(void *,void *,s32,s32,s32) = 0;
 };
-void fn_8007EBE0(MrsRender *arg0);
-void fn_8001003C(void *);
+void MrsRender_Stop(MrsRender *arg0);
+void GnkEnvEntry_Release(void *);
 
 void *MrsRender_ctor(MrsRender *arg0, void *arg1) {
     void MrsUnit_ctor(void *, s32, s32);
-    void fn_8007E8AC(MrsRender *);
+    void MrsRender_Clear(MrsRender *);
     void MrsUnit_AddCommandTable(void *, void *);
     extern const f32 lbl_80571918;
     extern const f32 lbl_8057191C;
@@ -98,7 +98,7 @@ void *MrsRender_ctor(MrsRender *arg0, void *arg1) {
 
     MrsUnit_ctor((void *)arg0, (s32)arg1, 0x11C);
     arg0->f10 = MrsRender_vtbl;
-    fn_8007E8AC(arg0);
+    MrsRender_Clear(arg0);
     arg0->f94 = lbl_80571918;
     arg0->f98 = lbl_8057191C;
     arg0->f9C = 0x100;
@@ -110,7 +110,7 @@ void *MrsRender_ctor(MrsRender *arg0, void *arg1) {
     return arg0;
 }
 
-void fn_8007E8AC(MrsRender *arg0) {
+void MrsRender_Clear(MrsRender *arg0) {
     arg0->fC4 = 0;
     arg0->fC8 = 0;
 }
@@ -118,11 +118,11 @@ void fn_8007E8AC(MrsRender *arg0) {
 void *MrsRender_dtor(MrsRender *arg0, s32 arg1) {
     M2C_UNK MrsUnit_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void fn_8007E928(void *, void *);
+    void MrsRender_Release(void *, void *);
 
     if (arg0 != NULL) {
         arg0->f10 = MrsRender_vtbl;
-        fn_8007E928(arg0, MrsRender_vtbl);
+        MrsRender_Release(arg0, MrsRender_vtbl);
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -131,12 +131,12 @@ void *MrsRender_dtor(MrsRender *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8007E928(void) {
-    void fn_8007EBE0(MrsRender *arg0);
-    ((void (*)(void))fn_8007EBE0)();
+void MrsRender_Release(void) {
+    void MrsRender_Stop(MrsRender *arg0);
+    ((void (*)(void))MrsRender_Stop)();
 }
 
-void fn_8007E92C(MrsRender *arg0, s32 arg1, f32 farg0, f32 farg1) {
+void MrsRender_Start(MrsRender *arg0, s32 arg1, f32 farg0, f32 farg1) {
     u32 __cvt_fp2unsigned(f32);
     s32 temp_r0;
     s32 var_r30;
@@ -181,12 +181,12 @@ loop_9:
     arg0->f98 = farg1;
 }
 
-s32 fn_8007EA30(MrsRender *arg0) {
-    s32 fn_8000FD50(void *, s32, s32, s32);
+s32 MrsRender_CreateTarget(MrsRender *arg0) {
+    s32 GnkEnvEntry_Init(void *, s32, s32, s32);
     void *GnkNew(u32);
     void *HyTexSurface_ctor2(void *, s32, s32, u32, s32, s32, s32);
     void HyTexSurface_Load(void *, s32);
-    void fn_8007EB34(MrsRender *);
+    void MrsRender_SetupScreen(MrsRender *);
     void *p;
 
     if (arg0->f4 & 0x80) {
@@ -195,10 +195,10 @@ s32 fn_8007EA30(MrsRender *arg0) {
     if (arg0->fA8 != 0) {
         return 0;
     }
-    if (fn_8000FD50(&arg0->fAC, 1, 1, 0) == 0) {
+    if (GnkEnvEntry_Init(&arg0->fAC, 1, 1, 0) == 0) {
         return 0;
     }
-    fn_8007EB34(arg0);
+    MrsRender_SetupScreen(arg0);
     p = GnkNew(0x40);
     if (p != NULL) {
         p = HyTexSurface_ctor2(p, arg0->f9C, arg0->fA0, 0xF3000002, 0, 0, 1);
@@ -214,11 +214,11 @@ s32 fn_8007EA30(MrsRender *arg0) {
     return 1;
 }
 
-void fn_8007EB34(MrsRender *arg0) {
+void MrsRender_SetupScreen(MrsRender *arg0) {
     void HyScreen_SetCenter(s32, f32, f32);
-    void fn_8036ECC4(s32, f32, f32);
+    void HyScreen_SetViewportPos(s32, f32, f32);
     void HyScreen_SetScale(s32, f32, f32);
-    void fn_8036ED04(s32, f32, f32);
+    void HyScreen_SetViewportSize(s32, f32, f32);
     void HyScreen_SetViewport(s32, f32, f32, f32, f32);
     extern const f32 lbl_80571924;
     extern const f32 lbl_80571928;
@@ -227,17 +227,17 @@ void fn_8007EB34(MrsRender *arg0) {
     extern const f32 lbl_80571934;
 
     HyScreen_SetCenter(arg0->fB0, arg0->f94 * lbl_80571924, arg0->f98 * lbl_80571924);
-    fn_8036ECC4(arg0->fB0, lbl_80571928, lbl_80571928);
+    HyScreen_SetViewportPos(arg0->fB0, lbl_80571928, lbl_80571928);
     HyScreen_SetScale(arg0->fB0, arg0->f94 / lbl_8057192C, arg0->f98 / lbl_80571930);
-    fn_8036ED04(arg0->fB0, arg0->f94 / lbl_8057192C, arg0->f98 / lbl_80571930);
+    HyScreen_SetViewportSize(arg0->fB0, arg0->f94 / lbl_8057192C, arg0->f98 / lbl_80571930);
     HyScreen_SetViewport(arg0->fB0, lbl_80571928, lbl_80571928, lbl_8057192C, lbl_80571934);
 }
 
-void fn_8007EBE0(MrsRender *arg0) {
+void MrsRender_Stop(MrsRender *arg0) {
     Obj803DFE00V *obj;
 
     if (arg0->f4 & 0x80) {
-        fn_8001003C(&arg0->fAC);
+        GnkEnvEntry_Release(&arg0->fAC);
         obj = ((Obj803DFE00V *)arg0->fC4);
         if (obj != NULL) {
             obj->m803ABC68();
@@ -266,23 +266,23 @@ void MrsRender_Phase3Pre(void) {
 }
 
 #pragma push
-s32 fn_8007ECAC(MrsRender *arg0) {
+s32 MrsRender_Render(MrsRender *arg0) {
  void GnkEnvPush(void);void GnkEnvPop(void);
  void HyEnv_GetMatrix(void*);void IzMtx_Identity(void);
- void fn_800B3E2C(void*,s32);void HyEnv_CommitAttr(void*);
- void fn_80362408(void*,s32,s32,s32);
+ void GnuGetScreenRect(void*,s32);void HyEnv_CommitAttr(void*);
+ void HyDrawColorPolysEx(void*,s32,s32,s32);
  void *MrsGetUnit(s32);void MrsScene_AddPlane(void*);void GnuParts_DrawRoot(void*);
  f32 rect[4];
  RenderQuad7ECAC quad;
  T8007EF44_str *node,*context,*drawContext;
  u32 flags;
  f32 oldX,oldY;
- if(!(arg0->f4&0x8000)){fn_8007EBE0(arg0);return 0;}
- if(!(arg0->f4&0x80) && !fn_8007EA30(arg0)){fn_8007EBE0(arg0);return 0;}
+ if(!(arg0->f4&0x8000)){MrsRender_Stop(arg0);return 0;}
+ if(!(arg0->f4&0x80) && !MrsRender_CreateTarget(arg0)){MrsRender_Stop(arg0);return 0;}
  if(!(arg0->f4&0x40)){
  GnkEnvPush();
  gHyCurrentEnv=(T8007EF44_str *)arg0->fAC;HyEnv_GetMatrix(gHyCurrentEnv);
- IzMtx_Identity();fn_800B3E2C(rect,0);
+ IzMtx_Identity();GnuGetScreenRect(rect,0);
  quad=lbl_803B85B8;
  quad.v[0][0]=rect[0];quad.v[0][1]=rect[1];
  quad.v[1][0]=rect[0];quad.v[1][1]=rect[3];
@@ -290,7 +290,7 @@ s32 fn_8007ECAC(MrsRender *arg0) {
  quad.v[3][0]=rect[2];quad.v[3][1]=rect[3];
  context=gHyCurrentEnv;HyEnv_CommitAttr(context);
  context->f120->f42=0;
- fn_80362408(&quad,4,4,1);
+ HyDrawColorPolysEx(&quad,4,4,1);
  if(!(arg0->f4&0x2000)){
  node=(T8007EF44_str *)MrsGetUnit(0x105);MrsScene_AddPlane(node);
  node=node->f3D4;
@@ -310,7 +310,7 @@ s32 fn_8007ECAC(MrsRender *arg0) {
  drawContext->f120->f4C=4;
  drawContext=gHyCurrentEnv;HyEnv_CommitAttr(drawContext);
  drawContext->f120->f42=0xFFFF;
- fn_80362408(&quad,4,4,1);
+ HyDrawColorPolysEx(&quad,4,4,1);
  drawContext=gHyCurrentEnv;HyEnv_CommitAttr(drawContext);
  drawContext->f120->f4C=3;
  ((RenderObj7ECAC *)arg0->fAC)->render(arg0->fC4,arg0->fC8,1,0,1);
@@ -385,8 +385,8 @@ void MrsRender_loadhsl(MrsRender *arg0) {
     s32 sp8;
     Pair *p;
 
-    fn_8007E928();
-    fn_8007E8AC(arg0);
+    MrsRender_Release();
+    MrsRender_Clear(arg0);
     p = ((Pair *)arg0->f38);
     src.hi = p->hi;
     src.lo = p->lo;

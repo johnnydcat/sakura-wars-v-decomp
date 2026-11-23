@@ -1,8 +1,8 @@
 /* Functions from 0x8037E0B4 to 0x8037EDD0, a part of text_80375B94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8037ED84: first parameter of fn_8037ED84 */
+/* S8037ED84: first parameter of IzKeyCurve_SetKey */
 #define S8037ED84_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -24,7 +24,7 @@
     f32 f50; \
     f32 f54;
 typedef struct S8037ED84 { S8037ED84_MEMBERS } S8037ED84;
-/* IzKeyCurve: vtable IzKeyCurve_vtbl (auto/text_8037E0B4.c); ctor/dtor IzKeyCurve_ctor, IzKeyCurve_ctor2, IzKeyCurve_dtor; alloc size 0x2C; base Obj803DF4E0 */
+/* IzKeyCurve: vtable IzKeyCurve_vtbl (auto/text_8037E0B4.c); ctor/dtor IzKeyCurve_ctor, IzKeyCurve_ctor2, IzKeyCurve_dtor; alloc size 0x2C; base IzBase */
 typedef struct IzKeyCurve {
     s32 f0;
     u32 f4;
@@ -86,7 +86,7 @@ typedef void *Arg8037E640;
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 ;
 ;
@@ -358,7 +358,7 @@ f32 IzKeyCurve_AdjustTCB(f32 arg0, f32 arg1, f32 arg2) {
     return 1.0f - rem * (rem * (scale / arg2));
 }
 
-void fn_8037E640(IzKeyCurve *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg2, T8037E640_a_elem *arg3) {
+void IzKeyCurve_CalcKeyTangents(IzKeyCurve *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg2, T8037E640_a_elem *arg3) {
     f32 cp;
     f32 dIn;
     f32 pr;
@@ -423,7 +423,7 @@ void fn_8037E640(IzKeyCurve *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg
     arg2->f30 = outS * (c * dIn + d * dOut);
 }
 
-void fn_8037E794(IzKeyCurve *arg0, T8037E640_a_elem *arg1, void *arg2, void *arg3) {
+void IzKeyCurve_CalcStartTangent(IzKeyCurve *arg0, T8037E640_a_elem *arg1, void *arg2, void *arg3) {
     f32 *p = (f32 *)arg1;
     f32 *a = (f32 *)arg2;
     f32 *b = (f32 *)arg3;
@@ -452,7 +452,7 @@ void fn_8037E794(IzKeyCurve *arg0, T8037E640_a_elem *arg1, void *arg2, void *arg
     p[12] = scale * (d * c + (d * w + f * (e - d * c)));
 }
 
-void fn_8037E858(IzKeyCurve *arg0, void *arg1, void *arg2, void *arg3) {
+void IzKeyCurve_CalcEndTangent(IzKeyCurve *arg0, void *arg1, void *arg2, void *arg3) {
     f32 *o = (f32 *)arg3;
     f32 *a = (f32 *)arg1;
     f32 *b = (f32 *)arg2;
@@ -479,7 +479,7 @@ void fn_8037E858(IzKeyCurve *arg0, void *arg1, void *arg2, void *arg3) {
     o[8] = scale * (d * c + (d * w + f * (e - d * c)));
 }
 
-void fn_8037E91C(IzKeyCurve *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg2) {
+void IzKeyCurve_CalcLinearOut(IzKeyCurve *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg2) {
     f32 scale, dx, dy, dz;
 
     dx = arg2->f8 - arg1->f8;
@@ -491,7 +491,7 @@ void fn_8037E91C(IzKeyCurve *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg
     arg1->f30 = dz * scale;
 }
 
-void fn_8037E968(IzKeyCurve *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg2) {
+void IzKeyCurve_CalcLinearIn(IzKeyCurve *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg2) {
     f32 scale, dx, dy, dz;
 
     dx = arg2->f8 - arg1->f8;
@@ -506,35 +506,35 @@ void fn_8037E968(IzKeyCurve *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg
 #pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 void IzKeyCurve_CalcTangents(IzKeyCurve *arg0);
 void IzKeyCurve_CalcTangents(IzKeyCurve *arg0) {
-void fn_8037E640(IzKeyCurve *,T8037E640_a_elem *,T8037E640_a_elem *,T8037E640_a_elem *);
-void fn_8037E794(IzKeyCurve *,T8037E640_a_elem *,void *,void *);
-void fn_8037E858(IzKeyCurve *,void *,void *,void *);
-void fn_8037E91C(IzKeyCurve *,T8037E640_a_elem *,T8037E640_a_elem *);
-void fn_8037E968(IzKeyCurve *,T8037E640_a_elem *,T8037E640_a_elem *);
+void IzKeyCurve_CalcKeyTangents(IzKeyCurve *,T8037E640_a_elem *,T8037E640_a_elem *,T8037E640_a_elem *);
+void IzKeyCurve_CalcStartTangent(IzKeyCurve *,T8037E640_a_elem *,void *,void *);
+void IzKeyCurve_CalcEndTangent(IzKeyCurve *,void *,void *,void *);
+void IzKeyCurve_CalcLinearOut(IzKeyCurve *,T8037E640_a_elem *,T8037E640_a_elem *);
+void IzKeyCurve_CalcLinearIn(IzKeyCurve *,T8037E640_a_elem *,T8037E640_a_elem *);
 s32 offset, i, n;
 T8037E640_a_elem *p;
 if(((s32)arg0->f18)>2) {
 for(i=1,offset=0x58;i<arg0->f1C;offset+=0x58,i++) {
 p=arg0->f14;
-fn_8037E640(arg0,&p[i-1],(T8037E640_a_elem *)((u8 *)p+offset),&p[i+1]);
+IzKeyCurve_CalcKeyTangents(arg0,&p[i-1],(T8037E640_a_elem *)((u8 *)p+offset),&p[i+1]);
 }
 if(arg0->f20) {
 n=arg0->f1C; p=arg0->f14;
-fn_8037E640(arg0,&p[n-1],p,&p[1]);
+IzKeyCurve_CalcKeyTangents(arg0,&p[n-1],p,&p[1]);
 n=arg0->f1C; p=arg0->f14;
-fn_8037E640(arg0,&p[n-1],&p[n],&p[1]);
+IzKeyCurve_CalcKeyTangents(arg0,&p[n-1],&p[n],&p[1]);
 } else {
 p=arg0->f14;
-fn_8037E794(arg0,p,&p[1],&p[2]);
+IzKeyCurve_CalcStartTangent(arg0,p,&p[1],&p[2]);
 { s32 last=arg0->f1C;
 T8037E640_a_elem *points=arg0->f14;
-fn_8037E858(arg0,&points[last-2],&points[last-1],&points[last]); }
+IzKeyCurve_CalcEndTangent(arg0,&points[last-2],&points[last-1],&points[last]); }
 }
 } else {
 p=arg0->f14;
-fn_8037E91C(arg0,p,&p[1]);
+IzKeyCurve_CalcLinearOut(arg0,p,&p[1]);
 p=arg0->f14;
-fn_8037E968(arg0,p,&p[1]);
+IzKeyCurve_CalcLinearIn(arg0,p,&p[1]);
 }
 }
 void IzKeyCurve_EvalAt(IzKeyCurve *,f32 *,f32 *,f32 *,f32);
@@ -602,7 +602,7 @@ base=((u8*)arg0->f14);pos=(f32*)(base+16);
  *arg3=h[0]*M2C_FIELD(pos,f32*,(off.v))+h[1]*M2C_FIELD(pos,f32*,(next.v))+h[2]*((T8037EB04_e_2 *)(base+(off.v)))->f30+h[3]*((T8037EB04_e_2 *)(base+(next.v)))->f20;
 }
 
-void fn_8037ED84(S8037ED84 *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7, f32 arg_sp8) {
+void IzKeyCurve_SetKey(S8037ED84 *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7, f32 arg_sp8) {
     f32 zero = 0.0f;
 
     arg0->f0 = farg0;

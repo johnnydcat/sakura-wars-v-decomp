@@ -2,10 +2,10 @@
 #include "common.h"
 #include "cls/GameState.h"
 #include "cls/SlgCursorInvol.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/SlgUnitCursorBase.h"
 #include "cls/S801A67E0.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 #include "cls/S8019F284.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_IsAtIndex_801AE04C: first parameter of IsAtIndex */
@@ -16,8 +16,8 @@
     u8 p50[0x148]; \
     s32 f198;
 typedef struct S_IsAtIndex_801AE04C { S_IsAtIndex_801AE04C_MEMBERS } S_IsAtIndex_801AE04C;
-/* Obj80406940: vtable lbl_80406940 (auto/text_801AE04C.c) */
-typedef struct Obj80406940 { Obj80406768_MEMBERS } Obj80406940;
+/* SlgCursorEnableFly: vtable SlgCursorEnableFly_vtbl (auto/text_801AE04C.c) */
+typedef struct SlgCursorEnableFly { Obj80406768_MEMBERS } SlgCursorEnableFly;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct S801A67E0_f468 S801A67E0_f468;
@@ -126,7 +126,7 @@ static inline void Vec4Copy_Set(Vec4Copy *v, f32 x, f32 y, f32 z, f32 w) {
 v->x=x; v->y=y; v->z=z; v->w=w;
 }
 
-s32 *fn_801C116C(void *);
+s32 *SlgUnit_GetTeamData(void *);
 
 struct Quat {
     s32 v[4];
@@ -141,11 +141,11 @@ M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
 
 #pragma cplusplus on
 
-extern "C" Ret801C8D28 fn_801C8D28(void *);
+extern "C" Ret801C8D28 SlgUnit_UpdateTransform(void *);
 
 
 #pragma cplusplus off
-s32 fn_80161720(void *, s32);
+s32 SlgArmsSimpleWindow_GetOpenType(void *, s32);
 #pragma cplusplus reset
 
 static inline s32 IsAtIndex(S_IsAtIndex_801AE04C *arg0, s32 arg1) {
@@ -158,7 +158,7 @@ static inline s32 IsAtIndex(S_IsAtIndex_801AE04C *arg0, s32 arg1) {
     if (!(0 <= state && state <= 2)) {
         return 0;
     }
-    return arg0->f48 == fn_80161720(arg0, arg1);
+    return arg0->f48 == SlgArmsSimpleWindow_GetOpenType(arg0, arg1);
 }
 
 struct StateObj {
@@ -178,7 +178,7 @@ struct Vt10Obj {
     virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
 };
 
-extern "C" s32 fn_801CC084(s32);
+extern "C" s32 SlgGetCharCategory(s32);
 
 struct VtStageUnit {
     u8 pad[0x10];
@@ -237,7 +237,7 @@ extern "C" { static inline s32 Actor_CanHit(VtHitActor *self, void *other) { ret
 
 #pragma cplusplus reset
 
-s32 fn_801887C4(void);
+s32 SlgPadSys_IsStickInput(void);
 
 M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32);
 
@@ -249,13 +249,13 @@ static void fn_80197728(T_fn_80197728_arg0 *arg0) {
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 void * fn_8019F630(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
 
-M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
+M2C_UNK GnuVecToAngles(s32*,f32,f32,f32);
 
 s32 SlgUnitCursorBase_ctor(void *arg0, void *arg1);
 
@@ -284,20 +284,20 @@ void fn_801AE478(Obj80406A30 *arg0, s32 arg1);
 void SlgCursorInvol_Phase2Pre(SlgCursorInvol *arg0);
 void SlgCursorCoop_Kill(SlgCursorCoop *arg0);
 void SlgCursorCoop_Phase2Pre(SlgCursorCoop *arg0);
-void fn_801AED8C(Obj80406940 *arg0);
+void SlgCursorEnableFly_Phase2Pre(SlgCursorEnableFly *arg0);
 void fn_801AEE68(s32 arg0);
 void fn_801AEE9C(Obj804068F0 *arg0);
 void fn_801AF258(Obj804068F0 *arg0, s32 arg1);
 M2C_UNK fn_801AF4D0(s32 arg0, s32 arg1);
 M2C_UNK SlgCursorInvol_dtor(s32 arg0, s32 arg1);
 void *SlgCursorCoop_dtor(void *arg0, s32 arg1);
-void *fn_801AF614(void *arg0, s32 arg1);
+void *SlgCursorEnableFly_dtor(void *arg0, s32 arg1);
 void *fn_801AF680(void *arg0, s32 arg1);
 void fn_801AF6EC(s32 arg0, s32 arg1);
 void fn_801AF6F4(s32 arg0);
 void SlgCursorInvol_dtor_thunk(s32 arg0, s32 arg1);
 void SlgCursorCoop_dtor_thunk(s32 arg0, s32 arg1);
-void fn_801AF70C(s32 arg0, s32 arg1);
+void SlgCursorEnableFly_dtor_thunk(s32 arg0, s32 arg1);
 void fn_801AF714(s32 arg0, s32 arg1);
 void fn_801AF71C(s32 arg0, s32 arg1);
 extern void IzTask_Phase1Post();
@@ -312,35 +312,35 @@ void *lbl_804068F0[20] = {
     &IzTask_Phase1Post, &fn_801AEE9C, &IzTask_Phase2Post, &SlgUnitCursorBase_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &fn_801AEE68, 0, 0,
-    &fn_801AF714, &fn_8019A3D0, &fn_801AF71C, &fn_801AF258
+    &fn_801AF714, &SlgMsgNode_BroadcastMessage, &fn_801AF71C, &fn_801AF258
 };  /* 0x804068F0 size 0x50 */
-void *lbl_80406940[20] = {
-    0, 0, &fn_801AF614, &SlgUnitCursorBase_Phase1Pre,
-    &IzTask_Phase1Post, &fn_801AED8C, &IzTask_Phase2Post, &SlgUnitCursorBase_Phase3Pre,
+void *SlgCursorEnableFly_vtbl[20] = {
+    0, 0, &SlgCursorEnableFly_dtor, &SlgUnitCursorBase_Phase1Pre,
+    &IzTask_Phase1Post, &SlgCursorEnableFly_Phase2Pre, &IzTask_Phase2Post, &SlgUnitCursorBase_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitCursorBase_Kill, 0, 0,
-    &fn_801AF70C, &fn_8019A3D0, &SlgUnitCursorBase_Procedure_thunk, &SlgUnitCursorBase_Procedure
+    &SlgCursorEnableFly_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgUnitCursorBase_Procedure_thunk, &SlgUnitCursorBase_Procedure
 };  /* 0x80406940 size 0x50 */
 void *SlgCursorCoop_vtbl[20] = {
     0, 0, &SlgCursorCoop_dtor, &SlgUnitCursorBase_Phase1Pre,
     &IzTask_Phase1Post, &SlgCursorCoop_Phase2Pre, &IzTask_Phase2Post, &SlgUnitCursorBase_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgCursorCoop_Kill, 0, 0,
-    &SlgCursorCoop_dtor_thunk, &fn_8019A3D0, &SlgUnitCursorBase_Procedure_thunk, &SlgUnitCursorBase_Procedure
+    &SlgCursorCoop_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgUnitCursorBase_Procedure_thunk, &SlgUnitCursorBase_Procedure
 };  /* 0x80406990 size 0x50 */
 void *SlgCursorInvol_vtbl[20] = {
     0, 0, &SlgCursorInvol_dtor, &SlgUnitCursorBase_Phase1Pre,
     &IzTask_Phase1Post, &SlgCursorInvol_Phase2Pre, &IzTask_Phase2Post, &SlgUnitCursorBase_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitCursorBase_Kill, 0, 0,
-    &SlgCursorInvol_dtor_thunk, &fn_8019A3D0, &SlgUnitCursorBase_Procedure_thunk, &SlgUnitCursorBase_Procedure
+    &SlgCursorInvol_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgUnitCursorBase_Procedure_thunk, &SlgUnitCursorBase_Procedure
 };  /* 0x804069E0 size 0x50 */
 void *lbl_80406A30[20] = {
     0, 0, &fn_801AF4D0, &SlgUnitCursorBase_Phase1Pre,
     &IzTask_Phase1Post, &fn_801AE0DC, &IzTask_Phase2Post, &SlgUnitCursorBase_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitCursorBase_Kill, 0, 0,
-    &fn_801AF6EC, &fn_8019A3D0, &fn_801AF6F4, &fn_801AE478
+    &fn_801AF6EC, &SlgMsgNode_BroadcastMessage, &fn_801AF6F4, &fn_801AE478
 };  /* 0x80406A30 size 0x50 */
 
 void *fn_801AE04C(Obj80406A30 *arg0) {
@@ -409,7 +409,7 @@ void fn_801AE0DC(Obj80406A30 *arg0) {
     if (fn_801AE55C(arg0) && target) {
         check = fn_801C113C(actor) == 0;
         if (check) {
-            fn_801C8D28(target);
+            SlgUnit_UpdateTransform(target);
             Vec4Copy_Set((Vec4Copy *)&arg0->f5C,
                 0.5f * (target->f278 + target->f288),
                 target->f298 + ((h = target->f27C) > target->f28C ? h : target->f28C),
@@ -424,7 +424,7 @@ void fn_801AE0DC(Obj80406A30 *arg0) {
         check = fn_801C113C(actor) == 0;
         if (check) {
             Vec4Copy_Set((Vec4Copy *)&arg0->f5C, 0.0f, arg0->fDC, arg0->fE8, 1.0f);
-            fn_801C8D28(actor);
+            SlgUnit_UpdateTransform(actor);
             IzMtx_MultVec((u8 *)&arg0->f5C, actor->f150, (u8 *)&arg0->f5C);
             Vec4Copy_Set((Vec4Copy *)&arg0->f7C, 1.0f, 1.0f, 1.0f, 1.0f);
         } else {
@@ -432,7 +432,7 @@ void fn_801AE0DC(Obj80406A30 *arg0) {
             else p = 0;
             IzVec_Scale(&a, (struct Quat *)actor->f434, p->f6C - p->f48);
             b = a;
-            fn_801C8D28(actor);
+            SlgUnit_UpdateTransform(actor);
             c = IzVec_Add((struct V4 *)actor->f4AC, (s32)&b);
             d = c;
             Vec4Copy_Set((Vec4Copy *)&arg0->f5C, 0.0f, 0.0f, arg0->fE8 * gSlgWork->f50->f20[actor->f454].f140->fDC, 1.0f);
@@ -444,8 +444,8 @@ void fn_801AE0DC(Obj80406A30 *arg0) {
                 IzMtx_MultVecRot((u8 *)&arg0->f5C, m, (u8 *)&arg0->f5C);
             } else {
                 o = actor->f46C;
-                if (o) { fn_801C8D28(o); src = o->f150; }
-                else { fn_801C8D28(actor); src = (u8 *)&actor->f150; }
+                if (o) { SlgUnit_UpdateTransform(o); src = o->f150; }
+                else { SlgUnit_UpdateTransform(actor); src = (u8 *)&actor->f150; }
                 IzMtx_MultVecRot((u8 *)&arg0->f5C, src, (u8 *)&arg0->f5C);
             }
             arg0->f5C += d.x;
@@ -465,7 +465,7 @@ void fn_801AE478(Obj80406A30 *arg0, s32 arg1) {
     void fn_801AE640(Obj80406A30 *);
     void fn_801AE6F4(Obj80406A30 *);
     S801A67E0 *SlgUnits_FindById(void *, s32);
-    Ret801C8D28 fn_801C8D28(void *);
+    Ret801C8D28 SlgUnit_UpdateTransform(void *);
     extern T_lbl_8056FFBC *gSlgWork;
     S801A67E0 *obj;
 
@@ -482,7 +482,7 @@ void fn_801AE478(Obj80406A30 *arg0, s32 arg1) {
             fn_801AE640(arg0);
             obj = (void *) SlgUnits_FindById((u8 *)&gSlgWork->f64, arg0->fD8);
             if (obj != NULL && obj->f3B8 == 3) {
-                fn_801C8D28(obj);
+                SlgUnit_UpdateTransform(obj);
                 arg0->f4C = obj->f29C;
                 arg0->f50 = obj->f2A0;
                 arg0->f54 = obj->f2A4;
@@ -500,7 +500,7 @@ s32 fn_801AE55C(Obj80406A30 *arg0);
 
 s32 fn_801AE55C(Obj80406A30 *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
-    s32 fn_801887C4();
+    s32 SlgPadSys_IsStickInput();
     s32 fn_801C128C(void *);
     S801A67E0 *obj;
     s32 *ptr;
@@ -519,7 +519,7 @@ s32 fn_801AE55C(Obj80406A30 *arg0) {
         return 0;
     }
     if (fn_801C128C(obj) == 0) {
-        if (fn_801887C4() != 0) {
+        if (SlgPadSys_IsStickInput() != 0) {
             return 0;
         }
     } else {
@@ -548,7 +548,7 @@ void fn_801AE640(Obj80406A30 *arg0);
 void fn_801AE640(Obj80406A30 *arg0) {
     S801A67E0 *SlgUnits_FindById(void *, s32);
     s32 fn_801C113C();
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     extern T_lbl_8056FFBC *gSlgWork;
     T_fn_801AE640_obj *obj;
     s32 var_r30;
@@ -560,7 +560,7 @@ void fn_801AE640(Obj80406A30 *arg0) {
     var_r30 = 0;
     idle = fn_801C113C() == 0;
     if (idle) {
-        if (fn_801CC084(obj->f94) == 0) {
+        if (SlgGetCharCategory(obj->f94) == 0) {
             var_r4 = 1;
         } else {
             var_r4 = 4;
@@ -582,7 +582,7 @@ void fn_801AE6F4(Obj80406A30 *arg0);
 void fn_801AE6F4(Obj80406A30 *arg0) {
     S801A67E0 *SlgUnits_FindById(void *, s32);
     s32 fn_801C113C();
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     extern T_lbl_8056FFBC *gSlgWork;
     T_fn_801AE640_obj *obj;
     s32 var_r30;
@@ -594,7 +594,7 @@ void fn_801AE6F4(Obj80406A30 *arg0) {
     var_r30 = 0;
     idle = fn_801C113C() == 0;
     if (idle) {
-        if (fn_801CC084(obj->f94) == 0) {
+        if (SlgGetCharCategory(obj->f94) == 0) {
             var_r4 = 0;
         } else {
             var_r4 = 3;
@@ -654,7 +654,7 @@ void SlgCursorCoop_Kill(SlgCursorCoop *arg0) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void SlgCursorCoop_Phase2Pre(SlgCursorCoop *arg0) {
-M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
+M2C_UNK GnuVecToAngles(s32*,f32,f32,f32);
 S801A67E0 *SlgUnits_FindById(void *,s32); void *fn_8019F630(void *,s32);
  M2C_UNK fn_801AEB78(SlgCursorCoop *);
 M2C_UNK fn_801AEC50(SlgCursorCoop *,SlgUnitTn2 *,S801A67E0 *);
@@ -674,11 +674,11 @@ if(gSlgWork->f2F84) arg0->f18|=0x8000;
 else {
 arg0->f18&=~0x8000;
 p=(void*)SlgUnits_FindById((u8*)&gSlgWork->f64,arg0->fD8);
-if(!*fn_801C116C(p)){
-fn_800B3EF0(&arg0->f6C,gSlgWork->f2FAC,gSlgWork->f2FB0,gSlgWork->f2FB4);
+if(!*SlgUnit_GetTeamData(p)){
+GnuVecToAngles(&arg0->f6C,gSlgWork->f2FAC,gSlgWork->f2FB0,gSlgWork->f2FB4);
 arg0->f6C+=0x4000;
 p=(void*)SlgUnits_FindById((u8*)&gSlgWork->f64,arg0->fD8);
-fn_801C8D28(p);
+SlgUnit_UpdateTransform(p);
 arg0->f5C=p->f29C;
 arg0->f60=p->f2A0;
 arg0->f64=p->f2A4;
@@ -699,8 +699,8 @@ if(p) arg0->fD8=p->f90;
 if(fn_8019F630((u8*)&gSlgWork->f64,0)){
 p=(void*)SlgUnits_FindById((u8*)&gSlgWork->f64,arg0->fD8);
 if(p){
-if(!*fn_801C116C(p)){
-fn_801C8D28(p);
+if(!*SlgUnit_GetTeamData(p)){
+SlgUnit_UpdateTransform(p);
 z=0.5f*(p->f280+p->f290);
 h=p->f27C>p->f28C?p->f27C:p->f28C;
 Vec4Copy_Set((Vec4Copy*)&arg0->f5C,0.5f*(p->f278+p->f288),p->f298+h,z,1.0f);
@@ -758,8 +758,8 @@ typedef struct V_fn_801AEC50_fn_8000FBB0_1 {
     s32 f28;
 } V_fn_801AEC50_fn_8000FBB0_1;
 M2C_UNK fn_801AEC50(SlgCursorCoop *arg0, SlgUnitTn2 *arg1, S801A67E0 *arg2) {
-    V_fn_801AEC50_fn_8000FBB0_1 *fn_8000FBB0(s32);
-    Ret801C8D28 fn_801C8D28(void *);
+    V_fn_801AEC50_fn_8000FBB0_1 *GnkEnvGet(s32);
+    Ret801C8D28 SlgUnit_UpdateTransform(void *);
     f64 asin(f32, f32);
     void *HyCamera_GetViewMatrixPtr(void *);
     M2C_UNK HyScreen_ProjectToVec(s32, void *, void *, void *);
@@ -773,11 +773,11 @@ M2C_UNK fn_801AEC50(SlgCursorCoop *arg0, SlgUnitTn2 *arg1, S801A67E0 *arg2) {
     void *temp_r30;
     f32 x, y;
 
-    temp_r31 = fn_8000FBB0(1)->f28;
-    temp_r30 = fn_8000FBB0(1)->f24;
-    fn_801C8D28(arg1);
+    temp_r31 = GnkEnvGet(1)->f28;
+    temp_r30 = GnkEnvGet(1)->f24;
+    SlgUnit_UpdateTransform(arg1);
     HyScreen_ProjectToVec(temp_r31, HyCamera_GetViewMatrixPtr(temp_r30), (u8 *)&arg1->f29C, &a);
-    fn_801C8D28(arg2);
+    SlgUnit_UpdateTransform(arg2);
     HyScreen_ProjectToVec(temp_r31, HyCamera_GetViewMatrixPtr(temp_r30), (u8 *)&arg2->f29C, &b);
     IzVec_Sub((struct Quat *)&d, (s32)&a, (s32)&b);
     y = d.y;
@@ -788,15 +788,15 @@ M2C_UNK fn_801AEC50(SlgCursorCoop *arg0, SlgUnitTn2 *arg1, S801A67E0 *arg2) {
     fn_801AC3BC(arg0, (struct V4 *)&arg0->f5C, (void *)SlgUnits_FindById((u8 *)&gSlgWork->f64, arg0->fD8));
 }
 
-void *fn_801AED48(Obj80406940 *arg0) {
+void *SlgCursorEnableFly_ctor(SlgCursorEnableFly *arg0) {
     M2C_UNK SlgUnitCursorBase_ctor();
     SlgUnitCursorBase_ctor();
-    arg0->f10 = lbl_80406940;
-    arg0->f34.f0 = lbl_80406940 + 14;
+    arg0->f10 = SlgCursorEnableFly_vtbl;
+    arg0->f34.f0 = SlgCursorEnableFly_vtbl + 14;
     return arg0;
 }
 
-void fn_801AED8C(Obj80406940 *arg0) {
+void SlgCursorEnableFly_Phase2Pre(SlgCursorEnableFly *arg0) {
 S801A67E0 *SlgUnits_FindById(void *, s32);
 extern T_lbl_8056FFBC *gSlgWork;
 s32 flags = arg0->f4;
@@ -831,7 +831,7 @@ extern T_lbl_8056FFBC *gSlgWork;
 
 S801A67E0 *SlgUnits_FindById(void*,s32);
 s32 fn_801C113C(void*);
-Ret801C8D28 fn_801C8D28(void*);
+Ret801C8D28 SlgUnit_UpdateTransform(void*);
 M2C_UNK IzMtx_Identity(s32);
 M2C_UNK IzMtx_SetTrans(s32,void*);
 M2C_UNK IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
@@ -852,7 +852,7 @@ active=ref ? (s32)*ref : 0;
 if(active) {
 check=fn_801C113C((void*)SlgUnits_FindById(manager,arg0->fD8))==0;
 if(check){
-actor=(void*)SlgUnits_FindById((u8*)&gSlgWork->f64,arg0->fD8);fn_801C8D28(actor);
+actor=(void*)SlgUnits_FindById((u8*)&gSlgWork->f64,arg0->fD8);SlgUnit_UpdateTransform(actor);
 z1=0.5f*(actor->f280+actor->f290);
 high=actor->f27C;high=high>actor->f28C ? high : actor->f28C;
 y1=actor->f298;
@@ -870,12 +870,12 @@ check=fn_801C113C((void*)SlgUnits_FindById(manager,arg0->fD8))==0;
 if(check){
 z2=actor->f3A4;y2=arg0->fDC;
 arg0->f5C=0.0f;arg0->f60=y2;arg0->f64=z2;arg0->f68=1.0f;
-fn_801C8D28(actor);IzMtx_MultVec((u8*)&arg0->f5C,(u8*)&actor->f150,(u8*)&arg0->f5C);
+SlgUnit_UpdateTransform(actor);IzMtx_MultVec((u8*)&arg0->f5C,(u8*)&actor->f150,(u8*)&arg0->f5C);
 }else{
 config=gSlgWork->f50;
 if(config)rec=&config->f20[gSlgFlag->f8]; else rec=0;
 IzVec_Scale(&a,(struct Quat*)&actor->f434,rec->f6C-rec->f48);
-b=a;fn_801C8D28(actor);
+b=a;SlgUnit_UpdateTransform(actor);
 c=IzVec_Add((struct V4*)&actor->f4AC,(s32)&b);
 d=c;
 z3=actor->f3A4*gSlgWork->f50->f20[actor->f454].f140->fDC;
@@ -887,8 +887,8 @@ IzMtx_CopyRotZYX((s32)m,(s32)m,angles.a,angles.b,angles.c);
 IzMtx_MultVecRot((u8*)&arg0->f5C,m,(u8*)&arg0->f5C);
 }else{
 other=actor->f46C;
-if(other){fn_801C8D28(other);source=other->f150;}
-else {fn_801C8D28(actor);source=(u8*)&actor->f150;}
+if(other){SlgUnit_UpdateTransform(other);source=other->f150;}
+else {SlgUnit_UpdateTransform(actor);source=(u8*)&actor->f150;}
 IzMtx_MultVecRot((u8*)&arg0->f5C,source,(u8*)&arg0->f5C);
 }
 x4=arg0->f5C+d.x;y4=arg0->f60+d.y;z4=arg0->f64+d.z;
@@ -953,7 +953,7 @@ void fn_801AF258(Obj804068F0 *arg0, s32 arg1) {
 void fn_801AF384(s32 arg0, s32 arg1);
 
 void fn_801AF384(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801605A4(void *, s32, s32, s32, s32);
+    M2C_UNK SlgArmsSimpleWindow_RequestOpen(void *, s32, s32, s32, s32);
     extern T_lbl_8056FF88 *gSlgMain;
     T_lbl_8056FF88 *mgr;
     void *obj;
@@ -963,7 +963,7 @@ void fn_801AF384(s32 arg0, s32 arg1) {
         obj = *(void **)((mgr != NULL ? ((u32)gSlgMain->f88) : 0) + 0x90);
         if (obj != NULL) {
             if (arg1 == 0 || !IsAtIndex(obj, arg0)) {
-                fn_801605A4(obj, arg0, 0, 1, 1);
+                SlgArmsSimpleWindow_RequestOpen(obj, arg0, 0, 1, 1);
             }
         }
     }
@@ -1040,11 +1040,11 @@ void *SlgCursorCoop_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_801AF614(void *arg0, s32 arg1) {
+void *SlgCursorEnableFly_dtor(void *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    Obj80406940 *self = arg0;
+    SlgCursorEnableFly *self = arg0;
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
@@ -1096,9 +1096,9 @@ void SlgCursorCoop_dtor_thunk(s32 arg0, s32 arg1) {
     SlgCursorCoop_dtor((char *) arg0 - 0x34, arg1);
 }
 
-void fn_801AF70C(s32 arg0, s32 arg1) {
-    void *fn_801AF614(void *, s32);
-    fn_801AF614((char *) arg0 - 0x34, arg1);
+void SlgCursorEnableFly_dtor_thunk(s32 arg0, s32 arg1) {
+    void *SlgCursorEnableFly_dtor(void *, s32);
+    SlgCursorEnableFly_dtor((char *) arg0 - 0x34, arg1);
 }
 
 void fn_801AF714(s32 arg0, s32 arg1) {

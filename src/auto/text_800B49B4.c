@@ -1,10 +1,10 @@
 /* Functions from 0x800B49B4 to 0x800B6370, a part of text_800B49B4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 typedef struct Str803B9430 { char s0[0x18]; char s18[0x20]; char s38[0x1A]; char s52[0x1C]; char s6E[0x7]; char s75[0xB]; } Str803B9430; /* lbl_803B9430: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
-/* T800B5078_var_r30: object behind fn_800B4F78:next, fn_800B5078:var_r30, fn_800B5078:var_r31, fn_800B519C:temp_r31 (inferred from its accesses, s51) */
+/* T800B5078_var_r30: object behind GnuPartsAction_Release:next, GnuPartsAction_UpdateTargets:var_r30, GnuPartsAction_UpdateTargets:var_r31, GnuPartsAction_AddKeyFrame:temp_r31 (inferred from its accesses, s51) */
 typedef struct T800B5078_var_r30 {
     struct TransformB527C *f0;
     u32 f4;
@@ -42,7 +42,7 @@ typedef struct TAppendIntB5738_parent { u8 p0[0x4]; s32 f4; struct T_fn_800B5738
     u32 f20; \
     void *f24;
 typedef struct S800B4AC8 { S800B4AC8_MEMBERS } S800B4AC8;
-/* GnuPartsAction: vtable GnuPartsAction_vtbl (auto/text_800B49B4.c); ctor/dtor GnuPartsAction_ctor, GnuPartsAction_dtor; alloc size 0x54; base Obj803DFE00 */
+/* GnuPartsAction: vtable GnuPartsAction_vtbl (auto/text_800B49B4.c); ctor/dtor GnuPartsAction_ctor, GnuPartsAction_dtor; alloc size 0x54; base GnkTask */
 typedef struct GnuPartsAction {
     s32 f0;
     union { u32 f4; f32 f4_1; volatile u32 f4_2; };
@@ -129,7 +129,7 @@ M2C_UNK IzHeap_Free(s32, s32, s32);
 typedef union ScriptValue { u64 value; u32 words[2]; struct { u32 tag; f32 f; } num; } ScriptValue;
 
 /* T_lbl_8043B210: the frame timer (same layout as auto/text_80205688.cpp's T_lbl_8043B210): f0 frame count, f44 seconds per frame */
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 M2C_UNK GnkDelete(void *);
 
@@ -179,7 +179,7 @@ void *GnuKeyFrame_dtor(GnuKeyFrame *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800B4A54(struct { u8 pad[4]; f32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; } *arg0, s32 arg1, s32 arg2, f32 farg0) {
+void GnuKeyFrame_Init(struct { u8 pad[4]; f32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; } *arg0, s32 arg1, s32 arg2, f32 farg0) {
     s32 GnkNewArray(s32);
     M2C_UNK GnkDeleteArray(s32);
 
@@ -243,7 +243,7 @@ s32 GnuKeyFrame_SetKeys(S800B4AC8 *arg0, f32 start, f32 end, f32 a, f32 b, f32 b
 
 f32 GnuKeyFrame_GetFrame(GnuPartsAction *arg0, f32 t) {
 M2C_UNK GnkErrorf(char *,...);
-f32 fn_800B4E48(GnuPartsAction *,T800B4AC8_a_elem *,f32);
+f32 GnuKeyFrame_Bezier(GnuPartsAction *,T800B4AC8_a_elem *,f32);
 
 T800B4AC8_a_elem *base;
 s32 off;
@@ -268,7 +268,7 @@ end=p->f10;
 if(t==end) return base[i].f8;
 if(t>start && t<end) {
 base+=i;
-return fn_800B4E48(arg0,base,(t-base->fC)/(base->f10-base->fC));
+return GnuKeyFrame_Bezier(arg0,base,(t-base->fC)/(base->f10-base->fC));
 }
 if(t<p->fC) {
 if(i>0) return ((T800B4AC8_a_elem *)((u8*)arg0->f8+(i-1)*20))->f8;
@@ -279,8 +279,8 @@ off+=20; ++i;
 return ((T800B4AC8_a_elem *)((u8*)arg0->f8+(count-1)*20))->f8;
 }
 #pragma global_optimizer reset
-f32 fn_800B4E48(GnuPartsAction *arg0, T800B4AC8_a_elem *arg1, f32 farg0);
-f32 fn_800B4E48(GnuPartsAction *arg0, T800B4AC8_a_elem *arg1, f32 farg0) {
+f32 GnuKeyFrame_Bezier(GnuPartsAction *arg0, T800B4AC8_a_elem *arg1, f32 farg0);
+f32 GnuKeyFrame_Bezier(GnuPartsAction *arg0, T800B4AC8_a_elem *arg1, f32 farg0) {
     f32 temp_f4;
     f32 temp_f1;
 
@@ -290,11 +290,11 @@ f32 fn_800B4E48(GnuPartsAction *arg0, T800B4AC8_a_elem *arg1, f32 farg0) {
 
 void *GnuPartsAction_ctor(GnuPartsAction *arg0, s32 arg1) {
     M2C_UNK GnkTask_ctor2(void *, s32);
-    void fn_800B4F3C(GnuPartsAction *);
+    void GnuPartsAction_Clear(GnuPartsAction *);
 
     GnkTask_ctor2(arg0, arg1);
     arg0->f10 = GnuPartsAction_vtbl;
-    fn_800B4F3C(arg0);
+    GnuPartsAction_Clear(arg0);
     arg0->f0 = 0x54434147;
     return arg0;
 }
@@ -302,11 +302,11 @@ void *GnuPartsAction_ctor(GnuPartsAction *arg0, s32 arg1) {
 void *GnuPartsAction_dtor(GnuPartsAction *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void fn_800B4F78();
+    void GnuPartsAction_Release();
 
     if (arg0 != NULL) {
         arg0->f10 = GnuPartsAction_vtbl;
-        fn_800B4F78(arg0, GnuPartsAction_vtbl);
+        GnuPartsAction_Release(arg0, GnuPartsAction_vtbl);
         GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -315,8 +315,8 @@ void *GnuPartsAction_dtor(GnuPartsAction *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800B4F3C(GnuPartsAction *arg0);
-void fn_800B4F3C(GnuPartsAction *arg0) {
+void GnuPartsAction_Clear(GnuPartsAction *arg0);
+void GnuPartsAction_Clear(GnuPartsAction *arg0) {
 
     arg0->f34 = (void *)0;
     arg0->f38 = (T800B5078_var_r30 *)0;
@@ -329,8 +329,8 @@ void fn_800B4F3C(GnuPartsAction *arg0) {
     arg0->f4 = arg0->f4 & 0xFFFF0000;
 }
 
-void fn_800B4F78(GnuPartsAction *arg0);
-void fn_800B4F78(GnuPartsAction *arg0) {
+void GnuPartsAction_Release(GnuPartsAction *arg0);
+void GnuPartsAction_Release(GnuPartsAction *arg0) {
     GnuKeyFrame *e;
 
     while ((e = arg0->f34) != NULL) {
@@ -350,7 +350,7 @@ void fn_800B4F78(GnuPartsAction *arg0) {
     }
 }
 
-void fn_800B5000(GnuPartsAction *arg0, T_fn_800B5000_temp_r3_f0 *arg1) {
+void GnuPartsAction_AddTarget(GnuPartsAction *arg0, T_fn_800B5000_temp_r3_f0 *arg1) {
     void *GnkNew(M2C_UNK);
     T_fn_800B5000_temp_r3 *temp_r3;
 
@@ -361,7 +361,7 @@ void fn_800B5000(GnuPartsAction *arg0, T_fn_800B5000_temp_r3_f0 *arg1) {
     arg0->f38 = (T800B5078_var_r30 *)temp_r3;
 }
 
-void fn_800B5054(GnuPartsAction *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
+void GnuPartsAction_Start(GnuPartsAction *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
     arg0->f40 = farg0;
     arg0->f4 = (s32) ((s32)arg0->f4 | 0x8000);
     arg0->f3C = farg0;
@@ -370,18 +370,18 @@ void fn_800B5054(GnuPartsAction *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2
     arg0->f4C = arg1;
 }
 
-void fn_800B5078(GnuPartsAction *arg0) {
+void GnuPartsAction_UpdateTargets(GnuPartsAction *arg0) {
     M2C_UNK GnkDelete(void *);
-    void fn_800B5124(GnuPartsAction *, TransformB527C *);
-    void *fn_800B64AC(void *, u32);
-    s32 fn_800B7580(void);
+    void GnuPartsAction_ApplyKeys(GnuPartsAction *, TransformB527C *);
+    void *GnuPartsManager_FindParts(void *, u32);
+    s32 GnuPartsManager_Get(void);
     T800B5078_var_r30 *var_r31;
     T800B5078_var_r30 *var_r30;
 
     var_r30 = NULL;
     var_r31 = arg0->f38;
     while (var_r31 != NULL) {
-        if (fn_800B64AC((void *)fn_800B7580(), var_r31->f4) == NULL) {
+        if (GnuPartsManager_FindParts((void *)GnuPartsManager_Get(), var_r31->f4) == NULL) {
             if (var_r30 == NULL) {
                 arg0->f38 = var_r31->f8;
                 GnkDelete(var_r31);
@@ -392,15 +392,15 @@ void fn_800B5078(GnuPartsAction *arg0) {
                 var_r31 = var_r30->f8;
             }
         } else {
-            fn_800B5124(arg0, var_r31->f0);
+            GnuPartsAction_ApplyKeys(arg0, var_r31->f0);
             var_r30 = var_r31;
             var_r31 = var_r31->f8;
         }
     }
 }
 
-void fn_800B5124(GnuPartsAction *arg0, TransformB527C *arg1);
-void fn_800B5124(GnuPartsAction *arg0, TransformB527C *arg1) {
+void GnuPartsAction_ApplyKeys(GnuPartsAction *arg0, TransformB527C *arg1);
+void GnuPartsAction_ApplyKeys(GnuPartsAction *arg0, TransformB527C *arg1) {
     f32 GnuKeyFrame_GetFrame(GnuPartsAction *, f32);
     void GnuPartsAction_ApplyKey(GnuPartsAction *, TransformB527C *, u32, u32, f32);
     GnuPartsAction *node;
@@ -413,7 +413,7 @@ void fn_800B5124(GnuPartsAction *arg0, TransformB527C *arg1) {
     }
 }
 
-s32 fn_800B519C(GnuPartsAction *arg0, s32 arg1, s32 arg2) {
+s32 GnuPartsAction_AddKeyFrame(GnuPartsAction *arg0, s32 arg1, s32 arg2) {
     void *GnkNew(s32);
     T800B5078_var_r30 *temp_r31;
     s32 temp_r0;
@@ -606,7 +606,7 @@ void GnuPartsAction_ApplyKey(GnuPartsAction *arg0, TransformB527C *obj, u32 arg2
 #pragma optimization_level 2
 
 void GnuPartsAction_Phase1Pre(GnuPartsAction *arg0) {
-    void fn_800B5078(GnuPartsAction *);
+    void GnuPartsAction_UpdateTargets(GnuPartsAction *);
     f32 max;
     f32 prior;
     f32 speed;
@@ -615,8 +615,8 @@ void GnuPartsAction_Phase1Pre(GnuPartsAction *arg0) {
     f32 cur;
 
     if (arg0->f4 & 0x8000) {
-        converted = (f32)lbl_8043B210.f0;
-        coef = lbl_8043B210.f44;
+        converted = (f32)gGnkSequenceParam.f0;
+        coef = gGnkSequenceParam.f44;
         speed = arg0->f48;
         prior = arg0->f3C;
         coef = converted * coef;
@@ -633,7 +633,7 @@ void GnuPartsAction_Phase1Pre(GnuPartsAction *arg0) {
                 arg0->f4_2 &= ~0x8000;
             }
         }
-        fn_800B5078(arg0);
+        GnuPartsAction_UpdateTargets(arg0);
     }
 }
 #pragma pop
@@ -703,8 +703,8 @@ ScriptValue outer,inner,element;
 ScriptValue t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30,t31,t32,t33,t34,t35,t36,t37,t38,t39;
 S800B4AC8 *node;
 f32 a,b,c,d,e;
-fn_800B4F78(arg0);
-fn_800B4F3C(arg0);
+GnuPartsAction_Release(arg0);
+GnuPartsAction_Clear(arg0);
 t0.value=IzHslNode_GetChild(arg1,0);
 outer.words[0]=t0.words[0];outer.words[1]=t0.words[1];
 t1.value=IzHslNode_GetValue(&outer);
@@ -762,7 +762,7 @@ t24.value=IzHslNode_GetValue(&inner);
 t25.value=IzHslNode_GetNext(&inner);
 inner.words[0]=t25.words[0];inner.words[1]=t25.words[1];
 t26.value=IzHslNode_GetValue(&inner);
-fn_800B4A54((void *)node,t24.words[1],t26.words[1],a);
+GnuKeyFrame_Init((void *)node,t24.words[1],t26.words[1],a);
 t27.value=IzHslNode_GetChildNamed(&outer,(s32)(lbl_803B9430.s75),0);
 inner.words[0]=t27.words[0];inner.words[1]=t27.words[1];
 while(IzHslNode_GetKind(&inner)!=0xc0){
@@ -795,9 +795,9 @@ outer.words[0]=t39.words[0];outer.words[1]=t39.words[1];
 }
 }
 
-void * fn_800B64AC(void *arg0, u32 arg1);
+void * GnuPartsManager_FindParts(void *arg0, u32 arg1);
 
-s32 fn_800B7580(void);
+s32 GnuPartsManager_Get(void);
 
 u8 GnuMovie_vtbl[];
 

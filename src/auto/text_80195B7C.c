@@ -1,8 +1,8 @@
 /* Functions from 0x80195B7C to 0x80195D74, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/SlgUnitStateBase.h"
-#include "cls/Obj80406808.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgFreeCursorUnit.h"
+#include "cls/SlgUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_fn_80197728_80195B7C: first parameter of fn_80197728 */
 #define S_fn_80197728_80195B7C_MEMBERS \
@@ -29,7 +29,7 @@ M2C_UNK IzTask_Phase1Pre();
 M2C_UNK SlgUnitStateBase_Kill();
 M2C_UNK SlgUnitStateBase_Phase4Pre();
 
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
  static inline void *Manager951B4(s32 offset) { return gSlgMain ? ((void **)gSlgMain)[offset / 4]:0; } 
 
@@ -39,18 +39,18 @@ void SlgUnitStateBase_Phase3Pre();
 
 M2C_UNK IzFree(void *, M2C_UNK);
 
-void fn_801BE378(void *arg0);
+void SlgUnitStateBase_RequestState(void *arg0);
 
 M2C_UNK SlgUnitStateBase_ctor();
 
-extern void fn_800F0240();
-extern void fn_800F02DC();
+extern void SlgMsgNode_OnMessage();
+extern void SlgUnitStateBase_CanChangeState();
 void fn_80195C24(void);
 void fn_80195C28(void);
 void fn_80195C2C(Obj80405AB8 *arg0);
 M2C_UNK fn_80195D00(void *arg0, s32 arg1);
 void fn_80195D6C(s32 arg0);
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -62,8 +62,8 @@ void *lbl_80405AB8[22] = {
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateBase_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &fn_80195C24, 0, 0,
-    &fn_80195D6C, &fn_8019A3D0, &fn_800F0240, &fn_80195C28,
-    &fn_800F02DC, 0
+    &fn_80195D6C, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &fn_80195C28,
+    &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405AB8 size 0x58 */
 
 void *fn_80195B7C(Obj80405AB8 *arg0) {
@@ -99,7 +99,7 @@ void fn_80195C2C(Obj80405AB8 *arg0) {
     M2C_UNK IzTask_Phase1Pre();
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
-    void fn_801BE378(void *arg0);
+    void SlgUnitStateBase_RequestState(void *arg0);
     
     Variant v;
     T_fn_80195C2C_obj *obj;
@@ -127,7 +127,7 @@ void fn_80195C2C(Obj80405AB8 *arg0) {
             }
         }
         if (result == 0) {
-            ((void (*)(void *, s32, s32, s32, s32, f32)) fn_801BE378)(arg0, 2, 0, 0, 0, 0.0f);
+            ((void (*)(void *, s32, s32, s32, s32, f32)) SlgUnitStateBase_RequestState)(arg0, 2, 0, 0, 0, 0.0f);
         }
     }
 }

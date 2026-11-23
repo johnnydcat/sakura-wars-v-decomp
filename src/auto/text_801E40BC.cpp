@@ -1,38 +1,38 @@
 /* Functions from 0x801E40BC to 0x801E4380, a part of text_801E234C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/S801E40BC.h"
-#include "cpp/Obj803DF4E0.hpp"
+#include "cls/AmvMapModel.h"
+#include "cpp/IzBase.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S801E417C: first parameter of fn_801E417C */
+/* S801E417C: first parameter of AmvMapModel_dtor */
 #define S801E417C_MEMBERS \
     Obj80438A40V *f0; \
     Obj80438A40V *f4;
 typedef struct S801E417C { S801E417C_MEMBERS } S801E417C;
 #include "cls/HyBase.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_801E42BC_arg1 T_fn_801E42BC_arg1;
-typedef struct T_fn_801E42BC_hit T_fn_801E42BC_hit;
-#define T_fn_801E42BC_arg1_MEMBERS \
+typedef struct T_AmvMapModel_GetHeight_arg1 T_AmvMapModel_GetHeight_arg1;
+typedef struct T_AmvMapModel_GetHeight_hit T_AmvMapModel_GetHeight_hit;
+#define T_AmvMapModel_GetHeight_arg1_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8;
-struct T_fn_801E42BC_arg1 { T_fn_801E42BC_arg1_MEMBERS };
-#define T_fn_801E42BC_hit_MEMBERS \
+struct T_AmvMapModel_GetHeight_arg1 { T_AmvMapModel_GetHeight_arg1_MEMBERS };
+#define T_AmvMapModel_GetHeight_hit_MEMBERS \
     u8 p0[0x4]; \
     f32 f4; \
     u8 p8[0x20]; \
     s32 f28;
-struct T_fn_801E42BC_hit { T_fn_801E42BC_hit_MEMBERS };
+struct T_AmvMapModel_GetHeight_hit { T_AmvMapModel_GetHeight_hit_MEMBERS };
 
 M2C_UNK GnkDelete(void *);
 
-void *fn_801E40BC(S801E40BC *arg0, s32 arg1) {
+void *AmvMapModel_ctor(AmvMapModel *arg0, s32 arg1) {
     void *GnkNew(s32);
     void OSSleepTicks(u64);
-    void fn_8035F18C(s32);
-    void fn_8035F19C(f32);
+    void HyColl_SetFirstHitOnly(s32);
+    void HyColl_SetMargin(f32);
     void *HyModel_ctor(void *, s32);
     void *HyObject_ctor2(void *, void *);
     void *obj;
@@ -50,12 +50,12 @@ void *fn_801E40BC(S801E40BC *arg0, s32 arg1) {
         obj = HyObject_ctor2(obj, arg0->f0);
     }
     arg0->f4 = (HyObject *)obj;
-    fn_8035F18C(1);
-    fn_8035F19C(9.99999975e-06f);
+    HyColl_SetFirstHitOnly(1);
+    HyColl_SetMargin(9.99999975e-06f);
     return arg0;
 }
 
-void *fn_801E417C(S801E417C *arg0, s32 arg1) {
+void *AmvMapModel_dtor(S801E417C *arg0, s32 arg1) {
     Obj80438A40V *child;
 
     if (arg0 != NULL) {
@@ -80,8 +80,8 @@ void *GnkNew(s32);
 
 /* ---- functions from auto/text_801E4214.c (same original file: merged) ---- */
 
-void fn_801E4214(S801E40BC *arg0) {
-    M2C_UNK fn_8000FB90(s32);
+void AmvMapModel_Draw(AmvMapModel *arg0) {
+    M2C_UNK GnkEnvSelect(s32);
     M2C_UNK GnkEnvPush();
     M2C_UNK GnkEnvPop();
     M2C_UNK HyEnv_PushMatrix(s32);
@@ -95,7 +95,7 @@ void fn_801E4214(S801E40BC *arg0) {
     s32 temp_r3;
 
     GnkEnvPush();
-    fn_8000FB90(1);
+    GnkEnvSelect(1);
     HyEnv_PushMatrix(gHyCurrentEnv);
     temp_r3 = HyEnv_GetMatrix(gHyCurrentEnv);
     v[1] = 0;
@@ -109,19 +109,19 @@ void fn_801E4214(S801E40BC *arg0) {
     GnkEnvPop();
 }
 
-s32 fn_801E4294(S801E40BC *arg0) {
+s32 AmvMapModel_IsReady(AmvMapModel *arg0) {
     if (arg0->f0 != 0 && arg0->f4 != 0) {
         return 1;
     }
     return 0;
 }
 
-s32 fn_801E42BC(s32 *arg0, T_fn_801E42BC_arg1 *arg1) {
-    void *fn_8035F1AC(s32, s32, f32 *, s32 *);
+s32 AmvMapModel_GetHeight(s32 *arg0, T_AmvMapModel_GetHeight_arg1 *arg1) {
+    void *HyColl_QuerySegment(s32, s32, f32 *, s32 *);
 
     s32 out[4];
     f32 ray[8];
-    T_fn_801E42BC_hit *hit;
+    T_AmvMapModel_GetHeight_hit *hit;
     f32 height;
     f32 y;
     f32 x;
@@ -146,7 +146,7 @@ s32 fn_801E42BC(s32 *arg0, T_fn_801E42BC_arg1 *arg1) {
     ray[5] = height;
     ray[6] = z;
     ray[7] = 1.0f;
-    hit = (T_fn_801E42BC_hit *)fn_8035F1AC(*arg0, 0, ray, out);
+    hit = (T_AmvMapModel_GetHeight_hit *)HyColl_QuerySegment(*arg0, 0, ray, out);
     if (hit != NULL) {
         arg1->f4 = hit->f4;
         return hit->f28;
@@ -155,10 +155,10 @@ s32 fn_801E42BC(s32 *arg0, T_fn_801E42BC_arg1 *arg1) {
 }
 
 void fn_801E4364(s32 *arg0, void *arg1) {
-    M2C_UNK fn_8038DAB0(s32, void *, s32);
+    M2C_UNK IzModel_SetNodeFlags(s32, void *, s32);
 
     if (*arg0 != 0) {
-        fn_8038DAB0(*arg0 + 0x40, arg1, 4);
+        IzModel_SetNodeFlags(*arg0 + 0x40, arg1, 4);
     }
 }
 

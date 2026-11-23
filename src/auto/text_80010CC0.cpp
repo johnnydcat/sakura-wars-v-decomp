@@ -21,9 +21,9 @@ typedef struct S80011194 { S80011194_MEMBERS } S80011194;
 
 s32 GnkNew(s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
-s32 fn_800160C8(void);
+s32 GnkGetSequenceId(void);
 
 struct DelObj10 {
     u8 pad[0x10];
@@ -76,18 +76,18 @@ s32 GnkMemMapGetSize(u32 arg0);
 s32 GnkMemMapGetAddr(u32 arg0);
 
 void GnkSetFrameInterval(u32 arg0) {
-    extern T_lbl_8043B210 lbl_8043B210;
-    M2C_UNK fn_803730B8(u32, void *);
+    extern T_lbl_8043B210 gGnkSequenceParam;
+    M2C_UNK HySystem_SetFrameInterval(u32, void *);
 
-    lbl_8043B210.f0 = arg0;
-    lbl_8043B210.f40 = 60.0f / (f32) arg0;
-    fn_803730B8(arg0, &lbl_8043B210);
+    gGnkSequenceParam.f0 = arg0;
+    gGnkSequenceParam.f40 = 60.0f / (f32) arg0;
+    HySystem_SetFrameInterval(arg0, &gGnkSequenceParam);
 }
 
 M2C_UNK *fn_80010D10(void) {
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
 
-    return (M2C_UNK *)lbl_8043B210.f0;
+    return (M2C_UNK *)gGnkSequenceParam.f0;
 }
 
 s32 GnkMainHeapInit(s32 arg0) {
@@ -197,7 +197,7 @@ s32 GnkEffectHeapCreate(s32 arg0);
 
 s32 GnkGetSystemParam(void);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 s32 IzHeap_Alloc(s32, s32, s32);
 

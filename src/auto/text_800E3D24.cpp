@@ -2,14 +2,14 @@
 #include "common.h"
 #include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
-#include "cls/Obj803ED438.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cls/SysTaskBase.h"
+#include "cpp/GnkTask.hpp"
 typedef struct StrPool_803BAA1C { char s0[9]; char s9[12]; char s15[14]; char s23[6]; char s29[15]; char s38[12]; } StrPool_803BAA1C;
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803F72C0_fC0: object behind fn_800E4204:file (inferred from its accesses, s51) */
+/* Obj803F72C0_fC0: object behind LdCatalog_Phase2Pre:file (inferred from its accesses, s51) */
 #define Obj803F72C0_fC0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -17,43 +17,43 @@ extern "C" {
     u32 *f48; \
     s32 f4C;
 typedef struct Obj803F72C0_fC0 { Obj803F72C0_fC0_MEMBERS } Obj803F72C0_fC0;
-/* T800E4A6C_arg0: object behind fn_800E4A6C:arg0 (inferred from its accesses, s51) */
-#define T800E4A6C_arg0_MEMBERS \
+/* T_LdCatalog_StateMain_arg0: object behind LdCatalog_StateMain:arg0 (inferred from its accesses, s51) */
+#define T_LdCatalog_StateMain_arg0_MEMBERS \
     u8 p0[0x58]; \
     u32 f58; \
     u8 p5C[0x1C0]; \
     struct Obj803F72C0_f21C *f21C;
-typedef struct T800E4A6C_arg0 { T800E4A6C_arg0_MEMBERS } T800E4A6C_arg0;
+typedef struct T_LdCatalog_StateMain_arg0 { T_LdCatalog_StateMain_arg0_MEMBERS } T_LdCatalog_StateMain_arg0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803F72C0_f21C Obj803F72C0_f21C;
-typedef struct T_fn_800E4204_map T_fn_800E4204_map;
-typedef struct T_fn_800E4204_atlas T_fn_800E4204_atlas;
-typedef struct T_fn_800E4A6C_value T_fn_800E4A6C_value;
+typedef struct T_LdCatalog_Phase2Pre_map T_LdCatalog_Phase2Pre_map;
+typedef struct T_LdCatalog_Phase2Pre_atlas T_LdCatalog_Phase2Pre_atlas;
+typedef struct T_LdCatalog_StateMain_value T_LdCatalog_StateMain_value;
 #define Obj803F72C0_f21C_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
     s32 f8;
 struct Obj803F72C0_f21C { Obj803F72C0_f21C_MEMBERS };
-#define T_fn_800E4204_map_MEMBERS \
+#define T_LdCatalog_Phase2Pre_map_MEMBERS \
     u8 p0[0x8]; \
     u32 f8;
-struct T_fn_800E4204_map { T_fn_800E4204_map_MEMBERS };
-#define T_fn_800E4204_atlas_MEMBERS \
+struct T_LdCatalog_Phase2Pre_map { T_LdCatalog_Phase2Pre_map_MEMBERS };
+#define T_LdCatalog_Phase2Pre_atlas_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u32 f8;
-struct T_fn_800E4204_atlas { T_fn_800E4204_atlas_MEMBERS };
-#define T_fn_800E4A6C_value_MEMBERS \
+struct T_LdCatalog_Phase2Pre_atlas { T_LdCatalog_Phase2Pre_atlas_MEMBERS };
+#define T_LdCatalog_StateMain_value_MEMBERS \
     u8 p0[0x3C]; \
     u32 f3C; \
     s32 f40;
-struct T_fn_800E4A6C_value { T_fn_800E4A6C_value_MEMBERS };
+struct T_LdCatalog_StateMain_value { T_LdCatalog_StateMain_value_MEMBERS };
 extern const u8 lbl_803BA9F8[];
 extern const s32 lbl_803BAA10[];
 extern const StrPool_803BAA1C lbl_803BAA1C;
-extern void *lbl_803F72C0[];
+extern void *LdCatalog_vtbl[];
 
-static inline void MenuClearFlags63AC(Obj803F72C0 *p,u32 mask) { p->f4&=~mask; }
+static inline void MenuClearFlags63AC(LdCatalog *p,u32 mask) { p->f4&=~mask; }
 
 void IzFree(void *, s32);
 
@@ -63,7 +63,7 @@ extern s32 lbl_8044AE00[4];
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 M2C_UNK GnkDeleteArray(s32);
 void *GnkTask_New(s32);
@@ -87,7 +87,7 @@ static inline void MotionCall06(VMotion *p, s32 a) { p->v06(a); }
 M2C_UNK IzMtx_Identity();
 
 
-M2C_UNK fn_800179FC(s32, void *, ...);
+M2C_UNK GnkTagErrorf(s32, void *, ...);
 M2C_UNK MrsUnit_dtor(void *, s32);
 
 M2C_UNK fn_8001B480(s32, s32, s32, s32);
@@ -102,13 +102,13 @@ M2C_UNK __destroy_arr(void *, void *, s32, s32);
 
 extern Obj803ED438_Ptmf SysOption_State1_pmf;
 
-s32 fn_800E49F4(Obj803F72C0 *arg0, s32 arg1, s32 arg2);
+s32 LdCatalog_IsItemLocked(LdCatalog *arg0, s32 arg1, s32 arg2);
 
 typedef struct V_call_8001B480_arg0__f98 {
     u8 p0[0x120];
     s32 f120;
 } V_call_8001B480_arg0__f98;
-static inline void call_8001B480(Obj803F72C0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+static inline void call_8001B480(LdCatalog *arg0, s32 arg1, s32 arg2, s32 arg3) {
     V_call_8001B480_arg0__f98 *self = (V_call_8001B480_arg0__f98 *)arg0->f98;
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
     s32 temp_r3 = self->f120;
@@ -122,9 +122,9 @@ M2C_UNK IzMemCopy(s32,s32,s32);
 
 M2C_UNK IzString_Format(void *, ...);
 
-void * fn_800A8C9C(u32 *arg0, u32 arg1);
+void * GnuChunk_Find(u32 *arg0, u32 arg1);
 
-void * fn_800A8D38(u32 *arg0, u32 arg1, s32 arg2, s32 arg3);
+void * GnuChunk_FindNth(u32 *arg0, u32 arg1, s32 arg2, s32 arg3);
 
 void OSSleepTicks(u64);
 s32 HyTexture_IsReady(void *);
@@ -138,12 +138,12 @@ void * GnuEffectFile_ctor(void *arg0, s32 arg1, u32 *arg2, u32 *arg3);
 
 void * GnuEffectParts_Create(void *arg0, s32 arg1, s32 arg2);
 
-M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 fn_800AEDE4(void *arg0, s32 arg1);
+M2C_UNK GnuEnvChange_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 GnuEnvChange_dtor(void *arg0, s32 arg1);
 
 void * GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 M2C_UNK HyEnv_GetMatrix(void *);
 
@@ -151,13 +151,13 @@ M2C_UNK GnuTextBuf_ctor(void *arg0, s32 arg1, s32 arg2);
 
 void GnuTextBuf_Clear(void *arg0);
 
-M2C_UNK fn_800BA014(void *arg0);
+M2C_UNK GnuTextBuf_Draw(void *arg0);
 
 M2C_UNK GnuTextBuf_Print(void *arg0, void *arg1);
 
 s32 GnuTextBuf_SetText(s32 a0,s32 a1,s32 index);
 
-M2C_UNK fn_800BC65C(s32 arg0, s32 arg1, s32 arg2);
+M2C_UNK GnuTextGtpaPrint(s32 arg0, s32 arg1, s32 arg2);
 
 extern u8 GnuMovie_vtbl[];
 
@@ -185,12 +185,12 @@ s32 SysCaution_GetResult(void *arg0);
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void *fn_800E3D24(Obj803F72C0 *arg0, void *arg1, const char *arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11) {
+void *LdCatalog_ctor(LdCatalog *arg0, void *arg1, const char *arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11) {
     M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
     M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     s32 GnkNewArray(s32);
     M2C_UNK IzMemCopy(s32, s32, s32);
-    void fn_800E3FA8(void *);
+    void LdCatalog_TextBufCtor(void *);
     void *GnkTask_New(s32);
 
     typedef struct { s32 a, b, c; } T3;
@@ -203,8 +203,8 @@ void *fn_800E3D24(Obj803F72C0 *arg0, void *arg1, const char *arg2, s32 arg3, voi
     Obj803F72C0_fC0 *p;
 
     LdViewerBase_ctor((void *)arg0, (long)arg1);
-    arg0->f10 = lbl_803F72C0;
-    __construct_array(arg0->fCC, fn_800E3FA8, GnuTextBuf_dtor, 0xA0, 2);
+    arg0->f10 = LdCatalog_vtbl;
+    __construct_array(arg0->fCC, LdCatalog_TextBufCtor, GnuTextBuf_dtor, 0xA0, 2);
     arg0->f94 = 0;
     arg0->f98 = 0;
     arg0->f9C = 0;
@@ -276,23 +276,23 @@ void *fn_800E3D24(Obj803F72C0 *arg0, void *arg1, const char *arg2, s32 arg3, voi
     return arg0;
 }
 #pragma global_optimizer reset
-void fn_800E3FA8(void *arg0);
+void LdCatalog_TextBufCtor(void *arg0);
 
-void fn_800E3FA8(void *arg0) {
+void LdCatalog_TextBufCtor(void *arg0) {
     M2C_UNK GnuTextBuf_ctor(void *, s32, s32);
 
     GnuTextBuf_ctor(arg0, 1, 1);
 }
 
-void *fn_800E3FB4(Obj803F72C0 *arg0, s32 arg1) {
+void *LdCatalog_dtor(LdCatalog *arg0, s32 arg1) {
     M2C_UNK MrsUnit_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
-    void fn_800E4040(Obj803F72C0 *);
+    void LdCatalog_Release(LdCatalog *);
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803F72C0;
-        fn_800E4040(arg0);
+        arg0->f10 = LdCatalog_vtbl;
+        LdCatalog_Release(arg0);
         __destroy_arr(arg0->fCC, GnuTextBuf_dtor, 0xA0, 2);
         if (arg0 != NULL) {
             MrsUnit_dtor(arg0, 0);
@@ -304,7 +304,7 @@ void *fn_800E3FB4(Obj803F72C0 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800E4040(Obj803F72C0 *arg0) {
+void LdCatalog_Release(LdCatalog *arg0) {
     Obj803DFE00V *p;
     s32 i, j;
     if (arg0->f98) {
@@ -351,20 +351,20 @@ void fn_800E4040(Obj803F72C0 *arg0) {
     if (p) { p->m800074F8(); arg0->f220 = 0; }
 }
 
-void fn_800E4204(Obj803F72C0 *arg0)
+void LdCatalog_Phase2Pre(LdCatalog *arg0)
 {
   s32 GnkMainHeapAlloc(s32, s32);
   void *GnkNew(s32);
   s32 *new_var;
   void *HyTexture_ctor(void *, s32, s32);
-  void fn_800E4040(Obj803F72C0 *);
+  void LdCatalog_Release(LdCatalog *);
 
   u32 hi;
   s32 off;
   s32 row;
   u8 *chunks;
   s32 i;
-  T_fn_800E4204_atlas *atlas;
+  T_LdCatalog_Phase2Pre_atlas *atlas;
   s32 col;
   Obj803F72C0_fC0 *file;
   void *p;
@@ -386,25 +386,25 @@ void fn_800E4204(Obj803F72C0 *arg0)
   }
   if ((flags & 0x40000000) || (!(flags & 0x20000000)))
   {
-    fn_800179FC((s32) arg0, (void *) lbl_803BAA1C.s0);
+    GnkTagErrorf((s32) arg0, (void *) lbl_803BAA1C.s0);
     goto error;
   }
   new_var = &slot;
   {
     void *data;
     void *rs;
-    T_fn_800E4204_map *map;
+    T_LdCatalog_Phase2Pre_map *map;
     hi = 0x41420000;
-    data = ((void *(*)(u32 *, u32, s32)) fn_800A8C9C)(file->f48, hi + 0x4441, file->f4C);
+    data = ((void *(*)(u32 *, u32, s32)) GnuChunk_Find)(file->f48, hi + 0x4441, file->f4C);
     file = arg0->fC0;
-    rs = ((void *(*)(u32 *, u32, s32)) fn_800A8C9C)(file->f48, hi + 0x5253, file->f4C);
+    rs = ((void *(*)(u32 *, u32, s32)) GnuChunk_Find)(file->f48, hi + 0x5253, file->f4C);
     file = arg0->fC0;
-    map = (T_fn_800E4204_map *)((void *(*)(u32 *, u32, s32)) fn_800A8C9C)(file->f48, 0x4c54484d, file->f4C);
+    map = (T_LdCatalog_Phase2Pre_map *)((void *(*)(u32 *, u32, s32)) GnuChunk_Find)(file->f48, 0x4c54484d, file->f4C);
     file = arg0->fC0;
-    atlas = (T_fn_800E4204_atlas *)((void *(*)(u32 *, u32, s32)) fn_800A8C9C)(file->f48, 0x47545041, file->f4C);
+    atlas = (T_LdCatalog_Phase2Pre_atlas *)((void *(*)(u32 *, u32, s32)) GnuChunk_Find)(file->f48, 0x47545041, file->f4C);
     if (((!data) || (!rs)) || (!map))
     {
-      fn_800179FC((s32) arg0, (void *) (lbl_803BAA1C.s9));
+      GnkTagErrorf((s32) arg0, (void *) (lbl_803BAA1C.s9));
       goto error;
     }
     p = GnkTask_New(0x164);
@@ -458,7 +458,7 @@ void fn_800E4204(Obj803F72C0 *arg0)
     {
       {
         void *tex;
-        tex = fn_800A8D38((u32 *) chunks, 0x48544558, id, 0);
+        tex = GnuChunk_FindNth((u32 *) chunks, 0x48544558, id, 0);
         p = GnkNew(0x48);
         if (p)
         {
@@ -488,7 +488,7 @@ void fn_800E4204(Obj803F72C0 *arg0)
     arg0->fC8 = (s32)p;
     if (p == 0U)
     {
-      fn_800179FC((s32) arg0, (void *) (lbl_803BAA1C.s15));
+      GnkTagErrorf((s32) arg0, (void *) (lbl_803BAA1C.s15));
       goto error;
     }
     IzMemCopy((s32) p, (s32) atlas, size);
@@ -504,37 +504,37 @@ void fn_800E4204(Obj803F72C0 *arg0)
   error:
   arg0->f4 |= 0x40000000;
 
-  fn_800E4040(arg0);
+  LdCatalog_Release(arg0);
   arg0->f18 |= 0x0ef08000;
 }
 
-void fn_800E4550(Obj803F72C0 *arg0) {
-    M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
-    M2C_UNK fn_800AEDE4(void *, s32);
-    M2C_UNK fn_800BA014(void *);
+void LdCatalog_Phase3Pre(LdCatalog *arg0) {
+    M2C_UNK GnuEnvChange_ctor(void *, s32, s32, s32, s32);
+    M2C_UNK GnuEnvChange_dtor(void *, s32);
+    M2C_UNK GnuTextBuf_Draw(void *);
     M2C_UNK HyEnv_GetMatrix(void *);
     M2C_UNK IzMtx_Identity();
     extern void *gHyCurrentEnv;
     u8 sp8[0x20];
 
-    fn_800AED0C(sp8, 3, 0x64, 1, 1);
+    GnuEnvChange_ctor(sp8, 3, 0x64, 1, 1);
     HyEnv_GetMatrix(gHyCurrentEnv);
     IzMtx_Identity();
     if (arg0->f4 & 0x4000) {
-        fn_800BA014(&arg0->fCC[0]);
+        GnuTextBuf_Draw(&arg0->fCC[0]);
     }
     if (arg0->f4 & 0x2000) {
-        fn_800BA014(&arg0->fCC[1]);
+        GnuTextBuf_Draw(&arg0->fCC[1]);
     }
-    fn_800AEDE4(sp8, -1);
+    GnuEnvChange_dtor(sp8, -1);
 }
 
-typedef struct V_fn_800E45D0_arg0__f94 {
+typedef struct V_LdCatalog_SetPageThumbnails_arg0__f94 {
     u8 p0[0x4];
     u32 f4;
     u8 p8[0x2C];
     s32 f34;
-} V_fn_800E45D0_arg0__f94;
+} V_LdCatalog_SetPageThumbnails_arg0__f94;
 typedef struct Obj803F72C0_f98 {
     u8 p0[0xE8];
     s32 fE8;
@@ -543,10 +543,10 @@ typedef struct Obj803F72C0_f98 {
     u8 pF4[0x2C];
     VMotion *f120;
 } Obj803F72C0_f98;
-void fn_800E45D0(Obj803F72C0 *arg0, s32 arg1) {
+void LdCatalog_SetPageThumbnails(LdCatalog *arg0, s32 arg1) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
-    M2C_UNK fn_8001FFA0(s32, s32, s32, s32, s32, s32);
-    s32 fn_800E49F4(Obj803F72C0 *arg0, s32 arg1, s32 arg2);
+    M2C_UNK AbkData_SetResource(s32, s32, s32, s32, s32, s32);
+    s32 LdCatalog_IsItemLocked(LdCatalog *arg0, s32 arg1, s32 arg2);
 
     s32 res;
     const s32 *table;
@@ -558,7 +558,7 @@ void fn_800E45D0(Obj803F72C0 *arg0, s32 arg1) {
     s32 entry;
     s32 index;
     VMotion *obj;
-    V_fn_800E45D0_arg0__f94 *f94p = (V_fn_800E45D0_arg0__f94 *)arg0->f94;
+    V_LdCatalog_SetPageThumbnails_arg0__f94 *f94p = (V_LdCatalog_SetPageThumbnails_arg0__f94 *)arg0->f94;
 
     if (f94p->f4 & 0x20000000) {
         res = f94p->f34;
@@ -579,12 +579,12 @@ void fn_800E45D0(Obj803F72C0 *arg0, s32 arg1) {
             index = j + nine;
             entry = *(s32 *)(((u8 *)arg0->fBC) + rowoff + column);
             if (entry != 0) {
-                fn_8001FFA0(res, entry, 0x48544558, index, 0, 0);
+                AbkData_SetResource(res, entry, 0x48544558, index, 0, 0);
                 obj = ((arg0->f98)->f120);
                 if (obj != NULL) {
                     MotionCall03(obj, id, 1);
                 }
-                if (fn_800E49F4(arg0, row, j)) {
+                if (LdCatalog_IsItemLocked(arg0, row, j)) {
                     obj = ((arg0->f98)->f120);
                     if (obj != NULL) {
                         fn_8001B480((s32)obj, id, 0, 3);
@@ -605,8 +605,8 @@ void fn_800E45D0(Obj803F72C0 *arg0, s32 arg1) {
     }
 }
 
-void fn_800E476C(Obj803F72C0 *arg0) {
-    M2C_UNK fn_800BC65C(s32, s32, s32);
+void LdCatalog_SetCaption(LdCatalog *arg0) {
+    M2C_UNK GnuTextGtpaPrint(s32, s32, s32);
     void GnuTextBuf_Clear(void *arg0);
     s32 count;
     s32 v;
@@ -615,14 +615,14 @@ void fn_800E476C(Obj803F72C0 *arg0) {
     if (count != 0) {
         v = arg0->fAC_p[arg0->fA0 + arg0->f9C * 9].f4;
         if (v >= 0) {
-            fn_800BC65C((s32)&arg0->fCC[0], count, v);
+            GnuTextGtpaPrint((s32)&arg0->fCC[0], count, v);
         } else {
             ((void (*)(s32, s32, s32))GnuTextBuf_Clear)((s32)&arg0->fCC[0], count, v);
         }
     }
 }
 
-void fn_800E47B8(Obj803F72C0 *arg0) {
+void LdCatalog_SetPageText(LdCatalog *arg0) {
     M2C_UNK IzString_Format(void *, ...);
     M2C_UNK IzString_ToZenkaku(void *);
     void GnuTextBuf_Clear(void *arg0);
@@ -657,7 +657,7 @@ void fn_800E47B8(Obj803F72C0 *arg0) {
     }
 }
 
-void fn_800E486C(Obj803F72C0 *arg0) {
+void LdCatalog_SetPageMarker(LdCatalog *arg0) {
     VMotion *temp_r3;
 
     if (arg0->fB4 != 0) {
@@ -669,27 +669,27 @@ void fn_800E486C(Obj803F72C0 *arg0) {
     }
 }
 
-void fn_800E48F4(Obj803F72C0 *arg0, s32 arg1, s32 arg2) {
+void LdCatalog_SelectItem(LdCatalog *arg0, s32 arg1, s32 arg2) {
     call_8001B480(arg0, 1, 0, arg2 + 1);
-    if (fn_800E49F4(arg0, arg1, arg2) == 0) {
+    if (LdCatalog_IsItemLocked(arg0, arg1, arg2) == 0) {
         call_8001B480(arg0, arg0->f20C + arg2, 0, 1);
     }
 }
 
-void fn_800E4990(Obj803F72C0 *arg0, s32 arg1, s32 arg2) {
-    if (fn_800E49F4(arg0, arg1, arg2) == 0) {
+void LdCatalog_DeselectItem(LdCatalog *arg0, s32 arg1, s32 arg2) {
+    if (LdCatalog_IsItemLocked(arg0, arg1, arg2) == 0) {
         call_8001B480(arg0, arg0->f20C + arg2, 0, 2);
     }
 }
 
-s32 fn_800E49F4(Obj803F72C0 *arg0, s32 arg1, s32 arg2) {
+s32 LdCatalog_IsItemLocked(LdCatalog *arg0, s32 arg1, s32 arg2) {
     if (arg0->f4 & 0x1000) {
         return (arg0->fAC_p[arg2 + (arg1 * 9)].f8 - 2) == 0;
     }
     return 0;
 }
 
-void fn_800E4A34(Obj803F72C0 *arg0) {
+void LdCatalog_StateLoad(LdCatalog *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
@@ -700,20 +700,20 @@ void fn_800E4A34(Obj803F72C0 *arg0) {
 }
 
 #pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_800E4A6C(Obj803F72C0 *arg0) {
-    volatile Obj803F72C0 *varg0 = arg0;
+void LdCatalog_StateMain(LdCatalog *arg0) {
+    volatile LdCatalog *varg0 = arg0;
 
-void fn_800E486C(Obj803F72C0 *);void fn_800E476C(Obj803F72C0 *);void fn_800E47B8(Obj803F72C0 *);
+void LdCatalog_SetPageMarker(LdCatalog *);void LdCatalog_SetCaption(LdCatalog *);void LdCatalog_SetPageText(LdCatalog *);
 Obj803ECB10 *p;
-s32 i, busy, old, result0, result1; T_fn_800E4A6C_value *value;
+s32 i, busy, old, result0, result1; T_LdCatalog_StateMain_value *value;
 s32 idx;
 
 void *GnkTask_New(s32);
-s32 fn_80092B34(u64);s32 fn_80092B6C(s32,s32);
+s32 MrsPad_IsHold(u64);s32 MrsPad_IsTrigger(s32,s32);
 M2C_UNK GnuWipeManager_StartOut(void*);s32 GnuWipeManager_IsBusy(void*);void GnuWipeManager_SetVisible(void*,s32);
 M2C_UNK SysCaution_ReqCmdClose(s32);
 void MrsUnit_SetResult(void*,s32*);
-    T800E4A6C_arg0 *obj = (T800E4A6C_arg0 *)arg0;
+    T_LdCatalog_StateMain_arg0 *obj = (T_LdCatalog_StateMain_arg0 *)arg0;
 
 if(!(varg0->f4&0x8000))return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 switch(obj->f58){
@@ -727,8 +727,8 @@ p->fE4=3;
 arg0->f98->fE8=0;
 arg0->f98->fF0|=0x2000;
 arg0->f98->fF0|=0x1000;
-fn_800E45D0(arg0,arg0->f9C);
-fn_800E48F4(arg0,arg0->f9C,arg0->fA0);
+LdCatalog_SetPageThumbnails(arg0,arg0->f9C);
+LdCatalog_SelectItem(arg0,arg0->f9C,arg0->fA0);
 if(arg0->fC8){
 GnuTextBuf_SetText((s32)&arg0->fCC[0],arg0->fC8,0);
 GnuTextBuf_SetText((s32)&arg0->fCC[1],arg0->fC8,0);
@@ -736,19 +736,19 @@ arg0->fCC[1].f24=442.0f;
 arg0->fCC[1].f28=432.0f;
 arg0->fCC[1].f2C=60.0f;
 arg0->fCC[1].f30=20.0f;
-fn_800E486C(arg0);fn_800E476C(arg0);fn_800E47B8(arg0);
+LdCatalog_SetPageMarker(arg0);LdCatalog_SetCaption(arg0);LdCatalog_SetPageText(arg0);
 }
 arg0->fA4=0.0f;arg0->f58++;break;
 
 case 1:
-arg0->fA4+=((f32)lbl_8043B210.f0*lbl_8043B210.f44);
+arg0->fA4+=((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);
 if(!(arg0->fA4<20.0f)){GnuWipeManager_StartOut((void*)GnuWipeManager_Get());arg0->f58++;}break;
 case 2:
 if(GnuWipeManager_IsBusy((void*)GnuWipeManager_Get()))break;
 if(arg0->f34<2 || arg0->f3C<0)goto ready;
 case 5:
 arg0->f58=5;
-for(i=0;i<4;i++){value=(T_fn_800E4A6C_value *)lbl_8044AE00[i];if(value && value->f3C==1 && value->f40==0){busy=1;goto checked;}}
+for(i=0;i<4;i++){value=(T_LdCatalog_StateMain_value *)lbl_8044AE00[i];if(value && value->f3C==1 && value->f40==0){busy=1;goto checked;}}
 busy=0;
 checked: if(busy)break;
 if(arg0->f220){((Obj803DFE00V *)arg0->f220)->m800074F8();arg0->f220=0;}
@@ -765,29 +765,29 @@ if(p){((Obj803DFE00V *)p)->m800074F8();arg0->f220=0;}
 case 10:case 26:case 31:
 ready: arg0->f58=10;arg0->f4|=0x6000;
 if(arg0->fA8>9){
-if(fn_80092B34(0x80400)){SysRequestAdvSE(6,0,0);goto prevpage;}
-if(fn_80092B34(0x40800)){SysRequestAdvSE(6,0,0);goto nextpage;}
+if(MrsPad_IsHold(0x80400)){SysRequestAdvSE(6,0,0);goto prevpage;}
+if(MrsPad_IsHold(0x40800)){SysRequestAdvSE(6,0,0);goto nextpage;}
 }
 if(arg0->fA8>1){
-if(fn_80092B34(0x10000000)){SysRequestAdvSE(8,0,0);goto up;}
-if(fn_80092B34(0x20000000)){SysRequestAdvSE(8,0,0);goto down;}
-if(fn_80092B34(0x80000000)){SysRequestAdvSE(8,0,0);goto next;}
-if(fn_80092B34(0x40000000)){SysRequestAdvSE(8,0,0);goto prev;}
+if(MrsPad_IsHold(0x10000000)){SysRequestAdvSE(8,0,0);goto up;}
+if(MrsPad_IsHold(0x20000000)){SysRequestAdvSE(8,0,0);goto down;}
+if(MrsPad_IsHold(0x80000000)){SysRequestAdvSE(8,0,0);goto next;}
+if(MrsPad_IsHold(0x40000000)){SysRequestAdvSE(8,0,0);goto prev;}
 }
-if(fn_80092B6C(0,0x100010)){
+if(MrsPad_IsTrigger(0,0x100010)){
 if(arg0->fAC_p[arg0->fA0+arg0->f9C*9].f8!=0)SysRequestAdvSE(3,0,0);
 else{SysRequestAdvSE(1,0,0);goto accept;}
 }
-if(fn_80092B6C(0,0x200020)){SysRequestAdvSE(2,0,0);goto cancel;}break;
+if(MrsPad_IsTrigger(0,0x200020)){SysRequestAdvSE(2,0,0);goto cancel;}break;
 case 15:prevpage:
-arg0->f58=15;fn_800E4990(arg0,arg0->f9C,arg0->fA0);fn_800E45D0(arg0,arg0->f9C);
+arg0->f58=15;LdCatalog_DeselectItem(arg0,arg0->f9C,arg0->fA0);LdCatalog_SetPageThumbnails(arg0,arg0->f9C);
 if(--arg0->f9C<0)arg0->f9C=arg0->fB8-1;
 while(!((arg0->fA0+arg0->f9C*9)<arg0->fA8 && arg0->fAC_p[arg0->fA0+arg0->f9C*9].f8!=3))--arg0->fA0;
 if(arg0->f98->f120)arg0->f98->f120->v03(12,1);
 if(arg0->f98->f120)fn_8001B480((s32)arg0->f98->f120,12,0,0);
 goto slideprev;
 case 20:nextpage:
-arg0->f58=20;fn_800E4990(arg0,arg0->f9C,arg0->fA0);fn_800E45D0(arg0,arg0->f9C);
+arg0->f58=20;LdCatalog_DeselectItem(arg0,arg0->f9C,arg0->fA0);LdCatalog_SetPageThumbnails(arg0,arg0->f9C);
 if(++arg0->f9C>=arg0->fB8)arg0->f9C=0;
 while(!((arg0->fA0+arg0->f9C*9)<arg0->fA8 && arg0->fAC_p[arg0->fA0+arg0->f9C*9].f8!=3))--arg0->fA0;
 if(arg0->f98->f120)arg0->f98->f120->v03(11,1);
@@ -796,51 +796,51 @@ goto slidenext;
 case 25:up:
 arg0->f58=25;old=arg0->fA0;
 do{arg0->fA0-=3;if(arg0->fA0<0)arg0->fA0+=9;}while(!((idx=arg0->fA0+arg0->f9C*9)<arg0->fA8 && arg0->fAC_p[idx].f8!=3));
-if(arg0->fA0!=old){fn_800E4990(arg0,arg0->f9C,old);goto move;}
+if(arg0->fA0!=old){LdCatalog_DeselectItem(arg0,arg0->f9C,old);goto move;}
 arg0->f58++;break;
 case 30:down:
 arg0->f58=30;old=arg0->fA0;
 do{arg0->fA0+=3;if(arg0->fA0>=9)arg0->fA0-=9;}while(!((idx=arg0->fA0+arg0->f9C*9)<arg0->fA8 && arg0->fAC_p[idx].f8!=3));
-if(arg0->fA0!=old){fn_800E4990(arg0,arg0->f9C,old);goto move;}
+if(arg0->fA0!=old){LdCatalog_DeselectItem(arg0,arg0->f9C,old);goto move;}
 arg0->f58++;break;
 case 35:next:
-old=arg0->f9C;arg0->f58=35;fn_800E4990(arg0,old,arg0->fA0);
+old=arg0->f9C;arg0->f58=35;LdCatalog_DeselectItem(arg0,old,arg0->fA0);
 do{if(++arg0->fA0>=9){arg0->fA0-=9;arg0->f9C++;if(arg0->f9C>=arg0->fB8)arg0->f9C-=arg0->fB8;}}while(!((arg0->fA0+arg0->f9C*9)<arg0->fA8 && arg0->fAC_p[arg0->fA0+arg0->f9C*9].f8!=3));
-if(old!=arg0->f9C){fn_800E45D0(arg0,old);goto slidenext;}goto move;
+if(old!=arg0->f9C){LdCatalog_SetPageThumbnails(arg0,old);goto slidenext;}goto move;
 case 40:prev:
-old=arg0->f9C;arg0->f58=40;fn_800E4990(arg0,old,arg0->fA0);
+old=arg0->f9C;arg0->f58=40;LdCatalog_DeselectItem(arg0,old,arg0->fA0);
 do{if(--arg0->fA0<0){arg0->fA0+=9;if(--arg0->f9C<0)arg0->f9C+=arg0->fB8;}}while(!((arg0->fA0+arg0->f9C*9)<arg0->fA8 && arg0->fAC_p[arg0->fA0+arg0->f9C*9].f8!=3));
-if(old!=arg0->f9C){fn_800E45D0(arg0,old);goto slideprev;}goto move;
+if(old!=arg0->f9C){LdCatalog_SetPageThumbnails(arg0,old);goto slideprev;}goto move;
 case 45:slidenext:
 arg0->f58=45;arg0->f4&=~0x6000;
 arg0->f20C=obj->f21C->f8;
 if(arg0->fB4 && arg0->f98->f120)arg0->f98->f120->v06(14);
 if(arg0->f98->f120)fn_8001B480((s32)arg0->f98->f120,0,0,2);
-fn_800E48F4(arg0,arg0->f9C,arg0->fA0);arg0->fA4=20.0f;arg0->f58++;break;
+LdCatalog_SelectItem(arg0,arg0->f9C,arg0->fA0);arg0->fA4=20.0f;arg0->f58++;break;
 case 46:
-arg0->fA4-=((f32)lbl_8043B210.f0*lbl_8043B210.f44);
+arg0->fA4-=((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);
 if(arg0->fA4>0.0f)break;
-fn_800E486C(arg0);fn_800E476C(arg0);fn_800E47B8(arg0);goto ready;
+LdCatalog_SetPageMarker(arg0);LdCatalog_SetCaption(arg0);LdCatalog_SetPageText(arg0);goto ready;
 case 50:slideprev:
 arg0->f58=50;arg0->f4&=~0x6000;
 arg0->f20C=obj->f21C->f4;
 if(arg0->fB4 && arg0->f98->f120)arg0->f98->f120->v06(14);
 if(arg0->f98->f120)fn_8001B480((s32)arg0->f98->f120,0,0,1);
-fn_800E48F4(arg0,arg0->f9C,arg0->fA0);arg0->fA4=20.0f;arg0->f58++;break;
+LdCatalog_SelectItem(arg0,arg0->f9C,arg0->fA0);arg0->fA4=20.0f;arg0->f58++;break;
 case 51:
-arg0->fA4-=((f32)lbl_8043B210.f0*lbl_8043B210.f44);
+arg0->fA4-=((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);
 if(arg0->fA4>0.0f)break;
-fn_800E486C(arg0);fn_800E476C(arg0);fn_800E47B8(arg0);goto ready;
+LdCatalog_SetPageMarker(arg0);LdCatalog_SetCaption(arg0);LdCatalog_SetPageText(arg0);goto ready;
 case 55:move:
-arg0->f58=55;arg0->f4&=~0x4000;fn_800E48F4(arg0,arg0->f9C,arg0->fA0);arg0->fA4=12.0f;arg0->f58++;break;
+arg0->f58=55;arg0->f4&=~0x4000;LdCatalog_SelectItem(arg0,arg0->f9C,arg0->fA0);arg0->fA4=12.0f;arg0->f58++;break;
 case 56:
-arg0->fA4-=((f32)lbl_8043B210.f0*lbl_8043B210.f44);if(arg0->fA4>0.0f)break;fn_800E476C(arg0);goto ready;
+arg0->fA4-=((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);if(arg0->fA4>0.0f)break;LdCatalog_SetCaption(arg0);goto ready;
 case 60:cancel:
 arg0->f58=60;arg0->f4&=~0x6000;
 if(arg0->f98->f120)fn_8001B480((s32)arg0->f98->f120,13,0,1);
 arg0->fA4=20.0f;arg0->f58++;break;
 case 61:
-arg0->fA4-=((f32)lbl_8043B210.f0*lbl_8043B210.f44);if(arg0->fA4>0.0f)break;
+arg0->fA4-=((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);if(arg0->fA4>0.0f)break;
 GnuWipeManager_SetVisible((void*)GnuWipeManager_Get(),1);
 if(arg0->f98){delete (Obj803DFE00V*)arg0->f98;arg0->f98=0;}
 result0=-1;MrsUnit_SetResult(arg0,&result0);break;
@@ -848,7 +848,7 @@ case 70:accept:
 arg0->f58=70;if(arg0->f98->f120)fn_8001B480((s32)arg0->f98->f120,1,0,10);
 arg0->fA4=40.0f;arg0->f58++;break;
 case 71:
-arg0->fA4-=((f32)lbl_8043B210.f0*lbl_8043B210.f44);if(arg0->fA4>0.0f)break;
+arg0->fA4-=((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);if(arg0->fA4>0.0f)break;
 MenuClearFlags63AC(arg0,0x6000);GnuWipeManager_SetVisible((void*)GnuWipeManager_Get(),1);
 if(arg0->f98){delete (Obj803DFE00V*)arg0->f98;arg0->f98=0;}
 result1=arg0->fA0+arg0->f9C*9;MrsUnit_SetResult(arg0,&result1);break;
@@ -869,12 +869,12 @@ void IzTask_Phase4Pre();
 void IzTask_Phase4Post();
 void IzTask_CanDelete();
 void IzTask_Slot30();
-void *lbl_803F72C0[18] = {
-    0, 0, &fn_800E3FB4, &MrsUnit_Phase1Pre,
-    &IzTask_Phase1Post, &fn_800E4204, &IzTask_Phase2Post, &fn_800E4550,
+void *LdCatalog_vtbl[18] = {
+    0, 0, &LdCatalog_dtor, &MrsUnit_Phase1Pre,
+    &IzTask_Phase1Post, &LdCatalog_Phase2Pre, &IzTask_Phase2Post, &LdCatalog_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill, &MrsUnit_SaveHsl, &MrsUnit_PrintStatus,
-    &fn_800E4A34, &fn_800E4A6C
+    &LdCatalog_StateLoad, &LdCatalog_StateMain
 };
 
 /* .rodata 803BA9F8-803BAA60 */

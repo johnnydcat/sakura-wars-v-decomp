@@ -72,7 +72,7 @@ typedef struct S800345B4_table { S800345B4_table_MEMBERS } S800345B4_table;
     s32 f2C; \
     struct S80034A10_data_f30 *f30;
 typedef struct S80034A10_data { S80034A10_data_MEMBERS } S80034A10_data;
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct S80034A10_data_f30 S80034A10_data_f30;
 typedef struct T_fn_800345B4_found T_fn_800345B4_found;
@@ -88,7 +88,7 @@ extern const f32 lbl_803B7B28[];
 extern void *AbkAction629_vtbl[16];
 extern void *AbkAction620_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -124,7 +124,7 @@ M2C_UNK AbkNew(s32 arg0);
 
 void AbkDelete(void);
 
-void * fn_8001FE80(void *arg0, s32 arg1);
+void * AbkData_GetResource(void *arg0, s32 arg1);
 
 void AbkAction_ResetParams(void);
 
@@ -208,8 +208,8 @@ void AbkAction629_CalcHold(AbkAction629 *arg0) {
 }
 
 void AbkAction629_CalcPost(AbkAction629 *arg0, f32 dt) {
-    void *fn_8001FE80(void *,s32);
-    void fn_8036AFA8(void *,u32,void *,u32);
+    void *AbkData_GetResource(void *,s32);
+    void HyObject_SetTextureSlot(void *,u32,void *,u32);
 
     u32 count,index;
     S800345B4_table *table; T_fn_800345B4_found *found; S800345B4_parent *parent; S800345B4_object *object;
@@ -224,7 +224,7 @@ void AbkAction629_CalcPost(AbkAction629 *arg0, f32 dt) {
     count=table->f18;
     if(ABDA_SWAP32(index)>=ABDA_SWAP32(count)) return;
     {u32 id=*table->f1C[ABDA_SWAP32(index)];
-    found=fn_8001FE80(arg0->f8_1,ABDA_SWAP32(id));}
+    found=AbkData_GetResource(arg0->f8_1,ABDA_SWAP32(id));}
     if(!found) return;
     {u32 frame=arg0->f2C->f4;
     if((s32)ABDA_SWAP32(frame)>=found->f3C) return;}
@@ -234,7 +234,7 @@ void AbkAction629_CalcPost(AbkAction629 *arg0, f32 dt) {
     parent->f24=10;
     object->fC8=10;
     raw=arg0->f2C->f4;
-    fn_8036AFA8(object,1,found,ABDA_SWAP32(raw));
+    HyObject_SetTextureSlot(object,1,found,ABDA_SWAP32(raw));
     raw=arg0->f2C->f24;
     phase=arg0->f34;
     object->f9C=lbl_803B7B28[ABDA_SWAP32(raw)];
@@ -328,14 +328,14 @@ void AbkAction620_CalcUpdate(AbkAction620 *arg0) {
 
 M2C_UNK fn_80034A10(AbkAction620 *arg0);
 M2C_UNK fn_80034A10(AbkAction620 *arg0) {
-    void *fn_8001FE80(void *, s32);
+    void *AbkData_GetResource(void *, s32);
     S80034A10_data *data;
     u32 raw;
 
     data = arg0->f28;
     if (data->f2C == 0) {
         raw = *data->f30->f4[arg0->f38];
-        arg0->f30_1 = fn_8001FE80(arg0->f8, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        arg0->f30_1 = AbkData_GetResource(arg0->f8, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     } else {
         arg0->f0 |= 0x40000000;
     }

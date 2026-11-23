@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ804050C8_H
 #define CLS_OBJ804050C8_H
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/SlgWorkRef.h"
 /* Obj804050C8_f48: what SlgMapSys::f48 points to */
 typedef struct Obj804050C8_f48 {
@@ -8,7 +8,7 @@ typedef struct Obj804050C8_f48 {
     u8 p4[0x4];
     f32 f8;
 } Obj804050C8_f48;
-/* SlgMapSys: vtable SlgMapSys_vtbl (auto/text_8018507C.cpp); ctor/dtor SlgMapSys_ctor; alloc size 0xF4; base Obj803DFE00 */
+/* SlgMapSys: vtable SlgMapSys_vtbl (auto/text_8018507C.cpp); ctor/dtor SlgMapSys_ctor; alloc size 0xF4; base GnkTask */
 #define Obj804050C8_MEMBERS \
     Obj803DFE00_MEMBERS \
     struct SlgMsgNode f34; \
@@ -21,7 +21,7 @@ typedef struct Obj804050C8_f48 {
     s32 f60; \
     s32 f64; \
     s32 f68; \
-    struct Obj80405118 *f6C; \
+    struct SlgMapCollision *f6C; \
     f32 f70; \
     f32 f74; \
     f32 f78; \
@@ -53,7 +53,7 @@ typedef struct Obj804050C8_f48 {
     }; \
     u32 fD0; \
     void * *fD4; \
-    struct Obj80405118 *fD8; \
+    struct SlgMapCollision *fD8; \
     u32 fDC; \
     void * *fE0; \
     struct Obj803EC830 *fE4; \

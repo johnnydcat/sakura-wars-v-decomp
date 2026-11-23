@@ -1,8 +1,8 @@
 /* Functions from 0x801F11C8 to 0x801F3EF4, a part of text_801EE264.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/S80362BB0.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 typedef struct Str803C7628 {
     /* 0x000 */ char s0[0x17]; /* "[AMV] Map Data is Over" */
@@ -36,7 +36,7 @@ typedef struct Obj804096C8_Effect {
     s32 f64;
     f32 f68;
 } Obj804096C8_Effect;
-/* AmvMap: vtable AmvMap_vtbl (auto/text_801F11C8.c); ctor/dtor AmvMap_ctor, AmvMap_dtor; alloc size 0xC8/0x400; base Obj803DFE00 */
+/* AmvMap: vtable AmvMap_vtbl (auto/text_801F11C8.c); ctor/dtor AmvMap_ctor, AmvMap_dtor; alloc size 0xC8/0x400; base GnkTask */
 typedef struct AmvMap {
     s32 f0;
     u32 f4;
@@ -50,7 +50,7 @@ typedef struct AmvMap {
     void *f24;
     s32 f28;
     u8 p2C[0x8];
-    struct T_fn_801F1CEC_p *f34;
+    struct T_AmvMap_SetupTags_p *f34;
     struct T_801F11C8_11 *f38;
     s32 f3C;
     s32 f40;
@@ -152,11 +152,11 @@ typedef struct S801F3848 {
 #include "cls/HyBase.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_SetEffectPosition_p T_SetEffectPosition_p;
-typedef struct T_fn_801F1338_base T_fn_801F1338_base;
+typedef struct T_AmvMap_dtor_base T_AmvMap_dtor_base;
 typedef struct T_fn_801F1B84_p T_fn_801F1B84_p;
-typedef struct T_fn_801F1CEC_p T_fn_801F1CEC_p;
-typedef struct T_fn_801F2204_p T_fn_801F2204_p;
-typedef struct T_fn_801F260C_temp_r24 T_fn_801F260C_temp_r24;
+typedef struct T_AmvMap_SetupTags_p T_AmvMap_SetupTags_p;
+typedef struct T_AmvMap_Draw_p T_AmvMap_Draw_p;
+typedef struct T_AmvMap_DrawTags_temp_r24 T_AmvMap_DrawTags_temp_r24;
 typedef struct T_fn_801F2CC0_obj T_fn_801F2CC0_obj;
 typedef struct T_fn_801F2CC0_entry T_fn_801F2CC0_entry;
 typedef struct T_fn_801F2E3C_obj T_fn_801F2E3C_obj;
@@ -167,38 +167,38 @@ typedef struct T_801F11C8_11 T_801F11C8_11;
     f32 f8; \
     f32 fC;
 struct T_SetEffectPosition_p { T_SetEffectPosition_p_MEMBERS };
-typedef struct T_fn_801F1338_base {
+typedef struct T_AmvMap_dtor_base {
     u8 p0[0x3C];
     Obj803DFE00V *f3C;
     u8 p40[0x1C];
     Obj803DFE00V *f5C;
-} T_fn_801F1338_base;
+} T_AmvMap_dtor_base;
 #define T_fn_801F1B84_p_MEMBERS \
     u8 p0[0x5C]; \
     s32 f5C; \
     u8 p60[0x144]; \
     s32 f1A4;
 struct T_fn_801F1B84_p { T_fn_801F1B84_p_MEMBERS };
-#define T_fn_801F1CEC_p_MEMBERS \
+#define T_AmvMap_SetupTags_p_MEMBERS \
     u8 p0[0x45C]; \
     s32 f45C; \
     u8 p460[0xCC]; \
     s32 f52C;
-struct T_fn_801F1CEC_p { T_fn_801F1CEC_p_MEMBERS };
-#define T_fn_801F2204_p_MEMBERS \
+struct T_AmvMap_SetupTags_p { T_AmvMap_SetupTags_p_MEMBERS };
+#define T_AmvMap_Draw_p_MEMBERS \
     u8 p0[0x90]; \
     s32 f90; \
     f32 f94; \
     f32 f98; \
     f32 f9C; \
     f32 fA0;
-struct T_fn_801F2204_p { T_fn_801F2204_p_MEMBERS };
-#define T_fn_801F260C_temp_r24_MEMBERS \
+struct T_AmvMap_Draw_p { T_AmvMap_Draw_p_MEMBERS };
+#define T_AmvMap_DrawTags_temp_r24_MEMBERS \
     struct GnuTextBuf *f0; \
     u8 p4[0x4]; \
     s32 f8; \
     s32 fC;
-struct T_fn_801F260C_temp_r24 { T_fn_801F260C_temp_r24_MEMBERS };
+struct T_AmvMap_DrawTags_temp_r24 { T_AmvMap_DrawTags_temp_r24_MEMBERS };
 #define T_fn_801F2CC0_obj_MEMBERS \
     u8 p0[0x10]; \
     u32 f10; \
@@ -267,15 +267,15 @@ M2C_UNK GnkMainHeapFree(s32, s32);
 
 s32 fn_801F0FA0(s32 arg0);
 
-void fn_801F1088(void *arg0, s32 arg1);
+void AmvAngleToVec(void *arg0, s32 arg1);
 
 extern void *AmvMap_vtbl[14];
 
-void *AmvMap_ctor(AmvMap *arg0,T_fn_801F1CEC_p *arg1,T_801F11C8_11 *arg2,s32 arg3) {
+void *AmvMap_ctor(AmvMap *arg0,T_AmvMap_SetupTags_p *arg1,T_801F11C8_11 *arg2,s32 arg3) {
 M2C_UNK GnkTask_ctor2(void *);
-M2C_UNK fn_800179FC(void *, void *, ...);
-s32 fn_801E7A80(s32);
-void fn_801F1B30(AmvMap *,s32,s32);
+M2C_UNK GnkTagErrorf(void *, void *, ...);
+s32 AmvControl_GetMapType(s32);
+void AmvMap_SetFlag(AmvMap *,s32,s32);
 
 extern s32 lbl_803C7360[];
 extern Str803C7628 lbl_803C7628;
@@ -291,7 +291,7 @@ arg0->f1C0=0;
 arg0->f1BC=-1;
 arg0->f1CC=0;
 arg0->f1C8=0;
-fn_801F1B30(arg0,5,1);
+AmvMap_SetFlag(arg0,5,1);
 arg0->f4C=0;
 arg0->f3C=0;
 arg0->f5C=0;
@@ -308,9 +308,9 @@ arg0->f58=0;
 arg0->f48=0;
 arg0->f68=0;
 arg0->f1B0=0;
-value=lbl_803C7360[arg3+fn_801E7A80(((s32)arg0->f34))*6];
+value=lbl_803C7360[arg3+AmvControl_GetMapType(((s32)arg0->f34))*6];
 arg0->f1B8=value;
-if(value>4) { fn_800179FC(arg0,lbl_803C7628.s0); arg0->f1C0=-1; arg0->f4|=0x40000000; }
+if(value>4) { GnkTagErrorf(arg0,lbl_803C7628.s0); arg0->f1C0=-1; arg0->f4|=0x40000000; }
 arg0->f1B4=arg3;
 arg0->f1C4=0;
 arg0->f1E0 = 0;
@@ -318,27 +318,27 @@ arg0->f1D0 = 0;
 arg0->f1D4 = 0;
 arg0->f1D8 = 0;
 arg0->f1DC=0;
-if(arg2==0) { fn_800179FC(arg0,lbl_803C7628.s17); arg0->f1C0=-1; arg0->f4|=0x40000000; }
+if(arg2==0) { GnkTagErrorf(arg0,lbl_803C7628.s17); arg0->f1C0=-1; arg0->f4|=0x40000000; }
 return arg0;
 }
 
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_common_subs off
 
-typedef struct V_fn_801F1338_arg0_offset {
+typedef struct V_AmvMap_dtor_arg0_offset {
     u8 p0[0x1D8];
     Obj803DFE00V *f1D8;
-} V_fn_801F1338_arg0_offset;
-typedef struct V_fn_801F1338_arg0_off {
+} V_AmvMap_dtor_arg0_offset;
+typedef struct V_AmvMap_dtor_arg0_off {
     u8 p0[0x3C];
     void* f3C;
-} V_fn_801F1338_arg0_off;
-typedef struct V_fn_801F1338_arg0_off3 {
+} V_AmvMap_dtor_arg0_off;
+typedef struct V_AmvMap_dtor_arg0_off3 {
     u8 p0[0x4C];
     Obj803DFE00V *f4C;
-} V_fn_801F1338_arg0_off3;
+} V_AmvMap_dtor_arg0_off3;
 void *AmvMap_dtor(AmvMap *arg0, s32 arg1) {
-    void fn_801E417C(void *, s32);
+    void AmvMapModel_dtor(void *, s32);
     
     Obj803DFE00V *p;
     s32 off3;
@@ -366,40 +366,40 @@ void *AmvMap_dtor(AmvMap *arg0, s32 arg1) {
             arg0->f1D4 = 0;
         }
         for (i = 0, offset = 0; i < 2; i++, offset += 4) {
-            V_fn_801F1338_arg0_offset *vV_fn_801F1338_arg0_offset = (V_fn_801F1338_arg0_offset *)((u8 *) arg0 + offset);
+            V_AmvMap_dtor_arg0_offset *vV_fn_801F1338_arg0_offset = (V_AmvMap_dtor_arg0_offset *)((u8 *) arg0 + offset);
             p = (Obj803DFE00V *)((DelObj4 *)((Obj803DFE00V *)((DelObj4 *)((DelObj4 *)(vV_fn_801F1338_arg0_offset->f1D8)))));
             if (p != NULL) {
                 CallVChildV3(p);
-                V_fn_801F1338_arg0_offset *vV_fn_801F1338_arg0_offset2 = (V_fn_801F1338_arg0_offset *)((u8 *) arg0 + offset);
+                V_AmvMap_dtor_arg0_offset *vV_fn_801F1338_arg0_offset2 = (V_AmvMap_dtor_arg0_offset *)((u8 *) arg0 + offset);
                 vV_fn_801F1338_arg0_offset2->f1D8 = 0;
             }
         }
         p = (Obj803DFE00V *)((DelObj4 *)((Obj803DFE00V *)((DelObj4 *)((DelObj4 *)((Obj803DFE00V *)(((void*)arg0->f6C)))))));
         if (p != NULL) {
-            fn_801E417C(p, 1);
+            AmvMapModel_dtor(p, 1);
             arg0->f6C = (s32)NULL;
         }
         for (j = 0, off = 0; j < 4; j++, off += 4) {
-            T_fn_801F1338_base *base = (T_fn_801F1338_base *)((u8 *) arg0 + off);
+            T_AmvMap_dtor_base *base = (T_AmvMap_dtor_base *)((u8 *) arg0 + off);
             p = (Obj803DFE00V *)((DelObj4 *)((Obj803DFE00V *)((DelObj4 *)((DelObj4 *)base->f5C))));
             if (p != NULL) {
                 DeleteObj4((DelObj4 *)p);
-                base = (T_fn_801F1338_base *)((u8 *) arg0 + off);
+                base = (T_AmvMap_dtor_base *)((u8 *) arg0 + off);
                 base->f5C = 0;
             }
             p = (Obj803DFE00V *)((DelObj4 *)((Obj803DFE00V *)((DelObj4 *)((DelObj4 *)base->f3C))));
             if (p != NULL) {
                 DeleteObj4((DelObj4 *)p);
-                V_fn_801F1338_arg0_off *vV_fn_801F1338_arg0_off = (V_fn_801F1338_arg0_off *)((u8 *) arg0 + off);
+                V_AmvMap_dtor_arg0_off *vV_fn_801F1338_arg0_off = (V_AmvMap_dtor_arg0_off *)((u8 *) arg0 + off);
                 vV_fn_801F1338_arg0_off->f3C = NULL;
             }
         }
         for (k = 0, off3 = 0; k < 4; k++, off3 += 4) {
-            V_fn_801F1338_arg0_off3 *vV_fn_801F1338_arg0_off3 = (V_fn_801F1338_arg0_off3 *)((u8 *) arg0 + off3);
+            V_AmvMap_dtor_arg0_off3 *vV_fn_801F1338_arg0_off3 = (V_AmvMap_dtor_arg0_off3 *)((u8 *) arg0 + off3);
             p = (Obj803DFE00V *)((DelObj4 *)((Obj803DFE00V *)((DelObj4 *)((DelObj4 *)(vV_fn_801F1338_arg0_off3->f4C)))));
             if (p != NULL) {
                 GnkMainHeapFree((s32) p, 0);
-                V_fn_801F1338_arg0_off3 *vV_fn_801F1338_arg0_off32 = (V_fn_801F1338_arg0_off3 *)((u8 *) arg0 + off3);
+                V_AmvMap_dtor_arg0_off3 *vV_fn_801F1338_arg0_off32 = (V_AmvMap_dtor_arg0_off3 *)((u8 *) arg0 + off3);
                 vV_fn_801F1338_arg0_off32->f4C = 0;
             }
         }
@@ -411,16 +411,16 @@ void *AmvMap_dtor(AmvMap *arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct V_fn_801F151C_fn_800BE474_data_i {
+typedef struct V_AmvMap_Phase2Pre_fn_800BE474_data_i {
     u8 p0[0x4];
     u32 f4;
     u32 f8;
-} V_fn_801F151C_fn_800BE474_data_i;
+} V_AmvMap_Phase2Pre_fn_800BE474_data_i;
 void AmvMap_Phase2Pre(AmvMap *arg0) {
     void *GnkNew(s32);
-    M2C_UNK fn_8000FB90(s32);
+    M2C_UNK GnkEnvSelect(s32);
     s32 GnkMainHeapAlloc(s32, s32);
-    M2C_UNK fn_800179FC(void *, void *, ...);
+    M2C_UNK GnkTagErrorf(void *, void *, ...);
     s32 AbkPlayer_ctor(s32, f32);
     void AbkPlayer_Calc(s32, f32);
     s32 AbkPlayer_Start(s32, s32, s32, s32, s32, s32);
@@ -428,34 +428,34 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
     s32 AbkNew(s32);
     s32 AbkData_ctor(s32, s32);
     void AbkLoadResource(s32, s32, s32);
-    s32 fn_80020690(s32, s32, s32);
+    s32 AbkData_IsResourceReady(s32, s32, s32);
     s32 MrsGetUnit(s32);
-    void fn_800BA7A4(s32);
-    void fn_800BA7B4(s32);
-    s32 fn_800BE474(s32, s32);
-    s32 fn_801E40BC(void *, s32);
-    s32 fn_801E4294(s32);
+    void GnuTextBuf_SetDirty(s32);
+    void GnuTextBuf_CommitDirty(s32);
+    s32 GnuChunk_GetChild(s32, s32);
+    s32 AmvMapModel_ctor(void *, s32);
+    s32 AmvMapModel_IsReady(s32);
     void fn_801E4364(s32, s32);
-    s32 fn_801E6190(s32);
-    void *fn_801E6820(s32);
+    s32 AmvControl_IsReady(s32);
+    void *AmvControl_GetHostPuppet(s32);
     s32 fn_801E692C(s32);
-    s32 *fn_801E6934(s32, s32);
-    s32 fn_801E79A8(s32);
-    s32 fn_801E79CC(s32);
-    s32 fn_801E79E0(s32);
-    void fn_801E7A70(s32);
-    s32 fn_801E7A9C(s32);
-    s32 fn_801E8A44(s32);
-    s32 fn_801E9438(s32, s32);
-    void fn_801F1B30(AmvMap *, s32, s32);
-    s32 fn_801F1CEC(AmvMap *, s32);
-    s32 fn_801F2124(AmvMap *, s32);
+    s32 *AmvControl_GetTag(s32, s32);
+    s32 AmvControl_IsLogWinOpen(s32);
+    s32 AmvControl_IsSuspendOpen(s32);
+    s32 AmvControl_IsBromideOpen(s32);
+    void AmvControl_ReleaseMapFile(s32);
+    s32 AmvControl_GetPlace(s32);
+    s32 AmvControl_CheckPlaceEvent(s32);
+    s32 AmvControl_TestFlag(s32, s32);
+    void AmvMap_SetFlag(AmvMap *, s32, s32);
+    s32 AmvMap_SetupTags(AmvMap *, s32);
+    s32 AmvMap_GetTagIndex(AmvMap *, s32);
     void fn_801F2E3C(AmvMap *);
     void fn_801F32E8(AmvMap *, s32);
     void fn_801F37E4(AmvMap *);
-    s32 fn_801F50F0(void *);
+    s32 AmvPuppet_GetCharID(void *);
     void IzMemCopy(s32, s32, s32);
-    void fn_801F3280(u32, s32);
+    void AmvMap_AbkCallback(u32, s32);
     extern Str803C7628 lbl_803C7628;
     extern void *gGnkPads[4];
     S801F151C_slot *cursor;
@@ -495,8 +495,8 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
                 u32 size;
                 u32 x;
                 for (q = (u8 *)arg0, j = 0, i = arg0->f1B8 + 1; j < arg0->f1B8; q += 4, j++, i++) {
-                    size = ((V_fn_801F151C_fn_800BE474_data_i *)(fn_800BE474(data, i)))->f8;
-                    x = ((V_fn_801F151C_fn_800BE474_data_i *)(fn_800BE474(data, i)))->f4;
+                    size = ((V_AmvMap_Phase2Pre_fn_800BE474_data_i *)(GnuChunk_GetChild(data, i)))->f8;
+                    x = ((V_AmvMap_Phase2Pre_fn_800BE474_data_i *)(GnuChunk_GetChild(data, i)))->f4;
                     size = (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))) +
                            (((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000)));
                     r = GnkMainHeapAlloc(size, 0);
@@ -504,7 +504,7 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
                     vS801F151C_q->f4C = r;
                     if (r == 0) goto error; /* goto ladder: a switch compiles to a different compare sequence */
                     S801F151C_q *vS801F151C_q2 = (S801F151C_q *)q;
-                    IzMemCopy(vS801F151C_q2->f4C, fn_800BE474(data, i), size);
+                    IzMemCopy(vS801F151C_q2->f4C, GnuChunk_GetChild(data, i), size);
                     r = AbkNew(0x3C);
                     if (r != 0) {
                         S801F151C_q *vS801F151C_q3 = (S801F151C_q *)q;
@@ -516,27 +516,27 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
             }
             cursor = (S801F151C_slot *)GnkNew(8);
             if (cursor != 0) {
-                cursor = (S801F151C_slot *)fn_801E40BC(cursor, fn_800BE474(data, 0));
+                cursor = (S801F151C_slot *)AmvMapModel_ctor(cursor, GnuChunk_GetChild(data, 0));
             }
             arg0->f6C = (s32)cursor;
             if (cursor == 0) goto error; /* goto ladder: a switch compiles to a different compare sequence */
             for (cursor = (S801F151C_slot *)arg0, k = 0; k < arg0->f1B8; cursor = (S801F151C_slot *)&cursor->f4, k++) {
                 if (cursor->f3C == 0) goto error;
-                AbkLoadResource(cursor->f3C, fn_800BE474(data, k + 1), 0);
+                AbkLoadResource(cursor->f3C, GnuChunk_GetChild(data, k + 1), 0);
             }
             fn_801F32E8(arg0, data);
             r = fn_801E692C(((s32)arg0->f34));
             arg0->f70 = (HySprite *)r;
             if (r == 0) goto error; /* goto ladder: a switch compiles to a different compare sequence */
-            fn_801F1CEC(arg0, -1);
+            AmvMap_SetupTags(arg0, -1);
             arg0->f1CC = 1;
             return;
         }
         for (cursor = (S801F151C_slot *)arg0, readyIndex = 0; readyIndex < arg0->f1B8; cursor = (S801F151C_slot *)&cursor->f4, readyIndex++) {
-            if (fn_80020690(cursor->f3C, fn_800BE474(data, readyIndex + 1), 1) == 0) return;
+            if (AbkData_IsResourceReady(cursor->f3C, GnuChunk_GetChild(data, readyIndex + 1), 1) == 0) return;
         }
         arg0->f1CC = 0;
-        fn_801E7A70(((s32)arg0->f34));
+        AmvControl_ReleaseMapFile(((s32)arg0->f34));
         arg0->f1C0 = 4;
         return;
     }
@@ -547,27 +547,27 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
             S801F151C_q *vS801F151C_q5 = (S801F151C_q *)q;
             if (*(u32 *)vS801F151C_q5->f3C & 0x80000000) return;
         }
-        if (fn_801E4294(arg0->f6C) == 0) return;
+        if (AmvMapModel_IsReady(arg0->f6C) == 0) return;
         for (cursor = (S801F151C_slot *)arg0, ib = 0; ib < arg0->f1B8; cursor = (S801F151C_slot *)&cursor->f4, ib++) {
             if (AbkPlayer_Start(cursor->f5C, cursor->f3C, 0, 0, 0, 0) == 0) {
-                fn_800179FC(arg0, lbl_803C7628.s37);
+                GnkTagErrorf(arg0, lbl_803C7628.s37);
                 arg0->f1C0 = -1;
                 return;
             }
         }
-        fn_801F1B30(arg0, 0, 1);
+        AmvMap_SetFlag(arg0, 0, 1);
         if (arg0->f1B4 == 5) {
-            AbkPlayer_SetCallback(arg0->f60, fn_801F3280);
+            AbkPlayer_SetCallback(arg0->f60, AmvMap_AbkCallback);
         }
         arg0->f1C0 = 5;
         return;
     }
     case 5: {
         void *o;
-        if (fn_801E6190(((s32)arg0->f34)) == 0) return;
+        if (AmvControl_IsReady(((s32)arg0->f34)) == 0) return;
         fn_801F2E3C(arg0);
-        o = fn_801E6820(((s32)arg0->f34));
-        if (o != 0 && fn_801F50F0(o) == 2 && arg0->f1B4 == 5) {
+        o = AmvControl_GetHostPuppet(((s32)arg0->f34));
+        if (o != 0 && AmvPuppet_GetCharID(o) == 2 && arg0->f1B4 == 5) {
             fn_801E4364(arg0->f6C, 2);
         }
         arg0->f1C0 = 6;
@@ -578,9 +578,9 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
         s32 r;
         s32 k;
         if (arg0->f1B4 >= 4) {
-            fn_8000FB90(0);
+            GnkEnvSelect(0);
         } else {
-            fn_8000FB90(1);
+            GnkEnvSelect(1);
         }
         for (cursor = (S801F151C_slot *)arg0, k = 0; k < arg0->f1B8; cursor = (S801F151C_slot *)&cursor->f4, k++) {
             AbkPlayer_Calc(cursor->f5C, 1.0f);
@@ -588,12 +588,12 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
         fn_801F37E4(arg0);
         cursor = (S801F151C_slot *)gGnkPads[0];
         MrsGetUnit(0x1003);
-        if (fn_801E9438(((s32)arg0->f34), 3) || fn_801E79CC(((s32)arg0->f34)) ||
-            fn_801E79A8(((s32)arg0->f34)) || fn_801E79E0(((s32)arg0->f34))) {
+        if (AmvControl_TestFlag(((s32)arg0->f34), 3) || AmvControl_IsSuspendOpen(((s32)arg0->f34)) ||
+            AmvControl_IsLogWinOpen(((s32)arg0->f34)) || AmvControl_IsBromideOpen(((s32)arg0->f34))) {
             arg0->f1BC = -1;
         } else {
-            data = fn_801E8A44(((s32)arg0->f34));
-            r = fn_801F2124(arg0, fn_801E7A9C(((s32)arg0->f34)));
+            data = AmvControl_CheckPlaceEvent(((s32)arg0->f34));
+            r = AmvMap_GetTagIndex(arg0, AmvControl_GetPlace(((s32)arg0->f34)));
             arg0->f1BC = r;
             if (r >= 0) {
                 arg0->f74[r].f4 = data;
@@ -606,12 +606,12 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
         cursor = (S801F151C_slot *)arg0;
         finalIndex = 0;
         do {
-            r = *fn_801E6934(((s32)arg0->f34), cursor->f74);
+            r = *AmvControl_GetTag(((s32)arg0->f34), cursor->f74);
             if (r != 0) {
                 if (cursor->f7C > 0) {
-                    fn_800BA7B4(r);
+                    GnuTextBuf_CommitDirty(r);
                 } else {
-                    fn_800BA7A4(r);
+                    GnuTextBuf_SetDirty(r);
                 }
             }
             finalIndex++;
@@ -622,7 +622,7 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
     }
     return;
 error:
-    fn_800179FC(arg0, lbl_803C7628.s5B);
+    GnkTagErrorf(arg0, lbl_803C7628.s5B);
     arg0->f1C0 = -1;
 }
 
@@ -632,32 +632,32 @@ error:
 void AmvMap_Phase3Pre(AmvMap *arg0) {
     M2C_UNK GnkEnvPush();
     M2C_UNK GnkEnvPop();
-    M2C_UNK fn_801E4214(s32);
-    void *fn_801E6820(s32);
-    s32 fn_801F1B68(AmvMap *, s32);
-    void fn_801F1C40(AmvMap *);
+    M2C_UNK AmvMapModel_Draw(s32);
+    void *AmvControl_GetHostPuppet(s32);
+    s32 AmvMap_TestFlag(AmvMap *, s32);
+    void AmvMap_ClearTags(AmvMap *);
     void AmvMap_Draw(AmvMap *);
     void AmvMap_DrawTags(AmvMap *);
-    s32 fn_801F50DC(void *);
+    s32 AmvPuppet_GetMode(void *);
 
     if (arg0->f1C0 == 6) {
         GnkEnvPush();
-        if (fn_801F1B68(arg0, 5) != 0) {
+        if (AmvMap_TestFlag(arg0, 5) != 0) {
             AmvMap_Draw(arg0);
         }
-        if (fn_801F1B68(arg0, 6) != 0) {
-            fn_801E4214(arg0->f6C);
+        if (AmvMap_TestFlag(arg0, 6) != 0) {
+            AmvMapModel_Draw(arg0->f6C);
         }
-        if (fn_801F50DC(fn_801E6820(((s32)arg0->f34))) == 1) {
+        if (AmvPuppet_GetMode(AmvControl_GetHostPuppet(((s32)arg0->f34))) == 1) {
             AmvMap_DrawTags(arg0);
         } else {
-            fn_801F1C40(arg0);
+            AmvMap_ClearTags(arg0);
         }
         GnkEnvPop();
     }
 }
 
-void fn_801F1B30(AmvMap *arg0, s32 arg1, s32 arg2) {
+void AmvMap_SetFlag(AmvMap *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         arg0->f1C8 = (s32) (arg0->f1C8 | (1 << arg1));
         return;
@@ -665,13 +665,13 @@ void fn_801F1B30(AmvMap *arg0, s32 arg1, s32 arg2) {
     arg0->f1C8 = (s32) (arg0->f1C8 & ~(1 << arg1));
 }
 
-s32 fn_801F1B68(AmvMap *arg0, s32 arg1) {
+s32 AmvMap_TestFlag(AmvMap *arg0, s32 arg1) {
     return arg0->f1C8 & (1 << arg1);
 }
 
-void fn_801F1B7C(AmvMap *arg0, void * arg1) {
-    M2C_UNK fn_801E42BC(s32, void *);
-    fn_801E42BC(arg0->f6C, arg1);
+void AmvMap_GetCollisionNo(AmvMap *arg0, void * arg1) {
+    M2C_UNK AmvMapModel_GetHeight(s32, void *);
+    AmvMapModel_GetHeight(arg0->f6C, arg1);
 }
 
 void fn_801F1B84(AmvMap *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -689,28 +689,28 @@ void fn_801F1B84(AmvMap *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-typedef struct V_fn_801F1BCC_arg0_arg1_4 {
+typedef struct V_AmvMap_ShowNode_arg0_arg1_4 {
     u8 p0[0x5C];
     VSlot* f5C;
-} V_fn_801F1BCC_arg0_arg1_4;
-void fn_801F1BCC(AmvMap *arg0, s32 arg1, s32 arg2) {
+} V_AmvMap_ShowNode_arg0_arg1_4;
+void AmvMap_ShowNode(AmvMap *arg0, s32 arg1, s32 arg2) {
     VSlot *child;
 
     if (arg1 >= arg0->f1B8) {
         return;
     }
-    V_fn_801F1BCC_arg0_arg1_4 *vV_fn_801F1BCC_arg0_arg1_4 = (V_fn_801F1BCC_arg0_arg1_4 *)((u8 *) arg0 + arg1 * 4);
+    V_AmvMap_ShowNode_arg0_arg1_4 *vV_fn_801F1BCC_arg0_arg1_4 = (V_AmvMap_ShowNode_arg0_arg1_4 *)((u8 *) arg0 + arg1 * 4);
     child = vV_fn_801F1BCC_arg0_arg1_4->f5C;
     if (child != NULL) {
         child->v3(arg2, 1);
     }
 }
 
-void fn_801F1C08(AmvMap *arg0, s32 arg1, s32 arg2) {
+void AmvMap_HideNode(AmvMap *arg0, s32 arg1, s32 arg2) {
     VSlot *child;
 
     if (arg1 < arg0->f1B8) {
-        V_fn_801F1BCC_arg0_arg1_4 *vV_fn_801F1BCC_arg0_arg1_42 = (V_fn_801F1BCC_arg0_arg1_4 *)((s32 *) arg0 + arg1);
+        V_AmvMap_ShowNode_arg0_arg1_4 *vV_fn_801F1BCC_arg0_arg1_42 = (V_AmvMap_ShowNode_arg0_arg1_4 *)((s32 *) arg0 + arg1);
         child = vV_fn_801F1BCC_arg0_arg1_42->f5C;
         if (child != NULL) {
             child->set(arg2);
@@ -718,7 +718,7 @@ void fn_801F1C08(AmvMap *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_801F1C40(AmvMap *arg0) {
+void AmvMap_ClearTags(AmvMap *arg0) {
     struct Slot {
         s32 unk0;
         f32 unk4;
@@ -735,7 +735,7 @@ void fn_801F1C40(AmvMap *arg0) {
 }
 
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
-s32 fn_801F1CEC(AmvMap *arg0, s32 arg1) {
+s32 AmvMap_SetupTags(AmvMap *arg0, s32 arg1) {
     s32 base;
     s32 i;
     AmvMap *slot;
@@ -750,7 +750,7 @@ s32 fn_801F1CEC(AmvMap *arg0, s32 arg1) {
     default: base = 0; break;
     }
     if (arg1 < 0) {
-        T_fn_801F1CEC_p *p = (T_fn_801F1CEC_p *)(((void*)arg0->f34));
+        T_AmvMap_SetupTags_p *p = (T_AmvMap_SetupTags_p *)(((void*)arg0->f34));
         arg1 = p->f52C;
         if (arg1 < 0) {
             arg1 = p->f45C;
@@ -826,16 +826,16 @@ s32 fn_801F1CEC(AmvMap *arg0, s32 arg1) {
 }
 #pragma opt_strength_reduction reset
 
-typedef struct V_fn_801F2124_fn_801E6A6C_arg0_f34_arg {
+typedef struct V_AmvMap_GetTagIndex_fn_801E6A6C_arg0_f34_arg {
     u8 p0[0x30];
     s32 f30;
-} V_fn_801F2124_fn_801E6A6C_arg0_f34_arg;
-s32 fn_801F2124(AmvMap *arg0, s32 arg1) {
+} V_AmvMap_GetTagIndex_fn_801E6A6C_arg0_f34_arg;
+s32 AmvMap_GetTagIndex(AmvMap *arg0, s32 arg1) {
     u8 *fn_801E6A6C(s32);
     s32 temp_r4;
 
     if (arg1 >= 0x384) {
-        return ((V_fn_801F2124_fn_801E6A6C_arg0_f34_arg *)((fn_801E6A6C(((s32)arg0->f34)) + ((arg1 % 100) * 0x24))))->f30 + 9;
+        return ((V_AmvMap_GetTagIndex_fn_801E6A6C_arg0_f34_arg *)((fn_801E6A6C(((s32)arg0->f34)) + ((arg1 % 100) * 0x24))))->f30 + 9;
     }
     temp_r4 = arg1 % 100;
     if (temp_r4 >= 0x5A) {
@@ -849,18 +849,18 @@ s32 fn_801F2124(AmvMap *arg0, s32 arg1) {
 
 void AmvMap_Draw(AmvMap *arg0) {
     typedef struct { f32 r, g, b, a; } Col;
-    s32 fn_801E7A80(s32);
+    s32 AmvControl_GetMapType(s32);
     M2C_UNK GnkEnvPush();
     M2C_UNK GnkEnvPop();
-    void *fn_8000FBB0(s32);
+    void *GnkEnvGet(s32);
     void HyEnv_CommitAttr(void *);
     M2C_UNK IzMtx_Identity(f32*);
-    M2C_UNK fn_800179FC(void *, void *, ...);
+    M2C_UNK GnkTagErrorf(void *, void *, ...);
     f32 HyObject_GetFrameCount(s32);
     extern Str803C7628 lbl_803C7628;
-    M2C_UNK fn_8000FC9C(s32, s32);
-    M2C_UNK fn_8000FB90(s32);
-    M2C_UNK fn_801E99AC(s32, void *, s32);
+    M2C_UNK GnkEnvSetDrawArg(s32, s32);
+    M2C_UNK GnkEnvSelect(s32);
+    M2C_UNK AmvControl_SetupLight(s32, void *, s32);
     M2C_UNK HyEnv_PushAttr(void *);
     M2C_UNK HyEnv_PushLight(void *);
     M2C_UNK HyEnv_PopLight(void *);
@@ -871,7 +871,7 @@ void AmvMap_Draw(AmvMap *arg0) {
     M2C_UNK HyEnv_PopMatrix(s32);
     M2C_UNK IzMtx_Concat(f32 *, f32 *, void *);
     M2C_UNK AbkPlayer_Draw(s32);
-    M2C_UNK fn_8001AAF0(s32);
+    M2C_UNK AbkPlayer_Update(s32);
     s32 fn_801E96A0(s32);
     M2C_UNK fn_801E61C4(s32, void *, s32);
     M2C_UNK HyObject_SetMotion(s32, s32);
@@ -880,7 +880,7 @@ void AmvMap_Draw(AmvMap *arg0) {
     extern s32 gHyCurrentEnv;
     extern f32 lbl_805743E0;
     Col c;
-    T_fn_801F2204_p *p;
+    T_AmvMap_Draw_p *p;
     s32 i;
     s32 mode;
     f32 *m;
@@ -888,17 +888,17 @@ void AmvMap_Draw(AmvMap *arg0) {
     S80362BB0 *obj;
     AmvMap *self = arg0;
 
-    fn_801E7A80(((s32)self->f34));
+    AmvControl_GetMapType(((s32)self->f34));
     GnkEnvPush();
     mode = self->f1B4;
-    if (mode == 4 || (mode == 5 && fn_801E7A80(((s32)self->f34)) != 1)) {
-        fn_8000FC9C(1, 0);
-        fn_8000FB90(0);
-        obj = (S80362BB0 *)fn_8000FBB0(0);
-        fn_801E99AC(((s32)self->f34), (void *)obj, 1);
+    if (mode == 4 || (mode == 5 && AmvControl_GetMapType(((s32)self->f34)) != 1)) {
+        GnkEnvSetDrawArg(1, 0);
+        GnkEnvSelect(0);
+        obj = (S80362BB0 *)GnkEnvGet(0);
+        AmvControl_SetupLight(((s32)self->f34), (void *)obj, 1);
     } else {
-        fn_8000FB90(1);
-        obj = (S80362BB0 *)fn_8000FBB0(1);
+        GnkEnvSelect(1);
+        obj = (S80362BB0 *)GnkEnvGet(1);
     }
     HyEnv_CommitAttr(obj);
     obj->f120->f42 = 0x81;
@@ -907,11 +907,11 @@ void AmvMap_Draw(AmvMap *arg0) {
     fn_801F2CC0(self, obj);
     HyEnv_PushMatrix(gHyCurrentEnv);
     IzMtx_Identity(HyEnv_GetMatrix(gHyCurrentEnv));
-    fn_801E99AC(((s32)self->f34), (void *)obj, 1);
+    AmvControl_SetupLight(((s32)self->f34), (void *)obj, 1);
     AbkPlayer_Draw(self->f5C);
     switch (self->f1B4) {
     case 0:
-        p = (T_fn_801F2204_p *)(((u8*)self->f60));
+        p = (T_AmvMap_Draw_p *)(((u8*)self->f60));
         c.a = 0.45f;
         c.r = 1.0f;
         c.g = 1.0f;
@@ -936,7 +936,7 @@ void AmvMap_Draw(AmvMap *arg0) {
             if (self->f64 != 0) {
                 AbkPlayer_Draw(self->f64);
             }
-            p = (T_fn_801F2204_p *)(((u8*)self->f60));
+            p = (T_AmvMap_Draw_p *)(((u8*)self->f60));
             c.a = 0.45f;
             c.r = 1.0f;
             c.g = 1.0f;
@@ -960,7 +960,7 @@ void AmvMap_Draw(AmvMap *arg0) {
         }
         break;
     case 3:
-        if (fn_801E7A80(((s32)self->f34)) == 1) {
+        if (AmvControl_GetMapType(((s32)self->f34)) == 1) {
             fn_801F1B84(self, 0, 100, 0, fn_801E96A0(((s32)self->f34)));
         }
         if (self->f60 != 0) {
@@ -981,7 +981,7 @@ void AmvMap_Draw(AmvMap *arg0) {
         }
         break;
     default:
-        fn_800179FC(self, lbl_803C7628.s84);
+        GnkTagErrorf(self, lbl_803C7628.s84);
         break;
     }
     HyEnv_PopMatrix(gHyCurrentEnv);
@@ -1015,38 +1015,38 @@ void AmvMap_Draw(AmvMap *arg0) {
     HyEnv_PopAttr(obj);
     GnkEnvPop();
     for (i = 0; i < self->f1B8; i++) {
-        fn_8001AAF0(((s32 *)self)[i + 0x17]);
+        AbkPlayer_Update(((s32 *)self)[i + 0x17]);
     }
 }
 
-typedef struct V_fn_801F260C_temp_r18_p {
+typedef struct V_AmvMap_DrawTags_temp_r18_p {
     u8 p0[0x120];
     s32 f120;
-} V_fn_801F260C_temp_r18_p;
-typedef struct V_fn_801F260C_fn_8000FBB0_1 {
+} V_AmvMap_DrawTags_temp_r18_p;
+typedef struct V_AmvMap_DrawTags_fn_8000FBB0_1 {
     u8 p0[0x24];
     s32 f24;
     void* f28;
-} V_fn_801F260C_fn_8000FBB0_1;
-typedef struct V_fn_801F260C_fn_801E69EC_arg0_f34 {
+} V_AmvMap_DrawTags_fn_8000FBB0_1;
+typedef struct V_AmvMap_DrawTags_AmvControl_GetCamera_arg0_f34 {
     u8 p0[0x90];
     s32 f90;
     s32 f94;
-} V_fn_801F260C_fn_801E69EC_arg0_f34;
+} V_AmvMap_DrawTags_AmvControl_GetCamera_arg0_f34;
 void AmvMap_DrawTags(AmvMap *arg0) {
-s32 fn_8000FB90(s32);
-void *fn_8000FBB0(s32);
-M2C_UNK fn_800179FC(void *, void *, ...);
-s32 fn_800B9CC8(void *, s32, s32, s32, s32, s32, s32);
-s32 fn_800BA014(void *);
+s32 GnkEnvSelect(s32);
+void *GnkEnvGet(s32);
+M2C_UNK GnkTagErrorf(void *, void *, ...);
+s32 GnuTextBuf_SetRectColor(void *, s32, s32, s32, s32, s32, s32);
+s32 GnuTextBuf_Draw(void *);
 s32 fn_800BBAC0(void *, s32);
-s32 *fn_801E6934(s32, s32);
-V_fn_801F260C_fn_801E69EC_arg0_f34 *fn_801E69EC(s32);
-s32 fn_801E7994(s32);
+s32 *AmvControl_GetTag(s32, s32);
+V_AmvMap_DrawTags_AmvControl_GetCamera_arg0_f34 *AmvControl_GetCamera(s32);
+s32 AmvControl_IsFreeMove(s32);
 s32 fn_801E7A04(s32);
-s32 fn_801E8F64(s32, void *);
-s32 fn_801E95D0(s32);
-void fn_801F1B30(AmvMap *, s32, s32);
+s32 AmvControl_GetNearestLobbyPos(s32, void *);
+s32 AmvControl_GetNearLobbyChar(s32);
+void AmvMap_SetFlag(AmvMap *, s32, s32);
 s32 HyAttr_SetFlags(s32, s32, s32);
 s32 HyCamera_GetViewMatrixPtr(s32);
 s32 HyEnv_PushMatrix(s32);
@@ -1055,8 +1055,8 @@ f32 *HyEnv_GetMatrix(s32);
 void HyEnv_CommitAttr(void *);
 s32 HyScreen_Project(void *, s32, void *, f32 *, f32 *);
 s32 HySprite_SetAnim(void *, s32);
-f32 fn_8036FD98(void *);
-s32 fn_8036FDD4(void *, f32);
+f32 HySprite_GetAnimEnd(void *);
+s32 HySprite_SetFrame(void *, f32);
 s32 HySprite_Draw(void *, s32);
 f32 IzItoF(s32);
 s32 IzMtx_Identity(f32*);
@@ -1096,25 +1096,25 @@ extern const f32 lbl_80574404;
     S80362BB0 *temp_r16_2;
     S80362BB0 *temp_r16_3;
     S80362BB0 *temp_r16_4;
-    V_fn_801F260C_temp_r18_p *self;
+    V_AmvMap_DrawTags_temp_r18_p *self;
     struct { void *p; } temp_r18;
-    T_fn_801F260C_temp_r24 *temp_r24;
+    T_AmvMap_DrawTags_temp_r24 *temp_r24;
     HySprite *temp_r3_2;
     GnuTextBuf *temp_r3_3;
     GnuTextBuf *temp_r3_4;
     s32 i;
 
-    temp_r18.p = fn_8000FBB0(1);
+    temp_r18.p = GnkEnvGet(1);
     HyEnv_CommitAttr(temp_r18.p);
-    self = (V_fn_801F260C_temp_r18_p *)temp_r18.p;
+    self = (V_AmvMap_DrawTags_temp_r18_p *)temp_r18.p;
     HyAttr_SetFlags(self->f120, -1, 0x800);
-    fn_8000FB90(2);
+    GnkEnvSelect(2);
     HyEnv_PushMatrix(gHyCurrentEnv);
-    camera = ((V_fn_801F260C_fn_8000FBB0_1 *)(fn_8000FBB0(1)))->f28;
+    camera = ((V_AmvMap_DrawTags_fn_8000FBB0_1 *)(GnkEnvGet(1)))->f28;
     var_r19 = arg0;
     i = 0;
     do {
-        if (fn_801E7994(((s32)arg0->f34)) != 0) {
+        if (AmvControl_IsFreeMove(((s32)arg0->f34)) != 0) {
             if ((i == (s32) arg0->f1BC) && ((u32) var_r19->f74[0].f4 <= 4U)) {
                 if ((s32) var_r19->f74[0].f8 < 0x96) {
                     var_r19->f74[0].f8 = 0x78;
@@ -1123,9 +1123,9 @@ extern const f32 lbl_80574404;
                 var_r19->f74[0].f8 = temp_r0;
                 if (temp_r0 >= 0xFF) {
                     var_r19->f74[0].f8 = 0xFF;
-                    fn_801F1B30(arg0, 7, 1);
+                    AmvMap_SetFlag(arg0, 7, 1);
                 } else {
-                    fn_801F1B30(arg0, 7, 0);
+                    AmvMap_SetFlag(arg0, 7, 0);
                 }
             } else {
                 var_r19->f74[0].f8 = (s32) (var_r19->f74[0].f8 - 0x1E);
@@ -1142,20 +1142,20 @@ extern const f32 lbl_80574404;
                 var_r19->f74[0].f8 = 0;
             }
         }
-        temp_r24 = (T_fn_801F260C_temp_r24 *)fn_801E6934(((s32)arg0->f34), var_r19->f74[0].f0);
+        temp_r24 = (T_AmvMap_DrawTags_temp_r24 *)AmvControl_GetTag(((s32)arg0->f34), var_r19->f74[0].f0);
         if ((s32) var_r19->f74[0].f8 > 0) {
             if ((s32) var_r19->f74[0].f4 == 2) {
-                fn_801E8F64(((s32)arg0->f34), sp20);
-                sp20[1] += lbl_803C75E8[fn_801E95D0(((s32)arg0->f34))];
-                HyScreen_Project(camera, HyCamera_GetViewMatrixPtr(((V_fn_801F260C_fn_8000FBB0_1 *)(fn_8000FBB0(1)))->f24), sp20, &spC, &sp8);
-            } else if (((s32) arg0->f1B4 == 4) && ((s32) (fn_801E69EC(((s32)arg0->f34)))->f90 != 0)) {
+                AmvControl_GetNearestLobbyPos(((s32)arg0->f34), sp20);
+                sp20[1] += lbl_803C75E8[AmvControl_GetNearLobbyChar(((s32)arg0->f34))];
+                HyScreen_Project(camera, HyCamera_GetViewMatrixPtr(((V_AmvMap_DrawTags_fn_8000FBB0_1 *)(GnkEnvGet(1)))->f24), sp20, &spC, &sp8);
+            } else if (((s32) arg0->f1B4 == 4) && ((s32) (AmvControl_GetCamera(((s32)arg0->f34)))->f90 != 0)) {
                 spC = 310.0f;
                 sp8 = 145.0f;
-            } else if (((s32) arg0->f1B4 == 4) && ((s32) (fn_801E69EC(((s32)arg0->f34)))->f94 != 0)) {
+            } else if (((s32) arg0->f1B4 == 4) && ((s32) (AmvControl_GetCamera(((s32)arg0->f34)))->f94 != 0)) {
                 spC = 300.0f;
                 sp8 = 150.0f;
             } else {
-                HyScreen_Project(camera, HyCamera_GetViewMatrixPtr(((V_fn_801F260C_fn_8000FBB0_1 *)(fn_8000FBB0(1)))->f24), lbl_803C7010 + ((i + (arg0->f1B4 * 9)) * 0x10), &spC, &sp8);
+                HyScreen_Project(camera, HyCamera_GetViewMatrixPtr(((V_AmvMap_DrawTags_fn_8000FBB0_1 *)(GnkEnvGet(1)))->f24), lbl_803C7010 + ((i + (arg0->f1B4 * 9)) * 0x10), &spC, &sp8);
             }
             IzMtx_Identity(HyEnv_GetMatrix(gHyCurrentEnv));
             y = sp8;
@@ -1169,7 +1169,7 @@ extern const f32 lbl_80574404;
             (&pos)->f4 = y;
             (&pos)->f8 = 5.0f;
             IzMtx_CopyTranslate(temp_r3, temp_r3, &pos);
-            temp_r16 = (S80362BB0 *)fn_8000FBB0(2);
+            temp_r16 = (S80362BB0 *)GnkEnvGet(2);
             HyEnv_CommitAttr(temp_r16);
             temp_r16->f120->f42 = 0xA3;
             temp_r0_4 = var_r19->f74[0].f4;
@@ -1182,11 +1182,11 @@ extern const f32 lbl_80574404;
                 } else {
                     HySprite_SetAnim(arg0->f70, 0x10);
                 }
-                fn_8036FDD4(arg0->f70, var_r19->f74[0].fC);
+                HySprite_SetFrame(arg0->f70, var_r19->f74[0].fC);
                 goto state_done;
             case 3:
                 HySprite_SetAnim(arg0->f70, 0x1A);
-                fn_8036FDD4(arg0->f70, 0.0f);
+                HySprite_SetFrame(arg0->f70, 0.0f);
                 goto state_done;
             default: goto bad_state;
             }
@@ -1201,10 +1201,10 @@ low_state:
             } else {
                 HySprite_SetAnim(arg0->f70, 0x19);
             }
-            fn_8036FDD4(arg0->f70, var_r19->f74[0].fC);
+            HySprite_SetFrame(arg0->f70, var_r19->f74[0].fC);
             goto state_done;
 bad_state:
-            fn_800179FC(arg0, lbl_803C7628.sAA);
+            GnkTagErrorf(arg0, lbl_803C7628.sAA);
 state_done:
             temp_f0 = IzItoF(var_r19->f74[0].f8) / 255.0f;
             temp_r3_2 = arg0->f70;
@@ -1212,7 +1212,7 @@ state_done:
             temp_r3_2->f68 = temp_f0;
             HySprite_Draw(arg0->f70, 1);
             var_r19->f74[0].fC += 2.0f;
-            if (var_r19->f74[0].fC > fn_8036FD98(arg0->f70)) {
+            if (var_r19->f74[0].fC > HySprite_GetAnimEnd(arg0->f70)) {
                 var_r19->f74[0].fC = 0.0f;
             }
             if ((s32) var_r19->f74[0].f4 != 3) {
@@ -1222,7 +1222,7 @@ state_done:
                 temp_f19 = (-24.0f) * (f32) temp_r5 / 2.0f;
                 temp_f17 = 24.0f * (f32) temp_r0_5;
                 temp_f16 = 24.0f * (f32) temp_r5;
-                temp_r16_2 = (S80362BB0 *)fn_8000FBB0(2);
+                temp_r16_2 = (S80362BB0 *)GnkEnvGet(2);
                 HyEnv_CommitAttr(temp_r16_2);
                 temp_r16_2->f120->f42 = 0xA4;
                 fn_800BBAC0(temp_r24->f0, 1);
@@ -1231,9 +1231,9 @@ state_done:
                 temp_r3_3->f28 = temp_f19;
                 temp_r3_3->f2C = temp_f17;
                 temp_r3_3->f30 = temp_f16;
-                fn_800B9CC8(temp_r24->f0, 0, 0, 0x14, 2, var_r19->f74[0].f8 << 0x18, 0);
-                fn_800BA014(temp_r24->f0);
-                temp_r16_3 = (S80362BB0 *)fn_8000FBB0(2);
+                GnuTextBuf_SetRectColor(temp_r24->f0, 0, 0, 0x14, 2, var_r19->f74[0].f8 << 0x18, 0);
+                GnuTextBuf_Draw(temp_r24->f0);
+                temp_r16_3 = (S80362BB0 *)GnkEnvGet(2);
                 HyEnv_CommitAttr(temp_r16_3);
                 temp_r16_3->f120->f42 = 0xA6;
                 fn_800BBAC0(temp_r24->f0, 1);
@@ -1242,22 +1242,22 @@ state_done:
                 temp_r3_4->f28 = temp_f19;
                 temp_r3_4->f2C = temp_f17;
                 temp_r3_4->f30 = temp_f16;
-                fn_800B9CC8(temp_r24->f0, 0, 0, 0x14, 2, (var_r19->f74[0].f8 << 0x18) | 0xCA0000 | 0xD4ED, 0);
-                fn_800BA014(temp_r24->f0);
+                GnuTextBuf_SetRectColor(temp_r24->f0, 0, 0, 0x14, 2, (var_r19->f74[0].f8 << 0x18) | 0xCA0000 | 0xD4ED, 0);
+                GnuTextBuf_Draw(temp_r24->f0);
             }
         }
         i += 1;
         var_r19 = (AmvMap *)&var_r19->f10;
     } while (i < 0x13);
     HyEnv_PopMatrix(gHyCurrentEnv);
-    temp_r16_4 = (S80362BB0 *)fn_8000FBB0(1);
+    temp_r16_4 = (S80362BB0 *)GnkEnvGet(1);
     HyEnv_CommitAttr(temp_r16_4);
     HyAttr_SetFlags(((s32)temp_r16_4->f120), -0x801, 0);
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801F2CC0(AmvMap *arg0, S80362BB0 *arg1) {
-    s32 fn_801E7A80(s32);
+    s32 AmvControl_GetMapType(s32);
     void HyEnv_CommitAttr(void *);
     u8 __cvt_fp2unsigned(f32);
     extern const T_fn_801F2CC0_entry lbl_803C73A8[];
@@ -1271,9 +1271,9 @@ void fn_801F2CC0(AmvMap *arg0, S80362BB0 *arg1) {
     T_fn_801F2CC0_entry *entry;
     T_fn_801F2CC0_obj *obj;
 
-    fn_801E7A80(((s32)arg0->f34));
+    AmvControl_GetMapType(((s32)arg0->f34));
     index = arg0->f1B4;
-    index += fn_801E7A80(((s32)arg0->f34)) * 6;
+    index += AmvControl_GetMapType(((s32)arg0->f34)) * 6;
     HyEnv_CommitAttr(arg1);
     obj = (T_fn_801F2CC0_obj *)(arg1->f120);
     index <<= 5;
@@ -1299,13 +1299,13 @@ void fn_801F2CC0(AmvMap *arg0, S80362BB0 *arg1) {
 }
 #pragma global_optimizer reset
 void fn_801F2E3C(AmvMap *arg0) {
-s32 fn_801E7A80(s32);
+s32 AmvControl_GetMapType(s32);
 M2C_UNK ScrReadFlag(Variant*,s32,s32);
 M2C_UNK IzFree(void*,s32);
 extern s32 lbl_803C7360[];
 Variant v;
 s32 kind, index, value, stage, minor, n, type, major;
-kind=fn_801E7A80(((s32)arg0->f34));
+kind=AmvControl_GetMapType(((s32)arg0->f34));
 stage=arg0->f34->f45C;
 value=0;
 index=lbl_803C7360[arg0->f1B4+kind*6]-1;
@@ -1352,14 +1352,14 @@ else value=300;
 break;
 default:if (&v.obj != NULL) { void *obj = v.obj; T_fn_801F2E3C_obj *vT_fn_801F2E3C_obj3 = (T_fn_801F2E3C_obj *)obj; if (obj && --vT_fn_801F2E3C_obj3->f8==0) IzFree(obj,0); } return;
 }
-fn_801F1BCC(arg0,index,value);
+AmvMap_ShowNode(arg0,index,value);
 if (&v.obj != NULL) { void *obj = v.obj; T_fn_801F2E3C_obj *vT_fn_801F2E3C_obj4 = (T_fn_801F2E3C_obj *)obj; if (obj && --vT_fn_801F2E3C_obj4->f8==0) IzFree(obj,0); }
 }
 
-void fn_801F3280(u32 arg0, s32 arg1) {
+void AmvMap_AbkCallback(u32 arg0, s32 arg1) {
     M2C_UNK SysRequestAdvSE(s32, s32, s32);
     s32 MrsGetUnit(s32);
-    void fn_801E9400(s32, s32, s32);
+    void AmvControl_SetFlag(s32, s32, s32);
     s32 temp;
 
     if (arg0 == 3) {
@@ -1370,7 +1370,7 @@ void fn_801F3280(u32 arg0, s32 arg1) {
         case 1:
             temp = MrsGetUnit(0x1014);
             if (temp != 0) {
-                fn_801E9400(temp, 0x15, 0);
+                AmvControl_SetFlag(temp, 0x15, 0);
             }
             break;
         }
@@ -1379,8 +1379,8 @@ void fn_801F3280(u32 arg0, s32 arg1) {
 
 void fn_801F32E8(AmvMap *arg0, s32 arg1) {
     void *GnkNew(s32);
-    s32 fn_800BE474(s32, s32);
-    s32 fn_801E7A80(s32);
+    s32 GnuChunk_GetChild(s32, s32);
+    s32 AmvControl_GetMapType(s32);
     s32 OSSleepTicks(s32, s32);
     void *HyModel_ctor(void *, s32);
     void *HyMotion_ctor(void *, s32);
@@ -1397,17 +1397,17 @@ void fn_801F32E8(AmvMap *arg0, s32 arg1) {
     s32 mode, idx, i, a, b, j;
     f32 z, f29, f30, f28, x;
 
-    if (fn_801E7A80(((s32)arg0->f34)) != 0) return;
+    if (AmvControl_GetMapType(((s32)arg0->f34)) != 0) return;
     mode = arg0->f1B4;
     idx = arg0->f1B8 * 2 + 1;
     switch (mode) {
     case 1: {
         arg0->f1C4 = 2;
         obj = (S801E417C *)GnkNew(0x98);
-        if (obj != NULL) obj = (S801E417C *)HyModel_ctor(obj, fn_800BE474(arg1, idx));
+        if (obj != NULL) obj = (S801E417C *)HyModel_ctor(obj, GnuChunk_GetChild(arg1, idx));
         arg0->f1D0 = obj;
         obj = (S801E417C *)GnkNew(0x48);
-        if (obj != NULL) obj = (S801E417C *)HyTexture_ctor(obj, fn_800BE474(arg1, idx + 1), 0);
+        if (obj != NULL) obj = (S801E417C *)HyTexture_ctor(obj, GnuChunk_GetChild(arg1, idx + 1), 0);
         arg0->f1D4 = (Obj803DFE00V *)obj;
         while (((u32)((HyTexture *)arg0->f1D0)->f90) != 0) {
             OSSleepTicks(0, (*(u32 *)0x800000F8 >> 2) / 1000000);
@@ -1418,7 +1418,7 @@ void fn_801F32E8(AmvMap *arg0, s32 arg1) {
         ep = arg0;
         for (i = 0; i < 2; i++) {
             obj = (S801E417C *)GnkNew(0x48);
-            if (obj != NULL) obj = (S801E417C *)HyMotion_ctor(obj, fn_800BE474(arg1, idx + i + 2));
+            if (obj != NULL) obj = (S801E417C *)HyMotion_ctor(obj, GnuChunk_GetChild(arg1, idx + i + 2));
             ep->f1D8 = obj;
             ep = (AmvMap *)&ep->f4;
         }
@@ -1446,13 +1446,13 @@ void fn_801F32E8(AmvMap *arg0, s32 arg1) {
     case 3:
         arg0->f1C4 = 3;
         obj = (S801E417C *)GnkNew(0x98);
-        if (obj != NULL) obj = (S801E417C *)HyModel_ctor(obj, fn_800BE474(arg1, idx));
+        if (obj != NULL) obj = (S801E417C *)HyModel_ctor(obj, GnuChunk_GetChild(arg1, idx));
         arg0->f1D0 = obj;
         while (((u32)((HyTexture *)arg0->f1D0)->f90) != 0) {
             OSSleepTicks(0, (*(u32 *)0x800000F8 >> 2) / 1000000);
         }
         obj = (S801E417C *)GnkNew(0x48);
-        if (obj != NULL) obj = (S801E417C *)HyMotion_ctor(obj, fn_800BE474(arg1, idx + 1));
+        if (obj != NULL) obj = (S801E417C *)HyMotion_ctor(obj, GnuChunk_GetChild(arg1, idx + 1));
         arg0->f1D8 = obj;
         obj = (S801E417C *)GnkNew(0x150);
         if (obj != NULL) {
@@ -1486,11 +1486,11 @@ void fn_801F32E8(AmvMap *arg0, s32 arg1) {
 }
 
 void fn_801F37E4(AmvMap *arg0) {
-    s32 fn_801E7A80(s32);
+    s32 AmvControl_GetMapType(s32);
     void fn_801F3848(AmvMap *);
     M2C_UNK fn_801F3D18(AmvMap *);
 
-    if (fn_801E7A80(((s32)arg0->f34)) == 0) {
+    if (AmvControl_GetMapType(((s32)arg0->f34)) == 0) {
         switch (arg0->f1B4) {
         case 1:
             fn_801F3848(arg0);
@@ -1551,7 +1551,7 @@ extern MoveVector3848 lbl_803C7618;
                 var_r4 += 0xFFFF;
             }
             var_r24->f234 = (s32) var_r4;
-            fn_801F1088(var_r23, var_r4 - 0x4000);
+            AmvAngleToVec(var_r23, var_r4 - 0x4000);
             var_r24->f1F8 = 0.0f;
             IzVec_Normalize((f32*)var_r23, (f32*)var_r23);
             ((M2C_UNK (*)(void *,void *,f32))IzVec_Scale)(var_r23, var_r23, 0.1f);
@@ -1696,9 +1696,9 @@ i++;p = (AmvMap *)&p->f6C;m+=0x6C;pos+=0x6C;
 }while(i<3);
 }
 
-s32 fn_801F50DC(void *arg0);
+s32 AmvPuppet_GetMode(void *arg0);
 
-s32 fn_801F50F0(void *arg0);
+s32 AmvPuppet_GetCharID(void *arg0);
 
 extern void IzTask_Kill();
 extern void IzTask_Phase1Pre();

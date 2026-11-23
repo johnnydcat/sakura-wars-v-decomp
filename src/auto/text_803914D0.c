@@ -1,7 +1,7 @@
 /* Functions from 0x803914D0 to 0x803926FC, a part of text_80390EEC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80391A00: first parameter of fn_80391A10 */
+/* S80391A00: first parameter of IzParticle_Update */
 #define S80391A00_MEMBERS \
     u8 *f0; \
     s32 f4; \
@@ -62,7 +62,7 @@
     f32 f108; \
     f32 f10C;
 typedef struct S80391A00 { S80391A00_MEMBERS } S80391A00;
-/* S80391A9C: first parameter of fn_80391A9C, fn_803920C0, fn_803922EC */
+/* S80391A9C: first parameter of IzParticle_UpdateOne, IzParticle_CalcPattern, fn_803922EC */
 #define S80391A9C_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -99,23 +99,23 @@ typedef struct S80392618 { S80392618_MEMBERS } S80392618;
     u8 p0[0x20]; \
     s32 f20;
 typedef struct S80392650 { S80392650_MEMBERS } S80392650;
-/* S80392664: first parameter of fn_80392664 */
+/* S80392664: first parameter of IzParticle_SetTimeOffset */
 #define S80392664_MEMBERS \
     u8 p0[0x80]; \
     f32 f80;
 typedef struct S80392664 { S80392664_MEMBERS } S80392664;
-/* S80392674: first parameter of fn_80392674 */
+/* S80392674: first parameter of IzParticle_SetPattern */
 #define S80392674_MEMBERS \
     u8 p0[0xF4]; \
     s32 fF4; \
     f32 fF8;
 typedef struct S80392674 { S80392674_MEMBERS } S80392674;
-/* S803926AC: first parameter of fn_803926AC */
+/* S803926AC: first parameter of IzParticle_SetAspect */
 #define S803926AC_MEMBERS \
     u8 p0[0xF0]; \
     f32 fF0;
 typedef struct S803926AC { S803926AC_MEMBERS } S803926AC;
-/* S803926BC: first parameter of fn_803926BC */
+/* S803926BC: first parameter of IzParticle_SetColor */
 #define S803926BC_MEMBERS \
     u8 p0[0xC4]; \
     f32 fC4; \
@@ -158,7 +158,7 @@ struct T_fn_803914D0_particle { T_fn_803914D0_particle_MEMBERS };
     s32 f2C;
 struct T_fn_80391A9C_out { T_fn_80391A9C_out_MEMBERS };
 
-/* .rodata 0x803DAFC8-0x803DB498: particle UV-rect tables of fn_803914D0's file (one section base in the target) */
+/* .rodata 0x803DAFC8-0x803DB498: particle UV-rect tables of IzParticle_Init's file (one section base in the target) */
 typedef struct UvRect914D0 { f32 u0, v0, u1, v1; } UvRect914D0;
 const UvRect914D0 lbl_803DAFC8[1] = {
     { 0.0f, 0.0f, 1.0f, 1.0f }
@@ -391,7 +391,7 @@ typedef struct O914D0 {
     struct T_fn_803914D0_particle f114[1]; /* i04 particles of 0x60 bytes follow the header */
 } O914D0;
 
-void fn_803914D0(O914D0 *o, const P914D0 *p, s32 arg2) {
+void IzParticle_Init(O914D0 *o, const P914D0 *p, s32 arg2) {
     f32 IzFRand(f32);
     s32 mode;
     T_fn_803914D0_particle *particle;
@@ -494,17 +494,17 @@ void fn_803914D0(O914D0 *o, const P914D0 *p, s32 arg2) {
     }
 }
 
-void fn_80391A00(void *arg0, s32 arg1, f32 farg0) {
-    M2C_UNK fn_80391A10(S80391A00 *, const T_lbl_803DB498 *, s32, f32);
-    fn_80391A10(arg0, &lbl_803DB498, arg1, farg0);
+void IzParticle_UpdateDefault(void *arg0, s32 arg1, f32 farg0) {
+    M2C_UNK IzParticle_Update(S80391A00 *, const T_lbl_803DB498 *, s32, f32);
+    IzParticle_Update(arg0, &lbl_803DB498, arg1, farg0);
 }
 
 typedef const T_lbl_803DB498 *Arg2_80391A9C;
 
-M2C_UNK fn_80391A10(S80391A00 *arg0, const T_lbl_803DB498 *arg1, s32 arg2, f32 farg0);
+M2C_UNK IzParticle_Update(S80391A00 *arg0, const T_lbl_803DB498 *arg1, s32 arg2, f32 farg0);
 
-M2C_UNK fn_80391A10(S80391A00 *arg0, const T_lbl_803DB498 *arg1, s32 arg2, f32 farg0) {
-    void fn_80391A9C(S80391A9C *, S80391A00 *, Arg2_80391A9C, s32, f32);
+M2C_UNK IzParticle_Update(S80391A00 *arg0, const T_lbl_803DB498 *arg1, s32 arg2, f32 farg0) {
+    void IzParticle_UpdateOne(S80391A9C *, S80391A00 *, Arg2_80391A9C, s32, f32);
     u8 *var_r31;
     s32 var_r30;
 
@@ -516,23 +516,23 @@ M2C_UNK fn_80391A10(S80391A00 *arg0, const T_lbl_803DB498 *arg1, s32 arg2, f32 f
     arg0->fC = 0;
     if (var_r30 > 0) {
         do {
-            fn_80391A9C((S80391A9C *)var_r31, arg0, arg1, arg2, farg0);
+            IzParticle_UpdateOne((S80391A9C *)var_r31, arg0, arg1, arg2, farg0);
             var_r30 -= 1;
             var_r31 += 0x60;
         } while (var_r30 != 0);
     }
 }
 
-void fn_80391A9C(S80391A9C *arg0,S80391A00 *arg1,Arg2_80391A9C arg2,s32 arg3,f32 time);
+void IzParticle_UpdateOne(S80391A9C *arg0,S80391A00 *arg1,Arg2_80391A9C arg2,s32 arg3,f32 time);
 
-void fn_80391A9C(S80391A9C *arg0,S80391A00 *arg1,Arg2_80391A9C arg2,s32 arg3,f32 time) {
+void IzParticle_UpdateOne(S80391A9C *arg0,S80391A00 *arg1,Arg2_80391A9C arg2,s32 arg3,f32 time) {
 s32 __cvt_fp2unsigned();
 f64 atan2(f64,f64);
 void fn_803922EC(S80391A9C *,S80391A00 *,u32,s32);
 void fn_80391CBC(f32 *,f32 *,f32 *,S80391A9C *,S80391A00 *,f32);
 void fn_80391F84(f32 *,f32 *,f32 *,f32 *,S80391A9C *,S80391A00 *,f32);
-void fn_80392070(f32 *,f32 *,S80391A9C *,S80391A00 *,f32);
-s32 fn_803920C0(S80391A9C *,S80391A00 *,f32);
+void IzParticle_CalcScale(f32 *,f32 *,S80391A9C *,S80391A00 *,f32);
+s32 IzParticle_CalcPattern(S80391A9C *,S80391A00 *,f32);
 void fn_80392130(u8 *,u8 *,u8 *,u8 *,S80391A9C *,S80391A00 *,f32);
 
 u8 r,g,b,a;
@@ -561,8 +561,8 @@ arg0->f0=x;arg0->f4=y;arg0->f8=z;
 }
 fn_80391CBC((f32*)out,&out->f4,&out->f8,arg0,arg1,t);
 fn_80391F84(&out->f14,&out->f18,&out->f1C,&out->f20,arg0,arg1,t);
-fn_80392070(&out->fC,&out->f10,arg0,arg1,t);
-out->f28=fn_803920C0(arg0,arg1,t);
+IzParticle_CalcScale(&out->fC,&out->f10,arg0,arg1,t);
+out->f28=IzParticle_CalcPattern(arg0,arg1,t);
 fn_80392130(&r,&g,&b,&a,arg0,arg1,t);
 out->f24=(r|(g<<8))|((a<<24)|(b<<16));
 out->f2C=0;
@@ -573,7 +573,7 @@ arg1->fC++;
 void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, S80391A9C *arg3, S80391A00 *arg4, f32 farg0);
 
 void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, S80391A9C *arg3, S80391A00 *arg4, f32 farg0) {
-    f32 fn_8039227C(f32);
+    f32 IzFExpApprox(f32);
     M2C_UNK IzSinCosIdx(f32 *, f32 *, s32);
 
     f32 out[3];
@@ -595,7 +595,7 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, S80391A9C *arg3, S80391A00 *ar
     temp_f31 = arg4->f84;
     if (temp_f0 != temp_f31) {
         temp_f30 = farg0 / temp_f31;
-        temp_f2 = (1.0f - fn_8039227C(-(temp_f31 * farg0))) / (temp_f31 * temp_f31);
+        temp_f2 = (1.0f - IzFExpApprox(-(temp_f31 * farg0))) / (temp_f31 * temp_f31);
         *arg0 = arg3->f20 * temp_f30 + temp_f2 * (temp_f31 * arg3->f10 - arg3->f20);
         *arg1 = arg3->f24 * temp_f30 + temp_f2 * (temp_f31 * arg3->f14 - arg3->f24);
         *arg2 = arg3->f28 * temp_f30 + temp_f2 * (temp_f31 * arg3->f18 - arg3->f28);
@@ -674,9 +674,9 @@ void fn_80391F84(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, S80391A9C *arg4, S8
     *arg3 = arg5->f9C[i3];
 }
 
-void fn_80392070(f32 *arg0, f32 *arg1, S80391A9C *arg2, S80391A00 *arg3, f32 farg0);
+void IzParticle_CalcScale(f32 *arg0, f32 *arg1, S80391A9C *arg2, S80391A00 *arg3, f32 farg0);
 
-void fn_80392070(f32 *arg0, f32 *arg1, S80391A9C *arg2, S80391A00 *arg3, f32 farg0) {
+void IzParticle_CalcScale(f32 *arg0, f32 *arg1, S80391A9C *arg2, S80391A00 *arg3, f32 farg0) {
 
     *arg0 = *arg1 = (farg0 * arg3->fEC) + arg2->f54;
     *arg1 *= arg3->fF0;
@@ -688,9 +688,9 @@ void fn_80392070(f32 *arg0, f32 *arg1, S80391A9C *arg2, S80391A00 *arg3, f32 far
     }
 }
 
-s32 fn_803920C0(S80391A9C *arg0, S80391A00 *arg1, f32 farg0);
+s32 IzParticle_CalcPattern(S80391A9C *arg0, S80391A00 *arg1, f32 farg0);
 
-s32 fn_803920C0(S80391A9C *arg0, S80391A00 *arg1, f32 farg0) {
+s32 IzParticle_CalcPattern(S80391A9C *arg0, S80391A00 *arg1, f32 farg0) {
     s32 temp_r31;
 
     temp_r31 = arg1->fF4 * IzF32ToS32(arg1->fF8 * farg0);
@@ -744,9 +744,9 @@ void fn_80392130(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, S80391A9C *arg4, S80391
     *arg3 = (u8) ((s32 (*)(f32, f32, f32)) IzF32ToU32)(scale * (f31 * (end[3] - start[3]) + start[3]), scale, 255.0f);
 }
 
-f32 fn_8039227C(f32 farg0);
+f32 IzFExpApprox(f32 farg0);
 
-f32 fn_8039227C(f32 farg0) {
+f32 IzFExpApprox(f32 farg0) {
 
     s32 neg;
     f32 sum;
@@ -846,13 +846,13 @@ void fn_80392650(S80392650 *arg0) {
     }
 }
 
-void fn_80392664(S80392664 *arg0, f32 farg0) {
+void IzParticle_SetTimeOffset(S80392664 *arg0, f32 farg0) {
     if (arg0 != NULL) {
         arg0->f80 = farg0;
     }
 }
 
-void fn_80392674(S80392674 *arg0, s32 arg1, f32 farg0) {
+void IzParticle_SetPattern(S80392674 *arg0, s32 arg1, f32 farg0) {
 
     f32 var_f0;
 
@@ -866,13 +866,13 @@ void fn_80392674(S80392674 *arg0, s32 arg1, f32 farg0) {
     }
 }
 
-void fn_803926AC(S803926AC *arg0, f32 farg0) {
+void IzParticle_SetAspect(S803926AC *arg0, f32 farg0) {
     if (arg0 != NULL) {
         arg0->fF0 = farg0;
     }
 }
 
-void fn_803926BC(S803926BC *arg0, const f32 *arg1) {
+void IzParticle_SetColor(S803926BC *arg0, const f32 *arg1) {
     f32 *dst;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {

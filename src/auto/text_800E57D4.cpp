@@ -1,7 +1,7 @@
 /* Functions from 0x800E57D4 to 0x800E5DE8, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 /* structs of this unit (struct conversion, hgen) */
 
 typedef struct Str803BB628 {
@@ -40,7 +40,7 @@ extern const char lbl_803BB5A0[];
 extern const void *const lbl_803BB5B8[];
 extern const char lbl_803BB618[];
 extern const Str803BB628 lbl_803BB628;
-extern M2C_UNK lbl_803F7328[];
+extern M2C_UNK LdEbg_vtbl[];
 
 void IzFree(void *, s32);
 
@@ -54,7 +54,7 @@ void *GnkTask_New(s32);
 
 M2C_UNK GnkTask_Delete(void *);
 
-M2C_UNK fn_800179FC(s32, void *, ...);
+M2C_UNK GnkTagErrorf(s32, void *, ...);
 M2C_UNK MrsUnit_dtor(void *, s32);
 
 typedef struct Triple {
@@ -74,21 +74,21 @@ s32 GnuWipe_SetVisible(void *arg0, s32 arg1);
 extern u8 lbl_803B9758[];
 M2C_UNK GnuWipe_Start(void *arg0);
 
-void * fn_800BFEDC(void *arg0, void *arg1, s32 arg2, s32 arg3);
+void * GnuWipeFade_ctor(void *arg0, void *arg1, s32 arg2, s32 arg3);
 
-void fn_800BFF78(void *arg0, f32 farg0);
+void GnuWipeFade_SetParam(void *arg0, f32 farg0);
 
 s32 GnuWipeManager_SetWipe(void *arg0, void *arg1);
 
 s32 GnuWipeManager_Get(void);
 
-void * fn_800E3D24(void *arg0, void *arg1, const char *arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11);
+void * LdCatalog_ctor(void *arg0, void *arg1, const char *arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11);
 
-void *fn_800E57D4(Obj803F7328 *arg0) {
+void *LdEbg_ctor(Obj803F7328 *arg0) {
     M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
 
     ((M2C_UNK (*)(void *))LdViewerBase_ctor)(arg0);
-    arg0->f10 = lbl_803F7328;
+    arg0->f10 = LdEbg_vtbl;
     arg0->f598 = 0;
     arg0->f59C = 0;
     arg0->f94 = 0;
@@ -96,13 +96,13 @@ void *fn_800E57D4(Obj803F7328 *arg0) {
     return arg0;
 }
 
-void *fn_800E5824(Obj803F7328 *arg0, s32 arg1) {
+void *LdEbg_dtor(Obj803F7328 *arg0, s32 arg1) {
 
     Obj803DFE00V *obj;
 
     if (arg0 != NULL) {
         obj = ((Obj803DFE00V *)arg0->f598);
-        arg0->f10 = lbl_803F7328;
+        arg0->f10 = LdEbg_vtbl;
         if (obj != NULL) {
             obj->m800074F8();
             arg0->f598 = NULL;
@@ -122,20 +122,20 @@ void *fn_800E5824(Obj803F7328 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800E58E0(void) {
+void LdEbg_Phase2Pre(void) {
 
 }
 
-void fn_800E58E4(void) {
+void LdEbg_Phase3Pre(void) {
 
 }
 
-void fn_800E58E8(Obj803F7328 *arg0) {
-    M2C_UNK fn_8000FD20(void);
+void LdEbg_SetWipe(Obj803F7328 *arg0) {
+    M2C_UNK GnkEnvGetLastIndex(void);
     M2C_UNK GnuWipeManager_SetWipe(void *, void *);
     M2C_UNK GnuWipe_Start(void *);
     void *GnkTask_New(s32);
-    void *fn_800BFEDC(void *, void *, s32, s32);
+    void *GnuWipeFade_ctor(void *, void *, s32, s32);
 
     void *var_r31;
     void *temp_r30;
@@ -143,21 +143,21 @@ void fn_800E58E8(Obj803F7328 *arg0) {
     temp_r30 = (void *) GnuWipeManager_Get();
     var_r31 = GnkTask_New(0x84);
     if (var_r31 != NULL) {
-        var_r31 = fn_800BFEDC(var_r31, temp_r30, fn_8000FD20(), 0xFFFF);
+        var_r31 = GnuWipeFade_ctor(var_r31, temp_r30, GnkEnvGetLastIndex(), 0xFFFF);
     }
-    fn_800BFF78(var_r31, 12.0f);
+    GnuWipeFade_SetParam(var_r31, 12.0f);
     GnuWipe_SetVisible(var_r31, 1);
     GnuWipe_Start(var_r31);
     GnuWipeManager_SetWipe(temp_r30, var_r31);
 }
 
-void fn_800E597C(Obj803F7328 *arg0) {
+void LdEbg_StateLoad(Obj803F7328 *arg0) {
     struct Item { s16 id; s16 unk2; s16 val; u8 pad[8]; };
     void MrsUnit_SetResult(void *, s32 *);
-    M2C_UNK fn_800179FC(s32, void *, ...);
+    M2C_UNK GnkTagErrorf(s32, void *, ...);
     void *GnkTask_New(s32);
-    s32 fn_800785A0(s32);
-    void *fn_800E3D24(void *, void *, const char *, s32, void *, s32, s32, s32, s32, s32, s32, s32);
+    s32 MrsGrIsEbgSeen(s32);
+    void *LdCatalog_ctor(void *, void *, const char *, s32, void *, s32, s32, s32, s32, s32, s32, s32);
     M2C_UNK MrsUnit_PostCommandWait0(void *, s32, s32);
     void *LdEbgViewer_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
     M2C_UNK MrsUnit_PostCommand0(void *, s32);
@@ -178,13 +178,13 @@ void fn_800E597C(Obj803F7328 *arg0) {
     case 0:
         arg0->f5A0 = arg0->f38;
         if ((u32)(arg0->f5A0 - 1) > 6) {
-            fn_800179FC((s32)arg0, (void *)lbl_803BB628.s0);
+            GnkTagErrorf((s32)arg0, (void *)lbl_803BB628.s0);
         }
         e = &((const ItemTable803BB5B8 *)lbl_803BB5B8)[arg0->f5A0];
         arg0->f94 = e->count;
         {
             for (i = 0; i < arg0->f94; i++) {
-                if (fn_800785A0(((struct Item *)e->tbl)[i].id) != 0) {
+                if (MrsGrIsEbgSeen(((struct Item *)e->tbl)[i].id) != 0) {
                     arg0->f98[i].state = 0;
                     arg0->f98[i].idx = i;
                     arg0->f98[i].val = ((struct Item *)e->tbl)[i].val;
@@ -197,7 +197,7 @@ void fn_800E597C(Obj803F7328 *arg0) {
         }
         p = GnkTask_New(0x224);
         if (p != NULL) {
-            p = fn_800E3D24(p, arg0, lbl_8056F4C8, e->unk0, arg0->f98, arg0->f94, 0, -1,
+            p = LdCatalog_ctor(p, arg0, lbl_8056F4C8, e->unk0, arg0->f98, arg0->f94, 0, -1,
                             arg0->f94, 0, 0, 0);
         }
         arg0->f59C = (s32)p;
@@ -217,10 +217,10 @@ void fn_800E597C(Obj803F7328 *arg0) {
     }
 }
 
-void fn_800E5B48(Obj803F7328 *arg0) {
+void LdEbg_StateMain(Obj803F7328 *arg0) {
 void MrsUnit_SetResult(void *,s32 *);
 M2C_UNK MrsUnit_PostCommandWait1(void *,s32,s32,f32 *);
-void fn_800E58E8(Obj803F7328 *);
+void LdEbg_SetWipe(Obj803F7328 *);
 s32 a,b,c;
 switch(arg0->f58) {
 case 0: arg0->f5A4=0;
@@ -234,7 +234,7 @@ break;
 case 11:
 arg0->f5A4=((LdViewerBase *)arg0->f59C)->f80;
 if(arg0->f5A4<0) goto done;
-fn_800E58E8(arg0);
+LdEbg_SetWipe(arg0);
 case 20:
 arg0->f58=20;
 b=arg0->f5A4;
@@ -243,7 +243,7 @@ arg0->f58++;
 break;
 case 21:
 arg0->f5A4=((LdViewerBase *)arg0->f598)->f80;
-fn_800E58E8(arg0);
+LdEbg_SetWipe(arg0);
 goto again;
 case 30:
 done:
@@ -258,7 +258,7 @@ void LdEbgPrintDebug(s32 arg0) {
     struct Item { s16 id; s16 unk2; s16 val; u8 pad[8]; };
     struct Str { u8 pad[8]; s32 ref; char text[1]; };
     void GnkPrintf(const void *, ...);
-    s32 fn_800785A0(s32);
+    s32 MrsGrIsEbgSeen(s32);
     void IzFree(void *, s32);
     M2C_UNK IzString_AppendFormat(void *, ...);
 
@@ -276,7 +276,7 @@ void LdEbgPrintDebug(s32 arg0) {
         for (j = 0; j < 3; j++) {
             str = (Str *)NULL;
             for (k = 0; k < 3; k++) {
-                if (fn_800785A0(((struct Item *)e->tbl)[i * 9 + j * 3 + k].id) != 0) {
+                if (MrsGrIsEbgSeen(((struct Item *)e->tbl)[i * 9 + j * 3 + k].id) != 0) {
                     IzString_AppendFormat(&str, lbl_803BB628.s42, ((struct Item *)e->tbl)[i * 9 + j * 3 + k].id);
                 } else {
                     IzString_AppendFormat(&str, lbl_803BB628.s49);
@@ -324,12 +324,12 @@ extern __declspec(section ".data") char *const lbl_803F7308[8] = {
     (char *)lbl_80572234, (char *)lbl_80572238, (char *)lbl_80572240, (char *)lbl_80572248,
     (char *)lbl_80572250, (char *)lbl_80572258, (char *)lbl_80572260, (char *)lbl_80572268
 };
-M2C_UNK lbl_803F7328[18] = {
-    0, 0, (M2C_UNK)&fn_800E5824, (M2C_UNK)&MrsUnit_Phase1Pre,
-    (M2C_UNK)&IzTask_Phase1Post, (M2C_UNK)&fn_800E58E0, (M2C_UNK)&IzTask_Phase2Post, (M2C_UNK)&fn_800E58E4,
+M2C_UNK LdEbg_vtbl[18] = {
+    0, 0, (M2C_UNK)&LdEbg_dtor, (M2C_UNK)&MrsUnit_Phase1Pre,
+    (M2C_UNK)&IzTask_Phase1Post, (M2C_UNK)&LdEbg_Phase2Pre, (M2C_UNK)&IzTask_Phase2Post, (M2C_UNK)&LdEbg_Phase3Pre,
     (M2C_UNK)&IzTask_Phase3Post, (M2C_UNK)&IzTask_Phase4Pre, (M2C_UNK)&IzTask_Phase4Post, (M2C_UNK)&IzTask_CanDelete,
     (M2C_UNK)&IzTask_Slot30, (M2C_UNK)&IzTask_Kill, (M2C_UNK)&MrsUnit_SaveHsl, (M2C_UNK)&MrsUnit_PrintStatus,
-    (M2C_UNK)&fn_800E597C, (M2C_UNK)&fn_800E5B48
+    (M2C_UNK)&LdEbg_StateLoad, (M2C_UNK)&LdEbg_StateMain
 };
 
 /* .rodata 803BAA60-803BB698 */

@@ -3,8 +3,8 @@
 #include "cls/GameState.h"
 typedef struct StrPool_803C34B8 { char s0[39]; char s27[57]; } StrPool_803C34B8;
 #include "cls/S801B447C.h"
-#include "cpp/Obj803DFE00.hpp"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/GnkTask.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -188,26 +188,26 @@ extern S8019C7D0 *gSlgMain;
 typedef struct Vec4Copy { union { f32 x; u32 xi; }; union { f32 y; u32 yi; }; union { f32 z; u32 zi; }; union { f32 w; u32 wi; }; } Vec4Copy;
 typedef struct Vec4CopyWords { u32 w[sizeof(Vec4Copy) / 4]; } Vec4CopyWords; /* Vec4Copy as words: C++ would copy it member by member */
 
-s32 *fn_801C116C(void *);
+s32 *SlgUnit_GetTeamData(void *);
 
 void IzMemSet(void *, s32, s32);
 
-Ret801C8D28 fn_801C8D28(void *);
+Ret801C8D28 SlgUnit_UpdateTransform(void *);
 
 
 
-s32 fn_801866F0(void *, s32);
+s32 SlgMapSys_GetFieldGrid(void *, s32);
 
 M2C_UNK GnkPrintf(const char *, ...);
 
 M2C_UNK GnkDelete(void *);
 
-void fn_8019C7D0(void *arg0, s32 arg1, s32 arg2);
+void SlgMain_ChangeField(void *arg0, s32 arg1, s32 arg2);
 
 extern const char lbl_803C2BB0[];
 
 M2C_UNK GnkErrorf(char *, ...);
-s32 fn_80142D94(void *, void *, void *, void *, s32, s32, f32);
+s32 SlgGrid_FindFreePos(void *, void *, void *, void *, s32, s32, f32);
 M2C_UNK fn_8016A040(void *, void *, void *);
 
 f32 IzFRand(f32);
@@ -222,23 +222,23 @@ a=pos->xi;b=pos->yi;c=pos->zi;d=pos->wi;
 proposed.xi=a;proposed.yi=b;proposed.zi=c;proposed.wi=d;
 if(!fn_801CB5FC(arg0,arg1->f454,&proposed,0,0,0))return 0;
 if(gSlgMain)mgr=gSlgMain->f80;else mgr=0;
-obj=(void*)fn_801866F0(mgr,arg1->f454);
+obj=(void*)SlgMapSys_GetFieldGrid(mgr,arg1->f454);
 if(obj){
 *(Vec4CopyWords *)&saved = *(Vec4CopyWords *)&arg0->fBC;
 x=pos->x;y=pos->y;z=pos->z;w=pos->w;
 arg0->fBC=x;arg0->fC0=y;arg0->fC4=z;arg0->fC8=w;
 arg0->fA4|=0x02000000;arg0->fB0|=0x40;
-fn_801C8D28(arg0);
+SlgUnit_UpdateTransform(arg0);
 index=fn_801C113C(arg1);
 table=gSlgWork->f64;
 index=arg0->f240->f8[index];
 model=table->f38;
 if(!model||index>=table->f3C)model=0;else model=((void**)model)[index];
-result=fn_80142D94(obj,&proposed,(u8*)model+0x294,(void*)pos,0,arg1->f45C,1.10000002f);
+result=SlgGrid_FindFreePos(obj,&proposed,(u8*)model+0x294,(void*)pos,0,arg1->f45C,1.10000002f);
 x=saved.x;y=saved.y;z=saved.z;w=saved.w;
 arg0->fBC=x;arg0->fC0=y;arg0->fC4=z;arg0->fC8=w;
 arg0->fA4|=0x02000000;arg0->fB0|=0x40;
-fn_801C8D28(arg0);if(!result)return 0;
+SlgUnit_UpdateTransform(arg0);if(!result)return 0;
 }
 out->x=proposed.x;out->y=proposed.y;out->z=proposed.z;out->w=proposed.w;
 list=(void**)gSlgWork->f228;
@@ -261,7 +261,7 @@ f32 jitterY,jitterZ,step,scale, radius;
 u32 old, i;
 void *entry;
 old=gSlgFlag->f8;
-if(old!=arg1->f454)fn_8019C7D0(gSlgMain,arg1->f454,0);
+if(old!=arg1->f454)SlgMain_ChangeField(gSlgMain,arg1->f454,0);
 pos.x=arg1->fBC;pos.y=arg1->fC0;pos.z=arg1->fC4;pos.w=arg1->fC8;
 jitterZ=pos.z+((f32(*)(f32))IzFRand)(40.0f)-20.0f;
 jitterY=pos.y+((f32(*)(f32))IzFRand)(40.0f)-20.0f;
@@ -280,17 +280,17 @@ if(fn_801B447C(arg0,arg1,&out,&trial))goto found;
 trial.x=pos.x;trial.y=pos.y;trial.z=pos.z;trial.w=pos.w;trial.z=trial.z+step*scale;
 if(fn_801B447C(arg0,arg1,&out,&trial))goto found;
 }
-if(old!=arg1->f454)fn_8019C7D0(gSlgMain,old,0);
+if(old!=arg1->f454)SlgMain_ChangeField(gSlgMain,old,0);
 GnkErrorf(lbl_803C3488);return 0;
 found:
 arg0->f474=out.x;arg0->f478=out.y;arg0->f47C=out.z;arg0->f480=out.w;
-entry=fn_801C116C(arg1);
+entry=SlgUnit_GetTeamData(arg1);
 arg0->f484=arg1->fEC;
 arg0->f488=arg1->fF0;
 arg0->f48C=arg1->fF4;
 arg0->f490=arg1->fF8;
 ((void(*)(void*,void*,void*))fn_8016A040)(entry,(u8*)&arg0->f484,&out);
-if(old!=arg1->f454)fn_8019C7D0(gSlgMain,old,0);
+if(old!=arg1->f454)SlgMain_ChangeField(gSlgMain,old,0);
 return 1;
 }
 

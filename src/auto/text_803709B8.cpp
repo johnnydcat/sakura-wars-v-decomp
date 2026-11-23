@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/HyTexUnit.h"
 #include "cls/HyBase.h"
-#include "cpp/Obj803DF4E0.hpp"
+#include "cpp/IzBase.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -123,14 +123,14 @@ struct T_803709B8_21 { T_803709B8_21_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
-u32 fn_8037EF34(u32);
+u32 IzFourCC(u32);
 
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_80570A64;
-extern s32 lbl_80570A68;
+extern s32 gIzAdxOpenCount;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -332,11 +332,11 @@ s32 HyTexSurface_Load(S80370ED0 *arg0, s32 arg1) {
     return HyTexUnit_Load(handle, arg1);
 }
 
-void fn_80370F10(void) {
+void HyTexSurface_Slot10(void) {
 
 }
 
-void fn_80370F14(void) {
+void HyTexSurface_Slot0C(void) {
 
 }
 
@@ -417,9 +417,9 @@ void *HyTexture_ctor(HyTexture *arg0,T_fn_80370FFC_arg1 *arg1,s32 arg2){
  arg0->f40=zero;arg0->f44=zero;
  if(arg0->f4&0x40000000)return arg0;
  magic=arg1->f0;
- if(magic!=fn_8037EF34(0x48544558)){HyError(3,0x1C);arg0->f4|=0x40000000;return arg0;}
+ if(magic!=IzFourCC(0x48544558)){HyError(3,0x1C);arg0->f4|=0x40000000;return arg0;}
  n=0;source.value=(u8*)arg1+SwapU32_80370FFC(arg1->f8);scan=(T_fn_80370FFC_arg1 *)source.value;remaining=SwapU32_80370FFC(arg1->f4);
- while(remaining>0 && (chunk=scan->f0,chunk==fn_8037EF34(0x48545346))){
+ while(remaining>0 && (chunk=scan->f0,chunk==IzFourCC(0x48545346))){
  n++; headerSize=scan->f8; dataSize=scan->f4; remaining-=SwapU32_80370FFC(dataSize)+SwapU32_80370FFC(headerSize);
  scan=(T_fn_80370FFC_arg1 *)(u8*)(SwapU32p_80370FFC(&scan->f4)+(SwapU32p_80370FFC((u32*)(((u8 *)scan)+8))+(u32)scan));
  }
@@ -553,11 +553,11 @@ s32 HyTexture_IsReady(HyTexture *arg0) {
     return 1;
 }
 
-void fn_80371918(void) {
+void HyTexture_Slot10(void) {
 
 }
 
-void fn_8037191C(void) {
+void HyTexture_Slot0C(void) {
 
 }
 
@@ -843,7 +843,7 @@ s32 HyCalcScreenTexSize(s32 *arg0, u32 *arg1, u32 arg2) {
     M2C_UNK __cvt_fp2unsigned(register double);
     f32 HySystem_GetScreenWidth(void);
     f32 HySystem_GetScreenHeight(void);
-    s32 fn_80372FFC(void);
+    s32 HySystem_GetViewMode(void);
     u32 width;
     u32 height;
     u32 align;
@@ -851,7 +851,7 @@ s32 HyCalcScreenTexSize(s32 *arg0, u32 *arg1, u32 arg2) {
 
     width = __cvt_fp2unsigned(HySystem_GetScreenWidth());
     height = __cvt_fp2unsigned(HySystem_GetScreenHeight());
-    if (fn_80372FFC() == 0) {
+    if (HySystem_GetViewMode() == 0) {
         height >>= 1;
     }
     arg2 &= 0xFF;
@@ -888,20 +888,20 @@ s32 HyEnv_StencilVolumeCallback1(S80372128 *arg0) {
 
 s32 HyEnv_StencilVolumeCallback2(S80372184 *arg0) {
     M2C_UNK IzScreenFx_End(u32 **);
-    M2C_UNK fn_8039A7D8(s32);
+    M2C_UNK IzScreenFx_BeginMask(s32);
     u32 **temp_r3;
     u32 *temp_r31;
 
     temp_r3 = arg0->f8;
     temp_r31 = *temp_r3;
     IzScreenFx_End(temp_r3);
-    fn_8039A7D8(((u32) *temp_r31 >> 0x10U) & 1);
+    IzScreenFx_BeginMask(((u32) *temp_r31 >> 0x10U) & 1);
     return 1;
 }
 
 s32 HyEnv_StencilVolumeCallback3(S80372128 *arg0) {
-    M2C_UNK fn_8039A840();
-    M2C_UNK fn_8039A9CC(f32 *);
+    M2C_UNK IzScreenFx_EndMask();
+    M2C_UNK IzScreenFx_DrawColor(f32 *);
     f32 sp8[4];
     T_fn_803721C4_temp_r4 *temp_r4;
 
@@ -911,9 +911,9 @@ s32 HyEnv_StencilVolumeCallback3(S80372128 *arg0) {
         sp8[0] = temp_r4->f10;
         sp8[1] = temp_r4->f14;
         sp8[2] = temp_r4->f18;
-        fn_8039A9CC(sp8);
+        IzScreenFx_DrawColor(sp8);
     }
-    fn_8039A840();
+    IzScreenFx_EndMask();
     return 1;
 }
 
@@ -1002,7 +1002,7 @@ f32 HySystem_GetScreenWidth(void);
 
 f32 HySystem_GetScreenHeight(void);
 
-s32 fn_80372FFC(void);
+s32 HySystem_GetViewMode(void);
 
 void * HyTexUnit_ctor(void *arg0, void *arg1, s32 arg2);
 
@@ -1027,12 +1027,12 @@ extern void HyBase_GetType();
 extern void HyBase_Release();
 
 void *HyTexSurface_vtbl[8] = {
-    0, 0, &HyTexSurface_dtor, &fn_80370F14,
-    &fn_80370F10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    0, 0, &HyTexSurface_dtor, &HyTexSurface_Slot0C,
+    &HyTexSurface_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };
 void *HyTexture_vtbl[8] = {
-    0, 0, &HyTexture_dtor, &fn_8037191C,
-    &fn_80371918, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    0, 0, &HyTexture_dtor, &HyTexture_Slot0C,
+    &HyTexture_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };
 
 extern const f32 lbl_803D9D28[4] = { 1.0f, 0.0f, 0.0f, 0.0f };

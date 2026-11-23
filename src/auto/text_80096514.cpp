@@ -1,19 +1,19 @@
 /* Functions from 0x80096514 to 0x80097670, a part of text_80096048.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/GnkTask.h"
+#include "cls/IzBase.h"
 #include "cls/MrsResObject.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S80096A80: first parameter of fn_80096A80 */
+/* S80096A80: first parameter of MrsResSlot_Release */
 typedef struct S80096A80 {
     u8 p0[0x4];
     Obj803DFE00V *f4;
 } S80096A80;
-/* MrsResSet: first parameter of fn_800972B8, fn_800973F4 */
+/* MrsResSet: first parameter of MrsResSet_Setup, MrsResSet_LinkParent */
 /* the 0x28-byte slot objects of MrsResSet (constructed by MrsResSlot_ctor) */
 typedef struct MrsResSet {
     s32 f0;
@@ -42,13 +42,13 @@ typedef struct MrsResSet {
     u8 p144[0x1C];
     f32 f160;
 } MrsResSet;
-/* Obj803EAD70: vtable lbl_803EAD70 (auto/text_80096514.c); ctor/dtor fn_80096514, fn_80096570 */
-#define Obj803EAD70_MEMBERS \
+/* MrsResObjFactory: vtable MrsResObjFactory_vtbl (auto/text_80096514.c); ctor/dtor MrsResObjFactory_ctor, MrsResObjFactory_dtor */
+#define MrsResObjFactory_MEMBERS \
     u8 *f0; \
     s32 f4; \
     s32 f8; \
     s32 fC;
-typedef struct Obj803EAD70 { Obj803EAD70_MEMBERS } Obj803EAD70;
+typedef struct MrsResObjFactory { MrsResObjFactory_MEMBERS } MrsResObjFactory;
 /* MrsResSlot: vtable MrsResSlot_vtbl (auto/text_80096514.c); ctor/dtor MrsResSlot_ctor, MrsResSlot_dtor */
 typedef struct MrsResSlot {
     u8 *f0;
@@ -62,7 +62,7 @@ typedef struct MrsResSlot {
     s32 f20;
     s32 f24;
 } MrsResSlot;
-/* MrsResSet: vtable MrsResSet_vtbl (auto/text_80096514.c); ctor/dtor MrsResSet_ctor, MrsResSet_dtor; alloc size 0x164; base Obj803DFE00 */
+/* MrsResSet: vtable MrsResSet_vtbl (auto/text_80096514.c); ctor/dtor MrsResSet_ctor, MrsResSet_dtor; alloc size 0x164; base GnkTask */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80096AF8_arg2 T_fn_80096AF8_arg2;
 typedef struct T_fn_80096C94_ret T_fn_80096C94_ret;
@@ -145,47 +145,47 @@ struct MsgEntry {
 
 M2C_UNK GnkDelete(void *);
 s32 GnkNewArray(s32);
-s32 fn_80096C94(MrsResSlot *);
+s32 MrsResSlot_GetParts(MrsResSlot *);
 s32 MrsResSlot_Command2(MrsResSlot *, s32, s32 *, s32 *);
-void fn_800973F4(MrsResSet *, s32);
-void fn_800974A4(MrsResSet *);
+void MrsResSet_LinkParent(MrsResSet *, s32);
+void MrsResSet_SetPriorities(MrsResSet *);
 void IzMemCopy(void *, void *, s32);
 
 void *GnkNew(s32);
-M2C_UNK fn_80097670(void *, s32);
-M2C_UNK fn_800988B0(void *, s32);
-void *fn_8009802C(void *, s32);
+M2C_UNK MrsCallbackObj_ctor(void *, s32);
+M2C_UNK MrsTextObj_ctor(void *, s32);
+void *MrsSpriteObj_ctor(void *, s32);
 M2C_UNK GnkDeleteArray(s32);
 
-void fn_80096738(Obj803EAD70 *);
-void fn_800967C0(s32);
-void fn_80096800(s32);
-void fn_80096840(s32);
-void fn_80096880(s32);
-void fn_800968C0(s32);
+void MrsResObjFactory_RegisterDefaults(MrsResObjFactory *);
+void MrsResObjFactory_CreateSprite(s32);
+void MrsResObjFactory_CreateEffect(s32);
+void MrsResObjFactory_CreateCallback(s32);
+void MrsResObjFactory_CreateText(s32);
+void MrsResObjFactory_CreateSprite2(s32);
 
 void * MrsResList_ctor(void *arg0, s32 arg1);
 
-s32 fn_80096314(void *arg0, s32 arg1);
+s32 MrsResList_FindResource(void *arg0, s32 arg1);
 
-void *fn_80096514(Obj803EAD70 *arg0) {
-    extern void *lbl_803EAD70[];
+void *MrsResObjFactory_ctor(MrsResObjFactory *arg0) {
+    extern void *MrsResObjFactory_vtbl[];
 
-    arg0->f0 = (u8 *)lbl_803EAD70;
+    arg0->f0 = (u8 *)MrsResObjFactory_vtbl;
     arg0->f4 = GnkNewArray(0x50);
     arg0->f8 = 0;
     arg0->fC = 0xA;
-    fn_80096738(arg0);
+    MrsResObjFactory_RegisterDefaults(arg0);
     return arg0;
 }
 
-void *fn_80096570(Obj803EAD70 *arg0, s32 arg1) {
-    extern void *lbl_803EAD70[];
+void *MrsResObjFactory_dtor(MrsResObjFactory *arg0, s32 arg1) {
+    extern void *MrsResObjFactory_vtbl[];
     s32 temp_r0;
 
     if (arg0 != NULL) {
         temp_r0 = arg0->f4;
-        arg0->f0 = (u8 *)lbl_803EAD70;
+        arg0->f0 = (u8 *)MrsResObjFactory_vtbl;
         if (temp_r0 != 0) {
             GnkDeleteArray(temp_r0);
             arg0->f4 = 0;
@@ -197,7 +197,7 @@ void *fn_80096570(Obj803EAD70 *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_800965E8(FactoryTable *arg0, s32 arg1, u32 arg2) {
+s32 MrsResObjFactory_Create(FactoryTable *arg0, s32 arg1, u32 arg2) {
     s32 i;
 
     for (i = 0; i < arg0->count; i++) {
@@ -208,7 +208,7 @@ s32 fn_800965E8(FactoryTable *arg0, s32 arg1, u32 arg2) {
     return 0;
 }
 
-void fn_8009663C(Obj803EAD70 *arg0, s32 arg1, void (*arg2)(s32)) {
+void MrsResObjFactory_Register(MrsResObjFactory *arg0, s32 arg1, void (*arg2)(s32)) {
     FactoryTable *table = (FactoryTable *) arg0;
     s32 i;
     FactoryEntry *entries;
@@ -234,74 +234,74 @@ void fn_8009663C(Obj803EAD70 *arg0, s32 arg1, void (*arg2)(s32)) {
     table->count++;
 }
 
-void fn_80096738(Obj803EAD70 *arg0) {
-    fn_8009663C(arg0, 1, fn_800967C0);
-    fn_8009663C(arg0, 2, fn_80096800);
-    fn_8009663C(arg0, 5, fn_80096840);
-    fn_8009663C(arg0, 3, fn_80096880);
-    fn_8009663C(arg0, 4, fn_800968C0);
+void MrsResObjFactory_RegisterDefaults(MrsResObjFactory *arg0) {
+    MrsResObjFactory_Register(arg0, 1, MrsResObjFactory_CreateSprite);
+    MrsResObjFactory_Register(arg0, 2, MrsResObjFactory_CreateEffect);
+    MrsResObjFactory_Register(arg0, 5, MrsResObjFactory_CreateCallback);
+    MrsResObjFactory_Register(arg0, 3, MrsResObjFactory_CreateText);
+    MrsResObjFactory_Register(arg0, 4, MrsResObjFactory_CreateSprite2);
 }
 
-void fn_800967C0(s32 arg0) {
+void MrsResObjFactory_CreateSprite(s32 arg0) {
     void *temp_r3;
 
     temp_r3 = GnkNew(0x20);
     if (temp_r3 != NULL) {
-        fn_8009802C(temp_r3, arg0);
+        MrsSpriteObj_ctor(temp_r3, arg0);
     }
 }
 
-void *fn_80097850(void *, s32);
-void fn_80096800(s32 arg0) {
+void *MrsEffectObj_ctor(void *, s32);
+void MrsResObjFactory_CreateEffect(s32 arg0) {
     void *temp_r3;
 
     temp_r3 = GnkNew(0x2C);
     if (temp_r3 != NULL) {
-        fn_80097850(temp_r3, arg0);
+        MrsEffectObj_ctor(temp_r3, arg0);
     }
 }
 
-void fn_80096840(s32 arg0) {
+void MrsResObjFactory_CreateCallback(s32 arg0) {
     void *temp_r3;
 
     temp_r3 = GnkNew(0x134);
     if (temp_r3 != 0) {
-        fn_80097670(temp_r3, arg0);
+        MrsCallbackObj_ctor(temp_r3, arg0);
     }
 }
 
-void fn_80096880(s32 arg0) {
+void MrsResObjFactory_CreateText(s32 arg0) {
     void *temp_r3;
 
     temp_r3 = GnkNew(0x1D4);
     if (temp_r3 != 0) {
-        fn_800988B0(temp_r3, arg0);
+        MrsTextObj_ctor(temp_r3, arg0);
     }
 }
 
-void fn_800968C0(s32 arg0) {
+void MrsResObjFactory_CreateSprite2(s32 arg0) {
     MrsSpriteObj *var_r3;
 
     var_r3 = (MrsSpriteObj *)GnkNew(0x20);
     if (var_r3 != NULL) {
-        var_r3 = (MrsSpriteObj *)fn_8009802C(var_r3, arg0);
+        var_r3 = (MrsSpriteObj *)MrsSpriteObj_ctor(var_r3, arg0);
     }
     var_r3->f4 = (s32) (var_r3->f4 | 0x8000);
 }
 
-void fn_8009690C(s32 arg0) {
-    extern s32 lbl_8056FE28;
-    lbl_8056FE28 = arg0;
+void MrsResObjFactory_SetDefault(s32 arg0) {
+    extern s32 gMrsResObjFactory;
+    gMrsResObjFactory = arg0;
 }
 
-void fn_80096914(void) {
-    extern s32 lbl_8056FE28;
-    lbl_8056FE28 = 0;
+void MrsResObjFactory_ClearDefault(void) {
+    extern s32 gMrsResObjFactory;
+    gMrsResObjFactory = 0;
 }
 
-s32 fn_80096920(void) {
-    extern s32 lbl_8056FE28;
-    return lbl_8056FE28;
+s32 MrsResObjFactory_GetDefault(void) {
+    extern s32 gMrsResObjFactory;
+    return gMrsResObjFactory;
 }
 
 void MrsResObject_ctor(MrsResObject *arg0, s32 arg1) {
@@ -315,7 +315,7 @@ void MrsResObject_ctor(MrsResObject *arg0, s32 arg1) {
     arg0->f18 = 0;
 }
 
-void *MrsResObject_dtor(Obj803DF4E0 *arg0, s32 arg1) {
+void *MrsResObject_dtor(IzBase *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     extern u8 IzBase_vtbl[];
 
@@ -363,7 +363,7 @@ void *MrsResSlot_dtor(MrsResSlot *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80096A80(S80096A80 *arg0) {
+void MrsResSlot_Release(S80096A80 *arg0) {
     Obj803DFE00V *child = arg0->f4;
 
     if (child != NULL) {
@@ -372,15 +372,15 @@ void fn_80096A80(S80096A80 *arg0) {
     }
 }
 
-void fn_80096AD8(MrsResSlot *arg0, s32 arg1) {
-    void fn_80096AF8(MrsResSlot *, MrsResSet *, T_fn_80096AF8_arg2 *, s32);
+void MrsResSlot_Reload(MrsResSlot *arg0, s32 arg1) {
+    void MrsResSlot_Setup(MrsResSlot *, MrsResSet *, T_fn_80096AF8_arg2 *, s32);
 
     if (arg0->f4 == 0) {
-        fn_80096AF8(arg0, (MrsResSet *)arg0->f8, (T_fn_80096AF8_arg2 *)(&arg0->fC), arg1);
+        MrsResSlot_Setup(arg0, (MrsResSet *)arg0->f8, (T_fn_80096AF8_arg2 *)(&arg0->fC), arg1);
     }
 }
 
-void fn_80096AF8(MrsResSlot *arg0, MrsResSet *arg1, T_fn_80096AF8_arg2 *arg2, s32 arg3) {
+void MrsResSlot_Setup(MrsResSlot *arg0, MrsResSet *arg1, T_fn_80096AF8_arg2 *arg2, s32 arg3) {
     s32 spC;
     s32 sp8;
     Obj *obj;
@@ -397,13 +397,13 @@ void fn_80096AF8(MrsResSlot *arg0, MrsResSet *arg1, T_fn_80096AF8_arg2 *arg2, s3
     if (arg1 != 0) {
         obj = 0;
         if (arg2->f4 >= 0) {
-            obj = (Obj *) fn_80096314(arg1->f40, arg2->f4);
+            obj = (Obj *) MrsResList_FindResource(arg1->f40, arg2->f4);
             if (obj == 0 || obj->accepts(arg2->f0) == 0) {
                 goto fail;
             }
         }
         ret = arg0->f8->f44;
-        ret = (V_fn_80096F90_arg0 *)(fn_800965E8((FactoryTable *) (ret != 0 ? ret : fn_80096920()), (s32) arg0, ((u32)arg2->f0)));
+        ret = (V_fn_80096F90_arg0 *)(MrsResObjFactory_Create((FactoryTable *) (ret != 0 ? ret : MrsResObjFactory_GetDefault()), (s32) arg0, ((u32)arg2->f0)));
         if (ret == 0) {
             goto fail;
         }
@@ -411,18 +411,18 @@ void fn_80096AF8(MrsResSlot *arg0, MrsResSet *arg1, T_fn_80096AF8_arg2 *arg2, s3
         sp8 = arg2->f8;
         spC = (s32) obj;
         MrsResSlot_Command2(arg0, 1, &spC, &sp8);
-        ((T_fn_80096C94_ret *)fn_80096C94(arg0))->fF0 |= 0x1000;
+        ((T_fn_80096C94_ret *)MrsResSlot_GetParts(arg0))->fF0 |= 0x1000;
         id = arg2->f10;
         if ((u32) id >= 0xFFFFFF && id != -1) {
-            ((T_fn_80096C94_ret *)fn_80096C94(arg0))->fE0 = id;
+            ((T_fn_80096C94_ret *)MrsResSlot_GetParts(arg0))->fE0 = id;
         } else {
-            ((T_fn_80096C94_ret *)fn_80096C94(arg0))->fDC = id;
+            ((T_fn_80096C94_ret *)MrsResSlot_GetParts(arg0))->fDC = id;
         }
         IzMemCopy(&arg0->fC, arg2, 0x1C);
         if (arg3 >= 0) {
-            fn_800973F4(arg1, arg3);
+            MrsResSet_LinkParent(arg1, arg3);
         }
-        fn_800974A4(arg1);
+        MrsResSet_SetPriorities(arg1);
         return;
 fail:
         arg0->fC = 0;
@@ -433,7 +433,7 @@ fail:
         arg0->f1C = -1;
     }
 }
-s32 fn_80096C94(MrsResSlot *arg0) {
+s32 MrsResSlot_GetParts(MrsResSlot *arg0) {
     GetObj *obj = (GetObj *)arg0->f4;
 
     if (obj != NULL) {
@@ -442,7 +442,7 @@ s32 fn_80096C94(MrsResSlot *arg0) {
     return 0;
 }
 
-s32 fn_80096CB8(void) {
+s32 MrsResObject_GetParts(void) {
     return 0;
 }
 
@@ -612,10 +612,10 @@ void *MrsResSet_dtor(MrsResSet *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_800972B8(MrsResSet *arg0, s32 arg1, T_fn_80096AF8_arg2 *arg2, s32 arg3, s32 arg4) {
-    void fn_80096AF8(MrsResSlot *, MrsResSet *, T_fn_80096AF8_arg2 *, s32);
-    void fn_800973F4(MrsResSet *, s32);
-    void fn_800974A4(MrsResSet *);
+s32 MrsResSet_Setup(MrsResSet *arg0, s32 arg1, T_fn_80096AF8_arg2 *arg2, s32 arg3, s32 arg4) {
+    void MrsResSlot_Setup(MrsResSlot *, MrsResSet *, T_fn_80096AF8_arg2 *, s32);
+    void MrsResSet_LinkParent(MrsResSet *, s32);
+    void MrsResSet_SetPriorities(MrsResSet *);
     s32 i;
 
     arg0->f48 = arg3;
@@ -623,12 +623,12 @@ s32 fn_800972B8(MrsResSet *arg0, s32 arg1, T_fn_80096AF8_arg2 *arg2, s32 arg3, s
     arg0->f134 = arg4;
     arg0->f140 |= 0x2000;
     for (i = 0; i < arg1; i++) {
-        fn_80096AF8(arg0->f38[i], arg0, &arg2[i], -1);
+        MrsResSlot_Setup(arg0->f38[i], arg0, &arg2[i], -1);
     }
     for (i = 0; i < arg1; i++) {
-        fn_800973F4(arg0, i);
+        MrsResSet_LinkParent(arg0, i);
     }
-    fn_800974A4(arg0);
+    MrsResSet_SetPriorities(arg0);
     return 1;
 }
 
@@ -644,12 +644,12 @@ void MrsResSet_Phase3Pre(MrsResSet *arg0) {
 }
 
 void MrsResSet_Phase4Pre(MrsResSet *arg0) {
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
 
     f32 step;
 
     if (arg0->f160 > 0.0f) {
-        step = (f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44;
+        step = (f32) (u32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
         arg0->f160 -= step;
     }
     if (arg0->f160 <= 0.0f) {
@@ -658,21 +658,21 @@ void MrsResSet_Phase4Pre(MrsResSet *arg0) {
     }
 }
 
-void fn_800973F4(MrsResSet *arg0, s32 arg1) {
-    s32 fn_80096C94(void *);
+void MrsResSet_LinkParent(MrsResSet *arg0, s32 arg1) {
+    s32 MrsResSlot_GetParts(void *);
     M2C_UNK GnuParts_SetParent(s32, void *);
     MrsResSlot **list;
     s32 next;
     s32 first;
     s32 second;
 
-    first = fn_80096C94(arg0->f38[arg1]);
+    first = MrsResSlot_GetParts(arg0->f38[arg1]);
     list = arg0->f38;
     next = list[arg1]->f18;
     if (first != 0) {
         second = 0;
         if (next >= 0 && next != arg1) {
-            second = fn_80096C94(list[next]);
+            second = MrsResSlot_GetParts(list[next]);
         }
         if (second != 0) {
             GnuParts_SetParent(first, (void *) second);
@@ -682,15 +682,15 @@ void fn_800973F4(MrsResSet *arg0, s32 arg1) {
     }
 }
 
-void fn_800974A4(MrsResSet *arg0) {
-    s32 fn_80096C94(void *);
+void MrsResSet_SetPriorities(MrsResSet *arg0) {
+    s32 MrsResSlot_GetParts(void *);
     s32 i = 0;
     s32 value = arg0->f48;
     T_fn_800974A4_item *item;
     s32 start;
 
     for (; i < arg0->f3C; i++) {
-        item = (T_fn_800974A4_item *)fn_80096C94(arg0->f38[i]);
+        item = (T_fn_800974A4_item *)MrsResSlot_GetParts(arg0->f38[i]);
         start = arg0->f38[i]->f20;
         if (start >= 0) {
             value = start;
@@ -702,25 +702,25 @@ void fn_800974A4(MrsResSet *arg0) {
     }
 }
 
-void fn_8009753C(MrsResSet *arg0, s32 arg1) {
+void MrsResSet_ReleaseSlots(MrsResSet *arg0, s32 arg1) {
     s32 i;
 
     if (arg0->f38 != NULL) {
         for (i = 0; i < arg0->f3C; i++) {
             if (arg1 < 0 || arg1 == arg0->f38[i]->f10) {
-                fn_80096A80((S80096A80 *)arg0->f38[i]);
+                MrsResSlot_Release((S80096A80 *)arg0->f38[i]);
             }
         }
     }
 }
 
-void fn_800975D4(MrsResSet *arg0, s32 arg1) {
+void MrsResSet_ReloadSlots(MrsResSet *arg0, s32 arg1) {
     s32 i;
 
     if (arg0->f38 != NULL) {
         for (i = 0; i < arg0->f3C; i++) {
             if (arg1 < 0 || arg1 == arg0->f38[i]->f10) {
-                fn_80096AD8(arg0->f38[i], i);
+                MrsResSlot_Reload(arg0->f38[i], i);
             }
         }
     }
@@ -736,11 +736,11 @@ void IzTask_Phase4Post();
 void IzTask_CanDelete();
 void IzTask_Slot30();
 void IzTask_Kill();
-void *lbl_803EAD70[4] = {
-    0, 0, &fn_80096570, 0
+void *MrsResObjFactory_vtbl[4] = {
+    0, 0, &MrsResObjFactory_dtor, 0
 };
 void *MrsResObject_vtbl[4] = {
-    0, 0, &MrsResObject_dtor, &fn_80096CB8
+    0, 0, &MrsResObject_dtor, &MrsResObject_GetParts
 };
 void *MrsResSlot_vtbl[4] = {
     0, 0, &MrsResSlot_dtor, 0
@@ -755,6 +755,6 @@ void *MrsResSet_vtbl[14] = {
 /* .rodata 803B8850-803B8868 (moved from auto_data/rodata_803B86E8.c) */
 extern const char lbl_803B8850[17] = "cmd '%d' invalid";
 
-s32 lbl_8056FE28 = 0;
+s32 gMrsResObjFactory = 0;
 
 } /* extern "C" */

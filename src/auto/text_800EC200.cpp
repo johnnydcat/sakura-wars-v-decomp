@@ -1,9 +1,9 @@
 /* Functions from 0x800EC200 to 0x800ED830, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803F7780.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/LdPot.h"
+#include "cls/GnkTask.h"
 #include "cls/GnuFile.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 typedef struct Str803BBC90 {
     /* 0x000 */ char s0[0x31]; /* "[Ld][Pot][Res] Retry!! A memory is insufficient." */
@@ -14,7 +14,7 @@ typedef struct Str803BBC90 {
 } Str803BBC90;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* LdPotRes: vtable LdPotRes_vtbl (auto/text_800EC200.c); ctor/dtor LdPotRes_ctor; alloc size 0x5C; base Obj803DFE00 */
+/* LdPotRes: vtable LdPotRes_vtbl (auto/text_800EC200.c); ctor/dtor LdPotRes_ctor; alloc size 0x5C; base GnkTask */
 #define Obj803F77B8_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -28,7 +28,7 @@ extern "C" {
     Obj803DFE00V *f54; \
     union { s32 *f58; u32 f58_u; };
 typedef struct LdPotRes { Obj803F77B8_MEMBERS } LdPotRes;
-/* S800EC740_sp8: pointer type inferred from use (tinf): fn_800EC740:sp8, fn_800ED670:arg2, fn_800ED740:arg2, fn_800ED7C0:arg2 */
+/* S800EC740_sp8: pointer type inferred from use (tinf): LdPotPassword_CheckChecksum:sp8, LdPotPassword_CalcChecksum:arg2, LdPotPassword_SetChecksum:arg2, LdPotPassword_VerifyChecksum:arg2 */
 #define S800EC740_sp8_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
@@ -45,9 +45,9 @@ typedef struct T_800EC200_0 T_800EC200_0;
     u8 p0[0x4]; \
     s32 f4;
 struct T_800EC200_0 { T_800EC200_0_MEMBERS };
-extern const u8 lbl_803BBA80[];
-extern const u8 lbl_803BBBD0[];
-extern const u8 lbl_803BBC80[];
+extern const u8 LdPotPasswordLayout0[];
+extern const u8 LdPotPasswordLayout1[];
+extern const u8 LdPotPasswordKey[];
 extern const Str803BBC90 lbl_803BBC90;
 
 extern u8 lbl_803B9758[];
@@ -103,19 +103,19 @@ void *GnkNew(s32);
 
 extern u8 DivCg_vtbl[];
 
-s32 fn_80020690(s32 *,s32,s32);
+s32 AbkData_IsResourceReady(s32 *,s32,s32);
 
 void * GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 extern u8 GnuMovie_vtbl[];
 
-s32 * fn_800BE5A4(s32 *arg0);
+s32 * GnuChunk_Next(s32 *arg0);
 
-void fn_800EC334(Obj803F7780 *);
+void fn_800EC334(LdPot *);
 
-s32 fn_800EC200(void *obj, s32 arg1) {
+s32 LdPot_MoveCursor(void *obj, s32 arg1) {
     struct StateEC200 { u8 pad[0x38]; s32 unk38; };
     struct StateEC200 *arg0 = (struct StateEC200 *)obj;
     M2C_UNK SysRequestAdvSE(s32, s32, s32);
@@ -133,7 +133,7 @@ s32 fn_800EC200(void *obj, s32 arg1) {
     return arg0->unk38;
 }
 
-void fn_800EC28C(Obj803F7780 *arg0, s32 arg1) {
+void LdPot_SetCursor(LdPot *arg0, s32 arg1) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
 
     if (arg0->f3C != arg1) {
@@ -144,9 +144,9 @@ void fn_800EC28C(Obj803F7780 *arg0, s32 arg1) {
     }
 }
 
-void fn_800EC3D4(Obj803F7780 *);
+void fn_800EC3D4(LdPot *);
 
-void fn_800EC310(Obj803F7780 *arg0) {
+void fn_800EC310(LdPot *arg0) {
     switch (arg0->f38) {
     case 0:
     case 1:
@@ -159,7 +159,7 @@ void fn_800EC310(Obj803F7780 *arg0) {
     }
 }
 
-void fn_800EC334(Obj803F7780 *arg0) {
+void fn_800EC334(LdPot *arg0) {
     s32 i;
 
     fn_8001B480(arg0->f44, 1, 1, 1);
@@ -172,7 +172,7 @@ void fn_800EC334(Obj803F7780 *arg0) {
     arg0->f4C = 0x3A;
 }
 
-void fn_800EC3D4(Obj803F7780 *arg0) {
+void fn_800EC3D4(LdPot *arg0) {
     s32 i;
 
     fn_8001B480(arg0->f44, 1, 1, 4);
@@ -191,18 +191,18 @@ void fn_800EC3D4(Obj803F7780 *arg0) {
     arg0->f4C = 0x1C;
 }
 
-const void *fn_800EC4A4(s32 arg0) {
+const void *LdPotPassword_GetLayout(s32 arg0) {
 
     switch (arg0) {
     case 0:
-        return lbl_803BBA80;
+        return LdPotPasswordLayout0;
     case 1:
-        return lbl_803BBBD0;
+        return LdPotPasswordLayout1;
     }
     return NULL;
 }
 
-s32 fn_800EC4D8(s32 arg0) {
+s32 LdPotPassword_GetFieldCount(s32 arg0) {
     switch (arg0) {                                 /* irregular */
     case 0:
         return 0x2A;
@@ -213,31 +213,31 @@ s32 fn_800EC4D8(s32 arg0) {
     }
 }
 
-M2C_UNK fn_800EC504(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    M2C_UNK fn_800ED424(const void *, s32, s32, s32, void *);
+M2C_UNK LdPotPassword_FindField(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    M2C_UNK LdPotPassword_FindLayoutField(const void *, s32, s32, s32, void *);
     const void *temp_r31;
 
-    temp_r31 = fn_800EC4A4(arg0);
-    return fn_800ED424(temp_r31, fn_800EC4D8(arg0), arg1, arg2, arg3);
+    temp_r31 = LdPotPassword_GetLayout(arg0);
+    return LdPotPassword_FindLayoutField(temp_r31, LdPotPassword_GetFieldCount(arg0), arg1, arg2, arg3);
 }
 
-M2C_UNK fn_800EC560(s32 arg0) {
-    M2C_UNK fn_800ED39C(const void *, s32);
+M2C_UNK LdPotPassword_GetDataSize(s32 arg0) {
+    M2C_UNK LdPotPassword_CalcLayoutSize(const void *, s32);
     const void *temp_r31;
 
-    temp_r31 = fn_800EC4A4(arg0);
-    return fn_800ED39C(temp_r31, fn_800EC4D8(arg0));
+    temp_r31 = LdPotPassword_GetLayout(arg0);
+    return LdPotPassword_CalcLayoutSize(temp_r31, LdPotPassword_GetFieldCount(arg0));
 }
 
-s32 fn_800EC5AC(s32 arg0) {
-    M2C_UNK fn_800EC560(s32);
-    M2C_UNK fn_800EE1A4(void);
+s32 LdPotPassword_GetCodeLength(s32 arg0) {
+    M2C_UNK LdPotPassword_GetDataSize(s32);
+    M2C_UNK LdPotPassword_GetDigitCount(void);
 
-    fn_800EC560(arg0);
-    return fn_800EE1A4();
+    LdPotPassword_GetDataSize(arg0);
+    return LdPotPassword_GetDigitCount();
 }
 
-s32 fn_800EC5D0(s32 arg0) {
+s32 LdPotPassword_GetLength(s32 arg0) {
     switch (arg0) {                                 /* irregular */
     case 0:
         return 0x10;
@@ -248,110 +248,110 @@ s32 fn_800EC5D0(s32 arg0) {
     }
 }
 
-void fn_800EC5FC(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800EC560(s32);
-    M2C_UNK fn_800ED510(s32, M2C_UNK, const void *, s32, s32);
+void LdPotPassword_GetField(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK LdPotPassword_GetDataSize(s32);
+    M2C_UNK LdPotPassword_GetFieldValue(s32, M2C_UNK, const void *, s32, s32);
     const void *temp_r31;
     s32 temp_r30;
 
-    temp_r31 = fn_800EC4A4(arg1);
-    temp_r30 = fn_800EC4D8(arg1);
-    fn_800ED510(arg0, fn_800EC560(arg1), temp_r31, temp_r30, arg2);
+    temp_r31 = LdPotPassword_GetLayout(arg1);
+    temp_r30 = LdPotPassword_GetFieldCount(arg1);
+    LdPotPassword_GetFieldValue(arg0, LdPotPassword_GetDataSize(arg1), temp_r31, temp_r30, arg2);
 }
 
-void fn_800EC664(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
-    M2C_UNK fn_800EC560(s32);
-    s32 fn_800ED5C4(s32, s32, const void *, s32, s32, u32);
+void LdPotPassword_SetField(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
+    M2C_UNK LdPotPassword_GetDataSize(s32);
+    s32 LdPotPassword_SetFieldValue(s32, s32, const void *, s32, s32, u32);
     const void *temp_r31;
     s32 temp_r30;
 
-    temp_r31 = fn_800EC4A4(arg1);
-    temp_r30 = fn_800EC4D8(arg1);
-    fn_800ED5C4(arg0, fn_800EC560(arg1), temp_r31, temp_r30, arg2, arg3);
+    temp_r31 = LdPotPassword_GetLayout(arg1);
+    temp_r30 = LdPotPassword_GetFieldCount(arg1);
+    LdPotPassword_SetFieldValue(arg0, LdPotPassword_GetDataSize(arg1), temp_r31, temp_r30, arg2, arg3);
 }
 
-void fn_800EC6D4(s32 arg0, s32 arg1) {
-    M2C_UNK fn_800EC560(s32);
-    M2C_UNK fn_800EC504(s32, s32, s32, void *);
-    M2C_UNK fn_800ED740(s32, M2C_UNK, S800EC740_sp8 *);
+void LdPotPassword_WriteChecksum(s32 arg0, s32 arg1) {
+    M2C_UNK LdPotPassword_GetDataSize(s32);
+    M2C_UNK LdPotPassword_FindField(s32, s32, s32, void *);
+    M2C_UNK LdPotPassword_SetChecksum(s32, M2C_UNK, S800EC740_sp8 *);
     u8 sp8[0xC];
     M2C_UNK temp_r31;
 
-    temp_r31 = fn_800EC560(arg1);
-    fn_800EC504(arg1, 2, 0, sp8);
-    fn_800ED740(arg0, temp_r31, (S800EC740_sp8 *)sp8);
+    temp_r31 = LdPotPassword_GetDataSize(arg1);
+    LdPotPassword_FindField(arg1, 2, 0, sp8);
+    LdPotPassword_SetChecksum(arg0, temp_r31, (S800EC740_sp8 *)sp8);
 }
 
-void fn_800EC740(s32 arg0, s32 arg1) {
-    M2C_UNK fn_800EC560(s32);
-    M2C_UNK fn_800EC504(s32, s32, s32, void *);
-    M2C_UNK fn_800ED7C0(s32, M2C_UNK, S800EC740_sp8 *);
+void LdPotPassword_CheckChecksum(s32 arg0, s32 arg1) {
+    M2C_UNK LdPotPassword_GetDataSize(s32);
+    M2C_UNK LdPotPassword_FindField(s32, s32, s32, void *);
+    M2C_UNK LdPotPassword_VerifyChecksum(s32, M2C_UNK, S800EC740_sp8 *);
     u8 sp8[0xC];
     M2C_UNK temp_r31;
 
-    temp_r31 = fn_800EC560(arg1);
-    fn_800EC504(arg1, 2, 0, sp8);
-    fn_800ED7C0(arg0, temp_r31, (S800EC740_sp8 *)sp8);
+    temp_r31 = LdPotPassword_GetDataSize(arg1);
+    LdPotPassword_FindField(arg1, 2, 0, sp8);
+    LdPotPassword_VerifyChecksum(arg0, temp_r31, (S800EC740_sp8 *)sp8);
 }
 
-s32 fn_800EC7AC(s32 arg0, s32 arg1) {
-    M2C_UNK fn_800EC560(s32);
-    s32 fn_800ED5C4(s32, s32, const void *, s32, s32, u32);
-    s32 fn_800ED4A4(const void *, s32, s32);
-    s32 fn_800ED0C0(u32);
+s32 LdPotPassword_InitMarker(s32 arg0, s32 arg1) {
+    M2C_UNK LdPotPassword_GetDataSize(s32);
+    s32 LdPotPassword_SetFieldValue(s32, s32, const void *, s32, s32, u32);
+    s32 LdPotPassword_GetFieldWidth(const void *, s32, s32);
+    s32 LdPotPassword_MakeMask(u32);
     const void *temp_r31;
     s32 temp_r30;
     M2C_UNK temp_r29;
 
-    temp_r31 = fn_800EC4A4(arg1);
-    temp_r30 = fn_800EC4D8(arg1);
-    temp_r29 = fn_800EC560(arg1);
-    fn_800ED5C4(arg0, temp_r29, temp_r31, temp_r30, 3, 0);
-    fn_800ED5C4(arg0, temp_r29, temp_r31, temp_r30, 4, fn_800ED0C0(fn_800ED4A4(temp_r31, temp_r30, 4)));
+    temp_r31 = LdPotPassword_GetLayout(arg1);
+    temp_r30 = LdPotPassword_GetFieldCount(arg1);
+    temp_r29 = LdPotPassword_GetDataSize(arg1);
+    LdPotPassword_SetFieldValue(arg0, temp_r29, temp_r31, temp_r30, 3, 0);
+    LdPotPassword_SetFieldValue(arg0, temp_r29, temp_r31, temp_r30, 4, LdPotPassword_MakeMask(LdPotPassword_GetFieldWidth(temp_r31, temp_r30, 4)));
     return 1;
 }
 
-s32 fn_800EC864(s32 arg0, s32 arg1) {
-    M2C_UNK fn_800EC560(s32);
-    M2C_UNK fn_800ED510(s32, M2C_UNK, const void *, s32, s32);
-    s32 fn_800ED4A4(const void *, s32, s32);
-    s32 fn_800ED0C0(u32);
+s32 LdPotPassword_CheckMarker(s32 arg0, s32 arg1) {
+    M2C_UNK LdPotPassword_GetDataSize(s32);
+    M2C_UNK LdPotPassword_GetFieldValue(s32, M2C_UNK, const void *, s32, s32);
+    s32 LdPotPassword_GetFieldWidth(const void *, s32, s32);
+    s32 LdPotPassword_MakeMask(u32);
     s32 temp_r31;
     const void *temp_r30;
     s32 temp_r29;
     M2C_UNK temp_r28;
 
-    temp_r30 = fn_800EC4A4(arg1);
-    temp_r29 = fn_800EC4D8(arg1);
-    temp_r28 = fn_800EC560(arg1);
-    if (fn_800ED510(arg0, temp_r28, temp_r30, temp_r29, 3) != 0) {
+    temp_r30 = LdPotPassword_GetLayout(arg1);
+    temp_r29 = LdPotPassword_GetFieldCount(arg1);
+    temp_r28 = LdPotPassword_GetDataSize(arg1);
+    if (LdPotPassword_GetFieldValue(arg0, temp_r28, temp_r30, temp_r29, 3) != 0) {
         return 0;
     }
-    temp_r31 = fn_800ED0C0(fn_800ED4A4(temp_r30, temp_r29, 4));
-    return temp_r31 == fn_800ED510(arg0, temp_r28, temp_r30, temp_r29, 4);
+    temp_r31 = LdPotPassword_MakeMask(LdPotPassword_GetFieldWidth(temp_r30, temp_r29, 4));
+    return temp_r31 == LdPotPassword_GetFieldValue(arg0, temp_r28, temp_r30, temp_r29, 4);
 }
 
-void *fn_800EC918(void) {
+void *LdPotPassword_GetKey(void) {
 
-    return (void *)&lbl_803BBC80;
+    return (void *)&LdPotPasswordKey;
 }
 
 void *LdPotRes_ctor(LdPotRes *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK GnkTask_ctor2(void *, s32);
-    void fn_800EC990(LdPotRes *);
+    void LdPotRes_Init(LdPotRes *);
 
     GnkTask_ctor2(arg0, arg1);
     arg0->f10 = ((u8 *)LdPotRes_vtbl);
-    fn_800EC990(arg0);
+    LdPotRes_Init(arg0);
     arg0->f34 = 0;
     arg0->f3C = arg2;
     arg0->f40 = arg3;
     return arg0;
 }
 
-void fn_800EC990(LdPotRes *arg0);
+void LdPotRes_Init(LdPotRes *arg0);
 
-void fn_800EC990(LdPotRes *arg0) {
+void LdPotRes_Init(LdPotRes *arg0) {
     arg0->f0 = 0x5352444C;
     arg0->f34 = 0;
     arg0->f38 = 0;
@@ -397,7 +397,7 @@ arg0->f18|=0x80000000;
 }
 
 void LdPotRes_Phase2Pre(LdPotRes *arg0) {
-s32 *fn_800BE5A4(s32 *);
+s32 *GnuChunk_Next(s32 *);
 s32 LdPotRes_CreateResource(LdPotRes *,s32);
 Obj803DFE00V *p;
 u32 flags;
@@ -440,7 +440,7 @@ if(flags&0x80000000) return;
 arg0->f58=((s32 *)((GnuFile *)p)->f48);
 while((chunk=arg0->f58)!=0) {
 if((u32)*chunk==0x47545041) break;
-arg0->f58=fn_800BE5A4((s32*)arg0->f58_u);
+arg0->f58=GnuChunk_Next((s32*)arg0->f58_u);
 }
     self = (GnuFile *)arg0->f38;
 if(!LdPotRes_CreateResource(arg0,self->f48)) {
@@ -457,13 +457,13 @@ arg0->f34++;
 s32 LdPotRes_CreateResource(LdPotRes *arg0, s32 arg1);
 
 s32 LdPotRes_CreateResource(LdPotRes *arg0, s32 arg1) {
-s32 *fn_800BE5A4(s32 *);
+s32 *GnuChunk_Next(s32 *);
 s32 GnkNewArray(s32);
 M2C_UNK IzMemSet(s32, u8, s32);
 void *AbkNew(s32);
 s32 *AbkData_ctor(void *, u32 *);
 s32 AbkLoadResource(s32 *, u32 *, s32);
-s32 fn_800ECFC8(LdPotRes *, s32 *);
+s32 LdPotRes_SetupAbda(LdPotRes *, s32 *);
 void *AbkSetupABDA(s32 *);
 void *AbkGetABDASubChunk(void *, s32);
 M2C_UNK GnkErrorf(char *, ...);
@@ -471,10 +471,10 @@ s32 *p; s32 *next; s32 i; s32 j; S800ECD8C_obj *obj; s32 k;
 p=(s32*)arg1;
 while(p) {
 switch(*p) {
-case 0x41424441: p=fn_800BE5A4(p); arg0->f48++; break;
+case 0x41424441: p=GnuChunk_Next(p); arg0->f48++; break;
 case 0x47545041: arg0->f50++; break;
 }
-p=fn_800BE5A4(p);
+p=GnuChunk_Next(p);
 }
 if(arg0->f48) {
 if(!(arg0->f44=GnkNewArray(arg0->f48*4))) goto fail;
@@ -488,7 +488,7 @@ p=(s32*)arg1; i=0; j=0;
 while(p) {
 switch(*p) {
 case 0x41424441:
-next=fn_800BE5A4(p);
+next=GnuChunk_Next(p);
 obj=(S800ECD8C_obj *)(AbkNew(0x3C));
 if(obj) obj=(S800ECD8C_obj *)(AbkData_ctor(obj,(u32*)p));
 ((void * *)arg0->f44)[i]=obj;
@@ -500,9 +500,9 @@ case 0x47545041:
 ((s32 * *)arg0->f4C)[j]=p; j++;
 break;
 }
-p=fn_800BE5A4(p);
+p=GnuChunk_Next(p);
 }
-while(!fn_800ECFC8(arg0,(s32*)arg1)) OSSleepTicks((u64)((*(u32*)0x800000F8/4)/1000000));
+while(!LdPotRes_SetupAbda(arg0,(s32*)arg1)) OSSleepTicks((u64)((*(u32*)0x800000F8/4)/1000000));
 obj=(S800ECD8C_obj *)(AbkGetABDASubChunk(AbkSetupABDA((s32*)arg1),0));
 for(k=0;k<obj->f24;k++) {
 if(k==1||k==2||(u32)(k-9)<=1) ((T_800EC200_0 *)obj->f28[k])->f4=0xD;
@@ -513,19 +513,19 @@ GnkErrorf((char*)lbl_803BBC90.s5F);
 return 0;
 }
 
-s32 fn_800ECFC8(LdPotRes *arg0, s32 *p);
+s32 LdPotRes_SetupAbda(LdPotRes *arg0, s32 *p);
 
-s32 fn_800ECFC8(LdPotRes *arg0, s32 *p) {
-s32 *fn_800BE5A4(s32 *);
-s32 fn_80020690(s32 *,s32,s32);
+s32 LdPotRes_SetupAbda(LdPotRes *arg0, s32 *p) {
+s32 *GnuChunk_Next(s32 *);
+s32 AbkData_IsResourceReady(s32 *,s32,s32);
 s32 i=0; void *next;
 while(p) {
 if(*p==0x41424441) {
-next=fn_800BE5A4(p);
-if(!fn_80020690(((s32 **)arg0->f44)[i],(s32)next,1)) return 0;
+next=GnuChunk_Next(p);
+if(!AbkData_IsResourceReady(((s32 **)arg0->f44)[i],(s32)next,1)) return 0;
 p=(long *)next; ++i;
 }
-p=fn_800BE5A4(p);
+p=GnuChunk_Next(p);
 }
 return 1;
 }
@@ -543,9 +543,9 @@ void *LdPotRes_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_800ED0C0(u32 arg0);
+s32 LdPotPassword_MakeMask(u32 arg0);
 
-s32 fn_800ED0C0(u32 arg0) {
+s32 LdPotPassword_MakeMask(u32 arg0) {
     s32 i;
     s32 mask;
 
@@ -557,7 +557,7 @@ s32 fn_800ED0C0(u32 arg0) {
     return mask;
 }
 
-void fn_800ED13C(u8 *arg0, u32 arg1, u32 arg2, u8 arg3) {
+void LdPotPassword_ShiftBytesLeft(u8 *arg0, u32 arg1, u32 arg2, u8 arg3) {
     u32 i;
     u32 j;
 
@@ -574,7 +574,7 @@ void fn_800ED13C(u8 *arg0, u32 arg1, u32 arg2, u8 arg3) {
     }
 }
 
-void fn_800ED184(u8 *arg0, s32 arg1, s32 arg2, u8 arg3) {
+void LdPotPassword_ShiftBytesRight(u8 *arg0, s32 arg1, s32 arg2, u8 arg3) {
     s32 i;
     s32 j;
 
@@ -591,8 +591,8 @@ void fn_800ED184(u8 *arg0, s32 arg1, s32 arg2, u8 arg3) {
     }
 }
 
-s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
-    s32 fn_800ED0C0(u32);
+s32 LdPotPassword_ReadBits(u8 *arg0, u32 arg1, const u32 *arg2) {
+    s32 LdPotPassword_MakeMask(u32);
     u32 pos;
     u32 value;
     u32 width;
@@ -612,14 +612,14 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
     }
     width = arg2[2];
     shift = arg2[1] + 0x18 - (width - 1);
-    mask = fn_800ED0C0(width);
+    mask = LdPotPassword_MakeMask(width);
     return mask & (value >> shift);
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-s32 fn_800ED274(s32 base,s32 size,const void *info,u32 arg3) {
-s32 fn_800ED0C0(u32);
+s32 LdPotPassword_WriteBits(s32 base,s32 size,const void *info,u32 arg3) {
+s32 LdPotPassword_MakeMask(u32);
 u8 *arg0=(u8 *)base;
 u32 arg1=(u32)size;
 const u32 *arg2=(const u32 *)info;
@@ -636,7 +636,7 @@ word<<=8;
 if(i<arg1) word|=p[k];
 }
 shift=(arg2[1]+24)-(arg2[2]-1);
-mask=fn_800ED0C0(arg2[2]);
+mask=LdPotPassword_MakeMask(arg2[2]);
 word &= ~(mask<<shift);
 word |= (arg3&mask)<<shift;
 writePos=arg2[0];
@@ -654,9 +654,9 @@ return 1;
 }
 #pragma global_optimizer reset
 
-M2C_UNK fn_800ED39C(const void *arg0, s32 arg1);
+M2C_UNK LdPotPassword_CalcLayoutSize(const void *arg0, s32 arg1);
 
-M2C_UNK fn_800ED39C(const void *arg0, s32 arg1) {
+M2C_UNK LdPotPassword_CalcLayoutSize(const void *arg0, s32 arg1) {
     struct Entry { u32 id; u32 size; };
     const struct Entry *p;
     s32 i;
@@ -673,9 +673,9 @@ M2C_UNK fn_800ED39C(const void *arg0, s32 arg1) {
     return (total + 7) >> 3;
 }
 
-M2C_UNK fn_800ED424(const void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+M2C_UNK LdPotPassword_FindLayoutField(const void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 
-M2C_UNK fn_800ED424(const void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+M2C_UNK LdPotPassword_FindLayoutField(const void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     struct Entry { u32 id; u32 size; };
     u32 bit;
     u32 i;
@@ -698,10 +698,10 @@ M2C_UNK fn_800ED424(const void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) 
     return 0;
 }
 
-s32 fn_800ED4A4(const void *arg0, s32 arg1, s32 arg2);
+s32 LdPotPassword_GetFieldWidth(const void *arg0, s32 arg1, s32 arg2);
 
-s32 fn_800ED4A4(const void *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800ED424(const void *, s32, s32, s32, void *);
+s32 LdPotPassword_GetFieldWidth(const void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK LdPotPassword_FindLayoutField(const void *, s32, s32, s32, void *);
     u32 sp8[3];
     s32 total;
     s32 i;
@@ -709,7 +709,7 @@ s32 fn_800ED4A4(const void *arg0, s32 arg1, s32 arg2) {
     total = 0;
     i = 0;
     for (;;) {
-        if (fn_800ED424(arg0, arg1, arg2, i, sp8) == 0) {
+        if (LdPotPassword_FindLayoutField(arg0, arg1, arg2, i, sp8) == 0) {
             break;
         }
         i++;
@@ -718,53 +718,53 @@ s32 fn_800ED4A4(const void *arg0, s32 arg1, s32 arg2) {
     return total;
 }
 
-s32 fn_800ED510(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4);
+s32 LdPotPassword_GetFieldValue(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4);
 
-s32 fn_800ED510(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_800ED424(const void *, s32, s32, s32, void *);
-    s32 fn_800ED4A4(const void *, s32, s32);
+s32 LdPotPassword_GetFieldValue(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4) {
+    M2C_UNK LdPotPassword_FindLayoutField(const void *, s32, s32, s32, void *);
+    s32 LdPotPassword_GetFieldWidth(const void *, s32, s32);
     u32 sp8[3];
     s32 value;
     s32 remaining;
     s32 i;
 
     value = 0;
-    remaining = fn_800ED4A4(arg2, arg3, arg4);
+    remaining = LdPotPassword_GetFieldWidth(arg2, arg3, arg4);
     if (remaining == 0) {
         return 0;
     }
     for (i = 0; remaining != 0; i++) {
-        fn_800ED424(arg2, arg3, arg4, i, sp8);
+        LdPotPassword_FindLayoutField(arg2, arg3, arg4, i, sp8);
         remaining -= sp8[2];
-        value = (value << sp8[2]) | fn_800ED1C8((u8 *) arg0, arg1, sp8);
+        value = (value << sp8[2]) | LdPotPassword_ReadBits((u8 *) arg0, arg1, sp8);
     }
     return value;
 }
 
-s32 fn_800ED5C4(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4, u32 arg5);
+s32 LdPotPassword_SetFieldValue(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4, u32 arg5);
 
-s32 fn_800ED5C4(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4, u32 arg5) {
-    M2C_UNK fn_800ED274(s32 base,s32 size,const void *info,u32 arg3);
-    M2C_UNK fn_800ED424(const void *, s32, s32, s32, void *);
-    s32 fn_800ED4A4(const void *, s32, s32);
+s32 LdPotPassword_SetFieldValue(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4, u32 arg5) {
+    M2C_UNK LdPotPassword_WriteBits(s32 base,s32 size,const void *info,u32 arg3);
+    M2C_UNK LdPotPassword_FindLayoutField(const void *, s32, s32, s32, void *);
+    s32 LdPotPassword_GetFieldWidth(const void *, s32, s32);
     u32 sp8[3];
     s32 remaining;
     s32 i;
 
-    remaining = fn_800ED4A4(arg2, arg3, arg4);
+    remaining = LdPotPassword_GetFieldWidth(arg2, arg3, arg4);
     if (remaining == 0) {
         return 0;
     }
     for (i = 0; remaining != 0; i++) {
-        fn_800ED424(arg2, arg3, arg4, i, sp8);
+        LdPotPassword_FindLayoutField(arg2, arg3, arg4, i, sp8);
         remaining -= sp8[2];
-        fn_800ED274(arg0, arg1, sp8, arg5 >> remaining);
+        LdPotPassword_WriteBits(arg0, arg1, sp8, arg5 >> remaining);
     }
     return 1;
 }
 
-s32 fn_800ED670(s32 arg0, s32 arg1,const S800EC740_sp8 *arg2) {
-    s32 fn_800ED0C0(u32);
+s32 LdPotPassword_CalcChecksum(s32 arg0, s32 arg1,const S800EC740_sp8 *arg2) {
+    s32 LdPotPassword_MakeMask(u32);
     s32 sum;
     s32 mask;
     s32 sp8[3];
@@ -774,47 +774,47 @@ s32 fn_800ED670(s32 arg0, s32 arg1,const S800EC740_sp8 *arg2) {
     sp8[1] = 7;
     sp8[2] = arg2->f8;
     while ((u32)sp8[0] < (u32)arg1) {
-        sum += fn_800ED1C8((u8 *)arg0, arg1, (u32 *)sp8);
+        sum += LdPotPassword_ReadBits((u8 *)arg0, arg1, (u32 *)sp8);
         sp8[1] -= sp8[2];
         if (sp8[1] < 0) {
             sp8[1] += 8;
             sp8[0]++;
         }
     }
-    mask = fn_800ED0C0(arg2->f8);
+    mask = LdPotPassword_MakeMask(arg2->f8);
     sum = (sum & mask) + ((u32)sum >> arg2->f8);
     return (sum & mask) + ((u32)sum >> arg2->f8);
 }
 
-M2C_UNK fn_800ED740(s32 arg0, M2C_UNK arg1, S800EC740_sp8 *arg2);
+M2C_UNK LdPotPassword_SetChecksum(s32 arg0, M2C_UNK arg1, S800EC740_sp8 *arg2);
 
-M2C_UNK fn_800ED740(s32 arg0, M2C_UNK arg1,S800EC740_sp8 *arg2) {
-    M2C_UNK fn_800ED274(s32 base,s32 size,const void *info,u32 arg3);
-    s32 fn_800ED670(s32, s32, const S800EC740_sp8 *);
-    s32 fn_800ED7C0(s32, s32, S800EC740_sp8 *);
+M2C_UNK LdPotPassword_SetChecksum(s32 arg0, M2C_UNK arg1,S800EC740_sp8 *arg2) {
+    M2C_UNK LdPotPassword_WriteBits(s32 base,s32 size,const void *info,u32 arg3);
+    s32 LdPotPassword_CalcChecksum(s32, s32, const S800EC740_sp8 *);
+    s32 LdPotPassword_VerifyChecksum(s32, s32, S800EC740_sp8 *);
     s32 temp;
 
-    fn_800ED274(arg0, arg1, arg2, 0);
-    temp = fn_800ED670(arg0, arg1, arg2);
-    fn_800ED274(arg0, arg1, arg2, temp ^ 0xFF);
-    return fn_800ED7C0(arg0, arg1, arg2);
+    LdPotPassword_WriteBits(arg0, arg1, arg2, 0);
+    temp = LdPotPassword_CalcChecksum(arg0, arg1, arg2);
+    LdPotPassword_WriteBits(arg0, arg1, arg2, temp ^ 0xFF);
+    return LdPotPassword_VerifyChecksum(arg0, arg1, arg2);
 }
 
-s32 fn_800ED7C0(s32 arg0, s32 arg1, S800EC740_sp8 *arg2);
+s32 LdPotPassword_VerifyChecksum(s32 arg0, s32 arg1, S800EC740_sp8 *arg2);
 
-s32 fn_800ED7C0(s32 arg0, s32 arg1,S800EC740_sp8 *arg2) {
-    s32 fn_800ED0C0(u32);
-    s32 fn_800ED670(s32, s32, const S800EC740_sp8 *);
+s32 LdPotPassword_VerifyChecksum(s32 arg0, s32 arg1,S800EC740_sp8 *arg2) {
+    s32 LdPotPassword_MakeMask(u32);
+    s32 LdPotPassword_CalcChecksum(s32, s32, const S800EC740_sp8 *);
     s32 temp_r31;
 
-    temp_r31 = fn_800ED0C0(arg2->f8);
-    return temp_r31 == fn_800ED670(arg0, arg1, arg2);
+    temp_r31 = LdPotPassword_MakeMask(arg2->f8);
+    return temp_r31 == LdPotPassword_CalcChecksum(arg0, arg1, arg2);
 }
 
-s32 fn_800EE1A4();
+s32 LdPotPassword_GetDigitCount();
 
 /* .rodata 803BBA80-803BBD18 */
-extern const u8 lbl_803BBA80[336] = {
+extern const u8 LdPotPasswordLayout0[336] = {
     0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 1,
     0, 0, 0, 5, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1,
     0, 0, 0, 6, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1,
@@ -837,7 +837,7 @@ extern const u8 lbl_803BBA80[336] = {
     0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1,
     0, 0, 0, 0x0F, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2
 };
-extern const u8 lbl_803BBBD0[176] = {
+extern const u8 LdPotPasswordLayout1[176] = {
     0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1,
     0, 0, 0, 0x10, 0, 0, 0, 5, 0, 0, 0, 1, 0, 0, 0, 1,
     0, 0, 0, 0x11, 0, 0, 0, 1, 0, 0, 0, 0x12, 0, 0, 0, 1,
@@ -850,7 +850,7 @@ extern const u8 lbl_803BBBD0[176] = {
     0, 0, 0, 0x19, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2,
     0, 0, 0, 0x1A, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2
 };
-extern const u8 lbl_803BBC80[16] = {
+extern const u8 LdPotPasswordKey[16] = {
     0, 0, 0, 7, 0, 0, 0, 0x0B, 0, 0, 0, 3, 0, 0, 0, 0
 };
 extern const Str803BBC90 lbl_803BBC90 = {

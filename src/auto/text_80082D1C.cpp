@@ -1,13 +1,13 @@
 /* Functions from 0x80082D1C to 0x80083C64, found by decomp-toolkit. */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/MrsUnit.h"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* T80083914_arg2: object behind fn_80083914:arg2, fn_80083914:m, fn_80083914:n, fn_80083914:v (+3 more) (inferred from its accesses, s51) */
+/* T80083914_arg2: object behind MrsClickLayer_GetMapId:arg2, MrsClickLayer_GetMapId:m, MrsClickLayer_GetMapId:n, MrsClickLayer_GetMapId:v (+3 more) (inferred from its accesses, s51) */
 #define T80083914_arg2_MEMBERS \
     u32 f0; \
     u8 p4[0x4]; \
@@ -18,7 +18,7 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     u8 pC0[0x8]; \
     T80083914_arg2 *fC8;
 typedef struct T80083914_arg2 { T80083914_arg2_MEMBERS } T80083914_arg2;
-/* MrsClickLayerDebug: vtable MrsClickLayerDebug_vtbl (auto/text_80082D1C.c); ctor/dtor MrsClickLayerDebug_ctor, MrsClickLayerDebug_dtor; alloc size 0x60; base Obj803DFE00 */
+/* MrsClickLayerDebug: vtable MrsClickLayerDebug_vtbl (auto/text_80082D1C.c); ctor/dtor MrsClickLayerDebug_ctor, MrsClickLayerDebug_dtor; alloc size 0x60; base GnkTask */
 #define MrsClickLayerDebug_MEMBERS \
     Obj803DFE00_MEMBERS \
     struct MrsClickLayerDebug_f34 *f34; \
@@ -84,7 +84,7 @@ typedef struct DrawVertex_800834D4 {
     f32 x, y, z, u, v;
     u32 color;
 } DrawVertex_800834D4;
-s32 fn_80083A9C(s32, s32, void **);
+s32 MrsClickLayer_HitTest(s32, s32, void **);
 
 
 struct ObjBase {
@@ -99,17 +99,17 @@ struct Obj : ObjBase {
 void *GnkNew(s32);
 void *GnkBufferHeapAlloc(u32,s32);
 void GnkBufferHeapFree(void *);
-void fn_800B3E2C(void *,s32);
+void GnuGetScreenRect(void *,s32);
 u32 __cvt_fp2unsigned(f32);
 s32 MrsClickLayer_AddArea(MrsClickLayerDebug *,s32,s32);
-void fn_80083878(MrsClickLayerDebug *);
-void fn_80083888(MrsClickLayerDebug *,s32);
-void fn_80083388(MrsClickLayerDebug *,s32);
+void MrsClickLayerDebug_ClearAreaBits(MrsClickLayerDebug *);
+void MrsClickLayerDebug_SetAreaBit(MrsClickLayerDebug *,s32);
+void MrsClickLayerDebug_Highlight(MrsClickLayerDebug *,s32);
 void *HyTexSurface_ctor2(void *,u32,u32,s32,void *,s32,s32);
 void *HyPalette_ctor(void *,s32,s32,void *);
 void HyTexUnit_SetPalette(void *,void *);
 void *MrsClickLayerDebug_dtor(MrsClickLayerDebug *arg0, s32 arg1);
-void fn_80083314(MrsClickLayerDebug *arg0);
+void MrsClickLayerDebug_FreeMap(MrsClickLayerDebug *arg0);
 M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
 
@@ -118,21 +118,21 @@ typedef struct { u32 a, b, c; } Ptmf_80083BC4;
 typedef struct { u32 id; u32 name; Ptmf_80083BC4 fn; } Ent_80083BC4;
 void *MrsClickLayer_ctor(MrsClickLayer *arg0, M2C_UNK arg1) {
     M2C_UNK MrsLayer_ctor(void *, M2C_UNK, s32);
-    void fn_80082D88(MrsClickLayer *);
+    void MrsClickLayer_Clear(MrsClickLayer *);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
     extern u32 MrsClickLayer_vtbl[0x10];
     extern const Ent_80083BC4 MrsClickLayer_CommandTable[4];
 
     MrsLayer_ctor(arg0, arg1, 0x10F);
     arg0->f10 = MrsClickLayer_vtbl;
-    fn_80082D88(arg0);
+    MrsClickLayer_Clear(arg0);
     arg0->fA0 = 4;
     arg0->f0 = 0x4C4C434D;
     MrsUnit_AddCommandTable(arg0, (void *)MrsClickLayer_CommandTable);
     return arg0;
 }
 
-void fn_80082D88(MrsClickLayer *arg0) {
+void MrsClickLayer_Clear(MrsClickLayer *arg0) {
     arg0->fB4 = 0;
     arg0->fB8 = 0;
 }
@@ -140,12 +140,12 @@ void fn_80082D88(MrsClickLayer *arg0) {
 void *MrsClickLayer_dtor(MrsClickLayer *arg0, s32 arg1) {
     M2C_UNK MrsLayer_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void fn_80082E04(void *, void *);
+    void MrsClickLayer_Release(void *, void *);
     extern u32 MrsClickLayer_vtbl[0x10];
 
     if (arg0 != NULL) {
         arg0->f10 = MrsClickLayer_vtbl;
-        fn_80082E04(arg0, MrsClickLayer_vtbl);
+        MrsClickLayer_Release(arg0, MrsClickLayer_vtbl);
         MrsLayer_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -154,7 +154,7 @@ void *MrsClickLayer_dtor(MrsClickLayer *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80082E04(void) {
+void MrsClickLayer_Release(void) {
 
 }
 
@@ -167,13 +167,13 @@ void MrsClickLayer_start(void *arg0) {
 }
 
 void MrsClickLayer_stop(MrsClickLayer *arg0) {
-    void fn_80082E04(void *, void *);
-    void fn_80082D88(MrsClickLayer *);
+    void MrsClickLayer_Release(void *, void *);
+    void MrsClickLayer_Clear(MrsClickLayer *);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    ((void (*)(void))fn_80082E04)();
-    fn_80082D88(arg0);
+    ((void (*)(void))MrsClickLayer_Release)();
+    MrsClickLayer_Clear(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
@@ -227,7 +227,7 @@ void *MrsClickLayerDebug_dtor(MrsClickLayerDebug *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80082FCC(MrsClickLayerDebug *arg0) {
+void MrsClickLayerDebug_BuildMap(MrsClickLayerDebug *arg0) {
  s32 rowOffset;
  u8 *dst;
  s32 y,x;
@@ -244,7 +244,7 @@ void fn_80082FCC(MrsClickLayerDebug *arg0) {
  if(child) {child->destroy();arg0->f38=0;}
  child=(arg0->f3C);
  if(child) {child->destroy();arg0->f3C=0;}
- fn_800B3E2C(&arg0->f40,0);
+ GnuGetScreenRect(&arg0->f40,0);
  n=__cvt_fp2unsigned(arg0->f48-arg0->f40);
  for(bit=30;bit>=0;bit--) {if(n>(u32)(1<<bit)) {width=1<<(bit+1);goto widthDone;}}
  width=n;
@@ -256,12 +256,12 @@ heightDone:
  pixels=(u8*)GnkBufferHeapAlloc(width*height,0);
  palette=(u32*)GnkBufferHeapAlloc(0x400,0);
  if(pixels && palette) {
- fn_80083878(arg0);
+ MrsClickLayerDebug_ClearAreaBits(arg0);
  for(y=0,rowOffset=0;(f32)y<arg0->f4C-arg0->f44;rowOffset+=width,y++) {
  dst=pixels+rowOffset;
  for(x=0;(f32)x<arg0->f48-arg0->f40;dst++,x++) {
  color=MrsClickLayer_AddArea(arg0,x+(s32)arg0->f40,y+(s32)arg0->f44);
- *dst=color;fn_80083888(arg0,color);
+ *dst=color;MrsClickLayerDebug_SetAreaBit(arg0,color);
  }
  }
  for(i=0;i<256;i++)palette[i]=0;
@@ -272,13 +272,13 @@ heightDone:
  if(obj)obj=(HyBase *)HyPalette_ctor(obj,2,256,palette);
  arg0->f3C=(Obj *)obj;
  HyTexUnit_SetPalette(((void*)arg0->f38->f3C),obj);
- fn_80083388(arg0,63);
+ MrsClickLayerDebug_Highlight(arg0,63);
  }
  if(pixels)GnkBufferHeapFree(pixels);
  if(palette)GnkBufferHeapFree(palette);
 }
 
-void fn_80083314(MrsClickLayerDebug *arg0) {
+void MrsClickLayerDebug_FreeMap(MrsClickLayerDebug *arg0) {
     Obj *obj;
 
     obj = ((Obj *)arg0->f38);
@@ -294,7 +294,7 @@ void fn_80083314(MrsClickLayerDebug *arg0) {
 }
 
 void HyPaletteUnit_SetColors(void *, void *);
-void fn_80083388(MrsClickLayerDebug *arg0, s32 arg1) {
+void MrsClickLayerDebug_Highlight(MrsClickLayerDebug *arg0, s32 arg1) {
  u32 *data; s32 i; u32 index;
  if(arg0->f3C!=NULL) {
  data=(u32*)GnkBufferHeapAlloc(0x400,0);
@@ -310,15 +310,15 @@ void fn_80083388(MrsClickLayerDebug *arg0, s32 arg1) {
  }
 }
 
-void fn_800AED0C(void *,s32,s32,s32,s32);
-void fn_800AEDE4(void *,s32);
+void GnuEnvChange_ctor(void *,s32,s32,s32,s32);
+void GnuEnvChange_dtor(void *,s32);
 void HyEnv_GetMatrix(s32);
 void IzMtx_Identity(void);
 u32 IzTexInfo_GetWidth(void *);
 u32 IzTexInfo_GetHeight(void *);
 f32 IzFAbs(f32);
-void fn_80362998(s32,void *);
-void fn_80362428(void *,s32,s32);
+void HyEnv_SetDrawTexture(s32,void *);
+void HyDrawTexPoly(void *,s32,s32);
 void HyDbgPrint_Push(void);
 void HyDbgPrint_SetSize(s32);
 void IzDbgPrint(f32,f32,const char *,...);
@@ -332,7 +332,7 @@ u8 state[24];
 f32 u0,v0,u1,v1,x0,y0,y1,x1;
 u32 color;
 if(arg0->f38) {
-fn_800AED0C(state,arg0->f34->f3D0,0xFFFE,1,1);
+GnuEnvChange_ctor(state,arg0->f34->f3D0,0xFFFE,1,1);
 HyEnv_GetMatrix(gHyCurrentEnv);IzMtx_Identity();
 u0=arg0->f40/(f32)IzTexInfo_GetWidth(arg0->f38->f3C_tex->f68_o);
 v0=arg0->f44/(f32)IzTexInfo_GetHeight(arg0->f38->f3C_tex->f68_o);
@@ -349,27 +349,27 @@ vertices[1].y=y1;vertices[1].x=x0;vertices[1].z=0.0f;vertices[1].u=u0;vertices[1
 x1=arg0->f48;
 vertices[2].x=x1;vertices[2].y=y0;vertices[2].z=0.0f;vertices[2].u=u1;vertices[2].v=v0;vertices[2].color=color;
 vertices[3].x=x1;vertices[3].y=y1;vertices[3].z=0.0f;vertices[3].u=u1;vertices[3].v=v1;vertices[3].color=color;
-fn_80362998(gHyCurrentEnv,arg0->f38);
-fn_80362428(vertices,4,1);
+HyEnv_SetDrawTexture(gHyCurrentEnv,arg0->f38);
+HyDrawTexPoly(vertices,4,1);
 HyDbgPrint_Push();HyDbgPrint_SetSize(12);
 IzDbgPrint(400.0f,30.0f,lbl_803E92A0,arg0->f54);
-HyDbgPrint_Pop();fn_800AEDE4(state,-1);
+HyDbgPrint_Pop();GnuEnvChange_dtor(state,-1);
 }
 }
 
-void fn_800179FC(void *,char *,...);
-void *fn_80079A30(void *,s32);
-void *fn_80079A64(void *,void *,s32);
-void *fn_8007F9D4(void *,s32);
-void *fn_8007FA0C(void *,void *,s32);
+void GnkTagErrorf(void *,char *,...);
+void *MrsPlane_GetFirstLayer(void *,s32);
+void *MrsPlane_GetNextLayer(void *,void *,s32);
+void *MrsScene_GetFirstPlane(void *,s32);
+void *MrsScene_GetNextPlane(void *,void *,s32);
 
 s32 MrsClickLayer_AddArea(MrsClickLayerDebug *arg0, s32 arg1, s32 arg2) {
-void fn_800179FC(void *,char *,...);
-void *fn_80079A30(void *,s32);
-void *fn_80079A64(void *,void *,s32);
-void *fn_8007F9D4(void *,s32);
-void *fn_8007FA0C(void *,void *,s32);
-s32 fn_80083A9C(s32,s32,void **);
+void GnkTagErrorf(void *,char *,...);
+void *MrsPlane_GetFirstLayer(void *,s32);
+void *MrsPlane_GetNextLayer(void *,void *,s32);
+void *MrsScene_GetFirstPlane(void *,s32);
+void *MrsScene_GetNextPlane(void *,void *,s32);
+s32 MrsClickLayer_HitTest(s32,s32,void **);
 extern char lbl_803E92B0[];
 void *items[65];
 void **dst;
@@ -380,16 +380,16 @@ void **p;
 T_fn_80083740_b *b; T_fn_80083740_b *a;
 s32 n,i;
 count=0;
-group=fn_8007F9D4(arg0->f34,-1);
+group=MrsScene_GetFirstPlane(arg0->f34,-1);
 dst=items;
 while(group) {
-item=fn_80079A30(group,4);
+item=MrsPlane_GetFirstLayer(group,4);
 while(item) {
-if(count>=64) fn_800179FC(arg0,lbl_803E92B0);
+if(count>=64) GnkTagErrorf(arg0,lbl_803E92B0);
 else { *dst++=item; count++; }
-item=fn_80079A64(group,item,4);
+item=MrsPlane_GetNextLayer(group,item,4);
 }
-group=fn_8007FA0C(arg0->f34,group,-1);
+group=MrsScene_GetNextPlane(arg0->f34,group,-1);
 }
 for(n=count;n>=0;n--) {
 p=items+1;
@@ -402,28 +402,28 @@ p++;
 }
 }
 items[count]=0;
-return fn_80083A9C(arg1,arg2,items);
+return MrsClickLayer_HitTest(arg1,arg2,items);
 }
 
-void fn_80083878(MrsClickLayerDebug *arg0) {
+void MrsClickLayerDebug_ClearAreaBits(MrsClickLayerDebug *arg0) {
     M2C_UNK IzMemSet(s32, M2C_UNK, M2C_UNK);
     IzMemSet((s32)arg0->f58, 0, 8);
 }
 
-void fn_80083888(MrsClickLayerDebug *arg0, s32 arg1) {
+void MrsClickLayerDebug_SetAreaBit(MrsClickLayerDebug *arg0, s32 arg1) {
     if (arg1 <= 0x3FU) {
         arg0->f58[arg1 / 32] |= 1 << (arg1 % 32);
     }
 }
 
-s32 fn_800838CC(MrsClickLayerDebug *arg0, s32 arg1) {
+s32 MrsClickLayerDebug_HasArea(MrsClickLayerDebug *arg0, s32 arg1) {
     if (arg1 <= 0x3FU) {
         return (1 << (arg1 % 32)) & arg0->f58[arg1 / 32];
     }
     return 0;
 }
 
-s32 fn_80083914(s32 arg0, s32 arg1, T80083914_arg2 *arg2) {
+s32 MrsClickLayer_GetMapId(s32 arg0, s32 arg1, T80083914_arg2 *arg2) {
     u32 v;
     u32 off;
     T_fn_80083914_p *p;
@@ -486,8 +486,8 @@ s32 fn_80083914(s32 arg0, s32 arg1, T80083914_arg2 *arg2) {
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-s32 fn_80083A9C(s32 arg0, s32 arg1, void **arg2) {
-s32 fn_80083914(s32,s32,T80083914_arg2 *);
+s32 MrsClickLayer_HitTest(s32 arg0, s32 arg1, void **arg2) {
+s32 MrsClickLayer_GetMapId(s32,s32,T80083914_arg2 *);
 void IzMtx_Inverse(void *,void *);
 void IzMtx_MultVec(void *,void *,void *);
 f32 mat[12];
@@ -512,7 +512,7 @@ offset=current->fA4;
 offset=offset->fC8;
 child=current->fB8;
 y=offset->fBC;x=offset->fB8;
-result=fn_80083914((s32)(v.f[0]+x),(s32)(v.f[1]+y),child);
+result=MrsClickLayer_GetMapId((s32)(v.f[0]+x),(s32)(v.f[1]+y),child);
 if(result!=0x3F && result!=0xFF) return result;
 p++;
 }

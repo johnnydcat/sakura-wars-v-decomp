@@ -5,9 +5,9 @@
 #include "cls/SlgArmsAreaView.h"
 /* structs of this unit (struct conversion, hgen) */
 
-void fn_8014B318(void) {
-    extern Group80401940 lbl_80401940[3];
-    Group80401940 *base = lbl_80401940;
+void SlgArmsAreaView_InitTables(void) {
+    extern Group80401940 SlgArmsAreaViewPanels[3];
+    Group80401940 *base = SlgArmsAreaViewPanels;
     u32 a, b, c, d, e, f;
     u32 value;
     a = 0x41524346;
@@ -42,4 +42,4 @@ void SlgArmsAreaView_Procedure_thunk(s32 arg0) {
 /* ---- end of moved functions (pragma state balanced) ---- */
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3118)(void) = fn_8014B318;
+__declspec(section ".ctors") static void (*const lbl_803B3118)(void) = SlgArmsAreaView_InitTables;

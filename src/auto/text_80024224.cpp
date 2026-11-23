@@ -1,6 +1,6 @@
 /* Functions from 0x80024224 to 0x80024D4C, a part of text_8001E134.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
+#include "cls/AbkAction.h"
 
 extern "C" {
 void HyCamera_GetTarget(void *, void *);
@@ -49,7 +49,7 @@ void IzVec_Scale(void*,void*,f32);
 
 extern T_lbl_805709A0 *gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -108,7 +108,7 @@ void AbkAction_AddParam(void);
 #pragma opt_strength_reduction off
 /* Constructor uses the offset loop form. */
 s32 AbkAction605_ctor(AbkAction605 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-void fn_80024ABC(AbkAction605 *,s32);
+void AbkAction605_LoadKey(AbkAction605 *,s32);
 s32 IzHeap_Alloc(s32,s32,s32);
 
 s32 off,i;
@@ -126,7 +126,7 @@ b=data->f8;
 count=((((c>>24)&0xFF)|((c>>8)&0xFF00))|((c<<24)|((c<<8)&0xFF0000)))*(((((a>>24)&0xFF)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+((((b>>24)&0xFF)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000))));
 arg0->f34=count;
 if(count>=1) {
-mem=IzHeap_Alloc(lbl_8056FDA0,count*16,0);
+mem=IzHeap_Alloc(gAbkWorkHeap,count*16,0);
 arg0->f40 = (u8 *)mem;
 if(mem) {
 arg0->f30=mem;
@@ -137,7 +137,7 @@ p=(Obj803E51E0_ch *)((char*)arg0->f54_ch+off);
 p->f10=0;
 p->f20=0;
 p->f1C=0.0f;
-fn_80024ABC(arg0,i);
+AbkAction605_LoadKey(arg0,i);
 i++; off+=0x24;
 } while(i<4);
 {
@@ -166,12 +166,12 @@ M2C_UNK AbkAction605_dtor(AbkAction605 *arg0, s32 arg1) {
     M2C_UNK IzHeap_Free(s32, s32, s32);
     M2C_UNK AbkAction_dtor(void *, s32);
     void AbkDelete(void *);
-    extern s32 lbl_8056FDA0;
+    extern s32 gAbkWorkHeap;
 
     if (arg0 != NULL) {
         arg0->f4 = AbkAction605_vtbl;
         if ((s32)arg0->f40 != 0) {
-            IzHeap_Free(lbl_8056FDA0, (s32)arg0->f40, 0);
+            IzHeap_Free(gAbkWorkHeap, (s32)arg0->f40, 0);
         }
         arg0->f40 = (u8 *)0;
         arg0->f30 = 0;
@@ -226,11 +226,11 @@ void AbkAction605_CalcUpdate(AbkAction605 *arg0, void *arg1, f32 arg2) {
     f32 IzVec_Dot(void *, void *);
     void IzVec_Scale(void *, void *, f32);
     M2C_UNK IzVec_Add(void*,void*,void*);
-    void fn_80024ABC(AbkAction605 *, s32);
+    void AbkAction605_LoadKey(AbkAction605 *, s32);
     f32 IzVecDistance(void *, void *);
     f32 IzItoF(s32);
     void fn_80024AA8(AbkAction605 *, T_fn_80024AA8_arg1 *, f32, f32, f32, f32);
-    void fn_803629CC(void *, void *);
+    void HyEnv_ClearDepth(void *, void *);
     f32 d[4];
     f32 c[4];
     f32 b[4];
@@ -278,7 +278,7 @@ void AbkAction605_CalcUpdate(AbkAction605 *arg0, void *arg1, f32 arg2) {
                         } else {
                             ch->f10++;
                         }
-                        fn_80024ABC(arg0, i);
+                        AbkAction605_LoadKey(arg0, i);
                     }
                 }
             }
@@ -327,7 +327,7 @@ void AbkAction605_CalcUpdate(AbkAction605 *arg0, void *arg1, f32 arg2) {
                 }
                 pos -= ReadSwapF32(&arg0->f2C->fC);
             }
-            fn_803629CC(gHyCurrentEnv, &arg0->f30);
+            HyEnv_ClearDepth(gHyCurrentEnv, &arg0->f30);
         } else {
             arg0->f0 |= 0x40000000;
         }
@@ -343,9 +343,9 @@ void fn_80024AA8(AbkAction605 *arg0, T_fn_80024AA8_arg1 *arg1, f32 farg0, f32 fa
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_80024ABC(AbkAction605 *arg0, s32 arg1);
+void AbkAction605_LoadKey(AbkAction605 *arg0, s32 arg1);
 
-void fn_80024ABC(AbkAction605 *arg0, s32 arg1) {
+void AbkAction605_LoadKey(AbkAction605 *arg0, s32 arg1) {
 
 u32 index;
 f32 duration;

@@ -1,8 +1,8 @@
 /* Functions from 0x801FE5A8 to 0x801FF218, found by decomp-toolkit. */
 #include "common.h"
-#include "cls/Obj80409E90.h"
-#include "cls/Obj803DFE00.h"
-#include "cls/Obj803E71D0.h"
+#include "cls/AdvDebug.h"
+#include "cls/GnkTask.h"
+#include "cls/GnkDebugMenuBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
@@ -80,7 +80,7 @@ typedef struct {
     NameEntry e[7];
     s32 unk54;
 } NameEntryTable;
-extern NameEntryTable lbl_8044BB58;
+extern NameEntryTable AdvDebugCharaMenuItems;
 extern void *AdvDebug_vtbl[];
 extern void IzTask_Kill();
 extern void IzTask_Phase1Post();
@@ -92,7 +92,7 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 typedef struct CriSub801FED8C { u8 pad10[0x10]; s32 unk10; s32 unk14; u8 pad18[0x10]; s32 unk28; u8 pad2C[8]; s32 unk34; s32 unk38; u8 pad3C[0xC]; s32 unk48; s32 unk4C; } CriSub801FED8C;
-typedef struct CriWork801FED8C { u8 pad18[0x18]; u32 unk18; u8 pad1C[0x1C]; struct V_fn_801FED8C_w_unk38 * unk38; } CriWork801FED8C;
+typedef struct CriWork801FED8C { u8 pad18[0x18]; u32 unk18; u8 pad1C[0x1C]; struct V_AdvDebug_Phase1Pre_w_unk38 * unk38; } CriWork801FED8C;
 extern T_lbl_8043B948_f4 *gGnkPads[4]; /* the controllers (text_80016F70.c) */
 extern Str803C8DD8 lbl_803C8DD8;
 struct VChild { u8 pad[0x10]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual u64 get(); };
@@ -107,8 +107,8 @@ void IzDbgPrint(f32, f32, const char *, ...);
 void MrsUnitManager_Get(void);
 void MrsUnitManager_PrintStatus(void);
 s32 MrsGetUnit(s32);
-void fn_801FE164(s32);
-void fn_801FE188(s32);
+void AdvClick_ShowDebugLayer(s32);
+void AdvClick_HideDebugLayer(s32);
 void GnkFileChangeDisk(void);
 void LdEbgPrintDebug(void);
 s32 GnkGetMainHeap(void);
@@ -117,13 +117,13 @@ s32 GnkGetEffectHeap(void);
 s32 GnkGetBufferHeap(void);
 s32 HyObjManager_GetHeap(void);
 s32 HyTexSystem_GetHeap(void);
-f32 fn_8037F78C(void *, s32);
+f32 IzPadClient_GetAxisRawF(void *, s32);
 s32 HyFont_Get(void);
 s32 HyGlyphCache_CountUsed(void *);
 void GnkDebugPrintHeapInfo(s32, s32, s32);
-void fn_801FF160(Obj80409E90 *);
+void fn_801FF160(AdvDebug *);
 u32 fn_8000EF38(void);
-s32 fn_8000F1B8(void);
+s32 GnkIsDebugMode(void);
 
 M2C_UNK GnkTask_ctor2(void *);
 void *GnkTask_New(u32);
@@ -138,7 +138,7 @@ void *GnkDebugMenuSelect_ctor2(void *, void *, s32, const char *, void *, s32, s
 void *GnkDebugMenuFloat_ctor(void *, void *, s32, const char *, const char *, s32, f32, f32, f32, f32);
 s32 fn_80010730(void);
 M2C_UNK GnkPrintf(const char *, ...);
-void *AdvDebug_ctor(Obj80409E90 *arg0) {
+void *AdvDebug_ctor(AdvDebug *arg0) {
 
     extern s32 lbl_80570020;
     extern s32 lbl_80570024;
@@ -148,7 +148,7 @@ void *AdvDebug_ctor(Obj80409E90 *arg0) {
     extern s32 lbl_80570038;
     extern s32 lbl_80570034;
 
-    Obj803E71D0 *p;
+    GnkDebugMenuBase *p;
     void *grp;
     void *obj;
     void *grp3;
@@ -157,81 +157,81 @@ void *AdvDebug_ctor(Obj80409E90 *arg0) {
     GnkTask_ctor2(arg0);
     arg0->f10 = ((u8 *)AdvDebug_vtbl);
     arg0->f0 = 0x47424441;
-    p = (Obj803E71D0 *)GnkTask_New(0xF4);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenu_ctor(p, arg0, 0, lbl_803C8DD8.s0);
+    p = (GnkDebugMenuBase *)GnkTask_New(0xF4);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenu_ctor(p, arg0, 0, lbl_803C8DD8.s0);
     arg0->f88 = p;
     grp = GnkTask_New(0xF4);
     if (grp != NULL) grp = GnkDebugMenu_ctor(grp, arg0->f88, -1, lbl_803C8DD8.s14);
-    p = (Obj803E71D0 *)GnkTask_New(0x104);
+    p = (GnkDebugMenuBase *)GnkTask_New(0x104);
     if (p != NULL) GnkDebugBgColor_ctor(p, grp, -1, lbl_803C8DD8.s22);
-    p = (Obj803E71D0 *)GnkTask_New(0x144);
+    p = (GnkDebugMenuBase *)GnkTask_New(0x144);
     if (p != NULL) GnkDebugScreen_ctor(p, grp, -1, lbl_803C8DD8.s3A);
     grp = GnkTask_New(0xF4);
     if (grp != NULL) grp = GnkDebugMenu_ctor(grp, arg0->f88, -1, lbl_803C8DD8.s48);
-    p = (Obj803E71D0 *)GnkTask_New(0x140);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuSwitch_ctor(p, grp, 4, lbl_803C8DD8.s58, lbl_80570020, 1);
+    p = (GnkDebugMenuBase *)GnkTask_New(0x140);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuSwitch_ctor(p, grp, 4, lbl_803C8DD8.s58, lbl_80570020, 1);
     arg0->f44 = p;
-    p = (Obj803E71D0 *)GnkTask_New(0x140);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuSwitch_ctor(p, grp, 2, lbl_803C8DD8.s64, lbl_80570024, 1);
+    p = (GnkDebugMenuBase *)GnkTask_New(0x140);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuSwitch_ctor(p, grp, 2, lbl_803C8DD8.s64, lbl_80570024, 1);
     arg0->f3C = p;
-    p = (Obj803E71D0 *)GnkTask_New(0x140);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuSwitch_ctor(p, grp, 3, lbl_803C8DD8.s6D, lbl_80570028, 1);
+    p = (GnkDebugMenuBase *)GnkTask_New(0x140);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuSwitch_ctor(p, grp, 3, lbl_803C8DD8.s6D, lbl_80570028, 1);
     arg0->f40 = p;
-    p = (Obj803E71D0 *)GnkTask_New(0x140);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuSwitch_ctor(p, grp, 1, lbl_803C8DD8.s77, lbl_8057002C, 1);
+    p = (GnkDebugMenuBase *)GnkTask_New(0x140);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuSwitch_ctor(p, grp, 1, lbl_803C8DD8.s77, lbl_8057002C, 1);
     arg0->f38 = p;
-    p = (Obj803E71D0 *)GnkTask_New(0x140);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuSwitch_ctor(p, grp, 0xA, lbl_803C8DD8.s81, lbl_80570030, 1);
+    p = (GnkDebugMenuBase *)GnkTask_New(0x140);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuSwitch_ctor(p, grp, 0xA, lbl_803C8DD8.s81, lbl_80570030, 1);
     arg0->f5C = p;
-    p = (Obj803E71D0 *)GnkTask_New(0x140);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuSwitch_ctor(p, grp, 0xB, lbl_803C8DD8.s91, lbl_80570038, 1);
+    p = (GnkDebugMenuBase *)GnkTask_New(0x140);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuSwitch_ctor(p, grp, 0xB, lbl_803C8DD8.s91, lbl_80570038, 1);
     arg0->f60 = p;
-    p = (Obj803E71D0 *)GnkTask_New(0x140);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuSwitch_ctor(p, grp, 0xC, lbl_803C8DD8.s9D, lbl_80570034, 1);
+    p = (GnkDebugMenuBase *)GnkTask_New(0x140);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuSwitch_ctor(p, grp, 0xC, lbl_803C8DD8.s9D, lbl_80570034, 1);
     arg0->f64 = p;
-    p = (Obj803E71D0 *)GnkTask_New(0xF0);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuLabel_ctor(p, grp, 6, lbl_803C8DD8.sA7);
+    p = (GnkDebugMenuBase *)GnkTask_New(0xF0);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuLabel_ctor(p, grp, 6, lbl_803C8DD8.sA7);
     arg0->f4C = p;
     obj = GnkTask_New(0xF0);
     if (obj != NULL) obj = GnkDebugMenuInt_ctor(obj, grp, 7, lbl_803C8DD8.sB3, lbl_803C8DD8.sBF, 0, 1, fn_80010730(), 1, 0);
     arg0->f50 = obj;
-    p = (Obj803E71D0 *)GnkTask_New(0x140);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuSelect_ctor2(p, grp, 8, lbl_803C8DD8.sC2, (u8 *)&lbl_8044BB58, 7, 1);
+    p = (GnkDebugMenuBase *)GnkTask_New(0x140);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuSelect_ctor2(p, grp, 8, lbl_803C8DD8.sC2, (u8 *)&AdvDebugCharaMenuItems, 7, 1);
     arg0->f54 = p;
-    p = (Obj803E71D0 *)GnkTask_New(0x140);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuSwitch_ctor(p, grp, 9, lbl_803C8DD8.sCD, 0, 1);
+    p = (GnkDebugMenuBase *)GnkTask_New(0x140);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuSwitch_ctor(p, grp, 9, lbl_803C8DD8.sCD, 0, 1);
     arg0->f58 = p;
     grp3 = GnkTask_New(0xF4);
     if (grp3 != NULL) grp3 = GnkDebugMenu_ctor(grp3, arg0->f88, -1, lbl_803C8DD8.sD6);
-    p = (Obj803E71D0 *)GnkTask_New(0x164);
+    p = (GnkDebugMenuBase *)GnkTask_New(0x164);
     if (p != NULL) MrsDebugScene_ctor(p, grp3, -1, lbl_803C8DD8.sE4);
     grp4 = GnkTask_New(0xF4);
     if (grp4 != NULL) grp4 = GnkDebugMenu_ctor(grp4, arg0->f88, -1, lbl_803C8DD8.sF1);
-    p = (Obj803E71D0 *)GnkTask_New(0xF0);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuLabel_ctor(p, grp4, 0xD, lbl_803C8DD8.sF6);
+    p = (GnkDebugMenuBase *)GnkTask_New(0xF0);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuLabel_ctor(p, grp4, 0xD, lbl_803C8DD8.sF6);
     arg0->f68 = p;
-    p = (Obj803E71D0 *)GnkTask_New(0xF0);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuLabel_ctor(p, grp4, 0xE, lbl_803C8DD8.s100);
+    p = (GnkDebugMenuBase *)GnkTask_New(0xF0);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuLabel_ctor(p, grp4, 0xE, lbl_803C8DD8.s100);
     arg0->f6C = p;
-    p = (Obj803E71D0 *)GnkTask_New(0xF0);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuLabel_ctor(p, grp4, 0xF, lbl_803C8DD8.s10A);
+    p = (GnkDebugMenuBase *)GnkTask_New(0xF0);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuLabel_ctor(p, grp4, 0xF, lbl_803C8DD8.s10A);
     arg0->f70 = p;
-    p = (Obj803E71D0 *)GnkTask_New(0xF0);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuLabel_ctor(p, grp4, 0x10, lbl_803C8DD8.s118);
+    p = (GnkDebugMenuBase *)GnkTask_New(0xF0);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuLabel_ctor(p, grp4, 0x10, lbl_803C8DD8.s118);
     arg0->f74 = p;
-    p = (Obj803E71D0 *)GnkTask_New(0xF0);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuLabel_ctor(p, grp4, 0x11, lbl_803C8DD8.s124);
+    p = (GnkDebugMenuBase *)GnkTask_New(0xF0);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuLabel_ctor(p, grp4, 0x11, lbl_803C8DD8.s124);
     arg0->f78 = p;
-    p = (Obj803E71D0 *)GnkTask_New(0xF0);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuLabel_ctor(p, grp4, 0x12, lbl_803C8DD8.s136);
+    p = (GnkDebugMenuBase *)GnkTask_New(0xF0);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuLabel_ctor(p, grp4, 0x12, lbl_803C8DD8.s136);
     arg0->f7C = p;
     grp5 = GnkTask_New(0xF4);
     if (grp5 != NULL) grp5 = GnkDebugMenu_ctor(grp5, arg0->f88, -1, lbl_803C8DD8.s149);
-    p = (Obj803E71D0 *)GnkTask_New(0x140);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuSwitch_ctor(p, grp5, 0x13, lbl_803C8DD8.s150, 0, 1);
+    p = (GnkDebugMenuBase *)GnkTask_New(0x140);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuSwitch_ctor(p, grp5, 0x13, lbl_803C8DD8.s150, 0, 1);
     arg0->f80 = p;
-    p = (Obj803E71D0 *)GnkTask_New(0xF0);
-    if (p != NULL) p = (Obj803E71D0 *)GnkDebugMenuFloat_ctor(p, grp5, 0x14, lbl_803C8DD8.s157, lbl_803C8DD8.s15D, 0, 0.0f, 4.0f, 0.0f, 0.1f);
+    p = (GnkDebugMenuBase *)GnkTask_New(0xF0);
+    if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuFloat_ctor(p, grp5, 0x14, lbl_803C8DD8.s157, lbl_803C8DD8.s15D, 0, 0.0f, 4.0f, 0.0f, 0.1f);
     arg0->f84 = p;
     arg0->f88->f38->f48 = 0;
     arg0->f88->f38->f4C = 0;
@@ -241,7 +241,7 @@ void *AdvDebug_ctor(Obj80409E90 *arg0) {
     return arg0;
 }
 
-void *AdvDebug_dtor(Obj80409E90 *arg0,s32 arg1) {
+void *AdvDebug_dtor(AdvDebug *arg0,s32 arg1) {
 
 extern s32 lbl_80570020;
 extern s32 lbl_80570024;
@@ -262,20 +262,20 @@ obj=((VChild *)arg0->f64); g=obj->get(); lbl_80570034=GnuValue_GetInt(&g)!=0;
 GnkTask_dtor(arg0,0);if(arg1>0)GnkTask_Delete(arg0);
 } return arg0; }
 
-typedef struct V_fn_801FED8C_w_unk38 {
+typedef struct V_AdvDebug_Phase1Pre_w_unk38 {
     u8 p0[0x10];
     s32 f10;
     s32 f14;
-} V_fn_801FED8C_w_unk38;
-void AdvDebug_Phase1Pre(Obj80409E90 *arg0) {
-    Obj80409E90 *self = arg0;
+} V_AdvDebug_Phase1Pre_w_unk38;
+void AdvDebug_Phase1Pre(AdvDebug *arg0) {
+    AdvDebug *self = arg0;
     CriWork801FED8C *w;
     s32 a, b, h;
 
     if (self->f88 == NULL) {
         return;
     }
-    if (fn_8000F1B8() == 0) {
+    if (GnkIsDebugMode() == 0) {
         return;
     }
     if (fn_8000EF38() != 2) {
@@ -301,8 +301,8 @@ void AdvDebug_Phase1Pre(Obj80409E90 *arg0) {
     }
     (self->f88)->f38->f28 = (s32) gGnkPads[1];
     if (gGnkPads[1]->f4C & 0x200) {
-        a = (s32) (-20.0f * fn_8037F78C(gGnkPads[1], 0));
-        b = (s32) (20.0f * fn_8037F78C(gGnkPads[1], 1));
+        a = (s32) (-20.0f * IzPadClient_GetAxisRawF(gGnkPads[1], 0));
+        b = (s32) (20.0f * IzPadClient_GetAxisRawF(gGnkPads[1], 1));
         w = ((CriWork801FED8C *)self->f88);
         w->unk38->f10 += b;
         w->unk38->f14 += a;
@@ -334,9 +334,9 @@ void AdvDebug_Phase1Pre(Obj80409E90 *arg0) {
             u64 v;
             v = ((VChild *)self->f5C)->get();
             if (GnuValue_GetInt(&v) != 0) {
-                fn_801FE164(h);
+                AdvClick_ShowDebugLayer(h);
             } else {
-                fn_801FE188(h);
+                AdvClick_HideDebugLayer(h);
             }
         }
         break;
@@ -380,7 +380,7 @@ void AdvDebug_Phase1Pre(Obj80409E90 *arg0) {
 void AdvDebug_Phase3Pre(void);
 void *AdvDebug_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvDebug_dtor, (void *)AdvDebug_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)AdvDebug_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
 
-void fn_801FF160(Obj80409E90 *arg0) {
+void fn_801FF160(AdvDebug *arg0) {
 
 }
 
@@ -390,10 +390,10 @@ void AdvDebug_Phase3Pre(void) {
 
 /* ---- functions from auto/text_801FF168.c (same original file: merged) ---- */
 /* pragma state as at the start of a file: the first half leaves pragma stacks set, and this half resets more than it sets */
-NameEntryTable lbl_8044BB58;
-#define lbl_8044BB58 lbl_8044BB58.e
+NameEntryTable AdvDebugCharaMenuItems;
+#define AdvDebugCharaMenuItems AdvDebugCharaMenuItems.e
 
-void fn_801FF168(void)
+void AdvDebug_SInit(void)
 {
   extern Str803C8DD8 lbl_803C8DD8;
   char *s = lbl_803C8DD8.s0;
@@ -405,31 +405,31 @@ void fn_801FF168(void)
   char *n5 = s + 0x1db;
   char *n6 = s + 0x1e3;
 
-  lbl_8044BB58[0].name = n0;
-  lbl_8044BB58[1].name = n1;
-  lbl_8044BB58[0].id = 1;
-  lbl_8044BB58[0].flag = 1;
-  lbl_8044BB58[1].name = n1;
-  lbl_8044BB58[1].id = 2;
-  lbl_8044BB58[1].flag = 1;
-  lbl_8044BB58[2].name = n2;
-  lbl_8044BB58[2].id = 3;
-  lbl_8044BB58[2].flag = 1;
-  lbl_8044BB58[3].name = n3;
-  lbl_8044BB58[3].id = 4;
-  lbl_8044BB58[3].flag = 1;
-  lbl_8044BB58[4].name = n4;
-  lbl_8044BB58[4].id = 5;
-  lbl_8044BB58[4].flag = 1;
-  lbl_8044BB58[5].name = n5;
-  lbl_8044BB58[5].id = 6;
-  lbl_8044BB58[5].flag = 1;
-  lbl_8044BB58[6].name = n6;
-  lbl_8044BB58[6].id = 7;
-  lbl_8044BB58[6].flag = 1;
+  AdvDebugCharaMenuItems[0].name = n0;
+  AdvDebugCharaMenuItems[1].name = n1;
+  AdvDebugCharaMenuItems[0].id = 1;
+  AdvDebugCharaMenuItems[0].flag = 1;
+  AdvDebugCharaMenuItems[1].name = n1;
+  AdvDebugCharaMenuItems[1].id = 2;
+  AdvDebugCharaMenuItems[1].flag = 1;
+  AdvDebugCharaMenuItems[2].name = n2;
+  AdvDebugCharaMenuItems[2].id = 3;
+  AdvDebugCharaMenuItems[2].flag = 1;
+  AdvDebugCharaMenuItems[3].name = n3;
+  AdvDebugCharaMenuItems[3].id = 4;
+  AdvDebugCharaMenuItems[3].flag = 1;
+  AdvDebugCharaMenuItems[4].name = n4;
+  AdvDebugCharaMenuItems[4].id = 5;
+  AdvDebugCharaMenuItems[4].flag = 1;
+  AdvDebugCharaMenuItems[5].name = n5;
+  AdvDebugCharaMenuItems[5].id = 6;
+  AdvDebugCharaMenuItems[5].flag = 1;
+  AdvDebugCharaMenuItems[6].name = n6;
+  AdvDebugCharaMenuItems[6].id = 7;
+  AdvDebugCharaMenuItems[6].flag = 1;
 }
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3178)(void) = (void (*)(void))fn_801FF168;
+__declspec(section ".ctors") static void (*const lbl_803B3178)(void) = (void (*)(void))AdvDebug_SInit;
 #pragma force_active reset
 
 __declspec(section ".rodata") Str803C8DD8 lbl_803C8DD8 = {

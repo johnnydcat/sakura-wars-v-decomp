@@ -34,7 +34,7 @@ typedef struct S8038BBFC {
     f32 *f10; /* texture coordinates (2 per vertex) */
     struct T_fn_8038BBFC_w *f14; /* normals */
 } S8038BBFC;
-/* S8038BD7C: first parameter of fn_8038BD7C, fn_8038C8B4 */
+/* S8038BD7C: first parameter of IzMesh_GatherMatrices, fn_8038C8B4 */
 typedef struct S8038BD7C {
     s16 f0;
     u8 p2[0x2];
@@ -433,18 +433,18 @@ extern Color4b lbl_80570B00;
 
 #pragma dont_inline on
 
-s32 fn_80388CAC(s32 arg0);
+s32 IzScratch_Alloc(s32 arg0);
 
-void fn_80388CC8(void);
+void IzScratch_Mark(void);
 
 f32 IzVec_Length();
-void fn_80388CDC(void);
+void IzScratch_Restore(void);
 
-s32 fn_80388CF0(s32 arg0);
+s32 IzScratch_AllocRing(s32 arg0);
 
-void fn_80388D3C(s32 arg0);
+void IzScratch_BuildDList(s32 arg0);
 
-void fn_80388D7C(f32 *arg0, const f32 *arg1, s32 arg2) {
+void HyLight_ScaleColor(f32 *arg0, const f32 *arg1, s32 arg2) {
 
     f32 temp_f1;
 
@@ -480,7 +480,7 @@ struct {GfxDirLight_80388D7C *ptr;} current;current.ptr=&lbl_8056E678.dirl[used]
 IzVec_Normalize(dir,current.ptr->dir);
 pos[0]=dir[0]*lbl_8056FB18;pos[1]=dir[1]*lbl_8056FB18;pos[2]=dir[2]*lbl_8056FB18;
 if(lbl_80570AFC) {color.r=lbl_8056FB1C[0];color.g=lbl_8056FB1C[1];color.b=lbl_8056FB1C[2];color.a=lbl_8056FB1C[3];}
-else {fn_80388D7C(c,current.ptr->color,(s32)current.ptr);color.r=(s32)(255.0f*c[0]);color.g=(s32)(255.0f*c[1]);color.b=(s32)(255.0f*c[2]);color.a=(s32)(255.0f*c[3]);}
+else {HyLight_ScaleColor(c,current.ptr->color,(s32)current.ptr);color.r=(s32)(255.0f*c[0]);color.g=(s32)(255.0f*c[1]);color.b=(s32)(255.0f*c[2]);color.a=(s32)(255.0f*c[3]);}
 {Color4b copy=color;GXInitLightColor(light,&copy);}
 GXInitLightPos(light,pos[0],pos[1],pos[2]);GXInitLightDir(light,dir[0],dir[1],dir[2]);GXInitLightAttn(light,1.0f,0.0f,0.0f,0.0f,0.0f,0.0f);GXInitLightDistAttn(light,0,1.0f,0.0700000003f);
 used++;
@@ -490,7 +490,7 @@ struct {GfxLight_80388D7C *ptr;} current;current.ptr=&lbl_8056E678.light[(s32)(n
 switch(type & 255) {
 case 1:
 dir[0]=current.ptr->dir[0];dir[1]=current.ptr->dir[1];dir[2]=current.ptr->dir[2];
-fn_80388D7C(c,current.ptr->color,(s32)dir);color.r=(s32)(255.0f*c[0]);color.g=(s32)(255.0f*c[1]);color.b=(s32)(255.0f*c[2]);color.a=(s32)(255.0f*c[3]);
+HyLight_ScaleColor(c,current.ptr->color,(s32)dir);color.r=(s32)(255.0f*c[0]);color.g=(s32)(255.0f*c[1]);color.b=(s32)(255.0f*c[2]);color.a=(s32)(255.0f*c[3]);
 {Color4b copy=color;GXInitLightColor(light,&copy);}
 pos[0]=dir[0]*lbl_8056FB18;pos[1]=dir[1]*lbl_8056FB18;pos[2]=dir[2]*lbl_8056FB18;GXInitLightPos(light,pos[0],pos[1],pos[2]);GXInitLightDir(light,dir[0],dir[1],dir[2]);GXInitLightAttn(light,1.0f,0.0f,0.0f,0.0f,0.0f,0.0f);GXInitLightDistAttn(light,0,1.0f,0.0700000003f);
 break;
@@ -509,7 +509,7 @@ case 0x12:
 if(used>=3) continue;
 {struct {GfxDirLight_80388D7C *ptr;} dcur;dcur.ptr=&lbl_8056E678.dirl[used];
 IzVec_Normalize(dir,dcur.ptr->dir);pos[0]=dir[0]*lbl_8056FB18;pos[1]=dir[1]*lbl_8056FB18;pos[2]=dir[2]*lbl_8056FB18;
-fn_80388D7C(c,dcur.ptr->color,(s32)dcur.ptr);}color.r=(s32)(255.0f*c[0]);color.g=(s32)(255.0f*c[1]);color.b=(s32)(255.0f*c[2]);color.a=(s32)(255.0f*c[3]);
+HyLight_ScaleColor(c,dcur.ptr->color,(s32)dcur.ptr);}color.r=(s32)(255.0f*c[0]);color.g=(s32)(255.0f*c[1]);color.b=(s32)(255.0f*c[2]);color.a=(s32)(255.0f*c[3]);
 {Color4b copy=color;GXInitLightColor(light,&copy);}
 GXInitLightPos(light,pos[0],pos[1],pos[2]);GXInitLightDir(light,dir[0],dir[1],dir[2]);GXInitLightAttn(light,1.0f,0.0f,0.0f,0.0f,0.0f,0.0f);GXInitLightDistAttn(light,0,1.0f,0.0700000003f);
 used++;
@@ -653,16 +653,16 @@ dst->items=src->items;
 dst->unk2c=src->unk2c;
 dst->unk30=src->unk30;
 dst->unk34=src->unk34;
-if(vertices) { dst->vertices=(void*)fn_80388CF0(count*16); IzStdMemcpy(dst->vertices,vertices,count*16); }
-if(src->colors) { dst->colors=(void*)fn_80388CF0(src->count*4); IzStdMemcpy(dst->colors,src->colors,src->count*4); }
-if(src->texcoords) { dst->texcoords=(void*)fn_80388CF0(src->count*8); IzStdMemcpy(dst->texcoords,src->texcoords,src->count*8); }
-if(src->unk14) { dst->unk14=(void*)fn_80388CF0(src->count*16); IzStdMemcpy(dst->unk14,src->unk14,src->count*16); }
-if(src->unk18) { dst->unk18=(void*)fn_80388CF0(src->count*8); IzStdMemcpy(dst->unk18,src->unk18,src->count*8); }
-if(src->items) { dst->items=(void*)fn_80388CAC(src->count24*24); IzStdMemcpy(dst->items,src->items,src->count24*24); }
+if(vertices) { dst->vertices=(void*)IzScratch_AllocRing(count*16); IzStdMemcpy(dst->vertices,vertices,count*16); }
+if(src->colors) { dst->colors=(void*)IzScratch_AllocRing(src->count*4); IzStdMemcpy(dst->colors,src->colors,src->count*4); }
+if(src->texcoords) { dst->texcoords=(void*)IzScratch_AllocRing(src->count*8); IzStdMemcpy(dst->texcoords,src->texcoords,src->count*8); }
+if(src->unk14) { dst->unk14=(void*)IzScratch_AllocRing(src->count*16); IzStdMemcpy(dst->unk14,src->unk14,src->count*16); }
+if(src->unk18) { dst->unk18=(void*)IzScratch_AllocRing(src->count*8); IzStdMemcpy(dst->unk18,src->unk18,src->count*8); }
+if(src->items) { dst->items=(void*)IzScratch_Alloc(src->count24*24); IzStdMemcpy(dst->items,src->items,src->count24*24); }
 }
 #pragma opt_common_subs reset
 
-void fn_80389A68(Mesh803898D0 *arg0, T_fn_80389A68_cursor *arg1) {
+void IzMesh_ApplyMorph(Mesh803898D0 *arg0, T_fn_80389A68_cursor *arg1) {
 
  M2C_UNK IzStdMemZero(M2C_UNK,M2C_UNK);
  void fn_803893C8(S803893C8 *,T_fn_803893C8_arg1 *,V_fn_803893C8_arg2_a4 *,u32,u32,u32,u32,u32);
@@ -747,14 +747,14 @@ void fn_80389A68(Mesh803898D0 *arg0, T_fn_80389A68_cursor *arg1) {
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 fn_80389E04(s32 arg0, s32 arg1, const T_fn_80389E04_arg2 *arg2, T_fn_8038CCEC_found *arg3) {
+s32 IzMaterial_Apply(s32 arg0, s32 arg1, const T_fn_80389E04_arg2 *arg2, T_fn_8038CCEC_found *arg3) {
 M2C_UNK GXSetCullMode(s32);void GXSetChanAmbColor(s32,Color4b);void GXSetChanMatColor(s32,Color4b);
 M2C_UNK GXSetChanCtrl();void GXSetAlphaCompare(s32,s32,s32,s32,s32);void GXSetFog(s32,Color4b,f32,f32,f32,f32);
 M2C_UNK GXSetBlendMode(s32,s32,s32,s32);void GXSetZCompLoc(s32);
-void fn_80392710(s32);void fn_80392750(s32);void fn_80393838(void);void HySetBlendMode(s32);
-void fn_80394EDC(s32,s32*,u32*);void fn_80394FE8(s32,s32);void fn_80394FFC(s32);
+void HySetDefaultTexFilter(s32);void HySetDefaultTexWrap(s32);void fn_80393838(void);void HySetBlendMode(s32);
+void HyTev_SetupMaterial(s32,s32*,u32*);void fn_80394FE8(s32,s32);void fn_80394FFC(s32);
 void IzColorMod_Apply0(Color4f*,Color4f*);void IzColorMod_Apply1(Color4f*,Color4f*);void IzColorMod_Apply2(f32*,f32*);void IzColorMod_Apply3(Color4f*,Color4f*);
-void IzFog_Apply(void);s32 fn_8039FFA0(u32);s32 fn_8039FFD8(s32);
+void IzFog_Apply(void);s32 IzRender_GetTexListEntry(u32);s32 IzRender_GetTexSlot(s32);
 extern T_lbl_8056E558 lbl_8056E558;
     T_fn_80389E04_arg2_fC *temp_r31;
     T_lbl_8056E558 *renderOptions; T_lbl_8056E4A0 *renderState;
@@ -857,8 +857,8 @@ extern T_lbl_8056E558 lbl_8056E558;
     } else {
         GXSetCullMode(0);
     }
-    fn_80392710(material.blend);
-    fn_80392750(material.modeLo);
+    HySetDefaultTexFilter(material.blend);
+    HySetDefaultTexWrap(material.modeLo);
     if (arg2->f2 & 0x4000) {
         GXSetAlphaCompare(6, temp_r31->fB0, 0, 7, 0);
         GXSetZCompLoc(0);
@@ -893,7 +893,7 @@ texStage:fn_80394FE8(var_r21,2);goto texDone;
 texAll:fn_80394FFC(2);
 texDone:
         if ((s16) arg2->f4 >= 0) {
-            var_r24->f4 = fn_8039FFA0(arg2->f4);
+            var_r24->f4 = IzRender_GetTexListEntry(arg2->f4);
         } else {
             var_r24->f4 = 0;
         }
@@ -918,7 +918,7 @@ texDone:
             do {
                 if (var_r21_2 & 0xF) {
                     if (var_r21_2 & 1) {
-                        var_r25->f4 = fn_8039FFD8(var_r22);
+                        var_r25->f4 = IzRender_GetTexSlot(var_r22);
                     } else if (var_r21_2 & 2) {
                         var_r25->f4 = (u32)lbl_8056D570;
                     } else if (var_r21_2 & 4) {
@@ -1023,7 +1023,7 @@ flagsDone:
     } else {
         GXSetChanCtrl(4, var_r30, 0, 1, temp_r29, 2, 1);
     }
-    fn_80394EDC(lbl_8056D8B8.f0, (s32*)&lbl_8056D8B8.f4, &lbl_8056D8B8.f14);
+    HyTev_SetupMaterial(lbl_8056D8B8.f0, (s32*)&lbl_8056D8B8.f4, &lbl_8056D8B8.f14);
     var_r22 = 0U;
     while (var_r22 < arg1) {
         fn_80394FE8(var_r22, 1);
@@ -1034,7 +1034,7 @@ flagsDone:
 }
 #pragma pop
 
-void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
+void *IzMesh_BlendMatrices(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
     M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
     void IzStdMemcpy();
     
@@ -1044,7 +1044,7 @@ void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
     f32 *result;
     MeshSkin_80388D7C *entry;
     f32 zero;
-    result = (f32*)fn_80388CAC(arg0->count24 * 0x30);
+    result = (f32*)IzScratch_Alloc(arg0->count24 * 0x30);
     zero = 0.0f;
     out = result;
     for(i=0,offset=0;i<arg0->count24;offset+=0x18,out+=12,i++) {
@@ -1064,7 +1064,7 @@ void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
 
 void fn_8038A7F0(S8038A7F0 *arg0, void *arg1) {
     typedef struct { V4M pos; V4M nrm; f32 pad[3]; } TriVtx;
-    s32 fn_80388CAC(s32);
+    s32 IzScratch_Alloc(s32);
     f32 IzFRand(f32);
     M2C_UNK IzMtx_MultVec(f32 *, s32, f32 *);
     void IzMtx_MultVecRot(f32 *, f32 *, f32 *);
@@ -1118,7 +1118,7 @@ void fn_8038A7F0(S8038A7F0 *arg0, void *arg1) {
     }
     }
     size = cnt * 16;
-    {struct {u8 *p;} w1, w2; w2.p = 0; w1.p = (u8 *)fn_80388CAC(size); w2.p = (u8 *)fn_80388CAC(size); buf1 = w1.p; buf2 = w2.p;}
+    {struct {u8 *p;} w1, w2; w2.p = 0; w1.p = (u8 *)IzScratch_Alloc(size); w2.p = (u8 *)IzScratch_Alloc(size); buf1 = w1.p; buf2 = w2.p;}
     cfg = &lbl_8056E558;
     col = cfg->f50;
     s = cfg->f30;
@@ -1231,7 +1231,7 @@ void fn_8038A7F0(S8038A7F0 *arg0, void *arg1) {
 #undef CP
 }
 
-void fn_8038B270(Mesh803898D0 *arg0, const f32 *arg1) {
+void IzMesh_SkinRigid(Mesh803898D0 *arg0, const f32 *arg1) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level;
@@ -1239,8 +1239,8 @@ void fn_8038B270(Mesh803898D0 *arg0, const f32 *arg1) {
     f32 *src, *normal, *dst, *out;
     u32 i;
     level = OSDisableInterrupts();
-    vertices = (f32 *)fn_80388CF0(arg0->count * 16);
-    normals = (f32 *)fn_80388CF0(arg0->count * 16);
+    vertices = (f32 *)IzScratch_AllocRing(arg0->count * 16);
+    normals = (f32 *)IzScratch_AllocRing(arg0->count * 16);
     src = arg0->vertices;
     out = normals;
     normal = arg0->unk14;
@@ -1268,7 +1268,7 @@ void fn_8038B270(Mesh803898D0 *arg0, const f32 *arg1) {
     OSRestoreInterrupts(level);
 }
 
-void fn_8038B430(f32 *arg0, f32 *arg1, Mesh803898D0 *arg2, f32 (*arg3)[12]) {
+void IzMesh_SkinVerticesTo(f32 *arg0, f32 *arg1, Mesh803898D0 *arg2, f32 (*arg3)[12]) {
  M2C_UNK IzStdMemZero(M2C_UNK,M2C_UNK);
  void IzStdMemcpy();
  M2C_UNK IzMtx_MultVec();
@@ -1307,16 +1307,16 @@ void fn_8038B430(f32 *arg0, f32 *arg1, Mesh803898D0 *arg2, f32 (*arg3)[12]) {
  }
 }
 
-void fn_8038B6A8(void *arg0, s32 arg1, s32 arg2) {
-    void fn_8038B430();
-    fn_8038B430(arg0, 0, arg1, arg2);
+void IzMesh_SkinPositions(void *arg0, s32 arg1, s32 arg2) {
+    void IzMesh_SkinVerticesTo();
+    IzMesh_SkinVerticesTo(arg0, 0, arg1, arg2);
 }
 
 #pragma push
 #pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 #pragma opt_lifetimes off
 
-void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
+void IzMesh_CalcEnvTexMtx(f32 (*arg0)[4], f32 (*arg1)[4]) {
     f32 PSVECMag(f32 (*)[4]);
     
     f32 z;
@@ -1390,7 +1390,7 @@ void fn_8038B8A8(s32 arg0, s16 arg1) {
     *(s16 *) 0xCC008000 = arg1;
 }
 
-void fn_8038B8B4(Mesh803898D0 *arg0, Mesh803898D0 *arg1) {
+void IzMesh_Submit(Mesh803898D0 *arg0, Mesh803898D0 *arg1) {
  void DCFlushRange(void*,u32);
  int GXClearVtxDesc();
  int GXSetArray(s32,void*,s32);
@@ -1424,9 +1424,9 @@ void fn_8038B8B4(Mesh803898D0 *arg0, Mesh803898D0 *arg1) {
  }
 }
 
-void fn_8038BBF8(void *arg0, void *arg1) {
-    void fn_8038B8B4();
-    fn_8038B8B4();
+void IzMesh_SubmitThunk(void *arg0, void *arg1) {
+    void IzMesh_Submit();
+    IzMesh_Submit();
 }
 
 void fn_8038BBFC(S8038BBFC *arg0, Mesh803898D0 *original) {
@@ -1483,7 +1483,7 @@ void fn_8038BBFC(S8038BBFC *arg0, Mesh803898D0 *original) {
     }
 }
 
-u8 *fn_8038BD7C(S8038BD7C *arg0, u8 *arg1) {
+u8 *IzMesh_GatherMatrices(S8038BD7C *arg0, u8 *arg1) {
     void IzStdMemcpy();
     extern u8 lbl_8056D908[];
     u16 spA;
@@ -1513,12 +1513,12 @@ u8 *fn_8038BD7C(S8038BD7C *arg0, u8 *arg1) {
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 #pragma dont_inline on
 
-void fn_8038BE18(s32 arg0,S8038BD7C *arg1,s32 arg2,s32 arg3){
+void IzMesh_Draw(s32 arg0,S8038BD7C *arg1,s32 arg2,s32 arg3){
  void IzMtx_Identity();void IzMtx_ClearTrans(void*);void IzStdMemcpy();void IzMtx_SetTrans(void*,const void*);
- void fn_80389A68(Mesh803898D0 *,T_fn_80389A68_cursor *);void fn_8038A7F0(S8038A7F0 *,void*);
+ void IzMesh_ApplyMorph(Mesh803898D0 *,T_fn_80389A68_cursor *);void fn_8038A7F0(S8038A7F0 *,void*);
  int GXLoadPosMtxImm();int GXLoadNrmMtxImm();int GXLoadTexMtxImm();int GXSetCurrentMtx();void GXInvalidateVtxCache(void);
- void fn_80388CC8(void);void fn_80388CDC(void);void fn_8038B8B4();
- extern s32 lbl_80570AF4;
+ void IzScratch_Mark(void);void IzScratch_Restore(void);void IzMesh_Submit();
+ extern s32 gIzMorphWork;
  extern s32 lbl_80570B14;
  extern s32 lbl_80570B18;
  extern s32 lbl_80570B1C;
@@ -1529,24 +1529,24 @@ void fn_8038BE18(s32 arg0,S8038BD7C *arg1,s32 arg2,s32 arg3){
  u8 *matrices;
  Mesh803898D0 *original;
  f32 *selected;
- matrices=fn_8038BD7C(arg1,(u8*)arg2);
+ matrices=IzMesh_GatherMatrices(arg1,(u8*)arg2);
  original=arg1->f8;
  if(!original)return;
- fn_80388D3C((s32)original);
+ IzScratch_BuildDList((s32)original);
  mesh=*original;
- if(lbl_80570AF4){if(!lbl_80570B14)goto body;return;}
+ if(gIzMorphWork){if(!lbl_80570B14)goto body;return;}
  else if(mesh.count24){if(!lbl_80570B1C)goto body;return;}
  else if(!lbl_80570B18)goto body;
  return;
 body:
- fn_80388CC8();
- if(lbl_80570AF4)fn_80389A68((Mesh803898D0 *)(&mesh),(T_fn_80389A68_cursor *)lbl_80570AF4);
- if(mesh.count24)selected=fn_8038A62C(&mesh,(f32(*)[12])matrices);
+ IzScratch_Mark();
+ if(gIzMorphWork)IzMesh_ApplyMorph((Mesh803898D0 *)(&mesh),(T_fn_80389A68_cursor *)gIzMorphWork);
+ if(mesh.count24)selected=IzMesh_BlendMatrices(&mesh,(f32(*)[12])matrices);
  else selected=(f32*)matrices;
  if(((s32)lbl_8056D8B8.f4C)){
  IzMtx_Identity(world);fn_8038A7F0((S8038A7F0 *)&mesh,selected);
  }else if(mesh.unk4 || mesh.count24){
- IzMtx_Identity(world);fn_8038B270(&mesh,selected);
+ IzMtx_Identity(world);IzMesh_SkinRigid(&mesh,selected);
  }else IzStdMemcpy(world,matrices+((T_fn_8038B430_src *)mesh.vertices)->fC*48,48);
  IzStdMemcpy(normal,world,48);IzMtx_ClearTrans(normal);
  if(mesh.unk1c){
@@ -1562,23 +1562,23 @@ body:
  IzMtx_Identity(texture);IzMtx_SetTrans(texture,vec2.f);GXLoadTexMtxImm(texture,33,1);
  }
  if(lbl_8056D8B8.f24&0x40){
- IzMtx_Identity(texture);fn_8038B6B8((f32(*)[4])texture,(f32(*)[4])normal);GXLoadTexMtxImm(texture,45,1);
+ IzMtx_Identity(texture);IzMesh_CalcEnvTexMtx((f32(*)[4])texture,(f32(*)[4])normal);GXLoadTexMtxImm(texture,45,1);
  }
  if((lbl_8056D8B8.f24&0x20)||lbl_8056E020.f58){
  IzMtx_Identity(texture);HyCalcLightProjection((s32)texture,(s32)world);GXLoadTexMtxImm(texture,48,0);
  }
  GXInvalidateVtxCache();GXSetCurrentMtx(0);
- if(!((s32)lbl_8056D8B8.f4C))fn_8038B8B4(&mesh,original);
+ if(!((s32)lbl_8056D8B8.f4C))IzMesh_Submit(&mesh,original);
  else fn_8038BBFC((S8038BBFC *)&mesh,original);
  }
- fn_80388CDC();
+ IzScratch_Restore();
 }
 #pragma pop
 
-void fn_8038C190(void *arg0, T_fn_8038C190_arg1 * __restrict arg1, s32 arg2) {
+void IzModel_DrawMeshGroup(void *arg0, T_fn_8038C190_arg1 * __restrict arg1, s32 arg2) {
 M2C_UNK HySetZMode(s32);
-s32 fn_80389E04(s32,s32,const T_fn_80389E04_arg2 *,T_fn_8038CCEC_found *);
-void fn_8038BE18(s32,S8038BD7C *,s32,s32);
+s32 IzMaterial_Apply(s32,s32,const T_fn_80389E04_arg2 *,T_fn_8038CCEC_found *);
+void IzMesh_Draw(s32,S8038BD7C *,s32,s32);
 s32 offset;
 u32 i,n;
 s32 count;
@@ -1592,11 +1592,11 @@ while(i<arg1->f0) {
 entry=(T_fn_8038C190_entry *)(arg1->f4+offset);
 n=1;id=-1;
 if(entry->f0<1) n=entry->f0;
-if(n!=0) id=fn_80389E04((s32)arg0,n,entry->f4,0);
+if(n!=0) id=IzMaterial_Apply((s32)arg0,n,entry->f4,0);
 if(id!=-1) {
 lbl_8056D620[3]=0;
 while(lbl_8056D620[3]<entry->f8) {
-fn_8038BE18((s32)arg0,(S8038BD7C *)(entry->fC+lbl_8056D620[3]*12),arg2,id);
+IzMesh_Draw((s32)arg0,(S8038BD7C *)(entry->fC+lbl_8056D620[3]*12),arg2,id);
 lbl_8056D620[4]++;lbl_8056D620[3]++;
 }
 } else lbl_8056D620[4]+=entry->f8;
@@ -1612,7 +1612,7 @@ void fn_8038C2A4(void) {
 }
 
 void fn_8038C2B0(void) {
-    s32 fn_800160C8();
+    s32 GnkGetSequenceId();
     extern f32 lbl_80570B20;
     extern f32 lbl_8056FB64;
 
@@ -1622,7 +1622,7 @@ void fn_8038C2B0(void) {
 
     f = lbl_80570B20;
     val = *(s32 *)&f;
-    mode = fn_800160C8();
+    mode = GnkGetSequenceId();
     if (mode < 0x7D0) {
         lbl_8056FB64 = 0.600000024f;
         return;
@@ -1751,7 +1751,7 @@ void fn_8038C2B0(void) {
 }
 
 void fn_8038C740(void) {
-    s32 fn_800160C8();
+    s32 GnkGetSequenceId();
     extern f32 lbl_80570B20;
     extern u8 lbl_80570B6C;
     f32 f;
@@ -1761,7 +1761,7 @@ void fn_8038C740(void) {
 
     f = lbl_80570B20;
     val = *(u32 *)&f;
-    ret = fn_800160C8();
+    ret = GnkGetSequenceId();
     flags = lbl_80570B6C & 1;
     lbl_80570B6C = flags;
     if (ret == 0x7D2 && val == 0x43A50000) {
@@ -1848,7 +1848,7 @@ void fn_8038C8B4(S8038BD7C *arg0, T_fn_8038C8B4_arg1 *arg1, u8 *arg2) {
  color=lbl_8056FB6C;GXSetChanMatColor(4,color);
  mode=lbl_80570AF0==4;
  lbl_8056D8B8.f0=0;lbl_8056D8B8.f24=0;lbl_8056D8B8.f28=0;
- fn_80388CC8();
+ IzScratch_Mark();
  {u32 i,j;
  T_fn_8038C8B4_group *group;
  s32 count=0;
@@ -1856,7 +1856,7 @@ void fn_8038C8B4(S8038BD7C *arg0, T_fn_8038C8B4_arg1 *arg1, u8 *arg2) {
  group=(T_fn_8038C8B4_group *)((u8*)arg1->f4+i*16);
  for(j=0;j<group->f8;j++)count++;
  }
- buffer=(Mesh803898D0*)fn_80388CAC(count*56);
+ buffer=(Mesh803898D0*)IzScratch_Alloc(count*56);
  }
  out=buffer;
  threshold=0.0f;
@@ -1866,15 +1866,15 @@ void fn_8038C8B4(S8038BD7C *arg0, T_fn_8038C8B4_arg1 *arg1, u8 *arg2) {
  u8 *matrices;
  Mesh803898D0 *original;
  arg0=(S8038BD7C *)((u8*)group->fC+itemOffset);
- matrices=fn_8038BD7C(arg0,arg2);
+ matrices=IzMesh_GatherMatrices(arg0,arg2);
  original=(Mesh803898D0*)(arg0)->f8;
  if(!original)IzStdMemZero((s32)out,56);
  else{
  f32 *selected,*normals,*vertices;
  u32 k;
- fn_80388D3C((s32)original);((MeshBlock89A68*)out)[0]=((MeshBlock89A68*)original)[0];((MeshBlock89A68*)out)[1]=((MeshBlock89A68*)original)[1];
- if(original->count24)selected=fn_8038A62C(original,(f32(*)[12])matrices);else selected=(f32*)matrices;
- fn_8038B270(out,selected);
+ IzScratch_BuildDList((s32)original);((MeshBlock89A68*)out)[0]=((MeshBlock89A68*)original)[0];((MeshBlock89A68*)out)[1]=((MeshBlock89A68*)original)[1];
+ if(original->count24)selected=IzMesh_BlendMatrices(original,(f32(*)[12])matrices);else selected=(f32*)matrices;
+ IzMesh_SkinRigid(out,selected);
  normals=out->unk14;vertices=out->vertices;
  for(k=0;k<original->count;k++){
  if(IzVec_Dot(normals,lbl_8056DC08.f10)<threshold){
@@ -1898,16 +1898,16 @@ void fn_8038C8B4(S8038BD7C *arg0, T_fn_8038C8B4_arg1 *arg1, u8 *arg2) {
  for(j=0,offset=0;j<group->f8;offset+=12,j++){
  T_fn_8038C8B4_item *item = (T_fn_8038C8B4_item *)((u8*)group->fC+offset);
  Mesh803898D0 *original=item->f8;
- if(original)fn_8038BBF8(out,original);
+ if(original)IzMesh_SubmitThunk(out,original);
  out++;
  }
  }
  }
  }
- fn_80388CDC();
+ IzScratch_Restore();
 }
 
-M2C_UNK fn_8038CCEC(s32 arg0, EntryList * __restrict arg1, s32 arg2) {
+M2C_UNK IzModel_DrawMeshGroupEx(s32 arg0, EntryList * __restrict arg1, s32 arg2) {
     typedef struct {
         s32 a;
         const T_fn_80389E04_arg2 *b;
@@ -1916,9 +1916,9 @@ M2C_UNK fn_8038CCEC(s32 arg0, EntryList * __restrict arg1, s32 arg2) {
     } Entry;
     extern T_lbl_8056E020 lbl_8056E020;
     M2C_UNK HySetZMode(s32);
-    void *fn_8038EE04(const u8 *, s32);
-    s32 fn_80389E04(s32, s32, const T_fn_80389E04_arg2 *, T_fn_8038CCEC_found *);
-    void fn_8038BE18(s32, S8038BD7C *, s32, s32);
+    void *HyShader_Select(const u8 *, s32);
+    s32 IzMaterial_Apply(s32, s32, const T_fn_80389E04_arg2 *, T_fn_8038CCEC_found *);
+    void IzMesh_Draw(s32, S8038BD7C *, s32, s32);
     u32 i;
     Entry *e;
     s32 id;
@@ -1931,15 +1931,15 @@ M2C_UNK fn_8038CCEC(s32 arg0, EntryList * __restrict arg1, s32 arg2) {
             e = (Entry *) arg1->entries + i;
             id = -1;
             if (e->a != 0) {
-                found = fn_8038EE04((const u8 *)e->b, lbl_8056E020.f3E8);
+                found = HyShader_Select((const u8 *)e->b, lbl_8056E020.f3E8);
                 if (found == NULL) {
                     continue;
                 }
-                id = fn_80389E04(arg0, e->a, e->b, found);
+                id = IzMaterial_Apply(arg0, e->a, e->b, found);
             }
             if (id != -1) {
                 for (j = 0; j < e->n; j++) {
-                    fn_8038BE18(arg0, (S8038BD7C *)(e->list + j * 0xC), arg2, id);
+                    IzMesh_Draw(arg0, (S8038BD7C *)(e->list + j * 0xC), arg2, id);
                 }
             }
         }
@@ -1951,11 +1951,11 @@ M2C_UNK fn_8038CCEC(s32 arg0, EntryList * __restrict arg1, s32 arg2) {
 void fn_8038CDD8(Arg8038CDD8 arg0, void *arg1, void *arg2, s32 arg3, void *arg4) {
     extern s32 lbl_80570BB0;
     extern s32 lbl_8056FB10;
-    s32 fn_80392878(s32);
+    s32 HyIsRenderPass(s32);
     void fn_8039B420(s32 *, s32 *, s32 *);
-    s32 fn_80390CDC(s32, s32, s32, s32, void *);
+    s32 IzCull_ClipPoints(s32, s32, s32, s32, void *);
     void IzMtx_Concat(s32, s32, s32);
-    M2C_UNK fn_8038CCEC();
+    M2C_UNK IzModel_DrawMeshGroupEx();
     s32 saved[3];
     s32 m;
     s32 *idx;
@@ -1968,12 +1968,12 @@ void fn_8038CDD8(Arg8038CDD8 arg0, void *arg1, void *arg2, s32 arg3, void *arg4)
 
     context = lbl_80570BB0 + 0xFC00;
     if (lbl_8056FB10 != -1) {
-        if (fn_80392878(lbl_8056FB10) != 0) {
+        if (HyIsRenderPass(lbl_8056FB10) != 0) {
             saved[0] = saved[1] = saved[2] = lbl_8056FB10;
         } else {
             return;
         }
-    } else if (arg4 == fn_8038CCEC) {
+    } else if (arg4 == IzModel_DrawMeshGroupEx) {
         s32 ok = 0;
         T_lbl_8056E020 *g = &lbl_8056E020;
         if (g->f3E8 == 30 || g->f3E8 == 50) {
@@ -2010,11 +2010,11 @@ void fn_8038CDD8(Arg8038CDD8 arg0, void *arg1, void *arg2, s32 arg3, void *arg4)
         if (lbl_8056E020.fE4 != 0) {
             if (p->f4 & 0x40000000) {
                 s32 r;
-                n = fn_80390CDC(context, q, p->f1C, p->f18, lbl_8056E420);
+                n = IzCull_ClipPoints(context, q, p->f1C, p->f18, lbl_8056E420);
                 m = p->f40;
                 idx = p->f44;
                 while (m > 0 && n != 2) {
-                    r = fn_80390CDC(context, (s32)arg1 + *idx * 0x30, p->f1C, p->f18, lbl_8056E420);
+                    r = IzCull_ClipPoints(context, (s32)arg1 + *idx * 0x30, p->f1C, p->f18, lbl_8056E420);
                     if (r != n) {
                         n = 2;
                         break;
@@ -2023,28 +2023,28 @@ void fn_8038CDD8(Arg8038CDD8 arg0, void *arg1, void *arg2, s32 arg3, void *arg4)
                     idx += 1;
                 }
             } else {
-                n = fn_80390CDC(context, q, p->f1C, p->f18, lbl_8056E420);
+                n = IzCull_ClipPoints(context, q, p->f1C, p->f18, lbl_8056E420);
             }
             if (n == 1) {
                 continue;
             }
         }
-        if (fn_80392878(saved[0]) != 0 && !(p->f4 & 0x800000)) {
+        if (HyIsRenderPass(saved[0]) != 0 && !(p->f4 & 0x800000)) {
             lbl_8056D620[2] = 0;
             ((void (*)(s32, void *, void *))arg4)(saved[0], p->f20, arg1);
         }
-        if (fn_80392878(saved[1]) != 0 && !(p->f4 & 0x400000)) {
+        if (HyIsRenderPass(saved[1]) != 0 && !(p->f4 & 0x400000)) {
             lbl_8056D620[2] = 1;
             ((void (*)(s32, void *, void *))arg4)(saved[1], p->f28, arg1);
         }
-        if (fn_80392878(saved[2]) != 0 && !(p->f4 & 0x200000)) {
+        if (HyIsRenderPass(saved[2]) != 0 && !(p->f4 & 0x200000)) {
             lbl_8056D620[2] = 2;
             ((void (*)(s32, void *, void *))arg4)(saved[2], p->f30, arg1);
         }
     }
 }
 
-void fn_8038D0F4(void *arg0) {
+void IzModel_BeginDraw(void *arg0) {
     void HyLoadLights();
     M2C_UNK HySetProjection(M2C_UNK);
     M2C_UNK IzRState_Flush();
@@ -2057,8 +2057,8 @@ void fn_8038D0F4(void *arg0) {
 
 typedef void Ret8038D124;
 
-Ret8038D124 fn_8038D124(const S8038CDD8 *arg0, void *arg1, void *arg2, s32 arg3) {
-void fn_8038E4B0(u8*,const u8*,u8*);
+Ret8038D124 IzModel_DrawMeshes(const S8038CDD8 *arg0, void *arg1, void *arg2, s32 arg3) {
+void IzPose_ApplyNodeLinks(u8*,const u8*,u8*);
 void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
@@ -2079,28 +2079,28 @@ mode=1; break;
 default:return;
 }
 go:
-if(arg0->f14) fn_8038E4B0(arg2,(const u8*)arg0,arg1);
+if(arg0->f14) IzPose_ApplyNodeLinks(arg2,(const u8*)arg0,arg1);
 if(mode) {
 if(!lbl_80570B34) {
 fn_8038C7AC(arg0,arg1);
 fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C8B4);
 }
 } else if(arg0->f0&0x8000) {
-if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
-} else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C190);
+if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,IzModel_DrawMeshGroupEx);
+} else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,IzModel_DrawMeshGroup);
 }
 
-void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2);
+void IzPose_ApplyNodeLinks(u8 *arg0, const u8 *arg1, u8 *arg2);
 
-void * fn_8038EE04(const u8 *arg0, s32 arg1);
+void * HyShader_Select(const u8 *arg0, s32 arg1);
 
-s32 fn_80390CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+s32 IzCull_ClipPoints(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 
-void fn_80392710(s32 arg0);
+void HySetDefaultTexFilter(s32 arg0);
 
-void fn_80392750(s32 arg0);
+void HySetDefaultTexWrap(s32 arg0);
 
-s32 fn_80392878(s32 arg0);
+s32 HyIsRenderPass(s32 arg0);
 
 void fn_80393838(void);
 
@@ -2110,7 +2110,7 @@ M2C_UNK HySetZMode(s32 arg0);
 
 M2C_UNK HySetProjection(s32 arg0);
 
-void fn_80394EDC(s32 count, s32 *values, u32 *flags);
+void HyTev_SetupMaterial(s32 count, s32 *values, u32 *flags);
 
 void fn_80394FE8(s32 arg0, s32 arg1);
 
@@ -2160,9 +2160,9 @@ M2C_UNK IzStdMemZero(M2C_UNK arg0, M2C_UNK arg1);
 
 void IzStdMemcpy(void);
 
-s32 fn_8039FFA0(u32 arg0);
+s32 IzRender_GetTexListEntry(u32 arg0);
 
-s32 fn_8039FFD8(s32 arg0);
+s32 IzRender_GetTexSlot(s32 arg0);
 
 void IzVec_Cross(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2);
 f32 IzVec_Dot(const f32 *arg0, const f32 *arg1);
@@ -2172,7 +2172,7 @@ u8 IzBase_vtbl[];
 
 #pragma force_active on
 u32 lbl_80570AF0 = 0;  /* 0x80570AF0 */
-s32 lbl_80570AF4 = 0;  /* 0x80570AF4 */
+s32 gIzMorphWork = 0;  /* 0x80570AF4 */
 s32 lbl_80570AF8 = 0;  /* 0x80570AF8 */
 s32 lbl_80570AFC = 0;  /* 0x80570AFC */
 Color4b lbl_80570B00 = {0};  /* 0x80570B00 */

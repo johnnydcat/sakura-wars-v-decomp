@@ -53,7 +53,7 @@ typedef struct S8019C7D0_f90 S8019C7D0_f90;
     f32 fB0; \
     f32 fB4;
 struct S8019C7D0_f90 { S8019C7D0_f90_MEMBERS };
-/* S8019C7D0: first parameter of fn_8019C7D0 */
+/* S8019C7D0: first parameter of SlgMain_ChangeField */
 #define S8019C7D0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

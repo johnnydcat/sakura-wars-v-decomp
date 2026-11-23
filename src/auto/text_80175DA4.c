@@ -2,9 +2,9 @@
 #include "common.h"
 #include "cls/Variant.h"
 #include "cls/SlgEvent.h"
-#include "cls/Obj803ECB00.h"
+#include "cls/AbsManager.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80175EC0: first parameter of fn_80175EC0, fn_80176154, fn_80176210, fn_801762CC, fn_801763D4, fn_801764B4, fn_80176628, fn_801767A0, fn_801768EC, fn_80176A30, fn_80176B74, fn_80176D08, fn_80176E9C, fn_8017705C, fn_8017721C, fn_801773C8, fn_80177540, fn_80177680, fn_80177800, fn_80177908, fn_80177A80, fn_80177BF8, fn_80177DB4, fn_80177F2C, fn_801780A4, fn_8017821C, fn_801783FC, fn_80178610, fn_801787F4, fn_801789D4, fn_80178B70, fn_80178CB0, fn_80178DF4 (merged) */
+/* S80175EC0: first parameter of SlgEventScrInstAbs_slgAbsPlayStart, SlgEventScrInstAbs_slgAbsPlayEnd, SlgEventScrInstAbs_slgAbsIsPlayEnd, SlgEventScrInstAbs_slgAbsPause, SlgEventScrInstAbs_slgAbsIsLoaded, SlgEventScrInstAbs_slgAbsSetPreLoadLevel, SlgEventScrInstAbs_slgAbsSendSignal, SlgEventScrInstAbs_slgAbsWaitSimpleNotice, SlgEventScrInstAbs_slgAbsStopLoadResource, SlgEventScrInstAbs_slgAbsResumeLoadResource, SlgEventScrInstAbs_slgAbsGetSceneId, SlgEventScrInstAbs_slgAbsGetNextSceneId, SlgEventScrInstAbs_slgAbsWaitStartScene, SlgEventScrInstAbs_slgAbsWaitEndScene, SlgEventScrInstAbs_slgAbsDecideSceneLink, SlgEventScrInstAbs_slgAbsResetSceneLink, SlgEventScrInstAbs_slgAbsReleasePreLoadResource, SlgEventScrInstAbs_slgAbsSynch, SlgEventScrInstAbs_slgAbsStopDraw, SlgEventScrInstAbs_slgAbsTrunkStopCreation, SlgEventScrInstAbs_slgAbsTrunkResumeCreation, SlgEventScrInstAbs_slgAbsTrunkStartBranch, SlgEventScrInstAbs_slgAbsTrunkFinishBranch, SlgEventScrInstAbs_slgAbsTrunkSleepBranch, SlgEventScrInstAbs_slgAbsTrunkAwakeBranch, SlgEventScrInstAbs_slgAbsTrunkSetCurrentMomlistId, SlgEventScrInstAbs_slgAbsTrunkSetMomentumControlId, SlgEventScrInstAbs_slgAbsTrunkChangeCurrentModel, SlgEventScrInstAbs_slgAbsTrunkChangeCurrentTexture, SlgEventScrInstAbs_slgAbsForcePlayScene, SlgEventScrInstAbs_slgAbsReleaseResource, SlgEventScrInstAbs_slgAbsGarbageCollection, SlgEventScrInstAbs_slgAbsWaitLoadScene (merged) */
 #define S80175EC0_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
@@ -28,7 +28,7 @@
     s32 f2D4;
 typedef struct S80175EC0_f18 { u8 p0[0xC]; char fC[4]; } S80175EC0_f18;
 typedef struct S80175EC0 { S80175EC0_MEMBERS } S80175EC0;
-/* Obj80403C88: vtable lbl_80403C88 (auto/text_80175DA4.c) */
+/* SlgEventScrInstAbs: vtable SlgEventScrInstAbs_vtbl (auto/text_80175DA4.c) */
 #define Obj80403C88_MEMBERS \
     void *f0; \
     u8 p4[0x10]; \
@@ -42,7 +42,7 @@ typedef struct S80175EC0 { S80175EC0_MEMBERS } S80175EC0;
     void *f2C0; \
     u8 p2C4[0x10]; \
     s32 f2D4;
-typedef struct Obj80403C88 { Obj80403C88_MEMBERS } Obj80403C88;
+typedef struct SlgEventScrInstAbs { Obj80403C88_MEMBERS } SlgEventScrInstAbs;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct Obj80405078_f58 Obj80405078_f58;
@@ -134,8 +134,8 @@ struct T_fn_80176B74_entry_f14 { T_fn_80176B74_entry_f14_MEMBERS };
 struct T_fn_80176D08_target { T_fn_80176D08_target_MEMBERS };
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 typedef struct ScriptCmd804038D0 { u32 id; u32 argc; PtmfConst fn; const char *name; u32 pad; } ScriptCmd804038D0;
-extern ScriptCmd804038D0 lbl_804038D0[34];
-extern void *lbl_80403C88[0xC];
+extern ScriptCmd804038D0 SlgEventScrAbsCmdTable[34];
+extern void *SlgEventScrInstAbs_vtbl[0xC];
 
     typedef struct {
         s32 f0;
@@ -179,38 +179,38 @@ typedef struct {
 } Obj_80178FB4;
 
 s32 fn_80175DA4(s32 arg0, s32 arg1) {
-    s32 fn_8037771C();
-    f32 fn_80377B68(s32, s32, M2C_UNK);
+    s32 IzLineIsParallel();
+    f32 IzPlanePlaneIntersect(s32, s32, M2C_UNK);
     
-    if ((fn_8037771C() != 0) && (fn_80377B68(arg0, arg1, 0) < 0.01f)) {
+    if ((IzLineIsParallel() != 0) && (IzPlanePlaneIntersect(arg0, arg1, 0) < 0.01f)) {
         return 1;
     }
     return 0;
 }
 
-void *fn_80175E0C(s32 arg0) {
+void *SlgEventScrInstAbsSet_Create(s32 arg0) {
     M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     void *GnkNew(s32);
-    extern M2C_UNK fn_800735AC[];
-    extern M2C_UNK fn_80007508[];
-    extern M2C_UNK lbl_803EB318[7];
-    Obj80403C88 *temp_r3;
+    extern M2C_UNK Variant_ctor[];
+    extern M2C_UNK Variant_dtor[];
+    extern M2C_UNK ScrInst_vtbl[7];
+    SlgEventScrInstAbs *temp_r3;
 
     temp_r3 = GnkNew(0x2D8);
     if (temp_r3 != NULL) {
         if (arg0 != 0) {
             arg0 += 4;
         }
-        temp_r3->f0 = lbl_803EB318;
-        __construct_array(temp_r3->f14, fn_800735AC, fn_80007508, 0x14, 0x20);
+        temp_r3->f0 = ScrInst_vtbl;
+        __construct_array(temp_r3->f14, Variant_ctor, Variant_dtor, 0x14, 0x20);
         temp_r3->f2A0 = 0;
         temp_r3->f29C = 0;
         temp_r3->f2AC = 0;
         temp_r3->f2B0 = 0;
         SlgMsgNode_ctor((s32) &temp_r3->f2C0, arg0);
-        temp_r3->f0 = lbl_80403C88;
-        temp_r3->f2C0 = &lbl_80403C88[7];
+        temp_r3->f0 = SlgEventScrInstAbs_vtbl;
+        temp_r3->f2C0 = &SlgEventScrInstAbs_vtbl[7];
     }
     return temp_r3;
 }
@@ -223,15 +223,15 @@ typedef struct V_fn_80175EC0_arg0 {
     u8 p40[0x10];
     f32 f50;
 } V_fn_80175EC0_arg0;
-void fn_80175EC0(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsPlayStart(S80175EC0 *arg0) {
 M2C_UNK ScrValue_Assign(void*, void*);
 M2C_UNK IzFree(void*,s32);
-M2C_UNK fn_80184590(void*,void*,u32,s32,s32);
+M2C_UNK SlgEvent_AbsPlayStart(void*,void*,u32,s32,s32);
 extern char lbl_8056ED60[8];
 extern void *gIzEmptyString;
 extern T_lbl_8056FF88 *gSlgMain;
 ScriptTmp v,w;
-void *name; SlgEvent *param; Obj80405078_f58 *obj; Obj803ECB00 *cb;
+void *name; SlgEvent *param; Obj80405078_f58 *obj; AbsManager *cb;
 s32 a,b,c,count,n,flag;
     V_fn_80175EC0_arg0 *self = (V_fn_80175EC0_arg0 *)arg0;
 if(!(arg0->f2D4&1)) {
@@ -243,7 +243,7 @@ if(n>1) {if(arg0->f38==0)a=arg0->f28;else if(arg0->f38==1)a=(s32)(self)->f28;els
 if(n>2) {if(arg0->f4C==0)b=arg0->f3C;else if(arg0->f4C==1)b=(s32)(self)->f3C;else b=0;}
 if(n>3) {if(arg0->f60==0)c=arg0->f50;else if(arg0->f60==1)c=(s32)(self)->f50;else c=0;}
 param=gSlgMain?gSlgMain->f98:NULL;
-fn_80184590(param,name,a,b,c);
+SlgEvent_AbsPlayStart(param,name,a,b,c);
 if((u32)a==1) {v.ptr=NULL;v.f0=1;v.f10=NULL;
 if(v.ptr!=NULL) {if(--v.ptr->count==0)IzFree(0,0);}
 v.ptr=NULL;
@@ -266,7 +266,7 @@ if(&w.ptr!=NULL) {obj=(Obj80405078_f58 *)w.ptr;if(obj) {count=obj->f8-1;obj->f8=
 }
 }
 
-void fn_80176154(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsPlayEnd(S80175EC0 *arg0) {
     typedef struct {
         s32 f0;
         T_lbl_8056FF88_f98 *ptr;
@@ -276,7 +276,7 @@ void fn_80176154(S80175EC0 *arg0) {
     } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK IzFree(void *, M2C_UNK);
-    M2C_UNK fn_801846FC(s32);
+    M2C_UNK SlgEvent_AbsPlayEnd(s32);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp v;
     Obj80403C88_f2B0 *obj;
@@ -288,7 +288,7 @@ void fn_80176154(S80175EC0 *arg0) {
     } else {
         var_r3 = 0;
     }
-    fn_801846FC(var_r3);
+    SlgEvent_AbsPlayEnd(var_r3);
     v.ptr = NULL;
     v.f0 = 1;
     v.f10 = NULL;
@@ -310,7 +310,7 @@ void fn_80176154(S80175EC0 *arg0) {
     }
 }
 
-void fn_80176210(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsIsPlayEnd(S80175EC0 *arg0) {
     typedef struct {
         s32 f0;
         T_lbl_8056FF88_f98 *ptr;
@@ -320,7 +320,7 @@ void fn_80176210(S80175EC0 *arg0) {
     } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK IzFree(void *, M2C_UNK);
-    M2C_UNK fn_801846FC(s32);
+    M2C_UNK SlgEvent_AbsPlayEnd(s32);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp v;
     T_lbl_8056FF88_f98 *obj;
@@ -332,7 +332,7 @@ void fn_80176210(S80175EC0 *arg0) {
     } else {
         var_r3 = 0;
     }
-    fn_801846FC(var_r3);
+    SlgEvent_AbsPlayEnd(var_r3);
     v.ptr = NULL;
     v.f0 = 1;
     v.f10 = NULL;
@@ -354,7 +354,7 @@ void fn_80176210(S80175EC0 *arg0) {
     }
 }
 
-void fn_801762CC(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsPause(S80175EC0 *arg0) {
     typedef struct {
         s32 f0;
         T_lbl_8056FF88_f98 *ptr;
@@ -406,7 +406,7 @@ void fn_801762CC(S80175EC0 *arg0) {
     }
 }
 
-void fn_801763D4(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsIsLoaded(S80175EC0 *arg0) {
     M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Tmp77540 tmp;
@@ -451,10 +451,10 @@ void fn_801763D4(S80175EC0 *arg0) {
     }
 }
 
-void fn_801764B4(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsSetPreLoadLevel(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C8124(s32, s32);
+    M2C_UNK AbsManager_TrunkAwakeBranch(s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp77540 tmpB;
@@ -531,7 +531,7 @@ void fn_801764B4(S80175EC0 *arg0) {
     }
 }
 
-void fn_80176628(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsSendSignal(S80175EC0 *arg0) {
     M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
@@ -615,7 +615,7 @@ typedef struct V_fn_801767A0_arg0 {
     u8 p18[0x10];
     f32 f28;
 } V_fn_801767A0_arg0;
-void fn_801767A0(S80175EC0 *arg0) { V_fn_801767A0_arg0 *self = (V_fn_801767A0_arg0 *)arg0;
+void SlgEventScrInstAbs_slgAbsWaitSimpleNotice(S80175EC0 *arg0) { V_fn_801767A0_arg0 *self = (V_fn_801767A0_arg0 *)arg0;
     typedef struct { s32 f0; T_lbl_8056FF88_f98 *ptr; s32 f8; s32 fC; void *f10; } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK IzFree(void *, M2C_UNK);
@@ -624,7 +624,7 @@ void fn_801767A0(S80175EC0 *arg0) { V_fn_801767A0_arg0 *self = (V_fn_801767A0_ar
     T_lbl_8056FF88_f98 *obj;
     s32 count;
     s32 value; s32 b;
- s32 fn_80184964(void *,s32,s32);
+ s32 SlgEvent_HasSimpleNotice(void *,s32,s32);
  void fn_801849A0(void *);
     void *target = (gSlgMain != NULL) ? gSlgMain->f98 : NULL;
     if (arg0->f24 == 0) value = arg0->f14;
@@ -633,7 +633,7 @@ void fn_801767A0(S80175EC0 *arg0) { V_fn_801767A0_arg0 *self = (V_fn_801767A0_ar
     if(arg0->f38==0) b=arg0->f28;
     else if(arg0->f38==1) b=(s32)(self)->f28;
     else b=0;
-    if(fn_80184964(target,value,b)!=0) {
+    if(SlgEvent_HasSimpleNotice(target,value,b)!=0) {
     fn_801849A0(gSlgMain ? gSlgMain->f98 : NULL);
     v.ptr = NULL;
     v.f0 = 1;
@@ -655,7 +655,7 @@ void fn_801767A0(S80175EC0 *arg0) { V_fn_801767A0_arg0 *self = (V_fn_801767A0_ar
 }
 }
 
-void fn_801768EC(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsStopLoadResource(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     typedef struct {
         s32 f0;
@@ -736,7 +736,7 @@ void fn_801768EC(S80175EC0 *arg0) {
     }
 }
 
-void fn_80176A30(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsResumeLoadResource(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     typedef struct {
         s32 f0;
@@ -817,7 +817,7 @@ void fn_80176A30(S80175EC0 *arg0) {
     }
 }
 
-void fn_80176B74(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsGetSceneId(S80175EC0 *arg0) {
 
 M2C_UNK ScrValue_Assign(void*,void*);
 M2C_UNK IzFree(void*,M2C_UNK);
@@ -854,7 +854,7 @@ if(&a.obj!=NULL) { obj=(void *)a.obj; if(obj!=NULL) { count=obj->f8-1; obj->f8=c
 }
 }
 
-void fn_80176D08(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsGetNextSceneId(S80175EC0 *arg0) {
 
 M2C_UNK ScrValue_Assign(void*,void*);
 M2C_UNK IzFree(void*,M2C_UNK);
@@ -891,7 +891,7 @@ if(&a.obj!=NULL) { obj=(void *)a.obj; if(obj!=NULL) { count=obj->f8-1; obj->f8=c
 }
 }
 
-void fn_80176E9C(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsWaitStartScene(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     typedef struct {
         s32 f0;
@@ -906,7 +906,7 @@ void fn_80176E9C(S80175EC0 *arg0) {
         void *f10;
     } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C77B8(s32, s32, s32);
+    M2C_UNK AbsManager_DecideSceneLink(s32, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
@@ -999,10 +999,10 @@ void fn_80176E9C(S80175EC0 *arg0) {
     }
 }
 
-void fn_8017705C(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsWaitEndScene(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C8124(s32, s32);
+    M2C_UNK AbsManager_TrunkAwakeBranch(s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp77540 tmpB;
@@ -1090,7 +1090,7 @@ void fn_8017705C(S80175EC0 *arg0) {
  }
 }
 
-void fn_8017721C(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
+void SlgEventScrInstAbs_slgAbsDecideSceneLink(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
  V_fn_801767A0_arg0 *self = (V_fn_801767A0_arg0 *)arg0;
     typedef struct {
         s32 f0;
@@ -1105,7 +1105,7 @@ void fn_8017721C(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
         void *f10;
     } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C77B8(s32, s32, s32);
+    M2C_UNK AbsManager_DecideSceneLink(s32, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
@@ -1167,7 +1167,7 @@ void fn_8017721C(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
         } else {
             var_r5 = NULL;
         }
-        fn_800C77B8(temp_r0, (s32) var_r4, (s32) var_r5);
+        AbsManager_DecideSceneLink(temp_r0, (s32) var_r4, (s32) var_r5);
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
@@ -1193,7 +1193,7 @@ void fn_8017721C(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
     }
 }
 
-void fn_801773C8(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsResetSceneLink(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     typedef struct {
         s32 f0;
@@ -1208,7 +1208,7 @@ void fn_801773C8(S80175EC0 *arg0) {
         void *f10;
     } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C7844(s32, s32);
+    M2C_UNK AbsManager_ResetSceneLink(s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
@@ -1258,7 +1258,7 @@ void fn_801773C8(S80175EC0 *arg0) {
         } else {
             var_r4 = NULL;
         }
-        fn_800C7844(temp_r0, (s32) var_r4);
+        AbsManager_ResetSceneLink(temp_r0, (s32) var_r4);
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
@@ -1284,9 +1284,9 @@ void fn_801773C8(S80175EC0 *arg0) {
     }
 }
 
-void fn_80177540(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsReleasePreLoadResource(S80175EC0 *arg0) {
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C6050();
+    M2C_UNK AbsManager_ReleasePreLoadResource();
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp77540 tmpB;
@@ -1328,7 +1328,7 @@ void fn_80177540(S80175EC0 *arg0) {
             }
         }
     } else {
-        fn_800C6050(temp_r0);
+        AbsManager_ReleasePreLoadResource(temp_r0);
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
@@ -1354,7 +1354,7 @@ void fn_80177540(S80175EC0 *arg0) {
     }
 }
 
-void fn_80177680(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsSynch(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     typedef struct {
         s32 f0;
@@ -1369,7 +1369,7 @@ void fn_80177680(S80175EC0 *arg0) {
         void *f10;
     } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C7C2C(s32, s32);
+    M2C_UNK AbsManager_Synch(s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
@@ -1419,7 +1419,7 @@ void fn_80177680(S80175EC0 *arg0) {
         } else {
             var_r4 = NULL;
         }
-        if (fn_800C7C2C(temp_r0, (s32) var_r4) != 0) {
+        if (AbsManager_Synch(temp_r0, (s32) var_r4) != 0) {
             tmpA.ptr = NULL;
             tmpA.f0 = 1;
             tmpA.f10 = NULL;
@@ -1446,7 +1446,7 @@ void fn_80177680(S80175EC0 *arg0) {
     }
 }
 
-void fn_80177800(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsStopDraw(S80175EC0 *arg0) {
     typedef struct { s32 f0; T_lbl_8056FF88_f98 *ptr; s32 f8; s32 fC; void *f10; } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK IzFree(void *, M2C_UNK);
@@ -1480,7 +1480,7 @@ void fn_80177800(S80175EC0 *arg0) {
     }
 }
 
-void fn_80177908(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsTrunkStopCreation(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     typedef struct {
         s32 f0;
@@ -1495,7 +1495,7 @@ void fn_80177908(S80175EC0 *arg0) {
         void *f10;
     } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C7EB0(s32, s32);
+    M2C_UNK AbsManager_TrunkStopCreation(s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
@@ -1545,7 +1545,7 @@ void fn_80177908(S80175EC0 *arg0) {
         } else {
             var_r4 = NULL;
         }
-        fn_800C7EB0(temp_r0, (s32) var_r4);
+        AbsManager_TrunkStopCreation(temp_r0, (s32) var_r4);
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
@@ -1571,7 +1571,7 @@ void fn_80177908(S80175EC0 *arg0) {
     }
 }
 
-void fn_80177A80(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsTrunkResumeCreation(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     typedef struct {
         s32 f0;
@@ -1586,7 +1586,7 @@ void fn_80177A80(S80175EC0 *arg0) {
         void *f10;
     } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C7F2C(s32, s32);
+    M2C_UNK AbsManager_TrunkResumeCreation(s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
@@ -1636,7 +1636,7 @@ void fn_80177A80(S80175EC0 *arg0) {
         } else {
             var_r4 = NULL;
         }
-        fn_800C7F2C(temp_r0, (s32) var_r4);
+        AbsManager_TrunkResumeCreation(temp_r0, (s32) var_r4);
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
@@ -1662,9 +1662,9 @@ void fn_80177A80(S80175EC0 *arg0) {
     }
 }
 
-void fn_80177BF8(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsTrunkStartBranch(S80175EC0 *arg0) {
 M2C_UNK ScrValue_Assign(void*,void*);M2C_UNK IzFree(void*,s32);
-M2C_UNK fn_800C7FA8(s32,s32,s32);
+M2C_UNK AbsManager_TrunkStartBranch(s32,s32,s32);
 Tmp77540 tmpB,tmpA;
 s32 handle,x,y,type,count;
 Ref77540 *obj,*p;
@@ -1680,13 +1680,13 @@ if(type==0) y=arg0->f28;else if(type==1) y=(s32)(self)->f28;else y=0;
 }
 type=arg0->f24;
 if(type==0) x=arg0->f14;else if(type==1) x=(s32)(self)->f14;else x=0;
-fn_800C7FA8(handle,x,y);
+AbsManager_TrunkStartBranch(handle,x,y);
 tmpA.ptr=0;tmpA.f0=1;tmpA.f10=0;p=tmpA.ptr;if(p){count=p->count-1;p->count=count;if(count==0) IzFree(p,0);} tmpA.ptr=0;
 arg0->f2BC|=0x80; ScrValue_Assign(arg0->f29C,&tmpA);
 if((char*)&tmpA+4!=0 && tmpA.ptr!=0) {obj=tmpA.ptr;count=obj->count-1;obj->count=count;if(count==0) IzFree(obj,0);}
 }}
 
-void fn_80177DB4(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsTrunkFinishBranch(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     typedef struct {
         s32 f0;
@@ -1701,7 +1701,7 @@ void fn_80177DB4(S80175EC0 *arg0) {
         void *f10;
     } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C802C(s32, s32);
+    M2C_UNK AbsManager_TrunkFinishBranch(s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
@@ -1751,7 +1751,7 @@ void fn_80177DB4(S80175EC0 *arg0) {
         } else {
             var_r4 = NULL;
         }
-        fn_800C802C(temp_r0, (s32) var_r4);
+        AbsManager_TrunkFinishBranch(temp_r0, (s32) var_r4);
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
@@ -1777,7 +1777,7 @@ void fn_80177DB4(S80175EC0 *arg0) {
     }
 }
 
-void fn_80177F2C(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsTrunkSleepBranch(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     typedef struct {
         s32 f0;
@@ -1792,7 +1792,7 @@ void fn_80177F2C(S80175EC0 *arg0) {
         void *f10;
     } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C80A8(s32, s32);
+    M2C_UNK AbsManager_TrunkSleepBranch(s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
@@ -1842,7 +1842,7 @@ void fn_80177F2C(S80175EC0 *arg0) {
         } else {
             var_r4 = NULL;
         }
-        fn_800C80A8(temp_r0, (s32) var_r4);
+        AbsManager_TrunkSleepBranch(temp_r0, (s32) var_r4);
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
@@ -1868,7 +1868,7 @@ void fn_80177F2C(S80175EC0 *arg0) {
     }
 }
 
-void fn_801780A4(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsTrunkAwakeBranch(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     typedef struct {
         s32 f0;
@@ -1883,7 +1883,7 @@ void fn_801780A4(S80175EC0 *arg0) {
         void *f10;
     } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C8124(s32, s32);
+    M2C_UNK AbsManager_TrunkAwakeBranch(s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
@@ -1933,7 +1933,7 @@ void fn_801780A4(S80175EC0 *arg0) {
         } else {
             var_r4 = NULL;
         }
-        fn_800C8124(temp_r0, (s32) var_r4);
+        AbsManager_TrunkAwakeBranch(temp_r0, (s32) var_r4);
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
@@ -1967,7 +1967,7 @@ typedef struct V_fn_8017821C_arg0 {
     u8 p2C[0x10];
     f32 f3C;
 } V_fn_8017821C_arg0;
-void fn_8017821C(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
+void SlgEventScrInstAbs_slgAbsTrunkSetCurrentMomlistId(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
  V_fn_8017821C_arg0 *self = (V_fn_8017821C_arg0 *)arg0;
     typedef struct {
         s32 f0;
@@ -1982,7 +1982,7 @@ void fn_8017821C(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
         void *f10;
     } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C81A0(s32, s32, s32, s32);
+    M2C_UNK AbsManager_TrunkSetCurrentMomlistId(s32, s32, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
@@ -2052,7 +2052,7 @@ void fn_8017821C(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
         } else {
             var_r6 = NULL;
         }
-        fn_800C81A0(temp_r0, (s32) var_r4, (s32) var_r5, (s32) var_r6);
+        AbsManager_TrunkSetCurrentMomlistId(temp_r0, (s32) var_r4, (s32) var_r5, (s32) var_r6);
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
@@ -2088,10 +2088,10 @@ typedef struct V_fn_801783FC_arg0 {
     u8 p40[0x10];
     f32 f50;
 } V_fn_801783FC_arg0;
-void fn_801783FC(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsTrunkSetMomentumControlId(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C8220(s32, s32, s32, s32, s32);
+    M2C_UNK AbsManager_TrunkSetMomentumControlId(s32, s32, s32, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     ScriptTmp tmpB;
@@ -2165,7 +2165,7 @@ void fn_801783FC(S80175EC0 *arg0) {
  if(type7==0) var_r7=arg0->f50;
  else if(type7==1) var_r7=(s32)(self)->f50;
  else var_r7=0;
- fn_800C8220(temp_r0,(s32)var_r4,(s32)var_r5,var_r6,var_r7);
+ AbsManager_TrunkSetMomentumControlId(temp_r0,(s32)var_r4,(s32)var_r5,var_r6,var_r7);
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
@@ -2191,10 +2191,10 @@ void fn_801783FC(S80175EC0 *arg0) {
     }
 }
 
-void fn_80178610(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsTrunkChangeCurrentModel(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C82A8(s32, s32, s32, s8);
+    M2C_UNK AbsManager_TrunkChangeCurrentModel(s32, s32, s32, s8);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     ScriptTmp tmpB;
@@ -2263,7 +2263,7 @@ void fn_80178610(S80175EC0 *arg0) {
         } else {
             var_r6 = 0;
         }
-        fn_800C82A8(temp_r0, (s32) var_r4, (s32) var_r5, (s8) (s32) var_r6);
+        AbsManager_TrunkChangeCurrentModel(temp_r0, (s32) var_r4, (s32) var_r5, (s8) (s32) var_r6);
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
@@ -2289,7 +2289,7 @@ void fn_80178610(S80175EC0 *arg0) {
     }
 }
 
-void fn_801787F4(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
+void SlgEventScrInstAbs_slgAbsTrunkChangeCurrentTexture(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
  V_fn_8017821C_arg0 *self = (V_fn_8017821C_arg0 *)arg0;
     typedef struct {
         s32 f0;
@@ -2304,7 +2304,7 @@ void fn_801787F4(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
         void *f10;
     } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C8328(s32, s32, s32, s32);
+    M2C_UNK AbsManager_TrunkChangeCurrentTexture(s32, s32, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
@@ -2374,7 +2374,7 @@ void fn_801787F4(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
         } else {
             var_r6 = NULL;
         }
-        fn_800C8328(temp_r0, (s32) var_r4, (s32) var_r5, (s32) var_r6);
+        AbsManager_TrunkChangeCurrentTexture(temp_r0, (s32) var_r4, (s32) var_r5, (s32) var_r6);
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
@@ -2400,7 +2400,7 @@ void fn_801787F4(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
     }
 }
 
-void fn_801789D4(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsForcePlayScene(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     typedef struct {
         s32 f0;
@@ -2415,7 +2415,7 @@ void fn_801789D4(S80175EC0 *arg0) {
         void *f10;
     } Tmp;
     M2C_UNK ScrValue_Assign(void *, void *);
-    s32 fn_800C78C0(s32, s32);
+    s32 AbsManager_ForcePlayScene(s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
@@ -2469,7 +2469,7 @@ void fn_801789D4(S80175EC0 *arg0) {
         } else {
             var_r4 = NULL;
         }
-        r = fn_800C78C0(temp_r0, (s32) var_r4) != 0;
+        r = AbsManager_ForcePlayScene(temp_r0, (s32) var_r4) != 0;
         tmpA.f10 = NULL;
         tmpA.f0 = r;
         p = tmpA.ptr;
@@ -2494,9 +2494,9 @@ void fn_801789D4(S80175EC0 *arg0) {
     }
 }
 
-void fn_80178B70(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsReleaseResource(S80175EC0 *arg0) {
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_800C5F60();
+    M2C_UNK AbsManager_ReleaseResource();
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp77540 tmpB;
@@ -2538,7 +2538,7 @@ void fn_80178B70(S80175EC0 *arg0) {
             }
         }
     } else {
-        fn_800C5F60(temp_r0);
+        AbsManager_ReleaseResource(temp_r0);
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
@@ -2564,7 +2564,7 @@ void fn_80178B70(S80175EC0 *arg0) {
     }
 }
 
-void fn_80178CB0(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsGarbageCollection(S80175EC0 *arg0) {
     M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_8036C3AC();
     M2C_UNK fn_80373900();
@@ -2634,7 +2634,7 @@ void fn_80178CB0(S80175EC0 *arg0) {
     }
 }
 
-void fn_80178DF4(S80175EC0 *arg0) {
+void SlgEventScrInstAbs_slgAbsWaitLoadScene(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
     M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK IzFree(void *, M2C_UNK);
@@ -2724,13 +2724,13 @@ void fn_80178DF4(S80175EC0 *arg0) {
  }
 }
 
-void *fn_80178FB4(Obj80403C88 *arg0, s32 arg1) {
+void *SlgEventScrInstAbs_dtor(SlgEventScrInstAbs *arg0, s32 arg1) {
     Obj_80178FB4 *arg0_s = (Obj_80178FB4 *)arg0;
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK GnkDelete(void *);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
-    M2C_UNK fn_80007508();
+    M2C_UNK Variant_dtor();
     Obj80403C88_f2B0 *obj;
     s32 count;
     Inner_80178FB4 *temp;
@@ -2759,7 +2759,7 @@ void *fn_80178FB4(Obj80403C88 *arg0, s32 arg1) {
                     }
                 }
             }
-            __destroy_arr(arg0->f14, (void *) fn_80007508, 0x14, 0x20);
+            __destroy_arr(arg0->f14, (void *) Variant_dtor, 0x14, 0x20);
         }
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -2768,17 +2768,17 @@ void *fn_80178FB4(Obj80403C88 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80179090(Obj80403C88 *arg0) {
+void SlgEventScrInstAbs_Init(SlgEventScrInstAbs *arg0) {
     arg0->f2D4 = 0;
 }
 
-void *fn_8017909C(void) {
+void *SlgEventScrInstAbsSet_GetCmdTable(void) {
 
-    return &lbl_804038D0;
+    return &SlgEventScrAbsCmdTable;
 }
 
 typedef struct T_fn_801790A8_arg0 { void *f0; u8 f4[4]; } T_fn_801790A8_arg0;
-void *fn_801790A8(T_fn_801790A8_arg0 *arg0, s32 arg1) {
+void *SlgEventScrInstAbsSet_dtor(T_fn_801790A8_arg0 *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
@@ -2793,19 +2793,19 @@ void *fn_801790A8(T_fn_801790A8_arg0 *arg0, s32 arg1) {
 
 /* ---- text_80179104.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
 
-extern void fn_8008CA08();
-extern void fn_8009C750();
-extern void fn_8009CB30();
-extern void fn_800F0240();
+extern void ScrInst_Slot10();
+extern void ScrInst_LogCall();
+extern void ScrInst_LogResult();
+extern void SlgMsgNode_OnMessage();
 
-extern void fn_80179570();
-extern void fn_80179578();
-extern void fn_8019A3D0();
-/* fn_80179104 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((u8 *)lbl_804038D0)
+extern void SlgEventScrInstAbsSet_dtor_thunk();
+extern void SlgEventScrInstAbs_dtor_thunk();
+extern void SlgMsgNode_BroadcastMessage();
+/* SlgEventScrInstAbs_SInit is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((u8 *)SlgEventScrAbsCmdTable)
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x804038D0, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 #pragma readonly_strings on
-ScriptCmd804038D0 lbl_804038D0[34] = {
+ScriptCmd804038D0 SlgEventScrAbsCmdTable[34] = {
     { 0x42000800, 0x00000004, { 0, 0, 0 }, "slgAbsPlayStart" },
     { 0x42010000, 0x00000000, { 0, 0, 0 }, "slgAbsPlayEnd" },
     { 0x42020000, 0x00000000, { 0, 0, 0 }, "slgAbsIsPlayEnd" },
@@ -2841,87 +2841,87 @@ ScriptCmd804038D0 lbl_804038D0[34] = {
     { 0x42200000, 0x00000001, { 0, 0, 0 }, "slgAbsWaitLoadScene" },
     { 0x7FFF0000, 0x00000000, { 0, 0, 0 }, 0 },
 };
-void *lbl_80403C88[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_80178FB4), (void *)fn_80179090, (void *)fn_8008CA08, (void *)fn_8009C750, (void *)fn_8009CB30, (void *)0x00000000, (void *)0x00000000, (void *)fn_80179578, (void *)fn_8019A3D0, (void *)fn_800F0240 };
-void *lbl_80403CB8[0xA] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_801790A8), (void *)((void (*)())fn_8017909C), (void *)((void (*)())fn_80175E0C), (void *)0x00000000, (void *)0x00000000, (void *)fn_80179570, (void *)fn_8019A3D0, (void *)fn_800F0240 };
-static PtmfConst lbl_804038D0_ptmf410 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80175EC0 };
-static PtmfConst lbl_804038D0_ptmf41C = { 0x00000000, 0xFFFFFFFF, (u32)fn_80176154 };
-static PtmfConst lbl_804038D0_ptmf428 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80176210 };
-static PtmfConst lbl_804038D0_ptmf434 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801762CC };
-static PtmfConst lbl_804038D0_ptmf440 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801763D4 };
-static PtmfConst lbl_804038D0_ptmf44C = { 0x00000000, 0xFFFFFFFF, (u32)fn_801764B4 };
-static PtmfConst lbl_804038D0_ptmf458 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80176628 };
-static PtmfConst lbl_804038D0_ptmf464 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801767A0 };
-static PtmfConst lbl_804038D0_ptmf470 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801768EC };
-static PtmfConst lbl_804038D0_ptmf47C = { 0x00000000, 0xFFFFFFFF, (u32)fn_80176A30 };
-static PtmfConst lbl_804038D0_ptmf488 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80176B74 };
-static PtmfConst lbl_804038D0_ptmf494 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80176D08 };
-static PtmfConst lbl_804038D0_ptmf4A0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80176E9C };
-static PtmfConst lbl_804038D0_ptmf4AC = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017705C };
-static PtmfConst lbl_804038D0_ptmf4B8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017721C };
-static PtmfConst lbl_804038D0_ptmf4C4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801773C8 };
-static PtmfConst lbl_804038D0_ptmf4D0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177540 };
-static PtmfConst lbl_804038D0_ptmf4DC = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177680 };
-static PtmfConst lbl_804038D0_ptmf4E8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177800 };
-static PtmfConst lbl_804038D0_ptmf4F4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177908 };
-static PtmfConst lbl_804038D0_ptmf500 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177A80 };
-static PtmfConst lbl_804038D0_ptmf50C = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177BF8 };
-static PtmfConst lbl_804038D0_ptmf518 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177DB4 };
-static PtmfConst lbl_804038D0_ptmf524 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177F2C };
-static PtmfConst lbl_804038D0_ptmf530 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801780A4 };
-static PtmfConst lbl_804038D0_ptmf53C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017821C };
-static PtmfConst lbl_804038D0_ptmf548 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801783FC };
-static PtmfConst lbl_804038D0_ptmf554 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80178610 };
-static PtmfConst lbl_804038D0_ptmf560 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801787F4 };
-static PtmfConst lbl_804038D0_ptmf56C = { 0x00000000, 0xFFFFFFFF, (u32)fn_801789D4 };
-static PtmfConst lbl_804038D0_ptmf578 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80178B70 };
-static PtmfConst lbl_804038D0_ptmf584 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80178CB0 };
-static PtmfConst lbl_804038D0_ptmf590 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80178DF4 };
+void *SlgEventScrInstAbs_vtbl[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())SlgEventScrInstAbs_dtor), (void *)SlgEventScrInstAbs_Init, (void *)ScrInst_Slot10, (void *)ScrInst_LogCall, (void *)ScrInst_LogResult, (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstAbs_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
+void *SlgEventScrInstAbsSet_vtbl[0xA] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())SlgEventScrInstAbsSet_dtor), (void *)((void (*)())SlgEventScrInstAbsSet_GetCmdTable), (void *)((void (*)())SlgEventScrInstAbsSet_Create), (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstAbsSet_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
+static PtmfConst lbl_804038D0_ptmf410 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsPlayStart };
+static PtmfConst lbl_804038D0_ptmf41C = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsPlayEnd };
+static PtmfConst lbl_804038D0_ptmf428 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsIsPlayEnd };
+static PtmfConst lbl_804038D0_ptmf434 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsPause };
+static PtmfConst lbl_804038D0_ptmf440 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsIsLoaded };
+static PtmfConst lbl_804038D0_ptmf44C = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsSetPreLoadLevel };
+static PtmfConst lbl_804038D0_ptmf458 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsSendSignal };
+static PtmfConst lbl_804038D0_ptmf464 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsWaitSimpleNotice };
+static PtmfConst lbl_804038D0_ptmf470 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsStopLoadResource };
+static PtmfConst lbl_804038D0_ptmf47C = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsResumeLoadResource };
+static PtmfConst lbl_804038D0_ptmf488 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsGetSceneId };
+static PtmfConst lbl_804038D0_ptmf494 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsGetNextSceneId };
+static PtmfConst lbl_804038D0_ptmf4A0 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsWaitStartScene };
+static PtmfConst lbl_804038D0_ptmf4AC = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsWaitEndScene };
+static PtmfConst lbl_804038D0_ptmf4B8 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsDecideSceneLink };
+static PtmfConst lbl_804038D0_ptmf4C4 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsResetSceneLink };
+static PtmfConst lbl_804038D0_ptmf4D0 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsReleasePreLoadResource };
+static PtmfConst lbl_804038D0_ptmf4DC = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsSynch };
+static PtmfConst lbl_804038D0_ptmf4E8 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsStopDraw };
+static PtmfConst lbl_804038D0_ptmf4F4 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsTrunkStopCreation };
+static PtmfConst lbl_804038D0_ptmf500 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsTrunkResumeCreation };
+static PtmfConst lbl_804038D0_ptmf50C = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsTrunkStartBranch };
+static PtmfConst lbl_804038D0_ptmf518 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsTrunkFinishBranch };
+static PtmfConst lbl_804038D0_ptmf524 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsTrunkSleepBranch };
+static PtmfConst lbl_804038D0_ptmf530 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsTrunkAwakeBranch };
+static PtmfConst lbl_804038D0_ptmf53C = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsTrunkSetCurrentMomlistId };
+static PtmfConst lbl_804038D0_ptmf548 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsTrunkSetMomentumControlId };
+static PtmfConst lbl_804038D0_ptmf554 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsTrunkChangeCurrentModel };
+static PtmfConst lbl_804038D0_ptmf560 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsTrunkChangeCurrentTexture };
+static PtmfConst lbl_804038D0_ptmf56C = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsForcePlayScene };
+static PtmfConst lbl_804038D0_ptmf578 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsReleaseResource };
+static PtmfConst lbl_804038D0_ptmf584 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsGarbageCollection };
+static PtmfConst lbl_804038D0_ptmf590 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstAbs_slgAbsWaitLoadScene };
 
-void fn_80179104(void) {
-    lbl_804038D0[0].fn = lbl_804038D0_ptmf410;
-    lbl_804038D0[1].fn = lbl_804038D0_ptmf41C;
-    lbl_804038D0[2].fn = lbl_804038D0_ptmf428;
-    lbl_804038D0[3].fn = lbl_804038D0_ptmf434;
-    lbl_804038D0[4].fn = lbl_804038D0_ptmf440;
-    lbl_804038D0[5].fn = lbl_804038D0_ptmf44C;
-    lbl_804038D0[6].fn = lbl_804038D0_ptmf458;
-    lbl_804038D0[7].fn = lbl_804038D0_ptmf464;
-    lbl_804038D0[8].fn = lbl_804038D0_ptmf470;
-    lbl_804038D0[9].fn = lbl_804038D0_ptmf47C;
-    lbl_804038D0[10].fn = lbl_804038D0_ptmf488;
-    lbl_804038D0[11].fn = lbl_804038D0_ptmf494;
-    lbl_804038D0[12].fn = lbl_804038D0_ptmf4A0;
-    lbl_804038D0[13].fn = lbl_804038D0_ptmf4AC;
-    lbl_804038D0[14].fn = lbl_804038D0_ptmf4B8;
-    lbl_804038D0[15].fn = lbl_804038D0_ptmf4C4;
-    lbl_804038D0[16].fn = lbl_804038D0_ptmf4D0;
-    lbl_804038D0[17].fn = lbl_804038D0_ptmf4DC;
-    lbl_804038D0[18].fn = lbl_804038D0_ptmf4E8;
-    lbl_804038D0[19].fn = lbl_804038D0_ptmf4F4;
-    lbl_804038D0[20].fn = lbl_804038D0_ptmf500;
-    lbl_804038D0[21].fn = lbl_804038D0_ptmf50C;
-    lbl_804038D0[22].fn = lbl_804038D0_ptmf518;
-    lbl_804038D0[23].fn = lbl_804038D0_ptmf524;
-    lbl_804038D0[24].fn = lbl_804038D0_ptmf530;
-    lbl_804038D0[25].fn = lbl_804038D0_ptmf53C;
-    lbl_804038D0[26].fn = lbl_804038D0_ptmf548;
-    lbl_804038D0[27].fn = lbl_804038D0_ptmf554;
-    lbl_804038D0[28].fn = lbl_804038D0_ptmf560;
-    lbl_804038D0[29].fn = lbl_804038D0_ptmf56C;
-    lbl_804038D0[30].fn = lbl_804038D0_ptmf578;
-    lbl_804038D0[31].fn = lbl_804038D0_ptmf584;
-    lbl_804038D0[32].fn = lbl_804038D0_ptmf590;
+void SlgEventScrInstAbs_SInit(void) {
+    SlgEventScrAbsCmdTable[0].fn = lbl_804038D0_ptmf410;
+    SlgEventScrAbsCmdTable[1].fn = lbl_804038D0_ptmf41C;
+    SlgEventScrAbsCmdTable[2].fn = lbl_804038D0_ptmf428;
+    SlgEventScrAbsCmdTable[3].fn = lbl_804038D0_ptmf434;
+    SlgEventScrAbsCmdTable[4].fn = lbl_804038D0_ptmf440;
+    SlgEventScrAbsCmdTable[5].fn = lbl_804038D0_ptmf44C;
+    SlgEventScrAbsCmdTable[6].fn = lbl_804038D0_ptmf458;
+    SlgEventScrAbsCmdTable[7].fn = lbl_804038D0_ptmf464;
+    SlgEventScrAbsCmdTable[8].fn = lbl_804038D0_ptmf470;
+    SlgEventScrAbsCmdTable[9].fn = lbl_804038D0_ptmf47C;
+    SlgEventScrAbsCmdTable[10].fn = lbl_804038D0_ptmf488;
+    SlgEventScrAbsCmdTable[11].fn = lbl_804038D0_ptmf494;
+    SlgEventScrAbsCmdTable[12].fn = lbl_804038D0_ptmf4A0;
+    SlgEventScrAbsCmdTable[13].fn = lbl_804038D0_ptmf4AC;
+    SlgEventScrAbsCmdTable[14].fn = lbl_804038D0_ptmf4B8;
+    SlgEventScrAbsCmdTable[15].fn = lbl_804038D0_ptmf4C4;
+    SlgEventScrAbsCmdTable[16].fn = lbl_804038D0_ptmf4D0;
+    SlgEventScrAbsCmdTable[17].fn = lbl_804038D0_ptmf4DC;
+    SlgEventScrAbsCmdTable[18].fn = lbl_804038D0_ptmf4E8;
+    SlgEventScrAbsCmdTable[19].fn = lbl_804038D0_ptmf4F4;
+    SlgEventScrAbsCmdTable[20].fn = lbl_804038D0_ptmf500;
+    SlgEventScrAbsCmdTable[21].fn = lbl_804038D0_ptmf50C;
+    SlgEventScrAbsCmdTable[22].fn = lbl_804038D0_ptmf518;
+    SlgEventScrAbsCmdTable[23].fn = lbl_804038D0_ptmf524;
+    SlgEventScrAbsCmdTable[24].fn = lbl_804038D0_ptmf530;
+    SlgEventScrAbsCmdTable[25].fn = lbl_804038D0_ptmf53C;
+    SlgEventScrAbsCmdTable[26].fn = lbl_804038D0_ptmf548;
+    SlgEventScrAbsCmdTable[27].fn = lbl_804038D0_ptmf554;
+    SlgEventScrAbsCmdTable[28].fn = lbl_804038D0_ptmf560;
+    SlgEventScrAbsCmdTable[29].fn = lbl_804038D0_ptmf56C;
+    SlgEventScrAbsCmdTable[30].fn = lbl_804038D0_ptmf578;
+    SlgEventScrAbsCmdTable[31].fn = lbl_804038D0_ptmf584;
+    SlgEventScrAbsCmdTable[32].fn = lbl_804038D0_ptmf590;
 }
 
 /* ---- moved from auto/text_80179570.c (functions 0x80179570-0x80179580: same original file) ---- */
-void fn_80179570(s32 arg0) {
-    ((M2C_UNK (*)(s32))fn_801790A8)(arg0 - 4);
+void SlgEventScrInstAbsSet_dtor_thunk(s32 arg0) {
+    ((M2C_UNK (*)(s32))SlgEventScrInstAbsSet_dtor)(arg0 - 4);
 }
 
-void fn_80179578(s32 arg0) {
-    ((M2C_UNK (*)(s32))fn_80178FB4)(arg0 - 0x2C0);
+void SlgEventScrInstAbs_dtor_thunk(s32 arg0) {
+    ((M2C_UNK (*)(s32))SlgEventScrInstAbs_dtor)(arg0 - 0x2C0);
 }
 /* ---- end of moved functions ---- */
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3130)(void) = (void (*)(void))fn_80179104;
+__declspec(section ".ctors") static void (*const lbl_803B3130)(void) = (void (*)(void))SlgEventScrInstAbs_SInit;

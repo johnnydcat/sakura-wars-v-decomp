@@ -1,7 +1,7 @@
 /* Functions from 0x8000FAB4 to 0x80010514, a part of text_8000FAB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/S80010514.h"
 #include "cls/Obj803B34A0.h"
 #include "cls/S80362C34.h"
@@ -19,7 +19,7 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803DFC40: first parameter of fn_8001026C */
+/* Obj803DFC40: first parameter of GnkEnvManager_Clear */
 typedef struct Obj803DFC40 {
     struct V_fn_8000FD50_arg0_f0 * f0;
     struct VTask *f4;
@@ -50,19 +50,19 @@ typedef struct S8001039C { S8001039C_MEMBERS } S8001039C;
     s32 *fC; \
     s32 f10;
 typedef struct S80010404 { S80010404_MEMBERS } S80010404;
-/* S80010468: first parameter of fn_80010468 */
+/* S80010468: first parameter of GnkEnvManager_SetEnable */
 /* one 0x18-byte entry of the task table */
 typedef struct S80010468_entry { u8 p0[0x10]; s32 f10; s32 f14; } S80010468_entry;
 #define S80010468_MEMBERS \
     u8 p0[0x8]; \
     S80010468_entry *f8;
 typedef struct S80010468 { S80010468_MEMBERS } S80010468;
-/* S80010500: first parameter of fn_80010500 */
+/* S80010500: first parameter of GnkEnvManager_GetLastIndex */
 #define S80010500_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S80010500 { S80010500_MEMBERS } S80010500;
-/* Obj803DFC40: vtable GnkFirstRead_vtbl (auto/text_8000FAB4.c); ctor/dtor GnkFirstRead_ctor; alloc size 0x40; base Obj803DFE00 */
+/* Obj803DFC40: vtable GnkFirstRead_vtbl (auto/text_8000FAB4.c); ctor/dtor GnkFirstRead_ctor; alloc size 0x40; base GnkTask */
 /* S8000FAB4_temp_r31: pointer type inferred from use (tinf): GnkEnvInit:temp_r31 */
 typedef struct S8000FAB4_temp_r31 {
     u8 p0[0x1C];
@@ -82,7 +82,7 @@ s32 GnkNew(s32);
 
 extern s32 gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 extern const u32 lbl_803B3E58[4];
 
@@ -124,7 +124,7 @@ s32 GnkMemMapGetAddr(u32 arg0);
 s32 GnkEnvInit(void) {
     s32 GnkGetSystemParam(void);
     void GnkEnvRelease(void);
-    void fn_8000FD0C(void);
+    void GnkEnvSelectFirst(void);
     s32 GnkEnvManager_Init(Obj803DFC40 *, s32 *, s32);
     extern s32 gGnkEnvManager;
     S8000FAB4_temp_r31 *temp_r31;
@@ -149,7 +149,7 @@ s32 GnkEnvInit(void) {
     }
     gGnkEnvManager = obj;
     if (obj != 0) {
-        fn_8000FD0C();
+        GnkEnvSelectFirst();
         return 1;
     }
     return 0;
@@ -164,43 +164,43 @@ void GnkEnvRelease(void) {
     }
 }
 
-s32 fn_8000FB90(s32 arg0) {
-    s32 fn_8001030C(Obj803DFC40 *, s32);
+s32 GnkEnvSelect(s32 arg0) {
+    s32 GnkEnvManager_Select(Obj803DFC40 *, s32);
     extern s32 gGnkEnvManager;
 
     if (gGnkEnvManager != 0) {
-        return fn_8001030C((Obj803DFC40 *)gGnkEnvManager, arg0);
+        return GnkEnvManager_Select((Obj803DFC40 *)gGnkEnvManager, arg0);
     }
     return 0;
 }
 
-s32 fn_8000FBB0(s32 arg0) {
-    s32 fn_80010350(Obj803DFC40 *, s32);
+s32 GnkEnvGet(s32 arg0) {
+    s32 GnkEnvManager_GetEnv(Obj803DFC40 *, s32);
     extern s32 gGnkEnvManager;
 
     if (gGnkEnvManager != 0) {
-        return fn_80010350((Obj803DFC40 *)gGnkEnvManager, arg0);
+        return GnkEnvManager_GetEnv((Obj803DFC40 *)gGnkEnvManager, arg0);
     }
     return 0;
 }
 
-s32 fn_8000FBD0(void) {
-    s32 fn_80010350(Obj803DFC40 *, s32);
-    s32 fn_80010500(S80010500 *);
+s32 GnkEnvGetLast(void) {
+    s32 GnkEnvManager_GetEnv(Obj803DFC40 *, s32);
+    s32 GnkEnvManager_GetLastIndex(S80010500 *);
     extern s32 gGnkEnvManager;
 
     if (gGnkEnvManager != 0) {
-        return fn_80010350((Obj803DFC40 *)gGnkEnvManager, fn_80010500((S80010500 *)gGnkEnvManager));
+        return GnkEnvManager_GetEnv((Obj803DFC40 *)gGnkEnvManager, GnkEnvManager_GetLastIndex((S80010500 *)gGnkEnvManager));
     }
     return 0;
 }
 
-s32 fn_8000FC10(void) {
-    s32 fn_80010380(Obj803DFC40 *);
+s32 GnkEnvGetCount(void) {
+    s32 GnkEnvManager_GetCount(Obj803DFC40 *);
     extern s32 gGnkEnvManager;
 
     if (gGnkEnvManager != 0) {
-        return fn_80010380((Obj803DFC40 *)gGnkEnvManager);
+        return GnkEnvManager_GetCount((Obj803DFC40 *)gGnkEnvManager);
     }
     return 0;
 }
@@ -225,88 +225,88 @@ s32 GnkEnvPop(void) {
     return 0;
 }
 
-void fn_8000FC58(s32 arg0, s32 arg1) {
-    void fn_80010468(S80010468 *, s32, s32);
+void GnkEnvSetEnable(s32 arg0, s32 arg1) {
+    void GnkEnvManager_SetEnable(S80010468 *, s32, s32);
     extern s32 gGnkEnvManager;
 
     if (gGnkEnvManager != 0) {
-        fn_80010468((S80010468 *)gGnkEnvManager, arg0, arg1);
+        GnkEnvManager_SetEnable((S80010468 *)gGnkEnvManager, arg0, arg1);
     }
 }
 
-s32 fn_8000FC7C(s32 arg0) {
-    s32 fn_8001047C(S80010468 *, s32);
+s32 GnkEnvIsEnabled(s32 arg0) {
+    s32 GnkEnvManager_IsEnabled(S80010468 *, s32);
     extern s32 gGnkEnvManager;
 
     if (gGnkEnvManager != 0) {
-        return fn_8001047C((S80010468 *)gGnkEnvManager, arg0);
-    }
-    return 0;
-}
-
-void fn_8000FC9C(s32 arg0, s32 arg1) {
-    void fn_80010490(S80010468 *, s32, s32);
-    extern s32 gGnkEnvManager;
-
-    if (gGnkEnvManager != 0) {
-        fn_80010490((S80010468 *)gGnkEnvManager, arg0, arg1);
-    }
-}
-
-s32 fn_8000FCC0(s32 arg0) {
-    s32 fn_800104A4(S80010468 *, s32);
-    extern s32 gGnkEnvManager;
-
-    if (gGnkEnvManager != 0) {
-        return fn_800104A4((S80010468 *)gGnkEnvManager, arg0);
+        return GnkEnvManager_IsEnabled((S80010468 *)gGnkEnvManager, arg0);
     }
     return 0;
 }
 
-s32 fn_8000FCE0(void) {
-    s32 fn_80010348(Obj803DFC40 *);
+void GnkEnvSetDrawArg(s32 arg0, s32 arg1) {
+    void GnkEnvManager_SetDrawArg(S80010468 *, s32, s32);
     extern s32 gGnkEnvManager;
 
     if (gGnkEnvManager != 0) {
-        return fn_80010348((Obj803DFC40 *)gGnkEnvManager);
+        GnkEnvManager_SetDrawArg((S80010468 *)gGnkEnvManager, arg0, arg1);
+    }
+}
+
+s32 GnkEnvGetDrawArg(s32 arg0) {
+    s32 GnkEnvManager_GetDrawArg(S80010468 *, s32);
+    extern s32 gGnkEnvManager;
+
+    if (gGnkEnvManager != 0) {
+        return GnkEnvManager_GetDrawArg((S80010468 *)gGnkEnvManager, arg0);
+    }
+    return 0;
+}
+
+s32 GnkEnvGetCurrent(void) {
+    s32 GnkEnvManager_GetCurrent(Obj803DFC40 *);
+    extern s32 gGnkEnvManager;
+
+    if (gGnkEnvManager != 0) {
+        return GnkEnvManager_GetCurrent((Obj803DFC40 *)gGnkEnvManager);
     }
     return -1;
 }
 
-void fn_8000FCF8(void) {
-    void fn_800104B8(Obj803DFC40 *);
+void GnkEnvSelectLast(void) {
+    void GnkEnvManager_SelectLast(Obj803DFC40 *);
     extern s32 gGnkEnvManager;
 
     if (gGnkEnvManager != 0) {
-        fn_800104B8((Obj803DFC40 *)gGnkEnvManager);
+        GnkEnvManager_SelectLast((Obj803DFC40 *)gGnkEnvManager);
     }
 }
 
-void fn_8000FD0C(void) {
-    void fn_800104DC(Obj803DFC40 *);
+void GnkEnvSelectFirst(void) {
+    void GnkEnvManager_SelectFirst(Obj803DFC40 *);
     extern s32 gGnkEnvManager;
 
     if (gGnkEnvManager != 0) {
-        fn_800104DC((Obj803DFC40 *)gGnkEnvManager);
+        GnkEnvManager_SelectFirst((Obj803DFC40 *)gGnkEnvManager);
     }
 }
 
-s32 fn_8000FD20(void) {
-    s32 fn_80010500(S80010500 *);
+s32 GnkEnvGetLastIndex(void) {
+    s32 GnkEnvManager_GetLastIndex(S80010500 *);
     extern s32 gGnkEnvManager;
 
     if (gGnkEnvManager != 0) {
-        return fn_80010500((S80010500 *)gGnkEnvManager);
+        return GnkEnvManager_GetLastIndex((S80010500 *)gGnkEnvManager);
     }
     return 0;
 }
 
-s32 fn_8000FD38(void) {
-    s32 fn_8001050C(Obj803DFC40 *);
+s32 GnkEnvIsLastOnly(void) {
+    s32 GnkEnvManager_IsLastOnly(Obj803DFC40 *);
     extern s32 gGnkEnvManager;
 
     if (gGnkEnvManager != 0) {
-        return fn_8001050C((Obj803DFC40 *)gGnkEnvManager);
+        return GnkEnvManager_IsLastOnly((Obj803DFC40 *)gGnkEnvManager);
     }
     return 0;
 }
@@ -317,22 +317,22 @@ typedef struct V_fn_8000FD50_arg0_f0 {
     void* f24;
     void* f28;
 } V_fn_8000FD50_arg0_f0;
-s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 GnkEnvEntry_Init(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *HyEnv_ctor(void *, s32);
     void *HyScreen_ctor(void *);
     void *HyCamera_ctor2(void *, void *, void *, s32);
     void *HyLight_ctor(void *);
-    void fn_8001003C(Obj803DFC40 *);
+    void GnkEnvEntry_Release(Obj803DFC40 *);
     M2C_UNK HyAttr_SetFlags(s32, s32, s32);
     M2C_UNK HyEnv_CommitAttr(void *);
     M2C_UNK HyEnv_CommitLight(void *);
     M2C_UNK HyLight_SetAmbient(void *, void *);
     M2C_UNK HyLightSet_SetAmbient(s32, s32);
     void HyScreen_SetCenter(void *, f32, f32);
-    void fn_8036ECC4(void *, f32, f32);
+    void HyScreen_SetViewportPos(void *, f32, f32);
     void HyScreen_SetScale(void *, f32, f32);
-    void fn_8036ED04(void *, f32, f32);
-    extern T_lbl_8043B210 lbl_8043B210;
+    void HyScreen_SetViewportSize(void *, f32, f32);
+    extern T_lbl_8043B210 gGnkSequenceParam;
     Vec4_8003EB0C a;
     u32 b[4];
     Vec4_8003EB0C c;
@@ -343,7 +343,7 @@ s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0) {
         *(Vec4_8003EB0CWords *)&a = *(Vec4_8003EB0CWords *)lbl_803B3E58;
         b[0]=0; b[1]=0; b[2]=0; b[3]=0;
-        cfg=&lbl_8043B210;
+        cfg=&gGnkSequenceParam;
         arg0->f0=0;
         arg0->f4=0;
         arg0->f8=0;
@@ -377,13 +377,13 @@ s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             q->f4D=(arg2&7)|(q->f4D&0xF8);
             if((s32)cfg->f18==2 || (s32)cfg->f18==4 || (s32)cfg->f18==6) {
                 HyScreen_SetCenter((void *)arg0->f4,(f32)cfg->f4/2.0f,(f32)cfg->f6);
-                fn_8036ECC4((void *)arg0->f4,cfg->f48,cfg->f4C);
+                HyScreen_SetViewportPos((void *)arg0->f4,cfg->f48,cfg->f4C);
             } else {
                 HyScreen_SetCenter((void *)arg0->f4,(f32)cfg->f4/2.0f,(f32)cfg->f6/2.0f);
-                fn_8036ECC4((void *)arg0->f4,cfg->f48,cfg->f4C);
+                HyScreen_SetViewportPos((void *)arg0->f4,cfg->f48,cfg->f4C);
             }
             HyScreen_SetScale((void *)arg0->f4,cfg->f8,cfg->fC);
-            fn_8036ED04((void *)arg0->f4,cfg->f10,cfg->f14);
+            HyScreen_SetViewportSize((void *)arg0->f4,cfg->f10,cfg->f14);
             c.w=1.0f; c.x=1.0f; c.y=1.0f; c.z=1.0f;
             HyLight_SetAmbient(arg0->fC,&c);
             arg0->f0->f28=(void *)arg0->f4;
@@ -398,11 +398,11 @@ s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             return 1;
         }
     }
-    fn_8001003C(arg0);
+    GnkEnvEntry_Release(arg0);
     return 0;
 }
 
-void fn_8001003C(Obj803DFC40 *arg0) {
+void GnkEnvEntry_Release(Obj803DFC40 *arg0) {
 DelObj10 *p;
 VTask *q;
 if(arg0) {
@@ -419,8 +419,8 @@ if(q) {q->v03(); arg0->fC=0;}
 
 s32 GnkEnvManager_Init(Obj803DFC40 *arg0, s32 *input, s32 arg2) {
  s32 GnkMainHeapAlloc(s32,s32);
- s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3);
- void fn_8001026C(Obj803DFC40 *);
+ s32 GnkEnvEntry_Init(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3);
+ void GnkEnvManager_Clear(Obj803DFC40 *);
  extern Str803B3E68 lbl_803B3E68;
  s32 off;
  u32 i;
@@ -434,13 +434,13 @@ s32 GnkEnvManager_Init(Obj803DFC40 *arg0, s32 *input, s32 arg2) {
  if(!(arg0->f8=(VTask *)GnkMainHeapAlloc(arg2*24,0))) goto fail;
  if(!(arg0->fC_1=GnkMainHeapAlloc(256,0))) goto fail;
  for(i=0,off=0;i<(u32)arg2;input=(s32 *)((u8*)input+12),off+=24,i++) {
- if(!fn_8000FD50((Obj803DFC40 *)(((s32)arg0->f8)+off), input[0], input[1], input[2])) goto fail;
+ if(!GnkEnvEntry_Init((Obj803DFC40 *)(((s32)arg0->f8)+off), input[0], input[1], input[2])) goto fail;
  }
  arg0->f0=(V_fn_8000FD50_arg0_f0 *)((DelObj10 *)1);
  GnkPrintf(lbl_803B3E68.s0);
  return (s32)arg0;
 fail:
- fn_8001026C(arg0);
+ GnkEnvManager_Clear(arg0);
  GnkErrorf(lbl_803B3E68.s26);
  return (s32)arg0;
 }
@@ -448,11 +448,11 @@ fail:
 M2C_UNK GnkEnvManager_Release(Obj803DFC40 *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK GnkPrintf(const void *, ...);
-    void fn_8001026C(Obj803DFC40 *);
+    void GnkEnvManager_Clear(Obj803DFC40 *);
     extern Str803B3E68 lbl_803B3E68;
 
     if (arg0 != 0) {
-        fn_8001026C(arg0);
+        GnkEnvManager_Clear(arg0);
         GnkPrintf(lbl_803B3E68.s50);
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -461,15 +461,15 @@ M2C_UNK GnkEnvManager_Release(Obj803DFC40 *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-void fn_8001026C(Obj803DFC40 *arg0) {
-    void fn_8001003C(Obj803DFC40 *);
+void GnkEnvManager_Clear(Obj803DFC40 *arg0) {
+    void GnkEnvEntry_Release(Obj803DFC40 *);
     void GnkMainHeapFree(s32, s32);
     s32 ofs;
     u32 i;
 
     if (arg0->f8 != 0) {
         for (i = 0, ofs = 0; i < ((u32)arg0->f4); ofs += 0x18, i++) {
-            fn_8001003C((Obj803DFC40 *)(((s32)arg0->f8) + ofs));
+            GnkEnvEntry_Release((Obj803DFC40 *)(((s32)arg0->f8) + ofs));
         }
         GnkMainHeapFree(((s32)arg0->f8), 0);
         arg0->f8 = 0;
@@ -480,7 +480,7 @@ void fn_8001026C(Obj803DFC40 *arg0) {
     }
 }
 
-s32 fn_8001030C(Obj803DFC40 *arg0, s32 arg1) {
+s32 GnkEnvManager_Select(Obj803DFC40 *arg0, s32 arg1) {
     extern s32 gHyCurrentEnv;
 
     if ((u32) arg1 < ((u32)arg0->f4) && arg0->f0 != 0) {
@@ -491,11 +491,11 @@ s32 fn_8001030C(Obj803DFC40 *arg0, s32 arg1) {
     return 0;
 }
 
-s32 fn_80010348(Obj803DFC40 *arg0) {
+s32 GnkEnvManager_GetCurrent(Obj803DFC40 *arg0) {
     return arg0->f14;
 }
 
-s32 fn_80010350(Obj803DFC40 *arg0, s32 arg1) {
+s32 GnkEnvManager_GetEnv(Obj803DFC40 *arg0, s32 arg1) {
     typedef struct {
         s32 val;
         u8 pad[0x14];
@@ -507,7 +507,7 @@ s32 fn_80010350(Obj803DFC40 *arg0, s32 arg1) {
     return 0;
 }
 
-s32 fn_80010380(Obj803DFC40 *arg0) {
+s32 GnkEnvManager_GetCount(Obj803DFC40 *arg0) {
     if ((s32) arg0->f0 != 0) {
         return ((s32)arg0->f4);
     }
@@ -528,14 +528,14 @@ s32 GnkEnvManager_Push(S8001039C *arg0) {
 }
 
 s32 GnkEnvManager_Pop(S80010404 *arg0) {
-    s32 fn_8001030C(Obj803DFC40 *, s32);
+    s32 GnkEnvManager_Select(Obj803DFC40 *, s32);
     extern Str803B3E68 lbl_803B3E68;
 
     if (arg0->f10 <= 0) {
         GnkErrorf(lbl_803B3E68.s9A);
     } else {
         arg0->f10 -= 1;
-        fn_8001030C((Obj803DFC40 *)arg0, arg0->fC[arg0->f10]);
+        GnkEnvManager_Select((Obj803DFC40 *)arg0, arg0->fC[arg0->f10]);
         return 1;
     }
     return 0;
@@ -545,11 +545,11 @@ typedef struct V_fn_80010468_arg0_f8_arg1_0x18 {
     u8 p0[0x10];
     s32 f10;
 } V_fn_80010468_arg0_f8_arg1_0x18;
-void fn_80010468(S80010468 *arg0, s32 arg1, s32 arg2) {
+void GnkEnvManager_SetEnable(S80010468 *arg0, s32 arg1, s32 arg2) {
     arg0->f8[arg1].f10 = arg2;
 }
 
-s32 fn_8001047C(S80010468 *arg0, s32 arg1) {
+s32 GnkEnvManager_IsEnabled(S80010468 *arg0, s32 arg1) {
     return arg0->f8[arg1].f10;
 }
 
@@ -557,33 +557,33 @@ typedef struct V_fn_80010490_arg0_f8_arg1_0x18 {
     u8 p0[0x14];
     s32 f14;
 } V_fn_80010490_arg0_f8_arg1_0x18;
-void fn_80010490(S80010468 *arg0, s32 arg1, s32 arg2) {
+void GnkEnvManager_SetDrawArg(S80010468 *arg0, s32 arg1, s32 arg2) {
     arg0->f8[arg1].f14 = arg2;
 }
 
-s32 fn_800104A4(S80010468 *arg0, s32 arg1) {
+s32 GnkEnvManager_GetDrawArg(S80010468 *arg0, s32 arg1) {
     return arg0->f8[arg1].f14;
 }
 
-void fn_800104B8(Obj803DFC40 *arg0) {
-    s32 fn_8001030C(Obj803DFC40 *, s32);
+void GnkEnvManager_SelectLast(Obj803DFC40 *arg0) {
+    s32 GnkEnvManager_Select(Obj803DFC40 *, s32);
 
     if (arg0->f0 != 0 && (s32)arg0->f4 != 0) {
-        fn_8001030C(arg0, (s32)((u32)arg0->f4) - 1);
+        GnkEnvManager_Select(arg0, (s32)((u32)arg0->f4) - 1);
     }
 }
 
-void fn_800104DC(Obj803DFC40 *arg0) {
+void GnkEnvManager_SelectFirst(Obj803DFC40 *arg0) {
     if (arg0->f0 != 0 && (s32)arg0->f4 != 0) {
-        fn_8001030C(arg0, 0);
+        GnkEnvManager_Select(arg0, 0);
     }
 }
 
-s32 fn_80010500(S80010500 *arg0) {
+s32 GnkEnvManager_GetLastIndex(S80010500 *arg0) {
     return arg0->f4 - 1;
 }
 
-s32 fn_8001050C(Obj803DFC40 *arg0) {
+s32 GnkEnvManager_IsLastOnly(Obj803DFC40 *arg0) {
     return arg0->f18_s;
 }
 
@@ -593,7 +593,7 @@ s32 fn_8001067C(void);
 
 void GnkFileRelease(void);
 
-void fn_800106AC(void);
+void GnkFileUpdate(void);
 
 void fn_800106B0(void);
 
@@ -625,7 +625,7 @@ void GnkMainHeapFree(s32 arg0, s32 arg1);
 
 s32 GnkGetSystemParam(void);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -636,11 +636,11 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-void fn_8036ECC4(void *,f32,f32);
+void HyScreen_SetViewportPos(void *,f32,f32);
 
 void HyScreen_SetScale(void *, f32, f32);
 
-void fn_8036ED04(void *, f32, f32);
+void HyScreen_SetViewportSize(void *, f32, f32);
 
 void HyScreen_SetCenter(void *, f32, f32);
 

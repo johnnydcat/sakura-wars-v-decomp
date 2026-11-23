@@ -220,19 +220,19 @@ s32 HyFont_NextFrame(void) {
     return 1;
 }
 
-u8 fn_80363F64(s32 arg0) {
+u8 HyFont_Expand2bpp(s32 arg0) {
 extern const s32 lbl_80575680;
 s32 table=lbl_80575680;
 return ((u8*)&table)[arg0&3];
 }
 
-u8 fn_80363F84(s32 arg0) {
+u8 HyFont_Expand2To4(s32 arg0) {
 extern const s32 lbl_80575684;
 s32 table=lbl_80575684;
 return ((u8*)&table)[arg0&3];
 }
 
-u8 fn_80363FA4(s32 arg0) {
+u8 HyFont_Expand3To4(s32 arg0) {
     extern const s32 lbl_80575688;
     extern const s32 lbl_8057568C;
     s32 table[2];
@@ -244,7 +244,7 @@ u8 fn_80363FA4(s32 arg0) {
 
 #pragma push
 #pragma force_active on
-/* the byte tables of fn_80363F64/fn_80363F84/fn_80363FA4 (defined after them: a visible initialiser is folded) */
+/* the byte tables of HyFont_Expand2bpp/HyFont_Expand2To4/HyFont_Expand3To4 (defined after them: a visible initialiser is folded) */
 const s32 lbl_80575680 = 0x00F00FFF;  /* 0x80575680 */
 const s32 lbl_80575684 = 0x0005090F;  /* 0x80575684 */
 const s32 lbl_80575688 = 0x00030507;  /* 0x80575688 */
@@ -520,7 +520,7 @@ s32 HyFont_CacheGlyph(void *arg0, s32 arg1, u16 arg2, u32 arg3)
 {
   u8 *HyFont_FindGlyphHashed(HyFont *, u32);
   s32 HyFont_FindGlyph(HyFont *, u16);
-  u8 fn_80363F84(s32);
+  u8 HyFont_Expand2To4(s32);
   M2C_UNK DCFlushRange(void *, u32);
   u8 *ret;
   s32 col;
@@ -576,18 +576,18 @@ s32 HyFont_CacheGlyph(void *arg0, s32 arg1, u16 arg2, u32 arg3)
       switch (self->fDD8)
       {
         case 2:
-          pixel = fn_80363F64((u8) (byte >> (shift * 2)));
+          pixel = HyFont_Expand2bpp((u8) (byte >> (shift * 2)));
           if ((--shift) < 0) { shift = 3; i++; src++; }
           break;
         case 4:
-          lo = fn_80363F84((u8) (byte >> (shift * 4)));
-          hi = fn_80363F84((u8) (byte >> ((shift * 4) + 2)));
+          lo = HyFont_Expand2To4((u8) (byte >> (shift * 4)));
+          hi = HyFont_Expand2To4((u8) (byte >> ((shift * 4) + 2)));
           if ((--shift) < 0) { shift = 1; i++; src++; }
           pixel = (u8) ((lo << 4) | hi);
           break;
         case 8:
-          lo = fn_80363FA4(byte);
-          hi = fn_80363FA4((byte >> 4) & 0xF);
+          lo = HyFont_Expand3To4(byte);
+          hi = HyFont_Expand3To4((byte >> 4) & 0xF);
           i++; src++;
           pixel = (u8) ((lo << 4) | hi);
           break;
@@ -798,14 +798,14 @@ s32 HyFont_ParseWidthTable(HyFont *arg0, T_fn_80365220_arg1 *arg1) {
  void IzFree(void*,s32);
  void IzMemCopy(s32,s32,s32);
  M2C_UNK IzMemSet(void*,s32,s32);
- u32 fn_8037EF34(u32);
+ u32 IzFourCC(u32);
  s32 size;
  u32 v;
  u32 tag;
  s32 mode;
  if(arg1!=0) {
  tag=arg1->f0;
- if(tag==fn_8037EF34(0x48465052)) goto valid;
+ if(tag==IzFourCC(0x48465052)) goto valid;
  }
  {
  if(self->fE4C) {IzFree(self->fE4C,0);self->fE4C=NULL;}
@@ -874,7 +874,7 @@ void HyFont_BlitGlyph(HyFont *arg0, u8 *src, s32 mode, u32 width, u32 height, u8
 
 void HyFont_BlitGlyph(HyFont *arg0, u8 *src, s32 mode, u32 width, u32 height, u8 *dst, s32 x, s32 y, u32 clip) {
     HyFont *self = arg0;
- u8 fn_80363F84(s32);
+ u8 HyFont_Expand2To4(s32);
  u32 px;
  s32 dx;
  u8 mask, initial, value;
@@ -897,11 +897,11 @@ void HyFont_BlitGlyph(HyFont *arg0, u8 *src, s32 mode, u32 width, u32 height, u8
    case 4:
     switch(mask) {case 0xC0: value>>=6; break; case 0x30: value>>=4; break; case 0xC: value>>=2; break;}
     mask>>=2; if(!mask) {mask=initial; offset++;}
-    output=(u8)(fn_80363F84(value)<<((px&1)?4:0)); break;
+    output=(u8)(HyFont_Expand2To4(value)<<((px&1)?4:0)); break;
    case 8:
     if((s32)mask==0xF0) value>>=4;
     mask>>=4; if(!mask) {mask=initial; offset++;}
-    output=(u8)(fn_80363FA4(value)<<((px&1)?4:0)); break;
+    output=(u8)(HyFont_Expand3To4(value)<<((px&1)?4:0)); break;
    case 16:
     if(value>0xF) value>>=4;
     mask>>=4; if(!mask) {mask=initial; offset++;}
@@ -957,7 +957,7 @@ s32 HyFont_GetAsciiUV(HyFont *arg0, f32 *out, u32 c) {
 }
 
 s32 HyFont_GetKanjiUV(HyFont *arg0,T_fn_80365934_arg1 *arg1, s32 arg2) {
-    s32 fn_80365934(HyFont *, T_fn_80365934_arg1 *, s32, s32);
+    s32 HyFont_GetCacheSlotUV(HyFont *, T_fn_80365934_arg1 *, s32, s32);
     s32 HyGlyphCache_Find(s32, s32, s32);
     s32 temp_r3;
 
@@ -965,12 +965,12 @@ s32 HyFont_GetKanjiUV(HyFont *arg0,T_fn_80365934_arg1 *arg1, s32 arg2) {
     if (temp_r3 == -1) {
         return 0;
     }
-    return fn_80365934(arg0, arg1, arg2, temp_r3);
+    return HyFont_GetCacheSlotUV(arg0, arg1, arg2, temp_r3);
 }
 
-s32 fn_80365934(HyFont *arg0, T_fn_80365934_arg1 *arg1, s32 unused, s32 arg3);
+s32 HyFont_GetCacheSlotUV(HyFont *arg0, T_fn_80365934_arg1 *arg1, s32 unused, s32 arg3);
 
-s32 fn_80365934(HyFont *arg0, T_fn_80365934_arg1 *arg1, s32 unused, s32 arg3) {
+s32 HyFont_GetCacheSlotUV(HyFont *arg0, T_fn_80365934_arg1 *arg1, s32 unused, s32 arg3) {
     HyFont *self = arg0;
 f32 temp_f2;
 u16 var_r7;u16 var_r8;s32 t1,t2;
@@ -1001,7 +1001,7 @@ static inline u32 SwapU32_80365A94(u32 v) {
     return __lwbrx(&v, 0);
 }
 
-void fn_80365A94(void) {
+void HyFont_sinit(void) {
 gHyFontPalettes[0] = SwapU32_80365A94(0x0U);
 gHyFontPalettes[1] = SwapU32_80365A94(0x8000000U);
 gHyFontPalettes[2] = SwapU32_80365A94(0x11000000U);
@@ -1261,7 +1261,7 @@ gHyFontPalettes[255] = SwapU32_80365A94(-2139654281);
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B31E8)(void) = (void (*)(void))fn_80365A94;
+__declspec(section ".ctors") static void (*const lbl_803B31E8)(void) = (void (*)(void))HyFont_sinit;
 
 void *gHyFont = 0;  /* 0x805709B0 */
 s32 gHyFontReady = 0;  /* 0x805709B4 */

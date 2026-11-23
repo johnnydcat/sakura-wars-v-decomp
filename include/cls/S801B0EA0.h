@@ -19,7 +19,7 @@ typedef struct T_T_S801B0EA0_21C_18 { T_T_S801B0EA0_21C_18_MEMBERS } T_T_S801B0E
     struct T_T_S801B0EA0_21C_18 *f18; \
     u8 *f1C;
 typedef struct T_S801B0EA0_21C { T_S801B0EA0_21C_MEMBERS } T_S801B0EA0_21C;
-/* S801B0EA0_f1F0_f3C: what S801B0EA0_f1F0.f3C points to (f3C: the collision model fn_80383AF0 tests) */
+/* S801B0EA0_f1F0_f3C: what S801B0EA0_f1F0.f3C points to (f3C: the collision model IzCollCache_QuerySegment tests) */
 typedef struct S801B0EA0_f1F0_f3C {
     u8 p0[0x3C];
     void *f3C;
@@ -45,7 +45,7 @@ typedef struct S801B0EA0_f1F0 {
     u8 pCC[0x28]; \
     u32 fF4; \
     u8 pF8[0x58]; \
-    f32 f150[3][4]; /* matrix (passed to fn_800A8AD0) */ \
+    f32 f150[3][4]; /* matrix (passed to GnuCcol_GetShapeWorld) */ \
     u8 p180[0x8]; \
     f32 f188; \
     f32 f18C; \

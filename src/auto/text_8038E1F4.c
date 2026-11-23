@@ -4,25 +4,25 @@
 #include "cls/S8038F81C.h"
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_8038EE90_0 { u8 p0[0x4]; u32 f4; struct T_fn_8038EE90_e **f8; s32 fC; } Vfn_8038EE90_0;
-/* S8038EE04: first parameter of fn_8038EE04 */
+/* S8038EE04: first parameter of HyShader_Select */
 #define S8038EE04_MEMBERS \
     u8 p0[0x2]; \
     u16 f2; \
     u8 p4[0x2]; \
     u16 f6;
 typedef struct S8038EE04 { S8038EE04_MEMBERS } S8038EE04;
-/* S8038F354: first parameter of fn_8038F354, fn_8038F500 (merged) */
+/* S8038F354: first parameter of fn_8038F354, HyMorphMotionData_Load (merged) */
 typedef struct S8038F354 {
     u8 p0[0x30];
     u8 *f30;
     struct S8038F354_f34 *f34;
 } S8038F354;
-/* S8038F78C: first parameter of fn_8038F78C */
+/* S8038F78C: first parameter of HyMorphMotionData_Release */
 typedef struct S8038F78C {
     u8 p0[0x30];
     struct S8038F78C_f30 *f30;
 } S8038F78C;
-/* S8038F944: first parameter of fn_8038F944 */
+/* S8038F944: first parameter of HyMorphMotionData_GetFrameCount */
 typedef struct S8038F944 {
     u8 p0[0x34];
     struct S8038F944_f34 *f34;
@@ -140,7 +140,7 @@ typedef u16 *E594Arg;
 
 extern s32 lbl_8056E020[];
 
-/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
+/* .rodata 0x803DB500-0x803DB588 of HyTev_SetupTexture's file */
 
 typedef void *const *ObjRef;
 
@@ -153,15 +153,15 @@ static inline f32 SwapF32(f32 v) {
     return *(f32 *) &w;
 }
 
-void fn_8038D268(s32 arg0);
+void IzModel_DrawStatic(s32 arg0);
 
-M2C_UNK fn_8038D328(ObjRef arg0, ObjRef arg1, f32 farg0);
+M2C_UNK IzModel_DrawMotion(ObjRef arg0, ObjRef arg1, f32 farg0);
 
-void fn_8038D6C0(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f32 farg2);
+void IzModel_DrawMotionBlend(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f32 farg2);
 
-M2C_UNK fn_8038D85C(void *arg0, void *arg1);
+M2C_UNK IzModel_DrawPose(void *arg0, void *arg1);
 
-s32 fn_8038DAF8(void **arg0, u32 arg1);
+s32 IzModel_FindNodeById(void **arg0, u32 arg1);
 
 void fn_8038E1F4(void *arg0, const void *arg1) {
     extern const s32 lbl_8056FB88;
@@ -197,7 +197,7 @@ void fn_8038E1F4(void *arg0, const void *arg1) {
     dst[11] = SwapF32(src[14]);
 }
 
-void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
+void IzPose_ApplyNodeLinks(u8 *arg0, const u8 *arg1, u8 *arg2) {
     typedef struct { s32 a; s32 b; s32 c; } Link;
     void fn_8038E1F4();
     void IzMtx_Concat(s32, s32, s32);
@@ -236,7 +236,7 @@ void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
     }
 }
 
-void fn_8038E594(u16 *__restrict arg0, u16 *__restrict arg1, u16 *__restrict arg2, s32 arg3) {
+void IzNodeFlags_Or(u16 *__restrict arg0, u16 *__restrict arg1, u16 *__restrict arg2, s32 arg3) {
     u16 *dst = arg0;
     u16 *a = arg1;
     u16 *b = arg2;
@@ -250,7 +250,7 @@ void fn_8038E594(u16 *__restrict arg0, u16 *__restrict arg1, u16 *__restrict arg
     }
 }
 
-void fn_8038E668(u16 *arg0, u16 *arg1, s32 arg2) {
+void IzNodeFlags_Copy(u16 *arg0, u16 *arg1, s32 arg2) {
     while (arg2-- > 0) {
         *arg0++ = *arg1++;
     }
@@ -258,10 +258,10 @@ void fn_8038E668(u16 *arg0, u16 *arg1, s32 arg2) {
 
 #pragma dont_inline on
 
-void fn_8038E6EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void fn_8038E594(E594Arg, E594Arg, E594Arg, s32);
+void IzNodeFlags_Merge(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void IzNodeFlags_Or(E594Arg, E594Arg, E594Arg, s32);
 
-    fn_8038E594((E594Arg)arg0, (E594Arg)arg1, (E594Arg)arg3, arg4);
+    IzNodeFlags_Or((E594Arg)arg0, (E594Arg)arg1, (E594Arg)arg3, arg4);
     if (arg2 > arg4) {
         arg1 += arg4 * 2;
         arg0 += arg4 * 2;
@@ -273,7 +273,7 @@ void fn_8038E6EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-s32 fn_8038E7DC(S8038E7DC *arg0, T_fn_8038E7DC_arg1 *arg1) {
+s32 IzMotion_CountCommonNodes(S8038E7DC *arg0, T_fn_8038E7DC_arg1 *arg1) {
     u16 result;
     s32 n0 = arg0->f6;
     s32 n1 = arg1->f6;
@@ -322,30 +322,30 @@ s32 fn_8038E7DC(S8038E7DC *arg0, T_fn_8038E7DC_arg1 *arg1) {
     return result;
 }
 
-void fn_8038E8AC(s32 arg0, s32 arg1) {
-    extern s32 lbl_80570B38;
-    extern S8038F9FC *lbl_80570B3C;
-    lbl_80570B38 = arg0;
-    lbl_80570B3C = (S8038F9FC *)arg1;
+void IzPose_SetAttachSource(s32 arg0, s32 arg1) {
+    extern s32 gIzPoseAttachModel;
+    extern S8038F9FC *gIzPoseAttachPose;
+    gIzPoseAttachModel = arg0;
+    gIzPoseAttachPose = (S8038F9FC *)arg1;
 }
 
 /* node transform (0x30 bytes): scale, rotation quaternion, translation */
 typedef struct XFORM_8038EA7C { f32 s[4]; f32 q[4]; f32 t[4]; } XFORM_8038EA7C;
 
-void fn_8038E8B8(s32 arg0, XFORM_8038EA7C *arg1, T_fn_8038E8B8_arg2 *arg2, T_fn_8038E8B8_arg3 *arg3, s32 arg4, s32 *arg5) {
+void IzPose_CalcWorldMatrices(s32 arg0, XFORM_8038EA7C *arg1, T_fn_8038E8B8_arg2 *arg2, T_fn_8038E8B8_arg3 *arg3, s32 arg4, s32 *arg5) {
 void IzMtx_Copy();
 void IzMtx_Translate(s32,s32);
 M2C_UNK IzMtx_Scale(s32,s32);
 void IzMtx_Concat(s32,s32,s32);
 void IzQuat_Normalize(f32*,const f32*);
 void IzQuat_ToMtx();
-void fn_803A0730();
-void fn_803A0768();
-void fn_803A091C();
-void fn_803A0AD0();
-extern s32 lbl_80570B38;
-extern S8038F9FC *lbl_80570B3C;
-extern s32 lbl_80570AE8;
+void IzMtx_BillboardXZ();
+void IzMtx_BillboardY();
+void IzMtx_BillboardZ();
+void IzMtx_BillboardX();
+extern s32 gIzPoseAttachModel;
+extern S8038F9FC *gIzPoseAttachPose;
+extern s32 gIzNodeCallback;
 f32 m[12];
 f32 q[4];
 s32 dst=arg0;
@@ -353,8 +353,8 @@ s32 index;
 u16 mask;
 if(arg4>0) IzMtx_Copy(arg0,arg5);
 while(arg4>0) {
- if(lbl_80570B38 && (arg3->f0&1) && (index=fn_8038DAF8((void**)lbl_80570B38,arg2->f54))>=0) {
- IzMtx_Concat(dst,(s32)arg5,lbl_80570B3C->f4+index*0x30);
+ if(gIzPoseAttachModel && (arg3->f0&1) && (index=IzModel_FindNodeById((void**)gIzPoseAttachModel,arg2->f54))>=0) {
+ IzMtx_Concat(dst,(s32)arg5,gIzPoseAttachPose->f4+index*0x30);
  } else {
  IzMtx_Copy(dst,arg0+arg2->f14*0x30);
  if(arg3->f0&0x8000) IzMtx_Translate(dst,(s32)arg1);
@@ -366,20 +366,20 @@ while(arg4>0) {
  if(arg3->f0&0x2000) IzMtx_Scale(dst,(s32)arg1->t);
  mask=arg3->f0;
  if(mask&0xF0) {
- if(mask&0x80) fn_803A0730(dst,dst);
+ if(mask&0x80) IzMtx_BillboardXZ(dst,dst);
  else {
- if(mask&0x40) fn_803A0768(dst,dst);
- if(arg3->f0&0x20) fn_803A091C(dst,dst);
- if(arg3->f0&0x10) fn_803A0AD0(dst,dst);
+ if(mask&0x40) IzMtx_BillboardY(dst,dst);
+ if(arg3->f0&0x20) IzMtx_BillboardZ(dst,dst);
+ if(arg3->f0&0x10) IzMtx_BillboardX(dst,dst);
  }
  }
- if((arg2->f4&0xC0000)&&lbl_80570AE8) ((void(*)(s32,s32,s32))lbl_80570AE8)(arg2->f0,dst,arg2->f50);
+ if((arg2->f4&0xC0000)&&gIzNodeCallback) ((void(*)(s32,s32,s32))gIzNodeCallback)(arg2->f0,dst,arg2->f50);
  }
  arg2++; dst+=0x30; arg1++; arg3++; arg4--;
 }
 }
 
-void fn_8038EA7C(s32 arg0, s32 arg1, s32 arg2) {
+void IzPose_CalcNodeMatrix(s32 arg0, s32 arg1, s32 arg2) {
     void IzMtx_Copy();
     void IzMtx_Concat(s32, s32, s32);
     void IzMtx_Translate(s32, s32);
@@ -414,19 +414,19 @@ void fn_8038EA7C(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_8038EB40(s32 *arg0) {
-    extern s32 lbl_8056DC40[128];
-    lbl_8056DC40[*arg0] = (s32) arg0;
+void HyShader_Register(s32 *arg0) {
+    extern s32 gHyShaders[128];
+    gHyShaders[*arg0] = (s32) arg0;
 }
 
-void fn_8038EB58(s32 arg0, s32 arg1) {
-    extern s32 lbl_8056DC40[128];
-    lbl_8056DC40[arg0] = arg1;
+void HyShader_Set(s32 arg0, s32 arg1) {
+    extern s32 gHyShaders[128];
+    gHyShaders[arg0] = arg1;
 }
 
-void fn_8038EB6C(void) {
-extern s32 lbl_8056DC40[128];
-extern u8 *lbl_80570B40;
+void HyShader_InitTable(void) {
+extern s32 gHyShaders[128];
+extern u8 *gHyCurShader;
 extern s32 lbl_803DB978[8];
 extern s32 lbl_803DB998[8];
 extern s32 lbl_803DB9B8[8];
@@ -451,65 +451,65 @@ extern s32 lbl_803DBC38[8];
 extern s32 lbl_803DB9D8[8];
 extern s32 lbl_803DBA18[8];
 s32 i;
-for(i=0;i<128;i++)lbl_8056DC40[i]=0;
-lbl_8056DC40[0]=(s32)lbl_803DB978;
-fn_8038EB40(lbl_803DB978);
-fn_8038EB40(lbl_803DB998);
-fn_8038EB40(lbl_803DB9B8);
-fn_8038EB40(lbl_803DB9F8);
-fn_8038EB40(lbl_803DBA38);
-fn_8038EB40(lbl_803DBA58);
-fn_8038EB40(lbl_803DBA78);
-fn_8038EB40(lbl_803DBA98);
-fn_8038EB40(lbl_803DBAB8);
-fn_8038EB40(lbl_803DBAD8);
-fn_8038EB40(lbl_803DBAF8);
-fn_8038EB40(lbl_803DBB18);
-fn_8038EB40(lbl_803DBB38);
-fn_8038EB40(lbl_803DBB58);
-fn_8038EB40(lbl_803DBB78);
-fn_8038EB40(lbl_803DBB98);
-fn_8038EB40(lbl_803DBBB8);
-fn_8038EB40(lbl_803DBBD8);
-fn_8038EB58(62,(s32)lbl_803DBBB8);
-fn_8038EB40(lbl_803DBBF8);
-fn_8038EB40(lbl_803DBC18);
-fn_8038EB40(lbl_803DBC38);
-fn_8038EB40(lbl_803DB9D8);
-fn_8038EB40(lbl_803DBA18);
-lbl_80570B40=(u8*)lbl_8056DC40[0];
+for(i=0;i<128;i++)gHyShaders[i]=0;
+gHyShaders[0]=(s32)lbl_803DB978;
+HyShader_Register(lbl_803DB978);
+HyShader_Register(lbl_803DB998);
+HyShader_Register(lbl_803DB9B8);
+HyShader_Register(lbl_803DB9F8);
+HyShader_Register(lbl_803DBA38);
+HyShader_Register(lbl_803DBA58);
+HyShader_Register(lbl_803DBA78);
+HyShader_Register(lbl_803DBA98);
+HyShader_Register(lbl_803DBAB8);
+HyShader_Register(lbl_803DBAD8);
+HyShader_Register(lbl_803DBAF8);
+HyShader_Register(lbl_803DBB18);
+HyShader_Register(lbl_803DBB38);
+HyShader_Register(lbl_803DBB58);
+HyShader_Register(lbl_803DBB78);
+HyShader_Register(lbl_803DBB98);
+HyShader_Register(lbl_803DBBB8);
+HyShader_Register(lbl_803DBBD8);
+HyShader_Set(62,(s32)lbl_803DBBB8);
+HyShader_Register(lbl_803DBBF8);
+HyShader_Register(lbl_803DBC18);
+HyShader_Register(lbl_803DBC38);
+HyShader_Register(lbl_803DB9D8);
+HyShader_Register(lbl_803DBA18);
+gHyCurShader=(u8*)gHyShaders[0];
 }
 
-void fn_8038ED64(void) {
-    extern s32 lbl_8056DC40[128];
+void HyShader_ClearTable(void) {
+    extern s32 gHyShaders[128];
     s32 i;
 
     for (i = 0; i < 128; i++) {
-        lbl_8056DC40[i] = 0;
+        gHyShaders[i] = 0;
     }
 }
 
-void *fn_8038EE04(const S8038EE04 *arg0, s32 arg1) {
-    extern s32 lbl_8056DC40[128];
+void *HyShader_Select(const S8038EE04 *arg0, s32 arg1) {
+    extern s32 gHyShaders[128];
     extern s32 lbl_8056E020[];
-    extern u8 *lbl_80570B40;
+    extern u8 *gHyCurShader;
     void HyReportError(s32, s32);
     T_lbl_80570B40 *var_r31;
 
-    var_r31 = (T_lbl_80570B40 *)lbl_8056DC40[arg0->f6 + arg1];
+    var_r31 = (T_lbl_80570B40 *)gHyShaders[arg0->f6 + arg1];
     if (lbl_8056E020[0x3EC / 4] == 0 && var_r31 != NULL
         && !(arg0->f2 & var_r31->f8)) {
-        var_r31 = (T_lbl_80570B40 *)lbl_8056DC40[arg0->f6];
+        var_r31 = (T_lbl_80570B40 *)gHyShaders[arg0->f6];
     }
     if (var_r31 == NULL) {
         HyReportError(3, 0x29);
     }
-    lbl_80570B40 = (u8 *)var_r31;
+    gHyCurShader = (u8 *)var_r31;
     return var_r31;
 }
 
 void fn_8038EE90(Vfn_8038EE90_0 **arg0) {
-    void fn_803AB03C(void *, s32, s32);
+    void IzVu_CompilePrimBlock(void *, s32, s32);
     u32 i;
     for (i = 0; i < (*arg0)->f4; i++) {
         T_fn_8038EE90_e *e = (*arg0)->f8[i];
@@ -569,7 +569,7 @@ void fn_8038EE90(Vfn_8038EE90_0 **arg0) {
                             }
                             r++;
                         }
-                        fn_803AB03C(p->f4[m], (*arg0)->f8[i]->f18, (*arg0)->fC);
+                        IzVu_CompilePrimBlock(p->f4[m], (*arg0)->f8[i]->f18, (*arg0)->fC);
                     }
                 }
             }
@@ -622,7 +622,7 @@ s32 fn_8038F19C(u8 *arg0, u8 *arg1) {
 }
 
 void fn_8038F290(Vfn_8038EE90_0 **arg0) {
-    void fn_803AB0E0(void *);
+    void IzVu_FreePrimBlock(void *);
     u32 i;
     s32 j;
     u32 k;
@@ -634,7 +634,7 @@ void fn_8038F290(Vfn_8038EE90_0 **arg0) {
                 list = (*arg0)->f8[i]->fC[j];
                 if (list != NULL) {
                     for (k = 0; k < list->f0; k++) {
-                        fn_803AB0E0(list->f4[k]);
+                        IzVu_FreePrimBlock(list->f4[k]);
                     }
                 }
             }
@@ -674,14 +674,14 @@ return 1;
 }
 #pragma global_optimizer reset
 
-s32 fn_8038F4D8(M2C_UNK arg0) {
+s32 IzMorph_ClearWork(M2C_UNK arg0) {
     M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
 
     IzStdMemZero(arg0, 0x110);
     return 1;
 }
 
-s32 fn_8038F500(S8038F354 *self, u8 *arg1) {
+s32 HyMorphMotionData_Load(S8038F354 *self, u8 *arg1) {
 s32 IzChunk_GetMagic(s32 *);
 u8 *IzChunk_GetData(u8 *);
 void HyReportError(s32,s32);
@@ -738,7 +738,7 @@ p = (S8038F81C *)(((((x & 0xFF) << 24) | ((x & 0xFF00) << 8) | ((x & 0xFF0000) >
 return flag.v && foundM;
 }
 
-void fn_8038F78C(S8038F78C *arg0) {
+void HyMorphMotionData_Release(S8038F78C *arg0) {
     void fn_8038F290(Vfn_8038EE90_0 **);
     M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
     Vfn_8038EE90_0 *obj;
@@ -804,7 +804,7 @@ u8 *fn_8038F8D4(u8 *arg0) {
     return NULL;
 }
 
-f32 fn_8038F944(S8038F944 *arg0) {
+f32 HyMorphMotionData_GetFrameCount(S8038F944 *arg0) {
     return (arg0->f34)->f4;
 }
 
@@ -823,7 +823,7 @@ void fn_8038F950(void *arg0, f32 farg0) {
     }
 }
 
-f32 fn_8038F9DC(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
+f32 IzMorph_SetWeight(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     typedef struct { u8 pad[0x38]; f32 m[6][9]; } Grid;
     Grid *grid = arg0;
     f32 old = grid->m[arg1][arg2];
@@ -845,40 +845,40 @@ void fn_8038F9FC(S8038F9FC *arg0, s32 arg1, s32 arg2) {
     p[0] = arg2;
 }
 
-void fn_8038FA48(s32 arg0, s32 arg1) {
-    void fn_8038D268(s32);
-    extern s32 lbl_80570AF4;
+void IzModel_DrawStaticMorphed(s32 arg0, s32 arg1) {
+    void IzModel_DrawStatic(s32);
+    extern s32 gIzMorphWork;
 
-    lbl_80570AF4 = arg1;
-    fn_8038D268(arg0);
-    lbl_80570AF4 = 0;
+    gIzMorphWork = arg1;
+    IzModel_DrawStatic(arg0);
+    gIzMorphWork = 0;
 }
 
-void fn_8038FA74(void *arg0, s32 arg1, void *arg2, f32 farg0) {
-    M2C_UNK fn_8038D328(ObjRef, ObjRef, f32);
-    extern s32 lbl_80570AF4;
+void IzModel_DrawMotionMorphed(void *arg0, s32 arg1, void *arg2, f32 farg0) {
+    M2C_UNK IzModel_DrawMotion(ObjRef, ObjRef, f32);
+    extern s32 gIzMorphWork;
 
-    lbl_80570AF4 = arg1;
-    fn_8038D328(arg0, arg2, farg0);
-    lbl_80570AF4 = 0;
+    gIzMorphWork = arg1;
+    IzModel_DrawMotion(arg0, arg2, farg0);
+    gIzMorphWork = 0;
 }
 
-void fn_8038FAA4(void *arg0, s32 arg1, void *arg2, void *arg3, f32 farg0, f32 farg1, f32 farg2) {
-    extern s32 lbl_80570AF4;
+void IzModel_DrawMotionBlendMorphed(void *arg0, s32 arg1, void *arg2, void *arg3, f32 farg0, f32 farg1, f32 farg2) {
+    extern s32 gIzMorphWork;
 
-    lbl_80570AF4 = arg1;
-    fn_8038D6C0(arg0, arg2, arg3, farg0, farg1, farg2);
-    lbl_80570AF4 = 0;
+    gIzMorphWork = arg1;
+    IzModel_DrawMotionBlend(arg0, arg2, arg3, farg0, farg1, farg2);
+    gIzMorphWork = 0;
 }
 
-s32 fn_8038FAD8(void *arg0, s32 arg1, void *arg2) {
-    s32 fn_8038D85C(void *, void *);
-    extern s32 lbl_80570AF4;
+s32 IzModel_DrawPoseMorphed(void *arg0, s32 arg1, void *arg2) {
+    s32 IzModel_DrawPose(void *, void *);
+    extern s32 gIzMorphWork;
     s32 ret;
 
-    lbl_80570AF4 = arg1;
-    ret = fn_8038D85C(arg0, arg2);
-    lbl_80570AF4 = 0;
+    gIzMorphWork = arg1;
+    ret = IzModel_DrawPose(arg0, arg2);
+    gIzMorphWork = 0;
     return ret;
 }
 
@@ -909,17 +909,17 @@ void IzQuat_Normalize(f32 *arg0, const f32 *arg1);
 
 void IzQuat_ToMtx(f32 *m, const f32 *q);
 
-void fn_803A0730(s32 arg0);
+void IzMtx_BillboardXZ(s32 arg0);
 
-void fn_803A0768(void *arg0, void *arg1);
+void IzMtx_BillboardY(void *arg0, void *arg1);
 
-void fn_803A091C(s32 arg0, s32 arg1);
+void IzMtx_BillboardZ(s32 arg0, s32 arg1);
 
-void fn_803A0AD0(void *arg0, void *arg1);
+void IzMtx_BillboardX(void *arg0, void *arg1);
 
-void fn_803AB03C(void *arg0, s32 arg1, s32 arg2);
+void IzVu_CompilePrimBlock(void *arg0, s32 arg1, s32 arg2);
 
-void fn_803AB0E0(void *arg0);
+void IzVu_FreePrimBlock(void *arg0);
 
 u8 IzTaskSystem_vtbl[];
 u8 IzBase_vtbl[];
@@ -927,10 +927,10 @@ u8 IzBase_vtbl[];
   /* 0x80575974 */
 
 #pragma force_active on
-s32 lbl_80570B38 = 0;  /* 0x80570B38 */
-S8038F9FC *lbl_80570B3C = 0;  /* 0x80570B3C */
-u8 *lbl_80570B40 = 0;  /* 0x80570B40 */
+s32 gIzPoseAttachModel = 0;  /* 0x80570B38 */
+S8038F9FC *gIzPoseAttachPose = 0;  /* 0x80570B3C */
+u8 *gHyCurShader = 0;  /* 0x80570B40 */
 
 __declspec(section ".sdata") const s32 lbl_8056FB88 = 1;  /* 0x8056FB88 size 0x8 */
 
-s32 lbl_8056DC40[128] = {0};  /* 0x8056DC40 */
+s32 gHyShaders[128] = {0};  /* 0x8056DC40 */

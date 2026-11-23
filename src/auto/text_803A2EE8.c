@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/S803A31D4.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S803A3590: first parameter of fn_803A3590, fn_803A3628 */
+/* S803A3590: first parameter of IzVu_LoadVec4, IzVu_LoadVec4Rect */
 #define S803A3590_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -159,7 +159,7 @@ void IzVif_UnpackV4_5(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     IzVif_Unpack(arg0, arg1, arg2, arg3, IzVif_ReadV4_5, (void (*)()) IzVif_Fetch16Raw);
 }
 
-s32 fn_803A2FEC(u32 arg0) {
+s32 IzVu_IsValidContext(u32 arg0) {
     s32 var_r3 = 0;
 
     if (arg0 <= 1) {
@@ -168,7 +168,7 @@ s32 fn_803A2FEC(u32 arg0) {
     return var_r3;
 }
 
-s32 fn_803A3000(s32 arg0, s32 arg1) {
+s32 IzVu_IsValidCounts(s32 arg0, s32 arg1) {
     s32 var_r6;
 
     var_r6 = 0;
@@ -178,7 +178,7 @@ s32 fn_803A3000(s32 arg0, s32 arg1) {
     return var_r6;
 }
 
-s32 fn_803A3028(s32 arg0) {
+s32 IzVu_IsValidStride(s32 arg0) {
     s32 var_r0;
 
     var_r0 = 0;
@@ -197,7 +197,7 @@ s32 fn_803A3048(V_fn_803A3048_arg0_a4 *arg0, u32 arg1) {
     s32 var_r31;
 
     var_r31 = 1;
-    if (arg0 != NULL && fn_803A2FEC(arg1) != 0) {
+    if (arg0 != NULL && IzVu_IsValidContext(arg1) != 0) {
         if (arg0->f10[arg1] != 0) {
             var_r31 = arg0->f8[arg1];
         }
@@ -205,7 +205,7 @@ s32 fn_803A3048(V_fn_803A3048_arg0_a4 *arg0, u32 arg1) {
     return var_r31;
 }
 
-s32 fn_803A30BC(s32 arg0) {
+s32 IzVu_IsValidBuffers(s32 arg0) {
     T_fn_803A30BC_p *p = (void *)arg0;
     u32 temp_r4;
     u32 temp_r0;
@@ -224,40 +224,40 @@ s32 fn_803A30BC(s32 arg0) {
     return var_r5;
 }
 
-s32 fn_803A310C(S803A31D4 *arg0) {
+s32 IzVu_IsValidPrimSetup(S803A31D4 *arg0) {
     s32 var_r31;
 
     var_r31 = 0;
-    if (arg0 != NULL && arg0->f1CC != 0 && fn_803A3028(arg0->f1D0) != 0 && fn_803A3028(arg0->f1D4) != 0) {
+    if (arg0 != NULL && arg0->f1CC != 0 && IzVu_IsValidStride(arg0->f1D0) != 0 && IzVu_IsValidStride(arg0->f1D4) != 0) {
         var_r31 = 1;
     }
     return var_r31;
 }
 
-s32 fn_803A317C(s32 arg0) {
-    s32 fn_803A30BC(s32);
-    s32 fn_803A310C();
+s32 IzVu_IsReady(s32 arg0) {
+    s32 IzVu_IsValidBuffers(s32);
+    s32 IzVu_IsValidPrimSetup();
     s32 var_r31;
 
     var_r31 = 0;
-    if ((fn_803A310C() != 0) && (fn_803A30BC(arg0) != 0)) {
+    if ((IzVu_IsValidPrimSetup() != 0) && (IzVu_IsValidBuffers(arg0) != 0)) {
         var_r31 = 1;
     }
     return var_r31;
 }
 
-s32 fn_803A31D4(S803A31D4 *arg0) {
-    s32 fn_803A3000(s32, s32);
+s32 IzVu_IsValid(S803A31D4 *arg0) {
+    s32 IzVu_IsValidCounts(s32, s32);
     s32 var_r31;
 
     var_r31 = 0;
-    if (fn_803A317C((s32) arg0) != 0 && fn_803A3000(arg0->f8, arg0->f10) != 0) {
+    if (IzVu_IsReady((s32) arg0) != 0 && IzVu_IsValidCounts(arg0->f8, arg0->f10) != 0) {
         var_r31 = 1;
     }
     return var_r31;
 }
 
-void fn_803A3230(S803A7A7C *arg0, u16 *arg1) {
+void IzVu_RegCmd01(S803A7A7C *arg0, u16 *arg1) {
     u32 temp;
 
     if (arg0 != NULL && arg1 != NULL) {
@@ -267,7 +267,7 @@ void fn_803A3230(S803A7A7C *arg0, u16 *arg1) {
     }
 }
 
-u8 fn_803A326C(S803A7A7C *arg0) {
+u8 IzVu_GetContextIndex(S803A7A7C *arg0) {
     u8 var_r4;
 
     var_r4 = 0;
@@ -277,7 +277,7 @@ u8 fn_803A326C(S803A7A7C *arg0) {
     return var_r4;
 }
 
-u8 fn_803A3290(S803A7A7C *arg0) {
+u8 IzVu_GetRecordIndex(S803A7A7C *arg0) {
     u8 var_r4;
 
     var_r4 = 0;
@@ -291,7 +291,7 @@ void fn_803A32C0(void *arg0) {
 
 }
 
-s32 fn_803A32C4(u16 *arg0, T_fn_803A32C4_arg1 *arg1) {
+s32 IzVu_ParsePrimMode(u16 *arg0, T_fn_803A32C4_arg1 *arg1) {
     u16 value;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
@@ -337,20 +337,20 @@ s32 fn_803A32C4(u16 *arg0, T_fn_803A32C4_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_803A33DC(s32 arg0, s32 arg1, void (*arg2)()) {
-    return ((s32 (*)(s32, s32)) arg2)(arg1, arg0 + fn_803A3290((void *) (arg0 + 0x2C)) * 0xB4 + 0x64) != 0;
+s32 IzVu_CallRecordHandler(s32 arg0, s32 arg1, void (*arg2)()) {
+    return ((s32 (*)(s32, s32)) arg2)(arg1, arg0 + IzVu_GetRecordIndex((void *) (arg0 + 0x2C)) * 0xB4 + 0x64) != 0;
 }
 
-s32 fn_803A3450(s32 arg0, s32 arg1) {
-    s32 fn_803A32C4();
+s32 IzVu_RegCmd02(s32 arg0, s32 arg1) {
+    s32 IzVu_ParsePrimMode();
     s32 ret;
     u8 idx;
     T_fn_803A3450_p *p;
     u32 state;
 
-    ret = fn_803A33DC(arg0, arg1, (void (*)()) fn_803A32C4);
+    ret = IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_ParsePrimMode);
     if (ret != 0) {
-        idx = fn_803A3290((void *) (arg0 + 0x2C));
+        idx = IzVu_GetRecordIndex((void *) (arg0 + 0x2C));
         p = (T_fn_803A3450_p *)((u8 *) arg0 + idx * 0xB4);
         if (p->fD8 != 0) {
             state = p->fDC;
@@ -376,7 +376,7 @@ s32 fn_803A351C(V_fn_803A351C_arg0_a4 *arg0, u32 arg1) {
     s32 var_r31;
 
     var_r31 = 0;
-    if (arg0 != NULL && fn_803A2FEC(arg1) != 0) {
+    if (arg0 != NULL && IzVu_IsValidContext(arg1) != 0) {
         if (arg0->f2C[arg1] != 0) {
             var_r31 = arg0->f24[arg1];
         }
@@ -384,7 +384,7 @@ s32 fn_803A351C(V_fn_803A351C_arg0_a4 *arg0, u32 arg1) {
     return var_r31;
 }
 
-s32 fn_803A3590(S803A3590 *arg0, S803A3590 *arg1) {
+s32 IzVu_LoadVec4(S803A3590 *arg0, S803A3590 *arg1) {
     f32 v0;
     u32 u0;
     f32 v1;
@@ -416,7 +416,7 @@ s32 fn_803A3590(S803A3590 *arg0, S803A3590 *arg1) {
     return 1;
 }
 
-s32 fn_803A3628(S803A3590 *arg0, S803A3590 *arg1) {
+s32 IzVu_LoadVec4Rect(S803A3590 *arg0, S803A3590 *arg1) {
     f32 v0;
     u32 u0;
     f32 v1;

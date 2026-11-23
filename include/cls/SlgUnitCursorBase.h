@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80406768_H
 #define CLS_OBJ80406768_H
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/SlgWorkRef.h"
 /* Obj80406768_fBC: what SlgUnitCursorBase::fBC points to (a 0x20-byte entry of the table lbl_803C3208); the arrays
    are indexed by the scene's mode word (fn_801AC52C) */
@@ -11,7 +11,7 @@ typedef struct Obj80406768_fBC {
     f32 f14[2];
     u32 f1C;
 } Obj80406768_fBC;
-/* SlgUnitCursorBase: vtable SlgUnitCursorBase_vtbl (auto/text_801AB1EC.cpp); ctor/dtor SlgUnitCursorBase_ctor; base Obj803DFE00 */
+/* SlgUnitCursorBase: vtable SlgUnitCursorBase_vtbl (auto/text_801AB1EC.cpp); ctor/dtor SlgUnitCursorBase_ctor; base GnkTask */
 #define Obj80406768_MEMBERS \
     Obj803DFE00_MEMBERS \
     struct SlgMsgNode f34; \
@@ -38,7 +38,7 @@ typedef struct Obj80406768_fBC {
     s32 fC4; \
     s32 fC8; \
     s32 fCC; \
-    struct AbkPlayer *model; /* the model (new 0xD0 + AbkPlayer_ctor; cls/Obj803E50C8.h) */ \
+    struct AbkPlayer *model; /* the model (new 0xD0 + AbkPlayer_ctor; cls/AbkBase.h) */ \
     u32 fD4; \
     s32 fD8; \
     f32 fDC; \

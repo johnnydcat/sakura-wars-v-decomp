@@ -1,6 +1,6 @@
 #ifndef CLS_S801A54EC_H
 #define CLS_S801A54EC_H
-/* S801A54EC: first parameter of fn_801BC0DC, fn_801C11E8, fn_801C123C */
+/* S801A54EC: first parameter of fn_801BC0DC, SlgUnit_CreateStatusGauge, SlgUnit_DeleteStatusGauge */
 #define S801A54EC_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

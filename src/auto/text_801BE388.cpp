@@ -2,11 +2,11 @@
 #include "common.h"
 #include "cls/GameGlobals.h"
 #include "cls/S801BE6E0.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 #include "cls/S801A67E0.h"
 #include "cpp/Sub34.hpp"
-#include "cpp/Obj80406E20.hpp"
-#include "cls/Obj80406808.h"
+#include "cpp/SlgUnit.hpp"
+#include "cls/SlgFreeCursorUnit.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -76,14 +76,14 @@ struct V4 {
     f32 x, y, z, w;
 };
 
-s32 fn_8019F8C0(void *);
+s32 SlgGetBattleIndex(void *);
 
-Ret801C8D28 fn_801C8D28(void *);
+Ret801C8D28 SlgUnit_UpdateTransform(void *);
 
-void fn_801CBE8C(void *);
+void SlgUnit_SaveTurnStartPos(void *);
 
 typedef void ActorDeltaReturn;
-ActorDeltaReturn fn_801C0774(Obj80406E20V *);
+ActorDeltaReturn SlgUnit_ApplyDamage(Obj80406E20V *);
 static inline void *Manager951B4(s32 offset) { return gSlgMain ? ((void **)gSlgMain)[offset / 4]:0; } 
 
 void fn_801C16CC(Obj80406E20V *arg0, s32 arg1);
@@ -97,13 +97,13 @@ void *SlgUnits_FindByCharId(void *, s32, s32);
 s32 GnuValue_GetInt(void *);
 M2C_UNK fn_801A64EC(Arg801A64EC, s32);
 
-s32 fn_801B2C3C(void *arg0, s32 arg1, s32 arg2);
+s32 SlgUnit_SetResRemap(void *arg0, s32 arg1, s32 arg2);
 
 void fn_801BE388(SlgUnitYubirobo *arg0, s32 arg1) {
     extern T_lbl_8056FF68 *gSlgFlag;
     extern s32 lbl_8056FF6C;
     s32 index;
-    Obj80406808 *temp_r5;
+    SlgFreeCursorUnit *temp_r5;
 
     temp_r5 = arg0->f46C;
     if (temp_r5 == NULL || !(arg0->fAC & 2) || !(temp_r5->fAC & 4)) {
@@ -133,15 +133,15 @@ void fn_801BE388(SlgUnitYubirobo *arg0, s32 arg1) {
     }
 }
 
-void fn_801BE438(SlgUnitYubirobo *arg0, Obj80406808 *arg1) {
+void SlgUnit_Board(SlgUnitYubirobo *arg0, SlgFreeCursorUnit *arg1) {
     if (!(arg0->fAC & 2) && (arg1 != NULL)) {
         arg0->f46C = arg1;
         arg0->f470 = 0;
-        fn_801B2C3C(arg0, 2, 0x45);
-        fn_801B2C3C(arg0, 9, 0x45);
-        fn_801B2C3C(arg0, 7, 0x45);
-        fn_801B2C3C(arg0, 8, 0x45);
-        fn_801B2C3C(arg0, 4, 0x45);
+        SlgUnit_SetResRemap(arg0, 2, 0x45);
+        SlgUnit_SetResRemap(arg0, 9, 0x45);
+        SlgUnit_SetResRemap(arg0, 7, 0x45);
+        SlgUnit_SetResRemap(arg0, 8, 0x45);
+        SlgUnit_SetResRemap(arg0, 4, 0x45);
         arg1->fAC |= 4;
         arg0->fAC |= 2;
         ((Obj80406E20V *) arg0)->m801C01AC();
@@ -151,9 +151,9 @@ void fn_801BE438(SlgUnitYubirobo *arg0, Obj80406808 *arg1) {
 }
 
 void IzMtx_GetTrans(f32 *, void *);
-void fn_801BE51C(SlgUnitYubirobo *arg0) {
+void SlgUnit_Unboard(SlgUnitYubirobo *arg0) {
     struct V4 v;
-    Obj80406808 *obj;
+    SlgFreeCursorUnit *obj;
     u8 *src;
 
     if (!(((u32)arg0->fAC) & 2)) {
@@ -162,18 +162,18 @@ void fn_801BE51C(SlgUnitYubirobo *arg0) {
     if (arg0->f46C == NULL) {
         return;
     }
-    fn_801B2C3C(arg0, 2, 2);
-    fn_801B2C3C(arg0, 9, 9);
-    fn_801B2C3C(arg0, 7, 7);
-    fn_801B2C3C(arg0, 8, 8);
-    fn_801B2C3C(arg0, 4, 4);
+    SlgUnit_SetResRemap(arg0, 2, 2);
+    SlgUnit_SetResRemap(arg0, 9, 9);
+    SlgUnit_SetResRemap(arg0, 7, 7);
+    SlgUnit_SetResRemap(arg0, 8, 8);
+    SlgUnit_SetResRemap(arg0, 4, 4);
     (arg0->f46C)->fAC &= ~4;
     obj = arg0->f46C;
     if (obj != NULL) {
-        fn_801C8D28(obj);
+        SlgUnit_UpdateTransform(obj);
         src = obj->f150;
     } else {
-        fn_801C8D28(arg0);
+        SlgUnit_UpdateTransform(arg0);
         src = arg0->f150;
     }
     IzMtx_GetTrans((f32 *) &v, src);
@@ -191,11 +191,11 @@ void fn_801BE51C(SlgUnitYubirobo *arg0) {
         ((Obj80406E20V *) arg0)->m801BFFF8();
     }
     fn_801BE388(arg0, 0);
-    fn_801CBE8C(arg0);
-    fn_801C8D28(arg0);
+    SlgUnit_SaveTurnStartPos(arg0);
+    SlgUnit_UpdateTransform(arg0);
 }
 
-s32 fn_801BE694(SlgUnitYubirobo *arg0, T_fn_801BE694_arg1 *arg1) {
+s32 SlgUnit_IsBoardedOn(SlgUnitYubirobo *arg0, T_fn_801BE694_arg1 *arg1) {
     if (arg1 == NULL) {
         return 0;
     }
@@ -227,7 +227,7 @@ void fn_801BE754(Obj80406E20V *arg0) {
         }
         arg0->f3D8 = arg0->f6C;
         arg0->f3DC = arg0->f72;
-        fn_801C0774(arg0);
+        SlgUnit_ApplyDamage(arg0);
     }
 }
 
@@ -248,7 +248,7 @@ static inline void Body801C4808(S_Body801C4808_801BE388 *arg0) {
     s32 fn_801C6614(void *);
     void SlgUnitSys_SetActive(void *, s32, s32);
     void fn_801C319C(void *);
-    s32 fn_8019F8C0(void *);
+    s32 SlgGetBattleIndex(void *);
     s32 SlgUnits_FindById(void *, s32);
     void *SlgUnits_FindByCharId(void *, s32, s32);
     s32 fn_80169618(s32, s32);
@@ -263,7 +263,7 @@ static inline void Body801C4808(S_Body801C4808_801BE388 *arg0) {
     s32 x;
     s32 min;
     s32 * walk;
-    Obj80406E20 *a;
+    SlgUnit *a;
     s32 total;
     S801A67E0 *obj;
     s32 offset;
@@ -308,31 +308,31 @@ static inline void Body801C4808(S_Body801C4808_801BE388 *arg0) {
     if (lbl_8056FF6C == 0) gSlgFlag->f10 -= x;
     a = 0;
     b = 0;
-    st = fn_8019F8C0((u8 *)&arg0->f34);
+    st = SlgGetBattleIndex((u8 *)&arg0->f34);
     if (st == 13) {
         if (arg0->f48->f4E0 != 0) {
-            a = (Obj80406E20 *)SlgUnits_FindByCharId(&gSlgWork->f64, 0x1388, 0);
+            a = (SlgUnit *)SlgUnits_FindByCharId(&gSlgWork->f64, 0x1388, 0);
             b = (T_Body801C4808_b *)SlgUnits_FindByCharId(&gSlgWork->f64, 1, 0);
         }
     } else if (st == 3) {
-        a = (Obj80406E20 *)SlgUnits_FindByCharId(&gSlgWork->f64, 0x7530, 0);
+        a = (SlgUnit *)SlgUnits_FindByCharId(&gSlgWork->f64, 0x7530, 0);
         b = (T_Body801C4808_b *)SlgUnits_FindByCharId(&gSlgWork->f64, 1, 0);
     } else if (st == 16) {
-        a = (Obj80406E20 *)SlgUnits_FindByCharId(&gSlgWork->f64, 0x4E39, 0);
+        a = (SlgUnit *)SlgUnits_FindByCharId(&gSlgWork->f64, 0x4E39, 0);
         b = (T_Body801C4808_b *)SlgUnits_FindByCharId(&gSlgWork->f64, 1, 0);
     } else if (st == 21) {
         if (arg0->f48->f4E0 != 0) {
-            a = (Obj80406E20 *)SlgUnits_FindById(&gSlgWork->f64, arg0->f48->f354);
+            a = (SlgUnit *)SlgUnits_FindById(&gSlgWork->f64, arg0->f48->f354);
         }
     } else if (st == 22) {
-        a = (Obj80406E20 *)SlgUnits_FindByCharId(&gSlgWork->f64, 0xC351, 0);
+        a = (SlgUnit *)SlgUnits_FindByCharId(&gSlgWork->f64, 0xC351, 0);
     } else if (st == 23) {
-        a = (Obj80406E20 *)SlgUnits_FindByCharId(&gSlgWork->f64, 1, 0);
+        a = (SlgUnit *)SlgUnits_FindByCharId(&gSlgWork->f64, 1, 0);
     } else if (st == 25) {
-        a = (Obj80406E20 *)SlgUnits_FindByCharId(&gSlgWork->f64, 0x2729, 0);
+        a = (SlgUnit *)SlgUnits_FindByCharId(&gSlgWork->f64, 0x2729, 0);
         b = (T_Body801C4808_b *)SlgUnits_FindByCharId(&gSlgWork->f64, 1, 0);
     } else {
-        a = (Obj80406E20 *)SlgUnits_FindByCharId(&gSlgWork->f64, 1, 0);
+        a = (SlgUnit *)SlgUnits_FindByCharId(&gSlgWork->f64, 1, 0);
     }
     if (a) a->f98 = 0;
     if (b) b->f98 = 0;

@@ -1,6 +1,6 @@
 /* Functions from 0x80050EF0 to 0x80051248, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cpp/Obj803E5180.hpp"
+#include "cpp/AbkAction.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -30,7 +30,7 @@ extern void *AbkAction627_vtbl[16];
 
 extern s32 gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
@@ -48,14 +48,14 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 }
 
 static inline void SetColorBE_800511A0(s32 h, f32 *p) {
-    M2C_UNK fn_803629D4(s32, f32 *);
+    M2C_UNK HyEnv_Clear(s32, f32 *);
     f32 color[4];
 
     color[0] = SwapF32p_8004747C(&p[0]);
     color[1] = SwapF32p_8004747C(&p[1]);
     color[2] = SwapF32p_8004747C(&p[2]);
     color[3] = SwapF32p_8004747C(&p[3]);
-    fn_803629D4(h, color);
+    HyEnv_Clear(h, color);
 }
 
 M2C_UNK AbkNew(s32 arg0);
@@ -128,7 +128,7 @@ s32 AbkAction626_GetType(void) {
 }
 
 void AbkAction626_DrawUpdate(AbkAction626 *arg0) {
-    M2C_UNK fn_803629D4(s32, f32 *);
+    M2C_UNK HyEnv_Clear(s32, f32 *);
     extern s32 gHyCurrentEnv;
     f32 sp8[4];
 
@@ -137,7 +137,7 @@ void AbkAction626_DrawUpdate(AbkAction626 *arg0) {
         sp8[1] = arg0->f34;
         sp8[2] = arg0->f38;
         sp8[3] = arg0->f3C;
-        fn_803629D4(gHyCurrentEnv, sp8);
+        HyEnv_Clear(gHyCurrentEnv, sp8);
     }
 }
 
@@ -212,7 +212,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
+/* MrsDebugScene_SInit is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E68F8-0x803E6978 */
 void *AbkAction626_vtbl[16] = {

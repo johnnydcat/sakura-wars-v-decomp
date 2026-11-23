@@ -1,14 +1,14 @@
 /* Functions from 0x8019D048 to 0x8019E8AC, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameState.h"
-#include "cls/Obj80406E20.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/SlgUnit.h"
+#include "cls/GnkTask.h"
 #include "cls/S8019E6A8.h"
 #include "cls/SlgMain.h"
 #include "cls/SlgUnitSys.h"
 #include "cls/S800951E0.h"
-#include "cpp/Obj803DFE00.hpp"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/GnkTask.hpp"
+#include "cpp/SlgUnit.hpp"
 typedef struct StrPool_803C2878 { char s0[27]; char s1B[20]; char s2F[32]; char s4F[33]; char s70[34]; char s92[43]; char sBD[54]; char sF3[29]; } StrPool_803C2878;
 typedef struct StrPool_803C2668 { char s0[91]; char s5B[66]; char s9D[321]; char s1DE[50]; } StrPool_803C2668;
 
@@ -51,7 +51,7 @@ typedef struct Vfn_8019D3C4_q { u8 p0[0x3F8]; s32 f3F8; } Vfn_8019D3C4_q;
     s32 f88; \
     s32 f8C;
 typedef struct S8019D298 { S8019D298_MEMBERS } S8019D298;
-/* SlgMesWin: vtable SlgMesWin_vtbl (auto/text_8019D048.c); ctor/dtor SlgMesWin_ctor; alloc size 0x78; base Obj803DFE00 */
+/* SlgMesWin: vtable SlgMesWin_vtbl (auto/text_8019D048.c); ctor/dtor SlgMesWin_ctor; alloc size 0x78; base GnkTask */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF30 T_lbl_8056FF30;
@@ -67,7 +67,7 @@ typedef struct T_fn_8019E22C_entry T_fn_8019E22C_entry;
 typedef struct T_fn_8019E5EC_p T_fn_8019E5EC_p;
 typedef struct T_lbl_8056FFBC {
     u8 p0[0x50];
-    struct Obj803DFE00 *f50;
+    struct GnkTask *f50;
     u8 p54[0x10];
     u8 f64[0x4];
     struct Vfn_8019D3C4_q * f68;
@@ -145,7 +145,7 @@ extern void *gSlgMain;
 
 M2C_UNK IzTask_Phase1Pre();
 
-s32 fn_80188764(void);
+s32 SlgPadSys_IsInputEnabled(void);
 
 void IzMemSet(void *, s32, s32);
 
@@ -163,9 +163,9 @@ M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
-void fn_8019D048(SlgMain *arg0) {
+void SlgMain_KillChildren(SlgMain *arg0) {
 Obj80406E20V *p;
 p=((Obj80406E20V *)arg0->fB4);
 if(p) { p->m800074F8(); arg0->fB4=0; }
@@ -201,16 +201,16 @@ arg0->f54=0;
 }
 
 void fn_8019D298(S8019D298 *arg0) {
-    s32 fn_80188764(void);
+    s32 SlgPadSys_IsInputEnabled(void);
     void fn_8019D3C4(S8019D298 *);
-    M2C_UNK fn_8016F398(s32);
+    M2C_UNK SlgCameraSys_UpdateControl(s32);
     void fn_8019D67C(S8019D298 *);
     void fn_801C1FEC(s32);
 
-    if (fn_80188764() != 0) {
+    if (SlgPadSys_IsInputEnabled() != 0) {
         fn_8019D3C4(arg0);
         if (arg0->f8C != 0) {
-            fn_8016F398(arg0->f8C);
+            SlgCameraSys_UpdateControl(arg0->f8C);
         }
         fn_8019D67C(arg0);
         if (arg0->f88 != 0) {
@@ -342,7 +342,7 @@ void fn_8019D3C4(S8019D298 *arg0) {
         entry = (Vfn_8019D3C4_entry *)NULL;
     }
     if (entry != NULL) {
-        Obj803DFE00 *vObj803DFE00 = (Obj803DFE00 *)entry;
+        GnkTask *vObj803DFE00 = (GnkTask *)entry;
         value = vObj803DFE00->f0;
     } else {
         value = 0;
@@ -378,7 +378,7 @@ void fn_8019D6C0(void) {
 
 }
 
-void fn_8019D6C4(SlgMain *arg0) {
+void SlgMain_SaveScrFlags(SlgMain *arg0) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK ScrWriteFlag(s32, s32, void *);
     M2C_UNK IzFree(void *, s32);
@@ -452,7 +452,7 @@ void fn_8019D6C4(SlgMain *arg0) {
     }
 }
 
-void fn_8019D88C(SlgMain *arg0) {
+void SlgMain_RestoreScrFlags(SlgMain *arg0) {
     M2C_UNK ScrWriteFlag(s32, s32, void *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant a;
@@ -493,8 +493,8 @@ void fn_8019D88C(SlgMain *arg0) {
     }
 }
 
-extern void fn_800F0240();
-Obj80406E20 *SlgMesWin_dtor(Obj80406E20 *arg0, s32 arg1);
+extern void SlgMsgNode_OnMessage();
+SlgUnit *SlgMesWin_dtor(SlgUnit *arg0, s32 arg1);
 void SlgMesWin_Kill(SlgMesWin *arg0);
 void SlgMesWin_Phase2Pre(SlgMesWin *arg0);
 void SlgMesWin_Phase3Pre(SlgMesWin *arg0);
@@ -509,7 +509,7 @@ extern void IzTask_Slot30();
 s32 lbl_80405FA0[4] = {
     0, 0x00002800, 0, 0x00025800
 };  /* 0x80405FA0 size 0x10 */
-u32 lbl_80405FB0[72] = {
+u32 SlgMemPatternTable[72] = {
     0, 0x000A2800, 0, 0x00089800, 0, 0x00064000, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0x00138800,
     0, 0x0015E000, 0, 0x00000400, 0, 0x00177000, 0, 0x000FA000,
@@ -528,13 +528,13 @@ void *SlgMesWin_vtbl[20] = {
     &IzTask_Phase1Post, &SlgMesWin_Phase2Pre, &IzTask_Phase2Post, &SlgMesWin_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgMesWin_Kill, 0, 0,
-    &SlgMesWin_dtor_thunk, &fn_8019A3D0, &fn_800F0240, 0
+    &SlgMesWin_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, 0
 };  /* 0x804060F0 size 0x50 */
 
 s32 SlgMem_Init(void) {
     M2C_UNK GnkPrintf(const char *, ...);
     M2C_UNK GnkErrorf(char *, ...);
-    s32 fn_8000F530();
+    s32 GnkGetMiyakoWorkSize();
     s32 GnkMemMapGetAddr(s32);
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, s32);
@@ -543,7 +543,7 @@ s32 SlgMem_Init(void) {
     
     extern s32 lbl_8056FF6C;
     extern T_lbl_8056FF68 *gSlgFlag;
-    extern s32 *lbl_8056FF90;
+    extern s32 *gSlgMemFixArea;
     extern u32 lbl_8056FFA4;
     extern u32 lbl_8056FFA8;
     extern u32 lbl_8056FFAC;
@@ -559,7 +559,7 @@ s32 SlgMem_Init(void) {
     s32 *entry;
     s32 i;
 
-    initial = fn_8000F530();
+    initial = GnkGetMiyakoWorkSize();
     GnkPrintf(lbl_803C2668.s0, GnkMemMapGetAddr(1), initial);
     ScrReadFlag(&v, 1, 5);
     if (v.type == 0) {
@@ -585,13 +585,13 @@ s32 SlgMem_Init(void) {
     if (t > 0x100) {
         size = t;
     }
-    base2 = fn_8000F530();
+    base2 = GnkGetMiyakoWorkSize();
     size = (size + GnkMemMapGetAddr(1) + 0x3F) & ~0x3F;
     lbl_8056FFAC = base2 - (base2 & 0x3F);
-    lbl_8056FF90 = lbl_80405FA0;
+    gSlgMemFixArea = lbl_80405FA0;
     lbl_8056FFA4 = size;
     used = size;
-    entry = lbl_8056FF90;
+    entry = gSlgMemFixArea;
     for (i = 0; i < 2; i++, entry += 2) {
         entry[0] = used;
         used += (entry[1] + 0x3F) & ~0x3F;
@@ -609,14 +609,14 @@ fail:
     return 0;
 }
 
-void fn_8019DB58(void) {
-void fn_8019DEB4(void);
-extern s32 *lbl_8056FF90;
+void SlgMem_Release(void) {
+void SlgMem_ReleasePattern(void);
+extern s32 *gSlgMemFixArea;
 s32 *p; s32 i;
-fn_8019DEB4();
-p=lbl_8056FF90;
+SlgMem_ReleasePattern();
+p=gSlgMemFixArea;
 for(i=0;i<4;i+=2) { if(p[i]) p[i]=0; }
-lbl_8056FF90=(s32 *)NULL;
+gSlgMemFixArea=(s32 *)NULL;
 }
 typedef struct MemRegion19D {
     u32 addr;
@@ -627,18 +627,18 @@ s32 SlgMem_Setting(s32 arg0) {
     MemRegion19D *entryp;
  M2C_UNK GnkPrintf(const char*,...);
  M2C_UNK GnkErrorf(char*,...);
- s32 fn_8000F1B8();
+ s32 GnkIsDebugMode();
  void *GnkNew(s32);
  s32 IzHeap_ctor(void*,s32,s32,s32);
  extern const StrPool_803C2668 lbl_803C2668;
  
  extern T_lbl_8056FF68 *gSlgFlag;
  extern s32 lbl_8056FF6C;
- extern s32 *lbl_8056FF90;
- extern void *lbl_8056FF94;
- extern s32 lbl_8056FF98;
- extern s32 lbl_8056FF9C;
- extern s32 lbl_8056FFA0;
+ extern s32 *gSlgMemFixArea;
+ extern void *gSlgMemPattern;
+ extern s32 gSlgGdrHeap;
+ extern s32 gSlgMapHeap;
+ extern s32 gSlgEvtHeap;
  extern u32 lbl_8056FFA4;
  extern u32 lbl_8056FFA8;
  extern u32 lbl_8056FFAC;
@@ -647,9 +647,9 @@ s32 SlgMem_Setting(s32 arg0) {
  void *p;
  u32 i;
  if(lbl_8056FF6C==0) gSlgFlag->f4=arg0;
- entry=(T_lbl_8056FF94 *)((u8 *)lbl_80405FB0+(arg0<<5));
+ entry=(T_lbl_8056FF94 *)((u8 *)SlgMemPatternTable+(arg0<<5));
     entryp = (MemRegion19D *)entry;
- lbl_8056FF94=entry;
+ gSlgMemPattern=entry;
  used=lbl_8056FFA8;
  for(i=0;i<4;i++){
   MemRegion19D *r=&entryp[i];
@@ -659,14 +659,14 @@ s32 SlgMem_Setting(s32 arg0) {
   used+=(r->size+0x3F)&~0x3F;
   if(used>lbl_8056FFA4+lbl_8056FFAC) { GnkErrorf((char *)lbl_803C2668.s9D); goto fail; }
  }
- if(fn_8000F1B8()!=0) {
+ if(GnkIsDebugMode()!=0) {
   const char *str=lbl_803C2668.s0;
   GnkPrintf(str+0xCE);
   GnkPrintf(str+0xF3,lbl_8056FFAC);
   GnkPrintf(str+0x101,used-lbl_8056FFA4);
   GnkPrintf(str+0x10F,lbl_8056FFAC-(used-lbl_8056FFA4));
-  GnkPrintf(str+0x11E,lbl_8056FF90[0],lbl_8056FF90[1]);
-  GnkPrintf(str+0x13E,lbl_8056FF90[2],lbl_8056FF90[3]);
+  GnkPrintf(str+0x11E,gSlgMemFixArea[0],gSlgMemFixArea[1]);
+  GnkPrintf(str+0x13E,gSlgMemFixArea[2],gSlgMemFixArea[3]);
   GnkPrintf(str+0x15E,entry->f0,entry->f4);
   GnkPrintf(str+0x17E,entry->f8,entry->fC);
   GnkPrintf(str+0x19E,entry->f10,entry->f14);
@@ -675,49 +675,49 @@ s32 SlgMem_Setting(s32 arg0) {
  if(entry->fC!=0) {
   p=GnkNew(0x24);
   if(p) p=(void*)IzHeap_ctor(p,entry->f8,entry->fC,0x10);
-  lbl_8056FF98=(s32)p;
+  gSlgGdrHeap=(s32)p;
  }
  if(entry->f4!=0) {
   p=GnkNew(0x24);
   if(p) p=(void*)IzHeap_ctor(p,entry->f0,entry->f4,4);
-  lbl_8056FF9C=(s32)p;
+  gSlgMapHeap=(s32)p;
  }
  if(entry->f1C!=0) {
   p=GnkNew(0x24);
   if(p) p=(void*)IzHeap_ctor(p,entry->f18,entry->f1C,0x40);
-  lbl_8056FFA0=(s32)p;
+  gSlgEvtHeap=(s32)p;
  }
  return 1;
 fail:
  return 0;
 }
-void fn_8019DEB4(void) {
-extern void *lbl_8056FF94;
-extern s32 lbl_8056FFA0;
-extern s32 lbl_8056FF9C;
-extern s32 lbl_8056FF98;
+void SlgMem_ReleasePattern(void) {
+extern void *gSlgMemPattern;
+extern s32 gSlgEvtHeap;
+extern s32 gSlgMapHeap;
+extern s32 gSlgGdrHeap;
 extern T_lbl_8056FF68 *gSlgFlag;
 extern s32 lbl_8056FF6C;
-s32 *p=(s32*)lbl_8056FF94;
+s32 *p=(s32*)gSlgMemPattern;
 s32 i;
 Obj803DFE00V *obj;
 if(p) {
 for(i=0;i<8;i+=2) { if(p[i]) p[i]=0; }
-obj=(Obj803DFE00V *)lbl_8056FFA0;
-if(obj) {delete obj; lbl_8056FFA0=0;}
-obj=(Obj803DFE00V *)lbl_8056FF9C;
-if(obj) {delete obj; lbl_8056FF9C=0;}
-obj=(Obj803DFE00V *)lbl_8056FF98;
-if(obj) {delete obj; lbl_8056FF98=0;}
-lbl_8056FF94=NULL;
+obj=(Obj803DFE00V *)gSlgEvtHeap;
+if(obj) {delete obj; gSlgEvtHeap=0;}
+obj=(Obj803DFE00V *)gSlgMapHeap;
+if(obj) {delete obj; gSlgMapHeap=0;}
+obj=(Obj803DFE00V *)gSlgGdrHeap;
+if(obj) {delete obj; gSlgGdrHeap=0;}
+gSlgMemPattern=NULL;
 if(!lbl_8056FF6C) gSlgFlag->f4=-1;
 }
 }
 
-void fn_8019DFC4(s32 arg0) {
+void SlgMem_ChangePattern(s32 arg0) {
     M2C_UNK SlgMem_Setting(s32);
     
-    fn_8019DEB4();
+    SlgMem_ReleasePattern();
     SlgMem_Setting(arg0);
 }
 
@@ -725,12 +725,12 @@ s32 SlgMem_AllocMars(void) {
     M2C_UNK GnkErrorf(char *, ...);
     M2C_UNK MrsMemory_Request(void *);
     extern const StrPool_803C2668 lbl_803C2668;
-    extern s32 *lbl_8056FF90;
+    extern s32 *gSlgMemFixArea;
     u32 sum;
     s32 i;
 
-    lbl_804060D0.a = lbl_8056FF90[0];
-    lbl_804060D0.b = lbl_8056FF90[1];
+    lbl_804060D0.a = gSlgMemFixArea[0];
+    lbl_804060D0.b = gSlgMemFixArea[1];
     sum = 0;
     for (i = 0; i < 5; i++) {
         sum += lbl_804060D0.c[i];
@@ -775,7 +775,7 @@ void *SlgMesWin_ctor(SlgMesWin *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-Obj80406E20 *SlgMesWin_dtor(Obj80406E20 *arg0, s32 arg1) {
+SlgUnit *SlgMesWin_dtor(SlgUnit *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
@@ -814,8 +814,8 @@ void *MrsUnit_PostCommand4(void*,u32,s32*,s32*,s32*,s32*);
 M2C_UNK MrsUnit_PostCommand2(void*,u32,s32*,f32*);
 M2C_UNK MrsUnit_AttachMessage(void*,void*);
 M2C_UNK MrsUnit_DetachMessage(void*,void*);
-u32 fn_800B0960(s32);
-u8 *fn_800B09F4(s32,s32);
+u32 GnuGtpa_GetCount(s32);
+u8 *GnuGtpa_GetString(s32,s32);
 M2C_UNK GnuTextBuf_Clear(s32);
 M2C_UNK GnuTextBuf_Print(s32,u8*);
 M2C_UNK GnuTextBuf_SetSpeed(s32,s32,f32,f32);
@@ -869,8 +869,8 @@ GnuTextBuf_SetText(((s32)arg0->f48),resource,0);
 list=arg0->f64;
 GnuTextBuf_Clear(((s32)arg0->f48));
 index=arg0->f68;
-if(index>=0 && (u32)index<fn_800B0960(list)){
-GnuTextBuf_Print(((s32)arg0->f48),fn_800B09F4(list,index));
+if(index>=0 && (u32)index<GnuGtpa_GetCount(list)){
+GnuTextBuf_Print(((s32)arg0->f48),GnuGtpa_GetString(list,index));
 rate=0.0f;
 if(rate!=arg0->f6C){
 rate=(gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f : gSlgRoot->f50;
@@ -884,9 +884,9 @@ goto finish;
 }
 show: {
 index2=arg0->f68;arg0->f4&=~1;list2=arg0->f64;
-if(index2>=0 && (u32)index2<fn_800B0960(list2)){
+if(index2>=0 && (u32)index2<GnuGtpa_GetCount(list2)){
 task=(S800951E0 *)MrsGetUnit(0x1000);
-text=(char*)fn_800B09F4(list2,arg0->f68);
+text=(char*)GnuGtpa_GetString(list2,arg0->f68);
 old=(S800951E0_fBC *)task->fBC;
 if(old && --old->f8==0)IzFree(old,0);
 if(text && *text){
@@ -916,9 +916,9 @@ SlgMesWin_EndDisplay(arg0);arg0->f4&=~8;
 
 void SlgMesWin_Phase3Pre(SlgMesWin *arg0) {
     S800951E0 *MrsGetUnit(s32);
-    M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
-    M2C_UNK fn_800AEDE4(void *, s32);
-    M2C_UNK fn_800BA014(s32);
+    M2C_UNK GnuEnvChange_ctor(void *, s32, s32, s32, s32);
+    M2C_UNK GnuEnvChange_dtor(void *, s32);
+    M2C_UNK GnuTextBuf_Draw(s32);
     s32 __cvt_fp2unsigned(f32);
     
     u8 sp8[0x20];
@@ -932,11 +932,11 @@ void SlgMesWin_Phase3Pre(SlgMesWin *arg0) {
     if (v & 1) {
         p = (T_fn_8019E5EC_p *)MrsGetUnit(0x1000);
         if (p != NULL) {
-            fn_800AED0C(sp8, 3, 0x40, 0, 0);
+            GnuEnvChange_ctor(sp8, 3, 0x40, 0, 0);
             v = __cvt_fp2unsigned(255.0f * (p->f94 * p->f98));
             arg0->f48->f8C = (arg0->f48->f8C & 0xFFFFFF) | (v << 24);
-            fn_800BA014(((s32)arg0->f48));
-            fn_800AEDE4(sp8, -1);
+            GnuTextBuf_Draw(((s32)arg0->f48));
+            GnuEnvChange_dtor(sp8, -1);
         }
     }
 }
@@ -1017,8 +1017,8 @@ void SlgMesWin_EndDisplay(SlgMesWin *arg0) {
 }
 
 void SlgMesWin_dtor_thunk(s32 arg0, s32 arg1) {
-    Obj80406E20 *SlgMesWin_dtor(Obj80406E20 *, s32);
-    SlgMesWin_dtor((Obj80406E20 *)(arg0 - 0x34), arg1);
+    SlgUnit *SlgMesWin_dtor(SlgUnit *, s32);
+    SlgMesWin_dtor((SlgUnit *)(arg0 - 0x34), arg1);
 }
 
 void fn_801C1FEC(s32 arg0);
@@ -1028,11 +1028,11 @@ M2C_UNK ScrReadFlag(void *,s32,s32);
 extern const StrPool_803C2668 lbl_803C2668 = { "[SLG][Mem] Addr: 0x%08x, Size: 0x%08x\000[Error][SLG][MemSetting] Cannot allocate fix memory!", "[SLG][Mem] Initialized.\000[Error][SLG][Mem] Fail in initialization.", "[Error][SLG][MemSetting] Cannot allocate memory!\000[SLG][Mem] Free area memory pattern.\000Total: 0x%08x\000  Use: 0x%08x\000 Free: 0x%08x\012\000  Adv: addr=0x%08x, size=0x%08x\000  BS1: addr=0x%08x, size=0x%08x\000  Map: addr=0x%08x, size=0x%08x\000  GDR: addr=0x%08x, size=0x%08x\000  NBC: addr=0x%08x, size=0x%08x\000  Evt: addr=0x%08x, size=0x%08x", "[Error][SLG][Mem] MARS memory is not enough.\000\000\000\000\000" };
 extern const StrPool_803C2878 lbl_803C2878 = { "[SLG][MesWin] Initialized.", "[SLG][MesWin] Kill.", "[SLG][MesWin] pGtpaCnk is NULL.", "[SLG][MesWin] Error gtpa id.(%d)", "[SLG][MesWin] End display wait...", "[SLG][MesWin] Set display text.(GtpaId=%d)", "[SLG][MesWin] Start display text.(Type=%d, GtpaId=%d)", "[SLG][MesWin] End display.\000\000" };
 
-s32 *lbl_8056FF90 = 0;
-void *lbl_8056FF94 = 0;
-s32 lbl_8056FF98 = 0;
-s32 lbl_8056FF9C = 0;
-s32 lbl_8056FFA0 = 0;
+s32 *gSlgMemFixArea = 0;
+void *gSlgMemPattern = 0;
+s32 gSlgGdrHeap = 0;
+s32 gSlgMapHeap = 0;
+s32 gSlgEvtHeap = 0;
 u32 lbl_8056FFA4 = 0;
 u32 lbl_8056FFA8 = 0;
 u32 lbl_8056FFAC = 0;

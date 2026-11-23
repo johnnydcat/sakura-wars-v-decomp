@@ -1,8 +1,8 @@
 /* Functions from 0x803723F0 to 0x80372610, a part of text_8036E288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 #include "cls/HyPaletteUnit.h"
-#include "cpp/Obj803DF4E0.hpp"
+#include "cpp/IzBase.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -11,7 +11,7 @@ extern "C" {
     u8 p0[0x14]; \
     s32 f14;
 typedef struct S803725D0 { S803725D0_MEMBERS } S803725D0;
-/* HyPaletteSystem: vtable HyPaletteSystem_vtbl (auto/text_803723F0.c); ctor/dtor HyPaletteSystem_ctor, HyPaletteSystem_dtor; alloc size 0x20; base Obj803DF4E0 */
+/* HyPaletteSystem: vtable HyPaletteSystem_vtbl (auto/text_803723F0.c); ctor/dtor HyPaletteSystem_ctor, HyPaletteSystem_dtor; alloc size 0x20; base IzBase */
 #define Obj80439370_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct HyPaletteSystem { Obj80439370_MEMBERS } HyPaletteSystem;
@@ -25,7 +25,7 @@ struct T_fn_803725FC_arg0 { T_fn_803725FC_arg0_MEMBERS };
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];

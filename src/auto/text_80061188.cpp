@@ -81,7 +81,7 @@ void IzVec_Scale(void*,void*,f32);
 
 s32 GnkNew(s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
@@ -97,201 +97,201 @@ f32 IzPointSegmentDistance(void *, void *, void *);
 
 s32 GnkDelete(void *arg0);
 
-void fn_80061188(void) {
-    M2C_UNK fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3);
-    ((M2C_UNK (*)(void))fn_80062E30)();
+void CollHitLineLine(void) {
+    M2C_UNK CollLineLine(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3);
+    ((M2C_UNK (*)(void))CollLineLine)();
 }
 
-s32 fn_8006118C(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
-    M2C_UNK fn_80062D1C(s32, s32);
-    void fn_80061D18(s32, S80060C20 *, T_fn_80061574_arg3 *);
+s32 CollHitLineBox(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
+    M2C_UNK CollBoxLine(s32, s32);
+    void CollFlipResult(s32, S80060C20 *, T_fn_80061574_arg3 *);
 
-    if (fn_80062D1C((s32)arg1, arg0) == 0) {
+    if (CollBoxLine((s32)arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        CollFlipResult(arg0, arg1, arg3);
     }
     return 1;
 }
 
-s32 fn_80061204(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
-    M2C_UNK fn_80062B5C(s32, s32);
-    void fn_80061D18(s32, S80060C20 *, T_fn_80061574_arg3 *);
+s32 CollHitLineMesh(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
+    M2C_UNK CollMeshLine(s32, s32);
+    void CollFlipResult(s32, S80060C20 *, T_fn_80061574_arg3 *);
 
-    if (fn_80062B5C((s32)arg1, arg0) == 0) {
+    if (CollMeshLine((s32)arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        CollFlipResult(arg0, arg1, arg3);
     }
     return 1;
 }
 
-s32 fn_8006127C(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
-    M2C_UNK fn_800629C8(s32, s32);
-    void fn_80061D18(s32, S80060C20 *, T_fn_80061574_arg3 *);
+s32 CollHitLineCapsule(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
+    M2C_UNK CollCapsuleLine(s32, s32);
+    void CollFlipResult(s32, S80060C20 *, T_fn_80061574_arg3 *);
 
-    if (fn_800629C8((s32)arg1, arg0) == 0) {
+    if (CollCapsuleLine((s32)arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        CollFlipResult(arg0, arg1, arg3);
     }
     return 1;
 }
 
-void fn_800612F4(void) {
-    M2C_UNK fn_80062D24(void *arg0,void *arg1,void *arg2,void *arg3);
-    ((M2C_UNK (*)(void))fn_80062D24)();
+void CollHitLineSphere(void) {
+    M2C_UNK CollLineSphere(void *arg0,void *arg1,void *arg2,void *arg3);
+    ((M2C_UNK (*)(void))CollLineSphere)();
 }
 
-void fn_800612F8(void) {
-    M2C_UNK fn_80062D1C();
-    fn_80062D1C();
+void CollHitBoxLine(void) {
+    M2C_UNK CollBoxLine();
+    CollBoxLine();
 }
 
-void fn_800612FC(void) {
-    M2C_UNK fn_80062D14();
-    fn_80062D14();
+void CollHitBoxBox(void) {
+    M2C_UNK CollBoxBox();
+    CollBoxBox();
 }
 
-s32 fn_80061300(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
-    M2C_UNK fn_80062B54(s32, s32);
-    void fn_80061D18(s32, S80060C20 *, T_fn_80061574_arg3 *);
+s32 CollHitBoxMesh(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
+    M2C_UNK CollMeshBox(s32, s32);
+    void CollFlipResult(s32, S80060C20 *, T_fn_80061574_arg3 *);
 
-    if (fn_80062B54((s32)arg1, arg0) == 0) {
+    if (CollMeshBox((s32)arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        CollFlipResult(arg0, arg1, arg3);
     }
     return 1;
 }
 
-s32 fn_80061378(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
-    M2C_UNK fn_80062990(s32, s32);
-    void fn_80061D18(s32, S80060C20 *, T_fn_80061574_arg3 *);
+s32 CollHitBoxCapsule(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
+    M2C_UNK CollCapsuleBox(s32, s32);
+    void CollFlipResult(s32, S80060C20 *, T_fn_80061574_arg3 *);
 
-    if (fn_80062990((s32)arg1, arg0) == 0) {
+    if (CollCapsuleBox((s32)arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        CollFlipResult(arg0, arg1, arg3);
     }
     return 1;
 }
 
-s32 fn_800613F0(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
-    M2C_UNK fn_8006234C(s32, s32);
-    void fn_80061D18(s32, S80060C20 *, T_fn_80061574_arg3 *);
+s32 CollHitBoxSphere(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
+    M2C_UNK CollSphereBox(s32, s32);
+    void CollFlipResult(s32, S80060C20 *, T_fn_80061574_arg3 *);
 
-    if (fn_8006234C((s32)arg1, arg0) == 0) {
+    if (CollSphereBox((s32)arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        CollFlipResult(arg0, arg1, arg3);
     }
     return 1;
 }
 
-void fn_80061468(void) {
-    M2C_UNK fn_80062B5C(void *arg0, void *arg1, s32 arg2, void *arg3);
-    ((M2C_UNK (*)(void))fn_80062B5C)();
+void CollHitMeshLine(void) {
+    M2C_UNK CollMeshLine(void *arg0, void *arg1, s32 arg2, void *arg3);
+    ((M2C_UNK (*)(void))CollMeshLine)();
 }
 
-void fn_8006146C(void) {
-    M2C_UNK fn_80062B54();
-    fn_80062B54();
+void CollHitMeshBox(void) {
+    M2C_UNK CollMeshBox();
+    CollMeshBox();
 }
 
-void fn_80061470(void) {
-    M2C_UNK fn_80062B4C();
-    fn_80062B4C();
+void CollHitMeshMesh(void) {
+    M2C_UNK CollMeshMesh();
+    CollMeshMesh();
 }
 
-s32 fn_80061474(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
-    M2C_UNK fn_800626D8(s32, s32);
-    void fn_80061D18(s32, S80060C20 *, T_fn_80061574_arg3 *);
+s32 CollHitMeshCapsule(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
+    M2C_UNK CollCapsuleMesh(s32, s32);
+    void CollFlipResult(s32, S80060C20 *, T_fn_80061574_arg3 *);
 
-    if (fn_800626D8((s32)arg1, arg0) == 0) {
+    if (CollCapsuleMesh((s32)arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        CollFlipResult(arg0, arg1, arg3);
     }
     return 1;
 }
 
-s32 fn_800614EC(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
-    M2C_UNK fn_80062138(void *arg0,void *arg1,s32 arg2,void *arg3);
-    void fn_80061D18(s32, S80060C20 *, T_fn_80061574_arg3 *);
+s32 CollHitMeshSphere(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
+    M2C_UNK CollSphereMesh(void *arg0,void *arg1,s32 arg2,void *arg3);
+    void CollFlipResult(s32, S80060C20 *, T_fn_80061574_arg3 *);
 
-    if (fn_80062138((void *)arg1, (void *)arg0, arg2, (void *)arg3) == 0) {
+    if (CollSphereMesh((void *)arg1, (void *)arg0, arg2, (void *)arg3) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        CollFlipResult(arg0, arg1, arg3);
     }
     return 1;
 }
 
-void fn_80061564(void) {
-    M2C_UNK fn_800629C8(f32 *arg0, s32 arg1, void *arg2, void *arg3);
-    ((M2C_UNK (*)(void))fn_800629C8)();
+void CollHitCapsuleLine(void) {
+    M2C_UNK CollCapsuleLine(f32 *arg0, s32 arg1, void *arg2, void *arg3);
+    ((M2C_UNK (*)(void))CollCapsuleLine)();
 }
 
-void fn_80061568(void) {
-    M2C_UNK fn_80062990();
-    fn_80062990();
+void CollHitCapsuleBox(void) {
+    M2C_UNK CollCapsuleBox();
+    CollCapsuleBox();
 }
 
-void fn_8006156C(void) {
-    M2C_UNK fn_800626D8(void *arg0,void *arg1,s32 arg2,void *arg3);
-    ((M2C_UNK (*)(void))fn_800626D8)();
+void CollHitCapsuleMesh(void) {
+    M2C_UNK CollCapsuleMesh(void *arg0,void *arg1,s32 arg2,void *arg3);
+    ((M2C_UNK (*)(void))CollCapsuleMesh)();
 }
 
-void fn_80061570(void) {
-    M2C_UNK fn_80062494(void *arg0, void *arg1, void *arg2, void *arg3);
-    ((M2C_UNK (*)(void))fn_80062494)();
+void CollHitCapsuleCapsule(void) {
+    M2C_UNK CollCapsuleCapsule(void *arg0, void *arg1, void *arg2, void *arg3);
+    ((M2C_UNK (*)(void))CollCapsuleCapsule)();
 }
 
-s32 fn_80061574(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
-    M2C_UNK fn_80061F68(S80060C20 *, s32);
-    void fn_80061D18(s32, S80060C20 *, T_fn_80061574_arg3 *);
+s32 CollHitCapsuleSphere(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
+    M2C_UNK CollSphereCapsule(S80060C20 *, s32);
+    void CollFlipResult(s32, S80060C20 *, T_fn_80061574_arg3 *);
 
-    if (fn_80061F68(arg1, arg0) == 0) {
+    if (CollSphereCapsule(arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        CollFlipResult(arg0, arg1, arg3);
     }
     return 1;
 }
 
-void fn_800615EC(void) {
-    M2C_UNK fn_80062384(void *arg0, s32 arg1, s32 arg2, void *arg3);
-    ((M2C_UNK (*)(void))fn_80062384)();
+void CollHitSphereLine(void) {
+    M2C_UNK CollSphereLine(void *arg0, s32 arg1, s32 arg2, void *arg3);
+    ((M2C_UNK (*)(void))CollSphereLine)();
 }
 
-void fn_800615F0(void) {
-    M2C_UNK fn_8006234C();
-    fn_8006234C();
+void CollHitSphereBox(void) {
+    M2C_UNK CollSphereBox();
+    CollSphereBox();
 }
 
-void fn_800615F4(void) {
-    M2C_UNK fn_80062138(void *arg0,void *arg1,s32 arg2,void *arg3);
-    ((M2C_UNK (*)(void))fn_80062138)();
+void CollHitSphereMesh(void) {
+    M2C_UNK CollSphereMesh(void *arg0,void *arg1,s32 arg2,void *arg3);
+    ((M2C_UNK (*)(void))CollSphereMesh)();
 }
 
-void fn_800615F8(void) {
-    M2C_UNK fn_80061F68(S80060C20 *arg0, S80060C20 *arg1, void *arg2, T_fn_80061F68_arg3 *arg3);
-    ((M2C_UNK (*)(void))fn_80061F68)();
+void CollHitSphereCapsule(void) {
+    M2C_UNK CollSphereCapsule(S80060C20 *arg0, S80060C20 *arg1, void *arg2, T_fn_80061F68_arg3 *arg3);
+    ((M2C_UNK (*)(void))CollSphereCapsule)();
 }
 
-s32 fn_800615FC(S80060C20 *arg0, S80060C20 *arg1, void *arg2, T_fn_800615FC_arg3 *arg3) {
-    s32 fn_80061E10(S80060C20 *, S80060C20 *, void *, T_fn_800615FC_arg3 *);
-    return fn_80061E10(arg0, arg1, arg2, arg3);
+s32 CollHitSphereSphere(S80060C20 *arg0, S80060C20 *arg1, void *arg2, T_fn_800615FC_arg3 *arg3) {
+    s32 CollSphereSphere(S80060C20 *, S80060C20 *, void *, T_fn_800615FC_arg3 *);
+    return CollSphereSphere(arg0, arg1, arg2, arg3);
 }
 
 void fn_80061600(S80061600 *arg0, const S80061600 *arg1) {
@@ -338,7 +338,7 @@ void fn_800616FC(S80061600 *arg0, const S80061600 *arg1) {
     arg0->fC = arg1->fC;
 }
 
-M2C_UNK fn_80061720(S80061720 *arg0) {
+M2C_UNK CollResult_Init(S80061720 *arg0) {
 
     arg0->f60 = arg0->f64 = arg0->f68 = 0.0f;
     arg0->f6C = 1.0f;
@@ -398,7 +398,7 @@ void fn_80061830(S80060C20 *arg0) {
 void fn_8006188C(S80060C20 *arg0) {
     void fn_80061830(S80060C20 *);
     M2C_UNK fn_8035F1A0(s32);
-    M2C_UNK fn_8035F1A4(M2C_UNK);
+    M2C_UNK HyColl_SetHitCallback(M2C_UNK);
     extern u8 fn_80061904[];
     extern S80060C20 *lbl_8056FDD0;
     extern S80060C20 *lbl_8056FDD4;
@@ -407,13 +407,13 @@ void fn_8006188C(S80060C20 *arg0) {
     lbl_8056FDD0 = 0;
     lbl_8056FDD4 = arg0;
     fn_8035F1A0(1);
-    fn_8035F1A4((M2C_UNK) fn_80061904);
+    HyColl_SetHitCallback((M2C_UNK) fn_80061904);
 }
 
 void fn_800618D8(void) {
     M2C_UNK fn_8035F1A0(M2C_UNK);
-    M2C_UNK fn_8035F1A4(M2C_UNK);
-    fn_8035F1A4(0);
+    M2C_UNK HyColl_SetHitCallback(M2C_UNK);
+    HyColl_SetHitCallback(0);
     fn_8035F1A0(0);
 }
 
@@ -425,7 +425,7 @@ s32 fn_80061904(void *arg0) {
     if (lbl_8056FDD0 != 0) {
         var_r3 = (S80061720 *)GnkNew(0x84);
         if (var_r3 != 0) {
-            var_r3 = (S80061720 *)fn_80061720(var_r3);
+            var_r3 = (S80061720 *)CollResult_Init(var_r3);
         }
         lbl_8056FDD4->f80 = (S80060C20 *)var_r3;
         if (lbl_8056FDD4->f80 == 0) {
@@ -556,23 +556,23 @@ static inline void QuatSet_61D18(Quat_61D18 *dst, Quat_61D18 q) {
     dst->z = q.z;
     dst->w = q.w;
 }
-void fn_80061D18(s32 arg0,S80060C20 *arg1, T_fn_80061574_arg3 *arg2) {
+void CollFlipResult(s32 arg0,S80060C20 *arg1, T_fn_80061574_arg3 *arg2) {
     Quat_61D18 q = QuatConj_61D18((Quat_61D18 *)arg2->f60);
     arg2->f78 = (s32)arg1;
     QuatSet_61D18((Quat_61D18 *)&arg2->f60, q);
 }
 
-s32 fn_80061D94(PmfObj *arg0, PmfObj *arg1, s32 arg2, s32 arg3) {
-    extern const PmfRaw_80061188 lbl_803B7BF8[];
-    return (arg0->*((const PmfFn3 (*)[5])lbl_803B7BF8)[arg0->id][arg1->id])(arg1, arg2, arg3);
+s32 CollTest(PmfObj *arg0, PmfObj *arg1, s32 arg2, s32 arg3) {
+    extern const PmfRaw_80061188 CollHitTable[];
+    return (arg0->*((const PmfFn3 (*)[5])CollHitTable)[arg0->id][arg1->id])(arg1, arg2, arg3);
 }
-void fn_80061DD8(PmfObj *arg0, void *arg1) {
-    extern const PmfRaw_80061188 lbl_803B7D24[];
-    (arg0->*((const PmfFn *)lbl_803B7D24)[arg0->id])(arg1);
+void CollSetTransform(PmfObj *arg0, void *arg1) {
+    extern const PmfRaw_80061188 CollSetTransformTable[];
+    (arg0->*((const PmfFn *)CollSetTransformTable)[arg0->id])(arg1);
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-s32 fn_80061E10(S80060C20 *arg0, S80060C20 *arg1, void *arg2, T_fn_800615FC_arg3 *arg3) {
+s32 CollSphereSphere(S80060C20 *arg0, S80060C20 *arg1, void *arg2, T_fn_800615FC_arg3 *arg3) {
 void IzVec_Normalize(s32,s32);
 f32 IzVec_Length(void *);
 void IzVec_Scale(void *,void *,f32);
@@ -602,7 +602,7 @@ arg3->f70=radii-distance;
 return 1;
 }
 
-s32 fn_80061F68(S80060C20 *arg0, S80060C20 *arg1, void *arg2, T_fn_80061F68_arg3 *arg3) {
+s32 CollSphereCapsule(S80060C20 *arg0, S80060C20 *arg1, void *arg2, T_fn_80061F68_arg3 *arg3) {
 void IzVec_Normalize(s32,s32);
 f32 IzPointSegmentDistance(void *, void *, void *);
 void IzVec_Scale(void *,void *,f32);
@@ -632,32 +632,32 @@ arg3->f70=radii-distance;
 return 1;
 }
 
-s32 fn_80062138(void *arg0,void *arg1,s32 arg2,void *arg3);
+s32 CollSphereMesh(void *arg0,void *arg1,s32 arg2,void *arg3);
 
-s32 fn_8006234C(s32 arg0, s32 arg1);
+s32 CollSphereBox(s32 arg0, s32 arg1);
 
-s32 fn_80062384(void *arg0, s32 arg1, s32 arg2, void *arg3);
+s32 CollSphereLine(void *arg0, s32 arg1, s32 arg2, void *arg3);
 
-s32 fn_80062494(void *arg0, void *arg1, void *arg2, void *arg3);
+s32 CollCapsuleCapsule(void *arg0, void *arg1, void *arg2, void *arg3);
 
-s32 fn_800626D8(void *arg0,void *arg1,s32 arg2,void *arg3);
+s32 CollCapsuleMesh(void *arg0,void *arg1,s32 arg2,void *arg3);
 
-s32 fn_80062990(s32 arg0, s32 arg1);
+s32 CollCapsuleBox(s32 arg0, s32 arg1);
 
-s32 fn_800629C8(f32 *arg0, s32 arg1, void *arg2, void *arg3);
+s32 CollCapsuleLine(f32 *arg0, s32 arg1, void *arg2, void *arg3);
 
-s32 fn_80062B4C(void);
+s32 CollMeshMesh(void);
 
-s32 fn_80062B54(void);
+s32 CollMeshBox(void);
 
-s32 fn_80062B5C(void *arg0, void *arg1, s32 arg2, void *arg3);
+s32 CollMeshLine(void *arg0, void *arg1, s32 arg2, void *arg3);
 
-s32 fn_80062D14(void);
+s32 CollBoxBox(void);
 
-s32 fn_80062D1C(void);
+s32 CollBoxLine(void);
 
-s32 fn_80062D24(void *arg0,void *arg1,void *arg2,void *arg3);
-s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3);
+s32 CollLineSphere(void *arg0,void *arg1,void *arg2,void *arg3);
+s32 CollLineLine(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3);
 
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
 S80060C20 *lbl_8056FDD0 = 0;
@@ -665,34 +665,34 @@ S80060C20 *lbl_8056FDD4 = 0;
 
 /* the file's .rodata: pointer-to-member constants {this delta, vtable slot (-1: not virtual), function},
    as the game has them (folded from auto_data/rodata_803B7BB8.c); defined after the code */
-extern const PmfRaw_80061188 lbl_803B7BF8[25] = {
-    { 0, -1, (void *)fn_800615FC },
-    { 0, -1, (void *)fn_800615F8 },
-    { 0, -1, (void *)fn_800615F4 },
-    { 0, -1, (void *)fn_800615F0 },
-    { 0, -1, (void *)fn_800615EC },
-    { 0, -1, (void *)fn_80061574 },
-    { 0, -1, (void *)fn_80061570 },
-    { 0, -1, (void *)fn_8006156C },
-    { 0, -1, (void *)fn_80061568 },
-    { 0, -1, (void *)fn_80061564 },
-    { 0, -1, (void *)fn_800614EC },
-    { 0, -1, (void *)fn_80061474 },
-    { 0, -1, (void *)fn_80061470 },
-    { 0, -1, (void *)fn_8006146C },
-    { 0, -1, (void *)fn_80061468 },
-    { 0, -1, (void *)fn_800613F0 },
-    { 0, -1, (void *)fn_80061378 },
-    { 0, -1, (void *)fn_80061300 },
-    { 0, -1, (void *)fn_800612FC },
-    { 0, -1, (void *)fn_800612F8 },
-    { 0, -1, (void *)fn_800612F4 },
-    { 0, -1, (void *)fn_8006127C },
-    { 0, -1, (void *)fn_80061204 },
-    { 0, -1, (void *)fn_8006118C },
-    { 0, -1, (void *)fn_80061188 }
+extern const PmfRaw_80061188 CollHitTable[25] = {
+    { 0, -1, (void *)CollHitSphereSphere },
+    { 0, -1, (void *)CollHitSphereCapsule },
+    { 0, -1, (void *)CollHitSphereMesh },
+    { 0, -1, (void *)CollHitSphereBox },
+    { 0, -1, (void *)CollHitSphereLine },
+    { 0, -1, (void *)CollHitCapsuleSphere },
+    { 0, -1, (void *)CollHitCapsuleCapsule },
+    { 0, -1, (void *)CollHitCapsuleMesh },
+    { 0, -1, (void *)CollHitCapsuleBox },
+    { 0, -1, (void *)CollHitCapsuleLine },
+    { 0, -1, (void *)CollHitMeshSphere },
+    { 0, -1, (void *)CollHitMeshCapsule },
+    { 0, -1, (void *)CollHitMeshMesh },
+    { 0, -1, (void *)CollHitMeshBox },
+    { 0, -1, (void *)CollHitMeshLine },
+    { 0, -1, (void *)CollHitBoxSphere },
+    { 0, -1, (void *)CollHitBoxCapsule },
+    { 0, -1, (void *)CollHitBoxMesh },
+    { 0, -1, (void *)CollHitBoxBox },
+    { 0, -1, (void *)CollHitBoxLine },
+    { 0, -1, (void *)CollHitLineSphere },
+    { 0, -1, (void *)CollHitLineCapsule },
+    { 0, -1, (void *)CollHitLineMesh },
+    { 0, -1, (void *)CollHitLineBox },
+    { 0, -1, (void *)CollHitLineLine }
 };
-extern const PmfRaw_80061188 lbl_803B7D24[5] = {
+extern const PmfRaw_80061188 CollSetTransformTable[5] = {
     { 0, -1, (void *)fn_800616FC },
     { 0, -1, (void *)fn_8006164C },
     { 0, -1, (void *)fn_80061648 },

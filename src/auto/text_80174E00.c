@@ -1,11 +1,11 @@
 /* Functions from 0x80174E00 to 0x80175DA4, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameState.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/S801752C8.h"
 #include "cls/S80175A60.h"
 #include "cls/Obj803E70C4.h"
-#include "cls/S800AA4B4.h"
+#include "cls/GnuCodData.h"
 #include "cls/S8019F284.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S801750D8: first parameter of SlgCollisionObj_AddToCell, SlgCollisionObj_RemoveFromCell (merged: same object) */
@@ -13,7 +13,7 @@
     u8 p0[0x74]; \
     struct T_fn_801750D8_temp_r3 *f74;
 typedef struct S801750D8 { S801750D8_MEMBERS } S801750D8;
-/* SlgCollision: vtable SlgCollision_vtbl (auto/text_80174E00.c); ctor/dtor SlgCollision_ctor; alloc size 0x124; base Obj803DFE00 */
+/* SlgCollision: vtable SlgCollision_vtbl (auto/text_80174E00.c); ctor/dtor SlgCollision_ctor; alloc size 0x124; base GnkTask */
 typedef struct SlgCollision {
     s32 f0;
     u32 f4;
@@ -181,7 +181,7 @@ typedef struct T_fn_8017593C_entry {
 } T_fn_8017593C_entry;
 #define T_fn_8017593C_obj_MEMBERS \
     u8 p0[0x3EC]; \
-    struct S800AA4B4 *f3EC;
+    struct GnuCodData *f3EC;
 struct T_fn_8017593C_obj { T_fn_8017593C_obj_MEMBERS };
 #define T_fn_80175BA8_p_MEMBERS \
     s32 *f0; \
@@ -299,13 +299,13 @@ s32 SlgCollisionObj_dtor(SlgCollisionObj *arg0, T_fn_80174ED8_arg1 *arg1, T_fn_8
 s32 SlgCollisionObj_AddToCell(S801750D8 *arg0, s32 arg1) {
     s32 SlgGridCell_AddCollision(s32, void *);
     void *IzHeap_Alloc(s32, M2C_UNK, M2C_UNK);
-    extern s32 lbl_8056FF9C;
+    extern s32 gSlgMapHeap;
     T_fn_801750D8_temp_r3 *temp_r3;
 
     if (SlgGridCell_AddCollision(arg1, arg0) == 0) {
         return 0;
     }
-    temp_r3 = IzHeap_Alloc(lbl_8056FF9C, 8, 0);
+    temp_r3 = IzHeap_Alloc(gSlgMapHeap, 8, 0);
     if (temp_r3 == NULL) {
         return 0;
     }
@@ -316,9 +316,9 @@ s32 SlgCollisionObj_AddToCell(S801750D8 *arg0, s32 arg1) {
 }
 
 void SlgCollisionObj_RemoveFromCell(S801750D8 *arg0, u32 arg1) {
-    M2C_UNK fn_80145804(s32, void *);
+    M2C_UNK SlgGridCell_RemoveCollision(s32, void *);
     M2C_UNK IzHeap_Free(s32, void *, s32);
-    extern s32 lbl_8056FF9C;
+    extern s32 gSlgMapHeap;
     T_fn_801750D8_temp_r3 *prev;
     T_fn_801750D8_temp_r3 *e;
     T_fn_801750D8_temp_r3 *next;
@@ -333,8 +333,8 @@ void SlgCollisionObj_RemoveFromCell(S801750D8 *arg0, u32 arg1) {
             } else {
                 arg0->f74 = next;
             }
-            fn_80145804(e->f0, arg0);
-            IzHeap_Free(lbl_8056FF9C, e, 0);
+            SlgGridCell_RemoveCollision(e->f0, arg0);
+            IzHeap_Free(gSlgMapHeap, e, 0);
         } else {
             prev = e;
         }
@@ -344,9 +344,9 @@ void SlgCollisionObj_RemoveFromCell(S801750D8 *arg0, u32 arg1) {
 
 void SlgCollisionObj_RemoveFromAllCells(SlgCollisionObj *arg0);
 void SlgCollisionObj_RemoveFromAllCells(SlgCollisionObj *arg0) {
-    M2C_UNK fn_80145804(s32, void *);
+    M2C_UNK SlgGridCell_RemoveCollision(s32, void *);
     M2C_UNK IzHeap_Free(s32, void *, s32);
-    extern s32 lbl_8056FF9C;
+    extern s32 gSlgMapHeap;
     T_fn_801751E8_e *e;
     T_fn_801751E8_e *next;
 
@@ -354,48 +354,48 @@ void SlgCollisionObj_RemoveFromAllCells(SlgCollisionObj *arg0) {
     while (e != NULL) {
         next = e->f4;
         arg0->f74 = next;
-        fn_80145804(e->f0, arg0);
-        IzHeap_Free(lbl_8056FF9C, e, 0);
+        SlgGridCell_RemoveCollision(e->f0, arg0);
+        IzHeap_Free(gSlgMapHeap, e, 0);
         e = next;
     }
     arg0->f74 = NULL;
 }
 
 void fn_80175260(SlgCollisionObj *arg0) {
-    M2C_UNK fn_80143794(void *, void *, s32, s32, s32);
+    M2C_UNK SlgGrid_UpdateCollisionObj(void *, void *, s32, s32, s32);
 
     arg0->f78 |= 0x20;
     if (arg0->f70 != NULL) {
-        fn_80143794(arg0->f70, arg0, 0, 0, 0);
+        SlgGrid_UpdateCollisionObj(arg0->f70, arg0, 0, 0, 0);
     }
 }
 
 void fn_80175294(SlgCollisionObj *arg0) {
-    M2C_UNK fn_80143794(void *, void *, s32, s32, s32);
+    M2C_UNK SlgGrid_UpdateCollisionObj(void *, void *, s32, s32, s32);
 
     arg0->f78 &= ~0x20;
     if (arg0->f70 != NULL) {
-        fn_80143794(arg0->f70, arg0, 1, 0, 0);
+        SlgGrid_UpdateCollisionObj(arg0->f70, arg0, 1, 0, 0);
     }
 }
 
 void fn_801752C8(S801752C8 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80143FE0(void *, void *, s32, s32);
-    M2C_UNK fn_8038DAB0(s32, s32, s32);
-    M2C_UNK fn_8038DAD0(s32, s32, s32);
+    M2C_UNK SlgGrid_SetAreaEnable(void *, void *, s32, s32);
+    M2C_UNK IzModel_SetNodeFlags(s32, s32, s32);
+    M2C_UNK IzModel_ClearNodeFlags(s32, s32, s32);
     s32 temp_r3;
 
     if (arg0->f40 == 2) {
         temp_r3 = arg0->f30;
         if (temp_r3 != 0) {
             if (arg2 != 0) {
-                fn_8038DAB0(temp_r3 + 0x40, arg1, 4);
+                IzModel_SetNodeFlags(temp_r3 + 0x40, arg1, 4);
             } else {
-                fn_8038DAD0(temp_r3 + 0x40, arg1, 4);
+                IzModel_ClearNodeFlags(temp_r3 + 0x40, arg1, 4);
             }
         }
         if (arg0->f70 != NULL) {
-            fn_80143FE0(arg0->f70, arg0, arg1, arg2 == 0);
+            SlgGrid_SetAreaEnable(arg0->f70, arg0, arg1, arg2 == 0);
         }
     }
 }
@@ -489,9 +489,9 @@ s32 SlgCollision_LoadModel(S80175A60 *arg0, T_fn_80175520_arg1 *arg1) {
  s32 GnkNewArray(s32);
  M2C_UNK IzMemSet(s32,s32,s32);
  void *SlgCollisionObj_ctor(SlgCollisionObj *,s8);
- void fn_8006063C(void*,void*);
+ void CollCalcBounds(void*,void*);
  void IzMtx_Copy(void*,s32);
- void fn_80175BA8(S80175A60 *,u32);
+ void SlgCollision_AttachField(S80175A60 *,u32);
  void SlgCollision_ReleaseModel(SlgCollision *);
  extern const Str803C1220 lbl_803C1220;
  u32 count;
@@ -560,7 +560,7 @@ s32 SlgCollision_LoadModel(S80175A60 *arg0, T_fn_80175520_arg1 *arg1) {
  obj2->f0=value;
  obj2->f34=value;
  obj2->f44=2;
- fn_8006063C(obj2->f50,obj2->f4);
+ CollCalcBounds(obj2->f50,obj2->f4);
  module=gSlgWork->f50;
  if(module) res=(T_fn_80175520_res *)((u8*)module->f20+off2); else res=(T_fn_80175520_res *)NULL;
  IzMtx_Copy(obj2->f4,(s32)res->fD0);
@@ -568,7 +568,7 @@ s32 SlgCollision_LoadModel(S80175A60 *arg0, T_fn_80175520_arg1 *arg1) {
  }
  }
  arg0->f120=0;
- fn_80175BA8(arg0,0);
+ SlgCollision_AttachField(arg0,0);
  arg0->f4|=0x20000000;
  GnkPrintf(lbl_803C1220.s38);
  return 1;
@@ -581,9 +581,9 @@ s32 SlgCollision_LoadModel(S80175A60 *arg0, T_fn_80175520_arg1 *arg1) {
 void SlgCollision_ReleaseModel(SlgCollision *arg0);
 void SlgCollision_ReleaseModel(SlgCollision *arg0) {
     M2C_UNK GnkDelete(void *);
-    void fn_8006063C(void *, void *);
-    void fn_80175C1C(S80175A60 *arg0, u32 arg1);
-    void fn_80175CB0(S80175A60 *arg0, s32 arg1, s32 arg2);
+    void CollCalcBounds(void *, void *);
+    void SlgCollision_DetachField(S80175A60 *arg0, u32 arg1);
+    void SlgCollision_RemoveObject(S80175A60 *arg0, s32 arg1, s32 arg2);
     extern const Str803C1220 lbl_803C1220;
     T_fn_801757AC_item *item2;
     u32 n;
@@ -598,18 +598,18 @@ void SlgCollision_ReleaseModel(SlgCollision *arg0) {
     if (!(arg0->f4 & 0x20000000)) {
         return;
     }
-    fn_80175C1C((S80175A60 *)arg0, arg0->f120);
+    SlgCollision_DetachField((S80175A60 *)arg0, arg0->f120);
     arg0->f120 = 0;
     n = gSlgWork->f50->f1C;
     for (i = 0; i < n; i++) {
         entry = &((T_fn_801757AC_entry *)arg0->f114)[i];
         for (j = 0; j < entry->f4; j++) {
             item = entry->f0[j];
-            fn_80175CB0((S80175A60 *)arg0, (s32)(item->f4), 1);
+            SlgCollision_RemoveObject((S80175A60 *)arg0, (s32)(item->f4), 1);
             item->f0 = 0;
             item->f34 = 0;
             item->f44 = 2;
-            fn_8006063C(item->f50, item->f4);
+            CollCalcBounds(item->f50, item->f4);
         }
     }
     for (i2 = 0; i2 < n; i2++) {
@@ -647,14 +647,14 @@ void SlgCollision_Phase2Pre(SlgCollision *arg0) {
     extern T_lbl_8056FF68 *gSlgFlag;
     extern T_lbl_8056FFBC *gSlgWork;
     void *SlgUnits_FindById(void *, s32);
-    s32 fn_800AA4B4(void *, u32, s32);
+    s32 GnuCod_GetNodeMatrix(void *, u32, s32);
     void IzMtx_Copy(void *, s32);
     u8 *list;
     T_fn_8017593C_tbl *tbl;
     u32 i;
     T_fn_8017593C_entry *entry;
     T_fn_8017593C_obj *obj;
-    S800AA4B4 *anim;
+    GnuCodData *anim;
     u32 idx;
     s32 res;
 
@@ -669,7 +669,7 @@ void SlgCollision_Phase2Pre(SlgCollision *arg0) {
                 if (anim != NULL) {
                     idx = entry->f94;
                     if ((idx >= anim->f14 ? 1 : anim->f18[idx].f60 >> 31) == 0) {
-                        res = fn_800AA4B4(anim, idx, 0);
+                        res = GnuCod_GetNodeMatrix(anim, idx, 0);
                         if (res != 0) {
                             IzMtx_Copy(entry->f4, res);
                         }
@@ -684,42 +684,42 @@ void SlgCollision_Phase3Pre(void) {
 
 }
 
-static void fn_80175A44(S80175A60 *arg0);
+static void SlgCollision_OnMsg11(S80175A60 *arg0);
 
-void fn_80175A60(S80175A60 *, u32);
+void SlgCollision_ChangeField(S80175A60 *, u32);
 
 void SlgCollision_Procedure(void *arg0, s32 arg1) {
     if (arg1 == 0xB) {
-        fn_80175A44(arg0);
+        SlgCollision_OnMsg11(arg0);
     }
 }
 
-static void fn_80175A44(S80175A60 *arg0) {
+static void SlgCollision_OnMsg11(S80175A60 *arg0) {
     extern T_lbl_8056FF68 *gSlgFlag;
 
     if (((s32)arg0->f114) != 0) {
-        fn_80175A60(arg0, gSlgFlag->f8);
+        SlgCollision_ChangeField(arg0, gSlgFlag->f8);
     }
 }
 
-void fn_80175BA8(S80175A60 *arg0, u32 arg1);
-void fn_80175C1C(S80175A60 *arg0, u32 arg1);
-void fn_80175CA0(S80175A60 *arg0, s32 arg1, s32 arg2, u32 arg3);
-void fn_80175CB0(S80175A60 *arg0, s32 arg1, s32 arg2);
+void SlgCollision_AttachField(S80175A60 *arg0, u32 arg1);
+void SlgCollision_DetachField(S80175A60 *arg0, u32 arg1);
+void SlgCollision_AddObject(S80175A60 *arg0, s32 arg1, s32 arg2, u32 arg3);
+void SlgCollision_RemoveObject(S80175A60 *arg0, s32 arg1, s32 arg2);
 
-void fn_80175A60(S80175A60 *arg0, u32 arg1) {
+void SlgCollision_ChangeField(S80175A60 *arg0, u32 arg1) {
     u32 temp_r0;
 
     temp_r0 = arg0->f120;
     if (temp_r0 != arg1) {
-        fn_80175C1C(arg0, temp_r0);
-        fn_80175BA8(arg0, arg1);
+        SlgCollision_DetachField(arg0, temp_r0);
+        SlgCollision_AttachField(arg0, arg1);
         arg0->f120 = arg1;
     }
 }
 
-s32 fn_80175AB8(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    s32 fn_80060E00(s32, void *, s32, s32, s32);
+s32 SlgCollision_QueryInField(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    s32 CollQuery_Begin(s32, void *, s32, s32, s32);
     M2C_UNK fn_801C4258(void *);
     extern T_lbl_8056FF68 *gSlgFlag;
     extern s32 lbl_8056FF6C;
@@ -731,7 +731,7 @@ s32 fn_80175AB8(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 
     prev = gSlgFlag->f8;
     if (arg1 != prev) {
-        fn_80175A60(arg0, arg1);
+        SlgCollision_ChangeField(arg0, arg1);
         if (lbl_8056FF6C == 0) {
             gSlgFlag->f8 = arg1;
         }
@@ -741,9 +741,9 @@ s32 fn_80175AB8(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (arg0 != NULL) {
         p = &self->f104;
     }
-    result = fn_80060E00(arg3, p, arg2, arg4, arg5);
+    result = CollQuery_Begin(arg3, p, arg2, arg4, arg5);
     if (arg1 != prev) {
-        fn_80175A60(arg0, prev);
+        SlgCollision_ChangeField(arg0, prev);
         if (lbl_8056FF6C == 0) {
             gSlgFlag->f8 = prev;
         }
@@ -752,38 +752,38 @@ s32 fn_80175AB8(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     return result;
 }
 
-void fn_80175BA8(S80175A60 *arg0, u32 arg1) {
+void SlgCollision_AttachField(S80175A60 *arg0, u32 arg1) {
     T_fn_80175BA8_p *p;
     u32 i;
 
     p = (T_fn_80175BA8_p *)(arg0->f114 + arg1 * 8);
     for (i = 0; i < p->f4; i++) {
-        fn_80175CA0(arg0, p->f0[i] + 4, 1, arg1);
+        SlgCollision_AddObject(arg0, p->f0[i] + 4, 1, arg1);
     }
 }
 
-void fn_80175C1C(S80175A60 *arg0, u32 arg1) {
+void SlgCollision_DetachField(S80175A60 *arg0, u32 arg1) {
     T_fn_80175BA8_p *p;
     u32 i;
 
     p = (T_fn_80175BA8_p *)(arg0->f114 + arg1 * 8);
     for (i = 0; i < p->f4; i++) {
-        fn_80175CB0(arg0, p->f0[i] + 4, 1);
+        SlgCollision_RemoveObject(arg0, p->f0[i] + 4, 1);
     }
 }
 
-void fn_80175CA0(S80175A60 *arg0, s32 arg1, s32 arg2, u32 arg3) {
+void SlgCollision_AddObject(S80175A60 *arg0, s32 arg1, s32 arg2, u32 arg3) {
     M2C_UNK fn_800605AC(s32);
     fn_800605AC(arg0->f108[arg2]);
 }
 
-void fn_80175CB0(S80175A60 *arg0, s32 arg1, s32 arg2) {
+void SlgCollision_RemoveObject(S80175A60 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800605F0(s32);
 
     fn_800605F0(arg0->f108[arg2]);
 }
 
-s32 fn_80175CC0(SlgCollision *arg0, s32 arg1, u32 arg2) {
+s32 SlgCollision_GetFieldObject(SlgCollision *arg0, s32 arg1, u32 arg2) {
     typedef struct {
         s32 *items;
         u32 count;
@@ -830,12 +830,12 @@ void SlgCollision_Procedure_thunk(s32 arg0, s32 arg1) {
     SlgCollision_Procedure((void *) (arg0 - 0x34), arg1);
 }
 
-void fn_80175D94(s32 arg0) {
+void SlgCollision_dtor_thunk2(s32 arg0) {
     void *SlgCollision_dtor();
     SlgCollision_dtor(arg0 - 0x48);
 }
 
-void fn_80175D9C(s32 arg0) {
+void SlgCollision_dtor_thunk3(s32 arg0) {
     void *SlgCollision_dtor();
 
     SlgCollision_dtor(arg0 - 0x104);
@@ -850,8 +850,8 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-extern void fn_8019A3D0();
-void * SlgCollision_vtbl[26] = { 0x0, 0x0, (void *)SlgCollision_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgCollision_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgCollision_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgCollision_Kill, 0x0, 0x0, (void *)SlgCollision_dtor_thunk, (void *)fn_8019A3D0, (void *)SlgCollision_Procedure_thunk, 0x0, 0x0, (void *)fn_80175D94, 0x0, 0x0, (void *)fn_80175D9C, (void *)SlgCollision_Procedure };
+extern void SlgMsgNode_BroadcastMessage();
+void * SlgCollision_vtbl[26] = { 0x0, 0x0, (void *)SlgCollision_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgCollision_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgCollision_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgCollision_Kill, 0x0, 0x0, (void *)SlgCollision_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgCollision_Procedure_thunk, 0x0, 0x0, (void *)SlgCollision_dtor_thunk2, 0x0, 0x0, (void *)SlgCollision_dtor_thunk3, (void *)SlgCollision_Procedure };
 void * SlgCollisionObj_vtbl[4] = { 0x0, 0x0, (void *)SlgCollisionObj_dtor, 0x0 };
 
 /* data (moved from auto_data/rodata_803C0250.c) */

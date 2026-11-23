@@ -1,6 +1,6 @@
 /* Functions from 0x800B75A8 to 0x800B8218, a part of text_800B49B4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Row19_s32 { s32 a[19]; } Row19_s32;
@@ -39,7 +39,7 @@ typedef struct S800B7980 { S800B7980_MEMBERS } S800B7980;
     s32 f1C; \
     f32 f20;
 typedef struct S800B7AC0 { S800B7AC0_MEMBERS } S800B7AC0;
-/* Obj803EC4A8: vtable lbl_803EC4A8 (auto/text_800B75A8.c); ctor/dtor fn_800B78EC; base Obj803DF4E0 */
+/* Obj803EC4A8: vtable lbl_803EC4A8 (auto/text_800B75A8.c); ctor/dtor fn_800B78EC; base IzBase */
 #define Obj803EC4A8_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct Obj803EC4A8 { Obj803EC4A8_MEMBERS } Obj803EC4A8;
@@ -84,13 +84,13 @@ typedef struct Triple {
 
 extern Triple SysOption_State1_pmf;
 
-void fn_80362410(void *, s32, s32);
+void HyDrawColorPoly(void *, s32, s32);
 
 void *GnkNew(s32);
 
 u8 DivCg_vtbl[];
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 M2C_UNK HyEnv_GetMatrix(void *);
 
@@ -103,7 +103,7 @@ struct Arc800B75A8;
 
 typedef struct ArcVtx800B75A8 { f32 x, y, z; s32 color; } ArcVtx800B75A8;
 typedef struct Arc800B75A8 { f32 cx, cy, rx0, ry0, rx1, ry1; s32 step; } Arc800B75A8;
-void fn_800B75A8(Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s32 mode, f32 z) {
+void GnuDrawArc(Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s32 mode, f32 z) {
     s32 GnkNewArray(s32);
     M2C_UNK GnkErrorf(char *, ...);
     M2C_UNK HyEnv_PushMatrix(void *);
@@ -184,7 +184,7 @@ void fn_800B75A8(Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s
     trans[0] = 0; trans[1] = 0; trans[2] = 0; trans[3] = 0;
     ((f32 *) trans)[2] = z;
     IzMtx_CopyTranslate(m, m, trans);
-    fn_80362410(buf, verts, mode);
+    HyDrawColorPoly(buf, verts, mode);
     HyEnv_PopMatrix(gHyCurrentEnv);
     GnkDeleteArray((s32) buf);
 }
@@ -298,7 +298,7 @@ s32 fn_800B7C78(S800B7980 *arg0, f32 farg0) {
 }
 
 static inline void DrawRange800B7CC8(S_DrawRange800B7CC8_800B75A8 *record,s32 c0,s32 c1,s32 mode,f32 z,f32 t0,f32 cEnd,f32 t1,f32 cStart) {
- fn_800B75A8((struct Arc800B75A8 *)record->f28,
+ GnuDrawArc((struct Arc800B75A8 *)record->f28,
  (s32)(cStart*(f32)record->f44+t0*(f32)record->f48),
  (s32)(cEnd*(f32)record->f44+t1*(f32)record->f48),
  c0,c1,mode,z);
@@ -307,10 +307,10 @@ static inline void DrawRange800B7CC8(S_DrawRange800B7CC8_800B75A8 *record,s32 c0
 void fn_800B7CC8(S800B7AC0 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_800B7CC8_arg4 *arg4, f32 farg0, f32 farg1, f32 farg2) {
     M2C_UNK HyEnv_PushMatrix(void *);
     M2C_UNK HyEnv_PopMatrix(void *);
-    M2C_UNK fn_803629A8(void *,s32,s32);
-    M2C_UNK fn_80362428(void *,s32,s32);
+    M2C_UNK HyEnv_SetDrawTextureIndexed(void *,s32,s32);
+    M2C_UNK HyDrawTexPoly(void *,s32,s32);
     M2C_UNK IzMtx_CopyTranslate(void *,void *,void *);
-    s32 fn_800B81E0(S800B7AC0 *,s32,s32,f32,f32,f32);
+    s32 GnuLerpColorRange(S800B7AC0 *,s32,s32,f32,f32,f32);
     extern void *gHyCurrentEnv;
     QuadVertex textured[4];
     ColorVertex plain[4];
@@ -335,11 +335,11 @@ void fn_800B7CC8(S800B7AC0 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_800B7CC8_ar
             s32 c0;
             if(distance>=farg0) t0=0.0f;
             else t0=(farg0-distance)/record->f4;
-            c0=fn_800B81E0(arg0,arg1,arg2,farg0,farg1,t0*record->f4+distance);
+            c0=GnuLerpColorRange(arg0,arg1,arg2,farg0,farg1,t0*record->f4+distance);
             record=(S_DrawRange800B7CC8_800B75A8 *)(arg0->f14+off);
             if(distance+record->f4<=farg1) t1=1.0f;
             else t1=(farg1-distance)/record->f4;
-            c1=fn_800B81E0(arg0,arg1,arg2,farg0,farg1,t1*record->f4+distance);
+            c1=GnuLerpColorRange(arg0,arg1,arg2,farg0,farg1,t1*record->f4+distance);
             record=(S_DrawRange800B7CC8_800B75A8 *)(arg0->f14+off);
             if(record->f0==0) {
                 if(arg4==0) {
@@ -364,7 +364,7 @@ plain[2].color=plain[3].color=c1;
                     v[0]=0;v[1]=0;v[2]=0;v[3]=0;
                     ((f32*)v)[2]=farg2;
                     IzMtx_CopyTranslate(matrix,matrix,v);
-                    fn_80362410(plain,4,arg3);
+                    HyDrawColorPoly(plain,4,arg3);
                     HyEnv_PopMatrix(gHyCurrentEnv);
                 } else {
  a=one-t0;
@@ -387,13 +387,13 @@ textured[2].color=textured[3].color=c1;
                     textured[2].u=textured[3].u=arg4->f8;
                     textured[0].v=textured[2].v=arg4->fC;
                     textured[1].v=textured[3].v=arg4->f10;
-                    fn_803629A8(gHyCurrentEnv,arg4->f0,0);
+                    HyEnv_SetDrawTextureIndexed(gHyCurrentEnv,arg4->f0,0);
                     HyEnv_PushMatrix(gHyCurrentEnv);
                     matrix=(void*)HyEnv_GetMatrix(gHyCurrentEnv);
                     vt[0]=0;vt[1]=0;vt[2]=0;vt[3]=0;
                     ((f32*)vt)[2]=farg2;
                     IzMtx_CopyTranslate(matrix,matrix,vt);
-                    fn_80362428(textured,4,arg3);
+                    HyDrawTexPoly(textured,4,arg3);
                     HyEnv_PopMatrix(gHyCurrentEnv);
                 }
             } else if(record->f0==1) {
@@ -408,9 +408,9 @@ DrawRange800B7CC8(record,c0,c1,arg3,farg2,t0,one-t1,t1,u0.v);
     }
 }
 
-s32 fn_800B81E0(S800B7AC0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
+s32 GnuLerpColorRange(S800B7AC0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
-s32 fn_800B81E0(S800B7AC0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
+s32 GnuLerpColorRange(S800B7AC0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
     s32 IzColor_Lerp(s32, s32, f32);
     f32 var_f1;
 

@@ -2,10 +2,10 @@
 #include "common.h"
 #include "local/offsetof.h"
 #include "cls/GameGlobals.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 #include "cls/S801B69D8.h"
-#include "cls/Obj803DFE00.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cls/GnkTask.h"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -16,17 +16,17 @@ extern "C" {
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_801B5E54 { S_fn_80197728_801B5E54_MEMBERS } S_fn_80197728_801B5E54;
-/* S801B6AAC: first parameter of fn_801B6AAC; merged: S801B6AC4 */
+/* S801B6AAC: first parameter of SlgUnitStatusGauge_Stop; merged: S801B6AC4 */
 #define S801B6AAC_MEMBERS \
     u8 p0[0xAC]; \
     s32 fAC;
 typedef struct S801B6AAC { S801B6AAC_MEMBERS } S801B6AAC;
-/* S801B6AB8: first parameter of fn_801B6AB8; merged: S801B6AD0 */
+/* S801B6AB8: first parameter of SlgUnitStatusGauge_Hide; merged: S801B6AD0 */
 #define S801B6AB8_MEMBERS \
     u8 p0[0xB0]; \
     s32 fB0;
 typedef struct S801B6AB8 { S801B6AB8_MEMBERS } S801B6AB8;
-/* Obj80406B44: vtable lbl_80406B44 (auto/text_801B5E54.c); ctor/dtor fn_801B5E54; alloc size 0xB4; base Obj803DFE00 */
+/* SlgUnitStatusGauge: vtable SlgUnitStatusGauge_vtbl (auto/text_801B5E54.c); ctor/dtor SlgUnitStatusGauge_ctor; alloc size 0xB4; base GnkTask */
 #define Obj80406B44_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
@@ -60,7 +60,7 @@ typedef struct S801B6AB8 { S801B6AB8_MEMBERS } S801B6AB8;
     u32 fA8; \
     s32 fAC; \
     s32 fB0;
-typedef struct Obj80406B44 { Obj80406B44_MEMBERS } Obj80406B44;
+typedef struct SlgUnitStatusGauge { Obj80406B44_MEMBERS } SlgUnitStatusGauge;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
@@ -286,11 +286,11 @@ M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 extern const char lbl_803C2BB0[];
 
-M2C_UNK fn_8000FB90(M2C_UNK);
+M2C_UNK GnkEnvSelect(M2C_UNK);
 
 void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 
@@ -300,11 +300,11 @@ typedef struct V_fn_801B5E54_arg1_f8C {
     u8 p80[0x4];
     s32 f84;
 } V_fn_801B5E54_arg1_f8C;
-void *fn_801B5E54(Obj80406B44 *arg0, Obj80406B44_f48 *arg1) {
+void *SlgUnitStatusGauge_ctor(SlgUnitStatusGauge *arg0, Obj80406B44_f48 *arg1) {
 M2C_UNK GnkTask_ctor2(void *,s32);
 M2C_UNK SlgMsgNode_ctor(s32,s32);
 void HySprite_SetAnim(s32,s32);
-extern void *lbl_80406B44[];
+extern void *SlgUnitStatusGauge_vtbl[];
 f32 a,b,divisor;
 s32 src=(s32)arg1;
 s32 p,q;
@@ -312,8 +312,8 @@ GnkTask_ctor2(arg0,(s32)arg1);
 src=(s32)arg1;
 if(arg1) src=(s32)arg1+0x34;
 SlgMsgNode_ctor((s32)&arg0->f34,src);
-arg0->f10=lbl_80406B44;
-arg0->f34=&lbl_80406B44[14];
+arg0->f10=SlgUnitStatusGauge_vtbl;
+arg0->f34=&SlgUnitStatusGauge_vtbl[14];
 arg0->f48=arg1;
 arg0->f9C=lbl_805736C0[0];
 arg0->f94=lbl_805736C4[0];
@@ -357,7 +357,7 @@ arg0->f4|=0x40000000;
 return arg0;
 }
 
-void fn_801B5FE4(Obj80406B44 *arg0) {
+void SlgUnitStatusGauge_Phase2Pre(SlgUnitStatusGauge *arg0) {
 extern T_lbl_8056FFC8 *gSlgRoot;
 f32 IzFAbs(f32);
 f32 limit, rate, threshold, zero, dt, start, value, end, current, progress;
@@ -399,9 +399,9 @@ i++;p++;
 }
 }
 
-s32 fn_801B6EE0(Obj80406B44 *);
-void fn_801B7178(Obj80406B44 *);
-void fn_801B6D88(Obj80406B44 *,u32,s32,s32);
+s32 fn_801B6EE0(SlgUnitStatusGauge *);
+void fn_801B7178(SlgUnitStatusGauge *);
+void fn_801B6D88(SlgUnitStatusGauge *,u32,s32,s32);
 static inline void SetBar801B618C(DrawQuad *v, f32 x0, f32 y0, f32 x1, f32 y1, f32 z, u32 c0, u32 c1) {
 v->vtx[0].x=x0;v->vtx[0].y=y0;v->vtx[0].z=z;v->vtx[0].color=c0;
 v->vtx[1].x=x0;v->vtx[1].y=y1;v->vtx[1].z=z;v->vtx[1].color=c0;
@@ -411,14 +411,14 @@ v->vtx[3].x=x1;v->vtx[3].y=y1;v->vtx[3].z=z;v->vtx[3].color=c1;
 u32 lbl_80406AF0[6] = { 0xFF4F7D23, 0xFFFAFFA1, 0xFF2481D5, 0xFF94FDFE, 0xFF4D438D, 0xFF9985FE };
 u32 lbl_80406B08[6] = { 0xFFA54C5E, 0xFFFF98BC, 0xFF9A4177, 0xFFFF82EE, 0xFF752B7C, 0xFFD06BDA };
 
-void fn_801B618C(Obj80406B44 *arg0) {
+void SlgUnitStatusGauge_Phase3Pre(SlgUnitStatusGauge *arg0) {
 extern u32 lbl_80406AF0[];
 extern u32 lbl_80406B08[];
 extern s32 gHyCurrentEnv;
 extern T_lbl_8056FFC8 *gSlgRoot;
-M2C_UNK GnkEnvPush(); M2C_UNK GnkEnvPop(); M2C_UNK fn_8000FB90(s32);
-void *fn_8000FBB0(s32);
-void fn_80362410(void*,s32,s32);
+M2C_UNK GnkEnvPush(); M2C_UNK GnkEnvPop(); M2C_UNK GnkEnvSelect(s32);
+void *GnkEnvGet(s32);
+void HyDrawColorPoly(void*,s32,s32);
 M2C_UNK HyEnv_PushMatrix(s32); M2C_UNK HyEnv_PopMatrix(s32);
 void HySprite_Draw(s32,s32);
 DrawQuad v;
@@ -432,7 +432,7 @@ f32 width;
 f32 right[1];
 u32 ca,cb,tag;
 if((arg0->f4&0x40000000)||!fn_801B6EE0(arg0)||!arg0->fB0||arg0->f94>lbl_805736C0[0])return;
-fn_801B7178(arg0);GnkEnvPush();fn_8000FB90(2);ctx=(T_fn_801B618C_ctx *)(fn_8000FBB0(2));
+fn_801B7178(arg0);GnkEnvPush();GnkEnvSelect(2);ctx=(T_fn_801B618C_ctx *)(GnkEnvGet(2));
 HyEnv_CommitAttr((void *)ctx);ctx->f120->f42=127;
 HyEnv_PushMatrix(gHyCurrentEnv);mat=(void*)HyEnv_GetMatrix(gHyCurrentEnv);IzMtx_CopyTranslate(mat,mat,&arg0->f84);
 HySprite_Draw(arg0->f7C,1);HyEnv_PopMatrix(gHyCurrentEnv);
@@ -447,7 +447,7 @@ v.vtx[0].x=left;v.vtx[0].y=y0;v.vtx[0].z=z;v.vtx[0].color=*color;
 v.vtx[1].x=left;v.vtx[1].y=y1;v.vtx[1].z=z;v.vtx[1].color=*color;
 v.vtx[2].x=right[0];v.vtx[2].y=y0;v.vtx[2].z=z;v.vtx[2].color=*color;
 v.vtx[3].x=right[0];v.vtx[3].y=y1;v.vtx[3].z=z;v.vtx[3].color=*color;
-fn_80362410(&v,4,0);i++;color++;
+HyDrawColorPoly(&v,4,0);i++;color++;
 }while(i<2);
 other=(T_lbl_8056FFBC_f68 *)arg0->f48;
 if(!other->f48||other->f94==0x4E26)table=lbl_80406AF0;else table=lbl_80406B08;
@@ -455,10 +455,10 @@ width=lbl_805736EC[0]*arg0->f4C;
 if(width>lbl_805736EC[0]*gSlgWork->f50->fA8){ca=table[0];cb=table[1];}else{ca=table[2];cb=table[3];}
 zz=lbl_805736D4[0]+arg0->fA0;
 SetBar801B618C(&v,left,top,left+width,lbl_805736E0[0]+top,zz,ca,cb);
-fn_80362410(&v,4,0);
+HyDrawColorPoly(&v,4,0);
 width=lbl_805736EC[0]*arg0->f64;y0=lbl_805736E8[0]+top;y1=lbl_805736E8[0]+(lbl_805736E0[0]+top);ca=table[4];cb=table[5];
 SetBar801B618C(&v,left,y0,left+width,y1,zz,ca,cb);
-fn_80362410(&v,4,0);
+HyDrawColorPoly(&v,4,0);
 HyEnv_PushMatrix(gHyCurrentEnv);mat=(void*)HyEnv_GetMatrix(gHyCurrentEnv);IzMtx_CopyTranslate(mat,mat,&arg0->f84);
 other=gSlgWork->f68;
 if(arg0->f48->f3F8!=12&&(!((void *)other)||other->f3F8!=12)&&((n=arg0->f60)!=0||arg0->f78==0)){
@@ -527,8 +527,8 @@ extern const f32 lbl_80573720[1] = {50.0f};
 extern const f32 lbl_80573724[1] = {300.0f};
 extern const f32 lbl_80573728[1] = {400.0f};
 
-s32 fn_801B69D8(Obj80406B44 *arg0) {
-    s32 fn_801B6EE0(Obj80406B44 *);
+s32 SlgUnitStatusGauge_IsSettled(SlgUnitStatusGauge *arg0) {
+    s32 fn_801B6EE0(SlgUnitStatusGauge *);
     f32 IzFAbs(f32);
     T_fn_801B69D8_p *p;
     s32 i;
@@ -548,30 +548,30 @@ s32 fn_801B69D8(Obj80406B44 *arg0) {
     return arg0->f98 < lbl_805736C0[0];
 }
 
-s32 fn_801B6A84(Obj80406B44 *arg0) {
+s32 fn_801B6A84(SlgUnitStatusGauge *arg0) {
     if (((s16) arg0->f60 == 0) && ((s16) arg0->f78 == 0)) {
         return 0;
     }
     return 1;
 }
 
-void fn_801B6AAC(S801B6AAC *arg0) {
+void SlgUnitStatusGauge_Stop(S801B6AAC *arg0) {
     arg0->fAC = 0;
 }
 
-void fn_801B6AB8(S801B6AB8 *arg0) {
+void SlgUnitStatusGauge_Hide(S801B6AB8 *arg0) {
     arg0->fB0 = 0;
 }
 
-void fn_801B6AC4(S801B6AAC *arg0) {
+void SlgUnitStatusGauge_Start(S801B6AAC *arg0) {
     arg0->fAC = 1;
 }
 
-void fn_801B6AD0(S801B6AB8 *arg0) {
+void SlgUnitStatusGauge_Show(S801B6AB8 *arg0) {
     arg0->fB0 = 1;
 }
 
-void fn_801B6ADC(Obj80406B44 *arg0, s32 arg1, f32 farg0) {
+void fn_801B6ADC(SlgUnitStatusGauge *arg0, s32 arg1, f32 farg0) {
     T_fn_801B6ADC_p *p;
     f32 zero;
 
@@ -587,7 +587,7 @@ void fn_801B6ADC(Obj80406B44 *arg0, s32 arg1, f32 farg0) {
     }
 }
 
-void fn_801B6B1C(Obj80406B44 *arg0, s32 arg1, s32 arg2) {
+void SlgUnitStatusGauge_SetHpDelta(SlgUnitStatusGauge *arg0, s32 arg1, s32 arg2) {
  f32 divisor, ratio;
  T_lbl_8056FFBC_f68 *p;
  s32 a,b,c;
@@ -608,7 +608,7 @@ void fn_801B6B1C(Obj80406B44 *arg0, s32 arg1, s32 arg2) {
  }
 }
 
-void fn_801B6CA4(Obj80406B44 *arg0, s32 arg1, s32 arg2) {
+void SlgUnitStatusGauge_SetSpiritDelta(SlgUnitStatusGauge *arg0, s32 arg1, s32 arg2) {
     
     f32 IzItoF(s32);
     f32 divisor;
@@ -640,11 +640,11 @@ void fn_801B6CA4(Obj80406B44 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_801B6D88(Obj80406B44 *arg0,u32 arg1,s32 arg2,s32 arg3) {
+void fn_801B6D88(SlgUnitStatusGauge *arg0,u32 arg1,s32 arg2,s32 arg3) {
     void HySprite_SetAnim(s32,s32);
-    void fn_8036FDD4(s32,f32);
-    s32 fn_8036FEC8(s32,u32,s32);
-    s32 fn_8036FE6C(s32,s32);
+    void HySprite_SetFrame(s32,f32);
+    s32 HySprite_FindNode(s32,u32,s32);
+    s32 HySprite_GetNode(s32,s32);
     void IzMtx_FromAffine2(void*,s32);
     void IzVec4_Copy(void*,void*);
     s32 HyEnv_PushMatrix(s32);
@@ -657,8 +657,8 @@ void fn_801B6D88(Obj80406B44 *arg0,u32 arg1,s32 arg2,s32 arg3) {
     f32 mat[12];
     T_fn_801B6D88_p *p;
     HySprite_SetAnim(arg0->f80,arg1);
-    fn_8036FDD4(arg0->f80,arg0->f9C);
-    p=(T_fn_801B6D88_p *)(fn_8036FEC8(arg0->f80,arg1,arg3));
+    HySprite_SetFrame(arg0->f80,arg0->f9C);
+    p=(T_fn_801B6D88_p *)(HySprite_FindNode(arg0->f80,arg1,arg3));
     switch(arg1) {
     case 0:case 2:case 4:
         vec[3]=lbl_805736D4[0];vec[0]=lbl_805736D4[0];vec[1]=lbl_80573700[0];vec[2]=lbl_80573704[0];break;
@@ -667,7 +667,7 @@ void fn_801B6D88(Obj80406B44 *arg0,u32 arg1,s32 arg2,s32 arg3) {
     case 6:case 7:case 8:
         vec[3]=lbl_805736D4[0];vec[0]=lbl_80573704[0];vec[1]=lbl_8057370C[0];vec[2]=lbl_805736D4[0];break;
     }
-    IzMtx_FromAffine2(mat,fn_8036FE6C(arg0->f80,(s32)p));
+    IzMtx_FromAffine2(mat,HySprite_GetNode(arg0->f80,(s32)p));
     HySprite_SetAnim(arg0->f80,arg2+9);
     p=(T_fn_801B6D88_p *)arg0->f80;
     p->f74=1;
@@ -679,7 +679,7 @@ void fn_801B6D88(Obj80406B44 *arg0,u32 arg1,s32 arg2,s32 arg3) {
     HyEnv_PopMatrix(gHyCurrentEnv);
 }
 
-s32 fn_801B6EE0(Obj80406B44 *arg0) {
+s32 fn_801B6EE0(SlgUnitStatusGauge *arg0) {
  T_lbl_8056FF68 *context; s32 mode;
  s32 kind; s32 valid; s16 a; T_lbl_8056FFBC_f68 *p;
  s16 b; s32 state; s32 flag; s32 id; T_lbl_8056FFBC_f68 *q; s32 x; s32 bits; T_lbl_8056FFBC *manager; s32 other;
@@ -722,10 +722,10 @@ typedef struct V_fn_801B7178_owner__f8C_offset {
     u8 p0[0x1C4];
     void * f1C4;
 } V_fn_801B7178_owner__f8C_offset;
-void fn_801B7178(Obj80406B44 *arg0) {
-void *fn_8000FBB0(s32);
+void fn_801B7178(SlgUnitStatusGauge *arg0) {
+void *GnkEnvGet(s32);
 f32 IzVecDistance(void *,void *);
-Ret801C8D28 fn_801C8D28(void *);
+Ret801C8D28 SlgUnit_UpdateTransform(void *);
 void *HyCamera_GetViewMatrixPtr(void *);
 M2C_UNK HyScreen_ProjectToVec(s32,void *,void *,void *);
 Vec4Copy pos;
@@ -740,7 +740,7 @@ f32 distance;
 
 f32 y0,z,y,x,y1;
 f32 sum,scale,zero;
-camera=(T_fn_801B7178_camera *)fn_8000FBB0(1);
+camera=(T_fn_801B7178_camera *)GnkEnvGet(1);
 arg0->fA0=lbl_80573710[0];
 actor=(T_lbl_8056FFBC_f68 *)arg0->f48;
 manager=actor->f8C;
@@ -756,7 +756,7 @@ if(other->f464 && ((void *)other)!=owner && IzVecDistance(other->fBC,eye)<distan
 offset+=4; i++;
 }
 actor=(T_lbl_8056FFBC_f68 *)arg0->f48;
-fn_801C8D28(actor);
+SlgUnit_UpdateTransform(actor);
 Vec4Copy_SetPoint(&pos,
 lbl_80573704[0]*(actor->f278+actor->f288),
 actor->f298+(actor->f27C>actor->f28C?actor->f27C:actor->f28C),
@@ -789,7 +789,7 @@ if(arg0->f88>lbl_80573724[0]) arg0->f88=lbl_80573724[0];
 } else if(arg0->f88>lbl_80573728[0]) arg0->f88=lbl_80573728[0];
 }
 
-Obj80406E20 *fn_801B73A0(Obj80406E20 *arg0, s32 arg1) {
+SlgUnit *SlgUnitStatusGauge_dtor(SlgUnit *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
@@ -804,9 +804,9 @@ Obj80406E20 *fn_801B73A0(Obj80406E20 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801B7408(s32 arg0, s32 arg1) {
-    Obj80406E20 *fn_801B73A0(Obj80406E20 *, s32);
-    fn_801B73A0((Obj80406E20 *)(arg0 - offsetof(Obj80406E20, f34)), arg1);
+void SlgUnitStatusGauge_dtor_thunk(s32 arg0, s32 arg1) {
+    SlgUnit *SlgUnitStatusGauge_dtor(SlgUnit *, s32);
+    SlgUnitStatusGauge_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 extern void IzTask_Phase1Post();
@@ -817,7 +817,7 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 extern void IzTask_Kill();
-extern void fn_800F0240();
-void * lbl_80406B44[19] = { 0x0, 0x0, (void *)fn_801B73A0, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)fn_801B5FE4, (void *)IzTask_Phase2Post, (void *)fn_801B618C, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, 0x0, 0x0, (void *)fn_801B7408, (void *)fn_8019A3D0, (void *)fn_800F0240 };
+extern void SlgMsgNode_OnMessage();
+void * SlgUnitStatusGauge_vtbl[19] = { 0x0, 0x0, (void *)SlgUnitStatusGauge_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgUnitStatusGauge_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStatusGauge_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, 0x0, 0x0, (void *)SlgUnitStatusGauge_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
 
 } /* extern "C" */

@@ -4,7 +4,7 @@
 #include "common.h"
 #include "cls/S803A31D4.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S803A444C: first parameter of fn_803A444C, fn_803A4B28 */
+/* S803A444C: first parameter of IzVu_BuildMesh, IzVu_FlushMesh */
 #define S803A444C_MEMBERS \
     u8 p0[0x4]; \
     struct T803A444C_a_elem *f4; \
@@ -18,12 +18,12 @@
     s32 f74; \
     s32 f78;
 typedef struct S803A444C { S803A444C_MEMBERS } S803A444C;
-/* S803A8CBC: first parameter of fn_803A8CBC */
+/* S803A8CBC: first parameter of IzVuPkt_GetVertexFlags */
 #define S803A8CBC_MEMBERS \
     u8 p0[0xC]; \
     s32 fC;
 typedef struct S803A8CBC { S803A8CBC_MEMBERS } S803A8CBC;
-/* S803A8CD8: first parameter of fn_803A8CD8 */
+/* S803A8CD8: first parameter of IzVuPkt_ReadHeader */
 typedef struct T12_803A8CD8 { s32 a, b, c; } T12_803A8CD8;
 #define S803A8CD8_MEMBERS \
     s16 f0; \
@@ -35,7 +35,7 @@ typedef struct S803A8CD8 { S803A8CD8_MEMBERS } S803A8CD8;
     s32 f0; \
     s32 f4;
 typedef struct T_S803A8E50_1C { T_S803A8E50_1C_MEMBERS } T_S803A8E50_1C;
-/* S803A8E50: first parameter of fn_803A8EB0, fn_803A902C, fn_803A9124 */
+/* S803A8E50: first parameter of IzVuPkt_ParseVerts, IzVuPkt_StartStrip, IzVuPkt_RestartStrip */
 #define S803A8E50_MEMBERS \
     s32 f0; \
     struct LightSlot803A94F8 *f4; /* slots */ \
@@ -46,7 +46,7 @@ typedef struct T_S803A8E50_1C { T_S803A8E50_1C_MEMBERS } T_S803A8E50_1C;
     union { struct T_S803A8E50_1C *f1C; s32 *f1C_s; /* per entry: its type */ }; \
     s32 f20;
 typedef struct S803A8E50 { S803A8E50_MEMBERS } S803A8E50;
-/* T803A922C_arg0: first parameter of fn_803A922C, fn_803A52C8 */
+/* T803A922C_arg0: first parameter of IzVuPkt_FetchVertex, IzVu_CountWeights */
 typedef struct T803A922C_arg0 {
     union { f32 f0; s32 f0_1; };
     union { f32 f4; s32 f4_1; };
@@ -377,38 +377,38 @@ s32 IzVif_Fetch32(s32 arg0, s32 **arg1);
 
 s32 IzVif_Fetch16(s32 arg0, u16 **arg1);
 
-s32 fn_803A2FEC(u32 arg0);
+s32 IzVu_IsValidContext(u32 arg0);
 
-s32 fn_803A3000(s32 arg0, s32 arg1);
+s32 IzVu_IsValidCounts(s32 arg0, s32 arg1);
 
-s32 fn_803A317C(s32 arg0);
+s32 IzVu_IsReady(s32 arg0);
 
-s32 fn_803A31D4(void *arg0);
+s32 IzVu_IsValid(void *arg0);
 
-void fn_803A3230(void *arg0, u16 *arg1);
+void IzVu_RegCmd01(void *arg0, u16 *arg1);
 
-u8 fn_803A326C(void *arg0);
+u8 IzVu_GetContextIndex(void *arg0);
 
-u8 fn_803A3290(void *arg0);
+u8 IzVu_GetRecordIndex(void *arg0);
 
 void fn_803A32C0(void *arg0);
 
-s32 fn_803A33DC(s32 arg0, s32 arg1, void (*arg2)());
+s32 IzVu_CallRecordHandler(s32 arg0, s32 arg1, void (*arg2)());
 
-s32 fn_803A3450(s32 arg0, s32 arg1);
+s32 IzVu_RegCmd02(s32 arg0, s32 arg1);
 
 s32 fn_803A351C(void *arg0, u32 arg1);
 
-s32 fn_803A3590(void *arg0, void *arg1);
+s32 IzVu_LoadVec4(void *arg0, void *arg1);
 
-s32 fn_803A3628(void *arg0, void *arg1);
+s32 IzVu_LoadVec4Rect(void *arg0, void *arg1);
 
 #pragma auto_inline off
 
 /* (no pragma here: a `#pragma peephole on` would change what the later `#pragma peephole reset` restores) */
 /* the high byte of a byte-swapped halfword, bit-reversed: in one expression mwcc's peephole folds the mask+shift of
    the first four terms into one rlwinm but keeps rlwinm+srawi for the last four, as in the ROM */
-s32 fn_803A36C0(f32 *arg0, void *arg1) {
+s32 IzVu_ReverseByteToF32(f32 *arg0, void *arg1) {
     u16 sp8;
     s32 x;
 
@@ -422,7 +422,7 @@ s32 fn_803A36C0(f32 *arg0, void *arg1) {
     return 1;
 }
 
-void fn_803A3764(s32 high,u32 low,T_fn_803A3C7C_arg1 *arg2) {
+void IzVu_ConvertGsAlpha(s32 high,u32 low,T_fn_803A3C7C_arg1 *arg2) {
 s64 type=(s64)(((u64)(u32)high<<32)|low);
 switch(type) {
 case 138: arg2->f9C=0; arg2->fA0=0; break;
@@ -448,7 +448,7 @@ default: arg2->f9C=4; arg2->fA0=5; break;
 }
 }
 
-s32 fn_803A3C7C(u64 *arg0, void *arg1) {
+s32 IzVu_SetGsAlpha(u64 *arg0, void *arg1) {
 
     union {
         u64 q;
@@ -459,11 +459,11 @@ s32 fn_803A3C7C(u64 *arg0, void *arg1) {
         return 0;
     }
     v.q = SwapU64(*arg0);
-    fn_803A3764(v.w[0], v.w[1], arg1);
+    IzVu_ConvertGsAlpha(v.w[0], v.w[1], arg1);
     return 1;
 }
 
-s32 fn_803A3CF4(u64 *arg0, T_fn_803A3CF4_arg1 *arg1) {
+s32 IzVu_SetGsClamp(u64 *arg0, T_fn_803A3CF4_arg1 *arg1) {
     extern const u32 lbl_803DB968[4];
     union {
         u64 q;
@@ -479,7 +479,7 @@ s32 fn_803A3CF4(u64 *arg0, T_fn_803A3CF4_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_803A3D7C(u16 *arg0, T_fn_803A3D7C_arg1 *arg1) {
+s32 IzVu_RegCmd05Impl(u16 *arg0, T_fn_803A3D7C_arg1 *arg1) {
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
@@ -487,13 +487,13 @@ s32 fn_803A3D7C(u16 *arg0, T_fn_803A3D7C_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_803A3DBC(void *arg0, T_fn_803A3DBC_arg1 *arg1) {
+s32 IzVu_SetUvRegion(void *arg0, T_fn_803A3DBC_arg1 *arg1) {
     f32 sp8[4];
 
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
-    if (fn_803A3628(sp8, arg0) == 0) {
+    if (IzVu_LoadVec4Rect(sp8, arg0) == 0) {
         return 0;
     }
     arg1->f8C = sp8[0];
@@ -503,7 +503,7 @@ s32 fn_803A3DBC(void *arg0, T_fn_803A3DBC_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_803A3E4C(u16 *arg0, T_fn_803A3E4C_arg1 *arg1) {
+s32 IzVu_RegCmd08Impl(u16 *arg0, T_fn_803A3E4C_arg1 *arg1) {
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
@@ -515,7 +515,7 @@ s32 fn_803A3E4C(u16 *arg0, T_fn_803A3E4C_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_803A3EA0(u16 *arg0, T_fn_803A3EA0_arg1 *arg1) {
+s32 IzVu_RegCmd09Impl(u16 *arg0, T_fn_803A3EA0_arg1 *arg1) {
     u32 v;
 
     if (arg0 == NULL || arg1 == NULL) {
@@ -532,7 +532,7 @@ s32 fn_803A3EA0(u16 *arg0, T_fn_803A3EA0_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_803A3F08(u16 *arg0, T_fn_803A3F08_arg1 *arg1) {
+s32 IzVu_RegCmd10Impl(u16 *arg0, T_fn_803A3F08_arg1 *arg1) {
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
@@ -544,27 +544,27 @@ s32 fn_803A3F08(u16 *arg0, T_fn_803A3F08_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_803A3F60(void *arg0, T_fn_803A3F60_arg1 *arg1) {
-    s32 fn_803A36C0(f32 *, void *);
+s32 IzVu_RegCmd11Impl(void *arg0, T_fn_803A3F60_arg1 *arg1) {
+    s32 IzVu_ReverseByteToF32(f32 *, void *);
     f32 sp8[4];
 
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
-    if (fn_803A36C0(sp8, arg0) == 0) {
+    if (IzVu_ReverseByteToF32(sp8, arg0) == 0) {
         return 0;
     }
     arg1->f6C = sp8[0];
     return 1;
 }
 
-s32 fn_803A3FC8(void *arg0, T_fn_803A3FC8_arg1 *arg1) {
+s32 IzVu_RegCmd12Impl(void *arg0, T_fn_803A3FC8_arg1 *arg1) {
     f32 sp8[4];
 
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
-    if (fn_803A3590(sp8, arg0) == 0) {
+    if (IzVu_LoadVec4(sp8, arg0) == 0) {
         return 0;
     }
     arg1->f1C = sp8[0];
@@ -575,13 +575,13 @@ s32 fn_803A3FC8(void *arg0, T_fn_803A3FC8_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_803A4050(void *arg0, T_fn_803A4050_arg1 *arg1) {
+s32 IzVu_RegCmd13Impl(void *arg0, T_fn_803A4050_arg1 *arg1) {
     f32 sp8[4];
 
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
-    if (fn_803A3590(sp8, arg0) == 0) {
+    if (IzVu_LoadVec4(sp8, arg0) == 0) {
         return 0;
     }
     arg1->f2C = sp8[0];
@@ -592,13 +592,13 @@ s32 fn_803A4050(void *arg0, T_fn_803A4050_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_803A40D8(void *arg0, T_fn_803A40D8_arg1 *arg1) {
+s32 IzVu_RegCmd14Impl(void *arg0, T_fn_803A40D8_arg1 *arg1) {
     f32 sp8[4];
 
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
-    if (fn_803A3590(sp8, arg0) == 0) {
+    if (IzVu_LoadVec4(sp8, arg0) == 0) {
         return 0;
     }
     arg1->f3C = sp8[0];
@@ -609,13 +609,13 @@ s32 fn_803A40D8(void *arg0, T_fn_803A40D8_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_803A4160(void *arg0, T_fn_803A4160_arg1 *arg1) {
+s32 IzVu_RegCmd15Impl(void *arg0, T_fn_803A4160_arg1 *arg1) {
     f32 sp8[4];
 
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
-    if (fn_803A3590(sp8, arg0) == 0) {
+    if (IzVu_LoadVec4(sp8, arg0) == 0) {
         return 0;
     }
     arg1->f4C = sp8[0];
@@ -626,41 +626,41 @@ s32 fn_803A4160(void *arg0, T_fn_803A4160_arg1 *arg1) {
     return 1;
 }
 
-void fn_803A41E8(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    s32 fn_803A3C7C(u64 *, void *);
+void IzVu_RegCmd03(s32 arg0, s32 arg1) {
+    M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
+    s32 IzVu_SetGsAlpha(u64 *, void *);
 
-    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A3C7C);
+    IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_SetGsAlpha);
 }
 
-void fn_803A41F4(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    s32 fn_803A3CF4(u64 *, T_fn_803A3CF4_arg1 *);
+void IzVu_RegCmd04(s32 arg0, s32 arg1) {
+    M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
+    s32 IzVu_SetGsClamp(u64 *, T_fn_803A3CF4_arg1 *);
 
-    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A3CF4);
+    IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_SetGsClamp);
 }
 
-void fn_803A4200(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    s32 fn_803A3D7C(u16 *, T_fn_803A3D7C_arg1 *);
+void IzVu_RegCmd05(s32 arg0, s32 arg1) {
+    M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
+    s32 IzVu_RegCmd05Impl(u16 *, T_fn_803A3D7C_arg1 *);
 
-    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A3D7C);
+    IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd05Impl);
 }
 
-void fn_803A420C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    s32 fn_803A3DBC(void *, T_fn_803A3DBC_arg1 *);
+void IzVu_RegCmd06(s32 arg0, s32 arg1) {
+    M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
+    s32 IzVu_SetUvRegion(void *, T_fn_803A3DBC_arg1 *);
 
-    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A3DBC);
+    IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_SetUvRegion);
 }
 
-s32 fn_803A4218(S803A31D4 *arg0, const u16 *arg1) {
+s32 IzVu_RegCmd07(S803A31D4 *arg0, const u16 *arg1) {
     u8 t;
     u16 sp8;
     u32 v;
 
-    t = fn_803A3290(&arg0->f2C);
-    if (fn_803A2FEC(t) == 0) {
+    t = IzVu_GetRecordIndex(&arg0->f2C);
+    if (IzVu_IsValidContext(t) == 0) {
         return 0;
     }
     sp8 = *arg1;
@@ -670,7 +670,7 @@ s32 fn_803A4218(S803A31D4 *arg0, const u16 *arg1) {
     return 1;
 }
 
-s32 fn_803A42A4(u16 *arg0, T_fn_803A42A4_arg1 *arg1) {
+s32 IzVu_RegCmd16Impl(u16 *arg0, T_fn_803A42A4_arg1 *arg1) {
 
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
@@ -685,13 +685,13 @@ s32 fn_803A42A4(u16 *arg0, T_fn_803A42A4_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_803A42F4(void *arg0, T_fn_803A42F4_arg1 *arg1) {
+s32 IzVu_RegCmd17Impl(void *arg0, T_fn_803A42F4_arg1 *arg1) {
     f32 sp8[4];
 
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
-    if (fn_803A3590(sp8, arg0) == 0) {
+    if (IzVu_LoadVec4(sp8, arg0) == 0) {
         return 0;
     }
     arg1->f5C = sp8[0];
@@ -702,7 +702,7 @@ s32 fn_803A42F4(void *arg0, T_fn_803A42F4_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_803A437C(u16 *arg0, T_fn_803A437C_arg1 *arg1) {
+s32 IzVu_RegCmd18Impl(u16 *arg0, T_fn_803A437C_arg1 *arg1) {
     u32 temp_r0;
 
     if (arg0 == NULL || arg1 == NULL) {
@@ -714,70 +714,70 @@ s32 fn_803A437C(u16 *arg0, T_fn_803A437C_arg1 *arg1) {
     return 1;
 }
 
-void fn_803A43C4(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    s32 fn_803A3E4C(u16 *, T_fn_803A3E4C_arg1 *);
+void IzVu_RegCmd08(s32 arg0, s32 arg1) {
+    M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
+    s32 IzVu_RegCmd08Impl(u16 *, T_fn_803A3E4C_arg1 *);
 
-    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A3E4C);
+    IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd08Impl);
 }
 
-void fn_803A43D0(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    s32 fn_803A3EA0(u16 *, T_fn_803A3EA0_arg1 *);
+void IzVu_RegCmd09(s32 arg0, s32 arg1) {
+    M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
+    s32 IzVu_RegCmd09Impl(u16 *, T_fn_803A3EA0_arg1 *);
 
-    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A3EA0);
+    IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd09Impl);
 }
 
-void fn_803A43DC(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    s32 fn_803A3F08(u16 *, T_fn_803A3F08_arg1 *);
+void IzVu_RegCmd10(s32 arg0, s32 arg1) {
+    M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
+    s32 IzVu_RegCmd10Impl(u16 *, T_fn_803A3F08_arg1 *);
 
-    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A3F08);
+    IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd10Impl);
 }
 
-void fn_803A43E8(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    s32 fn_803A3F60();
+void IzVu_RegCmd11(s32 arg0, s32 arg1) {
+    M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
+    s32 IzVu_RegCmd11Impl();
 
-    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A3F60);
+    IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd11Impl);
 }
 
-void fn_803A43F4(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    s32 fn_803A3FC8();
+void IzVu_RegCmd12(s32 arg0, s32 arg1) {
+    M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
+    s32 IzVu_RegCmd12Impl();
 
-    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A3FC8);
+    IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd12Impl);
 }
 
-void fn_803A4400(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    s32 fn_803A4050();
+void IzVu_RegCmd13(s32 arg0, s32 arg1) {
+    M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
+    s32 IzVu_RegCmd13Impl();
 
-    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A4050);
+    IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd13Impl);
 }
 
-void fn_803A440C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    s32 fn_803A40D8();
+void IzVu_RegCmd14(s32 arg0, s32 arg1) {
+    M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
+    s32 IzVu_RegCmd14Impl();
 
-    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A40D8);
+    IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd14Impl);
 }
 
-void fn_803A4418(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    s32 fn_803A4160();
+void IzVu_RegCmd15(s32 arg0, s32 arg1) {
+    M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
+    s32 IzVu_RegCmd15Impl();
 
-    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A4160);
+    IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd15Impl);
 }
 
-void fn_803A4424(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    s32 fn_803A42A4();
+void IzVu_RegCmd16(s32 arg0, s32 arg1) {
+    M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
+    s32 IzVu_RegCmd16Impl();
 
-    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A42A4);
+    IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd16Impl);
 }
 
-u32 fn_803A4430(u32 arg0, u32 arg1) {
+u32 IzVu_AlignUp(u32 arg0, u32 arg1) {
     if (arg1 != 0) {
         arg0 = arg0 + arg1 - 1;
         arg0 /= arg1;
@@ -828,18 +828,18 @@ typedef struct T803A444C_a_elem_7 {
     u8 f10[0x4];
     s32 f14;
 } T803A444C_a_elem_7;
-s32 fn_803A444C(S803A444C *arg0,u32 count,s32 indices) {
+s32 IzVu_BuildMesh(S803A444C *arg0,u32 count,s32 indices) {
 M2C_UNK IzStdMemZero(M2C_UNK,M2C_UNK);
 void IzStdMemcpy(); s32 memcmp(); void DCFlushRange(void*,u32);
 u32 h[14]; u32 unique=0,i; T_fn_803A444C_out *out; T803A444C_a_elem *b;
     T803A444C_a_elem *a; u32 offset,k,j; u32 c; u32 *colors;
 IzStdMemZero((s32)h,56);
-h[13]=fn_803A4430(56,32); h[2]=h[13]; h[0]=count;
-h[13]+=fn_803A4430(count*16,16);
-if(!arg0->f78){h[3]=h[13];h[13]+=fn_803A4430(count*4,16);}
-if(!arg0->f74){h[4]=h[13];h[13]+=fn_803A4430(count*8,16);}
-h[5]=h[13];h[13]+=fn_803A4430(count*16,16);
-if(arg0->f44){h[6]=h[13];h[13]+=fn_803A4430(count*8,16);}
+h[13]=IzVu_AlignUp(56,32); h[2]=h[13]; h[0]=count;
+h[13]+=IzVu_AlignUp(count*16,16);
+if(!arg0->f78){h[3]=h[13];h[13]+=IzVu_AlignUp(count*4,16);}
+if(!arg0->f74){h[4]=h[13];h[13]+=IzVu_AlignUp(count*8,16);}
+h[5]=h[13];h[13]+=IzVu_AlignUp(count*16,16);
+if(arg0->f44){h[6]=h[13];h[13]+=IzVu_AlignUp(count*8,16);}
 if(*(s32*)arg0->f4){
 for(i=0;i<count;i++){
 for(j=0;j<unique;j++){
@@ -855,9 +855,9 @@ IzStdMemcpy(&((T803A444C_a_elem *)((u8 *)arg0->f4+offset))->f34,&arg0->f4[i].f34
 ((T803A444C_a_elem *)((u8 *)arg0->f4+offset))->f38=arg0->f4[i].f38;
 } unique++;
 }}
-h[9]=unique;h[10]=h[13];h[13]+=fn_803A4430(unique*24,16);
+h[9]=unique;h[10]=h[13];h[13]+=IzVu_AlignUp(unique*24,16);
 }
-h[7]=indices;h[8]=h[13];h[13]+=fn_803A4430(indices*2,32);
+h[7]=indices;h[8]=h[13];h[13]+=IzVu_AlignUp(indices*2,32);
 out=(T_fn_803A444C_out *)IzAlloc32(h[13]);
 if(h[2])h[2]=(u32)((u8 *)out+h[2]);
 if(h[3])h[3]=(u32)((u8 *)out+h[3]);
@@ -899,44 +899,44 @@ for(i=0;i<(u32)indices;i++)(out)->f20[i]=arg0->fC[i];
 DCFlushRange(out,out->f34);return (s32)out;
 }
 
-s32 fn_803A4AD4(S803A31D4 *arg0, s32 arg1, s32 arg2) {
+s32 IzVu_CommitBatch(S803A31D4 *arg0, s32 arg1, s32 arg2) {
     arg0->f1D8 = (s32) (arg0->f1D8 + 1);
     return 1;
 }
 
-s32 fn_803A4AE8(S803A31D4 *arg0) {
+s32 IzVu_FlushBatch(S803A31D4 *arg0) {
     s32 result;
 
-    result = fn_803A4AD4(arg0, arg0->f8, arg0->f10);
+    result = IzVu_CommitBatch(arg0, arg0->f8, arg0->f10);
     arg0->f8 = 0;
     arg0->f10 = 0;
     return result;
 }
 
-s32 fn_803A4B28(S803A444C *arg0) {
+s32 IzVu_FlushMesh(S803A444C *arg0) {
     s32 result;
 
-    result = fn_803A444C(arg0, arg0->f8, arg0->f10);
+    result = IzVu_BuildMesh(arg0, arg0->f8, arg0->f10);
     arg0->f8 = 0;
     arg0->f10 = 0;
     return result;
 }
 
-void fn_803A4B68(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    s32 fn_803A42F4();
+void IzVu_RegCmd17(s32 arg0, s32 arg1) {
+    M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
+    s32 IzVu_RegCmd17Impl();
 
-    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A42F4);
+    IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd17Impl);
 }
 
-void fn_803A4B74(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    s32 fn_803A437C();
+void IzVu_RegCmd18(s32 arg0, s32 arg1) {
+    M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
+    s32 IzVu_RegCmd18Impl();
 
-    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A437C);
+    IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd18Impl);
 }
 
-s32 fn_803A4B80(u32 arg0, const u16 *arg1, s32 arg2) {
+s32 IzVu_FindIndex(u32 arg0, const u16 *arg1, s32 arg2) {
     s32 i;
 
     for (i = 0; i < arg2; i++) {
@@ -949,7 +949,7 @@ s32 fn_803A4B80(u32 arg0, const u16 *arg1, s32 arg2) {
 
 #pragma use_lmw_stmw on
 
-s32 fn_803A4BB0(S803A31D4 *arg0) {
+s32 IzVu_SplitBatch(S803A31D4 *arg0) {
     T803A5C04_obj buf[2];
     T803A5C04_obj *entries;
     T803A5C04_obj *d;
@@ -958,17 +958,17 @@ s32 fn_803A4BB0(S803A31D4 *arg0) {
     u16 v;
 
     result = 0;
-    if (fn_803A317C((s32)arg0) != 0) {
+    if (IzVu_IsReady((s32)arg0) != 0) {
         count = arg0->f8;
         index = arg0->f10;
         if (count >= 0 && index >= 3) {
-            result = fn_803A4AD4(arg0, count, index);
+            result = IzVu_CommitBatch(arg0, count, index);
             kept = 0;
             start = index - 2;
             for (i = 0, s = start; i < 2; i++, s++) {
                 arg0->f1C[i] = arg0->f1C[s];
                 v = arg0->fC[s];
-                found = (u16)fn_803A4B80(v, &arg0->fC[start], i);
+                found = (u16)IzVu_FindIndex(v, &arg0->fC[start], i);
                 if (found == i) {
                     entries = arg0->f4;
                     buf[kept].f0 = entries[v].f0;
@@ -991,11 +991,11 @@ s32 fn_803A4BB0(S803A31D4 *arg0) {
     return result;
 }
 
-s32 fn_803A4F18(S803A31D4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 fn_803A31D4();
+s32 IzVu_AddVertex(S803A31D4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 IzVu_IsValid();
     s32 n;
 
-    if (fn_803A31D4(arg0) == 0 || arg1 == 0) {
+    if (IzVu_IsValid(arg0) == 0 || arg1 == 0) {
         return 0;
     }
     if (arg0->f1CC(&arg0->f4[arg0->f8], arg1, arg3, (s32)&arg0->f2C) == 0) {
@@ -1009,14 +1009,14 @@ s32 fn_803A4F18(S803A31D4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-s32 fn_803A4FF4(S803A31D4 *arg0) {
-    s32 fn_803A4AE8();
+s32 IzVu_EndStrip(S803A31D4 *arg0) {
+    s32 IzVu_FlushBatch();
     s32 var_r0;
 
     var_r0 = 0;
     if (arg0 != NULL) {
         if ((s32) arg0->f10 >= 0xFFF9) {
-            var_r0 = fn_803A4AE8();
+            var_r0 = IzVu_FlushBatch();
         } else {
             arg0->f20 = 1;
             var_r0 = 1;
@@ -1025,8 +1025,8 @@ s32 fn_803A4FF4(S803A31D4 *arg0) {
     return var_r0;
 }
 
-s32 fn_803A504C(S803A31D4 *arg0,s32 arg1,s32 arg2,s32 arg3) {
-s32 fn_803A4F18(S803A31D4 *,s32,s32,s32);
+s32 IzVu_RestartStrip(S803A31D4 *arg0,s32 arg1,s32 arg2,s32 arg3) {
+s32 IzVu_AddVertex(S803A31D4 *,s32,s32,s32);
 s32 oldCount=arg0->f10;
 s32 oldVertex=arg0->f8;
 if(oldCount&1) {
@@ -1039,7 +1039,7 @@ arg0->fC[oldCount]=arg0->fC[(u32)(oldCount-1)];
 arg0->fC[(u32)(arg0->f10+1)]=arg0->f8;
 arg0->f10+=2;
 }
-if(!fn_803A4F18(arg0,arg1,arg2,arg3)) {
+if(!IzVu_AddVertex(arg0,arg1,arg2,arg3)) {
 arg0->f8=oldVertex;
 arg0->f10=oldCount;
 return 0;
@@ -1047,34 +1047,34 @@ return 0;
 return 1;
 }
 
-s32 fn_803A5154(S803A31D4 *arg0,s32 arg1,s32 arg2,s32 arg3) {
-s32 fn_803A31D4();
-s32 fn_803A4BB0(S803A31D4 *);
-s32 fn_803A4F18(S803A31D4 *,s32,s32,s32);
-s32 fn_803A504C(S803A31D4 *,s32,s32,s32);
-if(!fn_803A31D4() || !arg1) return 0;
+s32 IzVu_ProcessVertex(S803A31D4 *arg0,s32 arg1,s32 arg2,s32 arg3) {
+s32 IzVu_IsValid();
+s32 IzVu_SplitBatch(S803A31D4 *);
+s32 IzVu_AddVertex(S803A31D4 *,s32,s32,s32);
+s32 IzVu_RestartStrip(S803A31D4 *,s32,s32,s32);
+if(!IzVu_IsValid() || !arg1) return 0;
 if(arg0->f20) {
 arg0->f20=0;
 if(arg0->f8>0) {
-switch(fn_803A504C(arg0,arg1,arg2,arg3)) {
+switch(IzVu_RestartStrip(arg0,arg1,arg2,arg3)) {
 case 1:
-if((u32)(arg2&0xA000)==0xA000U) return fn_803A4FF4(arg0);
+if((u32)(arg2&0xA000)==0xA000U) return IzVu_EndStrip(arg0);
 return 1;
 case 2:
-if(arg0->f10>=3) fn_803A4AE8(arg0);
+if(arg0->f10>=3) IzVu_FlushBatch(arg0);
 else {arg0->f8=0;arg0->f10=0;}
 break;
 default:return 0;
 }
 }
 }
-if(!fn_803A4F18(arg0,arg1,arg2,arg3)) return 0;
-if((u32)(arg2&0xA000)==0xA000U) return fn_803A4FF4(arg0);
-if(arg0->f10>=0xFFFF && !fn_803A4BB0(arg0)) return 0;
+if(!IzVu_AddVertex(arg0,arg1,arg2,arg3)) return 0;
+if((u32)(arg2&0xA000)==0xA000U) return IzVu_EndStrip(arg0);
+if(arg0->f10>=0xFFFF && !IzVu_SplitBatch(arg0)) return 0;
 return 1;
 }
 
-s32 fn_803A52A4(s32 *arg0, s32 arg1, s32 arg2) {
+s32 IzVu_SetSkinMode(s32 *arg0, s32 arg1, s32 arg2) {
     if ((arg0 == NULL) || (arg2 == 0)) {
         return 0;
     }
@@ -1082,7 +1082,7 @@ s32 fn_803A52A4(s32 *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-s32 fn_803A52C8(T803A922C_arg0 *arg0) {
+s32 IzVu_CountWeights(T803A922C_arg0 *arg0) {
     s32 var_r4;
 
     if (arg0 == NULL) {
@@ -1104,11 +1104,11 @@ s32 fn_803A52C8(T803A922C_arg0 *arg0) {
     return var_r4 + 1;
 }
 
-u8 fn_803A5324(u32 arg0) {
+u8 IzVu_GetBoneIndex(u32 arg0) {
     return (arg0 >> 2U) & 0xF;
 }
 
-void fn_803A532C(T803A5454_a *arg0, u32 *arg1, s32 arg2, f32 (*arg3)(u32)) {
+void IzVu_CalcWeights(T803A5454_a *arg0, u32 *arg1, s32 arg2, f32 (*arg3)(u32)) {
     f32 w[4];
     f32 sum;
     s32 i;
@@ -1128,50 +1128,50 @@ void fn_803A532C(T803A5454_a *arg0, u32 *arg1, s32 arg2, f32 (*arg3)(u32)) {
     arg0->f2C = w[3];
 }
 
-s32 fn_803A5454(T803A5454_a *arg0, T803A922C_arg0 *arg1, u8 arg2, f32 (*arg3)(s32)) {
+s32 IzVu_ParseSkinWeights(T803A5454_a *arg0, T803A922C_arg0 *arg1, u8 arg2, f32 (*arg3)(s32)) {
     u32 *p;
     s32 count, i;
     if(arg0==0 || arg1==NULL) return 0;
-    count=fn_803A52C8(arg1);
+    count=IzVu_CountWeights(arg1);
     arg0->f34=count;
     p=(u32 *)arg1+1;
     i=1;
     arg0->f30_1=arg2;
-    for(;i<count;p++) { u8 value=fn_803A5324(*p); arg0->f30[i++]=value; }
+    for(;i<count;p++) { u8 value=IzVu_GetBoneIndex(*p); arg0->f30[i++]=value; }
     for(;(u32)i<4;) (arg0)->f30[i++]=0;
-    fn_803A532C((void *)arg0,(u32 *)arg1,count,(f32 (*)(u32))arg3);
+    IzVu_CalcWeights((void *)arg0,(u32 *)arg1,count,(f32 (*)(u32))arg3);
     return count;
 }
 
 #pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
-s32 fn_803A5594(T803A5454_a *arg0,T803A922C_arg0 *arg1, f32 (*arg2)(s32)) {
+s32 IzVuPkt_ParseSkinWeights(T803A5454_a *arg0,T803A922C_arg0 *arg1, f32 (*arg2)(s32)) {
     s32 count, i;
     if(arg0==0 || (s32)arg1==0) return 0;
-    count=fn_803A52C8(arg1);
+    count=IzVu_CountWeights(arg1);
     arg0->f34=count;
     for(i=0;i<count;i++) arg0->f30[i]=i;
     for(;(u32)i<4;) arg0->f30[i++]=0;
-    fn_803A532C((void *)arg0,(u32 *)arg1,count,(f32 (*)(u32))arg2);
+    IzVu_CalcWeights((void *)arg0,(u32 *)arg1,count,(f32 (*)(u32))arg2);
     return count;
 }
 #pragma opt_strength_reduction reset
 
 /* ---- merged from text_803A5770.c ---- */
 
-f32 fn_803A5770(s32 arg0) {
+f32 IzVu_Fixed23ToF32(s32 arg0) {
 
     return (f32) (arg0 & ~0x3F) / 8388608.0f;
 }
 
-f32 fn_803A57A4(s32 arg0) {
+f32 IzVu_Fixed15ToF32(s32 arg0) {
 
     return (f32) (arg0 & ~0x3F) / 32768.0f;
 }
 
 /* ---- merged from text_803A57D8.c ---- */
 
-f32 fn_803A57D8(s32 arg0) {
+f32 IzVu_BitsToF32(s32 arg0) {
     union {
         s32 i;
         f32 f;
@@ -1181,11 +1181,11 @@ f32 fn_803A57D8(s32 arg0) {
     return u.f;
 }
 
-u8 fn_803A57EC(u32 arg0) {
+u8 IzVu_GetRigidBoneIndex(u32 arg0) {
     return (u8) (arg0 >> 0x10U);
 }
 
-void fn_803A57F4(T803A5454_a *arg0) {
+void IzVu_ClearTexCoord(T803A5454_a *arg0) {
     arg0->f3C = (f32) 0.0f;
     arg0->f40 = (f32) 0.0f;
     arg0->f44 = (f32) 0.0f;
@@ -1201,7 +1201,7 @@ void fn_803A5810(T803A5454_a *arg0) {
     arg0->f8 = (f32) 0.0f;
 }
 
-void fn_803A5824(T803A5454_a *arg0, u8 arg1) {
+void IzVu_SetRigidWeight(T803A5454_a *arg0, u8 arg1) {
     arg0->f30_1 = arg1;
     arg0->f31 = 0;
     arg0->f32 = 0;
@@ -1212,22 +1212,22 @@ void fn_803A5824(T803A5454_a *arg0, u8 arg1) {
     arg0->f34 = 0;
 }
 
-void fn_803A5854(T803A5454_a *arg0) {
-    extern s32 lbl_80570C28;
+void IzVu_CountVertexStats(T803A5454_a *arg0) {
+    extern s32 gIzVuVertexStats;
     if ((u32) ((u32) arg0->f38 >> 0x18U) < 0xC8U) {
-        lbl_80570C28 += 1;
+        gIzVuVertexStats += 1;
     }
     if (arg0->f3C > 1.0f) {
-        lbl_80570C28 += 1;
+        gIzVuVertexStats += 1;
     }
     if (arg0->f40 > 1.0f) {
-        lbl_80570C28 += 1;
+        gIzVuVertexStats += 1;
     }
 }
 
 /* ---- merged from text_803A58AC.c ---- */
 
-f32 fn_803A58AC(s32 arg0, s32 arg1) {
+f32 IzVu_Fixed12ToF32(s32 arg0, s32 arg1) {
     f32 var_f1;
 
     if (lbl_80570C2C) {
@@ -1242,12 +1242,12 @@ f32 fn_803A58AC(s32 arg0, s32 arg1) {
 
 /* ---- merged from text_803A5904.c ---- */
 
-M2C_UNK fn_803A5904(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType01_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
-    M2C_UNK fn_803A5454(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
+    M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
     void fn_803A580C();
-    void fn_803A57F4();
-    void fn_803A5854();
+    void IzVu_ClearTexCoord();
+    void IzVu_CountVertexStats();
     u32 x;
     f32 c[4];
     u32 t[20];
@@ -1269,7 +1269,7 @@ M2C_UNK fn_803A5904(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f10 = *(f32 *) &t[0];
         arg0->f14 = *(f32 *) &t[1];
         arg0->f18 = *(f32 *) &t[2];
-        fn_803A5454(arg0, (T803A922C_arg0 *)(&t[8]), fn_803A5324(t[8]), fn_803A5770);
+        IzVu_ParseSkinWeights(arg0, (T803A922C_arg0 *)(&t[8]), IzVu_GetBoneIndex(t[8]), IzVu_Fixed23ToF32);
         c[3] = *(f32 *)&t[15];
         fb = *(f32 *)&t[14];
         fg = *(f32 *)&t[13];
@@ -1281,21 +1281,21 @@ M2C_UNK fn_803A5904(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f38 = (((ig & 0xFF) << 8) | (ir & 0xFF)) |
             (((s32)(255.0f * c[3]) << 24) | (((s32)(255.0f * fb) & 0xFF) << 16));
         fn_803A580C(arg0);
-        fn_803A57F4(arg0);
+        IzVu_ClearTexCoord(arg0);
         arg0->f3C = *(f32 *) &t[16];
         arg0->f40 = *(f32 *) &t[17];
         arg0->f44 = *(f32 *) &t[18];
         arg0->f48 = *(f32 *) &t[19];
         arg0->f4C = t[3];
-        fn_803A5854(arg0);
+        IzVu_CountVertexStats(arg0);
     }
 }
 
-M2C_UNK fn_803A5A88(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType01_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
     void fn_803A580C();
-    void fn_803A57F4();
-    void fn_803A5854();
+    void IzVu_ClearTexCoord();
+    void IzVu_CountVertexStats();
     u32 x;
     f32 c[4];
     u32 t[16];
@@ -1317,7 +1317,7 @@ M2C_UNK fn_803A5A88(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f10 = *(f32 *) &t[0];
         arg0->f14 = *(f32 *) &t[1];
         arg0->f18 = *(f32 *) &t[2];
-        fn_803A5824((void *) arg0, fn_803A326C((void *) arg2));
+        IzVu_SetRigidWeight((void *) arg0, IzVu_GetContextIndex((void *) arg2));
         c[3] = *(f32 *)&t[11];
         fb = *(f32 *)&t[10];
         fg = *(f32 *)&t[9];
@@ -1329,42 +1329,42 @@ M2C_UNK fn_803A5A88(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f38 = (((ig & 0xFF) << 8) | (ir & 0xFF)) |
             (((s32)(255.0f * c[3]) << 24) | (((s32)(255.0f * fb) & 0xFF) << 16));
         fn_803A580C(arg0);
-        fn_803A57F4(arg0);
+        IzVu_ClearTexCoord(arg0);
         arg0->f3C = *(f32 *) &t[12];
         arg0->f40 = *(f32 *) &t[13];
         arg0->f44 = *(f32 *) &t[14];
         arg0->f48 = *(f32 *) &t[15];
         arg0->f4C = t[3];
-        fn_803A5854(arg0);
+        IzVu_CountVertexStats(arg0);
     }
 }
 
-s32 fn_803A5C04(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_803A5904(T803A5454_a *, s32, s32);
+s32 IzVu_ProcPrimType01(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK IzVu_ProcPrimType01_Skinned(T803A5454_a *, s32, s32);
 
     if (arg0 == 0 || arg1 == 0 || arg3 == 0) {
         return 0;
     }
-    if (fn_803A52A4(&arg0->f0, arg2, arg3) == 0) {
+    if (IzVu_SetSkinMode(&arg0->f0, arg2, arg3) == 0) {
         return 0;
     }
     if (arg2 != 0) {
-        fn_803A5904(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType01_Skinned(&arg0->f4, arg1, arg3);
     } else {
-        fn_803A5A88(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType01_Rigid(&arg0->f4, arg1, arg3);
     }
     return 1;
 }
 
 /* ---- merged from text_803A5CBC.c ---- */
 
-M2C_UNK fn_803A5CBC(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType10_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
-    M2C_UNK fn_803A5454(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
+    M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
     void fn_803A580C();
-    void fn_803A57F4();
-    void fn_803A5854();
-    f32 fn_803A58AC();
+    void IzVu_ClearTexCoord();
+    void IzVu_CountVertexStats();
+    f32 IzVu_Fixed12ToF32();
     u32 x;
     u32 t[20];
     u32 *p;
@@ -1379,25 +1379,25 @@ M2C_UNK fn_803A5CBC(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f10=(f32)(s32)t[0]/32768.0f;
         arg0->f14=(f32)(s32)t[1]/32768.0f;
         arg0->f18=(f32)(s32)t[2]/32768.0f;
-        fn_803A5454(arg0,(T803A922C_arg0 *)(&t[8]),fn_803A5324(t[8]),fn_803A5770);
+        IzVu_ParseSkinWeights(arg0,(T803A922C_arg0 *)(&t[8]),IzVu_GetBoneIndex(t[8]),IzVu_Fixed23ToF32);
         arg0->f38=((t[12]&255) | (t[13]&255)<<8) | (t[15]<<24 | (t[14]&255)<<16);
         fn_803A580C(arg0);
-        fn_803A57F4(arg0);
-        arg0->f3C=fn_803A58AC(t[16],0);
-        arg0->f40=fn_803A58AC(t[17],0);
-        arg0->f44=fn_803A58AC(t[18],0);
-        arg0->f48=fn_803A58AC(t[19],0);
+        IzVu_ClearTexCoord(arg0);
+        arg0->f3C=IzVu_Fixed12ToF32(t[16],0);
+        arg0->f40=IzVu_Fixed12ToF32(t[17],0);
+        arg0->f44=IzVu_Fixed12ToF32(t[18],0);
+        arg0->f48=IzVu_Fixed12ToF32(t[19],0);
         arg0->f4C=t[3];
-        fn_803A5854(arg0);
+        IzVu_CountVertexStats(arg0);
     }
 }
 
-M2C_UNK fn_803A5E60(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType10_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
     void fn_803A580C();
-    void fn_803A57F4();
-    void fn_803A5854();
-    f32 fn_803A58AC();
+    void IzVu_ClearTexCoord();
+    void IzVu_CountVertexStats();
+    f32 IzVu_Fixed12ToF32();
     u32 x;
     u32 t[16];
     u32 *p;
@@ -1416,45 +1416,45 @@ M2C_UNK fn_803A5E60(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f10 = (f32)(s32)t[0] / 32768.0f;
         arg0->f14 = (f32)(s32)t[1] / 32768.0f;
         arg0->f18 = (f32)(s32)t[2] / 32768.0f;
-        fn_803A5824((void *)arg0, fn_803A326C((void *)arg2));
+        IzVu_SetRigidWeight((void *)arg0, IzVu_GetContextIndex((void *)arg2));
         arg0->f38 = ((t[8] & 0xFF) | ((t[9] & 0xFF) << 8)) | ((t[11] << 24) | ((t[10] & 0xFF) << 16));
         fn_803A580C(arg0);
-        fn_803A57F4(arg0);
-        arg0->f3C = fn_803A58AC(t[12], 0);
-        arg0->f40 = fn_803A58AC(t[13], 0);
-        arg0->f44 = fn_803A58AC(t[14], 1);
-        arg0->f48 = fn_803A58AC(t[15], 1);
+        IzVu_ClearTexCoord(arg0);
+        arg0->f3C = IzVu_Fixed12ToF32(t[12], 0);
+        arg0->f40 = IzVu_Fixed12ToF32(t[13], 0);
+        arg0->f44 = IzVu_Fixed12ToF32(t[14], 1);
+        arg0->f48 = IzVu_Fixed12ToF32(t[15], 1);
         arg0->f4C = t[3];
-        fn_803A5854(arg0);
+        IzVu_CountVertexStats(arg0);
     }
 }
 
 /* ---- merged from text_803A6004.c ---- */
 
-s32 fn_803A6004(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_803A5CBC(T803A5454_a *, s32, s32);
-    M2C_UNK fn_803A5E60(T803A5454_a *, s32, s32);
+s32 IzVu_ProcPrimType10(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK IzVu_ProcPrimType10_Skinned(T803A5454_a *, s32, s32);
+    M2C_UNK IzVu_ProcPrimType10_Rigid(T803A5454_a *, s32, s32);
 
     if (arg0 == 0 || arg1 == 0 || arg3 == 0) {
         return 0;
     }
-    if (fn_803A52A4(&arg0->f0, arg2, arg3) == 0) {
+    if (IzVu_SetSkinMode(&arg0->f0, arg2, arg3) == 0) {
         return 0;
     }
     if (arg2 != 0) {
-        fn_803A5CBC(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType10_Skinned(&arg0->f4, arg1, arg3);
     } else {
-        fn_803A5E60(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType10_Rigid(&arg0->f4, arg1, arg3);
     }
     return 1;
 }
 
-M2C_UNK fn_803A60BC(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType2_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
-    M2C_UNK fn_803A5454(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
+    M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
     void fn_803A580C();
-    void fn_803A57F4();
-    void fn_803A5854();
+    void IzVu_ClearTexCoord();
+    void IzVu_CountVertexStats();
     u32 x;
     u32 t[16];
     u32 *p;
@@ -1474,24 +1474,24 @@ M2C_UNK fn_803A60BC(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f10 = *(f32 *) &t[0];
         arg0->f14 = *(f32 *) &t[1];
         arg0->f18 = *(f32 *) &t[2];
-        fn_803A5454(arg0, (T803A922C_arg0 *)(&t[8]), fn_803A5324(t[8]), fn_803A5770);
+        IzVu_ParseSkinWeights(arg0, (T803A922C_arg0 *)(&t[8]), IzVu_GetBoneIndex(t[8]), IzVu_Fixed23ToF32);
         arg0->f38 = -1;
         fn_803A580C(arg0);
-        fn_803A57F4(arg0);
+        IzVu_ClearTexCoord(arg0);
         arg0->f3C = *(f32 *) &t[12];
         arg0->f40 = *(f32 *) &t[13];
         arg0->f44 = *(f32 *) &t[14];
         arg0->f48 = *(f32 *) &t[15];
         arg0->f4C = t[3];
-        fn_803A5854(arg0);
+        IzVu_CountVertexStats(arg0);
     }
 }
 
-M2C_UNK fn_803A61CC(T803A5454_a *arg0,s32 arg1,s32 arg2) {
+M2C_UNK IzVu_ProcPrimType2_Rigid(T803A5454_a *arg0,s32 arg1,s32 arg2) {
  void IzStdMemcpy();
  void fn_803A580C();
- void fn_803A57F4();
- void fn_803A5854();
+ void IzVu_ClearTexCoord();
+ void IzVu_CountVertexStats();
  u32 x,t[12],*p;
  s32 i;
  if(arg0!=0 && arg1!=0 && arg2!=0) {
@@ -1504,44 +1504,44 @@ M2C_UNK fn_803A61CC(T803A5454_a *arg0,s32 arg1,s32 arg2) {
  arg0->f10=*(f32*)&t[0];
  arg0->f14=*(f32*)&t[1];
  arg0->f18=*(f32*)&t[2];
- fn_803A5824((void*)arg0,fn_803A326C((void*)arg2));
+ IzVu_SetRigidWeight((void*)arg0,IzVu_GetContextIndex((void*)arg2));
  arg0->f38=-1;
  fn_803A580C(arg0);
- fn_803A57F4(arg0);
+ IzVu_ClearTexCoord(arg0);
  arg0->f3C=*(f32*)&t[8];
  arg0->f40=*(f32*)&t[9];
  arg0->f44=*(f32*)&t[10];
  arg0->f48=*(f32*)&t[11];
  arg0->f4C=t[3];
- fn_803A5854(arg0);
+ IzVu_CountVertexStats(arg0);
  }
 }
 
-s32 fn_803A62DC(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_803A60BC(T803A5454_a *, s32, s32);
-    M2C_UNK fn_803A61CC(T803A5454_a *, s32, s32);
+s32 IzVu_ProcPrimType2(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK IzVu_ProcPrimType2_Skinned(T803A5454_a *, s32, s32);
+    M2C_UNK IzVu_ProcPrimType2_Rigid(T803A5454_a *, s32, s32);
 
     if (arg0 == 0 || arg1 == 0 || arg3 == 0) {
         return 0;
     }
-    if (fn_803A52A4(&arg0->f0, arg2, arg3) == 0) {
+    if (IzVu_SetSkinMode(&arg0->f0, arg2, arg3) == 0) {
         return 0;
     }
     if (arg2 != 0) {
-        fn_803A60BC(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType2_Skinned(&arg0->f4, arg1, arg3);
     } else {
-        fn_803A61CC(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType2_Rigid(&arg0->f4, arg1, arg3);
     }
     return 1;
 }
 
-void fn_803A6394(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+void IzVu_ProcPrimType3_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
-    M2C_UNK fn_803A5454(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
+    M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
     void fn_803A5810();
     void fn_803A580C();
-    void fn_803A57F4();
-    void fn_803A5854();
+    void IzVu_ClearTexCoord();
+    void IzVu_CountVertexStats();
     u32 x;
     f32 c[4];
     u32 t[16];
@@ -1562,7 +1562,7 @@ void fn_803A6394(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f4 = *(f32 *) &t[1];
         arg0->f8 = *(f32 *) &t[2];
         fn_803A5810((s32)&arg0->f10);
-        fn_803A5454(arg0, (T803A922C_arg0 *)(&t[4]), fn_803A5324(t[4]), fn_803A5770);
+        IzVu_ParseSkinWeights(arg0, (T803A922C_arg0 *)(&t[4]), IzVu_GetBoneIndex(t[4]), IzVu_Fixed23ToF32);
         c[3] = *(f32 *)&t[11];
         fb = *(f32 *)&t[10];
         fg = *(f32 *)&t[9];
@@ -1574,22 +1574,22 @@ void fn_803A6394(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f38 = (((ig & 0xFF) << 8) | (ir & 0xFF)) |
             (((s32)(255.0f * c[3]) << 24) | (((s32)(255.0f * fb) & 0xFF) << 16));
         fn_803A580C(arg0);
-        fn_803A57F4(arg0);
+        IzVu_ClearTexCoord(arg0);
         arg0->f3C = *(f32 *) &t[12];
         arg0->f40 = *(f32 *) &t[13];
         arg0->f44 = *(f32 *) &t[14];
         arg0->f48 = *(f32 *) &t[15];
         arg0->f4C = t[3];
-        fn_803A5854(arg0);
+        IzVu_CountVertexStats(arg0);
     }
 }
 
-M2C_UNK fn_803A6508(T803A5454_a *arg0,s32 arg1,s32 arg2) {
+M2C_UNK IzVu_ProcPrimType3_Rigid(T803A5454_a *arg0,s32 arg1,s32 arg2) {
 void IzStdMemcpy();
 void fn_803A5810();
 void fn_803A580C();
-void fn_803A57F4();
-void fn_803A5854();
+void IzVu_ClearTexCoord();
+void IzVu_CountVertexStats();
 u32 t[12];
 f32 c[4];
 u32 x;
@@ -1605,7 +1605,7 @@ arg0->f0=*(f32*)&t[0];
 arg0->f4=*(f32*)&t[1];
 arg0->f8=*(f32*)&t[2];
 fn_803A5810((s32)&arg0->f10);
-fn_803A5824((void*)arg0,fn_803A326C((void*)arg2));
+IzVu_SetRigidWeight((void*)arg0,IzVu_GetContextIndex((void*)arg2));
 c[3] = *(f32 *)&t[7];
 fb = *(f32 *)&t[6];
 fg = *(f32 *)&t[5];
@@ -1617,40 +1617,40 @@ ig = (s32)(255.0f * fg);
 arg0->f38 = (((ig & 0xFF) << 8) | (ir & 0xFF)) |
     (((s32)(255.0f * c[3]) << 24) | (((s32)(255.0f * fb) & 0xFF) << 16));
 fn_803A580C(arg0);
-fn_803A57F4(arg0);
+IzVu_ClearTexCoord(arg0);
 arg0->f3C=*(f32*)&t[8];
 arg0->f40=*(f32*)&t[9];
 arg0->f44=*(f32*)&t[10];
 arg0->f48=*(f32*)&t[11];
 arg0->f4C=t[3];
-fn_803A5854(arg0);
+IzVu_CountVertexStats(arg0);
 }
 }
 
-s32 fn_803A667C(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 IzVu_ProcPrimType3(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     if (arg0 == 0 || arg1 == 0 || arg3 == 0) {
         return 0;
     }
-    if (fn_803A52A4(&arg0->f0, arg2, arg3) == 0) {
+    if (IzVu_SetSkinMode(&arg0->f0, arg2, arg3) == 0) {
         return 0;
     }
     if (arg2 != 0) {
-        fn_803A6394(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType3_Skinned(&arg0->f4, arg1, arg3);
     } else {
-        fn_803A6508(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType3_Rigid(&arg0->f4, arg1, arg3);
     }
     return 1;
 }
 
-M2C_UNK fn_803A6734(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType11_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
-    M2C_UNK fn_803A5454(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
+    M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
     void fn_803A5810();
     void fn_803A580C();
-    void fn_803A57F4();
-    void fn_803A5854();
-    f32 fn_803A58AC();
+    void IzVu_ClearTexCoord();
+    void IzVu_CountVertexStats();
+    f32 IzVu_Fixed12ToF32();
     u32 x;
     u32 t[16];
     u32 *p;
@@ -1663,26 +1663,26 @@ M2C_UNK fn_803A6734(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f4=*(f32 *)&t[1];
         arg0->f8=*(f32 *)&t[2];
         fn_803A5810((s32)&arg0->f10);
-        fn_803A5454(arg0,(T803A922C_arg0 *)(&t[4]),fn_803A5324(t[4]),fn_803A57A4);
+        IzVu_ParseSkinWeights(arg0,(T803A922C_arg0 *)(&t[4]),IzVu_GetBoneIndex(t[4]),IzVu_Fixed15ToF32);
         arg0->f38=((t[8]&255) | (t[9]&255)<<8) | (t[11]<<24 | (t[10]&255)<<16);
         fn_803A580C(arg0);
-        fn_803A57F4(arg0);
-        arg0->f3C=fn_803A58AC(t[12],0);
-        arg0->f40=fn_803A58AC(t[13],0);
-        arg0->f44=fn_803A58AC(t[14],0);
-        arg0->f48=fn_803A58AC(t[15],0);
+        IzVu_ClearTexCoord(arg0);
+        arg0->f3C=IzVu_Fixed12ToF32(t[12],0);
+        arg0->f40=IzVu_Fixed12ToF32(t[13],0);
+        arg0->f44=IzVu_Fixed12ToF32(t[14],0);
+        arg0->f48=IzVu_Fixed12ToF32(t[15],0);
         arg0->f4C=t[3];
-        fn_803A5854(arg0);
+        IzVu_CountVertexStats(arg0);
     }
 }
 
-M2C_UNK fn_803A6874(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType11_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
     void fn_803A5810();
     void fn_803A580C();
-    void fn_803A57F4();
-    void fn_803A5854();
-    f32 fn_803A58AC();
+    void IzVu_ClearTexCoord();
+    void IzVu_CountVertexStats();
+    f32 IzVu_Fixed12ToF32();
     u32 x;
     u32 t[12];
     u32 *p;
@@ -1700,44 +1700,44 @@ M2C_UNK fn_803A6874(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f4 = *(f32 *) &t[1];
         arg0->f8 = *(f32 *) &t[2];
         fn_803A5810((s32)&arg0->f10);
-        fn_803A5824((void *) arg0, fn_803A326C((void *) arg2));
+        IzVu_SetRigidWeight((void *) arg0, IzVu_GetContextIndex((void *) arg2));
         arg0->f38 = ((t[4] & 0xFF) | ((t[5] & 0xFF) << 8)) | ((t[7] << 24) | ((t[6] & 0xFF) << 16));
         fn_803A580C(arg0);
-        fn_803A57F4(arg0);
-        arg0->f3C = fn_803A58AC(t[8], 0);
-        arg0->f40 = fn_803A58AC(t[9], 0);
-        arg0->f44 = fn_803A58AC(t[10], 0);
-        arg0->f48 = fn_803A58AC(t[11], 0);
+        IzVu_ClearTexCoord(arg0);
+        arg0->f3C = IzVu_Fixed12ToF32(t[8], 0);
+        arg0->f40 = IzVu_Fixed12ToF32(t[9], 0);
+        arg0->f44 = IzVu_Fixed12ToF32(t[10], 0);
+        arg0->f48 = IzVu_Fixed12ToF32(t[11], 0);
         arg0->f4C = t[3];
-        fn_803A5854(arg0);
+        IzVu_CountVertexStats(arg0);
     }
 }
 
-s32 fn_803A69B4(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_803A6734(T803A5454_a *, s32, s32);
-    M2C_UNK fn_803A6874(T803A5454_a *, s32, s32);
+s32 IzVu_ProcPrimType11(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK IzVu_ProcPrimType11_Skinned(T803A5454_a *, s32, s32);
+    M2C_UNK IzVu_ProcPrimType11_Rigid(T803A5454_a *, s32, s32);
 
     if (arg0 == 0 || arg1 == 0 || arg3 == 0) {
         return 0;
     }
-    if (fn_803A52A4(&arg0->f0, arg2, arg3) == 0) {
+    if (IzVu_SetSkinMode(&arg0->f0, arg2, arg3) == 0) {
         return 0;
     }
     if (arg2 != 0) {
-        fn_803A6734(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType11_Skinned(&arg0->f4, arg1, arg3);
     } else {
-        fn_803A6874(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType11_Rigid(&arg0->f4, arg1, arg3);
     }
     return 1;
 }
 
-M2C_UNK fn_803A6A6C(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType4_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
-    M2C_UNK fn_803A5454(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
+    M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
     void fn_803A5810();
     void fn_803A580C();
-    void fn_803A57F4();
-    void fn_803A5854();
+    void IzVu_ClearTexCoord();
+    void IzVu_CountVertexStats();
     u32 x;
     u32 t[12];
     u32 *p;
@@ -1755,25 +1755,25 @@ M2C_UNK fn_803A6A6C(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f4 = *(f32 *) &t[1];
         arg0->f8 = *(f32 *) &t[2];
         fn_803A5810((s32)&arg0->f10);
-        fn_803A5454(arg0, (T803A922C_arg0 *)(&t[4]), fn_803A5324(t[4]), fn_803A5770);
+        IzVu_ParseSkinWeights(arg0, (T803A922C_arg0 *)(&t[4]), IzVu_GetBoneIndex(t[4]), IzVu_Fixed23ToF32);
         arg0->f38 = -1;
         fn_803A580C(arg0);
-        fn_803A57F4(arg0);
+        IzVu_ClearTexCoord(arg0);
         arg0->f3C = *(f32 *) &t[8];
         arg0->f40 = *(f32 *) &t[9];
         arg0->f44 = *(f32 *) &t[10];
         arg0->f48 = *(f32 *) &t[11];
         arg0->f4C = t[3];
-        fn_803A5854(arg0);
+        IzVu_CountVertexStats(arg0);
     }
 }
 
-M2C_UNK fn_803A6B6C(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType4_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
     void fn_803A5810();
     void fn_803A580C();
-    void fn_803A57F4();
-    void fn_803A5854();
+    void IzVu_ClearTexCoord();
+    void IzVu_CountVertexStats();
     u32 x;
     u32 t[8];
     u32 *p;
@@ -1791,42 +1791,42 @@ M2C_UNK fn_803A6B6C(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f4 = *(f32 *) &t[1];
         arg0->f8 = *(f32 *) &t[2];
         fn_803A5810((s32)&arg0->f10);
-        fn_803A5824((void *) arg0, fn_803A326C((void *) arg2));
+        IzVu_SetRigidWeight((void *) arg0, IzVu_GetContextIndex((void *) arg2));
         arg0->f38 = -1;
         fn_803A580C(arg0);
-        fn_803A57F4(arg0);
+        IzVu_ClearTexCoord(arg0);
         arg0->f3C = *(f32 *) &t[4];
         arg0->f40 = *(f32 *) &t[5];
         arg0->f44 = *(f32 *) &t[6];
         arg0->f48 = *(f32 *) &t[7];
         arg0->f4C = t[3];
-        fn_803A5854(arg0);
+        IzVu_CountVertexStats(arg0);
     }
 }
 
-s32 fn_803A6C6C(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_803A6A6C(T803A5454_a *, s32, s32);
-    M2C_UNK fn_803A6B6C(T803A5454_a *, s32, s32);
+s32 IzVu_ProcPrimType4(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK IzVu_ProcPrimType4_Skinned(T803A5454_a *, s32, s32);
+    M2C_UNK IzVu_ProcPrimType4_Rigid(T803A5454_a *, s32, s32);
 
     if (arg0 == 0 || arg1 == 0 || arg3 == 0) {
         return 0;
     }
-    if (fn_803A52A4(&arg0->f0, arg2, arg3) == 0) {
+    if (IzVu_SetSkinMode(&arg0->f0, arg2, arg3) == 0) {
         return 0;
     }
     if (arg2 != 0) {
-        fn_803A6A6C(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType4_Skinned(&arg0->f4, arg1, arg3);
     } else {
-        fn_803A6B6C(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType4_Rigid(&arg0->f4, arg1, arg3);
     }
     return 1;
 }
 
-M2C_UNK fn_803A6D24(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType5_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
-    M2C_UNK fn_803A5454(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
+    M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
     void fn_803A580C();
-    void fn_803A57F4();
+    void IzVu_ClearTexCoord();
     u32 x;
     u32 t[12];
     u32 *p;
@@ -1846,18 +1846,18 @@ M2C_UNK fn_803A6D24(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f10 = *(f32 *) &t[0];
         arg0->f14 = *(f32 *) &t[1];
         arg0->f18 = *(f32 *) &t[2];
-        fn_803A5454(arg0, (T803A922C_arg0 *)(&t[8]), fn_803A5324(t[8]), fn_803A5770);
+        IzVu_ParseSkinWeights(arg0, (T803A922C_arg0 *)(&t[8]), IzVu_GetBoneIndex(t[8]), IzVu_Fixed23ToF32);
         arg0->f38 = -1;
         fn_803A580C(arg0);
-        fn_803A57F4(arg0);
+        IzVu_ClearTexCoord(arg0);
         arg0->f4C = t[3];
     }
 }
 
-M2C_UNK fn_803A6E0C(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType5_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
     void fn_803A580C();
-    void fn_803A57F4();
+    void IzVu_ClearTexCoord();
     u32 x;
     u32 t[8];
     u32 *p;
@@ -1877,38 +1877,38 @@ M2C_UNK fn_803A6E0C(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f10 = *(f32 *) &t[0];
         arg0->f14 = *(f32 *) &t[1];
         arg0->f18 = *(f32 *) &t[2];
-        fn_803A5824((void *) arg0, fn_803A326C((void *) arg2));
+        IzVu_SetRigidWeight((void *) arg0, IzVu_GetContextIndex((void *) arg2));
         arg0->f38 = -1;
         fn_803A580C(arg0);
-        fn_803A57F4(arg0);
+        IzVu_ClearTexCoord(arg0);
         arg0->f4C = t[3];
     }
 }
 
-s32 fn_803A6EF4(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_803A6D24(T803A5454_a *, s32, s32);
-    M2C_UNK fn_803A6E0C(T803A5454_a *, s32, s32);
+s32 IzVu_ProcPrimType5(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK IzVu_ProcPrimType5_Skinned(T803A5454_a *, s32, s32);
+    M2C_UNK IzVu_ProcPrimType5_Rigid(T803A5454_a *, s32, s32);
 
     if (arg0 == 0 || arg1 == 0 || arg3 == 0) {
         return 0;
     }
-    if (fn_803A52A4(&arg0->f0, arg2, arg3) == 0) {
+    if (IzVu_SetSkinMode(&arg0->f0, arg2, arg3) == 0) {
         return 0;
     }
     if (arg2 != 0) {
-        fn_803A6D24(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType5_Skinned(&arg0->f4, arg1, arg3);
     } else {
-        fn_803A6E0C(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType5_Rigid(&arg0->f4, arg1, arg3);
     }
     return 1;
 }
 
-M2C_UNK fn_803A6FAC(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType6_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
-    M2C_UNK fn_803A5454(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
+    M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
     void fn_803A5810();
     void fn_803A580C();
-    void fn_803A57F4();
+    void IzVu_ClearTexCoord();
     u32 x;
     u32 t[8];
     u32 *p;
@@ -1926,19 +1926,19 @@ M2C_UNK fn_803A6FAC(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f4 = *(f32 *) &t[1];
         arg0->f8 = *(f32 *) &t[2];
         fn_803A5810((s32)&arg0->f10);
-        fn_803A5454(arg0, (T803A922C_arg0 *)(&t[4]), fn_803A5324(t[4]), fn_803A5770);
+        IzVu_ParseSkinWeights(arg0, (T803A922C_arg0 *)(&t[4]), IzVu_GetBoneIndex(t[4]), IzVu_Fixed23ToF32);
         arg0->f38 = -1;
         fn_803A580C(arg0);
-        fn_803A57F4(arg0);
+        IzVu_ClearTexCoord(arg0);
         arg0->f4C = t[3];
     }
 }
 
-M2C_UNK fn_803A7084(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType6_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
     void fn_803A5810();
     void fn_803A580C();
-    void fn_803A57F4();
+    void IzVu_ClearTexCoord();
     u32 x;
     u32 t[4];
     u32 *p;
@@ -1956,28 +1956,28 @@ M2C_UNK fn_803A7084(T803A5454_a *arg0, s32 arg1, s32 arg2) {
         arg0->f4 = *(f32 *) &t[1];
         arg0->f8 = *(f32 *) &t[2];
         fn_803A5810((s32)&arg0->f10);
-        fn_803A5824((void *) arg0, fn_803A326C((void *) arg2));
+        IzVu_SetRigidWeight((void *) arg0, IzVu_GetContextIndex((void *) arg2));
         arg0->f38 = -1;
         fn_803A580C(arg0);
-        fn_803A57F4(arg0);
+        IzVu_ClearTexCoord(arg0);
         arg0->f4C = t[3];
     }
 }
 
-s32 fn_803A715C(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_803A6FAC(T803A5454_a *, s32, s32);
-    M2C_UNK fn_803A7084(T803A5454_a *, s32, s32);
+s32 IzVu_ProcPrimType6(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK IzVu_ProcPrimType6_Skinned(T803A5454_a *, s32, s32);
+    M2C_UNK IzVu_ProcPrimType6_Rigid(T803A5454_a *, s32, s32);
 
     if (arg0 == 0 || arg1 == 0 || arg3 == 0) {
         return 0;
     }
-    if (fn_803A52A4(&arg0->f0, arg2, arg3) == 0) {
+    if (IzVu_SetSkinMode(&arg0->f0, arg2, arg3) == 0) {
         return 0;
     }
     if (arg2 != 0) {
-        fn_803A6FAC(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType6_Skinned(&arg0->f4, arg1, arg3);
     } else {
-        fn_803A7084(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType6_Rigid(&arg0->f4, arg1, arg3);
     }
     return 1;
 }
@@ -1988,9 +1988,9 @@ s32 fn_803A715C(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 #pragma opt_strength_reduction off
 
-void fn_803A7214(T803A5454_a *arg0, const T_fn_803A73D0_p *arg1, T_fn_803A7214_arg2 *arg2) {
+void IzVu_ProcPrimType7_Vertex(T803A5454_a *arg0, const T_fn_803A73D0_p *arg1, T_fn_803A7214_arg2 *arg2) {
 void fn_803A580C();
-f32 fn_803A58AC();
+f32 IzVu_Fixed12ToF32();
 f32 uv[4];
 u32 count;
 s32 offset;
@@ -2007,11 +2007,11 @@ c=(f32)arg1->f18/32768.0f;
 color=((arg1->f30&255)|((arg1->f34&255)<<8))|((arg1->f3C<<24)|((arg1->f38&255)<<16));
 arg0->f0=x; arg0->f4=y; arg0->f8=z;
 arg0->f10=a.value;arg0->f38=color;arg0->f18=c;arg0->f14=b;
-fn_803A580C(arg0);fn_803A57F4((void*)arg0);
-uv[0]=fn_803A58AC(arg1->f40,1);
-uv[1]=fn_803A58AC(arg1->f44,1);
-uv[2]=fn_803A58AC(arg1->f50,1);
-uv[3]=fn_803A58AC(arg1->f54,1);
+fn_803A580C(arg0);IzVu_ClearTexCoord((void*)arg0);
+uv[0]=IzVu_Fixed12ToF32(arg1->f40,1);
+uv[1]=IzVu_Fixed12ToF32(arg1->f44,1);
+uv[2]=IzVu_Fixed12ToF32(arg1->f50,1);
+uv[3]=IzVu_Fixed12ToF32(arg1->f54,1);
 count=0;offset=0;
 for(i=0;i<arg2->f34;i++){
 if(fn_803A351C((void*)arg2,i)){
@@ -2019,15 +2019,15 @@ arg0->uv[i][0]=uv[offset];
 arg0->uv[i][1]=uv[offset+1];
 count++;offset+=2;if(count>=2)break;
 }}
-arg0->f4C=arg1->fC;fn_803A5854((void*)arg0);
+arg0->f4C=arg1->fC;IzVu_CountVertexStats((void*)arg0);
 }}
 
 /* ---- merged from text_803A73D0.c ---- */
 
-M2C_UNK fn_803A73D0(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType7_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
-    void fn_803A7214();
-    M2C_UNK fn_803A5454(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
+    void IzVu_ProcPrimType7_Vertex();
+    M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
     u32 x;
     u32 t[24];
     u32 *p;
@@ -2041,15 +2041,15 @@ M2C_UNK fn_803A73D0(T803A5454_a *arg0, s32 arg1, s32 arg2) {
             *p = __lwbrx(&x, 0);
             p++;
         }
-        fn_803A7214(arg0, t, arg2);
-        fn_803A5454(arg0, (T803A922C_arg0 *)(&t[8]), fn_803A5324(t[8]), fn_803A5770);
+        IzVu_ProcPrimType7_Vertex(arg0, t, arg2);
+        IzVu_ParseSkinWeights(arg0, (T803A922C_arg0 *)(&t[8]), IzVu_GetBoneIndex(t[8]), IzVu_Fixed23ToF32);
     }
 }
 #pragma pop
 
-M2C_UNK fn_803A7484(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType7_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
-    void fn_803A7214();
+    void IzVu_ProcPrimType7_Vertex();
     u32 x;
     u32 t[24];
     u32 *p;
@@ -2063,36 +2063,36 @@ M2C_UNK fn_803A7484(T803A5454_a *arg0, s32 arg1, s32 arg2) {
             *p = __lwbrx(&x, 0);
             p++;
         }
-        fn_803A7214(arg0, t, arg2);
-        fn_803A5824((void *) arg0, fn_803A57EC(t[3]));
+        IzVu_ProcPrimType7_Vertex(arg0, t, arg2);
+        IzVu_SetRigidWeight((void *) arg0, IzVu_GetRigidBoneIndex(t[3]));
     }
 }
 
-s32 fn_803A752C(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_803A73D0(T803A5454_a *, s32, s32);
-    M2C_UNK fn_803A7484(T803A5454_a *, s32, s32);
+s32 IzVu_ProcPrimType7(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK IzVu_ProcPrimType7_Skinned(T803A5454_a *, s32, s32);
+    M2C_UNK IzVu_ProcPrimType7_Rigid(T803A5454_a *, s32, s32);
 
     if (arg0 == 0 || arg1 == 0 || arg3 == 0) {
         return 0;
     }
-    if (fn_803A52A4(&arg0->f0, arg2, arg3) == 0) {
+    if (IzVu_SetSkinMode(&arg0->f0, arg2, arg3) == 0) {
         return 0;
     }
     if (arg2 != 0) {
-        fn_803A73D0(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType7_Skinned(&arg0->f4, arg1, arg3);
     } else {
-        fn_803A7484(&arg0->f4, arg1, arg3);
+        IzVu_ProcPrimType7_Rigid(&arg0->f4, arg1, arg3);
     }
     return 1;
 }
 
 /* ---- merged from text_803A75E4.c ---- */
 
-M2C_UNK fn_803A75E4(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+M2C_UNK IzVu_ProcPrimType13_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
     void IzStdMemcpy();
-    void fn_803A57F4();
-    void fn_803A5854();
-    f32 fn_803A58AC();
+    void IzVu_ClearTexCoord();
+    void IzVu_CountVertexStats();
+    f32 IzVu_Fixed12ToF32();
     u32 x;
     u32 t[24];
     u32 *p;
@@ -2115,31 +2115,31 @@ M2C_UNK fn_803A75E4(T803A5454_a *arg0, s32 arg1, s32 arg2) {
             arg0->f14 = (f32) (s32) t[5] / 32768.0f;
             arg0->f18 = (f32) (s32) t[6] / 32768.0f;
         }
-        fn_803A5824((void *) arg0, fn_803A326C((void *) arg2));
+        IzVu_SetRigidWeight((void *) arg0, IzVu_GetContextIndex((void *) arg2));
         arg0->f38 = ((t[8] & 0xFF) | ((t[9] & 0xFF) << 8)) | ((t[11] << 24) | ((t[10] & 0xFF) << 16));
-        fn_803A57F4(arg0);
-        arg0->f3C = fn_803A58AC(t[20], 1);
-        arg0->f40 = fn_803A58AC(t[21], 1);
+        IzVu_ClearTexCoord(arg0);
+        arg0->f3C = IzVu_Fixed12ToF32(t[20], 1);
+        arg0->f40 = IzVu_Fixed12ToF32(t[21], 1);
         arg0->f4C = t[3];
-        fn_803A5854(arg0);
+        IzVu_CountVertexStats(arg0);
     }
 }
 
 /* ---- merged from text_803A7760.c ---- */
 
-s32 fn_803A7760(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_803A75E4(T803A5454_a *, s32, s32);
+s32 IzVu_ProcPrimType13(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK IzVu_ProcPrimType13_Rigid(T803A5454_a *, s32, s32);
 
     if (arg0 == 0 || arg1 == 0 || arg3 == 0) {
         return 0;
     }
-    if (fn_803A52A4(&arg0->f0, arg2, arg3) == 0) {
+    if (IzVu_SetSkinMode(&arg0->f0, arg2, arg3) == 0) {
         return 0;
     }
     if (arg2 != 0) {
         return 0;
     }
-    fn_803A75E4(&arg0->f4, arg1, arg3);
+    IzVu_ProcPrimType13_Rigid(&arg0->f4, arg1, arg3);
     return 1;
 }
 
@@ -2156,24 +2156,24 @@ for(i=0;i<3;i++,tags++,data+=0x10){
 raw=*tags;
 switch(__lwbrx(&raw,0)){
 case 0:break;
-case 1:fn_803A3230(&arg0->f2C,(u16*)data);break;
-case 2:if(!((s32 (*)(void*,void*))fn_803A3450)(arg0,data))return 0;break;
-case 3:if(!((s32 (*)(void*,void*))fn_803A41E8)(arg0,data))return 0;break;
-case 4:if(!((s32 (*)(void*,void*))fn_803A41F4)(arg0,data))return 0;break;
-case 5:if(!((s32 (*)(void*,void*))fn_803A4200)(arg0,data))return 0;break;
-case 6:if(!((s32 (*)(void*,void*))fn_803A420C)(arg0,data))return 0;break;
-case 7:if(!((s32 (*)(void*,void*))fn_803A4218)(arg0,data))return 0;break;
-case 8:if(!((s32 (*)(void*,void*))fn_803A43C4)(arg0,data))return 0;break;
-case 9:if(!((s32 (*)(void*,void*))fn_803A43D0)(arg0,data))return 0;break;
-case 10:if(!((s32 (*)(void*,void*))fn_803A43DC)(arg0,data))return 0;break;
-case 11:if(!((s32 (*)(void*,void*))fn_803A43E8)(arg0,data))return 0;break;
-case 12:if(!((s32 (*)(void*,void*))fn_803A43F4)(arg0,data))return 0;break;
-case 13:if(!((s32 (*)(void*,void*))fn_803A4400)(arg0,data))return 0;break;
-case 14:if(!((s32 (*)(void*,void*))fn_803A440C)(arg0,data))return 0;break;
-case 15:if(!((s32 (*)(void*,void*))fn_803A4418)(arg0,data))return 0;break;
-case 16:if(!((s32 (*)(void*,void*))fn_803A4424)(arg0,data))return 0;break;
-case 17:if(!((s32 (*)(void*,void*))fn_803A4B68)(arg0,data))return 0;break;
-case 18:if(!((s32 (*)(void*,void*))fn_803A4B74)(arg0,data))return 0;break;
+case 1:IzVu_RegCmd01(&arg0->f2C,(u16*)data);break;
+case 2:if(!((s32 (*)(void*,void*))IzVu_RegCmd02)(arg0,data))return 0;break;
+case 3:if(!((s32 (*)(void*,void*))IzVu_RegCmd03)(arg0,data))return 0;break;
+case 4:if(!((s32 (*)(void*,void*))IzVu_RegCmd04)(arg0,data))return 0;break;
+case 5:if(!((s32 (*)(void*,void*))IzVu_RegCmd05)(arg0,data))return 0;break;
+case 6:if(!((s32 (*)(void*,void*))IzVu_RegCmd06)(arg0,data))return 0;break;
+case 7:if(!((s32 (*)(void*,void*))IzVu_RegCmd07)(arg0,data))return 0;break;
+case 8:if(!((s32 (*)(void*,void*))IzVu_RegCmd08)(arg0,data))return 0;break;
+case 9:if(!((s32 (*)(void*,void*))IzVu_RegCmd09)(arg0,data))return 0;break;
+case 10:if(!((s32 (*)(void*,void*))IzVu_RegCmd10)(arg0,data))return 0;break;
+case 11:if(!((s32 (*)(void*,void*))IzVu_RegCmd11)(arg0,data))return 0;break;
+case 12:if(!((s32 (*)(void*,void*))IzVu_RegCmd12)(arg0,data))return 0;break;
+case 13:if(!((s32 (*)(void*,void*))IzVu_RegCmd13)(arg0,data))return 0;break;
+case 14:if(!((s32 (*)(void*,void*))IzVu_RegCmd14)(arg0,data))return 0;break;
+case 15:if(!((s32 (*)(void*,void*))IzVu_RegCmd15)(arg0,data))return 0;break;
+case 16:if(!((s32 (*)(void*,void*))IzVu_RegCmd16)(arg0,data))return 0;break;
+case 17:if(!((s32 (*)(void*,void*))IzVu_RegCmd17)(arg0,data))return 0;break;
+case 18:if(!((s32 (*)(void*,void*))IzVu_RegCmd18)(arg0,data))return 0;break;
 default:return 0;
 }
 }
@@ -2248,17 +2248,17 @@ void IzVu_ResetPrimState(S803A7A7C_ext *arg0) {
 s32 IzVu_SetupPrimType(S803A31D4 *arg0,s32 arg1,s32 arg2) { u32 type;
  if(!arg0) return 0;
  arg0->f24=arg1;arg0->f28=arg2;arg0->f2C.f18=0;
-switch((u32)arg2) {case 11: {arg0->f64[0].fC=1;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f1CC=fn_803A69B4;arg0->f1D0=12;arg0->f1D4=16;break;}
-case 10: case 12: {arg0->f64[0].fC=0;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f1CC=fn_803A6004;arg0->f1D0=16;arg0->f1D4=20;break;}
-case 13: {arg0->f64[0].fC=0;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f1CC=fn_803A7760;arg0->f1D0=24;arg0->f1D4=24;break;}
+switch((u32)arg2) {case 11: {arg0->f64[0].fC=1;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f1CC=IzVu_ProcPrimType11;arg0->f1D0=12;arg0->f1D4=16;break;}
+case 10: case 12: {arg0->f64[0].fC=0;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f1CC=IzVu_ProcPrimType10;arg0->f1D0=16;arg0->f1D4=20;break;}
+case 13: {arg0->f64[0].fC=0;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f1CC=IzVu_ProcPrimType13;arg0->f1D0=24;arg0->f1D4=24;break;}
 default: {type=((u32)arg1>>24)&15;
-switch(type) {case 0: case 1: {arg0->f64[0].fC=0;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f1CC=fn_803A5C04;arg0->f1D0=16;arg0->f1D4=20;break;}
-case 2: {arg0->f64[0].fC=0;arg0->f64[0].f10=0;arg0->f64[0].f14=1;arg0->f1CC=fn_803A62DC;arg0->f1D0=12;arg0->f1D4=16;break;}
-case 3: {arg0->f64[0].fC=1;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f1CC=fn_803A667C;arg0->f1D0=12;arg0->f1D4=16;break;}
-case 4: {arg0->f64[0].fC=1;arg0->f64[0].f10=0;arg0->f64[0].f14=1;arg0->f1CC=fn_803A6C6C;arg0->f1D0=8;arg0->f1D4=12;break;}
-case 5: {arg0->f64[0].fC=0;arg0->f64[0].f10=1;arg0->f64[0].f14=1;arg0->f1CC=fn_803A6EF4;arg0->f1D0=8;arg0->f1D4=12;break;}
-case 6: {arg0->f64[0].fC=1;arg0->f64[0].f10=1;arg0->f64[0].f14=1;arg0->f1CC=fn_803A715C;arg0->f1D0=4;arg0->f1D4=8;break;}
-case 7: {arg0->f2C.f18=1;arg0->f64[0].fC=0;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f64[1].fC=0;arg0->f64[1].f10=0;arg0->f64[1].f14=0;arg0->f1CC=fn_803A752C;arg0->f1D0=24;arg0->f1D4=24;break;} default: return 0;
+switch(type) {case 0: case 1: {arg0->f64[0].fC=0;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f1CC=IzVu_ProcPrimType01;arg0->f1D0=16;arg0->f1D4=20;break;}
+case 2: {arg0->f64[0].fC=0;arg0->f64[0].f10=0;arg0->f64[0].f14=1;arg0->f1CC=IzVu_ProcPrimType2;arg0->f1D0=12;arg0->f1D4=16;break;}
+case 3: {arg0->f64[0].fC=1;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f1CC=IzVu_ProcPrimType3;arg0->f1D0=12;arg0->f1D4=16;break;}
+case 4: {arg0->f64[0].fC=1;arg0->f64[0].f10=0;arg0->f64[0].f14=1;arg0->f1CC=IzVu_ProcPrimType4;arg0->f1D0=8;arg0->f1D4=12;break;}
+case 5: {arg0->f64[0].fC=0;arg0->f64[0].f10=1;arg0->f64[0].f14=1;arg0->f1CC=IzVu_ProcPrimType5;arg0->f1D0=8;arg0->f1D4=12;break;}
+case 6: {arg0->f64[0].fC=1;arg0->f64[0].f10=1;arg0->f64[0].f14=1;arg0->f1CC=IzVu_ProcPrimType6;arg0->f1D0=4;arg0->f1D4=8;break;}
+case 7: {arg0->f2C.f18=1;arg0->f64[0].fC=0;arg0->f64[0].f10=0;arg0->f64[0].f14=0;arg0->f64[1].fC=0;arg0->f64[1].f10=0;arg0->f64[1].f14=0;arg0->f1CC=IzVu_ProcPrimType7;arg0->f1D0=24;arg0->f1D4=24;break;} default: return 0;
 }
 }} return 1;}
 
@@ -2307,8 +2307,8 @@ checked_command: if(!valid) break;
   if(kind==8) goto do8;
   goto tail;
 do2: IzVu_ProcessRegs(arg0,(T803A780C_blk *)p,cmd); goto tail;
-do8: if(!fn_803A5154(arg0,(s32)p,cmd,0)) return; goto tail;
-do910: if(!fn_803A5154(arg0,(s32)p,cmd,1)) return;
+do8: if(!IzVu_ProcessVertex(arg0,(s32)p,cmd,0)) return; goto tail;
+do910: if(!IzVu_ProcessVertex(arg0,(s32)p,cmd,1)) return;
 tail:
   if(!done && index<0x1000) again=1; else again=0;
  } while(again);
@@ -2489,7 +2489,7 @@ if((u32)(p2-st->data)<st->size) {st->current=p2;more=1;}else more=0;
 }
 
 /* ---- merged from text_803A87C8.c ---- */
-/* the parameter types of fn_803A966C (defined at the end of the file), for its callers below */
+/* the parameter types of IzVuPkt_InitVertex (defined at the end of the file), for its callers below */
 typedef struct LightSrc803A966C { f32 pos[3]; s32 id; s32 color[3]; } LightSrc803A966C;
 typedef struct Light803A966C { f32 pos[3]; f32 unk0C; f32 color[3]; u8 unk1C[0x38 - 0x1C]; s32 flag; u8 unk3C[0x4C - 0x3C]; s32 id; } Light803A966C;
 /* LightSlot803A94F8: one 0x54-byte slot of S803A8E50.f4 (f0 = 1 for a light, 0 for the other kind) */
@@ -2513,7 +2513,7 @@ void IzDma_ExecuteChain(void *arg0,void *arg1){
  }while(StreamNext87C8(&state));
 }
 
-s32 fn_803A8CBC(S803A8CBC *arg0) {
+s32 IzVuPkt_GetVertexFlags(S803A8CBC *arg0) {
     s32 var_r0;
 
     var_r0 = 0x9000;
@@ -2523,7 +2523,7 @@ s32 fn_803A8CBC(S803A8CBC *arg0) {
     return var_r0;
 }
 
-void *fn_803A8CD8(S803A8CD8 *arg0, const T_fn_803A8D24_arg1 *arg1) {
+void *IzVuPkt_ReadHeader(S803A8CD8 *arg0, const T_fn_803A8D24_arg1 *arg1) {
 u16 spA; u16 sp8;
 u32 b;
 spA=arg1->f0;
@@ -2535,30 +2535,30 @@ arg0->f2=__lhbrx(&sp8,0);
 return arg0;
 }
 
-s32 fn_803A8D24(S803A8E50 *arg0, void *arg1) {
-    s32 fn_803A8E50(S803A8E50 *, T_fn_803A8EA8_arg1 *);
-    s32 fn_803A8EA8(S803A8E50 *, T_fn_803A8EA8_arg1 *);
+s32 IzVuPkt_Parse(S803A8E50 *arg0, void *arg1) {
+    s32 IzVuPkt_ParseFirst(S803A8E50 *, T_fn_803A8EA8_arg1 *);
+    s32 IzVuPkt_ParseNext(S803A8E50 *, T_fn_803A8EA8_arg1 *);
     u8 sp8[0x10];
     u16 *hdr;
 
     if (arg1 == NULL) {
         return 0;
     }
-    hdr = fn_803A8CD8((S803A8CD8 *)sp8, arg1);
+    hdr = IzVuPkt_ReadHeader((S803A8CD8 *)sp8, arg1);
     if (!(hdr[0] & 0xFFF) || hdr[1] == 0) {
         return 0;
     }
-    if (fn_803A8E50(arg0, (T_fn_803A8EA8_arg1 *)hdr) == 0) {
+    if (IzVuPkt_ParseFirst(arg0, (T_fn_803A8EA8_arg1 *)hdr) == 0) {
         return 0;
     }
     arg1 = (u8 *)arg1 + (hdr[1] * 0x10 + 0x10);
-    hdr = fn_803A8CD8((S803A8CD8 *)sp8, arg1);
+    hdr = IzVuPkt_ReadHeader((S803A8CD8 *)sp8, arg1);
     while ((hdr[0] & 0xFFF) && hdr[1] != 0) {
-        if (fn_803A8EA8(arg0, (T_fn_803A8EA8_arg1 *)hdr) == 0) {
+        if (IzVuPkt_ParseNext(arg0, (T_fn_803A8EA8_arg1 *)hdr) == 0) {
             return 0;
         }
         arg1 = (u8 *)arg1 + (hdr[1] * 0x10 + 0x10);
-        hdr = fn_803A8CD8((S803A8CD8 *)sp8, arg1);
+        hdr = IzVuPkt_ReadHeader((S803A8CD8 *)sp8, arg1);
     }
     if ((hdr[0] & 0xFFF) || hdr[1] != 0) {
         return 0;
@@ -2566,33 +2566,33 @@ s32 fn_803A8D24(S803A8E50 *arg0, void *arg1) {
     return 1;
 }
 
-s32 fn_803A922C(T803A922C_arg0 *, s32 *, s32 *, s32 *);
+s32 IzVuPkt_FetchVertex(T803A922C_arg0 *, s32 *, s32 *, s32 *);
 
-s32 fn_803A8E50(S803A8E50 *arg0, T_fn_803A8EA8_arg1 *arg1);
+s32 IzVuPkt_ParseFirst(S803A8E50 *arg0, T_fn_803A8EA8_arg1 *arg1);
 
-s32 fn_803A8E50(S803A8E50 *arg0,T_fn_803A8EA8_arg1 *arg1) {
-    s32 fn_803A8EB0(S803A8E50 *, T_fn_803A8EA8_arg1 *, s32);
-    s32 fn_803A902C(S803A8E50 *, T_fn_803A8EA8_arg1 *);
-    if (fn_803A902C(arg0, arg1) != 0) {
-        return fn_803A8EB0(arg0, arg1, 1);
+s32 IzVuPkt_ParseFirst(S803A8E50 *arg0,T_fn_803A8EA8_arg1 *arg1) {
+    s32 IzVuPkt_ParseVerts(S803A8E50 *, T_fn_803A8EA8_arg1 *, s32);
+    s32 IzVuPkt_StartStrip(S803A8E50 *, T_fn_803A8EA8_arg1 *);
+    if (IzVuPkt_StartStrip(arg0, arg1) != 0) {
+        return IzVuPkt_ParseVerts(arg0, arg1, 1);
     }
     return 0;
 }
 
-s32 fn_803A8EA8(S803A8E50 *arg0, T_fn_803A8EA8_arg1 *arg1);
+s32 IzVuPkt_ParseNext(S803A8E50 *arg0, T_fn_803A8EA8_arg1 *arg1);
 
-s32 fn_803A8EA8(S803A8E50 *arg0,T_fn_803A8EA8_arg1 *arg1) {
-    M2C_UNK fn_803A8EB0(S803A8E50 *, T_fn_803A8EA8_arg1 *, M2C_UNK);
+s32 IzVuPkt_ParseNext(S803A8E50 *arg0,T_fn_803A8EA8_arg1 *arg1) {
+    M2C_UNK IzVuPkt_ParseVerts(S803A8E50 *, T_fn_803A8EA8_arg1 *, M2C_UNK);
 
-    return fn_803A8EB0(arg0, arg1, 0);
+    return IzVuPkt_ParseVerts(arg0, arg1, 0);
 }
 
-s32 fn_803A8EB0(S803A8E50 *arg0, T_fn_803A8EA8_arg1 *arg1, s32 arg2);
+s32 IzVuPkt_ParseVerts(S803A8E50 *arg0, T_fn_803A8EA8_arg1 *arg1, s32 arg2);
 
-s32 fn_803A8EB0(S803A8E50 *arg0, T_fn_803A8EA8_arg1 *arg1, s32 arg2) {
-    s32 fn_803A922C(T803A922C_arg0 *, s32 *, s32 *, s32 *);
-    s32 fn_803A942C(S803A8E50 *, s32);
-    s32 fn_803A9124(S803A8E50 *, s32);
+s32 IzVuPkt_ParseVerts(S803A8E50 *arg0, T_fn_803A8EA8_arg1 *arg1, s32 arg2) {
+    s32 IzVuPkt_FetchVertex(T803A922C_arg0 *, s32 *, s32 *, s32 *);
+    s32 IzVuPkt_AddVertex(S803A8E50 *, s32);
+    s32 IzVuPkt_RestartStrip(S803A8E50 *, s32);
     s32 z, y, x;
     s32 c;
     volatile s32 a, b, d; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
@@ -2612,12 +2612,12 @@ s32 fn_803A8EB0(S803A8E50 *arg0, T_fn_803A8EA8_arg1 *arg1, s32 arg2) {
     b = y;
     d = z;
     for (; c > 0; c--) {
-        if (fn_803A922C(p, (s32 *)&a, (s32 *)&b, (s32 *)&d) == 0) {
+        if (IzVuPkt_FetchVertex(p, (s32 *)&a, (s32 *)&b, (s32 *)&d) == 0) {
             return 0;
         }
     }
     for (c = (arg1->f0 & 0xFFF) - arg2; c > 0; c--) {
-        if (fn_803A922C(p, (s32 *)&a, (s32 *)&b, (s32 *)&d) == 0) {
+        if (IzVuPkt_FetchVertex(p, (s32 *)&a, (s32 *)&b, (s32 *)&d) == 0) {
             return 0;
         }
         n = (s32)arg0->f10;
@@ -2625,12 +2625,12 @@ s32 fn_803A8EB0(S803A8E50 *arg0, T_fn_803A8EA8_arg1 *arg1, s32 arg2) {
             arg0->f20 = 1;
         }
         if (arg0->f20 == 0) {
-            if (fn_803A942C(arg0, (s32)buf) == 0) {
+            if (IzVuPkt_AddVertex(arg0, (s32)buf) == 0) {
                 return 0;
             }
         } else {
             arg0->f20 = 0;
-            if (fn_803A9124(arg0, (s32)buf) != 1) {
+            if (IzVuPkt_RestartStrip(arg0, (s32)buf) != 1) {
                 return 0;
             }
         }
@@ -2638,12 +2638,12 @@ s32 fn_803A8EB0(S803A8E50 *arg0, T_fn_803A8EA8_arg1 *arg1, s32 arg2) {
     return 1;
 }
 
-s32 fn_803A942C(S803A8E50 *arg0, s32 arg1);
+s32 IzVuPkt_AddVertex(S803A8E50 *arg0, s32 arg1);
 #pragma push
 #pragma scheduling 603 /* kept (removing it changes the object): instruction scheduling setting for this code; no C form reproduces it */
-s32 fn_803A902C(S803A8E50 *arg0, T_fn_803A8EA8_arg1 *arg1);
+s32 IzVuPkt_StartStrip(S803A8E50 *arg0, T_fn_803A8EA8_arg1 *arg1);
 
-s32 fn_803A902C(S803A8E50 *arg0,T_fn_803A8EA8_arg1 *arg1) {
+s32 IzVuPkt_StartStrip(S803A8E50 *arg0,T_fn_803A8EA8_arg1 *arg1) {
     struct {
         u8 pad[0xC];
         s32 unkC;
@@ -2670,10 +2670,10 @@ s32 fn_803A902C(S803A8E50 *arg0,T_fn_803A8EA8_arg1 *arg1) {
     sp10 = x;
     spC = y;
     sp8 = z;
-    if (fn_803A922C(info, (s32 *)&sp10, &spC, (s32 *)&sp8) == 0) {
+    if (IzVuPkt_FetchVertex(info, (s32 *)&sp10, &spC, (s32 *)&sp8) == 0) {
         return 0;
     }
-    if (fn_803A942C(arg0, (s32)info) == 0) {
+    if (IzVuPkt_AddVertex(arg0, (s32)info) == 0) {
         return 0;
     }
     flags = sp18.unkC;
@@ -2689,10 +2689,10 @@ s32 fn_803A902C(S803A8E50 *arg0,T_fn_803A8EA8_arg1 *arg1) {
 
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-s32 fn_803A9124(S803A8E50 *arg0,s32 arg1);
+s32 IzVuPkt_RestartStrip(S803A8E50 *arg0,s32 arg1);
 
-s32 fn_803A9124(S803A8E50 *arg0,s32 arg1) {
- s32 fn_803A942C(S803A8E50 *,s32);
+s32 IzVuPkt_RestartStrip(S803A8E50 *arg0,s32 arg1) {
+ s32 IzVuPkt_AddVertex(S803A8E50 *,s32);
  u32 oldCount=(s32)arg0->f10;
  s32 oldSize=arg0->f8;
  if(oldCount&1) {
@@ -2705,13 +2705,13 @@ s32 fn_803A9124(S803A8E50 *arg0,s32 arg1) {
  arg0->fC[arg0->f10+1]=arg0->f8;
  arg0->f10+=2;
  }
- if(!fn_803A942C(arg0,arg1)) {
+ if(!IzVuPkt_AddVertex(arg0,arg1)) {
  arg0->f8=oldSize;arg0->f10=oldCount;return 0;
  }
  return 1;
 }
 
-s32 fn_803A922C(T803A922C_arg0 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+s32 IzVuPkt_FetchVertex(T803A922C_arg0 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     f32 a,b,c;
     s32 d,e,f,g,h;
     s32 *out;
@@ -2748,33 +2748,33 @@ s32 fn_803A922C(T803A922C_arg0 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
 
 #pragma pop
 
-s32 fn_803A942C(S803A8E50 *arg0, s32 arg1) {
-    s32 fn_803A94F8(S803A8E50 *, s32, s32, s32);
+s32 IzVuPkt_AddVertex(S803A8E50 *arg0, s32 arg1) {
+    s32 IzVuPkt_StoreVertex(S803A8E50 *, s32, s32, s32);
     u32 type;
 
     if (arg0 == NULL || arg1 == 0 || arg0->f8 < 0 || (s32)arg0->f10 < 0) {
         return 0;
     }
-    if (fn_803A3000(arg0->f8, arg0->f10) == 0) {
+    if (IzVu_IsValidCounts(arg0->f8, arg0->f10) == 0) {
         return 0;
     }
-    type = fn_803A8CBC((void *) arg1);
+    type = IzVuPkt_GetVertexFlags((void *) arg1);
     switch (type & 0xF) {
     case 8:
-        return fn_803A94F8(arg0, arg1, type, 0);
+        return IzVuPkt_StoreVertex(arg0, arg1, type, 0);
     case 9:
     case 10:
-        return fn_803A94F8(arg0, arg1, type, 1);
+        return IzVuPkt_StoreVertex(arg0, arg1, type, 1);
     default:
         return 0;
     }
 }
 #pragma pop
-s32 fn_803A94F8(S803A8E50 *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 IzVuPkt_StoreVertex(S803A8E50 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_803A94F8(S803A8E50 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_803A9610(Light803A966C *, s32);
-    void fn_803A95B0(void *, T_fn_803A9610_arg1 *);
+s32 IzVuPkt_StoreVertex(S803A8E50 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void IzVuPkt_StoreSkinned(Light803A966C *, s32);
+    void IzVuPkt_StoreRigid(void *, T_fn_803A9610_arg1 *);
     LightSlot803A94F8 *temp;
 
     if ((arg0 == NULL) || (arg1 == 0)) {
@@ -2783,9 +2783,9 @@ s32 fn_803A94F8(S803A8E50 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp = &arg0->f4[arg0->f8];
     temp->f0 = arg3;
     if (arg3 != 0) {
-        fn_803A9610(&temp->f4, arg1);
+        IzVuPkt_StoreSkinned(&temp->f4, arg1);
     } else {
-        fn_803A95B0(&temp->f4, (void *)arg1);
+        IzVuPkt_StoreRigid(&temp->f4, (void *)arg1);
     }
     arg0->fC[arg0->f10] = arg0->f8;
     arg0->f1C_s[arg0->f10] = arg2;
@@ -2794,33 +2794,33 @@ s32 fn_803A94F8(S803A8E50 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-void fn_803A95B0(void *arg0, T_fn_803A9610_arg1 *arg1);
+void IzVuPkt_StoreRigid(void *arg0, T_fn_803A9610_arg1 *arg1);
 
-void fn_803A95B0(void *arg0, T_fn_803A9610_arg1 *arg1) {
-    void fn_803A966C(Light803A966C *, const LightSrc803A966C *);
+void IzVuPkt_StoreRigid(void *arg0, T_fn_803A9610_arg1 *arg1) {
+    void IzVuPkt_InitVertex(Light803A966C *, const LightSrc803A966C *);
     if ((arg0 != NULL) && (arg1 != NULL)) {
-        fn_803A966C((Light803A966C *)arg0, (const LightSrc803A966C *)arg1);
-        fn_803A5824(arg0, fn_803A57EC(arg1->fC));
+        IzVuPkt_InitVertex((Light803A966C *)arg0, (const LightSrc803A966C *)arg1);
+        IzVu_SetRigidWeight(arg0, IzVu_GetRigidBoneIndex(arg1->fC));
     }
 }
 
-void fn_803A9610(Light803A966C *arg0, s32 arg1);
+void IzVuPkt_StoreSkinned(Light803A966C *arg0, s32 arg1);
 
-void fn_803A9610(Light803A966C *arg0, s32 arg1) {
-    void fn_803A966C(Light803A966C *, const LightSrc803A966C *);
-    s32 fn_803A5594(T803A5454_a *, T803A922C_arg0 *, f32 (*)(s32));
+void IzVuPkt_StoreSkinned(Light803A966C *arg0, s32 arg1) {
+    void IzVuPkt_InitVertex(Light803A966C *, const LightSrc803A966C *);
+    s32 IzVuPkt_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, f32 (*)(s32));
     if ((arg0 != 0) && (arg1 != 0)) {
-        fn_803A966C(arg0, (const LightSrc803A966C *)arg1);
-        fn_803A5594((T803A5454_a *)arg0, (T803A922C_arg0 *)(arg1 + 0x20), fn_803A57D8);
+        IzVuPkt_InitVertex(arg0, (const LightSrc803A966C *)arg1);
+        IzVuPkt_ParseSkinWeights((T803A5454_a *)arg0, (T803A922C_arg0 *)(arg1 + 0x20), IzVu_BitsToF32);
     }
 }
 
 /* ---- merged from text_803A966C.c ---- */
 
-void fn_803A966C(Light803A966C *d, const LightSrc803A966C *s)
+void IzVuPkt_InitVertex(Light803A966C *d, const LightSrc803A966C *s)
 {
     void fn_803A580C();
-    void fn_803A57F4();
+    void IzVu_ClearTexCoord();
     s32 i;
 
     if (d && s) {
@@ -2828,7 +2828,7 @@ void fn_803A966C(Light803A966C *d, const LightSrc803A966C *s)
         for (i = 0; i < 3; i++) d->color[i] = s->color[i] / 32768.0f;
         d->flag = -1;
         fn_803A580C(d);
-        fn_803A57F4(d);
+        IzVu_ClearTexCoord(d);
         d->id = s->id;
     }
 }
@@ -2839,7 +2839,7 @@ u8 IzBase_vtbl[];
 #pragma force_active on
 /* tentative definitions (mwcc emits them in reverse order); lbl_80570C2C is read as a const object */
 __declspec(section ".sdata") const s32 lbl_80570C2C;  /* 0x80570C2C */
-s32 lbl_80570C28;  /* 0x80570C28 */
+s32 gIzVuVertexStats;  /* 0x80570C28 */
 
 const u32 lbl_803DB968[4] = {
     1, 0, 1, 0

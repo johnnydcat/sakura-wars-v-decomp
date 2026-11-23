@@ -1,6 +1,6 @@
 /* Functions from 0x80057B30 to 0x800582EC, a part of text_80057188.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* AbkAction253: vtable AbkAction253_vtbl (auto/text_80057B30.c); ctor/dtor AbkAction253_ctor; alloc size 0x48 */
 #define Obj803E6B78_MEMBERS \
@@ -50,7 +50,7 @@ struct Obj803E6B78_f28_f30 { Obj803E6B78_f28_f30_MEMBERS };
 
 extern void *AbkAction253_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -73,7 +73,7 @@ M2C_UNK AbkNew(s32 arg0);
 
 void AbkDelete(void);
 
-void * fn_8001FE80(void *arg0, s32 arg1);
+void * AbkData_GetResource(void *arg0, s32 arg1);
 
 void AbkAction_ResetParams(void);
 
@@ -245,7 +245,7 @@ void AbkAction253_CalcHold(AbkAction253 *arg0) {
 }
 
 void fn_80058134(AbkAction253 *arg0) {
-M2C_UNK fn_8036AF20(s32,s32);
+M2C_UNK HyObject_SetF44(s32,s32);
 M2C_UNK HyObject_SetF50(s32,s32);
 Obj803E6B78_f28 *v;
 s32 h;
@@ -255,14 +255,14 @@ if(v->f2C==8){
 v->f34=((s32)arg0->f34);
 (arg0->f28)->f38=arg0->f40;
 }else if((h=v->f20)!=0){
-fn_8036AF20(h,((s32)arg0->f34));
+HyObject_SetF44(h,((s32)arg0->f34));
 HyObject_SetF50((arg0->f28)->f20,arg0->f40);
 }
 }
 M2C_UNK fn_800581C8(AbkAction253 *arg0);
 
 M2C_UNK fn_800581C8(AbkAction253 *arg0) {
-    void *fn_8001FE80(void *, s32);
+    void *AbkData_GetResource(void *, s32);
     Obj803E6B78_f28 *data;
     u32 raw;
 
@@ -270,11 +270,11 @@ M2C_UNK fn_800581C8(AbkAction253 *arg0) {
     switch (data->f2C) {
     case 8:
         raw = *data->f30->f4[arg0->f38];
-        arg0->f34 = fn_8001FE80(arg0->f8, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        arg0->f34 = AbkData_GetResource(arg0->f8, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
         break;
     case 0:
         raw = *data->f30->f1C[arg0->f38];
-        arg0->f34 = fn_8001FE80(arg0->f8, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        arg0->f34 = AbkData_GetResource(arg0->f8, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
         break;
     }
     data = arg0->f34;

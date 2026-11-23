@@ -12,7 +12,7 @@ typedef struct S801AF724_f88 S801AF724_f88;
     u32 f18; \
     struct S801AF724_f88 *f1C;
 struct S801AF724_f88 { S801AF724_f88_MEMBERS };
-/* S801AF724: first parameter of fn_801AF724 */
+/* S801AF724: first parameter of SlgUnitSys_AddDamage */
 #define S801AF724_MEMBERS \
     u8 p0[0x88]; \
     struct S801AF724_f88 *f88; \

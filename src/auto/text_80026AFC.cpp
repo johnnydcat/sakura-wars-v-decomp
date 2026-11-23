@@ -1,7 +1,7 @@
 /* Functions from 0x80026AFC to 0x80028B0C, a part of text_8001E134.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cls/AbkAction.h"
+#include "cpp/GnkTask.hpp"
 #include "cls/S80362BB0.h"
 
 extern "C" {
@@ -76,7 +76,7 @@ M2C_UNK HyCamera_GetPosition(s32,f32*);
 
 M2C_UNK IzVec_Sub(void*,void*,void*);
 
-M2C_UNK fn_803629A8(void*,s32,s32);
+M2C_UNK HyEnv_SetDrawTextureIndexed(void*,s32,s32);
 
 M2C_UNK HyEnv_CommitAttr(void*);
 M2C_UNK IzMtx_Identity(void*);
@@ -98,7 +98,7 @@ s32 IzFtoI(f32);
 typedef struct N_fn_80026DE4_lbl_805709A0 { N_fn_80026DE4_lbl_805709A0_MEMBERS } N_fn_80026DE4_lbl_805709A0;
 extern N_fn_80026DE4_lbl_805709A0 *gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
 typedef struct ColorVertexPair { ColorVertex v[2]; } ColorVertexPair;
@@ -269,12 +269,12 @@ M2C_UNK AbkAction120_ctor(AbkAction120 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
 
 void *AbkAction120_dtor(AbkAction120 *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
-    void fn_80026BF8(AbkAction120 *arg0, void *unused1);
+    void AbkAction120_FreeWork(AbkAction120 *arg0, void *unused1);
     void AbkDelete(void *);
 
     if (arg0 != NULL) {
         arg0->f4 = AbkAction120_vtbl;
-        fn_80026BF8(arg0, AbkAction120_vtbl);
+        AbkAction120_FreeWork(arg0, AbkAction120_vtbl);
         AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {
             AbkDelete(arg0);
@@ -283,23 +283,23 @@ void *AbkAction120_dtor(AbkAction120 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80026BF8(AbkAction120 *arg0, void *unused1);
+void AbkAction120_FreeWork(AbkAction120 *arg0, void *unused1);
 
-void fn_80026BF8(AbkAction120 *arg0, void *unused1) {
+void AbkAction120_FreeWork(AbkAction120 *arg0, void *unused1) {
  M2C_UNK IzHeap_Free(s32,s32,s32);
- extern s32 lbl_8056FDA0;
+ extern s32 gAbkWorkHeap;
  Obj803DFE00V *q;
  Obj803DFE00V *r;
  q=(Obj803DFE00V *)arg0->f40; if(q!=0){DeleteObj10(q);arg0->f40 = (s32)0;}
  r=(Obj803DFE00V *)arg0->f3C; if(r!=0){DeleteObj10(r);arg0->f3C = (s32)0;}
- if(arg0->f58!=0){IzHeap_Free(lbl_8056FDA0,(s32)arg0->f58,0);arg0->f58=0;}
- if(arg0->f54!=0){IzHeap_Free(lbl_8056FDA0,arg0->f54,0);arg0->f54=0;}
- if(arg0->f50!=0){IzHeap_Free(lbl_8056FDA0,arg0->f50,0);arg0->f50=0;}
- if(arg0->f4C!=0){IzHeap_Free(lbl_8056FDA0,arg0->f4C,0);arg0->f4C=0;}
- if(arg0->f48!=0){IzHeap_Free(lbl_8056FDA0,arg0->f48,0);arg0->f48=0;}
- if(arg0->f44!=0){IzHeap_Free(lbl_8056FDA0,arg0->f44,0);arg0->f44=0;}
- if((s32)arg0->f38!=0){IzHeap_Free(lbl_8056FDA0,(s32)arg0->f38,0);arg0->f38 = 0;}
- if((s32)arg0->f30!=0){IzHeap_Free(lbl_8056FDA0,(s32)arg0->f30,0);arg0->f30 = 0;}
+ if(arg0->f58!=0){IzHeap_Free(gAbkWorkHeap,(s32)arg0->f58,0);arg0->f58=0;}
+ if(arg0->f54!=0){IzHeap_Free(gAbkWorkHeap,arg0->f54,0);arg0->f54=0;}
+ if(arg0->f50!=0){IzHeap_Free(gAbkWorkHeap,arg0->f50,0);arg0->f50=0;}
+ if(arg0->f4C!=0){IzHeap_Free(gAbkWorkHeap,arg0->f4C,0);arg0->f4C=0;}
+ if(arg0->f48!=0){IzHeap_Free(gAbkWorkHeap,arg0->f48,0);arg0->f48=0;}
+ if(arg0->f44!=0){IzHeap_Free(gAbkWorkHeap,arg0->f44,0);arg0->f44=0;}
+ if((s32)arg0->f38!=0){IzHeap_Free(gAbkWorkHeap,(s32)arg0->f38,0);arg0->f38 = 0;}
+ if((s32)arg0->f30!=0){IzHeap_Free(gAbkWorkHeap,(s32)arg0->f30,0);arg0->f30 = 0;}
 }
 
 void AbkAction120_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
@@ -322,7 +322,7 @@ s32 AbkAction120_GetType(void) {
 void AbkAction120_CalcEnter(AbkAction120 *arg0) {
 s32 IzHeap_Alloc(s32,s32,s32); s32 IzKeyCurve_ctor2(s32,s32,s32);
 void HyScreen_GetSize(s32,void*,void*); void fn_80027540(AbkAction120 *,f32);
-extern s32 lbl_8056FDA0; extern N_fn_80026DE4_lbl_805709A0 *gHyCurrentEnv; 
+extern s32 gAbkWorkHeap; extern N_fn_80026DE4_lbl_805709A0 *gHyCurrentEnv; 
 T_Obj803E52A0_2C *data; s32 obj, count; f32 low,high;
 data=arg0->f2C;
 if(SwapF32Pair_8005F35C(&data->f40) > SwapF32Pair_8005F35C(&data->f6C))
@@ -334,14 +334,14 @@ arg0->f68=SwapU32_80048E44(data->f10)+1;
 arg0->f60=SwapU32_80048E44(data->f14)+1;
 arg0->f5C=arg0->f60*2;
 arg0->f74=SwapU32_80048E44(data->f20);
-arg0->f30_v = (Obj803E52A0_vtx *)(IzHeap_Alloc(lbl_8056FDA0,arg0->f5C*24,0));
-arg0->f38 = (s32 *)(IzHeap_Alloc(lbl_8056FDA0,arg0->f5C*4,0));
-arg0->f44=IzHeap_Alloc(lbl_8056FDA0,arg0->f68*88,0);
-arg0->f48=IzHeap_Alloc(lbl_8056FDA0,arg0->f68*88,0);
-arg0->f4C=IzHeap_Alloc(lbl_8056FDA0,arg0->f68*16,0);
-arg0->f50=IzHeap_Alloc(lbl_8056FDA0,arg0->f68*16,0);
-arg0->f54=IzHeap_Alloc(lbl_8056FDA0,arg0->f68*4,0);
-arg0->f58=(s32 *)IzHeap_Alloc(lbl_8056FDA0,arg0->f68*4,0);
+arg0->f30_v = (Obj803E52A0_vtx *)(IzHeap_Alloc(gAbkWorkHeap,arg0->f5C*24,0));
+arg0->f38 = (s32 *)(IzHeap_Alloc(gAbkWorkHeap,arg0->f5C*4,0));
+arg0->f44=IzHeap_Alloc(gAbkWorkHeap,arg0->f68*88,0);
+arg0->f48=IzHeap_Alloc(gAbkWorkHeap,arg0->f68*88,0);
+arg0->f4C=IzHeap_Alloc(gAbkWorkHeap,arg0->f68*16,0);
+arg0->f50=IzHeap_Alloc(gAbkWorkHeap,arg0->f68*16,0);
+arg0->f54=IzHeap_Alloc(gAbkWorkHeap,arg0->f68*4,0);
+arg0->f58=(s32 *)IzHeap_Alloc(gAbkWorkHeap,arg0->f68*4,0);
 if((s32)arg0->f30!=0&&(s32)arg0->f38!=0&&arg0->f44!=0&&arg0->f48!=0&&arg0->f58!=0&&arg0->f4C!=0&&arg0->f50!=0&&arg0->f54!=0) {
 obj=GnkNew(0x2C); if(obj) obj=IzKeyCurve_ctor2(obj,arg0->f44,arg0->f68); arg0->f3C=obj;
 obj=GnkNew(0x2C); if(obj) obj=IzKeyCurve_ctor2(obj,arg0->f48,arg0->f68); arg0->f40=obj;
@@ -384,8 +384,8 @@ void AbkAction120_CalcUpdate(AbkAction120 *arg0,s32 arg1,f32 dt) {
 #pragma opt_lifetimes reset
 
 void AbkAction120_CalcExit(void) {
-    void fn_80026BF8(AbkAction120 *arg0, void *unused1);
-    ((void (*)(void))fn_80026BF8)();
+    void AbkAction120_FreeWork(AbkAction120 *arg0, void *unused1);
+    ((void (*)(void))AbkAction120_FreeWork)();
 }
 
 void AbkAction120_CalcHold(void) {
@@ -393,11 +393,11 @@ void AbkAction120_CalcHold(void) {
 }
 
 void AbkAction120_DrawUpdate(AbkAction120 *arg0) {
-M2C_UNK fn_803623F8(s32,s32,s32);
+M2C_UNK HyDrawTexStrip(s32,s32,s32);
 M2C_UNK HyEnv_PushMatrix(void *);
 M2C_UNK HyEnv_PopMatrix(void *);
 s32 HyEnv_GetMatrix(void *);
-M2C_UNK fn_803629A8(void *,s32,s32);
+M2C_UNK HyEnv_SetDrawTextureIndexed(void *,s32,s32);
 M2C_UNK HyEnv_CommitAttr(void *);
 M2C_UNK HyEnv_PushAttr(void *);
 M2C_UNK HyEnv_PopAttr(void *);
@@ -413,7 +413,7 @@ S_SetSlot_800373F4_80026AFC *restore; S80362BB0_f120 *state;
 if((arg0->f0&0x40000000) || arg0->f58[1]==0) return;
 ctx=(S80362BB0 *)gHyCurrentEnv;
 HyEnv_PushAttr(ctx);
-fn_803629A8(ctx,arg0->f34,arg0->f70);
+HyEnv_SetDrawTextureIndexed(ctx,arg0->f34,arg0->f70);
 HyEnv_CommitAttr(ctx);
 state=ctx->f120;
 state->f4D=(state->f4D&0xF8)|1;
@@ -431,7 +431,7 @@ if((arg0->f78 <= SwapF32p_8004747C(&arg0->f2C->f8) + SwapF32p_8004747C(&arg0->f2
  || SwapF32p_8004747C(&arg0->f2C->f8) < 0.0f)
  fn_80028888(arg0);
 } else {
-fn_803623F8((s32)arg0->f30,arg0->f5C,1);
+HyDrawTexStrip((s32)arg0->f30,arg0->f5C,1);
 }
 HyEnv_PopMatrix((void*)gHyCurrentEnv);
 restore=(S_SetSlot_800373F4_80026AFC *)gHyCurrentEnv;
@@ -509,7 +509,7 @@ void fn_80027540(AbkAction120 *arg0, f32 arg1) {
 
 static inline void UV27A10(f32 *u0,f32 *v0,f32 *u1,f32 *v1,Vec80036E70 *dir,Vfn_80027A10_0 *d){f32 x,y;*u0=(x=dir->x)*SwapF32p_8004747C(&d->f4C)+*u0;*v0=(y=dir->y)*SwapF32p_8004747C(&d->f4C)+*v0;*u1=x*SwapF32p_8004747C(&d->f78)+*u1;*v1=y*SwapF32p_8004747C(&d->f78)+*v1;}
 void fn_80027A10(AbkAction120 *arg0,s32 arg1,f32 farg0) {
-void fn_8037ED84(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
+void IzKeyCurve_SetKey(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 void fn_80028380(AbkAction120 *,s32,s32,s32);void fn_80028578(AbkAction120 *,s32,void*,void*,s32,f32);
 void fn_800286B0(AbkAction120 *,s32,s32,s32);void fn_80028794(AbkAction120 *,s32,s32,s32);
 M2C_UNK IzVec_Sub(void*,void*,void*);void IzVec_Normalize(s32,s32);
@@ -528,8 +528,8 @@ if(!self->valid[0]){
 ((M2C_UNK (*)(void*,void*))IzVec_Copy)(self->posA,&a);
 ((M2C_UNK (*)(void*,void*))IzVec_Copy)(self->posB,&b);
 self->times[0]=0.0f;
-fn_8037ED84(self->nodesA,self->times[0],(self->posA)[0],(self->posA)[1],(self->posA)[2],0.0f,0.0f,0.0f,0.0f,0.0f);
-fn_8037ED84(self->nodesB,self->times[0],(self->posB)[0],(self->posB)[1],(self->posB)[2],0.0f,0.0f,0.0f,0.0f,0.0f);
+IzKeyCurve_SetKey(self->nodesA,self->times[0],(self->posA)[0],(self->posA)[1],(self->posA)[2],0.0f,0.0f,0.0f,0.0f,0.0f);
+IzKeyCurve_SetKey(self->nodesB,self->times[0],(self->posB)[0],(self->posB)[1],(self->posB)[2],0.0f,0.0f,0.0f,0.0f,0.0f);
 self->valid[0]=1;
 return;
 }
@@ -545,8 +545,8 @@ for(j=0;j<self->capacity-1;j++){
 ((M2C_UNK (*)(void*,void*))IzVec_Copy)(self->posA+j*4,self->posA+(j+1)*4);
 ((M2C_UNK (*)(void*,void*))IzVec_Copy)(self->posB+j*4,self->posB+(j+1)*4);
 self->times[j]=self->times[j+1];
-fn_8037ED84(self->nodesA+j*0x58,self->times[j],(self->posA+j*4)[0],(self->posA+j*4)[1],(self->posA+j*4)[2],0.0f,0.0f,0.0f,0.0f,0.0f);
-fn_8037ED84(self->nodesB+j*0x58,self->times[j],(self->posB+j*4)[0],(self->posB+j*4)[1],(self->posB+j*4)[2],0.0f,0.0f,0.0f,0.0f,0.0f);
+IzKeyCurve_SetKey(self->nodesA+j*0x58,self->times[j],(self->posA+j*4)[0],(self->posA+j*4)[1],(self->posA+j*4)[2],0.0f,0.0f,0.0f,0.0f,0.0f);
+IzKeyCurve_SetKey(self->nodesB+j*0x58,self->times[j],(self->posB+j*4)[0],(self->posB+j*4)[1],(self->posB+j*4)[2],0.0f,0.0f,0.0f,0.0f,0.0f);
 }}
 self->index=self->capacity-1;
 raw=(self->data)->f10;
@@ -560,9 +560,9 @@ Vec3Set_80025B28((Vec3_80025B28*)p,(Vec3_80025B28*)&b);p[3]=1.0f;
 self->times[self->index]=time;
 if(farg0>0.0001f)self->valid[self->index]=1;
 index=self->index;
-fn_8037ED84(self->nodesA+index*0x58,self->times[index],(self->posA+index*4)[0],(self->posA+index*4)[1],(self->posA+index*4)[2],0.0f,0.0f,0.0f,0.0f,0.0f);
+IzKeyCurve_SetKey(self->nodesA+index*0x58,self->times[index],(self->posA+index*4)[0],(self->posA+index*4)[1],(self->posA+index*4)[2],0.0f,0.0f,0.0f,0.0f,0.0f);
 index=self->index;
-fn_8037ED84(self->nodesB+index*0x58,self->times[index],(self->posB+index*4)[0],(self->posB+index*4)[1],(self->posB+index*4)[2],0.0f,0.0f,0.0f,0.0f,0.0f);
+IzKeyCurve_SetKey(self->nodesB+index*0x58,self->times[index],(self->posB+index*4)[0],(self->posB+index*4)[1],(self->posB+index*4)[2],0.0f,0.0f,0.0f,0.0f,0.0f);
 if(!self->valid[1])return;
 IzKeyCurve_SetKeys(self->curveA,self->nodesA,self->index+1);
 IzKeyCurve_SetKeys(self->curveB,self->nodesB,self->index+1);
@@ -738,14 +738,14 @@ void fn_80028794(AbkAction120 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_80028888(AbkAction120 *arg0) {
 s32 IzHeap_Alloc(s32,s32,s32);
 M2C_UNK IzHeap_Free(s32,s32,s32);
-M2C_UNK fn_80362458(void*,s32,s32);
-M2C_UNK fn_80362450(void*,s32,s32,s32);
+M2C_UNK HyDrawColorLines(void*,s32,s32);
+M2C_UNK HyDrawColorLinesEx(void*,s32,s32,s32);
 M2C_UNK HyEnv_CommitAttr(void*);
 extern N_fn_80026DE4_lbl_805709A0 *gHyCurrentEnv;
 S80362BB0 *ctx =(S80362BB0 *)gHyCurrentEnv;
-ColorVertex *a=(ColorVertex*)IzHeap_Alloc(lbl_8056FDA0,arg0->f60*16,0);
-ColorVertex *b=(ColorVertex*)IzHeap_Alloc(lbl_8056FDA0,arg0->f60*16,0);
-ColorVertexPair *c=(ColorVertexPair*)IzHeap_Alloc(lbl_8056FDA0,arg0->f5C*16,0);
+ColorVertex *a=(ColorVertex*)IzHeap_Alloc(gAbkWorkHeap,arg0->f60*16,0);
+ColorVertex *b=(ColorVertex*)IzHeap_Alloc(gAbkWorkHeap,arg0->f60*16,0);
+ColorVertexPair *c=(ColorVertexPair*)IzHeap_Alloc(gAbkWorkHeap,arg0->f5C*16,0);
 ColorVertex *p;
 ColorVertex *q;
 ColorVertex *r;
@@ -773,12 +773,12 @@ r[1].color=0xFF0000FF;
 }
 HyEnv_CommitAttr(ctx);
 ctx->f120->f1C_f=1.0f;
-fn_80362458(a,arg0->f60,0);
-fn_80362458(b,arg0->f60,0);
-fn_80362450(c,arg0->f5C,2,0);
-if(a) IzHeap_Free(lbl_8056FDA0,(s32)a,0);
-if(b) IzHeap_Free(lbl_8056FDA0,(s32)b,0);
-if(c) IzHeap_Free(lbl_8056FDA0,(s32)c,0);
+HyDrawColorLines(a,arg0->f60,0);
+HyDrawColorLines(b,arg0->f60,0);
+HyDrawColorLinesEx(c,arg0->f5C,2,0);
+if(a) IzHeap_Free(gAbkWorkHeap,(s32)a,0);
+if(b) IzHeap_Free(gAbkWorkHeap,(s32)b,0);
+if(c) IzHeap_Free(gAbkWorkHeap,(s32)c,0);
 }
 
 void fn_80028ACC(AbkAction120 *arg0, s32 arg1, s32 arg2);
@@ -817,7 +817,7 @@ static f32 fn_80059F90(f32 arg0) {
 
 void fn_800643CC(void *arg0);
 
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
+/* MrsDebugScene_SInit is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E52A0-0x803E52E0 */
 void *AbkAction120_vtbl[16] = {

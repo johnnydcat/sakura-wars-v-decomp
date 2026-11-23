@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ803EAB08_H
 #define CLS_OBJ803EAB08_H
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/GnuTextBuf.h"
 #include "cls/GnuParts.h"
 #include "cls/GnuFile.h"
@@ -11,7 +11,7 @@ typedef struct MrsUnit_Str {
     s32 f8;
     char fC[4];
 } MrsUnit_Str;
-/* MrsUnit: vtable MrsUnit_vtbl (auto/text_80092DF0.c); ctor/dtor MrsUnit_ctor, MrsUnit_dtor; base Obj803DFE00 */
+/* MrsUnit: vtable MrsUnit_vtbl (auto/text_80092DF0.c); ctor/dtor MrsUnit_ctor, MrsUnit_dtor; base GnkTask */
 #define MrsUnit_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -395,7 +395,7 @@ typedef struct MrsRender { MrsRender_MEMBERS } MrsRender;
     u8 p91[0x3]; \
     void *f94; \
     s32 f98; \
-    u8 f9C[0x334]; /* embedded script list (MrsPalette_ctor / MrsPalette_dtor / fn_80092E80 / MrsPalette_SaveHsl / fn_80093988) */ \
+    u8 f9C[0x334]; /* embedded script list (MrsPalette_ctor / MrsPalette_dtor / MrsPalette_Setup / MrsPalette_SaveHsl / MrsPalette_LoadHsl) */ \
     s32 f3D0; \
     void *f3D4;
 typedef struct MrsScene { MrsScene_MEMBERS } MrsScene;
@@ -529,7 +529,7 @@ typedef struct AdvPhoto { Obj80407608_MEMBERS } AdvPhoto;
     MrsUnit_MEMBERS \
     u8 p91[0x3]; \
     s32 f94; \
-    struct Obj803DFE00 *f98[8]; /* child objects */ \
+    struct GnkTask *f98[8]; /* child objects */ \
     s32 fB8;
 typedef struct AdvCameraPicture { Obj804076F0_MEMBERS } AdvCameraPicture;
 /* AdvAnalogLips: vtable AdvAnalogLips_vtbl (auto/text_801D4150.cpp); ctor/dtor AdvAnalogLips_ctor, AdvAnalogLips_dtor; alloc size 0x1FC; base MrsUnit */
@@ -576,8 +576,8 @@ typedef struct Obj80407D78_Item { struct MrsUnit_Str *str; s32 idx; } Obj80407D7
     s32 f88[2]; \
     u8 f90; \
     u8 p91[0x3]; \
-    struct Obj803DFE00 *f94; /* child tasks (released with m800074F8) */ \
-    struct Obj803DFE00 *f98; \
+    struct GnkTask *f94; /* child tasks (released with m800074F8) */ \
+    struct GnkTask *f98; \
     s32 f9C; /* fA0_a entries */ \
     union { struct { struct S801D8390_p *fA0; s32 fA4; u8 fA8[0x10]; }; Obj80407D78_Item fA0_a[3]; }; \
     s32 fB8; /* fBC_a entries */ \
@@ -586,9 +586,9 @@ typedef struct Obj80407D78_Item { struct MrsUnit_Str *str; s32 idx; } Obj80407D7
     f32 fD8; \
     f32 fDC; \
     f32 fE0; \
-    struct Obj803DFE00 *fE4; \
-    struct Obj803DFE00 *fE8; \
-    struct Obj803DFE00 *fEC; \
+    struct GnkTask *fE4; \
+    struct GnkTask *fE8; \
+    struct GnkTask *fEC; \
     s32 fF0; /* a sound handle */ \
     s32 fF4;
 typedef struct AdvNLips { Obj80407D78_MEMBERS } AdvNLips;
@@ -621,14 +621,14 @@ typedef struct AdvStickLips { Obj80408388_MEMBERS } AdvStickLips;
     s32 fAC;
 typedef struct AdvWLips { Obj80408758_MEMBERS } AdvWLips;
 /* AmvCTron: vtable AmvCTron_vtbl (auto/text_801E0474.cpp); ctor/dtor AmvCTron_ctor, AmvCTron_dtor; alloc size 0x104; base MrsUnit.
- * f98..fAC are six child objects (Obj803DFE00 family) that fn_801E2010 deletes in a loop (f98_child) */
+ * f98..fAC are six child objects (GnkTask family) that AmvCTron_Release deletes in a loop (f98_child) */
 #define Obj804087E0_MEMBERS \
     MrsUnit_MEMBERS \
     u8 p91[0x3]; \
-    struct Obj803DFE00 *f94; /* GnuSprite (GnuSprite_ctor2; unit-local in auto/text_800B8218.cpp): the model resource */ \
+    struct GnkTask *f94; /* GnuSprite (GnuSprite_ctor2; unit-local in auto/text_800B8218.cpp): the model resource */ \
     union { \
         struct { struct GnuSpriteParts *f98, *f9C, *fA0, *fA4, *fA8, *fAC; }; /* GnuSpriteParts_ctor objects owned by f94 */ \
-        struct Obj803DFE00 *f98_child[6]; \
+        struct GnkTask *f98_child[6]; \
     }; \
     struct GnuFile *fB0; /* the AMF file (GnuFile_ctor) */ \
     s32 fB4; \
@@ -787,7 +787,7 @@ typedef struct AdvFace { Obj8040A078_MEMBERS } AdvFace;
 #define Obj8040A188_MEMBERS \
     MrsUnit_MEMBERS \
     u8 p91[0x3]; \
-    struct Obj803DFE00 *f94; \
+    struct GnkTask *f94; \
     struct GnuSpriteParts *f98;
 typedef struct AdvFuro { Obj8040A188_MEMBERS } AdvFuro;
 /* Obj8040A478_f98: (moved here from auto/text_80202280.cpp, was Obj8040A478_f98) */
@@ -797,7 +797,7 @@ typedef struct Obj8040A478_f98 {
 } Obj8040A478_f98;
 /* Obj8040A478_rec: a 0x28-byte slot record of AdvLogWin.fA4 */
 typedef struct Obj8040A478_rec {
-    union { void *f0; struct T_fn_802029FC_slot_f0 *f0_1; };
+    union { void *f0; struct T_AdvLogWin_SetLine_slot_f0 *f0_1; };
     struct GnuTextBuf *f4;
     struct GnuTextBuf *f8;
     s32 fC;
@@ -814,9 +814,9 @@ typedef struct Obj8040A478_rec {
     u8 p91[0x7]; \
     struct Obj8040A478_f98 *f98; \
     u8 p9C[0x8]; \
-    Obj8040A478_rec fA4[11]; /* one per text slot; f4 / f8 point at f370[i] / fA50[i] (fn_802023F0) */ \
+    Obj8040A478_rec fA4[11]; /* one per text slot; f4 / f8 point at f370[i] / fA50[i] (AdvLogWin_Init) */ \
     GnuTextParts f25C; \
-    GnuTextBuf f370[11]; /* __construct_array(fn_800E3FA8, GnuTextBuf_dtor, 0xA0, 11) */ \
+    GnuTextBuf f370[11]; /* __construct_array(LdCatalog_TextBufCtor, GnuTextBuf_dtor, 0xA0, 11) */ \
     GnuTextBuf fA50[11]; \
     u8 p1130[0xC]; \
     f32 f113C; \
@@ -834,10 +834,10 @@ typedef struct Obj8040A730_fA4 {
     u8 p0[0x38];
     struct Obj8040A730_fA4_f38 *f38;
 } Obj8040A730_fA4;
-/* Obj8040A730_fB0: (moved here from auto/text_80205688.cpp, was T_fn_802061D0_p) */
+/* Obj8040A730_fB0: (moved here from auto/text_80205688.cpp, was T_AdvMessage_SetLipShape_p) */
 typedef struct Obj8040A730_fB0 {
     u8 p0[0x38];
-    struct T_fn_802061D0_p_f38 *f38;
+    struct T_AdvMessage_SetLipShape_p_f38 *f38;
 } Obj8040A730_fB0;
 /* AdvMessage: vtable AdvMessage_vtbl (auto/text_80205688.cpp); ctor/dtor AdvMessage_ctor; alloc size 0x114; base MrsUnit */
 #define Obj8040A730_MEMBERS \
@@ -960,14 +960,14 @@ typedef struct Obj803F72C0_fAC {
     s32 f8;
     s32 fC;
 } Obj803F72C0_fAC;
-/* Obj803F72C0_fBC: a 0x24-byte row of Obj803F72C0.fBC (nine item objects, cleared as three triples) */
+/* Obj803F72C0_fBC: a 0x24-byte row of LdCatalog.fBC (nine item objects, cleared as three triples) */
 typedef struct Obj803F72C0_fBC {
     union {
-        struct Obj803DFE00 *f0[9];
+        struct GnkTask *f0[9];
         struct { s32 a; s32 b; s32 c; } e[3];
     };
 } Obj803F72C0_fBC;
-/* Obj803F72C0: vtable lbl_803F72C0 (auto/text_800E3D24.cpp); ctor/dtor fn_800E3D24, fn_800E3FB4; alloc size 0x224; base LdViewerBase */
+/* LdCatalog: vtable LdCatalog_vtbl (auto/text_800E3D24.cpp); ctor/dtor LdCatalog_ctor, LdCatalog_dtor; alloc size 0x224; base LdViewerBase */
 #define Obj803F72C0_MEMBERS \
     Obj803F79D0_MEMBERS \
     u8 p91[0x3]; \
@@ -985,22 +985,22 @@ typedef struct Obj803F72C0_fBC {
     struct Obj803F72C0_fC0 *fC0; \
     s32 fC4; \
     s32 fC8; \
-    GnuTextBuf fCC[2]; /* built by __construct_array(fn_800E3FA8, GnuTextBuf_dtor, 0xA0, 2) */ \
+    GnuTextBuf fCC[2]; /* built by __construct_array(LdCatalog_TextBufCtor, GnuTextBuf_dtor, 0xA0, 2) */ \
     s32 f20C; \
     s32 f210; \
     s32 f214; \
     s32 f218; \
     s32 *f21C; \
     void *f220;
-typedef struct Obj803F72C0 { Obj803F72C0_MEMBERS } Obj803F72C0;
-/* Obj803F7328_slot: an item slot of Obj803F7328.f98 (fn_800E597C fills them from the item table) */
+typedef struct LdCatalog { Obj803F72C0_MEMBERS } LdCatalog;
+/* Obj803F7328_slot: an item slot of Obj803F7328.f98 (LdEbg_StateLoad fills them from the item table) */
 typedef struct Obj803F7328_slot { s32 idx; s32 val; s32 state; s32 pad; } Obj803F7328_slot;
-/* Obj803F7328: vtable lbl_803F7328 (auto/text_800E57D4.cpp); ctor/dtor fn_800E57D4, fn_800E5824; alloc size 0x5A8; base LdViewerBase */
+/* Obj803F7328: vtable LdEbg_vtbl (auto/text_800E57D4.cpp); ctor/dtor LdEbg_ctor, LdEbg_dtor; alloc size 0x5A8; base LdViewerBase */
 #define Obj803F7328_MEMBERS \
     Obj803F79D0_MEMBERS \
     u8 p91[0x3]; \
     s32 f94; \
-    struct Obj803F7328_slot f98[0x50]; /* the item slots (handed to the child built by fn_800E3D24 / LdEbgViewer_ctor) */ \
+    struct Obj803F7328_slot f98[0x50]; /* the item slots (handed to the child built by LdCatalog_ctor / LdEbgViewer_ctor) */ \
     void *f598; \
     s32 f59C; \
     s32 f5A0; \
@@ -1010,7 +1010,7 @@ typedef struct Obj803F7328 { Obj803F7328_MEMBERS } Obj803F7328;
 #define Obj803F7440_MEMBERS \
     Obj803F79D0_MEMBERS \
     u8 p91[0x3]; \
-    struct Obj803DFE00 *f94; \
+    struct GnkTask *f94; \
     struct Obj803F7440_f98 *f98; \
     s32 f9C; \
     s32 fA0; \
@@ -1020,16 +1020,16 @@ typedef struct Obj803F7328 { Obj803F7328_MEMBERS } Obj803F7328;
     f32 fB0; \
     s32 fB4; \
     s32 fB8; \
-    struct Obj803DFE00 *fBC;
+    struct GnkTask *fBC;
 typedef struct LdEbgViewer { Obj803F7440_MEMBERS } LdEbgViewer;
 /* LdMovieViewer: vtable LdMovieViewer_vtbl (auto/text_800E6A88.cpp); ctor/dtor LdMovieViewer_ctor, LdMovieViewer_dtor; alloc size 0x330; base LdViewerBase */
 #define Obj803F7508_MEMBERS \
     Obj803F79D0_MEMBERS \
     u8 p91[0x3]; \
     s32 f94; \
-    u8 f98[0x280]; /* buffer handed to the Obj803F72C0 ctor fn_800E3D24 */ \
+    u8 f98[0x280]; /* buffer handed to the LdCatalog ctor LdCatalog_ctor */ \
     s32 f318; \
-    struct Obj803F72C0 *f31C; /* the menu made by fn_800E3D24 */ \
+    struct LdCatalog *f31C; /* the menu made by LdCatalog_ctor */ \
     s32 f320; \
     s32 f324; \
     s32 f328; \
@@ -1057,19 +1057,19 @@ typedef struct LdPhotoViewer { Obj803F7620_MEMBERS } LdPhotoViewer;
 #define Obj803F7668_MEMBERS \
     Obj803F79D0_MEMBERS \
     u8 p91[0x3]; \
-    struct Obj803DFE00 *f94; \
-    struct Obj803F7780 *f98;
+    struct GnkTask *f94; \
+    struct LdPot *f98;
 typedef struct LdPotMenu { Obj803F7668_MEMBERS } LdPotMenu;
 /* LdSoundViewer: vtable LdSoundViewer_vtbl (auto/text_800EE378.cpp); ctor/dtor LdSoundViewer_ctor, LdSoundViewer_dtor; alloc size 0x6F8; base LdViewerBase */
 #define Obj803F7948_MEMBERS \
     Obj803F79D0_MEMBERS \
     u8 p91[0x3]; \
-    struct Obj803DFE00 *f94; /* GnuEffectFile (GnuEffectFile_ctor) */ \
+    struct GnkTask *f94; /* GnuEffectFile (GnuEffectFile_ctor) */ \
     struct GnuEffectParts *f98; /* GnuEffectParts_Create(f94) */ \
     struct GnuFile *f9C; \
-    struct Obj803DFE00 *fA0; /* fn_800ABAC8 object */ \
+    struct GnkTask *fA0; /* GnuChunkDecoder_ctor object */ \
     s32 fA4; \
-    GnuTextBuf fA8[8]; /* built by __construct_array(fn_800E3FA8, GnuTextBuf_dtor, 0xA0, 8) */ \
+    GnuTextBuf fA8[8]; /* built by __construct_array(LdCatalog_TextBufCtor, GnuTextBuf_dtor, 0xA0, 8) */ \
     GnuTextParts f5A8; \
     s32 f6BC; \
     s32 f6C0; \
@@ -1079,7 +1079,7 @@ typedef struct LdPotMenu { Obj803F7668_MEMBERS } LdPotMenu;
     s32 f6D0; \
     s32 f6D4; \
     f32 f6D8; \
-    union { s32 f6DC; struct Obj803DFE00 *f6DC_p; /* the task found by MrsGetUnit(0x120); f4 bit 31 = busy */ }; \
+    union { s32 f6DC; struct GnkTask *f6DC_p; /* the task found by MrsGetUnit(0x120); f4 bit 31 = busy */ }; \
     s32 f6E0[6];
 typedef struct LdSoundViewer { Obj803F7948_MEMBERS } LdSoundViewer;
 #endif

@@ -5,7 +5,7 @@
 #include "cls/S801C0370.h"
 #include "cls/S8019C7D0.h"
 #include "cpp/Sub34.hpp"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
@@ -59,7 +59,7 @@ typedef struct SlgArmsSituation {
     f32 f200;
 } SlgArmsSituation;
 /* SlgArmsSituation: vtable SlgArmsSituation_vtbl (auto/text_80161938.c); ctor/dtor SlgArmsSituation_ctor; alloc size 0x204/0x370 */
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 #include "cls/SlgArmsAcrobata.h"
 #include "cls/S801A67E0.h"
 #include "cls/S801C8D28.h"
@@ -154,7 +154,7 @@ struct T_fn_8016281C_gs { T_fn_8016281C_gs_MEMBERS };
 struct T_fn_80162FC8_obj { T_fn_80162FC8_obj_MEMBERS };
 /* T_fn_80162FC8_obj_f34: a model's transform block (SlgArmsAcrobata.f34): f10 the matrix, f90 dirty flag, f94 rotation */
 struct T_fn_80162FC8_obj_f34 { QuatA040 f0; QuatA040 f10; u8 p20[0x70]; s32 f90; QuatA040 f94; };
-/* Cam80161938: the camera (fn_8000FBB0(1)->f24); fC0 its position */
+/* Cam80161938: the camera (GnkEnvGet(1)->f24); fC0 its position */
 typedef struct Cam80161938 { u8 p0[0xC0]; QuatA040 fC0; } Cam80161938;
 typedef struct CamMgr80161938 { u8 p0[0x24]; Cam80161938 *f24; } CamMgr80161938;
 #define T_80161938_20_MEMBERS \
@@ -200,17 +200,17 @@ static inline StageEntry80161938 *FindStageEntry2816(void) {
     return 0;
 }
 
-s32 fn_8019F8C0(void *);
+s32 SlgGetBattleIndex(void *);
 
 extern T_lbl_8056FF40 *gSlgPadSys;
-s32 fn_80188764();
+s32 SlgPadSys_IsInputEnabled();
 
 static inline s32 PadHeld61E40(u32 mask) {
-    if (gSlgPadSys == 0 || fn_80188764() == 0) return 0;
+    if (gSlgPadSys == 0 || SlgPadSys_IsInputEnabled() == 0) return 0;
     return (gSlgPadSys->f80 & mask) != 0;
 }
 
-M2C_UNK fn_801C8D28(void *);
+M2C_UNK SlgUnit_UpdateTransform(void *);
 
 M2C_UNK GnkDeleteArray(s32);
 struct DelBase4 { u8 pad[4]; };
@@ -219,7 +219,7 @@ M2C_UNK GnkErrorf(const char *, ...);
 
 M2C_UNK GnkPrintf(const char *, ...);
 
-M2C_UNK fn_8019C7D0(void *, s32, s32);
+M2C_UNK SlgMain_ChangeField(void *, s32, s32);
 
 struct VMotion4 : DelBase4 {
     virtual void slot0(); virtual void slot1(); virtual void slot2();
@@ -228,7 +228,7 @@ struct VMotion4 : DelBase4 {
 
 M2C_UNK IzMtx_Concat(void *, void *, void *);
 
-void fn_80186400(void *, f32, f32);
+void SlgMapSys_StartFade(void *, f32, f32);
 void fn_801C3994(void *, f32, f32);
 
 extern S8019C7D0 *gSlgMain;
@@ -247,9 +247,9 @@ void SlgArmsSimpleWindow_Procedure_thunk(s32 arg0, u32 arg1) {
 void *SlgArmsSituation_ctor(SlgArmsSituation *arg0) {
  void SlgArmsBase_ctor(void*);M2C_UNK IzMemSet(s32,s32,s32);
  void *GnkTask_New(s32);void *SlgArmsAreaCorDiagram_ctor(void*,void*,void*);
- void fn_8014BD4C(void*);void fn_80186400(void*,f32,f32);void fn_801C3994(void*,f32,f32);
+ void fn_8014BD4C(void*);void SlgMapSys_StartFade(void*,f32,f32);void fn_801C3994(void*,f32,f32);
  void fn_801CBF44(void*);s32 fn_801CC6C0(s32);s32 fn_801CC724(s32);
- extern void *SlgArmsSituation_vtbl[];extern const Str803C0790 lbl_803C0790;
+ extern void *SlgArmsSituation_vtbl[];extern const Str803C0790 SlgArmsSituationStrings;
  extern const f32 lbl_80573120; extern const f32 lbl_80573124;
  extern T_lbl_8056FF68 *gSlgFlag;
  S801A67E0 *entry; s32 id,off; u32 count,i; s32 type,zero; void *obj; void *p; S8019C7D0 *mgr;
@@ -289,13 +289,13 @@ void *SlgArmsSituation_ctor(SlgArmsSituation *arg0) {
  if(obj) {
  fn_8014BD4C(arg0);
  mgr=gSlgMain;p=mgr?mgr->f80:0;
- if(p)fn_80186400(mgr?gSlgMain->f80:0,lbl_80573120,lbl_80573124);
+ if(p)SlgMapSys_StartFade(mgr?gSlgMain->f80:0,lbl_80573120,lbl_80573124);
  mgr=gSlgMain;p=mgr?mgr->f88:0;
  if(p)fn_801C3994(mgr?gSlgMain->f88:0,lbl_80573120,lbl_80573124);
- GnkPrintf(lbl_803C0790.f0);return arg0;
+ GnkPrintf(SlgArmsSituationStrings.f0);return arg0;
  }
  arg0->f4|=0x40000000;
- GnkErrorf(lbl_803C0790.f22);
+ GnkErrorf(SlgArmsSituationStrings.f22);
  return arg0;
 }
 #pragma opt_common_subs reset
@@ -313,31 +313,31 @@ void *SlgArmsSituation_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_80162DF4(SlgArmsSituation *);
+s32 SlgArmsSituation_Release(SlgArmsSituation *);
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 /* T_fn_80161C18_mgr: what mgr of SlgArmsSituation_Kill points to */
 typedef struct T_fn_80161C18_mgr { u8 p0[0x80]; s32 f80; } T_fn_80161C18_mgr;
 /* T_fn_80161C18_mgr2: what mgr2 of SlgArmsSituation_Kill points to */
 typedef struct T_fn_80161C18_mgr2 { u8 p0[0x88]; s32 f88; } T_fn_80161C18_mgr2;
 void SlgArmsSituation_Kill(SlgArmsSituation *arg0) {
- void fn_80186400(void*,f32,f32); void fn_801C3994(void*,f32,f32); void fn_8019CE94(void*,f32,f32);
+ void SlgMapSys_StartFade(void*,f32,f32); void fn_801C3994(void*,f32,f32); void SlgMain_StartFade(void*,f32,f32);
  void fn_801CBFB4(void*); s32 fn_801CC724(s32); s32 fn_801CC6C0(s32);
  extern const f32 lbl_80573120; extern const f32 lbl_80573128; extern const f32 lbl_8057312C;
- extern const Str803C0790 lbl_803C0790;
+ extern const Str803C0790 SlgArmsSituationStrings;
  Obj803DFE00V *p; Obj80403380_f1FC *list; S801A67E0 *entry; s32 offset; u32 n,i; T_fn_80161C18_mgr *mgr; T_fn_80161C18_mgr2 *mgr2; s32 sub80,sub88; s32 id,type;
  mgr=(T_fn_80161C18_mgr *)gSlgMain;sub80=mgr?mgr->f80:0;
- if(sub80) fn_80186400(mgr?gSlgMain->f80:0,lbl_80573128,lbl_8057312C);
+ if(sub80) SlgMapSys_StartFade(mgr?gSlgMain->f80:0,lbl_80573128,lbl_8057312C);
  mgr2=(T_fn_80161C18_mgr2 *)gSlgMain;sub88=mgr2?mgr2->f88:0;
  if(sub88) fn_801C3994(mgr2?gSlgMain->f88:0,lbl_80573128,lbl_8057312C);
- if(gSlgMain)fn_8019CE94(gSlgMain,lbl_80573128,lbl_80573120);
+ if(gSlgMain)SlgMain_StartFade(gSlgMain,lbl_80573128,lbl_80573120);
  p=(Obj803DFE00V *)(((void *)arg0->f1FC));
  if(p){
  p->m800074F8();
  arg0->f1FC= 0;
  }
- fn_80162DF4(arg0);
+ SlgArmsSituation_Release(arg0);
  if(((u32)arg0->f1CC)!=arg0->f1C8)
- fn_8019C7D0(gSlgMain,arg0->f1CC,0);
+ SlgMain_ChangeField(gSlgMain,arg0->f1CC,0);
  n=gSlgWork->f64.f1C0;
  for(i=0,offset=0;i<n;offset+=4,i++){
  list=(Obj80403380_f1FC *)&gSlgWork->f64;
@@ -355,7 +355,7 @@ void SlgArmsSituation_Kill(SlgArmsSituation *arg0) {
  }
  if(id==0x4E21 && arg0->f1C8==3) entry->fB4&=~4;
  }}
- GnkPrintf(lbl_803C0790.f56);
+ GnkPrintf(SlgArmsSituationStrings.f56);
  arg0->f18|=0x80000000;
 }
 
@@ -364,15 +364,15 @@ void SlgArmsSituation_Kill(SlgArmsSituation *arg0) {
 #pragma opt_common_subs off
 void SlgArmsSituation_Phase1Pre(SlgArmsSituation *arg0){
 void IzTask_Phase1Pre(void*);
-s32 fn_801661D0(s32);
-s32 fn_80166244(s32);
-s32 fn_8016281C(SlgArmsSituation *);
-void fn_8016233C(SlgArmsSituation *);
-void fn_801625E8(SlgArmsSituation *);
-void fn_801635C0(SlgArmsSituation *,s32,s32);
+s32 ArmsSysIsResourcePreLoadReady(s32);
+s32 ArmsSysGetResourcePreLoad(s32);
+s32 SlgArmsSituation_Create(SlgArmsSituation *);
+void SlgArmsSituation_Open(SlgArmsSituation *);
+void SlgArmsSituation_Close(SlgArmsSituation *);
+void SlgArmsSituation_ChangeArea(SlgArmsSituation *,s32,s32);
 s32 fn_80168D1C(void*);
-void fn_80184268(void*,s32,s32);
-void fn_8019CE94(void*,f32,f32);
+void SlgEvent_LoadEventScript(void*,s32,s32);
+void SlgMain_StartFade(void*,f32,f32);
 extern S8019C7D0 *gSlgMain;
 extern const f32 lbl_80573120; extern const f32 lbl_80573124; extern const f32 lbl_80573128;
 IzTask_Phase1Pre(arg0);
@@ -380,10 +380,10 @@ if(arg0->f4&0x40000000)return;
 {s32 state=arg0->f4C;
 switch (state) {
 case 0:
-if(fn_801661D0(1)){
+if(ArmsSysIsResourcePreLoadReady(1)){
 void *a; void *b; S8019C7D0 *mgr;
 arg0->f200=lbl_80573120;
-arg0->f194=fn_80166244(1);
+arg0->f194=ArmsSysGetResourcePreLoad(1);
 if(((s32)arg0->f4)&1){
 *(volatile u32*)(&arg0->f4)&=~1;
 arg0->f4C=2;
@@ -391,12 +391,12 @@ arg0->f4C=2;
 mgr=gSlgMain;
 a=mgr?gSlgMain->f98:0;
 b=mgr?gSlgMain->f7C:0;
-fn_80184268(a,fn_80168D1C(b),0);
+SlgEvent_LoadEventScript(a,fn_80168D1C(b),0);
 }return;
 case 2:
-if(!fn_8016281C(arg0))goto failed;
+if(!SlgArmsSituation_Create(arg0))goto failed;
 ((Sub34V*)(&arg0->f34))->m8019A3D0(0x57);
-fn_8016233C(arg0);
+SlgArmsSituation_Open(arg0);
 {
 T_fn_80161E40_p *p = (T_fn_80161E40_p *)arg0->f194;
 void **list=p->f44;
@@ -411,8 +411,8 @@ else value=*data;
 gSlgWork->f64.f30=value;
 }
 }
-fn_8019CE94(gSlgMain,lbl_80573120,lbl_80573120);
-fn_8019CE94(gSlgMain,lbl_80573128,lbl_80573124);
+SlgMain_StartFade(gSlgMain,lbl_80573120,lbl_80573120);
+SlgMain_StartFade(gSlgMain,lbl_80573128,lbl_80573124);
 arg0->f200=lbl_80573120;
 arg0->f4C++;
 case 3:
@@ -426,12 +426,12 @@ if(p->f64==0)arg0->f4|=2;
 if((arg0->f4&2) && PadHeld61E40(0x300030)){
 arg0->f4C=5;return;
 }
-if(PadHeld61E40(4)){fn_801635C0(arg0,-1,0);return;}
-if(PadHeld61E40(8)){fn_801635C0(arg0,1,0);}
+if(PadHeld61E40(4)){SlgArmsSituation_ChangeArea(arg0,-1,0);return;}
+if(PadHeld61E40(8)){SlgArmsSituation_ChangeArea(arg0,1,0);}
 return;
 case 5:
-fn_801625E8(arg0);
-fn_8019CE94(gSlgMain,lbl_80573120,lbl_80573124);
+SlgArmsSituation_Close(arg0);
+SlgMain_StartFade(gSlgMain,lbl_80573120,lbl_80573124);
 arg0->f200=lbl_80573120;
 arg0->f4C++;
 case 6:
@@ -450,13 +450,13 @@ arg0->f4|=0x40000000;
 
 void SlgArmsSituation_Phase2Pre(SlgArmsSituation *arg0) {
 #pragma global_optimizer reset
-    void fn_80162FC8(void *);
+    void SlgArmsSituation_UpdateView(void *);
     M2C_UNK IzTask_Phase2Pre(void *);
     s32 temp_r4;
 
     temp_r4 = arg0->f4C;
     if (((u32) (temp_r4 - 3) <= 1U) || (temp_r4 == 6)) {
-        fn_80162FC8(arg0);
+        SlgArmsSituation_UpdateView(arg0);
     }
     IzTask_Phase2Pre(arg0);
 }
@@ -505,7 +505,7 @@ void SlgArmsSituation_Phase4Pre(SlgArmsSituation *arg0) {
     IzTask_Phase4Pre();
 }
 
-void fn_80162314(SlgArmsSituation *arg0) {
+void SlgArmsSituation_RequestOpen(SlgArmsSituation *arg0) {
     if ((s32) arg0->f4C == 0) {
         arg0->f4 = (s32) (((s32)arg0->f4) | 1);
         return;
@@ -513,15 +513,15 @@ void fn_80162314(SlgArmsSituation *arg0) {
     arg0->f4C = 2;
 }
 
-void fn_8016233C(SlgArmsSituation *arg0)
+void SlgArmsSituation_Open(SlgArmsSituation *arg0)
 {
   s32 fn_8001B480(void *, s32, s32, s32);
-  s32 fn_80148040(s32);
-  void fn_801635C0(SlgArmsSituation *, s32, s32);
+  s32 SlgArmsAreaCorDiagram_OpenForCurrent(s32);
+  void SlgArmsSituation_ChangeArea(SlgArmsSituation *, s32, s32);
   extern const f32 lbl_80573130;
   s32 n;
   VMotion4 *model;
-  fn_80148040(arg0->f1FC);
+  SlgArmsAreaCorDiagram_OpenForCurrent(arg0->f1FC);
   arg0->f198->f18 &= 0xF10F7FFF;
   arg0->f198->f44 = 0;
   arg0->f19C->f18 &= 0xF10F7FFF;
@@ -557,14 +557,14 @@ void fn_8016233C(SlgArmsSituation *arg0)
   if (arg0->f1F0 != 0) model->set(0x15, 1);
   if (arg0->f1F4 != 0) model->set(0x16, 1);
   if (arg0->f1F8 != 0) model->set(0x17, 1);
-  fn_801635C0(arg0, 0, 1);
+  SlgArmsSituation_ChangeArea(arg0, 0, 1);
   arg0->f1BC = arg0->f1C0 = lbl_80573130;
 }
 
-void fn_801625E8(SlgArmsSituation *arg0) {
+void SlgArmsSituation_Close(SlgArmsSituation *arg0) {
     s32 fn_8001B480(void *, s32, s32, s32);
-    M2C_UNK fn_801480E8(s32, f32);
-    M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
+    M2C_UNK SlgArmsAreaCorDiagram_Close(s32, f32);
+    M2C_UNK SlgSound_Play(s32, s32, s32, s32, s32, f32);
     extern S8019C7D0 *gSlgMain;
     extern const f32 lbl_80573120; extern const f32 lbl_80573128; extern const f32 lbl_80573134;
     AbkPlayer *handle;
@@ -612,23 +612,23 @@ void fn_801625E8(SlgArmsSituation *arg0) {
     }
     arg0->f1C0 = lbl_80573134;
     arg0->f1BC = lbl_80573128 + lbl_80573134;
-    fn_801480E8(arg0->f1FC, lbl_80573134);
+    SlgArmsAreaCorDiagram_Close(arg0->f1FC, lbl_80573134);
     obj = (T_fn_801625E8_obj *)(gSlgMain != 0 ? gSlgMain->f9C : 0);
-    fn_801A0C20(obj->f48, 3, 0, 1, -1, lbl_80573120);
+    SlgSound_Play(obj->f48, 3, 0, 1, -1, lbl_80573120);
 }
 
-s32 fn_8016281C(SlgArmsSituation *arg0) {
+s32 SlgArmsSituation_Create(SlgArmsSituation *arg0) {
     void *GnkTask_New(s32);
     SlgArmsAcrobata *SlgArmsAcrobata_ctor(void *, void *);
-    M2C_UNK fn_80147AE4(void *, s32, s32, s32);
+    M2C_UNK SlgArmsAcrobata_Start(void *, s32, s32, s32);
     s32 AbkData_GetChunkCount(s32);
-    s32 fn_8001ED08(s32, u32);
+    s32 AbkData_HasChunk(s32, u32);
     s32 GnkNewArray(s32);
     M2C_UNK IzMemSet(s32, s32, s32);
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     s32 fn_801CC724(s32);
     s32 fn_801CC804(s32);
-    s32 fn_8019F8C0(void *);
+    s32 SlgGetBattleIndex(void *);
     extern const u32 lbl_803C0780[];
     s32 res0;
     s32 i;
@@ -662,7 +662,7 @@ s32 fn_8016281C(SlgArmsSituation *arg0) {
             }
             q->f198a[0] = p;
             if (p == 0) goto fail;
-            fn_80147AE4(p, res, *ids, 0);
+            SlgArmsAcrobata_Start(p, res, *ids, 0);
         }
     }
     res = GetResource2816(arg0, 1);
@@ -674,14 +674,14 @@ s32 fn_8016281C(SlgArmsSituation *arg0) {
         if (arg0->f1A8_1 == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
         IzMemSet(arg0->f1A8_1, 0, arg0->f1AC << 2);
         for (k = 0, koff = 0; k < arg0->f1AC_1; koff += 4, k++) {
-            if (fn_8001ED08(res, k)) {
+            if (AbkData_HasChunk(res, k)) {
                 p = (SlgArmsAcrobata *)GnkTask_New(0x4C);
                 if (p != 0) {
                     p = SlgArmsAcrobata_ctor(p, arg0);
                 }
                 *(SlgArmsAcrobata **)((u8 *)arg0->f1A8 + koff) = p;
                 if (*(SlgArmsAcrobata **)((u8 *)arg0->f1A8 + koff) == 0) goto fail;
-                fn_80147AE4(*(SlgArmsAcrobata **)((u8 *)arg0->f1A8 + koff), res, k, 0);
+                SlgArmsAcrobata_Start(*(SlgArmsAcrobata **)((u8 *)arg0->f1A8 + koff), res, k, 0);
             }
         }
     }
@@ -708,7 +708,7 @@ s32 fn_8016281C(SlgArmsSituation *arg0) {
         if ((ent->fAC & 1) && !(ent->f54 & 0x800)) continue;
         id = ent->f94;
         kind = -1;
-        switch (fn_801CC084(id)) {
+        switch (SlgGetCharCategory(id)) {
         case 0:
             if (!(ent->fAC & 0x100)) {
                 kind = ent->f94 + 2;
@@ -751,7 +751,7 @@ s32 fn_8016281C(SlgArmsSituation *arg0) {
             }
             arg0->f1B4[j] = p;
             if (arg0->f1B4[j] != 0) {
-                fn_80147AE4(arg0->f1B4[j], GetResource2816(arg0, 0), 14, 0);
+                SlgArmsAcrobata_Start(arg0->f1B4[j], GetResource2816(arg0, 0), 14, 0);
             }
             arg0->f1E8 = 1;
         } else if (id == 20003) {
@@ -761,7 +761,7 @@ s32 fn_8016281C(SlgArmsSituation *arg0) {
             }
             arg0->f1B4[j] = p;
             if (arg0->f1B4[j] != 0) {
-                fn_80147AE4(arg0->f1B4[j], GetResource2816(arg0, 0), 14, 0);
+                SlgArmsAcrobata_Start(arg0->f1B4[j], GetResource2816(arg0, 0), 14, 0);
             }
             arg0->f1EC = 1;
         }
@@ -772,7 +772,7 @@ s32 fn_8016281C(SlgArmsSituation *arg0) {
             }
             arg0->f1B0[j] = p;
             if (arg0->f1B0[j] != 0) {
-                fn_80147AE4(arg0->f1B0[j], res0, kind, 0);
+                SlgArmsAcrobata_Start(arg0->f1B0[j], res0, kind, 0);
             }
         }
     }
@@ -781,7 +781,7 @@ s32 fn_8016281C(SlgArmsSituation *arg0) {
         found = FindStageEntry2816();
         if (found) n = found->f4; else n = 0;
         if (n >= 2) {
-            state = fn_8019F8C0(&arg0->f34);
+            state = SlgGetBattleIndex(&arg0->f34);
             flag = 1;
             if (state == 4 && gSlgFlag->f248 == 0) {
                 flag = 0;
@@ -813,7 +813,7 @@ fail:
     return 0;
 }
 
-s32 fn_80162DF4(SlgArmsSituation *arg0) {
+s32 SlgArmsSituation_Release(SlgArmsSituation *arg0) {
 if(arg0->f1B0) {
 for(u32 i=0;i<((u32)arg0->f1B8);++i) {
 Obj803DFE00V *p=((Obj803DFE00V **)arg0->f1B0)[i];
@@ -840,10 +840,10 @@ arg0->f1AC=0;
 for(s32 i=0;i<4;++i) { Obj803DFE00V *p=((Obj803DFE00V *)arg0->f198); if(p) {p->m800074F8(); arg0->f198=0;} arg0=(SlgArmsSituation *)(&arg0->f4); }
 return 1;
 }
-CamMgr80161938 *fn_8000FBB0(s32);
+CamMgr80161938 *GnkEnvGet(s32);
 s32 fn_801C113C(void *);
 M2C_UNK fn_801C8F18(void *);
-s32 fn_801CC084(s32);
+s32 SlgGetCharCategory(s32);
 s32 fn_801CC6C0(s32);
 s32 fn_801CC724(s32);
 void IzMtx_Copy(void *, s32);
@@ -862,7 +862,7 @@ M2C_UNK IzVec_Sub(void *, void *, void *);
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 typedef struct QuatA040Words { u32 w[sizeof(QuatA040) / 4]; } QuatA040Words; /* QuatA040 as words: C++ would copy it member by member */
-void fn_80162FC8(SlgArmsSituation *arg0) {
+void SlgArmsSituation_UpdateView(SlgArmsSituation *arg0) {
 extern QuatA040 lbl_803C4968;
 extern QuatA040 lbl_803C4958;
 extern const f32 lbl_80573138; extern const f32 lbl_8057313C; extern const f32 lbl_80573140; extern const f32 lbl_80573144; extern const f32 lbl_80573148;
@@ -916,7 +916,7 @@ if (self->f1A8 != 0) {
         { f32 w, z, y, x; z = rot.z; y = rot.y; x = rot.x; w = rot.w; ar->w = w; ar->x = x; ar->y = y; ar->z = z; }
     }
 }
-cam = fn_8000FBB0(1)->f24;
+cam = GnkEnvGet(1)->f24;
 count = gSlgWork->f64.f1C0;
 i = 1; if (!Zero80162FC8().v) i = 0; z18 = i; z48 = i; z8 = i; /* hack: opaque constant keeps the frontend from folding this; no natural form found */
 for (off = 0, one = 1; i < count; i++, off += 4) {
@@ -953,7 +953,7 @@ for (off = 0, one = 1; i < count; i++, off += 4) {
             actor->fB0 |= 0x40;
             IzMtx_Identity(mtxE8);
             IzMtx_SetTrans(mtxE8, &cC8);
-            fn_801C8D28(actor);
+            SlgUnit_UpdateTransform(actor);
             IzMtx_Concat(&actor->f150, mtxE8, &actor->f150);
             *(u32 *)&v48.x = z48; *(u32 *)&v48.y = z48; *(u32 *)&v48.z = z48; *(u32 *)&v48.w = z48;
             v48.x = factor.value; v48.y = factor.value; v48.z = factor.value;
@@ -962,12 +962,12 @@ for (off = 0, one = 1; i < count; i++, off += 4) {
             break;
         }
     }
-    ok = fn_801CC084(actor->f94) == 3;
+    ok = SlgGetCharCategory(actor->f94) == 3;
     if (!ok) goto normal_transform;
     ok = fn_801C113C(actor) == 1;
     if (ok) {
         QuatA040 *src;
-        fn_801C8D28(actor);
+        SlgUnit_UpdateTransform(actor);
         src = (QuatA040 *)(&actor->f29C);
         vB8.x = src->x; vB8.y = src->y; vB8.z = src->z; vB8.w = src->w;
         IzVec_Sub(&t38, &cam->fC0, &vB8); *(QuatA040Words *)&cA8 = *(QuatA040Words *)&t38;
@@ -990,7 +990,7 @@ normal_transform:
             v18.z = z;
             IzMtx_CopyTranslate(mtx118, mtx118, &v18);
         } else {
-            fn_801C8D28(actor);
+            SlgUnit_UpdateTransform(actor);
             IzMtx_CopyTranslate(mtx118, mtx118, actor->f4AC);
         }
     }
@@ -1030,10 +1030,10 @@ normal_transform:
 
 s32 fn_8001B480(void *, s32, s32, s32);
 M2C_UNK AbkPlayer_Restart(void *);
-M2C_UNK fn_801C0370(void *);
-M2C_UNK fn_801480E4(s32, s32);
+M2C_UNK SlgUnit_ResetMotionFrame(void *);
+M2C_UNK SlgArmsAreaCorDiagram_SelectArea_thunk(s32, s32);
 
-void fn_801635C0(SlgArmsSituation *self, s32 arg1, s32 arg2) {
+void SlgArmsSituation_ChangeArea(SlgArmsSituation *self, s32 arg1, s32 arg2) {
     extern S8019C7D0 *gSlgMain;
     s32 mode;
     AbkPlayer *model;
@@ -1055,7 +1055,7 @@ void fn_801635C0(SlgArmsSituation *self, s32 arg1, s32 arg2) {
     u32 n2;
 
     old = self->f1C4;
-    mode = fn_8019F8C0(&self->f34);
+    mode = SlgGetBattleIndex(&self->f34);
     if (mode == 4 && gSlgFlag->f248 == 0) {
         arg1 = 0;
     }
@@ -1083,7 +1083,7 @@ void fn_801635C0(SlgArmsSituation *self, s32 arg1, s32 arg2) {
     e = FindStageEntry2816();
     self->f1C8 = (e != 0 ? e->f8 : (u32 *)0)[((u32)self->f1C4)];
     if (self->f1C8 != ((u32)gSlgFlag->f8)) {
-        fn_8019C7D0(gSlgMain, ((s32)self->f1C8), 0);
+        SlgMain_ChangeField(gSlgMain, ((s32)self->f1C8), 0);
     }
     p = gSlgWork->f50;
     idx = self->f1C8;
@@ -1106,7 +1106,7 @@ void fn_801635C0(SlgArmsSituation *self, s32 arg1, s32 arg2) {
                 base = (Obj80403380_f1FC *)&gSlgWork->f64;
                 u = i >= base->f1C0 ? 0 : (S801C0370 *)base->f34[i];
                 if (u == 0) continue;
-                ok = fn_801CC084(u->f94) == 0;
+                ok = SlgGetCharCategory(u->f94) == 0;
                 if (ok && self->f1C8 == u->f454) {
                     m->set(u->f94 - 1, 1);
                 }
@@ -1157,7 +1157,7 @@ void fn_801635C0(SlgArmsSituation *self, s32 arg1, s32 arg2) {
             if (k == 0 || k == 1 || k == 3 || k == 4 || k == 6) {
                 u->fB4 |= 4;
                 if (fn_801CC6C0(id) != 0) {
-                    fn_801C0370(u);
+                    SlgUnit_ResetMotionFrame(u);
                     u->fB0 |= 0x04000000;
                 }
             }
@@ -1178,7 +1178,7 @@ void fn_801635C0(SlgArmsSituation *self, s32 arg1, s32 arg2) {
             u->fB4 &= ~4;
         }
     }
-    fn_801480E4(self->f1FC, self->f1C8);
+    SlgArmsAreaCorDiagram_SelectArea_thunk(self->f1FC, self->f1C8);
     switch (self->f1D0) {
     case 0:
         ((Sub34V *)(&self->f34))->m8019A3D0(0x58);
@@ -1198,13 +1198,13 @@ void SlgArmsSituation_dtor_thunk(s32 self, s32 arg1) {
     SlgArmsSituation_dtor((void *) (self - 0x34), arg1);
 }
 
-s32 fn_801661D0(s32 self);
+s32 ArmsSysIsResourcePreLoadReady(s32 self);
 
-s32 fn_80166244(s32 self);
+s32 ArmsSysGetResourcePreLoad(s32 self);
 
 void *GnkTask_New(s32);
 SlgArmsAcrobata *SlgArmsAcrobata_ctor(void *, void *);
-M2C_UNK fn_80147AE4(void *, s32, s32, s32);
+M2C_UNK SlgArmsAcrobata_Start(void *, s32, s32, s32);
 
 s32 fn_80168D1C(void *self);
 
@@ -1214,14 +1214,14 @@ extern void SlgArmsBase_Phase2Post();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-extern void fn_8019A3D0();
-extern void fn_800F0240();
+extern void SlgMsgNode_BroadcastMessage();
+extern void SlgMsgNode_OnMessage();
 void *SlgArmsSituation_vtbl[20] = {
     0, 0, &SlgArmsSituation_dtor, &SlgArmsSituation_Phase1Pre,
     &IzTask_Phase1Post, &SlgArmsSituation_Phase2Pre, &SlgArmsBase_Phase2Post, &SlgArmsSituation_Phase3Pre,
     &SlgArmsSituation_Phase3Post, &SlgArmsSituation_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgArmsSituation_Kill, 0, 0,
-    &SlgArmsSituation_dtor_thunk, &fn_8019A3D0, &fn_800F0240, 0
+    &SlgArmsSituation_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, 0
 };
 
 /* data (moved from auto_data/sdata2_80573120.c) */
@@ -1239,6 +1239,6 @@ extern const f32 lbl_80573148 = -22.0f;
 
 /* data (moved from auto_data/rodata_803C0250.c) */
 extern const u32 lbl_803C0780[4] = { 0, 1, 2, 0xF };
-extern const Str803C0790 lbl_803C0790 = { "[SLG][ArmsSituation] Initialized.", "[Error][SLG][ArmsSituation] Fail in initialization.", "[SLG][ArmsSituation] Release." };
+extern const Str803C0790 SlgArmsSituationStrings = { "[SLG][ArmsSituation] Initialized.", "[Error][SLG][ArmsSituation] Fail in initialization.", "[SLG][ArmsSituation] Release." };
 
 } /* extern "C" */

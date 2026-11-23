@@ -1,12 +1,12 @@
 /* Functions from 0x80141EB0 to 0x8014233C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EC3F8.h"
+#include "cls/GnuMdlInfo.h"
 #include "cls/SlgHsl.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_80141EB0: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_80141EB0_MEMBERS \
     u8 p0[0x21C]; \
-    struct Obj803EC3F8 *f21C;
+    struct GnuMdlInfo *f21C;
 typedef struct S_SelValue8013AC4C_80141EB0 { S_SelValue8013AC4C_80141EB0_MEMBERS } S_SelValue8013AC4C_80141EB0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80142058_q T_fn_80142058_q;
@@ -24,18 +24,18 @@ typedef struct T_fn_80142058_q {
 u64 IzHslNode_GetChild(void *, s32);
 
 extern void *SlgAiCommonInfo_vtbl[];
-M2C_UNK fn_801C19C8(void *, s32);
+M2C_UNK SlgUnit_Vibrate(void *, s32);
 
 void * SlgAiCommonInfo_dtor(SlgAiCommonInfo *arg0, s32 arg1);
 void *SlgAiCommonInfo_vtbl[0x4] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgAiCommonInfo_dtor, (void *)0x00000000 };
 
 extern s32 gSlgWork;
 
-M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
 
 void fn_801BFED8(void *, s16);
 
-u32 fn_801B2D10(void *, s32);
+u32 SlgUnit_RemapResId(void *, s32);
 
 
 void *GnkNewArray(s32);
@@ -47,12 +47,12 @@ M2C_UNK GnkPrintf(void *, ...);
 M2C_UNK GnkDelete(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80141EB0 *owner, s32 id, s32 variant) {
-    Obj803EC3F8_entry *entry;
+    GnuMdlInfo_entry *entry;
     u32 index;
-    Obj803EC3F8 *table;
+    GnuMdlInfo *table;
 
     if (owner->f21C == NULL) return 0;
-    index = fn_801B2D10(owner, id);
+    index = SlgUnit_RemapResId(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
     else entry = &table->f1C[index];

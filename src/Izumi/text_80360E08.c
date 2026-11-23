@@ -133,12 +133,12 @@ s32 HyDbgPrint_InitSystem(void) {
 }
 
 s32 HyDbgPrint_ExitSystem(void) {
-    M2C_UNK fn_8039F0EC();
-    fn_8039F0EC();
+    M2C_UNK IzDbgPrint_Exit();
+    IzDbgPrint_Exit();
     return 1;
 }
 
-void fn_8036101C(s32 arg0, s32 arg1) {
+void HyEnv_LoadTexture(s32 arg0, s32 arg1) {
     void HyTexture_Load();
 
     HyTexture_Load(arg0, 1);

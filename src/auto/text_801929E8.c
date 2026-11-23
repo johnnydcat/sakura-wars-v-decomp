@@ -33,7 +33,7 @@ static inline void Actor_fn_801B3A84(void *arg0, s32 arg1) {
 
 void SlgUnitStateBase_Phase3Pre();
 
-void fn_801BE378(void *arg0);
+void SlgUnitStateBase_RequestState(void *arg0);
 
 M2C_UNK SlgUnitStateBase_ctor();
 
@@ -52,17 +52,17 @@ void SlgUnitStateDamage_Kill(SlgUnitStateDamage *arg0) {
     SlgUnitStateBase_Kill(arg0);
 }
 
-void fn_80192A74(void) {
+void SlgUnitStateDamage_Slot4C(void) {
 
 }
 
 void SlgUnitStateDamage_Phase1Pre(SlgUnitStateDamage *arg0) {
     M2C_UNK IzTask_Phase1Pre();
     void fn_801C02F0(void *, s32);
-    void fn_801C0370(void *);
+    void SlgUnit_ResetMotionFrame(void *);
     M2C_UNK SlgUnit_DeleteAbk(s32, s32);
     s32 SlgUnit_IsAbkFinished();
-    void fn_801BE378(void *arg0);
+    void SlgUnitStateBase_RequestState(void *arg0);
     
     u32 flags;
 
@@ -71,7 +71,7 @@ void SlgUnitStateDamage_Phase1Pre(SlgUnitStateDamage *arg0) {
         if (arg0->f58 == 0) {
             SlgUnit_CheckMdlNumber((s32)arg0->f4C, 3, 0, -1);
             fn_801C02F0(arg0->f4C, 5);
-            fn_801C0370(arg0->f4C);
+            SlgUnit_ResetMotionFrame(arg0->f4C);
             SlgUnit_DeleteAbk((s32)arg0->f4C,
                         arg0->f4C->f1B4);
             arg0->f58 = 1;
@@ -84,9 +84,9 @@ void SlgUnitStateDamage_Phase1Pre(SlgUnitStateDamage *arg0) {
         if (flags != 0 && SlgUnit_IsAbkFinished(arg0->f4C, 3) != 0) {
             if (arg0->f4C->f8C->f4
                 == (u32)arg0->f4C) {
-                ((void (*)(void *, s32, s32, s32, s32, f32)) fn_801BE378)(arg0, 6, 0, 0, 0, 0.0f);
+                ((void (*)(void *, s32, s32, s32, s32, f32)) SlgUnitStateBase_RequestState)(arg0, 6, 0, 0, 0, 0.0f);
             } else {
-                ((void (*)(void *, s32, s32, s32, s32, f32)) fn_801BE378)(arg0, 2, 0, 0, 0, 0.0f);
+                ((void (*)(void *, s32, s32, s32, s32, f32)) SlgUnitStateBase_RequestState)(arg0, 2, 0, 0, 0, 0.0f);
             }
         }
     }
@@ -108,7 +108,7 @@ static void fn_80197728(S_fn_80197728_801929E8 *arg0) {
     SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
 
@@ -121,13 +121,13 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 
-extern void fn_800F0240();
-extern void fn_800F02DC();
+extern void SlgMsgNode_OnMessage();
+extern void SlgUnitStateBase_CanChangeState();
 void *SlgUnitStateDamage_vtbl[22] = {
     0, 0, &SlgUnitStateDamage_dtor, &SlgUnitStateDamage_Phase1Pre,
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateDamage_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateDamage_Kill, 0, 0,
-    &SlgUnitStateDamage_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_80192A74,
-    &fn_800F02DC, 0
+    &SlgUnitStateDamage_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgUnitStateDamage_Slot4C,
+    &SlgUnitStateBase_CanChangeState, 0
 };

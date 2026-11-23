@@ -3,9 +3,9 @@
 #include "cls/HySysParam.h"
 typedef struct StrPool_803B8108 { u8 s0[15]; u8 sF[10]; u8 s19[12]; u8 s25[67]; } StrPool_803B8108;
 typedef struct StrPool_803B7F48 { char s0[368]; } StrPool_803B7F48;
-#include "cls/Obj803E71D0.h"
+#include "cls/GnkDebugMenuBase.h"
 #include "cls/S80015350.h"
-#include "cpp/Obj803E71D0.hpp"
+#include "cpp/GnkDebugMenuBase.hpp"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
@@ -71,7 +71,7 @@ s32 IzFtoI(f32);
 
 extern T_lbl_805709A0 *gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef struct ConfigTable_8006633C { u32 words[84]; } ConfigTable_8006633C;
 
@@ -83,11 +83,11 @@ M2C_UNK GnkTask_Delete(void *);
 
 void *GnkTask_New(s32);
 
-s32 fn_8000F1B8(void);
+s32 GnkIsDebugMode(void);
 
-f32 fn_80015350(void *arg0, s32 arg1);
+f32 GnkPadClient_GetButtonAxis(void *arg0, s32 arg1);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -104,11 +104,11 @@ void GnkDebugMenu_Phase3Pre(void *arg0);
 
 void GnkDebugMenu_Phase3Post(void *arg0);
 
-void fn_80063A90(void);
+void GnkDebugMenu_OnActivate(void);
 
 void GnkDebugMenu_Input(void *arg0);
 
-s32 fn_80063C24(void);
+s32 GnkDebugMenuBase_Slot44(void);
 
 void GnkDebugMenuBase_SetValue(void *arg0, void *arg1);
 
@@ -220,9 +220,9 @@ typedef struct T_fn_80066588_arg0 {
     u64 f150;
 } T_fn_80066588_arg0;
 void GnkDebugCamera_Phase2Pre(GnkDebugCamera *arg0) {
-s32 fn_8000F1B8(void);
-void GnkDebugMenu_Phase2Pre(void *); void fn_80066C74(GnkDebugCamera *,s32); void fn_80066F48(GnkDebugCamera *);
-f32 fn_80066D3C(const void *,S80015350 *,s32); f32 fn_80066EA0(GnkDebugCamera *,S80015350 *,s32);
+s32 GnkIsDebugMode(void);
+void GnkDebugMenu_Phase2Pre(void *); void GnkDebugCamera_SetPreset(GnkDebugCamera *,s32); void GnkDebugCamera_Apply(GnkDebugCamera *);
+f32 GnkDebugCamera_GetAxis(const void *,S80015350 *,s32); f32 GnkDebugCamera_GetSpeed(GnkDebugCamera *,S80015350 *,s32);
 s32 GnuValue_GetInt(void *);
 M2C_UNK HyCamera_GetPosition(s32,f32 *); M2C_UNK HyCamera_GetTarget(s32,void *);
 M2C_UNK HyCamera_SetRoll(s32,s32); M2C_UNK HyCamera_GetRollTo(s32,void *); s32 HyCamera_GetRoll(s32);
@@ -233,11 +233,11 @@ M2C_UNK IzMtx_MultVecRot(void *, void *, void *); M2C_UNK IzMtx_CopyRotZYX(s32,s
 f32 matrix[12],delta[4],position[4],target[4]; s32 angles[4]; f32 transformed[4],zoom[4];
 u64 value; T_fn_80066588_pad *pad; Obj803E71D0_f38 *manager; s32 mode,active,amount; f32 scale; T_fn_80066588_arg0 *obj = (T_fn_80066588_arg0 *)arg0;
 GnkDebugMenu_Phase2Pre(arg0);
-if(fn_8000F1B8()) {
+if(GnkIsDebugMode()) {
 mode=arg0->f2A8;
 if(mode==0 && ((void *)arg0->f38->f8)!=arg0) {
 value=((Obj803E71D0V *)arg0->f118)->m80063C40();
-if(GnuValue_GetInt(&value)) fn_80066F48(arg0);
+if(GnuValue_GetInt(&value)) GnkDebugCamera_Apply(arg0);
 } else {
 if(mode) pad=0; else pad=(T_fn_80066588_pad *)(arg0->f38->f28);
 if(pad) {
@@ -247,32 +247,32 @@ if(manager->f38!=0 && manager->f30==arg0) active=1;
 if(active) {
 switch(manager->f34+0x27D8) {
 case 0: arg0->f128=1; arg0->f38->f48=0; break;
-case 2: fn_80066C74(arg0,0); break;
-case 3: fn_80066C74(arg0,1); break;
+case 2: GnkDebugCamera_SetPreset(arg0,0); break;
+case 3: GnkDebugCamera_SetPreset(arg0,1); break;
 }
 }
-fn_80066F48(arg0); return;
+GnkDebugCamera_Apply(arg0); return;
 }
 if(mode || arg0->f128==1) {
-if(!pad) { arg0->f128=0; fn_80066F48(arg0); return; }
-if(pad->f50&obj->f138) fn_80066C74(arg0,0);
-if(pad->f50&obj->f140) fn_80066C74(arg0,1);
-fn_80066F48(arg0);
+if(!pad) { arg0->f128=0; GnkDebugCamera_Apply(arg0); return; }
+if(pad->f50&obj->f138) GnkDebugCamera_SetPreset(arg0,0);
+if(pad->f50&obj->f140) GnkDebugCamera_SetPreset(arg0,1);
+GnkDebugCamera_Apply(arg0);
 if(pad->f50&obj->f148) { arg0->f128=0; arg0->f38->f48=1; return; }
 delta[2]=0.0f; delta[1]=0.0f; delta[0]=0.0f; delta[3]=1.0f;
-delta[0]=fn_80066D3C(arg0,(S80015350 *)pad,0)*fn_80066EA0(arg0,(S80015350 *)pad,1);
-delta[1]=fn_80066D3C(arg0,(S80015350 *)pad,1)*fn_80066EA0(arg0,(S80015350 *)pad,1);
-delta[2]=fn_80066D3C(arg0,(S80015350 *)pad,2)*fn_80066EA0(arg0,(S80015350 *)pad,1);
+delta[0]=GnkDebugCamera_GetAxis(arg0,(S80015350 *)pad,0)*GnkDebugCamera_GetSpeed(arg0,(S80015350 *)pad,1);
+delta[1]=GnkDebugCamera_GetAxis(arg0,(S80015350 *)pad,1)*GnkDebugCamera_GetSpeed(arg0,(S80015350 *)pad,1);
+delta[2]=GnkDebugCamera_GetAxis(arg0,(S80015350 *)pad,2)*GnkDebugCamera_GetSpeed(arg0,(S80015350 *)pad,1);
 HyCamera_GetPosition(arg0->f124,position); HyCamera_GetTarget(arg0->f124,target);
 HyPointsToAngles(angles,target,position); IzMtx_Identity(matrix);
 IzMtx_CopyRotZYX((s32)matrix,(s32)matrix,angles[0],angles[1],angles[2]);
 IzMtx_MultVecRot(transformed,matrix,delta); HyCamera_MovePosition(arg0->f124,transformed); HyCamera_MoveTarget(arg0->f124,transformed);
-HyCamera_OrbitPitch(arg0->f124,IzFtoI(182.0f*fn_80066D3C(arg0,(S80015350 *)pad,3)*fn_80066EA0(arg0,(S80015350 *)pad,1)));
-HyCamera_OrbitYaw(arg0->f124,IzFtoI(182.0f*fn_80066D3C(arg0,(S80015350 *)pad,4)*fn_80066EA0(arg0,(S80015350 *)pad,1)));
+HyCamera_OrbitPitch(arg0->f124,IzFtoI(182.0f*GnkDebugCamera_GetAxis(arg0,(S80015350 *)pad,3)*GnkDebugCamera_GetSpeed(arg0,(S80015350 *)pad,1)));
+HyCamera_OrbitYaw(arg0->f124,IzFtoI(182.0f*GnkDebugCamera_GetAxis(arg0,(S80015350 *)pad,4)*GnkDebugCamera_GetSpeed(arg0,(S80015350 *)pad,1)));
 zoom[2]=0.0f; zoom[3]=1.0f; zoom[0]=0.0f; zoom[1]=0.0f;
-zoom[2]=2.0f*fn_80066D3C(arg0,(S80015350 *)pad,6)*fn_80066EA0(arg0,(S80015350 *)pad,1);
+zoom[2]=2.0f*GnkDebugCamera_GetAxis(arg0,(S80015350 *)pad,6)*GnkDebugCamera_GetSpeed(arg0,(S80015350 *)pad,1);
 HyCamera_MovePositionLocal(arg0->f124,zoom);
-amount=(s32)(364.0f*fn_80066D3C(arg0,(S80015350 *)pad,5)*fn_80066EA0(arg0,(S80015350 *)pad,0));
+amount=(s32)(364.0f*GnkDebugCamera_GetAxis(arg0,(S80015350 *)pad,5)*GnkDebugCamera_GetSpeed(arg0,(S80015350 *)pad,0));
 active=HyCamera_GetRoll(arg0->f124);
 HyCamera_SetRoll(arg0->f124,active+amount);
 HyCamera_GetPosition(arg0->f124,(f32*)(&arg0->fF4));
@@ -288,7 +288,7 @@ HyCamera_GetRollTo(arg0->f124,&arg0->f12C);
 
 void GnkDebugCamera_Phase3Pre(GnkDebugCamera *arg0) {
     void GnkDebugMenu_Phase3Pre(void *arg0);
-    s32 fn_8000F1B8(void);
+    s32 GnkIsDebugMode(void);
     M2C_UNK HyCamera_GetPosition(s32, f32 *);
     M2C_UNK HyCamera_GetTarget(s32, void *);
     M2C_UNK HyCamera_GetRollTo(s32, void *);
@@ -316,7 +316,7 @@ void GnkDebugCamera_Phase3Pre(GnkDebugCamera *arg0) {
     s32 t, m;
 
     GnkDebugMenu_Phase3Pre(arg0);
-    if (fn_8000F1B8() == 0) {
+    if (GnkIsDebugMode() == 0) {
         return;
     }
     t = arg0->f2A8;
@@ -359,9 +359,9 @@ void GnkDebugCamera_Phase3Pre(GnkDebugCamera *arg0) {
     IzDbgPrint((f32) pos.x, (f32) pos.y, (const char *) (base + 0x5D), 0.0054931640625f * (f32) sp8);
 }
 #pragma global_optimizer reset
-void fn_80066C74(GnkDebugCamera *arg0, s32 arg1);
+void GnkDebugCamera_SetPreset(GnkDebugCamera *arg0, s32 arg1);
 
-void fn_80066C74(GnkDebugCamera *arg0, s32 arg1) {
+void GnkDebugCamera_SetPreset(GnkDebugCamera *arg0, s32 arg1) {
 M2C_UNK HyCamera_SetPosition(s32, f32 *);
 M2C_UNK HyCamera_SetTarget(s32, void *);
 M2C_UNK HyCamera_SetRoll(s32,s32);
@@ -382,9 +382,9 @@ arg0->f12C = 0;
 if(arg0->f124) HyCamera_SetRoll(arg0->f124,0);
 }
 
-f32 fn_80066D3C(const void *arg0, S80015350 *arg1, s32 arg2);
+f32 GnkDebugCamera_GetAxis(const void *arg0, S80015350 *arg1, s32 arg2);
 
-f32 fn_80066D3C(const void *arg0, S80015350 *arg1, s32 arg2) {
+f32 GnkDebugCamera_GetAxis(const void *arg0, S80015350 *arg1, s32 arg2) {
 extern const f32 lbl_8057173C;
 u64 mask2;
 s32 mode2;
@@ -393,33 +393,33 @@ u64 mask=first->f158;
 const T_fn_80066D3C_first *second = (T_fn_80066D3C_first *)((const u8 *)arg0+(arg2+7)*0x18);
 f32 value=0.0f;
 if(mask==0 || (first->f160!=0 && (mask & arg1->f48)!=0) || (first->f160==0 && (mask & arg1->f48)==0)) {
-if(first->f168) value=-fn_80015350(arg1,first->f164);
-else value=fn_80015350(arg1,first->f164);
+if(first->f168) value=-GnkPadClient_GetButtonAxis(arg1,first->f164);
+else value=GnkPadClient_GetButtonAxis(arg1,first->f164);
 }
 mask2=second->f158;
 if(mask2==0 || ((mode2=second->f160)!=0 && (mask2 & arg1->f48)!=0) || (mode2==0 && (mask2 & arg1->f48)==0)) {
 f32 next;
-if(second->f168) next=-fn_80015350(arg1,second->f164);
-else next=fn_80015350(arg1,second->f164);
+if(second->f168) next=-GnkPadClient_GetButtonAxis(arg1,second->f164);
+else next=GnkPadClient_GetButtonAxis(arg1,second->f164);
 value+=next;
 }
 return value;
 }
-f32 fn_80066EA0(GnkDebugCamera *arg0, S80015350 *arg1, s32 arg2);
+f32 GnkDebugCamera_GetSpeed(GnkDebugCamera *arg0, S80015350 *arg1, s32 arg2);
 
-f32 fn_80066EA0(GnkDebugCamera *arg0, S80015350 *arg1, s32 arg2) {
+f32 GnkDebugCamera_GetSpeed(GnkDebugCamera *arg0, S80015350 *arg1, s32 arg2) {
     T_fn_80066588_arg0 *self = (T_fn_80066588_arg0 *)arg0;
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
 
     if (arg2 != 0 && (arg1->f48 & self->f150) != 0) {
-        return 10.0f * (arg0->f130 * ((f32) lbl_8043B210.f0 * lbl_8043B210.f44));
+        return 10.0f * (arg0->f130 * ((f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44));
     }
-    return arg0->f130 * ((f32) lbl_8043B210.f0 * lbl_8043B210.f44);
+    return arg0->f130 * ((f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
 }
 
-void fn_80066F48(GnkDebugCamera *arg0);
+void GnkDebugCamera_Apply(GnkDebugCamera *arg0);
 
-void fn_80066F48(GnkDebugCamera *arg0) {
+void GnkDebugCamera_Apply(GnkDebugCamera *arg0) {
     M2C_UNK HyCamera_SetPosition(s32, f32 *);
     M2C_UNK HyCamera_SetTarget(s32, void *);
     M2C_UNK HyCamera_SetRoll(s32, s32);
@@ -439,7 +439,7 @@ void *GnkDebugCamera_vtbl[20] = {
     &IzTask_Phase1Post, &GnkDebugCamera_Phase2Pre, &IzTask_Phase2Post, &GnkDebugCamera_Phase3Pre,
     &GnkDebugMenu_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &GnkDebugMenuBase_Kill, &GnkDebugMenu_Input, &GnkDebugMenuBase_GetValue,
-    &GnkDebugMenuBase_SetValue, &fn_80063C24, &fn_80063A90, 0
+    &GnkDebugMenuBase_SetValue, &GnkDebugMenuBase_Slot44, &GnkDebugMenu_OnActivate, 0
 };
 
 /* .rodata 0x803B7F48-0x803B8170 */

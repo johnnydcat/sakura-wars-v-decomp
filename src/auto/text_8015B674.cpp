@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/SlgArmsMainGauge.h"
 #include "cls/GnuParts.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -103,7 +103,7 @@ struct T_8015B674_8_f8 { T_8015B674_8_f8_MEMBERS };
     struct S8015C294_obj *f4;
 struct T_8015B674_8_f8_f50 { T_8015B674_8_f8_f50_MEMBERS };
 
-Obj80406E20 *SlgUnits_FindById(S8019F284 *, s32);
+SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
 f32 IzItoF(s32);
 
 extern S_isBusy_8015B674 *gSlgWork;
@@ -130,7 +130,7 @@ struct Entry804027B8 {
     u8 pad[0x1C];
 };
 
-s32 fn_80188764();
+s32 SlgPadSys_IsInputEnabled();
 extern T_lbl_8056FF40 *gSlgPadSys;
 
 static inline BOOL isBusy(S_isBusy_8015B674 *mgr) {
@@ -143,19 +143,19 @@ static inline BOOL isBusy(S_isBusy_8015B674 *mgr) {
 }
 
 static inline bool isFlagged84Mask(u64 mask) {
-    if (!gSlgPadSys || !fn_80188764()) {
+    if (!gSlgPadSys || !SlgPadSys_IsInputEnabled()) {
         return 0;
     }
     return (gSlgPadSys->f84 & mask) > 0;
 }
 
 static inline BOOL isUnset(s32 arg0) {
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
 
-    return fn_801CC084(arg0) == 0;
+    return SlgGetCharCategory(arg0) == 0;
 }
 
-M2C_UNK fn_80165394(void*,s32,s32,s32,f32,f32);
+M2C_UNK SlgArmsSprite_SetAction(void*,s32,s32,s32,f32,f32);
 
 void SlgArmsMainGauge_Close(void *arg0);
 
@@ -227,8 +227,8 @@ void SlgArmsMainGauge_Procedure(SlgArmsMainGauge *arg0, s32 arg1) {
     void fn_8015C538(SlgArmsMainGauge *);
     void fn_8015C5D8(SlgArmsMainGauge *);
     s32 fn_801A216C(void);
-    s32 fn_801C128C(Obj80406E20 *);
-    M2C_UNK fn_801480E4(void *, s32);
+    s32 fn_801C128C(SlgUnit *);
+    M2C_UNK SlgArmsAreaCorDiagram_SelectArea_thunk(void *, s32);
     extern T_lbl_8056FF88 *gSlgMain;
     extern const f32 lbl_805730A0;
     extern const f32 lbl_805730A4;
@@ -316,7 +316,7 @@ if (arg0->f4C == 6 && !(arg0->f4 & 0x80) && data->f3F8 == 9) {
     }
     case 74:
 fn_80159EE8(arg0, lbl_805730A0);
-        fn_801480E4(arg0->f224, SlgUnits_FindById(&gSlgWork->f64, arg0->f198)->f454);
+        SlgArmsAreaCorDiagram_SelectArea_thunk(arg0->f224, SlgUnits_FindById(&gSlgWork->f64, arg0->f198)->f454);
         fn_8015A540(arg0, lbl_805730A0);
         if (SlgUnits_FindById(&gSlgWork->f64, arg0->f198)->fAC & 0x100) {
             clearFlag10IfFree(arg0);
@@ -443,7 +443,7 @@ void fn_8015BD9C(SlgArmsMainGauge *arg0) {
 
 void fn_8015BDD8(SlgArmsMainGauge *arg0) {
     M2C_UNK fn_80159F58(void *, f32);
-    Obj80406E20 *SlgUnits_FindById(S8019F284 *, s32);
+    SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
     extern S_isBusy_8015B674 *gSlgWork;
     extern const f32 lbl_805730A8;
     if (SlgUnits_FindById(&gSlgWork->f64, arg0->f198) != 0) {
@@ -462,12 +462,12 @@ void fn_8015BE24(SlgArmsMainGauge *arg0) {
 }
 
 void fn_8015BEA8(SlgArmsMainGauge *arg0) {
-    M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
+    M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
     extern const f32 lbl_805730A0;
     extern const f32 lbl_805730AC;
     SlgArmsSprite *temp_r3;
 
-    fn_80165394(arg0->f60_p->f60, 0xD, 0, -1, lbl_805730A0, lbl_805730A0);
+    SlgArmsSprite_SetAction(arg0->f60_p->f60, 0xD, 0, -1, lbl_805730A0, lbl_805730A0);
     temp_r3 = arg0->f60_p->f60;
     temp_r3->f128 |= 0x4000;
     arg0->f60_p->f60->f124 = lbl_805730AC;
@@ -485,7 +485,7 @@ f32 fn_8015BF14(SlgArmsMainGauge *arg0) {
 
 void fn_8015BF38(SlgArmsMainGauge *arg0) {
     f32 fn_8015A540(void *, f32);
-    Obj80406E20 *SlgUnits_FindById(S8019F284 *, s32);
+    SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
     s32 fn_8019F648(S8019F284 *, s32);
     extern const f32 lbl_805730A0;
     extern S_isBusy_8015B674 *gSlgWork;
@@ -502,7 +502,7 @@ void fn_8015BF38(SlgArmsMainGauge *arg0) {
 
 void fn_8015BFC8(SlgArmsMainGauge *arg0) {
     f32 fn_8015A540(void *, f32);
-    Obj80406E20 *SlgUnits_FindById(S8019F284 *, s32);
+    SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
     extern const f32 lbl_805730A0;
     extern S_isBusy_8015B674 *gSlgWork;
 
@@ -527,11 +527,11 @@ void fn_8015C030(SlgArmsMainGauge *arg0) {
 }
 
 void fn_8015C054(SlgArmsMainGauge *arg0) {
-    M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
+    M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
     extern const f32 lbl_805730A0;
     SlgArmsSprite *temp_r3;
 
-    fn_80165394(arg0->f60_p->f60, 0xC, 0, -1, lbl_805730A0, *&lbl_805730A0);
+    SlgArmsSprite_SetAction(arg0->f60_p->f60, 0xC, 0, -1, lbl_805730A0, *&lbl_805730A0);
     temp_r3 = arg0->f60_p->f60;
     temp_r3->f128 &= 0xBFFF;
 }
@@ -589,7 +589,7 @@ fn_8015927C(arg0,lbl_805730A0);
 fn_8015A540(arg0,lbl_805730A0);
 }
 void fn_8015C294(SlgArmsMainGauge *arg0) {
-    Obj80406E20 *SlgUnits_FindById(S8019F284 *, s32);
+    SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
     M2C_UNK fn_801590DC(void *, f32);
     M2C_UNK fn_8015927C(void *, f32);
     void fn_8015A98C(void *, s32);
@@ -629,17 +629,17 @@ void fn_8015C39C(SlgArmsMainGauge *arg0) {
 }
 
 void fn_8015C3CC(SlgArmsMainGauge *arg0, s32 arg1) {
-    Obj80406E20 *SlgUnits_FindById(S8019F284 *, s32);
+    SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
     M2C_UNK fn_801590DC(void *, f32);
     M2C_UNK fn_8015927C(void *, f32);
-    M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
+    M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
     extern const f32 lbl_805730A0;
     extern S_isBusy_8015B674 *gSlgWork;
     u32 id;
 
     id = arg1 - 0x2C;
     if (id <= 4) {
-        fn_80165394(arg0->f60_p->f64, id + 0x3F, 0, -1, lbl_805730A0, lbl_805730A0);
+        SlgArmsSprite_SetAction(arg0->f60_p->f64, id + 0x3F, 0, -1, lbl_805730A0, lbl_805730A0);
     }
     fn_801590DC(arg0, lbl_805730A0);
     fn_8015927C(arg0, lbl_805730A0);
@@ -663,7 +663,7 @@ void fn_8015C4A0(SlgArmsMainGauge *arg0) {
 }
 
 void fn_8015C4D0(SlgArmsMainGauge *arg0) {
-    Obj80406E20 *SlgUnits_FindById(S8019F284 *, s32);
+    SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
     extern S_isBusy_8015B674 *gSlgWork;
     s32 i;
 
@@ -702,7 +702,7 @@ void fn_8015C538(SlgArmsMainGauge *arg0) {
 
 void fn_8015C5D8(SlgArmsMainGauge *arg0) {
 void fn_80159EE8(void *, f32);
-Obj80406E20 *SlgUnits_FindById(S8019F284 *, s32);
+SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
 extern S_isBusy_8015B674 *gSlgWork;
 extern const f32 lbl_805730A4;
 s32 state=SlgUnits_FindById(&gSlgWork->f64,arg0->f198)->f3F8;

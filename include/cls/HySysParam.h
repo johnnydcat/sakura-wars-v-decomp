@@ -1,7 +1,7 @@
 #ifndef CLS_HYSYSPARAM_H
 #define CLS_HYSYSPARAM_H
 #include "common.h"
-/* T_lbl_8043B210: the system parameter block lbl_8043B210 (.bss, 0x60 bytes) that the Gnk init fills and passes to the
+/* T_lbl_8043B210: the system parameter block gGnkSequenceParam (.bss, 0x60 bytes) that the Gnk init fills and passes to the
  * Hyuga system init (GnkMiyakoInit -> HySystem_Init). f0 is the frame interval (GnkSetFrameInterval GnkSetFrameInterval sets
  * f0 = n and f40 = 60 / n); the game advances its timers by (f32)f0 * f44 per update. */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;

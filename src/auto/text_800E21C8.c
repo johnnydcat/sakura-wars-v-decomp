@@ -1,6 +1,6 @@
 /* Functions from 0x800E21C8 to 0x800E22D4, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/S800E1CC0.h"
+#include "cls/SysNowLoading.h"
 /* structs of this unit (struct conversion, hgen) */
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
@@ -23,7 +23,7 @@ void SysNowLoading_Update(void *arg0);
 
 void SysNowLoading_Draw(void *arg0);
 
-void SysNowLoading_Exec(S800E1CC0 *arg0) {
+void SysNowLoading_Exec(SysNowLoading *arg0) {
  s32 GnkHbmIsActive(); s32 WdcIsActive();
  void SysNowLoading_Update(void *); void SysNowLoading_Draw(void *);
  if(WdcIsActive()!=0 || GnkHbmIsActive()!=0) return;
@@ -47,11 +47,11 @@ void SysNowLoadingCreate(void) {
 }
 
 void SysNowLoadingExec(void) {
-    void SysNowLoading_Exec(S800E1CC0 *);
+    void SysNowLoading_Exec(SysNowLoading *);
     extern s32 *gSysNowLoading;
 
     if (gSysNowLoading != NULL) {
-        SysNowLoading_Exec((S800E1CC0 *)gSysNowLoading);
+        SysNowLoading_Exec((SysNowLoading *)gSysNowLoading);
     }
 }
 
@@ -62,14 +62,14 @@ void SysNowLoadingBindTpl(void) {
     }
 }
 
-void fn_800E22A0(void) {
+void SysNowLoading_End(void) {
     extern s32 *gSysNowLoading;
     if ((s32 *) gSysNowLoading != NULL) {
         *gSysNowLoading = 9;
     }
 }
 
-s32 fn_800E22B8(void) {
+s32 SysNowLoading_GetState(void) {
     extern s32 *gSysNowLoading;
 
     if (gSysNowLoading != NULL) {

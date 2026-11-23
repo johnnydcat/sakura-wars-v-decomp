@@ -1,8 +1,8 @@
 /* Functions from 0x801B9B68 to 0x801B9E38, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/SlgMsgRouter.h"
-#include "cls/Obj80406E20.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cls/SlgUnit.h"
+#include "cpp/SlgUnit.hpp"
 #include "cls/GameGlobals.h"
 
 extern "C" {
@@ -15,7 +15,7 @@ extern "C" {
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_801B9B68 { S_fn_80197728_801B9B68_MEMBERS } S_fn_80197728_801B9B68;
-/* S801B9B68: first parameter of fn_801B9B68, fn_801B9C84 (merged) */
+/* S801B9B68: first parameter of SlgStateRequest_Process, SlgStateRequest_Update (merged) */
 typedef struct S801B9B68 {
     u8 p0[0x44];
     struct T_fn_801B9B68_p *f44;
@@ -111,14 +111,14 @@ s32 SlgUnits_FindEntryById(S8019F284 *arg0, u32 arg1);
 
 extern const char lbl_803C2BB0[];
 
-void fn_801A5B68(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void SlgUnit_ChangeState(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 
 void * SlgMsgRouter_dtor(void *arg0, s32 arg1);
 
-void fn_801B9B68(S801B9B68 *arg0) {
-void fn_801B9DB8(void *,T_fn_801B9B68_p *);
+void SlgStateRequest_Process(S801B9B68 *arg0) {
+void SlgStateRequest_Apply(void *,T_fn_801B9B68_p *);
 extern T_lbl_8056FFBC *gSlgWork;
 
 f32 limit; s32 take; T_fn_801B9B68_obj *obj; T_fn_801B9B68_p *p; T_fn_801B9B68_p *q;
@@ -136,14 +136,14 @@ else take=0;
 }
 q=q->f1C;
 }
-if(take) fn_801B9DB8((void*)arg0,p);
+if(take) SlgStateRequest_Apply((void*)arg0,p);
 p->f18=1;
 }
 next:
 p=p->f1C;
 }
 }
-void fn_801B9C84(S801B9B68 *arg0) {
+void SlgStateRequest_Update(S801B9B68 *arg0) {
     M2C_UNK GnkDelete(void *);
     extern T_lbl_8056FFC8 *gSlgRoot;
     
@@ -171,7 +171,7 @@ void fn_801B9C84(S801B9B68 *arg0) {
     }
 }
 
-M2C_UNK fn_801B9D28(s32 arg0, T_fn_801B9D28_arg1 *arg1) {
+M2C_UNK SlgStateRequest_Push(s32 arg0, T_fn_801B9D28_arg1 *arg1) {
     void *GnkNew(s32);
     T_fn_801B9D28_p *p;
     T_fn_801B9D28_p *n;
@@ -192,17 +192,17 @@ M2C_UNK fn_801B9D28(s32 arg0, T_fn_801B9D28_arg1 *arg1) {
     n->f18 = 0;
 }
 
-void fn_801B9DB8(void *arg0, T_fn_801B9B68_p *arg1) {
+void SlgStateRequest_Apply(void *arg0, T_fn_801B9B68_p *arg1) {
     void *SlgUnits_FindEntryById(S8019F284 *, s32);
-    void fn_801A5B68(void *, s32, s32, s32);
+    void SlgUnit_ChangeState(void *, s32, s32, s32);
     extern T_lbl_8056FFBC *gSlgWork;
-    Obj80406E20 *p;
+    SlgUnit *p;
 
     T_fn_801B9B68_p *arg1_s = (T_fn_801B9B68_p *)arg1;
-    p = (Obj80406E20 *)SlgUnits_FindEntryById(&gSlgWork->f64_s, ((s32)arg1->f4));
+    p = (SlgUnit *)SlgUnits_FindEntryById(&gSlgWork->f64_s, ((s32)arg1->f4));
     if (p != NULL) {
         if (p->f3F8 != arg1_s->f8) {
-            fn_801A5B68(p, arg1->f8, arg1->fC, arg1->f10);
+            SlgUnit_ChangeState(p, arg1->f8, arg1->fC, arg1->f10);
         } else {
             Obj80406E20_f400 *sub;
             sub = (Obj80406E20_f400 *)p->f400;

@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ804395E4_H
 #define CLS_OBJ804395E4_H
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 typedef struct Obj804393A0_f8C Obj804393A0_f8C;
 #define Obj804393A0_f8C_MEMBERS \
     u8 p0[0x4]; \
@@ -11,8 +11,8 @@ typedef struct Obj804393A0_f8C Obj804393A0_f8C;
     u8 p20[0x8]; \
     s32 f28;
 struct Obj804393A0_f8C { Obj804393A0_f8C_MEMBERS };
-/* IzFileBase: vtable IzFileBase_vtbl (auto/text_8037A490.c); ctor/dtor IzFileBase_ctor, IzFileBase_dtor; base Obj803DF4E0
-   (the Obj803DF4E0 members, with the half word at 0x16) */
+/* IzFileBase: vtable IzFileBase_vtbl (auto/text_8037A490.c); ctor/dtor IzFileBase_ctor, IzFileBase_dtor; base IzBase
+   (the IzBase members, with the half word at 0x16) */
 #define Obj804395E4_MEMBERS \
     s32 f0; \
     u32 f4; \
@@ -49,7 +49,7 @@ struct Obj804393A0_f8C { Obj804393A0_f8C_MEMBERS };
 typedef struct IzFileBase { Obj804395E4_MEMBERS } IzFileBase;
 /* IzAdxFile: vtable IzAdxFile_vtbl (auto/text_803750B8.cpp); ctor/dtor IzAdxFile_ctor, IzAdxFile_ctor2, IzAdxFile_dtor; alloc size 0x9C/0xC4; base IzFileBase */
 #define Obj804393A0_MEMBERS \
-    /* the IzFileBase (= Obj803DF4E0) members, with the half word at 0x16 */ \
+    /* the IzFileBase (= IzBase) members, with the half word at 0x16 */ \
     s32 f0; \
     u32 f4; \
     s32 f8; \

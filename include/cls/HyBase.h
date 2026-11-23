@@ -1,18 +1,18 @@
 #ifndef CLS_OBJ80438A40_H
 #define CLS_OBJ80438A40_H
-#include "cls/Obj803DF4E0.h"
-/* HyBase: vtable HyBase_vtbl (Izumi/text_8035F2E4.c); ctor/dtor HyBase_ctor, HyBase_dtor; base Obj803DF4E0 */
+#include "cls/IzBase.h"
+/* HyBase: vtable HyBase_vtbl (Izumi/text_8035F2E4.c); ctor/dtor HyBase_ctor, HyBase_dtor; base IzBase */
 #define Obj80438A40_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct HyBase { Obj80438A40_MEMBERS } HyBase;
-/* Obj80438980: vtable lbl_80438980 (Izumi/text_8035DB80.c); ctor/dtor fn_8035DD74, fn_8035DDBC; base HyBase */
+/* HyCollider: vtable HyCollider_vtbl (Izumi/text_8035DB80.c); ctor/dtor HyCollider_ctor, HyCollider_dtor; base HyBase */
 #define Obj80438980_MEMBERS \
     Obj80438A40_MEMBERS
-typedef struct Obj80438980 { Obj80438980_MEMBERS } Obj80438980;
-/* Obj804389A0: vtable lbl_804389A0 (Izumi/text_8035DB80.c); ctor/dtor fn_8035DB80; alloc size 0x50; base HyBase */
+typedef struct HyCollider { Obj80438980_MEMBERS } HyCollider;
+/* HyCollCache: vtable HyCollCache_vtbl (Izumi/text_8035DB80.c); ctor/dtor HyCollCache_ctor; alloc size 0x50; base HyBase */
 #define Obj804389A0_MEMBERS \
     Obj80438A40_MEMBERS
-typedef struct Obj804389A0 { Obj804389A0_MEMBERS } Obj804389A0;
+typedef struct HyCollCache { Obj804389A0_MEMBERS } HyCollCache;
 /* HyCamera: vtable HyCamera_vtbl (Izumi/text_8035E494.c); ctor/dtor HyCamera_ctor, HyCamera_ctor2, HyCamera_dtor; alloc size 0xF8; base HyBase */
 #define Obj804389C0_MEMBERS \
     Obj80438A40_MEMBERS \

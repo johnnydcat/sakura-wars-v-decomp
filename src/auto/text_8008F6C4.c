@@ -10,7 +10,7 @@
     u8 pC[0x4]; \
     s32 f10;
 typedef struct S_SetString90B48_8008F6C4 { S_SetString90B48_8008F6C4_MEMBERS } S_SetString90B48_8008F6C4;
-/* S8009094C: first parameter of fn_8009094C, fn_800909CC */
+/* S8009094C: first parameter of MrsStrIterReadInt, MrsStrIterReadFloat */
 #define S8009094C_MEMBERS \
     u8 p0[0xC]; \
     u8 fC; \
@@ -102,23 +102,23 @@ typedef struct Entry {
         s32 value;
     } Entry;
 
-s32 fn_8008F6C4(T_fn_8008F6C4_arg0 *arg0) {
+s32 MrsMesGetFlagType(T_fn_8008F6C4_arg0 *arg0) {
     M2C_UNK IzStrIter_Next(void *, s32);
-    extern const Entry lbl_803B8640[7];
+    extern const Entry MrsMesFlagTypeTable[7];
     s32 i;
     u8 c;
 
     c = arg0->fC;
     for (i = 0; i < 7; i++) {
-        if (c == lbl_803B8640[i].c) {
+        if (c == MrsMesFlagTypeTable[i].c) {
             IzStrIter_Next((void *) arg0, 1);
-            return lbl_803B8640[i].value;
+            return MrsMesFlagTypeTable[i].value;
         }
     }
     return -1;
 }
 
-void fn_8008F73C(s32 *arg0, const Variant *arg1) {
+void MrsMesValueToString(s32 *arg0, const Variant *arg1) {
     M2C_UNK IzString_Format(s32 *, const char *, ...);
     M2C_UNK IzString_ToZenkaku(s32 *);
     s32 IzStringRep_Create(s32 *, s32, s32, M2C_UNK);
@@ -184,7 +184,7 @@ void fn_8008F73C(s32 *arg0, const Variant *arg1) {
 
 #pragma push
 #pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
+void MrsMesExpandText(s32 *arg0, s32 arg1, s32 arg2) {
     typedef struct {
         void *vtable;
         u8 pad4[8];
@@ -200,8 +200,8 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
     s32 IzStringRep_Create(s32 *, s32, s32, M2C_UNK);
     s32 IzStringRep_Append(s32 *, s32, const char *);
     M2C_UNK IzFree(void *, M2C_UNK);
-    s32 fn_80090750(void *, s32);
-    s32 fn_8009094C(S8009094C *);
+    s32 MrsStrIterMatch(void *, s32);
+    s32 MrsStrIterReadInt(S8009094C *);
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK ScrProcess_ReadFlag(Variant *, s32, s32, s32);
     void ScrReadFlag(void *, s32, s32);
@@ -279,9 +279,9 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
         ch=(const char *)&it.ch;tmp2obj=&tmp2.obj;tmp1obj=&tmp1.obj;
         color=lbl_8056F3F0;close=lbl_8056F3F8;unknown=lbl_8056F3FC;endtag=lbl_8056F400;at=lbl_8056F404;second=lbl_8056F3EC;first=lbl_8056F3E4;
         while (it.state != 2) {
-            if (fn_80090750(&it, (s32) lbl_8056F3E0)) {
+            if (MrsStrIterMatch(&it, (s32) lbl_8056F3E0)) {
                 APPEND(first)
-            } else if (fn_80090750(&it, (s32) lbl_8056F3E8)) {
+            } else if (MrsStrIterMatch(&it, (s32) lbl_8056F3E8)) {
                 APPEND(second)
             } else if ((s8) it.ch == 0x3C) {
                 IzStrIter_Next(&it, 1);
@@ -295,7 +295,7 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
                     APPEND(close)
                     IzStrIter_Next(&it, 1);
                 } else {
-                    tag = fn_8008F6C4((T_fn_8008F6C4_arg0 *)(&it));
+                    tag = MrsMesGetFlagType((T_fn_8008F6C4_arg0 *)(&it));
                     if (tag == -1) {
                         APPEND(unknown)
                         while (it.state != 2 && (num=it.ch) != 0x3E) {
@@ -305,7 +305,7 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
                         APPEND(endtag)
                         IzStrIter_Next(&it, 1);
                     } else {
-                        num = fn_8009094C((S8009094C *)(&it));
+                        num = MrsStrIterReadInt((S8009094C *)(&it));
                         var.obj = (void *)zero;
                         var.value.i = zero;
                         var.type = zero;
@@ -322,7 +322,7 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
                                 RELEASE(tmp2.obj)
                             }
                         }
-                        fn_8008F73C(&str, &var);
+                        MrsMesValueToString(&str, &var);
                         cur = *arg0;
                         if (cur != 0 && ((T_fn_8008F8D0_cur *)cur)->f4 > 0) {
                             if (str != 0) {
@@ -378,7 +378,7 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
 }
 #pragma pop
 
-void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
+void MrsMesExpandTextPlain(s32 *arg0, s32 arg1, s32 arg2) {
     typedef struct {
         void *vtable;
         u8 pad4[8];
@@ -394,8 +394,8 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
     s32 IzStringRep_Create(s32 *, s32, s32, M2C_UNK);
     s32 IzStringRep_Append(s32 *, s32, const char *);
     M2C_UNK IzFree(void *, M2C_UNK);
-    s32 fn_80090750(void *, s32);
-    s32 fn_8009094C(S8009094C *);
+    s32 MrsStrIterMatch(void *, s32);
+    s32 MrsStrIterReadInt(S8009094C *);
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK ScrProcess_ReadFlag(Variant *, s32, s32, s32);
     void ScrReadFlag(void *, s32, s32);
@@ -441,7 +441,7 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
         first = lbl_8056F3E4;
         ch = (const char *)&it.ch;
         while (it.state != 2) {
-            if (fn_80090750(&it, (s32) lbl_8056F3E0)) {
+            if (MrsStrIterMatch(&it, (s32) lbl_8056F3E0)) {
                 s = first;
                 if (s != NULL && *s != 0) {
                     len = strlen((s32) s);
@@ -449,7 +449,7 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
                     cur = (T_fn_8008F8D0_cur *)String_AppendBuffer(self, ((s32)cur), s, len);
                     *self = ((s32)cur);
                 }
-            } else if (fn_80090750(&it, (s32) lbl_8056F3E8)) {
+            } else if (MrsStrIterMatch(&it, (s32) lbl_8056F3E8)) {
                 s = second;
                 if (s != NULL && *s != 0) {
                     len = strlen((s32) s);
@@ -459,14 +459,14 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
                 }
             } else if ((s8) it.ch == 0x3C) {
                 IzStrIter_Next(&it, 1);
-                tag = fn_8008F6C4((T_fn_8008F6C4_arg0 *)(&it));
+                tag = MrsMesGetFlagType((T_fn_8008F6C4_arg0 *)(&it));
                 if (tag == -1) {
                     while (it.state != 2 && (s32) it.ch != 0x3E) {
                         IzStrIter_Next(&it, 1);
                     }
                     IzStrIter_Next(&it, 1);
                 } else {
-                    num = fn_8009094C((S8009094C *)(&it));
+                    num = MrsStrIterReadInt((S8009094C *)(&it));
                     var.obj = (void *)zero;
                     var.value.i = zero;
                     var.type = zero;
@@ -497,7 +497,7 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
                             }
                         }
                     }
-                    fn_8008F73C(&str, &var);
+                    MrsMesValueToString(&str, &var);
                     cur = (T_fn_8008F8D0_cur *)(*self);
                     if (cur != 0 && cur->f4 > 0) {
                         if (str != 0) {
@@ -569,7 +569,7 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
     IzStrIter_dtor(&it, 0);
 }
 
-s32 fn_80090578(s32 arg0) {
+s32 MrsMesHasFlagTag(s32 arg0) {
     typedef struct {
         void *vtable;
         u8 pad4[8];
@@ -591,7 +591,7 @@ s32 fn_80090578(s32 arg0) {
     while (it.state != 2) {
         if ((s32) it.ch == 0x3C) {
             IzStrIter_Next(&it, 1);
-            if (fn_8008F6C4((T_fn_8008F6C4_arg0 *)(&it)) != -1) {
+            if (MrsMesGetFlagType((T_fn_8008F6C4_arg0 *)(&it)) != -1) {
                 IzStrIter_dtor(&it, 0);
                 return 1;
             }
@@ -604,7 +604,7 @@ s32 fn_80090578(s32 arg0) {
     IzStrIter_dtor(&it, 0);
     return 0;
 }
-s32 fn_80090650(s32 arg0) {
+s32 MrsMesHasBangTag(s32 arg0) {
     s32 IzStringRep_Create(s32 *, s32, s32, M2C_UNK);
     s32 IzString_Find(s32 *, u8 *, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
@@ -654,7 +654,7 @@ s32 fn_80090650(s32 arg0) {
     return 0;
 }
 
-s32 fn_80090750(void *arg0, s32 arg1) {
+s32 MrsStrIterMatch(void *arg0, s32 arg1) {
 M2C_UNK IzStrIter_ctor(void *);
 M2C_UNK IzStrIter_dtor(void *,s32);
 M2C_UNK IzStrIter_Attach(void *,s32);
@@ -679,7 +679,7 @@ IzStrIter_Next(a,1); IzStrIter_Next(b,1);
 IzStrIter_Copy(arg0,a); { Obj80439F90_f8 *obj = sp8; if (obj) { s32 count = obj->f8-1; obj->f8=count; if (!count) IzFree(obj,0); }} IzStrIter_dtor(b,0); IzStrIter_dtor(a,0); return 1;
 }
 
-s32 fn_8009094C(S8009094C *arg0) {
+s32 MrsStrIterReadInt(S8009094C *arg0) {
     M2C_UNK IzStrIter_Next(void *, s32);
     s32 n;
     s32 t;
@@ -700,7 +700,7 @@ s32 fn_8009094C(S8009094C *arg0) {
     return n;
 }
 
-f32 fn_800909CC(S8009094C *arg0) {
+f32 MrsStrIterReadFloat(S8009094C *arg0) {
  M2C_UNK GnkErrorf(const char *,...);
  M2C_UNK IzStrIter_Next(void *,s32);
 
@@ -825,13 +825,13 @@ void MrsLoadPartsHsl(void *arg0, GnuParts *arg1) {
     arg1->fF0 = (arg1->fF0 & 0xFFFF0000) | (u16)t33.i.lo;
 }
 
-s32 fn_800914AC(void){
-s32 fn_80092B34(u64);void ScrReadFlag(void*,s32,s32);M2C_UNK IzFree(void*,M2C_UNK);
-extern s32 lbl_8056FE10;
+s32 MrsIsSkip(void){
+s32 MrsPad_IsHold(u64);void ScrReadFlag(void*,s32,s32);M2C_UNK IzFree(void*,M2C_UNK);
+extern s32 gMrsDebugSkip;
 Variant a,b,c,d; s32 cond,buttons,value,mode,count;Obj80439F90_f8 *obj;
-buttons=fn_80092B34(0x200)|fn_80092B34(0x800);
+buttons=MrsPad_IsHold(0x200)|MrsPad_IsHold(0x800);
 ScrReadFlag(&a,2,3);if(a.type==0)mode=a.value.i;else if(a.type==1)mode=(s32)a.value.f;else mode=0;if(&a.obj!=NULL){obj=a.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
-if(lbl_8056FE10)mode=5;
+if(gMrsDebugSkip)mode=5;
 else{ScrReadFlag(&b,0,16);if(b.type==0)value=b.value.i;else if(b.type==1)value=(s32)b.value.f;else value=0;cond=value==0;if(&b.obj!=NULL){obj=b.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}if(cond)mode=0;}
 switch(mode){case 0:case 3:case 6:return 0;
 case 1:ScrReadFlag(&c,2,18);if(c.type==0)value=c.value.i;else if(c.type==1)value=(s32)c.value.f;else value=0;if(&c.obj!=NULL){obj=c.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}return value!=0;
@@ -842,8 +842,8 @@ switch(mode){case 4:ScrReadFlag(&d,2,18);if(d.type==0)value=d.value.i;else if(d.
 return 0;
 }
 
-f32 fn_80091774(void) {
-    s32 fn_800914AC(void);
+f32 MrsGetMesCharWait(void) {
+    s32 MrsIsSkip(void);
     void ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     
@@ -858,7 +858,7 @@ f32 fn_80091774(void) {
     s32 cond;
 
     flag = 0;
-    cond = fn_800914AC() != 0;
+    cond = MrsIsSkip() != 0;
     if (cond != 0) {
         ScrReadFlag(&a, 2, 4);
         flag = 1;
@@ -925,8 +925,8 @@ f32 fn_80091774(void) {
     return result;
 }
 
-f32 fn_8009195C(void) {
-    s32 fn_800914AC(void);
+f32 MrsGetMesPageWait(void) {
+    s32 MrsIsSkip(void);
     void ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     
@@ -941,7 +941,7 @@ f32 fn_8009195C(void) {
     s32 cond;
 
     flag = 0;
-    cond = fn_800914AC() != 0;
+    cond = MrsIsSkip() != 0;
     if (cond != 0) {
         ScrReadFlag(&a, 2, 5);
         flag = 1;
@@ -1011,8 +1011,8 @@ f32 fn_8009195C(void) {
     return result;
 }
 
-s32 fn_80091B58(void) {
-    s32 fn_800914AC(void);
+s32 MrsGetMesAutoMode(void) {
+    s32 MrsIsSkip(void);
     void ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant b;
@@ -1022,7 +1022,7 @@ s32 fn_80091B58(void) {
     s32 result;
     s32 count;
 
-    if (fn_800914AC() != 0) {
+    if (MrsIsSkip() != 0) {
         ScrReadFlag(&b, 2, 0x11);
         if (b.type == 0) {
             value = b.value.i;
@@ -1066,13 +1066,13 @@ s32 fn_80091B58(void) {
     return result;
 }
 
-f32 fn_80091C8C(void) {
-s32 fn_800914AC(void);
+f32 MrsGetActionSpeed(void) {
+s32 MrsIsSkip(void);
 void ScrReadFlag(void *,s32,s32);
 M2C_UNK IzFree(void *,M2C_UNK);
 
 Variant a; Variant b; f32 result; Obj80439F90_f8 *obj; s32 count;
-if(fn_800914AC()!=0) {
+if(MrsIsSkip()!=0) {
 ScrReadFlag(&a,2,15);
 if(a.type==0) result=(f32)a.value.i;
 else if(a.type==1) result=a.value.f;
@@ -1103,8 +1103,8 @@ if(result<=0.00100000005f) result=1.0f;
 return result;
 }
 
-f32 fn_80091DE0(void) {
-    s32 fn_800914AC(void);
+f32 MrsGetFadeSpeed(void) {
+    s32 MrsIsSkip(void);
     void ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     
@@ -1114,7 +1114,7 @@ f32 fn_80091DE0(void) {
     Obj80439F90_f8 *obj;
     s32 count;
 
-    if (fn_800914AC() != 0) {
+    if (MrsIsSkip() != 0) {
         ScrReadFlag(&a, 2, 0x10);
         if (a.type == 0) {
             result = (f32) a.value.i;
@@ -1159,17 +1159,17 @@ f32 fn_80091DE0(void) {
     return result;
 }
 
-s32 fn_80091F34(void) {
-    extern s32 lbl_8056FE10;
-    return lbl_8056FE10;
+s32 MrsGetDebugSkip(void) {
+    extern s32 gMrsDebugSkip;
+    return gMrsDebugSkip;
 }
 
 /* .data 803EA938-803EA948 */
 char lbl_803EA938[15] = "Too many dots!";
 
-const Entry lbl_803B8640[7] = { { 115, 0 }, { 103, 1 }, { 109, 2 }, { 100, 3 }, { 119, 4 }, { 116, 5 }, { 114, 6 } };
+const Entry MrsMesFlagTypeTable[7] = { { 115, 0 }, { 103, 1 }, { 109, 2 }, { 100, 3 }, { 119, 4 }, { 116, 5 }, { 114, 6 } };
 
-s32 lbl_8056FE10 = 0;
+s32 gMrsDebugSkip = 0;
 
 char lbl_8056F3D8[3] = "%d";
 char lbl_8056F3DC[3] = "%f";

@@ -1,6 +1,6 @@
 /* Functions from 0x8037D4C8 to 0x8037E0B4, a part of text_80379718.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 struct Pool_lbl_803DA3E8 {
     char s0[23];
     char s17[25];
@@ -71,7 +71,7 @@ typedef struct T_fn_8037DE9C_arg0 { union { u8 unused; u32 f0; }; u8 p4[0x8]; vo
 
 M2C_UNK IzWarning(const void *, ...);
 
-u32 fn_8037EF34(u32);
+u32 IzFourCC(u32);
 
 typedef void Fn_8037D88C_t(void *, s32);
 typedef struct HeapHead8037 {
@@ -96,7 +96,7 @@ typedef struct BlockHead8037 {
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -329,11 +329,11 @@ unlinked:
 M2C_UNK IzHeapBlock_AddRef(V_fn_8037DAC4_arg0 *arg0, s32 arg1) {
     M2C_UNK IzWarning(const void *, ...);
     M2C_UNK IzInfo(const void *, ...);
-    u32 fn_8037EF34(u32);
+    u32 IzFourCC(u32);
     extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
     u32 count;
 
-    if (arg0 == NULL || (arg0[-1].f0 != 0x80485A49 && arg0[-1].f0 != fn_8037EF34(0x21555345))) {
+    if (arg0 == NULL || (arg0[-1].f0 != 0x80485A49 && arg0[-1].f0 != IzFourCC(0x21555345))) {
         IzWarning(lbl_803DA3E8.s7E, arg1);
         return 0;
     }
@@ -348,10 +348,10 @@ M2C_UNK IzHeapBlock_AddRef(V_fn_8037DAC4_arg0 *arg0, s32 arg1) {
 
 s32 IzHeapBlock_GetSize(V_fn_8037DB84_arg0 *arg0, s32 arg1) {
     M2C_UNK IzWarning(const void *, ...);
-    u32 fn_8037EF34(u32);
+    u32 IzFourCC(u32);
     extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
 
-    if (arg0 == NULL || ((arg0[-1].f0 & 0xFFFFFF) != 0x485A49 && arg0[-1].f0 != fn_8037EF34(0x21555345))) {
+    if (arg0 == NULL || ((arg0[-1].f0 & 0xFFFFFF) != 0x485A49 && arg0[-1].f0 != IzFourCC(0x21555345))) {
         IzWarning(lbl_803DA3E8.s7E, arg1);
         return 0;
     }
@@ -360,10 +360,10 @@ s32 IzHeapBlock_GetSize(V_fn_8037DB84_arg0 *arg0, s32 arg1) {
 
 s32 IzHeapBlock_GetTag(V_fn_8037DC10_arg0 *arg0, s32 arg1) {
     M2C_UNK IzWarning(const void *, ...);
-    u32 fn_8037EF34(u32);
+    u32 IzFourCC(u32);
     extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
 
-    if (arg0 == NULL || (arg0[-1].f0 != 0x80485A49 && arg0[-1].f0 != fn_8037EF34(0x21555345))) {
+    if (arg0 == NULL || (arg0[-1].f0 != 0x80485A49 && arg0[-1].f0 != IzFourCC(0x21555345))) {
         IzWarning(lbl_803DA3E8.s7E, arg1);
         return 0;
     }
@@ -378,10 +378,10 @@ typedef struct V_fn_8037DC98_arg0 {
 } V_fn_8037DC98_arg0;
 s32 IzHeapBlock_GetRefCount(V_fn_8037DC98_arg0 *arg0, s32 arg1) {
     M2C_UNK IzWarning(const void *, ...);
-    u32 fn_8037EF34(u32);
+    u32 IzFourCC(u32);
     extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
 
-    if (arg0 == 0 || (arg0[-1].f0 != 0x80485A49 && arg0[-1].f0 != fn_8037EF34(0x21555345))) {
+    if (arg0 == 0 || (arg0[-1].f0 != 0x80485A49 && arg0[-1].f0 != IzFourCC(0x21555345))) {
         IzWarning(lbl_803DA3E8.s7E, arg1);
         return 0;
     }
@@ -476,14 +476,14 @@ s32 IzHeapArea_GetFirstBlock(s32 arg0, s32 arg1) {
 
 s32 IzHeapBlock_GetNext(T_fn_8037DE9C_arg0 *arg0, s32 arg1) {
     M2C_UNK IzWarning(const void *, ...);
-    u32 fn_8037EF34(u32);
+    u32 IzFourCC(u32);
     extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
     u32 temp_r31;
     void *temp_r3;
 
     if (arg0 != NULL) {
         temp_r31 = arg0[-1].f0;
-        if (temp_r31 == fn_8037EF34(0x21555345)) {
+        if (temp_r31 == IzFourCC(0x21555345)) {
             return 0;
         }
         if ((temp_r31 & 0xFFFFFF) == 0x485A49) {
@@ -515,7 +515,7 @@ typedef struct V_fn_8037DF48_var_r30 {
 } V_fn_8037DF48_var_r30;
 void *IzSysAlloc(s32 arg0, s32 arg1, s32 arg2) {
     s32 GnkMalloc(s32);
-    u32 fn_8037EF34(u32);
+    u32 IzFourCC(u32);
     s32 temp_r3;
     u32 var_r30;
     u32 temp_r0;
@@ -531,7 +531,7 @@ void *IzSysAlloc(s32 arg0, s32 arg1, s32 arg2) {
         var_r30 -= temp_r0;
     }
     ((V_fn_8037DF48_var_r30 *)var_r30)[-1].f4 = arg2;
-    ((V_fn_8037DF48_var_r30 *)var_r30)[-1].f0 = fn_8037EF34(0x21555345);
+    ((V_fn_8037DF48_var_r30 *)var_r30)[-1].f0 = IzFourCC(0x21555345);
     ((V_fn_8037DF48_var_r30 *)var_r30)[-1].f18 = 0;
     ((V_fn_8037DF48_var_r30 *)var_r30)[-1].f1C = arg0;
     ((V_fn_8037DF48_var_r30 *)var_r30)[-1].f10 = temp_r3;
@@ -555,7 +555,7 @@ typedef struct V_fn_8037DFEC_arg0 {
 void IzSysFree(V_fn_8037DFEC_arg0 *arg0, s32 arg1) {
     M2C_UNK IzError(const void *, ...);
     Fn_8037D88C_t IzHeapArea_Free;
-    u32 fn_8037EF34(u32);
+    u32 IzFourCC(u32);
     M2C_UNK GnkFree(s32);
     extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
 
@@ -569,7 +569,7 @@ void IzSysFree(V_fn_8037DFEC_arg0 *arg0, s32 arg1) {
         IzHeapArea_Free((void *)arg0, arg1);
         return;
     }
-    if (arg0[-1].f0 != fn_8037EF34(0x21555345)) {
+    if (arg0[-1].f0 != IzFourCC(0x21555345)) {
 error:
         IzError(lbl_803DA3E8.s66, arg1);
         return;
@@ -578,7 +578,7 @@ error:
         arg0[-1].f28--;
         return;
     }
-    arg0[-1].f0 = fn_8037EF34(0x46524545);
+    arg0[-1].f0 = IzFourCC(0x46524545);
     GnkFree(arg0[-1].f10);
 }
 

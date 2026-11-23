@@ -1,6 +1,6 @@
 /* Functions from 0x80055D68 to 0x800564BC, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Obj803E6A78_f2C_key { u8 p0[0x4]; struct Obj803E6A78_f30 *f4; } Obj803E6A78_f2C_key;
@@ -67,7 +67,7 @@ struct T_fn_80055F40_obj_f30 { T_fn_80055F40_obj_f30_MEMBERS };
 struct T_fn_800560E0_result2 { T_fn_800560E0_result2_MEMBERS };
 extern void *AbkAction251_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -82,7 +82,7 @@ M2C_UNK AbkNew(s32 arg0);
 
 void AbkDelete(void);
 
-void * fn_8001FE80(void *arg0, s32 arg1);
+void * AbkData_GetResource(void *arg0, s32 arg1);
 
 void AbkAction_ResetParams(void);
 
@@ -209,8 +209,8 @@ void AbkAction251_CalcUpdate(AbkAction251 *arg0, f32 dt) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_800560E0(AbkAction251 *arg0);
 s32 fn_800560E0(AbkAction251 *arg0) {
-void *fn_8001FE80(void*,s32);
-M2C_UNK fn_8036AF20(s32,s32);
+void *AbkData_GetResource(void*,s32);
+M2C_UNK HyObject_SetF44(s32,s32);
 M2C_UNK HyObject_SetF50(s32,s32);
 
 f32 IzItoF(s32);
@@ -234,7 +234,7 @@ table=parent->f30;
 idx=p->f4;count=table->f0;
 if(ABDA_SWAP32(idx)>=ABDA_SWAP32(count)){arg0->f0|=0x40000000;return 0;}
 id=*table->f4[ABDA_SWAP32(idx)];
-result=fn_8001FE80(arg0->f8,ABDA_SWAP32(id));
+result=AbkData_GetResource(arg0->f8,ABDA_SWAP32(id));
 if(!result || (frame=(arg0->f30)->f8,(s32)ABDA_SWAP32(frame)>=result->f3C)) {arg0->f0|=0x40000000;return 0;}
 (arg0->f28)->f34=result;
 (arg0->f28)->f38=ABDA_SWAP32(frame);
@@ -243,9 +243,9 @@ table2=parent->f30;
 idx2=p->f4;count2=table2->f18;
 if(ABDA_SWAP32(idx2)>=ABDA_SWAP32(count2)){arg0->f0|=0x40000000;return 0;}
 id2=*table2->f1C[ABDA_SWAP32(idx2)];
-result2=fn_8001FE80(arg0->f8,ABDA_SWAP32(id2));
+result2=AbkData_GetResource(arg0->f8,ABDA_SWAP32(id2));
 if(!result2 || (frame2=(arg0->f30)->f8,(s32)ABDA_SWAP32(frame2)>=result2->f3C)) {arg0->f0|=0x40000000;return 0;}
-fn_8036AF20(((s32)(arg0->f28)->f20),(s32)result2);
+HyObject_SetF44(((s32)(arg0->f28)->f20),(s32)result2);
 HyObject_SetF50(((s32)(arg0->f28)->f20),ABDA_SWAP32(frame2));
 }
 data=arg0->f30;

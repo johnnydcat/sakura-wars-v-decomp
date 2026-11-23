@@ -77,7 +77,7 @@ struct T_8004BDE8_3 { T_8004BDE8_3_MEMBERS };
 struct T_8004BDE8_4 { T_8004BDE8_4_MEMBERS };
 extern void *AbkAction709_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -132,7 +132,7 @@ void fn_80022E60(void *arg0);
 
 s32 fn_80022E70(void *arg0);
 
-f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
+f32 AbkCalcEase(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
 void AbkAction_AddParam(void);
 
@@ -141,7 +141,7 @@ void AbkAction_AddParam(void);
 M2C_UNK AbkAction709_ctor(AbkAction709 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  void *AbkAction_ctor(void *, void *, s32, s32);
  void fn_80022E60(void *);
- void fn_8004C408(AbkAction709 *);
+ void AbkAction709_LoadKey(AbkAction709 *);
 
  u32 x;
  u32 **p;
@@ -159,7 +159,7 @@ M2C_UNK AbkAction709_ctor(AbkAction709 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
  arg0->f44=0;
  arg0->f50=0.0f;
  arg0->f48 = (struct T_Obj803E6538_48 *)0;
- fn_8004C408(arg0);
+ AbkAction709_LoadKey(arg0);
  return (M2C_UNK)arg0;
 }
 
@@ -232,7 +232,7 @@ arg0->f0 = (s32) ((s32)arg0->f0 | 0x40000000);
 }
 
 void AbkAction709_CalcUpdate(AbkAction709 *arg0, f32 farg0) {
-void fn_8004C408(AbkAction709 *);
+void AbkAction709_LoadKey(AbkAction709 *);
 
 u32 u0; f32 v0;
 u32 u1; f32 v1;
@@ -252,7 +252,7 @@ raw=arg0->f2C->f4->f0;
 if(((((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)))-1==index) arg0->f44=0;
 else arg0->f44=index+1;
 if(initial==arg0->f44) {arg0->f0|=0x40000000; return;}
-fn_8004C408(arg0);
+AbkAction709_LoadKey(arg0);
 }
 remain=arg0->f4C-arg0->f50;
 arg0->f50=farg0;
@@ -270,7 +270,7 @@ fb=*(f32*)&u2;
 v1=rawf; u1=__lwbrx(&v1,0);
 fa=*(f32*)&u1;
 raw=arg0->f48->f4;
-t=fn_800232F0(arg0,(((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)),(((mode>>24)&0xFF)|((mode>>8)&0xFF00))|((mode<<24)|((mode<<8)&0xFF0000)),fa-remain,fb,fc);
+t=AbkCalcEase(arg0,(((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)),(((mode>>24)&0xFF)|((mode>>8)&0xFF00))|((mode<<24)|((mode<<8)&0xFF0000)),fa-remain,fb,fc);
 arg0->f38=t*(arg0->f40-arg0->f3C)+arg0->f3C;
 }
 done:
@@ -315,7 +315,7 @@ void AbkAction709_CalcPost(AbkAction709 *arg0) {
     }
 }
 
-void fn_8004C408(AbkAction709 *arg0) {
+void AbkAction709_LoadKey(AbkAction709 *arg0) {
 
     T_T_Obj803E6538_2C_4 *list;
 
@@ -330,7 +330,7 @@ void fn_8004C408(AbkAction709 *arg0) {
 }
 
 void AbkAction709_OnMessage(AbkAction709 *arg0,s32 arg1,s32 arg2) {
-void fn_8004C408(AbkAction709 *);
+void AbkAction709_LoadKey(AbkAction709 *);
 u32 count;
 u32 raw;
 switch (arg1) {
@@ -341,7 +341,7 @@ count=arg0->f2C->f4->f0;
 if(ABDA_SWAP32(raw)>=ABDA_SWAP32(count)) return;
 arg0->f40=arg0->f38;
 arg0->f44=ABDA_SWAP32(raw);
-fn_8004C408(arg0);
+AbkAction709_LoadKey(arg0);
 return;
 case 1:
 if(arg2<0) return;
@@ -349,7 +349,7 @@ count=arg0->f2C->f4->f0;
 if((u32)arg2>=ABDA_SWAP32(count)) return;
 arg0->f44=arg2;
 arg0->f40=arg0->f38;
-fn_8004C408(arg0);
+AbkAction709_LoadKey(arg0);
 return;
 }
 }

@@ -1,11 +1,11 @@
 /* Functions from 0x800CD074 to 0x800CF5F4, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
-#include "cls/Obj803ED438.h"
+#include "cls/GnkTask.h"
+#include "cls/SysTaskBase.h"
 #include "cls/IzFile.h"
 #include "cls/IzPadClient.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 typedef struct Str803B9F08 {
     /* 0x000 */ char s0[0xB]; /* "def+SYSTEM" */
@@ -43,7 +43,7 @@ extern "C" {
     u8 p90[0x4]; \
     s32 f94;
 typedef struct Obj803ECECC { Obj803ECECC_MEMBERS } Obj803ECECC;
-/* SysMcIcon: vtable SysMcIcon_vtbl (auto/text_800CD074.c); ctor/dtor SysMcIcon_ctor, SysMcIcon_dtor; alloc size 0xB4; base Obj803DFE00 */
+/* SysMcIcon: vtable SysMcIcon_vtbl (auto/text_800CD074.c); ctor/dtor SysMcIcon_ctor, SysMcIcon_dtor; alloc size 0xB4; base GnkTask */
 #define Obj803ECF68_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -59,8 +59,8 @@ typedef struct SysMcIcon { Obj803ECF68_MEMBERS } SysMcIcon;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803ECECC_f7C Obj803ECECC_f7C;
 typedef struct Obj803ECF08_f78 Obj803ECF08_f78;
-typedef struct T_fn_800CD074_var T_fn_800CD074_var;
-typedef struct T_fn_800CD770_input T_fn_800CD770_input;
+typedef struct T_SysEyecatch_ctor_var T_SysEyecatch_ctor_var;
+typedef struct T_SysEyecatch_State2_input T_SysEyecatch_State2_input;
 #define Obj803ECECC_f7C_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -71,16 +71,16 @@ struct Obj803ECECC_f7C { Obj803ECECC_f7C_MEMBERS };
     u8 p8[0x10]; \
     u32 f18;
 struct Obj803ECF08_f78 { Obj803ECF08_f78_MEMBERS };
-#define T_fn_800CD074_var_MEMBERS \
+#define T_SysEyecatch_ctor_var_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
-struct T_fn_800CD074_var { T_fn_800CD074_var_MEMBERS };
-#define T_fn_800CD770_input_MEMBERS \
+struct T_SysEyecatch_ctor_var { T_SysEyecatch_ctor_var_MEMBERS };
+#define T_SysEyecatch_State2_input_MEMBERS \
     u8 p0[0x54]; \
     u32 f54; \
     u8 p58[0xC]; \
     u32 f64;
-struct T_fn_800CD770_input { T_fn_800CD770_input_MEMBERS };
+struct T_SysEyecatch_State2_input { T_SysEyecatch_State2_input_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -116,7 +116,7 @@ void GnkMsStopBGM(void *);
 void GnkMsLoadSoundHeap(void *);
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 
 void *GnkTask_New(s32);
@@ -150,14 +150,14 @@ struct VEntry {
     virtual void v06(s32 arg);
 };
 
-M2C_UNK fn_800179FC(s32, void *, ...);
+M2C_UNK GnkTagErrorf(s32, void *, ...);
 
 M2C_UNK fn_8001B480(s32, s32, s32, s32);
-void fn_800D8980(u32, s32, s32);
+void SysSE_Play(u32, s32, s32);
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 M2C_UNK GnkMainHeapFree(s32, s32);
 
-M2C_UNK fn_80011F34(s32, f32, f32);
+M2C_UNK GnkMsFadeBGM(s32, f32, f32);
 
 
 extern Obj803ED438_Ptmf SysOption_State1_pmf;
@@ -168,9 +168,9 @@ void *GnkNew(s32);
 
 extern u8 DivCg_vtbl[];
 
-void fn_800ADB50(s32 arg0, s32 arg1, f32 ax, f32 ay, f32 height);
+void GnuDrawHeapMeter(s32 arg0, s32 arg1, f32 ax, f32 ay, f32 height);
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 extern u8 GnuMovie_vtbl[];
 
@@ -186,9 +186,9 @@ M2C_UNK SysCaution_ReqCmdClose(s32 arg0);
 
 s32 SysCaution_GetResult(void *arg0);
 
-void fn_800C9FC0(s32 arg0, s32 arg1, s32 arg2);
+void SysCaution_SetChoiceSE(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_800C9FD0(s32 arg0, s32 arg1);
+void SysCaution_ResetChoiceSE(s32 arg0, s32 arg1);
 
 void SysTaskBase_Phase1Pre(void *arg0);
 
@@ -215,11 +215,11 @@ typedef struct Obj803ECF08_f58 {
 M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
     Obj803ECF08_f58 *z;
     void *SysTaskBase_ctor(void *, s32);
-    s32 fn_800160C0(void);
-    void fn_8000FC58(s32, s32);
+    s32 GnkGetPrevSequenceId(void);
+    void GnkEnvSetEnable(s32, s32);
     void *fn_800D8B90(s32, s32, s32, s32);
     void *GnkNew(s32);
-    s32 fn_8000F530(void);
+    s32 GnkGetMiyakoWorkSize(void);
     s32 GnkMemMapGetAddr(u32);
     void *IzHeap_ctor(void *, s32, s32, s32);
     void *GnkPadClient_ctor(void *, s32);
@@ -227,14 +227,14 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
     void *GnkTask_New(s32);
     void *SysMcCheck_ctor(void *, void *, s32);
     void SysSaveLoadInit_ctor(void *, s32, s32);
-    T_fn_800CD074_var *fn_800D9CAC(void);
+    T_SysEyecatch_ctor_var *SysPlayTime_Get(void);
     s32 GnkGetBufferHeap(void *);
 
     s32 cond;
     s32 b;
     s32 var;
-    T_fn_800CD074_var *model;
-    Obj803DFCB0 *obj;
+    T_SysEyecatch_ctor_var *model;
+    GnkPadClient *obj;
     Obj803DFE00V *p;
 
     SysTaskBase_ctor(arg0, arg1);
@@ -242,7 +242,7 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
     arg0->f10 = SysEyecatch_vtbl;
     arg0->f0 = 0x45535953;
     arg0->f50 = (s32)z;
-    cond = fn_800160C0() == 1;
+    cond = GnkGetPrevSequenceId() == 1;
     arg0->f58 = z;
     arg0->f5C = (s32)z;
     arg0->f54 = cond;
@@ -264,18 +264,18 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
     arg0->f8C = 0;
     arg0->f90 = 0;
     arg0->f98 = 0;
-    fn_8000FC58(0, 0);
-    fn_8000FC58(1, 0);
+    GnkEnvSetEnable(0, 0);
+    GnkEnvSetEnable(1, 0);
     fn_800D8B90((s32) arg0, 1, 0x80, 0x80);
     p = ((Obj803DFE00V*)arg0->f5C);
     if (p != NULL) {
         delete p;
         arg0->f5C = (s32)NULL;
     }
-    obj = (Obj803DFCB0 *)GnkNew(0x24);
+    obj = (GnkPadClient *)GnkNew(0x24);
     if (obj != NULL) {
-        b = fn_8000F530();
-        obj = (Obj803DFCB0 *)IzHeap_ctor(obj, GnkMemMapGetAddr(1), b, 0x40);
+        b = GnkGetMiyakoWorkSize();
+        obj = (GnkPadClient *)IzHeap_ctor(obj, GnkMemMapGetAddr(1), b, 0x40);
     }
     arg0->f5C = (s32)obj;
     obj->f18 = 0;
@@ -284,9 +284,9 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
         delete p;
         arg0->f58 = 0;
     }
-    obj = (Obj803DFCB0 *)GnkNew(0x218);
+    obj = (GnkPadClient *)GnkNew(0x218);
     if (obj != NULL) {
-        obj = (Obj803DFCB0 *)GnkPadClient_ctor(obj, 0);
+        obj = (GnkPadClient *)GnkPadClient_ctor(obj, 0);
     }
     arg0->f58 = (Obj803ECF08_f58 *)obj;
     obj->f30 = 26.0f;
@@ -297,14 +297,14 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
         delete p;
         arg0->f90 = 0;
     }
-    obj = (Obj803DFCB0 *)GnkTask_New(0x54);
+    obj = (GnkPadClient *)GnkTask_New(0x54);
     if (obj != NULL) {
-        obj = (Obj803DFCB0 *)SysMcCheck_ctor(obj, arg0, 2);
+        obj = (GnkPadClient *)SysMcCheck_ctor(obj, arg0, 2);
     }
     arg0->f90 = (Obj803ECF08_f90 *)obj;
     lbl_8044AE00[2] = (s32) obj;
     SysSaveLoadInit_ctor(arg0, GnkGetBufferHeap(obj), (s32) (arg0->f5C));
-    model = fn_800D9CAC();
+    model = SysPlayTime_Get();
     model->f18 = model->f18 | 0xEF00000 | 0x8000;
     arg0->f40 = 1;
     arg0->f34 = *(Obj803ED438_Ptmf *)&SysEyecatch_StateLoad_pmf;
@@ -313,10 +313,10 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-T_fn_800CD074_var *fn_800D9CAC(void);
+T_SysEyecatch_ctor_var *SysPlayTime_Get(void);
 void *SysEyecatch_dtor(SysEyecatch *arg0, s32 arg1) {
 Obj803DFE00V *p;
-T_fn_800CD074_var *r;
+T_SysEyecatch_ctor_var *r;
 if(arg0) {
 arg0->f10=SysEyecatch_vtbl;
 GnkMsStopBGM(((void*)arg0->f50));
@@ -326,7 +326,7 @@ lbl_8044AE00[2]=0;
 p=((Obj803DFE00V*)arg0->f58); if(p) { delete p; arg0->f58=0; }
 p=((Obj803DFE00V*)arg0->f5C); if(p) { delete p; arg0->f5C = 0; }
 GnkMsLoadSoundHeap(((void*)arg0->f98));
-r=fn_800D9CAC();
+r=SysPlayTime_Get();
 r->f18=r->f18&0xF10F7FFF;
 if(arg0) GnkTask_dtor(arg0,0);
 if(arg1>0) GnkTask_Delete(arg0);
@@ -336,12 +336,12 @@ if(arg1>0) GnkTask_Delete(arg0);
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 PtmfCD074 SysEyecatch_State1_pmf = { 0, -1, SysEyecatch_State1 };
 void SysEyecatch_StateLoad(SysEyecatch *arg0) {
-s32 fn_800D62DC(void); s32 fn_800D6754(void);
+s32 SysSaveLoadManager_IsBusy(void); s32 SysSaveLoadManager_GetCaution(void);
 s32 fn_8000830C(void); s32 GnkMsPlayBGM(s32,s32,s32,s32);
 s32 fn_80011F10(s32); void GnkMsResumeBGM(s32);
-void SysGameInfo_Create(s32); s32 fn_800DA230(void);
-s32 GnkMsSaveSoundHeap(void); void fn_800D88F8(s32); s32 fn_800D8970(void);
-s32 fn_80008090(void); s32 fn_80008058(void);
+void SysGameInfo_Create(s32); s32 SysGameInfo_IsLoading(void);
+s32 GnkMsSaveSoundHeap(void); void SysSE_Create(s32); s32 SysSE_IsLoading(void);
+s32 SysIsLastPartOfEpisode(void); s32 SysGetEpisode(void);
 s32 snprintf(char*,s32,const char*,...);
 void fn_8000B1DC(void*,const char*,char*,s32,s32);
 
@@ -351,8 +351,8 @@ Obj803DFE00V *q;
 s32 n;
 switch(((u32)arg0->f4C)) {
 case 0:
-if(fn_800D62DC()==0) {
-arg0->f78=fn_800D6754();
+if(SysSaveLoadManager_IsBusy()==0) {
+arg0->f78=SysSaveLoadManager_GetCaution();
 arg0->f4C++;
 } break;
 case 1:
@@ -369,15 +369,15 @@ SysGameInfo_Create((s32)arg0);
 arg0->f4C++;
 break;
 case 4:
-if(fn_800DA230()==0) arg0->f4C++;
+if(SysGameInfo_IsLoading()==0) arg0->f4C++;
 break;
 case 5:
 arg0->f98=GnkMsSaveSoundHeap();
-fn_800D88F8((s32)arg0);
+SysSE_Create((s32)arg0);
 arg0->f4C++;
 break;
 case 6:
-if(fn_800D8970()==0) arg0->f4C++;
+if(SysSE_IsLoading()==0) arg0->f4C++;
 break;
 case 7:
 q=((Obj803DFE00V*)arg0->f60);
@@ -389,8 +389,8 @@ arg0->f4C++;
 break;
 case 8:
 if(arg0->f60->f4&0x20000000) {
-n=fn_80008058()+(fn_80008090()!=0);
-if(n<1 || n>8) { fn_800179FC((s32)arg0,(void*)lbl_803B9E38.s1B,lbl_803B9E38.s33,n); n=1; }
+n=SysGetEpisode()+(SysIsLastPartOfEpisode()!=0);
+if(n<1 || n>8) { GnkTagErrorf((s32)arg0,(void*)lbl_803B9E38.s1B,lbl_803B9E38.s33,n); n=1; }
 snprintf(lbl_8044ADE0,15,lbl_803B9E38.s35,lbl_803B9E38.s33,n);
 fn_8000B1DC(arg0->f60,lbl_803B9E38.s0,lbl_8044ADE0,1,0);
 arg0->f4C++;
@@ -434,12 +434,12 @@ static Obj803ED438_Ptmf stateCD770_0={0,-1,(s32)SysEyecatch_State3}, stateCD770_
 void SysEyecatch_State2(SysEyecatch *ptr) {
 SysEyecatch *arg0 = ptr;
 void fn_800CEAB0(SysEyecatch *); 
-s32 delta; T_fn_800CD770_input *input; u32 flags;
+s32 delta; T_SysEyecatch_State2_input *input; u32 flags;
 if(arg0->f4C==0){
-input=(T_fn_800CD770_input *)(arg0->f58);delta=0;flags=input->f64;
+input=(T_SysEyecatch_State2_input *)(arg0->f58);delta=0;flags=input->f64;
 if(flags&0x20000000)delta=1;
 if(flags&0x10000000)delta--;
-if(delta){fn_800D8980(0x9C42,0,0);
+if(delta){SysSE_Play(0x9C42,0,0);
 arg0->f6C=arg0->f68;
 arg0->f68+=delta;
 if(arg0->f68>5)(arg0)->f68=0;
@@ -709,7 +709,7 @@ void SysEyecatch_State7(Obj803ECECC *arg0) {
         arg0->f4C = 0x12C;
         break;
     case 0x12C:
-        fn_80011F34(arg0->f50, 0.0f, 1.5f);
+        GnkMsFadeBGM(arg0->f50, 0.0f, 1.5f);
         {
             struct VObj64 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
             ((VObj64 *)arg0->f64)->v03(0x33, 1);
@@ -737,15 +737,15 @@ void GnkChangeSequence(void);
 switch(arg0->f4C) {
 case 0:
 if(arg0->f54!=0 || fn_800CE9BC(arg0)!=0) {
-fn_800D8980(0x9C43,0,0); arg0->f4C=100; break;
+SysSE_Play(0x9C43,0,0); arg0->f4C=100; break;
 }
 SysRequestAdvSE(1,0,0);
-fn_800C9FC0(((s32)arg0->f78),0,0x9C43);
+SysCaution_SetChoiceSE(((s32)arg0->f78),0,0x9C43);
 SysCaution_ReqCmdPrint(arg0->f78,0,0x42);
 arg0->f4C++; break;
 case 1:
 if(SysCaution_GetResult(arg0->f78)) {
-fn_800C9FD0(((s32)arg0->f78),0);
+SysCaution_ResetChoiceSE(((s32)arg0->f78),0);
 arg0->f94=SysCaution_GetResult(arg0->f78);
 arg0->f4C++;
 } break;
@@ -762,7 +762,7 @@ arg0->f4C=0; break;
 } break;
 case 100: fn_800CED80(arg0); arg0->f4C=200; break;
 case 200:
-fn_80011F34(arg0->f50,0.0f,1.5f);
+GnkMsFadeBGM(arg0->f50,0.0f,1.5f);
 ((VEntry *)arg0->f64)->v03(0x32,1);
 arg0->f44=150.0f;
 arg0->f4C++; break;
@@ -802,7 +802,7 @@ void SysEyecatch_CreateMenu(SysEyecatch *arg0) {
         }
         obj = (Obj803DFE00V *)GnkTask_New(0x46C);
         if (obj) obj = (Obj803DFE00V *)SysSaveLoad_ctor(obj, arg0, arg0->f5C);
-        arg0->f80 = (Obj803DFE00 *)obj;
+        arg0->f80 = (GnkTask *)obj;
         arg0->f74 = 4;
     case 4:
         if (arg0->f80 == 0) {
@@ -818,7 +818,7 @@ void SysEyecatch_CreateMenu(SysEyecatch *arg0) {
         }
         obj = (Obj803DFE00V *)GnkTask_New(0x100);
         if (obj) obj = (Obj803DFE00V *)SysTrustChart_ctor(obj, arg0, arg0->f5C, arg0->f78);
-        arg0->f7C = (Obj803DFE00 *)obj;
+        arg0->f7C = (GnkTask *)obj;
         arg0->f74 = 6;
     case 6:
         if (arg0->f7C == 0) {
@@ -834,7 +834,7 @@ void SysEyecatch_CreateMenu(SysEyecatch *arg0) {
         }
         obj = (Obj803DFE00V *)GnkTask_New(0xC4);
         if (obj) obj = (Obj803DFE00V *)SysCoop_ctor(obj, arg0, arg0->f5C, arg0->f78);
-        arg0->f84 = (Obj803DFE00 *)obj;
+        arg0->f84 = (GnkTask *)obj;
         arg0->f74 = 8;
     case 8:
         if (arg0->f84 == 0) {
@@ -850,7 +850,7 @@ void SysEyecatch_CreateMenu(SysEyecatch *arg0) {
         }
         obj = (Obj803DFE00V *)GnkTask_New(0x74);
         if (obj) obj = (Obj803DFE00V *)SysOption_ctor(obj, arg0, arg0->f5C);
-        arg0->f88 = (Obj803DFE00 *)obj;
+        arg0->f88 = (GnkTask *)obj;
         arg0->f74 = 10;
     case 10:
         if (arg0->f88 == 0) {
@@ -897,10 +897,10 @@ void fn_800CE920(SysEyecatch *arg0) {
 }
 
 void SysEyecatch_Draw(SysEyecatch *arg0) {
-    s32 fn_8000F1B8();
+    s32 GnkIsDebugMode();
 
-    if ((fn_8000F1B8() != 0) && (arg0->f70 != 0) && (arg0->f5C != 0)) {
-        fn_800ADB50(arg0->f5C, 0x46, 620.0f, 420.0f, 80.0f);
+    if ((GnkIsDebugMode() != 0) && (arg0->f70 != 0) && (arg0->f5C != 0)) {
+        GnuDrawHeapMeter(arg0->f5C, 0x46, 620.0f, 420.0f, 80.0f);
     }
 }
 
@@ -1036,11 +1036,11 @@ void SysEyecatch_Phase3Pre(SysEyecatch *arg0) {
 
 void SysEyecatch_Phase2Pre(SysEyecatch *arg0) {
     void fn_800CE920(SysEyecatch *);
-    M2C_UNK fn_800D7EF0(void *, void *, f32);
+    M2C_UNK SysTaskBase_DecWait(void *, void *, f32);
     M2C_UNK SysTaskBase_RunState(void *);
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
 
-    fn_800D7EF0(arg0, &lbl_8043B210, (f32) lbl_8043B210.f0 * lbl_8043B210.f44);
+    SysTaskBase_DecWait(arg0, &gGnkSequenceParam, (f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
     SysTaskBase_RunState(arg0);
     SysEyecatch_CreateMenu(arg0);
     fn_800CE920(arg0);
@@ -1099,10 +1099,10 @@ void *SysMcIcon_dtor(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct T800CF2D4_a_2 {
+typedef struct T_SysMcIcon_Phase2Pre_a_2 {
     u8 p0[0x8C];
     void* f8C[1];
-} T800CF2D4_a_2;
+} T_SysMcIcon_Phase2Pre_a_2;
 void SysMcIcon_Phase2Pre(SysMcIcon *arg0) {
  void *GnkNew(s32);
  void *IzFile_ctor(void *,const char *,s32,s32);
@@ -1175,36 +1175,36 @@ extern Obj803ED438_Ptmf SysOption_State1_pmf;
 void *SysTaskBase_ctor(void*,s32);
 void *GnkPadClient_ctor(void*,s32);
 
-s32 fn_800D6754(void);
+s32 SysSaveLoadManager_GetCaution(void);
 
 extern u8 SysSaveLoad_vtbl[];
 
-s32 fn_800D62DC(void);
+s32 SysSaveLoadManager_IsBusy(void);
 void *SysMemcardCheck_ctor(void *,s32,s32,s32,s32);
 void *fn_800D992C(void *,s32,s32);
 
 void SysSaveLoadInit_ctor(void *arg0,s32 arg1,s32 arg2);
 
-M2C_UNK fn_800D7EF0(void *arg0, void *arg1, f32 farg0);
+M2C_UNK SysTaskBase_DecWait(void *arg0, void *arg1, f32 farg0);
 
 M2C_UNK SysTaskBase_RunState(void *ptr);
 
-void fn_800D88F8(s32 arg0);
+void SysSE_Create(s32 arg0);
 
-s32 fn_800D8970(void);
+s32 SysSE_IsLoading(void);
 
 void * fn_800D8B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 void SysGameInfo_Create(s32 arg0);
 
-s32 fn_800DA230(void);
+s32 SysGameInfo_IsLoading(void);
 
 s32 GnkMsPlayBGM(s32, s32, s32, s32);
 s32 fn_80011F10(s32);
 
 /* .data 803ECF08-803ECFA0 */
 void IzTask_Kill();
-void fn_8000C3FC();
+void SysTaskBase_Phase4Pre();
 void IzTask_Phase1Pre();
 void IzTask_Phase1Post();
 void IzTask_Phase2Post();
@@ -1218,7 +1218,7 @@ void IzTask_Slot30();
 void *SysEyecatch_vtbl[14] = {
     0, 0, &SysEyecatch_dtor, &SysTaskBase_Phase1Pre,
     &IzTask_Phase1Post, &SysEyecatch_Phase2Pre, &IzTask_Phase2Post, &SysEyecatch_Phase3Pre,
-    &IzTask_Phase3Post, &fn_8000C3FC, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Phase3Post, &SysTaskBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill
 };
 s32 lbl_803ECF40[10] = {

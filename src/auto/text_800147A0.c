@@ -1,7 +1,7 @@
 /* Functions from 0x800147A0 to 0x80015480, a part of text_800147A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/S80015350.h"
 #include "cls/IzPadClient.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -25,7 +25,7 @@ typedef struct ListNode214 {
     s16 f1FE;
     u8 p200[0x10];
     struct ListNode214 *prev;
-    union { struct ListNode214 *next; struct Obj803DFCB0 *f214; };
+    union { struct ListNode214 *next; struct GnkPadClient *f214; };
 } ListNode214;
 /* S80015954: first parameter of GnkPermanence_GetState */
 #define S80015954_MEMBERS \
@@ -37,7 +37,7 @@ typedef struct S80015954 { S80015954_MEMBERS } S80015954;
     u8 p0[0x44]; \
     void *f44;
 typedef struct S80016094 { S80016094_MEMBERS } S80016094;
-/* Obj803DFCF0: vtable GnkPermanence_vtbl (auto/text_800147A0.c); ctor/dtor GnkPermanence_ctor, GnkPermanence_dtor; base Obj803DFE00 */
+/* GnkPermanence: vtable GnkPermanence_vtbl (auto/text_800147A0.c); ctor/dtor GnkPermanence_ctor, GnkPermanence_dtor; base GnkTask */
 #define Obj803DFCF0_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -53,8 +53,8 @@ typedef struct S80016094 { S80016094_MEMBERS } S80016094;
     u32 f5C; \
     s32 f60; \
     s32 f64;
-typedef struct Obj803DFCF0 { Obj803DFCF0_MEMBERS } Obj803DFCF0;
-/* Obj803DFD28: vtable GnkRootTask_vtbl (auto/text_800147A0.c); ctor/dtor GnkRootTask_ctor, GnkRootTask_dtor; alloc size 0x48; base Obj803DFE00 */
+typedef struct GnkPermanence { Obj803DFCF0_MEMBERS } GnkPermanence;
+/* GnkRootTask: vtable GnkRootTask_vtbl (auto/text_800147A0.c); ctor/dtor GnkRootTask_ctor, GnkRootTask_dtor; alloc size 0x48; base GnkTask */
 #define Obj803DFD28_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -62,7 +62,7 @@ typedef struct Obj803DFCF0 { Obj803DFCF0_MEMBERS } Obj803DFCF0;
     s32 f3C; \
     void *f40; \
     void *f44;
-typedef struct Obj803DFD28 { Obj803DFD28_MEMBERS } Obj803DFD28;
+typedef struct GnkRootTask { Obj803DFD28_MEMBERS } GnkRootTask;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80014CDC_p T_fn_80014CDC_p;
 typedef struct T_fn_80014FB4_entry T_fn_80014FB4_entry;
@@ -97,7 +97,7 @@ f32 IzVec_Dot(void*,void*);
 
 s32 GnkNew(s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 extern const s32 lbl_803B7130[6];
 
@@ -105,7 +105,7 @@ extern const char lbl_803B7268[];
 
 typedef struct Unk80015350Entry { s32 unk0, unk4; u64 unk8, unk10; } Unk80015350Entry;
 extern const Unk80015350Entry lbl_803B7148[];
-f32 fn_8037F7C4(void *);
+f32 IzPadClient_GetAxisF(void *);
 
 extern const f32 lbl_80570E98[];
 typedef struct Unk80014E60Entry { f32 unk0; u32 unk4; u64 unk8; s16 unk10[8]; } Unk80014E60Entry;
@@ -116,7 +116,7 @@ void *memset(void *, int, unsigned long);
 
 void *GnkTask_New(s32);
 
-f32 fn_8000D5EC(void);
+f32 GnkGetDefaultFrameRate(void);
 
 s32 GnkNewArray(s32 arg0);
 
@@ -126,7 +126,7 @@ void GnkDeleteArray(s32 arg0);
 
 void GnkBatchUpdate(void);
 
-void fn_8000E96C(void);
+void GnkApplyClearColor(void);
 
 void fn_8000E998(void);
 
@@ -134,19 +134,19 @@ M2C_UNK GnkPrintf(const void *arg0, ...);
 
 M2C_UNK GnkErrorf(void *arg0, ...);
 
-s32 fn_8000F1C8(void);
+s32 GnkIsPerfMeter(void);
 
-s32 fn_8000FBB0(s32 arg0);
+s32 GnkEnvGet(s32 arg0);
 
-s32 fn_8000FC10(void);
+s32 GnkEnvGetCount(void);
 
-s32 fn_8000FC7C(s32 arg0);
+s32 GnkEnvIsEnabled(s32 arg0);
 
-s32 fn_8000FCC0(s32 arg0);
+s32 GnkEnvGetDrawArg(s32 arg0);
 
-s32 fn_8000FD38(void);
+s32 GnkEnvIsLastOnly(void);
 
-void fn_800106AC(void);
+void GnkFileUpdate(void);
 
 void fn_800106B0(void);
 
@@ -156,45 +156,45 @@ void GnkMainHeapFree(s32 arg0, s32 arg1);
 
 
 M2C_UNK GnkPadUpdate() {
-    M2C_UNK fn_80014E60(void *);
+    M2C_UNK GnkPadClient_PlaybackFrame(void *);
     void fn_80014F44(ListNode214 *);
     M2C_UNK IzPadServer_Update();
-    extern ListNode214 *lbl_8056FD08;
+    extern ListNode214 *gGnkPadClientList;
     ListNode214 *p;
 
-    for (p = lbl_8056FD08; p != NULL; p = p->next) {
+    for (p = gGnkPadClientList; p != NULL; p = p->next) {
         if (p->f1C0 != 0) {
-            fn_80014E60(p);
+            GnkPadClient_PlaybackFrame(p);
         }
     }
     IzPadServer_Update();
-    for (p = lbl_8056FD08; p != NULL; p = p->next) {
+    for (p = gGnkPadClientList; p != NULL; p = p->next) {
         fn_80014F44(p);
     }
 }
 
-void *GnkPadClient_ctor(Obj803DFCB0 *arg0, s32 arg1) {
-    void fn_800148F4(Obj803DFCB0 *, void *);
+void *GnkPadClient_ctor(GnkPadClient *arg0, s32 arg1) {
+    void GnkPadClient_Init(GnkPadClient *, void *);
     M2C_UNK IzPadClient_ctor();
     extern void *GnkPadClient_vtbl[];
 
     IzPadClient_ctor();
     arg0->f10 = (void *)GnkPadClient_vtbl;
-    fn_800148F4(arg0, GnkPadClient_vtbl);
+    GnkPadClient_Init(arg0, GnkPadClient_vtbl);
     return arg0;
 }
 
-void *GnkPadClient_ctor2(Obj803DFCB0 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
+void *GnkPadClient_ctor2(GnkPadClient *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     M2C_UNK IzPadClient_ctor(void *);
-    void fn_800148F4(Obj803DFCB0 *, void *);
-    s32 fn_80014B68(Obj803DFCB0 *, s32, f32);
+    void GnkPadClient_Init(GnkPadClient *, void *);
+    s32 GnkPadClient_SetupHistory(GnkPadClient *, s32, f32);
     void fn_80014B64();
     extern void *GnkPadClient_vtbl[];
 
     IzPadClient_ctor(arg0);
     arg0->f10 = (void *)GnkPadClient_vtbl;
-    fn_800148F4(arg0, GnkPadClient_vtbl);
-    if (arg2 == 0 || fn_80014B68(arg0, arg3, farg0) != 0) {
+    GnkPadClient_Init(arg0, GnkPadClient_vtbl);
+    if (arg2 == 0 || GnkPadClient_SetupHistory(arg0, arg3, farg0) != 0) {
         return arg0;
     }
     arg0->f4 |= 0x40000000;
@@ -202,11 +202,11 @@ void *GnkPadClient_ctor2(Obj803DFCB0 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 fa
     return arg0;
 }
 
-void fn_800148F4(Obj803DFCB0 *arg0,void *arg1);
-void fn_800148F4(Obj803DFCB0 *arg0,void *arg1) {
-extern ListNode214 *lbl_8056FD08;
+void GnkPadClient_Init(GnkPadClient *arg0,void *arg1);
+void GnkPadClient_Init(GnkPadClient *arg0,void *arg1) {
+extern ListNode214 *gGnkPadClientList;
 extern const u8 lbl_803B70A0[];
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 void *IzMemSet(void *,s32,u32);
 ListNode214 *p; ListNode214 *next;
 arg0->f1BC=0;
@@ -226,8 +226,8 @@ arg0->f214=0;
 arg0->f200=0;
 arg0->f20C=0;
 IzMemSet(arg0->f1F0,0,16);
-p=lbl_8056FD08;
-if(!p) lbl_8056FD08=(ListNode214 *)arg0;
+p=gGnkPadClientList;
+if(!p) gGnkPadClientList=(ListNode214 *)arg0;
 else {
 while((next=(ListNode214 *)p->f214)!=0) p=next;
 arg0->f210= (s32)(p);
@@ -235,7 +235,7 @@ p->f214=arg0;
 }
 arg0->f38=0;
 arg0->f1B0=(void *)lbl_803B70A0;
-arg0->f2C=(f32)lbl_8043B210.f0;
+arg0->f2C=(f32)gGnkSequenceParam.f0;
 arg0->f70[1].center=0;
 arg0->f70[1].deadZone=48;
 arg0->f70[1].hysteresis=2;
@@ -287,12 +287,12 @@ arg0->f70[4].maskNeg_w[0]=32;
 }
 
 ListNode214 *GnkPadClient_dtor(ListNode214 *arg0, s32 arg1) {
-    Obj803DFCB0 *self = (Obj803DFCB0 *)arg0;
+    GnkPadClient *self = (GnkPadClient *)arg0;
     M2C_UNK GnkDelete(void *);
     void fn_80014B64();
     M2C_UNK IzPadClient_dtor(void *, s32);
     extern void *GnkPadClient_vtbl[];
-    extern ListNode214 *lbl_8056FD08;
+    extern ListNode214 *gGnkPadClientList;
     ListNode214 *temp_r4;
     ListNode214 *temp_r5;
 
@@ -300,7 +300,7 @@ ListNode214 *GnkPadClient_dtor(ListNode214 *arg0, s32 arg1) {
         temp_r5 = arg0->prev;
         self->f10 = (void *)GnkPadClient_vtbl;
         if (temp_r5 == NULL) {
-            lbl_8056FD08 = arg0->next;
+            gGnkPadClientList = arg0->next;
         } else {
             temp_r5->next = arg0->next;
         }
@@ -319,18 +319,18 @@ ListNode214 *GnkPadClient_dtor(ListNode214 *arg0, s32 arg1) {
 
 void fn_80014B64(void);
 void fn_80014B64(void) {
-    M2C_UNK fn_80014C50();
-    fn_80014C50();
+    M2C_UNK GnkPadClient_FreeHistory();
+    GnkPadClient_FreeHistory();
 }
 
-s32 fn_80014B68(Obj803DFCB0 *arg0, s32 arg1, f32 farg0);
-s32 fn_80014B68(Obj803DFCB0 *arg0, s32 arg1, f32 farg0) {
-M2C_UNK fn_80014C50();
+s32 GnkPadClient_SetupHistory(GnkPadClient *arg0, s32 arg1, f32 farg0);
+s32 GnkPadClient_SetupHistory(GnkPadClient *arg0, s32 arg1, f32 farg0) {
+M2C_UNK GnkPadClient_FreeHistory();
 void *IzMemSet(void *, s32, u32);
 s32 off;
 u32 i;
 void *p;
-fn_80014C50(arg0);
+GnkPadClient_FreeHistory(arg0);
 arg0->f200=1;
 arg0->f204=arg1;
 arg0->f208=farg0;
@@ -347,11 +347,11 @@ return 1;
 }
 fail:
 arg0->f4|=0x40000000;
-fn_80014C50(arg0);
+GnkPadClient_FreeHistory(arg0);
 return 0;
 }
-M2C_UNK fn_80014C50(Obj803DFCB0 *arg0);
-M2C_UNK fn_80014C50(Obj803DFCB0 *arg0) {
+M2C_UNK GnkPadClient_FreeHistory(GnkPadClient *arg0);
+M2C_UNK GnkPadClient_FreeHistory(GnkPadClient *arg0) {
     typedef struct {
         s32 a;
         s32 b;
@@ -373,8 +373,8 @@ M2C_UNK fn_80014C50(Obj803DFCB0 *arg0) {
 #pragma global_optimizer off
 const f32 lbl_80570E98[1] = {1.0f};
 
-void fn_80014CDC(Obj803DFCB0 *arg0) {
- s16 fn_8037F71C(void *,s32);
+void GnkPadClient_RecordFrame(GnkPadClient *arg0) {
+ s16 IzPadClient_GetAxisRaw(void *,s32);
  T_fn_80014CDC_p *p;
  Unk80014E60Entry *last;
  s32 i;
@@ -384,7 +384,7 @@ void fn_80014CDC(Obj803DFCB0 *arg0) {
  if(last->unk8==arg0->f48) {
  p=(T_fn_80014CDC_p *)last;
  for(i=0;i<8;i++,p = (T_fn_80014CDC_p *)((u8 *)p + 2)) {
- if(p->f10!=(s16)fn_8037F71C(arg0,i)) goto append;
+ if(p->f10!=(s16)IzPadClient_GetAxisRaw(arg0,i)) goto append;
  }
  last->unk0+=lbl_80570E98[0];
  return;
@@ -407,11 +407,11 @@ write:
  p=(T_fn_80014CDC_p *)(((u8 *)arg0->f1D0)-0x20);
  p->f0=lbl_80570E98[0];
  p->f8=arg0->f48;
- for(i=0;i<8;i++,p = (T_fn_80014CDC_p *)((u8 *)p + 2)) p->f10=fn_8037F71C(arg0,i);
+ for(i=0;i<8;i++,p = (T_fn_80014CDC_p *)((u8 *)p + 2)) p->f10=IzPadClient_GetAxisRaw(arg0,i);
 }
 #pragma pop
-s32 fn_80014E60(void *ptr);
-s32 fn_80014E60(void *ptr) {
+s32 GnkPadClient_PlaybackFrame(void *ptr);
+s32 GnkPadClient_PlaybackFrame(void *ptr) {
 Unk80014E60 *arg0 = ptr;
 Unk80014E60Entry *p;
 f32 sum = 0.0f;
@@ -442,10 +442,10 @@ return 1;
 
 void fn_80014F44(ListNode214 *arg0);
 void fn_80014F44(ListNode214 *arg0) {
-    void fn_80014CDC();
+    void GnkPadClient_RecordFrame();
     if (!(arg0->f4 & 0x40000000)) {
         if ((s32) arg0->f1BC != 0) {
-            fn_80014CDC();
+            GnkPadClient_RecordFrame();
         }
         arg0->f1EC = 0;
         arg0->f1E8 = 0;
@@ -460,8 +460,8 @@ void fn_80014F44(ListNode214 *arg0) {
     }
 }
 
-void fn_80014FB4(Obj803DFCB0 *arg0) {
- s32 fn_8037F914(void *,s32);
+void GnkPadClient_Update(GnkPadClient *arg0) {
+ s32 IzPadClient_GetRawAxis(void *,s32);
  f32 IzVec_Dot(void *,void *);
  void IzPadClient_Update(void *);
  Vec4_8003EB0C value;
@@ -477,7 +477,7 @@ void fn_80014FB4(Obj803DFCB0 *arg0) {
  axes=lbl_803B7130;
  axis=0;offset=0;
  do {
- x=fn_8037F914(arg0,axes[0]); y=fn_8037F914(arg0,axes[1]);
+ x=IzPadClient_GetRawAxis(arg0,axes[0]); y=IzPadClient_GetRawAxis(arg0,axes[1]);
  entry=(T_fn_80014FB4_entry *)(arg0->f20C+offset);
  accept=1;
  value.x=(s16)x;value.y=(s16)y;value.z=0.0f;value.w=lbl_80570E98[0];
@@ -506,25 +506,25 @@ void fn_80014FB4(Obj803DFCB0 *arg0) {
  IzPadClient_Update(arg0);
 }
 
-u64 fn_800152F4(Obj803DFCB0 *arg0) {
-    u64 fn_8037F8F8(void *);
-    return arg0->f1E8_64 | fn_8037F8F8(arg0);
+u64 GnkPadClient_GetButtons(GnkPadClient *arg0) {
+    u64 IzPadClient_GetRawButtons(void *);
+    return arg0->f1E8_64 | IzPadClient_GetRawButtons(arg0);
 }
 
-s32 fn_80015330(Obj803DFCB0 *arg0, s32 arg1) {
-    s32 fn_8037F914(void *, s32);
+s32 GnkPadClient_GetAxis(GnkPadClient *arg0, s32 arg1) {
+    s32 IzPadClient_GetRawAxis(void *, s32);
     s16 val;
 
     val = arg0->f1F0[arg1];
     if (val == 0) {
-        return fn_8037F914(arg0, arg1);
+        return IzPadClient_GetRawAxis(arg0, arg1);
     }
     return val;
 }
 
 #pragma push
 #pragma opt_propagation off
-f32 fn_80015350(S80015350 *arg0, s32 arg1) {
+f32 GnkPadClient_GetButtonAxis(S80015350 *arg0, s32 arg1) {
  f32 value = 0.0f;
  const Unk80015350Entry *entry = &lbl_803B7148[arg1];
  if (entry->unk4) {
@@ -533,32 +533,32 @@ f32 fn_80015350(S80015350 *arg0, s32 arg1) {
  } else {
   u32 low = ((IzPadClient *)entry)->fC;
  u32 high = ((IzPadClient *)entry)->f8;
- if (((low ^ -1) | high) != 0) value = fn_8037F7C4(arg0);
-  if (entry->unk0 && entry->unk10 != 0xFFFFFFFFULL) value -= fn_8037F7C4(arg0);
+ if (((low ^ -1) | high) != 0) value = IzPadClient_GetAxisF(arg0);
+  if (entry->unk0 && entry->unk10 != 0xFFFFFFFFULL) value -= IzPadClient_GetAxisF(arg0);
  }
  return value;
 }
 #pragma pop
 
-void * GnkPermanence_ctor(Obj803DFCF0 *arg0);
+void * GnkPermanence_ctor(GnkPermanence *arg0);
 
-void * GnkPermanence_dtor(Obj803DFCF0 *arg0, s32 arg1);
+void * GnkPermanence_dtor(GnkPermanence *arg0, s32 arg1);
 
 void fn_80015570(void);
 void fn_80015570(void);
 
 /* .sbss of this file */
-ListNode214 *lbl_8056FD08 = 0;
+ListNode214 *gGnkPadClientList = 0;
 
 /* .data object folded from auto_data/data_803DFBE8.c (defined after its users) */
 void *GnkPadClient_vtbl[6] = {
-    0, 0, (void *)GnkPadClient_dtor, (void *)fn_80014FB4,
-    (void *)fn_800152F4, (void *)fn_80015330
+    0, 0, (void *)GnkPadClient_dtor, (void *)GnkPadClient_Update,
+    (void *)GnkPadClient_GetButtons, (void *)GnkPadClient_GetAxis
 };
 
-void GnkPermanence_Phase2Pre(Obj803DFCF0 *arg0);
+void GnkPermanence_Phase2Pre(GnkPermanence *arg0);
 
-s32 GnkPermanence_SetTable(Obj803DFCF0 *arg0, s32 arg1, s32 *arg2);
+s32 GnkPermanence_SetTable(GnkPermanence *arg0, s32 arg1, s32 *arg2);
 
 s32 GnkPermanence_GetState(S80015954 *arg0);
 
@@ -566,7 +566,7 @@ void GnkChangeSequence(void);
 
 s32 GnkRootInit(s32 a,s32 b);
 
-void fn_80015A54(void);
+void GnkBeginFrame(void);
 
 void MlSfdSystem_Exec(void);
 void IzTaskSystem_RunPhase1(s32);
@@ -575,14 +575,14 @@ void GnuText_BeginFrame(void);
 void HyPerfMeter_Mark(u32);
 s32 GnkRootTask_Frame(void);
 
-void fn_80015CE4(void);
+void GnkEndFrame(void);
 
 void fn_80015D90(void);
 
-void * GnkRootTask_ctor(Obj803DFD28 *arg0, s32 arg1, s32 arg2, s32 arg3);
-void * GnkRootTask_ctor(Obj803DFD28 *arg0, s32 arg1, s32 arg2, s32 arg3);
+void * GnkRootTask_ctor(GnkRootTask *arg0, s32 arg1, s32 arg2, s32 arg3);
+void * GnkRootTask_ctor(GnkRootTask *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void GnkRootTask_Phase2Pre(Obj803DFD28 *arg0);
+void GnkRootTask_Phase2Pre(GnkRootTask *arg0);
 void GnkRootTask_RequestChange(S80016094 *arg0);
 void GnkRootTask_RequestChange(S80016094 *arg0);
 
@@ -591,11 +591,11 @@ void GnkSetNextSequence(s32 arg0);
 
 s32 GnkGetNextSequence(void);
 
-void fn_800160B8(s32 arg0);
+void GnkSetPrevSequenceId(s32 arg0);
 
-s32 fn_800160C0(void);
+s32 GnkGetPrevSequenceId(void);
 
-s32 fn_800160C8(void);
+s32 GnkGetSequenceId(void);
 
 void fn_800160D0(s32 arg0);
 
@@ -603,19 +603,19 @@ void * GnkAssistPermanence_ctor(void *arg0, s32 arg1, s32 arg2);
 
 s32 GnkGetSystemParam(void);
 
-s32 fn_80016904(void *arg0);
+s32 GnkAssistPermanence_StartSequence(void *arg0);
 
 void GnkAssistPermanence_RequestChange(void *arg0);
 
 s32 fn_800169EC(void *arg0);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
-void fn_800173EC(void);
+void GnkSequenceUnlock(void);
 
-void fn_8001741C(void);
+void GnkSequenceLock(void);
 
-void fn_8001743C(void);
+void GnkSequenceLockHold(void);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -630,7 +630,7 @@ static f32 fn_80059F90(f32 arg0) {
 extern void *GnkPermanence_vtbl[14];
 extern void *GnkRootTask_vtbl[14];
 
-extern f32 lbl_8056EC60;
+extern f32 gGnkFrameRate;
 extern s32 lbl_8056EC64;
 
 const u8 lbl_803B70A0[144] = { 0, 0, 0, 0, 0, 16, 1, 16, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 160, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };

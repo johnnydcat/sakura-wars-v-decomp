@@ -1,9 +1,9 @@
 /* Functions from 0x800747B8 to 0x8007513C, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
@@ -51,7 +51,7 @@ typedef struct MsgTbl_800747B8 {
     S3 fn1;
 } MsgTbl_800747B8;
 extern MsgTbl_800747B8 MrsBlur_CommandTable;
-/* lbl_8043B210: the frame timer (f0 frames, f44 seconds per frame) */
+/* gGnkSequenceParam: the frame timer (f0 frames, f44 seconds per frame) */
 extern void *MrsBlur_vtbl[];
 void *IzHslElement_AddChild(void *);
 void IzFree(void *, s32);
@@ -83,7 +83,7 @@ void MrsUnit_SetResult(void *, s32 *);
 
 void *MrsBlur_ctor(MrsBlur *arg0, M2C_UNK arg1) {
     void MrsUnit_ctor(void *, M2C_UNK, s32);
-    s32 fn_8000FD20(void);
+    s32 GnkEnvGetLastIndex(void);
     void MrsUnit_AddCommandTable(void *, void *);
 
     MrsUnit_ctor(arg0, arg1, 0x118);
@@ -94,7 +94,7 @@ void *MrsBlur_ctor(MrsBlur *arg0, M2C_UNK arg1) {
     arg0->fA8 = 0.0f;
     arg0->fAC = 0.0f;
     arg0->fB0 = 0.0f;
-    arg0->f98 = fn_8000FD20();
+    arg0->f98 = GnkEnvGetLastIndex();
     arg0->f9C = 0;
     arg0->f0 = 0x524C424D;
     MrsUnit_AddCommandTable(arg0, &MrsBlur_CommandTable);
@@ -120,7 +120,7 @@ void *MrsBlur_dtor(MrsBlur *arg0, s32 arg1) {
     }
     return arg0;
 }
-void fn_800748D8(MrsBlur *arg0, f32 farg0) {
+void MrsBlur_SetLevel(MrsBlur *arg0, f32 farg0) {
 
     f32 var_f1;
 
@@ -135,7 +135,7 @@ void fn_800748D8(MrsBlur *arg0, f32 farg0) {
     arg0->f4 = (s32) (arg0->f4 & 0xFFFF7FFF);
 }
 
-void fn_8007490C(MrsBlur *arg0, f32 arg1, f32 arg2) {
+void MrsBlur_FadeTo(MrsBlur *arg0, f32 arg1, f32 arg2) {
 
     f32 temp;
 
@@ -163,7 +163,7 @@ void fn_8007490C(MrsBlur *arg0, f32 arg1, f32 arg2) {
 }
 
 void MrsBlur_Phase2Pre(MrsBlur *arg0) {
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f2;
@@ -171,7 +171,7 @@ void MrsBlur_Phase2Pre(MrsBlur *arg0) {
     f32 temp_f4;
 
     if (arg0->f4 & 0x8000) {
-        temp_f2 = (f32) lbl_8043B210.f0 * lbl_8043B210.f44;
+        temp_f2 = (f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
         arg0->fB0 = arg0->fB0 + temp_f2;
         if (arg0->fB0 > arg0->fAC) {
             arg0->fB0 = arg0->fAC;
@@ -190,12 +190,12 @@ void MrsBlur_Phase2Pre(MrsBlur *arg0) {
 
 void *GnkNew(u32);
 void *HyTexSurface_ctor2(void *, s32, s32, u32, s32, s32, s32);
-void fn_800AED0C(void *, s32, s32, s32, s32);
-void fn_800AEDE4(void *, s32);
+void GnuEnvChange_ctor(void *, s32, s32, s32, s32);
+void GnuEnvChange_dtor(void *, s32);
 void HyScreen_GetSize(void *, f32 *, f32 *);
-void fn_8036ED10(void *, f32 *, f32 *);
-void fn_8036ECD0(void *, f32 *, f32 *);
-void fn_80362428(void *, s32, s32);
+void HyScreen_GetViewportSize(void *, f32 *, f32 *);
+void HyScreen_GetViewportPos(void *, f32 *, f32 *);
+void HyDrawTexPoly(void *, s32, s32);
 void MrsBlur_Phase3Pre(MrsBlur *arg0) {
     extern T_lbl_805709A0 *gHyCurrentEnv;
     
@@ -218,11 +218,11 @@ void MrsBlur_Phase3Pre(MrsBlur *arg0) {
         if (p != NULL) p = (Obj803DFE00V *)HyTexSurface_ctor2(p, 0, 0, 0xF2000000, 0, 0, 0);
         arg0->f94 = p;
     }
-    fn_800AED0C(state, arg0->f98, arg0->f9C, 1, 1);
+    GnuEnvChange_ctor(state, arg0->f98, arg0->f9C, 1, 1);
     screen = gHyCurrentEnv->f28;
     HyScreen_GetSize(screen, &w, &h);
-    fn_8036ED10(screen, &sw, &sh);
-    fn_8036ECD0(screen, &x, &y);
+    HyScreen_GetViewportSize(screen, &sw, &sh);
+    HyScreen_GetViewportPos(screen, &x, &y);
     {
         struct Vtx vtx[4];
         f32 bottom, right, px, py, zero, tu, tv;
@@ -258,9 +258,9 @@ void MrsBlur_Phase3Pre(MrsBlur *arg0) {
         vtx[3].u = vtx[2].u;
         vtx[3].v = vtx[1].v;
         vtx[3].color = color;
-        fn_80362428(vtx, 4, 1);
+        HyDrawTexPoly(vtx, 4, 1);
     }
-    fn_800AEDE4(state, -1);
+    GnuEnvChange_dtor(state, -1);
 }
 
 void MrsBlur_SaveHsl(MrsBlur *arg0, void *arg1, s8 *arg2) {
@@ -337,12 +337,12 @@ zero=0;MrsUnit_SetResult(arg0,&zero);
 }
 
 /* ---- auto/text_800750F8.c (merged: same original file) ---- */
-extern S3 lbl_803E83E8;
+extern S3 MrsBlur_LoadHslPtmf;
 
 void MrsBlur_SInit(void) {
     extern const Pmf lbl_803C9750;
 
-    *(Pmf *)&MrsBlur_CommandTable.fn0 = *(Pmf *)&lbl_803E83E8;
+    *(Pmf *)&MrsBlur_CommandTable.fn0 = *(Pmf *)&MrsBlur_LoadHslPtmf;
     *(Pmf *)&MrsBlur_CommandTable.fn1 = lbl_803C9750;
 }
 
@@ -373,7 +373,7 @@ void *MrsBlur_vtbl[16] = {
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill, &MrsBlur_SaveHsl, &MrsUnit_PrintStatus
 };
-S3 lbl_803E83E8 = { 0, -1, &MrsBlur_loadhsl };
+S3 MrsBlur_LoadHslPtmf = { 0, -1, &MrsBlur_loadhsl };
 
 #pragma explicit_zero_data on
 u8 lbl_8056EFF0[5] = "load";

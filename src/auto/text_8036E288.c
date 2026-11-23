@@ -8,7 +8,7 @@
     u8 p0[0x3C]; \
     u32 f3C;
 typedef struct S8036E564 { S8036E564_MEMBERS } S8036E564;
-/* S8036E7F8: first parameter of fn_8036E7F8, fn_8036E890 (merged: same object) */
+/* S8036E7F8: first parameter of HyPrim_AddSprite, HyPrim_AddSpriteEx (merged: same object) */
 #define S8036E7F8_MEMBERS \
     u8 p0[0x58]; \
     u32 f58;
@@ -123,13 +123,13 @@ struct T_8036E288_14 { T_8036E288_14_MEMBERS };
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_80570A64;
-extern s32 lbl_80570A68;
+extern s32 gIzAdxOpenCount;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 void IzMtx_MultVec(f32 *);
 
-void fn_8039289C(s32, s32, s32);
+void HyPrimList_Init(s32, s32, s32);
 
 typedef struct {
     u8 pad[0xC];
@@ -228,7 +228,7 @@ s32 HyPrim_Begin(void) {
 }
 
 s32 HyPrim_End(void) {
-    void fn_80392908(s32);
+    void HyPrimList_End(s32);
     extern S8039289C *gHyPrimCurrent;
     extern T_lbl_805709FC *gHyPrimList;
     extern s32 gHyPrimActive;
@@ -236,7 +236,7 @@ s32 HyPrim_End(void) {
 
     p = (s32 *) gHyPrimList;
     if (gHyPrimCurrent != 0) {
-        fn_80392908((s32)gHyPrimCurrent);
+        HyPrimList_End((s32)gHyPrimCurrent);
         *p = 1;
     }
     gHyPrimActive = 0;
@@ -249,7 +249,7 @@ s32 HyPrim_End(void) {
 
 s32 HyPrim_NewPacket(s32 arg0, s32 arg1) {
     s32 HyFrameAlloc(s32);
-    void fn_80392908(s32);
+    void HyPrimList_End(s32);
     extern S8039289C *gHyPrimCurrent;
     extern T_lbl_805709FC *gHyPrimList;
     S8039289C *temp_r31;
@@ -264,7 +264,7 @@ s32 HyPrim_NewPacket(s32 arg0, s32 arg1) {
     temp_r31 = gHyPrimCurrent;
     mgr = gHyPrimList;
     if (temp_r31 != 0) {
-        fn_80392908((s32)temp_r31);
+        HyPrimList_End((s32)temp_r31);
         temp_r31->f48 = (s32)temp_r3;
         temp_r3->f4C = temp_r31->f4C;
         temp_r3->f50 = temp_r31->f50;
@@ -278,12 +278,12 @@ s32 HyPrim_NewPacket(s32 arg0, s32 arg1) {
     temp_r3->f54 = arg0;
     temp_r3->f58 = arg1;
     temp_r3->f48 = mode;
-    fn_8039289C((s32)temp_r3, arg0, (arg1 && (mode = 2), mode));
+    HyPrimList_Init((s32)temp_r3, arg0, (arg1 && (mode = 2), mode));
     return 1;
 }
 #pragma global_optimizer reset
 
-void fn_8036E4CC(void) {
+void HyPrim_BeginPacket(void) {
     M2C_UNK HyPrim_NewPacket();
     HyPrim_NewPacket();
 }
@@ -328,30 +328,30 @@ s32 HyPrim_SetTexture(S8036E564 *arg0) {
     return 1;
 }
 
-s32 fn_8036E5F0(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80392CB4(s32, s32, s32);
+s32 HyPrim_AddTextureTile(s32 arg0, s32 arg1) {
+    M2C_UNK HyPrimList_AddTextureTile(s32, s32, s32);
     extern S8039289C *gHyPrimCurrent;
 
-    fn_80392CB4((s32)gHyPrimCurrent, arg0, arg1);
+    HyPrimList_AddTextureTile((s32)gHyPrimCurrent, arg0, arg1);
     return 1;
 }
 
-s32 fn_8036E624(s32 arg0) {
-    M2C_UNK fn_80392710(s32, s32);
-    M2C_UNK fn_80392844(s32, s32);
+s32 HyPrim_SetTexFilter(s32 arg0) {
+    M2C_UNK HySetDefaultTexFilter(s32, s32);
+    M2C_UNK HyPrimList_SetTexFilter(s32, s32);
     extern S8039289C *gHyPrimCurrent;
 
     if (gHyPrimCurrent == 0) {
-        fn_80392710(arg0, arg0);
+        HySetDefaultTexFilter(arg0, arg0);
     } else {
-        fn_80392844((s32)gHyPrimCurrent, arg0);
+        HyPrimList_SetTexFilter((s32)gHyPrimCurrent, arg0);
     }
     return 1;
 }
 
-s32 fn_8036E664(s32 arg0) {
-    M2C_UNK fn_803926FC(s32, s32);
-    M2C_UNK fn_80392830(s32, s32);
+s32 HyPrim_SetBlendMode(s32 arg0) {
+    M2C_UNK HySetDefaultBlendMode(s32, s32);
+    M2C_UNK HyPrimList_SetBlendMode(s32, s32);
     extern S8039289C *gHyPrimCurrent;
     extern s32 gHyPrimActive;
 
@@ -359,59 +359,59 @@ s32 fn_8036E664(s32 arg0) {
         return 0;
     }
     if (gHyPrimCurrent == 0) {
-        fn_803926FC(arg0, arg0);
+        HySetDefaultBlendMode(arg0, arg0);
     } else {
-        fn_80392830((s32)gHyPrimCurrent, arg0);
+        HyPrimList_SetBlendMode((s32)gHyPrimCurrent, arg0);
     }
     return 1;
 }
 
-s32 fn_8036E6B8(s32 arg0) {
-    M2C_UNK fn_80392750(s32, s32);
-    M2C_UNK fn_80392858(s32, s32);
+s32 HyPrim_SetTexWrap(s32 arg0) {
+    M2C_UNK HySetDefaultTexWrap(s32, s32);
+    M2C_UNK HyPrimList_SetTexWrap(s32, s32);
     extern S8039289C *gHyPrimCurrent;
 
     if (gHyPrimCurrent == 0) {
-        fn_80392750(arg0, arg0);
+        HySetDefaultTexWrap(arg0, arg0);
     } else {
-        fn_80392858((s32)gHyPrimCurrent, arg0);
+        HyPrimList_SetTexWrap((s32)gHyPrimCurrent, arg0);
     }
     return 1;
 }
 
-s32 fn_8036E6F8(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8039316C(s32, s32, s32, s32, s32);
+s32 HyPrim_AddTexVerts(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK HyPrimList_AddTexVerts(s32, s32, s32, s32, s32);
     extern S8039289C *gHyPrimCurrent;
 
-    fn_8039316C((s32)gHyPrimCurrent, arg0, arg1, arg2, arg0);
+    HyPrimList_AddTexVerts((s32)gHyPrimCurrent, arg0, arg1, arg2, arg0);
     return 1;
 }
 
-s32 fn_8036E734(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80393174(s32, s32, s32, s32, s32);
+s32 HyPrim_AddColorVerts(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK HyPrimList_AddColorVerts(s32, s32, s32, s32, s32);
     extern S8039289C *gHyPrimCurrent;
 
-    fn_80393174((s32)gHyPrimCurrent, arg0, arg1, arg2, arg0);
+    HyPrimList_AddColorVerts((s32)gHyPrimCurrent, arg0, arg1, arg2, arg0);
     return 1;
 }
 
-s32 fn_8036E770(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_80393184(s32, s32, s32, s32, s32, s32, s32);
+s32 HyPrim_AddFlatVerts(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK HyPrimList_AddFlatVerts(s32, s32, s32, s32, s32, s32, s32);
     extern S8039289C *gHyPrimCurrent;
 
-    fn_80393184((s32)gHyPrimCurrent, arg0, arg1, arg2, arg3, arg1, arg0);
+    HyPrimList_AddFlatVerts((s32)gHyPrimCurrent, arg0, arg1, arg2, arg3, arg1, arg0);
     return 1;
 }
 
-s32 fn_8036E7B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_8039318C(s32, s32, s32, s32, s32, s32, s32);
+s32 HyPrim_AddTexVertsMtx(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK HyPrimList_AddTexVertsMtx(s32, s32, s32, s32, s32, s32, s32);
     extern S8039289C *gHyPrimCurrent;
 
-    fn_8039318C((s32)gHyPrimCurrent, arg0, arg1, arg2, arg3, arg1, arg0);
+    HyPrimList_AddTexVertsMtx((s32)gHyPrimCurrent, arg0, arg1, arg2, arg3, arg1, arg0);
     return 1;
 }
 
-s32 fn_8036E7F8(S8036E7F8 *arg0, u32 arg1, f32 arg2) {
+s32 HyPrim_AddSprite(S8036E7F8 *arg0, u32 arg1, f32 arg2) {
     extern S8039289C *gHyPrimCurrent;
     M2C_UNK HyPrim_NewPacket();
     void HySprite_AddToPrim(void *, void *, f32);
@@ -428,10 +428,10 @@ s32 fn_8036E7F8(S8036E7F8 *arg0, u32 arg1, f32 arg2) {
     return 1;
 }
 
-s32 fn_8036E890(S8036E7F8 *arg0, s32 arg1, u32 arg2, f32 arg3) {
+s32 HyPrim_AddSpriteEx(S8036E7F8 *arg0, s32 arg1, u32 arg2, f32 arg3) {
     extern S8039289C *gHyPrimCurrent;
     M2C_UNK HyPrim_NewPacket();
-    void fn_803700CC(void *, void *, s32, f32);
+    void HySprite_AddToPrimEx(void *, void *, s32, f32);
     S8039289C *p;
 
     p = (void *) gHyPrimCurrent;
@@ -441,45 +441,45 @@ s32 fn_8036E890(S8036E7F8 *arg0, s32 arg1, u32 arg2, f32 arg3) {
         p->f50 = arg0->f58;
         p->f4C = 0;
     }
-    fn_803700CC(arg0, p, arg1, arg3);
+    HySprite_AddToPrimEx(arg0, p, arg1, arg3);
     return 1;
 }
 
-void fn_8036E93C(s32 arg0) {
-    M2C_UNK fn_803935F0(s32, s32);
+void HyPrim_BeginBatch(s32 arg0) {
+    M2C_UNK HyPrimBatch_Begin(s32, s32);
     extern S8039289C *gHyPrimCurrent;
-    fn_803935F0((s32)gHyPrimCurrent, arg0);
+    HyPrimBatch_Begin((s32)gHyPrimCurrent, arg0);
 }
 
-void fn_8036E948(void) {
-    M2C_UNK fn_80393610(s32);
+void HyPrim_BeginBatchNoSize(void) {
+    M2C_UNK HyPrimBatch_BeginNoSize(s32);
     extern S8039289C *gHyPrimCurrent;
-    fn_80393610((s32)gHyPrimCurrent);
+    HyPrimBatch_BeginNoSize((s32)gHyPrimCurrent);
 }
 
-void fn_8036E950(void) {
-    M2C_UNK fn_803937F0();
-    fn_803937F0();
+void HyPrim_EndBatch(void) {
+    M2C_UNK HyPrimBatch_End();
+    HyPrimBatch_End();
 }
-void fn_8036E954(void) {
-    M2C_UNK fn_803937F8();
-    fn_803937F8();
-}
-
-void fn_8036E958(void) {
-    M2C_UNK fn_80393630();
-    fn_80393630();
+void HyPrim_EndBatchNoSize(void) {
+    M2C_UNK HyPrimBatch_EndNoSize();
+    HyPrimBatch_EndNoSize();
 }
 
-void fn_8036E95C(void) {
-    M2C_UNK fn_80393700();
-    fn_80393700();
+void HyPrim_AddBatchVertex(void) {
+    M2C_UNK HyPrimBatch_AddVertex();
+    HyPrimBatch_AddVertex();
 }
 
-void fn_8036E960(void *arg0, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i) {
-    M2C_UNK fn_80393784(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+void HyPrim_AddBatchVertexMtx(void) {
+    M2C_UNK HyPrimBatch_AddVertexMtx();
+    HyPrimBatch_AddVertexMtx();
+}
 
-    fn_80393784(arg0, a, b, c, d, e, f, g, h, i);
+void HyPrim_AddBatchSprite(void *arg0, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i) {
+    M2C_UNK HyPrimBatch_AddSprite(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+
+    HyPrimBatch_AddSprite(arg0, a, b, c, d, e, f, g, h, i);
 }
 
 typedef struct V_fn_8036F064_arg0 {
@@ -532,13 +532,13 @@ void *HyScreen_ctor2(HyScreen *arg0, s32 arg1) {
  void HyScreen_SetScale(void *,f32,f32);
  void HyScreen_SetNear(V_fn_8036ED24_arg0 *,f32);
  void HyScreen_SetFar(HyScreen *,f32);
- s32 fn_80395880(void *,s32);
- void fn_80395928(void *);
- f32 fn_80395978(void *);
- f32 fn_80395980(void *);
- void fn_80395988(f32 *,f32 *,void *);
- void fn_803959B8(f32 *,f32 *,void *);
- f32 fn_803959CC(void *);
+ s32 HyScreenData_LoadChunk(void *,s32);
+ void HyScreenData_Release(void *);
+ f32 HyScrParam_GetNear(void *);
+ f32 HyScrParam_GetFar(void *);
+ void HyScrParam_GetCenter(f32 *,f32 *,void *);
+ void HyScrParam_GetScale(f32 *,f32 *,void *);
+ f32 HyScrParam_GetFov(void *);
  extern void * HyScreen_vtbl[];
  u8 buf[0x28];
  f32 x,y;
@@ -546,19 +546,19 @@ void *HyScreen_ctor2(HyScreen *arg0, s32 arg1) {
  arg0->f10=HyScreen_vtbl;
  HyScreen_Init(arg0,(u8 *)HyScreen_vtbl);
  if(arg0->f4&0x40000000) return arg0;
- if(!fn_80395880(buf,arg0->f20)) {
+ if(!HyScreenData_LoadChunk(buf,arg0->f20)) {
  arg0->f4|=0x40000000;
  HyError(3,0x50);
  return arg0;
  }
- HyScreen_SetNear((V_fn_8036ED24_arg0 *)arg0,-fn_80395978(buf));
- HyScreen_SetFar(arg0,-fn_80395980(buf));
- fn_80395988(&x,&y,buf);
+ HyScreen_SetNear((V_fn_8036ED24_arg0 *)arg0,-HyScrParam_GetNear(buf));
+ HyScreen_SetFar(arg0,-HyScrParam_GetFar(buf));
+ HyScrParam_GetCenter(&x,&y,buf);
  HyScreen_SetCenter(arg0,x,y);
- fn_803959B8(&x,&y,buf);
+ HyScrParam_GetScale(&x,&y,buf);
  HyScreen_SetScale(arg0,x,y);
- HyScreen_SetFov(arg0,(s32)(10430.3779f*fn_803959CC(buf)));
- fn_80395928(buf);
+ HyScreen_SetFov(arg0,(s32)(10430.3779f*HyScrParam_GetFov(buf)));
+ HyScreenData_Release(buf);
  arg0->f1C=0;
  arg0->f4|=0x20000000;
  return arg0;
@@ -577,11 +577,11 @@ void *HyScreen_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8036EB84(void) {
+void HyScreen_Slot0C(void) {
 
 }
 
-void fn_8036EB88(void) {
+void HyScreen_Slot10(void) {
 
 }
 
@@ -649,12 +649,12 @@ void HyScreen_GetCenter(V_fn_8036ECA4_arg0 *arg0, f32 *arg1, f32 *arg2) {
     *arg2 = arg0->f50;
 }
 
-void fn_8036ECC4(T_fn_8036ECC4_arg0 *arg0, f32 farg0, f32 farg1) {
+void HyScreen_SetViewportPos(T_fn_8036ECC4_arg0 *arg0, f32 farg0, f32 farg1) {
     arg0->f70 = farg0;
     arg0->f74 = farg1;
 }
 
-void fn_8036ECD0(T_fn_8036ECC4_arg0 *arg0, f32 *arg1, f32 *arg2) {
+void HyScreen_GetViewportPos(T_fn_8036ECC4_arg0 *arg0, f32 *arg1, f32 *arg2) {
     *arg1 = arg0->f70;
     *arg2 = arg0->f74;
 }
@@ -676,12 +676,12 @@ void HyScreen_GetScale(V_fn_8036ECE4_arg0 *arg0, f32 *arg1, f32 *arg2) {
     *arg2 = arg0->f58;
 }
 
-void fn_8036ED04(T_fn_8036ED04_arg0 *arg0, f32 farg0, f32 farg1) {
+void HyScreen_SetViewportSize(T_fn_8036ED04_arg0 *arg0, f32 farg0, f32 farg1) {
     arg0->f78 = farg0;
     arg0->f7C = farg1;
 }
 
-void fn_8036ED10(T_fn_8036ED04_arg0 *arg0, f32 *arg1, f32 *arg2) {
+void HyScreen_GetViewportSize(T_fn_8036ED04_arg0 *arg0, f32 *arg1, f32 *arg2) {
     *arg1 = arg0->f78;
     *arg2 = arg0->f7C;
 }
@@ -905,18 +905,18 @@ s32 HyScreen_ApplyMotion(void *arg0, T_fn_8036F290_arg1 *arg1, s32 arg2) {
     f32 HyScreen_GetNear(S8036ED2C *);
     void HyScreen_SetFar(HyScreen *, f32);
     f32 HyScreen_GetFar(S8036ED2C *);
-    void fn_80395830(void *, s32);
-    void fn_80395928(void *);
+    void HyScreenData_Copy(void *, s32);
+    void HyScreenData_Release(void *);
     void fn_8039592C(void *, f32);
     void fn_80395934(void *, f32);
-    void fn_8039593C(void *, f32, f32);
-    void fn_80395964(void *, f32, f32);
-    void fn_80395970(void *, f32);
-    f32 fn_80395978(void *);
-    f32 fn_80395980(void *);
-    void fn_80395988(f32 *, f32 *, void *);
-    void fn_803959B8(f32 *, f32 *, void *);
-    f32 fn_803959CC(void *);
+    void HyScrParam_SetCenter(void *, f32, f32);
+    void HyScrParam_SetScale(void *, f32, f32);
+    void HyScrParam_SetFov(void *, f32);
+    f32 HyScrParam_GetNear(void *);
+    f32 HyScrParam_GetFar(void *);
+    void HyScrParam_GetCenter(f32 *, f32 *, void *);
+    void HyScrParam_GetScale(f32 *, f32 *, void *);
+    f32 HyScrParam_GetFov(void *);
     void HyScmData_Eval(void *, void *, f32);
     u8 mtx[0x28];
     f32 ox;
@@ -934,39 +934,39 @@ s32 HyScreen_ApplyMotion(void *arg0, T_fn_8036F290_arg1 *arg1, s32 arg2) {
         HyScreen_GetSize(arg0, &ox, &oy);
         ox *= 0.5f;
         oy *= 0.5f;
-        fn_80395830(mtx, 0);
+        HyScreenData_Copy(mtx, 0);
         fn_8039592C(mtx, -HyScreen_GetNear(arg0));
         fn_80395934(mtx, -HyScreen_GetFar(arg0));
         HyScreen_GetCenter(arg0, &x, &y);
-        fn_8039593C(mtx, x - ox, y - oy);
+        HyScrParam_SetCenter(mtx, x - ox, y - oy);
         HyScreen_GetScale(arg0, &x, &y);
-        fn_80395964(mtx, x, y);
-        fn_80395970(mtx, 9.58738019e-05f * (f32)HyScreen_GetFov(arg0));
+        HyScrParam_SetScale(mtx, x, y);
+        HyScrParam_SetFov(mtx, 9.58738019e-05f * (f32)HyScreen_GetFov(arg0));
         HyScmData_Eval(mtx, arg1->f3C, arg1->f44);
         if (arg2 & 1) {
-            HyScreen_SetFov(arg0, 10430.3779f * fn_803959CC(mtx));
+            HyScreen_SetFov(arg0, 10430.3779f * HyScrParam_GetFov(mtx));
         }
         if (arg2 & 2) {
-            fn_80395988(&tx, &ty, mtx);
+            HyScrParam_GetCenter(&tx, &ty, mtx);
             HyScreen_SetCenter(arg0, tx + ox, ty + oy);
         }
         if (arg2 & 4) {
-            fn_803959B8(&sx, &sy, mtx);
+            HyScrParam_GetScale(&sx, &sy, mtx);
             HyScreen_SetScale(arg0, sx, sy);
         }
         if (arg2 & 8) {
-            HyScreen_SetNear(arg0, -fn_80395978(mtx));
+            HyScreen_SetNear(arg0, -HyScrParam_GetNear(mtx));
         }
         if (arg2 & 0x10) {
-            HyScreen_SetFar(arg0, -fn_80395980(mtx));
+            HyScreen_SetFar(arg0, -HyScrParam_GetFar(mtx));
         }
-        fn_80395928(mtx);
+        HyScreenData_Release(mtx);
         ret = 1;
     }
     return ret;
 }
 
-void HyScreenMotion_Init(HyScreenMotion *arg0, u8 *arg1) { void fn_803959D4(s32); extern const f32 lbl_80575758; arg0->f0=0x4D435348; fn_803959D4((s32)&arg0->f3C); arg0->f4&=~0x20000000; arg0->f44_f=lbl_80575758; }
+void HyScreenMotion_Init(HyScreenMotion *arg0, u8 *arg1) { void HyScmData_Clear(s32); extern const f32 lbl_80575758; arg0->f0=0x4D435348; HyScmData_Clear((s32)&arg0->f3C); arg0->f4&=~0x20000000; arg0->f44_f=lbl_80575758; }
 
 void *HyScreenMotion_ctor(HyScreenMotion *arg0, s32 arg1) {
     M2C_UNK HyBase_ctor(void *, s32);
@@ -992,7 +992,7 @@ void *HyScreenMotion_ctor(HyScreenMotion *arg0, s32 arg1) {
 }
 
 void *HyScreenMotion_dtor(HyScreenMotion *arg0, s32 arg1) {
-    M2C_UNK fn_80395B04(void *);
+    M2C_UNK HyScmData_Release(void *);
     M2C_UNK HyBase_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
     extern void * HyScreenMotion_vtbl[];
@@ -1000,7 +1000,7 @@ void *HyScreenMotion_dtor(HyScreenMotion *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = HyScreenMotion_vtbl;
         if (((s32)arg0->f4) & 0x20000000) {
-            fn_80395B04(&arg0->f3C);
+            HyScmData_Release(&arg0->f3C);
         }
         HyBase_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -1010,11 +1010,11 @@ void *HyScreenMotion_dtor(HyScreenMotion *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8036F610(void) {
+void HyScreenMotion_Slot0C(void) {
 
 }
 
-void fn_8036F614(void) {
+void HyScreenMotion_Slot10(void) {
 
 }
 
@@ -1033,7 +1033,7 @@ f32 HyScreenMotion_GetFrameCount(HyScreen *arg0) {
 
 void HySprite_AddToPrim(void *arg0, void *arg1, f32 farg0);
 
-void fn_803700CC(void *arg0, void *arg1, s32 arg2, f32 farg0);
+void HySprite_AddToPrimEx(void *arg0, void *arg1, s32 arg2, f32 farg0);
 
 void * HyTexCapture_vtbl[];
 
@@ -1053,12 +1053,12 @@ extern void HyBase_GetSubType();
 extern void HyBase_GetType();
 extern void HyBase_Release();
 void *HyScreen_vtbl[8] = {
-    0, 0, &HyScreen_dtor, &fn_8036EB84,
-    &fn_8036EB88, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    0, 0, &HyScreen_dtor, &HyScreen_Slot0C,
+    &HyScreen_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };
 void *HyScreenMotion_vtbl[8] = {
-    0, 0, &HyScreenMotion_dtor, &fn_8036F610,
-    &fn_8036F614, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    0, 0, &HyScreenMotion_dtor, &HyScreenMotion_Slot0C,
+    &HyScreenMotion_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };
 
 #pragma force_active on

@@ -102,14 +102,14 @@ void IzFrame_Begin(void) {
 void IzFrame_Flush(void) {
     extern T_lbl_8056E008 gIzFrame;
     void HyReportError(s32, s32);
-    s32 fn_803A1930(void);
-    extern void fn_803A1938(void);
+    s32 IzDispBuf_GetCurrent(void);
+    extern void IzDispBuf_Flush(void);
     T_lbl_8056E008 *p = &gIzFrame;
 
     if (p->f10 == 0) {
         HyReportError(4, 0x22);
-    } else if ((u32) fn_803A1930() != 0xFFFFFFFF && (u32) fn_803A1930() != 0xFFFFFFFF) {
-        fn_803A1938();
+    } else if ((u32) IzDispBuf_GetCurrent() != 0xFFFFFFFF && (u32) IzDispBuf_GetCurrent() != 0xFFFFFFFF) {
+        IzDispBuf_Flush();
     }
 }
 
@@ -212,9 +212,9 @@ s32 IzVideo_CallPreCopyCallback(void);
 
 void IzDispBuf_Reset(void);
 
-s32 fn_803A1930(void);
+s32 IzDispBuf_GetCurrent(void);
 
-void fn_803A1938(void);
+void IzDispBuf_Flush(void);
 
 u8 IzTaskSystem_vtbl[];
 u8 IzBase_vtbl[];

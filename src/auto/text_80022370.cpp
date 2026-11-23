@@ -1,7 +1,7 @@
 /* Functions from 0x80022370 to 0x80022978, a part of text_8001E134.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E50C8.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cls/AbkBase.h"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -14,11 +14,11 @@ s32 GnkNew(s32);
 
 extern s32 gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 static inline void CallVTask03(Obj803DFE00V *p) { p->m803ABC68(); } 
 
-void fn_80022370(Obj803E5170 *arg0, S80362C34 *arg1, s32 arg2, s32 arg3) {
+void fn_80022370(AbkLightServer *arg0, S80362C34 *arg1, s32 arg2, s32 arg3) {
 M2C_UNK HyEnv_CommitLight(void *);
 M2C_UNK HyLightSet_SetLight(s32,s32,s32);
 M2C_UNK HyLightSet_SetAmbient(s32,s32);
@@ -48,7 +48,7 @@ HyLightSet_SetAmbient(arg1->f180,value);
 }
 }
 
-s32 fn_8002246C(Obj803E5170 *arg0, s32 arg1) {
+s32 fn_8002246C(AbkLightServer *arg0, s32 arg1) {
     if (arg0->f0 & 0x40000000) {
         return 0;
     }
@@ -60,7 +60,7 @@ s32 fn_8002246C(Obj803E5170 *arg0, s32 arg1) {
 
 
 
-void fn_800224A8(Obj803E5170 *arg0) {
+void AbkLightServer_CreateLights(AbkLightServer *arg0) {
 s32 GnkNew(s32);
 void *HyLight_ctor(void *);
 s32 off, jj, i, j, v;
@@ -99,7 +99,7 @@ i++;
 }
 }
 
-void fn_800225F0(void *arg0, Obj803E5170_joint *arg1, Obj803E5170_joint *arg2) {
+void AbkLightServer_PushLight(void *arg0, Obj803E5170_joint *arg1, Obj803E5170_joint *arg2) {
 M2C_UNK HyLight_SetType(void *, M2C_UNK);
 s32 HyLight_GetType(void *);
 void HyLight_GetColor(void *,void *);
@@ -142,7 +142,7 @@ HyLight_SetRange(((s32)dst->f4[i]),HyLight_GetRangeNear(src->f4[i]),scale);
 HyEnv_PushLight(gHyCurrentEnv);
 }
 
-void fn_80022728(void *arg0, Obj803E5170_joint *arg1, Obj803E5170_joint *arg2) {
+void AbkLightServer_PopLight(void *arg0, Obj803E5170_joint *arg1, Obj803E5170_joint *arg2) {
 M2C_UNK HyLight_SetType(void *, M2C_UNK);
 s32 HyLight_GetType(void *);
 void HyLight_GetColor(void *,void *);
@@ -187,14 +187,14 @@ HyEnv_PopLight(gHyCurrentEnv);
 
 
 
-void fn_80022864(Obj803E5170 *arg0) {
+void AbkLightServer_ReleaseLights(AbkLightServer *arg0) {
     M2C_UNK IzFree(void *, s32);
     s32 zero;
     s32 offset;
     s32 inner;
     s32 i;
     s32 j;
-    Obj803E5170 *self = arg0;
+    AbkLightServer *self = arg0;
     zero = 0;
     for (i = 0; i < self->f10; i++) {
         Obj803DFE00V *obj = (Obj803DFE00V *)self->f8[i].f0;

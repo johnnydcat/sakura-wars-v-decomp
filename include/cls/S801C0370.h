@@ -10,7 +10,7 @@ typedef struct S801C0370_f8C S801C0370_f8C;
     u8 p0[0x4]; \
     u32 f4;
 struct S801C0370_f8C { S801C0370_f8C_MEMBERS };
-/* S801C0370: first parameter of fn_801C0370 */
+/* S801C0370: first parameter of SlgUnit_ResetMotionFrame */
 #define S801C0370_MEMBERS \
     u8 p0[0x54]; \
     u32 f54; \

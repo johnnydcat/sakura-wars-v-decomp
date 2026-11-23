@@ -44,15 +44,15 @@ static void fn_80197728(S_fn_80197728_80199E2C *arg0) {
     SlgUnit_DeleteAbk((void *)arg0->f4C, 0x2A94);
 }
 
-extern void fn_800F0240();
-extern void fn_800F02DC();
+extern void SlgMsgNode_OnMessage();
+extern void SlgUnitStateBase_CanChangeState();
 M2C_UNK SlgUnitStateStay_dtor(s32);
 void SlgUnitStateStay_Kill(void);
-void fn_80199E80(void);
+void SlgUnitStateStay_Slot4C(void);
 void SlgUnitStateStay_Phase2Pre(T_fn_80199E84_arg0 *arg0);
 void SlgUnitStateStay_Phase3Pre(void *arg0);
 void SlgUnitStateStay_dtor_thunk(s32 arg0);
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -64,8 +64,8 @@ void *SlgUnitStateStay_vtbl[22] = {
     &IzTask_Phase1Post, &SlgUnitStateStay_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateStay_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateStay_Kill, 0, 0,
-    &SlgUnitStateStay_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_80199E80,
-    &fn_800F02DC, 0
+    &SlgUnitStateStay_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgUnitStateStay_Slot4C,
+    &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405D28 size 0x58 */
 
 void *SlgUnitStateStay_ctor(SlgUnitStateStay *arg0) {
@@ -83,7 +83,7 @@ void SlgUnitStateStay_Kill(void) {
     SlgUnitStateBase_Kill();
 }
 
-void fn_80199E80(void) {
+void SlgUnitStateStay_Slot4C(void) {
 
 }
 

@@ -3,7 +3,7 @@
 #include "cls/GameGlobals.h"
 #include "cls/SlgEnvCtrl.h"
 #include "cls/S80362BB0.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -40,7 +40,7 @@ extern T_lbl_8056FFBC *gSlgWork;
 extern T_lbl_8056FF68 *gSlgFlag;
 extern void *gSlgMain;
 
-void fn_8019AA40(SlgEnvCtrl *, s32);
+void SlgEnvCtrl_SetEnvParams(SlgEnvCtrl *, s32);
 
 M2C_UNK HyEnv_CommitAttr(void *);
 
@@ -106,7 +106,7 @@ typedef struct T_fn_8019A814_arg0 {
     u8 pad0[0x6C];
     union { Obj80406E20V * f6C[1]; s32 f6C_s32[1]; };
 } T_fn_8019A814_arg0;
-void fn_8019A814(T_fn_8019A814_arg0 *arg0) {
+void SlgEnvCtrl_ReleaseSurfaces(T_fn_8019A814_arg0 *arg0) {
     s32 zero;
     s32 i;
 
@@ -120,12 +120,12 @@ void fn_8019A814(T_fn_8019A814_arg0 *arg0) {
     fn_8001BA88(0, 0, 0);
 }
 
-s32 fn_8019A894(SlgEnvCtrl *arg0) {
+s32 SlgEnvCtrl_CreateSurfaces(SlgEnvCtrl *arg0) {
 void *GnkNew(s32);
 void *HyTexSurface_ctor2(void *,s32,s32,u32,s32,s32,s32);
 s32 enabled,width,height;
 void *obj;
-fn_8019A814((T_fn_8019A814_arg0 *)arg0);
+SlgEnvCtrl_ReleaseSurfaces((T_fn_8019A814_arg0 *)arg0);
 enabled=0; width=0; height=0;
 if(arg0->f78==0) {
 width=64; height=64; enabled=1;
@@ -147,7 +147,7 @@ if(!obj) goto fail;
 fn_8001BA88(arg0->f6C,arg0->f70,arg0->f74);
 return 1;
 fail:
-fn_8019A814((T_fn_8019A814_arg0 *)arg0);
+SlgEnvCtrl_ReleaseSurfaces((T_fn_8019A814_arg0 *)arg0);
 return 0;
 }
 void SlgEnvCtrl_Procedure(SlgEnvCtrl *arg0, s32 arg1) {
@@ -158,10 +158,10 @@ void SlgEnvCtrl_Procedure(SlgEnvCtrl *arg0, s32 arg1) {
 
     switch (arg1) {
     case 4:
-        fn_8019AA40(arg0, 0);
+        SlgEnvCtrl_SetEnvParams(arg0, 0);
         return;
     case 5:
-        fn_8019AA40(arg0, 1);
+        SlgEnvCtrl_SetEnvParams(arg0, 1);
         return;
     case 0xB:
         temp = gSlgWork->f50;
@@ -175,17 +175,17 @@ void SlgEnvCtrl_Procedure(SlgEnvCtrl *arg0, s32 arg1) {
     }
 }
 
-void fn_8019AA40(SlgEnvCtrl *arg0, s32 arg1) {
-    M2C_UNK fn_8000FC58(s32, s32);
-    extern const s32 lbl_803C24D0[][4];
+void SlgEnvCtrl_SetEnvParams(SlgEnvCtrl *arg0, s32 arg1) {
+    M2C_UNK GnkEnvSetEnable(s32, s32);
+    extern const s32 SlgEnvCtrlEnvParamTable[][4];
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        fn_8000FC58(i, lbl_803C24D0[arg1][i]);
+        GnkEnvSetEnable(i, SlgEnvCtrlEnvParamTable[arg1][i]);
     }
 }
 
-void fn_8019AA9C(void *arg0) {
+void SlgEnvCtrl_RequestGarbageCollection(void *arg0) {
     M2C_UNK fn_8036C3AC(void);
     M2C_UNK fn_80373900(void);
 
@@ -193,7 +193,7 @@ void fn_8019AA9C(void *arg0) {
     fn_80373900();
 }
 
-M2C_UNK SlgEnvCtrl_dtor(Obj80406E20 *arg0, s32 arg1) {
+M2C_UNK SlgEnvCtrl_dtor(SlgUnit *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
@@ -209,8 +209,8 @@ M2C_UNK SlgEnvCtrl_dtor(Obj80406E20 *arg0, s32 arg1) {
 }
 
 void SlgEnvCtrl_dtor_thunk(s32 arg0, s32 arg1) {
-    M2C_UNK SlgEnvCtrl_dtor(Obj80406E20 *, s32);
-    SlgEnvCtrl_dtor((Obj80406E20 *)(arg0 - 0x34), arg1);
+    M2C_UNK SlgEnvCtrl_dtor(SlgUnit *, s32);
+    SlgEnvCtrl_dtor((SlgUnit *)(arg0 - 0x34), arg1);
 }
 
 void SlgEnvCtrl_Procedure_thunk(s32 arg0, s32 arg1) {

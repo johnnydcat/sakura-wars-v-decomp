@@ -9,11 +9,11 @@ typedef void Ret801C8D28;
 #include "cls/S801B447C.h"
 #include "cls/S801C8D28.h"
 #include "cls/S801CBC9C.h"
-#include "cls/Obj803DF4E0.h"
-#include "cls/Obj80406808.h"
+#include "cls/IzBase.h"
+#include "cls/SlgFreeCursorUnit.h"
 #include "cls/SlgHsl.h"
 #include "cls/SlgFile.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 #include "cls/Obj803E70C4.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_SetPosFrom_801C8D28: first parameter of Actor_SetPosFrom, Actor_SetRotFrom, fn_801C9A28, fn_801CA40C, fn_801CA56C (merged: same object) */
@@ -56,7 +56,7 @@ typedef struct S_Actor_SetPosFrom_801C8D28 {
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_801C8D28 { S_fn_80197728_801C8D28_MEMBERS } S_fn_80197728_801C8D28;
-#include "cls/S800AA4B4.h"
+#include "cls/GnuCodData.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
@@ -179,7 +179,7 @@ extern T_lbl_8056FFBC *gSlgWork;
 extern T_lbl_8056FF68 *gSlgFlag;
 extern void *gSlgMain;
 
-void *fn_800BE474(void *,u32);
+void *GnuChunk_GetChild(void *,u32);
 
 f32 IzItoF(s32);
 
@@ -197,9 +197,9 @@ typedef struct Pair8 {
 M2C_UNK IzTask_Phase1Pre();
 void fn_801BFC14(s32);
 
-s32 *fn_801C116C(void *);
+s32 *SlgUnit_GetTeamData(void *);
 
-void fn_801B417C(void *, s32);
+void SlgUnit_RestartAbk(void *, s32);
 
 s32 fn_801BFF68(void *, s32);
 
@@ -265,7 +265,7 @@ struct ActorVt {
     virtual s32 v52(void *arg); virtual s32 v53(void *arg); virtual s32 v54(void *arg);
 };
 
-extern "C" { static inline void ActorFinish951B4(Obj80406808 *p) { { ((ActorVt *)p)->v42(); } } }
+extern "C" { static inline void ActorFinish951B4(SlgFreeCursorUnit *p) { { ((ActorVt *)p)->v42(); } } }
 extern "C" { static inline void ActorUpdate22(ActorVt *p) { p->v22(); } }
 
 
@@ -294,7 +294,7 @@ M2C_UNK SlgCollisionObj_ctor2(void *, s32);
 
 M2C_UNK GnkErrorf(char *, ...);
 
-M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
+M2C_UNK GnuVecToAngles(s32*,f32,f32,f32);
 
 u64 IzHslNode_GetChild(s32, s32);
 
@@ -309,9 +309,9 @@ s32 fn_801C1198(void *arg0);
 #pragma push
 #pragma opt_common_subs off
 
-Ret801C8D28 fn_801C8D28(void *arg0) {
-    void *fn_800AA4B4(void *, s32, s32);
-    M2C_UNK fn_800AA6C8(void *, void *);
+Ret801C8D28 SlgUnit_UpdateTransform(void *arg0) {
+    void *GnuCod_GetNodeMatrix(void *, s32, s32);
+    M2C_UNK GnuCod_SetBaseMatrix(void *, void *);
     void fn_801B8538(s32);
     M2C_UNK fn_801C8F18(S801C8D28 *);
     M2C_UNK IzMtx_Copy(void *, s32);
@@ -333,7 +333,7 @@ Ret801C8D28 fn_801C8D28(void *arg0) {
     S801C8D28 *obj = (S801C8D28 *)arg0;
     parent = obj->f46C;
     if (parent != NULL && (parent->fA4 & 0x02000000)) {
-        fn_801C8D28(parent);
+        SlgUnit_UpdateTransform(parent);
     }
     st = obj->fA4;
     flag = st & 0x02000000;
@@ -364,14 +364,14 @@ Ret801C8D28 fn_801C8D28(void *arg0) {
             }
             IzMtx_CopyScale((s32)(obj->f150), (s32)(obj->f150), obj->f11C);
         } else if ((h = obj->f46C->f3EC) != NULL) {
-            mat = fn_800AA4B4(h, obj->f470, 0);
+            mat = GnuCod_GetNodeMatrix(h, obj->f470, 0);
             if (mat != NULL) {
                 IzMtx_Copy(obj->f150, (s32)mat);
             }
         }
         if (flag == 0) {
             if ((h = obj->f3EC) != NULL) {
-                fn_800AA6C8(h, obj->f150);
+                GnuCod_SetBaseMatrix(h, obj->f150);
             }
         } else {
             fn_801C8F18(arg0);
@@ -389,9 +389,9 @@ void IzMtx_Concat(s32,s32,void *);
 
 M2C_UNK fn_801C8F18(S801C8D28 *arg0) {
 extern const f32 lbl_805738B8;
-M2C_UNK fn_800AA6C8(void*,void*);
+M2C_UNK GnuCod_SetBaseMatrix(void*,void*);
 void IzMtx_MultVec(void*,void*,void*);
-void fn_8006063C(void*,void*);
+void CollCalcBounds(void*,void*);
 M2C_UNK IzVec_Scale(struct Quat*,struct Quat*,f32);
 u8 mat[0x30];
 struct V4 a,b,c,d,e;
@@ -399,8 +399,8 @@ s32 active;
 T_fn_801C8F18_part *part;
 void *p; S801C8D28 *parent;
 p=arg0->f3EC;
-if(p) fn_800AA6C8(p,&arg0->f150);
-if(arg0->fA4&0x02000000)fn_801C8D28(arg0);
+if(p) GnuCod_SetBaseMatrix(p,&arg0->f150);
+if(arg0->fA4&0x02000000)SlgUnit_UpdateTransform(arg0);
 if(arg0->fB0&0x01000000) {
 active=0;
 if((arg0->fB4&0x20)&&!gSlgWork->f10)active=1;
@@ -437,7 +437,7 @@ arg0->f2DC=part->f10*arg0->f124;
 *(struct V4*)(arg0->f2F0)=*(struct V4*)(arg0->f254);
 arg0->f300=arg0->f264;
 arg0->f320=1;
-fn_8006063C(arg0->f32C,arg0->f2E0);
+CollCalcBounds(arg0->f32C,arg0->f2E0);
 #pragma cplusplus on
 if(active)((ActorVt*)arg0)->v48();
 #pragma cplusplus reset
@@ -445,16 +445,16 @@ IzMtx_MultVec(arg0->f4AC,mat,(u8*)arg0->f238+0x79C);
 }
 }
 
-void fn_801C92AC(Obj80406808 *actor,struct V4 *movement) {
-    volatile Obj80406808 *vactor = actor;
-void fn_801CAC58(Obj80406808 *);
+void fn_801C92AC(SlgFreeCursorUnit *actor,struct V4 *movement) {
+    volatile SlgFreeCursorUnit *vactor = actor;
+void fn_801CAC58(SlgFreeCursorUnit *);
 M2C_UNK fn_801CAD48();
 void fn_801B7C8C(s32);
-void SlgCollisionObj_ctor(void*,s32);M2C_UNK SlgCollisionObj_ctor2(void*,s32);void fn_80175364(void*,s32);void fn_8006063C(void*,void*);
+void SlgCollisionObj_ctor(void*,s32);M2C_UNK SlgCollisionObj_ctor2(void*,s32);void fn_80175364(void*,s32);void CollCalcBounds(void*,void*);
 s32 fn_801BB434(void*,void*,void*,void*,void*,s32,s32);
-s32 fn_801CC084(s32);
-void *fn_80060E00(void*,void*,void*,void*,s32);
-M2C_UNK fn_80061DD8(void*,void*);M2C_UNK fn_80060A94(void*,void*);
+s32 SlgGetCharCategory(s32);
+void *CollQuery_Begin(void*,void*,void*,void*,s32);
+M2C_UNK CollSetTransform(void*,void*);M2C_UNK fn_80060A94(void*,void*);
 
 M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);
 extern f32 lbl_805738BC;
@@ -476,7 +476,7 @@ if(test){
 SlgCollisionObj_ctor(&first,0);
 first.f80=actor->f90;value=first.f80;if(first.f82<0)first.f82=value;
 V4_CopyFloats(&low.center,&pos);low.radius=actor->f264;low.center.y-=low.radius;
-*(struct Quat *)&first=*(struct Quat*)&low.center;first.f10=low.radius;first.f40=0;fn_8006063C(first.f4C,&first);
+*(struct Quat *)&first=*(struct Quat*)&low.center;first.f10=low.radius;first.f40=0;CollCalcBounds(first.f4C,&first);
 fn_80175364(flags,3);if(!(actor->f54&2))flags[0]|=0x80;
 result=fn_801BB434(actor,&first,&actor->f3BC,&low,flags,0,1);
 SlgCollisionObj_ctor2(&first,-1);
@@ -489,13 +489,13 @@ test=((s32(*)(void*))fn_801C113C)(actor)==0;
 if(test){
 SlgCollisionObj_ctor(&second,0);second.f80=actor->f90;value=second.f80;if(second.f82<0)second.f82=value;
 radius=actor->f264;V4_CopyFloats(&high.center,&pos);high.radius=radius;
-*(struct Quat *)&second=*(struct Quat*)&high.center;second.f10=high.radius;second.f40=0;fn_8006063C(second.f4C,&second);
-test=fn_801CC084(actor->f94)==8;
+*(struct Quat *)&second=*(struct Quat*)&high.center;second.f10=high.radius;second.f40=0;CollCalcBounds(second.f4C,&second);
+test=SlgGetCharCategory(actor->f94)==8;
 if(test){flags[0]|=0x100;fn_801BB434(actor,&second,&actor->f3BC,&pos,flags,1,1);}
 else {fn_801BB434(actor,&second,&actor->f3BC,&pos,flags,1,-1);fn_801BB434(actor,&actor->f2E0,&actor->f3BC,&pos,flags,1,-1);}
 SlgCollisionObj_ctor2(&second,-1);
 }else {
-test=fn_801CC084(actor->f94)==8;
+test=SlgGetCharCategory(actor->f94)==8;
 if(test){flags[0]|=0x100;fn_801BB434(actor,&actor->f2E0,&actor->f3BC,&pos,flags,1,1);}
 else fn_801BB434(actor,&actor->f2E0,&actor->f3BC,&pos,flags,1,-1);
 }
@@ -511,18 +511,18 @@ if(health<actor->f7A){
 vV4->x=pos.x;vV4->y=pos.y;vV4->z=pos.z;vV4->w=pos.w;
 actor->f7C=actor->f7A-health;fn_801CAC58(actor);
 }else{
-kind=*fn_801C116C(actor);
+kind=*SlgUnit_GetTeamData(actor);
 if((u32)(kind-1)>1){if(kind==0){
 dz=pos.z-actor->fD4;dx=pos.x-actor->fCC;dir.y=lbl_805738BC;dir.x=dx;dir.z=dz;dir.w=lbl_805738C0;
 IzVec_Normalize((struct Quat*)&dir,(struct Quat*)&dir);
 scaled=V4_Scale(&dir,actor->f3D0*IzItoF(actor->f7A));
 added=V4_Add((struct V4*)&actor->fCC,&scaled);V4_CopyFloats(&dest,&added);dest.y=pos.y;
 }}else{dest.x=actor->fBC;dest.y=actor->fC0;dest.z=actor->fC4;dest.w=actor->fC8;}
-if(*fn_801C116C(actor)==0){lift=actor->f264;dest.y+=lift;}
-fn_80061DD8(&actor->f2E0,&dest);fn_80060A94((u8*)actor+0x32C,&dest);
+if(*SlgUnit_GetTeamData(actor)==0){lift=actor->f264;dest.y+=lift;}
+CollSetTransform(&actor->f2E0,&dest);fn_80060A94((u8*)actor+0x32C,&dest);
 fn_80175364(flags,6);if(!(actor->f54&2))flags[0]|=0x80;
 world=gSlgWork->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
-hit=fn_80060E00(world->f48,sub,&actor->f2E0,flags,-1);
+hit=CollQuery_Begin(world->f48,sub,&actor->f2E0,flags,-1);
 if(hit){
 correction=V4_Scale((struct V4*)hit->f60,hit->f70);
 { x=actor->f3BC+correction.x;y=actor->f3C0+correction.y;z=actor->f3C4+correction.z;actor->f3BC=x;actor->f3C0=y;actor->f3C4=z; }
@@ -537,7 +537,7 @@ actor->f7C=0;
 }
 }
 }
-fn_80061DD8(&actor->f2E0,&actor->fBC);fn_80060A94((u8*)actor+0x32C,&actor->fBC);
+CollSetTransform(&actor->f2E0,&actor->fBC);fn_80060A94((u8*)actor+0x32C,&actor->fBC);
 actor->fA4|=0x02000000;actor->fB0|=0x40;
 ActorFinish951B4(actor);
 fn_801B7C8C((s32)actor);
@@ -545,11 +545,11 @@ fn_801B7C8C((s32)actor);
 
 #pragma pop
 s32 fn_801C9A28(S_Actor_SetPosFrom_801C8D28 *actor, const struct V4 *pointArg, void *dirArg) {
-void SlgCollisionObj_ctor(void*,s32);M2C_UNK SlgCollisionObj_ctor2(void*,s32);void fn_80175364(void*,s32);void fn_8006063C(void*,void*);
-void *fn_80060E00(void*,void*,void*,void*,s32);
+void SlgCollisionObj_ctor(void*,s32);M2C_UNK SlgCollisionObj_ctor2(void*,s32);void fn_80175364(void*,s32);void CollCalcBounds(void*,void*);
+void *CollQuery_Begin(void*,void*,void*,void*,s32);
 f32 IzVec_Dot(f32*,void*);f64 acos(f64);
 M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);
-s32 fn_801CC084(s32);s32 fn_801CA40C(const S_Actor_SetPosFrom_801C8D28 *,const f32*);
+s32 SlgGetCharCategory(s32);s32 fn_801CA40C(const S_Actor_SetPosFrom_801C8D28 *,const f32*);
 extern f32 lbl_805738BC;
 extern f32 lbl_805738C0;
 extern f32 lbl_805738C4;
@@ -569,11 +569,11 @@ id=actor->f90;query.f80=id;id=(s16)id;if(query.f82<0)query.f82=id;
 pos[4]=actor->f264;
 pos[0]=pointArg->x;pos[1]=pointArg->y;pos[2]=pointArg->z;pos[3]=pointArg->w;
 *(Pair8 *)&query=*(Pair8*)pos;*(Pair8*)&query.p0[8]=*(Pair8*)(pos+2);query.f10=pos[4];
-query.f40=0;fn_8006063C(query.f4C,&query);
+query.f40=0;CollCalcBounds(query.f4C,&query);
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 fn_80175364(flags,3);if(!(actor->f54&2))flags[0]|=0x80;
 world=gSlgWork->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
-hit=fn_80060E00((u8*)&world->f48,sub,&query,flags,1);
+hit=CollQuery_Begin((u8*)&world->f48,sub,&query,flags,1);
 if(!hit){SlgCollisionObj_ctor2(&query,-1);return 0;}
 delta=V4_Sub(hit,&actor->fBC);
 dz=hit->f18;dx=hit->f10;
@@ -592,23 +592,23 @@ SlgCollisionObj_ctor(&ray,0);
 id=actor->f90;ray.f80=id;id=(s16)id;if(ray.f82<0)ray.f82=id;
 first.start.x=pointArg->x;first.start.z=pointArg->z;first.start.w=pointArg->w;first.start.y=pointArg->y+lbl_805738C0;
 first.delta.x=delta.x;first.delta.y=delta.y;first.delta.z=delta.z;first.delta.w=delta.w;
-*(RayCA56C *)&ray=first;ray.f40=4;fn_8006063C(ray.f4C,&ray);
+*(RayCA56C *)&ray=first;ray.f40=4;CollCalcBounds(ray.f4C,&ray);
 world=gSlgWork->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
-hit2=fn_80060E00((u8*)&world->f48,sub,&ray,flags,1);
+hit2=CollQuery_Begin((u8*)&world->f48,sub,&ray,flags,1);
 test=hit2 ? 1U : 0U;
 sum=V4_Add(pointArg,&delta);
 V4_CopyFloats((struct V4*)&second.start,&sum);
 second.start.y+=test?lbl_805738C0:lbl_805738C8;
 second.delta.x=lbl_805738BC;second.delta.y=test?lbl_805738CC:lbl_805738D0;second.delta.z=lbl_805738BC;second.delta.w=lbl_805738C0;
-*(RayCA56C *)&ray=second;ray.f40=4;fn_8006063C(ray.f4C,&ray);
+*(RayCA56C *)&ray=second;ray.f40=4;CollCalcBounds(ray.f4C,&ray);
 fn_80175364(flags,1);if(!(actor->f54&2))flags[0]|=0x80;
 world=gSlgWork->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
-hit2=fn_80060E00((u8*)&world->f48,sub,&ray,flags,1);
+hit2=CollQuery_Begin((u8*)&world->f48,sub,&ray,flags,1);
 if(!hit2){SlgCollisionObj_ctor2(&ray,-1);SlgCollisionObj_ctor2(&query,-1);return 0;}
 dest=(struct V4*)&gSlgWork->f74;dest->x=hit2->x;dest->y=hit2->y;dest->z=hit2->z;dest->w=hit2->w;
 if(!(actor->f58&8)&&gSlgWork->f78-actor->fC0>actor->f238->f790){SlgCollisionObj_ctor2(&ray,-1);SlgCollisionObj_ctor2(&query,-1);return 0;}
 if(fn_801BEDF0(actor,&gSlgWork->f74)>=actor->f7A){
-mode=fn_801CC084(actor->f94)==8;
+mode=SlgGetCharCategory(actor->f94)==8;
 if(!mode){SlgCollisionObj_ctor2(&ray,-1);SlgCollisionObj_ctor2(&query,-1);return 0;}
 }
 IzVec_Normalize((struct Quat *)&dir,(struct Quat*)((u8*)hit2+16));
@@ -617,15 +617,15 @@ fn_80175364(flags,6);if(!(actor->f54&2))flags[0]|=0x80;
 SlgCollisionObj_ctor(&capsule,0);
 id=actor->f90;capsule.f80=id;id=(s16)id;if(capsule.f82<0)capsule.f82=id;
 V4_CopyFloats((struct V4*)&shape.ray.start,(struct V4*)&gSlgWork->f74);
-fn_801C8D28(actor);fn_801C8D28(actor);
+SlgUnit_UpdateTransform(actor);SlgUnit_UpdateTransform(actor);
 added=V4_Add((struct V4*)&gSlgWork->f74,(struct V4*)actor->f254);
 diff=V4_Sub((T_fn_801CB5FC_pointArg *)(&added),actor->f244);
-V4_CopyFloats((struct V4*)&shape.ray.delta,&diff);fn_801C8D28(actor);
+V4_CopyFloats((struct V4*)&shape.ray.delta,&diff);SlgUnit_UpdateTransform(actor);
 shape.radius=actor->f264;*(RayCA56C *)&capsule=shape.ray;capsule.f20=shape.radius;
-capsule.f40=1;fn_8006063C(capsule.f4C,&capsule);
-mode=fn_801CC084(actor->f94)==8;
-if(mode){world=gSlgWork->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);hit=fn_80060E00((u8*)&world->f48,sub,&capsule,flags,1);}
-else{world=gSlgWork->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);hit=fn_80060E00((u8*)&world->f48,sub,&capsule,flags,-1);}
+capsule.f40=1;CollCalcBounds(capsule.f4C,&capsule);
+mode=SlgGetCharCategory(actor->f94)==8;
+if(mode){world=gSlgWork->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);hit=CollQuery_Begin((u8*)&world->f48,sub,&capsule,flags,1);}
+else{world=gSlgWork->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);hit=CollQuery_Begin((u8*)&world->f48,sub,&capsule,flags,-1);}
 if(hit){SlgCollisionObj_ctor2(&capsule,-1);SlgCollisionObj_ctor2(&ray,-1);SlgCollisionObj_ctor2(&query,-1);return 0;}
 lift=actor->f264;gSlgWork->f78-=lift;
 if(fn_801CA40C(actor,&gSlgWork->f74)){SlgCollisionObj_ctor2(&capsule,-1);SlgCollisionObj_ctor2(&ray,-1);SlgCollisionObj_ctor2(&query,-1);return 0;}
@@ -637,8 +637,8 @@ s32 fn_801CA40C(const S_Actor_SetPosFrom_801C8D28 *arg0, const f32 *arg1) {
 void SlgCollisionObj_ctor(void*,s32);
 M2C_UNK SlgCollisionObj_ctor2(void*,s32);
 void fn_80175364(void*,s32);
-void fn_8006063C(void*,void*);
-s32 fn_80175AB8(void*,s32,void*,void*,void*,s32);
+void CollCalcBounds(void*,void*);
+s32 SlgCollision_QueryInField(void*,s32,void*,void*,void*,s32);
 extern T_lbl_8056FFBC *gSlgWork;
 SlgCollisionObj obj;
 s32 flags[5];
@@ -663,14 +663,14 @@ pos[3]=arg1[3];
 *(Pair8*)&obj.p0[8]=*(Pair8*)(pos+2);
 obj.f10=pos[4];
 obj.f40=0;
-fn_8006063C(obj.f4C,&obj);
+CollCalcBounds(obj.f4C,&obj);
 fn_80175364(flags,3);
 if(!(arg0->f54&2)) flags[0]|=0x80;
 p=gSlgWork->f60;
 resource=arg0->f454;
 sub=p;
 if(p) sub=(u8*)&p->f48;
-result=fn_80175AB8(p,resource,&obj,sub,flags,1);
+result=SlgCollision_QueryInField(p,resource,&obj,sub,flags,1);
 SlgCollisionObj_ctor2(&obj,-1);
 return result;
 }
@@ -679,11 +679,11 @@ return result;
 #pragma global_optimizer off
 
 s32 fn_801CA56C(S_Actor_SetPosFrom_801C8D28 *actor,struct V4 *point,struct Quat *direction) {
-void SlgCollisionObj_ctor(void*,s32);M2C_UNK SlgCollisionObj_ctor2(void*,s32);void fn_80175364(void*,s32);void fn_8006063C(void*,void*);
-void *fn_80060E00(void*,void*,void*,void*,s32);
+void SlgCollisionObj_ctor(void*,s32);M2C_UNK SlgCollisionObj_ctor2(void*,s32);void fn_80175364(void*,s32);void CollCalcBounds(void*,void*);
+void *CollQuery_Begin(void*,void*,void*,void*,s32);
 f32 IzVecDistance(void*,void*);f32 IzVec_Dot(f32*,void*);
 M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);M2C_UNK IzVec_Scale(struct Quat*,struct Quat*,f32);
-s32 fn_801CC084(s32);
+s32 SlgGetCharCategory(s32);
 extern f32 lbl_805738BC;
 extern f32 lbl_805738C0;
 extern f32 lbl_805738D4;
@@ -720,21 +720,21 @@ if(!world){SlgCollisionObj_ctor2(&query,-1);return 0;}
 sum=V4_Add(point,(struct V4*)&dir);
 V4_CopyFloats((struct V4*)&first.start,&sum);first.start.y+=lbl_805738E0;
 first.delta.x=lbl_805738BC;first.delta.y=lbl_805738E4;first.delta.z=lbl_805738BC;first.delta.w=lbl_805738C0;
-*(RayCA56C *)&query=first;query.f40=4;fn_8006063C(query.f4C,&query);
+*(RayCA56C *)&query=first;query.f40=4;CollCalcBounds(query.f4C,&query);
 fn_80175364(flags,1);if(!(actor->f54&2))flags[0]|=0x80;
 sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
-hit=fn_80060E00((u8*)&world->f48,sub,&query,flags,1);
+hit=CollQuery_Begin((u8*)&world->f48,sub,&query,flags,1);
 if(!hit){SlgCollisionObj_ctor2(&query,-1);return 0;}
 px=point->x;baseY=point->y;height=actor->f264;py=baseY+height;pz=point->z;pw=point->w;
 vx=((struct V4*)&dir)->x;vy=((struct V4*)&dir)->y;vz=((struct V4*)&dir)->z;vw=((struct V4*)&dir)->w;
 second.start.x=px;second.start.z=pz;second.start.w=pw;second.start.y=py;second.delta.x=vx;second.delta.y=vy;second.delta.z=vz;second.delta.w=vw;
-*(RayCA56C *)&query=second;query.f40=4;fn_8006063C(query.f4C,&query);
+*(RayCA56C *)&query=second;query.f40=4;CollCalcBounds(query.f4C,&query);
 fn_80175364(flags,2);sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
-if(fn_80060E00((u8*)&world->f48,sub,&query,flags,1)){SlgCollisionObj_ctor2(&query,-1);return 0;}
+if(CollQuery_Begin((u8*)&world->f48,sub,&query,flags,1)){SlgCollisionObj_ctor2(&query,-1);return 0;}
 dest=(struct V4*)&gSlgWork->f74;dest->x=hit->x;dest->y=hit->y;dest->z=hit->z;dest->w=hit->w;
 if(!(actor->f58&8)&&gSlgWork->f78-actor->fC0>actor->f238->f790){SlgCollisionObj_ctor2(&query,-1);return 0;}
 if(fn_801BEDF0(actor,&gSlgWork->f74)>=actor->f7A){
-mode=fn_801CC084(actor->f94)==8;
+mode=SlgGetCharCategory(actor->f94)==8;
 if(!mode){SlgCollisionObj_ctor2(&query,-1);return 0;}
 }
 IzVec_Normalize(&normal,(struct Quat*)((u8*)hit+16));
@@ -742,30 +742,30 @@ gSlgWork->f78+=lbl_805738D4+actor->f264/IzVec_Dot((f32*)&normal,(void*)&lbl_803C
 SlgCollisionObj_ctor(&capsule,0);
 id=actor->f90;capsule.f80=id;id=(s16)id;if(capsule.f82<0)capsule.f82=id;
 V4_CopyFloats((struct V4*)&shape.ray.start,(struct V4*)&gSlgWork->f74);
-fn_801C8D28(actor);fn_801C8D28(actor);
+SlgUnit_UpdateTransform(actor);SlgUnit_UpdateTransform(actor);
 added=V4_Add((struct V4*)&gSlgWork->f74,(struct V4*)&actor->f254);
 diff=V4_Sub((T_fn_801CB5FC_pointArg *)(&added),(u8*)&actor->f244);
-V4_CopyFloats((struct V4*)&shape.ray.delta,&diff);fn_801C8D28(actor);
+V4_CopyFloats((struct V4*)&shape.ray.delta,&diff);SlgUnit_UpdateTransform(actor);
 shape.radius=actor->f264;*(RayCA56C *)&capsule=shape.ray;capsule.f20=shape.radius;
-capsule.f40=1;fn_8006063C(capsule.f4C,&capsule);
+capsule.f40=1;CollCalcBounds(capsule.f4C,&capsule);
 fn_80175364(flags,6);if(!(actor->f54&2))flags[0]|=0x80;
 sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
-if(fn_80060E00((u8*)&world->f48,sub,&capsule,flags,-1)){SlgCollisionObj_ctor2(&capsule,-1);SlgCollisionObj_ctor2(&query,-1);return 0;}
+if(CollQuery_Begin((u8*)&world->f48,sub,&capsule,flags,-1)){SlgCollisionObj_ctor2(&capsule,-1);SlgCollisionObj_ctor2(&query,-1);return 0;}
 height=actor->f264;gSlgWork->f78-=height;
 if(fn_801CA40C(actor,&gSlgWork->f74)){SlgCollisionObj_ctor2(&capsule,-1);SlgCollisionObj_ctor2(&query,-1);return 0;}
 SlgCollisionObj_ctor2(&capsule,-1);SlgCollisionObj_ctor2(&query,-1);return 1;
 }
 
-void fn_801CAC58(Obj80406808 *arg0);
+void fn_801CAC58(SlgFreeCursorUnit *arg0);
 
-void fn_801CAC58(Obj80406808 *arg0) {
-    Ret801C8D28 fn_801C8D28(void *);
+void fn_801CAC58(SlgFreeCursorUnit *arg0) {
+    Ret801C8D28 SlgUnit_UpdateTransform(void *);
     M2C_UNK fn_801CAD48();
     struct V4 v;
     s32 temp;
 
     if (arg0->f46C != 0) {
-        fn_801C8D28(arg0);
+        SlgUnit_UpdateTransform(arg0);
         v.x = arg0->f4AC;
         v.y = arg0->f4B0;
         v.z = arg0->f4B4;
@@ -821,17 +821,17 @@ typedef struct V_fn_801CAD48_fn_801C1198_void_arg0 {
     f32 f20;
 } V_fn_801CAD48_fn_801C1198_void_arg0;
 s32 fn_801CAD48(s32 arg0, struct V4 *arg1, struct V4 *arg2, struct V4 *arg3, M2C_UNK arg4) {
-void SlgCollisionObj_ctor(void*,s32);M2C_UNK SlgCollisionObj_ctor2(void*,s32);void fn_80175364(void*,s32);void fn_8006063C(void*,void*);
-s32 fn_80175AB8(void*,s32,void*,void*,void*,s32);
+void SlgCollisionObj_ctor(void*,s32);M2C_UNK SlgCollisionObj_ctor2(void*,s32);void fn_80175364(void*,s32);void CollCalcBounds(void*,void*);
+s32 SlgCollision_QueryInField(void*,s32,void*,void*,void*,s32);
 M2C_UNK IzPointSegmentDistance(void*,void*,void*);M2C_UNK IzVec_Cross(f32*,void*,void*);M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);
-M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);M2C_UNK IzMtx_Identity(s32);M2C_UNK IzMtx_SetTrans(s32,void*);M2C_UNK IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
-void fn_801CDF8C(s32,s32,s32,s32,void*);
+M2C_UNK GnuVecToAngles(s32*,f32,f32,f32);M2C_UNK IzMtx_Identity(s32);M2C_UNK IzMtx_SetTrans(s32,void*);M2C_UNK IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
+void SlgMtxMakeFromAxes(s32,s32,s32,s32,void*);
 s32 fn_801BFF68(void*,s32);f32 IzVec2_Length(f32,f32);
 extern f32 lbl_805738BC;
 extern f32 lbl_805738C0;
 extern f32 lbl_805738C8;
 extern f32 lbl_805738E8;
-extern const f32 lbl_805738B8; Obj80406808 *self = (Obj80406808 *)arg0;
+extern const f32 lbl_805738B8; SlgFreeCursorUnit *self = (SlgFreeCursorUnit *)arg0;
     SlgUnitTn2 *obj0 = (SlgUnitTn2 *)arg0;
 typedef struct { struct Quat p; f32 h; } Box0;
 typedef struct { struct Quat p; struct Quat q; f32 h; } Box1;
@@ -855,7 +855,7 @@ f32 bx,bm,bz;
 f32 z,m,one,half;
 
 self->f4C8=-1;
-mode=*fn_801C116C((void*)arg0);
+mode=*SlgUnit_GetTeamData((void*)arg0);
 if((u32)(mode-1) > 1) {
 if(mode==0) {
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
@@ -867,9 +867,9 @@ gSlgWork->f60->fF4&=~8;
 gSlgWork->f60->fF4&=~16;
 fn_80175364(flags,1);if(!(self->f54&2))flags[0]|=0x80;
 SlgCollisionObj_ctor(&obj,0);obj.f80=self->f90;value=obj.f80;if(obj.f82<0)obj.f82=value;
-*(struct Quat *)&obj=*(struct Quat *)&ray.pos;*(struct Quat *)&obj.f10=*(struct Quat *)&ray.step;obj.f40=4;fn_8006063C(obj.f4C,&obj);
-id=obj0->f454;world=gSlgWork->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(struct V4 *)fn_80175AB8(world,id,&obj,sub,flags,1);
-if(!result){ray.step.y=-ray.step.y;*(struct Quat *)&obj=*(struct Quat *)&ray.pos;*(struct Quat *)&obj.f10=*(struct Quat *)&ray.step;obj.f40=4;fn_8006063C(obj.f4C,&obj);id=obj0->f454;world=gSlgWork->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(struct V4 *)fn_80175AB8(world,id,&obj,sub,flags,1);if(!result){SlgCollisionObj_ctor2(&obj,-1);return 0;}}
+*(struct Quat *)&obj=*(struct Quat *)&ray.pos;*(struct Quat *)&obj.f10=*(struct Quat *)&ray.step;obj.f40=4;CollCalcBounds(obj.f4C,&obj);
+id=obj0->f454;world=gSlgWork->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(struct V4 *)SlgCollision_QueryInField(world,id,&obj,sub,flags,1);
+if(!result){ray.step.y=-ray.step.y;*(struct Quat *)&obj=*(struct Quat *)&ray.pos;*(struct Quat *)&obj.f10=*(struct Quat *)&ray.step;obj.f40=4;CollCalcBounds(obj.f4C,&obj);id=obj0->f454;world=gSlgWork->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(struct V4 *)SlgCollision_QueryInField(world,id,&obj,sub,flags,1);if(!result){SlgCollisionObj_ctor2(&obj,-1);return 0;}}
 shape=((V_fn_801CAD48_result *)result)->f78;
 if(((T_fn_801CA56C_query *)shape)->f40==0){
 s0.p=shape->p;s0.h=((Box0*)shape)->h;
@@ -886,7 +886,7 @@ out.x=bx;out.y=bm;out.z=bz;out.w=lbl_805738C0;
 }else{
 out.x=result->x;out.y=result->y;out.z=result->z;out.w=result->w;
 }
-fn_801C8D28((void*)arg0);
+SlgUnit_UpdateTransform((void*)arg0);
 count=gSlgWork->f3B4;list=&gSlgWork->f228;
 half=lbl_805738B8;one=lbl_805738C0;
 for(i=0;i<count;list++,i++){
@@ -894,12 +894,12 @@ item=*list;
 if(!item)continue;
 if((void*)arg0==item)continue;
 if(!(item->f54&0x40000))continue;
-fn_801C8D28(item);
+SlgUnit_UpdateTransform(item);
 if(self->f454!=item->f454)continue;
 if(self->f26C<item->f26C)continue;
 if(!fn_801BFF68(item,0))continue;
 if(IzVec2_Length(self->f268-item->f268,self->f270-item->f270)>self->f264)continue;
-fn_801C8D28(item);
+SlgUnit_UpdateTransform(item);
 z=half*(item->f280+item->f290);
 m=item->f27C>item->f28C?item->f27C:item->f28C;
 cand.y=item->f298+m;
@@ -911,10 +911,10 @@ if(cand.y>out.y){out.y=cand.y;self->f4C8=item->f90;}
 V4_CopyFloats(arg1,&out);
 SlgCollisionObj_ctor2(&obj,-1);}
 } else {
-IzPointSegmentDistance(&center,arg1,(u8*)fn_801C116C((void*)arg0)+0x70);
+IzPointSegmentDistance(&center,arg1,(u8*)SlgUnit_GetTeamData((void*)arg0)+0x70);
 d=V4_Sub((T_fn_801CB5FC_pointArg *)(arg1),&center);
-resource=fn_801C116C((void*)arg0)+32;IzVec_Cross((f32*)&delta,resource,&d);
-resource=fn_801C116C((void*)arg0)+32;IzVec_Cross((f32*)&dir,&delta,resource);
+resource=SlgUnit_GetTeamData((void*)arg0)+32;IzVec_Cross((f32*)&delta,resource,&d);
+resource=SlgUnit_GetTeamData((void*)arg0)+32;IzVec_Cross((f32*)&dir,&delta,resource);
 e=V4_NegateXYZ(&dir);V4_CopyFloats(&dir,&e);
 IzVec_Normalize((struct Quat*)&dir,(struct Quat*)&dir);
 f=V4_Scale(&dir,((V_fn_801CAD48_fn_801C1198_void_arg0 *)(fn_801C1198((void*)arg0)))->f20);
@@ -924,14 +924,14 @@ if(arg2){arg2->x=center.x;arg2->y=center.y;arg2->z=center.z;arg2->w=center.w;}
 if(lbl_805738BC==dir.x && lbl_805738BC==dir.y && lbl_805738BC==dir.z){if(self->f94==0x4E3A)dir.x=lbl_805738C0;else dir.z=lbl_805738C8;}
 if(arg3){arg3->x=dir.x;arg3->y=dir.y;arg3->z=dir.z;arg3->w=dir.w;}
 if(arg4){
-if(*fn_801C116C((void*)arg0)!=2){
+if(*SlgUnit_GetTeamData((void*)arg0)!=2){
 IzMtx_Identity(arg4);IzMtx_SetTrans(arg4,arg1);
-fn_800B3EF0(angles,dir.x,dir.y,dir.z);IzMtx_CopyRotZYX(arg4,arg4,angles[0],angles[1],angles[2]);
+GnuVecToAngles(angles,dir.x,dir.y,dir.z);IzMtx_CopyRotZYX(arg4,arg4,angles[0],angles[1],angles[2]);
 }else {
-resource=fn_801C116C((void*)arg0)+32;IzVec_Normalize((struct Quat*)&axis,(struct Quat*)(resource));
+resource=SlgUnit_GetTeamData((void*)arg0)+32;IzVec_Normalize((struct Quat*)&axis,(struct Quat*)(resource));
 other=V4_NegateXYZ(&axis);V4_CopyFloats(&axis,&other);
 IzVec_Cross((f32*)&cross,&dir,&axis);
-fn_801CDF8C(arg4,(s32)&axis,(s32)&cross,(s32)&dir,arg1);
+SlgMtxMakeFromAxes(arg4,(s32)&axis,(s32)&cross,(s32)&dir,arg1);
 }
 }return 1;
 }
@@ -942,11 +942,11 @@ fn_801CDF8C(arg4,(s32)&axis,(s32)&cross,(s32)&dir,arg1);
 #pragma global_optimizer off
 
 s32 fn_801CB5FC(S801B447C *actor,s32 id,struct V4 *pointArg,struct V4 *outPosArg,struct V4 *outDirArg,s32 matrix) {
-void SlgCollisionObj_ctor(void*,s32);M2C_UNK SlgCollisionObj_ctor2(void*,s32);void fn_80175364(void*,s32);void fn_8006063C(void*,void*);
-s32 fn_80175AB8(void*,s32,void*,void*,void*,s32);
+void SlgCollisionObj_ctor(void*,s32);M2C_UNK SlgCollisionObj_ctor2(void*,s32);void fn_80175364(void*,s32);void CollCalcBounds(void*,void*);
+s32 SlgCollision_QueryInField(void*,s32,void*,void*,void*,s32);
 M2C_UNK IzPointSegmentDistance(void*,void*,void*);M2C_UNK IzVec_Cross(f32*,void*,void*);M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);
-M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);M2C_UNK IzMtx_Identity(s32);M2C_UNK IzMtx_SetTrans(s32,void*);M2C_UNK IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
-void fn_801CDF8C(s32,s32,s32,s32,void*);
+M2C_UNK GnuVecToAngles(s32*,f32,f32,f32);M2C_UNK IzMtx_Identity(s32);M2C_UNK IzMtx_SetTrans(s32,void*);M2C_UNK IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
+void SlgMtxMakeFromAxes(s32,s32,s32,s32,void*);
 extern f32 lbl_805738BC;
 extern f32 lbl_805738C0;
 extern f32 lbl_805738C8;
@@ -976,17 +976,17 @@ gSlgWork->f60->fF4&=~8;
 gSlgWork->f60->fF4&=~16;
 fn_80175364(flags,1);if(!(actor->f54&2))flags[0]|=0x80;
 SlgCollisionObj_ctor(&obj,0);obj.f80=actor->f90;value=obj.f80;if(obj.f82<0)obj.f82=value;
-*(struct Quat *)&obj=*(struct Quat *)&pos;*(struct Quat *)&obj.f10=*(struct Quat *)&step;obj.f40=4;fn_8006063C(obj.f4C,&obj);
+*(struct Quat *)&obj=*(struct Quat *)&pos;*(struct Quat *)&obj.f10=*(struct Quat *)&step;obj.f40=4;CollCalcBounds(obj.f4C,&obj);
 fn_80175364(flags,1);if(!(actor->f54&2))flags[0]|=0x80;
-world=gSlgWork->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(struct V4 *)fn_80175AB8(world,id,&obj,sub,flags,1);
-if(!result){step.y=-step.y;*(struct Quat *)&obj=*(struct Quat *)&pos;*(struct Quat *)&obj.f10=*(struct Quat *)&step;obj.f40=4;fn_8006063C(obj.f4C,&obj);world=gSlgWork->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(struct V4 *)fn_80175AB8(world,id,&obj,sub,flags,1);if(!result){SlgCollisionObj_ctor2(&obj,-1);return 0;}}
+world=gSlgWork->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(struct V4 *)SlgCollision_QueryInField(world,id,&obj,sub,flags,1);
+if(!result){step.y=-step.y;*(struct Quat *)&obj=*(struct Quat *)&pos;*(struct Quat *)&obj.f10=*(struct Quat *)&step;obj.f40=4;CollCalcBounds(obj.f4C,&obj);world=gSlgWork->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(struct V4 *)SlgCollision_QueryInField(world,id,&obj,sub,flags,1);if(!result){SlgCollisionObj_ctor2(&obj,-1);return 0;}}
 pointArg->x=result->x;pointArg->y=result->y;pointArg->z=result->z;pointArg->w=result->w;
 SlgCollisionObj_ctor2(&obj,-1);}
 } else {
-IzPointSegmentDistance(&center,pointArg,(u8*)fn_801C116C(actor)+0x70);
+IzPointSegmentDistance(&center,pointArg,(u8*)SlgUnit_GetTeamData(actor)+0x70);
 d=V4_Sub((T_fn_801CB5FC_pointArg *)(pointArg),&center);
-resource=fn_801C116C(actor)+32;IzVec_Cross((f32*)&delta,resource,&d);
-resource=fn_801C116C(actor)+32;IzVec_Cross((f32*)&dir,&delta,resource);
+resource=SlgUnit_GetTeamData(actor)+32;IzVec_Cross((f32*)&delta,resource,&d);
+resource=SlgUnit_GetTeamData(actor)+32;IzVec_Cross((f32*)&dir,&delta,resource);
 e=V4_NegateXYZ(&dir);V4_CopyFloats(&dir,&e);
 IzVec_Normalize((struct Quat*)&dir,(struct Quat*)&dir);
 f=V4_Scale(&dir,((V_fn_801CAD48_fn_801C1198_void_arg0 *)(fn_801C1198(actor)))->f20);
@@ -996,14 +996,14 @@ if(outPosArg){outPosArg->x=center.x;outPosArg->y=center.y;outPosArg->z=center.z;
 if(lbl_805738BC==dir.x && lbl_805738BC==dir.y && lbl_805738BC==dir.z)dir.z=lbl_805738C8;
 if(outDirArg){outDirArg->x=dir.x;outDirArg->y=dir.y;outDirArg->z=dir.z;outDirArg->w=dir.w;}
 if(matrix){
-if(*fn_801C116C(actor)!=2){
+if(*SlgUnit_GetTeamData(actor)!=2){
 IzMtx_Identity(matrix);IzMtx_SetTrans(matrix,pointArg);
-fn_800B3EF0(angles,dir.x,dir.y,dir.z);IzMtx_CopyRotZYX(matrix,matrix,angles[0],angles[1],angles[2]);
+GnuVecToAngles(angles,dir.x,dir.y,dir.z);IzMtx_CopyRotZYX(matrix,matrix,angles[0],angles[1],angles[2]);
 }else {
-resource=fn_801C116C(actor)+32;IzVec_Normalize((struct Quat*)&axis,(struct Quat*)(resource));
+resource=SlgUnit_GetTeamData(actor)+32;IzVec_Normalize((struct Quat*)&axis,(struct Quat*)(resource));
 other=V4_NegateXYZ(&axis);V4_CopyFloats(&axis,&other);
 IzVec_Cross((f32*)&cross,&dir,&axis);
-fn_801CDF8C(matrix,(s32)&axis,(s32)&cross,(s32)&dir,pointArg);
+SlgMtxMakeFromAxes(matrix,(s32)&axis,(s32)&cross,(s32)&dir,pointArg);
 }
 }return 1;
 }
@@ -1018,7 +1018,7 @@ void fn_801CBC9C(S801CBC9C *arg0,const T_fn_801CBC9C_arg1 *arg1) {
     f32 IzVec_Dot(f32 *, void *);
     f64 acos(f64);
     M2C_UNK IzVec_Cross(f32 *, void *, void *);
-    M2C_UNK fn_800B3EF0(s32 *, f32, f32, f32);
+    M2C_UNK GnuVecToAngles(s32 *, f32, f32, f32);
     f32 dir[4];
     s32 out[4];
     f32 tmp[4];
@@ -1040,14 +1040,14 @@ void fn_801CBC9C(S801CBC9C *arg0,const T_fn_801CBC9C_arg1 *arg1) {
         IzVec_Cross(tmp, dir, arg0->f434);
         IzVec_Cross(dir, arg0->f434, tmp);
     }
-    fn_800B3EF0(out, dir[0], dir[1], dir[2]);
+    GnuVecToAngles(out, dir[0], dir[1], dir[2]);
     arg0->fF0 = out[1];
     arg0->fA4 |= 0x02000000;
     arg0->fB0 |= 0x40;
 }
 
-void fn_801CBD98(Obj80406808 *arg0) {
-void fn_801CAC58(Obj80406808 *);
+void SlgUnit_RestoreTurnStartPos(SlgFreeCursorUnit *arg0) {
+void fn_801CAC58(SlgFreeCursorUnit *);
 void fn_801B8538(s32);
 void fn_801B7C8C(s32);
 f32 v11;
@@ -1095,7 +1095,7 @@ fn_801B8538((s32)arg0);
 fn_801BFC14((s32)arg0);
 ActorFinish951B4(arg0);
 fn_801B7C8C((s32)arg0);
-fn_801B417C(arg0,0x29CC);
+SlgUnit_RestartAbk(arg0,0x29CC);
 }
 }
 
@@ -1103,7 +1103,7 @@ fn_801B417C(arg0,0x29CC);
 
 #pragma cplusplus on
 
-extern "C" void fn_801CBE8C(Obj80406808 *arg0) {
+extern "C" void SlgUnit_SaveTurnStartPos(SlgFreeCursorUnit *arg0) {
     ActorVt *self = (ActorVt *)arg0;
     arg0->fCC = arg0->fBC;
     arg0->fD0 = arg0->fC0;
@@ -1176,7 +1176,7 @@ void fn_801CC03C(SlgHsl *arg0, s32 arg1) {
     }
 }
 
-s32 fn_801CC084(s32 arg0) {
+s32 SlgGetCharCategory(s32 arg0) {
     switch (arg0) {
     case 1 ... 7:
         return 0;
@@ -1208,10 +1208,10 @@ s32 fn_801CC084(s32 arg0) {
 }
 
 s32 fn_801CC1D4(s32 arg0) {
-s32 fn_801CC084(s32);
+s32 SlgGetCharCategory(s32);
 extern T_lbl_8056FF68 *gSlgFlag;
 s32 result;
-switch(fn_801CC084(arg0)) {
+switch(SlgGetCharCategory(arg0)) {
 case 0: return arg0;
 case 1: return arg0-92;
 case 2: return arg0-476;
@@ -1463,7 +1463,7 @@ typedef struct V_fn_801CC50C_src {
     u32 f454;
 } V_fn_801CC50C_src;
 M2C_UNK fn_801CC50C(void *arg0, s32 arg1, s32 *arg2) {
-s32 fn_801CC084(s32);
+s32 SlgGetCharCategory(s32);
 s32 fn_801CC724(s32);
 void IzMemSet(void *, s32, s32);
 extern T_lbl_8056FFBC *gSlgWork;
@@ -1484,7 +1484,7 @@ for(i=0;i<total;src++,i++){
 a=*src;
 if(a->fAC&arg2[0]) continue;
 if(arg2[1]==a->f94) continue;
-if(arg2[2]!=-1 && arg2[2]!=fn_801CC084(a->f94)) continue;
+if(arg2[2]!=-1 && arg2[2]!=SlgGetCharCategory(a->f94)) continue;
 if(arg2[3]!=8 && arg2[3]!=fn_801CC724(((V_fn_801CC50C_src *)(*src))->f94)) continue;
 if(arg2[4]!=-1 && (u32)arg2[4]!=((V_fn_801CC50C_src *)(*src))->f454) continue;
 a=*src;
@@ -1508,8 +1508,8 @@ return count;
 }
 
 s32 fn_801CC6C0(s32 arg0) {
-    s32 fn_801CC084();
-    if (fn_801CC084() != 3) {
+    s32 SlgGetCharCategory();
+    if (SlgGetCharCategory() != 3) {
         return 0;
     }
     return (arg0 % 1000) == 0;
@@ -1567,12 +1567,12 @@ return var_r4;
 }
 
 s32 fn_801CC868(s32 arg0, s32 arg1) {
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
 
     if (arg0 == 0) {
         return 0;
     }
-    switch (fn_801CC084(arg1)) {
+    switch (SlgGetCharCategory(arg1)) {
     case 0:
     case 8:
     case 11:
@@ -1591,7 +1591,7 @@ void SlgFile_Kill(SlgFile *arg0);
 s32 SlgFile_CanDelete(SlgFile *arg0);
 void SlgFile_Phase2Pre(SlgFile *arg0);
 void *SlgFile_dtor(void *arg0, s32 arg1);
-M2C_UNK SlgHsl_dtor(Obj803DF4E0 *arg0, s32 arg1);
+M2C_UNK SlgHsl_dtor(IzBase *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Pre();
@@ -1612,13 +1612,13 @@ extern const char lbl_80573914[];
 extern const char lbl_80573918[];
 extern const char lbl_8057391C[];
 extern void *SlgFile_vtbl[14];  /* 0x80407188 size 0x38 */
-extern void *lbl_804071C0[6];  /* 0x804071C0 size 0x18 */
-extern const char *lbl_804071D8[8];  /* 0x804071D8 size 0x20 */
+extern void *SlgArmsFileNames[6];  /* 0x804071C0 size 0x18 */
+extern const char *SlgCharPathNames[8];  /* 0x804071D8 size 0x20 */
 extern void *SlgHsl_vtbl[4];  /* 0x804071F8 size 0x10 */
 
 void * SlgFile_ctor(SlgFile *arg0, void *arg1, const char *arg2, s32 arg3);
 
-void fn_801CCE20(SlgFile *arg0, s32 arg1, s32 arg2);
+void SlgFile_Read(SlgFile *arg0, s32 arg1, s32 arg2);
 
 void * SlgFile_dtor(void *arg0, s32 arg1);
 
@@ -1648,7 +1648,7 @@ char * SlgMakeUnitStaticPath(s32 arg0, s32 arg1);
 
 void * SlgHsl_ctor(SlgHsl *arg0);
 
-M2C_UNK SlgHsl_dtor(Obj803DF4E0 *arg0, s32 arg1);
+M2C_UNK SlgHsl_dtor(IzBase *arg0, s32 arg1);
 
 M2C_UNK SlgHsl_NextValue(void *arg0);
 
@@ -1664,7 +1664,7 @@ f32 SlgHsl_GetFloat(void *arg0);
 
 void SlgHsl_GetVec4(void *arg0, f32 *arg1);
 
-void fn_801CDF8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+void SlgMtxMakeFromAxes(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 
 M2C_UNK IzHslNode_Init(void *);
 

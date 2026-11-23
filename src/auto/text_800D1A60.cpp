@@ -1,10 +1,10 @@
 /* Functions from 0x800D1A60 to 0x800D4234, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803ED438.h"
+#include "cls/SysTaskBase.h"
 #include "cls/IzPadClient.h"
 #include "cls/S80362BB0.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 typedef struct Str803BA000 {
     /* 0x000 */ char s0[0xE]; /* "def+IF/ECATCH" */
@@ -24,7 +24,7 @@ typedef struct Obj803ED0F0 Obj803ED0F0;
 typedef struct SysSaveLoad { Obj803ED120_MEMBERS } SysSaveLoad;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803ED060_f64 Obj803ED060_f64;
-typedef struct T_fn_800D2064_base T_fn_800D2064_base;
+typedef struct T_SysSaveLoad_State2_base T_SysSaveLoad_State2_base;
 typedef struct T_fn_800D2ECC_entry T_fn_800D2ECC_entry;
 typedef struct T_fn_800D3114_ent T_fn_800D3114_ent;
 typedef struct T_fn_800D3968_slot T_fn_800D3968_slot;
@@ -34,10 +34,10 @@ typedef struct T_fn_800D3968_slot T_fn_800D3968_slot;
     u8 p8[0x5C]; \
     s32 f64;
 struct Obj803ED060_f64 { Obj803ED060_f64_MEMBERS };
-#define T_fn_800D2064_base_MEMBERS \
+#define T_SysSaveLoad_State2_base_MEMBERS \
     u8 p0[0x530F4]; \
     u8 f530F4;
-struct T_fn_800D2064_base { T_fn_800D2064_base_MEMBERS };
+struct T_SysSaveLoad_State2_base { T_SysSaveLoad_State2_base_MEMBERS };
 #define T_fn_800D2ECC_entry_MEMBERS \
     u8 p0[0x150]; \
     s32 f150; \
@@ -86,7 +86,7 @@ typedef union Vec4B111C {
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 void *GnkTask_New(s32);
 
@@ -129,7 +129,7 @@ struct DelObj4 {
     virtual ~DelObj4();
 };
 M2C_UNK fn_8001B480(s32, s32, s32, s32);
-void fn_800D8980(u32, s32, s32);
+void SysSE_Play(u32, s32, s32);
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
 s32 SysDiamantePlayer_CreatePlayer(s32, s32);
@@ -210,17 +210,17 @@ s32 IzFile_GetSize(void *);
 
 void *SysTaskBase_ctor(void*,s32);
 
-s32 fn_800160C8(void);
-s32 fn_800D6754(void);
+s32 GnkGetSequenceId(void);
+s32 SysSaveLoadManager_GetCaution(void);
 
-void fn_800D2D08(Obj803ED060 *);
+void SysSaveLoad_DeletePlayers(Obj803ED060 *);
 void *SysSaveLoad_ctor(Obj803ED060 *arg0,void *arg1,s32 arg2) {
 
-void fn_800D2D08(Obj803ED060 *);
+void SysSaveLoad_DeletePlayers(Obj803ED060 *);
 void *GnkNew(s32);
 
 extern s32 SysSaveLoad_StateLoad_pmf[3];
-Obj803DFCB0 *p;
+GnkPadClient *p;
 SysTaskBase_ctor(arg0,(s32)arg1);
 arg0->f10=SysSaveLoad_vtbl;
 arg0->f60=arg2;
@@ -291,24 +291,24 @@ arg0->f14C=0;
 arg0->f450=0;
 arg0->f454=0;
 arg0->f468 = 0;
-arg0->f458=fn_800160C8()==100;
+arg0->f458=GnkGetSequenceId()==100;
 arg0->f45C=0;
 arg0->f464=0;
-fn_800D2D08(arg0);
+SysSaveLoad_DeletePlayers(arg0);
 p=arg0->f50;
 if(p) { delete (Obj803DFE00V*)p; arg0->f50=0; }
-p=(Obj803DFCB0 *)(GnkNew(0x218));
-if(p) p=(Obj803DFCB0 *)(GnkPadClient_ctor(p,0));
+p=(GnkPadClient *)(GnkNew(0x218));
+if(p) p=(GnkPadClient *)(GnkPadClient_ctor(p,0));
 arg0->f50=p;
 p->f30=12.0f;
 p->f34=6.0f;
-{ void *timer = fn_800D88EC(); Obj803DFCB0 *snd = arg0->f50; snd->f1B0 = timer; }
-p=(Obj803DFCB0 *)arg0->f64;
+{ void *timer = fn_800D88EC(); GnkPadClient *snd = arg0->f50; snd->f1B0 = timer; }
+p=(GnkPadClient *)arg0->f64;
 if(p) { ((Obj803DFE00V *)p)->m800074F8(); arg0->f64 = 0; }
-p=(Obj803DFCB0 *)(GnkTask_New(0x80));
-if(p) p=(Obj803DFCB0 *)(SysDiamantePlayer_ctor(p,arg0,arg0->f60,lbl_803BA000.s0,lbl_803BA000.sE,2));
+p=(GnkPadClient *)(GnkTask_New(0x80));
+if(p) p=(GnkPadClient *)(SysDiamantePlayer_ctor(p,arg0,arg0->f60,lbl_803BA000.s0,lbl_803BA000.sE,2));
 arg0->f64 = (s32)p;
-arg0->f468 = (Obj803ECB10 *)fn_800D6754();
+arg0->f468 = (Obj803ECB10 *)SysSaveLoadManager_GetCaution();
 arg0->f40=1;
 arg0->f34=*(Obj803ED438_Ptmf*)SysSaveLoad_StateLoad_pmf;
 arg0->f4C=0;
@@ -319,7 +319,7 @@ return arg0;
 void *SysSaveLoad_dtor(SysSaveLoad *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = SysSaveLoad_vtbl;
-        fn_800D2D08((Obj803ED060 *)arg0);
+        SysSaveLoad_DeletePlayers((Obj803ED060 *)arg0);
         if (arg0->f50 != NULL) {
             delete arg0->f50;
             arg0->f50 = (Obj803DFE00V *)NULL;
@@ -342,7 +342,7 @@ typedef struct Obj800D1D80 {
     s32 c[2];
 } Obj800D1D80;
 
-void fn_800D1D80(Obj800D1D80 *arg0, f32 arg1) {
+void SysSaveLoad_Calc(Obj800D1D80 *arg0, f32 arg1) {
     M2C_UNK AbkPlayer_Calc(s32, f32);
     u32 i, j;
     Obj800D1D80 *p = arg0;
@@ -367,7 +367,7 @@ void fn_800D1D80(Obj800D1D80 *arg0, f32 arg1) {
 }
 M2C_UNK SysSaveLoad_Draw(void *arg0) {
     M2C_UNK GnkEnvPush();
-    M2C_UNK fn_8000FB90(s32);
+    M2C_UNK GnkEnvSelect(s32);
     M2C_UNK GnkEnvPop();
     M2C_UNK HyEnv_PushMatrix(void *);
     M2C_UNK HyEnv_PushAttr(void *);
@@ -375,7 +375,7 @@ M2C_UNK SysSaveLoad_Draw(void *arg0) {
     M2C_UNK HyEnv_PopAttr(void *);
     M2C_UNK HyEnv_PopMatrix(void *);
     M2C_UNK AbkPlayer_Draw(s32);
-    M2C_UNK fn_8001AAF0(s32);
+    M2C_UNK AbkPlayer_Update(s32);
     extern S80362BB0 *gHyCurrentEnv;
     S80362BB0_f120 *obj;
     u32 i, j;
@@ -389,7 +389,7 @@ M2C_UNK SysSaveLoad_Draw(void *arg0) {
     } *p = (P800D1A60 *)arg0;
 
     GnkEnvPush();
-    fn_8000FB90(2);
+    GnkEnvSelect(2);
     mgr = gHyCurrentEnv;
     HyEnv_PushMatrix(mgr);
     HyEnv_PushAttr(mgr);
@@ -402,21 +402,21 @@ M2C_UNK SysSaveLoad_Draw(void *arg0) {
     for (i = 0; i < 8; i++) {
         if (p->a[i] != 0) {
             AbkPlayer_Draw(p->a[i]);
-            fn_8001AAF0(p->a[i]);
+            AbkPlayer_Update(p->a[i]);
         }
     }
     for (i = 0; i < 6; i++) {
         for (j = 0; j < 8; j++) {
             if (p->b[i][j] != 0) {
                 AbkPlayer_Draw(p->b[i][j]);
-                fn_8001AAF0(p->b[i][j]);
+                AbkPlayer_Update(p->b[i][j]);
             }
         }
     }
     for (i = 0; i < 2; i++) {
         if (p->c[i] != 0) {
             AbkPlayer_Draw(p->c[i]);
-            fn_8001AAF0(p->c[i]);
+            AbkPlayer_Update(p->c[i]);
         }
     }
     HyEnv_PopAttr(mgr);
@@ -466,32 +466,32 @@ void SysSaveLoad_State1(Obj803ED0F0 *arg0) {
     }
 }
 void SysSaveLoad_State2(Obj803ED060 *arg0) {
-    s32 fn_800D63D8(void);
-    void fn_800D2E1C(Obj803ED060 *);
+    s32 SysSaveLoadManager_GetSaveData(void);
+    void SysSaveLoad_ReadSlotInfo(Obj803ED060 *);
     void fn_800D33B8(Obj803ED060 *);
     void fn_800D3784(Obj803ED060 *);
     void fn_800D3434(Obj803ED060 *);
     void fn_800D35D8(Obj803ED060 *);
-    void fn_800D8980(u32, s32, s32);
+    void SysSE_Play(u32, s32, s32);
     extern Obj803ED438_Ptmf SysSaveLoad_StateTable;
     
-    T_fn_800D2064_base *base;
+    T_SysSaveLoad_State2_base *base;
     s32 temp_r5;
 
     temp_r5 = arg0->f4C;
     switch (temp_r5) {
     case 0:
         arg0->f460 = 0;
-        base = (T_fn_800D2064_base *)fn_800D63D8();
+        base = (T_SysSaveLoad_State2_base *)SysSaveLoadManager_GetSaveData();
         arg0->f58 = (u32) base->f530F4 >> 3;
         arg0->f54 = base->f530F4 % 8;
-        fn_800D2E1C(arg0);
+        SysSaveLoad_ReadSlotInfo(arg0);
         fn_800D33B8(arg0);
         arg0->f44 = 31.0f;
         arg0->f4C = arg0->f4C + 1;
         return;
     case 1:
-        fn_800D8980(0x9C45, 0, 0);
+        SysSE_Play(0x9C45, 0, 0);
         fn_800D3434(arg0);
         fn_800D35D8(arg0);
         fn_800D3784(arg0);
@@ -638,11 +638,11 @@ defaultResult:
 #pragma global_optimizer reset
 
 void SysSaveLoad_State5(Obj803ED060 *arg0) {
- s32 SysCaution_GetResult(void *); s32 fn_8000C308(void); s32 fn_800D62DC(void); s32 fn_800D62E8(void);
+ s32 SysCaution_GetResult(void *); s32 fn_8000C308(void); s32 SysSaveLoadManager_IsBusy(void); s32 SysSaveLoadManager_GetResult(void);
  s32 GnkGetBufferHeap(); void SysCaution_ReqCmdPrint(void *,s32,s32); M2C_UNK SysCaution_ReqCmdClose(s32);
  void fn_800D65AC(void); void fn_800D65FC(s32); void SysSaveLoadManager_McSave(s32);
- void fn_800D2E1C(Obj803ED060 *); void fn_800D3D50(Obj803ED060 *,u32,s32); void fn_800D3AC0(Obj803ED060 *,u32,s32); void fn_800D3D7C(Obj803ED060 *,s32); void fn_800D3BC8(Obj803ED060 *,s32);
- M2C_UNK fn_8001743C(); M2C_UNK fn_800173EC(); M2C_UNK fn_800193F8(); M2C_UNK fn_8001941C(M2C_UNK);
+ void SysSaveLoad_ReadSlotInfo(Obj803ED060 *); void fn_800D3D50(Obj803ED060 *,u32,s32); void fn_800D3AC0(Obj803ED060 *,u32,s32); void fn_800D3D7C(Obj803ED060 *,s32); void fn_800D3BC8(Obj803ED060 *,s32);
+ M2C_UNK GnkSequenceLockHold(); M2C_UNK GnkSequenceUnlock(); M2C_UNK GnkHbmEnable(); M2C_UNK GnkHbmDisable(M2C_UNK);
  extern s32 lbl_8056FCE8;
  s32 state=arg0->f4C;
  switch(state) {
@@ -658,19 +658,19 @@ void SysSaveLoad_State5(Obj803ED060 *arg0) {
  if(fn_8000C308()!=0) { arg0->f460=1; arg0->f4C=200; } break;
  } break;
  case 100:
- if(fn_800D62DC()==0) {
- SysCaution_ReqCmdClose(((s32)arg0->f468));fn_8001743C();lbl_8056FCE8=1;fn_8001941C(1);
+ if(SysSaveLoadManager_IsBusy()==0) {
+ SysCaution_ReqCmdClose(((s32)arg0->f468));GnkSequenceLockHold();lbl_8056FCE8=1;GnkHbmDisable(1);
  arg0->f4C++;
  } break;
  case 101:
  fn_800D65AC();fn_800D65FC(arg0->f54+arg0->f58*8);
  SysSaveLoadManager_McSave(GnkGetBufferHeap()); arg0->f4C++;break;
  case 102:
- if(fn_800D62DC()==0) {
- arg0->f460=fn_800D62E8();
- fn_800173EC();lbl_8056FCE8=0;fn_800193F8();
+ if(SysSaveLoadManager_IsBusy()==0) {
+ arg0->f460=SysSaveLoadManager_GetResult();
+ GnkSequenceUnlock();lbl_8056FCE8=0;GnkHbmEnable();
  if(arg0->f460==0) {
- fn_800D2E1C(arg0);fn_800D3D50(arg0,arg0->f54,1);fn_800D3AC0(arg0,arg0->f54,1);
+ SysSaveLoad_ReadSlotInfo(arg0);fn_800D3D50(arg0,arg0->f54,1);fn_800D3AC0(arg0,arg0->f54,1);
  fn_800D3D7C(arg0,1);fn_800D3BC8(arg0,1);arg0->f464++;
  }
  arg0->f4C++;
@@ -725,13 +725,13 @@ void SysSaveLoad_State6(Obj803ED0F0 *arg0) {
 void SysSaveLoad_State7(Obj803ED060 *arg0) {
     s32 SysCaution_GetResult(void *);
     s32 fn_8000C308(void);
-    s32 fn_800D62DC(void);
-    s32 fn_800D62E8(void);
+    s32 SysSaveLoadManager_IsBusy(void);
+    s32 SysSaveLoadManager_GetResult(void);
     s32 GnkGetBufferHeap();
     void SysCaution_ReqCmdPrint(void *, s32, s32);
     M2C_UNK SysCaution_ReqCmdClose(s32);
-    void fn_800D6664(s32);
-    void fn_800D2E1C(Obj803ED060 *);
+    void SysSaveLoadManager_ClearPlaySlot(s32);
+    void SysSaveLoad_ReadSlotInfo(Obj803ED060 *);
     void fn_800D3D50(Obj803ED060 *, u32, s32);
     void fn_800D3AC0(Obj803ED060 *, u32, s32);
     void fn_800D3D7C(Obj803ED060 *, s32);
@@ -764,19 +764,19 @@ void SysSaveLoad_State7(Obj803ED060 *arg0) {
         }
         break;
     case 0x64:
-        if (fn_800D62DC() == 0) {
-            fn_800D6664(arg0->f54 + arg0->f58 * 8);
+        if (SysSaveLoadManager_IsBusy() == 0) {
+            SysSaveLoadManager_ClearPlaySlot(arg0->f54 + arg0->f58 * 8);
             SysSaveLoadManager_McSave(GnkGetBufferHeap());
             SysCaution_ReqCmdClose(((s32)arg0->f468));
             arg0->f4C = arg0->f4C + 1;
         }
         break;
     case 0x65:
-        if (fn_800D62DC() == 0) {
-            temp_r3 = fn_800D62E8();
+        if (SysSaveLoadManager_IsBusy() == 0) {
+            temp_r3 = SysSaveLoadManager_GetResult();
             arg0->f460 = temp_r3;
             if (temp_r3 == 0) {
-                fn_800D2E1C(arg0);
+                SysSaveLoad_ReadSlotInfo(arg0);
                 fn_800D3D50(arg0, arg0->f54, 1);
                 fn_800D3AC0(arg0, arg0->f54, 1);
                 fn_800D3D7C(arg0, 1);
@@ -834,7 +834,7 @@ void SysSaveLoad_State4(Obj803ED060 *arg0) {
         for (i = 0; i < 8; i++) {
             SysDiamantePlayer_DeletePlayer(arg0->f64, i + 1);
         }
-        fn_800D2D08(arg0);
+        SysSaveLoad_DeletePlayers(arg0);
         next = arg0->f4C + 1;
         arg0->f44 = 30.0f;
         arg0->f4C = next;
@@ -849,21 +849,21 @@ void SysSaveLoad_State4(Obj803ED060 *arg0) {
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-typedef struct T800D2D08_p {
+typedef struct T_SysSaveLoad_DeletePlayers_p {
     u8 p0[0x4];
     u8 f4[0x6C];
     DelObj4*f70;
     u8 p74[0x1C];
     DelObj4*f90;
-} T800D2D08_p;
-void fn_800D2D08(Obj803ED060 *arg0) {
+} T_SysSaveLoad_DeletePlayers_p;
+void SysSaveLoad_DeletePlayers(Obj803ED060 *arg0) {
 u8 *row;
-T800D2D08_p *p; u32 k,i,j;
+T_SysSaveLoad_DeletePlayers_p *p; u32 k,i,j;
 arg0->f54=0;
 arg0->f58=0;
 arg0->f5C=0;
-p=(T800D2D08_p *)arg0;
-for(i=0;i<8;i++,p = (T800D2D08_p *)(p->f4)) {
+p=(T_SysSaveLoad_DeletePlayers_p *)arg0;
+for(i=0;i<8;i++,p = (T_SysSaveLoad_DeletePlayers_p *)(p->f4)) {
 if(p->f70!=0) {
 delete p->f70;
 p->f70=0;
@@ -871,8 +871,8 @@ p->f70=0;
 }
 row=(u8*)arg0;
 for(i=0;i<6;i++,row+=0x20) {
-p=(T800D2D08_p *)row;
-for(j=0;j<8;j++,p = (T800D2D08_p *)(p->f4)) {
+p=(T_SysSaveLoad_DeletePlayers_p *)row;
+for(j=0;j<8;j++,p = (T_SysSaveLoad_DeletePlayers_p *)(p->f4)) {
 if(p->f90!=0) {
 delete p->f90;
 p->f90=0;
@@ -888,18 +888,18 @@ arg0->f450=0;
 }
 #pragma pop
 
-void fn_800D2E1C(Obj803ED060 *arg0) {
+void SysSaveLoad_ReadSlotInfo(Obj803ED060 *arg0) {
     struct Src { u8 pad[4]; u8 active; s8 b; u8 c; u8 d; s32 e; };
-    s32 fn_800D63D8(void);
-    s32 fn_800D63E4(s32);
+    s32 SysSaveLoadManager_GetSaveData(void);
+    s32 SysSaveLoadManager_GetPlaySlot(s32);
     struct Src *src;
     s32 i;
     s32 j;
 
-    fn_800D63D8();
+    SysSaveLoadManager_GetSaveData();
     for (i = 0; i < 6; i++) {
         for (j = 0; j < 8; j++) {
-            src = (struct Src *) fn_800D63E4(j + i * 8);
+            src = (struct Src *) SysSaveLoadManager_GetPlaySlot(j + i * 8);
             if (src->active != 0) {
                 arg0->f150[i][j].f0 = src->b;
                 arg0->f150[i][j].f4 = src->e;
@@ -919,8 +919,8 @@ void fn_800D2E1C(Obj803ED060 *arg0) {
 #pragma opt_propagation off
 void fn_800D2ECC(Obj803ED060 *arg0, s32 arg1, u32 arg2) {
 M2C_UNK fn_8001B7E4(s32,s32,s32,s8);
-u32 fn_800D9CD8(u32);
-u32 fn_800D9D00(u32);
+u32 SysPlayTimeHours(u32);
+u32 SysPlayTimeMinutes(u32);
 u32 offset=arg2*4;
 u32 base=(u32)arg0+arg1*32+0x90;
 u32 number=arg2+arg1*8+1;
@@ -950,8 +950,8 @@ fn_8001B7E4(M2C_FIELD(base,s32*,offset),1,102,(s8)(state-1));
 if(entry->f150) {
 rowbase=(u32)arg0+row;
 entry=(T_fn_800D2ECC_entry *)(rowbase+col);
-a=fn_800D9CD8(entry->f154);
-b=fn_800D9D00(entry->f154);
+a=SysPlayTimeHours(entry->f154);
+b=SysPlayTimeMinutes(entry->f154);
 fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,103,(s8)(a/10));
 fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,104,(s8)(a%10));
 fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,106,(s8)(b/10));
@@ -969,8 +969,8 @@ typedef struct T800D3114_e {
 } T800D3114_e;
 void fn_800D3114(Obj803ED060 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 M2C_UNK fn_8001B7E4(s32,s32,s32,s8);
-u32 fn_800D9CD8(u32);
-u32 fn_800D9D00(u32);
+u32 SysPlayTimeHours(u32);
+u32 SysPlayTimeMinutes(u32);
 s32 *base =arg0->f450_a+arg1;
 u32 number=arg3+arg2*8+1;
 u32 col, row, rowbase, tab; T_fn_800D3114_ent *ent;
@@ -991,8 +991,8 @@ fn_8001B8D0(*base,1,208,(s8)ent->f158);
 fn_8001B7E4(*base,1,209,(s8)(vT800D3114_e->f0-1));
 rowbase=(u32)arg0+row;
 ent=(T_fn_800D3114_ent *)(rowbase+col);
-a=fn_800D9CD8(ent->f154);
-b=fn_800D9D00(ent->f154);
+a=SysPlayTimeHours(ent->f154);
+b=SysPlayTimeMinutes(ent->f154);
 fn_8001B8D0(*base,1,203,(s8)(a/10));
 fn_8001B8D0(*base,1,204,(s8)(a%10));
 fn_8001B8D0(*base,1,206,(s8)(b/10));
@@ -1326,52 +1326,52 @@ void SysSaveLoad_Phase3Pre(void *arg0) {
 }
 
 void SysSaveLoad_Phase2Pre(Obj800D1D80 *arg0, void *arg1) {
-    void fn_800D1D80(Obj800D1D80 *, f32);
-    M2C_UNK fn_800D7EF0(void *, void *, f32);
+    void SysSaveLoad_Calc(Obj800D1D80 *, f32);
+    M2C_UNK SysTaskBase_DecWait(void *, void *, f32);
     M2C_UNK SysTaskBase_RunState(void *);
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
     f32 value;
     u32 count;
-    count = lbl_8043B210.f0;
-    value = (f32)count * lbl_8043B210.f44;
-    fn_800D7EF0(arg0, arg1, value);
+    count = gGnkSequenceParam.f0;
+    value = (f32)count * gGnkSequenceParam.f44;
+    SysTaskBase_DecWait(arg0, arg1, value);
     SysTaskBase_RunState(arg0);
-    count = lbl_8043B210.f0;
-    value = (f32)count * lbl_8043B210.f44;
-    fn_800D1D80(arg0, value);
+    count = gGnkSequenceParam.f0;
+    value = (f32)count * gGnkSequenceParam.f44;
+    SysSaveLoad_Calc(arg0, value);
 }
 
-s32 fn_800D62DC(void);
+s32 SysSaveLoadManager_IsBusy(void);
 
-s32 fn_800D62E8(void);
+s32 SysSaveLoadManager_GetResult(void);
 
 void SysSaveLoadManager_McSave(s32 arg0);
 
-s32 fn_800D63D8(void);
+s32 SysSaveLoadManager_GetSaveData(void);
 
-s32 fn_800D63E4(s32 arg0);
+s32 SysSaveLoadManager_GetPlaySlot(s32 arg0);
 
 void fn_800D65AC(void);
 
 void fn_800D65FC(s32 arg0);
 
-void fn_800D6664(s32 arg0);
+void SysSaveLoadManager_ClearPlaySlot(s32 arg0);
 
-M2C_UNK fn_800D7EF0(void *arg0, void *arg1, f32 farg0);
+M2C_UNK SysTaskBase_DecWait(void *arg0, void *arg1, f32 farg0);
 
 M2C_UNK SysTaskBase_RunState(void *ptr);
 
-u32 fn_800D9CD8(u32 arg0);
+u32 SysPlayTimeHours(u32 arg0);
 
-u32 fn_800D9D00(u32 arg0);
+u32 SysPlayTimeMinutes(u32 arg0);
 
-M2C_UNK fn_8001941C(s32);
+M2C_UNK GnkHbmDisable(s32);
 
-s32 fn_800193F8();
+s32 GnkHbmEnable();
 
 /* .data 803ED0D8-803ED158 */
 void IzTask_Kill();
-void fn_8000C3FC();
+void SysTaskBase_Phase4Pre();
 void IzTask_Phase1Post();
 void IzTask_Phase2Post();
 void IzTask_Phase3Post();
@@ -1389,7 +1389,7 @@ Obj803ED438_Ptmf SysSaveLoad_State1_pmf3 = { 0, -1, (s32)SysSaveLoad_State1 };
 void *SysSaveLoad_vtbl[14] = {
     0, 0, &SysSaveLoad_dtor, &SysTaskBase_Phase1Pre,
     &IzTask_Phase1Post, &SysSaveLoad_Phase2Pre, &IzTask_Phase2Post, &SysSaveLoad_Phase3Pre,
-    &IzTask_Phase3Post, &fn_8000C3FC, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Phase3Post, &SysTaskBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill
 };
 

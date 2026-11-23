@@ -4,10 +4,10 @@
 #include "cls/S801BECA8.h"
 #include "cls/S8019C7D0.h"
 #include "cls/S801AF724.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/SlgUnitSys.h"
 #include "cpp/Sub34.hpp"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -18,12 +18,12 @@ extern "C" {
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_801AF724 { S_fn_80197728_801AF724_MEMBERS } S_fn_80197728_801AF724;
-/* S801AF86C: first parameter of fn_801AF86C; merged: S801AF97C, S801AFCEC */
+/* S801AF86C: first parameter of SlgUnitSys_AddKill; merged: S801AF97C, S801AFCEC */
 typedef struct S801AF86C {
     u8 p0[0x88];
     struct T_fn_801AF86C_p *f88;
 } S801AF86C;
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 #include "cls/SlgHsl.h"
 #include "cls/S801A54EC.h"
 #include "cls/S801A67E0.h"
@@ -177,7 +177,7 @@ f32 IzItoF(s32);
 
 static inline BOOL Actor_IsOne(S801A54EC *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==1; }
 
-s32 fn_8019F8C0(void *);
+s32 SlgGetBattleIndex(void *);
 
 static inline BOOL Actor_fn_801C113C_Is0(void *arg0) {
     s32 fn_801C113C(void *);
@@ -188,7 +188,7 @@ static inline BOOL Actor_fn_801C113C_Is0(void *arg0) {
 s32 fn_801C0B18(const void *);
 
 typedef void ActorDeltaReturn;
-ActorDeltaReturn fn_801C0774(Obj80406E20V *);
+ActorDeltaReturn SlgUnit_ApplyDamage(Obj80406E20V *);
 
 struct StateHolder {
     u8 pad[0x34];
@@ -201,7 +201,7 @@ void *SlgUnits_FindByCharId(void *, s32, s32);
 
 M2C_UNK IzFree(void *, M2C_UNK);
 
-void fn_801A5B18(void *, s32, s32, s32, s32, f32);
+void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
 M2C_UNK GnkDelete(void *);
 
@@ -219,22 +219,22 @@ M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
 M2C_UNK fn_801A64EC(Arg801A64EC, s32);
 
-s32 fn_801C11E8(void *);
-void fn_801B6AC4(void *);
+s32 SlgUnit_CreateStatusGauge(void *);
+void SlgUnitStatusGauge_Start(void *);
 
-void fn_8019C7D0(void *arg0, s32 arg1, s32 arg2);
+void SlgMain_ChangeField(void *arg0, s32 arg1, s32 arg2);
 
 void * fn_8019F630(void *arg0, s32 arg1);
 
 extern const char lbl_803C2BB0[];
 
-s32 fn_801A23B4(s32 arg0, s32 arg1);
+s32 SlgGetCooperationId(s32 arg0, s32 arg1);
 
 f32 IzFRand(f32);
 
 s32 fn_80169A2C(s32, s32, s32);
 
-void *fn_801AF724(S801AF724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1, f32 farg2) {
+void *SlgUnitSys_AddDamage(S801AF724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1, f32 farg2) {
     void *GnkNew(s32);
     M2C_UNK GnkDelete(void *);
     s32 SlgUnits_FindById(void *, s32);
@@ -269,7 +269,7 @@ void *fn_801AF724(S801AF724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 f
     return 0;
 }
 
-void *fn_801AF86C(S801AF86C *arg0, s32 arg1, s32 arg2, f32 farg0) {
+void *SlgUnitSys_AddKill(S801AF86C *arg0, s32 arg1, s32 arg2, f32 farg0) {
     void *GnkNew(s32);
     s32 SlgUnits_FindById(void *, s32);
     M2C_UNK GnkDelete(void *);
@@ -308,7 +308,7 @@ void *fn_801AF86C(S801AF86C *arg0, s32 arg1, s32 arg2, f32 farg0) {
     return 0;
 }
 
-void fn_801AF97C(S801AF86C *arg0, s32 arg1) {
+void SlgUnitSys_FlushDamage(S801AF86C *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     s32 SlgUnits_FindById(void *, s32);
     extern T_lbl_8056FFBC *gSlgWork;
@@ -349,7 +349,7 @@ void fn_801AF97C(S801AF86C *arg0, s32 arg1) {
 #pragma push
 #pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-M2C_UNK fn_801AFA4C(SlgUnitSys *arg0){
+M2C_UNK SlgUnitSys_ProcessDamage(SlgUnitSys *arg0){
 M2C_UNK GnkDelete(void*);void fn_801B4074(void*,s32,s32,s32);extern T_lbl_8056FF68 *gSlgFlag;
 void *first; void *second; S801AF724_f88 *node; S801AF724_f88 *prev; S801AF724_f88 *next; T_fn_801AFA4C_actor *actor; T_fn_801AFA4C_second *p;f32 damage,change;
 prev=0;node=arg0->f88;
@@ -369,7 +369,7 @@ actor->f3D8=actor->f3D8+damage;
 actor->fAC|=0x40;
 actor->f4C0=node->f4;
 actor->f4C4=node->f8;
-fn_801A5B18(actor,0x15,0,0,2,0.0f);
+SlgUnit_RequestState(actor,0x15,0,0,2,0.0f);
 }else{
 change=node->f10;
 actor->f3D8=actor->f3D8+change;
@@ -384,7 +384,7 @@ if(p)fn_801B4074(p,p->f1B4,999,1);
 }
 if(actor!=first&&actor!=second){
 if(actor->f46C)actor=actor->f46C;
-fn_801A5B18(actor,0x14,0,0,2,0.0f);
+SlgUnit_RequestState(actor,0x14,0,0,2,0.0f);
 }
 }
 }
@@ -399,7 +399,7 @@ node=next;
 }
 #pragma pop
 
-void fn_801AFC94(SlgUnitSys *arg0) {
+void SlgUnitSys_UpdateDamageDelay(SlgUnitSys *arg0) {
     extern T_lbl_8056FFC8 *gSlgRoot;
     
     S801AF724_f88 *var_r5;
@@ -417,7 +417,7 @@ void fn_801AFC94(SlgUnitSys *arg0) {
     }
 }
 
-void fn_801AFCEC(S801AF86C *arg0) {
+void SlgUnitSys_UnholdDamage(S801AF86C *arg0) {
     T_fn_801AF86C_p *var_r3;
 
     var_r3 = arg0->f88;
@@ -440,7 +440,7 @@ f32 fn_801AFD10(S801BECA8 *arg0, S801A67E0 *arg1, S801A67E0 *arg2, s32 arg3, s32
     extern T_lbl_8056FFBC *gSlgWork;
     extern T_lbl_8056FF68 *gSlgFlag;
 
-    s32 fn_8019F8C0(void *);
+    s32 SlgGetBattleIndex(void *);
     f32 GnuValue_GetFloat(s32);
     s32 fn_801C128C(void *);
     M2C_UNK fn_801A64EC(Arg801A64EC, s32);
@@ -451,7 +451,7 @@ f32 fn_801AFD10(S801BECA8 *arg0, S801A67E0 *arg1, S801A67E0 *arg2, s32 arg3, s32
     f32 IzItoF(s32);
     f32 IzFRand(f32);
     s32 fn_801C0B18(const void *);
-    s32 fn_8016CD18(void *, s32);
+    s32 SlgGarden_FindUnitEntry(void *, s32);
     void *SlgUnits_FindByCharId(void *, s32, s32);
     void *fn_8019F630(void *, s32);
     s32 fn_80169A2C(s32, s32, s32);
@@ -541,7 +541,7 @@ f32 fn_801AFD10(S801BECA8 *arg0, S801A67E0 *arg1, S801A67E0 *arg2, s32 arg3, s32
     f32 temp_f0;
     f32 temp_f2;
 
-    temp_r3 = fn_8019F8C0(arg0->f34);
+    temp_r3 = SlgGetBattleIndex(arg0->f34);
     temp_r5 = arg2->f94;
     if (temp_r3 == 9 && (u32) (temp_r5 - 0xFA0) <= 0x16U) {
         return 0.0f;
@@ -618,13 +618,13 @@ f32 fn_801AFD10(S801BECA8 *arg0, S801A67E0 *arg1, S801A67E0 *arg2, s32 arg3, s32
         if ((s32) arg1->f94 == 1) {
             temp_r22 = gSlgFlag->f30;
             if (temp_r22 == 7) {
-                temp_r29 = (T_fn_801AFD10_temp_r29 *)fn_8016CD18(gSlgWork->f64, temp_r22);
+                temp_r29 = (T_fn_801AFD10_temp_r29 *)SlgGarden_FindUnitEntry(gSlgWork->f64, temp_r22);
                 temp_r4 = fn_80169420((s32) gSlgWork->f50, temp_r22);
                 baseValue=temp_r29->f64;
  extraValue=temp_r29->f6A;
  sum=baseValue+extraValue;
  var_r29=temp_r4+sum;
-                if (fn_8019F8C0(arg0->f34) > 2) {
+                if (SlgGetBattleIndex(arg0->f34) > 2) {
                     lookupOffset=fn_801C0B18(arg1);
  lookupBase=(T_fn_801AFD10_lookupBase *)gSlgWork->f50;
  var_r29 += (lookupBase->f224[lookupOffset].f0);
@@ -782,13 +782,13 @@ typedef struct T_fn_801B05AC_f48 {
 } T_fn_801B05AC_f48;
 void fn_801B05AC(SlgUnitSys *arg0) {
     StateHolder *self = (StateHolder *)arg0;
-s32 fn_801CC084(s32); void fn_8016FB80(s32);void fn_8016F954(s32);
-void fn_8019C7D0(void*,s32,s32);M2C_UNK SysRequestAdvSE(s32,s32,s32);
-s32 fn_801C11E8(void*);void fn_801B6AAC(void*);void fn_801B6AB8(void*);
+s32 SlgGetCharCategory(s32); void SlgCameraSysSetMode(s32);void SlgCameraSysSetTargetUnit(s32);
+void SlgMain_ChangeField(void*,s32,s32);M2C_UNK SysRequestAdvSE(s32,s32,s32);
+s32 SlgUnit_CreateStatusGauge(void*);void SlgUnitStatusGauge_Stop(void*);void SlgUnitStatusGauge_Hide(void*);
 s32 SlgVoiceMan_Play(void*,s32,s32,f32);
-void fn_801B6AC4(void*);void fn_801B6AD0(void*);s32 fn_801B69D8(void*);
+void SlgUnitStatusGauge_Start(void*);void SlgUnitStatusGauge_Show(void*);s32 SlgUnitStatusGauge_IsSettled(void*);
 void fn_801C319C(void*);void SlgUnitSys_NextUnitTurn(void*);void fn_801BD2D4(void*);
-M2C_UNK fn_801C123C(void*);s32 fn_801A23B4(s32,s32);void SlgUnitSys_PulloutUnit(void*,u32);
+M2C_UNK SlgUnit_DeleteStatusGauge(void*);s32 SlgGetCooperationId(s32,s32);void SlgUnitSys_PulloutUnit(void*,u32);
 M2C_UNK ScrReadFlag(void*,s32,s32);M2C_UNK ScrWriteFlag(s32,s32,void*);M2C_UNK IzFree(void*,s32);
 extern s32 lbl_8056FF6C;
 
@@ -798,14 +798,14 @@ Variant b,a;
 u32 offset,count;
 s32 pass;
 u32 i;
-S801A54EC *actor; T_lbl_8056FFBC_f50 *stage; Obj80406E20 *other; T_fn_801B05AC_released *released; void *cam;
+S801A54EC *actor; T_lbl_8056FFBC_f50 *stage; SlgUnit *other; T_fn_801B05AC_released *released; void *cam;
 T_fn_801B05AC_selected *selected;
 s32 ok,id,amount,value,actorId,nextState,lookupId;
 BOOL busy,busy2;
-Obj80406E20 *deadOther; T_lbl_8056FFBC *manager; Obj80406E20 *loopHolder; T_lbl_8056FFBC *manager2;
+SlgUnit *deadOther; T_lbl_8056FFBC *manager; SlgUnit *loopHolder; T_lbl_8056FFBC *manager2;
 S801A54EC *actorWait; S801A54EC *actorDead; T_lbl_8056FFBC_f50 *stageDead;
 f32 dt,zero,threshold;
-Obj80406E20 *waitHolder; T_lbl_8056FFC8 *timeState;
+SlgUnit *waitHolder; T_lbl_8056FFC8 *timeState;
 void **entries;
 u32 remaining;
 T_fn_801B05AC_entry *entry;
@@ -834,24 +834,24 @@ type0:ok=actor->f94>=2&&actor->f94<8;
 goto selected_type;
 type1:ok=actor->f94==1;
 goto selected_type;
-type2:ok=fn_801CC084(actor->f94)==7;
+type2:ok=SlgGetCharCategory(actor->f94)==7;
 goto selected_type;
-type3:ok=fn_801CC084(actor->f94)==3;
+type3:ok=SlgGetCharCategory(actor->f94)==3;
 goto selected_type;
-type4:ok=fn_801CC084(actor->f94)==1||fn_801CC084(actor->f94)==2;
+type4:ok=SlgGetCharCategory(actor->f94)==1||SlgGetCharCategory(actor->f94)==2;
 goto selected_type;
-type5:ok=fn_801CC084(actor->f94)==4;
+type5:ok=SlgGetCharCategory(actor->f94)==4;
 goto selected_type;
-type6:ok=fn_801CC084(actor->f94)==5;goto selected_type;
+type6:ok=SlgGetCharCategory(actor->f94)==5;goto selected_type;
 selected_type:;
 if(ok){arg0->f48_actor->f8=(s32)actor;arg0->f68=actor->f90;actor->fA4&=~0x8000;break;}
 }}
 loopHolder=arg0->f48_actor;if((loopHolder->f8))break;
 }
 if(!(loopHolder->f8)){
-other=(Obj80406E20 *)((loopHolder->f4));
-if(other&&gSlgFlag->f8!=((u32)other->f454))fn_8019C7D0(gSlgMain,other->f454,0);
-fn_8016FB80(1);
+other=(SlgUnit *)((loopHolder->f4));
+if(other&&gSlgFlag->f8!=((u32)other->f454))SlgMain_ChangeField(gSlgMain,other->f454,0);
+SlgCameraSysSetMode(1);
 other=arg0->f48_actor;
 if((other->f4)&&gSlgFlag->f3C==5&&(other->f2F5C||other->f2F60))SysRequestAdvSE(0x1B,0,0);
 arg0->f70=8;self->state.m8019A3D0(15);break;
@@ -859,8 +859,8 @@ arg0->f70=8;self->state.m8019A3D0(15);break;
 arg0->f70++;
 case 2:
 actor=(S801A54EC *)(((void*)(arg0->f48_actor)->f8));stage=gSlgWork->f50;
-if(!(actor->fAC&0x40)){id=fn_801C11E8(actor);if(id){fn_801B6AAC((void*)id);fn_801B6AB8((void*)id);}}
-other=(Obj80406E20 *)SlgUnits_FindByCharId((u8*)&gSlgWork->f64,gSlgFlag->f284,0);
+if(!(actor->fAC&0x40)){id=SlgUnit_CreateStatusGauge(actor);if(id){SlgUnitStatusGauge_Stop((void*)id);SlgUnitStatusGauge_Hide((void*)id);}}
+other=(SlgUnit *)SlgUnits_FindByCharId((u8*)&gSlgWork->f64,gSlgFlag->f284,0);
 selected=(T_fn_801B05AC_selected *)SlgUnits_FindByCharId((u8*)&gSlgWork->f64,gSlgFlag->f288,0);
 if((void *)actor==other||(void *)actor==selected){zero=0.0f;actor->f3D8=zero;actor->f3DC=zero;}
 if(!(actor->fAC&4)&&(actor->f3D8<0.0f||(0.0f==actor->f3D8&&actor->f3DC<0.0f))){
@@ -868,14 +868,14 @@ ok=1;if(actor->f6C!=0&&-actor->f3D8>stage->fA8*IzItoF(actor->f6C))ok=0;
 if(ok)selected=(T_fn_801B05AC_selected *)&actor->f238_p->f58C;else selected=(T_fn_801B05AC_selected *)&actor->f238_p->f594;
 SlgVoiceMan_Play(gSlgMain?gSlgMain->fA8:0,selected->f0,0,selected->f4);
 }
-fn_801C0774((Obj80406E20V*)actor);
+SlgUnit_ApplyDamage((Obj80406E20V*)actor);
 if(actor->fAC&0x40)goto state6;
 self->state.m8019A3D0(20);
 if(gSlgFlag->f8!=actor->f454){
-fn_8019C7D0(gSlgMain,((s32)actor->f454),0);
+SlgMain_ChangeField(gSlgMain,((s32)actor->f454),0);
 ok=Actor_IsOne(actor);if(ok&&gSlgCameraSys)gSlgCameraSys->f70=0;
 }
-fn_8016FB80(2);fn_8016F954(actor->f90);
+SlgCameraSysSetMode(2);SlgCameraSysSetTargetUnit(actor->f90);
 nextState=arg0->f70;arg0->f5C=0.0f;arg0->f70=nextState+1;
 case 3:
 waitHolder=arg0->f48_actor;timeState=gSlgRoot;actorWait=(S801A54EC *)((waitHolder->f8));
@@ -883,28 +883,28 @@ dt=(timeState->f5C->f18&0x0ED00000)==0x0ED00000?0.0f:timeState->f50;
 arg0->f5C+=dt;
 if(arg0->f5C<3.0f+(f32)(gSlgMain->f8C)->f54->f4)break;
 if(!(gSlgMain->f4&0x20000000))break;
-fn_801B6AC4(actorWait->f464);fn_801B6AD0(actorWait->f464);arg0->f70++;
+SlgUnitStatusGauge_Start(actorWait->f464);SlgUnitStatusGauge_Show(actorWait->f464);arg0->f70++;
 case 4:
 actorWait=(S801A54EC *)(((void*)(arg0->f48_actor)->f8));
-if(actorWait->f464&&!fn_801B69D8(actorWait->f464))break;
-fn_801C123C(actorWait);
+if(actorWait->f464&&!SlgUnitStatusGauge_IsSettled(actorWait->f464))break;
+SlgUnit_DeleteStatusGauge(actorWait);
 actorId=actorWait->f90;if(!lbl_8056FF6C)gSlgFlag->f2A4=actorId;
 self->state.m8019A3D0(21);
 if(actorWait->f6E>0){arg0->f70=1;break;}
 arg0->f70++;
 case 5:
 busy2=0;manager2=gSlgWork;if(manager2->f4||manager2->f8)busy2=1;if(busy2)break;
-fn_801A5B18(((void*)(arg0->f48_actor)->f8),21,0,0,2,0.0f);
+SlgUnit_RequestState(((void*)(arg0->f48_actor)->f8),21,0,0,2,0.0f);
 arg0->f70++;
 state6:
 case 6:
 arg0->f70=6;
 actorDead=(S801A54EC *)(((void*)(arg0->f48_actor)->f8));
 if(!(actorDead->f4&0x08000000))break;
-deadOther=(Obj80406E20 *)(((void*)(arg0->f48_actor)->f4));
+deadOther=(SlgUnit *)(((void*)(arg0->f48_actor)->f4));
 if(deadOther&&deadOther->f48==0&&actorDead->f48==1&&gSlgFlag->f3C==5){
 selected=(T_fn_801B05AC_selected *)fn_8019F630((u8*)&gSlgWork->f64,0);
-deadOther=(Obj80406E20 *)arg0->f48_actor->f4;id=fn_801A23B4(deadOther->f94,selected->f94);
+deadOther=(SlgUnit *)arg0->f48_actor->f4;id=SlgGetCooperationId(deadOther->f94,selected->f94);
 stageDead=gSlgWork->f50;
 if(id>=0&&arg0->f48_actor->f2F5C){
 arg0->f48_actor->f2F60=1;
@@ -924,7 +924,7 @@ fn_801C319C(arg0);if(!((void*)(arg0->f48_actor)->f4))SlgUnitSys_NextUnitTurn(arg
 other=arg0->f48_actor;remaining=((u32)other->f1C0);entries=(void* *)&other->f34;
 for(i=0;i<remaining;i++,entries++){entry=(T_fn_801B05AC_entry *)(*entries);if(entry){entry->f4C0=-1;entry->f4C4=0;}}
 arg0->f70=0;arg0->f48_actor->f2F5C=0;arg0->f48_actor->f2F60=0;
-lookupId=gSlgFlag->f284;if(lookupId){other=(Obj80406E20 *)SlgUnits_FindByCharId((u8*)&gSlgWork->f64,lookupId,0);if(other)fn_801BD2D4(other);}
+lookupId=gSlgFlag->f284;if(lookupId){other=(SlgUnit *)SlgUnits_FindByCharId((u8*)&gSlgWork->f64,lookupId,0);if(other)fn_801BD2D4(other);}
 if(!lbl_8056FF6C)gSlgFlag->f284=0;
 if(!lbl_8056FF6C)gSlgFlag->f288=0;
 gSlgWork->f10=0;
@@ -934,11 +934,11 @@ break;
 
 void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 
-void fn_801B6AAC(void *arg0);
+void SlgUnitStatusGauge_Stop(void *arg0);
 
-void fn_801B6AB8(void *arg0);
+void SlgUnitStatusGauge_Hide(void *arg0);
 
-void fn_801B6AD0(void *arg0);
+void SlgUnitStatusGauge_Show(void *arg0);
 
 s32 fn_801C0B58(void *arg0);
 
@@ -946,7 +946,7 @@ s32 fn_801C0BD0(void *arg0);
 
 s32 fn_801C113C(void *);
 
-void fn_8016FB80(s32);
+void SlgCameraSysSetMode(s32);
 
 void SlgUnitSys_NextUnitTurn(void *arg0);
 

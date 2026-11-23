@@ -1,6 +1,6 @@
 /* Functions from 0x8003402C to 0x80034410, a part of text_8003242C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cpp/Obj803E5180.hpp"
+#include "cpp/AbkAction.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -65,7 +65,7 @@ extern const f32 lbl_803B7B18[];
 
 extern void *AbkAction628_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -89,7 +89,7 @@ M2C_UNK AbkNew(s32 arg0);
 
 void AbkDelete(void *);
 
-void * fn_8001FE80(void *arg0, s32 arg1);
+void * AbkData_GetResource(void *arg0, s32 arg1);
 
 M2C_UNK AbkAction_dtor(void *arg0, s32 arg1);
 
@@ -168,8 +168,8 @@ void AbkAction628_CalcHold(AbkAction628 *arg0) {
 }
 
 void AbkAction628_CalcPost(AbkAction628 *arg0, f32 dt) {
-void *fn_8001FE80(void *,s32);
-void fn_8036AFA8(void *,u32,void *,u32);
+void *AbkData_GetResource(void *,s32);
+void HyObject_SetTextureSlot(void *,u32,void *,u32);
 
 u32 count,index;
 T_T_Obj803E5A60_28_30 *table;
@@ -187,7 +187,7 @@ index=data->f0;}
 count=table->f18;
 if(ABDA_SWAP32(index)>=ABDA_SWAP32(count)) return;
 {u32 id=*table->f1C[ABDA_SWAP32(index)];
-found=(T_fn_800341BC_found *)fn_8001FE80(arg0->f8_1,ABDA_SWAP32(id));}
+found=(T_fn_800341BC_found *)AbkData_GetResource(arg0->f8_1,ABDA_SWAP32(id));}
 if(!found) return;
 {u32 frame=arg0->f2C->f4;
 if((s32)ABDA_SWAP32(frame)>=found->f3C) return;}
@@ -197,7 +197,7 @@ if(!object) return;
 parent->f24=10;
 object->fC8=10;
 raw=arg0->f2C->f4;
-fn_8036AFA8(object,1,found,ABDA_SWAP32(raw));
+HyObject_SetTextureSlot(object,1,found,ABDA_SWAP32(raw));
 raw=arg0->f2C->f8;
 phase=arg0->f54;
 object->f9C=lbl_803B7B18[ABDA_SWAP32(raw)];

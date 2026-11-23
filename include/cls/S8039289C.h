@@ -1,6 +1,6 @@
 #ifndef CLS_S8039289C_H
 #define CLS_S8039289C_H
-/* S8039289C: first parameter of fn_8039289C */
+/* S8039289C: first parameter of HyPrimList_Init */
 #define S8039289C_MEMBERS \
     s32 f0; \
     s32 f4; \

@@ -1,10 +1,10 @@
 /* Functions from 0x800CA060 to 0x800CC838, a part of text_800CA060.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803ECCA0.h"
+#include "cls/SysCoop.h"
 #include "cls/IzFile.h"
 #include "cls/IzPadClient.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 typedef struct Str803B9C90 {
     /* 0x000 */ char s0[0xD]; /* "def+IF/TITLE" */
@@ -19,7 +19,7 @@ typedef struct Str803B9CB0 {
 } Str803B9CB0;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-#include "cls/Obj803ED438.h"
+#include "cls/SysTaskBase.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_800CAABC_temp_r3 T_fn_800CAABC_temp_r3;
 #define T_fn_800CAABC_temp_r3_MEMBERS \
@@ -39,7 +39,7 @@ s32 GnkBufferHeapAlloc(s32, s32);
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 struct StateObj34 {
     u8 pad[0x34];
@@ -79,7 +79,7 @@ struct DelObjC {
 M2C_UNK GnkBufferHeapFree(void *);
 
 M2C_UNK fn_8001B480(s32, s32, s32, s32);
-void fn_800D8980(u32, s32, s32);
+void SysSE_Play(u32, s32, s32);
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
 s32 SysDiamantePlayer_CreatePlayer(s32, s32);
@@ -120,7 +120,7 @@ void *SysDiamantePlayer_ctor(void *,void *,s32,const char *,const char *,s32);
 
 extern u8 GnuMovie_vtbl[];
 
-s32 * fn_800BE548(s32 *arg0, s32 arg1);
+s32 * GnuChunk_GetNth(s32 *arg0, s32 arg1);
 
 extern u8 lbl_803B9758[];
 
@@ -144,7 +144,7 @@ void *SysContinue_ctor(SysContinue *arg0,s32 arg1,s32 arg2,s32 arg3) {
  extern u32 SysContinue_vtbl[];
    extern BteLblType SysContinue_StateLoad_pmf;
   
- Obj803DFCB0 *p;
+ GnkPadClient *p;
  SysTaskBase_ctor(arg0,arg1);
  arg0->f10=SysContinue_vtbl;
  arg0->f4=0;
@@ -158,8 +158,8 @@ void *SysContinue_ctor(SysContinue *arg0,s32 arg1,s32 arg2,s32 arg3) {
  fn_800CAABC(arg0);
  p=arg0->f54;
  if(p) { delete (Obj803DFE00V *)p; arg0->f54 = 0; }
- p=(Obj803DFCB0 *)GnkNew(0x218);
- if(p) p=(Obj803DFCB0 *)GnkPadClient_ctor(p,0);
+ p=(GnkPadClient *)GnkNew(0x218);
+ if(p) p=(GnkPadClient *)GnkPadClient_ctor(p,0);
  arg0->f54 = p;
  p->f30=20.0f;
  p->f34=15.0f;
@@ -190,12 +190,12 @@ void *SysContinue_dtor(SysContinue *arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct V_fn_800CA210_arg0 {
+typedef struct V_SysContinue_StateLoad_arg0 {
     u8 p0[0x34];
     Pmf800CA060 f34;
-} V_fn_800CA210_arg0;
+} V_SysContinue_StateLoad_arg0;
 void SysContinue_StateLoad(SysContinue *arg0) {
-    V_fn_800CA210_arg0 *self = (V_fn_800CA210_arg0 *)arg0;
+    V_SysContinue_StateLoad_arg0 *self = (V_SysContinue_StateLoad_arg0 *)arg0;
 void *p;
 switch(arg0->f4C) {
 case 0:
@@ -219,7 +219,7 @@ break;
 }
 
 void SysContinue_State1(SysContinue *arg0) {
-    V_fn_800CA210_arg0 *self = (V_fn_800CA210_arg0 *)arg0;
+    V_SysContinue_StateLoad_arg0 *self = (V_SysContinue_StateLoad_arg0 *)arg0;
     extern Obj803ED438_Ptmf SysContinue_State2_pmf;
     s32 flags;
     s32 state = arg0->f4C;
@@ -244,11 +244,11 @@ void SysContinue_State1(SysContinue *arg0) {
 }
 
 void SysContinue_State2(SysContinue *arg0) {
-    V_fn_800CA210_arg0 *self = (V_fn_800CA210_arg0 *)arg0;
+    V_SysContinue_StateLoad_arg0 *self = (V_SysContinue_StateLoad_arg0 *)arg0;
     void fn_800CAABC(SysContinue *);
     M2C_UNK fn_8001B7E4(s32, s32, s32, s8);
-    u32 fn_800D9CD8(u32);
-    u32 fn_800D9D00(u32);
+    u32 SysPlayTimeHours(u32);
+    u32 SysPlayTimeMinutes(u32);
     
     typedef struct { s32 x, y, z; } Vec;
     extern Obj803ED438_Ptmf SysContinue_StateTable;
@@ -266,8 +266,8 @@ void SysContinue_State2(SysContinue *arg0) {
         }
         fn_8001B7E4(arg0->f68, 0xD1, 1, arg0->f6C - 1);
         fn_8001B8D0(arg0->f68, 0xD0, 1, arg0->f78);
-        temp_r28 = fn_800D9CD8(arg0->f70);
-        temp_r29 = fn_800D9D00(arg0->f70);
+        temp_r28 = SysPlayTimeHours(arg0->f70);
+        temp_r29 = SysPlayTimeMinutes(arg0->f70);
         fn_8001B8D0(arg0->f68, 0xCB, 1, temp_r28 / 10);
         fn_8001B8D0(arg0->f68, 0xCC, 1, temp_r28 % 10);
         fn_8001B8D0(arg0->f68, 0xCE, 1, temp_r29 / 10);
@@ -325,19 +325,19 @@ Obj803ED438_Ptmf SysContinue_State1_pmf2 = { 0x0, -1, (s32)SysContinue_State1 };
 extern void IzTask_Phase1Post();
 void SysContinue_Phase2Pre(void *arg0);
 extern void IzTask_Phase2Post();
-extern void fn_8000C40C();
+extern void SysTaskBase_Phase3Pre();
 extern void IzTask_Phase3Post();
-extern void fn_8000C3FC();
+extern void SysTaskBase_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 extern void IzTask_Kill();
-u32 SysContinue_vtbl[14] __attribute__((aligned(8))) = { 0x0, 0x0, (u32)SysContinue_dtor, (u32)SysTaskBase_Phase1Pre, (u32)IzTask_Phase1Post, (u32)SysContinue_Phase2Pre, (u32)IzTask_Phase2Post, (u32)fn_8000C40C, (u32)IzTask_Phase3Post, (u32)fn_8000C3FC, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill };
+u32 SysContinue_vtbl[14] __attribute__((aligned(8))) = { 0x0, 0x0, (u32)SysContinue_dtor, (u32)SysTaskBase_Phase1Pre, (u32)IzTask_Phase1Post, (u32)SysContinue_Phase2Pre, (u32)IzTask_Phase2Post, (u32)SysTaskBase_Phase3Pre, (u32)IzTask_Phase3Post, (u32)SysTaskBase_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill };
 s32 fn_800D6724(void);
 
 void fn_800D66D8(void);
 void SysContinue_State4(SysContinue *arg0) {
-    V_fn_800CA210_arg0 *self = (V_fn_800CA210_arg0 *)arg0;
+    V_SysContinue_StateLoad_arg0 *self = (V_SysContinue_StateLoad_arg0 *)arg0;
     typedef struct { s32 x, y, z; } Vec;
     typedef union {
         u32 word;
@@ -401,12 +401,12 @@ void SysContinue_State4(SysContinue *arg0) {
 }
 
 void SysContinue_State5(SysContinue *arg0) {
-    V_fn_800CA210_arg0 *self = (V_fn_800CA210_arg0 *)arg0;
+    V_SysContinue_StateLoad_arg0 *self = (V_SysContinue_StateLoad_arg0 *)arg0;
     typedef struct { s32 x, y, z; } Vec;
     s32 SysCaution_GetResult(void *);
     s32 fn_8000C308(void);
-    s32 fn_800D62DC(void);
-    s32 fn_800D62E8(void);
+    s32 SysSaveLoadManager_IsBusy(void);
+    s32 SysSaveLoadManager_GetResult(void);
     s32 GnkGetBufferHeap(void);
     void SysCaution_ReqCmdPrint(void *, s32, s32);
     M2C_UNK SysCaution_ReqCmdClose(s32);
@@ -437,7 +437,7 @@ void SysContinue_State5(SysContinue *arg0) {
         }
         break;
     case 0x64:
-        if (fn_800D62DC() == 0) {
+        if (SysSaveLoadManager_IsBusy() == 0) {
             fn_800D66FC();
             SysSaveLoadManager_McSave(GnkGetBufferHeap());
             SysCaution_ReqCmdClose((s32)arg0->f5C);
@@ -445,12 +445,12 @@ void SysContinue_State5(SysContinue *arg0) {
         }
         break;
     case 0x65:
-        if (fn_800D62DC() == 0) {
+        if (SysSaveLoadManager_IsBusy() == 0) {
             arg0->f4C = arg0->f4C + 1;
         }
         break;
     case 0x66:
-        if (fn_800D62E8() == 0) {
+        if (SysSaveLoadManager_GetResult() == 0) {
             SysCaution_ReqCmdPrint(arg0->f5C, 0, 0x1E);
         } else {
             SysCaution_ReqCmdPrint(arg0->f5C, 0, 0x1F);
@@ -469,7 +469,7 @@ void SysContinue_State5(SysContinue *arg0) {
     }
 }
 void SysContinue_State6(SysContinue *arg0) {
-    V_fn_800CA210_arg0 *self = (V_fn_800CA210_arg0 *)arg0;
+    V_SysContinue_StateLoad_arg0 *self = (V_SysContinue_StateLoad_arg0 *)arg0;
     M2C_UNK SysCaution_ReqCmdClose(s32);
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
     M2C_UNK SysDiamantePlayer_DeletePlayer(s32, s32);
@@ -502,10 +502,10 @@ void SysContinue_State6(SysContinue *arg0) {
 }
 
 void fn_800CAABC(SysContinue *arg0) {
-    u16 *fn_800D6420(void);
+    u16 *SysSaveLoadManager_GetSuspendData(void);
     T_fn_800CAABC_temp_r3 *temp_r3;
 
-    temp_r3 = (T_fn_800CAABC_temp_r3 *)fn_800D6420();
+    temp_r3 = (T_fn_800CAABC_temp_r3 *)SysSaveLoadManager_GetSuspendData();
     arg0->f6C = temp_r3->f5;
     arg0->f78 = temp_r3->f6;
     arg0->f74 = temp_r3->f7;
@@ -513,17 +513,17 @@ void fn_800CAABC(SysContinue *arg0) {
 }
 
 void SysContinue_Phase2Pre(void *arg0) {
-    M2C_UNK fn_800D7EF0(void *, void *, f32);
+    M2C_UNK SysTaskBase_DecWait(void *, void *, f32);
     M2C_UNK SysTaskBase_RunState(void *);
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
 
-    fn_800D7EF0(arg0, ((M2C_UNK *)&lbl_8043B210), (f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44);
+    SysTaskBase_DecWait(arg0, ((M2C_UNK *)&gGnkSequenceParam), (f32) (u32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
     SysTaskBase_RunState(arg0);
 }
 
 #pragma push
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void *SysCoop_ctor(Obj803ECCA0 *arg0,void *arg1,s32 arg2,s32 arg3) {
+void *SysCoop_ctor(SysCoop *arg0,void *arg1,s32 arg2,s32 arg3) {
  M2C_UNK GnkTask_ctor2(void*,s32);
  s32 fn_800078C4(s32);
  void *GnkNew(s32);
@@ -532,9 +532,9 @@ void *SysCoop_ctor(Obj803ECCA0 *arg0,void *arg1,s32 arg2,s32 arg3) {
  extern u32 SysCoop_vtbl[];
  
  s32 fn_800CB008(s32,s32,s32);
- void fn_800CB04C(Obj803ECCA0 *);
+ void fn_800CB04C(SysCoop *);
  s32 offset,i;
- Obj803DFCB0 *p;
+ GnkPadClient *p;
  GnkTask_ctor2(arg0,(s32)arg1);
  arg0->f10=SysCoop_vtbl;
  arg0->f34=0;
@@ -558,9 +558,9 @@ void *SysCoop_ctor(Obj803ECCA0 *arg0,void *arg1,s32 arg2,s32 arg3) {
  arg0->f7C=fn_800078C4(6);
  i=0; offset=0;
  do {
- Obj803ECCA0 *item =(Obj803ECCA0 *)((u8*)arg0+offset); /* slot i seen as slot 0 */
+ SysCoop *item =(SysCoop *)((u8*)arg0+offset); /* slot i seen as slot 0 */
  item->f80[0]=0;
- if(item->f6C) ((Obj803ECCA0 *)((s32)arg0+offset))->f80[0]=fn_800CB008((s32)arg0,1,i+2)+1;
+ if(item->f6C) ((SysCoop *)((s32)arg0+offset))->f80[0]=fn_800CB008((s32)arg0,1,i+2)+1;
  i++; offset+=4;
  } while(i<5);
  arg0->f94=0;
@@ -589,8 +589,8 @@ void *SysCoop_ctor(Obj803ECCA0 *arg0,void *arg1,s32 arg2,s32 arg3) {
  delete (Obj803DFE00V*)p;
  arg0->f40=0;
  }
- p=(Obj803DFCB0 *)GnkNew(0x218);
- if(p) p=(Obj803DFCB0 *)GnkPadClient_ctor(p,0);
+ p=(GnkPadClient *)GnkNew(0x218);
+ if(p) p=(GnkPadClient *)GnkPadClient_ctor(p,0);
  arg0->f40=p;
  { f32 value=35.0f;
  p->f30=value;
@@ -601,7 +601,7 @@ void *SysCoop_ctor(Obj803ECCA0 *arg0,void *arg1,s32 arg2,s32 arg3) {
  return arg0;
 }
 #pragma pop
-void *SysCoop_dtor(Obj803ECCA0 *arg0,s32 arg1) {
+void *SysCoop_dtor(SysCoop *arg0,s32 arg1) {
 extern u32 SysCoop_vtbl[];
 Obj803DFE00V *p;
 DelObjC *q;
@@ -622,38 +622,38 @@ return arg0;
 }
 
 s32 fn_800CB008(s32 arg0, s32 arg1, s32 arg2) {
-    s32 fn_800DA240(s32);
+    s32 SysGameInfo_GetData(s32);
     M2C_UNK fn_80169A2C(s32, s32, s32);
 
-    return fn_80169A2C(fn_800DA240(arg0), arg1, arg2);
+    return fn_80169A2C(SysGameInfo_GetData(arg0), arg1, arg2);
 }
 
 M2C_UNK SysDiamantePlayer_DeletePlayer(s32, s32);
 
-void fn_800CB04C(Obj803ECCA0 *arg0) {
+void fn_800CB04C(SysCoop *arg0) {
     arg0->f64 = 0;
     arg0->f68 = -1;
 }
 
 s32 fn_800081D0(void);
 
-s32 fn_80007FC0(void);
+s32 SysGetStoryProgress(void);
 
-M2C_UNK fn_8001FEC0(s32, s32, s32, s32);
-void fn_800CB8BC(Obj803ECCA0 *);
-void fn_800CC724(Obj803ECCA0 *);
-void fn_800CB9A0(Obj803ECCA0 *, s32);
-void fn_800CBAC8(Obj803ECCA0 *);
-void fn_800CC09C(Obj803ECCA0 *, s32);
-void fn_800CC62C(Obj803ECCA0 *);
-void fn_800CBA58(Obj803ECCA0 *);
-void fn_800CC594(Obj803ECCA0 *);
-void fn_800CC7B0(Obj803ECCA0 *);
+M2C_UNK AbkData_RebindResource(s32, s32, s32, s32);
+void fn_800CB8BC(SysCoop *);
+void fn_800CC724(SysCoop *);
+void fn_800CB9A0(SysCoop *, s32);
+void fn_800CBAC8(SysCoop *);
+void fn_800CC09C(SysCoop *, s32);
+void fn_800CC62C(SysCoop *);
+void fn_800CBA58(SysCoop *);
+void fn_800CC594(SysCoop *);
+void fn_800CC7B0(SysCoop *);
 
-/* T_fn_800CB060_input: what input of SysCoop_Phase2Pre points to */
-typedef struct T_fn_800CB060_input { u8 p0[0x4]; const u32 f4; } T_fn_800CB060_input;
-void SysCoop_Phase2Pre(T_fn_800CB060_input *input) {
-    Obj803ECCA0 *arg0 = (Obj803ECCA0 *)input;
+/* T_SysCoop_Phase2Pre_input: what input of SysCoop_Phase2Pre points to */
+typedef struct T_SysCoop_Phase2Pre_input { u8 p0[0x4]; const u32 f4; } T_SysCoop_Phase2Pre_input;
+void SysCoop_Phase2Pre(T_SysCoop_Phase2Pre_input *input) {
+    SysCoop *arg0 = (SysCoop *)input;
 
     IzFile *p;
     DelObjC *q;
@@ -732,14 +732,14 @@ void SysCoop_Phase2Pre(T_fn_800CB060_input *input) {
         arg0->f34 = 5;
     case 5:
         if (fn_800081D0() == 0) {
-            k = fn_80007FC0() / 100;
-            b = fn_80007FC0() % 100;
+            k = SysGetStoryProgress() / 100;
+            b = SysGetStoryProgress() % 100;
             if (k == 1 && b == 1) k = 3;
             else k = 1;
         } else {
             k = 2;
         }
-        fn_8001FEC0(arg0->f50, (s32)fn_800BE548(((s32 *)arg0->f60), k), 0, 0);
+        AbkData_RebindResource(arg0->f50, (s32)GnuChunk_GetNth(((s32 *)arg0->f60), k), 0, 0);
         for (i = 0; i < 5; i++) {
             k = i * 2 + 5;
             if (arg0->f6C_a[i]) {
@@ -747,13 +747,13 @@ void SysCoop_Phase2Pre(T_fn_800CB060_input *input) {
             } else {
                 k = 0;
             }
-            fn_8001FEC0(arg0->f50, (s32)fn_800BE548(((s32 *)arg0->f60), k), i + 1, 0);
+            AbkData_RebindResource(arg0->f50, (s32)GnuChunk_GetNth(((s32 *)arg0->f60), k), i + 1, 0);
         }
         if (arg0->f60) {
             GnkBufferHeapFree(arg0->f60);
             arg0->f60 = 0;
         }
-        fn_800D8980(0x9C46, 0, 0);
+        SysSE_Play(0x9C46, 0, 0);
         arg0->f54 = SysDiamantePlayer_CreatePlayer((s32)arg0->f4C, 0);
         arg0->f54_m->v06(2);
         arg0->f54_m->v06(0xC8);
@@ -784,19 +784,19 @@ void SysCoop_Phase2Pre(T_fn_800CB060_input *input) {
         in = (IzFile *)arg0->f40;
         pad = in->f64;
         if (arg0->f40->f60 & 0x200020) {
-            fn_800D8980(0x9C45, 0, 0);
+            SysSE_Play(0x9C45, 0, 0);
             arg0->f34 = 9;
             break;
         }
         if ((arg0->f40->f60 & 0x100010) || (arg0->fC0 == 0 && arg0->fBC <= 0)) {
             arg0->fC0 = 1;
             if (arg0->f64 == 0) {
-                fn_800D8980(0x9C48, 0, 0);
+                SysSE_Play(0x9C48, 0, 0);
                 fn_800CB9A0(arg0, 1);
                 fn_800CBAC8(arg0);
                 arg0->f38 = 0;
             } else {
-                fn_800D8980(0x9C46, 0, 0);
+                SysSE_Play(0x9C46, 0, 0);
                 fn_800CC09C(arg0, 1);
                 fn_800CB8BC(arg0);
             }
@@ -873,7 +873,7 @@ void SysCoop_Phase3Pre(void) {
 
 }
 
-void fn_800CB8BC(Obj803ECCA0 *arg0) {
+void fn_800CB8BC(SysCoop *arg0) {
 u32 i;
 arg0->f54_m->v03(2,1);
 fn_8001B480(arg0->f54,2,1,1);
@@ -885,7 +885,7 @@ fn_8001B480(arg0->f54,i+0x15,1,arg0->f80[i]*2);
 }
 }
 
-void fn_800CB9A0(Obj803ECCA0 *arg0, s32 arg1) {
+void fn_800CB9A0(SysCoop *arg0, s32 arg1) {
     u32 i;
 
     fn_8001B480(arg0->f54, 2, 1, 2);
@@ -898,7 +898,7 @@ void fn_800CB9A0(Obj803ECCA0 *arg0, s32 arg1) {
     }
 }
 
-void fn_800CBA58(Obj803ECCA0 *arg0) {
+void fn_800CBA58(SysCoop *arg0) {
     u32 i;
 
     arg0->f54_m->v06(2);
@@ -907,7 +907,7 @@ void fn_800CBA58(Obj803ECCA0 *arg0) {
     }
 }
 
-void fn_800CBAC8(Obj803ECCA0 *arg0) {
+void fn_800CBAC8(SysCoop *arg0) {
     arg0->f54_m->v03(3, 1);
     arg0->f54_m->v03(0x12C, 1);
     arg0->f3C = 0;
@@ -933,7 +933,7 @@ void fn_800CBAC8(Obj803ECCA0 *arg0) {
     fn_8001B480(arg0->f54, 0x27, 1, arg0->fB8 * 2);
 }
 
-void fn_800CBD38(Obj803ECCA0 *arg0){
+void fn_800CBD38(SysCoop *arg0){
 arg0->f54_m->v03(arg0->f68*4+40,1);
 arg0->f54_m->v03(arg0->f68*4+41,1);
 arg0->f54_m->v03(arg0->f68*4+42,1);
@@ -974,7 +974,7 @@ return;
 }
 }
 
-void fn_800CC09C(Obj803ECCA0 *arg0, s32 arg1){
+void fn_800CC09C(SysCoop *arg0, s32 arg1){
 fn_8001B480(arg0->f54,3,1,2);
 if(arg1)fn_8001B480(arg0->f54,300,1,2);
 fn_8001B480(arg0->f54,30,1,arg0->f94*2+1);
@@ -1027,7 +1027,7 @@ return;
 }
 }
 
-void fn_800CC594(Obj803ECCA0 *arg0) {
+void fn_800CC594(SysCoop *arg0) {
     u32 i;
 
     arg0->f54_m->v06(3);
@@ -1039,13 +1039,13 @@ void fn_800CC594(Obj803ECCA0 *arg0) {
     }
 }
 
-void fn_800CC62C(Obj803ECCA0 *arg0) {
- void fn_800CBD38(Obj803ECCA0 *);
- Obj803ECCA0 *p =arg0; /* steps one slot (4 bytes) at a time: p->f6C is slot i */
+void fn_800CC62C(SysCoop *arg0) {
+ void fn_800CBD38(SysCoop *);
+ SysCoop *p =arg0; /* steps one slot (4 bytes) at a time: p->f6C is slot i */
  s32 found=0;
  s32 i;
  if((u32)arg0->f64==1){
- for(i=0;i<5;i++,p = (Obj803ECCA0 *)&p->f4){
+ for(i=0;i<5;i++,p = (SysCoop *)&p->f4){
  if(p->f6C!=0){found=1;break;}
  }
  if(found){
@@ -1060,8 +1060,8 @@ void fn_800CC62C(Obj803ECCA0 *arg0) {
  }
 }
 
-void fn_800CC724(Obj803ECCA0 *arg0) {
-    Obj803ECCA0 *p; /* steps one slot (4 bytes) at a time */
+void fn_800CC724(SysCoop *arg0) {
+    SysCoop *p; /* steps one slot (4 bytes) at a time */
     u32 i;
 
     p = arg0;
@@ -1070,13 +1070,13 @@ void fn_800CC724(Obj803ECCA0 *arg0) {
         if (p->f6C == 0) {
             fn_8001B480(arg0->f54, i + 0xB, 1, 3);
         }
-        p = (Obj803ECCA0 *)&p->f4;
+        p = (SysCoop *)&p->f4;
     }
 }
 
-void fn_800CC7B0(Obj803ECCA0 *arg0) {
+void fn_800CC7B0(SysCoop *arg0) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
-    Obj803ECCA0 *p; /* steps one slot (4 bytes) at a time */
+    SysCoop *p; /* steps one slot (4 bytes) at a time */
     u32 i;
 
     p = arg0;
@@ -1086,31 +1086,31 @@ void fn_800CC7B0(Obj803ECCA0 *arg0) {
         } else {
             fn_8001B480(arg0->f54, i + 0xB, 1, 2);
         }
-        p = (Obj803ECCA0 *)&p->f4;
+        p = (SysCoop *)&p->f4;
     }
 }
 
 void *SysTaskBase_ctor(void*,s32);
 
-s32 fn_800D62DC(void);
+s32 SysSaveLoadManager_IsBusy(void);
 
-s32 fn_800D62E8(void);
+s32 SysSaveLoadManager_GetResult(void);
 
 void SysSaveLoadManager_McSave(s32 arg0);
 
-u16 * fn_800D6420(void);
+u16 * SysSaveLoadManager_GetSuspendData(void);
 
 void fn_800D66FC(void);
 
-M2C_UNK fn_800D7EF0(void *arg0, void *arg1, f32 farg0);
+M2C_UNK SysTaskBase_DecWait(void *arg0, void *arg1, f32 farg0);
 
 M2C_UNK SysTaskBase_RunState(void *ptr);
 
-u32 fn_800D9CD8(u32 arg0);
+u32 SysPlayTimeHours(u32 arg0);
 
-u32 fn_800D9D00(u32 arg0);
+u32 SysPlayTimeMinutes(u32 arg0);
 
-s32 fn_800DA240(s32);
+s32 SysGameInfo_GetData(s32);
 
 /* .rodata 803B9C90-803B9CD8 */
 extern const Str803B9C90 lbl_803B9C90 = {

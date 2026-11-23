@@ -2,17 +2,17 @@
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800EE1B8_arg2 T_fn_800EE1B8_arg2;
-typedef struct T_fn_800EE2A0_arg2 T_fn_800EE2A0_arg2;
-#define T_fn_800EE1B8_arg2_MEMBERS \
+typedef struct T_LdPotPassword_Encrypt_arg2 T_LdPotPassword_Encrypt_arg2;
+typedef struct T_LdPotPassword_Decrypt_arg2 T_LdPotPassword_Decrypt_arg2;
+#define T_LdPotPassword_Encrypt_arg2_MEMBERS \
     u32 f0; \
     u32 f4;
-struct T_fn_800EE1B8_arg2 { T_fn_800EE1B8_arg2_MEMBERS };
-#define T_fn_800EE2A0_arg2_MEMBERS \
+struct T_LdPotPassword_Encrypt_arg2 { T_LdPotPassword_Encrypt_arg2_MEMBERS };
+#define T_LdPotPassword_Decrypt_arg2_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u32 f8;
-struct T_fn_800EE2A0_arg2 { T_fn_800EE2A0_arg2_MEMBERS };
+struct T_LdPotPassword_Decrypt_arg2 { T_LdPotPassword_Decrypt_arg2_MEMBERS };
 extern u8 *lbl_803F77F0[];
 extern const u32 lbl_803BBD18[];
 extern const u32 lbl_803BBD24[];
@@ -41,7 +41,7 @@ extern const u8 lbl_803BBF44[];
 extern const u8 lbl_803BBF6C[];
 extern const u8 lbl_803BBF94[];
 extern const u32 lbl_803BBFBC[];
-extern const M2C_UNK lbl_803BC040[];
+extern const M2C_UNK LdPotPasswordDigitCounts[];
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -57,14 +57,14 @@ extern Triple SysOption_State1_pmf;
 
 u8 GnuMovie_vtbl[];
 
-void fn_800ED184(u8 *arg0, s32 arg1, s32 arg2, u8 arg3);
+void LdPotPassword_ShiftBytesRight(u8 *arg0, s32 arg1, s32 arg2, u8 arg3);
 
-void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
+void LdPotPassword_BytesToLetters(u8 *src, s32 count, u8 *dst, s32 dstLen) {
 
 M2C_UNK IzMemSet(s32,u8,s32);
 s32 nib; s32 r2; s32 m2; s32 j2; s32 i; u8 k; u8 n; s32 r; s32 j; s32 c; u32 carryCount; u32 limit; s32 m; u8 q;
 if(count==0) return;
-n=lbl_803BC040[count]; IzMemSet((s32)dst,0,n); k=0;
+n=LdPotPasswordDigitCounts[count]; IzMemSet((s32)dst,0,n); k=0;
 for(i=count-1;i>=0;i--){
 u8 byte; u8 *p; s32 tt; p=lbl_803F77F0[k]; tt=src[i]; byte=tt|tt;
 for(r=0;r<(byte&15);r++) {
@@ -85,7 +85,7 @@ k++;
 }
 }
 
-s32 fn_800EDEF0(s32 arg0,u32 arg1,u8 *arg2) {
+s32 LdPotPassword_LettersToBytes(s32 arg0,u32 arg1,u8 *arg2) {
 s32 GnkNewArray(s32);
 M2C_UNK IzMemCopy(s32,s32,s32);
 M2C_UNK IzMemSet(s32,u8,s32);
@@ -133,30 +133,30 @@ GnkDeleteArray((s32)bits);
 return n;
 }
 
-s32 fn_800EE138(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
-    s32 fn_800EDEF0();
+s32 LdPotPassword_LettersToBytesPadded(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
+    s32 LdPotPassword_LettersToBytes();
     s32 temp_r3;
 
-    temp_r3 = fn_800EDEF0(arg0, arg1);
+    temp_r3 = LdPotPassword_LettersToBytes(arg0, arg1);
     if (temp_r3 == 0) {
         return 0;
     }
     if ((u32) temp_r3 < (u32) arg3) {
-        fn_800ED184(arg2, arg3, arg3 - temp_r3, 0);
+        LdPotPassword_ShiftBytesRight(arg2, arg3, arg3 - temp_r3, 0);
     }
     return 1;
 }
 
-s32 fn_800EE1A4();
+s32 LdPotPassword_GetDigitCount();
 
-s32 fn_800EE1A4(arg0)
+s32 LdPotPassword_GetDigitCount(arg0)
 s32 arg0;
 {
 
-    return lbl_803BC040[arg0];
+    return LdPotPasswordDigitCounts[arg0];
 }
 
-void fn_800EE1B8(u8 *arg0, u32 arg1, T_fn_800EE1B8_arg2 *arg2) {
+void LdPotPassword_Encrypt(u8 *arg0, u32 arg1, T_LdPotPassword_Encrypt_arg2 *arg2) {
     u32 i;
     u32 bit;
     u32 base;
@@ -189,9 +189,9 @@ void fn_800EE1B8(u8 *arg0, u32 arg1, T_fn_800EE1B8_arg2 *arg2) {
         }
     }
 }
-void fn_800EE2A0(u8 *arg0, u32 arg1, T_fn_800EE2A0_arg2 *arg2);
-void fn_800EE2A0(u8 *arg0, u32 arg1, T_fn_800EE2A0_arg2 *arg2);
-void fn_800EE2A0(u8 *arg0, u32 arg1, T_fn_800EE2A0_arg2 *arg2) {
+void LdPotPassword_Decrypt(u8 *arg0, u32 arg1, T_LdPotPassword_Decrypt_arg2 *arg2);
+void LdPotPassword_Decrypt(u8 *arg0, u32 arg1, T_LdPotPassword_Decrypt_arg2 *arg2);
+void LdPotPassword_Decrypt(u8 *arg0, u32 arg1, T_LdPotPassword_Decrypt_arg2 *arg2) {
     u32 i;
     u32 bit;
     u32 base;
@@ -294,7 +294,7 @@ const u32 lbl_803BBFBC[33] = {
     0x0000001D, 0x0000001F, 0x00000020, 0x00000021, 0x00000022, 0x00000023, 0x00000025, 0x00000026,
     0x00000027
 };
-const M2C_UNK lbl_803BC040[18] = {
+const M2C_UNK LdPotPasswordDigitCounts[18] = {
     0, 3, 5, 8, 10, 13, 15, 17,
     20, 22, 25, 27, 29, 32, 34, 37,
     39, 0

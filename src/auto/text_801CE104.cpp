@@ -1,9 +1,9 @@
 /* Functions from 0x801CE104 to 0x801CF340, a part of text_801CDD3C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj80407208.h"
-#include "cpp/Obj803DFE00.hpp"
-#include "cpp/Obj80406E20.hpp"
+#include "cls/AdvCameraCollision.h"
+#include "cpp/GnkTask.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -28,25 +28,25 @@ typedef struct S801CE254_next {
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_801CE104 { S_fn_80197728_801CE104_MEMBERS } S_fn_80197728_801CE104;
-/* S801CE254_next: pointer type inferred from use (tinf): fn_801CE254:next, fn_801CE254:p, fn_801CE2F8:current, fn_801CE2F8:obj, fn_801CE2F8:prev, fn_801CE2F8:src, fn_801CE4B4:p, fn_801CE4DC:p, AdvCameraCollision_AddInfo:temp_r3, AdvCameraCollision_Phase3Pre:item, AdvCameraCollision_Phase3Pre:node, fn_801C */
+/* S801CE254_next: pointer type inferred from use (tinf): AdvCameraCollision_Release:next, AdvCameraCollision_Release:p, AdvCameraCollision_UpdateInfos:current, AdvCameraCollision_UpdateInfos:obj, AdvCameraCollision_UpdateInfos:prev, AdvCameraCollision_UpdateInfos:src, AdvCameraCollision_FindInfo:p, AdvCameraCollision_FindInfoByPlane:p, AdvCameraCollision_AddInfo:temp_r3, AdvCameraCollision_Phase3Pre:item, AdvCameraCollision_Phase3Pre:node, fn_801C */
 #include "cls/GnuDebugConsole.h"
 typedef struct StrPool_803C4D3C { char s0[33]; char s21[16]; char s31[6]; char s37[4]; char s3B[4]; char s3F[10]; char s49[3]; char s4C[8]; } StrPool_803C4D3C;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj80406E20 Obj80406E20;
-typedef struct Obj80406E20 Obj80406E20;
-typedef struct T_fn_801CEF94_obj T_fn_801CEF94_obj;
-typedef struct T_fn_801CF128_selected T_fn_801CF128_selected;
-typedef struct T_fn_801CEF94_obj {
+typedef struct SlgUnit SlgUnit;
+typedef struct SlgUnit SlgUnit;
+typedef struct T_AdvCameraCollision_ProjectRect_obj T_AdvCameraCollision_ProjectRect_obj;
+typedef struct T_AdvCameraCollision_GetRate_selected T_AdvCameraCollision_GetRate_selected;
+typedef struct T_AdvCameraCollision_ProjectRect_obj {
     u8 p0[0x44];
     u8 f44[0x74];
-    struct T_fn_801CEF94_obj *fB8;
-} T_fn_801CEF94_obj;
-#define T_fn_801CF128_selected_MEMBERS \
+    struct T_AdvCameraCollision_ProjectRect_obj *fB8;
+} T_AdvCameraCollision_ProjectRect_obj;
+#define T_AdvCameraCollision_GetRate_selected_MEMBERS \
     u8 p0[0x14]; \
     f32 f14; \
     u8 p18[0xC]; \
     s32 f24;
-struct T_fn_801CF128_selected { T_fn_801CF128_selected_MEMBERS };
+struct T_AdvCameraCollision_GetRate_selected { T_AdvCameraCollision_GetRate_selected_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
@@ -91,10 +91,10 @@ M2C_UNK IzTask_Phase1Pre();
 
 void *MrsGetUnit(s32);
 
-void *fn_8007FA0C(void *,void *,s32);
+void *MrsScene_GetNextPlane(void *,void *,s32);
 
-s32 AdvCameraCollision_ParseHsl(Obj80407208 *,s32,s32,Pose801CE *);
-void *fn_8007F8AC(void *,s32);
+s32 AdvCameraCollision_ParseHsl(AdvCameraCollision *,s32,s32,Pose801CE *);
+void *MrsScene_FindPlane(void *,s32);
 s32 HyEnv_GetMatrix(s32);
 M2C_UNK IzMtx_Identity(s32);
 void IzMtx_CopyTranslate(void *,void *,void *);
@@ -119,14 +119,14 @@ void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 
 u64 IzHslNode_GetChild(s32, s32);
 
-f32 fn_801CE0E4(f32 farg0, f32 farg1);
+f32 SlgFMin(f32 farg0, f32 farg1);
 
-f32 fn_801CE0F4(f32 farg0, f32 farg1);
+f32 SlgFMax(f32 farg0, f32 farg1);
 
 extern void IzTask_Kill();
-void *AdvCameraCollision_dtor(Obj80407208 *arg0, s32 arg1);
-void AdvCameraCollision_Phase2Pre(Obj80407208 *arg0);
-void AdvCameraCollision_Phase3Pre(Obj80407208 *arg0);
+void *AdvCameraCollision_dtor(AdvCameraCollision *arg0, s32 arg1);
+void AdvCameraCollision_Phase2Pre(AdvCameraCollision *arg0);
+void AdvCameraCollision_Phase3Pre(AdvCameraCollision *arg0);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -141,23 +141,23 @@ void *AdvCameraCollision_vtbl[14] = {
     &IzTask_Slot30, &IzTask_Kill
 };  /* 0x80407208 size 0x38 */
 
-void *AdvCameraCollision_ctor(Obj80407208 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void *AdvCameraCollision_ctor(AdvCameraCollision *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     void *GnkTask_New(s32);
-    s32 fn_800A8C9C(s32, s32, s32);
-    void *fn_800ABAC8(void *, void *, s32, s32, s32);
+    s32 GnuChunk_Find(s32, s32, s32);
+    void *GnuChunkDecoder_ctor(void *, void *, s32, s32, s32);
     M2C_UNK IzMemCopy(s32, s32, s32);
-    void fn_801CE230(Obj80407208 *);
+    void AdvCameraCollision_Init(AdvCameraCollision *);
 
     void *p;
 
     GnkTask_ctor2(arg0, arg1);
     arg0->f10 = AdvCameraCollision_vtbl;
-    fn_801CE230(arg0);
-    arg2 = fn_800A8C9C(arg2, 0x4748534C, 0);
+    AdvCameraCollision_Init(arg0);
+    arg2 = GnuChunk_Find(arg2, 0x4748534C, 0);
     p = GnkTask_New(0x58);
     if (p != NULL) {
-        p = fn_800ABAC8(p, arg0, arg2, 0, 0);
+        p = GnuChunkDecoder_ctor(p, arg0, arg2, 0, 0);
     }
     arg0->f4C = p;
     IzMemCopy((s32)&arg0->f3C, arg3, 0x10);
@@ -166,14 +166,14 @@ void *AdvCameraCollision_ctor(Obj80407208 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-void *AdvCameraCollision_dtor(Obj80407208 *arg0, s32 arg1) {
+void *AdvCameraCollision_dtor(AdvCameraCollision *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void fn_801CE254(Obj80407208 *);
+    void AdvCameraCollision_Release(AdvCameraCollision *);
 
     if (arg0 != NULL) {
         arg0->f10 = AdvCameraCollision_vtbl;
-        fn_801CE254(arg0);
+        AdvCameraCollision_Release(arg0);
         GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -182,9 +182,9 @@ void *AdvCameraCollision_dtor(Obj80407208 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801CE230(Obj80407208 *arg0);
+void AdvCameraCollision_Init(AdvCameraCollision *arg0);
 
-void fn_801CE230(Obj80407208 *arg0) {
+void AdvCameraCollision_Init(AdvCameraCollision *arg0) {
 
     arg0->f34 = 0;
     arg0->f38 = 0;
@@ -195,7 +195,7 @@ void fn_801CE230(Obj80407208 *arg0) {
 }
 
 M2C_UNK GnkMainHeapFree(s32, s32);
-void fn_801CE254(Obj80407208 *arg0) {
+void AdvCameraCollision_Release(AdvCameraCollision *arg0) {
     S801CE254_next *p;
     S801CE254_next *next;
     Obj80406E20V *child;
@@ -219,24 +219,24 @@ void fn_801CE254(Obj80407208 *arg0) {
     arg0->f4 &= 0xFFFF0000;
 }
 
-M2C_UNK fn_801CE2F8(Obj80407208 *arg0) {
-void *fn_8007F9D4(void *,s32); void *fn_8007FA0C(void *,void *,s32);
-void *fn_801CE4B4(Obj80407208 *,u32);void *fn_801CE4DC(Obj80407208 *,s32);
+M2C_UNK AdvCameraCollision_UpdateInfos(AdvCameraCollision *arg0) {
+void *MrsScene_GetFirstPlane(void *,s32); void *MrsScene_GetNextPlane(void *,void *,s32);
+void *AdvCameraCollision_FindInfo(AdvCameraCollision *,u32);void *AdvCameraCollision_FindInfoByPlane(AdvCameraCollision *,s32);
 extern f32 lbl_8056F530;
 extern f32 lbl_8056F534;
 S801CE254_next *prev;
 void *mgr;
-Obj80406E20 *node;
+SlgUnit *node;
 S801CE254_next *obj;
 S801CE254_next *src;
 S801CE254_next *current;
 mgr=MrsGetUnit(0x105);
-node=(Obj80406E20 *)fn_8007F9D4(mgr,-1);
+node=(SlgUnit *)MrsScene_GetFirstPlane(mgr,-1);
 while(node){
-if(!fn_801CE4B4(arg0,node->fA0)){
+if(!AdvCameraCollision_FindInfo(arg0,node->fA0)){
 obj=(S801CE254_next *)GnkNew(0x15C); obj->f0=((s32)node->fA0);
 AdvCameraCollision_ParseHsl(arg0,node->f94,node->f98,(Pose801CE *)&obj->f14);
-src=(S801CE254_next *)fn_801CE4DC(arg0,node->f94);
+src=(S801CE254_next *)AdvCameraCollision_FindInfoByPlane(arg0,node->f94);
 if(src){
 obj->f4=src->f4;
 obj->f8=src->f8;
@@ -250,18 +250,18 @@ else{obj->fC=lbl_8056F534;obj->f154=0x40;}
 }
 obj->f158_1=arg0->f34; arg0->f34=obj;
 }
-node=(Obj80406E20 *)fn_8007FA0C(mgr,node,-1);
+node=(SlgUnit *)MrsScene_GetNextPlane(mgr,node,-1);
 }
 current=arg0->f34;prev=0;
 while(current){
-if(!fn_8007F8AC(mgr,current->f0)){
+if(!MrsScene_FindPlane(mgr,current->f0)){
 if(prev){prev->f158=current->f158;GnkDelete(current);current=prev->f158;}
 else{arg0->f34=current->f158;GnkDelete(current);current=arg0->f34;}
 }else{prev=current;current=current->f158;}
 }
 }
 
-void *fn_801CE4B4(Obj80407208 *arg0, u32 arg1) {
+void *AdvCameraCollision_FindInfo(AdvCameraCollision *arg0, u32 arg1) {
     S801CE254_next *p;
 
     p = arg0->f34;
@@ -274,17 +274,17 @@ void *fn_801CE4B4(Obj80407208 *arg0, u32 arg1) {
     return NULL;
 }
 
-void *fn_801CE4DC(Obj80407208 *arg0, s32 arg1) {
-    void *fn_8007F8AC(void *, s32);
+void *AdvCameraCollision_FindInfoByPlane(AdvCameraCollision *arg0, s32 arg1) {
+    void *MrsScene_FindPlane(void *, s32);
     void *MrsGetUnit(M2C_UNK);
     void *id;
     S801CE254_next *p;
-    Obj80406E20 *temp_r3;
+    SlgUnit *temp_r3;
 
     id = MrsGetUnit(0x105);
     p = arg0->f34;
     while (p != NULL) {
-        temp_r3 = (Obj80406E20 *)fn_8007F8AC(id, p->f0);
+        temp_r3 = (SlgUnit *)MrsScene_FindPlane(id, p->f0);
         if (temp_r3 != NULL && arg1 == temp_r3->f94) {
             return p;
         }
@@ -293,17 +293,17 @@ void *fn_801CE4DC(Obj80407208 *arg0, s32 arg1) {
     return NULL;
 }
 
-void AdvCameraCollision_AddInfo(Obj80407208 *arg0, u32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, s32 arg2) {
-    M2C_UNK fn_800179FC(void *, const char *, ...);
-    M2C_UNK fn_801CE2F8(Obj80407208 *);
-    void *fn_801CE4B4(Obj80407208 *, u32);
+void AdvCameraCollision_AddInfo(AdvCameraCollision *arg0, u32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, s32 arg2) {
+    M2C_UNK GnkTagErrorf(void *, const char *, ...);
+    M2C_UNK AdvCameraCollision_UpdateInfos(AdvCameraCollision *);
+    void *AdvCameraCollision_FindInfo(AdvCameraCollision *, u32);
     extern const StrPool_803C4D3C lbl_803C4D3C;
     S801CE254_next *temp_r3;
 
-    fn_801CE2F8(arg0);
-    temp_r3 = (S801CE254_next *)fn_801CE4B4(arg0, arg1);
+    AdvCameraCollision_UpdateInfos(arg0);
+    temp_r3 = (S801CE254_next *)AdvCameraCollision_FindInfo(arg0, arg1);
     if (temp_r3 == NULL) {
-        fn_800179FC(arg0, lbl_803C4D3C.s0, arg1);
+        GnkTagErrorf(arg0, lbl_803C4D3C.s0, arg1);
     } else {
         temp_r3->f4 = farg0;
         temp_r3->f8 = farg1;
@@ -313,7 +313,7 @@ void AdvCameraCollision_AddInfo(Obj80407208 *arg0, u32 arg1, f32 farg0, f32 farg
     }
 }
 
-s32 AdvCameraCollision_ParseHsl(Obj80407208 *arg0, s32 arg1, s32 arg2, Pose801CE *arg3) {
+s32 AdvCameraCollision_ParseHsl(AdvCameraCollision *arg0, s32 arg1, s32 arg2, Pose801CE *arg3) {
     void *IzHslElement_GetChildNamed(void *, s32, s32);
     s32 IzHslElement_CountChildrenNamed(void *, s32);
     void *IzHslElement_GetChild(void *, s32);
@@ -434,8 +434,8 @@ s32 AdvCameraCollision_ParseHsl(Obj80407208 *arg0, s32 arg1, s32 arg2, Pose801CE
     return 0;
 }
 
-f32 fn_801CEB3C(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
-f32 fn_801CE0E4(f32,f32); f32 fn_801CE0F4(f32,f32);
+f32 AdvCameraCollision_CalcOverlapArea(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
+f32 SlgFMin(f32,f32); f32 SlgFMax(f32,f32);
 f32 rect[4];
 f32 area=(arg1[2]-arg1[0])*(arg1[3]-arg1[1]);
 f32 *p;
@@ -445,25 +445,25 @@ if(!arg4) area=-area;
 inverse=!arg4;
 p=arg2;
 for(i=0;i<arg3;p+=4,i++) {
-rect[0]=fn_801CE0F4(arg1[0],p[0]);
-rect[1]=fn_801CE0F4(arg1[1],p[1]);
-rect[2]=fn_801CE0E4(arg1[2],p[2]);
-rect[3]=fn_801CE0E4(arg1[3],p[3]);
+rect[0]=SlgFMax(arg1[0],p[0]);
+rect[1]=SlgFMax(arg1[1],p[1]);
+rect[2]=SlgFMin(arg1[2],p[2]);
+rect[3]=SlgFMin(arg1[3],p[3]);
 if(rect[0]<rect[2] && rect[1]<rect[3])
-area+=fn_801CEB3C(arg0,rect,arg2+(i+1)*4,arg3-i-1,inverse);
+area+=AdvCameraCollision_CalcOverlapArea(arg0,rect,arg2+(i+1)*4,arg3-i-1,inverse);
 }
 return area;
 }
 
-s32 fn_800AC080(void);
+s32 GnuChunkDecoder_GetSize(void);
 s32 GnkMainHeapAlloc(s32, s32);
-s32 fn_800AC05C(void *);
+s32 GnuChunkDecoder_GetBuffer(void *);
 
 M2C_UNK IzHslNode_Init(void *);
 M2C_UNK IzHsl_Setup(void *, s32);
 
-void AdvCameraCollision_Phase2Pre(Obj80407208 *arg0) {
-    extern T_lbl_8043B210 lbl_8043B210;
+void AdvCameraCollision_Phase2Pre(AdvCameraCollision *arg0) {
+    extern T_lbl_8043B210 gGnkSequenceParam;
 
     u8 sp8[8];
     s32 size;
@@ -476,9 +476,9 @@ void AdvCameraCollision_Phase2Pre(Obj80407208 *arg0) {
         if (self->f4 & 0x80000000) {
             return;
         }
-        size = fn_800AC080();
+        size = GnuChunkDecoder_GetSize();
         arg0->f38 = GnkMainHeapAlloc(size, 0);
-        IzMemCopy(arg0->f38, fn_800AC05C(arg0->f4C), size);
+        IzMemCopy(arg0->f38, GnuChunkDecoder_GetBuffer(arg0->f4C), size);
         IzHslNode_Init(sp8);
         IzHsl_Setup(sp8, arg0->f38);
         obj = ((Obj803DFE00V *)arg0->f4C);
@@ -489,25 +489,25 @@ void AdvCameraCollision_Phase2Pre(Obj80407208 *arg0) {
         arg0->f4 = (arg0->f4 & 0x7FFFFFFF) | 0x20000000;
     }
     if (arg0->f4 & 0x8000) {
-        step = lbl_8043B210.f0 * lbl_8043B210.f44;
+        step = gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
         arg0->f50 += step;
         while (arg0->f50 > 60.0f) {
             arg0->f50 -= 60.0f;
         }
-        fn_801CE2F8(arg0);
+        AdvCameraCollision_UpdateInfos(arg0);
     }
 }
 
-void AdvCameraCollision_Phase3Pre(Obj80407208 *arg0) {
-M2C_UNK fn_800AED0C(void *,s32,s32,s32,s32);
-M2C_UNK fn_800AEDE4(void *,s32);
-void fn_801CEF94(Obj80407208 *,f32 *,const f32 *,s32);
-f32 AdvCameraCollision_GetRate(Obj80407208 *,u32,s32);
+void AdvCameraCollision_Phase3Pre(AdvCameraCollision *arg0) {
+M2C_UNK GnuEnvChange_ctor(void *,s32,s32,s32,s32);
+M2C_UNK GnuEnvChange_dtor(void *,s32);
+void AdvCameraCollision_ProjectRect(AdvCameraCollision *,f32 *,const f32 *,s32);
+f32 AdvCameraCollision_GetRate(AdvCameraCollision *,u32,s32);
 f32 IzFAbs(f32);
 M2C_UNK HyDbgPrint_Push(void);
 M2C_UNK HyDbgPrint_SetSize(s32);
 M2C_UNK HyDbgPrint_Pop(void);
-void fn_80362410(void *,s32,s32);
+void HyDrawColorPoly(void *,s32,s32);
 M2C_UNK IzDbgPrint(const char *,...);
 
 extern const u32 lbl_803C4D00[];
@@ -525,7 +525,7 @@ u32 color;
 f32 value,offset,z;
 f32 x0,y0,y1,x1;
 if(arg0->f4&0x8000) {
-fn_800AED0C(state,3,0xFFFA,1,1);
+GnuEnvChange_ctor(state,3,0xFFFA,1,1);
 alpha=(s32)(192.0f*IzFAbs((30.0f-arg0->f50)/30.0f))<<24;
 node=arg0->f34;
 z=0.0f;
@@ -533,7 +533,7 @@ while(node) {
 item=node; bounds=&node->f14; colors=lbl_803C4D00; i=0;
 do {
 if(item->f24) {
-fn_801CEF94(arg0,rect,bounds,node->f0);
+AdvCameraCollision_ProjectRect(arg0,rect,bounds,node->f0);
 color=*colors;
 if((u32)node->f0==(u32)arg0->f54 && i==arg0->f58) color=(color&0xFFFFFF)|alpha;
 y0=rect[1]; x0=rect[0]; y1=rect[3]; x1=rect[2];
@@ -541,7 +541,7 @@ quad.v[0].x=x0; quad.v[0].y=y0; quad.v[0].z=z; quad.v[0].color=color;
 quad.v[1].x=x0; quad.v[1].y=y1; quad.v[1].z=z; quad.v[1].color=color;
 quad.v[2].x=x1; quad.v[2].y=y0; quad.v[2].z=z; quad.v[2].color=color;
 quad.v[3].x=x1; quad.v[3].y=y1; quad.v[3].z=z; quad.v[3].color=color;
-fn_80362410(&quad,4,1);
+HyDrawColorPoly(&quad,4,1);
 value=AdvCameraCollision_GetRate(arg0,(u32)node->f0,i);
 HyDbgPrint_Push(); HyDbgPrint_SetSize(12);
 IzDbgPrint(lbl_803C4D3C.s4C,5.0f+rect[0],5.0f+rect[1],i,(s32)value);
@@ -551,14 +551,14 @@ i++; item=(S801CE254_next *)&item->f14; bounds+=5; colors++;
 }while(i<16);
 node=node->f158;
 }
-fn_800AEDE4(state,-1);
+GnuEnvChange_dtor(state,-1);
 }
 }
 
-void fn_801CEF94(Obj80407208 *arg0, f32 *arg1, const f32 *arg2, s32 arg3) {
+void AdvCameraCollision_ProjectRect(AdvCameraCollision *arg0, f32 *arg1, const f32 *arg2, s32 arg3) {
 f32 w,z,x0,y0,x1,y1;
 f32 mat[12]; Vec4Copy points[2]; Vec4Copy trans,scale;
-T_fn_801CEF94_obj *obj =(T_fn_801CEF94_obj *)fn_8007F8AC(MrsGetUnit(0x105),arg3);
+T_AdvCameraCollision_ProjectRect_obj *obj =(T_AdvCameraCollision_ProjectRect_obj *)MrsScene_FindPlane(MrsGetUnit(0x105),arg3);
 if(obj){
 IzMtx_Identity(HyEnv_GetMatrix(gHyCurrentEnv));IzMtx_Identity((s32)mat);
 Vec4Copy_Init(&trans,arg0->f3C,arg0->f40,0.0f);
@@ -576,7 +576,7 @@ arg1[0]=points[0].x;arg1[1]=points[0].y;arg1[2]=points[1].x;arg1[3]=points[1].y;
 }
 }
 
-f32 AdvCameraCollision_GetRate(Obj80407208 *arg0,u32 arg1,s32 arg2){
+f32 AdvCameraCollision_GetRate(AdvCameraCollision *arg0,u32 arg1,s32 arg2){
 
 f32 others[16][4];
 f32 rect[4];
@@ -587,18 +587,18 @@ S801CE254_next *found;
 s32 count;
 S801CE254_next *node;
 s32 i;
-T_fn_801CF128_selected *selected;
+T_AdvCameraCollision_GetRate_selected *selected;
 f32 area;
-fn_801CE2F8(arg0);
+AdvCameraCollision_UpdateInfos(arg0);
 found=arg0->f34;
 while(found){
 if((u32)found->f0==arg1)break;
 found=found->f158;
 }
 if(!found)return 0.0f;
-selected=(T_fn_801CF128_selected *)((u8*)found+arg2*0x14);
+selected=(T_AdvCameraCollision_GetRate_selected *)((u8*)found+arg2*0x14);
 if(!selected->f24)return 0.0f;
-fn_801CEF94(arg0,rect,&selected->f14,found->f0);
+AdvCameraCollision_ProjectRect(arg0,rect,&selected->f14,found->f0);
 node=arg0->f34;
 out=others[0];
 count=0;
@@ -608,7 +608,7 @@ entry=node;
 bounds=&node->f14;
 for(i=0;i<16;i++){
 if(entry->f24){
-fn_801CEF94(arg0,out,bounds,node->f0);
+AdvCameraCollision_ProjectRect(arg0,out,bounds,node->f0);
 out+=4;
 count++;
 }
@@ -627,7 +627,7 @@ if(rect[0]<=arg0->f3C)rect[0]=arg0->f3C;
 if(rect[2]>=arg0->f44)rect[2]=arg0->f44;
 if(rect[1]<=arg0->f40)rect[1]=arg0->f40;
 if(rect[3]>=arg0->f48)rect[3]=arg0->f48;
-return 100.0f*(fn_801CEB3C((s32)arg0,rect,others[0],count,1)/area);
+return 100.0f*(AdvCameraCollision_CalcOverlapArea((s32)arg0,rect,others[0],count,1)/area);
 }
 
 extern const u32 lbl_803C4D00[15] = { 0x40FF0000, 0x400000FF, 0x40FF00FF, 0x4000FF00, 0x40FFFF00, 0x4000FFFF, 0x40770000, 0x40000077, 0x40770077, 0x40007700, 0x40777700, 0x40007777, 0x40FFFFFF, 0x40777777, 0x40000000 };

@@ -1,9 +1,9 @@
 /* Functions from 0x80016094 to 0x80016F70: one original file. Its first functions (GnkRootTask_RequestChange calls GnkAssistPermanence_RequestChange; the others are the accessors of this file's .sdata/.sbss) were the end of text_800147A0.c, the rest was cut from text_800147A0.c where an original source file begins. */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/S80015350.h"
 #include "cls/IzPadClient.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -12,9 +12,9 @@ typedef struct Vfn_80016904_0 { u8 p0[0x8]; s32 *f8; } Vfn_80016904_0;
 /* S80016094: first parameter of GnkRootTask_RequestChange */
 typedef struct S80016094 {
     u8 p0[0x44];
-    struct Obj803DFD90 *f44;
+    struct GnkAssistPermanence *f44;
 } S80016094;
-/* Obj803DFCF0: vtable GnkPermanence_vtbl (auto/text_800147A0.c); ctor/dtor GnkPermanence_ctor, GnkPermanence_dtor; base Obj803DFE00; merged: S80015954 */
+/* GnkPermanence: vtable GnkPermanence_vtbl (auto/text_800147A0.c); ctor/dtor GnkPermanence_ctor, GnkPermanence_dtor; base GnkTask; merged: S80015954 */
 #define Obj803DFCF0_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -30,17 +30,17 @@ typedef struct S80016094 {
     u32 f5C; \
     s32 f60; \
     s32 f64;
-typedef struct Obj803DFCF0 { Obj803DFCF0_MEMBERS } Obj803DFCF0;
+typedef struct GnkPermanence { Obj803DFCF0_MEMBERS } GnkPermanence;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80016A00_pad T_fn_80016A00_pad;
-/* Entry800160D8: a 0x1C-byte entry of the table at Obj803DFD90.f3C (id, kind, constructor, sub-id) */
+/* Entry800160D8: a 0x1C-byte entry of the table at GnkAssistPermanence.f3C (id, kind, constructor, sub-id) */
 typedef struct Entry800160D8 { s32 f0; s32 f4; union { s32 f8; u8 *(*f8_fn)(void *); }; u8 pC[0x8]; s32 f14; s32 f18; } Entry800160D8;
 /* Str803B7400: this unit's string pool */
 typedef struct Str803B7400 {
     char f0[0xA]; char fA[0xA]; char f14[0xC]; char f20[0xC]; char f2C[0x19]; char f45[0x8]; char f4D[0x3];
     char f50[0x2]; char f52[0x2]; char f54[0x10]; char f64[0x2]; char f66[0x8]; char f6E[0x26]; char f94[0x24];
 } Str803B7400;
-typedef struct Obj803DFD90 {
+typedef struct GnkAssistPermanence {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -73,7 +73,7 @@ typedef struct Obj803DFD90 {
     s32 f78;
     s32 f7C;
     s32 f80;
-} Obj803DFD90;
+} GnkAssistPermanence;
 #define T_fn_80016A00_pad_MEMBERS \
     u8 p0[0x50]; \
     u64 f50; \
@@ -93,8 +93,8 @@ void *memset(void *, int, unsigned long);
 /* .data object folded from auto_data/data_803DFBE8.c (defined after its users) */
 
 void GnkRootTask_RequestChange(S80016094 *arg0) {
-    void GnkAssistPermanence_RequestChange(Obj803DFD90 *);
-    Obj803DFD90 *temp;
+    void GnkAssistPermanence_RequestChange(GnkAssistPermanence *);
+    GnkAssistPermanence *temp;
 
     temp = arg0->f44;
     if (temp == NULL) {
@@ -104,28 +104,28 @@ void GnkRootTask_RequestChange(S80016094 *arg0) {
 }
 
 void GnkSetNextSequence(s32 arg0) {
-    extern s32 lbl_8056EC68;
-    lbl_8056EC68 = arg0;
+    extern s32 gGnkNextSequenceId;
+    gGnkNextSequenceId = arg0;
 }
 
 s32 GnkGetNextSequence(void) {
-    extern s32 lbl_8056EC68;
-    return lbl_8056EC68;
+    extern s32 gGnkNextSequenceId;
+    return gGnkNextSequenceId;
 }
 
-void fn_800160B8(s32 arg0) {
-    extern s32 lbl_8056EC6C;
-    lbl_8056EC6C = arg0;
+void GnkSetPrevSequenceId(s32 arg0) {
+    extern s32 gGnkPrevSequenceId;
+    gGnkPrevSequenceId = arg0;
 }
 
-s32 fn_800160C0(void) {
-    extern s32 lbl_8056EC6C;
-    return lbl_8056EC6C;
+s32 GnkGetPrevSequenceId(void) {
+    extern s32 gGnkPrevSequenceId;
+    return gGnkPrevSequenceId;
 }
 
-s32 fn_800160C8(void) {
-    extern s32 lbl_8056EC70;
-    return lbl_8056EC70;
+s32 GnkGetSequenceId(void) {
+    extern s32 gGnkSequenceId;
+    return gGnkSequenceId;
 }
 
 void fn_800160D0(s32 arg0) {
@@ -133,7 +133,7 @@ void fn_800160D0(s32 arg0) {
     lbl_8056FD34 = arg0;
 }
 
-void GnkAssistPermanence_RequestChange(Obj803DFD90 *arg0);
+void GnkAssistPermanence_RequestChange(GnkAssistPermanence *arg0);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -145,12 +145,12 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 /* .sdata / .sbss / .rodata of this file before the ones of text_800160D8's part */
-s32 lbl_8056EC68 = -1;
-s32 lbl_8056EC6C = -1;
-s32 lbl_8056EC70 = -1;
+s32 gGnkNextSequenceId = -1;
+s32 gGnkPrevSequenceId = -1;
+s32 gGnkSequenceId = -1;
 extern const char lbl_803B73C8[];
 s32 lbl_8056EC74 = (s32)lbl_803B73C8;
-s32 lbl_8056FD30 = 0;  /* first .sbss object of this file */
+s32 gGnkReinitRequest = 0;  /* first .sbss object of this file */
 s32 lbl_8056FD34 = 0;
 extern const char lbl_803B73C8[50] = "-------------------------------------------------";
 
@@ -161,7 +161,7 @@ extern const char lbl_803B73C8[50] = "------------------------------------------
     u8 p0[0x48]; \
     s32 f48;
 typedef struct S800169EC { S800169EC_MEMBERS } S800169EC;
-/* Obj803DFD90: vtable GnkAssistPermanence_vtbl (auto/text_800160D8.c); ctor/dtor GnkAssistPermanence_ctor, GnkAssistPermanence_dtor; alloc size 0x68/0x84; base Obj803DFE00 */
+/* GnkAssistPermanence: vtable GnkAssistPermanence_vtbl (auto/text_800160D8.c); ctor/dtor GnkAssistPermanence_ctor, GnkAssistPermanence_dtor; alloc size 0x68/0x84; base GnkTask */
 extern void IzTask_Kill();
 extern void IzTask_Phase1Pre();
 extern void IzTask_Phase1Post();
@@ -181,7 +181,7 @@ s32 GnkGetMainHeap(void);
 s32 GnkGetBufferHeap(void);
 s32 GnkNew(s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
@@ -192,19 +192,19 @@ s32 fn_8000D5A4(void);
 
 s32 fn_8000D5AC(void);
 
-f32 fn_8000D5EC(void);
+f32 GnkGetDefaultFrameRate(void);
 
 M2C_UNK GnkPrintf(const void *arg0, ...);
 
-s32 fn_8000F1B8(void);
+s32 GnkIsDebugMode(void);
 
 void * GnkGetLanguageName(void);
 
 void * GnkGetTvFormatName(void);
 
-s32 fn_8000FC10(void);
+s32 GnkEnvGetCount(void);
 
-void fn_8000FC58(s32 arg0, s32 arg1);
+void GnkEnvSetEnable(s32 arg0, s32 arg1);
 
 void GnkFileChangeDisk(u32 arg0);
 
@@ -228,13 +228,13 @@ s32 GnkPermanence_SetTable(void *arg0, s32 arg1, s32 *arg2);
 
 s32 GnkPermanence_GetState(void *arg0);
 
-void *GnkAssistPermanence_ctor(Obj803DFD90 *arg0, s32 arg1, s32 arg2) {
+void *GnkAssistPermanence_ctor(GnkAssistPermanence *arg0, s32 arg1, s32 arg2) {
  M2C_UNK GnkTask_ctor2(void*);
  void *GnkLeakChecker_ctor(void*);
  
  extern const Str803B7400 lbl_803B7400;
- extern s32 lbl_8056EC70;
- extern s32 lbl_8056FD30;
+ extern s32 gGnkSequenceId;
+ extern s32 gGnkReinitRequest;
  s32 p;
  GnkTask_ctor2(arg0);
  arg0->f10=GnkAssistPermanence_vtbl;
@@ -251,7 +251,7 @@ void *GnkAssistPermanence_ctor(Obj803DFD90 *arg0, s32 arg1, s32 arg2) {
  arg0->f5C=0;
  arg0->f60=0;
  arg0->f64=0;
- arg0->f68=fn_8000D5EC();
+ arg0->f68=GnkGetDefaultFrameRate();
  arg0->f6C=0;
  arg0->f70=0;
  arg0->f74=0;
@@ -267,16 +267,16 @@ void *GnkAssistPermanence_ctor(Obj803DFD90 *arg0, s32 arg1, s32 arg2) {
  GnkLeakChecker_AddHeap(arg0->f80,GnkGetEffectHeap(),(s32)lbl_803B7400.f14);
  GnkLeakChecker_AddHeap(arg0->f80,GnkGetBufferHeap(),(s32)lbl_803B7400.f20);
  }
- lbl_8056EC70=-1;
- lbl_8056FD30=0;
- if(fn_8000F1B8()) arg0->f48=0;
+ gGnkSequenceId=-1;
+ gGnkReinitRequest=0;
+ if(GnkIsDebugMode()) arg0->f48=0;
  else arg0->f48=1;
  arg0->f0=0x4B4E4753;
  arg0->f34=1;
  return arg0;
 }
 
-void *GnkAssistPermanence_dtor(Obj803DFD90 *arg0, s32 arg1) {
+void *GnkAssistPermanence_dtor(GnkAssistPermanence *arg0, s32 arg1) {
     M2C_UNK GnkLeakChecker_dtor(s32, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
@@ -298,7 +298,7 @@ void *GnkAssistPermanence_dtor(Obj803DFD90 *arg0, s32 arg1) {
     return arg0;
 }
 
-Entry800160D8 *fn_800162C8(Obj803DFD90 *arg0) {
+Entry800160D8 *GnkAssistPermanence_FindSequence(GnkAssistPermanence *arg0) {
     Entry800160D8 *p;
     Entry800160D8 *found;
 
@@ -314,7 +314,7 @@ Entry800160D8 *fn_800162C8(Obj803DFD90 *arg0) {
     return found;
 }
 
-void fn_80016300(Obj803DFD90 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+void GnkAssistPermanence_GetSequencePos(GnkAssistPermanence *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     Entry800160D8 *p;
     s32 i;
     s32 found;
@@ -345,7 +345,7 @@ void fn_80016300(Obj803DFD90 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     }
 }
 
-Entry800160D8 *GnkAssistPermanence_GetPageEntry(Obj803DFD90 *arg0, s32 arg1) {
+Entry800160D8 *GnkAssistPermanence_GetPageEntry(GnkAssistPermanence *arg0, s32 arg1) {
     Entry800160D8 *temp_r5;
     u32 temp_r4;
 
@@ -357,7 +357,7 @@ Entry800160D8 *GnkAssistPermanence_GetPageEntry(Obj803DFD90 *arg0, s32 arg1) {
     return 0;
 }
 
-void GnkAssistPermanence_DrawPage(Obj803DFD90 *arg0, s32 arg1) {
+void GnkAssistPermanence_DrawPage(GnkAssistPermanence *arg0, s32 arg1) {
 M2C_UNK HyDbgPrint_Push();
 M2C_UNK HyDbgPrint_SetSize(s32);
 M2C_UNK HyDbgPrint_Pop();
@@ -382,7 +382,7 @@ HyDbgPrint_Pop();
 }
 }
 
-s32 GnkAssistPermanence_GetPageCount(Obj803DFD90 *arg0) {
+s32 GnkAssistPermanence_GetPageCount(GnkAssistPermanence *arg0) {
     u32 temp_r5;
     u32 temp_r3;
 
@@ -397,8 +397,8 @@ s32 GnkAssistPermanence_GetPageCount(Obj803DFD90 *arg0) {
     return -1;
 }
 
-void GnkAssistPermanence_NextPage(Obj803DFD90 *arg0) {
-    s32 GnkAssistPermanence_GetPageCount(Obj803DFD90 *);
+void GnkAssistPermanence_NextPage(GnkAssistPermanence *arg0) {
+    s32 GnkAssistPermanence_GetPageCount(GnkAssistPermanence *);
     s32 temp_r3;
 
     if (arg0->f3C != 0) {
@@ -411,8 +411,8 @@ void GnkAssistPermanence_NextPage(Obj803DFD90 *arg0) {
     }
 }
 
-void GnkAssistPermanence_PrevPage(Obj803DFD90 *arg0) {
-    s32 GnkAssistPermanence_GetPageCount(Obj803DFD90 *);
+void GnkAssistPermanence_PrevPage(GnkAssistPermanence *arg0) {
+    s32 GnkAssistPermanence_GetPageCount(GnkAssistPermanence *);
     s32 temp_r4;
 
     if ((s32) arg0->f3C != 0) {
@@ -425,7 +425,7 @@ void GnkAssistPermanence_PrevPage(Obj803DFD90 *arg0) {
     }
 }
 
-s32 GnkAssistPermanence_GetSelectedId(Obj803DFD90 *arg0) {
+s32 GnkAssistPermanence_GetSelectedId(GnkAssistPermanence *arg0) {
     Entry800160D8 *temp_r5;
     s32 temp_r4;
 
@@ -441,7 +441,7 @@ s32 GnkAssistPermanence_GetSelectedId(Obj803DFD90 *arg0) {
 
 M2C_UNK HyDbgPrint_Push();
 M2C_UNK HyDbgPrint_SetSize(s32);
-void GnkAssistPermanence_DrawInfo(Obj803DFD90 *arg0) {
+void GnkAssistPermanence_DrawInfo(GnkAssistPermanence *arg0) {
 extern void *gGnkPads[4];
 extern const Str803B7400 lbl_803B7400;
 extern s32 lbl_8056EC74;
@@ -490,25 +490,25 @@ IzDbgPrint(552.0f,360.0f,lbl_803B7400.f66,arg0->f70,n-1);
 HyDbgPrint_Pop();
 }
 
-s32 fn_80016904(Obj803DFD90 *arg0) {
-    extern s32 lbl_8056EC68;
-    extern s32 lbl_8056EC70;
+s32 GnkAssistPermanence_StartSequence(GnkAssistPermanence *arg0) {
+    extern s32 gGnkNextSequenceId;
+    extern s32 gGnkSequenceId;
     Vfn_80016904_0 *GnkGetSystemParam(void);
     s32 *p;
 
     if (arg0->f34 != 0 && arg0->f38 == 0) {
-        if (lbl_8056EC68 == -1) {
+        if (gGnkNextSequenceId == -1) {
             arg0->f50 = 2;
             arg0->f54 = 1;
         } else {
             p = GnkGetSystemParam()->f8;
             arg0->f3C = (s32)p;
-            lbl_8056EC70 = arg0->f44 = lbl_8056EC68;
+            gGnkSequenceId = arg0->f44 = gGnkNextSequenceId;
             while (*p != -1) {
                 p += 7;
                 arg0->f40++;
             }
-            fn_80016300(arg0, arg0->f44, &arg0->f70, &arg0->f74);
+            GnkAssistPermanence_GetSequencePos(arg0, arg0->f44, &arg0->f70, &arg0->f74);
             arg0->f38 = 1;
             arg0->f50 = 1;
             return 1;
@@ -517,7 +517,7 @@ s32 fn_80016904(Obj803DFD90 *arg0) {
     return 0;
 }
 
-void GnkAssistPermanence_RequestChange(Obj803DFD90 *arg0) {
+void GnkAssistPermanence_RequestChange(GnkAssistPermanence *arg0) {
     if (((s32) arg0->f34 != 0) && ((s32) arg0->f38 != 0)) {
         arg0->f60 = 1;
     }
@@ -530,27 +530,27 @@ s32 fn_800169EC(S800169EC *arg0) {
 extern s32 lbl_8056FD38;
 void GnkAssistPermanence_Phase2Pre(void *arg0) {
     extern void *gGnkPads[4];
-    extern s32 lbl_8056EC70;
-    extern s32 lbl_8056EC68;
-    extern s32 lbl_8056FD30;
+    extern s32 gGnkSequenceId;
+    extern s32 gGnkNextSequenceId;
+    extern s32 gGnkReinitRequest;
     static s32 lbl_8056FD38;
     extern const Str803B7400 lbl_803B7400;
-    void fn_8001743C(void);
+    void GnkSequenceLockHold(void);
     void *GnkTask_New(s32);
-    void fn_800173EC(void);
-    s32 fn_80017434(void);
-    s32 fn_8001745C(void);
-    void fn_800173D4(void);
-    s32 fn_8001952C(void);
-    s32 fn_8001A008(void);
-    s32 fn_800E22B8(void);
+    void GnkSequenceUnlock(void);
+    s32 GnkIsSequenceUnlocked(void);
+    s32 GnkIsSequenceLockHeld(void);
+    void GnkRequestSequenceEnd(void);
+    s32 GnkHbmGetState(void);
+    s32 WdcGetError(void);
+    s32 SysNowLoading_GetState(void);
     s32 HyObjManager_GetObjectCountSystem(void);
     void *IzTask_Find(void *, u32, void *);
     T_fn_80016A00_pad *pad;
-    Obj803DFCF0 *found;
+    GnkPermanence *found;
     Entry800160D8 *ent;
     void *r;
-    s32 id; Obj803DFD90 *obj = (Obj803DFD90 *)arg0;
+    s32 id; GnkAssistPermanence *obj = (GnkAssistPermanence *)arg0;
 
     if (obj->f34 == 0 && obj->f38 == 0) {
         return;
@@ -572,7 +572,7 @@ void GnkAssistPermanence_Phase2Pre(void *arg0) {
                 if (sel != -1) {
                     obj->f44 = sel;
                     GnkSetNextSequence(sel);
-                    lbl_8056EC70 = sel;
+                    gGnkSequenceId = sel;
                     obj->f48 = 1;
                 }
             }
@@ -586,26 +586,26 @@ void GnkAssistPermanence_Phase2Pre(void *arg0) {
     case 1:
         obj->f48 = 2;
         if (lbl_8056FD38 >= 2) {
-            lbl_8056FD30 = 1;
+            gGnkReinitRequest = 1;
         } else {
-            lbl_8056FD30 = 0;
+            gGnkReinitRequest = 0;
         }
         if (lbl_8056FD38 < 3) {
             lbl_8056FD38++;
         }
         break;
     case 2:
-        if (lbl_8056FD30 != 0) break;
-        if (fn_8001952C() == 0) break;
-        if (fn_800E22B8() < 5) break;
-        if (fn_8001A008() == 0) break;
+        if (gGnkReinitRequest != 0) break;
+        if (GnkHbmGetState() == 0) break;
+        if (SysNowLoading_GetState() < 5) break;
+        if (WdcGetError() == 0) break;
         obj->f48 = 3;
         if (fn_8000D5AC()) {
             GnkLeakChecker_Snapshot(obj->f80);
         }
         break;
     case 3:
-        ent = ((Entry800160D8 *(*)(void *, s32))fn_800162C8)(arg0, obj->f44);
+        ent = ((Entry800160D8 *(*)(void *, s32))GnkAssistPermanence_FindSequence)(arg0, obj->f44);
         if (ent == NULL) {
             obj->f50 = 2;
             obj->f54 = 1;
@@ -626,7 +626,7 @@ void GnkAssistPermanence_Phase2Pre(void *arg0) {
             obj->f48 = 5;
             break;
         }
-        fn_8001743C();
+        GnkSequenceLockHold();
         r = GnkTask_New(0x68);
         if (r != NULL) {
             r = ((void *(*)(void *, void *))GnkPermanence_ctor)(r, arg0);
@@ -640,21 +640,21 @@ void GnkAssistPermanence_Phase2Pre(void *arg0) {
         if (GnkPermanence_GetState(((void*)obj->f7C)) == 0) break;
         {
             u32 i;
-            for (i = 0; i < fn_8000FC10(); i++) {
-                fn_8000FC58(i, 1);
+            for (i = 0; i < GnkEnvGetCount(); i++) {
+                GnkEnvSetEnable(i, 1);
             }
         }
-        fn_800173EC();
+        GnkSequenceUnlock();
         GnkPrintf(lbl_803B7400.f94);
         obj->f48 = 5;
     case 5:
-        ent = ((Entry800160D8 *(*)(void *, s32))fn_800162C8)(arg0, obj->f44);
+        ent = ((Entry800160D8 *(*)(void *, s32))GnkAssistPermanence_FindSequence)(arg0, obj->f44);
         if (ent == NULL) {
             obj->f50 = 2;
             obj->f54 = 1;
             break;
         }
-        found = (Obj803DFCF0 *)ent->f8_fn(arg0);
+        found = (GnkPermanence *)ent->f8_fn(arg0);
         obj->f58 = (Obj803DFE00V *)found;
         if (found == NULL) {
             obj->f50 = 2;
@@ -666,20 +666,20 @@ void GnkAssistPermanence_Phase2Pre(void *arg0) {
         break;
     case 6:
         if (obj->f4C != 0) {
-            if (fn_8001745C()) {
+            if (GnkIsSequenceLockHeld()) {
                 obj->f6C = 0;
-                obj->f68 = fn_8000D5EC();
+                obj->f68 = GnkGetDefaultFrameRate();
             }
-            if (obj->f6C != 0 && fn_80017434()) {
+            if (obj->f6C != 0 && GnkIsSequenceUnlocked()) {
                 fn_8000D5A4();
                 ((void (*)(void))GnkSetNextSequence)();
                 GnkAssistPermanence_RequestChange(obj);
             }
         }
         if (obj->f60 == 0) break;
-        if (fn_80017434() == 0) {
+        if (GnkIsSequenceUnlocked() == 0) {
             obj->f6C = 0;
-            obj->f68 = fn_8000D5EC();
+            obj->f68 = GnkGetDefaultFrameRate();
         }
         obj->f58->f18 |= 0x0EF08000;
         obj->f64 = 0;
@@ -694,24 +694,24 @@ void GnkAssistPermanence_Phase2Pre(void *arg0) {
         break;
     case 8:
         if (IzTask_Find(arg0, ((u32)obj->f5C), arg0) != 0) break;
-        found = (Obj803DFCF0 *)obj->f7C;
+        found = (GnkPermanence *)obj->f7C;
         obj->f5C = found->f14;
         if (found != NULL) {
             found->f50 = 5;
             obj->f7C = 0;
         }
         obj->f60 = 0;
-        fn_800160B8(lbl_8056EC70);
+        GnkSetPrevSequenceId(gGnkSequenceId);
         fn_800160D0(0);
-        id = lbl_8056EC68;
+        id = gGnkNextSequenceId;
         obj->f44 = id;
-        lbl_8056EC70 = id;
+        gGnkSequenceId = id;
         if (id == -1) {
             obj->f50 = 2;
             obj->f54 = 1;
             break;
         }
-        fn_80016300(obj, id, &obj->f70, &obj->f74);
+        GnkAssistPermanence_GetSequencePos(obj, id, &obj->f70, &obj->f74);
         obj->f48 = 9;
         obj->f64 = 0;
         break;
@@ -726,7 +726,7 @@ void GnkAssistPermanence_Phase2Pre(void *arg0) {
             obj->f48 = 11;
             break;
         }
-        if (fn_8000F1B8()) {
+        if (GnkIsDebugMode()) {
             obj->f48 = 0;
         } else {
             obj->f48 = 1;
@@ -736,21 +736,21 @@ void GnkAssistPermanence_Phase2Pre(void *arg0) {
         }
         if (obj->f6C != 0) {
             obj->f6C = 0;
-            obj->f68 = fn_8000D5EC();
+            obj->f68 = GnkGetDefaultFrameRate();
             obj->f48 = 13;
         }
         break;
     case 11:
-        fn_800173D4();
+        GnkRequestSequenceEnd();
         obj->f48 = 12;
         break;
     }
 }
 
-s32 fn_80016F4C(void) {
-    extern s32 lbl_8056FD30;
-    if ((s32) lbl_8056FD30 != 0) {
-        lbl_8056FD30 = 0;
+s32 GnkCheckReinitRequest(void) {
+    extern s32 gGnkReinitRequest;
+    if ((s32) gGnkReinitRequest != 0) {
+        gGnkReinitRequest = 0;
         return 1;
     }
     return 0;
@@ -758,21 +758,21 @@ s32 fn_80016F4C(void) {
 
 extern void *gGnkPads[4];
 
-void fn_800173D4(void);
+void GnkRequestSequenceEnd(void);
 
-void fn_800173EC(void);
+void GnkSequenceUnlock(void);
 
-s32 fn_80017434(void);
+s32 GnkIsSequenceUnlocked(void);
 
-void fn_8001743C(void);
+void GnkSequenceLockHold(void);
 
-s32 fn_8001745C(void);
+s32 GnkIsSequenceLockHeld(void);
 
 M2C_UNK GnkTask_ctor2(void *arg0);
 
-s32 fn_8001952C(void);
+s32 GnkHbmGetState(void);
 
-s32 fn_8001A008(void);
+s32 WdcGetError(void);
 
 /* .data 0x803DFD60-0x803DFDC8 */
 void *GnkAssistPermanence_vtbl[14] = {

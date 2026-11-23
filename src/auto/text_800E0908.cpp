@@ -1,10 +1,10 @@
 /* Functions from 0x800E0908 to 0x800E15CC, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EDC10.h"
+#include "cls/SysStrap.h"
 #include "cls/IzPadClient.h"
 #include "cls/IzFile.h"
 #include "cls/S802B8B90.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -79,21 +79,21 @@ s32 IzFile_GetSize(void *);
 
 extern u8 GnuMovie_vtbl[];
 
-void *SysStrap_ctor(Obj803EDC10 *arg0, s32 arg1) {
+void *SysStrap_ctor(SysStrap *arg0, s32 arg1) {
  M2C_UNK GnkTask_ctor2(void *, s32);
  void *GnkNew(M2C_UNK);
  void *GnkPadClient_ctor(void *, s32);
  u32 VIGetTvFormat(void);
 
- Obj803DFCB0 *p;
+ GnkPadClient *p;
  GnkTask_ctor2(arg0,arg1);
  arg0->f10=((M2C_UNK *)SysStrap_vtbl);
  arg0->f34=0;
  arg0->f38=0.0f;
  arg0->f3C=0.0f;
  arg0->f40=0.0f;
- p=(Obj803DFCB0 *)GnkNew(0x218);
- if(p) p=(Obj803DFCB0 *)GnkPadClient_ctor(p,0);
+ p=(GnkPadClient *)GnkNew(0x218);
+ if(p) p=(GnkPadClient *)GnkPadClient_ctor(p,0);
  arg0->f48=p;
  arg0->f4C = 0;
 arg0->f50=0;
@@ -112,7 +112,7 @@ arg0->f64=0;
  return arg0;
 }
 
-void *SysStrap_dtor(Obj803EDC10 *arg0, s32 arg1) {
+void *SysStrap_dtor(SysStrap *arg0, s32 arg1) {
     
     Obj803DFE00V *child;
 
@@ -131,11 +131,11 @@ void *SysStrap_dtor(Obj803EDC10 *arg0, s32 arg1) {
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-typedef struct V_fn_800E0A94_input {
+typedef struct V_SysStrap_Phase2Pre_input {
     u8 p0[0x54];
     u32 f54;
-} V_fn_800E0A94_input;
-void SysStrap_Phase2Pre(Obj803EDC10 *arg0) {
+} V_SysStrap_Phase2Pre_input;
+void SysStrap_Phase2Pre(SysStrap *arg0) {
     void *GnkNew(s32);
     M2C_UNK SysStrap_MakeTplName(void *, s32);
     void *IzFile_ctor(void *, const char *, s32, s32);
@@ -150,7 +150,7 @@ void SysStrap_Phase2Pre(Obj803EDC10 *arg0) {
     u8 buf2[0x20];
     IzFile *h; IzFile *p;
  VAtC *resource;
- V_fn_800E0A94_input *input;
+ V_SysStrap_Phase2Pre_input *input;
     u32 w, mask, finalFlags, buttons;
     f32 f, f0, f1;
 
@@ -265,7 +265,7 @@ void SysStrap_Phase2Pre(Obj803EDC10 *arg0) {
           arg0->f3C=300.0f/arg0->f44;
         }
         if(arg0->f38<=1200.0f/arg0->f44-60.0f/arg0->f44) {
-          input=(V_fn_800E0A94_input *)arg0->f48;
+          input=(V_SysStrap_Phase2Pre_input *)arg0->f48;
           mask=0xFF3FFF;
           buttons=input->f54;
           if(buttons&mask) {
@@ -296,7 +296,7 @@ M2C_UNK SysStrap_LoadTexture(M2C_UNK *, S802B8B90 *, M2C_UNK);
 M2C_UNK SysStrap_SetupGX();
 M2C_UNK GXBegin(M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK GXLoadTexObj(M2C_UNK *, M2C_UNK);
-void SysStrap_Phase3Pre(Obj803EDC10 *arg0) {
+void SysStrap_Phase3Pre(SysStrap *arg0) {
 M2C_UNK sp8[8]; u8 a; s16 width, height;
 if(arg0->f60) {
 if(arg0->f64==0) SysStrap_LoadTexture(sp8,(S802B8B90 *)arg0->f58,0);

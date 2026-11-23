@@ -3,7 +3,7 @@
 #include "cls/HySysParam.h"
 #include "cls/S802063A0.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 typedef struct Str803C92E8 {
     /* 0x000 */ u8 s0[0x1]; /* "" */
@@ -21,9 +21,9 @@ typedef struct Str803C92E8 {
 } Str803C92E8;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* T8020596C_arg0: object behind fn_8020596C:arg0, AdvMessage_State1:arg0 (inferred from its accesses, s51) */
-/* T80205F0C_obj: object behind fn_80205ADC:obj, AdvMessage_Phase2Pre:obj, AdvMessage_Phase3Pre:obj (inferred from its accesses, s51) */
-#define T80205F0C_obj_MEMBERS \
+/* T_AdvMessage_Release_arg0: object behind AdvMessage_Release:arg0, AdvMessage_State1:arg0 (inferred from its accesses, s51) */
+/* T_AdvMessage_Phase3Pre_obj: object behind AdvMessage_SetupParts:obj, AdvMessage_Phase2Pre:obj, AdvMessage_Phase3Pre:obj (inferred from its accesses, s51) */
+#define T_AdvMessage_Phase3Pre_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
     u8 pC[0x68]; \
@@ -49,9 +49,9 @@ extern "C" {
     f32 f1D8; \
     u8 p1DC[0x4C]; \
     u32 f228;
-typedef struct T80205F0C_obj { T80205F0C_obj_MEMBERS } T80205F0C_obj;
-/* T802061D0_q: object behind fn_802061D0:q (inferred from its accesses, s51) */
-#define T802061D0_q_MEMBERS \
+typedef struct T_AdvMessage_Phase3Pre_obj { T_AdvMessage_Phase3Pre_obj_MEMBERS } T_AdvMessage_Phase3Pre_obj;
+/* T_AdvMessage_SetLipShape_q: object behind AdvMessage_SetLipShape:q (inferred from its accesses, s51) */
+#define T_AdvMessage_SetLipShape_q_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u16 f8; \
@@ -59,9 +59,9 @@ typedef struct T80205F0C_obj { T80205F0C_obj_MEMBERS } T80205F0C_obj;
     u8 f98[0x2F0]; \
     s32 f388; \
     s32 f38C;
-typedef struct T802061D0_q { T802061D0_q_MEMBERS } T802061D0_q;
-/* T80206618_p: object behind AdvMessage_StateLoad:p (inferred from its accesses, s51) */
-#define T80206618_p_MEMBERS \
+typedef struct T_AdvMessage_SetLipShape_q { T_AdvMessage_SetLipShape_q_MEMBERS } T_AdvMessage_SetLipShape_q;
+/* T_AdvMessage_StateLoad_p: object behind AdvMessage_StateLoad:p (inferred from its accesses, s51) */
+#define T_AdvMessage_StateLoad_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x30]; \
@@ -76,25 +76,25 @@ typedef struct T802061D0_q { T802061D0_q_MEMBERS } T802061D0_q;
     s32 f220; \
     u8 p224[0x4]; \
     u32 f228;
-typedef struct T80206618_p { T80206618_p_MEMBERS } T80206618_p;
-/* T80207050_ref: object behind AdvMessage_StatePrint:ref (inferred from its accesses, s51) */
-#define T80207050_ref_MEMBERS \
+typedef struct T_AdvMessage_StateLoad_p { T_AdvMessage_StateLoad_p_MEMBERS } T_AdvMessage_StateLoad_p;
+/* T_AdvMessage_StatePrint_ref: object behind AdvMessage_StatePrint:ref (inferred from its accesses, s51) */
+#define T_AdvMessage_StatePrint_ref_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
     char fC[4];
-typedef struct T80207050_ref { T80207050_ref_MEMBERS } T80207050_ref;
-/* T80208E28_self: object behind AdvSetFaceEffect:self (inferred from its accesses, s51) */
-#define T80208E28_self_MEMBERS \
+typedef struct T_AdvMessage_StatePrint_ref { T_AdvMessage_StatePrint_ref_MEMBERS } T_AdvMessage_StatePrint_ref;
+/* T_AdvSetFaceEffect_self: object behind AdvSetFaceEffect:self (inferred from its accesses, s51) */
+#define T_AdvSetFaceEffect_self_MEMBERS \
     u8 p0[0xA4]; \
-    struct T80208E28_self_fA4 *fA4; \
+    struct T_AdvSetFaceEffect_self_fA4 *fA4; \
     u8 pA8[0x4]; \
     s32 fAC; \
     u8 pB0[0x24]; \
     s32 fD4[1]; \
     u8 pD8[0x18]; \
     s32 fF0;
-typedef struct T80208E28_self { T80208E28_self_MEMBERS } T80208E28_self;
-/* T8020923C_temp_r3: object behind fn_802057B0:s, AdvMessage_Slot38:obj, AdvMessage_Slot38:s, fn_802061D0:id (+12 more) (inferred from its accesses, s51) */
+typedef struct T_AdvSetFaceEffect_self { T_AdvSetFaceEffect_self_MEMBERS } T_AdvSetFaceEffect_self;
+/* T8020923C_temp_r3: object behind AdvMessage_Init:s, AdvMessage_SaveHsl:obj, AdvMessage_SaveHsl:s, AdvMessage_SetLipShape:id (+12 more) (inferred from its accesses, s51) */
 #define T8020923C_temp_r3_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -121,14 +121,14 @@ typedef struct S802065C0 { S802065C0_MEMBERS } S802065C0;
     f32 f98; \
     f32 f9C; \
     u8 pA0[0x4]; \
-    T80206618_p *fA4; \
-    T80206618_p *fA8; \
-    T80206618_p *fAC; \
-    T80206618_p *fB0; \
-    T80206618_p *fB4; \
+    T_AdvMessage_StateLoad_p *fA4; \
+    T_AdvMessage_StateLoad_p *fA8; \
+    T_AdvMessage_StateLoad_p *fAC; \
+    T_AdvMessage_StateLoad_p *fB0; \
+    T_AdvMessage_StateLoad_p *fB4; \
     void *fB8; \
     void *fBC; \
-    T80206618_p *fC0; \
+    T_AdvMessage_StateLoad_p *fC0; \
     f32 fC4; \
     s32 fC8; \
     u8 pCC[0x8]; \
@@ -137,7 +137,7 @@ typedef struct S802065C0 { S802065C0_MEMBERS } S802065C0;
     u8 pF4[0x4]; \
     f32 fF8; \
     f32 fFC; \
-    T80206618_p *f100; \
+    T_AdvMessage_StateLoad_p *f100; \
     s32 f104; \
     s32 f108; \
     s32 f10C;
@@ -190,14 +190,14 @@ typedef struct Obj8040A794 { Obj8040A794_MEMBERS } Obj8040A794;
     struct T_80205688_25 *fA4; \
     u8 pA8[0x8]; \
     struct Obj8040A730_fB0 *fB0; \
-    T802061D0_q *fB4; \
+    T_AdvMessage_SetLipShape_q *fB4; \
     void *fB8; \
     void *fBC; \
     u8 pC0[0x8]; \
     s32 fC8; \
     u8 fCC[0x38]; \
-    Obj803DFE00 *f104; \
-    Obj803DFE00 *f108; \
+    GnkTask *f104; \
+    GnkTask *f108; \
     s32 f10C; \
     s32 f110;
 typedef struct Obj8040A7A0 { Obj8040A7A0_MEMBERS } Obj8040A7A0;
@@ -236,24 +236,24 @@ typedef struct Obj8040A7AC { Obj8040A7AC_MEMBERS } Obj8040A7AC;
     s32 f110;
 typedef struct Obj8040A7B8 { Obj8040A7B8_MEMBERS } Obj8040A7B8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T80208E28_self_fA4 T80208E28_self_fA4;
+typedef struct T_AdvSetFaceEffect_self_fA4 T_AdvSetFaceEffect_self_fA4;
 typedef struct Obj8040A788_fB0 Obj8040A788_fB0;
 typedef struct Obj8040A7AC_fA4 Obj8040A7AC_fA4;
 typedef struct Obj8040A730_fA4_f38 Obj8040A730_fA4_f38;
-typedef struct T80208E28_self_fA4_f38 T80208E28_self_fA4_f38;
-typedef struct T_fn_802061D0_p_f38 T_fn_802061D0_p_f38;
+typedef struct T_AdvSetFaceEffect_self_fA4_f38 T_AdvSetFaceEffect_self_fA4_f38;
+typedef struct T_AdvMessage_SetLipShape_p_f38 T_AdvMessage_SetLipShape_p_f38;
 typedef struct T_fn_802064AC_obj T_fn_802064AC_obj;
-typedef struct T_fn_80206618_ghsl T_fn_80206618_ghsl;
-typedef struct T_fn_80207050_p30 T_fn_80207050_p30;
+typedef struct T_AdvMessage_StateLoad_ghsl T_AdvMessage_StateLoad_ghsl;
+typedef struct T_AdvMessage_StatePrint_p30 T_AdvMessage_StatePrint_p30;
 typedef struct T_fn_8020923C_temp_r3_2 T_fn_8020923C_temp_r3_2;
 typedef struct T_80205688_23 T_80205688_23;
 typedef struct T_80205688_25 T_80205688_25;
-#define T80208E28_self_fA4_MEMBERS \
+#define T_AdvSetFaceEffect_self_fA4_MEMBERS \
     u8 p0[0x38]; \
-    struct T80208E28_self_fA4_f38 *f38; \
+    struct T_AdvSetFaceEffect_self_fA4_f38 *f38; \
     u8 p3C[0x4]; \
     s32 f40;
-struct T80208E28_self_fA4 { T80208E28_self_fA4_MEMBERS };
+struct T_AdvSetFaceEffect_self_fA4 { T_AdvSetFaceEffect_self_fA4_MEMBERS };
 #define Obj8040A788_fB0_MEMBERS \
     u8 p0[0x38]; \
     void *f38;
@@ -266,28 +266,28 @@ struct Obj8040A7AC_fA4 { Obj8040A7AC_fA4_MEMBERS };
     s32 f0;
 struct Obj8040A730_fA4_f38 { Obj8040A730_fA4_f38_MEMBERS };
 /* the layout's table of part handles */
-#define T80208E28_self_fA4_f38_MEMBERS \
+#define T_AdvSetFaceEffect_self_fA4_f38_MEMBERS \
     union { struct { u8 p0[0x1C]; s32 f1C; }; s32 h[8]; };
-struct T80208E28_self_fA4_f38 { T80208E28_self_fA4_f38_MEMBERS };
-#define T_fn_802061D0_p_f38_MEMBERS \
+struct T_AdvSetFaceEffect_self_fA4_f38 { T_AdvSetFaceEffect_self_fA4_f38_MEMBERS };
+#define T_AdvMessage_SetLipShape_p_f38_MEMBERS \
     u8 p0[0xB0]; \
-    struct T802061D0_q *fB0;
-struct T_fn_802061D0_p_f38 { T_fn_802061D0_p_f38_MEMBERS };
+    struct T_AdvMessage_SetLipShape_q *fB0;
+struct T_AdvMessage_SetLipShape_p_f38 { T_AdvMessage_SetLipShape_p_f38_MEMBERS };
 #define T_fn_802064AC_obj_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
 struct T_fn_802064AC_obj { T_fn_802064AC_obj_MEMBERS };
-#define T_fn_80206618_ghsl_MEMBERS \
+#define T_AdvMessage_StateLoad_ghsl_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u32 f8;
-struct T_fn_80206618_ghsl { T_fn_80206618_ghsl_MEMBERS };
-#define T_fn_80207050_p30_MEMBERS \
+struct T_AdvMessage_StateLoad_ghsl { T_AdvMessage_StateLoad_ghsl_MEMBERS };
+#define T_AdvMessage_StatePrint_p30_MEMBERS \
     u8 p0[0x14]; \
     s32 f14; \
     u8 p18[0x4]; \
     s32 f1C;
-struct T_fn_80207050_p30 { T_fn_80207050_p30_MEMBERS };
+struct T_AdvMessage_StatePrint_p30 { T_AdvMessage_StatePrint_p30_MEMBERS };
 #define T_fn_8020923C_temp_r3_2_MEMBERS \
     u8 p0[0xB4]; \
     struct T8020923C_temp_r3 *fB4;
@@ -305,10 +305,10 @@ struct T_fn_8020923C_temp_r3_2 { T_fn_8020923C_temp_r3_2_MEMBERS };
 struct T_80205688_23 { T_80205688_23_MEMBERS };
 #define T_80205688_25_MEMBERS \
     u8 p0[0x38]; \
-    struct T80207050_ref *f38;
+    struct T_AdvMessage_StatePrint_ref *f38;
 struct T_80205688_25 { T_80205688_25_MEMBERS };
-extern void *lbl_8040A4E8[];
-extern void *lbl_8040A5E8[];
+extern void *AdvMessage_PartTable[];
+extern void *AdvMessage_CommandTable[];
 extern void *AdvMessage_vtbl[];
 extern void *lbl_8040A770[];
 extern void *lbl_8040A77C[];
@@ -330,11 +330,11 @@ extern const f32 lbl_805748C8[2] = { 99.0f, 388.0f };
 typedef struct StringNode { s32 unk0, unk4; void *str; s32 unkC, unk10; } StringNode;
 M2C_UNK GnkMainHeapFree(void *, s32);
 M2C_UNK GnkMsStopVoice(s32);
-/* a class derived from Obj803DFE00 (not identified) with a first own virtual at slot 12 */
+/* a class derived from GnkTask (not identified) with a first own virtual at slot 12 */
 struct ScriptObject : Obj803DFE00V {
     virtual void m12(void *, const u8 *);
 };
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 typedef union {
     u64 v;
@@ -354,24 +354,24 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *lbl_8040A4E8[0x40] = { (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000030, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000000, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000002, (void *)0x00000000, (void *)0x00000007, (void *)0xFFFFFFFF, (void *)0x00000060, (void *)0x00000000, (void *)0x00000101, (void *)0x00000003, (void *)0x00000000, (void *)0x00000007, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000002, (void *)0x00000000, (void *)0x00000007, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000002, (void *)0x00000000, (void *)0x00000007, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000003, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000 };
-void *lbl_8040A5E8[0x28] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)"loadhsl", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10001001, (void *)"display", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10001000, (void *)"print", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10001002, (void *)"lips", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10001003, (void *)"voice", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+void *AdvMessage_PartTable[0x40] = { (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000030, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000000, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000002, (void *)0x00000000, (void *)0x00000007, (void *)0xFFFFFFFF, (void *)0x00000060, (void *)0x00000000, (void *)0x00000101, (void *)0x00000003, (void *)0x00000000, (void *)0x00000007, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000002, (void *)0x00000000, (void *)0x00000007, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000002, (void *)0x00000000, (void *)0x00000007, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000003, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000 };
+void *AdvMessage_CommandTable[0x28] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)"loadhsl", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10001001, (void *)"display", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10001000, (void *)"print", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10001002, (void *)"lips", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10001003, (void *)"voice", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 
 void *AdvMessage_ctor(AdvMessage *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
-          void fn_802057B0(Obj8040A770 *arg0);
+          void AdvMessage_Init(Obj8040A770 *arg0);
       M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
       MrsUnit_ctor(arg0, arg1, 0x1000);
       arg0->f10 = AdvMessage_vtbl;
       arg0->fB8 = 0;
       arg0->fBC = 0;
-      fn_802057B0(((Obj8040A770 *)arg0));
-      MrsUnit_AddCommandTable(arg0, lbl_8040A5E8);
+      AdvMessage_Init(((Obj8040A770 *)arg0));
+      MrsUnit_AddCommandTable(arg0, AdvMessage_CommandTable);
       return arg0;
   }
 
-typedef struct T_fn_802056EC_arg0 {
+typedef struct T_AdvMessage_dtor_arg0 {
     u8 p0[0x4];
     u32 f4;
     u8 p8[0x8];
@@ -391,26 +391,26 @@ typedef struct T_fn_802056EC_arg0 {
     struct ScriptObject *f100;
     struct ScriptObject *f104;
     struct ScriptObject *f108;
-} T_fn_802056EC_arg0;
+} T_AdvMessage_dtor_arg0;
 
-typedef struct T_fn_802056EC_temp_r3 {
+typedef struct T_AdvMessage_dtor_temp_r3 {
     u8 pad0[0x8];
     s32 f8;
-} T_fn_802056EC_temp_r3;
-  void *AdvMessage_dtor(T_fn_802056EC_arg0 *arg0, s32 arg1) {
-      void fn_8020596C(void *);
+} T_AdvMessage_dtor_temp_r3;
+  void *AdvMessage_dtor(T_AdvMessage_dtor_arg0 *arg0, s32 arg1) {
+      void AdvMessage_Release(void *);
       M2C_UNK IzFree(void *, s32);
       M2C_UNK MrsUnit_dtor(void *, s32);
       M2C_UNK GnkTask_Delete(void *);
       
       s32 temp_r0;
-      T_fn_802056EC_temp_r3 *temp_r3;
+      T_AdvMessage_dtor_temp_r3 *temp_r3;
 
       if (arg0 != NULL) {
           arg0->f10 = ((M2C_UNK *)AdvMessage_vtbl);
-          fn_8020596C(arg0);
+          AdvMessage_Release(arg0);
           if ((&arg0->fBC != NULL) && (arg0->fBC != NULL)) {
-              temp_r3 = (T_fn_802056EC_temp_r3 *)(arg0->fBC);
+              temp_r3 = (T_AdvMessage_dtor_temp_r3 *)(arg0->fBC);
               temp_r0 = temp_r3->f8 - 1;
               temp_r3->f8 = temp_r0;
               if (temp_r0 == 0) {
@@ -418,7 +418,7 @@ typedef struct T_fn_802056EC_temp_r3 {
               }
           }
           if ((&arg0->fB8 != NULL) && (arg0->fB8 != NULL)) {
-              temp_r3 = (T_fn_802056EC_temp_r3 *)(arg0->fB8);
+              temp_r3 = (T_AdvMessage_dtor_temp_r3 *)(arg0->fB8);
               temp_r0 = temp_r3->f8 - 1;
               temp_r3->f8 = temp_r0;
               if (temp_r0 == 0) {
@@ -435,7 +435,7 @@ typedef struct T_fn_802056EC_temp_r3 {
 
   #pragma opt_common_subs off
 #pragma opt_propagation off
-void fn_802057B0(Obj8040A770 *arg0) {
+void AdvMessage_Init(Obj8040A770 *arg0) {
     M2C_UNK IzFree(void *, s32);
     void *IzStringRep_Create(void *, char *, s32, s32);
     s32 strlen(const char *);
@@ -502,7 +502,7 @@ void fn_802057B0(Obj8040A770 *arg0) {
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
 
-void fn_8020596C(T_fn_802056EC_arg0 *arg0) {
+void AdvMessage_Release(T_AdvMessage_dtor_arg0 *arg0) {
     ScriptObject *p;
     Obj803DFE00V *owned;
     p=arg0->fA4;
@@ -530,37 +530,37 @@ void fn_8020596C(T_fn_802056EC_arg0 *arg0) {
     arg0->f4&=0xFFFF0000;
 }
 
-void fn_80205ADC(Obj8040A770 *arg0) {
-M2C_UNK fn_80096C94(s32);
+void AdvMessage_SetupParts(Obj8040A770 *arg0) {
+M2C_UNK MrsResSlot_GetParts(s32);
 M2C_UNK MrsResSlot_Command1(s32,s32,s32 *);
 M2C_UNK MrsResSlot_Command2(s32,s32,void *,void *);
 void *MrsGetUnit(M2C_UNK);
-void fn_802006A8(void);
+void AdvFace_DrawCallback(void);
 extern const f32 lbl_805748C8[2];
-s32 a,b,c,d; void (*cb)(void); void *id; f32 value; T80205F0C_obj *obj;
+s32 a,b,c,d; void (*cb)(void); void *id; f32 value; T_AdvMessage_Phase3Pre_obj *obj;
 a=0; MrsResSlot_Command1(arg0->fA4->f38->f4,3,&a);
 b=4; MrsResSlot_Command1(arg0->fA4->f38->f8,3,&b);
 c=0; MrsResSlot_Command1(arg0->fA4->f38->f1C,3,&c);
 d=0; MrsResSlot_Command1(arg0->fA4->f38->f10,3,&d);
-value=lbl_805748C8[0]-60.0f; obj=(T80205F0C_obj *)fn_80096C94(arg0->fA4->f38->f10); obj->f9C=value; obj->fF0|=0x80000000;
-value=lbl_805748C8[1]-60.0f; obj=(T80205F0C_obj *)fn_80096C94(arg0->fA4->f38->f10); obj->fA0=value; obj->fF0|=0x80000000;
-value=lbl_805748C8[0]; obj=(T80205F0C_obj *)fn_80096C94(arg0->fA4->f38->f1C); obj->fAC=value; obj->fF0|=0x80000000;
-value=lbl_805748C8[1]; obj=(T80205F0C_obj *)fn_80096C94(arg0->fA4->f38->f1C); obj->fB0=value; obj->fF0|=0x80000000;
-obj=(T80205F0C_obj *)fn_80096C94(arg0->fA4->f38->fC); obj->fA0=8.0f; obj->fF0|=0x80000000;
-obj=(T80205F0C_obj *)fn_80096C94(arg0->fA4->f38->f14); obj->fA0=8.0f; obj->fF0|=0x80000000;
-obj=(T80205F0C_obj *)fn_80096C94(arg0->fA4->f38->f18); obj->fA0=8.0f; obj->fF0|=0x80000000;
-id=MrsGetUnit(0x1002); cb=fn_802006A8; MrsResSlot_Command2(arg0->fA4->f38->f20,0x100,&cb,&id); }
+value=lbl_805748C8[0]-60.0f; obj=(T_AdvMessage_Phase3Pre_obj *)MrsResSlot_GetParts(arg0->fA4->f38->f10); obj->f9C=value; obj->fF0|=0x80000000;
+value=lbl_805748C8[1]-60.0f; obj=(T_AdvMessage_Phase3Pre_obj *)MrsResSlot_GetParts(arg0->fA4->f38->f10); obj->fA0=value; obj->fF0|=0x80000000;
+value=lbl_805748C8[0]; obj=(T_AdvMessage_Phase3Pre_obj *)MrsResSlot_GetParts(arg0->fA4->f38->f1C); obj->fAC=value; obj->fF0|=0x80000000;
+value=lbl_805748C8[1]; obj=(T_AdvMessage_Phase3Pre_obj *)MrsResSlot_GetParts(arg0->fA4->f38->f1C); obj->fB0=value; obj->fF0|=0x80000000;
+obj=(T_AdvMessage_Phase3Pre_obj *)MrsResSlot_GetParts(arg0->fA4->f38->fC); obj->fA0=8.0f; obj->fF0|=0x80000000;
+obj=(T_AdvMessage_Phase3Pre_obj *)MrsResSlot_GetParts(arg0->fA4->f38->f14); obj->fA0=8.0f; obj->fF0|=0x80000000;
+obj=(T_AdvMessage_Phase3Pre_obj *)MrsResSlot_GetParts(arg0->fA4->f38->f18); obj->fA0=8.0f; obj->fF0|=0x80000000;
+id=MrsGetUnit(0x1002); cb=AdvFace_DrawCallback; MrsResSlot_Command2(arg0->fA4->f38->f20,0x100,&cb,&id); }
 
-s32 fn_80092B34(u64);
-M2C_UNK fn_80096C94(s32);
+s32 MrsPad_IsHold(u64);
+M2C_UNK MrsResSlot_GetParts(s32);
 void ScrReadFlag(void *, s32, s32);
 s32 IzFree(void *, s32);
 #pragma opt_common_subs off
 void AdvMessage_Phase2Pre(AdvMessage *arg0) {
-typedef struct { union { s32 i; f32 f; } value; T80205F0C_obj *obj; s32 unk8, unkC, type; } Variant;
+typedef struct { union { s32 i; f32 f; } value; T_AdvMessage_Phase3Pre_obj *obj; s32 unk8, unkC, type; } Variant;
 
 Variant v;
-T80205F0C_obj *obj;
+T_AdvMessage_Phase3Pre_obj *obj;
 s32 active, cond, count, value;
 f32 f;
 if (!(arg0->f4 & 0x20)) return;
@@ -571,12 +571,12 @@ if (f > 1.0f) f = 1.0f;
 if (f < 0.0f) f = 0.0f;
 arg0->fC4 = f;
 if (!(arg0->f4 & 0x40)) {
-obj = (T80205F0C_obj *)fn_80096C94(arg0->fA4->f38->f0);
+obj = (T_AdvMessage_Phase3Pre_obj *)MrsResSlot_GetParts(arg0->fA4->f38->f0);
 obj->fF0 &= ~0x8000;
 return;
 }
 active = 0;
-cond = fn_80092B34(0x440) != 0;
+cond = MrsPad_IsHold(0x440) != 0;
 if (cond) cond = !(arg0->f4 & 0x8000);
 if (cond) {
 ScrReadFlag(&v, 2, 0x1b);
@@ -587,8 +587,8 @@ else value = 0;
 cond = value == 0;
 }
 if (active && &v.obj != NULL) { obj = v.obj; if (obj) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
-if (cond) arg0->f98 = arg0->f98 - (f32)lbl_8043B210.f0 * lbl_8043B210.f44 / 12.0f;
-else arg0->f98 = arg0->f98 + (f32)lbl_8043B210.f0 * lbl_8043B210.f44 / 12.0f;
+if (cond) arg0->f98 = arg0->f98 - (f32)gGnkSequenceParam.f0 * gGnkSequenceParam.f44 / 12.0f;
+else arg0->f98 = arg0->f98 + (f32)gGnkSequenceParam.f0 * gGnkSequenceParam.f44 / 12.0f;
 f = arg0->f98;
 if (f > 1.0f) f = 1.0f;
 if (f < 0.0f) f = 0.0f;
@@ -597,14 +597,14 @@ arg0->f98 = f;
 #pragma opt_common_subs reset
 
 void AdvMessage_Phase3Pre(AdvMessage *arg0) {
-M2C_UNK fn_80096C94(s32);
+M2C_UNK MrsResSlot_GetParts(s32);
 s32 __cvt_fp2unsigned(f32);
 
-T80205F0C_obj *obj;
+T_AdvMessage_Phase3Pre_obj *obj;
 u32 alpha;
 u32 flags;
 if(arg0->f4&0x40){
-obj=(T80205F0C_obj *)fn_80096C94(arg0->fA4->f38->f0);
+obj=(T_AdvMessage_Phase3Pre_obj *)MrsResSlot_GetParts(arg0->fA4->f38->f0);
 obj->fF0|=0x8000;
 alpha=__cvt_fp2unsigned(255.0f*(arg0->f94*arg0->f98));
 obj->f74=(obj->f74&0xFFFFFF)|(alpha<<24);
@@ -616,7 +616,7 @@ flags=obj->fF0|0x80000000;
 obj->fF0=flags;
 obj->fA0=arg0->fFC;
 obj->fF0=flags;
-obj=(T80205F0C_obj *)arg0->fB4;
+obj=(T_AdvMessage_Phase3Pre_obj *)arg0->fB4;
 obj->f228|=0x8000;
 alpha=__cvt_fp2unsigned(255.0f*(arg0->f94*arg0->f98));
 obj->f1AC=(obj->f1AC&0xFFFFFF)|(alpha<<24);
@@ -631,7 +631,7 @@ obj->f228=flags;
 }
 }
 
-void AdvMessage_Slot38(AdvMessage *arg0, void *arg1, char *arg2) {
+void AdvMessage_SaveHsl(AdvMessage *arg0, void *arg1, char *arg2) {
 StringNode *IzHslElement_AddChild(void *);
 M2C_UNK IzFree(void *,s32);
 void *IzStringRep_Create(void *,char *,s32,s32);
@@ -668,17 +668,17 @@ obj=(T8020923C_temp_r3 *)obj->f38;
 ((ScriptObject *)obj)->m12(p,lbl_803C92E8.s1);
 }
 }
-void fn_802061C0(T80208E28_self *arg0) {
-    M2C_UNK fn_80096C94(s32);
-    fn_80096C94(arg0->fA4->f38->f1C);
+void fn_802061C0(T_AdvSetFaceEffect_self *arg0) {
+    M2C_UNK MrsResSlot_GetParts(s32);
+    MrsResSlot_GetParts(arg0->fA4->f38->f1C);
 }
 
-void fn_802061D0(AdvMessage *arg0) {
+void AdvMessage_SetLipShape(AdvMessage *arg0) {
     void *MrsGetUnit(M2C_UNK);
-    M2C_UNK fn_8007FFAC(void *, s32, s32);
+    M2C_UNK MrsScene_SetMouth(void *, s32, s32);
     void *mgr;
     Obj8040A730_fB0 *p;
-    T802061D0_q *q;
+    T_AdvMessage_SetLipShape_q *q;
     s32 id;
     s32 val;
 
@@ -687,7 +687,7 @@ void fn_802061D0(AdvMessage *arg0) {
     if (p != NULL) {
         id = arg0->f10C;
         if (id == 0) {
-            q = (T802061D0_q *)p->f38->fB0;
+            q = (T_AdvMessage_SetLipShape_q *)p->f38->fB0;
             if (q != NULL) {
                 id = q->f8;
             } else {
@@ -695,27 +695,27 @@ void fn_802061D0(AdvMessage *arg0) {
             }
         }
         if (id != -2) {
-            q = (T802061D0_q *)arg0->fB4;
+            q = (T_AdvMessage_SetLipShape_q *)arg0->fB4;
             val = q->f388;
             q->f38C = val;
-            fn_8007FFAC(mgr, id, val);
+            MrsScene_SetMouth(mgr, id, val);
         }
     }
 }
 
 #pragma fp_contract off
-void fn_8020624C(AdvMessage *arg0) {
+void AdvMessage_UpdateLipsync(AdvMessage *arg0) {
 void *MrsGetUnit(M2C_UNK);
-M2C_UNK fn_8007FFAC(void *, s32, s32);
+M2C_UNK MrsScene_SetMouth(void *, s32, s32);
 s32 MrsLipsync_GetShape(void *);
 void MrsLipsync_Advance(void *, s32);
 void *mgr;
-T802061D0_q *p;
+T_AdvMessage_SetLipShape_q *p;
 s32 id, value, delta;
 f32 old, next;
 if (arg0->f4&8) {
 mgr=MrsGetUnit(0x105);
-next=arg0->fA0+(f32)lbl_8043B210.f0*lbl_8043B210.f44;
+next=arg0->fA0+(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 delta=(s32)next-(s32)(arg0)->fA0;
 arg0->fA0=next;
 if(delta>0) MrsLipsync_Advance(arg0->fCC,delta);
@@ -726,23 +726,23 @@ if(id==0) {
 p=arg0->fB0->f38->fB0;
 if(p) id=p->f8; else id=0;
 }
-if(id!=-2) fn_8007FFAC(mgr,id,value);
+if(id!=-2) MrsScene_SetMouth(mgr,id,value);
 } else {
-next=arg0->fA0+(f32)lbl_8043B210.f0*lbl_8043B210.f44;
+next=arg0->fA0+(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 arg0->fA0=next;
 if(next>0.0f) {
 arg0->fA0=next-8.0f;
-fn_802061D0(arg0);
+AdvMessage_SetLipShape(arg0);
 }
 }
 }
 #pragma fp_contract reset
 
-void fn_802063A0(Obj8040A7A0 *arg0) {
+void AdvMessage_ResetLipShape(Obj8040A7A0 *arg0) {
     void *MrsGetUnit(M2C_UNK);
-    M2C_UNK fn_8007FFAC(void *, s32, s32);
+    M2C_UNK MrsScene_SetMouth(void *, s32, s32);
     void *mgr;
-    T802061D0_q *q;
+    T_AdvMessage_SetLipShape_q *q;
     s32 id;
 
     mgr = MrsGetUnit(0x105);
@@ -756,11 +756,11 @@ void fn_802063A0(Obj8040A7A0 *arg0) {
         }
     }
     if (id != -2) {
-        fn_8007FFAC(mgr, id, -1);
+        MrsScene_SetMouth(mgr, id, -1);
     }
 }
 
-void fn_8020640C(Obj8040A7A0 *arg0) {
+void AdvMessage_StopVoice(Obj8040A7A0 *arg0) {
     M2C_UNK GnkMsStopVoice(s32);
     s32 temp_r0;
 
@@ -785,9 +785,9 @@ s32 fn_80206450(void) {
 }
 
 void fn_802064AC(s32 arg0,s32 *arg1,s32 *arg2) {
-s32 fn_80008168(void);
-s32 fn_800081A4(void);
-void *fn_8007F920(void *,u16,s32,s32);
+s32 SysIsSlgSequence(void);
+s32 SysIsLongestDaySequence(void);
+void *MrsScene_FindPlaneByParams(void *,u16,s32,s32);
 void *MrsGetUnit(M2C_UNK);
 s32 fn_801A2034(void);
 s32 fn_801A20D0(void);
@@ -796,20 +796,20 @@ const u16 *p;
 void *value;
 u32 i;
 T_fn_802064AC_obj *obj;
-if(fn_80008168()!=0) {
+if(SysIsSlgSequence()!=0) {
 *arg2=0;
 if(fn_801A2034()!=0) *arg1=4;
 else if(fn_801A20D0()!=0) *arg1=5;
 else *arg1=4;
 } else {
 *arg1=0;
-if(fn_800081A4()!=0) *arg2=0;
+if(SysIsLongestDaySequence()!=0) *arg2=0;
 else {
 *arg2=1;
 value=MrsGetUnit(0x105);
 p=lbl_803C92BC;
 for(i=0;i<14;i++,p++) {
-obj=(T_fn_802064AC_obj *)fn_8007F920(value,*p,0,0);
+obj=(T_fn_802064AC_obj *)MrsScene_FindPlaneByParams(value,*p,0,0);
 if(obj!=NULL && !(obj->f4&0x40)) {
 *arg2=0;
 break;
@@ -840,13 +840,13 @@ void *GnuFile_ctor(void*,void*,const u8*,const u8*,s32,s32,s32);
 void *MrsResSet_ctor(void*,void*,s32);
 void *MrsSpriteRes_ctor(void*,void*,s32,s32,const u8*);
 void *MrsEffectRes_ctor(void*,void*,s32,s32,const u8*);
-s32 fn_800A8C9C(s32,u32,s32);
-s32 fn_800A8D38(s32,u32,s32,s32);
+s32 GnuChunk_Find(s32,u32,s32);
+s32 GnuChunk_FindNth(s32,u32,s32,s32);
 void MrsResList_Attach(void*,s32,void*,s32);
-void fn_800972B8(void*,s32,void*,s32,s32);
-void *fn_800ABAC8(void*,void*,s32,s32,s32);
-s32 fn_800AC080(void*);
-s32 fn_800AC05C(void*);
+void MrsResSet_Setup(void*,s32,void*,s32,s32);
+void *GnuChunkDecoder_ctor(void*,void*,s32,s32,s32);
+s32 GnuChunkDecoder_GetSize(void*);
+s32 GnuChunkDecoder_GetBuffer(void*);
 void *GnkMainHeapAlloc(s32,s32);
 M2C_UNK IzMemCopy(void*,s32,s32);
 void *GnkNew(s32);
@@ -857,15 +857,15 @@ void *MrsMessage_ctor(void*,void*);
 void MrsUnit_PostCommandWait5(void*,void*,s32,s32*,s32*,s32*,s32*,s32*);
 void IzHslNode_Init(Pair*);
 void IzHsl_Setup(Pair*,s32);
-void fn_8020596C(void*);
-M2C_UNK fn_800179FC(void*,const u8*,...);
+void AdvMessage_Release(void*);
+M2C_UNK GnkTagErrorf(void*,const u8*,...);
 M2C_UNK MrsUnit_SetResult(void*,s32*);
 extern const Str803C92E8 lbl_803C92E8;
 
 extern const char *lbl_8056F57C;
 Pair pair;
 s32 sp20,sp1C,sp18,sp14,sp10,spC,zero;
-s32 flags, spr1, spr, tex, gt; T_fn_80206618_ghsl *ghsl; s32 size;
+s32 flags, spr1, spr, tex, gt; T_AdvMessage_StateLoad_ghsl *ghsl; s32 size;
 u32 w0,w1,b0,b1;
 ScriptObject *p;
 
@@ -873,25 +873,25 @@ switch(arg0->f58){
 case -1:
 fail:
 arg0->f58=-1;
-fn_8020596C(arg0);
-fn_802057B0(arg0);
+AdvMessage_Release(arg0);
+AdvMessage_Init(arg0);
 sp20=-1;
 MrsUnit_SetResult(arg0,&sp20);
 break;
 case 0:
-fn_8020596C(arg0);
-fn_802057B0(arg0);
+AdvMessage_Release(arg0);
+AdvMessage_Init(arg0);
 p=(ScriptObject *)GnkTask_New(0x168);
 if(p)p=(ScriptObject *)GnuFile_ctor(p,arg0,lbl_803C92E8.s6,lbl_803C92E8.s16,0,0,0);
-arg0->fA8=(T80206618_p *)p;
+arg0->fA8=(T_AdvMessage_StateLoad_p *)p;
 arg0->f58++;
 case 1:
 flags=arg0->fA8->f4;
 if(flags&0x80000000)return;
-if(!(flags&0x20000000)||(flags&0x40000000)){fn_800179FC(arg0,lbl_803C92E8.s26);goto fail;}
+if(!(flags&0x20000000)||(flags&0x40000000)){GnkTagErrorf(arg0,lbl_803C92E8.s26);goto fail;}
 p=(ScriptObject *)GnkTask_New(0x58);
-if(p)p=(ScriptObject *)fn_800ABAC8(p,arg0,arg0->fA8->f48,arg0->fA8->f4C,0);
-arg0->f100=(T80206618_p *)p;
+if(p)p=(ScriptObject *)GnuChunkDecoder_ctor(p,arg0,arg0->fA8->f48,arg0->fA8->f4C,0);
+arg0->f100=(T_AdvMessage_StateLoad_p *)p;
 arg0->f58++;
 case 2:
 if(arg0->f100->f4&0x80000000)return;
@@ -902,47 +902,47 @@ arg0->fA8=0;
 }
 p=(ScriptObject *)GnkTask_New(0x164);
 if(p)p=(ScriptObject *)MrsResSet_ctor(p,arg0,9);
-arg0->fA4=(T80206618_p *)p;
-spr1=fn_800A8C9C(fn_800AC05C(arg0->f100),0x48535052,fn_800AC080(arg0->f100));
-tex=fn_800A8C9C(fn_800AC05C(arg0->f100),0x48544558,fn_800AC080(arg0->f100));
-if(!spr1||!tex){fn_800179FC(arg0,lbl_803C92E8.s35);goto fail;}
+arg0->fA4=(T_AdvMessage_StateLoad_p *)p;
+spr1=GnuChunk_Find(GnuChunkDecoder_GetBuffer(arg0->f100),0x48535052,GnuChunkDecoder_GetSize(arg0->f100));
+tex=GnuChunk_Find(GnuChunkDecoder_GetBuffer(arg0->f100),0x48544558,GnuChunkDecoder_GetSize(arg0->f100));
+if(!spr1||!tex){GnkTagErrorf(arg0,lbl_803C92E8.s35);goto fail;}
 p=(ScriptObject *)GnkTask_New(0x3c);
 if(p)p=(ScriptObject *)MrsSpriteRes_ctor(p,arg0,spr1,tex,lbl_803C92E8.s0);
 MrsResList_Attach(arg0->fA4->f40,0,p,1);
-spr=fn_800A8C9C(fn_800AC05C(arg0->f100),0x41424441,fn_800AC080(arg0->f100));
-tex=fn_800A8C9C(fn_800AC05C(arg0->f100),0x41425253,fn_800AC080(arg0->f100));
-if(!spr||!tex){fn_800179FC(arg0,lbl_803C92E8.s35);goto fail;}
+spr=GnuChunk_Find(GnuChunkDecoder_GetBuffer(arg0->f100),0x41424441,GnuChunkDecoder_GetSize(arg0->f100));
+tex=GnuChunk_Find(GnuChunkDecoder_GetBuffer(arg0->f100),0x41425253,GnuChunkDecoder_GetSize(arg0->f100));
+if(!spr||!tex){GnkTagErrorf(arg0,lbl_803C92E8.s35);goto fail;}
 p=(ScriptObject *)GnkTask_New(0x3c);
 if(p)p=(ScriptObject *)MrsEffectRes_ctor(p,arg0,spr,tex,lbl_803C92E8.s0);
 MrsResList_Attach(arg0->fA4->f40,1,p,1);
-spr=fn_800A8D38(fn_800AC05C(arg0->f100),0x41424441,1,fn_800AC080(arg0->f100));
-tex=fn_800A8D38(fn_800AC05C(arg0->f100),0x41425253,1,fn_800AC080(arg0->f100));
-if(!spr||!tex){fn_800179FC(arg0,lbl_803C92E8.s35);goto fail;}
+spr=GnuChunk_FindNth(GnuChunkDecoder_GetBuffer(arg0->f100),0x41424441,1,GnuChunkDecoder_GetSize(arg0->f100));
+tex=GnuChunk_FindNth(GnuChunkDecoder_GetBuffer(arg0->f100),0x41425253,1,GnuChunkDecoder_GetSize(arg0->f100));
+if(!spr||!tex){GnkTagErrorf(arg0,lbl_803C92E8.s35);goto fail;}
 p=(ScriptObject *)GnkTask_New(0x3c);
 if(p)p=(ScriptObject *)MrsEffectRes_ctor(p,arg0,spr,tex,lbl_803C92E8.s0);
 MrsResList_Attach(arg0->fA4->f40,2,p,1);
 p=(ScriptObject *)GnkTask_New(0x3c);
 if(p)p=(ScriptObject *)MrsFaceRes_ctor(p,arg0,7);
-arg0->fB0=(T80206618_p *)p;
+arg0->fB0=(T_AdvMessage_StateLoad_p *)p;
 MrsResList_Attach(arg0->fA4->f40,3,p,1);
-gt=fn_800A8C9C(fn_800AC05C(arg0->f100),0x47545041,fn_800AC080(arg0->f100));
+gt=GnuChunk_Find(GnuChunkDecoder_GetBuffer(arg0->f100),0x47545041,GnuChunkDecoder_GetSize(arg0->f100));
 p=(ScriptObject *)GnkTask_New(0x390);
 if(p)p=(ScriptObject *)MrsMessage_ctor(p,arg0);
-arg0->fB4=(T80206618_p *)p;
+arg0->fB4=(T_AdvMessage_StateLoad_p *)p;
 arg0->fB4->f220=0x40;
 arg0->fB4->f228|=0x1000;
 arg0->fB4->f21C=3;
 arg0->fB4->f228|=0x2000;
 spC=gt;sp10=1;sp14=(s32)lbl_8056F57C;sp18=3;sp1C=0xF;
 MrsUnit_PostCommandWait5(arg0,arg0->fB4,0x01121000,&sp1C,&sp18,&sp14,&sp10,&spC);
-ghsl=(T_fn_80206618_ghsl *)fn_800A8C9C(fn_800AC05C(arg0->f100),0x4748534C,fn_800AC080(arg0->f100));
+ghsl=(T_AdvMessage_StateLoad_ghsl *)GnuChunk_Find(GnuChunkDecoder_GetBuffer(arg0->f100),0x4748534C,GnuChunkDecoder_GetSize(arg0->f100));
 w0=ghsl->f4;
 w1=ghsl->f8;
 b0=((w0&0xFF)<<24)|((w0&0xFF00)<<8)|((w0&0xFF0000)>>8)|((w0&0xFF000000)>>24);
 b1=((w1&0xFF)<<24)|((w1&0xFF00)<<8)|((w1&0xFF0000)>>8)|((w1&0xFF000000)>>24);
 size=b0+b1;
 p=(ScriptObject *)GnkMainHeapAlloc(size,0);
-arg0->fAC=(T80206618_p *)p;
+arg0->fAC=(T_AdvMessage_StateLoad_p *)p;
 IzMemCopy(p,((s32)ghsl),size);
 IzHslNode_Init(&pair);
 IzHsl_Setup(&pair,((s32)arg0->fAC));
@@ -953,13 +953,13 @@ flags=arg0->fA4->f40->f4;
 if(flags&0x80000000)break;
 arg0->f58++;
 case 4:
-ghsl=(T_fn_80206618_ghsl *)fn_800A8C9C(fn_800AC05C(arg0->f100),0x47545041,fn_800AC080(arg0->f100));
+ghsl=(T_AdvMessage_StateLoad_ghsl *)GnuChunk_Find(GnuChunkDecoder_GetBuffer(arg0->f100),0x47545041,GnuChunkDecoder_GetSize(arg0->f100));
 p=(ScriptObject *)GnkNew(0xA0);
 if(p)p=(ScriptObject *)GnuTextBuf_ctor(p,1,1);
-arg0->fC0=(T80206618_p *)p;
+arg0->fC0=(T_AdvMessage_StateLoad_p *)p;
 GnuTextBuf_SetText(p,((s32)ghsl),1);
-fn_800972B8(arg0->fA4,9,lbl_8040A4E8,0x30,3);
-fn_80205ADC(arg0);
+MrsResSet_Setup(arg0->fA4,9,AdvMessage_PartTable,0x30,3);
+AdvMessage_SetupParts(arg0);
 p=(ScriptObject *)arg0->f100;
 if(p){
 p->m800074F8();
@@ -974,27 +974,27 @@ break;
 #pragma opt_lifetimes reset
 
 void AdvMessage_State1(void *arg0) {
-    void fn_8020596C(void *);
+    void AdvMessage_Release(void *);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_8020596C(arg0);
+    AdvMessage_Release(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
 
 #pragma global_optimizer off
-typedef struct T_fn_80206CB4_obj {
+typedef struct T_AdvMessage_State2_obj {
     u8 pad0[0x88];
     Word f88;
-} T_fn_80206CB4_obj;
+} T_AdvMessage_State2_obj;
 void AdvMessage_State2(Obj8040A788 *arg0) {
  u64 IzHslNode_GetChild(Pair *,s32);
  u64 IzHslNode_GetValue(Word *);
  u64 IzHslNode_GetChildNamed(Pair *,const void *,s32);
  s32 IzHslNode_GetKind(Word *);
  void MrsUnit_PostCommandWait1(void *,void *,s32,void **);
- s32 AdvSetFaceEffect(T80208E28_self *,s32);
+ s32 AdvSetFaceEffect(T_AdvSetFaceEffect_self *,s32);
  M2C_UNK MrsUnit_SetResult(void *,s32 *);
  extern const Str803C92E8 lbl_803C92E8;
  Pair src;
@@ -1006,7 +1006,7 @@ void AdvMessage_State2(Obj8040A788 *arg0) {
  s32 zero;
  Word t4;
  void *param;
- T_fn_80206CB4_obj *obj;
+ T_AdvMessage_State2_obj *obj;
  if(arg0->f58==0) goto first;
  if(arg0->f58==1) goto second;
  goto done;
@@ -1017,11 +1017,11 @@ void AdvMessage_State2(Obj8040A788 *arg0) {
  x=t1;
  t2.v=IzHslNode_GetValue(&x);
  arg0->fD4=t2.i.lo;
- AdvSetFaceEffect((T80208E28_self *)arg0,0);
+ AdvSetFaceEffect((T_AdvSetFaceEffect_self *)arg0,0);
  t3.v=IzHslNode_GetChildNamed(&src,lbl_803C92E8.s1,0);
  x=t3;
  if(IzHslNode_GetKind(&x)!=0xC0) {
- obj=(T_fn_80206CB4_obj *)arg0->fB0->f38;
+ obj=(T_AdvMessage_State2_obj *)arg0->fB0->f38;
  t4=x;
  obj->f88=x;
  param=&obj->f88;
@@ -1038,13 +1038,13 @@ void AdvMessage_State3(Obj8040A794 *arg0) {
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     void ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, s32);
-    f32 fn_80091DE0(void);
+    f32 MrsGetFadeSpeed(void);
     void *MrsGetUnit(M2C_UNK);
     void MrsUnit_PostCommandWait0(void *, void *, s32);
 
     s32 value[5];
     s32 sp10, spC, sp8;
-    T80207050_ref *obj;
+    T_AdvMessage_StatePrint_ref *obj;
     f32 duration;
     f32 step;
 
@@ -1068,7 +1068,7 @@ void AdvMessage_State3(Obj8040A794 *arg0) {
             else duration = 0.0f;
             arg0->f3C = duration;
             if ((u32)&value[1] != 0) {
-                obj = (T80207050_ref *)value[1];
+                obj = (T_AdvMessage_StatePrint_ref *)value[1];
                 if (obj != NULL && --obj->f8 == 0) IzFree(obj, 0);
             }
         }
@@ -1076,8 +1076,8 @@ void AdvMessage_State3(Obj8040A794 *arg0) {
         arg0->f9C = arg0->f3C;
         arg0->f58++;
     case 1:
-        step = (f32)lbl_8043B210.f0 * lbl_8043B210.f44;
-        arg0->f9C -= step * fn_80091DE0();
+        step = (f32)gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
+        arg0->f9C -= step * MrsGetFadeSpeed();
         if (arg0->f9C < 0.0f) arg0->f9C = 0.0f;
         if (arg0->f38 != 0) {
             arg0->f94 = 1.0f - arg0->f9C / arg0->f3C;
@@ -1099,30 +1099,30 @@ void AdvMessage_State3(Obj8040A794 *arg0) {
     }
 }
 
-typedef struct T_fn_80207050_x105 {
+typedef struct T_AdvMessage_StatePrint_x105 {
     u8 pad0[0x4];
     u32 f4;
-} T_fn_80207050_x105;
+} T_AdvMessage_StatePrint_x105;
 void *MrsGetUnit(M2C_UNK);
 /* the registered object with this id (MrsGetUnit returns it untyped) */
-static inline T_fn_80207050_x105 *GetObj_80207050(s32 id) { return (T_fn_80207050_x105 *)MrsGetUnit(id); }
+static inline T_AdvMessage_StatePrint_x105 *GetObj_80207050(s32 id) { return (T_AdvMessage_StatePrint_x105 *)MrsGetUnit(id); }
 void AdvMessage_StatePrint(Obj8040A7A0 *arg0) {
     void *MrsGetUnit(s32);
     void *ScrSystem_Get(void);
     void *ScrSystem_FindHandle(void *, s32);
     void ScrReadFlag(void *, s32, s32);
     s32 __cvt_fp2unsigned(f32);
-    s32 fn_80091B58(void);
-    s32 fn_80092B6C(s32, u32);
+    s32 MrsGetMesAutoMode(void);
+    s32 MrsPad_IsTrigger(s32, u32);
     void MrsUnit_InsertCommand1(void *, u32, void *);
     M2C_UNK IzFree(void *, s32);
     void *ScrFlag_Get(void);
-    s32 fn_800A38B0(void *, void *, s32);
+    s32 ScrFlag_GetMesMark(void *, void *, s32);
     void ScrWriteFlag(s32, s32, void *);
-    s32 fn_800914AC(void);
+    s32 MrsIsSkip(void);
     s32 GnkMsPlayVoiceById(s32, s32, s32);
-    void *fn_8008F528(s32);
-    M2C_UNK fn_800179FC(void *, const u8 *, ...);
+    void *MrsMemory_GetAreaAddr(s32);
+    M2C_UNK GnkTagErrorf(void *, const u8 *, ...);
     s32 MrsLipsync_OpenHandle(void *, void *, s32, s32);
     s32 GnkMsIsVoicePlaying(s32);
     void MrsUnit_PostCommand5(void *, u32, void *, void *, void *, void *, void *);
@@ -1135,37 +1135,37 @@ void AdvMessage_StatePrint(Obj8040A7A0 *arg0) {
     extern const Str803C92E8 lbl_803C92E8;
     typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
     Variant v1, v2, v;
-    void *p29; T_fn_80207050_p30 *p30;
+    void *p29; T_AdvMessage_StatePrint_p30 *p30;
     s32 n, i28, i26, i27, i25, i24, i23, i31, value, count;
 void *a24p,*a28p,*a2cp,*a30p;
     s32 blocked,disallow;
-    f32 fn_8009195C(void);s32 GnkMsIsVoicePlayEnd(s32);s32 fn_800160C8(void);
+    f32 MrsGetMesPageWait(void);s32 GnkMsIsVoicePlayEnd(s32);s32 GnkGetSequenceId(void);
     s32 menuB,menuA,param;
     void *a34;
     s32 a30,a2c,a28,a24,t,event10,event20,event30,begin30,event40,endResult;
-    T80207050_ref *ref;
+    T_AdvMessage_StatePrint_ref *ref;
 void *controller; ScriptObject *dialog;
     Variant v7,v6,v28,v10,v11,v12,v13,v20,v21,v22,v23,v30,v31,v35,v36;
     f32 fade, rate;
 struct {f32 v;} elapsed;
     T_fn_802064AC_obj *menu;
-    f32 fn_80091DE0(void);
+    f32 MrsGetFadeSpeed(void);
 void *GnkTask_New(s32);s32 GnkGetBufferHeap(void);
-void *SysStartMenu_ctor(void*,void*,s32,s32,s32);s32 fn_800DB4EC(void*);
+void *SysStartMenu_ctor(void*,void*,s32,s32,s32);s32 SysStartMenu_IsAlive(void*);
 void *LdBromideViewer_ctor(void*,void*);
 void MrsUnit_PostCommand1(void*,u32,void*);
-void *GnuWipeManager_Get(void);s32 fn_8000FD20(void);
-void *fn_800BFEDC(void*,void*,s32,u32);void fn_800BFF78(void*,f32);
+void *GnuWipeManager_Get(void);s32 GnkEnvGetLastIndex(void);
+void *GnuWipeFade_ctor(void*,void*,s32,u32);void GnuWipeFade_SetParam(void*,f32);
 void GnuWipeManager_SetWipe(void*,void*);void GnuWipeManager_SetVisible(void*,s32);
 void GnuWipeManager_Start(void*);void GnuWipeManager_StartOut(void*);s32 GnuWipeManager_IsBusy(void*);
-void fn_800A38A4(void*,void*,s32);M2C_UNK MrsUnit_SetResult(void*,s32*);
+void ScrFlag_SetMesMark(void*,void*,s32);M2C_UNK MrsUnit_SetResult(void*,s32*);
 
-    void fn_800BA7A4(void *); void fn_800BA7B4(void *);
+    void GnuTextBuf_SetDirty(void *); void GnuTextBuf_CommitDirty(void *);
 
     MrsGetUnit(0x105);
     n = arg0->f34;
     p29 = (n >= 1) ? arg0->f38 : NULL;
-    p30 = (T_fn_80207050_p30 *)((n >= 3) ? ScrSystem_FindHandle(ScrSystem_Get(), arg0->f40) : NULL);
+    p30 = (T_AdvMessage_StatePrint_p30 *)((n >= 3) ? ScrSystem_FindHandle(ScrSystem_Get(), arg0->f40) : NULL);
     n = arg0->f34;
     i28 = (n >= 6) ? arg0->f4C : -1;
     if(p30 != NULL)i24=p30->f14;else i24=0;
@@ -1180,7 +1180,7 @@ void fn_800A38A4(void*,void*,s32);M2C_UNK MrsUnit_SetResult(void*,s32*);
     if (value == 0) {
         if ((u32)__cvt_fp2unsigned(255.0f * (arg0->f94 * arg0->f98)) == 0xff) i26 = 1;
     }
-    if (&v1.obj != NULL && (ref=(T80207050_ref *)v1.obj) != NULL) {
+    if (&v1.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v1.obj) != NULL) {
         count = ref->f8 - 1;
         ref->f8 = count;
         if (count == 0) IzFree(ref, 0);
@@ -1194,24 +1194,24 @@ void fn_800A38A4(void*,void*,s32);M2C_UNK MrsUnit_SetResult(void*,s32*);
     if (value == 0) {
         if ((u32)__cvt_fp2unsigned(255.0f * (arg0->f94 * arg0->f98)) == 0xff) i25 = 1;
     }
-    if (&v2.obj != NULL && (ref=(T80207050_ref *)v2.obj) != NULL) {
+    if (&v2.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v2.obj) != NULL) {
         count = ref->f8 - 1;
         ref->f8 = count;
         if (count == 0) IzFree(ref, 0);
     }
 
-    if (fn_80091B58() != 0 && i25 != 0 && !(arg0->f4 & 0x4000)) {
-        if (((s32(*)(u64))fn_80092B6C)(0x10080) != 0
-            || ((s32(*)(u64))fn_80092B6C)(0x20100) != 0
-            || ((s32(*)(u64))fn_80092B6C)(0x100010) != 0
-            || ((s32(*)(u64))fn_80092B6C)(0x200020) != 0
-            || ((s32(*)(u64))fn_80092B6C)(0x41000) != 0
-            || ((s32(*)(u64))fn_80092B6C)(0x82000) != 0) {
+    if (MrsGetMesAutoMode() != 0 && i25 != 0 && !(arg0->f4 & 0x4000)) {
+        if (((s32(*)(u64))MrsPad_IsTrigger)(0x10080) != 0
+            || ((s32(*)(u64))MrsPad_IsTrigger)(0x20100) != 0
+            || ((s32(*)(u64))MrsPad_IsTrigger)(0x100010) != 0
+            || ((s32(*)(u64))MrsPad_IsTrigger)(0x200020) != 0
+            || ((s32(*)(u64))MrsPad_IsTrigger)(0x41000) != 0
+            || ((s32(*)(u64))MrsPad_IsTrigger)(0x82000) != 0) {
             arg0->f4 |= 4;
         }
     }
 
-    i31 = fn_80091B58() != 0 && !(arg0->f4 & 4);
+    i31 = MrsGetMesAutoMode() != 0 && !(arg0->f4 & 4);
 
     switch (arg0->f58) {
     case 0:
@@ -1226,41 +1226,41 @@ void fn_800A38A4(void*,void*,s32);M2C_UNK MrsUnit_SetResult(void*,s32*);
         if (i28 >= 0) {
             void *mgr = ScrFlag_Get();
             if (mgr != NULL) {
-                v.value.i = fn_800A38B0(mgr, p29, i28);
+                v.value.i = ScrFlag_GetMesMark(mgr, p29, i28);
                 v.obj = NULL;
                 v.type = 0;
                 ScrWriteFlag(3, 0x12, &v);
-                if (&v.obj != NULL && (ref=(T80207050_ref *)v.obj) != NULL) {
+                if (&v.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v.obj) != NULL) {
                     count = ref->f8 - 1;
                     ref->f8 = count;
                     if (count == 0) IzFree(ref, 0);
                 }
             }
         }
-        if (i27 > 0 && fn_800914AC() == 0) {
+        if (i27 > 0 && MrsIsSkip() == 0) {
             T_fn_802064AC_obj *m;
             void *r;
             arg0->fC8 = GnkMsPlayVoiceById(i27, 1, 0);
             m = (T_fn_802064AC_obj *)MrsGetUnit(0x117);
-            if (m->f4 & 0x8000) r = fn_8008F528(1);
+            if (m->f4 & 0x8000) r = MrsMemory_GetAreaAddr(1);
             else r = NULL;
             if (r == NULL) {
-                fn_800179FC(arg0, lbl_803C92E8.s41);
+                GnkTagErrorf(arg0, lbl_803C92E8.s41);
             } else if (MrsLipsync_OpenHandle(arg0->fCC, r, i27, 0) != 0) {
                 arg0->f4 |= 8;
             }
         }
         arg0->f58 = arg0->f58 + 1;
     case 2: {
-        T80207050_ref *q;
+        T_AdvMessage_StatePrint_ref *q;
         if (arg0->fC8 != -1 && GnkMsIsVoicePlaying(arg0->fC8) == 0) break;
-        q = (T80207050_ref *)arg0->fB8;
+        q = (T_AdvMessage_StatePrint_ref *)arg0->fB8;
         if (q != NULL) {
             count = q->f8 - 1;
             q->f8 = count;
             if (count == 0) IzFree(q, 0);
         }
-        q = (T80207050_ref *)arg0->fBC;
+        q = (T_AdvMessage_StatePrint_ref *)arg0->fBC;
         if (q != NULL) q->f8++;
         arg0->fB8 = q;
         a24 = arg0->fC8 != -1;
@@ -1280,42 +1280,42 @@ a24p=&a24;
         arg0->f58 = arg0->f58 + 1;
         break;
     case 4:
-        if (i23 != 0 && ((s32(*)(u64))fn_80092B6C)(0x2000000) != 0) {
+        if (i23 != 0 && ((s32(*)(u64))MrsPad_IsTrigger)(0x2000000) != 0) {
             arg0->f110 = 1;
             goto finish;
         }
         if (arg0->fC8 == -1) {
             if (!(arg0->fB4->f4 & 0x80000000)) {
-                fn_802063A0(arg0);
+                AdvMessage_ResetLipShape(arg0);
                 goto nextState;
             }
-            if ((((s32(*)(u64))fn_80092B6C)(0x1000000) != 0 || fn_80092B34(0x2000000) != 0
+            if ((((s32(*)(u64))MrsPad_IsTrigger)(0x1000000) != 0 || MrsPad_IsHold(0x2000000) != 0
                 || (arg0->f4 & 4)) && i26 != 0) {
                 arg0->fB4->f4 |= 0x4000;
-                fn_802063A0(arg0);
+                AdvMessage_ResetLipShape(arg0);
                 goto nextState;
             }
         } else {
             if (!(arg0->fB4->f4 & 0x80000000)) {
-                fn_8020624C((AdvMessage *)arg0);
+                AdvMessage_UpdateLipsync((AdvMessage *)arg0);
                 goto nextState;
             }
-            if (((s32(*)(u64))fn_80092B6C)(0x2000000) != 0 && i26 != 0) {
+            if (((s32(*)(u64))MrsPad_IsTrigger)(0x2000000) != 0 && i26 != 0) {
                 arg0->fB4->f4 |= 0x4000;
-                fn_8020640C(arg0);
-                fn_802063A0(arg0);
+                AdvMessage_StopVoice(arg0);
+                AdvMessage_ResetLipShape(arg0);
                 goto nextState;
             }
-            if ((((s32(*)(u64))fn_80092B6C)(0x1000000) != 0 || (arg0->f4 & 4)) && i26 != 0) {
+            if ((((s32(*)(u64))MrsPad_IsTrigger)(0x1000000) != 0 || (arg0->f4 & 4)) && i26 != 0) {
                 arg0->fB4->f4 |= 0x4000;
-                fn_8020624C((AdvMessage *)arg0);
+                AdvMessage_UpdateLipsync((AdvMessage *)arg0);
                 goto nextState;
             }
-            if (fn_800914AC() != 0 && i26 != 0) {
-                fn_8020640C(arg0);
+            if (MrsIsSkip() != 0 && i26 != 0) {
+                AdvMessage_StopVoice(arg0);
             }
         }
-        fn_8020624C((AdvMessage *)arg0);break;
+        AdvMessage_UpdateLipsync((AdvMessage *)arg0);break;
     case 5:
 nextState:
         arg0->f9C = 0.0f;
@@ -1330,66 +1330,66 @@ resetState:
             MrsResSlot_Command1(arg0->fA4->f38->f8, 3, &t);
             arg0->f4 |= 2;
         }
-        if (((s32(*)(u64))fn_80092B6C)(0x1000000) != 0 && i25 != 0) {
+        if (((s32(*)(u64))MrsPad_IsTrigger)(0x1000000) != 0 && i25 != 0) {
             SysRequestAdvSE(0xE, 0, 0);
             goto finish;
         }
 
 if(arg0->fC8!=-1){
-if(((((s32(*)(u64))fn_80092B6C)(0x2000000)||fn_800914AC())&&i26)||GnkMsIsVoicePlayEnd(arg0->fC8)){fn_8020640C(arg0);fn_802063A0(arg0);}else fn_8020624C((AdvMessage *)arg0);
+if(((((s32(*)(u64))MrsPad_IsTrigger)(0x2000000)||MrsIsSkip())&&i26)||GnkMsIsVoicePlayEnd(arg0->fC8)){AdvMessage_StopVoice(arg0);AdvMessage_ResetLipShape(arg0);}else AdvMessage_UpdateLipsync((AdvMessage *)arg0);
 }
-if((i31||fn_800914AC())&&arg0->fC8==-1){
-elapsed.v=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
+if((i31||MrsIsSkip())&&arg0->fC8==-1){
+elapsed.v=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 arg0->f9C+=elapsed.v;
-if(arg0->f9C>fn_8009195C() && (u32)__cvt_fp2unsigned(255.0f*(arg0->f94*arg0->f98))==0xFF)goto finish;
+if(arg0->f9C>MrsGetMesPageWait() && (u32)__cvt_fp2unsigned(255.0f*(arg0->f94*arg0->f98))==0xFF)goto finish;
 goto checkFinish;
 }
-if(((s32(*)(u64))fn_80092B6C)(0x82000)&&(u32)__cvt_fp2unsigned(255.0f*(arg0->f94*arg0->f98))==0xFF){
+if(((s32(*)(u64))MrsPad_IsTrigger)(0x82000)&&(u32)__cvt_fp2unsigned(255.0f*(arg0->f94*arg0->f98))==0xFF){
 ScrReadFlag(&v7,2,7);if(v7.type==0)value=v7.value.i;else if(v7.type==1)value=(s32)v7.value.f;else value=0;
 blocked=1;disallow=0;
 if(value||(arg0->f4&0x2000))disallow=1;
 if(!disallow&&((s32(*)(void*))fn_80206450)(arg0))blocked=0;
-if (&v7.obj != NULL && (ref=(T80207050_ref *)v7.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
+if (&v7.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v7.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
 if(!blocked)goto menu10;
 SysRequestAdvSE(3,0,0);
 }
-if(((s32(*)(u64))fn_80092B6C)(0x41000)&&(u32)__cvt_fp2unsigned(255.0f*(arg0->f94*arg0->f98))==0xFF){
+if(((s32(*)(u64))MrsPad_IsTrigger)(0x41000)&&(u32)__cvt_fp2unsigned(255.0f*(arg0->f94*arg0->f98))==0xFF){
 ScrReadFlag(&v6,2,6);if(v6.type==0)value=v6.value.i;else if(v6.type==1)value=(s32)v6.value.f;else value=0;
 blocked=1;if(value==0&&((s32(*)(void*))fn_80206450)(arg0))blocked=0;
-if (&v6.obj != NULL && (ref=(T80207050_ref *)v6.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
+if (&v6.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v6.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
 if(!blocked)goto menu20;
 SysRequestAdvSE(3,0,0);
 }
-if(((s32(*)(u64))fn_80092B6C)(0x20100)&&(u32)__cvt_fp2unsigned(255.0f*(arg0->f94*arg0->f98))==0xFF){
+if(((s32(*)(u64))MrsPad_IsTrigger)(0x20100)&&(u32)__cvt_fp2unsigned(255.0f*(arg0->f94*arg0->f98))==0xFF){
 ScrReadFlag(&v28,2,0x1C);if(v28.type==0)value=v28.value.i;else if(v28.type==1)value=(s32)v28.value.f;else value=0;
 disallow=1;blocked=0;if(value||!((s32(*)(void*))fn_80206450)(arg0))blocked=1;
-if(!blocked&&fn_800160C8()/1000!=2)disallow=0;
-if (&v28.obj != NULL && (ref=(T80207050_ref *)v28.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
+if(!blocked&&GnkGetSequenceId()/1000!=2)disallow=0;
+if (&v28.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v28.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
 if(!disallow)goto menu30;
 SysRequestAdvSE(3,0,0);
 }
 checkFinish:
-if(i23&&((s32(*)(u64))fn_80092B6C)(0x2000000)){arg0->f110=1;goto finish;}
+if(i23&&((s32(*)(u64))MrsPad_IsTrigger)(0x2000000)){arg0->f110=1;goto finish;}
 break;
 
 case 10:
 menu10:
 arg0->f58=10;
-fn_8020640C(arg0);fn_802063A0(arg0);
+AdvMessage_StopVoice(arg0);AdvMessage_ResetLipShape(arg0);
 event10=3;MrsResSlot_Command1(arg0->fA4->f38->f8,3,&event10);
 arg0->f4=(arg0->f4&~2)|0xC000;
 MrsUnit_PostCommand0(MrsGetUnit(0x1003),1);
 ScrReadFlag(&v10,2,1);if(v10.type==0) fade=(f32)v10.value.i;else if(v10.type==1) fade=v10.value.f;else fade=0.0f;
-arg0->f9C=fade;if (&v10.obj != NULL && (ref=(T80207050_ref *)v10.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
+arg0->f9C=fade;if (&v10.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v10.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
 arg0->f58++;break;
 case 11:
-rate=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
-arg0->f9C-=rate*fn_80091DE0();
+rate=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
+arg0->f9C-=rate*MrsGetFadeSpeed();
 if(arg0->f9C<0.0f)arg0->f9C=0.0f;
 ScrReadFlag(&v11,2,1);if(v11.type==0) fade=(f32)v11.value.i;else if(v11.type==1) fade=v11.value.f;else fade=0.0f;
-arg0->f94=arg0->f9C/fade;if (&v11.obj != NULL && (ref=(T80207050_ref *)v11.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
+arg0->f94=arg0->f9C/fade;if (&v11.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v11.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
 if(0.0f==arg0->f9C){
-fn_800BA7A4(arg0->fB4->f98);
+GnuTextBuf_SetDirty(arg0->fB4->f98);
 MrsUnit_PostCommand0(MrsGetUnit(0x1003),0x10031000);
 arg0->f58++;}
 break;
@@ -1404,15 +1404,15 @@ arg0->f4&=~0x80;
 }
 if(menu->f4&0x80000000)break;
 ScrReadFlag(&v12,2,1);if(v12.type==0) fade=(f32)v12.value.i;else if(v12.type==1) fade=v12.value.f;else fade=0.0f;
-arg0->f9C=fade;if (&v12.obj != NULL && (ref=(T80207050_ref *)v12.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
-fn_800BA7B4(arg0->fB4->f98);
+arg0->f9C=fade;if (&v12.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v12.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
+GnuTextBuf_CommitDirty(arg0->fB4->f98);
 arg0->f58++;break;
 case 13:
-rate=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
-arg0->f9C-=rate*fn_80091DE0();
+rate=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
+arg0->f9C-=rate*MrsGetFadeSpeed();
 if(arg0->f9C<0.0f)arg0->f9C=0.0f;
 ScrReadFlag(&v13,2,1);if(v13.type==0) fade=(f32)v13.value.i;else if(v13.type==1) fade=v13.value.f;else fade=0.0f;
-arg0->f94=1.0f-arg0->f9C/fade;if (&v13.obj != NULL && (ref=(T80207050_ref *)v13.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
+arg0->f94=1.0f-arg0->f9C/fade;if (&v13.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v13.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
 if(0.0f==arg0->f9C)arg0->f58++;
 break;
 case 14:
@@ -1422,31 +1422,31 @@ goto resetState;
 
 case 20:
 menu20:
-arg0->f58=20;fn_8020640C(arg0);fn_802063A0(arg0);event20=3;MrsResSlot_Command1(arg0->fA4->f38->f8,3,&event20);
+arg0->f58=20;AdvMessage_StopVoice(arg0);AdvMessage_ResetLipShape(arg0);event20=3;MrsResSlot_Command1(arg0->fA4->f38->f8,3,&event20);
 arg0->f4=(arg0->f4&~2)|0x4000;
 fn_802064AC((s32)arg0,&menuA,&menuB);
 dialog=(ScriptObject *)GnkTask_New(0xCC);if(dialog)dialog=(ScriptObject *)SysStartMenu_ctor(dialog,arg0,GnkGetBufferHeap(),menuA,menuB);
-arg0->f104=(Obj803DFE00 *)dialog;
-ScrReadFlag(&v20,2,1);if(v20.type==0) fade=(f32)v20.value.i;else if(v20.type==1) fade=v20.value.f;else fade=0.0f; arg0->f9C=fade;if (&v20.obj != NULL && (ref=(T80207050_ref *)v20.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}arg0->f58++;break;
-case 21:rate=(f32)lbl_8043B210.f0*lbl_8043B210.f44;arg0->f9C-=rate*fn_80091DE0();if(arg0->f9C<0.0f)arg0->f9C=0.0f;ScrReadFlag(&v21,2,1);if(v21.type==0) fade=(f32)v21.value.i;else if(v21.type==1) fade=v21.value.f;else fade=0.0f; arg0->f94=arg0->f9C/fade;if (&v21.obj != NULL && (ref=(T80207050_ref *)v21.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}if(0.0f!=arg0->f9C)break;arg0->f58++;
+arg0->f104=(GnkTask *)dialog;
+ScrReadFlag(&v20,2,1);if(v20.type==0) fade=(f32)v20.value.i;else if(v20.type==1) fade=v20.value.f;else fade=0.0f; arg0->f9C=fade;if (&v20.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v20.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}arg0->f58++;break;
+case 21:rate=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;arg0->f9C-=rate*MrsGetFadeSpeed();if(arg0->f9C<0.0f)arg0->f9C=0.0f;ScrReadFlag(&v21,2,1);if(v21.type==0) fade=(f32)v21.value.i;else if(v21.type==1) fade=v21.value.f;else fade=0.0f; arg0->f94=arg0->f9C/fade;if (&v21.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v21.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}if(0.0f!=arg0->f9C)break;arg0->f58++;
 case 22:
-if(fn_800DB4EC(arg0->f104)&&!(arg0->f104->f4&0x8000000)){GetObj_80207050(0x105)->f4|=0x8000;arg0->f4|=0x80;}else{GetObj_80207050(0x105)->f4&=~0x8000;arg0->f4&=~0x80;}
+if(SysStartMenu_IsAlive(arg0->f104)&&!(arg0->f104->f4&0x8000000)){GetObj_80207050(0x105)->f4|=0x8000;arg0->f4|=0x80;}else{GetObj_80207050(0x105)->f4&=~0x8000;arg0->f4&=~0x80;}
 if(!(arg0->f104->f4&0x8000000))break;
-dialog=(ScriptObject *)arg0->f104;if(dialog){dialog->m800074F8();arg0->f104=0;}ScrReadFlag(&v22,2,1);if(v22.type==0) fade=(f32)v22.value.i;else if(v22.type==1) fade=v22.value.f;else fade=0.0f; arg0->f9C=fade;if (&v22.obj != NULL && (ref=(T80207050_ref *)v22.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}arg0->f58++;
-case 23:rate=(f32)lbl_8043B210.f0*lbl_8043B210.f44;arg0->f9C-=rate*fn_80091DE0();if(arg0->f9C<0.0f)arg0->f9C=0.0f;ScrReadFlag(&v23,2,1);if(v23.type==0) fade=(f32)v23.value.i;else if(v23.type==1) fade=v23.value.f;else fade=0.0f; arg0->f94=1.0f-arg0->f9C/fade;if (&v23.obj != NULL && (ref=(T80207050_ref *)v23.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}if(0.0f!=arg0->f9C)break;arg0->f58++;
+dialog=(ScriptObject *)arg0->f104;if(dialog){dialog->m800074F8();arg0->f104=0;}ScrReadFlag(&v22,2,1);if(v22.type==0) fade=(f32)v22.value.i;else if(v22.type==1) fade=v22.value.f;else fade=0.0f; arg0->f9C=fade;if (&v22.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v22.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}arg0->f58++;
+case 23:rate=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;arg0->f9C-=rate*MrsGetFadeSpeed();if(arg0->f9C<0.0f)arg0->f9C=0.0f;ScrReadFlag(&v23,2,1);if(v23.type==0) fade=(f32)v23.value.i;else if(v23.type==1) fade=v23.value.f;else fade=0.0f; arg0->f94=1.0f-arg0->f9C/fade;if (&v23.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v23.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}if(0.0f!=arg0->f9C)break;arg0->f58++;
 case 24:
 arg0->f4&=~0x4000;
 goto resetState;
 case 30:
 menu30:
-arg0->f58=30;fn_8020640C(arg0);fn_802063A0(arg0);event30=3;MrsResSlot_Command1(arg0->fA4->f38->f8,3,&event30);
+arg0->f58=30;AdvMessage_StopVoice(arg0);AdvMessage_ResetLipShape(arg0);event30=3;MrsResSlot_Command1(arg0->fA4->f38->f8,3,&event30);
 arg0->f4=(arg0->f4&~2)|0x4000;
-ScrReadFlag(&v30,2,1);if(v30.type==0) fade=(f32)v30.value.i;else if(v30.type==1) fade=v30.value.f;else fade=0.0f; arg0->f9C=fade;if (&v30.obj != NULL && (ref=(T80207050_ref *)v30.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
+ScrReadFlag(&v30,2,1);if(v30.type==0) fade=(f32)v30.value.i;else if(v30.type==1) fade=v30.value.f;else fade=0.0f; arg0->f9C=fade;if (&v30.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v30.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}
 dialog=(ScriptObject *)GnkTask_New(0x544);if(dialog)dialog=(ScriptObject *)LdBromideViewer_ctor(dialog,arg0);
-arg0->f108=(Obj803DFE00 *)dialog;begin30=1;MrsUnit_PostCommand1(dialog,0x20001000,&begin30);
+arg0->f108=(GnkTask *)dialog;begin30=1;MrsUnit_PostCommand1(dialog,0x20001000,&begin30);
 arg0->f58++;break;
-case 31:rate=(f32)lbl_8043B210.f0*lbl_8043B210.f44;arg0->f9C-=rate*fn_80091DE0();if(arg0->f9C<0.0f)arg0->f9C=0.0f;ScrReadFlag(&v31,2,1);if(v31.type==0) fade=(f32)v31.value.i;else if(v31.type==1) fade=v31.value.f;else fade=0.0f; arg0->f94=arg0->f9C/fade;if (&v31.obj != NULL && (ref=(T80207050_ref *)v31.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}if(0.0f!=arg0->f9C)break;arg0->f58++;break;
-case 32:controller=GnuWipeManager_Get();dialog=(ScriptObject *)GnkTask_New(0x84);if(dialog)dialog=(ScriptObject *)fn_800BFEDC(dialog,controller,fn_8000FD20(),0xFFFF);fn_800BFF78(dialog,12.0f);GnuWipeManager_SetWipe(controller,dialog);
+case 31:rate=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;arg0->f9C-=rate*MrsGetFadeSpeed();if(arg0->f9C<0.0f)arg0->f9C=0.0f;ScrReadFlag(&v31,2,1);if(v31.type==0) fade=(f32)v31.value.i;else if(v31.type==1) fade=v31.value.f;else fade=0.0f; arg0->f94=arg0->f9C/fade;if (&v31.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v31.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}if(0.0f!=arg0->f9C)break;arg0->f58++;break;
+case 32:controller=GnuWipeManager_Get();dialog=(ScriptObject *)GnkTask_New(0x84);if(dialog)dialog=(ScriptObject *)GnuWipeFade_ctor(dialog,controller,GnkEnvGetLastIndex(),0xFFFF);GnuWipeFade_SetParam(dialog,12.0f);GnuWipeManager_SetWipe(controller,dialog);
 GnuWipeManager_SetVisible(controller,1);GnuWipeManager_Start(controller);arg0->f58++;
 case 33:
 if(GnuWipeManager_IsBusy(GnuWipeManager_Get()))break;
@@ -1456,11 +1456,11 @@ arg0->f58++;break;
 case 34:
 if(arg0->f108->f4&0x80000000)break;
 dialog=(ScriptObject *)arg0->f108;if(dialog){dialog->m800074F8();arg0->f108=0;}GetObj_80207050(0x105)->f4&=~0x8000;arg0->f4&=~0x80;
-controller=GnuWipeManager_Get();dialog=(ScriptObject *)GnkTask_New(0x84);if(dialog)dialog=(ScriptObject *)fn_800BFEDC(dialog,controller,fn_8000FD20(),0xFFFF);fn_800BFF78(dialog,12.0f);GnuWipeManager_SetWipe(controller,dialog);GnuWipeManager_Start(controller);GnuWipeManager_StartOut(controller);arg0->f58++;break;
+controller=GnuWipeManager_Get();dialog=(ScriptObject *)GnkTask_New(0x84);if(dialog)dialog=(ScriptObject *)GnuWipeFade_ctor(dialog,controller,GnkEnvGetLastIndex(),0xFFFF);GnuWipeFade_SetParam(dialog,12.0f);GnuWipeManager_SetWipe(controller,dialog);GnuWipeManager_Start(controller);GnuWipeManager_StartOut(controller);arg0->f58++;break;
 case 35:
 if(GnuWipeManager_IsBusy(GnuWipeManager_Get()))break;
-ScrReadFlag(&v35,2,1);if(v35.type==0) fade=(f32)v35.value.i;else if(v35.type==1) fade=v35.value.f;else fade=0.0f; arg0->f9C=fade;if (&v35.obj != NULL && (ref=(T80207050_ref *)v35.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}arg0->f58++;
-case 36:rate=(f32)lbl_8043B210.f0*lbl_8043B210.f44;arg0->f9C-=rate*fn_80091DE0();if(arg0->f9C<0.0f)arg0->f9C=0.0f;ScrReadFlag(&v36,2,1);if(v36.type==0) fade=(f32)v36.value.i;else if(v36.type==1) fade=v36.value.f;else fade=0.0f; arg0->f94=1.0f-arg0->f9C/fade;if (&v36.obj != NULL && (ref=(T80207050_ref *)v36.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}if(0.0f!=arg0->f9C)break;arg0->f58++;
+ScrReadFlag(&v35,2,1);if(v35.type==0) fade=(f32)v35.value.i;else if(v35.type==1) fade=v35.value.f;else fade=0.0f; arg0->f9C=fade;if (&v35.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v35.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}arg0->f58++;
+case 36:rate=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;arg0->f9C-=rate*MrsGetFadeSpeed();if(arg0->f9C<0.0f)arg0->f9C=0.0f;ScrReadFlag(&v36,2,1);if(v36.type==0) fade=(f32)v36.value.i;else if(v36.type==1) fade=v36.value.f;else fade=0.0f; arg0->f94=1.0f-arg0->f9C/fade;if (&v36.obj != NULL && (ref=(T_AdvMessage_StatePrint_ref *)v36.obj) != NULL) {count=ref->f8-1;ref->f8=count;if(count==0)IzFree(ref,0);}if(0.0f!=arg0->f9C)break;arg0->f58++;
 case 37:
 arg0->f4&=~0x4000;
 goto resetState;
@@ -1468,14 +1468,14 @@ case 40:
 finish:
 arg0->f58=40;
 arg0->fB4->f4|=0x4000;
-fn_802063A0(arg0);fn_8020640C(arg0);arg0->f58++;
+AdvMessage_ResetLipShape(arg0);AdvMessage_StopVoice(arg0);arg0->f58++;
 case 41:
 if(arg0->fB4->f4&0x80000000)break;
 MrsUnit_PostCommand0(arg0->fB4,0x1121003);
 event40=3;MrsResSlot_Command1(arg0->fA4->f38->f8,3,&event40);
 if(p30)p30->f1C--;
 arg0->f10C=0;
-if(i28>=0){menu=(T_fn_802064AC_obj *)ScrFlag_Get();if(menu)fn_800A38A4(menu,p29,i28);}
+if(i28>=0){menu=(T_fn_802064AC_obj *)ScrFlag_Get();if(menu)ScrFlag_SetMesMark(menu,p29,i28);}
 arg0->f4&=~6;
 endResult=arg0->f110;MrsUnit_SetResult(arg0,&endResult);
 break;
@@ -1484,7 +1484,7 @@ break;
     }
     (void) p29; (void) i28; (void) i24; (void) i27; (void) i23; (void) i26; (void) i31;
 }
-void *AdvMessage_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvMessage_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvMessage_Phase2Pre, (void *)IzTask_Phase2Post, (void *)AdvMessage_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)AdvMessage_Slot38, (void *)MrsUnit_PrintStatus };
+void *AdvMessage_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvMessage_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvMessage_Phase2Pre, (void *)IzTask_Phase2Post, (void *)AdvMessage_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)AdvMessage_SaveHsl, (void *)MrsUnit_PrintStatus };
 void *lbl_8040A770[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_StateLoad };
 void *lbl_8040A77C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_State1 };
 void *lbl_8040A788[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_State2 };
@@ -1495,21 +1495,21 @@ void *lbl_8040A7B8[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvM
 
 void AdvMessage_State6(Obj8040A7B8 *arg0) {
  s32 GnkMsPlayVoiceById(s32,s32,s32); void GnkMsPauseVoice(s32,s32); s32 GnkMsIsVoicePlaying(s32); s32 GnkMsIsVoicePlayEnd(s32);
- s32 MrsLipsync_OpenHandle(void*,void*,s32,s32); void *fn_8008F528(s32);
+ s32 MrsLipsync_OpenHandle(void*,void*,s32,s32); void *MrsMemory_GetAreaAddr(s32);
  M2C_UNK MrsUnit_SetResult(void*,s32*); void *MrsGetUnit(s32);
  void *ScrSystem_Get(void); void *ScrSystem_FindHandle(void*,s32);
  void GnuTextBuf_Clear(s32); void GnuTextBuf_Print(s32,s32);
- void fn_8020640C(void*); void fn_802063A0(void*); void fn_8020624C(AdvMessage *);
- s32 zero; s32 id=arg0->f38; T80208E28_self_fA4_f38 *obj; void *actor; s32 flag=0;
+ void AdvMessage_StopVoice(void*); void AdvMessage_ResetLipShape(void*); void AdvMessage_UpdateLipsync(AdvMessage *);
+ s32 zero; s32 id=arg0->f38; T_AdvSetFaceEffect_self_fA4_f38 *obj; void *actor; s32 flag=0;
  if(arg0->f34>=2 && arg0->f3C!=0) flag=1;
- if(flag) obj=(T80208E28_self_fA4_f38 *)ScrSystem_FindHandle(ScrSystem_Get(),arg0->f3C); else obj=0;
+ if(flag) obj=(T_AdvSetFaceEffect_self_fA4_f38 *)ScrSystem_FindHandle(ScrSystem_Get(),arg0->f3C); else obj=0;
  switch(arg0->f58) {
  case 0:
  arg0->f4&=~8;
  arg0->fC8=-1;
  arg0->f110=0;
  arg0->fC8=GnkMsPlayVoiceById(id,1,0);
- if(GetObj_80207050(0x117)->f4&0x8000) actor=fn_8008F528(1); else actor=0;
+ if(GetObj_80207050(0x117)->f4&0x8000) actor=MrsMemory_GetAreaAddr(1); else actor=0;
  if(actor && MrsLipsync_OpenHandle(arg0->fCC,actor,id,0)) arg0->f4|=8;
  arg0->f58++;
  case 1:
@@ -1523,8 +1523,8 @@ void AdvMessage_State6(Obj8040A7B8 *arg0) {
  arg0->f58++;
  } break;
  case 2:
- if(GnkMsIsVoicePlayEnd(arg0->fC8)) {fn_8020640C(arg0);fn_802063A0(arg0);}
- else {fn_8020624C((AdvMessage *)arg0);break;}
+ if(GnkMsIsVoicePlayEnd(arg0->fC8)) {AdvMessage_StopVoice(arg0);AdvMessage_ResetLipShape(arg0);}
+ else {AdvMessage_UpdateLipsync((AdvMessage *)arg0);break;}
  case 30:
  arg0->f58=30;
  if(obj) obj->f1C--;
@@ -1537,7 +1537,7 @@ void AdvMessage_State6(Obj8040A7B8 *arg0) {
 
 #pragma fp_contract off
 void AdvMessage_StateLips(Obj8040A7AC *arg0) {
-M2C_UNK fn_800179FC(void *,const u8 *,...);
+M2C_UNK GnkTagErrorf(void *,const u8 *,...);
 M2C_UNK MrsUnit_SetResult(void *,s32 *);
 M2C_UNK MrsResSlot_Command1(s32,s32,s32 *);
 extern const Str803C92E8 lbl_803C92E8;
@@ -1548,10 +1548,10 @@ f32 value;
 switch(arg0->f58) {
 case 0:
 flags=arg0->f4;
-if(!(flags&0x40)) {fn_800179FC(arg0,lbl_803C92E8.s54);a=-1;MrsUnit_SetResult(arg0,&a);return;}
+if(!(flags&0x40)) {GnkTagErrorf(arg0,lbl_803C92E8.s54);a=-1;MrsUnit_SetResult(arg0,&a);return;}
 bit=flags&0x10;
-if(bit && arg0->f38==0) {fn_800179FC(arg0,lbl_803C92E8.s67);b=-1;MrsUnit_SetResult(arg0,&b);return;}
-if(!bit && arg0->f38!=0) {fn_800179FC(arg0,lbl_803C92E8.s67);c=-1;MrsUnit_SetResult(arg0,&c);return;}
+if(bit && arg0->f38==0) {GnkTagErrorf(arg0,lbl_803C92E8.s67);b=-1;MrsUnit_SetResult(arg0,&b);return;}
+if(!bit && arg0->f38!=0) {GnkTagErrorf(arg0,lbl_803C92E8.s67);c=-1;MrsUnit_SetResult(arg0,&c);return;}
 arg0->f58++;
 case 1:
 if(arg0->f38!=0) {
@@ -1565,7 +1565,7 @@ arg0->f9C=20.0f;
 }
 arg0->f58++;return;
 case 2:
-value=arg0->f9C-(f32)lbl_8043B210.f0*lbl_8043B210.f44;
+value=arg0->f9C-(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 arg0->f9C=value;
 if(!(value>0.0f)) {
 if(arg0->f38) arg0->f4&=~0x10;
@@ -1577,14 +1577,14 @@ return;
  }
 
 
-typedef struct T_fn_80208E28_f40 {
+typedef struct T_AdvSetFaceEffect_f40 {
     u8 pad0[0x38];
     void* f38;
-} T_fn_80208E28_f40;
-s32 AdvSetFaceEffect(T80208E28_self *arg0,s32 arg1) {
- M2C_UNK fn_800179FC(void*,const u8*,...);
+} T_AdvSetFaceEffect_f40;
+s32 AdvSetFaceEffect(T_AdvSetFaceEffect_self *arg0,s32 arg1) {
+ M2C_UNK GnkTagErrorf(void*,const u8*,...);
  s32 AbkData_GetChunkCount(s32); u32 fn_8001FEB8(s32,s32);
- T_fn_80208E28_f40 *fn_80096314(s32,s32); s32 MrsResSlot_Command0(s32,s32);
+ T_AdvSetFaceEffect_f40 *MrsResList_FindResource(s32,s32); s32 MrsResSlot_Command0(s32,s32);
  M2C_UNK MrsResSlot_Command1(s32,s32,s32*);
  void IzHslNode_Init(Pair*); void IzHsl_GetRoot(Pair*,s32);
  s32 IzHslNode_GetKind(Word*); u64 IzHslNode_GetChildNamed(Pair*,const void*,s32);
@@ -1598,7 +1598,7 @@ s32 AdvSetFaceEffect(T80208E28_self *arg0,s32 arg1) {
  extern const char *lbl_8056F578;
  u32 kind;
  s32 zero;
- T80208E28_self *self;
+ T_AdvSetFaceEffect_self *self;
  s32 active[4];
  s32 count;
  u32 id;
@@ -1621,7 +1621,7 @@ s32 AdvSetFaceEffect(T80208E28_self *arg0,s32 arg1) {
  if(t2.i.lo==self->fF0)break;
  t3.v=IzHslNode_GetNextNamed(&x,lbl_8056F568);x=t3;
  }
- if(IzHslNode_GetKind(&x)==0xc0) {fn_800179FC(self,lbl_803C92E8.s73,self->fF0);return 0;}
+ if(IzHslNode_GetKind(&x)==0xc0) {GnkTagErrorf(self,lbl_803C92E8.s73,self->fF0);return 0;}
  zero=0;
  active[1]=zero;active[2]=zero;active[3]=zero;
  t4.v=IzHslNode_GetChildNamed((Pair*)&x,lbl_8056F56C,0);x=t4;
@@ -1629,12 +1629,12 @@ s32 AdvSetFaceEffect(T80208E28_self *arg0,s32 arg1) {
  t5.v=IzHslNode_GetAttr(&x,lbl_8056F570);id=t5.i.lo;
  t6.v=IzHslNode_GetAttr(&x,lbl_8056F574);kind=t6.i.lo;
  IzHslNode_GetAttr(&x,lbl_8056F578);
- if(kind-1>2) {fn_800179FC(self,lbl_803C92E8.s8D,self->fF0);return 0;}
- p=(T8020923C_temp_r3 *)fn_80096314(self->fA4->f40,2)->f38;
+ if(kind-1>2) {GnkTagErrorf(self,lbl_803C92E8.s8D,self->fF0);return 0;}
+ p=(T8020923C_temp_r3 *)MrsResList_FindResource(self->fA4->f40,2)->f38;
  if(p->f4&0x20000000)script=p->f34;else script=0;
  count=AbkData_GetChunkCount(script);
  for(i=0;i<count;i++)if(id==fn_8001FEB8(script,i))break;
- if(i==count)fn_800179FC(self,lbl_803C92E8.s8D,self->fF0);
+ if(i==count)GnkTagErrorf(self,lbl_803C92E8.s8D,self->fF0);
  else {
  change=1;
  if(MrsResSlot_Command0(self->fA4->f38->h[lbl_803C92D8[kind]],0x105)==0 &&
@@ -1653,7 +1653,7 @@ s32 AdvSetFaceEffect(T80208E28_self *arg0,s32 arg1) {
  return 1;
 }
 
-void fn_80209170(T80208E28_self *arg0) {
+void fn_80209170(T_AdvSetFaceEffect_self *arg0) {
     extern const s32 lbl_803C92D8[4];
     M2C_UNK MrsResSlot_Command1(s32, s32, s32 *);
     s32 sp8;
@@ -1666,9 +1666,9 @@ void fn_80209170(T80208E28_self *arg0) {
     arg0->fF0 = -1;
 }
 
-void fn_80209200(S802063A0 *arg0, s32 arg1) {
-    void fn_802063A0(void *);
-    fn_802063A0(arg0);
+void AdvMessage_SetLipChara(S802063A0 *arg0, s32 arg1) {
+    void AdvMessage_ResetLipShape(void *);
+    AdvMessage_ResetLipShape(arg0);
     arg0->f10C = arg1;
 }
 
@@ -1702,19 +1702,19 @@ typedef struct Entry80209288 {
 
 typedef struct Vec3Words { u32 w[sizeof(Vec3) / 4]; } Vec3Words; /* Vec3 as words: C++ would copy it member by member */
 extern Vec3Words lbl_803C9750;
-void fn_80209288(void) {
-    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)lbl_8040A5E8))[0].pos = *(Vec3Words *)((u8 *)lbl_8040A770);
-    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)lbl_8040A5E8))[1].pos = *(Vec3Words *)((u8 *)lbl_8040A77C);
-    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)lbl_8040A5E8))[2].pos = *(Vec3Words *)((u8 *)lbl_8040A788);
-    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)lbl_8040A5E8))[3].pos = *(Vec3Words *)((u8 *)lbl_8040A794);
-    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)lbl_8040A5E8))[4].pos = *(Vec3Words *)((u8 *)lbl_8040A7A0);
-    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)lbl_8040A5E8))[5].pos = *(Vec3Words *)((u8 *)lbl_8040A7AC);
-    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)lbl_8040A5E8))[6].pos = *(Vec3Words *)((u8 *)lbl_8040A7B8);
-    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)lbl_8040A5E8))[7].pos = *&lbl_803C9750;
+void AdvMessage_SInit(void) {
+    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[0].pos = *(Vec3Words *)((u8 *)lbl_8040A770);
+    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[1].pos = *(Vec3Words *)((u8 *)lbl_8040A77C);
+    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[2].pos = *(Vec3Words *)((u8 *)lbl_8040A788);
+    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[3].pos = *(Vec3Words *)((u8 *)lbl_8040A794);
+    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[4].pos = *(Vec3Words *)((u8 *)lbl_8040A7A0);
+    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[5].pos = *(Vec3Words *)((u8 *)lbl_8040A7AC);
+    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[6].pos = *(Vec3Words *)((u8 *)lbl_8040A7B8);
+    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[7].pos = *&lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B318C)(void) = fn_80209288;
+__declspec(section ".ctors") static void (*const lbl_803B318C)(void) = AdvMessage_SInit;
 #pragma force_active reset
 
 extern const u16 lbl_803C92BC[14] = { 2007, 2008, 2009, 2010, 2011, 2012, 2501, 2502, 2503, 2504, 2505, 2506, 2507, 2508 };

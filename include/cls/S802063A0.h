@@ -1,6 +1,6 @@
 #ifndef CLS_S802063A0_H
 #define CLS_S802063A0_H
-/* S802063A0: first parameter of fn_80209200 */
+/* S802063A0: first parameter of AdvMessage_SetLipChara */
 #define S802063A0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

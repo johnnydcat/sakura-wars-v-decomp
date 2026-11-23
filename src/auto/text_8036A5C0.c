@@ -4,9 +4,9 @@
 #include "cls/S8036B2A0.h"
 #include "cls/S8036B8D8.h"
 #include "cls/HyBase.h"
-#include "cls/Obj803E5180.h"
+#include "cls/AbkAction.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8036ABB4: first parameter of HyObject_HasPose, HyObject_HasNodeOverrides, HyObject_BuildDrawItem, HyObject_Draw, fn_8036B830, fn_8036B878 ..., fn_8036B788, fn_8036BA48, fn_8036B7C0, fn_8036BAF8, fn_8036B7F8, fn_8036BBC0 (merged: same object) */
+/* S8036ABB4: first parameter of HyObject_HasPose, HyObject_HasNodeOverrides, HyObject_BuildDrawItem, HyObject_Draw, HyObject_DrawEx, HyObject_DrawWithMatrix ..., HyObject_DrawFx, HyObject_AddFxModelEntry, HyObject_DrawFxDir, HyObject_AddFxModelEntryDir, HyObject_DrawVolumeModel, HyObject_AddVolumeModelEntry (merged: same object) */
 /* an entry of S8036ABB4.f118: a matrix slot (id -1: free) */
 #define S8036ABB4_MEMBERS \
     u8 p0[0x40]; \
@@ -160,7 +160,7 @@ extern void HyBase_Release();
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 typedef struct {
     u8 pad[0xC];
@@ -367,12 +367,12 @@ void HyObject_FreeBuffers(s32 arg0) {
     void HyObject_FreePose(HyObject *);
     void HyObject_FreeBlendPose(HyObject *);
     void HyObject_FreeNodeOverrides(S8036ABB4 *);
-    M2C_UNK fn_8036AD20(HyObject *);
+    M2C_UNK HyObject_FreeF110(HyObject *);
     M2C_UNK HyObject_FreeNodeFlags(HyObject *);
     HyObject_FreePose((void *)arg0);
     HyObject_FreeBlendPose((void *)arg0);
     HyObject_FreeNodeOverrides((void *)arg0);
-    fn_8036AD20((HyObject *)arg0);
+    HyObject_FreeF110((HyObject *)arg0);
     HyObject_FreeNodeFlags((HyObject *)arg0);
 }
 
@@ -476,9 +476,9 @@ s32 HyObject_HasNodeOverrides(S8036ABB4 *arg0) {
     return arg0->f118 != 0;
 }
 
-M2C_UNK fn_8036AD20(HyObject *arg0);
+M2C_UNK HyObject_FreeF110(HyObject *arg0);
 
-M2C_UNK fn_8036AD20(HyObject *arg0) {
+M2C_UNK HyObject_FreeF110(HyObject *arg0) {
     void HyFree(s32);
     s32 temp_r0;
     HyObject *obj = arg0;
@@ -536,11 +536,11 @@ void HyObject_Setup(HyObject *arg0, void *arg1, u32 arg2, s32 arg3);
 void HyObject_Setup(HyObject *arg0, void *arg1, u32 arg2, s32 arg3) {
     void HyObject_SetModel(HyObject *, Obj80439240_f40 *);
     void HyObject_SetMotion(HyObject *, u32);
-    void fn_8036AF20(HyObject *, s32);
+    void HyObject_SetF44(HyObject *, s32);
 
     HyObject_SetModel(arg0, arg1);
     HyObject_SetMotion(arg0, arg2);
-    fn_8036AF20(arg0, arg3);
+    HyObject_SetF44(arg0, arg3);
 }
 
 void HyObject_SetModel(HyObject *arg0, Obj80439240_f40 *arg1);
@@ -577,9 +577,9 @@ void HyObject_SetMotion(HyObject *arg0, u32 arg1) {
     }
 }
 
-void fn_8036AF20(HyObject *arg0, s32 arg1);
+void HyObject_SetF44(HyObject *arg0, s32 arg1);
 
-void fn_8036AF20(HyObject *arg0, s32 arg1) {
+void HyObject_SetF44(HyObject *arg0, s32 arg1) {
     void HyObject_SetF50(HyObject *, s32);
     arg0->f44 = arg1;
     HyObject_SetF50(arg0, -1);
@@ -637,7 +637,7 @@ typedef struct T_fn_8036AFA8_arg0 {
     u8 p0[0x8C];
     u8 f8C;
 } T_fn_8036AFA8_arg0;
-s32 fn_8036AFA8(T_fn_8036AFA8_arg0 *arg0, s32 arg1, T_fn_8036AFA8_arg2 *arg2, s32 arg3) {
+s32 HyObject_SetTextureSlot(T_fn_8036AFA8_arg0 *arg0, s32 arg1, T_fn_8036AFA8_arg2 *arg2, s32 arg3) {
     ((s32 *) (&arg0->f8C))[arg1] = arg2->f44[arg3];
     return 1;
 }
@@ -688,14 +688,14 @@ s32 HyObject_GetNodeMatrixPtr(HyObject *arg0, s32 arg1) {
     return 0;
 }
 
-s32 fn_8036B10C(HyObject *arg0, s32 arg1, s32 arg2) {
+s32 HyObject_SetNodeMatrix(HyObject *arg0, s32 arg1, s32 arg2) {
     s32 HyObject_UpdatePose();
-    s32 fn_8036F914(s32, void *, s32, s32);
+    s32 HyPose_SetNodeMatrix(s32, void *, s32, s32);
     Obj80439240_f40 *temp_r6;
 
     temp_r6 = ((void *)arg0->f40);
     if ((temp_r6 != NULL) && (arg1 >= 0) && ((s32) temp_r6->f7C > arg1) && (HyObject_UpdatePose() != 0)) {
-        return fn_8036F914(arg0->fF0, ((void *)arg0->f40), arg1, arg2);
+        return HyPose_SetNodeMatrix(arg0->fF0, ((void *)arg0->f40), arg1, arg2);
     }
     return 0;
 }
@@ -834,7 +834,7 @@ s32 HyObject_BuildDrawList(void *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_8036B3
  s32 HyFrameAlloc(s32);
  M2C_UNK IzMemCopy(void*,void*,s32);
  M2C_UNK IzStdMemcpy(void*,s32,s32);
- void fn_8038E8AC(void*,s32);
+ void IzPose_SetAttachSource(void*,s32);
  extern const s32 lbl_803D9CF0[];
  extern s32 gHyCurrentEnv;
  T_lbl_805709A0 *ctx =(void*)gHyCurrentEnv;
@@ -851,8 +851,8 @@ s32 HyObject_BuildDrawList(void *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_8036B3
  while(p0) {
  if(HyObject_HasPose(p0)||HyObject_HasNodeOverrides(p0)||((s32)p0->fC0)) {
  if(p4) {
- fn_8038E8AC(p4->f4+0x40,p4->f94);
- HyObject_UpdatePose(p0);fn_8038E8AC(0,0);
+ IzPose_SetAttachSource(p4->f4+0x40,p4->f94);
+ HyObject_UpdatePose(p0);IzPose_SetAttachSource(0,0);
  } else HyObject_UpdatePose(p0);
  }
  arg4=(T_fn_8036B3F4_p4 *)HyFrameAlloc(0xAC);if(!arg4)return 0;
@@ -954,8 +954,8 @@ typedef struct V_fn_8036B788_temp_r4 {
     u8 p0[0x90];
     s32 f90;
 } V_fn_8036B788_temp_r4;
-s32 fn_8036B788(S8036ABB4 *arg0) {
-    M2C_UNK fn_8036BA48(S8036ABB4 *, s32, s32, s32);
+s32 HyObject_DrawFx(S8036ABB4 *arg0) {
+    M2C_UNK HyObject_AddFxModelEntry(S8036ABB4 *, s32, s32, s32);
     V_fn_8036B788_temp_r4 *temp_r4;
 
     temp_r4 = (void *)arg0->f40;
@@ -963,13 +963,13 @@ s32 fn_8036B788(S8036ABB4 *arg0) {
         return 0;
     }
     if (temp_r4->f90 != 0) {
-        return fn_8036BA48(arg0, 0, 0, 0);
+        return HyObject_AddFxModelEntry(arg0, 0, 0, 0);
     }
     return 0;
 }
 
-s32 fn_8036B7C0(S8036ABB4 *arg0) {
-    M2C_UNK fn_8036BAF8(S8036ABB4 *, s32, s32, s32);
+s32 HyObject_DrawFxDir(S8036ABB4 *arg0) {
+    M2C_UNK HyObject_AddFxModelEntryDir(S8036ABB4 *, s32, s32, s32);
     V_fn_8036B788_temp_r4 *temp_r4;
 
     temp_r4 = (void *)arg0->f40;
@@ -977,13 +977,13 @@ s32 fn_8036B7C0(S8036ABB4 *arg0) {
         return 0;
     }
     if (temp_r4->f90 != 0) {
-        return fn_8036BAF8(arg0, 0, 0, 0);
+        return HyObject_AddFxModelEntryDir(arg0, 0, 0, 0);
     }
     return 0;
 }
 
-s32 fn_8036B7F8(S8036ABB4 *arg0) {
-    M2C_UNK fn_8036BBC0(S8036ABB4 *, s32, s32, s32);
+s32 HyObject_DrawVolumeModel(S8036ABB4 *arg0) {
+    M2C_UNK HyObject_AddVolumeModelEntry(S8036ABB4 *, s32, s32, s32);
     V_fn_8036B788_temp_r4 *temp_r4;
 
     temp_r4 = (void *)arg0->f40;
@@ -991,12 +991,12 @@ s32 fn_8036B7F8(S8036ABB4 *arg0) {
         return 0;
     }
     if (temp_r4->f90 != 0) {
-        return fn_8036BBC0(arg0, 0, 0, 0);
+        return HyObject_AddVolumeModelEntry(arg0, 0, 0, 0);
     }
     return 0;
 }
 
-s32 fn_8036B830(S8036ABB4 *arg0, s32 arg1, s32 arg2) {
+s32 HyObject_DrawEx(S8036ABB4 *arg0, s32 arg1, s32 arg2) {
     s32 HyObject_AddModelEntry(S8036ABB4 *, s32, s32, s32);
     s32 HyObject_AddModelEntry2(S8036ABB4 *, s32, s32, s32);
     V_fn_8036B730_temp_r4 *temp_r6;
@@ -1015,7 +1015,7 @@ s32 fn_8036B830(S8036ABB4 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-s32 fn_8036B878(S8036ABB4 *arg0, s32 arg1) {
+s32 HyObject_DrawWithMatrix(S8036ABB4 *arg0, s32 arg1) {
     s32 HyObject_AddModelEntry(S8036ABB4 *, s32, s32, s32);
     s32 HyObject_AddModelEntry2(S8036ABB4 *, s32, s32, s32);
     V_fn_8036B730_temp_r4 *temp_r5;
@@ -1076,7 +1076,7 @@ s32 HyObject_AddModelEntry2(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 HyObject_AddModelEntry2(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *HyEnv_AddEntry(s32, s32, s32);
     void *HyObject_BuildDrawItem(S8036ABB4 *, T_fn_8036B998_obj *, s32, s32, s32);
-    M2C_UNK fn_803619AC();
+    M2C_UNK HyEnv_DrawModelCallback2();
     extern s32 gHyCurrentEnv;
     T_fn_8036B998_obj *obj;
     void *result;
@@ -1087,7 +1087,7 @@ s32 HyObject_AddModelEntry2(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     result = HyObject_BuildDrawItem(arg0, obj, arg1, arg2, arg3);
     if (result != NULL) {
-        obj->f8->f4 = fn_803619AC;
+        obj->f8->f4 = HyEnv_DrawModelCallback2;
         obj->f8->f0 = result;
     }
     if (arg0->f60 != 0) {
@@ -1097,24 +1097,24 @@ s32 HyObject_AddModelEntry2(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-s32 fn_8036BA48(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 HyObject_AddFxModelEntry(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_8036BA48(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_803634D8(s32);
+s32 HyObject_AddFxModelEntry(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *HyEnv_AddFxEntry(s32);
     s32 HyObject_BuildDrawList();
-    extern M2C_UNK fn_80361698();
+    extern M2C_UNK HyEnv_DrawFxModelCallback();
     extern s32 gHyCurrentEnv;
     T_fn_8036B998_obj *obj;
     T_fn_8036B3F4_p4 *sp8;
     T_fn_8036B3F4_p4 *result;
 
-    obj = fn_803634D8(gHyCurrentEnv);
+    obj = HyEnv_AddFxEntry(gHyCurrentEnv);
     if (obj == NULL) {
         return 0;
     }
     if (HyObject_BuildDrawList(arg0, arg1, arg2, arg3, 0, &sp8) != 0) {
         result = sp8;
-        obj->f8->f4 = fn_80361698;
+        obj->f8->f4 = HyEnv_DrawFxModelCallback;
         obj->f8->f0 = result;
     }
     if (arg0->f60 != 0) {
@@ -1124,25 +1124,25 @@ s32 fn_8036BA48(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-s32 fn_8036BAF8(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 HyObject_AddFxModelEntryDir(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_8036BAF8(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_803634D8(s32);
+s32 HyObject_AddFxModelEntryDir(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *HyEnv_AddFxEntry(s32);
     s32 HyObject_BuildDrawList();
     M2C_UNK IzVec_Copy(void *, void *);
-    M2C_UNK fn_80361814();
+    M2C_UNK HyEnv_DrawFxModelCallbackDir();
     extern s32 gHyCurrentEnv;
     T_fn_8036B998_obj *obj;
     T_fn_8036B3F4_p4 *sp8;
     T_fn_8036B3F4_p4 *result;
 
-    obj = fn_803634D8(gHyCurrentEnv);
+    obj = HyEnv_AddFxEntry(gHyCurrentEnv);
     if (obj == NULL) {
         return 0;
     }
     if (HyObject_BuildDrawList(arg0, arg1, arg2, arg3, 0, &sp8) != 0) {
         result = sp8;
-        obj->f8->f4 = fn_80361814;
+        obj->f8->f4 = HyEnv_DrawFxModelCallbackDir;
         obj->f8->f0 = result;
         { T_lbl_805709A0 *ctx = (T_lbl_805709A0 *)gHyCurrentEnv; IzVec_Copy(obj->f8->f0->f40, ctx->f2C); }
     }
@@ -1153,10 +1153,10 @@ s32 fn_8036BAF8(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-s32 fn_8036BBC0(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 HyObject_AddVolumeModelEntry(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_8036BBC0(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_803634E4(s32);
+s32 HyObject_AddVolumeModelEntry(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *HyEnv_AddVolumeModelEntry(s32);
     s32 HyObject_BuildDrawList();
     extern M2C_UNK HyEnv_DrawModelCallback();
     extern s32 gHyCurrentEnv;
@@ -1164,7 +1164,7 @@ s32 fn_8036BBC0(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp8;
     s32 result;
 
-    obj = fn_803634E4(gHyCurrentEnv);
+    obj = HyEnv_AddVolumeModelEntry(gHyCurrentEnv);
     if (obj == NULL) {
         return 0;
     }
@@ -1220,7 +1220,7 @@ M2C_UNK HyObject_Init(void *arg0, M2C_UNK *arg1) {
     self->unkD0 = 0;
 }
 
-s32 fn_8036BD48(HyObject *arg0, s32 arg1, s32 arg2) {
+s32 HyObject_SetNodeFlag(HyObject *arg0, s32 arg1, s32 arg2) {
     s32 HyObject_UpdatePose();
     V_fn_8036B788_temp_r4 *p;
 
@@ -1246,7 +1246,7 @@ s32 fn_8036BD48(HyObject *arg0, s32 arg1, s32 arg2) {
 }
 
 void HyObject_ApplyNodeOverrides(S8036ABB4 *arg0) {
-    M2C_UNK fn_8035F684(void *, s32, void *);
+    M2C_UNK HyModel_EnableNodeCallback(void *, s32, void *);
     s32 n;
     s32 i;
     Obj80439240_f118 *p;
@@ -1254,19 +1254,19 @@ void HyObject_ApplyNodeOverrides(S8036ABB4 *arg0) {
 
     temp = (void *)arg0->f40;
     n = temp->f7C;
-    fn_8035F684(temp, 0, NULL);
+    HyModel_EnableNodeCallback(temp, 0, NULL);
     if (HyObject_HasNodeOverrides(arg0) != 0) {
         p = arg0->f118;
         for (i = 0; i < n; i++, p++) {
             if (p->id != -1) {
-                fn_8035F684(arg0->f40, i, p);
+                HyModel_EnableNodeCallback(arg0->f40, i, p);
             }
         }
     }
 }
 
 void HyObject_RestoreNodeOverrides(S8036ABB4 *arg0) {
-    M2C_UNK fn_8035F6C8(void *, s32);
+    M2C_UNK HyModel_DisableNodeCallback(void *, s32);
     s32 n;
     s32 i;
     Obj80439240_f118 *p;
@@ -1277,7 +1277,7 @@ void HyObject_RestoreNodeOverrides(S8036ABB4 *arg0) {
         p = arg0->f118;
         for (i = 0; i < n; i++, p++) {
             if (p->id != -1) {
-                fn_8035F6C8(arg0->f40, i);
+                HyModel_DisableNodeCallback(arg0->f40, i);
             }
         }
     }
@@ -1295,8 +1295,8 @@ void HyPose_CalcLocalMotion(s32,s32,s32,f32);
 void HyPose_CalcLocalMotionBlend(s32,s32,s32,s32,f32,f32,f32);
 void HyPose_LocalToWorld(s32,s32,s32);
 void fn_8036FA74(void*,s32,void*,s32,f32,f32);
-void fn_8036FA80(s32,s32,s32,f32);
-s32 fn_803903D4(void*,s32,s32);
+void HyPose_ApplyMorphMotion(s32,s32,s32,f32);
+s32 IzPose_MergeFlags(void*,s32,s32);
 extern void *lbl_805709E8;
     s32 temp_r3;
     s32 temp_r3_2; HyObject *obj = (HyObject *)arg0;
@@ -1321,7 +1321,7 @@ extern void *lbl_805709E8;
                 HyPose_CalcLocalMotion(obj->f100, obj->f40, obj->f48, self->f4C);
                 if ((s32) obj->fD8 != 0) {
                     temp_r3 = obj->f100;
-                    fn_8036FA80(temp_r3, temp_r3, obj->fD8, obj->fDC);
+                    HyPose_ApplyMorphMotion(temp_r3, temp_r3, obj->fD8, obj->fDC);
                 }
                 HyPose_LocalToWorld(obj->fF0, obj->f40, obj->f100);
             }
@@ -1339,7 +1339,7 @@ extern void *lbl_805709E8;
             fn_8036FA74((void*)obj->f100, obj->f40, (void*)obj->f104, obj->f48, self->f4C, obj->f68);
             if ((s32) obj->fD8 != 0) {
                 temp_r3_2 = obj->f100;
-                fn_8036FA80(temp_r3_2, temp_r3_2, obj->fD8, obj->fDC);
+                HyPose_ApplyMorphMotion(temp_r3_2, temp_r3_2, obj->fD8, obj->fDC);
             }
             HyPose_LocalToWorld(obj->fF0, obj->f40, obj->f100);
         }
@@ -1350,7 +1350,7 @@ extern void *lbl_805709E8;
     }
 block_23:
     if (((s32) obj->fF0 != 0) && ((s32) obj->f114 != 0)) {
-        fn_803903D4((void*)obj->fF0,obj->f114,self->f40->f7C);
+        IzPose_MergeFlags((void*)obj->fF0,obj->f114,self->f40->f7C);
     }
     return 1;
 }
@@ -1382,11 +1382,11 @@ s32 HyObject_RemoveChild(T_fn_8036C18C_arg0 *arg0, void *arg1) {
     return 0;
 }
 
-void fn_8036C1D0(void) {
+void HyObject_Slot10(void) {
 
 }
 
-void fn_8036C1D4(void) {
+void HyObject_Slot0C(void) {
 
 }
 
@@ -1404,7 +1404,7 @@ void HyPose_CalcMotionBlend(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f
 
 s32 HyPose_GetNodeMatrix(s32 arg0, s32 arg1);
 
-s32 fn_8036F914(s32 arg0, void *arg1, s32 arg2, s32 arg3);
+s32 HyPose_SetNodeMatrix(s32 arg0, void *arg1, s32 arg2, s32 arg3);
 
 void HyPose_CalcLocalMotion(s32 arg0, s32 arg1, s32 arg2, f32 farg0);
 
@@ -1414,7 +1414,7 @@ void HyPose_LocalToWorld(s32 arg0, s32 arg1, s32 arg2);
 
 void fn_8036FA74(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 weight, f32 blend);
 
-void fn_8036FA80(s32 arg0, s32 arg1, s32 arg2, f32 weight);
+void HyPose_ApplyMorphMotion(s32 arg0, s32 arg1, s32 arg2, f32 weight);
 
 u8 HyTexCapture_vtbl[];
 
@@ -1433,8 +1433,8 @@ M2C_UNK IzMemSet(void *arg0, s32 arg1, s32 arg2);
 #pragma pop
 
 void *HyObject_vtbl[8] = {
-    0, 0, &HyObject_dtor, &fn_8036C1D4,
-    &fn_8036C1D0, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    0, 0, &HyObject_dtor, &HyObject_Slot0C,
+    &HyObject_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };
 
 #pragma force_active on

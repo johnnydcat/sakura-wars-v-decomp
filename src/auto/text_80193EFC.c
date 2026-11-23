@@ -24,12 +24,12 @@ void SlgUnitStateBase_Phase3Pre();
 
 M2C_UNK SlgUnitStateBase_ctor();
 
-extern void fn_800F0240();
-extern void fn_800F02DC();
-extern void fn_800F292C();
+extern void SlgMsgNode_OnMessage();
+extern void SlgUnitStateBase_CanChangeState();
+extern void SlgUnitStateBase_Exit();
 void *SlgUnitStateExternOperated_dtor(SlgUnitStateExternOperated *arg0, s32 arg1);
 void SlgUnitStateExternOperated_dtor_thunk(s32 arg0, s32 arg1);
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -41,8 +41,8 @@ void *SlgUnitStateExternOperated_vtbl[22] = {
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateBase_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateBase_Kill, 0, 0,
-    &SlgUnitStateExternOperated_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_800F292C,
-    &fn_800F02DC, 0
+    &SlgUnitStateExternOperated_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgUnitStateBase_Exit,
+    &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405900 size 0x58 */
 
 void *SlgUnitStateExternOperated_ctor(SlgUnitStateExternOperated *arg0) {

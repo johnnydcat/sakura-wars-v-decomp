@@ -1,13 +1,13 @@
 /* Functions from 0x800D7E74 to 0x800DA24C, a part of text_800D6868.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S8000B7A4.h"
-#include "cls/Obj803ED3F0.h"
-#include "cls/Obj803DFE00.h"
-#include "cls/Obj803ED438.h"
+#include "cls/SysMenuItem.h"
+#include "cls/GnkTask.h"
+#include "cls/SysTaskBase.h"
 #include "cls/Obj803ED734.h"
 #include "cls/GnuFile.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 typedef struct Str803BA568 {
     /* 0x000 */ char s0[0xE]; /* "def+IF/ECATCH" */
@@ -25,14 +25,14 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     u8 p8[0x6C]; \
     s32 f74;
 typedef struct T800D8F24_temp_r4_2 { T800D8F24_temp_r4_2_MEMBERS } T800D8F24_temp_r4_2;
-/* Obj803ED380: vtable lbl_803ED380 (auto/text_800D7E74.c); ctor/dtor fn_800D8B90, fn_800D8CA8; alloc size 0x40; base Obj803DFE00 */
+/* Obj803ED380: vtable lbl_803ED380 (auto/text_800D7E74.c); ctor/dtor fn_800D8B90, fn_800D8CA8; alloc size 0x40; base GnkTask */
 #define Obj803ED380_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34[3]; /* three child tasks (HyTexSurface_ctor2 objects, released with m803ABC68 in fn_800D8B10) */
 typedef struct Obj803ED380 { Obj803ED380_MEMBERS } Obj803ED380;
 /* SndHandle3C: an nw4r::snd::SoundHandle (its sound pointer) */
 typedef struct SndHandle3C { s32 sound; } SndHandle3C;
-/* Obj803ED3B8: vtable lbl_803ED3B8 (auto/text_800D7E74.c); ctor/dtor fn_800D8DDC */
+/* SysSE: vtable SysSE_vtbl (auto/text_800D7E74.c); ctor/dtor SysSE_dtor */
 #define Obj803ED3B8_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -42,7 +42,7 @@ typedef struct SndHandle3C { s32 sound; } SndHandle3C;
     s32 f34; \
     struct Obj803DFE00V * f38; \
     SndHandle3C f3C;
-typedef struct Obj803ED3B8 { Obj803ED3B8_MEMBERS } Obj803ED3B8;
+typedef struct SysSE { Obj803ED3B8_MEMBERS } SysSE;
 /* Obj803ED490: vtable lbl_803ED490 (auto/text_800D7E74.c) */
 #define Obj803ED490_MEMBERS \
     u8 p0[0x4]; \
@@ -74,7 +74,7 @@ typedef struct Obj803ED490 { Obj803ED490_MEMBERS } Obj803ED490;
     s32 f6C; \
     s32 f70;
 typedef struct Obj803ED49C { Obj803ED49C_MEMBERS } Obj803ED49C;
-/* SysSuspendWork: vtable SysSuspendWork_vtbl (auto/text_800D7E74.c); ctor/dtor SysSuspendWork_ctor, SysSuspendWork_dtor; alloc size 0x40; base Obj803DFE00 */
+/* SysSuspendWork: vtable SysSuspendWork_vtbl (auto/text_800D7E74.c); ctor/dtor SysSuspendWork_ctor, SysSuspendWork_dtor; alloc size 0x40; base GnkTask */
 #define Obj803ED4E0_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -83,12 +83,12 @@ typedef struct Obj803ED49C { Obj803ED49C_MEMBERS } Obj803ED49C;
 typedef struct SysSuspendWork { Obj803ED4E0_MEMBERS } SysSuspendWork;
 /* Obj803ED528: vtable lbl_803ED528 (auto/text_800D7E74.c) */
 #define Obj803ED528_MEMBERS
-/* Obj803ED560: vtable lbl_803ED560 (auto/text_800D7E74.c); ctor/dtor fn_800D9B30; alloc size 0x3C; base Obj803DFE00 */
+/* SysPlayTime: vtable SysPlayTime_vtbl (auto/text_800D7E74.c); ctor/dtor SysPlayTime_ctor; alloc size 0x3C; base GnkTask */
 #define Obj803ED560_MEMBERS \
     Obj803DFE00_MEMBERS \
     u32 f34; \
     u32 f38;
-typedef struct Obj803ED560 { Obj803ED560_MEMBERS } Obj803ED560;
+typedef struct SysPlayTime { Obj803ED560_MEMBERS } SysPlayTime;
 /* Obj803ED5B0: vtable SysGameInfo_StateLoad_pmf3 (auto/text_800D7E74.c) */
 #define Obj803ED5B0_MEMBERS
 /* Obj803ED5A4: vtable SysGameInfo_StateLoad_pmf2 (auto/text_800D7E74.c); ctor/dtor SysGameInfo_StateLoad; base Obj803ED5B0 */
@@ -116,16 +116,16 @@ typedef struct Obj803ED5A4 { Obj803ED5A4_MEMBERS } Obj803ED5A4;
     struct Obj803DFE00V * f5C;
 typedef struct SysGameInfo { Obj803ED5C0_MEMBERS } SysGameInfo;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FEB8 T_lbl_8056FEB8;
+typedef struct SysSEView SysSEView;
 typedef struct T_lbl_8056FEC0 T_lbl_8056FEC0;
-typedef struct T_lbl_8056FEC8 T_lbl_8056FEC8;
+typedef struct SysPlayTimeView SysPlayTimeView;
 typedef struct T_lbl_8056FED0 T_lbl_8056FED0;
 typedef struct T_fn_800A3FE8_release_ptr T_fn_800A3FE8_release_ptr;
-typedef struct T_fn_800D8064_arg1 T_fn_800D8064_arg1;
+typedef struct T_SysSaveLoadBase_StartCmd_arg1 T_SysSaveLoadBase_StartCmd_arg1;
 #define T_lbl_8056FEB8_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
-struct T_lbl_8056FEB8 { T_lbl_8056FEB8_MEMBERS };
+struct SysSEView { T_lbl_8056FEB8_MEMBERS };
 #define T_lbl_8056FEC0_MEMBERS \
     u8 p0[0x3C]; \
     s32 f3C;
@@ -134,20 +134,20 @@ struct T_lbl_8056FEC0 { T_lbl_8056FEC0_MEMBERS };
     u8 p0[0x34]; \
     s32 f34; \
     s32 f38;
-struct T_lbl_8056FEC8 { T_lbl_8056FEC8_MEMBERS };
+struct SysPlayTimeView { T_lbl_8056FEC8_MEMBERS };
 #define T_fn_800A3FE8_release_ptr_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
 struct T_fn_800A3FE8_release_ptr { T_fn_800A3FE8_release_ptr_MEMBERS };
-#define T_fn_800D8064_arg1_MEMBERS \
+#define T_SysSaveLoadBase_StartCmd_arg1_MEMBERS \
     s32 f0; \
     s32 f4; \
     s32 f8;
-struct T_fn_800D8064_arg1 { T_fn_800D8064_arg1_MEMBERS };
+struct T_SysSaveLoadBase_StartCmd_arg1 { T_SysSaveLoadBase_StartCmd_arg1_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 extern T_lbl_8056FED0 *gSysGameInfo __attribute__((aligned(8)));
-extern T_lbl_8056FEC8 *lbl_8056FEC8 __attribute__((aligned(8)));
+extern SysPlayTimeView *gSysPlayTime __attribute__((aligned(8)));
 extern T_lbl_8056FEC0 *gSysSuspendWork __attribute__((aligned(8))); /* starts another original file's .sbss (see the definitions at the end) */
 
 extern const u8 lbl_803BA4C0[];
@@ -155,8 +155,8 @@ extern const char lbl_803BA550[];
 extern const Str803BA568 lbl_803BA568;
 
 extern M2C_UNK lbl_803ED380[];
-extern void *lbl_803ED3B8[];
-extern void *lbl_803ED3F0[];
+extern void *SysSE_vtbl[];
+extern void *SysMenuItem_vtbl[];
 extern void *SysSaveLoadBase_vtbl[];
 extern void *SysTaskBase_vtbl[];
 extern u8 lbl_803ED470[];
@@ -167,7 +167,7 @@ extern M2C_UNK lbl_803ED4A8[];
 extern void *SysSuspendWork_vtbl[];
 extern void *lbl_803ED518[];
 extern void *lbl_803ED528[];
-extern void *lbl_803ED560[];
+extern void *SysPlayTime_vtbl[];
 extern void *SysGameInfo_StateLoad_pmf[];
 extern void *SysGameInfo_StateLoad_pmf2[];
 extern void *SysGameInfo_StateLoad_pmf3[];
@@ -179,7 +179,7 @@ s32 IzIRand(s32);
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-Obj803ED3F0 *fn_800D85C8(Obj803ED3F0 *, s32);
+SysMenuItem *SysMenuItem_GetChild(SysMenuItem *, s32);
 
 struct StateObj34 {
     u8 pad[0x34];
@@ -211,7 +211,7 @@ M2C_UNK GnkTask_Delete(void *);
 M2C_UNK GnkMsReleaseSoundHandle(void *);
 M2C_UNK DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
 
-M2C_UNK fn_800179FC(s32, void *, ...);
+M2C_UNK GnkTagErrorf(s32, void *, ...);
 
 M2C_UNK fn_8001B480(s32, s32, s32, s32);
 
@@ -259,7 +259,7 @@ extern u8 DivCg_vtbl[];
 
 void * GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 extern u8 GnuMovie_vtbl[];
 
@@ -285,31 +285,31 @@ void IzFile_Open(void *);
 void IzFile_Read(void *, s32, s32, s32);
 s32 IzFile_GetSize(void *);
 
-s32 fn_800D6754(void);
+s32 SysSaveLoadManager_GetCaution(void);
 
-s32 fn_800D62DC(void);
+s32 SysSaveLoadManager_IsBusy(void);
 void *SysMemcardCheck_ctor(void *,s32,s32,s32,s32);
 void *fn_800D992C(SysSaveLoadBase *,s32,s32);
 
 M2C_UNK __ptmf_test(s32);
 
-s32 fn_800D62E8(void);
+s32 SysSaveLoadManager_GetResult(void);
 
 void SysSaveLoadInit_ctor(void *arg0,s32 arg1,s32 arg2);
 
 void SysSaveLoadManager_McSave(s32 arg0);
 
-/* the state block fn_800D6420 returns (0x42A04 into the save work area fn_800D63D8): the mode id, then a flag byte */
+/* the state block SysSaveLoadManager_GetSuspendData returns (0x42A04 into the save work area SysSaveLoadManager_GetSaveData): the mode id, then a flag byte */
 typedef struct SaveState800D6420 { u16 f0; u8 p2[0x2]; u8 f4; } SaveState800D6420;
-SaveState800D6420 *fn_800D6420(void);
+SaveState800D6420 *SysSaveLoadManager_GetSuspendData(void);
 
-s32 fn_800D657C(void);
+s32 SysSaveLoadManager_IsSystemFileLoaded(void);
 
 void fn_800D65AC(void);
 
 void fn_800D66A0(void);
 
-void *SysTaskBase_ctor(Obj803ED438 *arg0, s32 arg1) {
+void *SysTaskBase_ctor(SysTaskBase *arg0, s32 arg1) {
     M2C_UNK GnkTask_ctor2(void *, s32);
 
     extern const f32 lbl_80572090;
@@ -325,7 +325,7 @@ void *SysTaskBase_ctor(Obj803ED438 *arg0, s32 arg1) {
     return arg0;
 }
 
-M2C_UNK fn_800D7EF0(SysOption *arg0, void *arg1, f32 farg0) {
+M2C_UNK SysTaskBase_DecWait(SysOption *arg0, void *arg1, f32 farg0) {
     extern const f32 lbl_80572090;
 
     if (lbl_80572090 < arg0->f44) {
@@ -349,9 +349,9 @@ if(prev==arg0->state && prev4C==arg0->unk4C) break;
 }
 
 M2C_UNK SysSaveLoadBase_ctor(SysSaveLoadBase *arg0, s32 arg1) {
-    void *SysTaskBase_ctor(Obj803ED438 *, s32);
+    void *SysTaskBase_ctor(SysTaskBase *, s32);
 
-    SysTaskBase_ctor((Obj803ED438 *)arg0, arg1);
+    SysTaskBase_ctor((SysTaskBase *)arg0, arg1);
     arg0->f10 = SysSaveLoadBase_vtbl;
     arg0->f0 = 0x424C5353;
     *(Pmf *)&arg0->f50 = lbl_803C9750;
@@ -363,7 +363,7 @@ M2C_UNK SysSaveLoadBase_ctor(SysSaveLoadBase *arg0, s32 arg1) {
     return (M2C_UNK)arg0;
 }
 
-void fn_800D8064(Obj803ED490 *arg0, T_fn_800D8064_arg1 *arg1, s32 arg2) {
+void SysSaveLoadBase_StartCmd(Obj803ED490 *arg0, T_SysSaveLoadBase_StartCmd_arg1 *arg1, s32 arg2) {
 s32 __ptmf_test(s32);
 if (__ptmf_test((s32)arg0+0x50)==0) {
 s32 first=arg1->f0;
@@ -378,7 +378,7 @@ arg0->f6C=0;
 arg0->f68=0;
 }}
 
-M2C_UNK fn_800D80E4(Obj803ED49C *arg0, s32 arg1) {
+M2C_UNK SysSaveLoadBase_EndCmd(Obj803ED49C *arg0, s32 arg1) {
     s32 __ptmf_test(s32);
     const s32 *src;
 
@@ -395,11 +395,11 @@ M2C_UNK fn_800D80E4(Obj803ED49C *arg0, s32 arg1) {
     }
 }
 
-void fn_800D8148(S8000B7A4 *arg0, s32 arg1) {
+void SysSaveLoadBase_SetWait(S8000B7A4 *arg0, s32 arg1) {
     arg0->f68 = arg1;
 }
 
-void fn_800D8150(StateObj *arg0) {
+void SysSaveLoadBase_RunCmd(StateObj *arg0) {
     if (arg0->unk68 > 0) {
         arg0->unk68--;
     }
@@ -416,12 +416,12 @@ void fn_800D8150(StateObj *arg0) {
     }
 }
 
-void *fn_800D8200(Obj803ED3F0 *arg0, s32 arg1) {
+void *SysMenuItem_ctor(SysMenuItem *arg0, s32 arg1) {
 
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = lbl_803ED3F0;
+    arg0->f10 = SysMenuItem_vtbl;
     arg0->f0 = 0x20494D53;
     arg0->f14 = arg1;
     arg0->f18 = 1;
@@ -437,21 +437,21 @@ void *fn_800D8200(Obj803ED3F0 *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_800D825C(Obj803ED3F0 *arg0, s32 arg1) {
+void *SysMenuItem_dtor(SysMenuItem *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
-    void fn_800D86E4(Obj803ED3F0 *, Obj803ED3F0 *);
-    void fn_800D8740(Obj803ED3F0 *);
+    void SysMenuItem_RemoveChild(SysMenuItem *, SysMenuItem *);
+    void SysMenuItem_DeleteChildren(SysMenuItem *);
 
     extern u8 IzBase_vtbl[];
-    Obj803ED3F0 *temp_r0;
+    SysMenuItem *temp_r0;
 
     if (arg0 != 0) {
         temp_r0 = arg0->f38;
-        arg0->f10 = lbl_803ED3F0;
+        arg0->f10 = SysMenuItem_vtbl;
         if (temp_r0 != 0) {
-            fn_800D86E4(temp_r0, arg0);
+            SysMenuItem_RemoveChild(temp_r0, arg0);
         }
-        fn_800D8740(arg0);
+        SysMenuItem_DeleteChildren(arg0);
         if (arg0 != 0) {
             arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
@@ -466,8 +466,8 @@ void *fn_800D825C(Obj803ED3F0 *arg0, s32 arg1) {
 #pragma push
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-s32 fn_800D82F8(Obj803ED3F0 *arg0, s32 arg1) {
-    Obj803ED3F0 *fn_800D85C8(Obj803ED3F0 *, s32);
+s32 SysMenuItem_SetCursor(SysMenuItem *arg0, s32 arg1) {
+    SysMenuItem *SysMenuItem_GetChild(SysMenuItem *, s32);
     s32 temp_r4;
     s32 temp_r4_2;
     s32 temp_r5;
@@ -509,7 +509,7 @@ s32 fn_800D82F8(Obj803ED3F0 *arg0, s32 arg1) {
         arg0->f1C = var_r31;
         return 1;
     }
-    if (arg0->f2C == 0 || fn_800D85C8(arg0, var_r31)->f18 != 0) {
+    if (arg0->f2C == 0 || SysMenuItem_GetChild(arg0, var_r31)->f18 != 0) {
         arg0->f1C = var_r31;
         return 1;
     }
@@ -517,8 +517,8 @@ s32 fn_800D82F8(Obj803ED3F0 *arg0, s32 arg1) {
 }
 #pragma pop
 
-s32 fn_800D8434(Obj803ED3F0 *arg0, s32 arg1) {
-    Obj803ED3F0 *fn_800D85C8(Obj803ED3F0 *, s32);
+s32 SysMenuItem_MoveCursor(SysMenuItem *arg0, s32 arg1) {
+    SysMenuItem *SysMenuItem_GetChild(SysMenuItem *, s32);
     s32 temp_r3;
     s32 temp_r3_2;
     s32 temp_r3_3;
@@ -587,7 +587,7 @@ loop_2:
         arg0->f1C = var_r31;
         return 1;
     }
-    if (((s32) arg0->f2C == 0) || ((s32) fn_800D85C8(arg0, var_r31)->f18 != 0)) {
+    if (((s32) arg0->f2C == 0) || ((s32) SysMenuItem_GetChild(arg0, var_r31)->f18 != 0)) {
         arg0->f1C = var_r31;
         return 1;
     }
@@ -610,8 +610,8 @@ loop_2:
     goto loop_2;
 }
 
-Obj803ED3F0 *fn_800D85C8(Obj803ED3F0 *arg0, s32 arg1) {
-    Obj803ED3F0 *p;
+SysMenuItem *SysMenuItem_GetChild(SysMenuItem *arg0, s32 arg1) {
+    SysMenuItem *p;
 
     p = arg0->f30;
     while (arg1-- > 0) {
@@ -620,8 +620,8 @@ Obj803ED3F0 *fn_800D85C8(Obj803ED3F0 *arg0, s32 arg1) {
     return p;
 }
 
-void *fn_800D861C(Obj803ED3F0 *arg0, s32 arg1) {
-    Obj803ED3F0 *p;
+void *SysMenuItem_FindChild(SysMenuItem *arg0, s32 arg1) {
+    SysMenuItem *p;
 
     p = arg0->f30;
     while (p != 0) {
@@ -633,8 +633,8 @@ void *fn_800D861C(Obj803ED3F0 *arg0, s32 arg1) {
     return p;
 }
 
-s32 fn_800D8640(Obj803ED3F0 *arg0, s32 arg1) {
-    Obj803ED3F0 *p;
+s32 SysMenuItem_GetChildIndex(SysMenuItem *arg0, s32 arg1) {
+    SysMenuItem *p;
     s32 i;
 
     p = arg0->f30;
@@ -649,23 +649,23 @@ s32 fn_800D8640(Obj803ED3F0 *arg0, s32 arg1) {
     return -1;
 }
 
-void *fn_800D8670(Obj803ED3F0 *arg0, Obj803ED3F0 *arg1) {
-    Obj803ED3F0 *self = arg0;
-    Obj803ED3F0 *fn_800D85C8(Obj803ED3F0 *, s32);
+void *SysMenuItem_AddChild(SysMenuItem *arg0, SysMenuItem *arg1) {
+    SysMenuItem *self = arg0;
+    SysMenuItem *SysMenuItem_GetChild(SysMenuItem *, s32);
 
-    if (((volatile Obj803ED3F0 *)arg0)->f34 <= 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    if (((volatile SysMenuItem *)arg0)->f34 <= 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->f30 = arg1;
     } else {
-        fn_800D85C8(arg0, arg0->f34 - 1)->f3C = arg1;
+        SysMenuItem_GetChild(arg0, arg0->f34 - 1)->f3C = arg1;
     }
     arg0->f34++;
     arg1->f38 = arg0;
     arg1->f3C = 0;
     return arg1;
 }
-void fn_800D86E4(Obj803ED3F0 *arg0, Obj803ED3F0 *arg1) {
-    Obj803ED3F0 *next;
-    Obj803ED3F0 *node;
+void SysMenuItem_RemoveChild(SysMenuItem *arg0, SysMenuItem *arg1) {
+    SysMenuItem *next;
+    SysMenuItem *node;
 
     node = arg0->f30;
     if (node == arg1) {
@@ -684,13 +684,13 @@ void fn_800D86E4(Obj803ED3F0 *arg0, Obj803ED3F0 *arg1) {
     arg1->f3C = 0;
 }
 
-void fn_800D8740(Obj803ED3F0 *arg0) {
+void SysMenuItem_DeleteChildren(SysMenuItem *arg0) {
     while ((arg0->f30) != 0) {
         delete ((Obj803DFE00V *)arg0->f30);
     }
 }
 
-s32 fn_800D8794(s32 arg0, s32 arg1) {
+s32 SysHeapAllocRandom(s32 arg0, s32 arg1) {
     s32 IzHeap_Alloc(s32, s32, s32);
     M2C_UNK IzHeap_Free(s32, s32, s32);
     M2C_UNK IzMemSet(s32, u8, s32);
@@ -710,7 +710,7 @@ s32 fn_800D8794(s32 arg0, s32 arg1) {
     return var_r30;
 }
 
-void fn_800D8848(M2C_UNK arg0) {
+void SysClearScrFlags(M2C_UNK arg0) {
     s32 ScrFlag_Get(void);
     s32 ScrFlag_GetCount(s32, s32);
     void ScrWriteFlag(s32, s32, void *);
@@ -745,36 +745,36 @@ void *fn_800D88EC(void) {
     return (void *)&lbl_803BA4C0;
 }
 
-void fn_800D88F8(s32 arg0) {
+void SysSE_Create(s32 arg0) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     void *GnkTask_New(s32);
 
-    extern T_lbl_8056FEB8 *lbl_8056FEB8;
-    Obj803ED3B8 *temp_r3;
+    extern SysSEView *gSysSE;
+    SysSE *temp_r3;
 
-    temp_r3 = (Obj803ED3B8 *)GnkTask_New(0x40);
+    temp_r3 = (SysSE *)GnkTask_New(0x40);
     if (temp_r3 != 0) {
         GnkTask_ctor2(temp_r3, arg0);
-        temp_r3->f10 = lbl_803ED3B8;
+        temp_r3->f10 = SysSE_vtbl;
         temp_r3->f3C.sound = 0;
         temp_r3->f34 = 0;
         temp_r3->f38 = 0;
-        lbl_8056FEB8 = (T_lbl_8056FEB8 *)temp_r3;
+        gSysSE = (SysSEView *)temp_r3;
         temp_r3->f4 |= 0x80000000;
     }
 }
 
-s32 fn_800D8970(void) {
-    extern T_lbl_8056FEB8 *lbl_8056FEB8;
+s32 SysSE_IsLoading(void) {
+    extern SysSEView *gSysSE;
 
-    return lbl_8056FEB8->f4 & 0x80000000;
+    return gSysSE->f4 & 0x80000000;
 }
 
-void fn_800D8980(u32 arg0, s32 arg1, s32 arg2) {
-    extern T_lbl_8056FEB8 *lbl_8056FEB8;
+void SysSE_Play(u32 arg0, s32 arg1, s32 arg2) {
+    extern SysSEView *gSysSE;
     M2C_UNK SysRequestAdvSE(s32, s32, s32);
     M2C_UNK GnkMsStartSound(s32, u32, s32);
-    T_lbl_8056FEB8 *obj = lbl_8056FEB8;
+    SysSEView *obj = gSysSE;
 
     if (arg0 >= 40001) {
         if (obj->f4 & 0x20000000) {
@@ -785,9 +785,9 @@ void fn_800D8980(u32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-s32 fn_800D89B8(void) {
-    extern T_lbl_8056FEB8 *lbl_8056FEB8;
-    return (s32)lbl_8056FEB8;
+s32 SysSE_Get(void) {
+    extern SysSEView *gSysSE;
+    return (s32)gSysSE;
 }
 
 void *fn_800D89C0(Obj803ED380 *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -879,8 +879,8 @@ void *fn_800D8CA8(Obj803ED380 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800D8D14(Obj803ED3B8 *arg0) {
-    Obj803ED3B8 *self = arg0;
+void SysSE_Phase2Pre(SysSE *arg0) {
+    SysSE *self = arg0;
 
     Obj803DFE00V *p;
     s32 state;
@@ -902,7 +902,7 @@ void fn_800D8D14(Obj803ED3B8 *arg0) {
                 p->m800074F8();
                 *(Obj803DFE00V * *)(&arg0->f38) = (Obj803DFE00V *) 0;
             }
-            flags = (((volatile Obj803ED3B8 *)arg0)->f4 & 0x7FFFFFFF) | 0x20000000;
+            flags = (((volatile SysSE *)arg0)->f4 & 0x7FFFFFFF) | 0x20000000;
             state = arg0->f34;
             arg0->f4 = flags;
             arg0->f34 = state + 1;
@@ -911,22 +911,22 @@ void fn_800D8D14(Obj803ED3B8 *arg0) {
     }
 }
 
-void *fn_800D8DDC(Obj803ED3B8 *arg0, s32 arg1) {
+void *SysSE_dtor(SysSE *arg0, s32 arg1) {
 
-    extern T_lbl_8056FEB8 *lbl_8056FEB8;
+    extern SysSEView *gSysSE;
     Obj803DFE00V *child;
     s32 temp;
 
     if (arg0 != 0) {
         child = arg0->f38;
-        arg0->f10 = lbl_803ED3B8;
+        arg0->f10 = SysSE_vtbl;
         if (child != 0) {
             child->m800074F8();
             arg0->f38 = 0;
         }
         GnkMsReleaseSoundHandle(&arg0->f3C);
-        if ((u32) lbl_8056FEB8 == (u32) arg0) {
-            lbl_8056FEB8 = 0;
+        if ((u32) gSysSE == (u32) arg0) {
+            gSysSE = 0;
         }
         temp = (s32) &arg0->f3C;
         if (temp != 0) {
@@ -957,8 +957,8 @@ void *fn_800D8E94(SysSaveLoadBase *arg0, void *parent) {
 }
 
 void fn_800D8F24(Obj803ED490 *arg0) {
-s32 __ptmf_test(s32); s32 fn_8000C308(void); s32 fn_800D62DC(void); s32 fn_800D6754(void); SaveState800D6420 *fn_800D6420(void);
-void *SysMemcardCheck_ctor(void*,s32,s32,s32,s32); void *fn_800D992C(SysSaveLoadBase *,s32,s32); void fn_800D8064(Obj803ED490 *,T_fn_800D8064_arg1 *,s32);
+s32 __ptmf_test(s32); s32 fn_8000C308(void); s32 SysSaveLoadManager_IsBusy(void); s32 SysSaveLoadManager_GetCaution(void); SaveState800D6420 *SysSaveLoadManager_GetSuspendData(void);
+void *SysMemcardCheck_ctor(void*,s32,s32,s32,s32); void *fn_800D992C(SysSaveLoadBase *,s32,s32); void SysSaveLoadBase_StartCmd(Obj803ED490 *,T_SysSaveLoadBase_StartCmd_arg1 *,s32);
 
     Vec12 tmp;
     s32 temp_r0;
@@ -977,8 +977,8 @@ void *SysMemcardCheck_ctor(void*,s32,s32,s32,s32); void *fn_800D992C(SysSaveLoad
     temp_r0 = arg0->f4C;
     switch (temp_r0) {                              /* switch 1; irregular */
     case 0x0:                                       /* switch 1 */
-        if (fn_800D62DC() == 0) {
-            arg0->f70 = (Obj803ECB10 *)(fn_800D6754());
+        if (SysSaveLoadManager_IsBusy() == 0) {
+            arg0->f70 = (Obj803ECB10 *)(SysSaveLoadManager_GetCaution());
             arg0->f4C = 0x64;
         }
         return;
@@ -1063,7 +1063,7 @@ temp_r3_4->m800074F8();
         }
         break;
     case 0x190:                                     /* switch 1 */
-        temp_r0_3 = fn_800D6420()->f4;
+        temp_r0_3 = SysSaveLoadManager_GetSuspendData()->f4;
         arg0->f78 = (s32) temp_r0_3;
         if ((s32) temp_r0_3 == 0) {
             arg0->f4C = 0x1F4;
@@ -1095,7 +1095,7 @@ temp_r3_4->m800074F8();
         break;
     case 0x1F4:                                     /* switch 1 */
         *(Pmf *)&tmp = *(Pmf *)lbl_803ED49C;
-        fn_800D8064(arg0,(T_fn_800D8064_arg1 *)&tmp,0);
+        SysSaveLoadBase_StartCmd(arg0,(T_SysSaveLoadBase_StartCmd_arg1 *)&tmp,0);
         arg0->f4C = (s32) (arg0->f4C + 1);
         return;
     case 0x1F5:                                     /* switch 1 */
@@ -1141,21 +1141,21 @@ temp_r3_4->m800074F8();
 
 void fn_800D93F0(Obj803ED49C *arg0) {
 M2C_UNK SysCaution_ReqCmdClose(s32);
-M2C_UNK fn_8001743C();
-M2C_UNK fn_8001941C(M2C_UNK);
+M2C_UNK GnkSequenceLockHold();
+M2C_UNK GnkHbmDisable(M2C_UNK);
 void fn_800D65AC();
 void SysSaveLoadManager_McSave();
-s32 fn_800D62DC(void);
-s32 fn_800D62E8();
-M2C_UNK fn_800D80E4(Obj803ED49C *,M2C_UNK);
+s32 SysSaveLoadManager_IsBusy(void);
+s32 SysSaveLoadManager_GetResult();
+M2C_UNK SysSaveLoadBase_EndCmd(Obj803ED49C *,M2C_UNK);
 s32 GnkGetBufferHeap(M2C_UNK *);
-M2C_UNK fn_800173EC();
-M2C_UNK fn_800193F8();
+M2C_UNK GnkSequenceUnlock();
+M2C_UNK GnkHbmEnable();
 extern s32 lbl_8056FCE8;
 switch(arg0->f6C) {
 case 0:
 SysCaution_ReqCmdClose(arg0->f70);
-fn_8001743C(); lbl_8056FCE8=1; fn_8001941C(1);
+GnkSequenceLockHold(); lbl_8056FCE8=1; GnkHbmDisable(1);
 arg0->f6C++; break;
 case 1:
 fn_800D65AC(); fn_800D66A0();
@@ -1164,10 +1164,10 @@ case 2:
 GnkGetBufferHeap((s32 *)arg0); SysSaveLoadManager_McSave();
 arg0->f6C++; break;
 case 3:
-if(fn_800D62DC()==0) {
-fn_800173EC(); lbl_8056FCE8=0; fn_800193F8();
-if(fn_800D62E8()!=0) arg0->f64=1;
-fn_800D80E4(arg0,0);
+if(SysSaveLoadManager_IsBusy()==0) {
+GnkSequenceUnlock(); lbl_8056FCE8=0; GnkHbmEnable();
+if(SysSaveLoadManager_GetResult()!=0) arg0->f64=1;
+SysSaveLoadBase_EndCmd(arg0,0);
 } break;
 }
 }
@@ -1233,8 +1233,8 @@ void *SysSuspendWork_dtor(SysSuspendWork *arg0, s32 arg1) {
 }
 
 void SysSuspendWork_Phase2Pre(SysSuspendWork *arg0) {
-    s32 fn_800D8794(s32, s32);
-    M2C_UNK fn_800179FC(s32, void *, ...);
+    s32 SysHeapAllocRandom(s32, s32);
+    M2C_UNK GnkTagErrorf(s32, void *, ...);
 
     extern T_lbl_8056FEC0 *gSysSuspendWork;
     s32 size;
@@ -1243,10 +1243,10 @@ void SysSuspendWork_Phase2Pre(SysSuspendWork *arg0) {
     if (!(arg0->f4 & 0x20000000)) {
         size = 0x106F0;
         arg0->f38 = size;
-        temp_r3 = fn_800D8794(arg0->f34, size);
+        temp_r3 = SysHeapAllocRandom(arg0->f34, size);
         arg0->f3C = temp_r3;
         if (temp_r3 == 0) {
-            fn_800179FC((s32) arg0, (void *) lbl_803BA550);
+            GnkTagErrorf((s32) arg0, (void *) lbl_803BA550);
             arg0->f38 = 0;
             return;
         }
@@ -1265,87 +1265,87 @@ void SysSuspendWork_Create(s32 arg0) {
     }
 }
 
-s32 fn_800D971C(void) {
+s32 SysSuspendWork_Get(void) {
     extern T_lbl_8056FEC0 *gSysSuspendWork;
     return (s32)gSysSuspendWork;
 }
 
-s32 fn_800D9724(void) {
-    s32 fn_80008168(void);
+s32 SysSuspendWork_GetAdvWork(void) {
+    s32 SysIsSlgSequence(void);
     extern T_lbl_8056FEC0 *gSysSuspendWork;
 
-    if (fn_80008168() != 0) {
+    if (SysIsSlgSequence() != 0) {
         return 0;
     }
     return gSysSuspendWork->f3C + 0x10;
 }
 
-s32 fn_800D9760(void) {
-    s32 fn_80008168();
+s32 SysSuspendWork_GetAdvWorkSize(void) {
+    s32 SysIsSlgSequence();
     s32 temp_r3;
 
-    temp_r3 = fn_80008168();
+    temp_r3 = SysIsSlgSequence();
     return temp_r3 != 0 ? 0 : 0x106E0;
 }
 
-s32 fn_800D9798() {
-    s32 fn_8000812C(void);
+s32 SysSuspendWork_GetSlgWork() {
+    s32 SysIsAdvSequence(void);
     extern T_lbl_8056FEC0 *gSysSuspendWork;
 
-    if (fn_8000812C() != 0) {
+    if (SysIsAdvSequence() != 0) {
         return 0;
     }
     return gSysSuspendWork->f3C + 0x2390;
 }
 
-s32 fn_800D97D4(void) {
-    s32 fn_8000812C();
+s32 SysSuspendWork_GetSlgWorkSize(void) {
+    s32 SysIsAdvSequence();
     s32 temp_r3;
 
-    temp_r3 = fn_8000812C();
+    temp_r3 = SysIsAdvSequence();
     return temp_r3 != 0 ? 0 : 0xE360;
 }
 
 s32 fn_800D980C() {
-    s32 fn_8000812C(void);
+    s32 SysIsAdvSequence(void);
     extern T_lbl_8056FEC0 *gSysSuspendWork;
 
-    if (fn_8000812C() != 0) {
+    if (SysIsAdvSequence() != 0) {
         return 0;
     }
     return gSysSuspendWork->f3C + 0x10;
 }
 
 u32 fn_800D9848(void) {
-    s32 fn_8000812C();
+    s32 SysIsAdvSequence();
     s32 temp_r3;
 
-    temp_r3 = fn_8000812C();
+    temp_r3 = SysIsAdvSequence();
     return temp_r3 != 0 ? 0 : 0x11C0;
 }
 
 s32 fn_800D987C(void) {
     u32 fn_800D9848();
-    s32 fn_80213CA4(s32, u32);
-    u32 fn_80213EA0();
+    s32 AdvSuspend_SaveGame(s32, u32);
+    u32 AdvSuspend_CalcGameSize();
     s32 temp_r31;
     u32 temp_r30;
 
     temp_r31 = fn_800D980C();
     temp_r30 = fn_800D9848();
-    if ((temp_r31 == 0) || (temp_r30 < fn_80213EA0())) {
+    if ((temp_r31 == 0) || (temp_r30 < AdvSuspend_CalcGameSize())) {
         return 0;
     }
-    return fn_80213CA4(temp_r31, temp_r30) != 0;
+    return AdvSuspend_SaveGame(temp_r31, temp_r30) != 0;
 }
 
 s32 fn_800D98EC(void) {
     s32 fn_800D980C();
-    s32 fn_80213DF0();
+    s32 AdvSuspend_LoadGame();
     if (fn_800D980C() == 0) {
         return 0;
     }
-    return fn_80213DF0() != 0;
+    return AdvSuspend_LoadGame() != 0;
 }
 
 void *fn_800D992C(SysSaveLoadBase *arg0, s32 arg1, s32 arg2) {
@@ -1375,7 +1375,7 @@ void fn_800D99A8(Obj803ED518 *arg0) {
 
     switch (arg0->f4C) {
     case 0:
-        if (fn_800D657C() == 0) {
+        if (SysSaveLoadManager_IsSystemFileLoaded() == 0) {
             arg0->f4C = 0x64;
         } else {
             arg0->f74 = 1;
@@ -1433,29 +1433,29 @@ void *fn_800D9AD0(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_800D9B30(Obj803ED560 *arg0, s32 arg1) {
+void *SysPlayTime_ctor(SysPlayTime *arg0, s32 arg1) {
     M2C_UNK GnkTask_ctor2(void *, s32);
 
-    extern T_lbl_8056FEC8 *lbl_8056FEC8;
+    extern SysPlayTimeView *gSysPlayTime;
 
     GnkTask_ctor2(arg0, arg1);
-    arg0->f10 = lbl_803ED560;
+    arg0->f10 = SysPlayTime_vtbl;
     arg0->f0 = 0x43545053;
     arg0->f34 = 0;
     arg0->f38 = 0;
     arg0->f4 |= 0x20000000;
-    lbl_8056FEC8 = (T_lbl_8056FEC8 *)arg0;
+    gSysPlayTime = (SysPlayTimeView *)arg0;
     return arg0;
 }
 
-void *fn_800D9B94(void *arg0, s32 arg1) {
+void *SysPlayTime_dtor(void *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    extern T_lbl_8056FEC8 *lbl_8056FEC8;
+    extern SysPlayTimeView *gSysPlayTime;
 
     if (arg0 != 0) {
-        if ((u32) lbl_8056FEC8 == (u32) arg0) {
-            lbl_8056FEC8 = 0;
+        if ((u32) gSysPlayTime == (u32) arg0) {
+            gSysPlayTime = 0;
         }
         GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -1465,7 +1465,7 @@ void *fn_800D9B94(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800D9C04(Obj803ED560 *arg0) {
+void SysPlayTime_Phase1Pre(SysPlayTime *arg0) {
     u32 GnkGetVSyncCount();
     u32 temp_r3;
     u32 temp_r3_2;
@@ -1485,33 +1485,33 @@ void fn_800D9C04(Obj803ED560 *arg0) {
     }
 }
 
-void fn_800D9C6C(s32 arg0) {
+void SysPlayTime_Create(s32 arg0) {
     void *GnkTask_New(s32);
-    Obj803ED560 *temp_r3;
+    SysPlayTime *temp_r3;
 
-    temp_r3 = (Obj803ED560 *)GnkTask_New(0x3C);
+    temp_r3 = (SysPlayTime *)GnkTask_New(0x3C);
     if (temp_r3 != 0) {
-        fn_800D9B30(temp_r3, arg0);
+        SysPlayTime_ctor(temp_r3, arg0);
     }
 }
 
-s32 fn_800D9CAC(void) {
-    extern T_lbl_8056FEC8 *lbl_8056FEC8;
-    return (s32)lbl_8056FEC8;
+s32 SysPlayTime_Get(void) {
+    extern SysPlayTimeView *gSysPlayTime;
+    return (s32)gSysPlayTime;
 }
 
-void fn_800D9CB4(s32 arg0) {
-    extern T_lbl_8056FEC8 *lbl_8056FEC8;
-    lbl_8056FEC8->f34 = 0;
-    lbl_8056FEC8->f38 = arg0;
+void SysPlayTime_Set(s32 arg0) {
+    extern SysPlayTimeView *gSysPlayTime;
+    gSysPlayTime->f34 = 0;
+    gSysPlayTime->f38 = arg0;
 }
 
-s32 fn_800D9CCC(void) {
-    extern T_lbl_8056FEC8 *lbl_8056FEC8;
-    return lbl_8056FEC8->f38;
+s32 SysPlayTime_GetSeconds(void) {
+    extern SysPlayTimeView *gSysPlayTime;
+    return gSysPlayTime->f38;
 }
 
-u32 fn_800D9CD8(u32 arg0) {
+u32 SysPlayTimeHours(u32 arg0) {
     u32 hours;
 
     hours = (arg0 / 60) / 60;
@@ -1521,7 +1521,7 @@ u32 fn_800D9CD8(u32 arg0) {
     return hours;
 }
 
-u32 fn_800D9D00(u32 arg0) {
+u32 SysPlayTimeMinutes(u32 arg0) {
     u32 ret;
     u32 hours;
 
@@ -1543,11 +1543,11 @@ struct T_lbl_8056FED0 {
 };
 void *SysGameInfo_ctor(Obj803ED598 *arg0, s32 arg1) {
     s32 GnkGetMainHeap(void);
-    void *SysTaskBase_ctor(Obj803ED438 *, s32);
+    void *SysTaskBase_ctor(SysTaskBase *, s32);
 
     extern T_lbl_8056FED0 *gSysGameInfo;
 
-    SysTaskBase_ctor((Obj803ED438 *)arg0, arg1);
+    SysTaskBase_ctor((SysTaskBase *)arg0, arg1);
     arg0->f50 = 0;
     arg0->f10 = SysGameInfo_vtbl;
     arg0->f0 = 0x49474345;
@@ -1617,7 +1617,7 @@ if(arg0->f54&&arg0->f58) {
 IzHeap_Free(arg0->f54,arg0->f58,0);
 arg0->f58=0;
 }
-s32 buffer=fn_800D8794(arg0->f54,arg0->f50->f4C);
+s32 buffer=SysHeapAllocRandom(arg0->f54,arg0->f50->f4C);
 arg0->f58=buffer;
 p=(Obj803DFE00V *)arg0->f50;
 IzMemCopy(buffer,((GnuFile *)p)->f48,((GnuFile *)p)->f4C);
@@ -1673,13 +1673,13 @@ void SysGameInfo_Create(s32 arg0) {
     }
 }
 
-s32 fn_800DA230(void) {
+s32 SysGameInfo_IsLoading(void) {
     extern T_lbl_8056FED0 *gSysGameInfo;
 
     return gSysGameInfo->f4 & 0x80000000;
 }
 
-s32 fn_800DA240(void) {
+s32 SysGameInfo_GetData(void) {
     extern T_lbl_8056FED0 *gSysGameInfo;
     return gSysGameInfo->f5C;
 }
@@ -1688,12 +1688,12 @@ s32 GnkGetMainHeap(void);
 
 /* .data 803ED348-803ED5F8 */
 void IzTask_Kill();
-void fn_8000B634();
-void fn_8000B690();
-void fn_8000C3FC();
-void fn_8000C40C();
-void fn_8000C41C();
-void fn_8000C47C();
+void SysSaveLoadBase_dtor();
+void SysTaskBase_dtor();
+void SysTaskBase_Phase4Pre();
+void SysTaskBase_Phase3Pre();
+void SysTaskBase_Phase2Pre();
+void SysSaveLoadBase_Phase1Pre();
 void IzTask_Phase1Pre();
 void IzTask_Phase1Post();
 void IzTask_Phase2Pre();
@@ -1710,25 +1710,25 @@ M2C_UNK lbl_803ED380[14] = {
     (M2C_UNK)&IzTask_Phase3Post, (M2C_UNK)&IzTask_Phase4Pre, (M2C_UNK)&IzTask_Phase4Post, (M2C_UNK)&IzTask_CanDelete,
     (M2C_UNK)&IzTask_Slot30, (M2C_UNK)&IzTask_Kill
 };
-void *lbl_803ED3B8[14] = {
-    0, 0, &fn_800D8DDC, &IzTask_Phase1Pre,
-    &IzTask_Phase1Post, &fn_800D8D14, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+void *SysSE_vtbl[14] = {
+    0, 0, &SysSE_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &SysSE_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill
 };
-void *lbl_803ED3F0[4] = {
-    0, 0, &fn_800D825C, 0
+void *SysMenuItem_vtbl[4] = {
+    0, 0, &SysMenuItem_dtor, 0
 };
 void *SysSaveLoadBase_vtbl[14] = {
-    0, 0, &fn_8000B634, &fn_8000C47C,
-    &IzTask_Phase1Post, &fn_8000C41C, &IzTask_Phase2Post, &fn_8000C40C,
-    &IzTask_Phase3Post, &fn_8000C3FC, &IzTask_Phase4Post, &IzTask_CanDelete,
+    0, 0, &SysSaveLoadBase_dtor, &SysSaveLoadBase_Phase1Pre,
+    &IzTask_Phase1Post, &SysTaskBase_Phase2Pre, &IzTask_Phase2Post, &SysTaskBase_Phase3Pre,
+    &IzTask_Phase3Post, &SysTaskBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill
 };
 void *SysTaskBase_vtbl[14] = {
-    0, 0, &fn_8000B690, &SysTaskBase_Phase1Pre,
-    &IzTask_Phase1Post, &fn_8000C41C, &IzTask_Phase2Post, &fn_8000C40C,
-    &IzTask_Phase3Post, &fn_8000C3FC, &IzTask_Phase4Post, &IzTask_CanDelete,
+    0, 0, &SysTaskBase_dtor, &SysTaskBase_Phase1Pre,
+    &IzTask_Phase1Post, &SysTaskBase_Phase2Pre, &IzTask_Phase2Post, &SysTaskBase_Phase3Pre,
+    &IzTask_Phase3Post, &SysTaskBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill
 };
 u8 lbl_803ED470[11] = {
@@ -1742,9 +1742,9 @@ void *lbl_803ED49C[3] = {
     0, (void *)0xFFFFFFFF, &fn_800D93F0
 };
 M2C_UNK lbl_803ED4A8[14] = {
-    0, 0, (M2C_UNK)&fn_800D94D8, (M2C_UNK)&fn_8000C47C,
-    (M2C_UNK)&IzTask_Phase1Post, (M2C_UNK)&fn_8000C41C, (M2C_UNK)&IzTask_Phase2Post, (M2C_UNK)&fn_8000C40C,
-    (M2C_UNK)&IzTask_Phase3Post, (M2C_UNK)&fn_8000C3FC, (M2C_UNK)&IzTask_Phase4Post, (M2C_UNK)&IzTask_CanDelete,
+    0, 0, (M2C_UNK)&fn_800D94D8, (M2C_UNK)&SysSaveLoadBase_Phase1Pre,
+    (M2C_UNK)&IzTask_Phase1Post, (M2C_UNK)&SysTaskBase_Phase2Pre, (M2C_UNK)&IzTask_Phase2Post, (M2C_UNK)&SysTaskBase_Phase3Pre,
+    (M2C_UNK)&IzTask_Phase3Post, (M2C_UNK)&SysTaskBase_Phase4Pre, (M2C_UNK)&IzTask_Phase4Post, (M2C_UNK)&IzTask_CanDelete,
     (M2C_UNK)&IzTask_Slot30, (M2C_UNK)&IzTask_Kill
 };
 void *SysSuspendWork_vtbl[14] = {
@@ -1757,13 +1757,13 @@ void *lbl_803ED518[4] = {
     0, (void *)0xFFFFFFFF, &fn_800D99A8, 0
 };
 void *lbl_803ED528[14] = {
-    0, 0, &fn_800D9AD0, &fn_8000C47C,
-    &IzTask_Phase1Post, &fn_8000C41C, &IzTask_Phase2Post, &fn_8000C40C,
-    &IzTask_Phase3Post, &fn_8000C3FC, &IzTask_Phase4Post, &IzTask_CanDelete,
+    0, 0, &fn_800D9AD0, &SysSaveLoadBase_Phase1Pre,
+    &IzTask_Phase1Post, &SysTaskBase_Phase2Pre, &IzTask_Phase2Post, &SysTaskBase_Phase3Pre,
+    &IzTask_Phase3Post, &SysTaskBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill
 };
-void *lbl_803ED560[14] = {
-    0, 0, &fn_800D9B94, &fn_800D9C04,
+void *SysPlayTime_vtbl[14] = {
+    0, 0, &SysPlayTime_dtor, &SysPlayTime_Phase1Pre,
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill
@@ -1779,8 +1779,8 @@ void *SysGameInfo_StateLoad_pmf3[4] = {
 };
 void *SysGameInfo_vtbl[14] = {
     0, 0, &SysGameInfo_dtor, &SysTaskBase_Phase1Pre,
-    &IzTask_Phase1Post, &fn_8000C41C, &IzTask_Phase2Post, &fn_8000C40C,
-    &IzTask_Phase3Post, &fn_8000C3FC, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Phase1Post, &SysTaskBase_Phase2Pre, &IzTask_Phase2Post, &SysTaskBase_Phase3Pre,
+    &IzTask_Phase3Post, &SysTaskBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill
 };
 
@@ -1805,11 +1805,11 @@ extern const Str803BA568 lbl_803BA568 = {
 /* .sdata2 80572090-80572098 */
 extern const f32 lbl_80572090 = 0.0f;
 
-T_lbl_8056FEB8 *lbl_8056FEB8 = 0;
+SysSEView *gSysSE = 0;
 /* 8-aligned: another original file's .sbss/.bss starts here (this unit holds several files) */
 T_lbl_8056FEC0 *gSysSuspendWork __attribute__((aligned(8))) = 0;
 /* 8-aligned: another original file's .sbss/.bss starts here (this unit holds several files) */
-T_lbl_8056FEC8 *lbl_8056FEC8 __attribute__((aligned(8))) = 0;
+SysPlayTimeView *gSysPlayTime __attribute__((aligned(8))) = 0;
 /* 8-aligned: another original file's .sbss/.bss starts here (this unit holds several files) */
 T_lbl_8056FED0 *gSysGameInfo __attribute__((aligned(8))) = 0;
 

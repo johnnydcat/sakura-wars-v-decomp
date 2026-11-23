@@ -70,7 +70,7 @@ struct T_fn_8002F684_entry_f40 { T_fn_8002F684_entry_f40_MEMBERS };
 struct T_8002EFBC_11 { T_8002EFBC_11_MEMBERS };
 extern void *AbkAction204_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -119,11 +119,11 @@ f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
 M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4);
 
-f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
+f32 AbkCalcEase(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
 void AbkAction_AddParam(void);
 
-s32 fn_8002F684(AbkAction204 *, s32);
+s32 AbkAction204_LoadKey(AbkAction204 *, s32);
 
 M2C_UNK AbkAction204_ctor(AbkAction204 *arg0, s32 arg1, s32 arg2, s32 arg3) {
  void *AbkAction_ctor();
@@ -146,7 +146,7 @@ M2C_UNK AbkAction204_ctor(AbkAction204 *arg0, s32 arg1, s32 arg2, s32 arg3) {
  e->f10=0;
  e->f18=one;
  e->f0=0;
- fn_8002F684(arg0,i);
+ AbkAction204_LoadKey(arg0,i);
  i++;off+=0x1C;
  } while(i<4);
  arg0->f3C=1.0f;
@@ -250,7 +250,7 @@ void AbkAction204_CalcUpdate(AbkAction204 *arg0, f32 dt) {
  if(state->f10==SwapU32_80048E44((*(T_fn_8002F1E0_p **)(off+(s32)arg0->f2C->f0))->f0)-1)
  state->f10=0;
  else state->f10++;
- changed|=fn_8002F684(arg0,i);
+ changed|=AbkAction204_LoadKey(arg0,i);
  if(initial==state->f10&&!changed) {
  state->f0=0;
  state->f4=state->fC;goto next;
@@ -267,7 +267,7 @@ void AbkAction204_CalcUpdate(AbkAction204 *arg0, f32 dt) {
  shape=data->f10;
  v2=rawf; index=__lwbrx(&v2,0); u2=index; duration=*(f32*)&u2;
  v1=rawf; u1=__lwbrx(&v1,0);
- scale=fn_800232F0(arg0,SwapU32_80048E44(data->f4),SwapU32_80048E44(shape),*(f32*)&u1-state->f14,duration,curve);
+ scale=AbkCalcEase(arg0,SwapU32_80048E44(data->f4),SwapU32_80048E44(shape),*(f32*)&u1-state->f14,duration,curve);
  state->f4=scale*(state->fC-state->f8)+state->f8;
  }
  }
@@ -305,7 +305,7 @@ fn_80022E7C(arg0,((s32)arg0->f28)+0x10,((raw2>>24)|((raw2>>8)&0xFF00))|((raw2<<2
 }
 }
 
-s32 fn_8002F684(AbkAction204 *arg0, s32 arg1) {
+s32 AbkAction204_LoadKey(AbkAction204 *arg0, s32 arg1) {
     
     T_fn_8002F1E0_p *list;
     T_fn_8002F328_state *entry;
@@ -334,7 +334,7 @@ void AbkAction204_OnMessage(AbkAction204 *arg0, s32 arg1, u32 arg2) {
     if (v >= 0 && (u32)v < ABDA_SWAP32((*(T_fn_8002F1E0_p **)((u8 *)arg0->f2C->f0 + off))->f0)) {
      e->f10 = v;
      e->fC = e->f4;
-     fn_8002F684(arg0, i);
+     AbkAction204_LoadKey(arg0, i);
     }
    }
   }
@@ -348,7 +348,7 @@ void AbkAction204_OnMessage(AbkAction204 *arg0, s32 arg1, u32 arg2) {
    if ((arg2 & (1 << i)) && hi >= 0 && (u32)hi < ABDA_SWAP32((*(T_fn_8002F1E0_p **)((u8 *)arg0->f2C->f0 + off))->f0)) {
     e->f10 = hi;
     e->fC = e->f4;
-    fn_8002F684(arg0, i);
+    AbkAction204_LoadKey(arg0, i);
    }
   }
   break;

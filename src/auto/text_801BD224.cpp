@@ -1,23 +1,23 @@
 /* Functions from 0x801BD224 to 0x801BE204, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameState.h"
-#include "cls/Obj803F7D34.h"
-#include "cls/Obj803FE2D0.h"
+#include "cls/SlgUnitDoukokuB.h"
+#include "cls/SlgUnitSagiitta.h"
 #include "cls/SlgMassUnit.h"
-#include "cls/Obj80406E20.h"
-#include "cls/Obj803EC3F8.h"
+#include "cls/SlgUnit.h"
+#include "cls/GnuMdlInfo.h"
 #include "cls/SlgFile.h"
 #include "cls/S801B444C.h"
 #include "cls/S800F4BA8.h"
-#include "cpp/Obj80406E20.hpp"
-#include "cls/Obj803F7D34.h"
-#include "cls/Obj803F7D34.h"
-#include "cls/Obj803F7D34.h"
-#include "cls/Obj803F7D34.h"
+#include "cpp/SlgUnit.hpp"
+#include "cls/SlgUnitDoukokuB.h"
+#include "cls/SlgUnitDoukokuB.h"
+#include "cls/SlgUnitDoukokuB.h"
+#include "cls/SlgUnitDoukokuB.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* T801BDD0C_arg0: object behind fn_801BDD0C:arg0 (inferred from its accesses, s51) */
+/* T801BDD0C_arg0: object behind SlgUnit_LoadState:arg0 (inferred from its accesses, s51) */
 #define T801BDD0C_arg0_MEMBERS \
     u8 p0[0x48]; \
     s32 f48; \
@@ -110,7 +110,7 @@ typedef struct S801BD8C8 { S801BD8C8_MEMBERS } S801BD8C8;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
-typedef struct Obj803EC3F8_f18 Obj803EC3F8_f18;
+typedef struct GnuMdlInfo_f18 GnuMdlInfo_f18;
 typedef struct T_fn_801BD2D4_owner T_fn_801BD2D4_owner;
 typedef struct T_fn_801BD6F0_p T_fn_801BD6F0_p;
 typedef struct T_fn_801BD9DC_arg1 T_fn_801BD9DC_arg1;
@@ -119,7 +119,7 @@ typedef struct T_fn_801BD9DC_p T_fn_801BD9DC_p;
 typedef struct T_fn_801BE074_b T_fn_801BE074_b;
 typedef struct T_lbl_8056FFBC {
     u8 p0[0x50];
-    struct Obj80406E20 *f50;
+    struct SlgUnit *f50;
     u8 p54[0x10];
     struct T_lbl_8056FFBC_f64 *f64;
     void *f68;
@@ -245,7 +245,7 @@ typedef const void *Arg801CD344;
 s32 SlgMakeUnitResPath(Arg801CD344, s32);
 void *SlgFile_ctor(void *, void *, const char *, s32);
 s32 GnkGetBufferHeap(void);
-void fn_801CCE20(void *, s32, s32);
+void SlgFile_Read(void *, s32, s32);
 
 M2C_UNK IzMemCopy(s32, s32, s32);
 
@@ -262,7 +262,7 @@ extern T_lbl_8056FF68 *gSlgFlag;
 extern T_lbl_8056FF88 *gSlgMain;
 
 s32 fn_801C128C(void *);
-void fn_801A0DC8(s32,s32);
+void SlgSound_Stop(s32,s32);
 
 s32 SlgUnit_IsAbkFinished(const void *, s32);
 
@@ -277,7 +277,7 @@ struct V4 IzVec_Add(const struct V4 *, s32);
 
 void *SlgUnits_FindByCharId(void *, s32, s32);
 
-static void fn_80197728(Obj80406E20 *arg0) {
+static void fn_80197728(SlgUnit *arg0) {
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
     SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
@@ -291,7 +291,7 @@ extern const char lbl_803C2BB0[];
 
 void fn_801A0F9C(s32 arg0, s32 arg1, f32 farg0);
 
-void fn_801A1038(s32 arg0, s32 arg1, f32 farg0, f32 farg1);
+void SlgSound_SetVolume(s32 arg0, s32 arg1, f32 farg0, f32 farg1);
 
 #pragma pop
 
@@ -302,7 +302,7 @@ void fn_801A21C8(void);
 void SlgUnit_Kill(void *);
 
 void fn_801B2E58(void*);
-void fn_801B2D40(void*);
+void SlgUnit_ClearResRemap(void*);
 
 void SlgUnit_Phase1Pre(void);
 
@@ -361,9 +361,9 @@ void * fn_801A8EBC(s32 selfArg);
 
 f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
 
-void fn_801B2B30(void *arg0);
+void SlgUnit_Draw(void *arg0);
 
-s32 fn_801B2C3C(void *arg0, s32 arg1, s32 arg2);
+s32 SlgUnit_SetResRemap(void *arg0, s32 arg1, s32 arg2);
 
 s32 fn_801B2D98(void *arg0, u32 arg1, s32 arg2);
 
@@ -375,17 +375,17 @@ void fn_801B7410(void *arg0);
 
 s32 fn_801B9138(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3);
 
-Ret801BC2B8 fn_801BC2B8(void *arg0, s32 arg1);
+Ret801BC2B8 SlgUnit_OnMessage(void *arg0, s32 arg1);
 
-void fn_801BC388(void *arg0, s32 arg1);
+void SlgUnit_BroadcastMessage(void *arg0, s32 arg1);
 
 void SlgUnit_dtor_thunk(s32 arg0);
 
-s32 fn_801BD224(Obj80406E20 *arg0) {
+s32 fn_801BD224(SlgUnit *arg0) {
     s32 GnkGetBufferHeap();
     void *GnkTask_New(s32);
     void *SlgFile_ctor(void *, void *, const char *, s32);
-    void fn_801CCE20(void *, s32, s32);
+    void SlgFile_Read(void *, s32, s32);
     s32 SlgMakeUnitResPath(Arg801CD344, s32);
     extern const char lbl_803C3618[];
     s32 temp_r31;
@@ -394,7 +394,7 @@ s32 fn_801BD224(Obj80406E20 *arg0) {
     if ((u32)arg0->fB4 & 0x10) {
         return 1;
     }
-    arg0->fB4 = ((volatile Obj80406E20 *)arg0)->fB4 | 0x10; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    arg0->fB4 = ((volatile SlgUnit *)arg0)->fB4 | 0x10; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     temp_r31 = SlgMakeUnitResPath((Arg801CD344)(s32)arg0->f21C, 4);
     var_r3 = GnkTask_New(0x58);
     if (var_r3 != NULL) {
@@ -404,20 +404,20 @@ s32 fn_801BD224(Obj80406E20 *arg0) {
     if (var_r3 == NULL) {
         return 0;
     }
-    fn_801CCE20(arg0->f4BC, GnkGetBufferHeap(), 0);
+    SlgFile_Read(arg0->f4BC, GnkGetBufferHeap(), 0);
     return 1;
 }
 
-void fn_801BD2D4(Obj80406E20 *arg0) {
-    Obj803EC3F8 *info;
+void fn_801BD2D4(SlgUnit *arg0) {
+    GnuMdlInfo *info;
     T_fn_801BD2D4_owner *owner;
-    Obj803EC3F8_f18 *mode;
+    GnuMdlInfo_f18 *mode;
     Obj80406E20V *child;
 
     if (arg0->fB4 & 0x10) {
         info = arg0->f21C;
         owner = (T_fn_801BD2D4_owner *)info->f20;
-        if (owner == NULL || (mode = (Obj803EC3F8_f18 *)info->f18) == NULL || mode->fC <= 4) {
+        if (owner == NULL || (mode = (GnuMdlInfo_f18 *)info->f18) == NULL || mode->fC <= 4) {
             owner = (T_fn_801BD2D4_owner *)NULL;
         } else {
             owner = owner->f10;
@@ -434,7 +434,7 @@ void fn_801BD2D4(Obj80406E20 *arg0) {
     }
 }
 
-s32 fn_801BD37C(Obj80406E20 *arg0) {
+s32 fn_801BD37C(SlgUnit *arg0) {
     SlgFile *temp_r3;
 
     if (!(arg0->fB4 & 0x10)) {
@@ -450,12 +450,12 @@ s32 fn_801BD37C(Obj80406E20 *arg0) {
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_801BD3B4(Obj80406E20 *arg0, s32 arg1) {
+void fn_801BD3B4(SlgUnit *arg0, s32 arg1) {
  f32 fn_801AFD10(s32,void*,void*,s32,s32,s32);
  extern s32 lbl_8056FF6C;
  extern T_lbl_8056FFBC *gSlgWork;
  
- Obj80406E20 *first; Obj80406E20 *selected; Obj80406E20 *other; void *table;
+ SlgUnit *first; SlgUnit *selected; SlgUnit *other; void *table;
  s32 otherValid,firstValid,range,value,id;
  u32 i;
  f32 total;
@@ -464,9 +464,9 @@ void fn_801BD3B4(Obj80406E20 *arg0, s32 arg1) {
  if(!lbl_8056FF6C) gSlgFlag->f288=0;
  if(!(arg0->fA4&0x08000000)) return;
  if(!fn_801C128C(arg0)) return;
- first=(Obj80406E20 *)SlgUnits_FindByCharId(&gSlgWork->f64,1,0);
+ first=(SlgUnit *)SlgUnits_FindByCharId(&gSlgWork->f64,1,0);
  selected=first;
- other=(Obj80406E20 *)SlgUnits_FindByCharId(&gSlgWork->f64,gSlgFlag->f34,0);
+ other=(SlgUnit *)SlgUnits_FindByCharId(&gSlgWork->f64,gSlgFlag->f34,0);
  otherValid=0;firstValid=0;
  if(other && fn_8019F648(&gSlgWork->f64,(u32)other->f90)>=0) otherValid=1;
  if(first && fn_8019F648(&gSlgWork->f64,(u32)first->f90)>=0) firstValid=1;
@@ -495,7 +495,7 @@ void fn_801BD3B4(Obj80406E20 *arg0, s32 arg1) {
  total+=fn_801AFD10(gSlgMain?gSlgMain->f88:0,arg0,first,1,0,0);
  modeDone:
  if(total+(f32)first->f6E<=0.0f){
- selected=(Obj80406E20 *)(SlgUnits_FindByCharId(&gSlgWork->f64,gSlgFlag->f30,0));
+ selected=(SlgUnit *)(SlgUnits_FindByCharId(&gSlgWork->f64,gSlgFlag->f30,0));
  if(selected && !((u32)selected->fAC&0x190D)){
  arg0=gSlgWork->f50;
  if(((s32(*)(s32))fn_801A21C8)(selected->f94)>=arg0->f38 ||
@@ -513,17 +513,17 @@ void fn_801BD3B4(Obj80406E20 *arg0, s32 arg1) {
 }
 #pragma pop
 
-void fn_801BD6F0(Obj80406E20 *arg0) {
+void fn_801BD6F0(SlgUnit *arg0) {
     extern T_lbl_8056FF68 *gSlgFlag;
     extern T_lbl_8056FF88 *gSlgMain;
     extern T_lbl_8056FFBC *gSlgWork;
     
     void *SlgUnits_FindByCharId(void *, s32, s32);
-    s32 fn_801BD37C(Obj80406E20 *);
+    s32 fn_801BD37C(SlgUnit *);
     s32 fn_801C0458(void *, void *);
     s32 fn_801C113C(void *);
     void *SlgUnit_AddAbk(void *, s32, s32, s32, s32);
-    M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
+    M2C_UNK SlgSound_Play(s32, s32, s32, s32, s32, f32);
     void SlgUnitAbk_AttachToUnit(void *, s32, s32);
     void SlgUnitAbk_SetCallback(void *, s32);
     void fn_801BD8C8(S801BD8C8 *);
@@ -537,10 +537,10 @@ void fn_801BD6F0(Obj80406E20 *arg0) {
     if (temp == arg0->f94) {
         if (SlgUnits_FindByCharId(&gSlgWork->f64, temp, 0) == arg0) {
             if (fn_801BD37C(arg0) != 0) {
-                if (!(((volatile Obj80406E20 *)arg0)->fA4 & 0x400000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+                if (!(((volatile SlgUnit *)arg0)->fA4 & 0x400000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                     arg0->fA4 |= 0x400000;
                     p = (T_fn_801BD6F0_p *)(gSlgMain != NULL ? ((void *)gSlgMain->f9C) : NULL);
-                    fn_801A0C20(p->f48, 0x1C, 0, 1, -1, 0.0f);
+                    SlgSound_Play(p->f48, 0x1C, 0, 1, -1, 0.0f);
                     if (fn_801C0458(arg0, gSlgWork->f68) != 0) {
                         check = fn_801C113C(arg0) == 0;
                         mode = 0x18;
@@ -559,12 +559,12 @@ void fn_801BD6F0(Obj80406E20 *arg0) {
     }
 }
 
-s32 fn_801BD820(Obj80406E20 *arg0) {
+s32 fn_801BD820(SlgUnit *arg0) {
     extern T_lbl_8056FF68 *gSlgFlag;
     extern T_lbl_8056FFBC *gSlgWork;
     void *SlgUnits_FindByCharId(void *, s32, s32);
     s32 SlgUnit_IsAbkFinished(const void *, s32);
-    s32 fn_801BD37C(Obj80406E20 *);
+    s32 fn_801BD37C(SlgUnit *);
     s32 temp;
 
     temp = gSlgFlag->f284;
@@ -589,15 +589,15 @@ void fn_801BD8C8(S801BD8C8 *arg0);
 void fn_801BD8C8(S801BD8C8 *arg0) {
     s32 SlgUnits_FindById(void *, s32);
     extern T_lbl_8056FFBC *gSlgWork;
-    Obj80406E20 *temp_r3;
+    SlgUnit *temp_r3;
 
-    temp_r3 = (Obj80406E20 *)(SlgUnits_FindById(&gSlgWork->f64, arg0->fF0));
+    temp_r3 = (SlgUnit *)(SlgUnits_FindById(&gSlgWork->f64, arg0->fF0));
     if (temp_r3 != 0) {
         temp_r3->fB0 |= 2;
     }
 }
 
-void fn_801BD908(Obj80406E20 *arg0, s32 arg1) {
+void fn_801BD908(SlgUnit *arg0, s32 arg1) {
     struct V4 IzVec_Add(const struct V4 *, s32);
     extern const struct V4 lbl_803C3628[][15];
     S8019F284 *owner;
@@ -628,7 +628,7 @@ void fn_801BD9C4(SlgUnitYubirobo *arg0) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-s32 fn_801BD9DC(SlgMassUnit *arg0, T_fn_801BD9DC_arg1 *arg1)
+s32 SlgUnit_SaveState(SlgMassUnit *arg0, T_fn_801BD9DC_arg1 *arg1)
 {
   M2C_UNK IzMemCopy(s32, s32, s32);
   SlgMassUnit *new_var;
@@ -741,7 +741,7 @@ s32 fn_801BD9DC(SlgMassUnit *arg0, T_fn_801BD9DC_arg1 *arg1)
   return (size + 0xF) & (~0xF);
 }
 
-s32 fn_801BDD0C(T801BDD0C_arg0 *arg0, T_fn_801BD9DC_arg1 *arg1){
+s32 SlgUnit_LoadState(T801BDD0C_arg0 *arg0, T_fn_801BD9DC_arg1 *arg1){
 M2C_UNK IzMemCopy(s32,s32,s32);
 T_fn_801BD9DC_p *p;
 s32 size,a,b;
@@ -827,11 +827,11 @@ size=0x10c;
 if(obj->f184){
 IzMemCopy(((s32)obj->f184),(s32)arg1+0x10c,0x30);size=0x13c;
 }
-fn_801B2D40(arg0);
+SlgUnit_ClearResRemap(arg0);
 p=(T_fn_801BD9DC_p *)((u8*)arg1+size);
 for(i=0;i<arg1->fEC;i++){
 a=p->f0;b=p->f4;p++;size+=8;
-fn_801B2C3C(arg0,a,b);
+SlgUnit_SetResRemap(arg0,a,b);
 }
 fn_801B2E58(arg0);
 p=(T_fn_801BD9DC_p *)((u8*)arg1+size);
@@ -847,8 +847,8 @@ return (size+15)&~15;
 
 #pragma global_optimizer reset
 
-s32 fn_801BE074(Obj803FE2D0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-s32 fn_801A0C20(s32,s32,s32,s32,s32,f32);
+s32 SlgUnit_PlaySe(SlgUnitSagiitta *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 SlgSound_Play(s32,s32,s32,s32,s32,f32);
 extern T_lbl_8056FF88 *gSlgMain;
 Obj803FE2D0_f238_e *temp_r8;
 T_lbl_8056FF88 *mgr;
@@ -862,12 +862,12 @@ mgr=gSlgMain;
 if(mgr) a=((void*)mgr->f9C); else a=0;
 if(!a) return -1;
 if(mgr) b=(*(T_lbl_8056FF88 * volatile *)&gSlgMain)->f9C_p; else b=0; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-return ((s32 (*)(f32,s32,s32,s32,s32,s32))fn_801A0C20)(temp_r8->f4,b->f4C,id,temp_r8->f8,arg2,arg3);
+return ((s32 (*)(f32,s32,s32,s32,s32,s32))SlgSound_Play)(temp_r8->f4,b->f4C,id,temp_r8->f8,arg2,arg3);
 }
 
 
-void fn_801BE0F0(Obj803FE2D0 *arg0, s32 arg1) {
- void fn_801A0DC8(s32, s32);
+void SlgUnit_StopSe(SlgUnitSagiitta *arg0, s32 arg1) {
+ void SlgSound_Stop(s32, s32);
  extern T_lbl_8056FF88 *gSlgMain;
  T_lbl_8056FF88 *base;
  s32 first;
@@ -878,13 +878,13 @@ void fn_801BE0F0(Obj803FE2D0 *arg0, s32 arg1) {
  if (base != NULL) first = base->f9C; else first = 0;
  if (first != 0) {
  if (base != NULL) second = (*(T_lbl_8056FF88 * const *)&gSlgMain)->f9C_p; else second = 0;
- fn_801A0DC8(second->f4C, value);
+ SlgSound_Stop(second->f4C, value);
  }
 }
 
 
 
-void fn_801BE14C(Obj803FE2D0 *arg0, s32 arg1, f32 farg0) {
+void fn_801BE14C(SlgUnitSagiitta *arg0, s32 arg1, f32 farg0) {
  void fn_801A0F9C(s32, s32, f32);
  extern T_lbl_8056FF88 *gSlgMain;
  T_lbl_8056FF88 *base;
@@ -902,8 +902,8 @@ void fn_801BE14C(Obj803FE2D0 *arg0, s32 arg1, f32 farg0) {
 
 
 
-void fn_801BE1A8(Obj803FE2D0 *arg0, s32 arg1, f32 farg0, f32 farg1) {
- void fn_801A1038(s32, s32, f32, f32);
+void SlgUnit_SetSeVolume(SlgUnitSagiitta *arg0, s32 arg1, f32 farg0, f32 farg1) {
+ void SlgSound_SetVolume(s32, s32, f32, f32);
  extern T_lbl_8056FF88 *gSlgMain;
  T_lbl_8056FF88 *base;
  s32 first;
@@ -914,7 +914,7 @@ void fn_801BE1A8(Obj803FE2D0 *arg0, s32 arg1, f32 farg0, f32 farg1) {
  if (base != NULL) first = base->f9C; else first = 0;
  if (first != 0) {
  if (base != NULL) second = (*(T_lbl_8056FF88 * const *)&gSlgMain)->f9C_p; else second = 0;
- fn_801A1038(second->f4C, value, farg0, farg1);
+ SlgSound_SetVolume(second->f4C, value, farg0, farg1);
  }
 }
 
@@ -922,9 +922,9 @@ void fn_801BF250(void *arg0);
 
 void fn_801BFB38(void *arg0);
 
-void fn_801BFFF8(void *arg0);
+void SlgUnit_EnableCollision(void *arg0);
 
-void fn_801C01AC(void *arg0);
+void SlgUnit_DisableCollision(void *arg0);
 
 void fn_801C0258(void *arg0);
 
@@ -938,9 +938,9 @@ s32 fn_801C113C(void *);
 
 extern void SlgUnit_dtor();
 extern void SlgUnit_SuspendChar();
-extern void fn_800F02EC();
-extern void fn_800F02F4();
-extern void fn_800F0310();
+extern void SlgUnit_ScriptCommand();
+extern void SlgUnit_IsTurnSide();
+extern void SlgUnit_PreDraw();
 extern void SlgUnit_OnMessageThunk();
 extern void SlgUnit_BroadcastMessageThunk();
 extern void SlgUnit_ResumeChar();
@@ -954,16 +954,16 @@ void *SlgUnit_vtbl[58] = {
     &SlgUnit_Phase1Post, &IzTask_Phase2Pre, &SlgUnit_Phase2Post, &SlgUnit_Phase3Pre,
     &SlgUnit_Phase3Post, &IzTask_Phase4Pre, &SlgUnit_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnit_Kill, 0, 0,
-    &SlgUnit_dtor_thunk, &SlgUnit_BroadcastMessageThunk, &SlgUnit_OnMessageThunk, &fn_801BC2B8,
-    &fn_801BC388, &fn_801B2B30, &fn_800F0310, &SlgUnit_CreateState,
-    &fn_801BF250, &fn_801BFB38, &fn_800F02F4, &fn_801C03C4,
+    &SlgUnit_dtor_thunk, &SlgUnit_BroadcastMessageThunk, &SlgUnit_OnMessageThunk, &SlgUnit_OnMessage,
+    &SlgUnit_BroadcastMessage, &SlgUnit_Draw, &SlgUnit_PreDraw, &SlgUnit_CreateState,
+    &fn_801BF250, &fn_801BFB38, &SlgUnit_IsTurnSide, &fn_801C03C4,
     &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
     &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
     &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
     &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
-    &fn_801B7410, &fn_801A7E28, &fn_801BE074, &fn_801BE0F0,
-    &SlgUnit_CreateThinker, &fn_800F02EC, &fn_801BFFF8, &fn_801C01AC,
-    &fn_801C0258, &fn_801BD9DC, &fn_801BDD0C, &SlgUnit_SuspendChar,
+    &fn_801B7410, &fn_801A7E28, &SlgUnit_PlaySe, &SlgUnit_StopSe,
+    &SlgUnit_CreateThinker, &SlgUnit_ScriptCommand, &SlgUnit_EnableCollision, &SlgUnit_DisableCollision,
+    &fn_801C0258, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
     &SlgUnit_ResumeChar, 0
 };  /* 0x80406E20 size 0xE8 */
 

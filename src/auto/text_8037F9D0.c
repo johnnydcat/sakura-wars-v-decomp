@@ -1,6 +1,6 @@
 /* Functions from 0x8037F9D0 to 0x80380FF4, a part of text_8037F9D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* TCopyPadSample_src: object behind CopyPadSample:src (inferred from its accesses, s51) */
 typedef struct TCopyPadSample_src TCopyPadSample_src;
@@ -23,7 +23,7 @@ typedef struct S_ResetCopyPadSample_8037F9D0 {
     u8 f490[0x2C00];
     s32 f3090;
 } S_ResetCopyPadSample_8037F9D0;
-/* S8037FB84: one KPAD sample (KPADStatus of this SDK, 0xB0 bytes): fn_8037FB84 takes an array of them */
+/* S8037FB84: one KPAD sample (KPADStatus of this SDK, 0xB0 bytes): IzKPadAveragePointer takes an array of them */
 typedef struct S8037FB84 {
     u8 p0[0x20];
     f32 f20; /* pos.x */
@@ -34,7 +34,7 @@ typedef struct S8037FB84 {
     u8 f5F; /* data_format */
     u8 p60[0x50];
 } S8037FB84;
-/* S8038059C: first parameter of fn_8038059C, IzKPadSetDPD */
+/* S8038059C: first parameter of IzPadServer_InitRecord, IzKPadSetDPD */
 typedef struct S8038059C {
     s8 f0;
     s8 f1;
@@ -59,7 +59,7 @@ typedef struct S8038059C {
     s32 f10C;
     s32 f110;
 } S8038059C;
-/* S8038068C: first parameter of IzPadServer_CheckDevice, fn_80380920, fn_80380E48 */
+/* S8038068C: first parameter of IzPadServer_CheckDevice, IzPadServer_MapButtons, IzPadServer_MapSticks */
 typedef struct S8038068C {
     s8 f0;
     s8 f1;
@@ -108,7 +108,7 @@ typedef struct S8038068C {
     s32 f110;
     u8 p114[0x4];
 } S8038068C;
-/* IzPadServer: vtable IzPadServer_vtbl (auto/text_8037F9D0.c); ctor/dtor IzPadServer_ctor, IzPadServer_dtor; alloc size 0x30B8; base Obj803DF4E0 */
+/* IzPadServer: vtable IzPadServer_vtbl (auto/text_8037F9D0.c); ctor/dtor IzPadServer_ctor, IzPadServer_dtor; alloc size 0x30B8; base IzBase */
 typedef struct IzPadServer {
     s32 f0;
     u32 f4;
@@ -116,7 +116,7 @@ typedef struct IzPadServer {
     s32 fC;
     void *f10;
     void *f14;
-    S8038068C f18[4];        /* one record per controller (ctor fn_8038059C, dtor fn_8038064C) */
+    S8038068C f18[4];        /* one record per controller (ctor IzPadServer_InitRecord, dtor IzPadServer_DeleteRecord) */
     s32 f478;                /* controller count */
     volatile u32 f47C;
     s32 f480;
@@ -301,11 +301,11 @@ static inline void SnapshotPadSample(S_CopyPadSample_8037F9D0 *dst,TResetSnapsho
  dst->f5F=v26;
  dst->f60=src->f60;
 }
-s32 fn_8037FB84(S8037FB84 *arg0, s32 arg1, f32 *arg2, f32 *arg3);
+s32 IzKPadAveragePointer(S8037FB84 *arg0, s32 arg1, f32 *arg2, f32 *arg3);
 static inline void UpdatePadSample(S_ResetCopyPadSample_8037F9D0 *p){
  f32 y,x;
  SnapshotPadSample((S_CopyPadSample_8037F9D0 *)p->f68,(TResetSnapshotPadSample_src *)p->f490);
- p->f120=fn_8037FB84((S8037FB84 *)&p->f490,p->f3090,&x,&y);
+ p->f120=IzKPadAveragePointer((S8037FB84 *)&p->f490,p->f3090,&x,&y);
  p->f118=x;p->f11C=y;
 }
 static inline void ResetSnapshotPadSample(S8038068C *rec,S_CopyPadSample_8037F9D0 *dst,TResetSnapshotPadSample_src *src){
@@ -385,10 +385,10 @@ M2C_UNK IzWarning(void *, ...);
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 #pragma cplusplus on
-#include "cpp/Obj803DF4E0.hpp"
+#include "cpp/IzBase.hpp"
 
 class LinkNode { public: u8 pad[16]; virtual void v0(); virtual s32 check(); };
 static inline s32 LinkNodeCheck(T_fn_8037FF10_node *node) {
@@ -522,11 +522,11 @@ s32 IzKPadFree(s32 arg0) {
     return 1;
 }
 
-void fn_8037FB80(void) {
+void IzKPadDpdCallback(void) {
 
 }
 
-s32 fn_8037FB84(S8037FB84 *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
+s32 IzKPadAveragePointer(S8037FB84 *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 
     f32 sx;
     f32 sy;
@@ -564,8 +564,8 @@ s32 IzPadServer_ctor(IzPadServer *arg0);
 s32 IzPadServer_ctor(IzPadServer *arg0) {
     M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     void *memset(void *, s32, u32);
-    void *fn_8038059C(S8038059C *);
-    void *fn_8038064C(void *, s32);
+    void *IzPadServer_InitRecord(S8038059C *);
+    void *IzPadServer_DeleteRecord(void *, s32);
     extern void * IzPadServer_vtbl[];
     s32 i;
 
@@ -574,7 +574,7 @@ s32 IzPadServer_ctor(IzPadServer *arg0) {
     arg0->f8 = 0;
     arg0->fC = 0;
     arg0->f10 = IzPadServer_vtbl;
-    __construct_array(&arg0->f18, fn_8038059C, fn_8038064C, 0x118, 4);
+    __construct_array(&arg0->f18, IzPadServer_InitRecord, IzPadServer_DeleteRecord, 0x118, 4);
     arg0->f0 = 0x53444150;
     arg0->f47C = 0;
     arg0->f478 = 4;
@@ -593,7 +593,7 @@ void *IzPadServer_dtor(IzPadServer *arg0, s32 arg1) {
     extern u8 IzBase_vtbl[];
     M2C_UNK GnkDelete(void *);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
-    extern u8 fn_8038064C[];
+    extern u8 IzPadServer_DeleteRecord[];
     s32 i;
 
     if (arg0 != NULL) {
@@ -606,7 +606,7 @@ void *IzPadServer_dtor(IzPadServer *arg0, s32 arg1) {
         if (arg0->f47C & 0x80000000) {
             arg0->f47C = arg0->f47C & 0x7FFFFFFF;
         }
-        __destroy_arr(&arg0->f18, fn_8038064C, 0x118, 4);
+        __destroy_arr(&arg0->f18, IzPadServer_DeleteRecord, 0x118, 4);
         if (arg0 != NULL) {
             arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
@@ -654,7 +654,7 @@ s32 IzPadServer_Process(IzPadServer *arg0) {
  WPADRegisterAllocator(IzKPadAlloc,IzKPadFree);
  WPADRegisterBLCWorkarea(lbl_805106A0);
  KPADInit();
- KPADSetControlDpdCallback(0,fn_8037FB80);
+ KPADSetControlDpdCallback(0,IzKPadDpdCallback);
  KPADSetPosParam(0,0.100000001f,1.0f);
  arg0->f47C|=0x80000000;
  for(i=0;i<arg0->f478;i++){
@@ -709,9 +709,9 @@ s32 IzPadServer_Process(IzPadServer *arg0) {
 
 #pragma pop
 
-void * fn_8038059C(S8038059C *arg0);
+void * IzPadServer_InitRecord(S8038059C *arg0);
 
-void *fn_8038059C(S8038059C *arg0) {
+void *IzPadServer_InitRecord(S8038059C *arg0) {
     void *memset(void *, s32, u32);
 
     arg0->f0 = 0;
@@ -737,9 +737,9 @@ void *fn_8038059C(S8038059C *arg0) {
     return arg0;
 }
 
-void * fn_8038064C(void *arg0, s32 arg1);
+void * IzPadServer_DeleteRecord(void *arg0, s32 arg1);
 
-void *fn_8038064C(void *arg0, s32 arg1) {
+void *IzPadServer_DeleteRecord(void *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
 
     if ((arg0 != NULL) && (arg1 > 0)) {
@@ -759,8 +759,8 @@ s32 IzPadServer_CheckDevice(S8038068C *arg0) {
 M2C_UNK IzMemSet(void *,s32,s32);
 M2C_UNK IzMemCopy(void *,void *,s32);
 M2C_UNK IzWarning(void *,...);
-void fn_80380920(S8038068C *);
-void fn_80380E48(S8038068C *);
+void IzPadServer_MapButtons(S8038068C *);
+void IzPadServer_MapSticks(S8038068C *);
 extern const Str803DA708 lbl_803DA708;
 s32 state=arg0->f4;
 if(state==0)goto reset; /* goto ladder kept: the target is an if-chain falling into shared state code; the switch forms tried differ */
@@ -819,14 +819,14 @@ goto reset;
 update:
 if(!(arg0->f2&0x40))return 1;
 self->f10=0;
-fn_80380920(arg0);
-fn_80380E48(arg0);
+IzPadServer_MapButtons(arg0);
+IzPadServer_MapSticks(arg0);
 return 1;
 }
 
-void fn_80380920(S8038068C *arg0);
+void IzPadServer_MapButtons(S8038068C *arg0);
 
-void fn_80380920(S8038068C *arg0) {
+void IzPadServer_MapButtons(S8038068C *arg0) {
     u8 temp_r0;
 
     if (arg0->f2 & 0x40) {
@@ -1004,9 +1004,9 @@ void fn_80380920(S8038068C *arg0) {
     }
 }
 
-void fn_80380E48(S8038068C *arg0);
+void IzPadServer_MapSticks(S8038068C *arg0);
 
-void fn_80380E48(S8038068C *arg0) {
+void IzPadServer_MapSticks(S8038068C *arg0) {
  
  switch(arg0->fAC) {
  case 1: {

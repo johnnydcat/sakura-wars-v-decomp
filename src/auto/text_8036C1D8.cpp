@@ -1,6 +1,6 @@
 /* Functions from 0x8036C1D8 to 0x8036D040, a part of text_8036A5C0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 #include "cls/HyPaletteUnit.h"
 #include "cls/HyBase.h"
 
@@ -23,7 +23,7 @@ typedef struct S8036C840 { S8036C840_MEMBERS } S8036C840;
     u8 p51[0x1]; \
     u16 f52;
 typedef struct S8036CDEC { S8036CDEC_MEMBERS } S8036CDEC;
-/* HyObjManager: vtable HyObjManager_vtbl (auto/text_8036C1D8.c); ctor/dtor HyObjManager_ctor, HyObjManager_dtor; alloc size 0x30; base Obj803DF4E0 */
+/* HyObjManager: vtable HyObjManager_vtbl (auto/text_8036C1D8.c); ctor/dtor HyObjManager_ctor, HyObjManager_dtor; alloc size 0x30; base IzBase */
 #define Obj80439260_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct HyObjManager { Obj80439260_MEMBERS } HyObjManager;
@@ -89,9 +89,9 @@ extern void HyBase_Release();
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_80570A64;
-extern s32 lbl_80570A68;
+extern s32 gIzAdxOpenCount;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 ;
 ;
@@ -537,11 +537,11 @@ void *HyPalette_dtor(HyPalette *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8036CB40(void) {
+void HyPalette_Slot10(void) {
 
 }
 
-void fn_8036CB44(void) {
+void HyPalette_Slot0C(void) {
 
 }
 
@@ -683,8 +683,8 @@ void *HyObjManager_vtbl[4] = {
     0, 0, &HyObjManager_dtor, 0
 };
 void *HyPalette_vtbl[8] = {
-    0, 0, &HyPalette_dtor, &fn_8036CB44,
-    &fn_8036CB40, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    0, 0, &HyPalette_dtor, &HyPalette_Slot0C,
+    &HyPalette_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };
 void *HyPaletteUnit_vtbl[4] = {
     0, 0, &HyPaletteUnit_dtor, 0

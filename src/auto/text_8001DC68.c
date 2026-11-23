@@ -19,7 +19,7 @@ typedef struct S8001DF18 { S8001DF18_MEMBERS } S8001DF18;
     u8 pE[0x6]; \
     u32 f14;
 typedef struct S8001E0A4 { S8001E0A4_MEMBERS } S8001E0A4;
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8001DF18_chunk T_fn_8001DF18_chunk;
 typedef struct T_fn_8001E0A4_p T_fn_8001E0A4_p;
@@ -33,7 +33,7 @@ struct T_fn_8001DF18_chunk { T_fn_8001DF18_chunk_MEMBERS };
     u32 f8;
 struct T_fn_8001E0A4_p { T_fn_8001E0A4_p_MEMBERS };
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 s32 AbkData_SelectObject(void *, u32);
 
@@ -57,7 +57,7 @@ void fn_8001DC68(AbkScene *arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_8001DD18(AbkScene *arg0, u32 arg1, s8 arg2) {
-    void fn_80020A60(void *, s8, s8);
+    void AbkObject_CreateBody(void *, s8, s8);
     AbkObject *node;
     u32 offset;
 
@@ -78,7 +78,7 @@ void fn_8001DD18(AbkScene *arg0, u32 arg1, s8 arg2) {
                 }
                 while (node) {
                     u8 *entry = (u8 *) offset + ((u32)arg0->fB0);
-                    fn_80020A60(node, (s8) entry[8], (s8) entry[9]);
+                    AbkObject_CreateBody(node, (s8) entry[8], (s8) entry[9]);
                     node = node->f9C;
                 }
             }
@@ -86,7 +86,7 @@ void fn_8001DD18(AbkScene *arg0, u32 arg1, s8 arg2) {
     }
 }
 
-void fn_80020A60(void *, s8, s8);
+void AbkObject_CreateBody(void *, s8, s8);
 
 void fn_8001DE18(AbkScene *arg0, u32 arg1, s8 arg2) {
     AbkObject *node;
@@ -106,7 +106,7 @@ void fn_8001DE18(AbkScene *arg0, u32 arg1, s8 arg2) {
                 } else node = arg0->f98[arg1];
                 while (node) {
                     u8 *entry = (u8 *)(offset + ((u32)arg0->fB0));
-                    fn_80020A60(node,(s8)entry[8],(s8)entry[9]);
+                    AbkObject_CreateBody(node,(s8)entry[8],(s8)entry[9]);
                     node = node->f9C;
                 }
             }

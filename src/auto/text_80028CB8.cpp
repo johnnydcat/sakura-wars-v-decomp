@@ -1,6 +1,6 @@
 /* Functions from 0x80028CB8 to 0x80029178, a part of text_80028CB8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cpp/Obj803E5180.hpp"
+#include "cpp/AbkAction.hpp"
 
 extern "C" {
 void HyCamera_SetTarget(s32, void *);
@@ -47,7 +47,7 @@ s32 IzFtoI(f32);
 
 extern S80362BB0 *gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef struct Unk80028F88 {
     u8 pad0[0x2C];

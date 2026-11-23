@@ -9,9 +9,9 @@ extern "C" {
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_80570A64;
-extern s32 lbl_80570A68;
+extern s32 gIzAdxOpenCount;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 extern class StreamTarget;;
 typedef s32 (StreamTarget::*StreamMethod)();
@@ -24,7 +24,7 @@ class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 ;
 
 #include "stdarg.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 typedef struct Str803DA0B8 { char s0[0x3]; char s3[0xA]; char sD[0x2]; char sF[0x11]; } Str803DA0B8; /* lbl_803DA0B8: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
@@ -173,7 +173,7 @@ void *IzBitReader_ctor(void *arg0, void *arg1) {
     return arg0;
 }
 
-void *IzRingBuffer_dtor(Obj803DF4E0 *arg0, s32 arg1) {
+void *IzRingBuffer_dtor(IzBase *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     extern u8 IzBase_vtbl[];
 
@@ -193,14 +193,14 @@ M2C_UNK IzBitReader_dtor(S80379844 *arg0, s32 arg1) {
     M2C_UNK GnkDeleteArray(s32);
     M2C_UNK GnkDelete(void *);
     extern u8 IzBase_vtbl[];
-    Obj803DF4E0 *base;
+    IzBase *base;
 
     if (arg0 != NULL) {
         if (arg0->f48 != 0 && arg0->f54 != 0) {
             GnkDeleteArray(arg0->f48);
             arg0->f48 = 0;
         }
-        base = (Obj803DF4E0 *)(arg0->f4);
+        base = (IzBase *)(arg0->f4);
         if (base != NULL) {
             if (base != NULL) {
                 base->f10 = IzBase_vtbl;
@@ -267,7 +267,7 @@ s32 IzBitReader_MemFill(s32 *arg0, s32 *arg1) {
     return 1;
 }
 
-void fn_80379A38(s32 *arg0, s32 arg1) {
+void IzBitReader_ReadHeader(s32 *arg0, s32 arg1) {
     extern u8 IzBase_vtbl[];
     void IzRingBuffer_ctor(IzRingBuffer *);
     void IzRingBuffer_SetFillFunc(S80379B44 *, s32);
@@ -277,7 +277,7 @@ void fn_80379A38(s32 *arg0, s32 arg1) {
     s32 sp8[2];
     u8 sp10[0x38];
     u8 sp48[0x60];
-    Obj803DF4E0 *obj;
+    IzBase *obj;
 
     sp8[0] = arg1;
     sp8[1] = 0;
@@ -290,7 +290,7 @@ void fn_80379A38(s32 *arg0, s32 arg1) {
     arg0[2] = IzBitReader_Read32((S80379958 *)sp48);
     arg0[3] = IzBitReader_Read32((S80379958 *)sp48);
     IzBitReader_dtor((S80379844 *)sp48, -1);
-    obj = (Obj803DF4E0 *)sp10;
+    obj = (IzBase *)sp10;
     if (obj != NULL) {
         obj->f10 = IzBase_vtbl;
         obj->f0 = 0x44414544;

@@ -30,7 +30,7 @@ void IzDbgPrint_Init(void) {
     IzDbgPrint_SetColor(-1);
 }
 
-void fn_8039F0EC(void) {
+void IzDbgPrint_Exit(void) {
 
 }
 
@@ -45,7 +45,7 @@ void IzDbgPrint(f32 farg0, f32 farg1, const char *fmt, ...) {
     s32 IzDbgPrint_GetSize(void);
     s32 IzDbgPrint_GetColor(void);
     M2C_UNK IzDbgFont_DrawString(s32, s32, s32, s32, s32, s32, s32, s32, u8 *);
-    void fn_803A1938(void);
+    void IzDispBuf_Flush(void);
     extern s32 lbl_80570BE0;
     s32 vsnprintf(s32, s32, const char *, va_list);
     u8 buf[0x80];
@@ -57,7 +57,7 @@ void IzDbgPrint(f32 farg0, f32 farg1, const char *fmt, ...) {
         buf[0x7F] = 0;
         __builtin_va_info(&list);
         vsnprintf((s32) buf, 0x7F, fmt, (void *) list);
-        fn_803A1938();
+        IzDispBuf_Flush();
         v = IzDbgPrint_GetSize();
         w = IzDbgPrint_GetColor();
         IzDbgFont_DrawString((s32) farg0, (s32) farg1, v, v, w & 0xFF, (w >> 8) & 0xFF, (w >> 16) & 0xFF, w >> 24, buf);
@@ -232,7 +232,7 @@ s32 IzDbgFont_DrawString(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     return total;
 }
 
-void fn_803A1938(void);
+void IzDispBuf_Flush(void);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 

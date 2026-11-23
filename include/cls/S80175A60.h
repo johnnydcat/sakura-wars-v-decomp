@@ -1,6 +1,6 @@
 #ifndef CLS_S80175A60_H
 #define CLS_S80175A60_H
-/* S80175A60: first parameter of fn_80175A44, fn_80175A60, fn_80175BA8, fn_80175C1C, fn_80175CA0, fn_80175CB0
+/* S80175A60: first parameter of SlgCollision_OnMsg11, SlgCollision_ChangeField, SlgCollision_AttachField, SlgCollision_DetachField, SlgCollision_AddObject, SlgCollision_RemoveObject
    (the stage collision object SlgCollision of auto/text_80174E00.c: vtable SlgCollision_vtbl, ctor SlgCollision_ctor, alloc size 0x124) */
 typedef struct S80175A60_f34 S80175A60_f34;
 #define S80175A60_f34_MEMBERS \
@@ -17,7 +17,7 @@ typedef struct S80175A60_f104 S80175A60_f104;
     u8 p0[0x4]; \
     s32 *f4; \
     void *f8; /* vtable &SlgCollision_vtbl[22] */
-struct S80175A60_f104 { S80175A60_f104_MEMBERS }; /* built by fn_8006343C; the transform fn_80061018 / fn_80060E00 take */
+struct S80175A60_f104 { S80175A60_f104_MEMBERS }; /* built by fn_8006343C; the transform fn_80061018 / CollQuery_Begin take */
 #define S80175A60_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

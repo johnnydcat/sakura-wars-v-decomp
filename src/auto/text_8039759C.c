@@ -1,7 +1,7 @@
 /* Functions from 0x8039759C to 0x80398158, a part of text_80396AC8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8039762C: first parameter of fn_8039762C, fn_80397F90 */
+/* S8039762C: first parameter of HySprData_Clear, HySprData_Release */
 #define S8039762C_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -118,7 +118,7 @@ void IzMtx_FromAffine2(void *arg0, const f32 *arg1) {
     IzMtx_Copy34(arg0, t);
 }
 
-void fn_8039762C(S8039762C *arg0) {
+void HySprData_Clear(S8039762C *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
     arg0->f8 = 0;
@@ -373,7 +373,7 @@ p=(T_fn_803977B0_p *)((arg0->f1C+offset5));swap50=((u32)p->f18);index5++;p->f18=
 }
 }
 
-void fn_80397F90(S8039762C *arg0) {
+void HySprData_Release(S8039762C *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
     arg0->f8 = 0;
@@ -399,11 +399,11 @@ typedef struct T80397FB0_a_elem {
     u8 p18[0x4];
     T80397FB0_e *f1C;
 } T80397FB0_a_elem;
-f32 fn_80397FB0(T80397FA4_e **arg0, s32 arg1) {
+f32 HySprData_GetAnimStart(T80397FA4_e **arg0, s32 arg1) {
     return (((*arg0)->f1C)[arg1].f1C)->fC;
 }
 
-f32 fn_80397FCC(T80397FA4_e **arg0, s32 arg1) {
+f32 HySprData_GetAnimEnd(T80397FA4_e **arg0, s32 arg1) {
     return (((*arg0)->f1C)[arg1].f1C)->f10;
 }
 
@@ -411,7 +411,7 @@ s32 HySprData_GetNodeCount(T80397FA4_e **arg0, s32 arg1) {
     return (((*arg0)->f1C)[arg1].f14)->f8;
 }
 
-s32 fn_80398004(T80397FA4_e **arg0, s32 arg1, u32 arg2) {
+s32 HySprData_FindNode(T80397FA4_e **arg0, s32 arg1, u32 arg2) {
     s32 i;
     s32 ret = -1;
     T_fn_80398004_p *p = (T_fn_80398004_p *)((*arg0)->f1C[arg1].f14);

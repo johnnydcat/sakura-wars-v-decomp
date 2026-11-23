@@ -3,11 +3,11 @@
 #include "cls/HySysParam.h"
 typedef struct StrPool_803BA620 { char s0[13]; char sD[19]; } StrPool_803BA620;
 #include "cls/Obj803ED734.h"
-#include "cls/Obj803ED438.h"
-#include "cls/Obj803EDC10.h"
+#include "cls/SysTaskBase.h"
+#include "cls/SysStrap.h"
 #include "cls/IzHeap.h"
 #include "cls/IzPadClient.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 void fn_8001B480(void *, s32, s32, s32);
@@ -15,7 +15,7 @@ void fn_8001B480(void *, s32, s32, s32);
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_800DBBF0_1_arg0 { u8 p0[0x68]; Obj803DFE00V *f68; } Vfn_800DBBF0_1_arg0;
 /* Obj803ED728: first parameter of SysMainTitle_Phase2Pre */
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803ED770_f70 Obj803ED770_f70;
 typedef struct Obj803ED728_f80 Obj803ED728_f80;
@@ -43,7 +43,7 @@ void GnkMsStopBGM(void *);
 void GnkMsLoadSoundHeap(void *);
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 struct VEntry {
     u8 pad[4];
@@ -61,9 +61,9 @@ void *GnkTask_New(s32);
 M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
 
-void fn_800D8980(u32, s32, s32);
+void SysSE_Play(u32, s32, s32);
 
-M2C_UNK fn_80011F34(s32, f32, f32);
+M2C_UNK GnkMsFadeBGM(s32, f32, f32);
 
 s32 SysDiamantePlayer_CreatePlayer(s32, s32);
 
@@ -91,20 +91,20 @@ void SysTaskBase_Phase1Pre(void *arg0);
 
 void *SysTaskBase_ctor(void*,s32);
 
-s32 fn_800D6754(void);
+s32 SysSaveLoadManager_GetCaution(void);
 
-s32 fn_800D62DC(void);
+s32 SysSaveLoadManager_IsBusy(void);
 void *SysMemcardCheck_ctor(void *,s32,s32,s32,s32);
 
 void SysSaveLoadInit_ctor(void *arg0,s32 arg1,s32 arg2);
 
-M2C_UNK fn_800D7EF0(void *arg0, void *arg1, f32 farg0);
+M2C_UNK SysTaskBase_DecWait(void *arg0, void *arg1, f32 farg0);
 
 M2C_UNK SysTaskBase_RunState(void *ptr);
 
-void fn_800D88F8(s32 arg0);
+void SysSE_Create(s32 arg0);
 
-s32 fn_800D8970(void);
+s32 SysSE_IsLoading(void);
 
 void * fn_800D8B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
@@ -139,9 +139,9 @@ M2C_UNK SysMainTitle_ctor(Obj803ED728 *arg0, s32 arg1) {
  void *SysTaskBase_ctor(void *,s32);
  u32 VIGetTvFormat(void);
  void *GnkNew(s32);
- s32 fn_8000F530(void);
+ s32 GnkGetMiyakoWorkSize(void);
  s32 GnkMemMapGetAddr(u32);
- void fn_8000FC58(s32, s32);
+ void GnkEnvSetEnable(s32, s32);
  void *GnkPadClient_ctor(void *,s32);
  void SysSaveLoadInit_ctor(void *,s32,s32);
  void *fn_800D8B90(s32, s32, s32, s32);
@@ -152,7 +152,7 @@ M2C_UNK SysMainTitle_ctor(Obj803ED728 *arg0, s32 arg1) {
  
  s32 b;
  IzHeap *obj;
- Obj803DFCB0 *p;
+ GnkPadClient *p;
  SysTaskBase_ctor(arg0,arg1);
  arg0->f50 = 0;
  arg0->f10=SysMainTitle_vtbl;
@@ -174,29 +174,29 @@ M2C_UNK SysMainTitle_ctor(Obj803ED728 *arg0, s32 arg1) {
  arg0->f88=240.0f;
  arg0->f8C=0;
  if(VIGetTvFormat()==1) arg0->f88*=1.20000005f;
- fn_8000FC58(0,0);
- fn_8000FC58(1,0);
- p=(Obj803DFCB0 *)arg0->f6C;
+ GnkEnvSetEnable(0,0);
+ GnkEnvSetEnable(1,0);
+ p=(GnkPadClient *)arg0->f6C;
  if(p) { delete (Obj803DFE00V *)p; arg0->f6C=0; }
  obj=(IzHeap *)GnkNew(0x24);
- if(obj) { b=fn_8000F530(); obj=(IzHeap *)IzHeap_ctor(obj,GnkMemMapGetAddr(1),b,0x40); }
+ if(obj) { b=GnkGetMiyakoWorkSize(); obj=(IzHeap *)IzHeap_ctor(obj,GnkMemMapGetAddr(1),b,0x40); }
  arg0->f6C=obj;
  obj->f18=0;
  fn_800D8B90((s32)arg0,1,0x80,0x80);
- p=(Obj803DFCB0 *)arg0->f6C;
+ p=(GnkPadClient *)arg0->f6C;
  SysSaveLoadInit_ctor(arg0,(s32)p,(s32)p);
- p=(Obj803DFCB0 *)GnkNew(0x218);
- if(p) p=(Obj803DFCB0 *)GnkPadClient_ctor(p,0);
+ p=(GnkPadClient *)GnkNew(0x218);
+ if(p) p=(GnkPadClient *)GnkPadClient_ctor(p,0);
  arg0->f70=(Obj803ED728_f70 *)p;
  p->f30=26.0f;
  p->f34=12.0f;
- p=(Obj803DFCB0 *)GnkTask_New(0x50);
- if(p) p=(Obj803DFCB0 *)SysBlackout_ctor(p,(s32)arg0,0,2);
+ p=(GnkPadClient *)GnkTask_New(0x50);
+ if(p) p=(GnkPadClient *)SysBlackout_ctor(p,(s32)arg0,0,2);
  arg0->f58=p;
- p=(Obj803DFCB0 *)arg0->f80;
+ p=(GnkPadClient *)arg0->f80;
  if(p) { delete (Obj803DFE00V *)p; arg0->f80=0; }
- p=(Obj803DFCB0 *)GnkTask_New(0x54);
- if(p) p=(Obj803DFCB0 *)SysMcCheck_ctor(p,(s32)arg0,3);
+ p=(GnkPadClient *)GnkTask_New(0x54);
+ if(p) p=(GnkPadClient *)SysMcCheck_ctor(p,(s32)arg0,3);
  arg0->f80=(Obj803ED728_f80 *)p;
  lbl_8044AE00[1]=(s32)p;
  arg0->f40=1;
@@ -227,17 +227,17 @@ void SysMainTitle_State0(Obj803ED740 *arg0) {
  extern s32 SysMainTitle_State2_pmf[3]; Vfn_800DB784_arg0 *obj = (Vfn_800DB784_arg0 *)arg0;
  switch(arg0->f4C) {
  case 0:
- if(fn_800D62DC()==0) {
- arg0->f64=fn_800D6754();
+ if(SysSaveLoadManager_IsBusy()==0) {
+ arg0->f64=SysSaveLoadManager_GetCaution();
  arg0->f4C++;
  } break;
  case 1:
  arg0->f98=GnkMsSaveSoundHeap();
- fn_800D88F8((s32)arg0);
+ SysSE_Create((s32)arg0);
  arg0->f4C++;
  break;
  case 2:
- if(fn_800D8970()==0) arg0->f4C++;
+ if(SysSE_IsLoading()==0) arg0->f4C++;
  break;
  case 3:
  if(lbl_8056F4B8) {
@@ -303,7 +303,7 @@ extern Obj803ED438_Ptmf SysMainTitle_StateLoad_pmf;
 }
 
 void *SysLogo_ctor(void *, s32);
-s32 fn_8001941C(s32);
+s32 GnkHbmDisable(s32);
 s32 GnkMsPlayBGM(s32, s32, s32, s32);
 s32 fn_80011F10(s32);
 void fn_800DF8CC(void *);
@@ -345,7 +345,7 @@ void SysMainTitle_StateLoad(Vfn_800DB784_arg0 *arg0) {
             p = (Obj803DFE00V *)SysLogo_ctor(p, (s32) arg0);
         }
         arg0->f54 = p;
-        fn_8001941C(1);
+        GnkHbmDisable(1);
         arg0->f4C++;
         break;
     case 1:
@@ -475,11 +475,11 @@ Obj803ED438_Ptmf SysMainTitle_State6_pmf = { 0, -1, (s32)SysMainTitle_State6 };
 Obj803ED438_Ptmf SysMainTitle_StateLoad_pmf2 = { 0, -1, (s32)SysMainTitle_StateLoad };
 
 void SysMainTitle_StateMain(Vfn_800DB784_arg0 *arg0) {
-s32 fn_800193F8();
+s32 GnkHbmEnable();
 void *SysMainMenu_ctor(void *,s32);
 void GnkChangeSequence(void *);
 void GnkMsResumeBGM(s32);
-s32 fn_8000F1B8();
+s32 GnkIsDebugMode();
 M2C_UNK GnkSetNextSequence(s32);
 
 extern Obj803ED438_Ptmf SysMainTitle_State6_pmf;
@@ -488,7 +488,7 @@ struct St { u8 pad[0x34]; Obj803ED438_Ptmf pos; u8 pad2[0x4C-0x40]; s32 state; }
 Obj803DFE00V *p;
 switch(arg0->f4C) {
 case 0:
-fn_800193F8();
+GnkHbmEnable();
 if(!arg0->f78) {
 p=(Obj803DFE00V *)GnkTask_New(0x80);
 if(p) p=(Obj803DFE00V *)SysDiamantePlayer_ctor(p,arg0,0,lbl_803BA620.s0,lbl_803BA620.sD,2);
@@ -523,7 +523,7 @@ arg0->f40=0;
 arg0->f44=1800.0f;
 arg0->f4C++; break;
 case 7:
-if(fn_8000F1B8() && (arg0->f70->f50&0x82000)) {
+if(GnkIsDebugMode() && (arg0->f70->f50&0x82000)) {
 GnkSetNextSequence(1010);
 ((void (*)(void))GnkChangeSequence)();
 struct St *vSt = (struct St *)arg0;
@@ -532,8 +532,8 @@ vSt->state=0;
 break;
 }
 if((arg0->f70->f50&0x41000) || (arg0->f70->f50&0x100010)) {
-fn_800D8980(40001,0,0);
-fn_80011F34(arg0->f74,0.0f,1.5f);
+SysSE_Play(40001,0,0);
+GnkMsFadeBGM(arg0->f74,0.0f,1.5f);
 fn_8001B480((void *)arg0->f7C, (long)10, (long)1, (long)2);
 arg0->f7C->v01(10);
 arg0->f40=1;
@@ -546,7 +546,7 @@ if(arg0->f44<=0.0f) arg0->f4C++;
 break;
 case 8:
 fn_8001B480((void *)arg0->f7C, (long)11, (long)1, (long)1);
-fn_80011F34(arg0->f74,0.0f,2.0f);
+GnkMsFadeBGM(arg0->f74,0.0f,2.0f);
 arg0->f40=1;
 arg0->f44=60.0f;
 arg0->f4C++; break;
@@ -614,33 +614,33 @@ arg0->f4C=0;
 }
 }
 
-s32 fn_800193F8();
-void fn_800E22A0(void);
+s32 GnkHbmEnable();
+void SysNowLoading_End(void);
 void *SysStrap_ctor(void *,s32);
 
 void SysMainTitle_State1(Obj803ED734 *arg0) {
 
 extern Obj803ED438_Ptmf SysMainTitle_State2_pmf2;
 extern s32 lbl_8056F4B8;
-Obj803EDC10 *p;
+SysStrap *p;
 switch(arg0->f4C) {
 case 0:
-fn_800E22A0();
+SysNowLoading_End();
 if((arg0->f60)) {
 Obj803DFE00V *vObj803DFE00V = (Obj803DFE00V *)arg0->f60;
 vObj803DFE00V->m800074F8();
 arg0->f60=0;
 }
-p=(Obj803EDC10 *)GnkTask_New(0x6C);
-if(p) p=(Obj803EDC10 *)SysStrap_ctor(p,(s32)arg0);
+p=(SysStrap *)GnkTask_New(0x6C);
+if(p) p=(SysStrap *)SysStrap_ctor(p,(s32)arg0);
 arg0->f60=p;
-fn_8001941C(0);
+GnkHbmDisable(0);
 arg0->f4C++;
 break;
 case 1:
 p=arg0->f60;
 if((bool)(p->f4&0x20000000)) {
-((volatile Obj803EDC10 *)p)->f4|=0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+((volatile SysStrap *)p)->f4|=0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f4C++;
 }
 break;
@@ -649,11 +649,11 @@ if(!arg0->f8C) {
 arg0->f88-=1.0f;
 if(arg0->f88<=0.0f) {
 arg0->f8C=1;
-fn_8001941C(1);
+GnkHbmDisable(1);
 }
 }
 if(!(arg0->f60->f4&0x80000000)) {
-fn_800193F8();
+GnkHbmEnable();
 arg0->f4C++;
 }
 break;
@@ -705,13 +705,13 @@ void fn_800DC788(Obj803ED728 *arg0) {
 }
 
 void SysMainTitle_Phase2Pre(Obj803ED728 *arg0) {
-    M2C_UNK fn_800D7EF0(void *, void *, f32);
+    M2C_UNK SysTaskBase_DecWait(void *, void *, f32);
     M2C_UNK SysTaskBase_RunState(void *);
     void fn_800DC788(Obj803ED728 *);
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
 
     if (arg0->f80->f40 == 0) {
-        fn_800D7EF0(arg0, ((M2C_UNK *)&lbl_8043B210), (f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44);
+        SysTaskBase_DecWait(arg0, ((M2C_UNK *)&gGnkSequenceParam), (f32) (u32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
         SysTaskBase_RunState(arg0);
     }
     fn_800DC788(arg0);
@@ -720,11 +720,11 @@ void SysMainTitle_Phase2Pre(Obj803ED728 *arg0) {
 Obj803ED438_Ptmf SysMainTitle_State2_pmf2 = { 0, -1, (s32)SysMainTitle_State2 };
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
-extern void fn_8000C40C();
+extern void SysTaskBase_Phase3Pre();
 extern void IzTask_Phase3Post();
-extern void fn_8000C3FC();
+extern void SysTaskBase_Phase4Pre();
 extern void IzTask_Phase4Post();
-u32 SysMainTitle_vtbl[14] __attribute__((aligned(8))) = { 0x0, 0x0, (u32)SysMainTitle_dtor, (u32)SysTaskBase_Phase1Pre, (u32)IzTask_Phase1Post, (u32)SysMainTitle_Phase2Pre, (u32)IzTask_Phase2Post, (u32)fn_8000C40C, (u32)IzTask_Phase3Post, (u32)fn_8000C3FC, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill };
+u32 SysMainTitle_vtbl[14] __attribute__((aligned(8))) = { 0x0, 0x0, (u32)SysMainTitle_dtor, (u32)SysTaskBase_Phase1Pre, (u32)IzTask_Phase1Post, (u32)SysMainTitle_Phase2Pre, (u32)IzTask_Phase2Post, (u32)SysTaskBase_Phase3Pre, (u32)IzTask_Phase3Post, (u32)SysTaskBase_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill };
 
 void * SysMainMenu_ctor(void *arg0, s32 arg1);
 

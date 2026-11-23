@@ -2,10 +2,10 @@
 #include "common.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/SlgMassUnit.h"
-#include "cls/Obj80406808.h"
+#include "cls/SlgFreeCursorUnit.h"
 #include "cls/S801B3040.h"
-#include "cls/Obj80406E20.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cls/SlgUnit.h"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -92,12 +92,12 @@ extern T_lbl_8056FF88 *gSlgMain;
 
 s32 SlgUnit_IsAbkFinished(const void *, s32);
 
-s32 fn_801B2D10(void *, s32);
+s32 SlgUnit_RemapResId(void *, s32);
 
 M2C_UNK IzTask_Phase1Pre();
 void fn_801BFC14(s32);
 void fn_80198AD4(SlgUnitStateMyturnStay *);
-s32 *fn_801C116C(void *);
+s32 *SlgUnit_GetTeamData(void *);
 
 M2C_UNK SlgUnitStateBase_Kill(void *);
 M2C_UNK SlgUnitStateBase_Phase4Pre();
@@ -116,14 +116,14 @@ static void fn_80197728(S_fn_80197728_80198840 *arg0) {
     SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
-extern void fn_800F0240();
-extern void fn_800F02DC();
+extern void SlgMsgNode_OnMessage();
+extern void SlgUnitStateBase_CanChangeState();
 void SlgUnitStateMyturnStay_Kill(SlgUnitStateMyturnStay *arg0);
-void fn_80198954(SlgUnitStateMyturnStay *arg0);
+void SlgUnitStateMyturnStay_Slot4C(SlgUnitStateMyturnStay *arg0);
 void SlgUnitStateMyturnStay_Phase1Pre(SlgUnitStateMyturnStay *arg0);
 M2C_UNK SlgUnitStateMyturnStay_dtor(SlgUnitStateMyturnStay *arg0, s32 arg1);
 void SlgUnitStateMyturnStay_dtor_thunk(s32 arg0);
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -135,14 +135,14 @@ void *SlgUnitStateMyturnStay_vtbl[22] = {
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateBase_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateMyturnStay_Kill, 0, 0,
-    &SlgUnitStateMyturnStay_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_80198954,
-    &fn_800F02DC, 0
+    &SlgUnitStateMyturnStay_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgUnitStateMyturnStay_Slot4C,
+    &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405C20 size 0x58 */
 
 void *SlgUnitStateMyturnStay_ctor(SlgUnitStateMyturnStay *arg0) {
 
     extern SlgUnitStateMyturnStay *gSlgUnitStateMyturnStay;
-    Obj80406E20 *obj;
+    SlgUnit *obj;
     s32 kind;
     ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
     arg0->f10 = SlgUnitStateMyturnStay_vtbl;
@@ -150,9 +150,9 @@ void *SlgUnitStateMyturnStay_ctor(SlgUnitStateMyturnStay *arg0) {
     arg0->f0 = 0x5453544D;
     gSlgUnitStateMyturnStay = arg0;
     SlgUnit_CheckMdlNumber((s32)arg0->f4C, 9, 0, -1);
-    obj = (Obj80406E20 *)arg0->f4C;
+    obj = (SlgUnit *)arg0->f4C;
     obj->fB0 |= 0x08000000;
-    obj = (Obj80406E20 *)arg0->f4C;
+    obj = (SlgUnit *)arg0->f4C;
     kind = obj->f3FC;
     if ((0xE <= kind && kind <= 0x11) || kind == 0x13 || kind == 0x18) {
         obj->fB0 &= ~0x10000000;
@@ -174,7 +174,7 @@ void SlgUnitStateMyturnStay_Kill(SlgUnitStateMyturnStay *arg0) {
 
 M2C_UNK fn_801B3FF8(void *, s32, s32);
 
-void fn_80198954(SlgUnitStateMyturnStay *arg0) {
+void SlgUnitStateMyturnStay_Slot4C(SlgUnitStateMyturnStay *arg0) {
     fn_801B3FF8(arg0->f4C, 0x2710, -1);
     fn_801B43D8(arg0->f4C, 0x64);
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x42);
@@ -186,12 +186,12 @@ void SlgUnitStateMyturnStay_Phase1Pre(SlgUnitStateMyturnStay *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     s32 state;
     s32 sign;
-    Obj80406808 *obj;
+    SlgFreeCursorUnit *obj;
     s32 x;
-    Obj80406808 *flags;
+    SlgFreeCursorUnit *flags;
     IzTask_Phase1Pre();
     if (!(arg0->f4&0x40000000) && !(arg0->f48&3)) {
-        state=*fn_801C116C(arg0->f4C);
+        state=*SlgUnit_GetTeamData(arg0->f4C);
         if (state>=1 && state<=2) {
             obj=arg0->f4C;
             x=obj->fEC;
@@ -214,7 +214,7 @@ void SlgUnitStateMyturnStay_Phase1Pre(SlgUnitStateMyturnStay *arg0) {
 }
 
 void fn_80198AD4(SlgUnitStateMyturnStay *arg0) {
- s32 fn_801B2D10(void *,s32);
+ s32 SlgUnit_RemapResId(void *,s32);
  s32 SlgUnit_IsAbkFinished(const void *,s32);
  M2C_UNK SlgUnit_DeleteAbk(s32,s32);
  void *SlgUnit_CreateAbkFromDesc(void *,void *,s32,s32);
@@ -223,8 +223,8 @@ void fn_80198AD4(SlgUnitStateMyturnStay *arg0) {
  void fn_80198CA4(S_Actor_SetPosFrom_80198840 *,s32,s32,s32);
  f32 IzFRand(s32);
 
- void *value; Obj803EC3F8_entry *entry; Obj803EC3F8 *table; S801B3040 *obj; S801A67E0_f238 *data;
- Obj80406808 *initial; void *check; Obj80406808 *actor;
+ void *value; GnuMdlInfo_entry *entry; GnuMdlInfo *table; S801B3040 *obj; S801A67E0_f238 *data;
+ SlgFreeCursorUnit *initial; void *check; SlgFreeCursorUnit *actor;
  u32 index;
  initial=arg0->f4C;
  if(1.0f==initial->f8C->fC
@@ -236,7 +236,7 @@ void fn_80198AD4(SlgUnitStateMyturnStay *arg0) {
  obj=(S801B3040 *)arg0->f4C;
  if(!obj->f21C) check=0;
  else {
- index=fn_801B2D10(obj,0x37);
+ index=SlgUnit_RemapResId(obj,0x37);
  table=obj->f21C;
  if(index>=table->f18->f8) entry=0;
  else entry=&table->f1C[index];
@@ -248,7 +248,7 @@ void fn_80198AD4(SlgUnitStateMyturnStay *arg0) {
  obj=(S801B3040 *)arg0->f4C;
  if(!obj->f21C) value=0;
  else {
- index=fn_801B2D10(obj,0x37);
+ index=SlgUnit_RemapResId(obj,0x37);
  table=obj->f21C;
  if(index>=table->f18->f8) entry=0;
  else entry=&table->f1C[index];
@@ -274,7 +274,7 @@ void fn_80198CA4(S_Actor_SetPosFrom_80198840 *arg0, s32 arg1, s32 arg2, s32 arg3
  void IzMtx_Concat(s32,s32,void *);
  M2C_UNK IzMtx_Identity(s32);
  M2C_UNK IzMtx_Copy(void *,s32);
- M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
+ M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
  extern T_lbl_8056FFBC *gSlgWork;
  extern SlgUnitStateMyturnStay *gSlgUnitStateMyturnStay;
  extern T_lbl_8056FF88 *gSlgMain;
@@ -295,7 +295,7 @@ void fn_80198CA4(S_Actor_SetPosFrom_80198840 *arg0, s32 arg1, s32 arg2, s32 arg3
  state=gSlgWork; busy=FALSE; if(state->f4!=0 || state->f8!=0) busy=TRUE;
  if(!busy) {
  p=(Obj804063A8_f1A8 *)(gSlgMain?gSlgMain->f9C:NULL);
- fn_801A0C20(p->f48,40,0,1,-1,0.0f);
+ SlgSound_Play(p->f48,40,0,1,-1,0.0f);
  }
  }
  }

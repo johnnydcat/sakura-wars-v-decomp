@@ -58,7 +58,7 @@ typedef struct Obj80401200_f44 { Obj80401200_f44_MEMBERS } Obj80401200_f44;
     void *f24; \
     u8 p28[0xC]; \
     struct Obj80401200_f34 *f34; \
-    struct Obj80406E20 *f38; \
+    struct SlgUnit *f38; \
     s16 f3C; \
     s16 f3E; \
     s16 f40; \
@@ -74,17 +74,17 @@ typedef struct Obj80401200_f44 { Obj80401200_f44_MEMBERS } Obj80401200_f44;
     void *f186A60; \
     u8 *f186A64;
 typedef struct SlgGridDistCalc { Obj80401200_MEMBERS } SlgGridDistCalc;
-/* Obj80405118: vtable lbl_80405118 (auto/text_80187714.c); ctor/dtor fn_80187714, fn_80187768; alloc size 0x40; base SlgMsgNode */
+/* SlgMapCollision: vtable SlgMapCollision_vtbl (auto/text_80187714.c); ctor/dtor SlgMapCollision_ctor, SlgMapCollision_dtor; alloc size 0x40; base SlgMsgNode */
 #define Obj80405118_MEMBERS \
     Obj80405DD8_MEMBERS \
-    u8 f14[0x10]; /* an embedded 0x10-byte object (fn_800A8784 init; fn_800A8804/fn_800A8A70/fn_800A8AD0/fn_800A8954) */ \
+    u8 f14[0x10]; /* an embedded 0x10-byte object (GnuCcol_dtor init; GnuCcol_Setup/GnuCcol_GetShapeAttr/GnuCcol_GetShapeWorld/GnuCcol_Clear) */ \
     void *f24; \
     u8 p28[0x8]; \
     u32 f30; \
     s32 f34; \
     u8 p38[0x4]; \
     union { void *f3C; struct SlgCollisionObj **f3C_a; /* f30 child objects (SlgCollisionObj_ctor) */ };
-typedef struct Obj80405118 { Obj80405118_MEMBERS } Obj80405118;
+typedef struct SlgMapCollision { Obj80405118_MEMBERS } SlgMapCollision;
 /* SlgUnitAbk: vtable SlgUnitAbk_vtbl (auto/text_801B2EB4.c); ctor/dtor SlgUnitAbk_ctor, SlgUnitAbk_dtor; alloc size 0x150; base SlgMsgNode */
 #define Obj80406AA8_MEMBERS \
     Obj80405DD8_MEMBERS \

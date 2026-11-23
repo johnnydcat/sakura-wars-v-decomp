@@ -1,15 +1,15 @@
 /* Functions from 0x800E927C to 0x800EAD3C, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/IzPadClient.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_800E9D58_0 { u8 p0[0x57]; u8 f57; } Vfn_800E9D58_0;
-/* Obj803F7710: first parameter of TaskIsActive */
-typedef struct Obj803F7710 {
+/* LdPotInput: first parameter of TaskIsActive */
+typedef struct LdPotInput {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -28,52 +28,52 @@ typedef struct Obj803F7710 {
     s32 f40;
     struct Obj803F7710_f44 *f44;
     struct VEntry *f48;
-    struct Obj803DFCB0 *f4C;
+    struct GnkPadClient *f4C;
     s32 f50;
     s32 f54;
     u8 p58[0xC];
     struct DelObj10 *f64;
     s32 f68;
     s32 f6C;
-} Obj803F7710;
-/* Obj803F7710: vtable lbl_803F7710 (auto/text_800E927C.c); ctor/dtor fn_800E927C; alloc size 0x70/0xD0; base Obj803DFE00 */
-#include "cls/Obj803ED438.h"
+} LdPotInput;
+/* LdPotInput: vtable LdPotInput_vtbl (auto/text_800E927C.c); ctor/dtor LdPotInput_ctor; alloc size 0x70/0xD0; base GnkTask */
+#include "cls/SysTaskBase.h"
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803F7710_f44 Obj803F7710_f44;
-typedef struct T_fn_800E947C_v T_fn_800E947C_v;
-typedef struct Obj803DFCB0 Obj803DFCB0;
+typedef struct T_LdPotInput_Phase2Pre_v T_LdPotInput_Phase2Pre_v;
+typedef struct GnkPadClient GnkPadClient;
 typedef struct Obj803F7710_f44 {
     u8 p0[0x44];
-    struct T_fn_800E947C_v *f44;
+    struct T_LdPotInput_Phase2Pre_v *f44;
     u32 f48;
     u8 p4C[0x4];
     s32 f50;
     u8 p54[0x4];
     s32 f58;
 } Obj803F7710_f44;
-typedef struct T_fn_800E947C_v {
+typedef struct T_LdPotInput_Phase2Pre_v {
     u8 p0[0x4];
-    T_fn_800E947C_v *f4;
-} T_fn_800E947C_v;
+    T_LdPotInput_Phase2Pre_v *f4;
+} T_LdPotInput_Phase2Pre_v;
 
 extern u8 lbl_803B9758[];
 
-extern void *lbl_803F7710[];
+extern void *LdPotInput_vtbl[];
 
 void IzFree(void *, s32);
 
 M2C_UNK GnkEnvPush();
-M2C_UNK fn_8000FCF8();
+M2C_UNK GnkEnvSelectLast();
 M2C_UNK GnkEnvPop();
 
-static inline bool TaskIsActive(Obj803F7710 *p) { return !(p->f4&0x40000000); }
+static inline bool TaskIsActive(LdPotInput *p) { return !(p->f4&0x40000000); }
 
 #include "cls/Variant.h"
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 struct DelObj4 {
     u8 pad[4];
@@ -112,15 +112,15 @@ void *GnkNew(s32);
 
 extern u8 DivCg_vtbl[];
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 M2C_UNK GnuTextBuf_ctor(void *arg0, s32 arg1, s32 arg2);
 
-M2C_UNK fn_800BA014(void *arg0);
+M2C_UNK GnuTextBuf_Draw(void *arg0);
 
 s32 GnuTextBuf_SetText(s32 a0,s32 a1,s32 index);
 
-M2C_UNK fn_800BC65C(s32 arg0, s32 arg1, s32 arg2);
+M2C_UNK GnuTextGtpaPrint(s32 arg0, s32 arg1, s32 arg2);
 
 extern u8 GnuMovie_vtbl[];
 
@@ -134,11 +134,11 @@ M2C_UNK SysCaution_ReqCmdClose(s32 arg0);
 
 s32 SysCaution_GetResult(void *arg0);
 
-s32 fn_800D6754(void);
+s32 SysSaveLoadManager_GetCaution(void);
 
-s32 fn_800D62DC(void);
+s32 SysSaveLoadManager_IsBusy(void);
 
-void *fn_800E927C(Obj803F7710 *arg0,void *arg1,s32 arg2) {
+void *LdPotInput_ctor(LdPotInput *arg0,void *arg1,s32 arg2) {
 M2C_UNK GnkTask_ctor2(void *,s32);
 void *GnkNew(s32);
 void *GnkPadClient_ctor(void *,s32);
@@ -146,15 +146,15 @@ M2C_UNK IzMemSet(s32,u8,s32);
 s32 GnkGetBufferHeap();
 void SysSaveLoadInit_ctor(void *,s32,s32);
 
-Obj803DFCB0 *p;
+GnkPadClient *p;
 GnkTask_ctor2(arg0,(s32)arg1);
-arg0->f10=lbl_803F7710;
+arg0->f10=LdPotInput_vtbl;
 arg0->f34=1;
 arg0->f38=-1.0f;
 arg0->f44= (Obj803F7710_f44 *)(arg2);
 arg0->f48=0;
-p=(Obj803DFCB0 *)GnkNew(0x218);
-if(p) p=(Obj803DFCB0 *)GnkPadClient_ctor(p,0);
+p=(GnkPadClient *)GnkNew(0x218);
+if(p) p=(GnkPadClient *)GnkPadClient_ctor(p,0);
 arg0->f4C=p;
 arg0->f50=0;
 arg0->f54=1;
@@ -172,7 +172,7 @@ arg0->f4&=0xEFFFFFFF;
 return arg0;
 }
 
-void *fn_800E9368(void *arg0, s32 arg1) {
+void *LdPotInput_dtor(void *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
 
@@ -185,7 +185,7 @@ void *fn_800E9368(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800E93C0(Obj803F7710 *arg0) {
+void LdPotInput_Kill(LdPotInput *arg0) {
     if (arg0->f4C != NULL) {
         delete ((DelObj10 *)arg0->f4C);
         arg0->f4C = 0;
@@ -201,16 +201,16 @@ void fn_800E93C0(Obj803F7710 *arg0) {
     arg0->f18 |= 0x80000000;
 }
 
-void fn_800E947C(Obj803F7710 *arg0) {
-void fn_800EA23C(Obj803F7710 *,s32);
-void fn_800EA140(Obj803F7710 *,s32);
+void LdPotInput_Phase2Pre(LdPotInput *arg0) {
+void LdPotInput_SetHelpText(LdPotInput *,s32);
+void fn_800EA140(LdPotInput *,s32);
 s32 fn_800E9A48(s32,s32);
-s32 fn_800E9B18(Obj803F7710 *);
-s32 fn_800E9A74(Obj803F7710 *);
-s32 fn_800E9C28(Obj803F7710 *);
-s32 fn_800E9BBC(Obj803F7710 *);
-void fn_800E9CA8(Obj803F7710 *,s32);
-void fn_800E9D58(Obj803F7710 *,u32,s32);
+s32 fn_800E9B18(LdPotInput *);
+s32 fn_800E9A74(LdPotInput *);
+s32 fn_800E9C28(LdPotInput *);
+s32 fn_800E9BBC(LdPotInput *);
+void fn_800E9CA8(LdPotInput *,s32);
+void fn_800E9D58(LdPotInput *,u32,s32);
 void *AbkNew(M2C_UNK);
 void *AbkPlayer_ctor(f32);
 void *GnkNew(s32);
@@ -218,17 +218,17 @@ M2C_UNK AbkPlayer_Start(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
 M2C_UNK AbkPlayer_Calc(s32,f32);
 
 DelObj10 *p; Obj803F7710_f44 *o;
-Obj803DFCB0 *pad;
+GnkPadClient *pad;
 u64 pressed;
-T_fn_800E947C_v *v;
+T_LdPotInput_Phase2Pre_v *v;
 u64 bits;
 u32 horizontal,vertical;
 DelObj4 *owned;
 if(!TaskIsActive(arg0)) return;
 switch(((u32)arg0->f34)) {
 case 1:
-if(fn_800D62DC()!=0 || !(arg0->f4&0x10000000)) break;
-arg0->f6C=fn_800D6754();
+if(SysSaveLoadManager_IsBusy()!=0 || !(arg0->f4&0x10000000)) break;
+arg0->f6C=SysSaveLoadManager_GetCaution();
 p=(DelObj10 *)(AbkNew(0xD0));
 if(p) p=(DelObj10 *)(AbkPlayer_ctor(1.0f));
 arg0->f48= (VEntry *)(s32)(p);
@@ -242,7 +242,7 @@ arg0->f48->v06(7);
 p=(DelObj10 *)(GnkNew(0xA0));
 if(p) p=(DelObj10 *)GnuTextBuf_ctor(p,1,1);
 arg0->f64=p;
-fn_800EA23C(arg0,5);
+LdPotInput_SetHelpText(arg0,5);
 arg0->f34=2;
 arg0->f50=58;
 case 2:
@@ -262,17 +262,17 @@ if(arg0->f54==1) fn_800E9D58(arg0,11,1);
 else fn_800E9D58(arg0,5,1);
 break;
 }
-bits=pad->f60; v=(T_fn_800E947C_v *)-1;
+bits=pad->f60; v=(T_LdPotInput_Phase2Pre_v *)-1;
 horizontal=bits&0x20000000;
 if(!horizontal || !(bits&0x10000000)) {
-if(horizontal) v=(T_fn_800E947C_v *)fn_800E9B18(arg0);
-else if(bits&0x10000000) v=(T_fn_800E947C_v *)fn_800E9A74(arg0);
+if(horizontal) v=(T_LdPotInput_Phase2Pre_v *)fn_800E9B18(arg0);
+else if(bits&0x10000000) v=(T_LdPotInput_Phase2Pre_v *)fn_800E9A74(arg0);
 }
 bits=arg0->f4C->f60;
 vertical=bits&0x80000000;
 if(!vertical || !(bits&0x40000000)) {
-if(vertical) v=(T_fn_800E947C_v *)fn_800E9C28(arg0);
-else if(bits&0x40000000) v=(T_fn_800E947C_v *)fn_800E9BBC(arg0);
+if(vertical) v=(T_LdPotInput_Phase2Pre_v *)fn_800E9C28(arg0);
+else if(bits&0x40000000) v=(T_LdPotInput_Phase2Pre_v *)fn_800E9BBC(arg0);
 }
 if(((s32)v)!=-1) fn_800E9CA8(arg0,((s32)v));
 break;
@@ -306,25 +306,25 @@ arg0->f50=15;
 case 9:
 if(arg0->f50>0) {arg0->f50--;break;}
 owned=((DelObj4*)arg0->f48);
-arg0->f4=((volatile Obj803F7710 *)arg0)->f4|0x08000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+arg0->f4=((volatile LdPotInput *)arg0)->f4|0x08000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 if(owned) {delete owned;arg0->f48=0;}
 arg0->f34=0;break;
 }
 if(-1.0f!=arg0->f38) {
-arg0->f38-=(f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44;
+arg0->f38-=(f32)(u32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 if(arg0->f38<=0.0f) {
 arg0->f38=-1.0f;
 fn_8001B480((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),2);
 }
 }
 if(((void*)arg0->f48)) {
-GnkEnvPush();fn_8000FCF8();
-AbkPlayer_Calc((s32)arg0->f48,(f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44);
+GnkEnvPush();GnkEnvSelectLast();
+AbkPlayer_Calc((s32)arg0->f48,(f32)(u32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);
 GnkEnvPop();
 }
 }
 
-void fn_800E9990(Obj803F7710 *arg0);
+void LdPotInput_Phase3Pre(LdPotInput *arg0);
 extern void IzTask_Phase1Pre();
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -333,16 +333,16 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *lbl_803F7710[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800E9368, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)fn_800E947C, (void *)IzTask_Phase2Post, (void *)fn_800E9990, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)fn_800E93C0 };
+void *LdPotInput_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)LdPotInput_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)LdPotInput_Phase2Pre, (void *)IzTask_Phase2Post, (void *)LdPotInput_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)LdPotInput_Kill };
 
-void fn_800E9990(Obj803F7710 *arg0) {
+void LdPotInput_Phase3Pre(LdPotInput *arg0) {
     extern S80362BB0 *gHyCurrentEnv;
     M2C_UNK GnkEnvPush();
     M2C_UNK GnkEnvPop();
-    M2C_UNK fn_8000FCF8();
+    M2C_UNK GnkEnvSelectLast();
     M2C_UNK AbkPlayer_Draw(s32);
-    M2C_UNK fn_8001AAF0(s32);
-    M2C_UNK fn_800BA014(void *);
+    M2C_UNK AbkPlayer_Update(s32);
+    M2C_UNK GnuTextBuf_Draw(void *);
     M2C_UNK HyEnv_CommitAttr(void *, void *);
     S80362BB0 *temp_r30;
     S80362BB0_f120 *temp_r4;
@@ -350,15 +350,15 @@ void fn_800E9990(Obj803F7710 *arg0) {
 
     if (arg0->f48 != 0) {
         GnkEnvPush();
-        fn_8000FCF8();
+        GnkEnvSelectLast();
         AbkPlayer_Draw((s32)arg0->f48);
-        fn_8001AAF0((s32)arg0->f48);
+        AbkPlayer_Update((s32)arg0->f48);
         temp_r30 = gHyCurrentEnv;
         temp_r4 = temp_r30->f120;
         temp_r29 = temp_r4->f42;
         HyEnv_CommitAttr(temp_r30, temp_r4);
         temp_r30->f120->f42 = (u64) ((u32) temp_r29 + 100) & 0xFFFF;
-        fn_800BA014(arg0->f64);
+        GnuTextBuf_Draw(arg0->f64);
         temp_r30 = gHyCurrentEnv;
         ((M2C_UNK (*)(void *))HyEnv_CommitAttr)(temp_r30);
         temp_r30->f120->f42 = temp_r29 & 0xFFFF;
@@ -377,9 +377,9 @@ s32 fn_800E9A48(s32 arg0, s32 arg1) {
     return arg1;
 }
 
-s32 fn_800E9A74(Obj803F7710 *arg0);
+s32 fn_800E9A74(LdPotInput *arg0);
 
-s32 fn_800E9A74(Obj803F7710 *arg0) {
+s32 fn_800E9A74(LdPotInput *arg0) {
     M2C_UNK SysRequestAdvSE(M2C_UNK, M2C_UNK, M2C_UNK);
 
     SysRequestAdvSE(7, 0, 0);
@@ -411,9 +411,9 @@ s32 fn_800E9A74(Obj803F7710 *arg0) {
     return arg0->f3C;
 }
 
-s32 fn_800E9B18(Obj803F7710 *arg0);
+s32 fn_800E9B18(LdPotInput *arg0);
 
-s32 fn_800E9B18(Obj803F7710 *arg0) {
+s32 fn_800E9B18(LdPotInput *arg0) {
     M2C_UNK SysRequestAdvSE(M2C_UNK, M2C_UNK, M2C_UNK);
 
     SysRequestAdvSE(7, 0, 0);
@@ -445,9 +445,9 @@ s32 fn_800E9B18(Obj803F7710 *arg0) {
     return arg0->f3C;
 }
 
-s32 fn_800E9BBC(Obj803F7710 *arg0);
+s32 fn_800E9BBC(LdPotInput *arg0);
 
-s32 fn_800E9BBC(Obj803F7710 *arg0) {
+s32 fn_800E9BBC(LdPotInput *arg0) {
     M2C_UNK SysRequestAdvSE(M2C_UNK, M2C_UNK, M2C_UNK);
     s32 temp_r0;
 
@@ -462,9 +462,9 @@ s32 fn_800E9BBC(Obj803F7710 *arg0) {
     return arg0->f3C;
 }
 
-s32 fn_800E9C28(Obj803F7710 *arg0);
+s32 fn_800E9C28(LdPotInput *arg0);
 
-s32 fn_800E9C28(Obj803F7710 *arg0) {
+s32 fn_800E9C28(LdPotInput *arg0) {
     M2C_UNK SysRequestAdvSE(M2C_UNK, M2C_UNK, M2C_UNK);
     s32 temp_r0;
 
@@ -481,11 +481,11 @@ s32 fn_800E9C28(Obj803F7710 *arg0) {
     return arg0->f3C;
 }
 
-void fn_800E9CA8(Obj803F7710 *arg0, s32 arg1);
+void fn_800E9CA8(LdPotInput *arg0, s32 arg1);
 
-void fn_800E9CA8(Obj803F7710 *arg0, s32 arg1) {
+void fn_800E9CA8(LdPotInput *arg0, s32 arg1) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
-    void fn_800EA23C(Obj803F7710 *, s32);
+    void LdPotInput_SetHelpText(LdPotInput *, s32);
     s32 v;
 
     if (arg0->f40 != arg1) {
@@ -515,18 +515,18 @@ void fn_800E9CA8(Obj803F7710 *arg0, s32 arg1) {
             v = 8;
             break;
         }
-        fn_800EA23C(arg0, v);
+        LdPotInput_SetHelpText(arg0, v);
     }
 }
 
-void fn_800E9D58(Obj803F7710 *,u32,s32);
+void fn_800E9D58(LdPotInput *,u32,s32);
 #pragma push
 
-void fn_800E9D58(Obj803F7710 *arg0,u32 arg1,s32 arg2) {
+void fn_800E9D58(LdPotInput *arg0,u32 arg1,s32 arg2) {
 
-s32 fn_800EA2E0(u8 *arg0);
-void fn_800EA23C(Obj803F7710 *,s32);
-void fn_800EA140(Obj803F7710 *,s32);
+s32 LdPotInput_ApplyPassword(u8 *arg0);
+void LdPotInput_SetHelpText(LdPotInput *,s32);
+void fn_800EA140(LdPotInput *,s32);
 if(arg1<=4U || arg1-6U<=4U) goto add;
 switch((s32)arg1) {
 case 5: goto remove;
@@ -576,8 +576,8 @@ arg0->f50=3;
 return;
 }
 accept: {
-if(arg0->f54<=12){SysRequestAdvSE(3,0,0);fn_800EA23C(arg0,9);return;}
-if(((s32 (*)(void))fn_800EA2E0)()==0){SysRequestAdvSE(1,0,0);arg0->f34=7;arg0->f50=0;return;}
+if(arg0->f54<=12){SysRequestAdvSE(3,0,0);LdPotInput_SetHelpText(arg0,9);return;}
+if(((s32 (*)(void))LdPotInput_ApplyPassword)()==0){SysRequestAdvSE(1,0,0);arg0->f34=7;arg0->f50=0;return;}
 SysRequestAdvSE(15,0,0);
 arg0->f4|=0x20000000;
 fn_8001B480((s32)arg0->f48,2,1,16);
@@ -595,12 +595,12 @@ SysRequestAdvSE(2,0,0);fn_800EA140(arg0,arg2);arg0->f34=9;arg0->f50=28;
 }
 #pragma pop
 
-void fn_800EA140(Obj803F7710 *arg0, s32 arg1);
+void fn_800EA140(LdPotInput *arg0, s32 arg1);
 
-void fn_800EA140(Obj803F7710 *arg0, s32 arg1) {
+void fn_800EA140(LdPotInput *arg0, s32 arg1) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
     s32 fn_800E9A48(s32, s32);
-    void fn_800BB2C4(void *, s32);
+    void GnuTextBuf_Restart(void *, s32);
     s32 i;
 
     fn_8001B480((s32)arg0->f48, 1, 1, 1);
@@ -629,14 +629,14 @@ void fn_800EA140(Obj803F7710 *arg0, s32 arg1) {
     for (i = 0; i < 0xC; i++) {
         fn_8001B480((s32)arg0->f48, 4, i + 1, 1);
     }
-    fn_800BB2C4(arg0->f64, 0);
+    GnuTextBuf_Restart(arg0->f64, 0);
 }
 
-void fn_800EA23C(Obj803F7710 *arg0, s32 arg1);
+void LdPotInput_SetHelpText(LdPotInput *arg0, s32 arg1);
 
-void fn_800EA23C(Obj803F7710 *arg0, s32 arg1) {
+void LdPotInput_SetHelpText(LdPotInput *arg0, s32 arg1) {
     M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
-    M2C_UNK fn_800BC65C(s32, s32, s32);
+    M2C_UNK GnuTextGtpaPrint(s32, s32, s32);
     s32 var_r4;
     s32 var_r4_2;
     Obj803F7710_f44 *temp_r3;
@@ -655,23 +655,23 @@ void fn_800EA23C(Obj803F7710 *arg0, s32 arg1) {
         if ((var_r4_2 == 0) || ((s32) temp_r3->f50 == 0)) {
             var_r4_2 = 0;
         }
-        fn_800BC65C(((s32)arg0->f64), var_r4_2, arg1);
+        GnuTextGtpaPrint(((s32)arg0->f64), var_r4_2, arg1);
     }
 }
 
-s32 fn_800EA2E0(u8 *arg0);
+s32 LdPotInput_ApplyPassword(u8 *arg0);
 
-s32 fn_800EA2E0(u8 *arg0) {
-    M2C_UNK fn_800EC560(s32);
-    s32 fn_800EC5AC(s32);
-    s32 fn_800EC5D0(s32);
-    void *fn_800EC918(s32);
-    void fn_800EC5FC(s32, s32, s32);
-    void fn_800EC740(s32, s32);
-    s32 fn_800EC864(s32, s32);
-    void fn_800ED184(u8 *, s32, s32, u8);
-    s32 fn_800EE138(s32, s32, u8 *, s32);
-    void fn_800EE2A0(u8 *, u32, void *);
+s32 LdPotInput_ApplyPassword(u8 *arg0) {
+    M2C_UNK LdPotPassword_GetDataSize(s32);
+    s32 LdPotPassword_GetCodeLength(s32);
+    s32 LdPotPassword_GetLength(s32);
+    void *LdPotPassword_GetKey(s32);
+    void LdPotPassword_GetField(s32, s32, s32);
+    void LdPotPassword_CheckChecksum(s32, s32);
+    s32 LdPotPassword_CheckMarker(s32, s32);
+    void LdPotPassword_ShiftBytesRight(u8 *, s32, s32, u8);
+    s32 LdPotPassword_LettersToBytesPadded(s32, s32, u8 *, s32);
+    void LdPotPassword_Decrypt(u8 *, u32, void *);
     void fn_800EAB58(void);
     void ScrReadFlag(void *, s32, s32);
     void ScrWriteFlag(s32, s32, void *);
@@ -680,26 +680,26 @@ s32 fn_800EA2E0(u8 *arg0) {
     u8 key[0x20];
     Variant v0, r1, w1, r2, w2, r3, w3, r4, w4, r5, w5, r6, w6, v7, v8, v9, v10;
     s32 value;
-    Obj803DFCB0 *obj;
+    GnkPadClient *obj;
     s32 total;
     u32 count;
     s32 i;
 
-    total = fn_800EC5AC(1);
-    count = fn_800EC5D0(1);
+    total = LdPotPassword_GetCodeLength(1);
+    count = LdPotPassword_GetLength(1);
     for (i = 0; i < count; i++) {
         digits[i] = arg0[i + 0x58];
     }
-    fn_800EE2A0(digits, count, fn_800EC918(1));
-    fn_800ED184(digits, total, total - count, 0);
-    fn_800EE138((s32)digits, total, key, fn_800EC560(1));
-    if (((s32 (*)(s32, s32))fn_800EC740)((s32)key, 1) == 0 || fn_800EC864((s32)key, 1) == 0) {
+    LdPotPassword_Decrypt(digits, count, LdPotPassword_GetKey(1));
+    LdPotPassword_ShiftBytesRight(digits, total, total - count, 0);
+    LdPotPassword_LettersToBytesPadded((s32)digits, total, key, LdPotPassword_GetDataSize(1));
+    if (((s32 (*)(s32, s32))LdPotPassword_CheckChecksum)((s32)key, 1) == 0 || LdPotPassword_CheckMarker((s32)key, 1) == 0) {
         return 0;
     }
     fn_800EAB58();
 
-#define GET(id) ((s32 (*)(s32, s32, s32))fn_800EC5FC)((s32)key, 1, id)
-#define FREE_VAR(v) if (&v.obj != NULL) { obj = (Obj803DFCB0 *)v.obj; if (obj != NULL && --obj->f8 == 0) IzFree(obj, 0); }
+#define GET(id) ((s32 (*)(s32, s32, s32))LdPotPassword_GetField)((s32)key, 1, id)
+#define FREE_VAR(v) if (&v.obj != NULL) { obj = (GnkPadClient *)v.obj; if (obj != NULL && --obj->f8 == 0) IzFree(obj, 0); }
 #define SET_VAR(v, k, val) v.value.i = (val); v.obj = NULL; v.type = 0; ScrWriteFlag(4, k, &v); FREE_VAR(v)
 #define FLAG_VAR(r, w, id, bit) \
     if (GET(id) != 0) { \
@@ -736,46 +736,46 @@ void IzFree(void*,s32);
 Variant a,b,c,d,e,f;
 a.obj=NULL; a.value.i=0; a.type=0;
 ScrWriteFlag(4,50,&a);
-if(&a.obj != NULL) { Obj803DFCB0 *ref = (Obj803DFCB0 *)a.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
+if(&a.obj != NULL) { GnkPadClient *ref = (GnkPadClient *)a.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
 b.obj=NULL; b.value.i=0; b.type=0;
 ScrWriteFlag(4,51,&b);
-if(&b.obj != NULL) { Obj803DFCB0 *ref = (Obj803DFCB0 *)b.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
+if(&b.obj != NULL) { GnkPadClient *ref = (GnkPadClient *)b.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
 c.obj=NULL; c.value.i=0; c.type=0;
 ScrWriteFlag(4,52,&c);
-if(&c.obj != NULL) { Obj803DFCB0 *ref = (Obj803DFCB0 *)c.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
+if(&c.obj != NULL) { GnkPadClient *ref = (GnkPadClient *)c.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
 d.obj=NULL; d.value.i=0; d.type=0;
 ScrWriteFlag(4,53,&d);
-if(&d.obj != NULL) { Obj803DFCB0 *ref = (Obj803DFCB0 *)d.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
+if(&d.obj != NULL) { GnkPadClient *ref = (GnkPadClient *)d.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
 e.obj=NULL; e.value.i=0; e.type=0;
 ScrWriteFlag(4,54,&e);
-if(&e.obj != NULL) { Obj803DFCB0 *ref = (Obj803DFCB0 *)e.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
+if(&e.obj != NULL) { GnkPadClient *ref = (GnkPadClient *)e.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
 f.obj=NULL; f.value.i=0; f.type=0;
 ScrWriteFlag(4,55,&f);
-if(&f.obj != NULL) { Obj803DFCB0 *ref = (Obj803DFCB0 *)f.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
+if(&f.obj != NULL) { GnkPadClient *ref = (GnkPadClient *)f.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
 }
 
-#define FREE_VAR(v) if (&v.obj != NULL) { obj = (Obj803DFCB0 *)v.obj; if (obj != NULL && --obj->f8 == 0) IzFree(obj, 0); }
+#define FREE_VAR(v) if (&v.obj != NULL) { obj = (GnkPadClient *)v.obj; if (obj != NULL && --obj->f8 == 0) IzFree(obj, 0); }
 
 #undef FREE_VAR
 
-M2C_UNK fn_800EC560(s32 arg0);
+M2C_UNK LdPotPassword_GetDataSize(s32 arg0);
 
-s32 fn_800EC5AC(s32 arg0);
+s32 LdPotPassword_GetCodeLength(s32 arg0);
 
-s32 fn_800EC5D0(s32 arg0);
+s32 LdPotPassword_GetLength(s32 arg0);
 
-void fn_800EC5FC(s32 arg0, s32 arg1, s32 arg2);
+void LdPotPassword_GetField(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_800EC740(s32 arg0, s32 arg1);
+void LdPotPassword_CheckChecksum(s32 arg0, s32 arg1);
 
-s32 fn_800EC864(s32 arg0, s32 arg1);
+s32 LdPotPassword_CheckMarker(s32 arg0, s32 arg1);
 
-void * fn_800EC918(s32);
+void * LdPotPassword_GetKey(s32);
 
-void fn_800ED184(u8 *arg0, s32 arg1, s32 arg2, u8 arg3);
+void LdPotPassword_ShiftBytesRight(u8 *arg0, s32 arg1, s32 arg2, u8 arg3);
 
-s32 fn_800EE138(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
+s32 LdPotPassword_LettersToBytesPadded(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
 
-void fn_800EE2A0(u8 *arg0, u32 arg1, void *arg2);
+void LdPotPassword_Decrypt(u8 *arg0, u32 arg1, void *arg2);
 
 } /* extern "C" */

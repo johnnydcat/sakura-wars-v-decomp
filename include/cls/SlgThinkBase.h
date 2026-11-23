@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ804013B8_H
 #define CLS_OBJ804013B8_H
-#include "cls/Obj803DF4E0.h"
-/* SlgThinkBase: vtable SlgThinkBase_vtbl (auto/text_801474CC.c); ctor/dtor SlgThinkBase_ctor; base Obj803DF4E0 */
+#include "cls/IzBase.h"
+/* SlgThinkBase: vtable SlgThinkBase_vtbl (auto/text_801474CC.c); ctor/dtor SlgThinkBase_ctor; base IzBase */
 #define Obj804013B8_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct SlgThinkBase { Obj804013B8_MEMBERS } SlgThinkBase;
@@ -31,7 +31,7 @@ typedef struct SlgThinkGaranLeftArm2Custom1 { Obj803F9D84_MEMBERS } SlgThinkGara
     union { s32 f20; f32 f20_f; }; \
     s32 f24; \
     s32 f28; \
-    struct Obj80406808 *f2C; \
+    struct SlgFreeCursorUnit *f2C; \
     union { s32 f30; f32 f30_f; }; \
     union { s32 f34; f32 f34_f; }; \
     union { s32 f38; f32 f38_f; }; \
@@ -67,7 +67,7 @@ typedef struct SlgThinkGaranRevolveCustom1 { Obj803FA28C_MEMBERS } SlgThinkGaran
     union { s32 f20; f32 f20_f; }; \
     s32 f24; \
     s32 f28; \
-    struct Obj80406808 *f2C; \
+    struct SlgFreeCursorUnit *f2C; \
     union { s32 f30; f32 f30_f; }; \
     union { s32 f34; f32 f34_f; }; \
     union { s32 f38; f32 f38_f; }; \
@@ -119,7 +119,7 @@ typedef struct SlgThinkKusakageTail { Obj803FB560_MEMBERS } SlgThinkKusakageTail
     s32 f20; \
     s32 f24; \
     s32 f28; \
-    struct Obj80406808 *f2C; \
+    struct SlgFreeCursorUnit *f2C; \
     s32 f30; \
     s32 f34; \
     s32 f38; \
@@ -155,7 +155,7 @@ typedef struct SlgThinkYubirobo { Obj803FB894_MEMBERS } SlgThinkYubirobo;
     s32 f20; \
     s32 f24; \
     s32 f28; \
-    struct Obj80406808 *f2C; \
+    struct SlgFreeCursorUnit *f2C; \
     s32 f30; \
     s32 f34; \
     f32 f38; \
@@ -191,7 +191,7 @@ typedef struct SlgThinkTn2Zugatakai { Obj803FBAC4_MEMBERS } SlgThinkTn2Zugatakai
     s32 f20; \
     s32 f24; \
     s32 f28; \
-    union { void *f2C; struct Obj80406808 *f2C_p; /* the owning actor */ }; \
+    union { void *f2C; struct SlgFreeCursorUnit *f2C_p; /* the owning actor */ }; \
     s32 f30; \
     s32 f34; \
     f32 f38; \
@@ -227,7 +227,7 @@ typedef struct SlgThinkGodExplode { Obj803FBF44_MEMBERS } SlgThinkGodExplode;
     union { s32 f20; f32 f20_f; }; \
     s32 f24; \
     s32 f28; \
-    struct Obj80406E20 *f2C; \
+    struct SlgUnit *f2C; \
     union { s32 f30; f32 f30_f; }; \
     union { s32 f34; f32 f34_f; }; \
     union { s32 f38; f32 f38_f; }; \
@@ -275,7 +275,7 @@ typedef struct SlgThinkAkagi { Obj803FF234_MEMBERS } SlgThinkAkagi;
     union { s32 f20; f32 f20_f; }; \
     s32 f24; \
     s32 f28; \
-    struct Obj80406808 *f2C; \
+    struct SlgFreeCursorUnit *f2C; \
     union { s32 f30; f32 f30_f; }; \
     union { s32 f34; f32 f34_f; }; \
     union { s32 f38; f32 f38_f; }; \
@@ -323,7 +323,7 @@ typedef struct SlgThinkTrain1 { Obj8040071C_MEMBERS } SlgThinkTrain1;
     union { s32 f20; f32 f20_f; }; \
     s32 f24; \
     s32 f28; \
-    struct Obj80406808 *f2C; \
+    struct SlgFreeCursorUnit *f2C; \
     union { s32 f30; f32 f30_f; }; \
     union { s32 f34; f32 f34_f; }; \
     union { s32 f38; f32 f38_f; }; \
@@ -359,7 +359,7 @@ typedef struct SlgThinkQuickSand { Obj80400D3C_MEMBERS } SlgThinkQuickSand;
     union { s32 f20; f32 f20_f; }; \
     s32 f24; \
     s32 f28; \
-    struct Obj80406808 *f2C; \
+    struct SlgFreeCursorUnit *f2C; \
     union { s32 f30; f32 f30_f; }; \
     union { s32 f34; f32 f34_f; }; \
     union { s32 f38; f32 f38_f; }; \

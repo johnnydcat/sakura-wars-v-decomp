@@ -1,6 +1,6 @@
 /* Functions from 0x8004DA24 to 0x8004DFDC, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cpp/Obj803E5180.hpp"
+#include "cpp/AbkAction.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -54,7 +54,7 @@ extern void *AbkAction705_vtbl[16];
 
 s32 IzFtoU(void *, void *, f64);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -111,7 +111,7 @@ s32 fn_80022E70(void *arg0);
 
 void AbkAction_AddParam(void);
 
-f32 fn_800233F0(s32 arg0);
+f32 AbkGetRandom(s32 arg0);
 
 
 M2C_UNK AbkAction705_ctor(AbkAction705 *arg0, void *unused1, s32 unused2, s32 unused3) {
@@ -160,7 +160,7 @@ s32 AbkAction705_GetType(void) {
 
 void AbkAction705_CalcEnter(AbkAction705 *arg0) {
     s32 fn_80022E70(void *);
-    void fn_8004DE4C(AbkAction705 *);
+    void AbkAction705_LoadKey(AbkAction705 *);
     f32 AbkAction_GetTime(void *, u32);
     u32 raw;
 
@@ -169,7 +169,7 @@ void AbkAction705_CalcEnter(AbkAction705 *arg0) {
         arg0->f30 = arg0->f30->f1C;
     }
     if (arg0->f30 != NULL) {
-        fn_8004DE4C(arg0);
+        AbkAction705_LoadKey(arg0);
         raw = (arg0->f2C)->f10;
         arg0->f34 = arg0->f38 * AbkAction_GetTime(arg0, ABDA_SWAP32(raw));
         arg0->f0 |= 0x10000000;
@@ -179,13 +179,13 @@ void AbkAction705_CalcEnter(AbkAction705 *arg0) {
 }
 
 void AbkAction705_CalcUpdate(AbkAction705 *arg0,f32 farg0) {
-void fn_8004DE4C(AbkAction705 *); 
+void AbkAction705_LoadKey(AbkAction705 *); 
 s32 flags; u32 raw;
 flags=(s32)arg0->f0;
 if(!(flags&0x40000000)) {
 if(flags&1) {
 raw=(arg0->f2C)->fC;
-if((s32)(((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))==3 && 0.0f!=farg0) fn_8004DE4C(arg0);
+if((s32)(((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))==3 && 0.0f!=farg0) AbkAction705_LoadKey(arg0);
 arg0->f34=arg0->f38*farg0+arg0->f34;
 }
 arg0->f0|=1;
@@ -242,9 +242,9 @@ void AbkAction705_CalcPost(AbkAction705 *arg0) {
  }
 }
 
-void fn_8004DE4C(AbkAction705 *arg0) {
+void AbkAction705_LoadKey(AbkAction705 *arg0) {
     s32 IzFtoU(void *, void *, f64);
-    f32 fn_800233F0(s32);
+    f32 AbkGetRandom(s32);
     f32 AbkAction_GetLocalTime(void *);
     f32 IzFRand(f32);
     T_fn_8004DE4C_obj *obj;
@@ -268,7 +268,7 @@ void fn_8004DE4C(AbkAction705 *arg0) {
         off = ((s32 (*)(void))IzFtoU)();
         off += tmp;
         base = SwapF32p_8004747C(&(arg0->f2C)->f4);
-        arg0->f38 = diff * fn_800233F0(off) + base;
+        arg0->f38 = diff * AbkGetRandom(off) + base;
         break;
     case 1:
         other = arg0->f24;
@@ -277,7 +277,7 @@ void fn_8004DE4C(AbkAction705 *arg0) {
         off = IzFtoU(obj, other, other->f30);
         off += tmp;
         base = SwapF32p_8004747C(&(arg0->f2C)->f4);
-        arg0->f38 = diff * fn_800233F0(off) + base;
+        arg0->f38 = diff * AbkGetRandom(off) + base;
         break;
     case 2:
         base = SwapF32p_8004747C(&(arg0->f2C)->f4);

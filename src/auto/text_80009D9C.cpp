@@ -1,9 +1,9 @@
 /* Functions from 0x80009D9C to 0x8000B448, a part of text_800067A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
-#include "cpp/Obj803DFE00.hpp"
-#include "cls/Obj803E50C8.h"
+#include "cls/GnkTask.h"
+#include "cpp/GnkTask.hpp"
+#include "cls/AbkBase.h"
 #include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
@@ -11,7 +11,7 @@ typedef struct Vfn_8000A8E4_1 { u8 p0[0x4]; u32 f4; u32 f8; } Vfn_8000A8E4_1;
 typedef struct VLoaderBusy_8000A8E4_0 { u8 p0[0x4]; u32 f4; } VLoaderBusy_8000A8E4_0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8000A034_obj T_fn_8000A034_obj;
-typedef struct Obj803DCBC0 Obj803DCBC0;
+typedef struct SysDebugCommand SysDebugCommand;
 typedef struct T_fn_8000AF10_arg0 T_fn_8000AF10_arg0;
 typedef struct T_fn_8000B1DC_arg0 T_fn_8000B1DC_arg0;
 typedef struct T_fn_8000B214_arg0 T_fn_8000B214_arg0;
@@ -38,7 +38,7 @@ struct T_fn_8000A034_obj { T_fn_8000A034_obj_MEMBERS };
     u8 p2C[0x8]; \
     u32 f34; \
     u64 f38;
-struct Obj803DCBC0 { T_fn_8000A410_arg0_MEMBERS };
+struct SysDebugCommand { T_fn_8000A410_arg0_MEMBERS };
 #define T_fn_8000AF10_arg0_MEMBERS \
     u8 p0[0x38]; \
     u32 f38; \
@@ -81,7 +81,7 @@ struct T_fn_8000B440_arg0 { T_fn_8000B440_arg0_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 
 /* the task class of vtable SysControl_vtbl (constructed in SysControl_ctor); fields named by offset */
-typedef struct Obj803DCA40 {
+typedef struct SysControl {
     s32 f0;
     s32 f4;
     s32 f8;
@@ -100,14 +100,14 @@ typedef struct Obj803DCA40 {
     s32 f40;
     u32 f44;
     Obj803DFE00V *f48;
-} Obj803DCA40;
+} SysControl;
 
 /* the task class of vtable SysDebugCommand_vtbl (constructed in SysDebugCommand_Create); fields named by offset */
 
 /* the task class of vtable SysDiamantePlayer_vtbl (constructed in SysDiamantePlayer_ctor); fields named by offset */
-/* state bits of Obj803DCDA0.f4 */
+/* state bits of SysDiamantePlayer.f4 */
 typedef struct { u32 busy : 1; u32 error : 1; u32 ready : 1; u32 rest : 29; } Flags;
-typedef struct Obj803DCDA0 {
+typedef struct SysDiamantePlayer {
     s32 f0;
     union { u32 f4; Flags flags; };
     s32 f8;
@@ -139,7 +139,7 @@ typedef struct Obj803DCDA0 {
     s32 f74;
     s32 f78;
     s32 f7C;
-} Obj803DCDA0;
+} SysDiamantePlayer;
 
 typedef struct Str803DCA78 {
     /* 0x000 */ char s0[0xB]; /* "def+/MOVIE" */
@@ -173,10 +173,10 @@ struct DelObj4 {
     virtual ~DelObj4();
 };
 struct DelObjC { u8 pad[0xC]; virtual ~DelObjC(); };
-void SysDiamantePlayer_Kill(Obj803DCDA0 *);
+void SysDiamantePlayer_Kill(SysDiamantePlayer *);
 void OSSleepTicks(s64);
-s32 fn_800BE548(void *,s32);
-s32 fn_80020690(s32,s32,s32);
+s32 GnuChunk_GetNth(void *,s32);
+s32 AbkData_IsResourceReady(s32,s32,s32);
 M2C_UNK GnkMainHeapFree(void *,s32);
 M2C_UNK GnkBufferHeapFree(void *);
 M2C_UNK IzHeap_Free(s32,void *,s32);
@@ -190,21 +190,21 @@ void IzTask_Phase4Pre(); void IzTask_Phase4Post(); void IzTask_CanDelete(); void
 
 struct N_fn_80009DE0_arg0;
 void SysControl_Create(s32 arg0) {
-    void *SysControl_ctor(Obj803DCA40 *, s32);
+    void *SysControl_ctor(SysControl *, s32);
     void *GnkTask_New(s32);
     extern void *gSysControl;
-    Obj803DCA40 *var_r3;
+    SysControl *var_r3;
 
-    var_r3 = (Obj803DCA40 *)(GnkTask_New(0x50));
+    var_r3 = (SysControl *)(GnkTask_New(0x50));
     if (var_r3 != NULL) {
-        var_r3 = (Obj803DCA40 *)(SysControl_ctor(var_r3, arg0));
+        var_r3 = (SysControl *)(SysControl_ctor(var_r3, arg0));
     }
     gSysControl = var_r3;
 }
 
-void *SysControl_dtor(Obj803DCA40 *, s32);
-void SysControl_Phase2Pre(Obj803DCA40 *);
-void SysControl_Phase3Pre(Obj803DCA40 *);
+void *SysControl_dtor(SysControl *, s32);
+void SysControl_Phase2Pre(SysControl *);
+void SysControl_Phase3Pre(SysControl *);
 void *SysControl_vtbl[14] = {
     0, 0, SysControl_dtor, IzTask_Phase1Pre,
     IzTask_Phase1Post, SysControl_Phase2Pre, IzTask_Phase2Post, SysControl_Phase3Pre,
@@ -236,8 +236,8 @@ Str803DCA78 lbl_803DCA78 = {
     s32 f44; \
     s32 f48;
 typedef struct N_fn_80009DE0_arg0 { N_fn_80009DE0_arg0_MEMBERS } N_fn_80009DE0_arg0;
-void *SysControl_ctor(Obj803DCA40 *arg0,s32 arg1) {
-    Obj803DCA40 *self = arg0;
+void *SysControl_ctor(SysControl *arg0,s32 arg1) {
+    SysControl *self = arg0;
 M2C_UNK GnkTask_ctor2(void *, s32);
 s32 fn_80381540(void);
 u32 fn_8000D5C4(void);
@@ -270,7 +270,7 @@ return arg0;
 }
 
 /* unit-local structs (m2 fork A) */
-void *SysControl_dtor(Obj803DCA40 *arg0, s32 arg1) {
+void *SysControl_dtor(SysControl *arg0, s32 arg1) {
     Obj803DFE00V *child;
 
     if (arg0 != NULL) {
@@ -290,14 +290,14 @@ void *SysControl_dtor(Obj803DCA40 *arg0, s32 arg1) {
 
 void *SysSoundGroupLoader_ctor(void *, void *, char *, char *);
 u32 fn_8000EF38();
-M2C_UNK fn_8000F1B0(M2C_UNK);
-s32 fn_8000F1B8();
+M2C_UNK GnkSetDebugMode(M2C_UNK);
+s32 GnkIsDebugMode();
 u32 fn_80010730();
-M2C_UNK fn_800174CC();
-M2C_UNK fn_800174E4();
+M2C_UNK GnkSystemMonitor_Enable();
+M2C_UNK GnkSystemMonitor_Disable();
 void *GnkTask_New(s32);
 extern void *gGnkPads[];
-void SysControl_Phase2Pre(Obj803DCA40 *arg0) {
+void SysControl_Phase2Pre(SysControl *arg0) {
     Obj803DFE00V *p;
     T_fn_8000A034_obj *obj;
     u32 v;
@@ -334,18 +334,18 @@ void SysControl_Phase2Pre(Obj803DCA40 *arg0) {
             SysControl_SetupVoice((s32) arg0, (s32) v);
         }
         if (fn_8000EF38() != 1) {
-            fn_800174E4();
+            GnkSystemMonitor_Disable();
             return;
         }
-        fn_800174CC();
+        GnkSystemMonitor_Enable();
         obj = (T_fn_8000A034_obj *)gGnkPads[1];
         if ((obj->f4C & 0x400000) && (obj->f54 & 0x400)) {
             arg0->f40 = 1;
             arg0->f38 = 0x78;
-            if (fn_8000F1B8() != 0) {
-                fn_8000F1B0(0);
+            if (GnkIsDebugMode() != 0) {
+                GnkSetDebugMode(0);
             } else {
-                fn_8000F1B0(1);
+                GnkSetDebugMode(1);
             }
         }
         if (obj->f54 & 0x80) {
@@ -358,27 +358,27 @@ void SysControl_Phase2Pre(Obj803DCA40 *arg0) {
     }
 }
 
-void SysControl_Phase3Pre(Obj803DCA40 *arg0) {
-s32 fn_8000F1B8();
+void SysControl_Phase3Pre(SysControl *arg0) {
+s32 GnkIsDebugMode();
 s32 GnkGetMainHeap(); s32 GnkGetTaskHeap(); s32 GnkGetEffectHeap(); s32 GnkGetBufferHeap(); s32 HyObjManager_GetHeap(); s32 HyTexSystem_GetHeap();
-void fn_800ADB50(s32,s32,f32,f32,f32);
+void GnuDrawHeapMeter(s32,s32,f32,f32,f32);
 void HyDbgPrint_SetSize(s32); void HyDbgPrint_Push(); void HyDbgPrint_Pop();
 void IzDbgPrint(f32,f32,const char *,...);
 if(arg0->f34==3) {
 if(arg0->f40!=0 && arg0->f38>0) {
 HyDbgPrint_Push(); HyDbgPrint_SetSize(12);
-if(fn_8000F1B8()) IzDbgPrint(50.0f,70.0f,lbl_803DCA78.sEE);
+if(GnkIsDebugMode()) IzDbgPrint(50.0f,70.0f,lbl_803DCA78.sEE);
 else IzDbgPrint(50.0f,70.0f,lbl_803DCA78.s104);
 HyDbgPrint_Pop();
 if(arg0->f38==1) arg0->f40=0;
 }
 if(arg0->f3C) {
-fn_800ADB50(GnkGetMainHeap(),0x4D,620.0f,120.0f,80.0f);
-fn_800ADB50(GnkGetTaskHeap(),0x54,635.0f,120.0f,80.0f);
-fn_800ADB50(GnkGetEffectHeap(),0x41,620.0f,220.0f,80.0f);
-fn_800ADB50(GnkGetBufferHeap(),0x42,635.0f,220.0f,80.0f);
-fn_800ADB50(HyObjManager_GetHeap(),0x4F,620.0f,320.0f,80.0f);
-fn_800ADB50(HyTexSystem_GetHeap(),0x54,635.0f,320.0f,80.0f);
+GnuDrawHeapMeter(GnkGetMainHeap(),0x4D,620.0f,120.0f,80.0f);
+GnuDrawHeapMeter(GnkGetTaskHeap(),0x54,635.0f,120.0f,80.0f);
+GnuDrawHeapMeter(GnkGetEffectHeap(),0x41,620.0f,220.0f,80.0f);
+GnuDrawHeapMeter(GnkGetBufferHeap(),0x42,635.0f,220.0f,80.0f);
+GnuDrawHeapMeter(HyObjManager_GetHeap(),0x4F,620.0f,320.0f,80.0f);
+GnuDrawHeapMeter(HyTexSystem_GetHeap(),0x54,635.0f,320.0f,80.0f);
 }
 }
 }
@@ -412,10 +412,10 @@ void SysControl_SetupVoice(s32 arg0, s32 arg1) {
     GnkMsSetAdxList();
 }
 
-void SysDebugCommand_Phase2Pre(Obj803DCBC0 *arg0) {
+void SysDebugCommand_Phase2Pre(SysDebugCommand *arg0) {
     M2C_UNK SysRequestAdvSE(M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_8000D6D8();
-    M2C_UNK fn_8000F1B0(M2C_UNK);
+    M2C_UNK GnkSetDebugMode(M2C_UNK);
     extern const u64 lbl_803B3368[];
     extern void *gGnkPads[];
     u64 input;
@@ -429,7 +429,7 @@ void SysDebugCommand_Phase2Pre(Obj803DCBC0 *arg0) {
             if (input == lbl_803B3368[arg0->f34]) {
                 if (++arg0->f34 >= 0x27) {
                     fn_8000D6D8();
-                    fn_8000F1B0(1);
+                    GnkSetDebugMode(1);
                     SysRequestAdvSE(0xD, 0, 0);
                     arg0->f4 |= 0x08000000;
                 }
@@ -563,7 +563,7 @@ s32 SysReservedGetAddr(u32 arg0) {
 }
 
 void *SysDiamantePlayer_dtor(void *, s32);
-void SysDiamantePlayer_Phase2Pre(Obj803DCDA0 *);
+void SysDiamantePlayer_Phase2Pre(SysDiamantePlayer *);
 void SysDiamantePlayer_Phase3Pre(T_fn_8000AF10_arg0 *);
 void *SysDiamantePlayer_vtbl[14] = {
     0, 0, SysDiamantePlayer_dtor, IzTask_Phase1Pre,
@@ -573,8 +573,8 @@ void *SysDiamantePlayer_vtbl[14] = {
 };
 
 /* unit-local structs (m2 fork A) */
-void *SysDiamantePlayer_ctor(Obj803DCDA0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    Obj803DFE00 *self = (Obj803DFE00 *)arg0;
+void *SysDiamantePlayer_ctor(SysDiamantePlayer *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    GnkTask *self = (GnkTask *)arg0;
     s32 GnkGetMainHeap();
     M2C_UNK GnkTask_ctor2(void *, s32);
     union {
@@ -636,8 +636,8 @@ static inline u32 LoaderBusy_8000A8E4(void *loader) {
 }
 struct LoaderVt_8000A8E4 { u8 pad[0xC]; virtual void Delete(s32); };
 #pragma push
-/* the global lbl_8043B210 (0x60 bytes): f0 a count, f44 a scale */
-void SysDiamantePlayer_Phase2Pre(Obj803DCDA0 *arg0) {
+/* the global gGnkSequenceParam (0x60 bytes): f0 a count, f44 a scale */
+void SysDiamantePlayer_Phase2Pre(SysDiamantePlayer *arg0) {
     void *GnkNew(s32);
     void *IzFile_ctor(void *, s32, s32, s32);
     s32 IzFile_IsError(void *);
@@ -652,12 +652,12 @@ void SysDiamantePlayer_Phase2Pre(Obj803DCDA0 *arg0) {
     void AbkLoadResource(void *, s32, s32);
     void *GnkMainHeapAlloc(u32, s32);
     M2C_UNK GnkEnvPush();
-    M2C_UNK fn_8000FCF8();
+    M2C_UNK GnkEnvSelectLast();
     M2C_UNK GnkEnvPop();
     void AbkPlayer_Calc(void *, f32);
     void GnkErrorf(const char *, ...);
-    void fn_8001FEC0(void *, void *, s32, s32);
-    extern T_lbl_8043B210 lbl_8043B210;
+    void AbkData_RebindResource(void *, void *, s32, s32);
+    extern T_lbl_8043B210 gGnkSequenceParam;
     LoaderVt_8000A8E4 *p;
     u32 n;
     u32 a, b;
@@ -721,11 +721,11 @@ void SysDiamantePlayer_Phase2Pre(Obj803DCDA0 *arg0) {
                 f = arg0->flags; arg0->f38 = 6; f.error = 1; arg0->flags = f;
                 break;
             }
-            AbkLoadResource((void *)arg0->f64, fn_800BE548(arg0->f54, 1), 0);
+            AbkLoadResource((void *)arg0->f64, GnuChunk_GetNth(arg0->f54, 1), 0);
             arg0->f7C = 1;
             break;
         }
-        if (!fn_80020690(arg0->f64, fn_800BE548(arg0->f54, 1), 0)) break;
+        if (!AbkData_IsResourceReady(arg0->f64, GnuChunk_GetNth(arg0->f54, 1), 0)) break;
         {
             void *zero = NULL;
             u32 i;
@@ -745,12 +745,12 @@ void SysDiamantePlayer_Phase2Pre(Obj803DCDA0 *arg0) {
         f = arg0->flags; arg0->f38 = 5; f.busy = 0; f.ready = 1; arg0->flags = f;
     case 5:
         GnkEnvPush();
-        fn_8000FCF8();
+        GnkEnvSelectLast();
         {
             u32 i;
             for (i = 0, n = 0; i < AbkData_GetChunkCount(arg0->f64); n += 4, i++) {
                 p = (LoaderVt_8000A8E4 *)arg0->f68[i];
-                if (p) AbkPlayer_Calc(p, (f32)lbl_8043B210.f0 * lbl_8043B210.f44);
+                if (p) AbkPlayer_Calc(p, (f32)gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
             }
         }
         GnkEnvPop();
@@ -805,7 +805,7 @@ void SysDiamantePlayer_Phase2Pre(Obj803DCDA0 *arg0) {
         {
             void *zero = NULL;
             arg0->f4C = zero;
-            fn_8001FEC0((void *)arg0->f64, arg0->f5C, arg0->f70, arg0->f74);
+            AbkData_RebindResource((void *)arg0->f64, arg0->f5C, arg0->f70, arg0->f74);
             if (arg0->f5C) {
                 GnkBufferHeapFree(arg0->f5C);
                 arg0->f5C = zero;
@@ -819,11 +819,11 @@ void SysDiamantePlayer_Phase2Pre(Obj803DCDA0 *arg0) {
 
 extern S80362BB0 *gHyCurrentEnv;
 void SysDiamantePlayer_Phase3Pre(T_fn_8000AF10_arg0 *arg0) {
-    M2C_UNK fn_8000FB90(s32);
+    M2C_UNK GnkEnvSelect(s32);
     M2C_UNK GnkEnvPush();
     M2C_UNK GnkEnvPop();
     M2C_UNK AbkPlayer_Draw(void *);
-    M2C_UNK fn_8001AAF0(void *);
+    M2C_UNK AbkPlayer_Update(void *);
     u32 AbkData_GetChunkCount(s32);
     M2C_UNK HyEnv_PushMatrix(void *);
     M2C_UNK HyEnv_PopMatrix(void *);
@@ -832,11 +832,11 @@ void SysDiamantePlayer_Phase3Pre(T_fn_8000AF10_arg0 *arg0) {
     M2C_UNK HyEnv_PopAttr(void *);
     u64 val;
     u32 i;
-    S80362BB0 *obj; Obj803DCDA0 *self = (Obj803DCDA0 *)arg0;
+    S80362BB0 *obj; SysDiamantePlayer *self = (SysDiamantePlayer *)arg0;
 
     if (arg0->f38 == 5) {
         GnkEnvPush();
-        fn_8000FB90(self->f34);
+        GnkEnvSelect(self->f34);
         obj = gHyCurrentEnv;
         HyEnv_PushMatrix(obj);
         HyEnv_PushAttr(obj);
@@ -846,7 +846,7 @@ void SysDiamantePlayer_Phase3Pre(T_fn_8000AF10_arg0 *arg0) {
         for (i = 0; i < AbkData_GetChunkCount(self->f64); i++) {
             if (arg0->f68[i] != NULL) {
                 AbkPlayer_Draw(arg0->f68[i]);
-                fn_8001AAF0(arg0->f68[i]);
+                AbkPlayer_Update(arg0->f68[i]);
             }
         }
         HyEnv_PopAttr(obj);
@@ -855,13 +855,13 @@ void SysDiamantePlayer_Phase3Pre(T_fn_8000AF10_arg0 *arg0) {
     }
 }
 
-void SysDiamantePlayer_Kill(Obj803DCDA0 *arg0) {
+void SysDiamantePlayer_Kill(SysDiamantePlayer *arg0) {
 u32 i;
 DelObjC *obj;
 DelObj4 *entry;
 arg0->f18|=0x80000000;
 if(arg0->f38==4 && arg0->f7C) {
-while(!fn_80020690(arg0->f64,fn_800BE548(arg0->f54,1),0)) {
+while(!AbkData_IsResourceReady(arg0->f64,GnuChunk_GetNth(arg0->f54,1),0)) {
 OSSleepTicks((s64)((*(u32 *)0x800000F8/4)/125000)*5/8);
 }
 }

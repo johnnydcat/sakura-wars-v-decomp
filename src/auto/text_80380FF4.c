@@ -24,7 +24,7 @@ typedef struct T_fn_8038132C_node {
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 ;
 ;
@@ -63,7 +63,7 @@ void IzObjWarning(u32 *arg0,void *fmt,...);
 void IzObjError(u32 *arg0,s32 arg1,void *fmt,...);
 
 void *IzSegment_ctor(IzSegment *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
- void *fn_803813EC(IzSegment *);
+ void *IzSegment_AllocNode(IzSegment *);
  extern void *IzSegment_vtbl[];
  extern const u8 lbl_803DA888[];
  u32 rem;
@@ -91,7 +91,7 @@ void *IzSegment_ctor(IzSegment *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
  ((Vfn_80380FF4_0 *)(arg0->f20+(arg4-1)*28))->f10=0;
  arg0->f24 = (s32)(arg0->f20);
  }
- p=fn_803813EC(arg0);
+ p=IzSegment_AllocNode(arg0);
  if(!p){arg0->f4|=0x40000000;return arg0;}
  p->f0=0;p->f4=(u32)arg0->f14;
  p->f8=(u32)arg0->f18;
@@ -131,9 +131,9 @@ void *IzSegment_dtor(IzSegment *arg0, s32 arg1) {
     return arg0;
 }
 
-void * fn_803813EC(IzSegment *arg0);
+void * IzSegment_AllocNode(IzSegment *arg0);
 
-void *fn_803813EC(IzSegment *arg0) {
+void *IzSegment_AllocNode(IzSegment *arg0) {
     void *IzMalloc(s32, s32);
     Obj80439690_f2C *p;
 

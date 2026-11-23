@@ -3,11 +3,11 @@
 #include "cls/GameState.h"
 #include "cls/SlgUnitSys.h"
 #include "cls/S8019F284.h"
-#include "cpp/Obj803DFE00.hpp"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/GnkTask.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 #include "cls/SlgUnitStateBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
@@ -15,7 +15,7 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_80570010 T_lbl_80570010;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
-typedef struct Obj80406E20 Obj80406E20;
+typedef struct SlgUnit SlgUnit;
 typedef struct T_Body801C4808_b T_Body801C4808_b;
 typedef struct T_lbl_8056FFBC {
     u8 p0[0x50];
@@ -77,7 +77,7 @@ typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
 
 s32 fn_801BFF68(void *, s32);
 
-s32 fn_8019F8C0(void *);
+s32 SlgGetBattleIndex(void *);
 
 
 struct StateObj {
@@ -137,7 +137,7 @@ static inline void Body801C4808(SlgUnitSys *arg0) {
     s32 fn_801C6614(void *);
     void SlgUnitSys_SetActive(void *, s32, s32);
     void fn_801C319C(void *);
-    s32 fn_8019F8C0(void *);
+    s32 SlgGetBattleIndex(void *);
     s32 SlgUnits_FindById(void *, s32);
     void *SlgUnits_FindByCharId(void *, s32, s32);
     s32 fn_80169618(s32, s32);
@@ -152,9 +152,9 @@ static inline void Body801C4808(SlgUnitSys *arg0) {
     s32 x;
     s32 min;
     s32 * walk;
-    Obj80406E20 *a;
+    SlgUnit *a;
     s32 total;
-    Obj80406E20 *obj;
+    SlgUnit *obj;
     s32 offset;
     s32 t;
     s32 cur;
@@ -173,7 +173,7 @@ static inline void Body801C4808(SlgUnitSys *arg0) {
     walk = base;
     i = 0;
     for (; i < count; walk++, i++) {
-        obj = (Obj80406E20 *)SlgUnits_FindById((u8 *)&gSlgWork->f64, *walk);
+        obj = (SlgUnit *)SlgUnits_FindById((u8 *)&gSlgWork->f64, *walk);
         offset = obj->f8A + fn_80169618(((s32)gSlgWork->f50), obj->f94);
         height = obj->f84;
         total = fn_801C0C48(obj) + (height + offset);
@@ -190,38 +190,38 @@ static inline void Body801C4808(SlgUnitSys *arg0) {
     t = min - 1;
     x = t & ~(t >> 31);
     for (j = 0; j < count; j++) {
-        obj = (Obj80406E20 *)SlgUnits_FindById((u8 *)&gSlgWork->f64, *base);
+        obj = (SlgUnit *)SlgUnits_FindById((u8 *)&gSlgWork->f64, *base);
         obj->f98 -= x;
         base++;
     }
     if (lbl_8056FF6C == 0) gSlgFlag->f10 -= x;
-    a = (Obj80406E20 *)NULL;
+    a = (SlgUnit *)NULL;
     b = (T_Body801C4808_b *)NULL;
-    st = fn_8019F8C0(&arg0->f34);
+    st = SlgGetBattleIndex(&arg0->f34);
     if (st == 13) {
         if (f48p->f4E0 != 0) {
-            a = (Obj80406E20 *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 0x1388, 0);
+            a = (SlgUnit *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 0x1388, 0);
             b = (T_Body801C4808_b *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 1, 0);
         }
     } else if (st == 3) {
-        a = (Obj80406E20 *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 0x7530, 0);
+        a = (SlgUnit *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 0x7530, 0);
         b = (T_Body801C4808_b *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 1, 0);
     } else if (st == 16) {
-        a = (Obj80406E20 *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 0x4E39, 0);
+        a = (SlgUnit *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 0x4E39, 0);
         b = (T_Body801C4808_b *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 1, 0);
     } else if (st == 21) {
         if (f48p->f4E0 != 0) {
-            a = (Obj80406E20 *)SlgUnits_FindById((u8 *)&gSlgWork->f64, f48p->f354[0]);
+            a = (SlgUnit *)SlgUnits_FindById((u8 *)&gSlgWork->f64, f48p->f354[0]);
         }
     } else if (st == 22) {
-        a = (Obj80406E20 *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 0xC351, 0);
+        a = (SlgUnit *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 0xC351, 0);
     } else if (st == 23) {
-        a = (Obj80406E20 *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 1, 0);
+        a = (SlgUnit *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 1, 0);
     } else if (st == 25) {
-        a = (Obj80406E20 *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 0x2729, 0);
+        a = (SlgUnit *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 0x2729, 0);
         b = (T_Body801C4808_b *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 1, 0);
     } else {
-        a = (Obj80406E20 *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 1, 0);
+        a = (SlgUnit *)SlgUnits_FindByCharId((u8 *)&gSlgWork->f64, 1, 0);
     }
     if (a) a->f98 = 0;
     if (b) b->f98 = 0;
@@ -242,10 +242,10 @@ M2C_UNK ScrReadFlag(void*,s32,s32); M2C_UNK IzFree(void*,s32);
 
 struct {s32 zero;u32 entry[4];s32 id;Vec4Copy pos;u32 rot[4];Vec4Copy scale;s32 flag;s32 unk4C;s32 unk50;} data;
 Variant v;
-SlgUnitSys *self; Obj80406E20 *old; s32 enabled; void **list; void *table; Obj80406E20V *actor; s32 value; s32 newflags;
+SlgUnitSys *self; SlgUnit *old; s32 enabled; void **list; void *table; Obj80406E20V *actor; s32 value; s32 newflags;
 void **walk; u32 i,count; Obj80406FD8_f60 *p; void *base;
 self=arg0;
-old=(Obj80406E20 *)SlgUnits_FindEntryById((u8*)&gSlgWork->f64,((u32)self->f9C));
+old=(SlgUnit *)SlgUnits_FindEntryById((u8*)&gSlgWork->f64,((u32)self->f9C));
 if(!old)return 0;
 {
 s32 state,saved; s32 hp,mp,a,b; s32 flags,status,team; s32 index; Obj80406E20_f240 *info;
@@ -400,7 +400,7 @@ void fn_801C5EE0(void) {
 void fn_801C5EE4(SlgUnitSys *arg0);
 
 void fn_801C5EE4(SlgUnitSys *arg0) {
-s32 fn_801CC084(s32);
+s32 SlgGetCharCategory(s32);
 extern T_lbl_8056FFBC *gSlgWork;
 extern T_lbl_80570010 *gSlgUnitSys;
 extern T_lbl_8056FF68 *gSlgFlag;
@@ -411,7 +411,7 @@ gSlgWork->f2FC0=0;
 gSlgWork->f2FC4=0;
 if(gSlgUnitSys) gSlgUnitSys->f58|=2;
 id=arg0->f48_r->f4->f94;
-if(!fn_801CC084(id) && !lbl_8056FF6C) gSlgFlag->w[id*16+2]=0;
+if(!SlgGetCharCategory(id) && !lbl_8056FF6C) gSlgFlag->w[id*16+2]=0;
 if(gSlgFlag->f284) {
 p=SlgUnits_FindByCharId((u8 *)&gSlgWork->f64,gSlgFlag->f284,0);
 if(!p || !fn_801BD37C(p)) {

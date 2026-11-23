@@ -1,7 +1,7 @@
 /* Functions from 0x8003FA48 to 0x800416C4, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "local/offsetof.h"
-#include "cls/Obj803E5180.h"
+#include "cls/AbkAction.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S80041550: first parameter of fn_80041550 */
 #define S80041550_MEMBERS \
@@ -60,7 +60,7 @@ void IzVec_Scale(void*,void*,f32);
 
 extern s32 gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
@@ -156,12 +156,12 @@ void *AbkAction104_dtor(AbkAction104 *arg0, s32 arg1) {
     M2C_UNK IzHeap_Free(s32, s32, s32);
     M2C_UNK AbkAction_dtor(void *, s32);
     void AbkDelete();
-    extern s32 lbl_8056FDA0;
+    extern s32 gAbkWorkHeap;
 
     if (arg0 != NULL) {
         arg0->f4 = AbkAction104_vtbl;
         if ((s32)arg0->f40 != 0) {
-            IzHeap_Free(lbl_8056FDA0, (s32)arg0->f40, 0);
+            IzHeap_Free(gAbkWorkHeap, (s32)arg0->f40, 0);
         }
         arg0->f34 = 0;
         arg0->f30 = 0;
@@ -190,15 +190,15 @@ s32 AbkAction104_GetType(void) {
 void AbkAction104_CalcEnter(AbkAction104 *arg0) {
     s32 IzHeap_Alloc(s32, M2C_UNK, M2C_UNK);
     s32 fn_800241D8(void *);
-    M2C_UNK fn_8036AF20(s32, s32);
-    extern s32 lbl_8056FDA0;
+    M2C_UNK HyObject_SetF44(s32, s32);
+    extern s32 gAbkWorkHeap;
     s32 alloc;
     s32 tmp;
     s32 off;
     s16 i;
     S800241D8 *q;
 
-    alloc = IzHeap_Alloc(lbl_8056FDA0,
+    alloc = IzHeap_Alloc(gAbkWorkHeap,
                         ABDA_SWAP32(arg0->f2C->f0) * 0xC0, 0);
     arg0->f40 = (Obj803E5C98_part *)alloc;
     if (alloc != 0) {
@@ -214,7 +214,7 @@ void AbkAction104_CalcEnter(AbkAction104 *arg0) {
         tmp = fn_800241D8(q);
         arg0->f3C = tmp;
         if (tmp != 0) {
-            fn_8036AF20(arg0->f38, tmp);
+            HyObject_SetF44(arg0->f38, tmp);
         }
         arg0->f0 |= 0x10000000;
     } else {
@@ -384,7 +384,7 @@ void AbkAction104_DrawUpdate(AbkAction104 *arg0) {
 M2C_UNK HyEnv_PushAttr(void *);
 M2C_UNK HyEnv_PopAttr(void *);
 M2C_UNK HyEnv_CommitAttr(void *);
-M2C_UNK fn_8036B878(s32,s32);
+M2C_UNK HyObject_DrawWithMatrix(s32,s32);
 M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 M2C_UNK IzMtx_CopyScale(s32,s32,void *);
 M2C_UNK IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
@@ -439,7 +439,7 @@ flag=src->f58&2;
 if(flag) { f32 *v=(f32 *)current->f120; f32 w,z,y,x;x=v[0];y=v[1];z=v[2];w=v[3];saved.x=x;saved.y=y;saved.z=z;saved.w=w; }
 HyEnv_CommitAttr(current);
 { f32 *v=(f32 *)current->f120; v[0]=value.x;v[1]=value.y;v[2]=value.z;v[3]=value.w; }
-if(arg0->f30) fn_8036B878(arg0->f38,arg0->f30);
+if(arg0->f30) HyObject_DrawWithMatrix(arg0->f38,arg0->f30);
 if(flag) {HyEnv_CommitAttr(current);{ f32 *v=(f32 *)current->f120; v[0]=saved.x;v[1]=saved.y;v[2]=saved.z;v[3]=saved.w; }}
 HyEnv_CommitAttr(ctx);
 ctx->f120->f4C_s=old;

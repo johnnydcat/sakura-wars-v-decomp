@@ -1,32 +1,32 @@
 /* Functions from 0x8009AFF8 to 0x8009C45C, a part of text_8009AFF8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8009B8D8: first parameter of fn_8009B8D8, fn_8009BC78, fn_8009BD7C */
+/* S8009B8D8: first parameter of ScrFlagStore_Write, ScrFlagStore_RemoveString, ScrFlagStore_FindString */
 #define S8009B8D8_MEMBERS \
     u8 p0[0xC]; \
     struct S8009B748_entry *fC;
 typedef struct S8009B8D8 { S8009B8D8_MEMBERS } S8009B8D8;
-/* S8009BBE4: first parameter of fn_8009BBE4 */
+/* S8009BBE4: first parameter of ScrFlagStore_ClearStrings */
 #define S8009BBE4_MEMBERS \
     u8 p0[0xC]; \
     struct S8009BBE4_next *fC;
 typedef struct S8009BBE4 { S8009BBE4_MEMBERS } S8009BBE4;
-/* S8009BDB0: first parameter of fn_8009BDB0 */
+/* S8009BDB0: first parameter of ScrFlagStore_GetSaveSize */
 #define S8009BDB0_MEMBERS \
     u8 p0[0xC]; \
     struct S8009BDB0_node *fC;
 typedef struct S8009BDB0 { S8009BDB0_MEMBERS } S8009BDB0;
-/* S8009BE50: first parameter of fn_8009BE50 */
+/* S8009BE50: first parameter of ScrFlagStore_Save */
 #define S8009BE50_MEMBERS \
     u8 p0[0xC]; \
     struct S8009BE50_node *fC;
 typedef struct S8009BE50 { S8009BE50_MEMBERS } S8009BE50;
-/* S8009B1B0_obj: pointer type inferred from use (tinf): fn_8009B1B0:obj */
+/* S8009B1B0_obj: pointer type inferred from use (tinf): ScrValue_SaveHsl:obj */
 #define S8009B1B0_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
 typedef struct S8009B1B0_obj { S8009B1B0_obj_MEMBERS } S8009B1B0_obj;
-/* S8009B1B0_p: pointer type inferred from use (tinf): fn_8009B1B0:p, fn_8009B1B0:root */
+/* S8009B1B0_p: pointer type inferred from use (tinf): ScrValue_SaveHsl:p, ScrValue_SaveHsl:root */
 #define S8009B1B0_p_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -34,7 +34,7 @@ typedef struct S8009B1B0_obj { S8009B1B0_obj_MEMBERS } S8009B1B0_obj;
     s32 fC; \
     s32 f10;
 typedef struct S8009B1B0_p { S8009B1B0_p_MEMBERS } S8009B1B0_p;
-/* S8009B748_entry: pointer type inferred from use (tinf): fn_8009B748:entry, fn_8009B8D8:created, fn_8009B8D8:entry, fn_8009BC78:p, fn_8009BC78:prev, fn_8009BD7C:p */
+/* S8009B748_entry: pointer type inferred from use (tinf): ScrFlagStore_Read:entry, ScrFlagStore_Write:created, ScrFlagStore_Write:entry, ScrFlagStore_RemoveString:p, ScrFlagStore_RemoveString:prev, ScrFlagStore_FindString:p */
 #define S8009B748_entry_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -43,21 +43,21 @@ typedef struct S8009B1B0_p { S8009B1B0_p_MEMBERS } S8009B1B0_p;
     s32 f10; \
     struct S8009B748_entry *f14;
 typedef struct S8009B748_entry { S8009B748_entry_MEMBERS } S8009B748_entry;
-/* S8009BBE4_next: pointer type inferred from use (tinf): fn_8009BBE4:next, fn_8009BBE4:node */
+/* S8009BBE4_next: pointer type inferred from use (tinf): ScrFlagStore_ClearStrings:next, ScrFlagStore_ClearStrings:node */
 #define S8009BBE4_next_MEMBERS \
     u8 p0[0x8]; \
     struct S8009B1B0_obj *f8; \
     u8 pC[0x8]; \
     struct S8009BBE4_next *f14;
 typedef struct S8009BBE4_next { S8009BBE4_next_MEMBERS } S8009BBE4_next;
-/* S8009BDB0_node: pointer type inferred from use (tinf): fn_8009BDB0:node */
+/* S8009BDB0_node: pointer type inferred from use (tinf): ScrFlagStore_GetSaveSize:node */
 #define S8009BDB0_node_MEMBERS \
     u8 p0[0x8]; \
     struct S8009BDB0_node_f8 *f8; \
     u8 pC[0x8]; \
     void *f14;
 typedef struct S8009BDB0_node { S8009BDB0_node_MEMBERS } S8009BDB0_node;
-/* S8009BE50_end: first parameter of pointer type inferred from use (tinf): fn_8009BE50:end, pointer type inferred from use (tinf): ScrFlag_LoadSave:item */
+/* S8009BE50_end: first parameter of pointer type inferred from use (tinf): ScrFlagStore_Save:end, pointer type inferred from use (tinf): ScrFlag_LoadSave:item */
 #define S8009BE50_end_MEMBERS \
     s32 f0; \
     s16 f4; \
@@ -65,14 +65,14 @@ typedef struct S8009BDB0_node { S8009BDB0_node_MEMBERS } S8009BDB0_node;
     s32 f8; \
     s32 fC;
 typedef struct S8009BE50_end { S8009BE50_end_MEMBERS } S8009BE50_end;
-/* S8009BE50_hdr: first parameter of pointer type inferred from use (tinf): fn_8009BE50:hdr, pointer type inferred from use (tinf): fn_8009BE50:p, pointer type inferred from use (tinf): ScrFlag_LoadSave:base */
+/* S8009BE50_hdr: first parameter of pointer type inferred from use (tinf): ScrFlagStore_Save:hdr, pointer type inferred from use (tinf): ScrFlagStore_Save:p, pointer type inferred from use (tinf): ScrFlag_LoadSave:base */
 #define S8009BE50_hdr_MEMBERS \
     s32 f0; \
     s32 f4; \
     s32 f8; \
     s32 fC;
 typedef struct S8009BE50_hdr { S8009BE50_hdr_MEMBERS } S8009BE50_hdr;
-/* S8009BE50_node: pointer type inferred from use (tinf): fn_8009BE50:node */
+/* S8009BE50_node: pointer type inferred from use (tinf): ScrFlagStore_Save:node */
 #define S8009BE50_node_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -81,7 +81,7 @@ typedef struct S8009BE50_hdr { S8009BE50_hdr_MEMBERS } S8009BE50_hdr;
     s32 f10; \
     struct S8009BE50_node *f14;
 typedef struct S8009BE50_node { S8009BE50_node_MEMBERS } S8009BE50_node;
-/* S8009BE50_p3: pointer type inferred from use (tinf): fn_8009BE50:arg3, fn_8009BE50:base */
+/* S8009BE50_p3: pointer type inferred from use (tinf): ScrFlagStore_Save:arg3, ScrFlagStore_Save:base */
 #define S8009BE50_p3_MEMBERS \
     s32 f0; \
     u32 f4; \
@@ -271,7 +271,7 @@ if(p && *(s8 *)p){n=strlen(p);result=StrRef_create(arg0,p,n);*arg0=result;}else 
 done:;
 }
 
-void fn_8009B1B0(const Variant *arg0,void *arg1,const char *arg2) {
+void ScrValue_SaveHsl(const Variant *arg0,void *arg1,const char *arg2) {
  void *IzHslElement_AddChild(void*);s32 IzStringRep_Create(void*,const char*,s32,M2C_UNK);
  Variant *self=(Variant *)arg0;
  S8009B1B0_p *root; S8009B1B0_p *p; S8009B1B0_obj *obj;
@@ -305,7 +305,7 @@ void fn_8009B1B0(const Variant *arg0,void *arg1,const char *arg2) {
 
 #pragma pop
 
-void fn_8009B50C(Variant *arg0, void *arg1) {
+void ScrValue_LoadHsl(Variant *arg0, void *arg1) {
 typedef struct { s32 hi, lo; } PairB5;
 typedef union { u64 v; PairB5 i; } ValB5;
 u64 IzHslNode_GetChild(void *, s32);
@@ -356,9 +356,9 @@ break;
 }
 }
 
-void fn_8009B748(Variant *arg0,S8009B8D8 *arg1,s32 arg2,s32 arg3) {
-s32 fn_8009BB84(void*,s32,s32);
-void *fn_8009BD7C(S8009B8D8 *,s32,s32);
+void ScrFlagStore_Read(Variant *arg0,S8009B8D8 *arg1,s32 arg2,s32 arg3) {
+s32 ScrFlagStore_GetType(void*,s32,s32);
+void *ScrFlagStore_FindString(S8009B8D8 *,s32,s32);
 void *CipherStore_Get(void*,s32,s32);
 s32 CipherValue_GetInt(void*);
 f32 CipherValue_GetFloat(void*);
@@ -367,7 +367,7 @@ Variant v;
 S8009B748_entry *entry; S8009B1B0_obj *obj;
 s32 i;
 f32 f;
-switch(fn_8009BB84(arg1,arg2,arg3)) {
+switch(ScrFlagStore_GetType(arg1,arg2,arg3)) {
 case 0:
 i=CipherValue_GetInt(CipherStore_Get(arg1,arg2,arg3));
 arg0->obj=NULL; arg0->value.i=i; arg0->type=0;
@@ -377,7 +377,7 @@ f=CipherValue_GetFloat(CipherStore_Get(arg1,arg2,arg3));
 arg0->obj=NULL; arg0->value.f=f; arg0->type=1;
 break;
 case 2:
-entry=fn_8009BD7C(arg1,arg2,arg3);
+entry=ScrFlagStore_FindString(arg1,arg2,arg3);
 v.obj=NULL;
 { obj=v.obj; if(obj!=NULL) { if(--obj->f8==0) IzFree(obj,0); } }
 obj=entry->f8;
@@ -397,30 +397,30 @@ break;
 }
 
 typedef struct Vfn_8009B8D8_arg0 { u8 p0[0xC]; Entry8009BC*fC; } Vfn_8009B8D8_arg0;
-void fn_8009B8D8(Vfn_8009B8D8_arg0 *arg0,s32 arg1,s32 arg2,Variant *arg3) {
-s32 fn_8009BB84(void*,s32,s32);void fn_8009BC78(Vfn_8009B8D8_arg0 *,s32,s32);void *fn_8009BD7C(S8009B8D8 *,s32,s32);
-void *GnkNew(s32);void CipherValue_Init(void*);void CipherValue_SetInt(void*,s32);void CipherValue_SetFloat(void*,f32);void fn_800A8FA8(void*,const char*);void CipherStore_Set(void*,s32,s32,void*);
+void ScrFlagStore_Write(Vfn_8009B8D8_arg0 *arg0,s32 arg1,s32 arg2,Variant *arg3) {
+s32 ScrFlagStore_GetType(void*,s32,s32);void ScrFlagStore_RemoveString(Vfn_8009B8D8_arg0 *,s32,s32);void *ScrFlagStore_FindString(S8009B8D8 *,s32,s32);
+void *GnkNew(s32);void CipherValue_Init(void*);void CipherValue_SetInt(void*,s32);void CipherValue_SetFloat(void*,f32);void CipherValue_SetRaw(void*,const char*);void CipherStore_Set(void*,s32,s32,void*);
 s32 IzStringRep_Create(void*,const char*,s32,M2C_UNK);
 u32 a[2],b[2],c[2];s32 integer;f32 real;Entry8009BC *entry,*created;const char *str;void *result; S8009B1B0_obj *obj;s32 count,len;
 switch(arg3->type) {
 case 0:
-if(fn_8009BB84(arg0,arg1,arg2)==2)fn_8009BC78(arg0,arg1,arg2);
+if(ScrFlagStore_GetType(arg0,arg1,arg2)==2)ScrFlagStore_RemoveString(arg0,arg1,arg2);
 integer=VariantInt(arg3);CipherValue_Init(a);CipherValue_SetInt(a,integer);CipherStore_Set(arg0,arg1,arg2,a);break;
 case 1:
-if(fn_8009BB84(arg0,arg1,arg2)==2)fn_8009BC78(arg0,arg1,arg2);
+if(ScrFlagStore_GetType(arg0,arg1,arg2)==2)ScrFlagStore_RemoveString(arg0,arg1,arg2);
 real=VariantFormatFloat(arg3);CipherValue_Init(b);CipherValue_SetFloat(b,real);CipherStore_Set(arg0,arg1,arg2,b);break;
 case 2:
-entry=fn_8009BD7C((void*)arg0,arg1,arg2);
+entry=ScrFlagStore_FindString((void*)arg0,arg1,arg2);
 if(!entry){created=GnkNew(0x18);if(created)created->obj=0;created->key0=arg1;entry=created;created->key4=arg2;created->next=(arg0->fC);arg0->fC=created;}
 str=VariantFormatString(arg3);
 obj=entry->obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}
 if(str && *(s8*)str){len=strlen(str);if(!str || len<=0)result=0;else result=(void*)IzStringRep_Create(&entry->obj,str,len,0);entry->obj=result;}else entry->obj=0;
 entry->fC=arg3->unk8;entry->f10=arg3->unkC;
-str=(const char*)ScriptEntryName(entry->obj);CipherValue_Init(c);fn_800A8FA8(c,str);CipherStore_Set(arg0,arg1,arg2,c);break;
+str=(const char*)ScriptEntryName(entry->obj);CipherValue_Init(c);CipherValue_SetRaw(c,str);CipherStore_Set(arg0,arg1,arg2,c);break;
 }
 }
-s32 fn_8009BB84(void *arg0, s32 arg1, s32 arg2);
-s32 fn_8009BB84(void *arg0, s32 arg1, s32 arg2) {
+s32 ScrFlagStore_GetType(void *arg0, s32 arg1, s32 arg2);
+s32 ScrFlagStore_GetType(void *arg0, s32 arg1, s32 arg2) {
     u16 CipherStore_GetType(void *, s32, s32);
 
     switch (CipherStore_GetType(arg0, arg1, arg2)) {
@@ -435,7 +435,7 @@ s32 fn_8009BB84(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_8009BBE4(S8009BBE4 *arg0) {
+void ScrFlagStore_ClearStrings(S8009BBE4 *arg0) {
     void GnkDelete();
     M2C_UNK IzFree(void *, M2C_UNK);
     S8009BBE4_next *node;
@@ -464,8 +464,8 @@ void fn_8009BBE4(S8009BBE4 *arg0) {
     arg0->fC = NULL;
 }
 
-void fn_8009BC78(Vfn_8009B8D8_arg0 *arg0,s32 arg1,s32 arg2);
-void fn_8009BC78(Vfn_8009B8D8_arg0 *arg0,s32 arg1,s32 arg2) {
+void ScrFlagStore_RemoveString(Vfn_8009B8D8_arg0 *arg0,s32 arg1,s32 arg2);
+void ScrFlagStore_RemoveString(Vfn_8009B8D8_arg0 *arg0,s32 arg1,s32 arg2) {
 void GnkDelete();
 Entry8009BC *prev=NULL;
 Entry8009BC *p=(arg0->fC);
@@ -484,8 +484,8 @@ p=prev->next;
 }
 }
 
-void * fn_8009BD7C(S8009B8D8 *arg0, s32 arg1, s32 arg2);
-void *fn_8009BD7C(S8009B8D8 *arg0, s32 arg1, s32 arg2) {
+void * ScrFlagStore_FindString(S8009B8D8 *arg0, s32 arg1, s32 arg2);
+void *ScrFlagStore_FindString(S8009B8D8 *arg0, s32 arg1, s32 arg2) {
     S8009B748_entry *p;
 
     p = arg0->fC;
@@ -498,7 +498,7 @@ void *fn_8009BD7C(S8009B8D8 *arg0, s32 arg1, s32 arg2) {
     return NULL;
 }
 
-s32 fn_8009BDB0(S8009BDB0 *arg0, s32 *arg1, s32 arg2) {
+s32 ScrFlagStore_GetSaveSize(S8009BDB0 *arg0, s32 *arg1, s32 arg2) {
     s32 CipherStore_GetSaveSize(void *, s32);
     s32 *p;
     s32 i;
@@ -526,7 +526,7 @@ s32 fn_8009BDB0(S8009BDB0 *arg0, s32 *arg1, s32 arg2) {
     return (size + 0xF) & ~0xF;
 }
 
-s32 fn_8009BE50(S8009BE50 *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
+s32 ScrFlagStore_Save(S8009BE50 *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
     M2C_UNK GnkErrorf(const char *, ...);
     s32 CipherStore_GetCount(void *, s32);
     s32 CipherStore_Save(void *, s32, void *, u32);
@@ -605,7 +605,7 @@ s32 fn_8009BE50(S8009BE50 *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4
 s32 ScrFlag_LoadSave(Vfn_8009B8D8_arg0 *arg0,S8009C12C_p1 *arg1) {
  M2C_UNK GnkErrorf(const char *,...);
  s32 CipherStore_Load(s32,void *);
- void fn_8009B8D8(Vfn_8009B8D8_arg0 *,s32,s32,Variant *);
+ void ScrFlagStore_Write(Vfn_8009B8D8_arg0 *,s32,s32,Variant *);
  extern Str803B8A98 lbl_803B8A98;
  Variant v;
  void *str;
@@ -632,7 +632,7 @@ s32 ScrFlag_LoadSave(Vfn_8009B8D8_arg0 *arg0,S8009C12C_p1 *arg1) {
  StrRef_release(&str);
  v.unk8=item->f8;
  v.unkC=item->fC;
- fn_8009B8D8(arg0,item->f4,item->f6,&v);
+ ScrFlagStore_Write(arg0,item->f4,item->f6,&v);
  VariantRelease(&v);
  }
  }

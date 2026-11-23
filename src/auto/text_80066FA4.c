@@ -37,8 +37,8 @@ struct Pool_lbl_803B8170 {
     u8 s98[0x5];
     u8 s9D[0xB];
 };
-#include "cls/Obj803DF4E0.h"
-#include "cls/Obj803E71D0.h"
+#include "cls/IzBase.h"
+#include "cls/GnkDebugMenuBase.h"
 #include "cls/S80362BB0.h"
 #include "cls/S80362C34.h"
 extern const struct Pool_lbl_803B8170 lbl_803B8170;
@@ -65,7 +65,7 @@ s32 GnkNew(s32);
 
 extern S80362BB0 *gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef struct FloatValue8006C694 { f32 value; s32 type; } FloatValue8006C694;
 
@@ -94,7 +94,7 @@ typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
 struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
 
 #pragma cplusplus on
-#include "cpp/Obj803E71D0.hpp"
+#include "cpp/GnkDebugMenuBase.hpp"
 #include "cls/HyBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
@@ -120,9 +120,9 @@ extern "C" f32 GnuValue_GetFloat(void *);
 
 extern "C" M2C_UNK GnkTask_Delete(void *);
 
-extern "C" void *fn_80067E34(GnkDebugLight *, s32);
-extern "C" GnkDebugLight_slot *fn_80067A98(GnkDebugLight *, s32);
-extern "C" void fn_80067E64(GnkDebugLight *, s32, s32);
+extern "C" void *GnkDebugLight_GetLight(GnkDebugLight *, s32);
+extern "C" GnkDebugLight_slot *GnkDebugLight_FindSlot(GnkDebugLight *, s32);
+extern "C" void GnkDebugLight_SetLight(GnkDebugLight *, s32, s32);
 
 #pragma cplusplus reset
 
@@ -134,7 +134,7 @@ s32 GnkDelete(void *arg0);
 
 void GnkDeleteArray(s32 arg0);
 
-s32 fn_8000FBD0(void);
+s32 GnkEnvGetLast(void);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -151,11 +151,11 @@ void GnkDebugMenu_Phase3Pre(void *arg0);
 
 void GnkDebugMenu_Phase3Post(void *arg0);
 
-void fn_80063A90(void);
+void GnkDebugMenu_OnActivate(void);
 
 void GnkDebugMenu_Input(void *arg0);
 
-s32 fn_80063C24(void);
+s32 GnkDebugMenuBase_Slot44(void);
 
 void GnkDebugMenuBase_SetValue(void *arg0, void *arg1);
 
@@ -238,9 +238,9 @@ self->fF4 = (s32)p;
 { u64 a=p->m80063C40();
 GnkDebugLight_AddTypeItems(self,GnuValue_GetInt(&a)); }
 { u64 b=((Obj803E71D0V*)(self)->fF4)->m80063C40();
-GnkDebugLight_BuildParamItems(self,fn_80067E34(self,GnuValue_GetInt(&b))); }
+GnkDebugLight_BuildParamItems(self,GnkDebugLight_GetLight(self,GnuValue_GetInt(&b))); }
 self->f184=((s32)(self)->f140);
-fb=fn_8000FBD0();
+fb=GnkEnvGetLast();
 x=lbl_803E74B0[0];y=lbl_803E74B0[1];z=lbl_803E74B0[2];w=lbl_803E74B0[3];
 self->f188=fb;
 self->f16C=x;
@@ -254,7 +254,7 @@ return self;
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-void *fn_8006723C(Obj803DF4E0 *arg0, s32 arg1) {
+void *fn_8006723C(IzBase *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     extern u8 IzBase_vtbl[];
 
@@ -285,7 +285,7 @@ extern "C" void *GnkDebugLight_dtor(GnkDebugLight *arg0, s32 arg1) {
  }
  GnkDeleteArray(((s32)arg0->f144));
  }
- Obj803DF4E0 *p=&arg0->f148_o;
+ IzBase *p=&arg0->f148_o;
  if(p) { if(p) { p->f10=IzBase_vtbl; p->f0=0x44414544; } }
  if(arg0) GnkDebugMenuBase_dtor(arg0,0);
  if(arg1>0) GnkTask_Delete(arg0);
@@ -295,10 +295,10 @@ extern "C" void *GnkDebugLight_dtor(GnkDebugLight *arg0, s32 arg1) {
 
 extern "C" void GnkDebugLight_Phase2Pre(GnkDebugLight *arg0) {
  M2C_UNK GnkDebugLight_BuildParamItems(GnkDebugLight *,void *); void GnkDebugLight_AddTypeItems(void *,s32);
- void fn_80068738(GnkDebugLight *,s32,s32,s32); void fn_800687F4(GnkDebugLight *,s32,s32);
- void fn_80068830(GnkDebugLight *,f32);
- void fn_80068874(GnkDebugLight *,s32,s32); void fn_800688B0(GnkDebugLight *,s32,s32); void fn_800688EC(GnkDebugLight *,s32,s32);
- void fn_80068928(GnkDebugLight *,s32,f32,f32);
+ void GnkDebugLight_ChangeType(GnkDebugLight *,s32,s32,s32); void GnkDebugLight_SetType(GnkDebugLight *,s32,s32);
+ void GnkDebugLight_SetIntensity(GnkDebugLight *,f32);
+ void GnkDebugLight_SetColor(GnkDebugLight *,s32,s32); void GnkDebugLight_SetDirection(GnkDebugLight *,s32,s32); void GnkDebugLight_SetPosition(GnkDebugLight *,s32,s32);
+ void GnkDebugLight_SetRange(GnkDebugLight *,s32,f32,f32);
 
  f32 color[4], position[4], rotation[4];
  s32 id, value; void *obj; Obj803E71D0_f38 *parent; s32 active;
@@ -306,18 +306,18 @@ extern "C" void GnkDebugLight_Phase2Pre(GnkDebugLight *arg0) {
  if(arg0->f38->f8==arg0) {
  u64 a=((Obj803E71D0V*)arg0->fF4)->m80063C40(); id=GnuValue_GetInt(&a);
  u64 b=((Obj803E71D0V*)arg0->fF8)->m80063C40(); value=GnuValue_GetInt(&b);
- obj=fn_80067E34(arg0,id);
+ obj=GnkDebugLight_GetLight(arg0,id);
  parent=arg0->f38; active=0;
  if(parent->f38&&parent->f30==arg0) active=1;
  if(active) { switch((u32)parent->f34+0x283C) {
  case 0: GnkDebugLight_AddTypeItems(arg0,id); GnkDebugLight_BuildParamItems(arg0,obj); break;
- case 1: fn_80068738(arg0,id,value,1); obj=fn_80067E34(arg0,id); break;
+ case 1: GnkDebugLight_ChangeType(arg0,id,value,1); obj=GnkDebugLight_GetLight(arg0,id); break;
  } }
- u64 c=((Obj803E71D0V*)arg0->fF4)->m80063C40(); fn_80067A98(arg0,GnuValue_GetInt(&c));
+ u64 c=((Obj803E71D0V*)arg0->fF4)->m80063C40(); GnkDebugLight_FindSlot(arg0,GnuValue_GetInt(&c));
  u64 d=((Obj803E71D0V*)arg0->fF8)->m80063C40(); value=GnuValue_GetInt(&d);
  if(obj) {
- fn_800687F4(arg0,id,value);
- if(arg0->fFC) { u64 e=((Obj803E71D0V*)arg0->fFC)->m80063C40(); fn_80068830(arg0,GnuValue_GetFloat(&e)); }
+ GnkDebugLight_SetType(arg0,id,value);
+ if(arg0->fFC) { u64 e=((Obj803E71D0V*)arg0->fFC)->m80063C40(); GnkDebugLight_SetIntensity(arg0,GnuValue_GetFloat(&e)); }
  if((arg0->f100)) {
  u64 e,f,g,h;
  h=((Obj803E71D0V*)arg0->f10C)->m80063C40(); f32 w=GnuValue_GetFloat(&h);
@@ -325,7 +325,7 @@ extern "C" void GnkDebugLight_Phase2Pre(GnkDebugLight *arg0) {
  f=((Obj803E71D0V*)arg0->f104)->m80063C40(); f32 y=GnuValue_GetFloat(&f);
  e=((Obj803E71D0V*)arg0->f100)->m80063C40(); f32 x=GnuValue_GetFloat(&e);
  color[3]=w; color[0]=x; color[1]=y; color[2]=z;
- fn_80068874(arg0,id,(s32)color);
+ GnkDebugLight_SetColor(arg0,id,(s32)color);
  }
  if(arg0->f120) {
  u64 e,f,g;
@@ -333,7 +333,7 @@ extern "C" void GnkDebugLight_Phase2Pre(GnkDebugLight *arg0) {
  f=((Obj803E71D0V*)arg0->f124)->m80063C40(); f32 y=GnuValue_GetFloat(&f);
  e=((Obj803E71D0V*)arg0->f120)->m80063C40(); f32 x=GnuValue_GetFloat(&e);
  position[0]=x; position[1]=y; position[2]=z; position[3]=1.0f;
- fn_800688B0(arg0,id,(s32)position);
+ GnkDebugLight_SetDirection(arg0,id,(s32)position);
  }
  if(arg0->f12C) {
  u64 e,f,g;
@@ -349,13 +349,13 @@ extern "C" void GnkDebugLight_Phase2Pre(GnkDebugLight *arg0) {
  control=((Obj803E71D0V*)arg0->f12C); a.value=rotation[0]; a.type=2; control->m80063C2C(&a);
  control=((Obj803E71D0V*)arg0->f130_p); b.value=rotation[1]; b.type=2; control->m80063C2C(&b);
  control=((Obj803E71D0V*)arg0->f134); c.value=rotation[2]; c.type=2; control->m80063C2C(&c);
- fn_800688EC(arg0,id,(s32)rotation);
+ GnkDebugLight_SetPosition(arg0,id,(s32)rotation);
  }
  if(arg0->f138) {
  u64 e,f;
  f=((Obj803E71D0V*)arg0->f13C)->m80063C40(); f32 y=GnuValue_GetFloat(&f);
  e=((Obj803E71D0V*)arg0->f138)->m80063C40(); f32 x=GnuValue_GetFloat(&e);
- fn_80068928(arg0,id,x,y);
+ GnkDebugLight_SetRange(arg0,id,x,y);
  }
  }
  GnkDebugLight_BuildParamItems(arg0,obj);
@@ -379,7 +379,7 @@ parent=arg0->f38;
 if(parent->f8==arg0 && parent->f4C) {
 a=((Obj803E71D0V*)arg0->fF4)->m80063C40();id=GnuValue_GetInt(&a);
 b=((Obj803E71D0V*)arg0->fF8)->m80063C40();mode=GnuValue_GetInt(&b);
-obj=fn_80067E34(arg0,id);
+obj=GnkDebugLight_GetLight(arg0,id);
 if(obj) {
 switch(mode) {
 case 2: case 3: fn_80069CFC(&arg0->f148_o);break;
@@ -408,7 +408,7 @@ break;
 
 #pragma cplusplus off
 
-GnkDebugLight_slot *fn_80067A98(GnkDebugLight *arg0, s32 arg1) {
+GnkDebugLight_slot *GnkDebugLight_FindSlot(GnkDebugLight *arg0, s32 arg1) {
     GnkDebugLight_slot *p = arg0->f144;
 
     if (arg1 == p[0].id) {
@@ -442,19 +442,19 @@ GnkDebugLight_slot *fn_80067A98(GnkDebugLight *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80067B50(GnkDebugLight *arg0, s32 arg1) {
+extern "C" void GnkDebugLight_RemoveLight(GnkDebugLight *arg0, s32 arg1) {
     Obj803E71D0V *temp_r3;
     s32 zero;
 
-    temp_r3 = (Obj803E71D0V *) fn_80067E34(arg0, arg1);
+    temp_r3 = (Obj803E71D0V *) GnkDebugLight_GetLight(arg0, arg1);
     if (temp_r3 != NULL) {
         temp_r3->m803ABC68();
-        fn_80067E64(arg0, arg1, 0);
+        GnkDebugLight_SetLight(arg0, arg1, 0);
         zero = 0;
-        fn_80067A98(arg0, arg1)->obj = (void *)zero;
+        GnkDebugLight_FindSlot(arg0, arg1)->obj = (void *)zero;
     }
 }
-extern "C" void fn_80067BC4(GnkDebugLight *arg0) {
+extern "C" void GnkDebugLight_ClearParamItems(GnkDebugLight *arg0) {
     s32 zero;
     T_fn_80067BC4_p *p;
     u32 i;
@@ -471,7 +471,7 @@ extern "C" void fn_80067BC4(GnkDebugLight *arg0) {
 }
 
 extern "C" void GnkDebugLight_AddIntensityItem(GnkDebugLight *, f32);
-extern "C" void fn_800681C0(GnkDebugLight *, s32);
+extern "C" void GnkDebugLight_AddColorItems(GnkDebugLight *, s32);
 extern "C" void GnkDebugLight_AddSpecularItems(GnkDebugLight *, void *);
 extern "C" void GnkDebugLight_AddPositionItems(GnkDebugLight *, s32);
 extern "C" void GnkDebugLight_AddDirectionItems(GnkDebugLight *, s32);
@@ -483,7 +483,7 @@ Unk80065930Pair sp30, sp28, sp20, sp18, sp10, sp8;
 Obj803E71D0V *obj;
 Obj803E71D0V *obj2;
 s32 type;
-fn_80067BC4(arg0);
+GnkDebugLight_ClearParamItems(arg0);
 if (!arg1) {
  obj=((Obj803E71D0V*)arg0->fF8);
  sp30.unk0=-1; sp30.unk4=1;
@@ -498,19 +498,19 @@ if (!arg1) {
  switch(type) {
 case 0:
  GnkDebugLight_AddIntensityItem(arg0,gHyCurrentEnv->f120->f3C);
- fn_800681C0(arg0,(s32)arg1);
+ GnkDebugLight_AddColorItems(arg0,(s32)arg1);
  break;
-case 1:fn_800681C0(arg0,(s32)arg1);break;
-case 2:fn_800681C0(arg0,(s32)arg1);GnkDebugLight_AddDirectionItems(arg0,(s32)arg1);break;
-case 3:fn_800681C0(arg0,(s32)arg1);GnkDebugLight_AddSpecularItems(arg0,arg1);GnkDebugLight_AddDirectionItems(arg0,(s32)arg1);break;
-case 4: case 6:fn_800681C0(arg0,(s32)arg1);GnkDebugLight_AddPositionItems(arg0,(s32)arg1);GnkDebugLight_AddDistanceItems(arg0,(s32)arg1);break;
-case 5:fn_800681C0(arg0,(s32)arg1);GnkDebugLight_AddSpecularItems(arg0,arg1);GnkDebugLight_AddPositionItems(arg0,(s32)arg1);GnkDebugLight_AddDistanceItems(arg0,(s32)arg1);}
+case 1:GnkDebugLight_AddColorItems(arg0,(s32)arg1);break;
+case 2:GnkDebugLight_AddColorItems(arg0,(s32)arg1);GnkDebugLight_AddDirectionItems(arg0,(s32)arg1);break;
+case 3:GnkDebugLight_AddColorItems(arg0,(s32)arg1);GnkDebugLight_AddSpecularItems(arg0,arg1);GnkDebugLight_AddDirectionItems(arg0,(s32)arg1);break;
+case 4: case 6:GnkDebugLight_AddColorItems(arg0,(s32)arg1);GnkDebugLight_AddPositionItems(arg0,(s32)arg1);GnkDebugLight_AddDistanceItems(arg0,(s32)arg1);break;
+case 5:GnkDebugLight_AddColorItems(arg0,(s32)arg1);GnkDebugLight_AddSpecularItems(arg0,arg1);GnkDebugLight_AddPositionItems(arg0,(s32)arg1);GnkDebugLight_AddDistanceItems(arg0,(s32)arg1);}
 }
 }
 
 #pragma cplusplus reset
 
-void *fn_80067E34(GnkDebugLight *arg0, s32 arg1) {
+void *GnkDebugLight_GetLight(GnkDebugLight *arg0, s32 arg1) {
     S80362C34_f180 *slots;
     if (arg1 == -1) {
         slots = arg0->f140->f180_p;
@@ -520,7 +520,7 @@ void *fn_80067E34(GnkDebugLight *arg0, s32 arg1) {
     return slots->fC[arg1];
 }
 
-void fn_80067E64(GnkDebugLight *arg0, s32 arg1, s32 arg2) {
+void GnkDebugLight_SetLight(GnkDebugLight *arg0, s32 arg1, s32 arg2) {
     M2C_UNK HyEnv_CommitLight(void *);
     M2C_UNK HyLightSet_SetAmbient(s32, s32);
     M2C_UNK HyLightSet_SetLight(s32, s32, s32);
@@ -573,7 +573,7 @@ self->fF8 = (s32)p;
 }
 obj=(Obj803E71D0V *)(((void*)(obj0)->fF8));
 GnkDebugMenuSelect_ClearEntries(obj);
-value=fn_80067E34(obj0,arg1);
+value=GnkDebugLight_GetLight(obj0,arg1);
 if(arg1==-1){
 GnkDebugMenuSelect_AddEntries(obj,(const Unk80065930*)sAll80067EE0,1);
 sp20.unk0=0;sp20.unk4=1;
@@ -608,7 +608,7 @@ p=GnkDebugMenuGauge_ctor(p,arg0,-0x283A,lbl_803B8170.s4A,lbl_803B8170.s54,0,0.0f
 arg0->fFC=p;
 }
 
-void fn_800681C0(GnkDebugLight *arg0, s32 arg1) {
+void GnkDebugLight_AddColorItems(GnkDebugLight *arg0, s32 arg1) {
 void *GnkTask_New(s32);
 void *GnkDebugMenuGauge_ctor(void *,void *,s32,const u8 *,const u8 *,s32,f32,f32,f32,f32);
 void HyLight_GetColor(void*,void*);
@@ -711,16 +711,16 @@ void GnkDebugLight_AddDistanceItems(GnkDebugLight *arg0, s32 arg1) {
     arg0->f13C = (s32)var_r3;
 }
 
-void fn_80068738(GnkDebugLight *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_80067E34();
+void GnkDebugLight_ChangeType(GnkDebugLight *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *GnkDebugLight_GetLight();
     M2C_UNK GnkDebugLight_BuildParamItems(GnkDebugLight *, void *);
     void *HyLight_ctor(void *);
     M2C_UNK HyLight_SetType(void *, M2C_UNK);
     void *obj;
 
-    obj = fn_80067E34();
+    obj = GnkDebugLight_GetLight();
     if (arg2 < 0) {
-        fn_80067B50(arg0, arg1);
+        GnkDebugLight_RemoveLight(arg0, arg1);
         obj = NULL;
     } else {
         if (obj == NULL) {
@@ -728,28 +728,28 @@ void fn_80068738(GnkDebugLight *arg0, s32 arg1, s32 arg2, s32 arg3) {
             if (obj != NULL) {
                 obj = HyLight_ctor(obj);
             }
-            fn_80067A98(arg0, arg1)->obj = obj;
+            GnkDebugLight_FindSlot(arg0, arg1)->obj = obj;
         }
         HyLight_SetType(obj, arg2);
     }
-    fn_80067E64(arg0, arg1, (s32) obj);
+    GnkDebugLight_SetLight(arg0, arg1, (s32) obj);
     if (arg3 != 0) {
         GnkDebugLight_BuildParamItems(arg0, obj);
     }
 }
 
-void fn_800687F4(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+void GnkDebugLight_SetType(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK HyLight_SetType(void *, M2C_UNK);
-    void *fn_80067E34();
+    void *GnkDebugLight_GetLight();
     void *obj;
 
-    obj = fn_80067E34();
+    obj = GnkDebugLight_GetLight();
     if (obj != NULL) {
         HyLight_SetType(obj, arg2);
     }
 }
 
-void fn_80068830(GnkDebugLight *arg0, f32 farg0) {
+void GnkDebugLight_SetIntensity(GnkDebugLight *arg0, f32 farg0) {
     M2C_UNK HyEnv_CommitAttr(void *);
     extern S80362BB0 *gHyCurrentEnv;
     S80362BB0 *obj;
@@ -759,46 +759,46 @@ void fn_80068830(GnkDebugLight *arg0, f32 farg0) {
     obj->f120->f3C = farg0;
 }
 
-void fn_80068874(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+void GnkDebugLight_SetColor(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK HyLight_SetColor(void *, M2C_UNK);
-    void *fn_80067E34();
+    void *GnkDebugLight_GetLight();
     void *obj;
 
-    obj = fn_80067E34();
+    obj = GnkDebugLight_GetLight();
     if (obj != NULL) {
         HyLight_SetColor(obj, arg2);
     }
 }
 
-void fn_800688B0(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+void GnkDebugLight_SetDirection(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK HyLight_SetDirection(void *, M2C_UNK);
-    void *fn_80067E34();
+    void *GnkDebugLight_GetLight();
     void *obj;
 
-    obj = fn_80067E34();
+    obj = GnkDebugLight_GetLight();
     if (obj != NULL) {
         HyLight_SetDirection(obj, arg2);
     }
 }
 
-void fn_800688EC(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+void GnkDebugLight_SetPosition(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK HyLight_SetPosition(void *, M2C_UNK);
-    void *fn_80067E34();
+    void *GnkDebugLight_GetLight();
     void *obj;
 
-    obj = fn_80067E34();
+    obj = GnkDebugLight_GetLight();
     if (obj != NULL) {
         HyLight_SetPosition(obj, arg2);
     }
 }
 
-void fn_80068928(GnkDebugLight *arg0, s32 arg1, f32 farg0, f32 farg1) {
-    void *fn_80067E34();
+void GnkDebugLight_SetRange(GnkDebugLight *arg0, s32 arg1, f32 farg0, f32 farg1) {
+    void *GnkDebugLight_GetLight();
     M2C_UNK HyLight_SetRangeNear(void *, f32);
     M2C_UNK HyLight_SetRangeFar(void *, f32);
     void *obj;
 
-    obj = fn_80067E34();
+    obj = GnkDebugLight_GetLight();
     if (obj != NULL) {
         HyLight_SetRangeNear(obj, farg0);
         HyLight_SetRangeFar(obj, farg1);
@@ -814,7 +814,7 @@ void *GnkDebugLight_vtbl[20] = {
     &IzTask_Phase1Post, &GnkDebugLight_Phase2Pre, &IzTask_Phase2Post, &GnkDebugLight_Phase3Pre,
     &GnkDebugMenu_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &GnkDebugMenuBase_Kill, &GnkDebugMenu_Input, &GnkDebugMenuBase_GetValue,
-    &GnkDebugMenuBase_SetValue, &fn_80063C24, &fn_80063A90, 0
+    &GnkDebugMenuBase_SetValue, &GnkDebugMenuBase_Slot44, &GnkDebugMenu_OnActivate, 0
 };
 
 /* .rodata 0x803B8170-0x803B8218 */

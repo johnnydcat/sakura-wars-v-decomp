@@ -1,26 +1,26 @@
 /* Functions from 0x80213264 to 0x80214310, found by decomp-toolkit. */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80213264: first parameter of AdvSuspend_ctor, fn_80213328 */
+/* S80213264: first parameter of AdvSuspend_ctor, AdvSuspend_Init */
 #define S80213264_MEMBERS \
     u8 p0[0x10]; \
     void *f10; \
     u8 p14[0x8C]; \
     s32 fA0;
 typedef struct S80213264 { S80213264_MEMBERS } S80213264;
-/* S802132BC: first parameter of AdvSuspend_dtor, fn_80213334 */
+/* S802132BC: first parameter of AdvSuspend_dtor, AdvSuspend_Release */
 #define S802132BC_MEMBERS \
     u8 p0[0x10]; \
     void *f10; \
     u8 p14[0x8C]; \
     void *fA0;
 typedef struct S802132BC { S802132BC_MEMBERS } S802132BC;
-/* S80213CA4: first parameter of fn_80213CA4, fn_80213EF4 (merged) */
-#define T_fn_80213CA4_data_MEMBERS \
+/* S80213CA4: first parameter of AdvSuspend_SaveGame, AdvSuspend_SaveSystem (merged) */
+#define T_AdvSuspend_SaveGame_data_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u32 f8;
-typedef struct T_fn_80213CA4_data { T_fn_80213CA4_data_MEMBERS } T_fn_80213CA4_data;
+typedef struct T_AdvSuspend_SaveGame_data { T_AdvSuspend_SaveGame_data_MEMBERS } T_AdvSuspend_SaveGame_data;
 /* S80213CA4: a save file block: header (magic, size, swapped header size...), then the data section */
 #define S80213CA4_MEMBERS \
     u32 f0; \
@@ -28,7 +28,7 @@ typedef struct T_fn_80213CA4_data { T_fn_80213CA4_data_MEMBERS } T_fn_80213CA4_d
     u32 f8; \
     u16 fC; \
     u16 fE; \
-    T_fn_80213CA4_data f10;
+    T_AdvSuspend_SaveGame_data f10;
 typedef struct S80213CA4 { S80213CA4_MEMBERS } S80213CA4;
 /* Obj8040B4BC: vtable lbl_8040B4BC (auto/text_80213264.c) */
 #define Obj8040B4BC_MEMBERS \
@@ -51,11 +51,11 @@ typedef struct Obj8040B4BC { Obj8040B4BC_MEMBERS } Obj8040B4BC;
 typedef struct Obj8040B4C8 { Obj8040B4C8_MEMBERS } Obj8040B4C8;
 #include "cls/IzHslElement.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_802133E0_chunk T_fn_802133E0_chunk;
-typedef struct T_fn_802133E0_buffer T_fn_802133E0_buffer;
-typedef struct T_fn_802137F0_owner T_fn_802137F0_owner;
-typedef struct T_fn_802137F0_sys T_fn_802137F0_sys;
-#define T_fn_802133E0_chunk_MEMBERS \
+typedef struct T_AdvSuspend_State2_chunk T_AdvSuspend_State2_chunk;
+typedef struct T_AdvSuspend_State2_buffer T_AdvSuspend_State2_buffer;
+typedef struct T_AdvSuspend_State3_owner T_AdvSuspend_State3_owner;
+typedef struct T_AdvSuspend_State3_sys T_AdvSuspend_State3_sys;
+#define T_AdvSuspend_State2_chunk_MEMBERS \
     u32 f0; \
     u8 f4; \
     u8 f5; \
@@ -64,21 +64,21 @@ typedef struct T_fn_802137F0_sys T_fn_802137F0_sys;
     u32 f8; \
     u32 fC; \
     u8 f10[0x4]; /* the chunk's records */
-struct T_fn_802133E0_chunk { T_fn_802133E0_chunk_MEMBERS };
-#define T_fn_802133E0_buffer_MEMBERS \
+struct T_AdvSuspend_State2_chunk { T_AdvSuspend_State2_chunk_MEMBERS };
+#define T_AdvSuspend_State2_buffer_MEMBERS \
     void *f0; \
     s32 f4; \
     u8 p8[0x10C];
-struct T_fn_802133E0_buffer { T_fn_802133E0_buffer_MEMBERS };
-#define T_fn_802137F0_owner_MEMBERS \
+struct T_AdvSuspend_State2_buffer { T_AdvSuspend_State2_buffer_MEMBERS };
+#define T_AdvSuspend_State3_owner_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     s32 f8; \
     u8 pC[0x7C]; \
     u32 f88; \
     u32 f8C;
-struct T_fn_802137F0_owner { T_fn_802137F0_owner_MEMBERS };
-typedef struct T_fn_802137F0_sys { u8 p0[0xBC]; union { struct T_fn_802137F0_owner *fBC; void *fBC_1; }; } T_fn_802137F0_sys;
+struct T_AdvSuspend_State3_owner { T_AdvSuspend_State3_owner_MEMBERS };
+typedef struct T_AdvSuspend_State3_sys { u8 p0[0xBC]; union { struct T_AdvSuspend_State3_owner *fBC; void *fBC_1; }; } T_AdvSuspend_State3_sys;
 /* pointee structs (pointer analysis, s58) */
 /* a pointer to member function as its three words {this offset, vtable slot (-1: not virtual), function} */
 typedef struct S3 {
@@ -87,9 +87,9 @@ typedef struct S3 {
     u32 c;
 } S3;
 typedef struct PtmfConst80213264 { S3 fn; u32 pad; } PtmfConst80213264;
-/* one command of the table: id, name, handler (filled in by the static initialiser fn_80214264) */
+/* one command of the table: id, name, handler (filled in by the static initialiser AdvSuspend_SInit) */
 typedef struct CmdEntry80213264 { u32 id; const char *name; S3 fn; } CmdEntry80213264;
-extern CmdEntry80213264 lbl_8040B3C0[5];
+extern CmdEntry80213264 AdvSuspend_CommandTable[5];
 extern void *AdvSuspend_vtbl[];
 extern S3 lbl_8040B4A4;
 extern S3 lbl_8040B4B0;
@@ -110,7 +110,7 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-CmdEntry80213264 lbl_8040B3C0[5] = {
+CmdEntry80213264 AdvSuspend_CommandTable[5] = {
     { 0x00000001, "start" },
     { 0x00000002, "stop" },
     { 0x100B1000, "memsave" },
@@ -118,7 +118,7 @@ CmdEntry80213264 lbl_8040B3C0[5] = {
     { 0x00000000, "" }
 };
 #pragma cplusplus on
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 struct VSaveManager { u8 pad[0x10]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(void *, const char *); };
 extern "C" static inline void SaveManagerPath(VSaveManager *self, void *path, const char *name) { self->v12(path,name); }
 
@@ -149,24 +149,24 @@ __declspec(section ".rodata") Str803C96B0 lbl_803C96B0 = {
 
 void *AdvSuspend_ctor(S80213264 *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
-    void fn_80213328(S80213264 *);
+    void AdvSuspend_Init(S80213264 *);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
     MrsUnit_ctor(arg0, arg1, 0x100B);
     arg0->f10 = ((M2C_UNK *)AdvSuspend_vtbl);
-    fn_80213328(arg0);
-    MrsUnit_AddCommandTable(arg0, lbl_8040B3C0);
+    AdvSuspend_Init(arg0);
+    MrsUnit_AddCommandTable(arg0, AdvSuspend_CommandTable);
     return arg0;
 }
 
 void *AdvSuspend_dtor(S802132BC *arg0, s32 arg1) {
     M2C_UNK MrsUnit_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void fn_80213334(S802132BC *, void *);
+    void AdvSuspend_Release(S802132BC *, void *);
 
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)AdvSuspend_vtbl);
-        fn_80213334(arg0, ((M2C_UNK *)AdvSuspend_vtbl));
+        AdvSuspend_Release(arg0, ((M2C_UNK *)AdvSuspend_vtbl));
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -175,12 +175,12 @@ void *AdvSuspend_dtor(S802132BC *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80213328(S80213264 *arg0) {
+void AdvSuspend_Init(S80213264 *arg0) {
     arg0->fA0 = 0;
 }
 
 #pragma cplusplus on
-extern "C" void fn_80213334(S802132BC *arg0, void *) {
+extern "C" void AdvSuspend_Release(S802132BC *arg0, void *) {
     Obj803DFE00V *child;
 
     child = (Obj803DFE00V *)arg0->fA0;
@@ -212,49 +212,49 @@ void AdvSuspend_State1(void *arg0) {
 }
 
 void AdvSuspend_State2(Obj8040B4BC *arg0) {
-void fn_800179FC(void*,char*,...);void MrsUnit_SetResult(void*,s32*);
-void *fn_8008F528(s32);s32 fn_8008F504(s32);u8 fn_80010730(void);
-s32 ScrFlag_Get(void);s32 fn_800A3420(s32,void*,s32);
-s32 ScrSystem_Get(void);s32 fn_800A41FC(s32,void*,s32);s32 fn_800A42D4(s32);
-s32 MrsGetUnit(s32);s32 fn_80071328(s32,void*);s32 AdvCameraPicture_SaveFilm(s32,void*,s32,s32);
+void GnkTagErrorf(void*,char*,...);void MrsUnit_SetResult(void*,s32*);
+void *MrsMemory_GetAreaAddr(s32);s32 MrsMemory_GetAreaSize(s32);u8 fn_80010730(void);
+s32 ScrFlag_Get(void);s32 ScrFlag_SaveSuspend(s32,void*,s32);
+s32 ScrSystem_Get(void);s32 ScrSystem_BeginSave(s32,void*,s32);s32 ScrSystem_EndSave(s32);
+s32 MrsGetUnit(s32);s32 MrsMesLog_SaveBinary(s32,void*);s32 AdvCameraPicture_SaveFilm(s32,void*,s32,s32);
 void IzHslElement_ctorRoot(void*);void *MrsUnitManager_Get(void);void IzHslWriter_Build(void*,void*,s32,s32);
 void GnkDeleteArray(void*);void IzHslElement_dtor(void*,s32);void *IzMemCopy(void*,const void*,u32);
-s32 fn_800D9760(void);void *fn_800D9724(void);
-extern Str803C96B0 lbl_803C96B0;extern u8 lbl_803E7A88[];
-T_fn_802133E0_buffer buffer;IzHslElement path;s32 error,invalid,success;
-T_fn_802133E0_chunk *chunk; S80213CA4 *data; s32 result,position,capacity,manager; s32 used,limit; s32 used2,limit2; s32 bytes; S80213CA4 *copy;void *dest;
+s32 SysSuspendWork_GetAdvWorkSize(void);void *SysSuspendWork_GetAdvWork(void);
+extern Str803C96B0 lbl_803C96B0;extern u8 MrsDebugGammaRoot_vtbl[];
+T_AdvSuspend_State2_buffer buffer;IzHslElement path;s32 error,invalid,success;
+T_AdvSuspend_State2_chunk *chunk; S80213CA4 *data; s32 result,position,capacity,manager; s32 used,limit; s32 used2,limit2; s32 bytes; S80213CA4 *copy;void *dest;
 switch(arg0->f58) {
 case -1:
 fail:
 arg0->f58=1;
-fn_800179FC(arg0,lbl_803C96B0.s0);
+GnkTagErrorf(arg0,lbl_803C96B0.s0);
 arg0->f9C=-1;error=-1;MrsUnit_SetResult(arg0,&error);return;
 case 0:
-arg0->f94=(S80213CA4 *)(fn_8008F528(3));
-capacity=fn_8008F504(3);data=arg0->f94;
+arg0->f94=(S80213CA4 *)(MrsMemory_GetAreaAddr(3));
+capacity=MrsMemory_GetAreaSize(3);data=arg0->f94;
 arg0->f98=capacity;arg0->f9C=0;
 if(!((u8 *)data) || (u32)capacity<=0x20) {invalid=-1;MrsUnit_SetResult(arg0,&invalid);return;}
 data->f0=0x41535650;data->f4=0;data->f8=0x10000000;
 data->fE=0;data->fC=0;
 arg0->f9C=0x10;
-chunk=(T_fn_802133E0_chunk *)(((u8 *)data)+swapSaveWord(data->f8));
+chunk=(T_AdvSuspend_State2_chunk *)(((u8 *)data)+swapSaveWord(data->f8));
 chunk->f0=0;
 chunk->f4=fn_80010730();chunk->f5=0;chunk->f6=0;chunk->f7=0;
 chunk->f8=0;chunk->fC=0;
 position=arg0->f9C+0x10;arg0->f9C=position;
-result=fn_800A3420(ScrFlag_Get(),((u8 *)arg0->f94)+position,arg0->f98-position);
+result=ScrFlag_SaveSuspend(ScrFlag_Get(),((u8 *)arg0->f94)+position,arg0->f98-position);
 used=arg0->f9C+result;limit=arg0->f98;
 arg0->f9C=used;
 if(used>limit || result<=0)goto fail;
-if(!fn_800A41FC(ScrSystem_Get(),((u8 *)arg0->f94)+used,limit-used))goto fail;
+if(!ScrSystem_BeginSave(ScrSystem_Get(),((u8 *)arg0->f94)+used,limit-used))goto fail;
 arg0->f58++;return;
 case 1:
-result=fn_800A42D4(ScrSystem_Get());
+result=ScrSystem_EndSave(ScrSystem_Get());
 position=arg0->f9C+result;arg0->f9C=position;
 if(position>arg0->f98||result<=0)goto fail;
 arg0->f58++;return;
 case 2:
-result=fn_80071328(MrsGetUnit(0x114),((u8 *)arg0->f94)+arg0->f9C);
+result=MrsMesLog_SaveBinary(MrsGetUnit(0x114),((u8 *)arg0->f94)+arg0->f9C);
 position=arg0->f9C+result;arg0->f9C=position;
 if(position>arg0->f98||result<=0)goto fail;
 manager=MrsGetUnit(0x100d);
@@ -267,7 +267,7 @@ position=arg0->f9C+result;arg0->f9C=position;
 if(position>arg0->f98||result<=0)goto fail;
 arg0->f58++;return;
 case 3:
-IzHslElement_ctorRoot(&path);path.f0=lbl_803E7A88;
+IzHslElement_ctorRoot(&path);path.f0=MrsDebugGammaRoot_vtbl;
 SaveManagerPath(MrsUnitManager_Get(),&path,lbl_803C96B0.s14);
 IzHslWriter_Build(&buffer,&path,0,0x40000);
 copy=(S80213CA4 *)(((u8 *)arg0->f94)+arg0->f9C);
@@ -281,64 +281,64 @@ if((arg0->f9C+=0x10)>arg0->f98)goto fail;
 copy->f0=0x454f4643;copy->f4=0;copy->f8=0x10000000;
 copy->fE=0;copy->fC=0;
 arg0->f94->f4=swapSaveWord(arg0->f9C-0x10);
-capacity=fn_800D9760();dest=fn_800D9724();
+capacity=SysSuspendWork_GetAdvWorkSize();dest=SysSuspendWork_GetAdvWork();
 if(!dest || capacity<arg0->f9C)goto fail;
 IzMemCopy(dest,(void *)arg0->f94,arg0->f9C);
 success=0;MrsUnit_SetResult(arg0,&success);return;
 }
 }
 
-typedef struct V_fn_802137F0_fn_80095D1C_0x100d {
+typedef struct V_AdvSuspend_State3_MrsGetUnit_0x100d {
     u8 p0[0x4];
     u32 f4;
-} V_fn_802137F0_fn_80095D1C_0x100d;
+} V_AdvSuspend_State3_MrsGetUnit_0x100d;
 #pragma cplusplus on
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_lifetimes off
 extern "C" void AdvSuspend_State3(Obj8040B4C8 *arg0) {
-void *fn_800D9724(void);s32 fn_800D9760(void);void *GnkTask_New(s32);
-s32 fn_8000FD20(void);void *fn_800C015C(void*,void*,s32,s32);
-void fn_800C01F0(void*,u32,f32,f32,f32);void GnuWipe_SetVisible(void*,s32);void GnuWipe_Start(void*);s32 GnuWipe_IsBusy(void*);void GnuWipe_StartOut(void*);
-void GnkFileChangeDisk(u8);s32 MrsGetUnit(s32);u8 *fn_800A8C9C(u8*,s32,s32);u8 *fn_800A8D38(u8*,s32,s32,s32);
-void MrsMesLog_LoadBinary(s32,void*);s32 fn_801D3478(s32,u8*,s32);
-s32 ScrFlag_Get(void);s32 fn_800A3438(s32,void*);s32 ScrSystem_Get(void);s32 ScrSystem_Resume(s32,void*);
+void *SysSuspendWork_GetAdvWork(void);s32 SysSuspendWork_GetAdvWorkSize(void);void *GnkTask_New(s32);
+s32 GnkEnvGetLastIndex(void);void *GnuWipeColorFade_ctor(void*,void*,s32,s32);
+void GnuWipeColorFade_SetParam(void*,u32,f32,f32,f32);void GnuWipe_SetVisible(void*,s32);void GnuWipe_Start(void*);s32 GnuWipe_IsBusy(void*);void GnuWipe_StartOut(void*);
+void GnkFileChangeDisk(u8);s32 MrsGetUnit(s32);u8 *GnuChunk_Find(u8*,s32,s32);u8 *GnuChunk_FindNth(u8*,s32,s32,s32);
+void MrsMesLog_LoadBinary(s32,void*);s32 AdvCameraPicture_LoadFilm(s32,u8*,s32);
+s32 ScrFlag_Get(void);s32 ScrFlag_LoadSuspend(s32,void*);s32 ScrSystem_Get(void);s32 ScrSystem_Resume(s32,void*);
 void IzHslNode_Init(SaveWord137F0*);void IzHsl_GetRoot(SaveWord137F0*,void*);
 u64 IzHslNode_GetChildNamed(SaveWord137F0*,char*,s32);void *MrsUnitManager_Get(void);
 void MrsUnit_PostCommandWait1(void*,void*,s32,void*);void MrsUnit_PostCommandWait0(void*,void*,u32);void MrsUnit_SetResult(void*,s32*);
 void IzFree(void*,s32);s32 strlen(const char*);void *IzStringRep_Create(void**,char*,s32,s32);
 extern Str803C96B0 lbl_803C96B0;
 SaveWord137F0 word,temp,copy,assigned; s32 success,error;void *param;
-void *p;u8 *chunk; s32 manager;u8 *other;T_fn_802137F0_owner *owner; s32 len;
+void *p;u8 *chunk; s32 manager;u8 *other;T_AdvSuspend_State3_owner *owner; s32 len;
 switch(arg0->f58){
 case 0:
-arg0->f94=(S80213CA4 *)(fn_800D9724());arg0->f98=fn_800D9760();arg0->f9C=0;
-p=GnkTask_New(0x94);if(p)p=fn_800C015C(p,arg0,fn_8000FD20(),0xfffe);
-arg0->fA0=p;fn_800C01F0(p,0xff000000,0.0f,0.0f,30.0f);
+arg0->f94=(S80213CA4 *)(SysSuspendWork_GetAdvWork());arg0->f98=SysSuspendWork_GetAdvWorkSize();arg0->f9C=0;
+p=GnkTask_New(0x94);if(p)p=GnuWipeColorFade_ctor(p,arg0,GnkEnvGetLastIndex(),0xfffe);
+arg0->fA0=p;GnuWipeColorFade_SetParam(p,0xff000000,0.0f,0.0f,30.0f);
 GnuWipe_SetVisible(arg0->fA0,1);GnuWipe_Start(arg0->fA0);arg0->f58++;
 case 1:
 if(GnuWipe_IsBusy(arg0->fA0))break;
-{S80213CA4 *data=arg0->f94;T_fn_802133E0_chunk *base=(T_fn_802133E0_chunk *)(swapSaveWord(data->f8)+(u8 *)data);
+{S80213CA4 *data=arg0->f94;T_AdvSuspend_State2_chunk *base=(T_AdvSuspend_State2_chunk *)(swapSaveWord(data->f8)+(u8 *)data);
 chunk=base->f10;
-GnkFileChangeDisk(base->f4);}manager=MrsGetUnit(0x114);MrsMesLog_LoadBinary(manager,fn_800A8C9C(chunk,0x4d4c4f47,0));
+GnkFileChangeDisk(base->f4);}manager=MrsGetUnit(0x114);MrsMesLog_LoadBinary(manager,GnuChunk_Find(chunk,0x4d4c4f47,0));
 other=(u8*)MrsGetUnit(0x100d);
-fn_801D3478((s32)other,fn_800A8D38(chunk,0x41504943,0,0),2);
-fn_801D3478((s32)other,fn_800A8D38(chunk,0x41504943,1,0),0);arg0->f58++;break;
+AdvCameraPicture_LoadFilm((s32)other,GnuChunk_FindNth(chunk,0x41504943,0,0),2);
+AdvCameraPicture_LoadFilm((s32)other,GnuChunk_FindNth(chunk,0x41504943,1,0),0);arg0->f58++;break;
 case 2:
-if(((V_fn_802137F0_fn_80095D1C_0x100d *)(MrsGetUnit(0x100d)))->f4&0x80000000)break;
+if(((V_AdvSuspend_State3_MrsGetUnit_0x100d *)(MrsGetUnit(0x100d)))->f4&0x80000000)break;
 {S80213CA4 *data=arg0->f94;
-p=fn_800A8C9C(((T_fn_802133E0_chunk *)(swapSaveWord(data->f8)+(u8 *)data))->f10,0x53504552,0);}
-if(!fn_800A3438(ScrFlag_Get(),p))goto failed;
+p=GnuChunk_Find(((T_AdvSuspend_State2_chunk *)(swapSaveWord(data->f8)+(u8 *)data))->f10,0x53504552,0);}
+if(!ScrFlag_LoadSuspend(ScrFlag_Get(),p))goto failed;
 {S80213CA4 *data=arg0->f94;
-chunk=((T_fn_802133E0_chunk *)(swapSaveWord(data->f8)+(u8 *)data))->f10;}
-IzHslNode_Init(&word);IzHsl_GetRoot(&word,fn_800A8C9C(chunk,0x4748534c,0));
+chunk=((T_AdvSuspend_State2_chunk *)(swapSaveWord(data->f8)+(u8 *)data))->f10;}
+IzHslNode_Init(&word);IzHsl_GetRoot(&word,GnuChunk_Find(chunk,0x4748534c,0));
 temp.value=IzHslNode_GetChildNamed(&word,lbl_803C96B0.s14,0);word=temp;copy=word;
-owner=(T_fn_802137F0_owner *)(MrsUnitManager_Get());owner->f88=copy.words.hi;owner->f8C=copy.words.lo;
+owner=(T_AdvSuspend_State3_owner *)(MrsUnitManager_Get());owner->f88=copy.words.hi;owner->f8C=copy.words.lo;
 assigned=copy;param=&owner->f88;MrsUnit_PostCommandWait1(arg0,owner,3,&param);arg0->f58++;break;
 case 3:
 {S80213CA4 *data=arg0->f94;
-chunk=((T_fn_802133E0_chunk *)(swapSaveWord(data->f8)+(u8 *)data))->f10;}
-owner=(T_fn_802137F0_owner *)ScrSystem_Get();owner->f4|=0x8000;
-p=fn_800A8C9C(chunk,0x53535645,0);if(!ScrSystem_Resume(ScrSystem_Get(),p))goto recover;
+chunk=((T_AdvSuspend_State2_chunk *)(swapSaveWord(data->f8)+(u8 *)data))->f10;}
+owner=(T_AdvSuspend_State3_owner *)ScrSystem_Get();owner->f4|=0x8000;
+p=GnuChunk_Find(chunk,0x53535645,0);if(!ScrSystem_Resume(ScrSystem_Get(),p))goto recover;
 GnuWipe_StartOut(arg0->fA0);arg0->f58++;break;
 case 4:
 if(GnuWipe_IsBusy(arg0->fA0))break;
@@ -354,7 +354,7 @@ arg0->f58=10;
 {void *child=arg0->fA0;if(child){
 ((Obj803DFE00V*)child)->m800074F8();
 arg0->fA0=0;}}
-{T_fn_802137F0_sys *sys =(T_fn_802137F0_sys *)MrsGetUnit(0x1000);void *name;p=lbl_803C96B0.s1C;
+{T_AdvSuspend_State3_sys *sys =(T_AdvSuspend_State3_sys *)MrsGetUnit(0x1000);void *name;p=lbl_803C96B0.s1C;
 owner=sys->fBC;if(owner&&--owner->f8==0)IzFree(owner,0);
 if(p&&*(char*)p){len=strlen((char*)p);
 if(!p||len<=0)name=0;else name=IzStringRep_Create((void**)(&sys->fBC),(char*)p,len,0);
@@ -376,22 +376,22 @@ PtmfConst80213264 lbl_8040B4C8 = { { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_Sta
 #pragma cplusplus off
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-s32 fn_80213CA4(S80213CA4 *arg0, s32 arg1) {
+s32 AdvSuspend_SaveGame(S80213CA4 *arg0, s32 arg1) {
 s32 ScrFlag_Get();
-s32 fn_800A3494(s32,void*,s32);
+s32 ScrFlag_SaveGame(s32,void*,s32);
 s32 MrsGetUnit(s32);
 s32 AdvCameraPicture_SaveFilm(s32,void*,s32,s32);
 M2C_UNK GnkErrorf(char*,...);
 extern Str803C96B0 lbl_803C96B0;
 s32 total=0;
-T_fn_80213CA4_data *data =&arg0->f10;
+T_AdvSuspend_SaveGame_data *data =&arg0->f10;
 s32 result;
 s32 manager;
 arg0->f0=0x41535647;
 arg0->f8=0x10000000;
 arg0->fE=0;
 arg0->fC=0;
-result=fn_800A3494(ScrFlag_Get(),data,arg1-0x10);
+result=ScrFlag_SaveGame(ScrFlag_Get(),data,arg1-0x10);
 if(result<0) { GnkErrorf(lbl_803C96B0.s69); return -1; }
 total=result+0x10;
 manager=MrsGetUnit(0x100d);
@@ -402,12 +402,12 @@ arg0->f4=swapSaveWord(total-swapSaveWord(arg0->f8));
 return total;
 }
 #pragma global_optimizer reset
-s32 fn_80213DF0(const S80213CA4 *arg0) {
+s32 AdvSuspend_LoadGame(const S80213CA4 *arg0) {
     s32 MrsGetUnit(s32);
-    s32 fn_800A34AC(s32, const T_fn_80213CA4_data *);
+    s32 ScrFlag_LoadGame(s32, const T_AdvSuspend_SaveGame_data *);
     s32 ScrFlag_Get();
-    s32 fn_801D3478(s32, u8 *, s32);
-    const T_fn_80213CA4_data *data;
+    s32 AdvCameraPicture_LoadFilm(s32, u8 *, s32);
+    const T_AdvSuspend_SaveGame_data *data;
     u32 a;
     u32 b;
     s32 h;
@@ -416,46 +416,46 @@ s32 fn_80213DF0(const S80213CA4 *arg0) {
         return 0;
     }
     data = &arg0->f10;
-    if (fn_800A34AC(ScrFlag_Get(), data) == 0) {
+    if (ScrFlag_LoadGame(ScrFlag_Get(), data) == 0) {
         return 0;
     }
     h = MrsGetUnit(0x100D);
     a = data->f4;
     b = data->f8;
-    return fn_801D3478(h, (u8 *)((((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24)) + (u32)data + (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24))), 2) != 0;
+    return AdvCameraPicture_LoadFilm(h, (u8 *)((((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24)) + (u32)data + (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24))), 2) != 0;
 }
 
-s32 fn_80213EA0(void) {
+s32 AdvSuspend_CalcGameSize(void) {
     s32 MrsGetUnit(s32);
-    s32 fn_800A3484();
+    s32 ScrFlag_GetGameSaveSize();
     s32 ScrFlag_Get();
-    s32 fn_801D3580(s32, s32);
+    s32 AdvCameraPicture_CalcFilmSize(s32, s32);
     s32 temp_r30;
     s32 temp_r31;
 
     temp_r30 = MrsGetUnit(0x100D);
     ScrFlag_Get();
-    temp_r31 = (0, fn_800A3484() + 0x10);
-    return temp_r31 + fn_801D3580(temp_r30, 2);
+    temp_r31 = (0, ScrFlag_GetGameSaveSize() + 0x10);
+    return temp_r31 + AdvCameraPicture_CalcFilmSize(temp_r30, 2);
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-s32 fn_80213EF4(S80213CA4 *arg0, s32 arg1) {
+s32 AdvSuspend_SaveSystem(S80213CA4 *arg0, s32 arg1) {
 s32 ScrFlag_Get();
-s32 fn_800A3458(s32,void*,s32);
+s32 ScrFlag_SaveSystem(s32,void*,s32);
 s32 MrsGetUnit(s32);
 s32 AdvCameraPicture_SaveFilm(s32,void*,s32,s32);
 M2C_UNK GnkErrorf(char*,...);
 extern Str803C96B0 lbl_803C96B0;
 s32 total=0;
-T_fn_80213CA4_data *data =&arg0->f10;
+T_AdvSuspend_SaveGame_data *data =&arg0->f10;
 s32 result;
 s32 manager;
 arg0->f0=0x41535653;
 arg0->f8=0x10000000;
 arg0->fE=0;
 arg0->fC=0;
-result=fn_800A3458(ScrFlag_Get(),data,arg1-0x10);
+result=ScrFlag_SaveSystem(ScrFlag_Get(),data,arg1-0x10);
 if(result<0) { GnkErrorf(lbl_803C96B0.s69); return -1; }
 total=result+0x10;
 manager=MrsGetUnit(0x100d);
@@ -466,12 +466,12 @@ arg0->f4=swapSaveWord(total-swapSaveWord(arg0->f8));
 return total;
 }
 #pragma global_optimizer reset
-s32 fn_80214040(const S80213CA4 *arg0) {
+s32 AdvSuspend_LoadSystem(const S80213CA4 *arg0) {
     s32 MrsGetUnit(s32);
-    s32 fn_800A3470(s32, const T_fn_80213CA4_data *);
+    s32 ScrFlag_LoadSystem(s32, const T_AdvSuspend_SaveGame_data *);
     s32 ScrFlag_Get();
-    s32 fn_801D3478(s32, u8 *, s32);
-    const T_fn_80213CA4_data *data;
+    s32 AdvCameraPicture_LoadFilm(s32, u8 *, s32);
+    const T_AdvSuspend_SaveGame_data *data;
     u32 a;
     u32 b;
     s32 h;
@@ -480,52 +480,52 @@ s32 fn_80214040(const S80213CA4 *arg0) {
         return 0;
     }
     data = &arg0->f10;
-    if (fn_800A3470(ScrFlag_Get(), data) == 0) {
+    if (ScrFlag_LoadSystem(ScrFlag_Get(), data) == 0) {
         return 0;
     }
     h = MrsGetUnit(0x100D);
     a = data->f4;
     b = data->f8;
-    return fn_801D3478(h, (u8 *)((((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24)) + (u32)data + (((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24))), 1) != 0;
+    return AdvCameraPicture_LoadFilm(h, (u8 *)((((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24)) + (u32)data + (((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24))), 1) != 0;
 }
 
-s32 fn_802140F0(void)
+s32 AdvSuspend_CalcSystemSize(void)
 {
   s32 MrsGetUnit(s32);
-  s32 fn_800A3448();
+  s32 ScrFlag_GetSystemSaveSize();
   s32 ScrFlag_Get();
-  s32 fn_801D3580(s32, s32);
+  s32 AdvCameraPicture_CalcFilmSize(s32, s32);
   s32 temp_r30;
   s32 temp_r31;
   temp_r30 = MrsGetUnit(0x100D);
   ScrFlag_Get();
-  temp_r31 = (0, fn_800A3448() + 0x10);
-  return temp_r31 + fn_801D3580(temp_r30, 1);
+  temp_r31 = (0, ScrFlag_GetSystemSaveSize() + 0x10);
+  return temp_r31 + AdvCameraPicture_CalcFilmSize(temp_r30, 1);
 }
 
-s32 fn_80214144(const S80213CA4 *arg0) {
-    s32 fn_800A34C0(s32, const void *);
+s32 AdvSuspend_CheckGame(const S80213CA4 *arg0) {
+    s32 ScrFlag_CheckSaveData(s32, const void *);
     s32 ScrFlag_Get();
 
     if (arg0->f0 != 'ASVG') {
         return 0;
     }
-    return fn_800A34C0(ScrFlag_Get(), &arg0->f10) != 0;
+    return ScrFlag_CheckSaveData(ScrFlag_Get(), &arg0->f10) != 0;
 }
 
-s32 fn_8021419C(const S80213CA4 *arg0) {
-    s32 fn_800A34C0(s32, const void *);
+s32 AdvSuspend_CheckSystem(const S80213CA4 *arg0) {
+    s32 ScrFlag_CheckSaveData(s32, const void *);
     s32 ScrFlag_Get();
 
     if (arg0->f0 != 'ASVS') {
         return 0;
     }
-    return fn_800A34C0(ScrFlag_Get(), &arg0->f10) != 0;
+    return ScrFlag_CheckSaveData(ScrFlag_Get(), &arg0->f10) != 0;
 }
 s32 fn_802141F4(const S80213CA4 *arg0) {
-    u8 *fn_800A8C9C(u8 *, s32, s32);
+    u8 *GnuChunk_Find(u8 *, s32, s32);
     s32 ScrFlag_Get();
-    s32 fn_800A34C0(s32, const void *);
+    s32 ScrFlag_CheckSaveData(s32, const void *);
     u32 size;
     u32 lo;
     u32 hi;
@@ -534,15 +534,15 @@ s32 fn_802141F4(const S80213CA4 *arg0) {
     size = arg0->f8;
     lo = (size >> 24) | ((size >> 8) & 0xFF00);
     hi = (size << 24) | ((size << 8) & 0xFF0000);
-    temp_r31 = fn_800A8C9C(((T_fn_802133E0_chunk *)((u8 *)arg0 + (lo | hi)))->f10, 0x53504552, 0);
-    return fn_800A34C0(ScrFlag_Get(), temp_r31) != 0;
+    temp_r31 = GnuChunk_Find(((T_AdvSuspend_State2_chunk *)((u8 *)arg0 + (lo | hi)))->f10, 0x53504552, 0);
+    return ScrFlag_CheckSaveData(ScrFlag_Get(), temp_r31) != 0;
 }
 
 /* ---- the file's static initialiser (was auto/text_80214264.c) ---- */
 
-void fn_80214264(void) {
+void AdvSuspend_SInit(void) {
     extern const S3 lbl_803C9750;
-    CmdEntry80213264 *d = lbl_8040B3C0;
+    CmdEntry80213264 *d = AdvSuspend_CommandTable;
     d[0].fn.a = 0;
     d[0].fn = lbl_8040B4A4;
     d[1].fn = lbl_8040B4B0;
@@ -552,4 +552,4 @@ void fn_80214264(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3198)(void) = (void (*)(void))fn_80214264;
+__declspec(section ".ctors") static void (*const lbl_803B3198)(void) = (void (*)(void))AdvSuspend_SInit;

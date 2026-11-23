@@ -56,7 +56,7 @@ extern u8 lbl_803E2BE0[0x24C0];
 
 s32 GnkNew(s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 extern const char lbl_803B77F0[];
 
@@ -169,10 +169,10 @@ void WdcError_Check(S800195F0 *arg0);
 
 void WdcError_Check(S800195F0 *arg0) {
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 void WdcError_Draw(S800195F0 *);
 s32 DVDGetDriveStatus(void);
-s32 fn_800BDBBC(void);
+s32 GnuVibIsPlaying(void);
 void fn_800BDBA0(s32);
 void GXSetCopyClear(void *, u32);
 void OSReport(const char *, ...);
@@ -195,10 +195,10 @@ GXSetCopyClear(&packed,0xFFFFFF);
 if(GnkMsIsBGMPaused(0)) arg0->f34=1;
 else { GnkMsPauseBGM(0); arg0->f34=0; }
 GnkMsPauseVoice(0,1); GnkMsPauseVoice(1,1); GnkMsPauseAllSounds(1);
-if(fn_800BDBBC()) { arg0->f38=1; fn_800BDBA0(1); }
+if(GnuVibIsPlaying()) { arg0->f38=1; fn_800BDBA0(1); }
 arg0->f10=1; arg0->f14=15.0f;
 case 1:
-time=arg0->f14-(f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44;
+time=arg0->f14-(f32)(u32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 arg0->f14=time;
 if(time<0.0f) { arg0->f10=2; arg0->fD=255; }
 else arg0->fD=(s32)(255.9f*(1.0f-time/15.0f));
@@ -207,7 +207,7 @@ case 2:
 if(state!=0 && state!=1) break;
 arg0->f10=3; arg0->f14=15.0f;
 case 3:
-time=arg0->f14-(f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44;
+time=arg0->f14-(f32)(u32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 arg0->f14=time;
 if(time<0.0f) {
 arg0->f4=0; arg0->f10=0; arg0->f14=0.0f; arg0->fD=0;
@@ -410,7 +410,7 @@ s32 WdcIsActive(void) {
     return 0;
 }
 
-s32 fn_8001A008(void) {
+s32 WdcGetError(void) {
     extern S800195F0 *gWdcError;
 
     if (gWdcError != NULL) {

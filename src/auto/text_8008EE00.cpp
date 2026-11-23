@@ -1,6 +1,6 @@
 /* Functions from 0x8008EE00 to 0x8008F6C4, found by decomp-toolkit. */
 #include "common.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 extern char lbl_803EA5F0[];
@@ -12,7 +12,7 @@ extern char lbl_803EA648[];
 extern char lbl_803EA660[];
 extern char lbl_803EA674[];
 extern char lbl_803EA688[];
-extern const char *lbl_803EA6A0[][3];
+extern const char *MrsGrFileNameTable[][3];
 extern char lbl_803EA6D0[];
 extern char lbl_803EA6E8[];
 extern char lbl_803EA6F8[];
@@ -23,7 +23,7 @@ extern char lbl_803EA738[];
 extern char lbl_803EA748[];
 extern char lbl_803EA758[];
 extern char lbl_803EA770[];
-extern char *lbl_803EA780[];
+extern char *MrsPathnameTable[];
 extern char lbl_803EA7A4[];
 extern char lbl_803EA7B8[];
 extern char lbl_803EA7D8[];
@@ -116,7 +116,7 @@ goto invalid;
 small:
 __builtin_va_info(ap);
 index=*(s32*)__va_arg(ap,1);
-IzString_FormatV(&temp,*(const char **)((u8*)lbl_803EA6A0[arg1]+index*4),ap);
+IzString_FormatV(&temp,*(const char **)((u8*)MrsGrFileNameTable[arg1]+index*4),ap);
 goto finish;
 
 type4:
@@ -144,7 +144,7 @@ ref=temp;
 if(ref && --ref->f8==0) IzFree(ref,0);
 }
 
-void fn_8008F074(s32 *arg0,s32 arg1) {
+void MrsGetPathname(s32 *arg0,s32 arg1) {
 void GnkErrorf(void *,...);
 s32 IzStringRep_Create(void *,const char *,s32,s32);
 s32 strlen(const char *);
@@ -168,7 +168,7 @@ else result=IzStringRep_Create(self,str,len,0);
 *self=result;
 return;
 }
-str=lbl_803EA780[arg1];
+str=MrsPathnameTable[arg1];
 flag=str!=0;
 if(flag) flag=*str!=0;
 if(flag) {
@@ -183,16 +183,16 @@ else result=IzStringRep_Create(self,str,len,0);
 void *MrsMemory_ctor(MrsMemory *arg0, s32 arg1) {
     void MrsUnit_ctor(void *, s32, s32);
     void *GnkTask_New(s32);
-    void *fn_800A81E0(void *, void *);
+    void *GnuFileCacheReq_ctor(void *, void *);
     void MrsUnit_AddCommandTable(void *, void *);
 
-    extern MrsMemory *lbl_8056FE08;
+    extern MrsMemory *gMrsMemory;
     void *temp_r3;
 
     MrsUnit_ctor(arg0, arg1, 0x103);
     arg0->f10 = MrsMemory_vtbl;
-    if (lbl_8056FE08 == 0) {
-        lbl_8056FE08 = arg0;
+    if (gMrsMemory == 0) {
+        gMrsMemory = arg0;
     }
     arg0->f94 = 0;
     arg0->fAC = 0;
@@ -208,7 +208,7 @@ void *MrsMemory_ctor(MrsMemory *arg0, s32 arg1) {
     arg0->fC0 = 0;
     temp_r3 = GnkTask_New(0x158);
     if (temp_r3 != NULL) {
-        temp_r3 = fn_800A81E0(temp_r3, arg0);
+        temp_r3 = GnuFileCacheReq_ctor(temp_r3, arg0);
     }
     arg0->fC4 = temp_r3;
     MrsUnit_AddCommandTable(arg0, &MrsMemory_CommandTable);
@@ -219,13 +219,13 @@ void *MrsMemory_ctor(MrsMemory *arg0, s32 arg1) {
 
 void *MrsMemory_dtor(MrsMemory *arg0, s32 arg1) {
 
-    extern MrsMemory *lbl_8056FE08;
+    extern MrsMemory *gMrsMemory;
     Obj803DFE00V *child;
 
     if (arg0 != NULL) {
         arg0->f10 = MrsMemory_vtbl;
-        if ((void *) lbl_8056FE08 == arg0) {
-            lbl_8056FE08 = 0;
+        if ((void *) gMrsMemory == arg0) {
+            gMrsMemory = 0;
         }
         child = ((Obj803DFE00V *)arg0->fC4);
         if (child != NULL) {
@@ -241,24 +241,24 @@ void *MrsMemory_dtor(MrsMemory *arg0, s32 arg1) {
 }
 
 void MrsMemory_PrintArea(Obj803EA928 *arg0) {
-M2C_UNK fn_8001788C(void *, char *, ...);
+M2C_UNK GnkTagPrintf(void *, char *, ...);
 s32 off; char *base; char **names; s32 i; T_fn_8008F31C_q *q; s32 count;
 base=lbl_803EA7D8;i=0;off=0;names=(char**)(base+0x48);
 do {
 q=(T_fn_8008F31C_q *)((char*)arg0+off);count=q->fAC;
-if(count!=0) fn_8001788C(arg0,base+0x88,*names,q->f94,q->f94+count-1,count);
-else fn_8001788C(arg0,base+0xA8,*names);
+if(count!=0) GnkTagPrintf(arg0,base+0x88,*names,q->f94,q->f94+count-1,count);
+else GnkTagPrintf(arg0,base+0xA8,*names);
 i++;names++;off+=4;
 }while(i<6);
 }
 void MrsMemory_setup(Obj803EA928 *arg0) {
     void IzMemCopy(void *, void *, s32);
     void MrsMemory_PrintArea(Obj803EA928 *);
-    M2C_UNK fn_8001788C(void *, char *, ...);
+    M2C_UNK GnkTagPrintf(void *, char *, ...);
     void MrsUnit_SetResult(void *, s32 *);
     void *MrsGetUnit(s32);
     void MrsMesLog_Init(void *, u32, u32);
-    void fn_800A84D0(void *, u32, u32);
+    void GnuFileCacheReq_SetBuffer(void *, u32, u32);
 
     struct S {
         u8 pad[0x38];
@@ -299,12 +299,12 @@ void MrsMemory_setup(Obj803EA928 *arg0) {
         if (oldA[2] != t2 || oldB[2] != (u32)p->in[3]) {
             MrsMesLog_Init(MrsGetUnit(0x114), p->a[2], p->b[2]);
         }
-        fn_800A84D0(p->child, p->a[4], p->b[4]);
+        GnuFileCacheReq_SetBuffer(p->child, p->a[4], p->b[4]);
         arg0->f58 += 1;
     case 1:
         T_lbl_8056FE08 *vT_lbl_8056FE08 = (T_lbl_8056FE08 *)p->child;
         if (!(vT_lbl_8056FE08->f4 & 0x80000000)) {
-            fn_8001788C(arg0, lbl_803EA894);
+            GnkTagPrintf(arg0, lbl_803EA894);
             MrsMemory_PrintArea(arg0);
             zero = 0;
             MrsUnit_SetResult(arg0, &zero);
@@ -313,25 +313,25 @@ void MrsMemory_setup(Obj803EA928 *arg0) {
     }
 }
 
-s32 fn_8008F504(s32 arg0) {
-    extern MrsMemory *lbl_8056FE08;
-    if (lbl_8056FE08 != 0) {
-        return (&lbl_8056FE08->fAC)[arg0];
+s32 MrsMemory_GetAreaSize(s32 arg0) {
+    extern MrsMemory *gMrsMemory;
+    if (gMrsMemory != 0) {
+        return (&gMrsMemory->fAC)[arg0];
     }
     return 0;
 }
 
-s32 fn_8008F528(s32 arg0) {
-    extern MrsMemory *lbl_8056FE08;
-    if (lbl_8056FE08 != 0) {
-        return (&lbl_8056FE08->f94)[arg0];
+s32 MrsMemory_GetAreaAddr(s32 arg0) {
+    extern MrsMemory *gMrsMemory;
+    if (gMrsMemory != 0) {
+        return (&gMrsMemory->f94)[arg0];
     }
     return 0;
 }
 
 s32 MrsMemory_Request(const s32 *arg0) {
 void GnkErrorf(void *, ...);
-extern MrsMemory *lbl_8056FE08;
+extern MrsMemory *gMrsMemory;
 void MrsUnit_PostCommand7(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*,s32*);
 
     s32 sp28;
@@ -348,7 +348,7 @@ void MrsUnit_PostCommand7(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*,s32*);
     s32 a5;
     s32 a6;
     s32 obj;
-if((obj=(s32)lbl_8056FE08)==0){GnkErrorf(lbl_803EA8B0);return 0;}
+if((obj=(s32)gMrsMemory)==0){GnkErrorf(lbl_803EA8B0);return 0;}
 a5=arg0[5];a4=arg0[4];a6=arg0[6];a2=arg0[2];a3=arg0[3];
 rest=arg0[1]-(a2+a3+(a4+a6+a5));
 if(rest<0){GnkErrorf(lbl_803EA8D0);return 0;}
@@ -359,13 +359,13 @@ return 1;
 
 s32 MrsMemory_Check(void) {
     void GnkErrorf(void *, ...);
-    extern MrsMemory *lbl_8056FE08;
+    extern MrsMemory *gMrsMemory;
 
-    if (lbl_8056FE08 == 0) {
+    if (gMrsMemory == 0) {
         GnkErrorf(lbl_803EA8B0);
         return 0;
     }
-    return lbl_8056FE08->f4 & 0x80000000;
+    return gMrsMemory->f4 & 0x80000000;
 }
 
 /* ---- text_8008F680.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
@@ -407,7 +407,7 @@ char lbl_803EA648[22] = "MRS_NBG_DUMMY%01d.GRD";
 char lbl_803EA660[17] = "MRS_NC_DUMMY.GRD";
 char lbl_803EA674[18] = "MRS_KAO_DUMMY.GRD";
 char lbl_803EA688[22] = "MRS_EBG_DUMMY%01d.GRD";
-const char *lbl_803EA6A0[4][3] = {
+const char *MrsGrFileNameTable[4][3] = {
     lbl_803EA5F0, lbl_803EA600, lbl_803EA614, lbl_803EA62C,
     lbl_803EA638, lbl_803EA614, lbl_803EA648, lbl_803EA660,
     lbl_803EA674, lbl_803EA688, lbl_803EA660, lbl_803EA674
@@ -425,7 +425,7 @@ char lbl_803EA738[16] = "def+MARS/SCRIPT";
 char lbl_803EA748[14] = "def+MARS/WIPE";
 char lbl_803EA758[17] = "def+MARS/LIPSYNC";
 char lbl_803EA770[16] = "def+MARS/EFFECT";
-char *lbl_803EA780[9] = {
+char *MrsPathnameTable[9] = {
     lbl_803EA718, lbl_803EA718, lbl_803EA724, lbl_803EA724,
     lbl_803EA718, lbl_803EA738, lbl_803EA748, lbl_803EA758,
     lbl_803EA770
@@ -463,7 +463,7 @@ void *lbl_803EA928[4] = {
     0, (void *)0xFFFFFFFF, &MrsMemory_setup, 0
 };
 
-MrsMemory *lbl_8056FE08 = 0;
+MrsMemory *gMrsMemory = 0;
 
 #pragma explicit_zero_data on
 __declspec(section ".sdata") const char *lbl_8056F3B0 = (const char *)&lbl_803EA6D0;

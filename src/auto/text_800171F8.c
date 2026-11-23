@@ -2,23 +2,23 @@
 #include "common.h"
 #include "cls/HySysParam.h"
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #include "stdarg.h"
 
 
-extern s32 lbl_8056EC78;
-extern s32 lbl_8056FD40;
-extern s32 lbl_8056FD44;
-extern s32 lbl_8056FD48;
+extern s32 gGnkSequenceUnlocked;
+extern s32 gGnkSequenceEndRequest;
+extern s32 gGnkSequenceLockHold;
+extern s32 gGnkSequenceLockCount;
 
 M2C_UNK GnkPrintf(const void *arg0, ...);
 
 M2C_UNK GnkErrorf(void *arg0, ...);
 
-void fn_8000F4B0(s32 arg0);
+void GnkSetupMiyakoMemory(s32 arg0);
 
-s32 fn_8000F540(void *arg0, void *arg1);
+s32 GnkMiyakoSetupParam(void *arg0, void *arg1);
 
 s32 GnkEnvInit(void);
 void GnkEnvRelease(void);
@@ -32,7 +32,7 @@ typedef struct Str803B74D0 {
     /* 0x0CA */ char sCA[0x1E]; /* "[Gnk]Miyako library released." */
 } Str803B74D0;
 s32 GnkMiyakoInit(s32 arg0) {
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
     extern Str803B74D0 lbl_803B74D0;
     
     u64 IzGetTime(void);
@@ -44,8 +44,8 @@ s32 GnkMiyakoInit(s32 arg0) {
     void HyDbgPrint_SetScale(f32, f32);
 
     u8 buf[0x40];
-    T_lbl_8043B210 *p = &lbl_8043B210;
-    fn_8000F4B0(fn_8000F540(buf, p));
+    T_lbl_8043B210 *p = &gGnkSequenceParam;
+    GnkSetupMiyakoMemory(GnkMiyakoSetupParam(buf, p));
     if (HySystem_Init(buf, p->f58)) {
         IzFRandSetSeed(IzGetTime());
         IzRandSetSeed((u32)IzGetTime());
@@ -70,7 +70,7 @@ s32 GnkMiyakoInit(s32 arg0) {
     return 0;
 }
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 void GnkMiyakoRelease(void) {
     M2C_UNK GnkPrintf(const void *, ...);
@@ -92,51 +92,51 @@ void fn_800173B4(void) {
 
 }
 
-void fn_800173B8(void) {
-    lbl_8056FD40 = 0;
-    lbl_8056EC78 = 1;
-    lbl_8056FD44 = 0;
-    lbl_8056FD48 = 0;
+void GnkSequenceLockInit(void) {
+    gGnkSequenceEndRequest = 0;
+    gGnkSequenceUnlocked = 1;
+    gGnkSequenceLockHold = 0;
+    gGnkSequenceLockCount = 0;
 }
 
-void fn_800173D4(void) {
-    extern s32 lbl_8056FD40;
-    extern s32 lbl_8056FD44;
+void GnkRequestSequenceEnd(void) {
+    extern s32 gGnkSequenceEndRequest;
+    extern s32 gGnkSequenceLockHold;
 
-    if (lbl_8056FD44 == 0) {
-        lbl_8056FD40 = 1;
+    if (gGnkSequenceLockHold == 0) {
+        gGnkSequenceEndRequest = 1;
     }
 }
 
-void fn_800173EC(void) {
-    if (lbl_8056FD48 != 0) {
-        lbl_8056FD48 -= 1;
+void GnkSequenceUnlock(void) {
+    if (gGnkSequenceLockCount != 0) {
+        gGnkSequenceLockCount -= 1;
     }
-    if (lbl_8056FD48 == 0) {
-        lbl_8056EC78 = 1;
-        lbl_8056FD44 = 0;
+    if (gGnkSequenceLockCount == 0) {
+        gGnkSequenceUnlocked = 1;
+        gGnkSequenceLockHold = 0;
     }
 }
 
-void fn_8001741C(void) {
-    lbl_8056EC78 = 0;
-    lbl_8056FD48 += 1;
+void GnkSequenceLock(void) {
+    gGnkSequenceUnlocked = 0;
+    gGnkSequenceLockCount += 1;
 }
 
-s32 fn_80017434(void) {
-    extern s32 lbl_8056EC78;
-    return lbl_8056EC78;
+s32 GnkIsSequenceUnlocked(void) {
+    extern s32 gGnkSequenceUnlocked;
+    return gGnkSequenceUnlocked;
 }
 
-void fn_8001743C(void) {
-    lbl_8056FD48 += 1;
-    lbl_8056EC78 = 0;
-    lbl_8056FD44 = 1;
+void GnkSequenceLockHold(void) {
+    gGnkSequenceLockCount += 1;
+    gGnkSequenceUnlocked = 0;
+    gGnkSequenceLockHold = 1;
 }
 
-s32 fn_8001745C(void) {
-    extern s32 lbl_8056FD44;
-    return lbl_8056FD44;
+s32 GnkIsSequenceLockHeld(void) {
+    extern s32 gGnkSequenceLockHold;
+    return gGnkSequenceLockHold;
 }
 
 static f32 fn_80059F90(f32 arg0) {
@@ -149,11 +149,11 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
-s32 lbl_8056FD40 = 0;
-s32 lbl_8056FD44 = 0;
-s32 lbl_8056FD48 = 0;
+s32 gGnkSequenceEndRequest = 0;
+s32 gGnkSequenceLockHold = 0;
+s32 gGnkSequenceLockCount = 0;
 
-s32 lbl_8056EC78 = 1;
+s32 gGnkSequenceUnlocked = 1;
 
 __declspec(section ".rodata") Str803B74D0 lbl_803B74D0 = {
     "[Gnk]Buffer for Hyuga Sys : 0x%08x(size:0x%08x)",

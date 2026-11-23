@@ -1,9 +1,9 @@
 /* Functions from 0x80199648 to 0x80199E2C, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameState.h"
-#include "cls/Obj803EC3F8.h"
+#include "cls/GnuMdlInfo.h"
 #include "cls/SlgUnitStateRecover.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 #include "cls/S801B69D8.h"
 
 extern "C" {
@@ -100,7 +100,7 @@ s32 SlgUnit_IsAbkFinished(const void *, s32);
 
 static inline BOOL Actor_IsOne(T_Obj80405CD0_4C *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==1; }
 
-s32 fn_801B2D10(void *, s32);
+s32 SlgUnit_RemapResId(void *, s32);
 
 M2C_UNK IzTask_Phase1Pre();
 void fn_801BFC14(s32);
@@ -112,14 +112,14 @@ M2C_UNK SlgUnitStateBase_Phase4Pre();
 
 void fn_801C02F0(void *,s32);
 
-void fn_801C19C8(void *,s32);
-void fn_801CBE8C(void *);
-M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
+void SlgUnit_Vibrate(void *,s32);
+void SlgUnit_SaveTurnStartPos(void *);
+M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
 
 typedef void ActorDeltaReturn;
-ActorDeltaReturn fn_801C0774(Obj80406E20V *);
+ActorDeltaReturn SlgUnit_ApplyDamage(Obj80406E20V *);
 
-M2C_UNK fn_801C19FC(s32);
+M2C_UNK SlgUnit_StopVibration(s32);
 
 #include "cls/Variant.h"
 
@@ -137,15 +137,15 @@ static void fn_80197728(SlgUnitStateRecover *arg0) {
     SlgUnit_DeleteAbk((s32)arg0->f4C, 0x2A94);
 }
 
-extern void fn_800F0240();
-extern void fn_800F02DC();
+extern void SlgMsgNode_OnMessage();
+extern void SlgUnitStateBase_CanChangeState();
 M2C_UNK SlgUnitStateRecover_dtor(s32);
 void SlgUnitStateRecover_Kill(void);
-void fn_801996B4(T_fn_801996B4_arg0 *arg0);
+void SlgUnitStateRecover_Slot4C(T_fn_801996B4_arg0 *arg0);
 void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0);
 void SlgUnitStateRecover_Phase3Pre(void *arg0);
 void SlgUnitStateRecover_dtor_thunk(s32 arg0);
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -157,8 +157,8 @@ void *SlgUnitStateRecover_vtbl[22] = {
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateRecover_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateRecover_Kill, 0, 0,
-    &SlgUnitStateRecover_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_801996B4,
-    &fn_800F02DC, 0
+    &SlgUnitStateRecover_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgUnitStateRecover_Slot4C,
+    &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405CD0 size 0x58 */
 
 void *SlgUnitStateRecover_ctor(SlgUnitStateRecover *arg0) {
@@ -182,8 +182,8 @@ void SlgUnitStateRecover_Kill(void) {
 }
 
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
-void fn_801996B4(T_fn_801996B4_arg0 *arg0) {
-    fn_801C19FC((s32)arg0->f4C);
+void SlgUnitStateRecover_Slot4C(T_fn_801996B4_arg0 *arg0) {
+    SlgUnit_StopVibration((s32)arg0->f4C);
     if (arg0->f64 != 0) {
         SysRequestAdvSE(0x1B, 0, 0);
     }
@@ -204,13 +204,13 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
     M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
     M2C_UNK fn_801A64EC(void *, s32);
     f32 GnuValue_GetFloat(s32);
-    s32 fn_801C11E8(void *);
-    void fn_801B6AAC(void *);
-    void fn_801B6AC4(void *);
-    s32 fn_801B69D8(void *);
+    s32 SlgUnit_CreateStatusGauge(void *);
+    void SlgUnitStatusGauge_Stop(void *);
+    void SlgUnitStatusGauge_Start(void *);
+    s32 SlgUnitStatusGauge_IsSettled(void *);
     void *SlgUnit_CreateAbkFromDesc(void *, void *, s32, s32);
     void SlgUnitAbk_AttachToUnit(void *, s32, s32);
-    s32 fn_801A23B4(s32, s32);
+    s32 SlgGetCooperationId(s32, s32);
     void fn_801C04AC(void *arg0, s32 arg1, s32 arg2);
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK ScrWriteFlag(s32, s32, void *);
@@ -254,20 +254,20 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
             offset = arg0->f4C->f70 + GnuValue_GetFloat(fn_801A64EC(arg0->f4C, 4));
             for (i.value = 0; i.value < list->fB4C; i.value++) {
                 actor = (T80199718_data *)list->fB50[i.value];
-                fn_801C11E8(actor);
+                SlgUnit_CreateStatusGauge(actor);
                 if (actor->f464 != NULL) {
-                    fn_801B6AAC(actor->f464);
+                    SlgUnitStatusGauge_Stop(actor->f464);
                 }
                 actor->f3D8 += offset;
-                fn_801C0774((Obj80406E20V *)actor);
+                SlgUnit_ApplyDamage((Obj80406E20V *)actor);
             }
         }
         arg0->f4C->fA4 |= 1;
         fn_801BFED8(arg0->f4C, arg0->f4C->f7E);
         adjustment = -gSlgWork->f50->f250;
  arg0->f4C->f3DC += adjustment;
-        fn_801C0774((Obj80406E20V *)arg0->f4C);
-        fn_801CBE8C(arg0->f4C);
+        SlgUnit_ApplyDamage((Obj80406E20V *)arg0->f4C);
+        SlgUnit_SaveTurnStartPos(arg0->f4C);
         ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x23);
         arg0->f6C = 0;
         arg0->f60++;
@@ -280,9 +280,9 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
                 if (who->f21C == NULL) {
                     animId = 0;
                 } else {
-                    u32 idx = fn_801B2D10(who, 0x13);
-                    Obj803EC3F8 *tbl = who->f21C;
-                    Obj803EC3F8_entry *e;
+                    u32 idx = SlgUnit_RemapResId(who, 0x13);
+                    GnuMdlInfo *tbl = who->f21C;
+                    GnuMdlInfo_entry *e;
                     if (idx >= tbl->f18->f8) {
                         e = 0;
                     } else {
@@ -305,13 +305,13 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
                 }
             }
             if (current->f464 != NULL) {
-                fn_801B6AC4(current->f464);
+                SlgUnitStatusGauge_Start(current->f464);
             }
             if (!(arg0->f48 & 0x11)) {
-                fn_801A0C20((gSlgMain != NULL ? gSlgMain->f9C : (T_fn_80199718_NULL *)NULL)->f48, 0x14, 0, 1, -1, 0.0f);
+                SlgSound_Play((gSlgMain != NULL ? gSlgMain->f9C : (T_fn_80199718_NULL *)NULL)->f48, 0x14, 0, 1, -1, 0.0f);
             }
             if (!(arg0->f48 & 0x101)) {
-                fn_801C19C8(arg0->f4C, 2);
+                SlgUnit_Vibrate(arg0->f4C, 2);
             }
             if ((void *)current == arg0->f4C) {
                 ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x25);
@@ -331,7 +331,7 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
                         kind2 = other->f94;
                         if (2 <= kind2) { if (7 > kind2) inRange = 1; }
                         if (inRange) {
-                            id = fn_801A23B4(kind, other->f94);
+                            id = SlgGetCooperationId(kind, other->f94);
                             if (id >= 0) {
                                 base = data->f190;
                                 ScrReadFlag(&a, 1, id);
@@ -383,7 +383,7 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
         ok = 1;
         for (i.value = 0; i.value < list->fB4C; i.value++) {
             data = (T80199718_data *)list->fB50[i.value];
-            if (data->f464 != NULL && fn_801B69D8(data->f464) == 0 && SlgUnit_IsAbkFinished(data, 0x13) == 0) {
+            if (data->f464 != NULL && SlgUnitStatusGauge_IsSettled(data->f464) == 0 && SlgUnit_IsAbkFinished(data, 0x13) == 0) {
                 ok = 0;
                 break;
             }
@@ -419,7 +419,7 @@ void SlgUnitStateRecover_dtor_thunk(s32 arg0) {
 
 extern const char lbl_803C2BB0[];
 
-s32 fn_801A23B4(s32 arg0, s32 arg1);
+s32 SlgGetCooperationId(s32 arg0, s32 arg1);
 
 void * SlgUnit_CreateAbkFromDesc(void *arg0, void *arg1, s32 arg2, s32 arg3);
 

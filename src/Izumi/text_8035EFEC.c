@@ -73,11 +73,11 @@ void *HyCameraMotion_dtor(HyBase *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8035F108(void) {
+void HyCameraMotion_Slot0C(void) {
 
 }
 
-void fn_8035F10C(void) {
+void HyCameraMotion_Slot10(void) {
 
 }
 
@@ -103,37 +103,37 @@ f32 HyCameraMotion_GetFrameCount(S8035F120 *arg0) {
 void HyCameraMotion_Init(HyCameraMotion *arg0);
 void HyCameraMotion_Init(HyCameraMotion *arg0) {
     Vfn_8035F13C_arg0 *self = (Vfn_8035F13C_arg0 *)arg0;
-    M2C_UNK fn_803A15F8(void *);
+    M2C_UNK HyCamMotionData_Init(void *);
 
     arg0->f0 = 0x544D4348;
-    fn_803A15F8(&arg0->f3C);
+    HyCamMotionData_Init(&arg0->f3C);
     arg0->f4 &= ~0x20000000;
     self->f44 = 0.0f;
 }
 
-void fn_8035F18C(void) {
-    M2C_UNK fn_80383F74();
-    fn_80383F74();
+void HyColl_SetFirstHitOnly(void) {
+    M2C_UNK IzColl_SetFirstHitOnly();
+    IzColl_SetFirstHitOnly();
 }
 
-void fn_8035F190(void) {
-    M2C_UNK fn_80383F80();
-    fn_80383F80();
+void HyColl_IsFirstHitOnly(void) {
+    M2C_UNK IzColl_IsFirstHitOnly();
+    IzColl_IsFirstHitOnly();
 }
 
-void fn_8035F194(void) {
-    M2C_UNK fn_80383F8C();
-    fn_80383F8C();
+void HyColl_SetBackfaceCull(void) {
+    M2C_UNK IzColl_SetBackfaceCull();
+    IzColl_SetBackfaceCull();
 }
 
-void fn_8035F198(void) {
-    M2C_UNK fn_80383F9C();
-    fn_80383F9C();
+void HyColl_GetBackfaceCull(void) {
+    M2C_UNK IzColl_GetBackfaceCull();
+    IzColl_GetBackfaceCull();
 }
 
-void fn_8035F19C(void) {
-    M2C_UNK fn_80383FAC();
-    fn_80383FAC();
+void HyColl_SetMargin(void) {
+    M2C_UNK IzColl_SetMargin();
+    IzColl_SetMargin();
 }
 
 void fn_8035F1A0(void) {
@@ -141,51 +141,51 @@ void fn_8035F1A0(void) {
     fn_80383FBC();
 }
 
-void fn_8035F1A4(s32 arg0) {
-    extern s32 lbl_80570AC4;
-    lbl_80570AC4 = arg0;
+void HyColl_SetHitCallback(s32 arg0) {
+    extern s32 gIzCollHitCallback;
+    gIzCollHitCallback = arg0;
 }
 
-void fn_8035F1AC(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_803837CC(s32, s32, s32);
+void HyColl_QuerySegment(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    M2C_UNK IzColl_QuerySegment(s32, s32, s32);
     M2C_UNK IzRender_SetModelMtx(void *);
-    extern u8 lbl_804396A0[48];
+    extern u8 gIzIdentityMtx[48];
 
     if (arg1 == NULL) {
-        arg1 = lbl_804396A0;
+        arg1 = gIzIdentityMtx;
     }
     IzRender_SetModelMtx(arg1);
-    fn_803837CC(arg0 + 0x40, arg2, arg3);
+    IzColl_QuerySegment(arg0 + 0x40, arg2, arg3);
 }
 
-void fn_8035F214(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_80383BFC(s32, s32, s32);
+void HyColl_QuerySphere(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    M2C_UNK IzColl_QuerySphere(s32, s32, s32);
     M2C_UNK IzRender_SetModelMtx(void *);
-    extern u8 lbl_804396A0[48];
+    extern u8 gIzIdentityMtx[48];
 
     if (arg1 == NULL) {
-        arg1 = lbl_804396A0;
+        arg1 = gIzIdentityMtx;
     }
     IzRender_SetModelMtx(arg1);
-    fn_80383BFC(arg0 + 0x40, arg2, arg3);
+    IzColl_QuerySphere(arg0 + 0x40, arg2, arg3);
 }
 
-void fn_8035F27C(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_80382E3C(s32, s32, s32);
+void HyColl_QueryCapsule(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    M2C_UNK IzColl_QueryCapsule(s32, s32, s32);
     M2C_UNK IzRender_SetModelMtx(void *);
-    extern u8 lbl_804396A0[48];
+    extern u8 gIzIdentityMtx[48];
 
     if (arg1 == NULL) {
-        arg1 = lbl_804396A0;
+        arg1 = gIzIdentityMtx;
     }
     IzRender_SetModelMtx(arg1);
-    fn_80382E3C(arg0 + 0x40, arg2, arg3);
+    IzColl_QueryCapsule(arg0 + 0x40, arg2, arg3);
 }
 
 M2C_UNK HyBase_ctor(void *arg0, s32 arg1);
 
 #pragma force_active on
 void *HyCameraMotion_vtbl[8] = {
-    0, 0, &HyCameraMotion_dtor, &fn_8035F108,
-    &fn_8035F10C, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    0, 0, &HyCameraMotion_dtor, &HyCameraMotion_Slot0C,
+    &HyCameraMotion_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };  /* 0x804389E0 size 0x20 */

@@ -51,7 +51,7 @@ M2C_UNK IzMtx_Identity(void*);
 
 s32 IzFtoI(f32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -102,7 +102,7 @@ f32 AbkAction_GetLocalTime(void *arg0);
 
 void AbkAction_AddParam(void);
 
-u8 fn_800233DC(s32 arg0);
+u8 AbkGetRandomByte(s32 arg0);
 
 M2C_UNK AbkAction62_ctor(AbkAction62 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     
@@ -192,7 +192,7 @@ void fn_80042D48(AbkAction62 *arg0);
 void fn_80042D48(AbkAction62 *arg0) {
     f32 AbkAction_GetLocalTime(void *);
     s32 IzFtoU();
-    u8 fn_800233DC(s32);
+    u8 AbkGetRandomByte(s32);
     s32 IzIRand(s32);
     s32 IzFtoI(f32);
     M2C_UNK IzMtx_Identity(void *);
@@ -232,7 +232,7 @@ void fn_80042D48(AbkAction62 *arg0) {
         firstOff = arg0->f28->f56;
         time = AbkAction_GetLocalTime(arg0);
         idx = IzFtoU();
-        fn_800233DC(idx + firstOff);
+        AbkGetRandomByte(idx + firstOff);
     object_index:
         other = arg0->f24;
         obj = arg0->f28;
@@ -240,7 +240,7 @@ void fn_80042D48(AbkAction62 *arg0) {
         off = obj->f56;
         count = table->f0;
         idx = IzFtoU(obj, other, time);
-        idx = fn_800233DC(idx + off) % (((count >> 24) | ((count >> 8) & 0xFF00)) | ((count << 24) | ((count << 8) & 0xFF0000)));
+        idx = AbkGetRandomByte(idx + off) % (((count >> 24) | ((count >> 8) & 0xFF00)) | ((count << 24) | ((count << 8) & 0xFF0000)));
         goto selected;
     random_index:
         randomRaw = table->f0;

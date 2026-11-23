@@ -1,15 +1,15 @@
 /* Functions from 0x800E6A88 to 0x800E728C, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* T800E6F10_obj121: object behind LdMovieViewer_StateMain:obj121 (inferred from its accesses, s51) */
-#define T800E6F10_obj121_MEMBERS \
+/* T_LdMovieViewer_StateMain_obj121: object behind LdMovieViewer_StateMain:obj121 (inferred from its accesses, s51) */
+#define T_LdMovieViewer_StateMain_obj121_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
-typedef struct T800E6F10_obj121 { T800E6F10_obj121_MEMBERS } T800E6F10_obj121;
+typedef struct T_LdMovieViewer_StateMain_obj121 { T_LdMovieViewer_StateMain_obj121_MEMBERS } T_LdMovieViewer_StateMain_obj121;
 /* pointee structs (pointer analysis, s58) */
 typedef struct ScrProcess_e ScrProcess_e;
 #define ScrProcess_e_MEMBERS \
@@ -35,7 +35,7 @@ M2C_UNK IzHeap_Free(s32, s32, s32);
 
 M2C_UNK GnkTask_Delete(void *);
 
-s32 fn_80092B6C(s32, s32);
+s32 MrsPad_IsTrigger(s32, s32);
 
 M2C_UNK MrsUnit_dtor(void *, s32);
 
@@ -53,7 +53,7 @@ void *GnkNew(s32);
 
 extern u8 DivCg_vtbl[];
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 extern u8 GnuMovie_vtbl[];
 
@@ -62,9 +62,9 @@ s32 GnuWipe_SetVisible(void *arg0, s32 arg1);
 extern u8 lbl_803B9758[];
 M2C_UNK GnuWipe_Start(void *arg0);
 
-void * fn_800BFEDC(void *arg0, void *arg1, s32 arg2, s32 arg3);
+void * GnuWipeFade_ctor(void *arg0, void *arg1, s32 arg2, s32 arg3);
 
-void fn_800BFF78(void *arg0, f32 farg0);
+void GnuWipeFade_SetParam(void *arg0, f32 farg0);
 
 void GnuWipeManager_SetVisible(void *arg0, s32 arg1);
 
@@ -75,7 +75,7 @@ s32 GnuWipeManager_SetWipe(void *arg0, void *arg1);
 
 s32 GnuWipeManager_Get(void);
 
-void * fn_800E3D24(void *arg0, void *arg1, const char *arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11);
+void * LdCatalog_ctor(void *arg0, void *arg1, const char *arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11);
 
 void *LdMovieViewer_ctor(LdMovieViewer *arg0) {
     M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
@@ -117,12 +117,12 @@ void LdMovieViewer_Phase3Pre(void) {
 
 }
 
-void fn_800E6B74(LdMovieViewer *arg0) {
-    M2C_UNK fn_8000FD20(void);
+void LdMovieViewer_SetWipe(LdMovieViewer *arg0) {
+    M2C_UNK GnkEnvGetLastIndex(void);
     M2C_UNK GnuWipeManager_SetWipe(void *, void *);
     M2C_UNK GnuWipe_Start(void *);
     void *GnkTask_New(s32);
-    void *fn_800BFEDC(void *, void *, s32, s32);
+    void *GnuWipeFade_ctor(void *, void *, s32, s32);
     
     void *var_r31;
     void *temp_r30;
@@ -130,22 +130,22 @@ void fn_800E6B74(LdMovieViewer *arg0) {
     temp_r30 = (void *) GnuWipeManager_Get();
     var_r31 = GnkTask_New(0x84);
     if (var_r31 != NULL) {
-        var_r31 = fn_800BFEDC(var_r31, temp_r30, fn_8000FD20(), 0xFFFF);
+        var_r31 = GnuWipeFade_ctor(var_r31, temp_r30, GnkEnvGetLastIndex(), 0xFFFF);
     }
-    fn_800BFF78(var_r31, 16.0f);
+    GnuWipeFade_SetParam(var_r31, 16.0f);
     GnuWipe_SetVisible(var_r31, 1);
     GnuWipe_Start(var_r31);
     GnuWipeManager_SetWipe(temp_r30, var_r31);
 }
 
-void fn_800E6C08(LdMovieViewer *unused0) {
+void LdMovieViewer_WipeOut(LdMovieViewer *unused0) {
     s32 GnuWipeManager_Get(void);
     s32 GnuWipeManager_StartOut(void *);
 
     GnuWipeManager_StartOut((void *) GnuWipeManager_Get());
 }
 
-void fn_800E6C2C(void) {
+void LdMovieViewer_IsWipeBusy(void) {
     M2C_UNK GnuWipeManager_Get(void);
     M2C_UNK GnuWipeManager_IsBusy(void *arg0);
 
@@ -153,7 +153,7 @@ void fn_800E6C2C(void) {
     ((s32 (*)(void))GnuWipeManager_IsBusy)();
 }
 
-s32 fn_800E6C50(LdMovieViewer *arg0, const s8 *arg1) {
+s32 LdMovieViewer_IsItemUnlocked(LdMovieViewer *arg0, const s8 *arg1) {
     void IzFree(void *, s32);
     s32 v[5];
     ScrProcess_e *obj;
@@ -183,21 +183,21 @@ f32 fn_800E6D20(LdMovieViewer *arg0, s32 arg1) {
     return 16.0f;
 }
 
-typedef struct T_fn_800E6D3C_p {
+typedef struct T_LdMovieViewer_StateLoad_p {
     u8 p0[0x10];
     u8 f10[0x88];
     s32 f98;
     s32 f9C;
     s32 fA0;
-} T_fn_800E6D3C_p;
+} T_LdMovieViewer_StateLoad_p;
 void LdMovieViewer_StateLoad(LdMovieViewer *arg0) {
 void *GnkTask_New(s32);
 void MrsUnit_SetResult(void *,s32 *);
 M2C_UNK MrsUnit_PostCommandWait0(void *,s32,s32);
-void *fn_800E3D24(void *,void *,const char *,s32,void *,s32,s32,s32,s32,s32,s32,s32);
+void *LdCatalog_ctor(void *,void *,const char *,s32,void *,s32,s32,s32,s32,s32,s32,s32);
 s32 a,b;
 s32 offset;
-T_fn_800E6D3C_p *p;
+T_LdMovieViewer_StateLoad_p *p;
 s32 i;
 void *obj;
 const s32 *t;
@@ -209,24 +209,24 @@ case 0:
 if(arg0->f34<1) arg0->f38=0;
 arg0->f318=arg0->f38;
 arg0->f94=0;
-p=(T_fn_800E6D3C_p *)arg0; i=0; offset=0;
+p=(T_LdMovieViewer_StateLoad_p *)arg0; i=0; offset=0;
 while((t=lbl_803BB958[arg0->f318]),i<t[1]) {
 entry=(const s8*)t[0]+offset;
 if(*(const s16*)entry<0) {p->fA0=3;p->f98=-1;p->f9C=-1;}
 else {
-if(fn_800E6C50(arg0,entry)) {p->fA0=0;p->f98=arg0->f94;p->f9C=arg0->f94;}
+if(LdMovieViewer_IsItemUnlocked(arg0,entry)) {p->fA0=0;p->f98=arg0->f94;p->f9C=arg0->f94;}
 else {p->fA0=2;p->f98=-1;p->f9C=-1;}
 arg0->f94++;
 }
-offset+=8;p = (T_fn_800E6D3C_p *)p->f10;i++;
+offset+=8;p = (T_LdMovieViewer_StateLoad_p *)p->f10;i++;
 }
 obj=GnkTask_New(0x224);
 if(obj) {
 s32 idx=arg0->f318;
 t=lbl_803BB958[idx];
-obj=fn_800E3D24(obj,arg0,lbl_803BB980,lbl_8056F4D0[idx],arg0->f98,t[1],0,-1,arg0->f94,t[4],t[2],t[3]);
+obj=LdCatalog_ctor(obj,arg0,lbl_803BB980,lbl_8056F4D0[idx],arg0->f98,t[1],0,-1,arg0->f94,t[4],t[2],t[3]);
 }
-arg0->f31C=(Obj803F72C0 *)obj;
+arg0->f31C=(LdCatalog *)obj;
 MrsUnit_PostCommandWait0(arg0,(s32)obj,0x20001000);
 arg0->f58++;
 break;
@@ -236,30 +236,30 @@ case 1: b=0;MrsUnit_SetResult(arg0,&b);break;
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct T_fn_800E6F10_x100F {
+typedef struct T_LdMovieViewer_StateMain_x100F {
     u8 pad0[0x4];
     u32 f4;
-} T_fn_800E6F10_x100F;
+} T_LdMovieViewer_StateMain_x100F;
 
 void LdMovieViewer_StateMain(LdMovieViewer *arg0) {
     s32 MrsGetUnit(s32);
     s32 fn_80010730(void);
-    s32 fn_8008E300(s32);
+    s32 MrsBgm_GetPlayingBGM(s32);
     M2C_UNK MrsUnit_PostCommandWait1(void *, s32, s32, f32 *);
     M2C_UNK MrsUnit_PostCommand0(void *, s32);
     void GnkFileChangeDisk(s32);
     s32 fn_80011C24(void);
     void MrsUnit_PostCommand1(s32, s32, s32 *);
     void MrsUnit_PostCommand2(s32, s32, void *, void *);
-    void fn_800E6B74(LdMovieViewer *);
-    void fn_80202258(void);
-    void fn_8020226C(void);
-    s32 fn_80092B6C(s32, s32);
+    void LdMovieViewer_SetWipe(LdMovieViewer *);
+    void AdvSystemPause(void);
+    void AdvSystemResume(void);
+    s32 MrsPad_IsTrigger(s32, s32);
     s32 GnuWipeManager_Get(void);
     void MrsUnit_SetResult(void *, s32 *);
     
     typedef struct { s16 a; s16 b; s16 c; s8 snd; s8 d; } Ent;
-    T800E6F10_obj121 *obj121;
+    T_LdMovieViewer_StateMain_obj121 *obj121;
     s32 obj120;
     s32 off;
     const u8 *rows;
@@ -270,12 +270,12 @@ void LdMovieViewer_StateMain(LdMovieViewer *arg0) {
     s32 w;
     s32 snd;
 
-    obj121 = (T800E6F10_obj121 *)(MrsGetUnit(0x121));
+    obj121 = (T_LdMovieViewer_StateMain_obj121 *)(MrsGetUnit(0x121));
     obj120 = MrsGetUnit(0x120);
     switch (arg0->f58) {
     case 0:
         arg0->f320 = fn_80010730();
-        arg0->f324 = fn_8008E300(obj120);
+        arg0->f324 = MrsBgm_GetPlayingBGM(obj120);
         arg0->f32C = 0;
     case 10:
     restart:
@@ -292,8 +292,8 @@ void LdMovieViewer_StateMain(LdMovieViewer *arg0) {
         if (snd >= 0) GnkFileChangeDisk(snd);
         arg0->f58++;
     case 12:
-        if (((T_fn_800E6F10_x100F *)MrsGetUnit(0x100F))->f4 & 0x80000000) break;
-        if (((T_fn_800E6F10_x100F *)MrsGetUnit(0x120))->f4 & 0x80000000) break;
+        if (((T_LdMovieViewer_StateMain_x100F *)MrsGetUnit(0x100F))->f4 & 0x80000000) break;
+        if (((T_LdMovieViewer_StateMain_x100F *)MrsGetUnit(0x120))->f4 & 0x80000000) break;
         if (fn_80011C24() == 0) break;
         off = arg0->f32C * sizeof(Ent);
         rows = (const u8 *)lbl_803BB958[arg0->f318][0];
@@ -308,13 +308,13 @@ void LdMovieViewer_StateMain(LdMovieViewer *arg0) {
             sp1C = v;
             MrsUnit_PostCommand2((s32)obj121, 0x1211001, &sp1C, &sp18);
         }
-        fn_800E6B74(arg0);
-        fn_800E6C08(arg0);
+        LdMovieViewer_SetWipe(arg0);
+        LdMovieViewer_WipeOut(arg0);
         arg0->f58++;
         break;
     case 13:
         if (obj121->f4 & 0x80000000) break;
-        if (((s32 (*)(void *))fn_800E6C2C)(arg0) != 0) break;
+        if (((s32 (*)(void *))LdMovieViewer_IsWipeBusy)(arg0) != 0) break;
     case 20:
         arg0->f58 = 20;
         arg0->f4 &= ~0x8000;
@@ -326,10 +326,10 @@ void LdMovieViewer_StateMain(LdMovieViewer *arg0) {
     case 21:
         if (!(obj121->f4 & 0x2000)) break;
         arg0->f31C->f18 |= 0x0EF08000;
-        fn_80202258();
+        AdvSystemPause();
         arg0->f58++;
     case 22:
-        if (fn_80092B6C(0, 0x41000) != 0) {
+        if (MrsPad_IsTrigger(0, 0x41000) != 0) {
             obj121->f4 |= 0x1000;
             arg0->f4 |= 0x8000;
             goto close;
@@ -344,7 +344,7 @@ void LdMovieViewer_StateMain(LdMovieViewer *arg0) {
         arg0->f58 = 25;
         if (obj121->f4 & 0x80000000) break;
         arg0->f31C->f18 &= 0xF10F7FFF;
-        fn_8020226C();
+        AdvSystemResume();
         if (arg0->f324 >= 0) {
             spC = arg0->f324;
             MrsUnit_PostCommand1(obj120, 0x1201000, &spC);
@@ -352,7 +352,7 @@ void LdMovieViewer_StateMain(LdMovieViewer *arg0) {
         arg0->f58++;
         break;
     case 26:
-        fn_800E6B74(arg0);
+        LdMovieViewer_SetWipe(arg0);
         goto restart;
     case 30:
     finish:

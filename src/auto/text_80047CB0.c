@@ -43,12 +43,12 @@ typedef struct AbkAction50 { Obj803E6238_MEMBERS } AbkAction50;
     u32 f1C; \
     u32 f20;
 typedef struct Obj803E6238_f74 { Obj803E6238_f74_MEMBERS } Obj803E6238_f74;
-/* S80047E24_p: pointer type inferred from use (tinf): AbkAction50_CalcEnter:p, fn_8004822C:header */
+/* S80047E24_p: pointer type inferred from use (tinf): AbkAction50_CalcEnter:p, AbkAction50_LoadKey:header */
 #define S80047E24_p_MEMBERS \
     u32 f0; \
     struct T_80047CB0_1 **f4;
 typedef struct S80047E24_p { S80047E24_p_MEMBERS } S80047E24_p;
-/* S80047E24_q: pointer type inferred from use (tinf): AbkAction50_CalcEnter:q, fn_8004822C:data */
+/* S80047E24_q: pointer type inferred from use (tinf): AbkAction50_CalcEnter:q, AbkAction50_LoadKey:data */
 #define S80047E24_q_MEMBERS \
     struct S80047E24_p *f0; \
     u32 f4;
@@ -63,7 +63,7 @@ extern void *AbkAction50_vtbl[16];
 
 void IzVec_Scale(void*,void*,f32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -115,12 +115,12 @@ s32 fn_80022D84(void *arg0);
 
 f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
-f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
+f32 AbkCalcEase(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
 void AbkAction_AddParam(void);
 
 void *AbkAction50_ctor(AbkAction50 *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
-void *AbkAction_ctor(); M2C_UNK fn_8004822C();
+void *AbkAction_ctor(); M2C_UNK AbkAction50_LoadKey();
   
 u32 raw;
 AbkAction_ctor(arg0,arg1,arg2,arg3);
@@ -136,7 +136,7 @@ arg0->f3C=1.0f;
 arg0->f70=0;
 arg0->f7C=0.0f;
 arg0->f74=0;
-((M2C_UNK (*)(void *, f32))fn_8004822C)(arg0,1.0f); return arg0;
+((M2C_UNK (*)(void *, f32))AbkAction50_LoadKey)(arg0,1.0f); return arg0;
 }
 
 void *AbkAction50_dtor(void *arg0, s32 arg1) {
@@ -201,7 +201,7 @@ void AbkAction50_CalcEnter(AbkAction50 *arg0) {
 void AbkAction50_CalcUpdate(AbkAction50 *arg0, f32 farg0) {
 void IzVec_Scale(void *, void *, f32);
 M2C_UNK IzVec_Lerp(void *,void *,void *);
-s32 fn_8004822C(AbkAction50 *);
+s32 AbkAction50_LoadKey(AbkAction50 *);
 
 Vec4_80048EF0 w, v;
 u32 n;
@@ -229,7 +229,7 @@ n=arg0->f2C->f0->f0;
 if(arg0->f70==ABDA_SWAP32(n)-1) arg0->f70=0;
 else arg0->f70++;
 if(start==arg0->f70) { arg0->f0|=0x40000000; return; }
-fn_8004822C(arg0);
+AbkAction50_LoadKey(arg0);
 }
 }
 remain=arg0->f78-arg0->f7C;
@@ -249,7 +249,7 @@ mode=arg0->f74->f18;
 v2=rawf; index=__lwbrx(&v2,0); u2=index; duration=*(f32*)&u2;
 v1=rawf; u1=__lwbrx(&v1,0);
 n=arg0->f74->fC;
-fn_800232F0(arg0,ABDA_SWAP32(n),ABDA_SWAP32(mode),*(f32*)&u1-remain,duration,curve);
+AbkCalcEase(arg0,ABDA_SWAP32(n),ABDA_SWAP32(mode),*(f32*)&u1-remain,duration,curve);
 IzVec_Lerp(&arg0->f40,&arg0->f50,&arg0->f60);
 }
 apply:
@@ -276,8 +276,8 @@ if ((flags&0x40000000) || !(flags&0x10000000)) return;
 IzMtx_CopyScale(arg1,arg1,&arg0->f30);
 }
 
-s32 fn_8004822C(AbkAction50 *arg0);
-s32 fn_8004822C(AbkAction50 *arg0) {
+s32 AbkAction50_LoadKey(AbkAction50 *arg0);
+s32 AbkAction50_LoadKey(AbkAction50 *arg0) {
 
     S80047E24_q *data;
     S80047E24_p *header;
@@ -305,7 +305,7 @@ s32 fn_8004822C(AbkAction50 *arg0) {
 }
 
 void AbkAction50_OnMessage(AbkAction50 *arg0,s32 arg1,u32 arg2) {
-M2C_UNK fn_8004822C();
+M2C_UNK AbkAction50_LoadKey();
 u32 n,raw;
 switch(arg1) {
 case 0:
@@ -318,7 +318,7 @@ arg0->f60=arg0->f40;
 arg0->f64=arg0->f44;
 arg0->f68=arg0->f48;
 arg0->f6C=arg0->f4C;
-((void (*)(void *))fn_8004822C)(arg0); return;
+((void (*)(void *))AbkAction50_LoadKey)(arg0); return;
 case 1:
 if((s32)arg2<0) return;
 n=arg0->f2C->f0->f0;
@@ -328,7 +328,7 @@ arg0->f60=arg0->f40;
 arg0->f64=arg0->f44;
 arg0->f68=arg0->f48;
 arg0->f6C=arg0->f4C;
-((void (*)(void *))fn_8004822C)(arg0); return;
+((void (*)(void *))AbkAction50_LoadKey)(arg0); return;
 }}
 
 static f32 fn_80059F90(f32 arg0) {

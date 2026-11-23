@@ -1,7 +1,7 @@
 /* Functions from 0x8019AFF0 to 0x8019B438, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "local/offsetof.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_fn_80197728_8019AFF0: first parameter of fn_80197728 */
 #define S_fn_80197728_8019AFF0_MEMBERS \
@@ -10,7 +10,7 @@
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_8019AFF0 { S_fn_80197728_8019AFF0_MEMBERS } S_fn_80197728_8019AFF0;
-/* SlgLight: vtable SlgLight_vtbl (auto/text_8019AFF0.c); ctor/dtor SlgLight_ctor; alloc size 0x48; base Obj803DFE00 */
+/* SlgLight: vtable SlgLight_vtbl (auto/text_8019AFF0.c); ctor/dtor SlgLight_ctor; alloc size 0x48; base GnkTask */
 #define Obj80405E90_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34;
@@ -48,7 +48,7 @@ M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 extern void IzTask_Kill();
 M2C_UNK SlgLight_Procedure(void *arg0, s32 arg1);
@@ -68,13 +68,13 @@ void *SlgLight_vtbl[20] = {
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill, 0, 0,
-    &SlgLight_dtor_thunk, &fn_8019A3D0, &SlgLight_Procedure_thunk, &SlgLight_Procedure
+    &SlgLight_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgLight_Procedure_thunk, &SlgLight_Procedure
 };  /* 0x80405E90 size 0x50 */
 
 void *SlgLight_ctor(SlgLight *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     M2C_UNK SlgMsgNode_ctor(s32, s32);
-    void fn_8019B060(s32);
+    void SlgLight_SetMode(s32);
     
     extern s32 lbl_8056FF78;
     extern void *lbl_8056FF7C;
@@ -85,22 +85,22 @@ void *SlgLight_ctor(SlgLight *arg0, s32 arg1, s32 arg2) {
     arg0->f34 = &SlgLight_vtbl[14];
     lbl_8056FF78 = 0;
     lbl_8056FF7C = NULL;
-    fn_8019B060(0);
+    SlgLight_SetMode(0);
     return arg0;
 }
 
-void fn_8019B060(s32 arg0);
+void SlgLight_SetMode(s32 arg0);
 
-void fn_8019B060(s32 arg0) {
- extern s32 lbl_8056FF80;
+void SlgLight_SetMode(s32 arg0) {
+ extern s32 gSlgLightMode;
  s32 AbkGetLightServer();
- s32 fn_80021F4C(s32,s32);
+ s32 AbkLightServer_Setup(s32,s32);
  s32 fn_800222A0(s32,s32,s32);
  s32 p;
- lbl_8056FF80=arg0;
+ gSlgLightMode=arg0;
  p=AbkGetLightServer();
  if(p) {
- fn_80021F4C(p,0x20);
+ AbkLightServer_Setup(p,0x20);
  switch(arg0) {
  case 0:
  fn_800222A0(p,0,0);
@@ -126,7 +126,7 @@ fn_800222A0(p,7,1);
  }
 }
 
-void fn_8019B1C4(void) {
+void SlgLight_Push(void) {
     M2C_UNK AbkLightServer_Push();
     M2C_UNK fn_800222A0(s32, M2C_UNK, M2C_UNK);
     s32 AbkGetLightServer();
@@ -139,7 +139,7 @@ void fn_8019B1C4(void) {
     }
 }
 
-void fn_8019B20C(void) {
+void SlgLight_Pop(void) {
     M2C_UNK AbkLightServer_Pop();
     M2C_UNK fn_800222A0(s32, M2C_UNK, M2C_UNK);
     s32 AbkGetLightServer();
@@ -152,7 +152,7 @@ void fn_8019B20C(void) {
     }
 }
 
-void fn_8019B254(void) {
+void SlgLight_ClearLights(void) {
     M2C_UNK HyEnv_CommitLight(s32);
     M2C_UNK HyLightSet_SetAmbient(s32, s32);
     M2C_UNK HyLightSet_SetLight(s32, s32, s32);
@@ -171,33 +171,33 @@ void fn_8019B254(void) {
 }
 
 M2C_UNK SlgLight_Procedure(void *arg0, s32 arg1) {
-    void fn_8019B060(s32);
-    extern s32 lbl_8056FF80;
+    void SlgLight_SetMode(s32);
+    extern s32 gSlgLightMode;
 
     switch (arg1) {
     case 4:
-        fn_8019B060(1);
+        SlgLight_SetMode(1);
         break;
     case 5:
-        fn_8019B060(0);
+        SlgLight_SetMode(0);
         break;
     case 0x57:
-        lbl_8056FF80 = 2;
+        gSlgLightMode = 2;
         break;
     case 0x5B:
-        lbl_8056FF80 = 0;
+        gSlgLightMode = 0;
         break;
     }
 }
 
-void fn_8019B310(void) {
+void SlgLight_DrawLightPart(void) {
     M2C_UNK AbkPlayer_Draw(s32);
     M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
     M2C_UNK IzVec_Normalize(struct Quat *, struct Quat *);
     M2C_UNK HyLight_SetPosition(s32, struct Quat *);
     extern void *lbl_8056FF7C;
     extern s32 lbl_8056F518;
-    extern s32 lbl_8056FF80;
+    extern s32 gSlgLightMode;
     extern S80362C34 *gHyCurrentEnv;
     struct Quat b;
     struct Quat a;
@@ -207,7 +207,7 @@ void fn_8019B310(void) {
     if (lbl_8056FF7C != NULL) {
         lbl_8056F518 = 1;
         AbkPlayer_Draw((s32) lbl_8056FF7C);
-        if (lbl_8056FF80 == 2) {
+        if (gSlgLightMode == 2) {
             {
             T_lbl_805709A0 *vT_lbl_805709A0 = (T_lbl_805709A0 *)gHyCurrentEnv;
             src = vT_lbl_805709A0->f24;
@@ -251,4 +251,4 @@ void SlgLight_Procedure_thunk(s32 arg0, s32 arg1) {
 
 s32 lbl_8056FF78 = 0;
 void *lbl_8056FF7C = 0;
-s32 lbl_8056FF80 = 0;
+s32 gSlgLightMode = 0;

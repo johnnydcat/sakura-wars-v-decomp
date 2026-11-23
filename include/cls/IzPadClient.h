@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ80439668_H
 #define CLS_OBJ80439668_H
-/* Obj80439668_axis: one 0x28-byte analog axis of IzPadClient.f70 (fn_8037F57C resets it, IzPadAxis_ToButtons turns it into
- * button bits, IzPadAxis_CalcFloat scales it; fn_8037F71C / fn_8037F754 / fn_8037F78C / fn_8037F7C4 read the one IzPadClient_MapAxis picks) */
+/* Obj80439668_axis: one 0x28-byte analog axis of IzPadClient.f70 (IzPadAxis_Reset resets it, IzPadAxis_ToButtons turns it into
+ * button bits, IzPadAxis_CalcFloat scales it; IzPadClient_GetAxisRaw / IzPadClient_GetAxis / IzPadClient_GetAxisRawF / IzPadClient_GetAxisF read the one IzPadClient_MapAxis picks) */
 typedef struct Obj80439668_axis {
     s16 center;
     s16 deadZone;   /* |raw - center| <= deadZone: snaps to center */
@@ -44,7 +44,7 @@ typedef struct Obj80439668_axis {
     void *f1B0; \
     s32 f1B4;
 typedef struct IzPadClient { Obj80439668_MEMBERS } IzPadClient;
-/* Obj803DFCB0: vtable GnkPadClient_vtbl (auto/text_800147A0.c); ctor/dtor GnkPadClient_ctor, GnkPadClient_ctor2, GnkPadClient_dtor; alloc size 0x218; base IzPadClient */
+/* GnkPadClient: vtable GnkPadClient_vtbl (auto/text_800147A0.c); ctor/dtor GnkPadClient_ctor, GnkPadClient_ctor2, GnkPadClient_dtor; alloc size 0x218; base IzPadClient */
 #define Obj803DFCB0_MEMBERS \
     Obj80439668_MEMBERS \
     u8 p1B8[0x4]; \
@@ -59,7 +59,7 @@ typedef struct IzPadClient { Obj80439668_MEMBERS } IzPadClient;
     s32 f1DC; \
     f32 f1E0; \
     u8 p1E4[0x4]; \
-    union { struct { s32 f1E8; s32 f1EC; }; u64 f1E8_64; /* fn_800152F4 */ }; \
+    union { struct { s32 f1E8; s32 f1EC; }; u64 f1E8_64; /* GnkPadClient_GetButtons */ }; \
     s16 f1F0[8]; /* axis values */ \
     s32 f200; \
     s32 f204; \
@@ -67,5 +67,5 @@ typedef struct IzPadClient { Obj80439668_MEMBERS } IzPadClient;
     u8 *f20C; \
     s32 f210; \
     s32 f214;
-typedef struct Obj803DFCB0 { Obj803DFCB0_MEMBERS } Obj803DFCB0;
+typedef struct GnkPadClient { Obj803DFCB0_MEMBERS } GnkPadClient;
 #endif

@@ -1,7 +1,7 @@
 /* Functions from 0x800E15CC to 0x800E1BD0, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cls/GnkTask.h"
+#include "cpp/GnkTask.hpp"
 #include "nw4r/snd_AxManager.h"
 
 typedef struct Str803BA740 {
@@ -11,7 +11,7 @@ typedef struct Str803BA740 {
 } Str803BA740;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* SysMcCheck: vtable SysMcCheck_vtbl (auto/text_800E15CC.c); ctor/dtor SysMcCheck_ctor, SysMcCheck_dtor; alloc size 0x54; base Obj803DFE00 */
+/* SysMcCheck: vtable SysMcCheck_vtbl (auto/text_800E15CC.c); ctor/dtor SysMcCheck_ctor, SysMcCheck_dtor; alloc size 0x54; base GnkTask */
 typedef struct SysMcCheck {
     s32 f0;
     u32 f4;
@@ -34,20 +34,20 @@ typedef struct SysMcCheck {
     f32 f4C;
     f32 f50;
 } SysMcCheck;
-#include "cls/Obj803ED438.h"
+#include "cls/SysTaskBase.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct T_fn_800E1720_fp T_fn_800E1720_fp;
+typedef struct T_SysMcCheck_Phase2Pre_fp T_SysMcCheck_Phase2Pre_fp;
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x5C]; \
     struct Obj803ECB10 *f5C; \
     u8 p60[0x4]; \
     struct Obj803ECB10 *f64;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define T_fn_800E1720_fp_MEMBERS \
+#define T_SysMcCheck_Phase2Pre_fp_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
-struct T_fn_800E1720_fp { T_fn_800E1720_fp_MEMBERS };
+struct T_SysMcCheck_Phase2Pre_fp { T_SysMcCheck_Phase2Pre_fp_MEMBERS };
 extern const Str803BA740 lbl_803BA740;
 
 extern u8 lbl_803B9758[];
@@ -86,17 +86,17 @@ extern Obj803ED438_Ptmf SysOption_State1_pmf;
 
 s32 ScrSystem_Get(void);
 
-void fn_800BDB70(void);
+void GnuVibStop(void);
 
 void *GnkNew(s32);
 
 extern u8 DivCg_vtbl[];
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 extern u8 GnuMovie_vtbl[];
 
-s32 fn_800BDBBC(void);
+s32 GnuVibIsPlaying(void);
 
 extern u8 lbl_803B9758[];
 
@@ -110,7 +110,7 @@ M2C_UNK SysCaution_ReqCmdClose(s32 arg0);
 
 s32 SysCaution_GetResult(void *arg0);
 
-s32 fn_800D6754(void);
+s32 SysSaveLoadManager_GetCaution(void);
 
 s32 WPADProbe(s32, u32 *);
 
@@ -161,24 +161,24 @@ void SysMcCheck_Phase2Pre(SysMcCheck *arg0) {
     void GnkMsSetVoiceVolume(s32, f32);
     s32 GnkMsGetVoiceVolume(s32);
     void fn_80011D78(void);
-    s32 fn_80011D88(s32);
+    s32 GnkMsPauseMovie(s32);
     void fn_80011D94(void);
     void GnkMsPauseAllSounds(s32);
     void *GnkTask_New(s32);
-    u32 fn_800193C0(void);
+    u32 GnkHbmIsEnabled(void);
     void MrsUnitManager_PauseUnits(s32, void *, s32);
     void MrsUnitManager_ResumeUnits(s32, void *, s32);
     s32 MrsUnitManager_Get(void);
     s32 ScrSystem_Get(void);
-    void fn_800BDB70(void);
-    s32 fn_800BDBBC(void);
+    void GnuVibStop(void);
+    s32 GnuVibIsPlaying(void);
     void *SysCaution_ctor(void *, s32, s32, s32, s32);
     void SysCaution_ReqCmdPrint(void *, s32, s32);
     M2C_UNK SysCaution_ReqCmdClose(s32);
     s32 SysCaution_GetResult(void *);
-    s32 fn_800D6754(void);
-    void fn_80202258(void);
-    void fn_8020226C(void);
+    s32 SysSaveLoadManager_GetCaution(void);
+    void AdvSystemPause(void);
+    void AdvSystemResume(void);
     void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
     void SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(void *, s32, f32);
     s32 WPADProbe(s32, u32 *);
@@ -192,14 +192,14 @@ void SysMcCheck_Phase2Pre(SysMcCheck *arg0) {
     AxManager *ax;
     Obj803DFE00V *q;
     u32 flags;
-    T_fn_800E1720_fp *fp;
+    T_SysMcCheck_Phase2Pre_fp *fp;
 
     switch ((u32) arg0->f34) {
     case 0:
         if (!(arg0->f4 & 0x10000000)) return;
         arg0->f34 = 1;
     case 1:
-        if (fn_800193C0() != 1) return;
+        if (GnkHbmIsEnabled() != 1) return;
         r = WPADProbe(0, &sp8);
         if (r == 0) {
             if (sp8 != 0xFD) return;
@@ -221,25 +221,25 @@ void SysMcCheck_Phase2Pre(SysMcCheck *arg0) {
         }
         arg0->f44 = p;
         arg0->f34 = 3;
-        if (fn_800BDBBC() != 0) {
-            fn_800BDB70();
+        if (GnuVibIsPlaying() != 0) {
+            GnuVibStop();
         }
     case 3:
-        if (fn_800D6754() != 0) {
-            fp = (T_fn_800E1720_fp *)fn_800D6754();
+        if (SysSaveLoadManager_GetCaution() != 0) {
+            fp = (T_SysMcCheck_Phase2Pre_fp *)SysSaveLoadManager_GetCaution();
             fp->f18 = fp->f18 | 0x0EF08000;
         }
-        fn_80011D88(1);
+        GnkMsPauseMovie(1);
         fn_80011D94();
         switch ((u32) arg0->f38) {
         case 0:
-            fn_80202258();
+            AdvSystemPause();
             if (MrsUnitManager_Get() != 0) {
                 MrsUnitManager_PauseUnits(MrsUnitManager_Get(), (void *)lbl_805721B0, 1);
             }
             break;
         case 1:
-            fn_80202258();
+            AdvSystemPause();
             p = (Obj803DFE00V *)gSlgRoot->f5C;
             if (p != NULL) p->f18 = p->f18 | 0x0EF08000;
             p = (Obj803DFE00V *)gSlgRoot->f64;
@@ -271,21 +271,21 @@ void SysMcCheck_Phase2Pre(SysMcCheck *arg0) {
     case 4:
         p = arg0->f44;
         if ((p->f4 & 0x80000000) || SysCaution_GetResult(p) != 1) break;
-        if (fn_800D6754() != 0) {
-            fp = (T_fn_800E1720_fp *)fn_800D6754();
+        if (SysSaveLoadManager_GetCaution() != 0) {
+            fp = (T_SysMcCheck_Phase2Pre_fp *)SysSaveLoadManager_GetCaution();
             fp->f18 = fp->f18 & 0xF10F7FFF;
         }
-        fn_80011D88(0);
+        GnkMsPauseMovie(0);
         fn_80011D78();
         switch ((u32) arg0->f38) {
         case 0:
-            fn_8020226C();
+            AdvSystemResume();
             if (MrsUnitManager_Get() != 0) {
                 MrsUnitManager_ResumeUnits(MrsUnitManager_Get(), (void *)lbl_805721B0, 1);
             }
             break;
         case 1:
-            fn_8020226C();
+            AdvSystemResume();
             p = (Obj803DFE00V *)gSlgRoot->f5C;
             if (p != NULL) p->f18 = p->f18 & 0xF10F7FFF;
             p = (Obj803DFE00V *)gSlgRoot->f64;

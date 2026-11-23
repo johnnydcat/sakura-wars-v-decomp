@@ -133,7 +133,7 @@ s32 fn_800194F4(void);
 
 s32 GnkNew(s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 void *memset(void *, int, unsigned long);
 
@@ -165,8 +165,8 @@ void GnkMsGetBGMVolume(s32 arg0);
 
 void GnkMsPauseAllSounds(s32 arg0);
 
-extern T_lbl_8043B210 lbl_8043B210;
-extern Obj803DFCB0 *gGnkPads[4];
+extern T_lbl_8043B210 gGnkSequenceParam;
+extern GnkPadClient *gGnkPads[4];
 
 void GnkVSyncInit(void) {
     M2C_UNK GnkPrintf(const void *, ...);
@@ -174,11 +174,11 @@ void GnkVSyncInit(void) {
     void GnkVSyncCallback(void);
     extern const Str803B75C0 lbl_803B75C0;
     extern s32 lbl_8056FD60;
-    extern s32 lbl_8056FD64;
+    extern s32 gGnkVSyncCount;
     extern s32 lbl_8056FD68;
     extern s32 lbl_8056FD6C;
 
-    lbl_8056FD64 = 0;
+    gGnkVSyncCount = 0;
     lbl_8056FD68 = 0;
     lbl_8056FD6C = 0;
     lbl_8056FD60 = HyCallback_Register(GnkVSyncCallback);
@@ -196,17 +196,17 @@ void GnkVSyncRelease(void) {
 }
 
 s32 GnkGetVSyncCount(void) {
-    extern s32 lbl_8056FD64;
-    return lbl_8056FD64;
+    extern s32 gGnkVSyncCount;
+    return gGnkVSyncCount;
 }
 
 void GnkVSyncCallback(void);
 
 void GnkVSyncCallback(void) {
-    extern s32 lbl_8056FD64;
+    extern s32 gGnkVSyncCount;
     extern s32 lbl_8056FD6C;
 
-    lbl_8056FD64 += 1;
+    gGnkVSyncCount += 1;
     lbl_8056FD6C += 1;
 }
 
@@ -281,8 +281,8 @@ void GnkHbm_Load(S80017D64 *arg0) {
  M2C_UNK IzFile_Read(void*,s32,s32,s32);
  s32 GnkMainHeapAlloc(s32,s32);
  void TPLBind(void*);
- void fn_80018A4C(S80017D64 *,S80017D64 *);
- M2C_UNK fn_80019290(S80017D64 *,s32,s32);
+ void GnkHbm_SetupDataInfo(S80017D64 *,S80017D64 *);
+ M2C_UNK GnkHbm_SetAspect(S80017D64 *,s32,s32);
  M2C_UNK HBMCreate(void*);
  void GnkHbm_CreateSound(S80017D64 *);
  void OSReport(const char *,...);
@@ -350,8 +350,8 @@ void GnkHbm_Load(S80017D64 *arg0) {
   arg0->f2F98=7;
   arg0->f2FA0=0;
   arg0->f2FA4=0;
-  fn_80018A4C(arg0,arg0);
-  fn_80019290(arg0,arg0->f2F84,arg0->f2F88);
+  GnkHbm_SetupDataInfo(arg0,arg0);
+  GnkHbm_SetAspect(arg0,arg0->f2F84,arg0->f2F88);
   HBMCreate(arg0);
   GnkHbm_CreateSound(arg0);
   break;
@@ -392,12 +392,12 @@ case 5: strcpy(arg1,lbl_803B7618.s169); break;
 void GnkHbm_Calc(S80017D64 *arg0);
 
 void GnkHbm_Calc(S80017D64 *arg0) {
-    extern Obj803DFCB0 *gGnkPads[4]; extern Str803B7618 lbl_803B7618; extern T_lbl_8043B210 lbl_8043B210;
+    extern GnkPadClient *gGnkPads[4]; extern Str803B7618 lbl_803B7618; extern T_lbl_8043B210 gGnkSequenceParam;
     extern s32 lbl_8056FCD8;
     extern s32 lbl_8056FCE0;
     
-    s32 WdcIsActive(void); void GnkHbm_Start(S80017D64 *); void GnkHbm_ReadController(S80017D64 *); void fn_800192D8(S80017D64 *);
-    s32 fn_800BDBBC(void); void fn_800BDB70(void);
+    s32 WdcIsActive(void); void GnkHbm_Start(S80017D64 *); void GnkHbm_ReadController(S80017D64 *); void GnkHbm_Reset(S80017D64 *);
+    s32 GnuVibIsPlaying(void); void GnuVibStop(void);
     s32 GetInstance__Q44nw4r3snd6detail9AxManagerFv(void); void SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(s32,s32,f32); void ClearEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBusi(s32,s32,s32);
     void GXSetTevKAlphaSel(s32,s32); void HBMDelete(void); void HBMDeleteSound(void); void HBMUpdateSound(void);
     s32 HBMCalc(void*); s32 HBMGetSelectBtnNum(void); s32 HBMIsReassignedControllers(void);
@@ -418,8 +418,8 @@ void GnkHbm_Calc(S80017D64 *arg0) {
     s32 var_r30;
     s32 var_r30_4;
     s32 var_r3;
-    Obj803DFCB0 **var_r30_2;
-    Obj803DFCB0 **var_r30_3;
+    GnkPadClient **var_r30_2;
+    GnkPadClient **var_r30_3;
     s32 var_r29;
     s32 var_r29_2;
     S800182E4_temp_r3 *temp_r3;
@@ -437,8 +437,8 @@ void GnkHbm_Calc(S80017D64 *arg0) {
         switch (temp_r0) {                          /* switch 1; irregular */
         case 0:                                     /* switch 1 */
             if (var_r30 != 0) {
-                if (fn_800BDBBC() != 0) {
-                    fn_800BDB70();
+                if (GnuVibIsPlaying() != 0) {
+                    GnuVibStop();
                 }
                 arg0->f2FB4 = ((f32(*)(s32))GnkMsGetBGMVolume)(0);
                 arg0->f2FB8 = (f32) GnkMsGetVoiceVolume(0);
@@ -544,7 +544,7 @@ block_43:
                         GnkMainHeapFree(arg0->f8, 0);
                         GnkMainHeapFree(arg0->fC, 0);
                         GnkMainHeapFree(arg0->f2FB0, 0);
-                        fn_800192D8(arg0);
+                        GnkHbm_Reset(arg0);
                         return;
 
                     }
@@ -561,7 +561,7 @@ block_43:
                 arg0->f2F78 = 1;
                 arg0->f2F7C = (f32) 15.0f;
             case 1:                                 /* switch 3 */
-                temp_f2_2 = arg0->f2F7C - ((f32)lbl_8043B210.f0 * lbl_8043B210.f44);
+                temp_f2_2 = arg0->f2F7C - ((f32)gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
                 arg0->f2F7C = temp_f2_2;
                 if (temp_f2_2 < 0.0f) {
                     arg0->f2F78 = 2;
@@ -574,7 +574,7 @@ block_43:
             }
             break;
         case 2:                                     /* switch 3 */
-            temp_f1 = arg0->f2F7C - ((f32)lbl_8043B210.f0 * lbl_8043B210.f44);
+            temp_f1 = arg0->f2F7C - ((f32)gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
             arg0->f2F7C = temp_f1;
             if (temp_f1 < 0.0f) {
                 arg0->f2F78 = 3;
@@ -583,7 +583,7 @@ block_43:
             }
             break;
         case 3:                                     /* switch 3 */
-            temp_f2_3 = arg0->f2F7C - ((f32)lbl_8043B210.f0 * lbl_8043B210.f44);
+            temp_f2_3 = arg0->f2F7C - ((f32)gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
             arg0->f2F7C = temp_f2_3;
             if (temp_f2_3 < 0.0f) {
                 arg0->f2F74 = 0;
@@ -622,7 +622,7 @@ void GnkHbm_Start(S80017D64 *arg0);
 
 void GnkHbm_Start(S80017D64 *arg0) {
     void fn_80018B24(S80017D64 *);
-    M2C_UNK fn_80019290(S80017D64 *, s32, s32);
+    M2C_UNK GnkHbm_SetAspect(S80017D64 *, s32, s32);
     M2C_UNK HBMInit();
     M2C_UNK HBMSetAdjustFlag(s32);
     s32 temp_r6;
@@ -634,18 +634,18 @@ void GnkHbm_Start(S80017D64 *arg0) {
     arg0->f60 = temp_r6 + 0x160;
     arg0->f70 = temp_r6 + 0x210;
     fn_80018B24(arg0);
-    fn_80019290(arg0, arg0->f2F84, arg0->f2F88);
+    GnkHbm_SetAspect(arg0, arg0->f2F84, arg0->f2F88);
     HBMInit();
     HBMSetAdjustFlag(1);
 }
 
-void fn_80018A4C(S80017D64 *arg0, S80017D64 *arg1);
+void GnkHbm_SetupDataInfo(S80017D64 *arg0, S80017D64 *arg1);
 
-void fn_80018A4C(S80017D64 *arg0,S80017D64 *arg1) {
+void GnkHbm_SetupDataInfo(S80017D64 *arg0,S80017D64 *arg1) {
     s32 GnkMainHeapAlloc(s32, s32);
-    s32 fn_80018AC8(void);
+    s32 GnkHbm_SoundCallback(void);
 
-    arg1->f14 = fn_80018AC8;
+    arg1->f14 = GnkHbm_SoundCallback;
     arg1->f18 = 1;
     arg1->f20 = 0;
     arg1->f34 = 1.0f;
@@ -657,9 +657,9 @@ void fn_80018A4C(S80017D64 *arg0,S80017D64 *arg1) {
     arg1->f24 = 0;
 }
 
-s32 fn_80018AC8(void);
+s32 GnkHbm_SoundCallback(void);
 
-s32 fn_80018AC8(void) {
+s32 GnkHbm_SoundCallback(void) {
     return 0;
 }
 
@@ -791,7 +791,7 @@ void GnkHbm_ReadController(S80017D64 *arg0) {
     }
 }
 
-f32 fn_80018CC0(f32 farg0, f32 farg1) {
+f32 GnkHbmClampStick(f32 farg0, f32 farg1) {
     f32 var_f2;
 
     if (farg0 > farg1) {
@@ -810,27 +810,27 @@ f32 fn_80018CC0(f32 farg0, f32 farg1) {
 s32 fn_80018CE8(S80018CE8 *arg0, V_fn_80018B60_p1_i_0x10__f40 *arg1, f32 farg0, f32 farg1);
 
 s32 fn_80018CE8(S80018CE8 *arg0, V_fn_80018B60_p1_i_0x10__f40 *arg1, f32 farg0, f32 farg1) {
-    f32 fn_80018CC0(f32, f32);
+    f32 GnkHbmClampStick(f32, f32);
 
     f32 temp_f30;
     f32 temp_f31;
 
     farg0 /= 28.444445f;
     temp_f31 = farg1 / 28.444445f;
-    temp_f30 = fn_80018CC0(farg0, 1.0f);
-    temp_f31 = fn_80018CC0(temp_f31, 1.0f);
+    temp_f30 = GnkHbmClampStick(farg0, 1.0f);
+    temp_f31 = GnkHbmClampStick(temp_f31, 1.0f);
     if ((0.0f == temp_f30) && (0.0f == temp_f31)) {
         return 0;
     }
-    arg0->f0 = fn_80018CC0(arg0->f0 + temp_f30, 1.0f);
-    arg0->f4 = fn_80018CC0(arg0->f4 - temp_f31, 1.0f);
+    arg0->f0 = GnkHbmClampStick(arg0->f0 + temp_f30, 1.0f);
+    arg0->f4 = GnkHbmClampStick(arg0->f4 - temp_f31, 1.0f);
     return 1;
 }
 
 s32 fn_80018DA0(s32 arg0, S80018CE8 *arg1);
 
 s32 fn_80018DA0(s32 arg0,S80018CE8 *arg1) {
- f32 fn_80018CC0(f32,f32);
+ f32 GnkHbmClampStick(f32,f32);
  
  switch(arg0&0xC003) {
  case 1: arg1->f4-=0.03515625f; break;
@@ -843,8 +843,8 @@ s32 fn_80018DA0(s32 arg0,S80018CE8 *arg1) {
  case 0xC000: arg1->f4+=0.024858983f; arg1->f0+=0.024858983f; break;
  default: return 0;
  }
- arg1->f0=fn_80018CC0(arg1->f0,1.0f);
- arg1->f4=fn_80018CC0(arg1->f4,1.0f);
+ arg1->f0=GnkHbmClampStick(arg1->f0,1.0f);
+ arg1->f4=GnkHbmClampStick(arg1->f4,1.0f);
  return 1;
 }
 
@@ -966,9 +966,9 @@ GXBegin(0x80,5,4);
 
 extern const u32 lbl_80570F50 = 0xFFFFFF00;
 
-M2C_UNK fn_80019290(S80017D64 *arg0, s32 arg1, s32 arg2);
+M2C_UNK GnkHbm_SetAspect(S80017D64 *arg0, s32 arg1, s32 arg2);
 
-M2C_UNK fn_80019290(S80017D64 *arg0, s32 arg1, s32 arg2) {
+M2C_UNK GnkHbm_SetAspect(S80017D64 *arg0, s32 arg1, s32 arg2) {
 
     if (arg1 == 0) {
         arg0->f34 = 1.0f;
@@ -984,9 +984,9 @@ M2C_UNK fn_80019290(S80017D64 *arg0, s32 arg1, s32 arg2) {
     arg0->f30 = 1.2f;
 }
 
-void fn_800192D8(S80017D64 *arg0);
+void GnkHbm_Reset(S80017D64 *arg0);
 
-void fn_800192D8(S80017D64 *arg0) {
+void GnkHbm_Reset(S80017D64 *arg0) {
     M2C_UNK fn_800194F4();
     arg0->f2F64 = 0;
     arg0->f2F70 = 0;
@@ -1015,11 +1015,11 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
+/* MrsDebugScene_SInit is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
 s32 lbl_8056FD60 = 0;
-s32 lbl_8056FD64 = 0;
+s32 gGnkVSyncCount = 0;
 s32 lbl_8056FD68 = 0;
 s32 lbl_8056FD6C = 0;
 

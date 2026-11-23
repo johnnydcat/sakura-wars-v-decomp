@@ -294,10 +294,10 @@ typedef struct V_fn_8039CCBC_p {
 void IzView_SetFar(f32 farg0) {
     extern s32 lbl_8056E500[];
 
-    s32 fn_800160C8();
+    s32 GnkGetSequenceId();
     V_fn_8039CCBC_p *p;
 
-    switch (fn_800160C8() - 0x7D1) {
+    switch (GnkGetSequenceId() - 0x7D1) {
     case 5:
         farg0 = -370000.0f;
         break;

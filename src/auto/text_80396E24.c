@@ -179,7 +179,7 @@ s32 HyKey_EvalIntLinear(S80396F34 *arg0, u32 arg1, f32 farg0) {
     return ((s32 (*)(f32)) IzF32ToU32)(t * (IzU32ToF32(p->f8) - a) + a);
 }
 
-s32 fn_803970B4(S80396F34 *arg0, u32 arg1, f32 farg0) {
+s32 HyKey_EvalColor(S80396F34 *arg0, u32 arg1, f32 farg0) {
     s32 IzColor_Lerp(s32, s32, f32);
     T_fn_80396F34_p *p;
     f32 lo;
@@ -262,7 +262,7 @@ void HySprData_EvalTracks(s32 arg0, s32 arg1, T_fn_8039722C_obj *obj, f32 time) 
                 case 0: case 1: case 2: case 3: case 4: *dst=HyKey_EvalFloat(track,index,t); break;
                 case 6: *(s32*)dst=HyKey_EvalIntLinear((S80396F34 *)track,index,t); break;
                 case 12: case 13: case 14: *(s32*)dst=HyKey_EvalInt((S80396F34 *)track,index,t); break;
-                case 5: case 8: case 9: case 10: case 11: *(s32*)dst=fn_803970B4((S80396F34 *)track,index,t); break;
+                case 5: case 8: case 9: case 10: case 11: *(s32*)dst=HyKey_EvalColor((S80396F34 *)track,index,t); break;
                 case 7: *flags |= HyKey_EvalPattern((S80397160 *)out,track,index,t); break;
                 }
                 track++;
@@ -291,7 +291,7 @@ void HySprData_BuildXforms(S8039740C *arg0, T_fn_80397450_arg1 *arg1, T_fn_80397
     void HySprXform_Rotate(void *, f32);
     void HySprXform_Scale(void *, f32, f32);
     s32 IzColor_FromFloat(const f32 *);
-    u32 fn_803A0E70(u32, u32);
+    u32 IzColor_Modulate(u32, u32);
     S8039740C *out;
     u32 b, a, c;
 
@@ -323,7 +323,7 @@ void HySprData_BuildXforms(S8039740C *arg0, T_fn_80397450_arg1 *arg1, T_fn_80397
         b = arg1->f18;
         c = arg1->f14;
         out->f94 = a | b;
-        out->f90 = fn_803A0E70(((u32)out->f90), c);
+        out->f90 = IzColor_Modulate(((u32)out->f90), c);
         arg3++;
         arg4--;
         out->f9C = (s32)arg2;
@@ -346,7 +346,7 @@ s32 IzColor_Lerp(s32 arg0,s32 arg1,f32 farg0);
 
 s32 IzColor_FromFloat(const f32 *arg0);
 
-u32 fn_803A0E70(u32 arg0, u32 arg1);
+u32 IzColor_Modulate(u32 arg0, u32 arg1);
 
 u8 IzTaskSystem_vtbl[];
 u8 IzBase_vtbl[];

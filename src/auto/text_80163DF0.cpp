@@ -6,16 +6,16 @@ typedef struct S_fn_80163FB0_arg0 {
     char f34[0x4];
 } S_fn_80163FB0_arg0;
 #include "cls/S80163DF0.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/GnuParts.h"
 #include "cls/Obj803EC830.h"
 #include "cls/SlgFile.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 typedef struct StrPool_803C0808 { char s0[73]; char s49[55]; } StrPool_803C0808;
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* SlgArmsSmallNC: vtable SlgArmsSmallNC_vtbl (auto/text_80163DF0.c); ctor/dtor SlgArmsSmallNC_ctor; alloc size 0x5C; base Obj803DFE00 */
+/* SlgArmsSmallNC: vtable SlgArmsSmallNC_vtbl (auto/text_80163DF0.c); ctor/dtor SlgArmsSmallNC_ctor; alloc size 0x5C; base GnkTask */
 #define Obj804033D0_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
@@ -47,18 +47,18 @@ void *GnkNew(s32);
 
 M2C_UNK GnkPrintf(const char *, ...);
 
-M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
+M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
 
-s32 fn_801644F4(SlgArmsSmallNC *arg0, u32 arg1);
+s32 SlgArmsSmallNC_FindMaterial(SlgArmsSmallNC *arg0, u32 arg1);
 void fn_80164EF0(void *arg0);
 
 void *SlgArmsSmallNCCreateInst(S80163DF0 *arg0, s32 arg1) {
     S80163DF0_f238 *arg0_f238p = (S80163DF0_f238 *)arg0->f238;
-    s32 fn_800B8B4C(void *);
+    s32 GnuSpriteParts_GetActionCount(void *);
     void *SlgArmsSprite_ctor(void *, s32, s32);
     s32 fn_801C173C(void *);
     s32 fn_801CE0D8(s32);
-    extern const StrPool_803C0808 lbl_803C0808;
+    extern const StrPool_803C0808 SlgArmsSmallNCStrings;
     extern void *gSlgArmsSmallNC;
     extern const f32 lbl_80573150;
     extern const f32 lbl_80573154;
@@ -68,12 +68,12 @@ void *SlgArmsSmallNCCreateInst(S80163DF0 *arg0, s32 arg1) {
     u32 key = arg0_f238p->f20;
 
     if (gSlgArmsSmallNC != 0) {
-        res = fn_801644F4((SlgArmsSmallNC *)gSlgArmsSmallNC, key);
+        res = SlgArmsSmallNC_FindMaterial((SlgArmsSmallNC *)gSlgArmsSmallNC, key);
     } else {
         res = 0;
     }
     if (res == 0) {
-        GnkPrintf(lbl_803C0808.s0, fn_801CE0D8(arg0->f94));
+        GnkPrintf(SlgArmsSmallNCStrings.s0, fn_801CE0D8(arg0->f94));
         return NULL;
     }
     obj = (SlgArmsSprite *)GnkNew(0x200);
@@ -87,8 +87,8 @@ void *SlgArmsSmallNCCreateInst(S80163DF0 *arg0, s32 arg1) {
     obj->f1F4 = lbl_80573150;
     obj->f13C |= 0x20;
     idx = fn_801C173C(arg0);
-    if (idx >= 0 && idx < fn_800B8B4C(obj)) {
-        fn_80165394(obj, idx, 0, -1, lbl_80573154, lbl_80573154);
+    if (idx >= 0 && idx < GnuSpriteParts_GetActionCount(obj)) {
+        SlgArmsSprite_SetAction(obj, idx, 0, -1, lbl_80573154, lbl_80573154);
     }
     return obj;
 }
@@ -131,12 +131,12 @@ void *SlgArmsSmallNC_dtor(S_fn_80163FB0_arg0 *arg0, s32 arg1) {
 }
 
 void SlgArmsSmallNC_Kill(SlgArmsSmallNC *arg0) {
-    void fn_80164050(SlgArmsSmallNC *);
-    fn_80164050(arg0);
+    void SlgArmsSmallNC_Release(SlgArmsSmallNC *);
+    SlgArmsSmallNC_Release(arg0);
     arg0->f18 = (s32) (((s32)arg0->f18) | 0x80000000);
 }
 
-void fn_80164050(SlgArmsSmallNC *arg0){
+void SlgArmsSmallNC_Release(SlgArmsSmallNC *arg0){
 u32 i;
 Obj803DFE00V *obj;
 u32 flags;
@@ -165,14 +165,14 @@ void SlgArmsSmallNC_Phase2Pre(ResourceUpdate64154 *arg0) {
  s32 GnkGetBufferHeap(void);
  void *GnkTask_New(s32);
  void *GnuSprite_ctor2(void*,void*,s32,s32);
- s32 fn_800BE474(s32,s32);
- s32 fn_800BE4E4(s32,s32);
+ s32 GnuChunk_GetChild(s32,s32);
+ s32 GnuChunk_GetChildId(s32,s32);
  void *SlgFile_ctor(void*,void*,s32,s32);
- void fn_801CCE20(void*,s32,s32);
+ void SlgFile_Read(void*,s32,s32);
  s32 SlgMakeStageDir(s32);
  s32 SlgMakeSmallNcPath(s32,s32);
  M2C_UNK IzMemSet(s32,s32,s32);
- extern const StrPool_803C0808 lbl_803C0808;
+ extern const StrPool_803C0808 SlgArmsSmallNCStrings;
  extern T_lbl_8056FF68 *gSlgFlag;
  s32 second;
  u32 count, flags;
@@ -207,7 +207,7 @@ void SlgArmsSmallNC_Phase2Pre(ResourceUpdate64154 *arg0) {
  }
  arg0->child=child;
  if(!child) goto error;
- fn_801CCE20(arg0->child,GnkGetBufferHeap(),0);
+ SlgFile_Read(arg0->child,GnkGetBufferHeap(),0);
  arg0->state++;
  case 2:
  child=(SlgFile *)arg0->child;
@@ -223,10 +223,10 @@ void SlgArmsSmallNC_Phase2Pre(ResourceUpdate64154 *arg0) {
  if(!((s32)arg0->keys)) goto error;
  for(i=0,index=0,offset=0;i<arg0->count;index+=2,offset+=4,i++){
  next=index+1;
- M2C_FIELD(arg0->keys,s32*,offset)=fn_800BE4E4(((s32)data),index);
- if(fn_800BE474(((s32)data),index)){
+ M2C_FIELD(arg0->keys,s32*,offset)=GnuChunk_GetChildId(((s32)data),index);
+ if(GnuChunk_GetChild(((s32)data),index)){
  created=GnkTask_New(0x5C);
- if(created){second=fn_800BE474(((s32)data),next);created=GnuSprite_ctor2(created,arg0,fn_800BE474(((s32)data),index),second);}
+ if(created){second=GnuChunk_GetChild(((s32)data),next);created=GnuSprite_ctor2(created,arg0,GnuChunk_GetChild(((s32)data),index),second);}
  M2C_FIELD(arg0->items,void**,offset)=created;
  if(!M2C_FIELD(arg0->items,void**,offset)) goto error;
  }
@@ -239,7 +239,7 @@ void SlgArmsSmallNC_Phase2Pre(ResourceUpdate64154 *arg0) {
  if(child && !(child->f4&0x20000000)){
     self = (T80164154_e *)arg0->items[j];
  if(self->f4&0x40000000){
- GnkErrorf(lbl_803C0808.s49);fn_80164050(((SlgArmsSmallNC *)arg0));
+ GnkErrorf(SlgArmsSmallNCStrings.s49);SlgArmsSmallNC_Release(((SlgArmsSmallNC *)arg0));
  }
  ready=0;break;
  }
@@ -256,7 +256,7 @@ void SlgArmsSmallNC_Phase2Pre(ResourceUpdate64154 *arg0) {
  break;
  case 5:
  child=(SlgFile *)arg0->child;
- if(!child || !(child->f4&0x80000000)) fn_80164050(((SlgArmsSmallNC *)arg0));
+ if(!child || !(child->f4&0x80000000)) SlgArmsSmallNC_Release(((SlgArmsSmallNC *)arg0));
  break;
  }
  return;
@@ -282,7 +282,7 @@ typedef struct Obj804033D0_80163DF0 {
     u8 p0[0x58];
     u32 *f58;
 } Obj804033D0_80163DF0;
-s32 fn_801644F4(SlgArmsSmallNC *arg0, u32 arg1) {
+s32 SlgArmsSmallNC_FindMaterial(SlgArmsSmallNC *arg0, u32 arg1) {
     Obj804033D0_80163DF0 *self = (Obj804033D0_80163DF0 *)arg0;
     s32 *values;
     s32 empty;
@@ -352,13 +352,13 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-extern void fn_8019A3D0();
+extern void SlgMsgNode_BroadcastMessage();
 void *SlgArmsSmallNC_vtbl[20] = {
     0, 0, &SlgArmsSmallNC_dtor, &IzTask_Phase1Pre,
     &IzTask_Phase1Post, &SlgArmsSmallNC_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgArmsSmallNC_Kill, 0, 0,
-    &SlgArmsSmallNC_dtor_thunk, &fn_8019A3D0, &SlgArmsSmallNC_Procedure_thunk, &SlgArmsSmallNC_Procedure
+    &SlgArmsSmallNC_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgArmsSmallNC_Procedure_thunk, &SlgArmsSmallNC_Procedure
 };
 
 /* data (moved from auto_data/sdata2_80573120.c) */
@@ -366,7 +366,7 @@ extern const f32 lbl_80573150 = 100.0f;
 extern const f32 lbl_80573154 = 0.0f;
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const StrPool_803C0808 lbl_803C0808 = { "[Slg] SlgArmsSmallNCCreateInst() There is no small nc material.(name=%s)", "[Error][SLG][SmallNC] Failed sprite resource load.\000\000\000\000" };
+extern const StrPool_803C0808 SlgArmsSmallNCStrings = { "[Slg] SlgArmsSmallNCCreateInst() There is no small nc material.(name=%s)", "[Error][SLG][SmallNC] Failed sprite resource load.\000\000\000\000" };
 
 void *gSlgArmsSmallNC = 0;
 

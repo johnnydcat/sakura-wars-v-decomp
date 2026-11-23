@@ -95,7 +95,7 @@ extern void *AbkAction31_vtbl[16];
 
 s32 IzFtoI(f32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef struct Unk80044218 { u32 flags; u8 p4[0x28]; void *data; s32 angles[4]; f32 current[4]; f32 start[4]; f32 end[4]; u32 index; struct T_80043F84_8 *key; f32 duration; f32 elapsed; } Unk80044218;
 
@@ -155,14 +155,14 @@ s32 fn_80022D84(void *arg0);
 
 f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
-f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
+f32 AbkCalcEase(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
 void AbkAction_AddParam(void);
 
 void *AbkAction30_ctor(AbkAction30 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     AbkAction31 *vObj803E5F78;
     void *AbkAction_ctor();
-    void fn_80044504(AbkAction30 *);
+    void AbkAction30_LoadKey(AbkAction30 *);
 
     u32 raw;
 
@@ -180,7 +180,7 @@ void *AbkAction30_ctor(AbkAction30 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3
     arg0->f70 = 0;
     arg0->f7C = 0.0f;
     arg0->f74 = 0;
-    fn_80044504(arg0);
+    AbkAction30_LoadKey(arg0);
     return arg0;
 }
 
@@ -245,10 +245,10 @@ void AbkAction30_CalcEnter(AbkAction30 *arg0) {
 
 void AbkAction30_CalcUpdate(Unk80044218 *arg0, f32 farg0) {
     AbkAction30 *vObj803E5F38;
-void fn_80044504(AbkAction30 *);
+void AbkAction30_LoadKey(AbkAction30 *);
 s32 IzFtoI(f32);
 M2C_UNK IzVec_Lerp(void *,void *,void *);
-f32 fn_800232F0(void *,s32,s32,f32,f32,f32);
+f32 AbkCalcEase(void *,s32,s32,f32,f32,f32);
 
 s32 y,z,x;
 u32 n,start;
@@ -275,7 +275,7 @@ n=**vObj803E5F38->f2C;
 if(arg0->index==(__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7))-1) arg0->index=0;
 else arg0->index++;
 if(start==arg0->index) { arg0->flags|=0x40000000; return; }
-fn_80044504((AbkAction30 *)arg0);
+AbkAction30_LoadKey((AbkAction30 *)arg0);
 }
 farg0=arg0->duration-arg0->elapsed;
 arg0->elapsed=1.0f;
@@ -291,7 +291,7 @@ mode=arg0->key->f18;
 v2=rawf; index=__lwbrx(&v2,0); u2=index; b=*(f32*)&u2;
 v1=rawf; u1=__lwbrx(&v1,0);
 kind=arg0->key->fC;
-fn_800232F0(arg0,(__rlwimi((kind>>8)&0xFF00,kind,8,24,31)|__rlwimi((kind<<8)&0xFF0000,kind,24,0,7)),(__rlwimi((mode>>8)&0xFF00,mode,8,24,31)|__rlwimi((mode<<8)&0xFF0000,mode,24,0,7)),*(f32*)&u1-farg0,b,c);
+AbkCalcEase(arg0,(__rlwimi((kind>>8)&0xFF00,kind,8,24,31)|__rlwimi((kind<<8)&0xFF0000,kind,24,0,7)),(__rlwimi((mode>>8)&0xFF00,mode,8,24,31)|__rlwimi((mode<<8)&0xFF0000,mode,24,0,7)),*(f32*)&u1-farg0,b,c);
 IzVec_Lerp((u8*)&arg0->current,(u8*)&arg0->start,(u8*)&arg0->end);
 integrate:
 z=arg0->angles[2]+IzFtoI(182.044449f*(arg0->current[2]*dt));
@@ -318,8 +318,8 @@ void AbkAction30_CalcPost(AbkAction30 *arg0, s32 arg1) {
  IzMtx_CopyRotZYX(arg1, arg1, arg0->f30, arg0->f34, arg0->f38);
 }
 
-void fn_80044504(AbkAction30 *arg0);
-void fn_80044504(AbkAction30 *arg0) {
+void AbkAction30_LoadKey(AbkAction30 *arg0);
+void AbkAction30_LoadKey(AbkAction30 *arg0) {
     T_80043F84_7 *v80043F84_7;
 
     T_fn_80044504_data *data;
@@ -349,7 +349,7 @@ void fn_80044504(AbkAction30 *arg0) {
 }
 
 void AbkAction30_OnMessage(AbkAction30 *arg0,s32 arg1,u32 arg2) {
-void fn_80044504(AbkAction30 *);
+void AbkAction30_LoadKey(AbkAction30 *);
 u32 n,raw;
 switch(arg1) {
 case 0:
@@ -362,7 +362,7 @@ arg0->f60=arg0->f40;
 arg0->f64=arg0->f44;
 arg0->f68=arg0->f48;
 arg0->f6C=arg0->f4C;
-fn_80044504(arg0); return;
+AbkAction30_LoadKey(arg0); return;
 case 1:
 if((s32)arg2<0) return;
 n=**arg0->f2C;
@@ -372,7 +372,7 @@ arg0->f60=arg0->f40;
 arg0->f64=arg0->f44;
 arg0->f68=arg0->f48;
 arg0->f6C=arg0->f4C;
-fn_80044504(arg0); return;
+AbkAction30_LoadKey(arg0); return;
 }}
 
 /* vtable setup for AbkAction31_vtbl */

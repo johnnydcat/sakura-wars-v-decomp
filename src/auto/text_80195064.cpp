@@ -1,16 +1,16 @@
 /* Functions from 0x80195064 to 0x80195B7C, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameGlobals.h"
-#include "cls/Obj80406808.h"
-#include "cls/Obj803EC338.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgFreeCursorUnit.h"
+#include "cls/GnuCameraCtrl.h"
+#include "cls/SlgUnit.h"
 #include "cls/S8019C7D0.h"
 #include "cls/SlgArmsAcrobata.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Obj80406E20_f1A8: object pointed to by Obj80406E20.f1A8 (pointee struct, s52) */
+/* Obj80406E20_f1A8: object pointed to by SlgUnit.f1A8 (pointee struct, s52) */
 #define Obj80406E20_f1A8_MEMBERS \
     u8 p0[0x4C]; \
     f32 f4C; \
@@ -27,11 +27,11 @@ typedef struct Obj80406E20_f1A8 { Obj80406E20_f1A8_MEMBERS } Obj80406E20_f1A8;
     void *f34; \
     u8 p38[0x10]; \
     u32 f48; \
-    Obj80406E20 *f4C; \
+    SlgUnit *f4C; \
     u8 p50[0x10]; \
     s32 f60; \
     f32 f64; \
-    Obj80406808 *f68; \
+    SlgFreeCursorUnit *f68; \
     struct SlgArmsAcrobata *f6C[2]; /* the two cursor objects */ \
     void *f74;
 typedef struct SlgUnitStateHelpMe { Obj80405A60_MEMBERS } SlgUnitStateHelpMe;
@@ -82,19 +82,19 @@ extern S8019C7D0 *gSlgMain;
 
 void *GnkTask_New(s32);
 void *SlgArmsAcrobata_ctor(void *,void *);
-void *fn_80166244(s32);
-void fn_80147AE4(void *,s32,s32,s32);
+void *ArmsSysGetResourcePreLoad(s32);
+void SlgArmsAcrobata_Start(void *,s32,s32,s32);
 M2C_UNK fn_8001AEA4(void *,s32);
 
-static inline BOOL Actor_IsOne(Obj80406E20 *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==1; }
-static inline BOOL Actor_IsZero(Obj80406808 *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==0; }
+static inline BOOL Actor_IsOne(SlgUnit *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==1; }
+static inline BOOL Actor_IsZero(SlgFreeCursorUnit *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==0; }
 
 M2C_UNK IzTask_Phase1Pre();
 
 M2C_UNK SlgUnitStateBase_Kill(void *);
 M2C_UNK SlgUnitStateBase_Phase4Pre();
 
-Ret801C8D28 fn_801C8D28(void *);
+Ret801C8D28 SlgUnit_UpdateTransform(void *);
 
 static inline void ActorCommand951B4(Obj80406E20V *p,s32 command) { p->m8019A3D0(command); } 
 static inline void ActorFinish951B4(Obj80406E20V *p) { p->m801B7410(); } 
@@ -106,23 +106,23 @@ M2C_UNK IzMtx_Copy(void *, s32);
 
 void SlgUnitStateBase_Phase3Pre();
 
-s32 fn_80184268(void *arg0, s32 arg1, s32 arg2);
+s32 SlgEvent_LoadEventScript(void *arg0, s32 arg1, s32 arg2);
 
 s32 SlgVoiceMan_PlayFile(void *, const char *, s32, f32);
 
-void fn_801BE378(void *arg0);
+void SlgUnitStateBase_RequestState(void *arg0);
 
 M2C_UNK SlgUnitStateBase_ctor();
 
-extern void fn_800F0240();
-extern void fn_800F02DC();
+extern void SlgMsgNode_OnMessage();
+extern void SlgUnitStateBase_CanChangeState();
 void SlgUnitStateHelpMe_Kill(SlgUnitStateHelpMe *arg0);
-void fn_8019519C(SlgUnitStateHelpMe *arg0);
+void SlgUnitStateHelpMe_Slot4C(SlgUnitStateHelpMe *arg0);
 void SlgUnitStateHelpMe_Phase1Pre(SlgUnitStateHelpMe *arg0);
 void SlgUnitStateHelpMe_Phase2Pre(SlgUnitStateHelpMe *arg0);
 M2C_UNK SlgUnitStateHelpMe_dtor(SlgUnitStateHelpMe *arg0, s32 arg1);
 void SlgUnitStateHelpMe_dtor_thunk(s32 arg0);
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -134,11 +134,11 @@ void *SlgUnitStateHelpMe_vtbl[22] = {
     &IzTask_Phase1Post, &SlgUnitStateHelpMe_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateBase_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateHelpMe_Kill, 0, 0,
-    &SlgUnitStateHelpMe_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_8019519C,
-    &fn_800F02DC, 0
+    &SlgUnitStateHelpMe_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgUnitStateHelpMe_Slot4C,
+    &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405A60 size 0x58 */
 
-void *SlgUnitStateHelpMe_ctor(SlgUnitStateHelpMe *arg0, s32 arg1, s32 arg2, Obj80406808 *arg3) {
+void *SlgUnitStateHelpMe_ctor(SlgUnitStateHelpMe *arg0, s32 arg1, s32 arg2, SlgFreeCursorUnit *arg3) {
     M2C_UNK SlgUnitStateBase_ctor();
 
     SlgUnitStateBase_ctor();
@@ -176,7 +176,7 @@ void SlgUnitStateHelpMe_Kill(SlgUnitStateHelpMe *arg0) {
     }
     SlgUnitStateBase_Kill(arg0);
 }
-void fn_8019519C(SlgUnitStateHelpMe *arg0) {
+void SlgUnitStateHelpMe_Slot4C(SlgUnitStateHelpMe *arg0) {
     Obj80406E20V *vObj80406E20V2 = (Obj80406E20V *)arg0->f4C;
     vObj80406E20V2->m8019A3D0(0x4F);
 }
@@ -220,21 +220,21 @@ typedef struct T_fn_801951B4_f0 {
     void * f8C;
 } T_fn_801951B4_f0;
 void SlgUnitStateHelpMe_Phase1Pre(SlgUnitStateHelpMe *arg0) {
-s32 fn_801661D0(s32);void *GnkNew(s32);void *fn_800B071C(void*,s32);
-void SlgMesWin_StartDisplayText(void*,s32);void SlgMesWin_IsEndDisplay(void*);void fn_80195970(SlgUnitStateHelpMe *,u32);
+s32 ArmsSysIsResourcePreLoadReady(s32);void *GnkNew(s32);void *GnuGtpa_Init(void*,s32);
+void SlgMesWin_StartDisplayText(void*,s32);void SlgMesWin_IsEndDisplay(void*);void SlgUnitStateHelpMe_CreateArmsAcrobata(SlgUnitStateHelpMe *,u32);
 M2C_UNK SlgUnit_CheckMdlNumber(s32,s32,s32,s32);s32 fn_801CD5D4(void);s32 SlgVoiceMan_PlayFile(void*,const char*,s32,f32);
 s32 HyObject_GetFrameCount(s32);void fn_80195B00(SlgUnitStateHelpMe *);s32 fn_801C113C(void*);
-void fn_801C410C(void*,s32,s32,s32);void fn_8019FC44(s32,s32,f32);
-s32 SlgUnit_HelpMeCalc(void*,void*);void fn_8019C7D0(void*,s32,s32);
-void fn_801CAC58(void*);void fn_801CBE8C(void*);Ret801C8D28 fn_801C8D28(void*);
-void fn_8016FB80(s32);void fn_8016F954(s32);void fn_8016F840(void*,s32);
-s32 fn_80168D2C(s32);s32 fn_80184268(void*,s32,s32);Ret801C3E70 fn_801C3E70(void*);void fn_801B8538(void*);
+void SlgUnitSys_LoadUnitStatic(void*,s32,s32,s32);void SlgFade_Start(s32,s32,f32);
+s32 SlgUnit_HelpMeCalc(void*,void*);void SlgMain_ChangeField(void*,s32,s32);
+void fn_801CAC58(void*);void SlgUnit_SaveTurnStartPos(void*);Ret801C8D28 SlgUnit_UpdateTransform(void*);
+void SlgCameraSysSetMode(s32);void SlgCameraSysSetTargetUnit(s32);void SlgCameraSys_SetMoveFrames(void*,s32);
+s32 fn_80168D2C(s32);s32 SlgEvent_LoadEventScript(void*,s32,s32);Ret801C3E70 fn_801C3E70(void*);void fn_801B8538(void*);
 extern T_fn_801951B4_p *gSlgMesWin;
 extern T_lbl_8056FFBC *gSlgWork;
 extern T_lbl_8056FFC8 *gSlgRoot;
 extern T_lbl_8056FF30 *gSlgCameraSys;
 
-M2C_UNK IzTask_Phase1Pre(); void fn_801BE378(void*);
+M2C_UNK IzTask_Phase1Pre(); void SlgUnitStateBase_RequestState(void*);
 s32 params[6];s32 value,cond,index;void *mgr; T_lbl_8056FFBC_f68 *other; T_fn_801951B4_p *p;f32 frame,limit,step;
 IzTask_Phase1Pre();
 if(arg0->f48&3)return;
@@ -249,10 +249,10 @@ return;
 {
 state0:
 {
-if(!fn_801661D0(5)){((void (*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(arg0,6,0,0,0,0.0f);return;}
-p=(T_fn_801951B4_p *)fn_80166244(5);
+if(!ArmsSysIsResourcePreLoadReady(5)){((void (*)(void*,s32,s32,s32,s32,f32))SlgUnitStateBase_RequestState)(arg0,6,0,0,0,0.0f);return;}
+p=(T_fn_801951B4_p *)ArmsSysGetResourcePreLoad(5);
 if(!p->f54 || !p->f58) value=0;else value=*p->f54;
-p=(T_fn_801951B4_p *)GnkNew(8);if(p)p=(T_fn_801951B4_p *)fn_800B071C(p,value);
+p=(T_fn_801951B4_p *)GnkNew(8);if(p)p=(T_fn_801951B4_p *)GnuGtpa_Init(p,value);
 arg0->f74=p;if(!p)return;
 index=arg0->f68->f94-1;
 params[0]=1;params[1]=(s32)p;params[2]=index;*(f32*)&params[3]=0.0f;params[4]=1;params[5]=0;
@@ -264,7 +264,7 @@ state1:
 p=gSlgMesWin;cond=p?p->f4&0x08000000:0;
 if(!cond)return;
 if(p)SlgMesWin_IsEndDisplay(p);
-fn_80195970(arg0,1);SlgUnit_CheckMdlNumber((s32)arg0->f4C,71,0,-1);
+SlgUnitStateHelpMe_CreateArmsAcrobata(arg0,1);SlgUnit_CheckMdlNumber((s32)arg0->f4C,71,0,-1);
 ActorCommand951B4((Obj80406E20V *)arg0->f4C,76);
 gSlgWork->f8C=1;
 mgr=(gSlgMain?gSlgMain->fA8:0);SlgVoiceMan_PlayFile(mgr,(const char*)fn_801CD5D4(),0,0.0f);
@@ -276,17 +276,17 @@ if(frame-15.0f*step>limit)return;
 fn_80195B00(arg0);
 other=gSlgWork->f68;value=fn_801C113C(arg0->f68);
 cond=fn_801C113C(other);if(cond!=value) {
-fn_801C410C((gSlgMain?gSlgMain->f88:0),arg0->f68->f90,gSlgWork->f68->f454,0);
+SlgUnitSys_LoadUnitStatic((gSlgMain?gSlgMain->f88:0),arg0->f68->f90,gSlgWork->f68->f454,0);
 arg0->f4|=1;arg0->f68=0;
 }
-fn_8019FC44(-1,1,30.0f);arg0->f64=30.0f;arg0->f60++;
+SlgFade_Start(-1,1,30.0f);arg0->f64=30.0f;arg0->f60++;
 state3:
 if(arg0->f64>0.0f) {step=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000)?0.0f:gSlgRoot->f50; arg0->f64-=step; return;}
 if((arg0->f4&1) && !arg0->f68)return;
-fn_8019FC44(0,1,0.0f);
+SlgFade_Start(0,1,0.0f);
 arg0->f68->fB0|=1;ActorCommand951B4((Obj80406E20V *)arg0->f4C,77);
 SlgUnit_HelpMeCalc(arg0->f68,arg0->f4C);
-if(arg0->f4&2) {fn_801C16CC((Obj80406E20V *)arg0->f68, arg0->f4C->f454);fn_8019C7D0(gSlgMain,arg0->f4C->f454,0);}
+if(arg0->f4&2) {fn_801C16CC((Obj80406E20V *)arg0->f68, arg0->f4C->f454);SlgMain_ChangeField(gSlgMain,arg0->f4C->f454,0);}
 p=(T_fn_801951B4_p *)arg0->f68;
 p->fBC=p->f474;
 p->fC0=p->f478;
@@ -299,42 +299,42 @@ p->fF0=p->f488;
 p->fF4=p->f48C;
 p->fF8=p->f490;
 p->fA4|=0x02000000;p->fB0|=0x40;
-fn_801CAC58(arg0->f68);fn_801CBE8C(arg0->f68);fn_801C8D28(arg0->f68);
+fn_801CAC58(arg0->f68);SlgUnit_SaveTurnStartPos(arg0->f68);SlgUnit_UpdateTransform(arg0->f68);
 arg0->f64=30.0f;SlgUnit_CheckMdlNumber((s32)arg0->f4C,9,0,-1);arg0->f4C->fB0|=0x08000000;
-fn_8016FB80(2);fn_8016F954(arg0->f68->f90);
+SlgCameraSysSetMode(2);SlgCameraSysSetTargetUnit(arg0->f68->f90);
 value=arg0->f68->fF0;if(gSlgCameraSys)gSlgCameraSys->f70=value;
-fn_8016F840((gSlgMain?gSlgMain->f8C:0),0);ActorCommand951B4((Obj80406E20V *)arg0->f4C,78);
-gSlgWork->f8C=0;fn_80195970(arg0,0);arg0->f60++;return;
+SlgCameraSys_SetMoveFrames((gSlgMain?gSlgMain->f8C:0),0);ActorCommand951B4((Obj80406E20V *)arg0->f4C,78);
+gSlgWork->f8C=0;SlgUnitStateHelpMe_CreateArmsAcrobata(arg0,0);arg0->f60++;return;
 state4:
 p=(T_fn_801951B4_p *)((gSlgMain?gSlgMain->f8C:0));other=(T_lbl_8056FFBC_f68 *)((gSlgMain?(*(T_fn_801951B4_f0 * const *)&gSlgMain)->f8C:0));
-fn_8016F840(p,other->f54->f4);
+SlgCameraSys_SetMoveFrames(p,other->f54->f4);
 if(arg0->f64>0.0f) {step=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000)?0.0f:gSlgRoot->f50; arg0->f64-=step; return;}
 arg0->f68->fB0&=~1;arg0->f64=10.0f;arg0->f60++;
 state5:
 p=(T_fn_801951B4_p *)((gSlgMain?gSlgMain->f8C:0));other=(T_lbl_8056FFBC_f68 *)((gSlgMain?(*(T_fn_801951B4_f0 * const *)&gSlgMain)->f8C:0));
-fn_8016F840(p,other->f54->f4);
+SlgCameraSys_SetMoveFrames(p,other->f54->f4);
 if(arg0->f64>0.0f) {step=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000)?0.0f:gSlgRoot->f50; arg0->f64-=step; return;}
-mgr=(gSlgMain?gSlgMain->f98:0);fn_80184268(mgr,fn_80168D2C((s32)(gSlgMain?(*(T_fn_801951B4_f0 * const *)&gSlgMain)->f7C:0)),0);arg0->f60++;
+mgr=(gSlgMain?gSlgMain->f98:0);SlgEvent_LoadEventScript(mgr,fn_80168D2C((s32)(gSlgMain?(*(T_fn_801951B4_f0 * const *)&gSlgMain)->f7C:0)),0);arg0->f60++;
 state6:
 if((gSlgMain?gSlgMain->f98:0)->f64!=0)return;
-fn_8016FB80(1);fn_801C3E70((gSlgMain?gSlgMain->f88:0));fn_801B8538(arg0->f4C);
+SlgCameraSysSetMode(1);fn_801C3E70((gSlgMain?gSlgMain->f88:0));fn_801B8538(arg0->f4C);
 ActorFinish951B4((Obj80406E20V *)arg0->f4C);
-((void (*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(arg0,6,0,0,0,0.0f);return;
+((void (*)(void*,s32,s32,s32,s32,f32))SlgUnitStateBase_RequestState)(arg0,6,0,0,0,0.0f);return;
 }
 }
 void SlgUnitStateHelpMe_Phase2Pre(SlgUnitStateHelpMe *arg0) {
     M2C_UNK IzTask_Phase2Pre();
-    s32 fn_801C4220(void *arg0);
+    s32 SlgUnitSys_IsUnitStaticLoaded(void *arg0);
     s32 SlgUnits_FindById(void *, s32);
     extern S8019C7D0 *gSlgMain;
     extern T_lbl_8056FFBC *gSlgWork;
-    Obj80406808 *p;
+    SlgFreeCursorUnit *p;
 
     IzTask_Phase2Pre();
     if ((arg0->f48 & 3) == 0 && arg0->f60 == 3
         && (arg0->f4 & 1) != 0) {
-        if (fn_801C4220(gSlgMain != NULL ? gSlgMain->f88 : NULL) != 0) {
-            p = (Obj80406808 *)SlgUnits_FindById(gSlgWork->f64,
+        if (SlgUnitSys_IsUnitStaticLoaded(gSlgMain != NULL ? gSlgMain->f88 : NULL) != 0) {
+            p = (SlgFreeCursorUnit *)SlgUnits_FindById(gSlgWork->f64,
                             (gSlgMain != NULL ? gSlgMain->f88 : 0)->f9C);
             arg0->f68 = p;
             p->fB0 |= 1;
@@ -342,9 +342,9 @@ void SlgUnitStateHelpMe_Phase2Pre(SlgUnitStateHelpMe *arg0) {
     }
 }
 
-void fn_80195970(SlgUnitStateHelpMe *arg0, u32 arg1) {
+void SlgUnitStateHelpMe_CreateArmsAcrobata(SlgUnitStateHelpMe *arg0, u32 arg1) {
  SlgArmsAcrobata **slot;
- Obj803EC338 *manager;
+ GnuCameraCtrl *manager;
  s32 kind;
  void *obj;
  s32 value;
@@ -353,7 +353,7 @@ void fn_80195970(SlgUnitStateHelpMe *arg0, u32 arg1) {
  case 1: { BOOL check=Actor_IsOne(arg0->f4C); if(check) return; kind=4; break; }
  default: return;
  }
- manager=(Obj803EC338 *)fn_80166244(5);
+ manager=(GnuCameraCtrl *)ArmsSysGetResourcePreLoad(5);
  slot=&arg0->f6C[arg1];
  if(*slot) { Obj80406E20V *vObj80406E20V3 = (Obj80406E20V *)*slot; vObj80406E20V3->m800074F8(); *slot=0; }
  obj=GnkTask_New(0x4C);
@@ -361,14 +361,14 @@ void fn_80195970(SlgUnitStateHelpMe *arg0, u32 arg1) {
  *slot=(SlgArmsAcrobata *)obj;
  if(!(s32 *)manager->f4C_s||!manager->f50_s) value=0;
  else value=*(s32 *)manager->f4C_s;
- fn_80147AE4(*slot,value,kind,0);
+ SlgArmsAcrobata_Start(*slot,value,kind,0);
  (*slot)->f18&=0xF10F7FFF;
  switch(arg1) {
  case 0:
- obj=arg0->f68; fn_801C8D28(obj);
+ obj=arg0->f68; SlgUnit_UpdateTransform(obj);
  IzMtx_Copy((u8*)(*slot)->f34+0x10,(s32)((u8*)obj+0x150)); break;
  case 1:
- obj=arg0->f4C; fn_801C8D28(obj);
+ obj=arg0->f4C; SlgUnit_UpdateTransform(obj);
  IzMtx_Copy((u8*)(*slot)->f34+0x10,(s32)((u8*)obj+0x150));
  fn_8001AEA4((*slot)->f34,arg0->f4C->f1A8); break;
  }
@@ -408,21 +408,21 @@ static void fn_80197728(SlgUnitStateHelpMe *arg0) {
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019C7D0(void *arg0, s32 arg1, s32 arg2);
+void SlgMain_ChangeField(void *arg0, s32 arg1, s32 arg2);
 
 void SlgMesWin_IsEndDisplay(void *arg0);
 
 void SlgMesWin_StartDisplayText(void *arg0, s32 arg1);
 
-void fn_8019FC44(s32 arg0, s32 arg1, f32 farg0);
+void SlgFade_Start(s32 arg0, s32 arg1, f32 farg0);
 
 extern const char lbl_803C2BB0[];
 
 Ret801C3E70 fn_801C3E70(void *);
 
-void fn_801C410C(void *arg0,s32 arg1,s32 arg2,s32 arg3);
+void SlgUnitSys_LoadUnitStatic(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 
-s32 fn_801C4220(void *arg0);
+s32 SlgUnitSys_IsUnitStaticLoaded(void *arg0);
 
 void fn_801CAC58(void *arg0);
 

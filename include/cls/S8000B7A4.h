@@ -1,6 +1,6 @@
 #ifndef CLS_S8000B7A4_H
 #define CLS_S8000B7A4_H
-/* S8000B7A4: first parameter of fn_8000B7A4, fn_8000B860, fn_8000B914, fn_800D8148 */
+/* S8000B7A4: first parameter of SysMemCard_StateCheckCard, SysMemCard_StateRecheckCard, SysMemCard_StateCheckFile, SysSaveLoadBase_SetWait */
 #define S8000B7A4_MEMBERS \
     u8 p0[0x64]; \
     s32 f64; \

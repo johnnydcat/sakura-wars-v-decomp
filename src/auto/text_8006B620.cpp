@@ -1,6 +1,6 @@
 /* Functions from 0x8006B620 to 0x8006EF18, a part of text_8006A228.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E71D0.h"
+#include "cls/GnkDebugMenuBase.h"
 #include "cls/MrsUnit.h"
 #include "cls/Obj8040A4D0.h"
 #include "cls/S80362BB0.h"
@@ -10,7 +10,7 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* S8006C970: first parameter of fn_8006C970 */
+/* S8006C970: first parameter of MrsDebugGamma_ResetEntry */
 #define S8006C970_MEMBERS \
     u8 p0[0x120]; \
     s32 f120;
@@ -19,13 +19,13 @@ typedef struct S8006C970 { S8006C970_MEMBERS } S8006C970;
 typedef struct S8006CC90 {
     struct S8006CC90_f0 *f0;
 } S8006CC90;
-/* Obj803E7928: vtable lbl_803E7928 (auto/text_8006B620.c) */
-#define Obj803E7928_MEMBERS \
+/* MrsDebugPlaneList: vtable MrsDebugPlaneList_vtbl (auto/text_8006B620.c) */
+#define MrsDebugPlaneList_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
     u8 p8[0x2C]; \
     s32 f34;
-typedef struct Obj803E7928 { Obj803E7928_MEMBERS } Obj803E7928;
+typedef struct MrsDebugPlaneList { MrsDebugPlaneList_MEMBERS } MrsDebugPlaneList;
 #include "cls/IzPadClient.h"
 #include "cls/IzHslElement.h"
 /* pointee structs (pointer analysis, s58) */
@@ -68,7 +68,7 @@ struct T_fn_8006B8CC_obj { T_fn_8006B8CC_obj_MEMBERS };
     struct T_fn_8006BA14_item_fA8 *fA8; \
     s32 fAC; \
     u8 pB0[0x4]; \
-    struct Obj803E71D0 *fB4;
+    struct GnkDebugMenuBase *fB4;
 struct T_fn_8006BA14_item { T_fn_8006BA14_item_MEMBERS };
 #define T_fn_8006BA14_item_fA8_MEMBERS \
     u8 p0[0x74]; \
@@ -91,7 +91,7 @@ typedef struct T_fn_8006E780_o {
     u8 pC4[0x10];
     s32 fD4;
 } T_fn_8006E780_o;
-/* Obj803E7A88: vtable lbl_803E7A88 (auto/text_8006B620.c) */
+/* Obj803E7A88: vtable MrsDebugGammaRoot_vtbl (auto/text_8006B620.c) */
 #define Obj803E7A88_MEMBERS
 
 void IzDbgPrint(f32, f32, const char *, ...);
@@ -107,7 +107,7 @@ s32 GnkNew(s32);
 
 extern S80362BB0 *gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef struct Names8006C694 { const char *names[6]; } Names8006C694;
 typedef struct Params8006C694 { u32 kind; f32 values[6]; u32 flags; } Params8006C694;
@@ -117,7 +117,7 @@ extern const Params8006C694 lbl_803B84D8;
 
 typedef struct Node8006CA80 { void *vtable; s32 kind; void *str; union { s32 integer; f32 real; } value; s32 type; void *name; } Node8006CA80;
 typedef struct PlainValue8006CA80 { S8006CC90_f0 *str; s32 value; s32 flags; } PlainValue8006CA80;
-extern void *lbl_803E7A88[];
+extern void *MrsDebugGammaRoot_vtbl[];
 
 typedef struct Unk80064A44Value { u32 value; s32 type; } Unk80064A44Value;
 
@@ -134,7 +134,7 @@ typedef struct Unk80065930 {
 struct DelObj0 { virtual ~DelObj0(); };
 
 M2C_UNK GnkDebugMenuBase_dtor(void *, s32);
-extern void *lbl_803E7960[];
+extern void *MrsDebugGamma_vtbl[];
 
 struct VTask {
     u8 pad[0x10];
@@ -170,9 +170,9 @@ f32 GnuValue_GetFloat(void *);
 M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
 
-void fn_8007FCE8(void *, void *);
-void fn_8006C694(Obj803E7960 *, s32, f32 *);
-void fn_8006C970(S8006C970 *, s32, M2C_UNK);
+void MrsScene_SetPalette(void *, void *);
+void MrsDebugGamma_SetEntry(MrsDebugGamma *, s32, f32 *);
+void MrsDebugGamma_ResetEntry(S8006C970 *, s32, M2C_UNK);
 extern const Params8006C694 lbl_803B8460;
 extern const Params8006C694 lbl_803B8480;
 extern const Params8006C694 lbl_803B84A0;
@@ -185,7 +185,7 @@ s32 GnkEnvPush(void);
 
 s32 GnkEnvPop(void);
 
-void fn_8000FCF8(void);
+void GnkEnvSelectLast(void);
 
 void * GnkDebugMenu_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
@@ -193,11 +193,11 @@ void GnkDebugMenu_Phase3Pre(void *arg0);
 
 void GnkDebugMenu_Phase3Post(void *arg0);
 
-void fn_80063A90(void);
+void GnkDebugMenu_OnActivate(void);
 
 void GnkDebugMenu_Input(void *arg0);
 
-s32 fn_80063C24(void);
+s32 GnkDebugMenuBase_Slot44(void);
 
 void GnkDebugMenuBase_SetValue(void *arg0, void *arg1);
 
@@ -290,8 +290,8 @@ char lbl_803E7808[9] = "Palette ";
 
 void MrsDebugPlane_Phase2Pre(MrsDebugPlane *arg0) {
 s32 MrsGetUnit(s32);
-void *fn_8007F9D4(s32,s32);
-void *fn_8007FA0C(s32,void *,s32);
+void *MrsScene_GetFirstPlane(s32,s32);
+void *MrsScene_GetNextPlane(s32,void *,s32);
 void IzTask_Phase2Pre(void *);
 s32 id;
 MrsPlane *p;
@@ -299,14 +299,14 @@ id=MrsGetUnit(0x105);
 if(!id) { IzTask_Phase2Pre(arg0); return; }
 arg0->fF8=0;
 arg0->fF0=-1;
-p=(MrsPlane *)fn_8007F9D4(id,-1);
+p=(MrsPlane *)MrsScene_GetFirstPlane(id,-1);
 while(p) {
 if(((u32)arg0->fF4)==((u32)p->fA0)) arg0->fF0=arg0->fF8;
 arg0->fF8++;
-p=(MrsPlane *)fn_8007FA0C(id,p,-1);
+p=(MrsPlane *)MrsScene_GetNextPlane(id,p,-1);
 }
 if(arg0->fF0==-1) {
-p=(MrsPlane *)fn_8007F9D4(id,-1);
+p=(MrsPlane *)MrsScene_GetFirstPlane(id,-1);
 if(p) {
 arg0->fF0=0;
 arg0->fF4 = (s32)((u32)p->fA0);
@@ -316,9 +316,9 @@ if(arg0->fF0==-1) arg0->fF4 = 0;
 IzTask_Phase2Pre(arg0);
 }
 
-void fn_8006B770(MrsDebugPlane *arg0) {
- void *fn_8007F9D4(s32,s32);
- void *fn_8007FA0C(s32,void *,s32);
+void MrsDebugPlane_Input(MrsDebugPlane *arg0) {
+ void *MrsScene_GetFirstPlane(s32,s32);
+ void *MrsScene_GetNextPlane(s32,void *,s32);
  s32 MrsGetUnit(s32);
  s32 handle;
  s32 changed;
@@ -338,8 +338,8 @@ void fn_8006B770(MrsDebugPlane *arg0) {
  if(arg0->f38->f28->f50&0x100010) fn_800643FC(arg0,1);
  if(changed) {
  index=arg0->fF0;
- node=(MrsPlane *)fn_8007F9D4(handle,-1);
- while(node && index>0) { node=(MrsPlane *)fn_8007FA0C(handle,node,-1); index--; }
+ node=(MrsPlane *)MrsScene_GetFirstPlane(handle,-1);
+ while(node && index>0) { node=(MrsPlane *)MrsScene_GetNextPlane(handle,node,-1); index--; }
  if(node) arg0->fF4=node->fA0;
  else arg0->fF4=0;
  }
@@ -349,14 +349,14 @@ void fn_8006B770(MrsDebugPlane *arg0) {
 void MrsDebugPlane_Phase3Pre(MrsDebugPlane *arg0) {
  void GnkDebugMenuBase_Printf(void *,void *,...);
  s32 MrsGetUnit(s32);
- void *fn_8007F8AC(s32,s32);
+ void *MrsScene_FindPlane(s32,s32);
  s32 id;
  T_fn_8006B8CC_obj *obj;
  Obj803E71D0_f38 *p;
  id=MrsGetUnit(0x105);
  if(id && fn_80064378(arg0)) {
  GnkDebugMenuBase_DrawName(arg0);
- obj=(T_fn_8006B8CC_obj *)fn_8007F8AC(id,arg0->fF4);
+ obj=(T_fn_8006B8CC_obj *)MrsScene_FindPlane(id,arg0->fF4);
  if(obj) {
  if(obj->f9C==1) GnkDebugMenuBase_Printf(arg0,lbl_803E773C,obj->f94,obj->f98);
  else GnkDebugMenuBase_Printf(arg0,lbl_8056EDA4,obj->f94);
@@ -380,17 +380,17 @@ void *MrsDebugPlaneFace_ctor(MrsDebugPlaneFace *arg0, s32 arg1, s32 arg2, s32 ar
 
 void MrsDebugPlaneFace_Phase2Pre(MrsDebugPlaneFace *arg0) {
  s32 MrsGetUnit(s32);
- void *fn_8007F8AC(s32,s32);
- void *fn_80079A30(void*,s32);
- void *fn_80079A64(void*,void*,s32);
+ void *MrsScene_FindPlane(s32,s32);
+ void *MrsPlane_GetFirstLayer(void*,s32);
+ void *MrsPlane_GetNextLayer(void*,void*,s32);
  void IzTask_Phase2Pre(void*);
  void *group; s32 handle; T_fn_8006BA14_item *item; T_fn_8006BA14_item_fA8 *data;
  handle=MrsGetUnit(0x105);
  if(handle) {
  if(((u32)arg0->fF8)!=((u32)arg0->fF4)) {
- group=fn_8007F8AC(handle,arg0->fF8);
+ group=MrsScene_FindPlane(handle,arg0->fF8);
  if(group) {
- for(item=(T_fn_8006BA14_item *)fn_80079A30(group,-1);item;item=(T_fn_8006BA14_item *)fn_80079A64(group,item,-1)) {
+ for(item=(T_fn_8006BA14_item *)MrsPlane_GetFirstLayer(group,-1);item;item=(T_fn_8006BA14_item *)MrsPlane_GetNextLayer(group,item,-1)) {
  item->fAC=0;
  data=item->fA8;
  data->f74=(data->f74&0xFFFFFF00)|0xFF;
@@ -401,15 +401,15 @@ void MrsDebugPlaneFace_Phase2Pre(MrsDebugPlaneFace *arg0) {
  arg0->fF0=-2;
  arg0->fF8 = (s32)((u32)arg0->fF4);
  }
- group=fn_8007F8AC(handle,arg0->fF4);
+ group=MrsScene_FindPlane(handle,arg0->fF4);
  if(group) {
  arg0->f100=0;
- for(item=(T_fn_8006BA14_item *)fn_80079A30(group,-1);item;item=(T_fn_8006BA14_item *)fn_80079A64(group,item,-1)) {
+ for(item=(T_fn_8006BA14_item *)MrsPlane_GetFirstLayer(group,-1);item;item=(T_fn_8006BA14_item *)MrsPlane_GetNextLayer(group,item,-1)) {
  if(item->fA0==2) ++arg0->f100;
  }
  IzTask_Phase2Pre(arg0);
  arg0->f100=0;
- for(item=(T_fn_8006BA14_item *)fn_80079A30(group,-1);item;item=(T_fn_8006BA14_item *)fn_80079A64(group,item,-1)) {
+ for(item=(T_fn_8006BA14_item *)MrsPlane_GetFirstLayer(group,-1);item;item=(T_fn_8006BA14_item *)MrsPlane_GetNextLayer(group,item,-1)) {
  if(item->fA0==2) {
  if(arg0->fF0==arg0->f100) {
  item->fAC=1;
@@ -426,7 +426,7 @@ void MrsDebugPlaneFace_Phase2Pre(MrsDebugPlaneFace *arg0) {
  }
 }
 
-void fn_8006BC0C(MrsDebugPlaneFace *arg0) {
+void MrsDebugPlaneFace_Input(MrsDebugPlaneFace *arg0) {
 void fn_800643FC(void *,s32);
 s32 temp_r0; s32 temp_r4;
 if(arg0->f38->f28->f60&8){
@@ -447,14 +447,14 @@ if(arg0->f38->f28->f50&0x100010)fn_800643FC(arg0,1);
 void MrsDebugPlaneFace_Phase3Pre(MrsDebugPlaneFace *arg0) {
 void GnkDebugMenuBase_Printf(void *,void *,...);
 s32 MrsGetUnit(s32);
-void *fn_8007F8AC(s32,s32);
+void *MrsScene_FindPlane(s32,s32);
 s32 id;
 Obj803E71D0_f38 *p;
 if (fn_80064378(arg0)) {
 id = MrsGetUnit(0x105);
 if(id) {
 GnkDebugMenuBase_DrawName(arg0);
-if(fn_8007F8AC(id,arg0->fF4)) {
+if(MrsScene_FindPlane(id,arg0->fF4)) {
 switch(arg0->fF0) {
 case -2: GnkDebugMenuBase_Printf(arg0,lbl_8056EDB0); break;
 case -1: GnkDebugMenuBase_Printf(arg0,lbl_8056EDB8); break;
@@ -467,11 +467,11 @@ p->f1C += p->fC;
 }
 }
 
-void *fn_8006BDC4(Obj803E7960 *arg0,s32 arg1) {
+void *MrsDebugGamma_dtor(MrsDebugGamma *arg0,s32 arg1) {
 DelObj0 *p;
 if(arg0) {
 p=((DelObj0*)arg0->f11C);
-arg0->f10=lbl_803E7960;
+arg0->f10=MrsDebugGamma_vtbl;
 if(p) {delete p;arg0->f11C=0;}
 p=((DelObj0*)arg0->f120);
 if(p) {delete p;arg0->f120=0;}
@@ -481,7 +481,7 @@ if(arg1>0) GnkTask_Delete(arg0);
 return arg0;
 }
 
-void *fn_8006BE90(void *arg0, s32 arg1) {
+void *MrsDebugGammaRoot_dtor(void *arg0, s32 arg1) {
     M2C_UNK IzHslElement_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
@@ -496,7 +496,7 @@ void *fn_8006BE90(void *arg0, s32 arg1) {
 
 typedef struct Names8006C694Words { u32 w[sizeof(Names8006C694) / 4]; } Names8006C694Words; /* Names8006C694 as words: C++ would copy it member by member */
 typedef struct Params8006C694Words { u32 w[sizeof(Params8006C694) / 4]; } Params8006C694Words; /* Params8006C694 as words: C++ would copy it member by member */
-void fn_8006BEE8(Obj803E7960 *arg0) {
+void MrsDebugGamma_Phase2Pre(MrsDebugGamma *arg0) {
 s32 MrsGetUnit(s32);
 Params8006C694 params;
 f32 vals[6];
@@ -543,14 +543,14 @@ q4=((VValue*)arg0->f10C)->v13();params.values[2]=GnuValue_GetFloat(&q4);
 q5=((VValue*)arg0->f100)->v13();params.values[3]=GnuValue_GetFloat(&q5);
 q6=((VValue*)arg0->f108)->v13();params.values[4]=GnuValue_GetFloat(&q6);
 q7=((VValue*)arg0->f110)->v13();params.values[5]=GnuValue_GetFloat(&q7);
-fn_8007FCE8((void*)handle,&params);
+MrsScene_SetPalette((void*)handle,&params);
 q8=((VValue*)arg0->fFC)->v13();vals[0]=GnuValue_GetFloat(&q8);
 q9=((VValue*)arg0->f104)->v13();vals[1]=GnuValue_GetFloat(&q9);
 q10=((VValue*)arg0->f10C)->v13();vals[2]=GnuValue_GetFloat(&q10);
 q11=((VValue*)arg0->f100)->v13();vals[3]=GnuValue_GetFloat(&q11);
 q12=((VValue*)arg0->f108)->v13();vals[4]=GnuValue_GetFloat(&q12);
 q13=((VValue*)arg0->f110)->v13();vals[5]=GnuValue_GetFloat(&q13);
-fn_8006C694(arg0,arg0->f124,vals);
+MrsDebugGamma_SetEntry(arg0,arg0->f124,vals);
 break;
 case 8:
 o=((VValue*)arg0->fF4);*(f32*)&e0.value=1.0f;e0.type=2;o->v14(&e0);
@@ -562,10 +562,10 @@ o=((VValue*)arg0->f108);*(f32*)&e5.value=1.0f;e5.type=2;o->v14(&e5);
 o=((VValue*)arg0->f10C);*(f32*)&e6.value=1.0f;e6.type=2;o->v14(&e6);
 o=((VValue*)arg0->f110);*(f32*)&e7.value=1.0f;e7.type=2;o->v14(&e7);
 *(Params8006C694Words *)&params2 = *(Params8006C694Words *)&lbl_803B8480;
-fn_8007FCE8((void*)handle,&params2);
+MrsScene_SetPalette((void*)handle,&params2);
 break;
 case 9:
-((void (*)(void *, s32))fn_8006C970)(arg0, arg0->f124);
+((void (*)(void *, s32))MrsDebugGamma_ResetEntry)(arg0, arg0->f124);
 break;
 }
 }
@@ -574,18 +574,18 @@ break;
 }
 
 s32 MrsGetUnit(s32);
-s32 fn_8006CA80(Obj803E7960 *, s32);
+s32 MrsDebugGamma_GetEntry(MrsDebugGamma *, s32);
 s32 IzHslElement_GetChild(s32, s32);
 
 s32 IzHslElement_GetNext(s32);
 
-void fn_8006C4A4(Obj803E7960 *arg0, s32 arg1) {
+void MrsDebugGamma_ApplyEntry(MrsDebugGamma *arg0, s32 arg1) {
     s32 MrsGetUnit(s32);
-    s32 fn_8006CA80(Obj803E7960 *, s32);
+    s32 MrsDebugGamma_GetEntry(MrsDebugGamma *, s32);
     s32 IzHslElement_GetChild(s32, s32);
     f32 IzHslValue_GetFloat(s32);
     s32 IzHslElement_GetNext(s32);
-    void fn_8007FCE8(void *, void *);
+    void MrsScene_SetPalette(void *, void *);
     f32 vals[6];
     Params8006C694 s;
     FloatValue8006C694 a, b, c, d, e, f;
@@ -599,7 +599,7 @@ void fn_8006C4A4(Obj803E7960 *arg0, s32 arg1) {
     if (i == 0) {
         return;
     }
-    node = IzHslElement_GetChild(fn_8006CA80(arg0, arg1), 0);
+    node = IzHslElement_GetChild(MrsDebugGamma_GetEntry(arg0, arg1), 0);
     p = vals;
     n = 0;
     do {
@@ -615,7 +615,7 @@ void fn_8006C4A4(Obj803E7960 *arg0, s32 arg1) {
     s.values[3] = vals[3];
     s.values[4] = vals[4];
     s.values[5] = vals[5];
-    fn_8007FCE8((void *) i, &s);
+    MrsScene_SetPalette((void *) i, &s);
     obj = ((VValue*)arg0->fFC);
     a.value = vals[0];
     a.type = 2;
@@ -642,7 +642,7 @@ void fn_8006C4A4(Obj803E7960 *arg0, s32 arg1) {
     obj->v14(&f);
 }
 
-void fn_8006C694(Obj803E7960 *arg0, s32 arg1, f32 *arg2) {
+void MrsDebugGamma_SetEntry(MrsDebugGamma *arg0, s32 arg1, f32 *arg2) {
     M2C_UNK IzFree(void *,s32);
     void *IzStringRep_Create(void *,const char *,s32,s32);
     unsigned long strlen(const char *);
@@ -663,7 +663,7 @@ void fn_8006C694(Obj803E7960 *arg0, s32 arg1, f32 *arg2) {
     s32 type=1;
     handle=MrsGetUnit(0x105);
     if(handle) {
-        node=(Node8006CA80*)IzHslElement_GetChild(fn_8006CA80(arg0,arg1),0);
+        node=(Node8006CA80*)IzHslElement_GetChild(MrsDebugGamma_GetEntry(arg0,arg1),0);
         *(Names8006C694Words *)&names = *(Names8006C694Words *)&lbl_803B84C0;
         value=arg2; namep=names.names;
         for(i=0;i<6;i++,value++,namep++) {
@@ -692,12 +692,12 @@ void fn_8006C694(Obj803E7960 *arg0, s32 arg1, f32 *arg2) {
         *(Params8006C694Words *)&params = *(Params8006C694Words *)&lbl_803B84D8;
         params.values[0]=arg2[0];params.values[1]=arg2[1];params.values[2]=arg2[2];
         params.values[3]=arg2[3];params.values[4]=arg2[4];params.values[5]=arg2[5];
-        fn_8007FCE8((void*)handle,&params);
+        MrsScene_SetPalette((void*)handle,&params);
     }
 }
 
-void fn_8006C970(S8006C970 *arg0, s32 arg1, M2C_UNK arg_sp0) {
-void fn_8006C694(Obj803E7960 *, s32, f32 *);
+void MrsDebugGamma_ResetEntry(S8006C970 *arg0, s32 arg1, M2C_UNK arg_sp0) {
+void MrsDebugGamma_SetEntry(MrsDebugGamma *, s32, f32 *);
 s32 IzHslValue_GetInt(void *);
 f32 IzHslValue_GetFloat(s32);
 s32 IzHslElement_GetChild(s32, M2C_UNK);
@@ -725,7 +725,7 @@ child=IzHslElement_GetNext(child);
 i++;
 dst++;
 } while(i<6);
-fn_8006C694((Obj803E7960 *)arg0,arg1,values);
+MrsDebugGamma_SetEntry((MrsDebugGamma *)arg0,arg1,values);
 return;
 }
 }
@@ -735,13 +735,13 @@ values[2]=1.0f;
 values[3]=1.0f;
 values[4]=1.0f;
 values[5]=1.0f;
-fn_8006C694((Obj803E7960 *)arg0,arg1,values);
+MrsDebugGamma_SetEntry((MrsDebugGamma *)arg0,arg1,values);
 }
 
 typedef struct V_fn_8006CA80_allocated {
     void* f0;
 } V_fn_8006CA80_allocated;
-s32 fn_8006CA80(Obj803E7960 *arg0,s32 arg1) {
+s32 MrsDebugGamma_GetEntry(MrsDebugGamma *arg0,s32 arg1) {
 void IzHslElement_ctorRoot(void *);
 void *IzHslElement_AddChild(void *);
 void *IzStringRep_Create(void *,const char *,s32,s32);
@@ -761,7 +761,7 @@ s32 len,i;
 Node8006CA80 *node;
 if(!arg0->f11C) {
 allocated=(V_fn_8006CA80_allocated *)GnkNew(0x30);
-if(allocated) { IzHslElement_ctorRoot(allocated); allocated->f0=lbl_803E7A88; }
+if(allocated) { IzHslElement_ctorRoot(allocated); allocated->f0=MrsDebugGammaRoot_vtbl; }
 arg0->f11C=allocated;
 }
 node=(Node8006CA80 *)IzHslElement_GetChildNamed(((s32)arg0->f11C),lbl_8056ED94,0);
@@ -829,7 +829,7 @@ struct SelOpt8006EDB4 {
     s32 value;
     s32 enabled;
     /* value/enabled are zeroed in the init list and set in the body: the dead zero stores make mwcc create each
-       array's base register before the stored values (fn_8006EDB4's register order; same shape as fn_801EDDF0). */
+       array's base register before the stored values (MrsDebugScene_SInit's register order; same shape as AmvDebug_SInit). */
     SelOpt8006EDB4(const char *n, s32 v) : name(n), value(0), enabled(0) { value = v; enabled = 1; }
 };
 static SelOpt8006EDB4 sGrid8006EDB4[2] = { SelOpt8006EDB4("[GRD]", 0), SelOpt8006EDB4("[PLN]", 1) };
@@ -1060,16 +1060,16 @@ arg0->f104 = obj;
 return arg0;
 }
 
-void *fn_8007F8AC(s32,s32);
+void *MrsScene_FindPlane(s32,s32);
 void MrsUnit_PostCommand3(s32,s32,void*,void*,void*);
-void fn_80080030(s32,s32,s32);
-void fn_8007FFAC(s32,s32,s32);
+void MrsScene_SetEye(s32,s32,s32);
+void MrsScene_SetMouth(s32,s32,s32);
 M2C_UNK MrsUnit_PostCommand0(s32,s32);
-void fn_80079B04(void*);
-void fn_80079A98(void*,void*);
+void MrsPlane_ResetPalette(void*);
+void MrsPlane_SetPalette(void*,void*);
 
 u8 IzPadClient_GetDeviceType(void*);
-s16 fn_8037F754(void*,s32);
+s16 IzPadClient_GetAxis(void*,s32);
 
 /* 0.01f precedes MrsDebugScene_Phase2Pre's other constants in the file's float pool (0x8057180C), although MrsDebugScene_Phase2Pre uses 0.0f first:
    a function compiled before it owned the literal and the game's linker stripped it. Ours is unreferenced and stripped too. */
@@ -1124,8 +1124,8 @@ s32 set26[2];
     VValue *vT;
  VValue *v_t;
  if(!manager) {GnkDebugMenu_Phase2Pre(arg0);return;}
- Obj803E71D0 *link=(Obj803E71D0 *)arg0->f108;
- group=(MrsPlane *)fn_8007F8AC((s32)manager,link->fF4);
+ GnkDebugMenuBase *link=(GnkDebugMenuBase *)arg0->f108;
+ group=(MrsPlane *)MrsScene_FindPlane((s32)manager,link->fF4);
  obj=0;
  if(group) obj=group->fB8;
  GnkDebugMenu_Phase2Pre(arg0);
@@ -1148,13 +1148,13 @@ s32 set26[2];
  case 2:
  if(action==1) {
  value108=((VValue*)arg0->fFC)->v13();first=GnuValue_GetInt(&value108);
- value110=((VValue*)arg0->fF4)->v13();fn_80080030((s32)manager,GnuValue_GetInt(&value110),first);
+ value110=((VValue*)arg0->fF4)->v13();MrsScene_SetEye((s32)manager,GnuValue_GetInt(&value110),first);
  }break;
  case 3:
  if(action==1) {
     p = (VValue *)arg0->f100;
  valuef8=p->v13();first=GnuValue_GetInt(&valuef8);
- value100=((VValue*)arg0->fF4)->v13();fn_8007FFAC((s32)manager,GnuValue_GetInt(&value100),first);
+ value100=((VValue*)arg0->fF4)->v13();MrsScene_SetMouth((s32)manager,GnuValue_GetInt(&value100),first);
  }break;
 case 4:
  if(obj) {
@@ -1177,13 +1177,13 @@ case 11:
 case 12:case 13:case 14:case 15:case 16:case 17:case 18:case 19:
  if(group) {
  value148=((VValue*)arg0->f124)->v13();s32 mode=GnuValue_GetInt(&value148);
- if(mode<0) fn_80079B04(group);
+ if(mode<0) MrsPlane_ResetPalette(group);
  else {
  value140=((VValue*)arg0->f124)->v13();s32 type=GnuValue_GetInt(&value140);
  struct {s32 type;f32 values[7];} blend;blend.type=type;
  out=(f32*)&blend;
  for(s32 i=0;i<7;i++) {value138=((VValue *)(&arg0->f128)[i])->v13();f32 f=GnuValue_GetFloat(&value138);if(blend.type==1)f/=100.0f;*++out=f;}
- fn_80079A98(group,&blend);
+ MrsPlane_SetPalette(group,&blend);
  }
  }break;
 case 22:case 23:
@@ -1196,8 +1196,8 @@ case 22:case 23:
  }break;
 case 24:case 25:
  if(action==1) {
- value78=((VValue*)arg0->f158)->v13();s32 y=GnuValue_GetInt(&value78);value80=((VValue*)arg0->f154)->v13();s32 x=GnuValue_GetInt(&value80);s32 sum=x+y;Obj803E7960 *control=(Obj803E7960 *)arg0->f160;
- if(control) {control->f124=sum;fn_8006C4A4((Obj803E7960 *)arg0->f160,sum);}
+ value78=((VValue*)arg0->f158)->v13();s32 y=GnuValue_GetInt(&value78);value80=((VValue*)arg0->f154)->v13();s32 x=GnuValue_GetInt(&value80);s32 sum=x+y;MrsDebugGamma *control=(MrsDebugGamma *)arg0->f160;
+ if(control) {control->f124=sum;MrsDebugGamma_ApplyEntry((MrsDebugGamma *)arg0->f160,sum);}
  s32 c,b,a;a=0;b=0;c=sum;MrsUnit_PostCommand3((s32)manager,0x1051003,&c,&b,&a);
  f32 f;s32 e,d;d=0;e=2;f=1.0f;MrsUnit_PostCommand3((s32)manager,0x1051002,&f,&e,&d);MrsUnit_PostCommand0((s32)manager,0x1051005);
  }break;
@@ -1216,9 +1216,9 @@ if(obj) {
  {VValue *ctl=((VValue*)arg0->f118);set25[0]=((*color>>8)&255);set25[1]=1;ctl->v14(set25);}
  {VValue *ctl=((VValue*)arg0->f11C);set26[0]=((*color>>16)&255);set26[1]=1;ctl->v14(set26);}
 }
-link=(Obj803E71D0 *)arg0->f108;
-group=(MrsPlane *)fn_8007F8AC((s32)manager,link->fF4);
-Obj803E71D0 *display =(Obj803E71D0 *)arg0->f144;
+link=(GnkDebugMenuBase *)arg0->f108;
+group=(MrsPlane *)MrsScene_FindPlane((s32)manager,link->fF4);
+GnkDebugMenuBase *display =(GnkDebugMenuBase *)arg0->f144;
 display->fF4=group?group->fA0:0;
 if(!group) return;
 obj=group->fB8;
@@ -1227,33 +1227,33 @@ if(!pad) return;
 switch((u8)IzPadClient_GetDeviceType(pad)) {
 case 0:
 if(pad->f48_w[1]&0x200) {
- {f32 base=obj->fAC;obj->fAC=(s32)(base+(s16)fn_8037F754(pad,1)/48.0f);}obj->fF0|=0x80000000;
- {f32 base=obj->fB0;obj->fB0=(s32)(base-(s16)fn_8037F754(pad,0)/48.0f);}obj->fF0|=0x80000000;
+ {f32 base=obj->fAC;obj->fAC=(s32)(base+(s16)IzPadClient_GetAxis(pad,1)/48.0f);}obj->fF0|=0x80000000;
+ {f32 base=obj->fB0;obj->fB0=(s32)(base-(s16)IzPadClient_GetAxis(pad,0)/48.0f);}obj->fF0|=0x80000000;
  }else {
- {f32 base=obj->f9C;obj->f9C=base+(s16)fn_8037F754(pad,1)/48.0f;}obj->fF0|=0x80000000;
- {f32 base=obj->fA0;obj->fA0=(s32)(base-(s16)fn_8037F754(pad,0)/48.0f);}obj->fF0|=0x80000000;
+ {f32 base=obj->f9C;obj->f9C=base+(s16)IzPadClient_GetAxis(pad,1)/48.0f;}obj->fF0|=0x80000000;
+ {f32 base=obj->fA0;obj->fA0=(s32)(base-(s16)IzPadClient_GetAxis(pad,0)/48.0f);}obj->fF0|=0x80000000;
  }
 if(pad->f48_w[1]&0x10000) {obj->fD4+=128;obj->fF0|=0x80000000;}if(pad->f48_w[1]&0x20000) {obj->fD4-=128;obj->fF0|=0x80000000;}break;case 1:
 if(pad->f48_w[1]&0x200) {
- {f32 base=obj->fAC;obj->fAC=(s32)(base+(s16)fn_8037F754(pad,1)/48.0f);}obj->fF0|=0x80000000;
- {f32 base=obj->fB0;obj->fB0=(s32)(base-(s16)fn_8037F754(pad,0)/48.0f);}obj->fF0|=0x80000000;
+ {f32 base=obj->fAC;obj->fAC=(s32)(base+(s16)IzPadClient_GetAxis(pad,1)/48.0f);}obj->fF0|=0x80000000;
+ {f32 base=obj->fB0;obj->fB0=(s32)(base-(s16)IzPadClient_GetAxis(pad,0)/48.0f);}obj->fF0|=0x80000000;
  }else {
- {f32 base=obj->f9C;obj->f9C=base+(s16)fn_8037F754(pad,1)/48.0f;}obj->fF0|=0x80000000;
- {f32 base=obj->fA0;obj->fA0=(s32)(base-(s16)fn_8037F754(pad,0)/48.0f);}obj->fF0|=0x80000000;
+ {f32 base=obj->f9C;obj->f9C=base+(s16)IzPadClient_GetAxis(pad,1)/48.0f;}obj->fF0|=0x80000000;
+ {f32 base=obj->fA0;obj->fA0=(s32)(base-(s16)IzPadClient_GetAxis(pad,0)/48.0f);}obj->fF0|=0x80000000;
  }
-if((pad->f48_w[1]&0x200)&&(pad->f50_w[1]&0x40)) {{f32 base=obj->fBC;obj->fBC=AddScaledD4F8(base,0.01f*(s16)fn_8037F754(pad,1),0.015625f);}obj->fF0|=0x80000000;
-{f32 base=obj->fC0;obj->fC0=AddScaledD4F8(base,0.01f*(s16)fn_8037F754(pad,0),0.015625f);}obj->fF0|=0x80000000;}else {{f32 base=obj->fBC;obj->fBC=AddScaledD4F8(base,0.01f*(s16)fn_8037F754(pad,1),0.015625f);}obj->fF0|=0x80000000;
-{f32 base=obj->fC0;obj->fC0=AddScaledD4F8(base,0.01f*(s16)fn_8037F754(pad,0),0.015625f);}obj->fF0|=0x80000000;}if(pad->f48_w[1]&0x10000) {obj->fD4+=128;obj->fF0|=0x80000000;}if(pad->f48_w[1]&0x20000) {obj->fD4-=128;obj->fF0|=0x80000000;}break;case 2:
+if((pad->f48_w[1]&0x200)&&(pad->f50_w[1]&0x40)) {{f32 base=obj->fBC;obj->fBC=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,1),0.015625f);}obj->fF0|=0x80000000;
+{f32 base=obj->fC0;obj->fC0=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,0),0.015625f);}obj->fF0|=0x80000000;}else {{f32 base=obj->fBC;obj->fBC=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,1),0.015625f);}obj->fF0|=0x80000000;
+{f32 base=obj->fC0;obj->fC0=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,0),0.015625f);}obj->fF0|=0x80000000;}if(pad->f48_w[1]&0x10000) {obj->fD4+=128;obj->fF0|=0x80000000;}if(pad->f48_w[1]&0x20000) {obj->fD4-=128;obj->fF0|=0x80000000;}break;case 2:
 if(pad->f48_w[1]&0x80) {
- {f32 base=obj->fAC;obj->fAC=(s32)(base+(s16)fn_8037F754(pad,3)/48.0f);}obj->fF0|=0x80000000;
- {f32 base=obj->fB0;obj->fB0=(s32)(base-(s16)fn_8037F754(pad,2)/48.0f);}obj->fF0|=0x80000000;
+ {f32 base=obj->fAC;obj->fAC=(s32)(base+(s16)IzPadClient_GetAxis(pad,3)/48.0f);}obj->fF0|=0x80000000;
+ {f32 base=obj->fB0;obj->fB0=(s32)(base-(s16)IzPadClient_GetAxis(pad,2)/48.0f);}obj->fF0|=0x80000000;
  }else {
- {f32 base=obj->f9C;obj->f9C=base+(s16)fn_8037F754(pad,3)/48.0f;}obj->fF0|=0x80000000;
- {f32 base=obj->fA0;obj->fA0=(s32)(base-(s16)fn_8037F754(pad,2)/48.0f);}obj->fF0|=0x80000000;
+ {f32 base=obj->f9C;obj->f9C=base+(s16)IzPadClient_GetAxis(pad,3)/48.0f;}obj->fF0|=0x80000000;
+ {f32 base=obj->fA0;obj->fA0=(s32)(base-(s16)IzPadClient_GetAxis(pad,2)/48.0f);}obj->fF0|=0x80000000;
  }
-if(pad->f48_w[1]&0x80) {{f32 base=obj->fBC;obj->fBC=AddScaledD4F8(base,0.01f*(s16)fn_8037F754(pad,5),0.015625f);}obj->fF0|=0x80000000;
-{f32 base=obj->fC0;obj->fC0=AddScaledD4F8(base,0.01f*(s16)fn_8037F754(pad,4),0.015625f);}obj->fF0|=0x80000000;}else {{f32 base=obj->fBC;obj->fBC=AddScaledD4F8(base,0.01f*(s16)fn_8037F754(pad,5),0.015625f);}obj->fF0|=0x80000000;
-{f32 base=obj->fC0;obj->fC0=AddScaledD4F8(base,0.01f*(s16)fn_8037F754(pad,4),0.015625f);}obj->fF0|=0x80000000;}if(pad->f48_w[1]&0x800) {obj->fD4+=128;obj->fF0|=0x80000000;}if(pad->f48_w[1]&0x400) {obj->fD4-=128;obj->fF0|=0x80000000;}break;
+if(pad->f48_w[1]&0x80) {{f32 base=obj->fBC;obj->fBC=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,5),0.015625f);}obj->fF0|=0x80000000;
+{f32 base=obj->fC0;obj->fC0=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,4),0.015625f);}obj->fF0|=0x80000000;}else {{f32 base=obj->fBC;obj->fBC=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,5),0.015625f);}obj->fF0|=0x80000000;
+{f32 base=obj->fC0;obj->fC0=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,4),0.015625f);}obj->fF0|=0x80000000;}if(pad->f48_w[1]&0x800) {obj->fD4+=128;obj->fF0|=0x80000000;}if(pad->f48_w[1]&0x400) {obj->fD4-=128;obj->fF0|=0x80000000;}break;
 }
 
 }
@@ -1267,21 +1267,21 @@ void MrsDebugScene_Phase3Pre(MrsDebugScene *arg0) {
  extern S80362BB0 *gHyCurrentEnv;
  void GnkDebugMenu_Phase3Pre(void *);
  s32 MrsGetUnit(s32);
- void *fn_8007F8AC(s32,s32);
+ void *MrsScene_FindPlane(s32,s32);
  void IzDbgPrint(f32,f32,const char *,...);
  s32 GnkEnvPush(void);
- void fn_8000FCF8(void);
+ void GnkEnvSelectLast(void);
  M2C_UNK HyEnv_CommitAttr(void *);
  M2C_UNK HyEnv_PushMatrix(void *);
  M2C_UNK HyEnv_SetMatrix(void *,void *);
  M2C_UNK HyEnv_PopMatrix(void *);
  M2C_UNK HyPrim_Begin(void);
- M2C_UNK fn_8036E4CC(s32,s32);
- void fn_8036E770(f32 *,s32,s32,s32);
+ M2C_UNK HyPrim_BeginPacket(s32,s32);
+ void HyPrim_AddFlatVerts(f32 *,s32,s32,s32);
  M2C_UNK HyPrim_End(void);
  s32 GnkEnvPop(void);
  f32 pts[5][4];
-    Obj803E71D0 *self; struct P6E780 { s32 x, y; } s; struct P6E780 *ps=&s;
+    GnkDebugMenuBase *self; struct P6E780 { s32 x, y; } s; struct P6E780 *ps=&s;
  f32 px,py;
  f32 ax,bx;
  T_fn_8006E780_o *o;
@@ -1295,8 +1295,8 @@ void MrsDebugScene_Phase3Pre(MrsDebugScene *arg0) {
  mgr=MrsGetUnit(0x105);
  if(mgr==0) return;
  o=(T_fn_8006E780_o *)0;
- self = (Obj803E71D0 *)arg0->f108;
- p=(Obj803E71D0_f38 *)fn_8007F8AC(mgr,self->fF4);
+ self = (GnkDebugMenuBase *)arg0->f108;
+ p=(Obj803E71D0_f38 *)MrsScene_FindPlane(mgr,self->fF4);
  if(p) o=p->fB8;
  p=arg0->f38;
  if(p->f8!=arg0) return;
@@ -1331,7 +1331,7 @@ void MrsDebugScene_Phase3Pre(MrsDebugScene *arg0) {
   pts[3][0]=f5;pts[3][1]=f1;pts[3][2]=f4;
   pts[4][0]=f5;pts[4][1]=f0;pts[4][2]=f4;
   GnkEnvPush();
-  fn_8000FCF8();
+  GnkEnvSelectLast();
   ctx=gHyCurrentEnv;
   old=ctx->f120->f42;
   HyEnv_CommitAttr(ctx);
@@ -1339,8 +1339,8 @@ void MrsDebugScene_Phase3Pre(MrsDebugScene *arg0) {
   HyEnv_PushMatrix((void *)gHyCurrentEnv);
   HyEnv_SetMatrix((void *)gHyCurrentEnv,o->f14);
   HyPrim_Begin();
-  fn_8036E4CC(8,1);
-  fn_8036E770(&pts[1][0],4,2,-1);
+  HyPrim_BeginPacket(8,1);
+  HyPrim_AddFlatVerts(&pts[1][0],4,2,-1);
   HyPrim_End();
   HyEnv_PopMatrix((void *)gHyCurrentEnv);
   ctx=gHyCurrentEnv;
@@ -1358,20 +1358,20 @@ void MrsDebugScene_Phase3Pre(MrsDebugScene *arg0) {
  }
 }
 
-void fn_8006EB50(void) {
+void MrsDebugPlaneList_Phase2Pre(void) {
 
 }
 
-void fn_8006EB54(Obj803E7928 *arg0) {
-void *fn_8007F9D4(s32, M2C_UNK);
-void *fn_8007FA0C(s32, void *, M2C_UNK);
+void MrsDebugPlaneList_Phase3Pre(MrsDebugPlaneList *arg0) {
+void *MrsScene_GetFirstPlane(s32, M2C_UNK);
+void *MrsScene_GetNextPlane(s32, void *, M2C_UNK);
 void IzDbgPrint(f32,f32,const char *,...);
 s32 y;
 MrsPlane *p;
 s32 x;
 if(arg0->f4&0x8000) {
 y=200;
-p=(MrsPlane *)fn_8007F9D4(arg0->f34,-1);
+p=(MrsPlane *)MrsScene_GetFirstPlane(arg0->f34,-1);
 x=300;
 while(p) {
 IzDbgPrint((f32)x,(f32)y,"%d - %4s(%d,%d)  %s,%d",
@@ -1379,12 +1379,12 @@ p->fA0, sTypeNames[p->f9C],
 p->f94,p->f98,
 sBlendNames[p->fA4],p->fAC);
 y+=12;
-p=(MrsPlane *)fn_8007FA0C(arg0->f34,p,-1);
+p=(MrsPlane *)MrsScene_GetNextPlane(arg0->f34,p,-1);
 }
 }
 }
 
-void *fn_8006EC50(void *arg0, s32 arg1) {
+void *MrsDebugPlaneList_dtor(void *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
 
@@ -1440,12 +1440,12 @@ void *MrsDebugPlaneFace_dtor(void *arg0, s32 arg1) {
 
 void IzTask_Kill(), IzTask_Phase1Pre(), IzTask_Phase1Post(), IzTask_Phase2Post(), IzTask_Phase3Post(), IzTask_Phase4Pre(), IzTask_Phase4Post(), IzTask_CanDelete(), IzTask_Slot30();
 /* ---- vtables (.data 0x803E7928-0x803E7A94) ---- */
-void *lbl_803E7928[14] = { 0, 0, (void *)fn_8006EC50, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)fn_8006EB50, (void *)IzTask_Phase2Post, (void *)fn_8006EB54, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
-void *lbl_803E7960[19] = { 0, 0, (void *)fn_8006BDC4, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)fn_8006BEE8, (void *)IzTask_Phase2Post, (void *)GnkDebugMenu_Phase3Pre, (void *)GnkDebugMenu_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)GnkDebugMenuBase_Kill, (void *)GnkDebugMenu_Input, (void *)GnkDebugMenuBase_GetValue, (void *)GnkDebugMenuBase_SetValue, (void *)fn_80063C24, (void *)fn_80063A90 };
-void *MrsDebugScene_vtbl[19] = { 0, 0, (void *)MrsDebugScene_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)MrsDebugScene_Phase2Pre, (void *)IzTask_Phase2Post, (void *)MrsDebugScene_Phase3Pre, (void *)GnkDebugMenu_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)GnkDebugMenuBase_Kill, (void *)GnkDebugMenu_Input, (void *)GnkDebugMenuBase_GetValue, (void *)GnkDebugMenuBase_SetValue, (void *)fn_80063C24, (void *)fn_80063A90 };
-void *MrsDebugPlaneFace_vtbl[18] = { 0, 0, (void *)MrsDebugPlaneFace_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)MrsDebugPlaneFace_Phase2Pre, (void *)IzTask_Phase2Post, (void *)MrsDebugPlaneFace_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)GnkDebugMenuBase_Kill, (void *)fn_8006BC0C, (void *)GnkDebugMenuBase_GetValue, (void *)GnkDebugMenuBase_SetValue, (void *)fn_80063C24 };
-void *MrsDebugPlane_vtbl[18] = { 0, 0, (void *)MrsDebugPlane_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)MrsDebugPlane_Phase2Pre, (void *)IzTask_Phase2Post, (void *)MrsDebugPlane_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)GnkDebugMenuBase_Kill, (void *)fn_8006B770, (void *)GnkDebugMenuBase_GetValue, (void *)GnkDebugMenuBase_SetValue, (void *)fn_80063C24 };
-void *lbl_803E7A88[3] = { 0, 0, (void *)fn_8006BE90 };
+void *MrsDebugPlaneList_vtbl[14] = { 0, 0, (void *)MrsDebugPlaneList_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)MrsDebugPlaneList_Phase2Pre, (void *)IzTask_Phase2Post, (void *)MrsDebugPlaneList_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
+void *MrsDebugGamma_vtbl[19] = { 0, 0, (void *)MrsDebugGamma_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)MrsDebugGamma_Phase2Pre, (void *)IzTask_Phase2Post, (void *)GnkDebugMenu_Phase3Pre, (void *)GnkDebugMenu_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)GnkDebugMenuBase_Kill, (void *)GnkDebugMenu_Input, (void *)GnkDebugMenuBase_GetValue, (void *)GnkDebugMenuBase_SetValue, (void *)GnkDebugMenuBase_Slot44, (void *)GnkDebugMenu_OnActivate };
+void *MrsDebugScene_vtbl[19] = { 0, 0, (void *)MrsDebugScene_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)MrsDebugScene_Phase2Pre, (void *)IzTask_Phase2Post, (void *)MrsDebugScene_Phase3Pre, (void *)GnkDebugMenu_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)GnkDebugMenuBase_Kill, (void *)GnkDebugMenu_Input, (void *)GnkDebugMenuBase_GetValue, (void *)GnkDebugMenuBase_SetValue, (void *)GnkDebugMenuBase_Slot44, (void *)GnkDebugMenu_OnActivate };
+void *MrsDebugPlaneFace_vtbl[18] = { 0, 0, (void *)MrsDebugPlaneFace_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)MrsDebugPlaneFace_Phase2Pre, (void *)IzTask_Phase2Post, (void *)MrsDebugPlaneFace_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)GnkDebugMenuBase_Kill, (void *)MrsDebugPlaneFace_Input, (void *)GnkDebugMenuBase_GetValue, (void *)GnkDebugMenuBase_SetValue, (void *)GnkDebugMenuBase_Slot44 };
+void *MrsDebugPlane_vtbl[18] = { 0, 0, (void *)MrsDebugPlane_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)MrsDebugPlane_Phase2Pre, (void *)IzTask_Phase2Post, (void *)MrsDebugPlane_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)GnkDebugMenuBase_Kill, (void *)MrsDebugPlane_Input, (void *)GnkDebugMenuBase_GetValue, (void *)GnkDebugMenuBase_SetValue, (void *)GnkDebugMenuBase_Slot44 };
+void *MrsDebugGammaRoot_vtbl[3] = { 0, 0, (void *)MrsDebugGammaRoot_dtor };
 
 /* ---- .rodata 0x803B8460-0x803B84F8 (defined after their users so mwcc cannot fold them) ---- */
 extern const Params8006C694 lbl_803B8460 = { 1, { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }, 0 };

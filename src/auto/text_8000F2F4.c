@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/HySysParam.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8000F540: first parameter of fn_8000F540 */
+/* S8000F540: first parameter of GnkMiyakoSetupParam */
 #define S8000F540_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -21,7 +21,7 @@
     u32 f38; \
     u32 f3C;
 typedef struct S8000F540 { S8000F540_MEMBERS } S8000F540;
-/* S8000F540_p1: pointer type inferred from use (tinf): fn_8000F540:arg1 */
+/* S8000F540_p1: pointer type inferred from use (tinf): GnkMiyakoSetupParam:arg1 */
 #define S8000F540_p1_MEMBERS \
     u32 f0; \
     u16 f4; \
@@ -43,7 +43,7 @@ typedef struct T_fn_8000F2F4_base T_fn_8000F2F4_base;
     void *f8;
 struct T_fn_8000F2F4_base { T_fn_8000F2F4_base_MEMBERS };
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 
 M2C_UNK GnkErrorf(void *arg0, ...);
@@ -58,7 +58,7 @@ s32 GnkApplySequenceParam(s32 arg0) {
         u8 pad10[0xC];
     } Entry;
     M2C_UNK GnkErrorf(void *, ...);
-    void fn_8000F39C(Arg8000F39C);
+    void GnkSetSequenceParam(Arg8000F39C);
     void GnkSetNextSequence(s32);
     s32 GnkGetNextSequence(void);
     s32 GnkGetSystemParam(void);
@@ -80,65 +80,65 @@ s32 GnkApplySequenceParam(s32 arg0) {
         }
     }
     if (entry->id == id) {
-        fn_8000F39C((Arg8000F39C) entry->unkC);
+        GnkSetSequenceParam((Arg8000F39C) entry->unkC);
         return 1;
     }
     GnkErrorf(lbl_803B3AE8);
     return 0;
 }
 
-void fn_8000F39C(const void *arg0) {
-extern T_lbl_8043B210 lbl_8043B210;
+void GnkSetSequenceParam(const void *arg0) {
+extern T_lbl_8043B210 gGnkSequenceParam;
 const T_lbl_8043B210 *src = (const T_lbl_8043B210 *)arg0;
-lbl_8043B210.f0 = src->f0;
-lbl_8043B210.f4 = src->f4;
-lbl_8043B210.f6 = src->f6;
-lbl_8043B210.f8 = src->f8;
-lbl_8043B210.fC = src->fC;
-lbl_8043B210.f10 = src->f10;
-lbl_8043B210.f14 = src->f14;
-lbl_8043B210.f18 = src->f18;
-lbl_8043B210.f1C = src->f1C;
-lbl_8043B210.f20 = src->f20;
-lbl_8043B210.f24 = src->f24;
-lbl_8043B210.f28 = src->f28;
-lbl_8043B210.f2C = src->f2C;
-lbl_8043B210.f30 = src->f30;
-lbl_8043B210.f34 = src->f34;
-lbl_8043B210.f38 = src->f38;
-lbl_8043B210.f3C = src->f3C;
-lbl_8043B210.f50 = src->f50;
-lbl_8043B210.f54 = src->f54;
-lbl_8043B210.f58 = src->f58;
-lbl_8043B210.f5C = src->f5C;
-lbl_8043B210.f40 = 60.0f/(f32)src->f0;
-lbl_8043B210.f44 = 1.0f;
-lbl_8043B210.f48 = 0.0f;
-lbl_8043B210.f4C = 0.0f;
+gGnkSequenceParam.f0 = src->f0;
+gGnkSequenceParam.f4 = src->f4;
+gGnkSequenceParam.f6 = src->f6;
+gGnkSequenceParam.f8 = src->f8;
+gGnkSequenceParam.fC = src->fC;
+gGnkSequenceParam.f10 = src->f10;
+gGnkSequenceParam.f14 = src->f14;
+gGnkSequenceParam.f18 = src->f18;
+gGnkSequenceParam.f1C = src->f1C;
+gGnkSequenceParam.f20 = src->f20;
+gGnkSequenceParam.f24 = src->f24;
+gGnkSequenceParam.f28 = src->f28;
+gGnkSequenceParam.f2C = src->f2C;
+gGnkSequenceParam.f30 = src->f30;
+gGnkSequenceParam.f34 = src->f34;
+gGnkSequenceParam.f38 = src->f38;
+gGnkSequenceParam.f3C = src->f3C;
+gGnkSequenceParam.f50 = src->f50;
+gGnkSequenceParam.f54 = src->f54;
+gGnkSequenceParam.f58 = src->f58;
+gGnkSequenceParam.f5C = src->f5C;
+gGnkSequenceParam.f40 = 60.0f/(f32)src->f0;
+gGnkSequenceParam.f44 = 1.0f;
+gGnkSequenceParam.f48 = 0.0f;
+gGnkSequenceParam.f4C = 0.0f;
 }
 
-void fn_8000F4B0(s32 arg0) {
+void GnkSetupMiyakoMemory(s32 arg0) {
     s32 GnkMemMapGetSize(u32);
     s32 GnkMemMapGetAddr(u32);
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
     s32 temp;
     s32 size;
 
     temp = GnkMemMapGetSize(1);
     size = GnkMemMapGetAddr(1);
     temp = (size + temp) - arg0;
-    lbl_8043B210.f58_s = temp;
-    lbl_8043B210.f5C_s = arg0;
-    lbl_8043B210.f50_s = GnkMemMapGetAddr(1);
-    lbl_8043B210.f54_s = temp - GnkMemMapGetAddr(1);
+    gGnkSequenceParam.f58_s = temp;
+    gGnkSequenceParam.f5C_s = arg0;
+    gGnkSequenceParam.f50_s = GnkMemMapGetAddr(1);
+    gGnkSequenceParam.f54_s = temp - GnkMemMapGetAddr(1);
 }
 
-s32 fn_8000F530(void) {
-    extern T_lbl_8043B210 lbl_8043B210;
-    return lbl_8043B210.f54_s;
+s32 GnkGetMiyakoWorkSize(void) {
+    extern T_lbl_8043B210 gGnkSequenceParam;
+    return gGnkSequenceParam.f54_s;
 }
 
-s32 fn_8000F540(S8000F540 *arg0, S8000F540_p1 *arg1) {
+s32 GnkMiyakoSetupParam(S8000F540 *arg0, S8000F540_p1 *arg1) {
     s32 GnkMemMapGetSize(u32);
     s32 GnkMemMapGetAddr(u32);
     s32 HySystem_CalcWorkSize(void *);

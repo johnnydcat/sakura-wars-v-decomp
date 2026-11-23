@@ -8,16 +8,16 @@ struct Pool_lbl_803C6EC8 {
     char s6F[0x35];
     char sA4[0x24];
 };
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S801F0300: first parameter of fn_801F0300; merged: S801F0678, S801F072C */
+/* S801F0300: first parameter of AmvFile_IsIniLoaded; merged: S801F0678, S801F072C */
 typedef struct S801F0300 {
     u8 p0[0x38];
     struct Obj803DFE00V *f38;
 } S801F0300;
-/* S801F0328: first parameter of fn_801F0328; merged: S801F0698, S801F077C */
+/* S801F0328: first parameter of AmvFile_IsMapLoaded; merged: S801F0698, S801F077C */
 typedef struct S801F0328 {
     u8 p0[0x3C];
     struct Obj803DFE00V *f3C;
@@ -35,11 +35,11 @@ typedef struct AmvFile {
     union { struct { s32 f40; s32 f44; s32 f48; }; void *f40_1[3]; Obj803DFE00V *f40_v[3]; s32 f40_i[3]; };
 } AmvFile;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_801F06B8_temp_r3 T_fn_801F06B8_temp_r3;
-#define T_fn_801F06B8_temp_r3_MEMBERS \
+typedef struct T_AmvFile_GetPuppetFile_temp_r3 T_AmvFile_GetPuppetFile_temp_r3;
+#define T_AmvFile_GetPuppetFile_temp_r3_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
-struct T_fn_801F06B8_temp_r3 { T_fn_801F06B8_temp_r3_MEMBERS };
+struct T_AmvFile_GetPuppetFile_temp_r3 { T_AmvFile_GetPuppetFile_temp_r3_MEMBERS };
 
 /* lbl_803C7708[0..0x35F], kept only so the colours below stay at their original
    offsets (0x370/0x380) from lbl_803C76F8; nothing reads this. */
@@ -64,9 +64,9 @@ extern u8 lbl_803C6DB0[];
 extern u8 lbl_803C6DC4[];
 extern u8 lbl_803C6DD8[];
 extern u8 lbl_803C6DEC[];
-static s32 lbl_80408A38[7] = {(s32)lbl_803C6C70,(s32)lbl_803C6C84,(s32)lbl_803C6C98,(s32)lbl_803C6CAC,(s32)lbl_803C6CC0,(s32)lbl_803C6CD4,(s32)lbl_803C6CE8};
-static s32 lbl_80408A54[7] = {(s32)lbl_803C6CFC,(s32)lbl_803C6D10,(s32)lbl_803C6D24,(s32)lbl_803C6D38,(s32)lbl_803C6D4C,(s32)lbl_803C6D60,(s32)lbl_803C6D74};
-static s32 lbl_80408A70[8] = {(s32)lbl_803C6D88,(s32)lbl_803C6D9C,(s32)lbl_803C6DB0,(s32)lbl_803C6DC4,(s32)lbl_803C6D4C,(s32)lbl_803C6DD8,(s32)lbl_803C6DEC,0};
+static s32 AmvMapDayFiles[7] = {(s32)lbl_803C6C70,(s32)lbl_803C6C84,(s32)lbl_803C6C98,(s32)lbl_803C6CAC,(s32)lbl_803C6CC0,(s32)lbl_803C6CD4,(s32)lbl_803C6CE8};
+static s32 AmvMapNightFiles[7] = {(s32)lbl_803C6CFC,(s32)lbl_803C6D10,(s32)lbl_803C6D24,(s32)lbl_803C6D38,(s32)lbl_803C6D4C,(s32)lbl_803C6D60,(s32)lbl_803C6D74};
+static s32 AmvMapFogFiles[8] = {(s32)lbl_803C6D88,(s32)lbl_803C6D9C,(s32)lbl_803C6DB0,(s32)lbl_803C6DC4,(s32)lbl_803C6D4C,(s32)lbl_803C6DD8,(s32)lbl_803C6DEC,0};
 
 M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
@@ -80,7 +80,7 @@ typedef struct {
     void *unk2B0;
 } Obj;
 
-extern void *lbl_80408A90[10];
+extern void *AmvPuppetFiles[10];
 extern void *AmvFile_vtbl[14];
 
 void *AmvFile_ctor(AmvFile *arg0, s32 arg1) {
@@ -130,7 +130,7 @@ void *AmvFile_dtor(AmvFile *arg0, s32 arg1) {
 }
 #pragma opt_strength_reduction reset
 
-s32 fn_801F0300(S801F0300 *arg0) {
+s32 AmvFile_IsIniLoaded(S801F0300 *arg0) {
     Obj803DFE00V *temp_r3;
 
     temp_r3 = arg0->f38;
@@ -140,7 +140,7 @@ s32 fn_801F0300(S801F0300 *arg0) {
     return 1;
 }
 
-s32 fn_801F0328(S801F0328 *arg0) {
+s32 AmvFile_IsMapLoaded(S801F0328 *arg0) {
     Obj803DFE00V *temp_r3;
 
     temp_r3 = arg0->f3C;
@@ -150,7 +150,7 @@ s32 fn_801F0328(S801F0328 *arg0) {
     return 1;
 }
 
-s32 fn_801F0350(void *arg0) {
+s32 AmvFile_IsPuppetLoaded(void *arg0) {
     AmvFile *self = (AmvFile *)arg0;
     s32 i;
 
@@ -162,17 +162,17 @@ s32 fn_801F0350(void *arg0) {
     return 1;
 }
 
-void fn_801F03B8(AmvFile *arg0) {
+void AmvFile_LoadIni(AmvFile *arg0) {
     s32 GnkTask_New(s32);
     s32 GnuFile_ctor(s32, void *, void *, s32, s32, s32, s32);
-    extern struct Pool_lbl_803C6EC8 lbl_803C6EC8;
-    extern s32 lbl_8056F560;
+    extern struct Pool_lbl_803C6EC8 AmvFile_Strings;
+    extern s32 AmvIniFileName;
     s32 var_r3;
 
     if (arg0->f38 == 0) {
         var_r3 = GnkTask_New(0x168);
         if (var_r3 != 0) {
-            var_r3 = GnuFile_ctor(var_r3, arg0, lbl_803C6EC8.s0, lbl_8056F560, 0, 0, 0);
+            var_r3 = GnuFile_ctor(var_r3, arg0, AmvFile_Strings.s0, AmvIniFileName, 0, 0, 0);
         }
         arg0->f38 = (Obj803DFE00V *)var_r3;
     }
@@ -181,36 +181,36 @@ void fn_801F03B8(AmvFile *arg0) {
 void AmvFile_LoadMap(AmvFile *arg0,s32 arg1){
  s32 GnkTask_New(s32);
  s32 GnuFile_ctor(s32,void*,void*,s32,s32,s32,s32);
- s32 fn_801E7A80(s32);
- M2C_UNK fn_800179FC(void*,void*,...);
- M2C_UNK fn_8001788C(void*,void*,...);
- extern struct Pool_lbl_803C6EC8 lbl_803C6EC8;
+ s32 AmvControl_GetMapType(s32);
+ M2C_UNK GnkTagErrorf(void*,void*,...);
+ M2C_UNK GnkTagPrintf(void*,void*,...);
+ extern struct Pool_lbl_803C6EC8 AmvFile_Strings;
  s32 kind;
- if(arg0->f3C){fn_800179FC(arg0,lbl_803C6EC8.sD);return;}
- kind=fn_801E7A80(arg0->f34);
+ if(arg0->f3C){GnkTagErrorf(arg0,AmvFile_Strings.sD);return;}
+ kind=AmvControl_GetMapType(arg0->f34);
  switch(kind){
  case 0:{
  s32 p=GnkTask_New(0x168);
- if(p) p=GnuFile_ctor(p,arg0,lbl_803C6EC8.s0,lbl_80408A38[arg1],0,0,0);
+ if(p) p=GnuFile_ctor(p,arg0,AmvFile_Strings.s0,AmvMapDayFiles[arg1],0,0,0);
  arg0->f3C=(Obj803DFE00V *)p;break;}
 case 1:{
  s32 p=GnkTask_New(0x168);
- if(p) p=GnuFile_ctor(p,arg0,lbl_803C6EC8.s0,lbl_80408A54[arg1],0,0,0);
+ if(p) p=GnuFile_ctor(p,arg0,AmvFile_Strings.s0,AmvMapNightFiles[arg1],0,0,0);
  arg0->f3C=(Obj803DFE00V *)p;break;}
 case 2:{
  s32 p=GnkTask_New(0x168);
- if(p) p=GnuFile_ctor(p,arg0,lbl_803C6EC8.s0,lbl_80408A70[arg1],0,0,0);
+ if(p) p=GnuFile_ctor(p,arg0,AmvFile_Strings.s0,AmvMapFogFiles[arg1],0,0,0);
  arg0->f3C=(Obj803DFE00V *)p;break;}
- default:arg0->f3C=0;fn_800179FC(arg0,lbl_803C6EC8.s2E);break;
+ default:arg0->f3C=0;GnkTagErrorf(arg0,AmvFile_Strings.s2E);break;
  }
- if(arg0->f3C)fn_8001788C(arg0,lbl_803C6EC8.s41,arg1,kind);
- else fn_800179FC(arg0,lbl_803C6EC8.s6F,arg1,kind);
+ if(arg0->f3C)GnkTagPrintf(arg0,AmvFile_Strings.s41,arg1,kind);
+ else GnkTagErrorf(arg0,AmvFile_Strings.s6F,arg1,kind);
 }
 
-void fn_801F05E8(AmvFile *arg0, s32 arg1, s32 arg2) {
+void AmvFile_LoadPuppet(AmvFile *arg0, s32 arg1, s32 arg2) {
     s32 GnkTask_New(s32);
     s32 GnuFile_ctor(s32, void *, void *, s32, s32, s32, s32);
-    extern struct Pool_lbl_803C6EC8 lbl_803C6EC8;
+    extern struct Pool_lbl_803C6EC8 AmvFile_Strings;
     
     s32 *slot;
     s32 var_r3;
@@ -219,13 +219,13 @@ void fn_801F05E8(AmvFile *arg0, s32 arg1, s32 arg2) {
     if (*slot == 0) {
         var_r3 = GnkTask_New(0x168);
         if (var_r3 != 0) {
-            var_r3 = GnuFile_ctor(var_r3, arg0, lbl_803C6EC8.s0, (s32)lbl_80408A90[arg1], 0, 0, 0);
+            var_r3 = GnuFile_ctor(var_r3, arg0, AmvFile_Strings.s0, (s32)AmvPuppetFiles[arg1], 0, 0, 0);
         }
         *slot = var_r3;
     }
 }
 
-void *fn_801F0678(S801F0300 *arg0) {
+void *AmvFile_GetIniFile(S801F0300 *arg0) {
     Obj803DFE00V *temp_r3;
 
     temp_r3 = arg0->f38;
@@ -235,7 +235,7 @@ void *fn_801F0678(S801F0300 *arg0) {
     return temp_r3;
 }
 
-void *fn_801F0698(S801F0328 *arg0) {
+void *AmvFile_GetMapFile(S801F0328 *arg0) {
     Obj803DFE00V *temp_r3;
 
     temp_r3 = arg0->f3C;
@@ -246,20 +246,20 @@ void *fn_801F0698(S801F0328 *arg0) {
 }
 
 void *AmvFile_GetPuppetFile(AmvFile *arg0, s32 arg1) {
-    M2C_UNK fn_800179FC(void *, void *, ...);
-    extern struct Pool_lbl_803C6EC8 lbl_803C6EC8;
-    T_fn_801F06B8_temp_r3 *temp_r3;
+    M2C_UNK GnkTagErrorf(void *, void *, ...);
+    extern struct Pool_lbl_803C6EC8 AmvFile_Strings;
+    T_AmvFile_GetPuppetFile_temp_r3 *temp_r3;
 
-    temp_r3 = (T_fn_801F06B8_temp_r3 *)arg0->f40_1[arg1];
+    temp_r3 = (T_AmvFile_GetPuppetFile_temp_r3 *)arg0->f40_1[arg1];
     if (temp_r3 != NULL && (temp_r3->f4 & 0x20000000)) {
         return temp_r3;
     }
-    fn_800179FC(arg0, lbl_803C6EC8.sA4);
+    GnkTagErrorf(arg0, AmvFile_Strings.sA4);
     arg0->f4 |= 0x40000000;
     return NULL;
 }
 
-void fn_801F072C(S801F0300 *arg0) {
+void AmvFile_ReleaseIni(S801F0300 *arg0) {
     Obj803DFE00V *child;
 
     child = (arg0->f38);
@@ -269,7 +269,7 @@ void fn_801F072C(S801F0300 *arg0) {
     }
 }
 
-void fn_801F077C(S801F0328 *arg0) {
+void AmvFile_ReleaseMap(S801F0328 *arg0) {
     Obj803DFE00V *child;
 
     child = (arg0->f3C);
@@ -279,8 +279,8 @@ void fn_801F077C(S801F0328 *arg0) {
     }
 }
 
-typedef struct T801F06B8_a_2 { u8 p0[0x40]; union { Obj803DFE00V *f40[1]; s32 f40_1[1]; }; } T801F06B8_a_2;
-void fn_801F07CC(T801F06B8_a_2 *arg0) {
+typedef struct T_AmvFile_GetPuppetFile_a_2 { u8 p0[0x40]; union { Obj803DFE00V *f40[1]; s32 f40_1[1]; }; } T_AmvFile_GetPuppetFile_a_2;
+void AmvFile_ReleasePuppets(T_AmvFile_GetPuppetFile_a_2 *arg0) {
     s32 zero;
     s32 i;
 
@@ -293,7 +293,7 @@ void fn_801F07CC(T801F06B8_a_2 *arg0) {
     }
 }
 
-s32 fn_801F083C(s32 arg0) {
+s32 AmvGetPlaceIndex(s32 arg0) {
     switch (arg0) {                                 /* irregular */
     case 0x64:
         return 1;
@@ -409,7 +409,7 @@ extern unsigned char lbl_803C6E78[];
 extern unsigned char lbl_803C6E8C[];
 extern unsigned char lbl_803C6EA0[];
 extern unsigned char lbl_803C6EB4[];
-void *lbl_80408A90[10] = {
+void *AmvPuppetFiles[10] = {
     &lbl_803C6E00, &lbl_803C6E14, &lbl_803C6E28, &lbl_803C6E3C,
     &lbl_803C6E50, &lbl_803C6E64, &lbl_803C6E78, &lbl_803C6E8C,
     &lbl_803C6EA0, &lbl_803C6EB4
@@ -452,7 +452,7 @@ __declspec(section ".rodata") unsigned char lbl_803C6E78[17] = "AM_PUP004_01.AMF
 __declspec(section ".rodata") unsigned char lbl_803C6E8C[17] = "AM_PUP005_01.AMF";
 __declspec(section ".rodata") unsigned char lbl_803C6EA0[17] = "AM_PUP006_01.AMF";
 __declspec(section ".rodata") unsigned char lbl_803C6EB4[17] = "AM_PUP007_01.AMF";
-__declspec(section ".rodata") struct Pool_lbl_803C6EC8 lbl_803C6EC8 = {
+__declspec(section ".rodata") struct Pool_lbl_803C6EC8 AmvFile_Strings = {
     "def+ADV/MOVE",
     "[AMV] Load Map is Already Exist.",
     "[AMV] Bad MapType.",
@@ -461,6 +461,6 @@ __declspec(section ".rodata") struct Pool_lbl_803C6EC8 lbl_803C6EC8 = {
     "[AMV] AMFile Error (NO PUPPET FILE)"
 };
 
-s32 lbl_8056F560 = (s32)&lbl_803C6C60;
+s32 AmvIniFileName = (s32)&lbl_803C6C60;
 
 } /* extern "C" */

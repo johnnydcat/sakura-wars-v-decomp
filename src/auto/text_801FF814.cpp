@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 struct Pool_lbl_803C9024 {
     char s0[13];
     char sD[31];
@@ -10,30 +10,30 @@ struct Pool_lbl_803C9024 {
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* T801FF910_arg0: object behind fn_801FF910:arg0, AdvFace_State1:arg0 (inferred from its accesses, s51) */
-#define T801FF910_arg0_MEMBERS \
+/* T_AdvFace_Release_arg0: object behind AdvFace_Release:arg0, AdvFace_State1:arg0 (inferred from its accesses, s51) */
+#define T_AdvFace_Release_arg0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0xA0]; \
     struct Obj * fA8; \
     struct Obj803DFE00V * fAC; \
     struct Obj803DFE00V * fB0;
-typedef struct T801FF910_arg0 { T801FF910_arg0_MEMBERS } T801FF910_arg0;
-/* T801FF9C4_p: object behind AdvFace_Phase3Pre:p (inferred from its accesses, s51) */
-#define T801FF9C4_p_MEMBERS \
+typedef struct T_AdvFace_Release_arg0 { T_AdvFace_Release_arg0_MEMBERS } T_AdvFace_Release_arg0;
+/* T_AdvFace_Phase3Pre_p: object behind AdvFace_Phase3Pre:p (inferred from its accesses, s51) */
+#define T_AdvFace_Phase3Pre_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x8C]; \
     f32 f94; \
     f32 f98;
-typedef struct T801FF9C4_p { T801FF9C4_p_MEMBERS } T801FF9C4_p;
-/* T801FFBC4_obj: object behind AdvFace_State2:obj, AdvFace_State2:p, AdvFace_State2:sp18, AdvFace_State2:sp1C (+1 more) (inferred from its accesses, s51) */
-#define T801FFBC4_obj_MEMBERS \
+typedef struct T_AdvFace_Phase3Pre_p { T_AdvFace_Phase3Pre_p_MEMBERS } T_AdvFace_Phase3Pre_p;
+/* T_AdvFace_State2_obj: object behind AdvFace_State2:obj, AdvFace_State2:p, AdvFace_State2:sp18, AdvFace_State2:sp1C (+1 more) (inferred from its accesses, s51) */
+#define T_AdvFace_State2_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
     u8 pC[0x10]; \
     s32 f1C;
-typedef struct T801FFBC4_obj { T801FFBC4_obj_MEMBERS } T801FFBC4_obj;
+typedef struct T_AdvFace_State2_obj { T_AdvFace_State2_obj_MEMBERS } T_AdvFace_State2_obj;
 /* Obj8040A0B8: vtable lbl_8040A0B8 (auto/text_801FF814.c) */
 #define Obj8040A0B8_MEMBERS \
     u8 p0[0x58]; \
@@ -48,7 +48,7 @@ typedef struct Obj8040A0B8 { Obj8040A0B8_MEMBERS } Obj8040A0B8;
     u32 f4; \
     u8 p8[0x2C]; \
     s32 f34; \
-    T801FFBC4_obj *f38; \
+    T_AdvFace_State2_obj *f38; \
     f32 f3C; \
     u8 p40[0x10]; \
     f32 f50; \
@@ -56,11 +56,11 @@ typedef struct Obj8040A0B8 { Obj8040A0B8_MEMBERS } Obj8040A0B8;
     s32 f58; \
     u8 p5C[0x38]; \
     f32 f94; \
-    struct T_fn_802002D8_p *f98; \
+    struct T_AdvFace_StateRelease_p *f98; \
     struct T_801FF814_9 *f9C; \
     f32 fA0; \
     f32 fA4; \
-    T801FFBC4_obj *fA8;
+    T_AdvFace_State2_obj *fA8;
 typedef struct Obj8040A0D0 { Obj8040A0D0_MEMBERS } Obj8040A0D0;
 /* Obj8040A0DC: vtable lbl_8040A0DC (auto/text_801FF814.c) */
 #define Obj8040A0DC_MEMBERS \
@@ -73,7 +73,7 @@ typedef struct Obj8040A0D0 { Obj8040A0D0_MEMBERS } Obj8040A0D0;
     s32 f58; \
     u8 p5C[0x38]; \
     f32 f94; \
-    struct T_fn_802002D8_p *f98; \
+    struct T_AdvFace_StateRelease_p *f98; \
     struct T_801FF814_9 * f9C; \
     f32 fA0; \
     f32 fA4; \
@@ -109,17 +109,17 @@ typedef struct Obj8040A0F4 { Obj8040A0F4_MEMBERS } Obj8040A0F4;
     u8 p3C[0x1C]; \
     s32 f58; \
     u8 p5C[0x3C]; \
-    struct T_fn_802002D8_p *f98; \
+    struct T_AdvFace_StateRelease_p *f98; \
     s32 f9C;
 typedef struct Obj8040A100 { Obj8040A100_MEMBERS } Obj8040A100;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj8040A0B8_f9C Obj8040A0B8_f9C;
 typedef struct Obj8040A0E8_f98 Obj8040A0E8_f98;
 typedef struct Obj8040A0F4_f98 Obj8040A0F4_f98;
-typedef struct T_fn_802002D8_p T_fn_802002D8_p;
-typedef struct T_fn_802002D8_obj T_fn_802002D8_obj;
-typedef struct T_fn_80200490_arg1 T_fn_80200490_arg1;
-typedef struct T_fn_802002D8_p_f38 T_fn_802002D8_p_f38;
+typedef struct T_AdvFace_StateRelease_p T_AdvFace_StateRelease_p;
+typedef struct T_AdvFace_StateRelease_obj T_AdvFace_StateRelease_obj;
+typedef struct T_AdvFace_Draw_arg1 T_AdvFace_Draw_arg1;
+typedef struct T_AdvFace_StateRelease_p_f38 T_AdvFace_StateRelease_p_f38;
 typedef struct T_801FF814_9 T_801FF814_9;
 #define Obj8040A0B8_f9C_MEMBERS \
     u8 p0[0xB0]; \
@@ -133,22 +133,22 @@ struct Obj8040A0E8_f98 { Obj8040A0E8_f98_MEMBERS };
     u8 p0[0x38]; \
     void *f38;
 struct Obj8040A0F4_f98 { Obj8040A0F4_f98_MEMBERS };
-#define T_fn_802002D8_p_MEMBERS \
+#define T_AdvFace_StateRelease_p_MEMBERS \
     u8 p0[0x38]; \
-    struct T_fn_802002D8_p_f38 *f38;
-struct T_fn_802002D8_p { T_fn_802002D8_p_MEMBERS };
-#define T_fn_802002D8_obj_MEMBERS \
+    struct T_AdvFace_StateRelease_p_f38 *f38;
+struct T_AdvFace_StateRelease_p { T_AdvFace_StateRelease_p_MEMBERS };
+#define T_AdvFace_StateRelease_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-struct T_fn_802002D8_obj { T_fn_802002D8_obj_MEMBERS };
-#define T_fn_80200490_arg1_MEMBERS \
+struct T_AdvFace_StateRelease_obj { T_AdvFace_StateRelease_obj_MEMBERS };
+#define T_AdvFace_Draw_arg1_MEMBERS \
     u8 p0[0x74]; \
     u32 f74;
-struct T_fn_80200490_arg1 { T_fn_80200490_arg1_MEMBERS };
-#define T_fn_802002D8_p_f38_MEMBERS \
+struct T_AdvFace_Draw_arg1 { T_AdvFace_Draw_arg1_MEMBERS };
+#define T_AdvFace_StateRelease_p_f38_MEMBERS \
     u8 p0[0x80]; \
     s32 f80;
-struct T_fn_802002D8_p_f38 { T_fn_802002D8_p_f38_MEMBERS };
+struct T_AdvFace_StateRelease_p_f38 { T_AdvFace_StateRelease_p_f38_MEMBERS };
 #define T_801FF814_9_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -160,9 +160,9 @@ extern const f32 lbl_805746C8[2] = {
 
 struct PmfClass_UnkVec3;
 typedef void (PmfClass_UnkVec3::*UnkVec3)(); /* {0, -1, fn}: a pointer to member function */
-/* CmdEntry_801FF814: one row of the command table lbl_80409FA0 (id, name, handler; the handlers are set by the static initialiser) */
+/* CmdEntry_801FF814: one row of the command table AdvFace_CommandTable (id, name, handler; the handlers are set by the static initialiser) */
 typedef struct CmdEntry_801FF814 { u32 id; const char *name; UnkVec3 v; } CmdEntry_801FF814;
-extern CmdEntry_801FF814 lbl_80409FA0[];
+extern CmdEntry_801FF814 AdvFace_CommandTable[];
 extern void *AdvFace_vtbl[];
 extern void *lbl_8040A0B8[];
 extern void *lbl_8040A0C4[];
@@ -197,7 +197,7 @@ struct Obj : ObjBase {
 void MrsUnit_PrintStatus(void *);
 extern const struct Pool_lbl_803C9024 lbl_803C9024;
 
-void fn_801FF910(T801FF910_arg0 *);
+void AdvFace_Release(T_AdvFace_Release_arg0 *);
 
 #pragma readonly_strings on
 
@@ -219,16 +219,16 @@ extern void IzTask_Slot30();
 extern u8 lbl_803C9000[];
 extern u8 lbl_803C900C[];
 extern u8 lbl_803C9018[];
-CmdEntry_801FF814 lbl_80409FA0[8] = { { 0x00000001, "start" }, { 0x00000002, "stop" }, { 0x10021000, "face" }, { 0x10021001, "faceoff" }, { 0x10021002, (const char *)&lbl_803C9000 }, { 0x10021003, (const char *)&lbl_803C900C }, { 0x10021004, (const char *)&lbl_803C9018 }, { 0x00000000, "" } };
+CmdEntry_801FF814 AdvFace_CommandTable[8] = { { 0x00000001, "start" }, { 0x00000002, "stop" }, { 0x10021000, "face" }, { 0x10021001, "faceoff" }, { 0x10021002, (const char *)&lbl_803C9000 }, { 0x10021003, (const char *)&lbl_803C900C }, { 0x10021004, (const char *)&lbl_803C9018 }, { 0x00000000, "" } };
 void *AdvFace_ctor(AdvFace *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
-    void fn_801FF8D8(AdvFace *);
+    void AdvFace_Init(AdvFace *);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
     MrsUnit_ctor(arg0, arg1, 0x1002);
     arg0->f10 = ((M2C_UNK *)AdvFace_vtbl);
-    fn_801FF8D8(arg0);
-    MrsUnit_AddCommandTable(arg0, lbl_80409FA0);
+    AdvFace_Init(arg0);
+    MrsUnit_AddCommandTable(arg0, AdvFace_CommandTable);
     return arg0;
 }
 
@@ -238,7 +238,7 @@ void *AdvFace_dtor(AdvFace *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)AdvFace_vtbl);
-        fn_801FF910((T801FF910_arg0 *)arg0);
+        AdvFace_Release((T_AdvFace_Release_arg0 *)arg0);
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -247,7 +247,7 @@ void *AdvFace_dtor(AdvFace *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801FF8D8(AdvFace *arg0) {
+void AdvFace_Init(AdvFace *arg0) {
 
     arg0->f94 = 0.0f;
     arg0->f98 = 0;
@@ -260,7 +260,7 @@ void fn_801FF8D8(AdvFace *arg0) {
     arg0->f4 = arg0->f4 & 0xFFFF0000;
 }
 
-void fn_801FF910(T801FF910_arg0 *arg0) {
+void AdvFace_Release(T_AdvFace_Release_arg0 *arg0) {
     Obj *child;
     Obj803DFE00V *owned;
 
@@ -286,14 +286,14 @@ void AdvFace_Phase3Pre(AdvFace *arg0) {
     M2C_UNK GnuParts_DrawRoot(s32);
     
     s32 cond;
-    T801FF9C4_p *p;
+    T_AdvFace_Phase3Pre_p *p;
     s32 id;
 
     id = arg0->fB0;
     if (id == 0) {
         return;
     }
-    p = (T801FF9C4_p *) arg0->f9C;
+    p = (T_AdvFace_Phase3Pre_p *) arg0->f9C;
     cond = 0;
     if ((p->f4 & 0x40) && p->f94 * p->f98 >= 1.0f) {
         cond = 1;
@@ -307,7 +307,7 @@ void fn_801FFA18(void *arg0, void **arg1) {
 
 }
 
-void fn_801FFA1C(AdvFace *arg0) {
+void AdvFace_ReleaseFaces(AdvFace *arg0) {
     Obj803DFE00V *owned;
 
     owned = ((Obj803DFE00V *)arg0->fAC);
@@ -322,12 +322,12 @@ void fn_801FFA1C(AdvFace *arg0) {
     }
 }
 
-void AdvFace_Slot3C(AdvFace *arg0) {
-    T_fn_802002D8_p *p;
+void AdvFace_PrintStatus(AdvFace *arg0) {
+    T_AdvFace_StateRelease_p *p;
     Obj *child;
 
     MrsUnit_PrintStatus(arg0);
-    p = (T_fn_802002D8_p *)((arg0->f98));
+    p = (T_AdvFace_StateRelease_p *)((arg0->f98));
     if (p != NULL) {
         child = (Obj *)p->f38;
         if (child != NULL) {
@@ -358,18 +358,18 @@ void AdvFace_State0(Obj8040A0B8 *arg0) {
     }
 }
 
-void AdvFace_State1(T801FF910_arg0 *arg0) {
+void AdvFace_State1(T_AdvFace_Release_arg0 *arg0) {
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_801FF910(arg0);
+    AdvFace_Release(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
 
 void AdvFace_State2(Obj8040A0D0 *arg0) {
     void *GnkNew(u32);
-    f32 fn_80091DE0(void);
+    f32 MrsGetFadeSpeed(void);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     M2C_UNK MrsUnit_PostCommand0(void *, s32);
     M2C_UNK MrsUnit_PostCommandWait0(void *, void *, s32);
@@ -381,7 +381,7 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
     void *ScrSystem_Get(void);
     void *ScrSystem_FindHandle(void *, void *);
 
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
     void *sp1C;
     void *sp18;
     s32 sp14;
@@ -391,8 +391,8 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
     f32 step;
     f32 duration;
     f64 value;
-    T801FFBC4_obj *p;
-    T801FFBC4_obj *obj;
+    T_AdvFace_State2_obj *p;
+    T_AdvFace_State2_obj *obj;
 
     if (arg0->f34 < 7) value = 14.0;
     else value = arg0->f50;
@@ -412,8 +412,8 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
         MrsUnit_PostCommand0((arg0->f98)->f38, 0x1131001);
         AdvSetFaceEffect(((s32)arg0->f9C), 0);
         if (!(arg0->f9C->f4 & 0x40)) goto skip;
-        p = (T801FFBC4_obj *)GnkNew(0x40);
-        if (p) p = (T801FFBC4_obj *)HyTexSurface_ctor2(p, 0, 0, 0xF2000000, 0, 0, 0);
+        p = (T_AdvFace_State2_obj *)GnkNew(0x40);
+        if (p) p = (T_AdvFace_State2_obj *)HyTexSurface_ctor2(p, 0, 0, 0xF2000000, 0, 0, 0);
         arg0->fA8 = p;
         arg0->f94 = duration;
         arg0->fA0 = 1.0f;
@@ -421,8 +421,8 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
         arg0->f4 |= 0x10;
         arg0->f58++;
     case 2:
-        step = (f32)lbl_8043B210.f0 * lbl_8043B210.f44;
-        arg0->f94 = arg0->f94 - step * fn_80091DE0();
+        step = (f32)gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
+        arg0->f94 = arg0->f94 - step * MrsGetFadeSpeed();
         if (arg0->f94 < 0.0f) arg0->f94 = 0.0f;
         arg0->fA0 = arg0->f94 / duration;
         if (0.0f == arg0->f94) {
@@ -434,15 +434,15 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
         obj = arg0->fA8;
         if (obj) {
             ((Obj *)obj)->destroy();
-            arg0->fA8 = (T801FFBC4_obj *)NULL;
+            arg0->fA8 = (T_AdvFace_State2_obj *)NULL;
         }
         sp1C = NULL;
         if (fn_8006FE78((arg0->f98)->f38, &sp1C) != 0) {
             fn_801FFA18(arg0, &sp1C);
         } else {
-            fn_801FFA1C((AdvFace *)arg0);
+            AdvFace_ReleaseFaces((AdvFace *)arg0);
         }
-        obj = (T801FFBC4_obj *)sp1C;
+        obj = (T_AdvFace_State2_obj *)sp1C;
         if (obj != NULL) {
             if (--obj->f8 == 0) IzFree(obj, 0);
         }
@@ -452,7 +452,7 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
     case 4:
         p = arg0->f38;
         if (p) {
-            obj = (T801FFBC4_obj *)ScrSystem_FindHandle(ScrSystem_Get(), p);
+            obj = (T_AdvFace_State2_obj *)ScrSystem_FindHandle(ScrSystem_Get(), p);
             if (obj) obj->f1C--;
         }
         sp10 = 0;
@@ -469,9 +469,9 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
         if (fn_8006FE78((arg0->f98)->f38, &sp18) != 0) {
             fn_801FFA18(arg0, &sp18);
         } else {
-            fn_801FFA1C((AdvFace *)arg0);
+            AdvFace_ReleaseFaces((AdvFace *)arg0);
         }
-        obj = (T801FFBC4_obj *)sp18;
+        obj = (T_AdvFace_State2_obj *)sp18;
         if (obj != NULL) {
             if (--obj->f8 == 0) IzFree(obj, 0);
         }
@@ -482,7 +482,7 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
     case 12:
         p = arg0->f38;
         if (p) {
-            obj = (T801FFBC4_obj *)ScrSystem_FindHandle(ScrSystem_Get(), p);
+            obj = (T_AdvFace_State2_obj *)ScrSystem_FindHandle(ScrSystem_Get(), p);
             if (obj) obj->f1C--;
         }
         sp8 = 0;
@@ -490,7 +490,7 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
         break;
     }
 }
-void *AdvFace_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvFace_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)AdvFace_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)AdvFace_Slot3C };
+void *AdvFace_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvFace_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)AdvFace_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)AdvFace_PrintStatus };
 void *lbl_8040A0B8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_State0 };
 void *lbl_8040A0C4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_State1 };
 void *lbl_8040A0D0[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_State2 };
@@ -499,10 +499,10 @@ void *lbl_8040A0E8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvF
 void *lbl_8040A0F4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_State5 };
 void *lbl_8040A100[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_StateRelease, (void *)0x00000000 };
 
-typedef struct V_fn_801FFFA8_arg0_f9C_arg0_f38 {
+typedef struct V_AdvFace_State4_arg0_f9C_arg0_f38 {
     u8 p0[0xD4];
     s32 fD4;
-} V_fn_801FFFA8_arg0_f9C_arg0_f38;
+} V_AdvFace_State4_arg0_f9C_arg0_f38;
 void AdvFace_State4(Obj8040A0E8 *arg0) {
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     M2C_UNK MrsUnit_PostCommandWait5(void *, s32, s32, s32 *, s32 *, s32 *, s32 *, s32 *);
@@ -535,7 +535,7 @@ void AdvFace_State4(Obj8040A0E8 *arg0) {
         sp18 = arg0->f40;
         sp1C = arg0->f3C;
         MrsUnit_PostCommandWait5(arg0, p->f38, 0x01131000, &sp1C, &sp18, &sp14, &sp10, &spC);
-        ((V_fn_801FFFA8_arg0_f9C_arg0_f38 *)(arg0->f9C + arg0->f38))->fD4 = arg0->f4C;
+        ((V_AdvFace_State4_arg0_f9C_arg0_f38 *)(arg0->f9C + arg0->f38))->fD4 = arg0->f4C;
         arg0->f58 = arg0->f58 + 1;
         break;
     case 1:
@@ -546,7 +546,7 @@ void AdvFace_State4(Obj8040A0E8 *arg0) {
 }
 
 void *GnkNew(u32);
-f32 fn_80091DE0(void);
+f32 MrsGetFadeSpeed(void);
 M2C_UNK MrsUnit_SetResult(void *,s32 *);
 M2C_UNK MrsUnit_PostCommand0(void *,s32);
 M2C_UNK MrsUnit_PostCommand1(void *,s32,s32 *);
@@ -554,7 +554,7 @@ M2C_UNK MrsUnit_PostCommandWait0(void *,void *,s32);
 void fn_80209170(void *);
 void *HyTexSurface_ctor2(void *,s32,s32,u32,s32,s32,s32);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 void AdvFace_State3(Obj8040A0DC *arg0) {
 s32 init,done;
 f32 step,duration;
@@ -571,7 +571,7 @@ init=-1;
 MrsUnit_PostCommand1((arg0->f98)->f38,0x1131001,&init);
 MrsUnit_PostCommand0((arg0->f98)->f38,0x1131002);
 fn_80209170(arg0->f9C);
-fn_801FFA1C((AdvFace *)arg0);
+AdvFace_ReleaseFaces((AdvFace *)arg0);
 if(!(arg0->f9C->f4&0x40)) goto finish;
 p=(Obj *)GnkNew(0x40);
 if(p) p=(Obj *)HyTexSurface_ctor2(p,0,0,0xF2000000,0,0,0);
@@ -582,8 +582,8 @@ arg0->fA4=1.0f;
 arg0->f4|=0x10;
 arg0->f58++;
 case 1:
-step=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
-arg0->f94=arg0->f94-step*fn_80091DE0();
+step=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
+arg0->f94=arg0->f94-step*MrsGetFadeSpeed();
 if(arg0->f94<0.0f) arg0->f94=0.0f;
 arg0->fA0=arg0->f94/duration;
 if(0.0f==arg0->f94) {
@@ -607,7 +607,7 @@ break;
 }
 
 void AdvFace_StateRelease(Obj8040A100 *arg0) {
-    M2C_UNK fn_800179FC(void *, const char *, ...);
+    M2C_UNK GnkTagErrorf(void *, const char *, ...);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     M2C_UNK MrsUnit_PostCommandWait1(void *, s32, s32, s32 *);
     s32 fn_8006FE78(void *, void **);
@@ -617,8 +617,8 @@ void AdvFace_StateRelease(Obj8040A100 *arg0) {
     s32 sp10;
     s32 spC;
     s32 sp8;
-    T_fn_802002D8_p *p;
-    T_fn_802002D8_obj *obj;
+    T_AdvFace_StateRelease_p *p;
+    T_AdvFace_StateRelease_obj *obj;
 
     switch (arg0->f58) {
     case 0:
@@ -629,7 +629,7 @@ void AdvFace_StateRelease(Obj8040A100 *arg0) {
     case 1:
         p = arg0->f98;
         if (p->f38->f80 < 0) {
-            fn_800179FC(arg0, lbl_803C9024.sD);
+            GnkTagErrorf(arg0, lbl_803C9024.sD);
             spC = -1;
             MrsUnit_SetResult(arg0, &spC);
             break;
@@ -638,9 +638,9 @@ void AdvFace_StateRelease(Obj8040A100 *arg0) {
         if (fn_8006FE78(p->f38, &sp14) != 0) {
             fn_801FFA18(arg0, &sp14);
         } else {
-            fn_801FFA1C((AdvFace *)arg0);
+            AdvFace_ReleaseFaces((AdvFace *)arg0);
         }
-        obj = (T_fn_802002D8_obj *)sp14;
+        obj = (T_AdvFace_StateRelease_obj *)sp14;
         if (obj != NULL) {
             if (--obj->f8 == 0) {
                 IzFree(obj, 0);
@@ -676,12 +676,12 @@ void AdvFace_State5(Obj8040A0F4 *arg0) {
 s32 __cvt_fp2unsigned(f32);
 f32 IzSinIdx(s32);
 f32 IzCosIdx(s32);
-void fn_80362998(s32, s32);
-void fn_80362420(void *, s32, s32, s32);
-/* Tri_801FF814: one triangle of the vertex buffer fn_80200490 fills (position, texture coordinates, colour per vertex) */
+void HyEnv_SetDrawTexture(s32, s32);
+void HyDrawTexPolysEx(void *, s32, s32, s32);
+/* Tri_801FF814: one triangle of the vertex buffer AdvFace_Draw fills (position, texture coordinates, colour per vertex) */
 typedef struct Vtx_801FF814 { f32 x; f32 y; f32 z; f32 u; f32 v; u32 color; } Vtx_801FF814;
 typedef struct Tri_801FF814 { Vtx_801FF814 v[3]; } Tri_801FF814;
-void fn_80200490(AdvFace *arg0, T_fn_80200490_arg1 *arg1)
+void AdvFace_Draw(AdvFace *arg0, T_AdvFace_Draw_arg1 *arg1)
 {
   s32 angle;
   s32 next;
@@ -748,14 +748,14 @@ void fn_80200490(AdvFace *arg0, T_fn_80200490_arg1 *arg1)
         p++;
       }
       while (i < 32);
-      fn_80362998(gHyCurrentEnv, arg0->fA8);
-      fn_80362420(base, 96, 3, 1);
+      HyEnv_SetDrawTexture(gHyCurrentEnv, arg0->fA8);
+      HyDrawTexPolysEx(base, 96, 3, 1);
     }
   }
 }
-void fn_802006A8(T_fn_80200490_arg1 *arg0, AdvFace *arg1) {
-    void fn_80200490(AdvFace *, T_fn_80200490_arg1 *);
-    fn_80200490(arg1, arg0);
+void AdvFace_DrawCallback(T_AdvFace_Draw_arg1 *arg0, AdvFace *arg1) {
+    void AdvFace_Draw(AdvFace *, T_AdvFace_Draw_arg1 *);
+    AdvFace_Draw(arg1, arg0);
 }
 
 /* ---- the file's static initialiser (was auto/text_802006B8.c) ---- */
@@ -763,19 +763,19 @@ void fn_802006A8(T_fn_80200490_arg1 *arg0, AdvFace *arg1) {
 
 extern UnkVec3 lbl_803C9750;
 
-void fn_802006B8(void) {
-lbl_80409FA0[0].v = (*(UnkVec3 *)lbl_8040A0B8);
-lbl_80409FA0[1].v = (*(UnkVec3 *)lbl_8040A0C4);
-lbl_80409FA0[2].v = (*(UnkVec3 *)lbl_8040A0D0);
-lbl_80409FA0[3].v = (*(UnkVec3 *)lbl_8040A0DC);
-lbl_80409FA0[4].v = (*(UnkVec3 *)lbl_8040A0E8);
-lbl_80409FA0[5].v = (*(UnkVec3 *)lbl_8040A0F4);
-lbl_80409FA0[6].v = (*(UnkVec3 *)lbl_8040A100);
-lbl_80409FA0[7].v = lbl_803C9750;
+void AdvFace_SInit(void) {
+AdvFace_CommandTable[0].v = (*(UnkVec3 *)lbl_8040A0B8);
+AdvFace_CommandTable[1].v = (*(UnkVec3 *)lbl_8040A0C4);
+AdvFace_CommandTable[2].v = (*(UnkVec3 *)lbl_8040A0D0);
+AdvFace_CommandTable[3].v = (*(UnkVec3 *)lbl_8040A0DC);
+AdvFace_CommandTable[4].v = (*(UnkVec3 *)lbl_8040A0E8);
+AdvFace_CommandTable[5].v = (*(UnkVec3 *)lbl_8040A0F4);
+AdvFace_CommandTable[6].v = (*(UnkVec3 *)lbl_8040A100);
+AdvFace_CommandTable[7].v = lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3180)(void) = (void (*)(void))fn_802006B8;
+__declspec(section ".ctors") static void (*const lbl_803B3180)(void) = (void (*)(void))AdvFace_SInit;
 #pragma force_active reset
 
 __declspec(section ".rodata") u8 lbl_803C9000[9] = "faceload";

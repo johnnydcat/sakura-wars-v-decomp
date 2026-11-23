@@ -1,12 +1,12 @@
 /* Functions from 0x800E8938 to 0x800E927C, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cls/GnkTask.h"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* LdPotHelp: vtable LdPotHelp_vtbl (auto/text_800E8938.c); ctor/dtor LdPotHelp_ctor; alloc size 0x5C; base Obj803DFE00 */
+/* LdPotHelp: vtable LdPotHelp_vtbl (auto/text_800E8938.c); ctor/dtor LdPotHelp_ctor; alloc size 0x5C; base GnkTask */
 typedef struct LdPotHelp {
     s32 f0;
     u32 f4;
@@ -31,7 +31,7 @@ typedef struct LdPotHelp {
     Obj803DFE00V *f54;
     s32 f58;
 } LdPotHelp;
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803F76B0_f38 Obj803F76B0_f38;
 typedef struct Obj803F76B0_f50 Obj803F76B0_f50;
@@ -64,7 +64,7 @@ extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 
 M2C_UNK GnkEnvPush();
-M2C_UNK fn_8000FCF8();
+M2C_UNK GnkEnvSelectLast();
 M2C_UNK GnkEnvPop();
 
 M2C_UNK GnkErrorf(char *, ...);
@@ -82,7 +82,7 @@ struct VObj4 {
     virtual void v06(s32);
 };
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 struct PotPage {
     u32 unk0;
@@ -92,10 +92,10 @@ struct PotPage {
     };
     u8 pad8[0x2C];
     s32 state;
-    struct T800E8B40_e *unk38;
+    struct T_LdPotHelp_Phase2Pre_e *unk38;
     void *unk3C;
     void *unk40;
-    struct T800E8B40_e_3 *unk44;
+    struct T_LdPotHelp_Phase2Pre_e_3 *unk44;
     s32 timer;
     s32 sub;
     Obj803DFE00V *prev;
@@ -134,7 +134,7 @@ extern u8 DivCg_vtbl[];
 
 void * GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 extern u8 GnuMovie_vtbl[];
 
@@ -148,15 +148,15 @@ void IzFile_Open(void *);
 void IzFile_Read(void *, s32, s32, s32);
 s32 IzFile_GetSize(void *);
 
-M2C_UNK fn_8001FEC0(s32, s32, s32, s32);
+M2C_UNK AbkData_RebindResource(s32, s32, s32, s32);
 
 void *LdPotHelp_ctor(LdPotHelp *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     void *GnkNew(s32);
     void *GnkPadClient_ctor(void *, s32);
 
-    Obj803DFCB0 *temp_r3;
-    Obj803DFCB0 *var_r4;
+    GnkPadClient *temp_r3;
+    GnkPadClient *var_r4;
 
     GnkTask_ctor2(arg0, arg1);
     arg0->f10 = ((M2C_UNK *)LdPotHelp_vtbl);
@@ -164,10 +164,10 @@ void *LdPotHelp_ctor(LdPotHelp *arg0, s32 arg1, s32 arg2) {
     arg0->f38 = arg2;
     arg0->f3C = 0;
     arg0->f40 = 0;
-    temp_r3 = (Obj803DFCB0 *)(GnkNew(0x218));
+    temp_r3 = (GnkPadClient *)(GnkNew(0x218));
     var_r4 = temp_r3;
     if (temp_r3 != NULL) {
-        var_r4 = (Obj803DFCB0 *)GnkPadClient_ctor(temp_r3, 0);
+        var_r4 = (GnkPadClient *)GnkPadClient_ctor(temp_r3, 0);
     }
     arg0->f44 = (Obj803DFE00V *)var_r4;
     arg0->f48 = 0;
@@ -217,26 +217,26 @@ void LdPotHelp_Kill(LdPotHelp *arg0) {
     arg0->f18 |= 0x80000000;
 }
 
-typedef struct T800E8B40_e {
+typedef struct T_LdPotHelp_Phase2Pre_e {
     u8 p0[0x44];
-    struct T800E8B40_e_2 *f44;
+    struct T_LdPotHelp_Phase2Pre_e_2 *f44;
     u32 f48;
-} T800E8B40_e;
-typedef struct T800E8B40_e_2 {
+} T_LdPotHelp_Phase2Pre_e;
+typedef struct T_LdPotHelp_Phase2Pre_e_2 {
     u8 p0[0xC];
     s32 fC;
-} T800E8B40_e_2;
-typedef struct T800E8B40_e_3 {
+} T_LdPotHelp_Phase2Pre_e_2;
+typedef struct T_LdPotHelp_Phase2Pre_e_3 {
     u8 p0[0x64];
     s32 f64;
-} T800E8B40_e_3;
+} T_LdPotHelp_Phase2Pre_e_3;
 void LdPotHelp_Phase2Pre(PotPage *arg0)
 {
   void *AbkNew(s32);
   void *AbkPlayer_ctor(f32);
   M2C_UNK AbkPlayer_Start(void *, s32, s32, s32, s32, s32);
   void fn_800E918C(LdPotHelp *);
-  void fn_800E8FE4(LdPotHelp *);
+  void LdPotHelp_ShowPage(LdPotHelp *);
   void fn_800E9134(LdPotHelp *, s32);
   M2C_UNK snprintf(char *, s32, char *, ...);
   void *GnkTask_New(s32);
@@ -366,7 +366,7 @@ void LdPotHelp_Phase2Pre(PotPage *arg0)
       }
       if (bits & 0x80000000)
         break;
-      fn_800E8FE4((LdPotHelp *)arg0);
+      LdPotHelp_ShowPage((LdPotHelp *)arg0);
       fn_8001B480((s32) arg0->unk3C, 2, 1, 2);
       {
         s32 sub = arg0->sub;
@@ -386,40 +386,40 @@ void LdPotHelp_Phase2Pre(PotPage *arg0)
   }
 
   GnkEnvPush();
-  fn_8000FCF8();
+  GnkEnvSelectLast();
   if (arg0->unk3C != 0)
-    AbkPlayer_Calc((s32) arg0->unk3C, (f32) lbl_8043B210.f0 * lbl_8043B210.f44);
+    AbkPlayer_Calc((s32) arg0->unk3C, (f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
   if (arg0->unk40 != 0)
-    AbkPlayer_Calc((s32) arg0->unk40, (f32) lbl_8043B210.f0 * lbl_8043B210.f44);
+    AbkPlayer_Calc((s32) arg0->unk40, (f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
   GnkEnvPop();
 }
 
 void LdPotHelp_Phase3Pre(LdPotHelp *arg0) {
     M2C_UNK GnkEnvPush();
     M2C_UNK GnkEnvPop();
-    M2C_UNK fn_8000FCF8();
+    M2C_UNK GnkEnvSelectLast();
     M2C_UNK AbkPlayer_Draw(s32);
-    M2C_UNK fn_8001AAF0(s32);
+    M2C_UNK AbkPlayer_Update(s32);
 
     GnkEnvPush();
-    fn_8000FCF8();
+    GnkEnvSelectLast();
     if (arg0->f3C != 0) {
         AbkPlayer_Draw((s32)arg0->f3C);
-        fn_8001AAF0((s32)arg0->f3C);
+        AbkPlayer_Update((s32)arg0->f3C);
     }
     if (((s32)arg0->f40) != 0) {
         AbkPlayer_Draw(((s32)arg0->f40));
-        fn_8001AAF0(((s32)arg0->f40));
+        AbkPlayer_Update(((s32)arg0->f40));
     }
     GnkEnvPop();
 }
 
-void fn_800E8FE4(LdPotHelp *arg0) {
+void LdPotHelp_ShowPage(LdPotHelp *arg0) {
 void *AbkNew(s32);
 void *AbkPlayer_ctor(f32);
 M2C_UNK AbkPlayer_Start(void *,s32,s32,s32,s32,s32);
 M2C_UNK fn_8001B480(void *,s32,s32,s32);
-M2C_UNK fn_8001FEC0(s32,s32,s32,s32);
+M2C_UNK AbkData_RebindResource(s32,s32,s32,s32);
 
 s32 value;
 Obj803F76B0_f38 *q =(Obj803F76B0_f38 *)(((void *)arg0->f38));
@@ -436,13 +436,13 @@ arg0->f40=(DelObj4 *)p;
 AbkPlayer_Start(p,value,0,0,0,0);
 if(arg0->f4&1) fn_8001B480(arg0->f40,0,1,2);
     self = (Obj803F76B0_f50 *)arg0->f54;
-fn_8001FEC0(value,self->f48,100,0);
+AbkData_RebindResource(value,self->f48,100,0);
 if(arg0->f50) {
 p=(AbkPlayer *)(arg0->f40);
 ((VMotion *)p)->v03(1,1);
 fn_8001B480(arg0->f40,1,1,2);
     obj = (Obj803F76B0_f50 *)arg0->f50;
-fn_8001FEC0(value,obj->f48,101,0);
+AbkData_RebindResource(value,obj->f48,101,0);
 }
 arg0->f4|=1;
 }

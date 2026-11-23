@@ -1,6 +1,6 @@
 #ifndef CLS_S8038E7DC_H
 #define CLS_S8038E7DC_H
-/* S8038E7DC: first parameter of fn_8038E7DC */
+/* S8038E7DC: first parameter of IzMotion_CountCommonNodes */
 #define S8038E7DC_MEMBERS \
     u8 p0[0x4]; \
     s16 f4; \

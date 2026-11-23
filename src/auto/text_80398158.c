@@ -80,12 +80,12 @@ typedef struct S80398268 { S80398268_MEMBERS } S80398268;
     u8 p0[0x1C]; \
     s32 f1C;
 typedef struct S80398380 { S80398380_MEMBERS } S80398380;
-/* S803983A8: first parameter of fn_803983A8 */
+/* S803983A8: first parameter of IzClutInfo_GetDataSize */
 #define S803983A8_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S803983A8 { S803983A8_MEMBERS } S803983A8;
-/* S803983B0: first parameter of fn_803983B0 */
+/* S803983B0: first parameter of IzTexInfo_GetDataSize */
 #define S803983B0_MEMBERS \
     u8 p0[0xC]; \
     s32 fC;
@@ -151,7 +151,7 @@ const u16 lbl_803DB6B0[0x20] = {0x0, 0x4, 0x8, 0xC, 0x1, 0x5, 0x9, 0xD, 0x2, 0x6
 const u16 lbl_803DB6F0[0x40] = {0x0, 0x4, 0x8, 0xC, 0x10, 0x14, 0x18, 0x1C, 0x1, 0x5, 0x9, 0xD, 0x11, 0x15, 0x19, 0x1D, 0x2, 0x6, 0xA, 0xE, 0x12, 0x16, 0x1A, 0x1E, 0x3, 0x7, 0xB, 0xF, 0x13, 0x17, 0x1B, 0x1F, 0x4, 0x0, 0xC, 0x8, 0x14, 0x10, 0x1C, 0x18, 0x5, 0x1, 0xD, 0x9, 0x15, 0x11, 0x1D, 0x19, 0x6, 0x2, 0xE, 0xA, 0x16, 0x12, 0x1E, 0x1A, 0x7, 0x3, 0xF, 0xB, 0x17, 0x13, 0x1F, 0x1B};
 const u16 lbl_803DB770[0x10] = {0x0, 0x8, 0x1, 0x9, 0x2, 0xA, 0x3, 0xB, 0x4, 0xC, 0x5, 0xD, 0x6, 0xE, 0x7, 0xF};
 
-s32 fn_80388C88(void);
+s32 IzScratch_GetBase(void);
 
 
 void fn_80398158(S80398158 *arg0, s32 arg1) {
@@ -232,7 +232,7 @@ s32 IzTexInfo_InitFromHtsf(S8039828C *arg0, s32 arg1, u8 *arg2) {
     u8 *IzChunk_GetData(u8 *);
     void HyReportError(s32, s32);
     s32 IzTexInfo_InitFromPvrt(void *, s32, void *);
-    s32 fn_803A193C(void *, s32, void *);
+    s32 IzTexInfo_InitFromHtsfImage(void *, s32, void *);
     u8 *p;
 
     if (IzChunk_GetMagic((s32 *) arg2) != 'HTSF') {
@@ -249,7 +249,7 @@ s32 IzTexInfo_InitFromHtsf(S8039828C *arg0, s32 arg1, u8 *arg2) {
         case 'PVRT':
             return IzTexInfo_InitFromPvrt(arg0, arg1, p);
         case 'HTSF':
-            return fn_803A193C(arg0, arg1, p);
+            return IzTexInfo_InitFromHtsfImage(arg0, arg1, p);
         default:
             HyReportError(3, 0x1B);
             return 0;
@@ -275,11 +275,11 @@ void IzClutInfo_Zero(M2C_UNK arg0) {
     IzStdMemZero(arg0, 0x18);
 }
 
-s32 fn_803983A8(S803983A8 *arg0) {
+s32 IzClutInfo_GetDataSize(S803983A8 *arg0) {
     return arg0->f4;
 }
 
-s32 fn_803983B0(S803983B0 *arg0) {
+s32 IzTexInfo_GetDataSize(S803983B0 *arg0) {
     return arg0->fC;
 }
 
@@ -299,7 +299,7 @@ void IzStdMemcpyStore(s32 arg0, s32 arg1, s32 arg2) {
     DCStoreRange(arg0, arg2);
 }
 
-void fn_8039840C(s32 *arg0, s32 arg1, s32 arg2) {
+void IzTexObj_Bind(s32 *arg0, s32 arg1, s32 arg2) {
     void HyReportError(s32, s32);
 
     if (arg0 == NULL || arg1 == 0) {
@@ -372,14 +372,14 @@ s32 IzTexInfo_InitBuffer(S80398170 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     return 1;
 }
 
-void fn_80398640(s32 arg0) {
-    extern s32 lbl_80570B90;
-    lbl_80570B90 = arg0;
+void IzScreenFx_SetBuffer(s32 arg0) {
+    extern s32 gIzScreenFxBuffer;
+    gIzScreenFxBuffer = arg0;
 }
 
-s32 fn_80398648(void) {
-    extern s32 lbl_80570B90;
-    return lbl_80570B90;
+s32 IzScreenFx_GetBuffer(void) {
+    extern s32 gIzScreenFxBuffer;
+    return gIzScreenFxBuffer;
 }
 
 
@@ -735,7 +735,7 @@ M2C_UNK IzStdMemZero(M2C_UNK arg0, M2C_UNK arg1);
 
 void IzStdMemcpy(void);
 
-s32 fn_803A193C(void *arg0, s32 arg1, void *arg2);
+s32 IzTexInfo_InitFromHtsfImage(void *arg0, s32 arg1, void *arg2);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
@@ -744,7 +744,7 @@ u8 IzBase_vtbl[];
 
 #pragma push
 #pragma force_active on
-s32 lbl_80570B90 = 0;  /* 0x80570B90 */
+s32 gIzScreenFxBuffer = 0;  /* 0x80570B90 */
 #pragma pop
 
 /* ---- functions 0x80398F60-0x80399ADC (was text_80398F60.c): the same original file ---- */
@@ -771,7 +771,7 @@ tex->logw=0;for(i=width-1;i;i>>=1)tex->logw++;
 tex->logh=0;for(i=height-1;i;i>>=1)tex->logh++;
 if(mip)tex->mips=lbl_803DB680[tex->logw];else tex->mips=1;
 if(data){
-src=(u8*)fn_80388C88();
+src=(u8*)IzScratch_GetBase();
 if(tex->format==9){
 if(!(tex->flags&0x80)||height<64||width<128)IzTexConv_Read8Linear((s32)src,data,width,height,(void(*)(s32,s32,s32))IzTexConv_PutPixel8);
 else IzTexConv_Read8Swizzled((s32)src,data,width,height,IzTexConv_PutPixel8);

@@ -48,7 +48,7 @@ s32 IzFtoU();
 
 void IzVec_Scale(void*,void*,f32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -112,7 +112,7 @@ f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
 void AbkAction_AddParam(void);
 
-f32 fn_800233F0(s32 arg0);
+f32 AbkGetRandom(s32 arg0);
 
 M2C_UNK AbkAction45_ctor(AbkAction45 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
@@ -161,7 +161,7 @@ s32 AbkAction45_GetType(void) {
 
 void AbkAction45_CalcEnter(AbkAction45 *arg0) {
     f32 AbkAction_GetTime(void *, u32);
-    void fn_8004908C(AbkAction45 *);
+    void AbkAction45_LoadKey(AbkAction45 *);
 
     f32 scale;
     f32 t;
@@ -171,7 +171,7 @@ void AbkAction45_CalcEnter(AbkAction45 *arg0) {
     f32 z;
     f32 x;
 
-    fn_8004908C(arg0);
+    AbkAction45_LoadKey(arg0);
     raw = arg0->f2C->f1C;
     swapped = ABDA_SWAP32(raw);
     if (swapped != 0) {
@@ -192,7 +192,7 @@ void AbkAction45_CalcEnter(AbkAction45 *arg0) {
 
 void AbkAction45_CalcUpdate(AbkAction45 *arg0, f32 farg0) {
 f32 AbkAction_GetTime(void *, u32);
-void fn_8004908C(AbkAction45 *);
+void AbkAction45_LoadKey(AbkAction45 *);
 void IzVec_Scale(void *, void *, f32);
     
 Vec4_80048EF0 sp18;
@@ -201,7 +201,7 @@ u32 raw;
 f32 t, t2;
 if (arg0->f0 & 1) {
 raw = arg0->f2C->f18;
-if ((s32)(((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3 && 0.0f != farg0) fn_8004908C(arg0);
+if ((s32)(((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3 && 0.0f != farg0) AbkAction45_LoadKey(arg0);
 arg0->f30 += arg0->f40;
 arg0->f34 += arg0->f44;
 arg0->f38 += arg0->f48;
@@ -234,9 +234,9 @@ void AbkAction45_CalcPost(AbkAction45 *arg0, s32 arg1) {
     }
 }
 
-void fn_8004908C(AbkAction45 *arg0);
-void fn_8004908C(AbkAction45 *arg0) {
-f32 fn_80049288(AbkAction45 *,s32,f32,f32);
+void AbkAction45_LoadKey(AbkAction45 *arg0);
+void AbkAction45_LoadKey(AbkAction45 *arg0) {
+f32 AbkAction45_RandRange(AbkAction45 *,s32,f32,f32);
 s32 IzFtoU();
 
 s32 off=0,result; u16 base; T_fn_8004908C_obj *obj; T_fn_8004908C_other *other; f32 t;
@@ -245,14 +245,14 @@ case 0: base=(arg0->f28)->f56; AbkAction_GetLocalTime(arg0); result=IzFtoU(); of
 case 1: other=arg0->f24; obj=arg0->f28; base=obj->f56; result=IzFtoU(obj,other,other->f30); off=result+base; break;
 }
 if(SwapU32_80048E44(arg0->f2C->f20)) {
-t=fn_80049288(arg0,off,SwapF32p_8004747C(&arg0->f2C->f0[0]),SwapF32p_8004747C(&arg0->f2C->fC[0]));
+t=AbkAction45_RandRange(arg0,off,SwapF32p_8004747C(&arg0->f2C->f0[0]),SwapF32p_8004747C(&arg0->f2C->fC[0]));
 SetVec4_80031B38((AbkAction45 *)&arg0->f50,t,t,t,1.0f);
-} else SetVec4_80031B38((AbkAction45 *)&arg0->f50,fn_80049288(arg0,off,SwapF32p_8004747C(&arg0->f2C->f0[0]),SwapF32p_8004747C(&arg0->f2C->fC[0])),fn_80049288(arg0,off+1,SwapF32p_8004747C(&arg0->f2C->f0[1]),SwapF32p_8004747C(&arg0->f2C->fC[1])),fn_80049288(arg0,off+2,SwapF32p_8004747C(&arg0->f2C->f0[2]),SwapF32p_8004747C(&arg0->f2C->fC[2])),1.0f);
+} else SetVec4_80031B38((AbkAction45 *)&arg0->f50,AbkAction45_RandRange(arg0,off,SwapF32p_8004747C(&arg0->f2C->f0[0]),SwapF32p_8004747C(&arg0->f2C->fC[0])),AbkAction45_RandRange(arg0,off+1,SwapF32p_8004747C(&arg0->f2C->f0[1]),SwapF32p_8004747C(&arg0->f2C->fC[1])),AbkAction45_RandRange(arg0,off+2,SwapF32p_8004747C(&arg0->f2C->f0[2]),SwapF32p_8004747C(&arg0->f2C->fC[2])),1.0f);
 }
 
-f32 fn_80049288(AbkAction45 *arg0, s32 arg1, f32 farg0, f32 farg1);
-f32 fn_80049288(AbkAction45 *arg0, s32 arg1, f32 farg0, f32 farg1) {
-    f32 fn_800233F0(s32);
+f32 AbkAction45_RandRange(AbkAction45 *arg0, s32 arg1, f32 farg0, f32 farg1);
+f32 AbkAction45_RandRange(AbkAction45 *arg0, s32 arg1, f32 farg0, f32 farg1) {
+    f32 AbkGetRandom(s32);
     f32 IzFRand(f32);
     T_fn_80049288_obj *obj;
     u32 raw;
@@ -266,7 +266,7 @@ f32 fn_80049288(AbkAction45 *arg0, s32 arg1, f32 farg0, f32 farg1) {
     switch (type) {
     case 0:
     case 1:
-        return farg0 + diff * fn_800233F0(arg1);
+        return farg0 + diff * AbkGetRandom(arg1);
     case 2:
     case 3:
         return farg0 + IzFRand(diff);

@@ -3,15 +3,15 @@
 #include "cls/GameState.h"
 #include "local/offsetof.h"
 #include "cls/SlgThinkBase.h"
-#include "cls/Obj80406808.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cls/SlgFreeCursorUnit.h"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_8013A974: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8013A974_MEMBERS \
     u8 p0[0x21C]; \
-    struct Obj803EC3F8 *f21C;
+    struct GnuMdlInfo *f21C;
 typedef struct S_SelValue8013AC4C_8013A974 { S_SelValue8013AC4C_8013A974_MEMBERS } S_SelValue8013AC4C_8013A974;
 /* SlgUnitThundercloudThinker: vtable SlgUnitThundercloudThinker_vtbl (auto/text_8013A974.c) */
 typedef struct SlgUnitThundercloudThinker {
@@ -45,7 +45,7 @@ struct T_lbl_8056FFBC_e { T_lbl_8056FFBC_e_MEMBERS };
 #define T_fn_8013AC4C_table_MEMBERS \
     u8 p0[0x18]; \
     struct T_fn_8013AC4C_table_f18 *f18; \
-    struct Obj803EC3F8_entry *f1C; /* 12-byte entries */
+    struct GnuMdlInfo_entry *f1C; /* 12-byte entries */
 struct T_fn_8013AC4C_table { T_fn_8013AC4C_table_MEMBERS };
 #define T_fn_8013AC4C_table_f18_MEMBERS \
     u8 p0[0x8]; \
@@ -60,21 +60,21 @@ struct T_fn_8013AC4C_table_f18 { T_fn_8013AC4C_table_f18_MEMBERS };
     f32 f150[4]; /* position */
 struct T_fn_8013AC4C_elem { T_fn_8013AC4C_elem_MEMBERS };
 #include "cls/S8019C7D0.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 #include "cls/SlgUnitStateBase.h"
 
 extern void *SlgUnitThundercloudThinker_vtbl[];
 extern void *SlgThinkThundercloud_vtbl[];
 extern void *SlgUnitThundercloud_vtbl[];
-M2C_UNK fn_801C19C8(void *, s32);
+M2C_UNK SlgUnit_Vibrate(void *, s32);
 
-void fn_800F0240(void);
-void fn_800F02D4(void);
-void fn_800F02D8(void);
+void SlgMsgNode_OnMessage(void);
+void SlgThinkBase_Phase4(void);
+void SlgThinkBase_Phase3(void);
 s32 SlgUnit_SuspendChar(void);
-s32 fn_800F02EC(void);
-s32 fn_800F02F4(void *arg0);
-void fn_800F0310(void);
+s32 SlgUnit_ScriptCommand(void);
+s32 SlgUnit_IsTurnSide(void *arg0);
+void SlgUnit_PreDraw(void);
 void SlgUnit_BroadcastMessageThunk(s32 arg0);
 s32 SlgUnit_ResumeChar(void);
 s32 SlgUnit_CreateState(void);
@@ -86,7 +86,7 @@ void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0);
 s32 SlgUnitThundercloudThinker_GetThinkCost(s32 arg0, s32 arg1);
 s32 SlgUnitThundercloudThinker_IsThinkEnabled(s32 arg0, s32 arg1);
 s32 SlgUnitThundercloudThinker_CreateThink(SlgUnitThundercloudThinker *arg0, s32 arg1);
-M2C_UNK SlgUnitThundercloud_dtor(Obj80406E20 *, s32);
+M2C_UNK SlgUnitThundercloud_dtor(SlgUnit *, s32);
 M2C_UNK SlgUnitThundercloudThinker_dtor(SlgUnitStateBase *, s32);
 void SlgUnitThundercloud_dtorThunk(s32 arg0);
 void SlgUnitThundercloud_OnMessageThunk(s32 arg0, s32 arg1);
@@ -94,7 +94,7 @@ void SlgThinkThundercloud_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitThundercloudThinker_dtorThunk(s32 arg0);
 M2C_UNK fn_801B7410(void *);
 M2C_UNK IzTask_Phase2Pre(void *);
-extern void fn_8019A3D0();
+extern void SlgMsgNode_BroadcastMessage();
 extern void SlgUnit_Phase1Pre();
 extern void SlgUnit_Phase1Post();
 extern void SlgUnit_Phase2Post();
@@ -117,24 +117,24 @@ extern void fn_801A8AB8();
 extern void fn_801A8D50();
 extern void fn_801A8DE0();
 extern void fn_801A8EBC();
-extern void fn_801B2B30();
+extern void SlgUnit_Draw();
 extern void fn_801B9138();
-extern void fn_801BC388();
-extern void fn_801BD9DC();
-extern void fn_801BDD0C();
-extern void fn_801BE074();
-extern void fn_801BE0F0();
+extern void SlgUnit_BroadcastMessage();
+extern void SlgUnit_SaveState();
+extern void SlgUnit_LoadState();
+extern void SlgUnit_PlaySe();
+extern void SlgUnit_StopSe();
 extern void fn_801BF250();
 extern void fn_801BFB38();
-extern void fn_801BFFF8();
-extern void fn_801C01AC();
+extern void SlgUnit_EnableCollision();
+extern void SlgUnit_DisableCollision();
 extern void fn_801C0258();
 extern void fn_801C03C4();
 extern void SlgThinkCtrl_Kill();
 extern void SlgThinkCtrl_Phase2Pre();
 extern void SlgThinkCtrl_Phase3Pre();
 extern void SlgThinkCtrl_Phase4Pre();
-extern void fn_801C7CC8();
+extern void SlgThinkCtrl_EvaluateTarget();
 extern void IzTask_Phase1Pre();
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -143,21 +143,21 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *SlgUnitThundercloudThinker_vtbl[0x17] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitThundercloudThinker_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgThinkCtrl_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgThinkCtrl_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgThinkCtrl_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgThinkCtrl_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitThundercloudThinker_dtorThunk, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)SlgUnitThundercloudThinker_CreateThink, (void *)SlgUnitThundercloudThinker_IsThinkEnabled, (void *)SlgUnitThundercloudThinker_GetThinkCost, (void *)fn_801C7CC8 };
-void *SlgThinkThundercloud_vtbl[0xB] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkThundercloud_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkThundercloud_dtorThunk, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)SlgThinkThundercloud_Execute, (void *)fn_800F02D8, (void *)fn_800F02D4 };
-void *SlgUnitThundercloud_vtbl[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitThundercloud_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)IzTask_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitThundercloud_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitThundercloud_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnitThundercloud_OnMessageThunk, (void *)SlgUnitThundercloud_OnMessage, (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)SlgUnit_CreateState, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)fn_801BE074, (void *)fn_801BE0F0, (void *)SlgUnitThundercloud_CreateThinker, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC, (void *)fn_801C0258, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar, (void *)0x00000000 };
+void *SlgUnitThundercloudThinker_vtbl[0x17] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitThundercloudThinker_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgThinkCtrl_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgThinkCtrl_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgThinkCtrl_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgThinkCtrl_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitThundercloudThinker_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgUnitThundercloudThinker_CreateThink, (void *)SlgUnitThundercloudThinker_IsThinkEnabled, (void *)SlgUnitThundercloudThinker_GetThinkCost, (void *)SlgThinkCtrl_EvaluateTarget };
+void *SlgThinkThundercloud_vtbl[0xB] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkThundercloud_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkThundercloud_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgThinkThundercloud_Execute, (void *)SlgThinkBase_Phase3, (void *)SlgThinkBase_Phase4 };
+void *SlgUnitThundercloud_vtbl[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitThundercloud_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)IzTask_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitThundercloud_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitThundercloud_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnitThundercloud_OnMessageThunk, (void *)SlgUnitThundercloud_OnMessage, (void *)SlgUnit_BroadcastMessage, (void *)SlgUnit_Draw, (void *)SlgUnit_PreDraw, (void *)SlgUnit_CreateState, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)SlgUnit_IsTurnSide, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)SlgUnit_PlaySe, (void *)SlgUnit_StopSe, (void *)SlgUnitThundercloud_CreateThinker, (void *)SlgUnit_ScriptCommand, (void *)SlgUnit_EnableCollision, (void *)SlgUnit_DisableCollision, (void *)fn_801C0258, (void *)SlgUnit_SaveState, (void *)SlgUnit_LoadState, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar, (void *)0x00000000 };
 
 extern T_lbl_8056FFBC *gSlgWork;
 
-M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
 
-s32 fn_801CC084(s32);
+s32 SlgGetCharCategory(s32);
 
 extern s32 lbl_8056FF6C;
 
 void fn_801BFED8(void *, s16);
 
-u32 fn_801B2D10(void *, s32);
+u32 SlgUnit_RemapResId(void *, s32);
 
 void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
 
@@ -174,13 +174,13 @@ M2C_UNK SlgUnit_DeleteAbk(s32, s32);
 
 extern S8019C7D0 *gSlgMain;
 
-s32 fn_801C8110(void *, s32);
+s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
 M2C_UNK SlgUnit_ctor(void *a);
 
 extern const s32 lbl_803BCA40[];
 
-M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
+M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
 M2C_UNK SlgThinkBase_ctor(void *, s32, s32, s32);
 
@@ -197,11 +197,11 @@ void *SlgUnitThundercloud_ctor(T_fn_8013A974_arg0 *arg0) {
 }
 
 void SlgUnitThundercloud_Kill(s32 arg0) {
-    M2C_UNK fn_801A1880(M2C_UNK);
+    M2C_UNK SlgSeStop(M2C_UNK);
     M2C_UNK SlgUnit_Kill(s32);
 
-    fn_801A1880(0x3D);
-    fn_801A1880(0x3E);
+    SlgSeStop(0x3D);
+    SlgSeStop(0x3E);
     SlgUnit_Kill(arg0);
 }
 
@@ -221,32 +221,32 @@ void *SlgUnitThundercloud_CreateThinker(s32 arg0) {
 }
 
 void SlgUnitThundercloud_OnMessage(void *arg0, s32 arg1) {
-    M2C_UNK fn_801BC2B8(s32 a);
-    M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
-    M2C_UNK fn_801A1880(s32);
-    s32 fn_801A18C8(s32);
+    M2C_UNK SlgUnit_OnMessage(s32 a);
+    M2C_UNK SlgSePlay(s32, s32, s32, s32, f32);
+    M2C_UNK SlgSeStop(s32);
+    s32 SlgSeIsPlaying(s32);
 
-    ((void (*)(void *, s32)) fn_801BC2B8)(arg0, arg1);
+    ((void (*)(void *, s32)) SlgUnit_OnMessage)(arg0, arg1);
     switch (arg1) {
     case 0x0:
     case 0xD:
     case 0x48:
-        if (fn_801A18C8(0x3D) == 0) {
-            fn_801A1818(0x3D, 1, 1, -1, 0.0f);
+        if (SlgSeIsPlaying(0x3D) == 0) {
+            SlgSePlay(0x3D, 1, 1, -1, 0.0f);
         }
-        if (fn_801A18C8(0x3E) == 0) {
-            fn_801A1818(0x3E, 1, 1, -1, 0.0f);
+        if (SlgSeIsPlaying(0x3E) == 0) {
+            SlgSePlay(0x3E, 1, 1, -1, 0.0f);
         }
         break;
     case 0x8:
-        if (fn_801A18C8(0x3D) == 0) {
-            fn_801A1818(0x3D, 1, 1, -1, 0.0f);
+        if (SlgSeIsPlaying(0x3D) == 0) {
+            SlgSePlay(0x3D, 1, 1, -1, 0.0f);
         }
         break;
     case 0xC:
     case 0x47:
-        fn_801A1880(0x3D);
-        fn_801A1880(0x3E);
+        SlgSeStop(0x3D);
+        SlgSeStop(0x3E);
         break;
     }
 }
@@ -285,21 +285,21 @@ M2C_UNK SlgThinkThundercloud_dtor(SlgThinkThundercloud *arg0, s32 arg1) {
     return (s32)arg0;
 }
 
-M2C_UNK fn_8019C7D0(void *, u32, s32);
+M2C_UNK SlgMain_ChangeField(void *, u32, s32);
 
 void fn_801C16CC(void *, s32);
 M2C_UNK fn_80186504(void *, s32);
 s32 SlgUnit_IsAbkFinished(void *, s32);
 
-M2C_UNK fn_801CE010(void *, void *);
+M2C_UNK SlgMtxMakeTransRotY(void *, void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013A974 *owner, s32 id, s32 variant) {
-    Obj803EC3F8_entry *entry;
+    GnuMdlInfo_entry *entry;
     u32 index;
-    Obj803EC3F8 *table;
+    GnuMdlInfo *table;
 
     if (owner->f21C == NULL) return 0;
-    index = fn_801B2D10(owner, id);
+    index = SlgUnit_RemapResId(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = 0;
     else entry = &table->f1C[index];
@@ -331,23 +331,23 @@ void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0) {
     void **src;
     V_fn_8013AC4C_owner *owner;
     T_fn_8013AC4C_table *table;
-    Obj803EC3F8_entry *entry;
+    GnuMdlInfo_entry *entry;
     u32 index;
     s32 value;
-    Obj80406808 *p;
+    SlgFreeCursorUnit *p;
     s32 flag;
     f32 angle;
 
     switch (arg0->f34) {
     case 0:
-        fn_8019C7D0((void *)gSlgMain, arg0->f2C_a->f454, 0);
-        fn_801A5B18(arg0->f2C, 6, 0, 0, 1, 0.0f);
-        p = (Obj80406808 *)arg0->f2C;
+        SlgMain_ChangeField((void *)gSlgMain, arg0->f2C_a->f454, 0);
+        SlgUnit_RequestState(arg0->f2C, 6, 0, 0, 1, 0.0f);
+        p = (SlgFreeCursorUnit *)arg0->f2C;
         fn_801BFED8(p, p->f7E);
         arg0->f34++;
     case 1:
         fn_801C16CC(arg0->f2C, gSlgFlag->f244);
-        fn_8019C7D0((void *)gSlgMain, arg0->f2C_a->f454, 0);
+        SlgMain_ChangeField((void *)gSlgMain, arg0->f2C_a->f454, 0);
         switch (gSlgFlag->f244) {
         case 0:
             src = (void **)100;
@@ -362,7 +362,7 @@ void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0) {
         owner = (V_fn_8013AC4C_owner *)arg0->f2C;
         if (owner->f21C == NULL) value = 0;
         else {
-            index = fn_801B2D10(owner, 0x44);
+            index = SlgUnit_RemapResId(owner, 0x44);
             table = owner->f21C;
             if (index >= table->f18->f8) entry = 0;
             else entry = &table->f1C[index];
@@ -371,14 +371,14 @@ void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0) {
                 else value = entry->f4;
             } else value = 0;
         }
-        p = (Obj80406808 *)SlgUnit_CreateAbkFromDesc(arg0->f2C, value, 0x2968, 0);
+        p = (SlgFreeCursorUnit *)SlgUnit_CreateAbkFromDesc(arg0->f2C, value, 0x2968, 0);
         if (p) {
             ((V4 *)(&p->f14))->v03((s32)src, 1);
         }
         owner = (V_fn_8013AC4C_owner *)arg0->f2C;
         if (owner->f21C == NULL) value = 0;
         else {
-            index = fn_801B2D10(owner, 0x44);
+            index = SlgUnit_RemapResId(owner, 0x44);
             table = owner->f21C;
             if (index >= table->f18->f8) entry = 0;
             else entry = &table->f1C[index];
@@ -387,7 +387,7 @@ void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0) {
                 else value = entry->f4 + 12;
             } else value = 0;
         }
-        p = (Obj80406808 *)SlgUnit_CreateAbkFromDesc(arg0->f2C, value, 0x2968, 0);
+        p = (SlgFreeCursorUnit *)SlgUnit_CreateAbkFromDesc(arg0->f2C, value, 0x2968, 0);
         if (p) {
             ((V4 *)(&p->f14))->v03((s32)src, 1);
         }
@@ -406,7 +406,7 @@ void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0) {
             break;
         }
         if (lbl_8056FF6C == 0) gSlgFlag->f240 = 0;
-        fn_801C19C8(arg0->f2C, 0x14);
+        SlgUnit_Vibrate(arg0->f2C, 0x14);
         arg0->f34++;
     case 3:
         {
@@ -434,7 +434,7 @@ void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0) {
                 o->fA4 &= ~0x01000000;
                 owner = (V_fn_8013AC4C_owner *)arg0->f2C;
                 if (owner != (void *)o && owner->f454 == o->f454) {
-                    flag = fn_801CC084(o->f94) == 0;
+                    flag = SlgGetCharCategory(o->f94) == 0;
                     if (flag) {
                         o->fA4 |= 0x01000000;
                         list[*count] = o;
@@ -454,9 +454,9 @@ void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0) {
         off = 0;
         for (; j < *count; list++, j++) {
             T_fn_8013AC4C_elem *elem = (T_fn_8013AC4C_elem *)(*list);
-            fn_801CE010((void *)(lbl_8056FF18 + off), elem->f150);
+            SlgMtxMakeTransRotY((void *)(lbl_8056FF18 + off), elem->f150);
             elem->fA4 &= ~0x02000000;
-            fn_801AF724(cam, arg0->f2C_a->f90, elem->f90, 0, 1, 2.0f, angle, 0.0f);
+            SlgUnitSys_AddDamage(cam, arg0->f2C_a->f90, elem->f90, 0, 1, 2.0f, angle, 0.0f);
             done++;
             off += 0x14;
             if (done >= 3) break;
@@ -465,7 +465,7 @@ void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0) {
         owner = (V_fn_8013AC4C_owner *)arg0->f2C;
         if (owner->f21C == NULL) value = 0;
         else {
-            index = fn_801B2D10(owner, 0x43);
+            index = SlgUnit_RemapResId(owner, 0x43);
             table = owner->f21C;
             if (index >= table->f18->f8) entry = 0;
             else entry = &table->f1C[index];
@@ -478,7 +478,7 @@ void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0) {
         owner = (V_fn_8013AC4C_owner *)arg0->f2C;
         if (owner->f21C == NULL) value = 0;
         else {
-            index = fn_801B2D10(owner, 0x43);
+            index = SlgUnit_RemapResId(owner, 0x43);
             table = owner->f21C;
             if (index >= table->f18->f8) entry = 0;
             else entry = &table->f1C[index];
@@ -506,21 +506,21 @@ void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0) {
 #pragma pop
 
 s32 SlgUnitThundercloudThinker_GetThinkCost(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801C8284();
+    M2C_UNK SlgThinkCtrl_GetThinkCost();
 
     if (arg1 == 0xA) {
         return 1;
     }
-    return fn_801C8284();
+    return SlgThinkCtrl_GetThinkCost();
 }
 
 s32 SlgUnitThundercloudThinker_IsThinkEnabled(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801C8110(void *, s32);
+    M2C_UNK SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
     if (arg1 == 0xA) {
         return 1;
     }
-    return fn_801C8110((void *)arg0, arg1);
+    return SlgThinkCtrl_IsThinkEnabled((void *)arg0, arg1);
 }
 
 s32 SlgUnitThundercloudThinker_CreateThink(SlgUnitThundercloudThinker *arg0, s32 arg1) {
@@ -544,7 +544,7 @@ out:
     return (s32) temp_r3;
 }
 
-M2C_UNK SlgUnitThundercloud_dtor(Obj80406E20 *arg0, s32 arg1) {
+M2C_UNK SlgUnitThundercloud_dtor(SlgUnit *arg0, s32 arg1) {
     M2C_UNK SlgCollisionObj_ctor2(void *, s32);
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
@@ -579,7 +579,7 @@ M2C_UNK SlgUnitThundercloudThinker_dtor(SlgUnitStateBase *arg0, s32 arg1) {
 }
 
 void SlgUnitThundercloud_dtorThunk(s32 arg0) {
-    M2C_UNK SlgUnitThundercloud_dtor(Obj80406E20 *, s32);
+    M2C_UNK SlgUnitThundercloud_dtor(SlgUnit *, s32);
     ((M2C_UNK (*)(s32))SlgUnitThundercloud_dtor)(arg0 - 0x34);
 }
 

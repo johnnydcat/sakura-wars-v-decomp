@@ -1,6 +1,6 @@
 /* Functions from 0x8000EEEC to 0x8000F1B0, a part of text_8000EEEC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/Obj803B34F0.h"
 
 extern "C" {
@@ -10,25 +10,25 @@ extern "C" {
     u8 p0[0x3C]; \
     s32 f3C;
 typedef struct S8000F1A8 { S8000F1A8_MEMBERS } S8000F1A8;
-/* Obj803DFB20: vtable SysBportControl_vtbl (auto/text_8000EEEC.c); ctor/dtor SysBportControl_ctor, SysBportControl_dtor; alloc size 0x44; base Obj803DFE00 */
+/* SysBportControl: vtable SysBportControl_vtbl (auto/text_8000EEEC.c); ctor/dtor SysBportControl_ctor, SysBportControl_dtor; alloc size 0x44; base GnkTask */
 #define Obj803DFB20_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
     s32 f38; \
     s32 f3C; \
     struct DelObj10 * f40;
-typedef struct Obj803DFB20 { Obj803DFB20_MEMBERS } Obj803DFB20;
-/* Obj803DFB58: vtable GnkMainSequence_vtbl (auto/text_8000EEEC.c); ctor/dtor GnkMainSequence_ctor; alloc size 0x34 */
+typedef struct SysBportControl { Obj803DFB20_MEMBERS } SysBportControl;
+/* GnkMainSequence: vtable GnkMainSequence_vtbl (auto/text_8000EEEC.c); ctor/dtor GnkMainSequence_ctor; alloc size 0x34 */
 #define Obj803DFB58_MEMBERS \
     u8 p0[0x10]; \
     u8 *f10;
-typedef struct Obj803DFB58 { Obj803DFB58_MEMBERS } Obj803DFB58;
+typedef struct GnkMainSequence { Obj803DFB58_MEMBERS } GnkMainSequence;
 
 void IzDbgPrint(f32, f32, const char *, ...);
 
 s32 GnkNew(s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 struct DelObj10 {
     u8 pad[0x10];
@@ -42,10 +42,10 @@ void *GnkTask_New(s32);
 
 void SysBportControl_Create(s32 arg0) {
     void *GnkTask_New(s32);
-    M2C_UNK SysBportControl_ctor(Obj803DFB20 *, s32);
-    Obj803DFB20 *temp_r3;
+    M2C_UNK SysBportControl_ctor(SysBportControl *, s32);
+    SysBportControl *temp_r3;
 
-    temp_r3 = (Obj803DFB20 *)GnkTask_New(0x44);
+    temp_r3 = (SysBportControl *)GnkTask_New(0x44);
     if (temp_r3 != 0) {
         SysBportControl_ctor(temp_r3, arg0);
     }
@@ -68,13 +68,13 @@ s32 fn_8000EF38(void) {
     return fn_8000F1A8((S8000F1A8 *)gSysBportControl);
 }
 
-M2C_UNK SysBportControl_ctor(Obj803DFB20 *arg0, s32 arg1);
+M2C_UNK SysBportControl_ctor(SysBportControl *arg0, s32 arg1);
 void IzTask_Phase1Pre(); void IzTask_Phase1Post(); void IzTask_Phase2Post();  void IzTask_Phase3Post();
 void IzTask_Phase4Pre(); void IzTask_Phase4Post(); void IzTask_CanDelete(); void IzTask_Slot30();
 void IzTask_Kill(void *);
-void *SysBportControl_dtor(Obj803DFB20 *, s32);
+void *SysBportControl_dtor(SysBportControl *, s32);
 void SysBportControl_Phase2Pre(void);
-void SysBportControl_Phase3Pre(Obj803DFB20 *);
+void SysBportControl_Phase3Pre(SysBportControl *);
 /* .sbss of this file */
 s32 lbl_8056FC70 = 0;
 s32 lbl_8056FC74 = 0;
@@ -86,7 +86,7 @@ void *SysBportControl_vtbl[14] = {
     IzTask_Phase3Post, IzTask_Phase4Pre, IzTask_Phase4Post, IzTask_CanDelete,
     IzTask_Slot30, IzTask_Kill
 };
-M2C_UNK SysBportControl_ctor(Obj803DFB20 *arg0, s32 arg1) {
+M2C_UNK SysBportControl_ctor(SysBportControl *arg0, s32 arg1) {
     M2C_UNK GnkTask_ctor2(void *);
     s32 GnkNew(s32);
     void *GnkPadClient_ctor(void *, s32);
@@ -111,7 +111,7 @@ M2C_UNK SysBportControl_ctor(Obj803DFB20 *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-void *SysBportControl_dtor(Obj803DFB20 *arg0, s32 arg1) {
+void *SysBportControl_dtor(SysBportControl *arg0, s32 arg1) {
     DelObj10 *child;
 
     if (arg0 != NULL) {
@@ -134,7 +134,7 @@ void SysBportControl_Phase2Pre(void) {
 
 }
 
-void SysBportControl_Phase3Pre(Obj803DFB20 *arg0) {
+void SysBportControl_Phase3Pre(SysBportControl *arg0) {
 extern s32 lbl_8056FC70;
 extern s32 lbl_8056FC74;
 extern const char lbl_803B3AD0[];
@@ -165,22 +165,22 @@ s32 fn_8000F1A8(S8000F1A8 *arg0) {
     return arg0->f3C;
 }
 
-void fn_8000F1B0(s32 arg0);
+void GnkSetDebugMode(s32 arg0);
 
-s32 fn_8000F1B8(void);
+s32 GnkIsDebugMode(void);
 
-void fn_8000F1C0(s32 arg0);
+void GnkSetPerfMeter(s32 arg0);
 
-s32 fn_8000F1C8(void);
+s32 GnkIsPerfMeter(void);
 
 void GnkMainSequence_Create(s32 arg0);
 
-void * GnkMainSequence_ctor(Obj803DFB58 *arg0, s32 arg1);
+void * GnkMainSequence_ctor(GnkMainSequence *arg0, s32 arg1);
 void *GnkMainSequence_dtor(void *, s32);
 void GnkMainSequence_Phase2Pre(void);
 void GnkMainSequence_Phase3Pre(void);
 extern void *GnkMainSequence_vtbl[14];
-void * GnkMainSequence_ctor(Obj803DFB58 *arg0, s32 arg1);
+void * GnkMainSequence_ctor(GnkMainSequence *arg0, s32 arg1);
 
 void * GnkMainSequence_dtor(void *arg0, s32 arg1);
 

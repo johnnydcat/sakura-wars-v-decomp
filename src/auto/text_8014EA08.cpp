@@ -37,11 +37,11 @@ M2C_UNK GnkErrorf(void *, ...);
 
 void SlgArmsBase_Phase2Post(void *arg0);
 
-void fn_8014BCB0(void *arg0);
+void SlgArmsBase_CoordinateTexts(void *arg0);
 
-s32 fn_8014BFF0(void *arg0);
+s32 SlgArmsBase_CountDown(void *arg0);
 
-M2C_UNK fn_801A5B18(void*,s32,s32,s32,s32,f32);
+M2C_UNK SlgUnit_RequestState(void*,s32,s32,s32,s32,f32);
 M2C_UNK fn_801CC03C(void *, s32);
 s32 fn_801CC49C(void *, void *);
 
@@ -92,12 +92,12 @@ M2C_UNK SlgArmsHelpMe_dtor(void *arg0, s32 arg1) {
 
 void SlgArmsHelpMe_Phase2Pre(SlgArmsHelpMe *arg0) {
     M2C_UNK SlgArmsProtectsHelpMeBase_Phase2Pre(void);
-    M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
+    M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
     extern T_lbl_8056FFBC *gSlgWork;
 
     SlgArmsProtectsHelpMeBase_Phase2Pre();
-    if (arg0->f4C == 9 && fn_8014BFF0(arg0) != 0) {
-        fn_801A5B18(gSlgWork->f68, 0x19,
+    if (arg0->f4C == 9 && SlgArmsBase_CountDown(arg0) != 0) {
+        SlgUnit_RequestState(gSlgWork->f68, 0x19,
                     (s32)arg0->items[arg0->itemIndex], 0, 1, 0.0f);
         arg0->f4C = 1;
     }
@@ -108,7 +108,7 @@ void SlgArmsHelpMe_GetText(SlgArmsHelpMe *arg0) {
     s32 idx;
     Obj80402E70_part *p;
 
-    fn_8014BCB0(arg0);
+    SlgArmsBase_CoordinateTexts(arg0);
     idx = -1 - arg0->f190;
     if (idx >= arg0->f5C) {
         GnkErrorf(lbl_80401CF0);
@@ -119,11 +119,11 @@ void SlgArmsHelpMe_GetText(SlgArmsHelpMe *arg0) {
     p->fA4 &= ~1;
     ((Sub34V *)&arg0->f34)->m8019A3D0(0x75);
 }
-void fn_8014EC24(SlgArmsHelpMe *arg0) {
+void SlgArmsHelpMe_Cancel(SlgArmsHelpMe *arg0) {
     ((Sub34V *)&arg0->f34)->m8019A3D0(0x76);
 }
 
-void fn_8014EC38(SlgArmsHelpMe *arg0) {
+void SlgArmsHelpMe_Decide(SlgArmsHelpMe *arg0) {
     void ScrReadFlag(void *, s32, s32);
     s32 ScrWriteFlag(s32, s32, void *);
     extern T_lbl_8056FF68 *gSlgFlag;
@@ -163,11 +163,11 @@ void fn_8014EC38(SlgArmsHelpMe *arg0) {
     arg0->f54 = 10.0f;
 }
 
-void fn_8014EDA0(void) {
+void SlgArmsProtectsHelpMeBase_Slot5C(void) {
 
 }
 
-void fn_8014EDA4(void) {
+void SlgArmsProtectsHelpMeBase_Slot50(void) {
 
 }
 
@@ -186,16 +186,16 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 extern void SlgArmsProtectsHelpMeBase_Kill();
-extern void fn_8019A3D0();
-extern void fn_800F0240();
+extern void SlgMsgNode_BroadcastMessage();
+extern void SlgMsgNode_OnMessage();
 
 void *SlgArmsHelpMe_vtbl[24] = {
     0, 0, &SlgArmsHelpMe_dtor, &SlgArmsProtectsHelpMeBase_Phase1Pre,
     &IzTask_Phase1Post, &SlgArmsHelpMe_Phase2Pre, &SlgArmsBase_Phase2Post, &SlgArmsProtectsHelpMeBase_Phase3Pre,
     &SlgArmsProtectsHelpMeBase_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgArmsProtectsHelpMeBase_Kill, 0, 0,
-    &SlgArmsHelpMe_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &SlgArmsHelpMe_GetText,
-    &fn_8014EDA4, &fn_8014EC24, &fn_8014EC38, &fn_8014EDA0
+    &SlgArmsHelpMe_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgArmsHelpMe_GetText,
+    &SlgArmsProtectsHelpMeBase_Slot50, &SlgArmsHelpMe_Cancel, &SlgArmsHelpMe_Decide, &SlgArmsProtectsHelpMeBase_Slot5C
 };
 
 } /* extern "C" */

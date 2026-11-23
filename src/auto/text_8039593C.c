@@ -1,24 +1,24 @@
 /* Functions from 0x8039593C to 0x80395B64, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8039593C: first parameter of fn_8039593C */
+/* S8039593C: first parameter of HyScrParam_SetCenter */
 #define S8039593C_MEMBERS \
     u8 p0[0xC]; \
     f32 fC; \
     f32 f10;
 typedef struct S8039593C { S8039593C_MEMBERS } S8039593C;
-/* S80395964: first parameter of fn_80395964 */
+/* S80395964: first parameter of HyScrParam_SetScale */
 #define S80395964_MEMBERS \
     u8 p0[0x14]; \
     f32 f14; \
     f32 f18;
 typedef struct S80395964 { S80395964_MEMBERS } S80395964;
-/* S80395978: first parameter of fn_80395978 */
+/* S80395978: first parameter of HyScrParam_GetNear */
 #define S80395978_MEMBERS \
     u8 p0[0x4]; \
     f32 f4;
 typedef struct S80395978 { S80395978_MEMBERS } S80395978;
-/* S80395980: first parameter of fn_80395980 */
+/* S80395980: first parameter of HyScrParam_GetFar */
 #define S80395980_MEMBERS \
     u8 p0[0x8]; \
     f32 f8;
@@ -43,7 +43,7 @@ struct T_fn_80395B10_temp_r5 { T_fn_80395B10_temp_r5_MEMBERS };
 
 extern T_lbl_8056E020 lbl_8056E020;
 
-/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
+/* .rodata 0x803DB500-0x803DB588 of HyTev_SetupTexture's file */
 
 static inline u64 SwapU64LocalA(u64 v) {
     union { u64 q; u32 w[2]; } r;
@@ -57,47 +57,47 @@ static inline u64 SwapU64LocalA(u64 v) {
     return r.q;
 }
 
-void fn_8039593C(S8039593C *arg0, f32 farg0, f32 farg1) {
+void HyScrParam_SetCenter(S8039593C *arg0, f32 farg0, f32 farg1) {
     extern T_lbl_8056E020 lbl_8056E020;
 
     arg0->fC = farg0 - 0.5f * lbl_8056E020.f78;
     arg0->f10 = farg1 - 0.5f * lbl_8056E020.f7C;
 }
 
-void fn_80395964(S80395964 *arg0, f32 farg0, f32 farg1) {
+void HyScrParam_SetScale(S80395964 *arg0, f32 farg0, f32 farg1) {
     arg0->f14 = farg0;
     arg0->f18 = farg1;
 }
 
-void fn_80395970(f32 *arg0, f32 farg0) {
+void HyScrParam_SetFov(f32 *arg0, f32 farg0) {
     *arg0 = farg0;
 }
 
-f32 fn_80395978(S80395978 *arg0) {
+f32 HyScrParam_GetNear(S80395978 *arg0) {
     return arg0->f4;
 }
 
-f32 fn_80395980(S80395980 *arg0) {
+f32 HyScrParam_GetFar(S80395980 *arg0) {
     return arg0->f8;
 }
 
-void fn_80395988(f32 *arg0, f32 *arg1,const S8039593C *arg2) {
+void HyScrParam_GetCenter(f32 *arg0, f32 *arg1,const S8039593C *arg2) {
     extern T_lbl_8056E020 lbl_8056E020;
 
     *arg0 = 0.5f * lbl_8056E020.f78 + arg2->fC;
     *arg1 = 0.5f * lbl_8056E020.f7C + arg2->f10;
 }
 
-void fn_803959B8(f32 *arg0, f32 *arg1, S80395964 *arg2) {
+void HyScrParam_GetScale(f32 *arg0, f32 *arg1, S80395964 *arg2) {
     *arg0 = arg2->f14;
     *arg1 = arg2->f18;
 }
 
-f32 fn_803959CC(f32 *arg0) {
+f32 HyScrParam_GetFov(f32 *arg0) {
     return *arg0;
 }
 
-void fn_803959D4(s32 *arg0) {
+void HyScmData_Clear(s32 *arg0) {
     *arg0 = 0;
 }
 
@@ -139,7 +139,7 @@ s32 HyScmData_Bind(u32 *arg0, u8 *arg1) {
     return 0;
 }
 
-void fn_80395B04(s32 *arg0) {
+void HyScmData_Release(s32 *arg0) {
     *arg0 = 0;
 }
 

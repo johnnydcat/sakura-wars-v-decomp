@@ -1,10 +1,10 @@
 #ifndef CPP_SUB34_HPP
 #define CPP_SUB34_HPP
 /* Sub34V: the second base class that several game classes carry at offset 0x34 (their ctors store
- * `vtable + 0x38` into f34; e.g. the actor Obj80406E20 and SlgArmsProtectsHelpMeBase). Three virtuals: the deleting destructor
+ * `vtable + 0x38` into f34; e.g. the actor SlgUnit and SlgArmsProtectsHelpMeBase). Three virtuals: the deleting destructor
  * (a thunk to the derived class's in each vtable) and two handlers whose default implementations are
- * fn_8019A3D0 and fn_800F0240 (SlgArmsProtectsHelpMeBase_vtbl + 0x3C/0x40). A derived view that overrides them gets new primary
- * slots for the overrides (mwcc), see cpp/Obj80406E20.hpp. C++ code only. */
+ * SlgMsgNode_BroadcastMessage and SlgMsgNode_OnMessage (SlgArmsProtectsHelpMeBase_vtbl + 0x3C/0x40). A derived view that overrides them gets new primary
+ * slots for the overrides (mwcc), see cpp/SlgUnit.hpp. C++ code only. */
 #ifdef __cplusplus
 struct Sub34V {
     virtual ~Sub34V();

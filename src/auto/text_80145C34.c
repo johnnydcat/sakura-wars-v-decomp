@@ -1,11 +1,11 @@
 /* Functions from 0x80145C34 to 0x80146298, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EC3F8.h"
-#include "cls/Obj803DF4E0.h"
-#include "cls/Obj803ECAB0.h"
+#include "cls/GnuMdlInfo.h"
+#include "cls/IzBase.h"
+#include "cls/AbsFile.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-/* PathNode_80145C34: a 12-byte node of the point list Obj80401228.f14 (head) .. f18 (tail): a cell position and the links */
+/* PathNode_80145C34: a 12-byte node of the point list SlgGridMoveList.f14 (head) .. f18 (tail): a cell position and the links */
 typedef struct PathNode_80145C34 { s16 f0; s16 f2; struct PathNode_80145C34 *f4; struct PathNode_80145C34 *f8; } PathNode_80145C34;
 #define T_fn_80145DE0_arg0_MEMBERS \
     u8 p0[0x14]; \
@@ -27,22 +27,22 @@ typedef struct S_GetMapCell80145F0C_80145C34 { S_GetMapCell80145F0C_80145C34_MEM
 /* S_SelValue8013AC4C_80145C34: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_80145C34_MEMBERS \
     u8 p0[0x21C]; \
-    struct Obj803EC3F8 *f21C;
+    struct GnuMdlInfo *f21C;
 typedef struct S_SelValue8013AC4C_80145C34 { S_SelValue8013AC4C_80145C34_MEMBERS } S_SelValue8013AC4C_80145C34;
-/* S80145E14: first parameter of fn_80145E14 */
+/* S80145E14: first parameter of SlgGridMoveList_GetNext */
 #define S80145E14_MEMBERS \
     u8 p0[0x1C]; \
     struct T_fn_80145E14_temp_r6 * f1C;
 typedef struct S80145E14 { S80145E14_MEMBERS } S80145E14;
-/* S80145F0C: first parameter of fn_80145F0C */
+/* S80145F0C: first parameter of SlgGridMoveList_IsLinePassable */
 #define S80145F0C_MEMBERS \
     u8 p0[0x20]; \
     struct S_GetMapCell80145F0C_80145C34 *f20;
 typedef struct S80145F0C { S80145F0C_MEMBERS } S80145F0C;
-/* Obj80401228: vtable lbl_80401228 (auto/text_80145C34.c); ctor/dtor fn_80145C34, fn_80145C70; alloc size 0x24; base Obj803DF4E0 */
+/* SlgGridMoveList: vtable SlgGridMoveList_vtbl (auto/text_80145C34.c); ctor/dtor SlgGridMoveList_ctor, SlgGridMoveList_dtor; alloc size 0x24; base IzBase */
 #define Obj80401228_MEMBERS \
     Obj803DF4E0_MEMBERS
-typedef struct Obj80401228 { Obj80401228_MEMBERS } Obj80401228;
+typedef struct SlgGridMoveList { Obj80401228_MEMBERS } SlgGridMoveList;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80145DE0_arg0 T_fn_80145DE0_arg0;
 typedef struct T_fn_80145DE0_arg0_f1C T_fn_80145DE0_arg0_f1C;
@@ -58,31 +58,31 @@ struct T_fn_80145DE0_arg0_f1C { T_fn_80145DE0_arg0_f1C_MEMBERS };
     struct T_fn_80145E14_temp_r6 *f8;
 struct T_fn_80145E14_temp_r6 { T_fn_80145E14_temp_r6_MEMBERS };
 
-extern void *lbl_80401228[];
-M2C_UNK fn_801C19C8(void *, s32);
+extern void *SlgGridMoveList_vtbl[];
+M2C_UNK SlgUnit_Vibrate(void *, s32);
 
-void * fn_80145C70(Obj80401228 *arg0, s32 arg1);
-void *lbl_80401228[0x4] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80145C70, (void *)0x00000000 };
+void * SlgGridMoveList_dtor(SlgGridMoveList *arg0, s32 arg1);
+void *SlgGridMoveList_vtbl[0x4] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgGridMoveList_dtor, (void *)0x00000000 };
 
 extern s32 gSlgWork;
 
-M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
 
 void fn_801BFED8(void *, s16);
 
-u32 fn_801B2D10(void *, s32);
+u32 SlgUnit_RemapResId(void *, s32);
 
 s32 GnkNew(s32);
 
 M2C_UNK GnkDelete(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80145C34 *owner, s32 id, s32 variant) {
-    Obj803EC3F8_entry *entry;
+    GnuMdlInfo_entry *entry;
     u32 index;
-    Obj803EC3F8 *table;
+    GnuMdlInfo *table;
 
     if (owner->f21C == NULL) return 0;
-    index = fn_801B2D10(owner, id);
+    index = SlgUnit_RemapResId(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
     else entry = &table->f1C[index];
@@ -97,12 +97,12 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80145C34 *owner, s32 id, s
 
 s32 SlgGrid_GetCellIndex(void *arg0, s16 arg1, s32 arg2);
 
-void fn_80145C34(Obj80401228 *arg0, s32 arg1) {
+void SlgGridMoveList_ctor(SlgGridMoveList *arg0, s32 arg1) {
 
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = lbl_80401228;
+    arg0->f10 = SlgGridMoveList_vtbl;
     arg0->f0 = 0x4C4D4753;
     arg0->f14 = 0;
     arg0->f18 = 0;
@@ -110,15 +110,15 @@ void fn_80145C34(Obj80401228 *arg0, s32 arg1) {
     arg0->f20 = arg1;
 }
 
-void *fn_80145C70(Obj80401228 *arg0, s32 arg1) {
-    M2C_UNK fn_80145CF0(Obj80401228 *);
+void *SlgGridMoveList_dtor(SlgGridMoveList *arg0, s32 arg1) {
+    M2C_UNK SlgGridMoveList_Clear(SlgGridMoveList *);
     M2C_UNK GnkDelete(void *);
     
     extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_80401228;
-        fn_80145CF0(arg0);
+        arg0->f10 = SlgGridMoveList_vtbl;
+        SlgGridMoveList_Clear(arg0);
         if (arg0 != NULL) {
             arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
@@ -130,8 +130,8 @@ void *fn_80145C70(Obj80401228 *arg0, s32 arg1) {
     return arg0;
 }
 
-M2C_UNK fn_80145CF0(Obj80401228 *arg0);
-M2C_UNK fn_80145CF0(Obj80401228 *arg0) {
+M2C_UNK SlgGridMoveList_Clear(SlgGridMoveList *arg0);
+M2C_UNK SlgGridMoveList_Clear(SlgGridMoveList *arg0) {
     M2C_UNK GnkDelete(void *);
     PathNode_80145C34 *next;
     PathNode_80145C34 *e;
@@ -148,8 +148,8 @@ M2C_UNK fn_80145CF0(Obj80401228 *arg0) {
     arg0->f18 = NULL;
 }
 
-/* PathNode_80145C34: a 12-byte node of the point list Obj80401228.f14 (head) .. f18 (tail): a cell position and the links */
-s32 fn_80145D54(Obj80401228 *arg0, s16 arg1, s16 arg2) {
+/* PathNode_80145C34: a 12-byte node of the point list SlgGridMoveList.f14 (head) .. f18 (tail): a cell position and the links */
+s32 SlgGridMoveList_Push(SlgGridMoveList *arg0, s16 arg1, s16 arg2) {
     M2C_UNK GnkNew(s32);
     PathNode_80145C34 *temp_r3;
     PathNode_80145C34 *temp_r4;
@@ -172,7 +172,7 @@ s32 fn_80145D54(Obj80401228 *arg0, s16 arg1, s16 arg2) {
     return 1;
 }
 
-s32 fn_80145DE0(T_fn_80145DE0_arg0 *arg0, s16 *arg1, s16 *arg2) {
+s32 SlgGridMoveList_GetFirst(T_fn_80145DE0_arg0 *arg0, s16 *arg1, s16 *arg2) {
     s16 *temp_r6;
 
     temp_r6 = ((s16 *)arg0->f14);
@@ -185,7 +185,7 @@ s32 fn_80145DE0(T_fn_80145DE0_arg0 *arg0, s16 *arg1, s16 *arg2) {
     return 1;
 }
 
-s32 fn_80145E14(S80145E14 *arg0, s16 *arg1, s16 *arg2) {
+s32 SlgGridMoveList_GetNext(S80145E14 *arg0, s16 *arg1, s16 *arg2) {
     T_fn_80145E14_temp_r6 *temp_r6;
     s16 *temp_r6_2;
 
@@ -203,9 +203,9 @@ s32 fn_80145E14(S80145E14 *arg0, s16 *arg1, s16 *arg2) {
     return 1;
 }
 
-void fn_80145E5C(Obj80401228 *arg0) {
-    s32 fn_80145F0C(S80145F0C *, s16, s16, s16, s16);
-    M2C_UNK fn_80146250(Obj80401228 *, void *);
+void SlgGridMoveList_Smooth(SlgGridMoveList *arg0) {
+    s32 SlgGridMoveList_IsLinePassable(S80145F0C *, s16, s16, s16, s16);
+    M2C_UNK SlgGridMoveList_Remove(SlgGridMoveList *, void *);
     PathNode_80145C34 *a;
     PathNode_80145C34 *b;
     PathNode_80145C34 *next;
@@ -214,11 +214,11 @@ void fn_80145E5C(Obj80401228 *arg0) {
     a = arg0->f14;
     while (a != (b = arg0->f18)) {
         while (b != a->f8) {
-            if (fn_80145F0C((S80145F0C *)arg0, a->f0, a->f2, b->f0, b->f2) != 0) {
+            if (SlgGridMoveList_IsLinePassable((S80145F0C *)arg0, a->f0, a->f2, b->f0, b->f2) != 0) {
                 n = a->f8;
                 while (n != b) {
                     next = n->f8;
-                    fn_80146250(arg0, n);
+                    SlgGridMoveList_Remove(arg0, n);
                     n = next;
                 }
                 break;
@@ -236,8 +236,8 @@ static inline u8 *GetMapCell80145F0C(S_GetMapCell80145F0C_80145C34 *map, s16 x, 
     return map->f4C + n * 16;
 }
 
-s32 fn_80145F0C(S80145F0C *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
-s32 fn_80145F0C(S80145F0C *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
+s32 SlgGridMoveList_IsLinePassable(S80145F0C *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
+s32 SlgGridMoveList_IsLinePassable(S80145F0C *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     s32 other;
     s16 dx = arg3 - arg1;
     s16 dy = arg4 - arg2;
@@ -316,8 +316,8 @@ s32 fn_80145F0C(S80145F0C *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     return 1;
 }
 
-M2C_UNK fn_80146250(Obj80401228 *arg0, void *arg1);
-M2C_UNK fn_80146250(Obj80401228 *arg0, void *arg1) {
+M2C_UNK SlgGridMoveList_Remove(SlgGridMoveList *arg0, void *arg1);
+M2C_UNK SlgGridMoveList_Remove(SlgGridMoveList *arg0, void *arg1) {
     struct Link {
         u8 pad[4];
         struct Link *prev;

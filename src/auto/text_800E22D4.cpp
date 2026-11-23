@@ -2,7 +2,7 @@
 #include "common.h"
 typedef struct StrPool_803BA988 { char s0[20]; char s14[28]; } StrPool_803BA988;
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 /* S800E26B0_slot: pointer type inferred from use (tinf): LdBromideViewer_StateLoad:slot */
 #define S800E26B0_slot_MEMBERS \
     u8 p0[0x4]; \
@@ -11,11 +11,11 @@ typedef struct StrPool_803BA988 { char s0[20]; char s14[28]; } StrPool_803BA988;
 typedef struct S800E26B0_slot { S800E26B0_slot_MEMBERS } S800E26B0_slot;
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800E2514_ref T_fn_800E2514_ref;
-#define T_fn_800E2514_ref_MEMBERS \
+typedef struct T_LdBromideViewer_GetItemState_ref T_LdBromideViewer_GetItemState_ref;
+#define T_LdBromideViewer_GetItemState_ref_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-struct T_fn_800E2514_ref { T_fn_800E2514_ref_MEMBERS };
+struct T_LdBromideViewer_GetItemState_ref { T_LdBromideViewer_GetItemState_ref_MEMBERS };
 
 extern "C" {
 extern const s32 lbl_803BA7B8[];
@@ -55,7 +55,7 @@ void *GnkNew(s32);
 
 extern u8 DivCg_vtbl[];
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 extern u8 GnuMovie_vtbl[];
 
@@ -66,9 +66,9 @@ s32 GnuWipe_SetVisible(void *arg0, s32 arg1);
 extern u8 lbl_803B9758[];
 M2C_UNK GnuWipe_Start(void *arg0);
 
-void * fn_800BFEDC(void *arg0, void *arg1, s32 arg2, s32 arg3);
+void * GnuWipeFade_ctor(void *arg0, void *arg1, s32 arg2, s32 arg3);
 
-void fn_800BFF78(void *arg0, f32 farg0);
+void GnuWipeFade_SetParam(void *arg0, f32 farg0);
 
 void GnuWipeManager_SetVisible(void *arg0, s32 arg1);
 
@@ -136,12 +136,12 @@ void LdBromideViewer_Phase3Pre(void) {
 
 }
 
-void fn_800E2438(LdBromideViewer *unused0) {
-    M2C_UNK fn_8000FD20(void);
+void LdBromideViewer_SetWipe(LdBromideViewer *unused0) {
+    M2C_UNK GnkEnvGetLastIndex(void);
     M2C_UNK GnuWipeManager_SetWipe(void *, void *);
     M2C_UNK GnuWipe_Start(void *);
     void *GnkTask_New(s32);
-    void *fn_800BFEDC(void *, void *, s32, s32);
+    void *GnuWipeFade_ctor(void *, void *, s32, s32);
 
     void *var_r31;
     void *temp_r30;
@@ -149,22 +149,22 @@ void fn_800E2438(LdBromideViewer *unused0) {
     temp_r30 = (void *) GnuWipeManager_Get();
     var_r31 = GnkTask_New(0x84);
     if (var_r31 != NULL) {
-        var_r31 = fn_800BFEDC(var_r31, temp_r30, fn_8000FD20(), 0xFFFF);
+        var_r31 = GnuWipeFade_ctor(var_r31, temp_r30, GnkEnvGetLastIndex(), 0xFFFF);
     }
-    fn_800BFF78(var_r31, 12.0f);
+    GnuWipeFade_SetParam(var_r31, 12.0f);
     GnuWipe_SetVisible(var_r31, 1);
     GnuWipe_Start(var_r31);
     GnuWipeManager_SetWipe(temp_r30, var_r31);
 }
 
-void fn_800E24CC(LdBromideViewer *unused0) {
+void LdBromideViewer_WipeOut(LdBromideViewer *unused0) {
     s32 GnuWipeManager_Get(void);
     s32 GnuWipeManager_StartOut(void *);
 
     GnuWipeManager_StartOut((void *) GnuWipeManager_Get());
 }
 
-void fn_800E24F0(void) {
+void LdBromideViewer_IsWipeBusy(void) {
     M2C_UNK GnuWipeManager_Get(void);
     M2C_UNK GnuWipeManager_IsBusy(void *arg0);
 
@@ -172,7 +172,7 @@ void fn_800E24F0(void) {
     ((s32 (*)(void))GnuWipeManager_IsBusy)();
 }
 
-s32 fn_800E2514(LdBromideViewer *arg0, const ItemDef800E22D4 *arg1) {
+s32 LdBromideViewer_GetItemState(LdBromideViewer *arg0, const ItemDef800E22D4 *arg1) {
 void IzFree(void *, s32);
 void ScrReadFlag(void *, s32, s32);
 Variant a, b;
@@ -183,14 +183,14 @@ if(a.type==0) value=a.value.i;
 else if(a.type==1) value=(s32)a.value.f;
 else value=0;
 first=(1<<arg1->bit1)&value;
-if (&a.obj != NULL) { T_fn_800E2514_ref *ref = (T_fn_800E2514_ref *)a.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
+if (&a.obj != NULL) { T_LdBromideViewer_GetItemState_ref *ref = (T_LdBromideViewer_GetItemState_ref *)a.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
 if(arg1->var2>=0) {
 ScrReadFlag(&b,1,arg1->var2);
 if(b.type==0) value=b.value.i;
 else if(b.type==1) value=(s32)b.value.f;
 else value=0;
 second=(1<<arg1->bit2)&value;
-if (&b.obj != NULL) { T_fn_800E2514_ref *ref = (T_fn_800E2514_ref *)b.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
+if (&b.obj != NULL) { T_LdBromideViewer_GetItemState_ref *ref = (T_LdBromideViewer_GetItemState_ref *)b.obj; if(ref && --ref->f8==0) IzFree(ref,0); }
 if(second) return 1;
 value=0; if(first) value=2; return value;
 }
@@ -204,15 +204,15 @@ void LdBromideViewer_StateLoad(LdBromideViewer *arg0) {
     M2C_UNK MrsUnit_PostCommand0(void *, s32);
     M2C_UNK MrsUnit_PostCommandWait0(void *, s32, s32);
     void *GnkTask_New(s32);
-    s32 fn_800E2514(LdBromideViewer *, const ItemDef800E22D4 *);
+    s32 LdBromideViewer_GetItemState(LdBromideViewer *, const ItemDef800E22D4 *);
     void *LdBromideMain_ctor(void *, s32, s32, s32);
-    void *fn_800E3D24(void *, void *, const char *, s32, void *, s32, s32, s32, s32, s32, s32, s32);
+    void *LdCatalog_ctor(void *, void *, const char *, s32, void *, s32, s32, s32, s32, s32, s32, s32);
     void ScrReadFlag(void *, s32, s32);
     void IzFree(void *, s32);
 
     Variant v2, v3, v1;
     void *obj;
-    T_fn_800E2514_ref *ref;
+    T_LdBromideViewer_GetItemState_ref *ref;
     const ItemDef800E22D4 *q;
     const ItemDef800E22D4 *p;
     s32 *groupTypes;
@@ -243,7 +243,7 @@ void LdBromideViewer_StateLoad(LdBromideViewer *arg0) {
             searchIndex = 0x12;
             p = &lbl_803BA7D8[0x12];
             while (searchIndex < 0x36) {
-                if ((u32)(fn_800E2514(arg0, p) - 1) <= 1) {
+                if ((u32)(LdBromideViewer_GetItemState(arg0, p) - 1) <= 1) {
                     found = 1;
                     break;
                 }
@@ -266,7 +266,7 @@ void LdBromideViewer_StateLoad(LdBromideViewer *arg0) {
                 else value = 0;
                 slot->f518 = value != 0;
                 if (&v2.obj != NULL) {
-                    ref = (T_fn_800E2514_ref *)v2.obj;
+                    ref = (T_LdBromideViewer_GetItemState_ref *)v2.obj;
                     if (ref != NULL && --ref->f8 == 0) {
                         IzFree(ref, 0);
                     }
@@ -279,7 +279,7 @@ void LdBromideViewer_StateLoad(LdBromideViewer *arg0) {
                 else value = 0;
                 slot->f518 = value != 0;
                 if (&v3.obj != NULL) {
-                    ref = (T_fn_800E2514_ref *)v3.obj;
+                    ref = (T_LdBromideViewer_GetItemState_ref *)v3.obj;
                     if (ref != NULL && --ref->f8 == 0) {
                         IzFree(ref, 0);
                     }
@@ -292,7 +292,7 @@ void LdBromideViewer_StateLoad(LdBromideViewer *arg0) {
         q = lbl_803BA7D8;
         for (itemIndex = 0; (u32)itemIndex < 0x48; itemIndex++) {
             if (arg0->f518[(itemIndex / 9)] != 0) {
-                type = fn_800E2514(arg0, p);
+                type = LdBromideViewer_GetItemState(arg0, p);
                 idx = arg0->f514;
                 entryType = q->type;
                 entryId = q->id;
@@ -349,7 +349,7 @@ void LdBromideViewer_StateLoad(LdBromideViewer *arg0) {
         obj = GnkTask_New(0x224);
         if (obj != NULL) {
             count = arg0->f514;
-            obj = fn_800E3D24(obj, arg0, lbl_803BA988.s0, (s32)(lbl_803BA988.s14), arg0->f94, count, 0, -1, 0x3B, 0, 0, 0);
+            obj = LdCatalog_ctor(obj, arg0, lbl_803BA988.s0, (s32)(lbl_803BA988.s14), arg0->f94, count, 0, -1, 0x3B, 0, 0, 0);
         }
         arg0->f53C = (LdViewerBase *)obj;
         obj = GnkTask_New(0xB8);
@@ -368,7 +368,7 @@ void LdBromideViewer_StateLoad(LdBromideViewer *arg0) {
         else value = 0;
         value = value == 0;
         if (&v1.obj != NULL) {
-            ref = (T_fn_800E2514_ref *)v1.obj;
+            ref = (T_LdBromideViewer_GetItemState_ref *)v1.obj;
             if (ref != NULL && --ref->f8 == 0) {
                 IzFree(ref, 0);
             }
@@ -406,7 +406,7 @@ retry:
         v.value.i = 1;
         v.type = 0;
         ScrWriteFlag(1, 10, &v);
-        if (&v.obj != NULL) { T_fn_800E2514_ref *ref = (T_fn_800E2514_ref *)v.obj; if (ref && --ref->f8 == 0) IzFree(ref, 0); }
+        if (&v.obj != NULL) { T_LdBromideViewer_GetItemState_ref *ref = (T_LdBromideViewer_GetItemState_ref *)v.obj; if (ref && --ref->f8 == 0) IzFree(ref, 0); }
     }
     a = mode;
     b = arg0->f540;
@@ -416,12 +416,12 @@ retry:
 case 11:
     arg0->f540 = arg0->f53C->f80;
     if (arg0->f540 < 0) goto fail;
-    ((void (*)(void *))fn_800E2438)(arg0);
-    ((void (*)(void *))fn_800E24CC)(arg0);
+    ((void (*)(void *))LdBromideViewer_SetWipe)(arg0);
+    ((void (*)(void *))LdBromideViewer_WipeOut)(arg0);
     arg0->f58++;
 case 12:
-    if (((s32 (*)(void *))fn_800E24F0)(arg0)) break;
-    ((void (*)(void *))fn_800E2438)(arg0);
+    if (((s32 (*)(void *))LdBromideViewer_IsWipeBusy)(arg0)) break;
+    ((void (*)(void *))LdBromideViewer_SetWipe)(arg0);
 case 20:
     arg0->f58 = 20;
     c = arg0->f540;
@@ -430,12 +430,12 @@ case 20:
     break;
 case 21:
     arg0->f540 = arg0->f538->f80;
-    ((void (*)(void *))fn_800E2438)(arg0);
-    fn_800E24CC(arg0);
+    ((void (*)(void *))LdBromideViewer_SetWipe)(arg0);
+    LdBromideViewer_WipeOut(arg0);
     arg0->f58++;
 case 22:
-    if (((s32 (*)(void *))fn_800E24F0)(arg0)) break;
-    fn_800E2438(arg0);
+    if (((s32 (*)(void *))LdBromideViewer_IsWipeBusy)(arg0)) break;
+    LdBromideViewer_SetWipe(arg0);
     goto retry;
 case 30:
 fail:
@@ -451,7 +451,7 @@ fail:
 }
 void * LdBromideMain_ctor(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 
-void * fn_800E3D24(void *arg0, void *arg1, const char *arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11);
+void * LdCatalog_ctor(void *arg0, void *arg1, const char *arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11);
 
 void MrsUnit_SetResult(void *,s32 *);
 

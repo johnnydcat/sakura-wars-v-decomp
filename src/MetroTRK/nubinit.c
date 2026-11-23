@@ -56,7 +56,7 @@ s32 TRKTerminateNub(void) {
 }
 
 void TRKNubWelcome(void) {
-    extern u8 lbl_803DFB10[16];
+    extern u8 gGnkClearColor[16];
     M2C_UNK TRK_board_display(s32);
 
     TRK_board_display((s32) "MetroTRK for Revolution v0.4");

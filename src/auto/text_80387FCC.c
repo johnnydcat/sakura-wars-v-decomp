@@ -1,7 +1,7 @@
 /* Functions from 0x80387FCC to 0x80388290, a part of text_80387FCC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80387FCC: first parameter of fn_80387FCC, fn_80388150, fn_80388178, fn_80388190, fn_80388254, fn_80388270, fn_80388280 (merged) */
+/* S80387FCC: first parameter of HyLightData_LoadChunk, HyLightData_SetRange, HyLightData_SetRangeNear, HyLightData_SetRangeFar, HyLightData_GetDirection, HyLightData_GetRangeNear, HyLightData_GetRangeFar (merged) */
 #define S80387FCC_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -29,7 +29,7 @@ typedef struct T_fn_80388134_arg1 T_fn_80388134_arg1;
     f32 f8;
 struct T_fn_80388134_arg1 { T_fn_80388134_arg1_MEMBERS };
 
-s32 fn_80387FCC(S80387FCC *arg0, u8 *arg1) {
+s32 HyLightData_LoadChunk(S80387FCC *arg0, u8 *arg1) {
     M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
     void IzStdMemcpy();
     s32 IzChunk_GetMagic(s32 *);
@@ -71,21 +71,21 @@ s32 fn_80387FCC(S80387FCC *arg0, u8 *arg1) {
     return 0;
 }
 
-void fn_803880F0(void) {
+void HyLightData_Release(void) {
 
 }
 
-void fn_803880F4(S80387FCC *arg0, s32 arg1) {
+void HyLightData_SetColor(S80387FCC *arg0, s32 arg1) {
     void IzStdMemcpy();
     IzStdMemcpy(arg0->f30, arg1, 0x10);
 }
 
-void fn_80388100(S80387FCC *arg0, void *arg1) {
+void HyLightData_SetColor2(S80387FCC *arg0, void *arg1) {
     void IzStdMemcpy();
     IzStdMemcpy(arg0->f40, arg1, 0x10);
 }
 
-void fn_8038810C(f32 *arg0, f32 *arg1) {
+void HyLightData_SetPosition(f32 *arg0, f32 *arg1) {
     f32 x;
     f32 y;
     f32 z;
@@ -98,13 +98,13 @@ void fn_8038810C(f32 *arg0, f32 *arg1) {
     arg0[2] = z;
 }
 
-void fn_80388134(S80388134 *arg0,const T_fn_80388134_arg1 *arg1) {
+void HyLightData_SetDirection(S80388134 *arg0,const T_fn_80388134_arg1 *arg1) {
     arg0->f10 = arg1->f0;
     arg0->f14 = arg1->f4;
     arg0->f18 = arg1->f8;
 }
 
-void fn_80388150(S80387FCC *arg0, f32 farg0, f32 farg1) {
+void HyLightData_SetRange(S80387FCC *arg0, f32 farg0, f32 farg1) {
     f32 y2 = farg1 * farg1;
     f32 x2;
     f32 one = (1.0f);
@@ -119,7 +119,7 @@ void fn_80388150(S80387FCC *arg0, f32 farg0, f32 farg1) {
     arg0->f24 = farg1;
 }
 
-void fn_80388178(S80387FCC *arg0, f32 farg0) {
+void HyLightData_SetRangeNear(S80387FCC *arg0, f32 farg0) {
     f32 one = (1.0f);
 
     arg0->f28 = farg0 * farg0;
@@ -127,7 +127,7 @@ void fn_80388178(S80387FCC *arg0, f32 farg0) {
     arg0->f20 = farg0;
 }
 
-void fn_80388190(S80387FCC *arg0, f32 farg0) {
+void HyLightData_SetRangeFar(S80387FCC *arg0, f32 farg0) {
     f32 one = (1.0f);
 
     arg0->f2C = farg0 * farg0;
@@ -135,7 +135,7 @@ void fn_80388190(S80387FCC *arg0, f32 farg0) {
     arg0->f24 = farg0;
 }
 
-void fn_803881A8(S803881A8 *arg0, s32 arg1) {
+void HyLightData_SetType(S803881A8 *arg0, s32 arg1) {
     if (arg1 == 3 || arg1 == 6) {
         arg0->fC = (arg0->fC & 0xFFFFFF00) | 1;
         return;
@@ -151,17 +151,17 @@ void fn_803881A8(S803881A8 *arg0, s32 arg1) {
     arg0->fC &= 0xFFFFFF00;
 }
 
-void fn_80388214(s32 arg0, S80387FCC *arg1) {
+void HyLightData_GetColor(s32 arg0, S80387FCC *arg1) {
     void IzStdMemcpy();
     IzStdMemcpy(arg0, arg1->f30, 0x10);
 }
 
-void fn_80388220(void *arg0, S80387FCC *arg1) {
+void HyLightData_GetColor2(void *arg0, S80387FCC *arg1) {
     void IzStdMemcpy();
     IzStdMemcpy(arg0, arg1->f40, 0x10);
 }
 
-void fn_8038822C(f32 *arg0, f32 *arg1) {
+void HyLightData_GetPosition(f32 *arg0, f32 *arg1) {
     f32 x;
     f32 y;
     f32 z;
@@ -174,17 +174,17 @@ void fn_8038822C(f32 *arg0, f32 *arg1) {
     arg0[2] = z;
 }
 
-void fn_80388254(S80387FCC *arg0,const S80388134 *arg1) {
+void HyLightData_GetDirection(S80387FCC *arg0,const S80388134 *arg1) {
     arg0->f0 = arg1->f10;
     arg0->f4 = arg1->f14;
     arg0->f8 = arg1->f18;
 }
 
-f32 fn_80388270(S80387FCC *arg0) {
+f32 HyLightData_GetRangeNear(S80387FCC *arg0) {
     return (1.0f) / arg0->f20;
 }
 
-f32 fn_80388280(S80387FCC *arg0) {
+f32 HyLightData_GetRangeFar(S80387FCC *arg0) {
     return (1.0f) / arg0->f24;
 }
 

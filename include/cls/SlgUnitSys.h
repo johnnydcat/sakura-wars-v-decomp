@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80406FD8_H
 #define CLS_OBJ80406FD8_H
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/S801AF724.h"
 typedef struct Obj80406FD8_f78 Obj80406FD8_f78;
 #define Obj80406FD8_f78_MEMBERS \
@@ -25,14 +25,14 @@ typedef struct Obj80406FD8_f60 Obj80406FD8_f60;
     s32 f2F5C; \
     s32 f2F60;
 struct Obj80406FD8_f60 { Obj80406FD8_f60_MEMBERS };
-/* SlgUnitSys: vtable SlgUnitSys_vtbl (auto/text_801C1D1C.c); ctor/dtor SlgUnitSys_ctor; alloc size 0xB4; base Obj803DFE00 */
+/* SlgUnitSys: vtable SlgUnitSys_vtbl (auto/text_801C1D1C.c); ctor/dtor SlgUnitSys_ctor; alloc size 0xB4; base GnkTask */
 #define Obj80406FD8_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
     u8 p38[0x8]; \
     f32 f40; \
     f32 f44; \
-    union { struct S8019F284 *f48; struct Obj80406E20 *f48_actor; void *f48_v; struct Obj80406FD8_f60 *f48_r; }; \
+    union { struct S8019F284 *f48; struct SlgUnit *f48_actor; void *f48_v; struct Obj80406FD8_f60 *f48_r; }; \
     s32 f4C; \
     void *f50; \
     struct Obj80406FD8_f78 *f54; \

@@ -3,7 +3,7 @@
 #include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
-/* T80081260_obj: object behind MrsShake_dtor:temp_r31, MrsShake_dtor:var_r5, fn_80081054:arg0, fn_800810D0:obj (+1 more) (inferred from its accesses, s51) */
+/* T80081260_obj: object behind MrsShake_dtor:temp_r31, MrsShake_dtor:var_r5, MrsShakeEntry_dtor:arg0, MrsShakeEntry_Update:obj (+1 more) (inferred from its accesses, s51) */
 #define T80081260_obj_MEMBERS \
     u8 p0[0x2C]; \
     void *f2C; \
@@ -13,7 +13,7 @@
     u8 pA4[0x4C]; \
     u32 fF0;
 typedef struct T80081260_obj { T80081260_obj_MEMBERS } T80081260_obj;
-/* S8008101C: first parameter of fn_8008101C, fn_80081260 */
+/* S8008101C: first parameter of MrsShakeEntry_ctor, MrsShakeEntry_Restore */
 #define S8008101C_MEMBERS \
     s32 f0; \
     f32 f4; \
@@ -28,7 +28,7 @@ typedef struct T80081260_obj { T80081260_obj_MEMBERS } T80081260_obj;
     s32 f28; \
     struct S8008101C *f2C;
 typedef struct S8008101C { S8008101C_MEMBERS } S8008101C;
-/* S800810A8: first parameter of fn_800810A8, fn_800810D0 */
+/* S800810A8: first parameter of MrsShakeEntry_IsActive, MrsShakeEntry_Update */
 #define S800810A8_MEMBERS \
     s32 f0; \
     f32 f4; \
@@ -67,7 +67,7 @@ extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 extern void *MrsShake_vtbl[16];
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 f32 IzFRand(f32);
 
@@ -82,7 +82,7 @@ void *MrsShake_ctor(MrsShake *arg0, M2C_UNK arg1) {
 }
 
 void *MrsShake_dtor(MrsShake *arg0, s32 arg1) {
-    s32 fn_80081054(s32, s32);
+    s32 MrsShakeEntry_dtor(s32, s32);
     M2C_UNK MrsUnit_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
     
@@ -94,7 +94,7 @@ void *MrsShake_dtor(MrsShake *arg0, s32 arg1) {
         var_r5 = arg0->f94;
         while (var_r5 != NULL) {
             temp_r31 = var_r5->f2C;
-            fn_80081054((s32)var_r5, 1);
+            MrsShakeEntry_dtor((s32)var_r5, 1);
             var_r5 = temp_r31;
         }
         MrsUnit_dtor(arg0, 0);
@@ -106,24 +106,24 @@ void *MrsShake_dtor(MrsShake *arg0, s32 arg1) {
 }
 
 void MrsShake_Phase2Pre(MrsShake *arg0) {
-    s32 fn_80081054(s32, s32);
-    s32 fn_800810A8(S800810A8 *);
-    void fn_800810D0(S800810A8 *);
+    s32 MrsShakeEntry_dtor(s32, s32);
+    s32 MrsShakeEntry_IsActive(S800810A8 *);
+    void MrsShakeEntry_Update(S800810A8 *);
     S800810A8 *var_r31;
     S800810A8 *var_r30;
 
     var_r30 = NULL;
     var_r31 = arg0->f94;
     while (var_r31 != NULL) {
-        fn_800810D0(var_r31);
-        if (fn_800810A8(var_r31) == 0) {
+        MrsShakeEntry_Update(var_r31);
+        if (MrsShakeEntry_IsActive(var_r31) == 0) {
             if (var_r30 == NULL) {
                 arg0->f94 = var_r31->f2C;
-                fn_80081054((s32)var_r31, 1);
+                MrsShakeEntry_dtor((s32)var_r31, 1);
                 var_r31 = arg0->f94;
             } else {
                 var_r30->f2C = var_r31->f2C;
-                fn_80081054((s32)var_r31, 1);
+                MrsShakeEntry_dtor((s32)var_r31, 1);
                 var_r31 = var_r30->f2C;
             }
         } else {
@@ -134,19 +134,19 @@ void MrsShake_Phase2Pre(MrsShake *arg0) {
 }
 
 void MrsShake_Phase4Pre(MrsShake *arg0) {
-    M2C_UNK fn_80081260();
+    M2C_UNK MrsShakeEntry_Restore();
     S8008101C *var_r31;
 
     var_r31 = arg0->f94;
     while (var_r31 != NULL) {
-        fn_80081260(var_r31);
+        MrsShakeEntry_Restore(var_r31);
         var_r31 = var_r31->f2C;
     }
 }
 
-s32 fn_80080EFC(MrsShake *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
+s32 MrsShake_Add(MrsShake *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
     void *GnkNew(s32);
-    void *fn_8008101C(S8008101C *, s32, s32, f32, f32, f32, f32, f32);
+    void *MrsShakeEntry_ctor(S8008101C *, s32, s32, f32, f32, f32, f32, f32);
     s32 temp_r31;
     S8008101C *var_r4;
 
@@ -154,20 +154,20 @@ s32 fn_80080EFC(MrsShake *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 f
     arg0->f98 = temp_r31 + 1;
     var_r4 = GnkNew(0x30);
     if (var_r4 != NULL) {
-        var_r4 = fn_8008101C(var_r4, temp_r31, arg1, farg0, farg1, farg2, farg3, farg4);
+        var_r4 = MrsShakeEntry_ctor(var_r4, temp_r31, arg1, farg0, farg1, farg2, farg3, farg4);
     }
     var_r4->f2C = arg0->f94;
     arg0->f94 = var_r4;
     return temp_r31;
 }
 
-s32 fn_80080FB0(MrsShake *arg0, u32 arg1) {
-    s32 fn_800810A8(S800810A8 *);
+s32 MrsShake_IsActive(MrsShake *arg0, u32 arg1) {
+    s32 MrsShakeEntry_IsActive(S800810A8 *);
     S800810A8 *var_r31;
 
     var_r31 = arg0->f94;
     while (var_r31 != NULL) {
-        if (var_r31->f28 == arg1 && fn_800810A8(var_r31) != 0) {
+        if (var_r31->f28 == arg1 && MrsShakeEntry_IsActive(var_r31) != 0) {
             return 1;
         }
         var_r31 = var_r31->f2C;
@@ -175,7 +175,7 @@ s32 fn_80080FB0(MrsShake *arg0, u32 arg1) {
     return 0;
 }
 
-void *fn_8008101C(S8008101C *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
+void *MrsShakeEntry_ctor(S8008101C *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
 
     arg0->f28 = arg1;
     arg0->f0 = arg2;
@@ -191,11 +191,11 @@ void *fn_8008101C(S8008101C *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32
     return arg0;
 }
 
-s32 fn_80081054(s32 arg0, s32 arg1) {
+s32 MrsShakeEntry_dtor(s32 arg0, s32 arg1) {
     M2C_UNK GnkDelete(s32);
-    M2C_UNK fn_80081260();
+    M2C_UNK MrsShakeEntry_Restore();
     if (arg0 != 0) {
-        fn_80081260();
+        MrsShakeEntry_Restore();
         if (arg1 > 0) {
             GnkDelete(arg0);
         }
@@ -203,18 +203,18 @@ s32 fn_80081054(s32 arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_800810A8(S800810A8 *arg0) {
+s32 MrsShakeEntry_IsActive(S800810A8 *arg0) {
     return arg0->f18 < (arg0->fC + (arg0->f4 + arg0->f8));
 }
 
-void fn_800810D0(S800810A8 *arg0) {
+void MrsShakeEntry_Update(S800810A8 *arg0) {
  s32 MrsGetUnit(s32);
- void *fn_8007F9D4(s32,s32);
- void *fn_8007FA0C(s32,void*,s32);
+ void *MrsScene_GetFirstPlane(s32,s32);
+ void *MrsScene_GetNextPlane(s32,void*,s32);
  f32 scale,first,last,hold,time,sum;
  s32 mgr; T_fn_800810D0_p *p; T80081260_obj *obj; u32 flags;
- arg0->f18+=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
- if(fn_800810A8(arg0)) {
+ arg0->f18+=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
+ if(MrsShakeEntry_IsActive(arg0)) {
  time=arg0->f18; first=arg0->f4;
  if(time<first) scale=time/first;
  else { hold=arg0->f8; sum=first+hold;
@@ -224,7 +224,7 @@ void fn_800810D0(S800810A8 *arg0) {
  arg0->f1C=scale*(IzFRand(2.0f*arg0->f10)-arg0->f10);
  arg0->f20=scale*(IzFRand(2.0f*arg0->f14)-arg0->f14);
  mgr=MrsGetUnit(0x105);
- for(p=fn_8007F9D4(mgr,arg0->f0);p;p=fn_8007FA0C(mgr,p,arg0->f0)) {
+ for(p=MrsScene_GetFirstPlane(mgr,arg0->f0);p;p=MrsScene_GetNextPlane(mgr,p,arg0->f0)) {
  obj=p->fBC;
  { f32 old=obj->f9C; obj->f9C=arg0->f1C+old; }
  flags=obj->fF0|0x80000000;
@@ -236,10 +236,10 @@ void fn_800810D0(S800810A8 *arg0) {
  }
 }
 
-M2C_UNK fn_80081260(S8008101C *arg0) {
+M2C_UNK MrsShakeEntry_Restore(S8008101C *arg0) {
     s32 MrsGetUnit(s32);
-    void *fn_8007F9D4(s32, s32);
-    void *fn_8007FA0C(s32, void *, s32);
+    void *MrsScene_GetFirstPlane(s32, s32);
+    void *MrsScene_GetNextPlane(s32, void *, s32);
     
     s32 mgr;
     T_fn_80081260_p *p;
@@ -249,7 +249,7 @@ M2C_UNK fn_80081260(S8008101C *arg0) {
     if (arg0->f24 != 0) {
         mgr = MrsGetUnit(0x105);
         if (mgr != 0) {
-            for (p = fn_8007F9D4(mgr, arg0->f0); p != NULL; p = fn_8007FA0C(mgr, p, arg0->f0)) {
+            for (p = MrsScene_GetFirstPlane(mgr, arg0->f0); p != NULL; p = MrsScene_GetNextPlane(mgr, p, arg0->f0)) {
                 obj = p->fBC;
                 obj->f9C -= arg0->f1C;
                 flags = obj->fF0 | 0x80000000;

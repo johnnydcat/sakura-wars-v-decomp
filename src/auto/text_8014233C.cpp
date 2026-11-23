@@ -1,7 +1,7 @@
 /* Functions from 0x8014233C to 0x80144264, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameGlobals.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/S80142D30.h"
 #include "cls/Obj803E70C4.h"
 
@@ -39,7 +39,7 @@ typedef struct S_SelValue8013AC4C_8014233C { S_SelValue8013AC4C_8014233C_MEMBERS
     s16 f7A; \
     s32 f7C;
 typedef struct S80142588 { S80142588_MEMBERS } S80142588;
-/* SlgGrid: first parameter of SlgGrid_PosToCell, fn_80142AF8, fn_80142D94, fn_8014342C, fn_80143794, fn_80143EE0 */
+/* SlgGrid: first parameter of SlgGrid_PosToCell, SlgGrid_CellToPos, SlgGrid_FindFreePos, SlgGrid_FindFreeArea, SlgGrid_UpdateCollisionObj, SlgGrid_MarkCellRange */
 typedef struct SlgGrid {
     s32 f0;
     u32 f4;
@@ -71,12 +71,12 @@ typedef struct SlgGrid {
     s16 f7A;
     s32 f7C;
 } SlgGrid;
-/* S801441C0: first parameter of fn_801441C0 */
+/* S801441C0: first parameter of SlgGrid_ReleaseCalcDist */
 typedef struct S801441C0 {
     u8 p0[0x50];
     DelObj0 *f50;
 } S801441C0;
-/* SlgGrid: vtable SlgGrid_vtbl (auto/text_8014233C.c); ctor/dtor SlgGrid_ctor; alloc size 0x80; base Obj803DFE00 */
+/* SlgGrid: vtable SlgGrid_vtbl (auto/text_8014233C.c); ctor/dtor SlgGrid_ctor; alloc size 0x80; base GnkTask */
 #include "cls/S80145648.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_S_SelValue8013AC4C_8014233C_21C_f18 T_S_SelValue8013AC4C_8014233C_21C_f18;
@@ -165,11 +165,11 @@ typedef struct T_fn_8014342C_cell { u8 p0[0x4]; union { volatile s32 f4; struct 
 struct T_fn_80143794_obj { T_fn_80143794_obj_MEMBERS };
 typedef struct Vec4 { union { f32 x; volatile s32 f0_1; }; union { f32 y; volatile s32 f4_1; }; union { f32 z; s32 f8_1; }; union { f32 w; volatile s32 fC_1; }; } Vec4;
 /* pointee structs (pointer analysis, s58) */
-M2C_UNK fn_801C19C8(void *, s32);
+M2C_UNK SlgUnit_Vibrate(void *, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
-M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
 
 f64 ceil(f64);
 
@@ -180,7 +180,7 @@ typedef union { s32 v[4]; struct { f32 x, y, z, w; } f; } Vec4i_ED64; /* a Vec4 
 
 void fn_801BFED8(void *, s16);
 
-u32 fn_801B2D10(void *, s32);
+u32 SlgUnit_RemapResId(void *, s32);
 
 struct DelObj0 {
     virtual ~DelObj0();
@@ -191,13 +191,13 @@ struct DelObj0 {
 M2C_UNK IzTask_Phase2Pre(void *);
 
 
-void fn_800F0240(void);
+void SlgMsgNode_OnMessage(void);
 
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
 
 extern const s32 lbl_803BCA40[];
 
-M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
+M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
 f32 GnuValue_GetFloat(s32);
 
@@ -207,7 +207,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8014233C *owner, s32 id, s
     T_S_SelValue8013AC4C_8014233C_21C *table;
 
     if (owner->f21C == NULL) return 0;
-    index = fn_801B2D10(owner, id);
+    index = SlgUnit_RemapResId(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = 0;
     else entry = &table->f1C[index];
@@ -310,11 +310,11 @@ typedef struct V_fn_80142588_obj {
     f32 f6C;
 } V_fn_80142588_obj;
 s32 SlgGrid_Load(S80142588 *arg0, T_fn_80142588_arg1 *arg1, s32 arg2, s32 arg3) {
-extern s32 lbl_8056FF9C;
+extern s32 gSlgMapHeap;
 extern T_lbl_8056FFBC *gSlgWork;
 
 s32 GnkGetMainHeap(void);
-void fn_80145648(void *);
+void SlgGridCell_Init(void *);
 void *IzHeap_Alloc(s32,s32,s32);
 M2C_UNK GnkPrintf(const void *, ...);
 M2C_UNK GnkErrorf(char *,...);
@@ -354,7 +354,7 @@ arg0->f78=data->f10;
 arg0->f7A=data->f12;
 arg0->f7C=data->f14;
 arg0->f64=0;
-if(arg3==1) arg0->f64=lbl_8056FF9C;
+if(arg3==1) arg0->f64=gSlgMapHeap;
 else arg0->f64=GnkGetMainHeap();
 total=arg0->f78*arg0->f7A;
 arg0->f48=total;
@@ -370,7 +370,7 @@ n=arg0->f48;
 i=0;
 s=(T_fn_80142588_s *)((u8 *)src+(SWU(x)));
 while(i<n){
-fn_80145648(dst);
+SlgGridCell_Init(dst);
 e=s->f4; s->f4_1=__lwbrx(&e,0);
 f=s->f0; s->f0=__lwbrx(&f,0);
 k=s->f8; ++i; s->f8=__lhbrx(&k,0);
@@ -461,7 +461,7 @@ typedef struct V_fn_80142AF8_table {
     u8 p0[0x20];
     T_fn_80142AF8_row *f20; /* 0x17C-byte rows */
 } V_fn_80142AF8_table;
-void fn_80142AF8(SlgGrid *arg0, T_fn_80142AF8_arg1 *arg1, s16 arg2, s32 arg3, s32 arg4) {
+void SlgGrid_CellToPos(SlgGrid *arg0, T_fn_80142AF8_arg1 *arg1, s16 arg2, s32 arg3, s32 arg4) {
  s32 SlgGrid_GetCellIndex(S80142D30 *,s16,s32);
  f32 IzItoF(s32);
  s32 IzFtoI(f32);
@@ -543,7 +543,7 @@ s32 SlgGrid_GetCellIndex(S80142D30 *arg0, s16 arg1, s32 arg2) {
 }
 
 typedef struct Vec4Words { u32 w[sizeof(Vec4) / 4]; } Vec4Words; /* Vec4 as words: C++ would copy it member by member */
-s32 fn_80142D94(SlgGrid *arg0, Vec4 *arg1, T_fn_80142D94_arg2 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, f32 angle) {
+s32 SlgGrid_FindFreePos(SlgGrid *arg0, Vec4 *arg1, T_fn_80142D94_arg2 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, f32 angle) {
     f32 IzFAbs(f32);
     s32 IzFtoI(f32);
     M2C_UNK IzVec_Add(f32 *, f32 *, s32);
@@ -551,7 +551,7 @@ s32 fn_80142D94(SlgGrid *arg0, Vec4 *arg1, T_fn_80142D94_arg2 *arg2, s32 arg3, s
     void IzVec_Scale(void *, void *, f32);
     M2C_UNK IzMtx_Inverse(void *, void *);
     M2C_UNK IzMtx_MultVecRot(void *, void *, void *);
-    s32 fn_8014342C(SlgGrid *, s16 *, s16 *, s16, s16, s16, s16, u32, u32);
+    s32 SlgGrid_FindFreeArea(SlgGrid *, s16 *, s16 *, s16, s16, s16, s16, u32, u32);
     
     f32 mtx[12];
     Vec4 v118, v108, vF8, vE8, vD8, vC8, vB8, vA8, v98, v88, v78, v68, v58, v48, v38, v28, v18;
@@ -598,10 +598,10 @@ s32 fn_80142D94(SlgGrid *arg0, Vec4 *arg1, T_fn_80142D94_arg2 *arg2, s32 arg3, s
     *(Vec4Words *)&vC8 = *(Vec4Words *)&v38;
     vF8.x = vC8.x; vF8.y = vC8.y; vF8.z = vC8.z; vF8.w = vC8.w;
     SlgGrid_PosToCell(arg0, &c16, &c14, &vF8);
-    if (fn_8014342C(arg0, &c12, &c10, c16, c14, (s16)x, (s16)y, mask | 0x80000 | 0x2127, 1) == 0) {
+    if (SlgGrid_FindFreeArea(arg0, &c12, &c10, c16, c14, (s16)x, (s16)y, mask | 0x80000 | 0x2127, 1) == 0) {
         return 0;
     }
-    fn_80142AF8(arg0, (T_fn_80142AF8_arg1 *)&vE8, (s16)(c12 + x / 2), (s16)(c10 + y / 2), arg5);
+    SlgGrid_CellToPos(arg0, (T_fn_80142AF8_arg1 *)&vE8, (s16)(c12 + x / 2), (s16)(c10 + y / 2), arg5);
     IzVec_Sub(&v28, &vE8, &vF8);
     *(Vec4Words *)&v88 = *(Vec4Words *)&v28;
     IzVec_Add((f32 *)&v18, (f32 *)arg3, (s32)&v88);
@@ -616,7 +616,7 @@ s32 fn_80142D94(SlgGrid *arg0, Vec4 *arg1, T_fn_80142D94_arg2 *arg2, s32 arg3, s
     return 1;
 }
 
-void fn_80143340(SlgGrid *arg0) {
+void SlgGrid_ClearSearchFlags(SlgGrid *arg0) {
 Obj804011B0_f4C *p;
 s32 i;
 s32 count;
@@ -628,8 +628,8 @@ p->f4 &= ~0xC0000;
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-s32 fn_8014342C(SlgGrid *map,s16 *outX,s16 *outY,s16 centerX,s16 centerY,s16 width,s16 height,u32 mask,u32 flags) {
-void fn_80143340(SlgGrid *);
+s32 SlgGrid_FindFreeArea(SlgGrid *map,s16 *outX,s16 *outY,s16 centerX,s16 centerY,s16 width,s16 height,u32 mask,u32 flags) {
+void SlgGrid_ClearSearchFlags(SlgGrid *);
 s32 SlgGrid_GetCellIndex(S80142D30 *,s16,s32);
 s16 mapWidth,mapHeight;
 s32 maxX,maxY,endY,endX,wrap;
@@ -639,7 +639,7 @@ s16 yy,limitY,xx,limitX;
 s32 baseX,n;
 s16 maxRadius,radius;
 
-fn_80143340(map);
+SlgGrid_ClearSearchFlags(map);
 wrap=map->f7C;
 mapWidth=map->f78;
 mapHeight=map->f7A;
@@ -701,8 +701,8 @@ if(valid) {*outX=x;*outY=y;return 1;}
 return 0;
 }
 #pragma opt_common_subs reset
-s32 fn_80143794(SlgGrid *arg0, SlgCollisionObj *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void fn_80143EE0(SlgGrid *, s32, s32, s32, s32, s16, s32, s16, s16);
+s32 SlgGrid_UpdateCollisionObj(SlgGrid *arg0, SlgCollisionObj *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void SlgGrid_MarkCellRange(SlgGrid *, s32, s32, s32, s32, s16, s32, s16, s16);
     void *SlgUnits_FindEntryById(s32, s32);
     s32 IzFtoI(f32);
     f32 IzItoF(s32);
@@ -793,7 +793,7 @@ s32 fn_80143794(SlgGrid *arg0, SlgCollisionObj *arg1, s32 arg2, s32 arg3, s32 ar
         else cy2 = ty2;
     }
 
-    fn_80143EE0(arg0, (s32)arg1, arg2, arg3, arg4, cx1, (s32)cx2, cy1, cy2);
+    SlgGrid_MarkCellRange(arg0, (s32)arg1, arg2, arg3, arg4, cx1, (s32)cx2, cy1, cy2);
 
     IzVec_Sub(&v20, posA, posB);
     *(Vec4Words *)&v30 = *(Vec4Words *)&v20;
@@ -842,13 +842,13 @@ s32 fn_80143794(SlgGrid *arg0, SlgCollisionObj *arg1, s32 arg2, s32 arg3, s32 ar
         else cy2 = ty2;
 
         if (prevX != px) {
-            if (x1 < x2) fn_80143EE0(arg0, (s32)arg1, arg2, arg3, arg4, cx2, (s32)cx2, cy1, cy2);
-            if (x1 > x2) fn_80143EE0(arg0, (s32)arg1, arg2, arg3, arg4, cx1, (s32)cx1, cy1, cy2);
+            if (x1 < x2) SlgGrid_MarkCellRange(arg0, (s32)arg1, arg2, arg3, arg4, cx2, (s32)cx2, cy1, cy2);
+            if (x1 > x2) SlgGrid_MarkCellRange(arg0, (s32)arg1, arg2, arg3, arg4, cx1, (s32)cx1, cy1, cy2);
             prevX = px;
         }
         if (prevY != py) {
-            if (y1 < y2) fn_80143EE0(arg0, (s32)arg1, arg2, arg3, arg4, cx1, (s32)cx2, cy2, cy2);
-            if (y1 > y2) fn_80143EE0(arg0, (s32)arg1, arg2, arg3, arg4, cx1, (s32)cx2, cy1, cy1);
+            if (y1 < y2) SlgGrid_MarkCellRange(arg0, (s32)arg1, arg2, arg3, arg4, cx1, (s32)cx2, cy2, cy2);
+            if (y1 > y2) SlgGrid_MarkCellRange(arg0, (s32)arg1, arg2, arg3, arg4, cx1, (s32)cx2, cy1, cy1);
             prevY = py;
         }
     }
@@ -856,7 +856,7 @@ s32 fn_80143794(SlgGrid *arg0, SlgCollisionObj *arg1, s32 arg2, s32 arg3, s32 ar
     return 1;
 }
 
-void fn_80143EE0(SlgGrid *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 arg5, s32 arg6, s16 arg7, s16 arg8) {
+void SlgGrid_MarkCellRange(SlgGrid *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 arg5, s32 arg6, s16 arg7, s16 arg8) {
     M2C_UNK SlgCollisionObj_AddToCell(void *, s32);
     M2C_UNK SlgCollisionObj_RemoveFromCell(void *, u32);
     s16 y;
@@ -892,7 +892,7 @@ void fn_80143EE0(SlgGrid *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 arg5
     }
 }
 
-void fn_80143FE0(SlgGrid *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void SlgGrid_SetAreaEnable(SlgGrid *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
     s32 count = arg0->f48;
     Obj804011B0_f4C *entry = (Obj804011B0_f4C *)arg0->f4C;
@@ -909,7 +909,7 @@ void fn_80143FE0(SlgGrid *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void fn_80144038(SlgGrid *arg0) {
+void SlgGrid_ClearDist(SlgGrid *arg0) {
     s32 i;
     s32 count = arg0->f48;
     Obj804011B0_f4C *p = arg0->cells;
@@ -920,14 +920,14 @@ void fn_80144038(SlgGrid *arg0) {
 }
 
 s32 SlgGrid_StartCalcDist(SlgGrid *arg0) {
-    void fn_801443A0(s32);
+    void SlgGridDistCalc_new(s32);
     s32 SlgGridDistCalc_ctor(s32, void *);
     DelObj0 *var_r3;
 
     if (!((s32)arg0->f4 & 0x20000000)) {
         return 1;
     }
-    var_r3 = (DelObj0 *)((s32 (*)(s32)) fn_801443A0)(0x186A68);
+    var_r3 = (DelObj0 *)((s32 (*)(s32)) SlgGridDistCalc_new)(0x186A68);
     if (var_r3 != 0) {
         var_r3 = (DelObj0 *)(SlgGridDistCalc_ctor((s32)var_r3, arg0));
     }
@@ -938,7 +938,7 @@ s32 SlgGrid_StartCalcDist(SlgGrid *arg0) {
     return 1;
 }
 
-void fn_801441C0(S801441C0 *arg0) {
+void SlgGrid_ReleaseCalcDist(S801441C0 *arg0) {
     DelObj0 *child = arg0->f50;
 
     if (child != NULL && (child->f18 & 0x08000000)) {
@@ -949,7 +949,7 @@ void fn_801441C0(S801441C0 *arg0) {
     }
 }
 
-s32 fn_80144228(SlgGrid *arg0) {
+s32 SlgGrid_IsCalcDistDone(SlgGrid *arg0) {
     S801441C0_f50 *temp_r3;
 
     if (!(((s32)arg0->f4) & 0x20000000)) {
@@ -975,13 +975,13 @@ extern void IzTask_Phase3Post();
 extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_Slot30();
-extern void fn_8019A3D0();
+extern void SlgMsgNode_BroadcastMessage();
 void *SlgGrid_vtbl[20] = {
     0, 0, &SlgGrid_dtor, &IzTask_Phase1Pre,
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &SlgGrid_CanDelete,
     &IzTask_Slot30, &SlgGrid_Kill, 0, 0,
-    &SlgGrid_dtor_thunk, &fn_8019A3D0, &fn_800F0240, 0
+    &SlgGrid_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, 0
 };
 
 } /* extern "C" */

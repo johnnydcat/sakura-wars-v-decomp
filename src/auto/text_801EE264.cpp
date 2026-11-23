@@ -1,10 +1,10 @@
 /* Functions from 0x801EE264 to 0x801F0194, a part of text_801EE264.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S801EE7A8: first parameter of fn_801EF350, fn_801EF58C, AmvEventGetCon, fn_801EF138, fn_801EF864 */
+/* S801EE7A8: first parameter of AmvEvent_SetupLobbyPuppets, AmvEvent_GetLobbyShopFlags, AmvEventGetCon, AmvEvent_GetEventCount, AmvEvent_SetEventCounts */
 #define S801EE7A8_MEMBERS \
     u8 p0[0x34]; \
     s32 f34; \
@@ -38,7 +38,7 @@ typedef struct StrPool_803C6B18 { u8 s0[2]; u8 s2[19]; u8 s15[38]; u8 s3B[28]; u
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80408A00_f38 Obj80408A00_f38;
 typedef struct Obj80408A00_f3C Obj80408A00_f3C;
-typedef struct T_fn_801EE7A8_p T_fn_801EE7A8_p;
+typedef struct T_AmvEvent_ReadEvent_p T_AmvEvent_ReadEvent_p;
 #define Obj80408A00_f38_MEMBERS \
     u8 p0[0x48]; \
     s32 f48;
@@ -46,11 +46,11 @@ struct Obj80408A00_f38 { Obj80408A00_f38_MEMBERS };
 #define Obj80408A00_f3C_MEMBERS \
     u32 f0;
 struct Obj80408A00_f3C { Obj80408A00_f3C_MEMBERS };
-#define T_fn_801EE7A8_p_MEMBERS \
+#define T_AmvEvent_ReadEvent_p_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
     char fC[4]; /* the text */
-struct T_fn_801EE7A8_p { T_fn_801EE7A8_p_MEMBERS };
+struct T_AmvEvent_ReadEvent_p { T_AmvEvent_ReadEvent_p_MEMBERS };
 
 extern StrPool_803C6B18 lbl_803C6B18;
 
@@ -167,18 +167,18 @@ void *lbl_80408988[22] = {
 
 #pragma opt_common_subs off
 #pragma opt_propagation off
-typedef struct V_fn_801EE3FC_fn_800119B4 {
+typedef struct V_AmvEvent_Phase2Pre_GnkGetArgv {
     u8 p0[0xC];
     s32 fC;
-} V_fn_801EE3FC_fn_800119B4;
+} V_AmvEvent_Phase2Pre_GnkGetArgv;
 void AmvEvent_Phase2Pre(AmvEvent *arg0) {
- s32 fn_801E61B4(s32); s32 fn_801E6190(s32); V_fn_801EE3FC_fn_800119B4 *GnkGetArgv(void);
+ s32 fn_801E61B4(s32); s32 AmvControl_IsReady(s32); V_AmvEvent_Phase2Pre_GnkGetArgv *GnkGetArgv(void);
  void strncpy(void*,s32,s32); void strcat(void*,void*);
  s32 strlen(const char*); s32 fn_8000D848(void*,s32); s32 fn_8000D860(s32);
  void fn_8000D858(s32,s32,s32); void fn_8000D850(s32);
  s32 GnkBufferHeapAlloc(s32,s32); s32 GnkTask_New(s32);
  s32 GnuFile_ctor(s32,void*,void*,s32,s32,s32,s32);
- M2C_UNK fn_800179FC(void*,void*,...);
+ M2C_UNK GnkTagErrorf(void*,void*,...);
  s32 GnkMainHeapAlloc(s32,s32); void IzMemCopy(s32,s32,s32);
  void IzHsl_Setup(void*,s32); void IzHsl_GetRoot(void*,s32);
  u32 AmvEventGetEvent(s32);
@@ -208,7 +208,7 @@ void AmvEvent_Phase2Pre(AmvEvent *arg0) {
  p=(GnuFile *)GnkTask_New(0x168);
  if((s32)p) p=(GnuFile *)GnuFile_ctor((s32)p,arg0,lbl_803C6B18.s2,(s32)lbl_80408988[arg0->f44],1,0,0);
  arg0->f38=(Obj80408A00_f38 *)p;
- if(!p){fn_800179FC(arg0,lbl_803C6B18.s15);arg0->f50=-1;break;}
+ if(!p){GnkTagErrorf(arg0,lbl_803C6B18.s15);arg0->f50=-1;break;}
  }
  arg0->f50=1;break;
  case 1:
@@ -235,15 +235,15 @@ void AmvEvent_Phase2Pre(AmvEvent *arg0) {
  }
  if(arg0->f3C->f0==0x4748534C){
  IzHsl_Setup((void *)&arg0->f48,((s32)arg0->f3C));IzHsl_GetRoot((void *)&arg0->f48,((s32)arg0->f3C));
- }else{arg0->f50=-1;fn_800179FC(arg0,lbl_803C6B18.s3B);}
+ }else{arg0->f50=-1;GnkTagErrorf(arg0,lbl_803C6B18.s3B);}
  p=(GnuFile *)GnkMainHeapAlloc(AmvEventGetEvent((s32)arg0),0);arg0->f40=(s32)p;
  if(!p) goto error;
  for(i=0;i<(s32)AmvEventGetEvent((s32)arg0);i++) (arg0)->f40_1[i]=0;
  {u32 flags=arg0->f4;arg0->f50=2;arg0->f4=flags|0x20000000;}break;
- case 2: if(fn_801E6190(arg0->f34)) arg0->f50=3;break;
+ case 2: if(AmvControl_IsReady(arg0->f34)) arg0->f50=3;break;
  }
  return;
- error:arg0->f50=-1;fn_800179FC(arg0,lbl_803C6B18.s57);
+ error:arg0->f50=-1;GnkTagErrorf(arg0,lbl_803C6B18.s57);
 }
 #pragma pop
 
@@ -267,7 +267,7 @@ s32 prio;
 s32 result;
 s32 i;
 s32 len;
-T_fn_801EE7A8_p *p;
+T_AmvEvent_ReadEvent_p *p;
 void *q;
 IzHslNode_Init(&root); IzHslNode_Init(&year); IzHslNode_Init(&month); IzHslNode_Init(&item);
 y=arg2/100;
@@ -300,7 +300,7 @@ if(y){
 t12.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s96); result=t12.i.lo;
 t13.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s91); prio=t13.i.lo;
 t14.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s9B); y=t14.i.lo;
-p=(T_fn_801EE7A8_p *)(*arg1);
+p=(T_AmvEvent_ReadEvent_p *)(*arg1);
 if(p && (p->f8-=1)==0) IzFree(p,0);
 if(y && *(char *)y){
 len=strlen((char *)y);
@@ -325,10 +325,10 @@ u32 AmvEventGetTag(void *arg0, void **arg1) {
     Word x;
     Word t1;
     Word t2;
-    T_fn_801EE7A8_p *ref;
-    T_fn_801EE7A8_p *p;
+    T_AmvEvent_ReadEvent_p *ref;
+    T_AmvEvent_ReadEvent_p *p;
 
-    p = (T_fn_801EE7A8_p *)(*arg1);
+    p = (T_AmvEvent_ReadEvent_p *)(*arg1);
     if (p != NULL) {
         p->f8 += 1;
     }
@@ -550,7 +550,7 @@ u32 AmvEventGetEvent(s32 arg0) {
     return t2.i.lo;
 }
 
-s32 fn_801EEF90(AmvEvent *arg0, void **arg1) {
+s32 AmvEvent_GetModuleCount(AmvEvent *arg0, void **arg1) {
 typedef union { u64 v; struct { s32 hi; u32 lo; } i; } Word;
 u64 AmvEventGetMod(void *, void **);
 M2C_UNK IzFree(void *, s32);
@@ -559,7 +559,7 @@ extern StrPool_803C6B18 lbl_803C6B18;
 extern void *gIzEmptyString;
 Word x, t1, t2;
 void *ref;
-T_fn_801EE7A8_p *p = (T_fn_801EE7A8_p *)(*arg1);
+T_AmvEvent_ReadEvent_p *p = (T_AmvEvent_ReadEvent_p *)(*arg1);
 s32 key;
 key=(s32)(lbl_803C6B18.s109);
 if (StringEquals(p ? (s32)p->fC : (s32)gIzEmptyString, key)) return arg0->f54;
@@ -574,13 +574,13 @@ if(p) p->f8 += 1;
 ref=p;
 t1.v=AmvEventGetMod(arg0,&ref);
 x=t1;
-p=(T_fn_801EE7A8_p *)ref;
+p=(T_AmvEvent_ReadEvent_p *)ref;
 if(p && (p->f8-=1)==0) IzFree(p,0);
 t2.v=IzHslNode_GetAttr(&x.v,lbl_803C6B18.s96);
 return arg0->f40_1[t2.i.lo];
 }
 
-u8 fn_801EF138(S801EE7A8 *arg0, s32 arg1) {
+u8 AmvEvent_GetEventCount(S801EE7A8 *arg0, s32 arg1) {
     u8 *p;
 
     p = arg0->f40;
@@ -590,7 +590,7 @@ u8 fn_801EF138(S801EE7A8 *arg0, s32 arg1) {
     return 0;
 }
 
-void fn_801EF154(AmvEvent *arg0, void **arg1) {
+void AmvEvent_AddModuleCount(AmvEvent *arg0, void **arg1) {
 typedef union { u64 v; struct { s32 hi; u32 lo; } i; } Word;
 u64 AmvEventGetMod(void *, void **);
 M2C_UNK IzFree(void *, s32);
@@ -599,7 +599,7 @@ extern StrPool_803C6B18 lbl_803C6B18;
 extern void *gIzEmptyString;
 Word x, t1, t2;
 void *ref;
-T_fn_801EE7A8_p *p = (T_fn_801EE7A8_p *)(*arg1);
+T_AmvEvent_ReadEvent_p *p = (T_AmvEvent_ReadEvent_p *)(*arg1);
 s32 key;
 key=(s32)(lbl_803C6B18.s109);
 if (StringEquals(p ? (s32)p->fC : (s32)gIzEmptyString, key)) { if (++arg0->f54>100) arg0->f54=100; return; }
@@ -613,21 +613,21 @@ if(p) p->f8 += 1;
 ref=p;
 t1.v=AmvEventGetMod(arg0,&ref);
 x=t1;
-p=(T_fn_801EE7A8_p *)ref;
+p=(T_AmvEvent_ReadEvent_p *)ref;
 if(p && (p->f8-=1)==0) IzFree(p,0);
 t2.v=IzHslNode_GetAttr(&x.v,lbl_803C6B18.s96);
 arg0->f40_1[t2.i.lo]++;
 }
 
-void fn_801EF350(S801EE7A8 *arg0, s32 arg1, s32 arg2) {
+void AmvEvent_SetupLobbyPuppets(S801EE7A8 *arg0, s32 arg1, s32 arg2) {
 M2C_UNK IzHslNode_Init(void *);
 u64 IzHslNode_GetChild(s32,s32);
 u64 IzHslNode_GetAttr(u64 *,void *);
 s32 IzHslNode_GetChildCount(u64 *);
 u64 AmvEventGetArea(s32, s32);
 u32 AmvEventGetCon(S801EE7A8 *, Word *);
-s32 fn_801F0184(s32, s32, s32);
-M2C_UNK fn_801E7B1C(s32, s32, s32);
+s32 AmvMakePlaceID(s32, s32, s32);
+M2C_UNK AmvControl_SetLobbyPuppet(s32, s32, s32);
 extern StrPool_803C6B18 lbl_803C6B18;
 Word list, group, item, best;
 Word t1,t2,t3,t4,t5,t6,copy,t7,t8,t9,t10;
@@ -674,21 +674,21 @@ if(t8.i.lo==2) go=1;
 }
 if(go){
 t9.v=IzHslNode_GetAttr(&group.v,lbl_803C6B18.s7E);
-id=fn_801F0184((s32)arg0,arg1,t9.i.lo);
+id=AmvMakePlaceID((s32)arg0,arg1,t9.i.lo);
 t10.v=IzHslNode_GetAttr(&best.v,lbl_803C6B18.s139);
-fn_801E7B1C(arg0->f34,t10.i.lo,id);
+AmvControl_SetLobbyPuppet(arg0->f34,t10.i.lo,id);
 }
 }
 }
 
-s32 fn_801EF58C(S801EE7A8 *arg0, s32 arg1) {
+s32 AmvEvent_GetLobbyShopFlags(S801EE7A8 *arg0, s32 arg1) {
 u32 AmvEventGetCon(S801EE7A8 *,Word *);
 M2C_UNK IzHslNode_Init(void *);
 u64 IzHslNode_GetChild(s32,s32);
 u64 IzHslNode_GetAttr(u64 *,void *);
 s32 IzHslNode_GetChildCount(u64 *);
 u64 AmvEventGetArea(s32,s32);
-s32 fn_801F0184(s32,s32,s32);
+s32 AmvMakePlaceID(s32,s32,s32);
 M2C_UNK ScrReadFlag(Variant *,s32,s32);
 M2C_UNK IzFree(void *,s32);
 extern StrPool_803C6B18 lbl_803C6B18;
@@ -704,7 +704,7 @@ s32 id;
 s32 flags;
 s32 value;
 s32 kind;
-T_fn_801EE7A8_p *obj;
+T_AmvEvent_ReadEvent_p *obj;
 IzHslNode_Init(&list); IzHslNode_Init(&group); IzHslNode_Init(&item); IzHslNode_Init(&best);
 flags=0;
 t1.v=AmvEventGetArea((s32)arg0,4);list=t1;
@@ -712,7 +712,7 @@ for(i=0;i<IzHslNode_GetChildCount(&list.v);i++){
 t2.v=IzHslNode_GetChild((s32)&list,i);group=t2;
 bestPrio=-1;found=0;
 t3.v=IzHslNode_GetAttr(&group.v,lbl_803C6B18.s7E);
-id=fn_801F0184((s32)arg0,4,t3.i.lo);
+id=AmvMakePlaceID((s32)arg0,4,t3.i.lo);
 if(id!=0x1F6 && id!=0x1F7)continue;
 {
 for(j=0;j<IzHslNode_GetChildCount(&group.v);j++){
@@ -736,12 +736,12 @@ ScrReadFlag(&v,4,0);
 if(v.type==0)value=v.value.i;else if(v.type==1)value=(s32)v.value.f;else value=0;
 value=-(value==0);
 flags=(flags|3)&value;
-if(&v.obj!=NULL){obj=(T_fn_801EE7A8_p *)v.obj;if(obj && (obj->f8-=1)==0)IzFree(obj,0);}
+if(&v.obj!=NULL){obj=(T_AmvEvent_ReadEvent_p *)v.obj;if(obj && (obj->f8-=1)==0)IzFree(obj,0);}
 }
 return flags;
 }
 
-void fn_801EF864(S801EE7A8 *arg0,u8 *arg1) {
+void AmvEvent_SetEventCounts(S801EE7A8 *arg0,u8 *arg1) {
 s32 size=AmvEventGetEvent((s32)arg0);
 s32 i;
 for(i=0;i<size;i++) arg0->f40[i]=arg1[i];
@@ -820,7 +820,7 @@ Variant v,v0,v1,v2;
 Word w1,t1,w2,t2,w3,t3,w4,t4,entry;
 s32 major,i,val,cond,operand,mode;
 u32 result;
-T_fn_801EE7A8_p *obj;
+T_AmvEvent_ReadEvent_p *obj;
 v.obj=0;
 v.value.i=0;
 v.type=0;
@@ -845,17 +845,17 @@ switch(major){
 case 0:
 ScrReadFlag(&v0,0,val);
 ScrValue_Assign((s32)&v,&v0);
-if(&v0.obj!=NULL){obj=(T_fn_801EE7A8_p *)v0.obj;if(obj && (obj->f8-=1)==0)IzFree(obj,0);}
+if(&v0.obj!=NULL){obj=(T_AmvEvent_ReadEvent_p *)v0.obj;if(obj && (obj->f8-=1)==0)IzFree(obj,0);}
 break;
 case 1:
 ScrReadFlag(&v1,1,val);
 ScrValue_Assign((s32)&v,&v1);
-if(&v1.obj!=NULL){obj=(T_fn_801EE7A8_p *)v1.obj;if(obj && (obj->f8-=1)==0)IzFree(obj,0);}
+if(&v1.obj!=NULL){obj=(T_AmvEvent_ReadEvent_p *)v1.obj;if(obj && (obj->f8-=1)==0)IzFree(obj,0);}
 break;
 case 2:
 ScrReadFlag(&v2,4,val);
 ScrValue_Assign((s32)&v,&v2);
-if(&v2.obj!=NULL){obj=(T_fn_801EE7A8_p *)v2.obj;if(obj && (obj->f8-=1)==0)IzFree(obj,0);}
+if(&v2.obj!=NULL){obj=(T_AmvEvent_ReadEvent_p *)v2.obj;if(obj && (obj->f8-=1)==0)IzFree(obj,0);}
 break;
 }
 switch(major){
@@ -885,11 +885,11 @@ case 2: if(result==1) goto done; break;
 i++;
 }
 done:
-if(&v.obj!=NULL){obj=(T_fn_801EE7A8_p *)v.obj;if(obj && (obj->f8-=1)==0)IzFree(obj,0);}
+if(&v.obj!=NULL){obj=(T_AmvEvent_ReadEvent_p *)v.obj;if(obj && (obj->f8-=1)==0)IzFree(obj,0);}
 return result;
 }
 
-s32 fn_801F0184(s32 arg0, s32 arg1, s32 arg2) {
+s32 AmvMakePlaceID(s32 arg0, s32 arg1, s32 arg2) {
     return arg2 + ((arg1 + 1) * 0x64);
 }
 

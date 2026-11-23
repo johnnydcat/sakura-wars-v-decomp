@@ -1,16 +1,16 @@
 /* Functions from 0x800B065C to 0x800B1700, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EC338.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cls/GnuCameraCtrl.h"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S800B0960: first parameter of fn_800B0960 */
+/* S800B0960: first parameter of GnuGtpa_GetCount */
 #define S800B0960_MEMBERS \
     u8 p0[0x4]; \
     u32 *f4;
 typedef struct S800B0960 { S800B0960_MEMBERS } S800B0960;
-/* S800B111C: first parameter of fn_800B111C, fn_800B12AC (merged: same object) */
+/* S800B111C: first parameter of GnuCameraCtrl_InterpVec, GnuCameraCtrl_InterpInt (merged: same object) */
 #define S800B111C_MEMBERS \
     u8 p0[0x1C]; \
     f32 f1C;
@@ -33,7 +33,7 @@ struct T_fn_800B071C_arg1 { T_fn_800B071C_arg1_MEMBERS };
     f32 fC;
 struct T_fn_800B111C_end { T_fn_800B111C_end_MEMBERS };
 extern const char lbl_803B91D8[];
-extern void *lbl_803EC338[];
+extern void *GnuCameraCtrl_vtbl[];
 
 typedef struct Vec4B111C { f32 x, y, z, w; } Vec4B111C;
 
@@ -53,7 +53,7 @@ extern Triple SysOption_State1_pmf;
 
 s32 HyTexture_IsReady(void *);
 
-s32 fn_800B065C(Obj803EC338 *arg0) {
+s32 GnuGro3_IsReady(GnuCameraCtrl *arg0) {
     s32 HyTexture_IsReady(void *);
     u32 i;
     HyTexture *p;
@@ -74,8 +74,8 @@ s32 fn_800B065C(Obj803EC338 *arg0) {
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-M2C_UNK fn_800B071C(Obj803EC338 *arg0, T_fn_800B071C_arg1 *arg1) {
-void *fn_800B09F4(Obj803EC338 *,u32);
+M2C_UNK GnuGtpa_Init(GnuCameraCtrl *arg0, T_fn_800B071C_arg1 *arg1) {
+void *GnuGtpa_GetString(GnuCameraCtrl *,u32);
 u32 count,x,i,n,zero;
 u32 *base;
 u32 *entry;
@@ -103,7 +103,7 @@ entry[1]=(u32)base+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0
 flags2=arg1->fE;
 if((((s32)flags2>>8)|(flags2<<8))&1){
 for(i=0;i<count;i++){
-p=(s8*)fn_800B09F4(arg0,i);
+p=(s8*)GnuGtpa_GetString(arg0,i);
 while(*p){(*p)--;p++;}
 }
 }
@@ -114,7 +114,7 @@ return (s32)arg0;
 }
 #pragma global_optimizer reset
 
-u32 fn_800B0960(S800B0960 *arg0) {
+u32 GnuGtpa_GetCount(S800B0960 *arg0) {
     u32 *p = arg0->f4;
     u32 x;
     u32 result = 0;
@@ -126,14 +126,14 @@ u32 fn_800B0960(S800B0960 *arg0) {
     return result;
 }
 
-s32 fn_800B098C(Obj803EC338 *arg0, u32 arg1) {
-    u32 fn_800B0960(S800B0960 *arg0);
+s32 GnuGtpa_GetEntry(GnuCameraCtrl *arg0, u32 arg1) {
+    u32 GnuGtpa_GetCount(S800B0960 *arg0);
     Obj803EC338_tbl *temp_r4;
     s32 var_r31;
     u32 temp_r3;
 
     var_r31 = 0;
-    temp_r3 = fn_800B0960((S800B0960 *)arg0);
+    temp_r3 = GnuGtpa_GetCount((S800B0960 *)arg0);
     temp_r4 = arg0->f4_t;
     if ((temp_r4 != 0) && (arg1 < temp_r3)) {
         var_r31 = temp_r4->entries[arg1];
@@ -141,13 +141,13 @@ s32 fn_800B098C(Obj803EC338 *arg0, u32 arg1) {
     return var_r31;
 }
 
-void *fn_800B09F4(Obj803EC338 *arg0, u32 arg1) {
+void *GnuGtpa_GetString(GnuCameraCtrl *arg0, u32 arg1) {
 
     void *def = (void *) lbl_803B91D8;
     u32 *p;
     u32 x;
 
-    p = (u32 *) fn_800B098C(arg0, arg1);
+    p = (u32 *) GnuGtpa_GetEntry(arg0, arg1);
     if (p != NULL) {
         x = *p;
         return &p[((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))) + 1];
@@ -155,12 +155,12 @@ void *fn_800B09F4(Obj803EC338 *arg0, u32 arg1) {
     return def;
 }
 
-s32 fn_800B0A58(Obj803EC338 *arg0, u32 arg1, s32 arg2, s32 arg3) {
+s32 GnuGtpa_GetParamInt(GnuCameraCtrl *arg0, u32 arg1, s32 arg2, s32 arg3) {
     u32 *p;
     u32 x;
     u32 *items;
 
-    p = (u32 *) fn_800B098C(arg0, arg1);
+    p = (u32 *) GnuGtpa_GetEntry(arg0, arg1);
     if (p != NULL) {
         x = *p;
         items = p + 1;
@@ -172,14 +172,14 @@ s32 fn_800B0A58(Obj803EC338 *arg0, u32 arg1, s32 arg2, s32 arg3) {
     return arg3;
 }
 
-f32 fn_800B0ADC(Obj803EC338 *arg0, u32 arg1, s32 arg2, f32 arg3) {
+f32 GnuGtpa_GetParamFloat(GnuCameraCtrl *arg0, u32 arg1, s32 arg2, f32 arg3) {
     u32 *p;
     u32 x;
     f32 *items;
     f32 v;
     u32 u;
 
-    p = (u32 *) fn_800B098C(arg0, arg1);
+    p = (u32 *) GnuGtpa_GetEntry(arg0, arg1);
     if (p != NULL) {
         x = *p;
         items = (f32 *) (p + 1);
@@ -192,7 +192,7 @@ f32 fn_800B0ADC(Obj803EC338 *arg0, u32 arg1, s32 arg2, f32 arg3) {
     return arg3;
 }
 
-s32 fn_800B0B68(u32 arg0,u32 arg1,f32 farg0) {
+s32 GnuLerpColorSin(u32 arg0,u32 arg1,f32 farg0) {
 s32 IzFtoI(f32);
 f32 IzItoF(s32);
 f32 IzSinIdx(s32);
@@ -222,14 +222,14 @@ b=blue+IzFtoI(delta*f);
 return (b&255)|((g<<8)&0xFF00)|((a<<24)|((r<<16)&0xFF0000));
 }
 
-void fn_800B0CB4(Obj803EC338 *arg0,s32 arg1,s32 arg2) {
+void GnuCameraCtrl_ctor(GnuCameraCtrl *arg0,s32 arg1,s32 arg2) {
 
 extern const f32 lbl_80571DAC;
 extern const f32 lbl_80571DB0;
 arg0->f4=0;
 arg0->f8=0;
 arg0->fC=0;
-arg0->f10=lbl_803EC338;
+arg0->f10=GnuCameraCtrl_vtbl;
 arg0->f0=0x434C5547;
 arg0->f14= (void *)(arg1);
 arg0->f18= (void *)(arg2);
@@ -308,14 +308,14 @@ arg0->f13C=0;
 arg0->f138=0;
 }
 
-void *fn_800B0E2C(Obj803EC338 *arg0, s32 arg1) {
+void *GnuCameraCtrl_dtor(GnuCameraCtrl *arg0, s32 arg1) {
 
     extern u8 IzBase_vtbl[];
     Obj803DFE00V *child;
 
     if (arg0 != NULL) {
         child = ((Obj803DFE00V *)arg0->fE8);
-        arg0->f10 = lbl_803EC338;
+        arg0->f10 = GnuCameraCtrl_vtbl;
         if (child != NULL) {
             child->m803ABC68();
         }
@@ -330,20 +330,20 @@ void *fn_800B0E2C(Obj803EC338 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800B0EC8(Obj803EC338 *arg0) {
-s32 fn_800B111C(S800B111C *,T_fn_800B111C_end *,void*,s32,void*,T_fn_800B111C_end *,f32);
-s32 fn_800B12AC(S800B111C *,s32*,f32*,s32,s32,s32,f32);
-void fn_800B13AC(Obj803EC338 *);
+void GnuCameraCtrl_Update(GnuCameraCtrl *arg0) {
+s32 GnuCameraCtrl_InterpVec(S800B111C *,T_fn_800B111C_end *,void*,s32,void*,T_fn_800B111C_end *,f32);
+s32 GnuCameraCtrl_InterpInt(S800B111C *,s32*,f32*,s32,s32,s32,f32);
+void GnuCameraCtrl_UpdateMotion(GnuCameraCtrl *);
 void HyCamera_SetLookAt(s32,void*,void*,s32);
 void HyScreen_SetFov(s32,s32);
 if (((s32)(arg0)->f14)) {
 if (!arg0->f28) {
 if (!arg0->fE8) {
-if(!arg0->f6C) arg0->f6C=fn_800B111C((S800B111C *)arg0, (T_fn_800B111C_end *)((void *)&arg0->f30), (void *)&arg0->f64, arg0->f60, (void *)&arg0->f40, (T_fn_800B111C_end *)((void *)&arg0->f50), arg0->f68);
-if(!arg0->fAC) arg0->fAC=fn_800B111C((S800B111C *)arg0, (T_fn_800B111C_end *)((void *)&arg0->f70), (void *)&arg0->fA4, arg0->fA0, (void *)&arg0->f80, (T_fn_800B111C_end *)((void *)&arg0->f90), arg0->fA8);
-if(!arg0->fC8) arg0->fC8=fn_800B12AC((S800B111C *)arg0, &arg0->fB0, &arg0->fC0, arg0->fBC, arg0->fB4, arg0->fB8, arg0->fC4);
-if(!arg0->fE4) arg0->fE4=fn_800B12AC((S800B111C *)arg0, &arg0->fCC, &arg0->fDC, arg0->fD8, arg0->fD0, arg0->fD4, arg0->fE0);
-} else fn_800B13AC(arg0);
+if(!arg0->f6C) arg0->f6C=GnuCameraCtrl_InterpVec((S800B111C *)arg0, (T_fn_800B111C_end *)((void *)&arg0->f30), (void *)&arg0->f64, arg0->f60, (void *)&arg0->f40, (T_fn_800B111C_end *)((void *)&arg0->f50), arg0->f68);
+if(!arg0->fAC) arg0->fAC=GnuCameraCtrl_InterpVec((S800B111C *)arg0, (T_fn_800B111C_end *)((void *)&arg0->f70), (void *)&arg0->fA4, arg0->fA0, (void *)&arg0->f80, (T_fn_800B111C_end *)((void *)&arg0->f90), arg0->fA8);
+if(!arg0->fC8) arg0->fC8=GnuCameraCtrl_InterpInt((S800B111C *)arg0, &arg0->fB0, &arg0->fC0, arg0->fBC, arg0->fB4, arg0->fB8, arg0->fC4);
+if(!arg0->fE4) arg0->fE4=GnuCameraCtrl_InterpInt((S800B111C *)arg0, &arg0->fCC, &arg0->fDC, arg0->fD8, arg0->fD0, arg0->fD4, arg0->fE0);
+} else GnuCameraCtrl_UpdateMotion(arg0);
 }
 if(arg0->f24) {
 if(arg0->fE8) {
@@ -357,7 +357,7 @@ HyScreen_SetFov(((s32)(arg0)->f18),arg0->fB0);
 }
 }
 
-void fn_800B1034(Obj803EC338 *arg0){
+void GnuCameraCtrl_DrawDebug(GnuCameraCtrl *arg0){
 extern void *gHyCurrentEnv;
 
 s32 HyEnv_PushMatrix(void *);
@@ -386,7 +386,7 @@ HyDrawSphere(&p,0);HyEnv_PopMatrix(gHyCurrentEnv);
 }
 
 typedef struct Vec4B111CWords { u32 w[sizeof(Vec4B111C) / 4]; } Vec4B111CWords; /* Vec4B111C as words: C++ would copy it member by member */
-s32 fn_800B111C(S800B111C *self,T_fn_800B111C_end *out,void *progress,s32 mode,void *start,T_fn_800B111C_end *end,f32 speed) {
+s32 GnuCameraCtrl_InterpVec(S800B111C *self,T_fn_800B111C_end *out,void *progress,s32 mode,void *start,T_fn_800B111C_end *end,f32 speed) {
  void IzVec_Lerp(void *,void *,void *,f32);
  void IzVec_Sub(void *,void *,void *);
  void IzVec_Scale(void *,void *,f32);
@@ -424,7 +424,7 @@ s32 fn_800B111C(S800B111C *self,T_fn_800B111C_end *out,void *progress,s32 mode,v
  return done;
 }
 
-s32 fn_800B12AC(S800B111C *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 delta){
+s32 GnuCameraCtrl_InterpInt(S800B111C *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 delta){
  s32 IzFtoI(f32);
  f32 IzItoF(s32);
  
@@ -452,8 +452,8 @@ s32 fn_800B12AC(S800B111C *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 d
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_800B13AC(Obj803EC338 *arg0) {
-    void fn_800B14F4(Obj803EC338 *);
+void GnuCameraCtrl_UpdateMotion(GnuCameraCtrl *arg0) {
+    void GnuCameraCtrl_EndMotion(GnuCameraCtrl *);
     M2C_UNK HyCamera_GetPosition(s32, void *);
     M2C_UNK HyCamera_GetTarget(s32, void *);
     s32 HyCamera_GetRoll(s32);
@@ -481,7 +481,7 @@ void fn_800B13AC(Obj803EC338 *arg0) {
             }
         } else if (arg0->fFC == 0) {
             if (arg0->fF4 > HyCameraMotion_GetFrameCount(arg0->fE8) - 1.0f) {
-                fn_800B14F4(arg0);
+                GnuCameraCtrl_EndMotion(arg0);
             }
         } else {
             if (arg0->fF4 >= HyCameraMotion_GetFrameCount(arg0->fE8)) {
@@ -492,7 +492,7 @@ void fn_800B13AC(Obj803EC338 *arg0) {
     }
 }
 #pragma global_optimizer reset
-void fn_800B14F4(Obj803EC338 *arg0) {
+void GnuCameraCtrl_EndMotion(GnuCameraCtrl *arg0) {
 
 f32 temp_f1,temp_f2,temp_f3,temp_f4,temp_f5,temp_f6,temp_f7,temp_f8;
 if((arg0->fE8)) {
@@ -538,7 +538,7 @@ arg0->f6C=1;
 }
 }
 
-void fn_800B15F8(Obj803EC338 *arg0,const T_fn_800B111C_end *arg1) {
+void GnuCameraCtrl_SetEye(GnuCameraCtrl *arg0,const T_fn_800B111C_end *arg1) {
     if ((arg0->f50 != arg1->f0) || (arg0->f54 != arg1->f4) || (arg0->f58 != arg1->f8)) {
         f32 k, h, g, f, e, d, c, b, a;
         a = arg0->f30;
@@ -563,7 +563,7 @@ void fn_800B15F8(Obj803EC338 *arg0,const T_fn_800B111C_end *arg1) {
     }
 }
 
-void fn_800B167C(Obj803EC338 *arg0,const T_fn_800B111C_end *arg1) {
+void GnuCameraCtrl_SetTarget(GnuCameraCtrl *arg0,const T_fn_800B111C_end *arg1) {
     if ((arg0->f90 != arg1->f0) || (arg0->f94 != arg1->f4) || (arg0->f98 != arg1->f8)) {
         f32 k, h, g, f, e, d, c, b, a;
         a = arg0->f70;
@@ -596,8 +596,8 @@ extern const f32 lbl_80571DAC = 200.0f;
 extern const f32 lbl_80571DB0 = 0.2f;
 
 /* .data 803EC338-803EC348 */
-void *lbl_803EC338[4] = {
-    0, 0, &fn_800B0E2C, 0
+void *GnuCameraCtrl_vtbl[4] = {
+    0, 0, &GnuCameraCtrl_dtor, 0
 };
 
 /* .rodata 803B91D8-803B91E0 */

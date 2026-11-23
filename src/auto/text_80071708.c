@@ -6,7 +6,7 @@
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_80071CB4_1 { u8 p0[0x660]; s32 f660; } Vfn_80071CB4_1;
-/* T80074134_obj: object behind AppendCell74134:v, fn_80071880:ret, MrsMessage_Parse:menu, MrsMessage_Parse:str (+6 more) (inferred from its accesses, s51) */
+/* T80074134_obj: object behind AppendCell74134:v, MrsMessage_Clear:ret, MrsMessage_Parse:menu, MrsMessage_Parse:str (+6 more) (inferred from its accesses, s51) */
 #define T80074134_obj_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -19,7 +19,7 @@ typedef struct Pending80071708 {
     s32 row;
     u32 state;
 } Pending80071708;
-/* S_CellAt74134_80071708: first parameter of CellAt74134, GetCell74134, fn_80071A54, MrsMessage_Parse, MrsMessage_set, fn_80073678, fn_800738BC, MrsMessage_play */
+/* S_CellAt74134_80071708: first parameter of CellAt74134, GetCell74134, MrsMessage_ClearCells, MrsMessage_Parse, MrsMessage_set, MrsMessage_CountRunningHandles, fn_800738BC, MrsMessage_play */
 typedef struct S_CellAt74134_80071708 {
     u8 p0[0x4];
     u32 f4;
@@ -55,18 +55,18 @@ typedef struct S_CellAt74134_80071708 {
     s32 f388;
     s32 f38C;
 } S_CellAt74134_80071708;
-/* S800719DC: first parameter of fn_800719DC */
+/* S800719DC: first parameter of MrsMessageCell_dtor */
 #define S800719DC_MEMBERS \
     struct MrsUnit_Str *f0;
 typedef struct S800719DC { S800719DC_MEMBERS } S800719DC;
-/* S800735AC: first parameter of fn_800735AC */
+/* S800735AC: first parameter of Variant_ctor */
 #define S800735AC_MEMBERS \
     s32 f0; \
     s32 f4; \
     u8 p8[0x8]; \
     s32 f10;
 typedef struct S800735AC { S800735AC_MEMBERS } S800735AC;
-/* S80073700: first parameter of fn_80073700, fn_800737B8 */
+/* S80073700: first parameter of MrsMessageSpan_ctor, MrsMessageSpan_SetRange */
 #define S80073700_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -74,7 +74,7 @@ typedef struct S800735AC { S800735AC_MEMBERS } S800735AC;
     s32 fC; \
     s32 f10;
 typedef struct S80073700 { S80073700_MEMBERS } S80073700;
-/* S80073750: first parameter of fn_80073750 */
+/* S80073750: first parameter of MrsMessageSpan_dtor */
 #define S80073750_MEMBERS \
     u8 p0[0x10]; \
     s32 f10;
@@ -86,7 +86,7 @@ typedef struct S80073750 { S80073750_MEMBERS } S80073750;
     s32 fC; \
     s32 *f10;
 typedef struct S800737CC { S800737CC_MEMBERS } S800737CC;
-/* S80073830: first parameter of fn_80073830 */
+/* S80073830: first parameter of MrsMessageSpan_Distribute */
 #define S80073830_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -156,11 +156,11 @@ extern char *lbl_8056EFB0;
 extern char *lbl_8056EFBC;
 extern const char lbl_8056EFC0;
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 void ScrReadFlag(void *,s32,s32);
-s32 fn_800914AC(void);
-f32 fn_80091774(void);
+s32 MrsIsSkip(void);
+f32 MrsGetMesCharWait(void);
 void GnuTextBuf_Print(void *,char *);
 
 /* ---- types and data of the file's static initialiser (defined at the end; merged from auto/text_800746D4.c) ---- */
@@ -248,8 +248,8 @@ void *MrsMessage_ctor(MrsMessage *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
     M2C_UNK GnuTextBuf_ctor(void *, s32, s32);
     M2C_UNK GnuTextParts_ctor(void *);
-    void fn_80071880(void *);
-    M2C_UNK fn_800BC1CC(void *, void *);
+    void MrsMessage_Clear(void *);
+    M2C_UNK GnuTextParts_AddBuf(void *, void *);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
     MrsUnit_ctor(arg0, arg1, 0x112);
@@ -258,15 +258,15 @@ void *MrsMessage_ctor(MrsMessage *arg0, M2C_UNK arg1) {
     GnuTextBuf_ctor(&arg0->f98, 1, 1);
     GnuTextParts_ctor(&arg0->f138);
     arg0->f364 = 0;
-    fn_80071880(arg0);
-    fn_800BC1CC(&arg0->f138, &arg0->f98);
+    MrsMessage_Clear(arg0);
+    GnuTextParts_AddBuf(&arg0->f138, &arg0->f98);
     MrsUnit_AddCommandTable(arg0, (void *)MrsMessage_CommandTable);
     arg0->f0 = 0x47534D4D;
     return arg0;
 }
 
 void *MrsMessage_dtor(MrsMessage *arg0, s32 arg1) {
-    void fn_80071974(MrsMessage *);
+    void MrsMessage_Release(MrsMessage *);
     M2C_UNK GnuTextParts_dtor(void *, s32);
     M2C_UNK GnuTextBuf_dtor(void *, s32);
     M2C_UNK IzFree(void *, s32);
@@ -277,7 +277,7 @@ void *MrsMessage_dtor(MrsMessage *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->f10 = (void *)MrsMessage_vtbl;
-        fn_80071974(arg0);
+        MrsMessage_Release(arg0);
         if ((&arg0->f364 != NULL) && (arg0->f364 != NULL)) {
             temp_r3 = arg0->f364;
             temp_r0 = temp_r3->f8 - 1;
@@ -304,9 +304,9 @@ void *MrsMessage_dtor(MrsMessage *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80071880(void *arg0);
-void fn_80071880(void *arg0) {
-    void fn_80071B18(MrsMessage *);
+void MrsMessage_Clear(void *arg0);
+void MrsMessage_Clear(void *arg0) {
+    void MrsMessage_ClearHandles(MrsMessage *);
     M2C_UNK IzFree(void *, s32);
     s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     u32 strlen(const char *);
@@ -351,21 +351,21 @@ void fn_80071880(void *arg0) {
     self->f384 = -1;
     self->f38C = zero;
     self->f388 = zero;
-    fn_80071B18(self);
+    MrsMessage_ClearHandles(self);
 }
 
-void fn_80071974(MrsMessage *arg0);
-void fn_80071974(MrsMessage *arg0) {
-    void fn_80071C24(MrsMessage *);
-    void *fn_800719DC(S800719DC *, s32);
+void MrsMessage_Release(MrsMessage *arg0);
+void MrsMessage_Release(MrsMessage *arg0) {
+    void MrsMessage_ReleaseHandles(MrsMessage *);
+    void *MrsMessageCell_dtor(S800719DC *, s32);
     M2C_UNK __destroy_new_array(s32, void *);
     M2C_UNK GnkMainHeapFree(s32, s32);
     s32 temp;
 
-    fn_80071C24(arg0);
+    MrsMessage_ReleaseHandles(arg0);
     temp = arg0->f368;
     if (temp != 0) {
-        __destroy_new_array(temp, fn_800719DC);
+        __destroy_new_array(temp, MrsMessageCell_dtor);
         arg0->f368 = 0;
     }
     temp = arg0->f37C;
@@ -375,8 +375,8 @@ void fn_80071974(MrsMessage *arg0) {
     }
 }
 
-void * fn_800719DC(S800719DC *arg0, s32 arg1);
-void *fn_800719DC(S800719DC *arg0, s32 arg1) {
+void * MrsMessageCell_dtor(S800719DC *arg0, s32 arg1);
+void *MrsMessageCell_dtor(S800719DC *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK IzFree(void *, s32);
     MrsUnit_Str *obj;
@@ -397,7 +397,7 @@ void *fn_800719DC(S800719DC *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80071A54(S_CellAt74134_80071708 *arg0) {
+void MrsMessage_ClearCells(S_CellAt74134_80071708 *arg0) {
     M2C_UNK IzFree(void *, s32);
     
     s32 zero;
@@ -426,8 +426,8 @@ void fn_80071A54(S_CellAt74134_80071708 *arg0) {
     }
 }
 
-void fn_80071B18(MrsMessage *arg0);
-void fn_80071B18(MrsMessage *arg0) {
+void MrsMessage_ClearHandles(MrsMessage *arg0);
+void MrsMessage_ClearHandles(MrsMessage *arg0) {
     arg0->f254 = 0;
     arg0->f258 = 0;
     arg0->f25C = 0;
@@ -495,16 +495,16 @@ void fn_80071B18(MrsMessage *arg0) {
     arg0->f354 = 0;
 }
 
-void fn_80071C24(MrsMessage *arg0);
+void MrsMessage_ReleaseHandles(MrsMessage *arg0);
 /* unit-local structs (m2 fork A) */
 typedef struct N_fn_80071C24_p {
     u8 p0[0x10];
     u8 f10[0x244];
     s32 f254;
 } N_fn_80071C24_p;
-void fn_80071C24(MrsMessage *arg0) {
+void MrsMessage_ReleaseHandles(MrsMessage *arg0) {
     void *ScrSystem_Get(void);
-    void fn_800A3CDC(void *, s32);
+    void ScrSystem_DeleteHandle(void *, s32);
     N_fn_80071C24_p *p;
     void *ctx;
     s32 i;
@@ -514,11 +514,11 @@ void fn_80071C24(MrsMessage *arg0) {
         p = (N_fn_80071C24_p *)arg0;
         for (i = 0; i < 0x10; i++) {
             if (p->f254 != 0) {
-                fn_800A3CDC(ctx, p->f254);
+                ScrSystem_DeleteHandle(ctx, p->f254);
             }
             p = (N_fn_80071C24_p *)p->f10;
         }
-        fn_80071B18(arg0);
+        MrsMessage_ClearHandles(arg0);
     }
 }
 
@@ -534,17 +534,17 @@ void MrsMessage_Phase3Pre(s32 arg0) {
 s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg2, s32 arg3) {
     u32 strlen(const char *);
     s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
-    void *fn_80073700(S80073700 *, s32);
-    void *fn_80073750(S80073750 *, s32);
-    void fn_80073830(S80073830 *);
+    void *MrsMessageSpan_ctor(S80073700 *, s32);
+    void *MrsMessageSpan_dtor(S80073750 *, s32);
+    void MrsMessageSpan_Distribute(S80073830 *);
     s32 MrsMessage_CheckBuffer(S800737CC *, s32);
-    void fn_800737B8(S80073700 *, f32, f32);
-    M2C_UNK fn_800179FC(void *, char *, ...);
-    s32 fn_800735C0(S_CellAt74134_80071708 *, void *);
+    void MrsMessageSpan_SetRange(S80073700 *, f32, f32);
+    M2C_UNK GnkTagErrorf(void *, char *, ...);
+    s32 MrsMessage_IsKinsokuChar(S_CellAt74134_80071708 *, void *);
     M2C_UNK IzStrIter_Copy(void *, void *);
-    s32 fn_80090750(void *, s32);
-    f32 fn_800909CC(void *);
-    s32 fn_8009094C(void *);
+    s32 MrsStrIterMatch(void *, s32);
+    f32 MrsStrIterReadFloat(void *);
+    s32 MrsStrIterReadInt(void *);
     void __construct_array(void *, void *, void *, s32, s32);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
     void *ScrSystem_Get(void);
@@ -552,8 +552,8 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
     s32 ScrSystem_FindHandle(void *, s32);
     Vfn_80071CB4_1 *ScrHandle_GetCurrentProcess(void *);
     void ScrProcess_WriteFlag(void *, u32, s32, void *);
-    void fn_800735AC(S800735AC *);
-    void fn_80007508();
+    void Variant_ctor(S800735AC *);
+    void Variant_dtor();
     extern char *gIzEmptyString;
     
     extern const char lbl_8056EFC4[6];
@@ -595,9 +595,9 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
     f32 k2, k1, fz, fw, fh; IzStrIter *itemT = (IzStrIter *)item; MrsMessage *obj = (MrsMessage *)arg0; S80073750 *listT = (S80073750 *)list;
 
     base = (char *)MrsMessage_CommandTable;
-    fn_80071A54(arg0);
-    fn_80071C24(obj);
-    fn_80071B18(obj);
+    MrsMessage_ClearCells(arg0);
+    MrsMessage_ReleaseHandles(obj);
+    MrsMessage_ClearHandles(obj);
     ReleaseString738BC(obj->f94);
     if (arg1 != NULL && *arg1 != 0) {
         len = strlen(arg1);
@@ -611,7 +611,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
     IzStrIter_Attach(&it, &obj->f94);
     col = 0;
     row = 0;
-    fn_80073700((S80073700 *)list, (arg0->f36C + 2) * arg0->f370);
+    MrsMessageSpan_ctor((S80073700 *)list, (arg0->f36C + 2) * arg0->f370);
     fz = 0.0f;
     text = (char *)it.unkC;
     k1 = 2.0f;
@@ -631,8 +631,8 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
             done = 1;
             break;
         case 1:
-            if (col > arg0->f36C || (col == arg0->f36C && fn_800735C0(arg0, it.unkC) == 0)) {
-                fn_800179FC(arg0, base + 0x228);
+            if (col > arg0->f36C || (col == arg0->f36C && MrsMessage_IsKinsokuChar(arg0, it.unkC) == 0)) {
+                GnkTagErrorf(arg0, base + 0x228);
                 msg = base + 0x23C;
                 ReleaseString738BC(*arg2);
                 if (msg != NULL && *msg != 0) {
@@ -643,7 +643,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                 } else {
                     *arg2 = NULL;
                 }
-                fn_80073750(listT, -1);
+                MrsMessageSpan_dtor(listT, -1);
                 IzStrIter_dtor(&it, 0);
                 return 0;
             }
@@ -676,10 +676,10 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                 vObj80439F84->f0 = IzSjisStrIter_vtbl;
                 }
                 IzStrIter_Copy(attr, &it);
-                if (fn_80090750(&it, (s32)&lbl_8056EFC4) != 0) {
-                    fw = k1 * fn_800909CC(&it);
-                    if (fn_80090750(&it, (s32)&lbl_8056EFCC) == 0) {
-                        fn_800179FC(arg0, base + 0x258);
+                if (MrsStrIterMatch(&it, (s32)&lbl_8056EFC4) != 0) {
+                    fw = k1 * MrsStrIterReadFloat(&it);
+                    if (MrsStrIterMatch(&it, (s32)&lbl_8056EFCC) == 0) {
+                        GnkTagErrorf(arg0, base + 0x258);
                         msg = base + 0x268;
                         ReleaseString738BC(*arg2);
                         if (msg != NULL && *msg != 0) {
@@ -691,13 +691,13 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                             *arg2 = NULL;
                         }
                         IzStrIter_dtor((Iter80073 *)attr, 0);
-                        fn_80073750(listT, -1);
+                        MrsMessageSpan_dtor(listT, -1);
                         IzStrIter_dtor(&it, 0);
                         return 0;
                     }
-                    fh = k1 * fn_800909CC(&it) + k2;
-                    if (fn_80090750(&it, (s32)&lbl_8056EFD0) == 0) {
-                        fn_800179FC(arg0, base + 0x258);
+                    fh = k1 * MrsStrIterReadFloat(&it) + k2;
+                    if (MrsStrIterMatch(&it, (s32)&lbl_8056EFD0) == 0) {
+                        GnkTagErrorf(arg0, base + 0x258);
                         msg = base + 0x268;
                         ReleaseString738BC(*arg2);
                         if (msg != NULL && *msg != 0) {
@@ -709,21 +709,21 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                             *arg2 = NULL;
                         }
                         IzStrIter_dtor((Iter80073 *)attr, 0);
-                        fn_80073750(listT, -1);
+                        MrsMessageSpan_dtor(listT, -1);
                         IzStrIter_dtor(&it, 0);
                         return 0;
                     }
                     if (arg3 != 0) {
-                        fn_80073830((S80073830 *)list);
-                        fn_800737B8((S80073700 *)list, fw, fh);
+                        MrsMessageSpan_Distribute((S80073830 *)list);
+                        MrsMessageSpan_SetRange((S80073700 *)list, fw, fh);
                         first = 0;
                     }
                     IzStrIter_dtor((Iter80073 *)attr, 0);
                     break;
                 }
-                if (fn_80090750(&it, (s32)&lbl_8056EFD4) != 0) {
+                if (MrsStrIterMatch(&it, (s32)&lbl_8056EFD4) != 0) {
                     if (arg0->f354 >= 0x10) {
-                        fn_800179FC(arg0, base + 0x280);
+                        GnkTagErrorf(arg0, base + 0x280);
                         msg = base + 0x294;
                         ReleaseString738BC(*arg2);
                         if (msg != NULL && *msg != 0) {
@@ -735,18 +735,18 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                             *arg2 = NULL;
                         }
                         IzStrIter_dtor((Iter80073 *)attr, 0);
-                        fn_80073750(listT, -1);
+                        MrsMessageSpan_dtor(listT, -1);
                         IzStrIter_dtor(&it, 0);
                         return 0;
                     }
                     name = NULL;
-                    __construct_array(table, (void *)fn_800735AC, (void *)fn_80007508, 0x14, 0x20);
+                    __construct_array(table, (void *)Variant_ctor, (void *)Variant_dtor, 0x14, 0x20);
                     IzStrIter_ctor((Iter80073 *)item);
                     itemT->f0 = IzSjisStrIter_vtbl;
                     IzStrIter_Copy(item, &it);
                     while (((s8)(itemT)->fC) != 0x28) {
                         if (itemT->f10 == 2) {
-                            fn_800179FC(arg0, base + 0x258);
+                            GnkTagErrorf(arg0, base + 0x258);
                             msg = base + 0x2B4;
                             ReleaseString738BC(*arg2);
                             if (msg != NULL && *msg != 0) {
@@ -758,10 +758,10 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                                 *arg2 = NULL;
                             }
                             IzStrIter_dtor((Iter80073 *)item, 0);
-                            __destroy_arr(table, (void *)fn_80007508, 0x14, 0x20);
+                            __destroy_arr(table, (void *)Variant_dtor, 0x14, 0x20);
                             ReleaseString738BC(name);
                             IzStrIter_dtor((Iter80073 *)attr, 0);
-                            fn_80073750(listT, -1);
+                            MrsMessageSpan_dtor(listT, -1);
                             IzStrIter_dtor(&it, 0);
                             return 0;
                         }
@@ -787,7 +787,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                         if (*text == 0x2C) {
                             IzStrIter_Next(&it, 1);
                         } else if (count > 0) {
-                            fn_800179FC(arg0, base + 0x258);
+                            GnkTagErrorf(arg0, base + 0x258);
                             msg = base + 0x2B4;
                             ReleaseString738BC(*arg2);
                             if (msg != NULL && *msg != 0) {
@@ -799,14 +799,14 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                                 *arg2 = NULL;
                             }
                             IzStrIter_dtor((Iter80073 *)item, 0);
-                            __destroy_arr(table, (void *)fn_80007508, 0x14, 0x20);
+                            __destroy_arr(table, (void *)Variant_dtor, 0x14, 0x20);
                             ReleaseString738BC(name);
                             IzStrIter_dtor((Iter80073 *)attr, 0);
-                            fn_80073750(listT, -1);
+                            MrsMessageSpan_dtor(listT, -1);
                             IzStrIter_dtor(&it, 0);
                             return 0;
                         }
-                        entry->f0 = fn_8009094C(&it);
+                        entry->f0 = MrsStrIterReadInt(&it);
                         entry->f10 = NULL;
                         ReleaseString738BC(entry->f4);
                         count++;
@@ -814,7 +814,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                         entry++;
                     } while (count < 0x20);
                     if (*text != 0x3E) {
-                        fn_800179FC(arg0, base + 0x258);
+                        GnkTagErrorf(arg0, base + 0x258);
                         msg = base + 0x2B4;
                         ReleaseString738BC(*arg2);
                         if (msg != NULL && *msg != 0) {
@@ -826,10 +826,10 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                             *arg2 = NULL;
                         }
                         IzStrIter_dtor((Iter80073 *)item, 0);
-                        __destroy_arr(table, (void *)fn_80007508, 0x14, 0x20);
+                        __destroy_arr(table, (void *)Variant_dtor, 0x14, 0x20);
                         ReleaseString738BC(name);
                         IzStrIter_dtor((Iter80073 *)attr, 0);
-                        fn_80073750(listT, -1);
+                        MrsMessageSpan_dtor(listT, -1);
                         IzStrIter_dtor(&it, 0);
                         return 0;
                     }
@@ -838,7 +838,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                     handle = ScrSystem_CreateHandle(ScrSystem_Get(), arg0->f24C, pos, 1, arg0->f250);
                     menu = (void *)ScrSystem_FindHandle(ScrSystem_Get(), handle);
                     if (menu == NULL) {
-                        fn_800179FC(arg0, base + 0x2CC);
+                        GnkTagErrorf(arg0, base + 0x2CC);
                         msg = base + 0x2E0;
                         ReleaseString738BC(*arg2);
                         if (msg != NULL && *msg != 0) {
@@ -850,10 +850,10 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                             *arg2 = NULL;
                         }
                         IzStrIter_dtor((Iter80073 *)item, 0);
-                        __destroy_arr(table, (void *)fn_80007508, 0x14, 0x20);
+                        __destroy_arr(table, (void *)Variant_dtor, 0x14, 0x20);
                         ReleaseString738BC(name);
                         IzStrIter_dtor((Iter80073 *)attr, 0);
-                        fn_80073750(listT, -1);
+                        MrsMessageSpan_dtor(listT, -1);
                         IzStrIter_dtor(&it, 0);
                         return 0;
                     }
@@ -871,14 +871,14 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                     arg0->f254[arg0->f354].state = 1;
                     arg0->f354 = arg0->f354 + 1;
                     IzStrIter_dtor((Iter80073 *)item, 0);
-                    __destroy_arr(table, (void *)fn_80007508, 0x14, 0x20);
+                    __destroy_arr(table, (void *)Variant_dtor, 0x14, 0x20);
                     ReleaseString738BC(name);
                     IzStrIter_dtor((Iter80073 *)attr, 0);
                     break;
                 }
-                if (fn_80090750(&it, (s32)&lbl_8056EFD8) != 0) {
+                if (MrsStrIterMatch(&it, (s32)&lbl_8056EFD8) != 0) {
                     if (arg0->f354 >= 0x10) {
-                        fn_800179FC(arg0, base + 0x280);
+                        GnkTagErrorf(arg0, base + 0x280);
                         msg = base + 0x294;
                         ReleaseString738BC(*arg2);
                         if (msg != NULL && *msg != 0) {
@@ -890,7 +890,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                             *arg2 = NULL;
                         }
                         IzStrIter_dtor((Iter80073 *)attr, 0);
-                        fn_80073750(listT, -1);
+                        MrsMessageSpan_dtor(listT, -1);
                         IzStrIter_dtor(&it, 0);
                         return 0;
                     }
@@ -902,7 +902,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                     IzStrIter_dtor((Iter80073 *)attr, 0);
                     break;
                 }
-                if (fn_80090750(&it, (s32)&lbl_8056EFDC) != 0) {
+                if (MrsStrIterMatch(&it, (s32)&lbl_8056EFDC) != 0) {
                     cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
                     cell->f8 |= 0x1000;
                     IzStrIter_dtor((Iter80073 *)attr, 0);
@@ -960,7 +960,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                 IzStrIter_Next(&it, 1);
                 break;
             }
-            if (fn_80090750(&it, (s32)&lbl_8056EFE8) != 0) {
+            if (MrsStrIterMatch(&it, (s32)&lbl_8056EFE8) != 0) {
                 if (row + 1 >= arg0->f370) {
                     msg = base + 0x23C;
                     ReleaseString738BC(*arg2);
@@ -972,7 +972,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                     } else {
                         *arg2 = NULL;
                     }
-                    fn_80073750(listT, -1);
+                    MrsMessageSpan_dtor(listT, -1);
                     IzStrIter_dtor(&it, 0);
                     return 0;
                 }
@@ -995,8 +995,8 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                 row++;
                 break;
             }
-            if (col > arg0->f36C || (col == arg0->f36C && fn_800735C0(arg0, it.unkC) == 0)) {
-                fn_800179FC(arg0, base + 0x228);
+            if (col > arg0->f36C || (col == arg0->f36C && MrsMessage_IsKinsokuChar(arg0, it.unkC) == 0)) {
+                GnkTagErrorf(arg0, base + 0x228);
                 msg = base + 0x23C;
                 ReleaseString738BC(*arg2);
                 if (msg != NULL && *msg != 0) {
@@ -1007,7 +1007,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                 } else {
                     *arg2 = NULL;
                 }
-                fn_80073750(listT, -1);
+                MrsMessageSpan_dtor(listT, -1);
                 IzStrIter_dtor(&it, 0);
                 return 0;
             }
@@ -1022,7 +1022,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                 } else {
                     *arg2 = NULL;
                 }
-                fn_80073750(listT, -1);
+                MrsMessageSpan_dtor(listT, -1);
                 IzStrIter_dtor(&it, 0);
                 return 0;
             }
@@ -1049,21 +1049,21 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
             break;
         }
     }
-    fn_80073830((S80073830 *)list);
-    fn_80073750(listT, -1);
+    MrsMessageSpan_Distribute((S80073830 *)list);
+    MrsMessageSpan_dtor(listT, -1);
     IzStrIter_dtor(&it, 0);
     return 1;
 }
 
-void fn_800735AC(S800735AC *arg0);
-void fn_800735AC(S800735AC *arg0) {
+void Variant_ctor(S800735AC *arg0);
+void Variant_ctor(S800735AC *arg0) {
     arg0->f4 = 0;
     arg0->f0 = 0;
     arg0->f10 = 0;
 }
 
-s32 fn_800735C0(S_CellAt74134_80071708 *arg0, void *arg1);
-s32 fn_800735C0(S_CellAt74134_80071708 *arg0, void *arg1) {
+s32 MrsMessage_IsKinsokuChar(S_CellAt74134_80071708 *arg0, void *arg1);
+s32 MrsMessage_IsKinsokuChar(S_CellAt74134_80071708 *arg0, void *arg1) {
     Iter80073 it;
 
     if (arg1 == NULL) {
@@ -1083,7 +1083,7 @@ s32 fn_800735C0(S_CellAt74134_80071708 *arg0, void *arg1) {
     return 0;
 }
 
-s32 fn_80073678(S_CellAt74134_80071708 *arg0) {
+s32 MrsMessage_CountRunningHandles(S_CellAt74134_80071708 *arg0) {
     void *ScrSystem_Get(void);
     s32 ScrSystem_FindHandle(void *, s32);
     T_fn_80073678_entry *entry;
@@ -1106,8 +1106,8 @@ s32 fn_80073678(S_CellAt74134_80071708 *arg0) {
     return count;
 }
 
-void * fn_80073700(S80073700 *arg0, s32 arg1);
-void *fn_80073700(S80073700 *arg0, s32 arg1) {
+void * MrsMessageSpan_ctor(S80073700 *arg0, s32 arg1);
+void *MrsMessageSpan_ctor(S80073700 *arg0, s32 arg1) {
     s32 GnkNewArray(s32);
 
     arg0->f4 = 0.0f;
@@ -1118,8 +1118,8 @@ void *fn_80073700(S80073700 *arg0, s32 arg1) {
     return arg0;
 }
 
-void * fn_80073750(S80073750 *arg0, s32 arg1);
-void *fn_80073750(S80073750 *arg0, s32 arg1) {
+void * MrsMessageSpan_dtor(S80073750 *arg0, s32 arg1);
+void *MrsMessageSpan_dtor(S80073750 *arg0, s32 arg1) {
     M2C_UNK GnkDeleteArray(s32);
     M2C_UNK GnkDelete(void *);
 
@@ -1135,8 +1135,8 @@ void *fn_80073750(S80073750 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800737B8(S80073700 *arg0, f32 farg0, f32 farg1);
-void fn_800737B8(S80073700 *arg0, f32 farg0, f32 farg1) {
+void MrsMessageSpan_SetRange(S80073700 *arg0, f32 farg0, f32 farg1);
+void MrsMessageSpan_SetRange(S80073700 *arg0, f32 farg0, f32 farg1) {
     arg0->f0 = farg0;
     arg0->f4 = farg1;
     arg0->f8 = 0;
@@ -1155,8 +1155,8 @@ s32 MrsMessage_CheckBuffer(S800737CC *arg0, s32 arg1) {
     return 1;
 }
 
-void fn_80073830(S80073830 *arg0);
-void fn_80073830(S80073830 *arg0) {
+void MrsMessageSpan_Distribute(S80073830 *arg0);
+void MrsMessageSpan_Distribute(S80073830 *arg0) {
     f32 step;
     s32 i;
 
@@ -1296,23 +1296,23 @@ void MrsMessage_start(void *arg0) {
 }
 
 void MrsMessage_stop(void *arg0) {
-    void fn_80071974();
-    void fn_80071880(void *);
+    void MrsMessage_Release();
+    void MrsMessage_Clear(void *);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_80071974();
-    fn_80071880(arg0);
+    MrsMessage_Release();
+    MrsMessage_Clear(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_80073FFC(s32 *);
+void MrsMessageCell_ctor(s32 *);
 
 void MrsMessage_init(S80073E44 *arg0) {
- void fn_80071974(MrsMessage *);
- void fn_80071880(void *);
+ void MrsMessage_Release(MrsMessage *);
+ void MrsMessage_Clear(void *);
  M2C_UNK IzFree(void *,s32);
  u32 strlen(const char *);
  s32 IzStringRep_Create(void *,const char *,s32,M2C_UNK);
@@ -1327,8 +1327,8 @@ void MrsMessage_init(S80073E44 *arg0) {
  s32 count,size,len,width,height;
  T80074134_obj *old;
  u32 a,b;
- fn_80071974((MrsMessage *)arg0);
- fn_80071880(arg0);
+ MrsMessage_Release((MrsMessage *)arg0);
+ MrsMessage_Clear(arg0);
  width=arg0->f38;
  name=arg0->f40;
  arg0->f36C=width*3;
@@ -1356,19 +1356,19 @@ void MrsMessage_init(S80073E44 *arg0) {
  width=arg0->f36C;
  if(width*height>0) {
  count=(width+2)*height;
- arg0->f368=__construct_new_array(GnkNewArray(count*12+16),fn_80073FFC,fn_800719DC,12,count);
+ arg0->f368=__construct_new_array(GnkNewArray(count*12+16),MrsMessageCell_ctor,MrsMessageCell_dtor,12,count);
  }
  zero=0;
  MrsUnit_SetResult(arg0,&zero);
 }
 #pragma global_optimizer reset
 
-void fn_80073FFC(s32 *arg0) {
+void MrsMessageCell_ctor(s32 *arg0) {
     *arg0 = 0;
 }
 
 void MrsMessage_set(S_CellAt74134_80071708 *arg0) {
-    M2C_UNK fn_800179FC(void *, char *, ...);
+    M2C_UNK GnkTagErrorf(void *, char *, ...);
     s32 MrsMessage_Parse(S_CellAt74134_80071708 *, char *, MrsUnit_Str **, s32);
     void MrsUnit_SetResult(void *, s32 *);
     void GnuTextBuf_SetText(void *, s32, s32);
@@ -1388,7 +1388,7 @@ void MrsMessage_set(S_CellAt74134_80071708 *arg0) {
         count = 1;
     }
     if (arg0->f368 == 0) {
-        fn_800179FC(arg0, (void *)lbl_803E82E8);
+        GnkTagErrorf(arg0, (void *)lbl_803E82E8);
         spC = -1;
         MrsUnit_SetResult(arg0, &spC);
         return;
@@ -1451,7 +1451,7 @@ void MrsMessage_play(S_CellAt74134_80071708 *arg0) {
     case 1:
         if(!(arg0->f4&0x1000)){
             active=0;
-            skip=fn_800914AC()!=0;
+            skip=MrsIsSkip()!=0;
             if(skip) {
                 ScrReadFlag(value,2,4);active=1;
                 if(value[4]==0)v=value[0];
@@ -1475,7 +1475,7 @@ void MrsMessage_play(S_CellAt74134_80071708 *arg0) {
                     col=arg0->f35C;
                     if(!data || col>(width=arg0->f36C+2) || row>arg0->f370)cell=0;
                     else cell=data+(col+row*width);
-                    cell->f4=arg0->f374+fn_80091774();
+                    cell->f4=arg0->f374+MrsGetMesCharWait();
                 }
             }
         }
@@ -1495,7 +1495,7 @@ void MrsMessage_play(S_CellAt74134_80071708 *arg0) {
                     else {obj->f4|=0x1000;entry->state=2;}
                     arg0->f358++;
                 } else if(entry->state==4){
-                    if(fn_80073678(arg0)>0)return;
+                    if(MrsMessage_CountRunningHandles(arg0)>0)return;
                     arg0->f358++;
                 }
             }
@@ -1507,15 +1507,15 @@ void MrsMessage_play(S_CellAt74134_80071708 *arg0) {
             else if(flags&0x4000){done=1;break;}
             else arg0->f35C++;
             if((GetCell74134(arg0)->f8&0x2000)||(arg0->f4&0x1000)){
-                arg0->f378+=fn_80091774();
+                arg0->f378+=MrsGetMesCharWait();
                 GetCell74134(arg0)->f4=arg0->f378;
             }
         }
-        arg0->f374+=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
+        arg0->f374+=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
         if(!done)return;
     case 2:
         arg0->f58=2;
-        if(fn_80073678(arg0)>0)return;
+        if(MrsMessage_CountRunningHandles(arg0)>0)return;
         flags=arg0->f4;
         arg0->f4=flags&~0x6000;
         arg0->f38C=0;

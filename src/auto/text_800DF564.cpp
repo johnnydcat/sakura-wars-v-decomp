@@ -1,23 +1,23 @@
 /* Functions from 0x800DF564 to 0x800DF8CC, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cls/GnkTask.h"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* SysBlackout: vtable SysBlackout_vtbl (auto/text_800DF564.c); ctor/dtor SysBlackout_ctor, SysBlackout_dtor; alloc size 0x50; base Obj803DFE00 */
+/* SysBlackout: vtable SysBlackout_vtbl (auto/text_800DF564.c); ctor/dtor SysBlackout_ctor, SysBlackout_dtor; alloc size 0x50; base GnkTask */
 #define Obj803EDB08_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
     s32 f38; \
-    struct T800DF6A4_e * f3C; \
+    struct T_SysBlackout_Phase2Pre_e * f3C; \
     s32 f40; \
     s32 f44; \
     s32 f48; \
-    struct Obj803DFCB0 *f4C;
+    struct GnkPadClient *f4C;
 typedef struct SysBlackout { Obj803EDB08_MEMBERS } SysBlackout;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803DFCB0 Obj803DFCB0;
+typedef struct GnkPadClient GnkPadClient;
 #include "cls/IzPadClient.h"
 extern const char lbl_803BA678[];
 
@@ -61,29 +61,29 @@ void IzFile_Open(void *);
 void IzFile_Read(void *, s32, s32, s32);
 s32 IzFile_GetSize(void *);
 
-s32 fn_8001941C(s32);
+s32 GnkHbmDisable(s32);
 
 void *SysBlackout_ctor(SysBlackout *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     void *GnkNew(s32);
     void *GnkPadClient_ctor(void *, s32);
 
-    Obj803DFCB0 *temp_r3;
-    Obj803DFCB0 *var_r6;
-    Obj803DFCB0 *zero;
+    GnkPadClient *temp_r3;
+    GnkPadClient *var_r6;
+    GnkPadClient *zero;
     struct { u32 hi : 1; u32 rest : 31; } flags;
 
     GnkTask_ctor2(arg0, arg1);
     arg0->f10 = ((M2C_UNK *)SysBlackout_vtbl);
     arg0->f34 = 0;
     arg0->f38 = 0;
-    temp_r3 = (Obj803DFCB0 *)(GnkNew(0x218));
+    temp_r3 = (GnkPadClient *)(GnkNew(0x218));
     var_r6 = temp_r3;
     if (temp_r3 != NULL) {
-        var_r6 = (Obj803DFCB0 *)(GnkPadClient_ctor(temp_r3, 0));
+        var_r6 = (GnkPadClient *)(GnkPadClient_ctor(temp_r3, 0));
     }
     zero = 0;
-    arg0->f3C = (T800DF6A4_e *)var_r6;
+    arg0->f3C = (T_SysBlackout_Phase2Pre_e *)var_r6;
     arg0->f40 = 1;
     arg0->f44 = arg2;
     arg0->f48 = arg3;
@@ -116,15 +116,15 @@ void *SysBlackout_dtor(SysBlackout *arg0, s32 arg1) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct T800DF6A4_e {
+typedef struct T_SysBlackout_Phase2Pre_e {
     u8 p0[0x54];
     s32 f54;
-} T800DF6A4_e;
+} T_SysBlackout_Phase2Pre_e;
 void SysBlackout_Phase2Pre(SysBlackout *arg0) {
- M2C_UNK GnkMsPlayMovie(s32,s32,s32); M2C_UNK fn_8001941C(M2C_UNK);
+ M2C_UNK GnkMsPlayMovie(s32,s32,s32); M2C_UNK GnkHbmDisable(M2C_UNK);
  void *GnkTask_New(s32); void *SysDiamantePlayer_ctor(void *,void *,s32,const char *,const char *,s32);
- s32 fn_80011D9C(void); M2C_UNK fn_80011D88(s32); s32 SysDiamantePlayer_CreatePlayer(s32,s32);
- M2C_UNK fn_80011DC0(s32,f32); s32 fn_80011DA4(void); M2C_UNK SysDiamantePlayer_DeletePlayer(s32,s32); M2C_UNK GnkMsStopMovie(void);
+ s32 GnkMsIsMovieEnd(void); M2C_UNK GnkMsPauseMovie(s32); s32 SysDiamantePlayer_CreatePlayer(s32,s32);
+ M2C_UNK GnkMsSetMovieVolume(s32,f32); s32 GnkMsIsMoviePlaying(void); M2C_UNK SysDiamantePlayer_DeletePlayer(s32,s32); M2C_UNK GnkMsStopMovie(void);
  
  void *p; u32 inputFlags; u32 inputMask; u32 flags; u32 startFlags;
  switch(arg0->f34) {
@@ -138,21 +138,21 @@ void SysBlackout_Phase2Pre(SysBlackout *arg0) {
  if(++arg0->f38<10) break;
  if(arg0->f40) GnkMsPlayMovie(arg0->f44,1,0);
  else GnkMsPlayMovie(arg0->f48,1,0);
- fn_8001941C(1);
+ GnkHbmDisable(1);
  if(!((void *)arg0->f4C)) {
  p=GnkTask_New(0x80); if(p) p=SysDiamantePlayer_ctor(p,arg0,0,lbl_803BA678,lbl_803BA678+13,3);
- arg0->f4C= (Obj803DFCB0 *)(s32)(p);
+ arg0->f4C= (GnkPadClient *)(s32)(p);
  }
  arg0->f34=2; arg0->f38=0;
  case 2:
  if(!(arg0->f4C->f4&0x20000000)) break;
- if(!fn_80011D9C()) break;
+ if(!GnkMsIsMovieEnd()) break;
  flags=arg0->f4;
  arg0->f34=3;
  arg0->f4=flags|0x20000000;
  case 3:
  if(!(arg0->f4&0x10000000)) break;
- fn_80011D88(0);
+ GnkMsPauseMovie(0);
  if(arg0->f40) arg0->f40=0; else arg0->f40=1;
  arg0->f34=4;
  case 4:
@@ -161,10 +161,10 @@ void SysBlackout_Phase2Pre(SysBlackout *arg0) {
  inputMask=0x41000;
  if(!(inputFlags&inputMask)) goto normal;
  cancel: {
- SysDiamantePlayer_CreatePlayer((s32)arg0->f4C,0); fn_80011DC0(-960,1.5f);
+ SysDiamantePlayer_CreatePlayer((s32)arg0->f4C,0); GnkMsSetMovieVolume(-960,1.5f);
  arg0->f38=12; arg0->f34=5;
  } break;
- normal: if(fn_80011DA4()) arg0->f34=6;
+ normal: if(GnkMsIsMoviePlaying()) arg0->f34=6;
  break;
  case 5:
  if(--arg0->f38>0) break;

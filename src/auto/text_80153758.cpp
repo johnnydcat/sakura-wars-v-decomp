@@ -1,7 +1,7 @@
 /* Functions from 0x80153768 to 0x801550FC, a part of text_80153758.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameGlobals.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -22,7 +22,7 @@ void GnkDeleteArray(void *);
 
 M2C_UNK GnkPrintf(const char *, ...);
 M2C_UNK SlgArmsBase_Phase3Pre(void);
-M2C_UNK fn_80164E5C(s32);
+M2C_UNK SlgArmsSprite_Draw(s32);
 struct TagObj : ObjBase {
     virtual void slot0();
     virtual void slot1();
@@ -88,7 +88,7 @@ void *SlgArmsInfoActionOrder_ctor(V_fn_801539C8_arg0 *arg0, s32 arg1, s32 arg2, 
 }
 #pragma push
 M2C_UNK SlgArmsInfoActionOrder_dtor(V_fn_801539C8_arg0 *arg0, s32 arg1) {
-    void fn_80154FC4(V_fn_801539C8_arg0 *);
+    void SlgArmsInfoActionOrder_releaseIcons(V_fn_801539C8_arg0 *);
     M2C_UNK SlgArmsBase_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
     extern void *SlgArmsInfoActionOrder_vtbl[];
@@ -96,7 +96,7 @@ M2C_UNK SlgArmsInfoActionOrder_dtor(V_fn_801539C8_arg0 *arg0, s32 arg1) {
     if (arg0 != 0) {
         arg0->f10 = SlgArmsInfoActionOrder_vtbl;
         arg0->f34 = &SlgArmsInfoActionOrder_vtbl[14];
-        fn_80154FC4(arg0);
+        SlgArmsInfoActionOrder_releaseIcons(arg0);
         GnkPrintf("[SLG][SlgArmsInfoActionOrder] Released.");
         SlgArmsBase_dtor((void *) arg0, 0);
         if (arg1 > 0) {
@@ -115,16 +115,16 @@ void SlgArmsInfoActionOrder_Phase2Pre(V_fn_801539C8_arg0 *arg0) {
         f32 x;
         f32 y;
     } Motion801539C8;
-    s32 fn_801661D0(s32);
-    s32 fn_8014BFF0(void *);
+    s32 ArmsSysIsResourcePreLoadReady(s32);
+    s32 SlgArmsBase_CountDown(void *);
     void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *, s32);
-    void fn_80155084(V_fn_801539C8_arg0 *);
-    void fn_80154E14(V_fn_801539C8_arg0 *);
-    M2C_UNK fn_80164F2C(void *, void *, void *);
+    void SlgArmsInfoActionOrder_detachCursor(V_fn_801539C8_arg0 *);
+    void SlgArmsInfoActionOrder_slideOut(V_fn_801539C8_arg0 *);
+    M2C_UNK SlgArmsSprite_AttachSpriteToBone(void *, void *, void *);
     f32 HySystem_GetScreenWidth(void);
     f32 IzUtoF(s32);
     M2C_UNK IzMemCopy(void *, void *, s32);
-    void *fn_800B8BF4(void *, s32);
+    void *GnuSpriteParts_GetNode(void *, s32);
     s32 __cvt_fp2unsigned(f32);
     extern const f32 lbl_80572F98; extern const f32 lbl_80572F9C; extern const f32 lbl_80572FA0; extern const f32 lbl_80572FA4; extern const f32 lbl_80572FA8; extern const f32 lbl_80572FAC;
     extern const f32 lbl_80572FB0; extern const f32 lbl_80572FB4; extern const f32 lbl_80572FB8; extern const f32 lbl_80572FBC; extern const f32 lbl_80572FC0; extern const f32 lbl_80572FC4;
@@ -148,7 +148,7 @@ void SlgArmsInfoActionOrder_Phase2Pre(V_fn_801539C8_arg0 *arg0) {
     }
     switch (flag = 0, arg0->f4C) {
     case 0:
-        if (!fn_801661D0(0)) break;
+        if (!ArmsSysIsResourcePreLoadReady(0)) break;
         SlgArmsInfoActionOrder_SetupOrder(arg0, (s32)arg0->f19C);
         arg0->f4C = 1;
         arg0->f54 = lbl_80572F9C;
@@ -160,8 +160,8 @@ void SlgArmsInfoActionOrder_Phase2Pre(V_fn_801539C8_arg0 *arg0) {
     case 1:
     case 3:
         flag |= 1;
-        if (!fn_8014BFF0(arg0)) break;
-        fn_80155084(arg0);
+        if (!SlgArmsBase_CountDown(arg0)) break;
+        SlgArmsInfoActionOrder_detachCursor(arg0);
         if (arg0->f4C == 3) {
             obj = arg0->f60[4];
             obj->f9C = lbl_80572FA0;
@@ -175,8 +175,8 @@ void SlgArmsInfoActionOrder_Phase2Pre(V_fn_801539C8_arg0 *arg0) {
     case 4:
     case 5:
         flag |= 1;
-        if (!fn_8014BFF0(arg0)) break;
-        fn_80155084(arg0);
+        if (!SlgArmsBase_CountDown(arg0)) break;
+        SlgArmsInfoActionOrder_detachCursor(arg0);
         idx = ((s32)arg0->f1A0 - 1) * 6 + 5;
         first = (TagObj *)arg0->f60[5];
         last = (TagObj *)arg0->f60[idx];
@@ -184,7 +184,7 @@ void SlgArmsInfoActionOrder_Phase2Pre(V_fn_801539C8_arg0 *arg0) {
             tagA = 0x534C5443;
             key = __lwbrx(&tagA, 0);
             res = last->find(key);
-            fn_80164F2C(last, arg0->f60[4], res);
+            SlgArmsSprite_AttachSpriteToBone(last, arg0->f60[4], res);
             y = HySystem_GetScreenWidth();
             y = (y * lbl_80572FA8 - lbl_80572FAC) - lbl_80572FB0 - lbl_80572FB4 * arg0->f33C;
             x = -(lbl_80572FB4 * IzUtoF((s32)arg0->f1A0) + lbl_80572FB8);
@@ -198,7 +198,7 @@ void SlgArmsInfoActionOrder_Phase2Pre(V_fn_801539C8_arg0 *arg0) {
             tagB = 0x534C5443;
             key = __lwbrx(&tagB, 0);
             res = first->find(key);
-            fn_80164F2C(first, arg0->f60[4], res);
+            SlgArmsSprite_AttachSpriteToBone(first, arg0->f60[4], res);
             y = HySystem_GetScreenWidth();
             y = (y * lbl_80572FA8 - lbl_80572FAC) - lbl_80572FB0;
             x = HySystem_GetScreenWidth();
@@ -214,19 +214,19 @@ void SlgArmsInfoActionOrder_Phase2Pre(V_fn_801539C8_arg0 *arg0) {
         arg0->f54 = lbl_80572FC0;
         break;
     case 6:
-        if (arg0->f4 & 0x10000000) fn_80154E14(arg0);
+        if (arg0->f4 & 0x10000000) SlgArmsInfoActionOrder_slideOut(arg0);
         arg0->f4C = 7;
         arg0->f54 = lbl_80572FC4;
         break;
     case 7:
-        if (fn_8014BFF0(arg0)) arg0->f4C = 8;
+        if (SlgArmsBase_CountDown(arg0)) arg0->f4C = 8;
         break;
     }
     if ((flag & 1) && arg0->f60 &&
         arg0->f60[arg0->f340] &&
         arg0->f334 &&
         arg0->f334[arg0->f344]) {
-        obj = (SlgArmsSprite *)fn_800B8BF4(arg0->f60[arg0->f340], 3);
+        obj = (SlgArmsSprite *)GnuSpriteParts_GetNode(arg0->f60[arg0->f340], 3);
         v = __cvt_fp2unsigned(lbl_80572FCC * (IzUtoF(obj->f90 >> 24) / lbl_80572FD0) + lbl_80572FC8);
         arg0->f334_o[arg0->f344]->f74 =
             0xFF000000 | ((u8)v << 16) | ((u8)v << 8) | (u8)v;
@@ -248,7 +248,7 @@ void SlgArmsInfoActionOrder_Phase3Pre(V_fn_801539C8_arg0 *arg0) {
     SlgArmsBase_Phase3Pre();
     for (i = 0, off = 0; i < arg0->f1A0; off += 4, i++) {
         if (arg0->f334[i] != 0) {
-            fn_80164E5C(arg0->f334[i]);
+            SlgArmsSprite_Draw(arg0->f334[i]);
         }
     }
 }
@@ -261,10 +261,10 @@ SlgArmsBase_Phase3Post();
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void SlgArmsInfoActionOrder_CharChange(V_fn_801539C8_arg0 *arg0,s32 arg1){
-void fn_80154E14(V_fn_801539C8_arg0 *);void fn_80155084(V_fn_801539C8_arg0 *);
-void fn_80165394(void*,s32,s32,s32,f32,f32);
-void fn_801654C8(void*,s32,s32,f32,f32,f32);
-void fn_80165530(void*,s32*,s32);
+void SlgArmsInfoActionOrder_slideOut(V_fn_801539C8_arg0 *);void SlgArmsInfoActionOrder_detachCursor(V_fn_801539C8_arg0 *);
+void SlgArmsSprite_SetAction(void*,s32,s32,s32,f32,f32);
+void SlgArmsSprite_SetActionDelayed(void*,s32,s32,f32,f32,f32);
+void SlgArmsSprite_SetActionList(void*,s32*,s32);
 f32 HySystem_GetScreenWidth(void);f32 IzUtoF(s32);M2C_UNK IzMemCopy(void*,void*,s32);
 extern s32 lbl_8056F4E0;
 extern s32 lbl_8056F4E4;
@@ -276,7 +276,7 @@ if(arg1>0){next=current+1;if(arg0->f1A0<=next)next=0;}
 else if(arg1<0){if(current)next=current-1;else next=arg0->f1A0-1;}
 if(current==next)return;
 if(current>next){commands[0]=10;commands[1]=8;}else{commands[0]=9;commands[1]=8;}
-fn_80165530(arg0->f60[4],commands,2);
+SlgArmsSprite_SetActionList(arg0->f60[4],commands,2);
 (arg0->f60[4])->f124=lbl_80572FD4;
 obj=arg0->f334_o[arg0->f338];
 if(obj)obj->f74=lbl_8056F4E0;
@@ -284,10 +284,10 @@ obj=arg0->f334_o[next];if(obj)obj->f74=lbl_8056F4E4;
 GnkPrintf("[SLG][SlgArmsInfoActionOrder] CharChange() old = %d, new = %d",arg0->f338,next);
 old=arg0->f338;
 if(old==0 && next==arg0->f1A0-1){
-fn_801654C8(arg0->f60[old*6+5],2,0,lbl_80572FC0,lbl_80572F98,lbl_80572F98);
-fn_80154E14(arg0);arg0->f4C=4;arg0->f54=lbl_80572FC0;
+SlgArmsSprite_SetActionDelayed(arg0->f60[old*6+5],2,0,lbl_80572FC0,lbl_80572F98,lbl_80572F98);
+SlgArmsInfoActionOrder_slideOut(arg0);arg0->f4C=4;arg0->f54=lbl_80572FC0;
 }else if(old==arg0->f1A0-1 && next==0){
-fn_801654C8(arg0->f60[old*6+5],2,0,lbl_80572FC0,lbl_80572F98,lbl_80572F98);
+SlgArmsSprite_SetActionDelayed(arg0->f60[old*6+5],2,0,lbl_80572FC0,lbl_80572F98,lbl_80572F98);
 t=IzUtoF(arg0->f1A0);
 obj=arg0->f60[0];
 x=obj->f9C;position=-(lbl_80572FB4*t+lbl_80572FB8);
@@ -300,8 +300,8 @@ second.a=lbl_80572F98;second.type=1;second.x=x;second.y=t;second.b=lbl_80572FBC;
 IzMemCopy(&obj->f16C,&second,0x18);
 arg0->f4C=5;arg0->f54=lbl_80572FC0;
 }else{
-fn_80165394(arg0->f60[old*6+5],2,0,-1,lbl_80572F98,lbl_80572F98);
-fn_80155084(arg0);
+SlgArmsSprite_SetAction(arg0->f60[old*6+5],2,0,-1,lbl_80572F98,lbl_80572F98);
+SlgArmsInfoActionOrder_detachCursor(arg0);
 obj=arg0->f60[4];
 obj->f9C=lbl_80572FA0;flags=obj->fF0;obj->fA0=lbl_80572FA4;obj->fF0=flags|0x80000000;
 t=HySystem_GetScreenWidth();position=(t*lbl_80572FA8-lbl_80572FAC)-lbl_80572FB0;
@@ -311,7 +311,7 @@ third.a=lbl_80572F98;third.type=1;third.x=x3;third.y=y;third.b=lbl_80572FBC;thir
 IzMemCopy(&obj->f16C,&third,0x18);
 arg0->f4C=3;arg0->f54=lbl_80572FC0;
 }
-fn_80165394(arg0->f60[next*6+5],1,0,-1,lbl_80572F98,lbl_80572F98);
+SlgArmsSprite_SetAction(arg0->f60[next*6+5],1,0,-1,lbl_80572F98,lbl_80572F98);
 arg0->f338=next;arg0->f33C=IzUtoF(next);
 }
 #pragma global_optimizer reset
@@ -327,18 +327,18 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
         f32 y;
     } Motion801541F8;
     s32 fn_801BEBE8(void *);
-    void fn_80154FC4(V_fn_801539C8_arg0 *);
-    void fn_80154EF4(V_fn_801539C8_arg0 *);
-    M2C_UNK fn_8014BEA0(void *);
+    void SlgArmsInfoActionOrder_releaseIcons(V_fn_801539C8_arg0 *);
+    void SlgArmsInfoActionOrder_setupPriority(V_fn_801539C8_arg0 *);
+    M2C_UNK SlgArmsBase_ClearSprCoordinates(void *);
     M2C_UNK SlgArmsBase_CreateSpr(void *, s32, void *, s32);
-    void *fn_80166244(s32);
+    void *ArmsSysGetResourcePreLoad(s32);
     void *GnkNewArray(s32);
     SlgArmsSprite *SlgArmsSmallNCCreateInst(void *, s32);
     f32 IzUtoF(s32);
     f32 HySystem_GetScreenWidth(void);
     M2C_UNK IzMemCopy(void *, void *, s32);
-    M2C_UNK fn_80164F2C(void *, void *, void *);
-    void fn_80165394(void *, s32, s32, s32, f32, f32);
+    M2C_UNK SlgArmsSprite_AttachSpriteToBone(void *, void *, void *);
+    void SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
     M2C_UNK GnuSpriteParts_SetAction(void *, s32);
     M2C_UNK fn_80165600(void *, s32, f32);
     extern T_lbl_8056FFBC *gSlgWork;
@@ -370,7 +370,7 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
     arg.p = (SlgArmsSprite *)arg1;
     player.p = (SlgArmsSprite *)gSlgWork->f68;
     level.value = fn_801BEBE8(player.p);
-    fn_80154FC4(arg0);
+    SlgArmsInfoActionOrder_releaseIcons(arg0);
     for (n = 0; n < 100; n++) {
         o->list[n] = (SlgArmsSprite *)1; /* dead store: the remainder's zero is created after the index (target order) */
         o->list[n] = 0;
@@ -388,9 +388,9 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
         if (i != o->f344) { o->list[i] = o->f198_o[j]; ++j; }
         else o->list[i] = player.p;
     }
-    SlgArmsBase_CreateSpr(arg0, o->f1A0 * 6 + 5, fn_80166244(0), 2);
-    fn_80154EF4(arg0);
-    fn_8014BEA0(arg0);
+    SlgArmsBase_CreateSpr(arg0, o->f1A0 * 6 + 5, ArmsSysGetResourcePreLoad(0), 2);
+    SlgArmsInfoActionOrder_setupPriority(arg0);
+    SlgArmsBase_ClearSprCoordinates(arg0);
     GnkPrintf("[SLG][SlgArmsInfoActionOrder] m_uUnitNum = %d, m_uTurnOrderNext = %d", o->f1A0, o->f344);
     sel = o->f344 * 6 + 5;
     o->f334_o = (SlgArmsSprite **)GnkNewArray(o->f1A0 * 4);
@@ -426,17 +426,17 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
  for (i = 0; i < o->f64; i++) {
         switch (i) {
         case 0:
-            fn_80165394(o->f60[i], 0, 0, -1, lbl_80572F98, lbl_80572F98);
+            SlgArmsSprite_SetAction(o->f60[i], 0, 0, -1, lbl_80572F98, lbl_80572F98);
             break;
         case 1:
-            fn_80165394(o->f60[i], 3, 0, -1, lbl_80572F98, lbl_80572F98);
+            SlgArmsSprite_SetAction(o->f60[i], 3, 0, -1, lbl_80572F98, lbl_80572F98);
             break;
         case 2:
         case 3:
-            fn_80165394(o->f60[i], 7, 0, -1, lbl_80572F98, lbl_80572F98);
+            SlgArmsSprite_SetAction(o->f60[i], 7, 0, -1, lbl_80572F98, lbl_80572F98);
             break;
         case 4:
-            fn_80165394(o->f60[i], 8, 0, -1, lbl_80572F98, lbl_80572F98);
+            SlgArmsSprite_SetAction(o->f60[i], 8, 0, -1, lbl_80572F98, lbl_80572F98);
             o->f60[i]->f128 |= 0x4000;
             break;
         default:
@@ -447,17 +447,17 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
                     fn_80165600(obj, 2, obj->f124);
                     obj->f13C = (obj->f13C | 1) & ~2;
                 } else {
-                    fn_80165394(o->f60[i], 1, 0, -1, lbl_80572F98, lbl_80572F98);
+                    SlgArmsSprite_SetAction(o->f60[i], 1, 0, -1, lbl_80572F98, lbl_80572F98);
                 }
                 if (grp != o->f344) {
                     n++;
                     d = (u32)n % 10;
-                    fn_80165394(o->f60[i + 1], (u32)(n - d) / 10 + 0xC, 0, -1, lbl_80572F98, lbl_80572F98);
-                    fn_80165394(o->f60[i + 2], d + 0xC, 0, -1, lbl_80572F98, lbl_80572F98);
-                    fn_80165394(o->f60[i + 3], 0x16, 0, -1, lbl_80572F98, lbl_80572F98);
+                    SlgArmsSprite_SetAction(o->f60[i + 1], (u32)(n - d) / 10 + 0xC, 0, -1, lbl_80572F98, lbl_80572F98);
+                    SlgArmsSprite_SetAction(o->f60[i + 2], d + 0xC, 0, -1, lbl_80572F98, lbl_80572F98);
+                    SlgArmsSprite_SetAction(o->f60[i + 3], 0x16, 0, -1, lbl_80572F98, lbl_80572F98);
                     d = o->f194 % 10;
-                    fn_80165394(o->f60[i + 4], (o->f194 - d) / 10 + 0xC, 0, -1, lbl_80572F98, lbl_80572F98);
-                    fn_80165394(o->f60[i + 5], d + 0xC, 0, -1, lbl_80572F98, lbl_80572F98);
+                    SlgArmsSprite_SetAction(o->f60[i + 4], (o->f194 - d) / 10 + 0xC, 0, -1, lbl_80572F98, lbl_80572F98);
+                    SlgArmsSprite_SetAction(o->f60[i + 5], d + 0xC, 0, -1, lbl_80572F98, lbl_80572F98);
                     if (i == 5) {
                         o->f60[i + 1]->f74 = lbl_8056F4EC;
                         o->f60[i + 2]->f74 = lbl_8056F4F0;
@@ -467,7 +467,7 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
                     }
                 } else {
                     o->f340 = i + 1;
-                    fn_80165394(o->f60[i + 1], 0xB, 0, -1, lbl_80572F98, lbl_80572F98);
+                    SlgArmsSprite_SetAction(o->f60[i + 1], 0xB, 0, -1, lbl_80572F98, lbl_80572F98);
                     o->f60[i + 1]->f128 |= 0x4000;
                     if (o->f60[i + 2]) { delete (Obj803DFE00V *)o->f60[i + 2]; o->f60[i + 2] = 0; }
                     if (o->f60[i + 3]) { delete (Obj803DFE00V *)o->f60[i + 3]; o->f60[i + 3] = 0; }
@@ -496,14 +496,14 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
             j = d * 4;
             obj = (SlgArmsSprite *)(*(void **)((u8 *)arrays.p + j));
             res = ((TagObj *)obj)->find(key);
-            fn_80164F2C(*(void **)((u8 *)arrays.p + j), arrays.p[idx], res);
+            SlgArmsSprite_AttachSpriteToBone(*(void **)((u8 *)arrays.p + j), arrays.p[idx], res);
             break;
         case 2:
             tag2 = 0x534C5443;
             key = __lwbrx(&tag2, 0);
             obj = (SlgArmsSprite *)arrays.p[5];
             res = ((TagObj *)obj)->find(key);
-            fn_80164F2C(arrays.p[5], arrays.p[idx], res);
+            SlgArmsSprite_AttachSpriteToBone(arrays.p[5], arrays.p[idx], res);
             obj = (SlgArmsSprite *)o->f60[idx];
             obj->f1E8 = fD;
             obj->f1EC = fB;
@@ -513,7 +513,7 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
             key = __lwbrx(&tag3, 0);
             obj = (SlgArmsSprite *)(arrays.p[(s32)(o->f338 * 6) + 5]);
             res = ((TagObj *)obj)->find(key);
-            fn_80164F2C(arrays.p[(s32)(o->f338 * 6) + 5], arrays.p[idx], res);
+            SlgArmsSprite_AttachSpriteToBone(arrays.p[(s32)(o->f338 * 6) + 5], arrays.p[idx], res);
             obj = (SlgArmsSprite *)o->f60[idx];
             obj->f1E8 = fC;
             obj->f1EC = fB;
@@ -523,7 +523,7 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
             key = __lwbrx(&tag4, 0);
             obj = (SlgArmsSprite *)((*(SlgArmsSprite ** const *)&o->f60)[sel]);
             res = ((TagObj *)obj)->find(key);
-            fn_80164F2C(obj, o->f60[idx], res);
+            SlgArmsSprite_AttachSpriteToBone(obj, o->f60[idx], res);
             obj = (SlgArmsSprite *)o->f60[idx];
             obj->f1E8 = fA;
             obj->f1EC = fB;
@@ -535,21 +535,21 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
                 key = __lwbrx(&tag5, 0);
                 obj = (SlgArmsSprite *)arrays.p[0];
                 res = ((TagObj *)obj)->find(key);
-                fn_80164F2C(arrays.p[0], arrays.p[idx], res);
+                SlgArmsSprite_AttachSpriteToBone(arrays.p[0], arrays.p[idx], res);
             } else {
                 tag6 = 0x534C5442;
                 key = __lwbrx(&tag6, 0);
                 j = (idx - 6) * 4;
                 obj = (SlgArmsSprite *)(*(void **)((u8 *)arrays.p + j));
                 res = ((TagObj *)obj)->find(key);
-                fn_80164F2C(*(void **)((u8 *)arrays.p + j), arrays.p[idx], res);
+                SlgArmsSprite_AttachSpriteToBone(*(void **)((u8 *)arrays.p + j), arrays.p[idx], res);
             }
             if (o->f334_o[k]) {
                 tag7 = 0x534C5443;
                 key = __lwbrx(&tag7, 0);
                 obj = (SlgArmsSprite *)o->f60[idx];
                 res = ((TagObj *)obj)->find(key);
-                fn_80164F2C(o->f60[idx], o->f334_o[k], res);
+                SlgArmsSprite_AttachSpriteToBone(o->f60[idx], o->f334_o[k], res);
             }
             k++;
             if (group != o->f344) {
@@ -557,33 +557,33 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
                 key = __lwbrx(&tag8, 0);
                 arrays.p = o->f60 + idx;
                 res = ((TagObj *)arrays.p[0])->find(key);
-                fn_80164F2C(arrays.p[0], arrays.p[1], res);
+                SlgArmsSprite_AttachSpriteToBone(arrays.p[0], arrays.p[1], res);
                 tag9 = 0x534C5445;
                 key = __lwbrx(&tag9, 0);
                 arrays.p = o->f60 + idx;
                 res = ((TagObj *)arrays.p[0])->find(key);
-                fn_80164F2C(arrays.p[0], arrays.p[2], res);
+                SlgArmsSprite_AttachSpriteToBone(arrays.p[0], arrays.p[2], res);
                 tag10 = 0x534C5446;
                 key = __lwbrx(&tag10, 0);
                 arrays.p = o->f60 + idx;
                 res = ((TagObj *)arrays.p[0])->find(key);
-                fn_80164F2C(arrays.p[0], arrays.p[3], res);
+                SlgArmsSprite_AttachSpriteToBone(arrays.p[0], arrays.p[3], res);
                 tag11 = 0x534C5447;
                 key = __lwbrx(&tag11, 0);
                 arrays.p = o->f60 + idx;
                 res = ((TagObj *)arrays.p[0])->find(key);
-                fn_80164F2C(arrays.p[0], arrays.p[4], res);
+                SlgArmsSprite_AttachSpriteToBone(arrays.p[0], arrays.p[4], res);
                 tag12 = 0x534C5448;
                 key = __lwbrx(&tag12, 0);
                 arrays.p = o->f60 + idx;
                 res = ((TagObj *)arrays.p[0])->find(key);
-                fn_80164F2C(arrays.p[0], arrays.p[5], res);
+                SlgArmsSprite_AttachSpriteToBone(arrays.p[0], arrays.p[5], res);
             } else {
                 tag13 = 0x534C5444;
                 key = __lwbrx(&tag13, 0);
                 arrays.p = o->f60 + idx;
                 res = ((TagObj *)arrays.p[0])->find(key);
-                fn_80164F2C(arrays.p[0], arrays.p[1], res);
+                SlgArmsSprite_AttachSpriteToBone(arrays.p[0], arrays.p[1], res);
             }
             group++;
             break;
@@ -591,7 +591,7 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
     }
 }
 
-void fn_80154E14(V_fn_801539C8_arg0 *arg0) {
+void SlgArmsInfoActionOrder_slideOut(V_fn_801539C8_arg0 *arg0) {
     typedef struct Motion80154E14 {
         s32 type;
         f32 a;
@@ -639,7 +639,7 @@ void fn_80154E14(V_fn_801539C8_arg0 *arg0) {
 
 extern const f32 lbl_80572F98;
 extern const f32 lbl_80572FB4;
-void fn_80154EF4(V_fn_801539C8_arg0 *arg0) {
+void SlgArmsInfoActionOrder_setupPriority(V_fn_801539C8_arg0 *arg0) {
     SlgArmsSprite *obj;
     s32 type;
     s32 off;
@@ -672,7 +672,7 @@ void fn_80154EF4(V_fn_801539C8_arg0 *arg0) {
 }
 
 #pragma push
-void fn_80154FC4(V_fn_801539C8_arg0 *arg0) {
+void SlgArmsInfoActionOrder_releaseIcons(V_fn_801539C8_arg0 *arg0) {
     s32 zero;
     u32 i;
 
@@ -693,8 +693,8 @@ void fn_80154FC4(V_fn_801539C8_arg0 *arg0) {
 }
 #pragma pop
 
-void fn_80155084(V_fn_801539C8_arg0 *arg0) {
-    M2C_UNK fn_80164FE4(SlgArmsSprite *, SlgArmsSprite *);
+void SlgArmsInfoActionOrder_detachCursor(V_fn_801539C8_arg0 *arg0) {
+    M2C_UNK SlgArmsSprite_RemoveChildSprite(SlgArmsSprite *, SlgArmsSprite *);
     s32 off;
     s32 i;
     SlgArmsSprite **base;
@@ -704,7 +704,7 @@ void fn_80155084(V_fn_801539C8_arg0 *arg0) {
         base = arg0->f60;
         val = base[i];
         if (val != 0) {
-            fn_80164FE4(val, base[4]);
+            SlgArmsSprite_RemoveChildSprite(val, base[4]);
         }
     }
 }
@@ -722,14 +722,14 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 extern void IzTask_Kill();
-extern void fn_8019A3D0();
-extern void fn_800F0240();
+extern void SlgMsgNode_BroadcastMessage();
+extern void SlgMsgNode_OnMessage();
 void *SlgArmsInfoActionOrder_vtbl[20] = {
     0, 0, &SlgArmsInfoActionOrder_dtor, &IzTask_Phase1Pre,
     &IzTask_Phase1Post, &SlgArmsInfoActionOrder_Phase2Pre, &SlgArmsInfoActionOrder_Phase2Post, &SlgArmsInfoActionOrder_Phase3Pre,
     &SlgArmsInfoActionOrder_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill, 0, 0,
-    &SlgArmsInfoActionOrder_dtor_thunk, &fn_8019A3D0, &fn_800F0240, 0
+    &SlgArmsInfoActionOrder_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, 0
 };
 
 /* data (moved from auto_data/sdata2_80572F98.c) */

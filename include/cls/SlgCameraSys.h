@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ804037E8_H
 #define CLS_OBJ804037E8_H
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/SlgWorkRef.h"
 /* Obj804037E8_cam: one 0x2C-byte per-actor-kind limit record of an Obj804037E8_f54 (SlgCameraSys::f58 points to one) */
 typedef struct Obj804037E8_cam {
@@ -38,13 +38,13 @@ typedef struct Obj804037E8_f54 {
 typedef struct Obj804037E8_v4 {
     s32 v[4];
 } Obj804037E8_v4;
-/* SlgCameraSys: vtable SlgCameraSys_vtbl (auto/text_801746AC.cpp); ctor/dtor SlgCameraSys_ctor; alloc size 0x134; base Obj803DFE00 */
+/* SlgCameraSys: vtable SlgCameraSys_vtbl (auto/text_801746AC.cpp); ctor/dtor SlgCameraSys_ctor; alloc size 0x134; base GnkTask */
 #define Obj804037E8_MEMBERS \
     Obj803DFE00_MEMBERS \
     struct SlgMsgNode f34; \
     void *f48; \
     s32 f4C; \
-    struct Obj803EC338 *f50; \
+    struct GnuCameraCtrl *f50; \
     struct Obj804037E8_f54 *f54; \
     struct Obj804037E8_cam *f58; \
     f32 f5C; \

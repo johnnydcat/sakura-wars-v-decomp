@@ -1,10 +1,10 @@
 /* Functions from 0x8008D290 to 0x8008E224, found by decomp-toolkit. */
 #include "common.h"
 #include "local/offsetof.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/MrsUnit.h"
 #include "cls/S800A3B68.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
@@ -40,7 +40,7 @@ struct T_fn_8008DF74_obj2 { T_fn_8008DF74_obj2_MEMBERS };
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 /* the header MrsScript_load byte-swaps inside the loaded file (at the offset its file header gives) */
 typedef struct HslHeader8D8F0 { u32 f0, f4, wordsOff, wordCount, entriesOff, entryCount, f18, f1C; } HslHeader8D8F0;
-/* MrsDebugFlagEditor (auto/text_8009A680.c, the instance fn_8009AE4C returns): the member this unit stores */
+/* MrsDebugFlagEditor (auto/text_8009A680.c, the instance MrsDebugFlagEditor_Get returns): the member this unit stores */
 typedef struct MrsDebugFlagEditor { u8 p0[0x1E4]; s32 f1E4; } MrsDebugFlagEditor;
 /* MrsScript_CommandTable: the script command table of this class (id, name, handler set up by the static initializer) */
 typedef struct CmdEntry803EA230 {
@@ -137,7 +137,7 @@ void *MrsScript_dtor(MrsScript *arg0, s32 arg1) {
 }
 
 s32 ScrSystem_Get(void);
-void fn_800A3CDC(s32, s32);
+void ScrSystem_DeleteHandle(s32, s32);
 void ScrSystem_ReleaseBinary(s32, s32);
 void MrsScript_Release(MrsScript *arg0) {
     Obj80406E20V *child;
@@ -158,7 +158,7 @@ void MrsScript_Release(MrsScript *arg0) {
     if (v != 0) {
         h = ((s32)arg0->f94);
         if (h != 0) {
-            fn_800A3CDC(v, h);
+            ScrSystem_DeleteHandle(v, h);
             arg0->f94 = 0;
         }
         h = arg0->f98;
@@ -172,7 +172,7 @@ void MrsScript_Release(MrsScript *arg0) {
 s32 MrsScript_InitDefine(MrsScript *arg0, T_fn_8008D4A8_arg1 *arg1) {
     M2C_UNK GnkMainHeapFree(void *, s32);
     void *GnkMainHeapAlloc(u32, s32);
-    void fn_800179FC(void *, const char *, ...);
+    void GnkTagErrorf(void *, const char *, ...);
     void IzMemCopy(void *, void *, u32);
     
     void *buf;
@@ -195,7 +195,7 @@ s32 MrsScript_InitDefine(MrsScript *arg0, T_fn_8008D4A8_arg1 *arg1) {
     buf = GnkMainHeapAlloc(size, 0);
     arg0->fA0 = buf;
     if (buf == NULL) {
-        fn_800179FC(arg0, "Fail Init Script Define");
+        GnkTagErrorf(arg0, "Fail Init Script Define");
         return 0;
     }
     IzMemCopy(buf, arg1, size);
@@ -235,7 +235,7 @@ void MrsScript_SaveHsl(MrsScript *arg0, void *arg1, s8 *arg2) {
  q->str=0;
 }
 
-s32 fn_8008D6FC(MrsScript *arg0) {
+s32 MrsScript_HasHandle(MrsScript *arg0) {
     s32 ScrSystem_Get(void);
     s32 ScrSystem_FindHandle(s32, s32);
     s32 v;
@@ -329,7 +329,7 @@ void MrsScript_load(MrsScript *arg0) {
     void MrsScript_Release(MrsScript *);
     void MrsScript_ClearState(MrsScript *);
     void MrsUnit_SetResult(void *, s32 *);
-    void fn_800179FC(void *, const char *, ...);
+    void GnkTagErrorf(void *, const char *, ...);
     M2C_UNK IzHslNode_Init(void *, void *);
     void IzHsl_Setup(Pair *, void *);
     void IzHsl_GetRoot(Pair *, void *);
@@ -340,15 +340,15 @@ void MrsScript_load(MrsScript *arg0) {
     void IzFree(void *, s32);
     s32 strlen(s8 *);
     void *GnkTask_New(s32);
-    void fn_8008F074(void **, s32);
+    void MrsGetPathname(void **, s32);
     void *GnuFile_ctor(void *, void *, void *, void *, s32, s32, s32);
-    s32 fn_800AC140(void *);
-    s32 fn_8008F504(s32);
-    s32 fn_800AC12C(void *);
-    u8 *fn_8008F528(s32);
+    s32 GnuChunk_GetDecodedSize(void *);
+    s32 MrsMemory_GetAreaSize(s32);
+    s32 GnuChunk_IsCompressed(void *);
+    u8 *MrsMemory_GetAreaAddr(s32);
     void IzMemCopy(void *, void *, u32);
-    void *fn_800ABAC8(void *, void *, void *, s32, s32);
-    u32 *fn_800AC05C(void *);
+    void *GnuChunkDecoder_ctor(void *, void *, void *, s32, s32);
+    u32 *GnuChunkDecoder_GetBuffer(void *);
     s32 ScrSystem_Get(void);
     s32 ScrSystem_LoadBinary(s32, void *, s32, void *);
     
@@ -374,7 +374,7 @@ void MrsScript_load(MrsScript *arg0) {
         MrsScript_Release(arg0);
         MrsScript_ClearState(arg0);
         if (arg0->fA0 == NULL) {
-            fn_800179FC(arg0, msg + 0x90);
+            GnkTagErrorf(arg0, msg + 0x90);
             goto fail;
         }
         arg0->f58++;
@@ -394,7 +394,7 @@ void MrsScript_load(MrsScript *arg0) {
             s70 = w3.p;
         }
         if (IzHslNode_GetKind(&s70) == 0xC0) {
-            fn_800179FC(arg0, msg + 0xB4);
+            GnkTagErrorf(arg0, msg + 0xB4);
             goto fail;
         }
         arg0->fA4 = s70.a;
@@ -416,7 +416,7 @@ void MrsScript_load(MrsScript *arg0) {
         if (p) {
             if (arg0->fB0) n2 = arg0->fB0->fC;
             else n2 = gIzEmptyString;
-            fn_8008F074((void **)(&tmp), 5);
+            MrsGetPathname((void **)(&tmp), 5);
             made = 1;
             p = GnuFile_ctor(p, arg0, StrCStr(tmp), n2, 1, 0, 0);
         }
@@ -431,21 +431,21 @@ void MrsScript_load(MrsScript *arg0) {
         u32 f = arg0->f9C->f4;
         if (f & 0x80000000) break;
         if (f & 0x40000000) {
-            fn_800179FC(arg0, msg + 0xD0);
+            GnkTagErrorf(arg0, msg + 0xD0);
             goto fail;
         }
         arg0->f58++;
     }
     case 4: {
         void *obj = ((void *)(arg0->f9C)->f48);
-        s32 n = fn_800AC140(obj);
-        s32 cap = fn_8008F504(0);
+        s32 n = GnuChunk_GetDecodedSize(obj);
+        s32 cap = MrsMemory_GetAreaSize(0);
         if (n > cap) {
-            fn_800179FC(arg0, msg + 0xE8, n, cap);
+            GnkTagErrorf(arg0, msg + 0xE8, n, cap);
             goto fail;
         }
-        if (fn_800AC12C(obj) == 0) {
-            IzMemCopy(fn_8008F528(0), obj, n);
+        if (GnuChunk_IsCompressed(obj) == 0) {
+            IzMemCopy(MrsMemory_GetAreaAddr(0), obj, n);
             goto load;
         }
     }
@@ -453,7 +453,7 @@ void MrsScript_load(MrsScript *arg0) {
         void *p;
         arg0->f58 = 10;
         p = GnkTask_New(0x58);
-        if (p) p = fn_800ABAC8(p, arg0, ((void *)(arg0->f9C)->f48), 0, 0);
+        if (p) p = GnuChunkDecoder_ctor(p, arg0, ((void *)(arg0->f9C)->f48), 0, 0);
         arg0->fAC = (Obj80406E20V *)p;
         arg0->f58++;
         break;
@@ -463,16 +463,16 @@ void MrsScript_load(MrsScript *arg0) {
         u32 f = self->f4;
         if (f & 0x80000000) break;
         if (f & 0x40000000) {
-            fn_800179FC(arg0, msg + 0x124);
+            GnkTagErrorf(arg0, msg + 0x124);
             goto fail;
         }
         arg0->f58++;
     }
     case 12: {
-        u32 *src = fn_800AC05C(arg0->fAC);
+        u32 *src = GnuChunkDecoder_GetBuffer(arg0->fAC);
         u32 b = src[2];
         u32 a = src[1];
-        IzMemCopy(fn_8008F528(0), src,
+        IzMemCopy(MrsMemory_GetAreaAddr(0), src,
             (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
           + (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000))));
     }
@@ -500,10 +500,10 @@ void MrsScript_load(MrsScript *arg0) {
         }
         v = ScrSystem_Get();
         if (v == 0) {
-            fn_800179FC(arg0, msg + 0x130);
+            GnkTagErrorf(arg0, msg + 0x130);
             goto fail;
         }
-        hdr = (T_fn_8008D8F0_hdr *)(fn_8008F528(0));
+        hdr = (T_fn_8008D8F0_hdr *)(MrsMemory_GetAreaAddr(0));
         off = hdr->f8;
         off = ((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000));
         h = (HslHeader8D8F0 *)((u8 *)hdr + off);
@@ -527,7 +527,7 @@ void MrsScript_load(MrsScript *arg0) {
         if (arg0->fB0) name = arg0->fB0->fC;
         else name = gIzEmptyString;
         w5.v = IzHslNode_GetAttr((Pair *)&arg0->fA4, lbl_8056F350);
-        res = ScrSystem_LoadBinary(v, fn_8008F528(0), w5.p.b, name);
+        res = ScrSystem_LoadBinary(v, MrsMemory_GetAreaAddr(0), w5.p.b, name);
         arg0->f98 = res;
         handle = res;
         MrsUnit_SetResult(arg0, &handle);
@@ -546,12 +546,12 @@ void *MrsScript_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)M
 void MrsScript_run(MrsScript *arg0) {
     typedef struct Pair { s32 a, b; } Pair;
     typedef union Wide { u64 v; s32 w[2]; } Wide;
-    void fn_800179FC(void *, const char *, ...);
+    void GnkTagErrorf(void *, const char *, ...);
     void MrsUnit_SetResult(void *, s32 *);
     u64 IzHslNode_GetAttr(Pair *, const char *);
     void *ScrSystem_CreateHandle(void *, s32, s32, s32, s32);
     s32 ScrSystem_FindHandle(s32, s32);
-    struct MrsDebugFlagEditor *fn_8009AE4C(void);
+    struct MrsDebugFlagEditor *MrsDebugFlagEditor_Get(void);
     
     extern char lbl_8056F360[7];
     const char *msg = (const char *) MrsScript_CommandTable;
@@ -561,13 +561,13 @@ void MrsScript_run(MrsScript *arg0) {
 
     obj = (S800A3B68 *)ScrSystem_Get();
     if (obj == NULL) {
-        fn_800179FC(arg0, msg + 0x19C);
+        GnkTagErrorf(arg0, msg + 0x19C);
         sp14 = 0;
         MrsUnit_SetResult(arg0, &sp14);
         return;
     }
     if (arg0->f98 == 0) {
-        fn_800179FC(arg0, msg + 0x1B0);
+        GnkTagErrorf(arg0, msg + 0x1B0);
         sp10 = 0;
         MrsUnit_SetResult(arg0, &sp10);
         return;
@@ -582,14 +582,14 @@ void MrsScript_run(MrsScript *arg0) {
         {
             T_fn_8008DF74_obj2 *obj2 = (T_fn_8008DF74_obj2 *)ScrSystem_FindHandle((s32) obj, (s32) arg0->f94);
             if (obj2 == NULL) {
-                fn_800179FC(arg0, msg + 0x1C4);
+                GnkTagErrorf(arg0, msg + 0x1C4);
                 spC = 0;
                 MrsUnit_SetResult(arg0, &spC);
                 break;
             }
             obj2->f4 = obj2->f4 | 0x1000;
             arg0->f4 = arg0->f4 | 0x8000;
-            fn_8009AE4C()->f1E4 = (s32)arg0->f94;
+            MrsDebugFlagEditor_Get()->f1E4 = (s32)arg0->f94;
             arg0->f58 = arg0->f58 + 1;
         }
         break;
@@ -606,12 +606,12 @@ void MrsScript_run(MrsScript *arg0) {
 }
 
 s32 MrsScript_FindHandle(void) {
-    s32 fn_8008D6FC(MrsScript *arg0);
+    s32 MrsScript_HasHandle(MrsScript *arg0);
     s32 MrsGetUnit(M2C_UNK);
     if (MrsGetUnit(0x115) == 0) {
         return 0;
     }
-    return ((s32 (*)(void))fn_8008D6FC)();
+    return ((s32 (*)(void))MrsScript_HasHandle)();
 }
 
 /* ---- the file's static initialiser (was auto/text_8008E15C.c) ---- */

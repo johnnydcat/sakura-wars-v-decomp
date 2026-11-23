@@ -4,7 +4,7 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S80062F30: first parameter of fn_80062F30 */
+/* S80062F30: first parameter of CollRaySphere */
 #define S80062F30_MEMBERS \
     u8 p0[0x10]; \
     f32 f10; \
@@ -37,7 +37,7 @@ void IzVec_Scale(void*,void*,f32);
 
 s32 GnkNew(s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 struct DelObjE0 {
     u8 pad[0xE0];
@@ -66,7 +66,7 @@ static f32 fn_80059F90(f32 arg0) {
 void * fn_800604DC(void *arg0);
 
 typedef struct Vec4_80048EF0Words { u32 w[sizeof(Vec4_80048EF0) / 4]; } Vec4_80048EF0Words; /* Vec4_80048EF0 as words: C++ would copy it member by member */
-s32 fn_80062F30(S80062F30 *arg0, S80060C20 *arg1, void *arg2, T_fn_80062F30_arg3 *arg3){
+s32 CollRaySphere(S80062F30 *arg0, S80060C20 *arg1, void *arg2, T_fn_80062F30_arg3 *arg3){
 
 f32 IzFSqrt(f32);
 void IzVec_Scale(void *,void *,f32);

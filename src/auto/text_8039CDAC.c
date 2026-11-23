@@ -97,68 +97,68 @@ extern const f32 lbl_80575B38;
 extern const f32 lbl_80575B3C;
 extern const f32 lbl_80575B40[2];
 
-CursorRec39D lbl_80439C08[3] = {
+CursorRec39D IzFogStage2001Table[3] = {
     { 2, 400, 42000, -1 },
     { 2, 0, 60000, -1 },
     { 2, 800, 60000, -1 }
 };
-CursorRec39D lbl_80439C38[5] = {
+CursorRec39D IzFogStage2002Table[5] = {
     { 2, 0, 600, -1 },
     { 2, 401, 1400, -1 },
     { 2, 400, 1400, -1 },
     { 2, 50, 1500, -1 },
     { 2, 1500, 3000, -1 }
 };
-CursorRec39D lbl_80439C88[3] = {
+CursorRec39D IzFogStage2003Table[3] = {
     { 2, 500, 11000, -1 },
     { 2, 1500, 10000, -1 },
     { 2, 200, 12000, -1 }
 };
-CursorRec39D lbl_80439CB8[4] = {
+CursorRec39D IzFogStage2004Table[4] = {
     { 2, 1000, 11000, -1 },
     { 2, 500, 10000, -1 },
     { 2, 700, 10000, -1 },
     { 2, 500, 10000, -1 }
 };
-CursorRec39D lbl_80439CF8[4] = {
+CursorRec39D IzFogStage2005Table[4] = {
     { 2, 0, 8000, -1 },
     { 2, 30000, 55000, -1 },
     { 2, 1, 8000, -1 },
     { 2, 0, 40000, -1 }
 };
-CursorRec39D lbl_80439D38[4] = {
+CursorRec39D IzFogStage2006Table[4] = {
     { 2, 0, 12800, -1 },
     { 2, 1200, 1200, -1 },
     { 2, 0, 2800, -1 },
     { 2, 50000, 800000, -1 }
 };
-CursorRec39D lbl_80439D78[2] = {
+CursorRec39D IzFogStage2007Table[2] = {
     { 2, 50000, 300000, -1 },
     { 2, 0, 40000, -1 }
 };
-CursorRec39D lbl_80439D98[3] = {
+CursorRec39D IzFogStage2008Table[3] = {
     { 2, 200, 5000, -1 },
     { 2, 0, 2700, -1 },
     { 2, 1000, 10000, -1 }
 };
-CursorRec39D lbl_80439DC8[2] = {
+CursorRec39D IzFogStage2009Table[2] = {
     { 2, 0, 4000, -1 },
     { 2, 500, 3500, -1 }
 };
-CursorRec39D lbl_80439DE8[1] = {
+CursorRec39D IzFogStage2010Table[1] = {
     { 2, 4000, 24000, -1 }
 };
-CursorRec39D lbl_80439DF8[1] = {
+CursorRec39D IzFogStage2011Table[1] = {
     { 2, 0, 1900, -1 }
 };
-CursorRec39D lbl_80439E08[2] = {
+CursorRec39D IzFogStage2012Table[2] = {
     { 2, 7000, 12000, -1 },
     { 2, 0, 10000, -1 }
 };
-CursorRec39D lbl_80439E28[1] = {
+CursorRec39D IzFogStage2013Table[1] = {
     { 2, 0, 235000, -1 }
 };
-CursorRec39D lbl_80439E38[1] = {
+CursorRec39D IzFogStage2014Table[1] = {
     { 2, 30000, 105000, -1 }
 };
 void IzFog_SetRange(f32, f32, f32, f32);
@@ -248,7 +248,7 @@ void IzFog_Disable(void) {
 }
 
 void IzFog_SetRange(f32 farg0,f32 farg1,f32 farg2,f32 farg3) {
-s32 fn_800160C8(void);
+s32 GnkGetSequenceId(void);
 void IzFog_SetStageRange(s32,f32,f32,f32,f32);
 void IzFog_SetDefaultRange(f32,f32,f32,f32);
 M2C_UNK IzRState_Invalidate(M2C_UNK);
@@ -273,7 +273,7 @@ p->f28=farg1;
 q->f18=b-(numerator/span);
 q->f1C=-(delta/span);
 } else {
-mode=fn_800160C8();
+mode=GnkGetSequenceId();
 farg1=-farg1; farg0=-farg0;
 if(2000<mode && 3000>mode)IzFog_SetStageRange(mode,farg0,farg1,farg2,farg3);
 else if(mode>1000)IzFog_SetDefaultRange(farg0,farg1,farg2,farg3);
@@ -493,8 +493,8 @@ if(36000.0f==y && 400.0f==x) i=0;
 else if(60000.0f==y && 0.0f==x) i=1;
 else if(60000.0f==y && 800.0f==x) i=2;
 else { state->f20=2; state->f24=x; state->f28=y; return; }
-rec=lbl_80439C08+i;
-id=lbl_80439C08[i].id;
+rec=IzFogStage2001Table+i;
+id=IzFogStage2001Table[i].id;
 state->f20=id;
 state->f24=(f32)rec->x;
 state->f28=(f32)rec->y;
@@ -516,8 +516,8 @@ else if(lbl_80575AE4==y && lbl_80575AE8==x) i=2;
 else if(lbl_80575AE4==y && lbl_80575AEC==x) i=3;
 else if(lbl_80575AF0==y && lbl_80575AF4==x) i=4;
 else { state->f20=2; state->f24=x; state->f28=y; return; }
-rec=lbl_80439C38+i;
-id=lbl_80439C38[i].id;
+rec=IzFogStage2002Table+i;
+id=IzFogStage2002Table[i].id;
 state->f20=id;
 state->f24=(f32)rec->x;
 state->f28=(f32)rec->y;
@@ -537,8 +537,8 @@ if(lbl_80575AF8==y && lbl_80575AFC==x) i=0;
 else if(lbl_80575B00==y && lbl_80575AF4==x) i=1;
 else if(lbl_80575B00==y && lbl_80575B04==x) i=2;
 else { state->f20=2; state->f24=x; state->f28=y; return; }
-rec=lbl_80439C88+i;
-id=lbl_80439C88[i].id;
+rec=IzFogStage2003Table+i;
+id=IzFogStage2003Table[i].id;
 state->f20=id;
 state->f24=(f32)rec->x;
 state->f28=(f32)rec->y;
@@ -555,9 +555,9 @@ else if(lbl_80575B08==y && 0.0f==x) i=1;
 else if(lbl_80575B00==y && 0.0f==x) i=2;
 else if(lbl_80575B00==y && lbl_80575B04==x) i=3;
 else { state->f20=2; state->f24=x; state->f28=y; return; }
-state->f20=lbl_80439CB8[i].id;
-state->f24=(f32)lbl_80439CB8[i].x;
-state->f28=(f32)lbl_80439CB8[i].y;
+state->f20=IzFogStage2004Table[i].id;
+state->f24=(f32)IzFogStage2004Table[i].x;
+state->f28=(f32)IzFogStage2004Table[i].y;
 }
 
 void IzFog_Stage2005(f32 x, f32 y);
@@ -570,9 +570,9 @@ else if(lbl_80575B0C==y && 1.0f==x) i=1;
 else if(lbl_80575B00==y && 1.0f==x) i=2;
 else if(lbl_80575AF0==y && lbl_80575B10==x) i=3;
 else { state->f20=2; state->f24=x; state->f28=y; return; }
-state->f20=lbl_80439CF8[i].id;
-state->f24=(f32)lbl_80439CF8[i].x;
-state->f28=(f32)lbl_80439CF8[i].y;
+state->f20=IzFogStage2005Table[i].id;
+state->f24=(f32)IzFogStage2005Table[i].x;
+state->f28=(f32)IzFogStage2005Table[i].y;
 }
 
 void IzFog_Stage2006(f32 x, f32 y);
@@ -585,9 +585,9 @@ else if(lbl_80575B18==y && 0.0f==x) i=1;
 else if(lbl_80575B1C==y && 0.0f==x) i=2;
 else if(lbl_80575B20==y && 0.0f==x) i=3;
 else { state->f20=2; state->f24=x; state->f28=y; return; }
-state->f20=lbl_80439D38[i].id;
-state->f24=(f32)lbl_80439D38[i].x;
-state->f28=(f32)lbl_80439D38[i].y;
+state->f20=IzFogStage2006Table[i].id;
+state->f24=(f32)IzFogStage2006Table[i].x;
+state->f28=(f32)IzFogStage2006Table[i].y;
 }
 
 void IzFog_Stage2007(f32 x, f32 y);
@@ -605,7 +605,7 @@ void IzFog_Stage2007(f32 x, f32 y) {
         return;
     }
     {
-        const CursorRec39D *tbl = lbl_80439D78;
+        const CursorRec39D *tbl = IzFogStage2007Table;
         dest[8] = tbl[i].id;
         ((f32 *)dest)[9] = tbl[i].x;
         ((f32 *)dest)[10] = tbl[i].y;
@@ -621,9 +621,9 @@ if(lbl_80575B00==y && lbl_80575B04==x) i=0;
 else if(lbl_80575B24==y && 0.0f==x) i=1;
 else if(lbl_80575B08==y && lbl_80575AE4==x) i=2;
 else { state->f20=2; state->f24=x; state->f28=y; return; }
-state->f20=lbl_80439D98[i].id;
-state->f24=(f32)lbl_80439D98[i].x;
-state->f28=(f32)lbl_80439D98[i].y;
+state->f20=IzFogStage2008Table[i].id;
+state->f24=(f32)IzFogStage2008Table[i].x;
+state->f28=(f32)IzFogStage2008Table[i].y;
 }
 
 void IzFog_Stage2009(f32 x, f32 y);
@@ -641,7 +641,7 @@ void IzFog_Stage2009(f32 x, f32 y) {
         return;
     }
     {
-        const CursorRec39D *tbl = lbl_80439DC8;
+        const CursorRec39D *tbl = IzFogStage2009Table;
         dest[8] = tbl[i].id;
         ((f32 *)dest)[9] = tbl[i].x;
         ((f32 *)dest)[10] = tbl[i].y;
@@ -659,7 +659,7 @@ void IzFog_Stage2010(f32 x, f32 y) {
         ((f32 *)dest)[9] = x;
         ((f32 *)dest)[10] = y;
     } else {
-        rec = lbl_80439DE8;
+        rec = IzFogStage2010Table;
         dest[8] = rec->id;
         ((f32 *)dest)[9] = rec->x;
         ((f32 *)dest)[10] = rec->y;
@@ -677,7 +677,7 @@ void IzFog_Stage2011(f32 x, f32 y) {
         ((f32 *)dest)[9] = x;
         ((f32 *)dest)[10] = y;
     } else {
-        rec = lbl_80439DF8;
+        rec = IzFogStage2011Table;
         dest[8] = rec->id;
         ((f32 *)dest)[9] = rec->x;
         ((f32 *)dest)[10] = rec->y;
@@ -699,7 +699,7 @@ void IzFog_Stage2012(f32 x, f32 y) {
         return;
     }
     {
-        const CursorRec39D *tbl = lbl_80439E08;
+        const CursorRec39D *tbl = IzFogStage2012Table;
         dest[8] = tbl[i].id;
         ((f32 *)dest)[9] = tbl[i].x;
         ((f32 *)dest)[10] = tbl[i].y;
@@ -717,7 +717,7 @@ void IzFog_Stage2013(f32 x, f32 y) {
         ((f32 *)dest)[9] = x;
         ((f32 *)dest)[10] = y;
     } else {
-        rec = lbl_80439E28;
+        rec = IzFogStage2013Table;
         dest[8] = rec->id;
         ((f32 *)dest)[9] = rec->x;
         ((f32 *)dest)[10] = rec->y;
@@ -735,7 +735,7 @@ void IzFog_Stage2014(f32 x, f32 y) {
         ((f32 *)dest)[9] = x;
         ((f32 *)dest)[10] = y;
     } else {
-        rec = lbl_80439E38;
+        rec = IzFogStage2014Table;
         dest[8] = rec->id;
         ((f32 *)dest)[9] = rec->x;
         ((f32 *)dest)[10] = rec->y;

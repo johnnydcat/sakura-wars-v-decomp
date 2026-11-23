@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/S80060C20.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80062B5C: first parameter of fn_80062B5C */
+/* S80062B5C: first parameter of CollMeshLine */
 #define S80062B5C_MEMBERS \
     u8 p0[0x30]; \
     s32 f30;
@@ -44,7 +44,7 @@ f32 IzVec_Length(void*);
 
 void IzVec_Scale(void*,void*,f32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
@@ -66,10 +66,10 @@ void fn_80061B38(void *arg0);
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-s32 fn_80062138(void *arg0, void *arg1, s32 arg2, void *arg3)
+s32 CollSphereMesh(void *arg0, void *arg1, s32 arg2, void *arg3)
 {
-  s32 fn_8035F214(s32, void *, void *, s32);
-  s32 fn_8035F198(void);
+  s32 HyColl_QuerySphere(s32, void *, void *, s32);
+  s32 HyColl_GetBackfaceCull(void);
   f32 IzVec_Dot(void *, void *);
   
   S80060C20 *owner = arg1;
@@ -98,7 +98,7 @@ s32 fn_80062138(void *arg0, void *arg1, s32 arg2, void *arg3)
   {
     fn_8006188C(head);
   }
-  if (!fn_8035F214(handle, owner, sphere, arg2))
+  if (!HyColl_QuerySphere(handle, owner, sphere, arg2))
   {
     if (head)
     {
@@ -109,7 +109,7 @@ s32 fn_80062138(void *arg0, void *arg1, s32 arg2, void *arg3)
   if (head)
   {
     p = head;
-    handle = fn_8035F198();
+    handle = HyColl_GetBackfaceCull();
     filter = handle;
     while (p)
     {
@@ -166,12 +166,12 @@ s32 fn_80062138(void *arg0, void *arg1, s32 arg2, void *arg3)
 
 #pragma global_optimizer reset
 
-s32 fn_8006234C(s32 arg0, s32 arg1) {
-    s32 fn_80376CE4(s32, s32);
-    return fn_80376CE4(arg1, arg0) != 0;
+s32 CollSphereBox(s32 arg0, s32 arg1) {
+    s32 IzCollObbSphere(s32, s32);
+    return IzCollObbSphere(arg1, arg0) != 0;
 }
 
-s32 fn_80062384(void *arg0, s32 arg1, s32 arg2, T_fn_800629C8_arg3 *arg3) {
+s32 CollSphereLine(void *arg0, s32 arg1, s32 arg2, T_fn_800629C8_arg3 *arg3) {
 void IzVec_Normalize(s32,s32);
 Vec4_80048EF0 sp28, sp18, sp8;
 S80060C20 *self = (S80060C20 *)arg0;
@@ -197,7 +197,7 @@ return 1;
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-s32 fn_80062494(void *arg0, S80060C20 *arg1, void *arg2, T_fn_80062494_arg3 *arg3) {
+s32 CollCapsuleCapsule(void *arg0, S80060C20 *arg1, void *arg2, T_fn_80062494_arg3 *arg3) {
     f32 IzSegmentDistance(void *, void *, void *, s32);
     void IzVec_Normalize(s32, s32);
     void IzVec_Scale(void *, void *, f32);
@@ -256,9 +256,9 @@ s32 fn_80062494(void *arg0, S80060C20 *arg1, void *arg2, T_fn_80062494_arg3 *arg
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_propagation off
 
-s32 fn_800626D8(void *arg0,S80060C20 *arg1,s32 arg2,void *arg3) {
-s32 fn_8035F27C(s32,void *,void *,s32);
-s32 fn_8035F198(void);
+s32 CollCapsuleMesh(void *arg0,S80060C20 *arg1,s32 arg2,void *arg3) {
+s32 HyColl_QueryCapsule(s32,void *,void *,s32);
+s32 HyColl_GetBackfaceCull(void);
 f32 IzVec_Dot(void *,void *);
 
 f32 sphere[12];
@@ -280,13 +280,13 @@ sphere[6]=self->f18;
 sphere[7]=self->f1C;
 sphere[8]=self->f20;
 if(arg3) fn_8006188C(arg3);
-if(!fn_8035F27C(handle,arg1,sphere,arg2)) {
+if(!HyColl_QueryCapsule(handle,arg1,sphere,arg2)) {
 if(arg3) fn_800618D8();
 return 0;
 }
 if(arg3) {
 p=arg3;
-handle=fn_8035F198();
+handle=HyColl_GetBackfaceCull();
 segment[0].x=self->f0;segment[0].y=self->f4;segment[0].z=self->f8;segment[0].w=self->fC;
 IzVec_Sub(&dirTmp,&((Vec4_80048EF0 *) self)[1],self);
 dir=dirTmp;
@@ -329,12 +329,12 @@ fn_800619A4(arg3);fn_80061B38(arg3);fn_800618D8();
 return 1;
 }
 
-s32 fn_80062990(s32 arg0, s32 arg1) {
-    s32 fn_80376954(s32, s32);
-    return fn_80376954(arg1, arg0) != 0;
+s32 CollCapsuleBox(s32 arg0, s32 arg1) {
+    s32 IzCollObbCapsule(s32, s32);
+    return IzCollObbCapsule(arg1, arg0) != 0;
 }
 
-s32 fn_800629C8(S80060C20 *arg0, s32 arg1, void *arg2, T_fn_800629C8_arg3 *arg3) {
+s32 CollCapsuleLine(S80060C20 *arg0, s32 arg1, void *arg2, T_fn_800629C8_arg3 *arg3) {
 f32 IzSegmentDistance(void *,void *,void *,s32);
 void IzVec_Normalize(s32,s32);
 Vec4_8003EB0C segment[2], sp58,sp48,sp38,sp28,sp18,sp8;
@@ -369,21 +369,21 @@ arg3->f70=depth;
 return 1;
 }
 
-s32 fn_80062B4C(void) {
+s32 CollMeshMesh(void) {
     return 0;
 }
 
-s32 fn_80062B54(void) {
+s32 CollMeshBox(void) {
     return 0;
 }
 
-s32 fn_80062B5C(S80062B5C *arg0, S80060C20 *arg1, s32 arg2, void *arg3) {
+s32 CollMeshLine(S80062B5C *arg0, S80060C20 *arg1, s32 arg2, void *arg3) {
  M2C_UNK IzVec_Add(void *,void *,void *);
  void fn_8006188C(void *);
  void fn_800618D8(void);
  void fn_800619A4(void *);
  void fn_80061B38(void *);
- s32 fn_8035F1AC(s32,void *,void *,s32);
+ s32 HyColl_QuerySegment(s32,void *,void *,s32);
  f32 IzVecDistance(void *,void *);
  Vec4_80048EF0 segment[2], copy1,copy2,tmp1,tmp2;
  s32 handle=arg0->f30;
@@ -397,7 +397,7 @@ s32 fn_80062B5C(S80062B5C *arg0, S80060C20 *arg1, s32 arg2, void *arg3) {
  copy1=tmp1;
  segment[1].x=copy1.x; segment[1].y=copy1.y; segment[1].z=copy1.z; segment[1].w=copy1.w;
  if(arg3) fn_8006188C(arg3);
- if(!fn_8035F1AC(handle,arg0,segment,arg2)) {
+ if(!HyColl_QuerySegment(handle,arg0,segment,arg2)) {
  if(arg3) fn_800618D8();
  return 0;
  }
@@ -420,7 +420,7 @@ s32 fn_80062B5C(S80062B5C *arg0, S80060C20 *arg1, s32 arg2, void *arg3) {
  return 1;
 }
 
-s32 fn_80062F30(void *arg0, void *arg1, void *arg2, void *arg3);
+s32 CollRaySphere(void *arg0, void *arg1, void *arg2, void *arg3);
 
 /* ---- functions from auto/text_80062D14.c (same original file: merged) ---- */
 
@@ -433,22 +433,22 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-s32 fn_80062D14(void) {
+s32 CollBoxBox(void) {
     return 0;
 }
 
-s32 fn_80062D1C(void) {
+s32 CollBoxLine(void) {
     return 0;
 }
 
-s32 fn_80062D24(void *arg0,S80060C20 *arg1,void *arg2,S80060C20 *arg3) {
- s32 fn_80062F30(void *,void *,void *,void *);
+s32 CollLineSphere(void *arg0,S80060C20 *arg1,void *arg2,S80060C20 *arg3) {
+ s32 CollRaySphere(void *,void *,void *,void *);
  f32 IzVec_Length(void *);
  void IzVec_Normalize(s32,s32);
  f32 hit[8]; Vec4_80048EF0 direction; Vec4_80048EF0 copy; Vec4_80048EF0 tmp;
  f32 distance;
  void *a0 = arg0;
- if(!fn_80062F30(a0,arg1,&distance,hit)) return 0;
+ if(!CollRaySphere(a0,arg1,&distance,hit)) return 0;
  if(arg3) {
  arg3->f0=hit[0];
  arg3->f4=hit[1];
@@ -468,7 +468,7 @@ s32 fn_80062D24(void *arg0,S80060C20 *arg1,void *arg2,S80060C20 *arg3) {
  return 1;
 }
 
-s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
+s32 CollLineLine(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
     f32 IzSegmentDistance(void *, void *, void *, s32);
     f32 IzVec_Length(void *);
     

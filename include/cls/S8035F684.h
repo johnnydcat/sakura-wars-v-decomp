@@ -1,6 +1,6 @@
 #ifndef CLS_S8035F684_H
 #define CLS_S8035F684_H
-/* S8035F684: first parameter of fn_8035F684 */
+/* S8035F684: first parameter of HyModel_EnableNodeCallback */
 #define S8035F684_MEMBERS \
     u8 p0[0x38]; \
     s32 f38; \

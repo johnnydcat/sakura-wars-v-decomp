@@ -1,9 +1,9 @@
 #ifndef CLS_OBJ803EC450_H
 #define CLS_OBJ803EC450_H
-#include "cls/Obj803DF4E0.h"
-/* GnuParts: vtable GnuParts_vtbl (auto/text_800B6370.cpp); ctor/dtor GnuParts_ctor, GnuParts_dtor; alloc size 0x110/0x114; base Obj803DF4E0 */
+#include "cls/IzBase.h"
+/* GnuParts: vtable GnuParts_vtbl (auto/text_800B6370.cpp); ctor/dtor GnuParts_ctor, GnuParts_dtor; alloc size 0x110/0x114; base IzBase */
 #define GnuParts_MEMBERS \
-    /* Obj803DF4E0 (cls) members, with a union as this class uses them */ \
+    /* IzBase (cls) members, with a union as this class uses them */ \
     s32 f0; \
     u32 f4; \
     s32 f8; \
@@ -80,7 +80,7 @@ typedef struct DivCg_f110 {
     u8 p8[0x30];
     void *f38;
     u8 p3C[0x4];
-    struct Obj803EC1F8 *f40;
+    struct DivCgData *f40;
     f32 f44;
     f32 f48;
 } DivCg_f110;

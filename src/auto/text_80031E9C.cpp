@@ -1,7 +1,7 @@
 /* Functions from 0x80031E9C to 0x8003242C, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cls/AbkAction.h"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 extern void *AbkAction616_vtbl[16];
@@ -14,7 +14,7 @@ s32 GnkNew(s32);
 
 s32 IzFtoI(f32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -87,14 +87,14 @@ M2C_UNK AbkAction616_ctor(AbkAction616 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
 }
 
 void *AbkAction616_dtor(AbkAction616 *arg0, s32 arg1) {
-    void fn_80032318(AbkAction616 *);
+    void AbkAction616_FreeWork(AbkAction616 *);
     M2C_UNK AbkAction_dtor(void *, s32);
     void AbkDelete(void *);
 
     if (arg0 != NULL) {
         arg0->f4 = AbkAction616_vtbl;
         if (!(arg0->f0 & 0x08000000)) {
-            fn_80032318(arg0);
+            AbkAction616_FreeWork(arg0);
         }
         AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -122,11 +122,11 @@ void AbkAction616_CalcEnter(AbkAction616 *arg0) {
 s32 GnkNew(s32);
 s32 HyObject_ctor(s32);
 s32 IzHeap_Alloc(s32,s32,s32);
-void fn_80032318(AbkAction616 *);
+void AbkAction616_FreeWork(AbkAction616 *);
 M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 M2C_UNK IzMtx_CopyScale(s32,s32,void*);
 M2C_UNK IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 Vec4W_80050C8C va,vb;
 u32 count;
@@ -146,10 +146,10 @@ obj=GnkNew(0x150);
 if(obj) obj=HyObject_ctor(obj);
 arg0->f38=obj;
 if(obj) {
-buf=IzHeap_Alloc(lbl_8056FDA0,count*0x20,0);
+buf=IzHeap_Alloc(gAbkWorkHeap,count*0x20,0);
 arg0->f30=buf;
 if(buf) {
-buf=IzHeap_Alloc(lbl_8056FDA0,count*0x30,0);
+buf=IzHeap_Alloc(gAbkWorkHeap,count*0x30,0);
 arg0->f34=buf;
 if(buf) {
 link=arg0->f30_p;
@@ -181,29 +181,29 @@ return;
 }
 }
 }
-fn_80032318(arg0);
+AbkAction616_FreeWork(arg0);
 arg0->f0|=0x40000000;
 }
 }
 
 void AbkAction616_CalcHold(AbkAction616 *arg0) {
-    void fn_80032318(AbkAction616 *);
+    void AbkAction616_FreeWork(AbkAction616 *);
 
     if ((s32)arg0->f0 & 0x08000000) {
         return;
     }
-    fn_80032318(arg0);
+    AbkAction616_FreeWork(arg0);
 }
 
-void fn_80032318(AbkAction616 *arg0) {
+void AbkAction616_FreeWork(AbkAction616 *arg0) {
     Obj803DFE00V *child;
 
     if (arg0->f30 != 0) {
-        IzHeap_Free(lbl_8056FDA0, arg0->f30, 0);
+        IzHeap_Free(gAbkWorkHeap, arg0->f30, 0);
         arg0->f30 = 0;
     }
     if (arg0->f34 != 0) {
-        IzHeap_Free(lbl_8056FDA0, arg0->f34, 0);
+        IzHeap_Free(gAbkWorkHeap, arg0->f34, 0);
         arg0->f34 = 0;
     }
     child = (Obj803DFE00V *)arg0->f38;
@@ -216,20 +216,20 @@ void fn_80032318(AbkAction616 *arg0) {
 
 void AbkAction616_CalcPost(AbkAction616 *arg0) {
     M2C_UNK HyObject_SetModel(s32, s32);
-    M2C_UNK fn_8036AF20(s32, s32);
+    M2C_UNK HyObject_SetF44(s32, s32);
     if (!((s32)arg0->f0 & 0x40000000)) {
         HyObject_SetModel(arg0->f38, arg0->f28->f20->f40);
-        fn_8036AF20(arg0->f38, arg0->f28->f20->f44);
+        HyObject_SetF44(arg0->f38, arg0->f28->f20->f44);
     }
 }
 
 void AbkAction616_DrawPost(AbkAction616 *arg0) {
-    M2C_UNK fn_8036B878(s32, s32);
+    M2C_UNK HyObject_DrawWithMatrix(s32, s32);
 
     if (arg0->f0 & 0x40000000) {
         return;
     }
-    fn_8036B878(arg0->f38, arg0->f30);
+    HyObject_DrawWithMatrix(arg0->f38, arg0->f30);
 }
 
 static f32 fn_80059F90(f32 arg0) {

@@ -56,16 +56,16 @@ void *MrsMovie_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)Mr
 static PtmfConst lbl_803EA948_ptmfA8 = { 0x00000000, 0xFFFFFFFF, (u32)MrsMovie_Play };
 static PtmfConst lbl_803EA948_ptmfB4 = { 0x00000000, 0xFFFFFFFF, (u32)MrsMovie_Init };
 
-s32 fn_80091F34(void);
+s32 MrsGetDebugSkip(void);
 
 void *MrsMovie_ctor(MrsMovie *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
-    void fn_80092000(MrsMovie *);
+    void MrsMovie_Reset(MrsMovie *);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
     MrsUnit_ctor(arg0, arg1, 0x121);
     arg0->f10 = ((M2C_UNK *)MrsMovie_vtbl);
-    fn_80092000(arg0);
+    MrsMovie_Reset(arg0);
     MrsUnit_AddCommandTable(arg0, ((M2C_UNK *)MrsMovie_CommandTable));
     return arg0;
 }
@@ -73,11 +73,11 @@ void *MrsMovie_ctor(MrsMovie *arg0, M2C_UNK arg1) {
 void *MrsMovie_dtor(MrsMovie *arg0, s32 arg1) {
     M2C_UNK MrsUnit_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void fn_80092018();
+    void MrsMovie_Stop();
 
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)MrsMovie_vtbl);
-        fn_80092018(arg0, ((M2C_UNK *)MrsMovie_vtbl));
+        MrsMovie_Stop(arg0, ((M2C_UNK *)MrsMovie_vtbl));
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -86,16 +86,16 @@ void *MrsMovie_dtor(MrsMovie *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80092000(MrsMovie *arg0);
-void fn_80092000(MrsMovie *arg0) {
+void MrsMovie_Reset(MrsMovie *arg0);
+void MrsMovie_Reset(MrsMovie *arg0) {
     
     s32 temp = arg0->f4;
     arg0->f94 = 0.0f;
     arg0->f4 = temp & 0xFFFF0000;
 }
 
-void fn_80092018(MrsMovie *arg0);
-void fn_80092018(MrsMovie *arg0) {
+void MrsMovie_Stop(MrsMovie *arg0);
+void MrsMovie_Stop(MrsMovie *arg0) {
     M2C_UNK GnkMsStopMovie();
     if (!(arg0->f4 & 0x4000)) {
         return;
@@ -105,8 +105,8 @@ void fn_80092018(MrsMovie *arg0) {
 
 
 void MrsMovie_Init(MrsMovie *arg0) {
-s32 GnkMsPlayMovie(s32,s32,s32); s32 fn_80011D6C(s32); s32 fn_80011D9C(void);
-M2C_UNK fn_800179FC(void*,char*,...);
+s32 GnkMsPlayMovie(s32,s32,s32); s32 GnkMsAddMovie(s32); s32 GnkMsIsMovieEnd(void);
+M2C_UNK GnkTagErrorf(void*,char*,...);
 void MrsUnit_SetResult(void*,s32*);
 
 s32 a,b,c;
@@ -114,22 +114,22 @@ T_fn_8009202C_p *p;
 s32 i;
 switch(arg0->f58) {
 case 0:
-fn_80092018(arg0);
-fn_80092000(arg0);
+MrsMovie_Stop(arg0);
+MrsMovie_Reset(arg0);
 if(!GnkMsPlayMovie(arg0->f38,1,0)) {
-fn_800179FC(arg0,lbl_803EA988); a=-1; MrsUnit_SetResult(arg0,&a); return;
+GnkTagErrorf(arg0,lbl_803EA988); a=-1; MrsUnit_SetResult(arg0,&a); return;
 }
 p=(T_fn_8009202C_p *)(&arg0->f4);
 for(i=1;i<arg0->f34;p=(T_fn_8009202C_p *)p->f4,i++) {
-if(p->f38>=0 && !fn_80011D6C(p->f38)) {
-fn_800179FC(arg0,lbl_803EA988); b=-1; MrsUnit_SetResult(arg0,&b); return;
+if(p->f38>=0 && !GnkMsAddMovie(p->f38)) {
+GnkTagErrorf(arg0,lbl_803EA988); b=-1; MrsUnit_SetResult(arg0,&b); return;
 }
 }
 arg0->f4|=0x4000;
 arg0->f58++;
 break;
 case 1:
-if(fn_80011D9C()) {
+if(GnkMsIsMovieEnd()) {
 arg0->f4|=0x8000;
 c=0; MrsUnit_SetResult(arg0,&c);
 }
@@ -139,18 +139,18 @@ break;
 
 
 void MrsMovie_Play(S80092178 *arg0) {
-M2C_UNK fn_800179FC(void *, char *, ...);
+M2C_UNK GnkTagErrorf(void *, char *, ...);
 void MrsUnit_SetResult(void *, s32 *);
 M2C_UNK GnkMsStopMovie(void);
-void fn_80011D88(s32);
-s32 fn_80011DA4(void);
+void GnkMsPauseMovie(s32);
+s32 GnkMsIsMoviePlaying(void);
 s32 GnkMsGetMovie(void);
-s32 fn_80091F34(void);
-s32 fn_80092B6C(s32,s32);
+s32 MrsGetDebugSkip(void);
+s32 MrsPad_IsTrigger(s32,s32);
 s32 __cvt_fp2unsigned(f32);
 void MlSfdDraw_SetColor(s32,s32);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
     s32 spC;
     s32 sp8;
@@ -175,19 +175,19 @@ extern T_lbl_8043B210 lbl_8043B210;
             arg0->f3C = (f32) 1.0f;
         }
         if (!(arg0->f4 & 0x8000)) {
-            fn_800179FC(arg0, lbl_803EA998);
+            GnkTagErrorf(arg0, lbl_803EA998);
             spC = -1;
             MrsUnit_SetResult(arg0, &spC);
             return;
         }
-        fn_80011D88(0);
+        GnkMsPauseMovie(0);
         arg0->f4 = (s32) (arg0->f4 & 0xFFFF7FFF);
         arg0->f94 = (f32) 0.0f;
         arg0->f58 = (s32) (arg0->f58 + 1);
     case 1:
         temp_r30 = GnkMsGetMovie();
         var_r29 = 0;
-        temp_f1 = arg0->f94 + ((f32) lbl_8043B210.f0 * lbl_8043B210.f44);
+        temp_f1 = arg0->f94 + ((f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
         arg0->f94 = temp_f1;
         if (temp_f1 >= arg0->f38) {
             var_r29 = 1;
@@ -201,7 +201,7 @@ extern T_lbl_8043B210 lbl_8043B210;
         }
         break;
     case 2:
-        temp_f1_2 = arg0->f94 + ((f32) lbl_8043B210.f0 * lbl_8043B210.f44);
+        temp_f1_2 = arg0->f94 + ((f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
         arg0->f94 = temp_f1_2;
         if (!(temp_f1_2 < 30.0f)) {
             temp_r5 = arg0->f4;
@@ -211,7 +211,7 @@ extern T_lbl_8043B210 lbl_8043B210;
         }
         break;
     case 3:
-        if ((fn_80011DA4() != 0) || ((fn_80091F34() != 0) && (fn_80092B6C(0, 0x41000) != 0)) || (arg0->f4 & 0x1000)) {
+        if ((GnkMsIsMoviePlaying() != 0) || ((MrsGetDebugSkip() != 0) && (MrsPad_IsTrigger(0, 0x41000) != 0)) || (arg0->f4 & 0x1000)) {
             arg0->f94 = (f32) 0.0f;
             arg0->f4 = (s32) (arg0->f4 | 0x400);
             arg0->f58 = (s32) (arg0->f58 + 1);
@@ -219,7 +219,7 @@ extern T_lbl_8043B210 lbl_8043B210;
             if (arg0->f4 & 0x1000) {
                 var_r29 = GnkMsGetMovie();
                 temp_r30 = 0;
-                temp_f1_3 = arg0->f94 + ((f32) lbl_8043B210.f0 * lbl_8043B210.f44);
+                temp_f1_3 = arg0->f94 + ((f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
                 arg0->f94 = temp_f1_3;
                         if (temp_f1_3 >= arg0->f3C) {
                     temp_r30 = 1;

@@ -1,13 +1,13 @@
 /* Functions from 0x8007513C to 0x80076490, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* S80076298: first parameter of fn_80076298 */
+/* S80076298: first parameter of MrsEffResInfo_ctor */
 #define S80076298_MEMBERS \
     s32 f0; \
     struct T_fn_800762B4_child *f4; \
@@ -15,7 +15,7 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     s32 fC; \
     void *f10;
 typedef struct S80076298 { S80076298_MEMBERS } S80076298;
-/* MrsEffMgr_f98: object behind PushIntArg75:str, PushStringArg75:str, fn_80075208:p, MrsEffMgr_StopEffect:p (+14 more) (inferred from its accesses, s51) */
+/* MrsEffMgr_f98: object behind PushIntArg75:str, PushStringArg75:str, MrsEffMgr_ReleaseRes:p, MrsEffMgr_StopEffect:p (+14 more) (inferred from its accesses, s51) */
 /* GnuPartsEx: GnuParts as this unit uses it (the header struct plus the members this unit accesses) */
 #define GnuPartsEx_MEMBERS \
     s32 f0; \
@@ -105,7 +105,7 @@ typedef struct MrsEffMgr_f98 { MrsEffMgr_f98_MEMBERS } MrsEffMgr_f98;
     s32 fC; \
     s32 f10;
 typedef struct TPushStringArg75_q { TPushStringArg75_q_MEMBERS } TPushStringArg75_q;
-/* S800762B4: first parameter of fn_800762B4 */
+/* S800762B4: first parameter of MrsEffResInfo_dtor */
 #define S800762B4_MEMBERS \
     u8 p0[0x4]; \
     Obj803DFE00V *f4; \
@@ -113,7 +113,7 @@ typedef struct TPushStringArg75_q { TPushStringArg75_q_MEMBERS } TPushStringArg7
     s32 fC; \
     S800762B4 *f10;
 typedef struct S800762B4 { S800762B4_MEMBERS } S800762B4;
-/* S80076350: first parameter of fn_80076350 */
+/* S80076350: first parameter of MrsEffInfo_ctor */
 #define S80076350_MEMBERS \
     struct S80076350_f0 *f0; \
     s32 f4; \
@@ -121,7 +121,7 @@ typedef struct S800762B4 { S800762B4_MEMBERS } S800762B4;
     s32 fC;
 typedef struct S80076350 { S80076350_MEMBERS } S80076350;
 #include "cls/GnuParts.h"
-#include "cls/Obj80409D10.h"
+#include "cls/AmvWorld.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8007523C_sub T_fn_8007523C_sub;
 typedef struct T_fn_8007523C_mgr T_fn_8007523C_mgr;
@@ -193,31 +193,31 @@ struct Obj4 : Obj4Base {
     virtual void set(s32, s32);
 };
 M2C_UNK GnkDelete(void *);
-M2C_UNK fn_800179FC(void *, M2C_UNK *, ...);
-void *fn_80075F80(MrsEffMgr *, u32);
-void *fn_80076368(void *, s32);
+M2C_UNK GnkTagErrorf(void *, M2C_UNK *, ...);
+void *MrsEffMgr_FindEffect(MrsEffMgr *, u32);
+void *MrsEffInfo_dtor(void *, s32);
 
 void *MrsEffMgr_ctor(MrsEffMgr *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
-    void fn_800755C4(MrsEffMgr *);
+    void MrsEffMgr_Clear(MrsEffMgr *);
 
     MrsUnit_ctor(arg0, arg1, 0x11F);
     arg0->f10 = MrsEffMgr_vtbl;
     MrsUnit_AddCommandTable(arg0, MrsEffMgr_CommandTable);
     arg0->f9C = 1;
-    fn_800755C4(arg0);
+    MrsEffMgr_Clear(arg0);
     return arg0;
 }
 
 void *MrsEffMgr_dtor(MrsEffMgr *arg0, s32 arg1) {
     M2C_UNK MrsUnit_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void fn_800755D4(MrsEffMgr *arg0);
+    void MrsEffMgr_Release(MrsEffMgr *arg0);
 
     if (arg0 != NULL) {
         arg0->f10 = MrsEffMgr_vtbl;
-        ((void (*)(void *, void *))fn_800755D4)(arg0, MrsEffMgr_vtbl);
+        ((void (*)(void *, void *))MrsEffMgr_Release)(arg0, MrsEffMgr_vtbl);
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -226,7 +226,7 @@ void *MrsEffMgr_dtor(MrsEffMgr *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80075208(MrsEffMgr *arg0, s32 arg1) {
+void MrsEffMgr_ReleaseRes(MrsEffMgr *arg0, s32 arg1) {
     MrsEffMgr_f98 *p;
 
     p = arg0->f98;
@@ -246,26 +246,26 @@ typedef struct S80076350_f0 {
     s32 fF0;
 } S80076350_f0;
 s32 MrsEffMgr_StartEffect(MrsEffMgr *arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5) {
-    void *fn_80075F44(MrsEffMgr *, s32);
+    void *MrsEffMgr_FindRes(MrsEffMgr *, s32);
     void *GnkNew(s32);
-    void *fn_80076350(S80076350 *);
+    void *MrsEffInfo_ctor(S80076350 *);
     void *GnuEffectParts_Create(s32, s32, M2C_UNK);
     void *MrsGetUnit(s32);
-    void *fn_8007F8AC(void *, u32);
+    void *MrsScene_FindPlane(void *, u32);
     M2C_UNK GnuParts_SetParent(void *, s32);
     S80076298 *found;
     S80076350 *obj;
     T_fn_8007523C_mgr *mgr;
     T_fn_8007523C_sub *sub;
 
-    found = (S80076298 *)fn_80075F44(arg0, arg1);
+    found = (S80076298 *)MrsEffMgr_FindRes(arg0, arg1);
     if (found == NULL) {
-        fn_800179FC(arg0, (s32 *)lbl_803E845C, arg1);
+        GnkTagErrorf(arg0, (s32 *)lbl_803E845C, arg1);
         return 0;
     }
     obj = (S80076350 *)GnkNew(0x10);
     if (obj != NULL) {
-        obj = (S80076350 *)fn_80076350(obj);
+        obj = (S80076350 *)MrsEffInfo_ctor(obj);
     }
     obj->f0 = (S80076350_f0 *)GnuEffectParts_Create(((s32)found->f4), arg2, 0);
     obj->f0->fE8 = (arg4 << 13) | (arg5 << 7) | 2;
@@ -273,7 +273,7 @@ s32 MrsEffMgr_StartEffect(MrsEffMgr *arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg
     mgr = (T_fn_8007523C_mgr *)MrsGetUnit(0x105);
     sub = 0;
     if (arg3 != 0) {
-        sub = (T_fn_8007523C_sub *)fn_8007F8AC(mgr, arg3);
+        sub = (T_fn_8007523C_sub *)MrsScene_FindPlane(mgr, arg3);
     }
     if (sub != NULL) {
         GnuParts_SetParent(obj->f0, sub->fC0);
@@ -298,9 +298,9 @@ void MrsEffMgr_StopEffect(MrsEffMgr *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg
     void **temp_r3;
     void *p;
 
-    temp_r3 = (void **)fn_80075F80(arg0, arg1);
+    temp_r3 = (void **)MrsEffMgr_FindEffect(arg0, arg1);
     if (temp_r3 == NULL) {
-        fn_800179FC(arg0, (s32 *)lbl_803E845C, arg1);
+        GnkTagErrorf(arg0, (s32 *)lbl_803E845C, arg1);
         return;
     }
     p = ((V_fn_80075374_temp_r3 *)(*temp_r3))->f120;
@@ -317,9 +317,9 @@ void MrsEffMgr_CheckEffect(MrsEffMgr *arg0, u32 arg1, s32 arg2) {
     void **temp_r3;
     Obj4 *p;
 
-    temp_r3 = (void **)fn_80075F80(arg0, arg1);
+    temp_r3 = (void **)MrsEffMgr_FindEffect(arg0, arg1);
     if (temp_r3 == NULL) {
-        fn_800179FC(arg0, (s32 *)lbl_803E845C, arg1);
+        GnkTagErrorf(arg0, (s32 *)lbl_803E845C, arg1);
         return;
     }
     p = ((V_fn_800753F4_temp_r3 *)(*temp_r3))->f120;
@@ -328,7 +328,7 @@ void MrsEffMgr_CheckEffect(MrsEffMgr *arg0, u32 arg1, s32 arg2) {
     }
 }
 
-void fn_80075484(u8 *arg0, u32 arg1) {
+void MrsEffMgr_DeleteEffect(u8 *arg0, u32 arg1) {
     u8 *group;
     u8 *cur;
     u8 *prev;
@@ -342,7 +342,7 @@ void fn_80075484(u8 *arg0, u32 arg1) {
                 } else {
                     *(u32 *)(prev + 0xC) = *(u32 *)(cur + 0xC);
                 }
-                fn_80076368(cur, 1);
+                MrsEffInfo_dtor(cur, 1);
                 return;
             }
             prev = cur;
@@ -351,7 +351,7 @@ void fn_80075484(u8 *arg0, u32 arg1) {
 }
 
 void MrsEffMgr_Phase2Pre(MrsEffMgr *arg0) {
-    M2C_UNK fn_800762B4(S800762B4 *, s32);
+    M2C_UNK MrsEffResInfo_dtor(S800762B4 *, s32);
     S800762B4 *e;
     S800762B4 *prev;
     MrsEffMgr_f98 *prevItem;
@@ -372,7 +372,7 @@ void MrsEffMgr_Phase2Pre(MrsEffMgr *arg0) {
                 } else {
                     prevItem->fC = next;
                 }
-                fn_80076368(item, 1);
+                MrsEffInfo_dtor(item, 1);
                 item = next;
             } else {
                 prevItem = item;
@@ -386,7 +386,7 @@ void MrsEffMgr_Phase2Pre(MrsEffMgr *arg0) {
             } else {
                 prev->f10 = next2;
             }
-            fn_800762B4(e, 1);
+            MrsEffResInfo_dtor(e, 1);
             e = next2;
         } else {
             prev = e;
@@ -395,22 +395,22 @@ void MrsEffMgr_Phase2Pre(MrsEffMgr *arg0) {
     }
 }
 
-void fn_800755C4(MrsEffMgr *arg0) {
+void MrsEffMgr_Clear(MrsEffMgr *arg0) {
     arg0->f98 = 0;
     arg0->f94 = 0;
 }
 
-void fn_800755D4(MrsEffMgr *arg0) {
-    M2C_UNK fn_800762B4(S800762B4 *, s32);
+void MrsEffMgr_Release(MrsEffMgr *arg0) {
+    M2C_UNK MrsEffResInfo_dtor(S800762B4 *, s32);
     S800762B4 *p;
     S800762B4 *next;
 
     for (p = (S800762B4 *)arg0->f98; p != NULL; p = next) {
         next = p->f10;
-        fn_800762B4(p, 1);
+        MrsEffResInfo_dtor(p, 1);
     }
     if (arg0->f94 != NULL) {
-        fn_800762B4((S800762B4 *)(arg0->f94), 1);
+        MrsEffResInfo_dtor((S800762B4 *)(arg0->f94), 1);
         arg0->f94 = 0;
     }
 }
@@ -471,7 +471,7 @@ p=((ScriptWord75 *)arg0->f38); src.i.hi=p->i.hi;src.i.lo=p->i.lo;
 IzHslNode_Init(&x);
 switch(arg0->f58) {
 case 0:
-fn_800755D4(arg0);fn_800755C4(arg0);
+MrsEffMgr_Release(arg0);MrsEffMgr_Clear(arg0);
 t0.v=IzHslNode_GetChildNamed(&src,lbl_803E8478,0);x=t0;
 while(IzHslNode_GetKind(&x)!=0xC0) {
 t1.v=IzHslNode_GetChild(&x,0);y=t1;
@@ -500,7 +500,7 @@ t18.v=IzHslNode_GetNext(&w);w=t18;
 t19.v=IzHslNode_GetValue(&w);flag1=t19.i.lo;
 t20.v=IzHslNode_GetNext(&w);w=t20;
 t21.v=IzHslNode_GetValue(&w);flag2=t21.i.lo;
-node=(MrsEffMgr_f98 *)fn_80075F80(arg0,MrsEffMgr_StartEffect(arg0,group,t15.i.lo,t13.i.lo,5,8));
+node=(MrsEffMgr_f98 *)MrsEffMgr_FindEffect(arg0,MrsEffMgr_StartEffect(arg0,group,t15.i.lo,t13.i.lo,5,8));
 node->f4=(T_fn_800762B4_child *)t11.i.lo;
 if(t17.i.lo) ((V_fn_80075B00_void_node *)(*(void **)node))->f11C|=0x8000;
 else ((V_fn_80075B00_void_node *)(*(void **)node))->f11C&=0x7FFF;
@@ -520,7 +520,7 @@ zero=0;MrsUnit_SetResult(arg0,&zero);break;
 }
 }
 
-void *fn_80075F44(MrsEffMgr *arg0, s32 arg1) {
+void *MrsEffMgr_FindRes(MrsEffMgr *arg0, s32 arg1) {
     MrsEffMgr_f98 *p;
 
     p = arg0->f98;
@@ -536,7 +536,7 @@ void *fn_80075F44(MrsEffMgr *arg0, s32 arg1) {
     return p;
 }
 
-void *fn_80075F80(MrsEffMgr *arg0, u32 arg1) {
+void *MrsEffMgr_FindEffect(MrsEffMgr *arg0, u32 arg1) {
     MrsEffMgr_f98 *outer;
     MrsEffMgr_f98 *inner;
 
@@ -563,13 +563,13 @@ void MrsEffMgr_start(void *arg0) {
 }
 
 void MrsEffMgr_stop(MrsEffMgr *arg0) {
-    void fn_800755D4(MrsEffMgr *arg0);
-    void fn_800755C4(MrsEffMgr *);
+    void MrsEffMgr_Release(MrsEffMgr *arg0);
+    void MrsEffMgr_Clear(MrsEffMgr *);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_800755D4(arg0);
-    fn_800755C4(arg0);
+    MrsEffMgr_Release(arg0);
+    MrsEffMgr_Clear(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
@@ -577,10 +577,10 @@ void MrsEffMgr_stop(MrsEffMgr *arg0) {
 void MrsEffMgr_load(MrsEffMgr *arg0) {
 void *GnkNew(s32);
 void *GnkTask_New(s32);
-void *fn_80076298(S80076298 *);
-M2C_UNK fn_800762B4(S800762B4 *,s32);
+void *MrsEffResInfo_ctor(S80076298 *);
+M2C_UNK MrsEffResInfo_dtor(S800762B4 *,s32);
 void MrsMakePath(void **,s32,...);
-void fn_8008F074(void **,s32);
+void MrsGetPathname(void **,s32);
 void MrsUnit_SetResult(void *,s32 *);
 void *GnuEffectFile_ctor2(void *,void *,void *,void *,s32);
 void IzFree(void *,s32);
@@ -597,7 +597,7 @@ void *obj,*str,*str2;
 switch(arg0->f58) {
 case 0:
 if(arg0->f34<2) arg0->f3C=0;
-p=(S80076298 *)fn_80075F44(arg0,arg0->f38);
+p=(S80076298 *)MrsEffMgr_FindRes(arg0,arg0->f38);
 arg0->f94=(MrsEffMgr_f94 *)p;
 if(p) {
 p->fC++;
@@ -605,7 +605,7 @@ arg0->f94=0;
 sp18=1; MrsUnit_SetResult(arg0,&sp18); return;
 }
 p=(S80076298 *)GnkNew(0x14);
-if(p) p=(S80076298 *)fn_80076298(p);
+if(p) p=(S80076298 *)MrsEffResInfo_ctor(p);
 arg0->f94=(MrsEffMgr_f94 *)p;
 a=0;b=0;
 p->f0=arg0->f38;
@@ -613,7 +613,7 @@ obj=GnkTask_New(0x164);
 if(obj) {
 MrsMakePath(&sp14,8,arg0->f38); a=1;
 if(sp14) str=(u8 *)sp14+12; else str=gIzEmptyString;
-fn_8008F074(&sp10,8); b=1;
+MrsGetPathname(&sp10,8); b=1;
 if(sp10) str2=(u8 *)sp10+12; else str2=gIzEmptyString;
 obj=GnuEffectFile_ctor2(obj,arg0,str2,str,1);
 }
@@ -629,10 +629,10 @@ p=(S80076298 *)arg0->f94;
 flags=((s32)p->f4->f4);
 if(flags&0x80000000) return;
 if((flags&0x40000000) || !(flags&0x20000000)) {
-fn_800179FC(arg0, (s32 *)lbl_803E8484, p->f0);
+GnkTagErrorf(arg0, (s32 *)lbl_803E8484, p->f0);
 spC=0;MrsUnit_SetResult(arg0,&spC);
 p=(S80076298 *)arg0->f94;
-if(p) {fn_800762B4((S800762B4 *)p, 1);arg0->f94=0;return;}
+if(p) {MrsEffResInfo_dtor((S800762B4 *)p, 1);arg0->f94=0;return;}
 } else {
 p->f10=arg0->f98;
 arg0->f98=(MrsEffMgr_f98 *)arg0->f94;
@@ -643,7 +643,7 @@ break;
 }
 }
 
-void *fn_80076298(S80076298 *arg0) {
+void *MrsEffResInfo_ctor(S80076298 *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
     arg0->f8 = 0;
@@ -652,7 +652,7 @@ void *fn_80076298(S80076298 *arg0) {
     return arg0;
 }
 
-M2C_UNK fn_800762B4(S800762B4 *arg0, s32 arg1) {
+M2C_UNK MrsEffResInfo_dtor(S800762B4 *arg0, s32 arg1) {
     Obj803DFE00V *child;
     MrsEffMgr_f98 *p;
     MrsEffMgr_f98 *next;
@@ -666,7 +666,7 @@ M2C_UNK fn_800762B4(S800762B4 *arg0, s32 arg1) {
         p = arg0->f8;
         while (p != NULL) {
             next = p->fC;
-            fn_80076368(p, 1);
+            MrsEffInfo_dtor(p, 1);
             p = next;
         }
         if (arg1 > 0) {
@@ -676,7 +676,7 @@ M2C_UNK fn_800762B4(S800762B4 *arg0, s32 arg1) {
     return (M2C_UNK)arg0;
 }
 
-void *fn_80076350(S80076350 *arg0) {
+void *MrsEffInfo_ctor(S80076350 *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
     arg0->f8 = 0;
@@ -684,7 +684,7 @@ void *fn_80076350(S80076350 *arg0) {
     return arg0;
 }
 
-void *fn_80076368(void *arg0, s32 arg1) {
+void *MrsEffInfo_dtor(void *arg0, s32 arg1) {
     s32 temp_cr0_eq;
     Obj803DFE00V *temp_r3;
 

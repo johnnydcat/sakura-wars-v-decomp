@@ -1,18 +1,18 @@
 /* Functions from 0x800AED0C to 0x800AF588, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 typedef struct StrPool_803B9168 { char s0[6]; char s6[33]; char s27[25]; char s40[48]; } StrPool_803B9168;
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 #include "cls/GnuFile.h"
 #include "cls/IzFile.h"
 #include "cls/S80362BB0.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803EC2B0: vtable lbl_803EC2B0 (auto/text_800AED0C.c); ctor/dtor fn_800AED0C, fn_800AEDE4; base Obj803DF4E0 */
-#define Obj803EC2B0_MEMBERS \
+/* GnuEnvChange: vtable GnuEnvChange_vtbl (auto/text_800AED0C.c); ctor/dtor GnuEnvChange_ctor, GnuEnvChange_dtor; base IzBase */
+#define GnuEnvChange_MEMBERS \
     Obj803DF4E0_MEMBERS
-typedef struct Obj803EC2B0 { Obj803EC2B0_MEMBERS } Obj803EC2B0;
+typedef struct GnuEnvChange { GnuEnvChange_MEMBERS } GnuEnvChange;
 /* pointee structs (pointer analysis, s58) */
 extern const StrPool_803B9168 lbl_803B9168;
 extern void *GnuFile_vtbl[];
@@ -44,7 +44,7 @@ struct DelObjC {
 
 M2C_UNK GnkBufferHeapFree(void *);
 
-M2C_UNK fn_800179FC(s32, void *, ...);
+M2C_UNK GnkTagErrorf(s32, void *, ...);
 
 M2C_UNK GnkMainHeapFree(s32, s32);
 
@@ -66,28 +66,28 @@ s32 IzFile_GetSize(void *);
 
  
 
-void * fn_800A81E0(void *arg0, s32 arg1);
+void * GnuFileCacheReq_ctor(void *arg0, s32 arg1);
 
-s32 fn_800A8324(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+s32 GnuFileCacheReq_Store(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
-s32 fn_800A8400(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 GnuFileCacheReq_Fetch(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-s32 fn_800A8570(void *arg0,s32 arg1,s32 arg2,s32 arg3);
+s32 GnuFileCacheReq_Find(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 
-s32 fn_800A8688(void *arg0);
+s32 GnuFileCacheReq_GetSize(void *arg0);
 
 void *GnkNew(s32);
 
 extern u8 DivCg_vtbl[];
 
-s32 fn_800AEDE4(Obj803EC2B0 *arg0, s32 arg1);
+s32 GnuEnvChange_dtor(GnuEnvChange *arg0, s32 arg1);
 /* .data 803EC2B0-803EC2C0 */
-void *lbl_803EC2B0[4] = {
-    0, 0, &fn_800AEDE4, 0
+void *GnuEnvChange_vtbl[4] = {
+    0, 0, &GnuEnvChange_dtor, 0
 };
-M2C_UNK fn_800AED0C(Obj803EC2B0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+M2C_UNK GnuEnvChange_ctor(GnuEnvChange *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK GnkEnvPush();
-    M2C_UNK fn_8000FB90(s32);
+    M2C_UNK GnkEnvSelect(s32);
     M2C_UNK HyEnv_CommitAttr(void *);
     M2C_UNK HyEnv_PushMatrix(void *);
     M2C_UNK HyEnv_PushAttr(void *);
@@ -98,10 +98,10 @@ M2C_UNK fn_800AED0C(Obj803EC2B0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = lbl_803EC2B0;
+    arg0->f10 = GnuEnvChange_vtbl;
     arg0->f0 = 0x47484347;
     GnkEnvPush();
-    fn_8000FB90(arg1);
+    GnkEnvSelect(arg1);
     arg0->f14 = (void *)(gHyCurrentEnv->f120->f42);
     mgr = gHyCurrentEnv;
     HyEnv_CommitAttr(mgr);
@@ -119,14 +119,14 @@ M2C_UNK fn_800AED0C(Obj803EC2B0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-s32 fn_800AEDE4(Obj803EC2B0 *arg0, s32 arg1) {
+s32 GnuEnvChange_dtor(GnuEnvChange *arg0, s32 arg1) {
 extern u8 IzBase_vtbl[];
 extern S80362BB0 *gHyCurrentEnv;
 M2C_UNK HyEnv_PopAttr(void *); M2C_UNK HyEnv_PopMatrix(void *); M2C_UNK HyEnv_CommitAttr(void *); M2C_UNK GnkEnvPop(void); M2C_UNK GnkDelete(void *);
 u64 value;
 S80362BB0 *p;
 if(arg0){
-arg0->f10=lbl_803EC2B0;
+arg0->f10=GnuEnvChange_vtbl;
 if(arg0->f4&0x4000) HyEnv_PopAttr(gHyCurrentEnv);
 if(arg0->f4&0x8000) HyEnv_PopMatrix(gHyCurrentEnv);
 p=gHyCurrentEnv;
@@ -170,9 +170,9 @@ void *GnuFile_ctor(GnuFile *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     arg0->f64 = arg6;
     var_r3 = GnkTask_New(0x158);
     if (var_r3 != 0) {
-        var_r3 = fn_800A81E0(var_r3, (s32)arg0);
+        var_r3 = GnuFileCacheReq_ctor(var_r3, (s32)arg0);
     }
-    arg0->f58 = (Obj803DFE00 *)var_r3;
+    arg0->f58 = (GnkTask *)var_r3;
     arg0->f5C = 0;
     arg0->f3C = 0;
     if (arg2 != 0) {
@@ -239,7 +239,7 @@ void GnuFile_Phase2Pre(GnuFile *arg0) {
         arg0->f4 |= 0x80000000;
         sprintf((s32) arg0->f68, (void *) lbl_803B9168.s0, arg0->f3C, arg0->f40);
         if (arg0->f38 != 0) {
-            fn_800A8570(arg0->f58, (s32) arg0->f68, 0, 0);
+            GnuFileCacheReq_Find(arg0->f58, (s32) arg0->f68, 0, 0);
             arg0->f34 = 1;
         } else {
             arg0->f34 = 2;
@@ -320,7 +320,7 @@ void GnuFile_Phase2Pre(GnuFile *arg0) {
             }
             break;
         }
-        fn_800A8324(arg0->f58, arg0->f48, arg0->f4C, (s32) arg0->f68, arg0->f60, arg0->f64);
+        GnuFileCacheReq_Store(arg0->f58, arg0->f48, arg0->f4C, (s32) arg0->f68, arg0->f60, arg0->f64);
         arg0->f34 = 6;
     case 6:
         w = arg0->f58->f4;
@@ -334,7 +334,7 @@ void GnuFile_Phase2Pre(GnuFile *arg0) {
         }
         break;
     case 7:
-        v = fn_800A8688(arg0->f58);
+        v = GnuFileCacheReq_GetSize(arg0->f58);
         arg0->f4C = v;
         if (v == 0) {
             GnuFile_RetryRead(arg0);
@@ -351,7 +351,7 @@ void GnuFile_Phase2Pre(GnuFile *arg0) {
             }
             break;
         }
-        fn_800A8400(arg0->f58, v, (s32) arg0->f68, arg0->f60, arg0->f64);
+        GnuFileCacheReq_Fetch(arg0->f58, v, (s32) arg0->f68, arg0->f60, arg0->f64);
         arg0->f34 = 9;
     case 9:
         w = arg0->f58->f4;
@@ -390,11 +390,11 @@ void GnuFile_RetryRead(GnuFile *arg0) {
         GnkBufferHeapFree(p);
         arg0->f48 = (s32)NULL;
     }
-    fn_800179FC((s32) arg0, (void *) (lbl_803B9168.s40), arg0->f68);
+    GnkTagErrorf((s32) arg0, (void *) (lbl_803B9168.s40), arg0->f68);
     arg0->f34 = 2;
 }
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 extern u8 GnuMovie_vtbl[];
 

@@ -45,28 +45,28 @@ SECTIONS
     SlgGameInfo_ctor = __ct__13Owner80168DACFv;
     /* VBase803B class family (include/VBase803B.h): the member functions are the game's fn_ functions, and the
        game's thunk names are the compiler-generated virtual-base / non-virtual thunks */
-    __dt__11Obj803B0058Fv = fn_803B01F0;
-    slot2__11Obj803B0058Fv = fn_803B0B20;
-    slot5__11Obj803B0058Fv = fn_803B09DC;
-    slot6__11Obj803B0058Fv = fn_803B034C;
-    __dt__11Obj803B0DFCFv = fn_803B14DC;
-    slot7__11Obj803B0DFCFUl = fn_803B1CC8;
-    slot8__11Obj803B0DFCFUlUl = fn_803B18B8;
-    slot9__11Obj803B0DFCFUl = fn_803B1B38;
-    __dt__11Obj803B0BC0Fv = fn_803B0CB4;
-    fn_803B0B70 = "@80@352@slot2__11Obj803B0058Fv";
-    fn_803B0B84 = "@80@352@slot6__11Obj803B0058Fv";
-    fn_803B0B98 = "@80@352@slot5__11Obj803B0058Fv";
-    fn_803B0BAC = "@80@352@__dt__11Obj803B0058Fv";
-    fn_803B0D68 = "@104@352@slot2__11Obj803B0058Fv";
-    fn_803B0D7C = "@24@352@slot9__11Obj803B0DFCFUl";
-    fn_803B0D90 = "@24@352@slot8__11Obj803B0DFCFUlUl";
-    fn_803B0DA4 = "@24@352@slot7__11Obj803B0DFCFUl";
-    fn_803B0DB8 = "@104@352@slot6__11Obj803B0058Fv";
-    fn_803B0DCC = "@104@352@slot5__11Obj803B0058Fv";
-    fn_803B0DE0 = "@104@352@__dt__11Obj803B0BC0Fv";
-    fn_803B0DF4 = "@80@__dt__11Obj803B0BC0Fv";
-    fn_803B1DDC = "@24@352@__dt__11Obj803B0DFCFv";
+    __dt__11Obj803B0058Fv = MlSfdDraw_dtor;
+    slot2__11Obj803B0058Fv = MlSfdDraw_ReleaseTexture;
+    slot5__11Obj803B0058Fv = MlSfdDraw_CreateTexture;
+    slot6__11Obj803B0058Fv = MlSfdDraw_GetTexture;
+    __dt__11Obj803B0DFCFv = MlSfdWork_dtor;
+    slot7__11Obj803B0DFCFUl = MlSfdWork_CanRelease;
+    slot8__11Obj803B0DFCFUlUl = MlSfdWork_Alloc;
+    slot9__11Obj803B0DFCFUl = MlSfdWork_Free;
+    __dt__11Obj803B0BC0Fv = MlSfdPlayer_dtor;
+    MlSfdDraw_ReleaseTextureThunk = "@80@352@slot2__11Obj803B0058Fv";
+    MlSfdDraw_GetTextureThunk = "@80@352@slot6__11Obj803B0058Fv";
+    MlSfdDraw_CreateTextureThunk = "@80@352@slot5__11Obj803B0058Fv";
+    MlSfdDraw_dtorThunk = "@80@352@__dt__11Obj803B0058Fv";
+    MlSfdPlayer_ReleaseTextureThunk = "@104@352@slot2__11Obj803B0058Fv";
+    MlSfdPlayer_FreeThunk = "@24@352@slot9__11Obj803B0DFCFUl";
+    MlSfdPlayer_AllocThunk = "@24@352@slot8__11Obj803B0DFCFUlUl";
+    MlSfdPlayer_CanReleaseThunk = "@24@352@slot7__11Obj803B0DFCFUl";
+    MlSfdPlayer_GetTextureThunk = "@104@352@slot6__11Obj803B0058Fv";
+    MlSfdPlayer_CreateTextureThunk = "@104@352@slot5__11Obj803B0058Fv";
+    MlSfdPlayer_dtorThunk = "@104@352@__dt__11Obj803B0BC0Fv";
+    MlSfdPlayer_dtorThunk2 = "@80@__dt__11Obj803B0BC0Fv";
+    MlSfdWork_dtorThunk = "@24@352@__dt__11Obj803B0DFCFv";
     /* nw4r::snd::detail::FrameHeap (src/nw4r/snd/snd_FrameHeap.cpp) */
     __dl__FPv = GnkDelete;
     /* nw4r::snd::detail::Channel / ChannelManager (src/nw4r/snd/snd_Channel.cpp) */
@@ -82,9 +82,9 @@ SECTIONS
     /* text_8012DE60: SlgUnitMeteorite_ctor is a C++ constructor */
     __vt__13Actor8012DE60 = SlgUnitMeteorite_vtbl;
     SlgUnitMeteorite_ctor = __ct__13Actor8012DE60FlllPv;
-    /* text_801AC8C0: fn_801AC8C0 is a C++ constructor */
-    __vt__13Actor801AC8C0 = lbl_80406808;
-    fn_801AC8C0 = __ct__13Actor801AC8C0FllUlPC13Param801AC8C0;
+    /* text_801AC8C0: SlgFreeCursorUnit_ctor is a C++ constructor */
+    __vt__13Actor801AC8C0 = SlgFreeCursorUnit_vtbl;
+    SlgFreeCursorUnit_ctor = __ct__13Actor801AC8C0FllUlPC13Param801AC8C0;
     /* text_801FB044: AmvWorld_ctor is a C++ constructor */
     __ct__12Base800177E8Fv = GnkTask_ctor2;
     __vt__12Lwma801FB044 = AmvWorld_vtbl;

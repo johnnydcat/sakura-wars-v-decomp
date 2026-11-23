@@ -2,16 +2,16 @@
 #include "common.h"
 #include "cls/S80022A98.h"
 #include "cls/S80022C50.h"
-#include "cls/Obj803E5180.h"
-#include "cls/Obj803E5460.h"
-#include "cpp/Obj803E5180.hpp"
+#include "cls/AbkAction.h"
+#include "cls/AbkAction602.h"
+#include "cpp/AbkAction.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_80022E30_arg0 { u8 p0[0xC]; s32 *fC; } Vfn_80022E30_arg0;
 typedef struct Vfn_80022978_arg0 { u32 f0; void *f4; struct Obj803E50C8_f8 * f8; void *fC; void *f10; s32 f14; f32 f18; s32 f1C; void *f20; s32 f24; s32 f28; u8 *f2C; } Vfn_80022978_arg0;
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E50C8_f8 Obj803E50C8_f8;
 typedef struct Obj803E52A0_f20 Obj803E52A0_f20;
@@ -96,7 +96,7 @@ s32 IzFtoI(f32);
 
 extern T_lbl_805709A0 *gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef struct UpdateState80022AC8 { u8 p0[0xC]; T_fn_80022AC8_data *data; u32 unk10; s32 flags; f32 time; } UpdateState80022AC8;
 
@@ -135,7 +135,7 @@ Ret80022978 AbkAction_ctor(Vfn_80022978_arg0 *arg0, Obj803E50C8_f20 *arg1, s32 a
     return arg0;
 }
 
-M2C_UNK AbkAction_dtor(Obj803E5180 *arg0, s32 arg1) {
+M2C_UNK AbkAction_dtor(AbkAction *arg0, s32 arg1) {
     void *AbkBase_dtor(void *, s32);
     void AbkDelete(void *);
 
@@ -270,7 +270,7 @@ f32 AbkAction_GetTime(T_fn_80022DB8_arg0 *arg0, u32 arg1) {
     return arg0->f24->f30 - arg0->f10->f14 - arg0->fC->fC;
 }
 
-void fn_80022E1C(Obj803E5460 *arg0) {
+void fn_80022E1C(AbkAction602 *arg0) {
     T_Obj803E5460_28 *temp_r3;
 
     temp_r3 = arg0->f28;
@@ -431,7 +431,7 @@ void fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
     }
 }
 
-f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
+f32 AbkCalcEase(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
     f64 pow(f32, f32);
     s32 IzFtoI(f32);
     f32 IzCosIdx(s32);

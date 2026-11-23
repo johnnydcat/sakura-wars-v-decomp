@@ -3,7 +3,7 @@
 #include "cls/HySysParam.h"
 #include "cls/Obj803B82F8.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 #include "cls/IzPadClient.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
@@ -79,7 +79,7 @@ M2C_UNK MrsPad_ctor(MrsPad *arg0, s32 arg1) {
     void *MrsUnit_ctor(void *, s32, s32);
     void *GnkNew(s32);
     void *GnkPadClient_ctor(void *, s32);
-    extern MrsPad *lbl_8056FE18;
+    extern MrsPad *gMrsPad;
     
     extern void *MrsPad_vtbl[];
     extern const u32 lbl_803B86E8[];
@@ -96,8 +96,8 @@ M2C_UNK MrsPad_ctor(MrsPad *arg0, s32 arg1) {
 
     MrsUnit_ctor(arg0, arg1, 0x101);
     arg0->f10 = MrsPad_vtbl;
-    if (lbl_8056FE18 == NULL) {
-        lbl_8056FE18 = arg0;
+    if (gMrsPad == NULL) {
+        gMrsPad = arg0;
     }
     base = (u8 *) arg0;
     for (i = 0; i < 2; i++) {
@@ -135,14 +135,14 @@ M2C_UNK MrsPad_ctor(MrsPad *arg0, s32 arg1) {
 M2C_UNK GnkTask_Delete(void *);
 void *MrsUnit_dtor(u8 *, s32);
 void *MrsPad_dtor(MrsPad *arg0, s32 arg1) {
-    extern MrsPad *lbl_8056FE18;
+    extern MrsPad *gMrsPad;
     extern void *MrsPad_vtbl[];
     Obj803DFE00V *p;
 
     if (arg0 != NULL) {
         arg0->f10 = MrsPad_vtbl;
-        if (lbl_8056FE18 == arg0) {
-            lbl_8056FE18 = (MrsPad *)NULL;
+        if (gMrsPad == arg0) {
+            gMrsPad = (MrsPad *)NULL;
         }
         p = ((Obj803DFE00V *)arg0->f94);
         if (p != NULL) {
@@ -162,9 +162,9 @@ void *MrsPad_dtor(MrsPad *arg0, s32 arg1) {
     return arg0;
 }
 void MrsPad_Phase1Pre(Sub8009 *arg0) {
-    void fn_80092828(Sub8009 *arg0);
+    void MrsPad_UpdateCursorMove(Sub8009 *arg0);
     void MrsUnit_Phase1Pre(void *);
-    fn_80092828(arg0);
+    MrsPad_UpdateCursorMove(arg0);
     MrsUnit_Phase1Pre((void *)arg0);
 }
 
@@ -174,11 +174,11 @@ typedef struct T80092828_e {
     u8 p30[0x1C];
     u32 f4C;
 } T80092828_e;
-void fn_80092828(Sub8009 *arg0) {
-    extern T_lbl_8043B210 lbl_8043B210;
+void MrsPad_UpdateCursorMove(Sub8009 *arg0) {
+    extern T_lbl_8043B210 gGnkSequenceParam;
     
-    s16 fn_8037F71C(void *, s32);
-    s32 fn_80092AF8(Sub8009 *, s32, s32);
+    s16 IzPadClient_GetAxisRaw(void *, s32);
+    s32 MrsPad_StepAxisLevel(Sub8009 *, s32, s32);
     f32 fn_80293440(f32);
     f32 IzCosIdx(s32);
     f32 IzSinIdx(s32);
@@ -195,10 +195,10 @@ void fn_80092828(Sub8009 *arg0) {
             idx1 = 5;
             idx2 = 4;
         }
-        scale = (f32)lbl_8043B210.f0;
-        p->obj->f2C = scale * lbl_8043B210.f44;
-        p->unk98 = fn_80092AF8(arg0, (s16)fn_8037F71C(p->obj, idx1), p->unk98);
-        p->unk9C = fn_80092AF8(arg0, -(s16)fn_8037F71C(p->obj, idx2), p->unk9C);
+        scale = (f32)gGnkSequenceParam.f0;
+        p->obj->f2C = scale * gGnkSequenceParam.f44;
+        p->unk98 = MrsPad_StepAxisLevel(arg0, (s16)IzPadClient_GetAxisRaw(p->obj, idx1), p->unk98);
+        p->unk9C = MrsPad_StepAxisLevel(arg0, -(s16)IzPadClient_GetAxisRaw(p->obj, idx2), p->unk9C);
         if (p->obj->f4C & 0x02000000) {
             if (p->unk98 == 2 && p->unk9C == 2) f26 = lbl_803B86B8[0];
             else f26 = lbl_803B86B8[3];
@@ -240,7 +240,7 @@ void fn_80092828(Sub8009 *arg0) {
     }
 }
 
-s32 fn_80092AF8(Sub8009 *arg0, s32 arg1, s32 arg2) {
+s32 MrsPad_StepAxisLevel(Sub8009 *arg0, s32 arg1, s32 arg2) {
     extern const s32 lbl_803B8678[];
     extern const s32 lbl_803B868C[];
     s32 i = arg2;
@@ -254,54 +254,54 @@ s32 fn_80092AF8(Sub8009 *arg0, s32 arg1, s32 arg2) {
     return i;
 }
 
-s32 fn_80092B34(u64 arg0) {
-    extern MrsPad *lbl_8056FE18;
+s32 MrsPad_IsHold(u64 arg0) {
+    extern MrsPad *gMrsPad;
 
-    if (lbl_8056FE18 != NULL) {
-        return (lbl_8056FE18->f94->f48 & arg0) != 0;
+    if (gMrsPad != NULL) {
+        return (gMrsPad->f94->f48 & arg0) != 0;
     }
     return 0;
 }
 
-s32 fn_80092B6C(u64 arg0) {
-    extern MrsPad *lbl_8056FE18;
+s32 MrsPad_IsTrigger(u64 arg0) {
+    extern MrsPad *gMrsPad;
 
-    if (lbl_8056FE18 != NULL) {
-        return (lbl_8056FE18->f94->f50 & arg0) != 0;
+    if (gMrsPad != NULL) {
+        return (gMrsPad->f94->f50 & arg0) != 0;
     }
     return 0;
 }
 
-s32 fn_80092BA4(u64 arg0) {
-    extern MrsPad *lbl_8056FE18;
+s32 MrsPad_IsTrigger2(u64 arg0) {
+    extern MrsPad *gMrsPad;
 
-    if (lbl_8056FE18 != NULL) {
-        return (lbl_8056FE18->f94->f50 & arg0) != 0;
+    if (gMrsPad != NULL) {
+        return (gMrsPad->f94->f50 & arg0) != 0;
     }
     return 0;
 }
 
-s32 fn_80092BDC(u64 arg0) {
-    extern MrsPad *lbl_8056FE18;
+s32 MrsPad_IsRepeat(u64 arg0) {
+    extern MrsPad *gMrsPad;
 
-    if (lbl_8056FE18 != NULL) {
-        return (lbl_8056FE18->f94->f60 & arg0) != 0;
+    if (gMrsPad != NULL) {
+        return (gMrsPad->f94->f60 & arg0) != 0;
     }
     return 0;
 }
 
-f32 fn_80092C14(s32 arg0) {
-    f32 fn_8037F7C4(void *, s32);
-    extern MrsPad *lbl_8056FE18;
+f32 MrsPad_GetAxis(s32 arg0) {
+    f32 IzPadClient_GetAxisF(void *, s32);
+    extern MrsPad *gMrsPad;
 
     f32 v;
     f32 min;
     s32 neg;
 
-    if (lbl_8056FE18 == NULL) {
+    if (gMrsPad == NULL) {
         return 0.0f;
     }
-    v = fn_8037F7C4(lbl_8056FE18->f94, arg0);
+    v = IzPadClient_GetAxisF(gMrsPad->f94, arg0);
     neg = v < 0.0f;
     if (neg) {
         v = -v;
@@ -315,12 +315,12 @@ f32 fn_80092C14(s32 arg0) {
     return v;
 }
 
-void fn_80092CA4(f32 *arg0, f32 *arg1, s32 arg2) {
-    extern MrsPad *lbl_8056FE18;
+void MrsPad_GetStickMove(f32 *arg0, f32 *arg1, s32 arg2) {
+    extern MrsPad *gMrsPad;
     T_fn_80092CA4_p *p;
 
-    if (lbl_8056FE18 != NULL) {
-        p = (T_fn_80092CA4_p *)((u8 *) lbl_8056FE18 + arg2 * 0x1C);
+    if (gMrsPad != NULL) {
+        p = (T_fn_80092CA4_p *)((u8 *) gMrsPad + arg2 * 0x1C);
         *arg0 = p->fA0;
         *arg1 = p->fA4;
     } else {
@@ -329,12 +329,12 @@ void fn_80092CA4(f32 *arg0, f32 *arg1, s32 arg2) {
     }
 }
 
-void fn_80092CDC(f32 *arg0, f32 *arg1, s32 arg2) {
-    extern MrsPad *lbl_8056FE18;
+void MrsPad_GetCursorMove(f32 *arg0, f32 *arg1, s32 arg2) {
+    extern MrsPad *gMrsPad;
     T_fn_80092CDC_p *p;
 
-    if (lbl_8056FE18 != NULL) {
-        p = (T_fn_80092CDC_p *)((u8 *) lbl_8056FE18 + arg2 * 0x1C);
+    if (gMrsPad != NULL) {
+        p = (T_fn_80092CDC_p *)((u8 *) gMrsPad + arg2 * 0x1C);
         *arg0 = p->fA8 + p->fA0;
         *arg1 = p->fAC + p->fA4;
     } else {
@@ -344,11 +344,11 @@ void fn_80092CDC(f32 *arg0, f32 *arg1, s32 arg2) {
 }
 
 void fn_80092D24(f32 *arg0, f32 *arg1) {
-    M2C_UNK fn_8037F934(s32, f32 *, f32 *);
-    extern MrsPad *lbl_8056FE18;
+    M2C_UNK IzPadClient_GetPointerPos(s32, f32 *, f32 *);
+    extern MrsPad *gMrsPad;
 
-    if (lbl_8056FE18 != NULL) {
-        fn_8037F934(((s32)lbl_8056FE18->f94), arg0, arg1);
+    if (gMrsPad != NULL) {
+        IzPadClient_GetPointerPos(((s32)gMrsPad->f94), arg0, arg1);
     } else {
         *arg1 = 0.0f;
         *arg0 = 0.0f;
@@ -356,13 +356,13 @@ void fn_80092D24(f32 *arg0, f32 *arg1) {
 }
 
 s32 fn_80092D54(void) {
-    M2C_UNK fn_8037F958(s32);
-    extern MrsPad *lbl_8056FE18;
+    M2C_UNK IzPadClient_IsPointerValid(s32);
+    extern MrsPad *gMrsPad;
     MrsPad *p;
 
-    p = lbl_8056FE18;
+    p = gMrsPad;
     if (p != NULL) {
-        return fn_8037F958(((s32)p->f94));
+        return IzPadClient_IsPointerValid(((s32)p->f94));
     }
     return 0;
 }
@@ -376,22 +376,22 @@ typedef struct T80092D70_a {
     u8 p0[0x8C];
     T80092D70_a_elem f8C[1];
 } T80092D70_a;
-s32 fn_80092D70(s32 arg0) {
+s32 MrsPad_GetDeviceType(s32 arg0) {
     s32 IzPadClient_GetDeviceType(s32);
-    extern MrsPad *lbl_8056FE18;
+    extern MrsPad *gMrsPad;
 
-    if (lbl_8056FE18 != NULL) {
-        return IzPadClient_GetDeviceType(((T80092D70_a *)lbl_8056FE18)->f8C[arg0].f8);
+    if (gMrsPad != NULL) {
+        return IzPadClient_GetDeviceType(((T80092D70_a *)gMrsPad)->f8C[arg0].f8);
     }
     return 0xFD;
 }
 
 void fn_80092D94(s32 arg0) {
     M2C_UNK fn_8037F9B8(s32, s32);
-    extern MrsPad *lbl_8056FE18;
+    extern MrsPad *gMrsPad;
     MrsPad *p;
 
-    p = lbl_8056FE18;
+    p = gMrsPad;
     if (p == NULL) {
         return;
     }
@@ -451,6 +451,6 @@ extern const Init8009 lbl_803B8778[6] = {
     { { { 0, 0, 1, 0x40 }, { 0x10, 0 }, { 0x20, 0 } }, 4 }
 };
 
-MrsPad *lbl_8056FE18 = 0;
+MrsPad *gMrsPad = 0;
 
 } /* extern "C" */

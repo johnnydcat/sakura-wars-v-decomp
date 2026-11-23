@@ -1,7 +1,7 @@
 /* Functions from 0x800AA110 to 0x800AA45C, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S800AA110: first parameter of fn_800AA110 */
+/* S800AA110: first parameter of GnuCod_Load */
 #define S800AA110_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -66,8 +66,8 @@ typedef struct Triple {
 
 extern Triple SysOption_State1_pmf;
 
-s32 fn_800AA110(S800AA110 *arg0,const T_fn_800AA110_arg1 *arg1) {
- void fn_800AA45C(void*);
+s32 GnuCod_Load(S800AA110 *arg0,const T_fn_800AA110_arg1 *arg1) {
+ void GnuCod_Release(void*);
  s32 GnkNewArray(s32);
  M2C_UNK GnkDeleteArray(s32);
  s32 offset;
@@ -75,7 +75,7 @@ s32 fn_800AA110(S800AA110 *arg0,const T_fn_800AA110_arg1 *arg1) {
  u32 i,v;
  T_fn_800AA110_record *record;
  s32 j;
- fn_800AA45C(arg0);
+ GnuCod_Release(arg0);
  if(arg1->f0==0x47434F44){
  v=arg1->f4;
  v=__rlwimi((v>>8)&0xFF00,v,8,24,31)|__rlwimi((v<<8)&0xFF0000,v,24,0,7);
@@ -122,13 +122,13 @@ s32 fn_800AA110(S800AA110 *arg0,const T_fn_800AA110_arg1 *arg1) {
  arg0->f4|=0x40000000;
  return 0;
 }
-void fn_800AA45C(void *arg0);
+void GnuCod_Release(void *arg0);
 
 void *GnkNew(s32);
 
 u8 DivCg_vtbl[];
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 u8 GnuMovie_vtbl[];
 

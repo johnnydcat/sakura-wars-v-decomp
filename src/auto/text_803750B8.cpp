@@ -1,7 +1,7 @@
 /* Functions from 0x803750B8 to 0x80375B94, a part of text_80373770.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/IzFileBase.h"
-#include "cpp/Obj803DF4E0.hpp"
+#include "cpp/IzBase.hpp"
 
 typedef struct Str803D9E58 {
     /* 0x000 */ char s0[0x41]; /* "IzAdxFile warning: seeking position is not on a sector bound" */
@@ -30,7 +30,7 @@ M2C_UNK IzWarning(void *, ...);
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -59,7 +59,7 @@ struct ObjVt18 : ObjBase {
     virtual void s3();
     virtual void s4();
 };
-s32 fn_8037C364(void *arg0);
+s32 IzFileServer_CloseIdleFile(void *arg0);
 
 M2C_UNK GnkDelete(void *);
 
@@ -125,7 +125,7 @@ s32 IzAdxFile_Close(IzAdxFile *arg0, void *unused1);
 
 s32 IzAdxFile_Close(IzAdxFile *arg0, void *unused1) {
     M2C_UNK ADXF_Close(s32);
-    void fn_80375EC0(void);
+    void IzAdx_DecOpenCount(void);
     s32 handle;
 
     handle = arg0->f88;
@@ -134,7 +134,7 @@ s32 IzAdxFile_Close(IzAdxFile *arg0, void *unused1) {
         arg0->f88 = 0;
         arg0->f84 = 1;
         arg0->f16 = 0;
-        fn_80375EC0();
+        IzAdx_DecOpenCount();
         return 1;
     }
     return 0;
@@ -145,10 +145,10 @@ s32 ADXF_Open(s32,s32);
 s32 fn_8022B43C(s32);
 s32 ADXF_OpenAfs(s32,s32);
 s32 ADXF_GetStat(s32);
-s32 fn_80375EA0(void);
-void fn_80375EB0(void);
-void fn_80375EC0(void);
-s32 fn_80375ED8(void);
+s32 IzAdx_GetMaxFiles(void);
+void IzAdx_IncOpenCount(void);
+void IzAdx_DecOpenCount(void);
+s32 IzAdx_GetOpenCount(void);
 s32 fn_80375EE0(void);
 s32 IzFileBase_Fail(void*,s32);
 Obj804393A0_f8C *p;
@@ -162,23 +162,23 @@ else if(arg0->f88) return 1;
 arg0->f38++;
 case 1:
 t=fn_80375EE0();
-if((u32)fn_80375EA0()<=t) return IzFileBase_Fail(arg0,10);
-t=fn_80375ED8()+fn_80375EE0();
-if((u32)fn_80375EA0()>t) { fn_80375EB0(); arg0->f38++; }
-else { fn_8037C364(((void*)arg0->f30)); return 0; }
+if((u32)IzAdx_GetMaxFiles()<=t) return IzFileBase_Fail(arg0,10);
+t=IzAdx_GetOpenCount()+fn_80375EE0();
+if((u32)IzAdx_GetMaxFiles()>t) { IzAdx_IncOpenCount(); arg0->f38++; }
+else { IzFileServer_CloseIdleFile(((void*)arg0->f30)); return 0; }
 case 2:
 if(arg0->f8C) {
-if(arg0->f94==-1) { fn_80375EC0(); return IzFileBase_Fail(arg0,10); }
+if(arg0->f94==-1) { IzAdx_DecOpenCount(); return IzFileBase_Fail(arg0,10); }
 arg0->f88=ADXF_OpenAfs(arg0->f90,arg0->f94);
 } else {
 arg0->f88=ADXF_Open(arg0->f20,arg0->f98);
-if(!arg0->f88) { fn_80375EC0(); return IzFileBase_Fail(arg0,10); }
+if(!arg0->f88) { IzAdx_DecOpenCount(); return IzFileBase_Fail(arg0,10); }
 }
 arg0->f38++;
 case 3:
 if(!fn_8022B43C(arg0->f88)) {
 if(ADXF_GetStat(arg0->f88)==4) {
-fn_80375EC0();
+IzAdx_DecOpenCount();
 return IzFileBase_Fail(arg0,10);
 }
 return 0;
@@ -188,7 +188,7 @@ return 1;
 }
 }
 
-s32 fn_80375474(void) {
+s32 IzAdxFile_Slot14(void) {
     return 1;
 }
 
@@ -278,7 +278,7 @@ case 4: arg0->f84=4; return IzFileBase_Fail(arg0,12);
 }
 }
 
-s32 fn_8037571C(void) {
+s32 IzAdxFile_Slot20(void) {
     return 1;
 }
 
@@ -328,7 +328,7 @@ s32 ADXF_OpenAfs(s32,s32);
 s32 ADXF_GetStat(s32);
 M2C_UNK fn_80248F78(void);
 M2C_UNK fn_80248F7C(void);
-void fn_80375EC0(void);
+void IzAdx_DecOpenCount(void);
 s32 IzFileBase_Fail(void*,s32);
 Obj804393A0_f8C *p;
 switch(arg0->f38) {
@@ -350,7 +350,7 @@ arg0->f38++;
 case 2:
 if(!fn_8022B43C(arg0->f88)) {
 if(ADXF_GetStat(arg0->f88)==4) {
-fn_80375EC0();
+IzAdx_DecOpenCount();
 return IzFileBase_Fail(arg0,10);
 }
 return 0;
@@ -362,14 +362,14 @@ return 1;
 }
 }
 
-s32 fn_80375A10(void) {
+s32 IzAdxFile_Slot30(void) {
     return 1;
 }
 
-void fn_80375A18(ObjVt18 *arg0) {
+void IzAdxFile_GetSizeSync(ObjVt18 *arg0) {
     arg0->s4();
 }
-void fn_80375A28(Obj804395E4V *arg0) {
+void IzAdxFile_SeekSync(Obj804395E4V *arg0) {
     arg0->slot8();
 }
 
@@ -409,17 +409,17 @@ fn_80248F7C();
 return ret;
 }
 
-s32 fn_80375B8C(void) {
+s32 IzAdxFile_Slot3C(void) {
     return 1;
 }
 
-s32 fn_80375EA0(void);
+s32 IzAdx_GetMaxFiles(void);
 
-void fn_80375EB0(void);
+void IzAdx_IncOpenCount(void);
 
-void fn_80375EC0(void);
+void IzAdx_DecOpenCount(void);
 
-s32 fn_80375ED8(void);
+s32 IzAdx_GetOpenCount(void);
 
 s32 fn_80375EE0(void);
 
@@ -438,10 +438,10 @@ s32 IzFileBase_Fail(void *arg0, s32 arg1);
 
 void *IzAdxFile_vtbl[18] = {
     0, 0, &IzAdxFile_dtor, &IzAdxFile_Close,
-    &IzAdxFile_Open, &fn_80375474, &IzAdxFile_GetSize, &IzAdxFile_Read,
-    &fn_8037571C, &IzAdxFile_ReadStream, &IzAdxFile_Seek, &IzAdxFile_OpenSync,
-    &fn_80375A10, &fn_80375A18, &IzAdxFile_ReadSync, &fn_80375B8C,
-    &fn_80375A28, 0
+    &IzAdxFile_Open, &IzAdxFile_Slot14, &IzAdxFile_GetSize, &IzAdxFile_Read,
+    &IzAdxFile_Slot20, &IzAdxFile_ReadStream, &IzAdxFile_Seek, &IzAdxFile_OpenSync,
+    &IzAdxFile_Slot30, &IzAdxFile_GetSizeSync, &IzAdxFile_ReadSync, &IzAdxFile_Slot3C,
+    &IzAdxFile_SeekSync, 0
 };
 
 extern const Str803D9E58 lbl_803D9E58 = {

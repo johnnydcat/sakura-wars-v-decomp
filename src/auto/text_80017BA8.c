@@ -1,7 +1,7 @@
 /* Functions from 0x80017BA8 to 0x80017BB8, a part of text_80017464.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 void GnkSetSystemParam(s32 arg0) {
     extern s32 gGnkSystemParam;
@@ -22,7 +22,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
+/* MrsDebugScene_SInit is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
 s32 gGnkSystemParam = 0;

@@ -1,7 +1,7 @@
 /* Functions from 0x801BE204 to 0x801BE388, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/SlgUnitStateBase.h"
-#include "cls/Obj80406808.h"
+#include "cls/SlgFreeCursorUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_fn_80197728_801BE204: first parameter of fn_80197728 */
 #define S_fn_80197728_801BE204_MEMBERS \
@@ -46,7 +46,7 @@ static inline void *Manager951B4(s32 offset) { return gSlgMain ? ((void **)gSlgM
 
 void SlgUnitStateBase_Phase3Pre();
 
-void fn_801A5B18(void *, s32, s32, s32, s32, f32);
+void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
 static void fn_80197728(S_fn_80197728_801BE204 *arg0) {
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
@@ -56,7 +56,7 @@ static void fn_80197728(S_fn_80197728_801BE204 *arg0) {
 
 M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 const char lbl_805737B0[5] = "STAY";  /* 0x805737B0 */
 const char lbl_805737B8[5] = "BOOT";  /* 0x805737B8 */
@@ -74,9 +74,9 @@ const char lbl_80573810[8] = "HELP ME";  /* 0x80573810 */
 const char lbl_80573818[7] = "CUSTOM";  /* 0x80573818 */
 
 M2C_UNK SlgUnitStateBase_dtor(s32);
-extern void fn_800F0240();
-extern void fn_800F02DC();
-extern void fn_800F292C();
+extern void SlgMsgNode_OnMessage();
+extern void SlgUnitStateBase_CanChangeState();
+extern void SlgUnitStateBase_Exit();
 void SlgUnitStateBase_dtor_thunk(s32 arg0);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -114,8 +114,8 @@ void *SlgUnitStateBase_vtbl[22] = {
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateBase_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateBase_Kill, 0, 0,
-    &SlgUnitStateBase_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_800F292C,
-    &fn_800F02DC, 0
+    &SlgUnitStateBase_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgUnitStateBase_Exit,
+    &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80406F80 size 0x58 */
 
 typedef struct Str803C45E8 {
@@ -181,9 +181,9 @@ M2C_UNK SlgUnitStateBase_Phase4Pre(SlgUnitStateBase *arg0) {
     arg0->f5C = arg0->f5C + v;
 }
 
-void fn_801BE378(SlgUnitStateAreaMove *arg0) {
-    void fn_801A5B18(void *, s32, s32, s32, s32, f32);
-    ((void (*)(s32)) fn_801A5B18)((s32)arg0->f4C);
+void SlgUnitStateBase_RequestState(SlgUnitStateAreaMove *arg0) {
+    void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
+    ((void (*)(s32)) SlgUnit_RequestState)((s32)arg0->f4C);
 }
 
 void SlgUnitStateBase_dtor_thunk(s32 arg0) {

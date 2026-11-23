@@ -120,7 +120,7 @@ void *HyCamera_ctor3(void *arg0, s32 arg1) {
 }
 
 void *HyCamera_dtor(HyBase *arg0, s32 arg1) {
-    M2C_UNK fn_803A1454(void *);
+    M2C_UNK HyCamData_Release(void *);
     M2C_UNK HyBase_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
     extern void *HyCamera_vtbl[8];
@@ -128,7 +128,7 @@ void *HyCamera_dtor(HyBase *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)HyCamera_vtbl);
         if (((s32)arg0->f4) & 0x20000000) {
-            fn_803A1454(&arg0->f3C);
+            HyCamData_Release(&arg0->f3C);
         }
         HyBase_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -138,11 +138,11 @@ void *HyCamera_dtor(HyBase *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8035E7B0(void) {
+void HyCamera_Slot0C(void) {
 
 }
 
-void fn_8035E7B4(void) {
+void HyCamera_Slot10(void) {
 
 }
 
@@ -345,7 +345,7 @@ s32 HyCamera_ApplyMotionMatrix(HyCamera *arg0, S8035F118 *arg1) {
     M2C_UNK HyCamera_UpdateMatrix();
     M2C_UNK IzMtx_Concat(void *, void *, void *);
     s32 HyCamData_Init(void *, s32);
-    M2C_UNK fn_803A1454(void *);
+    M2C_UNK HyCamData_Release(void *);
     M2C_UNK HyCamData_CalcViewMtx(void *, void *);
     M2C_UNK HyCamMotionData_Eval(void *, void *);
     u8 sp8[0x30];
@@ -363,7 +363,7 @@ s32 HyCamera_ApplyMotionMatrix(HyCamera *arg0, S8035F118 *arg1) {
         HyCameraMotion_GetFrame(arg1);
         HyCamMotionData_Eval(sp38, arg1->f3C);
         HyCamData_CalcViewMtx(sp8, sp38);
-        fn_803A1454(sp38);
+        HyCamData_Release(sp38);
         p = (u8 *) arg0 + 0x90;
         IzMtx_Concat(p, sp8, p);
         arg0->fF4 = 0;
@@ -386,7 +386,7 @@ arg0->fF4=1;
 #pragma scheduling reset
 M2C_UNK HyCamera_TranslateLocal(HyCamera *arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2);
 M2C_UNK HyCamera_TranslateLocal(HyCamera *arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
-    extern u8 lbl_804396A0[48];
+    extern u8 gIzIdentityMtx[48];
     M2C_UNK HyPointsToAngles(void *, s32, s32);
     M2C_UNK IzMtx_Copy();
     M2C_UNK IzMtx_CopyRotZYX(void *, void *, s32, s32, s32);
@@ -402,7 +402,7 @@ M2C_UNK HyCamera_TranslateLocal(HyCamera *arg0, f32 x, f32 y, f32 z, s32 arg1, s
     v[1] = y;
     v[2] = z;
     v[3] = 1.0f;
-    IzMtx_Copy(m, lbl_804396A0);
+    IzMtx_Copy(m, gIzIdentityMtx);
     IzMtx_CopyRotZYX(m, m, t[0], t[1], t[2]);
     IzMtx_MultVecRot(out, m, v);
     HyCamera_Translate(arg0, out[0], out[1], out[2], arg1, arg2);
@@ -480,6 +480,6 @@ M2C_UNK HyBase_ctor(void *arg0, s32 arg1);
 
 #pragma force_active on
 void *HyCamera_vtbl[8] = {
-    0, 0, &HyCamera_dtor, &fn_8035E7B0,
-    &fn_8035E7B4, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    0, 0, &HyCamera_dtor, &HyCamera_Slot0C,
+    &HyCamera_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };  /* 0x804389C0 size 0x20 */

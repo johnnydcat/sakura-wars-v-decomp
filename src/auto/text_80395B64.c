@@ -97,19 +97,19 @@ const s32 lbl_803DB588[4] = {0x0, 0x0, 0x1, 0x2};
 const s32 lbl_803DB598[8] = {0x1, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
 const s32 lbl_803DB5B8[4] = {0x0, 0x1, 0x2, 0x3};
 
-void fn_8039281C(s32 arg0, s32 arg1);
+void HyPrimList_SetZMode(s32 arg0, s32 arg1);
 
-void fn_80392830(s32 arg0, s32 arg1);
+void HyPrimList_SetBlendMode(s32 arg0, s32 arg1);
 
-void fn_80392844(s32 arg0, s32 arg1);
+void HyPrimList_SetTexFilter(s32 arg0, s32 arg1);
 
-void fn_80392858(s32 arg0, s32 arg1);
+void HyPrimList_SetTexWrap(s32 arg0, s32 arg1);
 
-s32 fn_80392C64(s32 arg0, s32 arg1);
+s32 HyPrimList_AddTexture(s32 arg0, s32 arg1);
 
-void fn_8039316C(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3);
+void HyPrimList_AddTexVerts(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3);
 
-s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 HyPrimList_AddTexVertsMtx(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void IzVec2_TransformAffine(f32 *arg0, f32 *arg1);
 
@@ -173,10 +173,10 @@ void HySprData_DrawQuads(void *arg0, S80395B64_p1 *arg1, s32 arg2, s32 arg3, s32
     } else {
         op = 3;
     }
-    fn_8039281C((s32)arg0, dst);
-    fn_80392830((s32)arg0, src);
-    fn_80392858((s32)arg0, op);
-    fn_80392844((s32)arg0, cull);
+    HyPrimList_SetZMode((s32)arg0, dst);
+    HyPrimList_SetBlendMode((s32)arg0, src);
+    HyPrimList_SetTexWrap((s32)arg0, op);
+    HyPrimList_SetTexFilter((s32)arg0, cull);
     for (; count > 0; arg4 += 2, count--) {
         node = (S80395B64_node *)((u8 *)arg2 + *(s16 *)arg4 * 0xA0);
         flags = ((u32 *)arg3)[*(s16 *)arg4];
@@ -187,34 +187,34 @@ void HySprData_DrawQuads(void *arg0, S80395B64_p1 *arg1, s32 arg2, s32 arg3, s32
         key = __lwbrx(&kw, 0);
         if (key != tex) {
             tex = key;
-            fn_80392C64((s32)arg0, key);
+            HyPrimList_AddTexture((s32)arg0, key);
         }
         if (noDst == 0) {
             v = lbl_803DB588[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
-                fn_8039281C((s32)arg0, v);
+                HyPrimList_SetZMode((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
             v = lbl_803DB598[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
-                fn_80392830((s32)arg0, v);
+                HyPrimList_SetBlendMode((s32)arg0, v);
             }
         }
         if (noOp == 0) {
             v = lbl_803DB5B8[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
-                fn_80392858((s32)arg0, v);
+                HyPrimList_SetTexWrap((s32)arg0, v);
             }
         }
         if (noCull == 0) {
             v = (flags >> 20) & 1;
             if (v != cull) {
                 cull = v;
-                fn_80392844((s32)arg0, v);
+                HyPrimList_SetTexFilter((s32)arg0, v);
             }
         }
         anim = (S80395B64_anim *)node->f9C;
@@ -266,7 +266,7 @@ void HySprData_DrawQuads(void *arg0, S80395B64_p1 *arg1, s32 arg2, s32 arg3, s32
         color.value = seq->f28; vt[2].c = MULC(color.value);
         color.value = seq->f2C; vt[3].c = MULC(color.value);
 #undef MULC
-        fn_8039316C((M2C_UNK)arg0, (M2C_UNK)vt, 4, 4);
+        HyPrimList_AddTexVerts((M2C_UNK)arg0, (M2C_UNK)vt, 4, 4);
     }
 }
 
@@ -329,10 +329,10 @@ void HySprData_DrawQuadsEx(void *p0, S80395B64_p1 *arg1, s32 p2, s32 p3, s32 p4,
     } else {
         op = 3;
     }
-    fn_8039281C((s32)arg0, dst);
-    fn_80392830((s32)arg0, src);
-    fn_80392858((s32)arg0, op);
-    fn_80392844((s32)arg0, cull);
+    HyPrimList_SetZMode((s32)arg0, dst);
+    HyPrimList_SetBlendMode((s32)arg0, src);
+    HyPrimList_SetTexWrap((s32)arg0, op);
+    HyPrimList_SetTexFilter((s32)arg0, cull);
     for (; count > 0; arg4 += 2, count--) {
         node = (S80395B64_node *)(arg2 + *(s16 *)arg4 * 0xA0);
         flags = arg3[*(s16 *)arg4];
@@ -343,34 +343,34 @@ void HySprData_DrawQuadsEx(void *p0, S80395B64_p1 *arg1, s32 p2, s32 p3, s32 p4,
         key = __lwbrx(&kw, 0);
         if (key != tex) {
             tex = key;
-            fn_80392C64((s32)arg0, key);
+            HyPrimList_AddTexture((s32)arg0, key);
         }
         if (noDst == 0) {
             v = lbl_803DB588[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
-                fn_8039281C((s32)arg0, v);
+                HyPrimList_SetZMode((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
             v = lbl_803DB598[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
-                fn_80392830((s32)arg0, v);
+                HyPrimList_SetBlendMode((s32)arg0, v);
             }
         }
         if (noOp == 0) {
             v = lbl_803DB5B8[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
-                fn_80392858((s32)arg0, v);
+                HyPrimList_SetTexWrap((s32)arg0, v);
             }
         }
         if (noCull == 0) {
             v = (flags >> 20) & 1;
             if (v != cull) {
                 cull = v;
-                fn_80392844((s32)arg0, v);
+                HyPrimList_SetTexFilter((s32)arg0, v);
             }
         }
         anim = (S80395B64_anim *)node->f9C;
@@ -420,7 +420,7 @@ void HySprData_DrawQuadsEx(void *p0, S80395B64_p1 *arg1, s32 p2, s32 p3, s32 p4,
         color.value = seq->f28; vt[2].c = MULC(color.value);
         color.value = seq->f2C; vt[3].c = MULC(color.value);
 #undef MULC
-        fn_8039318C((s32)arg0, (s32)vt, 4, 4, arg6);
+        HyPrimList_AddTexVertsMtx((s32)arg0, (s32)vt, 4, 4, arg6);
     }
 }
 

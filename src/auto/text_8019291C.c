@@ -46,7 +46,7 @@ void SlgUnitStateCounterattacked_Kill(void) {
     SlgUnitStateBase_Kill();
 }
 
-void fn_80192970(void) {
+void SlgUnitStateCounterattacked_Slot4C(void) {
 
 }
 
@@ -86,7 +86,7 @@ static void fn_80197728(S_fn_80197728_8019291C *arg0) {
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
 
@@ -98,13 +98,13 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 
-extern void fn_800F0240();
-extern void fn_800F02DC();
+extern void SlgMsgNode_OnMessage();
+extern void SlgUnitStateBase_CanChangeState();
 void *SlgUnitStateCounterattacked_vtbl[22] = {
     0, 0, &SlgUnitStateCounterattacked_dtor, &IzTask_Phase1Pre,
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateBase_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateCounterattacked_Kill, 0, 0,
-    &SlgUnitStateCounterattacked_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_80192970,
-    &fn_800F02DC, 0
+    &SlgUnitStateCounterattacked_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgUnitStateCounterattacked_Slot4C,
+    &SlgUnitStateBase_CanChangeState, 0
 };

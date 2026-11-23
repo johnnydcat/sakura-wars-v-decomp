@@ -19,7 +19,7 @@ typedef struct Obj803E6D38_f2C Obj803E6D38_f2C;
 struct Obj803E6D38_f2C { Obj803E6D38_f2C_MEMBERS };
 extern void *AbkAction0_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 

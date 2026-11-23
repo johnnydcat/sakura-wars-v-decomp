@@ -1,6 +1,6 @@
 #ifndef CLS_S80061720_H
 #define CLS_S80061720_H
-/* S80061720: first parameter of fn_80061720 */
+/* S80061720: first parameter of CollResult_Init */
 #define S80061720_MEMBERS \
     u8 p0[0x60]; \
     f32 f60; \

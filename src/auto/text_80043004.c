@@ -1,6 +1,6 @@
 /* Functions from 0x80043004 to 0x80043300, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_Obj803E5DF8_2C: what AbkAction615.f2C points to (struct conversion, step 5) */
 #define T_Obj803E5DF8_2C_MEMBERS \
@@ -51,7 +51,7 @@ struct T_Obj803E5DF8_28_f30 { T_Obj803E5DF8_28_f30_MEMBERS };
 struct T_fn_80043004_found { T_fn_80043004_found_MEMBERS };
 extern void *AbkAction615_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -62,7 +62,7 @@ M2C_UNK AbkNew(s32 arg0);
 
 void AbkDelete(void);
 
-void * fn_8001FE80(void *arg0, s32 arg1);
+void * AbkData_GetResource(void *arg0, s32 arg1);
 
 void AbkAction_ResetParams(void);
 
@@ -92,7 +92,7 @@ void AbkAction_AddParam(void);
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *AbkAction615_ctor(AbkAction615 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
- void *fn_8001FE80(void *,s32);
+ void *AbkData_GetResource(void *,s32);
  
  T_Obj803E5DF8_28 *data; u32 count; T_fn_80043004_found *found;
  u32 index; T_Obj803E5DF8_28_f30 *table; u32 raw;
@@ -105,7 +105,7 @@ void *AbkAction615_ctor(AbkAction615 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
   count=table->f18;
   if(ABDA_SWAP32(index)<ABDA_SWAP32(count)) {
    raw=*table->f1C[ABDA_SWAP32(index)];
-   found=fn_8001FE80(arg0->f8,ABDA_SWAP32(raw));
+   found=AbkData_GetResource(arg0->f8,ABDA_SWAP32(raw));
    raw=arg0->f2C->f8;
    if((s32)ABDA_SWAP32(raw)<found->f3C) {
     return arg0;
@@ -146,8 +146,8 @@ s32 AbkAction615_GetType(void) {
 
 void AbkAction615_CalcUpdate(AbkAction615 *arg0) {
 
-void *fn_8001FE80(void *,s32);
-void fn_8036AFA8(void *,u32,void *,u32);
+void *AbkData_GetResource(void *,s32);
+void HyObject_SetTextureSlot(void *,u32,void *,u32);
 void *result;
 T_T_Obj803E5DF8_28_20 *o;
 u32 raw;
@@ -161,10 +161,10 @@ o->fB0=0.0f;
 o->fB4=1.0f;
 o->fB8=1.0f;
 raw=*(arg0->f28->f30)->f1C[ABDA_SWAP32(arg0->f2C->f4)];
-result=fn_8001FE80(arg0->f8,ABDA_SWAP32(raw));
+result=AbkData_GetResource(arg0->f8,ABDA_SWAP32(raw));
 raw2=arg0->f2C->f8;
 raw=arg0->f2C->f0;
-fn_8036AFA8((void *)arg0->f28->f20,ABDA_SWAP32(raw),result,ABDA_SWAP32(raw2));
+HyObject_SetTextureSlot((void *)arg0->f28->f20,ABDA_SWAP32(raw),result,ABDA_SWAP32(raw2));
 if (ABDA_SWAP32(arg0->f2C->fC) != 0) {
 arg0->f28->f58|=1;
 }

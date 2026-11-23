@@ -4,13 +4,13 @@
 #include "cls/MrsResource.h"
 #include "cls/MrsUnit.h"
 #include "cls/GnuParts.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* T8006FB40_arg1: object behind fn_8006FB40:arg1 (inferred from its accesses, s51) */
+/* T8006FB40_arg1: object behind MrsFaceResource_ClearEntry:arg1 (inferred from its accesses, s51) */
 #define T8006FB40_arg1_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -80,12 +80,12 @@ typedef struct S8006FE78 { S8006FE78_MEMBERS } S8006FE78;
     struct T_fn_8006FFBC_e * fB4; \
     struct Obj803DFE00V * fB8;
 typedef struct S8006FFBC { S8006FFBC_MEMBERS } S8006FFBC;
-/* S80070A14: first parameter of fn_80070A14 */
+/* S80070A14: first parameter of MrsFaceObj_init */
 #define S80070A14_MEMBERS \
     u8 p0[0x12C]; \
     TPushIntArg6FBD4_str *f12C;
 typedef struct S80070A14 { S80070A14_MEMBERS } S80070A14;
-/* S80070A60: first parameter of fn_80070A60 */
+/* S80070A60: first parameter of MrsFaceObj_status */
 #define S80070A60_MEMBERS \
     u8 p0[0x10C]; \
     u32 f10C;
@@ -171,7 +171,7 @@ typedef union { u64 v; ScriptPair i; } ScriptWord;
 void *IzHslElement_AddChild(void *);
 void IzFree(void *, s32);
 M2C_UNK MrsUnit_SetResult(void *, s32 *);
-M2C_UNK fn_800179FC(void *, char *, ...);
+M2C_UNK GnkTagErrorf(void *, char *, ...);
 
 /* ---- types and data of the file's static initialiser (defined at the end; merged from auto/text_80070C78.c) ---- */
 typedef struct { u32 a, b, c; } Ptmf_80070C78;
@@ -183,12 +183,12 @@ typedef struct { Ent_80070C78 ent[3]; } Tbl_803E7D98;
 extern const Tbl_803E7C98 MrsFaceResource_CommandTable;
 extern u32 lbl_803E7D70[0x6];
 extern u32 lbl_803E7D88[0x4];
-extern const Tbl_803E7D98 lbl_803E7D98;
+extern const Tbl_803E7D98 MrsFaceObj_CommandTable;
 extern u32 lbl_803E7DD4[0x5];
 extern u32 lbl_803E7DE8[0x6];
 extern u32 MrsFaceRes_vtbl[0x10];
-extern u32 lbl_803E7E40[0x4];
-extern u32 lbl_803E7E50[0x8];
+extern u32 MrsFaceObj_vtbl[0x4];
+extern u32 MrsFaceObjParts_vtbl[0x8];
 extern u32 MrsFaceResource_vtbl[0x10];
 
 static inline void PushIntArg6FBD4(T8006FBD4_p *list, s32 v) {
@@ -200,45 +200,45 @@ static inline void PushIntArg6FBD4(T8006FBD4_p *list, s32 v) {
     q->f8 = 0;
 }
 
-void fn_8006FB64(void *arg0, T_fn_8006FFBC_e *arg1);
+void MrsFaceResource_KillEntry(void *arg0, T_fn_8006FFBC_e *arg1);
 void *MrsFaceRes_dtor(MrsFaceRes *arg0, s32 arg1);
 M2C_UNK MrsResource_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
 void *GnkTask_New(s32);
 void *MrsGrLoader_ctor(void *, void *, s32, s32, s32, s32);
-u32 *fn_80077FA8(void *);
+u32 *MrsGrLoader_GetData(void *);
 void *GnuTexture_ctor2(void *, void *, void *);
 
 void *MrsFaceResource_ctor(MrsFaceResource *arg0, void *arg1, s32 arg2) {
     void MrsUnit_ctor(void *, void *, s32);
     void MrsUnit_AddCommandTable(void *, void *);
-    M2C_UNK fn_8006FA7C(MrsFaceResource *);
+    M2C_UNK MrsFaceResource_Clear(MrsFaceResource *);
     void *GnkNewArray(s32);
-    void fn_8006FB40(s32, T8006FB40_arg1 *);
+    void MrsFaceResource_ClearEntry(s32, T8006FB40_arg1 *);
     s32 i;
 
     MrsUnit_ctor(arg0, arg1, 0x109);
     arg0->f10 = MrsFaceResource_vtbl;
     arg0->f0 = 0x5243464D;
     MrsUnit_AddCommandTable(arg0, (void *)&MrsFaceResource_CommandTable);
-    fn_8006FA7C(arg0);
+    MrsFaceResource_Clear(arg0);
     arg0->f98 = arg2;
     arg0->f94 = (s32)GnkNewArray(arg2 * 0x14);
     for (i = 0; i < arg0->f98; i++) {
-        fn_8006FB40((s32) arg0, (T8006FB40_arg1 *)((arg0->f94) + i * 0x14));
+        MrsFaceResource_ClearEntry((s32) arg0, (T8006FB40_arg1 *)((arg0->f94) + i * 0x14));
     }
     return arg0;
 }
 
 void *MrsFaceResource_dtor(MrsFaceResource *arg0, s32 arg1) {
     M2C_UNK GnkDeleteArray(s32);
-    void fn_8006FA9C(MrsFaceResource *);
+    void MrsFaceResource_Release(MrsFaceResource *);
     M2C_UNK MrsUnit_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != 0) {
         arg0->f10 = MrsFaceResource_vtbl;
-        fn_8006FA9C(arg0);
+        MrsFaceResource_Release(arg0);
         if (arg0->f94 != 0) {
             GnkDeleteArray(arg0->f94);
             arg0->f94 = 0;
@@ -251,28 +251,28 @@ void *MrsFaceResource_dtor(MrsFaceResource *arg0, s32 arg1) {
     return arg0;
 }
 
-M2C_UNK fn_8006FA7C(MrsFaceResource *arg0) {
-    void fn_8006FB40(s32, T8006FB40_arg1 *);
+M2C_UNK MrsFaceResource_Clear(MrsFaceResource *arg0) {
+    void MrsFaceResource_ClearEntry(s32, T8006FB40_arg1 *);
 
     arg0->f94 = 0;
     arg0->f98 = 0;
     arg0->fB0 = 0;
     arg0->fB4 = 0;
     arg0->fB8 = 0;
-    fn_8006FB40((s32) arg0, (T8006FB40_arg1 *)arg0->f9C);
+    MrsFaceResource_ClearEntry((s32) arg0, (T8006FB40_arg1 *)arg0->f9C);
 }
 
-void fn_8006FA9C(MrsFaceResource *arg0) {
+void MrsFaceResource_Release(MrsFaceResource *arg0) {
     s32 ofs;
     s32 i;
     Obj803DFE00V *obj;
 
     if ((arg0->f94) != 0) {
         for (i = 0, ofs = 0; i < arg0->f98; ofs += 0x14, i++) {
-            fn_8006FB64(arg0, (T_fn_8006FFBC_e *)((arg0->f94) + ofs));
+            MrsFaceResource_KillEntry(arg0, (T_fn_8006FFBC_e *)((arg0->f94) + ofs));
         }
     }
-    fn_8006FB64(arg0, (T_fn_8006FFBC_e *)arg0->f9C);
+    MrsFaceResource_KillEntry(arg0, (T_fn_8006FFBC_e *)arg0->f9C);
     obj = ((Obj803DFE00V *)arg0->fB8);
     if (obj != 0) {
         obj->m800074F8();
@@ -280,7 +280,7 @@ void fn_8006FA9C(MrsFaceResource *arg0) {
     }
 }
 
-void fn_8006FB40(s32 arg0, T8006FB40_arg1 *arg1) {
+void MrsFaceResource_ClearEntry(s32 arg0, T8006FB40_arg1 *arg1) {
     arg1->f0 = 0;
     arg1->f4 = 0;
     arg1->f8 = 0;
@@ -290,7 +290,7 @@ void fn_8006FB40(s32 arg0, T8006FB40_arg1 *arg1) {
     arg1->f10 = 0;
 }
 
-void fn_8006FB64(void *arg0, T_fn_8006FFBC_e *arg1) {
+void MrsFaceResource_KillEntry(void *arg0, T_fn_8006FFBC_e *arg1) {
     Obj803DFE00V *obj;
 
     obj = arg1->f0;
@@ -400,13 +400,13 @@ void MrsFaceResource_start(void *arg0) {
 }
 
 void MrsFaceResource_stop(MrsFaceResource *arg0) {
-    void fn_8006FA9C(MrsFaceResource *);
-    M2C_UNK fn_8006FA7C(MrsFaceResource *);
+    void MrsFaceResource_Release(MrsFaceResource *);
+    M2C_UNK MrsFaceResource_Clear(MrsFaceResource *);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_8006FA9C(arg0);
-    fn_8006FA7C(arg0);
+    MrsFaceResource_Release(arg0);
+    MrsFaceResource_Clear(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
@@ -454,12 +454,12 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
             arg0->f48 = 0;
         }
         if (arg0->f48 < 0 || arg0->f48 >= arg0->f98) {
-            fn_800179FC(arg0, (char *)base->msg0);
+            GnkTagErrorf(arg0, (char *)base->msg0);
             goto fail;
         }
         arg0->fB4 = (T_fn_8006FFBC_e *)(arg0->f94 + arg0->f48 * 0x14);
-        fn_8006FB64(arg0, (T_fn_8006FFBC_e *)arg0->fB4);
-        fn_8006FB40((s32)arg0, (T8006FB40_arg1 *)arg0->fB4);
+        MrsFaceResource_KillEntry(arg0, (T_fn_8006FFBC_e *)arg0->fB4);
+        MrsFaceResource_ClearEntry((s32)arg0, (T8006FB40_arg1 *)arg0->fB4);
         arg0->f58++;
     case 1:
         o = arg0->fB8;
@@ -482,7 +482,7 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
             break;
         }
         if ((flags & 0x40000000) || !(flags & 0x20000000)) {
-            fn_800179FC(arg0, (char *)base->msg1);
+            GnkTagErrorf(arg0, (char *)base->msg1);
             goto fail;
         }
         if (flags & 0x80) {
@@ -492,9 +492,9 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
         }
         arg0->f58++;
     case 3:
-        hdr = fn_80077FA8(arg0->fB4->f4);
+        hdr = MrsGrLoader_GetData(arg0->fB4->f4);
         if (hdr[0] != 0x41464345) {
-            fn_800179FC(arg0, (char *)base->msg2);
+            GnkTagErrorf(arg0, (char *)base->msg2);
             goto fail;
         }
         off = hdr[2];
@@ -509,7 +509,7 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
         chunk = (T_fn_8006FFBC_chunk *)(((u8 *)sec) + hsize);
         for (i = 0; i < count; i++) {
             if (chunk->f0 != 0x48544558) {
-                fn_800179FC(arg0, (char *)base->msg2);
+                GnkTagErrorf(arg0, (char *)base->msg2);
                 goto fail;
             }
             t16a = cur->f10;
@@ -543,7 +543,7 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
             break;
         }
         if ((flags & 0x40000000) || !(flags & 0x20000000)) {
-            fn_800179FC(arg0, (char *)base->msg3);
+            GnkTagErrorf(arg0, (char *)base->msg3);
             goto fail;
         }
         arg0->f58++;
@@ -570,7 +570,7 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
 #pragma pop
 
 void MrsFaceResource_change(MrsFaceResource *arg0) {
-    M2C_UNK fn_800179FC(void *, char *, ...);
+    M2C_UNK GnkTagErrorf(void *, char *, ...);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp14;
     s32 sp10;
@@ -588,14 +588,14 @@ void MrsFaceResource_change(MrsFaceResource *arg0) {
         return;
     }
     if (arg0->f38 < 0 || arg0->f38 >= arg0->f98) {
-        fn_800179FC(arg0, (char *)lbl_803E7D70);
+        GnkTagErrorf(arg0, (char *)lbl_803E7D70);
         sp10 = -1;
         MrsUnit_SetResult(arg0, &sp10);
         return;
     }
     entry = (MrsFaceResource_fB0 *)((arg0->f94) + arg0->f38 * 0x14);
     if (!(entry->f10 & 0x8000)) {
-        fn_800179FC(arg0, (char *)lbl_803E7D88);
+        GnkTagErrorf(arg0, (char *)lbl_803E7D88);
         spC = -1;
         MrsUnit_SetResult(arg0, &spC);
         return;
@@ -624,14 +624,14 @@ void MrsFaceResource_purge(void *arg0) {
 
     self = (Self *) arg0;
     if (self->cur != 0 && self->cur != self->inl) {
-        fn_8006FB64(self, (T_fn_8006FFBC_e *)self->inl);
+        MrsFaceResource_KillEntry(self, (T_fn_8006FFBC_e *)self->inl);
         IzMemCopy(self->inl, self->cur, 0x14);
-        fn_8006FB40((s32) self, (T8006FB40_arg1 *)self->cur);
+        MrsFaceResource_ClearEntry((s32) self, (T8006FB40_arg1 *)self->cur);
         self->cur = self->inl;
     }
     for (i = 0, ofs = 0; i < self->count; ofs += 0x14, i++) {
-        fn_8006FB64(self, (T_fn_8006FFBC_e *)(self->list + ofs));
-        fn_8006FB40((s32) self, (T8006FB40_arg1 *)(self->list + ofs));
+        MrsFaceResource_KillEntry(self, (T_fn_8006FFBC_e *)(self->list + ofs));
+        MrsFaceResource_ClearEntry((s32) self, (T8006FB40_arg1 *)(self->list + ofs));
     }
     obj = self->obj;
     if (obj != 0) {
@@ -674,14 +674,14 @@ void MrsFaceResource_loadhsl(S8006FFBC *arg0) {
  }
 }
 
-void fn_80070748(Obj803E7E50 *arg0)
+void MrsFaceObjParts_Draw(MrsFaceObjParts *arg0)
 {
   u32 new_var2;
-  void fn_803629A8(s32, void *, s32);
+  void HyEnv_SetDrawTextureIndexed(s32, void *, s32);
   int new_var;
   u32 IzTexInfo_GetWidth(void *);
   u32 IzTexInfo_GetHeight(void *);
-  void fn_80362428(void *, s32, s32);
+  void HyDrawTexPoly(void *, s32, s32);
   Quad70748 quad;
   f32 width;
   f32 height;
@@ -710,7 +710,7 @@ void fn_80070748(Obj803E7E50 *arg0)
     }
     if (texture)
     {
-      fn_803629A8(gHyCurrentEnv, texture, 0);
+      HyEnv_SetDrawTextureIndexed(gHyCurrentEnv, texture, 0);
       if ((texture->f3C) > 0)
       {
         n = IzTexInfo_GetWidth(((u8 *) (*(texture->f44))) + 0x68);
@@ -741,29 +741,29 @@ void fn_80070748(Obj803E7E50 *arg0)
       quad.v[3].x = width;
       quad.v[3].y = height;
       quad.v[3].color = color;
-      fn_80362428(&quad, 4, new_var);
+      HyDrawTexPoly(&quad, 4, new_var);
     }
   }
 }
 
-void *fn_800708C8(Obj803E7E40 *arg0) {
+void *MrsFaceObj_ctor(MrsFaceObj *arg0) {
     M2C_UNK MrsResObject_ctor(void *);
     M2C_UNK GnuParts_ctor(void *);
-    Obj803E7E50 *p;
+    MrsFaceObjParts *p;
 
     MrsResObject_ctor(arg0);
-    arg0->f10 = lbl_803E7E40;
+    arg0->f10 = MrsFaceObj_vtbl;
     p = &arg0->f1C;
     GnuParts_ctor(p);
-    p->f10 = lbl_803E7E50;
+    p->f10 = MrsFaceObjParts_vtbl;
     p->f110 = 0;
     p->f0 = 0x4543464D;
     arg0->f0 = 0x5449464D;
-    arg0->f18 = (void *)&lbl_803E7D98;
+    arg0->f18 = (void *)&MrsFaceObj_CommandTable;
     return arg0;
 }
 
-void *fn_80070950(void *arg0, s32 arg1) {
+void *MrsFaceObjParts_dtor(void *arg0, s32 arg1) {
     M2C_UNK GnuParts_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
@@ -776,7 +776,7 @@ void *fn_80070950(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_800709A8(Obj803E7E40 *arg0, s32 arg1) {
+void *MrsFaceObj_dtor(MrsFaceObj *arg0, s32 arg1) {
     M2C_UNK GnuParts_dtor(void *, s32);
     M2C_UNK MrsResObject_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
@@ -793,7 +793,7 @@ void *fn_800709A8(Obj803E7E40 *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_80070A14(S80070A14 *arg0,const T_fn_80070A14_arg1 *arg1) {
+s32 MrsFaceObj_init(S80070A14 *arg0,const T_fn_80070A14_arg1 *arg1) {
     M2C_UNK GnkErrorf(void *, ...);
     TPushIntArg6FBD4_str *p;
     TPushIntArg6FBD4_str *q;
@@ -808,7 +808,7 @@ s32 fn_80070A14(S80070A14 *arg0,const T_fn_80070A14_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_80070A60(S80070A60 *arg0, T_fn_8006FE78_temp_r3 *arg1) {
+s32 MrsFaceObj_status(S80070A60 *arg0, T_fn_8006FE78_temp_r3 *arg1) {
     M2C_UNK GnkErrorf(void *, ...);
     s32 type;
 
@@ -843,7 +843,7 @@ void *MrsFaceRes_ctor(MrsFaceRes *arg0, M2C_UNK arg1, s32 arg2) {
     if (p != 0) {
         p = (MrsFaceResource *)(MrsFaceResource_ctor(p, (void *)arg0, arg2));
     }
-    arg0->f38 = (Obj803DFE00 *)p;
+    arg0->f38 = (GnkTask *)p;
     return arg0;
 }
 
@@ -886,7 +886,7 @@ void MrsFaceRes_Phase2Pre(MrsFaceRes *arg0) {
     arg0->f4 = arg0->f4 & 0xBFFFFFFF;
 }
 
-s32 fn_80070C70(s32 arg0) {
+s32 MrsFaceObj_GetParts(s32 arg0) {
     return arg0 + 0x1C;
 }
 
@@ -911,7 +911,7 @@ extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 extern void IzTask_Kill();
 extern void GnuParts_ResetState();
-extern void fn_800B7520();
+extern void GnuParts_GetNodeIndex();
 extern void GnuParts_CalcMatrix();
 extern void MrsUnit_Phase1Pre();
 extern void IzTask_Phase2Pre();
@@ -919,12 +919,12 @@ extern void MrsUnit_PrintStatus();
 extern __declspec(section ".data") const Tbl_803E7C98 MrsFaceResource_CommandTable = { { { 0x1, (u32)&lbl_8056EF30 }, { 0x2, (u32)&lbl_8056EF38 }, { 0x3, (u32)&lbl_8056EF40 }, { 0x1131000, (u32)&lbl_8056EF48 }, { 0x1131001, (u32)&lbl_8056EF50 }, { 0x1131002, (u32)&lbl_8056EF58 }, { 0x0, (u32)&lbl_8056EF60 } }, "face load out of range", "Fail Read Face", "Not Face File", "Fail Read Face Tex" };
 __declspec(section ".data") u32 lbl_803E7D70[0x6] = { 0x66616365, 0x20696420, 0x6F757420, 0x6F662072, 0x616E6765, 0x0 };
 __declspec(section ".data") u32 lbl_803E7D88[0x4] = { 0x66616365, 0x206E6F74, 0x206C6F61, 0x64656400 };
-extern __declspec(section ".data") const Tbl_803E7D98 lbl_803E7D98 = { { { 0x1, (u32)&lbl_8056EF68 }, { 0x3, (u32)&lbl_8056EF70 }, { 0x0, 0x0 } } };
+extern __declspec(section ".data") const Tbl_803E7D98 MrsFaceObj_CommandTable = { { { 0x1, (u32)&lbl_8056EF68 }, { 0x3, (u32)&lbl_8056EF70 }, { 0x0, 0x0 } } };
 __declspec(section ".data") u32 lbl_803E7DD4[0x5] = { 0x5B537072, 0x6974655D, 0x4E6F2052, 0x65736F75, 0x72636500 };
 __declspec(section ".data") u32 lbl_803E7DE8[0x6] = { 0x5B537072, 0x6974655D, 0x556E6B6E, 0x6F776E20, 0x53746174, 0x75730000 };
 __declspec(section ".data") u32 MrsFaceRes_vtbl[0x10] = { 0x0, 0x0, (u32)MrsFaceRes_dtor, (u32)IzTask_Phase1Pre, (u32)IzTask_Phase1Post, (u32)MrsFaceRes_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsFaceRes_IsType, 0x0 };
-__declspec(section ".data") u32 lbl_803E7E40[0x4] = { 0x0, 0x0, (u32)fn_800709A8, (u32)fn_80070C70 };
-__declspec(section ".data") u32 lbl_803E7E50[0x8] = { 0x0, 0x0, (u32)fn_80070950, (u32)fn_80070748, (u32)GnuParts_ResetState, (u32)fn_800B7520, (u32)GnuParts_CalcMatrix, 0x0 };
+__declspec(section ".data") u32 MrsFaceObj_vtbl[0x4] = { 0x0, 0x0, (u32)MrsFaceObj_dtor, (u32)MrsFaceObj_GetParts };
+__declspec(section ".data") u32 MrsFaceObjParts_vtbl[0x8] = { 0x0, 0x0, (u32)MrsFaceObjParts_dtor, (u32)MrsFaceObjParts_Draw, (u32)GnuParts_ResetState, (u32)GnuParts_GetNodeIndex, (u32)GnuParts_CalcMatrix, 0x0 };
 __declspec(section ".data") u32 MrsFaceResource_vtbl[0x10] = { 0x0, 0x0, (u32)MrsFaceResource_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsFaceResource_SaveHsl, (u32)MrsUnit_PrintStatus };
 static Ptmf_80070C78 lbl_803E7EB0 = { 0x0, 0xFFFFFFFF, (u32)MrsFaceResource_start };
 static Ptmf_80070C78 lbl_803E7EBC = { 0x0, 0xFFFFFFFF, (u32)MrsFaceResource_stop };
@@ -932,8 +932,8 @@ static Ptmf_80070C78 lbl_803E7EC8 = { 0x0, 0xFFFFFFFF, (u32)MrsFaceResource_load
 static Ptmf_80070C78 lbl_803E7ED4 = { 0x0, 0xFFFFFFFF, (u32)MrsFaceResource_load };
 static Ptmf_80070C78 lbl_803E7EE0 = { 0x0, 0xFFFFFFFF, (u32)MrsFaceResource_change };
 static Ptmf_80070C78 lbl_803E7EEC = { 0x0, 0xFFFFFFFF, (u32)MrsFaceResource_purge };
-static Ptmf_80070C78 lbl_803E7EF8 = { 0x0, 0xFFFFFFFF, (u32)fn_80070A14 };
-static Ptmf_80070C78 lbl_803E7F04 = { 0x0, 0xFFFFFFFF, (u32)fn_80070A60 };
+static Ptmf_80070C78 lbl_803E7EF8 = { 0x0, 0xFFFFFFFF, (u32)MrsFaceObj_init };
+static Ptmf_80070C78 lbl_803E7F04 = { 0x0, 0xFFFFFFFF, (u32)MrsFaceObj_status };
 extern Pmf lbl_803C9750;
 void MrsFaceResource_SInit(void) {
     *(Pmf *)&MrsFaceResource_CommandTable.ent[0].fn = *(Pmf *)&lbl_803E7EB0;
@@ -943,9 +943,9 @@ void MrsFaceResource_SInit(void) {
     *(Pmf *)&MrsFaceResource_CommandTable.ent[4].fn = *(Pmf *)&lbl_803E7EE0;
     *(Pmf *)&MrsFaceResource_CommandTable.ent[5].fn = *(Pmf *)&lbl_803E7EEC;
     *(Pmf *)&MrsFaceResource_CommandTable.ent[6].fn = lbl_803C9750;
-    *(Pmf *)&lbl_803E7D98.ent[0].fn = *(Pmf *)&lbl_803E7EF8;
-    *(Pmf *)&lbl_803E7D98.ent[1].fn = *(Pmf *)&lbl_803E7F04;
-    *(Pmf *)&lbl_803E7D98.ent[2].fn = lbl_803C9750;
+    *(Pmf *)&MrsFaceObj_CommandTable.ent[0].fn = *(Pmf *)&lbl_803E7EF8;
+    *(Pmf *)&MrsFaceObj_CommandTable.ent[1].fn = *(Pmf *)&lbl_803E7F04;
+    *(Pmf *)&MrsFaceObj_CommandTable.ent[2].fn = lbl_803C9750;
 }
 
 #pragma force_active on

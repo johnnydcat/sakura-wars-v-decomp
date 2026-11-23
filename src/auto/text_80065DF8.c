@@ -1,6 +1,6 @@
 /* Functions from 0x80065DF8 to 0x80065FB4, a part of text_80064BD8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 /* S80065DF8_item: pointer type inferred from use (tinf): GnkDebugPrintHeapInfo:item */
 #define S80065DF8_item_MEMBERS \
     s8 f0; \
@@ -25,7 +25,7 @@ typedef struct Str803B7D90 {
 } Str803B7D90;
 extern const Str803B7D90 lbl_803B7D90;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 M2C_UNK GnkPrintf(const void *arg0, ...);
 

@@ -424,7 +424,7 @@ void IzColorMod_SetAdd2(const S8039BFA8 *arg0) {
     IzRState_Invalidate(8);
 }
 
-T_lbl_8056E4A0 *fn_8039C068(void) {
+T_lbl_8056E4A0 *IzColorMod_GetFlagState(void) {
     extern T_lbl_8056E4A0 lbl_8056E4A0;
 
     return &lbl_8056E4A0;
@@ -437,9 +437,9 @@ T_lbl_8056E5B8 *IzColorMod_GetState(void) {
 }
 
 void IzColorMod_Apply0(Color4f *out, Color4f *input) {
- T_lbl_8056E4A0 *fn_8039C068(void); T_lbl_8056E5B8 *IzColorMod_GetState(void);
+ T_lbl_8056E4A0 *IzColorMod_GetFlagState(void); T_lbl_8056E5B8 *IzColorMod_GetState(void);
  Color4f u, v, t, w;
- s32 flags=((s32)fn_8039C068()->f3C);
+ s32 flags=((s32)IzColorMod_GetFlagState()->f3C);
  Color4f *p=IzColorMod_GetState()->reg;
  out->r=(flags&1?p:input)->r;
  out->g=(flags&1?p:input)->g;
@@ -457,7 +457,7 @@ void IzColorMod_Apply0(Color4f *out, Color4f *input) {
 }
 
 void IzColorMod_Apply1(Color4f *out, Color4f *in) {
- u32 flags=fn_8039C068()->f3C;
+ u32 flags=IzColorMod_GetFlagState()->f3C;
  T_lbl_8056E5B8 *state =IzColorMod_GetState();
  Color4f mul, add, tempMul, tempAdd;
  out->r=(flags&0x10 ? &state->reg[1]:in)->r;
@@ -485,10 +485,10 @@ tempMul.a=out->a*state->reg[5].a;
 }
 
 void IzColorMod_Apply2(f32 *out, f32 *input) {
-T_lbl_8056E4A0 *fn_8039C068(void);
+T_lbl_8056E4A0 *IzColorMod_GetFlagState(void);
 T_lbl_8056E5B8 *IzColorMod_GetState(void);
 Color4f mul, add;
-u32 flags = fn_8039C068()->f3C;
+u32 flags = IzColorMod_GetFlagState()->f3C;
 T_lbl_8056E5B8 *state = IzColorMod_GetState();
 out[0] = (flags & 0x100 ? &state->reg[2].r:input)[0];
 out[1] = (flags & 0x100 ? &state->reg[2].r:input)[1];
@@ -517,7 +517,7 @@ add=temp;
 void IzColorMod_Apply3(Color4f *out, Color4f *in) {
     Color4f mul, add;
     Color4f tmpMul, tmpAdd;
-    u32 flags = fn_8039C068()->f3C;
+    u32 flags = IzColorMod_GetFlagState()->f3C;
     T_lbl_8056E5B8 *state = IzColorMod_GetState();
     out->r = (flags & 0x1000 ? &state->reg[3] : in)->r;
     out->g = (flags & 0x1000 ? &state->reg[3] : in)->g;

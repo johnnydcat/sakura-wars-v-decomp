@@ -7,7 +7,7 @@ typedef struct S8039290C_f0 S8039290C_f0;
     s32 f8; \
     struct S8039290C_f0_fC *fC;
 struct S8039290C_f0 { S8039290C_f0_MEMBERS };
-/* S8039290C: first parameter of fn_8039290C, fn_80394D28, fn_80395254 */
+/* S8039290C: first parameter of HyPrimList_Draw, HyPrimList_SetupRender, HyPrimList_DrawTexVerts */
 #define S8039290C_MEMBERS \
     struct S8039290C_f0 *f0; \
     void *f4; \

@@ -430,7 +430,7 @@ typedef struct Str803C0CA8 {
     /* 0x093 */ char s93[0x31]; /* "[Error][SLG][GINF] Load game information failed." */
     /* 0x0C4 */ u8 padC4[0x4];
 } Str803C0CA8;
-extern const Str803C0CA8 lbl_803C0CA8;
+extern const Str803C0CA8 SlgGameInfoStrings2;
 extern s32 lbl_8056FF6C;
 extern T_lbl_805709A0 *gHyCurrentEnv;
 extern const f32 lbl_805731D0; extern const f32 lbl_805731D4; extern const f32 lbl_805731D8; extern const f32 lbl_805731DC;
@@ -474,7 +474,7 @@ M2C_UNK IzFree(void *,M2C_UNK);
 
 #pragma cplusplus on
 
-extern "C" s32 fn_801CC084(s32);
+extern "C" s32 SlgGetCharCategory(s32);
 
 extern "C" void IzVec_Normalize(void *, void *);
 
@@ -522,12 +522,12 @@ Owner80168DAC::Owner80168DAC() {
 void *SlgGameInfo_dtor(SlgGameInfo *arg0, s32 arg1) {
     M2C_UNK SlgHsl_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
-    void fn_8016904C();
+    void SlgGameInfo_Release();
     extern void *SlgGameInfo_vtbl[];
 
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)SlgGameInfo_vtbl);
-        fn_8016904C(arg0, ((M2C_UNK *)SlgGameInfo_vtbl));
+        SlgGameInfo_Release(arg0, ((M2C_UNK *)SlgGameInfo_vtbl));
         SlgHsl_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -541,7 +541,7 @@ s32 SlgGameInfo_Create(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK IzHslNode_Init(void *);
     M2C_UNK IzHsl_Setup(void *, s32);
     s32 IzHsl_GetRoot(void *, s32);
-    extern const char lbl_803C0C78[];
+    extern const char SlgGameInfoStrings[];
     u8 sp10[8];
     u8 sp8[8];
 
@@ -560,12 +560,12 @@ s32 SlgGameInfo_Create(s32 arg0, s32 arg1, s32 arg2) {
             }
         }
     }
-    GnkErrorf((lbl_803C0C78));
+    GnkErrorf((SlgGameInfoStrings));
     return 0;
 }
 
-void fn_8016904C(SlgGameInfo *arg0);
-void fn_8016904C(SlgGameInfo *arg0) {
+void SlgGameInfo_Release(SlgGameInfo *arg0);
+void SlgGameInfo_Release(SlgGameInfo *arg0) {
 M2C_UNK GnkDeleteArray(s32);
 s32 off2;
 T_fn_8016904C_q *q;
@@ -682,7 +682,7 @@ T_fn_801692F4_ret *fn_801692F4(RecordTables *arg0) {
 s32 fn_80169420(RecordTables *arg0, s32 arg1) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     Variant v;
     T801692F4_obj *obj;
     s32 result;
@@ -712,7 +712,7 @@ s32 fn_80169420(RecordTables *arg0, s32 arg1) {
     if (arg1 == 1) {
         return fn_801692F4(arg0)->f0;
     }
-    if (fn_801CC084(arg1) == 0) {
+    if (SlgGetCharCategory(arg1) == 0) {
         return fn_80169180(arg0, arg1)->f0;
     }
     return 0;
@@ -721,7 +721,7 @@ s32 fn_80169420(RecordTables *arg0, s32 arg1) {
 s32 fn_8016951C(RecordTables *arg0, s32 arg1) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     Variant v;
     T801692F4_obj *obj;
     s32 result;
@@ -751,7 +751,7 @@ s32 fn_8016951C(RecordTables *arg0, s32 arg1) {
     if (arg1 == 1) {
         return fn_801692F4(arg0)->f4;
     }
-    if (fn_801CC084(arg1) == 0) {
+    if (SlgGetCharCategory(arg1) == 0) {
         return fn_80169180(arg0, arg1)->f4;
     }
     return 0;
@@ -760,7 +760,7 @@ s32 fn_8016951C(RecordTables *arg0, s32 arg1) {
 s32 fn_80169618(RecordTables *arg0, s32 arg1) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     Variant v;
     T801692F4_obj *obj;
     s32 result;
@@ -790,73 +790,73 @@ s32 fn_80169618(RecordTables *arg0, s32 arg1) {
     if (arg1 == 1) {
         return fn_801692F4(arg0)->f14;
     }
-    if (fn_801CC084(arg1) == 0) {
+    if (SlgGetCharCategory(arg1) == 0) {
         return fn_801691DC(arg0, arg1)->f8;
     }
     return 0;
 }
 
 s32 fn_80169714(RecordTables *arg0, s32 arg1) {
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     if (arg1 == 1) {
         return fn_801692F4(arg0)->f2C;
     }
-    if (fn_801CC084(arg1) == 0) {
+    if (SlgGetCharCategory(arg1) == 0) {
         return fn_80169180(arg0, arg1)->fC;
     }
     return 1;
 }
 
 s32 fn_80169784(RecordTables *arg0, s32 arg1) {
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     if (arg1 == 1) {
         return fn_801692F4(arg0)->f8;
     }
-    if (fn_801CC084(arg1) == 0) {
+    if (SlgGetCharCategory(arg1) == 0) {
         return fn_80169180(arg0, arg1)->f8;
     }
     return 0;
 }
 
 s32 fn_801697F4(RecordTables *arg0, s32 arg1) {
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     if (arg1 == 1) {
         return fn_801692F4(arg0)->fC;
     }
-    if (fn_801CC084(arg1) == 0) {
+    if (SlgGetCharCategory(arg1) == 0) {
         return fn_801691DC(arg0, arg1)->f0;
     }
     return 0;
 }
 
 s32 fn_80169864(RecordTables *arg0, s32 arg1) {
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     if (arg1 == 1) {
         return fn_801692F4(arg0)->f10;
     }
-    if (fn_801CC084(arg1) == 0) {
+    if (SlgGetCharCategory(arg1) == 0) {
         return fn_801691DC(arg0, arg1)->f4;
     }
     return 0;
 }
 
 s32 fn_801698D4(RecordTables *arg0, s32 arg1) {
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     if (arg1 == 1) {
         return fn_801692F4(arg0)->f18;
     }
-    if (fn_801CC084(arg1) == 0) {
+    if (SlgGetCharCategory(arg1) == 0) {
         return fn_801691DC(arg0, arg1)->fC;
     }
     return 0;
 }
 
 s32 fn_80169944(RecordTables *arg0, s32 arg1) {
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     if (arg1 == 1) {
         return fn_801692F4(arg0)->f1C;
     }
-    if (fn_801CC084(arg1) == 0) {
+    if (SlgGetCharCategory(arg1) == 0) {
         return fn_801691DC(arg0, arg1)->f10;
     }
     return 0;
@@ -867,11 +867,11 @@ s32 fn_801699B4(RecordTables *arg0) {
 }
 
 s32 fn_801699D8(S801699D8 *arg0, s32 arg1) {
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
     if (arg1 == 1) {
         return arg0->f5AC;
     }
-    if (fn_801CC084(arg1) == 0) {
+    if (SlgGetCharCategory(arg1) == 0) {
         return arg0->f260;
     }
     return 0;
@@ -881,8 +881,8 @@ s32 fn_80169A2C(S80169C08 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     s32 fn_801A21CC(s32);
-    s32 fn_801A23B4(s32, s32);
-    s32 fn_801CC084(s32);
+    s32 SlgGetCooperationId(s32, s32);
+    s32 SlgGetCharCategory(s32);
     Variant v;
     T801692F4_obj *obj;
     s32 value;
@@ -901,8 +901,8 @@ s32 fn_80169A2C(S80169C08 *arg0, s32 arg1, s32 arg2) {
         for (lvl = 0; lvl < 5; lvl++) {
             if (value < arg0->levels[lvl].f4) break;
         }
-    } else if (fn_801CC084(arg1) == 0 && fn_801CC084(arg2) == 0) {
-        ScrReadFlag(&v, 1, fn_801A23B4(arg1, arg2));
+    } else if (SlgGetCharCategory(arg1) == 0 && SlgGetCharCategory(arg2) == 0) {
+        ScrReadFlag(&v, 1, SlgGetCooperationId(arg1, arg2));
         if (v.type == 0) {
             value = v.value.i;
         } else if (v.type == 1) {
@@ -1081,7 +1081,7 @@ M2C_UNK IzFree(void *, M2C_UNK);
 M2C_UNK IzVec_Sub(void *, void *, void *);
 void IzVec_Scale(void *, void *, f32);
 void IzVec_Add(void *, void *, void *);
-M2C_UNK fn_800B3EF0(s32 *, f32, f32, f32);
+M2C_UNK GnuVecToAngles(s32 *, f32, f32, f32);
 M2C_UNK IzMtx_Identity(void *);
 M2C_UNK IzMtx_SetTrans(void *, void *);
 M2C_UNK IzMtx_CopyRotZYX(void *, void *, s32, s32, s32);
@@ -1998,7 +1998,7 @@ arg0->fB90 = SlgHsl_GetFloat(arg0);
 arg0->fB94 = SlgHsl_GetFloat(arg0);
 arg0->fB98 = IzFtoI(lbl_805731D0 * SlgHsl_GetFloat(arg0));
 if (arg2 == 0) {
-GnkPrintf(lbl_803C0CA8.s0);
+GnkPrintf(SlgGameInfoStrings2.s0);
 return 1;
 }
 temp_ret_64.v = IzHslNode_GetChild(arg2, 0);
@@ -2128,7 +2128,7 @@ if ((s32) temp_r27->f0 == 0) {
 IzMtx_Identity(temp_r27->fA0);
 IzMtx_Identity(temp_r27->fD0);
 } else {
-fn_800B3EF0(&stack310[0], temp_r27->f80, temp_r27->f84, temp_r27->f88);
+GnuVecToAngles(&stack310[0], temp_r27->f80, temp_r27->f84, temp_r27->f88);
 if (stack310[0] == -0x4000) {
 stack310[0] = -0x3FFF;
 }
@@ -2174,14 +2174,14 @@ temp_r27->f48 = SlgHsl_GetFloat(arg0);
 temp_r27->f100 = SlgHsl_GetInt(arg0);
 temp_r3_97 = SlgHsl_FindSymbol(arg0, &stack298[0], SlgHsl_NextValue(arg0));
 if ((temp_r3_97 < 0) || ((u32) temp_r3_97 >= (u32) arg0->f218)) {
-GnkErrorf(lbl_803C0CA8.s39);
+GnkErrorf(SlgGameInfoStrings2.s39);
 goto block_197;
 }
 temp_r4_81 = arg0->f214;
 temp_r27->f140 = (void *) (temp_r4_81 + (temp_r3_97 * 0xE4));
 temp_r3_98 = SlgHsl_FindSymbol(arg0, &stack298[0], SlgHsl_NextValue(arg0));
 if ((temp_r3_98 < 0) || ((u32) temp_r3_98 >= (u32) arg0->f218)) {
-GnkErrorf(lbl_803C0CA8.s39);
+GnkErrorf(SlgGameInfoStrings2.s39);
 goto block_197;
 }
 temp_r27->f144 = (void *) (arg0->f214 + (temp_r3_98 * 0xE4));
@@ -2400,11 +2400,11 @@ last_test:
 if (var_r21_3 < (u32)arg0->fB7C) goto last_body;
 
 block_196:
-GnkPrintf(lbl_803C0CA8.s66);
+GnkPrintf(SlgGameInfoStrings2.s66);
 return 1;
 
 block_197:
-GnkPrintf(lbl_803C0CA8.s93);
+GnkPrintf(SlgGameInfoStrings2.s93);
 return 0;
 }
 
@@ -2423,8 +2423,8 @@ const f32 lbl_805731D8 = 0.0f;
 const f32 lbl_805731DC = 0.5f;
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-const char lbl_803C0C78[43] = "[Error}[SLG][GameInfo] return fail: Create";
-const Str803C0CA8 lbl_803C0CA8 = {
+const char SlgGameInfoStrings[43] = "[Error}[SLG][GameInfo] return fail: Create";
+const Str803C0CA8 SlgGameInfoStrings2 = {
     "[SLG][GINF] Load only common game information completed.",
     "[Error}[SLG][GameInfo] Not Found CameraInfo.",
     "[SLG][GINF] Load game information completed.",

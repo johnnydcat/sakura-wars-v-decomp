@@ -3,7 +3,7 @@
 #include "cls/S8035F684.h"
 #include "cls/HyBase.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8035F6C8: first parameter of fn_8035F6C8, fn_8035F70C (merged: same object) */
+/* S8035F6C8: first parameter of HyModel_DisableNodeCallback, fn_8035F70C (merged: same object) */
 #define S8035F6C8_MEMBERS \
     u8 p0[0x38]; \
     s32 f38; \
@@ -167,19 +167,19 @@ void *HyModel_ctor(HyModel *arg0, s32 arg1) {
 
 void *HyModel_dtor(HyModel *arg0, s32 arg1) {
     extern void *HyModel_vtbl[8];
-    M2C_UNK fn_8038DA60(void *);
-    M2C_UNK fn_803884F4(void *);
+    M2C_UNK HyModelData_Destroy(void *);
+    M2C_UNK HyModelData_ReleaseBsp(void *);
     M2C_UNK HyBase_dtor(HyModel *, s32);
     M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)HyModel_vtbl);
         if (arg0->f70 != 0) {
-            fn_8038DA60(&arg0->f40);
+            HyModelData_Destroy(&arg0->f40);
             arg0->f70 = 0;
         }
         if (arg0->f74 != 0) {
-            fn_803884F4(&arg0->f3C);
+            HyModelData_ReleaseBsp(&arg0->f3C);
             arg0->f74 = 0;
         }
         arg0->f7C = 0;
@@ -195,32 +195,32 @@ void *HyModel_dtor(HyModel *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8035F67C(void) {
+void HyModel_Slot0C(void) {
 
 }
 
-void fn_8035F680(void) {
+void HyModel_Slot10(void) {
 
 }
 
-s32 fn_8035F684(S8035F684 *arg0) {
-    M2C_UNK fn_80388BA4(s32);
+s32 HyModel_EnableNodeCallback(S8035F684 *arg0) {
+    M2C_UNK IzModel_EnableNodeCallback(s32);
 
     if ((s32) arg0->f38 != 1) {
         HyError(3, 0x3F);
         return 0;
     }
-    return fn_80388BA4((s32) arg0 + 0x40);
+    return IzModel_EnableNodeCallback((s32) arg0 + 0x40);
 }
 
-s32 fn_8035F6C8(S8035F6C8 *arg0) {
-    M2C_UNK fn_80388BCC(s32);
+s32 HyModel_DisableNodeCallback(S8035F6C8 *arg0) {
+    M2C_UNK IzModel_DisableNodeCallback(s32);
 
     if ((s32) arg0->f38 != 1) {
         HyError(3, 0x3F);
         return 0;
     }
-    return fn_80388BCC((s32) arg0 + 0x40);
+    return IzModel_DisableNodeCallback((s32) arg0 + 0x40);
 }
 
 f32 fn_8035F70C(S8035F6C8 *arg0) {
@@ -240,15 +240,15 @@ s32 HyModel_GetSubType(HyModel *arg0) {
 }
 
 void *HyModel_SetupChunk(void **arg0) {
- s32 fn_8038DA18(void*,s32);
- s32 fn_803884E8(void*,s32);
- s32 fn_8038DA64(void*);
+ s32 HyModelData_Create(void*,s32);
+ s32 HyModelData_BindBsp(void*,s32);
+ s32 HyModelData_GetKind(void*);
  T_fn_8035F774_obj *obj =arg0[0];
  switch(*(u32*)arg0[1]) {
  case 0x484D444C:
- if(fn_8038DA18(&obj->f40,obj->f20)) {
+ if(HyModelData_Create(&obj->f40,obj->f20)) {
  obj->f70=1;
- switch(fn_8038DA64(&obj->f40)) {
+ switch(HyModelData_GetKind(&obj->f40)) {
  case 1:obj->f38=1; obj->f78=1;break;
  case 2:obj->f38=1; obj->f78=2;break;
  case 4:obj->f38=1; obj->f78=3;break;
@@ -258,7 +258,7 @@ void *HyModel_SetupChunk(void **arg0) {
  }else {HyError(3,0x3e);return 0;}
  break;
  case 0x48425350:
- if(fn_803884E8(&obj->f3C,obj->f20)) {
+ if(HyModelData_BindBsp(&obj->f3C,obj->f20)) {
  obj->f74=1;
  obj->f38=1;
  obj->f78=1;
@@ -276,7 +276,7 @@ void *HyModel_SetupChunk(void **arg0) {
 void *HyMotion_ctor(void *arg0, s32 arg1) {
     extern void *HyMotion_vtbl[8];
     M2C_UNK HyBase_ctor(HyModel *, s32);
-    s32 fn_8038DC78(void *, s32);
+    s32 HyMotionData_Load(void *, s32);
     s32 state = 0; HyMotion *obj = (HyMotion *)arg0;
     HyBase *self = (HyBase *)arg0;
 
@@ -287,7 +287,7 @@ void *HyMotion_ctor(void *arg0, s32 arg1) {
     if (((s32)(self)->f4) & 0x40000000) {
         return arg0;
     }
-    if (fn_8038DC78(&obj->f3C, obj->f20) != 0) {
+    if (HyMotionData_Load(&obj->f3C, obj->f20) != 0) {
         obj->f44 = 1;
     } else {
         HyError(3, 0x40);
@@ -306,7 +306,7 @@ void *HyMotion_ctor(void *arg0, s32 arg1) {
 }
 
 void *HyMotion_dtor(void *arg0, s32 arg1) {
-    M2C_UNK fn_8038DE78(void *);
+    M2C_UNK HyMotionData_Release(void *);
     M2C_UNK HyBase_dtor(HyModel *, s32);
     M2C_UNK GnkDelete(void *);
     extern void *HyMotion_vtbl[8];
@@ -315,7 +315,7 @@ void *HyMotion_dtor(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         obj->f10 = ((u8 *)HyMotion_vtbl);
         if (obj->f44 != 0) {
-            fn_8038DE78(&obj->f3C);
+            HyMotionData_Release(&obj->f3C);
             obj->f44 = 0;
         }
         HyBase_dtor(arg0, 0);
@@ -326,11 +326,11 @@ void *HyMotion_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8035FA6C(void) {
+void HyMotion_Slot0C(void) {
 
 }
 
-void fn_8035FA70(void) {
+void HyMotion_Slot10(void) {
 
 }
 
@@ -356,16 +356,16 @@ s32 HyMotion_CalcNode(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         u8 pad40[4];
         s32 unk44;
     } Self;
-    s32 fn_8038DFD4(u8 *, s32, void **);
-    M2C_UNK fn_8038EA7C(s32, u8 *, u16);
+    s32 IzMotion_EvalNode(u8 *, s32, void **);
+    M2C_UNK IzPose_CalcNodeMatrix(s32, u8 *, u16);
     Self *self = arg0;
     u8 sp8[0x38];
     s32 ret;
 
     ret = 0;
     if (self->unk44 != 0) {
-        if (fn_8038DFD4(sp8, arg2 + 0x40, &(void *)self->unk3C) != 0) {
-            fn_8038EA7C(arg1, sp8, self->unk3C->f10[arg3]);
+        if (IzMotion_EvalNode(sp8, arg2 + 0x40, &(void *)self->unk3C) != 0) {
+            IzPose_CalcNodeMatrix(arg1, sp8, self->unk3C->f10[arg3]);
             ret = 1;
         } else {
             HyError(3, 0x4A);
@@ -385,12 +385,12 @@ M2C_UNK IzMemSet(void *, s32, s32);
 
 #pragma force_active on
 void *HyMotion_vtbl[8] = {
-    0, 0, &HyMotion_dtor, &fn_8035FA6C,
-    &fn_8035FA70, &HyBase_Release, &HyBase_GetType, &HyMotion_GetSubType
+    0, 0, &HyMotion_dtor, &HyMotion_Slot0C,
+    &HyMotion_Slot10, &HyBase_Release, &HyBase_GetType, &HyMotion_GetSubType
 };  /* 0x80438A00 size 0x20 */
 void *HyModel_vtbl[8] = {
-    0, 0, &HyModel_dtor, &fn_8035F67C,
-    &fn_8035F680, &HyBase_Release, &HyBase_GetType, &HyModel_GetSubType
+    0, 0, &HyModel_dtor, &HyModel_Slot0C,
+    &HyModel_Slot10, &HyBase_Release, &HyBase_GetType, &HyModel_GetSubType
 };  /* 0x80438A20 size 0x20 */
 void *HyBase_vtbl[8] = {
     0, 0, &HyBase_dtor, 0,

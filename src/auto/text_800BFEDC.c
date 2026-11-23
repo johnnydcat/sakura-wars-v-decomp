@@ -3,13 +3,13 @@
 #include "cls/HySysParam.h"
 #include "cls/GnuWipe.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S800BFF78: first parameter of fn_800BFF78 */
+/* S800BFF78: first parameter of GnuWipeFade_SetParam */
 #define S800BFF78_MEMBERS \
     u8 p0[0x7C]; \
     f32 f7C;
 typedef struct S800BFF78 { S800BFF78_MEMBERS } S800BFF78;
 /* pointee structs (pointer analysis, s58) */
-extern void *lbl_803EC918[];
+extern void *GnuWipeFade_vtbl[];
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -19,7 +19,7 @@ static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32
  p->x=x; p->y=y; p->z=z; p->u=u; p->v=v; p->color=color;
 }
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 
 
@@ -50,18 +50,18 @@ extern u8 lbl_803B9758[];
 
 M2C_UNK GnuWipe_NextState(void *arg0);
 
-u32 fn_800BF5A0(void *arg0, u32 arg1, u32 arg2, u32 arg3);
+u32 GnuWipe_ScaleAlpha(void *arg0, u32 arg1, u32 arg2, u32 arg3);
 
-void *fn_800BFEDC(Obj803EC918 *arg0, void *arg1, s32 arg2, s32 arg3) {
+void *GnuWipeFade_ctor(GnuWipeFade *arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_UNK GnuWipe_ctor();
 
     GnuWipe_ctor(arg0, arg1, arg2, arg3);
-    arg0->f10 = lbl_803EC918;
+    arg0->f10 = GnuWipeFade_vtbl;
     arg0->f7C = 60.0f;
     return arg0;
 }
 
-void *fn_800BFF20(void *arg0, s32 arg1) {
+void *GnuWipeFade_dtor(void *arg0, s32 arg1) {
     M2C_UNK GnuWipe_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
 
@@ -74,18 +74,18 @@ void *fn_800BFF20(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800BFF78(S800BFF78 *arg0, f32 farg0) {
+void GnuWipeFade_SetParam(S800BFF78 *arg0, f32 farg0) {
     arg0->f7C = farg0;
 }
 
-void fn_800BFF80(void) {
+void GnuWipeFade_Prepare(void) {
     M2C_UNK GnuWipe_NextState();
     GnuWipe_NextState();
 }
 
-void fn_800BFF84(Obj803EC918 *arg0) {
+void GnuWipeFade_Update(GnuWipeFade *arg0) {
 u32 __cvt_fp2unsigned(f32);
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 s32 state;
 u32 value;
@@ -98,11 +98,11 @@ arg0->f78=255;
 arg0->f80=arg0->f7C;
 arg0->step=state+1;
 case 1:
-time=arg0->f80-arg0->speed*((f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44);
+time=arg0->f80-arg0->speed*((f32)(u32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);
 arg0->f80=time;
 if(time<0.0f) arg0->f80=0.0f;
 value=__cvt_fp2unsigned(255.0f*(arg0->f80/arg0->f7C));
-arg0->f78=fn_800BF5A0(arg0,arg0->f74,value,255);
+arg0->f78=GnuWipe_ScaleAlpha(arg0,arg0->f74,value,255);
 arg0->f74=value;
 if(0.0f==arg0->f80) arg0->step++;
 break;
@@ -112,15 +112,15 @@ break;
 }
 }
 
-void fn_800C0098(Obj803EC918 *arg0) {
-M2C_UNK fn_80362420(QuadVertex *,s32,s32,s32);
+void GnuWipeFade_Draw(GnuWipeFade *arg0) {
+M2C_UNK HyDrawTexPolysEx(QuadVertex *,s32,s32,s32);
 QuadVertex v[4];
 u32 color=(arg0->f78<<24)|0xFFFFFF;
 QuadVertex_Set(&v[0],arg0->x0,arg0->y0,arg0->z,arg0->u0,arg0->v0,color);
 QuadVertex_Set(&v[1],arg0->x0,arg0->y1,arg0->z,arg0->u0,arg0->v1,color);
 QuadVertex_Set(&v[2],arg0->x1,arg0->y0,arg0->z,arg0->u1,arg0->v0,color);
 QuadVertex_Set(&v[3],arg0->x1,arg0->y1,arg0->z,arg0->u1,arg0->v1,color);
-fn_80362420(v,4,4,1);
+HyDrawTexPolysEx(v,4,4,1);
 }
 
 /* .data 803EC918-803EC960 */
@@ -133,10 +133,10 @@ void IzTask_Phase4Pre();
 void IzTask_Phase4Post();
 void IzTask_CanDelete();
 void IzTask_Slot30();
-void *lbl_803EC918[18] = {
-    0, 0, &fn_800BFF20, &IzTask_Phase1Pre,
+void *GnuWipeFade_vtbl[18] = {
+    0, 0, &GnuWipeFade_dtor, &IzTask_Phase1Pre,
     &IzTask_Phase1Post, &GnuWipe_Phase2Pre, &IzTask_Phase2Post, &GnuWipe_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
-    &IzTask_Slot30, &IzTask_Kill, &fn_800BFF80, &fn_800BFF84,
-    &fn_800C0098, 0
+    &IzTask_Slot30, &IzTask_Kill, &GnuWipeFade_Prepare, &GnuWipeFade_Update,
+    &GnuWipeFade_Draw, 0
 };

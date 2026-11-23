@@ -4,7 +4,7 @@
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -74,8 +74,8 @@ s32 IzSystemInit(void) {
 }
 
 s32 IzSystemExit(void) {
-    M2C_UNK fn_803A0484();
-    fn_803A0484();
+    M2C_UNK IzSys_Exit();
+    IzSys_Exit();
     return 1;
 }
 
@@ -133,5 +133,5 @@ u8 lbl_8055B6A0[65536] = {0};  /* 0x8055B6A0 */
 
 /* globals used across the game: an identity 3x4 matrix (.data 0x804396A0) and a zero 16-byte vector (.bss 0x8056B6A0);
    both sit right where this file's .data/.bss belong (between its neighbours' sections) */
-f32 lbl_804396A0[3][4] = { { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f } };
+f32 gIzIdentityMtx[3][4] = { { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f } };
 u32 lbl_8056B6A0[4];

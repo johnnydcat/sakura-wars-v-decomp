@@ -1,6 +1,6 @@
 /* Functions from 0x80050900 to 0x80050EF0, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
+#include "cls/AbkAction.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SRTDraw_80050C8C_80050900: first parameter of SRTDraw_80050C8C */
 #define S_SRTDraw_80050C8C_80050900_MEMBERS \
@@ -14,7 +14,7 @@ M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 
 s32 IzFtoI(f32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -103,7 +103,7 @@ M2C_UNK AbkAction604_ctor(AbkAction604 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
     void *AbkAction_ctor();
     s32 IzHeap_Alloc(s32, s32, s32);
     
-    extern s32 lbl_8056FDA0;
+    extern s32 gAbkWorkHeap;
     
     u32 v;
     s32 off;
@@ -117,7 +117,7 @@ M2C_UNK AbkAction604_ctor(AbkAction604 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
     arg0->f30 = (v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24);
     arg0->f3C = 0;
     if (arg0->f30 != 0) {
-        arg0->f3C = (s32 *)IzHeap_Alloc(lbl_8056FDA0, arg0->f30 * 4, 0);
+        arg0->f3C = (s32 *)IzHeap_Alloc(gAbkWorkHeap, arg0->f30 * 4, 0);
         if (arg0->f3C != 0) {
             for (i = 0; i < arg0->f30; i++) {
                 s32 *fired = arg0->f3C;
@@ -137,7 +137,7 @@ void *AbkAction604_dtor(AbkAction604 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f4 = AbkAction604_vtbl;
         if (arg0->f3C != 0) {
-            IzHeap_Free(lbl_8056FDA0, (s32)arg0->f3C, 0);
+            IzHeap_Free(gAbkWorkHeap, (s32)arg0->f3C, 0);
         }
         AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {

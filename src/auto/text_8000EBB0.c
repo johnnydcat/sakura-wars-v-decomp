@@ -1,15 +1,15 @@
 /* Functions from 0x8000EBB0 to 0x8000EEEC, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S8000B7A4.h"
-#include "cls/Obj803DF4E0.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/IzBase.h"
+#include "cls/GnkTask.h"
 #include "cls/Obj803B34F0.h"
-#include "cls/Obj803DF4A0.h"
-#include "cls/Obj803DF4D0.h"
-#include "cls/Obj803ED438.h"
+#include "cls/GnkBatchManager.h"
+#include "cls/GnkBatch.h"
+#include "cls/SysTaskBase.h"
 #include "cls/IzLockable.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8000C4E0: first parameter of fn_8000C4E0, fn_8000C5EC, SysMemCardCheckGameFile */
+/* S8000C4E0: first parameter of SysSaveBuildGameFile, SysSaveBuildSystemFile, SysMemCardCheckGameFile */
 #define S8000C4E0_MEMBERS \
     u16 f0; \
     u16 f2; \
@@ -26,12 +26,12 @@ typedef struct S8000C4E0 { S8000C4E0_MEMBERS } S8000C4E0;
     u8 p0[0x10]; \
     u16 f10;
 typedef struct S8000C684 { S8000C684_MEMBERS } S8000C684;
-/* S8000C6F4: first parameter of fn_8000C6F4 */
+/* S8000C6F4: first parameter of SysSavePlayFile */
 #define S8000C6F4_MEMBERS \
     u8 p0[0x530F4]; \
     s8 f530F4;
 typedef struct S8000C6F4 { S8000C6F4_MEMBERS } S8000C6F4;
-/* S8000CB44: first parameter of fn_8000CB44 */
+/* S8000CB44: first parameter of SysSaveSetChecksum */
 #define S8000CB44_MEMBERS \
     u8 p0[0xC]; \
     s32 fC;
@@ -42,7 +42,7 @@ typedef struct S8000CB44 { S8000CB44_MEMBERS } S8000CB44;
     u8 p4[0x4]; \
     s8 f8;
 typedef struct S8000D544 { S8000D544_MEMBERS } S8000D544;
-/* SysSoundManager: vtable SysSoundManager_vtbl (auto/text_8000B5C4.c); ctor/dtor SysSoundManager_ctor, SysSoundManager_dtor; alloc size 0x4C; base Obj803DFE00 */
+/* SysSoundManager: vtable SysSoundManager_vtbl (auto/text_8000B5C4.c); ctor/dtor SysSoundManager_ctor, SysSoundManager_dtor; alloc size 0x4C; base GnkTask */
 #define Obj803DDFE0_MEMBERS \
     Obj803DFE00_MEMBERS \
     u32 f34; \
@@ -70,18 +70,18 @@ typedef struct SysSoundManager { Obj803DDFE0_MEMBERS } SysSoundManager;
     u8 p5C[0x4]; \
     u8 f60;
 typedef struct SysSoundGroupLoader { Obj803DE048_MEMBERS } SysSoundGroupLoader;
-/* Obj803DF4C4: vtable lbl_803DF4C4 (auto/text_8000B5C4.c); ctor/dtor fn_8000D9F0, fn_8000DA24; alloc size 0x24; base Obj803DF4E0 */
+/* GnkBatchQueue: vtable GnkBatchQueue_vtbl (auto/text_8000B5C4.c); ctor/dtor GnkBatchQueue_ctor, GnkBatchQueue_dtor; alloc size 0x24; base IzBase */
 #define Obj803DF4C4_MEMBERS \
     Obj803DF4E0_MEMBERS
-typedef struct Obj803DF4C4 { Obj803DF4C4_MEMBERS } Obj803DF4C4;
+typedef struct GnkBatchQueue { Obj803DF4C4_MEMBERS } GnkBatchQueue;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 extern void *lbl_8056FC40;
 extern u8 lbl_8043A210[4096];
 
 void *memset(void *, int, unsigned long);
-s32 fn_800160C8(void);
+s32 GnkGetSequenceId(void);
 
 typedef struct Unk8000D224Sub {
     s32 unk0;
@@ -110,30 +110,30 @@ void IzTask_Phase4Pre(); void IzTask_Phase4Post(); void IzTask_CanDelete(); void
 void IzLockable_Lock(); void IzLockable_Unlock(); void IzThread_Register(); void IzThread_Unregister();
 void *SysMemCard_dtor(void *arg0, s32 arg1);
 s32 SysMemCard_CanDelete(void);
-void fn_8000B7A4(S8000B7A4 *arg0);
-void fn_8000B860(S8000B7A4 *arg0);
-void fn_8000B914(S8000B7A4 *arg0);
-void fn_8000BA20(Obj803DDC78 *arg0);
-void fn_8000BB3C(Obj803DDC78 *arg0);
-void fn_8000BC50(Obj803DDC78 *arg0);
-void fn_8000C3FC(void *arg0);
-void fn_8000C40C(void *arg0);
-void fn_8000C41C(void *arg0);
-void fn_8000C47C(void);
+void SysMemCard_StateCheckCard(S8000B7A4 *arg0);
+void SysMemCard_StateRecheckCard(S8000B7A4 *arg0);
+void SysMemCard_StateCheckFile(S8000B7A4 *arg0);
+void SysMemCard_StateSave(SysMemCard *arg0);
+void SysMemCard_StateLoad(SysMemCard *arg0);
+void SysMemCard_StateDelete(SysMemCard *arg0);
+void SysTaskBase_Phase4Pre(void *arg0);
+void SysTaskBase_Phase3Pre(void *arg0);
+void SysTaskBase_Phase2Pre(void *arg0);
+void SysSaveLoadBase_Phase1Pre(void);
 void *SysSoundManager_dtor(SysSoundManager *arg0, s32 arg1);
 void SysSoundManager_Phase2Pre(SysSoundManager *arg0);
 void *SysSoundGroupLoader_dtor(SysSoundGroupLoader *arg0, s32 arg1);
 void SysSoundGroupLoader_Phase2Pre(Unk8000D224 *arg0);
-void *IzBase_dtor(Obj803DF4E0 *arg0, s32 arg1);
-M2C_UNK GnkBatch_dtor(Obj803DF4D0 *arg0, s32 arg1);
-void *fn_8000DA24(Obj803DF4C4 *arg0, s32 arg1);
+void *IzBase_dtor(IzBase *arg0, s32 arg1);
+M2C_UNK GnkBatch_dtor(GnkBatch *arg0, s32 arg1);
+void *GnkBatchQueue_dtor(GnkBatchQueue *arg0, s32 arg1);
 void *GnkBatchManager_dtor(void *arg0, s32 arg1);
-void fn_8000DFBC(void);
-void fn_8000DFC0(Obj803DF4A0 *arg0);
+void IzThread_Slot20(void);
+void GnkBatchManager_Run(GnkBatchManager *arg0);
 void *GnkBatchEncrypt_dtor(void *arg0, s32 arg1);
-void GnkBatchEncrypt_Run(Obj803DFB00 *arg0);
+void GnkBatchEncrypt_Run(GnkBatchEncrypt *arg0);
 void *GnkBatchDecrypt_dtor(void *arg0, s32 arg1);
-void GnkBatchDecrypt_Run(Obj803DFAF0 *arg0);
+void GnkBatchDecrypt_Run(GnkBatchDecrypt *arg0);
 extern char lbl_803DDBD8[];
 
 typedef struct {
@@ -143,12 +143,12 @@ typedef struct {
 } S;
 
 extern void *lbl_803DDBE8[18];
-extern S lbl_803DDC30;
-extern S lbl_803DDC3C;
-extern S lbl_803DDC48;
-extern S lbl_803DDC54;
-extern S lbl_803DDC60;
-extern S lbl_803DDC6C;
+extern S SysMemCard_StateCheckCard_pmf;
+extern S SysMemCard_StateRecheckCard_pmf;
+extern S SysMemCard_StateCheckFile_pmf;
+extern S SysMemCard_StateSave_pmf;
+extern S SysMemCard_StateLoad_pmf;
+extern S SysMemCard_StateDelete_pmf;
 extern void *SysMemCard_vtbl[14];
 extern u8 lbl_803DDCB0[0x70];
 extern u8 lbl_803DDD20[0xF0];
@@ -380,58 +380,58 @@ extern void *SysMovieTable[442];
 extern u8 lbl_803DF3B0[0x68];
 extern u8 lbl_803DF418[0x88];
 extern void *GnkBatchManager_vtbl[9];
-extern void *lbl_803DF4C4[3];
+extern void *GnkBatchQueue_vtbl[3];
 extern void *GnkBatch_vtbl[4];
 extern void *IzBase_vtbl[4];
 extern u8 GnkEncryptTable[0x300];
 extern u8 GnkDecryptTable[3][256];
 extern void *GnkBatchDecrypt_vtbl[4];
 extern void *GnkBatchEncrypt_vtbl[4];
-extern f32 lbl_803DFB10[4];
+extern f32 gGnkClearColor[4];
 
-void * SysMemCard_ctor(Obj803DDC78 *arg0, s32 arg1);
+void * SysMemCard_ctor(SysMemCard *arg0, s32 arg1);
 
-void * fn_8000B634(void *arg0, s32 arg1);
+void * SysSaveLoadBase_dtor(void *arg0, s32 arg1);
 
-void * fn_8000B690(void *arg0, s32 arg1);
+void * SysTaskBase_dtor(void *arg0, s32 arg1);
 
 void * SysMemCard_dtor(void *arg0, s32 arg1);
 
 s32 SysMemCard_CanDelete(void);
 
-void fn_8000B7A4(S8000B7A4 *arg0);
+void SysMemCard_StateCheckCard(S8000B7A4 *arg0);
 
-void fn_8000B860(S8000B7A4 *arg0);
+void SysMemCard_StateRecheckCard(S8000B7A4 *arg0);
 
-void fn_8000B914(S8000B7A4 *arg0);
+void SysMemCard_StateCheckFile(S8000B7A4 *arg0);
 
-void fn_8000BA20(Obj803DDC78 *arg0);
+void SysMemCard_StateSave(SysMemCard *arg0);
 
-void fn_8000BB3C(Obj803DDC78 *arg0);
+void SysMemCard_StateLoad(SysMemCard *arg0);
 
-void fn_8000BC50(Obj803DDC78 *arg0);
+void SysMemCard_StateDelete(SysMemCard *arg0);
 
 void SysMemCard_Create(s32 arg0);
 
-M2C_UNK fn_800D8064(s32, S *, s32, s32, s32, S *);
+M2C_UNK SysSaveLoadBase_StartCmd(s32, S *, s32, s32, s32, S *);
 
-void fn_8000BE78(void);
+void SysMemCardRequestCheckCard(void);
 
-M2C_UNK fn_8000BECC(void);
+M2C_UNK SysMemCardRequestRecheckCard(void);
 
-void fn_8000BF20(void);
+void SysMemCardRequestCheckFile(void);
 
-void fn_8000BF74(s32 a, s32 b, s32 *c, s32 *d);
+void SysMemCardRequestSave(s32 a, s32 b, s32 *c, s32 *d);
 
-void fn_8000C054(s32 arg0,s32 arg1);
+void SysMemCardRequestLoad(s32 arg0,s32 arg1);
 
-void fn_8000C0B8(void);
+void SysMemCardRequestDelete(void);
 
-s32 fn_8000C10C(void);
+s32 SysMemCardIsBusy(void);
 
-s32 fn_8000C118(void);
+s32 SysMemCardIsError(void);
 
-s32 fn_8000C150(void);
+s32 SysMemCardIsSuccess(void);
 
 s32 fn_8000C190(void);
 
@@ -441,7 +441,7 @@ s32 fn_8000C21C(void);
 
 s32 fn_8000C270(void);
 
-s32 fn_8000C2C4(void);
+s32 SysMemCardIsDataBroken(void);
 
 #pragma push
 s32 fn_8000C308(void);
@@ -450,44 +450,44 @@ s32 fn_8000C3A8(void);
 
 s64 fn_8000C3EC(void);
 
-void fn_8000C3FC(void *arg0);
+void SysTaskBase_Phase4Pre(void *arg0);
 
-void fn_8000C40C(void *arg0);
+void SysTaskBase_Phase3Pre(void *arg0);
 
-void fn_8000C41C(void *arg0);
+void SysTaskBase_Phase2Pre(void *arg0);
 
-void fn_8000C47C(void);
+void SysSaveLoadBase_Phase1Pre(void);
 
 #pragma opt_unroll_loops off
-s32 fn_8000C480(void *arg0);
+s32 SysSaveCalcChecksum(void *arg0);
 
-s32 fn_8000C4E0(void *arg0);
+s32 SysSaveBuildGameFile(void *arg0);
 
-s32 fn_8000C5EC(S8000C4E0 *arg0);
+s32 SysSaveBuildSystemFile(S8000C4E0 *arg0);
 
 s32 SysMemCardPrintSystemFileInfo(S8000C684 *arg0);
 
 #pragma global_optimizer off
-s32 fn_8000C6F4(S8000C6F4 *arg0,s32 arg1);
+s32 SysSavePlayFile(S8000C6F4 *arg0,s32 arg1);
 #pragma global_optimizer reset
 s32 SysMemCardPrintPlayFileInfo(void *arg0, s32 arg1);
 
 #pragma opt_lifetimes off
-s32 fn_8000C884(void *arg0, s32 arg1);
+s32 SysSaveSuspendFile(void *arg0, s32 arg1);
 
 s32 SysMemCardPrintSuspendFileInfo(void *arg0);
 
 #pragma pop
 
-s32 fn_8000CB44(S8000CB44 *arg0);
+s32 SysSaveSetChecksum(S8000CB44 *arg0);
 
 s32 SysMemCardCheckGameFile(S8000C4E0 *arg0);
 
-s32 fn_8000CD24(void);
+s32 SysSoundIsReady(void);
 
 void SysRequestAdvSE(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_8000CD50(s32 arg0);
+void SysSoundRequest(s32 arg0);
 
 void SysSoundManager_Create(s32 arg0);
 
@@ -497,11 +497,11 @@ s32 fn_8000CE9C(void);
 
 M2C_UNK SysSoundManager_RequestAdvSE(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void fn_8000D204(s32 arg0, s32 arg1);
+void SysSoundManager_Request(s32 arg0, s32 arg1);
 
 void * SysSoundGroupLoader_ctor(Unk8000D224 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void fn_8000D2C8(void *arg0);
+void SysSoundGroupLoader_Init(void *arg0);
 
 void OSReport(const char *,...);
 
@@ -531,7 +531,7 @@ s32 fn_8000D5DC(void);
 
 s32 fn_8000D5E4(void);
 
-f32 fn_8000D5EC(void);
+f32 GnkGetDefaultFrameRate(void);
 
 s32 fn_8000D5F4(void);
 
@@ -573,24 +573,24 @@ s32 fn_8000D858(void);
 s32 fn_8000D860(void);
 
 #pragma global_optimizer off
-M2C_UNK GnkBatch_ctor(Obj803DF4D0 *arg0, s32 arg1);
+M2C_UNK GnkBatch_ctor(GnkBatch *arg0, s32 arg1);
 #pragma global_optimizer reset
 
-void * IzBase_dtor(Obj803DF4E0 *arg0, s32 arg1);
+void * IzBase_dtor(IzBase *arg0, s32 arg1);
 
-M2C_UNK GnkBatch_dtor(Obj803DF4D0 *arg0, s32 arg1);
+M2C_UNK GnkBatch_dtor(GnkBatch *arg0, s32 arg1);
 
-void * fn_8000D9F0(Obj803DF4C4 *arg0);
+void * GnkBatchQueue_ctor(GnkBatchQueue *arg0);
 
-void * fn_8000DA24(Obj803DF4C4 *arg0, s32 arg1);
+void * GnkBatchQueue_dtor(GnkBatchQueue *arg0, s32 arg1);
 
 M2C_UNK GnkBatchManager_ctor(s32 arg0, s32 arg1, s32 arg2);
 
 void * GnkBatchManager_dtor(void *arg0, s32 arg1);
 
-void fn_8000DC98(Obj803DF4D0 *arg0);
+void GnkBatchQueue_Update(GnkBatch *arg0);
 
-void fn_8000DD0C(s32 arg0, void *arg1);
+void GnkBatchQueue_Push(s32 arg0, void *arg1);
 
 void GnkBatchManager_ctor2(s32 arg0, void *arg1);
 
@@ -598,7 +598,7 @@ void GnkBatchInit(s32 arg0, s32 arg1);
 
 void GnkBatchUpdate(void);
 
-void fn_8000DFBC(void);
+void IzThread_Slot20(void);
 
 M2C_UNK GnkDecrypt(u8 arg0, s32 arg1, s32 arg2);
 
@@ -608,17 +608,17 @@ void * GnkBatchEncrypt_Create(void *arg0, s8 arg1, s32 arg2, s32 arg3);
 
 void * GnkBatchEncrypt_dtor(void *arg0, s32 arg1);
 
-void GnkBatchEncrypt_Run(Obj803DFB00 *arg0);
+void GnkBatchEncrypt_Run(GnkBatchEncrypt *arg0);
 
 void * GnkBatchDecrypt_Create(void *arg0, s8 arg1, s32 arg2, s32 arg3);
 
 void * GnkBatchDecrypt_dtor(void *arg0, s32 arg1);
 
-void GnkBatchDecrypt_Run(Obj803DFAF0 *arg0);
+void GnkBatchDecrypt_Run(GnkBatchDecrypt *arg0);
 
-void fn_8000E950(f32 farg0, f32 farg1, f32 farg2, f32 farg3);
+void GnkSetClearColor(f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 
-void fn_8000E96C(void);
+void GnkApplyClearColor(void);
 
 void fn_8000E978(void);
 

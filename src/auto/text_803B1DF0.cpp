@@ -2,8 +2,8 @@
 #include "common.h"
 #include "cls/S8024BC74.h"
 #include "cls/MlSfdBase.h"
-#include "cpp/Obj803DF4E0.hpp"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/IzBase.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* view structs (m2: per-function views of raw-offset accesses) */
@@ -102,7 +102,7 @@ struct T_fn_803B232C_arg1 { T_fn_803B232C_arg1_MEMBERS };
     volatile s32 f24;
 struct T_fn_803B296C_arg1 { T_fn_803B296C_arg1_MEMBERS };
 
-/* playback source descriptor (Obj8043A0E0.f20; chained through f20) */
+/* playback source descriptor (MlSfdControl.f20; chained through f20) */
 typedef struct StreamDesc {
     /* 0x00 */ s32 f0;               /* 0: file name, 1: AFS, 2: memory */
     /* 0x04 */ s32 f4;
@@ -189,7 +189,7 @@ M2C_UNK IzFree(void *, M2C_UNK);
 M2C_UNK mwSfdDestroy(s32);
 s32 MlSfdAnalyze_AllocBuffer(void *);
 s32 MlSfdAnalyze_Start(void *);
-s32 MlSfdControl_CreateAnalyze(Obj8043A0E0 *);
+s32 MlSfdControl_CreateAnalyze(MlSfdControl *);
 M2C_UNK GnkDelete(void *);
 struct VOpen {
     u8 pad[0x10];
@@ -234,7 +234,7 @@ void * MlSfdBase_dtor(void *arg0, s32 arg1);
 
 void MlSfdBase_RequestDelete(Obj803DFE00V *arg0);
 
-s32 fn_803B0E04(void);
+s32 MlSfdGetWorkArea(void);
 
 void MlSfdControl_AllocCb(VStream *arg0, void *arg1) {
     if (arg0 == NULL || arg1 == NULL) {
@@ -250,16 +250,16 @@ void MlSfdControl_FreeCb(VStream *arg0, void *arg1) {
     arg0->slot2C(arg1);
 }
 
-u32 fn_8037EF34(u32);
+u32 IzFourCC(u32);
 M2C_UNK IzMemSet(void *, s32, s32);
-M2C_UNK MlSfdControl_ctor(Obj8043A0E0 *arg0) {
+M2C_UNK MlSfdControl_ctor(MlSfdControl *arg0) {
     extern void *MlSfdControl_vtbl[12];
     u32 x;
     s32 zero;
 
     MlSfdBase_ctor(arg0);
     arg0->f10 = ((u8 *)MlSfdControl_vtbl);
-    x = fn_8037EF34(0x53464443);
+    x = IzFourCC(0x53464443);
     zero = 0;
     arg0->f20 = zero;
     arg0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
@@ -273,11 +273,11 @@ M2C_UNK MlSfdControl_ctor(Obj8043A0E0 *arg0) {
     arg0->f12C = zero;
     IzMemSet(arg0->f130, 0, 0x21);
     arg0->f15C = zero;
-    arg0->f154 = fn_803B0E04();
+    arg0->f154 = MlSfdGetWorkArea();
     return (M2C_UNK) arg0;
 }
-s32 MlSfdControl_dtor(Obj8043A0E0 *arg0, s32 arg1) {
-    void MlSfdControl_Release(Obj8043A0E0 *);
+s32 MlSfdControl_dtor(MlSfdControl *arg0, s32 arg1) {
+    void MlSfdControl_Release(MlSfdControl *);
     extern void *MlSfdControl_vtbl[12];
     Obj803DF4E0V *child;
     Obj8043A0E0_f20 *node;
@@ -374,7 +374,7 @@ return 1;
 }
 
 s32 MlSfdControl_Analyze(S803B2280 *arg0) {
-    if (MlSfdControl_CreateAnalyze((Obj8043A0E0 *)arg0) == 0) {
+    if (MlSfdControl_CreateAnalyze((MlSfdControl *)arg0) == 0) {
         return 0;
     }
     Vfn_803B2280_0 *vVfn_803B2280_0 = (Vfn_803B2280_0 *)(arg0->f2C);
@@ -393,16 +393,16 @@ s32 MlSfdControl_Analyze(S803B2280 *arg0) {
    (non-const, as its user reads it) */
 __declspec(section ".sdata2") f32 lbl_80575C80 = 1.0f;  /* 0x80575C80 */
 
-s32 MlSfdControl_Start(Obj8043A0E0 *arg0, T_fn_803B232C_arg1 *arg1, s32 arg2) {
-M2C_UNK MlSfdControl_DetachAudioWork(Obj8043A0E0 *);
+s32 MlSfdControl_Start(MlSfdControl *arg0, T_fn_803B232C_arg1 *arg1, s32 arg2) {
+M2C_UNK MlSfdControl_DetachAudioWork(MlSfdControl *);
 M2C_UNK MlSfdControl_DestroyHandle(s32);
 M2C_UNK MlSfdControl_FreeWork(s32);
-s32 MlSfdControl_SetupCreateParam(Obj8043A0E0 *,T_fn_803B296C_arg1 *,T_fn_803B232C_arg1 *);
+s32 MlSfdControl_SetupCreateParam(MlSfdControl *,T_fn_803B296C_arg1 *,T_fn_803B232C_arg1 *);
 s32 MlSfdControl_AllocWork(void *);
 s32 MlSfdControl_CreateHandle(void *);
-s32 MlSfdControl_AttachAudioWork(Obj8043A0E0 *);
-s32 MlSfdControl_StartSingle(Obj8043A0E0 *);
-s32 MlSfdControl_StartSeamless(Obj8043A0E0 *);
+s32 MlSfdControl_AttachAudioWork(MlSfdControl *);
+s32 MlSfdControl_StartSingle(MlSfdControl *);
+s32 MlSfdControl_StartSeamless(MlSfdControl *);
 void fn_802536D4(s32,f32);
 void mwPlySetAudioCh(s32,s32);
 void fn_802551EC(s32,s32);
@@ -447,10 +447,10 @@ arg0->f4|=0x90000000;
 return 1;
 }
 
-void MlSfdControl_Stop(Obj8043A0E0 *arg0) {
+void MlSfdControl_Stop(MlSfdControl *arg0) {
     s32 fn_80253370(s32);
     M2C_UNK fn_80252AF8(s32);
-    M2C_UNK MlSfdControl_DetachAudioWork(Obj8043A0E0 *);
+    M2C_UNK MlSfdControl_DetachAudioWork(MlSfdControl *);
     s32 temp_r0;
 
     temp_r0 = arg0->f7C;
@@ -504,10 +504,10 @@ void MlSfdControl_SetVolume(S803B25D8 *arg0, s32 arg1) {
     }
 }
 
-void MlSfdControl_Update(Obj8043A0E0 *arg0) {
+void MlSfdControl_Update(MlSfdControl *arg0) {
     Vfn_803B2ED4_arg0 *self = (Vfn_803B2ED4_arg0 *)arg0;
     FlagObj *obj = (FlagObj *)arg0;
-s32 fn_80253370(s32); void MlSfdAnalyze_Update(void*); M2C_UNK MlSfdControl_DetachAudioWork(Obj8043A0E0 *); void MlSfdControl_FetchFrame(VStream *);
+s32 fn_80253370(s32); void MlSfdAnalyze_Update(void*); M2C_UNK MlSfdControl_DetachAudioWork(MlSfdControl *); void MlSfdControl_FetchFrame(VStream *);
 s32 state;
 if(arg0->f4&0x40000000)return;
 if(arg0->f2C) {
@@ -527,18 +527,18 @@ s32 MlSfdControl_GetCreateParam(s32 arg0) {
     return arg0 + 0x30;
 }
 
-void MlSfdControl_Release(Obj8043A0E0 *arg0);
+void MlSfdControl_Release(MlSfdControl *arg0);
 
-void MlSfdControl_Release(Obj8043A0E0 *arg0) {
+void MlSfdControl_Release(MlSfdControl *arg0) {
     M2C_UNK MlSfdControl_FreeWork(s32);
     M2C_UNK MlSfdControl_DestroyHandle(s32);
-    M2C_UNK MlSfdControl_DetachAudioWork(Obj8043A0E0 *);
+    M2C_UNK MlSfdControl_DetachAudioWork(MlSfdControl *);
     MlSfdControl_DetachAudioWork(arg0);
     MlSfdControl_DestroyHandle((s32)arg0);
     MlSfdControl_FreeWork((s32)arg0);
 }
 
-s32 MlSfdControl_CreateAnalyze(Obj8043A0E0 *arg0) {
+s32 MlSfdControl_CreateAnalyze(MlSfdControl *arg0) {
 u32 flags=arg0->f4;
 S803B1F90_child *p;
 StreamDesc *desc;
@@ -586,7 +586,7 @@ p->f38=(u8 *)arg0->f130;
 return 1;
 }
 
-s32 MlSfdControl_SetupCreateParam(Obj8043A0E0 *arg0, T_fn_803B296C_arg1 *arg1, T_fn_803B232C_arg1 *arg2) {
+s32 MlSfdControl_SetupCreateParam(MlSfdControl *arg0, T_fn_803B296C_arg1 *arg1, T_fn_803B232C_arg1 *arg2) {
     M2C_UNK IzMemSet(void *, M2C_UNK, M2C_UNK);
     S803B296C_temp_r3 *temp_r3;
     void *MlSfdAnalyze_GetHeaderInfo(void *);
@@ -634,7 +634,7 @@ s32 MlSfdControl_SetupCreateParam(Obj8043A0E0 *arg0, T_fn_803B296C_arg1 *arg1, T
 s32 fn_802551E0(void);
 s32 IzMallocAlign(s32, s32, s32);
 s32 MlSfdControl_AllocWork(VStream *arg0) {
-    Obj8043A0E0 *obj = (Obj8043A0E0 *)arg0;
+    MlSfdControl *obj = (MlSfdControl *)arg0;
     s32 size;
     s32 heap;
     s32 ptr;
@@ -662,7 +662,7 @@ s32 MlSfdControl_AllocWork(VStream *arg0) {
     return 1;
 }
 void MlSfdControl_FreeWork(VChild *arg0) {
-    Obj8043A0E0 *obj = (Obj8043A0E0 *)arg0;
+    MlSfdControl *obj = (MlSfdControl *)arg0;
     if (obj->f48 != 0) {
         arg0->v9(obj->f48);
         obj->f48 = 0;
@@ -688,7 +688,7 @@ s32 MlSfdControl_CreateHandle(VOpen *arg0) {
 }
 
 void MlSfdControl_DestroyHandle(VChild *arg0) {
-    Obj8043A0E0 *obj = (Obj8043A0E0 *)arg0;
+    MlSfdControl *obj = (MlSfdControl *)arg0;
     if (obj->f7C != 0) {
         arg0->v4();
         mwSfdDestroy(obj->f7C);
@@ -696,9 +696,9 @@ void MlSfdControl_DestroyHandle(VChild *arg0) {
     }
 }
 
-s32 MlSfdControl_AttachAudioWork(Obj8043A0E0 *arg0);
+s32 MlSfdControl_AttachAudioWork(MlSfdControl *arg0);
 
-s32 MlSfdControl_AttachAudioWork(Obj8043A0E0 *arg0) {
+s32 MlSfdControl_AttachAudioWork(MlSfdControl *arg0) {
     M2C_UNK fn_80255130(s32, s32, s32, s32);
     s32 fn_802551E0();
     if ((s32) arg0->f24 == 1) {
@@ -713,9 +713,9 @@ block_5:
     return 1;
 }
 
-M2C_UNK MlSfdControl_DetachAudioWork(Obj8043A0E0 *arg0);
+M2C_UNK MlSfdControl_DetachAudioWork(MlSfdControl *arg0);
 
-M2C_UNK MlSfdControl_DetachAudioWork(Obj8043A0E0 *arg0) {
+M2C_UNK MlSfdControl_DetachAudioWork(MlSfdControl *arg0) {
     M2C_UNK fn_802551AC(s32);
 
     if (arg0->f24 == 1 && ((s32)arg0->f4 & 0x2000)) {
@@ -724,9 +724,9 @@ M2C_UNK MlSfdControl_DetachAudioWork(Obj8043A0E0 *arg0) {
     }
 }
 
-s32 MlSfdControl_StartSingle(Obj8043A0E0 *arg0);
+s32 MlSfdControl_StartSingle(MlSfdControl *arg0);
 
-s32 MlSfdControl_StartSingle(Obj8043A0E0 *arg0) {
+s32 MlSfdControl_StartSingle(MlSfdControl *arg0) {
     M2C_UNK mwPlyStartFnameLp(s32, s32);
     M2C_UNK fn_8024DB5C(s32, s32, s32);
     M2C_UNK mwPlyStartFname(s32, s32);
@@ -759,9 +759,9 @@ s32 MlSfdControl_StartSingle(Obj8043A0E0 *arg0) {
     return 1;
 }
 
-s32 MlSfdControl_StartSeamless(Obj8043A0E0 *arg0);
+s32 MlSfdControl_StartSeamless(MlSfdControl *arg0);
 
-s32 MlSfdControl_StartSeamless(Obj8043A0E0 *arg0) {
+s32 MlSfdControl_StartSeamless(MlSfdControl *arg0) {
     M2C_UNK mwPlyEntryFname(s32, s32);
     M2C_UNK mwPlyStartSeamless(s32);
     M2C_UNK mwPlySetLpFlg(s32, M2C_UNK);

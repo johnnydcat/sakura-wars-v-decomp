@@ -1,8 +1,8 @@
 /* Functions from 0x801FB044 to 0x801FC3FC, a part of text_801FB044.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80409D10.h"
+#include "cls/AmvWorld.h"
 #include "cls/S80362BB0.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 typedef struct Str803C8CD8 {
     /* 0x000 */ char s0[0x25]; /* "[AMV] AMWorld Error (_nAreaFlag = 0)" */
@@ -17,15 +17,15 @@ extern "C" {
     u8 p11C[0x8]; \
     f32 f124;
 typedef struct T_S801FB884_8C { T_S801FB884_8C_MEMBERS } T_S801FB884_8C;
-/* S801FB884: first parameter of fn_801FB884 */
+/* S801FB884: first parameter of AmvWorld_IsAnimEnd */
 #define S801FB884_MEMBERS \
     u8 p0[0x8C]; \
     T_S801FB884_8C *f8C;
 typedef struct S801FB884 { S801FB884_MEMBERS } S801FB884;
 #include "cls/GnuParts.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_801FBC30_pad T_fn_801FBC30_pad;
-#define T_fn_801FBC30_pad_MEMBERS \
+typedef struct T_AmvWorld_UpdatePad_pad T_AmvWorld_UpdatePad_pad;
+#define T_AmvWorld_UpdatePad_pad_MEMBERS \
     u8 p0[0x2C]; \
     f32 f2C; \
     f32 f30; \
@@ -34,7 +34,7 @@ typedef struct T_fn_801FBC30_pad T_fn_801FBC30_pad;
     u64 f50; \
     u8 p58[0x8]; \
     u64 f60;
-struct T_fn_801FBC30_pad { T_fn_801FBC30_pad_MEMBERS };
+struct T_AmvWorld_UpdatePad_pad { T_AmvWorld_UpdatePad_pad_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -58,7 +58,7 @@ struct DelObj801F4 {
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_common_subs off
 s32 fn_801FC2E4(void *, s32);
-void fn_800179FC(void *, const char *, ...);
+void GnkTagErrorf(void *, const char *, ...);
 
 extern const Str803C8CD8 lbl_803C8CD8;
 
@@ -91,9 +91,9 @@ struct Lwma801FB044 : Base800177E8 {
 /* AmvWorld_ctor (ldscript.tpl alias): a real C++ constructor; the 21 zeroed words are a loop mwcc unrolls */
 #pragma push
 extern void IzTask_Kill();
-void *AmvWorld_dtor(Obj80409D10 *arg0, s32 arg1);
-void AmvWorld_Phase2Pre(Obj80409D10 *arg0);
-void AmvWorld_Phase3Pre(Obj80409D10 *arg0);
+void *AmvWorld_dtor(AmvWorld *arg0, s32 arg1);
+void AmvWorld_Phase2Pre(AmvWorld *arg0);
+void AmvWorld_Phase3Pre(AmvWorld *arg0);
 extern void IzTask_Phase1Pre();
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -140,11 +140,11 @@ Lwma801FB044::Lwma801FB044(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         unk4 &= 0xDFFFFFFF;
         return;
     }
-    fn_800179FC(this, lbl_803C8CD8.s0);
+    GnkTagErrorf(this, lbl_803C8CD8.s0);
     unk4 |= 0x40000000;
 }
 
-void *AmvWorld_dtor(Obj80409D10 *arg0, s32 arg1) {
+void *AmvWorld_dtor(AmvWorld *arg0, s32 arg1) {
     
     M2C_UNK GnkMainHeapFree(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
@@ -185,32 +185,32 @@ void *AmvWorld_dtor(Obj80409D10 *arg0, s32 arg1) {
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 /* Step801F: one row of 7 item pointers (the items are updated row by row) */
 typedef struct Step801F { void *w[7]; } Step801F;
-typedef struct T801FB304_e {
+typedef struct T_AmvWorld_Phase2Pre_e {
     u8 p0[0x4];
     u32 f4;
     u32 f8;
-} T801FB304_e;
-typedef struct T801FB304_e_2 {
+} T_AmvWorld_Phase2Pre_e;
+typedef struct T_AmvWorld_Phase2Pre_e_2 {
     u8 p0[0x5C];
     s32 f5C;
-} T801FB304_e_2;
-/* Obj80409D10: what cursor of AmvWorld_Phase2Pre points to */
-void AmvWorld_Phase2Pre(Obj80409D10 *arg0) {
+} T_AmvWorld_Phase2Pre_e_2;
+/* AmvWorld: what cursor of AmvWorld_Phase2Pre points to */
+void AmvWorld_Phase2Pre(AmvWorld *arg0) {
 void *GnkNew(s32);void *GnkTask_New(s32);void *GnkMainHeapAlloc(s32,s32);
-void fn_800179FC(void*,const char*,...);
+void GnkTagErrorf(void*,const char*,...);
 void *AbkNew(s32);void *AbkPlayer_ctor(void*,f32);void *AbkData_ctor(void*,void*);
-void AbkLoadResource(void*,void*,s32);s32 fn_80020690(void*,void*,s32);
+void AbkLoadResource(void*,void*,s32);s32 AbkData_IsResourceReady(void*,void*,s32);
 void AbkPlayer_Calc(void*,f32);s32 AbkPlayer_Start(void*,void*,s32,s32,s32,s32);
-T801FB304_e_2 *MrsGetUnit(s32);void *GnuSprite_ctor2(void*,void*,void*,void*);
-void *GnuSpriteParts_ctor(void*,void*);T801FB304_e *fn_800BE474(void*,s32);
-s32 fn_801E6190(s32);void fn_801E7A70(s32);void fn_801FB8AC(Obj80409D10 *);void fn_801FBC30(Obj80409D10 *);void fn_801FBEF8(Obj80409D10 *);
+T_AmvWorld_Phase2Pre_e_2 *MrsGetUnit(s32);void *GnuSprite_ctor2(void*,void*,void*,void*);
+void *GnuSpriteParts_ctor(void*,void*);T_AmvWorld_Phase2Pre_e *GnuChunk_GetChild(void*,s32);
+s32 AmvControl_IsReady(s32);void AmvControl_ReleaseMapFile(s32);void fn_801FB8AC(AmvWorld *);void AmvWorld_UpdatePad(AmvWorld *);void fn_801FBEF8(AmvWorld *);
 M2C_UNK IzMemCopy(void*,void*,s32);
 
-extern const Str803C8CD8 lbl_803C8CD8;extern T_fn_801FBC30_pad *gGnkPads[];
+extern const Str803C8CD8 lbl_803C8CD8;extern T_AmvWorld_UpdatePad_pad *gGnkPads[];
 u32 state,flags;u32 a;u32 b;u32 sa;u32 sb;
 void *part, *p; GnuSpriteParts *obj; void *resource;
 s32 size,i;
-Obj80409D10 *cursor; Holder801F *row;
+AmvWorld *cursor; Holder801F *row;
 state=arg0->fA0;
 if(state>1){switch((s32)state){case 2:goto state2;case 3:goto state3;case 4:goto state4;default:arg0->f4|=0x40000000;return;}}
 {
@@ -218,28 +218,28 @@ arg0->fA0=1;
 resource=arg0->f90->f48;
 if(!resource)goto error;
 obj=(GnuSpriteParts *)GnkTask_New(0x5C);
-if(obj){part=fn_800BE474(resource,1);obj=(GnuSpriteParts *)GnuSprite_ctor2(obj,arg0,fn_800BE474(resource,0),part);}
+if(obj){part=GnuChunk_GetChild(resource,1);obj=(GnuSpriteParts *)GnuSprite_ctor2(obj,arg0,GnuChunk_GetChild(resource,0),part);}
 arg0->f38=(T_Obj80409D10_38 *)obj;if(!obj)goto error;
-a=fn_800BE474(resource,3)->f8;
-b=fn_800BE474(resource,3)->f4;
+a=GnuChunk_GetChild(resource,3)->f8;
+b=GnuChunk_GetChild(resource,3)->f4;
 sa=(((a<<8)&0xFF0000)|(a<<24)|((a>>8)&0xFF00)|((a>>24)&0xFF));
 sb=(((b<<8)&0xFF0000)|(b<<24)|((b>>8)&0xFF00)|((b>>24)&0xFF));
 size=sb+sa;
 obj=(GnuSpriteParts *)GnkMainHeapAlloc(size,0);arg0->f98=obj;if(!obj)goto error;
-IzMemCopy(arg0->f98,fn_800BE474(resource,3),size);
+IzMemCopy(arg0->f98,GnuChunk_GetChild(resource,3),size);
 obj=(GnuSpriteParts *)AbkNew(0x3c);if(obj)obj=(GnuSpriteParts *)AbkData_ctor(obj,arg0->f98);
 arg0->f94=obj;
 obj=(GnuSpriteParts *)AbkNew(0xd0);if(obj)obj=(GnuSpriteParts *)AbkPlayer_ctor(obj,1.0f);
 arg0->f9C=obj;
 if(!arg0->f94||!obj)goto error;
-AbkLoadResource(arg0->f94,fn_800BE474(resource,2),0);
+AbkLoadResource(arg0->f94,GnuChunk_GetChild(resource,2),0);
 arg0->fA0=2;return;
 }
 state2:
 if(!(arg0->f38->f4&0x20000000))return;
 p=arg0->f94;if(p&&(*(u32*)p&0x80000000))return;
-if(!fn_80020690(arg0->f94,fn_800BE474(arg0->f90->f48,2),1))return;
-for(i=0,cursor=arg0;i<21;i++,cursor=(Obj80409D10 *)(&cursor->f4)){
+if(!AbkData_IsResourceReady(arg0->f94,GnuChunk_GetChild(arg0->f90->f48,2),1))return;
+for(i=0,cursor=arg0;i<21;i++,cursor=(AmvWorld *)(&cursor->f4)){
 obj=(GnuSpriteParts *)GnkNew(0x134);if(obj)obj=(GnuSpriteParts *)GnuSpriteParts_ctor(obj,arg0->f38);
 cursor->f3C=(T_Obj80409D10_3C *)obj;obj->fF0|=0x1000;
 }
@@ -249,9 +249,9 @@ gGnkPads[0]->f30=30.0f;
 gGnkPads[0]->f34=15.0f;
 obj=(GnuSpriteParts *)arg0->f9C;
 if(obj&&!AbkPlayer_Start(obj,arg0->f94,0,0,0,0))goto error;
-fn_801E7A70(arg0->f34);flags=arg0->f4;arg0->fA0=3;arg0->f4=flags|0x20000000;return;
+AmvControl_ReleaseMapFile(arg0->f34);flags=arg0->f4;arg0->fA0=3;arg0->f4=flags|0x20000000;return;
 state3:
-if(!fn_801E6190(arg0->f34))return;
+if(!AmvControl_IsReady(arg0->f34))return;
 arg0->fB0=0.0f;arg0->fA0=4;
 state4:
 arg0->fB0+=1.0f;fn_801FBEF8(arg0);
@@ -261,17 +261,17 @@ row=(Holder801F *)arg0;for(i=3;i!=0;i--){s32 j;for(j=0;j<7;j++)row->items[j]->f1
 return;
 }
 row=(Holder801F *)arg0;for(i=3;i!=0;i--){s32 j;for(j=0;j<7;j++)row->items[j]->f128|=0x8000;row=(Holder801F *)((Step801F *)row+1);}
-fn_801FBC30(arg0);return;
+AmvWorld_UpdatePad(arg0);return;
 error:
-fn_800179FC(arg0,lbl_803C8CD8.s25);arg0->fA0=-1;
+GnkTagErrorf(arg0,lbl_803C8CD8.s25);arg0->fA0=-1;
 }
-void AmvWorld_Phase3Pre(Obj80409D10 *arg0) {
-    M2C_UNK fn_8000FB90(s32);
-    void *fn_8000FBB0(s32);
+void AmvWorld_Phase3Pre(AmvWorld *arg0) {
+    M2C_UNK GnkEnvSelect(s32);
+    void *GnkEnvGet(s32);
     M2C_UNK GnkEnvPush();
     M2C_UNK GnkEnvPop();
     M2C_UNK AbkPlayer_Draw(s32);
-    M2C_UNK fn_8001AAF0(s32);
+    M2C_UNK AbkPlayer_Update(s32);
     M2C_UNK GnuParts_DrawRoot(s32);
     M2C_UNK HyEnv_GetMatrix(s32);
     M2C_UNK HyEnv_CommitAttr(void *);
@@ -282,9 +282,9 @@ void AmvWorld_Phase3Pre(Obj80409D10 *arg0) {
     s32 temp_r3;
 
     if (((s32)arg0->fA0) >= 4) {
-        temp_r31 = (S80362BB0 *)fn_8000FBB0(2);
+        temp_r31 = (S80362BB0 *)GnkEnvGet(2);
         GnkEnvPush();
-        fn_8000FB90(2);
+        GnkEnvSelect(2);
         HyEnv_GetMatrix(gHyCurrentEnv);
         IzMtx_Identity();
         HyEnv_CommitAttr(temp_r31);
@@ -292,7 +292,7 @@ void AmvWorld_Phase3Pre(Obj80409D10 *arg0) {
         temp_r3 = ((s32)arg0->f9C);
         if (temp_r3 != 0) {
             AbkPlayer_Draw(temp_r3);
-            fn_8001AAF0(((s32)arg0->f9C));
+            AbkPlayer_Update(((s32)arg0->f9C));
         }
         HyEnv_CommitAttr(temp_r31);
         temp_r4 = temp_r31->f120;
@@ -305,7 +305,7 @@ void AmvWorld_Phase3Pre(Obj80409D10 *arg0) {
     }
 }
 
-void fn_801FB838(Obj80409D10 *arg0, s32 arg1, s32 arg2) {
+void AmvWorld_SetFlag(AmvWorld *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         arg0->fAC = (s32) (arg0->fAC | (1 << arg1));
         return;
@@ -313,11 +313,11 @@ void fn_801FB838(Obj80409D10 *arg0, s32 arg1, s32 arg2) {
     arg0->fAC = (s32) (arg0->fAC & ~(1 << arg1));
 }
 
-s32 fn_801FB870(Obj80409D10 *arg0, s32 arg1) {
+s32 AmvWorld_TestFlag(AmvWorld *arg0, s32 arg1) {
     return arg0->fAC & (1 << arg1);
 }
 
-s32 fn_801FB884(S801FB884 *arg0) {
+s32 AmvWorld_IsAnimEnd(S801FB884 *arg0) {
     
     T_S801FB884_8C *temp_r3;
     f32 end;
@@ -336,10 +336,10 @@ typedef struct T801FB8AC_p {
     u8 p64[0x10];
     struct GnuSpriteParts *f74;
 } T801FB8AC_p;
-void fn_801FB8AC(Obj80409D10 *arg0) {
+void fn_801FB8AC(AmvWorld *arg0) {
 M2C_UNK GnuSpriteParts_SetAction(void*,s32); void GnuParts_SetParent(void*,void*);
 void fn_801FC23C(Holder801F*,s32,s32,s32,s32,s32);
-T801FB304_e_2 *MrsGetUnit(s32); void fn_801E1258(s32,s32); void fn_801E1318(s32,s32);
+T_AmvWorld_Phase2Pre_e_2 *MrsGetUnit(s32); void AmvCTron_SetOpen(s32,s32); void AmvCTron_SetPriority(s32,s32);
  
 s32 codes[5],other[5];s32 a,b,c,d,e,f,g,h,j,k,l,m;
 s32 *bits;T801FB8AC_p *p;s32 *cp,*op; s32 anim,i,result;u32 swapped;f32 speed; Holder801F *obj = (Holder801F *)arg0;
@@ -370,26 +370,26 @@ GnuSpriteParts_SetAction(arg0->f40,1);obj->items[1]->fE8=0x9A;
 GnuSpriteParts_SetAction(arg0->f44,22);l=0x574D4146;swapped=__lwbrx(&l,0);fn_801FC23C(obj,1,swapped,2,1,0x9B);
 GnuSpriteParts_SetAction(arg0->f48,25);m=0x574D414C;swapped=__lwbrx(&m,0);fn_801FC23C(obj,1,swapped,3,1,0x9C);
 arg0->f88->f11C=1.0f;
-result=(s32)MrsGetUnit(0x1013);if(result){fn_801E1258(result,2);fn_801E1318(result,0x9E);}
+result=(s32)MrsGetUnit(0x1013);if(result){AmvCTron_SetOpen(result,2);AmvCTron_SetPriority(result,0x9E);}
 }
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_801FBC30(Obj80409D10 *arg0) {
- s32 fn_801E9438(s32,s32);
+void AmvWorld_UpdatePad(AmvWorld *arg0) {
+ s32 AmvControl_TestFlag(s32,s32);
  void SysRequestAdvSE(s32,s32,s32);
- M2C_UNK fn_800B8B6C(void*,f32);
- void fn_801E8128(s32,s32);void fn_801E9030(s32);
+ M2C_UNK GnuSpriteParts_SetFrame(void*,f32);
+ void AmvControl_RunModule(s32,s32);void AmvControl_OpenLogWin(s32);
  void fn_801FC23C(Holder801F*,s32,s32,s32,s32,s32);
- extern T_fn_801FBC30_pad *gGnkPads[];
+ extern T_AmvWorld_UpdatePad_pad *gGnkPads[];
  
  s32 codes[5];
  s32 a,b,c,d,e;
  u32 swapped;
- T_fn_801FBC30_pad *pad;
+ T_AmvWorld_UpdatePad_pad *pad;
  s32 previous,selected,mask,current,choice;
  u64 buttons; Holder801F *self = (Holder801F *)arg0;
- if(fn_801E9438(arg0->f34,2) || fn_801E9438(arg0->f34,3) || !fn_801FB870(arg0,6))return;
+ if(AmvControl_TestFlag(arg0->f34,2) || AmvControl_TestFlag(arg0->f34,3) || !AmvWorld_TestFlag(arg0,6))return;
  previous=arg0->fA4;pad=gGnkPads[0];
  buttons=pad->f60;
  if(((u32)buttons&1)||((u32)(buttons>>32)&1)){
@@ -406,7 +406,7 @@ void fn_801FBC30(Obj80409D10 *arg0) {
  SysRequestAdvSE(7,0,0);
  }
  selected=arg0->fA4;
- if(selected!=previous)fn_800B8B6C(self->items[selected+4],0.0f);
+ if(selected!=previous)GnuSpriteParts_SetFrame(self->items[selected+4],0.0f);
  if(pad->f50&0x100010){
  a=0x574D4147;swapped=__lwbrx(&a,0);codes[0]=swapped;
  b=0x574D4148;swapped=__lwbrx(&b,0);codes[1]=swapped;
@@ -417,17 +417,17 @@ void fn_801FBC30(Obj80409D10 *arg0) {
  if(!(mask&4))choice=current-1;
  if(!(mask&0x10) && (current==lbl_80409CE8[0] || current==lbl_80409CE8[3]))choice--;
  fn_801FC23C((Holder801F*)arg0,1,codes[choice],0x14,1,0x9D);
- fn_800B8B6C(arg0->f8C,0.0f);
- fn_801E8128(arg0->f34,lbl_80409CFC[arg0->fA4]+0x2BC);
- fn_801FB838(arg0,6,0);SysRequestAdvSE(0xF,0,0);
+ GnuSpriteParts_SetFrame(arg0->f8C,0.0f);
+ AmvControl_RunModule(arg0->f34,lbl_80409CFC[arg0->fA4]+0x2BC);
+ AmvWorld_SetFlag(arg0,6,0);SysRequestAdvSE(0xF,0,0);
  }
- if(pad->f50&0x82000)fn_801E9030(arg0->f34);
+ if(pad->f50&0x82000)AmvControl_OpenLogWin(arg0->f34);
 }
 
-void fn_801FBEF8(Obj80409D10 *arg0) {
- M2C_UNK GnuSpriteParts_SetAction(void*,s32); M2C_UNK fn_800B8B6C(void*,f32);
- f32 fn_8036FDB8(s32,s32); void HySprite_SetAnim(void *, s32);
- s32 fn_801FC2F8(Obj80409D10 *,s32); s32 fn_8036FE6C(s32,s32);
+void fn_801FBEF8(AmvWorld *arg0) {
+ M2C_UNK GnuSpriteParts_SetAction(void*,s32); M2C_UNK GnuSpriteParts_SetFrame(void*,f32);
+ f32 HySprite_GetAnimEndOf(s32,s32); void HySprite_SetAnim(void *, s32);
+ s32 fn_801FC2F8(AmvWorld *,s32); s32 HySprite_GetNode(s32,s32);
  void IzMtx_FromAffine2(void*,s32); void IzMtx_GetTrans(void*,void*);
  void IzVec_Sub(void*,void*,void*); f32 IzVec_Length(void*);
  void IzVec_Scale(void*,void*,f32); void IzVec_Add(void*,void*,void*);
@@ -439,8 +439,8 @@ void fn_801FBEF8(Obj80409D10 *arg0) {
  s32 i;
  f32 time; Holder801F *self = (Holder801F *)arg0;
  obj=arg0->f38->f48;
- time=fn_8036FDB8(obj,1);
- fn_800B8B6C(arg0->f40,time);
+ time=HySprite_GetAnimEndOf(obj,1);
+ GnuSpriteParts_SetFrame(arg0->f40,time);
  p=(T801FB8AC_p *)((u8 *)arg0); i=0; anim=3;
  do {
  if(i!=arg0->fA4) {
@@ -462,22 +462,22 @@ void fn_801FBEF8(Obj80409D10 *arg0) {
  if(self->items[arg0->fA4+14]->f114<=14){
  GnuSpriteParts_SetAction(self->items[arg0->fA4+14],16);
  self->items[arg0->fA4+14]->f128|=0x8000;
- fn_800B8B6C(self->items[arg0->fA4+14],0.0f);
+ GnuSpriteParts_SetFrame(self->items[arg0->fA4+14],0.0f);
  }else if(self->items[arg0->fA4+14]->f114==16 && self->items[arg0->fA4+14]->f118>20.0f){
  GnuSpriteParts_SetAction(self->items[arg0->fA4+14],17);
  self->items[arg0->fA4+14]->f128|=0x8000;
  self->items[arg0->fA4+14]->f128|=0x4000;
- fn_800B8B6C(self->items[arg0->fA4+14],0.0f);
- fn_800B8B6C(arg0->f88,0.0f);
+ GnuSpriteParts_SetFrame(self->items[arg0->fA4+14],0.0f);
+ GnuSpriteParts_SetFrame(arg0->f88,0.0f);
  }
  if(self->items[arg0->fA4+14]->f114==17){
  arg0->f88->f128|=0x8000;
  arg0->f88->f128|=0x4000;
- }else fn_800B8B6C(arg0->f88,50.0f);
+ }else GnuSpriteParts_SetFrame(arg0->f88,50.0f);
  GnuSpriteParts_SetAction(arg0->f44,arg0->fA4+20);
  i=fn_801FC2F8(arg0, obj);
  HySprite_SetAnim((void *)obj, 0);
- IzMtx_FromAffine2(matrix,fn_8036FE6C(obj,i));
+ IzMtx_FromAffine2(matrix,HySprite_GetNode(obj,i));
  IzMtx_GetTrans(pos,matrix);IzVec_Sub(delta,pos,arg0->pB8);
  if(IzVec_Length(delta)>10.0f)IzVec_Scale(delta,delta,0.4f);
  IzVec_Add(arg0->pB8,arg0->pB8,delta);
@@ -488,14 +488,14 @@ void fn_801FBEF8(Obj80409D10 *arg0) {
 
 void fn_801FC23C(Holder801F *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void HySprite_SetAnim(void *, s32);
-    s32 fn_8036FEC8(s32, s32, s32);
+    s32 HySprite_FindNode(s32, s32, s32);
     void GnuParts_SetParent(void *, void *);
     
     s32 obj;
 
     obj = arg0->f38->f48;
     HySprite_SetAnim((void *)obj, arg1);
-    obj = fn_8036FEC8(obj, arg1, arg2);
+    obj = HySprite_FindNode(obj, arg1, arg2);
     GnuParts_SetParent(arg0->items[arg3], arg0->items[arg4]);
     arg0->items[arg3]->fDC = obj;
     if (arg5 > -1) {
@@ -509,15 +509,15 @@ s32 fn_801FC2E4(void *arg0, s32 arg1) {
     return lbl_80409CE8[arg1];
 }
 
-s32 fn_801FC2F8(Obj80409D10 *arg0, s32 arg1) {
- s32 fn_8036FEC8(s32,M2C_UNK,M2C_UNK);
+s32 fn_801FC2F8(AmvWorld *arg0, s32 arg1) {
+ s32 HySprite_FindNode(s32,M2C_UNK,M2C_UNK);
  s32 sp18,sp14,sp10,spC,sp8; u32 value;
  switch(arg0->fA4) {
- case 0: sp18=0x574D4141; value=__lwbrx(&sp18,0); return fn_8036FEC8(arg1,0,value);
- case 1: sp14=0x574D4142; value=__lwbrx(&sp14,0); return fn_8036FEC8(arg1,0,value);
- case 2: sp10=0x574D4143; value=__lwbrx(&sp10,0); return fn_8036FEC8(arg1,0,value);
- case 3: spC=0x574D4144; value=__lwbrx(&spC,0); return fn_8036FEC8(arg1,0,value);
- case 4: sp8=0x574D4145; value=__lwbrx(&sp8,0); return fn_8036FEC8(arg1,0,value);
+ case 0: sp18=0x574D4141; value=__lwbrx(&sp18,0); return HySprite_FindNode(arg1,0,value);
+ case 1: sp14=0x574D4142; value=__lwbrx(&sp14,0); return HySprite_FindNode(arg1,0,value);
+ case 2: sp10=0x574D4143; value=__lwbrx(&sp10,0); return HySprite_FindNode(arg1,0,value);
+ case 3: spC=0x574D4144; value=__lwbrx(&spC,0); return HySprite_FindNode(arg1,0,value);
+ case 4: sp8=0x574D4145; value=__lwbrx(&sp8,0); return HySprite_FindNode(arg1,0,value);
  default: return 0;
  }
 }
@@ -525,7 +525,7 @@ s32 fn_801FC2F8(Obj80409D10 *arg0, s32 arg1) {
 M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
 extern u8 AdvClickCursor_vtbl[];
-extern T_fn_801FBC30_pad *gGnkPads[];
+extern T_AmvWorld_UpdatePad_pad *gGnkPads[];
 
 extern const Str803C8CD8 lbl_803C8CD8 = {
     "[AMV] AMWorld Error (_nAreaFlag = 0)",

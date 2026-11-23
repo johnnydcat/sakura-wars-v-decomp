@@ -1,12 +1,12 @@
 #ifndef CLS_S803A31D4_H
 #define CLS_S803A31D4_H
-/* S803A7A7C: the 0x38-byte sub-object at S803A31D4.f2C (IzVu_ResetPrimState initialises it; fn_803A3230/fn_803A326C/fn_803A3290 read it) */
+/* S803A7A7C: the 0x38-byte sub-object at S803A31D4.f2C (IzVu_ResetPrimState initialises it; IzVu_RegCmd01/IzVu_GetContextIndex/IzVu_GetRecordIndex read it) */
 #define S803A7A7C_MEMBERS \
     u8 f0; \
     u8 p1[0x3]; \
     s32 f4; \
-    s32 f8[2]; /* per slot (the slot fn_803A3290 returns): the value fn_803A4218 stores */ \
-    s32 f10[2]; /* per slot: set (1) by fn_803A4218 */ \
+    s32 f8[2]; /* per slot (the slot IzVu_GetRecordIndex returns): the value IzVu_RegCmd07 stores */ \
+    s32 f10[2]; /* per slot: set (1) by IzVu_RegCmd07 */ \
     s32 f18; \
     u8 f1C; \
     u8 p1D[0x3]; \
@@ -17,7 +17,7 @@
     s32 f30; \
     s32 f34;
 typedef struct S803A7A7C { S803A7A7C_MEMBERS } S803A7A7C;
-/* T803A5454_a: first parameter of fn_803A532C, fn_803A5454, fn_803A5594, fn_803A57F4, fn_803A5824, fn_803A5854 ..., fn_803A5810 */
+/* T803A5454_a: first parameter of IzVu_CalcWeights, IzVu_ParseSkinWeights, IzVuPkt_ParseSkinWeights, IzVu_ClearTexCoord, IzVu_SetRigidWeight, IzVu_CountVertexStats ..., fn_803A5810 */
 typedef struct T803A5454_a {
     f32 f0;
     f32 f4;
@@ -43,7 +43,7 @@ typedef struct T803A5454_a {
     };
     u32 f4C;
 } T803A5454_a;
-/* T803A5C04_obj: first parameter of the vertex writers fn_803A5C04 .. fn_803A7760 (S..f1CC): a mode word, then the vertex */
+/* T803A5C04_obj: first parameter of the vertex writers IzVu_ProcPrimType01 .. IzVu_ProcPrimType13 (S..f1CC): a mode word, then the vertex */
 typedef struct T803A5C04_obj {
     s32 f0;
     T803A5454_a f4;
@@ -103,7 +103,7 @@ typedef struct S803A7A7C_ext {
     S803A7A7C h;
     S803A31D4_rec rec[2];
 } S803A7A7C_ext;
-/* S803A31D4: first parameter of fn_803A31D4, fn_803A4AD4, fn_803A4AE8, fn_803A4BB0, fn_803A4F18, fn_803A4FF4 ... */
+/* S803A31D4: first parameter of IzVu_IsValid, IzVu_CommitBatch, IzVu_FlushBatch, IzVu_SplitBatch, IzVu_AddVertex, IzVu_EndStrip ... */
 #define S803A31D4_MEMBERS \
     u8 p0[0x4]; \
     struct T803A5C04_obj *f4; /* the vertex slots (0x54 bytes each), f8 used */ \
@@ -116,7 +116,7 @@ typedef struct S803A7A7C_ext {
     s32 f24; \
     s32 f28; \
     union { struct { S803A7A7C f2C; S803A31D4_rec f64[2]; }; S803A7A7C_ext f2C_x; }; \
-    s32 (*f1CC)(struct T803A5C04_obj *, s32, s32, s32); /* the vertex writer for the format (IzVu_SetupPrimType: fn_803A5C04 ..) */ \
+    s32 (*f1CC)(struct T803A5C04_obj *, s32, s32, s32); /* the vertex writer for the format (IzVu_SetupPrimType: IzVu_ProcPrimType01 ..) */ \
     u32 f1D0; \
     u32 f1D4; \
     s32 f1D8;

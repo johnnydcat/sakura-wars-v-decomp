@@ -1,7 +1,7 @@
 /* Functions from 0x80081320 to 0x80081C60, a part of text_80080D2C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
@@ -16,7 +16,7 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     void *f10; \
     T8008154C_node *f14;
 typedef struct T8008154C_node { T8008154C_node_MEMBERS } T8008154C_node;
-/* T800818E4_node: object behind fn_800813F0:next, fn_800813F0:p, fn_80081468:arg1, MrsSlideNc_param:x (+3 more) (inferred from its accesses, s51) */
+/* T800818E4_node: object behind MrsSlideNc_DeleteAll:next, MrsSlideNc_DeleteAll:p, MrsSlideNc_KillEntry:arg1, MrsSlideNc_param:x (+3 more) (inferred from its accesses, s51) */
 typedef struct T800818E4_node {
     s32 f0;
     s32 f4;
@@ -121,16 +121,16 @@ static PtmfConst lbl_803E8F60_ptmfC4 = { 0x00000000, 0xFFFFFFFF, (u32)MrsSlideNc
 static PtmfConst lbl_803E8F60_ptmfD0 = { 0x00000000, 0xFFFFFFFF, (u32)MrsSlideNc_param };
 static PtmfConst lbl_803E8F60_ptmfDC = { 0x00000000, 0xFFFFFFFF, (u32)MrsSlideNc_exec };
 
-void fn_80081468(MrsSlideNc *arg0, T800818E4_node *arg1);
+void MrsSlideNc_KillEntry(MrsSlideNc *arg0, T800818E4_node *arg1);
 
 void *MrsSlideNc_ctor(MrsSlideNc *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
-    void fn_800813E4(MrsSlideNc *);
+    void MrsSlideNc_Clear(MrsSlideNc *);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
     MrsUnit_ctor(arg0, arg1, 0x119);
     arg0->f10 = ((M2C_UNK *)MrsSlideNc_vtbl);
-    fn_800813E4(arg0);
+    MrsSlideNc_Clear(arg0);
     MrsUnit_AddCommandTable(arg0, ((M2C_UNK *)MrsSlideNc_CommandTable));
     return arg0;
 }
@@ -138,11 +138,11 @@ void *MrsSlideNc_ctor(MrsSlideNc *arg0, M2C_UNK arg1) {
 void *MrsSlideNc_dtor(MrsSlideNc *arg0, s32 arg1) {
     M2C_UNK MrsUnit_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void fn_800813F0(MrsSlideNc *arg0);
+    void MrsSlideNc_DeleteAll(MrsSlideNc *arg0);
 
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)MrsSlideNc_vtbl);
-        ((void (*)(void *, void *))fn_800813F0)(arg0, ((M2C_UNK *)MrsSlideNc_vtbl));
+        ((void (*)(void *, void *))MrsSlideNc_DeleteAll)(arg0, ((M2C_UNK *)MrsSlideNc_vtbl));
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -151,11 +151,11 @@ void *MrsSlideNc_dtor(MrsSlideNc *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800813E4(MrsSlideNc *arg0) {
+void MrsSlideNc_Clear(MrsSlideNc *arg0) {
     arg0->f94 = 0;
 }
 
-void fn_800813F0(MrsSlideNc *arg0) {
+void MrsSlideNc_DeleteAll(MrsSlideNc *arg0) {
     M2C_UNK GnkDelete(s32);
     T800818E4_node *p;
     T800818E4_node *next;
@@ -164,14 +164,14 @@ void fn_800813F0(MrsSlideNc *arg0) {
     arg0->f94 = NULL;
     while (p != NULL) {
         next = p->f14;
-        fn_80081468(arg0, p);
+        MrsSlideNc_KillEntry(arg0, p);
         GnkDelete((s32) p);
         p = next;
     }
     arg0->f4 &= 0xFFFF0000;
 }
 
-void fn_80081468(MrsSlideNc *arg0, T800818E4_node *arg1) {
+void MrsSlideNc_KillEntry(MrsSlideNc *arg0, T800818E4_node *arg1) {
     Obj803DFE00V *obj;
 
     obj = ((Obj803DFE00V *)arg1->f8);
@@ -195,13 +195,13 @@ void MrsSlideNc_start(void *arg0) {
 }
 
 void MrsSlideNc_stop(MrsSlideNc *arg0) {
-    void fn_800813F0(MrsSlideNc *arg0);
-    void fn_800813E4(MrsSlideNc *);
+    void MrsSlideNc_DeleteAll(MrsSlideNc *arg0);
+    void MrsSlideNc_Clear(MrsSlideNc *);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_800813F0(arg0);
-    fn_800813E4(arg0);
+    MrsSlideNc_DeleteAll(arg0);
+    MrsSlideNc_Clear(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
@@ -209,22 +209,22 @@ void MrsSlideNc_stop(MrsSlideNc *arg0) {
 void MrsSlideNc_param(S8008154C *arg0){
 void *GnkNew(s32);
 void *GnkTask_New(s32);
-void fn_800179FC(void*,void*,...);
-void *fn_8007F8AC(s32,s32);
+void GnkTagErrorf(void*,void*,...);
+void *MrsScene_FindPlane(s32,s32);
 void MrsUnit_SetResult(void*,s32*);
 s32 MrsGetUnit(s32);
 void *GnuPartsAction_ctor(void*,void*);
-void fn_800B5000(void*,void*);
-s32 fn_800B519C(void*,s32,s32);
+void GnuPartsAction_AddTarget(void*,void*);
+s32 GnuPartsAction_AddKeyFrame(void*,s32,s32);
 void *GnuPartsAction_FindAction(void*,s32);
-void fn_800B4A54(void*,s32,s32,f32);
+void GnuKeyFrame_Init(void*,s32,s32,f32);
 void GnuKeyFrame_SetKeys(void*,f32,f32,f32,f32,f32);
 s32 zero1,zero2;
 T800818E4_obj *obj; T8008154C_node *node; void *x; T800818E4_node *y; void *z; void *p; void *track; void *track2; void *track3; void *track4;
 f32 scale;
-obj=(T800818E4_obj *)fn_8007F8AC(MrsGetUnit(0x105),arg0->f38);
+obj=(T800818E4_obj *)MrsScene_FindPlane(MrsGetUnit(0x105),arg0->f38);
 if(!obj){
-fn_800179FC(arg0,lbl_803E8FC4,arg0->f38);
+GnkTagErrorf(arg0,lbl_803E8FC4,arg0->f38);
 zero1=0;MrsUnit_SetResult(arg0,&zero1);return;
 }
 x=obj->fB8;
@@ -238,25 +238,25 @@ p=GnkTask_New(0x54);if(p)p=GnuPartsAction_ctor(p,arg0);node->fC=p;
 p=GnkTask_New(0x54);if(p)p=GnuPartsAction_ctor(p,arg0);node->f10=p;
 node->f14=arg0->f94;
 arg0->f94=node;
-fn_800B5000(node->f8,x);
-fn_800B5000(node->fC,y);
-fn_800B5000(node->f10,z);
+GnuPartsAction_AddTarget(node->f8,x);
+GnuPartsAction_AddTarget(node->fC,y);
+GnuPartsAction_AddTarget(node->f10,z);
 scale=0.5f;
 switch(node->f4){
 case 0:scale=0.0f;arg0->f4|=0x8000;break;
 case 1:scale=1.0f;arg0->f4|=0x4000;break;
 }
-track=GnuPartsAction_FindAction(node->f8,fn_800B519C(node->f8,0,0));
-fn_800B4A54(track,0,8,100.0f);
+track=GnuPartsAction_FindAction(node->f8,GnuPartsAction_AddKeyFrame(node->f8,0,0));
+GnuKeyFrame_Init(track,0,8,100.0f);
 GnuKeyFrame_SetKeys(track,0.0f,100.0f,arg0->f40,arg0->f4C,scale);
-track2=GnuPartsAction_FindAction(node->f10,fn_800B519C(node->f10,0,1));
-fn_800B4A54(track2,0,8,100.0f);
+track2=GnuPartsAction_FindAction(node->f10,GnuPartsAction_AddKeyFrame(node->f10,0,1));
+GnuKeyFrame_Init(track2,0,8,100.0f);
 GnuKeyFrame_SetKeys(track2,0.0f,100.0f,arg0->f44,arg0->f50,scale);
-track3=GnuPartsAction_FindAction(node->f10,fn_800B519C(node->f10,2,3));
-fn_800B4A54(track3,0,8,100.0f);
+track3=GnuPartsAction_FindAction(node->f10,GnuPartsAction_AddKeyFrame(node->f10,2,3));
+GnuKeyFrame_Init(track3,0,8,100.0f);
 GnuKeyFrame_SetKeys(track3,0.0f,100.0f,arg0->f48,arg0->f54,scale);
-track4=GnuPartsAction_FindAction(node->fC,fn_800B519C(node->fC,8,0));
-fn_800B4A54(track4,0,8,100.0f);
+track4=GnuPartsAction_FindAction(node->fC,GnuPartsAction_AddKeyFrame(node->fC,8,0));
+GnuKeyFrame_Init(track4,0,8,100.0f);
 switch(node->f4){
 case 0:
 GnuKeyFrame_SetKeys(track4,0.0f,33.3333321f,255.0f,0.0f,0.0f);
@@ -281,13 +281,13 @@ zero2=0;MrsUnit_SetResult(arg0,&zero2);
 void MrsSlideNc_exec(S800818E4 *arg0) {
     
     s32 MrsGetUnit(s32);
-    void *fn_8007F8AC(s32, s32);
-    void fn_8007F7F8(s32, s32);
-    f32 fn_80091DE0(void);
+    void *MrsScene_FindPlane(s32, s32);
+    void MrsScene_DeletePlane(s32, s32);
+    f32 MrsGetFadeSpeed(void);
     void MrsUnit_SetResult(void *, s32 *);
     s32 ScrSystem_Get(void);
     void *ScrSystem_FindHandle(s32, s32);
-    void fn_800B5054(void *, s32, f32, f32, f32);
+    void GnuPartsAction_Start(void *, s32, f32, f32, f32);
     s32 sp8;
     s32 mgr;
     T800818E4_node *node;
@@ -299,7 +299,7 @@ void MrsSlideNc_exec(S800818E4 *arg0) {
     switch (arg0->f58) {
     case 0:
         for (node = arg0->f94; node != NULL; node = node->f14) {
-            obj = (T800818E4_obj *)fn_8007F8AC(mgr, node->f0);
+            obj = (T800818E4_obj *)MrsScene_FindPlane(mgr, node->f0);
             if (obj != NULL) {
                 obj->f4 &= ~0x40;
                 obj->fBC->fF0 |= 0x8000;
@@ -315,9 +315,9 @@ void MrsSlideNc_exec(S800818E4 *arg0) {
         node = arg0->f94;
         scale = 100.0f;
         for (; node != NULL; node = node->f14) {
-            fn_800B5054(node->f8, 0, a, b, scale * fn_80091DE0() / arg0->f38);
-            fn_800B5054(node->fC, 0, a, b, scale * fn_80091DE0() / arg0->f38);
-            fn_800B5054(node->f10, 0, a, b, scale * fn_80091DE0() / arg0->f38);
+            GnuPartsAction_Start(node->f8, 0, a, b, scale * MrsGetFadeSpeed() / arg0->f38);
+            GnuPartsAction_Start(node->fC, 0, a, b, scale * MrsGetFadeSpeed() / arg0->f38);
+            GnuPartsAction_Start(node->f10, 0, a, b, scale * MrsGetFadeSpeed() / arg0->f38);
         }
         arg0->f58++;
         break;
@@ -329,9 +329,9 @@ void MrsSlideNc_exec(S800818E4 *arg0) {
             if ((node->f8->f4 & 0x8000) ||
                 (node->fC->f4 & 0x8000) ||
                 (node->f10->f4 & 0x8000)) {
-                node->f8->f48 = scale * fn_80091DE0() / arg0->f38;
-                node->fC->f48 = scale * fn_80091DE0() / arg0->f38;
-                node->f10->f48 = scale * fn_80091DE0() / arg0->f38;
+                node->f8->f48 = scale * MrsGetFadeSpeed() / arg0->f38;
+                node->fC->f48 = scale * MrsGetFadeSpeed() / arg0->f38;
+                node->f10->f48 = scale * MrsGetFadeSpeed() / arg0->f38;
                 done = 0;
             }
         }
@@ -340,10 +340,10 @@ void MrsSlideNc_exec(S800818E4 *arg0) {
     case 2:
         for (node = arg0->f94; node != NULL; node = node->f14) {
             if (node->f4 == 0) {
-                fn_8007F7F8(mgr, node->f0);
+                MrsScene_DeletePlane(mgr, node->f0);
             }
         }
-        fn_800813F0((MrsSlideNc *)arg0);
+        MrsSlideNc_DeleteAll((MrsSlideNc *)arg0);
         if (arg0->f34 >= 2) {
             obj = (T800818E4_obj *)ScrSystem_FindHandle(ScrSystem_Get(), arg0->f3C);
             if (obj != NULL) obj->f1C--;

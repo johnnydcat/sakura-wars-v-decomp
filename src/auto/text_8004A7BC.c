@@ -68,7 +68,7 @@ void IzVec_Scale(void*,void*,f32);
 
 s32 IzFtoI(f32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -134,7 +134,7 @@ f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
 void AbkAction_AddParam(void);
 
-f32 fn_800233F0(s32 arg0);
+f32 AbkGetRandom(s32 arg0);
 
 void *AbkAction47_ctor(AbkAction47 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
@@ -175,22 +175,22 @@ s32 AbkAction47_GetType(void) {
 }
 
 void AbkAction47_CalcEnter(s32 *arg0) {
-    void fn_8004A9E8();
-    void fn_8004AF60(AbkAction47 *);
-    fn_8004A9E8();
-    fn_8004AF60((AbkAction47 *)arg0);
+    void AbkAction47_LoadKey();
+    void AbkAction47_CalcWave(AbkAction47 *);
+    AbkAction47_LoadKey();
+    AbkAction47_CalcWave((AbkAction47 *)arg0);
     *arg0 |= 0x10000000;
 }
 
 void AbkAction47_CalcUpdate(AbkAction47 *arg0, f32 farg0) {
     
-    void fn_8004A9E8(AbkAction47 *);
-    void fn_8004AF60(AbkAction47 *);
+    void AbkAction47_LoadKey(AbkAction47 *);
+    void AbkAction47_CalcWave(AbkAction47 *);
     u32 raw;
     if (arg0->f0 & 1) {
         raw = arg0->f2C->f40;
-        if ((s32)((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)) == 3 && 0.0f != farg0) fn_8004A9E8(arg0);
-        fn_8004AF60(arg0);
+        if ((s32)((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)) == 3 && 0.0f != farg0) AbkAction47_LoadKey(arg0);
+        AbkAction47_CalcWave(arg0);
     }
     arg0->f0 |= 1;
 }
@@ -211,9 +211,9 @@ void AbkAction47_CalcPost(AbkAction47 *arg0, s32 arg1) {
     }
 }
 
-void fn_8004A9E8(AbkAction47 *arg0);
-void fn_8004A9E8(AbkAction47 *arg0) {
-    f32 fn_8004AEC4(AbkAction47 *, s32, f32, f32);
+void AbkAction47_LoadKey(AbkAction47 *arg0);
+void AbkAction47_LoadKey(AbkAction47 *arg0) {
+    f32 AbkAction47_RandRange(AbkAction47 *, s32, f32, f32);
     s32 IzFtoU();
     f32 IzFAbs(f32);
     void IzVec_Scale(void *, void *, f32);
@@ -247,25 +247,25 @@ void fn_8004A9E8(AbkAction47 *arg0) {
         off = result + base;
         break;
     }
-    arg0->f40 = 360.0f / fn_8004AEC4(arg0, off, SwapF32p_8004747C(&arg0->f2C->f0), SwapF32p_8004747C(&arg0->f2C->f4));
+    arg0->f40 = 360.0f / AbkAction47_RandRange(arg0, off, SwapF32p_8004747C(&arg0->f2C->f0), SwapF32p_8004747C(&arg0->f2C->f4));
     if (SwapU32_80048E44(arg0->f2C->f48)) {
-        x = fn_8004AEC4(arg0, off + 1, SwapF32p_8004747C(&arg0->f2C->f10), SwapF32p_8004747C(&arg0->f2C->f14));
+        x = AbkAction47_RandRange(arg0, off + 1, SwapF32p_8004747C(&arg0->f2C->f10), SwapF32p_8004747C(&arg0->f2C->f14));
         SetVec4_80031B38((T_SetVec4_80031B38_p *)(&a), x, x, x, 1.0f);
-        x = fn_8004AEC4(arg0, off + 2, SwapF32p_8004747C(&arg0->f2C->f8), SwapF32p_8004747C(&arg0->f2C->fC));
+        x = AbkAction47_RandRange(arg0, off + 2, SwapF32p_8004747C(&arg0->f2C->f8), SwapF32p_8004747C(&arg0->f2C->fC));
         SetVec4_80031B38((T_SetVec4_80031B38_p *)(&b), x, x, x, 1.0f);
-        arg0->f64 = fn_8004AEC4(arg0, off + 3, SwapF32p_8004747C(&arg0->f2C->f38), SwapF32p_8004747C(&arg0->f2C->f3C));
+        arg0->f64 = AbkAction47_RandRange(arg0, off + 3, SwapF32p_8004747C(&arg0->f2C->f38), SwapF32p_8004747C(&arg0->f2C->f3C));
     } else {
         SetVec4_80031B38((T_SetVec4_80031B38_p *)(&a),
-            fn_8004AEC4(arg0, off + 1, SwapF32p_8004747C(&arg0->f2C->f10), SwapF32p_8004747C(&arg0->f2C->f14)),
-            fn_8004AEC4(arg0, off + 2, SwapF32p_8004747C(&arg0->f2C->f20), SwapF32p_8004747C(&arg0->f2C->f24)),
-            fn_8004AEC4(arg0, off + 3, SwapF32p_8004747C(&arg0->f2C->f30), SwapF32p_8004747C(&arg0->f2C->f34)),
+            AbkAction47_RandRange(arg0, off + 1, SwapF32p_8004747C(&arg0->f2C->f10), SwapF32p_8004747C(&arg0->f2C->f14)),
+            AbkAction47_RandRange(arg0, off + 2, SwapF32p_8004747C(&arg0->f2C->f20), SwapF32p_8004747C(&arg0->f2C->f24)),
+            AbkAction47_RandRange(arg0, off + 3, SwapF32p_8004747C(&arg0->f2C->f30), SwapF32p_8004747C(&arg0->f2C->f34)),
             1.0f);
         SetVec4_80031B38((T_SetVec4_80031B38_p *)(&b),
-            fn_8004AEC4(arg0, off + 4, SwapF32p_8004747C(&arg0->f2C->f8), SwapF32p_8004747C(&arg0->f2C->fC)),
-            fn_8004AEC4(arg0, off + 5, SwapF32p_8004747C(&arg0->f2C->f18), SwapF32p_8004747C(&arg0->f2C->f1C)),
-            fn_8004AEC4(arg0, off + 6, SwapF32p_8004747C(&arg0->f2C->f28), SwapF32p_8004747C(&arg0->f2C->f2C)),
+            AbkAction47_RandRange(arg0, off + 4, SwapF32p_8004747C(&arg0->f2C->f8), SwapF32p_8004747C(&arg0->f2C->fC)),
+            AbkAction47_RandRange(arg0, off + 5, SwapF32p_8004747C(&arg0->f2C->f18), SwapF32p_8004747C(&arg0->f2C->f1C)),
+            AbkAction47_RandRange(arg0, off + 6, SwapF32p_8004747C(&arg0->f2C->f28), SwapF32p_8004747C(&arg0->f2C->f2C)),
             1.0f);
-        arg0->f64 = fn_8004AEC4(arg0, off + 7, SwapF32p_8004747C(&arg0->f2C->f38), SwapF32p_8004747C(&arg0->f2C->f3C));
+        arg0->f64 = AbkAction47_RandRange(arg0, off + 7, SwapF32p_8004747C(&arg0->f2C->f38), SwapF32p_8004747C(&arg0->f2C->f3C));
     }
     z = 0.5f * IzFAbs(b.z - a.z);
     y = 0.5f * IzFAbs(b.y - a.y);
@@ -281,9 +281,9 @@ void fn_8004A9E8(AbkAction47 *arg0) {
     arg0->f50 = u.w;
 }
 
-f32 fn_8004AEC4(AbkAction47 *arg0, s32 arg1, f32 farg0, f32 farg1);
-f32 fn_8004AEC4(AbkAction47 *arg0, s32 arg1, f32 farg0, f32 farg1) {
-    f32 fn_800233F0(s32);
+f32 AbkAction47_RandRange(AbkAction47 *arg0, s32 arg1, f32 farg0, f32 farg1);
+f32 AbkAction47_RandRange(AbkAction47 *arg0, s32 arg1, f32 farg0, f32 farg1) {
+    f32 AbkGetRandom(s32);
     f32 IzFRand(f32);
     Obj803E63F8_f2C *obj;
     u32 raw;
@@ -297,20 +297,20 @@ f32 fn_8004AEC4(AbkAction47 *arg0, s32 arg1, f32 farg0, f32 farg1) {
     switch (type) {
     case 0:
     case 1:
-        return farg0 + diff * fn_800233F0(arg1);
+        return farg0 + diff * AbkGetRandom(arg1);
     case 2:
     case 3:
         return farg0 + IzFRand(diff);
     }
 }
 
-void fn_8004AF60(AbkAction47 *arg0);
+void AbkAction47_CalcWave(AbkAction47 *arg0);
 typedef struct T_fn_8004AF60_sp28 {
     s32 f0;
     s32 f4;
     s32 f8;
 } T_fn_8004AF60_sp28;
-void fn_8004AF60(AbkAction47 *arg0) {
+void AbkAction47_CalcWave(AbkAction47 *arg0) {
     s32 IzFtoI(f32);
     M2C_UNK IzVec_Add(void *, void *, void *, s32, s32, s32);
     void IzVec_Scale(void *, void *, f32);

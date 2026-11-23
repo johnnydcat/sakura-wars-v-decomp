@@ -21,7 +21,7 @@ M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 
 
@@ -30,7 +30,7 @@ M2C_UNK GnkDeleteArray(s32);
 
 M2C_UNK GnkTask_Delete(void *);
 
-M2C_UNK fn_800179FC(s32, void *, ...);
+M2C_UNK GnkTagErrorf(s32, void *, ...);
 
 
 typedef struct Triple {
@@ -63,7 +63,7 @@ u8 lbl_803B9758[];
 
 M2C_UNK GnuWipe_NextState(void *arg0);
 
-u32 fn_800BF5A0(void *arg0, u32 arg1, u32 arg2, u32 arg3);
+u32 GnuWipe_ScaleAlpha(void *arg0, u32 arg1, u32 arg2, u32 arg3);
 
 const f32 lbl_80571EE0[1] = {0.5f};
 void *GnuWipeCircle_ctor(GnuWipeCircle *arg0) {
@@ -133,7 +133,7 @@ void GnuWipeCircle_SetParam(GnuWipeCircle *arg0, s32 arg1, s32 arg2, f32 farg0, 
 
 void GnuWipeCircle_Prepare(void *arg0) {
  s32 GnkNewArray(s32);
- M2C_UNK fn_800179FC(s32,void *,...);
+ M2C_UNK GnkTagErrorf(s32,void *,...);
  M2C_UNK GnuWipe_NextState(void *);
  f32 IzFSqrt(f32);
  f32 IzSinIdx(s32);
@@ -166,7 +166,7 @@ s32 next;
  else self->f88=1;
  self->f8C= (void *)(GnkNewArray(self->f88*0x5b0));
  if(!self->f8C){
- fn_800179FC((s32)self,(void *)lbl_803B9770);GnuWipe_NextState(self);return;
+ GnkTagErrorf((s32)self,(void *)lbl_803B9770);GnuWipe_NextState(self);return;
  }
  for(i=0,offset=0;i<self->f88;i++,offset+=0x5b0){
  inner=self->f7C*(f32)i;
@@ -221,7 +221,7 @@ f32 IzUtoF(s32);
 s32 a,b,offset,done,i;
 f32 x,y,denom;
 done=0; i=0; offset=0;
-arg0->f90=arg0->speed*((f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44)+arg0->f90;
+arg0->f90=arg0->speed*((f32)(u32)gGnkSequenceParam.f0*gGnkSequenceParam.f44)+arg0->f90;
 while(i<arg0->f88) {
 denom=IzUtoF(arg0->f80);
 x=1.0f-(arg0->f90-IzUtoF(i))/denom;
@@ -249,9 +249,9 @@ if(arg0->f88==done) GnuWipe_NextState(arg0);
 void GnuWipeCircle_Draw(GnuWipeCircle *arg0) {
 M2C_UNK HyPrim_Begin();
 M2C_UNK HyPrim_End();
-M2C_UNK fn_8036E4CC(s32,u32);
+M2C_UNK HyPrim_BeginPacket(s32,u32);
 M2C_UNK HyPrim_SetTexture(s32);
-M2C_UNK fn_8036E6F8(s32,s32,s32);
+M2C_UNK HyPrim_AddTexVerts(s32,s32,s32);
 s32 offset;
 s32 i;
 VoiceEntry18 *base;
@@ -259,13 +259,13 @@ s32 n;
 u32 a,b;
 T_fn_800BFCB8_p *p;
 HyPrim_Begin();
-fn_8036E4CC(3,1);
+HyPrim_BeginPacket(3,1);
 HyPrim_SetTexture(arg0->f34);
 for(i=0,offset=0;i<arg0->f88;offset+=0x5B0,i++){
 p=(T_fn_800BFCB8_p *)(arg0->f8C+offset);
-a=fn_800BF5A0(arg0,p->f5A8,p->f5A0,255);
+a=GnuWipe_ScaleAlpha(arg0,p->f5A8,p->f5A0,255);
 p=(T_fn_800BFCB8_p *)(arg0->f8C+offset);
-b=fn_800BF5A0(arg0,p->f5AC,p->f5A4,255);
+b=GnuWipe_ScaleAlpha(arg0,p->f5AC,p->f5A4,255);
 p=(T_fn_800BFCB8_p *)(arg0->f8C+offset);
 p->f5A8=p->f5A0;
 p=(T_fn_800BFCB8_p *)(arg0->f8C+offset);
@@ -276,7 +276,7 @@ for(n=0;n<30;n++){
 base[n<<1].field14=(a<<24)|(base[n<<1].field14&0xFFFFFF);
 base[(n<<1)+1].field14=(b<<24)|(base[(n<<1)+1].field14&0xFFFFFF);
 }
-fn_8036E6F8((s32)arg0->f8C+offset,0x3C,0x3C);
+HyPrim_AddTexVerts((s32)arg0->f8C+offset,0x3C,0x3C);
 }
 }
 HyPrim_End();

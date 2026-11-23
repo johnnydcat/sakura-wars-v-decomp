@@ -26,9 +26,9 @@ struct T_lbl_8056FCB0 { T_lbl_8056FCB0_MEMBERS };
 
 s32 GnkNew(s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
-s32 fn_800160C8(void);
+s32 GnkGetSequenceId(void);
 
 struct DelObj10 {
     u8 pad[0x10];

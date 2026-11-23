@@ -1,6 +1,6 @@
 /* Functions from 0x8014B3B8 to 0x8014C320, a part of text_8014B3A8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 #pragma readonly_strings on
@@ -13,9 +13,9 @@ struct AttachObj8014 {
     virtual void v2();
     virtual s32 getAttach(s32);
 };
-M2C_UNK fn_80165394(void *, s32, f32, s32, s32, f32);
-void fn_80164F2C(void *, void *, s32);
-void fn_80164F90(void *, void *);
+M2C_UNK SlgArmsSprite_SetAction(void *, s32, f32, s32, s32, f32);
+void SlgArmsSprite_AttachSpriteToBone(void *, void *, s32);
+void SlgArmsSprite_AttachSprite(void *, void *);
 
 /* SlgArmsBase: vtable SlgArmsBase_vtbl (auto/text_8014B3A8.c) */
 #define Obj80401BF0_MEMBERS \
@@ -51,11 +51,11 @@ M2C_UNK GnkDeleteArray(void *);
 #include "cls/SlgArmsInfoCoop.h"
 #include "cls/SlgArmsProtectsHelpMeBase.h"
 #include "cls/SlgArmsSimpleWindow.h"
-#include "cls/Obj803EC338.h"
+#include "cls/GnuCameraCtrl.h"
 #include "cls/GnuParts.h"
 #include "cls/GnuTextBuf.h"
 /* structs of this unit (struct conversion, hgen) */
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/SlgArmsMainGauge.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
@@ -98,7 +98,7 @@ struct T_fn_8014BA5C_entry { T_fn_8014BA5C_entry_MEMBERS };
     f32 f54;
 struct T_fn_8014BFF0_arg0 { T_fn_8014BFF0_arg0_MEMBERS };
 
-s32 fn_8014B3B8(S8014B3B8 *arg0) {
+s32 SlgArmsTimer_Update(S8014B3B8 *arg0) {
     extern T_lbl_8056FFC8 *gSlgRoot;
     
     f32 step;
@@ -157,9 +157,9 @@ s32 SlgArmsBase_dtor(struct SlgArmsBase *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
     M2C_UNK GnuParts_dtor(void *, s32);
-    void fn_8014C048(SlgArmsBase *);
-    void fn_8014C0FC(SlgArmsBase *);
-    void fn_8014C1B0(SlgArmsBase *);
+    void SlgArmsBase_DeleteSpr(SlgArmsBase *);
+    void SlgArmsBase_DeleteText(SlgArmsBase *);
+    void SlgArmsBase_DeletePrimitiveGauge(SlgArmsBase *);
     void fn_8014C264(SlgArmsBase *);
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     extern void *SlgArmsBase_vtbl[];
@@ -167,9 +167,9 @@ s32 SlgArmsBase_dtor(struct SlgArmsBase *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->vt10 = SlgArmsBase_vtbl;
         arg0->vt34 = ((s32 *)SlgArmsBase_vtbl) + 0xE;
-        fn_8014C048(arg0);
-        fn_8014C0FC(arg0);
-        fn_8014C1B0(arg0);
+        SlgArmsBase_DeleteSpr(arg0);
+        SlgArmsBase_DeleteText(arg0);
+        SlgArmsBase_DeletePrimitiveGauge(arg0);
         fn_8014C264(arg0);
         GnkPrintf("[SLG][SlgArmsBase] Release.");
         GnuParts_dtor(&arg0->unk78, -1);
@@ -183,7 +183,7 @@ s32 SlgArmsBase_dtor(struct SlgArmsBase *arg0, s32 arg1) {
 }
 
 void SlgArmsBase_Phase2Post(SlgArmsMainGauge *arg0) {
-    M2C_UNK fn_801647BC(void *);
+    M2C_UNK SlgArmsSprite_Update(void *);
     extern T_lbl_8056FFC8 *gSlgRoot;
 
     f32 step;
@@ -204,18 +204,18 @@ void SlgArmsBase_Phase2Post(SlgArmsMainGauge *arg0) {
     }
     for (i = 0; i < arg0->f64; i++) {
         if (arg0->f60[i] != NULL) {
-            fn_801647BC(arg0->f60[i]);
+            SlgArmsSprite_Update(arg0->f60[i]);
         }
     }
 }
 
 void SlgArmsBase_Phase3Pre(SlgArmsBase *arg0) {
     M2C_UNK GnkEnvPush();
-    M2C_UNK fn_8000FCF8();
-    s32 fn_80164D80(void *);
-    M2C_UNK fn_80164E5C(void *);
-    M2C_UNK fn_8015CD40(void *);
-    M2C_UNK fn_801684B0(void *);
+    M2C_UNK GnkEnvSelectLast();
+    s32 SlgArmsSprite_IsOffScreen(void *);
+    M2C_UNK SlgArmsSprite_Draw(void *);
+    M2C_UNK SlgArmsPrimitiveGauge_Draw(void *);
+    M2C_UNK SlgArmsText_Draw(void *);
     M2C_UNK GnuParts_DrawRoot2(void *);
     s32 i;
     Obj804026CC_f1DC *p;
@@ -225,19 +225,19 @@ void SlgArmsBase_Phase3Pre(SlgArmsBase *arg0) {
         return;
     } else {
         GnkEnvPush();
-        fn_8000FCF8();
+        GnkEnvSelectLast();
         if (arg0->f188 & 1) {
             if (arg0->f188 & 2) {
                 for (i = 0; i < arg0->f64; i++) {
                     if (arg0->f60[i] != NULL) {
-                        if (fn_80164D80(arg0->f60[i]) != 0) {
+                        if (SlgArmsSprite_IsOffScreen(arg0->f60[i]) != 0) {
                             arg0->f60[i]->fF0 &= ~0x8000;
                         } else {
                             for (p = (Obj804026CC_f1DC *)(((void *)arg0->f60[i]->f1DC)); p != NULL; p = p->f14) {
-                                fn_8015CD40(p);
+                                SlgArmsPrimitiveGauge_Draw(p);
                             }
                             for (q = (SlgArmsText *)arg0->f60[i]->f1D4; q != NULL; q = (SlgArmsText *)q->fA0) {
-                                fn_801684B0(q);
+                                SlgArmsText_Draw(q);
                             }
                         }
                     }
@@ -248,7 +248,7 @@ void SlgArmsBase_Phase3Pre(SlgArmsBase *arg0) {
 
                 for (j = 0; j < arg0->f64; j++) {
                     if (arg0->f60[j] != NULL) {
-                        fn_80164E5C(arg0->f60[j]);
+                        SlgArmsSprite_Draw(arg0->f60[j]);
                     }
                 }
             }
@@ -275,11 +275,11 @@ s32 SlgArmsBase_Phase3Post(SlgArmsBase *arg0) {
 typedef struct T8014B810_e {
     s32 f0;
 } T8014B810_e;
-s32 SlgArmsBase_CreateSpr(SlgArmsBase *arg0, s32 arg1, Obj803EC338 *arg2, s32 arg3) {
+s32 SlgArmsBase_CreateSpr(SlgArmsBase *arg0, s32 arg1, GnuCameraCtrl *arg2, s32 arg3) {
     s32 GnkNew(s32);
     s32 GnkNewArray(s32);
     s32 SlgArmsSprite_ctor(s32, s32, s32);
-    void fn_8014C048(SlgArmsBase *);
+    void SlgArmsBase_DeleteSpr(SlgArmsBase *);
     void fn_80164EF0(void *);
     void GnuParts_SetParent(void *, void *);
     s32 SlgArmsBase_Error(SlgArmsInfoCoop *, s32, ...);
@@ -296,7 +296,7 @@ s32 SlgArmsBase_CreateSpr(SlgArmsBase *arg0, s32 arg1, Obj803EC338 *arg2, s32 ar
     if (arg2 == 0) {
         return SlgArmsBase_Error(((SlgArmsInfoCoop *)arg0), (s32) ("[Slg][SlgArmsBase] pSprRes is NULL."));
     }
-    fn_8014C048(arg0);
+    SlgArmsBase_DeleteSpr(arg0);
     arg0->f64 = arg1;
     arg0->f60 = (SlgArmsSprite **)(GnkNewArray(arg1 * 4));
     index = arg3 * 4;
@@ -322,7 +322,7 @@ s32 SlgArmsBase_CreateSpr(SlgArmsBase *arg0, s32 arg1, Obj803EC338 *arg2, s32 ar
 }
 #pragma global_optimizer reset
 
-void fn_8014B938(SlgArmsSimpleWindow *arg0, T_fn_8014B938_entry *arg1) {
+void SlgArmsBase_SetupSprLayout(SlgArmsSimpleWindow *arg0, T_fn_8014B938_entry *arg1) {
 
 SlgArmsSprite *child;
 AttachObj8014 *parent;
@@ -332,7 +332,7 @@ while ((index=entry->f0) != 0xffffffff) {
 child=arg0->f60_a[index];
 if(child != NULL) {
 s32 motion=entry->f4;
-if(motion>=0) fn_80165394(child,motion,0.0f,0,-1,0.0f);
+if(motion>=0) SlgArmsSprite_SetAction(child,motion,0.0f,0,-1,0.0f);
 s32 pindex=entry->fC;
 if(pindex!=-1) {
 s32 mode=entry->f8;
@@ -340,12 +340,12 @@ if(mode!=0) {
 parent=(AttachObj8014*)((void **)arg0->f60)[pindex];
 switch(mode) {
 case 1:
-fn_80164F2C(parent,child,parent->getAttach(entry->f10));
+SlgArmsSprite_AttachSpriteToBone(parent,child,parent->getAttach(entry->f10));
 child->f1E8=entry->f14;
 child->f1EC=entry->f18;
 break;
 case 2:
-fn_80164F90(parent,child);
+SlgArmsSprite_AttachSprite(parent,child);
 child->f1E8=entry->f14;
 child->f1EC=entry->f18;
 break;
@@ -359,11 +359,11 @@ entry++;
 
 s32 SlgArmsBase_CreateTextFromGTPA(SlgArmsBase *arg0,s32 arg1,s32 arg2,s32 arg3) {
 s32 GnkNew(s32); s32 GnkNewArray(s32);
-void fn_8014C0FC(SlgArmsBase *); s32 SlgArmsText_ctor(s32);
+void SlgArmsBase_DeleteText(SlgArmsBase *); s32 SlgArmsText_ctor(s32);
 M2C_UNK SlgArmsText_Print(s32,s32);
 s32 SlgArmsBase_Error(SlgArmsInfoCoop *,s32,...);
 s32 off,start,obj,i,end; T_fn_8014BA5C_entry *entry;
-fn_8014C0FC(arg0);
+SlgArmsBase_DeleteText(arg0);
 switch(arg2) {
 case 0:arg0->f190=0; start=1;end=9;break;
 case 1:arg0->f190=0; start=1;end=0x203;break;
@@ -387,17 +387,17 @@ entry->fB0=arg3;
 return 1;
 }
 
-s32 fn_8014BBEC(SlgArmsBase *arg0, s32 arg1, s32 arg2) {
+s32 SlgArmsBase_CreateText(SlgArmsBase *arg0, s32 arg1, s32 arg2) {
     s32 GnkNew(s32);
     s32 GnkNewArray(s32);
-    void fn_8014C0FC(SlgArmsBase *);
+    void SlgArmsBase_DeleteText(SlgArmsBase *);
     s32 SlgArmsText_ctor(s32);
     s32 off;
     s32 i;
     s32 obj;
     T_fn_8014BA5C_entry *entry;
 
-    fn_8014C0FC(arg0);
+    SlgArmsBase_DeleteText(arg0);
     arg0->f5C = arg1;
     if (arg1 <= 0) {
         return 0;
@@ -416,7 +416,7 @@ s32 fn_8014BBEC(SlgArmsBase *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-void fn_8014BCB0(SlgArmsProtectsHelpMeBase *arg0) {
+void SlgArmsBase_CoordinateTexts(SlgArmsProtectsHelpMeBase *arg0) {
     M2C_UNK SlgArmsSprite_SetupCoordinateText(s32, s32);
     s32 i;
     s32 idx;
@@ -444,15 +444,15 @@ void fn_8014BD4C(SlgArmsProtectsHelpMeBase *arg0) {
     }
 }
 
-void fn_8014BD84(SlgArmsSimpleWindow *arg0, s32 arg1) {
+void SlgArmsBase_CreatePrimitiveGauge(SlgArmsSimpleWindow *arg0, s32 arg1) {
     s32 GnkNew(s32);
     s32 GnkNewArray(s32);
-    void fn_8014C1B0(SlgArmsBase *);
+    void SlgArmsBase_DeletePrimitiveGauge(SlgArmsBase *);
     s32 SlgArmsPrimitiveGauge_ctor(s32);
     s32 i;
     s32 obj;
 
-    fn_8014C1B0(((SlgArmsBase *)arg0));
+    SlgArmsBase_DeletePrimitiveGauge(((SlgArmsBase *)arg0));
     arg0->f6C = arg1;
     arg0->f68 = (void *)(GnkNewArray(arg1 * 4));
     for (i = 0; i < arg0->f6C; i++) {
@@ -484,8 +484,8 @@ void fn_8014BE10(SlgArmsSimpleWindow *arg0, s32 arg1) {
     }
 }
 
-void fn_8014BEA0(SlgArmsSimpleWindow *arg0) {
-    M2C_UNK fn_80165224(void *);
+void SlgArmsBase_ClearSprCoordinates(SlgArmsSimpleWindow *arg0) {
+    M2C_UNK SlgArmsSprite_ClearChildSprites(void *);
     s32 zero;
     s32 i;
     SlgArmsSprite *obj;
@@ -494,7 +494,7 @@ void fn_8014BEA0(SlgArmsSimpleWindow *arg0) {
     for (i = 0; i < arg0->f64; i++) {
         obj = arg0->f60_a[i];
         if (obj != NULL) {
-            fn_80165224(obj);
+            SlgArmsSprite_ClearChildSprites(obj);
             obj = arg0->f60_a[i];
             obj->f1D4 = (SlgArmsSprite *)(zero);
             obj->f1D8 = zero;
@@ -517,7 +517,7 @@ arg0->f4|=0x40000000;
 return 0;
 }
 
-s32 fn_8014BFF0(T_fn_8014BFF0_arg0 *arg0) {
+s32 SlgArmsBase_CountDown(T_fn_8014BFF0_arg0 *arg0) {
     extern T_lbl_8056FFC8 *gSlgRoot;
     
     f32 value;
@@ -537,7 +537,7 @@ s32 fn_8014BFF0(T_fn_8014BFF0_arg0 *arg0) {
     return 0;
 }
 
-void fn_8014C048(SlgArmsBase *arg0) {
+void SlgArmsBase_DeleteSpr(SlgArmsBase *arg0) {
     s32 zero;
     s32 i;
 
@@ -555,7 +555,7 @@ void fn_8014C048(SlgArmsBase *arg0) {
     arg0->f64 = 0;
 }
 
-void fn_8014C0FC(SlgArmsBase *arg0) {
+void SlgArmsBase_DeleteText(SlgArmsBase *arg0) {
     s32 zero;
     s32 off;
     s32 i;
@@ -574,7 +574,7 @@ void fn_8014C0FC(SlgArmsBase *arg0) {
     arg0->f5C = 0;
 }
 
-void fn_8014C1B0(SlgArmsBase *arg0) {
+void SlgArmsBase_DeletePrimitiveGauge(SlgArmsBase *arg0) {
     SlgArmsSimpleWindow *self = (SlgArmsSimpleWindow *)arg0;
     s32 zero;
     s32 off;
@@ -627,14 +627,14 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 extern void IzTask_Kill();
-extern void fn_8019A3D0();
-extern void fn_800F0240();
+extern void SlgMsgNode_BroadcastMessage();
+extern void SlgMsgNode_OnMessage();
 void *SlgArmsBase_vtbl[20] = {
     0, 0, &SlgArmsBase_dtor, &IzTask_Phase1Pre,
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &SlgArmsBase_Phase2Post, &SlgArmsBase_Phase3Pre,
     &SlgArmsBase_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill, 0, 0,
-    &SlgArmsBase_dtor_thunk, &fn_8019A3D0, &fn_800F0240, 0
+    &SlgArmsBase_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, 0
 };
 
 } /* extern "C" */

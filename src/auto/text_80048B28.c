@@ -17,7 +17,7 @@ typedef struct AbkAction40 {
 /* pointee structs (pointer analysis, s58) */
 extern void *AbkAction40_vtbl[16];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();

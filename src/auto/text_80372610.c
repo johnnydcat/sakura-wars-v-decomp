@@ -97,7 +97,7 @@ typedef struct T_lbl_8050D8F8 {
 #pragma pool_strings on
 
 #pragma cplusplus on
-#include "cpp/Obj803DF4E0.hpp"
+#include "cpp/IzBase.hpp"
 struct InitHeap726DC { u8 pad[16]; virtual void destroy(s32); };
 
 #pragma cplusplus reset
@@ -105,9 +105,9 @@ struct InitHeap726DC { u8 pad[16]; virtual void destroy(s32); };
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_80570A64;
-extern s32 lbl_80570A68;
+extern s32 gIzAdxOpenCount;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 /* This file's .bss from 0x8050D480. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
@@ -229,7 +229,7 @@ s32 HySystem_CalcWorkSize(const Cfg726DC *arg0) {
 
 s32 HySystem_Init(const Cfg726DC *arg0,s32 arg1) {
 M2C_UNK IzMemCopy(void*,void*,s32); M2C_UNK IzMemSet(void*,s32,s32);
-void IzGfx_Init(void*,s32,s32); void fn_8038EB6C(void); s32 fn_8039ADCC(void);
+void IzGfx_Init(void*,s32,s32); void HyShader_InitTable(void); s32 fn_8039ADCC(void);
 void IzVideo_SetPreCopyCallback(s32); void IzVideo_SetRetraceCallback(s32); void fn_8039D200(s32,s32);
 M2C_UNK IzView_SetMode(s32,void*); M2C_UNK IzView_SetScreenSize(void*,f32,f32);
 void IzView_SetOffset(f32,f32); M2C_UNK IzView_SetScissor(f32,f32,f32,f32); M2C_UNK IzView_SetNear(f32); M2C_UNK IzView_SetFar(f32);
@@ -247,7 +247,7 @@ params[2]=arg0->x2C;
 params[3]=arg0->x18;
 params[4]=arg0->x1C;
 params[5]=arg0->x20;
-IzGfx_Init(params,arg1,arg0->x28);fn_8038EB6C();base=fn_8039ADCC();
+IzGfx_Init(params,arg1,arg0->x28);HyShader_InitTable();base=fn_8039ADCC();
 size=(arg0->x34+63)&~63;state->f7C=base;base+=size;state->f8C=base;state->f80=size;size2=(arg0->x30+63)&~63;state->f90=size2;base+=size2;state->fB8=base+64;state->fBC=(arg0->x3C+63)&~63;
 
 state->fC8=64.0f;
@@ -300,7 +300,7 @@ extern "C" void HyFrameAlloc_Reset(void);
 extern "C" void HyDbgPrint_ExitSystem(void);
 extern "C" void HyEnv_ExitSystem(void);
 extern "C" s32 HyTexSystem_Destroy(void);
-extern "C" void fn_8039AA18(s32);
+extern "C" void IzScreenFx_Exit(s32);
 extern "C" void IzVideo_SetPreCopyCallback(s32);
 extern "C" void IzVideo_SetRetraceCallback(s32);
 extern "C" void IzGfx_Exit(void);
@@ -315,7 +315,7 @@ if(state->fA8) {HyEnv_ExitSystem();state->fA8=0;}
 if(state->f88) {HyObjManager_DestroySystem(); Obj803DF4E0V *p=(Obj803DF4E0V *)state->f94;if(p){delete p;state->f94=0;}HyObjManager_CheckRemaining();state->f88=0;}
 if(state->f78) {HyTexSystem_Destroy(); Obj803DF4E0V *p=(Obj803DF4E0V *)state->f84;if(p){delete p;state->f84=0;}HyTex_ExitSystem();state->f78=0;}
 if(state->fB4) state->fB4=0;
-if(state->f68){fn_8039AA18(state->f74);state->f68=0;}
+if(state->f68){IzScreenFx_Exit(state->f74);state->f68=0;}
 if(state->f98){Obj803DF4E0V *p=(Obj803DF4E0V *)state->fA4;if(p){delete p;state->fA4=0;}state->f98=0;}
 IzVideo_SetPreCopyCallback(0);IzVideo_SetRetraceCallback(0);IzGfx_Exit();fn_803A04C4();HyCallback_ExitSystem();HyError_ExitSystem();return 1;
 }
@@ -434,12 +434,12 @@ void *HySystem_GetDisplay(void) {
     return &gHyDisplay;
 }
 
-f32 fn_80372FC0(void) {
+f32 HySystem_GetFrameRate(void) {
     extern T_lbl_8050D8F8 gHyDisplay;
     return gHyDisplay.f0;
 }
 
-s32 fn_80372FCC(void) {
+s32 HySystem_GetFrameInterval(void) {
     extern T_lbl_8050D8F8 gHyDisplay;
 
     return gHyDisplay.f4;
@@ -457,7 +457,7 @@ f32 HySystem_GetScreenHeight(void) {
     return p->f10;
 }
 
-s32 fn_80372FFC(void) {
+s32 HySystem_GetViewMode(void) {
     extern T_lbl_8050D8F8 gHyDisplay;
     return gHyDisplay.f1C;
 }
@@ -486,7 +486,7 @@ void HySystem_SetScreenHeight(f32 arg0) {
     IzView_Update();
 }
 
-void fn_8037307C(s32 arg0) {
+void HySystem_SetViewMode(s32 arg0) {
     M2C_UNK IzView_SetMode(s32, void *);
     M2C_UNK IzView_Update();
     extern T_lbl_8050D8F8 gHyDisplay;
@@ -496,7 +496,7 @@ void fn_8037307C(s32 arg0) {
     IzView_Update();
 }
 
-void fn_803730B8(s32 arg0) {
+void HySystem_SetFrameInterval(s32 arg0) {
     extern T_lbl_8050D8F8 gHyDisplay;
 
     gHyDisplay.f4 = arg0;
@@ -526,11 +526,11 @@ u32 width,height;
 GfxState *state = &gHySystem;
 if(!fn_8039FE3C(state->f74,&arg0->f3C->f68,&arg1->f3C->f68,arg3))return 0;
 lbl_80570A44=arg0;lbl_80570A48=arg1;
-lbl_80570A38=HySystem_GetScreenWidth();lbl_80570A3C=HySystem_GetScreenHeight();lbl_80570A40=fn_80372FFC();
+lbl_80570A38=HySystem_GetScreenWidth();lbl_80570A3C=HySystem_GetScreenHeight();lbl_80570A40=HySystem_GetViewMode();
 width=IzTexInfo_GetWidth(&arg0->f3C->f68);
 height=IzTexInfo_GetHeight(&arg0->f3C->f68);
 if(!arg2)height*=2;
-HySystem_SetScreenWidth(IzUtoF(width));HySystem_SetScreenHeight(IzUtoF(height));fn_8037307C(arg2);
+HySystem_SetScreenWidth(IzUtoF(width));HySystem_SetScreenHeight(IzUtoF(height));HySystem_SetViewMode(arg2);
 GXGetViewportv(saved);
 lbl_8050D920[0]=saved[0];lbl_8050D920[1]=saved[1];lbl_8050D920[2]=saved[2];
 lbl_8050D920[3]=saved[3];lbl_8050D920[4]=saved[4];lbl_8050D920[5]=saved[5];
@@ -565,7 +565,7 @@ GXSetTexCopySrc(0,(u16)state->fC8,p->f4,p->f6);
 GXSetTexCopyDst(p->f4,p->f6,p->f14,0);
 GXCopyTex(p->f2C,0);GXPixModeSync();
 }}
-fn_8037307C(lbl_80570A40);HySystem_SetScreenWidth(lbl_80570A38);HySystem_SetScreenHeight(lbl_80570A3C);
+HySystem_SetViewMode(lbl_80570A40);HySystem_SetScreenWidth(lbl_80570A38);HySystem_SetScreenHeight(lbl_80570A3C);
 GXSetViewport(lbl_8050D920[0],lbl_8050D920[1],lbl_8050D920[2],lbl_8050D920[3],lbl_8050D920[4],lbl_8050D920[5]);
 GXSetScissor(__cvt_fp2unsigned(lbl_8050D920[0]),__cvt_fp2unsigned(lbl_8050D920[1]),__cvt_fp2unsigned(lbl_8050D920[2]),__cvt_fp2unsigned(lbl_8050D920[3]));
 fn_8039FE44(state->f74);

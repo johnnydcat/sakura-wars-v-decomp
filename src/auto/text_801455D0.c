@@ -8,7 +8,7 @@
     struct T_fn_80145660_obj *f0; \
     s32 f4;
 typedef struct S80145660 { S80145660_MEMBERS } S80145660;
-/* S80145804: first parameter of fn_80145804 */
+/* S80145804: first parameter of SlgGridCell_RemoveCollision */
 #define S80145804_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -102,23 +102,23 @@ struct T_fn_80145B7C_obj { T_fn_80145B7C_obj_MEMBERS };
     s16 f82; \
     s8 f84;
 struct T_fn_80145660_obj_f0 { T_fn_80145660_obj_f0_MEMBERS };
-M2C_UNK fn_801C19C8(void *, s32);
+M2C_UNK SlgUnit_Vibrate(void *, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
-M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
 
 void fn_801BFED8(void *, s16);
 
-u32 fn_801B2D10(void *, s32);
+u32 SlgUnit_RemapResId(void *, s32);
 
 /* ---- moved from auto/text_80144264.c (functions 0x801455D0-0x80145C34: same original file) ---- */
-const char lbl_803BF870[59] = "[Error][SLG][GridCell] Not enough memory to add collision.";
+const char SlgGridCellStrings[59] = "[Error][SLG][GridCell] Not enough memory to add collision.";
 
 void SlgGridCell_Release(void **arg0) {
     M2C_UNK SlgCollisionObj_RemoveFromCell(s32, void **);
     M2C_UNK IzHeap_Free(s32, s32, M2C_UNK);
-    extern s32 lbl_8056FF9C;
+    extern s32 gSlgMapHeap;
     T_fn_801455D0_e *next;
     T_fn_801455D0_e *e;
 
@@ -127,13 +127,13 @@ void SlgGridCell_Release(void **arg0) {
         next = e->f4;
         *arg0 = next;
         SlgCollisionObj_RemoveFromCell(e->f0, arg0);
-        IzHeap_Free(lbl_8056FF9C, (s32) e, 0);
+        IzHeap_Free(gSlgMapHeap, (s32) e, 0);
         e = next;
     }
     *arg0 = NULL;
 }
 
-void fn_80145648(S80145648 *arg0) {
+void SlgGridCell_Init(S80145648 *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
     arg0->fC = -1;
@@ -144,8 +144,8 @@ s32 SlgGridCell_AddCollision(S80145660 *arg0, T_fn_80145660_obj_f0 *arg1) {
     void *IzHeap_Alloc(s32, s32, s32);
     M2C_UNK GnkErrorf(char *, ...);
     extern T_lbl_8056FFBC *gSlgWork;
-    extern s32 lbl_8056FF9C;
-    extern const char lbl_803BF870[];
+    extern s32 gSlgMapHeap;
+    extern const char SlgGridCellStrings[];
     T_fn_80145660_obj *node;
     T_fn_80145660_found *found;
     T_fn_80145660_obj *obj;
@@ -193,9 +193,9 @@ s32 SlgGridCell_AddCollision(S80145660 *arg0, T_fn_80145660_obj_f0 *arg1) {
     } else {
         return 0;
     }
-    obj = IzHeap_Alloc(lbl_8056FF9C, 8, 0);
+    obj = IzHeap_Alloc(gSlgMapHeap, 8, 0);
     if (obj == NULL) {
-        GnkErrorf((char *) lbl_803BF870);
+        GnkErrorf((char *) SlgGridCellStrings);
         return 0;
     }
     obj->f4 = 0;
@@ -209,10 +209,10 @@ typedef struct T80145804_e {
     u8 p0[0x84];
     s8 f84;
 } T80145804_e;
-void fn_80145804(S80145804 *arg0, T_fn_80145804_arg1 *arg1) {
- s32 fn_80145A5C(void *const *,T_fn_80145A5C_arg1 *); s32 fn_80145AB0(void *const *,s32); s32 fn_80145AF0(void *const *,s32);
+void SlgGridCell_RemoveCollision(S80145804 *arg0, T_fn_80145804_arg1 *arg1) {
+ s32 SlgGridCell_HasUnit(void *const *,T_fn_80145A5C_arg1 *); s32 SlgGridCell_HasAttr(void *const *,s32); s32 SlgGridCell_HasUnitOfKind(void *const *,s32);
  void *SlgUnits_FindEntryById(S8019F284 *,s32); M2C_UNK IzHeap_Free(s32,s32,M2C_UNK);
- extern s32 lbl_8056FF9C;
+ extern s32 gSlgMapHeap;
  extern T_lbl_8056FFBC *gSlgWork;
  T_fn_80145804_prev *node; T_fn_80145804_prev *prev=NULL; T_fn_80145660_found *obj; T_fn_80145804_prev *next; s32 empty; s32 type; u32 flags;
  type=arg1->f84; node=*(void **)arg0;
@@ -220,7 +220,7 @@ void fn_80145804(S80145804 *arg0, T_fn_80145804_arg1 *arg1) {
  if(node) {
  next=node->f4;
  if(prev) prev->f4=next; else *(void **)arg0=next;
- IzHeap_Free(lbl_8056FF9C,(s32)node,0);
+ IzHeap_Free(gSlgMapHeap,(s32)node,0);
  if(type==1) {
  node=*(void **)arg0; empty=1;
  while(node) { { T80145804_e *vT80145804_e = (T80145804_e *)(*(void **)node); if(type==vT80145804_e->f84) { empty=0; break; } } node=node->f4; }
@@ -228,22 +228,22 @@ void fn_80145804(S80145804 *arg0, T_fn_80145804_arg1 *arg1) {
  } else if(type==0) {
  if(arg1->f82<0) obj=NULL; else obj=SlgUnits_FindEntryById(&gSlgWork->f64_s,arg1->f82);
  if(obj) {
- if((obj->fA4&0x80000) && !fn_80145AF0((void *const *)arg0,0)) arg0->f4&=~0x400;
- if((obj->fA4&0x100000) && !fn_80145AF0((void *const *)arg0,1)) arg0->f4&=~0x800;
- if((obj->fA4&0x200000) && !fn_80145AF0((void *const *)arg0,2)) arg0->f4&=~0x1000;
- if(!fn_80145A5C((void *const *)arg0,0)) arg0->f4&=~0x10;
+ if((obj->fA4&0x80000) && !SlgGridCell_HasUnitOfKind((void *const *)arg0,0)) arg0->f4&=~0x400;
+ if((obj->fA4&0x100000) && !SlgGridCell_HasUnitOfKind((void *const *)arg0,1)) arg0->f4&=~0x800;
+ if((obj->fA4&0x200000) && !SlgGridCell_HasUnitOfKind((void *const *)arg0,2)) arg0->f4&=~0x1000;
+ if(!SlgGridCell_HasUnit((void *const *)arg0,0)) arg0->f4&=~0x10;
  }
  } else if(type==2) {
  flags=arg1->f78;
- if((flags&0xFF000000) && !fn_80145AB0((void *const *)arg0,0xFF000000)) arg0->f4&=~0x80;
- if((flags&6) && !fn_80145AB0((void *const *)arg0,6)) arg0->f4&=~0x100;
- if((flags&14) && !fn_80145AB0((void *const *)arg0,14)) arg0->f4&=~0x200;
+ if((flags&0xFF000000) && !SlgGridCell_HasAttr((void *const *)arg0,0xFF000000)) arg0->f4&=~0x80;
+ if((flags&6) && !SlgGridCell_HasAttr((void *const *)arg0,6)) arg0->f4&=~0x100;
+ if((flags&14) && !SlgGridCell_HasAttr((void *const *)arg0,14)) arg0->f4&=~0x200;
  }
  }
 }
 
-s32 fn_80145A5C(void *const *arg0, T_fn_80145A5C_arg1 *arg1);
-s32 fn_80145A5C(void *const *arg0, T_fn_80145A5C_arg1 *arg1) {
+s32 SlgGridCell_HasUnit(void *const *arg0, T_fn_80145A5C_arg1 *arg1);
+s32 SlgGridCell_HasUnit(void *const *arg0, T_fn_80145A5C_arg1 *arg1) {
     T_fn_80145A5C_obj *obj;
     s16 id;
     T_fn_80145A5C_var_r5 *i;
@@ -260,8 +260,8 @@ s32 fn_80145A5C(void *const *arg0, T_fn_80145A5C_arg1 *arg1) {
     return 0;
 }
 
-s32 fn_80145AB0(void *const *arg0, s32 arg1);
-s32 fn_80145AB0(void *const *arg0, s32 arg1) {
+s32 SlgGridCell_HasAttr(void *const *arg0, s32 arg1);
+s32 SlgGridCell_HasAttr(void *const *arg0, s32 arg1) {
     T_fn_80145AB0_obj *obj;
     T_fn_80145AB0_var_r5 *i;
 
@@ -274,8 +274,8 @@ s32 fn_80145AB0(void *const *arg0, s32 arg1) {
     return 0;
 }
 
-s32 fn_80145AF0(void *const *arg0, s32 arg1);
-s32 fn_80145AF0(void *const *arg0, s32 arg1) {
+s32 SlgGridCell_HasUnitOfKind(void *const *arg0, s32 arg1);
+s32 SlgGridCell_HasUnitOfKind(void *const *arg0, s32 arg1) {
     void *SlgUnits_FindEntryById(S8019F284 *, s32);
     extern T_lbl_8056FFBC *gSlgWork;
     T_fn_80145AF0_node *node;
@@ -294,9 +294,9 @@ s32 fn_80145AF0(void *const *arg0, s32 arg1) {
     return 0;
 }
 
-s32 fn_80145B7C(void *const *arg0, s32 arg1, s32 arg2, u32 arg3) {
+s32 SlgGridCell_HitUnitCapsule(void *const *arg0, s32 arg1, s32 arg2, u32 arg3) {
     void *SlgUnits_FindEntryById(S8019F284 *, s32);
-    M2C_UNK fn_801C8D28(void *);
+    M2C_UNK SlgUnit_UpdateTransform(void *);
     s32 IzCollCapsuleCapsule(void *, s32);
     extern T_lbl_8056FFBC *gSlgWork;
     T_fn_80145B7C_obj *obj;
@@ -310,7 +310,7 @@ s32 fn_80145B7C(void *const *arg0, s32 arg1, s32 arg2, u32 arg3) {
             if (obj->f84 == 0 && obj->f82 >= 0) {
                 found = SlgUnits_FindEntryById(&gSlgWork->f64_s, obj->f82);
                 if (found != NULL && arg1 == found->f45C) {
-                    fn_801C8D28(found);
+                    SlgUnit_UpdateTransform(found);
                     if (IzCollCapsuleCapsule((char *)found->f244, arg2) != 0) {
                         return 1;
                     }

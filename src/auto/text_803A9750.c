@@ -31,23 +31,23 @@ void IzVif_UnpackV4_5(s32,s32,s32,s32);
 
 static u8 b1[0x80];
 
-s32 fn_803A4F18(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 IzVu_AddVertex(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 #pragma use_lmw_stmw on
 
 #pragma auto_inline off
 
-s32 fn_803A9750(s32 arg0, s32 arg1) {
+s32 IzVif_IndexDelta(s32 arg0, s32 arg1) {
     return arg0 - arg1;
 }
 
-s32 fn_803A9758(S803A31D4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 fn_803A4F18(void *, s32, s32, s32);
+s32 IzVu_AddVertexRun(S803A31D4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 IzVu_AddVertex(void *, s32, s32, s32);
     s32 stride;
 
     stride = (arg3 == 0 ? (s32)arg0->f1D0 : (s32)arg0->f1D4) * 4;
     while (arg2 > 0) {
-        if (fn_803A4F18(arg0, arg1, 0, arg3) == 0) {
+        if (IzVu_AddVertex(arg0, arg1, 0, arg3) == 0) {
             return 0;
         }
         arg1 += stride;
@@ -56,16 +56,16 @@ s32 fn_803A9758(S803A31D4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-s32 fn_803A97E0(s32 arg0, T_fn_803A9AE4_arg2 *arg1, s32 arg2, T_fn_803A9B84_sp8 *arg3, s32 arg4) {
+s32 IzVif_EmitEntryVerts(s32 arg0, T_fn_803A9AE4_arg2 *arg1, s32 arg2, T_fn_803A9B84_sp8 *arg3, s32 arg4) {
     s32 idx;
     s32 flag;
 
-    idx = fn_803A9750(arg3->f18, arg4);
+    idx = IzVif_IndexDelta(arg3->f18, arg4);
     flag = (arg1->f7 >> 2) & 1;
-    return fn_803A9758((void *)arg0, arg2 + idx * 0x10, arg3->f20, flag) != 0;
+    return IzVu_AddVertexRun((void *)arg0, arg2 + idx * 0x10, arg3->f20, flag) != 0;
 }
 
-s32 fn_803A9860(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
+s32 IzVif_UnpackConvert(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     void IzVif_UnpackS32(s32, s32, s32, s32);
     void IzVif_UnpackS16(s32, s32, s32, s32);
     void IzVif_UnpackS8(s32, s32, s32, s32);
@@ -157,9 +157,9 @@ s32 fn_803A9860(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     return 1;
 }
 
-s32 fn_803A9AE4(s32 arg0, s32 arg1, const void *arg2, u8 *arg3) {
+s32 IzVif_UnpackEntryList(s32 arg0, s32 arg1, const void *arg2, u8 *arg3) {
     T_fn_803A9AE4_arg2 *obj = (T_fn_803A9AE4_arg2 *)arg2;
-    s32 fn_803A9860(s32, s32, s32, u8 *);
+    s32 IzVif_UnpackConvert(s32, s32, s32, u8 *);
     T_fn_803A9AE4_arg2_f8 *p;
     s32 i;
     s32 result;
@@ -172,7 +172,7 @@ s32 fn_803A9AE4(s32 arg0, s32 arg1, const void *arg2, u8 *arg3) {
         v = p->f4;
         if (v != 0) {
             result = i;
-            if (fn_803A9860(arg0, arg1, v, arg3) == 0) {
+            if (IzVif_UnpackConvert(arg0, arg1, v, arg3) == 0) {
                 return -1;
             }
             obj->f7++;
@@ -181,20 +181,20 @@ s32 fn_803A9AE4(s32 arg0, s32 arg1, const void *arg2, u8 *arg3) {
     return result;
 }
 
-s32 fn_803A9B84(s32 arg0, s32 arg1, s32 arg2, T_fn_803A9AE4_arg2 *arg3) {
-    s32 fn_803A97E0(s32, T_fn_803A9AE4_arg2 *, s32, T_fn_803A9B84_sp8 *, s32);
-    s32 fn_803A9AE4();
+s32 IzVif_ConvertEntry(s32 arg0, s32 arg1, s32 arg2, T_fn_803A9AE4_arg2 *arg3) {
+    s32 IzVif_EmitEntryVerts(s32, T_fn_803A9AE4_arg2 *, s32, T_fn_803A9B84_sp8 *, s32);
+    s32 IzVif_UnpackEntryList();
     u8 sp8[0x28];
     s32 temp_r3;
 
-    temp_r3 = fn_803A9AE4(arg1, arg2, arg3, sp8);
+    temp_r3 = IzVif_UnpackEntryList(arg1, arg2, arg3, sp8);
     if (temp_r3 < 0) {
         return 0;
     }
     if (temp_r3 == arg3->f6) {
         return 1;
     }
-    return fn_803A97E0(arg0, arg3, arg1, (T_fn_803A9B84_sp8 *)sp8, temp_r3) != 0;
+    return IzVif_EmitEntryVerts(arg0, arg3, arg1, (T_fn_803A9B84_sp8 *)sp8, temp_r3) != 0;
 }
 
 u8 IzTaskSystem_vtbl[];

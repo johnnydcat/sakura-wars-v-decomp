@@ -1,25 +1,25 @@
 /* Functions from 0x800B8218 to 0x800B8F94, a part of text_800B49B4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
-#include "cls/Obj80409D10.h"
+#include "cls/GnkTask.h"
+#include "cls/AmvWorld.h"
 #include "cls/GnuParts.h"
 #include "cls/HyBase.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S800B8900: first parameter of fn_800B8900 */
+/* S800B8900: first parameter of GnuSprite_AddParts */
 #define S800B8900_MEMBERS \
     u8 p0[0x50]; \
     void *f50;
 typedef struct S800B8900 { S800B8900_MEMBERS } S800B8900;
-/* S800B8B4C: first parameter of fn_800B8B4C */
+/* S800B8B4C: first parameter of GnuSpriteParts_GetActionCount */
 #define S800B8B4C_MEMBERS \
     u8 p0[0x110]; \
     struct S800B8988_p1 *f110;
 typedef struct S800B8B4C { S800B8B4C_MEMBERS } S800B8B4C;
-/* GnuSprite: vtable GnuSprite_vtbl (auto/text_800B8218.c); ctor/dtor GnuSprite_ctor, GnuSprite_ctor2, GnuSprite_dtor; alloc size 0x5C; base Obj803DFE00 */
+/* GnuSprite: vtable GnuSprite_vtbl (auto/text_800B8218.c); ctor/dtor GnuSprite_ctor, GnuSprite_ctor2, GnuSprite_dtor; alloc size 0x5C; base GnkTask */
 #define GnuSprite_MEMBERS \
     Obj803DFE00_MEMBERS \
     struct Obj803DFE00V *f34; \
@@ -45,19 +45,19 @@ typedef struct S800B88B4 { S800B88B4_MEMBERS } S800B88B4;
     u8 p0[0x120]; \
     struct T_800B8218_3 *f120;
 typedef struct S800B8D14_mgr { S800B8D14_mgr_MEMBERS } S800B8D14_mgr;
-/* S800B8F0C_p1: pointer type inferred from use (tinf): fn_800B8F0C:arg1 */
+/* S800B8F0C_p1: pointer type inferred from use (tinf): GnuSpriteParts_GetNodeMatrix:arg1 */
 #define S800B8F0C_p1_MEMBERS \
     u8 p0[0x30]; \
     s32 f30; \
     s32 f34;
 typedef struct S800B8F0C_p1 { S800B8F0C_p1_MEMBERS } S800B8F0C_p1;
-/* S800B8F0C_temp_r3: pointer type inferred from use (tinf): fn_800B8F0C:temp_r3 */
+/* S800B8F0C_temp_r3: pointer type inferred from use (tinf): GnuSpriteParts_GetNodeMatrix:temp_r3 */
 #define S800B8F0C_temp_r3_MEMBERS \
     u8 p0[0x90]; \
     s32 f90; \
     s32 f94;
 typedef struct S800B8F0C_temp_r3 { S800B8F0C_temp_r3_MEMBERS } S800B8F0C_temp_r3;
-/* S800B8988_p1: pointer type inferred from use (tinf): GnuSpriteParts_ctor:arg1, GnuSpriteParts_SetAction:p, fn_800B8BF4:temp_r0 */
+/* S800B8988_p1: pointer type inferred from use (tinf): GnuSpriteParts_ctor:arg1, GnuSpriteParts_SetAction:p, GnuSpriteParts_GetNode:temp_r0 */
 #define S800B8988_p1_MEMBERS \
     u8 p0[0x48]; \
     s32 f48;
@@ -96,7 +96,7 @@ f32 scale[4];
 s32 rotation[3];
 } Transform7230;
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 M2C_UNK GnkDelete(void *);
 
@@ -105,7 +105,7 @@ void *GnkTask_New(s32);
 M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
 
-M2C_UNK fn_800179FC(s32, void *, ...);
+M2C_UNK GnkTagErrorf(s32, void *, ...);
 
 typedef struct Triple {
     s32 unk0;
@@ -115,13 +115,13 @@ typedef struct Triple {
 
 extern Triple SysOption_State1_pmf;
 
-void * fn_800A8C9C(u32 *arg0, u32 arg1);
+void * GnuChunk_Find(u32 *arg0, u32 arg1);
 
-void * fn_800ABAC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void * GnuChunkDecoder_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-s32 fn_800AC05C(void *arg0);
+s32 GnuChunkDecoder_GetBuffer(void *arg0);
 
-s32 fn_800AC12C(void *arg0);
+s32 GnuChunk_IsCompressed(void *arg0);
 
 void *GnkNew(s32);
 
@@ -130,21 +130,21 @@ extern u8 DivCg_vtbl[];
 
 void * GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 M2C_UNK GnuParts_ctor(void *arg0);
 
 void GnuParts_CalcMatrix(Transform7230 *arg0);
 
-void fn_800B7530(void);
+void GnuParts_ResetPrim(void);
 
-s32 fn_800B7538(void);
+s32 GnuParts_IsBatching(void);
 
 void *GnuSprite_ctor(GnuSprite *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     void *GnkTask_New(s32);
     void *GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-    void fn_800B84BC(GnuSprite *);
+    void GnuSprite_Clear(GnuSprite *);
 
     Obj803DFE00V *temp_r3;
     Obj803DFE00V *var_r4;
@@ -152,7 +152,7 @@ void *GnuSprite_ctor(GnuSprite *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     GnkTask_ctor2(arg0, arg1);
     arg0->f10 = GnuSprite_vtbl;
     arg0->f0 = 0x5250534D;
-    fn_800B84BC(arg0);
+    GnuSprite_Clear(arg0);
     temp_r3 = (Obj803DFE00V *)GnkTask_New(0x168);
     var_r4 = temp_r3;
     if (temp_r3 != NULL) {
@@ -165,17 +165,17 @@ void *GnuSprite_ctor(GnuSprite *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 void *GnuSprite_ctor2(GnuSprite *arg0, s32 arg1, s32 arg2, s32 arg3) {
 M2C_UNK GnkTask_ctor2(void *, s32);
-M2C_UNK fn_800179FC(s32, void *, ...);
-void fn_800B84BC(GnuSprite *);
+M2C_UNK GnkTagErrorf(s32, void *, ...);
+void GnuSprite_Clear(GnuSprite *);
 
 GnkTask_ctor2(arg0,arg1);
 arg0->f10=GnuSprite_vtbl;
 arg0->f0=0x5250534D;
-fn_800B84BC(arg0);
+GnuSprite_Clear(arg0);
 arg0->f38=arg2;
 arg0->f3C=arg3;
 if(arg2==0 || arg3==0) {
-fn_800179FC((s32)arg0,(void *)lbl_803B9520.nullPointer);
+GnkTagErrorf((s32)arg0,(void *)lbl_803B9520.nullPointer);
 arg0->f4|=0x40000000;
 return arg0;
 }
@@ -185,22 +185,22 @@ arg0->f4|=0x80000000;
 return arg0;
 }
 
-void fn_800B8394(GnuSprite *arg0, s32 arg1) {
+void GnuSprite_SetAnim(GnuSprite *arg0, s32 arg1) {
     M2C_UNK HySprite_SetAnim(s32);
-    M2C_UNK fn_8036FDD4(s32, f32);
+    M2C_UNK HySprite_SetFrame(s32, f32);
 
     if ((arg1 != arg0->f54) && (arg0->f48 != 0)) {
         HySprite_SetAnim((s32)arg0->f48);
-        fn_8036FDD4((s32)arg0->f48, arg0->f58);
+        HySprite_SetFrame((s32)arg0->f48, arg0->f58);
         arg0->f54 = arg1;
     }
 }
 
-void fn_800B83F4(GnuSprite *arg0, f32 farg0) {
-    M2C_UNK fn_8036FDD4(s32, f32);
+void GnuSprite_SetFrame(GnuSprite *arg0, f32 farg0) {
+    M2C_UNK HySprite_SetFrame(s32, f32);
 
     if ((farg0 != arg0->f58) && (arg0->f48 != 0)) {
-        fn_8036FDD4((s32)arg0->f48, farg0);
+        HySprite_SetFrame((s32)arg0->f48, farg0);
         arg0->f58 = farg0;
     }
 }
@@ -208,11 +208,11 @@ void fn_800B83F4(GnuSprite *arg0, f32 farg0) {
 void *GnuSprite_dtor(GnuSprite *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void fn_800B84E4(GnuSprite *, void *);
+    void GnuSprite_Release(GnuSprite *, void *);
 
     if (arg0 != NULL) {
         arg0->f10 = GnuSprite_vtbl;
-        fn_800B84E4(arg0, GnuSprite_vtbl);
+        GnuSprite_Release(arg0, GnuSprite_vtbl);
         GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -221,9 +221,9 @@ void *GnuSprite_dtor(GnuSprite *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800B84BC(GnuSprite *arg0);
+void GnuSprite_Clear(GnuSprite *arg0);
 
-void fn_800B84BC(GnuSprite *arg0) {
+void GnuSprite_Clear(GnuSprite *arg0) {
     arg0->f34 = 0;
     arg0->f38 = 0;
     arg0->f3C = 0;
@@ -234,7 +234,7 @@ void fn_800B84BC(GnuSprite *arg0) {
     arg0->f50 = 0;
 }
 
-void fn_800B84E4(GnuSprite *arg0, void *arg1) {
+void GnuSprite_Release(GnuSprite *arg0, void *arg1) {
     Obj803DFE00V *child;
     T_fn_800B84E4_p *p;
 
@@ -275,7 +275,7 @@ switch(arg0->f44) {
 default:
 error:
 arg0->f44=-1;
-((void(*)(void*))fn_800B84E4)(arg0);
+((void(*)(void*))GnuSprite_Release)(arg0);
 arg0->f4=(arg0->f4&0x7fffffff)|0x40000000;
 return;
 case 0:
@@ -285,22 +285,22 @@ p=(HySprite *)arg0->f34;
 flags=p->f4;
 if(flags&0x80000000) return;
 if((flags&0x40000000)||!(flags&0x20000000)){
-fn_800179FC((s32)arg0,(char *)lbl_803B9520.fileRead);goto error;
+GnkTagErrorf((s32)arg0,(char *)lbl_803B9520.fileRead);goto error;
 }
-arg0->f38= (s32)(((void*(*)(void*,u32,s32))fn_800A8C9C)(((void *)p->f48),0x48535052,p->f4C));
+arg0->f38= (s32)(((void*(*)(void*,u32,s32))GnuChunk_Find)(((void *)p->f48),0x48535052,p->f4C));
 p=(HySprite *)arg0->f34;
-arg0->f3C= (s32)(((void*(*)(void*,u32,s32))fn_800A8C9C)(((void *)p->f48),0x48544558,p->f4C));
+arg0->f3C= (s32)(((void*(*)(void*,u32,s32))GnuChunk_Find)(((void *)p->f48),0x48544558,p->f4C));
 ++arg0->f44;
 case 2:
 stage2:
 arg0->f44=2;
 p=(HySprite *)arg0->f38;
 if(!p||!(q=(V_fn_800B8598_q *)arg0->f3C)||((u32)p->f0)!=0x48535052||q->f0!=0x48544558){
-fn_800179FC((s32)arg0,(char *)lbl_803B9520.chunk);goto error;
+GnkTagErrorf((s32)arg0,(char *)lbl_803B9520.chunk);goto error;
 }
-if(!fn_800AC12C(p)) goto stage4;
+if(!GnuChunk_IsCompressed(p)) goto stage4;
 p=(HySprite *)GnkTask_New(0x58);
-if(p) p=(HySprite *)fn_800ABAC8(p,(s32)arg0,arg0->f38,0,0);
+if(p) p=(HySprite *)GnuChunkDecoder_ctor(p,(s32)arg0,arg0->f38,0,0);
 arg0->f40=(Obj803DFE00V *)p;
 ++arg0->f44;
 case 3:
@@ -308,9 +308,9 @@ p=(HySprite *)arg0->f40;
 flags=p->f4;
 if(flags&0x80000000) return;
 if((flags&0x40000000)||!(flags&0x20000000)){
-fn_800179FC((s32)arg0,(char *)lbl_803B9520.melt);goto error;
+GnkTagErrorf((s32)arg0,(char *)lbl_803B9520.melt);goto error;
 }
-arg0->f38=fn_800AC05C(p);
+arg0->f38=GnuChunkDecoder_GetBuffer(p);
 ++arg0->f44;
 case 4:
 stage4:
@@ -324,7 +324,7 @@ p=(HySprite *)arg0->f4C;
 flags=p->f4;
 if(flags&0x80000000) return;
 if((flags&0x40000000)||!(flags&0x20000000)){
-fn_800179FC((s32)arg0,(char *)lbl_803B9520.createTexture);goto error;
+GnkTagErrorf((s32)arg0,(char *)lbl_803B9520.createTexture);goto error;
 }
 p=(HySprite *)GnkNew(0x80);
 if(p) {
@@ -349,13 +349,13 @@ case 7: break;
 }
 
 void GnuSprite_Phase4Pre(S800B88B4 *arg0) {
-    void fn_800B8CB0(Obj80409D10 *);
+    void GnuSpriteParts_Animate(AmvWorld *);
     GnuSpriteParts *node;
 
     if (arg0->f4 & 0x20000000) {
         node = arg0->f50;
         while (node != NULL) {
-            fn_800B8CB0((Obj80409D10 *)node);
+            GnuSpriteParts_Animate((AmvWorld *)node);
             node = node->f130;
         }
     }
@@ -365,7 +365,7 @@ typedef struct V_fn_800B8900_temp_r5 {
     u8 p0[0x12C];
     void * f12C;
 } V_fn_800B8900_temp_r5;
-void fn_800B8900(S800B8900 *arg0, GnuSpriteParts *arg1) {
+void GnuSprite_AddParts(S800B8900 *arg0, GnuSpriteParts *arg1) {
     V_fn_800B8900_temp_r5 *temp_r5;
 
     arg1->f12C = 0;
@@ -377,7 +377,7 @@ void fn_800B8900(S800B8900 *arg0, GnuSpriteParts *arg1) {
     arg0->f50 = arg1;
 }
 
-void fn_800B8928(S800B8900 *arg0, GnuSpriteParts *arg1) {
+void GnuSprite_RemoveParts(S800B8900 *arg0, GnuSpriteParts *arg1) {
     typedef struct Node {
         u8 pad[0x12C];
         struct Node *prev;
@@ -407,7 +407,7 @@ void fn_800B8928(S800B8900 *arg0, GnuSpriteParts *arg1) {
 void *GnuSpriteParts_ctor(GnuSpriteParts *arg0, s32 arg1) {
     M2C_UNK GnuParts_ctor(void *);
     s32 GnuSpriteParts_SetAction(GnuSpriteParts *, s32);
-    void fn_800B8900(S800B8900 *, GnuSpriteParts *);
+    void GnuSprite_AddParts(S800B8900 *, GnuSpriteParts *);
 
     GnuParts_ctor(arg0);
     arg0->fF4 = 1;
@@ -419,14 +419,14 @@ void *GnuSpriteParts_ctor(GnuSpriteParts *arg0, s32 arg1) {
     arg0->f130 = 0;
     GnuSpriteParts_SetAction(arg0, 0);
     arg0->f118 = arg0->f120;
-    fn_800B8900((S800B8900 *)arg0->f110, arg0);
+    GnuSprite_AddParts((S800B8900 *)arg0->f110, arg0);
     return arg0;
 }
 
 void *GnuSpriteParts_dtor(GnuSpriteParts *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK GnuParts_dtor(void *, s32);
-    void fn_800B8928(S800B8900 *, GnuSpriteParts *);
+    void GnuSprite_RemoveParts(S800B8900 *, GnuSpriteParts *);
 
     S800B8900 *temp_r0;
 
@@ -434,7 +434,7 @@ void *GnuSpriteParts_dtor(GnuSpriteParts *arg0, s32 arg1) {
         temp_r0 = (S800B8900 *)arg0->f110;
         arg0->f10 = GnuSpriteParts_vtbl;
         if (temp_r0 != 0) {
-            fn_800B8928(temp_r0, arg0);
+            GnuSprite_RemoveParts(temp_r0, arg0);
         }
         if (arg0 != NULL) {
             GnuParts_dtor(arg0, 0);
@@ -451,8 +451,8 @@ s32 GnuSpriteParts_SetAction(GnuSpriteParts *arg0, s32 arg1);
 s32 GnuSpriteParts_SetAction(GnuSpriteParts *arg0, s32 arg1) {
     M2C_UNK GnkErrorf(char *, ...);
     s32 HySprite_GetAnimCount(s32);
-    f32 fn_8036FD5C(s32);
-    f32 fn_8036FD98(s32);
+    f32 HySprite_GetAnimStart(s32);
+    f32 HySprite_GetAnimEnd(s32);
 
     S800B8988_p1 *p;
 
@@ -465,13 +465,13 @@ s32 GnuSpriteParts_SetAction(GnuSpriteParts *arg0, s32 arg1) {
         return 0;
     }
     arg0->f114 = arg1;
-    fn_800B8394(arg0->f110, arg1);
-    arg0->f120 = fn_8036FD5C((s32)(arg0->f110)->f48);
-    arg0->f124 = fn_8036FD98((s32)(arg0->f110)->f48);
+    GnuSprite_SetAnim(arg0->f110, arg1);
+    arg0->f120 = HySprite_GetAnimStart((s32)(arg0->f110)->f48);
+    arg0->f124 = HySprite_GetAnimEnd((s32)(arg0->f110)->f48);
     return 1;
 }
 
-s32 fn_800B8B4C(S800B8B4C *arg0) {
+s32 GnuSpriteParts_GetActionCount(S800B8B4C *arg0) {
     s32 HySprite_GetAnimCount(s32);
     S800B8988_p1 *p;
 
@@ -482,7 +482,7 @@ s32 fn_800B8B4C(S800B8B4C *arg0) {
     return HySprite_GetAnimCount(p->f48);
 }
 
-void fn_800B8B6C(Obj80409D10 *arg0, f32 arg1) {
+void GnuSpriteParts_SetFrame(AmvWorld *arg0, f32 arg1) {
     f32 lo;
     f32 hi;
     f32 range;
@@ -514,20 +514,20 @@ void fn_800B8B6C(Obj80409D10 *arg0, f32 arg1) {
     arg0->f118 = arg1;
 }
 
-s32 fn_800B8BF4(GnuSpriteParts *arg0, s32 arg1) {
-    s32 fn_8036FE6C(s32, s32);
+s32 GnuSpriteParts_GetNode(GnuSpriteParts *arg0, s32 arg1) {
+    s32 HySprite_GetNode(s32, s32);
     GnuSprite *temp_r0;
 
     temp_r0 = arg0->f110;
     if (temp_r0 == NULL) {
         return 0;
     }
-    fn_800B8394(temp_r0, arg0->f114);
-    fn_800B83F4(arg0->f110, arg0->f118);
-    return fn_8036FE6C((s32)(arg0->f110)->f48, arg1);
+    GnuSprite_SetAnim(temp_r0, arg0->f114);
+    GnuSprite_SetFrame(arg0->f110, arg0->f118);
+    return HySprite_GetNode((s32)(arg0->f110)->f48, arg1);
 }
 
-s32 fn_800B8C64(GnuSpriteParts *arg0) {
+s32 GnuSpriteParts_GetNodeCount(GnuSpriteParts *arg0) {
     s32 HySprite_GetNodeCount(s32, s32);
 
     if (arg0->f110 != NULL) {
@@ -536,22 +536,22 @@ s32 fn_800B8C64(GnuSpriteParts *arg0) {
     return 0;
 }
 
-s32 fn_800B8C88(GnuSpriteParts *arg0, s32 arg1) {
-    s32 fn_8036FEC8(s32, s32, s32);
+s32 GnuSpriteParts_GetNodeIndex(GnuSpriteParts *arg0, s32 arg1) {
+    s32 HySprite_FindNode(s32, s32, s32);
 
     if (arg0->f110 != NULL) {
-        return fn_8036FEC8((s32)(arg0->f110)->f48, arg0->f114, arg1);
+        return HySprite_FindNode((s32)(arg0->f110)->f48, arg0->f114, arg1);
     }
     return 0;
 }
 
-void fn_800B8CB0(Obj80409D10 *arg0);
+void GnuSpriteParts_Animate(AmvWorld *arg0);
 
-void fn_800B8CB0(Obj80409D10 *arg0) {
-    extern T_lbl_8043B210 lbl_8043B210;
+void GnuSpriteParts_Animate(AmvWorld *arg0) {
+    extern T_lbl_8043B210 gGnkSequenceParam;
 
     if (arg0->f128 & 0x8000) {
-        fn_800B8B6C(arg0, arg0->f11C * ((f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44) + arg0->f118);
+        GnuSpriteParts_SetFrame(arg0, arg0->f11C * ((f32) (u32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44) + arg0->f118);
     }
 }
 
@@ -567,8 +567,8 @@ void GnuSpriteParts_Draw(GnuSpriteParts *arg0) {
     M2C_UNK HyEnv_PushAttr(void *);
     M2C_UNK HyEnv_PopAttr(void *);
     M2C_UNK HyAttr_SetFlags(void *, s32, s32);
-    void fn_8036E890(void *, void *, s32, f32);
-    void fn_8036E7F8(void *, s32, f32);
+    void HyPrim_AddSpriteEx(void *, void *, s32, f32);
+    void HyPrim_AddSprite(void *, s32, f32);
     HySprite *obj;
     u32 color;
     S800B8D14_mgr *mgr;
@@ -577,8 +577,8 @@ void GnuSpriteParts_Draw(GnuSpriteParts *arg0) {
 
     if (arg0->f110 != NULL && ((u32)arg0->f74 >> 24) != 0) {
         obj = self->f48;
-        fn_800B8394(arg0->f110, arg0->f114);
-        fn_800B83F4(arg0->f110, arg0->f118);
+        GnuSprite_SetAnim(arg0->f110, arg0->f114);
+        GnuSprite_SetFrame(arg0->f110, arg0->f118);
         color = arg0->f84;
         if (color != 0xFFFFFFFF) {
             c[3] = 0.00392156886f * (f32)(color >> 24);
@@ -595,18 +595,18 @@ void GnuSpriteParts_Draw(GnuSpriteParts *arg0) {
             HyAttr_SetFlags(mgr->f120, -1, 0x02000000);
             HyEnv_CommitAttr(mgr);
             mgr->f120->f4C = 4;
-            if (((s32 (*)(void *))fn_800B7538)(arg0) != 0) {
-                fn_8036E890(obj, &arg0->f14, 0, 0.0f);
+            if (((s32 (*)(void *))GnuParts_IsBatching)(arg0) != 0) {
+                HyPrim_AddSpriteEx(obj, &arg0->f14, 0, 0.0f);
             } else {
-                fn_8036E7F8(obj, 0, 0.0f);
+                HyPrim_AddSprite(obj, 0, 0.0f);
             }
             HyEnv_PopAttr(mgr);
-        } else if (((s32 (*)(void *))fn_800B7538)(arg0) != 0) {
-            fn_8036E890(obj, &arg0->f14, 1, 0.0f);
+        } else if (((s32 (*)(void *))GnuParts_IsBatching)(arg0) != 0) {
+            HyPrim_AddSpriteEx(obj, &arg0->f14, 1, 0.0f);
         } else {
-            fn_8036E7F8(obj, 1, 0.0f);
+            HyPrim_AddSprite(obj, 1, 0.0f);
         }
-        ((void (*)(void *))fn_800B7530)(arg0);
+        ((void (*)(void *))GnuParts_ResetPrim)(arg0);
         if (color != 0xFFFFFFFF) {
             obj->f74 = 1;
             IzVec4_Copy(&obj->f5C, lbl_803B9510);
@@ -614,15 +614,15 @@ void GnuSpriteParts_Draw(GnuSpriteParts *arg0) {
     }
 }
 
-void fn_800B8F0C(GnuSpriteParts *arg0, S800B8F0C_p1 *arg1, s32 arg2) {
+void GnuSpriteParts_GetNodeMatrix(GnuSpriteParts *arg0, S800B8F0C_p1 *arg1, s32 arg2) {
     void IzMtx_FromAffine2(void *, s32);
     S800B8F0C_temp_r3 *temp_r3;
 
-    if (arg2 < 0 || arg2 >= fn_800B8C64(arg0)) {
+    if (arg2 < 0 || arg2 >= GnuSpriteParts_GetNodeCount(arg0)) {
         arg1->f34 = 1;
         return;
     }
-    temp_r3 = (S800B8F0C_temp_r3 *)fn_800B8BF4(arg0, arg2);
+    temp_r3 = (S800B8F0C_temp_r3 *)GnuSpriteParts_GetNode(arg0, arg2);
     arg1->f34 = temp_r3->f94;
     arg1->f30 = temp_r3->f90;
     IzMtx_FromAffine2(arg1, ((s32)temp_r3));
@@ -642,7 +642,7 @@ void IzTask_CanDelete();
 void IzTask_Slot30();
 void *GnuSpriteParts_vtbl[8] = {
     0, 0, &GnuSpriteParts_dtor, &GnuSpriteParts_Draw,
-    &fn_800B8F0C, &fn_800B8C88, &GnuParts_CalcMatrix, 0
+    &GnuSpriteParts_GetNodeMatrix, &GnuSpriteParts_GetNodeIndex, &GnuParts_CalcMatrix, 0
 };
 void *GnuSprite_vtbl[14] = {
     0, 0, &GnuSprite_dtor, &IzTask_Phase1Pre,

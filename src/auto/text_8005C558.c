@@ -8,7 +8,7 @@ s32 IzFtoU();
 
 M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #include "stdarg.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -154,11 +154,11 @@ void AbkAction_DrawPost(void);
 
 s32 fn_80022D84(void *arg0);
 
-f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
+f32 AbkCalcEase(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
 void AbkAction_AddParam(void);
 
-f32 fn_800233F0(s32 arg0);
+f32 AbkGetRandom(s32 arg0);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -171,7 +171,7 @@ static f32 fn_80059F90(f32 arg0) {
 
 void *AbkAction11_ctor(AbkAction11 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
-    s32 fn_8005CAC4(AbkAction11 *, s32);
+    s32 AbkAction11_LoadKey(AbkAction11 *, s32);
 
     u32 raw;
 
@@ -190,7 +190,7 @@ void *AbkAction11_ctor(AbkAction11 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3
     arg0->f74 = 0.0f;
     arg0->f68 = 0;
     arg0->f60 = 1;
-    fn_8005CAC4(arg0, 1);
+    AbkAction11_LoadKey(arg0, 1);
     return arg0;
 }
 
@@ -254,7 +254,7 @@ void AbkAction11_CalcEnter(AbkAction11 *arg0) {
 }
 
 void AbkAction11_CalcUpdate(AbkAction11 *arg0, s32 arg1, f32 delta) {
-s32 fn_8005CAC4(AbkAction11 *,s32);
+s32 AbkAction11_LoadKey(AbkAction11 *,s32);
 void fn_8005CF6C(AbkAction11 *,T_fn_8005CF6C_arg1 *,void *,f32 *);
 void fn_8005D03C();
 M2C_UNK IzVec_Lerp();
@@ -265,7 +265,7 @@ f32 total,remain,t;
 flags=arg0->f0;
 if(flags&0x40000000) return;
 raw=arg0->f2C->f4;
-if((s32)ABDA_SWAP32(raw)==3 && 0.0f!=delta && (flags&1)) fn_8005CAC4(arg0,0);
+if((s32)ABDA_SWAP32(raw)==3 && 0.0f!=delta && (flags&1)) AbkAction11_LoadKey(arg0,0);
 changed=0;
 start=arg0->f64;
 arg0->f0|=1;
@@ -279,7 +279,7 @@ arg0->f74-=arg0->f70;
 raw=**((u32 **)arg0->f2C);
 if(arg0->f64==ABDA_SWAP32(raw)-1) arg0->f64=0;
 else arg0->f64++;
-changed|=((s32(*)(void*,s32))fn_8005CAC4)(arg0,1);
+changed|=((s32(*)(void*,s32))AbkAction11_LoadKey)(arg0,1);
 if(start==arg0->f64 && !changed) {
 arg0->f0|=0x40000000; return;
 }
@@ -297,7 +297,7 @@ arg0->f3C=b.w;
 data=arg0->f68;
 mode=data->f2C;
 kind=data->f18;
-t=fn_800232F0(arg0,ABDA_SWAP32(kind),ABDA_SWAP32(mode),total-arg0->f70,total,arg0->f78);
+t=AbkCalcEase(arg0,ABDA_SWAP32(kind),ABDA_SWAP32(mode),total-arg0->f70,total,arg0->f78);
 IzVec_Lerp(&arg0->f30,&a,&b,t);
 }
 }
@@ -328,9 +328,9 @@ void AbkAction11_CalcPost(AbkAction11 *arg0, s32 arg1) {
     }
 }
 
-s32 fn_8005CAC4(AbkAction11 *arg0,s32 arg1);
-s32 fn_8005CAC4(AbkAction11 *arg0,s32 arg1) {
-f32 fn_8005CDC0(AbkAction11 *,s32,f32,f32);
+s32 AbkAction11_LoadKey(AbkAction11 *arg0,s32 arg1);
+s32 AbkAction11_LoadKey(AbkAction11 *arg0,s32 arg1) {
+f32 AbkAction11_RandRange(AbkAction11 *,s32,f32,f32);
 s32 IzFtoU();
 
 s32 off=0,result;
@@ -348,15 +348,15 @@ obj=arg0->f68;
 if(obj) {if(ABDA_SWAP32(obj->f30)==0) arg0->f60=1;else arg0->f60=0;}
 {Obj803E6DF8_f68 *p=table->f4[((s32)arg0->f64)]->f4;
 arg0->f68=p;
-if(arg1) {f32 duration=fn_8005CDC0(arg0,off,SwapF32p_8004747C(&arg0->f68->f1C),SwapF32p_8004747C(&arg0->f68->f20));arg0->f6C=duration;arg0->f70=arg0->f6C;}
+if(arg1) {f32 duration=AbkAction11_RandRange(arg0,off,SwapF32p_8004747C(&arg0->f68->f1C),SwapF32p_8004747C(&arg0->f68->f20));arg0->f6C=duration;arg0->f70=arg0->f6C;}
 }
 SetVec4_80031B38((AbkAction11 *)&arg0->f50,
-fn_8005CDC0(arg0,off+1,SwapF32p_8004747C(&arg0->f68->f0),SwapF32p_8004747C(&arg0->f68->f4)),
-fn_8005CDC0(arg0,off+2,SwapF32p_8004747C(&arg0->f68->f8),SwapF32p_8004747C(&arg0->f68->fC)),
-fn_8005CDC0(arg0,off+3,SwapF32p_8004747C(&arg0->f68->f10),SwapF32p_8004747C(&arg0->f68->f14)),
+AbkAction11_RandRange(arg0,off+1,SwapF32p_8004747C(&arg0->f68->f0),SwapF32p_8004747C(&arg0->f68->f4)),
+AbkAction11_RandRange(arg0,off+2,SwapF32p_8004747C(&arg0->f68->f8),SwapF32p_8004747C(&arg0->f68->fC)),
+AbkAction11_RandRange(arg0,off+3,SwapF32p_8004747C(&arg0->f68->f10),SwapF32p_8004747C(&arg0->f68->f14)),
 1.0f);
 {Obj803E6DF8_f68 *p=arg0->f68;
-arg0->f78=fn_8005CDC0(arg0,off+4,SwapF32p_8004747C(&arg0->f68->f24),SwapF32p_8004747C(&arg0->f68->f28));
+arg0->f78=AbkAction11_RandRange(arg0,off+4,SwapF32p_8004747C(&arg0->f68->f24),SwapF32p_8004747C(&arg0->f68->f28));
 }
 if(0.0f==SwapF32p_8004747C(&arg0->f68->f20)) {
 f32 w,z,y,x;x=arg0->f50;y=arg0->f54;z=arg0->f58;w=arg0->f5C;
@@ -366,9 +366,9 @@ return 0;
 return 1;
 }
 
-f32 fn_8005CDC0(AbkAction11 *arg0, s32 arg1, f32 farg0, f32 farg1);
-f32 fn_8005CDC0(AbkAction11 *arg0, s32 arg1, f32 farg0, f32 farg1) {
-    f32 fn_800233F0(s32);
+f32 AbkAction11_RandRange(AbkAction11 *arg0, s32 arg1, f32 farg0, f32 farg1);
+f32 AbkAction11_RandRange(AbkAction11 *arg0, s32 arg1, f32 farg0, f32 farg1) {
+    f32 AbkGetRandom(s32);
     f32 IzFRand(f32);
     Obj803E6DF8_f2C *obj;
     u32 raw;
@@ -382,7 +382,7 @@ f32 fn_8005CDC0(AbkAction11 *arg0, s32 arg1, f32 farg0, f32 farg1) {
     switch (type) {
     case 0:
     case 1:
-        return farg0 + diff * fn_800233F0(arg1);
+        return farg0 + diff * AbkGetRandom(arg1);
     case 2:
     case 3:
         return farg0 + IzFRand(diff);
@@ -392,7 +392,7 @@ f32 fn_8005CDC0(AbkAction11 *arg0, s32 arg1, f32 farg0, f32 farg1) {
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void AbkAction11_OnMessage(AbkAction11 *arg0,s32 arg1,s32 arg2) {
- s32 fn_8005CAC4(AbkAction11 *,s32);
+ s32 AbkAction11_LoadKey(AbkAction11 *,s32);
  u32 count;
  u32 raw;
  if(arg1==0) goto from_data; /* goto ladder: a switch compiles to a different compare sequence */
@@ -406,7 +406,7 @@ return;
  if((((raw>>24)|((raw>>8)&0xFF00)) | ((raw<<24)|((raw<<8)&0xFF0000)))>=(((count>>24)|((count>>8)&0xFF00)) | ((count<<24)|((count<<8)&0xFF0000))))return;
  arg0->f64=(((raw>>24)|((raw>>8)&0xFF00)) | ((raw<<24)|((raw<<8)&0xFF0000)));
  { f32 w,z,y,x; x=arg0->f30; y=arg0->f34; z=arg0->f38; w=arg0->f3C; arg0->f50=x; arg0->f54=y; arg0->f58=z; arg0->f5C=w; }
- fn_8005CAC4(arg0,1);
+ AbkAction11_LoadKey(arg0,1);
  return;
  from_argument:
  if(arg2<0)return;
@@ -414,7 +414,7 @@ return;
  if((u32)arg2>=(((count>>24)|((count>>8)&0xFF00)) | ((count<<24)|((count<<8)&0xFF0000))))return;
  arg0->f64=arg2;
  { f32 w,z,y,x; x=arg0->f30; y=arg0->f34; z=arg0->f38; w=arg0->f3C; arg0->f50=x; arg0->f54=y; arg0->f58=z; arg0->f5C=w; }
- fn_8005CAC4(arg0,1);
+ AbkAction11_LoadKey(arg0,1);
  return;
  }
 }

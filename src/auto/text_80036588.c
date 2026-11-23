@@ -1,6 +1,6 @@
 /* Functions from 0x80036588 to 0x800374D8, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
+#include "cls/AbkAction.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SetSlot_800373F4_80036588: first parameter of SetSlot_800373F4 */
 typedef struct S_SetSlot_800373F4_80036588 {
@@ -43,7 +43,7 @@ M2C_UNK HyEnv_PopMatrix(void*);
 M2C_UNK IzVec_Sub(void*,void*,void*);
 
 M2C_UNK HyEnv_SetMatrix(void*,void*);
-M2C_UNK fn_803629A8(void*,s32,s32);
+M2C_UNK HyEnv_SetDrawTextureIndexed(void*,s32,s32);
 
 M2C_UNK HyEnv_CommitAttr(void*);
 M2C_UNK IzMtx_Identity(void*);
@@ -63,7 +63,7 @@ typedef struct T_lbl_805709A0 {
 } T_lbl_805709A0;
 extern T_lbl_805709A0 *gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 static inline void SetSlot_800373F4(S_SetSlot_800373F4_80036588 *ctx, s32 slot) {
  M2C_UNK HyEnv_CommitAttr(void *);
@@ -159,13 +159,13 @@ void *AbkAction121_dtor(AbkAction121 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f4 = AbkAction121_vtbl;
         if (arg0->f34 != 0) {
-            IzHeap_Free(lbl_8056FDA0, (s32)arg0->f34, 0);
+            IzHeap_Free(gAbkWorkHeap, (s32)arg0->f34, 0);
         }
         if ((s32)arg0->f3C != 0) {
-            IzHeap_Free(lbl_8056FDA0, (s32)arg0->f3C, 0);
+            IzHeap_Free(gAbkWorkHeap, (s32)arg0->f3C, 0);
         }
         if ((s32)arg0->f38 != 0) {
-            IzHeap_Free(lbl_8056FDA0, (s32)arg0->f38, 0);
+            IzHeap_Free(gAbkWorkHeap, (s32)arg0->f38, 0);
         }
         AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -194,7 +194,7 @@ void AbkAction121_CalcEnter(AbkAction121 *arg0, s32 arg1, f32 farg0) {
     s32 IzHeap_Alloc(s32, s32, s32);
     void fn_80036AD0(AbkAction121 *);
     void fn_80036B18(AbkAction121 *, s32, f32);
-    extern s32 lbl_8056FDA0;
+    extern s32 gAbkWorkHeap;
     
     u32 raw;
     T_fn_8003677C_entry *entry;
@@ -211,10 +211,10 @@ void AbkAction121_CalcEnter(AbkAction121 *arg0, s32 arg1, f32 farg0) {
     }
     raw = arg0->f2C->f0;
     arg0->f50 = ABDA_SWAP32(raw);
-    if ((arg0->f3C = (Obj803E5B60_seg *)IzHeap_Alloc(lbl_8056FDA0, arg0->f50 * 8, 0)) == 0) {
+    if ((arg0->f3C = (Obj803E5B60_seg *)IzHeap_Alloc(gAbkWorkHeap, arg0->f50 * 8, 0)) == 0) {
         goto fail;
     }
-    if ((arg0->f34 = (Obj803E5B60_vtx *)IzHeap_Alloc(lbl_8056FDA0, arg0->f50 * 0x30, 0)) == 0) {
+    if ((arg0->f34 = (Obj803E5B60_vtx *)IzHeap_Alloc(gAbkWorkHeap, arg0->f50 * 0x30, 0)) == 0) {
         goto fail;
     }
     raw = arg0->f2C->f4;
@@ -227,7 +227,7 @@ void AbkAction121_CalcEnter(AbkAction121 *arg0, s32 arg1, f32 farg0) {
     arg0->f5C = ABDA_SWAP32(raw);
     raw = arg0->f2C->f14->f0;
     arg0->f44 = ABDA_SWAP32(raw);
-    if ((arg0->f38 = (Obj803E5B60_pt *)IzHeap_Alloc(lbl_8056FDA0, arg0->f44 * 0x28, 0)) == 0) {
+    if ((arg0->f38 = (Obj803E5B60_pt *)IzHeap_Alloc(gAbkWorkHeap, arg0->f44 * 0x28, 0)) == 0) {
         goto fail;
     }
     scale = 0.5f;
@@ -385,11 +385,11 @@ VTX(k)->f28=1.0f;VTX(k)->f24=step*(f32)i;VTX(k)->f2C=color;
 #undef VTX
 void AbkAction121_DrawUpdate(AbkAction121 *arg0) {
  extern T_lbl_805709A0 *gHyCurrentEnv;
- M2C_UNK fn_803623F8(s32,s32,s32);
+ M2C_UNK HyDrawTexStrip(s32,s32,s32);
  M2C_UNK HyEnv_PushMatrix(void *);
  M2C_UNK HyEnv_PopMatrix(void *);
  M2C_UNK HyEnv_SetMatrix(void *,void *);
- M2C_UNK fn_803629A8(void *,s32,s32);
+ M2C_UNK HyEnv_SetDrawTextureIndexed(void *,s32,s32);
  M2C_UNK HyEnv_CommitAttr(void *);
  M2C_UNK IzMtx_Identity(void *);
  f32 matrix[12];
@@ -407,8 +407,8 @@ void AbkAction121_DrawUpdate(AbkAction121 *arg0) {
  HyEnv_SetMatrix(ctx,matrix);
  slot=arg0->f5C;
  SetSlot_800373F4(ctx,slot);
- fn_803629A8(ctx,arg0->f30,0);
- fn_803623F8((s32)arg0->f34,arg0->f50*2,1);
+ HyEnv_SetDrawTextureIndexed(ctx,arg0->f30,0);
+ HyDrawTexStrip((s32)arg0->f34,arg0->f50*2,1);
  HyEnv_PopMatrix(ctx);
  restore=(void *)gHyCurrentEnv;
  SetSlot_800373F4(restore,old);
@@ -424,7 +424,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
+/* MrsDebugScene_SInit is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E5B60-0x803E5BA0 */
 void *AbkAction121_vtbl[16] = {

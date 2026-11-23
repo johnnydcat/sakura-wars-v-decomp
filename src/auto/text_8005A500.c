@@ -49,12 +49,12 @@ typedef struct Obj803E6CB8_f74 { Obj803E6CB8_f74_MEMBERS } Obj803E6CB8_f74;
     u8 p14[0x8]; \
     u32 f1C;
 typedef struct S8005A674_obj { S8005A674_obj_MEMBERS } S8005A674_obj;
-/* S8005A674_p: pointer type inferred from use (tinf): AbkAction10_CalcEnter:p, fn_8005AA7C:header */
+/* S8005A674_p: pointer type inferred from use (tinf): AbkAction10_CalcEnter:p, AbkAction10_LoadKey:header */
 #define S8005A674_p_MEMBERS \
     u32 f0; \
     void *f4;
 typedef struct S8005A674_p { S8005A674_p_MEMBERS } S8005A674_p;
-/* S8005A674_q: pointer type inferred from use (tinf): AbkAction10_CalcEnter:q, fn_8005AA7C:data */
+/* S8005A674_q: pointer type inferred from use (tinf): AbkAction10_CalcEnter:q, AbkAction10_LoadKey:data */
 #define S8005A674_q_MEMBERS \
     struct S8005A674_p *f0; \
     u32 f4;
@@ -75,7 +75,7 @@ M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 
 void IzVec_Scale(void*,void*,f32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -125,7 +125,7 @@ s32 fn_80022D84(void *arg0);
 
 f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
-f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
+f32 AbkCalcEase(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
 void AbkAction_AddParam(void);
 
@@ -147,7 +147,7 @@ typedef struct V_fn_8005A500_arg0 {
 void *AbkAction10_ctor(AbkAction10 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     V_fn_8005A500_arg0 *arg0_s = (V_fn_8005A500_arg0 *)arg0;
     void *AbkAction_ctor();
-    void fn_8005AA7C(AbkAction10 *, f32);
+    void AbkAction10_LoadKey(AbkAction10 *, f32);
 
     u32 raw;
 
@@ -165,7 +165,7 @@ void *AbkAction10_ctor(AbkAction10 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3
     arg0->f70 = 0;
     arg0->f7C = 0.0f;
     arg0->f74 = 0;
-    fn_8005AA7C(arg0, 0.0f);
+    AbkAction10_LoadKey(arg0, 0.0f);
     return arg0;
 }
 
@@ -230,7 +230,7 @@ void AbkAction10_CalcEnter(AbkAction10 *arg0) {
 
 void AbkAction10_CalcUpdate(AbkAction10 *arg0, f32 farg0) {
 typedef struct { f32 x, y, z, w; } Vec4;
-void fn_8005AA7C(AbkAction10 *, f32);
+void AbkAction10_LoadKey(AbkAction10 *, f32);
 M2C_UNK IzVec_Lerp(void *,void *,void *);
 void IzVec_Scale(void *, void *, f32);
 
@@ -260,7 +260,7 @@ n=**arg0->f2C;
 if(arg0->f70==ABDA_SWAP32(n)-1) arg0->f70=0;
 else arg0->f70++;
 if(start==arg0->f70) { arg0->f0|=0x40000000; return; }
-((void (*)(void *))fn_8005AA7C)(arg0);
+((void (*)(void *))AbkAction10_LoadKey)(arg0);
 }
 }
 remain=arg0->f78-arg0->f7C;
@@ -280,7 +280,7 @@ mode=arg0->f74->f18;
 v2=rawf; index=__lwbrx(&v2,0); u2=index; duration=*(f32*)&u2;
 v1=rawf; u1=__lwbrx(&v1,0);
 n=arg0->f74->fC;
-fn_800232F0(arg0,ABDA_SWAP32(n),ABDA_SWAP32(mode),*(f32*)&u1-remain,duration,curve);
+AbkCalcEase(arg0,ABDA_SWAP32(n),ABDA_SWAP32(mode),*(f32*)&u1-remain,duration,curve);
 IzVec_Lerp(&arg0->f40,&arg0->f50,&arg0->f60);
 }
 apply:
@@ -306,12 +306,12 @@ void AbkAction10_CalcPost(AbkAction10 *arg0, s32 arg1) {
     IzMtx_CopyTranslate(arg1, arg1, (s32)&arg0->f30);
 }
 
-void fn_8005AA7C(AbkAction10 *arg0, f32 arg1);
+void AbkAction10_LoadKey(AbkAction10 *arg0, f32 arg1);
 typedef struct V_fn_8005AA7C_arr_s32_arg0_f70 {
     u8 p0[0x4];
     void * f4;
 } V_fn_8005AA7C_arr_s32_arg0_f70;
-void fn_8005AA7C(AbkAction10 *arg0, f32 arg1) {
+void AbkAction10_LoadKey(AbkAction10 *arg0, f32 arg1) {
 
     S8005A674_q *data;
     S8005A674_p *header;
@@ -339,7 +339,7 @@ void fn_8005AA7C(AbkAction10 *arg0, f32 arg1) {
 }
 
 void AbkAction10_OnMessage(AbkAction10 *arg0,s32 arg1,u32 arg2) {
-void fn_8005AA7C(AbkAction10 *, f32);
+void AbkAction10_LoadKey(AbkAction10 *, f32);
 u32 n,raw;
 switch(arg1) {
 case 0:
@@ -352,7 +352,7 @@ arg0->f60=arg0->f40;
 arg0->f64=arg0->f44;
 arg0->f68=arg0->f48;
 arg0->f6C=arg0->f4C;
-((void (*)(void *))fn_8005AA7C)(arg0); return;
+((void (*)(void *))AbkAction10_LoadKey)(arg0); return;
 case 1:
 if((s32)arg2<0) return;
 n=**arg0->f2C;
@@ -362,7 +362,7 @@ arg0->f60=arg0->f40;
 arg0->f64=arg0->f44;
 arg0->f68=arg0->f48;
 arg0->f6C=arg0->f4C;
-((void (*)(void *))fn_8005AA7C)(arg0); return;
+((void (*)(void *))AbkAction10_LoadKey)(arg0); return;
 }}
 
 /* .data 0x803E6CB8-0x803E6CF8 */

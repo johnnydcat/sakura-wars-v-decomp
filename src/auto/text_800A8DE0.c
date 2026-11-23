@@ -17,7 +17,7 @@ typedef struct Vfn_800A9910_0 { u8 p0[0x4]; u16 f4; } Vfn_800A9910_0;
     u16 f4; \
     u16 f6;
 typedef struct S800A8E30 { S800A8E30_MEMBERS } S800A8E30;
-/* S800A8FA8: first parameter of fn_800A8FA8 */
+/* S800A8FA8: first parameter of CipherValue_SetRaw */
 #define S800A8FA8_MEMBERS \
     s32 f0; \
     s16 f4;
@@ -146,7 +146,7 @@ void CipherValue_SetFloat(S800A8E30 *arg0, f32 farg0) {
     arg0->f4 = 0xEFE8;
 }
 
-void fn_800A8FA8(S800A8FA8 *arg0) {
+void CipherValue_SetRaw(S800A8FA8 *arg0) {
     s32 Cipher_Encode();
     arg0->f0 = Cipher_Encode();
     arg0->f4 = 0x59EF;
@@ -259,8 +259,8 @@ M2C_UNK CipherStore_Setup(S800A9274 *arg0, s32 * __restrict arg1, s32 arg2, s32 
     M2C_UNK GnkDeleteArray(s32);
     s32 __construct_new_array(s32, s32, s32, s32, s32);
     f32 IzFRand(f32);
-    s32 fn_800A9A78(void *, s32);
-    M2C_UNK fn_800A9720();
+    s32 CipherStore_GetChecksum(void *, s32);
+    M2C_UNK CipherValue_ArrayCtor();
     s32 tmp = 0;
     s32 total = 0;
     s32 off = 0;
@@ -273,7 +273,7 @@ M2C_UNK CipherStore_Setup(S800A9274 *arg0, s32 * __restrict arg1, s32 arg2, s32 
     if (arg3 > 0) {
         tmp = GnkNewArray((s32)IzFRand((f32)arg3));
     }
-    arg0->f8 = __construct_new_array(GnkNewArray(total * 8 + 0x10), (s32)fn_800A9720, 0, 8, total);
+    arg0->f8 = __construct_new_array(GnkNewArray(total * 8 + 0x10), (s32)CipherValue_ArrayCtor, 0, 8, total);
     arg0->f0 = (s32 *)(GnkNewArray(arg2 * 16));
     arg0->f4 = arg2;
     for (i = 0; i < arg2; i++) {
@@ -283,7 +283,7 @@ M2C_UNK CipherStore_Setup(S800A9274 *arg0, s32 * __restrict arg1, s32 arg2, s32 
         off += arg0->f0[i * 4 + 1];
     }
     for (i = 0; i < arg2; i++) {
-        arg0->f0[i * 4 + 2] = fn_800A9A78(arg0, arg0->f0[i * 4]);
+        arg0->f0[i * 4 + 2] = CipherStore_GetChecksum(arg0, arg0->f0[i * 4]);
     }
     if (tmp != 0) {
         GnkDeleteArray(tmp);
@@ -291,8 +291,8 @@ M2C_UNK CipherStore_Setup(S800A9274 *arg0, s32 * __restrict arg1, s32 arg2, s32 
     return 1;
 }
 
-s32 fn_800A9720(s32 arg0);
-s32 fn_800A9720(s32 arg0) {
+s32 CipherValue_ArrayCtor(s32 arg0);
+s32 CipherValue_ArrayCtor(s32 arg0) {
     void CipherValue_Init();
     CipherValue_Init();
     return arg0;
@@ -425,8 +425,8 @@ s32 CipherStore_GetCount(void) {
 typedef struct SumItem { s32 value; u16 tag; u16 flags; } SumItem;
 typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEntry;
 static inline s32 SumItemValue(SumItem *item) { return item->value; }
-s32 fn_800A9A78(void *arg0, s32 arg1);
-s32 fn_800A9A78(void *arg0, s32 arg1) {
+s32 CipherStore_GetChecksum(void *arg0, s32 arg1);
+s32 CipherStore_GetChecksum(void *arg0, s32 arg1) {
     SumEntry *entry;
     s32 i;
     s32 sum;
@@ -502,15 +502,15 @@ if(!entry || entry->f4!=arg1->f14) {
 GnkErrorf(CipherErrorStrings.s26,arg1->f10); return 0;
 }
 IzMemCopy(entry->fC,(s32)arg1+0x20,entry->f4*8);
-if(arg1->f1C!=0 && (u32)arg1->f1C!=(u32)fn_800A9A78(arg0,entry->f0)) {
+if(arg1->f1C!=0 && (u32)arg1->f1C!=(u32)CipherStore_GetChecksum(arg0,entry->f0)) {
 GnkErrorf(CipherErrorStrings.s8B);
 for(i=0,offset=0;i<entry->f4;offset+=8,i++)
 CipherValue_SetInt((S800A8E30 *)(entry->fC+offset),0);
-entry->f8=fn_800A9A78(arg0,entry->f0); return 0;
+entry->f8=CipherStore_GetChecksum(arg0,entry->f0); return 0;
 }
 for(j=0,offset2=0;j<arg1->f14;offset2+=8,j++)
 CipherValue_Rekey((s32 *)(entry->fC+offset2),arg1->f18);
-entry->f8=fn_800A9A78(arg0,entry->f0); return 1;
+entry->f8=CipherStore_GetChecksum(arg0,entry->f0); return 1;
 }
 
 s32 CipherStore_Verify(S800A9274 *arg0, u32 *arg1) {
@@ -535,7 +535,7 @@ void *GnkNew(s32);
 
 u8 DivCg_vtbl[];
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 u8 GnuMovie_vtbl[];
 

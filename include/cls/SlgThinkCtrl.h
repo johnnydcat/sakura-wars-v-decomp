@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ804070A8_H
 #define CLS_OBJ804070A8_H
-#include "cls/Obj803DFE00.h"
-/* SlgThinkCtrl: vtable SlgThinkCtrl_vtbl (auto/text_801C61A4.cpp); ctor/dtor SlgThinkCtrl_ctor; alloc size 0x294/0x298; base Obj803DFE00 */
+#include "cls/GnkTask.h"
+/* SlgThinkCtrl: vtable SlgThinkCtrl_vtbl (auto/text_801C61A4.cpp); ctor/dtor SlgThinkCtrl_ctor; alloc size 0x294/0x298; base GnkTask */
 #define Obj804070A8_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; /* vtable pointer of the second base (the sub-object at 0x34) */ \

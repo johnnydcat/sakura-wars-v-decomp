@@ -87,7 +87,7 @@ void *MrsSmooth_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80081D10(MrsSmooth *arg0, f32 farg0, f32 farg1) {
+void MrsSmooth_FadeTo(MrsSmooth *arg0, f32 farg0, f32 farg1) {
 
     f64 d = farg1;
     arg0->f98 = arg0->f94;
@@ -101,7 +101,7 @@ void fn_80081D10(MrsSmooth *arg0, f32 farg0, f32 farg1) {
 }
 
 void MrsSmooth_Phase2Pre(MrsSmooth *arg0) {
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
     f32 temp_f2;
     f32 temp_f1;
     f32 max;
@@ -111,7 +111,7 @@ void MrsSmooth_Phase2Pre(MrsSmooth *arg0) {
     f32 ratio;
 
     if (arg0->f4 & 0x8000) {
-        temp_f2 = (f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44;
+        temp_f2 = (f32) (u32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
         temp_f1 = arg0->fA4 + temp_f2;
         arg0->fA4 = temp_f1;
         if (temp_f1 > arg0->fA0) {
@@ -132,9 +132,9 @@ void MrsSmooth_Phase2Pre(MrsSmooth *arg0) {
 }
 
 void MrsSmooth_Phase3Pre(MrsSmooth *arg0) {
-    void fn_8000FB90();
+    void GnkEnvSelect();
     MrsScene *MrsGetUnit(M2C_UNK);
-    void fn_803629D4();
+    void HyEnv_Clear();
     extern s32 gHyCurrentEnv;
 
     struct { f32 x; f32 y; } sp10;
@@ -144,13 +144,13 @@ void MrsSmooth_Phase3Pre(MrsSmooth *arg0) {
     if (arg0->f94 <= 0.0f) {
         return;
     }
-    fn_8000FB90(MrsGetUnit(0x105)->f3D0);
+    GnkEnvSelect(MrsGetUnit(0x105)->f3D0);
     temp_f1 = arg0->f94;
     sp10.x = temp_f1;
     sp8.x = sp10.x;
     sp10.y = 1.0f;
     sp8.y = sp10.y;
-    fn_803629D4(gHyCurrentEnv, &sp8);
+    HyEnv_Clear(gHyCurrentEnv, &sp8);
 }
 
 void MrsSmooth_SaveHsl(MrsSmooth *arg0, void *arg1, s8 *arg2) {
@@ -231,12 +231,12 @@ zero=0;
 }
 
 /* ---- auto/text_800822A4.c (merged: same original file) ---- */
-extern S3 lbl_803E90B0;
+extern S3 MrsSmooth_LoadHslPtmf;
 
 void MrsSmooth_SInit(void) {
     extern S3 lbl_803C9750;
 
-    MrsSmooth_CommandTable[0].fn = lbl_803E90B0;
+    MrsSmooth_CommandTable[0].fn = MrsSmooth_LoadHslPtmf;
     MrsSmooth_CommandTable[1].fn = lbl_803C9750;
 }
 
@@ -267,7 +267,7 @@ void *MrsSmooth_vtbl[16] = {
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill, &MrsSmooth_SaveHsl, &MrsUnit_PrintStatus
 };
-S3 lbl_803E90B0 = { 0, -1, &MrsSmooth_loadhsl };
+S3 MrsSmooth_LoadHslPtmf = { 0, -1, &MrsSmooth_loadhsl };
 
 #pragma explicit_zero_data on
 u8 lbl_8056F1E8[5] = "load";

@@ -1,8 +1,8 @@
 /* Functions from 0x801978CC to 0x80198840, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/SlgUnitStateBase.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 #include "cls/S801B3040.h"
 struct Quat {
     s32 v[4];
@@ -91,7 +91,7 @@ struct T_fn_80197A58_temp_r3 { T_fn_80197A58_temp_r3_MEMBERS };
 struct T_fn_80197B48_self { T_fn_80197B48_self_MEMBERS };
 /* Cfg80197B48: the actor's movement parameters (actor f238) */
 typedef struct Cfg80197B48 { u8 p0[0x2DC]; f32 f2DC; f32 f2E0; f32 f2E4; f32 f2E8; } Cfg80197B48;
-/* Move801C116C: the actor's movement state returned by fn_801C116C */
+/* Move801C116C: the actor's movement state returned by SlgUnit_GetTeamData */
 typedef struct Move801C116C { s32 f0; u8 p4[0x7C]; struct V4 f80; u8 p90[0x70]; s32 f100; } Move801C116C;
 /* T_fn_80197B48_self_f4C: the actor moved by SlgUnitStateMove_Phase1Pre (self->f4C) */
 struct T_fn_80197B48_self_f4C {
@@ -155,19 +155,19 @@ extern T_lbl_8056FF40 *gSlgPadSys;
 
 s32 fn_801C128C(void *);
 
-s32 fn_801B2D10(void *, s32);
+s32 SlgUnit_RemapResId(void *, s32);
 
 M2C_UNK IzTask_Phase1Pre();
 void fn_801BFC14(s32);
 
-Move801C116C *fn_801C116C(void *);
+Move801C116C *SlgUnit_GetTeamData(void *);
 
-s32 fn_80188764(void);
+s32 SlgPadSys_IsInputEnabled(void);
 
 static inline BOOL isUnset(s32 arg0) {
-    s32 fn_801CC084(s32);
+    s32 SlgGetCharCategory(s32);
 
-    return fn_801CC084(arg0) == 0;
+    return SlgGetCharCategory(arg0) == 0;
 }
 
 M2C_UNK SlgUnitStateBase_Kill();
@@ -185,7 +185,7 @@ static inline struct V4 V4_Scale(const struct V4 *a, f32 f) { M2C_UNK IzVec_Scal
 static inline struct V4 V4_Add(const struct V4 *a, const struct V4 *b) { return IzVec_Add(a, (s32)b); }
 static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { return ((struct V4 (*)(const void *, const void *))IzVec_Sub)(a, b); }
 
-static inline void Actor_fn_801B3A84(Obj80406E20 *arg0, s32 arg1) {
+static inline void Actor_fn_801B3A84(SlgUnit *arg0, s32 arg1) {
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     SlgUnit_DeleteAbk((s32) arg0, arg1);
 }
@@ -209,7 +209,7 @@ static inline void Actor_ResetMove(T_fn_80197A58_arg0 *arg0) {
 }
 
 #pragma cplusplus on
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" M2C_UNK IzMtx_Identity(s32);
 
@@ -220,32 +220,32 @@ extern "C" void fn_801C02F0(void *,s32);
 extern "C" s32 IzFtoI(f32);
 extern "C" M2C_UNK IzMtx_Copy(void *, s32);
 
-extern "C" s32 fn_801CC084(s32);
+extern "C" s32 SlgGetCharCategory(s32);
 
 #pragma cplusplus reset
 
 void SlgUnitStateBase_Phase3Pre();
 
-s32 fn_801887C4(void);
+s32 SlgPadSys_IsStickInput(void);
 
 M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32);
 
 M2C_UNK IzMtx_CopyRotY(s32, s32, s32);
 
-void fn_801BE378(void *arg0);
+void SlgUnitStateBase_RequestState(void *arg0);
 
 M2C_UNK SlgUnitStateBase_ctor();
 
-extern void fn_800F0240();
-extern void fn_800F02DC();
+extern void SlgMsgNode_OnMessage();
+extern void SlgUnitStateBase_CanChangeState();
 M2C_UNK SlgUnitStateMove_dtor(s32);
 void SlgUnitStateMove_Kill(SlgUnitStateBase *arg0);
-void *fn_80197A58(T_fn_80197A58_arg0 *arg0);
+void *SlgUnitStateMove_Slot4C(T_fn_80197A58_arg0 *arg0);
 void SlgUnitStateMove_Phase1Pre(struct Obj80406E20V *arg0);
 void SlgUnitStateMove_Phase2Pre(void *arg0);
 void SlgUnitStateMove_Phase3Pre(s32 arg0);
 void SlgUnitStateMove_dtor_thunk(s32 arg0);
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -257,8 +257,8 @@ void *SlgUnitStateMove_vtbl[22] = {
     &IzTask_Phase1Post, &SlgUnitStateMove_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateMove_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateMove_Kill, 0, 0,
-    &SlgUnitStateMove_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_80197A58,
-    &fn_800F02DC, 0
+    &SlgUnitStateMove_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgUnitStateMove_Slot4C,
+    &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405BC8 size 0x58 */
 
 #pragma cplusplus on
@@ -270,7 +270,7 @@ void fn_801C02F0(void *,s32);
 void SlgUnitAbk_SetCallback(void *,s32);
 
 extern T_lbl_8056FF50 *gSlgUnitStateMove;
-Obj80406E20 *p;
+SlgUnit *p;
 void *obj;
 SlgUnitStateBase_ctor(arg0);
 arg0->f10=SlgUnitStateMove_vtbl;
@@ -306,7 +306,7 @@ void SlgUnitStateMove_Kill(SlgUnitStateBase *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *fn_80197A58(T_fn_80197A58_arg0 *arg0) {
+extern "C" void *SlgUnitStateMove_Slot4C(T_fn_80197A58_arg0 *arg0) {
     
     T_fn_80197A58_temp_r3 *temp_r3;
     f32 temp_f31;
@@ -333,7 +333,7 @@ extern "C" void SlgUnitStateMove_Phase1Pre(struct Obj80406E20V *arg0) {
     extern T_lbl_8056FF40 *gSlgPadSys;
     
     f32 IzVecDistance(void*,void*);
-    s32 fn_801C8C84(void*,s32);
+    s32 SlgThinkCtrl_GetNextPathPos(void*,s32);
     M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);
     s32 fn_801CAD48(s32,struct V4*,s32,s32,s32);
     s32 fn_801C9A28(void*,void*,void*);
@@ -363,7 +363,7 @@ extern "C" void SlgUnitStateMove_Phase1Pre(struct Obj80406E20V *arg0) {
     if (self->f48 & 3) return;
     a = self->f4C;
     if (!(a->fA8 & 1)) return;
-    if (!((((Obj80406E20V*)a)->m801A789C() && (fn_801C128C(self->f4C) || fn_801887C4()))
+    if (!((((Obj80406E20V*)a)->m801A789C() && (fn_801C128C(self->f4C) || SlgPadSys_IsStickInput()))
           || (self->f4C->fAC & 0x400))) {
         fn_801BFC14((s32)self->f4C);
         return;
@@ -379,7 +379,7 @@ extern "C" void SlgUnitStateMove_Phase1Pre(struct Obj80406E20V *arg0) {
         if(ACT->f1B4==10) speed=cfg->f2DC; else speed=cfg->f2E0;
         tScale=V4_Scale(&gSlgWork->f30AC,speed*DT); V4_CopyFloats(&direction,&tScale);
     } else {
-        if(!gSlgPadSys || !fn_80188764()) pressed=0; else pressed=((u64)gSlgPadSys->f7C&0x200020ULL)!=0;
+        if(!gSlgPadSys || !SlgPadSys_IsInputEnabled()) pressed=0; else pressed=((u64)gSlgPadSys->f7C&0x200020ULL)!=0;
         if(pressed){
             running=1; speed=gSlgWork->f50->f1D0;
         } else speed=1.0f;
@@ -387,7 +387,7 @@ extern "C" void SlgUnitStateMove_Phase1Pre(struct Obj80406E20V *arg0) {
         distance=IzVecDistance(&ACT->f474,&ACT->fBC);
         speed=cfg->f2DC*speed;
         if(speed>distance){
-            if(fn_801C8C84(ACT->f468,(s32)&next)){
+            if(SlgThinkCtrl_GetNextPathPos(ACT->f468,(s32)&next)){
                 a=ACT;a->f474.x=next.x;a->f474.y=next.y;a->f474.z=next.z;a->f474.w=next.w;
                 IzVecDistance(&ACT->f474,&ACT->fBC);
             }else{speed=speed<distance?speed:distance;active=0;}
@@ -399,15 +399,15 @@ extern "C" void SlgUnitStateMove_Phase1Pre(struct Obj80406E20V *arg0) {
     }
     tAdd=V4_Add(&ACT->fBC,&direction); V4_CopyFloats(&pos,&tAdd);
     fn_801CAD48((s32)ACT,&pos,(s32)ACT->f444,(s32)&ACT->f434,(s32)ACT->f404);
-    if(!fn_801C128C(ACT) && fn_801C116C(ACT)->f0==0 && gSlgWork->f30A4>=gSlgWork->f50->fB88){
+    if(!fn_801C128C(ACT) && SlgUnit_GetTeamData(ACT)->f0==0 && gSlgWork->f30A4>=gSlgWork->f50->fB88){
         if((ACT->f58&1) && SWCALL_801C9A28(ACT,&pos,&direction)){
-            ((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(self,8,0,0,0,0.0f);return;
+            ((void(*)(void*,s32,s32,s32,s32,f32))SlgUnitStateBase_RequestState)(self,8,0,0,0,0.0f);return;
         }
         if((ACT->f58&2) && fn_801CA56C(ACT,&pos,(struct Quat*)&direction)){
-            ((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(self,8,0,1,0,0.0f);return;
+            ((void(*)(void*,s32,s32,s32,s32,f32))SlgUnitStateBase_RequestState)(self,8,0,1,0,0.0f);return;
         }
     }
-    if(fn_801C116C(ACT)->f0==0){
+    if(SlgUnit_GetTeamData(ACT)->f0==0){
         a=ACT; f32 z=pos.z-a->fBC.z,x=pos.x-a->fBC.x; a->f3BC.x=x;a->f3BC.y=0.0f;a->f3BC.z=z;a->f3BC.w=1.0f;
     }else{
         struct V4 *dst;
@@ -418,7 +418,7 @@ extern "C" void SlgUnitStateMove_Phase1Pre(struct Obj80406E20V *arg0) {
     fn_801C92AC(ACT,&ACT->f3BC);
 
 #define DIRTY(p) (p)->fA4|=0x02000000; (p)->fB0|=0x40;
-    mode=fn_801C116C(ACT)->f0;
+    mode=SlgUnit_GetTeamData(ACT)->f0;
     if(mode==0){
         positive=ACT->fF4; yaw=IzAtan2Idx(direction.x,direction.z);
         a=ACT;a->fF0=yaw;a->fF4=positive;DIRTY(a)
@@ -440,15 +440,15 @@ extern "C" void SlgUnitStateMove_Phase1Pre(struct Obj80406E20V *arg0) {
         }else{pitch=IzFtoI(182.04445f*(local.z*cfg->f2E4));roll=0;}
         a=ACT;a->fEC=pitch;a->fF0=yaw;a->fF4=roll;a->fF8_1=self;DIRTY(a)
     }else if(mode==2){
-        axis2=fn_801C116C(ACT)->f80;
-        if(fn_801C116C(ACT)->f100){tNeg2=V4_NegateXYZ(&axis2);V4_CopyFloats(&axis2,&tNeg2);}
+        axis2=SlgUnit_GetTeamData(ACT)->f80;
+        if(SlgUnit_GetTeamData(ACT)->f100){tNeg2=V4_NegateXYZ(&axis2);V4_CopyFloats(&axis2,&tNeg2);}
         s32 axisYaw=IzAtan2Idx(axis2.x,axis2.z);
         IzMtx_Identity((s32)matrix2);IzMtx_CopyRotY((s32)matrix2,(s32)matrix2,axisYaw);IzMtx_Inverse(matrix2,matrix2);
         IzMtx_MultVecRot(&local2,matrix2,&direction);IzVec_Normalize((struct Quat*)&local2,(struct Quat*)&local2);
         pitch=IzFtoI(182.04445f*(local2.y*-ACT->f238->f2E4));
         a=ACT;a->fEC=pitch;a->fF0=axisYaw;a->fF4=0;DIRTY(a)
     }
-    if(fn_801C116C(ACT)->f0==0 && !(ACT->fB0&0x10000000)){
+    if(SlgUnit_GetTeamData(ACT)->f0==0 && !(ACT->fB0&0x10000000)){
         if(running){
             T_fn_80197B48_self_f4C *actor;
             if(!self->f60){
@@ -456,7 +456,7 @@ extern "C" void SlgUnitStateMove_Phase1Pre(struct Obj80406E20V *arg0) {
             }
             actor=ACT;
             self->f60=1;
-            if(actor->f1B4!=fn_801B2D10(actor,12)){
+            if(actor->f1B4!=SlgUnit_RemapResId(actor,12)){
                 SlgUnit_CheckMdlNumber((s32)actor,12,0,-1);
                 ACT->fB0|=0x08000000;fn_801C02F0(ACT,5);
                 item=SlgUnit_FindFirstAbk(ACT,12);
@@ -502,7 +502,7 @@ void SlgUnitStateMove_Phase3Pre(s32 arg0) { SlgUnitStateBase_Phase3Pre(arg0); if
 
 void fn_80198684(S80198684 *arg0, S801B3040 *arg1, void *arg2, s32 arg3) {
     s32 SlgUnits_FindById(void *, s32);
-    s32 fn_801B2D10(void *, s32);
+    s32 SlgUnit_RemapResId(void *, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, void *, s32, s32);
     void SlgUnitAbk_AttachToUnit(void *, s32, s32);
     M2C_UNK HyObject_GetNodeMatrix(void *, void *, s32);
@@ -511,12 +511,12 @@ void fn_80198684(S80198684 *arg0, S801B3040 *arg1, void *arg2, s32 arg3) {
     void *mtx2;
     f32 sp8[12];
     T_fn_80198684_entry *entry;
-    Obj803EC3F8 *table;
+    GnuMdlInfo *table;
     void *child;
     u32 index;
     s32 id;
     s32 type;
-    Obj80406E20 *temp;
+    SlgUnit *temp;
 
     mtx2 = arg2;
 
@@ -528,7 +528,7 @@ void fn_80198684(S80198684 *arg0, S801B3040 *arg1, void *arg2, s32 arg3) {
     if (temp->f21C == NULL) {
         arg1 = NULL;
     } else {
-        index = fn_801B2D10(temp, id);
+        index = SlgUnit_RemapResId(temp, id);
         table = temp->f21C;
         if (index >= table->f18->f8) {
             entry = NULL;
@@ -586,7 +586,7 @@ s32 fn_801BF10C(void *arg0);
 
 s32 fn_801C113C(void *);
 
-s32 fn_801C8C84(void *arg0, s32 arg1);
+s32 SlgThinkCtrl_GetNextPathPos(void *arg0, s32 arg1);
 
 void fn_801C92AC(void *actor,void *movement);
 

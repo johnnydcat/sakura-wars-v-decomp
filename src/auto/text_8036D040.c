@@ -1,7 +1,7 @@
 /* Functions from 0x8036D040 to 0x8036D664, a part of text_80369938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8036D154: first parameter of fn_8036D154 */
+/* S8036D154: first parameter of HyDrawParticlesCallback */
 #define S8036D154_MEMBERS \
     u8 p0[0x8]; \
     void * *f8; \
@@ -48,11 +48,11 @@ void HyEnv_CommitAttr(void *);
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_80570A64;
-extern s32 lbl_80570A68;
+extern s32 gIzAdxOpenCount;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
-void fn_8039289C(s32, s32, s32);
+void HyPrimList_Init(s32, s32, s32);
 
 ;
 ;
@@ -78,23 +78,23 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-void fn_8036D040(s32 arg0) {
-    s32 fn_8036D058(s32, s32, s32);
+void HyDrawParticles(s32 arg0) {
+    s32 HyDrawParticlesImpl(s32, s32, s32);
 
     if (arg0 == 0) {
         return;
     }
-    fn_8036D058(arg0, 1, 5);
+    HyDrawParticlesImpl(arg0, 1, 5);
 }
 
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
+s32 HyDrawParticlesImpl(s32 arg0, s32 arg1, s32 arg2) {
 void *HyEnv_AddEntry(s32,s32,s32);
 s32 HyFrameAlloc(s32);
 void fn_803914A0(s32,s32);
-void fn_80392908(s32);
-s32 fn_8036D154(S8036D154 *,s32);
+void HyPrimList_End(s32);
+s32 HyDrawParticlesCallback(S8036D154 *,s32);
 extern S80362BB0 *gHyCurrentEnv;
 S80362BB0 *mgr =gHyCurrentEnv;
 S8039289C *handle;
@@ -102,25 +102,25 @@ T_fn_8036D058_obj *obj;
 s32 mode;
 if(arg0==0)return 0;
 handle=(S8039289C *)HyFrameAlloc(0x54);if(!handle)return 0;
-fn_8039289C((long)handle,0x13,(mode=0,arg1&&(mode=2),mode));
+HyPrimList_Init((long)handle,0x13,(mode=0,arg1&&(mode=2),mode));
 fn_803914A0((long)handle,arg0);
-fn_80392908((long)handle);
+HyPrimList_End((long)handle);
 mgr->f124=1;
 handle->f48=((s32)mgr->f120);
 handle->f50=0;
 handle->f4C=mgr->f20;
 obj=HyEnv_AddEntry((long)mgr,7,2);if((s32)obj==0)return 0;
-obj->f8->f4=fn_8036D154;
+obj->f8->f4=HyDrawParticlesCallback;
 obj->f8->f0=(long)handle;
 return 1;}
 #pragma pop
-s32 fn_8036D154(S8036D154 *arg0, s32 arg1);
+s32 HyDrawParticlesCallback(S8036D154 *arg0, s32 arg1);
 
-s32 fn_8036D154(S8036D154 *arg0, s32 arg1) {
+s32 HyDrawParticlesCallback(S8036D154 *arg0, s32 arg1) {
     M2C_UNK HyEnv_ApplyPrimAttr(s32, s32);
     M2C_UNK HyEnv_LoadModelMatrix(s32, s32, s32);
     M2C_UNK HyTexUnit_Load(s32, s32);
-    M2C_UNK fn_8039290C(void *, s32);
+    M2C_UNK HyPrimList_Draw(void *, s32);
     S8039290C *temp_r31;
 
     temp_r31 = *arg0->f8;
@@ -131,7 +131,7 @@ s32 fn_8036D154(S8036D154 *arg0, s32 arg1) {
     if (temp_r31->f4C != 0) {
         HyTexUnit_Load(temp_r31->f4C, 1);
     }
-    fn_8039290C(temp_r31, arg0->fC + 0x30);
+    HyPrimList_Draw(temp_r31, arg0->fC + 0x30);
     return 1;
 }
 
@@ -148,7 +148,7 @@ void HyDrawAxes_GetColors(u32 *arg0, const u32 *arg1) {
 }
 
 s32 HyDrawLine(S8036D230 *arg0, S8036D230 *arg1, s32 arg2) {
-    s32 fn_80362440(void *, s32, s32);
+    s32 HyDrawLines(void *, s32, s32);
     s32 HyFrameAlloc(s32);
     extern f32 lbl_80575708;
     f32 *buf;
@@ -171,7 +171,7 @@ s32 HyDrawLine(S8036D230 *arg0, S8036D230 *arg1, s32 arg2) {
     z = arg1->f8;
     buf[6] = z;
     buf[7] = w;
-    return fn_80362440(buf, 2, arg2);
+    return HyDrawLines(buf, 2, arg2);
 }
 
 s32 HyDrawArrow(s32 arg0, S8036D230 *arg1, s32 arg2) {
@@ -185,7 +185,7 @@ f32 IzCosIdx(s32);
 s32 HyEnv_PushMatrix(void *);
 void IzMtx_CopyTranslate(s32,s32,void *);
 void IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
-s32 fn_803623E8(void *,s32,s32);
+s32 HyDrawColorStrip(void *,s32,s32);
 void HyEnv_PopMatrix(void *);
 extern S80362BB0 *gHyCurrentEnv;
 extern const f32 lbl_8057570C;
@@ -236,7 +236,7 @@ p->f1C=buf->f1C;
 mat=HyEnv_PushMatrix(ctx);
 IzMtx_CopyTranslate(mat,mat,arg1);
 IzMtx_CopyRotZYX(mat,mat,angles[0],angles[1],angles[2]);
-result=fn_803623E8(buf,10,arg2);
+result=HyDrawColorStrip(buf,10,arg2);
 HyEnv_PopMatrix(ctx);
 if(result==0) return result;
 return 1;

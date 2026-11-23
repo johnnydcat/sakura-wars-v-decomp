@@ -1,7 +1,7 @@
 /* Functions from 0x80187714 to 0x80187CF0, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameState.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 #include "cls/SlgWorkRef.h"
 #include "cls/Obj803E70C4.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -53,37 +53,37 @@ typedef struct ReqB {
 
 void IzMemSet(void *, s32, s32);
 
-M2C_UNK fn_80175CB0(s32, u8 *, s32);
+M2C_UNK SlgCollision_RemoveObject(s32, u8 *, s32);
 
 
-M2C_UNK fn_80175CA0(s32, void *, s32, s32);
-M2C_UNK fn_80143794(void *, u8 *, s32, s32, s32);
+M2C_UNK SlgCollision_AddObject(s32, void *, s32, s32);
+M2C_UNK SlgGrid_UpdateCollisionObj(void *, u8 *, s32, s32, s32);
 
-void *fn_80187714(Obj80405118 *arg0, s32 arg1) {
+void *SlgMapCollision_ctor(SlgMapCollision *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_ctor(s32, s32);
-    M2C_UNK fn_800A8744(s32);
-    extern void *lbl_80405118[];
+    M2C_UNK GnuCcol_ctor(s32);
+    extern void *SlgMapCollision_vtbl[];
 
     SlgMsgNode_ctor((s32) arg0, arg1);
-    fn_800A8744((s32)arg0->f14);
-    arg0->f0 = ((u8 *)lbl_80405118);
-    arg0->f24 = &lbl_80405118[5];
+    GnuCcol_ctor((s32)arg0->f14);
+    arg0->f0 = ((u8 *)SlgMapCollision_vtbl);
+    arg0->f24 = &SlgMapCollision_vtbl[5];
     arg0->f3C = 0;
     return arg0;
 }
 
-void *fn_80187768(Obj80405118 *arg0, s32 arg1) {
+void *SlgMapCollision_dtor(SlgMapCollision *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
-    M2C_UNK fn_800A8784(void *, s32);
-    M2C_UNK fn_80187980(Obj80405118 *);
+    M2C_UNK GnuCcol_dtor(void *, s32);
+    M2C_UNK SlgMapCollision_Release(SlgMapCollision *);
     M2C_UNK SlgMsgNode_dtor(void *, s32);
-    extern void *lbl_80405118[];
+    extern void *SlgMapCollision_vtbl[];
 
     if (arg0 != NULL) {
-        arg0->f0 = ((u8 *)lbl_80405118);
-        arg0->f24 = &lbl_80405118[5];
-        fn_80187980(arg0);
-        fn_800A8784(arg0->f14, 0);
+        arg0->f0 = ((u8 *)SlgMapCollision_vtbl);
+        arg0->f24 = &SlgMapCollision_vtbl[5];
+        SlgMapCollision_Release(arg0);
+        GnuCcol_dtor(arg0->f14, 0);
         SlgMsgNode_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -98,11 +98,11 @@ typedef struct T_fn_801877E8_deref_offset {
     u8 pad0[0x78];
     s32 f78;
 } T_fn_801877E8_deref_offset;
-s32 fn_801877E8(Obj80405118 *arg0) {
-s32 fn_800A8804(void*);
-s32 fn_800A8A70(void*,u32);
-s32 fn_800A8AD0(void*,ReqB*,u32,void*);
-void fn_8006063C(void*,void*);
+s32 SlgMapCollision_Load(SlgMapCollision *arg0) {
+s32 GnuCcol_Setup(void*);
+s32 GnuCcol_GetShapeAttr(void*,u32);
+s32 GnuCcol_GetShapeWorld(void*,ReqB*,u32,void*);
+void CollCalcBounds(void*,void*);
 void *GnkNewArray(s32);
 void *GnkNew(s32);
 void SlgCollisionObj_ctor(void*,s32);
@@ -114,7 +114,7 @@ u32 offset;
 u32 i;
 s32 size;
 void *p, *entry; SlgCollisionObj *dest; T_lbl_8056FFBC_f50 *world;
-if(!fn_800A8804(arg0->f14)) return 0;
+if(!GnuCcol_Setup(arg0->f14)) return 0;
 count=arg0->f30;
 size=count*4;
 p=GnkNewArray(size);
@@ -126,16 +126,16 @@ p=GnkNew(0x88);
 if(p) p=((void *(*)(void*,s32))SlgCollisionObj_ctor)(p,2);
 *(void**)((u8*)arg0->f3C+offset)=p;
 if(!*(void**)((u8*)arg0->f3C+offset)) goto fail;
-((T_fn_801877E8_deref_offset *)(*(void**)((u8*)arg0->f3C+offset)))->f78=fn_800A8A70(arg0->f14,i);
+((T_fn_801877E8_deref_offset *)(*(void**)((u8*)arg0->f3C+offset)))->f78=GnuCcol_GetShapeAttr(arg0->f14,i);
 world=gSlgWork->f50;
 if(world) entry=(u8*)world->f20+gSlgFlag->f8*0x17C;
 else entry=0;
-if(fn_800A8AD0(arg0->f14,&value,i,entry ? (u8*)entry+0xD0 : 0)) {
+if(GnuCcol_GetShapeWorld(arg0->f14,&value,i,entry ? (u8*)entry+0xD0 : 0)) {
 dest=*(void**)((u8*)arg0->f3C+offset);
 *(ReqA*)dest=*(ReqA*)&value;
 dest->f20=value.i;
 dest->f40=1;
-fn_8006063C(dest->f4C,dest);
+CollCalcBounds(dest->f4C,dest);
 }
 }
 return 1;
@@ -144,9 +144,9 @@ fail:
 return 0;
 }
 #pragma global_optimizer reset
-M2C_UNK fn_80187980(Obj80405118 *arg0) {
+M2C_UNK SlgMapCollision_Release(SlgMapCollision *arg0) {
     M2C_UNK GnkDeleteArray(void *);
-    M2C_UNK fn_800A8954(void *);
+    M2C_UNK GnuCcol_Clear(void *);
     M2C_UNK SlgCollisionObj_ctor2(void *, s32);
     s32 zero;
     u32 i;
@@ -166,14 +166,14 @@ M2C_UNK fn_80187980(Obj80405118 *arg0) {
             arg0->f3C = NULL;
         }
     }
-    fn_800A8954(arg0->f14);
+    GnuCcol_Clear(arg0->f14);
 }
 
-VOID fn_80187A18(Obj80405118 *arg0, s32 arg1) {
+VOID SlgMapCollision_Attach(SlgMapCollision *arg0, s32 arg1) {
     extern T_lbl_8056FFBC *gSlgWork;
     extern T_lbl_8056FF68 *gSlgFlag;
     extern T_lbl_8056FF88 *gSlgMain;
-    s32 fn_801866F0(void *, s32);
+    s32 SlgMapSys_GetFieldGrid(void *, s32);
     u32 i;
     u32 j;
     u32 count;
@@ -184,16 +184,16 @@ VOID fn_80187A18(Obj80405118 *arg0, s32 arg1) {
     if ((arg0->f3C) != NULL) {
         count = arg0->f30;
         for (i = 0; i < count; i++) {
-            fn_80175CA0(gSlgWork->f60, ((u8**)arg0->f3C)[i], 1, arg1);
+            SlgCollision_AddObject(gSlgWork->f60, ((u8**)arg0->f3C)[i], 1, arg1);
         }
         obj = gSlgMain != NULL ? gSlgMain->f80 : NULL;
         if (obj != NULL) {
-            obj = (void *) fn_801866F0(obj, gSlgFlag->f8);
+            obj = (void *) SlgMapSys_GetFieldGrid(obj, gSlgFlag->f8);
             if (obj != NULL) {
                 count2 = arg0->f30;
                 for (j = 0; j < count2; j++) {
                     temp = arg0->f3C_a[j];
-                    fn_80143794(obj, (u8 *)temp, 1, 0, 0);
+                    SlgGrid_UpdateCollisionObj(obj, (u8 *)temp, 1, 0, 0);
                     temp->f70 = obj;
                 }
             }
@@ -201,12 +201,12 @@ VOID fn_80187A18(Obj80405118 *arg0, s32 arg1) {
     }
 }
 
-void fn_80187B08(Obj80405118 *arg0) {
+void SlgMapCollision_Detach(SlgMapCollision *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     extern T_lbl_8056FF68 *gSlgFlag;
     extern T_lbl_8056FF88 *gSlgMain;
     M2C_UNK SlgCollisionObj_RemoveFromAllCells(void *);
-    s32 fn_801866F0(void *, s32);
+    s32 SlgMapSys_GetFieldGrid(void *, s32);
     s32 zero;
     u32 i;
     u32 j;
@@ -218,10 +218,10 @@ void fn_80187B08(Obj80405118 *arg0) {
     if ((arg0->f3C) != NULL) {
         count = arg0->f30;
         for (i = 0; i < count; i++) {
-            fn_80175CB0(gSlgWork->f60, ((u8**)arg0->f3C)[i], 1);
+            SlgCollision_RemoveObject(gSlgWork->f60, ((u8**)arg0->f3C)[i], 1);
         }
         obj = gSlgMain != NULL ? gSlgMain->f80 : NULL;
-        if (obj != NULL && fn_801866F0(obj, gSlgFlag->f8) != 0) {
+        if (obj != NULL && SlgMapSys_GetFieldGrid(obj, gSlgFlag->f8) != 0) {
             count2 = arg0->f30;
             zero = 0;
             for (j = 0; j < count2; j++) {
@@ -234,9 +234,9 @@ void fn_80187B08(Obj80405118 *arg0) {
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_80187BE0(Obj80405118 *arg0) {
-s32 fn_800A8AD0(void*,ReqB*,u32,void*);
-void fn_8006063C(void*,void*);
+void SlgMapCollision_UpdateTransform(SlgMapCollision *arg0) {
+s32 GnuCcol_GetShapeWorld(void*,ReqB*,u32,void*);
+void CollCalcBounds(void*,void*);
 extern T_lbl_8056FFBC *gSlgWork;
 extern T_lbl_8056FF68 *gSlgFlag;
 ReqB value;
@@ -249,19 +249,19 @@ p=gSlgWork->f50;
 if(p) entry=(u8*)p->f20+gSlgFlag->f8*0x17C;
 else entry=0;
 
-if(fn_800A8AD0(arg0->f14,&value,i,entry ? (u8*)entry+0xD0 : 0)) {
+if(GnuCcol_GetShapeWorld(arg0->f14,&value,i,entry ? (u8*)entry+0xD0 : 0)) {
 dest=*(void**)((u8*)arg0->f3C+offset);
 *(ReqA*)dest=*(ReqA*)&value;
 dest->f20=value.i;
 dest->f40=1;
-fn_8006063C(dest->f4C,dest);
+CollCalcBounds(dest->f4C,dest);
 }
 }
 }
 
-void fn_80187CE8(s32 arg0, s32 arg1) {
-    void *fn_80187768(Obj80405118 *, s32);
-    fn_80187768((void *) (arg0 - 0x14), arg1);
+void SlgMapCollision_dtor_thunk(s32 arg0, s32 arg1) {
+    void *SlgMapCollision_dtor(SlgMapCollision *, s32);
+    SlgMapCollision_dtor((void *) (arg0 - 0x14), arg1);
 }
 
 M2C_UNK GnkDelete(void *);
@@ -276,7 +276,7 @@ M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
 
@@ -286,8 +286,8 @@ M2C_UNK GnkDeleteArray(void *);
 
 /* data (moved from auto_data/data_80405078.c) */
 
-extern void fn_800F0240();
-void *lbl_80405118[8] = {
-    0, 0, &fn_80187768, &fn_8019A3D0,
-    &fn_800F0240, 0, 0, &fn_80187CE8
+extern void SlgMsgNode_OnMessage();
+void *SlgMapCollision_vtbl[8] = {
+    0, 0, &SlgMapCollision_dtor, &SlgMsgNode_BroadcastMessage,
+    &SlgMsgNode_OnMessage, 0, 0, &SlgMapCollision_dtor_thunk
 };

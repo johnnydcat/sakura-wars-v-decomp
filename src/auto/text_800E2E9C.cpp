@@ -7,7 +7,7 @@ struct Pool_lbl_803BA9B8 {
     char s27[0x19];
 };
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -25,7 +25,7 @@ static inline s32 GetRes3C_E3108(LdViewerBase *o) { return (o->f4 & 0x20000000) 
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 M2C_UNK GnkDeleteArray(s32);
 void *GnkTask_New(s32);
@@ -58,11 +58,11 @@ struct VObj10 {
     virtual void v10();
     virtual void v11();
 };
-s32 fn_80092BDC(u64);
+s32 MrsPad_IsRepeat(u64);
 static inline s32 PadTrigger(u64 mask) {
-    return fn_80092BDC(mask);
+    return MrsPad_IsRepeat(mask);
 }
-s32 fn_80092B6C(s32, s32);
+s32 MrsPad_IsTrigger(s32, s32);
 
 M2C_UNK MrsUnit_dtor(void *, s32);
 
@@ -88,7 +88,7 @@ void * GnuEffectFile_ctor2(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void * GnuEffectParts_Create(void *arg0, s32 arg1, s32 arg2);
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 void * GnuTexture_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
@@ -133,10 +133,10 @@ return arg0;
 
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_common_subs off
-typedef struct T800E2F84_e {
+typedef struct T_LdBromideMain_dtor_e {
     u8 p0[0xAC];
     Obj803DFE00V *fAC;
-} T800E2F84_e;
+} T_LdBromideMain_dtor_e;
 void *LdBromideMain_dtor(LdBromideMain *arg0, s32 arg1) {
  
     Obj803DFE00V *p;
@@ -157,10 +157,10 @@ void *LdBromideMain_dtor(LdBromideMain *arg0, s32 arg1) {
             arg0->f94 = 0;
         }
         for (i = 0, offset = 0; i < 3; i++, offset += 4) {
-            q = ((T800E2F84_e *)((u8 *)arg0 + offset))->fAC;
+            q = ((T_LdBromideMain_dtor_e *)((u8 *)arg0 + offset))->fAC;
             if (q) {
                 q->m800074F8();
-                ((T800E2F84_e *)((u8 *)arg0 + offset))->fAC = 0;
+                ((T_LdBromideMain_dtor_e *)((u8 *)arg0 + offset))->fAC = 0;
             }
         }
         if (arg0->fA4) {
@@ -207,9 +207,9 @@ typedef struct Obj803F7158_f98 {
     u8 pF4[0x2C];
     VMotion *f120;
 } Obj803F7158_f98;
-void fn_800E3108(LdBromideMain *arg0) {
-    M2C_UNK fn_8001FFA0(s32, s32, u32, s32, s32, s32);
-    s32 fn_800E3554(LdBromideMain *, s32);
+void LdBromideMain_SetTextures(LdBromideMain *arg0) {
+    M2C_UNK AbkData_SetResource(s32, s32, u32, s32, s32, s32);
+    s32 LdBromideMain_IsTextureReady(LdBromideMain *, s32);
     s32 fn_800E35D8(LdBromideMain *);
     LdBromideMain *q;
     s32 i;
@@ -222,16 +222,16 @@ void fn_800E3108(LdBromideMain *arg0) {
         if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(1);
         if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(2);
         if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(3);
-        if (fn_800E3554(arg0, 0) != 0) {
+        if (LdBromideMain_IsTextureReady(arg0, 0) != 0) {
             o = arg0->fAC_a[0];
-            fn_8001FFA0(res, (o->f4 & 0x20000000) ? o->f3C : 0, 0x48544558, 0, 0, 0);
+            AbkData_SetResource(res, (o->f4 & 0x20000000) ? o->f3C : 0, 0x48544558, 0, 0, 0);
             if (arg0->f98->f120 != NULL) arg0->f98->f120->v03(1, 1);
         }
-        if (fn_800E3554(arg0, 1) != 0) {
+        if (LdBromideMain_IsTextureReady(arg0, 1) != 0) {
             o = arg0->fAC_a[1];
-            fn_8001FFA0(res, (o->f4 & 0x20000000) ? o->f3C : 0, 0x48544558, 1, 0, 0);
+            AbkData_SetResource(res, (o->f4 & 0x20000000) ? o->f3C : 0, 0x48544558, 1, 0, 0);
             o = arg0->fAC_a[1];
-            fn_8001FFA0(res, (o->f4 & 0x20000000) ? o->f3C : 0, 0x48544558, 2, 0, 0);
+            AbkData_SetResource(res, (o->f4 & 0x20000000) ? o->f3C : 0, 0x48544558, 2, 0, 0);
             if (arg0->f98->f120 != NULL) arg0->f98->f120->v03(2, 1);
             if (arg0->f98->f120 != NULL) arg0->f98->f120->v03(3, 1);
         }
@@ -239,7 +239,7 @@ void fn_800E3108(LdBromideMain *arg0) {
         q = arg0;
         for (i = 0; i < 3; i++, q = (LdBromideMain *)&q->f4) {
             if (q->fAC != NULL && (q->fAC_a[0]->f4 & 0x20000000)) {
-                fn_8001FFA0(res, GetRes3C_E3108(q->fAC_a[0]), 0x48544558, i, 0, 0);
+                AbkData_SetResource(res, GetRes3C_E3108(q->fAC_a[0]), 0x48544558, i, 0, 0);
                 if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(i + 1);
                 if (arg0->f98->f120 != NULL) arg0->f98->f120->v03(i + 1, 1);
             } else {
@@ -308,9 +308,9 @@ s32 LdBromideMain_LoadBromide(LdBromideMain *arg0, s32 arg1) {
     return ((*slot)->f4 >> 0x1D) & 1;
 }
 
-s32 fn_800E3554(LdBromideMain *arg0, s32 arg1);
+s32 LdBromideMain_IsTextureReady(LdBromideMain *arg0, s32 arg1);
 
-s32 fn_800E3554(LdBromideMain *arg0, s32 arg1) {
+s32 LdBromideMain_IsTextureReady(LdBromideMain *arg0, s32 arg1) {
     s32 fn_800E35D8(LdBromideMain *);
     LdViewerBase *temp_r3;
 
@@ -382,14 +382,14 @@ void LdBromideMain_StateLoad(LdBromideMain *arg0) {
 
 void LdBromideMain_StateMain(LdBromideMain *arg0) {
     void *GnuEffectParts_Create(void *, s32, s32);
-    s32 fn_800E3554(LdBromideMain *, s32);
+    s32 LdBromideMain_IsTextureReady(LdBromideMain *, s32);
     s32 fn_800E35D8(LdBromideMain *);
-    void fn_800E3108(LdBromideMain *);
+    void LdBromideMain_SetTextures(LdBromideMain *);
     s32 GnuWipeManager_Get(void);
     s32 GnuWipeManager_StartOut(void *);
     s32 GnuWipeManager_IsBusy(void *);
     void GnuWipeManager_SetVisible(void *, s32);
-    s32 fn_80092B6C(s32, s32);
+    s32 MrsPad_IsTrigger(s32, s32);
     void MrsUnit_SetResult(void *, s32 *);
             
     GnuEffectParts *p;
@@ -414,10 +414,10 @@ void LdBromideMain_StateMain(LdBromideMain *arg0) {
         arg0->f58++;
         break;
     case 1:
-        if (fn_800E3554(arg0, 0) == 0) {
+        if (LdBromideMain_IsTextureReady(arg0, 0) == 0) {
             break;
         }
-        fn_800E3108(arg0);
+        LdBromideMain_SetTextures(arg0);
         arg0->f58++;
     case 2:
         GnuWipeManager_StartOut((void *)GnuWipeManager_Get());
@@ -440,7 +440,7 @@ void LdBromideMain_StateMain(LdBromideMain *arg0) {
                 goto state20;
             }
         }
-        if (fn_80092B6C(0, 0x200020) == 0) {
+        if (MrsPad_IsTrigger(0, 0x200020) == 0) {
             break;
         }
         SysRequestAdvSE(2, 0, 0);
@@ -448,10 +448,10 @@ void LdBromideMain_StateMain(LdBromideMain *arg0) {
     case 15:
     state15:
         arg0->f58 = 15;
-        if (fn_800E3554(arg0, 1) == 0) {
+        if (LdBromideMain_IsTextureReady(arg0, 1) == 0) {
             break;
         }
-        fn_800E3108(arg0);
+        LdBromideMain_SetTextures(arg0);
         if (arg0->f98->f120 != NULL) arg0->f98->f120->v03(0xC, 1);
         if (arg0->f98->f120 != NULL) fn_8001B480((s32)arg0->f98->f120, 0xC, 0, 0);
         if (arg0->f98->f120 != NULL) fn_8001B480((s32)arg0->f98->f120, 0, 0, 1);
@@ -459,7 +459,7 @@ void LdBromideMain_StateMain(LdBromideMain *arg0) {
         arg0->f58++;
         break;
     case 16:
-        dt = (f32)(u32)lbl_8043B210.f0 * lbl_8043B210.f44;
+        dt = (f32)(u32)gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
         arg0->fA0 -= dt;
         if (arg0->fA0 > 0.0f) {
             break;
@@ -488,10 +488,10 @@ void LdBromideMain_StateMain(LdBromideMain *arg0) {
     case 20:
     state20:
         arg0->f58 = 20;
-        if (fn_800E3554(arg0, 2) == 0) {
+        if (LdBromideMain_IsTextureReady(arg0, 2) == 0) {
             break;
         }
-        fn_800E3108(arg0);
+        LdBromideMain_SetTextures(arg0);
         if (arg0->f98->f120 != NULL) arg0->f98->f120->v03(0xB, 1);
         if (arg0->f98->f120 != NULL) fn_8001B480((s32)arg0->f98->f120, 0xB, 0, 0);
         if (arg0->f98->f120 != NULL) fn_8001B480((s32)arg0->f98->f120, 0, 0, 2);
@@ -499,7 +499,7 @@ void LdBromideMain_StateMain(LdBromideMain *arg0) {
         arg0->f58++;
         break;
     case 21:
-        dt = (f32)(u32)lbl_8043B210.f0 * lbl_8043B210.f44;
+        dt = (f32)(u32)gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
         arg0->fA0 -= dt;
         if (arg0->fA0 > 0.0f) {
             break;
@@ -534,7 +534,7 @@ void LdBromideMain_StateMain(LdBromideMain *arg0) {
         arg0->f58++;
         break;
     case 51:
-        dt = (f32)(u32)lbl_8043B210.f0 * lbl_8043B210.f44;
+        dt = (f32)(u32)gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
         arg0->fA0 -= dt;
         if (arg0->fA0 > 0.0f) {
             break;

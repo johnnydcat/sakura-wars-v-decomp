@@ -1,12 +1,12 @@
 /* Functions from 0x800C1374 to 0x800C3114, a part of text_800C1374.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 typedef struct StrPool_803B97A8 { char s0[5]; char s5[5]; char sA[12]; char s16[7]; char s1D[14]; char s2B[7]; char s32[14]; char s40[31]; char s5F[44]; char s8B[31]; char sAA[32]; char sCA[38]; } StrPool_803B97A8;
-#include "cls/Obj803DF4E0.h"
-#include "cls/Obj803ECA28.h"
-#include "cls/Obj803ECA74.h"
-#include "cls/Obj803ECA80.h"
-#include "cls/Obj803ECAB0.h"
-#include "cls/Obj80406E20.h"
+#include "cls/IzBase.h"
+#include "cls/AbsPlayer.h"
+#include "cls/AbsAsd.h"
+#include "cls/AbsHeap.h"
+#include "cls/AbsFile.h"
+#include "cls/SlgUnit.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -22,7 +22,7 @@ typedef struct S800C1CA4_f14 {
     s32 f14; \
     s32 f18;
 typedef struct Obj803DF4E0_f18_f14 { Obj803DF4E0_f18_f14_MEMBERS } Obj803DF4E0_f18_f14;
-/* Obj803DF4E0_f18: object pointed to by Obj803DF4E0.f18 (pointee struct, s52) */
+/* Obj803DF4E0_f18: object pointed to by IzBase.f18 (pointee struct, s52) */
 #define Obj803DF4E0_f18_MEMBERS \
     u32 f0; \
     void *f4; \
@@ -30,7 +30,7 @@ typedef struct Obj803DF4E0_f18_f14 { Obj803DF4E0_f18_f14_MEMBERS } Obj803DF4E0_f
     u8 pC[0x8]; \
     struct Obj803DF4E0_f18_f14 *f14;
 typedef struct Obj803DF4E0_f18 { Obj803DF4E0_f18_MEMBERS } Obj803DF4E0_f18;
-/* Obj803DF4E0_f1C: object pointed to by Obj803DF4E0.f1C (pointee struct, s52) */
+/* Obj803DF4E0_f1C: object pointed to by IzBase.f1C (pointee struct, s52) */
 #define Obj803DF4E0_f1C_MEMBERS \
     s32 f0; \
     s32 f4;
@@ -45,7 +45,7 @@ typedef struct S800C1C5C { S800C1C5C_MEMBERS } S800C1C5C;
 /* S800C1CA4: first parameter of AbsMakeAbrName, AbsReleaseResource; merged with 1 other struct of this unit with a compatible layout (s52) */
 #define S800C1CA4_MEMBERS \
     u8 p0[0x14]; \
-    Obj803ECAB0 *f14; \
+    AbsFile *f14; \
     u8 p18[0x14]; \
     s32 *f2C;
 typedef struct S800C1CA4 { S800C1CA4_MEMBERS } S800C1CA4;
@@ -63,14 +63,14 @@ typedef struct S800C1D2C { S800C1D2C_MEMBERS } S800C1D2C;
     u8 *f10; \
     s32 f14;
 typedef struct AbsAscm { Obj803ECA38_MEMBERS } AbsAscm;
-/* AbsAscn: vtable AbsAscn_vtbl (auto/text_800C1374.c); ctor/dtor AbsAscn_ctor, AbsAscn_dtor; alloc size 0x1C; base Obj803DF4E0 */
+/* AbsAscn: vtable AbsAscn_vtbl (auto/text_800C1374.c); ctor/dtor AbsAscn_ctor, AbsAscn_dtor; alloc size 0x1C; base IzBase */
 typedef struct AbsAscn {
     s32 f0;
     u32 f4;
     s32 f8;
     s32 fC;
     void *f10;
-    struct Obj803ECAB0 *f14;
+    struct AbsFile *f14;
     struct AbsAscm **f18;
     struct AbsAscm **f1C;
     s32 f20;
@@ -98,7 +98,7 @@ typedef struct AbsAscn {
     s32 f78;
     s32 f7C;
 } AbsAscn;
-/* AbsAsad: vtable AbsAsad_vtbl (auto/text_800C1374.c); ctor/dtor AbsAsad_ctor, AbsAsad_dtor; alloc size 0x30; base Obj803DF4E0 */
+/* AbsAsad: vtable AbsAsad_vtbl (auto/text_800C1374.c); ctor/dtor AbsAsad_ctor, AbsAsad_dtor; alloc size 0x30; base IzBase */
 typedef struct AbsAsad {
     s32 f0;
     u32 f4;
@@ -135,18 +135,18 @@ typedef struct AbsAsad {
 } AbsAsad;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj804050C8_e Obj804050C8_e;
-typedef struct T_fn_800C1374_arg1 T_fn_800C1374_arg1;
+typedef struct T_AbsPlayer_ctor_arg1 T_AbsPlayer_ctor_arg1;
 typedef struct T_fn_800C19F8_temp T_fn_800C19F8_temp;
 typedef struct T_fn_800C19F8_temp_f14 T_fn_800C19F8_temp_f14;
 #define Obj804050C8_e_MEMBERS \
     u8 p0[0x14]; \
     struct S800C1D2C *f14;
 struct Obj804050C8_e { Obj804050C8_e_MEMBERS };
-#define T_fn_800C1374_arg1_MEMBERS \
+#define T_AbsPlayer_ctor_arg1_MEMBERS \
     u8 p0[0x14]; \
     struct Obj803ECA28_f18_f14 *f14; \
     s32 *f18;
-struct T_fn_800C1374_arg1 { T_fn_800C1374_arg1_MEMBERS };
+struct T_AbsPlayer_ctor_arg1 { T_AbsPlayer_ctor_arg1_MEMBERS };
 #define T_fn_800C19F8_temp_MEMBERS \
     u8 p0[0x14]; \
     struct T_fn_800C19F8_temp_f14 *f14;
@@ -156,8 +156,8 @@ struct T_fn_800C19F8_temp { T_fn_800C19F8_temp_MEMBERS };
     s32 f10;
 struct T_fn_800C19F8_temp_f14 { T_fn_800C19F8_temp_f14_MEMBERS };
 extern const StrPool_803B97A8 lbl_803B97A8;
-extern u32 lbl_803ECA28[4];
-#define lbl_803ECA28 ((u8 *)lbl_803ECA28)
+extern u32 AbsPlayer_vtbl[4];
+#define AbsPlayer_vtbl ((u8 *)AbsPlayer_vtbl)
 extern u32 AbsAscm_vtbl[3];
 #define AbsAscm_vtbl ((u8 *)AbsAscm_vtbl)
 extern u32 AbsAscn_vtbl[3];
@@ -170,8 +170,8 @@ extern u32 AbsAsad_vtbl[3];
 #define AbsAsad_vtbl ((u8 *)AbsAsad_vtbl)
 extern u32 AbsAsd_vtbl[3];
 #define AbsAsd_vtbl ((u8 *)AbsAsd_vtbl)
-extern u32 lbl_803ECA80[4];
-#define lbl_803ECA80 ((u8 *)lbl_803ECA80)
+extern u32 AbsHeap_vtbl[4];
+#define AbsHeap_vtbl ((u8 *)AbsHeap_vtbl)
 
 M2C_UNK sprintf(s32, void *, ...);
 
@@ -198,7 +198,7 @@ struct DelObj4 {
     virtual ~DelObj4();
 };
 
-void fn_800C3308(s32, s32);
+void AbsHeap_Free(s32, s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -214,8 +214,8 @@ extern u8 lbl_803B9758[];
 
 extern u8 lbl_803B9758[];
 
-void *fn_800C1374(Obj803ECA28 *arg0,T_fn_800C1374_arg1 *arg1,Obj803ECA28_f18 *arg2, s32 arg3) {
-    s32 fn_800C15BC(Obj803ECA28 *);
+void *AbsPlayer_ctor(AbsPlayer *arg0,T_AbsPlayer_ctor_arg1 *arg1,Obj803ECA28_f18 *arg2, s32 arg3) {
+    s32 AbsPlayer_Start(AbsPlayer *);
     
     s32 var_r9;
     u32 temp_r7;
@@ -224,7 +224,7 @@ void *fn_800C1374(Obj803ECA28 *arg0,T_fn_800C1374_arg1 *arg1,Obj803ECA28_f18 *ar
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = lbl_803ECA28;
+    arg0->f10 = AbsPlayer_vtbl;
     arg0->f0 = 0x54534241;
     arg0->f18 = arg2;
     temp_r7 = arg2->f14->f10;
@@ -233,21 +233,21 @@ void *fn_800C1374(Obj803ECA28 *arg0,T_fn_800C1374_arg1 *arg1,Obj803ECA28_f18 *ar
     } else {
         var_r9 = arg1->f18[temp_r7];
     }
-    arg0->f14 = (Obj803ECAB0 *)var_r9;
+    arg0->f14 = (AbsFile *)var_r9;
     arg0->f20 = arg3;
     arg0->f1C = 0;
-    fn_800C15BC(arg0);
+    AbsPlayer_Start(arg0);
     return arg0;
 }
 
-void *fn_800C140C(Obj803ECA28 *arg0, s32 arg1) {
+void *AbsPlayer_dtor(AbsPlayer *arg0, s32 arg1) {
     
     extern u8 IzBase_vtbl[];
     VRelease *child;
 
     if (arg0 != NULL) {
         child = (VRelease *)arg0->f1C;
-        arg0->f10 = lbl_803ECA28;
+        arg0->f10 = AbsPlayer_vtbl;
         if (child != NULL) {
             if (child != NULL) {
                 child->release(1);
@@ -264,34 +264,34 @@ void *fn_800C140C(Obj803ECA28 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800C14B0(Obj803ECA28 *arg0, f32 farg0) {
+void AbsPlayer_Calc(AbsPlayer *arg0, f32 farg0) {
     M2C_UNK AbkPlayer_Calc(s32, f32);
-    s32 fn_800C15BC(Obj803ECA28 *);
-    if (((s32)arg0->f4 & 0x20000000) || (fn_800C15BC(arg0) != 0)) {
+    s32 AbsPlayer_Start(AbsPlayer *);
+    if (((s32)arg0->f4 & 0x20000000) || (AbsPlayer_Start(arg0) != 0)) {
         AbkPlayer_Calc(arg0->f1C, farg0);
     }
 }
 
-void fn_800C1508(Obj803ECA28 *arg0) {
+void AbsPlayer_Draw(AbsPlayer *arg0) {
 M2C_UNK AbkPlayer_Draw(s32);
 u32 flags=arg0->f4;
 if ((flags&0x40000000) || !(flags&0x20000000)) return;
 AbkPlayer_Draw(arg0->f1C);
 }
 
-void fn_800C152C(Obj803ECA28 *arg0) {
-    s32 fn_800C15BC(Obj803ECA28 *);
-    M2C_UNK fn_8001AAF0(s32);
-    s32 fn_8001B544(s32);
+void AbsPlayer_Update(AbsPlayer *arg0) {
+    s32 AbsPlayer_Start(AbsPlayer *);
+    M2C_UNK AbkPlayer_Update(s32);
+    s32 AbkPlayer_IsFinished(s32);
     u32 flags;
     flags = arg0->f4;
     if ((flags & 0x40000000) || !(flags & 0x20000000)) return;
     {
-        fn_8001AAF0(arg0->f1C);
+        AbkPlayer_Update(arg0->f1C);
         arg0->f4 &= ~0x08000000;
-        if (fn_8001B544(arg0->f1C) != 0) {
+        if (AbkPlayer_IsFinished(arg0->f1C) != 0) {
             if ((arg0->f18->f14)->f18 & 1) {
-                fn_800C15BC(arg0);
+                AbsPlayer_Start(arg0);
             } else {
                 arg0->f4 |= 0x08000000;
             }
@@ -299,17 +299,17 @@ void fn_800C152C(Obj803ECA28 *arg0) {
     }
 }
 
-s32 fn_800C15BC(Obj803ECA28 *arg0) {
+s32 AbsPlayer_Start(AbsPlayer *arg0) {
 void *AbkPlayer_ctor(f32);
 M2C_UNK AbkPlayer_Start(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
 M2C_UNK AbkPlayer_SetCallback(void *,s32);
 void *AbkNew(M2C_UNK);
-s32 fn_800C275C(Obj803ECAB0 *,s32);
+s32 AbsAsad_IsResourceAttached(AbsFile *,s32);
 
 void *p;
 
 arg0->f4&=~0x20000000;
-if(fn_800C275C(arg0->f14,(arg0->f18->f14)->f14)==0) return 0;
+if(AbsAsad_IsResourceAttached(arg0->f14,(arg0->f18->f14)->f14)==0) return 0;
 {
 DelObj4 *owned=(DelObj4 *)arg0->f1C;
 if(owned) delete owned;
@@ -324,16 +324,16 @@ arg0->f4|=0x20000000;
 return 1;
 }
 
-void *AbsAsad_ctor(AbsAsad *, Obj803DF4E0 *);
-void *AbsAssc_ctor(AbsAscn *, Obj803ECAB0 *);
-s32 fn_800C4AEC(void *);
+void *AbsAsad_ctor(AbsAsad *, IzBase *);
+void *AbsAssc_ctor(AbsAscn *, AbsFile *);
+s32 AbsAsd_Relocate(void *);
 
-void *AbsAsd_ctor(Obj803ECA74 *arg0, s32 arg1) {
+void *AbsAsd_ctor(AbsAsd *arg0, s32 arg1) {
 s32 GnkNewArray(s32);
 void *GnkNew(s32);
 M2C_UNK IzMemSet(s32,u8,s32);
 
-Obj803ECAB0 *src =(Obj803ECAB0 *)arg1;
+AbsFile *src =(AbsFile *)arg1;
 AbsAsad *obj;
 AbsAscn *sub;
 arg0->f4=0;
@@ -345,7 +345,7 @@ arg0->f14=0;
 arg0->f18=0;
 arg0->f1C = 0;
 arg0->f20 = 0;
-if(fn_800C4AEC((void*)src)==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
+if(AbsAsd_Relocate((void*)src)==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 arg0->f14 = src;
 if((u32)src->f10!=0) {
 u32 i;
@@ -354,7 +354,7 @@ if(arg0->f18==0) goto fail; /* goto ladder: a switch compiles to a different com
 IzMemSet((s32)arg0->f18,0,(u32)arg0->f14->f10*4);
 for(i=0;src=arg0->f14,i<(u32)src->f10;i++){
 obj=(AbsAsad *)(GnkNew(0x30));
-if(obj!=0) obj=(AbsAsad *)(AbsAsad_ctor(obj,(Obj803DF4E0 *)arg0->f14->f14_r[i]));
+if(obj!=0) obj=(AbsAsad *)(AbsAsad_ctor(obj,(IzBase *)arg0->f14->f14_r[i]));
 arg0->f18[i]=obj;
 if(arg0->f18[i]==0) goto fail;
 }
@@ -365,7 +365,7 @@ if(arg0->f1C==0) goto fail; /* goto ladder: a switch compiles to a different com
 IzMemSet((s32)arg0->f1C,0,(u32)arg0->f14->f18*4);
 for(arg1=0;(u32)arg1<(u32)arg0->f14->f18;arg1++){
 sub=(AbsAscn *)(GnkNew(0x24));
-if(sub!=0) sub=(AbsAscn *)(AbsAssc_ctor(sub,(Obj803ECAB0 *)arg0->f14->f1C_r[arg1]));
+if(sub!=0) sub=(AbsAscn *)(AbsAssc_ctor(sub,(AbsFile *)arg0->f14->f1C_r[arg1]));
 arg0->f1C[arg1]=sub;
 if(arg0->f1C[arg1]==0) goto fail;
 }
@@ -379,7 +379,7 @@ arg0->f4|=0x40000000;
 return arg0;
 }
 
-void *AbsAsd_dtor(Obj803ECA74 *arg0,s32 arg1) {
+void *AbsAsd_dtor(AbsAsd *arg0,s32 arg1) {
 
 extern u8 IzBase_vtbl[];
 VSlot10Arg *child;
@@ -408,7 +408,7 @@ if(arg1>0) GnkDelete(arg0);
 return arg0;
 }
 
-void *fn_800C19F8(Obj803ECA28 *arg0, s32 arg1) {
+void *fn_800C19F8(AbsPlayer *arg0, s32 arg1) {
     u32 i;
     T_fn_800C19F8_temp *temp;
 
@@ -421,7 +421,7 @@ void *fn_800C19F8(Obj803ECA28 *arg0, s32 arg1) {
     return NULL;
 }
 
-void *AbsAsad_ctor(AbsAsad *arg0,Obj803DF4E0 *arg1) {
+void *AbsAsad_ctor(AbsAsad *arg0,IzBase *arg1) {
 s32 GnkNewArray(s32);
 M2C_UNK IzMemSet(s32,u8,s32); 
 s32 p;
@@ -534,10 +534,10 @@ void AbsMakeAbrNameT(S800C1CA4 *arg0, s32 arg1, s32 arg2) {
     sprintf(arg1, (void *) (lbl_803B97A8.s32), (u8 *)&temp_r7->f10, temp_r7->f34[arg2] - 1);
 }
 
-s32 AbsAttachResourceO(Obj803ECA28 *arg0,u32 arg1){
+s32 AbsAttachResourceO(AbsPlayer *arg0,u32 arg1){
 s32 AbkLoadResource(s32*,u32*,s32);
-s32 fn_80020690(s32*,s32,s32);
-void AbsDetachResourceO(Obj803ECA28 *,s32);
+s32 AbkData_IsResourceReady(s32*,s32,s32);
+void AbsDetachResourceO(AbsPlayer *,s32);
 M2C_UNK IzInfo(const char*,...);
 M2C_UNK IzWarning(const char*,...);
 
@@ -556,7 +556,7 @@ s32 v;
 IzInfo((const char*)lbl_803B97A8.s40,buf);
 if(arg1>=(u32)arg0->f14->f30) v=0;
 else v=arg0->f2C[idx];
-if(fn_80020690((long *)(arg0->f18), v, (long)0)==0)result=0;
+if(AbkData_IsResourceReady((long *)(arg0->f18), v, (long)0)==0)result=0;
 return result;
 }
 IzWarning((const char*)lbl_803B97A8.s5F,buf);
@@ -564,10 +564,10 @@ AbsDetachResourceO(arg0,arg1);
 return 0;
 }
 
-s32 AbsAttachResourceT(Obj803ECA28 *arg0,u32 arg1){
+s32 AbsAttachResourceT(AbsPlayer *arg0,u32 arg1){
 s32 AbkLoadResource(s32*,u32*,s32);
-s32 fn_80020690(s32*,s32,s32);
-void AbsDetachResourceO(Obj803ECA28 *,s32);
+s32 AbkData_IsResourceReady(s32*,s32,s32);
+void AbsDetachResourceO(AbsPlayer *,s32);
 M2C_UNK IzInfo(const char*,...);
 M2C_UNK IzWarning(const char*,...);
 
@@ -586,7 +586,7 @@ s32 v;
 IzInfo((const char*)lbl_803B97A8.s40,buf);
 if(arg1>=(u32)arg0->f14->f30) v=0;
 else v=arg0->f2C[idx];
-if(fn_80020690((long *)(arg0->f18), v, (long)0)==0)result=0;
+if(AbkData_IsResourceReady((long *)(arg0->f18), v, (long)0)==0)result=0;
 return result;
 }
 IzWarning((const char*)lbl_803B97A8.s5F,buf);
@@ -594,10 +594,10 @@ AbsDetachResourceO(arg0,arg1);
 return 0;
 }
 
-s32 AbsAttachResource(Obj803ECA28 *arg0,s32 arg1){
+s32 AbsAttachResource(AbsPlayer *arg0,s32 arg1){
 s32 AbkLoadResource(s32*,u32*,s32);
-s32 fn_80020690(s32*,s32,s32);
-void AbsDetachResource(Obj803ECA28 *,s32);
+s32 AbkData_IsResourceReady(s32*,s32,s32);
+void AbsDetachResource(AbsPlayer *,s32);
 M2C_UNK IzInfo(const char*,...);
 M2C_UNK IzWarning(const char*,...);
 
@@ -610,7 +610,7 @@ result=1;
 AbsMakeAbrName((S800C1CA4 *)arg0, (s32)buf, arg1);
 if(!(arg0->f18->f0&0x40000000)){
 IzInfo((const char*)lbl_803B97A8.s40,buf);
-if(fn_80020690((long *)(arg0->f18), arg0->f2C[idx], (long)0)==0)result=0;
+if(AbkData_IsResourceReady((long *)(arg0->f18), arg0->f2C[idx], (long)0)==0)result=0;
 return result;
 }
 IzWarning((const char*)lbl_803B97A8.s5F,buf);
@@ -618,9 +618,9 @@ AbsDetachResource(arg0,arg1);
 return 0;
 }
 
-s32 fn_800C218C(Obj803ECA28 *arg0, s32 arg1) {
-    s32 fn_80020690(s32 *, s32, s32);
-    void AbsDetachResource(Obj803ECA28 *,s32);
+s32 AbsCheckResource(AbsPlayer *arg0, s32 arg1) {
+    s32 AbkData_IsResourceReady(s32 *, s32, s32);
+    void AbsDetachResource(AbsPlayer *,s32);
     s32 var_r31;
     s32 *temp_r5;
 
@@ -630,7 +630,7 @@ s32 fn_800C218C(Obj803ECA28 *arg0, s32 arg1) {
         return 1;
     }
     if (!(*temp_r5 & 0x40000000)) {
-        if (fn_80020690(temp_r5, arg0->f2C[arg1 * 2], 0) == 0) {
+        if (AbkData_IsResourceReady(temp_r5, arg0->f2C[arg1 * 2], 0) == 0) {
             var_r31 = 0;
         }
         return var_r31;
@@ -639,42 +639,42 @@ s32 fn_800C218C(Obj803ECA28 *arg0, s32 arg1) {
     return 0;
 }
 
-void AbsDetachResourceO(Obj803ECA28 *arg0,s32 arg1);
-void AbsDetachResourceO(Obj803ECA28 *arg0,s32 arg1) {
-M2C_UNK fn_8001FDAC(s32,s32,s32);
+void AbsDetachResourceO(AbsPlayer *arg0,s32 arg1);
+void AbsDetachResourceO(AbsPlayer *arg0,s32 arg1) {
+M2C_UNK AbkData_UnbindResourceById(s32,s32,s32);
 M2C_UNK IzInfo(const char *,...);
 
-void AbsDetachResource(Obj803ECA28 *,s32);
+void AbsDetachResource(AbsPlayer *,s32);
 char buf[0x28];
 if(arg0->f14->f40==0) {AbsDetachResource(arg0,arg1);return;}
-fn_8001FDAC(((s32)arg0->f18),arg0->f1C_p[arg1*2],0);
+AbkData_UnbindResourceById(((s32)arg0->f18),arg0->f1C_p[arg1*2],0);
 arg0->f1C_p[arg1*2]=0;
 AbsMakeAbrNameO((S800C1D2C *)arg0, (s32)buf, arg1);
 IzInfo((const char *)lbl_803B97A8.s8B,buf);
 }
 
-void AbsDetachResourceT(Obj803ECA28 *arg0, s32 arg1) {
-    M2C_UNK fn_8001FDAC(s32, s32, s32);
+void AbsDetachResourceT(AbsPlayer *arg0, s32 arg1) {
+    M2C_UNK AbkData_UnbindResourceById(s32, s32, s32);
     M2C_UNK IzInfo(const char *, ...);
 
     char buf[0x28];
     s32 idx;
 
     idx = arg1 * 2 + 1;
-    fn_8001FDAC(((s32)arg0->f18), arg0->f1C_p[idx], 0);
+    AbkData_UnbindResourceById(((s32)arg0->f18), arg0->f1C_p[idx], 0);
     arg0->f1C_p[idx] = 0;
     AbsMakeAbrNameT((S800C1CA4 *)arg0, (s32) buf, arg1);
     IzInfo((const char *) (lbl_803B97A8.s8B), buf);
 }
 
-void AbsDetachResource(Obj803ECA28 *arg0, s32 arg1);
-void AbsDetachResource(Obj803ECA28 *arg0, s32 arg1) {
-    M2C_UNK fn_8001FDAC(s32, s32, s32);
+void AbsDetachResource(AbsPlayer *arg0, s32 arg1);
+void AbsDetachResource(AbsPlayer *arg0, s32 arg1) {
+    M2C_UNK AbkData_UnbindResourceById(s32, s32, s32);
     M2C_UNK IzInfo(const char *, ...);
 
     char buf[0x28];
 
-    fn_8001FDAC(((s32)arg0->f18), arg0->f1C_p[arg1 * 2], 0);
+    AbkData_UnbindResourceById(((s32)arg0->f18), arg0->f1C_p[arg1 * 2], 0);
     arg0->f1C_p[arg1 * 2] = 0;
     AbsMakeAbrName((S800C1CA4 *)arg0, (s32) buf, arg1);
     IzInfo((const char *) (lbl_803B97A8.s8B), buf);
@@ -689,7 +689,7 @@ void AbsReleaseAbd(S800C1C5C *arg0, s32 arg1) {
     if (temp_r0 == 0 || arg1 == 0) {
         return;
     }
-    fn_800C3308(arg1, temp_r0);
+    AbsHeap_Free(arg1, temp_r0);
     arg0->f28 = 0;
     AbsMakeAbdName(arg0, (s32) buf);
     IzInfo((const char *) (lbl_803B97A8.sAA), buf);
@@ -710,20 +710,20 @@ void AbsReleaseResourceO(S800C1CA4 *arg0, s32 arg1, s32 arg2) {
         (temp_r0 = (arg0->f2C)[arg2 * 2]) == 0 || arg1 == 0) {
         return;
     }
-    fn_800C3308(arg1, temp_r0);
+    AbsHeap_Free(arg1, temp_r0);
     (arg0->f2C)[arg2 * 2] = 0;
     AbsMakeAbrNameO((S800C1D2C *)arg0, (s32) buf, arg2);
     IzInfo((const char *) (lbl_803B97A8.sCA), buf);
 }
 
-s32 fn_800C24F4(Obj803ECA28 *arg0, s32 arg1) {
-s32 fn_80020690(s32 *,s32,s32);
+s32 AbsCheckResourceO(AbsPlayer *arg0, s32 arg1) {
+s32 AbkData_IsResourceReady(s32 *,s32,s32);
 s32 result=1; s32 *p;
 if(arg0->f14->f40==0) return 1;
 p=(s32 *)arg0->f18;
 if(p==NULL) return 1;
 if(!(*p&0x40000000)) {
-if(fn_80020690(p,arg0->f2C[arg1*2],0)==0) result=0;
+if(AbkData_IsResourceReady(p,arg0->f2C[arg1*2],0)==0) result=0;
 return result;
 }
 AbsDetachResource(arg0,arg1); return 0;
@@ -738,15 +738,15 @@ void AbsReleaseResourceT(S800C1CA4 *arg0, s32 arg1, s32 arg2) {
     if (arg0->f2C == NULL) return;
     idx = arg2 * 2 + 1;
     if ((temp_r0 = arg0->f2C[idx]) == 0 || arg1 == 0) return;
-    fn_800C3308(arg1, temp_r0);
+    AbsHeap_Free(arg1, temp_r0);
     arg0->f2C[idx] = 0;
     AbsMakeAbrNameT(arg0, (s32) buf, arg2);
     IzInfo((const char *) (lbl_803B97A8.sCA), buf);
 }
 
-s32 fn_800C2634(Obj803ECA28 *arg0, s32 arg1) {
-    s32 fn_80020690(s32 *, s32, s32);
-    void AbsDetachResource(Obj803ECA28 *,s32);
+s32 AbsCheckResourceT(AbsPlayer *arg0, s32 arg1) {
+    s32 AbkData_IsResourceReady(s32 *, s32, s32);
+    void AbsDetachResource(AbsPlayer *,s32);
     s32 var_r31;
     s32 *temp_r5;
     s32 idx;
@@ -758,7 +758,7 @@ s32 fn_800C2634(Obj803ECA28 *arg0, s32 arg1) {
     }
     if (!(*temp_r5 & 0x40000000)) {
         idx = arg1 * 2 + 1;
-        if (fn_80020690(temp_r5, arg0->f2C[idx], 0) == 0) {
+        if (AbkData_IsResourceReady(temp_r5, arg0->f2C[idx], 0) == 0) {
             var_r31 = 0;
         }
         return var_r31;
@@ -777,20 +777,20 @@ M2C_UNK AbsReleaseResource(S800C1CA4 *arg0, s32 arg1, s32 arg2) {
         (temp_r0 = arg0->f2C[arg2 * 2]) == 0 || arg1 == 0) {
         return;
     }
-    fn_800C3308(arg1, temp_r0);
+    AbsHeap_Free(arg1, temp_r0);
     arg0->f2C[arg2 * 2] = 0;
     AbsMakeAbrName(arg0, (s32) buf, arg2);
     IzInfo((const char *) (lbl_803B97A8.sCA), buf);
 }
 
-s32 fn_800C275C(Obj803ECAB0 *arg0, s32 arg1);
-s32 fn_800C275C(Obj803ECAB0 *arg0, s32 arg1) {
-    Obj803ECAB0 *inner;
+s32 AbsAsad_IsResourceAttached(AbsFile *arg0, s32 arg1);
+s32 AbsAsad_IsResourceAttached(AbsFile *arg0, s32 arg1) {
+    AbsFile *inner;
     u32 *arr;
     s32 idx;
     s32 ret;
 
-    inner = (Obj803ECAB0 *)arg0->f14;
+    inner = (AbsFile *)arg0->f14;
     if (inner->f40 != 0) {
         idx = inner->f3C_p[arg1] * 2;
         arr = arg0->f1C_w;
@@ -808,7 +808,7 @@ s32 fn_800C275C(Obj803ECAB0 *arg0, s32 arg1) {
 }
 
 u32 fn_800C27D8(AbsAsad *arg0, s32 arg1) {
-    Obj803ECAB0 *temp_r5;
+    AbsFile *temp_r5;
     Obj803DF4E0_f1C *temp_r4;
     Obj803DF4E0_f1C *temp_r7;
     u32 temp_r0;
@@ -817,7 +817,7 @@ u32 fn_800C27D8(AbsAsad *arg0, s32 arg1) {
     s32 var_r7;
     s32 var_r3;
 
-    temp_r5 = (Obj803ECAB0 *)arg0->f14;
+    temp_r5 = (AbsFile *)arg0->f14;
     temp_r0 = temp_r5->f3C_p[arg1];
     if (temp_r5->f40 != 0) {
         temp_r4 = (Obj803DF4E0_f1C *)arg0->f1C;
@@ -913,11 +913,11 @@ u32 fn_800C27D8(AbsAsad *arg0, s32 arg1) {
     return var_r6;
 }
 
-void *AbsAssc_ctor(AbsAscn *arg0, Obj803ECAB0 *arg1) {
+void *AbsAssc_ctor(AbsAscn *arg0, AbsFile *arg1) {
 s32 GnkNewArray(s32);
 void *GnkNew(s32);
 void *AbsAstr_ctor(AbsAscm *,s32);
-void *AbsAscn_ctor(AbsAscn *,Obj803ECAB0 *);
+void *AbsAscn_ctor(AbsAscn *,AbsFile *);
 M2C_UNK IzMemSet(s32,u8,s32);
 
 u32 i;
@@ -951,7 +951,7 @@ if(self->f1C==0) goto fail; /* goto ladder: a switch compiles to a different com
 IzMemSet((s32)self->f1C,0,(u32)(self->f14)->f1C*4);
 for(j=0;j<(u32)(self->f14)->f1C;j++){
 obj=(AbsAscm *)(GnkNew(0x1c));
-if(obj!=0) obj=(AbsAscm *)(AbsAscn_ctor((AbsAscn *)obj, (Obj803ECAB0 *)self->f14->f20_r[j]));
+if(obj!=0) obj=(AbsAscm *)(AbsAscn_ctor((AbsAscn *)obj, (AbsFile *)self->f14->f20_r[j]));
 self->f1C[j]=obj;
 if(self->f1C[j]==0) goto fail;
 }
@@ -997,7 +997,7 @@ void *AbsAssc_dtor(AbsAscn *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_800C2CF0(Obj803ECA28 *arg0, s32 arg1) {
+s32 AbsAssc_DecideLink(AbsPlayer *arg0, s32 arg1) {
     u32 i;
 
     for (i = 0; i < (u32)arg0->f14->f1C; i++) {
@@ -1023,7 +1023,7 @@ void *AbsAstr_ctor(AbsAscm *arg0, s32 arg1) {
     return arg0;
 }
 
-void *AbsAstr_dtor(Obj803DF4E0 *arg0, s32 arg1) {
+void *AbsAstr_dtor(IzBase *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     extern u8 IzBase_vtbl[];
 
@@ -1039,8 +1039,8 @@ void *AbsAstr_dtor(Obj803DF4E0 *arg0, s32 arg1) {
     return arg0;
 }
 
-void * AbsAscn_ctor(AbsAscn *arg0, Obj803ECAB0 *arg1);
-void *AbsAscn_ctor(AbsAscn *arg0,Obj803ECAB0 *arg1) {
+void * AbsAscn_ctor(AbsAscn *arg0, AbsFile *arg1);
+void *AbsAscn_ctor(AbsAscn *arg0,AbsFile *arg1) {
 s32 GnkNewArray(s32); void *GnkNew(s32); void *AbsAscm_ctor(AbsAscm *,s32);
 M2C_UNK IzMemSet(s32,u8,s32); 
 s32 off; u32 i; AbsAscm *obj;
@@ -1107,7 +1107,7 @@ void *AbsAscm_ctor(AbsAscm *arg0, s32 arg1) {
     return arg0;
 }
 
-void *AbsAscm_dtor(Obj803DF4E0 *arg0, s32 arg1) {
+void *AbsAscm_dtor(IzBase *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     extern u8 IzBase_vtbl[];
 
@@ -1123,25 +1123,25 @@ void *AbsAscm_dtor(Obj803DF4E0 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800C3064(Obj803ECA80 *arg0) {
+void AbsHeap_ctor(AbsHeap *arg0) {
 
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = lbl_803ECA80;
+    arg0->f10 = AbsHeap_vtbl;
     arg0->f0 = 0x48534241;
     arg0->f14 = 0;
 }
 
-void *fn_800C3094(Obj803ECA80 *arg0, s32 arg1) {
-    void fn_800C31C8(void *);
+void *AbsHeap_dtor(AbsHeap *arg0, s32 arg1) {
+    void AbsHeap_Clear(void *);
     M2C_UNK GnkDelete(void *);
     
     extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803ECA80;
-        fn_800C31C8(arg0);
+        arg0->f10 = AbsHeap_vtbl;
+        AbsHeap_Clear(arg0);
         if (arg0 != NULL) {
             arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
@@ -1153,13 +1153,13 @@ void *fn_800C3094(Obj803ECA80 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800C31C8(void *arg0);
+void AbsHeap_Clear(void *arg0);
 
-s32 fn_8001B544(s32);
+s32 AbkPlayer_IsFinished(s32);
 
 /* This file's .data (0x803ECA28-0x803ECA90): its classes' tables, defined after the functions they point to. */
-#undef lbl_803ECA28
-u32 lbl_803ECA28[4] = { 0x0, 0x0, (u32)fn_800C140C, 0x0 };
+#undef AbsPlayer_vtbl
+u32 AbsPlayer_vtbl[4] = { 0x0, 0x0, (u32)AbsPlayer_dtor, 0x0 };
 #undef AbsAscm_vtbl
 u32 AbsAscm_vtbl[3] = { 0x0, 0x0, (u32)AbsAscm_dtor };
 #undef AbsAscn_vtbl
@@ -1172,8 +1172,8 @@ u32 AbsAssc_vtbl[3] = { 0x0, 0x0, (u32)AbsAssc_dtor };
 u32 AbsAsad_vtbl[3] = { 0x0, 0x0, (u32)AbsAsad_dtor };
 #undef AbsAsd_vtbl
 u32 AbsAsd_vtbl[3] = { 0x0, 0x0, (u32)AbsAsd_dtor };
-#undef lbl_803ECA80
-u32 lbl_803ECA80[4] = { 0x0, 0x0, (u32)fn_800C3094, 0x0 };
+#undef AbsHeap_vtbl
+u32 AbsHeap_vtbl[4] = { 0x0, 0x0, (u32)AbsHeap_dtor, 0x0 };
 
 /* .rodata 803B97A8-803B9898 */
 extern const StrPool_803B97A8 lbl_803B97A8 = { ".abd", ".abr", "%s_%03d.abr", "_o.abr", "%s_%03d_o.abr", "_t.abr", "%s_%03d_t.abr", "[Abs] AttachResource: Abr = %s", "[Err][Abs] Cannot attach resource: Abr = %s", "[Abs] DetachResource: Abr = %s", "[Abs] ReleaseResource: Abd = %s", "[Abs] ReleaseResource: Abr = %s\000\000\000\000\000\000" };

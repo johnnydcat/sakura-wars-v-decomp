@@ -1,33 +1,33 @@
 /* Functions from 0x801D9CC8 to 0x801DB44C, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* ActorOwner: object behind fn_801D9E48:arg0 (inferred from its accesses, s51) */
+/* ActorOwner: object behind AdvSelect_Init:arg0 (inferred from its accesses, s51) */
 typedef struct ActorOwner {
     u32 unk0;
     union { u32 flags; s32 f4; };
     u8 p8[0x50];
     s32 f58;
     u8 p5C[0x38];
-    union { Obj803DFE00V *child94; struct T801DA120_p *f94; };
-    union { Obj803DFE00V *child98; struct T801DA120_p *f98; };
+    union { Obj803DFE00V *child94; struct T_AdvSelect_StateLoad_p *f94; };
+    union { Obj803DFE00V *child98; struct T_AdvSelect_StateLoad_p *f98; };
     u8 p9C[0x30];
-    union { Obj803DFE00V *childCC; struct T801DA120_p *fCC; };
-    union { Obj803DFE00V *childD0; struct T801DA120_p *fD0; };
+    union { Obj803DFE00V *childCC; struct T_AdvSelect_StateLoad_p *fCC; };
+    union { Obj803DFE00V *childD0; struct T_AdvSelect_StateLoad_p *fD0; };
 } ActorOwner;
-/* T801D9F34_p: object behind fn_801D9F34:p (inferred from its accesses, s51) */
-#define T801D9F34_p_MEMBERS \
+/* T_AdvSelect_ShuffleChoices_p: object behind AdvSelect_ShuffleChoices:p (inferred from its accesses, s51) */
+#define T_AdvSelect_ShuffleChoices_p_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;  /* reference count */ \
     char fC[4];  /* the characters (variable length) */
-typedef struct T801D9F34_p { T801D9F34_p_MEMBERS } T801D9F34_p;
-/* T801DA120_p: object behind AdvSelect_StateLoad:p (inferred from its accesses, s51) */
-typedef struct T801DA120_p {
+typedef struct T_AdvSelect_ShuffleChoices_p { T_AdvSelect_ShuffleChoices_p_MEMBERS } T_AdvSelect_ShuffleChoices_p;
+/* T_AdvSelect_StateLoad_p: object behind AdvSelect_StateLoad:p (inferred from its accesses, s51) */
+typedef struct T_AdvSelect_StateLoad_p {
     u8 p0[0x4];
     u32 f4;
     u8 p8[0x38];
@@ -35,8 +35,8 @@ typedef struct T801DA120_p {
     u8 p44[0x4];
     s32 f48;
     s32 f4C;
-} T801DA120_p;
-/* T801DA574_obj: object behind fn_801DA0B8:temp_r3, fn_801DA574:obj (inferred from its accesses, s51) */
+} T_AdvSelect_StateLoad_p;
+/* T801DA574_obj: object behind AdvSelect_SetCursorPos:temp_r3, fn_801DA574:obj (inferred from its accesses, s51) */
 #define T801DA574_obj_MEMBERS \
     u8 p0[0x9C]; \
     f32 f9C; \
@@ -46,26 +46,26 @@ typedef struct T801DA120_p {
     u8 pE0[0x10]; \
     s32 fF0;
 typedef struct T801DA574_obj { T801DA574_obj_MEMBERS } T801DA574_obj;
-/* T801DA6D0_p: object behind AdvSelect_State2:p (inferred from its accesses, s51) */
-#define T801DA6D0_p_MEMBERS \
+/* T_AdvSelect_State2_p: object behind AdvSelect_State2:p (inferred from its accesses, s51) */
+#define T_AdvSelect_State2_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x3C]; \
     f32 f44; \
     s32 f48;
-typedef struct T801DA6D0_p { T801DA6D0_p_MEMBERS } T801DA6D0_p;
+typedef struct T_AdvSelect_State2_p { T_AdvSelect_State2_p_MEMBERS } T_AdvSelect_State2_p;
 /* T801DB0DC_q3: object behind fn_801DB0DC:q1, fn_801DB0DC:q2, fn_801DB0DC:q3 (inferred from its accesses, s51) */
 typedef struct T801DB0DC_q3 {
     u8 p0[0x38];
     struct T801DB0DC_q3_f38 *f38;
 } T801DB0DC_q3;
-/* S801D9D4C: first parameter of fn_801D9D4C */
+/* S801D9D4C: first parameter of AdvSelect_TextRefDtor */
 #define S801D9D4C_MEMBERS \
-    struct T801D9F34_p *f0;
+    struct T_AdvSelect_ShuffleChoices_p *f0;
 typedef struct S801D9D4C { S801D9D4C_MEMBERS } S801D9D4C;
 /* ActorOwner: vtable lbl_80408048 (auto/text_801D9CC8.c) */
-/* T801DA6D0_item: one selectable item of Obj80408060 */
-typedef struct T801DA6D0_item { void *str; s32 id; } T801DA6D0_item;
+/* T_AdvSelect_State2_item: one selectable item of Obj80408060 */
+typedef struct T_AdvSelect_State2_item { void *str; s32 id; } T_AdvSelect_State2_item;
 /* Obj80408060: vtable lbl_80408060 (auto/text_801D9CC8.c) */
 #define Obj80408060_MEMBERS \
     u8 p0[0x4]; \
@@ -82,18 +82,18 @@ typedef struct T801DA6D0_item { void *str; s32 id; } T801DA6D0_item;
     T801DB0DC_q3 *f94; \
     u8 p98[0x4]; \
     s32 f9C; \
-    union { struct { void *fA0; s32 fA4; }; struct T801DA6D0_item items[3]; }; /* items[i]: label string, item index */ \
+    union { struct { void *fA0; s32 fA4; }; struct T_AdvSelect_State2_item items[3]; }; /* items[i]: label string, item index */ \
     s32 fB8; \
     f32 fBC; \
     f32 fC0; \
     f32 fC4; \
     f32 fC8; \
-    T801DA6D0_p *fCC;
+    T_AdvSelect_State2_p *fCC;
 typedef struct Obj80408060 { Obj80408060_MEMBERS } Obj80408060;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803DFE00_f40 Obj803DFE00_f40;
 typedef struct T801DB0DC_q3_f38 T801DB0DC_q3_f38;
-typedef struct T_fn_801DA0B8_temp_r3_2 T_fn_801DA0B8_temp_r3_2;
+typedef struct T_AdvSelect_SetCursorPos_temp_r3_2 T_AdvSelect_SetCursorPos_temp_r3_2;
 #define Obj803DFE00_f40_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -111,14 +111,14 @@ struct Obj803DFE00_f40 { Obj803DFE00_f40_MEMBERS };
     s32 f30;
 /* 13 layout handles; h[] views them as an array */
 struct T801DB0DC_q3_f38 { union { struct { T801DB0DC_q3_f38_MEMBERS }; s32 h[13]; }; };
-#define T_fn_801DA0B8_temp_r3_2_MEMBERS \
+#define T_AdvSelect_SetCursorPos_temp_r3_2_MEMBERS \
     u8 p0[0xF8]; \
     f32 fF8; \
     f32 fFC;
-struct T_fn_801DA0B8_temp_r3_2 { T_fn_801DA0B8_temp_r3_2_MEMBERS };
+struct T_AdvSelect_SetCursorPos_temp_r3_2 { T_AdvSelect_SetCursorPos_temp_r3_2_MEMBERS };
 #pragma pool_strings on
-extern void *lbl_80407DE0[];
-extern void *lbl_80407F50[];
+extern void *AdvSelect_PartTable[];
+extern void *AdvSelect_CommandTable[];
 extern void *AdvSelect_vtbl[];
 extern void *lbl_80408048[];
 extern void *lbl_80408054[];
@@ -137,10 +137,10 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *lbl_80407DE0[0x5C] = { (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000020, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000004, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000050, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000004, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000003, (void *)0x00000002, (void *)0x00000000, (void *)0x00000002, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000003, (void *)0x00000002, (void *)0x00000000, (void *)0x00000002, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000003, (void *)0x00000002, (void *)0x00000000, (void *)0x00000002, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000012, (void *)0x00000002, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000016, (void *)0x00000002, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000070, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000002, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000002, (void *)0x00000002, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000003, (void *)0x00000002, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000 };
+void *AdvSelect_PartTable[0x5C] = { (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000020, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000004, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000050, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000004, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000003, (void *)0x00000002, (void *)0x00000000, (void *)0x00000002, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000003, (void *)0x00000002, (void *)0x00000000, (void *)0x00000002, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000003, (void *)0x00000002, (void *)0x00000000, (void *)0x00000002, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000012, (void *)0x00000002, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000016, (void *)0x00000002, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000070, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000002, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000002, (void *)0x00000002, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000003, (void *)0x00000002, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000 };
 #pragma push
 #pragma pool_strings off
-void *lbl_80407F50[0x14] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10071000, (void *)"lips", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+void *AdvSelect_CommandTable[0x14] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10071000, (void *)"lips", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 #pragma pop
 s32 strlen(const char *);
 s32 IzStringRep_Create(void **, const char *, s32, s32);
@@ -168,9 +168,9 @@ static inline void StrRef_init(void **self, const char *s) {
 }
 static inline void StrRef_release(void **self) {
     s32 count;
-    T801D9F34_p *obj;
+    T_AdvSelect_ShuffleChoices_p *obj;
 
-    obj = (T801D9F34_p *)*self;
+    obj = (T_AdvSelect_ShuffleChoices_p *)*self;
     if (obj != NULL) {
         count = obj->f8 - 1;
         obj->f8 = count;
@@ -180,33 +180,33 @@ static inline void StrRef_release(void **self) {
     }
 }
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
 
 void *AdvSelect_ctor(AdvSelect *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
     M2C_UNK __construct_array(void *, void *, void *, s32, s32);
-    void fn_801D9E48(ActorOwner *);
+    void AdvSelect_Init(ActorOwner *);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
-    void fn_801D9D40(s32 *);
-    void *fn_801D9D4C(S801D9D4C *, s32);
+    void AdvSelect_TextRefCtor(s32 *);
+    void *AdvSelect_TextRefDtor(S801D9D4C *, s32);
 
     MrsUnit_ctor(arg0, arg1, 0x1007);
     arg0->f10 = ((M2C_UNK *)AdvSelect_vtbl);
-    __construct_array(arg0->fA0, fn_801D9D40, fn_801D9D4C, 8, 3);
-    fn_801D9E48((ActorOwner *)arg0);
-    MrsUnit_AddCommandTable(arg0, ((M2C_UNK *)lbl_80407F50));
+    __construct_array(arg0->fA0, AdvSelect_TextRefCtor, AdvSelect_TextRefDtor, 8, 3);
+    AdvSelect_Init((ActorOwner *)arg0);
+    MrsUnit_AddCommandTable(arg0, ((M2C_UNK *)AdvSelect_CommandTable));
     return arg0;
 }
 
-void fn_801D9D40(s32 *arg0) {
+void AdvSelect_TextRefCtor(s32 *arg0) {
     *arg0 = 0;
 }
 
-void *fn_801D9D4C(S801D9D4C *arg0, s32 arg1) {
+void *AdvSelect_TextRefDtor(S801D9D4C *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK IzFree(void *, s32);
-    T801D9F34_p *obj;
+    T_AdvSelect_ShuffleChoices_p *obj;
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
@@ -228,13 +228,13 @@ void *AdvSelect_dtor(AdvSelect *arg0, s32 arg1) {
     M2C_UNK MrsUnit_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
-    void fn_801D9E6C(ActorOwner *);
-    void *fn_801D9D4C(S801D9D4C *, s32);
+    void AdvSelect_Release(ActorOwner *);
+    void *AdvSelect_TextRefDtor(S801D9D4C *, s32);
 
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)AdvSelect_vtbl);
-        fn_801D9E6C((ActorOwner *)arg0);
-        __destroy_arr((u8 *)&arg0->fA0, fn_801D9D4C, 8, 3);
+        AdvSelect_Release((ActorOwner *)arg0);
+        __destroy_arr((u8 *)&arg0->fA0, AdvSelect_TextRefDtor, 8, 3);
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -243,7 +243,7 @@ void *AdvSelect_dtor(AdvSelect *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801D9E48(ActorOwner *arg0) {
+void AdvSelect_Init(ActorOwner *arg0) {
     arg0->f94 = 0;
     arg0->child98 = 0;
     arg0->fCC = 0;
@@ -252,7 +252,7 @@ void fn_801D9E48(ActorOwner *arg0) {
 }
 
 #pragma push
-void fn_801D9E6C(ActorOwner *arg0) {
+void AdvSelect_Release(ActorOwner *arg0) {
     ActorOwner *self = arg0;
     if (self->child94) { self->child94->m800074F8(); self->child94 = 0; }
     if (self->child98) { self->child98->m800074F8(); self->child98 = 0; }
@@ -262,7 +262,7 @@ void fn_801D9E6C(ActorOwner *arg0) {
 }
 #pragma pop
 
-void fn_801D9F34(Obj80408060 *arg0, s32 *arr, s32 n) {
+void AdvSelect_ShuffleChoices(Obj80408060 *arg0, s32 *arr, s32 n) {
     M2C_UNK IzFree(void *, s32);
     f32 IzFRand(f32);
     s32 tmp[2];
@@ -271,7 +271,7 @@ void fn_801D9F34(Obj80408060 *arg0, s32 *arr, s32 n) {
     s32 *b;
     s32 i;
     s32 j;
-    T801D9F34_p *p;
+    T_AdvSelect_ShuffleChoices_p *p;
 
     pt = tmp;
     a = arr;
@@ -280,39 +280,39 @@ void fn_801D9F34(Obj80408060 *arg0, s32 *arr, s32 n) {
         if (i == j) {
             continue;
         }
-        p = (T801D9F34_p *) a[0];
+        p = (T_AdvSelect_ShuffleChoices_p *) a[0];
         if (p != NULL) {
             p->f8++;
         }
         tmp[0] = (s32) p;
         tmp[1] = a[1];
-        p = (T801D9F34_p *) a[0];
+        p = (T_AdvSelect_ShuffleChoices_p *) a[0];
         if (p != NULL) {
             if (--p->f8 == 0) {
                 IzFree(p, 0);
             }
         }
         b = arr + j * 2;
-        p = (T801D9F34_p *) b[0];
+        p = (T_AdvSelect_ShuffleChoices_p *) b[0];
         if (p != NULL) {
             p->f8++;
         }
         a[0] = (s32) p;
         a[1] = b[1];
-        p = (T801D9F34_p *) b[0];
+        p = (T_AdvSelect_ShuffleChoices_p *) b[0];
         if (p != NULL) {
             if (--p->f8 == 0) {
                 IzFree(p, 0);
             }
         }
-        p = (T801D9F34_p *) tmp[0];
+        p = (T_AdvSelect_ShuffleChoices_p *) tmp[0];
         if (p != NULL) {
             p->f8++;
         }
         b[0] = (s32) p;
         b[1] = tmp[1];
         if (pt != NULL) {
-            p = (T801D9F34_p *) tmp[0];
+            p = (T_AdvSelect_ShuffleChoices_p *) tmp[0];
             if (p != NULL) {
                 if (--p->f8 == 0) {
                     IzFree(p, 0);
@@ -322,20 +322,20 @@ void fn_801D9F34(Obj80408060 *arg0, s32 *arr, s32 n) {
     }
 }
 
-void fn_801DA0B8(Obj80408060 *arg0, f32 farg0, f32 farg1) {
-    T801DA574_obj *fn_80096C94(s32);
+void AdvSelect_SetCursorPos(Obj80408060 *arg0, f32 farg0, f32 farg1) {
+    T801DA574_obj *MrsResSlot_GetParts(s32);
     M2C_UNK MrsGetUnit(s32);
     T801DA574_obj *temp_r3;
-    T_fn_801DA0B8_temp_r3_2 *temp_r3_2;
+    T_AdvSelect_SetCursorPos_temp_r3_2 *temp_r3_2;
     u32 flags;
 
-    temp_r3 = fn_80096C94(arg0->f94->f38->f0);
+    temp_r3 = MrsResSlot_GetParts(arg0->f94->f38->f0);
     temp_r3->f9C = farg0;
     flags = (u32) temp_r3->fF0;
     temp_r3->fA0 = farg1;
     flags = flags | 0x80000000;
     temp_r3->fF0 = (s32) flags;
-    temp_r3_2 = (T_fn_801DA0B8_temp_r3_2 *)MrsGetUnit(0x1000);
+    temp_r3_2 = (T_AdvSelect_SetCursorPos_temp_r3_2 *)MrsGetUnit(0x1000);
     temp_r3_2->fF8 = farg0;
     temp_r3_2->fFC = farg1;
 }
@@ -363,81 +363,81 @@ void AdvSelect_StateLoad(ActorOwner *arg0) {
  void *MrsResSet_ctor(void*,void*,s32);
  void *MrsSpriteRes_ctor(void*,void*,s32,s32,const char*);
  void *MrsEffectRes_ctor(void*,void*,s32,s32,const char*);
- s32 fn_800A8C9C(s32,u32,s32);
- s32 fn_800A8D38(s32,u32,s32,s32);
+ s32 GnuChunk_Find(s32,u32,s32);
+ s32 GnuChunk_FindNth(s32,u32,s32,s32);
  void MrsResList_Attach(void*,s32,void*,s32);
- void fn_800972B8(void*,s32,void*,s32,s32);
+ void MrsResSet_Setup(void*,s32,void*,s32,s32);
  void *MrsTextRes_ctor(void*,void*,void*,s32);
  void *GnuSprite_ctor2(void*,void*,void*,void*);
- void fn_801D9E6C(ActorOwner *);
- void fn_801D9E48(ActorOwner *);
+ void AdvSelect_Release(ActorOwner *);
+ void AdvSelect_Init(ActorOwner *);
  void *fn_801D6E34(void*,void*);
  void fn_801D6F6C(void*,void*,s32);
  s32 MrsGetUnit(s32);
- M2C_UNK fn_800179FC(void*,const char*,...);
+ M2C_UNK GnkTagErrorf(void*,const char*,...);
  M2C_UNK MrsUnit_SetResult(void*,s32*);
 
  s32 fail,done;
- T801DA120_p *p;
+ T_AdvSelect_StateLoad_p *p;
  s32 tex,spr,data,res,gt;
  u32 flags;
  switch(arg0->f58) {
  case -1:
  reset:
   arg0->f58=-1;
-  fn_801D9E6C(arg0);fn_801D9E48(arg0);
+  AdvSelect_Release(arg0);AdvSelect_Init(arg0);
   fail=-1;MrsUnit_SetResult(arg0,&fail);
   break;
  case 0:
-  fn_801D9E6C(arg0);fn_801D9E48(arg0);
-  p=(T801DA120_p *)(GnkTask_New(0x168));
-  if(p)p=(T801DA120_p *)(GnuFile_ctor(p,arg0,"def+ADV/LIPS","ADV_SELECT.BFX",1,0,0));
+  AdvSelect_Release(arg0);AdvSelect_Init(arg0);
+  p=(T_AdvSelect_StateLoad_p *)(GnkTask_New(0x168));
+  if(p)p=(T_AdvSelect_StateLoad_p *)(GnuFile_ctor(p,arg0,"def+ADV/LIPS","ADV_SELECT.BFX",1,0,0));
   arg0->child98=(Obj803DFE00V *)p;
   arg0->f58++;
  case 1:
   flags=arg0->child98->f4;
   if(flags&0x80000000)break;
   if(!(flags&0x20000000)||(flags&0x40000000)) {
-   fn_800179FC(arg0,"Fail Load File");goto reset;
+   GnkTagErrorf(arg0,"Fail Load File");goto reset;
   }
   arg0->f58++;
  case 2:
-  p=(T801DA120_p *)(GnkTask_New(0x164));
-  if(p)p=(T801DA120_p *)(MrsResSet_ctor(p,arg0,0xD));
+  p=(T_AdvSelect_StateLoad_p *)(GnkTask_New(0x164));
+  if(p)p=(T_AdvSelect_StateLoad_p *)(MrsResSet_ctor(p,arg0,0xD));
   arg0->f94=p;
-  spr=fn_800A8C9C(arg0->f98->f48,0x48535052,arg0->f98->f4C);
-  tex=fn_800A8C9C(arg0->f98->f48,0x48544558,arg0->f98->f4C);
-  if(!spr||!tex){fn_800179FC(arg0,"Chunk Error");goto reset;}
-  p=(T801DA120_p *)(GnkTask_New(0x3C));
-  if(p)p=(T801DA120_p *)(MrsSpriteRes_ctor(p,arg0,spr,tex,""));
+  spr=GnuChunk_Find(arg0->f98->f48,0x48535052,arg0->f98->f4C);
+  tex=GnuChunk_Find(arg0->f98->f48,0x48544558,arg0->f98->f4C);
+  if(!spr||!tex){GnkTagErrorf(arg0,"Chunk Error");goto reset;}
+  p=(T_AdvSelect_StateLoad_p *)(GnkTask_New(0x3C));
+  if(p)p=(T_AdvSelect_StateLoad_p *)(MrsSpriteRes_ctor(p,arg0,spr,tex,""));
   MrsResList_Attach(arg0->f94->f40,0,p,1);
-  data=fn_800A8C9C(arg0->f98->f48,0x41424441,arg0->f98->f4C);
-  res=fn_800A8C9C(arg0->f98->f48,0x41425253,arg0->f98->f4C);
-  if(!data||!res){fn_800179FC(arg0,"Chunk Error");goto reset;}
-  p=(T801DA120_p *)(GnkTask_New(0x3C));
-  if(p)p=(T801DA120_p *)(MrsEffectRes_ctor(p,arg0,data,res,""));
+  data=GnuChunk_Find(arg0->f98->f48,0x41424441,arg0->f98->f4C);
+  res=GnuChunk_Find(arg0->f98->f48,0x41425253,arg0->f98->f4C);
+  if(!data||!res){GnkTagErrorf(arg0,"Chunk Error");goto reset;}
+  p=(T_AdvSelect_StateLoad_p *)(GnkTask_New(0x3C));
+  if(p)p=(T_AdvSelect_StateLoad_p *)(MrsEffectRes_ctor(p,arg0,data,res,""));
   MrsResList_Attach(arg0->f94->f40,1,p,1);
-  gt=fn_800A8C9C(arg0->f98->f48,0x47545041,arg0->f98->f4C);
-  if(!gt){fn_800179FC(arg0,"Chunk Error");goto reset;}
-  p=(T801DA120_p *)(GnkTask_New(0x40));
-  if(p)p=(T801DA120_p *)(MrsTextRes_ctor(p,arg0,(void*)gt,0));
+  gt=GnuChunk_Find(arg0->f98->f48,0x47545041,arg0->f98->f4C);
+  if(!gt){GnkTagErrorf(arg0,"Chunk Error");goto reset;}
+  p=(T_AdvSelect_StateLoad_p *)(GnkTask_New(0x40));
+  if(p)p=(T_AdvSelect_StateLoad_p *)(MrsTextRes_ctor(p,arg0,(void*)gt,0));
   MrsResList_Attach(arg0->f94->f40,2,p,1);
-  tex=fn_800A8D38(arg0->f98->f48,0x48535052,1,arg0->f98->f4C);
-  spr=fn_800A8D38(arg0->f98->f48,0x48544558,1,arg0->f98->f4C);
-  if(!tex||!spr){fn_800179FC(arg0,"Chunk Error");goto reset;}
-  p=(T801DA120_p *)(GnkTask_New(0x5C));
-  if(p)p=(T801DA120_p *)(GnuSprite_ctor2(p,arg0,(void*)tex,(void*)spr));
+  tex=GnuChunk_FindNth(arg0->f98->f48,0x48535052,1,arg0->f98->f4C);
+  spr=GnuChunk_FindNth(arg0->f98->f48,0x48544558,1,arg0->f98->f4C);
+  if(!tex||!spr){GnkTagErrorf(arg0,"Chunk Error");goto reset;}
+  p=(T_AdvSelect_StateLoad_p *)(GnkTask_New(0x5C));
+  if(p)p=(T_AdvSelect_StateLoad_p *)(GnuSprite_ctor2(p,arg0,(void*)tex,(void*)spr));
   arg0->fD0=p;
   arg0->f58++;
  case 3:
   if(arg0->f94->f40->f4&0x80000000)break;
   if(arg0->fD0->f4&0x80000000)break;
-  p=(T801DA120_p *)(GnkTask_New(0x4C));
-  if(p)p=(T801DA120_p *)(fn_801D6E34(p,arg0));
+  p=(T_AdvSelect_StateLoad_p *)(GnkTask_New(0x4C));
+  if(p)p=(T_AdvSelect_StateLoad_p *)(fn_801D6E34(p,arg0));
   arg0->fCC=p;
   fn_801D6F6C(arg0->fCC,arg0->fD0,MrsGetUnit(0x1000));
   if(arg0->child98!=NULL){arg0->child98->m800074F8();arg0->child98=0;}
-  fn_800972B8(arg0->f94,0xD,((u8 *)lbl_80407DE0),0x50,3);
+  MrsResSet_Setup(arg0->f94,0xD,((u8 *)AdvSelect_PartTable),0x50,3);
   done=0;MrsUnit_SetResult(arg0,&done);
   break;
  }
@@ -446,7 +446,7 @@ void AdvSelect_StateLoad(ActorOwner *arg0) {
 typedef struct T8044B870 { u32 tag[3][3]; u32 f24; } T8044B870;
 
 void fn_801DA574(Obj80408060 *arg0) {
-    T801DA574_obj *fn_80096C94(s32);
+    T801DA574_obj *MrsResSlot_GetParts(s32);
     void MrsResSlot_Command0(s32,s32);
     s32 MrsResSlot_Command1(s32,s32,void *);
     extern T8044B870 lbl_8044B870;
@@ -466,29 +466,29 @@ void fn_801DA574(Obj80408060 *arg0) {
         MrsResSlot_Command1(*(s32 *)((u8 *)arg0->f94->f38->f10+offset),0x101,&a);
         b=0;
         MrsResSlot_Command1(*(s32 *)((u8 *)arg0->f94->f38->f10+offset),3,&b);
-        obj=fn_80096C94(*(s32 *)((u8 *)arg0->f94->f38->f10+offset));
+        obj=MrsResSlot_GetParts(*(s32 *)((u8 *)arg0->f94->f38->f10+offset));
         c=*(s32 *)((u8 *)lbl_8044B870.tag[arg0->f9C]+offset-sizeof(lbl_8044B870.tag[0])); /* row f9C-1, column offset/4 */
         obj->fDC=MrsResSlot_Command1(root,0x102,&c);
     }
 }
 
 void AdvSelect_State1(ActorOwner *arg0) {
-    void fn_801D9E6C(ActorOwner *);
+    void AdvSelect_Release(ActorOwner *);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_801D9E6C(arg0);
+    AdvSelect_Release(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void AdvSelect_State2(Obj80408060 *obj) {
-    T801D9F34_p *vT801D9F34_p;
+    T_AdvSelect_ShuffleChoices_p *vT801D9F34_p;
 s32 MrsGetUnit(s32);void MrsUnit_PostCommand1(s32,s32,void*);M2C_UNK MrsUnit_SetResult(void*,s32*);
 s32 MrsResSlot_Command1(s32,s32,void*);M2C_UNK MrsResSlot_Command2(s32,s32,s32*,s32*);M2C_UNK MrsResSlot_Command4(s32,s32,void*,void*,void*,void*);
-T801DA574_obj *fn_80096C94(s32);void fn_801DA574(Obj80408060 *);void fn_801DB0DC(Obj80408060 *,s32);void fn_801DB29C(Obj80408060 *,s32);
-void SysRequestAdvSE(s32,s32,s32);s32 fn_80092B6C(u64);void fn_800BDB64(s32);f32 IzFRand(f32);
+T801DA574_obj *MrsResSlot_GetParts(s32);void fn_801DA574(Obj80408060 *);void fn_801DB0DC(Obj80408060 *,s32);void fn_801DB29C(Obj80408060 *,s32);
+void SysRequestAdvSE(s32,s32,s32);s32 MrsPad_IsTrigger(u64);void GnuVibPlay(s32);f32 IzFRand(f32);
 extern T8044B870 lbl_8044B870;
 Obj80408060 *strp;
 Obj80408060 *item;s32 i;s32 selected;f32 old;
@@ -502,8 +502,8 @@ if(obj->f34<2)obj->f3C="\203f\203o\203b\203O\225\266\216\232\227\361\202P";
 if(obj->f34<3)obj->f40="\203f\203o\203b\203O\225\266\216\232\227\361\202Q";
 if(obj->f34<4)obj->f44="\203f\203o\203b\203O\225\266\216\232\227\361\202R";
 if(obj->f34>=2)obj->f9C=1;if(obj->f34>=3)obj->f9C=2;if(obj->f34>=4)obj->f9C=3;
-for(i=0,strp=obj,item=obj;i<obj->f9C;strp = (Obj80408060 *)&strp->f4,item = (Obj80408060 *)(item->f8),i++){{void fn_8008F8D0(void**,void**,s32);void fn_801D98C0(void**,void*);extern s32 gIzEmptyString;void *src;T801D9F34_p *conv;void *out;void *value;StrRef_init(&src,strp->f3C);fn_8008F8D0((void **)&conv,&src,0);fn_801D98C0(&out,conv?conv->fC:(void*)gIzEmptyString);StrRef_release((&item->fA0));value=out;vT801D9F34_p = (T801D9F34_p *)value; if(value)vT801D9F34_p->f8++;item->fA0=value;StrRef_release(&out);StrRef_release((void **)&conv);StrRef_release(&src);}item->fA4=i;}
-if(obj->f38)fn_801D9F34(obj,(s32*)&obj->fA0,obj->f9C);
+for(i=0,strp=obj,item=obj;i<obj->f9C;strp = (Obj80408060 *)&strp->f4,item = (Obj80408060 *)(item->f8),i++){{void MrsMesExpandText(void**,void**,s32);void AdvNLips_PadChoiceText(void**,void*);extern s32 gIzEmptyString;void *src;T_AdvSelect_ShuffleChoices_p *conv;void *out;void *value;StrRef_init(&src,strp->f3C);MrsMesExpandText((void **)&conv,&src,0);AdvNLips_PadChoiceText(&out,conv?conv->fC:(void*)gIzEmptyString);StrRef_release((&item->fA0));value=out;vT801D9F34_p = (T_AdvSelect_ShuffleChoices_p *)value; if(value)vT801D9F34_p->f8++;item->fA0=value;StrRef_release(&out);StrRef_release((void **)&conv);StrRef_release(&src);}item->fA4=i;}
+if(obj->f38)AdvSelect_ShuffleChoices(obj,(s32*)&obj->fA0,obj->f9C);
 obj->f58++;
 case 1:
 fn_801DA574(obj);
@@ -511,15 +511,15 @@ fn_801DA574(obj);
 if(obj->f9C>0){{s32 v7;s32 v8;v8=0;v7=lbl_803C5298[(u32)(obj->f9C-1)];MrsResSlot_Command2(obj->f94->f38->fC,2,&v7,&v8);}}
 {s32 h=MrsGetUnit(0x1000);{s32 flag=0;MrsUnit_PostCommand1(h,0x10001002,&flag);}}
 {s32 count=obj->f9C;if(count==1)selected=0;if(count==2)selected=0;if(count==3)selected=1;}
-{T801DA6D0_p *p=obj->fCC;p->f48=obj->items[selected].id+1;p->f44=0.0f;p->f4|=0x6000;}
-{s32 value=lbl_8044B870.tag[(u32)(obj->f9C-1)][selected];s32 h=MrsResSlot_Command1(obj->f94->f38->f8,0x102,&value);fn_80096C94(obj->f94->f38->f1C)->fDC=h;}
+{T_AdvSelect_State2_p *p=obj->fCC;p->f48=obj->items[selected].id+1;p->f44=0.0f;p->f4|=0x6000;}
+{s32 value=lbl_8044B870.tag[(u32)(obj->f9C-1)][selected];s32 h=MrsResSlot_Command1(obj->f94->f38->f8,0x102,&value);MrsResSlot_GetParts(obj->f94->f38->f1C)->fDC=h;}
 obj->fBC=60.0f;SysRequestAdvSE(17,0,0);obj->f58++;break;
 case 2:
-old=obj->fBC;obj->fBC-=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
-if(old>30.0f && obj->fBC<=30.0f)fn_800BDB64(1);
-if(obj->fBC>0.0f && obj->fBC<=20.0f){f32 y=IzFRand(4.0f)-2.0f;f32 x=IzFRand(4.0f)-2.0f;fn_801DA0B8(obj,x,y);}
+old=obj->fBC;obj->fBC-=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
+if(old>30.0f && obj->fBC<=30.0f)GnuVibPlay(1);
+if(obj->fBC>0.0f && obj->fBC<=20.0f){f32 y=IzFRand(4.0f)-2.0f;f32 x=IzFRand(4.0f)-2.0f;AdvSelect_SetCursorPos(obj,x,y);}
 if(obj->fBC>0.0f)break;
-fn_801DA0B8(obj,0.0f,0.0f);obj->f58++;
+AdvSelect_SetCursorPos(obj,0.0f,0.0f);obj->f58++;
 case 10:
 obj->f58=10;obj->fBC=0.0f;obj->fC0=0.0f;
 if(obj->f9C<=2)obj->fB8=0;else obj->fB8=1;
@@ -528,26 +528,26 @@ fn_801DB0DC(obj,obj->fB8);
 obj->fC4=25.0f;obj->fC8=45.0f;obj->f58++;
 case 11:
 old=(f32)obj->fB8;
-if(fn_80092B6C(0x1000000ULL) && obj->fC0>=10.0f)goto choose;
-if(fn_80092B6C(0x10000000ULL) && obj->fB8>0){obj->fB8--;SysRequestAdvSE(7,0,0);}
-if(fn_80092B6C(0x20000000ULL) && obj->fB8<obj->f9C-1){obj->fB8++;SysRequestAdvSE(7,0,0);}
+if(MrsPad_IsTrigger(0x1000000ULL) && obj->fC0>=10.0f)goto choose;
+if(MrsPad_IsTrigger(0x10000000ULL) && obj->fB8>0){obj->fB8--;SysRequestAdvSE(7,0,0);}
+if(MrsPad_IsTrigger(0x20000000ULL) && obj->fB8<obj->f9C-1){obj->fB8++;SysRequestAdvSE(7,0,0);}
 if(old!=(f32)obj->fB8)fn_801DB0DC(obj,obj->fB8);
-obj->fC0+=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
-obj->fC4-=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
-obj->fC8-=(f32)lbl_8043B210.f0*lbl_8043B210.f44;break;
+obj->fC0+=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
+obj->fC4-=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
+obj->fC8-=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;break;
 case 20:
 choose:
 obj->f58=20;{s32 v17=5;MrsResSlot_Command1(obj->f94->f38->f8,3,&v17);}{s32 v18=0;MrsResSlot_Command1(obj->f94->f38->f30,3,&v18);}{s32 v19;s32 v20;v20=0;v19=24;MrsResSlot_Command2(obj->f94->f38->f20,2,&v19,&v20);}
 fn_801DB29C(obj,obj->fB8);SysRequestAdvSE(15,0,0);obj->fBC=80.0f;obj->f58++;break;
 case 21:
-obj->fBC-=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
+obj->fBC-=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 if(obj->fBC>0.0f)break;obj->f58++;
 case 22:
 {s32 v21;s32 v22;v22=0;v21=3;MrsResSlot_Command2(obj->f94->f38->f8,2,&v21,&v22);}{s32 v23;s32 v24;v24=0;v23=lbl_803C52A4[(u32)(obj->f9C-1)];MrsResSlot_Command2(obj->f94->f38->fC,2,&v23,&v24);}{s32 v25;s32 v26;v26=0;v25=25;MrsResSlot_Command2(obj->f94->f38->f20,2,&v25,&v26);}
 {s32 h=MrsGetUnit(0x1000);{s32 flag=1;MrsUnit_PostCommand1(h,0x10001002,&flag);}}
 SysRequestAdvSE(18,0,0);obj->fBC=40.0f;obj->f58++;break;
 case 23:
-obj->fBC-=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
+obj->fBC-=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 if(obj->fBC>0.0f)break;
 obj->f4&=~0x80;{s32 result=obj->items[obj->fB8].id+1;MrsUnit_SetResult(obj,&result);}break;
 }
@@ -562,7 +562,7 @@ void *lbl_80408060[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvS
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_801DB0DC(Obj80408060 *arg0, s32 arg1) {
     s32 MrsResSlot_Command1(s32,s32,void *);
-    T801DA574_obj *fn_80096C94(s32);
+    T801DA574_obj *MrsResSlot_GetParts(s32);
     s32 MrsGetUnit(s32);
     void MrsUnit_PostCommand1(s32,s32,void *);
     
@@ -573,7 +573,7 @@ void fn_801DB0DC(Obj80408060 *arg0, s32 arg1) {
     char *e;
     s32 f,g;
     s32 index;
-    T801D9F34_p *value;
+    T_AdvSelect_ShuffleChoices_p *value;
     Obj80408060 *p;
     s32 offset;
     s32 i;
@@ -583,7 +583,7 @@ void fn_801DB0DC(Obj80408060 *arg0, s32 arg1) {
     MrsResSlot_Command1((arg0->f94->f38)->fC,3,&b);
     c=lbl_8044B870.tag[(u32)(arg0->f9C-1)][arg1];
     handle=MrsResSlot_Command1((arg0->f94->f38)->f8,0x102,&c);
-    fn_80096C94((arg0->f94->f38)->f1C)->fDC=handle;
+    MrsResSlot_GetParts((arg0->f94->f38)->f1C)->fDC=handle;
     p=arg0;
     for(i=0,zero=0;i<arg0->f9C;p = (Obj80408060 *)(p->f8),i++){
         index=p->fA4;
@@ -591,7 +591,7 @@ void fn_801DB0DC(Obj80408060 *arg0, s32 arg1) {
         d=index==arg1;
         q1=arg0->f94; b1=q1->f38;
         MrsResSlot_Command1(*(s32 *)((u8 *)b1->f10+offset),0x105,&d);
-        value=(T801D9F34_p *)arg0->items[index].str;
+        value=(T_AdvSelect_ShuffleChoices_p *)arg0->items[index].str;
         if(value) v2=value->fC; else v2=(char *)gIzEmptyString;
         e=v2;
         q2=arg0->f94; b2=q2->f38;
@@ -634,7 +634,7 @@ typedef struct { u32 id, flags; TagTriple action; } TagEntry;
 typedef struct { TagEntry e[12]; u8 pad[8]; } TagTable;
 static inline u32 SwapTag(u32 tag) { return __lwbrx(&tag, 0); }
 
-void fn_801DB304(void) {
+void AdvSelect_SInit(void) {
 lbl_8044B870.tag[0][0]=SwapTag(0x4E464142);
 lbl_8044B870.tag[0][1]=SwapTag(0x58585858);
 lbl_8044B870.tag[0][2]=SwapTag(0x58585858);
@@ -644,14 +644,14 @@ lbl_8044B870.tag[1][2]=SwapTag(0x58585858);
 lbl_8044B870.tag[2][0]=SwapTag(0x4E464141);
 lbl_8044B870.tag[2][1]=SwapTag(0x4E464142);
 lbl_8044B870.tag[2][2]=SwapTag(0x4E464143);
-(*(TagTable *)lbl_80407F50).e[0].action=(*(TagTriple *)lbl_80408048);
-(*(TagTable *)lbl_80407F50).e[1].action=(*(TagTriple *)lbl_80408054);
-(*(TagTable *)lbl_80407F50).e[2].action=(*(TagTriple *)lbl_80408060);
-(*(TagTable *)lbl_80407F50).e[3].action=lbl_803C9750;
+(*(TagTable *)AdvSelect_CommandTable).e[0].action=(*(TagTriple *)lbl_80408048);
+(*(TagTable *)AdvSelect_CommandTable).e[1].action=(*(TagTriple *)lbl_80408054);
+(*(TagTable *)AdvSelect_CommandTable).e[2].action=(*(TagTriple *)lbl_80408060);
+(*(TagTable *)AdvSelect_CommandTable).e[3].action=lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3158)(void) = (void (*)(void))fn_801DB304;
+__declspec(section ".ctors") static void (*const lbl_803B3158)(void) = (void (*)(void))AdvSelect_SInit;
 #pragma force_active reset
 
 T8044B870 lbl_8044B870 = {0};

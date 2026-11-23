@@ -1,7 +1,7 @@
 /* Functions from 0x803815AC to 0x80381C84, a part of text_803815AC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/IzFileBase.h"
-#include "cpp/Obj803DF4E0.hpp"
+#include "cpp/IzBase.hpp"
 struct Pool_lbl_803DA8A8 {
     char s0[18];
     char s12[16];
@@ -21,7 +21,7 @@ M2C_UNK IzWarning(const void *, ...);
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -140,7 +140,7 @@ s32 IzfsFile_Open(IzfsFile *arg0) {
     }
 }
 
-s32 fn_803817AC(void) {
+s32 IzfsFile_Slot14(void) {
     return 0;
 }
 
@@ -172,7 +172,7 @@ s32 IzfsFile_GetSize(IzfsFile *arg0) {
     }
 }
 
-s32 fn_80381850(void) {
+s32 IzfsFile_Seek(void) {
     return 0;
 }
 
@@ -205,34 +205,34 @@ s32 IzfsFile_Read(IzfsFile *arg0) {
     }
 }
 
-s32 fn_80381938(void) {
+s32 IzfsFile_Slot20(void) {
     return 0;
 }
 
-s32 fn_80381940(void) {
+s32 IzfsFile_ReadStream(void) {
     return 0;
 }
 
-void fn_80381948(Obj804395E4V *arg0) {
+void IzfsFile_OpenSync(Obj804395E4V *arg0) {
     arg0->slot2();
 }
-void fn_80381958(Obj804395E4V *arg0) {
+void IzfsFile_Slot30(Obj804395E4V *arg0) {
     arg0->slot3();
 }
 
-void fn_80381968(ObjVt18 *arg0) {
+void IzfsFile_GetSizeSync(ObjVt18 *arg0) {
     arg0->s4();
 }
 
-void fn_80381978(Obj804395E4V *arg0) {
+void IzfsFile_SeekSync(Obj804395E4V *arg0) {
     arg0->slot8();
 }
 
-void fn_80381988(Obj804395E4V *arg0) {
+void IzfsFile_ReadSync(Obj804395E4V *arg0) {
     arg0->slot5();
 }
 
-void fn_80381998(Obj804395E4V *arg0) {
+void IzfsFile_Slot3C(Obj804395E4V *arg0) {
     arg0->slot6();
 }
 
@@ -281,10 +281,10 @@ extern const struct Pool_lbl_803DA8A8 lbl_803DA8A8 = {
 
 void *IzfsFile_vtbl[18] = {
     0, 0, &IzfsFile_dtor, &IzfsFile_Close,
-    &IzfsFile_Open, &fn_803817AC, &IzfsFile_GetSize, &IzfsFile_Read,
-    &fn_80381938, &fn_80381940, &fn_80381850, &fn_80381948,
-    &fn_80381958, &fn_80381968, &fn_80381988, &fn_80381998,
-    &fn_80381978, 0
+    &IzfsFile_Open, &IzfsFile_Slot14, &IzfsFile_GetSize, &IzfsFile_Read,
+    &IzfsFile_Slot20, &IzfsFile_ReadStream, &IzfsFile_Seek, &IzfsFile_OpenSync,
+    &IzfsFile_Slot30, &IzfsFile_GetSizeSync, &IzfsFile_ReadSync, &IzfsFile_Slot3C,
+    &IzfsFile_SeekSync, 0
 };
 
 extern void *IzLockable_vtbl[5];

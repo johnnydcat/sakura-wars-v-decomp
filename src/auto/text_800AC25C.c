@@ -1,11 +1,11 @@
 /* Functions from 0x800AC25C to 0x800ADB50, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DFE00.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/GnkTask.h"
+#include "cls/IzBase.h"
 #include "cls/GnuParts.h"
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803EC1F8: vtable lbl_803EC1F8 (auto/text_800AC25C.c); ctor/dtor fn_800AC25C, fn_800AC2D8; alloc size 0x50; base Obj803DFE00 */
-typedef struct Obj803EC1F8 {
+/* DivCgData: vtable DivCgData_vtbl (auto/text_800AC25C.c); ctor/dtor DivCgData_ctor, DivCgData_dtor; alloc size 0x50; base GnkTask */
+typedef struct DivCgData {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -19,13 +19,13 @@ typedef struct Obj803EC1F8 {
     s32 f28;
     u8 p2C[0x8];
     s32 f34;
-    struct Obj803EC1F8_f38 *f38;
+    struct DivCgData_f38 *f38;
     s32 f3C;
     s32 f40;
     union { f32 f44; u8 *f44_1; struct S800AC6A4_tex **f44_2; };      /* textures */
     f32 f48;
     s32 f4C;
-} Obj803EC1F8;
+} DivCgData;
 /* S800AC6A4_data: pointer type inferred from use (tinf): DivCg_Draw:data */
 #define S800AC6A4_data_MEMBERS \
     u8 p0[0x4]; \
@@ -59,7 +59,7 @@ typedef struct S800AC6A4_strip {
     f32 f1C;
     StripVtx vtx[3];            /* f4 vertices */
 } S800AC6A4_strip;
-/* S800AC6A4_tex: a texture of the list Obj803EC1F8.f44 (its image header at 0x68: IzTexInfo_GetWidth = width, IzTexInfo_GetHeight = height) */
+/* S800AC6A4_tex: a texture of the list DivCgData.f44 (its image header at 0x68: IzTexInfo_GetWidth = width, IzTexInfo_GetHeight = height) */
 typedef struct S800AC6A4_texhdr {
     u32 f0;
     u16 w;
@@ -69,7 +69,7 @@ typedef struct S800AC6A4_tex {
     u8 p0[0x68];
     S800AC6A4_texhdr f68;
 } S800AC6A4_tex;
-/* S800AD508_arg1: pointer type inferred from use (tinf): fn_800AD508:arg1, fn_800AD508:data */
+/* S800AD508_arg1: pointer type inferred from use (tinf): DivCgData_Setup:arg1, DivCgData_Setup:data */
 typedef struct S800AD508_arg1 {
     u32 f0;
     u32 f4;
@@ -80,14 +80,14 @@ typedef struct S800AD508_arg1 {
     union { f32 f18; u32 f18_1; };
     union { f32 f1C; u32 f1C_1; };
 } S800AD508_arg1;
-/* S800AC6A4_strip: pointer type inferred from use (tinf): fn_800AD508:count, fn_800AD508:id, fn_800AD508:offset, fn_800AD508:record, fn_800AD508:v */
-/* S800AD508_group: pointer type inferred from use (tinf): fn_800AD508:group */
+/* S800AC6A4_strip: pointer type inferred from use (tinf): DivCgData_Setup:count, DivCgData_Setup:id, DivCgData_Setup:offset, DivCgData_Setup:record, DivCgData_Setup:v */
+/* S800AD508_group: pointer type inferred from use (tinf): DivCgData_Setup:group */
 #define S800AD508_group_MEMBERS \
     u16 f0; \
     s16 f2; \
     u32 f4;
 typedef struct S800AD508_group { S800AD508_group_MEMBERS } S800AD508_group;
-/* S_SetColors_800AC6A4_p1: pointer type inferred from use (tinf): SetColors_800AC6A4:v, DivCg_Draw:v, DivCg_Draw:verts, fn_800AD88C:arg5 */
+/* S_SetColors_800AC6A4_p1: pointer type inferred from use (tinf): SetColors_800AC6A4:v, DivCg_Draw:v, DivCg_Draw:verts, DivCg_DrawGrid:arg5 */
 #define S_SetColors_800AC6A4_p1_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -115,17 +115,17 @@ typedef struct S800AD508_group { S800AD508_group_MEMBERS } S800AD508_group;
     s32 f5C;
 typedef struct S_SetColors_800AC6A4_p1 { S_SetColors_800AC6A4_p1_MEMBERS } S_SetColors_800AC6A4_p1;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803EC1F8_f38 Obj803EC1F8_f38;
+typedef struct DivCgData_f38 DivCgData_f38;
 typedef struct DivCg DivCg;
 typedef struct T_fn_800AD508_record T_fn_800AD508_record;
-#define Obj803EC1F8_f38_MEMBERS \
+#define DivCgData_f38_MEMBERS \
     u8 p0[0xC]; \
     s32 fC; \
     s32 f10; \
     u8 p14[0x4]; \
     f32 f18; \
     f32 f1C;
-struct Obj803EC1F8_f38 { Obj803EC1F8_f38_MEMBERS };
+struct DivCgData_f38 { DivCgData_f38_MEMBERS };
 #define T_fn_800AD508_record_MEMBERS \
     u32 f0; \
     u32 f4; \
@@ -148,7 +148,7 @@ typedef struct T_fn_800AD508_record_2 T_fn_800AD508_record_2;
 struct T_fn_800AD508_record_2 { T_fn_800AD508_record_2_MEMBERS };
 extern const char lbl_803B9100[];
 extern void *DivCg_vtbl[];
-extern void *lbl_803EC1F8[];
+extern void *DivCgData_vtbl[];
 
 f32 IzFSqrt(f32);
 static inline f32 MtxScale_800AC6A4(const f32 *m) {
@@ -157,7 +157,7 @@ static inline f32 MtxScale_800AC6A4(const f32 *m) {
     return IzFSqrt(sx * sy);
 }
 typedef struct Vtx18_800AC6A4 { f32 x, y, z, u, v; u32 c; } Vtx18_800AC6A4;
-u32 fn_800AD3B4(DivCg *, s32, s32);
+u32 DivCg_GetCornerColor(DivCg *, s32, s32);
 static inline void SetColors_800AC6A4(DivCg *obj, Vtx18_800AC6A4 *v, s32 count, f32 w, f32 h) {
     s32 i;
     s32 n = count;
@@ -169,7 +169,7 @@ static inline void SetColors_800AC6A4(DivCg *obj, Vtx18_800AC6A4 *v, s32 count, 
         y = (s32)(255.0f * (v->y / h));
         if (y > 0xFF) y = 0xFF;
         if (y < 0) y = 0;
-        v->c = fn_800AD3B4(obj, x, y);
+        v->c = DivCg_GetCornerColor(obj, x, y);
         v++;
     }
 }
@@ -220,17 +220,17 @@ extern Triple SysOption_State1_pmf;
 
 M2C_UNK IzMemCopy(s32,s32,s32);
 
-void fn_800B3E2C(void *arg0, s32 arg1);
+void GnuGetScreenRect(void *arg0, s32 arg1);
 
-void * fn_800ABAC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void * GnuChunkDecoder_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-s32 fn_800AC05C(void *arg0);
+s32 GnuChunkDecoder_GetBuffer(void *arg0);
 
-void *fn_800AC25C(Obj803EC1F8 *arg0, s32 arg1, s32 arg2) {
+void *DivCgData_ctor(DivCgData *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkTask_ctor2(void *, s32);
 
     GnkTask_ctor2(arg0, arg1);
-    arg0->f10 = lbl_803EC1F8;
+    arg0->f10 = DivCgData_vtbl;
     arg0->f38 = 0;
     arg0->f3C = 0;
     arg0->f40 = 0;
@@ -245,11 +245,11 @@ void *fn_800AC25C(Obj803EC1F8 *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
 extern "C" void OSSleepTicks(u64);
 extern "C" s32 HyTexture_IsReady(void *);
-extern "C" void *fn_800AC2D8(Obj803EC1F8 *arg0, s32 arg1) {
+extern "C" void *DivCgData_dtor(DivCgData *arg0, s32 arg1) {
 
 VTask *p;
 if(arg0!=NULL) {
-arg0->f10=lbl_803EC1F8;
+arg0->f10=DivCgData_vtbl;
 if(arg0->f4C==2) {
 while(HyTexture_IsReady((void *)arg0->f40)==0)
 OSSleepTicks((s64)5 * ((*(u32 *)0x800000F8 / 4) / 1000));
@@ -266,11 +266,11 @@ return arg0;
 }
 #pragma cplusplus reset
 
-void fn_800AD508(Obj803EC1F8 *, S800AD508_arg1 *);
+void DivCgData_Setup(DivCgData *, S800AD508_arg1 *);
 void *HyTexture_ctor(void *, s32, s32);
 void *GnkNew(s32);
 #pragma cplusplus on
-extern "C" void fn_800AC3D8(Obj803EC1F8 *arg0) {
+extern "C" void DivCgData_Phase2Pre(DivCgData *arg0) {
     void* obj;
     u8* p;
     u32 v;
@@ -283,7 +283,7 @@ extern "C" void fn_800AC3D8(Obj803EC1F8 *arg0) {
     case 0:
         p = *(u8**)(&arg0->f34);
         v = *(u32*)(p + 8);
-        fn_800AD508(arg0, (S800AD508_arg1 *)(p + ((v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24))));
+        DivCgData_Setup(arg0, (S800AD508_arg1 *)(p + ((v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24))));
         (arg0->f4C)++;
     case 1:
         v = *(u32*)(*(u8**)(&arg0->f3C) + 4);
@@ -293,7 +293,7 @@ extern "C" void fn_800AC3D8(Obj803EC1F8 *arg0) {
             goto fail;
         obj = GnkNew(0x48);
         if (obj != 0)
-            obj = HyTexture_ctor(obj, fn_800AC05C(*(void**)(&arg0->f3C)), 0);
+            obj = HyTexture_ctor(obj, GnuChunkDecoder_GetBuffer(*(void**)(&arg0->f3C)), 0);
         *(void**)(&arg0->f40) = obj;
     case 2:
         arg0->f4C = 2;
@@ -355,15 +355,15 @@ extern "C" void *DivCg_dtor(DivCg *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-void fn_800AC630(Obj803EC1F8 *arg0) {
-    M2C_UNK fn_80392E38(void *, s32);
+void fn_800AC630(DivCgData *arg0) {
+    M2C_UNK IzTex_Split4x4(void *, s32);
     s32 i;
     s32 count;
 
     i = 0;
     count = arg0->f3C;
     while (i < count) {
-        fn_80392E38(&arg0->f44_2[i]->f68, 0);
+        IzTex_Split4x4(&arg0->f44_2[i]->f68, 0);
         i++;
     }
 }
@@ -372,11 +372,11 @@ s32 IzTexInfo_GetWidth();
 s32 IzTexInfo_GetHeight();
 static inline u32 TexGetW_800AC6A4(S800AC6A4_tex *t) { return IzTexInfo_GetWidth(&t->f68); }
 static inline u32 TexGetH_800AC6A4(S800AC6A4_tex *t) { return IzTexInfo_GetHeight(&t->f68); }
-static inline u32 TexW_800AC6A4(Obj803EC1F8 *o, s32 idx) {
+static inline u32 TexW_800AC6A4(DivCgData *o, s32 idx) {
     if (idx < o->f3C) return TexGetW_800AC6A4(o->f44_2[idx]);
     return 0;
 }
-static inline u32 TexH_800AC6A4(Obj803EC1F8 *o, s32 idx) {
+static inline u32 TexH_800AC6A4(DivCgData *o, s32 idx) {
     if (idx < o->f3C) return TexGetH_800AC6A4(o->f44_2[idx]);
     return 0;
 }
@@ -387,19 +387,19 @@ __declspec(section ".rodata") C16 lbl_803B9088 = { { 0, 1, 2, 3 } };
 void DivCg_Draw(DivCg *arg0) {
     typedef Vtx18_800AC6A4 V18;
     void *GnkNew(s32);
-    void fn_800AC630(Obj803EC1F8 *);
-    s32 fn_800AD814(DivCg *, f32, f32, u16, u16);
-    void fn_800AD88C(s32, s32, s32, s32, StripVtx *, S_SetColors_800AC6A4_p1 *, s32);
-    void fn_800B3E2C(void *, s32);
+    void fn_800AC630(DivCgData *);
+    s32 DivCg_GetGridIndex(DivCg *, f32, f32, u16, u16);
+    void DivCg_DrawGrid(s32, s32, s32, s32, StripVtx *, S_SetColors_800AC6A4_p1 *, s32);
+    void GnuGetScreenRect(void *, s32);
     M2C_UNK HyPrim_Begin();
     M2C_UNK HyPrim_End();
-    M2C_UNK fn_8036E4CC(s32, u32);
+    M2C_UNK HyPrim_BeginPacket(s32, u32);
     M2C_UNK HyPrim_SetTextureUnit();
-    M2C_UNK fn_8036E624();
-    M2C_UNK fn_8036E664(s32);
-    M2C_UNK fn_8036E6B8();
-    M2C_UNK fn_8036E6F8(s32, s32, s32);
-    M2C_UNK fn_8036E770();
+    M2C_UNK HyPrim_SetTexFilter();
+    M2C_UNK HyPrim_SetBlendMode(s32);
+    M2C_UNK HyPrim_SetTexWrap();
+    M2C_UNK HyPrim_AddTexVerts(s32, s32, s32);
+    M2C_UNK HyPrim_AddFlatVerts();
     void *HyTexture_ctor3();
     void HyTexUnit_SetPalette(s32, s32);
     s32 IzTexInfo_GetWidth();
@@ -469,7 +469,7 @@ void DivCg_Draw(DivCg *arg0) {
             OSSleepTicks((s64)5 * ((*(u32 *)0x800000F8 / 4) / 1000));
         }
         if (arg0->f118 != 0) {
-            Obj803EC1F8 *o;
+            DivCgData *o;
             s32 ii;
             s32 off;
             s32 t = arg0->f118;
@@ -485,7 +485,7 @@ void DivCg_Draw(DivCg *arg0) {
     }
     w = arg0->f110->f44;
     h = arg0->f110->f48;
-    fn_800B3E2C(rect, 0);
+    GnuGetScreenRect(rect, 0);
     mtx = (u8 *)&arg0->f14;
     scale = MtxScale_800AC6A4(mtx);
     vis = 1;
@@ -501,7 +501,7 @@ void DivCg_Draw(DivCg *arg0) {
     S800AC6A4_hdr *vS800AC6A4_hdr = (S800AC6A4_hdr *)hdr;
     strip = (S800AC6A4_strip *)(hdr + vS800AC6A4_hdr->f4);
     HyPrim_Begin();
-    fn_8036E4CC(3, 1);
+    HyPrim_BeginPacket(3, 1);
     if (vis) {
         col = arg0->f84;
         multi = 0;
@@ -555,11 +555,11 @@ void DivCg_Draw(DivCg *arg0) {
             }
             if (lastTex != strip->f0) {
                 HyPrim_SetTextureUnit(arg0->f114, strip->f0);
-                fn_8036E664(arg0->f98);
+                HyPrim_SetBlendMode(arg0->f98);
                 lastTex = strip->f0;
             }
-            fn_8036E6B8(3);
-            fn_8036E624(colors.c[lbl_8056FE58]);
+            HyPrim_SetTexWrap(3);
+            HyPrim_SetTexFilter(colors.c[lbl_8056FE58]);
             texWidth = TexW_800AC6A4(arg0->f114, strip->f0);
             texHeight = TexH_800AC6A4(arg0->f114, strip->f0);
             q20.p = &strip->vtx[0];
@@ -571,18 +571,18 @@ void DivCg_Draw(DivCg *arg0) {
             b = 0;
             if (arg0->f124 == 1) {
                 {
-                Obj803EC1F8 *vObj803EC1F8 = (Obj803EC1F8 *)arg0->f114;
+                DivCgData *vObj803EC1F8 = (DivCgData *)arg0->f114;
                 tex = vObj803EC1F8->f44_2[strip->f0];
                 }
-                a = fn_800AD814(arg0, strip->vtx[0].u, strip->vtx[0].v, tex->f68.w, tex->f68.h);
-                b = fn_800AD814(arg0, strip->vtx[2].u, strip->vtx[2].v, tex->f68.w, tex->f68.h);
+                a = DivCg_GetGridIndex(arg0, strip->vtx[0].u, strip->vtx[0].v, tex->f68.w, tex->f68.h);
+                b = DivCg_GetGridIndex(arg0, strip->vtx[2].u, strip->vtx[2].v, tex->f68.w, tex->f68.h);
                 j = 1;
             }
             v = verts;
             flag = 0;
             for (qi = 0; qi < nquads; qi++) {
                 if (j) {
-                    fn_800AD88C((s32)(4.0f * (strip->vtx[2].u - strip->vtx[0].u)),
+                    DivCg_DrawGrid((s32)(4.0f * (strip->vtx[2].u - strip->vtx[0].u)),
                                 (s32)(4.0f * (strip->vtx[2].v - strip->vtx[0].v)),
                                 a, b, q20.p, (S_SetColors_800AC6A4_p1 *)v, col);
                 } else {
@@ -617,7 +617,7 @@ void DivCg_Draw(DivCg *arg0) {
                 SetColors_800AC6A4(arg0, verts, nquads * 4, w, h);
             }
             if (flag) {
-                fn_8036E6F8((s32)verts, nquads * 4, 4);
+                HyPrim_AddTexVerts((s32)verts, nquads * 4, 4);
             }
             if (ntris > 0) {
                 v = verts;
@@ -644,13 +644,13 @@ void DivCg_Draw(DivCg *arg0) {
                 if (multi) {
                     SetColors_800AC6A4(arg0, verts, nquads * 4, w, h);
                 }
-                fn_8036E6F8((s32)verts, ntris * 3, 3);
+                HyPrim_AddTexVerts((s32)verts, ntris * 3, 3);
             }
             strip = (S800AC6A4_strip *)(&strip->vtx[1] + (strip->f4 - 1));
         }
     }
     if (arg0->f120 & 0x80) {
-        fn_8036E4CC(8, 1);
+        HyPrim_BeginPacket(8, 1);
         strip = (S800AC6A4_strip *)(hdr + vS800AC6A4_hdr->f4);
         for (k = 0; k < vS800AC6A4_hdr->f2; k++) {
             tri[0][2] = tri[1][2] = tri[2][2] = 0.0f;
@@ -658,11 +658,11 @@ void DivCg_Draw(DivCg *arg0) {
                 { f32 x,y; y=strip->vtx[0].y; x=strip->vtx[0].x; tri[0][0]=x; tri[0][1]=y; }
                 { f32 x,y; y=strip->vtx[j + 1].y; x=strip->vtx[j + 1].x; tri[1][0]=x; tri[1][1]=y; }
                 { f32 x,y; y=strip->vtx[j + 2].y; x=strip->vtx[j + 2].x; tri[2][0]=x; tri[2][1]=y; }
-                fn_8036E770(tri, 3, 3, -1);
+                HyPrim_AddFlatVerts(tri, 3, 3, -1);
             }
             { f32 x,y; y=strip->vtx[0].y; x=strip->vtx[0].x; tri[0][0]=x; tri[0][1]=y; }
             { f32 x,y; y=strip->vtx[j + 1].y; x=strip->vtx[j + 1].x; tri[1][0]=x; tri[1][1]=y; }
-            fn_8036E770(tri, 2, 2, -1);
+            HyPrim_AddFlatVerts(tri, 2, 2, -1);
             strip = (S800AC6A4_strip *)(&strip->vtx[1] + (strip->f4 - 1));
         }
     }
@@ -670,26 +670,26 @@ void DivCg_Draw(DivCg *arg0) {
     HyPrim_End();
 }
 
-u32 fn_800AD3B4(DivCg *arg0, s32 arg1, s32 arg2) {
-    u32 fn_800AD438(DivCg *, u32, u32, s32);
+u32 DivCg_GetCornerColor(DivCg *arg0, s32 arg1, s32 arg2) {
+    u32 DivCg_LerpColor(DivCg *, u32, u32, s32);
     u32 temp_r31;
 
-    temp_r31 = fn_800AD438(arg0, arg0->f84, arg0->f8C, arg1);
-    return fn_800AD438(arg0, temp_r31, fn_800AD438(arg0, arg0->f88, arg0->f90, arg1), arg2);
+    temp_r31 = DivCg_LerpColor(arg0, arg0->f84, arg0->f8C, arg1);
+    return DivCg_LerpColor(arg0, temp_r31, DivCg_LerpColor(arg0, arg0->f88, arg0->f90, arg1), arg2);
 }
 
-u32 fn_800AD438(DivCg *arg0, u32 arg1, u32 arg2, s32 arg3);
-u32 fn_800AD438(DivCg *arg0, u32 arg1, u32 arg2, s32 arg3) {
-    s32 fn_800AD4D0(DivCg *, s32, s32, s32);
+u32 DivCg_LerpColor(DivCg *arg0, u32 arg1, u32 arg2, s32 arg3);
+u32 DivCg_LerpColor(DivCg *arg0, u32 arg1, u32 arg2, s32 arg3) {
+    s32 DivCg_LerpByte(DivCg *, s32, s32, s32);
 
-    return (fn_800AD4D0(arg0, arg1 >> 24, arg2 >> 24, arg3) << 24)
-         | ((fn_800AD4D0(arg0, (arg1 >> 16) & 0xFF, (arg2 >> 16) & 0xFF, arg3) & 0xFF) << 16)
-         | ((fn_800AD4D0(arg0, (arg1 >> 8) & 0xFF, (arg2 >> 8) & 0xFF, arg3) & 0xFF) << 8)
-         | (fn_800AD4D0(arg0, arg1 & 0xFF, arg2 & 0xFF, arg3) & 0xFF);
+    return (DivCg_LerpByte(arg0, arg1 >> 24, arg2 >> 24, arg3) << 24)
+         | ((DivCg_LerpByte(arg0, (arg1 >> 16) & 0xFF, (arg2 >> 16) & 0xFF, arg3) & 0xFF) << 16)
+         | ((DivCg_LerpByte(arg0, (arg1 >> 8) & 0xFF, (arg2 >> 8) & 0xFF, arg3) & 0xFF) << 8)
+         | (DivCg_LerpByte(arg0, arg1 & 0xFF, arg2 & 0xFF, arg3) & 0xFF);
 }
 
-s32 fn_800AD4D0(DivCg *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 fn_800AD4D0(DivCg *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 DivCg_LerpByte(DivCg *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 DivCg_LerpByte(DivCg *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp;
 
     if (arg2 >= arg1) {
@@ -702,7 +702,7 @@ s32 fn_800AD4D0(DivCg *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-void fn_800AD508(Obj803EC1F8 *arg0,S800AD508_arg1 *data)
+void DivCgData_Setup(DivCgData *arg0,S800AD508_arg1 *data)
 {
   s32 GnkNewArray(s32);
   M2C_UNK IzMemCopy(s32, s32, s32);
@@ -758,7 +758,7 @@ void fn_800AD508(Obj803EC1F8 *arg0,S800AD508_arg1 *data)
   arg1->f18_1 = __lwbrx(&h6, 0);
   h7 = arg1->f1C;
   arg1->f1C_1 = __lwbrx(&h7, 0);
-  arg0->f38 = (Obj803EC1F8_f38 *)(GnkNewArray(arg1->f14));
+  arg0->f38 = (DivCgData_f38 *)(GnkNewArray(arg1->f14));
   IzMemCopy((s32)arg0->f38, (s32) arg1, arg1->f14);
   arg0->f44 = arg0->f38->f18;
   arg0->f48 = arg0->f38->f1C;
@@ -769,7 +769,7 @@ void fn_800AD508(Obj803EC1F8 *arg0,S800AD508_arg1 *data)
     obj = GnkTask_New(0x58);
     if (obj)
     {
-      obj = fn_800ABAC8(obj, (s32) arg0, (s32) tail, 0, 0);
+      obj = GnuChunkDecoder_ctor(obj, (s32) arg0, (s32) tail, 0, 0);
     }
     arg0->f3C = (s32)(obj);
   }
@@ -886,8 +886,8 @@ void fn_800AD508(Obj803EC1F8 *arg0,S800AD508_arg1 *data)
   }
 
 }
-s32 fn_800AD814(DivCg *obj, f32 arg0, f32 arg1, u16 w, u16 h);
-s32 fn_800AD814(DivCg *obj, f32 arg0, f32 arg1, u16 w, u16 h) {
+s32 DivCg_GetGridIndex(DivCg *obj, f32 arg0, f32 arg1, u16 w, u16 h);
+s32 DivCg_GetGridIndex(DivCg *obj, f32 arg0, f32 arg1, u16 w, u16 h) {
     s32 table[5][5] = {
         { 0, 1, 2, 3, 4 },
         { 4, 5, 6, 7, 8 },
@@ -901,10 +901,10 @@ s32 fn_800AD814(DivCg *obj, f32 arg0, f32 arg1, u16 w, u16 h) {
     return table[y][x];
 }
 
-void fn_800AD88C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, StripVtx *arg4, S_SetColors_800AC6A4_p1 *arg5, s32 arg6);
-void fn_800AD88C(s32 arg0, s32 arg1, s32 arg2, s32 arg3,StripVtx *arg4,S_SetColors_800AC6A4_p1 *arg5, s32 arg6) {
-    M2C_UNK fn_8036E5F0(s32, s32);
-    M2C_UNK fn_8036E6F8(s32, s32, s32);
+void DivCg_DrawGrid(s32 arg0, s32 arg1, s32 arg2, s32 arg3, StripVtx *arg4, S_SetColors_800AC6A4_p1 *arg5, s32 arg6);
+void DivCg_DrawGrid(s32 arg0, s32 arg1, s32 arg2, s32 arg3,StripVtx *arg4,S_SetColors_800AC6A4_p1 *arg5, s32 arg6) {
+    M2C_UNK HyPrim_AddTextureTile(s32, s32);
+    M2C_UNK HyPrim_AddTexVerts(s32, s32, s32);
 
     f32 sp[8];
     f32 c, a, temp_f29, b, temp_f27, temp_f26, temp_f25, d;
@@ -937,7 +937,7 @@ loop_5:
         goto check3;
 loop_3:
         {
-            fn_8036E5F0(arg2, arg3);
+            HyPrim_AddTextureTile(arg2, arg3);
             {
                 f32 y = arg4[1].y + b;
                 f32 x = arg4[0].x + sp[5];
@@ -978,7 +978,7 @@ loop_3:
             arg5->f54 = temp_f27;
             arg5->f58 = temp_f29;
             arg5->f5C = arg6;
-            fn_8036E6F8((s32)arg5,4,4);
+            HyPrim_AddTexVerts((s32)arg5,4,4);
             arg2 += 1;
             var_r30 += 1;
             sp[4] += temp_f26;
@@ -1004,7 +1004,7 @@ check5:
     }
 }
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 M2C_UNK GnuParts_ctor(void *arg0);
 
@@ -1012,7 +1012,7 @@ void GnuParts_CalcMatrix(Transform7230 *arg0);
 
 void GnuParts_ResetState(void *arg0, void *arg1);
 
-s32 fn_800B7520(void);
+s32 GnuParts_GetNodeIndex(void);
 
 u8 GnuMovie_vtbl[];
 
@@ -1029,11 +1029,11 @@ void IzTask_CanDelete();
 void IzTask_Slot30();
 void *DivCg_vtbl[8] = {
     0, 0, &DivCg_dtor, &DivCg_Draw,
-    &GnuParts_ResetState, &fn_800B7520, &GnuParts_CalcMatrix, 0
+    &GnuParts_ResetState, &GnuParts_GetNodeIndex, &GnuParts_CalcMatrix, 0
 };
-void *lbl_803EC1F8[14] = {
-    0, 0, &fn_800AC2D8, &IzTask_Phase1Pre,
-    &IzTask_Phase1Post, &fn_800AC3D8, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+void *DivCgData_vtbl[14] = {
+    0, 0, &DivCgData_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &DivCgData_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill
 };

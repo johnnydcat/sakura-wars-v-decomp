@@ -1,8 +1,8 @@
 /* Functions from 0x803AA360 to 0x803AE7C4, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/IzBase.h"
 #include "cls/IzStrIter.h"
-/* IzTask: vtable lbl_80439F30 (auto/text_803AA360.c); ctor/dtor IzTask_ctor, IzTask_ctor2, IzTask_dtor; base Obj803DF4E0 (as in cls/IzTask.h; member types as this unit uses them) */
+/* IzTask: vtable IzTask_vtbl (auto/text_803AA360.c); ctor/dtor IzTask_ctor, IzTask_ctor2, IzTask_dtor; base IzBase (as in cls/IzTask.h; member types as this unit uses them) */
 typedef struct IzTask {
     s32 f0;
     u32 f4;
@@ -81,7 +81,7 @@ typedef struct T803AA400_state { T803AA400_state_MEMBERS } T803AA400_state;
     u32 f8; \
     u32 fC;
 typedef struct T803AB124_q { T803AB124_q_MEMBERS } T803AB124_q;
-/* T803AB520_arg1: object behind fn_803AB520:arg1 (inferred from its accesses, s51) */
+/* T803AB520_arg1: object behind IzCcol_GetEntryBounds:arg1 (inferred from its accesses, s51) */
 #define T803AB520_arg1_MEMBERS \
     u8 p0[0x10]; \
     f32 f10; \
@@ -149,7 +149,7 @@ typedef struct T803AE6B4_p {
     u8 p6[0x6]; \
     void *fC;
 typedef struct S803AABF8 { S803AABF8_MEMBERS } S803AABF8;
-/* S803AB03C: first parameter of fn_803AB03C */
+/* S803AB03C: first parameter of IzVu_CompilePrimBlock */
 #define S803AB03C_MEMBERS \
     u8 p0[0x10]; \
     s32 f10;
@@ -161,12 +161,12 @@ typedef struct S803AB03C { S803AB03C_MEMBERS } S803AB03C;
     u32 f8; \
     u16 fC;
 typedef struct S803AB124 { S803AB124_MEMBERS } S803AB124;
-/* S803AB440: first parameter of fn_803AB474 */
+/* S803AB440: first parameter of IzCcol_GetGroupItems */
 #define S803AB440_MEMBERS \
     u8 p0[0xC]; \
     s32 fC;
 typedef struct S803AB440 { S803AB440_MEMBERS } S803AB440;
-/* S803AB48C: first parameter of fn_803AB48C */
+/* S803AB48C: first parameter of IzCcol_GetItem */
 #define S803AB48C_MEMBERS \
     u32 f0; \
     u8 p4[0xC]; \
@@ -206,11 +206,11 @@ typedef struct S803AD450 { S803AD450_MEMBERS } S803AD450;
     s32 f8; \
     s32 fC[0x40]; /* hash buckets */
 typedef struct S803AE4B4 { S803AE4B4_MEMBERS } S803AE4B4;
-/* IzTaskSystem: vtable IzTaskSystem_vtbl (auto/text_803AA360.c); ctor/dtor IzTaskSystem_ctor, IzTaskSystem_dtor; alloc size 0x24; base Obj803DF4E0 */
+/* IzTaskSystem: vtable IzTaskSystem_vtbl (auto/text_803AA360.c); ctor/dtor IzTaskSystem_ctor, IzTaskSystem_dtor; alloc size 0x24; base IzBase */
 #define Obj80439F68_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct IzTaskSystem { Obj80439F68_MEMBERS } IzTaskSystem;
-/* Obj80439F78: vtable IzSjisStrIter_vtbl (auto/text_803AA360.c) */
+/* IzSjisStrIter: vtable IzSjisStrIter_vtbl (auto/text_803AA360.c) */
 #define Obj80439F78_MEMBERS \
     u8 p0[0xC]; \
     u8 fC; \
@@ -218,7 +218,7 @@ typedef struct IzTaskSystem { Obj80439F68_MEMBERS } IzTaskSystem;
     u8 fE; \
     u8 pF[0x1]; \
     s32 f10;
-typedef struct Obj80439F78 { Obj80439F78_MEMBERS } Obj80439F78;
+typedef struct IzSjisStrIter { Obj80439F78_MEMBERS } IzSjisStrIter;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_803AA400_entry T_fn_803AA400_entry;
 typedef struct T_fn_803AA760_arg0 T_fn_803AA760_arg0;
@@ -292,7 +292,7 @@ static inline void ReleaseRefAEFF4(void **slot) {
 
 typedef struct StringRep803AC148 { s32 capacity, length, refcount; u8 data[1]; } StringRep803AC148;
 
-extern void *lbl_80439F30[14];
+extern void *IzTask_vtbl[14];
 
 static inline s32 StrAppendBuffer(s32 *out, s32 rep, char *data, s32 length) {
     s32 IzStringRep_Create();
@@ -361,7 +361,7 @@ typedef struct { s32 x; s32 y; } SwPair;
 
 void IzStdMemcpy(void);
 
-void fn_803A27C0(void);
+void IzVu_GetWorkBase(void);
 
 s32 IzAlloc32(s32 arg0);
 
@@ -369,22 +369,22 @@ void IzFree32(s32 arg0);
 
 s32 fn_803A3048(void *arg0, u32 arg1);
 
-void fn_803A3764(s32 high,u32 low,void *arg2);
+void IzVu_ConvertGsAlpha(s32 high,u32 low,void *arg2);
 
-s32 fn_803A4B28(void *arg0);
+s32 IzVu_FlushMesh(void *arg0);
 
 void IzVu_InitContext(void *arg0, s32 arg1, s32 arg2);
 
 void IzDma_ExecuteChain(void *arg0,void *arg1);
 
-s32 fn_803A8D24(void *arg0, void *arg1);
+s32 IzVuPkt_Parse(void *arg0, void *arg1);
 
-s32 fn_803A9B84(s32 arg0, s32 arg1, s32 arg2, void *arg3);
+s32 IzVif_ConvertEntry(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 
-s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count);
+s32 IzVif_ExecuteConvert(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count);
 
 s32 IzVif_ConvertPacket(s32 arg0, s32 arg1, s32 arg2, const u8 *data, s32 size) {
-    s32 fn_803A9C20();
+    s32 IzVif_ExecuteConvert();
     u32 kind;
     u32 v;
 
@@ -400,7 +400,7 @@ s32 IzVif_ConvertPacket(s32 arg0, s32 arg1, s32 arg2, const u8 *data, s32 size) 
         if (kind == 0x30000000 || kind == 0x40000000 || kind == 0) {
             return 0;
         }
-        if (fn_803A9C20(arg0, arg1, arg2, data + 0x10, size - 4) == 0) {
+        if (IzVif_ExecuteConvert(arg0, arg1, arg2, data + 0x10, size - 4) == 0) {
             return 0;
         }
     }
@@ -409,7 +409,7 @@ s32 IzVif_ConvertPacket(s32 arg0, s32 arg1, s32 arg2, const u8 *data, s32 size) 
 
 s32 IzVif_ConvertChain(IzStrIter *arg0, const T803AA400_arg1 *arg1) {
 #pragma dont_inline on
-s32 fn_803A9C20();
+s32 IzVif_ExecuteConvert();
 u8 buffer[0x4000];
 T803AA400_state state;
 s32 i;
@@ -451,12 +451,12 @@ state.f28[8]=0;
 state.f28[9]=0;
 state.f28[10]=0;
 if(!IzVif_ConvertPacket((s32)arg0,(s32)buffer,(s32)context,entry->fC,entry->f4)) return 0;
-if(!fn_803A9B84((s32)arg0,(s32)buffer,(s32)context,entry)) return 0;
+if(!IzVif_ConvertEntry((s32)arg0,(s32)buffer,(s32)context,entry)) return 0;
 for(i=1,entry++;i<arg1->f0;i++,entry++) {
-if(!fn_803A9C20((s32)arg0,(s32)buffer,(s32)&state,entry->fC,entry->f4)) return 0;
-if(!fn_803A9B84((s32)arg0,(s32)buffer,(s32)&state,entry)) return 0;
+if(!IzVif_ExecuteConvert((s32)arg0,(s32)buffer,(s32)&state,entry->fC,entry->f4)) return 0;
+if(!IzVif_ConvertEntry((s32)arg0,(s32)buffer,(s32)&state,entry)) return 0;
 }
-return fn_803A9C20((s32)arg0,(s32)buffer,(s32)&state,arg1->f10,arg1->fC) != 0;
+return IzVif_ExecuteConvert((s32)arg0,(s32)buffer,(s32)&state,arg1->f10,arg1->fC) != 0;
 }
 
 s32 HyModelData_CompileMesh(IzTask *arg0, u32 arg1, void *arg2) {
@@ -488,7 +488,7 @@ s32 HyModelData_CompileMesh(IzTask *arg0, u32 arg1, void *arg2) {
 
 s32 HyModelData_CompilePrim(IzStrIter *arg0, u32 arg1, s32 arg2) {
     void IzDma_ExecuteChain(void *, void *);
-    s32 fn_803A8D24(void *, void *);
+    s32 IzVuPkt_Parse(void *, void *);
 
     switch (arg1) {
     default:
@@ -496,7 +496,7 @@ s32 HyModelData_CompilePrim(IzStrIter *arg0, u32 arg1, s32 arg2) {
             arg0->f1D8 = 0;
             IzDma_ExecuteChain(arg0, (void *) arg2);
             if (arg0->f10 >= 3) {
-                return fn_803A4B28(arg0);
+                return IzVu_FlushMesh(arg0);
             }
             arg0->f8 = 0;
             arg0->f10 = 0;
@@ -505,9 +505,9 @@ s32 HyModelData_CompilePrim(IzStrIter *arg0, u32 arg1, s32 arg2) {
     case 3:
         if (arg2) {
             arg0->f1D8 = 0;
-            fn_803A8D24(arg0, (void *) arg2);
+            IzVuPkt_Parse(arg0, (void *) arg2);
             if (arg0->f10 >= 3) {
-                return fn_803A4B28(arg0);
+                return IzVu_FlushMesh(arg0);
             }
             arg0->f8 = 0;
             arg0->f10 = 0;
@@ -518,7 +518,7 @@ s32 HyModelData_CompilePrim(IzStrIter *arg0, u32 arg1, s32 arg2) {
             arg0->f1D8 = 0;
             IzVif_ConvertChain(arg0, (void *) arg2);
             if (arg0->f10 >= 3) {
-                return fn_803A4B28(arg0);
+                return IzVu_FlushMesh(arg0);
             }
             arg0->f8 = 0;
             arg0->f10 = 0;
@@ -606,7 +606,7 @@ M2C_UNK IzDList_Free(IzTask *arg0) {
     }
 }
 
-s32 fn_803AA9C0(void) {
+s32 IzVu_GetWorkSize(void) {
     return 0x5BFFC0;
 }
 
@@ -642,7 +642,7 @@ void HyModelData_Compile(T_fn_803AA9CC_arg0 *arg0) {
     u32 n;
     u8 *q;
 
-    base = ((s32 (*)(void))fn_803A27C0)();
+    base = ((s32 (*)(void))IzVu_GetWorkBase)();
     kind = *(u32 *)arg0 >> 28;
     for (i = 0, off = 0; i < arg0->f4; off += 0x60, i++) {
         set = arg0->fC + off;
@@ -679,7 +679,7 @@ void HyModelData_Compile(T_fn_803AA9CC_arg0 *arg0) {
                             word1 = ((u32 *)&value)[1];
                             swapped.w[0] = __lwbrx(&word1, 0);
                             *(u64 *)&sw2 = swapped.q;
-                            fn_803A3764(sw2.x, sw2.y, res);
+                            IzVu_ConvertGsAlpha(sw2.x, sw2.y, res);
                         }
                     }
                 }
@@ -766,7 +766,7 @@ void HyBspData_Compile(T_fn_803AA9CC_arg0 *arg0) {
     u32 n;
     u8 *q;
 
-    base = ((s32 (*)(void))fn_803A27C0)();
+    base = ((s32 (*)(void))IzVu_GetWorkBase)();
     kind = *(u32 *)arg0 >> 28;
     for (i = 0, off = 0; i < arg0->f4; off += 0x60, i++) {
         set = arg0->fC + off;
@@ -803,7 +803,7 @@ void HyBspData_Compile(T_fn_803AA9CC_arg0 *arg0) {
                             word1 = ((u32 *)&value)[1];
                             swapped.w[0] = __lwbrx(&word1, 0);
                             *(u64 *)&sw2 = swapped.q;
-                            fn_803A3764(sw2.x, sw2.y, res);
+                            IzVu_ConvertGsAlpha(sw2.x, sw2.y, res);
                         }
                     }
                 }
@@ -861,11 +861,11 @@ void HyBspData_FreeCompiled(S803AABF8 *arg0) {
     }
 }
 
-void fn_803AB03C(S803AB03C *arg0, s32 arg1, s32 arg2) {
+void IzVu_CompilePrimBlock(S803AB03C *arg0, s32 arg1, s32 arg2) {
     IzStrIter sp8;
     s32 temp_r31;
 
-    temp_r31 = ((s32 (*)(void)) fn_803A27C0)();
+    temp_r31 = ((s32 (*)(void)) IzVu_GetWorkBase)();
     IzVu_InitContext(&sp8, arg1, arg2);
     sp8.fC_w = temp_r31 + 0x57FFA8;
     sp8.f4 = temp_r31;
@@ -875,7 +875,7 @@ void fn_803AB03C(S803AB03C *arg0, s32 arg1, s32 arg2) {
     arg0->f10 = HyModelData_CompilePrim(&sp8, -1, (s32) arg0);
 }
 
-void fn_803AB0E0(S803AB03C *arg0) {
+void IzVu_FreePrimBlock(S803AB03C *arg0) {
     M2C_UNK IzDList_Free(IzTask *);
     IzTask *temp_r0;
 
@@ -1032,27 +1032,27 @@ void *IzCcol_GetGroup(u8 *arg0, u32 arg1) {
     return arg0 + (arg1 << 4) + 0x10;
 }
 
-s32 fn_803AB440(void *arg0) {
-    s32 fn_803AB474(S803AB440 *);
+s32 IzCcol_GetGroupItemCount(void *arg0) {
+    s32 IzCcol_GetGroupItems(S803AB440 *);
     s32 *temp_r3;
 
-    temp_r3 = (s32 *) fn_803AB474(arg0);
+    temp_r3 = (s32 *) IzCcol_GetGroupItems(arg0);
     if (temp_r3 != NULL) {
         return *temp_r3;
     }
     return 0;
 }
 
-s32 fn_803AB474(S803AB440 *arg0);
+s32 IzCcol_GetGroupItems(S803AB440 *arg0);
 
-s32 fn_803AB474(S803AB440 *arg0) {
+s32 IzCcol_GetGroupItems(S803AB440 *arg0) {
     if (arg0 != NULL) {
         return arg0->fC;
     }
     return 0;
 }
 
-s32 fn_803AB48C(S803AB48C *arg0, s32 arg1) {
+s32 IzCcol_GetItem(S803AB48C *arg0, s32 arg1) {
     if ((arg0 == 0) || ((u32) arg1 > arg0->f0)) {
         return 0;
     }
@@ -1061,15 +1061,15 @@ s32 fn_803AB48C(S803AB48C *arg0, s32 arg1) {
 
 #pragma dont_inline off
 
-void fn_803AB4B8(void *arg0, s32 arg1) {
-    M2C_UNK fn_803AB48C(S803AB48C *, s32);
+void IzCcol_GetGroupItem(void *arg0, s32 arg1) {
+    M2C_UNK IzCcol_GetItem(S803AB48C *, s32);
     S803AB48C *tmp;
 
-    tmp = (S803AB48C *)fn_803AB474(arg0);
-    fn_803AB48C(tmp, arg1);
+    tmp = (S803AB48C *)IzCcol_GetGroupItems(arg0);
+    IzCcol_GetItem(tmp, arg1);
 }
 
-s32 fn_803AB4EC(IzTask *arg0, u32 arg1) {
+s32 IzCcol_GetItemEntry(IzTask *arg0, u32 arg1) {
     if (arg0 == NULL) {
         return 0;
     }
@@ -1079,7 +1079,7 @@ s32 fn_803AB4EC(IzTask *arg0, u32 arg1) {
     return arg0->fC + (arg1 << 6);
 }
 
-s32 fn_803AB520(T_fn_803AB520_arg0 *arg0, T803AB520_arg1 *arg1) {
+s32 IzCcol_GetEntryBounds(T_fn_803AB520_arg0 *arg0, T803AB520_arg1 *arg1) {
     extern const f32 lbl_80575C40[2];
     f32 one;
     f32 x;
@@ -1228,14 +1228,14 @@ void IzTaskSystem_RunCleanup(IzTask *arg0) {
 u8 *IzTask_ctor(IzTask *arg0, T_fn_803AB86C_arg1 *arg1) {
     void IzWarning(const char *, ...);
     extern const u32 lbl_803DBC58[14];
-    extern void *lbl_80439F30[14];
+    extern void *IzTask_vtbl[14];
     T_fn_803AB86C_arg0_f30 *owner;
     T803AE6B4_p *tail;
 
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = ((u8 *)lbl_80439F30);
+    arg0->f10 = ((u8 *)IzTask_vtbl);
     arg0->f0 = 0x4B534154;
     arg0->f18 = 0;
     arg0->f1C = 0;
@@ -1266,7 +1266,7 @@ u8 *IzTask_ctor(IzTask *arg0, T_fn_803AB86C_arg1 *arg1) {
 u8 *IzTask_ctor2(IzTask *arg0, T803AB950_arg1 *arg1) {
     void IzWarning(const char *, ...);
     extern const u32 lbl_803DBC58[14];
-    extern void *lbl_80439F30[14];
+    extern void *IzTask_vtbl[14];
     T803AE6B4_p *owner;
     T803AE6B4_p *tail;
     T803AE6B4_p *next;
@@ -1274,7 +1274,7 @@ u8 *IzTask_ctor2(IzTask *arg0, T803AB950_arg1 *arg1) {
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = ((u8 *)lbl_80439F30);
+    arg0->f10 = ((u8 *)IzTask_vtbl);
     arg0->f0 = 0x4B534154;
     arg0->f18 = 0;
     arg0->f1C = 0;
@@ -1314,7 +1314,7 @@ extern "C" void *IzTask_dtor(IzTask *arg0, s32 arg1) {
  T803AE6B4_p *node; T803AE6B4_p *next; T803ABA38_prev *prev; T_fn_803ABA38_after *after;
  if ((s32)arg0 != 0) {
  node = (T803AE6B4_p *)arg0->f20;
- arg0->f10=((u8 *)lbl_80439F30);
+ arg0->f10=((u8 *)IzTask_vtbl);
  while(node != 0) {
  next=(T803AE6B4_p *)(((s32)node->f24));
  if (!(node->f18&0x80000000)) ((VNode *)node)->onRemove();
@@ -2245,7 +2245,7 @@ s32 IzStrIter_Read(IzStrIter *arg0, u8 *arg1) {
     return 1;
 }
 
-s32 IzSjisStrIter_Read(Obj80439F78 *arg0, const u8 *arg1) {
+s32 IzSjisStrIter_Read(IzSjisStrIter *arg0, const u8 *arg1) {
     u8 c = arg1[0];
 
     if (c == 0) {
@@ -3090,7 +3090,7 @@ const char *lbl_8056FC14 = (const char *)&lbl_803DBDD8;  /* 0x8056FC14 */
 const f64 lbl_80575C48 = 0.0;  /* 0x80575C48 */
 
 extern void IzTask_Kill();
-void *lbl_80439F30[14] = {
+void *IzTask_vtbl[14] = {
     0, 0, &IzTask_dtor, &IzTask_Phase1Pre,
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,

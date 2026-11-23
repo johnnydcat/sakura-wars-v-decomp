@@ -1,8 +1,8 @@
 #ifndef CLS_OBJ80405078_H
 #define CLS_OBJ80405078_H
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/SlgWorkRef.h"
-/* SlgEvent: vtable SlgEvent_vtbl (auto/text_801836DC.cpp); ctor/dtor SlgEvent_ctor; alloc size 0xA4; base Obj803DFE00 
+/* SlgEvent: vtable SlgEvent_vtbl (auto/text_801836DC.cpp); ctor/dtor SlgEvent_ctor; alloc size 0xA4; base GnkTask 
    (the base members are spelled out, typed as this class uses them) */
 #define Obj80405078_MEMBERS \
     union { s32 f0; u32 unk0; }; \
@@ -22,7 +22,7 @@
     union { struct Obj80406E20V *f4C; struct SlgFile *loader; }; \
     s32 f50; \
     s32 f54; \
-    union { struct Obj803ECB00 *f58; struct Obj803DF4E0V *f58_v; }; /* AbsManager_ctor object; f58_v for delete */ \
+    union { struct AbsManager *f58; struct Obj803DF4E0V *f58_v; }; /* AbsManager_ctor object; f58_v for delete */ \
     void *f5C; \
     s32 f60; \
     s32 f64; \

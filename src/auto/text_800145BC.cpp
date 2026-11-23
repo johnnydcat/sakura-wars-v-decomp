@@ -6,9 +6,9 @@ extern "C" {
 
 s32 GnkNew(s32);
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
-/* gGnkPads[] holds Obj803DFCB0 objects (ctor GnkPadClient_ctor, base IzPadClient) */
+/* gGnkPads[] holds GnkPadClient objects (ctor GnkPadClient_ctor, base IzPadClient) */
 
 #pragma push
 
@@ -78,7 +78,7 @@ void * GnkPadClient_ctor(void *arg0, s32 arg1);
 #pragma pop
 
 extern s32 gGnkRootTask;
-extern s32 lbl_8056FD10;
+extern s32 gGnkTaskSystem;
 extern char lbl_803B72F0[];
 
 extern void *gGnkPads[4];

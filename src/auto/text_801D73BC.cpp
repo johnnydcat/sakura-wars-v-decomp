@@ -1,7 +1,7 @@
 /* Functions from 0x801D73BC to 0x801D78C8, a part of text_801D6E34.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -49,9 +49,9 @@ extern void IzTask_Slot30();
 void *lbl_80407A48[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801D7408, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)fn_801D7708, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
 
 static inline f32 FrameStep_801D7708(void) {
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
 
-    return (f32) lbl_8043B210.f0 * lbl_8043B210.f44;
+    return (f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
 }
 
 void *fn_801D73BC(Obj80407A48 *arg0, void *owner) {
@@ -170,7 +170,7 @@ void fn_801D76C8(void *arg0) { /* void *: the static locals' symbols carry the C
 extern const u32 lbl_803C50B0[48] = { 0x43270000, 0x43DF0000, 0x43270000, 0x43E58000, 0x43B30000, 0x43DF0000, 0x43B30000, 0x43E58000, 0x43B30000, 0x43DF0000, 0x43B30000, 0x43E58000, 0x44088000, 0x43DF0000, 0x44088000, 0x43E58000, 0x44088000, 0x43DF0000, 0x44088000, 0x43E58000, 0x440B0000, 0x43DF0000, 0x440B0000, 0x43E58000, 0x440B0000, 0x43A28000, 0x440B0000, 0x43A90000, 0x44088000, 0x43A28000, 0x44088000, 0x43A90000, 0x44088000, 0x43A28000, 0x44088000, 0x43A90000, 0x43B30000, 0x43A28000, 0x43B30000, 0x43A90000, 0x43B30000, 0x43A28000, 0x43B30000, 0x43A90000, 0x43270000, 0x43A28000, 0x43270000, 0x43A90000 };
 
 void fn_801D7708(Obj80407A48 *arg0) {
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
     f32 t;
 
     arg0->f44 -= FrameStep_801D7708();
@@ -193,7 +193,7 @@ void fn_801D77B4(s32 arg0, Obj80407A48 *arg1) {
 
 void fn_801D77C4(Obj80407A48 *arg0,s32 arg1){
 s32 fn_800B7C78(s32,f32);
-s32 fn_800B0B68(s32,s32,f32);
+s32 GnuLerpColorSin(s32,s32,f32);
 void fn_800B7CC8(s32,s32,s32,s32,s32,f32,f32,f32);
 
 f32 t;
@@ -207,7 +207,7 @@ if(arg0->config.third[i]) arg0->f44=arg0->config.scale;
 }
 value=GetEntry_801D77C4(arg0->config.first,i);
 if(arg0->f44>0.0f)
-value=fn_800B0B68(value,GetEntry_801D77C4(arg0->config.second,i),arg0->f44/arg0->config.scale);
+value=GnuLerpColorSin(value,GetEntry_801D77C4(arg0->config.second,i),arg0->f44/arg0->config.scale);
 fn_800B7CC8(((s32)arg0->f34),value,value,1,0,0.0f,t,-0.1f);
 value=arg0->config.color;
 fn_800B7CC8(((s32)arg0->f34),value,value,1,0,t,1.0f,-0.1f);

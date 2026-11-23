@@ -12,7 +12,7 @@ typedef struct S801A67E0_f238_snd { s32 f0; f32 f4; } S801A67E0_f238_snd;
 typedef struct S801A67E0_capsule { f32 a[4]; f32 b[4]; f32 r; } S801A67E0_capsule;
 /* S801A67E0_f238_hit: the hit volumes at S801A67E0_f238.f280 (fn_801C8F18 transforms f14.a / f14.b; 0x5C bytes) */
 typedef struct S801A67E0_f238_hit { u8 p0[0x10]; f32 f10; S801A67E0_capsule f14; S801A67E0_capsule f38; } S801A67E0_f238_hit;
-/* S801A67E0_f238: the unit's parameter block (Obj80406E20.f238 / Obj80406808.f238 / S801A67E0.f238): the actor
+/* S801A67E0_f238: the unit's parameter block (SlgUnit.f238 / SlgFreeCursorUnit.f238 / S801A67E0.f238): the actor
  * ctor SlgUnit_ctor copies f1C..f6E into the actor; the motion tables at 0x98/0x188 are copied into S8019F284.f4EC */
 typedef struct S801A67E0_f238 {
     u8 p0[0x1C];
@@ -122,11 +122,11 @@ typedef struct S801A67E0_f238 {
     f32 f7FC;
     s32 f800;
 } S801A67E0_f238;
-/* S801A67E0: first parameter of GetGaugeLevel, fn_801A67E0, SlgUnit_DeleteAbkByOwner, fn_801B417C, fn_801B43D8, fn_801BC3EC ... */
+/* S801A67E0: first parameter of GetGaugeLevel, SlgUnit_ReleaseAreaMoveRes, SlgUnit_DeleteAbkByOwner, SlgUnit_RestartAbk, fn_801B43D8, fn_801BC3EC ... */
 #define S801A67E0_MEMBERS \
     s32 f0; \
     u8 p4[0x30]; \
-    void *f34; /* the second base's vptr (Sub34, as Obj80406E20.f34) */ \
+    void *f34; /* the second base's vptr (Sub34, as SlgUnit.f34) */ \
     u8 p38[0x4]; \
     void *f3C; \
     u8 p40[0x8]; \

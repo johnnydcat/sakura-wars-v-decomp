@@ -56,7 +56,7 @@ const Params8E18 lbl_803D8E18[4] = {
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 
 typedef struct ChainOwner {
@@ -87,17 +87,17 @@ typedef struct CollVec4 {
 void HyLight_DisableAll(void);
 
 void HyLight_Init(HyLight *arg0, u8 *arg1) {
-M2C_UNK fn_80387F80(void *); void HyLight_SetType(HyLight *,s32); void HyLight_SetDirection(HyLight *,const T_lbl_803D8D38 *); void HyLight_SetColor(s32,s32); void HyLight_SetColor2(s32,s32); M2C_UNK HyLight_SetRange(HyLight *,f32,f32);
+M2C_UNK HyLightData_Clear(void *); void HyLight_SetType(HyLight *,s32); void HyLight_SetDirection(HyLight *,const T_lbl_803D8D38 *); void HyLight_SetColor(s32,s32); void HyLight_SetColor2(s32,s32); M2C_UNK HyLight_SetRange(HyLight *,f32,f32);
 extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
 arg0->f0=0x54494C48;arg0->f4&=~0x20000000;
-fn_80387F80(&arg0->f3C);HyLight_SetType(arg0,2);
+HyLightData_Clear(&arg0->f3C);HyLight_SetType(arg0,2);
 HyLight_SetDirection(arg0,(T_lbl_803D8D38 *)lbl_803D8D38);HyLight_SetColor((s32)arg0,(s32)lbl_803D8D48);HyLight_SetColor2((s32)arg0,(s32)lbl_803D8D58);HyLight_SetRange(arg0,lbl_805756DC,lbl_805756E0);
 }
 
 void HyLight_SetDirectional(HyLight *arg0, const f32 *arg1, const f32 *arg2) {
     typedef Params8D78 Params;
-    M2C_UNK fn_803880F0(void *);
-    M2C_UNK fn_80387F88(void *, void *);
+    M2C_UNK HyLightData_Release(void *);
+    M2C_UNK HyLightData_Copy(void *, void *);
     void HyLight_SetType(HyLight *, s32);
     Params params = lbl_803D8D78[0];
 
@@ -109,16 +109,16 @@ void HyLight_SetDirectional(HyLight *arg0, const f32 *arg1, const f32 *arg2) {
     params.unk30[2] = arg2[2];
     params.unk30[3] = arg2[3];
     if (arg0->f4 & 0x20000000) {
-        fn_803880F0(&arg0->f3C);
+        HyLightData_Release(&arg0->f3C);
     }
-    fn_80387F88(&arg0->f3C, &params);
+    HyLightData_Copy(&arg0->f3C, &params);
     HyLight_SetType(arg0, 2);
 }
 
 void HyLight_SetAmbient(HyLight *arg0, const f32 *arg1) {
     typedef Params8E18 Params;
-    M2C_UNK fn_803880F0(void *);
-    M2C_UNK fn_80387F88(void *, void *);
+    M2C_UNK HyLightData_Release(void *);
+    M2C_UNK HyLightData_Copy(void *, void *);
     void HyLight_SetType(HyLight *, s32);
     Params params = lbl_803D8E18[0];
 
@@ -127,21 +127,21 @@ void HyLight_SetAmbient(HyLight *arg0, const f32 *arg1) {
     params.unk30[2] = arg1[2];
     params.unk30[3] = arg1[3];
     if (arg0->f4 & 0x20000000) {
-        fn_803880F0(&arg0->f3C);
+        HyLightData_Release(&arg0->f3C);
     }
-    fn_80387F88(&arg0->f3C, &params);
+    HyLightData_Copy(&arg0->f3C, &params);
     HyLight_SetType(arg0, 0);
 }
 
 s32 HyLight_ApplyMotion(S8036A1C8 *arg0, S8036A1C8 *arg1) {
     f32 HyLightMotion_GetFrame(void *);
-    M2C_UNK fn_80388418(void *, void *);
+    M2C_UNK HyLightMotionData_Eval(void *, void *);
     s32 result;
 
     result = 0;
     if ((arg0->f4 & 0x20000000) && (arg1->f4 & 0x20000000)) {
         HyLightMotion_GetFrame(arg1);
-        fn_80388418(arg0->f3C, arg1->f3C);
+        HyLightMotionData_Eval(arg0->f3C, arg1->f3C);
         result = 1;
     }
     return result;
@@ -149,41 +149,41 @@ s32 HyLight_ApplyMotion(S8036A1C8 *arg0, S8036A1C8 *arg1) {
 
 void HyLight_SetColor(s32 arg0, s32 arg1);
 void HyLight_SetColor(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803880F4(s32, s32);
-    fn_803880F4(arg0 + 0x3C, arg1);
+    M2C_UNK HyLightData_SetColor(s32, s32);
+    HyLightData_SetColor(arg0 + 0x3C, arg1);
 }
 
 void HyLight_GetColor(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80388214(s32, s32, s32);
-    fn_80388214(arg1, arg0 + 0x3C, arg0);
+    M2C_UNK HyLightData_GetColor(s32, s32, s32);
+    HyLightData_GetColor(arg1, arg0 + 0x3C, arg0);
 }
 
 void HyLight_SetColor2(s32 arg0, s32 arg1);
 void HyLight_SetColor2(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80388100(s32, s32);
-    fn_80388100(arg0 + 0x3C, arg1);
+    M2C_UNK HyLightData_SetColor2(s32, s32);
+    HyLightData_SetColor2(arg0 + 0x3C, arg1);
 }
 
 void HyLight_GetColor2(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80388220(s32, s32, s32);
-    fn_80388220(arg1, arg0 + 0x3C, arg0);
+    M2C_UNK HyLightData_GetColor2(s32, s32, s32);
+    HyLightData_GetColor2(arg1, arg0 + 0x3C, arg0);
 }
 
 void HyLight_SetPosition(S8036A1C8 *arg0,const T_lbl_803D8D38 *arg1) {
-void fn_8038810C(void*,void*);
+void HyLightData_SetPosition(void*,void*);
 CollVec4 vec;
 f32 z,y,x;
 x=arg1->f0;y=arg1->f4;z=arg1->f8;
 ((u32*)&vec)[0]=0;((u32*)&vec)[1]=0;((u32*)&vec)[2]=0;((u32*)&vec)[3]=0;
 vec.x=x;vec.y=y;vec.z=z;
-fn_8038810C(arg0->f3C,&vec);
+HyLightData_SetPosition(arg0->f3C,&vec);
 }
 
 void HyLight_GetPosition(s32 arg0, T_lbl_803D8D38 *arg1) {
-    M2C_UNK fn_8038822C(f32 *, s32, s32);
+    M2C_UNK HyLightData_GetPosition(f32 *, s32, s32);
     f32 sp8[3];
 
-    fn_8038822C(sp8, arg0 + 0x3C, arg0);
+    HyLightData_GetPosition(sp8, arg0 + 0x3C, arg0);
     arg1->f0 = sp8[0];
     arg1->f4 = sp8[1];
     arg1->f8 = sp8[2];
@@ -191,20 +191,20 @@ void HyLight_GetPosition(s32 arg0, T_lbl_803D8D38 *arg1) {
 
 void HyLight_SetDirection(HyLight *arg0,const T_lbl_803D8D38 *arg1);
 void HyLight_SetDirection(HyLight *arg0,const T_lbl_803D8D38 *arg1) {
-void fn_80388134(void*,void*);
+void HyLightData_SetDirection(void*,void*);
 CollVec4 vec;
 f32 z,y,x;
 x=arg1->f0;y=arg1->f4;z=arg1->f8;
 ((u32*)&vec)[0]=0;((u32*)&vec)[1]=0;((u32*)&vec)[2]=0;((u32*)&vec)[3]=0;
 vec.x=x;vec.y=y;vec.z=z;
-fn_80388134(&arg0->f3C,&vec);
+HyLightData_SetDirection(&arg0->f3C,&vec);
 }
 
 void HyLight_GetDirection(s32 arg0, T_lbl_803D8D38 *arg1) {
-    M2C_UNK fn_80388254(f32 *, s32, s32);
+    M2C_UNK HyLightData_GetDirection(f32 *, s32, s32);
     f32 sp8[3];
 
-    fn_80388254(sp8, arg0 + 0x3C, arg0);
+    HyLightData_GetDirection(sp8, arg0 + 0x3C, arg0);
     arg1->f0 = sp8[0];
     arg1->f4 = sp8[1];
     arg1->f8 = sp8[2];
@@ -212,7 +212,7 @@ void HyLight_GetDirection(s32 arg0, T_lbl_803D8D38 *arg1) {
 
 M2C_UNK HyLight_SetRange(HyLight *arg0, f32 farg0, f32 farg1);
 M2C_UNK HyLight_SetRange(HyLight *arg0, f32 farg0, f32 farg1) {
-    M2C_UNK fn_80388150(void *, f32, f32);
+    M2C_UNK HyLightData_SetRange(void *, f32, f32);
     extern const f32 lbl_805756D8;
     f32 var_f1;
     f32 var_f2;
@@ -225,19 +225,19 @@ M2C_UNK HyLight_SetRange(HyLight *arg0, f32 farg0, f32 farg1) {
     if (var_f2 < (*&lbl_805756D8)) {
         var_f2 = (*&lbl_805756D8);
     }
-    return fn_80388150(&arg0->f3C, var_f1, var_f2);
+    return HyLightData_SetRange(&arg0->f3C, var_f1, var_f2);
 }
 
 void HyLight_GetRange(s32 arg0, f32 *arg1, f32 *arg2) {
-    f32 fn_80388270(s32);
-    f32 fn_80388280(s32);
+    f32 HyLightData_GetRangeNear(s32);
+    f32 HyLightData_GetRangeFar(s32);
 
-    *arg1 = fn_80388270(arg0 + 0x3C);
-    *arg2 = fn_80388280(arg0 + 0x3C);
+    *arg1 = HyLightData_GetRangeNear(arg0 + 0x3C);
+    *arg2 = HyLightData_GetRangeFar(arg0 + 0x3C);
 }
 
 void HyLight_SetRangeNear(s32 arg0, f32 farg0) {
-    M2C_UNK fn_80388178(s32, f32);
+    M2C_UNK HyLightData_SetRangeNear(s32, f32);
     extern const f32 lbl_805756D8;
     f32 var_f1;
 
@@ -245,16 +245,16 @@ void HyLight_SetRangeNear(s32 arg0, f32 farg0) {
     if (var_f1 < (*&lbl_805756D8)) {
         var_f1 = (*&lbl_805756D8);
     }
-    fn_80388178(arg0 + 0x3C, var_f1);
+    HyLightData_SetRangeNear(arg0 + 0x3C, var_f1);
 }
 
 void HyLight_GetRangeNear(s32 arg0) {
-    f32 fn_80388270(s32);
-    fn_80388270(arg0 + 0x3C);
+    f32 HyLightData_GetRangeNear(s32);
+    HyLightData_GetRangeNear(arg0 + 0x3C);
 }
 
 void HyLight_SetRangeFar(s32 arg0, f32 farg0) {
-    M2C_UNK fn_80388190(s32, f32);
+    M2C_UNK HyLightData_SetRangeFar(s32, f32);
     extern const f32 lbl_805756D8;
     f32 var_f1;
 
@@ -262,12 +262,12 @@ void HyLight_SetRangeFar(s32 arg0, f32 farg0) {
     if (var_f1 < (*&lbl_805756D8)) {
         var_f1 = (*&lbl_805756D8);
     }
-    fn_80388190(arg0 + 0x3C, var_f1);
+    HyLightData_SetRangeFar(arg0 + 0x3C, var_f1);
 }
 
 void HyLight_GetRangeFar(s32 arg0) {
-    f32 fn_80388280(s32);
-    fn_80388280(arg0 + 0x3C);
+    f32 HyLightData_GetRangeFar(s32);
+    HyLightData_GetRangeFar(arg0 + 0x3C);
 }
 
 void HyLight_SetType(HyLight *arg0, s32 arg1);
@@ -336,30 +336,30 @@ typedef struct T_fn_80369EA0_arg0 {
     void * fC[1];
 } T_fn_80369EA0_arg0;
 void HyLightSet_SetLight(T_fn_80369EA0_arg0 *arg0, s32 arg1, T_fn_80369EA0_arg2 *arg2) {
-    M2C_UNK fn_80388100(s32, s32);
-    M2C_UNK fn_803881A8(void *, s32);
+    M2C_UNK HyLightData_SetColor2(s32, s32);
+    M2C_UNK HyLightData_SetType(void *, s32);
     extern const u8 lbl_803D8D68[];
 
     (arg0->fC[arg1]) = arg2;
     if (arg2 != NULL) {
         switch (arg2->f94) {
         case 2:
-            fn_80388100((s32)&arg2->f3C, (s32) lbl_803D8D68);
-            fn_803881A8(arg2->f3C, 3);
+            HyLightData_SetColor2((s32)&arg2->f3C, (s32) lbl_803D8D68);
+            HyLightData_SetType(arg2->f3C, 3);
             break;
         case 3:
-            fn_803881A8((u8 *)&arg2->f3C, 3);
+            HyLightData_SetType((u8 *)&arg2->f3C, 3);
             break;
         case 4:
-            fn_80388100((s32)&arg2->f3C, (s32) lbl_803D8D68);
-            fn_803881A8((u8 *)&arg2->f3C, 4);
+            HyLightData_SetColor2((s32)&arg2->f3C, (s32) lbl_803D8D68);
+            HyLightData_SetType((u8 *)&arg2->f3C, 4);
             break;
         case 6:
-            fn_80388100((s32)&arg2->f3C, (s32) lbl_803D8D68);
-            fn_803881A8((u8 *)&arg2->f3C, 7);
+            HyLightData_SetColor2((s32)&arg2->f3C, (s32) lbl_803D8D68);
+            HyLightData_SetType((u8 *)&arg2->f3C, 7);
             break;
         case 5:
-            fn_803881A8((u8 *)&arg2->f3C, 4);
+            HyLightData_SetType((u8 *)&arg2->f3C, 4);
             break;
         }
     }

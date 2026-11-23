@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ80439690_H
 #define CLS_OBJ80439690_H
-#include "cls/Obj803DF4E0.h"
-/* IzSegment: vtable IzSegment_vtbl (auto/text_80380FF4.c); ctor/dtor IzSegment_ctor, IzSegment_dtor; alloc size 0x34; base Obj803DF4E0 */
+#include "cls/IzBase.h"
+/* IzSegment: vtable IzSegment_vtbl (auto/text_80380FF4.c); ctor/dtor IzSegment_ctor, IzSegment_dtor; alloc size 0x34; base IzBase */
 #define Obj80439690_MEMBERS \
     Obj803DF4E0_MEMBERS \
     u8 p80[0xA0]; \

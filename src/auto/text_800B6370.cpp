@@ -4,11 +4,11 @@ struct Pool_lbl_803B94D0 {
     u8 s0[0xF];
     u8 sF[0x21];
 };
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/Obj803B34F0.h"
 #include "cls/SlgArmsInfoCoop.h"
 #include "cls/GnuParts.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
@@ -20,7 +20,7 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     s32 f84[512]; \
     s32 f884;
 typedef struct S800B66F4 { S800B66F4_MEMBERS } S800B66F4;
-/* GnuPartsManager: first parameter of fn_800B6758, fn_800B68AC */
+/* GnuPartsManager: first parameter of GnuPartsManager_EndPrim, GnuPartsManager_FlushDraw */
 typedef struct GnuPartsManager {
     s32 f0;
     u32 f4;
@@ -38,12 +38,12 @@ typedef struct GnuPartsManager {
     s32 f38;
     s32 f3C;
     s32 f40;
-    GnuParts *f44[16]; /* hash buckets (fn_800B6618), chained through the entries' f10C */
+    GnuParts *f44[16]; /* hash buckets (GnuPartsManager_Hash), chained through the entries' f10C */
     Obj803DFE00V *f84;
     u8 p88[0x7FC];
     s32 f884;
 } GnuPartsManager;
-/* GnuPartsManager: vtable GnuPartsManager_vtbl (auto/text_800B6370.c); ctor/dtor GnuPartsManager_ctor; alloc size 0x888; base Obj803DFE00 */
+/* GnuPartsManager: vtable GnuPartsManager_vtbl (auto/text_800B6370.c); ctor/dtor GnuPartsManager_ctor; alloc size 0x888; base GnkTask */
 /* S800B6A00_p: pointer type inferred from use (tinf): GnuParts_dtor:p */
 #define S800B6A00_p_MEMBERS \
     u8 p0[0xF8]; \
@@ -172,16 +172,16 @@ M2C_UNK IzMemCopy(s32,s32,s32);
 
 void *GnuPartsManager_ctor(GnuPartsManager *arg0, s32 arg1) {
     M2C_UNK GnkTask_ctor2(void *, s32);
-    void fn_800B644C(GnuPartsManager *);
+    void GnuPartsManager_Init(GnuPartsManager *);
 
-    extern GnuPartsManager *lbl_8056FE70;
+    extern GnuPartsManager *gGnuPartsManager;
 
     GnkTask_ctor2(arg0, arg1);
     arg0->f10 = GnuPartsManager_vtbl;
     arg0->f0 = 0x52475047;
-    fn_800B644C(arg0);
-    if (lbl_8056FE70 == 0) {
-        lbl_8056FE70 = arg0;
+    GnuPartsManager_Init(arg0);
+    if (gGnuPartsManager == 0) {
+        gGnuPartsManager = arg0;
     }
     arg0->f4 |= 0x20000000;
     return arg0;
@@ -190,11 +190,11 @@ void *GnuPartsManager_ctor(GnuPartsManager *arg0, s32 arg1) {
 void *GnuPartsManager_dtor(void *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    extern GnuPartsManager *lbl_8056FE70;
+    extern GnuPartsManager *gGnuPartsManager;
 
     if (arg0 != 0) {
-        if ((u32) lbl_8056FE70 == (u32) arg0) {
-            lbl_8056FE70 = 0;
+        if ((u32) gGnuPartsManager == (u32) arg0) {
+            gGnuPartsManager = 0;
         }
         GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -204,9 +204,9 @@ void *GnuPartsManager_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800B644C(GnuPartsManager *arg0);
+void GnuPartsManager_Init(GnuPartsManager *arg0);
 
-void fn_800B644C(GnuPartsManager *arg0) {
+void GnuPartsManager_Init(GnuPartsManager *arg0) {
     s32 i;
 
     arg0->f40 = 1;
@@ -218,11 +218,11 @@ void fn_800B644C(GnuPartsManager *arg0) {
     arg0->f3C = 0;
 }
 
-void *fn_800B64AC(GnuPartsManager *arg0, u32 arg1) {
-    s32 fn_800B6618(s32, s32);
+void *GnuPartsManager_FindParts(GnuPartsManager *arg0, u32 arg1) {
+    s32 GnuPartsManager_Hash(s32, s32);
     GnuParts *p;
 
-    p = arg0->f44[fn_800B6618((s32)arg0, (s32)arg1)];
+    p = arg0->f44[GnuPartsManager_Hash((s32)arg0, (s32)arg1)];
     while (p != 0) {
         if (arg1 == p->f108) {
             return p;
@@ -232,7 +232,7 @@ void *fn_800B64AC(GnuPartsManager *arg0, u32 arg1) {
     return 0;
 }
 
-s32 fn_800B6514(GnuPartsManager *arg0) {
+s32 GnuPartsManager_NewId(GnuPartsManager *arg0) {
     s32 id;
 
     id = arg0->f40;
@@ -244,22 +244,22 @@ s32 fn_800B6514(GnuPartsManager *arg0) {
     return id;
 }
 
-void fn_800B6540(GnuPartsManager *arg0, GnuParts *arg1) {
-    s32 fn_800B6618(s32, s32);
+void GnuPartsManager_AddParts(GnuPartsManager *arg0, GnuParts *arg1) {
+    s32 GnuPartsManager_Hash(s32, s32);
     GnuParts **slot;
 
-    slot = &arg0->f44[fn_800B6618((s32)arg0, arg1->f108)];
+    slot = &arg0->f44[GnuPartsManager_Hash((s32)arg0, arg1->f108)];
     arg1->f10C = *slot;
     *slot = arg1;
 }
 
-void fn_800B6590(GnuPartsManager *arg0, GnuParts *arg1) {
-    s32 fn_800B6618(s32, s32);
+void GnuPartsManager_RemoveParts(GnuPartsManager *arg0, GnuParts *arg1) {
+    s32 GnuPartsManager_Hash(s32, s32);
     GnuParts **slot;
     GnuParts *p;
     GnuParts *prev;
 
-    slot = &arg0->f44[fn_800B6618((s32)arg0, arg1->f108)];
+    slot = &arg0->f44[GnuPartsManager_Hash((s32)arg0, arg1->f108)];
     prev = 0;
     p = *slot;
     while (p != 0) {
@@ -276,31 +276,31 @@ void fn_800B6590(GnuPartsManager *arg0, GnuParts *arg1) {
     }
 }
 
-s32 fn_800B6618(s32 arg0, s32 arg1);
+s32 GnuPartsManager_Hash(s32 arg0, s32 arg1);
 
-s32 fn_800B6618(s32 arg0, s32 arg1) {
+s32 GnuPartsManager_Hash(s32 arg0, s32 arg1) {
     return arg1 & 0xF;
 }
 
-s32 fn_800B6620(GnuPartsManager *arg0, s32 arg1, u32 arg2) {
-    s32 fn_800B6764(GnuPartsManager *);
-    s32 fn_8036E4CC(s32, u32);
+s32 GnuPartsManager_SetPrim(GnuPartsManager *arg0, s32 arg1, u32 arg2) {
+    s32 GnuPartsManager_IsBatching(GnuPartsManager *);
+    s32 HyPrim_BeginPacket(s32, u32);
 
-    if (fn_800B6764(arg0) == 0) {
-        return fn_8036E4CC(arg1, arg2);
+    if (GnuPartsManager_IsBatching(arg0) == 0) {
+        return HyPrim_BeginPacket(arg1, arg2);
     }
     if (arg0->f34 == arg1 && (u32)arg0->f38 == arg2) {
         return 1;
     }
     arg0->f34 = arg1;
     arg0->f38 = arg2;
-    return fn_8036E4CC(arg1, arg2);
+    return HyPrim_BeginPacket(arg1, arg2);
 }
 
-void fn_800B66B0(GnuPartsManager *arg0) {
-    s32 fn_800B6764(GnuPartsManager *);
+void GnuPartsManager_ResetPrim(GnuPartsManager *arg0) {
+    s32 GnuPartsManager_IsBatching(GnuPartsManager *);
 
-    if (fn_800B6764(arg0) != 0) {
+    if (GnuPartsManager_IsBatching(arg0) != 0) {
         arg0->f34 = -1;
         arg0->f38 = 1;
     }
@@ -318,7 +318,7 @@ void GnuPartsManager_AddDraw(S800B66F4 *arg0, s32 arg1, s32 arg2) {
     arg0->f884 += 1;
 }
 
-void fn_800B673C(GnuPartsManager *arg0) {
+void GnuPartsManager_BeginPrim(GnuPartsManager *arg0) {
     M2C_UNK HyPrim_Begin(void *);
 
     arg0->f3C = 1;
@@ -327,15 +327,15 @@ void fn_800B673C(GnuPartsManager *arg0) {
     HyPrim_Begin(arg0);
 }
 
-void fn_800B6758(GnuPartsManager *arg0) {
+void GnuPartsManager_EndPrim(GnuPartsManager *arg0) {
     M2C_UNK HyPrim_End();
     arg0->f3C = 0;
     HyPrim_End();
 }
 
-s32 fn_800B6764(GnuPartsManager *arg0);
+s32 GnuPartsManager_IsBatching(GnuPartsManager *arg0);
 
-s32 fn_800B6764(GnuPartsManager *arg0) {
+s32 GnuPartsManager_IsBatching(GnuPartsManager *arg0) {
     return arg0->f3C;
 }
 
@@ -345,7 +345,7 @@ typedef struct T_fn_800B676C_arg0 {
     u8 p85[0x3FF];
     u8 f484;
 } T_fn_800B676C_arg0;
-void fn_800B676C(T_fn_800B676C_arg0 *arg0,s32 arg1,s32 arg2) {
+void GnuPartsManager_SortDraw(T_fn_800B676C_arg0 *arg0,s32 arg1,s32 arg2) {
 u32 pivot;
 s32 right;
 s32 left;
@@ -372,37 +372,37 @@ if(arg2-arg1==1) return;
 if(pivot>keys[left]) left++;
 else right--;
 }
-if(arg1<right) fn_800B676C((T_fn_800B676C_arg0 *)(arg0),arg1,right);
-if(left<arg2) fn_800B676C((T_fn_800B676C_arg0 *)(arg0),left,arg2);
+if(arg1<right) GnuPartsManager_SortDraw((T_fn_800B676C_arg0 *)(arg0),arg1,right);
+if(left<arg2) GnuPartsManager_SortDraw((T_fn_800B676C_arg0 *)(arg0),left,arg2);
 }
 
 void *HyEnv_GetMatrix(void *);
 
-void fn_800B68AC(GnuPartsManager *arg0) {
+void GnuPartsManager_FlushDraw(GnuPartsManager *arg0) {
     extern S800B6C78_mgr *gHyCurrentEnv;
     GnuPartsManager *p;
     s32 i;
 
     if (arg0->f884 > 0) {
-        fn_800B676C((T_fn_800B676C_arg0 *)(arg0), 0, arg0->f884 - 1);
+        GnuPartsManager_SortDraw((T_fn_800B676C_arg0 *)(arg0), 0, arg0->f884 - 1);
         IzMtx_Identity(HyEnv_GetMatrix(gHyCurrentEnv));
-        fn_800B673C(arg0);
+        GnuPartsManager_BeginPrim(arg0);
         p = arg0;
         for (i = 0; i < arg0->f884; i++) {
             p->f84->m803ABC60();
             p = (GnuPartsManager *)&p->f4;
         }
-        fn_800B6758(arg0);
+        GnuPartsManager_EndPrim(arg0);
     }
 }
 
 M2C_UNK GnuParts_ctor(GnuParts *arg0) {
     M2C_UNK GnkErrorf(char *, ...);
-    s32 fn_800B6514(GnuPartsManager *);
-    void fn_800B6540(GnuPartsManager *, GnuParts *);
-    void fn_800B6AC0(GnuParts *);
+    s32 GnuPartsManager_NewId(GnuPartsManager *);
+    void GnuPartsManager_AddParts(GnuPartsManager *, GnuParts *);
+    void GnuParts_Init(GnuParts *);
 
-    extern GnuPartsManager *lbl_8056FE70;
+    extern GnuPartsManager *gGnuPartsManager;
     s32 zero = 0;
 
     arg0->f4 = zero;
@@ -410,14 +410,14 @@ M2C_UNK GnuParts_ctor(GnuParts *arg0) {
     arg0->f8 = zero;
     arg0->fC = zero;
     arg0->f10 = GnuParts_vtbl;
-    fn_800B6AC0(arg0);
+    GnuParts_Init(arg0);
     arg0->fF8 = zero;
     arg0->fFC = (void *)(zero);
     arg0->f100 = zero;
     arg0->f104 = zero;
-    if (lbl_8056FE70 != 0) {
-        arg0->f108 = fn_800B6514(lbl_8056FE70);
-        fn_800B6540(lbl_8056FE70, arg0);
+    if (gGnuPartsManager != 0) {
+        arg0->f108 = GnuPartsManager_NewId(gGnuPartsManager);
+        GnuPartsManager_AddParts(gGnuPartsManager, arg0);
     } else {
         GnkErrorf((char *) lbl_803B94D0.sF);
         arg0->f108 = zero;
@@ -428,17 +428,17 @@ M2C_UNK GnuParts_ctor(GnuParts *arg0) {
 
 M2C_UNK GnuParts_dtor(GnuParts *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
-    void fn_800B6590(GnuPartsManager *, GnuParts *);
-    void fn_800B6B1C(void);
+    void GnuPartsManager_RemoveParts(GnuPartsManager *, GnuParts *);
+    void GnuParts_Release(void);
     M2C_UNK GnuParts_Detach(void *arg0);
     extern u8 IzBase_vtbl[];
 
-    extern GnuPartsManager *lbl_8056FE70;
+    extern GnuPartsManager *gGnuPartsManager;
     S800B6A00_p *p;
 
     if (arg0 != 0) {
         arg0->f10 = GnuParts_vtbl;
-        fn_800B6B1C();
+        GnuParts_Release();
         GnuParts_Detach(arg0);
         p = (S800B6A00_p *)arg0->fFC;
         while (p != 0) {
@@ -446,8 +446,8 @@ M2C_UNK GnuParts_dtor(GnuParts *arg0, s32 arg1) {
             p = p->f104;
         }
         arg0->fFC = 0;
-        if (lbl_8056FE70 != 0) {
-            fn_800B6590(lbl_8056FE70, arg0);
+        if (gGnuPartsManager != 0) {
+            GnuPartsManager_RemoveParts(gGnuPartsManager, arg0);
         }
         if (arg0 != 0) {
             arg0->f10 = IzBase_vtbl;
@@ -460,7 +460,7 @@ M2C_UNK GnuParts_dtor(GnuParts *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-void fn_800B6AC0(GnuParts *arg0);
+void GnuParts_Init(GnuParts *arg0);
 
 typedef struct T_fn_800B6B20_arg0 {
     u8 p0[0x14];
@@ -468,12 +468,12 @@ typedef struct T_fn_800B6B20_arg0 {
     u8 p15[0x2F];
     u8 f44;
 } T_fn_800B6B20_arg0;
-void fn_800B6AC0(GnuParts *arg0) {
-    s32 fn_8000FD20();
-    void fn_800B6B20(s32);
+void GnuParts_Init(GnuParts *arg0) {
+    s32 GnkEnvGetLastIndex();
+    void GnuParts_ResetTransform(s32);
 
-    fn_800B6B20((s32)arg0);
-    arg0->fE4 = fn_8000FD20();
+    GnuParts_ResetTransform((s32)arg0);
+    arg0->fE4 = GnkEnvGetLastIndex();
     arg0->fF0 = (u32)((void *)0x8000C000);
     arg0->fE8 = 0x7F;
     arg0->fEC = 0x7F;
@@ -481,15 +481,15 @@ void fn_800B6AC0(GnuParts *arg0) {
     arg0->fE0 = 0;
 }
 
-void fn_800B6B1C(void);
+void GnuParts_Release(void);
 
-void fn_800B6B1C(void) {
+void GnuParts_Release(void) {
 
 }
 
-void fn_800B6B20(s32 arg0);
+void GnuParts_ResetTransform(s32 arg0);
 
-void fn_800B6B20(s32 arg0) {
+void GnuParts_ResetTransform(s32 arg0) {
     GnuParts *arg0_t = (GnuParts *)arg0;
     T_fn_800B6B20_arg0 *arg0T = (T_fn_800B6B20_arg0 *)arg0;
     GnuParts *q = arg0_t;
@@ -550,20 +550,20 @@ M2C_UNK GnuParts_DrawRoot(SlgArmsInfoCoop *arg0) {
 
 void GnuParts_DrawRoot2(SlgArmsInfoCoop *arg0) {
 extern S800B6C78_mgr *gHyCurrentEnv;
-extern GnuPartsManager *lbl_8056FE70;
+extern GnuPartsManager *gGnuPartsManager;
 
 M2C_UNK HyEnv_PushMatrix(void *); M2C_UNK HyEnv_PopMatrix(void *);
 M2C_UNK HyEnv_CommitAttr(void *);
-M2C_UNK GnkEnvPush(void); M2C_UNK GnkEnvPop(void); M2C_UNK fn_8000FB90(s32);
+M2C_UNK GnkEnvPush(void); M2C_UNK GnkEnvPop(void); M2C_UNK GnkEnvSelect(s32);
 void GnuParts_DrawTree(SlgArmsInfoCoop *,s32,SlgArmsInfoCoop *,const void *,s32,s32);
 u64 value;
 u64 saved;
 S800B6C78_mgr *mgr;
 HyEnv_PushMatrix(gHyCurrentEnv);
-lbl_8056FE70->f884=0;
+gGnuPartsManager->f884=0;
 GnuParts_DrawTree(arg0,1,0,lbl_803B94C0,3,1);
 if(arg0->fF0&0x2000) {
-GnkEnvPush(); fn_8000FB90(arg0->fE4); HyEnv_PushMatrix(gHyCurrentEnv);
+GnkEnvPush(); GnkEnvSelect(arg0->fE4); HyEnv_PushMatrix(gHyCurrentEnv);
 }
 if(arg0->fF0&0x1000) {
 mgr=gHyCurrentEnv; value=(u32)arg0->fE8;
@@ -571,7 +571,7 @@ saved=mgr->f120->f42;
 HyEnv_CommitAttr(mgr);
 mgr->f120->f42=value&0xFFFF;
 }
-fn_800B68AC(lbl_8056FE70);
+GnuPartsManager_FlushDraw(gGnuPartsManager);
 if(arg0->fF0&0x1000) {
 S80362BB0 *restore =(S80362BB0 *)gHyCurrentEnv;
 HyEnv_CommitAttr((void *)restore);
@@ -600,11 +600,11 @@ void GnuParts_DrawTree(SlgArmsInfoCoop *arg0, s32 arg1, SlgArmsInfoCoop *arg2, c
     M2C_UNK HyEnv_CommitAttr(void *);
     M2C_UNK HyEnv_PopAttr(void *);
     M2C_UNK GnkEnvPush();
-    M2C_UNK fn_8000FB90(s32);
+    M2C_UNK GnkEnvSelect(s32);
     M2C_UNK GnkEnvPop();
     s32 fn_800B735C(T_fn_800B735C_arg0 *, SlgArmsInfoCoop *, s32, u32 *);
     extern S800B6C78_mgr *gHyCurrentEnv;
-    extern GnuPartsManager *lbl_8056FE70;
+    extern GnuPartsManager *gGnuPartsManager;
     S800B6D98_mgr *mgr;
     u8 *buf;
     u32 flags;
@@ -618,7 +618,7 @@ void GnuParts_DrawTree(SlgArmsInfoCoop *arg0, s32 arg1, SlgArmsInfoCoop *arg2, c
     }
     if (flags & 0x2000) {
         GnkEnvPush();
-        fn_8000FB90(arg0->fE4);
+        GnkEnvSelect(arg0->fE4);
     }
     mgr = (S800B6D98_mgr *)gHyCurrentEnv;
     if (arg0->fF0 & 0x800) {
@@ -692,7 +692,7 @@ c = colors[i];
             NodeCallB6D98_v01(obj);
             HyPrim_End();
         } else {
-            GnuPartsManager_AddDraw((S800B66F4 *)lbl_8056FE70, (s32) arg0, (s32)(mgr->f120->f42));
+            GnuPartsManager_AddDraw((S800B66F4 *)gGnuPartsManager, (s32) arg0, (s32)(mgr->f120->f42));
         }
     }
     count = 0;
@@ -843,26 +843,26 @@ void GnuParts_ResetState(void *arg0, S800B74E0_p1 *arg1) {
     arg1->f34 = 0;
 }
 
-s32 fn_800B7520(void) {
+s32 GnuParts_GetNodeIndex(void) {
     return -1;
 }
 
-s32 fn_800B7528(void *arg0, s32 arg1, u32 arg2) {
-    s32 fn_800B6620(GnuPartsManager *, s32, u32);
-    extern GnuPartsManager *lbl_8056FE70;
-    return fn_800B6620(lbl_8056FE70, arg1, arg2);
+s32 GnuParts_SetPrim(void *arg0, s32 arg1, u32 arg2) {
+    s32 GnuPartsManager_SetPrim(GnuPartsManager *, s32, u32);
+    extern GnuPartsManager *gGnuPartsManager;
+    return GnuPartsManager_SetPrim(gGnuPartsManager, arg1, arg2);
 }
 
-void fn_800B7530(void) {
-    void fn_800B66B0(GnuPartsManager *);
-    extern GnuPartsManager *lbl_8056FE70;
-    fn_800B66B0(lbl_8056FE70);
+void GnuParts_ResetPrim(void) {
+    void GnuPartsManager_ResetPrim(GnuPartsManager *);
+    extern GnuPartsManager *gGnuPartsManager;
+    GnuPartsManager_ResetPrim(gGnuPartsManager);
 }
 
-s32 fn_800B7538(void) {
-    extern GnuPartsManager *lbl_8056FE70;
+s32 GnuParts_IsBatching(void) {
+    extern GnuPartsManager *gGnuPartsManager;
 
-    return fn_800B6764(lbl_8056FE70);
+    return GnuPartsManager_IsBatching(gGnuPartsManager);
 }
 
 void GnuPartsManager_Create(s32 arg0) {
@@ -876,9 +876,9 @@ void GnuPartsManager_Create(s32 arg0) {
     }
 }
 
-s32 fn_800B7580(void) {
-    extern GnuPartsManager *lbl_8056FE70;
-    return (s32)lbl_8056FE70;
+s32 GnuPartsManager_Get(void) {
+    extern GnuPartsManager *gGnuPartsManager;
+    return (s32)gGnuPartsManager;
 }
 
 void fn_800B7588(S800B7588 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
@@ -893,7 +893,7 @@ void fn_800B7588(S800B7588 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32
 
 extern u8 GnuMovie_vtbl[];
 
-/* This file's .sdata2 pool (0x80571DF8-0x80571E00); defined after the code so fn_800B6B20 keeps named references. */
+/* This file's .sdata2 pool (0x80571DF8-0x80571E00); defined after the code so GnuParts_ResetTransform keeps named references. */
 extern const f32 lbl_80571DF8 = 0.0f;
 extern const f32 lbl_80571DFC = 1.0f;
 
@@ -911,7 +911,7 @@ void IzTask_CanDelete();
 void IzTask_Slot30();
 void *GnuParts_vtbl[8] = {
     0, 0, &GnuParts_dtor, &GnuParts_Draw,
-    &GnuParts_ResetState, &fn_800B7520, &GnuParts_CalcMatrix, 0
+    &GnuParts_ResetState, &GnuParts_GetNodeIndex, &GnuParts_CalcMatrix, 0
 };
 void *GnuPartsManager_vtbl[14] = {
     0, 0, &GnuPartsManager_dtor, &IzTask_Phase1Pre,
@@ -933,6 +933,6 @@ extern const struct Pool_lbl_803B94D0 lbl_803B94D0 = {
     "GnuPartsManager not Exist\000\000\000\000\000\000\000"
 };
 
-GnuPartsManager *lbl_8056FE70 = 0;
+GnuPartsManager *gGnuPartsManager = 0;
 
 } /* extern "C" */

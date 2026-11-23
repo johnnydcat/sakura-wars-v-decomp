@@ -3,23 +3,23 @@
 #include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/SlgThinkBase.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_80137D1C: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_80137D1C_MEMBERS \
     u8 p0[0x21C]; \
-    struct Obj803EC3F8 *f21C;
+    struct GnuMdlInfo *f21C;
 typedef struct S_SelValue8013AC4C_80137D1C { S_SelValue8013AC4C_80137D1C_MEMBERS } S_SelValue8013AC4C_80137D1C;
-/* Obj80406808: first parameter of SelectionIsInactive */
+/* SlgFreeCursorUnit: first parameter of SelectionIsInactive */
 /* SlgUnitHellThinker: vtable SlgUnitHellThinker_vtbl (auto/text_80137D1C.c) */
 #define Obj803FFDC0_MEMBERS \
     u8 p0[0x34]; \
     u8 f34[0x18]; \
     s32 f4C;
 typedef struct SlgUnitHellThinker { Obj803FFDC0_MEMBERS } SlgUnitHellThinker;
-#include "cls/Obj80406808.h"
+#include "cls/SlgFreeCursorUnit.h"
 #include "cls/SlgThinkCtrl.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
@@ -48,26 +48,26 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 extern void *SlgUnitHellThinker_vtbl[];
 extern void *SlgThinkHellDamage_vtbl[];
 extern void *SlgUnitHell_vtbl[];
-M2C_UNK fn_801C19C8(void *, s32);
+M2C_UNK SlgUnit_Vibrate(void *, s32);
 
-void fn_800F0240(void);
-void fn_800F02D4(void);
-void fn_800F02D8(void);
+void SlgMsgNode_OnMessage(void);
+void SlgThinkBase_Phase4(void);
+void SlgThinkBase_Phase3(void);
 s32 SlgUnit_SuspendChar(void);
-s32 fn_800F02EC(void);
-s32 fn_800F02F4(void *arg0);
-void fn_800F0310(void);
+s32 SlgUnit_ScriptCommand(void);
+s32 SlgUnit_IsTurnSide(void *arg0);
+void SlgUnit_PreDraw(void);
 void SlgUnit_OnMessageThunk(s32 arg0);
 void SlgUnit_BroadcastMessageThunk(s32 arg0);
 s32 SlgUnit_ResumeChar(void);
 s32 SlgUnit_CreateState(void);
 void * SlgUnitHell_CreateThinker(s32 arg0);
-M2C_UNK SlgThinkHellDamage_dtor(Obj803DF4E0 *arg0, s32 arg1);
+M2C_UNK SlgThinkHellDamage_dtor(IzBase *arg0, s32 arg1);
 void SlgThinkHellDamage_Execute(SlgThinkHellDamage *arg0);
 s32 SlgUnitHellThinker_GetThinkCost(s32 arg0, s32 arg1);
 s32 SlgUnitHellThinker_IsThinkEnabled(s32 arg0, s32 arg1);
 s32 SlgUnitHellThinker_CreateThink(SlgUnitHellThinker *arg0, s32 arg1);
-M2C_UNK SlgUnitHell_dtor(Obj80406E20 *arg0, s32 arg1);
+M2C_UNK SlgUnitHell_dtor(SlgUnit *arg0, s32 arg1);
 void * SlgUnitHellThinker_dtor(void *arg0, s32 arg1);
 void SlgUnitHell_dtorThunk(s32 arg0, s32 arg1);
 void SlgThinkHellDamage_dtorThunk(s32 arg0, s32 arg1);
@@ -75,7 +75,7 @@ void SlgUnitHellThinker_dtorThunk(s32 arg0, s32 arg1);
 M2C_UNK SlgUnit_Kill(s32);
 M2C_UNK fn_801B7410(void *);
 M2C_UNK IzTask_Phase2Pre(void *);
-extern void fn_8019A3D0();
+extern void SlgMsgNode_BroadcastMessage();
 extern void SlgUnit_Phase1Pre();
 extern void SlgUnit_Phase1Post();
 extern void SlgUnit_Phase2Post();
@@ -98,25 +98,25 @@ extern void fn_801A8AB8();
 extern void fn_801A8D50();
 extern void fn_801A8DE0();
 extern void fn_801A8EBC();
-extern void fn_801B2B30();
+extern void SlgUnit_Draw();
 extern void fn_801B9138();
-extern void fn_801BC2B8();
-extern void fn_801BC388();
-extern void fn_801BD9DC();
-extern void fn_801BDD0C();
-extern void fn_801BE074();
-extern void fn_801BE0F0();
+extern void SlgUnit_OnMessage();
+extern void SlgUnit_BroadcastMessage();
+extern void SlgUnit_SaveState();
+extern void SlgUnit_LoadState();
+extern void SlgUnit_PlaySe();
+extern void SlgUnit_StopSe();
 extern void fn_801BF250();
 extern void fn_801BFB38();
-extern void fn_801BFFF8();
-extern void fn_801C01AC();
+extern void SlgUnit_EnableCollision();
+extern void SlgUnit_DisableCollision();
 extern void fn_801C0258();
 extern void fn_801C03C4();
 extern void SlgThinkCtrl_Kill();
 extern void SlgThinkCtrl_Phase2Pre();
 extern void SlgThinkCtrl_Phase3Pre();
 extern void SlgThinkCtrl_Phase4Pre();
-extern void fn_801C7CC8();
+extern void SlgThinkCtrl_EvaluateTarget();
 extern void IzTask_Phase1Pre();
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -125,30 +125,30 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *SlgUnitHellThinker_vtbl[0x17] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitHellThinker_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgThinkCtrl_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgThinkCtrl_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgThinkCtrl_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgThinkCtrl_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitHellThinker_dtorThunk, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)SlgUnitHellThinker_CreateThink, (void *)SlgUnitHellThinker_IsThinkEnabled, (void *)SlgUnitHellThinker_GetThinkCost, (void *)fn_801C7CC8 };
-void *SlgThinkHellDamage_vtbl[0xB] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkHellDamage_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkHellDamage_dtorThunk, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)SlgThinkHellDamage_Execute, (void *)fn_800F02D8, (void *)fn_800F02D4 };
-void *SlgUnitHell_vtbl[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitHell_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)IzTask_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnit_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitHell_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnit_OnMessageThunk, (void *)fn_801BC2B8, (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)SlgUnit_CreateState, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)fn_801BE074, (void *)fn_801BE0F0, (void *)SlgUnitHell_CreateThinker, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC, (void *)fn_801C0258, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar, (void *)0x00000000 };
+void *SlgUnitHellThinker_vtbl[0x17] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitHellThinker_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgThinkCtrl_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgThinkCtrl_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgThinkCtrl_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgThinkCtrl_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitHellThinker_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgUnitHellThinker_CreateThink, (void *)SlgUnitHellThinker_IsThinkEnabled, (void *)SlgUnitHellThinker_GetThinkCost, (void *)SlgThinkCtrl_EvaluateTarget };
+void *SlgThinkHellDamage_vtbl[0xB] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkHellDamage_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkHellDamage_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgThinkHellDamage_Execute, (void *)SlgThinkBase_Phase3, (void *)SlgThinkBase_Phase4 };
+void *SlgUnitHell_vtbl[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitHell_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)IzTask_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnit_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitHell_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnit_OnMessageThunk, (void *)SlgUnit_OnMessage, (void *)SlgUnit_BroadcastMessage, (void *)SlgUnit_Draw, (void *)SlgUnit_PreDraw, (void *)SlgUnit_CreateState, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)SlgUnit_IsTurnSide, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)SlgUnit_PlaySe, (void *)SlgUnit_StopSe, (void *)SlgUnitHell_CreateThinker, (void *)SlgUnit_ScriptCommand, (void *)SlgUnit_EnableCollision, (void *)SlgUnit_DisableCollision, (void *)fn_801C0258, (void *)SlgUnit_SaveState, (void *)SlgUnit_LoadState, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar, (void *)0x00000000 };
 
 extern T_lbl_8056FFBC *gSlgWork;
 
-M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
 
-s32 fn_801CC084(s32);
+s32 SlgGetCharCategory(s32);
 
 extern T_lbl_8056FF40 *gSlgPadSys;
 extern T_lbl_8056FFC8 *gSlgRoot;
 
-s32 fn_80188764(void);
+s32 SlgPadSys_IsInputEnabled(void);
 void fn_801BFED8(void *, s16);
 
-u32 fn_801B2D10(void *, s32);
+u32 SlgUnit_RemapResId(void *, s32);
 
 s32 GnkNew(s32);
 
 void *GnkTask_New(s32);
 
-static inline bool SelectionIsInactive(Obj80406808 *obj) {
-    return fn_801CC084(obj->f94) == 0;
+static inline bool SelectionIsInactive(SlgFreeCursorUnit *obj) {
+    return SlgGetCharCategory(obj->f94) == 0;
 }
 
 M2C_UNK GnkPrintf(void *, ...);
@@ -161,13 +161,13 @@ extern T_lbl_8056FF88 *gSlgMain;
 
 M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
 
-s32 fn_801C8110(void *, s32);
+s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
 M2C_UNK SlgUnit_ctor(void *a);
 
 extern const s32 lbl_803BCA40[];
 
-M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
+M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
 M2C_UNK SlgThinkBase_ctor(void *, s32, s32, s32);
 
@@ -211,7 +211,7 @@ void *SlgThinkHellDamage_ctor(SlgThinkHellDamage *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-M2C_UNK SlgThinkHellDamage_dtor(Obj803DF4E0 *arg0, s32 arg1) {
+M2C_UNK SlgThinkHellDamage_dtor(IzBase *arg0, s32 arg1) {
     M2C_UNK GnkPrintf(void *, ...);
     M2C_UNK SlgThinkBase_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
@@ -231,7 +231,7 @@ M2C_UNK SlgThinkHellDamage_dtor(Obj803DF4E0 *arg0, s32 arg1) {
 
 void SlgThinkHellDamage_Execute(SlgThinkHellDamage *arg0) {
 f32 GnuValue_GetFloat(s32);
-M2C_UNK fn_801A5B18(void *,s32,s32,s32,s32,f32);
+M2C_UNK SlgUnit_RequestState(void *,s32,s32,s32,s32,f32);
 M2C_UNK SlgUnit_IsAbkFinished(s32,s32);
 M2C_UNK SlgUnit_CheckMdlNumber(s32,s32,s32,s32);
 extern T_lbl_8056FF88 *gSlgMain;extern T_lbl_8056FFBC *gSlgWork;
@@ -243,15 +243,15 @@ u8 *stage;
 u32 total;
 u32 i;
 u32 j;
-Obj80406808 *owner;
-Obj80406808 *actor;
+SlgFreeCursorUnit *owner;
+SlgFreeCursorUnit *actor;
 f32 angle,delta;
 s32 pressed;
 s32 state=arg0->f34;
 switch (state) {
 default: goto update;
 case 0:
-fn_801A5B18(arg0->f2C,6,0,0,1,0.0f);
+SlgUnit_RequestState(arg0->f2C,6,0,0,1,0.0f);
 arg0->f34++;
 case 1:
 stage=(u8*)gSlgWork;
@@ -262,7 +262,7 @@ selected+=0x2ED;
 total=gSlgWork->f3B4;
 scan=(void**)(gSlgWork->f228);
 for(i=0;i<total;scan++,i++) {
-actor=(Obj80406808 *)(*scan);
+actor=(SlgFreeCursorUnit *)(*scan);
 actor->fA4&=~0x01000000;
 owner=arg0->f2C;
 if(owner!=actor && owner->f454==actor->f454 && SelectionIsInactive(actor)) {
@@ -277,12 +277,12 @@ fn_801BFED8(actor,actor->f7E);
 SlgUnit_CheckMdlNumber(((s32)arg0->f2C),0x43,1,-1);
 ((Obj80406E20V *)arg0->f2C)->m8019A3D0(12);
 ((Obj80406E20V *)arg0->f2C)->m8019A3D0(16);
-owner=(Obj80406808 *)(gSlgMain?gSlgMain->f88:0);
+owner=(SlgFreeCursorUnit *)(gSlgMain?gSlgMain->f88:0);
 if(!owner) return;
 angle=-GnuValue_GetFloat(arg0->f2C->f238+0x7ac);
 for(j=0;j<(u32)*count;selected++,j++) {
-Obj80406808 *vObj80406808 = (Obj80406808 *)(*selected);
-fn_801AF724(owner,arg0->f2C->f90,vObj80406808->f90,0,1,0.0f,angle,0.0f);
+SlgFreeCursorUnit *vObj80406808 = (SlgFreeCursorUnit *)(*selected);
+SlgUnitSys_AddDamage(owner,arg0->f2C->f90,vObj80406808->f90,0,1,0.0f,angle,0.0f);
 }
 ((Obj80406E20V *)arg0->f2C)->m801BE074(0x19,1,-1);
 arg0->f38_f=0.0f;
@@ -290,7 +290,7 @@ arg0->f34++;
 case 2:
 if(!SlgUnit_IsAbkFinished(((s32)arg0->f2C),0x43)) {
 if(!(10.0f<=arg0->f38_f)) goto update;
-if(!gSlgPadSys || !fn_80188764()) pressed=0;
+if(!gSlgPadSys || !SlgPadSys_IsInputEnabled()) pressed=0;
 else pressed=(gSlgPadSys->f80&0x200020)!=0;
 if(!pressed) goto update;
 }
@@ -314,21 +314,21 @@ arg0->f38_f+=delta;
 #pragma pop
 
 s32 SlgUnitHellThinker_GetThinkCost(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801C8284();
+    M2C_UNK SlgThinkCtrl_GetThinkCost();
 
     if (arg1 == 0xA) {
         return 0;
     }
-    return fn_801C8284();
+    return SlgThinkCtrl_GetThinkCost();
 }
 
 s32 SlgUnitHellThinker_IsThinkEnabled(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801C8110(void *, s32);
+    M2C_UNK SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
     if (arg1 == 0xA) {
         return 1;
     }
-    return fn_801C8110((void *)arg0, arg1);
+    return SlgThinkCtrl_IsThinkEnabled((void *)arg0, arg1);
 }
 
 s32 SlgUnitHellThinker_CreateThink(SlgUnitHellThinker *arg0, s32 arg1) {
@@ -351,7 +351,7 @@ out:
     return (s32) temp_r3;
 }
 
-M2C_UNK SlgUnitHell_dtor(Obj80406E20 *arg0, s32 arg1) {
+M2C_UNK SlgUnitHell_dtor(SlgUnit *arg0, s32 arg1) {
     M2C_UNK SlgCollisionObj_ctor2(void *, s32);
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
@@ -385,13 +385,13 @@ void *SlgUnitHellThinker_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 void SlgUnitHell_dtorThunk(s32 arg0, s32 arg1) {
-    M2C_UNK SlgUnitHell_dtor(Obj80406E20 *, s32);
-    SlgUnitHell_dtor((Obj80406E20 *)(arg0 - offsetof(Obj80406E20, f34)), arg1);
+    M2C_UNK SlgUnitHell_dtor(SlgUnit *, s32);
+    SlgUnitHell_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgThinkHellDamage_dtorThunk(s32 arg0, s32 arg1) {
-    M2C_UNK SlgThinkHellDamage_dtor(Obj803DF4E0 *, s32);
-    SlgThinkHellDamage_dtor((Obj803DF4E0 *)(arg0 - offsetof(Obj803DF4E0, f14)), arg1);
+    M2C_UNK SlgThinkHellDamage_dtor(IzBase *, s32);
+    SlgThinkHellDamage_dtor((IzBase *)(arg0 - offsetof(IzBase, f14)), arg1);
 }
 
 void SlgUnitHellThinker_dtorThunk(s32 arg0, s32 arg1) {
@@ -413,12 +413,12 @@ void SlgUnitKodoku_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void * SlgUnitKodoku_ctor(void *arg0);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80137D1C *owner, s32 id, s32 variant) {
-    Obj803EC3F8_entry *entry;
+    GnuMdlInfo_entry *entry;
     u32 index;
-    Obj803EC3F8 *table;
+    GnuMdlInfo *table;
 
     if (owner->f21C == NULL) return 0;
-    index = fn_801B2D10(owner, id);
+    index = SlgUnit_RemapResId(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = 0;
     else entry = &table->f1C[index];

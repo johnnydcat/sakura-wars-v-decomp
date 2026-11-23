@@ -2,14 +2,14 @@
 #include "common.h"
 #include "cls/GameState.h"
 #include "cls/SlgUnitStateBase.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/IzPadClient.h"
-#include "cpp/Obj80406E20.hpp"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/SlgUnit.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* SlgPadSys: vtable SlgPadSys_vtbl (auto/text_80187CF0.c); ctor/dtor SlgPadSys_ctor; alloc size 0x98; base Obj803DFE00 */
+/* SlgPadSys: vtable SlgPadSys_vtbl (auto/text_80187CF0.c); ctor/dtor SlgPadSys_ctor; alloc size 0x98; base GnkTask */
 typedef struct SlgPadSys {
     s32 f0;
     u32 f4;
@@ -26,7 +26,7 @@ typedef struct SlgPadSys {
     void *f34;
     u8 p38[0x10];
     struct Obj80405310_f48 *f48;
-    struct Obj803DFCB0 *f4C;
+    struct GnkPadClient *f4C;
     s32 f50;
     f32 f54;
     f32 f58;
@@ -99,7 +99,7 @@ typedef struct Rec17C_80187CF0 { s32 f0; u8 p4[0x178]; } Rec17C_80187CF0;
 struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
 #define T_fn_80197728_arg0_MEMBERS \
     u8 p0[0x4C]; \
-    Obj803DFCB0 * f4C; \
+    GnkPadClient * f4C; \
     u8 p50[0x10]; \
     s32 f60;
 struct T_fn_80197728_arg0 { T_fn_80197728_arg0_MEMBERS };
@@ -125,9 +125,9 @@ typedef struct Str803C21B0 {
 extern const Str803C21B0 lbl_803C21B0;
 s32 fn_801C128C(void *);
 
-s32 fn_80188764(void);
-void fn_801882C0(SlgPadSys *);
-void fn_80188148(SlgPadSys *);
+s32 SlgPadSys_IsInputEnabled(void);
+void SlgPadSys_CalcStick(SlgPadSys *);
+void SlgPadSys_CalcMoveDir(SlgPadSys *);
 void IzMemSet(void *, s32, s32);
 
 struct Quat {
@@ -166,7 +166,7 @@ M2C_UNK SlgMsgNode_ctor(s32,s32);
 void *GnkNew(s32);
 void *GnkPadClient_ctor2(void *,s32,s32,s32,f32);
 M2C_UNK GnkErrorf(char *,...);
-Obj803DFCB0 *p;
+GnkPadClient *p;
 GnkTask_ctor2(arg0,(s32)arg1);
 SlgMsgNode_ctor((s32)arg0+0x34,(s32)arg2);
 arg0->f10=((u8 *)SlgPadSys_vtbl);
@@ -186,8 +186,8 @@ arg0->f80=0;
 arg0->f88=0;
 arg0->f90=0;
 IzMemSet(arg0->f48,0,0x38);
-p=(Obj803DFCB0 *)GnkNew(0x218);
-if(p) p=(Obj803DFCB0 *)GnkPadClient_ctor2(p,0,1,1,lbl_80573310);
+p=(GnkPadClient *)GnkNew(0x218);
+if(p) p=(GnkPadClient *)GnkPadClient_ctor2(p,0,1,1,lbl_80573310);
 arg0->f4C=p;
 if(p) {
 p->f70[1].center=0;
@@ -256,7 +256,7 @@ void SlgPadSys_Kill(SlgPadSys *arg0) {
 }
 
 void SlgPadSys_Phase1Pre(SlgPadSys *arg0) {
-    Obj803DFCB0 *temp_r4;
+    GnkPadClient *temp_r4;
 
     temp_r4 = arg0->f4C;
     arg0->f78 = temp_r4->f48;
@@ -269,9 +269,9 @@ void SlgPadSys_Phase1Pre(SlgPadSys *arg0) {
         arg0->f88 &= ~0x300130ULL;
         arg0->f90 &= ~0x300130ULL;
     }
-    if (fn_80188764() != 0) {
-        fn_801882C0(arg0);
-        fn_80188148(arg0);
+    if (SlgPadSys_IsInputEnabled() != 0) {
+        SlgPadSys_CalcStick(arg0);
+        SlgPadSys_CalcMoveDir(arg0);
     }
 }
 
@@ -331,7 +331,7 @@ void SlgPadSys_Procedure(SlgPadSys *arg0, u32 arg1) {
     }
 }
 
-void fn_80188148(SlgPadSys *arg0) {
+void SlgPadSys_CalcMoveDir(SlgPadSys *arg0) {
  extern T_lbl_8056FFBC *gSlgWork;
  extern T_lbl_8056FF30 *gSlgCameraSys;
  extern T_lbl_8056FFE8 *gSlgFreeCursor;
@@ -346,7 +346,7 @@ void fn_80188148(SlgPadSys *arg0) {
  f32 *src,*dst;
  s32 *entry;
  s32 mode,angle;
- Obj80406E20 *actor;
+ SlgUnit *actor;
  if(table) {
  src=(float *)arg0->f48;
  dst=src+10;
@@ -364,8 +364,8 @@ void fn_80188148(SlgPadSys *arg0) {
  } else {
  {f32 w,z,x,y; y=src[1];x=-src[0];z=lbl_80573310;w=lbl_80573314;dst[0]=x;dst[1]=y;dst[2]=z;dst[3]=w;
  dst[1]=y*gSlgWork->f50->f1C0;}
- if(gSlgWork->f90) actor=gSlgFreeCursor?(Obj80406E20 *)gSlgFreeCursor->f140:0;
- else actor=(Obj80406E20 *)gSlgWork->f68;
+ if(gSlgWork->f90) actor=gSlgFreeCursor?(SlgUnit *)gSlgFreeCursor->f140:0;
+ else actor=(SlgUnit *)gSlgWork->f68;
  if(actor) IzMtx_MultVecRot(dst,actor->f404,dst);
  }
  }
@@ -382,10 +382,10 @@ typedef struct T_fn_801882C0_f4C {
     u8 pad0[0x4C];
     u32 f4C;
 } T_fn_801882C0_f4C;
-void fn_801882C0(SlgPadSys *arg0) {
+void SlgPadSys_CalcStick(SlgPadSys *arg0) {
 f64 acos(f64);
 void *HyCamera_GetViewMatrixPtr(void *);
-f32 fn_8037F7C4(void *,s32);
+f32 IzPadClient_GetAxisF(void *,s32);
 u8 IzPadClient_GetDeviceType(void *,void *);
 void IzMtx_Transpose(void *,void *);
 M2C_UNK IzMtx_MultVecRot(void *,void *,void *);
@@ -427,8 +427,8 @@ extern const f32 lbl_8057331C;
     temp_r31 = gSlgWork->f50;
     temp_r30 = arg0->f48;
     if (!(temp_r5->f4C & 0x20)) {
-        temp_f31 = fn_8037F7C4(temp_r5, 0);
-        temp_r30->f0 = fn_8037F7C4(arg0->f4C, 1);
+        temp_f31 = IzPadClient_GetAxisF(temp_r5, 0);
+        temp_r30->f0 = IzPadClient_GetAxisF(arg0->f4C, 1);
         temp_r30->f4 = temp_f31;
         temp_r30->f8 = (f32) lbl_80573310;
         temp_r30->fC = (f32) lbl_80573314;
@@ -492,8 +492,8 @@ extern const f32 lbl_8057331C;
  goto mode_done;
  mode1:
             if (((T_fn_801882C0_f4C *)arg0->f4C)->f4C & 0x20) {
-                temp_f31_2 = fn_8037F7C4(arg0->f4C,0);
-                temp_r30->f0 = fn_8037F7C4(arg0->f4C, 1);
+                temp_f31_2 = IzPadClient_GetAxisF(arg0->f4C,0);
+                temp_r30->f0 = IzPadClient_GetAxisF(arg0->f4C, 1);
                 temp_r30->f4 = temp_f31_2;
                 temp_r30->f8 = (f32) lbl_80573310;
                 temp_r30->fC = (f32) lbl_80573314;
@@ -505,8 +505,8 @@ extern const f32 lbl_8057331C;
             }
  goto mode_done;
  mode2:
-            temp_f31_3 = fn_8037F7C4(arg0->f4C, 4);
-            temp_r30->f0 = fn_8037F7C4(arg0->f4C, 5);
+            temp_f31_3 = IzPadClient_GetAxisF(arg0->f4C, 4);
+            temp_r30->f0 = IzPadClient_GetAxisF(arg0->f4C, 5);
             temp_r30->f4 = temp_f31_3;
             temp_r30->f8 = (f32) lbl_80573310;
             temp_r30->fC = (f32) lbl_80573314;
@@ -570,7 +570,7 @@ extern const f32 lbl_8057331C;
 }
 #pragma global_optimizer reset
 
-s32 fn_80188764(void) {
+s32 SlgPadSys_IsInputEnabled(void) {
     extern T_lbl_8056FFBC *gSlgWork;
     s32 var_r3;
 
@@ -581,29 +581,29 @@ s32 fn_80188764(void) {
     return var_r3;
 }
 
-s32 fn_801887C4(void) {
+s32 SlgPadSys_IsStickInput(void) {
     extern T_lbl_8056FFBC *gSlgWork;
     extern const f32 lbl_80573310;
-    s32 fn_80188764(void);
+    s32 SlgPadSys_IsInputEnabled(void);
 
-    if (fn_80188764() == 0) {
+    if (SlgPadSys_IsInputEnabled() == 0) {
         return 0;
     }
     return lbl_80573310 != gSlgWork->f30A4;
 }
 
-s32 fn_80188810(void) {
+s32 SlgPadSys_IsAnyInput(void) {
     extern SlgPadSys *gSlgPadSys;
     extern T_lbl_8056FFBC *gSlgWork;
     extern const f32 lbl_80573310;
-    s32 fn_80188764(void);
+    s32 SlgPadSys_IsInputEnabled(void);
     s32 var_r0;
     s32 var_r3;
 
-    if (fn_80188764() == 0) {
+    if (SlgPadSys_IsInputEnabled() == 0) {
         return 1;
     }
-    if (gSlgPadSys == NULL || fn_80188764() == 0) {
+    if (gSlgPadSys == NULL || SlgPadSys_IsInputEnabled() == 0) {
         var_r0 = 0;
     } else {
         var_r0 = (gSlgPadSys->f78 & 0x3F3FFF) != 0;
@@ -657,7 +657,7 @@ M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-void fn_8019A3D0(void *arg0, s32 arg1);
+void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 extern const char lbl_803C2BB0[];
 
@@ -681,7 +681,7 @@ void *SlgPadSys_vtbl[20] = {
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
     &IzTask_Phase3Post, &SlgPadSys_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgPadSys_Kill, 0, 0,
-    &SlgPadSys_dtor_thunk, &fn_8019A3D0, &SlgPadSys_Procedure_thunk, &SlgPadSys_Procedure
+    &SlgPadSys_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgPadSys_Procedure_thunk, &SlgPadSys_Procedure
 };
 
 /* data (moved from auto_data/sdata2_805732F0.c) */

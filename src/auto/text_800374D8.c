@@ -1,6 +1,6 @@
 /* Functions from 0x800374D8 to 0x80038B54, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
+#include "cls/AbkAction.h"
 #include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
@@ -28,7 +28,7 @@ M2C_UNK HyEnv_PopMatrix(void*);
 s32 HyEnv_GetMatrix(void*);
 
 M2C_UNK HyEnv_SetMatrix(void*,void*);
-M2C_UNK fn_803629A8(void*,s32,s32);
+M2C_UNK HyEnv_SetDrawTextureIndexed(void*,s32,s32);
 M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 M2C_UNK HyEnv_CommitAttr(void*);
 M2C_UNK IzMtx_Identity(void*);
@@ -39,7 +39,7 @@ s32 IzFtoI(f32);
 
 extern s32 gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
@@ -118,16 +118,16 @@ void AbkAction_DrawPost(void);
 
 f32 AbkAction_GetLocalTime(void *arg0);
 
-f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
+f32 AbkCalcEase(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
 void AbkAction_AddParam(void);
 
-f32 fn_800233F0(s32 arg0);
+f32 AbkGetRandom(s32 arg0);
 
 s32 fn_800241D8(void *arg0);
 
 void *AbkAction100_ctor(AbkAction100 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    M2C_UNK fn_80038728(AbkAction100 *, s32);
+    M2C_UNK AbkAction100_LoadKey(AbkAction100 *, s32);
 
     u32 raw;
     T_Obj803E5BA0_2C *data;
@@ -166,19 +166,19 @@ void *AbkAction100_ctor(AbkAction100 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
         arg0->f80 = 1.0f;
         arg0->f84 = 0;
         arg0->f90 = 0.0f;
-        fn_80038728(arg0, 1);
+        AbkAction100_LoadKey(arg0, 1);
     }
     return arg0;
 }
 
 void *AbkAction100_dtor(AbkAction100 *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
-    M2C_UNK fn_80038290();
+    M2C_UNK AbkAction100_FreeWork();
     void AbkDelete();
 
     if (arg0 != NULL) {
         arg0->f4 = AbkAction100_vtbl;
-        fn_80038290(arg0, AbkAction100_vtbl);
+        AbkAction100_FreeWork(arg0, AbkAction100_vtbl);
         AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {
             AbkDelete(arg0);
@@ -284,21 +284,21 @@ typedef struct V_fn_800376C4_src {
     f32 f108;
 } V_fn_800376C4_src;
 void AbkAction100_CalcEnter(AbkAction100 *arg0) {
-    extern s32 lbl_8056FDA0;
+    extern s32 gAbkWorkHeap;
 
     s32 IzHeap_Alloc(s32, s32, s32);
-    s32 fn_803914B0(void *);
-    void fn_803914D0(s32, void *, s32);
-    void fn_803926BC(s32, f32 *);
-    void fn_80392674(s32, u32, f32);
-    void fn_803926AC(s32, f32);
+    s32 IzParticle_CalcSize(void *);
+    void IzParticle_Init(s32, void *, s32);
+    void IzParticle_SetColor(s32, f32 *);
+    void IzParticle_SetPattern(s32, u32, f32);
+    void IzParticle_SetAspect(s32, f32);
     void fn_80392650(s32);
     s32 IzFtoI(f32);
     M2C_UNK IzMtx_Identity(void *);
     M2C_UNK IzMtx_CopyTranslate(s32, s32, s32);
     M2C_UNK IzMtx_CopyScale(s32, s32, void *);
     M2C_UNK IzMtx_CopyRotZYX(s32, s32, s32, s32, s32);
-    M2C_UNK fn_80038290(AbkAction100 *);
+    M2C_UNK AbkAction100_FreeWork(AbkAction100 *);
     struct {
         u32 a; f32 b[4]; u32 c; f32 d; f32 e[4]; u32 f; f32 g[4]; f32 h[4]; f32 i[4];
         f32 j[4]; f32 k; u32 l; f32 m, n; u32 o[4]; f32 p[6]; f32 q[4], r[4], s[4]; f32 t, u;
@@ -319,7 +319,7 @@ void AbkAction100_CalcEnter(AbkAction100 *arg0) {
 
     count = SwapU32_80048E44(arg0->f2C->f118->f0);
     if (count >= 1) {
-        a = IzHeap_Alloc(lbl_8056FDA0, count * 0x30, 0);
+        a = IzHeap_Alloc(gAbkWorkHeap, count * 0x30, 0);
         arg0->f3C = a;
         if (a != 0) {
             src = (V_fn_800376C4_src *)arg0->f2C;
@@ -365,22 +365,22 @@ void AbkAction100_CalcEnter(AbkAction100 *arg0) {
             work.t = SwapF32V_76C4(src->f104);
             work.t = work.t;
             work.u = SwapF32V_76C4(src->f108);
-            b = IzHeap_Alloc(lbl_8056FDA0, fn_803914B0(&work), 0);
+            b = IzHeap_Alloc(gAbkWorkHeap, IzParticle_CalcSize(&work), 0);
             arg0->f30 = b;
             if (b != 0) {
                 flag = 0;
                 if (SwapU32_80048E44(arg0->f2C->f24) != 0) flag |= 1;
-                fn_803914D0(b, &work, flag);
+                IzParticle_Init(b, &work, flag);
                 src = (V_fn_800376C4_src *)arg0->f2C;
                 if (SwapU32_80048E44(src->fE0) != 0) {
                     SetTrackVec4_800582EC(col, SwapF32V_76C4(src->fE4), SwapF32V_76C4(src->fE8), SwapF32V_76C4(src->fEC), SwapF32V_76C4(src->fF0));
-                    fn_803926BC(arg0->f30, col);
+                    IzParticle_SetColor(arg0->f30, col);
                 }
                 src = (V_fn_800376C4_src *)arg0->f2C;
-                fn_80392674(arg0->f30, SwapU32_80048E44(src->fB8), SwapF32V_76C4(src->fBC));
+                IzParticle_SetPattern(arg0->f30, SwapU32_80048E44(src->fB8), SwapF32V_76C4(src->fBC));
                 src = (V_fn_800376C4_src *)arg0->f2C;
                 if (1.0f != SwapF32V_76C4(src->fAC)) {
-                    fn_803926AC(arg0->f30, SwapF32V_76C4(src->fAC));
+                    IzParticle_SetAspect(arg0->f30, SwapF32V_76C4(src->fAC));
                 }
                 if (SwapU32_80048E44(arg0->f2C->f28) == 0) {
                     fn_80392650(arg0->f30);
@@ -404,15 +404,15 @@ void AbkAction100_CalcEnter(AbkAction100 *arg0) {
             }
         }
     }
-    fn_80038290(arg0);
+    AbkAction100_FreeWork(arg0);
     arg0->f0 |= 0x40000000;
 }
 
 void AbkAction100_CalcUpdate(AbkAction100 *arg0, s32 arg1, f32 farg0) {
-void fn_80392664(void *,f32);
+void IzParticle_SetTimeOffset(void *,f32);
 void fn_80392618(void *,void *);
-void fn_80391A00(void *,s32,f32);
-void fn_80391A10(void *,void *,s32,f32);
+void IzParticle_UpdateDefault(void *,s32,f32);
+void IzParticle_Update(void *,void *,s32,f32);
 void fn_8003846C(AbkAction100 *,f32);
 void IzVec_Scale(void *,void *,f32);
 Vec4_8003EB0C sp48,sp38,sp28;
@@ -424,7 +424,7 @@ f32 offset;
 if(!(arg0->f0&0x40000000)) {
 data=arg0->f2C;
 offset=SwapF32p_8004747C(&data->f78);
-fn_80392664((void *)arg0->f30,offset);
+IzParticle_SetTimeOffset((void *)arg0->f30,offset);
 raw=arg0->f2C->f4;
 if((s32)ABDA_SWAP32(raw)!=0) fn_80392618((void *)arg0->f30,arg0->f28);
 data2=arg0->f2C;
@@ -433,33 +433,33 @@ mode=(s32)ABDA_SWAP32(raw2);
 switch(mode) {
 case 0:
 offset=SwapF32p_8004747C(&data2->fC);
-fn_80391A00((void *)arg0->f30,arg1,offset+AbkAction_GetLocalTime(arg0));break;
+IzParticle_UpdateDefault((void *)arg0->f30,arg1,offset+AbkAction_GetLocalTime(arg0));break;
 case 2:
 offset=SwapF32p_8004747C(&data2->fC);
-fn_80391A10((void *)arg0->f30,&arg0->f54,arg1,offset+AbkAction_GetLocalTime(arg0));break;
+IzParticle_Update((void *)arg0->f30,&arg0->f54,arg1,offset+AbkAction_GetLocalTime(arg0));break;
 case 1:
 fn_8003846C(arg0,farg0);
 IzVec_Scale(&sp28,&arg0->f44,farg0);
 sp38=sp28;sp48.x=sp38.x;sp48.y=sp38.y;sp48.z=sp38.z;sp48.w=sp38.w;
 offset=SwapF32p_8004747C(&arg0->f2C->fC);
-fn_80391A10((void *)arg0->f30,&sp48,arg1,offset+AbkAction_GetLocalTime(arg0));
+IzParticle_Update((void *)arg0->f30,&sp48,arg1,offset+AbkAction_GetLocalTime(arg0));
 }
 }
 }
 
 void AbkAction100_CalcExit(void) {
-    M2C_UNK fn_80038290();
-    fn_80038290();
+    M2C_UNK AbkAction100_FreeWork();
+    AbkAction100_FreeWork();
 }
 
-M2C_UNK fn_80038290(AbkAction100 *arg0);
-M2C_UNK fn_80038290(AbkAction100 *arg0) {
+M2C_UNK AbkAction100_FreeWork(AbkAction100 *arg0);
+M2C_UNK AbkAction100_FreeWork(AbkAction100 *arg0) {
     if (arg0->f30 != 0) {
-        IzHeap_Free(lbl_8056FDA0, arg0->f30, 0);
+        IzHeap_Free(gAbkWorkHeap, arg0->f30, 0);
         arg0->f30 = 0;
     }
     if (arg0->f3C != 0) {
-        IzHeap_Free(lbl_8056FDA0, arg0->f3C, 0);
+        IzHeap_Free(gAbkWorkHeap, arg0->f3C, 0);
         arg0->f3C = 0;
     }
 }
@@ -467,13 +467,13 @@ M2C_UNK fn_80038290(AbkAction100 *arg0) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void AbkAction100_DrawUpdate(AbkAction100 *arg0) {
-    s32 fn_803629A8(void *,s32,s32);
+    s32 HyEnv_SetDrawTextureIndexed(void *,s32,s32);
     s32 HyEnv_PushMatrix(void *);
     s32 HyEnv_PopMatrix(void *);
     s32 HyEnv_GetMatrix(void *);
     s32 HyEnv_SetMatrix(void *,void *);
     s32 HyEnv_CommitAttr(void *);
-    s32 fn_8036D040(s32);
+    s32 HyDrawParticles(s32);
     s32 IzMtx_Concat(s32,s32,void *);
     extern s32 gHyCurrentEnv;
     u32 count,raw;
@@ -493,7 +493,7 @@ void AbkAction100_DrawUpdate(AbkAction100 *arg0) {
          index=(u32)arg0->f34,
          index>=resource->f3C)) return;
     manager=(void *)gHyCurrentEnv;
-    fn_803629A8(manager,fn_800241D8(arg0->f28),index);
+    HyEnv_SetDrawTextureIndexed(manager,fn_800241D8(arg0->f28),index);
     manager2=(void *)gHyCurrentEnv;
     slot=arg0->f38;
     saved=manager2->f120->f4C_s;
@@ -507,12 +507,12 @@ void AbkAction100_DrawUpdate(AbkAction100 *arg0) {
             output=(u8 *)arg0->f3C+offset1;
             matrix=(u8 *)arg0->f20->f30;
             IzMtx_Concat(HyEnv_GetMatrix((void *)gHyCurrentEnv),(s32)matrix,output);
-            fn_8036D040(arg0->f30);
+            HyDrawParticles(arg0->f30);
         }
     } else {
         for(i=0,offset2=0;i<count;offset2+=0x30,i++) {
             HyEnv_SetMatrix((void *)gHyCurrentEnv,(u8 *)arg0->f3C+offset2);
-            fn_8036D040(arg0->f30);
+            HyDrawParticles(arg0->f30);
         }
     }
     HyEnv_PopMatrix((void *)gHyCurrentEnv);
@@ -535,8 +535,8 @@ typedef struct V_fn_8003846C_data {
 void fn_8003846C(AbkAction100 *arg0, f32 farg0) {
     volatile AbkAction100 *va = arg0;
     typedef struct { f32 x, y, z, w; } Vec4;
-    M2C_UNK fn_80038728(AbkAction100 *, s32);
-    f32 fn_800232F0(void *, s32, s32, f32, f32, f32);
+    M2C_UNK AbkAction100_LoadKey(AbkAction100 *, s32);
+    f32 AbkCalcEase(void *, s32, s32, f32, f32, f32);
     void IzVec_Scale(void *, void *, f32);
     M2C_UNK IzVec_Lerp(void *, void *, void *);
     Vec4 w, v;
@@ -550,7 +550,7 @@ void fn_8003846C(AbkAction100 *arg0, f32 farg0) {
     if ((s32) ABDA_SWAP32(arg0->f40->f0) == 3
      && 0.0f != farg0
      && (arg0->f0 & 1)) {
-        fn_80038728(arg0, 0);
+        AbkAction100_LoadKey(arg0, 0);
     }
     if (!(va->f0 & 2)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         changed = 0;
@@ -571,7 +571,7 @@ void fn_8003846C(AbkAction100 *arg0, f32 farg0) {
             } else {
                 arg0->f84++;
             }
-            changed |= fn_80038728(arg0, 1);
+            changed |= AbkAction100_LoadKey(arg0, 1);
             if (start == arg0->f84 && changed == 0) {
                 arg0->f0 |= 2;
                 return;
@@ -595,7 +595,7 @@ void fn_8003846C(AbkAction100 *arg0, f32 farg0) {
             u32 mode;
             mode = data->f34;
             kind = data->f28;
-            fn_800232F0(arg0, (s32) ABDA_SWAP32(kind), (s32) ABDA_SWAP32(mode), total - remain, total, arg0->f94);
+            AbkCalcEase(arg0, (s32) ABDA_SWAP32(kind), (s32) ABDA_SWAP32(mode), total - remain, total, arg0->f94);
             IzVec_Lerp(&arg0->f54, &arg0->f64, &arg0->f74);
         }
         if (ABDA_SWAP32(arg0->f40->f4) == 0) {
@@ -614,9 +614,9 @@ void fn_8003846C(AbkAction100 *arg0, f32 farg0) {
 }
 #pragma opt_common_subs reset
 
-s32 fn_80038728(AbkAction100 *arg0, s32 arg1);
-s32 fn_80038728(AbkAction100 *arg0, s32 arg1) {
-    f32 fn_80038AB8(AbkAction100 *, s32, f32, f32);
+s32 AbkAction100_LoadKey(AbkAction100 *arg0, s32 arg1);
+s32 AbkAction100_LoadKey(AbkAction100 *arg0, s32 arg1) {
+    f32 AbkAction100_RandRange(AbkAction100 *, s32, f32, f32);
     f32 AbkAction_GetLocalTime(void *);
     s32 IzFtoU();
     s32 off,result;
@@ -679,20 +679,20 @@ T_Obj803E5BA0_40 *previous;
         break;
     }
     if (arg1 != 0) {
-        v = fn_80038AB8(arg0, off,
+        v = AbkAction100_RandRange(arg0, off,
             SwapF32p_8004747C(&arg0->f40->f20),
             SwapF32p_8004747C(&arg0->f40->f24));
         arg0->f88 = (f32) v;
         arg0->f8C = arg0->f88;
     }
-SetVec4_80031B38((T_SetVec4_80031B38_p *)&arg0->f74,fn_80038AB8(arg0, off + 1,
+SetVec4_80031B38((T_SetVec4_80031B38_p *)&arg0->f74,AbkAction100_RandRange(arg0, off + 1,
         SwapF32p_8004747C(&arg0->f40->f8),
-        SwapF32p_8004747C(&arg0->f40->fC)),fn_80038AB8(arg0, off + 2,
+        SwapF32p_8004747C(&arg0->f40->fC)),AbkAction100_RandRange(arg0, off + 2,
         SwapF32p_8004747C(&arg0->f40->f10),
-        SwapF32p_8004747C(&arg0->f40->f14)),fn_80038AB8(arg0, off + 3,
+        SwapF32p_8004747C(&arg0->f40->f14)),AbkAction100_RandRange(arg0, off + 3,
         SwapF32p_8004747C(&arg0->f40->f18),
         SwapF32p_8004747C(&arg0->f40->f1C)),1.0f);
-    d = fn_80038AB8(arg0, off + 4,
+    d = AbkAction100_RandRange(arg0, off + 4,
         SwapF32p_8004747C(&arg0->f40->f2C),
         SwapF32p_8004747C(&arg0->f40->f30));
     arg0->f94 = d;
@@ -706,9 +706,9 @@ SetVec4_80031B38((T_SetVec4_80031B38_p *)&arg0->f74,fn_80038AB8(arg0, off + 1,
     return 1;
 }
 
-f32 fn_80038AB8(AbkAction100 *arg0, s32 arg1, f32 farg0, f32 farg1);
-f32 fn_80038AB8(AbkAction100 *arg0, s32 arg1, f32 farg0, f32 farg1) {
-    f32 fn_800233F0(s32);
+f32 AbkAction100_RandRange(AbkAction100 *arg0, s32 arg1, f32 farg0, f32 farg1);
+f32 AbkAction100_RandRange(AbkAction100 *arg0, s32 arg1, f32 farg0, f32 farg1) {
+    f32 AbkGetRandom(s32);
     f32 IzFRand(f32);
     u32 raw;
     s32 type;
@@ -720,7 +720,7 @@ f32 fn_80038AB8(AbkAction100 *arg0, s32 arg1, f32 farg0, f32 farg1) {
     switch (type) {
     case 0:
     case 1:
-        return farg0 + diff * fn_800233F0(arg1);
+        return farg0 + diff * AbkGetRandom(arg1);
     case 2:
     case 3:
         return farg0 + IzFRand(diff);

@@ -1,7 +1,7 @@
 /* Functions from 0x80065FB4 to 0x8006633C, a part of text_80064BD8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E71D0.h"
-#include "cpp/Obj803E71D0.hpp"
+#include "cls/GnkDebugMenuBase.h"
+#include "cpp/GnkDebugMenuBase.hpp"
 struct Pool_lbl_803B7E90 {
     u8 s0[2];
     u8 s2[6];
@@ -32,7 +32,7 @@ extern void IzTask_Slot30();
 
 extern void *GnkDebugBgColor_vtbl[20];
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 M2C_UNK GnkDebugMenuBase_dtor(void *, s32);
 
@@ -44,7 +44,7 @@ M2C_UNK GnkTask_Delete(void *);
 
 void *GnkTask_New(s32);
 
-void fn_8000E950(f32 farg0, f32 farg1, f32 farg2, f32 farg3);
+void GnkSetClearColor(f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -61,11 +61,11 @@ void GnkDebugMenu_Phase3Pre(void *arg0);
 
 void GnkDebugMenu_Phase3Post(void *arg0);
 
-void fn_80063A90(void);
+void GnkDebugMenu_OnActivate(void);
 
 void GnkDebugMenu_Input(void *arg0);
 
-s32 fn_80063C24(void);
+s32 GnkDebugMenuBase_Slot44(void);
 
 void GnkDebugMenuBase_SetValue(void *arg0, void *arg1);
 
@@ -100,16 +100,16 @@ return arg0;
 }
 
 void GnkDebugBgColor_Phase2Pre(GnkDebugBgColor *arg0) {
-    M2C_UNK fn_8006614C(GnkDebugBgColor *);
+    M2C_UNK GnkDebugBgColor_Apply(GnkDebugBgColor *);
 
     GnkDebugMenu_Phase2Pre(arg0);
     if (arg0->f38->f8 == arg0) {
-        fn_8006614C(arg0);
+        GnkDebugBgColor_Apply(arg0);
     }
 }
 
 void HySystem_SetClearColor(void *);
-M2C_UNK fn_8006614C(GnkDebugBgColor *arg0) {
+M2C_UNK GnkDebugBgColor_Apply(GnkDebugBgColor *arg0) {
 f32 values[4];
 u64 a,b,c,d,e,f,g,h;
 f32 z,y,x;
@@ -123,7 +123,7 @@ Obj803E71D0V *vObj803E71D0V6 = (Obj803E71D0V *)arg0->fF8; g=vObj803E71D0V6->m800
 Obj803E71D0V *vObj803E71D0V7 = (Obj803E71D0V *)arg0->fF4; f=vObj803E71D0V7->m80063C40();x=GnuValue_GetFloat(&f);
 Obj803E71D0V *vObj803E71D0V8 = (Obj803E71D0V *)arg0->f100;
 e=vObj803E71D0V8->m80063C40();
-fn_8000E950(GnuValue_GetFloat(&e),x,y,z);
+GnkSetClearColor(GnuValue_GetFloat(&e),x,y,z);
 }
 
 void *GnkDebugBgColor_dtor(void *arg0, s32 arg1) {
@@ -148,7 +148,7 @@ void *GnkDebugBgColor_vtbl[20] = {
     &IzTask_Phase1Post, &GnkDebugBgColor_Phase2Pre, &IzTask_Phase2Post, &GnkDebugMenu_Phase3Pre,
     &GnkDebugMenu_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &GnkDebugMenuBase_Kill, &GnkDebugMenu_Input, &GnkDebugMenuBase_GetValue,
-    &GnkDebugMenuBase_SetValue, &fn_80063C24, &fn_80063A90, 0
+    &GnkDebugMenuBase_SetValue, &GnkDebugMenuBase_Slot44, &GnkDebugMenu_OnActivate, 0
 };
 
 /* .rodata 0x803B7E90-0x803B7F48 */

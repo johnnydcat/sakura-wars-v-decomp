@@ -1,7 +1,7 @@
 /* Functions from 0x8039099C to 0x80390EEC, a part of text_8038E1F4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8036FA80: first parameter of fn_8039099C */
+/* S8036FA80: first parameter of HyMorphMotion_EvalNodes */
 #define S8036FA80_MEMBERS \
     u8 p0[0x4]; \
     f32 *f4; \
@@ -26,7 +26,7 @@ struct T_fn_8039099C_data { T_fn_8039099C_data_MEMBERS };
     u32 fC;
 struct T_fn_8039099C_data_f14 { T_fn_8039099C_data_f14_MEMBERS };
 
-s32 fn_8039099C(S8036FA80 *arg0, void *const *arg1, S8036FA80 *arg2, f32 t) {
+s32 HyMorphMotion_EvalNodes(S8036FA80 *arg0, void *const *arg1, S8036FA80 *arg2, f32 t) {
     void IzStdMemcpy();
     void IzQuat_FromEuler(f32 *, f32 *);
     s32 HyStackAlloc(u32);
@@ -131,7 +131,7 @@ s32 fn_8039099C(S8036FA80 *arg0, void *const *arg1, S8036FA80 *arg2, f32 t) {
     return 1;
 }
 
-s32 fn_80390CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 *arg4) {
+s32 IzCull_ClipPoints(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 *arg4) {
     M2C_UNK IzMtx_MultVec();
     f32 out[4];
     f32 limitX;

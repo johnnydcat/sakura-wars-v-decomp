@@ -1,6 +1,6 @@
 #ifndef CLS_S8039828C_H
 #define CLS_S8039828C_H
-/* S8039828C: first parameter of IzTexInfo_InitFromHtsf, IzTexInfo_InitFromPvrt, fn_803A193C */
+/* S8039828C: first parameter of IzTexInfo_InitFromHtsf, IzTexInfo_InitFromPvrt, IzTexInfo_InitFromHtsfImage */
 #define S8039828C_MEMBERS \
     s32 f0; \
     u16 f4; \

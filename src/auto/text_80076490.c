@@ -67,7 +67,7 @@ typedef struct QuadVertex {
 
 void *MrsEnvFade_ctor(MrsEnvFade *arg0, M2C_UNK arg1) {
     void MrsUnit_ctor(void *, M2C_UNK, s32);
-    s32 fn_8000FD20(void);
+    s32 GnkEnvGetLastIndex(void);
 
     MrsUnit_ctor(arg0, arg1, 0x11B);
     arg0->f10 = MrsEnvFade_vtbl;
@@ -77,7 +77,7 @@ void *MrsEnvFade_ctor(MrsEnvFade *arg0, M2C_UNK arg1) {
     arg0->fA8 = 0.0f;
     arg0->fAC = 0.0f;
     arg0->fB0 = 0;
-    arg0->f94 = fn_8000FD20();
+    arg0->f94 = GnkEnvGetLastIndex();
     arg0->f98 = 0xFFFF;
     return arg0;
 }
@@ -95,7 +95,7 @@ void *MrsEnvFade_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8007655C(MrsEnvFade *arg0, f32 farg0) {
+void MrsEnvFade_SetLevel(MrsEnvFade *arg0, f32 farg0) {
 
     f32 var_f1;
 
@@ -110,7 +110,7 @@ void fn_8007655C(MrsEnvFade *arg0, f32 farg0) {
     arg0->f4 = (s32) (arg0->f4 & 0xFFFF7FFF);
 }
 
-void fn_80076590(MrsEnvFade *arg0, f32 value, f32 duration) {
+void MrsEnvFade_FadeTo(MrsEnvFade *arg0, f32 value, f32 duration) {
 
 f32 current=arg0->f9C;
 if(current>255.0f)current=255.0f;
@@ -126,7 +126,7 @@ arg0->f4|=0x8000;
 }
 
 void MrsEnvFade_Phase2Pre(MrsEnvFade *arg0) {
-    extern T_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 gGnkSequenceParam;
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f2;
@@ -134,7 +134,7 @@ void MrsEnvFade_Phase2Pre(MrsEnvFade *arg0) {
     f32 temp_f4;
 
     if (arg0->f4 & 0x8000) {
-        temp_f2 = (f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44;
+        temp_f2 = (f32) (u32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
         arg0->fAC = arg0->fAC + temp_f2;
         if (arg0->fAC > arg0->fA8) {
             arg0->fAC = arg0->fA8;
@@ -152,12 +152,12 @@ void MrsEnvFade_Phase2Pre(MrsEnvFade *arg0) {
 }
 
 void MrsEnvFade_Phase3Pre(MrsEnvFade *arg0) {
-    M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
-    M2C_UNK fn_800AEDE4(void *, s32);
-    void fn_80362410(void *, s32, s32);
+    M2C_UNK GnuEnvChange_ctor(void *, s32, s32, s32, s32);
+    M2C_UNK GnuEnvChange_dtor(void *, s32);
+    void HyDrawColorPoly(void *, s32, s32);
     M2C_UNK HyScreen_GetSize(s32, f32 *, f32 *);
-    M2C_UNK fn_8036ECD0(s32, f32 *, f32 *);
-    M2C_UNK fn_8036ED10(s32, f32 *, f32 *);
+    M2C_UNK HyScreen_GetViewportPos(s32, f32 *, f32 *);
+    M2C_UNK HyScreen_GetViewportSize(s32, f32 *, f32 *);
 extern T_lbl_805709A0 *gHyCurrentEnv;
     
     u8 state[0x18];
@@ -179,11 +179,11 @@ extern T_lbl_805709A0 *gHyCurrentEnv;
     s32 var_r31;
 
     if (!(arg0->f9C <= 0.0f)) {
-        fn_800AED0C(state, arg0->f94, arg0->f98, 1, 1);
+        GnuEnvChange_ctor(state, arg0->f94, arg0->f98, 1, 1);
         var_r31 = gHyCurrentEnv->f28;
         HyScreen_GetSize(var_r31, &sp1C, &sp18);
-        fn_8036ED10(var_r31, &sp14, &sp10);
-        fn_8036ECD0(var_r31, &spC, &sp8);
+        HyScreen_GetViewportSize(var_r31, &sp14, &sp10);
+        HyScreen_GetViewportPos(var_r31, &spC, &sp8);
         x0 = spC;
         y0 = sp8;
         x1 = x0 + (sp1C / sp14);
@@ -209,8 +209,8 @@ extern T_lbl_805709A0 *gHyCurrentEnv;
         v[3].y = y1;
         v[3].z = z;
         v[3].color = packed;
-        fn_80362410(v, 4, 1);
-        fn_800AEDE4(state, -1);
+        HyDrawColorPoly(v, 4, 1);
+        GnuEnvChange_dtor(state, -1);
     }
 }
 
@@ -293,7 +293,7 @@ typedef struct {
     s32 unk4;
     void *unk8;
 } S3;
-extern S3 lbl_803E8578;
+extern S3 MrsEnvFade_LoadHslPtmf;
 
 /* MrsEnvFade_CommandTable: two {name, S3} records after a count */
 typedef struct T803E8510 { s32 f0; void *f4; S3 f8; s32 f14; void *f18; S3 f1C; } T803E8510;
@@ -301,7 +301,7 @@ extern T803E8510 MrsEnvFade_CommandTable;
 void MrsEnvFade_SInit(void) {
     extern S3 lbl_803C9750;
 
-    MrsEnvFade_CommandTable.f8 = lbl_803E8578;
+    MrsEnvFade_CommandTable.f8 = MrsEnvFade_LoadHslPtmf;
     MrsEnvFade_CommandTable.f1C = lbl_803C9750;
 }
 
@@ -332,7 +332,7 @@ void *MrsEnvFade_vtbl[16] = {
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill, &MrsEnvFade_SaveHsl, &MrsUnit_PrintStatus
 };
-S3 lbl_803E8578 = { 0, -1, &MrsEnvFade_loadhsl };
+S3 MrsEnvFade_LoadHslPtmf = { 0, -1, &MrsEnvFade_loadhsl };
 
 #pragma explicit_zero_data on
 u8 lbl_8056F038[5] = "load";

@@ -75,7 +75,7 @@ void *AdvTrustLog_ctor(AdvTrustLog *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
     void *GnkTask_New(s32);
     void *MrsFlagLogView_ctor(void *, void *);
-    M2C_UNK fn_8006AD34(void *, s32, s32, s32, s32, s32);
+    M2C_UNK MrsFlagLogView_Setup(void *, s32, s32, s32, s32, s32);
     
     void *obj;
 
@@ -86,7 +86,7 @@ void *AdvTrustLog_ctor(AdvTrustLog *arg0, M2C_UNK arg1) {
         obj = MrsFlagLogView_ctor(obj, arg0);
     }
     arg0->f94 = obj;
-    fn_8006AD34(obj, 8, 0x140, 0xC8, 0xE, 0x17);
+    MrsFlagLogView_Setup(obj, 8, 0x140, 0xC8, 0xE, 0x17);
     return arg0;
 }
 
@@ -104,7 +104,7 @@ void *AdvTrustLog_dtor(void *arg0, s32 arg1) {
 }
 
 void AdvTrustLog_AddTrust(AdvTrustLog *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8006AE00(void *, void **, s32);
+    M2C_UNK MrsFlagLogView_AddLine(void *, void **, s32);
     s32 AdvGetTrust(s32);
     M2C_UNK IzString_Format(void **, const char *, ...);
     
@@ -123,7 +123,7 @@ void AdvTrustLog_AddTrust(AdvTrustLog *arg0, s32 arg1, s32 arg2) {
             s = gIzEmptyString;
         }
         StrRef_init(&pos, s);
-        fn_8006AE00(arg0->f94, &pos, -1);
+        MrsFlagLogView_AddLine(arg0->f94, &pos, -1);
         StrRef_release(&pos);
     } else {
         IzString_Format((void **)&fmt, "%s -%d", AdvGetTrust(arg1), -arg2);
@@ -133,14 +133,14 @@ void AdvTrustLog_AddTrust(AdvTrustLog *arg0, s32 arg1, s32 arg2) {
             s = gIzEmptyString;
         }
         StrRef_init(&neg, s);
-        fn_8006AE00(arg0->f94, &neg, 0xFF8080FF);
+        MrsFlagLogView_AddLine(arg0->f94, &neg, 0xFF8080FF);
         StrRef_release(&neg);
     }
     StrRef_release((void **)&fmt);
 }
 
 void AdvTrustLog_AddCooperation(AdvTrustLog *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_8006AE00(void *, void **, s32);
+    M2C_UNK MrsFlagLogView_AddLine(void *, void **, s32);
     s32 AdvGetTrust(s32);
     M2C_UNK IzString_Format(void **, const char *, ...);
     
@@ -159,7 +159,7 @@ void AdvTrustLog_AddCooperation(AdvTrustLog *arg0, s32 arg1, s32 arg2, s32 arg3)
             s = gIzEmptyString;
         }
         StrRef_init(&pos, s);
-        fn_8006AE00(arg0->f94, &pos, -1);
+        MrsFlagLogView_AddLine(arg0->f94, &pos, -1);
         StrRef_release(&pos);
     } else {
         IzString_Format((void **)&fmt, "%s+%s -%d", AdvGetTrust(arg1), AdvGetTrust(arg2), -arg3);
@@ -169,7 +169,7 @@ void AdvTrustLog_AddCooperation(AdvTrustLog *arg0, s32 arg1, s32 arg2, s32 arg3)
             s = gIzEmptyString;
         }
         StrRef_init(&neg, s);
-        fn_8006AE00(arg0->f94, &neg, 0xFF8080FF);
+        MrsFlagLogView_AddLine(arg0->f94, &neg, 0xFF8080FF);
         StrRef_release(&neg);
     }
     StrRef_release((void **)&fmt);

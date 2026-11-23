@@ -5,7 +5,7 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S8016CFC0: first parameter of fn_8016CFC0, SlgGarden_solveArmsN */
+/* S8016CFC0: first parameter of SlgGarden_solveNonResident, SlgGarden_solveArmsN */
 #define S8016CFC0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -25,7 +25,7 @@ extern "C" {
     u8 p60[0x18]; \
     struct DelObj10 * f78;
 typedef struct S8016CFC0 { S8016CFC0_MEMBERS } S8016CFC0;
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 #include "cls/GnuGro3.h"
 typedef struct Key8016D1F8 { f32 f0[4]; f32 f10[4]; f32 f20[4]; } Key8016D1F8; /* a 0x30-byte key: three vectors */
 struct Pool_lbl_803C0D70 {
@@ -176,12 +176,12 @@ void *SlgGarden_ctor(SlgGarden *arg0) {
 void *SlgGarden_dtor(SlgGarden *arg0, s32 arg1) {
     M2C_UNK SlgHsl_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
-    void fn_8016C368(SlgGarden *arg0, void *unused1);
+    void SlgGarden_Release(SlgGarden *arg0, void *unused1);
     extern void *SlgGarden_vtbl[];
 
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)SlgGarden_vtbl);
-        fn_8016C368(arg0, ((M2C_UNK *)SlgGarden_vtbl));
+        SlgGarden_Release(arg0, ((M2C_UNK *)SlgGarden_vtbl));
         SlgHsl_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -190,8 +190,8 @@ void *SlgGarden_dtor(SlgGarden *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8016C368(SlgGarden *arg0, void *unused1);
-void fn_8016C368(SlgGarden *arg0, void *unused1) {
+void SlgGarden_Release(SlgGarden *arg0, void *unused1);
+void SlgGarden_Release(SlgGarden *arg0, void *unused1) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK GnkDeleteArray(s32);
     u32 k, i, n, j;
@@ -371,7 +371,7 @@ s32 fn_8016C93C(SlgGarden *arg0, s32 arg1, Obj803EC830 *arg2, Obj803EC830 *arg3,
 M2C_UNK GnkDelete(void *);
 void *IzHeap_Alloc(s32,s32,s32);
 M2C_UNK IzMemCopy(s32,s32,s32);
-extern s32 lbl_8056FF98;
+extern s32 gSlgGdrHeap;
 DelObj10 *x;
 if ((arg0->f24) != 0 && arg0->f24_p[arg1] != 0) {
 if (arg0->f24_p[arg1] != 0) {
@@ -405,7 +405,7 @@ arg0->f30[arg1]=0;
 }
 b2=arg2->f8; a2=arg2->f4;
 s2=(((((a2>>24)|((a2>>8)&0xFF00))|((a2<<24)|((a2<<8)&0xFF0000)))+(((b2>>24)|((b2>>8)&0xFF00))|((b2<<24)|((b2<<8)&0xFF0000))))+15)&~15;
-arg0->f30[arg1]=IzHeap_Alloc(lbl_8056FF98,s2,0);
+arg0->f30[arg1]=IzHeap_Alloc(gSlgGdrHeap,s2,0);
 if(!arg0->f30[arg1]) return 0;
 IzMemCopy((s32)arg0->f30[arg1],(s32)arg2,s2);
 }
@@ -415,7 +415,7 @@ s32 off3;
 off3=arg1<<2;
 b3=arg3->f8; a3=arg3->f4;
 s3=(((((a3>>24)|((a3>>8)&0xFF00))|((a3<<24)|((a3<<8)&0xFF0000)))+(((b3>>24)|((b3>>8)&0xFF00))|((b3<<24)|((b3<<8)&0xFF0000))))+15)&~15;
-*(void**)((u8*)arg0->f20+off3)=IzHeap_Alloc(lbl_8056FF98,s3,0);
+*(void**)((u8*)arg0->f20+off3)=IzHeap_Alloc(gSlgGdrHeap,s3,0);
 if(!*(void**)((u8*)arg0->f20+off3)) return 0;
 IzMemCopy(*(s32*)((u8*)arg0->f20+off3),(s32)arg3,s3);
 }
@@ -430,7 +430,7 @@ if (arg4 != 0 && (arg0->f28) != 0) {
 u32 a4,b4,s4;
 b4=arg4->f8; a4=arg4->f4;
 s4=(((((a4>>24)|((a4>>8)&0xFF00))|((a4<<24)|((a4<<8)&0xFF0000)))+(((b4>>24)|((b4>>8)&0xFF00))|((b4<<24)|((b4<<8)&0xFF0000))))+15)&~15;
-arg0->f28[arg1]=IzHeap_Alloc(lbl_8056FF98,s4,0);
+arg0->f28[arg1]=IzHeap_Alloc(gSlgGdrHeap,s4,0);
 if(!arg0->f28[arg1]) return 0;
 IzMemCopy((s32)arg0->f28[arg1],(s32)arg4,s4);
 }
@@ -448,7 +448,7 @@ typedef struct Obj80403590_8016C240 {
     u8 p0[0x38];
     void **f38;
 } Obj80403590_8016C240;
-void *fn_8016CD18(SlgGarden *arg0, s32 arg1) {
+void *SlgGarden_FindUnitEntry(SlgGarden *arg0, s32 arg1) {
     u32 i;
 
     for (i = 0; i < arg0->f3C; i++) {
@@ -465,8 +465,8 @@ s32 SlgGarden_ResidentMemcpy(SlgGarden *arg0, void *arg1) {
     s32 fn_801CCFB4(void *, s32);
     void *IzHeap_Alloc(s32, s32, s32);
     M2C_UNK IzMemCopy(s32, s32, s32);
-    s32 fn_800BE474(s32, s32);
-    s32 *fn_800BE5A4(s32 *);
+    s32 GnuChunk_GetChild(s32, s32);
+    s32 *GnuChunk_Next(s32 *);
     s32 SlgGarden_solveUnitCommonGro3R(SlgGarden *, Obj803EC830 *);
     s32 SlgGarden_solveUnitCommonAcrobataR(SlgGarden *, Obj803EC830 *);
     s32 SlgGarden_solveUnitCursorR(SlgGarden *, Obj803EC830 *);
@@ -474,11 +474,11 @@ s32 SlgGarden_ResidentMemcpy(SlgGarden *arg0, void *arg1) {
     s32 SlgGarden_solveUnitMdl(SlgGarden *, Obj803EC830 *);
     s32 SlgGarden_solveUnitGro3R(SlgGarden *, Obj803EC830 *);
     s32 SlgGarden_solveUnitAcrobataR(SlgGarden *, Obj803EC830 *);
-    s32 fn_8016D0F0(s32, s32 *);
-    s32 fn_800B071C(void *, s32);
-    extern T_lbl_8056FF94 *lbl_8056FF94;
-    extern s32 lbl_8056FF98;
-    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+    s32 SlgGarden_solveUnitChunksN(s32, s32 *);
+    s32 GnuGtpa_Init(void *, s32);
+    extern T_lbl_8056FF94 *gSlgMemPattern;
+    extern s32 gSlgGdrHeap;
+    extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     s32 *buf;
     Obj803EC830 *handle;
     void *temp;
@@ -486,45 +486,45 @@ s32 SlgGarden_ResidentMemcpy(SlgGarden *arg0, void *arg1) {
     s32 fieldSize;
 
     size = fn_801CCFB4(arg1, 4);
-    fieldSize = lbl_8056FF94->fC;
+    fieldSize = gSlgMemPattern->fC;
     if ((u32) fieldSize < (u32) size) {
-        GnkErrorf(lbl_803C0D70.s0, fieldSize, size);
+        GnkErrorf(SlgGardenStrings.s0, fieldSize, size);
         goto fail;
     }
-    arg0->f68 = IzHeap_Alloc(lbl_8056FF98, size, 0);
+    arg0->f68 = IzHeap_Alloc(gSlgGdrHeap, size, 0);
     IzMemCopy((s32) arg0->f68, (s32) arg1, size);
-    GnkPrintf(lbl_803C0D70.s45, fieldSize, size);
-    handle = (Obj803EC830 *)fn_800BE474((s32) arg0->f68, 0);
-    arg1 = (s32 *) fn_800BE474((s32) arg1, 0);
+    GnkPrintf(SlgGardenStrings.s45, fieldSize, size);
+    handle = (Obj803EC830 *)GnuChunk_GetChild((s32) arg0->f68, 0);
+    arg1 = (s32 *) GnuChunk_GetChild((s32) arg1, 0);
     if (SlgGarden_solveUnitCommonGro3R(arg0, handle) != 0) {
-        handle = (Obj803EC830 *)fn_800BE5A4((s32 *)handle);
-        buf = fn_800BE5A4((long *)arg1);
+        handle = (Obj803EC830 *)GnuChunk_Next((s32 *)handle);
+        buf = GnuChunk_Next((long *)arg1);
         if (SlgGarden_solveUnitCommonAcrobataR(arg0, handle) != 0) {
-            handle = (Obj803EC830 *)fn_800BE5A4((s32 *)handle);
-            buf = fn_800BE5A4(buf);
+            handle = (Obj803EC830 *)GnuChunk_Next((s32 *)handle);
+            buf = GnuChunk_Next(buf);
             if (SlgGarden_solveUnitCursorR(arg0, handle) != 0) {
-                handle = (Obj803EC830 *)fn_800BE5A4((s32 *)handle);
-                buf = fn_800BE5A4(buf);
+                handle = (Obj803EC830 *)GnuChunk_Next((s32 *)handle);
+                buf = GnuChunk_Next(buf);
                 if (handle->f0 == 0x47545041) {
                     arg0->f60 = handle;
                     if (handle != NULL) {
                         temp = GnkNew(8);
                         if (temp != NULL) {
-                            temp = (void *) fn_800B071C(temp, (s32) arg0->f60);
+                            temp = (void *) GnuGtpa_Init(temp, (s32) arg0->f60);
                         }
                         arg0->f64 = temp;
                         if (temp != NULL) {
-                            handle = (Obj803EC830 *)fn_800BE5A4((s32 *)handle);
-                            buf = fn_800BE5A4(buf);
+                            handle = (Obj803EC830 *)GnuChunk_Next((s32 *)handle);
+                            buf = GnuChunk_Next(buf);
                             if (SlgGarden_solveArmsR(arg0, handle) != 0) {
-                                handle = (Obj803EC830 *)fn_800BE5A4((s32 *)handle);
-                                buf = fn_800BE5A4(buf);
+                                handle = (Obj803EC830 *)GnuChunk_Next((s32 *)handle);
+                                buf = GnuChunk_Next(buf);
                                 if (SlgGarden_solveUnitMdl(arg0, (Obj803EC830 *)buf) != 0) {
-                                    buf = fn_800BE5A4(buf);
+                                    buf = GnuChunk_Next(buf);
                                     if (SlgGarden_solveUnitGro3R(arg0, (Obj803EC830 *)buf) != 0) {
-                                        buf = fn_800BE5A4(buf);
+                                        buf = GnuChunk_Next(buf);
                                         if (SlgGarden_solveUnitAcrobataR(arg0, (Obj803EC830 *)buf) != 0 &&
-                                            fn_8016D0F0((s32) arg0, fn_800BE5A4(buf)) != 0) {
+                                            SlgGarden_solveUnitChunksN((s32) arg0, GnuChunk_Next(buf)) != 0) {
                                             return 1;
                                         }
                                     }
@@ -541,14 +541,14 @@ fail:
 }
 #pragma scheduling reset
 
-s32 fn_8016CFC0(S8016CFC0 *arg0, void *arg1, s32 arg2) {
-    M2C_UNK fn_800BE474(s32, M2C_UNK);
-    s32 *fn_800BE5A4(s32 *);
+s32 SlgGarden_solveNonResident(S8016CFC0 *arg0, void *arg1, s32 arg2) {
+    M2C_UNK GnuChunk_GetChild(s32, M2C_UNK);
+    s32 *GnuChunk_Next(s32 *);
     M2C_UNK SlgGarden_solveGardenScript(S8016CFC0 *, Obj803EC830 *);
     M2C_UNK SlgGarden_solveAiInformation(SlgGarden *, Obj803EC830 *, Obj803EC830 *);
     M2C_UNK SlgGarden_solveUnitInformation(SlgGarden *, T_fn_8016DF24_input *);
     M2C_UNK SlgGarden_solveArmsN(S8016CFC0 *, Obj803EC830 *);
-    s32 fn_8016D0F0(s32, s32 *);
+    s32 SlgGarden_solveUnitChunksN(s32, s32 *);
     s32 flag;
     s32 list;
     Obj803EC830 *node;
@@ -556,29 +556,29 @@ s32 fn_8016CFC0(S8016CFC0 *arg0, void *arg1, s32 arg2) {
 
     flag = arg2;
     list = (s32) arg1;
-    node = (Obj803EC830 *)fn_800BE474(list, 0);
+    node = (Obj803EC830 *)GnuChunk_GetChild(list, 0);
     if (flag != 0) {
         goto verify;
     }
     if (SlgGarden_solveGardenScript(arg0, node) == 0) {
         goto fail;
     }
-    saved = fn_800BE5A4((s32 *) node);
-    node = (Obj803EC830 *)fn_800BE474(list, 2);
-    if (SlgGarden_solveAiInformation((SlgGarden *)arg0, (Obj803EC830 *)(fn_800BE474(list, 1)), (Obj803EC830 *)node) == 0) {
+    saved = GnuChunk_Next((s32 *) node);
+    node = (Obj803EC830 *)GnuChunk_GetChild(list, 2);
+    if (SlgGarden_solveAiInformation((SlgGarden *)arg0, (Obj803EC830 *)(GnuChunk_GetChild(list, 1)), (Obj803EC830 *)node) == 0) {
         goto fail;
     }
-    node = (Obj803EC830 *)fn_800BE5A4(fn_800BE5A4(saved));
+    node = (Obj803EC830 *)GnuChunk_Next(GnuChunk_Next(saved));
     if (SlgGarden_solveUnitInformation((SlgGarden *)arg0, (T_fn_8016DF24_input *)node) == 0) {
         goto fail;
     }
-    node = (Obj803EC830 *)fn_800BE5A4((s32 *) node);
+    node = (Obj803EC830 *)GnuChunk_Next((s32 *) node);
     if (SlgGarden_solveArmsN(arg0, node) == 0) {
         goto fail;
     }
-    node = (Obj803EC830 *)fn_800BE5A4((s32 *) node);
+    node = (Obj803EC830 *)GnuChunk_Next((s32 *) node);
 verify:
-    if (fn_8016D0F0((s32) arg0, (s32 *) node) != 0) {
+    if (SlgGarden_solveUnitChunksN((s32) arg0, (s32 *) node) != 0) {
         arg0->f4 |= 0x20000000;
         return 1;
     }
@@ -586,9 +586,9 @@ fail:
     return 0;
 }
 
-s32 fn_8016D0F0(s32 arg0, s32 *arg1);
-s32 fn_8016D0F0(s32 arg0, s32 *arg1) {
-    s32 *fn_800BE5A4(s32 *);
+s32 SlgGarden_solveUnitChunksN(s32 arg0, s32 *arg1);
+s32 SlgGarden_solveUnitChunksN(s32 arg0, s32 *arg1) {
+    s32 *GnuChunk_Next(s32 *);
     s32 SlgGarden_solveUnitGro3N(s32, Obj803EC830 *);
     s32 SlgGarden_solveUnitAcrobataN(s32, Obj803EC830 *);
     s32 SlgGarden_solveUnitCommonGro3N(T_fn_8016E9B4_arg0 *, Obj803EC830 *);
@@ -622,7 +622,7 @@ s32 fn_8016D0F0(s32 arg0, s32 *arg1) {
         if (result == 0) {
             return 0;
         }
-        arg1 = fn_800BE5A4(arg1);
+        arg1 = GnuChunk_Next(arg1);
     }
     return 1;
 }
@@ -682,7 +682,7 @@ s32 SlgGarden_LoadGardenInfo(S8016CFC0 *obj, ScriptPair16D1F8 *arg1) {
     void SlgHsl_GetAngle3(void *, void *);
     s32 GnkNewArray(s32);
     M2C_UNK GnkPrintf(const char *, ...);
-    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+    extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     extern const f32 lbl_805731E0;
     extern const f32 lbl_805731E4;
     extern const f32 lbl_805731E8;
@@ -715,7 +715,7 @@ s32 SlgGarden_LoadGardenInfo(S8016CFC0 *obj, ScriptPair16D1F8 *arg1) {
     tB0.v = IzHslNode_GetChild(arg1, 0);
     arg0->f14 = tB0.i.hi;
     arg0->f18 = tB0.i.lo;
-    tA8.v = IzHslNode_GetAttr((ScriptPair16D1F8 *)&arg0->f14, lbl_803C0D70.s86, lbl_803C0D70.s0);
+    tA8.v = IzHslNode_GetAttr((ScriptPair16D1F8 *)&arg0->f14, SlgGardenStrings.s86, SlgGardenStrings.s0);
     arg0->f1C = tA8.i.lo;
     tA0.v = IzHslNode_GetChild((ScriptPair16D1F8 *)&arg0->f14, 0);
     arg0->f14 = tA0.i.hi;
@@ -765,7 +765,7 @@ s32 SlgGarden_LoadGardenInfo(S8016CFC0 *obj, ScriptPair16D1F8 *arg1) {
     }
 
     t48.v = IzHslNode_GetChild((ScriptPair16D1F8 *)&arg0->f14, 0);
-    str = &lbl_803C0D70;
+    str = &SlgGardenStrings;
     arg0->f14 = t48.i.hi;
     arg0->f18 = t48.i.lo;
     f29 = lbl_805731E0;
@@ -863,7 +863,7 @@ s32 SlgGarden_LoadGardenInfo(S8016CFC0 *obj, ScriptPair16D1F8 *arg1) {
         q->fC = SlgHsl_FindSymbol(arg0, &cB8, SlgHsl_NextValue(arg0));
     }
 
-    GnkPrintf(lbl_803C0D70.sA1);
+    GnkPrintf(SlgGardenStrings.sA1);
     return 1;
 }
 #pragma pop
@@ -878,7 +878,7 @@ s32 SlgGarden_solveGardenScript(S8016CFC0 *arg0, Obj803EC830 *arg1) {
     M2C_UNK IzHslNode_Init(void *);
     M2C_UNK IzHsl_Setup(void *, s32);
     s32 IzHsl_GetRoot(void *, s32);
-    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+    extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     u8 sp8[8];
     void *buf;
     Obj803EC830 *p;
@@ -911,7 +911,7 @@ s32 SlgGarden_solveGardenScript(S8016CFC0 *arg0, Obj803EC830 *arg1) {
             }
         }
     }
-    GnkErrorf(lbl_803C0D70.sD0);
+    GnkErrorf(SlgGardenStrings.sD0);
     if (buf != NULL) {
         IzFree(buf, 0);
     }
@@ -920,21 +920,21 @@ s32 SlgGarden_solveGardenScript(S8016CFC0 *arg0, Obj803EC830 *arg1) {
 
 s32 SlgGarden_solveUnitMdl(SlgGarden *arg0, Obj803EC830 *arg1);
 s32 SlgGarden_solveUnitMdl(SlgGarden *arg0, Obj803EC830 *arg1) {
-s32 fn_800BE65C(void *);
+s32 GnuChunk_CountChildren(void *);
 s32 GnkNewArray(s32);
-s32 *fn_800BE5A4(s32 *);
+s32 *GnuChunk_Next(s32 *);
 void *IzHeap_Alloc(s32,s32,s32);
 M2C_UNK IzMemSet(s32,s32,s32);
 M2C_UNK IzMemCopy(s32,s32,s32);
 M2C_UNK GnkDelete(void *);
 M2C_UNK GnkDeleteArray(s32);
-extern s32 lbl_8056FF98;
-extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+extern s32 gSlgGdrHeap;
+extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
 u32 a,b,size,i;
 s32 offset;
 u8 *end;
 if(arg1->f0==0x554D444C) {
-arg0->f34=fn_800BE65C(arg1);
+arg0->f34=GnuChunk_CountChildren(arg1);
 if(!arg0->f34) return 1;
 a=arg1->f4; b=arg1->f8;
 a=(((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)));
@@ -949,16 +949,16 @@ offset=0;
 while((void *)arg1 && (void *)arg1<end) {
 b=arg1->f8; a=arg1->f4;
 size=(((((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000))))+15)&~15;
-*(void**)((u8*)arg0->f30+offset)=IzHeap_Alloc(lbl_8056FF98,size,0);
+*(void**)((u8*)arg0->f30+offset)=IzHeap_Alloc(gSlgGdrHeap,size,0);
 if(!*(void**)((u8*)arg0->f30+offset)) goto fail;
 IzMemCopy(*(s32*)((u8*)arg0->f30+offset),(s32)arg1,size);
-offset+=4; arg1=(Obj803EC830 *)fn_800BE5A4((s32*)arg1);
+offset+=4; arg1=(Obj803EC830 *)GnuChunk_Next((s32*)arg1);
 }
 return 1;
 }
 }
 fail:
-GnkErrorf(lbl_803C0D70.sFF);
+GnkErrorf(SlgGardenStrings.sFF);
 if(arg0->f30) {
 for(i=0;i<((u32)arg0->f34);i++){
 if(arg0->f30[i]) { GnkDelete(arg0->f30[i]); arg0->f30[i]=0; }
@@ -971,7 +971,7 @@ arg0->f34=0; return 0;
 s32 SlgGarden_solveAiInformation(SlgGarden *arg0, Obj803EC830 *arg1, Obj803EC830 *arg2);
 s32 SlgGarden_solveAiInformation(SlgGarden *arg0, Obj803EC830 *arg1, Obj803EC830 *arg2) {
 s32 GnkNewArray(s32);
-M2C_UNK fn_800BE474(s32,M2C_UNK);
+M2C_UNK GnuChunk_GetChild(s32,M2C_UNK);
 void *IzMalloc(s32,s32);
 M2C_UNK IzMemSet(s32,s32,s32);
 M2C_UNK IzMemCopy(s32,s32,s32);
@@ -982,7 +982,7 @@ void *SlgAiInfo_ctor(void*);
 s32 SlgAiCommonInfo_Create(void*,void*,void*,void*,void*);
 s32 SlgAiInfo_Create(void*,void*,void*,void*,void*,void*);
 M2C_UNK IzHslNode_Init(void*);
-extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
 u32 sp18[2],sp10[2],sp8[2];
 void *buf=0,*anim=0;
 u32 b,a,c;
@@ -1017,7 +1017,7 @@ arg0->f44=(void **)(GnkNewArray(arg0->f48*4));
 if(!arg0->f44)goto fail;
 IzMemSet((s32)arg0->f44,0,arg0->f48*4);
 for(i=0,offset=0;i<arg0->f48;offset+=4,i++){
-chunk=(Obj803EC830 *)fn_800BE474((s32)arg2,i);
+chunk=(Obj803EC830 *)GnuChunk_GetChild((s32)arg2,i);
 e=chunk->f8;d=chunk->f4;
 chunkSize=(((e>>24)|((e>>8)&0xFF00))|((e<<24)|((e<<8)&0xFF0000)))+(((d>>24)|((d>>8)&0xFF00))|((d<<24)|((d<<8)&0xFF0000)));
 if(!chunkSize)goto fail;
@@ -1034,7 +1034,7 @@ if(anim){IzFree(anim,0);anim=0;}
 if(buf)IzFree(buf,0);
 return 1;
 fail:
-GnkErrorf(lbl_803C0D70.s129);
+GnkErrorf(SlgGardenStrings.s129);
 if(arg0->f44){
 for(j=0;j<arg0->f48;j++){
 obj=(DelObj10 *)arg0->f44[j];
@@ -1060,14 +1060,14 @@ s32 SlgGarden_solveUnitInformation(SlgGarden *arg0, T_fn_8016DF24_input *arg1);
 s32 SlgGarden_solveUnitInformation(SlgGarden *arg0, T_fn_8016DF24_input *arg1) {
 s32 GnkNewArray(s32);
 void *SlgUnitInfo_ctor(void *);
-M2C_UNK fn_800BE474(s32,M2C_UNK);
+M2C_UNK GnuChunk_GetChild(s32,M2C_UNK);
 void *IzMalloc(s32,s32);
 M2C_UNK IzMemSet(s32,s32,s32);
 M2C_UNK IzMemCopy(s32,s32,s32);
 M2C_UNK IzFree(void *,s32);
 M2C_UNK GnkDecryptChunk(s32,s32);
 M2C_UNK SlgUnitInfo_Create(void *,void *);
-extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
 u32 a,b;
 s32 offset;
 void *buf=0;
@@ -1090,7 +1090,7 @@ obj=(DelObj10 *)GnkNew(0x804);
 if(obj) obj=(DelObj10 *)SlgUnitInfo_ctor(obj);
 *(void**)(arg0->f38+offset)=obj;
 if(!*(void**)(arg0->f38+offset)) goto fail;
-p=(Obj803EC830 *)fn_800BE474((s32)input,i);
+p=(Obj803EC830 *)GnuChunk_GetChild((s32)input,i);
 a=p->f8; b=p->f4;
 size=(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)));
 if(!size) goto fail;
@@ -1105,7 +1105,7 @@ return 1;
 }
 }
 fail:
-GnkErrorf(lbl_803C0D70.s159);
+GnkErrorf(SlgGardenStrings.s159);
 if(arg0->f38) {
 for(j=0;j<arg0->f3C;j++) {
 obj=(DelObj10 *)(((void **)arg0->f38)[j]);
@@ -1123,12 +1123,12 @@ return 0;
 
 s32 SlgGarden_solveUnitGro3R(SlgGarden *arg0, Obj803EC830 *arg1) {
 s32 GnkNewArray(s32);
-s32 *fn_800BE5A4(s32 *);
+s32 *GnuChunk_Next(s32 *);
 void *IzHeap_Alloc(s32,s32,s32);
 M2C_UNK IzMemSet(s32,s32,s32);
 M2C_UNK IzMemCopy(s32,s32,s32);
-extern s32 lbl_8056FF98;
-extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+extern s32 gSlgGdrHeap;
+extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
 u32 a,b,size,i;
 s32 offset;
 u8 *end;
@@ -1151,7 +1151,7 @@ offset=0;
 while((void *)arg1 && (void *)arg1<end) {
 b=arg1->f8; a=arg1->f4;
 size=(((((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000))))+15)&~15;
-*(void**)((u8*)arg0->f20+offset)=IzHeap_Alloc(lbl_8056FF98,size,0);
+*(void**)((u8*)arg0->f20+offset)=IzHeap_Alloc(gSlgGdrHeap,size,0);
 if(!*(void**)((u8*)arg0->f20+offset)) goto fail;
 IzMemCopy(*(s32*)((u8*)arg0->f20+offset),(s32)arg1,size);
 mem=GnkNew(0x7C);
@@ -1159,14 +1159,14 @@ if(mem) mem=GnuGro3_ctor(mem,0,0);
 *(void**)(arg0->f24+offset)=mem;
 if(!*(void**)(arg0->f24+offset)) goto fail;
 GnuGro3_Setup(*(void**)(arg0->f24+offset),*(void**)((u8*)arg0->f20+offset),0);
-offset+=4; arg1=(Obj803EC830 *)fn_800BE5A4((s32*)arg1);
+offset+=4; arg1=(Obj803EC830 *)GnuChunk_Next((s32*)arg1);
 }
 return 1;
 }
 }
 }
 fail:
-GnkErrorf(lbl_803C0D70.s18B);
+GnkErrorf(SlgGardenStrings.s18B);
 if(arg0->f38) {
 for(i=0;i<((u32)arg0->f34);i++){
 if(((DelObj10 **)arg0->f24)[i]) { delete ((DelObj10 **)arg0->f24)[i]; ((DelObj10 **)arg0->f24)[i]=0; }
@@ -1176,8 +1176,8 @@ if(arg0->f24) {GnkDeleteArray(arg0->f24);arg0->f24=0;}
 return 0;
 }
 s32 SlgGarden_solveUnitGro3N(SlgGarden *arg0, Obj803EC830 *arg1) {
-s32 *fn_800BE5A4(s32 *);
-extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+s32 *GnuChunk_Next(s32 *);
+extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
 s32 offset;
 u32 end;
 u8 *p;
@@ -1197,13 +1197,13 @@ void *obj=*(void**)(arg0->f24+offset);
 if(!obj) goto fail;
 GnuGro3_Setup(obj,p,0);
 offset+=4;
-p=(u8*)fn_800BE5A4((s32*)p);
+p=(u8*)GnuChunk_Next((s32*)p);
 }
 return 1;
 }
 }
 fail:
-GnkErrorf(lbl_803C0D70.s1B7);
+GnkErrorf(SlgGardenStrings.s1B7);
 if(arg0->f38){
 for(i=0;i<((u32)arg0->f34);i++){
 DelObj10 *obj=((DelObj10 **)arg0->f24)[i];
@@ -1215,12 +1215,12 @@ return 0;
 }
 s32 SlgGarden_solveUnitAcrobataR(SlgGarden *arg0, Obj803EC830 *arg1) {
 s32 GnkNewArray(s32);
-s32 *fn_800BE5A4(s32 *);
+s32 *GnuChunk_Next(s32 *);
 void *IzHeap_Alloc(s32,s32,s32);
 M2C_UNK IzMemSet(s32,s32,s32);
 M2C_UNK IzMemCopy(s32,s32,s32);
-extern s32 lbl_8056FF98;
-extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+extern s32 gSlgGdrHeap;
+extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
 u32 a,b,size,i;
 s32 offset;
 u8 *end;
@@ -1242,21 +1242,21 @@ offset=0;
 while((void *)arg1 && (void *)arg1<end) {
 b=arg1->f8; a=arg1->f4;
 size=(((((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000))))+15)&~15;
-*(void**)((u8*)arg0->f28+offset)=IzHeap_Alloc(lbl_8056FF98,size,0);
+*(void**)((u8*)arg0->f28+offset)=IzHeap_Alloc(gSlgGdrHeap,size,0);
 if(!*(void**)((u8*)arg0->f28+offset)) goto fail;
 IzMemCopy(*(s32*)((u8*)arg0->f28+offset),(s32)arg1,size);
 mem=AbkNew(0x3C);
 if(mem) mem=AbkData_ctor(mem,*(void**)((u8*)arg0->f28+offset));
 *(void**)(arg0->f2C+offset)=mem;
 if(!*(void**)(arg0->f2C+offset)) goto fail;
-offset+=4; arg1=(Obj803EC830 *)fn_800BE5A4((s32*)arg1);
+offset+=4; arg1=(Obj803EC830 *)GnuChunk_Next((s32*)arg1);
 }
 return 1;
 }
 }
 }
 fail:
-GnkErrorf(lbl_803C0D70.s1E3);
+GnkErrorf(SlgGardenStrings.s1E3);
 if(arg0->f38) {
 for(i=0;i<((u32)arg0->f34);i++){
 if(((DelObj4 **)arg0->f2C)[i]) { delete ((DelObj4 **)arg0->f2C)[i]; ((DelObj4 **)arg0->f2C)[i]=0; }
@@ -1267,8 +1267,8 @@ return 0;
 }
 
 s32 SlgGarden_solveUnitAcrobataN(SlgGarden *arg0, Obj803EC830 *arg1) {
-s32 *fn_800BE5A4(s32 *);
-extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+s32 *GnuChunk_Next(s32 *);
+extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
 s32 offset;
 u32 end;
 u8 *p;
@@ -1288,13 +1288,13 @@ void *obj=*(void**)(arg0->f2C+offset);
 if(!obj) goto fail;
 AbkLoadResource(obj,p,0);
 offset+=4;
-p=(u8*)fn_800BE5A4((s32*)p);
+p=(u8*)GnuChunk_Next((s32*)p);
 }
 return 1;
 }
 }
 fail:
-GnkErrorf(lbl_803C0D70.s213);
+GnkErrorf(SlgGardenStrings.s213);
 if(arg0->f38){
 for(i=0;i<((u32)arg0->f34);i++){
 DelObj4 *obj=((DelObj4 **)arg0->f2C)[i];
@@ -1305,7 +1305,7 @@ if(arg0->f2C){GnkDeleteArray(arg0->f2C); arg0->f2C=0;}
 return 0;
 }
 s32 SlgGarden_solveUnitCommonGro3R(SlgGarden *arg0, Obj803EC830 *arg1) {
-    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+    extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     u32 raw;
     DelObj10 *mem;
 
@@ -1322,7 +1322,7 @@ s32 SlgGarden_solveUnitCommonGro3R(SlgGarden *arg0, Obj803EC830 *arg1) {
             }
         }
     }
-    GnkErrorf(lbl_803C0D70.s243);
+    GnkErrorf(SlgGardenStrings.s243);
     if ((arg0->f6C) != 0) {
         delete ((DelObj10 *)arg0->f6C);
         arg0->f6C = 0;
@@ -1330,7 +1330,7 @@ s32 SlgGarden_solveUnitCommonGro3R(SlgGarden *arg0, Obj803EC830 *arg1) {
     return 0;
 }
 s32 SlgGarden_solveUnitCommonGro3N(T_fn_8016E9B4_arg0 *arg0, Obj803EC830 *arg1) {
-    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+    extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     u32 raw;
 
     if (arg1->f0 == 0x55434F47 && arg0->f6C != 0) {
@@ -1339,7 +1339,7 @@ s32 SlgGarden_solveUnitCommonGro3N(T_fn_8016E9B4_arg0 *arg0, Obj803EC830 *arg1) 
             return 1;
         }
     }
-    GnkErrorf(lbl_803C0D70.s275);
+    GnkErrorf(SlgGardenStrings.s275);
     if (arg0->f6C != 0) {
         delete arg0->f6C;
         arg0->f6C = 0;
@@ -1348,7 +1348,7 @@ s32 SlgGarden_solveUnitCommonGro3N(T_fn_8016E9B4_arg0 *arg0, Obj803EC830 *arg1) 
 }
 
 s32 SlgGarden_solveUnitCommonAcrobataR(SlgGarden *arg0, Obj803EC830 *arg1) {
-    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+    extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     u32 raw;
     DelObj4 *mem;
 
@@ -1363,7 +1363,7 @@ s32 SlgGarden_solveUnitCommonAcrobataR(SlgGarden *arg0, Obj803EC830 *arg1) {
             return 1;
         }
     }
-    GnkErrorf(lbl_803C0D70.s2A7);
+    GnkErrorf(SlgGardenStrings.s2A7);
     if ((arg0->f70) != 0) {
         delete ((DelObj4 *)arg0->f70);
         arg0->f70 = 0;
@@ -1372,7 +1372,7 @@ s32 SlgGarden_solveUnitCommonAcrobataR(SlgGarden *arg0, Obj803EC830 *arg1) {
 }
 
 s32 SlgGarden_solveUnitCommonAcrobataN(T_fn_8016EB3C_arg0 *arg0, Obj803EC830 *arg1) {
-    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+    extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     u32 raw;
 
     if (arg1->f0 == 0x55434F41 && arg0->f70 != 0) {
@@ -1380,7 +1380,7 @@ s32 SlgGarden_solveUnitCommonAcrobataN(T_fn_8016EB3C_arg0 *arg0, Obj803EC830 *ar
         AbkLoadResource(arg0->f70, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0);
         return 1;
     }
-    GnkErrorf(lbl_803C0D70.s2DD);
+    GnkErrorf(SlgGardenStrings.s2DD);
     if (arg0->f70 != 0) {
         delete arg0->f70;
         arg0->f70 = 0;
@@ -1389,7 +1389,7 @@ s32 SlgGarden_solveUnitCommonAcrobataN(T_fn_8016EB3C_arg0 *arg0, Obj803EC830 *ar
 }
 
 s32 SlgGarden_solveUnitCursorR(SlgGarden *arg0, Obj803EC830 *arg1) {
-    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+    extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     u32 raw;
     DelObj4 *mem;
 
@@ -1404,7 +1404,7 @@ s32 SlgGarden_solveUnitCursorR(SlgGarden *arg0, Obj803EC830 *arg1) {
             return 1;
         }
     }
-    GnkErrorf(lbl_803C0D70.s313);
+    GnkErrorf(SlgGardenStrings.s313);
     if ((arg0->f74) != 0) {
         delete ((DelObj4 *)arg0->f74);
         arg0->f74 = 0;
@@ -1413,7 +1413,7 @@ s32 SlgGarden_solveUnitCursorR(SlgGarden *arg0, Obj803EC830 *arg1) {
 }
 
 s32 SlgGarden_solveUnitCursorN(T_fn_8016ECBC_arg0 *arg0, Obj803EC830 *arg1) {
-    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+    extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     u32 raw;
 
     if (arg1->f0 == 0x55435552 && arg0->f74 != 0) {
@@ -1421,7 +1421,7 @@ s32 SlgGarden_solveUnitCursorN(T_fn_8016ECBC_arg0 *arg0, Obj803EC830 *arg1) {
         AbkLoadResource(arg0->f74, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0);
         return 1;
     }
-    GnkErrorf(lbl_803C0D70.s341);
+    GnkErrorf(SlgGardenStrings.s341);
     if (arg0->f74 != 0) {
         delete arg0->f74;
         arg0->f74 = 0;
@@ -1430,7 +1430,7 @@ s32 SlgGarden_solveUnitCursorN(T_fn_8016ECBC_arg0 *arg0, Obj803EC830 *arg1) {
 }
 
 s32 SlgGarden_solveUnitSimpleGauge(SlgGarden *arg0, Obj803EC830 *arg1) {
-    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+    extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     void *HyTexture_ctor(void *, void *, s32);
     void *HySprite_ctor2(void *, void *, void *);
     u32 raw;
@@ -1489,7 +1489,7 @@ s32 SlgGarden_solveUnitSimpleGauge(SlgGarden *arg0, Obj803EC830 *arg1) {
             }
         }
     }
-    GnkErrorf(lbl_803C0D70.s36F);
+    GnkErrorf(SlgGardenStrings.s36F);
     if (((VChild *)arg0->f7C) != NULL) {
         ((VChild *)arg0->f7C)->slot3();
         arg0->f7C = 0;
@@ -1502,7 +1502,7 @@ s32 SlgGarden_solveUnitSimpleGauge(SlgGarden *arg0, Obj803EC830 *arg1) {
 }
 
 s32 SlgGarden_solveArmsR(SlgGarden *arg0, Obj803EC830 *arg1) {
-    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+    extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     u32 raw;
     DelObj10 *mem;
 
@@ -1519,7 +1519,7 @@ s32 SlgGarden_solveArmsR(SlgGarden *arg0, Obj803EC830 *arg1) {
             }
         }
     }
-    GnkErrorf(lbl_803C0D70.s3A1);
+    GnkErrorf(SlgGardenStrings.s3A1);
     if ((arg0->f78) != 0) {
         delete ((DelObj10 *)arg0->f78);
         arg0->f78 = 0;
@@ -1532,20 +1532,20 @@ typedef struct T8016F07C_e {
     u32 f68;
 } T8016F07C_e;
 s32 SlgGarden_solveArmsN(S8016CFC0 *arg0, Obj803EC830 *arg1) {
-    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
+    extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     u32 raw;
 
     if (arg1->f0 == 0x41524D53 && arg0->f78 != 0) {
         raw = arg1->f8;
         if (GnuGro3_Setup(arg0->f78, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0) != 0) {
             if (((T8016F07C_e *)arg0->f78)->f68 != 0xB) {
-                GnkErrorf(lbl_803C0D70.s3C9, ((T8016F07C_e *)arg0->f78)->f68, 0xB);
+                GnkErrorf(SlgGardenStrings.s3C9, ((T8016F07C_e *)arg0->f78)->f68, 0xB);
             } else {
                 return 1;
             }
         }
     }
-    GnkErrorf(lbl_803C0D70.s41B);
+    GnkErrorf(SlgGardenStrings.s41B);
     if (arg0->f78 != 0) {
         delete arg0->f78;
         arg0->f78 = 0;
@@ -1564,7 +1564,7 @@ extern const f32 lbl_805731E4 = 0.0f;
 extern const f32 lbl_805731E8 = 1.0f;
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const struct Pool_lbl_803C0D70 lbl_803C0D70 = {
+extern const struct Pool_lbl_803C0D70 SlgGardenStrings = {
     "[Error][SLG][Garden] Fail resident memcpy.(max_size=%d, now_size=%d)",
     "[SLG][Garden] Success resident memcpy.(max_size=%d, now_size=%d)",
     "NonResident2",

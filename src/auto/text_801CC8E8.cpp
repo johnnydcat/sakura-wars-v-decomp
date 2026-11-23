@@ -10,11 +10,11 @@ typedef void Ret801C8D28;
 #include "cls/S801B447C.h"
 #include "cls/S801C8D28.h"
 #include "cls/S801CBC9C.h"
-#include "cls/Obj803DF4E0.h"
-#include "cls/Obj80406808.h"
+#include "cls/IzBase.h"
+#include "cls/SlgFreeCursorUnit.h"
 #include "cls/SlgHsl.h"
 #include "cls/SlgFile.h"
-#include "cls/Obj80406E20.h"
+#include "cls/SlgUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_SetPosFrom_801C8D28: first parameter of Actor_SetPosFrom, Actor_SetRotFrom, fn_801C9A28, fn_801CA40C, fn_801CA56C (merged: same object) */
 #define S_Actor_SetPosFrom_801C8D28_MEMBERS \
@@ -68,7 +68,7 @@ extern void *gSlgWork;
 extern s32 gSlgFlag;
 extern void *gSlgMain;
 
-void *fn_800BE474(void *,u32);
+void *GnuChunk_GetChild(void *,u32);
 
 f32 IzItoF(s32);
 
@@ -79,9 +79,9 @@ static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(void *); return fn_80
 M2C_UNK IzTask_Phase1Pre();
 void fn_801BFC14(s32);
 
-s32 *fn_801C116C(void *);
+s32 *SlgUnit_GetTeamData(void *);
 
-void fn_801B417C(void *, s32);
+void SlgUnit_RestartAbk(void *, s32);
 
 s32 fn_801BFF68(void *, s32);
 
@@ -176,7 +176,7 @@ M2C_UNK SlgCollisionObj_ctor2(void *, s32);
 
 M2C_UNK GnkErrorf(char *, ...);
 
-M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
+M2C_UNK GnuVecToAngles(s32*,f32,f32,f32);
 
 u64 IzHslNode_GetChild(s32, s32);
 
@@ -191,11 +191,11 @@ s32 fn_801C1198(void *arg0);
 #pragma push
 #pragma opt_common_subs off
 
-Ret801C8D28 fn_801C8D28(void *arg0);
+Ret801C8D28 SlgUnit_UpdateTransform(void *arg0);
 
 M2C_UNK fn_801C8F18(S801C8D28 *arg0);
 
-void fn_801C92AC(Obj80406808 *actor,void *movement);
+void fn_801C92AC(SlgFreeCursorUnit *actor,void *movement);
 
 #pragma pop
 s32 fn_801C9A28(S_Actor_SetPosFrom_801C8D28 *actor, const struct V4 *pointArg, void *dirArg);
@@ -228,7 +228,7 @@ s32 fn_801CB5FC(S801B447C *actor,s32 id,void *pointArg,s32 outPosArg,s32 outDirA
 
 void fn_801CBC9C(S801CBC9C *arg0, const void *arg1);
 
-void fn_801CBD98(S801A67E0 *arg0);
+void SlgUnit_RestoreTurnStartPos(S801A67E0 *arg0);
 
 #pragma opt_common_subs reset
 
@@ -238,7 +238,7 @@ void fn_801CBFB4(S801A67E0 *arg0);
 
 void fn_801CC03C(SlgHsl *arg0, s32 arg1);
 
-s32 fn_801CC084(s32 arg0);
+s32 SlgGetCharCategory(s32 arg0);
 
 s32 fn_801CC1D4(s32 arg0);
 
@@ -258,7 +258,7 @@ void SlgFile_Kill(SlgFile *arg0);
 s32 SlgFile_CanDelete(SlgFile *arg0);
 void SlgFile_Phase2Pre(SlgFile *arg0);
 void *SlgFile_dtor(void *arg0, s32 arg1);
-M2C_UNK SlgHsl_dtor(Obj803DF4E0 *arg0, s32 arg1);
+M2C_UNK SlgHsl_dtor(IzBase *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Pre();
@@ -284,8 +284,8 @@ void *SlgFile_vtbl[14] = {
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &SlgFile_CanDelete,
     &IzTask_Slot30, &SlgFile_Kill
 };  /* 0x80407188 size 0x38 */
-extern void *lbl_804071C0[6];  /* 0x804071C0 size 0x18 */
-extern const char *lbl_804071D8[8];  /* 0x804071D8 size 0x20 */
+extern void *SlgArmsFileNames[6];  /* 0x804071C0 size 0x18 */
+extern const char *SlgCharPathNames[8];  /* 0x804071D8 size 0x20 */
 extern void *SlgHsl_vtbl[4];  /* 0x804071F8 size 0x10 */
 
 void *SlgFile_ctor(SlgFile *arg0, void *arg1, const char *arg2, s32 arg3) {
@@ -323,7 +323,7 @@ GnkErrorf(lbl_803C4978+0x30,arg2,arg3); return arg0;
 
 void SlgFile_Kill(SlgFile *arg0) {
     M2C_UNK GnkDelete(void *);
-    extern void *lbl_8057001C;
+    extern void *gSlgFileReading;
     DelObjC *owned;
 
     owned = ((DelObjC *)arg0->f38);
@@ -335,15 +335,15 @@ void SlgFile_Kill(SlgFile *arg0) {
         GnkDelete(arg0->f3C_p);
         arg0->f3C = 0;
     }
-    if (arg0 == lbl_8057001C) {
-        lbl_8057001C = NULL;
+    if (arg0 == gSlgFileReading) {
+        gSlgFileReading = NULL;
     }
     arg0->f18 |= 0x80000000;
 }
 
 s32 SlgFile_CanDelete(SlgFile *arg0) {
     M2C_UNK IzFree(void *, s32);
-    extern void *lbl_8057001C;
+    extern void *gSlgFileReading;
     DelObjC *owned;
     Obj80439418_f0 *inner;
     u32 flag;
@@ -366,8 +366,8 @@ s32 SlgFile_CanDelete(SlgFile *arg0) {
             IzFree(arg0->f3C_p, 0);
         }
         arg0->f3C = 0;
-        if (arg0 == lbl_8057001C) {
-            lbl_8057001C = NULL;
+        if (arg0 == gSlgFileReading) {
+            gSlgFileReading = NULL;
         }
         arg0->f54 += 1;
     case 1:
@@ -386,7 +386,7 @@ void SlgFile_Phase2Pre(SlgFile *arg0) {
     M2C_UNK GnkPrintf(const char *, ...);
     M2C_UNK GnkErrorf(char *, ...);
     extern char lbl_803C4978[];
-    extern void *lbl_8057001C;
+    extern void *gSlgFileReading;
     DelObjC *owned;
     Obj80439418_f0 *inner;
     u32 flag;
@@ -397,10 +397,10 @@ void SlgFile_Phase2Pre(SlgFile *arg0) {
     }
     switch (arg0->f44) {
     case 1:
-        if (lbl_8057001C != NULL) {
+        if (gSlgFileReading != NULL) {
             break;
         }
-        lbl_8057001C = arg0;
+        gSlgFileReading = arg0;
         arg0->f44 += 1;
     case 2:
         IzFile_Open(arg0->f38);
@@ -457,14 +457,14 @@ void SlgFile_Phase2Pre(SlgFile *arg0) {
             arg0->f38 = NULL;
         }
         arg0->f4 &= ~0x80000000;
-        lbl_8057001C = NULL;
+        gSlgFileReading = NULL;
         GnkPrintf(lbl_803C4978 + 0x115, arg0->f34);
         arg0->f44 = 0;
         break;
     }
 }
 
-void fn_801CCE20(SlgFile *arg0, s32 arg1, s32 arg2) {
+void SlgFile_Read(SlgFile *arg0, s32 arg1, s32 arg2) {
     arg0->f3C = 0;
     arg0->f40 = arg1;
     arg0->f4C = arg2;
@@ -546,7 +546,7 @@ char * SlgMakeUnitStaticPath(s32 arg0, s32 arg1);
 
 void * SlgHsl_ctor(SlgHsl *arg0);
 
-M2C_UNK SlgHsl_dtor(Obj803DF4E0 *arg0, s32 arg1);
+M2C_UNK SlgHsl_dtor(IzBase *arg0, s32 arg1);
 
 M2C_UNK SlgHsl_NextValue(void *arg0);
 
@@ -562,7 +562,7 @@ f32 SlgHsl_GetFloat(void *arg0);
 
 void SlgHsl_GetVec4(void *arg0, f32 *arg1);
 
-void fn_801CDF8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+void SlgMtxMakeFromAxes(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 
 M2C_UNK IzHslNode_Init(void *);
 
@@ -576,6 +576,6 @@ __declspec(section ".rodata") char lbl_803C4978[312] =
     "[SLG][File] Read end: id=%d.\0\0\0\0\0\0";
 
 s32 gSlgFileCount = 0;
-void *lbl_8057001C = 0;
+void *gSlgFileReading = 0;
 
 } /* extern "C" */

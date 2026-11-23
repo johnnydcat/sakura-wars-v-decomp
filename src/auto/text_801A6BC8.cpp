@@ -1,7 +1,7 @@
 /* Functions from 0x801A6BC8 to 0x801A789C, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80406490.h"
-#include "cpp/Obj80406E20.hpp"
+#include "cpp/SlgUnit.hpp"
 
 extern "C" {
 s32 HyEnv_GetMatrix(void *);
@@ -185,7 +185,7 @@ M2C_UNK HyEnv_PushMatrix(s32);
 M2C_UNK HyEnv_PopMatrix(s32);
 
 M2C_UNK HyEnv_SetMatrix(s32,void*);
-M2C_UNK fn_8036B788(s32);
+M2C_UNK HyObject_DrawFx(s32);
 
 static void fn_80197728(S_fn_80197728_801A6BC8 *arg0) {
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
@@ -326,11 +326,11 @@ s32 fn_801A6F24(Obj80406490_801A6BC8 *unused0) {
     return 0;
 }
 
-M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
+M2C_UNK GnuVecToAngles(s32*,f32,f32,f32);
 
 void fn_801A6F84(Obj80406490_801A6BC8 *arg0) {
 M2C_UNK AbkPlayer_Calc(void*,f32);
-M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
+M2C_UNK GnuVecToAngles(s32*,f32,f32,f32);
 M2C_UNK IzMtx_Copy(void*,s32);
 M2C_UNK IzMtx_Identity(s32);
 void IzMtx_CopyTranslate(void*,void*,void*);
@@ -368,7 +368,7 @@ IzVec_Scale(&t1,&direction,0.5f*length);
 offset=t1;
 ((void(*)(void*,void*,void*))IzVec_Add)(&t2,part,&offset);
 center=t2;
-fn_800B3EF0(rot,angles.p[0],angles.p[1],angles.p[2]);
+GnuVecToAngles(rot,angles.p[0],angles.p[1],angles.p[2]);
 IzMtx_Identity((s32)mat);IzMtx_SetTrans((s32)mat,&center);
 IzMtx_CopyRotZYX((s32)mat,(s32)mat,rot[0],rot[1],rot[2]);
 m=arg0->mtx[1];
@@ -407,7 +407,7 @@ void fn_801A7298(void *arg0) {
     M2C_UNK HyEnv_PushMatrix(s32);
     M2C_UNK HyEnv_PopMatrix(s32);
     M2C_UNK HyEnv_SetMatrix(s32, void *);
-    M2C_UNK fn_8036B788(s32);
+    M2C_UNK HyObject_DrawFx(s32);
     u32 i;
     s8 *mtx;
     Render801A6BC8 *temp_r31;
@@ -438,7 +438,7 @@ void fn_801A7298(void *arg0) {
     do {
         if (base->f68 != 0) {
             HyEnv_SetMatrix(gHyCurrentEnv, mtx);
-            fn_8036B788(base->f68);
+            HyObject_DrawFx(base->f68);
         }
         j++;
         base = (T_fn_801A7298_p *)(base->f4);
@@ -451,11 +451,11 @@ void fn_801A7298(void *arg0) {
 }
 
 M2C_UNK fn_801A738C(Obj80406490_801A6BC8 *arg0) {
-    M2C_UNK fn_8001AAF0(s32);
+    M2C_UNK AbkPlayer_Update(s32);
     u32 i;
 
     for (i = 0; i < 3; i++) {
-        fn_8001AAF0((s32)arg0->track[i]);
+        AbkPlayer_Update((s32)arg0->track[i]);
     }
 }
 
@@ -478,13 +478,13 @@ M2C_UNK HyEnv_PushMatrix(s32);
 M2C_UNK HyEnv_PopMatrix(s32);
 M2C_UNK HyPrim_Begin(void*);
 M2C_UNK HyPrim_End(void);
-M2C_UNK fn_8036E4CC(s32,s32);
+M2C_UNK HyPrim_BeginPacket(s32,s32);
 M2C_UNK HyPrim_SetTextureUnit(s32,s32);
-void fn_8036E664(s32);
-void fn_8036E93C(s32);
-void fn_8036E950(void);
-void fn_8036E958(u32,f32,f32,f32,f32,f32);
-void fn_8036E95C(u32,void*,f32,f32,f32,f32,f32);
+void HyPrim_SetBlendMode(s32);
+void HyPrim_BeginBatch(s32);
+void HyPrim_EndBatch(void);
+void HyPrim_AddBatchVertex(u32,f32,f32,f32,f32,f32);
+void HyPrim_AddBatchVertexMtx(u32,void*,f32,f32,f32,f32,f32);
 u32 IzColor_Lerp(f32,s32,u32);
 u64 saved;
 f32 *normal;
@@ -535,29 +535,29 @@ saved=fn_801A73DC_SwapDepth((Render801A6BC8 *)gHyCurrentEnv, (u16)7000);
 HyEnv_PushMatrix(gHyCurrentEnv);
 IzMtx_Identity(HyEnv_GetMatrix((void *)gHyCurrentEnv));
 ((void (*)(void))HyPrim_Begin)();
-fn_8036E4CC(1,1);
+HyPrim_BeginPacket(1,1);
 HyPrim_SetTextureUnit(arg0->f48,0);
-fn_8036E664(4);fn_8036E93C(4);
+HyPrim_SetBlendMode(4);HyPrim_BeginBatch(4);
 vertices=gSlgWork->f64.f2F64;
 for(i=0;i<6;i++){
-{index=lbl_803C2F30[i][0]; color=color2;if(index<4)color=color1;v=&vertices[index];fn_8036E958(color,v->f0,v->f4,v->f8,0.0f,0.0f);}
-{index=lbl_803C2F30[i][1]; color=color2;if(index<4)color=color1;v=&vertices[index];fn_8036E958(color,v->f0,v->f4,v->f8,0.0f,1.0f);}
-{index=lbl_803C2F30[i][2]; color=color2;if(index<4)color=color1;v=&vertices[index];fn_8036E958(color,v->f0,v->f4,v->f8,1.0f,0.0f);}
-{index=lbl_803C2F30[i][3]; color=color2;if(index<4)color=color1;v=&vertices[index];fn_8036E958(color,v->f0,v->f4,v->f8,1.0f,1.0f);}
-}fn_8036E950();HyPrim_End();
-((void (*)(void))HyPrim_Begin)();fn_8036E4CC(1,1);
+{index=lbl_803C2F30[i][0]; color=color2;if(index<4)color=color1;v=&vertices[index];HyPrim_AddBatchVertex(color,v->f0,v->f4,v->f8,0.0f,0.0f);}
+{index=lbl_803C2F30[i][1]; color=color2;if(index<4)color=color1;v=&vertices[index];HyPrim_AddBatchVertex(color,v->f0,v->f4,v->f8,0.0f,1.0f);}
+{index=lbl_803C2F30[i][2]; color=color2;if(index<4)color=color1;v=&vertices[index];HyPrim_AddBatchVertex(color,v->f0,v->f4,v->f8,1.0f,0.0f);}
+{index=lbl_803C2F30[i][3]; color=color2;if(index<4)color=color1;v=&vertices[index];HyPrim_AddBatchVertex(color,v->f0,v->f4,v->f8,1.0f,1.0f);}
+}HyPrim_EndBatch();HyPrim_End();
+((void (*)(void))HyPrim_Begin)();HyPrim_BeginPacket(1,1);
 HyPrim_SetTextureUnit(arg0->f48,1);
-fn_8036E664(4);fn_8036E93C(4);
+HyPrim_SetBlendMode(4);HyPrim_BeginBatch(4);
 right=spacing+width;left=-spacing-width;step=0.06666667f;
 for(i=0;i<15;i++){
 color=IzColor_Lerp(alpha,color1,color2);
-fn_8036E95C(color,normal,pos*left,width,z,0.0f,0.0f);
-fn_8036E95C(color,normal,pos*left,-width,z,0.0f,1.0f);
-fn_8036E95C(color,normal,pos*right,width,z,1.0f,0.0f);
-fn_8036E95C(color,normal,pos*right,-width,z,1.0f,1.0f);
+HyPrim_AddBatchVertexMtx(color,normal,pos*left,width,z,0.0f,0.0f);
+HyPrim_AddBatchVertexMtx(color,normal,pos*left,-width,z,0.0f,1.0f);
+HyPrim_AddBatchVertexMtx(color,normal,pos*right,width,z,1.0f,0.0f);
+HyPrim_AddBatchVertexMtx(color,normal,pos*right,-width,z,1.0f,1.0f);
 z-=delta;pos+=arg0->f58;alpha+=step;
 }
-fn_8036E950();HyPrim_End();
+HyPrim_EndBatch();HyPrim_End();
 HyEnv_PopMatrix(gHyCurrentEnv);
 {Render801A6BC8 *restore=(Render801A6BC8 *)gHyCurrentEnv;
 ((M2C_UNK (*)(s32))HyEnv_CommitAttr)((s32)restore);

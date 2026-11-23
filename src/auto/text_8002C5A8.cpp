@@ -1,8 +1,8 @@
 /* Functions from 0x8002C5A8 to 0x8002CD30, a part of text_8002AEFC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S80362C34.h"
-#include "cls/Obj803E5180.h"
-#include "cpp/Obj803E5180.hpp"
+#include "cls/AbkAction.h"
+#include "cpp/AbkAction.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -57,7 +57,7 @@ extern void *AbkAction351_vtbl[16];
 
 extern s32 gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 

@@ -1,7 +1,7 @@
 #ifndef ACTOR_801A3E10_H
 #define ACTOR_801A3E10_H
 /* C++ shape of the game's actor base class constructed by SlgUnit_ctor: two polymorphic bases (vtable pointers at 0x10
-   and 0x34), 0x4CC bytes. The derived constructors (SlgMassUnit_ctor, fn_801AC8C0, ...) are real C++ constructors: mwcc
+   and 0x34), 0x4CC bytes. The derived constructors (SlgMassUnit_ctor, SlgFreeCursorUnit_ctor, ...) are real C++ constructors: mwcc
    schedules loads across the compiler's vtable stores, which C code storing the vtables cannot reproduce. They are
    compiled under their mangled names; ldscript.tpl aliases fn_XXXXXXXX to them, objdiff maps them (symbol_mappings). */
 #pragma cplusplus on

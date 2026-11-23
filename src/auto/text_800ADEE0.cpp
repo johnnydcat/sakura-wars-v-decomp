@@ -1,20 +1,20 @@
 /* Functions from 0x800ADEE0 to 0x800AED0C, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/HySysParam.h"
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/GnuParts.h"
-#include "cpp/Obj803DFE00.hpp"
-#include "cls/Obj803E50C8.h"
+#include "cpp/GnkTask.hpp"
+#include "cls/AbkBase.h"
 typedef struct StrPool_803B9120 { char s0[14]; char sE[21]; char s23[20]; char s37[17]; } StrPool_803B9120;
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S800AECB8: first parameter of fn_800AECB8 */
+/* S800AECB8: first parameter of GnuEffectFile_RemoveParts */
 #define S800AECB8_MEMBERS \
     u8 p0[0x50]; \
     struct S800AECB8_var_r5 *f50;
 typedef struct S800AECB8 { S800AECB8_MEMBERS } S800AECB8;
-/* GnuEffectFile: vtable GnuEffectFile_vtbl (auto/text_800ADEE0.c); ctor/dtor GnuEffectFile_ctor, GnuEffectFile_ctor2, GnuEffectFile_dtor; alloc size 0x164; base Obj803DFE00 */
+/* GnuEffectFile: vtable GnuEffectFile_vtbl (auto/text_800ADEE0.c); ctor/dtor GnuEffectFile_ctor, GnuEffectFile_ctor2, GnuEffectFile_dtor; alloc size 0x164; base GnkTask */
 typedef struct GnuEffectFile {
     s32 f0;
     u32 f4;
@@ -38,7 +38,7 @@ typedef struct GnuEffectFile {
     struct S800AE5E8_next *f50;
     u8 f54[0x110];
 } GnuEffectFile;
-/* S800ADF8C_p: pointer type inferred from use (tinf): GnuEffectParts_dtor:p, fn_800AE038:owned, fn_800AE038:p, fn_800AE0E4:owned, GnuEffectParts_Draw:p */
+/* S800ADF8C_p: pointer type inferred from use (tinf): GnuEffectParts_dtor:p, GnuEffectParts_Play:owned, GnuEffectParts_Play:p, GnuEffectParts_Stop:owned, GnuEffectParts_Draw:p */
 #define S800ADF8C_p_MEMBERS \
     u8 p0[0x90]; \
     s32 f90; \
@@ -58,7 +58,7 @@ typedef struct S800AE144_mgr { S800AE144_mgr_MEMBERS } S800AE144_mgr;
     u8 p0[0x10]; \
     u32 f10;
 typedef struct S800AE144_mgr_f120 { S800AE144_mgr_f120_MEMBERS } S800AE144_mgr_f120;
-/* S800AE3C4_p2: pointer type inferred from use (tinf): GnuEffectFile_ctor:arg2, GnuEffectFile_ctor2:temp_r3, GnuEffectFile_ctor2:var_r4, fn_800AE5E8:p, GnuEffectFile_Phase2Pre:memory, GnuEffectFile_Phase2Pre:p */
+/* S800AE3C4_p2: pointer type inferred from use (tinf): GnuEffectFile_ctor:arg2, GnuEffectFile_ctor2:temp_r3, GnuEffectFile_ctor2:var_r4, GnuEffectFile_Release:p, GnuEffectFile_Phase2Pre:memory, GnuEffectFile_Phase2Pre:p */
 #define S800AE3C4_p2_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -67,13 +67,13 @@ typedef struct S800AE144_mgr_f120 { S800AE144_mgr_f120_MEMBERS } S800AE144_mgr_f
     void *f48; \
     s32 f4C;
 typedef struct S800AE3C4_p2 { S800AE3C4_p2_MEMBERS } S800AE3C4_p2;
-/* S800AE5E8_next: pointer type inferred from use (tinf): fn_800AE5E8:next, fn_800AE5E8:node, GnuEffectParts_Create:entry */
+/* S800AE5E8_next: pointer type inferred from use (tinf): GnuEffectFile_Release:next, GnuEffectFile_Release:node, GnuEffectParts_Create:entry */
 #define S800AE5E8_next_MEMBERS \
     void *f0; \
     s32 f4; \
     S800AE5E8_next *f8;
 typedef struct S800AE5E8_next { S800AE5E8_next_MEMBERS } S800AE5E8_next;
-/* S800AECB8_var_r5: pointer type inferred from use (tinf): fn_800AECB8:var_r5, fn_800AECB8:var_r6 */
+/* S800AECB8_var_r5: pointer type inferred from use (tinf): GnuEffectFile_RemoveParts:var_r5, GnuEffectFile_RemoveParts:var_r6 */
 #define S800AECB8_var_r5_MEMBERS \
     u32 f0; \
     u8 p4[0x4]; \
@@ -108,9 +108,9 @@ f32 scale[4];
 s32 rotation[3];
 } Transform7230;
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 
-void fn_800AECB8(S800AECB8 *, u32);
+void GnuEffectFile_RemoveParts(S800AECB8 *, u32);
 M2C_UNK GnkDelete(void *);
 
 void *GnkTask_New(s32);
@@ -123,7 +123,7 @@ struct DelObj4 {
     virtual ~DelObj4();
 };
 
-M2C_UNK fn_800179FC(s32, void *, ...);
+M2C_UNK GnkTagErrorf(s32, void *, ...);
 
 M2C_UNK GnkMainHeapFree(s32, s32);
 
@@ -137,13 +137,13 @@ extern Triple SysOption_State1_pmf;
 
 M2C_UNK IzMemCopy(s32,s32,s32);
 
-void * fn_800A8C9C(u32 *arg0, u32 arg1);
+void * GnuChunk_Find(u32 *arg0, u32 arg1);
 
-void * fn_800ABAC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void * GnuChunkDecoder_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-s32 fn_800AC05C(void *arg0);
+s32 GnuChunkDecoder_GetBuffer(void *arg0);
 
-s32 fn_800AC12C(void *arg0);
+s32 GnuChunk_IsCompressed(void *arg0);
 
 void OSSleepTicks(u64);
 
@@ -154,7 +154,7 @@ extern u8 DivCg_vtbl[];
 
 void *GnuEffectParts_ctor(GnuEffectParts *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK GnuParts_ctor(void *);
-void fn_800AE038(GnuEffectParts *,s32);
+void GnuEffectParts_Play(GnuEffectParts *,s32);
 
 f32 y,x;
 GnuParts_ctor(arg0);
@@ -167,7 +167,7 @@ arg0->f11C=0x8000;
 if(arg3) arg0->f11C|=0x2000;
 arg0->f120=0;
 arg0->f124=0;
-fn_800AE038(arg0,arg2);
+GnuEffectParts_Play(arg0,arg2);
 return arg0;
 }
 
@@ -178,13 +178,13 @@ if(arg0) {
 p=((DelObj4 *)arg0->f120);
 arg0->f10=GnuEffectParts_vtbl;
 if(p) {delete p; arg0->f120=0;}
-if(arg0->f110) fn_800AECB8((S800AECB8 *)arg0->f110,(u32)arg0);
+if(arg0->f110) GnuEffectFile_RemoveParts((S800AECB8 *)arg0->f110,(u32)arg0);
 GnuParts_dtor(arg0,0);
 if(arg1>0) GnkDelete(arg0);
 }
 return arg0;
 }
-void fn_800AE038(GnuEffectParts *arg0,s32 arg1) {
+void GnuEffectParts_Play(GnuEffectParts *arg0,s32 arg1) {
 void *AbkPlayer_ctor(f32);
 M2C_UNK AbkPlayer_Start(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
 void *AbkNew(M2C_UNK);
@@ -200,7 +200,7 @@ p->fA4=1;
 self = (T_fn_800ADEE0_arg1 *)arg0->f110;
 AbkPlayer_Start(arg0->f120,self->f34,arg0->f124,0,0,0);
 }
-void fn_800AE0E4(GnuEffectParts *arg0) {
+void GnuEffectParts_Stop(GnuEffectParts *arg0) {
     DelObj4 *owned = ((DelObj4 *)arg0->f120);
 
     if (owned != NULL) {
@@ -227,8 +227,8 @@ M2C_UNK HyEnv_CommitAttr(void*);
 M2C_UNK HyAttr_SetFlags(void*,s32,s32);
 M2C_UNK AbkPlayer_Calc(s32,f32);
 M2C_UNK AbkPlayer_Draw(s32);
-M2C_UNK fn_8001AAF0(s32);
-s32 fn_8001B544(s32);
+M2C_UNK AbkPlayer_Update(s32);
+s32 AbkPlayer_IsFinished(s32);
 extern T800AE144_lbl_805709A0 *gHyCurrentEnv;
 u8 result[0x30],matrix[0x30];
 f32 base;
@@ -260,12 +260,12 @@ HyAttr_SetFlags(mgr->f120,-1,8);
 HyEnv_SetMatrix(mgr,result);
 enabled=(mgr->f120->f10>>11)&1;
 if(enabled) { HyEnv_CommitAttr(mgr); HyAttr_SetFlags(mgr->f120,-0x801,0); }
-AbkPlayer_Calc((s32)arg0->f120,arg0->f114*((f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44));
+AbkPlayer_Calc((s32)arg0->f120,arg0->f114*((f32)(u32)gGnkSequenceParam.f0*gGnkSequenceParam.f44));
 AbkPlayer_Draw((s32)arg0->f120);
-fn_8001AAF0((s32)arg0->f120);
+AbkPlayer_Update((s32)arg0->f120);
 if(enabled) { HyEnv_CommitAttr(mgr); HyAttr_SetFlags(mgr->f120,-1,0x800); }
-if(fn_8001B544((s32)arg0->f120)) {
-if(arg0->f11C&0x4000) fn_800AE038(arg0,arg0->f124);
+if(AbkPlayer_IsFinished((s32)arg0->f120)) {
+if(arg0->f11C&0x4000) GnuEffectParts_Play(arg0,arg0->f124);
 else arg0->f11C&=0x7FFF;
 }
 HyEnv_CommitAttr(mgr);
@@ -278,17 +278,17 @@ HyEnv_PopMatrix(mgr);
 
 void *GnuEffectFile_ctor(GnuEffectFile *arg0, s32 arg1, u32 *arg2, u32 *arg3) {
     M2C_UNK GnkTask_ctor2(void *, s32);
-    void fn_800AE5C0(GnuEffectFile *);
+    void GnuEffectFile_Clear(GnuEffectFile *);
     M2C_UNK GnuParts_ctor(void *);
 
     GnkTask_ctor2(arg0, arg1);
     arg0->f10 = GnuEffectFile_vtbl;
     GnuParts_ctor(arg0->f54);
-    fn_800AE5C0(arg0);
+    GnuEffectFile_Clear(arg0);
     arg0->f38 = (s32)(arg2);
     arg0->f3C = (s32)(arg3);
     if (arg2 == NULL || arg3 == NULL || *arg2 != 0x41424441 || *arg3 != 0x41425253) {
-        fn_800179FC((s32) arg0, (void *)lbl_803B9120.s0);
+        GnkTagErrorf((s32) arg0, (void *)lbl_803B9120.s0);
         arg0->f4 |= 0x40000000;
         return arg0;
     }
@@ -299,7 +299,7 @@ void *GnuEffectFile_ctor(GnuEffectFile *arg0, s32 arg1, u32 *arg2, u32 *arg3) {
 void *GnuEffectFile_ctor2(GnuEffectFile *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     void *GnkTask_New(s32);
-    void fn_800AE5C0(GnuEffectFile *);
+    void GnuEffectFile_Clear(GnuEffectFile *);
     void *GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
     M2C_UNK GnuParts_ctor(void *);
 
@@ -309,7 +309,7 @@ void *GnuEffectFile_ctor2(GnuEffectFile *arg0, s32 arg1, s32 arg2, s32 arg3, s32
     GnkTask_ctor2(arg0, arg1);
     arg0->f10 = GnuEffectFile_vtbl;
     GnuParts_ctor((u8 *)&arg0->f54);
-    fn_800AE5C0(arg0);
+    GnuEffectFile_Clear(arg0);
     temp_r3 = (S800AE3C4_p2 *)GnkTask_New(0x168);
     var_r4 = temp_r3;
     if (temp_r3 != NULL) {
@@ -323,12 +323,12 @@ void *GnuEffectFile_ctor2(GnuEffectFile *arg0, s32 arg1, s32 arg2, s32 arg3, s32
 void *GnuEffectFile_dtor(GnuEffectFile *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void fn_800AE5E8(GnuEffectFile *);
+    void GnuEffectFile_Release(GnuEffectFile *);
     M2C_UNK GnuParts_dtor(void *, s32);
 
     if (arg0 != NULL) {
         arg0->f10 = GnuEffectFile_vtbl;
-        fn_800AE5E8(arg0);
+        GnuEffectFile_Release(arg0);
         GnuParts_dtor((u8 *)&arg0->f54, -1);
         GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -338,7 +338,7 @@ void *GnuEffectFile_dtor(GnuEffectFile *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800AE5C0(GnuEffectFile *arg0) {
+void GnuEffectFile_Clear(GnuEffectFile *arg0) {
     arg0->f34 = 0;
     arg0->f38 = 0;
     arg0->f3C = 0;
@@ -349,15 +349,15 @@ void fn_800AE5C0(GnuEffectFile *arg0) {
     arg0->f50 = 0;
 }
 
-s32 fn_80020690(s32 *,s32,s32);
-void fn_800AE768(GnuEffectFile *,void **);
-void fn_800AE5E8(GnuEffectFile *arg0) {
+s32 AbkData_IsResourceReady(s32 *,s32,s32);
+void GnuEffectFile_DetachParts(GnuEffectFile *,void **);
+void GnuEffectFile_Release(GnuEffectFile *arg0) {
 S800AE5E8_next *node;
 S800AE5E8_next *next;
 Obj803DFE00V *p;
 DelObj4 *obj;
 if(arg0->f4C==7) {
-while(!fn_80020690(arg0->f34,arg0->f3C,0))
+while(!AbkData_IsResourceReady(arg0->f34,arg0->f3C,0))
 OSSleepTicks((s64)5 * ((*(u32 *)0x800000F8 / 4) / 1000));
 }
 p=(Obj803DFE00V *)arg0->f48;
@@ -369,7 +369,7 @@ if(p) {p->m800074F8(); arg0->f44=0;}
 node=arg0->f50;
 while(node) {
 next=node->f8;
-fn_800AE768(arg0,(void **)node);
+GnuEffectFile_DetachParts(arg0,(void **)node);
 GnkDelete(node);
 node=next;
 }
@@ -383,7 +383,7 @@ arg0->f4&=~0x4000;
 }
 }
 
-void fn_800AE768(GnuEffectFile *arg0, void **arg1) {
+void GnuEffectFile_DetachParts(GnuEffectFile *arg0, void **arg1) {
     T_fn_800AE768_temp_r3 *temp_r3;
 
     temp_r3 = (T_fn_800AE768_temp_r3 *)(*arg1);
@@ -397,11 +397,11 @@ s32 GnuEffectFile_CheckChunk(GnuEffectFile *arg0, u32 *arg1, u32 *arg2) {
     void *AbkNew(s32);
     s32 *AbkData_ctor(void *, u32 *);
     s32 AbkLoadResource(s32 *, u32 *, s32);
-    s32 fn_80020690(s32 *, s32, s32);
+    s32 AbkData_IsResourceReady(s32 *, s32, s32);
     s32 *obj;
 
     if (*arg1 != 0x41424441 || *arg2 != 0x41425253) {
-        fn_800179FC((s32)arg0, (void *)(lbl_803B9120.sE));
+        GnkTagErrorf((s32)arg0, (void *)(lbl_803B9120.sE));
         return 0;
     }
     obj = (s32 *)AbkNew(0x3C);
@@ -410,7 +410,7 @@ s32 GnuEffectFile_CheckChunk(GnuEffectFile *arg0, u32 *arg1, u32 *arg2) {
     }
     arg0->f34 = obj;
     AbkLoadResource(obj, arg2, 0);
-    if (fn_80020690(arg0->f34, (s32)arg2, 0) == 0) {
+    if (AbkData_IsResourceReady(arg0->f34, (s32)arg2, 0) == 0) {
         return 0;
     }
     return 1;
@@ -426,7 +426,7 @@ void GnuEffectFile_Phase2Pre(GnuEffectFile *arg0) {
  switch(arg0->f4C) {
  case -1:
  error:
- arg0->f4C=-1; fn_800AE5E8(arg0);
+ arg0->f4C=-1; GnuEffectFile_Release(arg0);
  arg0->f4=(arg0->f4&0x7FFFFFFF)|0x40000000;
  arg0->f18|=0x0EF08000;
  return;
@@ -439,35 +439,35 @@ void GnuEffectFile_Phase2Pre(GnuEffectFile *arg0) {
  arg0->f4C++;
  case 1:
  p=arg0->f48;
- arg0->f38= (s32)(((void*(*)(void*,u32,s32))fn_800A8C9C)(p->f48,0x41424441,p->f4C));
+ arg0->f38= (s32)(((void*(*)(void*,u32,s32))GnuChunk_Find)(p->f48,0x41424441,p->f4C));
  p=arg0->f48;
- arg0->f3C= (s32)(((void*(*)(void*,u32,s32))fn_800A8C9C)(p->f48,0x41425253,p->f4C));
- if(!(void *)arg0->f38||!(void *)arg0->f3C) {fn_800179FC((s32)arg0,(char *)lbl_803B9120.s23);goto error;}
+ arg0->f3C= (s32)(((void*(*)(void*,u32,s32))GnuChunk_Find)(p->f48,0x41425253,p->f4C));
+ if(!(void *)arg0->f38||!(void *)arg0->f3C) {GnkTagErrorf((s32)arg0,(char *)lbl_803B9120.s23);goto error;}
  arg0->f4C++;
  case 2:
  stage2:
  arg0->f4C=2;
- if(!fn_800AC12C((void *)arg0->f38))goto stage4;
+ if(!GnuChunk_IsCompressed((void *)arg0->f38))goto stage4;
  p=(S800AE3C4_p2 *)GnkTask_New(0x58);
- if(p)p=(S800AE3C4_p2 *)fn_800ABAC8(p,(s32)arg0,arg0->f38,0,0);
+ if(p)p=(S800AE3C4_p2 *)GnuChunkDecoder_ctor(p,(s32)arg0,arg0->f38,0,0);
  arg0->f40=p;arg0->f4C++;
  case 3:
  p=arg0->f40;flags=p->f4;
  if(flags&0x80000000)break;
- if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC((s32)arg0,(char *)lbl_803B9120.s37);goto error;}
- arg0->f38=fn_800AC05C(p);arg0->f4C++;
+ if((flags&0x40000000)||!(flags&0x20000000)){GnkTagErrorf((s32)arg0,(char *)lbl_803B9120.s37);goto error;}
+ arg0->f38=GnuChunkDecoder_GetBuffer(p);arg0->f4C++;
  case 4:
  stage4:
  arg0->f4C=4;
- if(!fn_800AC12C((void *)arg0->f3C))goto stage6;
+ if(!GnuChunk_IsCompressed((void *)arg0->f3C))goto stage6;
  p=(S800AE3C4_p2 *)GnkTask_New(0x58);
- if(p)p=(S800AE3C4_p2 *)fn_800ABAC8(p,(s32)arg0,arg0->f3C,0,0);
+ if(p)p=(S800AE3C4_p2 *)GnuChunkDecoder_ctor(p,(s32)arg0,arg0->f3C,0,0);
  arg0->f44=p;arg0->f4C++;
  case 5:
  p=arg0->f44;flags=p->f4;
  if(flags&0x80000000)break;
- if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC((s32)arg0,(char *)lbl_803B9120.s37);goto error;}
- arg0->f3C=fn_800AC05C(p);arg0->f4C++;
+ if((flags&0x40000000)||!(flags&0x20000000)){GnkTagErrorf((s32)arg0,(char *)lbl_803B9120.s37);goto error;}
+ arg0->f3C=GnuChunkDecoder_GetBuffer(p);arg0->f4C++;
  case 6:
  stage6:
  arg0->f4C=6;
@@ -479,7 +479,7 @@ void GnuEffectFile_Phase2Pre(GnuEffectFile *arg0) {
  GnuEffectFile_CheckChunk(arg0,(u32*)memory,(u32 *)arg0->f3C);
  arg0->f4C++;break;
  case 7:
- if(!fn_80020690(arg0->f34,arg0->f3C,0))break;
+ if(!AbkData_IsResourceReady(arg0->f34,arg0->f3C,0))break;
  arg0->f4|=0x4000;
  p=arg0->f48;if(p){
 ((Obj803DFE00V*)p)->m800074F8();
@@ -526,7 +526,7 @@ void *GnuEffectParts_Create(GnuEffectFile *arg0, s32 arg1, s32 arg2) {
     return NULL;
 }
 
-void fn_800AECB8(S800AECB8 *arg0, u32 arg1) {
+void GnuEffectFile_RemoveParts(S800AECB8 *arg0, u32 arg1) {
     M2C_UNK GnkDelete(void *);
     S800AECB8_var_r5 *node;
     S800AECB8_var_r5 *var_r6;
@@ -551,7 +551,7 @@ void fn_800AECB8(S800AECB8 *arg0, u32 arg1) {
 
 void * GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
+M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 void fn_800B3CA0(void *arg0,s32 arg1,s32 arg2,void *arg3,void *arg4);
 
@@ -565,7 +565,7 @@ void GnuParts_CalcMatrix(Transform7230 *arg0);
 
 void GnuParts_ResetState(void *arg0, void *arg1);
 
-s32 fn_800B7520(void);
+s32 GnuParts_GetNodeIndex(void);
 
 extern u8 GnuMovie_vtbl[];
 
@@ -587,7 +587,7 @@ void *GnuEffectFile_vtbl[14] = {
 };
 void *GnuEffectParts_vtbl[8] = {
     0, 0, &GnuEffectParts_dtor, &GnuEffectParts_Draw,
-    &GnuParts_ResetState, &fn_800B7520, &GnuParts_CalcMatrix, 0
+    &GnuParts_ResetState, &GnuParts_GetNodeIndex, &GnuParts_CalcMatrix, 0
 };
 
 /* .rodata 803B9120-803B9168 */

@@ -1,9 +1,9 @@
 /* Functions from 0x80381C84 to 0x80382E3C, a part of text_803815AC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803DF4A0.h"
-#include "cls/Obj803DF4E0.h"
+#include "cls/GnkBatchManager.h"
+#include "cls/IzBase.h"
 #include "cls/IzLockable.h"
-#include "cpp/Obj803DF4E0.hpp"
+#include "cpp/IzBase.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -85,7 +85,7 @@ typedef struct { u32 x,y; } PadCopyPair;
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
-extern void *lbl_80570A60;
+extern void *gIzAfsPartitionList;
 
 ;
 ;
@@ -172,7 +172,7 @@ M2C_UNK GnkDelete(void *);
 s32 IzThread_Entry(Obj *arg0);
 void IzThread_SetFinished(IzThread *arg0);
 struct V_fn_80382880_arg0;
-void fn_80382704(struct V_fn_80382880_arg0 *arg0);
+void IzThread_ReleaseLock(struct V_fn_80382880_arg0 *arg0);
 
 static inline void clearHashBuckets(s32 *table) {
     s32 i;
@@ -203,7 +203,7 @@ void IzSyncObject_ctor(IzSyncObject *arg0, s32 arg1) {
 
 #pragma dont_inline on
 
-void *IzSyncObject_dtor(Obj803DF4E0 *arg0, s32 arg1) {
+void *IzSyncObject_dtor(IzBase *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     extern u8 IzBase_vtbl[16];
 
@@ -219,35 +219,35 @@ void *IzSyncObject_dtor(Obj803DF4E0 *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_80381D14(void) {
+s32 IzSyncObject_Lock(void) {
     return 0;
 }
 
 void *IzSemaphore_ctor(IzSyncObject *arg0, s32 arg1, s32 arg2) {
-    void fn_80381D88(IzSyncObject *, s32, s32, s32);
+    void IzSemaphore_Init(IzSyncObject *, s32, s32, s32);
     extern void * IzSemaphore_vtbl[];
 
     IzSyncObject_ctor(arg0, 0);
     arg0->f10 = IzSemaphore_vtbl;
-    fn_80381D88(arg0, arg1, arg2, 0);
+    IzSemaphore_Init(arg0, arg1, arg2, 0);
     return arg0;
 }
 
-void fn_80381D88(IzSyncObject *arg0, s32 arg1, s32 arg2, s32 arg3);
+void IzSemaphore_Init(IzSyncObject *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void fn_80381D88(IzSyncObject *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void IzSemaphore_Init(IzSyncObject *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 }
 
-void *IzSemaphore_dtor(Obj803DF4E0 *arg0, s32 arg1) {
-    void *IzSyncObject_dtor(Obj803DF4E0 *, s32);
+void *IzSemaphore_dtor(IzBase *arg0, s32 arg1) {
+    void *IzSyncObject_dtor(IzBase *, s32);
     M2C_UNK GnkDelete(void *);
-    void fn_80381DF8(void *, void *);
+    void IzSemaphore_Release(void *, void *);
     extern void * IzSemaphore_vtbl[];
 
     if (arg0 != NULL) {
         arg0->f10 = IzSemaphore_vtbl;
-        fn_80381DF8(arg0, IzSemaphore_vtbl);
+        IzSemaphore_Release(arg0, IzSemaphore_vtbl);
         IzSyncObject_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -256,13 +256,13 @@ void *IzSemaphore_dtor(Obj803DF4E0 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80381DF8(void *, void *);
+void IzSemaphore_Release(void *, void *);
 
-void fn_80381DF8(void *, void *) {
+void IzSemaphore_Release(void *, void *) {
 
 }
 
-s32 fn_80381DFC(void) {
+s32 IzSemaphore_Unlock(void) {
     return 0;
 }
 
@@ -276,13 +276,13 @@ void *IzMutex_ctor(IzSyncObject *arg0) {
     return arg0;
 }
 
-void *IzMutex_dtor(Obj803DF4E0 *arg0, s32 arg1) {
-    void *IzSemaphore_dtor(Obj803DF4E0 *, s32);
-    void *IzSyncObject_dtor(Obj803DF4E0 *, s32);
+void *IzMutex_dtor(IzBase *arg0, s32 arg1) {
+    void *IzSemaphore_dtor(IzBase *, s32);
+    void *IzSyncObject_dtor(IzBase *, s32);
     M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
-        IzSemaphore_dtor((Obj803DF4E0 *)(&arg0->f1C), -1);
+        IzSemaphore_dtor((IzBase *)(&arg0->f1C), -1);
         IzSyncObject_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -365,17 +365,17 @@ s32 IzLockGuard_dtor(StreamRef *arg0, s32 arg1) {
     return (s32)arg0;
 }
 
-s32 fn_803820EC(void) {
+s32 IzSyncObject_Unlock(void) {
     return 0;
 }
 
-void *IzLockable_dtor(Obj803DF4E0 *arg0, s32 arg1) {
-    void *IzMutex_dtor(Obj803DF4E0 *, s32);
-    void *IzSyncObject_dtor(Obj803DF4E0 *, s32);
+void *IzLockable_dtor(IzBase *arg0, s32 arg1) {
+    void *IzMutex_dtor(IzBase *, s32);
+    void *IzSyncObject_dtor(IzBase *, s32);
     M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
-        IzMutex_dtor((Obj803DF4E0 *)(&arg0->f1C), -1);
+        IzMutex_dtor((IzBase *)(&arg0->f1C), -1);
         IzSyncObject_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -421,7 +421,7 @@ void *IzThread_ctor(IzThread *arg0, void *arg1, s32 arg2, s32 arg3) {
 
 void *IzThread_dtor(IzThread *,s32);
 void IzThread_RequestStop(IzThread *);
-void fn_8038239C(V_fn_80382880_arg0 *);
+void IzThread_StartAndJoin(V_fn_80382880_arg0 *);
 s32 IzThread_IsFinished(struct IzThread *);
 
 M2C_UNK OSCancelThread(s32);
@@ -431,7 +431,7 @@ void *IzThread_dtor(IzThread *arg0,s32 arg1){
 extern void * IzThread_vtbl[];
 extern char lbl_804397BC[];
 void IzThread_RequestStop(IzThread *);
-void fn_8038239C(V_fn_80382880_arg0 *);
+void IzThread_StartAndJoin(V_fn_80382880_arg0 *);
 s32 IzThread_IsFinished(struct IzThread *);
 void IzThread_FreeStack(IzThread *);
 M2C_UNK OSCancelThread(s32);
@@ -442,9 +442,9 @@ if(arg0){
 arg0->f10=IzThread_vtbl;
 if((u32)arg0->f68&4){
 IzThread_RequestStop(arg0);
-fn_8038239C((V_fn_80382880_arg0 *)arg0);
+IzThread_StartAndJoin((V_fn_80382880_arg0 *)arg0);
 IzThread_SetFinished(arg0);
-fn_80382704((V_fn_80382880_arg0 *)arg0);
+IzThread_ReleaseLock((V_fn_80382880_arg0 *)arg0);
 ((Obj*)arg0)->slot4(arg0);
 if(arg0->f54){
 if(!IzThread_IsFinished(arg0))OSCancelThread(arg0->f54);
@@ -455,10 +455,10 @@ arg0->f54=0;
 }
 IzThread_FreeStack(arg0);
 }
-IzMutex_dtor((Obj803DF4E0 *)arg0->f6C,-1);
+IzMutex_dtor((IzBase *)arg0->f6C,-1);
 if(arg0){
-IzMutex_dtor((Obj803DF4E0 *)arg0->f1C,-1);
-IzSyncObject_dtor(((Obj803DF4E0 *)arg0),0);
+IzMutex_dtor((IzBase *)arg0->f1C,-1);
+IzSyncObject_dtor(((IzBase *)arg0),0);
 }
 if(arg1>0)GnkDelete(arg0);
 }
@@ -481,20 +481,20 @@ void IzThread_Clear(IzThread *arg0) {
     arg0->fA8 = 0;
 }
 
-void fn_8038239C(V_fn_80382880_arg0 *arg0) {
+void IzThread_StartAndJoin(V_fn_80382880_arg0 *arg0) {
     s32 IzThread_IsStarted(V_fn_80382880_arg0 *);
     void IzThread_Start(V_fn_80382880_arg0 *);
-    void fn_80382550(void *);
+    void IzThread_Join(void *);
 
     if (IzThread_IsStarted(arg0) == 0) {
         IzThread_Start(arg0);
     }
-    fn_80382550(arg0);
+    IzThread_Join(arg0);
 }
 
 M2C_UNK OSCreateThread(s32, void *, s32, void *, s32, s32, s32);
 void IzThread_Create(IzThread *arg0, s32 arg1) {
-extern s32 lbl_80570AA8;
+extern s32 gIzThreadShutdown;
 extern T_lbl_80570AAC *gIzThreadManager;
 StreamRef guard;
 u64 id;
@@ -503,7 +503,7 @@ if(!OSCreateThread(arg0->f54,IzThread_Entry,(s32)arg0,(void*)(arg0->f58+arg0->f6
 arg0->f4|=0x40000000; return;
 }
 arg0->f68|=4;
-if(lbl_80570AA8) {
+if(gIzThreadShutdown) {
 u64 prev;
 T_lbl_80570AAC *p = (T_lbl_80570AAC *)gIzThreadManager;
 prev=p->f58;
@@ -524,15 +524,15 @@ arg0->f68|=8;
 ((StreamJob*)arg0)->start(arg0);
 }
 
-void fn_80382550(void *arg0);
+void IzThread_Join(void *arg0);
 
-void fn_80382550(void *arg0) {
+void IzThread_Join(void *arg0) {
 
 }
 
-void fn_80382554(s32 arg0) {
-    extern s32 lbl_80570AA8;
-    lbl_80570AA8 = arg0;
+void IzThreadManager_SetShutdown(s32 arg0) {
+    extern s32 gIzThreadShutdown;
+    gIzThreadShutdown = arg0;
 }
 
 void IzThread_RequestStop(IzThread *arg0) {
@@ -545,12 +545,12 @@ typedef struct V_fn_8038256C_arg1 {
 } V_fn_8038256C_arg1;
 void IzThread_Register(s32 arg0, V_fn_8038256C_arg1 *arg1) {
     M2C_UNK IzLockGuard_dtor(struct StreamRef *, s32);
-    extern s32 lbl_80570AA8;
+    extern s32 gIzThreadShutdown;
     extern T_lbl_80570AAC *gIzThreadManager;
     struct StreamRef sp8;
     T_lbl_80570AAC *temp_r31;
 
-    if (lbl_80570AA8 != 0) {
+    if (gIzThreadShutdown != 0) {
         T_lbl_80570AAC *temp_r3 = gIzThreadManager;
 
         if (arg1 != NULL) {
@@ -569,14 +569,14 @@ void IzThread_Register(s32 arg0, V_fn_8038256C_arg1 *arg1) {
 }
 
 void IzThread_Unregister(s32 arg0, T_fn_803825F4_arg1 *arg1) {
-    extern s32 lbl_80570AA8;
+    extern s32 gIzThreadShutdown;
     extern T_lbl_80570AAC *gIzThreadManager;
     struct StreamRef sp8;
     T_lbl_80570AAC *temp_r31;
     T_fn_803825F4_arg1 *node;
     T_fn_803825F4_arg1 *prev;
 
-    if (lbl_80570AA8 != 0) {
+    if (gIzThreadShutdown != 0) {
         T_lbl_80570AAC *base = (T_lbl_80570AAC *)gIzThreadManager;
 
         prev = 0;
@@ -624,7 +624,7 @@ void IzThread_Unregister(s32 arg0, T_fn_803825F4_arg1 *arg1) {
     }
 }
 
-void fn_80382704(V_fn_80382880_arg0 *arg0) {
+void IzThread_ReleaseLock(V_fn_80382880_arg0 *arg0) {
     extern T_lbl_80570AAC *gIzThreadManager;
 
     if (((Stream *)gIzThreadManager->f8C)->open(-1) != 0) {
@@ -650,7 +650,7 @@ s32 IzThread_IsStarted(V_fn_80382880_arg0 *arg0) {
     return arg0->f68 & 0x10;
 }
 
-void IzThread_Suspend(Obj803DF4A0 *arg0) {
+void IzThread_Suspend(GnkBatchManager *arg0) {
     M2C_UNK OSSuspendThread(s32);
     OSSuspendThread(arg0->f54);
 }
@@ -663,7 +663,7 @@ void IzThread_Resume(IzThread *arg0) {
     }
 }
 
-void fn_80382800(IzThread *arg0, s32 arg1) {
+void IzThread_WaitLock(IzThread *arg0, s32 arg1) {
     M2C_UNK IzLockGuard_dtor(struct StreamRef *, s32);
     struct StreamRef sp8;
 
@@ -671,14 +671,14 @@ void fn_80382800(IzThread *arg0, s32 arg1) {
     IzLockGuard_dtor(&sp8, -1);
 }
 
-void fn_8038283C(IzThread *arg0) {
+void IzThread_Exit(IzThread *arg0) {
     void IzThread_RequestStop(IzThread *);
-    void fn_80382550(void *);
+    void IzThread_Join(void *);
 
     IzThread_RequestStop(arg0);
     IzThread_SetFinished(arg0);
-    fn_80382550(arg0);
-    fn_80382704((V_fn_80382880_arg0 *)arg0);
+    IzThread_Join(arg0);
+    IzThread_ReleaseLock((V_fn_80382880_arg0 *)arg0);
 }
 
 void IzThread_Start(V_fn_80382880_arg0 *arg0);
@@ -712,21 +712,21 @@ void IzThread_FreeStack(IzThread *arg0) {
 s32 IzThread_Entry(Obj *arg0) {
     arg0->slot5();
     IzThread_SetFinished(((IzThread *)arg0));
-    fn_80382704((V_fn_80382880_arg0 *)(((IzThread *)arg0)));
+    IzThread_ReleaseLock((V_fn_80382880_arg0 *)(((IzThread *)arg0)));
     return 0;
 }
 #pragma dont_inline off
 
-void fn_80382968(void) {
+void IzThread_Run(void) {
 
 }
 
-void fn_8038296C(void) {
+void IzThreadManager_Init(void) {
     extern T_lbl_80570AAC *gIzThreadManager;
-    extern s32 lbl_80570AA8;
+    extern s32 gIzThreadShutdown;
 
     gIzThreadManager = 0;
-    lbl_80570AA8 = 0;
+    gIzThreadShutdown = 0;
 }
 
 #pragma push
@@ -768,22 +768,22 @@ s32 IzThreadManager_Create(const PadCopyPair *arg0) {
             return 0;
         }
     }
-    fn_80382554(0);
+    IzThreadManager_SetShutdown(0);
     return 1;
 }
 #pragma pop
 
-void *IzThreadManager_dtor(Obj803DF4E0 *arg0, s32 arg1) {
-    void *IzMutex_dtor(Obj803DF4E0 *, s32);
-    void *IzSyncObject_dtor(Obj803DF4E0 *, s32);
+void *IzThreadManager_dtor(IzBase *arg0, s32 arg1) {
+    void *IzMutex_dtor(IzBase *, s32);
+    void *IzSyncObject_dtor(IzBase *, s32);
     void *IzHeap_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
-        IzMutex_dtor((Obj803DF4E0 *)((u8 *)arg0 + 0x8C), -1);
+        IzMutex_dtor((IzBase *)((u8 *)arg0 + 0x8C), -1);
         IzHeap_dtor(&arg0->f60, -1);
         if (arg0 != NULL) {
-            IzMutex_dtor((Obj803DF4E0 *)(&arg0->f1C), -1);
+            IzMutex_dtor((IzBase *)(&arg0->f1C), -1);
             IzSyncObject_dtor(arg0, 0);
         }
         if (arg1 > 0) {
@@ -801,7 +801,7 @@ s32 IzThreadManager_Destroy(void) {
 
     if (gIzThreadManager != NULL) {
         ((StreamOwner *)gIzThreadManager)->open(-1);
-        fn_80382554(1);
+        IzThreadManager_SetShutdown(1);
         for (n = (V_fn_80382880_arg0 *)gIzThreadManager->f84; n != NULL; n = n->fB0) {
             IzThread_RequestStop((IzThread *)n);
         }
@@ -812,7 +812,7 @@ s32 IzThreadManager_Destroy(void) {
         }
         m = gIzThreadManager;
         for (n = (V_fn_80382880_arg0 *)(m->f84); n != NULL; n = (V_fn_80382880_arg0 *)(m->f84)) {
-            fn_80382800((IzThread *)n, -1);
+            IzThread_WaitLock((IzThread *)n, -1);
             m = gIzThreadManager;
         }
         ((StreamOwner *)m)->close();
@@ -978,7 +978,7 @@ extern const char lbl_803DAF74[15] = "Bad LOD level.";
 extern const char lbl_803DAF84[20] = "Bad Attach setting.";
 extern const char lbl_803DAF98[31] = "Kurofune Buffer is not enough.";
 
-extern void fn_8000DFBC();
+extern void IzThread_Slot20();
 
 void *IzLockGuard_vtbl[3] = {
     0, 0, &IzLockGuard_dtor
@@ -992,12 +992,12 @@ void *IzMutex_vtbl[5] = {
     &IzMutex_Unlock
 };
 void *IzSemaphore_vtbl[5] = {
-    0, 0, &IzSemaphore_dtor, &fn_80381D14,
-    &fn_80381DFC
+    0, 0, &IzSemaphore_dtor, &IzSyncObject_Lock,
+    &IzSemaphore_Unlock
 };
 void *IzSyncObject_vtbl[6] = {
-    0, 0, &IzSyncObject_dtor, &fn_80381D14,
-    &fn_803820EC, 0
+    0, 0, &IzSyncObject_dtor, &IzSyncObject_Lock,
+    &IzSyncObject_Unlock, 0
 };
 void *IzThreadManager_vtbl[5] = {
     0, 0, &IzThreadManager_dtor, &IzLockable_Lock,
@@ -1005,8 +1005,8 @@ void *IzThreadManager_vtbl[5] = {
 };
 void *IzThread_vtbl[9] = {
     0, 0, &IzThread_dtor, &IzLockable_Lock,
-    &IzLockable_Unlock, &IzThread_Register, &IzThread_Unregister, &fn_80382968,
-    &fn_8000DFBC
+    &IzLockable_Unlock, &IzThread_Register, &IzThread_Unregister, &IzThread_Run,
+    &IzThread_Slot20
 };
 char lbl_804397B0[11] = "malloc=%p\n";
 char lbl_804397BC[9] = "free=%p\n";
@@ -1069,7 +1069,7 @@ void *HyErrorTable[220] = {
 };
 
 #pragma force_active on
-s32 lbl_80570AA8 = 0;  /* 0x80570AA8 */
+s32 gIzThreadShutdown = 0;  /* 0x80570AA8 */
 T_lbl_80570AAC *gIzThreadManager = 0;  /* 0x80570AAC */
 s32 lbl_80570AB0 = 0;  /* 0x80570AB0 */
 s32 lbl_80570AB4 = 0;  /* 0x80570AB4 */

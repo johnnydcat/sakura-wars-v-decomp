@@ -132,12 +132,12 @@ struct Slot3Obj : ObjBase {
 
 #pragma cplusplus reset
 
-Obj804389A0 *fn_8035DB80(Obj804389A0 *arg0) {
+HyCollCache *HyCollCache_ctor(HyCollCache *arg0) {
     M2C_UNK HyBase_ctor(void *, s32);
-    extern void *lbl_804389A0[8];
+    extern void *HyCollCache_vtbl[8];
 
     HyBase_ctor(arg0, 0);
-    arg0->f10 = ((M2C_UNK *)lbl_804389A0);
+    arg0->f10 = ((M2C_UNK *)HyCollCache_vtbl);
     arg0->f0 = 0x47585648;
     arg0->f1C = 1;
     arg0->f40 = 0;
@@ -148,7 +148,7 @@ Obj804389A0 *fn_8035DB80(Obj804389A0 *arg0) {
     return arg0;
 }
 
-void *fn_8035DBF4(void *arg0, s32 arg1) {
+void *HyCollCache_dtor(void *arg0, s32 arg1) {
     M2C_UNK HyBase_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
@@ -161,21 +161,21 @@ void *fn_8035DBF4(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8035DC4C(void) {
+void HyCollCache_Slot0C(void) {
 
 }
 
-void fn_8035DC50(Obj804389A0 *arg0, s32 arg1, s32 arg2) {
+void HyCollCache_Slot10(HyCollCache *arg0, s32 arg1, s32 arg2) {
     if (arg0->f3C != 0) {
         arg0->f3C = arg2 + 0x10;
     }
 }
 
-s32 fn_8035DC68(Obj804389A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
- s32 fn_80383ED4(s32);
+s32 HyCollCache_Build(HyCollCache *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+ s32 IzCollCache_CalcSize(s32);
  s32 HyBase_AllocContainer(void*);
- s32 fn_80383E68(void*,s32,s32,s32);
- void fn_80383F1C(void*,s32);
+ s32 IzCollCache_Build(void*,s32,s32,s32);
+ void IzCollCache_InitHeader(void*,s32);
  M2C_UNK IzRender_SetModelMtx(void*);
  s32 size;
  u32 v;
@@ -184,7 +184,7 @@ s32 fn_8035DC68(Obj804389A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
  s32 result;
  u32 flags;
  if(((void *)arg0->f3C)!=NULL) return 0;
- size=fn_80383ED4(arg5);
+ size=IzCollCache_CalcSize(arg5);
  if(((s32 (*)(void*,s32))HyBase_AllocContainer)(arg0,size)==0) {
  arg0->f4|=0x40000000; return 0;
  }
@@ -195,9 +195,9 @@ s32 fn_8035DC68(Obj804389A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
  v=data->f8;
  p=(u8*)data+(((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)));
  arg0->f3C= (s32)(p);
- fn_80383F1C(p,size);
+ IzCollCache_InitHeader(p,size);
  IzRender_SetModelMtx((void*)arg2);
- result=fn_80383E68(((void *)arg0->f3C),arg1+0x40,arg3,arg4);
+ result=IzCollCache_Build(((void *)arg0->f3C),arg1+0x40,arg3,arg4);
  arg0->f48=((Obj80438A40_f3C *)(arg0->f3C))->f8;
  flags=arg0->f4|0x20000000;
  arg0->f4=flags;
@@ -205,12 +205,12 @@ s32 fn_8035DC68(Obj804389A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
  return 1;
 }
 
-void *fn_8035DD74(Obj80438980 *arg0) {
+void *HyCollider_ctor(HyCollider *arg0) {
     M2C_UNK HyBase_ctor(void *, s32);
-    extern void *lbl_80438980[8];
+    extern void *HyCollider_vtbl[8];
 
     HyBase_ctor(arg0, 0);
-    arg0->f10 = ((M2C_UNK *)lbl_80438980);
+    arg0->f10 = ((M2C_UNK *)HyCollider_vtbl);
     arg0->f3C = 0;
     return arg0;
 }
@@ -219,13 +219,13 @@ void *fn_8035DD74(Obj80438980 *arg0) {
 #pragma cplusplus on
 extern "C" M2C_UNK HyBase_dtor(void *, s32);
 extern "C" M2C_UNK GnkDelete(void *);
-extern "C" void *fn_8035DDBC(Obj80438980 *arg0, s32 arg1) {
-    extern void *lbl_80438980[8];
+extern "C" void *HyCollider_dtor(HyCollider *arg0, s32 arg1) {
+    extern void *HyCollider_vtbl[8];
     Slot3Obj *child;
 
     if (arg0 != NULL) {
         child = ((Slot3Obj *)arg0->f3C);
-        arg0->f10 = ((M2C_UNK *)lbl_80438980);
+        arg0->f10 = ((M2C_UNK *)HyCollider_vtbl);
         if (child != NULL) {
             child->slot3();
         }
@@ -241,7 +241,7 @@ extern "C" void *fn_8035DDBC(Obj80438980 *arg0, s32 arg1) {
 #pragma push
 #pragma cplusplus on
 extern "C" void HyBase_Release(s32);
-extern "C" void fn_8035DE44(Obj80438980 *arg0) {
+extern "C" void HyCollider_Release(HyCollider *arg0) {
     Slot3Obj *child;
 
     child = ((Slot3Obj *)arg0->f3C);
@@ -258,9 +258,9 @@ extern "C" void fn_8035DE44(Obj80438980 *arg0) {
 #pragma cplusplus on
 extern "C" s32 GnkNew(s32);
 
-extern "C" s32 fn_8035DE9C(Obj804389A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+extern "C" s32 HyCollider_BuildCache(HyCollCache *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Slot3Obj *temp_r9;
-    Obj804389A0 *var_r3;
+    HyCollCache *var_r3;
     s32 ret;
 
     temp_r9 = ((Slot3Obj *)arg0->f3C);
@@ -268,15 +268,15 @@ extern "C" s32 fn_8035DE9C(Obj804389A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 
     if (temp_r9 != NULL) {
         temp_r9->slot3();
     }
-    var_r3 = (Obj804389A0 *) GnkNew(0x50);
+    var_r3 = (HyCollCache *) GnkNew(0x50);
     if (var_r3 != NULL) {
-        var_r3 = fn_8035DB80(var_r3);
+        var_r3 = HyCollCache_ctor(var_r3);
     }
     arg0->f3C = (s32)(var_r3);
     if (var_r3 == NULL) {
         return 0;
     }
-    ret = fn_8035DC68(var_r3, arg1, arg2, arg3, arg4, arg5);
+    ret = HyCollCache_Build(var_r3, arg1, arg2, arg3, arg4, arg5);
     if (((Obj80438A40_f3C *)(arg0->f3C))->f4 & 0x40000000) {
         arg0->f4 |= 0x40000000;
     }
@@ -293,11 +293,11 @@ s32 HyBase_GetType(T_fn_8035DF74_arg0 *arg0) {
     return arg0->f20->fC & 0xF;
 }
 
-void fn_8035DF84(void) {
+void HyCollider_Slot10(void) {
 
 }
 
-void fn_8035DF88(void) {
+void HyCollider_Slot0C(void) {
 
 }
 
@@ -343,10 +343,10 @@ static const s32 lbl_803D8768[4] = {0, 1, 2, 3};
 static const f32 lbl_803D8778[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 
 void fn_8035E080(S8035E080 *arg0) {
-    void fn_803926FC(s32, s32);
+    void HySetDefaultBlendMode(s32, s32);
     s32 idx = (s8) arg0->f4C;
     s32 i = idx - 1;
-    fn_803926FC(lbl_803D8738[i], idx);
+    HySetDefaultBlendMode(lbl_803D8738[i], idx);
 }
 
 void fn_8035E0A0(S8035E0A0 *arg0) {
@@ -376,14 +376,14 @@ void fn_8035E0C8(const S8035E0C8 *arg0) {
 
 #pragma dont_inline on
 void fn_8035E150(S8035E0C8 *arg0) {
-    void fn_80392710(s32);
-    void fn_80392750(s32, s32);
-    void fn_803927B0(s32);
+    void HySetDefaultTexFilter(s32);
+    void HySetDefaultTexWrap(s32, s32);
+    void HySetDefaultTexWrap64(s32);
     u8 bits;
     u32 mode;
     u32 mask;
 
-    fn_80392710(lbl_803D8758[arg0->f4D & 7]);
+    HySetDefaultTexFilter(lbl_803D8758[arg0->f4D & 7]);
     bits = arg0->f4D;
     mode = (bits >> 3) & 7;
     mask = (bits >> 3) & 4;
@@ -391,9 +391,9 @@ void fn_8035E150(S8035E0C8 *arg0) {
         if (mode >= 4) {
             mode = 3;
         }
-        fn_80392750(lbl_803D8768[mode], mode);
+        HySetDefaultTexWrap(lbl_803D8768[mode], mode);
     } else {
-        fn_803927B0(0);
+        HySetDefaultTexWrap64(0);
     }
     fn_8035E0C8(arg0);
 }
@@ -481,19 +481,19 @@ void fn_8035E42C(const T_fn_8035E42C_arg0 *arg0) {
 }
 
 s32 HySetNodeCallback(void) {
-    M2C_UNK fn_80388B9C();
-    fn_80388B9C();
+    M2C_UNK IzModel_SetNodeCallback();
+    IzModel_SetNodeCallback();
     return 1;
 }
 
 
 
 #pragma force_active on
-void *lbl_80438980[8] = {
-    0, 0, &fn_8035DDBC, &fn_8035DF88,
-    &fn_8035DF84, &fn_8035DE44, &HyBase_GetType, &HyBase_GetSubType
+void *HyCollider_vtbl[8] = {
+    0, 0, &HyCollider_dtor, &HyCollider_Slot0C,
+    &HyCollider_Slot10, &HyCollider_Release, &HyBase_GetType, &HyBase_GetSubType
 };  /* 0x80438980 size 0x20 */
-void *lbl_804389A0[8] = {
-    0, 0, &fn_8035DBF4, &fn_8035DC4C,
-    &fn_8035DC50, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+void *HyCollCache_vtbl[8] = {
+    0, 0, &HyCollCache_dtor, &HyCollCache_Slot0C,
+    &HyCollCache_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };  /* 0x804389A0 size 0x20 */

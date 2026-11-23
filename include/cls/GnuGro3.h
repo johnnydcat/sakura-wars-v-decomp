@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ803EC328_H
 #define CLS_OBJ803EC328_H
-#include "cls/Obj803DF4E0.h"
-/* GnuGro3: vtable GnuGro3_vtbl (auto/text_800AF588.cpp); ctor/dtor GnuGro3_ctor, GnuGro3_dtor; alloc size 0x7C/0xB9C; base Obj803DF4E0
+#include "cls/IzBase.h"
+/* GnuGro3: vtable GnuGro3_vtbl (auto/text_800AF588.cpp); ctor/dtor GnuGro3_ctor, GnuGro3_dtor; alloc size 0x7C/0xB9C; base IzBase
    (the base members are spelled out: f5C/f64/f68 typed as this class uses them) */
 #define GnuGro3_MEMBERS \
     s32 f0; \

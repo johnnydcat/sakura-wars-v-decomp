@@ -1,7 +1,7 @@
 /* Functions from 0x8009A154 to 0x8009A680, a part of text_80098F00.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 typedef struct StrPool_803B8A28 { char s0[39]; char s27[33]; } StrPool_803B8A28;
-#include "cls/Obj803DFE00.h"
+#include "cls/GnkTask.h"
 #include "cls/Obj803B34A0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* ScrBinaryList: first parameter of ScrBinaryList_Load */
@@ -21,18 +21,18 @@ typedef struct ScrBinaryList {
     union { void *f34; s32 f34_1; };
     u32 f38;
 } ScrBinaryList;
-/* S8009A3D0: first parameter of fn_8009A3D0; merged: S8009A400, S8009A570 */
+/* S8009A3D0: first parameter of ScrBinaryList_FindData; merged: S8009A400, S8009A570 */
 #define S8009A3D0_MEMBERS \
     u8 p0[0x34]; \
     struct T_fn_8009A3D0_p *f34;
 typedef struct S8009A3D0 { S8009A3D0_MEMBERS } S8009A3D0;
-/* S8009A554: first parameter of fn_8009A554 */
+/* S8009A554: first parameter of ScrBinaryList_GetFirstId */
 #define S8009A554_MEMBERS \
     u8 p0[0x34]; \
     s32 *f34;
 typedef struct S8009A554 { S8009A554_MEMBERS } S8009A554;
-/* ScrBinaryList: vtable ScrBinaryList_vtbl (auto/text_80098F00.c); ctor/dtor ScrBinaryList_ctor, ScrBinaryList_dtor; alloc size 0x3C; base Obj803DFE00 */
-/* MrsDebugFlagEditor: vtable MrsDebugFlagEditor_vtbl (auto/text_80098F00.c); ctor/dtor MrsDebugFlagEditor_ctor, MrsDebugFlagEditor_dtor; alloc size 0x248; base Obj803DFE00 */
+/* ScrBinaryList: vtable ScrBinaryList_vtbl (auto/text_80098F00.c); ctor/dtor ScrBinaryList_ctor, ScrBinaryList_dtor; alloc size 0x3C; base GnkTask */
+/* MrsDebugFlagEditor: vtable MrsDebugFlagEditor_vtbl (auto/text_80098F00.c); ctor/dtor MrsDebugFlagEditor_ctor, MrsDebugFlagEditor_dtor; alloc size 0x248; base GnkTask */
 #define MrsDebugFlagEditor_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -163,33 +163,33 @@ static inline void StrRef_release(void **self) {
     }
 }
 
-void fn_80098F00(MrsDebugFlagEditor *arg0);
+void ScrCodeReader_ctor(MrsDebugFlagEditor *arg0);
 
-void fn_80098F10(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2);
+void ScrCodeReader_Setup(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2);
 
-u32 fn_80098F58(MrsDebugFlagEditor *arg0);
+u32 ScrCodeReader_ReadU32(MrsDebugFlagEditor *arg0);
 
-u16 fn_80098F94(MrsDebugFlagEditor *arg0);
+u16 ScrCodeReader_ReadU16(MrsDebugFlagEditor *arg0);
 
-void fn_80098FC8(MrsDebugFlagEditor *arg0);
+void ScrFuncRef_ctor(MrsDebugFlagEditor *arg0);
 
-void fn_80098FDC(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2);
+void ScrFuncRef_Set(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2);
 
-s32 fn_80098FE8(const void *arg0, s32 arg1);
+s32 ScrFuncRef_GetLabel(const void *arg0, s32 arg1);
 
-void fn_80099060(s32 *arg0);
+void ScrBinRef_ctor(s32 *arg0);
 
-void fn_8009906C(s32 *arg0, s32 arg1);
+void ScrBinRef_Set(s32 *arg0, s32 arg1);
 
-s32 fn_80099074(s32 *arg0, s32 arg1);
+s32 ScrBinRef_GetString(s32 *arg0, s32 arg1);
 
-s32 fn_800990F8(s32 *arg0, s32 arg1);
+s32 ScrBinRef_FindFunction(s32 *arg0, s32 arg1);
 
-void fn_800991B0(MrsDebugFlagEditor *arg0);
+void ScrMesMark_ctor(MrsDebugFlagEditor *arg0);
 
-void * fn_800991C0(void *arg0, s32 arg1);
+void * ScrMesMark_dtor(void *arg0, s32 arg1);
 
-void fn_80099200(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2);
+void ScrMesMark_Init(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2);
 
 s32 ScrMesMark_Add(void **arg0,s32 arg1);
 
@@ -197,40 +197,40 @@ void ScrMesMark_Get(void **arg0,s32 arg1,s32 arg2,s32 arg3);
 
 s32 ScrMesMark_Get2(void **arg0,s32 arg1,s32 arg2);
 
-s32 fn_80099864(s32 *arg0);
+s32 ScrMesMark_GetSaveSize(s32 *arg0);
 
-s32 fn_800998A0(s32 *arg0, u32 *arg1, s32 arg2);
+s32 ScrMesMark_Save(s32 *arg0, u32 *arg1, s32 arg2);
 s32 ScrMesMark_Load(MrsDebugFlagEditor *arg0, T_fn_80099970_arg1 *arg1);
 
-s32 fn_80099A24(s32 arg0, s32 *arg1, s32 *arg2);
+s32 ScrMesMark_GetBitPos(s32 arg0, s32 *arg1, s32 *arg2);
 
-void * fn_80099A44(s32 arg0);
+void * ScrMesMark_GetBinaryInfo(s32 arg0);
 
-void fn_80099AA4(void **arg0, s32 arg1);
+void ScrMesMark_GetBinaryName(void **arg0, s32 arg1);
 
-u32 fn_80099B90(s32 arg0);
+u32 ScrMesMark_GetBinarySignature(s32 arg0);
 
-s32 fn_80099BC4(s32 arg0, s32 arg1);
+s32 ScrMesMark_ClearEntry(s32 arg0, s32 arg1);
 
 void * ScrMesMark_Check(void **arg0,s32 arg1);
 
-s32 fn_80099D4C(void **arg0);
+s32 ScrMesMark_GetEnd(void **arg0);
 
-void fn_80099D68(MrsDebugFlagEditor *arg0);
+void ScrBitArray_ctor(MrsDebugFlagEditor *arg0);
 
-s32 * fn_80099D7C(s32 *arg0, s32 arg1);
+s32 * ScrBitArray_dtor(s32 *arg0, s32 arg1);
 
-void fn_80099DE4(s32 *arg0, s32 arg1);
+void ScrBitArray_Alloc(s32 *arg0, s32 arg1);
 
-void fn_80099E74(u8 **arg0, s32 arg1, s32 arg2);
+void ScrBitArray_Set(u8 **arg0, s32 arg1, s32 arg2);
 
-s32 fn_80099EF4(T_fn_80099EF4_arg0 *arg0, s32 arg1);
+s32 ScrBitArray_Get(T_fn_80099EF4_arg0 *arg0, s32 arg1);
 
-void fn_80099F50(s32 *arg0);
+void ScrBitArray_Clear(s32 *arg0);
 
-s32 fn_80099F74(void *arg0);
+s32 ScrBitArray_GetSaveSize(void *arg0);
 
-s32 fn_80099F84(s32 *arg0, u32 *arg1, s32 arg2);
+s32 ScrBitArray_Save(s32 *arg0, u32 *arg1, s32 arg2);
 
 s32 ScrMesMark_LoadWork(s32 *arg0, s32 *arg1);
 
@@ -305,7 +305,7 @@ M2C_UNK ScrBinaryList_Load(ScrBinaryList *arg0, s32 arg1, s32 arg2, u8 *arg3);
 M2C_UNK ScrBinaryList_Load(ScrBinaryList *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     M2C_UNK GnkErrorf(const char *, ...);
     void *GnkNew(s32);
-    u32 fn_8009A634(ScrBinaryList *);
+    u32 ScrBinaryList_NewId(ScrBinaryList *);
     M2C_UNK IzString_ToLower(void *);
     s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     extern const StrPool_803B8A28 lbl_803B8A28;
@@ -316,7 +316,7 @@ M2C_UNK ScrBinaryList_Load(ScrBinaryList *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     s32 len;
 
     if (arg2 == 0) {
-        arg2 = (s32) fn_8009A634(arg0);
+        arg2 = (s32) ScrBinaryList_NewId(arg0);
     } else if ((u32) (arg2 - 1) > 0x7FFFFFFEU) {
         GnkErrorf((const char *) lbl_803B8A28.s0, arg2);
         return 0;
@@ -353,9 +353,9 @@ M2C_UNK ScrBinaryList_Load(ScrBinaryList *arg0, s32 arg1, s32 arg2, u8 *arg3) {
 }
 
 #pragma cplusplus off
-void * fn_8009A3D0(S8009A3D0 *arg0, u32 arg1);
+void * ScrBinaryList_FindData(S8009A3D0 *arg0, u32 arg1);
 #pragma cplusplus reset
-void *fn_8009A3D0(S8009A3D0 *arg0, u32 arg1) {
+void *ScrBinaryList_FindData(S8009A3D0 *arg0, u32 arg1) {
     T_fn_8009A3D0_p *p;
 
     p = arg0->f34;
@@ -370,9 +370,9 @@ void *fn_8009A3D0(S8009A3D0 *arg0, u32 arg1) {
 
 #pragma opt_propagation off
 #pragma cplusplus off
-void ** fn_8009A400(S8009A3D0 *arg0, u32 arg1);
+void ** ScrBinaryList_GetName(S8009A3D0 *arg0, u32 arg1);
 #pragma cplusplus reset
-void **fn_8009A400(S8009A3D0 *arg0, u32 arg1) {
+void **ScrBinaryList_GetName(S8009A3D0 *arg0, u32 arg1) {
     T_fn_8009A3D0_p *p;
     void *tmp;
     void **result;
@@ -434,9 +434,9 @@ void ScrBinaryList_Release(ScrBinaryList *arg0, u32 arg1) {
 }
 
 #pragma cplusplus off
-s32 fn_8009A554(S8009A554 *arg0);
+s32 ScrBinaryList_GetFirstId(S8009A554 *arg0);
 #pragma cplusplus reset
-s32 fn_8009A554(S8009A554 *arg0) {
+s32 ScrBinaryList_GetFirstId(S8009A554 *arg0) {
     s32 *temp_r3;
 
     temp_r3 = arg0->f34;
@@ -447,9 +447,9 @@ s32 fn_8009A554(S8009A554 *arg0) {
 }
 
 #pragma cplusplus off
-u32 fn_8009A570(S8009A3D0 *arg0, u32 arg1);
+u32 ScrBinaryList_GetNextId(S8009A3D0 *arg0, u32 arg1);
 #pragma cplusplus reset
-u32 fn_8009A570(S8009A3D0 *arg0, u32 arg1) {
+u32 ScrBinaryList_GetNextId(S8009A3D0 *arg0, u32 arg1) {
     T_fn_8009A3D0_p *p;
     u32 result;
     u32 *next;
@@ -468,18 +468,18 @@ u32 fn_8009A570(S8009A3D0 *arg0, u32 arg1) {
 }
 
 #pragma cplusplus off
-s32 fn_8009A5AC(void);
+s32 ScrBinaryList_GetSignature(void);
 #pragma cplusplus reset
 typedef struct V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000 {
     u8 p0[0x4];
     s32 f4;
 } V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000;
-s32 fn_8009A5AC(void) {
-    void *fn_8009A3D0();
+s32 ScrBinaryList_GetSignature(void) {
+    void *ScrBinaryList_FindData();
     T_fn_8009A3D0_p_f4 *temp_r3;
     u32 x;
 
-    temp_r3 = fn_8009A3D0();
+    temp_r3 = ScrBinaryList_FindData();
     if (temp_r3 == NULL) {
         return 0;
     }
@@ -491,16 +491,16 @@ s32 fn_8009A5AC(void) {
 }
 
 #pragma cplusplus off
-s32 fn_8009A5FC(s32 arg0, s32 arg1, s32 arg2);
+s32 ScrBinaryList_CheckSignature(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
-s32 fn_8009A5FC(s32 arg0, s32 arg1, s32 arg2) {
-    return fn_8009A5AC() == arg2;
+s32 ScrBinaryList_CheckSignature(s32 arg0, s32 arg1, s32 arg2) {
+    return ScrBinaryList_GetSignature() == arg2;
 }
 
 #pragma cplusplus off
-u32 fn_8009A634(ScrBinaryList *arg0);
+u32 ScrBinaryList_NewId(ScrBinaryList *arg0);
 #pragma cplusplus reset
-u32 fn_8009A634(ScrBinaryList *arg0) {
+u32 ScrBinaryList_NewId(ScrBinaryList *arg0) {
     S8009A2A0_f34 *node;
     u32 id;
 
@@ -522,7 +522,7 @@ void MrsDebugFlagEditor_Phase2Pre(MrsDebugFlagEditor *arg0);
 
 void MrsDebugFlagEditor_Phase3Pre(MrsDebugFlagEditor *arg0);
 
-M2C_UNK fn_8009AAB0(MrsDebugFlagEditor *arg0);
+M2C_UNK MrsDebugFlagEditor_UpdateProcess(MrsDebugFlagEditor *arg0);
 
 void fn_8009AB04(void *arg0);
 
@@ -536,23 +536,23 @@ void fn_8009ABB8(void *arg0);
 
 s32 fn_8009ABBC(void *arg0);
 
-void fn_8009ABC4(MrsDebugFlagEditor *arg0);
+void MrsDebugFlagEditor_InitLayout(MrsDebugFlagEditor *arg0);
 
 void fn_8009AC10(void);
 
-void fn_8009AC14(MrsDebugFlagEditor *arg0);
+void MrsDebugFlagEditor_BeginPrint(MrsDebugFlagEditor *arg0);
 
-void fn_8009AC60(void *arg0);
+void MrsDebugFlagEditor_EndPrint(void *arg0);
 
-M2C_UNK fn_8009AC64(MrsDebugFlagEditor *arg0);
+M2C_UNK MrsDebugFlagEditor_DrawBackground(MrsDebugFlagEditor *arg0);
 
 void MrsDebugFlagEditor_Create(s32 arg0);
 
-s32 fn_8009AE4C(void);
+s32 MrsDebugFlagEditor_Get(void);
 
 M2C_UNK ScrValue_Assign(s32 arg0, Variant *arg1);
 
-void fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2);
+void ScrValue_SetBinaryString(Variant *arg0, s32 arg1, s32 arg2);
 
 M2C_UNK GnkDeleteArray(s32);
 
@@ -586,4 +586,4 @@ void *ScrBinaryList_vtbl[14] = {
 };
 extern void *MrsDebugFlagEditor_vtbl[14];
 
-extern s32 lbl_8056FE30;
+extern s32 gMrsDebugFlagEditor;

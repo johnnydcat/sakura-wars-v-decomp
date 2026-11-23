@@ -1,7 +1,7 @@
 /* Functions from 0x80082954 to 0x80082D1C, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
+#include "cpp/GnkTask.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
@@ -29,21 +29,21 @@ struct MrsBody_fBC { MrsBody_fBC_MEMBERS };
 
 void *MrsBody_ctor(MrsBody *arg0, M2C_UNK arg1) {
     M2C_UNK MrsLayer_ctor(void *, M2C_UNK, s32);
-    void fn_800829C0(MrsBody *);
+    void MrsBody_Clear(MrsBody *);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
     extern u32 MrsBody_vtbl[0x10];
     extern const u32 MrsBody_CommandTable[0x14];
 
     MrsLayer_ctor(arg0, arg1, 0x10C);
     arg0->f10 = MrsBody_vtbl;
-    fn_800829C0(arg0);
+    MrsBody_Clear(arg0);
     arg0->fA0 = 1;
     arg0->f0 = 0x5944424D;
     MrsUnit_AddCommandTable(arg0, (void *)MrsBody_CommandTable);
     return arg0;
 }
 
-void fn_800829C0(MrsBody *arg0) {
+void MrsBody_Clear(MrsBody *arg0) {
     arg0->fB4 = 0;
     arg0->fB8 = 0;
     arg0->fBC = 0;
@@ -52,12 +52,12 @@ void fn_800829C0(MrsBody *arg0) {
 void *MrsBody_dtor(MrsBody *arg0, s32 arg1) {
     M2C_UNK MrsLayer_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void fn_80082A40(MrsBody *);
+    void MrsBody_Release(MrsBody *);
     extern u32 MrsBody_vtbl[0x10];
 
     if (arg0 != NULL) {
         arg0->f10 = MrsBody_vtbl;
-        fn_80082A40(arg0);
+        MrsBody_Release(arg0);
         MrsLayer_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -67,7 +67,7 @@ void *MrsBody_dtor(MrsBody *arg0, s32 arg1) {
 }
 
 #pragma push
-void fn_80082A40(MrsBody *arg0) {
+void MrsBody_Release(MrsBody *arg0) {
 Obj803DFE00V *child=((Obj803DFE00V *)arg0->fB8);
 if(child) { delete child; arg0->fB8=(s32)NULL; }
 }
@@ -115,19 +115,19 @@ void MrsBody_start(void *arg0) {
 }
 
 void MrsBody_stop(MrsBody *arg0) {
-    void fn_80082A40(MrsBody *);
-    void fn_800829C0(MrsBody *);
+    void MrsBody_Release(MrsBody *);
+    void MrsBody_Clear(MrsBody *);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_80082A40(arg0);
-    fn_800829C0(arg0);
+    MrsBody_Release(arg0);
+    MrsBody_Clear(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
 
 void MrsBody_load(MrsBody *arg0) {
-    void fn_80082A40(MrsBody *);
+    void MrsBody_Release(MrsBody *);
     s32 GnkNew(M2C_UNK, void *);
     M2C_UNK DivCg_ctor(M2C_UNK, M2C_UNK, s32);
     M2C_UNK GnuParts_SetParent(M2C_UNK, s32);
@@ -138,7 +138,7 @@ void MrsBody_load(MrsBody *arg0) {
     MrsBody_fBC *self;
 
     if (arg0->f58 == 0) {
-        fn_80082A40(arg0);
+        MrsBody_Release(arg0);
         temp_r4 = ((void *)arg0->f38);
         arg0->fBC = (s32)temp_r4;
         arg0->fB4 = arg0->f3C;

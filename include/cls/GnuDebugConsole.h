@@ -1,13 +1,13 @@
 #ifndef CLS_OBJ803EC0E0_H
 #define CLS_OBJ803EC0E0_H
-#include "cls/Obj803DFE00.h"
-/* GnuDebugConsole: vtable GnuDebugConsole_vtbl (auto/text_800AA45C.cpp); ctor/dtor GnuDebugConsole_ctor, GnuDebugConsole_dtor; alloc size 0x60; base Obj803DFE00 */
+#include "cls/GnkTask.h"
+/* GnuDebugConsole: vtable GnuDebugConsole_vtbl (auto/text_800AA45C.cpp); ctor/dtor GnuDebugConsole_ctor, GnuDebugConsole_dtor; alloc size 0x60; base GnkTask */
 #define GnuDebugConsole_MEMBERS \
     Obj803DFE00_MEMBERS \
     struct GnuTextBuf *f34; \
     struct GnuTextBuf *f38; \
     struct GnuDebugConsole_f3C *f3C; \
-    struct LogChannel *f40; /* lbl_8056F49C channels */ \
+    struct LogChannel *f40; /* gGnuDebugConsoleChannelCount channels */ \
     s32 f44; \
     s32 f48; \
     struct GnuDebugConsole_f4C *f4C; \

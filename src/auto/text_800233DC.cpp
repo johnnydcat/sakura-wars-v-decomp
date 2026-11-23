@@ -4,7 +4,7 @@ typedef struct S_fn_800239E8_arg0 {
     u8 p0[0x8];
     u8 f8[0x4];
 } S_fn_800239E8_arg0;
-#include "cls/Obj803E50C8.h"
+#include "cls/AbkBase.h"
 
 typedef struct Str803B7A18 {
     /* 0x000 */ u8 s0[0x1F]; /* "[Abk][Err]ABRS chunk is NULL.\n" */
@@ -86,14 +86,14 @@ struct T_fn_80023BB0_chunk { T_fn_80023BB0_chunk_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
-extern const u8 lbl_803B7918[];
+extern const u8 AbkRandomTable[];
 extern Str803B7A18 lbl_803B7A18;
 extern void *AbkActionFactory_vtbl[4];
 
 M2C_UNK HyEnv_PushMatrix(void*);
 M2C_UNK HyEnv_PopMatrix(void*);
 
-M2C_UNK fn_8036ED10(s32,f32*,f32*);
+M2C_UNK HyScreen_GetViewportSize(s32,f32*,f32*);
 
 u32 IzTexInfo_GetWidth(void*);
 u32 IzTexInfo_GetHeight(void*);
@@ -108,7 +108,7 @@ s32 IzFtoI(f32);
 
 extern S80362BB0 *gHyCurrentEnv;
 
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 #define ABDA_SWAP16(x) ((u16) (((x) >> 8) | ((x) << 8)))
@@ -127,24 +127,24 @@ void AbkDelete(void *);
 
 s32 IzHeap_Alloc(s32, s32, s32);
 
-u8 fn_800233DC(s32 arg0) {
+u8 AbkGetRandomByte(s32 arg0) {
     
     (void)0.0f; /* pool order: 0.0f is this file's first literal */
-    return lbl_803B7918[(u8) arg0];
+    return AbkRandomTable[(u8) arg0];
 }
 
-f32 fn_800233F0(s32 arg0) {
+f32 AbkGetRandom(s32 arg0) {
     f32 IzUtoF(u32);
 
-    return 0.00390625f * IzUtoF(lbl_803B7918[(u8) arg0]);
+    return 0.00390625f * IzUtoF(AbkRandomTable[(u8) arg0]);
 }
 
-f32 fn_80023428(void) {
+f32 AbkNextRandom(void) {
     f32 IzUtoF(u8);
     
-    extern const u8 lbl_8056FDC0[8];
+    extern const u8 gAbkRandomIndex[8];
     
-    return 0.00390625f * IzUtoF(lbl_803B7918[++*(u8 *)lbl_8056FDC0]);
+    return 0.00390625f * IzUtoF(AbkRandomTable[++*(u8 *)gAbkRandomIndex]);
 }
 
 void fn_8002346C(void *arg0, void *arg1, u32 arg2, s32 arg3, f32 farg0) {
@@ -155,7 +155,7 @@ M2C_UNK HyEnv_CommitAttr(void *);
 M2C_UNK HyEnv_PushMatrix(void *);
 M2C_UNK HyEnv_PopMatrix(void *);
 M2C_UNK HyEnv_SetMatrix(void *, void *);
-M2C_UNK fn_80362440(void *, u32, s32);
+M2C_UNK HyDrawLines(void *, u32, s32);
 extern S80362BB0 *gHyCurrentEnv;
 
 f32 step, t;
@@ -177,7 +177,7 @@ old=ctx->f120->f20;
 HyEnv_CommitAttr(ctx);
 ctx->f120->f20=arg3;
 if(arg1) { HyEnv_PushMatrix((void*)gHyCurrentEnv); HyEnv_SetMatrix((void*)gHyCurrentEnv,arg1); }
-fn_80362440(buf,arg2,0);
+HyDrawLines(buf,arg2,0);
 if(arg1) HyEnv_PopMatrix((void*)gHyCurrentEnv);
 restore=gHyCurrentEnv;
 HyEnv_CommitAttr(restore);
@@ -187,7 +187,7 @@ GnkDeleteArray((s32)buf);
 }
 }
 
-void fn_8002359C(Obj803E51C0 *arg0) {
+void fn_8002359C(AbkActionFactory *arg0) {
 
     f32 temp_f1;
     f32 temp_f1_2;
@@ -224,8 +224,8 @@ void fn_8002359C(Obj803E51C0 *arg0) {
 }
 
 void fn_80023640(S80023640 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
-M2C_UNK fn_8036ED10(s32, f32 *, f32 *);
-s32 fn_80372FFC(void);
+M2C_UNK HyScreen_GetViewportSize(s32, f32 *, f32 *);
+s32 HySystem_GetViewMode(void);
 f32 IzUtoF(u32);
 u32 IzTexInfo_GetWidth(void *);
 u32 IzTexInfo_GetHeight(void *);
@@ -237,8 +237,8 @@ if (arg0->f3C>0) var_r3=IzTexInfo_GetWidth((u8*)*arg0->f44+0x68); else var_r3=0;
 temp_f31=IzUtoF(var_r3);
 if (arg0->f3C>0) var_r3_2=IzTexInfo_GetHeight((u8*)*arg0->f44+0x68); else var_r3_2=0;
 var_f30=IzUtoF(var_r3_2);
-if(fn_80372FFC()==0) var_f30*=2.0f;
-fn_8036ED10(gHyCurrentEnv->f28,&spC,&sp8);
+if(HySystem_GetViewMode()==0) var_f30*=2.0f;
+HyScreen_GetViewportSize(gHyCurrentEnv->f28,&spC,&sp8);
 *(f32 *)arg1=spC*(farg0/temp_f31);
 *(f32 *)arg2=sp8*(farg1/var_f30);
 }
@@ -279,7 +279,7 @@ void fn_80023824(T_fn_80023824_arg0 *arg0, f32 farg0, f32 farg1, f32 farg2) {
     arg0->f8 = 0;
 }
 
-void *AbkActionFactory_ctor(Obj803E51C0 *arg0) {
+void *AbkActionFactory_ctor(AbkActionFactory *arg0) {
     void AbkBase_ctor(void *);
     Vfn_800238DC_arg0 *obj = (Vfn_800238DC_arg0 *)arg0;
 
@@ -295,11 +295,11 @@ void *AbkActionFactory_ctor(Obj803E51C0 *arg0) {
 }
 
 void *AbkActionFactory_dtor(u8 *arg0, s32 arg1) {
-    Obj803E51C0 *self = (Obj803E51C0 *)arg0;
+    AbkActionFactory *self = (AbkActionFactory *)arg0;
     M2C_UNK IzHeap_Free(s32, s32, s32);
     void *AbkBase_dtor(void *, s32);
     void AbkDelete(void *);
-    extern s32 lbl_8056FDA0;
+    extern s32 gAbkWorkHeap;
     
     s32 zero;
     s32 off;
@@ -316,7 +316,7 @@ void *AbkActionFactory_dtor(u8 *arg0, s32 arg1) {
             p = (T_fn_8002393C_p *)*(void **) (arg0 + (u32) off + 8);
             while (p != NULL) {
                 next = p->f8;
-                IzHeap_Free(lbl_8056FDA0, (s32) p, 0);
+                IzHeap_Free(gAbkWorkHeap, (s32) p, 0);
                 p = next;
             }
             i++;
@@ -346,7 +346,7 @@ s32 AbkActionFactory_Find(S_fn_800239E8_arg0 *arg0, u32 arg1) {
 
 s32 AbkActionFactory_Register(void *arg0, s32 arg1, u32 (*arg2)(void)) {
 s32 IzHeap_Alloc(s32,s32,s32);
-extern s32 lbl_8056FDA0;
+extern s32 gAbkWorkHeap;
 T_fn_80023A38_slot *slot;
 T_fn_80023A38_slot_f8 *p;
 T_fn_80023A38_slot_f8 *node;
@@ -354,7 +354,7 @@ if(arg1) {
 slot=(T_fn_80023A38_slot *)((u8*)arg0+(arg2()%5)*4);
 p=slot->f8;
 if(!p) {
-node=(T_fn_80023A38_slot_f8 *)IzHeap_Alloc(lbl_8056FDA0,12,0);
+node=(T_fn_80023A38_slot_f8 *)IzHeap_Alloc(gAbkWorkHeap,12,0);
 slot->f8=node;
 if(node) {
 node->f0=arg1;
@@ -366,7 +366,7 @@ while(p->f8) {
 if(p->f4==arg2()) goto failure;
 p=p->f8;
 }
-node=(T_fn_80023A38_slot_f8 *)IzHeap_Alloc(lbl_8056FDA0,12,0);
+node=(T_fn_80023A38_slot_f8 *)IzHeap_Alloc(gAbkWorkHeap,12,0);
 p->f8=node;
 if(node) {
 node->f0=arg1;
@@ -485,7 +485,7 @@ s32 fn_80023DD8(S80023D54 *arg0, u32 arg1) {
     return __lwbrx(&val, 0);
 }
 
-u32 fn_80023E70(Obj803E51C0 *arg0) {
+u32 fn_80023E70(AbkActionFactory *arg0) {
     u32 x;
 
     if (arg0 == NULL) {
@@ -507,7 +507,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
+/* MrsDebugScene_SInit is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E51C0-0x803E51D0 */
 void *AbkActionFactory_vtbl[4] = {
@@ -515,7 +515,7 @@ void *AbkActionFactory_vtbl[4] = {
 };
 
 /* .rodata 0x803B7918-0x803B7AF8 */
-extern const u8 lbl_803B7918[0x100] = {
+extern const u8 AbkRandomTable[0x100] = {
     6, 0x80, 0x50, 0x1B, 0xAE, 0x38, 0, 0x84,
     0x1C, 0x96, 0xA3, 0xB6, 0x94, 0x17, 0x3C, 0x49,
     0xC4, 0x35, 0x5C, 0xA0, 0x32, 0x5B, 0x70, 0xB9,
@@ -559,7 +559,7 @@ __declspec(section ".rodata") Str803B7A18 lbl_803B7A18 = {
 };
 
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
-extern __declspec(section ".sdata") const u8 lbl_8056FDC0[8] = {0}; /* an 8-byte LookupState80023428 (index byte first) */
+extern __declspec(section ".sdata") const u8 gAbkRandomIndex[8] = {0}; /* an 8-byte LookupState80023428 (index byte first) */
 s32 gAbkActionFactory = 0;
 
 } /* extern "C" */

@@ -1,8 +1,8 @@
 /* Functions from 0x800E85D8 to 0x800E8938, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/MrsUnit.h"
-#include "cpp/Obj803DFE00.hpp"
-#include "cls/Obj803F7780.h"
+#include "cpp/GnkTask.hpp"
+#include "cls/LdPot.h"
 /* structs of this unit (struct conversion, hgen) */
 
 typedef struct Str803BB9D8 {
@@ -120,10 +120,10 @@ p=(Obj803DFE00V *)arg0->f94;
 if(p) { p->m800074F8(); arg0->f94=0; }
 p=(Obj803DFE00V *)(GnkTask_New(0x5C));
 if(p) p=(Obj803DFE00V *)(LdPotRes_ctor(p,(s32)arg0,(s32)lbl_803BB9D8.s0,(s32)(lbl_803BB9D8.s10)));
-arg0->f94=(Obj803DFE00 *)p;
+arg0->f94=(GnkTask *)p;
 arg0->f58++;
 case 1:
-{Obj803DFE00 *child=arg0->f94;flags=child->f4;}
+{GnkTask *child=arg0->f94;flags=child->f4;}
 if(flags&0x40000000) goto cancel;
 if(flags&0x20000000) { sp8=0;MrsUnit_SetResult(arg0,&sp8); }
 break;
@@ -148,7 +148,7 @@ p=(Obj803DFE00V *)arg0->f98;
 if(p) { p->m800074F8(); arg0->f98=0; }
 p=(Obj803DFE00V *)(GnkTask_New(0x60));
 if(p) p=(Obj803DFE00V *)(LdPot_ctor(p,(s32)arg0,((s32)arg0->f94)));
-arg0->f98=(Obj803F7780 *)p;
+arg0->f98=(LdPot *)p;
 arg0->f58++;
 return;
 case 1:
@@ -159,7 +159,7 @@ case 2:
 if(!GnuWipeManager_IsBusy((void *)GnuWipeManager_Get())) arg0->f58++;
 return;
 case 3:
-{Obj803F7780 *child=arg0->f98;if(child->f4&0x08000000) arg0->f58++;}
+{LdPot *child=arg0->f98;if(child->f4&0x08000000) arg0->f58++;}
 return;
 case 4:
 GnuWipeManager_SetVisible((void *)GnuWipeManager_Get(),1);

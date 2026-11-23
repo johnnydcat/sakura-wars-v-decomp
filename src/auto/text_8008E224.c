@@ -68,7 +68,7 @@ void *MrsBgm_dtor(MrsBgm *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_8008E300(MrsBgm *arg0) {
+s32 MrsBgm_GetPlayingBGM(MrsBgm *arg0) {
     if (arg0->f4 & 0x8000) {
         return arg0->f98;
     }
@@ -143,7 +143,7 @@ s32 GnkMsPlayBGM(s32,s32,s32,s32);
 s32 fn_80011F10(s32);
 M2C_UNK GnkMsSetBGMVolume(s32,f32);
 M2C_UNK GnkMsResumeBGM(s32);
-M2C_UNK fn_800179FC(void *,char *,...);
+M2C_UNK GnkTagErrorf(void *,char *,...);
 void MrsUnit_SetResult(void *,s32 *);
 void MrsUnit_InsertCommand0(void *,s32);
 
@@ -154,7 +154,7 @@ switch(state) {
 case 0:
 flags=arg0->f4;
 if(flags&0x4000) {
-fn_800179FC(arg0,(char *)lbl_803EA52C);
+GnkTagErrorf(arg0,(char *)lbl_803EA52C);
 sp10=-1; MrsUnit_SetResult(arg0,&sp10); return;
 }
 if(flags&0x8000) {
@@ -166,7 +166,7 @@ case 1:
 result=GnkMsPlayBGM(arg0->f38,0,1,0);
 arg0->fA0=result;
 if(result==-1) {
-fn_800179FC(arg0,(char *)lbl_803EA538);
+GnkTagErrorf(arg0,(char *)lbl_803EA538);
 spC=-1; MrsUnit_SetResult(arg0,&spC); return;
 }
 arg0->f58++;
@@ -184,12 +184,12 @@ sp8=0; MrsUnit_SetResult(arg0,&sp8);
 void MrsBgm_BGMStop(S8008E634 *arg0) {
 M2C_UNK GnkMsStopBGM(s32);
 M2C_UNK GnkMsSetBGMVolume(s32,f32);
-M2C_UNK fn_800179FC(void *,char *,...);
+M2C_UNK GnkTagErrorf(void *,char *,...);
 void MrsUnit_SetResult(void *,s32 *);
 void ScrReadFlag(void *,s32,s32);
 M2C_UNK IzFree(void *,s32);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 s32 value[5];
 s32 sp10,spC,sp8;
 s32 state,flags;
@@ -199,7 +199,7 @@ state=arg0->f58;
 switch(state) {
 case 0:
 flags=arg0->f4;
-if(flags&0x4000) { fn_800179FC(arg0,(char *)lbl_803EA52C); sp10=-1; MrsUnit_SetResult(arg0,&sp10); return; }
+if(flags&0x4000) { GnkTagErrorf(arg0,(char *)lbl_803EA52C); sp10=-1; MrsUnit_SetResult(arg0,&sp10); return; }
 if(!(flags&0x8000)) { spC=0; MrsUnit_SetResult(arg0,&spC); return; }
 arg0->f94=0.0f;
 arg0->f58=state+1;
@@ -216,7 +216,7 @@ if(obj && --obj->f8==0) IzFree(obj,0);
 }
 }
 if(duration<1.0f) duration=1.0f;
-elapsed=arg0->f94+(f32)lbl_8043B210.f0*lbl_8043B210.f44;
+elapsed=arg0->f94+(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 arg0->f94=elapsed;
 duration=arg0->f9C-elapsed/duration;
 if(duration<0.0f) duration=0.0f;
@@ -237,7 +237,7 @@ void MrsUnit_SetResult(void *,s32 *);
 void ScrReadFlag(void *,s32,s32);
 M2C_UNK IzFree(void *,s32);
 
-extern T_lbl_8043B210 lbl_8043B210;
+extern T_lbl_8043B210 gGnkSequenceParam;
 s32 temp[5],zero0,zero2;
 f32 duration,target,delta,rate,current,elapsed,ticks;
 s32 state,done;
@@ -266,8 +266,8 @@ if(duration<1.0f) duration=1.0f;
 done=0;
 target=arg0->f38;
 current=arg0->f9C;
-ticks=lbl_8043B210.f0;
-rate=lbl_8043B210.f44;
+ticks=gGnkSequenceParam.f0;
+rate=gGnkSequenceParam.f44;
 delta=ticks*rate;
 elapsed=arg0->f94+delta;
 arg0->f94=elapsed;
@@ -289,7 +289,7 @@ zero2=0; MrsUnit_SetResult(arg0,&zero2);
 void MrsBgm_BGMLoad(MrsBgm *arg0) {
 s32 GnkMsPlayBGM(s32,s32,s32,s32);
 s32 fn_80011F10(s32);
-M2C_UNK fn_800179FC(void *,char *,...);
+M2C_UNK GnkTagErrorf(void *,char *,...);
 void MrsUnit_SetResult(void *,s32 *);
 void MrsUnit_InsertCommand0(void *,s32);
 
@@ -307,7 +307,7 @@ case 1:
 result=GnkMsPlayBGM(arg0->f38,0,1,0);
 arg0->fA0=result;
 if(result==-1) {
-fn_800179FC(arg0,(char *)lbl_803EA548);
+GnkTagErrorf(arg0,(char *)lbl_803EA548);
 spC=-1; MrsUnit_SetResult(arg0,&spC); return;
 }
 arg0->f98=arg0->f38;
@@ -323,7 +323,7 @@ sp8=0; MrsUnit_SetResult(arg0,&sp8);
 void MrsBgm_BGMLoadPlay(MrsBgm *arg0) {
     M2C_UNK GnkMsResumeBGM(s32);
     M2C_UNK GnkMsSetBGMVolume(s32, f32);
-    M2C_UNK fn_800179FC(void *, char *, ...);
+    M2C_UNK GnkTagErrorf(void *, char *, ...);
     void MrsUnit_SetResult(void *, s32 *);
 
     s32 spC;
@@ -332,7 +332,7 @@ void MrsBgm_BGMLoadPlay(MrsBgm *arg0) {
     switch (arg0->f58) {
     case 0:
         if (!(arg0->f4 & 0x4000)) {
-            fn_800179FC(arg0, (char *)lbl_803EA558);
+            GnkTagErrorf(arg0, (char *)lbl_803EA558);
             spC = -1;
             MrsUnit_SetResult(arg0, &spC);
             return;
