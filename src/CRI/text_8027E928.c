@@ -818,12 +818,12 @@ s32 fn_8027F204(SFD_OBJ *arg0, s32 *arg1, s32 *arg2)
   s32 SFLIB_CheckHn();
   s32 fn_802865DC(s32, s32, s32);
   s32 value;
-  struct { s32 *p; } sub;
+  struct { SFD_TREC *p; } sub;
   if (SFLIB_CheckHn() != 0)
   {
     return SFLIB_SetErr(0, 0xFF000121);
   }
-  sub.p = (s32 *) (((char *) arg0) + 0xEB0);
+  sub.p = &arg0->xEB0;
   *arg1 = arg0->x1028;
   value = arg0->x102C;
   *arg2 = value;
@@ -836,9 +836,9 @@ s32 fn_8027F204(SFD_OBJ *arg0, s32 *arg1, s32 *arg2)
     *arg1 += arg0->xEDC;
   }
   else
-    if (sub.p[0] != 0)
+    if (sub.p->valid != 0)
   {
-    *arg1 += fn_802865DC(sub.p[9], value, sub.p[10]);
+    *arg1 += fn_802865DC(sub.p->time, value, sub.p->rate);
   }
   return 0;
 }
@@ -848,10 +848,10 @@ s32 fn_8027F204(SFD_OBJ *arg0, s32 *arg1, s32 *arg2)
 
 s32 fn_8027F2D0(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     s32 fn_802865DC(s32, s32, s32);
-    struct { s32 *p; } sub;
+    struct { SFD_TREC *p; } sub;
     struct { s32 v; } value;
 
-    sub.p = (s32 *) (((char *) arg0) + 0xEB0);
+    sub.p = &arg0->xEB0;
     *arg1 = arg0->x1028;
     value.v = arg0->x102C;
     *arg2 = value.v;
@@ -860,8 +860,8 @@ s32 fn_8027F2D0(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     }
     if (value.v == arg0->xEE0) {
         *arg1 += arg0->xEDC;
-    } else if (sub.p[0] != 0) {
-        *arg1 += fn_802865DC(sub.p[9], value.v, sub.p[10]);
+    } else if (sub.p->valid != 0) {
+        *arg1 += fn_802865DC(sub.p->time, value.v, sub.p->rate);
     }
     return 0;
 }

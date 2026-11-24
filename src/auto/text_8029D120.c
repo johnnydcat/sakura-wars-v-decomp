@@ -1,5 +1,6 @@
 /* Functions from 0x8029D120 to 0x8029EFE0, a part of text_8029D120.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "nw4r/snd_SoundThread.h"
 #pragma cplusplus on /* the track parameter flags are C++ bools (stores of comparisons) */
 #include "nw4r/snd_SeqPlayer.h"
 #pragma cplusplus reset
@@ -525,9 +526,9 @@ void * __dt__Q44nw4r3snd6detail10PlayerHeapFv(PlayerHeap *arg0, s32 arg1);
 void Dispose__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(void *arg0, s32 start, s32 size, s32 unused);
 
 void *__dt__Q44nw4r3snd6detail10PlayerHeapFv(PlayerHeap *arg0, s32 arg1) {
-    s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-    M2C_UNK OSLockMutex(s32);
-    M2C_UNK OSUnlockMutex(s32);
+    SndSoundThread *GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
+    M2C_UNK OSLockMutex(OSMutex *);
+    M2C_UNK OSUnlockMutex(OSMutex *);
     Ret8029B690 DisposeWave__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(void *, s32, s32, s32);
     M2C_UNK GnkDelete(void *);
     extern void *lbl_80415C60[];
@@ -535,13 +536,13 @@ void *__dt__Q44nw4r3snd6detail10PlayerHeapFv(PlayerHeap *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->vtable = lbl_80415C60;
-        OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+        OSLockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
         start = arg0->mStartAddress;
         Dispose__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), start, arg0->mAllocAddress - start, 0);
         start = arg0->mStartAddress;
         DisposeWave__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), start, arg0->mAllocAddress - start, 0);
         arg0->mAllocAddress = arg0->mStartAddress;
-        OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+        OSUnlockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
         arg0->mAllocAddress = 0;
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -584,19 +585,19 @@ s32 Alloc__Q44nw4r3snd6detail10PlayerHeapFUl(PlayerHeap *arg0, s32 arg1) {
 void Clear__Q44nw4r3snd6detail10PlayerHeapFv(PlayerHeap *arg0);
 
 void Clear__Q44nw4r3snd6detail10PlayerHeapFv(PlayerHeap *arg0) {
-    s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-    M2C_UNK OSLockMutex(s32);
-    M2C_UNK OSUnlockMutex(s32);
+    SndSoundThread *GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
+    M2C_UNK OSLockMutex(OSMutex *);
+    M2C_UNK OSUnlockMutex(OSMutex *);
     Ret8029B690 DisposeWave__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(void *, s32, s32, s32);
     s32 start;
 
-    OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+    OSLockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
     start = arg0->mStartAddress;
     Dispose__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), start, arg0->mAllocAddress - start, 0);
     start = arg0->mStartAddress;
     DisposeWave__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), start, arg0->mAllocAddress - start, 0);
     arg0->mAllocAddress = arg0->mStartAddress;
-    OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+    OSUnlockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
 }
 
 s32 GetFreeSize__Q44nw4r3snd6detail10PlayerHeapCFv(PlayerHeap *arg0);
@@ -966,8 +967,8 @@ u16 * GetVariablePtr__Q44nw4r3snd6detail9SeqPlayerFi(void *arg0, s32 arg1);
 
 void Update__Q44nw4r3snd6detail9SeqPlayerFv(void *arg0);
 
-M2C_UNK OSLockMutex(s32);
-M2C_UNK OSUnlockMutex(s32);
+M2C_UNK OSLockMutex(OSMutex *);
+M2C_UNK OSUnlockMutex(OSMutex *);
 
 /* .data after the parser's jump table: the vtables  the data-only auto_data/data_80415C24.c) */
 void *__vt__Q44nw4r3snd6detail9MmlParser[4] = {

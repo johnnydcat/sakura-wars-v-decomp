@@ -107,7 +107,6 @@ typedef struct T_fn_80279858_arg1 T_fn_80279858_arg1;
 typedef struct T_fn_80279F54_arg3 T_fn_80279F54_arg3;
 typedef struct T_fn_8027A8AC_spC T_fn_8027A8AC_spC;
 typedef struct T_fn_80277C5C_dim T_fn_80277C5C_dim;
-typedef struct T_fn_8027939C_slot T_fn_8027939C_slot;
 typedef struct T_fn_80276C7C_arg1_2 T_fn_80276C7C_arg1_2;
 #define T_fn_80276C7C_arg1_2_MEMBERS \
     u8 p0[0x10]; \
@@ -238,7 +237,7 @@ typedef struct CriState24 { s32 words[6]; } CriState24;
     u8 p3C[0x2C]; \
     s32 f68; \
     union { u8 f6C[0x464]; CriState24 st6C; }; \
-    struct { s16 a; s16 b; } f4D0[64]; /* ring (SFD_OBJ + 0x1268) */
+    SFD_X1268 f4D0[64]; /* SFD_OBJ.x1268 */
 struct T_fn_802775AC_sub { T_fn_802775AC_sub_MEMBERS };
 #define T_fn_802776D0_out_MEMBERS \
     s32 f0; \
@@ -443,36 +442,6 @@ struct T_fn_8027A8AC_spC { T_fn_8027A8AC_spC_MEMBERS };
     u8 p18[0x8]; \
     s32 f20;
 struct T_fn_80277C5C_dim { T_fn_80277C5C_dim_MEMBERS };
-#define T_fn_8027939C_slot_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10; \
-    u8 f14[0x80]; \
-    s32 f94; \
-    s32 f98; \
-    s32 f9C; \
-    s32 fA0; \
-    s32 fA4; \
-    s32 fA8; \
-    u8 pAC[0x4]; \
-    s32 fB0; \
-    s32 fB4; \
-    s32 fB8; \
-    s32 fBC; \
-    s32 fC0; \
-    s32 fC4; \
-    u8 pC8[0x20]; \
-    s32 fE8; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8; \
-    s32 fFC; \
-    s32 f100; \
-    s32 f104;
-struct T_fn_8027939C_slot { T_fn_8027939C_slot_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80276C7C_arg3_2 T_fn_80276C7C_arg3_2;
 #define T_fn_80276C7C_arg3_2_MEMBERS \
@@ -559,10 +528,6 @@ typedef struct {
     s32 start;
     s32 size;
 } BufRange;
-
-typedef struct SavedInfo {
-    u32 words[9];
-} SavedInfo;
 
 typedef struct SavedHead {
     s32 words[8];
@@ -855,26 +820,25 @@ void fn_80276F54();
 #pragma global_optimizer on
 #define KEEP(T, x) x = (T)(u32)x
 #define KEEPP(T, x) x = (T)(u32)x
-#define RI ((RingEnt *)((u8 *)ring + o4))
+#define RI ((SFD_X1268 *)((u8 *)ring + o4))
 void fn_80276F54(u8 *arg0, T_fn_80276504_packet *arg1, s32 arg2) { SFD_OBJ *obj = (SFD_OBJ *)arg0;
-    typedef struct { s16 a; s16 b; } RingEnt;
     void fn_8027F824(s32 *, s32 *, s32 *);
     s32 end;
     s32 start;
-    RingEnt *ring;
+    SFD_X1268 *ring;
     Obj803D1C28_f2068 *mgr;
     Obj803D1C28_f2068_fE8 *p;
     s32 i;
-    s32 ti; s32 o4; RingEnt *e; s32 pa;
+    s32 ti; s32 o4; SFD_X1268 *e; s32 pa;
     s32 j;
     s32 k;
     s16 v;
-    RingEnt *previous;
+    SFD_X1268 *previous;
     s32 t;
     s32 spC;
     s32 sp8;
 
-    ring = (RingEnt *)(arg0 + 0x1268);
+    ring = obj->x1268;
     obj->tm.x00 = arg1->f10;
     mgr = obj->tr[2].hn;
     obj->tm.x04 = arg1->f1C;
@@ -887,9 +851,9 @@ void fn_80276F54(u8 *arg0, T_fn_80276504_packet *arg1, s32 arg2) { SFD_OBJ *obj 
     obj->tm.x1E = 0;
     if (arg2 != 0) {
         for (i = 0; i < 64; i++) {
-            ring[i].a = -1;
+            ring[i].x00 = -1;
         }
-        ring[0].b = -1;
+        ring[0].x02 = -1;
     } else if ((u32)(arg1->f18 - 1) <= 1) {
         p = mgr->fEC;
         if (p != NULL) {
@@ -899,39 +863,39 @@ void fn_80276F54(u8 *arg0, T_fn_80276504_packet *arg1, s32 arg2) { SFD_OBJ *obj 
                 end += 0x400;
             }
             for (i = start + 1; i < end; i++) {
-                ring[i % 64].a = -1;
+                ring[i % 64].x00 = -1;
             }
         }
     }
     ti = arg1->f14 % 64; KEEP(s32, ti);
     o4 = ti * 4; KEEP(s32, o4);
     *(s16 *)((u32)ring + (u32)o4) = obj->tm.x1C;
-    e = RI; KEEPP(RingEnt *, e);
+    e = RI; KEEPP(SFD_X1268 *, e);
     if (arg2 != 0) {
-        e->b = 0;
-    } else if (arg1->f14 == 0 && ring[0].b == -1) {
-        ring[0].b = 0;
+        e->x02 = 0;
+    } else if (arg1->f14 == 0 && ring[0].x02 == -1) {
+        ring[0].x02 = 0;
     } else {
         for (j = 0; j < 64; j++) {
             k = (ti - j + 63) % 64;
             previous=&ring[k];
-            pa = previous->a; KEEP(s32, pa);
+            pa = previous->x00; KEEP(s32, pa);
             if (pa != -1) {
                 {
-                RingEnt *vRingEnt = (RingEnt *)((s32)ring + o4);
-                vRingEnt->b = pa + previous->b;
+                SFD_X1268 *vEnt = (SFD_X1268 *)((s32)ring + o4);
+                vEnt->x02 = pa + previous->x02;
                 }
                 break;
             }
         }
     }
     {
-    RingEnt *vRingEnt2 = (RingEnt *)((s32)ring + o4);
-    obj->tm.x1E = vRingEnt2->b;
-    if (arg1->f18 == 3 && e->a != 0) {
+    SFD_X1268 *vEnt2 = (SFD_X1268 *)((s32)ring + o4);
+    obj->tm.x1E = vEnt2->x02;
+    if (arg1->f18 == 3 && e->x00 != 0) {
         p = mgr->fEC;
         if (p != NULL) {
-            { RingEnt *q = &ring[p->f7C % 64]; q = (RingEnt *)(u32)q; v = e->a + vRingEnt2->b; q->b = v; }
+            { SFD_X1268 *q = &ring[p->f7C % 64]; q = (SFD_X1268 *)(u32)q; v = e->x00 + vEnt2->x02; q->x02 = v; }
             mgr->fEC->f3A = v;
             p = mgr->fEC;
             fn_8027F824((s32 *)(p->f1C), &sp8, &spC);
@@ -944,7 +908,7 @@ void fn_80276F54(u8 *arg0, T_fn_80276504_packet *arg1, s32 arg2) { SFD_OBJ *obj 
             }
             p = mgr->fEC;
             p->f48 = p->f40;
-            t = obj->xEFC + (p->f3C - obj->xED4);
+            t = obj->xEFC + (p->f3C - obj->xEB0.time);
             p->f44 = t;
             p->f58 = p->f3C;
             p->f5C = p->f3C + obj->xEFC;
@@ -988,8 +952,8 @@ void fn_802775AC(SFD_OBJ *arg0, T_fn_80276504_packet *arg1, s64 time, s32 flag) 
  s16 v;
  fn_802778A8((S802778A8 *)((S802778A8 *)(sub->f6C)),(T_fn_802776D0_out *)(&sub->f1C));
  v=sub->f3A;
- sub->f4D0[0].b=v;
- sub->f4D0[index%64].b=v;
+ sub->f4D0[0].x02=v;
+ sub->f4D0[index%64].x02=v;
  return;
  }
  sub->st1C=sub->st6C;
@@ -1176,25 +1140,6 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 #define FRAME_SIZE_80277C5C(W, H) (((H * (((W + 31) / 32) * 32)) + (((H / 2) * ((((W / 2) + 31) / 32) * 32)) * 2)) + 32)
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
 {
-  typedef struct 
-  {
-    u8 p0[0x40];
-    s32 mode;
-    u8 p1[0x2068 - 0x44];
-    void *out;
-    u8 p2[0x2788 - 0x206C];
-    s32 w;
-    s32 h;
-    s32 base;
-    u8 p3[0x279C - 0x2794];
-    s32 count;
-    s32 buf;
-    s32 cur[2];
-    s32 bufs[16];
-    s32 nbuf;
-    u8 p4[8];
-    SFD_FRMSLOT frm[16];
-  } Dec;
   s32 SFLIB_SetErr(s32, s32);
   void fn_80279650(SFD_FRMSLOT *, s32 *, s32);
   s32 *dim = arg1;
@@ -1222,13 +1167,13 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
   s32 m;
   void *out;
   SFD_FRMSLOT *ctx;
-  Dec *self;
+  SFD_OBJ *self;
   self = arg0;
   ctx = self->frm;
   rawW = dim[0];
   rawH = dim[1];
-  oldW = ((self->w + 15) / 16) * 16;
-  oldH = ((self->h + 15) / 16) * 16;
+  oldW = ((self->x2780.x08 + 15) / 16) * 16;
+  oldH = ((self->x2780.x0C + 15) / 16) * 16;
   cA = (((oldH / 2) * ((((oldW / 2) + 31) / 32) * 32)) * 2); cA = (s32)(u32)cA;
   yq = (oldW + 31) / 32; yq = *(s32 *)&yq;
   W = ((rawW + 15) / 16) * 16;
@@ -1238,14 +1183,14 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
   /* the `x = (s32)(u32)x` / `*(s32 *)&x` self-assignments pin evaluation order and register numbering; W2/H2 are copies of
      W/H assigned in both branches below */
   frame = FRAME_SIZE_80277C5C(W, H);
-  count = self->count;
-  outs.p = self->out;
+  count = self->x2780.x1C;
+  outs.p = self->tr[2].hn;
   if ((FRAME_SIZE_80277C5C(W, H) * 2) > (sizeA * 2))
   {
     return SFLIB_SetErr((s32) self, 0xFF000F17);
   }
-  buf = (u8 *) self->buf;
-  if (self->buf == 0)
+  buf = (u8 *) self->x2780.x20;
+  if (self->x2780.x20 == 0)
   {
     n = count;
     W2 = W; H2 = H;
@@ -1267,21 +1212,21 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
       return SFLIB_SetErr((s32) self, 0xFF000F17);
     }
     W2 = W; H2 = H;
-    self->cur[0] = self->base;
-    self->cur[1] = self->base + frame;
+    self->x27A4[0] = self->x2780.x10;
+    self->x27A4[1] = self->x2780.x10 + frame;
     for (i = 0; i < n; i++)
     {
-      self->bufs[i] = (s32) (buf + (i * frame));
+      self->x27AC[i] = (s32) (buf + (i * frame));
     }
 
   }
-  SetPlanes_80277C5C(outs.p, self->cur, W2, H2);
-  if (self->mode == 3)
+  SetPlanes_80277C5C(outs.p, self->x27A4, W2, H2);
+  if (self->x40 == 3)
   {
     m = (n < 14) ? n : 14;
-    self->nbuf = m + 2;
-    fn_80279650(ctx, self->cur, 2);
-    fn_80279650(&ctx[2], self->bufs, m);
+    self->x27EC = m + 2;
+    fn_80279650(ctx, self->x27A4, 2);
+    fn_80279650(&ctx[2], self->x27AC, m);
   }
   else
   {
@@ -1290,8 +1235,8 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
     {
       m = n;
     }
-    self->nbuf = m;
-    fn_80279650(ctx, self->bufs, m);
+    self->x27EC = m;
+    fn_80279650(ctx, self->x27AC, m);
   }
   return 0;
 }
@@ -1425,7 +1370,7 @@ void fn_802783C8(SFD_OBJ *arg0, T_fn_80278088_sub *arg1, s32 arg2) {
         if (spC == 1) {
             mode = 5;
         } else {
-            if (arg0->xEB0 == 0 && fn_8027E748((s32) arg0, 0x49) == 1) {
+            if (arg0->xEB0.valid == 0 && fn_8027E748((s32) arg0, 0x49) == 1) {
                 sp8 = 1;
             }
             if (sp8 == 1) {
@@ -1536,7 +1481,7 @@ s32 fn_802786A8(SFD_OBJ *arg0, s32 arg1) {
 
     src = rec + 3;
     dst = rec + 4;
-    if (src->w[9] < arg0->xED4) {
+    if (src->w[9] < arg0->xEB0.time) {
         dst->w[0] = src->w[0];
         dst->w[1] = src->w[1];
         dst->w[2] = src->w[2];
@@ -1704,7 +1649,7 @@ extern SFD_TRACER *lbl_8047726C[];
         temp_r0 = arg0->trec[3].rate;
         out->f40 = temp_r0;
         out->f48 = temp_r0;
-        temp_r3 = arg0->xEFC + (temp_r4 - arg0->xED4);
+        temp_r3 = arg0->xEFC + (temp_r4 - arg0->xEB0.time);
         out->f44 = temp_r3;
         out->f58 = temp_r4;
         out->f5C = (s32) (temp_r4 + arg0->xEFC);
@@ -1937,19 +1882,19 @@ s32 fn_802791F0(SFD_OBJ *arg0,s32 arg1,s32 arg2) {
 
 s32 fn_8027939C(SFD_OBJ *arg0) {
 s32 fn_8027E748(s32, s32);
-s32 fn_802794C8(SFD_OBJ *, T_fn_8027939C_slot *);
+s32 fn_802794C8(SFD_OBJ *, SFMPV_WORK *);
 s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
 M2C_UNK fn_8025A188();
 s32 fn_8027CDE8();
 void fn_8027A054(SFD_OBJ *);
 void fn_80279728(void *, u32);
-s32 *slot;
+SFMPV_WORK *slot;
 s32 h;
 s32 ret;
 if (fn_8027E748((s32)arg0, 5) == 0) return 0;
-slot = (s32 *)((s32)arg0 + 0x2450);
+slot = &arg0->mpv;
 arg0->tr[2].hn = slot;
-ret = fn_802794C8((SFD_OBJ *)(arg0), (T_fn_8027939C_slot *)(slot));
+ret = fn_802794C8(arg0, slot);
 if (ret != 0) return ret;
 h = fn_80259F3C();
 if (h == 0) return SFLIB_SetErr(0, 0xFF000F0A);
@@ -1960,13 +1905,13 @@ return SFLIB_SetErr(0, 0xFF000F0B);
 fn_8025A244(h, 1, fn_8027E748((s32)arg0, 0));
 fn_8025A244(h, 2, fn_8027E748((s32)arg0, 1));
 fn_8025A244(h, 6, arg0->x40);
-*slot = h;
+slot->f0 = h;
 if (fn_8027CDE8() != 0) fn_8027A054(arg0);
 return 0;
 }
 
-s32 fn_802794C8(SFD_OBJ *arg0,T_fn_8027939C_slot *arg1);
-s32 fn_802794C8(SFD_OBJ *arg0,T_fn_8027939C_slot *arg1) {
+s32 fn_802794C8(SFD_OBJ *arg0,SFMPV_WORK *arg1);
+s32 fn_802794C8(SFD_OBJ *arg0,SFMPV_WORK *arg1) {
  s32 fn_80279DD0(SFD_OBJ *); void fn_80279650(SFD_FRMSLOT *,s32 *,s32); void fn_80286564(void *,s32,u32); void fn_8027A1A0(S80279858 *);
  s32 result=fn_80279DD0(arg0); s32 i; u8 *p;
  if(result) return result;
@@ -2262,7 +2207,7 @@ s32 fn_80279D34(void) {
 s32 fn_80279DD0(SFD_OBJ *arg0);
 s32 fn_80279DD0(SFD_OBJ *arg0) {
     if (fn_80279D34()) return SFLIB_SetErr(0, 0xFF000F15);
-    *(SavedInfo *)arg0->x2780 = *(SavedInfo *)s_savedInfo;
+    arg0->x2780 = *(SFD_X2780 *)s_savedInfo;
     memcpy(arg0->x27A4, s_saved28, 8);
     memcpy(arg0->x27AC, s_saved30, 0x40);
     return 0;
@@ -2271,7 +2216,7 @@ void fn_80279E98(SFD_OBJ *arg0);
 void fn_80279E98(SFD_OBJ *arg0) {
     M2C_UNK memcpy();
 
-    *(SavedInfo *) s_savedInfo = *(SavedInfo *) arg0->x2780;
+    *(SFD_X2780 *) s_savedInfo = arg0->x2780;
     memcpy(s_saved28, arg0->x27A4, 8);
     memcpy(s_saved30, arg0->x27AC, 0x40);
     s_saved70[0] = arg0->x38F8;

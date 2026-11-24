@@ -357,13 +357,6 @@ static void ReadROM(void* buf, int length, int offset) {
     }
 }
 
-/* font sizes (Dolphin/RVL SDK os.h names; not in our revolution/os.h) */
-#ifndef OS_FONT_SIZE_ANSI
-#define OS_FONT_SIZE_ANSI     (288 + 131072)  /* 9 sheets: the expanded ANSI font */
-#define OS_FONT_SIZE_SJIS     (3840 + 1179648) /* 1 sheet: the expanded Shift-JIS font */
-#define OS_FONT_ROM_SIZE_ANSI 0x03000         /* the compressed ANSI font in the IPL ROM */
-#define OS_FONT_ROM_SIZE_SJIS 0x4D000         /* the compressed Shift-JIS font in the IPL ROM */
-#endif
 #define OS_FONT_ROM_OFFSET_SJIS 0x1AFF00                                  /* ROM offset of the Shift-JIS font */
 #define OS_FONT_ROM_OFFSET_ANSI (OS_FONT_ROM_OFFSET_SJIS + OS_FONT_ROM_SIZE_SJIS) /* the ANSI font follows it */
 

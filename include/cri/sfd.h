@@ -324,6 +324,59 @@ typedef struct SFMPS_WORK {
     /* 0x158 */ s32 f158;
 } SFMPS_WORK;
 
+/* MPEG video (MPV) transfer driver work (0x108 bytes, SFD_OBJ.mpv; tr[2].hn points to it; fn_8027939C creates it,
+ * fn_802794C8 initialises it) */
+typedef struct SFMPV_WORK {
+    /* 0x000 */ s32 f0;           /* the decoder handle (fn_80259F3C) */
+    /* 0x004 */ s32 f4;
+    /* 0x008 */ s32 f8;
+    /* 0x00C */ s32 fC;
+    /* 0x010 */ s32 f10;
+    /* 0x014 */ u8 f14[0x80];
+    /* 0x094 */ s32 f94;
+    /* 0x098 */ s32 f98;
+    /* 0x09C */ s32 f9C;
+    /* 0x0A0 */ s32 fA0;
+    /* 0x0A4 */ s32 fA4;
+    /* 0x0A8 */ s32 fA8;
+    /* 0x0AC */ u8 pAC[0x4];
+    /* 0x0B0 */ s32 fB0;
+    /* 0x0B4 */ s32 fB4;
+    /* 0x0B8 */ s32 fB8;
+    /* 0x0BC */ s32 fBC;
+    /* 0x0C0 */ s32 fC0;
+    /* 0x0C4 */ s32 fC4;
+    /* 0x0C8 */ u8 pC8[0x20];
+    /* 0x0E8 */ s32 fE8;
+    /* 0x0EC */ s32 fEC;
+    /* 0x0F0 */ s32 fF0;
+    /* 0x0F4 */ s32 fF4;
+    /* 0x0F8 */ s32 fF8;
+    /* 0x0FC */ s32 fFC;
+    /* 0x100 */ s32 f100;
+    /* 0x104 */ s32 f104;
+} SFMPV_WORK;
+
+/* picture-time ring entry (SFD_OBJ.x1268[64], indexed by the picture number % 64; fn_80276F54) */
+typedef struct SFD_X1268 {
+    /* 0x0 */ s16 x00;            /* the picture's time field (SFD_TIME.x1C); -1: not seen */
+    /* 0x2 */ s16 x02;            /* accumulated from the previous seen entry */
+} SFD_X1268;
+
+/* frame-buffer configuration (SFD_OBJ.x2780, 0x24 bytes): restored from the library copy by fn_80279DD0, saved back
+ * by fn_80279E98 (fn_80279BE8 fills that copy); read by fn_80277C5C */
+typedef struct SFD_X2780 {
+    /* 0x00 */ s32 x00;
+    /* 0x04 */ s32 x04;
+    /* 0x08 */ s32 x08;           /* frame width (rounded up to 16 by fn_80277C5C) */
+    /* 0x0C */ s32 x0C;           /* frame height */
+    /* 0x10 */ s32 x10;           /* base of the two work frames (x27A4) */
+    /* 0x14 */ s32 x14;
+    /* 0x18 */ s32 x18;
+    /* 0x1C */ s32 x1C;           /* number of frame buffers (x27AC) */
+    /* 0x20 */ s32 x20;           /* the frame buffer area (0: none) */
+} SFD_X2780;
+
 /* ADXT create parameters (7 words; the library default is lbl_80476180) */
 typedef struct SFADXT_PRM {
     /* 0x00 */ s32 f0;
@@ -539,10 +592,7 @@ typedef struct SFD_OBJ {
     /* 0x0DB0 */ u8 padDB0[0x4];
     /* 0x0DB4 */ SFD_TIME tm;          /* time of the current picture */
     /* 0x0DD4 */ SFD_TREC trec[5];     /* time records */
-    /* 0x0EB0 */ s32 xEB0;
-    /* 0x0EB4 */ u8 padEB4[0x20];
-    /* 0x0ED4 */ s32 xED4;
-    /* 0x0ED8 */ u8 padED8[0x4];
+    /* 0x0EB0 */ SFD_TREC xEB0;     /* a time record (valid, time and rate read by fn_8027F204 / fn_8027F2D0) */
     /* 0x0EDC */ s32 xEDC;
     /* 0x0EE0 */ s32 xEE0;
     /* 0x0EE4 */ u8 padEE4[0x4];
@@ -578,7 +628,7 @@ typedef struct SFD_OBJ {
     /* 0x1090 */ s32 x1090;
     /* 0x1094 */ u8 pad1094[0x4];
     /* 0x1098 */ SFD_SYNC sync;       /* playback synchronisation */
-    /* 0x1268 */ u8 pad1268[0x100];
+    /* 0x1268 */ SFD_X1268 x1268[64]; /* picture-time ring */
     /* 0x1368 */ SFD_HOOKREC x1368;   /* stream-data hook records (lbl_80489FE4) */
     /* 0x1374 */ SFD_HOOKREC x1374;
     /* 0x1380 */ s32 x1380;
@@ -592,7 +642,9 @@ typedef struct SFD_OBJ {
     /* 0x1FD8 */ SFD_TR tr[9];  /* transfer driver slots (SFD_TR_NUM) */
     /* 0x223C */ u8 pad223C[0x4];
     /* 0x2240 */ SFMPS_WORK mps;       /* MPS driver work (tr[1].hn) */
-    /* 0x23A0 */ u8 pad23A0[0x220];  /* (SFMPS_WORK is 0x15C bytes, padded to 0x160) */
+    /* 0x23A0 */ u8 pad23A0[0xB0];   /* (SFMPS_WORK is 0x15C bytes, padded to 0x160) */
+    /* 0x2450 */ SFMPV_WORK mpv;       /* MPV driver work (tr[2].hn) */
+    /* 0x2558 */ u8 pad2558[0x68];
     /* 0x25C0 */ SFADXT_WORK adxt;     /* ADX driver work (tr[3].hn) */
     /* 0x261C */ SFADXT_CB adxcb;      /* ADX callback table (tr[7].hn) */
     /* 0x2634 */ u8 pad2634[0x4];
@@ -615,8 +667,8 @@ typedef struct SFD_OBJ {
     /* 0x2770 */ u64 x2770;
     /* 0x2778 */ s32 x2778;
     /* 0x277C */ f32 x277C;
-    /* 0x2780 */ u32 x2780[9];        /* saved and restored with x27A4 / x27AC (fn_80279DD0, fn_80279E98) */
-    /* 0x27A4 */ u8 x27A4[8];
+    /* 0x2780 */ SFD_X2780 x2780;     /* saved and restored with x27A4 / x27AC (fn_80279DD0, fn_80279E98) */
+    /* 0x27A4 */ s32 x27A4[2];        /* the two work frames (fn_80277C5C) */
     /* 0x27AC */ s32 x27AC[16];        /* initial x08 of the frame slots */
     /* 0x27EC */ s32 x27EC;
     /* 0x27F0 */ s32 x27F0;

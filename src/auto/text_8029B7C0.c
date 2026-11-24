@@ -1,5 +1,6 @@
 /* Functions from 0x8029B7C0 to 0x8029C4B0, a part of text_80299FCC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "nw4r/snd_SoundThread.h"
 #include "nw4r/snd_EnvGenerator.h"
 #include "nw4r/snd_DvdSoundArchive.h"
 #include "nw4r/snd_BasicSound.h"
@@ -24,9 +25,9 @@ void *__dt__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void *,s32);
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
 M2C_UNK __register_global_object(void *,void *,void *);
-s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-M2C_UNK OSLockMutex(s32);
-M2C_UNK OSUnlockMutex(s32);
+SndSoundThread *GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
+M2C_UNK OSLockMutex(OSMutex *);
+M2C_UNK OSUnlockMutex(OSMutex *);
 }
 
 static inline s32 GetPriority(BasicSound *obj) {
@@ -531,12 +532,12 @@ s32 AppendSound__Q44nw4r3snd6detail19ExternalSoundPlayerFPQ44nw4r3snd6detail10Ba
   BasicSound *obj;
   s32 sum2;
   s32 priority;
-  OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+  OSLockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
   sum2 = arg1->mPriority + arg1->mAmbientParam.priority;
   priority = (sum2 > 127) ? (127) : ((sum2 < 0) ? (0) : (sum2));
   if ((arg0->mPlayableCount) == 0)
   {
-    OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+    OSUnlockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
     return 0;
   }
   while ((s32)arg0->mSoundList.mSize >= arg0->mPlayableCount)
@@ -559,12 +560,12 @@ s32 AppendSound__Q44nw4r3snd6detail19ExternalSoundPlayerFPQ44nw4r3snd6detail10Ba
 
     if (!obj)
     {
-      OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+      OSUnlockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
       return 0;
     }
     if (priority < GetPriority(obj))
     {
-      OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+      OSUnlockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
       return 0;
     }
     UpdatePriorityObj(obj);
@@ -573,7 +574,7 @@ s32 AppendSound__Q44nw4r3snd6detail19ExternalSoundPlayerFPQ44nw4r3snd6detail10Ba
   pos.mPointer = &arg0->mSoundList.mNode;
   Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(&arg0->mSoundList, &pos, &arg1->mExtSoundPlayerPlayLink);
   AttachExternalSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail19ExternalSoundPlayer(arg1, arg0);
-  OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+  OSUnlockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
   return 1;
 }
 
@@ -624,8 +625,8 @@ s32 detail_CanPlaySound__Q44nw4r3snd6detail19ExternalSoundPlayerFi(ExternalSound
     return 1;
 }
 
-M2C_UNK OSLockMutex(s32);
-M2C_UNK OSUnlockMutex(s32);
+M2C_UNK OSLockMutex(OSMutex *);
+M2C_UNK OSUnlockMutex(OSMutex *);
 
 /* vtables of this file's classes */
 void CancelAsync__Q34nw4r2ut13DvdFileStreamFPFlPQ34nw4r2ut8IOStreamPv_vPv();

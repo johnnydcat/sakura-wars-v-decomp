@@ -1,5 +1,6 @@
 /* Functions from 0x802A6A80 to 0x802A6DD8, a part of text_802A6A80.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "nw4r/snd_SoundThread.h"
 
 void fn_802A2530(void *arg0);
 
@@ -17,7 +18,7 @@ struct SoundHandle802A6AB0 {
 /* the object __ct__Q34nw4r3snd9SoundHeapFv constructs: vtable lbl_80415DA8, a mutex at +4, the task list at +0x1C */
 typedef struct TaskList802A6B50 {
     void **vtable;
-    u8 mutex[0x18];
+    OSMutex mutex;
     u8 list;
 } TaskList802A6B50;
 
@@ -69,7 +70,7 @@ void *__ct__Q34nw4r3snd9SoundHeapFv(TaskList802A6B50 *arg0) {
 
     arg0->vtable = lbl_80415DA8;
     __ct__Q44nw4r3snd6detail9FrameHeapFv(&arg0->list);
-    OSInitMutex(arg0->mutex);
+    OSInitMutex(&arg0->mutex);
     return arg0;
 }
 
@@ -97,13 +98,13 @@ void Create__Q34nw4r3snd9SoundHeapFPvUl(TaskList802A6B50 *arg0) {
 
 s32 Alloc__Q34nw4r3snd9SoundHeapFUl(TaskList802A6B50 *arg0, s32 arg1) {
     s32 Alloc__Q44nw4r3snd6detail9FrameHeapFUlPFPvUlPv_vPv(void *, s32, void (*)(), s32);
-    M2C_UNK OSLockMutex(s32);
-    M2C_UNK OSUnlockMutex(s32);
+    M2C_UNK OSLockMutex(OSMutex *);
+    M2C_UNK OSUnlockMutex(OSMutex *);
     void DisposeCallbackFunc__Q34nw4r3snd9SoundHeapFPvUlPv();
-    s32 lock;
+    OSMutex *lock;
     s32 ret;
 
-    lock = (s32) arg0->mutex;
+    lock = &arg0->mutex;
     OSLockMutex(lock);
     ret = Alloc__Q44nw4r3snd6detail9FrameHeapFUlPFPvUlPv_vPv(&arg0->list, arg1, DisposeCallbackFunc__Q34nw4r3snd9SoundHeapFPvUlPv, 0);
     OSUnlockMutex(lock);
@@ -112,12 +113,12 @@ s32 Alloc__Q34nw4r3snd9SoundHeapFUl(TaskList802A6B50 *arg0, s32 arg1) {
 
 s32 SaveState__Q34nw4r3snd9SoundHeapFv(TaskList802A6B50 *arg0) {
     s32 SaveState__Q44nw4r3snd6detail9FrameHeapFv(void *);
-    M2C_UNK OSLockMutex(s32);
-    M2C_UNK OSUnlockMutex(s32);
-    s32 lock;
+    M2C_UNK OSLockMutex(OSMutex *);
+    M2C_UNK OSUnlockMutex(OSMutex *);
+    OSMutex *lock;
     s32 ret;
 
-    lock = (s32) arg0->mutex;
+    lock = &arg0->mutex;
     OSLockMutex(lock);
     ret = SaveState__Q44nw4r3snd6detail9FrameHeapFv(&arg0->list);
     OSUnlockMutex(lock);
@@ -126,16 +127,16 @@ s32 SaveState__Q34nw4r3snd9SoundHeapFv(TaskList802A6B50 *arg0) {
 
 void LoadState__Q34nw4r3snd9SoundHeapFi(TaskList802A6B50 *arg0, s32 arg1) {
     M2C_UNK LoadState__Q44nw4r3snd6detail9FrameHeapFi(void *, s32);
-    s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-    M2C_UNK OSLockMutex(s32);
-    M2C_UNK OSUnlockMutex(s32);
-    s32 temp_r31;
+    SndSoundThread *GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
+    M2C_UNK OSLockMutex(OSMutex *);
+    M2C_UNK OSUnlockMutex(OSMutex *);
+    OSMutex *temp_r31;
 
-    temp_r31 = (s32) arg0->mutex;
+    temp_r31 = &arg0->mutex;
     OSLockMutex(temp_r31);
-    OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+    OSLockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
     LoadState__Q44nw4r3snd6detail9FrameHeapFi(&arg0->list, arg1);
-    OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+    OSUnlockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
     OSUnlockMutex(temp_r31);
 }
 

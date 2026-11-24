@@ -286,8 +286,8 @@ s32 fn_80275098(SFD_OBJ *arg0) {
             }
             if (ok) {
                 fn_80270988((s32)arg0, next, 1);
-                if (arg0->xED4 != 0x7FFFFFFF) {
-                    arg0->xEB0 = 1;
+                if (arg0->xEB0.time != 0x7FFFFFFF) {
+                    arg0->xEB0.valid = 1;
                 }
             }
         }

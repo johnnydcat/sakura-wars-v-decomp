@@ -1,19 +1,8 @@
 /* Functions from 0x80356870 to 0x8035731C, split off text_8033B550.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 #include "revolution/esp.h"
+#include "revolution/os.h"
 /* view structs (m2: per-function views of raw-offset accesses) */
-/* OSAlarm (OS library alarm, 0x30 bytes) */
-typedef struct OSAlarm OSAlarm;
-struct OSAlarm {
-    /* 0x00 */ void (*handler)(OSAlarm *alarm, void *context);
-    /* 0x04 */ u32 tag;
-    /* 0x08 */ s64 fire;
-    /* 0x10 */ OSAlarm *prev;
-    /* 0x14 */ OSAlarm *next;
-    /* 0x18 */ s64 period;
-    /* 0x20 */ s64 start;
-    /* 0x28 */ void *userData;
-};
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80357050_params T_fn_80357050_params;
 #define T_fn_80357050_params_MEMBERS \
@@ -44,6 +33,8 @@ static inline s32 PlayTimeQuery(void *ticket, s32 *type, s32 *remain) {
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
+OSThreadQueue __OSActiveThreadQueue : 0x800000DC; /* OS globals in low memory */
+void *__OSArenaHi : 0x80003128;
 
 s32 NANDPrivateCreate(void *arg0, s32 arg1, s32 arg2);
 
@@ -80,10 +71,10 @@ void __OSReturnToMenuForError(void);
 
 void __OSHotResetForError(void);
 
-s32 OSCreateThread(void *arg0, void *arg1, void *arg2, void *arg3, u32 arg4, s32 arg5, s32 arg6);
+s32 OSCreateThread(OSThread *arg0, void *arg1, void *arg2, void *arg3, u32 arg4, s32 arg5, s32 arg6);
 
-s32 OSResumeThread(void *arg0);
-s32 OSSuspendThread(s32 arg0);
+s32 OSResumeThread(OSThread *arg0);
+s32 OSSuspendThread(OSThread *arg0);
 
 s32 __OSSetVIForceDimming(s32 arg0,u32 arg1,u32 arg2);
 
@@ -234,20 +225,20 @@ s32 __OSPlayTimeRebootThread(void) {
 
 void __OSPlayTimeAlarmExpired(void) {
 extern void (*__OSExpireCallback)(void);
-s32 OSSuspendThread(s32); void __OSHotResetForError(void);
-s32 OSCreateThread(void *, void *, void *, void *, u32, s32, s32);
-s32 OSResumeThread(void *);
-s32 thread; u32 memSize; void *arenaHi; void *stack;
+s32 OSSuspendThread(OSThread *); void __OSHotResetForError(void);
+s32 OSCreateThread(OSThread *, void *, void *, void *, u32, s32, s32);
+s32 OSResumeThread(OSThread *);
+OSThread *thread; u32 memSize; void *arenaHi; void *stack;
 if (__OSExpireCallback != NULL) { __OSExpireCallback(); return; }
-for(thread=*(s32*)0x800000DC;thread!=0;thread=*(s32*)(thread+0x2FC)) OSSuspendThread(thread);
+for(thread=__OSActiveThreadQueue.head;thread!=0;thread=thread->nextActive) OSSuspendThread(thread);
 memSize = 0x320 + 0x1000;
-arenaHi = *(void **)0x80003128;
+arenaHi = __OSArenaHi;
 arenaHi = (void *)((u32)arenaHi - memSize);
-thread = (s32)arenaHi;
+thread = (OSThread *)arenaHi;
 arenaHi = (void *)((u32)arenaHi + 0x320);
 stack = arenaHi;
-if (!OSCreateThread((void *)thread,__OSPlayTimeRebootThread,NULL,(void *)((u32)stack + 0x1000),0x1000,0,0)) __OSHotResetForError();
-OSResumeThread((void *)thread);
+if (!OSCreateThread(thread,__OSPlayTimeRebootThread,NULL,(void *)((u32)stack + 0x1000),0x1000,0,0)) __OSHotResetForError();
+OSResumeThread(thread);
 }
 
 M2C_UNK __OSGetPlayTime(ESTicketView *arg0, s32 *arg1, s32 *arg2) {

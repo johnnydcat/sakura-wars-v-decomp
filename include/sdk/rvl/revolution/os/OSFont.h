@@ -1,5 +1,11 @@
 #include "revolution/types.h"
 
+/* font sizes (zeldaret_tp revolution/os/OSFont.h, CC0) */
+#define OS_FONT_SIZE_ANSI (288 + 131072)    /* 9 sheets */
+#define OS_FONT_SIZE_SJIS (3840 + 1179648)  /* 1 sheet */
+#define OS_FONT_ROM_SIZE_ANSI 0x03000
+#define OS_FONT_ROM_SIZE_SJIS 0x4D000
+
 typedef struct OSFontHeader {
     u16 fontType;
     u16 firstChar;
