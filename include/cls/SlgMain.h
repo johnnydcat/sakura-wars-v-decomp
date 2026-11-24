@@ -33,10 +33,14 @@ typedef struct Obj80405F50_f7C Obj80405F50_f7C;
     u8 p0[0x4C]; \
     s32 f4C;
 struct Obj80405F50_f7C { Obj80405F50_f7C_MEMBERS };
+/* Obj80405F50_f9C: SlgMain.f9C, the sound manager (SlgSoundMan_ctor, alloc size 0x5C; auto/text_801A0478.cpp views
+ * f48..f50 as its three sound objects) */
 typedef struct Obj80405F50_f9C Obj80405F50_f9C;
 #define Obj80405F50_f9C_MEMBERS \
     u8 p0[0x48]; \
-    void *f48;
+    void *f48; \
+    u8 p4C[0x4]; \
+    s32 f50; /* passed to SlgSound_Play (auto/text_801836DC.cpp) */
 struct Obj80405F50_f9C { Obj80405F50_f9C_MEMBERS };
 /* SlgMain: vtable SlgMain_vtbl (auto/text_8019B438.cpp); ctor/dtor SlgMain_ctor; alloc size 0xBC; base GnkTask */
 #define Obj80405F50_MEMBERS \

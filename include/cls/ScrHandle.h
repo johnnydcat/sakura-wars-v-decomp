@@ -21,7 +21,7 @@ struct ScrHandle_f664 { ScrHandle_f664_MEMBERS };
     void *f10; \
     s32 f14; /* script id */ \
     s32 f18; /* entry offset in the script file (ScrBinRef_FindFunction) */ \
-    union { s32 f1C; f32 f1C_f; }; \
+    union { s32 f1C; f32 f1C_f; struct ScriptCommand5720 *f1C_cmd; /* the current command object (ScrHandle_ExecInstruction; C++ class in auto/text_800A2FC0.c) */ }; \
     s32 f20; /* index into the f24 stack (wraps at 64) */ \
     u8 f24[64][0x14]; /* argument stack: 64 0x14-byte script values (struct Variant; ctor Variant_ctor, dtor Variant_dtor) */ \
     s32 f524; \

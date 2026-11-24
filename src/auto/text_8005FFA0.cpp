@@ -31,8 +31,6 @@ typedef struct AbkAction621 {
 typedef struct Obj803E7038_f2C Obj803E7038_f2C;
 typedef struct Obj803E7038_f28 Obj803E7038_f28;
 typedef struct Obj803E7078_f2C Obj803E7078_f2C;
-typedef struct T_fn_800605F0_arg1_f44 T_fn_800605F0_arg1_f44;
-typedef struct T_fn_800605F0_arg1_f48 T_fn_800605F0_arg1_f48;
 #define Obj803E7038_f2C_MEMBERS \
     u32 f0; \
     u32 f4;
@@ -53,21 +51,6 @@ struct Obj803E7038_f28 { Obj803E7038_f28_MEMBERS };
     u32 f4; \
     u32 f8;
 struct Obj803E7078_f2C { Obj803E7078_f2C_MEMBERS };
-#define T_fn_800605F0_arg1_f44_MEMBERS \
-    u8 p0[0x48]; \
-    struct T_fn_800605F0_arg1_f48 *f48;
-struct T_fn_800605F0_arg1_f44 { T_fn_800605F0_arg1_f44_MEMBERS };
-#define T_fn_800605F0_arg1_f48_MEMBERS \
-    u8 p0[0x44]; \
-    struct T_fn_800605F0_arg1_f44 *f44;
-struct T_fn_800605F0_arg1_f48 { T_fn_800605F0_arg1_f48_MEMBERS };
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800605F0_arg1_2 T_fn_800605F0_arg1_2;
-typedef struct T_fn_800605F0_arg1_2 {
-    u8 p0[0x44];
-    T_fn_800605F0_arg1_f44 *f44;
-    T_fn_800605F0_arg1_f48 *f48;
-} T_fn_800605F0_arg1_2;
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -328,11 +311,11 @@ void *Obj803E70B8_ctor(Obj803E70B8 *arg0) {
 
     arg0->fE0 = Obj803E70B8_vtbl;
     Obj803E70C4_ctor(((Obj803E70C4 *)arg0));
-    Obj803E70C4_ctor((Obj803E70C4 *)&arg0->f70);
+    Obj803E70C4_ctor(&arg0->f70);
     arg0->f44 = 0;
-    arg0->f48 = (s32)&arg0->f70;
-    arg0->fB4 = arg0;
-    arg0->fB8 = 0;
+    arg0->f48 = &arg0->f70;
+    arg0->f70.f44 = (Obj803E70C4 *)arg0; /* the list object is the first node */
+    arg0->f70.f48 = 0;
     return arg0;
 }
 
@@ -341,7 +324,7 @@ void *Obj803E70B8_dtor(Obj803E70B8 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->f48 = 0;
-        arg0->fB4 = 0;
+        arg0->f70.f44 = 0;
         Obj803E70C4_dtor(&arg0->f70, -1);
         Obj803E70C4_dtor(arg0, -1);
         if (arg1 > 0) {
@@ -351,34 +334,25 @@ void *Obj803E70B8_dtor(Obj803E70B8 *arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct V_fn_800605AC_var_r5 {
-    u8 p0[0x48];
-    void * f48;
-} V_fn_800605AC_var_r5;
-typedef struct V_fn_800605AC_arg1 {
-    u8 p0[0x44];
-    void * f44;
-    void * f48;
-} V_fn_800605AC_arg1;
-s32 Obj803E70B8_Append(Obj803E70B8 *arg0, V_fn_800605AC_arg1 *arg1) {
-    V_fn_800605AC_var_r5 *node;
+s32 Obj803E70B8_Append(Obj803E70B8 *arg0, Obj803E70C4 *arg1) {
+    Obj803E70C4 *node;
 
-    for (node = (V_fn_800605AC_var_r5 *)(((void *)arg0->f48)); node != NULL; node = (V_fn_800605AC_var_r5 *)((node->f48))) {
-        if (node == ((void *)arg1)) {
+    for (node = arg0->f48; node != NULL; node = node->f48) {
+        if (node == arg1) {
             return 1;
         }
     }
-    node = (V_fn_800605AC_var_r5 *)arg0->fB4;
+    node = arg0->f70.f44;
     node->f48 = arg1;
     arg1->f44 = node;
     arg1->f48 = &arg0->f70;
-    arg0->fB4 = arg1;
+    arg0->f70.f44 = arg1;
     return 1;
 }
 
-void Obj803E70B8_Remove(void *arg0, T_fn_800605F0_arg1_2 *arg1) {
-    T_fn_800605F0_arg1_f44 *temp_r3;
-    T_fn_800605F0_arg1_f48 *temp_r3_2;
+void Obj803E70B8_Remove(void *arg0, Obj803E70C4 *arg1) {
+    Obj803E70C4 *temp_r3;
+    Obj803E70C4 *temp_r3_2;
 
     temp_r3 = arg1->f44;
     if (temp_r3 != NULL) {

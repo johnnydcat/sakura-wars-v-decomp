@@ -8,6 +8,7 @@
 #include "cls/AbsFile.h"
 #include "cls/GnkTask.h"
 #include "cls/SlgFile.h"
+#include "cls/SlgMain.h"
 #include "cls/S800A4098.h"
 #include "cls/S800A40AC.h"
 #include "cpp/IzBase.hpp"
@@ -30,7 +31,6 @@ typedef struct SlgEvtHeapSpec { s32 mode; s32 size; } SlgEvtHeapSpec;
 typedef struct SlgEvtHeapConfig { SlgEvtHeapSpec heap[5]; } SlgEvtHeapConfig;
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct S801849A0_f58 S801849A0_f58;
 typedef struct T_lbl_8056FF94 T_lbl_8056FF94;
@@ -38,12 +38,7 @@ typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_fn_801836EC_p T_fn_801836EC_p;
 typedef struct T_fn_8018401C_entry T_fn_8018401C_entry;
 typedef struct T_fn_8018401C_obj T_fn_8018401C_obj;
-typedef struct T_GetUnk9C_ret T_GetUnk9C_ret;
 typedef struct T_fn_80184E94_arg1 T_fn_80184E94_arg1;
-#define T_lbl_8056FF88_MEMBERS \
-    u8 p0[0x9C]; \
-    struct T_GetUnk9C_ret *f9C;
-struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x64]; \
     void *f64; \
@@ -76,10 +71,6 @@ struct T_fn_8018401C_entry { T_fn_8018401C_entry_MEMBERS };
     u8 p0[0x8]; \
     s32 f8;
 struct T_fn_8018401C_obj { T_fn_8018401C_obj_MEMBERS };
-#define T_GetUnk9C_ret_MEMBERS \
-    u8 p0[0x50]; \
-    s32 f50;
-struct T_GetUnk9C_ret { T_GetUnk9C_ret_MEMBERS };
 #define T_fn_80184E94_arg1_MEMBERS \
     u8 p0[0x8]; \
     u32 f8;
@@ -100,7 +91,7 @@ extern T_lbl_8056FFBC *gSlgWork;
 
 M2C_UNK IzTask_Phase2Pre();
 extern T_lbl_8056FF68 *gSlgFlag;
-extern T_lbl_8056FF88 *gSlgMain;
+extern SlgMain *gSlgMain;
 
 void *ScrSystem_Get(void);
 void ScrSystem_UnregisterModule(void *, s32);
@@ -116,8 +107,8 @@ void *GnkTask_New(s32);
 
 M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
 
-static inline T_GetUnk9C_ret *GetUnk9C(void) {
-    extern T_lbl_8056FF88 *gSlgMain;
+static inline Obj80405F50_f9C *GetUnk9C(void) {
+    extern SlgMain *gSlgMain;
 
     return gSlgMain != NULL ? gSlgMain->f9C : 0;
 }

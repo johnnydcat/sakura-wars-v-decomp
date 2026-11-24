@@ -2,7 +2,7 @@
 #define CLS_OBJ803E70C4_H
 /* Obj803E70C4: vtable Obj803E70C4_vtbl (auto/text_8005FFA0.cpp); ctor/dtor Obj803E70C4_ctor */
 #define Obj803E70C4_MEMBERS \
-    u8 p0[0x10]; \
+    f32 f0[4]; /* the position the collision queries copy in (auto/text_801C8D28.c) */ \
     f32 f10; \
     u8 p14[0xC]; \
     f32 f20; \
@@ -10,21 +10,15 @@
     s32 f30; \
     u8 p34[0xC]; \
     s32 f40; \
-    s32 f44; \
-    s32 f48; \
+    struct Obj803E70C4 *f44; /* the previous node (Obj803E70B8_Append / Obj803E70B8_Remove) */ \
+    struct Obj803E70C4 *f48; /* the next node */ \
     u8 f4C[0x20]; /* embedded 0x20-byte object: CollCalcBounds(&f4C, this) */ \
     void *f6C;
 typedef struct Obj803E70C4 { Obj803E70C4_MEMBERS } Obj803E70C4;
 /* Obj803E70B8: vtable Obj803E70B8_vtbl (auto/text_8005FFA0.cpp); ctor/dtor Obj803E70B8_ctor; alloc size 0xE4; base Obj803E70C4 */
 #define Obj803E70B8_MEMBERS \
     Obj803E70C4_MEMBERS \
-    s32 f70; \
-    s32 f74; \
-    s32 f78; \
-    u8 p7C[0x38]; \
-    void *fB4; \
-    s32 fB8; \
-    u8 pBC[0x24]; \
+    struct Obj803E70C4 f70; /* embedded node: the list's terminator; f70.f44 = the last node appended (Obj803E70B8_Append) */ \
     void *fE0;
 typedef struct Obj803E70B8 { Obj803E70B8_MEMBERS } Obj803E70B8;
 /* SlgCollisionObj: vtable SlgCollisionObj_vtbl (auto/text_80174E00.c); ctor/dtor SlgCollisionObj_ctor, SlgCollisionObj_ctor2; base Obj803E70C4 */

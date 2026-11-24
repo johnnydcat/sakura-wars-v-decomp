@@ -5,15 +5,11 @@
 #include "cls/S800241D8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct S800241D8_f30 S800241D8_f30;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 typedef struct Obj803E6978_f8 Obj803E6978_f8;
 typedef struct Obj803E6978_f8_f10 Obj803E6978_f8_f10;
 typedef struct T_fn_80051A70_v70 T_fn_80051A70_v70;
 typedef struct T_fn_8005268C_pair T_fn_8005268C_pair;
-#define S800241D8_f30_MEMBERS \
-    u32 f0;
-struct S800241D8_f30 { S800241D8_f30_MEMBERS };
 /* T_lbl_805709A0_f24: the camera object of gHyCurrentEnv (two vectors at 0xC0 and 0xD0) */
 typedef struct T_lbl_805709A0_f24 { u8 p0[0xC0]; f32 fC0[4]; f32 fD0[4]; } T_lbl_805709A0_f24;
 #define T_lbl_805709A0_MEMBERS \
@@ -270,11 +266,6 @@ s32 AbkAction105_GetType(void) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct T_fn_80051530_f28 {
-    u8 pad0[0x30];
-    struct S800241D8_f30 *f30;
-} T_fn_80051530_f28;
-
 typedef struct T_fn_80051530_p {
     u32 f0;
     u8 pad4[0x40];
@@ -293,7 +284,7 @@ f32 duration; f32 frameTime;
 u32 swapWord; f32 swapRaw; u32 off; u32 w2; u32 u2; f32 v2;
 if(arg0->f0&0x40000000)return;
 initial=arg0->f2C;
-T_fn_80051530_f28 *res=(T_fn_80051530_f28 *)arg0->f28; /* AbkAction105.f28 is void * in the header */
+S800241D8 *res=(S800241D8 *)arg0->f28; /* AbkAction105.f28 is void * in the header */
 count=(s32)ABDA_SWAP32(res->f30->f0);
 if((s32)SwapU32_80048E44(initial->fAC)==1){
 arg0->f90=SwapU32_80048E44(initial->fC0);

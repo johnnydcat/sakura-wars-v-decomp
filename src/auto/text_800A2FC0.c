@@ -47,6 +47,9 @@
     s32 f78; \
     s32 f7C;
 typedef struct IzTask { Obj80439F30_MEMBERS } IzTask;
+#pragma cplusplus on
+struct ScriptCommand5720; /* the C++ command class defined below; ScrHandle.f1C_cmd points to it */
+#pragma cplusplus reset
 #include "cls/ScrHandle.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T800A6D68_cur: object behind GnuFileCache_Phase2Pre:cur, GnuFileCache_ExecStore:arg1, fn_800A73C4:arg1, GnuFileCache_ExecFetch:arg1 (+5 more) (inferred from its accesses, s51) */
@@ -331,7 +334,7 @@ typedef struct Variant {
 #include "cpp/GnkTask.hpp"
 struct VAt10 { u8 pad[0x10]; virtual void v01(s32); };
 
-/* the script command object (arg0->f1C) */
+/* the script command object (arg0->f1C_cmd) */
 struct ScriptCommand5720 {
     virtual void destroy(s32);
     virtual void v0C();
@@ -1726,31 +1729,31 @@ again:
             value=0;
             if(code & 0x8000) { value=code & 0xFFF; code &= 0xF000; }
             p=(ScriptCommand5720*)ScrModuleTable_FindInstruction(ScrSystem_Get()->f34,code,arg0,1);
-            arg0->f1C= (s32)(p);
+            arg0->f1C_cmd= p;
             if(!p) { GnkErrorf((char *)lbl_803B8C60.s1B7,code); goto again; }
             p->f298=value;
             if(arg0->f650->f38<=0)
-                ((ScriptCommand5720*)arg0->f1C)->start(arg1,0);
+                arg0->f1C_cmd->start(arg1,0);
         }
-        p=((ScriptCommand5720*)arg0->f1C);
+        p=arg0->f1C_cmd;
         if(p) {
             if(arg0->f650->f1C<=0 || (p->f2BC&0x1000))
                 (p->*p->state)();
-            { ScriptCommand5720 *cmd=(ScriptCommand5720*)arg0->f1C; if(cmd->f2BC&0x40) arg0->f4|=0x08000000; }
-            p=((ScriptCommand5720*)arg0->f1C);
+            { ScriptCommand5720 *cmd=arg0->f1C_cmd; if(cmd->f2BC&0x40) arg0->f4|=0x08000000; }
+            p=arg0->f1C_cmd;
             if(p->f2BC&0x80) {
                 if(arg0->f654==0) {
                     if(arg0->f650->f38<=0) p->record();
-                    p=((ScriptCommand5720*)arg0->f1C);
+                    p=arg0->f1C_cmd;
                     if(!(p->f2BC&0x8000)) {
                         ScrValue_Assign(&arg0->f24[arg0->f20++],&p->f29C);
                         if(arg0->f20>=0x40) { GnkErrorf(lbl_803EC038); arg0->f20=0; }
                     }
                 }
-                p=((ScriptCommand5720*)arg0->f1C);
+                p=arg0->f1C_cmd;
                 stop=p->f2BC&0x20;
                 p->finish();
-                p=((ScriptCommand5720*)arg0->f1C);
+                p=arg0->f1C_cmd;
                 if(!(p->f2BC&1) && p) p->destroy(1);
                 arg0->f1C=0;
                 if(!arg0->f654 && !(arg0->f4&0x08000000) && !stop) goto again;
