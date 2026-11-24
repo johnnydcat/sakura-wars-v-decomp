@@ -45,7 +45,7 @@ typedef struct Obj803E72A8_fF0 {
     void *fFC; \
     s32 f100; \
     void *f104; \
-    void *f108; \
+    struct GnkDebugMenuBase *f108; \
     void *f10C; \
     void *f110; \
     void *f114; \
@@ -60,7 +60,7 @@ typedef struct Obj803E72A8_fF0 {
     void *f138; \
     s32 f13C;
 #define Obj803E71D0_MEMBERS_FROM_F144 \
-    void *f144; \
+    struct GnkDebugMenuBase *f144; \
     Obj803E71D0_MEMBERS_F148
 /* f148..f188 (GnkDebugLight overlays an embedded object on them) */
 #define Obj803E71D0_MEMBERS_F148 \
@@ -70,7 +70,7 @@ typedef struct Obj803E72A8_fF0 {
     u32 f154; \
     void *f158; \
     union { f32 f15C; void *f15C_p; }; \
-    union { void *f160; f32 f160_f; }; \
+    union { struct MrsDebugGamma *f160; f32 f160_f; };   /* MrsDebugScene: the gamma item (MrsDebugGamma_ApplyEntry) */ \
     f32 f164; \
     f32 f168; \
     f32 f16C; \

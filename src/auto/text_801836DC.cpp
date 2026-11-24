@@ -29,17 +29,6 @@ extern "C" {
 typedef struct SlgEvtHeapSpec { s32 mode; s32 size; } SlgEvtHeapSpec;
 typedef struct SlgEvtHeapConfig { SlgEvtHeapSpec heap[5]; } SlgEvtHeapConfig;
 /* structs of this unit (struct conversion, hgen) */
-/* S801848C8: first parameter of SlgEvent_AddSimpleNotice, SlgEvent_PlayLinkedSe, SlgEvent_HasSimpleNotice, SlgEvent_LinkSeToNotice, SlgEvent_UnlinkSeFromNotice (merged) */
-typedef struct S801848C8 {
-    u8 p0[0x5C];
-    struct T_fn_80184964_e *f5C;
-    struct T_fn_80184A00_e *f60;
-} S801848C8;
-/* S801849A0: first parameter of fn_801849A0 */
-#define S801849A0_MEMBERS \
-    u8 p0[0x58]; \
-    struct S801849A0_f58 *f58;
-typedef struct S801849A0 { S801849A0_MEMBERS } S801849A0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
@@ -49,10 +38,6 @@ typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_fn_801836EC_p T_fn_801836EC_p;
 typedef struct T_fn_8018401C_entry T_fn_8018401C_entry;
 typedef struct T_fn_8018401C_obj T_fn_8018401C_obj;
-typedef struct T_fn_801848C8_temp_r3 T_fn_801848C8_temp_r3;
-typedef struct T_fn_80184964_e T_fn_80184964_e;
-typedef struct T_fn_80184A00_e T_fn_80184A00_e;
-typedef struct T_fn_80184B1C_e T_fn_80184B1C_e;
 typedef struct T_GetUnk9C_ret T_GetUnk9C_ret;
 typedef struct T_fn_80184E94_arg1 T_fn_80184E94_arg1;
 #define T_lbl_8056FF88_MEMBERS \
@@ -91,20 +76,6 @@ struct T_fn_8018401C_entry { T_fn_8018401C_entry_MEMBERS };
     u8 p0[0x8]; \
     s32 f8;
 struct T_fn_8018401C_obj { T_fn_8018401C_obj_MEMBERS };
-typedef struct T_fn_801848C8_temp_r3 { union { struct T_fn_801848C8_temp_r3 *f0; void *f0_1; }; s32 f4; f32 f8; s32 fC; s32 f10; } T_fn_801848C8_temp_r3;
-#define T_fn_80184964_e_MEMBERS \
-    struct T_fn_80184964_e *f0; \
-    u8 p4[0x8]; \
-    s32 fC; \
-    s32 f10;
-struct T_fn_80184964_e { T_fn_80184964_e_MEMBERS };
-typedef struct T_fn_80184A00_e { union { struct T_fn_80184A00_e *f0; void *f0_1; }; s32 f4; s32 f8; s32 fC; } T_fn_80184A00_e;
-#define T_fn_80184B1C_e_MEMBERS \
-    struct T_fn_80184B1C_e *f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC;
-struct T_fn_80184B1C_e { T_fn_80184B1C_e_MEMBERS };
 #define T_GetUnk9C_ret_MEMBERS \
     u8 p0[0x50]; \
     s32 f50;
@@ -715,39 +686,39 @@ void SlgEvent_AbsPlayEnd(SlgEvent *arg0) {
 
 void SlgEvent_ClearSimpleNotices(SlgEvent *arg0) {
     M2C_UNK GnkDelete(void *);
-    void *next;
-    void *e;
+    SlgEventNotice *next;
+    SlgEventNotice *e;
 
     e = arg0->f5C;
     while (e != NULL) {
-        next = *(void **) e;
+        next = e->f0;
         GnkDelete(e);
         e = next;
     }
-    arg0->f5C = NULL;
+    arg0->f5C = 0;
 }
 
-M2C_UNK SlgEvent_AddSimpleNotice(S801848C8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5) {
+M2C_UNK SlgEvent_AddSimpleNotice(SlgEvent *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5) {
     void *GnkNew(s32);
-    void SlgEvent_PlayLinkedSe(s32, s32, s32);
-    T_fn_801848C8_temp_r3 *temp_r3;
+    void SlgEvent_PlayLinkedSe(SlgEvent *, s32, s32);
+    SlgEventNotice *temp_r3;
 
-    SlgEvent_PlayLinkedSe((s32)arg0, arg2, arg3);
-    temp_r3 = (T_fn_801848C8_temp_r3 *)GnkNew(0x14);
+    SlgEvent_PlayLinkedSe(arg0, arg2, arg3);
+    temp_r3 = (SlgEventNotice *)GnkNew(0x14);
     if (temp_r3 == NULL) {
         return 0;
     }
-    temp_r3->f0_1 = arg0->f5C;
+    temp_r3->f0 = arg0->f5C;
     temp_r3->f4 = arg1;
     temp_r3->f8 = arg5;
     temp_r3->fC = arg2;
     temp_r3->f10 = arg3;
-    arg0->f5C = (T_fn_80184964_e *)temp_r3;
+    arg0->f5C = temp_r3;
     return 1;
 }
 
-s32 SlgEvent_HasSimpleNotice(S801848C8 *arg0, s32 arg1, s32 arg2) {
-    T_fn_80184964_e *e;
+s32 SlgEvent_HasSimpleNotice(SlgEvent *arg0, s32 arg1, s32 arg2) {
+    SlgEventNotice *e;
 
     for (e = arg0->f5C; e != NULL; e = e->f0) {
         if (e->fC == arg1 && e->f10 == arg2) {
@@ -757,8 +728,8 @@ s32 SlgEvent_HasSimpleNotice(S801848C8 *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-void fn_801849A0(S801849A0 *arg0) {
-    S801849A0_f58 *temp_r3;
+void fn_801849A0(SlgEvent *arg0) {
+    AbsManager *temp_r3;
 
     temp_r3 = arg0->f58;
     if (temp_r3 != NULL) {
@@ -775,10 +746,10 @@ void SlgEvent_ExecEvent(SlgEvent *arg0, s32 arg1) {
     arg0->state = 1;
 }
 
-s32 SlgEvent_LinkSeToNotice(S801848C8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 SlgEvent_LinkSeToNotice(SlgEvent *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkNew(s32);
-    T_fn_80184A00_e *temp_r3;
-    T_fn_80184A00_e *e;
+    SlgEventSeLink *temp_r3;
+    SlgEventSeLink *e;
 
     for (e = arg0->f60; e != NULL; e = e->f0) {
         if (e->f4 == arg1 && e->f8 == arg2) {
@@ -786,11 +757,11 @@ s32 SlgEvent_LinkSeToNotice(S801848C8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             return 1;
         }
     }
-    temp_r3 = (T_fn_80184A00_e *)GnkNew(0x10);
+    temp_r3 = (SlgEventSeLink *)GnkNew(0x10);
     if (temp_r3 == NULL) {
         return 0;
     }
-    temp_r3->f0_1 = arg0->f60;
+    temp_r3->f0 = arg0->f60;
     arg0->f60 = temp_r3;
     temp_r3->f4 = arg1;
     temp_r3->f8 = arg2;
@@ -798,14 +769,11 @@ s32 SlgEvent_LinkSeToNotice(S801848C8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-typedef struct T_fn_80184AB8_prev {
-    void * f0;
-} T_fn_80184AB8_prev;
-void SlgEvent_UnlinkSeFromNotice(S801848C8 *arg0, s32 arg1, s32 arg2) {
+void SlgEvent_UnlinkSeFromNotice(SlgEvent *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkDelete(void *);
-    T_fn_80184A00_e *e;
-    T_fn_80184AB8_prev *prev;
-    T_fn_80184A00_e *next;
+    SlgEventSeLink *e;
+    SlgEventSeLink *prev;
+    SlgEventSeLink *next;
 
     e = arg0->f60;
     prev = 0;
@@ -822,17 +790,17 @@ void SlgEvent_UnlinkSeFromNotice(S801848C8 *arg0, s32 arg1, s32 arg2) {
             }
             return;
         }
-        prev = (T_fn_80184AB8_prev *)e;
+        prev = e;
         e = next;
     }
 }
 
-void SlgEvent_PlayLinkedSe(S801848C8 *arg0, s32 arg1, s32 arg2) {
+void SlgEvent_PlayLinkedSe(SlgEvent *arg0, s32 arg1, s32 arg2) {
     M2C_UNK SlgSound_Play(s32, s32, s32, s32, s32, f32);
     extern const f32 lbl_805732F4;
-    T_fn_80184B1C_e *e;
+    SlgEventSeLink *e;
 
-    for (e = (T_fn_80184B1C_e *)arg0->f60; e != NULL; e = e->f0) {
+    for (e = arg0->f60; e != NULL; e = e->f0) {
         if (e->f4 == arg1 && e->f8 == arg2) {
             SlgSound_Play(((T_GetUnk9C_ret *)GetUnk9C())->f50, e->fC, 0, 1, -1, lbl_805732F4);
         }
@@ -841,12 +809,12 @@ void SlgEvent_PlayLinkedSe(S801848C8 *arg0, s32 arg1, s32 arg2) {
 
 void SlgEvent_ClearSeLinks(SlgEvent *arg0) {
     M2C_UNK GnkDelete(void *);
-    void *next;
-    void *e;
+    SlgEventSeLink *next;
+    SlgEventSeLink *e;
 
-    e = (void *)arg0->f60;
+    e = arg0->f60;
     while (e != NULL) {
-        next = *(void **) e;
+        next = e->f0;
         if (e != NULL) {
             GnkDelete(e);
         }
@@ -856,9 +824,9 @@ void SlgEvent_ClearSeLinks(SlgEvent *arg0) {
 }
 
 void SlgEvent_SimpleNoticeCallback(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
-    M2C_UNK SlgEvent_AddSimpleNotice(S801848C8 *, s32, s32, s32, s32, f32);
+    M2C_UNK SlgEvent_AddSimpleNotice(SlgEvent *, s32, s32, s32, s32, f32);
     extern s32 gSlgEvent;
-    SlgEvent_AddSimpleNotice((S801848C8 *)gSlgEvent, arg0, arg1, arg2, arg0, arg3);
+    SlgEvent_AddSimpleNotice((SlgEvent *)gSlgEvent, arg0, arg1, arg2, arg0, arg3);
 }
 
 void fn_80184C34(s32 arg0) {
@@ -982,7 +950,7 @@ M2C_UNK IzFree(void *, M2C_UNK);
 
 M2C_UNK GnkDelete(void *);
 
-static void fn_80197728(SlgEvent *arg0) {
+static void fn_80197728(SlgUnitStateBoot *arg0) {
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
     SlgUnit_DeleteAbk((s32)arg0->f4C, 0x2A94);

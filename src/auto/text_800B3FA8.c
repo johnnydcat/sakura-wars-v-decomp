@@ -89,8 +89,8 @@ s32 GnuMdlInfo_Load(GnuMdlInfo *arg0, GnuMdlInfo_f14 *arg1) {
     u32 spC;
     u32 sp8;
     u32 hdr;
-    u8 *t1;
-    u8 *t2;
+    void **t1;
+    void **t2;
     u8 *e;
     GnuMdlInfo_item *rec;
 
@@ -107,19 +107,19 @@ s32 GnuMdlInfo_Load(GnuMdlInfo *arg0, GnuMdlInfo_f14 *arg1) {
     hdr = p->f8;
     v = (GnuMdlInfo_f18 *)((u8 *) p + Swap32_B071C(hdr));
     arg0->f18 = v;
-    t1 = (u8 *)(v + 1);
+    t1 = (void **)(v + 1);
     v->f0 = t1;
-    t2 = t1 + arg0->f18->fC * 4;
+    t2 = t1 + arg0->f18->fC;
     arg0->f18->f4 = t2;
-    obj = (GnuMdlInfo_obj *)(t2 + arg0->f18->fC * 4);
+    obj = (GnuMdlInfo_obj *)(t2 + arg0->f18->fC);
     sp1C = arg0->f18->f8;
     arg0->f18->f8 = __lwbrx(&sp1C, 0);
     for (i = 0; i < arg0->f18->fC; i++) {
-        ((void **) arg0->f18->f0)[i] = obj;
+        arg0->f18->f0[i] = obj;
         obj++;
     }
     for (i = 0; i < arg0->f18->fC; i++) {
-        ((void **) arg0->f18->f4)[i] = obj;
+        arg0->f18->f4[i] = obj;
         obj++;
     }
     base = (GnuMdlInfo_entry *)obj;

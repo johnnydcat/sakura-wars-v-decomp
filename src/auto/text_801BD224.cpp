@@ -418,7 +418,7 @@ void fn_801BD2D4(SlgUnit *arg0) {
     if (arg0->fB4 & 0x10) {
         info = arg0->f21C;
         owner = (T_fn_801BD2D4_owner *)info->f20;
-        if (owner == NULL || (mode = (GnuMdlInfo_f18 *)info->f18) == NULL || mode->fC <= 4) {
+        if (owner == NULL || (mode = info->f18) == NULL || mode->fC <= 4) {
             owner = (T_fn_801BD2D4_owner *)NULL;
         } else {
             owner = owner->f10;

@@ -28,7 +28,6 @@ struct Pool_lbl_803C2E68 {
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct GnuGro3_f58 GnuGro3_f58;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct S801A54EC_f1BC S801A54EC_f1BC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
@@ -60,11 +59,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 pBB4[0x18C]; \
     void **fD40;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define GnuGro3_f58_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8; \
-    s32 fC;
-struct GnuGro3_f58 { GnuGro3_f58_MEMBERS };
 #define T_lbl_8056FF40_MEMBERS \
     u8 p0[0x78]; \
     u64 f78; \
@@ -331,14 +325,14 @@ extern void *SlgUnit_vtbl[];extern const struct Pool_lbl_803C2E68 lbl_803C2E68;
     GnuGro3 *temp_r3_6;
     s32 *temp_r4_8;
     GnuGro3 *temp_r3_7;
-    GnuGro3_f58 *temp_r4_9;
+    void **temp_r4_9;
     GnuGro3 *temp_r3_8;
-    GnuGro3_f58 *temp_r4_11;
+    void **temp_r4_11;
     SlgFreeCursorUnit *temp_r3_9;
     GnuGro3 *temp_r4_10;
-    GnuGro3_f58 *temp_r5_2;
+    void **temp_r5_2;
     GnuGro3 *temp_r4_12;
-    GnuGro3_f58 *temp_r5_3;
+    void **temp_r5_3;
     GnuMdlInfo *temp_r5_4;
     GnuMdlInfo *temp_r5_5;
     void *var_r3;
@@ -576,8 +570,8 @@ block_27:
                         arg0->f22C = var_r5_2;
                         GnuMdlInfo_AttachData(arg0->f21C, 1, (void*)(var_r5_2));
                         temp_r3_6 = (GnuGro3 *)(arg0->f220);
-                        temp_r4_8 = (((s32*)temp_r3_6->f58));
-                        if ((temp_r4_8 == 0) || ((s32) ((s32*)temp_r3_6->f54) == 0)) {
+                        temp_r4_8 = (s32 *)temp_r3_6->f58;
+                        if ((temp_r4_8 == 0) || (temp_r3_6->g3erCount == 0)) {
                             var_r0_3 = (s32)(0);
                         } else {
                             var_r0_3 = (s32)(*temp_r4_8);
@@ -595,11 +589,11 @@ block_27:
                         }
 block_51:
                         temp_r3_7 = (GnuGro3 *)(arg0->f220);
-                        temp_r4_9 = (GnuGro3_f58 *)(((s32*)temp_r3_7->f58));
-                        if ((temp_r4_9 == 0) || ((u32) ((s32*)temp_r3_7->f54) <= 2U)) {
+                        temp_r4_9 = temp_r3_7->f58;
+                        if ((temp_r4_9 == 0) || (temp_r3_7->g3erCount <= 2U)) {
                             var_r0_4 = (s32)(0);
                         } else {
-                            var_r0_4 = (s32)(temp_r4_9->f8);
+                            var_r0_4 = (s32)(temp_r4_9[2]);
                         }
                         if (var_r0_4 != 0) {
                             var_r3_6 = (Obj80406E20_f3F0 *)(GnkNew(0x28));
@@ -609,11 +603,11 @@ block_51:
                             arg0->f3F0 = var_r3_6;
                             if (var_r3_6 != 0) {
                                 temp_r4_10 = (GnuGro3 *)(arg0->f220);
-                                temp_r5_2 = (GnuGro3_f58 *)(((s32*)temp_r4_10->f58));
-                                if ((temp_r5_2 == 0) || ((u32) ((s32*)temp_r4_10->f54) <= 2U)) {
+                                temp_r5_2 = temp_r4_10->f58;
+                                if ((temp_r5_2 == 0) || (temp_r4_10->g3erCount <= 2U)) {
                                     var_r4_2 = (s32)(0);
                                 } else {
-                                    var_r4_2 = (s32)(temp_r5_2->f8);
+                                    var_r4_2 = (s32)(temp_r5_2[2]);
                                 }
                                 ((s32(*)(void*,void*))GnuCcol_Setup)(var_r3_6,(void*)var_r4_2);
                                 arg0->f3F0->f20 = (void *) arg0->f1A8;
@@ -623,11 +617,11 @@ block_51:
                         }
 block_64:
                         temp_r3_8 = (GnuGro3 *)(arg0->f220);
-                        temp_r4_11 = (GnuGro3_f58 *)(((s32*)temp_r3_8->f58));
-                        if ((temp_r4_11 == 0) || ((u32) ((s32*)temp_r3_8->f54) <= 3U)) {
+                        temp_r4_11 = temp_r3_8->f58;
+                        if ((temp_r4_11 == 0) || (temp_r3_8->g3erCount <= 3U)) {
                             var_r0_5 = (s32)(0);
                         } else {
-                            var_r0_5 = (s32)(temp_r4_11->fC);
+                            var_r0_5 = (s32)(temp_r4_11[3]);
                         }
                         if (var_r0_5 != 0) {
                             var_r3_7 = (Obj80406E20_f3F0 *)(GnkNew(0x28));
@@ -637,11 +631,11 @@ block_64:
                             arg0->f3F4 = var_r3_7;
                             if (var_r3_7 != 0) {
                                 temp_r4_12 = (GnuGro3 *)(arg0->f220);
-                                temp_r5_3 = (GnuGro3_f58 *)(((s32*)temp_r4_12->f58));
-                                if ((temp_r5_3 == 0) || ((u32) ((s32*)temp_r4_12->f54) <= 3U)) {
+                                temp_r5_3 = temp_r4_12->f58;
+                                if ((temp_r5_3 == 0) || (temp_r4_12->g3erCount <= 3U)) {
                                     var_r4_3 = (s32)(0);
                                 } else {
-                                    var_r4_3 = (s32)(temp_r5_3->fC);
+                                    var_r4_3 = (s32)(temp_r5_3[3]);
                                 }
                                 ((s32(*)(void*,void*))GnuCcol_Setup)(var_r3_7,(void*)var_r4_3);
                                 arg0->f3F4->f20 = (void *) arg0->f1A8;

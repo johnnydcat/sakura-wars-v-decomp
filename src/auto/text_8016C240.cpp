@@ -1534,8 +1534,8 @@ s32 SlgGarden_solveArmsN(S8016CFC0 *arg0, Obj803EC830 *arg1) {
     if (arg1->f0 == 0x41524D53 && arg0->f78 != 0) {
         raw = arg1->f8;
         if (GnuGro3_Setup(arg0->f78, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0) != 0) {
-            if ((u32)arg0->f78_g->f68 != 0xB) {
-                GnkErrorf(SlgGardenStrings.s3C9, arg0->f78_g->f68, 0xB);
+            if (arg0->f78_g->g3enCount != 0xB) {
+                GnkErrorf(SlgGardenStrings.s3C9, arg0->f78_g->g3enCount, 0xB);
             } else {
                 return 1;
             }

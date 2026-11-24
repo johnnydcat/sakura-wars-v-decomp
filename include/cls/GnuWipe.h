@@ -1,6 +1,8 @@
 #ifndef CLS_OBJ803EC888_H
 #define CLS_OBJ803EC888_H
 #include "cls/GnkTask.h"
+/* QuadVertex: one textured vertex as the wipes hand it to HyPrim_AddTexVerts (position, texture coordinate, colour) */
+typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 /* GnuWipe: vtable GnuWipe_vtbl (auto/text_800BF080.cpp); ctor/dtor GnuWipe_ctor, GnuWipe_dtor; alloc size 0x74; base GnkTask */
 #define GnuWipe_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -45,9 +47,18 @@ typedef struct GnuWipeTexture { GnuWipeTexture_MEMBERS } GnuWipeTexture;
     s32 f80; \
     s32 f84; \
     s32 f88; \
-    u8 *f8C; \
+    struct GnuWipeCircleRing *f8C;   /* f88 rings (GnkNewArray(f88 * 0x5B0)) */ \
     f32 f90;
 typedef struct GnuWipeCircle { GnuWipeCircle_MEMBERS } GnuWipeCircle;
+/* GnuWipeCircleRing: one ring of GnuWipeCircle.f8C: a 60-vertex strip (inner/outer vertex pairs) and the alphas of its two
+   edges (f5A0/f5A4 the new ones, f5A8/f5AC the drawn ones) */
+typedef struct GnuWipeCircleRing {
+    QuadVertex f0[60];
+    s32 f5A0;
+    s32 f5A4;
+    s32 f5A8;
+    s32 f5AC;
+} GnuWipeCircleRing;
 /* GnuWipeFade: vtable GnuWipeFade_vtbl (auto/text_800BFEDC.c); ctor/dtor GnuWipeFade_ctor; alloc size 0x84/0x1000; base GnuWipe */
 #define GnuWipeFade_MEMBERS \
     GnuWipe_MEMBERS \
@@ -62,9 +73,18 @@ typedef struct GnuWipeFade { GnuWipeFade_MEMBERS } GnuWipeFade;
     s32 f74; \
     f32 f78; \
     s32 f7C; \
-    u8 *f80; \
+    struct GnuWipeLineQuad *f80;   /* f7C quads (GnkNewArray(f7C * 0x70)) */ \
     f32 f84; \
     f32 f88; \
     u32 f8C;
 typedef struct GnuWipeLine { GnuWipeLine_MEMBERS } GnuWipeLine;
+/* GnuWipeLineQuad: one band of GnuWipeLine.f80: its 4 vertices and the alphas of its two edges (f60/f64 the new ones,
+   f68/f6C the drawn ones) */
+typedef struct GnuWipeLineQuad {
+    QuadVertex f0[4];
+    s32 f60;
+    s32 f64;
+    s32 f68;
+    s32 f6C;
+} GnuWipeLineQuad;
 #endif

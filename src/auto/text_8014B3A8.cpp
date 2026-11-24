@@ -236,7 +236,7 @@ void SlgArmsBase_Phase3Pre(SlgArmsBase *arg0) {
                             for (p = (Obj804026CC_f1DC *)(((void *)arg0->f60[i]->f1DC)); p != NULL; p = p->f14) {
                                 SlgArmsPrimitiveGauge_Draw(p);
                             }
-                            for (q = (SlgArmsText *)arg0->f60[i]->f1D4; q != NULL; q = (SlgArmsText *)q->fA0) {
+                            for (q = (SlgArmsText *)arg0->f60[i]->f1D4; q != NULL; q = q->fA0) {
                                 SlgArmsText_Draw(q);
                             }
                         }

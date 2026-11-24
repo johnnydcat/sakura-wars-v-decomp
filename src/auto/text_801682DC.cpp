@@ -143,13 +143,13 @@ void SlgArmsText_Coordinate(SlgArmsText *arg0) {
         if (model != NULL) {
             model->slot4();
             mtx = model->f44;
-            if (((u32)arg0->fA4) & 0x10) {
+            if (arg0->fA4 & 0x10) {
                 VModel *vVModel = (VModel *)arg0->fBC;
                 bone = vVModel->slot3(arg0->fC8);
             } else {
                 bone = arg0->fC4;
             }
-            IzMtx_FromAffine2(sp48, GnuSpriteParts_GetNode(((void*)arg0->fBC), bone));
+            IzMtx_FromAffine2(sp48, GnuSpriteParts_GetNode(arg0->fBC, bone));
             IzMtx_Concat(sp18, mtx, sp48);
             IzMtx_GetTrans(sp8, sp18);
             arg0->f24 = sp8[0] + arg0->fA8;

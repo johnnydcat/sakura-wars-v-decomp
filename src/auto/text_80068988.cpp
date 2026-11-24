@@ -141,7 +141,7 @@ arg0->f104=obj3;
 void *obj4;
 obj4=GnkTask_New(0xf0);
 if(obj4)obj4=GnkDebugMenuFloat_ctor(obj4,(s32)arg0,-10495,(s32)(lbl_803B8218.s3B),lbl_803B8218.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
-arg0->f108=obj4;
+arg0->f108=(GnkDebugMenuBase *)obj4;
 }
 {
 void *obj5;

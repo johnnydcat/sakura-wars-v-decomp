@@ -98,8 +98,8 @@ M2C_UNK AbkLoadResource(s32, s32, s32);
 void *GnkNew(s32);
 
 static inline void *ResChunk85888(GnuGro3 *res, u32 index) {
-    if (((void **)res->f5C) == NULL || ((u32)res->f54) <= index) return NULL;
-    return ((void **)res->f5C)[index];
+    if (res->f5C == NULL || res->g3erCount <= index) return NULL;
+    return res->f5C[index];
 }
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -558,10 +558,10 @@ s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
         ((void**)arg0->f58)[i] = fn_8001FEB8(((void*)arg0->f60), i);
     }
 
-    if (((void**)res->f5C) == NULL || ((u32)res->f54) <= 2) {
+    if (res->f5C == NULL || res->g3erCount <= 2) {
         c2 = (Obj803EC830 *)NULL;
     } else {
-        c2 = (Obj803EC830 *)((void**)res->f5C)[2];
+        c2 = (Obj803EC830 *)res->f5C[2];
     }
     if (c2 != NULL && (arg0->fD0 = Swap32_85888(((u32)c2->f10))) != 0) {
         arg0->fD4 = (HyModel **)p = (HyModel **)GnkNewArray(arg0->fD0 * 4);
@@ -620,10 +620,10 @@ s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
         }
     }
 
-    if (((void**)res->f5C) == NULL || ((u32)res->f54) <= 4) {
+    if (res->f5C == NULL || res->g3erCount <= 4) {
         c4 = (Obj803EC830 *)NULL;
     } else {
-        c4 = (Obj803EC830 *)((void**)res->f5C)[4];
+        c4 = (Obj803EC830 *)res->f5C[4];
     }
     if (c4 != NULL && (arg0->fEC = Swap32_85888(((u32)c4->f10))) != 0) {
         arg0->fF0 = (void **)p = (void **)GnkNewArray(arg0->fEC * 4);
@@ -731,8 +731,8 @@ s32 SlgMapSys_LoadNonResident(SlgMapSys *arg0, s32 arg1) {
     temp_r31 = arg0->f48->f0;
     if (temp_r31 != NULL && arg0->f60 != 0) {
         GnuGro3_Setup(temp_r31, arg1, 0);
-        temp_r3 = ((s32 *)temp_r31->f70);
-        if (temp_r3 == NULL || temp_r31->f68 == 0) {
+        temp_r3 = (s32 *)temp_r31->f70;
+        if (temp_r3 == NULL || temp_r31->g3enCount == 0) {
             var_r4 = 0;
         } else {
             var_r4 = *temp_r3;

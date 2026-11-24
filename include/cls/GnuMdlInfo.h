@@ -10,8 +10,8 @@ typedef struct GnuMdlInfo_f14 {
 } GnuMdlInfo_f14;
 /* GnuMdlInfo_f18: the table header GnuMdlInfo::f18 points to (f8 = number of 12-byte entries at f1C) */
 typedef struct GnuMdlInfo_f18 {
-    void *f0;
-    void *f4;
+    void **f0;   /* fC object pointers (the 32-byte objects after the tables) */
+    void **f4;   /* fC more object pointers */
     u32 f8;
     u8 fC;
 } GnuMdlInfo_f18;

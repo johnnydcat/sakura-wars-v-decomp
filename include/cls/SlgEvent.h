@@ -2,6 +2,23 @@
 #define CLS_OBJ80405078_H
 #include "cls/GnkTask.h"
 #include "cls/SlgWorkRef.h"
+/* SlgEventNotice: an entry of the list SlgEvent.f5C (GnkNew(0x14) by SlgEvent_AddSimpleNotice; SlgEvent_HasSimpleNotice
+   matches fC/f10) */
+typedef struct SlgEventNotice {
+    struct SlgEventNotice *f0;   /* the next entry */
+    s32 f4;
+    f32 f8;
+    s32 fC;
+    s32 f10;
+} SlgEventNotice;
+/* SlgEventSeLink: an entry of the list SlgEvent.f60 (GnkNew(0x10) by SlgEvent_LinkSeToNotice; f4/f8 the notice it is linked
+   to, fC passed to SlgSound_Play by SlgEvent_PlayLinkedSe) */
+typedef struct SlgEventSeLink {
+    struct SlgEventSeLink *f0;   /* the next entry */
+    s32 f4;
+    s32 f8;
+    s32 fC;
+} SlgEventSeLink;
 /* SlgEvent: vtable SlgEvent_vtbl (auto/text_801836DC.cpp); ctor/dtor SlgEvent_ctor; alloc size 0xA4; base GnkTask 
    (the base members are spelled out, typed as this class uses them) */
 #define Obj80405078_MEMBERS \
@@ -23,8 +40,8 @@
     s32 f50; \
     s32 f54; \
     union { struct AbsManager *f58; struct Obj803DF4E0V *f58_v; }; /* AbsManager_ctor object; f58_v for delete */ \
-    void *f5C; \
-    s32 f60; \
+    struct SlgEventNotice *f5C; \
+    struct SlgEventSeLink *f60; \
     s32 f64; \
     union { s32 f68; u32 unk68; }; \
     s32 f6C; \

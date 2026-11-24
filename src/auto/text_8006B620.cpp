@@ -912,13 +912,13 @@ if (obj) GnkDebugMenuLabel_ctor(obj, (s32) arg0, -1, (s32) &lbl_8056EDC8);
 void *obj;
 obj = GnkTask_New(0xfc);
 if (obj) obj = MrsDebugPlane_ctor((MrsDebugPlane *)obj, (s32) arg0, -0x4E7F, (s32) &lbl_8056EE10);
-arg0->f108 = obj;
+arg0->f108 = (GnkDebugMenuBase *)obj;
 }
 {
 void *obj;
 obj = GnkTask_New(0x104);
 if (obj) obj = MrsDebugPlaneFace_ctor((MrsDebugPlaneFace *)obj, (s32) arg0, -0x4E70, (s32) &lbl_8056EE18, 0);
-arg0->f144 = obj;
+arg0->f144 = (GnkDebugMenuBase *)obj;
 }
 {
 VAt10_8006CD08 *obj;
@@ -1124,7 +1124,7 @@ s32 set26[2];
     VValue *vT;
  VValue *v_t;
  if(!manager) {GnkDebugMenu_Phase2Pre(arg0);return;}
- GnkDebugMenuBase *link=(GnkDebugMenuBase *)arg0->f108;
+ GnkDebugMenuBase *link=arg0->f108;
  group=(MrsPlane *)MrsScene_FindPlane((s32)manager,link->fF4);
  obj=0;
  if(group) obj=group->fB8;
@@ -1196,8 +1196,8 @@ case 22:case 23:
  }break;
 case 24:case 25:
  if(action==1) {
- value78=((VValue*)arg0->f158)->v13();s32 y=GnuValue_GetInt(&value78);value80=((VValue*)arg0->f154)->v13();s32 x=GnuValue_GetInt(&value80);s32 sum=x+y;MrsDebugGamma *control=(MrsDebugGamma *)arg0->f160;
- if(control) {control->f124=sum;MrsDebugGamma_ApplyEntry((MrsDebugGamma *)arg0->f160,sum);}
+ value78=((VValue*)arg0->f158)->v13();s32 y=GnuValue_GetInt(&value78);value80=((VValue*)arg0->f154)->v13();s32 x=GnuValue_GetInt(&value80);s32 sum=x+y;MrsDebugGamma *control=arg0->f160;
+ if(control) {control->f124=sum;MrsDebugGamma_ApplyEntry(arg0->f160,sum);}
  s32 c,b,a;a=0;b=0;c=sum;MrsUnit_PostCommand3((s32)manager,0x1051003,&c,&b,&a);
  f32 f;s32 e,d;d=0;e=2;f=1.0f;MrsUnit_PostCommand3((s32)manager,0x1051002,&f,&e,&d);MrsUnit_PostCommand0((s32)manager,0x1051005);
  }break;
@@ -1216,9 +1216,9 @@ if(obj) {
  {VValue *ctl=((VValue*)arg0->f118);set25[0]=((*color>>8)&255);set25[1]=1;ctl->v14(set25);}
  {VValue *ctl=((VValue*)arg0->f11C);set26[0]=((*color>>16)&255);set26[1]=1;ctl->v14(set26);}
 }
-link=(GnkDebugMenuBase *)arg0->f108;
+link=arg0->f108;
 group=(MrsPlane *)MrsScene_FindPlane((s32)manager,link->fF4);
-GnkDebugMenuBase *display =(GnkDebugMenuBase *)arg0->f144;
+GnkDebugMenuBase *display =arg0->f144;
 display->fF4=group?group->fA0:0;
 if(!group) return;
 obj=group->fB8;
@@ -1295,7 +1295,7 @@ void MrsDebugScene_Phase3Pre(MrsDebugScene *arg0) {
  mgr=MrsGetUnit(0x105);
  if(mgr==0) return;
  o=(T_fn_8006E780_o *)0;
- self = (GnkDebugMenuBase *)arg0->f108;
+ self = arg0->f108;
  p=(Obj803E71D0_f38 *)MrsScene_FindPlane(mgr,self->fF4);
  if(p) o=p->fB8;
  p=arg0->f38;

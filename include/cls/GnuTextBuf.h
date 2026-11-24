@@ -67,8 +67,8 @@ typedef struct GnuTextBuf { GnuTextBuf_MEMBERS } GnuTextBuf;
 /* SlgArmsText: vtable SlgArmsText_vtbl (auto/text_801682DC.cpp); ctor/dtor SlgArmsText_ctor; alloc size 0xE0; base GnuTextBuf */
 #define Obj80403520_MEMBERS \
     GnuTextBuf_MEMBERS \
-    void *fA0; \
-    s32 fA4; \
+    struct SlgArmsText *fA0;   /* the next text of the chain */ \
+    u32 fA4;   /* flags */ \
     f32 fA8; \
     f32 fAC; \
     s32 fB0; \

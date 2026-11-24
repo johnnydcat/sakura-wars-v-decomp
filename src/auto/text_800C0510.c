@@ -22,21 +22,6 @@ typedef struct S800C11D4 { S800C11D4_MEMBERS } S800C11D4;
     GnuWipe *f38;
 typedef struct GnuWipeManager { GnuWipeManager_MEMBERS } GnuWipeManager;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800C0C98_p T_fn_800C0C98_p;
-#define T_fn_800C0C98_p_MEMBERS \
-    u8 p0[0x14]; \
-    u32 f14; \
-    u8 p18[0x14]; \
-    u32 f2C; \
-    u8 p30[0x14]; \
-    u32 f44; \
-    u8 p48[0x14]; \
-    u32 f5C; \
-    s32 f60; \
-    u32 f64; \
-    u32 f68; \
-    u32 f6C;
-struct T_fn_800C0C98_p { T_fn_800C0C98_p_MEMBERS };
 extern const u8 lbl_803B9788[];
 extern void *GnuWipeLine_vtbl[];
 extern void *GnuWipeManager_vtbl[];
@@ -45,7 +30,6 @@ typedef struct PointC0658 { f32 x,y; } PointC0658;
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 
 static inline void InitQuad3C0658(QuadVertex *v,GnuWipeLine *obj,const f32 *p) {
 extern const f32 lbl_80571F4C;
@@ -155,13 +139,6 @@ void GnuWipeLine_SetParam(GnuWipeLine *arg0, s32 arg1, s32 arg2, u32 arg3) {
     arg0->f74 = (arg1 << 0x10) / 360;
 }
 
-typedef struct V_fn_800C0658_arg0_f80_offset {
-    u8 p0[0x60];
-    s32 f60;
-    s32 f64;
-    s32 f68;
-    s32 f6C;
-} V_fn_800C0658_arg0_f80_offset;
 void GnuWipeLine_Prepare(GnuWipeLine *arg0) {
 s32 GnkNewArray(s32);
 M2C_UNK GnuWipe_NextState(void*);
@@ -196,7 +173,7 @@ t=0.0f<dir.y?dir.y:-dir.y;if(t<=0.01)dir.y=0.0f;
 p=start;i=0;
 while(GnuWipeLine_CalcLine(arg0,(f32*)&p,(f32*)&dir,scratch)){i++;p.x+=step.x;p.y+=step.y;}
 arg0->f7C=i-1;
-arg0->f80=(u8 *)(GnkNewArray((i-1)*0x70));
+arg0->f80=(GnuWipeLineQuad *)(GnkNewArray((i-1)*0x70));
 q=start;j=0;offset=0;
 while(GnuWipeLine_CalcLine(arg0,(f32*)&q,(f32*)&dir,hits)){
 { f32 y=hits[1],x=hits[0];
@@ -207,32 +184,32 @@ v[0].color=-1;
 }
 InitQuad3C0658(&v[1],arg0,&hits[2]);
 if(j>=0 && j<arg0->f7C){
-dst=(QuadVertex*)(arg0->f80+offset);
+dst=(QuadVertex*)((u8 *)arg0->f80+offset);
 CopyQuadC0658(dst,&v[0]);
-dst=(QuadVertex*)(arg0->f80+offset+0x30);
+dst=(QuadVertex*)((u8 *)arg0->f80+offset+0x30);
 CopyQuadC0658(dst,&v[1]);
 {
-V_fn_800C0658_arg0_f80_offset *vV_fn_800C0658_arg0_f80_offset = (V_fn_800C0658_arg0_f80_offset *)(arg0->f80+offset);
+GnuWipeLineQuad *vV_fn_800C0658_arg0_f80_offset = (GnuWipeLineQuad *)((u8 *)arg0->f80+offset);
 vV_fn_800C0658_arg0_f80_offset->f60=255;
 }
 {
-V_fn_800C0658_arg0_f80_offset *vV_fn_800C0658_arg0_f80_offset2 = (V_fn_800C0658_arg0_f80_offset *)(arg0->f80+offset);
+GnuWipeLineQuad *vV_fn_800C0658_arg0_f80_offset2 = (GnuWipeLineQuad *)((u8 *)arg0->f80+offset);
 vV_fn_800C0658_arg0_f80_offset2->f64=255;
 }
 {
-V_fn_800C0658_arg0_f80_offset *vV_fn_800C0658_arg0_f80_offset3 = (V_fn_800C0658_arg0_f80_offset *)(arg0->f80+offset);
+GnuWipeLineQuad *vV_fn_800C0658_arg0_f80_offset3 = (GnuWipeLineQuad *)((u8 *)arg0->f80+offset);
 vV_fn_800C0658_arg0_f80_offset3->f68=255;
 }
 {
-V_fn_800C0658_arg0_f80_offset *vV_fn_800C0658_arg0_f80_offset4 = (V_fn_800C0658_arg0_f80_offset *)(arg0->f80+offset);
+GnuWipeLineQuad *vV_fn_800C0658_arg0_f80_offset4 = (GnuWipeLineQuad *)((u8 *)arg0->f80+offset);
 vV_fn_800C0658_arg0_f80_offset4->f6C=255;
 }
 }
 if(j-1>=0 && j-1<arg0->f7C){
 s32 previous=(j-1)*0x70;
-dst=(QuadVertex*)(arg0->f80+previous+0x18);
+dst=(QuadVertex*)((u8 *)arg0->f80+previous+0x18);
 CopyQuadC0658(dst,&v[0]);
-dst=(QuadVertex*)(arg0->f80+previous+0x48);
+dst=(QuadVertex*)((u8 *)arg0->f80+previous+0x48);
 CopyQuadC0658(dst,&v[1]);
 }
 offset+=0x70;j++;q.x+=step.x;q.y+=step.y;
@@ -240,11 +217,6 @@ offset+=0x70;j++;q.x+=step.x;q.y+=step.y;
 arg0->f84=0.0f;GnuWipe_NextState(arg0);
 }
 
-typedef struct V_fn_800C0A58_arg0_f80_off {
-    u8 p0[0x60];
-    s32 f60;
-    s32 f64;
-} V_fn_800C0A58_arg0_f80_off;
 void GnuWipeLine_Update(GnuWipeLine *arg0) {
  
     extern const f32 lbl_80571F4C;
@@ -254,11 +226,9 @@ void GnuWipeLine_Update(GnuWipeLine *arg0) {
     extern const f32 lbl_80571F64;
     f32 f2;
     f32 f24;
-    s32 off;
     s32 count;
     s32 i;
 
-    off = 0;
     count = 0;
     i = 0;
     arg0->f84 = arg0->speed * ((f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44) + arg0->f84;
@@ -280,10 +250,9 @@ void GnuWipeLine_Update(GnuWipeLine *arg0) {
         if (1.0f < f24) {
             f24 = 1.0f;
         }
-        ((V_fn_800C0A58_arg0_f80_off *)(arg0->f80 + off))->f60 = __cvt_fp2unsigned(255.0f * ((3.0f - 2.0f * f2) * (f2 * f2)));
-        ((V_fn_800C0A58_arg0_f80_off *)(arg0->f80 + off))->f64 = __cvt_fp2unsigned(255.0f * ((3.0f - 2.0f * f24) * (f24 * f24)));
+        arg0->f80[i].f60 = __cvt_fp2unsigned(255.0f * ((3.0f - 2.0f * f2) * (f2 * f2)));
+        arg0->f80[i].f64 = __cvt_fp2unsigned(255.0f * ((3.0f - 2.0f * f24) * (f24 * f24)));
         i++;
-        off += 0x70;
     }
     if (arg0->f7C == count) {
         GnuWipe_NextState(arg0);
@@ -300,27 +269,27 @@ s32 offset;
 s32 i;
 s32 value0,value1;
 u32 a,b;
-T_fn_800C0C98_p *p;
+GnuWipeLineQuad *p;
 HyPrim_Begin();
 HyPrim_BeginPacket(3,1);
 HyPrim_SetTexture(arg0->f34);
 for(i=0,offset=0;i<arg0->f7C;offset+=0x70,i++){
-p=(T_fn_800C0C98_p *)(arg0->f80+offset);
+p=(GnuWipeLineQuad *)((u8 *)arg0->f80+offset);
 value0=p->f60;
 value1=((s32)p->f64);
 if(value0!=0 || value1!=0){
 a=GnuWipe_ScaleAlpha(arg0,p->f68,value0,255);
-p=(T_fn_800C0C98_p *)(arg0->f80+offset);
+p=(GnuWipeLineQuad *)((u8 *)arg0->f80+offset);
 b=GnuWipe_ScaleAlpha(arg0,p->f6C,p->f64,255);
-p=(T_fn_800C0C98_p *)(arg0->f80+offset);
+p=(GnuWipeLineQuad *)((u8 *)arg0->f80+offset);
 p->f68=((u32)p->f60);
-p=(T_fn_800C0C98_p *)(arg0->f80+offset);
+p=(GnuWipeLineQuad *)((u8 *)arg0->f80+offset);
 p->f6C=p->f64;
-p=(T_fn_800C0C98_p *)(arg0->f80+offset);
-p->f14=(p->f14&0xFFFFFF)|(a<<24);
-p->f2C=(p->f2C&0xFFFFFF)|(b<<24);
-p->f44=(a<<24)|(p->f44&0xFFFFFF);
-p->f5C=(b<<24)|(p->f5C&0xFFFFFF);
+p=(GnuWipeLineQuad *)((u8 *)arg0->f80+offset);
+p->f0[0].color=(p->f0[0].color&0xFFFFFF)|(a<<24);
+p->f0[1].color=(p->f0[1].color&0xFFFFFF)|(b<<24);
+p->f0[2].color=(a<<24)|(p->f0[2].color&0xFFFFFF);
+p->f0[3].color=(b<<24)|(p->f0[3].color&0xFFFFFF);
 if(a || b)HyPrim_AddTexVerts((s32)arg0->f80+offset,4,4);
 }
 }

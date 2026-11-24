@@ -13,7 +13,6 @@ extern void *GnuWipeFade_vtbl[];
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 
 static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32 v, u32 color) {
  p->x=x; p->y=y; p->z=z; p->u=u; p->v=v; p->color=color;
