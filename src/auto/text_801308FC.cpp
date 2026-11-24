@@ -1,5 +1,6 @@
 /* Functions from 0x801308FC to 0x80132168, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/SlgThinkBase.h"
 #include "cls/SlgUnit.h"
@@ -1152,27 +1153,27 @@ M2C_UNK SlgUnitAkagiThinker_dtor(s32 arg0, s32 arg1) {
 
 void SlgUnitAkagi_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitAkagi_dtor(T_fn_80131F7C_arg0 *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitAkagi_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitAkagi_dtor)(arg0 - offsetof(SlgUnitAkagi, f34));
 }
 
 void SlgUnitAkagi_OnMessageThunk(s32 arg0) {
     void SlgUnitAkagi_OnMessage(SlgUnitAkagi *arg0, s32 arg1);
-    ((void (*)(s32))SlgUnitAkagi_OnMessage)(arg0 - 0x34);
+    ((void (*)(s32))SlgUnitAkagi_OnMessage)(arg0 - offsetof(SlgUnitAkagi, f34));
 }
 
 void SlgUnitAkagiStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitAkagiStateAtkNormal_dtor(T_fn_80131FF4_arg0 *, s32);
-    SlgUnitAkagiStateAtkNormal_dtor((T_fn_80131FF4_arg0 *)((void *)(arg0 - 0x34)), arg1);
+    SlgUnitAkagiStateAtkNormal_dtor((T_fn_80131FF4_arg0 *)((void *)(arg0 - offsetof(SlgUnit, f34))), arg1);
 }
 
 void SlgThinkAkagi_dtorThunk(s32 arg0, s32 arg1) {
     void *SlgThinkAkagi_dtor(SlgThinkAkagi *, s32);
-    SlgThinkAkagi_dtor((SlgThinkAkagi *)(arg0 - 0x14), arg1);
+    SlgThinkAkagi_dtor((SlgThinkAkagi *)(arg0 - offsetof(SlgThinkAkagi, f14)), arg1);
 }
 
 void SlgUnitAkagiThinker_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitAkagiThinker_dtor(s32, s32);
-    SlgUnitAkagiThinker_dtor(arg0 - 0x34, arg1);
+    SlgUnitAkagiThinker_dtor(arg0 - offsetof(SlgUnitAkagiThinker, f34), arg1);
 }
 
 void SlgUnitChar10001_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

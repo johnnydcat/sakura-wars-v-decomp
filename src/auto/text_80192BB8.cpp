@@ -1,7 +1,8 @@
 /* Functions from 0x80192BB8 to 0x80193AF0, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/SlgUnitStateBase.h"
-#include "cls/GameState.h"
+#include "cls/GameGlobals.h"
 #include "cls/SlgFreeCursorUnit.h"
 #include "cls/SlgUnit.h"
 #include "cls/S801B3630.h"
@@ -12,7 +13,6 @@ extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_80192DD4_0 { u8 p0[0x48]; s32 f48; } Vfn_80192DD4_0;
-typedef struct Vfn_80192DD4_2 { u8 p0[0xA8]; void *fA8; } Vfn_80192DD4_2;
 /* Obj80406E20_f1A8: object pointed to by SlgUnit.f1A8 (pointee struct, s52) */
 #define Obj80406E20_f1A8_MEMBERS \
     u8 p0[0x4C]; \
@@ -34,10 +34,8 @@ typedef struct S80193834 { S80193834_MEMBERS } S80193834;
 /* SlgUnit: first parameter of fn_80193AB0, UnitSlotValue_80192DD4 */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FF48 T_lbl_8056FF48;
-typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_UnitSlotValue_80192DD4_ent T_UnitSlotValue_80192DD4_ent;
 typedef struct T_fn_801937C8_arg0 T_fn_801937C8_arg0;
@@ -48,14 +46,6 @@ typedef struct T_fn_80193834_entry T_fn_80193834_entry;
     u8 pA0[0x8]; \
     void *fA8;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x64]; \
-    struct T_lbl_8056FFBC_f64 *f64; \
-    u8 p68[0x1C0]; \
-    void* f228; \
-    u8 p22C[0x188]; \
-    u32 f3B4;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -68,10 +58,8 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 p8[0x64]; \
     void *f6C;
 struct T_lbl_8056FF48 { T_lbl_8056FF48_MEMBERS };
-#define T_lbl_8056FFBC_f64_MEMBERS \
-    u8 p0[0x70]; \
-    s32 f70;
-struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
+/* the stage actor manager's f0 (gSlgWork->f64_s.f0) */
+struct S_Body801C4808_801C1D1C_f48_f0 { u8 p0[0x70]; s32 f70; };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -168,7 +156,6 @@ void IzMtx_CopyTranslate(void *,void *,void *);
 
 M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
 
-static inline void *Manager951B4(s32 offset) { return gSlgMain ? ((void **)gSlgMain)[offset / 4]:0; } 
 
 M2C_UNK IzMtx_Copy(void *, s32);
 
@@ -302,7 +289,7 @@ static inline s32 UnitSlotValue_80192DD4(SlgUnit *unit) {
 
 static inline void UnitPlayBgm_80192DD4(S801A67E0_f238_snd *pos) {
     if ((gSlgMain != 0 ? gSlgMain->fA8 : 0) != 0) {
-        SlgVoiceMan_Play(gSlgMain != 0 ? ((Vfn_80192DD4_2 *)(*(void * const *)&gSlgMain))->fA8 : 0, pos->f0, 0, pos->f4);
+        SlgVoiceMan_Play(gSlgMain != 0 ? (*(T_lbl_8056FF88 * const *)&gSlgMain)->fA8 : 0, pos->f0, 0, pos->f4);
     }
 }
 
@@ -461,7 +448,7 @@ case 5: c5:
             } else {
                 kind = SlgGetCharCategory(t) == 5 ? 0x1A : 0xB;
             }
-            e = (N_fn_80192DD4_e *)SlgUnit_AddAbk(arg0->f4C, gSlgWork->f64->f70, kind, 4, 0);
+            e = (N_fn_80192DD4_e *)SlgUnit_AddAbk(arg0->f4C, gSlgWork->f64_s.f0->f70, kind, 4, 0);
             if (e != 0) {
                 a = (N_fn_80192DD4_a *)arg0->f4C;
                 if (a->fAC & 2) {
@@ -527,7 +514,7 @@ case 5: c5:
             }
         }
     }
-    p = (S_UnitHpRatio_80192DD4_80192BB8 *)SlgUnits_FindEntryByCharId(&gSlgWork->f64, arg0->f4C->f238_p->f800, 0);
+    p = (S_UnitHpRatio_80192DD4_80192BB8 *)SlgUnits_FindEntryByCharId(&gSlgWork->f64_s, arg0->f4C->f238_p->f800, 0);
     prm = arg0->f4C->f238_p;
     if (p != 0 && prm != 0) {
         r = UnitHpRatio_80192DD4(p);
@@ -545,7 +532,7 @@ case 6:
     if ((arg0->f4 & 1) && SlgUnit_IsAbkFinished(arg0->f4C, 4) == 0) {
         return;
     }
-    p = (S_UnitHpRatio_80192DD4_80192BB8 *)SlgUnits_FindEntryByCharId(&gSlgWork->f64, arg0->f4C->f238_p->f800, 0);
+    p = (S_UnitHpRatio_80192DD4_80192BB8 *)SlgUnits_FindEntryByCharId(&gSlgWork->f64_s, arg0->f4C->f238_p->f800, 0);
     prm = arg0->f4C->f238_p;
     if (p != 0 && prm != 0) {
         r = UnitHpRatio_80192DD4(p);
@@ -555,7 +542,7 @@ case 6:
             position = &prm->f5D4[1];
         }
         if ((gSlgMain != 0 ? gSlgMain->fA8 : 0) != 0) {
-            SlgVoiceMan_Stop(gSlgMain != 0 ? ((Vfn_80192DD4_2 *)(*(void * const *)&gSlgMain))->fA8 : 0, position->f0);
+            SlgVoiceMan_Stop(gSlgMain != 0 ? (*(T_lbl_8056FF88 * const *)&gSlgMain)->fA8 : 0, position->f0);
         }
     }
     SlgUnitStateDestroy_ReleaseResource(arg0);
@@ -565,7 +552,7 @@ case 6:
     if (SlgGetCharCategory(t) == 0 && t != 1) {
         fn_801A2270(t);
     }
-    e = (N_fn_80192DD4_e *)SlgUnits_FindById(&gSlgWork->f64, arg0->f4C->f4C0);
+    e = (N_fn_80192DD4_e *)SlgUnits_FindById(&gSlgWork->f64_s, arg0->f4C->f4C0);
     cond = SlgGetCharCategory(arg0->f4C->f94) == 3;
     if (cond) goto count;
     {
@@ -641,7 +628,7 @@ extern s32 lbl_805738F8;
 extern const f32 lbl_80573420;
 SlgUnit *obj; void **cursor; u32 count,i; u32 index; GnuMdlInfo *table; T_fn_80193834_entry *entry; s32 value;
 Obj80406E20_f1A8 *self;
-obj=(SlgUnit *)SlgUnits_FindById(&gSlgWork->f64,arg0->fF0);
+obj=(SlgUnit *)SlgUnits_FindById(&gSlgWork->f64_s,arg0->fF0);
 if(obj) switch(arg2) {
 case -1:
  if(!obj->f21C) value=0;
@@ -663,7 +650,7 @@ case -1:
  if(Actor_IsZero(obj)) {
  SlgUnit_UpdateTransform(obj);
  count=gSlgWork->f3B4;
- cursor=&gSlgWork->f228;
+ cursor=gSlgWork->f64_s.f1C4;
  for(i=0;i<count;cursor++,i++) {
  SlgFreeCursorUnit *other = (SlgFreeCursorUnit *)(*cursor);
  if(obj!=((void *)other) && ((u32)other->f4C8)==(u32)obj->f90) fn_801CAC58(other);
@@ -693,7 +680,7 @@ void fn_80193AB0(SlgUnit *arg0) {
 
 void SlgUnitStateDestroy_dtor_thunk(s32 arg0) {
     M2C_UNK SlgUnitStateDestroy_dtor(s32);
-    SlgUnitStateDestroy_dtor(arg0 - 0x34);
+    SlgUnitStateDestroy_dtor(arg0 - offsetof(SlgUnitStateDestroy, f34));
 }
 
 static void fn_80197728(SlgUnitStateDestroy *arg0) {

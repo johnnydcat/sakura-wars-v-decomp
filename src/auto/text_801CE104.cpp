@@ -102,7 +102,6 @@ void IzMtx_Concat(s32,s32,void *);
 void IzMtx_MultVecArray(void *,void *,void *,s32);
 extern s32 gHyCurrentEnv;
 
-static inline void *Manager951B4(s32 offset) { return gSlgMain ? ((void **)gSlgMain)[offset / 4]:0; } 
 
 M2C_UNK GnkDelete(void *);
 

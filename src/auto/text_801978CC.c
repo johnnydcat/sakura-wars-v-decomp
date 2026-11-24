@@ -5,6 +5,7 @@
 #include "cls/SlgUnitStateBase.h"
 #include "cls/SlgUnit.h"
 #include "cls/S801B3040.h"
+#include "cls/GameGlobals.h"
 struct Quat {
     s32 v[4];
 };
@@ -36,7 +37,6 @@ typedef struct T_fn_80197A58_arg0 { u8 p0[0x4C]; S_Actor_ResetMove_801978CC_f4C 
 typedef struct S80198684 { S80198684_MEMBERS } S80198684;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_f50 { u8 p0[0x1D0]; f32 f1D0; u8 p1D4[0x9B0]; f32 fB84; f32 fB88; } T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FF50 T_lbl_8056FF50;
@@ -51,16 +51,6 @@ typedef struct T_fn_80198684_entry T_fn_80198684_entry;
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x50]; \
-    struct T_lbl_8056FFBC_f50 *f50; \
-    u8 p54[0x10]; \
-    void *f64; \
-    u8 p68[0x303C]; \
-    f32 f30A4; \
-    u8 p30A8[0x4]; \
-    struct V4 f30AC;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FF40_MEMBERS \
     u8 p0[0x7C]; \
     u32 f7C;
@@ -378,7 +368,7 @@ extern "C" void SlgUnitStateMove_Phase1Pre(struct Obj80406E20V *arg0) {
         ACT->f1C4=gSlgWork->f30A4;
         ACT->f1CC=gSlgWork->f30A4;
         if(ACT->f1B4==10) speed=cfg->f2DC; else speed=cfg->f2E0;
-        tScale=V4_Scale(&gSlgWork->f30AC,speed*DT); V4_CopyFloats(&direction,&tScale);
+        tScale=V4_Scale((const struct V4 *)gSlgWork->f30AC,speed*DT); V4_CopyFloats(&direction,&tScale);
     } else {
         if(!gSlgPadSys || !SlgPadSys_IsInputEnabled()) pressed=0; else pressed=((u64)gSlgPadSys->f7C&0x200020ULL)!=0;
         if(pressed){
@@ -521,7 +511,7 @@ void fn_80198684(S80198684 *arg0, S801B3040 *arg1, void *arg2, s32 arg3) {
 
     mtx2 = arg2;
 
-    temp = (void *) SlgUnits_FindById(&gSlgWork->f64, arg0->fF0);
+    temp = (void *) SlgUnits_FindById(&gSlgWork->f64_s, arg0->fF0);
     if (temp == NULL || (type = temp->f94) == 6 || type == 0xC356) {
         return;
     }

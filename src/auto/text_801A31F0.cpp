@@ -14,6 +14,7 @@ typedef void Ret801BC2B8;
 #include "cls/S801CE068.h"
 #include "cls/S80362BB0.h"
 #include "cls/S801B3040.h"
+#include "cls/GameGlobals.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S801A31F0: first parameter of SlgMassUnitMember_ctor */
 #define S801A31F0_MEMBERS \
@@ -78,12 +79,10 @@ typedef struct S801A31F0 { S801A31F0_MEMBERS } S801A31F0;
 typedef struct S801A33A8 { S801A33A8_MEMBERS } S801A33A8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj804063A8_f1A8 Obj804063A8_f1A8;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
 typedef struct T_fn_801A31F0_arg1 T_fn_801A31F0_arg1;
 typedef struct T_fn_801A365C_bounds T_fn_801A365C_bounds;
 typedef struct T_fn_801A365C_audio T_fn_801A365C_audio;
@@ -92,12 +91,6 @@ typedef struct T_fn_801A39A0_tail T_fn_801A39A0_tail;
     u8 p0[0x9C]; \
     void *f9C;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x60]; \
-    s32 f60; \
-    struct T_lbl_8056FFBC_f64 *f64; \
-    struct T_lbl_8056FFBC_f68 *f68;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -119,10 +112,8 @@ struct T_lbl_8056FFBC_f68 { T_lbl_8056FFBC_f68_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_lbl_8056FFBC_f64_MEMBERS \
-    u8 p0[0x70]; \
-    s32 f70;
-struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
+/* the stage actor manager's f0 (gSlgWork->f64_s.f0) */
+struct S_Body801C4808_801C1D1C_f48_f0 { u8 p0[0x70]; s32 f70; };
 #define T_fn_801A31F0_arg1_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
@@ -176,7 +167,7 @@ static inline void V4_CopyFloats(struct V4 *d, const struct V4 *s) { f32 x,y,z,w
 
 static inline V4Words V4_Sub(const struct V4 *a, const void *b) { return ((V4Words (*)(const void *, const void *))IzVec_Sub)(a, b); }
 
-M2C_UNK SlgCollision_RemoveObject(s32, u8 *, s32);
+M2C_UNK SlgCollision_RemoveObject(struct T_lbl_8056FFBC_f60 *, u8 *, s32);
 s32 SlgUnit_LoadState();
 
 static inline void Actor_fn_801B3A84(SlgMassUnit *arg0, s32 arg1) {
@@ -190,7 +181,7 @@ M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
 
 
 
-M2C_UNK SlgCollision_AddObject(s32, void *, s32, s32);
+M2C_UNK SlgCollision_AddObject(struct T_lbl_8056FFBC_f60 *, void *, s32, s32);
 
 M2C_UNK IzMtx_Copy(void *, s32);
 
@@ -423,7 +414,7 @@ else dt=gSlgRoot->f50;
 item->f108+=dt;
 } else if(SlgMassUnitMember_CreateModel(item,(Obj804063A8_f1A8 *)arg0->f1A8)) {
 SlgCollision_RemoveObject(gSlgWork->f60,item->f5C,0);
-created=(S801B3040 *)SlgUnit_AddAbk(arg0,gSlgWork->f64->f70,0x1b,i,0);
+created=(S801B3040 *)SlgUnit_AddAbk(arg0,gSlgWork->f64_s.f0->f70,0x1b,i,0);
 item->f28 = created;
 if(created) {
 IzMtx_Copy(created->f114,(s32)(item->f2C));
@@ -495,7 +486,7 @@ HyObject_Draw(item->f24);
 
 void SlgMassUnit_EnableCollision(SlgMassUnit *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
-    s32 temp_r30;
+    struct T_lbl_8056FFBC_f60 *temp_r30;
     u32 i;
     S801A33A8 *entry;
 
@@ -513,7 +504,7 @@ void SlgMassUnit_EnableCollision(SlgMassUnit *arg0) {
 
 void SlgMassUnit_DisableCollision(SlgMassUnit *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
-    s32 temp_r30;
+    struct T_lbl_8056FFBC_f60 *temp_r30;
     u32 i;
 
     temp_r30 = gSlgWork->f60;

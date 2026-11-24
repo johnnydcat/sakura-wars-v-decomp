@@ -1,5 +1,6 @@
 /* Functions from 0x8014EDB0 to 0x80153768, a part of text_8014B3A8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 typedef struct StrPool_803BFFA0 { char s0[36]; char s24[35]; char s47[52]; char s7B[60]; char sB7[52]; char sEB[69]; } StrPool_803BFFA0;
 #include "cls/GnuMdlInfo.h"
 #include "cls/GnuParts.h"
@@ -550,8 +551,9 @@ extern "C" void *SlgArmsInformation_ctor(SlgArmsInformation *arg0, s32 arg1, s32
         if (item->f54 & 0x2000) {
             n = arg0->f348;
             found = 1;
-            for (k = 0, q = (T_fn_8014EDB0_q *)arg0; k < n; k++, q = (T_fn_8014EDB0_q *)(q->f4)) {
-                if (q->f1B8->f90 == item->f90) {
+            for (k = 0; k < n; k++) {
+                T_fn_8015351C_elem *e = (T_fn_8015351C_elem *)arg0->f1B8[k];
+                if (e->f90 == item->f90) {
                     found = 0;
                     break;
                 }
@@ -1324,7 +1326,7 @@ found3:
         return 1;
     }
     dir = idx + dir;
-    switch (SlgGetBattleIndex((s32)((void *)arg0) + 0x34)) {
+    switch (SlgGetBattleIndex((s32)&arg0->vt34)) {
     case 4:
         if (gSlgFlag->f248 == 0) {
             locked = 1;
@@ -2114,8 +2116,6 @@ extern "C" void SlgArmsSprite_RemoveChildSprite(void *, void *);
 extern "C" void fn_80151E18(SlgArmsInformation *arg0, void *arg1) {
     S80163DF0 *obj = (S80163DF0 *)arg1;
     
-    struct Self { u8 pad[0x60]; void **ctx; };
-    Self *self = (Self *)arg0;
     s32 idx;
     T_fn_80151E18_p *p;
 
@@ -2128,25 +2128,25 @@ extern "C" void fn_80151E18(SlgArmsInformation *arg0, void *arg1) {
         SlgArmsInformation_setNum(arg0, 7, (s16)arg0->f34C, 0);
     }
     if (obj->fAC & 0x180D) {
-        SlgArmsSprite_SetAction(self->ctx[3], 7, 0.0f, 0, -1, 0.0f);
+        SlgArmsSprite_SetAction(arg0->f60_a[3], 7, 0.0f, 0, -1, 0.0f);
     } else {
-        p = (T_fn_80151E18_p *)self->ctx[3];
+        p = (T_fn_80151E18_p *)arg0->f60_a[3];
         p->fF0 &= ~0x8000;
     }
     if (obj->fA4 & 4) {
-        SlgArmsSprite_SetAction(self->ctx[4], 8, 0.0f, 0, -1, 0.0f);
+        SlgArmsSprite_SetAction(arg0->f60_a[4], 8, 0.0f, 0, -1, 0.0f);
     } else {
-        p = (T_fn_80151E18_p *)self->ctx[4];
+        p = (T_fn_80151E18_p *)arg0->f60_a[4];
         p->fF0 &= ~0x8000;
     }
-    SlgArmsSprite_RemoveChildSprite(self->ctx[2], arg0->f198);
+    SlgArmsSprite_RemoveChildSprite(arg0->f60_a[2], arg0->f198);
     if (((GnkTaskV *)arg0->f198) != NULL) {
         delete ((GnkTaskV *)arg0->f198);
         arg0->f198 = 0;
     }
     arg0->f198 = (SlgArmsInfoCoop *)(SlgArmsSmallNCCreateInst(arg1, 0x81));
     if (arg0->f198 != NULL) {
-        SlgArmsSprite_AttachSpriteToBone(self->ctx[2], arg0->f198, ((AttachObj8014 *)self->ctx[2])->getAttach(swap32(0x534C5244)));
+        SlgArmsSprite_AttachSpriteToBone(arg0->f60_a[2], arg0->f198, ((AttachObj8014 *)arg0->f60_a[2])->getAttach(swap32(0x534C5244)));
     }
 #pragma cplusplus off
 }
@@ -2228,14 +2228,14 @@ void fn_80152358(SlgArmsInformation *arg0, s32 arg1) {
 s32 SlgArmsInformation_getTextId(SlgArmsInformation *arg0,S801A67E0 *arg1,s32 arg2);
 s32 SlgArmsInformation_getTextId(SlgArmsInformation *arg0,S801A67E0 *arg1,s32 arg2) {
  s32 fn_801CC1D4(s32); s32 SlgGetCharCategory(s32);
- s32 fn_801535BC(SlgArmsInformation *,S801C0EEC *); s32 fn_80153604(s32,S801C0EEC *);
+ s32 fn_801535BC(SlgArmsInformation *,S801C0EEC *); s32 fn_80153604(SlgArmsInformation *,S801C0EEC *);
  s32 GnuGtpa_GetParamInt(void*,s32,s32,s32);
  s32 last=arg1->f94;
  s32 first;
  s32 ordinal=fn_801CC1D4(last);
  s32 n;
  s32 found,result;
- if((u32)(arg2-4)<=1){if(fn_801535BC(arg0,(void*)arg1))return 17;if(fn_80153604((s32)arg0,(void*)arg1))return 16;}
+ if((u32)(arg2-4)<=1){if(fn_801535BC(arg0,(void*)arg1))return 17;if(fn_80153604(arg0,(void*)arg1))return 16;}
  if(ordinal==0)return -1;
  switch(SlgGetCharCategory(last)){
  case 0:n=ordinal;first=10;last=52;break;
@@ -2294,7 +2294,7 @@ void SlgArmsInformation_setupView(SlgArmsInformation *arg0) {
 
 s32 SlgArmsInformation_createModel(SlgArmsInformation *arg0);
 s32 SlgArmsInformation_createModel(SlgArmsInformation *arg0) {
-M2C_UNK SlgArmsInformation_releaseModel(s32);s32 fn_801535BC(SlgArmsInformation *,S801C0EEC *);s32 fn_80153604(s32,S801C0EEC *);u32 SlgUnit_RemapResId(void*,s32);s32 fn_801C0EEC(void*,s32);s32 GnkNew(s32);s32 HyObject_ctor(s32);M2C_UNK HyObject_SetModel(s32,s32);
+M2C_UNK SlgArmsInformation_releaseModel(s32);s32 fn_801535BC(SlgArmsInformation *,S801C0EEC *);s32 fn_80153604(SlgArmsInformation *,S801C0EEC *);u32 SlgUnit_RemapResId(void*,s32);s32 fn_801C0EEC(void*,s32);s32 GnkNew(s32);s32 HyObject_ctor(s32);M2C_UNK HyObject_SetModel(s32,s32);
 extern T_lbl_8056FF88 *gSlgMain;
 S801C0EEC *obj; s32 mode=0; GnuMdlInfo_entry *entry; GnuMdlInfo_item *data; u32 index; GnuMdlInfo *table; T_fn_801526FC_scene *scene; s32 result; s32 value=0;
 obj=arg0->f1B8[arg0->f344];
@@ -2302,7 +2302,7 @@ SlgArmsInformation_releaseModel(((s32)arg0));
 if(obj->fAC&0x190B)return 0;
 if(arg0->f48==3)value=fn_801C0EEC(obj,0);
 else if(fn_801535BC(arg0,obj))mode=3;
-else if(fn_80153604(((s32)arg0),obj)){
+else if(fn_80153604(arg0,obj)){
 if(obj->f21C==NULL)data=NULL;
 else {
 index=SlgUnit_RemapResId(obj,0x2E);
@@ -2356,7 +2356,7 @@ extern "C" s32 GnkNew(s32);
 extern "C" s32 SlgGetCharCategory(s32);
 extern "C" void SlgArmsInformation_releaseTexture(void*);
 extern "C" s32 fn_801535BC(SlgArmsInformation *,S801C0EEC *);
-extern "C" s32 fn_80153604(s32,S801C0EEC *);
+extern "C" s32 fn_80153604(SlgArmsInformation *,S801C0EEC *);
 extern "C" s32 HyTexture_ctor(s32,void*,s32);
 extern "C" s32 HyTexture_IsReady(s32);
 extern "C" void OSSleepTicks(u64);
@@ -2378,7 +2378,7 @@ s32 SlgArmsInformation_createTexture(SlgArmsInformation *arg0) {
  s32 mode;
  SlgArmsInformation_releaseTexture((void*)arg0);
  if(item->fAC&0x190B)return 0;
- if(arg0->f48==4 && (fn_801535BC(arg0,item)||fn_80153604(((s32)arg0),item)))return 0;
+ if(arg0->f48==4 && (fn_801535BC(arg0,item)||fn_80153604(arg0,item)))return 0;
  {s32 test=(SlgGetCharCategory(item->f94)==3);if(test)return 0;}
  stream=GnkNew(0x48);
  if(stream){
@@ -2455,7 +2455,7 @@ item=(S_UnitPosition_8014EDB0 *)arg0->f1B8[arg0->f344];
 SlgArmsInformation_releaseAbk((void*)arg0);
 if(item->fAC&0x190B)return 0;
 { s32 test=fn_801C113C((s32)item)==1;
-if(test && arg0->f48==4 && fn_80153604(((s32)arg0),(S801C0EEC *)item) && !fn_801535BC(arg0,(S801C0EEC *)item)){
+if(test && arg0->f48==4 && fn_80153604(arg0,(S801C0EEC *)item) && !fn_801535BC(arg0,(S801C0EEC *)item)){
 i=*SlgUnit_GetFieldData(item)==1?29:30;
 obj=(AbkPlayer *)AbkNew(0xD0);if(obj)obj=(AbkPlayer *)AbkPlayer_ctor(obj,1.0f);
 arg0->f36C=obj;if(!obj)return 0;
@@ -2679,13 +2679,13 @@ s32 fn_801535BC(SlgArmsInformation *arg0, S801C0EEC *arg1) {
     return fn_801699B4(((s32)gSlgWork->f50)) == 3;
 }
 
-s32 fn_80153604(s32 arg0, S801C0EEC *arg1) {
+s32 fn_80153604(SlgArmsInformation *arg0, S801C0EEC *arg1) {
     s32 SlgGetBattleIndex(s32);
     extern T_lbl_8056FF68 *gSlgFlag;
     if ((s32) arg1->f94 != 1) {
         return 0;
     }
-    if ((SlgGetBattleIndex(arg0 + 0x34) > 0x14) && ((s32) gSlgFlag->f30 == 7)) {
+    if ((SlgGetBattleIndex((s32)&arg0->vt34) > 0x14) && ((s32) gSlgFlag->f30 == 7)) {
         return 1;
     }
     return 0;
@@ -2764,11 +2764,11 @@ void SlgArmsInformation_InitTables(void) {
 }
 /* ---- moved from auto/text_80153758.c (functions 0x80153758-0x80153768: same original file) ---- */
 void SlgArmsInformation_dtor_thunk(s32 arg0) {
-    ((M2C_UNK (*)(s32))SlgArmsInformation_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgArmsInformation_dtor)(arg0 - offsetof(SlgArmsInformation, vt34));
 }
 
 void SlgArmsInformation_Procedure_thunk(s32 arg0) {
-    ((M2C_UNK (*)(s32))SlgArmsInformation_Procedure)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgArmsInformation_Procedure)(arg0 - offsetof(SlgArmsInformation, vt34));
 }
 /* ---- end of moved functions (pragma state balanced) ---- */
 

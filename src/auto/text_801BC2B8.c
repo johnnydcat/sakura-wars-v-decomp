@@ -4,6 +4,7 @@
 #include "cls/S801A67E0.h"
 #include "cls/SlgUnit.h"
 #include "cls/S8019F284.h"
+#include "cls/GameGlobals.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_SetPosFrom_801BC2B8: first parameter of Actor_SetPosFrom, Actor_SetRotFrom, fn_801BCDCC (merged: same object) */
 #define S_Actor_SetPosFrom_801BC2B8_MEMBERS \
@@ -34,32 +35,10 @@ typedef struct S_Actor_SetPosFrom_801BC2B8 { S_Actor_SetPosFrom_801BC2B8_MEMBERS
     s32 f60;
 typedef struct S_fn_80197728_801BC2B8 { S_fn_80197728_801BC2B8_MEMBERS } S_fn_80197728_801BC2B8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct S801A67E0 S801A67E0;
 typedef struct S_Actor_SetPosFrom_801BC2B8_f46C S_Actor_SetPosFrom_801BC2B8_f46C;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
-typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
-typedef struct T_fn_801BC3EC_obj T_fn_801BC3EC_obj;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x44]; \
-    s32 f44; \
-    u8 p48[0x8]; \
-    struct T_lbl_8056FFBC_f50 *f50; \
-    u8 p54[0x10]; \
-    union { \
-        struct { \
-            struct T_lbl_8056FFBC_f64 *f64; \
-            struct T_lbl_8056FFBC_f68 *f68; \
-            u8 p6C[0x4DC]; \
-            s32 f548; \
-            u8 p54C[0x664]; \
-            s32 fBB0; \
-            struct T_lbl_8056FFBC_fBB4 *fBB4; \
-        }; \
-        S8019F284 f64_s; /* the squad, embedded at 0x64 (the members above are its fields) */ \
-    };
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 /* StageSlot801BC2B8: a unit's 0x14-byte start slot in the stage data (three tables of six, by formation) */
 typedef struct StageSlot801BC2B8 { f32 f0; f32 f4; f32 f8; f32 fC; s32 f10; } StageSlot801BC2B8;
 typedef struct T_lbl_8056FFBC_f50 { u8 p0[0xA14]; StageSlot801BC2B8 fA14[6]; StageSlot801BC2B8 fA8C[6]; StageSlot801BC2B8 fB04[6]; } T_lbl_8056FFBC_f50;
@@ -105,19 +84,13 @@ typedef struct T_lbl_8056FFBC_fBB4 {
     f32 fB10;
     s32 fB14;
 } T_lbl_8056FFBC_fBB4;
-#define T_lbl_8056FFBC_f64_MEMBERS \
-    u8 p0[0x70]; \
-    s32 f70;
-struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
+/* the stage actor manager's f0 (gSlgWork->f64_s.f0) */
+struct S_Body801C4808_801C1D1C_f48_f0 { u8 p0[0x70]; s32 f70; };
 typedef struct T_lbl_8056FFBC_f68 {
     u8 p0[0xBC];
     union { u8 fBC[0x2F8]; struct { u8 pBC[0x94]; u8 f150[0x30]; /* matrix */ }; };
     s32 f3B4;
 } T_lbl_8056FFBC_f68;
-#define T_fn_801BC3EC_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_801BC3EC_obj { T_fn_801BC3EC_obj_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct S8019F284 S8019F284;
 
@@ -327,7 +300,7 @@ M2C_UNK fn_801BF154(u8 *);
 extern T_lbl_8056FFBC *gSlgWork;
 
 Variant v;
-T_fn_801BC3EC_obj *obj;
+VariantObj *obj;
 s32 result;
 s32 count;
 if(gSlgWork->f64_s.f4==arg0) {
@@ -336,7 +309,7 @@ if(v.type==0) result=v.value.i;
 else if(v.type==1) result=(s32)v.value.f;
 else result=0;
 if(&v.obj!=NULL) {
-obj=v.obj;
+obj=v.obj_r;
 if(obj) {
 count=obj->f8-1;
 obj->f8=count;
@@ -385,7 +358,7 @@ arg0->fC0=s->f4;
 arg0->fC4=s->f8;
 arg0->fC8=s->fC;
 arg0->fF0=s->f10;
-arg0->fEC=0;arg0->fF4=0;} else if((cond=((u32)__cntlzw(SlgGetCharCategory(arg0->f94))>>5)) && (cond=((u32)__cntlzw(fn_801C113C(arg0)-1)>>5))) {p=gSlgWork->fBB4;q=p->f46C;if(q)p=q;
+arg0->fEC=0;arg0->fF4=0;} else if((cond=((u32)__cntlzw(SlgGetCharCategory(arg0->f94))>>5)) && (cond=((u32)__cntlzw(fn_801C113C(arg0)-1)>>5))) {p=gSlgWork->fBB4[0];q=p->f46C;if(q)p=q;
 arg0->fBC=p->fBC;
 arg0->fC0=p->fC0;
 arg0->fC4=p->fC4;
@@ -405,7 +378,7 @@ arg0->fC0=s->f4;
 arg0->fC4=s->f8;
 arg0->fC8=s->fC;
 arg0->fF0=s->f10;
-arg0->fEC=0;arg0->fF4=0;} else {p=gSlgWork->fBB4;q=p->f46C;if(q)p=q;
+arg0->fEC=0;arg0->fF4=0;} else {p=gSlgWork->fBB4[0];q=p->f46C;if(q)p=q;
 arg0->fBC=p->fBC;
 arg0->fC0=p->fC0;
 arg0->fC4=p->fC4;
@@ -422,7 +395,7 @@ arg0->fC0=s->f4;
 arg0->fC4=s->f8;
 arg0->fC8=s->fC;
 arg0->fF0=s->f10;
-arg0->fEC=0;arg0->fF4=0;} else {p=gSlgWork->fBB4;q=p->f46C;if(q)p=q;
+arg0->fEC=0;arg0->fF4=0;} else {p=gSlgWork->fBB4[0];q=p->f46C;if(q)p=q;
 arg0->fBC=p->fBC;
 arg0->fC0=p->fC0;
 arg0->fC4=p->fC4;
@@ -565,10 +538,10 @@ extern "C" void fn_801BCDCC(S_Actor_SetPosFrom_801BC2B8 *arg0) {
  transform2=arg0->f8C->fB1C;
  IzMtx_Inverse(transform2,transform2);
  } else {
- mode=gSlgWork->f548;
+ mode=gSlgWork->f64_s.f4E4;
  if(mode==3) IzMtx_Identity((s32)arg0->f8C->fB1C);
  else if(mode==4) {
- actor=gSlgWork->fBB4;
+ actor=gSlgWork->fBB4[0];
  parent=actor->f46C;
  if(parent) actor=parent;
  scale=actor->f298;
@@ -683,7 +656,7 @@ void SlgUnit_OnMsg97(S801A67E0 *arg0) {
         if (!check && arg0->f3B4 == 3) {
             SlgUnit_DeleteAbk(arg0, 0x27D8);
             check = fn_801C113C(arg0) == 0;
-            obj = SlgUnit_AddAbk(arg0, gSlgWork->f64->f70,
+            obj = SlgUnit_AddAbk(arg0, gSlgWork->f64_s.f0->f70,
                               check ? 0xC : 0xD, 0x27D8, 0);
             if (obj != NULL) {
                 SlgUnitAbk_AttachToUnit(obj, arg0->f90, -1);

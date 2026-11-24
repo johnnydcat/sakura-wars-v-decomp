@@ -32,10 +32,9 @@ typedef struct SlgArmsRes { Obj80402ED0_MEMBERS } SlgArmsRes;
 #include "cls/AbkBase.h"
 #include "cls/GnuParts.h"
 #include "cls/S8019F284.h"
+#include "cls/GameGlobals.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_fn_8015F3C8_child T_fn_8015F3C8_child;
@@ -46,28 +45,12 @@ typedef struct T_fn_801605A4_other_f80 T_fn_801605A4_other_f80;
 typedef struct T_fn_80160744_q T_fn_80160744_q;
 typedef struct Obj80403330_f60 Obj80403330_f60;
 typedef struct T_8015EFD8_15 T_8015EFD8_15;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10; \
-    u8 p14[0x3C]; \
-    struct T_lbl_8056FFBC_f50 *f50; \
-    u8 p54[0x10]; \
-    struct T_lbl_8056FFBC_f64 *f64; \
-    struct T_lbl_8056FFBC_f68 *f68; \
-    u8 p6C[0xB44]; \
-    s32 fBB0; \
-    void *fBB4[99]; /* the actors (f64_s.fB50), fBB0 of them */ \
-    u8 pD40[0x2244]; \
-    s32 f2F84;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 typedef struct T_lbl_8056FF88 {
     u8 p0[0x88];
     struct T_fn_801605A4_other *f88;
 } T_lbl_8056FF88;
-#define T_lbl_8056FFBC_f64_MEMBERS \
-    u8 p0[0x60]; \
-    s32 f60;
-struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
+/* the stage actor manager's f0 (gSlgWork->f64_s.f0) */
+struct S_Body801C4808_801C1D1C_f48_f0 { u8 p0[0x60]; s32 f60; };
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0xBE]; \
     s16 fBE;
@@ -628,7 +611,7 @@ void SlgArmsSimpleWindow_Procedure(SlgArmsSimpleWindow *arg0, u32 arg1) {
     s32 x;
 
     ctx = gSlgWork->f68;
-    base = (S8019F284 *)(&gSlgWork->f64);
+    base = &gSlgWork->f64_s;
     if (ctx != NULL) {
         mode = ctx->f3B4;
         switch (arg1) {
@@ -650,7 +633,7 @@ void SlgArmsSimpleWindow_Procedure(SlgArmsSimpleWindow *arg0, u32 arg1) {
                 else x = SlgArmsSimpleWindow_GetOpenType(arg0, ctx) == arg0->f48;
             }
             if (x) break;
-            SlgArmsSimpleWindow_RequestOpen(arg0, (s32) fn_8019F630(&gSlgWork->f64, 0), 0, 1, 1);
+            SlgArmsSimpleWindow_RequestOpen(arg0, (s32) fn_8019F630(&gSlgWork->f64_s, 0), 0, 1, 1);
             break;
         case 28:
             if (mode == 0 || mode == 2 || mode == 3) {
@@ -665,7 +648,7 @@ void SlgArmsSimpleWindow_Procedure(SlgArmsSimpleWindow *arg0, u32 arg1) {
                 else x = SlgArmsSimpleWindow_GetOpenType(arg0, ctx) == arg0->f48;
             }
             if (x) break;
-            SlgArmsSimpleWindow_RequestOpen(arg0, (s32) fn_8019F630(&gSlgWork->f64, 0), 0, 1, 1);
+            SlgArmsSimpleWindow_RequestOpen(arg0, (s32) fn_8019F630(&gSlgWork->f64_s, 0), 0, 1, 1);
             break;
         case 29:
             if (mode == 0 || mode == 2 || mode == 3) {
@@ -694,9 +677,9 @@ void SlgArmsSimpleWindow_Procedure(SlgArmsSimpleWindow *arg0, u32 arg1) {
             if (x) break;
             v = ctx->f3FC;
             if (v == 0x16 || v == 0x19) {
-                SlgArmsSimpleWindow_RequestOpen(arg0, (s32) fn_8019F630(&gSlgWork->f64, 0), 1, 0, 1);
+                SlgArmsSimpleWindow_RequestOpen(arg0, (s32) fn_8019F630(&gSlgWork->f64_s, 0), 1, 0, 1);
             } else {
-                SlgArmsSimpleWindow_RequestOpen(arg0, (s32) fn_8019F630(&gSlgWork->f64, 0), 0, 1, 1);
+                SlgArmsSimpleWindow_RequestOpen(arg0, (s32) fn_8019F630(&gSlgWork->f64_s, 0), 0, 1, 1);
             }
             break;
         case 96:
@@ -828,14 +811,14 @@ case 3:GnkPrintf(SlgArmsSimpleWindowStrings.s107);SlgArmsBase_SetupSprLayout(arg
 if(arg0->f198_u->fA4 &4) {SlgArmsSprite_SetAction(arg0->f60->f14, 0x1F, 0, -1, 0.0f, 0.0f);}
 else {p=(arg0->f60->f14);p->fF0&=~0x8000;}
 SlgArmsSimpleWindow_UpdateDefeatNum(arg0);SlgArmsSimpleWindow_UpdateTargetNum(arg0);
-n=SlgUnits_IndexOfOrdered(&gSlgWork->f64,arg0->f198_u->f90);
+n=SlgUnits_IndexOfOrdered(&gSlgWork->f64_s,arg0->f198_u->f90);
 if(n<0) {
 SlgArmsSprite_SetAction(arg0->f60->f8, 0x19, 0, -1, 0.0f, 0.0f);
 SlgArmsSprite_SetAction(arg0->f60->f4, 0x19, 0, -1, 0.0f, 0.0f);
 SlgArmsSprite_SetAction(arg0->f60->f10, 0x19, 0, -1, 0.0f, 0.0f);
 SlgArmsSprite_SetAction(arg0->f60->fC, 0x19, 0, -1, 0.0f, 0.0f);
 } else {
-s32 total=SlgUnits_CountOrdered(&gSlgWork->f64);
+s32 total=SlgUnits_CountOrdered(&gSlgWork->f64_s);
 SlgArmsSprite_SetAction(arg0->f60->f8, SlgArmsSimpleWindow_GetOnes(arg0,n+1)+12, 0, -1, 0.0f, 0.0f);
 SlgArmsSprite_SetAction(arg0->f60->f4, SlgArmsSimpleWindow_GetTens(arg0,n+1)+12, 0, -1, 0.0f, 0.0f);
 SlgArmsSprite_SetAction(arg0->f60->f10, SlgArmsSimpleWindow_GetOnes(arg0,total)+12, 0, -1, 0.0f, 0.0f);
@@ -845,7 +828,7 @@ fn_8014BD4C(arg0);
 {
 s32 resource2;
 SlgArmsText *obj;
-resource2=gSlgWork->f64->f60;
+resource2=gSlgWork->f64_s.f0->f60;
 index=SlgArmsSimpleWindow_GetUnitTextId(arg0,arg0->f198_u->f94);
 obj=arg0->f58_a[0];
 if(index>=0) {SlgArmsText_Print(obj,resource2,index);obj->fA4&=~1;} else GnuTextBuf_Clear(obj);

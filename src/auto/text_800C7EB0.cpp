@@ -17,6 +17,7 @@ struct Pool_lbl_803B9B58 {
     char s12B[0xD];
 };
 #include "cls/SysTaskBase.h"
+#include "cls/AbsManager.h"
 #include "cls/SysMenuItem.h"
 #include "cls/IzFile.h"
 #include "cls/S80362BB0.h"
@@ -50,7 +51,6 @@ typedef struct SysCaution { Obj803ECB58_MEMBERS } SysCaution;
 #include "cls/IzPadClient.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803ECB48_f80 Obj803ECB48_f80;
-typedef struct T_AbsManager_TrunkSetCurrentMomlistId_temp_r3 T_AbsManager_TrunkSetCurrentMomlistId_temp_r3;
 typedef struct T_SysTaskBase_Phase1Pre_arg0 T_SysTaskBase_Phase1Pre_arg0;
 #define Obj803ECB48_f80_MEMBERS \
     u8 p0[0x54]; \
@@ -58,10 +58,6 @@ typedef struct T_SysTaskBase_Phase1Pre_arg0 T_SysTaskBase_Phase1Pre_arg0;
     u8 p58[0xC]; \
     u32 f64;
 struct Obj803ECB48_f80 { Obj803ECB48_f80_MEMBERS };
-#define T_AbsManager_TrunkSetCurrentMomlistId_temp_r3_MEMBERS \
-    u8 p0[0x1C]; \
-    s32 f1C;
-struct T_AbsManager_TrunkSetCurrentMomlistId_temp_r3 { T_AbsManager_TrunkSetCurrentMomlistId_temp_r3_MEMBERS };
 #define T_SysTaskBase_Phase1Pre_arg0_MEMBERS \
     u8 p0[0x18]; \
     s32 f18;
@@ -262,240 +258,202 @@ extern const char lbl_803B9A80[];
 
 M2C_UNK AbkPlayer_SendMessage(s32, s32, s32, s32, s32);
 
-typedef struct T_AbsManager_TrunkStopCreation_temp_r3 {
-    u8 p0[0x1C];
-    VEntry *f1C;
-} T_AbsManager_TrunkStopCreation_temp_r3;
-void AbsManager_TrunkStopCreation(Obj803ECB10 *arg0, s32 arg1) {
-    s32 var_r31;
+void AbsManager_TrunkStopCreation(AbsManager *arg0, s32 arg1) {
     u32 var_r30;
     u32 temp_r29;
-    T_AbsManager_TrunkStopCreation_temp_r3 *temp_r3;
+    Obj803ECB00_item *temp_r3;
     VEntry *temp_r3_2;
 
     var_r30 = 0U;
-    var_r31 = 0;
     temp_r29 = arg0->f78;
     while (var_r30 < temp_r29) {
-        temp_r3 = (T_AbsManager_TrunkStopCreation_temp_r3 *)(*(void **) (arg0->f74 + var_r31));
+        temp_r3 = arg0->f74_e[var_r30];
         if (temp_r3 != 0) {
-            temp_r3_2 = temp_r3->f1C;
+            temp_r3_2 = (VEntry *)temp_r3->f1C;
             if (temp_r3_2 != 0) {
                 temp_r3_2->v01(arg1);
             }
         }
-        var_r31 += 4;
         var_r30 += 1;
     }
 }
-void AbsManager_TrunkResumeCreation(Obj803ECB10 *arg0, s32 arg1) {
-    s32 var_r31;
+void AbsManager_TrunkResumeCreation(AbsManager *arg0, s32 arg1) {
     u32 var_r30;
     u32 temp_r29;
-    T_AbsManager_TrunkStopCreation_temp_r3 *temp_r3;
+    Obj803ECB00_item *temp_r3;
     VEntry *temp_r3_2;
 
     var_r30 = 0U;
-    var_r31 = 0;
     temp_r29 = arg0->f78;
     while (var_r30 < temp_r29) {
-        temp_r3 = (T_AbsManager_TrunkStopCreation_temp_r3 *)(*(void **) (arg0->f74 + var_r31));
+        temp_r3 = arg0->f74_e[var_r30];
         if (temp_r3 != 0) {
-            temp_r3_2 = temp_r3->f1C;
+            temp_r3_2 = (VEntry *)temp_r3->f1C;
             if (temp_r3_2 != 0) {
                 temp_r3_2->v02(arg1);
             }
         }
-        var_r31 += 4;
         var_r30 += 1;
     }
 }
-void AbsManager_TrunkStartBranch(Obj803ECB10 *arg0, s32 arg1, s32 arg2) {
-    s32 var_r31;
+void AbsManager_TrunkStartBranch(AbsManager *arg0, s32 arg1, s32 arg2) {
     u32 var_r30;
     u32 temp_r29;
-    T_AbsManager_TrunkStopCreation_temp_r3 *temp_r3;
+    Obj803ECB00_item *temp_r3;
     VEntry *temp_r3_2;
 
     var_r30 = 0U;
-    var_r31 = 0;
     temp_r29 = arg0->f78;
     while (var_r30 < temp_r29) {
-        temp_r3 = (T_AbsManager_TrunkStopCreation_temp_r3 *)(*(void **) (arg0->f74 + var_r31));
+        temp_r3 = arg0->f74_e[var_r30];
         if (temp_r3 != 0) {
-            temp_r3_2 = temp_r3->f1C;
+            temp_r3_2 = (VEntry *)temp_r3->f1C;
             if (temp_r3_2 != 0) {
                 temp_r3_2->v03(arg1, arg2);
             }
         }
-        var_r31 += 4;
         var_r30 += 1;
     }
 }
-void AbsManager_TrunkFinishBranch(Obj803ECB10 *arg0, s32 arg1) {
-    s32 var_r31;
+void AbsManager_TrunkFinishBranch(AbsManager *arg0, s32 arg1) {
     u32 var_r30;
     u32 temp_r29;
-    T_AbsManager_TrunkStopCreation_temp_r3 *temp_r3;
+    Obj803ECB00_item *temp_r3;
     VEntry *temp_r3_2;
 
     var_r30 = 0U;
-    var_r31 = 0;
     temp_r29 = arg0->f78;
     while (var_r30 < temp_r29) {
-        temp_r3 = (T_AbsManager_TrunkStopCreation_temp_r3 *)(*(void **) (arg0->f74 + var_r31));
+        temp_r3 = arg0->f74_e[var_r30];
         if (temp_r3 != 0) {
-            temp_r3_2 = temp_r3->f1C;
+            temp_r3_2 = (VEntry *)temp_r3->f1C;
             if (temp_r3_2 != 0) {
                 temp_r3_2->v06(arg1);
             }
         }
-        var_r31 += 4;
         var_r30 += 1;
     }
 }
 
-typedef struct T_AbsManager_TrunkSleepBranch_temp_r3 {
-    u8 p0[0x1C];
-    VSwitch *f1C;
-} T_AbsManager_TrunkSleepBranch_temp_r3;
-void AbsManager_TrunkSleepBranch(Obj803ECB10 *arg0, s32 arg1) {
-    s32 var_r31;
+void AbsManager_TrunkSleepBranch(AbsManager *arg0, s32 arg1) {
     u32 var_r30;
     u32 temp_r29;
-    T_AbsManager_TrunkSleepBranch_temp_r3 *temp_r3;
+    Obj803ECB00_item *temp_r3;
     VSwitch *temp_r3_2;
 
     var_r30 = 0U;
-    var_r31 = 0;
     temp_r29 = arg0->f78;
     while (var_r30 < temp_r29) {
-        temp_r3 = (T_AbsManager_TrunkSleepBranch_temp_r3 *)(*(void **) (arg0->f74 + var_r31));
+        temp_r3 = arg0->f74_e[var_r30];
         if (temp_r3 != 0) {
-            temp_r3_2 = temp_r3->f1C;
+            temp_r3_2 = (VSwitch *)temp_r3->f1C;
             if (temp_r3_2 != 0) {
                 temp_r3_2->v04(arg1);
             }
         }
-        var_r31 += 4;
         var_r30 += 1;
     }
 }
 
-void AbsManager_TrunkAwakeBranch(Obj803ECB10 *arg0, s32 arg1) {
-    s32 var_r31;
+void AbsManager_TrunkAwakeBranch(AbsManager *arg0, s32 arg1) {
     u32 var_r30;
     u32 temp_r29;
-    T_AbsManager_TrunkSleepBranch_temp_r3 *temp_r3;
+    Obj803ECB00_item *temp_r3;
     VSwitch *temp_r3_2;
 
     var_r30 = 0U;
-    var_r31 = 0;
     temp_r29 = arg0->f78;
     while (var_r30 < temp_r29) {
-        temp_r3 = (T_AbsManager_TrunkSleepBranch_temp_r3 *)(*(void **) (arg0->f74 + var_r31));
+        temp_r3 = arg0->f74_e[var_r30];
         if (temp_r3 != 0) {
-            temp_r3_2 = temp_r3->f1C;
+            temp_r3_2 = (VSwitch *)temp_r3->f1C;
             if (temp_r3_2 != 0) {
                 temp_r3_2->v05(arg1);
             }
         }
-        var_r31 += 4;
         var_r30 += 1;
     }
 }
 
-void AbsManager_TrunkSetCurrentMomlistId(Obj803ECB10 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 var_r31;
+void AbsManager_TrunkSetCurrentMomlistId(AbsManager *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 var_r30;
     u32 temp_r29;
-    T_AbsManager_TrunkSetCurrentMomlistId_temp_r3 *temp_r3;
+    Obj803ECB00_item *temp_r3;
     s32 temp_r0;
 
     var_r30 = 0U;
-    var_r31 = 0;
     temp_r29 = arg0->f78;
     while (var_r30 < temp_r29) {
-        temp_r3 = (T_AbsManager_TrunkSetCurrentMomlistId_temp_r3 *)(*(void **) (arg0->f74 + var_r31));
+        temp_r3 = arg0->f74_e[var_r30];
         if (temp_r3 != 0) {
-            temp_r0 = temp_r3->f1C;
+            temp_r0 = (s32)temp_r3->f1C;
             if (temp_r0 != 0) {
                 AbkPlayer_SetCurrentMomlistId(temp_r0, arg1, arg2, arg3);
             }
         }
-        var_r31 += 4;
         var_r30 += 1;
     }
 }
 
-void AbsManager_TrunkSetMomentumControlId(Obj803ECB10 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void AbsManager_TrunkSetMomentumControlId(AbsManager *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK AbkPlayer_SendMessage(s32, s32, s32, s32, s32);
-    s32 var_r31;
     u32 var_r30;
     u32 temp_r29;
-    T_AbsManager_TrunkSetCurrentMomlistId_temp_r3 *temp_r3;
+    Obj803ECB00_item *temp_r3;
     s32 temp_r0;
 
     var_r30 = 0U;
-    var_r31 = 0;
     temp_r29 = arg0->f78;
     while (var_r30 < temp_r29) {
-        temp_r3 = (T_AbsManager_TrunkSetCurrentMomlistId_temp_r3 *)(*(void **) (arg0->f74 + var_r31));
+        temp_r3 = arg0->f74_e[var_r30];
         if (temp_r3 != 0) {
-            temp_r0 = temp_r3->f1C;
+            temp_r0 = (s32)temp_r3->f1C;
             if (temp_r0 != 0) {
                 AbkPlayer_SendMessage(temp_r0, arg1, arg2, arg3, arg4);
             }
         }
-        var_r31 += 4;
         var_r30 += 1;
     }
 }
 
-void AbsManager_TrunkChangeCurrentModel(Obj803ECB10 *arg0, s32 arg1, s32 arg2, s8 arg3) {
+void AbsManager_TrunkChangeCurrentModel(AbsManager *arg0, s32 arg1, s32 arg2, s8 arg3) {
     M2C_UNK AbkPlayer_ChangeCurrentModel(s32, s32, s32, s8);
-    s32 var_r31;
     u32 var_r30;
     u32 temp_r29;
-    T_AbsManager_TrunkSetCurrentMomlistId_temp_r3 *temp_r3;
+    Obj803ECB00_item *temp_r3;
     s32 temp_r0;
 
     var_r30 = 0U;
-    var_r31 = 0;
     temp_r29 = arg0->f78;
     while (var_r30 < temp_r29) {
-        temp_r3 = (T_AbsManager_TrunkSetCurrentMomlistId_temp_r3 *)(*(void **) (arg0->f74 + var_r31));
+        temp_r3 = arg0->f74_e[var_r30];
         if (temp_r3 != 0) {
-            temp_r0 = temp_r3->f1C;
+            temp_r0 = (s32)temp_r3->f1C;
             if (temp_r0 != 0) {
                 AbkPlayer_ChangeCurrentModel(temp_r0, arg1, arg2, arg3);
             }
         }
-        var_r31 += 4;
         var_r30 += 1;
     }
 }
 
-void AbsManager_TrunkChangeCurrentTexture(Obj803ECB10 *arg0, s32 arg1, s32 arg2, s8 arg3) {
+void AbsManager_TrunkChangeCurrentTexture(AbsManager *arg0, s32 arg1, s32 arg2, s8 arg3) {
     M2C_UNK AbkPlayer_ChangeCurrentTexture(s32, s32, s32, s8);
-    s32 var_r31;
     u32 var_r30;
     u32 temp_r29;
-    T_AbsManager_TrunkSetCurrentMomlistId_temp_r3 *temp_r3;
+    Obj803ECB00_item *temp_r3;
     s32 temp_r0;
 
     var_r30 = 0U;
-    var_r31 = 0;
     temp_r29 = arg0->f78;
     while (var_r30 < temp_r29) {
-        temp_r3 = (T_AbsManager_TrunkSetCurrentMomlistId_temp_r3 *)(*(void **) (arg0->f74 + var_r31));
+        temp_r3 = arg0->f74_e[var_r30];
         if (temp_r3 != 0) {
-            temp_r0 = temp_r3->f1C;
+            temp_r0 = (s32)temp_r3->f1C;
             if (temp_r0 != 0) {
                 AbkPlayer_ChangeCurrentTexture(temp_r0, arg1, arg2, arg3);
             }
         }
-        var_r31 += 4;
         var_r30 += 1;
     }
 }

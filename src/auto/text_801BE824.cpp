@@ -27,36 +27,6 @@ typedef struct S_Body801C4808_801BE824 {
     u8 f34[0x14];
     struct T_801BE824_44 *f48;
 } S_Body801C4808_801BE824;
-/* S801BF10C: first parameter of fn_801BF10C */
-#define S801BF10C_MEMBERS \
-    u8 p0[0x7A]; \
-    s16 f7A;
-typedef struct S801BF10C { S801BF10C_MEMBERS } S801BF10C;
-/* S801C0A04: first parameter of fn_801C0A04, fn_801C12AC, fn_801C13A8 (merged: same object) */
-#define S801C0A04_MEMBERS \
-    u8 p0[0x94]; \
-    s32 f94;
-typedef struct S801C0A04 { S801C0A04_MEMBERS } S801C0A04;
-/* S801C0CC0: first parameter of fn_801C0CC0 */
-typedef struct S801C0CC0 {
-    u8 p0[0xB0];
-    u32 fB0;
-    u8 pB4[0x100];
-    s32 f1B4;
-    u8 p1B8[0x28];
-    s32 f1E0;
-    u8 p1E4[0x38];
-    struct T_fn_801C0CC0_table *f21C;
-    u8 p220[0x18];
-    struct S801A67E0_f238 *f238;
-    u8 p23C[0x1BC];
-    s32 f3F8;
-} S801C0CC0;
-/* S801C1A50: first parameter of SlgUnit_LoadWreckModel */
-#define S801C1A50_MEMBERS \
-    u8 p0[0x21C]; \
-    s32 f21C;
-typedef struct S801C1A50 { S801C1A50_MEMBERS } S801C1A50;
 #include "cls/GnuMdlInfo.h"
 /* Str803C4630: this unit's string pool */
 typedef struct Str803C4630 { char f0[0xD]; char fD[0x33]; } Str803C4630;
@@ -89,17 +59,11 @@ typedef struct UnitData801BE824 {
     f32 f90[4];
     u8 pA0[0xDC];
 } UnitData801BE824;
-typedef struct T_Actor_MotionRes_entry T_Actor_MotionRes_entry;
-typedef struct T_Actor_MotionResSecond_entry T_Actor_MotionResSecond_entry;
-typedef struct T_fn_801BE824_obj T_fn_801BE824_obj;
 typedef struct T_fn_801BFC14_p T_fn_801BFC14_p;
 typedef struct T_fn_801C01AC_arg0 T_fn_801C01AC_arg0;
-typedef struct T_fn_801C03C4_arg0 T_fn_801C03C4_arg0;
 typedef struct T_fn_801C04AC_p T_fn_801C04AC_p;
 typedef struct T_fn_801C0774_arg0 T_fn_801C0774_arg0;
 typedef struct T_fn_801C0774_p T_fn_801C0774_p;
-typedef struct T_fn_801C0CC0_table T_fn_801C0CC0_table;
-typedef struct T_fn_801C0CC0_entry T_fn_801C0CC0_entry;
 typedef struct T_fn_801C1074_arg1 T_fn_801C1074_arg1;
 typedef struct T_fn_801C173C_arg0 T_fn_801C173C_arg0;
 typedef struct T_fn_801C1B48_arg0 T_fn_801C1B48_arg0;
@@ -179,20 +143,6 @@ struct S801C1BB8_f468_f50_f2C { S801C1BB8_f468_f50_f2C_MEMBERS };
     u8 p1E0[0x44]; \
     struct Entry801BE824 f224[1]; /* per-unit {f0, f4, f8} rows indexed by fn_801C0B18 (count unknown) */
 struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
-#define T_Actor_MotionRes_entry_MEMBERS \
-    void *f0; \
-    u8 p4[0x4]; \
-    u8 f8;
-struct T_Actor_MotionRes_entry { T_Actor_MotionRes_entry_MEMBERS };
-#define T_Actor_MotionResSecond_entry_MEMBERS \
-    u8 *f0; \
-    u8 p4[0x4]; \
-    u8 f8;
-struct T_Actor_MotionResSecond_entry { T_Actor_MotionResSecond_entry_MEMBERS };
-#define T_fn_801BE824_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_801BE824_obj { T_fn_801BE824_obj_MEMBERS };
 #define T_fn_801BFC14_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -206,10 +156,6 @@ typedef struct T_fn_801C01AC_arg0 {
     u8 p354[0x100];
     s32 f454;
 } T_fn_801C01AC_arg0;
-#define T_fn_801C03C4_arg0_MEMBERS \
-    u8 p0[0x454]; \
-    s32 f454;
-struct T_fn_801C03C4_arg0 { T_fn_801C03C4_arg0_MEMBERS };
 #define T_fn_801C04AC_p_MEMBERS \
     u8 p0[0x48]; \
     s32 f48; \
@@ -237,16 +183,6 @@ struct T_fn_801C0774_arg0 { T_fn_801C0774_arg0_MEMBERS };
     s16 f72; \
     s16 f74;
 struct T_fn_801C0774_p { T_fn_801C0774_p_MEMBERS };
-#define T_fn_801C0CC0_table_MEMBERS \
-    u8 p0[0x18]; \
-    struct GnuMdlInfo_f18 *f18; \
-    u8 *f1C;
-struct T_fn_801C0CC0_table { T_fn_801C0CC0_table_MEMBERS };
-#define T_fn_801C0CC0_entry_MEMBERS \
-    s32 f0; \
-    u8 p4[0x4]; \
-    u8 f8;
-struct T_fn_801C0CC0_entry { T_fn_801C0CC0_entry_MEMBERS };
 typedef struct T_fn_801C1074_arg1 {
     u8 p0[0xBC];
     u8 fBC[0x1A8];
@@ -333,16 +269,16 @@ static inline BOOL Actor_IsZero(SlgUnitTn2 *p) { s32 fn_801C113C(SlgUnitTn2 *); 
 s32 SlgUnit_RemapResId(void *, s32);
 
 static inline void *Actor_MotionRes(SlgUnitTn2 *p, s32 id) {
-    T_fn_801C0CC0_table *table;
-    T_Actor_MotionRes_entry *entry;
+    GnuMdlInfo *table;
+    GnuMdlInfo_entry *entry;
     void *result;
     u32 index;
     if (!p->f21C) result = NULL;
     else {
         index = SlgUnit_RemapResId(p, id);
-        table = (T_fn_801C0CC0_table *)(p->f21C);
-        if (index >= table->f18->f8) entry = (T_Actor_MotionRes_entry *)NULL;
-        else entry = (T_Actor_MotionRes_entry *)(table->f1C + index * 12);
+        table = p->f21C;
+        if (index >= table->f18->f8) entry = 0;
+        else entry = &table->f1C[index];
         if (entry) {
             if (entry->f8 == 0) result = NULL;
             else result = entry->f0;
@@ -351,17 +287,17 @@ static inline void *Actor_MotionRes(SlgUnitTn2 *p, s32 id) {
     return result;
 }
 static inline void *Actor_MotionResSecond(SlgUnitTn2 *p, s32 id) {
-    void *result; T_Actor_MotionResSecond_entry *entry; T_fn_801C0CC0_table *table;
+    void *result; GnuMdlInfo_entry *entry; GnuMdlInfo *table;
     u32 index;
     if (!p->f21C) result = NULL;
     else {
         index = SlgUnit_RemapResId(p, id);
-        table = (T_fn_801C0CC0_table *)(p->f21C);
-        if (index >= table->f18->f8) entry = (T_Actor_MotionResSecond_entry *)NULL;
-        else entry = (T_Actor_MotionResSecond_entry *)(table->f1C + index * 12);
+        table = p->f21C;
+        if (index >= table->f18->f8) entry = 0;
+        else entry = &table->f1C[index];
         if (entry) {
             if (entry->f8 <= 1) result = NULL;
-            else result = entry->f0 + 0x28;
+            else result = &entry->f0[1];
         } else result = NULL;
     }
     return result;
@@ -544,7 +480,7 @@ void fn_801BE824(SlgUnitTn2 *arg0, s32 arg1) {
     
     extern T_lbl_8044AF00 lbl_8044AF00;
     Variant v;
-    T_fn_801BE824_obj *obj;
+    VariantObj *obj;
     s32 result;
     s32 count;
     s16 temp;
@@ -562,7 +498,7 @@ void fn_801BE824(SlgUnitTn2 *arg0, s32 arg1) {
         result = 0;
     }
     if (&v.obj != NULL) {
-        obj = (T_fn_801BE824_obj *)v.obj;
+        obj = v.obj_r;
         if (obj) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -739,7 +675,7 @@ s16 fn_801BEDF0(SlgUnitTn2 *arg0,V4 *arg1) {
 }
 #pragma pop
 
-s32 fn_801BF10C(S801BF10C *arg0) {
+s32 fn_801BF10C(SlgUnit *arg0) {
     s16 fn_801BEDF0(SlgUnitTn2 *arg0, V4 *arg1);
     return ((s16 (*)(void))fn_801BEDF0)() < arg0->f7A;
 }
@@ -1208,7 +1144,7 @@ void SlgUnit_ResetMotionFrame(S801C0370 *arg0) {
     arg0->fB0 |= 0x80;
 }
 
-s32 SlgUnit_Slot6C(T_fn_801C03C4_arg0 *arg0) {
+s32 SlgUnit_Slot6C(SlgUnit *arg0) {
     extern T_lbl_8056FF68 *gSlgFlag;
     s32 var_r3;
     u32 a;
@@ -1231,7 +1167,7 @@ s32 SlgUnit_Slot6C(T_fn_801C03C4_arg0 *arg0) {
 
 #pragma opt_propagation off
 
-s32 fn_801C0458(SlgFreeCursorUnit *arg0, T_fn_801C03C4_arg0 *arg1) {
+s32 fn_801C0458(SlgFreeCursorUnit *arg0, SlgUnit *arg1) {
     extern T_lbl_8056FF68 *gSlgFlag;
     s32 ia;
     s32 ib;
@@ -1398,7 +1334,7 @@ ActorDeltaReturn SlgUnit_ApplyPendingDeltas(T_fn_801C0774_arg0 *actor) {
 
 void fn_801CC49C(void *, s32 *);
 extern s32 lbl_8056FF6C;
-void fn_801C0A04(S801C0A04 *arg0, s32 arg1) {
+void fn_801C0A04(SlgUnit *arg0, s32 arg1) {
     SlgUnit *list[8];
     u32 count;
     SlgUnit **p;
@@ -1480,13 +1416,13 @@ s32 fn_801C0C48(S801A67E0 *arg0) {
     return gSlgWork->f50->f224[index].f8;
 }
 
-void fn_801C0CC0(S801C0CC0 *arg0) {
+void fn_801C0CC0(SlgUnit *arg0) {
 
 extern T_lbl_8056FFC8 *gSlgRoot;
 f32 temp_f1, var_f31, temp_f30;
 s32 flags, value;
 u32 index;
-S801A67E0_f238 *p; T_fn_801C0CC0_entry *entry; T_fn_801C0CC0_table *table;
+S801A67E0_f238 *p; GnuMdlInfo_entry *entry; GnuMdlInfo *table;
 if (arg0->f1E0==0) {
  if(arg0->f3F8==3) {
   if(!arg0->f21C) value=0;
@@ -1494,8 +1430,8 @@ if (arg0->f1E0==0) {
    index=SlgUnit_RemapResId(arg0,6);
    table=arg0->f21C;
    if(index>=table->f18->f8) entry=0;
-   else entry=(T_fn_801C0CC0_entry *)(table->f1C+index*12);
-   if(entry) { if(entry->f8==0) value=0; else value=entry->f0; }
+   else entry=&table->f1C[index];
+   if(entry) { if(entry->f8==0) value=0; else value=(s32)entry->f0; }
    else value=0;
   }
   if(value) { if(arg0->f1B4!=6) SlgUnit_SetMdlNumber((s32)arg0,6,0,-1); }
@@ -1504,11 +1440,11 @@ if (arg0->f1E0==0) {
 normal:
   if(arg0->f1B4!=2 && arg0->f1B4!=SlgUnit_RemapResId(arg0,2)) SlgUnit_SetMdlNumber((s32)arg0,2,0,-1);
  }
- temp_f1=arg0->f238->f794;
+ temp_f1=arg0->f238_p->f794;
  if(1.0f==temp_f1) arg0->fB0|=0x08000000;
  else if(0.0f!=temp_f1) arg0->fB0|=0x20000000;
  if(Actor_IsOne((SlgUnitTn2 *)arg0)) arg0->fB0|=0x08000000;
- p=arg0->f238;
+ p=arg0->f238_p;
  if(1.0f==p->f794||gSlgWork->f10!=1) {
  flags=((s32)arg0->fB0); temp_f30=p->f794;
  if((flags&0x20000000)&&!(flags&0x40000000)&&temp_f30<1.0f) {
@@ -1663,7 +1599,7 @@ s32 fn_801C128C(SlgUnitTn2 *arg0) {
     return ((u32) arg0->f54 >> 8U) & 1;
 }
 
-void fn_801C12AC(S801C0A04 *arg0) {
+void fn_801C12AC(SlgUnit *arg0) {
     extern T_lbl_8056FF68 *gSlgFlag;
     void fn_801A23DC(s32, s32);
 
@@ -1699,21 +1635,21 @@ void fn_801C12AC(S801C0A04 *arg0) {
     }
 }
 
-s32 fn_801C13A8(S801C0A04 *arg0) {
+s32 fn_801C13A8(SlgUnit *arg0) {
 M2C_UNK ScrReadFlag(void*,s32,s32);
 M2C_UNK IzFree(void*,s32);
 s32 SlgGetCharCategory(s32);s32 fn_801CC724(s32);
 Variant a,b,c,d,e;
 s32 value,index,check,count;
 s32 id=arg0->f94;
-T_fn_801BE824_obj *obj;
+VariantObj *obj;
 s32 mode=gSlgFlag->f3C;
 switch (mode) {
 default: goto fallback;
 case 3:
 ScrReadFlag(&a,0,50);
 if(a.type==0) id=a.value.i; else if(a.type==1)id=(s32)a.value.f;else id=0;
-if((s32)&a.obj!=0){obj=(T_fn_801BE824_obj *)a.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
+if((s32)&a.obj!=0){obj=a.obj_r;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
 return id&2;
 case 1:
 check=SlgGetCharCategory(id)==0;
@@ -1721,21 +1657,21 @@ if(check){
 check=((s32(*)(void*))fn_801C113C)(arg0)==0;
 if(check){ScrReadFlag(&b,0,48);
 if(b.type==0) value=b.value.i; else if(b.type==1)value=(s32)b.value.f;else value=0;
-if((s32)&b.obj!=0){obj=(T_fn_801BE824_obj *)b.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}return value&(1<<id);}
+if((s32)&b.obj!=0){obj=b.obj_r;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}return value&(1<<id);}
 ScrReadFlag(&c,0,49);
 if(c.type==0) value=c.value.i; else if(c.type==1)value=(s32)c.value.f;else value=0;
-if((s32)&c.obj!=0){obj=(T_fn_801BE824_obj *)c.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}return value&(1<<id);
+if((s32)&c.obj!=0){obj=c.obj_r;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}return value&(1<<id);
 }
 check=SlgGetCharCategory(arg0->f94)==3;
 if(check){id=fn_801CC724(id);ScrReadFlag(&d,0,160);
 if(d.type==0) value=d.value.i; else if(d.type==1)value=(s32)d.value.f;else value=0;
-if((s32)&d.obj!=0){obj=(T_fn_801BE824_obj *)d.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}return value&(1<<id);}
+if((s32)&d.obj!=0){obj=d.obj_r;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}return value&(1<<id);}
 goto fallback;
 case 2:
 index=gSlgFlag->f30;
 ScrReadFlag(&e,0,50);
 if(e.type==0) id=e.value.i; else if(e.type==1)id=(s32)e.value.f;else id=0;
-if((s32)&e.obj!=0){obj=(T_fn_801BE824_obj *)e.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
+if((s32)&e.obj!=0){obj=e.obj_r;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
 return id&(1<<index);
 fallback:return 1;
 }
@@ -1828,7 +1764,7 @@ s32 fn_801C1A10(SlgUnitTn2 *arg0) {
     return var_r3;
 }
 
-s32 SlgUnit_LoadWreckModel(S801C1A50 *arg0, s32 arg1) {
+s32 SlgUnit_LoadWreckModel(SlgUnit *arg0, s32 arg1) {
     s32 GnkGetBufferHeap();
     void *GnkTask_New(s32);
     void *SlgFile_ctor(void *, void *, const char *, s32);

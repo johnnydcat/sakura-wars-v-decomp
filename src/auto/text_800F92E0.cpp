@@ -77,7 +77,6 @@ typedef struct S801B3040_f46C S801B3040_f46C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct SlgUnitEntSteam SlgUnitEntSteam;
 typedef struct T_fn_800F97D4_eff T_fn_800F97D4_eff;
-typedef struct T_fn_800F9B0C_obj T_fn_800F9B0C_obj;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x9C]; \
     void *f9C;
@@ -102,10 +101,6 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
     u8 pEC[0x28]; \
     f32 f114[3][4]; /* matrix */
 struct T_fn_800F97D4_eff { T_fn_800F97D4_eff_MEMBERS };
-#define T_fn_800F9B0C_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_800F9B0C_obj { T_fn_800F9B0C_obj_MEMBERS };
 extern const s32 SlgUnitEntSteamPartIds[];
 extern const s32 SlgUnitEntSteamRecoverAbkIndices[];
 
@@ -558,7 +553,7 @@ void SlgUnitEntSteam_OnMessage(SlgUnitEntSteam *arg0, s32 arg1) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    T_fn_800F9B0C_obj *obj;
+    VariantObj *obj;
     s32 result;
     s32 count;
 
@@ -573,7 +568,7 @@ void SlgUnitEntSteam_OnMessage(SlgUnitEntSteam *arg0, s32 arg1) {
             result = 0;
         }
         if (&v.obj != NULL) {
-            obj = (T_fn_800F9B0C_obj *)v.obj;
+            obj = v.obj_r;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -630,12 +625,9 @@ void *SlgUnitEntSteamStateBeginTurn_ctor(SlgUnitEntSteamStateBeginTurn *arg0) {
 void *SlgUnitEntSteamStateRecover_ctor(SlgUnitEntSteamStateRecover *arg0) {
     M2C_UNK SlgUnitStateRecover_ctor(void *);
 
-    u8 *p;
-
     SlgUnitStateRecover_ctor(arg0);
-    p = ((u8 *)SlgUnitEntSteamStateRecover_vtbl);
-    arg0->f10 = p;
-    arg0->f34 = p + 0x38;
+    arg0->f10 = (u8 *)SlgUnitEntSteamStateRecover_vtbl;
+    arg0->f34 = (u8 *)&SlgUnitEntSteamStateRecover_vtbl[14];
     arg0->f70 = 0;
     arg0->f74 = 0.0f;
     arg0->f78 = (struct S800F96A4 *)0;
@@ -1146,17 +1138,17 @@ void SlgUnitEntSteamStateRecover_dtorThunk(s32 arg0, s32 arg1) {
 
 void SlgUnitEntSteamStateYell_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitEntSteamStateYell_dtor(SlgUnitEntSteamStateYell *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitEntSteamStateYell_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitEntSteamStateYell_dtor)(arg0 - offsetof(SlgUnitEntSteamStateYell, f34));
 }
 
 void SlgUnitEntSteamStateDestroy_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitEntSteamStateDestroy_dtor(SlgUnitEntSteamStateDestroy *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitEntSteamStateDestroy_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitEntSteamStateDestroy_dtor)(arg0 - offsetof(SlgUnitEntSteamStateDestroy, f34));
 }
 
 void SlgUnitEntSteamThinker_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitEntSteamThinker_dtor(s32, s32);
-    SlgUnitEntSteamThinker_dtor(arg0 - 0x34, arg1);
+    SlgUnitEntSteamThinker_dtor(arg0 - offsetof(SlgUnit, f34), arg1);
 }
 
 void SlgUnitEntTank_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

@@ -8,6 +8,7 @@
 #include "cls/S801A67E0.h"
 #include "cpp/GnkTask.hpp"
 #include "cpp/Sub34.hpp"
+#include "cls/GameGlobals.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -64,7 +65,7 @@ typedef struct S801676D4_temp { S801676D4_temp_MEMBERS } S801676D4_temp;
 /* S801677AC_entry: one 0x10-byte row of the stage data's table at +0x220 (two s16 scores) */
 typedef struct S801677AC_entry { s16 f220; s16 f222; u8 p4[0xC]; } S801677AC_entry;
 /* S801677AC_stage: the stage data (gSlgWork->f50) */
-typedef struct S801677AC_stage { u8 p0[0x220]; S801677AC_entry f220[1]; } S801677AC_stage;
+typedef struct T_lbl_8056FFBC_f50 { u8 p0[0x220]; S801677AC_entry f220[1]; } S801677AC_stage;
 /* S_FinishStage66BF0_obj: pointer type inferred from use (tinf): FinishStage66BF0:obj */
 #define S_FinishStage66BF0_obj_MEMBERS \
     u8 p0[0x4]; \
@@ -73,27 +74,13 @@ typedef struct S801677AC_stage { u8 p0[0x220]; S801677AC_entry f220[1]; } S80167
     s32 f198;
 typedef struct S_FinishStage66BF0_obj { S_FinishStage66BF0_obj_MEMBERS } S_FinishStage66BF0_obj;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct S801676D4_temp_f50 S801676D4_temp_f50;
-typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_FinishStage66BF0_sub T_FinishStage66BF0_sub;
 typedef struct T_fn_801673B4_mgr T_fn_801673B4_mgr;
 typedef struct T_fn_80167B3C_info T_fn_80167B3C_info;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    s32 f8; \
-    u8 pC[0x44]; \
-    struct S801677AC_stage *f50; \
-    u8 p54[0x10]; \
-    struct T_lbl_8056FFBC_f64 *f64; \
-    struct T_lbl_8056FFBC_f68 *f68; \
-    u8 p6C[0x1C]; \
-    s32 f88;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FF40_MEMBERS \
     u8 p0[0x80]; \
     u64 f80; \
@@ -115,10 +102,8 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     struct S801676D4_temp *f4; \
     struct S801676D4_temp *f8;
 struct S801676D4_temp_f50 { S801676D4_temp_f50_MEMBERS };
-#define T_lbl_8056FFBC_f64_MEMBERS \
-    u8 p0[0x64]; \
-    struct SlgArmsSprite *f64;
-struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
+/* the stage actor manager's f0 (gSlgWork->f64_s.f0) */
+struct S_Body801C4808_801C1D1C_f48_f0 { u8 p0[0x64]; struct SlgArmsSprite *f64; };
 #define T_lbl_8056FFBC_f68_MEMBERS \
     u8 p0[0x7E]; \
     s16 f7E; \
@@ -165,8 +150,8 @@ static inline void FinishStage66BF0(S_FinishStage66BF0_8016678C *arg0, T_FinishS
                 busy = 1;
             }
             if (busy == 0) {
-                if (SlgUnits_FindById(&gSlgWork->f64, obj->f198) == NULL ||
-                    (SlgUnits_FindById(&gSlgWork->f64, obj->f198)->f54 & 0x100000)) {
+                if (SlgUnits_FindById(&gSlgWork->f64_s, obj->f198) == NULL ||
+                    (SlgUnits_FindById(&gSlgWork->f64_s, obj->f198)->f54 & 0x100000)) {
                     obj->f4 &= ~0x10;
                 }
             }
@@ -241,7 +226,7 @@ arg0->f50 = 0;
 arg0->f194 = 0;
 arg0->f198 = 0;
 arg0->f19C = 0;
-owner = ((s32)gSlgWork->f64->f64);
+owner = ((s32)gSlgWork->f64_s.f0->f64);
 switch(fn_801C0B18(((s32)gSlgWork->f68))) {
 case 0:
 if(gSlgMesWin) { a.zero=0; a.owner=owner; a.id=0x114; a.value=20.0f; a.enabled=1; a.tail=0; SlgMesWin_StartDisplayText(gSlgMesWin,&a); } break;
@@ -838,7 +823,7 @@ void SlgArmsTactics_MoveSelect(SlgArmsTactics *arg0, s32 arg1) {
     SlgSePlay(5, 0, 1, -1, 0.0f);
     temp_r30 = SlgArmsTactics_GetSelect(arg0);
     temp_r3_2 = fn_801C0B18(((s32)gSlgWork->f68));
-    temp_r4 = (SlgArmsSprite *)(gSlgWork->f64->f64);
+    temp_r4 = (SlgArmsSprite *)(gSlgWork->f64_s.f0->f64);
     if (temp_r30 == 0) goto L0; /* goto ladder: a switch compiles to a different compare sequence */
     if (temp_r30 == 1) goto L1;
     if (temp_r30 == 2) goto L2;
@@ -886,7 +871,7 @@ s32 SlgArmsTactics_Decide(SlgArmsTactics *arg0) {
     p->fF0&=0xFFFF7FFF;
     arg0->f4C=10;
     arg0->f54=2.0f;
-    owner=((s32)gSlgWork->f64->f64);
+    owner=((s32)gSlgWork->f64_s.f0->f64);
     switch(selection) {
     case 0: a.zero=1; a.owner=owner; a.id=0x117; a.value=0.0f; a.enabled=1; a.tail=0; SlgMesWin_StartDisplayText(gSlgMesWin,&a); break;
     case 1: b.zero=1; b.owner=owner; b.id=0x118; b.value=0.0f; b.enabled=1; b.tail=0; SlgMesWin_StartDisplayText(gSlgMesWin,&b); break;

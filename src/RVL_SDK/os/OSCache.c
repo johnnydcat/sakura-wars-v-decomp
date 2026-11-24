@@ -282,8 +282,8 @@ u32 LCStoreData(void *pDest, void *pSrc, u32 num) {
         else {
             LCStoreBlocks(pDest, pSrc, 0);
             block_count -= LC_MAX_DMA_BLOCKS;
-            pDest = (void*)((u32)pDest + 0x1000);
-            pSrc = (void*)((u32)pSrc + 0x1000);
+            pDest = (void*)((u32)pDest + LC_MAX_DMA_BYTES);
+            pSrc = (void*)((u32)pSrc + LC_MAX_DMA_BYTES);
         }
     }
 

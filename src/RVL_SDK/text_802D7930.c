@@ -55,7 +55,7 @@ void uusb_CloseDeviceCB(s8 arg0) {
 
 void uusb_ReadIntrDataCB(s32 arg0, BT_HDR *arg1) {
  extern tUUSB_CB lbl_804D5140;
- extern u8 __uusb_ppc_stack1[];
+ extern u8 __uusb_ppc_stack1[0x1000];
  void bta_ci_hci_msg_handler(s32);
  M2C_UNK memcpy(void *,void *,s32);
  M2C_UNK OSSwitchFiberEx(s32,s32,M2C_UNK,M2C_UNK,void (*)(),void *);
@@ -79,16 +79,16 @@ void uusb_ReadIntrDataCB(s32 arg0, BT_HDR *arg1) {
  length = (u16)arg0 + arg1->offset;
  arg1->len=arg0;
  memcpy(packet,arg1,((length+8)&~3)+4);
- OSSwitchFiberEx((s32)packet,0,0,0,bta_ci_hci_msg_handler,__uusb_ppc_stack1+0x1000);
+ OSSwitchFiberEx((s32)packet,0,0,0,bta_ci_hci_msg_handler,__uusb_ppc_stack1+sizeof(__uusb_ppc_stack1));
  GKI_freebuf(arg1);
  }
  }
  }
  do {next=GKI_getpoolbuf(lbl_804D5140.cmd_buffer_pool);}while(!next);
  next->event=0x1000; next->len=0;
- buffer=(((u32)next+0x27)&~31);
+ buffer=(((u32)(next+1)+31)&~31);
  next->offset=buffer-(u32)(next+1);
- if(IUSB_ReadIntrMsgAsync(lbl_804D5140.fd,lbl_804D5140.intrEndpoint1,GKI_get_buf_size(next)-0x28-next->offset,(void *)buffer,uusb_ReadIntrDataCB,next)!=0) GKI_freebuf(next);
+ if(IUSB_ReadIntrMsgAsync(lbl_804D5140.fd,lbl_804D5140.intrEndpoint1,GKI_get_buf_size(next)-(sizeof(BT_HDR)+32)-next->offset,(void *)buffer,uusb_ReadIntrDataCB,next)!=0) GKI_freebuf(next);
  lbl_804D5140.reading_intr_data=1;
 }
 

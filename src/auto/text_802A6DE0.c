@@ -227,24 +227,24 @@ void fn_802A7210(void) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 detail_AppendSound__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(SoundPlayer *arg0, BasicSound *arg1) {
-SndLinkListIterator spC; SndLinkListIterator sp8; s32 priority; BasicSound *obj; s32 a,b; s32 sum;
+SndLinkListIterator spC; SndLinkListIterator sp8; s32 priority; union { BasicSound *obj; SndLinkListNode *node; } w; s32 a,b; s32 sum;
 OSLockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
 priority=GetPriority(arg1);
 if(arg0->mPlayableCount==0) {OSUnlockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);return 0;}
 while((s32)arg0->mSoundList.mSize>=arg0->mPlayableCount) {
-obj=SND_OBJ_FROM_NODE(BasicSound, mSoundPlayerPriorityLink, arg0->mPriorityList.mNode.mNext);
-if(!obj) {OSUnlockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);return 0;}
-if(priority<GetPriority(obj)) {OSUnlockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);return 0;}
-((TaskObj*)obj)->update();
+w.obj=SND_OBJ_FROM_NODE(BasicSound, mSoundPlayerPriorityLink, arg0->mPriorityList.mNode.mNext);
+if(!w.obj) {OSUnlockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);return 0;}
+if(priority<GetPriority(w.obj)) {OSUnlockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);return 0;}
+((TaskObj*)w.obj)->update();
 }
 spC.mPointer=&arg0->mSoundList.mNode; Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(&arg0->mSoundList,&spC,&arg1->mSoundPlayerPlayLink);
 OSLockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
-for(obj=(BasicSound *)arg0->mPriorityList.mNode.mNext;obj!=(BasicSound *)&arg0->mPriorityList.mNode;obj=(BasicSound *)((SndLinkListNode *)obj)->mNext) { /* obj walks the links here */
-sum=SND_OBJ_FROM_NODE(BasicSound, mSoundPlayerPriorityLink, obj)->mPriority+SND_OBJ_FROM_NODE(BasicSound, mSoundPlayerPriorityLink, obj)->mAmbientParam.priority; a=sum>127?127:(sum<0?0:sum);
+for(w.node=arg0->mPriorityList.mNode.mNext;w.node!=&arg0->mPriorityList.mNode;w.node=w.node->mNext) { /* the same variable walks the links here */
+sum=SND_OBJ_FROM_NODE(BasicSound, mSoundPlayerPriorityLink, w.node)->mPriority+SND_OBJ_FROM_NODE(BasicSound, mSoundPlayerPriorityLink, w.node)->mAmbientParam.priority; a=sum>127?127:(sum<0?0:sum);
 sum=arg1->mPriority+arg1->mAmbientParam.priority; b=sum>127?127:(sum<0?0:sum);
 if(b<a) break;
 }
-sp8.mPointer=(SndLinkListNode *)obj; Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(&arg0->mPriorityList,&sp8,&arg1->mSoundPlayerPriorityLink);
+sp8.mPointer=w.node; Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(&arg0->mPriorityList,&sp8,&arg1->mSoundPlayerPriorityLink);
 OSUnlockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
 AttachSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd11SoundPlayer(arg1,arg0);
 OSUnlockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);

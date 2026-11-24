@@ -760,22 +760,6 @@ M2C_UNK SlgThinkGaranLeftArm2Custom1_dtor(SlgThinkGaranLeftArm2Custom1 *arg0, s3
     return ((s32)arg0);
 }
 
-typedef struct V_fn_800FF550_arg0_f2C {
-    u8 p0[0x90];
-    s32 f90;
-    u8 p94[0x3D8];
-    struct S801B27DC *f46C;
-    u8 p470[0x5C];
-    s32 f4CC;
-} V_fn_800FF550_arg0_f2C;
-typedef struct V_fn_800FF550_arg0_f3C {
-    u8 p0[0x90];
-    s32 f90;
-    u8 p94[0x10];
-    u32 fA4;
-    u8 pA8[0x4];
-    u32 fAC;
-} V_fn_800FF550_arg0_f3C;
 void SlgThinkGaranLeftArm2Custom1_Phase2(SlgThinkGaranLeftArm2Custom1 *arg0) {
     u32 SlgUnit_RemapResId(void *, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
@@ -831,11 +815,11 @@ void SlgThinkGaranLeftArm2Custom1_Phase2(SlgThinkGaranLeftArm2Custom1 *arg0) {
         if (obj1 == NULL || obj2 == NULL) break;
         SlgUnit_RequestState(arg0->f2C, 6, 0, 0, 1, 0.0f);
         {
-        V_fn_800FF550_arg0_f2C *vV_fn_800FF550_arg0_f2C = (V_fn_800FF550_arg0_f2C *)arg0->f2C;
+        SlgUnit *vV_fn_800FF550_arg0_f2C = arg0->f2C_a;
         SlgUnitAbk_AttachToUnit(obj1, vV_fn_800FF550_arg0_f2C->f46C->f90, -1);
         }
         {
-        V_fn_800FF550_arg0_f2C *vV_fn_800FF550_arg0_f2C2 = (V_fn_800FF550_arg0_f2C *)arg0->f2C;
+        SlgUnit *vV_fn_800FF550_arg0_f2C2 = arg0->f2C_a;
         SlgUnitAbk_AttachToUnit(obj2, vV_fn_800FF550_arg0_f2C2->f46C->f90, -1);
         }
         arg0->f38 = 0;
@@ -862,18 +846,18 @@ void SlgThinkGaranLeftArm2Custom1_Phase2(SlgThinkGaranLeftArm2Custom1 *arg0) {
         if (cam == NULL) break;
         angle = fn_801AFD10(cam, arg0->f2C, (void *)arg0->f3C, 0, 0, 1);
         {
-        V_fn_800FF550_arg0_f3C *vV_fn_800FF550_arg0_f3C = (V_fn_800FF550_arg0_f3C *)arg0->f3C;
+        SlgUnit *vV_fn_800FF550_arg0_f3C = (SlgUnit *)arg0->f3C;
         vV_fn_800FF550_arg0_f3C->fA4 |= 0x01000000;
         }
         {
-        V_fn_800FF550_arg0_f2C *vV_fn_800FF550_arg0_f2C3 = (V_fn_800FF550_arg0_f2C *)arg0->f2C;
+        SlgUnit *vV_fn_800FF550_arg0_f2C3 = arg0->f2C_a;
         {
-        V_fn_800FF550_arg0_f3C *vV_fn_800FF550_arg0_f3C2 = (V_fn_800FF550_arg0_f3C *)arg0->f3C;
+        SlgUnit *vV_fn_800FF550_arg0_f3C2 = (SlgUnit *)arg0->f3C;
         SlgUnitSys_AddDamage(cam, vV_fn_800FF550_arg0_f2C3->f90, vV_fn_800FF550_arg0_f3C2->f90, 0, 1, 0.0f, angle, 0.0f);
         }
         }
         {
-        V_fn_800FF550_arg0_f2C *vV_fn_800FF550_arg0_f2C4 = (V_fn_800FF550_arg0_f2C *)arg0->f2C;
+        SlgUnit *vV_fn_800FF550_arg0_f2C4 = arg0->f2C_a;
         SlgUnitSys_AddDamage(cam, -1, vV_fn_800FF550_arg0_f2C4->f90, 0, 1, 0.0f, -angle, 0.0f);
         }
 #pragma cplusplus on
@@ -886,12 +870,12 @@ void SlgThinkGaranLeftArm2Custom1_Phase2(SlgThinkGaranLeftArm2Custom1 *arg0) {
         if ((f32)t->f6E <= -angle) {
             t->fB0 |= 4;
             {
-            V_fn_800FF550_arg0_f3C *vV_fn_800FF550_arg0_f3C3 = (V_fn_800FF550_arg0_f3C *)arg0->f3C;
+            SlgUnit *vV_fn_800FF550_arg0_f3C3 = (SlgUnit *)arg0->f3C;
             vV_fn_800FF550_arg0_f3C3->fAC &= ~8;
             }
             arg0->f3C = 0;
             {
-            V_fn_800FF550_arg0_f2C *vV_fn_800FF550_arg0_f2C5 = (V_fn_800FF550_arg0_f2C *)arg0->f2C;
+            SlgUnit *vV_fn_800FF550_arg0_f2C5 = arg0->f2C_a;
             vV_fn_800FF550_arg0_f2C5->f4CC = 0;
             }
             if (lbl_8056FF6C == 0) {

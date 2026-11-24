@@ -1110,7 +1110,7 @@ M2C_UNK SlgUnitGeneThinker_dtor(s32 arg0, s32 arg1) {
 }
 
 void SlgUnitGene_dtorThunk(s32 arg0) {
-    ((M2C_UNK (*)(s32))SlgUnitGene_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitGene_dtor)(arg0 - offsetof(SlgUnitGene, f34));
 }
 
 void SlgUnitGeneStateGenerate3_dtorThunk(s32 arg0, s32 arg1) {
@@ -1118,7 +1118,7 @@ void SlgUnitGeneStateGenerate3_dtorThunk(s32 arg0, s32 arg1) {
 }
 
 void SlgUnitGeneStateGenerate2_dtorThunk(s32 arg0) {
-    ((M2C_UNK (*)(s32))SlgUnitGeneStateGenerate2_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitGeneStateGenerate2_dtor)(arg0 - offsetof(SlgUnitGeneStateGenerate2, f34));
 }
 
 void SlgUnitGeneStateGenerate_dtorThunk(s32 arg0, s32 arg1) {
@@ -1127,7 +1127,7 @@ void SlgUnitGeneStateGenerate_dtorThunk(s32 arg0, s32 arg1) {
 
 void SlgUnitGeneThinker_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitGeneThinker_dtor(s32, s32);
-    SlgUnitGeneThinker_dtor(arg0 - 0x34, arg1);
+    SlgUnitGeneThinker_dtor(arg0 - offsetof(SlgUnitGeneThinker, f34), arg1);
 }
 
 void SlgUnitChar10007_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

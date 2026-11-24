@@ -19,16 +19,10 @@ extern "C" {
 typedef struct SlgUnitGaranRevolveThinker { Obj803FA230_MEMBERS } SlgUnitGaranRevolveThinker;
 #include "cls/SlgThinkCtrl.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803FA2B8_f46C Obj803FA2B8_f46C;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_fn_801012B8_p T_fn_801012B8_p;
-typedef struct T_fn_8010131C_temp_r3 T_fn_8010131C_temp_r3;
 typedef struct T_fn_80101478_obj T_fn_80101478_obj;
 typedef struct T_fn_80101478_last T_fn_80101478_last;
-#define Obj803FA2B8_f46C_MEMBERS \
-    u8 p0[0x90]; \
-    s32 f90;
-struct Obj803FA2B8_f46C { Obj803FA2B8_f46C_MEMBERS };
 #define T_lbl_8056FF40_MEMBERS \
     u8 p0[0x80]; \
     u64 f80;
@@ -37,10 +31,6 @@ struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
     u8 p0[0x1A8]; \
     s32 f1A8;
 struct T_fn_801012B8_p { T_fn_801012B8_p_MEMBERS };
-#define T_fn_8010131C_temp_r3_MEMBERS \
-    u8 p0[0x18]; \
-    u32 f18;
-struct T_fn_8010131C_temp_r3 { T_fn_8010131C_temp_r3_MEMBERS };
 #define T_fn_80101478_obj_MEMBERS \
     u8 p0[0x184]; \
     void *f184;
@@ -288,7 +278,7 @@ void *SlgThinkGaranRevolveCustom1_ctor(SlgThinkGaranRevolveCustom1 *arg0, void *
     extern Str803BC8F8 SlgThinkGaranRevolveCustom1_strings;
 
     s32 zero;
-    T_fn_8010131C_temp_r3 *temp_r3;
+    GnkTask *temp_r3;
 
     SlgThinkBase_ctor(arg0, (s32) arg1, 0xA, arg2);
     zero = 0;
@@ -302,7 +292,7 @@ void *SlgThinkGaranRevolveCustom1_ctor(SlgThinkGaranRevolveCustom1 *arg0, void *
     } else {
         arg0->f38 = 1;
     }
-    temp_r3 = (T_fn_8010131C_temp_r3 *)ScrSystem_Get();
+    temp_r3 = (GnkTask *)ScrSystem_Get();
     temp_r3->f18 |= 0x0EF08000;
     GnkPrintf(SlgThinkGaranRevolveCustom1_strings.s0);
     return arg0;
@@ -316,13 +306,13 @@ M2C_UNK SlgThinkGaranRevolveCustom1_dtor(SlgThinkGaranRevolveCustom1 *arg0, s32 
     M2C_UNK GnkDelete(void *);
     
     extern Str803BC8F8 SlgThinkGaranRevolveCustom1_strings;
-    T_fn_8010131C_temp_r3 *temp_r3;
+    GnkTask *temp_r3;
 
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)SlgThinkGaranRevolveCustom1_vtbl);
         arg0->f14 = &SlgThinkGaranRevolveCustom1_vtbl[3];
         SlgUnit_DeleteAbk(((s32)arg0->f2C), 0x4E20);
-        temp_r3 = (T_fn_8010131C_temp_r3 *)ScrSystem_Get();
+        temp_r3 = (GnkTask *)ScrSystem_Get();
         temp_r3->f18 &= 0xF10F7FFF;
         GnkPrintf(SlgThinkGaranRevolveCustom1_strings.s2B);
         SlgThinkBase_dtor(arg0, 0);
@@ -473,7 +463,7 @@ void SlgUnitGaranRevolve_dtorThunk(s32 arg0, s32 arg1) {
 
 void SlgThinkGaranRevolveCustom1_dtorThunk(s32 arg0) {
     M2C_UNK SlgThinkGaranRevolveCustom1_dtor(SlgThinkGaranRevolveCustom1 *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgThinkGaranRevolveCustom1_dtor)(arg0 - 0x14);
+    ((M2C_UNK (*)(s32))SlgThinkGaranRevolveCustom1_dtor)(arg0 - offsetof(SlgThinkGaranRevolveCustom1, f14));
 }
 
 void SlgUnitGaranRevolveThinker_dtorThunk(s32 arg0, s32 arg1) {

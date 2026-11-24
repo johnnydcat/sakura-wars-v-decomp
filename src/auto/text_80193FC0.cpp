@@ -1,5 +1,6 @@
 /* Functions from 0x80193FC0 to 0x80194B70, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 
 #include "ActorSpawnVt.h"
 #include "cls/SlgUnitStateBase.h"
@@ -19,11 +20,6 @@ extern "C" {
     u8 p0[0x18]; \
     s32 f18;
 typedef struct R_fn_800A6B60 { R_fn_800A6B60_MEMBERS } R_fn_800A6B60;
-/* S_Actor_SubResource_80193FC0: first parameter of Actor_SubResource */
-#define S_Actor_SubResource_80193FC0_MEMBERS \
-    u8 p0[0x21C]; \
-    struct GnuMdlInfo *f21C;
-typedef struct S_Actor_SubResource_80193FC0 { S_Actor_SubResource_80193FC0_MEMBERS } S_Actor_SubResource_80193FC0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
@@ -125,7 +121,7 @@ static inline void Actor_RoundHealth(SlgFreeCursorUnit *p) {
  rem=rem/divisor;
  fn_801BFED8(p,(s16)(p->f7E*rem));
 }
-static inline void *Actor_SubResource(S_Actor_SubResource_80193FC0 *p, s32 id) {
+static inline void *Actor_SubResource(SlgUnit *p, s32 id) {
     GnuMdlInfo *table;
     T_Actor_SubResource_entry *entry;
     void *result;
@@ -363,7 +359,7 @@ if(!AbkData_IsResourceReady((s32)arg0->f4C->f234,(s32)GnuChunk_GetChild(handle,3
 loaded:
 arg0->f60=3;
 if(arg0->f4C->f54&4)fn_801CBC9C(arg0->f4C,&gSlgWork->f68->fBC);
-resource=Actor_SubResource((S_Actor_SubResource_80193FC0 *)arg0->f4C, 0x32);
+resource=Actor_SubResource((SlgUnit *)arg0->f4C, 0x32);
 p=(S801B3068 *)SlgUnit_CreateAbkFromDesc(arg0->f4C,resource,0x32,0);if(p)p->f10C = 2;
 SlgSound_Play((s32)(gSlgMain?gSlgMain->f9C:0)->f48,0x23,1,1,-1,0.0f);
 p=(S801B3068 *)arg0->f4C->f238;
@@ -422,7 +418,7 @@ M2C_UNK SlgUnitStateFriendCounter_dtor(s32 arg0, s32 arg1) {
 
 void SlgUnitStateFriendCounter_dtor_thunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitStateFriendCounter_dtor(s32, s32);
-    SlgUnitStateFriendCounter_dtor(arg0 - 0x34, arg1);
+    SlgUnitStateFriendCounter_dtor(arg0 - offsetof(SlgUnitStateFriendCounter, f34), arg1);
 }
 
 static void fn_80197728(SlgUnitStateFriendCounter *arg0) {
