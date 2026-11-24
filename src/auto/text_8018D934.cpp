@@ -86,7 +86,6 @@ typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_Actor_SubResource_entry T_Actor_SubResource_entry;
 typedef struct T_GetUnk9C_ret T_GetUnk9C_ret;
 typedef struct T_fn_8018EE94_obj T_fn_8018EE94_obj;
-typedef struct T_fn_8018F1C8_r4 T_fn_8018F1C8_r4;
 typedef struct T_8018D934_16 T_8018D934_16;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x80]; \
@@ -146,14 +145,8 @@ typedef struct T_fn_8018EE94_obj {
     u8 f150[0x34];
     s32 f184;
     u8 p188[0xB0];
-    u8 *f238;
+    struct S801A67E0_f238 *f238; /* the unit's parameter block */
 } T_fn_8018EE94_obj;
-#define T_fn_8018F1C8_r4_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_8018F1C8_r4 { T_fn_8018F1C8_r4_MEMBERS };
 #define T_8018D934_16_MEMBERS \
     u8 p0[0x48]; \
     s32 f48;
@@ -959,8 +952,8 @@ void fn_8018EE94(SlgUnitStateAtkSpecial *arg0) {
                 IzMtx_Copy(&arg0->f4C->f150, (s32) src);
             }
             if (arg0->f80 == NULL || p->f80->f4 != 0) {
-                u8 *m = obj->f238;
-                ((void (*)(void *, void *, void *))IzVec_Add)(&a, m + 0x2B8, m + 0x2C8);
+                S801A67E0_f238 *m = obj->f238;
+                ((void (*)(void *, void *, void *))IzVec_Add)(&a, m->f2B8.a, m->f2B8.b);
                 b = a;
                 ((void (*)(void *, void *, f32))IzVec_Scale)(&c, &b, 0.5f);
                 d = c;
@@ -1011,7 +1004,7 @@ typedef struct V_fn_8018F1C8_r28 {
     u8 f150[0x34];
     union { s32 i; void * p; } f184;
     u8 p188[0xB0];
-    u8 * f238;
+    struct S801A67E0_f238 * f238; /* the unit's parameter block */
     u8 p23C[0x230];
     u8 * f46C;
 } V_fn_8018F1C8_r28;
@@ -1049,11 +1042,12 @@ void fn_8018F1C8(SlgUnitStateAtkSpecial *arg0) {
     u8 *r30;
     S8018DC50_p *r31;
     V_fn_8018F1C8_r3 *r3;
-    T_fn_8018F1C8_r4 *r4;
+    GnuMdlInfo_entry *e;
+    GnuMdlInfo_rec *r4;
     s32 r5;
     u8 *obj;
     u8 *src;
-    u8 *m;
+    S801A67E0_f238 *m;
     Q4 d, b, a, c;
     u32 cond; ActorVt *self = (ActorVt *)arg0;
 
@@ -1079,7 +1073,7 @@ void fn_8018F1C8(SlgUnitStateAtkSpecial *arg0) {
         }
         if (arg0->f84 == 0 || q->f84->f4 != 0) {
             m = r28->f238;
-            ((void (*)(void *, void *, void *))IzVec_Add)(&a, m + 0x2B8, m + 0x2C8);
+            ((void (*)(void *, void *, void *))IzVec_Add)(&a, m->f2B8.a, m->f2B8.b);
             b = a;
             ((void (*)(void *, void *, f32))IzVec_Scale)(&c, &b, 0.5f);
             d = c;
@@ -1105,11 +1099,11 @@ void fn_8018F1C8(SlgUnitStateAtkSpecial *arg0) {
                 r4 = 0;
             } else {
                 r5 = SlgUnit_RemapResId(r3, 0x21);
-                if ((u32)r5 >= r3->f21C->f18->f8) r4 = 0;
-                else r4 = (T_fn_8018F1C8_r4 *)(s32)&r3->f21C->f1C[r5];
-                if (r4 != 0) {
-                    if (r4->f9 <= 1) r4 = 0;
-                    else r4 = (T_fn_8018F1C8_r4 *)(r4->f4 + 0xC);
+                if ((u32)r5 >= r3->f21C->f18->f8) e = 0;
+                else e = &r3->f21C->f1C[r5];
+                if (e != 0) {
+                    if (e->f9 <= 1) r4 = 0;
+                    else r4 = &e->f4_p[1];
                 } else r4 = 0;
             }
             r28 = (V_fn_8018F1C8_r28 *)SlgUnit_CreateAbkFromDesc(arg0->f4C, (void *)r4, 0x21, 0);
@@ -1122,11 +1116,11 @@ void fn_8018F1C8(SlgUnitStateAtkSpecial *arg0) {
                 r4 = 0;
             } else {
                 r5 = SlgUnit_RemapResId(r3, 0x21);
-                if ((u32)r5 >= r3->f21C->f18->f8) r4 = 0;
-                else r4 = (T_fn_8018F1C8_r4 *)(s32)&r3->f21C->f1C[r5];
-                if (r4 != 0) {
-                    if (r4->f9 <= 2) r4 = 0;
-                    else r4 = (T_fn_8018F1C8_r4 *)(r4->f4 + 0x18);
+                if ((u32)r5 >= r3->f21C->f18->f8) e = 0;
+                else e = &r3->f21C->f1C[r5];
+                if (e != 0) {
+                    if (e->f9 <= 2) r4 = 0;
+                    else r4 = &e->f4_p[2];
                 } else r4 = 0;
             }
             r30 = (u8 *)SlgUnit_CreateAbkFromDesc(arg0->f4C, (void *)r4, 0x21, 1);
@@ -1135,11 +1129,11 @@ void fn_8018F1C8(SlgUnitStateAtkSpecial *arg0) {
                 r4 = 0;
             } else {
                 r5 = SlgUnit_RemapResId(r3, 0x21);
-                if ((u32)r5 >= r3->f21C->f18->f8) r4 = 0;
-                else r4 = (T_fn_8018F1C8_r4 *)(s32)&r3->f21C->f1C[r5];
-                if (r4 != 0) {
-                    if (r4->f9 <= 3) r4 = 0;
-                    else r4 = (T_fn_8018F1C8_r4 *)(r4->f4 + 0x24);
+                if ((u32)r5 >= r3->f21C->f18->f8) e = 0;
+                else e = &r3->f21C->f1C[r5];
+                if (e != 0) {
+                    if (e->f9 <= 3) r4 = 0;
+                    else r4 = &e->f4_p[3];
                 } else r4 = 0;
             }
             r28 = (V_fn_8018F1C8_r28 *)SlgUnit_CreateAbkFromDesc(arg0->f4C, (void *)r4, 0x21, 0);

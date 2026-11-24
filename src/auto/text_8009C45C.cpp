@@ -624,10 +624,6 @@ typedef struct V_fn_8009D604_p {
     u8 f8[0x65C];
     u32 f664;
 } V_fn_8009D604_p;
-typedef struct V_fn_8009D604_entry_hash_4 {
-    u8 p0[0xC];
-    T_ScrModuleTable_Add_p *fC;
-} V_fn_8009D604_entry_hash_4;
 s32 ScrModuleTable_FindInstruction(Arg8009D604 arg0,s32 arg1,ScrHandle *arg2,s32 arg3) {
     T_ScrModuleTable_dtor_arg0 *self = (T_ScrModuleTable_dtor_arg0 *)arg0;
  extern const StrPool_803B8AD8 lbl_803B8AD8;
@@ -641,7 +637,7 @@ s32 ScrModuleTable_FindInstruction(Arg8009D604 arg0,s32 arg1,ScrHandle *arg2,s32
  if(entry->f0<=(u32)arg1 && entry->f2>=(u32)arg1) range=1;
  if(range && !entry->f4)continue;
  if(!range && entry->f4)continue;
- V_fn_8009D604_entry_hash_4 *vV_fn_8009D604_entry_hash_4 = (V_fn_8009D604_entry_hash_4 *)((u8 *)entry+hash*4); for(T_ScrModuleTable_Add_p *node=vV_fn_8009D604_entry_hash_4->fC; /* hack: entry + hash * 4 (as bytes) keeps the target's add operand order; entry->fC[hash] adds them the other way round */node;node=node->f18){
+ for(T_ScrModuleTable_Add_p *node=((T_ScrModuleTable_Add_e *)&((s32 *)entry)[hash])->fC[0];node;node=node->f18){ /* bucket hash read as the entry shifted by hash words: the target adds entry + hash*4 before the 0xC */
  if(node->f0==(u32)arg1){
  s32 n=arg2->f6A4;
  ScriptDispatch *obj=0;

@@ -216,7 +216,7 @@ static inline u16 ConvertKana_BAA9C(u8 c) {
  if(!IsKana_BAA9C(c))return 0;
  offset=(c-0xA0)*2;
  base=gGnuTextHankakuKana;
- hi=base[offset];lo=*(s8*)(offset+(u32)base+1);
+ hi=base[offset];lo=((s8 *)base)[offset+1]; /* the second byte of the pair, read signed */
  return ((u16)hi<<8)|lo;
 }
 static inline s32 CharType_BB44C(u8 c) { s32 t; s32 l; if (IsHalfChar_BB44C(c)) { t = 0; } else { l = IsLeadByte_BB44C(c); t = 3; if (l) t = 1; } return t; }
@@ -1488,7 +1488,7 @@ void GnuTextBuf_AcquireGlyphs(GnuTextBuf *self) {
  y+=h+row->f4;
  }
  for(col=0;col<arg0->f1C;col++) {
- u8 c=M2C_FIELD(col*2,u8*,(s32)row->f0); /* the target adds the column offset first */
+ u8 c=row->f0[col+col]; /* col+col (not col*2): the target keeps this index apart from p's */
  u8 *p=row->f0+col*2;
  if(!c) return;
  if((s32)c==10) break;

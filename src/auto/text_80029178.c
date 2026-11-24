@@ -46,7 +46,7 @@ M2C_UNK HyCamera_GetPosition(T_lbl_805709A0_f24 *,f32 *);
 M2C_UNK IzVec_Sub(void*,void*,void*);
 f32 IzVec_Dot(void*,void*);
 
-M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
+M2C_UNK IzMtx_CopyTranslate(s32,s32,f32 *);
 
 M2C_UNK IzMtx_Identity(void*);
 
@@ -161,24 +161,24 @@ void AbkAction612_CalcUpdate(AbkAction612 *arg0,s32 arg1) {
  void fn_800294B4(AbkAction612 *);
  void fn_800295E8(AbkAction612 *);
  void fn_8002970C(AbkAction612 *,s32);
- M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
+ M2C_UNK IzMtx_CopyTranslate(s32,s32,f32 *);
  M2C_UNK IzMtx_Concat(s32,s32,void *);
  u32 x=arg0->f2C->f0;
  s32 type=ABDA_SWAP32(x);
  switch(type) {
  case 0:
  fn_800293D0(arg0);
- IzMtx_CopyTranslate(arg1,arg1,(s32)arg0+0x30);
+ IzMtx_CopyTranslate(arg1,arg1,&arg0->f30);
  IzMtx_Concat(arg1,arg1,(u8*)&arg0->f40);
  break;
  case 1:
  fn_800294B4(arg0);
- IzMtx_CopyTranslate(arg1,arg1,(s32)arg0+0x30);
+ IzMtx_CopyTranslate(arg1,arg1,&arg0->f30);
  IzMtx_Concat(arg1,arg1,(u8*)&arg0->f40);
  break;
  case 2:
  fn_800295E8(arg0);
- IzMtx_CopyTranslate(arg1,arg1,(s32)arg0+0x30);
+ IzMtx_CopyTranslate(arg1,arg1,&arg0->f30);
  IzMtx_Concat(arg1,arg1,(u8*)&arg0->f40);
  break;
  case 3: fn_8002970C(arg0,arg1); break;

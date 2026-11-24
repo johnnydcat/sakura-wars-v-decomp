@@ -49,14 +49,14 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_801474CC *owner, s32 id, s
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;
-        return entry->f4 + 12;
+        return (s32)&entry->f4_p[1]; /* the second record */
     }
     if (entry->f9 == 0) return 0;
     return entry->f4;
 }
 
 M2C_UNK SlgThinkBase_ctor(SlgThinkBase *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK SlgMsgNode_ctor(s32, s32);
+    M2C_UNK SlgMsgNode_ctor(void *, s32);
     extern u8 IzBase_vtbl[];
 
     s32 zero = 0;
@@ -66,7 +66,7 @@ M2C_UNK SlgThinkBase_ctor(SlgThinkBase *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f4 = zero;
     arg0->f8 = zero;
     arg0->fC = zero;
-    SlgMsgNode_ctor((s32) arg0 + 0x14, arg1);
+    SlgMsgNode_ctor(&arg0->f14, arg1);
     arg0->f10 = SlgThinkBase_vtbl;
     arg0->f14 = &SlgThinkBase_vtbl[3]; /* the SlgMsgNode base's vtable */
     arg0->f0 = 0x42414E53;

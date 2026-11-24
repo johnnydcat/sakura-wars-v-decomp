@@ -13,7 +13,7 @@ void HyCamera_GetTarget(void *, void *);
     void *f4; \
     u8 p8[0x24]; \
     u32 *f2C; \
-    f32 f30;
+    union { f32 f30; f32 params[1]; /* AbkAction452_AddParam: indexed by the parameter number */ };
 typedef struct AbkAction452 { Obj803E5320_MEMBERS } AbkAction452;
 /* AbkAction451: vtable AbkAction451_vtbl (auto/text_80028CB8.c); ctor/dtor AbkAction451_ctor; alloc size 0x40 */
 #define Obj803E5360_MEMBERS \
@@ -29,11 +29,6 @@ typedef struct AbkAction451 { Obj803E5360_MEMBERS } AbkAction451;
 typedef struct AbkAction625 { Obj803E53A0_MEMBERS } AbkAction625;
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80028E60_p T_fn_80028E60_p;
-#define T_fn_80028E60_p_MEMBERS \
-    u8 p0[0x30]; \
-    f32 f30;
-struct T_fn_80028E60_p { T_fn_80028E60_p_MEMBERS };
 
 extern void *AbkAction452_vtbl[16];
 extern void *AbkAction451_vtbl[16];
@@ -155,14 +150,12 @@ void AbkAction452_CalcUpdate(AbkAction452 *arg0) {
     }
 }
 
-void AbkAction452_AddParam(s32 arg0, u32 arg1, f32 farg0) {
-    T_fn_80028E60_p *p;
+void AbkAction452_AddParam(AbkAction452 *arg0, u32 arg1, f32 farg0) {
     f32 f;
 
     if (arg1 < 1U) {
-        p = (T_fn_80028E60_p *)(arg0 + (arg1 * 4));
-        f = (f32) p->f30;
-        p->f30 = (f32) (f + farg0);
+        f = arg0->params[arg1];
+        arg0->params[arg1] = f + farg0;
     }
 }
 

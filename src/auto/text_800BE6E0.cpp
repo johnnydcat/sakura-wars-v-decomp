@@ -145,6 +145,9 @@ void GnuWipeTexture_SetParam(GnuWipeTexture *arg0, char *arg1, char *arg2, f32 a
 }
 
 #pragma global_optimizer on /* hack: the target is optimizer-off code here; no natural form found */
+void HyTexUnit_SetPalette(s32, HyPalette *);
+/* the loop as an inline: its index becomes an inline temp, numbered like the target's byte counter */
+static inline void SetPalettes_BE6E0(HyTexture *src, HyPalette *dst) { s32 j; for (j = 0; j < src->f3C; j++) HyTexUnit_SetPalette(src->f44_p[j], dst); }
 void GnuWipeTexture_Prepare(GnuWipeTexture *arg0) {
     M2C_UNK GnkTagErrorf(s32, void *, ...);
     M2C_UNK GnuWipe_NextState(void *);
@@ -157,11 +160,9 @@ void GnuWipeTexture_Prepare(GnuWipeTexture *arg0) {
 
     extern void *gIzEmptyString;
     GnkTaskV *t;
-    HyTexture *src;
-    HyPalette *dst;
     s32 p;
     u32 flags;
-    s32 i, j, off;
+    s32 i;
 
     switch (arg0->step) {
     case -1:
@@ -211,11 +212,7 @@ void GnuWipeTexture_Prepare(GnuWipeTexture *arg0) {
         if (HyTexture_IsReady(arg0->f680) == 0) {
             break;
         }
-        dst = arg0->f684;
-        src = arg0->f680;
-        for (j = 0, off = 0; j < src->f3C; off += 4, j++) {
-            HyTexUnit_SetPalette(M2C_FIELD(src->f44_p, s32 *, off), dst);
-        }
+        SetPalettes_BE6E0(arg0->f680, arg0->f684);
         t = (GnkTaskV *)arg0->f688;
         if (t != NULL) {
             t->m800074F8();

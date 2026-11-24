@@ -317,10 +317,10 @@ struct T_fn_801A8DE0_arg0 { T_fn_801A8DE0_arg0_MEMBERS };
     u32 f454;
 struct T_fn_801A8EBC_self { T_fn_801A8EBC_self_MEMBERS };
 #define T_fn_801A8EBC_tbl_MEMBERS \
-    u8 p0[0x14]; \
-    u32 f14; \
-    u32 f18; \
-    u32 f1C;
+    union { \
+        u32 rates[8]; /* the rates, indexed by fn_80169A2C's slot */ \
+        struct { u8 p0[0x14]; u32 f14; u32 f18; u32 f1C; }; \
+    };
 struct T_fn_801A8EBC_tbl { T_fn_801A8EBC_tbl_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 
@@ -1077,7 +1077,7 @@ void *SlgUnit_SlotAC(T_fn_801A8EBC_self *selfArg) {
     } else if (type == gSlgFlag->f30) {
         rate = tbl->f14;
     } else {
-        rate = ((u32 *)tbl)[fn_80169A2C(((s32)gSlgWork->f50), type, found->f94)];
+        rate = tbl->rates[fn_80169A2C(((s32)gSlgWork->f50), type, found->f94)];
     }
 check:
     if (rate < (u32)IzIRand(100)) return NULL;

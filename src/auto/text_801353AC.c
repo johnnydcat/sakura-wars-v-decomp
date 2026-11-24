@@ -33,7 +33,9 @@ typedef struct S_SelectionVec36434_801353AC { S_SelectionVec36434_801353AC_MEMBE
 #define S801361F0_MEMBERS \
     u8 p0[0x14]; \
     struct Obj803EC830 *f14; \
-    u8 p18[0x34]; \
+    u8 p18[0x1C]; \
+    void *f34; /* the secondary vtable (the SlgUnit interface SlgGetBattleIndex takes) */ \
+    u8 p38[0x14]; \
     S801361F0_f4C *f4C;
 typedef struct S801361F0 { S801361F0_MEMBERS } S801361F0;
 /* SlgUnitGeneThinker: vtable SlgUnitGeneThinker_vtbl (auto/text_801353AC.c) */
@@ -67,7 +69,9 @@ typedef struct SlgUnitGeneStateGenerate { Obj803FFAA4_MEMBERS } SlgUnitGeneState
     u8 p14[0x20]; \
     void *f34; \
     u8 p38[0x5C]; \
-    s32 f94;
+    s32 f94; \
+    u8 p98[0x434]; \
+    u8 f4CC[0x48]; /* the generation state (T_fn_801361F0_state), cleared by the ctor */
 typedef struct SlgUnitGene { Obj803FFBA0_MEMBERS } SlgUnitGene;
 #include "cls/SlgHsl.h"
 /* pointee structs (pointer analysis, s58) */
@@ -361,12 +365,12 @@ f32 GnuValue_GetFloat(s32);
 
 void *SlgUnitGene_ctor(SlgUnitGene *arg0) {
     M2C_UNK SlgUnit_ctor();
-    M2C_UNK IzMemSet(s32, s32, s32);
+    M2C_UNK IzMemSet(void *, s32, s32);
 
     SlgUnit_ctor();
     arg0->f10 = ((u8 *)SlgUnitGene_vtbl);
     arg0->f34 = &SlgUnitGene_vtbl[14];
-    IzMemSet((s32) arg0 + 0x4CC, 0, 0x48);
+    IzMemSet(arg0->f4CC, 0, 0x48);
     return arg0;
 }
 
@@ -464,7 +468,7 @@ s32 rot[4]; Vec4f_ED64 v,t;
 s32 flag;
 f32 dx,dz;
     s32 temp_r3_2;
-    s32 temp_r4;
+    SlgFreeCursorUnit *temp_r4;
     s32 var_r3;
     SlgFreeCursorUnit *temp_r29;
     SlgFreeCursorUnit *temp_r3;
@@ -491,9 +495,9 @@ f32 dx,dz;
     temp_r3->fB0 = (s32) ((s32)temp_r3->fB0 | 0x40);
     fn_801CAC58(temp_r3);
     if ((flag = SelectionStateIs(temp_r3,0))) {
-        temp_r4 = temp_r29->f4EC;
+        temp_r4 = (SlgFreeCursorUnit *)temp_r29->f4EC;
         if (temp_r4 != 0) {
-            IzVec_Sub(&t.v[0], (void*)(temp_r4 + 0xBC), (u8*)&temp_r3->fBC);
+            IzVec_Sub(&t.v[0], &temp_r4->fBC, (u8*)&temp_r3->fBC);
             v=t;
             dx=v.v[0]; dz=v.v[2];
             rot[1] = IzFtoI(10430.378f * (f32) ((f64 (*)(f64,f64))asin)(dx, dz));
@@ -775,7 +779,7 @@ s32 SlgUnitGene_charThink(S801361F0 *arg0) {
  s32 SlgUnitGene_FindGardenDefinition(S801361F0 *,T_fn_801361F0_state *); s32 fn_80137004(S801361F0 *);
  void *SlgGarden_FindUnitEntry(void*,s32); s32 SlgMapSys_GetFieldGrid(void*,s32);
    s32 fn_801CC868(s32,s32); M2C_UNK SlgMain_ChangeField(void*,u32,s32);
- M2C_UNK IzMemSet(s32,s32,s32);
+ M2C_UNK IzMemSet(void *,s32,s32);
  s32 SlgGrid_FindFreePos(void *, Vec4 *, void *, s32, s32, s32, s32, s32, s32, s32, f32);
 extern T_lbl_8056FFBC *gSlgWork; extern S8019C7D0 *gSlgMain;
  extern T_lbl_8056FF68 *gSlgFlag; 
@@ -790,7 +794,7 @@ extern T_lbl_8056FFBC *gSlgWork; extern S8019C7D0 *gSlgMain;
  if(GnuValue_GetInt(arg0->f4C->f238->f7AC)<=count) {
  GnkPrintf("[SLG][Gene] It is over maximum(=%d).",GnuValue_GetInt(arg0->f4C->f238->f7AC));
  return 0; }
- IzMemSet((s32)state,0,0x48);
+ IzMemSet(state,0,0x48);
  state->f8=arg0->f4C->f454;
  state->fC=fn_801C113C(arg0->f4C);
  if(SlgUnitGene_FindGardenDefinition(arg0,state)==0) {GnkPrintf("[SLG][Gene] _charThink() pass.(UnitId=%d)",arg0->f14); return 0;}
@@ -828,7 +832,7 @@ total=((u32)gSlgWork->f64->f58);
 arg1->f0=0;
 if(!total){GnkErrorf((char*)"[SLG][Gene] There is 0 definition in garden.");return 0;}
 required=1;
-switch(SlgGetBattleIndex((s32)arg0+0x34)){
+switch(SlgGetBattleIndex((s32)&arg0->f34)){
 case 11:
  count=SlgUnits_CountByCharId((s32)&gSlgWork->f64,0x74);
  if(count>=4){if(chance<=0.1f)(arg1)->f0=0x74;}
@@ -1152,7 +1156,7 @@ static inline s32 SelValue8013AC4C(Obj803FFAA4_f4C *owner, s32 id, s32 variant) 
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;
-        return entry->f4 + 12;
+        return (s32)&entry->f4_p[1]; /* the second record */
     }
     if (entry->f9 == 0) return 0;
     return entry->f4;

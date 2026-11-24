@@ -208,6 +208,18 @@ void fn_8026B0A4(void);
 void fn_802864A0(s32*,s32*,u32);
 void fn_80286564(void *, s32, u32);
 
+/* one decoder object of the pool at lbl_80471F20[22] (0xDC0 bytes each) */
+typedef struct CriDecSlot_802598CC { S802581E4 dec; u8 pDAC[0x14]; } CriDecSlot_802598CC;
+/* the library's work area (lbl_80471F20[20]): placed 0x420 bytes after the decoder objects */
+typedef struct CriWork_802598CC {
+    u8 p0[0x1100];
+    u8 f1100[0xE0];
+    u8 f11E0[0x20];
+    u8 f1200[0x30];
+    u8 f1230[0x5B0]; /* fn_8025B0C0's object */
+    s32 f17E0[0x60]; /* filled from lbl_80471F80 (0x100 bytes) */
+    u8 f1960[4]; /* the context (lbl_80472380) */
+} CriWork_802598CC;
 s32 fn_802598CC(s32 arg0, void *arg1) {
     void fn_80257B20(void);
     void fn_802580C8(void);
@@ -216,7 +228,7 @@ s32 fn_802598CC(s32 arg0, void *arg1) {
     void fn_80255950(s32 arg0);
     s32 ret;
     u8 *base;
-    u8 *work;
+    CriWork_802598CC *work;
     u8 *objs;
 
     (void)lbl_80471F18; /* first reference: puts it first in this file's .bss, as in the ROM */
@@ -231,8 +243,8 @@ s32 fn_802598CC(s32 arg0, void *arg1) {
     base = (u8 *)(((u32)arg1 + 0x1F) & ~0x1F);
     fn_80286564(base, 0, (u32)(arg0 * 0x2000 + 0x2000) >> 2);
     objs = base + arg0 * 0xDC0;
-    work = objs + 0x420;
-    CriLCAlloc(lbl_80471F20[18], work, 0xdf);
+    work = (CriWork_802598CC *)(objs + 0x420);
+    CriLCAlloc(lbl_80471F20[18], (u8 *)work, 0xdf);
     fn_8026C190(lbl_80471F20, lbl_803D14F0, 0x40);
     lbl_80471F20[19] = (s32)objs;
     lbl_80471F20[20] = (s32)work;
@@ -242,25 +254,22 @@ s32 fn_802598CC(s32 arg0, void *arg1) {
     fn_802580C8();
     fn_80257C70();
     fn_8026B0A4();
-    fn_8025B0C0(work + 0x1230, work);
+    fn_8025B0C0(work->f1230, work);
     fn_80255570((s32)work);
     fn_8025DE08();
     fn_80255950((s32)work);
     fn_80259B20();
-    if (work + 0x17E0 != 0) {
-        fn_802864A0((s32 *)(work + 0x17E0), (s32 *)lbl_80471F80, 0x100);
-        lbl_80472380 = (s32)(work + 0x1960);
+    if (work->f17E0 != 0) {
+        fn_802864A0(work->f17E0, (s32 *)lbl_80471F80, 0x100);
+        lbl_80472380 = (s32)work->f1960;
     }
     {
         s32 i;
         s32 count = lbl_80471F20[21];
-        u8 *p = (u8 *)lbl_80471F20[22];
+        CriDecSlot_802598CC *p = (CriDecSlot_802598CC *)lbl_80471F20[22];
         for (i = 0; i < count; i++) {
-            {
-            S802581E4 *vS802581E4 = (S802581E4 *)p;
-            vS802581E4->fB08 = 1;
-            }
-            p += 0xDC0;
+            p->dec.fB08 = 1;
+            p++;
         }
     }
     fn_8026097C();
@@ -391,7 +400,7 @@ void fn_8026C190(void *,const void *,u32);
 s32 i;
 u8 *p11=arg0+0x380,*p9=arg0+0x100;
 u8 *p8=arg0+0x180,*p7=arg0+0x200,*p6=arg0+0x280;
-s32 base=lbl_80471F20[20];
+CriWork_802598CC *base=(CriWork_802598CC *)lbl_80471F20[20];
 s32 context;
 self->f990=lbl_804739FC;
 self->f994=lbl_804739F8-16;
@@ -400,9 +409,9 @@ self->f99C=lbl_804739F0-32;
 self->f9A0=lbl_804739EC;
 self->f9A4=lbl_804739E8;
 self->f9A8=lbl_804739E4;
-self->f9B8=base+0x11E0;
-self->f9BC=base+0x1200;
-self->f9B0=base+0x1100;
+self->f9B8=(s32)base->f11E0;
+self->f9BC=(s32)base->f1200;
+self->f9B0=(s32)base->f1100;
 context=lbl_80472380;
 self->f9C0=context;
 self->fA90=context;

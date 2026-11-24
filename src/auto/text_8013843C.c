@@ -778,7 +778,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013843C *owner, s32 id, s
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;
-        return entry->f4 + 12;
+        return (s32)&entry->f4_p[1]; /* the second record */
     }
     if (entry->f9 == 0) return 0;
     return entry->f4;

@@ -527,6 +527,8 @@ void AmvConductor_ReleaseAll(Obj80408900_801E4380 *);
    (clone webs of p colour before those of obj). */
 /* the conductor viewed at a byte cursor stepped through it (cursor + k*4: fA0[k] at fA0[0]; cursor + k*0x24: f48C[k] at f48C[0]) */
 static inline Obj80408900_801E4380 *ConductorAt801E4380(u8 *p) { union { u8 *b; Obj80408900_801E4380 *o; } u; u.b = p; return u.o; }
+/* the CTron unit (MrsGetUnit(0x1003)) */
+static inline AmvCTron *CTronUnit_801E4380(void) { return (AmvCTron *)MrsGetUnit(0x1003); }
 void AmvConductor_Phase2Pre(Obj80408900_801E4380 *arg0) {
 
     AmvCTron *ctx;
@@ -689,10 +691,10 @@ case 19:
 case 20:
  MrsUnit_PostCommand0(MrsGetUnit(0x1003),2);arg0->f500=21;
 case 21:
- if(!(((AmvCTron *)MrsGetUnit(0x1003))->f4&0x1000)) break;
+ if(!(CTronUnit_801E4380()->f4&0x1000)) break;
  AmvConductor_SuspendTasks(arg0);arg0->f500=22;break;
 case 22:
- if(((AmvCTron *)MrsGetUnit(0x1003))->f5C==2) break;
+ if(CTronUnit_801E4380()->f5C==2) break;
  AmvConductor_ResumeTasks(arg0);AmvCTron_SetOpen(AmvConductor_GetCTron(arg0),0);arg0->f500=arg0->f504;break;
 case 23:
  AmvCTron_SetOpen(AmvConductor_GetCTron(arg0),1);

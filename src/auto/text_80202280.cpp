@@ -216,13 +216,23 @@ struct T_80202280_17 { T_80202280_17_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
-extern void *AdvLogWin_ResSetTable[];
-extern void *AdvLogWin_CommandTable[];
+/* one 0x1C-byte MrsResSet_Setup record (MrsResSlot_Setup reads f0, f4, f8 and the chunk tag f10) */
+typedef struct AdvLogWinResSetRec { s32 f0; s32 f4; s32 f8; s32 fC; u32 f10; s32 f14; s32 f18; } AdvLogWinResSetRec;
+extern AdvLogWinResSetRec AdvLogWin_ResSetTable[];
+/* word array, not three members: C++ copies a multi-member struct member by member (different code) */
+typedef struct Vec3u32 {
+    u32 w[3];
+} Vec3u32;
+/* a member-function pointer as stored in .data (this adjust, vtable index -1, function), copied as three words */
+typedef union AdvLogWinPmf { void *p[3]; Vec3u32 v; } AdvLogWinPmf;
+/* one 0x14-byte MrsUnit_AddCommandTable record: id, name, the handler (filled by AdvLogWin_SInit) */
+typedef struct AdvLogWinCmdRec { s32 id; const char *name; Vec3u32 pmf; } AdvLogWinCmdRec;
+extern AdvLogWinCmdRec AdvLogWin_CommandTable[];
 extern void *AdvLogWin_vtbl[];
-extern void *AdvLogWin_CmdStart_pmf[];
-extern void *AdvLogWin_CmdStop_pmf[];
-extern void *AdvLogWin_CmdLoadHsl_pmf[];
-extern void *AdvLogWin_CmdDisplay_pmf[];
+extern AdvLogWinPmf AdvLogWin_CmdStart_pmf;
+extern AdvLogWinPmf AdvLogWin_CmdStop_pmf;
+extern AdvLogWinPmf AdvLogWin_CmdLoadHsl_pmf;
+extern AdvLogWinPmf AdvLogWin_CmdDisplay_pmf;
 
 typedef struct Obj8040A4D0_f38 Pair;
 typedef union { u64 v; Pair i; } Word;
@@ -238,9 +248,27 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *AdvLogWin_ResSetTable[0x4D] = { (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x0000000C, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x0000000E, (void *)0x00000006, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000010, (void *)0x00000006, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000014, (void *)0x00000006, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000019, (void *)0x00000006, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000 };
+AdvLogWinResSetRec AdvLogWin_ResSetTable[11] = {
+    { 5, -1, 0, -1, -1, -1, 0 },
+    { 1, 0, 0, -1, -1, -1, 0 },
+    { 5, -1, 0, 0, -1, -1, 0 },
+    { 5, -1, 0, 0, -1, -1, 0 },
+    { 5, -1, 0, 0, -1, -1, 0 },
+    { 5, -1, 0, 0, -1, -1, 0 },
+    { 1, 0, 0xC, -1, -1, -1, 0 },
+    { 1, 0, 0xE, 6, 0, -1, 0 },
+    { 1, 0, 0x10, 6, 0, -1, 0 },
+    { 1, 0, 0x14, 6, -1, -1, 0 },
+    { 1, 0, 0x19, 6, -1, -1, 0 },
+};
 #pragma readonly_strings on
-void *AdvLogWin_CommandTable[0x19] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)"loadhsl", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10031000, (void *)"display", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+AdvLogWinCmdRec AdvLogWin_CommandTable[5] = {
+    { 1, "start" },
+    { 2, "stop" },
+    { 3, "loadhsl" },
+    { 0x10031000, "display" },
+    { 0, "" },
+};
 
 M2C_UNK IzFree(void *, s32);
 s32 strlen(s8 *);
@@ -1126,7 +1154,7 @@ if(p){
 arg0->f94=0;
 }
 arg0->f58++;
-MrsResSet_Setup(arg0->f98,11,((u8 *)AdvLogWin_ResSetTable),0x80,3);fn_80202838(arg0);
+MrsResSet_Setup(arg0->f98,11,AdvLogWin_ResSetTable,0x80,3);fn_80202838(arg0);
 done=0;MrsUnit_SetResult(arg0,&done);break;
 }
 }
@@ -1517,10 +1545,10 @@ struct Cmd {
     s32 d;
 };
 void *AdvLogWin_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvLogWin_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvLogWin_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)AdvLogWin_SaveHsl, (void *)MrsUnit_PrintStatus };
-void *AdvLogWin_CmdStart_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdStart };
-void *AdvLogWin_CmdStop_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdStop };
-void *AdvLogWin_CmdLoadHsl_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdLoadHsl };
-void *AdvLogWin_CmdDisplay_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdDisplay };
+AdvLogWinPmf AdvLogWin_CmdStart_pmf = { { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdStart } };
+AdvLogWinPmf AdvLogWin_CmdStop_pmf = { { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdStop } };
+AdvLogWinPmf AdvLogWin_CmdLoadHsl_pmf = { { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdLoadHsl } };
+AdvLogWinPmf AdvLogWin_CmdDisplay_pmf = { { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdDisplay } };
 
 void AdvLogTagMessage(s32 arg0) {
     M2C_UNK MrsMesLog_AddEntry(s32, void *);
@@ -1559,20 +1587,6 @@ void AdvLogMessage(s16 arg0, s32 arg1, s32 arg2) {
 
 /* ---- the file's static initialiser (was auto/text_802055AC.c) ---- */
 
-/* word array, not three members: C++ copies a multi-member struct member by member (different code) */
-typedef struct Vec3u32 {
-    u32 w[3];
-} Vec3u32;
-
-typedef struct Unk802055ACEntry {
-    u8 pad0[0x8];
-    Vec3u32 v;
-} Unk802055ACEntry;
-
-typedef struct Unk802055ACTable {
-    Unk802055ACEntry entries[14];
-    u8 pad118[0xC];
-} Unk802055ACTable;
 
 extern const Vec3u32 lbl_803C9750;
 
@@ -1581,13 +1595,13 @@ static inline u32 swap32(u32 v) {
 }
 
 void AdvLogWin_SInit(void) {
-    *(u32 *)(&AdvLogWin_ResSetTable[53]) = swap32(0x41444B41);
-    *(u32 *)(&AdvLogWin_ResSetTable[60]) = swap32(0x41444B42);
-    (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[0].v = (*(Vec3u32 *)AdvLogWin_CmdStart_pmf);
-    (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[1].v = (*(Vec3u32 *)AdvLogWin_CmdStop_pmf);
-    (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[2].v = (*(Vec3u32 *)AdvLogWin_CmdLoadHsl_pmf);
-    (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[3].v = (*(Vec3u32 *)AdvLogWin_CmdDisplay_pmf);
-    (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[4].v = lbl_803C9750;
+    AdvLogWin_ResSetTable[7].f10 = swap32(0x41444B41);
+    AdvLogWin_ResSetTable[8].f10 = swap32(0x41444B42);
+    AdvLogWin_CommandTable[0].pmf = AdvLogWin_CmdStart_pmf.v;
+    AdvLogWin_CommandTable[1].pmf = AdvLogWin_CmdStop_pmf.v;
+    AdvLogWin_CommandTable[2].pmf = AdvLogWin_CmdLoadHsl_pmf.v;
+    AdvLogWin_CommandTable[3].pmf = AdvLogWin_CmdDisplay_pmf.v;
+    AdvLogWin_CommandTable[4].pmf = lbl_803C9750;
 }
 
 #pragma force_active on

@@ -541,7 +541,7 @@ void *SlgUnitTn2GodStateGenerate_GenerateUnit(const SlgUnitTn2GodStateGenerate *
     s32 manager;
  SlgFreeCursorUnit *p;
  u32 w,z,y,x;
-    IzVec_Add(&tmp.x, (f32 *)((arg0->f4C)->f46C+0xBC), (s32)SlgUnitTn2GodGenerateOffsets[arg0->f6C].f4);
+    IzVec_Add(&tmp.x, &arg0->f4C->f46C_p->fBC, (s32)SlgUnitTn2GodGenerateOffsets[arg0->f6C].f4);
     p = (SlgFreeCursorUnit *)gSlgMain;
     x=((u32 *)&tmp)[0]; y=((u32 *)&tmp)[1]; z=((u32 *)&tmp)[2]; w=((u32 *)&tmp)[3]; ((u32 *)&vec)[0]=x; ((u32 *)&vec)[1]=y; ((u32 *)&vec)[2]=z; ((u32 *)&vec)[3]=w;
     rot[2] = 0;

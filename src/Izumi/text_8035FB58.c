@@ -1,11 +1,13 @@
 /* Functions from 0x8035FB58 to 0x80360E08, a part of text_8035DB80.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* S8035FE1C_fC: what S8035FE1C::fC points to (the model matrix at 0x30 HyPrimList_Draw takes) */
+typedef struct S8035FE1C_fC { u8 p0[0x30]; f32 f30[3][4]; } S8035FE1C_fC;
 /* S8035FE1C: first parameter of HyPerfMeter_PrimCallback */
 #define S8035FE1C_MEMBERS \
     u8 p0[0x8]; \
     void * *f8; \
-    s32 fC;
+    S8035FE1C_fC *fC;
 typedef struct S8035FE1C { S8035FE1C_MEMBERS } S8035FE1C;
 /* HyPerfMeter: first parameter of HyPerfMeter_Reset */
 typedef struct HyPerfMeter { u8 p0[0x4]; s32 f4; u8 p8[0x8]; void *f10; u8 p14[0x14]; void *f28; u8 p2C[0x1C8]; u16 f1F4; u8 p1F6[0x2]; s32 f1F8; u8 p1FC[0x4]; u64 f200; u32 f208; s32 f20C; s32 f210; s32 f214; s32 f218; s32 f21C; f32 f220; s32 f224; s32 f228; f32 f22C; s32 f230; } HyPerfMeter;
@@ -233,7 +235,7 @@ void HyPerfMeter_Enable(void) {
 
 s32 HyPerfMeter_PrimCallback(S8035FE1C *arg0, s32 arg1) {
     M2C_UNK HyEnv_ApplyPrimAttr();
-    M2C_UNK HyPrimList_Draw(void *, s32);
+    M2C_UNK HyPrimList_Draw(void *, void *);
     S8039290C *temp_r31;
 
     temp_r31 = *arg0->f8;
@@ -241,7 +243,7 @@ s32 HyPerfMeter_PrimCallback(S8035FE1C *arg0, s32 arg1) {
         return 0;
     }
     HyEnv_ApplyPrimAttr(arg1, temp_r31->f48);
-    HyPrimList_Draw(temp_r31, arg0->fC + 0x30);
+    HyPrimList_Draw(temp_r31, arg0->fC->f30);
     return 1;
 }
 

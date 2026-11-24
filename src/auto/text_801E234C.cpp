@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/GnkTask.h"
 #include "cpp/GnkTask.hpp"
+#include "cls/GnuCameraCtrl.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -9,7 +10,7 @@ extern "C" {
 #define Obj80408820_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
-    struct GnkTaskV * f38; \
+    union { struct GnkTaskV * f38; struct GnuCameraCtrl *f38_c; /* the camera controller (GnuCameraCtrl_ctor) */ }; \
     u8 p3C[0x4]; \
     struct GnkTaskV * f40; \
     struct GnkTaskV * f44; \
@@ -36,26 +37,6 @@ extern "C" {
     s32 f98; \
     s32 f9C;
 typedef struct AmvCamera { Obj80408820_MEMBERS } AmvCamera;
-/* S801E241C_p: pointer type inferred from use (tinf): AmvCamera_dtor:p, AmvCamera_Phase2Pre:p, AmvCamera_Phase3Pre:temp, AmvCamera_Reset:p, AmvCamera_UpdateFollow:temp_r3, AmvCamera_UpdateFollow:temp_r3_2, AmvCamera_SetPreset:p */
-#define S801E241C_p_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    s32 f18; \
-    u8 p1C[0x14]; \
-    f32 f30; \
-    f32 f34; \
-    f32 f38; \
-    f32 f3C; \
-    u8 p40[0x28]; \
-    f32 f68; \
-    u8 p6C[0x4]; \
-    f32 f70; \
-    f32 f74; \
-    f32 f78; \
-    f32 f7C; \
-    u8 p80[0x28]; \
-    f32 fA8;
-typedef struct S801E241C_p { S801E241C_p_MEMBERS } S801E241C_p;
 /* S801E3710_p1: first parameter of pointer type inferred from use (tinf): AmvCamera_CalcType0:arg1, pointer type inferred from use (tinf): AmvCamera_CalcType1:arg1, pointer type inferred from use (tinf): AmvCamera_CalcType2:arg1, pointer type inferred from use (tinf): AmvCamera_CalcType3:arg1, pointer type inferred from use (tinf): AmvCamera_CalcType4:arg1, pointer type inferred from use (tinf): AmvCamera_CalcType5:arg1 */
 #define S801E3710_p1_MEMBERS \
     f32 f0; \
@@ -359,7 +340,8 @@ void AmvCamera_Phase2Pre(AmvCamera *arg0) {
     void *IzKeyCurve_ctor2(void *, char *, s32);
 
     M2C_UNK pos[4];
-    S801E241C_p *p;
+    GnuCameraCtrl *p;
+    void *kc;
 
     if (arg0->f88 == 0) {
         return;
@@ -371,12 +353,12 @@ void AmvCamera_Phase2Pre(AmvCamera *arg0) {
     case 0: {
         u32 flags;
         s32 v;
-        p = (S801E241C_p *)GnkNew(0x148);
+        p = (GnuCameraCtrl *)GnkNew(0x148);
         if (p != NULL) {
             v = GnkEnvGet(1)->f28;
-            p = (S801E241C_p *)GnuCameraCtrl_ctor(p, GnkEnvGet(1)->f24, v);
+            p = (GnuCameraCtrl *)GnuCameraCtrl_ctor(p, GnkEnvGet(1)->f24, v);
         }
-        arg0->f38 = (GnkTaskV *)p;
+        arg0->f38_c = p;
         arg0->f48 = GnkMainHeapAlloc(0x108, 0);
         arg0->f4C = GnkMainHeapAlloc(0x108, 0);
         if (arg0->f48 == NULL || arg0->f4C == NULL) {
@@ -384,16 +366,16 @@ void AmvCamera_Phase2Pre(AmvCamera *arg0) {
             arg0->f70 = -1;
             return;
         }
-        p = (S801E241C_p *)GnkNew(0x2C);
-        if (p != NULL) {
-            p = (S801E241C_p *)IzKeyCurve_ctor2(p, arg0->f48, 3);
+        kc = GnkNew(0x2C);
+        if (kc != NULL) {
+            kc = IzKeyCurve_ctor2(kc, arg0->f48, 3);
         }
-        arg0->f40 = (GnkTaskV *)p;
-        p = (S801E241C_p *)GnkNew(0x2C);
-        if (p != NULL) {
-            p = (S801E241C_p *)IzKeyCurve_ctor2(p, arg0->f4C, 3);
+        arg0->f40 = (GnkTaskV *)kc;
+        kc = GnkNew(0x2C);
+        if (kc != NULL) {
+            kc = IzKeyCurve_ctor2(kc, arg0->f4C, 3);
         }
-        arg0->f44 = (GnkTaskV *)p;
+        arg0->f44 = (GnkTaskV *)kc;
         if (arg0->f38 == NULL || arg0->f40 == NULL || arg0->f44 == NULL) {
             GnkTagErrorf(arg0, (void *)"[AMV] AMCamera Error (_PHASE_INIT)");
             arg0->f70 = -1;
@@ -413,12 +395,12 @@ void AmvCamera_Phase2Pre(AmvCamera *arg0) {
     case 2: {
         s32 t, u;
         if (arg0->f98 != 0) {
-            p = (S801E241C_p *)arg0->f38;
+            p = arg0->f38_c;
             p->f30 = arg0->f50;
             p->f34 = arg0->f54;
             p->f38 = arg0->f58;
             p->f3C = arg0->f5C;
-            p = (S801E241C_p *)arg0->f38;
+            p = arg0->f38_c;
             p->f70 = arg0->f60;
             p->f74 = arg0->f64;
             p->f78 = arg0->f68;
@@ -468,8 +450,8 @@ void AmvCamera_Phase2Pre(AmvCamera *arg0) {
                 AmvCamera_UpdateFollow(arg0);
             }
         }
-        GnuCameraCtrl_SetEye(arg0->f38, (void *)((s32)arg0 + 0x50));
-        GnuCameraCtrl_SetTarget(arg0->f38, (void *)((s32)arg0 + 0x60));
+        GnuCameraCtrl_SetEye(arg0->f38, &arg0->f50);
+        GnuCameraCtrl_SetTarget(arg0->f38, &arg0->f60);
         GnuCameraCtrl_Update(arg0->f38);
         t = arg0->f38->f14;
         GnkEnvGet(0)->f24 = t;
@@ -501,34 +483,34 @@ void AmvCamera_SetEnable(AmvCamera *arg0, s32 arg1) {
     arg0->f88 = arg1;
 }
 
-void AmvCamera_GetPos(s32 arg0, s32 arg1) {
-    M2C_UNK IzVec_Copy(s32, s32, s32);
-    IzVec_Copy(arg1, arg0 + 0x50, arg0);
+void AmvCamera_GetPos(AmvCamera *arg0, f32 *arg1) {
+    M2C_UNK IzVec_Copy(f32 *, f32 *);
+    IzVec_Copy(arg1, &arg0->f50);
 }
 
-void AmvCamera_CalcTypePos(AmvCamera *arg0, s32 arg1, s32 arg2) {
+void AmvCamera_CalcTypePos(AmvCamera *arg0, f32 *arg1, s32 arg2) {
     void AmvCamera_UpdateFollow(AmvCamera *);
-    M2C_UNK IzVec_Copy(s32, s32);
+    M2C_UNK IzVec_Copy(f32 *, f32 *);
 
     arg0->f74 = arg2;
     AmvCamera_UpdateFollow(arg0);
-    IzVec_Copy(arg1, (s32) arg0 + 0x50);
+    IzVec_Copy(arg1, &arg0->f50);
 }
 
-void AmvCamera_GetTarget(s32 arg0, s32 arg1) {
-    M2C_UNK IzVec_Copy(s32, s32, s32);
-    IzVec_Copy(arg1, arg0 + 0x60, arg0);
+void AmvCamera_GetTarget(AmvCamera *arg0, f32 *arg1) {
+    M2C_UNK IzVec_Copy(f32 *, f32 *);
+    IzVec_Copy(arg1, &arg0->f60);
 }
 
 s32 fn_801E2A00(AmvCamera *arg0) {
     return arg0->f9C;
 }
 
-void AmvCamera_SetLookAt(AmvCamera *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK IzVec_Copy(s32, s32);
+void AmvCamera_SetLookAt(AmvCamera *arg0, f32 *arg1, f32 *arg2) {
+    M2C_UNK IzVec_Copy(f32 *, f32 *);
 
-    IzVec_Copy((s32) arg0 + 0x50, arg1);
-    IzVec_Copy((s32) arg0 + 0x60, arg2);
+    IzVec_Copy(&arg0->f50, arg1);
+    IzVec_Copy(&arg0->f60, arg2);
     arg0->f98 = 1;
 }
 
@@ -543,25 +525,25 @@ void GnuCameraCtrl_Update(void *);
 f32 IzUtoF(s32);
 
 void AmvCamera_UpdateFollow(AmvCamera *);
-S801E241C_p *p;
+GnuCameraCtrl *p;
 if(arg0->f78==1){arg0->f9C=-1;AmvCamera_UpdateFollow(arg0);}
-GnuCameraCtrl_SetEye(arg0->f38,(void*)((s32)arg0+0x50));
-p=(S801E241C_p *)arg0->f38;
+GnuCameraCtrl_SetEye(arg0->f38,&arg0->f50);
+p=arg0->f38_c;
 p->f30=arg0->f50;
 p->f34=arg0->f54;
 p->f38=arg0->f58;
 p->f3C=arg0->f5C;
-GnuCameraCtrl_SetTarget(arg0->f38,(void*)((s32)arg0+0x60));
-p=(S801E241C_p *)arg0->f38;
+GnuCameraCtrl_SetTarget(arg0->f38,&arg0->f60);
+p=arg0->f38_c;
 p->f70=arg0->f60;
 p->f74=arg0->f64;
 p->f78=arg0->f68;
 p->f7C=arg0->f6C;
-p=(S801E241C_p *)arg0->f38;p->f68=lbl_80573F0C/IzUtoF(1);
-p=(S801E241C_p *)arg0->f38;p->fA8=lbl_80573F0C/IzUtoF(1);
+p=arg0->f38_c;p->f68=lbl_80573F0C/IzUtoF(1);
+p=arg0->f38_c;p->fA8=lbl_80573F0C/IzUtoF(1);
 GnuCameraCtrl_Update(arg0->f38);
-p=(S801E241C_p *)arg0->f38;p->f68=lbl_80573F0C/IzUtoF(10);
-p=(S801E241C_p *)arg0->f38;p->fA8=lbl_80573F0C/IzUtoF(10);
+p=arg0->f38_c;p->f68=lbl_80573F0C/IzUtoF(10);
+p=arg0->f38_c;p->fA8=lbl_80573F0C/IzUtoF(10);
 AmvCamera_ClearLookAt(arg0);
 }
 
@@ -577,8 +559,8 @@ void AmvCamera_UpdateFollow(AmvCamera *arg0) {
     
     M2C_UNK sp8;
     s32 temp_r0;
-    S801E241C_p *temp_r3;
-    S801E241C_p *temp_r3_2;
+    GnuCameraCtrl *temp_r3;
+    GnuCameraCtrl *temp_r3_2;
 
     if ((s32) arg0->f74 != -1) {
         AmvConductor_GetHostPos(arg0->f34, &sp8);
@@ -607,12 +589,12 @@ void AmvCamera_UpdateFollow(AmvCamera *arg0) {
             arg0->f54 = (f32) lbl_80573F54;
         }
         if ((s32) arg0->f8C != 0) {
-            temp_r3 = (S801E241C_p *)arg0->f38;
+            temp_r3 = arg0->f38_c;
             temp_r3->f30 = (f32) arg0->f50;
             temp_r3->f34 = (f32) arg0->f54;
             temp_r3->f38 = (f32) arg0->f58;
             temp_r3->f3C = (f32) arg0->f5C;
-            temp_r3_2 = (S801E241C_p *)arg0->f38;
+            temp_r3_2 = arg0->f38_c;
             temp_r3_2->f70 = (f32) arg0->f60;
             temp_r3_2->f74 = (f32) arg0->f64;
             temp_r3_2->f78 = (f32) arg0->f68;
@@ -674,7 +656,7 @@ void AmvCamera_SetPreset(AmvCamera *arg0, s32 arg1) {
     
     f32 pos[4];
     f32 delta[4];
-    S801E241C_p *p;
+    GnuCameraCtrl *p;
 
 #define SET(a, b, c, d, e, f) \
     arg0->f50 = a; arg0->f54 = b; \
@@ -724,12 +706,12 @@ void AmvCamera_SetPreset(AmvCamera *arg0, s32 arg1) {
     IzVec_Scale(delta, delta, lbl_80574104);
     IzVec_Add(&arg0->f50, &arg0->f50, delta);
     IzVec_Add(&arg0->f60, &arg0->f60, delta);
-    p = (S801E241C_p *)arg0->f38;
+    p = arg0->f38_c;
     p->f30 = arg0->f50;
     p->f34 = arg0->f54;
     p->f38 = arg0->f58;
     p->f3C = arg0->f5C;
-    p = (S801E241C_p *)arg0->f38;
+    p = arg0->f38_c;
     p->f70 = arg0->f60;
     p->f74 = arg0->f64;
     p->f78 = arg0->f68;
