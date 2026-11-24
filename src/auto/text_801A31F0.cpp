@@ -57,17 +57,13 @@ typedef void Ret801BC2B8;
     f32 f104; \
     f32 f108;
 typedef struct S801A31F0 { S801A31F0_MEMBERS } S801A31F0;
-/* S801A3328: first parameter of SlgMassUnitMember_dtor */
-#define S801A3328_MEMBERS \
-    u8 p0[0x24]; \
-    void *f24; \
-    u8 p28[0x34]; \
-    u8 f5C[0x88];
-typedef struct S801A3328 { S801A3328_MEMBERS } S801A3328;
 /* S801A33A8: first parameter of SlgMassUnitMember_CreateModel; merged with 1 other struct of this unit with a compatible layout (s52) */
 #define S801A33A8_MEMBERS \
     u8 f0; \
-    u8 p1[0x23]; \
+    u8 p1[0x3]; \
+    u8 f4[0x4]; /* the member's draw-list node (SlgMassUnit_Draw links them) */ \
+    s32 f8; \
+    u8 pC[0x18]; \
     void *f24; \
     void *f28; \
     u8 f2C[0x30]; \
@@ -92,7 +88,6 @@ typedef struct T_fn_801A31F0_arg1 T_fn_801A31F0_arg1;
 typedef struct T_fn_801A365C_bounds T_fn_801A365C_bounds;
 typedef struct T_fn_801A365C_audio T_fn_801A365C_audio;
 typedef struct T_fn_801A39A0_tail T_fn_801A39A0_tail;
-typedef struct T_fn_801A39A0_item T_fn_801A39A0_item;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x9C]; \
     void *f9C;
@@ -148,16 +143,6 @@ struct T_fn_801A365C_audio { T_fn_801A365C_audio_MEMBERS };
     u8 p0[0x4]; \
     void *f4;
 struct T_fn_801A39A0_tail { T_fn_801A39A0_tail_MEMBERS };
-#define T_fn_801A39A0_item_MEMBERS \
-    u8 f0; \
-    u8 p1[0x3]; \
-    u8 f4[0x4]; \
-    s32 f8; \
-    u8 pC[0x18]; \
-    void *f24; \
-    u8 p28[0x4]; \
-    u8 f2C[0x30];
-struct T_fn_801A39A0_item { T_fn_801A39A0_item_MEMBERS };
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 void *SlgUnit_AddAbk(void *, s32, s32, s32, s32);
@@ -281,7 +266,7 @@ return arg0;
 }
 #pragma global_optimizer reset
 M2C_UNK SlgCollisionObj_ctor2(void *, s32);
-void *SlgMassUnitMember_dtor(S801A3328 *arg0, s32 arg1) {
+void *SlgMassUnitMember_dtor(S801A33A8 *arg0, s32 arg1) {
     Obj80406E20V *child;
 
     if (arg0 != NULL) {
@@ -368,21 +353,19 @@ fail:
 M2C_UNK GnkDeleteArray(void *);
 void SlgUnit_Kill(void *);
 void SlgMassUnit_Kill(SlgMassUnit *arg0) {
-    s32 zero;
     u32 i;
 
     ((Obj80406E20V *) arg0)->m801C01AC();
-    zero = 0;
     if (arg0->f4CC != NULL) {
         for (i = 0; i < arg0->f4D0; i++) {
             if (arg0->f4CC[i] != NULL) {
-                SlgMassUnitMember_dtor((S801A3328 *)(arg0->f4CC[i]), 1);
-                arg0->f4CC[i] = (void *)zero;
+                SlgMassUnitMember_dtor(arg0->f4CC[i], 1);
+                arg0->f4CC[i] = 0;
             }
         }
         if (arg0->f4CC != NULL) {
             GnkDeleteArray(arg0->f4CC);
-            arg0->f4CC = (void **)NULL;
+            arg0->f4CC = 0;
         }
     }
     arg0->f4D0 = 0;
@@ -420,7 +403,7 @@ V4_CopyFloats(&player[1],&tempPlayer);
 if(!self->v25()) return;
 if(arg0->f454!=actor->f454) return;
 for(i=0;i<arg0->f4D0;i++) {
-item=(S801A33A8 *)arg0->f4CC[i];
+item=arg0->f4CC[i];
 if(item->f0&2) continue;
 if(item->f0&1) {
 if(SlgUnit_IsAbkFinished(arg0,i)) {Actor_fn_801B3A84(arg0,i);SlgMassUnitMember_DeleteModel(item);}
@@ -470,15 +453,15 @@ extern s32 lbl_8056FF78;
 extern S80362BB0 *gHyCurrentEnv;
 void *head; T_fn_801A39A0_tail *tail;
 s32 special;
-T_fn_801A39A0_item *item;
+S801A33A8 *item;
 u32 i;
 T_fn_801A39A0_tail *node;
 S80362BB0 *ctx;
-T_fn_801A39A0_item *p;
+S801A33A8 *p;
 IzMtx_Identity(HyEnv_GetMatrix((s32)gHyCurrentEnv));
 special=0;head=0;tail=0;
 for(i=0;i<arg0->f4D0;i++) {
-p=(T_fn_801A39A0_item *)arg0->f4CC[i];
+p=arg0->f4CC[i];
 p->f8=0;
 node=(T_fn_801A39A0_tail *)(p->f4);
 if(!(p->f0&2)) {
@@ -501,7 +484,7 @@ ctx=gHyCurrentEnv;
 HyEnv_CommitAttr((s32)ctx);
 HyAttr_SetFlags((s32)(ctx)->f120,-1,0x800000);
 for(i=0;i<arg0->f4D0;i++) {
-item=(T_fn_801A39A0_item *)arg0->f4CC[i];
+item=arg0->f4CC[i];
 if(item->f0&1) {
 HyEnv_SetMatrix((s32)gHyCurrentEnv,item->f2C);
 HyObject_Draw(item->f24);
@@ -519,7 +502,7 @@ void SlgMassUnit_EnableCollision(SlgMassUnit *arg0) {
     temp_r30 = gSlgWork->f60;
     if (temp_r30 != 0 && !(arg0->fB4 & 1)) {
         for (i = 0; i < arg0->f4D0; i++) {
-            entry = (S801A33A8 *)arg0->f4CC[i];
+            entry = arg0->f4CC[i];
             if (!(entry->f0 & 1) && !(entry->f0 & 2)) {
                 SlgCollision_AddObject(temp_r30, entry->f5C, 0, (s32)arg0->f454);
             }
@@ -536,7 +519,7 @@ void SlgMassUnit_DisableCollision(SlgMassUnit *arg0) {
     temp_r30 = gSlgWork->f60;
     if (temp_r30 != 0 && (arg0->fB4 & 1)) {
         for (i = 0; i < arg0->f4D0; i++) {
-            S801A33A8 *entry = (S801A33A8 *)arg0->f4CC[i];
+            S801A33A8 *entry = arg0->f4CC[i];
             SlgCollision_RemoveObject(temp_r30, entry->f5C, 0);
         }
         arg0->fB4 &= ~0x21;
@@ -552,7 +535,7 @@ s32 SlgMassUnit_SaveState(SlgMassUnit *arg0, u8 *arg1) {
     base = SlgUnit_SaveState(arg0, arg1);
     dst = arg1 + base;
     for (i = 0; i < arg0->f4D0; i++) {
-        S801A33A8 *entry = (S801A33A8 *)arg0->f4CC[i];
+        S801A33A8 *entry = arg0->f4CC[i];
         *dst++ = entry->f0;
     }
     return (base + arg0->f4D0 + 0xF) & ~0xF;
@@ -569,7 +552,7 @@ s32 SlgMassUnit_LoadState(SlgMassUnit *arg0, u8 *arg1) {
     temp_r3 = SlgUnit_LoadState();
     var_r29 = arg1 + temp_r3;
     for (i = 0; i < arg0->f4D0; i++, var_r29++) {
-        temp_r27 = (S801A33A8 *)arg0->f4CC[i];
+        temp_r27 = arg0->f4CC[i];
         temp_r27->f0 = *var_r29;
         temp_r3_2 = temp_r27->f0;
         if ((temp_r3_2 & 2) || (temp_r3_2 & 1)) {

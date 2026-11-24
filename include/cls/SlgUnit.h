@@ -41,7 +41,7 @@ typedef struct Obj80406E20_f3F0 {
 } Obj80406E20_f3F0;
 /* Obj80406E20_f398: the resource record at SlgUnit.f398 (12-byte records) */
 typedef struct Obj80406E20_f398 {
-    s32 f0;
+    union { s32 f0; struct HyObject *f0_obj; /* the attached model object (fn_80108338 sets its node flags; fn_801B8264 queries its collision) */ };
     u8 p4[0x8];
 } Obj80406E20_f398;
 /* Obj80406E20_f3D4: the per-unit data block at SlgUnit.f3D4 */

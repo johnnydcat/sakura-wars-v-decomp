@@ -15,7 +15,7 @@ typedef struct SlgWorkRef { Obj80406178_MEMBERS } SlgWorkRef;
 typedef struct SlgMsgNode { Obj80405DD8_MEMBERS } SlgMsgNode;
 /* Obj80401200_cell: a 16-byte tile cell of Obj80401200_f34.f4C */
 typedef struct Obj80401200_cell {
-    u8 p0[0x4];
+    void **f0; /* head of the cell's unit list (nodes {unit, next}: SlgGridDistCalc_Examine, SlgGridCell_RemoveCollision) */
     u32 f4; /* flags */
     f32 f8;
     u8 pC[0x2];

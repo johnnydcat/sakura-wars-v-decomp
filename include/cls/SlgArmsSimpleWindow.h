@@ -27,7 +27,7 @@
     void *f194; \
     union { s32 f198; struct SlgUnit *f198_u; /* the character object (SlgArmsSimpleWindow_RequestOpen arg1) */ }; \
     s32 f19C; \
-    s32 f1A0; \
+    struct SlgUnit **f1A0; /* the target list (SlgArmsSimpleWindow_SetTargets), f1A4 entries */ \
     u32 f1A4;
 typedef struct SlgArmsSimpleWindow { Obj80403330_MEMBERS } SlgArmsSimpleWindow;
 #endif

@@ -15,7 +15,7 @@
             Variant f28; /* the second argument */ \
         }; \
     }; \
-    struct ScrCoreInst_f294 *f294; \
+    struct ScrHandle *f294; /* the script running the command (ScrInst_Init) */ \
     s32 f298; \
     Variant f29C; /* the command's result */ \
     void *f2B0; \

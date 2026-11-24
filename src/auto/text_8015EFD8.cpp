@@ -199,7 +199,7 @@ s32 SlgGetCharCategory(s32);
 void SlgArmsBase_Error(void*,const char*,...);
 M2C_UNK SlgArmsSprite_SetAction(void*,s32,s32,s32,f32,f32);
 void SlgArmsBase_SetupSprLayout(void*,void*);
-void SlgArmsSimpleWindow_SetTargets(SlgArmsSimpleWindow *,s32,s32);
+void SlgArmsSimpleWindow_SetTargets(SlgArmsSimpleWindow *,SlgUnit **,s32);
 s32 SlgArmsSimpleWindow_GetOpenType(SlgArmsSimpleWindow *,T_lbl_8056FFBC_f68 *);
 s32 SlgArmsSimpleWindow_CalcDefeatHits(SlgArmsSimpleWindow *,SlgUnit *);
 void SlgArmsSimpleWindow_UpdateDefeatNum(SlgArmsSimpleWindow *);
@@ -763,7 +763,7 @@ arg0->f198=arg1; arg0->f4C=0; arg0->f19C=arg2;
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void SlgArmsSimpleWindow_UpdateTargets(SlgArmsSimpleWindow *arg0) {
-    void SlgArmsSimpleWindow_SetTargets(SlgArmsSimpleWindow *,s32,s32);
+    void SlgArmsSimpleWindow_SetTargets(SlgArmsSimpleWindow *,SlgUnit **,s32);
     void SlgArmsSimpleWindow_UpdateTargetNum(SlgArmsSimpleWindow *);
     void SlgArmsSimpleWindow_UpdateDefeatNum(SlgArmsSimpleWindow *);
     s32 temp_r0;
@@ -807,7 +807,7 @@ default:SlgArmsBase_Error(arg0,SlgArmsSimpleWindowStrings.s4D,mode);break;
 }
 SlgArmsSprite_SetAction(arg0->f60->f0, kind, 0, -1, 0.0f, 0.0f);
 SlgArmsBase_SetupSprLayout(arg0,SlgArmsSimpleWindowLayout);
-SlgArmsSimpleWindow_SetTargets(arg0,(s32)gSlgWork->fBB4,gSlgWork->fBB0);
+SlgArmsSimpleWindow_SetTargets(arg0,(SlgUnit **)gSlgWork->fBB4,gSlgWork->fBB0);
 n=SlgArmsSimpleWindow_GetOpenType(arg0,gSlgWork->f68);
 arg0->f48=n;
 switch(n) {
@@ -933,7 +933,7 @@ void SlgArmsSimpleWindow_UpdateColor(SlgArmsSimpleWindow *arg0) {
     }
 }
 
-void SlgArmsSimpleWindow_SetTargets(SlgArmsSimpleWindow *arg0, s32 arg1, s32 arg2) {
+void SlgArmsSimpleWindow_SetTargets(SlgArmsSimpleWindow *arg0, SlgUnit **arg1, s32 arg2) {
     arg0->f1A0 = arg1;
     arg0->f1A4 = arg2;
 }
@@ -1096,7 +1096,7 @@ u32 SlgArmsSimpleWindow_CountDefeatable(SlgArmsSimpleWindow *arg0) {
     i = 0;
     count = 0;
     while (i < arg0->f1A4) {
-        if (SlgArmsSimpleWindow_CalcDefeatHits(arg0, ((SlgUnit **)arg0->f1A0)[i]) >= 0) {
+        if (SlgArmsSimpleWindow_CalcDefeatHits(arg0, arg0->f1A0[i]) >= 0) {
             count++;
         }
         i++;

@@ -23,7 +23,6 @@ typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct Obj804053F0_f238 Obj804053F0_f238;
 typedef struct Obj804053F0_f8C_fCDC Obj804053F0_f8C_fCDC;
 typedef struct T_lbl_8044AEE8 T_lbl_8044AEE8;
-typedef struct Obj803FBC00_f398 Obj803FBC00_f398;
 typedef struct T_lbl_8056FFBC_f2FBC T_lbl_8056FFBC_f2FBC;
 typedef struct T_fn_801B7410_item T_fn_801B7410_item;
 typedef struct T_fn_801B7410_lhs T_fn_801B7410_lhs;
@@ -75,9 +74,6 @@ struct Obj804053F0_f8C_fCDC { Obj804053F0_f8C_fCDC_MEMBERS };
     s32 f10; \
     u8 p14[0x4];
 struct T_lbl_8044AEE8 { T_lbl_8044AEE8_MEMBERS };
-#define Obj803FBC00_f398_MEMBERS \
-    s32 f0;
-struct Obj803FBC00_f398 { Obj803FBC00_f398_MEMBERS };
 typedef struct V_fn_801B7C8C_arg0 {
     u8 p0[0x94];
     s32 f94;
@@ -830,7 +826,7 @@ void fn_801B8538(SlgUnitTn2 *arg0) {
 
     T_lbl_8056FFBC *manager;
     S8019F284_rec *other; S8019F284_rec *cur3; S8019F284_rec *cur2; S8019F284_rec *cur;
-     Obj803FBC00_f398 *t398; struct { S8019F284 *p; } t8c, t8d;
+     Obj80406E20_f398 *t398; struct { S8019F284 *p; } t8c, t8d;
     
      T_Stage_801B7410 *stage2; T_lbl_8056FFBC *mgr3;
     void *src;
@@ -911,7 +907,7 @@ blockA:
         }
         cond = (fn_801C113C(self) - 1) == 0;
         if (cond && self->f3B8 == 2) {
-            t398 = ((void *)self->f398);
+            t398 = self->f398_p;
             if ((s32) t398 != 0 && t398->f0 != 0) {
                 if (SlgUnit_GetFieldData(self)->f0 == 1) {
                     src = SlgUnit_GetFieldData(self)->fD0;
@@ -1308,7 +1304,7 @@ extern "C" s32 SlgUnit_Slot70(SlgUnitTn2 *arg0, void *arg1, struct V4 *arg2, f32
     SlgUnit_UpdateTransform(arg1);
     r30 = (S8019F284_part *)&obj1->f278;
     cond = fn_801C113C(arg0) == 1;
-    if (cond && arg0->f3B8 == 2 && (self->f398) && *((s32 *)self->f398) != 0) {
+    if (cond && arg0->f3B8 == 2 && (self->f398) && self->f398_p->f0 != 0) {
         if (SlgUnit_GetFieldData(arg0)->f0 == 1) {
             m = (u8 *)SlgUnit_GetFieldData(arg0)->fD0;
         } else {
@@ -1316,9 +1312,9 @@ extern "C" s32 SlgUnit_Slot70(SlgUnitTn2 *arg0, void *arg1, struct V4 *arg2, f32
         }
         IzMtx_Copy(sp1B8, (s32)m);
         IzMtx_SetTrans((s32)sp1B8, &arg0->f444);
-        if (fn_801B8264(arg1, *((s32 *)self->f398), sp1B8) == 0) goto end; /* goto ladder: a switch compiles to a different compare sequence */
+        if (fn_801B8264(arg1, self->f398_p->f0, sp1B8) == 0) goto end; /* goto ladder: a switch compiles to a different compare sequence */
         goto ok;
-    } else if ((arg0->fA4 & 0x20000000) && !(arg0->f54 & 4) && (self->f398) && *((s32 *)self->f398) != 0) {
+    } else if ((arg0->fA4 & 0x20000000) && !(arg0->f54 & 4) && (self->f398) && self->f398_p->f0 != 0) {
         if (((s32)arg0->f184) != 0 && arg0->f94 != 0x3F5) {
             obj = (arg0->f46C);
             if (obj) {
@@ -1342,7 +1338,7 @@ extern "C" s32 SlgUnit_Slot70(SlgUnitTn2 *arg0, void *arg1, struct V4 *arg2, f32
             }
             IzMtx_Copy(sp188, (s32)m);
         }
-        if (fn_801B8264(arg1, *((s32 *)self->f398), sp188) == 0) goto end; /* goto ladder: a switch compiles to a different compare sequence */
+        if (fn_801B8264(arg1, self->f398_p->f0, sp188) == 0) goto end; /* goto ladder: a switch compiles to a different compare sequence */
         goto ok;
     }
     cond = fn_801C113C(arg0) == 0;

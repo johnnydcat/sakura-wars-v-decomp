@@ -3,63 +3,12 @@
 #include "cls/S802581E4.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_802598CC: first parameter of criProcess8026E334 */
-/* S80259DFC: first parameter of fn_80259DFC */
-#define S80259DFC_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14; \
-    s32 f18; \
-    s32 f1C; \
-    s32 f20; \
-    s32 f24; \
-    s32 f28; \
-    s32 f2C; \
-    s32 f30; \
-    s32 f34; \
-    s32 f38; \
-    s32 f3C; \
-    s32 f40; \
-    s32 f44; \
-    s32 f48; \
-    s32 f4C; \
-    s16 f50; \
-    s16 f52; \
-    s8 f54; \
-    s8 f55; \
-    s8 f56; \
-    s8 f57; \
-    s8 f58; \
-    s8 f59; \
-    s8 f5A; \
-    s8 f5B; \
-    s8 f5C; \
-    u8 f5D; \
-    s8 f5E; \
-    s8 f5F; \
-    s8 f60; \
-    s8 f61; \
-    u8 f62; \
-    u8 f63; \
-    u8 f64; \
-    u8 p65[0x3]; \
-    s32 f68;
-typedef struct S80259DFC { S80259DFC_MEMBERS } S80259DFC;
 /* S8025A174: first parameter of fn_8025A174 */
 #define S8025A174_MEMBERS \
     u8 p0[0xA10]; \
     s32 fA10; \
     s32 fA14;
 typedef struct S8025A174 { S8025A174_MEMBERS } S8025A174;
-/* S8025A380: first parameter of fn_8025A380 */
-#define S8025A380_MEMBERS \
-    u8 p0[0xB50]; \
-    s32 fB50; \
-    s32 fB54; \
-    s32 fB58;
-typedef struct S8025A380 { S8025A380_MEMBERS } S8025A380;
 /* S8025A3F0: first parameter of fn_8025A3F0 */
 #define S8025A3F0_MEMBERS \
     u8 p0[0x18]; \
@@ -86,11 +35,6 @@ typedef struct S8025A8D0 { S8025A8D0_MEMBERS } S8025A8D0;
     u8 *f24;
 typedef struct S8025AD5C { S8025AD5C_MEMBERS } S8025AD5C;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8025A244_dest T_fn_8025A244_dest;
-#define T_fn_8025A244_dest_MEMBERS \
-    u8 p0[0xB10]; \
-    s32 fB10;
-struct T_fn_8025A244_dest { T_fn_8025A244_dest_MEMBERS };
 
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
@@ -370,7 +314,7 @@ void fn_80259EE4(void) {
     CriLCInvalidate(lbl_80471F20[18], (u8 *)lbl_80471F20[20], 0xdf);
 }
 
-s32 fn_80259FBC(u8 *arg0);
+s32 fn_80259FBC(S802581E4 *arg0);
 
 s32 fn_80259F3C(void) {
     u8 *p = (u8 *)inline_80259F3C();
@@ -379,11 +323,10 @@ s32 fn_80259F3C(void) {
         return 0;
     }
     CriLCAlloc(lbl_80471F20[18], p, 0x6e);
-    return fn_80259FBC(p);
+    return fn_80259FBC((S802581E4 *)p);
 }
 
-s32 fn_80259FBC(u8 *arg0) {
-S802581E4 *self = (S802581E4 *)arg0;
+s32 fn_80259FBC(S802581E4 *self) {
 extern s32 lbl_80471F20[];
 #pragma sdata_threshold 0
 extern s32 lbl_80472380;
@@ -398,8 +341,8 @@ void fn_8026B0AC();
 s32 fn_80260984();
 void fn_8026C190(void *,const void *,u32);
 s32 i;
-u8 *p11=arg0+0x380,*p9=arg0+0x100;
-u8 *p8=arg0+0x180,*p7=arg0+0x200,*p6=arg0+0x280;
+u8 *p11=self->f380,*p9=self->f100;
+u8 *p8=self->f180,*p7=self->f200,*p6=self->f280;
 CriWork_802598CC *base=(CriWork_802598CC *)lbl_80471F20[20];
 s32 context;
 self->f990=lbl_804739FC;
@@ -415,23 +358,23 @@ self->f9B0=(s32)base->f1100;
 context=lbl_80472380;
 self->f9C0=context;
 self->fA90=context;
-self->fA94=arg0;
+self->fA94=self->f0;
 self->fA98=p11;
 self->fA9C=self->fA98+0x180;
 self->fD0C=p9;
 self->fD10=p8;
 self->fD14=p7;
 self->fD18=p6;
-self->fD1C=arg0;
-self->fD20=arg0+0x80;
+self->fD1C=self->f0;
+self->fD20=self->f80;
 self->fB0C=0;
-fn_8026C190(arg0+0xB10,lbl_80471F20,64);
+fn_8026C190(self->fB10,lbl_80471F20,64);
 self->fB54=0;
 self->fB58=0;
 self->fB50=0x7FFFFFFF;
-fn_80257B24(arg0+0xBDC);
-fn_80255FE8((s32)arg0);
-fn_80259DFC((S80259DFC *)(arg0+0xB5C));
+fn_80257B24(self->fBDC);
+fn_80255FE8((s32)self);
+fn_80259DFC(&self->fB5C);
 self->fD24=0;
 self->fD28=0;
 self->fCFC=0;
@@ -439,13 +382,13 @@ self->fD00=0;
 self->fD04=0;
 self->fD08=0;
 self->fD38=0;
-for(i=0;i<4;i++) fn_802581CC(arg0,i,0,0,0);
-fn_802581E4(arg0,0,0);
+for(i=0;i<4;i++) fn_802581CC(self,i,0,0,0);
+fn_802581E4(self,0,0);
 self->fDA8=0;
-fn_8026B0AC(arg0);
-self->fD54=fn_80260984(arg0);
+fn_8026B0AC(self);
+self->fD54=fn_80260984(self);
 self->fB08=2;
-return (s32)arg0;
+return (s32)self;
 }
 
 void fn_8025A174(S8025A174 *arg0, s32 *arg1, s32 *arg2) {
@@ -470,11 +413,7 @@ s32 fn_8025A188(S802581E4 *arg0) {
     return 0;
 }
 
-typedef struct T_fn_8025A244_arg0 {
-    u8 p0[0xB10];
-    u8 fB10;
-} T_fn_8025A244_arg0;
-s32 fn_8025A244(T_fn_8025A244_arg0 *arg0,s32 arg1,s32 arg2) {
+s32 fn_8025A244(S802581E4 *arg0,s32 arg1,s32 arg2) {
 s32 fn_80257BE8(void *,s32);
 void fn_80260990();
 extern s32 lbl_80471F20[];
@@ -491,30 +430,22 @@ dest=(u8 *)((s32)dest+(s32)p);
 for(i=0;i<count;i++) {
 {
 S802581E4 *vS802581E4 = (S802581E4 *)p;
-{
-T_fn_8025A244_dest *vT_fn_8025A244_dest = (T_fn_8025A244_dest *)dest;
-if(vS802581E4->fB08==2) vT_fn_8025A244_dest->fB10=arg2;
-}
+if(vS802581E4->fB08==2) ((S802581E4 *)dest)->fB10[0]=arg2; /* dest = p shifted by arg1 words: the slot's fB10[arg1] */
 }
 dest+=0xDC0;
 p+=0xDC0;
 }
 table=lbl_80471F20;
 } else {
-if(inline_8025A390((void *)arg0)!=0) return fn_80257BE8(NULL,0xFF030202);
-table=(s32 *)(&arg0->fB10);
+if(inline_8025A390(arg0)!=0) return fn_80257BE8(NULL,0xFF030202);
+table=arg0->fB10;
 }
 table[arg1]=arg2;
 fn_80260990(arg0);
 return 0;
 }
 
-typedef struct T_fn_8025A310_arg0 {
-    u8 p0[0xB10];
-    u8 fB10;
-} T_fn_8025A310_arg0;
-s32 fn_8025A310(void *arg0, s32 arg1, s32 *arg2) {
-    T_fn_8025A310_arg0 *self = (T_fn_8025A310_arg0 *)arg0;
+s32 fn_8025A310(S802581E4 *arg0, s32 arg1, s32 *arg2) {
     M2C_UNK fn_80257BE8();
     extern s32 lbl_80471F20[];
     s32 *table;
@@ -525,13 +456,13 @@ s32 fn_8025A310(void *arg0, s32 arg1, s32 *arg2) {
         if (inline_8025A390(arg0) != 0) {
             return fn_80257BE8(0, 0xFF030210);
         }
-        table = (s32 *)(&self->fB10);
+        table = arg0->fB10;
     }
     *arg2 = table[arg1];
     return 0;
 }
 
-void fn_8025A380(S8025A380 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fn_8025A380(S802581E4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_80260994();
 
     arg0->fB50 = arg1;

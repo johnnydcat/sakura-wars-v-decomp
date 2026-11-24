@@ -1,6 +1,8 @@
 /* Functions from 0x8009D888 to 0x800A2FC0, a part of text_8009D0A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/ScrCoreInst.h"
+#include "cls/ScrHandle.h"
+#include "cls/ScrProcess.h"
 /* structs of this unit (struct conversion, hgen) */
 #include "cls/Variant.h"
 #include "cls/ScrFlag.h"
@@ -43,30 +45,6 @@ typedef struct T_ScrCoreCmd_Add_arg0 {
     u8 p0[0x8]; \
     s32 f8;
 typedef struct T_ScrCoreInst_LogCall_obj { T_ScrCoreInst_LogCall_obj_MEMBERS } T_ScrCoreInst_LogCall_obj;
-/* ScrCoreInst_f294: pointer type inferred from use (tinf): ScrCoreCmd_Call:ctx, ScrCoreCmd_Thread:p */
-#define ScrCoreInst_f294_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    u8 p18[0x50C]; \
-    s32 f524; \
-    u8 p528[0x100]; \
-    s32 f628; \
-    u8 p62C[0x4]; \
-    u8 f630[0x20]; /* embedded object (ScrFuncRef_GetLabel) */ \
-    struct T_ScrCoreCmd_Thread_q *f650; \
-    u8 p654[0xC]; \
-    s32 f660;
-typedef struct ScrCoreInst_f294 { ScrCoreInst_f294_MEMBERS } ScrCoreInst_f294;
-/* T_ScrCoreCmd_Thread_q: pointer type inferred from use (tinf): ScrCoreCmd_Thread:q, ScrCoreCmd_0081:owner, ScrCoreCmd_0080:owner */
-#define T_ScrCoreCmd_Thread_q_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4; \
-    u8 p8[0xC]; \
-    s32 f14; \
-    u8 p18[0x1C]; \
-    s32 f34; \
-    s32 f38;
-typedef struct T_ScrCoreCmd_Thread_q { T_ScrCoreCmd_Thread_q_MEMBERS } T_ScrCoreCmd_Thread_q;
 /* T_ScrCoreCmd_DeleteThread_p: pointer type inferred from use (tinf): ScrCoreCmd_DeleteThread:p */
 #define T_ScrCoreCmd_DeleteThread_p_MEMBERS \
     u8 p0[0x4]; \
@@ -1805,7 +1783,7 @@ void ScrCoreCmd_Call(ScrCoreInst *arg0) {
     s32 value;
     s32 result;
     s32 *hist;
-    ScrCoreInst_f294 *ctx;
+    ScrHandle *ctx;
 
     V_fn_800A09F0_arg0 *arg0_s = (V_fn_800A09F0_arg0 *)arg0;
     if (arg0->f24 == 0) {
@@ -1882,7 +1860,7 @@ void ScrCoreCmd_Return(ScrCoreInst *arg0) {
 }
 
 void ScrCoreCmd_Module(ScrCoreInst *arg0) {
-void *ScrHandle_CreateChild(s32,s32);
+void *ScrHandle_CreateChild(ScrHandle *,s32);
 M2C_UNK ScrHandle_WriteFlag();
 Variant v,v2;
 s32 name;
@@ -1894,7 +1872,7 @@ T_ScrCoreInst_LogCall_obj *obj;
 s32 count;
 if(arg0->f24!=2) name=(s32)lbl_8056ED60;
 else { str=arg0->f14_v.obj_r; if(str!=NULL)name=(s32)str->fC;else name=gIzEmptyString; }
-p=ScrHandle_CreateChild((s32)arg0->f294,name);
+p=ScrHandle_CreateChild(arg0->f294,name);
 if(p==NULL){
 v.obj=NULL;v.value.i=-1;v.type=0;
 arg0->f2BC|=0x80;
@@ -1921,8 +1899,8 @@ void ScrCoreCmd_Thread(ScrCoreInst *arg0) {
     M2C_UNK ScrHandle_WriteFlag(s32, s32, s32, void *);
     s32 name;
     VariantObj *str;
-    T_ScrCoreCmd_Thread_q *q;
-    ScrCoreInst_f294 *p;
+    ScrProcess *q;
+    ScrHandle *p;
     s32 b;
     s32 a;
     T_ScrCoreInst_LogCall_obj *obj;
@@ -2195,7 +2173,7 @@ void ScrCoreCmd_0081(ScrCoreInst *arg0) {
     Variant v;
     T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
-    T_ScrCoreCmd_Thread_q *owner;
+    ScrProcess *owner;
 
     owner = arg0->f294->f650;
     if (owner != NULL) {
@@ -2223,7 +2201,7 @@ void ScrCoreCmd_0080(ScrCoreInst *arg0) {
     Variant v;
     T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
-    T_ScrCoreCmd_Thread_q *owner;
+    ScrProcess *owner;
 
     owner = arg0->f294->f650;
     if (owner != NULL) {

@@ -1,8 +1,59 @@
 #ifndef CLS_S802581E4_H
 #define CLS_S802581E4_H
-/* S802581E4: first parameter of fn_802581E4, fn_80259FBC */
+/* S80259DFC: an embedded block of the decoder object (fn_80259DFC sets its defaults) */
+#define S80259DFC_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC; \
+    s32 f10; \
+    s32 f14; \
+    s32 f18; \
+    s32 f1C; \
+    s32 f20; \
+    s32 f24; \
+    s32 f28; \
+    s32 f2C; \
+    s32 f30; \
+    s32 f34; \
+    s32 f38; \
+    s32 f3C; \
+    s32 f40; \
+    s32 f44; \
+    s32 f48; \
+    s32 f4C; \
+    s16 f50; \
+    s16 f52; \
+    s8 f54; \
+    s8 f55; \
+    s8 f56; \
+    s8 f57; \
+    s8 f58; \
+    s8 f59; \
+    s8 f5A; \
+    s8 f5B; \
+    s8 f5C; \
+    u8 f5D; \
+    s8 f5E; \
+    s8 f5F; \
+    s8 f60; \
+    s8 f61; \
+    u8 f62; \
+    u8 f63; \
+    u8 f64; \
+    u8 p65[0x3]; \
+    s32 f68;
+typedef struct S80259DFC { S80259DFC_MEMBERS } S80259DFC;
+/* S802581E4: the CRI MPV decoder object (0xDAC bytes; pooled in 0xDC0-byte slots); first parameter of fn_802581E4, fn_80259FBC */
 #define S802581E4_MEMBERS \
-    u8 p0[0x990]; \
+    u8 f0[0x80]; /* the work planes fn_80259FBC points fD1C, fD20, fD0C..fD18 and fA98 / fA9C at */ \
+    u8 f80[0x80]; \
+    u8 f100[0x80]; \
+    u8 f180[0x80]; \
+    u8 f200[0x80]; \
+    u8 f280[0x100]; \
+    u8 f380[0x180]; \
+    u8 f500[0x490]; \
     s32 f990; \
     s32 f994; \
     s32 f998; \
@@ -24,11 +75,14 @@
     u8 pAA0[0x68]; \
     s32 fB08; \
     s32 fB0C; \
-    u8 pB10[0x40]; \
+    s32 fB10[16]; /* the decoder's parameter table (copied from lbl_80471F20; fn_8025A244 / fn_8025A310 set / get one) */ \
     s32 fB50; \
     s32 fB54; \
     s32 fB58; \
-    u8 pB5C[0x1A0]; \
+    struct S80259DFC fB5C; \
+    u8 pBC8[0x14]; \
+    s32 fBDC[5]; /* fn_80257B24 clears it, fn_80257B40 stores its first two words */ \
+    u8 pBF0[0x10C]; \
     s32 fCFC; \
     s32 fD00; \
     s32 fD04; \

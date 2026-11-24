@@ -1059,15 +1059,13 @@ void fn_800D35D8(Obj803ED060 *arg0) {
     f32 matrix[12];
     Vec4B111C position;
     f32 x=0.0f, y=x;
-    Obj803ED060 *p;
     s32 i;
     ((M2C_UNK (*)(void*))IzMtx_Identity)(matrix);
-    p=arg0;
-    for(i=0;i<8;i++,p = (Obj803ED060 *)&p->f4) {
+    for(i=0;i<8;i++) {
         s32 child=(s32)SysDiamantePlayer_NewPlayer(arg0->f64,2);
-        p->f70=child;
+        arg0->f70_a[i]=child;
         AbkPlayer_SetCurrentMomlistId(child,12,1,6);
-        ((M2C_UNK (*)(s32,s32))IzMtx_Copy)(p->f70+0x10,(s32)matrix);
+        IzMtx_Copy((unsigned long)arg0->f70_m[i]->f10,(unsigned long)matrix);
         x-=2.0f;
         y-=11.0f;
         ((M2C_UNK (*)(void*))IzMtx_Identity)(matrix);
@@ -1097,32 +1095,21 @@ void fn_800D3784(Obj803ED060 *arg0) {
     fn_800D3114(arg0, arg0->f5C, arg0->f58, arg0->f54);
 }
 
-typedef struct T800D35D8_a_3 {
-    u8 p0[0x70];
-    void* f70[1];
-    u8 p74[0x3DC];
-    s32 f450[1];
-} T800D35D8_a_3;
 M2C_UNK fn_800D3830(Obj803ED060 *arg0) {
 M2C_UNK AbkPlayer_SetCurrentMomlistId(s32,s32,s32,s32);
 
-VMotion *p; Obj803ED0F0 *obj = (Obj803ED0F0 *)arg0; T800D35D8_a_3 *self = (T800D35D8_a_3 *)arg0; void *(*table)[8];
+VMotion *p;
 AbkPlayer_SetCurrentMomlistId(arg0->f70_a[arg0->f54],12,1,1);
-table=(void *(*)[8])arg0->f90_a;
-fn_800D8C1C(table[arg0->f58][arg0->f54],lbl_803B9FB0,1,-1,12);
-p=(VMotion *)(self->f70[arg0->f54]);
+fn_800D8C1C(arg0->f90_m[arg0->f58][arg0->f54],lbl_803B9FB0,1,-1,12);
+p=arg0->f70_m[arg0->f54];
 p->v03(13,1);
 AbkPlayer_SetCurrentMomlistId(arg0->f70_a[arg0->f54],13,1,21);
 AbkPlayer_SetCurrentMomlistId(arg0->f6C,14,1,arg0->f54+23);
 p=arg0->f450_m[arg0->f5C];
 p->v03(-1,1);
-AbkPlayer_SetCurrentMomlistId(self->f450[arg0->f5C],-1,1,7);
+AbkPlayer_SetCurrentMomlistId(arg0->f450_a[arg0->f5C],-1,1,7);
 fn_800D3114(arg0,arg0->f5C,arg0->f58,arg0->f54);
 }
-typedef struct T800D3968_entry {
-    u8 p0[0x70];
-    VMotion *f70;
-} T800D3968_entry;
 void fn_800D3968(Obj803ED060 *arg0) {
 
     s32 i;

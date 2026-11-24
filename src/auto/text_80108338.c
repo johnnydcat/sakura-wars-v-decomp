@@ -210,9 +210,9 @@ void SlgUnitKusakageScaleStateDestroy_Phase2Pre(SlgUnitKusakageScaleStateDestroy
             fn_801B2D98((s32)t, 0x4D, 0);
             break;
         }
-        p = (void *)obj->f398;
+        p = obj->f398_p;
         if (p != NULL) {
-            q = (HyObject *)p->f0;
+            q = p->f0_obj;
             if (q != NULL) {
                 switch (arg0->f4C->f94) {
                 case 0x7D5:

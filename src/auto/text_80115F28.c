@@ -270,7 +270,7 @@ void SlgUnitUkikumo4017_OnMessage(SlgUnitUkikumo4017 *arg0, s32 arg1) {
     SlgUnit_OnMessage();
     if (arg1 == 8 && gSlgWork->f68 == arg0) {
         arg0->f84 = 0x18;
-        if (*((s32 *)arg0->f398) != 0) {
+        if (arg0->f398_p->f0 != 0) {
             fn_801C6614(arg0);
         }
     }

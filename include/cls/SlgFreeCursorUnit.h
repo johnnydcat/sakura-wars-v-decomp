@@ -231,6 +231,6 @@
     union { s32 f4E0; f32 f4E0_1; }; \
     f32 f4E4; \
     f32 f4E8; \
-    s32 f4EC;
+    struct SlgFreeCursorUnit *f4EC; /* a unit; fn_80136CB0 turns the generated unit towards its fBC position */
 typedef struct SlgFreeCursorUnit { Obj80406808_MEMBERS } SlgFreeCursorUnit;
 #endif

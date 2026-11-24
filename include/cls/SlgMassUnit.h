@@ -98,7 +98,7 @@
     s32 f4A4; \
     s32 f4A8; \
     u8 p4AC[0x20]; \
-    void * *f4CC; \
+    struct S801A33A8 **f4CC; /* the members (SlgMassUnitMember, 0x10C bytes each; struct of auto/text_801A31F0.cpp), f4D0 of them */ \
     u32 f4D0;
 typedef struct SlgMassUnit { Obj804063A8_MEMBERS } SlgMassUnit;
 #endif

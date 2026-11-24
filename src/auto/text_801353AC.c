@@ -495,7 +495,7 @@ f32 dx,dz;
     temp_r3->fB0 = (s32) ((s32)temp_r3->fB0 | 0x40);
     fn_801CAC58(temp_r3);
     if ((flag = SelectionStateIs(temp_r3,0))) {
-        temp_r4 = (SlgFreeCursorUnit *)temp_r29->f4EC;
+        temp_r4 = temp_r29->f4EC;
         if (temp_r4 != 0) {
             IzVec_Sub(&t.v[0], &temp_r4->fBC, (u8*)&temp_r3->fBC);
             v=t;

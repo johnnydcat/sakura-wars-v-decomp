@@ -171,7 +171,7 @@ typedef struct ScriptCmd8009C45C {
     volatile s32 fC;
     s32 f10;
     Variant f14[0x20];
-    s32 f294;
+    ScrHandle *f294;
     s32 f298;
     s32 f29C;
     s32 f2A0;
@@ -233,7 +233,7 @@ void ScrInst_Init(ScriptDispatch *arg0, T_ScrInst_Init_arg1 *arg1, ScrHandle *ar
         if (count == 0) IzFree(obj, 0);
     }
     self->f2A0 = 0;
-    self->f294 = (s32)arg2;
+    self->f294 = arg2;
     self->f298 = 0;
     self->f2B8 = -1;
     if (arg3 != 0) {
@@ -308,7 +308,7 @@ p=(ScrCoreInst_f2B0 *)arg0->f2B0;
 len=p?p->f4:0;
 if(len>0) {
 msg=0;
-IzString_Format(&msg,lbl_803B8AD8.s0,((ScrHandle *)arg0->f294)->f650->f34);
+IzString_Format(&msg,lbl_803B8AD8.s0,arg0->f294->f650->f34);
 IzString_AppendChars(&msg,arg1,0x23);
 p0=(ScrCoreInst_f2B0 *)msg;
 if(p0 && p0->f4>0) {

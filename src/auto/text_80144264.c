@@ -405,7 +405,7 @@ cell.ptr->f4|=0x0C000000;
 p=((Obj80406E20V*)arg0->f38);
 ctl.v=((TileActor*)p->f468);
 if(p->f94==0x74&&(tflags&0x10)&&!p->m800F02EC(0,0)){
-for(n1=*(void***)cell.ptr;n1;n1=(void**)n1[1]){
+for(n1=cell.ptr->f0;n1;n1=(void**)n1[1]){
 ob1=(T_fn_80144624_n1 *)n1[0];
 if(!ob1->f84&&ob1->f82>=0){
 r=(T_fn_80144624_r *)SlgUnits_FindById(&gSlgWork->f64_s,ob1->f82);
@@ -415,7 +415,7 @@ if(r&&r->f94==0x4E23){fn_801C7A68(ctl.v,r,1,5000-depth);break;}
 }
 if((arg0->f50->f0>0||((arg0->f38)->f94==0x74&&((Obj80406E20V*)arg0->f38)->m800F02EC(0,0)==1))&&(tflags&0x80)&&arg0->f50->f4>0){
 mask=1<<(arg0->f50->f4-1);
-for(n2=*(void***)cell.ptr;n2;n2=(void**)n2[1]){
+for(n2=cell.ptr->f0;n2;n2=(void**)n2[1]){
 ob2=(T_fn_80144624_n2 *)n2[0];
 if(ob2->f84==2&&(ob2->f78>>24)==mask){
 cam2=(TileCapsule*)&arg0->f38->f238_p->f294;
@@ -434,7 +434,7 @@ saved.v=p->f3B4;
 linkedFlags.value=p->m801A7B10(0,0);
 vc=((Obj80406E20V*)arg0->f38)->m801A8000(0,0);
 vb=0;if(One80144624().v)vb=((Obj80406E20V*)arg0->f38)->m801A80F4(0,0,1); /* hack: opaque constant keeps the frontend from folding this; no natural form found */
-for(n3=*(void***)cell.ptr;n3;n3=(void**)n3[1]){
+for(n3=cell.ptr->f0;n3;n3=(void**)n3[1]){
 ob3=(T_fn_80144624_n1 *)n3[0];
 if(ob3->f84)continue;
 if(ob3->f82<0)continue;

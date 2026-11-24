@@ -2,17 +2,13 @@
 #include "common.h"
 #include "cls/S80145648.h"
 #include "cls/GameGlobals.h"
+#include "cls/SlgWorkRef.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S80145660: first parameter of SlgGridCell_AddCollision */
 #define S80145660_MEMBERS \
     struct T_fn_80145660_obj *f0; \
     s32 f4;
 typedef struct S80145660 { S80145660_MEMBERS } S80145660;
-/* S80145804: first parameter of SlgGridCell_RemoveCollision */
-#define S80145804_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-typedef struct S80145804 { S80145804_MEMBERS } S80145804;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_801455D0_e T_fn_801455D0_e;
 typedef struct T_fn_80145660_found T_fn_80145660_found;
@@ -209,7 +205,7 @@ typedef struct T80145804_e {
     u8 p0[0x84];
     s8 f84;
 } T80145804_e;
-void SlgGridCell_RemoveCollision(S80145804 *arg0, T_fn_80145804_arg1 *arg1) {
+void SlgGridCell_RemoveCollision(Obj80401200_cell *arg0, T_fn_80145804_arg1 *arg1) {
  s32 SlgGridCell_HasUnit(void *const *,T_fn_80145A5C_arg1 *); s32 SlgGridCell_HasAttr(void *const *,s32); s32 SlgGridCell_HasUnitOfKind(void *const *,s32);
  void *SlgUnits_FindEntryById(S8019F284 *,s32); M2C_UNK IzHeap_Free(s32,s32,M2C_UNK);
  extern s32 gSlgMapHeap;
