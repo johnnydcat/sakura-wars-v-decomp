@@ -1,5 +1,7 @@
 /* Functions from 0x801836EC to 0x8018507C, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/ScrProcess.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/SlgEvent.h"
@@ -32,12 +34,9 @@ typedef struct SlgEvtHeapConfig { SlgEvtHeapSpec heap[5]; } SlgEvtHeapConfig;
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct S801849A0_f58 S801849A0_f58;
 typedef struct T_lbl_8056FF94 T_lbl_8056FF94;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_fn_801836EC_p T_fn_801836EC_p;
-typedef struct T_fn_8018401C_entry T_fn_8018401C_entry;
-typedef struct T_fn_8018401C_obj T_fn_8018401C_obj;
 typedef struct T_fn_80184E94_arg1 T_fn_80184E94_arg1;
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x64]; \
@@ -45,10 +44,6 @@ typedef struct T_fn_80184E94_arg1 T_fn_80184E94_arg1;
     u8 p68[0x4]; \
     void *f6C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define S801849A0_f58_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct S801849A0_f58 { S801849A0_f58_MEMBERS };
 #define T_lbl_8056FF94_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C;
@@ -61,16 +56,6 @@ struct T_lbl_8056FFBC_f68 { T_lbl_8056FFBC_f68_MEMBERS };
     void *f0; \
     void *f4;
 struct T_fn_801836EC_p { T_fn_801836EC_p_MEMBERS };
-#define T_fn_8018401C_entry_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4; \
-    u8 p8[0x30]; \
-    s32 f38;
-struct T_fn_8018401C_entry { T_fn_8018401C_entry_MEMBERS };
-#define T_fn_8018401C_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8018401C_obj { T_fn_8018401C_obj_MEMBERS };
 #define T_fn_80184E94_arg1_MEMBERS \
     u8 p0[0x8]; \
     u32 f8;
@@ -356,13 +341,13 @@ AbsPhase1Pre(arg0->f58,lbl_805732F0);
 }
 handle=arg0->f98;
 if(handle) {
-p=(SlgFile *)ScrSystem_FindProcess(ScrSystem_Get(),handle);
-if(p && ((s32)p->f38_s)<=0) (p)->f38_s++;
+ScrProcess *proc=(ScrProcess *)ScrSystem_FindProcess(ScrSystem_Get(),handle);
+if(proc && proc->f38<=0) proc->f38++;
 }
 handle=arg0->fA0;
 if(handle) {
-p=(SlgFile *)ScrSystem_FindProcess(ScrSystem_Get(),handle);
-if(p && ((s32)p->f38_s)<=0) (p)->f38_s++;
+ScrProcess *proc=(ScrProcess *)ScrSystem_FindProcess(ScrSystem_Get(),handle);
+if(proc && proc->f38<=0) proc->f38++;
 }
 return;
 fail:
@@ -418,7 +403,7 @@ s32 SlgEvent_LoadScript(SlgEvent *arg0,s32 arg1) {
  M2C_UNK ScrReadFlag(void *,s32,s32);
  M2C_UNK IzFree(void *,M2C_UNK);
  Variant v;
- s32 result; void *manager; s32 temp; T_fn_8018401C_entry *entry; T_fn_8018401C_obj *obj; s32 count;
+ s32 result; void *manager; s32 temp; ScrProcess *entry; VariantObj *obj; s32 count;
  manager=ScrSystem_Get();
  if(manager) {
  arg0->f94=0;
@@ -426,14 +411,14 @@ s32 SlgEvent_LoadScript(SlgEvent *arg0,s32 arg1) {
  if(temp) {
  temp=ScrSystem_CreateProcess(manager,temp,SlgEventStrings.s5C,1,0);arg0->f98=temp;
  if(temp) {
- entry=(T_fn_8018401C_entry *)ScrSystem_FindProcess(manager,temp);
+ entry=(ScrProcess *)ScrSystem_FindProcess(manager,temp);
  if(entry) {
  if(entry->f38<=0) (entry)->f38+=1;
  ScrReadFlag(&v,1,5);
  if(v.type==0) result=v.value.i;
  else if(v.type==1) result=(s32)v.value.f;
  else result=0;
- if(&v.obj!=NULL) {obj=(T_fn_8018401C_obj *)v.obj; if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
+ if(&v.obj!=NULL) {obj=v.obj_r; if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
  if(result==0) {entry->f4|=0x1000;gSlgWork->f18|=1;}
  else entry->f4&=~0x1000;
  return 1;
@@ -468,11 +453,11 @@ void SlgEvent_SuspendScript(SlgEvent *arg0) {
     void *ScrSystem_FindProcess(void *, s32);
     void *ScrSystem_Get(void);
     void *obj;
-    S801849A0_f58 *temp_r3;
+    ScrProcess *temp_r3;
 
     obj = ScrSystem_Get();
     if (obj != NULL && arg0->f94 != 0) {
-        temp_r3 = (S801849A0_f58 *)ScrSystem_FindProcess(obj, arg0->f98);
+        temp_r3 = (ScrProcess *)ScrSystem_FindProcess(obj, arg0->f98);
         if (temp_r3 != NULL) {
             temp_r3->f4 |= 0x1000;
         }
@@ -487,7 +472,7 @@ s32 SlgEvent_LoadEventScript(SlgEvent *arg0, s32 arg1, s32 arg2) {
     s32 ScrSystem_CreateProcess(void *, s32, const char *, s32, s32);
     void *obj;
     s32 temp;
-    T_fn_8018401C_entry *entry;
+    ScrProcess *entry;
 
     obj = ScrSystem_Get();
     if (obj != NULL) {
@@ -498,7 +483,7 @@ s32 SlgEvent_LoadEventScript(SlgEvent *arg0, s32 arg1, s32 arg2) {
             temp = ScrSystem_CreateProcess(obj, temp, SlgEventStrings.s5C, 1, 0);
             arg0->fA0 = temp;
             if (temp != 0) {
-                entry = (T_fn_8018401C_entry *)ScrSystem_FindProcess(obj, temp);
+                entry = (ScrProcess *)ScrSystem_FindProcess(obj, temp);
                 if (entry != NULL) {
                     if (entry->f38 <= 0) {
                         entry->f38 += 1;
@@ -929,12 +914,12 @@ M2C_UNK SlgEvent_dtor(SlgUnitStateBase *arg0, s32 arg1) {
 
 void SlgEvent_dtor_thunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgEvent_dtor(SlgUnitStateBase *, s32);
-    SlgEvent_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
+    SlgEvent_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgEvent_Procedure_thunk(s32 arg0, u32 arg1) {
     void SlgEvent_Procedure(SlgEvent *, u32);
-    SlgEvent_Procedure((SlgEvent *)(arg0 - 0x34), arg1);
+    SlgEvent_Procedure((SlgEvent *)(arg0 - offsetof(SlgEvent, f34)), arg1);
 }
 
 M2C_UNK IzFree(void *, M2C_UNK);

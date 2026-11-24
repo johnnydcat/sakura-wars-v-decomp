@@ -1,5 +1,7 @@
 /* Functions from 0x801B9E38 to 0x801BAF78, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/SlgUnitSys.h"
+#include "cls/SlgMain.h"
 #include "local/offsetof.h"
 #include "cls/SlgUnit.h"
 #include "cls/GnuMdlInfo.h"
@@ -57,17 +59,11 @@ typedef struct S_Actor_SetPosFrom_801B9E38 { S_Actor_SetPosFrom_801B9E38_MEMBERS
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_801B9E38 { S_fn_80197728_801B9E38_MEMBERS } S_fn_80197728_801B9E38;
-/* T_S801BA994_48: what S801BA994.f48 points to (struct conversion, step 5) */
-#define T_S801BA994_48_MEMBERS \
-    u8 p0[0x228]; \
-    s32 f228; \
-    u8 p22C[0x8]; \
-    s32 f234;
-typedef struct T_S801BA994_48 { T_S801BA994_48_MEMBERS } T_S801BA994_48;
+/* SlgUnit: what S801BA994.f48 points to (struct conversion, step 5) */
 /* S801BA994: first parameter of fn_801BA994 */
 #define S801BA994_MEMBERS \
     u8 p0[0x48]; \
-    T_S801BA994_48 *f48;
+    SlgUnit *f48;
 typedef struct S801BA994 { S801BA994_MEMBERS } S801BA994;
 /* SlgMyTurnNc: vtable SlgMyTurnNc_vtbl (auto/text_801B9E38.c); ctor/dtor SlgMyTurnNc_ctor; base GnkTask */
 #define Obj80406BD0_MEMBERS \
@@ -82,17 +78,11 @@ typedef struct S801BA994 { S801BA994_MEMBERS } S801BA994;
     Obj803EC830 *f5C;
 typedef struct SlgMyTurnNc { Obj80406BD0_MEMBERS } SlgMyTurnNc;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_80570010 T_lbl_80570010;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_801BA068_obj T_fn_801BA068_obj;
-#define T_lbl_8056FF88_MEMBERS \
-    u8 p0[0xA8]; \
-    void *fA8;
-struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -105,10 +95,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p6C[0x18]; \
     s32 f84;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define T_lbl_80570010_MEMBERS \
-    u8 p0[0x58]; \
-    u32 f58;
-struct T_lbl_80570010 { T_lbl_80570010_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -154,7 +140,7 @@ extern T_lbl_8056FFBC *gSlgWork;
 
 M2C_UNK IzTask_Phase2Pre();
 
-extern T_lbl_8056FF88 *gSlgMain;
+extern SlgMain *gSlgMain;
 
 s32 AbkData_IsResourceReady(s32,s32,s32);
 s32 GnuGro3_IsReady(s32);
@@ -303,7 +289,7 @@ typedef struct T801BA068_p {
 void SlgMyTurnNc_Phase1Pre(SlgMyTurnNc *arg0) {
 
     extern const StrPool_803C3550 SlgMyTurnNcStrings;
-    extern T_lbl_8056FF88 *gSlgMain;
+    extern SlgMain *gSlgMain;
     struct Sub14Vt { u8 pad[4]; virtual void v00()=0; virtual void v01()=0; virtual void v02()=0; virtual void v03(s32,s32)=0; };
     void *actor;
     void *cfg;
@@ -447,7 +433,7 @@ void SlgMyTurnNc_Phase3Pre(void) {
 
 void SlgMyTurnNc_Phase4Pre(SlgMyTurnNc *arg0) {
  void fn_801BACF8(SlgMyTurnNc *);
- extern T_lbl_80570010 *gSlgUnitSys;
+ extern SlgUnitSys *gSlgUnitSys;
  extern T_lbl_8056FFBC *gSlgWork;
 extern T_lbl_8056FFC8 *gSlgRoot;
  
@@ -532,7 +518,7 @@ s32 SlgMyTurnNc_SetResource(SlgMyTurnNc *arg0, void *arg1) {
 s32 fn_801BA994(S801BA994 *arg0, s32 arg1) {
     s32 AbkData_IsResourceReady(s32, s32, s32);
     s32 GnuGro3_IsReady(s32);
-    T_S801BA994_48 *temp_r5;
+    SlgUnit *temp_r5;
 
     temp_r5 = arg0->f48;
     if (temp_r5 == NULL) {
@@ -709,6 +695,6 @@ void *SlgMyTurnNc_vtbl[20] = {
 
 extern const StrPool_803C3550 SlgMyTurnNcStrings = { "def+SLG/UNIT", "[SLG][MyTurnNc] Set resource.", "[Error][SLG][MyTurnNc] Cannot allocate resident resource memory.", "[SLG][MyTurnNc] Release resource.\000\000" };
 
-T_lbl_80570010 *gSlgUnitSys = 0;
+SlgUnitSys *gSlgUnitSys = 0;
 
 } /* extern "C" */

@@ -1,5 +1,6 @@
 /* Functions from 0x80163DF0 to 0x801645E4, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 typedef struct S_fn_80163FB0_arg0 {
     u8 p0[0x34];
@@ -326,12 +327,12 @@ void SlgArmsSmallNC_Procedure(SlgArmsSmallNC *arg0, s32 arg1) {
 
 void SlgArmsSmallNC_dtor_thunk(s32 arg0, s32 arg1) {
     void *SlgArmsSmallNC_dtor(void *, s32);
-    SlgArmsSmallNC_dtor((void *) (arg0 - 0x34), arg1);
+    SlgArmsSmallNC_dtor((void *) (arg0 - offsetof(SlgArmsSmallNC, f34)), arg1);
 }
 
 void SlgArmsSmallNC_Procedure_thunk(s32 arg0, s32 arg1) {
     void SlgArmsSmallNC_Procedure(SlgArmsSmallNC *, s32);
-    SlgArmsSmallNC_Procedure((SlgArmsSmallNC *)((void *) (arg0 - 0x34)), arg1);
+    SlgArmsSmallNC_Procedure((SlgArmsSmallNC *)((void *) (arg0 - offsetof(SlgArmsSmallNC, f34))), arg1);
 }
 
 void * SlgArmsSprite_ctor(void *arg0, s32 arg1, s32 arg2);

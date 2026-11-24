@@ -1,5 +1,6 @@
 /* Functions from 0x8019B438 to 0x8019D048, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 #include "cls/SlgUnit.h"
 #include "cls/S8019C7D0.h"
@@ -19,7 +20,6 @@ typedef struct T_lbl_8056FF94 T_lbl_8056FF94;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_8019B858_obj T_fn_8019B858_obj;
-typedef struct T_fn_8019CB10_obj T_fn_8019CB10_obj;
 #define T_lbl_8056FF94_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -43,10 +43,6 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
     u8 pC[0x6C]; \
     s32 f78;
 struct T_fn_8019B858_obj { T_fn_8019B858_obj_MEMBERS };
-#define T_fn_8019CB10_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8019CB10_obj { T_fn_8019CB10_obj_MEMBERS };
 
 void fn_801C319C(void *);
 void fn_801C4808(void *);
@@ -325,7 +321,7 @@ void SlgMain_Phase2Pre(SlgMain *arg0) {
     extern T_lbl_8056FF68 *gSlgFlag;
     extern Obj80405F50_f48 *gSlgWork;
     Variant a, b, c, d;
-    T_fn_8019B858_obj *obj;
+    VariantObj *obj;
     s32 g;
     SlgFile *p;
     s32 value;
@@ -342,7 +338,7 @@ void SlgMain_Phase2Pre(SlgMain *arg0) {
         SysNowLoading_Start();
         ScrReadFlag(&a, 1, 5);
         value = VariantToInt801A(&a);
-        if (&a.obj != NULL) { obj = (T_fn_8019B858_obj *)a.obj; if (obj && --obj->f8 == 0) IzFree(obj, 0); }
+        if (&a.obj != NULL) { obj = a.obj_r; if (obj && --obj->f8 == 0) IzFree(obj, 0); }
         if (value == 0) {
             n = GnkGetSequenceId() - 0x7D1;
             if (lbl_8056FF6C == 0) gSlgFlag->f0 = n;
@@ -472,8 +468,10 @@ void SlgMain_Phase2Pre(SlgMain *arg0) {
             }
             if (!fn_801C55D4(arg0->f88)) break;
             arg0->fB8 = 0;
-            obj = (T_fn_8019B858_obj *)(*((void **)arg0->f88->f48));
-            SlgArmsSystem_CreateResourceInGarden(arg0->f90, obj ? obj->f78 : 0);
+            {
+            T_fn_8019B858_obj *res = (T_fn_8019B858_obj *)(*((void **)arg0->f88->f48));
+            SlgArmsSystem_CreateResourceInGarden(arg0->f90, res ? res->f78 : 0);
+            }
             arg0->f4C++;
             break;
     case 14:
@@ -526,11 +524,11 @@ void SlgMain_Phase2Pre(SlgMain *arg0) {
             arg0->f4 |= 0x20000000;
             ScrReadFlag(&b, 1, 5);
             value = VariantToInt801A(&b);
-            if (&b.obj != NULL) { obj = (T_fn_8019B858_obj *)b.obj; if (obj && --obj->f8 == 0) IzFree(obj, 0); }
+            if (&b.obj != NULL) { obj = b.obj_r; if (obj && --obj->f8 == 0) IzFree(obj, 0); }
             if (value == 1) { arg0->f4C = 0x15; break; }
             ScrReadFlag(&c, 1, 5);
             value = VariantToInt801A(&c);
-            if (&c.obj != NULL) { obj = (T_fn_8019B858_obj *)c.obj; if (obj && --obj->f8 == 0) IzFree(obj, 0); }
+            if (&c.obj != NULL) { obj = c.obj_r; if (obj && --obj->f8 == 0) IzFree(obj, 0); }
             if (value == 2) { arg0->f4C = 0x18; break; }
             arg0->f4C++;
     case 19:
@@ -559,7 +557,7 @@ void SlgMain_Phase2Pre(SlgMain *arg0) {
     case 22:
             ScrReadFlag(&d, 1, 5);
             value = VariantToInt801A(&d);
-            if (&d.obj != NULL) { obj = (T_fn_8019B858_obj *)d.obj; if (obj && --obj->f8 == 0) IzFree(obj, 0); }
+            if (&d.obj != NULL) { obj = d.obj_r; if (obj && --obj->f8 == 0) IzFree(obj, 0); }
             if (value != 0) break;
             SlgEvent_SuspendScript((void *)((s32)arg0->f98));
             lbl_8056FF6C = 0;
@@ -733,14 +731,14 @@ void SlgMain_OnMsg16(void); void SlgMain_OnMsg17(void);
 void SlgMain_SaveScrFlags(void *); void SlgMain_RestoreScrFlags(void *);
 extern T_lbl_8056FF68 *gSlgFlag;
 extern s32 lbl_8056FF6C;
-Variant a,b; s32 value; T_fn_8019CB10_obj *obj;
+Variant a,b; s32 value; VariantObj *obj;
 switch(arg1){
 case 0:
 arg0->f48->f0=1;
 gSlgWork->f10=0;
 ScrReadFlag(&a,1,5);
 if(a.type==0)value=a.value.i;else if(a.type==1)value=(s32)a.value.f;else value=0;
-if(&a.obj!=0){obj=(T_fn_8019CB10_obj *)a.obj;if(obj && --obj->f8==0)IzFree(obj,0);}
+if(&a.obj!=0){obj=a.obj_r;if(obj && --obj->f8==0)IzFree(obj,0);}
 if(value!=1){
 value=fn_80169FF8(gSlgWork->f50);
 if(!lbl_8056FF6C)gSlgFlag->f28=value;
@@ -767,7 +765,7 @@ case 85:arg0->f48->f48=1;break;
 case 26:case 27:
 b.obj=NULL;b.value.i=0;b.type=0;
 ScrWriteFlag(1,5,&b);
-if(&b.obj!=0){obj=(T_fn_8019CB10_obj *)b.obj;if(obj && --obj->f8==0)IzFree(obj,0);}
+if(&b.obj!=0){obj=b.obj_r;if(obj && --obj->f8==0)IzFree(obj,0);}
 break;
 }
 }
@@ -850,12 +848,12 @@ SlgUnit *SlgMain_dtor(SlgUnit *arg0, s32 arg1) {
 
 void SlgMain_dtor_thunk(s32 arg0, s32 arg1) {
     SlgUnit *SlgMain_dtor(SlgUnit *, s32);
-    SlgMain_dtor((SlgUnit *)(arg0 - 0x34), arg1);
+    SlgMain_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgMain_Procedure_thunk(s32 arg0, s32 arg1) {
     void SlgMain_Procedure(SlgMain *arg0,s32 arg1);
-    SlgMain_Procedure((SlgMain *)(arg0 - 0x34), arg1);
+    SlgMain_Procedure((SlgMain *)(arg0 - offsetof(SlgMain, f34)), arg1);
 }
 
 void SlgMain_KillChildren(void *arg0);

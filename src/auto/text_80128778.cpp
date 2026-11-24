@@ -1,5 +1,6 @@
 /* Functions from 0x80128CFC to 0x8012B42C, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/SlgMain.h"
 #include "cls/S801A67E0.h"
 #include "cls/GameState.h"
 #include "local/offsetof.h"
@@ -14,7 +15,8 @@ extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* R_fn_801B4334: object returned by SlgUnit_FindFirstAbk (s52) */
 typedef struct R_fn_801B4334 {
-    u8 p0[0xA4];
+    u8 p0[0x14];
+    u8 f14[0x90];
     s32 fA4;
     f32 fA8;
     f32 fAC;
@@ -31,11 +33,7 @@ typedef struct R_fn_801B4334 {
     u8 p0[0x4]; \
     void *f4;
 typedef struct Obj803FE500_f8C { Obj803FE500_f8C_MEMBERS } Obj803FE500_f8C;
-/* Obj803FE4A0_f4C: object pointed to by SlgUnitTaigaStateAtkNormal2.f4C (pointee struct, s52) */
-#define Obj803FE4A0_f4C_MEMBERS \
-    u8 p0[0x90]; \
-    s32 f90;
-typedef struct Obj803FE4A0_f4C { Obj803FE4A0_f4C_MEMBERS } Obj803FE4A0_f4C;
+/* SlgUnit: object pointed to by SlgUnitTaigaStateAtkNormal2.f4C (pointee struct, s52) */
 /* SlgUnitTaigaStateAtkSpecial: first parameter of Actor_IsKind */
 typedef struct SlgUnitTaigaStateAtkSpecial {
     u8 p0[0x10];
@@ -59,16 +57,12 @@ typedef struct SlgUnitTaigaStateAtkSpecial {
     u8 p90[0x14];
     s32 fA4;
 } SlgUnitTaigaStateAtkSpecial;
-/* S_SelValue8013AC4C_80128778: first parameter of SelValue8013AC4C; merged with 3 other structs of this unit with a compatible layout (s52) */
-#define S_SelValue8013AC4C_80128778_MEMBERS \
-    u8 p0[0x21C]; \
-    struct GnuMdlInfo *f21C;
-typedef struct S_SelValue8013AC4C_80128778 { S_SelValue8013AC4C_80128778_MEMBERS } S_SelValue8013AC4C_80128778;
+/* SlgUnit: first parameter of SelValue8013AC4C; merged with 3 other structs of this unit with a compatible layout (s52) */
 /* SlgUnitTaigaStateAtkSpecial: vtable SlgUnitTaigaStateAtkSpecial_vtbl (auto/text_80128778.c); ctor/dtor SlgUnitTaigaStateAtkSpecial_ctor; alloc size 0xA8 */
 /* SlgUnitTaigaStateAtkNormal2: vtable SlgUnitTaigaStateAtkNormal2_vtbl (auto/text_80128778.c) */
 #define Obj803FE4A0_MEMBERS \
     u8 p0[0x4C]; \
-    struct Obj803FE4A0_f4C *f4C;
+    struct SlgUnit *f4C;
 typedef struct SlgUnitTaigaStateAtkNormal2 { Obj803FE4A0_MEMBERS } SlgUnitTaigaStateAtkNormal2;
 /* SlgUnitTaiga: vtable SlgUnitTaiga_vtbl (auto/text_80128778.c) */
 #define Obj803FE500_MEMBERS \
@@ -95,17 +89,7 @@ typedef union S8012A9F4_b { f32 f[4]; s32 i[4]; } S8012A9F4_b;
 #include "cls/S801B3040.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_fn_80129560_temp_r14 T_fn_80129560_temp_r14;
-typedef struct T_fn_80129560_temp_r14_f21C T_fn_80129560_temp_r14_f21C;
-typedef struct T_fn_80129560_temp_r14_f21C_f18 T_fn_80129560_temp_r14_f21C_f18;
-typedef struct T_fn_80129560_temp_r3_4 T_fn_80129560_temp_r3_4;
-typedef struct T_fn_80129560_temp_r4 T_fn_80129560_temp_r4;
-typedef struct T_fn_80129560_var_r4_6 T_fn_80129560_var_r4_6;
 typedef struct T_fn_80129560_var_r19 T_fn_80129560_var_r19;
-typedef struct T_fn_80129560_var_r14_3 T_fn_80129560_var_r14_3;
-typedef struct T_fn_80129560_temp_r4_2 T_fn_80129560_temp_r4_2;
-typedef struct T_fn_80129560_temp_r4_3 T_fn_80129560_temp_r4_3;
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x50]; \
     s32 f50; \
@@ -117,74 +101,11 @@ typedef struct T_fn_80129560_temp_r4_3 T_fn_80129560_temp_r4_3;
     u8 pBC4[0x17C]; \
     s32 fD40;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define T_lbl_8056FF88_MEMBERS \
-    u8 p0[0x80]; \
-    s32 f80; \
-    u8 p84[0x4]; \
-    void *f88;
-struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_fn_80129560_temp_r14_MEMBERS \
-    u8 p0[0x21C]; \
-    struct T_fn_80129560_temp_r14_f21C *f21C;
-struct T_fn_80129560_temp_r14 { T_fn_80129560_temp_r14_MEMBERS };
-#define T_fn_80129560_temp_r14_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_80129560_temp_r14_f21C_f18 *f18; \
-    s32 f1C;
-struct T_fn_80129560_temp_r14_f21C { T_fn_80129560_temp_r14_f21C_MEMBERS };
-#define T_fn_80129560_temp_r14_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_80129560_temp_r14_f21C_f18 { T_fn_80129560_temp_r14_f21C_f18_MEMBERS };
-typedef struct T_fn_80129560_temp_r3_4 {
-    u8 p0[0x14];
-    u8 f14[0xD4];
-    s32 fE8;
-} T_fn_80129560_temp_r3_4;
-#define T_fn_80129560_temp_r4_MEMBERS \
-    u8 p0[0xA4]; \
-    s32 fA4; \
-    u8 pA8[0x8]; \
-    s32 fB0;
-struct T_fn_80129560_temp_r4 { T_fn_80129560_temp_r4_MEMBERS };
-#define T_fn_80129560_var_r4_6_MEMBERS \
-    s32 f0; \
-    u8 p4[0x4]; \
-    u8 f8;
-struct T_fn_80129560_var_r4_6 { T_fn_80129560_var_r4_6_MEMBERS };
 typedef struct T_fn_80129560_var_r19 {
     u8 p0[0x4];
     u8 f4[0x84];
     SlgUnitShot *f88;
 } T_fn_80129560_var_r19;
-#define T_fn_80129560_var_r14_3_MEMBERS \
-    u8 p0[0x29C]; \
-    f32 f29C; \
-    f32 f2A0; \
-    f32 f2A4; \
-    f32 f2A8;
-struct T_fn_80129560_var_r14_3 { T_fn_80129560_var_r14_3_MEMBERS };
-#define T_fn_80129560_temp_r4_2_MEMBERS \
-    u8 p0[0xA4]; \
-    s32 fA4; \
-    u8 pA8[0x8]; \
-    s32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8;
-struct T_fn_80129560_temp_r4_2 { T_fn_80129560_temp_r4_2_MEMBERS };
-#define T_fn_80129560_temp_r4_3_MEMBERS \
-    u8 p0[0xA4]; \
-    s32 fA4; \
-    u8 pA8[0x8]; \
-    s32 fB0; \
-    u8 pB4[0x38]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4;
-struct T_fn_80129560_temp_r4_3 { T_fn_80129560_temp_r4_3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 extern void *SlgUnitTaigaStateAtkNormal_vtbl[0x18];
 extern void *SlgUnitTaigaStateAtkNormal2_vtbl[0x18];
@@ -465,7 +386,7 @@ void SlgUnitTaigaStateAtkNormal2_Kill(void) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 M2C_UNK SlgUnitTaigaStateAtkNormal2_OnMessage(SlgUnitTaigaStateAtkNormal2 *arg0, s32 arg1) {
     M2C_UNK SlgUnitSys_AddDamage(void *, s32, s32, s32, s32, f32, f32, f32);
-    extern T_lbl_8056FF88 *gSlgMain;
+    extern SlgMain *gSlgMain;
     extern T_lbl_8056FFBC *gSlgWork;
     extern const f32 lbl_80572B00;
     extern const f32 lbl_80572B04;
@@ -591,9 +512,9 @@ s32 IzMtx_SetIdentity(void *);                         /* extern */
     f32 temp_f31_2;
     f32 temp_f31;
     SlgUnitShot *var_r18;
-    T_fn_80129560_temp_r14 *temp_r30_3;
-    T_fn_80129560_temp_r14 *temp_r30_2;
-    T_fn_80129560_temp_r14 *temp_r30;
+    SlgUnit *temp_r30_3;
+    SlgUnit *temp_r30_2;
+    SlgUnit *temp_r30;
     f32 temp_f30_2;
     f32 temp_f30;
     u32 temp_r29;
@@ -604,10 +525,10 @@ s32 IzMtx_SetIdentity(void *);                         /* extern */
     SlgUnitShot *var_r27;
     u32 var_r26;
     T_fn_80129560_var_r19 *var_r25;
-    T_fn_80129560_temp_r14 *temp_r24_5;
-    T_fn_80129560_temp_r14 *temp_r24_4;
-    T_fn_80129560_temp_r14 *temp_r24_3;
-    T_fn_80129560_temp_r14 *temp_r24_2;
+    SlgUnit *temp_r24_5;
+    SlgUnit *temp_r24_4;
+    SlgUnit *temp_r24_3;
+    SlgUnit *temp_r24_2;
     u32 temp_r14_6;
     s32 temp_r23;
     SlgUnit **temp_r16;
@@ -618,27 +539,27 @@ s32 IzMtx_SetIdentity(void *);                         /* extern */
     u32 temp_r18;
     T_fn_80129560_var_r19 *var_r19;
     u32 temp_r19;
-    T_fn_80129560_temp_r14 *temp_r30_4;
+    SlgUnit *temp_r30_4;
     SlgUnit **temp_r18_4;
     SlgUnitShot *var_r17_2;
-    T_fn_80129560_temp_r14 *temp_r18_2;
+    SlgUnit *temp_r18_2;
     s32 var_r20;
-    T_fn_80129560_temp_r14 *temp_r18_3;
-    T_fn_80129560_temp_r14 *temp_r17_2;
-    T_fn_80129560_temp_r14 *temp_r17;
+    SlgUnit *temp_r18_3;
+    SlgUnit *temp_r17_2;
+    SlgUnit *temp_r17;
     s32 var_r21;
     u32 var_r17_3;
     R_fn_801B4334 *temp_r16_3;
     SlgUnit *temp_r16_2;
     u32 var_r22;
-    T_fn_80129560_var_r14_3 *var_r14_3;
-    T_fn_80129560_temp_r14 *temp_r14_3;
-    T_fn_80129560_temp_r14 *temp_r14;
+    SlgUnit *var_r14_3;
+    SlgUnit *temp_r14_3;
+    SlgUnit *temp_r14;
     s32 var_r16_3;
-    T_fn_80129560_temp_r14 *temp_r14_5;
-    T_fn_80129560_temp_r14 *temp_r14_4;
+    SlgUnit *temp_r14_5;
+    SlgUnit *temp_r14_4;
     s32 var_r16_2;
-    T_fn_80129560_temp_r14 *temp_r14_2;
+    SlgUnit *temp_r14_2;
     s32 var_r16;
     SlgUnit *temp_r24;
     s32 var_r14_2;
@@ -646,30 +567,30 @@ s32 IzMtx_SetIdentity(void *);                         /* extern */
     s32 var_r7_3;
     s32 var_r7_2;
     s32 var_r7;
-    T_fn_80129560_temp_r14_f21C *temp_r5_9;
-    T_fn_80129560_temp_r14_f21C *temp_r5_8;
-    T_fn_80129560_temp_r14_f21C *temp_r5_7;
-    T_fn_80129560_temp_r14_f21C *temp_r5_6;
-    T_fn_80129560_temp_r14_f21C *temp_r5_5;
-    T_fn_80129560_temp_r14_f21C *temp_r5_4;
-    T_fn_80129560_temp_r14_f21C *temp_r5_3;
-    T_fn_80129560_temp_r14_f21C *temp_r5_2;
-    T_fn_80129560_temp_r14_f21C *temp_r5_18;
-    T_fn_80129560_temp_r14_f21C *temp_r5_17;
-    T_fn_80129560_temp_r14_f21C *temp_r5_16;
-    T_fn_80129560_temp_r14_f21C *temp_r5_15;
+    GnuMdlInfo *temp_r5_9;
+    GnuMdlInfo *temp_r5_8;
+    GnuMdlInfo *temp_r5_7;
+    GnuMdlInfo *temp_r5_6;
+    GnuMdlInfo *temp_r5_5;
+    GnuMdlInfo *temp_r5_4;
+    GnuMdlInfo *temp_r5_3;
+    GnuMdlInfo *temp_r5_2;
+    GnuMdlInfo *temp_r5_18;
+    GnuMdlInfo *temp_r5_17;
+    GnuMdlInfo *temp_r5_16;
+    GnuMdlInfo *temp_r5_15;
     SlgUnitShot *temp_r5_14;
-    T_fn_80129560_temp_r14_f21C *temp_r5_13;
-    T_fn_80129560_temp_r14_f21C *temp_r5_12;
-    T_fn_80129560_temp_r14_f21C *temp_r5_11;
-    T_fn_80129560_temp_r14_f21C *temp_r5_10;
-    T_fn_80129560_temp_r14_f21C *temp_r5;
-T_fn_80129560_var_r4_6 *var_r4_8;
-    T_fn_80129560_var_r4_6 *var_r4_7;
-    T_fn_80129560_var_r4_6 *var_r4_6;
-    T_fn_80129560_temp_r4_3 *temp_r4_3;
-    T_fn_80129560_temp_r4_2 *temp_r4_2;
-    T_fn_80129560_temp_r4 *temp_r4;
+    GnuMdlInfo *temp_r5_13;
+    GnuMdlInfo *temp_r5_12;
+    GnuMdlInfo *temp_r5_11;
+    GnuMdlInfo *temp_r5_10;
+    GnuMdlInfo *temp_r5;
+GnuMdlInfo_entry *var_r4_8;
+    GnuMdlInfo_entry *var_r4_7;
+    GnuMdlInfo_entry *var_r4_6;
+    SlgUnit *temp_r4_3;
+    SlgUnit *temp_r4_2;
+    SlgUnit *temp_r4;
     s32 var_r4_5;
     s32 var_r4_4;
     s32 var_r4_3;
@@ -689,16 +610,16 @@ T_fn_80129560_var_r4_6 *var_r4_8;
     GnuMdlInfo_entry *var_r3_11;
     GnuMdlInfo_entry *var_r3_10;
     GnuMdlInfo_entry *var_r3;
-    T_fn_80129560_temp_r3_4 *temp_r3_8;
+    R_fn_801B4334 *temp_r3_8;
     S801B3040 *temp_r3_7;
-    T_fn_80129560_temp_r3_4 *temp_r3_4;
+    R_fn_801B4334 *temp_r3_4;
     S801B3040 *temp_r3_3;
     u8 *temp_r3_33;
     SlgUnitShot *temp_r3_31;
     SlgUnitShot *temp_r3_30;
     SlgUnitShot *temp_r3_29;
     u8 *temp_r3_26;
-    T_fn_80129560_temp_r4 *temp_r3_23;
+    SlgUnit *temp_r3_23;
     u8 *temp_r3_21;
     SlgUnitShot *temp_r3_18;
     SlgUnitShot *temp_r3_17;
@@ -749,16 +670,16 @@ T_fn_80129560_var_r4_6 *var_r4_8;
         if (temp_r23 != 0) {
             var_r16 = (s32)(0x43);
         }
-        temp_r14 = (T_fn_80129560_temp_r14 *)arg0->f4C;
-        if ((u8 *) temp_r14->f21C == NULL) {
+        temp_r14 = (SlgUnit *)arg0->f4C;
+        if (temp_r14->f21C == NULL) {
             var_r4 = (s32)(0);
         } else {
             temp_r3 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r14), (s32)(var_r16)));
-            temp_r5 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r14->f21C));
+            temp_r5 = temp_r14->f21C;
             if (temp_r3 >= (u32) (temp_r5->f18)->f8) {
                 var_r3 = 0;
             } else {
-                var_r3 = (GnuMdlInfo_entry *)(temp_r5->f1C + (temp_r3 * 0xC));
+                var_r3 = &temp_r5->f1C[temp_r3];
             }
             if (var_r3 != NULL) {
                 if ((s32) var_r3->f9 == 0) {
@@ -773,16 +694,16 @@ T_fn_80129560_var_r4_6 *var_r4_8;
         if ((effect = (u8 *)SlgUnit_CreateAbkFromDesc(arg0->f4C, (s32)(var_r4), (s32)(0x2710), (s32)(0))) != NULL) {
             SlgUnitAbk_AttachToUnit((u8 *)(effect), (s32)(arg0->f4C->f90), (s32)(-1));
         }
-        temp_r14_2 = (T_fn_80129560_temp_r14 *)arg0->f4C;
-        if ((u8 *) temp_r14_2->f21C == NULL) {
+        temp_r14_2 = (SlgUnit *)arg0->f4C;
+        if (temp_r14_2->f21C == NULL) {
             var_r4_2 = (s32)(0);
         } else {
             temp_r3_2 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r14_2), (s32)(var_r16)));
-            temp_r5_2 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r14_2->f21C));
+            temp_r5_2 = temp_r14_2->f21C;
             if (temp_r3_2 >= (u32) (temp_r5_2->f18)->f8) {
                 var_r3_2 = 0;
             } else {
-                var_r3_2 = (GnuMdlInfo_entry *)(temp_r5_2->f1C + (temp_r3_2 * 0xC));
+                var_r3_2 = &temp_r5_2->f1C[temp_r3_2];
             }
             if (var_r3_2 != NULL) {
                 if ((u8) var_r3_2->f9 <= 1U) {
@@ -806,7 +727,7 @@ T_fn_80129560_var_r4_6 *var_r4_8;
         SlgUnit_RestartAbk(arg0->f4C, (s32)(0x29CC));
         return;
     case 45:
-        temp_r3_4 = (T_fn_80129560_temp_r3_4 *)(SlgUnit_FindFirstAbk(arg0->f4C, (s32)(0x271A)));
+        temp_r3_4 = (R_fn_801B4334 *)(SlgUnit_FindFirstAbk(arg0->f4C, (s32)(0x271A)));
         if (temp_r3_4 != NULL) {
             temp_r3_4->fE8 = (s32) (temp_r3_4->fE8 & 0xFFFFFFEF);
             AbkPlayer_SetCurrentMomlistId((s32)(temp_r3_4->f14), (s32)(0), (s32)(0), (s32)(1));
@@ -821,16 +742,16 @@ T_fn_80129560_var_r4_6 *var_r4_8;
         }
         SlgUnit_DeleteAbk(arg0->f4C, (s32)(0x2710));
         SlgUnit_DeleteAbk(arg0->f4C, (s32)(0x271A));
-        temp_r14_3 = (T_fn_80129560_temp_r14 *)arg0->f4C;
-        if ((u8 *) temp_r14_3->f21C == NULL) {
+        temp_r14_3 = (SlgUnit *)arg0->f4C;
+        if (temp_r14_3->f21C == NULL) {
             var_r4_3 = (s32)(0);
         } else {
             temp_r3_5 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r14_3), (s32)(var_r16_2)));
-            temp_r5_3 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r14_3->f21C));
+            temp_r5_3 = temp_r14_3->f21C;
             if (temp_r3_5 >= (u32) (temp_r5_3->f18)->f8) {
                 var_r3_3 = 0;
             } else {
-                var_r3_3 = (GnuMdlInfo_entry *)(temp_r5_3->f1C + (temp_r3_5 * 0xC));
+                var_r3_3 = &temp_r5_3->f1C[temp_r3_5];
             }
             if (var_r3_3 != NULL) {
                 if ((u8) var_r3_3->f9 <= 2U) {
@@ -845,16 +766,16 @@ T_fn_80129560_var_r4_6 *var_r4_8;
         if ((effect = (u8 *)SlgUnit_CreateAbkFromDesc(arg0->f4C, (s32)(var_r4_3), (s32)(0x2724), (s32)(0))) != NULL) {
             SlgUnitAbk_AttachToUnit((u8 *)(effect), (s32)(arg0->f4C->f90), (s32)(-1));
         }
-        temp_r14_4 = (T_fn_80129560_temp_r14 *)arg0->f4C;
-        if ((u8 *) temp_r14_4->f21C == NULL) {
+        temp_r14_4 = (SlgUnit *)arg0->f4C;
+        if (temp_r14_4->f21C == NULL) {
             var_r4_4 = (s32)(0);
         } else {
             temp_r3_6 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r14_4), (s32)(var_r16_2)));
-            temp_r5_4 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r14_4->f21C));
+            temp_r5_4 = temp_r14_4->f21C;
             if (temp_r3_6 >= (u32) (temp_r5_4->f18)->f8) {
                 var_r3_4 = 0;
             } else {
-                var_r3_4 = (GnuMdlInfo_entry *)(temp_r5_4->f1C + (temp_r3_6 * 0xC));
+                var_r3_4 = &temp_r5_4->f1C[temp_r3_6];
             }
             if (var_r3_4 != NULL) {
                 if ((u8) var_r3_4->f9 <= 3U) {
@@ -881,7 +802,7 @@ T_fn_80129560_var_r4_6 *var_r4_8;
         SlgUnit_RestartAbk(arg0->f4C, (s32)(0x29CC));
         return;
     case 47:
-        temp_r3_8 = (T_fn_80129560_temp_r3_4 *)(SlgUnit_FindFirstAbk(arg0->f4C, (s32)(0x272E)));
+        temp_r3_8 = (R_fn_801B4334 *)(SlgUnit_FindFirstAbk(arg0->f4C, (s32)(0x272E)));
         if (temp_r3_8 != NULL) {
             temp_r3_8->fE8 = (s32) (temp_r3_8->fE8 & 0xFFFFFFEF);
             AbkPlayer_SetCurrentMomlistId((s32)(temp_r3_8->f14), (s32)(0), (s32)(0), (s32)(1));
@@ -902,16 +823,16 @@ T_fn_80129560_var_r4_6 *var_r4_8;
         }
         SlgUnit_DeleteAbk(arg0->f4C, (s32)(0x2724));
         SlgUnit_DeleteAbk(arg0->f4C, (s32)(0x272E));
-        temp_r14_5 = (T_fn_80129560_temp_r14 *)arg0->f4C;
-        if ((u8 *) temp_r14_5->f21C == NULL) {
+        temp_r14_5 = (SlgUnit *)arg0->f4C;
+        if (temp_r14_5->f21C == NULL) {
             var_r4_5 = (s32)(0);
         } else {
             temp_r3_9 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r14_5), (s32)(var_r20)));
-            temp_r5_5 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r14_5->f21C));
+            temp_r5_5 = temp_r14_5->f21C;
             if (temp_r3_9 >= (u32) (temp_r5_5->f18)->f8) {
                 var_r3_5 = 0;
             } else {
-                var_r3_5 = (GnuMdlInfo_entry *)(temp_r5_5->f1C + (temp_r3_9 * 0xC));
+                var_r3_5 = &temp_r5_5->f1C[temp_r3_9];
             }
             if (var_r3_5 != NULL) {
                 if ((u8) var_r3_5->f9 <= 4U) {
@@ -930,7 +851,7 @@ T_fn_80129560_var_r4_6 *var_r4_8;
             SlgUnitTaigaStateAtkNormal_GetTargetOffset((s32)(arg0), (Vec4 *)(sp28));
             arg0->f4C->fF0 = IzAtan2Idx((f32)(sp28[0]), (f32)(sp28[2]));
         }
-        temp_r4 = (T_fn_80129560_temp_r4 *)arg0->f4C;
+        temp_r4 = (SlgUnit *)arg0->f4C;
         temp_r4->fA4 = (s32) (temp_r4->fA4 | 0x02000000);
         temp_r4->fB0 = (s32) (temp_r4->fB0 | 0x40);
         temp_r29 = (u32)(IzIRand((s32)(5U)));
@@ -944,40 +865,40 @@ T_fn_80129560_var_r4_6 *var_r4_8;
         var_r22 = (u32)(0);
         var_r17 = (u32)(0);
         do {
-            temp_r30 = (T_fn_80129560_temp_r14 *)arg0->f4C;
+            temp_r30 = (SlgUnit *)arg0->f4C;
             temp_r18 = (u32)(var_r17 + 1);
             temp_r24 = temp_r16[var_r22 % temp_r14_6];
-            if ((u8 *) temp_r30->f21C == NULL) {
+            if (temp_r30->f21C == NULL) {
                 var_r0 = (s32)(0);
             } else {
                 temp_r3_10 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r30), (s32)(var_r21)));
-                temp_r5_6 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r30->f21C));
+                temp_r5_6 = temp_r30->f21C;
                 if (temp_r3_10 >= (u32) (temp_r5_6->f18)->f8) {
-                    var_r4_6 = (T_fn_80129560_var_r4_6 *)(NULL);
+                    var_r4_6 = 0;
                 } else {
-                    var_r4_6 = (T_fn_80129560_var_r4_6 *)(temp_r5_6->f1C + (temp_r3_10 * 0xC));
+                    var_r4_6 = &temp_r5_6->f1C[temp_r3_10];
                 }
                 if (var_r4_6 != NULL) {
                     if ((u8)var_r17 >= (u8) var_r4_6->f8) {
                         var_r0 = (s32)(0);
                     } else {
-                        var_r0 = (s32)(var_r4_6->f0 + ((u8)var_r17 * 0x28));
+                        var_r0 = (s32)&var_r4_6->f0[(u8)var_r17];
                     }
                 } else {
                     var_r0 = (s32)(0);
                 }
             }
             steps[0].animation = (void *)(var_r0);
-            temp_r30_2 = (T_fn_80129560_temp_r14 *)arg0->f4C;
-            if ((u8 *) temp_r30_2->f21C == NULL) {
+            temp_r30_2 = (SlgUnit *)arg0->f4C;
+            if (temp_r30_2->f21C == NULL) {
                 var_r0_2 = (s32)(0);
             } else {
                 temp_r3_11 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r30_2), (s32)(var_r20)));
-                temp_r5_7 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r30_2->f21C));
+                temp_r5_7 = temp_r30_2->f21C;
                 if (temp_r3_11 >= (u32) (temp_r5_7->f18)->f8) {
                     var_r3_6 = 0;
                 } else {
-                    var_r3_6 = (GnuMdlInfo_entry *)(temp_r5_7->f1C + (temp_r3_11 * 0xC));
+                    var_r3_6 = &temp_r5_7->f1C[temp_r3_11];
                 }
                 if (var_r3_6 != NULL) {
                     if ((u8) var_r3_6->f9 <= 6U) {
@@ -995,38 +916,38 @@ T_fn_80129560_var_r4_6 *var_r4_8;
             steps[0].mode = (s32)(0);
             steps[0].scale = (f32)(temp_f31);
             steps[0].flags = (s32)(1);
-            temp_r30_3 = (T_fn_80129560_temp_r14 *)arg0->f4C;
-            if ((u8 *) temp_r30_3->f21C == NULL) {
+            temp_r30_3 = (SlgUnit *)arg0->f4C;
+            if (temp_r30_3->f21C == NULL) {
                 var_r0_3 = (s32)(0);
             } else {
                 temp_r3_12 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r30_3), (s32)(var_r21)));
-                temp_r5_8 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r30_3->f21C));
+                temp_r5_8 = temp_r30_3->f21C;
                 if (temp_r3_12 >= (u32) (temp_r5_8->f18)->f8) {
-                    var_r4_7 = (T_fn_80129560_var_r4_6 *)(NULL);
+                    var_r4_7 = 0;
                 } else {
-                    var_r4_7 = (T_fn_80129560_var_r4_6 *)(temp_r5_8->f1C + (temp_r3_12 * 0xC));
+                    var_r4_7 = &temp_r5_8->f1C[temp_r3_12];
                 }
                 if (var_r4_7 != NULL) {
                     if ((u8)temp_r18 >= (u8) var_r4_7->f8) {
                         var_r0_3 = (s32)(0);
                     } else {
-                        var_r0_3 = (s32)(var_r4_7->f0 + ((u8)temp_r18 * 0x28));
+                        var_r0_3 = (s32)&var_r4_7->f0[(u8)temp_r18];
                     }
                 } else {
                     var_r0_3 = (s32)(0);
                 }
             }
             steps[1].animation = (void *)(var_r0_3);
-            temp_r18_2 = (T_fn_80129560_temp_r14 *)arg0->f4C;
-            if ((u8 *) temp_r18_2->f21C == NULL) {
+            temp_r18_2 = (SlgUnit *)arg0->f4C;
+            if (temp_r18_2->f21C == NULL) {
                 var_r0_4 = (s32)(0);
             } else {
                 temp_r3_13 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r18_2), (s32)(var_r20)));
-                temp_r5_9 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r18_2->f21C));
+                temp_r5_9 = temp_r18_2->f21C;
                 if (temp_r3_13 >= (u32) (temp_r5_9->f18)->f8) {
                     var_r3_7 = 0;
                 } else {
-                    var_r3_7 = (GnuMdlInfo_entry *)(temp_r5_9->f1C + (temp_r3_13 * 0xC));
+                    var_r3_7 = &temp_r5_9->f1C[temp_r3_13];
                 }
                 if (var_r3_7 != NULL) {
                     if ((u8) var_r3_7->f9 <= 7U) {
@@ -1060,16 +981,16 @@ T_fn_80129560_var_r4_6 *var_r4_8;
             temp_r3_14 = (u8 *)(GnkTask_New((s32)(0x124)));
             var_r18 = (SlgUnitShot *)(temp_r3_14);
             if (temp_r3_14 != NULL) {
-                temp_r30_4 = (T_fn_80129560_temp_r14 *)arg0->f4C;
-                if ((u8 *) temp_r30_4->f21C == NULL) {
+                temp_r30_4 = (SlgUnit *)arg0->f4C;
+                if (temp_r30_4->f21C == NULL) {
                     var_r7 = (s32)(0);
                 } else {
                     temp_r3_15 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r30_4), (s32)(var_r20)));
-                    temp_r5_10 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r30_4->f21C));
+                    temp_r5_10 = temp_r30_4->f21C;
                     if (temp_r3_15 >= (u32) (temp_r5_10->f18)->f8) {
                         var_r3_8 = 0;
                     } else {
-                        var_r3_8 = (GnuMdlInfo_entry *)(temp_r5_10->f1C + (temp_r3_15 * 0xC));
+                        var_r3_8 = &temp_r5_10->f1C[temp_r3_15];
                     }
                     if (var_r3_8 != NULL) {
                         if ((u8) var_r3_8->f9 <= 9U) {
@@ -1086,7 +1007,7 @@ T_fn_80129560_var_r4_6 *var_r4_8;
             var_r19->f88 = var_r18;
             SlgUnitShot_SetSteps((u8 *)(var_r18), (u8 *)(&steps), (s32)(2));
             var_r19->f88->fF8 = 0xC350;
-            temp_r3_16 = (SlgUnitShot *)(((s32)var_r19->f88));
+            temp_r3_16 = var_r19->f88;
             temp_r3_16->f100 = 0xF;
             temp_r3_16->f108 = 0;
             var_f1_2 = (f32)(temp_r24->f298);
@@ -1094,24 +1015,24 @@ T_fn_80129560_var_r4_6 *var_r4_8;
                 var_f1_2 = (f32)(temp_f29);
             }
             SlgUnitShot_ScatterTarget((u8 *)(((s32)var_r19->f88)), (f32)(var_f1_2));
-            temp_r3_17 = (SlgUnitShot *)(((s32)var_r19->f88));
+            temp_r3_17 = var_r19->f88;
             var_r22 += 1;
             var_r17 += 2;
             temp_r3_17->f50 = (s32) (((s32)temp_r3_17->f50) | 4);
-            temp_r3_18 = (SlgUnitShot *)(((s32)var_r19->f88));
+            temp_r3_18 = var_r19->f88;
             var_r19 = (T_fn_80129560_var_r19 *)(var_r19->f4);
             temp_r3_18->f50 = (s32) (((s32)temp_r3_18->f50) | 8);
         } while (var_r22 < 4U);
-        temp_r17 = (T_fn_80129560_temp_r14 *)arg0->f4C;
-        if ((u8 *) temp_r17->f21C == NULL) {
+        temp_r17 = (SlgUnit *)arg0->f4C;
+        if (temp_r17->f21C == NULL) {
             var_r0_5 = (s32)(0);
         } else {
             temp_r3_19 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r17), (s32)(var_r21)));
-            temp_r5_11 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r17->f21C));
+            temp_r5_11 = temp_r17->f21C;
             if (temp_r3_19 >= (u32) (temp_r5_11->f18)->f8) {
                 var_r3_9 = (GnuMdlInfo_entry *)(NULL);
             } else {
-                var_r3_9 = (GnuMdlInfo_entry *)(temp_r5_11->f1C + (temp_r3_19 * 0xC));
+                var_r3_9 = &temp_r5_11->f1C[temp_r3_19];
             }
             if (var_r3_9 != NULL) {
                 if ((u8) var_r3_9->f8 <= 9U) {
@@ -1124,16 +1045,16 @@ T_fn_80129560_var_r4_6 *var_r4_8;
             }
         }
         steps[0].animation = (void *)(var_r0_5);
-        temp_r17_2 = (T_fn_80129560_temp_r14 *)arg0->f4C;
-        if ((u8 *) temp_r17_2->f21C == NULL) {
+        temp_r17_2 = (SlgUnit *)arg0->f4C;
+        if (temp_r17_2->f21C == NULL) {
             var_r0_6 = (s32)(0);
         } else {
             temp_r3_20 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r17_2), (s32)(var_r20)));
-            temp_r5_12 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r17_2->f21C));
+            temp_r5_12 = temp_r17_2->f21C;
             if (temp_r3_20 >= (u32) (temp_r5_12->f18)->f8) {
                 var_r3_10 = 0;
             } else {
-                var_r3_10 = (GnuMdlInfo_entry *)(temp_r5_12->f1C + (temp_r3_20 * 0xC));
+                var_r3_10 = &temp_r5_12->f1C[temp_r3_20];
             }
             if (var_r3_10 != NULL) {
                 if ((u8) var_r3_10->f9 <= 7U) {
@@ -1164,16 +1085,16 @@ T_fn_80129560_var_r4_6 *var_r4_8;
         temp_r3_21 = (u8 *)(GnkTask_New((s32)(0x124)));
         var_r17_2 = (SlgUnitShot *)(temp_r3_21);
         if (temp_r3_21 != NULL) {
-            temp_r18_3 = (T_fn_80129560_temp_r14 *)arg0->f4C;
-            if ((u8 *) temp_r18_3->f21C == NULL) {
+            temp_r18_3 = (SlgUnit *)arg0->f4C;
+            if (temp_r18_3->f21C == NULL) {
                 var_r7_2 = (s32)(0);
             } else {
                 temp_r3_22 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r18_3), (s32)(var_r20)));
-                temp_r5_13 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r18_3->f21C));
+                temp_r5_13 = temp_r18_3->f21C;
                 if (temp_r3_22 >= (u32) (temp_r5_13->f18)->f8) {
                     var_r3_11 = 0;
                 } else {
-                    var_r3_11 = (GnuMdlInfo_entry *)(temp_r5_13->f1C + (temp_r3_22 * 0xC));
+                    var_r3_11 = &temp_r5_13->f1C[temp_r3_22];
                 }
                 if (var_r3_11 != NULL) {
                     if ((u8) var_r3_11->f9 <= 9U) {
@@ -1223,7 +1144,7 @@ T_fn_80129560_var_r4_6 *var_r4_8;
             SlgUnitTaigaStateAtkNormal_GetTargetOffset((s32)(arg0), (Vec4 *)(sp18));
             arg0->f4C->fF0 = IzAtan2Idx((f32)(-sp18[0]), (f32)(-sp18[2]));
         }
-        temp_r3_23 = (T_fn_80129560_temp_r4 *)arg0->f4C;
+        temp_r3_23 = (SlgUnit *)arg0->f4C;
         temp_r3_23->fA4 = (s32) (temp_r3_23->fA4 | 0x02000000);
         temp_r3_23->fB0 = (s32) (temp_r3_23->fB0 | 0x40);
         temp_r20 = (u32)(arg0->f60 + 1);
@@ -1237,39 +1158,39 @@ T_fn_80129560_var_r4_6 *var_r4_8;
         var_r17_3 = (u32)(0);
         var_r26 = (u32)(1);
         while (var_r17_3 < temp_r20) {
-            temp_r24_2 = (T_fn_80129560_temp_r14 *)arg0->f4C;
+            temp_r24_2 = (SlgUnit *)arg0->f4C;
             temp_r16_2 = temp_r18_4[var_r17_3 % temp_r19];
-            if ((u8 *) temp_r24_2->f21C == NULL) {
+            if (temp_r24_2->f21C == NULL) {
                 var_r0_7 = (s32)(0);
             } else {
                 temp_r3_24 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r24_2), (s32)(var_r21_2)));
-                temp_r5_15 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r24_2->f21C));
+                temp_r5_15 = temp_r24_2->f21C;
                 if (temp_r3_24 >= (u32) (temp_r5_15->f18)->f8) {
-                    var_r4_8 = (T_fn_80129560_var_r4_6 *)(NULL);
+                    var_r4_8 = 0;
                 } else {
-                    var_r4_8 = (T_fn_80129560_var_r4_6 *)(temp_r5_15->f1C + (temp_r3_24 * 0xC));
+                    var_r4_8 = &temp_r5_15->f1C[temp_r3_24];
                 }
                 if (var_r4_8 != NULL) {
                     if ((u8)var_r26 >= (u8) var_r4_8->f8) {
                         var_r0_7 = (s32)(0);
                     } else {
-                        var_r0_7 = (s32)(var_r4_8->f0 + ((u8)var_r26 * 0x28));
+                        var_r0_7 = (s32)&var_r4_8->f0[(u8)var_r26];
                     }
                 } else {
                     var_r0_7 = (s32)(0);
                 }
             }
             step.animation = (void *)(var_r0_7);
-            temp_r24_3 = (T_fn_80129560_temp_r14 *)arg0->f4C;
-            if ((u8 *) temp_r24_3->f21C == NULL) {
+            temp_r24_3 = (SlgUnit *)arg0->f4C;
+            if (temp_r24_3->f21C == NULL) {
                 var_r0_8 = (s32)(0);
             } else {
                 temp_r3_25 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r24_3), (s32)(var_r22_2)));
-                temp_r5_16 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r24_3->f21C));
+                temp_r5_16 = temp_r24_3->f21C;
                 if (temp_r3_25 >= (u32) (temp_r5_16->f18)->f8) {
                     var_r3_12 = 0;
                 } else {
-                    var_r3_12 = (GnuMdlInfo_entry *)(temp_r5_16->f1C + (temp_r3_25 * 0xC));
+                    var_r3_12 = &temp_r5_16->f1C[temp_r3_25];
                 }
                 if (var_r3_12 != NULL) {
                     if ((u8) var_r3_12->f9 <= 5U) {
@@ -1300,16 +1221,16 @@ T_fn_80129560_var_r4_6 *var_r4_8;
             temp_r3_26 = (u8 *)(GnkTask_New((s32)(0x124)));
             var_r27 = (SlgUnitShot *)(temp_r3_26);
             if (temp_r3_26 != NULL) {
-                temp_r24_4 = (T_fn_80129560_temp_r14 *)arg0->f4C;
-                if ((u8 *) temp_r24_4->f21C == NULL) {
+                temp_r24_4 = (SlgUnit *)arg0->f4C;
+                if (temp_r24_4->f21C == NULL) {
                     var_r7_3 = (s32)(0);
                 } else {
                     temp_r3_27 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r24_4), (s32)(var_r22_2)));
-                    temp_r5_17 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r24_4->f21C));
+                    temp_r5_17 = temp_r24_4->f21C;
                     if (temp_r3_27 >= (u32) (temp_r5_17->f18)->f8) {
                         var_r3_13 = 0;
                     } else {
-                        var_r3_13 = (GnuMdlInfo_entry *)(temp_r5_17->f1C + (temp_r3_27 * 0xC));
+                        var_r3_13 = &temp_r5_17->f1C[temp_r3_27];
                     }
                     if (var_r3_13 != NULL) {
                         if ((u8) var_r3_13->f9 <= 8U) {
@@ -1326,16 +1247,16 @@ T_fn_80129560_var_r4_6 *var_r4_8;
             var_r25->f88 = var_r27;
             SlgUnitShot_SetSteps((u8 *)(var_r27), (u8 *)(&step), (s32)(1));
             var_r25->f88->fF8 = 0xC350;
-            temp_r24_5 = (T_fn_80129560_temp_r14 *)arg0->f4C;
-            if ((u8 *) temp_r24_5->f21C == NULL) {
+            temp_r24_5 = (SlgUnit *)arg0->f4C;
+            if (temp_r24_5->f21C == NULL) {
                 var_r0_9 = (s32)(0);
             } else {
                 temp_r3_28 = (u32)(SlgUnit_RemapResId((u8 *)(temp_r24_5), (s32)(var_r22_2)));
-                temp_r5_18 = (T_fn_80129560_temp_r14_f21C *)(((s32)temp_r24_5->f21C));
+                temp_r5_18 = temp_r24_5->f21C;
                 if (temp_r3_28 >= (u32) (temp_r5_18->f18)->f8) {
                     var_r3_14 = 0;
                 } else {
-                    var_r3_14 = (GnuMdlInfo_entry *)(temp_r5_18->f1C + (temp_r3_28 * 0xC));
+                    var_r3_14 = &temp_r5_18->f1C[temp_r3_28];
                 }
                 if (var_r3_14 != NULL) {
                     if ((u8) var_r3_14->f9 <= 0xAU) {
@@ -1348,7 +1269,7 @@ T_fn_80129560_var_r4_6 *var_r4_8;
                 }
             }
             var_r25->f88->fFC = var_r0_9;
-            temp_r3_29 = (SlgUnitShot *)(((s32)var_r25->f88));
+            temp_r3_29 = var_r25->f88;
             temp_r3_29->f100 = 0xF;
             temp_r3_29->f108 = 0;
             var_f1_6 = (f32)(temp_r16_2->f298);
@@ -1356,11 +1277,11 @@ T_fn_80129560_var_r4_6 *var_r4_8;
                 var_f1_6 = (f32)(temp_f30_2);
             }
             SlgUnitShot_ScatterTarget((u8 *)(((s32)var_r25->f88)), (f32)(var_f1_6));
-            temp_r3_30 = (SlgUnitShot *)(((s32)var_r25->f88));
+            temp_r3_30 = var_r25->f88;
             var_r26 += 2;
             var_r17_3 += 1;
             temp_r3_30->f50 = (s32) (((s32)temp_r3_30->f50) | 8);
-            temp_r3_31 = (SlgUnitShot *)(((s32)var_r25->f88));
+            temp_r3_31 = var_r25->f88;
             var_r25 = (T_fn_80129560_var_r19 *)(var_r25->f4);
             temp_r3_31->f8C = temp_f31_2;
 
@@ -1375,9 +1296,9 @@ T_fn_80129560_var_r4_6 *var_r4_8;
         fn_801B4074(arg0->f4C, (s32)(var_r16_3), (s32)(0x1C2), (s32)(1));
         temp_r3_32 = (u8 **)(gSlgWork->fD40);
         if (temp_r3_32 != NULL) {
-            var_r14_3 = (T_fn_80129560_var_r14_3 *)(*temp_r3_32);
+            var_r14_3 = (SlgUnit *)(*temp_r3_32);
         } else {
-            var_r14_3 = (T_fn_80129560_var_r14_3 *)(NULL);
+            var_r14_3 = (SlgUnit *)(NULL);
         }
         temp_r3_33 = (u8 *)(SlgUnit_FindFirstAbk(arg0->f4C, (s32)(var_r16_3)));
         temp_r16_3 = (R_fn_801B4334 *)(temp_r3_33);
@@ -1391,14 +1312,14 @@ T_fn_80129560_var_r4_6 *var_r4_8;
             if (temp_r23 == 0) {
                 position.y = (f32)(temp_f1 - lbl_80572B28);
             }
-            temp_r4_2 = (T_fn_80129560_temp_r4_2 *)arg0->f4C;
+            temp_r4_2 = (SlgUnit *)arg0->f4C;
             temp_r4_2->fBC = position.x;
             temp_r4_2->fC0 = position.y;
             temp_r4_2->fC4 = position.z;
             temp_r4_2->fC8 = position.w;
             temp_r4_2->fA4 = (s32) (temp_r4_2->fA4 | 0x02000000);
             temp_r4_2->fB0 = (s32) (temp_r4_2->fB0 | 0x40);
-            temp_r4_3 = (T_fn_80129560_temp_r4_3 *)arg0->f4C;
+            temp_r4_3 = (SlgUnit *)arg0->f4C;
             temp_r4_3->fEC = 0;
             temp_r4_3->fF0 = 0;
             temp_r4_3->fF4 = 0;
@@ -1825,7 +1746,7 @@ void SlgUnitTaigaStateAtkSpecial_Slot78(SlgUnitTaigaStateAtkSpecial *arg0) {
  M2C_UNK SlgUnit_UpdateTransform(void*);
  M2C_UNK IzMtx_Copy(void*,void*);
  void *SlgUnit_FindNextAbk(s32);
- extern T_lbl_8056FF88 *gSlgMain;
+ extern SlgMain *gSlgMain;
  extern T_lbl_8056FFBC *gSlgWork;
  extern const f32 lbl_80572B04;
  extern const f32 lbl_80572B30;
@@ -1850,7 +1771,7 @@ void SlgUnitTaigaStateAtkSpecial_Slot78(SlgUnitTaigaStateAtkSpecial *arg0) {
  f32 f31,f30,f29,f28,f27,f26,t;
  if(gSlgMain) id=((s32)gSlgMain->f88); else id=0;
  if(arg0->f8C!=0) {
-  SlgMapSys_StartFade(gSlgMain ? (*(T_lbl_8056FF88 * const *)&gSlgMain)->f80 : 0,lbl_80572B04,lbl_80572B04);
+  SlgMapSys_StartFade(gSlgMain ? (s32)(*(SlgMain * const *)&gSlgMain)->f80 : 0,lbl_80572B04,lbl_80572B04);
   fn_801C3994(gSlgMain ? ((s32)gSlgMain->f88) : 0,lbl_80572B04,lbl_80572B04);
   obj=arg0->f4C;
   obj->fB4|=2;
@@ -1992,19 +1913,19 @@ M2C_UNK SlgUnitTaigaStateAtkSpecial_dtor(SlgUnitTaigaStateAtkSpecial *arg0, s32 
 }
 void SlgUnitTaiga_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitTaiga_dtor(SlgUnit *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitTaiga_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitTaiga_dtor)(arg0 - offsetof(SlgUnit, f34));
 }
 void SlgUnitTaigaStateAtkNormal2_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitTaigaStateAtkNormal2_dtor(SlgUnitStateBase *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitTaigaStateAtkNormal2_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitTaigaStateAtkNormal2_dtor)(arg0 - offsetof(SlgUnit, f34));
 }
 void SlgUnitTaigaStateAtkNormal2_OnMessageThunk(s32 arg0) {
     M2C_UNK SlgUnitTaigaStateAtkNormal2_OnMessage(SlgUnitTaigaStateAtkNormal2 *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitTaigaStateAtkNormal2_OnMessage)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitTaigaStateAtkNormal2_OnMessage)(arg0 - offsetof(SlgUnit, f34));
 }
 void SlgUnitTaigaStateAtkNormal_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitTaigaStateAtkNormal_dtor(SlgUnitTaigaStateAtkNormal *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitTaigaStateAtkNormal_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitTaigaStateAtkNormal_dtor)(arg0 - offsetof(SlgUnit, f34));
 }
 void SlgUnitTaigaStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitTaigaStateAtkNormal_OnMessage(SlgUnitTaigaStateAtkNormal *, s32);
@@ -2026,7 +1947,7 @@ void SlgUnitChar30005_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80128778 *owner, s32 id, s32 variant) {
+static inline s32 SelValue8013AC4C(SlgUnit *owner, s32 id, s32 variant) {
     GnuMdlInfo_entry *entry;
     u32 index;
     GnuMdlInfo *table;

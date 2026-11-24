@@ -1,5 +1,7 @@
 /* Functions from 0x8012C514 to 0x8012D81C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/SlgMain.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/SlgFreeCursorUnit.h"
@@ -27,15 +29,11 @@ typedef struct Obj803FEAF4_f8C { Obj803FEAF4_f8C_MEMBERS } Obj803FEAF4_f8C;
     u8 p104[0xC]; \
     f32 f110;
 typedef struct S_GetPos8056FF88_8012C514 { S_GetPos8056FF88_8012C514_MEMBERS } S_GetPos8056FF88_8012C514;
-/* S_SelValue8013AC4C_8012C514: first parameter of SelValue8013AC4C */
-#define S_SelValue8013AC4C_8012C514_MEMBERS \
-    u8 p0[0x21C]; \
-    struct GnuMdlInfo *f21C;
-typedef struct S_SelValue8013AC4C_8012C514 { S_SelValue8013AC4C_8012C514_MEMBERS } S_SelValue8013AC4C_8012C514;
+/* SlgUnit: first parameter of SelValue8013AC4C */
 /* SlgUnitChar10009Thinker: vtable SlgUnitChar10009Thinker_vtbl (auto/text_8012C514.c) */
 #define Obj803FE988_MEMBERS \
     u8 p0[0x4C]; \
-    struct T_fn_8012D50C_p *f4C; \
+    struct SlgUnit *f4C; \
     u8 p50[0x1C]; \
     s32 f6C;
 typedef struct SlgUnitChar10009Thinker { Obj803FE988_MEMBERS } SlgUnitChar10009Thinker;
@@ -69,17 +67,11 @@ typedef struct SlgUnitChar10009 { Obj803FEAF4_MEMBERS } SlgUnitChar10009;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_8012C6E0_found T_fn_8012C6E0_found;
-typedef struct T_fn_8012CCA0_arg1 T_fn_8012CCA0_arg1;
-typedef struct T_fn_8012CDA8_target T_fn_8012CDA8_target;
 typedef struct T_GetData8056FF88_mgr T_GetData8056FF88_mgr;
 typedef struct T_fn_8012D144_g T_fn_8012D144_g;
 typedef struct T_fn_8012D144_g_f50 T_fn_8012D144_g_f50;
-typedef struct T_fn_8012D3B4_temp_r26 T_fn_8012D3B4_temp_r26;
-typedef struct T_fn_8012D3B4_ctx T_fn_8012D3B4_ctx;
-typedef struct T_fn_8012D50C_p T_fn_8012D50C_p;
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x228]; \
     void *f228[99]; /* the unit table (f64_s.f1C4) */ \
@@ -96,12 +88,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define T_lbl_8056FF88_MEMBERS \
-    u8 p0[0x8C]; \
-    void *f8C; \
-    u8 p90[0xC]; \
-    void *f9C;
-struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -119,16 +105,6 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
     u8 p274[0x1E0]; \
     void *f454;
 struct T_fn_8012C6E0_found { T_fn_8012C6E0_found_MEMBERS };
-#define T_fn_8012CCA0_arg1_MEMBERS \
-    u8 p0[0x4CC]; \
-    s32 f4CC;
-struct T_fn_8012CCA0_arg1 { T_fn_8012CCA0_arg1_MEMBERS };
-#define T_fn_8012CDA8_target_MEMBERS \
-    u8 p0[0x29C]; \
-    f32 f29C; \
-    u8 p2A0[0x4]; \
-    f32 f2A4;
-struct T_fn_8012CDA8_target { T_fn_8012CDA8_target_MEMBERS };
 #define T_GetData8056FF88_mgr_MEMBERS \
     u8 p0[0x50]; \
     u8 *f50;
@@ -168,18 +144,6 @@ struct T_fn_8012D144_g { T_fn_8012D144_g_MEMBERS };
     u8 pA0[0xC]; \
     s32 fAC;
 struct T_fn_8012D144_g_f50 { T_fn_8012D144_g_f50_MEMBERS };
-#define T_fn_8012D3B4_temp_r26_MEMBERS \
-    u8 p0[0x90]; \
-    s32 f90;
-struct T_fn_8012D3B4_temp_r26 { T_fn_8012D3B4_temp_r26_MEMBERS };
-#define T_fn_8012D3B4_ctx_MEMBERS \
-    u8 p0[0x48]; \
-    s32 f48;
-struct T_fn_8012D3B4_ctx { T_fn_8012D3B4_ctx_MEMBERS };
-#define T_fn_8012D50C_p_MEMBERS \
-    u8 p0[0x4D0]; \
-    s32 f4D0;
-struct T_fn_8012D50C_p { T_fn_8012D50C_p_MEMBERS };
 
 extern void *SlgUnitChar10009Thinker_vtbl[];
 extern void *SlgUnitChar10009StateAtkNormal_vtbl[];
@@ -338,7 +302,7 @@ static inline s32 ActorVt_v21(ActorVt *obj) { return obj->v21(); }
 
 M2C_UNK SlgUnit_SetResRemap(s32, s32, s32);
 
-extern T_lbl_8056FF88 *gSlgMain;
+extern SlgMain *gSlgMain;
 
 void *SlgUnitStateBeginTurn_ctor(void *);
 M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
@@ -591,7 +555,7 @@ M2C_UNK SlgUnitChar10009_SetResRemapSet2(SlgUnitChar10009 *arg0) {
 /* T_fn_8012CCA0_arg0: what arg0 of SlgUnitChar10009StateBeginTurn_ctor points to */
 typedef struct T_fn_8012CCA0_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x10]; s32 f48; } T_fn_8012CCA0_arg0;
 void *SlgUnitChar10009StateBeginTurn_ctor(T_fn_8012CCA0_arg0 *arg0, ActorVt *arg1) {
-    T_fn_8012CCA0_arg1 *self = (T_fn_8012CCA0_arg1 *)arg1;
+    SlgUnit *self = (SlgUnit *)arg1;
 
     s32 v;
 
@@ -627,10 +591,10 @@ void SlgUnitChar10009StateLockon_Phase2Pre(SlgUnitChar10009StateLockon *arg0) {
  s32 IzAtan2Idx(f32,f32);
  extern T_lbl_8056FFBC *gSlgWork;
  extern const f32 lbl_80572BA8;
- SlgFreeCursorUnit *actor; T_fn_8012CDA8_target *target; SlgFreeCursorUnit *p;
+ SlgFreeCursorUnit *actor; SlgUnit *target; SlgFreeCursorUnit *p;
  s32 angle,diff,delta; f32 dt;
  SlgUnitStateLockon_Phase2Pre(arg0);
- target=(T_fn_8012CDA8_target *)(*gSlgWork->fD40);
+ target=(SlgUnit *)(*gSlgWork->fD40);
  SlgUnit_UpdateTransform(target);
  actor=arg0->f4C;
  SlgUnit_UpdateTransform(actor);
@@ -672,7 +636,7 @@ s32 SlgUnitChar10009StateLockon_Slot5C(SlgUnitChar10009StateLockon *arg0) {
 }
 
 static inline u8 *GetData8056FF88(void) {
-    extern T_lbl_8056FF88 *gSlgMain;
+    extern SlgMain *gSlgMain;
     T_GetData8056FF88_mgr *mgr = (T_GetData8056FF88_mgr *)(gSlgMain != 0 ? gSlgMain->f8C : NULL);
     return mgr->f50;
 }
@@ -744,7 +708,7 @@ void *SlgUnitChar10009StateAtkNormal_ctor(SlgUnitChar10009StateAtkNormal *arg0, 
 }
 
 void SlgUnitChar10009StateAtkNormal_Phase2Pre(SlgUnitChar10009StateAtkNormal *arg0) {
-extern T_lbl_8056FF88 *gSlgMain;
+extern SlgMain *gSlgMain;
 extern const f32 lbl_80572BB8;
 void IzVec_Lerp(void *,void *,void *,f32);
 Vec4f_ED64 a,b;
@@ -831,17 +795,17 @@ void SlgUnitChar10009StateAtkNormal_Slot58(SlgUnitChar10009StateAtkNormal *arg0)
     M2C_UNK SlgSound_Play(s32, s32, s32, s32, s32, f32);
     M2C_UNK SlgUnitStateAtkNormal_Slot58(void *);
     extern T_lbl_8056FFBC *gSlgWork;
-    extern T_lbl_8056FF88 *gSlgMain;
+    extern SlgMain *gSlgMain;
     extern const f32 lbl_80572BA8;
     SlgFreeCursorUnit *temp_r30;
     s32 var_r30;
     u32 temp_r29;
     void **var_r28;
     u32 i;
-    T_fn_8012D3B4_temp_r26 *temp_r26;
+    SlgUnit *temp_r26;
     GnuMdlInfo_entry *var_r3;
     GnuMdlInfo *temp_r5;
-    T_fn_8012D3B4_ctx *ctx;
+    Obj80405F50_f9C *ctx;
     S801B3040 *obj;
     u32 temp_r3;
     s32 offset;
@@ -873,15 +837,15 @@ void SlgUnitChar10009StateAtkNormal_Slot58(SlgUnitChar10009StateAtkNormal *arg0)
         temp_r29 = gSlgWork->fBB0;
         var_r28 = (void **) &gSlgWork->fBB4;
         while (i < temp_r29) {
-            temp_r26 = (T_fn_8012D3B4_temp_r26 *)(*var_r28);
+            temp_r26 = (SlgUnit *)(*var_r28);
             obj = (S801B3040 *)SlgUnit_CreateAbkFromDesc(arg0->f4C, var_r30, arg0->f60 + 0x2774, 0);
             if (obj != NULL) {
                 obj->fFC = arg0->f88;
                 SlgUnitAbk_AttachToUnit(obj, temp_r26->f90, -1);
             }
             if (arg0->f4C->f94 == 0x2719) {
-                ctx = (T_fn_8012D3B4_ctx *)((void *) gSlgMain != NULL ? gSlgMain->f9C : NULL);
-                SlgSound_Play(ctx->f48, 0x1F, 0, 1, -1, lbl_80572BA8);
+                ctx = (void *) gSlgMain != NULL ? gSlgMain->f9C : 0;
+                SlgSound_Play((s32)ctx->f48, 0x1F, 0, 1, -1, lbl_80572BA8);
             }
             var_r28++;
             i++;
@@ -892,7 +856,7 @@ void SlgUnitChar10009StateAtkNormal_Slot58(SlgUnitChar10009StateAtkNormal *arg0)
 
 s32 SlgUnitChar10009Thinker_IsThinkEnabled(SlgUnitChar10009Thinker *arg0, s32 arg1) {
     M2C_UNK SlgThinkCtrl_IsThinkEnabled(void *, s32);
-    T_fn_8012D50C_p *p;
+    SlgUnit *p;
     s32 r;
 
     if (arg1 == 3) {
@@ -995,28 +959,28 @@ SlgUnit *SlgUnitChar10009Thinker_dtor(SlgUnit *arg0, s32 arg1) {
 }
 void SlgUnitChar10009_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitChar10009_dtor(SlgUnit *, s32);
-    SlgUnitChar10009_dtor((SlgUnit *)(arg0 - 0x34), arg1);
+    SlgUnitChar10009_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 void SlgUnitChar10009_OnMessageThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitChar10009_OnMessage(SlgUnitChar10009 *arg0, s32 arg1);
-    SlgUnitChar10009_OnMessage((SlgUnitChar10009 *)(arg0 - 0x34), arg1);
+    SlgUnitChar10009_OnMessage((SlgUnitChar10009 *)(arg0 - offsetof(SlgUnitChar10009, f34)), arg1);
 }
 void SlgUnitChar10009StateBeginTurn_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitChar10009StateBeginTurn_dtor(SlgUnit *, s32);
-    SlgUnitChar10009StateBeginTurn_dtor((SlgUnit *)(arg0 - 0x34), arg1);
+    SlgUnitChar10009StateBeginTurn_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 void SlgUnitChar10009StateLockon_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitChar10009StateLockon_dtor(SlgUnit *, s32);
-    SlgUnitChar10009StateLockon_dtor((SlgUnit *)(arg0 - 0x34), arg1);
+    SlgUnitChar10009StateLockon_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 void SlgUnitChar10009StateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitChar10009StateAtkNormal_dtor(SlgUnit *, s32);
-    SlgUnitChar10009StateAtkNormal_dtor((SlgUnit *)(arg0 - 0x34), arg1);
+    SlgUnitChar10009StateAtkNormal_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgUnitChar10009Thinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnit *SlgUnitChar10009Thinker_dtor(SlgUnit *, s32);
-    SlgUnitChar10009Thinker_dtor((SlgUnit *)(arg0 - 0x34), arg1);
+    SlgUnitChar10009Thinker_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgUnitChar10023_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1032,7 +996,7 @@ void SlgUnitChar10023_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void * SlgUnitChar10023_ctor(void *arg0);
 
-static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8012C514 *owner, s32 id, s32 variant) {
+static inline s32 SelValue8013AC4C(SlgUnit *owner, s32 id, s32 variant) {
     GnuMdlInfo_entry *entry;
     u32 index;
     GnuMdlInfo *table;

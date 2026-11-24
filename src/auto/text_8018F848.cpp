@@ -1,11 +1,8 @@
 /* Functions from 0x8018F848 to 0x801913E0, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/SlgMain.h"
 #include "local/offsetof.h"
 #include "cls/GameState.h"
-typedef struct S_fn_8019136C_arg0 {
-    u8 p0[0x34];
-    char f34[0x4];
-} S_fn_8019136C_arg0;
 #include "cls/SlgUnitStateBase.h"
 #include "cls/SlgFreeCursorUnit.h"
 #include "cls/SlgFile.h"
@@ -24,7 +21,7 @@ extern "C" {
     u8 pB4[0x58]; \
     s32 f10C; \
     u8 p110[0x98]; \
-    struct T_GetUnk9C_ret * f1A8;
+    struct Obj80405F50_f9C * f1A8;
 typedef struct T801900D4_p { T801900D4_p_MEMBERS } T801900D4_p;
 /* GnuMdlInfo: object behind fn_80190DF4:table (inferred from its accesses, s51) */
 /* Obj804055F0_f74: object pointed to by SlgUnitStateAtkUnion.f74 (pointee struct, s52); merged with 1 other struct of this unit with a compatible layout (s52) */
@@ -45,23 +42,14 @@ typedef struct Obj804055F0_f74 {
     u8 p3E0[0x8C];
     Obj804055F0_f74 *f46C;
 } Obj804055F0_f74;
-/* S_Actor_SubResource_8018F848: first parameter of Actor_SubResource */
-#define S_Actor_SubResource_8018F848_MEMBERS \
-    u8 p0[0x21C]; \
-    GnuMdlInfo *f21C;
-typedef struct S_Actor_SubResource_8018F848 { S_Actor_SubResource_8018F848_MEMBERS } S_Actor_SubResource_8018F848;
+/* SlgUnit: first parameter of Actor_SubResource */
 #include "cls/SlgHsl.h"
 #include "cls/S801A67E0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
-typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_Actor_SubResource_entry T_Actor_SubResource_entry;
-typedef struct T_GetUnk9C_ret T_GetUnk9C_ret;
-typedef struct T_fn_80190DF4_entry T_fn_80190DF4_entry;
-typedef struct T_Actor_SubResource_entry_f4 T_Actor_SubResource_entry_f4;
 typedef struct T_8018F848_11 T_8018F848_11;
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
@@ -87,40 +75,10 @@ typedef struct T_lbl_8056FFBC {
     u8 p0[0x80]; \
     u64 f80;
 struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
-#define T_lbl_8056FF88_MEMBERS \
-    u8 p0[0x80]; \
-    void *f80; \
-    u8 p84[0x4]; \
-    void *f88; \
-    u8 p8C[0x10]; \
-    struct T_GetUnk9C_ret *f9C; \
-    u8 pA0[0x14]; \
-    s32 fB4;
-struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_Actor_SubResource_entry_MEMBERS \
-    u8 p0[0x4]; \
-    struct T_Actor_SubResource_entry_f4 *f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_Actor_SubResource_entry { T_Actor_SubResource_entry_MEMBERS };
-#define T_GetUnk9C_ret_MEMBERS \
-    u8 p0[0x48]; \
-    s32 f48;
-struct T_GetUnk9C_ret { T_GetUnk9C_ret_MEMBERS };
-#define T_fn_80190DF4_entry_MEMBERS \
-    struct T_Actor_SubResource_entry_f4 *f0; \
-    void *f4; \
-    u8 f8; \
-    u8 f9;
-struct T_fn_80190DF4_entry { T_fn_80190DF4_entry_MEMBERS };
-#define T_Actor_SubResource_entry_f4_MEMBERS \
-    s32 f0; \
-    s32 f4;
-struct T_Actor_SubResource_entry_f4 { T_Actor_SubResource_entry_f4_MEMBERS };
 #define T_8018F848_11_MEMBERS \
     u8 p0[0x27C]; \
     s16 f27C;
@@ -166,7 +124,7 @@ extern T_lbl_8056FFBC *gSlgWork;
 
 M2C_UNK IzTask_Phase2Pre();
 extern T_lbl_8056FF68 *gSlgFlag;
-extern T_lbl_8056FF88 *gSlgMain;
+extern SlgMain *gSlgMain;
 
 typedef void ActorUpdateReturn;
 
@@ -192,7 +150,7 @@ static inline BOOL Actor_IsZero(SlgFreeCursorUnit *p) { s32 fn_801C113C(void *);
 
 s32 SlgUnit_RemapResId(void *, s32);
 
-static inline void *Actor_SubResource(S_Actor_SubResource_8018F848 *p, s32 id) {
+static inline void *Actor_SubResource(SlgUnit *p, s32 id) {
     GnuMdlInfo *table;
     GnuMdlInfo_entry *entry;
     void *result;
@@ -244,8 +202,8 @@ ActorDeltaReturn SlgUnit_ApplyPendingDeltas(Obj80406E20V *);
 
 static inline void Actor_v18(Obj80406E20V *p, s32 arg) { p->m8019A3D0(arg); } 
 
-static inline T_GetUnk9C_ret *GetUnk9C(void) {
-    extern T_lbl_8056FF88 *gSlgMain;
+static inline Obj80405F50_f9C *GetUnk9C(void) {
+    extern SlgMain *gSlgMain;
 
     return gSlgMain != NULL ? gSlgMain->f9C : 0;
 }
@@ -396,7 +354,7 @@ void SlgUnitStateAtkUnion_ReleaseResource(SlgUnitStateAtkUnion *arg0) {
 extern s32 gSlgVibration;
 M2C_UNK SlgVibration_Stop(void*);
 void *handle; GnkTaskV *p; s32 active;
-active=gSlgMain ? gSlgMain->fB4:0;
+active=gSlgMain ? (s32)gSlgMain->fB4:0;
 if(active && gSlgVibration) SlgVibration_Stop((void*)gSlgVibration);
 if(arg0->f60==3){
 handle=(void *)arg0->f6C->f3C;
@@ -446,18 +404,17 @@ arg0->f6C=0;
 }
 }
 
-/* T_fn_8018FF48_group: what group of SlgUnitStateAtkUnion_Slot4C points to */
-typedef struct T_fn_8018FF48_group { u8 p0[0x94]; s32 f94; } T_fn_8018FF48_group;
+/* SlgUnit: what group of SlgUnitStateAtkUnion_Slot4C points to */
 void SlgUnitStateAtkUnion_Slot4C(SlgUnitStateAtkUnion *arg0) {
 extern T_lbl_8056FFBC *gSlgWork;
-extern T_lbl_8056FF88 *gSlgMain;
+extern SlgMain *gSlgMain;
 
 void GnkMsFadeBGM(s32, f32, f32);
 void fn_801C3994(void *, f32, f32);
 void SlgUnitSys_FlushDamage(void *, s32);
 void SlgUnitStateAtkUnion_ReleaseResource(SlgUnitStateAtkUnion *);
 Obj804055F0_f74 *p;
-T_fn_8018FF48_group *group;
+SlgUnit *group;
 if(gSlgWork->f3C!=-1)
 GnkMsFadeBGM(gSlgWork->f3C,1.0f,gSlgWork->f50->f994);
 SlgMapSys_StartFade(gSlgMain?gSlgMain->f80:0,1.0f,0.0f);
@@ -467,7 +424,7 @@ p=(Obj804055F0_f74 *)arg0->f74;
 p->fB4&=~2;
 p=(Obj804055F0_f74 *)arg0->f78;
 if(p) p->fB4&=~2;
-group=(T_fn_8018FF48_group *)gSlgWork->fBB4;
+group=(SlgUnit *)gSlgWork->fBB4;
 if(Actor_fn_801C113C_Is1(arg0->f4C) && Actor_IsType3(group->f94)){
 p=gSlgWork->fBB4;
 if(p->f46C)p=p->f46C;
@@ -508,7 +465,7 @@ case 0:
 SlgMovie_Stop(gSlgRoot->f64);
 p=(T801900D4_p *)(SlgUnit_AddAbk(arg0->f4C,((s32)gSlgWork->f64->f70),14,38,0));
 if(p) p->f10C=2;
-SlgSound_Play((gSlgMain?gSlgMain->f9C:0)->f48,25,0,1,-1,0.0f);
+SlgSound_Play((s32)(gSlgMain?gSlgMain->f9C:0)->f48,25,0,1,-1,0.0f);
 arg0->f60++;
 case 1:
 if(arg0->f84) p=(T801900D4_p *)arg0->f74->f21C; else p=(T801900D4_p *)arg0->f78->f21C;
@@ -565,7 +522,7 @@ if(cond) {
 if((s32)arg0->f7C) IzMtx_Copy((u32)(&arg0->f74->f150), (u32)(HyObject_GetNodeMatrixPtr(arg0->f7C,0)));
 if((s32)arg0->f80 && arg0->f78) IzMtx_Copy((u32)(&arg0->f78->f150), (u32)(HyObject_GetNodeMatrixPtr(arg0->f80,0)));
 }
-if(gSlgMain?gSlgMain->fB4:0) {
+if(gSlgMain?(s32)gSlgMain->fB4:0) {
 if(arg0->f64<1.5f && gSlgVibration) SlgVibration_Request((void*)gSlgVibration,76,30.0f);
 if(arg0->f64>=100.0f && arg0->f64<101.0f && gSlgVibration) SlgVibration_Request((void*)gSlgVibration,96,30.0f);
 }
@@ -616,7 +573,7 @@ void SlgUnitStateAtkUnion_Slot54(SlgUnitStateAtkUnion *arg0) {
     void *SlgUnit_CreateAbkFromDesc(void*,void*,s32,s32);
     void SlgUnitAbk_AttachToUnit(void*,s32,s32);
     f32 IzUtoF(u32);
-    extern T_lbl_8056FF88 *gSlgMain;
+    extern SlgMain *gSlgMain;
     
     void **list;
     u32 count;
@@ -634,8 +591,8 @@ void SlgUnitStateAtkUnion_Slot54(SlgUnitStateAtkUnion *arg0) {
         list = (void **)(&world->fBB4);
         manager = gSlgMain ? gSlgMain->f88 : NULL;
         if (manager) {
-            resource = arg0->f78 ? Actor_SubResource((S_Actor_SubResource_8018F848 *)arg0->f78, 0x27)
-                                                     : Actor_SubResource((S_Actor_SubResource_8018F848 *)arg0->f74, 0x27);
+            resource = arg0->f78 ? Actor_SubResource((SlgUnit *)arg0->f78, 0x27)
+                                                     : Actor_SubResource((SlgUnit *)arg0->f74, 0x27);
             for (i = 0; i < count; list++, i++) {
                 actor = (S801A67E0 *)(*list);
                 if (arg0->f78) {
@@ -675,13 +632,13 @@ void fn_80190C30(SlgUnitStateAtkUnion *arg0, s32 arg1) {
 
     if (arg1 >= 6) {
         if (arg0->f60 <= 6) {
-            SlgSound_Stop(GetUnk9C()->f48, 0x19);
+            SlgSound_Stop((s32)GetUnk9C()->f48, 0x19);
             fn_80190DE8(arg0);
             fn_80190DF4(arg0);
         }
         if (arg1 >= 8 && arg0->f60 <= 8) {
-            SlgSound_Stop(GetUnk9C()->f48, 0x1A);
-            SlgSound_Stop(GetUnk9C()->f48, 0x1B);
+            SlgSound_Stop((s32)GetUnk9C()->f48, 0x1A);
+            SlgSound_Stop((s32)GetUnk9C()->f48, 0x1B);
             fn_801912AC(arg0);
         }
     }
@@ -694,7 +651,7 @@ void GnkMsFadeBGM(s32, f32, f32);
 void fn_80190D20(SlgUnitStateAtkUnion *arg0) {
     Obj80406E20V *self = (Obj80406E20V *)arg0;
 
-    extern T_lbl_8056FF88 *gSlgMain;
+    extern SlgMain *gSlgMain;
     extern T_lbl_8056FFBC *gSlgWork;
     extern T_lbl_8056FFC8 *gSlgRoot;
 
@@ -718,7 +675,7 @@ void fn_80190DE8(SlgUnitStateAtkUnion *arg0) {
 void fn_80190DF4(SlgUnitStateAtkUnion *arg0)
 {
 
-  extern T_lbl_8056FF88 *gSlgMain;
+  extern SlgMain *gSlgMain;
   void *GnkNew(s32);
   void *HyObject_ctor(void *);
   M2C_UNK HyObject_SetModel(void *, s32);
@@ -736,7 +693,7 @@ void fn_80190DF4(SlgUnitStateAtkUnion *arg0)
   GnuMdlInfo *table;
   GnuMdlInfo_entry *entry;
   u32 index;
-  T_lbl_8056FF88 *mgr;
+  SlgMain *mgr;
   s8 *new_var;
   arg0->f64 = 0.0f;
   if (Actor_IsOne(arg0->f4C))
@@ -886,7 +843,7 @@ void fn_80190DF4(SlgUnitStateAtkUnion *arg0)
   SlgUnit_SetMdlNumber((s32)arg0->f74, 0x26, 0, -1);
   if (arg0->f84)
   {
-    sub = Actor_SubResource((S_Actor_SubResource_8018F848 *)arg0->f74, 0x48);
+    sub = Actor_SubResource((SlgUnit *)arg0->f74, 0x48);
     p = arg0->f74;
     SlgUnit_CreateAbkAttached(p, sub, 0x48, p);
     p = arg0->f74;
@@ -936,7 +893,7 @@ void fn_80190DF4(SlgUnitStateAtkUnion *arg0)
   {
     s32 kind = (Actor_IsOne(arg0->f4C)) ? (0x1B) : (0x1A);
     mgr = gSlgMain;
-    SlgSound_Play(((mgr) ? (mgr->f9C) : (0))->f48, kind, 0, 1, -1, 0.0f);
+    SlgSound_Play((s32)((mgr) ? (mgr->f9C) : (0))->f48, kind, 0, 1, -1, 0.0f);
   }
 }
 
@@ -964,14 +921,14 @@ void fn_801912AC(SlgUnitStateAtkUnion *arg0) {
     fn_801BFC14((s32)arg0->f4C);
 }
 
-void *SlgUnitStateAtkUnion_dtor(S_fn_8019136C_arg0 *arg0, s32 arg1) {
+void *SlgUnitStateAtkUnion_dtor(SlgUnitStateAtkUnion *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            SlgMsgNode_dtor(arg0->f34, 0);
+            SlgMsgNode_dtor(&arg0->f34, 0);
             GnkTask_dtor(arg0, 0);
         }
         if (arg1 > 0) {

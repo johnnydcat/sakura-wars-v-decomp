@@ -1,5 +1,6 @@
 /* Functions from 0x800CD074 to 0x800CF5F4, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/HySysParam.h"
 #include "cls/GnkTask.h"
 #include "cls/SysTaskBase.h"
@@ -1086,10 +1087,10 @@ void *SysMcIcon_dtor(u8 *arg0, s32 arg1) {
         off = 0;
         zero = 0;
         do {
-            p = *(s32 *)(arg0 + (u32)off + 0x8C);
+            p = *(s32 *)(arg0 + (u32)off + offsetof(SysMcIcon, f8C));
             if (p != 0) {
                 GnkMainHeapFree(p, 0);
-                *(s32 *)(arg0 + off + 0x8C) = zero;
+                *(s32 *)(arg0 + off + offsetof(SysMcIcon, f8C)) = zero;
             }
             i++;
             off += 4;
@@ -1102,10 +1103,6 @@ void *SysMcIcon_dtor(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct T_SysMcIcon_Phase2Pre_a_2 {
-    u8 p0[0x8C];
-    void* f8C[1];
-} T_SysMcIcon_Phase2Pre_a_2;
 void SysMcIcon_Phase2Pre(SysMcIcon *arg0) {
  void *GnkNew(s32);
  void *IzFile_ctor(void *,const char *,s32,s32);

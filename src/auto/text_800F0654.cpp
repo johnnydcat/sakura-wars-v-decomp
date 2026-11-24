@@ -1,5 +1,6 @@
 /* Functions from 0x800F0654 to 0x800F0BA0, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/SlgMain.h"
 #include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/SlgUnitDoukokuB.h"
@@ -23,11 +24,6 @@ extern "C" {
 typedef struct SlgUnitDoukokuBStateAtkNormal { Obj803F7CD8_MEMBERS } SlgUnitDoukokuBStateAtkNormal;
 #include "cls/S801A67E0.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-#define T_lbl_8056FF88_MEMBERS \
-    u8 p0[0x88]; \
-    void *f88;
-struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 extern const char lbl_803BC268[];
 extern const f32 lbl_803BC278[];
 extern const f32 lbl_803BC288[];
@@ -118,7 +114,7 @@ void *GnkTask_New(s32);
 /* The small notifier embedded at +0x14 of an actor: its vtable sits at the
    start of the object and slot 1 takes the event id. */
 
-extern T_lbl_8056FF88 *gSlgMain;
+extern SlgMain *gSlgMain;
 
 void *SlgUnitDoukokuB_ctor(SlgUnit *arg0) {
     M2C_UNK SlgUnit_ctor(void *a);
@@ -181,7 +177,7 @@ void SlgUnitDoukokuBStateAtkNormal_Slot58(SlgUnitDoukokuBStateAtkNormal *arg0) {
     f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
     M2C_UNK SlgUnitSys_FlushDamage(void *, s32);
     f32 IzVecDistance(void *, void *);
-    extern T_lbl_8056FF88 *gSlgMain;
+    extern SlgMain *gSlgMain;
     extern T_lbl_8056FFBC *gSlgWork;
 
     extern const f32 lbl_805723AC;    extern const f32 lbl_805723B0;

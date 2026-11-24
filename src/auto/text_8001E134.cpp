@@ -27,30 +27,11 @@ typedef struct T8001E134_x { T8001E134_x_MEMBERS } T8001E134_x;
     u8 p28[0xF8]; \
     struct T_fn_80021654_state *f120;
 typedef struct T80021654_ctx { T80021654_ctx_MEMBERS } T80021654_ctx;
-/* S_Apply_800222C8_8001E134: first parameter of Apply_800222C8 */
-#define S_Apply_800222C8_8001E134_MEMBERS \
-    u8 p0[0xC]; \
-    s32 *fC;
-typedef struct S_Apply_800222C8_8001E134 { S_Apply_800222C8_8001E134_MEMBERS } S_Apply_800222C8_8001E134;
-/* S8001ED08: first parameter of AbkData_HasChunk; merged: S8001ED38, S8001FEB8 */
-#define S8001ED08_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct S8001ED08 { S8001ED08_MEMBERS } S8001ED08;
-/* S80021C58: first parameter of fn_80021C58 */
-#define S80021C58_MEMBERS \
-    u8 p0[0xD0]; \
-    s32 fD0;
-typedef struct S80021C58 { S80021C58_MEMBERS } S80021C58;
-/* S80022298: first parameter of AbkLightServer_GetStackDepth */
-#define S80022298_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14;
-typedef struct S80022298 { S80022298_MEMBERS } S80022298;
-/* S800222C8: first parameter of AbkLightServer_ApplyLight */
-#define S800222C8_MEMBERS \
-    u32 f0;
-typedef struct S800222C8 { S800222C8_MEMBERS } S800222C8;
+/* S80022C50: first parameter of Apply_800222C8 */
+/* AbkData: first parameter of AbkData_HasChunk; merged: S8001ED38, S8001FEB8 */
+/* AbkObject: first parameter of fn_80021C58 */
+/* AbkLightServer: first parameter of AbkLightServer_GetStackDepth */
+/* AbkLightServer: first parameter of AbkLightServer_ApplyLight */
 /* S8002128C_mgr: pointer type inferred from use (tinf): AbkObject_Calc:mgr */
 #define S8002128C_mgr_MEMBERS \
     u8 p0[0x24]; \
@@ -64,9 +45,6 @@ typedef struct T_fn_80020754_arg3 T_fn_80020754_arg3;
 typedef struct T_fn_80020AB4_first T_fn_80020AB4_first;
 typedef struct T_fn_80020AB4_second T_fn_80020AB4_second;
 typedef struct T_fn_80021654_state T_fn_80021654_state;
-typedef struct T_fn_800222A0_arg0 T_fn_800222A0_arg0;
-/* T_LightTbl80022134: the light server's slot table (T_fn_800222A0_arg0.fC): 8 slots */
-typedef struct T_LightTbl80022134 { u8 p0[0x4]; s32 f4[8]; u8 p24[0x8]; s32 f2C[8]; s32 f4C[8]; } T_LightTbl80022134;
 typedef struct T_fn_80020754_arg1 T_fn_80020754_arg1;
 typedef struct T_8001E134_24 T_8001E134_24;
 typedef struct T_8001E134_25 T_8001E134_25;
@@ -91,13 +69,13 @@ struct T_fn_8001F974_q { T_fn_8001F974_q_MEMBERS };
     u8 p0[0x80]; \
     s32 f80; \
     u32 f84; \
-    struct S800222C8 **f88; \
+    struct AbkLightServer **f88; \
     u32 f8C; \
-    struct S800222C8 **f90; \
+    struct AbkLightServer **f90; \
     u32 f94; \
-    struct S800222C8 **f98; \
+    struct AbkLightServer **f98; \
     u32 f9C; \
-    struct S800222C8 **fA0;
+    struct AbkLightServer **fA0;
 struct T_fn_80020070_arg1 { T_fn_80020070_arg1_MEMBERS };
 #define T_fn_80020754_arg3_MEMBERS \
     s32 f0; \
@@ -130,11 +108,6 @@ struct T_fn_80020AB4_second { T_fn_80020AB4_second_MEMBERS };
     u8 p47[0x5]; \
     s8 f4C;
 struct T_fn_80021654_state { T_fn_80021654_state_MEMBERS };
-#define T_fn_800222A0_arg0_MEMBERS \
-    s32 f0; \
-    u8 p4[0x8]; \
-    struct T_LightTbl80022134 *fC;
-struct T_fn_800222A0_arg0 { T_fn_800222A0_arg0_MEMBERS };
 typedef struct T_fn_80020754_arg1 {
     u8 p0[0x8];
     s32 f8;
@@ -214,13 +187,11 @@ struct DelObj4 {
 
 static inline void CallVTask03(GnkTaskV *p) { p->m803ABC68(); } 
 
-/* LightRec8001E134: one 0x6C-byte entry of the light server's state stack */
-typedef struct LightRec8001E134 { u8 p0[0x24]; s32 f24; u8 p28[0x44]; } LightRec8001E134;
 typedef struct UnkStack80021FC4 {
     s32 flags;
     u8 pad4[4];
-    LightRec8001E134 *base;
-    LightRec8001E134 *cur;
+    Obj803E5170_joint *base;
+    Obj803E5170_joint *cur;
     s32 max;
     s32 count;
 } UnkStack80021FC4;
@@ -251,14 +222,14 @@ static inline void SetAll_800222C8(S80362C34 *obj, s32 val) {
     HyLightSet_SetAmbient(obj->f180, val);
 }
 
-static inline void Apply_800222C8(S_Apply_800222C8_8001E134 *self, s32 slot) {
+static inline void Apply_800222C8(AbkLightServer *self, s32 slot) {
     extern T80021654_ctx *gHyCurrentEnv;
 
     if (slot < 8) {
-        s32 val = self->fC[slot + 1];
+        s32 val = (s32)self->fC->f4[slot];
         SetSlot_800222C8((S80362C34 *)gHyCurrentEnv, slot, val);
     } else {
-        SetAll_800222C8((S80362C34 *)gHyCurrentEnv, *self->fC);
+        SetAll_800222C8((S80362C34 *)gHyCurrentEnv, (s32)self->fC->f0);
     }
 }
 
@@ -596,12 +567,12 @@ return 1;
 return 0;
 }
 
-s32 AbkData_HasChunk(S8001ED08 *arg0) {
+s32 AbkData_HasChunk(AbkData *arg0) {
     s32 AbkGetABDASubChunk(s32, u32);
     return ((s32 (*)(s32))AbkGetABDASubChunk)(arg0->f8) != 0;
 }
 
-u32 AbkData_GetChunkCount(S8001ED08 *arg0) {
+u32 AbkData_GetChunkCount(AbkData *arg0) {
     u32 AbkGetABDAChunkCount(AbkData *);
     AbkData *temp;
 
@@ -987,7 +958,7 @@ void *AbkData_GetResource(AbkData *arg0, s32 arg1) {
     return arg0->f1C_v[arg1];
 }
 
-void AbkData_GetChunkId(S8001ED08 *arg0) {
+void AbkData_GetChunkId(AbkData *arg0) {
     M2C_UNK AbkGetABDASubChunkId(T_fn_8001E134_arg0 *, u32);
     ((M2C_UNK (*)(s32))AbkGetABDASubChunkId)(arg0->f8);
 }
@@ -1688,7 +1659,7 @@ void AbkAction_ResetParams(void) {
 
 }
 
-s32 fn_80021C58(S80021C58 *arg0) {
+s32 fn_80021C58(AbkObject *arg0) {
     s32 IzHeap_Alloc(s32, M2C_UNK, M2C_UNK);
     M2C_UNK IzMtx_Identity(void*);
     extern s32 gAbkWorkHeap;
@@ -1813,10 +1784,10 @@ void AbkLightServer_Setup(AbkLightServer *arg0, s32 arg1) {
 }
 
 s32 AbkLightServer_Push(UnkStack80021FC4 *arg0) {
-    void AbkLightServer_PushLight(void *, LightRec8001E134 *, LightRec8001E134 *);
+    void AbkLightServer_PushLight(void *, Obj803E5170_joint *, Obj803E5170_joint *);
     void IzWarning(u8 *, ...);
     s32 n;
-    LightRec8001E134 *base;
+    Obj803E5170_joint *base;
 
     if (arg0->flags & 0x40000000) {
         return 0;
@@ -1834,7 +1805,7 @@ s32 AbkLightServer_Push(UnkStack80021FC4 *arg0) {
 }
 
 s32 AbkLightServer_Pop(UnkStack80021FC4 *arg0) {
-    void AbkLightServer_PopLight(void *, LightRec8001E134 *, s32);
+    void AbkLightServer_PopLight(void *, Obj803E5170_joint *, s32);
     void IzWarning(u8 *, ...);
     s32 n;
 
@@ -1868,7 +1839,7 @@ s32 AbkLightServer_IsAmbientFree(AbkData *arg0) {
     return 1;
 }
 
-s32 AbkLightServer_AllocLight(T_fn_800222A0_arg0 *arg0) {
+s32 AbkLightServer_AllocLight(AbkLightServer *arg0) {
  s32 i,result;
  if(arg0->f0&0x40000000) return -1;
  result=-1;
@@ -1882,12 +1853,12 @@ s32 AbkLightServer_AllocLight(T_fn_800222A0_arg0 *arg0) {
  return result;
 }
 
-s32 AbkLightServer_GetStackDepth(S80022298 *arg0) {
+s32 AbkLightServer_GetStackDepth(AbkLightServer *arg0) {
     return arg0->f14;
 }
 
-void AbkLightServer_SetLightEnable(T_fn_800222A0_arg0 *arg0, s32 arg1, s32 arg2) {
-    T_LightTbl80022134 *temp_r3;
+void AbkLightServer_SetLightEnable(AbkLightServer *arg0, s32 arg1, s32 arg2) {
+    Obj803E5170_joint *temp_r3;
 
     if (!(arg0->f0 & 0x40000000)) {
         temp_r3 = arg0->fC;
@@ -1897,18 +1868,18 @@ void AbkLightServer_SetLightEnable(T_fn_800222A0_arg0 *arg0, s32 arg1, s32 arg2)
     }
 }
 
-void AbkLightServer_ApplyLight(S800222C8 *arg0, s32 arg1) {
+void AbkLightServer_ApplyLight(AbkLightServer *arg0, s32 arg1) {
     if ((arg0->f0 & 0x40000000) || arg1 < 0) {
         return;
     }
-    Apply_800222C8((S_Apply_800222C8_8001E134 *)arg0, arg1);
+    Apply_800222C8(arg0, arg1);
 }
 
 void AbkLightServer_CreateLights(void *arg0);
 
-void AbkLightServer_PushLight(void *arg0, LightRec8001E134 *arg1, LightRec8001E134 *arg2);
+void AbkLightServer_PushLight(void *arg0, Obj803E5170_joint *arg1, Obj803E5170_joint *arg2);
 
-void AbkLightServer_PopLight(void *arg0, LightRec8001E134 *arg1, s32 arg2);
+void AbkLightServer_PopLight(void *arg0, Obj803E5170_joint *arg1, s32 arg2);
 
 void AbkLightServer_ReleaseLights(void *arg0);
 

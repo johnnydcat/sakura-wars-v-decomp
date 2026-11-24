@@ -104,14 +104,18 @@ extern Obj803ED438_Ptmf SysOption_State1_pmf;
 
 s32 LdCatalog_IsItemLocked(LdCatalog *arg0, s32 arg1, s32 arg2);
 
-typedef struct V_call_8001B480_arg0__f98 {
-    u8 p0[0x120];
-    s32 f120;
-} V_call_8001B480_arg0__f98;
+typedef struct Obj803F72C0_f98 {
+    u8 p0[0xE8];
+    s32 fE8;
+    u8 pEC[0x4];
+    u32 fF0;
+    u8 pF4[0x2C];
+    VMotion *f120;
+} Obj803F72C0_f98;
 static inline void call_8001B480(LdCatalog *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    V_call_8001B480_arg0__f98 *self = (V_call_8001B480_arg0__f98 *)arg0->f98;
+    Obj803F72C0_f98 *self = arg0->f98;
     M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
-    s32 temp_r3 = self->f120;
+    s32 temp_r3 = (s32)self->f120;
 
     if (temp_r3 != 0) {
         AbkPlayer_SetCurrentMomlistId(temp_r3, arg1, arg2, arg3);
@@ -466,7 +470,7 @@ void LdCatalog_Phase2Pre(LdCatalog *arg0)
         }
       }
       slot = (col << 2) + row;
-      M2C_FIELD((arg0->fBC), void **, slot) = p;
+      *(void **)((u8 *)arg0->fBC + slot) = p;
       while (!HyTexture_IsReady(*((void **) ((*new_var) + (((u32)arg0->fBC))))))
       {
         OSSleepTicks((u64) (((*((u32 *) 0x800000f8)) / 4) / 1000000));
@@ -535,14 +539,6 @@ typedef struct V_LdCatalog_SetPageThumbnails_arg0__f94 {
     u8 p8[0x2C];
     s32 f34;
 } V_LdCatalog_SetPageThumbnails_arg0__f94;
-typedef struct Obj803F72C0_f98 {
-    u8 p0[0xE8];
-    s32 fE8;
-    u8 pEC[0x4];
-    u32 fF0;
-    u8 pF4[0x2C];
-    VMotion *f120;
-} Obj803F72C0_f98;
 void LdCatalog_SetPageThumbnails(LdCatalog *arg0, s32 arg1) {
     M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
     M2C_UNK AbkData_SetResource(s32, s32, s32, s32, s32, s32);
@@ -575,7 +571,7 @@ void LdCatalog_SetPageThumbnails(LdCatalog *arg0, s32 arg1) {
         }
         rowoff = row * 36;
         for (j = 0, column = 0; j < 9; j++, column += 4) {
-            id = j + M2C_FIELD(four, s32 *, ((s32)arg0->f21C));
+            id = j + *(s32 *)((u32)four + (u32)arg0->f21C);
             index = j + nine;
             entry = *(s32 *)(((u8 *)arg0->fBC) + rowoff + column);
             if (entry != 0) {

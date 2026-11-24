@@ -1,5 +1,7 @@
 /* Functions from 0x801FF814 to 0x802007B8, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/Variant.h"
+#include "cls/ScrProcess.h"
 #include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 #include "cpp/GnkTask.hpp"
@@ -122,7 +124,6 @@ typedef struct Obj8040A0B8_f9C Obj8040A0B8_f9C;
 typedef struct Obj8040A0E8_f98 Obj8040A0E8_f98;
 typedef struct Obj8040A0F4_f98 Obj8040A0F4_f98;
 typedef struct T_AdvFace_CmdLipsFace_p T_AdvFace_CmdLipsFace_p;
-typedef struct T_AdvFace_CmdLipsFace_obj T_AdvFace_CmdLipsFace_obj;
 typedef struct T_AdvFace_Draw_arg1 T_AdvFace_Draw_arg1;
 typedef struct T_AdvFace_CmdLipsFace_p_f38 T_AdvFace_CmdLipsFace_p_f38;
 typedef struct T_801FF814_9 T_801FF814_9;
@@ -142,10 +143,6 @@ struct Obj8040A0F4_f98 { Obj8040A0F4_f98_MEMBERS };
     u8 p0[0x38]; \
     struct T_AdvFace_CmdLipsFace_p_f38 *f38;
 struct T_AdvFace_CmdLipsFace_p { T_AdvFace_CmdLipsFace_p_MEMBERS };
-#define T_AdvFace_CmdLipsFace_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_AdvFace_CmdLipsFace_obj { T_AdvFace_CmdLipsFace_obj_MEMBERS };
 #define T_AdvFace_Draw_arg1_MEMBERS \
     u8 p0[0x74]; \
     u32 f74;
@@ -447,9 +444,11 @@ void AdvFace_CmdFace(Obj8040A0D0 *arg0) {
         } else {
             AdvFace_ReleaseFaces((AdvFace *)arg0);
         }
-        obj = (T_AdvFace_CmdFace_obj *)sp1C;
-        if (obj != NULL) {
-            if (--obj->f8 == 0) IzFree(obj, 0);
+        {
+        VariantObj *vobj = (VariantObj *)sp1C;
+        if (vobj != NULL) {
+            if (--vobj->f8 == 0) IzFree(vobj, 0);
+        }
         }
         MrsUnit_PostCommandWait0(arg0, (arg0->f98)->f38, 0x1131002);
         arg0->f58++;
@@ -457,8 +456,8 @@ void AdvFace_CmdFace(Obj8040A0D0 *arg0) {
     case 4:
         p = arg0->f38;
         if (p) {
-            obj = (T_AdvFace_CmdFace_obj *)ScrSystem_FindProcess(ScrSystem_Get(), p);
-            if (obj) obj->f1C--;
+            ScrProcess *proc = (ScrProcess *)ScrSystem_FindProcess(ScrSystem_Get(), p);
+            if (proc) proc->f1C--;
         }
         sp10 = 0;
         MrsUnit_SetResult(arg0, &sp10);
@@ -476,9 +475,11 @@ void AdvFace_CmdFace(Obj8040A0D0 *arg0) {
         } else {
             AdvFace_ReleaseFaces((AdvFace *)arg0);
         }
-        obj = (T_AdvFace_CmdFace_obj *)sp18;
-        if (obj != NULL) {
-            if (--obj->f8 == 0) IzFree(obj, 0);
+        {
+        VariantObj *vobj = (VariantObj *)sp18;
+        if (vobj != NULL) {
+            if (--vobj->f8 == 0) IzFree(vobj, 0);
+        }
         }
         spC = 1;
         MrsUnit_PostCommandWait1((void *)arg0, ((s32)arg0->f9C), 0x10001001, &spC);
@@ -487,8 +488,8 @@ void AdvFace_CmdFace(Obj8040A0D0 *arg0) {
     case 12:
         p = arg0->f38;
         if (p) {
-            obj = (T_AdvFace_CmdFace_obj *)ScrSystem_FindProcess(ScrSystem_Get(), p);
-            if (obj) obj->f1C--;
+            ScrProcess *proc = (ScrProcess *)ScrSystem_FindProcess(ScrSystem_Get(), p);
+            if (proc) proc->f1C--;
         }
         sp8 = 0;
         MrsUnit_SetResult(arg0, &sp8);
@@ -620,7 +621,7 @@ void AdvFace_CmdLipsFace(Obj8040A100 *arg0) {
     s32 spC;
     s32 sp8;
     T_AdvFace_CmdLipsFace_p *p;
-    T_AdvFace_CmdLipsFace_obj *obj;
+    VariantObj *obj;
 
     switch (arg0->f58) {
     case 0:
@@ -642,7 +643,7 @@ void AdvFace_CmdLipsFace(Obj8040A100 *arg0) {
         } else {
             AdvFace_ReleaseFaces((AdvFace *)arg0);
         }
-        obj = (T_AdvFace_CmdLipsFace_obj *)sp14;
+        obj = (VariantObj *)sp14;
         if (obj != NULL) {
             if (--obj->f8 == 0) {
                 IzFree(obj, 0);

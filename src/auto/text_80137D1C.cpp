@@ -1,5 +1,6 @@
 /* Functions from 0x80137D1C to 0x8013843C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/SlgMain.h"
 #include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/SlgThinkBase.h"
@@ -7,11 +8,7 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S_SelValue8013AC4C_80137D1C: first parameter of SelValue8013AC4C */
-#define S_SelValue8013AC4C_80137D1C_MEMBERS \
-    u8 p0[0x21C]; \
-    struct GnuMdlInfo *f21C;
-typedef struct S_SelValue8013AC4C_80137D1C { S_SelValue8013AC4C_80137D1C_MEMBERS } S_SelValue8013AC4C_80137D1C;
+/* SlgUnit: first parameter of SelValue8013AC4C */
 /* SlgFreeCursorUnit: first parameter of SelectionIsInactive */
 /* SlgUnitHellThinker: vtable SlgUnitHellThinker_vtbl (auto/text_80137D1C.c) */
 #define Obj803FFDC0_MEMBERS \
@@ -22,14 +19,9 @@ typedef struct SlgUnitHellThinker { Obj803FFDC0_MEMBERS } SlgUnitHellThinker;
 #include "cls/SlgFreeCursorUnit.h"
 #include "cls/SlgThinkCtrl.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-#define T_lbl_8056FF88_MEMBERS \
-    u8 p0[0x88]; \
-    void *f88;
-struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 #define T_lbl_8056FF40_MEMBERS \
     u8 p0[0x80]; \
     u64 f80;
@@ -157,7 +149,7 @@ M2C_UNK GnkDelete(void *);
 
 M2C_UNK SlgUnit_DeleteAbk(s32, s32);
 
-extern T_lbl_8056FF88 *gSlgMain;
+extern SlgMain *gSlgMain;
 
 M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
@@ -234,7 +226,7 @@ f32 GnuValue_GetFloat(s32);
 M2C_UNK SlgUnit_RequestState(void *,s32,s32,s32,s32,f32);
 M2C_UNK SlgUnit_IsAbkFinished(s32,s32);
 M2C_UNK SlgUnit_SetMdlNumber(s32,s32,s32,s32);
-extern T_lbl_8056FF88 *gSlgMain;extern T_lbl_8056FFBC *gSlgWork;
+extern SlgMain *gSlgMain;extern T_lbl_8056FFBC *gSlgWork;
 
 void **scan;
 u32 *count;
@@ -255,9 +247,9 @@ SlgUnit_RequestState(arg0->f2C,6,0,0,1,0.0f);
 arg0->f34++;
 case 1:
 stage=gSlgWork;
-count=(u32 *)stage->fBB4;
+count=&stage->fBB0+1;
 *--count=0;
-selected=(void**)&stage->fBB0;
+selected=(void**)&stage->fBB4[-1];
 selected++;
 total=gSlgWork->f3B4;
 scan=(void**)(gSlgWork->f228);
@@ -411,7 +403,7 @@ void SlgUnitKodoku_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void * SlgUnitKodoku_ctor(void *arg0);
 
-static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80137D1C *owner, s32 id, s32 variant) {
+static inline s32 SelValue8013AC4C(SlgUnit *owner, s32 id, s32 variant) {
     GnuMdlInfo_entry *entry;
     u32 index;
     GnuMdlInfo *table;

@@ -1,5 +1,6 @@
 /* Functions from 0x80199F04 to 0x8019A0C4, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/SlgMain.h"
 #include "cpp/SlgUnit.hpp"
 
 extern "C" {
@@ -19,11 +20,6 @@ typedef const void *Arg801A64EC;
     s32 f60;
 typedef struct S_fn_80197728_80199F04 { S_fn_80197728_80199F04_MEMBERS } S_fn_80197728_80199F04;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-#define T_lbl_8056FF88_MEMBERS \
-    u8 p0[0x9C]; \
-    void *f9C;
-struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC_2 T_lbl_8056FFBC_2;
 /* what gSlgWork->f50 points to: 0x10-byte per-unit records at 0x220 */
@@ -39,7 +35,7 @@ extern T_lbl_8056FFBC_2 *gSlgWork;
 
 M2C_UNK IzTask_Phase2Pre();
 
-extern T_lbl_8056FF88 *gSlgMain;
+extern SlgMain *gSlgMain;
 
 M2C_UNK fn_801BFED8(void *, s32);
 
@@ -93,7 +89,7 @@ s32 SlgUnit_CreateStatusGauge(void *);
 void SlgUnitStatusGauge_Start(void *);
 void *SlgUnitStateYell_ctor(SlgUnitStateYell *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     
-    extern T_lbl_8056FF88 *gSlgMain;
+    extern SlgMain *gSlgMain;
     
     s32 value;
     s32 index;

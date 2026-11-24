@@ -1,5 +1,6 @@
 /* Functions from 0x80199648 to 0x80199E2C, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/SlgMain.h"
 #include "local/offsetof.h"
 #include "cls/GameState.h"
 #include "cls/GnuMdlInfo.h"
@@ -30,19 +31,10 @@ typedef struct T80199718_data { T80199718_data_MEMBERS } T80199718_data;
     void *fB50[1];
 typedef struct S80199718_list { S80199718_list_MEMBERS } S80199718_list;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_fn_801996B4_arg0 T_fn_801996B4_arg0;
 typedef struct T_fn_80199718_current T_fn_80199718_current;
-typedef struct T_fn_80199718_other T_fn_80199718_other;
-typedef struct T_fn_80199718_obj T_fn_80199718_obj;
-typedef struct T_80199648_12 T_80199648_12;
-#define T_lbl_8056FF88_MEMBERS \
-    u8 p0[0x9C]; \
-    struct T_fn_80199718_NULL *f9C;
-struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x50]; \
     struct T_fn_80199718_f50 * f50; \
@@ -60,30 +52,12 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-typedef struct T_fn_801996B4_arg0 {
-    u8 p0[0x4C];
-    Obj80406E20V *f4C;
-    u8 p50[0x14];
-    s32 f64;
-} T_fn_801996B4_arg0;
 #define T_fn_80199718_current_MEMBERS \
     u8 p0[0x90]; \
     s32 f90; \
     u8 p94[0x3D0]; \
     void *f464;
 struct T_fn_80199718_current { T_fn_80199718_current_MEMBERS };
-#define T_fn_80199718_other_MEMBERS \
-    u8 p0[0x94]; \
-    s32 f94;
-struct T_fn_80199718_other { T_fn_80199718_other_MEMBERS };
-#define T_fn_80199718_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_80199718_obj { T_fn_80199718_obj_MEMBERS };
-#define T_80199648_12_MEMBERS \
-    u8 p0[0x48]; \
-    s32 f48;
-struct T_80199648_12 { T_80199648_12_MEMBERS };
 
 typedef const void *Arg801A64EC;
 
@@ -95,7 +69,7 @@ extern T_lbl_8056FFBC *gSlgWork;
 
 M2C_UNK IzTask_Phase2Pre();
 extern T_lbl_8056FF68 *gSlgFlag;
-extern T_lbl_8056FF88 *gSlgMain;
+extern SlgMain *gSlgMain;
 
 s32 SlgUnit_IsAbkFinished(const void *, s32);
 
@@ -142,7 +116,7 @@ extern void SlgMsgNode_OnMessage();
 extern void SlgUnitStateBase_CanChangeState();
 M2C_UNK SlgUnitStateRecover_dtor(s32);
 void SlgUnitStateRecover_Kill(void);
-void SlgUnitStateRecover_Slot4C(T_fn_801996B4_arg0 *arg0);
+void SlgUnitStateRecover_Slot4C(SlgUnitStateRecover *arg0);
 void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0);
 void SlgUnitStateRecover_Phase3Pre(void *arg0);
 void SlgUnitStateRecover_dtor_thunk(s32 arg0);
@@ -183,12 +157,12 @@ void SlgUnitStateRecover_Kill(void) {
 }
 
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
-void SlgUnitStateRecover_Slot4C(T_fn_801996B4_arg0 *arg0) {
+void SlgUnitStateRecover_Slot4C(SlgUnitStateRecover *arg0) {
     SlgUnit_StopVibration((s32)arg0->f4C);
     if (arg0->f64 != 0) {
         SysRequestAdvSE(0x1B, 0, 0);
     }
-    arg0->f4C->m8019A3D0(0x24);
+    ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x24);
 }
 
 typedef struct T_fn_80199718_f50 {
@@ -197,10 +171,6 @@ typedef struct T_fn_80199718_f50 {
 } T_fn_80199718_f50;
 
 
-typedef struct T_fn_80199718_NULL {
-    u8 pad0[0x48];
-    s32 f48;
-} T_fn_80199718_NULL;
 void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
     M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
     M2C_UNK fn_801A64EC(void *, s32);
@@ -217,7 +187,7 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
     M2C_UNK ScrWriteFlag(s32, s32, void *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FFBC *gSlgWork;
-    extern T_lbl_8056FF88 *gSlgMain;
+    extern SlgMain *gSlgMain;
     extern T_lbl_8056FFC8 *gSlgRoot;
     extern T_lbl_8056FF68 *gSlgFlag;
     extern s32 lbl_8056FF6C;
@@ -225,7 +195,7 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
     S80199718_list *list;
     T80199718_data *data;
     T_Obj80405CD0_4C *who;
-    T_80199648_12 *self;
+    Obj80405F50_f9C *self;
     struct {u32 value;} i;
     T80199718_data *actor;
     T_fn_80199718_current *current;
@@ -237,7 +207,7 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
     s32 base;
     s32 value;
  s32 finalValue;
-    T_fn_80199718_obj *obj;
+    VariantObj *obj;
     BOOL inRange;
 
     IzTask_Phase1Pre();
@@ -309,7 +279,7 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
                 SlgUnitStatusGauge_Start(current->f464);
             }
             if (!(arg0->f48 & 0x11)) {
-                SlgSound_Play((gSlgMain != NULL ? gSlgMain->f9C : (T_fn_80199718_NULL *)NULL)->f48, 0x14, 0, 1, -1, 0.0f);
+                SlgSound_Play((s32)(gSlgMain != NULL ? gSlgMain->f9C : (Obj80405F50_f9C *)NULL)->f48, 0x14, 0, 1, -1, 0.0f);
             }
             if (!(arg0->f48 & 0x101)) {
                 SlgUnit_Vibrate(arg0->f4C, 2);
@@ -326,7 +296,7 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
                 if (2 <= kind) { if (7 > kind) inRange = 1; }
                 if (inRange) {
                     s32 kind2;
-                    T_fn_80199718_other *other = (T_fn_80199718_other *)((list->fB50[arg0->f6C]));
+                    SlgUnit *other = (SlgUnit *)((list->fB50[arg0->f6C]));
                     if ((void *)p != other) {
                         inRange = 0;
                         kind2 = other->f94;
@@ -339,10 +309,10 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
                                 if (a.type == 0) value = a.value.i;
                                 else if (a.type == 1) value = (s32)a.value.f;
                                 else value = 0;
-                                if (&a.obj != NULL) { obj = (T_fn_80199718_obj *)a.obj; if (obj && --obj->f8 == 0) IzFree(obj, 0); }
+                                if (&a.obj != NULL) { obj = a.obj_r; if (obj && --obj->f8 == 0) IzFree(obj, 0); }
                                 b.obj = NULL; b.value.i = base + value; b.type = 0;
                                 ScrWriteFlag(1, id, &b);
-                                if (&b.obj != NULL) { obj = (T_fn_80199718_obj *)b.obj; if (obj && --obj->f8 == 0) IzFree(obj, 0); }
+                                if (&b.obj != NULL) { obj = b.obj_r; if (obj && --obj->f8 == 0) IzFree(obj, 0); }
                                 arg0->f64 = 1;
                             }
                         }
@@ -392,7 +362,7 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
         if (ok && SlgUnit_IsAbkFinished(arg0->f4C, 0x13)) {
             if (!Actor_IsOne(arg0->f4C)) {
                 T_Obj80405CD0_4C *p = arg0->f4C;
-                self = (T_80199648_12 *)p->f1A8;
+                self = (Obj80405F50_f9C *)p->f1A8;
                 if (!(self->f48 == 0 ? 1 : (p->fB0 & 0x80000000))) {
                     return;
                 }

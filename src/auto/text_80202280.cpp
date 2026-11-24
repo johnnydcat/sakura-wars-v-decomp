@@ -1,5 +1,7 @@
 /* Functions from 0x80202280 to 0x80205688, a part of text_80200D74.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/MrsResource.h"
+#include "cls/Variant.h"
 #include "cls/HySysParam.h"
 #include "cls/Obj8040A4D0.h"
 #include "cls/MrsUnit.h"
@@ -12,7 +14,7 @@ s32 MrsUnit_PostCommand0(s32, s32);
 /* Obj8040A4B8: object behind AdvLogWin_Init:arg0 (inferred from its accesses, s51) */
 /* T802030EC_arg1: object behind fn_802030EC:arg1 (inferred from its accesses, s51) */
 #define T802030EC_arg1_MEMBERS \
-    struct T_fn_802030EC_p *f0; \
+    struct Obj8040A478_entry *f0; \
     u8 p4[0x8]; \
     GnuSpriteParts *fC; \
     GnuSpriteParts *f10; \
@@ -22,35 +24,16 @@ s32 MrsUnit_PostCommand0(s32, s32);
 typedef struct T802030EC_arg1 { T802030EC_arg1_MEMBERS } T802030EC_arg1;
 /* T80203208_arg1: object behind fn_80203208:arg1 (inferred from its accesses, s51) */
 #define T80203208_arg1_MEMBERS \
-    struct T_fn_802030EC_p *f0; \
+    struct Obj8040A478_entry *f0; \
     u8 p4[0x8]; \
-    struct V_fn_80203208_arg1__fC * fC; \
+    struct GnuSpriteParts * fC; \
     GnuSpriteParts *f10; \
     u8 p14[0xC]; \
     f32 f20; \
     s32 f24;
 typedef struct T80203208_arg1 { T80203208_arg1_MEMBERS } T80203208_arg1;
-/* T80203324_p: object behind fn_80203324:p (inferred from its accesses, s51) */
-#define T80203324_p_MEMBERS \
-    u8 p0[0x74]; \
-    s32 f74; \
-    s32 f78; \
-    s32 f7C; \
-    s32 f80; \
-    u8 p84[0x1C]; \
-    f32 fA0; \
-    u8 pA4[0x4C]; \
-    u32 fF0;
-typedef struct T80203324_p { T80203324_p_MEMBERS } T80203324_p;
-/* T_AdvLogWin_Phase2Pre_p: object behind CallObjV34:p, AdvLogWin_Phase2Pre:p (inferred from its accesses, s51) */
-#define T_AdvLogWin_Phase2Pre_p_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4; \
-    u8 p8[0x98]; \
-    f32 fA0; \
-    u8 pA4[0x4C]; \
-    u32 fF0;
-typedef struct T_AdvLogWin_Phase2Pre_p { T_AdvLogWin_Phase2Pre_p_MEMBERS } T_AdvLogWin_Phase2Pre_p;
+/* GnuSpriteParts: object behind fn_80203324:p (inferred from its accesses, s51) */
+/* GnuSpriteParts: object behind CallObjV34:p, AdvLogWin_Phase2Pre:p (inferred from its accesses, s51) */
 /* T_AdvLogWin_CmdStart_p: object behind AdvLogWin_CmdStart:p (inferred from its accesses, s51) */
 #define T_AdvLogWin_CmdStart_p_MEMBERS \
     u8 p0[0x4]; \
@@ -63,12 +46,7 @@ typedef struct T_AdvLogWin_Phase2Pre_p { T_AdvLogWin_Phase2Pre_p_MEMBERS } T_Adv
     s32 f48; \
     s32 f4C;
 typedef struct T_AdvLogWin_CmdStart_p { T_AdvLogWin_CmdStart_p_MEMBERS } T_AdvLogWin_CmdStart_p;
-/* T_AdvLogWin_CmdDisplay_item: object behind AdvLogWin_CmdDisplay:item (inferred from its accesses, s51) */
-#define T_AdvLogWin_CmdDisplay_item_MEMBERS \
-    u8 p0[0x2]; \
-    s16 f2; \
-    s32 f4;
-typedef struct T_AdvLogWin_CmdDisplay_item { T_AdvLogWin_CmdDisplay_item_MEMBERS } T_AdvLogWin_CmdDisplay_item;
+/* Obj8040A478_entry: object behind AdvLogWin_CmdDisplay:item (inferred from its accesses, s51) */
 /* S_Menu_Repeat_80202280: first parameter of Menu_Repeat; merged: S_Menu_Trigger_80202280 */
 #define S_Menu_Repeat_80202280_MEMBERS \
     u8 p0[0x4]; \
@@ -114,14 +92,14 @@ typedef struct Obj8040A4C4 {
             u8 fA4[0x4];
             struct T_80202280_17 *fA8;
             struct T_80202280_17 *fAC;
-            T80203324_p *fB0;
-            T80203324_p *fB4;
-            T80203324_p *fB8;
+            GnuSpriteParts *fB0;
+            GnuSpriteParts *fB4;
+            GnuSpriteParts *fB8;
             u8 pBC[0x4];
             f32 fC0;
             u8 pC4[0x2C];
             u8 fF0[0x7C];
-            T_AdvLogWin_CmdDisplay_item *f16C;
+            Obj8040A478_entry *f16C;
             u8 p170[0x18];
             u8 p188[0x4];
             u8 p18C[0xD0];
@@ -135,7 +113,7 @@ typedef struct Obj8040A4C4 {
     f32 f1134;
     s32 f1138;
     f32 f113C;
-    struct T_80202280_14 *f1140;
+    struct MrsSpriteRes *f1140; /* the MrsSpriteRes (MrsSpriteRes_ctor in CmdStart) */
     u8 p1144[0x8];
     s32 f114C;
     s32 f1150;
@@ -162,10 +140,8 @@ struct Pool_lbl_803C9200 {
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj8040A478_f98_f38 Obj8040A478_f98_f38;
 typedef struct T_RcStr_Release_str T_RcStr_Release_str;
-typedef struct T_fn_802030EC_p T_fn_802030EC_p;
 typedef struct T_AdvLogWin_SaveHsl_cursor T_AdvLogWin_SaveHsl_cursor;
 typedef struct T_80202280_13 T_80202280_13;
-typedef struct T_80202280_14 T_80202280_14;
 typedef struct T_80202280_15 T_80202280_15;
 typedef struct T_80202280_17 T_80202280_17;
 #define Obj8040A478_f98_f38_MEMBERS \
@@ -177,10 +153,6 @@ struct Obj8040A478_f98_f38 { Obj8040A478_f98_f38_MEMBERS };
     s8 fC[4]; /* the characters */
 struct T_RcStr_Release_str { T_RcStr_Release_str_MEMBERS };
 typedef Obj8040A478_rec T_AdvLogWin_SetLine_pp;
-#define T_fn_802030EC_p_MEMBERS \
-    u8 p0[0x2]; \
-    s16 f2;
-struct T_fn_802030EC_p { T_fn_802030EC_p_MEMBERS };
 #define T_AdvLogWin_SaveHsl_cursor_MEMBERS \
     u8 p0[0x4]; \
     u8 f4[0x1154]; \
@@ -200,10 +172,6 @@ struct T_AdvLogWin_SaveHsl_cursor { T_AdvLogWin_SaveHsl_cursor_MEMBERS };
     s32 f24; \
     s32 f28;
 struct T_80202280_13 { T_80202280_13_MEMBERS };
-#define T_80202280_14_MEMBERS \
-    u8 p0[0x38]; \
-    void *f38;
-struct T_80202280_14 { T_80202280_14_MEMBERS };
 #define T_80202280_15_MEMBERS \
     u8 p0[0x38]; \
     struct T_80202280_13 *f38;
@@ -566,7 +534,7 @@ void AdvLogWin_StopVoice(Obj8040A4C4 *arg0) {
 }
 
 s32 fn_802027D4(Obj8040A4C4 *arg0, s32 arg1) {
-    T_fn_802030EC_p *MrsMesLog_GetEntry(s32, s32);
+    Obj8040A478_entry *MrsMesLog_GetEntry(s32, s32);
 
     if (MrsMesLog_GetEntry(arg0->f117C, arg1) == NULL) {
         return 0;
@@ -626,7 +594,7 @@ void AdvLogWin_UpdateLines(s32 arg0) {
 void AdvLogWin_SetLine(Obj8040A4C4 *arg0, s32 arg1) {
     void GnuTextBuf_Clear(void *);
     s32 MrsMesLog_GetCount(s32);
-    T_fn_802030EC_p *MrsMesLog_GetEntry(s32, s32);
+    Obj8040A478_entry *MrsMesLog_GetEntry(s32, s32);
     s8 *MrsMesLog_GetString(s32, s32);
     void GnuTextGtpaInitParam(void *, s32, s32);
     void GnuTextGtpaPrint(void *, s32, s32);
@@ -759,7 +727,7 @@ void *GnuSpriteParts_ctor(void *,void *);
 void GnuSpriteParts_SetAction(void *,s32);
 void GnuSpriteParts_SetFrame(void *,f32);
 
-T_fn_802030EC_p *p =arg1->f0;
+Obj8040A478_entry *p =arg1->f0;
 GnuSpriteParts *q;
 if(p!=0) {
 switch(p->f2) {
@@ -794,10 +762,6 @@ arg1->f24=1;
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct V_fn_80203208_arg1__fC {
-    u8 p0[0x11C];
-    f32 f11C;
-} V_fn_80203208_arg1__fC;
 void fn_80203208(Obj8040A4C4 *arg0,T80203208_arg1 *arg1) {
 void *GnkNew(s32);
 s32 MrsResSlot_GetParts(s32);
@@ -806,14 +770,14 @@ void *GnuSpriteParts_ctor(void *,void *);
 void GnuSpriteParts_SetAction(void *,s32);
 void GnuSpriteParts_SetFrame(void *,f32);
 
-T_fn_802030EC_p *p; GnuSpriteParts *obj;
+Obj8040A478_entry *p; GnuSpriteParts *obj;
 p=arg1->f0;
 if(p){
 switch(p->f2) {case 0: break; default: return;}
 if(!arg1->fC){
 obj=(GnuSpriteParts *)GnkNew(0x134);
 if(obj)obj=(GnuSpriteParts *)(GnuSpriteParts_ctor(obj,(arg0->f1140)->f38));
-arg1->fC=(V_fn_80203208_arg1__fC *)obj;
+arg1->fC=(GnuSpriteParts *)obj;
 GnuParts_SetParent(arg1->fC,MrsResSlot_GetParts(((arg0->f98)->f38)->f8));
 GnuSpriteParts_SetAction(arg1->fC,2);
 GnuSpriteParts_SetFrame(arg1->fC,15.0f);
@@ -976,7 +940,7 @@ void AdvLogWin_Phase2Pre(AdvLogWin *arg0) {
     s32 IzColor_Lerp(s32, s32, f32);
     extern T_lbl_8043B210 gGnkSequenceParam;
     V_AdvLogWin_Phase2Pre_elem *elem;
-    T_AdvLogWin_Phase2Pre_p *p;
+    GnuSpriteParts *p;
         f32 v;
     f32 step;
     f32 f;
@@ -1006,18 +970,18 @@ void AdvLogWin_Phase2Pre(AdvLogWin *arg0) {
             }
         }
         t = arg0->f113C;
-        p = (T_AdvLogWin_Phase2Pre_p *)MrsResSlot_GetParts(arg0->f98->f38->f0);
+        p = (GnuSpriteParts *)MrsResSlot_GetParts(arg0->f98->f38->f0);
         p->fA0 = t;
         p->fF0 |= 0x80000000;
         if ((arg0->f4 & 0x200) && arg0->f1180 == 0 && MrsPad_IsTrigger(0xC0ULL) != 0) {
-            p = (T_AdvLogWin_Phase2Pre_p *)(GnkTask_New(0x8C));
+            p = (GnuSpriteParts *)(GnkTask_New(0x8C));
             if ((s32)p != 0) {
-                p = (T_AdvLogWin_Phase2Pre_p *)(SysExplanation_ctor(p, arg0, 6));
+                p = (GnuSpriteParts *)(SysExplanation_ctor(p, arg0, 6));
             }
             arg0->f1180 = (s32)p;
             arg0->f4 |= 0x400;
         }
-        p = (T_AdvLogWin_Phase2Pre_p *)((arg0->f1180));
+        p = (GnuSpriteParts *)((arg0->f1180));
         if ((s32)p != 0 && (p->f4 & 0x80000000) == 0) {
             if ((s32)p != 0) {
                 CallObjV34((GnkTaskV *)p);
@@ -1224,7 +1188,7 @@ void AdvLogWin_CmdDisplay(Obj8040A4C4 *arg0) {
     f32 delta,factor,previous,next;
     s32 crossed;
     s32 i;
-    T80203324_p *p;
+    GnuSpriteParts *p;
     u32 alpha;
     s32 lower, upper, v;
     switch (arg0->f58) {
@@ -1241,9 +1205,9 @@ reset:
             { s32 textId0,enabled0; enabled0=0; textId0=0;
             MrsResSlot_Command2((arg0->f98->f38)->f4, 2, &textId0, &enabled0); }
             SysRequestAdvSE(4, 0, 0);
-            p = (T80203324_p *)MrsResSlot_GetParts((arg0->f98->f38)->f0);
+            p = (GnuSpriteParts *)MrsResSlot_GetParts((arg0->f98->f38)->f0);
             p->f74 &= 0xFFFFFF; p->f78 &= 0xFFFFFF; p->f7C &= 0xFFFFFF; p->f80 &= 0xFFFFFF;
-            p = (T80203324_p *)MrsResSlot_GetParts((arg0->f98->f38)->f0);
+            p = (GnuSpriteParts *)MrsResSlot_GetParts((arg0->f98->f38)->f0);
             p->fA0 = 0.0f;
             p->fF0 |= 0x80000000;
             arg0->f1130 = 15.0f;
@@ -1289,7 +1253,7 @@ reset:
             arg0->f1130 = 0.0f;
         }
         alpha = __cvt_fp2unsigned(255.0f * (1.0f - arg0->f1130 / 15.0f));
-        p = (T80203324_p *)MrsResSlot_GetParts((arg0->f98->f38)->f0);
+        p = (GnuSpriteParts *)MrsResSlot_GetParts((arg0->f98->f38)->f0);
         p->f74 &= 0xFFFFFF;
         p->f74 |= alpha << 24;
         p->f78 = (p->f78 & 0xFFFFFF) | (alpha << 24);
@@ -1405,7 +1369,7 @@ while (!fn_802027D4(arg0, arg0->f1174)) arg0->f1174--;
             }
         }
         if(0.0f==arg0->f1134 && Menu_Trigger((S_Menu_Repeat_80202280 *)arg0, (unsigned long long)0x1000000)){
-            T_AdvLogWin_CmdDisplay_item *item=arg0->f16C;
+            Obj8040A478_entry *item=arg0->f16C;
             if(item && item->f2==0 && item->f4>0)AdvLogWin_PlayVoice(arg0, item->f4);
         }
         if(0.0f==arg0->f1134)break;
@@ -1506,7 +1470,7 @@ confirm:
         arg0->f1130-=Menu_FrameDelta();
         if(arg0->f1130<0.0f) arg0->f1130=0.0f;
         alpha=__cvt_fp2unsigned(255.0f*(arg0->f1130/15.0f));
-        p=(T80203324_p *)MrsResSlot_GetParts((arg0->f98->f38)->f0);
+        p=(GnuSpriteParts *)MrsResSlot_GetParts((arg0->f98->f38)->f0);
         p->f74&=0xffffff;
         p->f74|=alpha<<24;
         p->f78=(p->f78&0xffffff)|(alpha<<24);
