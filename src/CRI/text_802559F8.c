@@ -29,12 +29,7 @@ extern s16 *lbl_80472A38;
 extern s16 *lbl_804728A0;
 extern s16 *lbl_804729A8;
 
-typedef struct {
-    s32 start;
-    s32 size;
-} BufRange;
-
-void SJ_SplitChunk(BufRange *src, s32 max, BufRange *out, BufRange *rest);
+void SJ_SplitChunk(SJCK *src, s32 max, SJCK *out, SJCK *rest);
 
 #pragma use_lmw_stmw on
 
@@ -62,7 +57,7 @@ typedef struct T_fn_80256158_deref_arg1 {
 
 void fn_80256158(Obj803D1470 *arg0, void **arg1) {
 s32 fn_80259608(s32);
-BufRange sp10,sp8;
+SJCK sp10,sp8;
 s32 bits;
 u32 *p,*aligned,*refill;
 s32 mask,run,start,width,delta,total;
@@ -128,7 +123,7 @@ mask=bits&7;
 skip=(u32)p+((bits-mask+7)>>3)-8-arg0->fD2C;
 acc=arg0->f980;next=arg0->f984;
 if(arg0->fD30-skip>0x800)continue;
-SJ_SplitChunk((BufRange*)(&arg0->fD2C),skip,(BufRange*)(&arg0->fD2C),&sp10);
+SJ_SplitChunk(&arg0->fD2C_ck,skip,&arg0->fD2C_ck,&sp10);
 ((T_fn_80256158_deref_arg1 *)(*arg1))->f20(arg1,0,&arg0->fD2C);
 ((T_fn_80256158_deref_arg1 *)(*arg1))->f1C(arg1,1,&sp10);
 ((T_fn_80256158_deref_arg1 *)(*arg1))->f18(arg1,1,0x7fffffff,&arg0->fD2C);
@@ -136,7 +131,7 @@ addr=arg0->fD2C;refill=(u32*)(addr&~3);
 bits=(addr-(u32)refill)*8;acc=refill[0]<<bits;next=refill[1];p=refill+2;
 bits+=mask;if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=mask;
 }
-SJ_SplitChunk((BufRange*)(&arg0->fD2C),(u32)p+((bits+7)>>3)-8-arg0->fD2C,(BufRange*)(&arg0->fD2C),&sp8);
+SJ_SplitChunk(&arg0->fD2C_ck,(u32)p+((bits+7)>>3)-8-arg0->fD2C,&arg0->fD2C_ck,&sp8);
 ((T_fn_80256158_deref_arg1 *)(*arg1))->f20(arg1,0,&arg0->fD2C);
 ((T_fn_80256158_deref_arg1 *)(*arg1))->f1C(arg1,1,&sp8);
 fn_80259608((s32)arg1);
@@ -152,7 +147,7 @@ typedef struct T_fn_80256540_deref_arg1 {
 void fn_80256540(Obj803D1470 *arg0, void **arg1) {
 s32 fn_80259608(s32);
 s32 fn_80256B2C(Obj803D1470 *,s32*,s32*,s32*);
-BufRange sp10,sp8;
+SJCK sp10,sp8;
 s32 bits;
 u32 acc,next;
 u32 *p;
@@ -265,7 +260,7 @@ mask=bits&7;
 skip=(u32)p+((bits-mask+7)>>3)-8-arg0->fD2C;
 acc=arg0->f980;next=arg0->f984;
 if(arg0->fD30-skip<=0x800){
-SJ_SplitChunk((BufRange*)(&arg0->fD2C),skip,(BufRange*)(&arg0->fD2C),&sp10);
+SJ_SplitChunk(&arg0->fD2C_ck,skip,&arg0->fD2C_ck,&sp10);
 ((T_fn_80256540_deref_arg1 *)(*arg1))->f20(arg1,0,&arg0->fD2C);
 ((T_fn_80256540_deref_arg1 *)(*arg1))->f1C(arg1,1,&sp10);
 ((T_fn_80256540_deref_arg1 *)(*arg1))->f18(arg1,1,0x7fffffff,&arg0->fD2C);
@@ -280,7 +275,7 @@ if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=mask;
 }
 flag=0;
 }
-SJ_SplitChunk((BufRange*)(&arg0->fD2C),(u32)p+((bits+7)>>3)-8-arg0->fD2C,(BufRange*)(&arg0->fD2C),&sp8);
+SJ_SplitChunk(&arg0->fD2C_ck,(u32)p+((bits+7)>>3)-8-arg0->fD2C,&arg0->fD2C_ck,&sp8);
 ((T_fn_80256540_deref_arg1 *)(*arg1))->f20(arg1,0,&arg0->fD2C);
 ((T_fn_80256540_deref_arg1 *)(*arg1))->f1C(arg1,1,&sp8);
 fn_80259608((s32)arg1);
@@ -362,7 +357,7 @@ typedef struct T_fn_80256CB8_deref_arg1 {
 void fn_80256CB8(Obj803D1470 *arg0, void **arg1) {
 s32 fn_80259608(s32);
 s32 fn_80256B2C(Obj803D1470 *,s32*,s32*,s32*);
-BufRange sp10,sp8;
+SJCK sp10,sp8;
 s32 bits;
 u32 acc,next;
 u32 *p;
@@ -486,7 +481,7 @@ mask=bits&7;
 skip=(u32)p+((bits-mask+7)>>3)-8-arg0->fD2C;
 acc=arg0->f980;next=arg0->f984;
 if(arg0->fD30-skip<=0x800){
-SJ_SplitChunk((BufRange*)(&arg0->fD2C),skip,(BufRange*)(&arg0->fD2C),&sp10);
+SJ_SplitChunk(&arg0->fD2C_ck,skip,&arg0->fD2C_ck,&sp10);
 ((T_fn_80256CB8_deref_arg1 *)(*arg1))->f20(arg1,0,&arg0->fD2C);
 ((T_fn_80256CB8_deref_arg1 *)(*arg1))->f1C(arg1,1,&sp10);
 ((T_fn_80256CB8_deref_arg1 *)(*arg1))->f18(arg1,1,0x7fffffff,&arg0->fD2C);
@@ -501,7 +496,7 @@ if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=mask;
 }
 flag=0;
 }
-SJ_SplitChunk((BufRange*)(&arg0->fD2C),(u32)p+((bits+7)>>3)-8-arg0->fD2C,(BufRange*)(&arg0->fD2C),&sp8);
+SJ_SplitChunk(&arg0->fD2C_ck,(u32)p+((bits+7)>>3)-8-arg0->fD2C,&arg0->fD2C_ck,&sp8);
 ((T_fn_80256CB8_deref_arg1 *)(*arg1))->f20(arg1,0,&arg0->fD2C);
 ((T_fn_80256CB8_deref_arg1 *)(*arg1))->f1C(arg1,1,&sp8);
 fn_80259608((s32)arg1);

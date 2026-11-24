@@ -387,7 +387,7 @@ void fn_801752C8(S801752C8 *arg0, s32 arg1, s32 arg2) {
     HyObject *temp_r3;
 
     if (arg0->f40 == 2) {
-        temp_r3 = (HyObject *)arg0->f30;
+        temp_r3 = arg0->f30;
         if (temp_r3 != 0) {
             if (arg2 != 0) {
                 IzModel_SetNodeFlags((s32)&temp_r3->f40, arg1, 4);

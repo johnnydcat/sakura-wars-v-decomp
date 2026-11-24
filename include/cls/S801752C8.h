@@ -5,7 +5,7 @@
     u8 p0[0x8]; \
     s32 f8; \
     u8 pC[0x24]; \
-    s32 f30; \
+    struct HyObject *f30; \
     u8 p34[0xC]; \
     s32 f40; \
     u8 p44[0x2C]; \

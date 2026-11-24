@@ -89,14 +89,6 @@ typedef struct S800C3114 { S800C3114_MEMBERS } S800C3114;
     u8 p0[0x14]; \
     struct S800C3220_node *f14;
 typedef struct S800C3220 { S800C3220_MEMBERS } S800C3220;
-/* S800C3E94: first parameter of AbsFile_AddRequest */
-typedef struct S800C3E94 {
-    u8 p0[0x28];
-    u8 f28[0x28];
-    T_AbsFile_AddRequest_p *f50;
-    u8 f54[0x4];
-
-} S800C3E94;
 /* S800C42F0: first parameter of AbsStopLoadResource; merged: S800C4340, S800C6050 */
 #define S800C42F0_MEMBERS \
     u8 p0[0x4]; \
@@ -1028,8 +1020,8 @@ AbsFile_RequestScene(arg0,entry,value);
 return 1;
 }
 
-s32 AbsPreLoadScene(S800C3E94 *arg0, Vfn_800C3B1C_arg1 *arg1, u32 arg2, s32 arg3) {
-M2C_UNK AbsFile_RequestPreLoadScene(S800C3E94 *, s32, s32, s32);
+s32 AbsPreLoadScene(AbsFile *arg0, Vfn_800C3B1C_arg1 *arg1, u32 arg2, s32 arg3) {
+M2C_UNK AbsFile_RequestPreLoadScene(AbsFile *, s32, s32, s32);
 
 S800C3A38_p *p; S800C6158_a *q; S800C3A38_t *t;
 u32 i, idx;
@@ -1049,7 +1041,7 @@ AbsFile_RequestPreLoadScene(arg0,entry,value,arg3);
 return 1;
 }
 
-s32 AbsFile_RequestResource(S800C3E94 *,S800C3A38_entry *,s32,s32);
+s32 AbsFile_RequestResource(AbsFile *,S800C3A38_entry *,s32,s32);
 s32 AbsFile_RequestScene(AbsFile *arg0,S800C3A38_entry *arg1,s32 arg2) {
 u32 index;
 s32 v;
@@ -1057,14 +1049,14 @@ s32 state=3;
 IzFile *p;
 index=arg1->f14->f3C[arg2];
 if(arg1->f28==0) {
-AbsFile_RequestResource((S800C3E94 *)arg0,arg1,0,0);
+AbsFile_RequestResource(arg0,arg1,0,0);
 state=0;
 }
 if(arg1->f1C->f0==0) {
 if((s32)arg1->f14->f30==0) v=0;
 else v=arg1->f2C->f0;
 if(v==0) {
-AbsFile_RequestResource((S800C3E94 *)arg0,arg1,1,0);
+AbsFile_RequestResource(arg0,arg1,1,0);
 if(state>1)state=1;
 }
 }
@@ -1073,7 +1065,7 @@ if(arg1->f1C[index].f0==0) {
 if(index>=arg1->f14->f30) v=0;
 else v=arg1->f2C[index].f0;
 if(v==0) {
-AbsFile_RequestResource((S800C3E94 *)arg0,arg1,2,index);
+AbsFile_RequestResource(arg0,arg1,2,index);
 if(state>2)state=2;
 }
 }
@@ -1083,7 +1075,7 @@ if(p && state<p->f1C)(arg0)->f14_1=7;
 return 1;
 }
 
-s32 AbsFile_RequestPreLoadScene(S800C3E94 *arg0,S800C3A38_entry *arg1,s32 arg2,s32 arg3) {
+s32 AbsFile_RequestPreLoadScene(AbsFile *arg0,S800C3A38_entry *arg1,s32 arg2,s32 arg3) {
 u32 index; s32 v;
 index=arg1->f14->f3C[arg2];
 if(arg1->f28==0) AbsFile_RequestResource(arg0,arg1,(arg3+1)*3,0);
@@ -1102,8 +1094,8 @@ if(v==0) AbsFile_RequestResource(arg0,arg1,(arg3+1)*3+2,index);
 return 1;
 }
 
-s32 AbsFile_AddRequest(S800C3E94 *, u32, s32, u32, s32);
-s32 AbsFile_RequestResource(S800C3E94 *arg0, S800C3A38_entry *arg1, s32 arg2, s32 arg3) {
+s32 AbsFile_AddRequest(AbsFile *, u32, s32, u32, s32);
+s32 AbsFile_RequestResource(AbsFile *arg0, S800C3A38_entry *arg1, s32 arg2, s32 arg3) {
     s32 v;
     s32 result;
     s32 idx2;
@@ -1136,14 +1128,14 @@ s32 AbsFile_RequestResource(S800C3E94 *arg0, S800C3A38_entry *arg1, s32 arg2, s3
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-s32 AbsFile_AddRequest(S800C3E94 *arg0, u32 arg1, s32 arg2, u32 arg3, s32 arg4) {
+s32 AbsFile_AddRequest(AbsFile *arg0, u32 arg1, s32 arg2, u32 arg3, s32 arg4) {
 void *GnkNew(s32);
 
 T_AbsFile_AddRequest_p *p;
 s32 remainder=arg2%3;
 s32 value;
 T_AbsFile_AddRequest_p *it;
-for (it=arg0->f50; (void *)it!=arg0->f54; it=it->f28) {
+for (it=arg0->f50; it!=&arg0->f54_n; it=it->f28) {
 if(it->f14==arg1 && it->f18==arg3 && it->f20==arg4 && remainder==(value=it->f1C)%3) {
 if(arg2<value) it->f1C=arg2;
 return 1;
@@ -1162,7 +1154,7 @@ p->f18=arg3;
 p->f1C=arg2;
 p->f20=arg4;
 p->f28_1=arg0->f50;
-p->f24_1=arg0->f28;
+p->f24=&arg0->f28_n;
 arg0->f50=p;
 (p->f28)->f24=p;
 return 1;
@@ -2213,7 +2205,7 @@ s32 AbsPlayScene(AbsManager *arg0) {
     for (i = 0; i < (arg0->f14)->f14->f18; i++) {
         obj = (Vfn_800C6740_obj *)arg0->f14;
         if (obj->f20[i] != 0) {
-            AbsPreLoadScene((S800C3E94 *)arg0->f7C, (Vfn_800C3B1C_arg1 *)obj, i, obj->f20[i]);
+            AbsPreLoadScene(arg0->f7C, (Vfn_800C3B1C_arg1 *)obj, i, obj->f20[i]);
         }
     }
     flags.word = arg0->f4;

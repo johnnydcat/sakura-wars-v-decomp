@@ -1537,7 +1537,7 @@ case 0:
 if(!arg0->f21C) item=0;
 else {
 index=SlgUnit_RemapResId(arg0,0x2A);
-table=(GnuMdlInfo *)arg0->f21C;
+table=arg0->f21C;
 if(index>=table->f18->f8) entry=0;
 else entry=&table->f1C[index];
 if(entry) {
@@ -1556,7 +1556,7 @@ else if(mode==2) choice=2;
 if(!arg0->f21C) item=0;
 else {
 index=SlgUnit_RemapResId(arg0,0x2D);
-table=(GnuMdlInfo *)arg0->f21C;
+table=arg0->f21C;
 if(index>=table->f18->f8) entry=0;
 else entry=&table->f1C[index];
 if(entry) {

@@ -10,11 +10,6 @@ extern "C" {
     u8 p0[0x4]; \
     u32 *f4;
 typedef struct S800B0960 { S800B0960_MEMBERS } S800B0960;
-/* S800B111C: first parameter of GnuCameraCtrl_InterpVec, GnuCameraCtrl_InterpInt (merged: same object) */
-#define S800B111C_MEMBERS \
-    u8 p0[0x1C]; \
-    f32 f1C;
-typedef struct S800B111C { S800B111C_MEMBERS } S800B111C;
 #include "cls/HyBase.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_800B071C_arg1 T_fn_800B071C_arg1;
@@ -331,18 +326,18 @@ void *GnuCameraCtrl_dtor(GnuCameraCtrl *arg0, s32 arg1) {
 }
 
 void GnuCameraCtrl_Update(GnuCameraCtrl *arg0) {
-s32 GnuCameraCtrl_InterpVec(S800B111C *,T_fn_800B111C_end *,void*,s32,void*,T_fn_800B111C_end *,f32);
-s32 GnuCameraCtrl_InterpInt(S800B111C *,s32*,f32*,s32,s32,s32,f32);
+s32 GnuCameraCtrl_InterpVec(GnuCameraCtrl *,T_fn_800B111C_end *,f32 *,s32,void*,T_fn_800B111C_end *,f32);
+s32 GnuCameraCtrl_InterpInt(GnuCameraCtrl *,s32*,f32*,s32,s32,s32,f32);
 void GnuCameraCtrl_UpdateMotion(GnuCameraCtrl *);
 void HyCamera_SetLookAt(s32,void*,void*,s32);
 void HyScreen_SetFov(s32,s32);
 if (((s32)(arg0)->f14)) {
 if (!arg0->f28) {
 if (!arg0->fE8) {
-if(!arg0->f6C) arg0->f6C=GnuCameraCtrl_InterpVec((S800B111C *)arg0, (T_fn_800B111C_end *)((void *)&arg0->f30), (void *)&arg0->f64, arg0->f60, (void *)&arg0->f40, (T_fn_800B111C_end *)((void *)&arg0->f50), arg0->f68);
-if(!arg0->fAC) arg0->fAC=GnuCameraCtrl_InterpVec((S800B111C *)arg0, (T_fn_800B111C_end *)((void *)&arg0->f70), (void *)&arg0->fA4, arg0->fA0, (void *)&arg0->f80, (T_fn_800B111C_end *)((void *)&arg0->f90), arg0->fA8);
-if(!arg0->fC8) arg0->fC8=GnuCameraCtrl_InterpInt((S800B111C *)arg0, &arg0->fB0, &arg0->fC0, arg0->fBC, arg0->fB4, arg0->fB8, arg0->fC4);
-if(!arg0->fE4) arg0->fE4=GnuCameraCtrl_InterpInt((S800B111C *)arg0, &arg0->fCC, &arg0->fDC, arg0->fD8, arg0->fD0, arg0->fD4, arg0->fE0);
+if(!arg0->f6C) arg0->f6C=GnuCameraCtrl_InterpVec(arg0, (T_fn_800B111C_end *)&arg0->f30, &arg0->f64, arg0->f60, &arg0->f40, (T_fn_800B111C_end *)&arg0->f50, arg0->f68);
+if(!arg0->fAC) arg0->fAC=GnuCameraCtrl_InterpVec(arg0, (T_fn_800B111C_end *)&arg0->f70, &arg0->fA4, arg0->fA0, &arg0->f80, (T_fn_800B111C_end *)&arg0->f90, arg0->fA8);
+if(!arg0->fC8) arg0->fC8=GnuCameraCtrl_InterpInt(arg0, &arg0->fB0, &arg0->fC0, arg0->fBC, arg0->fB4, arg0->fB8, arg0->fC4);
+if(!arg0->fE4) arg0->fE4=GnuCameraCtrl_InterpInt(arg0, &arg0->fCC, &arg0->fDC, arg0->fD8, arg0->fD0, arg0->fD4, arg0->fE0);
 } else GnuCameraCtrl_UpdateMotion(arg0);
 }
 if(arg0->f24) {
@@ -386,7 +381,7 @@ HyDrawSphere(&p,0);HyEnv_PopMatrix(gHyCurrentEnv);
 }
 
 typedef struct Vec4B111CWords { u32 w[sizeof(Vec4B111C) / 4]; } Vec4B111CWords; /* Vec4B111C as words: C++ would copy it member by member */
-s32 GnuCameraCtrl_InterpVec(S800B111C *self,T_fn_800B111C_end *out,void *progress,s32 mode,void *start,T_fn_800B111C_end *end,f32 speed) {
+s32 GnuCameraCtrl_InterpVec(GnuCameraCtrl *self,T_fn_800B111C_end *out,f32 *progress,s32 mode,void *start,T_fn_800B111C_end *end,f32 speed) {
  void IzVec_Lerp(void *,void *,void *,f32);
  void IzVec_Sub(void *,void *,void *);
  void IzVec_Scale(void *,void *,f32);
@@ -395,19 +390,19 @@ s32 GnuCameraCtrl_InterpVec(S800B111C *self,T_fn_800B111C_end *out,void *progres
  Vec4B111C result,scaled,delta,tmpDelta,tmpScaled,tmpResult;
  f32 t,ease;
  s32 done=0;
- *(f32 *)progress=speed*self->f1C+*(f32 *)progress;
- if(*(f32 *)progress>1.0f) {*(f32 *)progress=1.0f;done=1;}
+ *progress=speed*self->f1C+*progress;
+ if(*progress>1.0f) {*progress=1.0f;done=1;}
  switch(mode) {
  default: {
  f32 w,z,y,x;
  y=end->f4;z=end->f8;w=end->fC;x=end->f0;
  out->f0=x;out->f4=y;out->f8=z;out->fC=w;
- *(f32 *)progress=1.0f;
+ *progress=1.0f;
  done=1;break;
  }
- case 1: IzVec_Lerp(out,start,end,*(f32 *)progress);break;
+ case 1: IzVec_Lerp(out,start,end,*progress);break;
  case 2:
- t=1.0f-*(f32 *)progress;
+ t=1.0f-*progress;
  ease=1.0f-t*t;
  IzVec_Sub(&tmpDelta,end,start);
  *(Vec4B111CWords *)&delta = *(Vec4B111CWords *)&tmpDelta;
@@ -424,7 +419,7 @@ s32 GnuCameraCtrl_InterpVec(S800B111C *self,T_fn_800B111C_end *out,void *progres
  return done;
 }
 
-s32 GnuCameraCtrl_InterpInt(S800B111C *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 delta){
+s32 GnuCameraCtrl_InterpInt(GnuCameraCtrl *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 delta){
  s32 IzFtoI(f32);
  f32 IzItoF(s32);
  

@@ -44,7 +44,7 @@ typedef struct IzFileServer {
     s32 f78;
     s32 f7C;
 } IzFileServer;
-#include "cls/S8037A748.h"
+#include "cls/IzFileBase.h"
 struct Pool_lbl_803DA1F8 {
     char s0[27];
     char s1B[27];
@@ -317,9 +317,9 @@ s32 IzFileServer_ProcessFiles(IzFileServer *arg0);
 
 s32 IzFileServer_ProcessFiles(IzFileServer *arg0) {
     M2C_UNK IzFileBase_Process(void *);
-    S8037A748 *var_r31;
+    IzFileBase *var_r31;
 
-    var_r31 = (S8037A748 *)(arg0->f14);
+    var_r31 = (IzFileBase *)(arg0->f14);
     while (var_r31 != NULL) {
         IzFileBase_Process(var_r31);
         var_r31 = var_r31->f18;

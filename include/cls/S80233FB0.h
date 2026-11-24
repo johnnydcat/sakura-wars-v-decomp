@@ -20,7 +20,7 @@ struct S80233FB0_f8 { S80233FB0_f8_MEMBERS };
     u8 p18[0x28]; \
     s32 f40; \
     s32 f44; \
-    u8 *f48; \
+    union { u8 *f48; u16 *f48_h; /* the input samples: bytes, or 16-bit samples (ADXB_ExecOneWav16, ADXB_ExecOneSpsd) */ }; \
     s32 f4C; \
     s32 f50; \
     s32 f54; \

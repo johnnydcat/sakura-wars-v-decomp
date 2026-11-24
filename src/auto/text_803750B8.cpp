@@ -11,15 +11,6 @@ typedef struct Str803D9E58 {
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj804393A0_f24 Obj804393A0_f24;
-#define Obj804393A0_f24_MEMBERS \
-    u32 f0; \
-    u32 f4; \
-    u32 f8; \
-    void *fC; \
-    u8 p10[0x30]; \
-    u8 f40[4]; /* the read buffer */
-struct Obj804393A0_f24 { Obj804393A0_f24_MEMBERS };
 
 M2C_UNK IzWarning(void *, ...);
 
@@ -76,7 +67,7 @@ void *IzAdxFile_ctor(IzAdxFile *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f8C = 0;
     arg0->f90 = -1;
     arg0->f94 = -1;
-    if (arg3 != 0 && ((s32)arg0->f2C) == 2) {
+    if (arg3 != 0 && arg0->f2C == 2) {
         arg0->f98 = arg3;
     } else {
         arg0->f98 = 0;
@@ -165,7 +156,7 @@ t=fn_80375EE0();
 if((u32)IzAdx_GetMaxFiles()<=t) return IzFileBase_Fail(arg0,10);
 t=IzAdx_GetOpenCount()+fn_80375EE0();
 if((u32)IzAdx_GetMaxFiles()>t) { IzAdx_IncOpenCount(); arg0->f38++; }
-else { IzFileServer_CloseIdleFile(((void*)arg0->f30)); return 0; }
+else { IzFileServer_CloseIdleFile(arg0->f30); return 0; }
 case 2:
 if(arg0->f8C) {
 if(arg0->f94==-1) { IzAdx_DecOpenCount(); return IzFileBase_Fail(arg0,10); }
@@ -240,7 +231,7 @@ s32 IzAdxFile_Seek(IzAdxFile *arg0) {
             if (arg0->f50 & 0x7FF) {
                 IzWarning((u8 *)lbl_803D9E58.s0);
             }
-            ADXF_Seek(arg0->f88, (u32)(arg0->f50 + 0x7FF) >> 11, 0);
+            ADXF_Seek(arg0->f88, (arg0->f50 + 0x7FF) >> 11, 0);
         }
         arg0->f38++;
     case 1:
@@ -263,8 +254,8 @@ arg0->f84=2;
 if(p) {
 if(!(p->f4&0x20000000)) return IzFileBase_Fail(arg0,10);
 } else {
-if(((u32)arg0->f54)&0x7FF) IzWarning((u8 *)lbl_803D9E58.s41);
-fn_8022BEFC(arg0->f88,(((u32)arg0->f54)+0x7FF)>>11,arg0->f4C);
+if(arg0->f54&0x7FF) IzWarning((u8 *)lbl_803D9E58.s41);
+fn_8022BEFC(arg0->f88,(arg0->f54+0x7FF)>>11,arg0->f4C);
 }
 arg0->f38++;
 case 1:
@@ -288,7 +279,7 @@ void fn_8022BEFC(s32,u32,s32);
 s32 ADXF_GetStat(s32);
 s32 IzRingBuffer_GetUsed(void *);
 s32 IzRingBuffer_Read(void *,u8 *,u32);
-Obj804393A0_f24 *p=(Obj804393A0_f24 *)arg0->f24;
+Obj804393A0_f24 *p=arg0->f24_p;
 Obj804393A0_f8C *child;
 u32 size;
 switch(arg0->f38) {
@@ -298,7 +289,7 @@ child=arg0->f8C;
 if(child && !(child->f4&0x20000000)) return IzFileBase_Fail(arg0,10);
 arg0->f84=2;
 arg0->f38=0;
-if(((s32)p->f0)==0) return 1;
+if(p->f0==0) return 1;
 size=IzRingBuffer_GetUsed(p->fC);
 if(size==0) break;
 if(size>p->f8) size=p->f8;
@@ -313,7 +304,7 @@ default: arg0->f84=-1; return IzFileBase_Fail(arg0,12);
 case 1: arg0->f84=1; return 1;
 case 2: arg0->f84=2; return 0;
 case 3: arg0->f84=3;
-IzRingBuffer_Read(p->fC,p->f40,((s32)p->f4));
+IzRingBuffer_Read(p->fC,p->f40,p->f4);
 arg0->f38=0; break;
 case 4: arg0->f84=4; return IzFileBase_Fail(arg0,12);
 }
@@ -391,8 +382,8 @@ arg0->f84=2;
 if(p) {
 if(!(p->f4&0x20000000)) return IzFileBase_Fail(arg0,10);
 } else {
-if(((u32)arg0->f54)&0x7FF) IzWarning((u8 *)lbl_803D9E58.s41);
-fn_8022BEFC(arg0->f88,(((u32)arg0->f54)+0x7FF)>>11,arg0->f4C);
+if(arg0->f54&0x7FF) IzWarning((u8 *)lbl_803D9E58.s41);
+fn_8022BEFC(arg0->f88,(arg0->f54+0x7FF)>>11,arg0->f4C);
 }
 arg0->f38++;
 case 1:

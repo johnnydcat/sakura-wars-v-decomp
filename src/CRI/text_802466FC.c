@@ -158,7 +158,7 @@ return value;
 
 void ADXB_ExecOneAu16(S80233FB0 *arg0) {
  s32 ADXPD_GetStat();
- u16 *src=((u16 *)arg0->f48);
+ u16 *src=arg0->f48_h;
  u16 *left,*right;
  s32 offset;
  u16 *base;

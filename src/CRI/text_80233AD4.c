@@ -159,7 +159,7 @@ s16 ADXB_DecodeHeaderAiff(Unk80236408 *arg0,s32 arg1,s32 arg2) {
 
 void ADXB_ExecOneAiff16(S80233FB0 *arg0) {
  s32 ADXPD_GetStat();
- u16 *src=((u16 *)arg0->f48);
+ u16 *src=arg0->f48_h;
  u16 *left,*right;
  s32 offset;
  u16 *base;

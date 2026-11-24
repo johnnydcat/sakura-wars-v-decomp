@@ -7,31 +7,13 @@ extern "C" {
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043BA18 T_lbl_8043BA18;
-typedef struct T_lbl_8056FDAC T_lbl_8056FDAC;
 typedef struct QuadVertex QuadVertex;
-typedef struct Obj803E5160_fA0 Obj803E5160_fA0;
 typedef struct T_fn_8001BFA0_arg1 T_fn_8001BFA0_arg1;
 typedef struct T_fn_8001C034_q T_fn_8001C034_q;
-typedef struct T_fn_8001C034_node T_fn_8001C034_node;
 typedef struct T_fn_8001C848_first T_fn_8001C848_first;
 typedef struct T_fn_8001C848_entry T_fn_8001C848_entry;
-typedef struct T_fn_8001C848_arg1 T_fn_8001C848_arg1;
-typedef struct T_fn_8001CB5C_arg1 T_fn_8001CB5C_arg1;
-typedef struct T_fn_8001CE78_cur T_fn_8001CE78_cur;
-typedef struct T_fn_8001CE78_cur_f98 T_fn_8001CE78_cur_f98;
-typedef struct T_fn_8001CE78_cur_f94 T_fn_8001CE78_cur_f94;
-typedef struct T_fn_8001CE78_indexed T_fn_8001CE78_indexed;
-typedef struct T_fn_8001CE78_indexed_f94 T_fn_8001CE78_indexed_f94;
 typedef struct T_fn_8001D034_entry T_fn_8001D034_entry;
-typedef struct T_fn_8001D424_node T_fn_8001D424_node;
-typedef struct T_fn_8001D424_node_f94 T_fn_8001D424_node_f94;
 typedef struct T_fn_8001D834_first T_fn_8001D834_first;
-typedef struct T_fn_8001D834_p T_fn_8001D834_p;
-typedef struct T_fn_8001D834_p_fB8 T_fn_8001D834_p_fB8;
-typedef struct T_fn_8001DB90_entry T_fn_8001DB90_entry;
-typedef struct T_fn_8001DBD8_arg1 T_fn_8001DBD8_arg1;
-typedef struct T_fn_8001DBD8_arg1_f94 T_fn_8001DBD8_arg1_f94;
-typedef struct T_8001BB20_32 T_8001BB20_32;
 #define T_lbl_8043BA18_MEMBERS \
     u32 f0; \
     u32 f4; \
@@ -39,28 +21,12 @@ typedef struct T_8001BB20_32 T_8001BB20_32;
     u8 fC; \
     u8 fD;
 struct T_lbl_8043BA18 { T_lbl_8043BA18_MEMBERS };
-#define T_lbl_8056FDAC_MEMBERS \
-    u32 f0; \
-    u8 p4[0x58]; \
-    u32 f5C; \
-    s32 f60; \
-    s32 f64; \
-    u8 p68[0x18]; \
-    s32 f80;
-struct T_lbl_8056FDAC { T_lbl_8056FDAC_MEMBERS };
 /* lbl_803E50D8: the quad drawn by fn_8001CE78 (position, texture coordinate, colour per corner) */
 struct QuadVertex {
     f32 x, y, z;
     f32 u, v;
     u32 color;
 };
-#define Obj803E5160_fA0_MEMBERS \
-    u8 p0[0xAC]; \
-    f32 fAC; \
-    f32 fB0; \
-    u8 pB4[0x26]; \
-    u16 fDA;
-struct Obj803E5160_fA0 { Obj803E5160_fA0_MEMBERS };
 #define T_fn_8001BFA0_arg1_MEMBERS \
     u8 p0[0x9C]; \
     struct DelObj4 *f9C; \
@@ -76,13 +42,6 @@ struct T_fn_8001BFA0_arg1 { T_fn_8001BFA0_arg1_MEMBERS };
     u8 p80[0x18]; \
     void **f98;
 struct T_fn_8001C034_q { T_fn_8001C034_q_MEMBERS };
-typedef struct T_fn_8001C034_node {
-    u8 p0[0x8];
-    u8 f8[0x50];
-    void *f58;
-    u8 p5C[0x4];
-    struct AbkSprite *f60;
-} T_fn_8001C034_node;
 #define T_fn_8001C848_first_MEMBERS \
     u8 p0[0x8]; \
     u8 f8; \
@@ -92,129 +51,15 @@ struct T_fn_8001C848_first { T_fn_8001C848_first_MEMBERS };
     u32 f0; \
     s32 f4;
 struct T_fn_8001C848_entry { T_fn_8001C848_entry_MEMBERS };
-typedef struct T_fn_8001C848_arg1 {
-    u8 p0[0x9C];
-    T_fn_8001C848_arg1 *f9C; /* next sibling */
-    void *fA0; /* parent */
-    void *fA4; /* the children list head */
-} T_fn_8001C848_arg1;
-typedef struct T_fn_8001CB5C_arg1 {
-    u8 p0[0x8];
-    u8 f8[0x50];
-    void *f58;
-    u8 p5C[0x4];
-    struct AbkSprite *f60;
-    u8 p64[0x30];
-    struct T_lbl_8056FDAC *f94;
-    u8 p98[0x4];
-    struct T_fn_8001CB5C_arg1 *f9C;
-    u8 pA0[0x4];
-    struct T_fn_8001CB5C_arg1 *fA4;
-    struct T_fn_8001CB5C_arg1 *fA8; /* the object whose matrix the child follows */
-} T_fn_8001CB5C_arg1;
-typedef struct T_fn_8001CE78_cur {
-    u32 f0;
-    u8 p4[0x54];
-    void *f58;
-    u8 p5C[0x38];
-    struct T_fn_8001CE78_cur_f94 *f94;
-    struct T_fn_8001CE78_cur_f98 *f98;
-    struct T_fn_8001CE78_cur *f9C;
-    T_fn_8001CE78_cur *fA0;
-    void *fA4;
-    void *fA8;
-    u8 pAC[0x8];
-    u32 fB4;
-} T_fn_8001CE78_cur;
-#define T_fn_8001CE78_cur_f98_MEMBERS \
-    u8 p0[0x9C]; \
-    struct T_fn_8001CE78_cur *f9C;
-struct T_fn_8001CE78_cur_f98 { T_fn_8001CE78_cur_f98_MEMBERS };
-#define T_fn_8001CE78_cur_f94_MEMBERS \
-    u32 f0; \
-    u8 p4[0x64]; \
-    u32 f68; \
-    u8 p6C[0x14]; \
-    s32 f80;
-struct T_fn_8001CE78_cur_f94 { T_fn_8001CE78_cur_f94_MEMBERS };
-#define T_fn_8001CE78_indexed_MEMBERS \
-    u8 p0[0x58]; \
-    void *f58; \
-    u8 p5C[0x38]; \
-    struct T_fn_8001CE78_indexed_f94 *f94;
-struct T_fn_8001CE78_indexed { T_fn_8001CE78_indexed_MEMBERS };
-#define T_fn_8001CE78_indexed_f94_MEMBERS \
-    u8 p0[0x80]; \
-    s32 f80;
-struct T_fn_8001CE78_indexed_f94 { T_fn_8001CE78_indexed_f94_MEMBERS };
 #define T_fn_8001D034_entry_MEMBERS \
     u32 f0; \
     u32 f4; \
     u8 p8[0x2]; \
     u8 fA;
 struct T_fn_8001D034_entry { T_fn_8001D034_entry_MEMBERS };
-#define T_fn_8001D424_node_MEMBERS \
-    u8 p0[0x8]; \
-    f32 f8[3][4]; /* the object's matrix */ \
-    f32 f38; \
-    f32 f3C; \
-    f32 f40; \
-    f32 f44; \
-    u8 p48[0x24]; \
-    u32 f6C; \
-    u32 f70; \
-    f32 f74; \
-    f32 f78; \
-    f32 f7C; \
-    f32 f80; \
-    u8 p84[0x10]; \
-    struct T_fn_8001D424_node_f94 *f94;
-struct T_fn_8001D424_node { T_fn_8001D424_node_MEMBERS };
-#define T_fn_8001D424_node_f94_MEMBERS \
-    u32 f0; \
-    u8 p4[0x54]; \
-    s32 f58; \
-    u8 p5C[0x14]; \
-    f32 f70; \
-    f32 f74; \
-    f32 f78; \
-    f32 f7C;
-struct T_fn_8001D424_node_f94 { T_fn_8001D424_node_f94_MEMBERS };
 #define T_fn_8001D834_first_MEMBERS \
     u32 f0;
 struct T_fn_8001D834_first { T_fn_8001D834_first_MEMBERS };
-#define T_fn_8001D834_p_MEMBERS \
-    u8 p0[0x88]; \
-    f32 f88; \
-    u8 p8C[0x4]; \
-    u16 f90; \
-    u8 p92[0x26]; \
-    struct T_fn_8001D834_p_fB8 *fB8;
-struct T_fn_8001D834_p { T_fn_8001D834_p_MEMBERS };
-#define T_fn_8001D834_p_fB8_MEMBERS \
-    u8 p0[0x7C]; \
-    f32 f7C;
-struct T_fn_8001D834_p_fB8 { T_fn_8001D834_p_fB8_MEMBERS };
-#define T_fn_8001DB90_entry_MEMBERS \
-    u8 p0[0x58]; \
-    s32 f58;
-struct T_fn_8001DB90_entry { T_fn_8001DB90_entry_MEMBERS };
-typedef struct T_fn_8001DBD8_arg1 {
-    u8 p0[0x94];
-    struct T_fn_8001DBD8_arg1_f94 *f94;
-    u8 p98[0x4];
-    struct T_fn_8001DBD8_arg1 *f9C;
-    u8 pA0[0x4];
-    T_fn_8001DBD8_arg1 *fA4;
-} T_fn_8001DBD8_arg1;
-#define T_fn_8001DBD8_arg1_f94_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct T_fn_8001DBD8_arg1_f94 { T_fn_8001DBD8_arg1_f94_MEMBERS };
-#define T_8001BB20_32_MEMBERS \
-    u8 p0[0x94]; \
-    struct T_fn_8001CE78_indexed_f94 *f94;
-struct T_8001BB20_32 { T_8001BB20_32_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -239,7 +84,7 @@ s32 IzFtoI(f32);
 
 extern S80362BB0 *gHyCurrentEnv;
 
-static inline u32 PackColor8001D424(f32 scale,T_fn_8001D424_node *node) {
+static inline u32 PackColor8001D424(f32 scale,AbkObject *node) {
 u32 rg=(u8)(s32)(scale*node->f38);
 rg=(rg&~0xFF00)|(((s32)(scale*node->f3C)<<8)&0xFF00);
 return rg|(((s32)(scale*node->f44)<<24)|(((s32)(scale*node->f40)<<16)&0xFF0000));
@@ -252,15 +97,15 @@ extern T_lbl_8043BA18 lbl_8043BA18;
 extern u8 lbl_8043B9E8[48];
 
 extern u8 lbl_8043BA28[48];
-extern T_lbl_8056FDAC *lbl_8056FDA8;
-extern T_lbl_8056FDAC *lbl_8056FDAC;
+extern Obj803E5148_f14 *lbl_8056FDA8;
+extern Obj803E5148_f14 *lbl_8056FDAC;
 extern void *lbl_8056FDB0;
 
 s32 AbkData_SelectObject(void *, u32);
 void fn_80021AC0(void *);
 
 typedef struct Unk8001D20CEntry {
-    T_fn_8001D424_node *unk0;
+    AbkObject *unk0;
     f32 unk4;
 } Unk8001D20CEntry;
 /* the entry as two words: C copies the struct with integer loads, C++ member by member */
@@ -465,7 +310,7 @@ M2C_UNK IzMtx_ClearRot(void *);
 M2C_UNK IzMtx_Concat(s32, s32, s32);
 s32 AbkSprite_GetNodeMatrix(void *,s32,s32);
 
-T_fn_8001C034_node *node; void *firstA; AbkSprite *firstB; void *a; AbkSprite *b; T_fn_8001C034_q *q; Obj803E5148_f10 *p;
+AbkObject *node; void *firstA; AbkSprite *firstB; void *a; AbkSprite *b; T_fn_8001C034_q *q; Obj803E5148_f10 *p;
 s32 type, firstIndex, index;
 p=arg0->f90;
 type=p->f18;
@@ -496,7 +341,7 @@ IzMtx_Concat((long)arg0->f38, (long)arg0->f38, (long)lbl_8043B9E8);
 }
 } else {
 q=(T_fn_8001C034_q *)(((void **)arg0->f94)[p->f1C]);
-if(q && (node=(T_fn_8001C034_node *)(*q->f98))!=0) {
+if(q && (node=(AbkObject *)(*q->f98))!=0) {
 a=node->f58; b=node->f60;
 arg0->f7C=b; arg0->f78=a;
 index=p->f20;
@@ -531,7 +376,7 @@ void AbkScene_CheckVisible(AbkScene *arg0) {
     s32 temp_r30;
 
     arg0->f9C &= ~1;
-    if (*((s32 *)arg0->f90) & 0x18) {
+    if (arg0->f90->f0 & 0x18) {
         temp_r31 = gHyCurrentEnv;
         IzMtx_GetTrans(sp8, arg0->f38);
         temp_r30 = temp_r31->f28;
@@ -551,7 +396,7 @@ void AbkScene_CheckDistance(AbkScene *arg0) {
     f32 sp8[3];
 
     arg0->f9C &= ~2;
-    if (*((u32 *)arg0->f90) & 0xC0) {
+    if (arg0->f90->f0 & 0xC0) {
         HyCamera_GetPosition(gHyCurrentEnv->f24, sp18);
         IzMtx_GetTrans(sp8, arg0->f38);
         if (arg0->f90->fC > 0.0f && IzVecDistanceSq(sp18, sp8) > arg0->f90->fC) {
@@ -560,7 +405,7 @@ void AbkScene_CheckDistance(AbkScene *arg0) {
     }
 }
 
-s32 fn_8001C394(AbkScene *arg0, Obj803E5148_f14 *arg1, u32 arg2, Obj803E5160_fA0 *arg3) {
+s32 fn_8001C394(AbkScene *arg0, Obj803E5148_f14 *arg1, u32 arg2, AbkObject *arg3) {
 f32 IzFRand(f32);
 
 if(arg2>arg0->fAC-1)goto fail;
@@ -648,12 +493,7 @@ return result;
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct T_fn_8001C848_deref_arg1 {
-    u8 pad0[0x9C];
-    void* f9C;
-    void* fA0;
-} T_fn_8001C848_deref_arg1;
-void fn_8001C848(AbkScene *arg0,T_fn_8001C848_arg1 *arg1,s32 arg2,Obj803E5160_fA0 *arg3){
+void fn_8001C848(AbkScene *arg0,AbkObject *arg1,s32 arg2,AbkObject *arg3){
 u32 fn_8001C524(AbkScene *,void*);s32 fn_80020070(void*,void*);
 void *AbkObject_ctor(void*,void*,void*,void*);M2C_UNK fn_80021CB0(void*,s32);
 void HyObject_AddChild(void*,void*);
@@ -682,10 +522,10 @@ if(!node)continue;
 entry=(T_fn_8001C848_entry *)(offset+((u32)arg0->fB0));
 if(entry->f0==node->f94->f4)fn_80021CB0(node,entry->f4);
 if(!*(void**)arg1){
-*(void**)arg1=(T_fn_8001C848_arg1 *)node;node->f98=0;((T_fn_8001C848_deref_arg1 *)(*(void**)arg1))->f9C=0;((T_fn_8001C848_deref_arg1 *)(*(void**)arg1))->fA0=(void*)arg3;tail=(AbkObject *)(*(void**)arg1);
+*(void**)arg1=(AbkObject *)node;node->f98=0;(*(AbkObject **)arg1)->f9C=0;(*(AbkObject **)arg1)->fA0=arg3;tail=(AbkObject *)(*(void**)arg1);
 }else{
 node->f98=tail;tail->f9C=node;tail=node;
-node->f9C=0;node->fA0=(AbkObject *)arg3;
+node->f9C=0;node->fA0=arg3;
 }
 if(desc->f0&0x200){
 if(arg0->f90->f0&0x100){
@@ -698,7 +538,7 @@ if(parent->f58)HyObject_AddChild(parent->f58,tail->f58);
 }
 }else{
 if(!desc->f80&&
-!((T_8001BB20_32 *)arg0->f98[desc->f68])->f94->f80){
+!arg0->f98[desc->f68]->f94->f80){
 parent=arg0->f98[desc->f68];
 if(parent->f58)HyObject_AddChild(parent->f58,tail->f58);
 }else tail->fA8=arg0->f98[desc->f68];
@@ -707,12 +547,12 @@ if(parent->f58)HyObject_AddChild(parent->f58,tail->f58);
 }
 }
 if(arg0->f90->f0&0x100){
-arg1=(T_fn_8001C848_arg1 *)(*(s32*)arg1);while((s32)arg1){fn_8001C848(arg0,(T_fn_8001C848_arg1 *)&arg1->fA4,arg2+1,(Obj803E5160_fA0 *)arg1);arg1=arg1->f9C;}
-}else if(arg2+1<=arg0->fAC-1)fn_8001C848(arg0,(T_fn_8001C848_arg1 *)((s32)(arg0->f98+(arg2+1))),arg2+1,0);
+arg1=(AbkObject *)(*(s32*)arg1);while((s32)arg1){fn_8001C848(arg0,(AbkObject *)&arg1->fA4,arg2+1,arg1);arg1=arg1->f9C;}
+}else if(arg2+1<=arg0->fAC-1)fn_8001C848(arg0,(AbkObject *)((s32)(arg0->f98+(arg2+1))),arg2+1,0);
 }
 #pragma global_optimizer reset
 
-void AbkScene_CalcObjectTree(AbkScene *arg0,T_fn_8001CB5C_arg1 *arg1, void *arg2, s32 arg3) {
+void AbkScene_CalcObjectTree(AbkScene *arg0,AbkObject *arg1, void *arg2, s32 arg3) {
  void AbkObject_Calc(void *,void *);
  s32 fn_80021C58(void *);
  M2C_UNK HyObject_GetNodeMatrix(s32, void *, s32);
@@ -721,7 +561,7 @@ void AbkScene_CalcObjectTree(AbkScene *arg0,T_fn_8001CB5C_arg1 *arg1, void *arg2
  M2C_UNK IzMtx_Copy(u32, u32);
  M2C_UNK IzMtx_Concat(s32, s32, s32);
  s32 AbkSprite_GetNodeMatrix(void *,s32,s32);
- void *matrix; T_fn_8001CB5C_arg1 *other; T_lbl_8056FDAC *data; T_fn_8001CB5C_arg1 *child;
+ void *matrix; AbkObject *other; Obj803E5148_f14 *data; AbkObject *child;
  s32 type;
 
  while(arg1) {
@@ -768,7 +608,7 @@ void AbkScene_DrawObjectTree(AbkScene *arg0,AbkObject *arg1, void *arg2, u32 arg
         AbkData_SelectObject(arg0->f8C, arg3);
         AbkObject_Draw(arg1, arg2);
         if (arg1->fA4 != NULL) {
-            if (*((u32 *)arg0->f90) & 0x100) {
+            if (arg0->f90->f0 & 0x100) {
                 AbkScene_DrawObjectTree(arg0, arg1->fA4, (u8 *)arg1->f8, arg3 + 1);
             } else {
                 AbkScene_DrawObjectTree(arg0, arg1->fA4, arg2, arg3 + 1);
@@ -782,7 +622,7 @@ void fn_8001CDC8(AbkScene *arg0,AbkObject *arg1, void *arg2, u32 arg3) {
         AbkData_SelectObject(arg0->f8C, arg3);
         fn_80021AC0(arg1);
         if (arg1->fA4 != NULL) {
-            if (*((u32 *)arg0->f90) & 0x100) {
+            if (arg0->f90->f0 & 0x100) {
                 fn_8001CDC8(arg0, arg1->fA4, (u8 *)arg1->f8, arg3 + 1);
             } else {
                 fn_8001CDC8(arg0, arg1->fA4, arg2, arg3 + 1);
@@ -793,11 +633,11 @@ void fn_8001CDC8(AbkScene *arg0,AbkObject *arg1, void *arg2, u32 arg3) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_8001CE78(AbkScene *arg0, void **arg1) {
+void fn_8001CE78(AbkScene *arg0, AbkObject **arg1) {
  M2C_UNK HyObject_RemoveChild(void *, void *);
- T_fn_8001CE78_cur *cur =(T_fn_8001CE78_cur *)(*arg1);
- T_fn_8001CE78_cur_f94 *data; T_fn_8001CE78_cur *next; T_fn_8001CE78_cur *p; T_fn_8001CE78_cur *old; T_fn_8001CE78_cur_f98 *prev;
- T_fn_8001CE78_indexed *indexed; T_fn_8001CE78_cur *headNext;
+ AbkObject *cur =*arg1;
+ Obj803E5148_f14 *data; AbkObject *next; AbkObject *p; AbkObject *old; AbkObject *prev;
+ AbkObject *indexed; AbkObject *headNext;
  u32 index;
  while(cur) {
  if(cur->fA4) fn_8001CE78(arg0,&cur->fA4);
@@ -820,7 +660,7 @@ void fn_8001CE78(AbkScene *arg0, void **arg1) {
  old->fA8=0;
  } else {
  if(data->f80==0) {
- indexed=(T_fn_8001CE78_indexed *)arg0->f98[data->f68];
+ indexed=arg0->f98[data->f68];
  if(indexed->f94->f80==0 && indexed->f58) HyObject_RemoveChild(indexed->f58,old->f58);
  }
  old->fA8=0;
@@ -836,9 +676,9 @@ void AbkScene_Calc(AbkScene *arg0) {
     void fn_8001C034(AbkScene *);
     void AbkScene_CheckVisible(AbkScene *);
     void AbkScene_CheckDistance(AbkScene *);
-    void fn_8001C848(AbkScene *, T_fn_8001C848_arg1 *, s32, Obj803E5160_fA0 *);
-    void AbkScene_CalcObjectTree(AbkScene *, T_fn_8001CB5C_arg1 *, void *, s32);
-    void fn_8001DBD8(AbkScene *, T_fn_8001DBD8_arg1 *, u32, s32, u32);
+    void fn_8001C848(AbkScene *, AbkObject *, s32, AbkObject *);
+    void AbkScene_CalcObjectTree(AbkScene *, AbkObject *, void *, s32);
+    void fn_8001DBD8(AbkScene *, AbkObject *, u32, s32, u32);
     s32 off;
     s32 byteoff;
     s32 i;
@@ -881,14 +721,14 @@ void AbkScene_Calc(AbkScene *arg0) {
                 return;
             }
         }
-        fn_8001C848(obj, (T_fn_8001C848_arg1 *)obj->f98, (long)0, (Obj803E5160_fA0 *)0);
+        fn_8001C848(obj, (AbkObject *)obj->f98, (long)0, 0);
         obj->f80 = 0;
         for (i = 0, off = 0, byteoff = 0; i < obj->fAC; byteoff += 4, i++, off += 0xC) {
             entry = (T_fn_8001D034_entry *)((u8 *) obj->fB0 + off);
             if (entry->fA & 1) {
-                fn_8001DBD8(arg0, (T_fn_8001DBD8_arg1 *)*(AbkObject **)((u8 *) obj->f98 + byteoff), entry->f0, (long)(entry->f4), (unsigned long)i);
+                fn_8001DBD8(arg0, *(AbkObject **)((u8 *) obj->f98 + byteoff), entry->f0, (long)(entry->f4), (unsigned long)i);
             }
-            AbkScene_CalcObjectTree(obj, (T_fn_8001CB5C_arg1 *)*(AbkObject **)((u8 *) obj->f98 + byteoff), (void *)&arg0->f38, i);
+            AbkScene_CalcObjectTree(obj, *(AbkObject **)((u8 *) obj->f98 + byteoff), (void *)&arg0->f38, i);
             ((Obj803E5138_fB0 *)((u8 *) obj->fB0 + off))->fA &= 0xFE;
         }
     }
@@ -960,7 +800,7 @@ void AbkScene_Draw(AbkScene *arg0)
   S80362BB0 *ctx;
   S80362BB0 *new_var;
   u16 olddepth;
-  T_fn_8001D424_node *node;
+  AbkObject *node;
   u32 j;
   u32 lasttex;
   u32 lastmode;
@@ -973,8 +813,8 @@ void AbkScene_Draw(AbkScene *arg0)
   u32 texture;
   s32 renderflags;
   S80362BB0_f120 *state;
-  T_fn_8001D424_node_f94 *desc;
-  T_fn_8001D424_node_f94 *renderdesc;
+  Obj803E5148_f14 *desc;
+  Obj803E5148_f14 *renderdesc;
   f32 scale;
   f32 x;
   f32 y;
@@ -1046,7 +886,7 @@ void AbkScene_Draw(AbkScene *arg0)
       for (j = 0; j < (((u32)arg0->f80)); arr++, j++)
       {
         node = arr->unk0;
-        texture = node->f6C;
+        texture = (u32)node->f6C;
         if ((lasttex != texture) || (lastmode != (node->f70)))
         {
           lastmode = node->f70;
@@ -1138,7 +978,7 @@ s32 fn_8001DBB4(AbkScene *);
 M2C_UNK IzMtx_Copy(u32, u32);
 s32 offset1,offset2,offset3;
 u32 i,j,k;
-T_fn_8001D834_p *p;
+AbkObject *p;
 T_fn_8001D834_first *first;
 f32 rate, end, time;
 u32 flags=arg0->f0;
@@ -1149,13 +989,13 @@ first=(T_fn_8001D834_first *)*arg0->f98;
 if(first && (first->f0&0x08000000)) IzMtx_Copy((unsigned long)arg0->f8, (unsigned long)(fn_8001DBB4(arg0)));
 for(j=0,offset2=0;j<arg0->fAC;offset2+=4,j++) {
 AbkData_SelectObject(arg0->f8C,j);
-fn_8001CE78(arg0,(void **)((u8*)arg0->f98+offset2));
+fn_8001CE78(arg0,(AbkObject **)((u8*)arg0->f98+offset2));
 }
 if(!(arg0->f88->f7C<0.01f)) {
 for(k=0,offset3=0;k<arg0->fAC;offset3+=4,k++) {
 AbkData_SelectObject(arg0->f8C,k);
 if(!(arg0->f68<arg0->f8C->f14_p->f14)) {
-p=*(T_fn_8001D834_p **)((u8*)arg0->f98+offset3);
+p=*(AbkObject **)((u8*)arg0->f98+offset3);
 if(p) {
 if(p->f90&0x10) rate=p->fB8->f7C*p->f88;
 else rate=p->fB8->f7C;
@@ -1200,7 +1040,7 @@ void AbkScene_SendMessage(AbkScene *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     if (arg0->f98 != NULL) {
         for (i = 0; i < arg0->fAC; i++) {
-            AbkScene_SendMessageTree(arg0, arg1, arg2, arg3, (AbkObject *)arg0->f98[i], 0);
+            AbkScene_SendMessageTree(arg0, arg1, arg2, arg3, arg0->f98[i], 0);
         }
     }
 }
@@ -1223,15 +1063,15 @@ void AbkScene_SendMessageTree(AbkScene *arg0, s32 arg1, s32 arg2, s32 arg3,AbkOb
 
 s32 fn_8001DB90(AbkScene *arg0) {
     AbkObject **list;
-    T_fn_8001DB90_entry *entry;
+    AbkObject *entry;
     s32 result;
 
     list = arg0->f98;
     result = 0;
     if (list != NULL) {
-        entry = (T_fn_8001DB90_entry *)*list;
+        entry = *list;
         if (entry != NULL) {
-            result = entry->f58;
+            result = (s32)entry->f58;
         }
     }
     return result;
@@ -1253,7 +1093,7 @@ s32 fn_8001DBB4(AbkScene *arg0) {
     return result;
 }
 
-void fn_8001DBD8(AbkScene *arg0,T_fn_8001DBD8_arg1 *arg1, u32 arg2, s32 arg3, u32 arg4) {
+void fn_8001DBD8(AbkScene *arg0,AbkObject *arg1, u32 arg2, s32 arg3, u32 arg4) {
     s32 AbkData_SelectObject(void *, u32);
     M2C_UNK fn_80021CB0(void *, s32);
 
@@ -1297,8 +1137,8 @@ void *AbkScene_vtbl[4] = {
 };
 
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
-T_lbl_8056FDAC *lbl_8056FDA8 = 0;
-T_lbl_8056FDAC *lbl_8056FDAC = 0;
+Obj803E5148_f14 *lbl_8056FDA8 = 0;
+Obj803E5148_f14 *lbl_8056FDAC = 0;
 void * lbl_8056FDB0 = 0;
 
 u8 lbl_8043B9E8[48] = {0};

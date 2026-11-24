@@ -103,7 +103,7 @@ s32 IzfsFile_Close(IzfsFile *arg0, void *unused1) {
     M2C_UNK IzWarning(const void *, ...);
     extern const struct Pool_lbl_803DA8A8 lbl_803DA8A8;
 
-    if (arg0->fB8 != 0 && ((s32)arg0->f2C) == 2) {
+    if (arg0->fB8 != 0 && arg0->f2C == 2) {
         if (DVDClose(arg0->f84) == 0) {
             IzWarning(lbl_803DA8A8.s0);
             return 0;
