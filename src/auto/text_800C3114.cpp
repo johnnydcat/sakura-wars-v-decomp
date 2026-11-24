@@ -28,7 +28,6 @@ typedef struct Vfn_800C7E30_0 {
     union { void **f1C; struct Vfn_800C7E30_0 **f1C_e; };
     s32 f20;
 } Vfn_800C7E30_0;
-typedef struct ScnGrp { u8 p0[0x14]; struct T_800C3114_36 *f14; void **f18; void **f1C; u8 p20[0xC]; s32 *f2C; } ScnGrp;
 typedef struct Vfn_800C6EC8_1_3 {
     u8 p0[0x10];
     s32 f10;
@@ -503,9 +502,9 @@ static inline S_ScnElem18 *ScnElem1C(Vfn_800C685C_root *o, u32 i) {
     return o->f1C[i];
 }
 
-static inline s32 ScnPair2C(ScnGrp *o, u32 i, s32 k) {
-    if (i >= o->f14->f30) return 0;
-    return o->f2C[i * 2 + k];
+static inline s32 ScnPair2C(AbkData *o, u32 i, s32 k) {
+    if (i >= o->f14_h->f30) return 0;
+    return o->f2C_w[i * 2 + k];
 }
 static inline S800C6158_a *ScnElem1Cb(S_ScnElem18 *o, u32 i) {
     if (i >= o->f14->f1C) return 0;
@@ -1144,7 +1143,7 @@ static inline void *ScnElem18o(AbsFile *o, u32 i, u32 off) {
     return *(void **)((u8 *)o->f18 + off);
 }
 static inline s32 ScnPair2Co(AbkData *o, u32 i, u32 off, s32 k) {
-    if (i >= ((ScnGrp *)o)->f14->f30) return 0;
+    if (i >= o->f14_h->f30) return 0;
     return *(s32 *)(o->f2C + off + k * 4);
 }
 static inline void *ScnElem18i(AbsFile *o, u32 i) {
@@ -1153,7 +1152,7 @@ static inline void *ScnElem18i(AbsFile *o, u32 i) {
 }
 #define PAIRO(o, off) ((ScnPair *)((u8 *)o->f1C + (off)))
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
-#define PAIR2Q(o,i,k) if ((i) >= ((ScnGrp *)o)->f14->f30) v = 0; else { qq = (o)->f2C_w; v = qq[(i)*2+(k)]; }
+#define PAIR2Q(o,i,k) if ((i) >= o->f14_h->f30) v = 0; else { qq = (o)->f2C_w; v = qq[(i)*2+(k)]; }
 s32 AbsFile_AllocLoadBuffer(AbsFile *arg0) {
     void *AbkNew(s32);
     s32 *AbkData_ctor(void *, u32 *);
@@ -1186,8 +1185,8 @@ s32 AbsFile_AllocLoadBuffer(AbsFile *arg0) {
 
     for (i = 0, io = 0; i < arg0->f24_1->f14->f10; io += 4, i++) {
         obj = (AbkData *)ScnElem18o(arg0->f24_1, i, io);
-        for (j = 0; j < ((ScnGrp *)obj)->f14->f30; j++) {
-            if (((ScnGrp *)obj)->f14->f40 != 0) {
+        for (j = 0; j < obj->f14_h->f30; j++) {
+            if (obj->f14_h->f40 != 0) {
                 PAIR2Q(obj,j,0)
                 if (v != 0 && (pp = obj->f1C, (w = pp[j].a) != 0) && AbsCheckResourceO(obj, j) != 0) {
                     AbsReleaseResourceO(obj, arg0->f20, j);
@@ -1212,19 +1211,19 @@ s32 AbsFile_AllocLoadBuffer(AbsFile *arg0) {
     while (i2 < arg0->f24_1->f14->f10) {
         obj2 = (AbkData *)(ScnElem18o(arg0->f24_1, i2, io2));
         j2 = 0;
-        while (j2 < ((ScnGrp *)obj2)->f14->f30) {
+        while (j2 < obj2->f14_h->f30) {
             if (obj2->f24[j2] < list) {
-                if (((ScnGrp *)obj2)->f14->f40 != 0) {
-                    v = ScnPair2C((ScnGrp *)(obj2),j2,0);
+                if (obj2->f14_h->f40 != 0) {
+                    v = ScnPair2C(obj2,j2,0);
                     if (v != 0 && AbsCheckResourceO(obj2, j2) != 0) {
                         AbsReleaseResourceO(obj2, arg0->f20, j2);
                     }
-                    v = ScnPair2C((ScnGrp *)(obj2),j2,1);
+                    v = ScnPair2C(obj2,j2,1);
                     if (v != 0 && AbsCheckResourceT(obj2, j2) != 0) {
                         AbsReleaseResourceT(obj2, arg0->f20, j2);
                     }
                 } else {
-                    v = ScnPair2C((ScnGrp *)(obj2),j2,0);
+                    v = ScnPair2C(obj2,j2,0);
                     if (v != 0 && AbsCheckResource(obj2, j2) != 0) {
                         AbsReleaseResource(obj2, arg0->f20, j2);
                     }
@@ -1257,9 +1256,9 @@ s32 AbsFile_AllocLoadBuffer(AbsFile *arg0) {
             }
             if (v != 0) {
                 j3 = 0; jo4 = 0; jo8 = 0;
-                while (j3 < ((ScnGrp *)elem)->f14->f30) {
+                while (j3 < elem->f14_h->f30) {
                     if (*(u32 *)((u8 *)elem->f24 + jo4) > arg0->fD4_1) {
-                        if (((ScnGrp *)elem)->f14->f40 != 0) {
+                        if (elem->f14_h->f40 != 0) {
                             if (PAIRO(elem, jo8)[0].a == 0) {
                                 v = ScnPair2Co(elem,j3,jo8,0);
                                 if (v == 0) goto block_92; /* goto ladder: a switch compiles to a different compare sequence */

@@ -250,7 +250,7 @@ struct Obj803E5148_fC { Obj803E5148_fC_MEMBERS };
     s32 f8; \
     struct Obj803E5148_fC *fC; \
     struct Obj803E5148_f10 *f10; \
-    union { s32 f14; struct Obj803E5148_f14 *f14_p; }; /* the current entry (f10->f44[i], AbkData_SelectObject) */ \
+    union { s32 f14; struct Obj803E5148_f14 *f14_p; struct T_800C3114_36 *f14_h; }; /* the current entry (f10->f44[i], AbkData_SelectObject); f14_h: the scene resource node header (AbsFile_AllocLoadBuffer, auto/text_800C3114.cpp) */ \
     union { s32 f18; struct Obj803E5148_f18 *f18_p; }; /* the selected record (f14_p->fB8[i]->f18[j], AbkData_SelectAction) */ \
     union { struct ScnPair *f1C; s32 f1C_s; void **f1C_v; }; /* f1C_v: f30 objects (AbkLoadResource) */ \
     s32 *f20; /* f30 entries each */ \
