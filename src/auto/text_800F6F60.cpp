@@ -1,5 +1,6 @@
 /* Functions from 0x800F6F60 to 0x800F7F44, a part of text_800F6F60.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/GnuMdlInfo.h"
 #include "cls/GnkTask.h"
@@ -12,21 +13,6 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S_CopyActor732C_800F6F60: first parameter of CopyActor732C */
-#define S_CopyActor732C_800F6F60_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4; \
-    u8 p8[0x90]; \
-    f32 f98; \
-    f32 f9C; \
-    f32 fA0; \
-    f32 fA4; \
-    u8 pA8[0x444]; \
-    f32 f4EC; \
-    f32 f4F0; \
-    f32 f4F4; \
-    f32 f4F8;
-typedef struct S_CopyActor732C_800F6F60 { S_CopyActor732C_800F6F60_MEMBERS } S_CopyActor732C_800F6F60;
 /* SlgUnitEntGunThinker: vtable SlgUnitEntGunThinker_vtbl (auto/text_800F6F60.c) */
 #define Obj803F8C70_MEMBERS \
     u8 p0[0x4C]; \
@@ -194,11 +180,13 @@ void *SlgUnitEntGunStateAtkNormal_vtbl[0x18] = { (void *)0x00000000, (void *)0x0
 void *SlgUnitEntGunStateLockon_vtbl[0x18] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitEntGunStateLockon_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgUnitStateLockon_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateLockon_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateLockon_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitEntGunStateLockon_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitEntGunStateLockon_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgUnitStateLockon_OnMessageThunk, (void *)SlgUnitStateLockon_Slot4C, (void *)SlgUnitStateBase_CanChangeState, (void *)SlgUnitStateLockon_Procedure, (void *)SlgUnitStateLockon_Slot58, (void *)SlgUnitStateLockon_Slot5C };
 void *SlgUnitEntGunStateStay_vtbl[0x15] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitEntGunStateStay_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgUnitStateStay_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateStay_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateBase_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitStateStay_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitEntGunStateStay_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgUnitStateStay_Slot4C, (void *)SlgUnitStateBase_CanChangeState };
 void *SlgUnitEntGun_vtbl[0x39] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitEntGun_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)IzTask_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitEntGun_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitEntGun_dtorThunk, (void *)SlgUnitEntGun_BroadcastMessageThunk, (void *)SlgUnit_OnMessageThunk, (void *)SlgUnit_OnMessage, (void *)SlgUnitEntGun_BroadcastMessage, (void *)SlgUnit_Draw, (void *)SlgUnit_PreDraw, (void *)SlgUnitEntGun_CreateState, (void *)SlgUnit_Slot60, (void *)SlgUnit_Slot64, (void *)SlgUnit_IsTurnSide, (void *)SlgUnit_Slot6C, (void *)SlgUnit_Slot70, (void *)SlgUnit_Slot74, (void *)SlgUnit_Slot78, (void *)SlgUnit_Slot7C, (void *)SlgUnit_Slot80, (void *)SlgUnit_Slot84, (void *)SlgUnit_Slot88, (void *)SlgUnit_Slot8C, (void *)SlgUnit_Slot90, (void *)SlgUnit_Slot94, (void *)SlgUnit_Slot98, (void *)SlgUnit_Slot9C, (void *)SlgUnit_SlotA0, (void *)SlgUnit_SlotA4, (void *)SlgUnit_SlotA8, (void *)SlgUnit_SlotAC, (void *)SlgUnitEntGun_SlotB0, (void *)SlgUnit_SlotB4, (void *)SlgUnit_PlaySe, (void *)SlgUnit_StopSe, (void *)SlgUnitEntGun_CreateThinker, (void *)SlgUnit_ScriptCommand, (void *)SlgUnit_EnableCollision, (void *)SlgUnit_DisableCollision, (void *)SlgUnit_SlotD0, (void *)SlgUnit_SaveState, (void *)SlgUnit_LoadState, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar };
-static inline void CopyActor732C(S_CopyActor732C_800F6F60 *dst, S_CopyActor732C_800F6F60 *src) {
- dst->f4EC=src->f98;
- dst->f4F0=src->f9C;
- dst->f4F4=src->fA0;
- dst->f4F8=src->fA4;
+/* copies the first row of a (row-shifted) parameter block's motion table (S801A67E0_f238.f98, read as floats) into the
+   unit's first per-member offset */
+static inline void CopyActor732C(S8019F284 *dst, S801A67E0_f238 *src) {
+ dst->f4EC[0][0]=src->f98_f;
+ dst->f4EC[0][1]=src->f9C;
+ dst->f4EC[0][2]=src->fA0;
+ dst->f4EC[0][3]=src->fA4;
 }
 
 extern T_lbl_8056FFBC *gSlgWork;
@@ -294,7 +282,7 @@ void *SlgUnitEntGun_CreateState(SlgUnitEntGun *arg0, s32 arg1, s32 arg2, s32 arg
                         if (idx >= ent->f9) {
                             val = 0;
                         } else {
-                            val = ent->f4 + idx * 0xC;
+                            val = (s32)&ent->f4_p[idx];
                         }
                     } else {
                         val = 0;
@@ -395,8 +383,8 @@ void SlgUnitEntGun_BroadcastMessage(SlgUnitEntGun *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_BroadcastMessage(void *, s32);
     M2C_UNK SlgUnit_BroadcastMessage(s32);
     S801C8D28 *obj;
-    S_CopyActor732C_800F6F60 *mat;
-    S_CopyActor732C_800F6F60 *dst;
+    union { S801A67E0_f238 *blk; S8019F284 *unit; } mat;
+    S8019F284 *dst;
     f32 temp_f1;
     s32 index;
 
@@ -408,13 +396,13 @@ void SlgUnitEntGun_BroadcastMessage(SlgUnitEntGun *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        mat = (S_CopyActor732C_800F6F60 *)arg0->f238;
-        mat = (S_CopyActor732C_800F6F60 *)((u8 *) mat + index * 0x10);
-        dst = (S_CopyActor732C_800F6F60 *)arg0->f8C;
-        CopyActor732C(dst, mat);
+        mat.blk = arg0->f238_p;
+        mat.blk = (S801A67E0_f238 *)((u8 *)mat.blk + index * sizeof(mat.blk->f98[0])); /* shifted by index motion-table rows */
+        dst = arg0->f8C;
+        CopyActor732C(dst, mat.blk);
         obj = (S801C8D28 *)arg0->f46C;
-        mat = (S_CopyActor732C_800F6F60 *)arg0->f8C;
-        temp_f1 = mat->f4F0;
+        mat.unit = arg0->f8C;
+        temp_f1 = mat.unit->f4EC[0][1];
         arg0->fC0 = temp_f1 + obj->fC0;
         SlgUnit_UpdateTransform(obj);
         SlgUnit_UpdateTransform(arg0);
@@ -561,7 +549,7 @@ if(arg1==0x2c) {
 type=SlgUnitEntGun_GetSpiralIndex(arg0->f4C)+1;if(type>3)type=3;if(type<0)type=0;
 actor0=arg0->f4C;
 if(!actor0->f21C)entry=0;
-else {index=SlgUnit_RemapResId(actor0,0x44);table=(GnuMdlInfo *)actor0->f21C;
+else {index=SlgUnit_RemapResId(actor0,0x44);table=actor0->f21C;
 if(index>=table->f18->f8)entry=0;
 else entry=&table->f1C[index];}
 if((u8)type>=entry->f8)item=0;
@@ -574,7 +562,7 @@ if(!effect->f21C)value=0;
 else {index=SlgUnit_RemapResId(effect,0x43);table=(GnuMdlInfo *)(effect->f21C);
 if(index>=table->f18->f8)entry=0;
 else entry=&table->f1C[index];
-if(entry){if(entry->f9<=2)value=0;else value=entry->f4+24;}else value=0;}
+if(entry){if(entry->f9<=2)value=0;else value=(s32)&entry->f4_p[2];}else value=0;}
 effect=(N_fn_800F780C_effect *)SlgUnit_CreateAbkFromDesc(arg0->f4C,value,0x7531,1);
 actor2=arg0->f4C;parent=(SlgFreeCursorUnit *)actor2->f46C;
 if(parent){SlgUnit_UpdateTransform(parent);pos=parent->f150;}else {SlgUnit_UpdateTransform(actor2);pos=(u8*)&actor2->f150;}
@@ -583,10 +571,10 @@ if(arg0->f4C->f94==0x138a)((V4*)effect->f14)->v03((s32)actor0+500,1);
 else ((V4*)&effect->f14)->v03((s32)actor0+503,1);
 actor3=arg0->f4C;
 if(!actor3->f21C)value=0;
-else {index=SlgUnit_RemapResId(actor3,0x44);table=(GnuMdlInfo *)(actor3->f21C);
+else {index=SlgUnit_RemapResId(actor3,0x44);table=actor3->f21C;
 if(index>=table->f18->f8)entry=0;
 else entry=&table->f1C[index];
-if(entry){if((u8)type>=entry->f9)value=0;else value=entry->f4+(u8)type*12;}else value=0;}
+if(entry){if((u8)type>=entry->f9)value=0;else value=(s32)&entry->f4_p[(u8)type];}else value=0;}
 effect=(N_fn_800F780C_effect *)SlgUnit_CreateAbkFromDesc(arg0->f4C,value,0x7d00,0);
 SlgUnitAbk_AttachToUnit(effect,owner->f90,-1);
 }
@@ -770,42 +758,42 @@ M2C_UNK SlgUnitEntGunThinker_dtor(s32 arg0, s32 arg1) {
 
 void SlgUnitEntGun_dtorThunk(s32 arg0, s32 arg1) {
     s32 SlgUnitEntGun_dtor(void *, s32);
-    SlgUnitEntGun_dtor((char *) arg0 - 0x34, arg1);
+    SlgUnitEntGun_dtor((void *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgUnitEntGun_BroadcastMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitEntGun_BroadcastMessage(SlgUnitEntGun *, s32);
-    SlgUnitEntGun_BroadcastMessage((SlgUnitEntGun *)(arg0 - 0x34), arg1);
+    SlgUnitEntGun_BroadcastMessage((SlgUnitEntGun *)(arg0 - offsetof(SlgUnitEntGun, f34)), arg1);
 }
 
 void SlgUnitEntGunStateStay_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitEntGunStateStay_dtor(void *, s32);
-    SlgUnitEntGunStateStay_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitEntGunStateStay_dtor((void *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitEntGunStateLockon_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitEntGunStateLockon_dtor(void *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitEntGunStateLockon_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitEntGunStateLockon_dtor)(arg0 - offsetof(SlgUnitStateBase, f34));
 }
 
 void SlgUnitEntGunStateAtkNormal_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitEntGunStateAtkNormal_dtor(void *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitEntGunStateAtkNormal_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitEntGunStateAtkNormal_dtor)(arg0 - offsetof(SlgUnitStateBase, f34));
 }
 
 void SlgUnitEntGunStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitEntGunStateAtkNormal_OnMessage(SlgUnitEntGunThinker *, s32);
-    SlgUnitEntGunStateAtkNormal_OnMessage((SlgUnitEntGunThinker *)(arg0 - 0x34), arg1);
+    SlgUnitEntGunStateAtkNormal_OnMessage((SlgUnitEntGunThinker *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitEntGunStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitEntGunStateDestroy_dtor(void *, s32);
-    SlgUnitEntGunStateDestroy_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitEntGunStateDestroy_dtor((void *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitEntGunThinker_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitEntGunThinker_dtor(s32, s32);
-    SlgUnitEntGunThinker_dtor(arg0 - 0x34, arg1);
+    SlgUnitEntGunThinker_dtor(arg0 - offsetof(SlgUnit, f34), arg1);
 }
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);

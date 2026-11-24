@@ -259,7 +259,7 @@ else{
 index=SlgUnit_RemapResId(arg0,0x43);data=(arg0->f21C);
 if(index>=data->f18->f8)entry=0;
 else entry=&data->f1C[index];
-if(entry){if(entry->f9<=1)resource=0;else resource=entry->f4+12;}
+if(entry){if(entry->f9<=1)resource=0;else resource=(s32)&entry->f4_p[1];}
 else resource=0;
 }
 effect=SlgUnit_CreateAbkFromDesc(arg0,resource,20001,0);
@@ -300,7 +300,7 @@ else{
 index=SlgUnit_RemapResId(arg0,0x43);data=(arg0->f21C);
 if(index>=data->f18->f8)entry=0;
 else entry=&data->f1C[index];
-if(entry){if(entry->f9<=1)resource=0;else resource=entry->f4+12;}
+if(entry){if(entry->f9<=1)resource=0;else resource=(s32)&entry->f4_p[1];}
 else resource=0;
 }
 effect=SlgUnit_CreateAbkFromDesc(arg0,resource,20001,0);
@@ -740,7 +740,7 @@ void SlgUnitChar10019StateAtkNormal_dtorThunk(s32 arg0) {
 
 void SlgUnitChar10019Thinker_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitChar10019Thinker_dtor(s32, s32);
-    SlgUnitChar10019Thinker_dtor(arg0 - 0x34, arg1);
+    SlgUnitChar10019Thinker_dtor(arg0 - offsetof(SlgUnit, f34), arg1);
 }
 
 void SlgUnitChar10010_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

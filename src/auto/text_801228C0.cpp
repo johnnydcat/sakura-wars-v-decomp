@@ -1,5 +1,6 @@
 /* Functions from 0x801228C0 to 0x80125000, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/GnkTask.h"
@@ -278,7 +279,7 @@ static inline s32 GetActorEffectId17888(S_ActorSubResFDC48_801228C0 *owner, s32 
     else entry = &data->f1C[index];
     if (entry) {
         if (entry->f9 <= n) return 0;
-        return entry->f4 + n * 12;
+        return (s32)&entry->f4_p[n];
     }
     return 0;
 }
@@ -1334,47 +1335,47 @@ M2C_UNK SlgUnitSubaruStateAtkSpecial_dtor(SlgUnitSubaruStateAtkSpecial *arg0, s3
 
 void SlgUnitSubaru_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitSubaru_dtor(SlgUnit *, s32);
-    SlgUnitSubaru_dtor((SlgUnit *)(arg0 - 0x34), arg1);
+    SlgUnitSubaru_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgUnitSubaru_OnMessageThunk(s32 arg0) {
     void SlgUnitSubaru_OnMessage(s32);
-    SlgUnitSubaru_OnMessage(arg0 - 0x34);
+    SlgUnitSubaru_OnMessage(arg0 - offsetof(SlgUnit, f34));
 }
 
 void SlgUnitSubaruStateLockon_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitSubaruStateLockon_dtor(SlgUnitStateBase *, s32);
-    SlgUnitSubaruStateLockon_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
+    SlgUnitSubaruStateLockon_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitSubaruStateMove_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitSubaruStateMove_dtor(SlgUnitStateBase *arg0, s32 arg1);
-    SlgUnitSubaruStateMove_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
+    SlgUnitSubaruStateMove_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitSubaruStateAtkNormal2_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitSubaruStateAtkNormal2_dtor(SlgUnitStateBase *arg0, s32 arg1);
-    SlgUnitSubaruStateAtkNormal2_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
+    SlgUnitSubaruStateAtkNormal2_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitSubaruStateAtkNormal2_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitSubaruStateAtkNormal2_OnMessage(void *, s32);
-    SlgUnitSubaruStateAtkNormal2_OnMessage((char *) arg0 - 0x34, arg1);
+    SlgUnitSubaruStateAtkNormal2_OnMessage((void *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitSubaruStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitSubaruStateAtkNormal_dtor(SlgUnitSubaruStateAtkNormal *arg0, s32 arg1);
-    SlgUnitSubaruStateAtkNormal_dtor((SlgUnitSubaruStateAtkNormal *)(arg0 - 0x34), arg1);
+    SlgUnitSubaruStateAtkNormal_dtor((SlgUnitSubaruStateAtkNormal *)(arg0 - offsetof(SlgUnitSubaruStateAtkNormal, f34)), arg1);
 }
 
 void SlgUnitSubaruStateAtkNormal_OnMessageThunk(s32 arg0) {
     void SlgUnitSubaruStateAtkNormal_OnMessage(T_fn_801232D4_self *arg0,s32 event);
-    ((void (*)(s32))SlgUnitSubaruStateAtkNormal_OnMessage)(arg0 - 0x34);
+    ((void (*)(s32))SlgUnitSubaruStateAtkNormal_OnMessage)(arg0 - offsetof(SlgUnitStateBase, f34));
 }
 
 void SlgUnitSubaruStateAtkSpecial_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitSubaruStateAtkSpecial_dtor(SlgUnitSubaruStateAtkSpecial *, s32);
-    SlgUnitSubaruStateAtkSpecial_dtor((SlgUnitSubaruStateAtkSpecial *)(arg0 - 0x34), arg1);
+    SlgUnitSubaruStateAtkSpecial_dtor((SlgUnitSubaruStateAtkSpecial *)(arg0 - offsetof(SlgUnitSubaruStateAtkSpecial, f34)), arg1);
 }
 
 void SlgUnitSagiitta_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

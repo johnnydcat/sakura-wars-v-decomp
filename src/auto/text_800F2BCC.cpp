@@ -1,5 +1,6 @@
 /* Functions from 0x800F2BCC to 0x800F2FF8, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/SlgUnit.h"
 #include "cpp/SlgUnit.hpp"
 
@@ -227,12 +228,12 @@ M2C_UNK SlgUnitChar500StateMove_dtor(SlgUnitStateBase *arg0, s32 arg1) {
 
 void SlgUnitChar500_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitChar500_dtor(SlgUnit *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitChar500_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitChar500_dtor)(arg0 - offsetof(SlgUnit, f34));
 }
 
 void SlgUnitChar500StateMove_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitChar500StateMove_dtor(SlgUnitStateBase *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitChar500StateMove_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitChar500StateMove_dtor)(arg0 - offsetof(SlgUnitStateBase, f34));
 }
 
 void SlgUnitEnt_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

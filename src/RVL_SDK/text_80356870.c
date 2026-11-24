@@ -223,6 +223,9 @@ s32 __OSPlayTimeRebootThread(void) {
     return 0;
 }
 
+/* the reboot thread's control block (rounded up to 32 bytes) and stack, carved from the top of the arena */
+#define PLAYTIME_THREAD_SIZE ((sizeof(OSThread) + 31) & ~31)
+#define PLAYTIME_STACK_SIZE 0x1000
 void __OSPlayTimeAlarmExpired(void) {
 extern void (*__OSExpireCallback)(void);
 s32 OSSuspendThread(OSThread *); void __OSHotResetForError(void);
@@ -231,13 +234,13 @@ s32 OSResumeThread(OSThread *);
 OSThread *thread; u32 memSize; void *arenaHi; void *stack;
 if (__OSExpireCallback != NULL) { __OSExpireCallback(); return; }
 for(thread=__OSActiveThreadQueue.head;thread!=0;thread=thread->nextActive) OSSuspendThread(thread);
-memSize = 0x320 + 0x1000;
+memSize = PLAYTIME_THREAD_SIZE + PLAYTIME_STACK_SIZE;
 arenaHi = __OSArenaHi;
 arenaHi = (void *)((u32)arenaHi - memSize);
 thread = (OSThread *)arenaHi;
-arenaHi = (void *)((u32)arenaHi + 0x320);
+arenaHi = (void *)((u32)arenaHi + PLAYTIME_THREAD_SIZE);
 stack = arenaHi;
-if (!OSCreateThread(thread,__OSPlayTimeRebootThread,NULL,(void *)((u32)stack + 0x1000),0x1000,0,0)) __OSHotResetForError();
+if (!OSCreateThread(thread,__OSPlayTimeRebootThread,NULL,(void *)((u32)stack + PLAYTIME_STACK_SIZE),PLAYTIME_STACK_SIZE,0,0)) __OSHotResetForError();
 OSResumeThread(thread);
 }
 

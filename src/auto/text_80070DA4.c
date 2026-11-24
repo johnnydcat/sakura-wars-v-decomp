@@ -217,7 +217,7 @@ u8 *MrsMesLog_GetEntry(MrsMesLog *arg0, s32 arg1) {
     if (index >= size) {
         index -= size;
     }
-    return ((u8 *)arg0->f94) + index * 0x10;
+    return (u8 *)&arg0->f94_p[index];
 }
 
 void MrsMesLog_Reset(MrsMesLog *arg0) {
@@ -249,12 +249,12 @@ s32 MrsMesLog_SaveBinary(MrsMesLog *arg0, MesLogChunk *arg1) {
     extern char *gIzEmptyString;
     M2C_UNK IzMemCopy(void *, void *, s32);
     s32 i;
-    u8 *ent;
+    MrsMesLog_f94 *ent;
     u32 v;
     s32 end;
     s32 n;
     s32 len;
-    u8 *src;
+    union { u8 *b; MrsUnit_Str *s; } src;
     {
     s32 j;
     s32 off;
@@ -267,23 +267,23 @@ s32 MrsMesLog_SaveBinary(MrsMesLog *arg0, MesLogChunk *arg1) {
     v = arg1->dataOfs;
     hdr = (T_MrsMesLog_LoadBinary_hdr *)((u8 *)arg1 + (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000))));
     hdr->f0 = MrsMesLog_GetCount(arg0);
-    ent = (u8 *)(hdr + 1);
-    off = 0x10;
+    ent = (MrsMesLog_f94 *)(hdr + 1);
+    off = sizeof(T_MrsMesLog_LoadBinary_hdr);
     hdr->f4 = arg0->fA8;
     hdr->f8 = off;
     for (i = 0; i < hdr->f0; i++) {
-        IzMemCopy(ent + i * 0x10, MrsMesLog_GetEntry(arg0, i), 0x10);
+        IzMemCopy(&ent[i], MrsMesLog_GetEntry(arg0, i), sizeof(MrsMesLog_f94));
     }
-    n = hdr->f0 * 0x10;
-    off += n;
+    n = hdr->f0;
+    off += n * sizeof(MrsMesLog_f94);
     hdr->fC = off;
-    off += hdr->f4 * 4;
+    off += hdr->f4 * sizeof(s32);
     for (j = 0; j < hdr->f4; j++) {
-        ((s32 *)(ent + n))[j] = off;
+        ((s32 *)&ent[n])[j] = off;
         len = arg0->fA4_s[j] != NULL ? arg0->fA4_s[j]->f4 : 0;
-        src = ((u8 * *)arg0->fA4_1)[j];
-        src = src != NULL ? src + 0xC : (u8 *)gIzEmptyString;
-        IzMemCopy((u8 *)hdr + off, src, len + 1);
+        src.b = ((u8 * *)arg0->fA4_1)[j];
+        src.b = src.b != NULL ? (u8 *)src.s->fC : (u8 *)gIzEmptyString;
+        IzMemCopy((u8 *)hdr + off, src.b, len + 1);
         off += (arg0->fA4_s[j] != NULL ? arg0->fA4_s[j]->f4 : 0) + 1;
     }
     end = (off + 15) & ~15;
@@ -308,7 +308,7 @@ s32 MrsMesLog_LoadBinary(void *arg0, MesLogChunk *arg1) {
     u32 v;
     T_MrsMesLog_LoadBinary_hdr *hdr;
     s32 i;
-    u8 *p;
+    s32 *p;
 
     if (arg1 == NULL || arg1->tag != 0x4D4C4F47) {
         GnkTagErrorf(arg0, lbl_803E7F68);
@@ -317,15 +317,15 @@ s32 MrsMesLog_LoadBinary(void *arg0, MesLogChunk *arg1) {
     v = arg1->dataOfs;
     hdr = (T_MrsMesLog_LoadBinary_hdr *)((u8 *)arg1 + (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000))));
     MrsMesLog_Reset(arg0);
-    p = ((u8 *)hdr) + hdr->f8;
+    p = (s32 *)((u8 *)hdr + hdr->f8);
     for (i = 0; i < hdr->f0; i++) {
         MrsMesLog_AddEntry(arg0, p);
-        p += 0x10;
+        p += sizeof(MrsMesLog_f94) / sizeof(s32);
     }
-    p = ((u8 *)hdr) + hdr->fC;
+    p = (s32 *)((u8 *)hdr + hdr->fC);
     for (i = 0; i < hdr->f4; i++) {
-        MrsMesLog_AddString(arg0, ((u8 *)hdr) + *(s32 *)p);
-        p += 4;
+        MrsMesLog_AddString(arg0, (u8 *)hdr + *p);
+        p++;
     }
     return 1;
 }

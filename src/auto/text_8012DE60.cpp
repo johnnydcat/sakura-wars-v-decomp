@@ -1,5 +1,6 @@
 /* Functions from 0x8012DE60 to 0x801300FC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GnuMdlInfo.h"
 #include "cls/SlgThinkBase.h"
 #include "cls/Obj803E70C4.h"
@@ -96,7 +97,6 @@ typedef struct Obj803FEF88_f538 Obj803FEF88_f538;
 typedef struct Obj803FEF88_f52C Obj803FEF88_f52C;
 typedef struct T_lbl_8056FFBC_f60 T_lbl_8056FFBC_f60;
 typedef struct T_fn_8012E650_obj T_fn_8012E650_obj;
-typedef struct T_fn_8012EAAC_temp T_fn_8012EAAC_temp;
 typedef struct T_Cam8CSub50_c T_Cam8CSub50_c;
 typedef struct T_fn_8012ED10_value T_fn_8012ED10_value;
 typedef struct T_fn_8012ED10_o3 T_fn_8012ED10_o3;
@@ -147,12 +147,6 @@ typedef struct T_fn_8012E650_obj {
     u8 f14[0x28];
     struct SlgCollisionObj **f3C;
 } T_fn_8012E650_obj;
-#define T_fn_8012EAAC_temp_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10; \
-    s32 f14; \
-    s32 f18;
-struct T_fn_8012EAAC_temp { T_fn_8012EAAC_temp_MEMBERS };
 #define T_Cam8CSub50_c_MEMBERS \
     u8 p0[0x50]; \
     struct T_Cam8CSub50_c_f50 *f50;
@@ -278,7 +272,7 @@ static inline s32 GetActorEffectId17888(S_ActorSubResFDC48_8012DE60 *owner, s32 
     else entry = &data->f1C[index];
     if (entry) {
         if (entry->f9 <= n) return 0;
-        return entry->f4 + n * 12;
+        return (s32)&entry->f4_p[n];
     }
     return 0;
 }
@@ -669,8 +663,8 @@ void SlgUnitMeteorite_OnMessage(SlgUnitMeteorite *arg0,s32 arg1) {
  }
 }
 
-s32 SlgUnitMeteorite_GetSlot(s32 arg0, s32 arg1) {
-    return arg0 + (arg1 * 0x1C) + 0x4CC;
+Slot8012DE60 *SlgUnitMeteorite_GetSlot(SlgUnitMeteorite *arg0, s32 arg1) {
+    return &arg0->f4CC[arg1];
 }
 
 #pragma push
@@ -761,15 +755,15 @@ s32 fn_8012E878(SlgUnitMeteorite *arg0, s32 arg1) {
     p = base;
     for (; i < 3; p = (SlgUnitMeteorite *)&p->f1C, i++) {
         if (p->f4CC[0].unk18 < 0) {
-            offset = i * 0x1C;
-            *(s32 *)((u8 *)base + offset + 0x4DC) = id;
-            *(s32 *)((u8 *)base + offset + 0x4E0) = lbl_803BEFD0[id];
-            *(s32 *)((u8 *)base + offset + 0x4E4) = 3;
+            offset = i * sizeof(Slot8012DE60);
+            ((Slot8012DE60 *)((u8 *)base->f4CC + offset))->unk10 = id;
+            ((Slot8012DE60 *)((u8 *)base->f4CC + offset))->unk14 = lbl_803BEFD0[id];
+            ((Slot8012DE60 *)((u8 *)base->f4CC + offset))->unk18 = 3;
             obj = AbkPlayer_GetSceneRootHyObject(((void *)base->f52C), 0);
             if (!obj) return 0;
             IzMtx_SetIdentity(mat);
             HyObject_GetNodeMatrix(obj, mat, id);
-            IzMtx_GetTrans((u8 *)base + offset + 0x4CC, mat);
+            IzMtx_GetTrans((u8 *)base->f4CC + offset, mat);
             base->f520 |= 1 << id;
             return 1;
         }
@@ -811,7 +805,7 @@ fn_8012E878(arg0,i);
 void *SlgThinkMeteorite_ctor(SlgThinkMeteorite *arg0, void *arg1, s32 arg2) {
     M2C_UNK SlgThinkBase_ctor(void *, s32, s32, s32);
     M2C_UNK GnkPrintf(void *, ...);
-    s32 SlgUnitMeteorite_GetSlot(s32, s32);
+    Slot8012DE60 *SlgUnitMeteorite_GetSlot(SlgUnitMeteorite *, s32);
     f32 IzFRand(f32);
     M2C_UNK IzStdMemcpy(void *, void *, s32);
     M2C_UNK SlgUnit_UpdateTransform(void *);
@@ -821,7 +815,7 @@ void *SlgThinkMeteorite_ctor(SlgThinkMeteorite *arg0, void *arg1, s32 arg2) {
     extern const f32 lbl_80572BDC; extern const f32 lbl_80572BE0; extern const f32 lbl_80572BE4; extern const f32 lbl_80572BE8;
     s32 i;
     s32 type;
-    T_fn_8012EAAC_temp *temp;
+    Slot8012DE60 *temp;
     f32 f31;
     SlgThinkMeteorite *p;
     T8012EAAC_mgr *mgr;
@@ -840,10 +834,10 @@ void *SlgThinkMeteorite_ctor(SlgThinkMeteorite *arg0, void *arg1, s32 arg2) {
         p = (SlgThinkMeteorite *)((u32 *)p + 1);
     }
     for (i = 0; i < 3; i++) {
-        temp = (T_fn_8012EAAC_temp *)SlgUnitMeteorite_GetSlot((s32) arg0->f2C, i);
-        if (temp->f18 == 0) {
+        temp = SlgUnitMeteorite_GetSlot(arg0->f2C_m, i);
+        if (temp->unk18 == 0) {
             f31 = lbl_80572BDC + IzFRand(lbl_80572BE0);
-            IzStdMemcpy(&arg0->f38, (void *) temp, 0x10);
+            IzStdMemcpy(&arg0->f38, temp, 0x10);
             arg0->f3C_f = arg0->f3C_f + f31;
             mgr = (T8012EAAC_mgr *)arg0->f2C;
             mgr->fBC = arg0->f38_f;
@@ -854,8 +848,8 @@ void *SlgThinkMeteorite_ctor(SlgThinkMeteorite *arg0, void *arg1, s32 arg2) {
             mgr->fB0 |= 0x40;
             SlgUnit_UpdateTransform(arg0->f2C);
             fn_801C8F18(arg0->f2C);
-            arg0->f50 = temp->f10;
-            type = temp->f14;
+            arg0->f50 = temp->unk10;
+            type = temp->unk14;
             arg0->f54 = type;
             if (type == 1) goto case1; /* goto ladder: a switch compiles to a different compare sequence */
             if (type == 2) goto case2;
@@ -1462,23 +1456,23 @@ void *SlgUnitMeteoriteThinker_dtor(SlgUnit *arg0, s32 arg1) {
 
 void SlgUnitMeteorite_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitMeteorite_dtor(SlgUnit *, s32);
-    SlgUnitMeteorite_dtor((SlgUnit *)(arg0 - 0x34), arg1);
+    SlgUnitMeteorite_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 
 }
 
 void SlgUnitMeteorite_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitMeteorite_OnMessage(SlgUnitMeteorite *, s32);
-    SlgUnitMeteorite_OnMessage((SlgUnitMeteorite *)(arg0 - 0x34), arg1);
+    SlgUnitMeteorite_OnMessage((SlgUnitMeteorite *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgThinkMeteorite_dtorThunk(s32 arg0) {
     void *SlgThinkMeteorite_dtor(SlgThinkMeteorite *arg0, s32 arg1);
-    ((void * (*)(s32))SlgThinkMeteorite_dtor)(arg0 - 0x14);
+    ((void * (*)(s32))SlgThinkMeteorite_dtor)(arg0 - offsetof(SlgThinkMeteorite, f14));
 }
 
 void SlgUnitMeteoriteThinker_dtorThunk(s32 arg0, s32 arg1) {
     void *SlgUnitMeteoriteThinker_dtor(SlgUnit *, s32);
-    SlgUnitMeteoriteThinker_dtor((SlgUnit *)(arg0 - 0x34), arg1);
+    SlgUnitMeteoriteThinker_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 
 }
 
@@ -1510,7 +1504,7 @@ static inline s32 SelValue8013AC4C(S_ActorSubResFDC48_8012DE60 *owner, s32 id, s
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;
-        return entry->f4 + 12;
+        return (s32)&entry->f4_p[1];
     }
     if (entry->f9 == 0) return 0;
     return entry->f4;

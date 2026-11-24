@@ -1,5 +1,6 @@
 /* Functions from 0x801B9E38 to 0x801BAF78, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/SlgUnit.h"
 #include "cls/GnuMdlInfo.h"
 #include "cls/GnkTask.h"
@@ -686,12 +687,12 @@ SlgUnit *SlgMyTurnNc_dtor(SlgUnit *arg0, s32 arg1) {
 
 void SlgMyTurnNc_dtor_thunk(s32 arg0, s32 arg1) {
     SlgUnit *SlgMyTurnNc_dtor(SlgUnit *, s32);
-    SlgMyTurnNc_dtor((SlgUnit *)(arg0 - 0x34), arg1);
+    SlgMyTurnNc_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgMyTurnNc_Procedure_thunk(s32 arg0, s32 arg1) {
     void SlgMyTurnNc_Procedure(SlgMyTurnNc *, s32);
-    SlgMyTurnNc_Procedure((SlgMyTurnNc *)(arg0 - 0x34), arg1);
+    SlgMyTurnNc_Procedure((SlgMyTurnNc *)(arg0 - offsetof(SlgMyTurnNc, f34)), arg1);
 }
 
 extern void IzTask_Phase1Post();

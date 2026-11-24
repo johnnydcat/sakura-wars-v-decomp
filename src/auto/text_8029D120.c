@@ -1,5 +1,6 @@
 /* Functions from 0x8029D120 to 0x8029EFE0, a part of text_8029D120.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "nw4r/snd_SoundThread.h"
 #pragma cplusplus on /* the track parameter flags are C++ bools (stores of comparisons) */
 #include "nw4r/snd_SeqPlayer.h"
@@ -112,28 +113,28 @@ u8 IsActive__Q44nw4r3snd6detail9SeqPlayerCFv(const SeqPlayer *arg0) {
 void fn_8029D190(s32 arg0);
 
 void fn_8029D190(s32 arg0) {
-    InvalidateWaveData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(arg0 - 0xB4);
+    InvalidateWaveData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(arg0 - offsetof(SeqPlayer, mDisposeCallback));
 }
 
 void fn_8029D1A0(s32 arg0);
 
 void fn_8029D1A0(s32 arg0) {
     M2C_UNK InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(s32);
-    InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(arg0 - 0xB4);
+    InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(arg0 - offsetof(SeqPlayer, mDisposeCallback));
 }
 
 void fn_8029D1B0(s32 arg0);
 
 void fn_8029D1B0(s32 arg0) {
   
-    OnShutdownSoundThread__Q44nw4r3snd6detail9SeqPlayerFv(arg0 - 0xC0);
+    OnShutdownSoundThread__Q44nw4r3snd6detail9SeqPlayerFv(arg0 - offsetof(SeqPlayer, mPlayerCallback));
 }
 
 void fn_8029D1C0(s32 arg0);
 
 void fn_8029D1C0(s32 arg0) {
     void OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv();
-    OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv(arg0 - 0xC0);
+    OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv(arg0 - offsetof(SeqPlayer, mPlayerCallback));
 }
 
 s32 ReadArg__Q44nw4r3snd6detail9MmlParserCFPPCUcPQ44nw4r3snd6detail9SeqPlayerPQ44nw4r3snd6detail8SeqTrackQ54nw4r3snd6detail9MmlParser10SeqArgType(const struct MmlParser *, const u8 **, SeqPlayer *, SeqTrack *, s32);

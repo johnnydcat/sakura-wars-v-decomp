@@ -18,13 +18,14 @@ void IzFile_Open(void *);
 
 /* ScnBlkHdr: header stored just below a block returned by AbsHeap_Alloc */
 typedef struct ScnBlkHdr { void *node; u32 size; s32 base; } ScnBlkHdr;
+#define SCN_BLK_ALIGN 0x40 /* AbsHeap_Alloc's block alignment; the header sits just below the aligned block */
 typedef struct Vfn_800C7E30_0 {
     u8 p0[0x4];
     u32 f4;
     u8 p8[0xC];
-    union { void *f14; struct T_fn_800C6CBC_group_f14 *f14_1; struct Vfn_800C6EC8_1_3 *f14_d; };
+    union { void *f14; struct T_fn_800C6CBC_group_f14 *f14_1; struct Vfn_800C6EC8_1_3 *f14_d; struct T_fn_800C6CBC_entry_f14 *f14_e; };
     s32 *f18;
-    void **f1C;
+    union { void **f1C; struct Vfn_800C7E30_0 **f1C_e; };
     s32 f20;
 } Vfn_800C7E30_0;
 typedef struct VScnElem1Cb_o { u8 p0[0x14]; struct T_800C3114_36 *f14; u8 p18[0x4]; void **f1C; } VScnElem1Cb_o;
@@ -43,7 +44,6 @@ typedef struct Vfn_800C6EC8_1_3 {
 typedef struct T_fn_800C6CBC_group_f14 { u8 p0[0x14]; u32 f14; u8 p18[0x4]; u32 f1C; } T_fn_800C6CBC_group_f14;
 typedef struct Vfn_800C35D4_1_1 { u8 p0[0x24]; void*f24; } Vfn_800C35D4_1_1;
 typedef struct Vfn_800C79B4_owner { u8 p0[0x14]; struct T_800C3114_36 *f14; u8 p18[0x4]; void **f1C; } Vfn_800C79B4_owner;
-typedef struct Vfn_800C7938_temp_r3 { u8 p0[0x4]; s32 f4; } Vfn_800C7938_temp_r3;
 typedef struct Vfn_800C77B8_temp { u8 p0[0x14]; struct T_800C3114_36 *f14; u8 p18[0x4]; s32 *f1C; } Vfn_800C77B8_temp;
 typedef struct Vfn_800C7504_root { u8 p0[0x20]; union { volatile s32 *f20; u32 *f20_1; }; } Vfn_800C7504_root;
 typedef struct Vfn_800C7494_arg0 { u8 p0[0x74]; void **f74; u32 f78; } Vfn_800C7494_arg0;
@@ -76,7 +76,7 @@ typedef struct S_ScnElem1C_800C3114 {
     u8 p0[0x14];
     struct T_800C3114_36 *f14;
     void **f18;
-    void **f1C;
+    struct S_ScnElem18 **f1C;
 } S_ScnElem1C_800C3114;
 /* S_ScnIndexValueC59B0_800C3114: first parameter of ScnIndexValueC59B0 */
 /* S800C3114: first parameter of AbsHeap_AddHeap */
@@ -181,18 +181,20 @@ typedef struct S800C3A38_p_f14 { S800C3A38_p_f14_MEMBERS } S800C3A38_p_f14;
 #define S800C3A38_t_MEMBERS \
     u8 p0[0x10]; \
     u32 f10; \
-    s32 f14;
+    s32 f14; \
+    u8 p18[0x8]; \
+    u32 f20;
 typedef struct S800C3A38_t { S800C3A38_t_MEMBERS } S800C3A38_t;
 /* S800C4170_p1: pointer type inferred from use (tinf): AbsFile_CancelResource:arg1, AbsManager_ReleaseSceneResources:e2, AbsManager_ReleaseSceneResources:elem2 */
 typedef struct S800C4170_p1 {
     u8 p0[0x14];
     struct S800C4170_p1_f14 *f14;
     struct ScnOwnedResource *f18;
-    struct AbkPlayer *f1C;
+    union { struct AbkPlayer *f1C; s32 *f1C_w; /* the resource pairs, as words */ };
     void *f20;
     void *f24;
     s32 f28;
-    void *f2C;
+    union { void *f2C; s32 *f2C_w; };
 } S800C4170_p1;
 /* S800C4170_p1_f14: first parameter of pointer type inferred from use (tinf): pointee of S800C4170_p1.f14, pointer type inferred from use (tinf): pointee of S800C59B0_obj.f14, pointer type inferred from use (tinf): pointee of S_ScnPair2C.f14 */
 #define S800C4170_p1_f14_MEMBERS \
@@ -201,13 +203,6 @@ typedef struct S800C4170_p1 {
     u8 p34[0xC]; \
     s32 f40;
 typedef struct S800C4170_p1_f14 { S800C4170_p1_f14_MEMBERS } S800C4170_p1_f14;
-/* S800C4224: pointer type inferred from use (tinf): AbsFile_RemoveRequest:arg0, AbsFile_RemoveRequest:list */
-#define S800C4224_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    u8 p18[0xA8]; \
-    void *fC0;
-typedef struct S800C4224 { S800C4224_MEMBERS } S800C4224;
 /* S800C4224_node: pointer type inferred from use (tinf): AbsFile_RemoveRequest:node */
 /* S800C507C_p: pointer type inferred from use (tinf): AbsAscn_Relocate:p */
 #define S800C507C_p_MEMBERS \
@@ -234,7 +229,7 @@ typedef struct S800C52C8_next { S800C52C8_next_MEMBERS } S800C52C8_next;
     u8 p8[0xC]; \
     struct S800C53A8_own *f14; \
     struct T_800C3114_35 *f18; \
-    s32 f1C;
+    struct AbkPlayer *f1C;
 typedef struct S800C53A8_obj { S800C53A8_obj_MEMBERS } S800C53A8_obj;
 /* S800C53A8_obj_f18: pointer type inferred from use (tinf): pointee of S800C53A8_obj.f18 */
 /* S800C53A8_own: pointer type inferred from use (tinf): AbsPhase1Pre:own */
@@ -295,7 +290,8 @@ typedef struct S800C59B0_obj { S800C59B0_obj_MEMBERS } S800C59B0_obj;
 /* S800C6158_a: pointer type inferred from use (tinf): AbsManager_LoadNextSceneResources:a */
 #define S800C6158_a_MEMBERS \
     u8 p0[0x14]; \
-    struct S800C3A38_t *f14;
+    struct S800C3A38_t *f14; \
+    void **f18;
 typedef struct S800C6158_a { S800C6158_a_MEMBERS } S800C6158_a;
 /* S800C6158_b: pointer type inferred from use (tinf): AbsManager_LoadNextSceneResources:b */
 #define S800C6158_b_MEMBERS \
@@ -418,8 +414,8 @@ typedef struct S800C7C2C_e { S800C7C2C_e_MEMBERS } S800C7C2C_e;
     u32 f4; \
     u8 p8[0xC]; \
     struct S_ScnElem18_f14 *f14; \
-    void **f18; \
-    void **f1C; \
+    struct S800C6158_a **f18; \
+    struct S800C6158_a **f1C; \
     s32 f20;
 typedef struct S_ScnElem18 { S_ScnElem18_MEMBERS } S_ScnElem18;
 /* S_ScnElem18_f14: pointer type inferred from use (tinf): pointee of S_ScnElem18.f14 */
@@ -564,11 +560,9 @@ void *AbsManager_FindEnv(AbsManager *, u32);
 
 M2C_UNK IzMtx_Copy(s32, s32);
 
-static inline void *ScnElem18(void *o, u32 i) {
-    ScnGrp *op = (ScnGrp *)o;
-    if (i >= op->f14->f14) return NULL;
-    VScnElem18_o *vVScnElem18_o = (VScnElem18_o *)o;
-    return vVScnElem18_o->f18[i];
+static inline S800C6158_a *ScnElem18(S_ScnElem18 *o, u32 i) {
+    if (i >= o->f14->f14) return 0;
+    return o->f18[i];
 }
 static inline void *ScnElemC59B0(S_ScnElem1C_800C3114 *o, u32 i) {
  if(i>=o->f14->f10) return NULL;
@@ -581,14 +575,13 @@ static inline void *ScnElem18b(AbsFile *o, u32 i) {
 static inline s32 ScnIndexValueC59B0(S_ScnIndexValueC59B0_800C3114 *self, s32 idx) {
     if (idx < 0) return -1;
     S_ScnElem1C_800C3114 *scene = self->f14;
-    Vfn_800C7E30_0 *entry;
+    S_ScnElem18 *entry;
     if ((u32)idx >= scene->f14->f18) entry = 0;
-    else entry = (Vfn_800C7E30_0 *)scene->f1C[idx];
-    S_ScnElem18_f14 *vS_ScnElem18_f14 = (S_ScnElem18_f14 *)entry->f14;
-    return vS_ScnElem18_f14->f10;
+    else entry = scene->f1C[idx];
+    return entry->f14->f10;
 }
-static inline void *ScnElem1C(S_ScnElem1C_800C3114 *o, u32 i) {
-    if (i >= (o->f14)->f18) return NULL;
+static inline S_ScnElem18 *ScnElem1C(S_ScnElem1C_800C3114 *o, u32 i) {
+    if (i >= (o->f14)->f18) return 0;
     return o->f1C[i];
 }
 
@@ -596,11 +589,9 @@ static inline s32 ScnPair2C(ScnGrp *o, u32 i, s32 k) {
     if (i >= o->f14->f30) return 0;
     return o->f2C[i * 2 + k];
 }
-static inline void *ScnElem1Cb(void *o, u32 i) {
-    ScnGrp *op = (ScnGrp *)o;
-    if (i >= op->f14->f1C) return NULL;
-    VScnElem1Cb_o *vVScnElem1Cb_o = (VScnElem1Cb_o *)o;
-    return vVScnElem1Cb_o->f1C[i];
+static inline S800C6158_a *ScnElem1Cb(S_ScnElem18 *o, u32 i) {
+    if (i >= o->f14->f1C) return 0;
+    return o->f1C[i];
 }
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
@@ -767,11 +758,11 @@ u32 size;
 S800C3220_node *node;
 node=arg0->f14;
 if(!node) return 0;
-size=arg1+0x4C;
+size=arg1+sizeof(ScnBlkHdr)+SCN_BLK_ALIGN;
 while(node) {
 if((arg2 || node->fC==0) && size<(u32)(node->f4-node->f8) && AbsHeap_CanAlloc(arg0,node->f0,size)) {
 base=IzHeap_Alloc(node->f0,size,0);
-aligned=(ScnBlkHdr *)((base+0x4C)&~0x3F);
+aligned=(ScnBlkHdr *)((base+sizeof(ScnBlkHdr)+SCN_BLK_ALIGN)&~(SCN_BLK_ALIGN-1));
 aligned[-1].base=base;
 aligned[-1].node=node;
 aligned[-1].size=size;
@@ -1175,18 +1166,17 @@ void AbsFile_CancelResource(s32 arg0, S800C4170_p1 *arg1, s32 arg2, s32 arg3) {
 }
 
 void AbsFile_RemoveRequest(s32 arg0, S800C4170_p1 *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u8 *list = (u8 *)arg0;
+    AbsFile *list = (AbsFile *)arg0;
     S800C4224_node *node;
     s32 remainder = arg2 % 3;
-    for (node = (S800C4224_node *)(*(void **)(list + 0x50)); (void *)node != list + 0x54; node = (S800C4224_node *)node->f28) {
+    for (node = (S800C4224_node *)list->f50; (void *)node != &list->f54_n; node = (S800C4224_node *)node->f28) {
         if (node->f14 == arg1 &&
             node->f18 == (void *)arg3 &&
             node->f20 == arg4 &&
             remainder == node->f1C % 3) {
             ((node->f24))->f28 = node->f28;
             ((node->f28))->f24 = node->f24;
-            S800C4224 *vS800C4224 = (S800C4224 *)list;
-            if (vS800C4224->fC0 == node) vS800C4224->f14 = 6;
+            if (list->fC0 == (void *)node) list->f14_1 = 6;
             delete (GnkTaskV *)node;
             return;
         }
@@ -1628,7 +1618,7 @@ void *AbsManager_dtor(AbsManager *arg0, s32 arg1) {
 M2C_UNK IzMtx_Copy(s32, s32);
 void AbsPhase1Pre(AbsManager *arg0, f32 farg0) {
     extern S800C5698_mgr *gHyCurrentEnv;
-    void fn_8001AEA4(s32, s32);
+    void fn_8001AEA4(AbkPlayer *, s32);
     s32 AbkPlayer_GetSceneRootMatrix(s32, s32);
     s32 AbkPlayer_GetSceneRootHyObject(s32, s32);
     void AbsLoadFile(AbsFile *);
@@ -1645,7 +1635,7 @@ void AbsPhase1Pre(AbsManager *arg0, f32 farg0) {
     u32 i;
     S800C53A8_obj *obj;
     s32 a, b;
-    s32 dst;
+    AbkPlayer *dst;
     Vfn_800C6EC8_1_3 *desc;
     S800C53A8_own *own;
     s32 idx;
@@ -1691,7 +1681,7 @@ void AbsPhase1Pre(AbsManager *arg0, f32 farg0) {
             Vfn_800C53A8_0 *vVfn_800C53A8_0 = (Vfn_800C53A8_0 *)(arg0->f74 + off);
             obj = (S800C53A8_obj *)(vVfn_800C53A8_0->f0);
             if (obj == 0) continue;
-            if ((obj->f4 & 0x08000000) && !((desc = (Vfn_800C6EC8_1_3 *)(((u8 *)((T_800C3114_35 *)((u8 *)obj->f18))->f14)))->f18 & 2)) {
+            if ((obj->f4 & 0x08000000) && !((desc = obj->f18->f14)->f18 & 2)) {
                 own = obj->f14;
                 idx = own->f14->f3C[desc->f14];
                 (*own->f20)--;
@@ -1704,8 +1694,7 @@ void AbsPhase1Pre(AbsManager *arg0, f32 farg0) {
                 continue;
             }
             dst = obj->f1C;
-            T_800C3114_35 *vT_800C3114_35 = (T_800C3114_35 *)((u8 *)obj->f18);
-            desc = (Vfn_800C6EC8_1_3 *)(((u8 *)vT_800C3114_35->f14));
+            desc = obj->f18->f14;
             src = desc->f1C;
             if (dst != 0 && src >= 0 && (u32)src < (u32)arg0->f78) {
                 other = (T_AbsPhase1Pre_other *)(((u8 * *)arg0->f74)[src]);
@@ -1713,7 +1702,7 @@ void AbsPhase1Pre(AbsManager *arg0, f32 farg0) {
                     (r1 = AbkPlayer_GetSceneRootHyObject(key, k = desc->f20)) != 0 &&
                     (r2 = AbkPlayer_GetSceneRootMatrix(key, k)) != 0) {
                     fn_8001AEA4(dst, r1);
-                    IzMtx_Copy(dst + 0x10, r2);
+                    IzMtx_Copy((s32)dst->f10_m, r2);
                 } else {
                     fn_8001AEA4(dst, 0);
                 }
@@ -1839,7 +1828,7 @@ void AbsDrawDebug(void *arg0) {
     u32 j;
     u32 n;
     u32 k;
-    void *e;
+    S_ScnElem18 *e;
     struct {s32 i;} index;
     s32 v;
     struct ValueRef {s32 v;} valueRef;
@@ -1881,7 +1870,7 @@ void AbsDrawDebug(void *arg0) {
     if (index.i < 0) {
         w = -1;
     } else {
-        S_ScnElem18_f14 *vS_ScnElem18_f142 = (S_ScnElem18_f14 *)((Vfn_800C7E30_0 *)(ScnElem1C(self->f14, index.i)))->f14;
+        S_ScnElem18_f14 *vS_ScnElem18_f142 = ScnElem1C(self->f14, index.i)->f14;
         w = vS_ScnElem18_f142->f10;
     }
     IzDbgPrint(lbl_803B9A80.s11, 480.0f, (f32)((row + 1) * 12), w);
@@ -1891,11 +1880,9 @@ void AbsDrawDebug(void *arg0) {
     n = self->f14->f14->f18;
     for (k = 0; k < n; k++) {
         e = ScnElem1C(self->f14, k);
-        S_ScnElem18 *vS_ScnElem182 = (S_ScnElem18 *)e;
-        if (vS_ScnElem182->f4 & 1) {
-            S_ScnElem18 *vS_ScnElem18 = (S_ScnElem18 *)e;
-            T_AbsDrawDebug_t *t = (T_AbsDrawDebug_t *)fn_800C19F8(self->f14, vS_ScnElem18->f20);
-            IzDbgPrint(lbl_803B9A80.s35, 480.0f, (f32)(row * 12), vS_ScnElem182->f14->f10,
+        if (e->f4 & 1) {
+            T_AbsDrawDebug_t *t = (T_AbsDrawDebug_t *)fn_800C19F8(self->f14, e->f20);
+            IzDbgPrint(lbl_803B9A80.s35, 480.0f, (f32)(row * 12), e->f14->f10,
                         t->f14->f10);
             row++;
         }
@@ -2286,15 +2273,15 @@ void AbsManager_ReleaseSceneResources(AbsManager *arg0, u32 arg1, s32 arg2, s32 
             flag27 = 0;
             flag26 = 0;
             for (j = 0, jj = 0, off=0; j < elem2->f14->f30; jj+=2,off+=4,j++) {
-                if (((s32 *)(elem2->f1C))[jj] != 0) {
+                if (elem2->f1C_w[jj] != 0) {
                     if (M2C_FIELD(elem2->f20,u32*,off) == 0 || M2C_FIELD(elem2->f24,u32*,off) <= arg0->f64) {
                         AbsDetachResourceO(elem2, j);
                     } else {
                         flag26 = 1;
                     }
                 }
-                Vfn_800C7938_temp_r3 *vVfn_800C7938_temp_r3 = (Vfn_800C7938_temp_r3 *)((u8 *)elem2->f1C+(jj*4));
-                if (vVfn_800C7938_temp_r3->f4 != 0) {
+                s32 *pairT = &elem2->f1C_w[jj];
+                if (pairT[1] != 0) {
                     if (M2C_FIELD(elem2->f20,u32*,off) == 0 || M2C_FIELD(elem2->f24,u32*,off) <= arg0->f64) {
                         AbsDetachResourceT(elem2, j);
                     } else {
@@ -2305,14 +2292,14 @@ void AbsManager_ReleaseSceneResources(AbsManager *arg0, u32 arg1, s32 arg2, s32 
                     if (j >= elem2->f14->f30) {
                         n = 0;
                     } else {
-                        n = ((s32 *)(elem2->f2C))[jj];
+                        n = elem2->f2C_w[jj];
                     }
                     if (n != 0) AbsReleaseResourceO(elem2, (s32)&arg0->f30, j);
                     if (j >= elem2->f14->f30) {
                         n = 0;
                     } else {
-                        Vfn_800C7938_temp_r3 *vVfn_800C7938_temp_r32 = (Vfn_800C7938_temp_r3 *)((u8 *)elem2->f2C+(jj*4));
-                        n = vVfn_800C7938_temp_r32->f4;
+                        s32 *pairT2 = &elem2->f2C_w[jj];
+                        n = pairT2[1];
                     }
                     if (n != 0) AbsReleaseResourceT(elem2, (s32)&arg0->f30, j);
                     if (arg3 != 0) {
@@ -2355,16 +2342,16 @@ s32 fn_800C6CBC(AbsManager *arg0) {
  s32 AbsManager_FindPlayer(Vfn_800C7494_arg0 *,S800C79B4_old_f18 *); s32 fn_800C7CFC(AbsManager *,s32); s32 AbsManager_FindScene(void*,s32);
  extern s32 gAbsMessageArg1;
  extern s32 gAbsMessageArg2;
- Vfn_800C7E30_0 *group; void *entry; void *header; T_fn_800C6CBC_entry_f14 *data; VScnElem1Cb_o *root;
+ Vfn_800C7E30_0 *group; void *entry; T_fn_800C6CBC_group_f14 *header; T_fn_800C6CBC_entry_f14 *data; VScnElem1Cb_o *root;
  u32 i; s32 flag, index; S800C79B4_old_f18 *key; 
  index=arg0->f48;
  if(index<0) return 1;
  root=(VScnElem1Cb_o *)arg0->f14;
  if((u32)index>=root->f14->f18) group=0;
  else group=(Vfn_800C7E30_0 *)root->f1C[index];
- for(i=0;i<((T_fn_800C6CBC_group_f14 *)(group->f14))->f1C;i++) {
- header=group->f14;
- T_fn_800C6CBC_group_f14 *vT_fn_800C6CBC_group_f14 = (T_fn_800C6CBC_group_f14 *)header;
+ for(i=0;i<group->f14_1->f1C;i++) {
+ header=group->f14_1;
+ T_fn_800C6CBC_group_f14 *vT_fn_800C6CBC_group_f14 = header;
  if(i>=vT_fn_800C6CBC_group_f14->f1C) entry=0;
  else entry=group->f1C[i];
  Vfn_800C7E30_0 *vVfn_800C7E30_0 = (Vfn_800C7E30_0 *)entry;
@@ -2373,11 +2360,11 @@ s32 fn_800C6CBC(AbsManager *arg0) {
  switch(data->f10) {
  case 0:
  index=data->f18;
- T_fn_800C6CBC_group_f14 *vT_fn_800C6CBC_group_f142 = (T_fn_800C6CBC_group_f14 *)header;
+ T_fn_800C6CBC_group_f14 *vT_fn_800C6CBC_group_f142 = header;
  if((u32)index>=vT_fn_800C6CBC_group_f142->f14) key=0;
  else key=(S800C79B4_old_f18 *)group->f18[index];
  index=AbsManager_FindPlayer((Vfn_800C7494_arg0 *)arg0,key);
- if(index<0 || (((Vfn_800C6CBC_4 *)(((void * *)(arg0)->f74)[index]))->f4&0x8000000)) flag=1;
+ if(index<0 || (arg0->f74_e[index]->f4&0x8000000)) flag=1;
  break;
  case 1:
  if((arg0->f4&8) && arg0->f58==data->f18) flag=1;
@@ -2390,7 +2377,7 @@ s32 fn_800C6CBC(AbsManager *arg0) {
  break;
  case 4: flag=fn_800C7CFC(arg0,data->f18);break;
  }
- if(flag && (!(group->f4&1) || group->f20==((T_fn_800C6CBC_entry_f14 *)((Vfn_800C7E30_0 *)entry)->f14)->f14)) {
+ if(flag && (!(group->f4&1) || group->f20==((Vfn_800C7E30_0 *)entry)->f14_e->f14)) {
  arg0->f50=i;
  Vfn_800C7E30_0 *vVfn_800C7E30_02 = (Vfn_800C7E30_0 *)entry;
  T_fn_800C6CBC_entry_f14 *vT_fn_800C6CBC_entry_f14 = (T_fn_800C6CBC_entry_f14 *)vVfn_800C7E30_02->f14;
@@ -2425,18 +2412,18 @@ s32 fn_800C6EC8(AbsManager *arg0) {
     extern s32 gAbsMessageArg1;
     extern s32 gAbsMessageArg2;
     Vfn_800C7E30_0 *__restrict item;
-    void *group; Vobj6EC8 *tmp; Vfn_800C6EC8_1_3 *data;
-    VScnElem18_o *__restrict entry;
+    S_ScnElem18 *group; Vobj6EC8 *tmp; Vfn_800C6EC8_1_3 *data;
+    S800C6158_a *__restrict entry;
     u32 position, count;
     f32 save;
     s32 flag, index, idx; S800C79B4_old_f18 *key;
 
     if (arg0->f48 < 0 || arg0->f54 < 0) return 1;
     group = ScnElem1C((S_ScnElem1C_800C3114 *)(arg0->f14), arg0->f48);
-    if (arg0->f50 < 0 || (u32)arg0->f50 >= ((ScnGrp *)group)->f14->f1C) return 1;
-    entry = (VScnElem18_o *)(ScnElem1Cb(group, arg0->f50));
+    if (arg0->f50 < 0 || (u32)arg0->f50 >= group->f14->f1C) return 1;
+    entry = ScnElem1Cb(group, arg0->f50);
     save = 0.0f;
-    for (; (position=(u32)arg0->f54) < (count=((Vfn_800C6EC8_1_1 *)(entry->f14))->f20); arg0->f54++) {
+    for (; (position=(u32)arg0->f54) < (count=entry->f14->f20); arg0->f54++) {
         item = (flag = 0, position >= count ? (Vfn_800C7E30_0 *)0 : (Vfn_800C7E30_0 *)entry->f18[position]);
         data = item->f14_d;
         switch (data->f10) {
@@ -2534,7 +2521,7 @@ s32 fn_800C6EC8(AbsManager *arg0) {
             }
             break;
         case 12: {
-            void *__restrict selected;
+            S_ScnElem18 *__restrict selected;
             index = data->f14;
             selected = ScnElem1C((S_ScnElem1C_800C3114 *)(arg0->f14), arg0->f48);
             key = (S800C79B4_old_f18 *)(s32)ScnElem18(selected, index);
@@ -2580,12 +2567,12 @@ s32 AbsManager_FindPlayer(Vfn_800C7494_arg0 *arg0, S800C79B4_old_f18 *arg1) {
 
 void fn_800C7504(AbsManager *arg0, s32 arg1, u32 arg2) {
  s32 AbsManager_FindScene(void*,s32);
- void *group; S800C3A38_t *entry; void *t; Vfn_800C7504_root *root;
+ S_ScnElem18 *group; S800C3A38_t *entry; void *t; Vfn_800C7504_root *root;
  u32 i; s32 k; u32 r; u32 *m;
  if(arg1>=0 && arg2<=arg0->f64) {
  group=ScnElem1C((S_ScnElem1C_800C3114 *)(arg0->f14),arg1);
- for(i=0;i<((ScnGrp *)group)->f14->f14;i++) {
- entry=((S800C6158_a *)ScnElem18(group,i))->f14;
+ for(i=0;i<group->f14->f14;i++) {
+ entry=ScnElem18(group,i)->f14;
  t=ScnElem18b((AbsFile *)(arg0->f14), entry->f10);
  T_fn_800C7504_t *vT_fn_800C7504_t = (T_fn_800C7504_t *)t;
  k=vT_fn_800C7504_t->f14->f3C[entry->f14];
@@ -2598,8 +2585,8 @@ void fn_800C7504(AbsManager *arg0, s32 arg1, u32 arg2) {
  k=root->f20[arg1]; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  if(k==0 || arg2<(u32)k) {
  root->f20_1[arg1]=arg2;
- for(i=0;i<((ScnGrp *)group)->f14->f14;i++) {
- entry=((S800C6158_a *)ScnElem18(group,i))->f14;
+ for(i=0;i<group->f14->f14;i++) {
+ entry=ScnElem18(group,i)->f14;
  t=ScnElem18b((AbsFile *)(arg0->f14), entry->f10);
  r=arg0->f64-arg2+1;
  T_fn_800C7504_t *vT_fn_800C7504_t4 = (T_fn_800C7504_t *)t;
@@ -2608,12 +2595,11 @@ void fn_800C7504(AbsManager *arg0, s32 arg1, u32 arg2) {
  if(r>m[0]) m[0]=r;
  if(k && r>vT_fn_800C7504_t4->f24[k]) vT_fn_800C7504_t4->f24[k]=r;
  }
- Vfn_800C7E30_0 *vVfn_800C7E30_03 = (Vfn_800C7E30_0 *)group;
- if(vVfn_800C7E30_03->f4&1) {
- fn_800C7504(arg0,AbsManager_FindScene(arg0,vVfn_800C7E30_03->f20),arg2+1);
+ if(group->f4&1) {
+ fn_800C7504(arg0,AbsManager_FindScene(arg0,group->f20),arg2+1);
  } else {
- for(i=0;i<((ScnGrp *)group)->f14->f1C;i++) {
- entry=((S800C6158_a *)ScnElem1Cb(group,i))->f14;
+ for(i=0;i<group->f14->f1C;i++) {
+ entry=ScnElem1Cb(group,i)->f14;
  if(entry->f14>=0)
  fn_800C7504(arg0,AbsManager_FindScene(arg0,entry->f14),arg2+1);
  }
@@ -2896,9 +2882,9 @@ s32 fn_800C7E00(AbsManager *arg0) {
     return 0;
 }
 
-static inline void *getElem1C(S_ScnElem1C_800C3114 *inner, u32 i) {
+static inline S_ScnElem18 *getElem1C(S_ScnElem1C_800C3114 *inner, u32 i) {
     if (i >= inner->f14->f18) {
-        return NULL;
+        return 0;
     }
     return inner->f1C[i];
 }
@@ -2916,7 +2902,7 @@ s32 AbsManager_FindScene(void *arg0, s32 arg1) {
     count = (vObj803ECB00->f14)->f14->f18;
     for (i = 0; i < count; i++) {
         AbsManager *vObj803ECB002 = (AbsManager *)arg0;
-        S_ScnElem18_f14 *vS_ScnElem18_f143 = (S_ScnElem18_f14 *)((Vfn_800C7E30_0 *)(getElem1C((S_ScnElem1C_800C3114 *)(vObj803ECB002->f14), i)))->f14;
+        S_ScnElem18_f14 *vS_ScnElem18_f143 = getElem1C((S_ScnElem1C_800C3114 *)(vObj803ECB002->f14), i)->f14;
         if (arg1 == vS_ScnElem18_f143->f10) {
             return i;
         }

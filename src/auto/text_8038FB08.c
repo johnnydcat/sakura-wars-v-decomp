@@ -259,7 +259,7 @@ s32 IzMorph_FindKey(s32 *arg0, s32 arg1) {
     while (arg1 >= *var_r5) {
         var_r5++;
     }
-    return ((u32)((u8 *)var_r5 - (u8 *)arg0) >> 2) - 1;
+    return (((u32)var_r5 - (u32)arg0) >> 2) - 1;
 }
 
 typedef struct T_fn_80390094_deref_arg0 {
@@ -269,14 +269,15 @@ typedef struct T_fn_80390094_deref_arg0 {
 s32 IzPose_CalcSize(T_fn_80390094_deref_arg0 **arg0) {
     s32 count = (*arg0)->f4;
 
-    return ((count * 2 + 0xF) & ~0xF) + (count * 0x30 + 0x1C);
+    /* the header, 16 bytes of alignment slack, the node matrices (3x4 floats each) and the node flags (u16, 16-aligned) */
+    return ((count * sizeof(u16) + 0xF) & ~0xF) + (count * sizeof(f32[3][4]) + sizeof(S8036F7C8) + 0x10);
 }
 
 void IzPose_Init(S8036F7C8 *arg0, T_fn_80390094_deref_arg0 **arg1) {
     s16 temp_r0;
     s32 temp_r5;
 
-    temp_r5 = ((s32) arg0 + 0x1B) & 0xFFFFFFF0;
+    temp_r5 = ((s32)(arg0 + 1) + 0xF) & 0xFFFFFFF0;
     temp_r0 = (*arg1)->f4;
     arg0->f0 = (s32) temp_r0;
     arg0->f4 = temp_r5;
@@ -360,7 +361,7 @@ void IzPose_InitLocal(S8036F7C8 *arg0, T_fn_80390094_deref_arg0 **arg1) {
     s16 temp_r0;
     s32 temp_r5;
 
-    temp_r5 = ((s32) arg0 + 0x1B) & 0xFFFFFFF0;
+    temp_r5 = ((s32)(arg0 + 1) + 0xF) & 0xFFFFFFF0;
     temp_r0 = (*arg1)->f4;
     arg0->f0 = (s32) temp_r0;
     arg0->f4 = temp_r5;

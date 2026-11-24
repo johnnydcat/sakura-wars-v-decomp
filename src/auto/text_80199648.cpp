@@ -1,5 +1,6 @@
 /* Functions from 0x80199648 to 0x80199E2C, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 #include "cls/GnuMdlInfo.h"
 #include "cls/SlgUnitStateRecover.h"
@@ -414,7 +415,7 @@ void SlgUnitStateRecover_Phase3Pre(void *arg0) {
 
 void SlgUnitStateRecover_dtor_thunk(s32 arg0) {
     M2C_UNK SlgUnitStateRecover_dtor(s32);
-    SlgUnitStateRecover_dtor(arg0 - 0x34);
+    SlgUnitStateRecover_dtor(arg0 - offsetof(SlgUnitStateRecover, f34));
 }
 
 extern const char SlgSoundStrings[];

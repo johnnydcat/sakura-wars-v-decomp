@@ -31,8 +31,6 @@ typedef struct SlgUnitGaranLeftArm2Thinker { Obj803F9D28_MEMBERS } SlgUnitGaranL
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_fn_800FE830_obj T_fn_800FE830_obj;
-typedef struct T_fn_800FE830_obj_f0 T_fn_800FE830_obj_f0;
 typedef struct T_fn_800FEA48_p T_fn_800FEA48_p;
 typedef struct T_fn_800FEBF4_list T_fn_800FEBF4_list;
 #define T_lbl_8056FFC8_MEMBERS \
@@ -51,16 +49,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_fn_800FE830_obj_MEMBERS \
-    struct T_fn_800FE830_obj_f0 *f0; \
-    s32 f4; \
-    u8 f8; \
-    u8 f9;
-struct T_fn_800FE830_obj { T_fn_800FE830_obj_MEMBERS };
-#define T_fn_800FE830_obj_f0_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_800FE830_obj_f0 { T_fn_800FE830_obj_f0_MEMBERS };
 #define T_fn_800FEA48_p_MEMBERS \
     u8 p0[0xAC]; \
     u32 fAC;
@@ -68,7 +56,7 @@ struct T_fn_800FEA48_p { T_fn_800FEA48_p_MEMBERS };
 #define T_fn_800FEBF4_list_MEMBERS \
     u8 p0[0x24]; \
     u32 f24; \
-    struct T_fn_800FE830_obj_f0 *f28;
+    struct GnuMdlInfo_item *f28;
 struct T_fn_800FEBF4_list { T_fn_800FEBF4_list_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803F9E08_f88_2 Obj803F9E08_f88_2;
@@ -96,8 +84,8 @@ void * SlgUnitGaranLeftArm2_CreateThinker(s32 arg0);
 s32 SlgUnitGaranLeftArm2_CreateState(SlgUnitGaranLeftArm2 *arg0,s32 arg1,s32 arg2,s32 arg3);
 void SlgUnitGaranLeftArm2_Phase2Pre(SlgUnitGaranLeftArm2 *arg0);
 void SlgUnitGaranLeftArm2_OnMessage(SlgUnitGaranLeftArm2 *arg0, s32 arg1);
-s32 SlgUnitGaranLeftArm2_SuspendChar(s32 arg0, s32 arg1);
-s32 SlgUnitGaranLeftArm2_ResumeChar(s32 arg0, s32 arg1);
+s32 SlgUnitGaranLeftArm2_SuspendChar(SlgUnitGaranLeftArm2 *arg0, void *arg1);
+s32 SlgUnitGaranLeftArm2_ResumeChar(SlgUnitGaranLeftArm2 *arg0, void *arg1);
 void SlgUnitGaranLeftArm2StateAtkNormal_Kill(SlgUnitGaranLeftArm2StateAtkNormal *arg0);
 void SlgUnitGaranLeftArm2StateAtkNormal_Phase2Pre(SlgUnitGaranLeftArm2StateAtkNormal *arg0);
 void SlgUnitGaranLeftArm2StateAtkNormal_OnMessage(SlgUnitGaranLeftArm2StateAtkNormal *arg0, s32 arg1);
@@ -323,7 +311,7 @@ void SlgUnitGaranLeftArm2_Phase2Pre(SlgUnitGaranLeftArm2 *arg0) {
     M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
     M2C_UNK SlgUnit_RestoreMotion(s32);
     M2C_UNK SlgSePlay(s32, s32, s32, s32, f32);
-    T_fn_800FE830_obj *obj; T_fn_800FE830_obj_f0 *entry; GnuMdlInfo *table;
+    GnuMdlInfo_entry *obj; GnuMdlInfo_item *entry; GnuMdlInfo *table;
     s32 res;
     void *p;
     s32 name;
@@ -340,7 +328,7 @@ void SlgUnitGaranLeftArm2_Phase2Pre(SlgUnitGaranLeftArm2 *arg0) {
             index = SlgUnit_RemapResId(arg0, 0x44);
             table = arg0->f21C;
             if (index >= table->f18->f8) obj = 0;
-            else obj = (T_fn_800FE830_obj *)&table->f1C[index];
+            else obj = &table->f1C[index];
             if (obj) { if (!obj->f8) entry = 0; else entry = obj->f0; }
             else entry = 0;
         }
@@ -350,8 +338,8 @@ void SlgUnitGaranLeftArm2_Phase2Pre(SlgUnitGaranLeftArm2 *arg0) {
             index = SlgUnit_RemapResId(arg0, 0x43);
             table = arg0->f21C;
             if (index >= table->f18->f8) obj = 0;
-            else obj = (T_fn_800FE830_obj *)&table->f1C[index];
-            if (obj) { if (obj->f9 <= 1) name = 0; else name = obj->f4 + 0xC; }
+            else obj = &table->f1C[index];
+            if (obj) { if (obj->f9 <= 1) name = 0; else name = (s32)&obj->f4_p[1]; }
             else name = 0;
         }
         p = SlgUnit_CreateAbkFromDesc(arg0, name, 0x4E22, 1);
@@ -410,16 +398,16 @@ break;
 }
 }
 
-s32 SlgUnitGaranLeftArm2_SuspendChar(s32 arg0, s32 arg1) {
+s32 SlgUnitGaranLeftArm2_SuspendChar(SlgUnitGaranLeftArm2 *arg0, void *arg1) {
     M2C_UNK IzMemCopy(s32, s32, M2C_UNK);
-    IzMemCopy(arg1, arg0 + 0x4CC, 4);
+    IzMemCopy((s32)arg1, (s32)&arg0->f4CC, sizeof(arg0->f4CC));
     return 4;
 }
 
-s32 SlgUnitGaranLeftArm2_ResumeChar(s32 arg0, s32 arg1) {
+s32 SlgUnitGaranLeftArm2_ResumeChar(SlgUnitGaranLeftArm2 *arg0, void *arg1) {
     M2C_UNK IzMemCopy(s32, s32, s32);
 
-    IzMemCopy(arg0 + 0x4CC, arg1, 4);
+    IzMemCopy((s32)&arg0->f4CC, (s32)arg1, sizeof(arg0->f4CC));
     return 4;
 }
 
@@ -435,7 +423,7 @@ void SlgUnitGaranLeftArm2_PlaceHeldUnit(SlgUnitGaranLeftArm2 *arg0) {
     Vec4 b;
     S801B27DC *owner;
     T_fn_800FEBF4_list *list;
-    T_fn_800FE830_obj_f0 *q;
+    GnuMdlInfo_item *q;
     u32 temp;
     s32 obj;
     s32 var_r30;
@@ -643,7 +631,7 @@ void SlgUnitGaranLeftArm2StateAtkNormal_OnMessage(SlgUnitGaranLeftArm2StateAtkNo
         q[1] = 610.0f;
         q[2] = 624.0f;
         q[3] = 1.0f;
-        IzVec_Add(q, q, (arg0->f4C)->f46C + 0xBC);
+        IzVec_Add(q, q, (s32)&arg0->f4C->f46C_p->fBC);
         p = (SlgUnit *)gSlgWork->f64_s.fB50[0];
         p->fBC = q[0];
         p->fC0 = q[1];
@@ -715,7 +703,7 @@ void SlgUnitGaranLeftArm2StateDestroy_Phase2Pre(SlgUnitGaranLeftArm2StateDestroy
             else entry = &table->f1C[index];
             if (entry) {
                 if (entry->f9 <= 1) value = 0;
-                else value = entry->f4 + 12;
+                else value = (s32)&entry->f4_p[1];
             } else value = 0;
         }
         p = SlgUnit_CreateAbkFromDesc(arg0->f4C, value, 0x4E22, 1);
@@ -823,7 +811,7 @@ void SlgThinkGaranLeftArm2Custom1_Phase2(SlgThinkGaranLeftArm2Custom1 *arg0) {
             else entry = &table->f1C[index];
             if (entry) {
                 if (entry->f9 <= 2) value = 0;
-                else value = entry->f4 + 0x18;
+                else value = (s32)&entry->f4_p[2];
             } else value = 0;
         }
         obj1 = SlgUnit_CreateAbkFromDesc(arg0->f2C, value, 0x4E21, 1);
@@ -1067,17 +1055,17 @@ M2C_UNK SlgUnitGaranLeftArm2Thinker_dtor(s32 arg0, s32 arg1) {
 
 void SlgUnitGaranLeftArm2_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitGaranLeftArm2_dtor();
-    SlgUnitGaranLeftArm2_dtor(arg0 - 0x34);
+    SlgUnitGaranLeftArm2_dtor(arg0 - offsetof(SlgUnit, f34));
 }
 
 void SlgUnitGaranLeftArm2_OnMessageThunk(s32 arg0) {
     void SlgUnitGaranLeftArm2_OnMessage();
-    SlgUnitGaranLeftArm2_OnMessage(arg0 - 0x34);
+    SlgUnitGaranLeftArm2_OnMessage(arg0 - offsetof(SlgUnit, f34));
 }
 
 void SlgUnitGaranLeftArm2StateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitGaranLeftArm2StateAtkNormal_dtor(struct SlgUnitGaranLeftArm2Thinker *, s32);
-    SlgUnitGaranLeftArm2StateAtkNormal_dtor((SlgUnitGaranLeftArm2Thinker *)((char *)arg0 - offsetof(SlgUnitGaranLeftArm2Thinker, f34)), arg1);
+    SlgUnitGaranLeftArm2StateAtkNormal_dtor((SlgUnitGaranLeftArm2Thinker *)(arg0 - offsetof(SlgUnitGaranLeftArm2Thinker, f34)), arg1);
 }
 
 void SlgUnitGaranLeftArm2StateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
@@ -1087,7 +1075,7 @@ void SlgUnitGaranLeftArm2StateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
 
 void SlgUnitGaranLeftArm2StateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitGaranLeftArm2StateDestroy_dtor(struct SlgUnitGaranLeftArm2Thinker *, s32);
-    SlgUnitGaranLeftArm2StateDestroy_dtor((SlgUnitGaranLeftArm2Thinker *)((char *)arg0 - offsetof(SlgUnitGaranLeftArm2Thinker, f34)), arg1);
+    SlgUnitGaranLeftArm2StateDestroy_dtor((SlgUnitGaranLeftArm2Thinker *)(arg0 - offsetof(SlgUnitGaranLeftArm2Thinker, f34)), arg1);
 }
 
 void SlgThinkGaranLeftArm2Custom1_dtorThunk(s32 arg0, s32 arg1) {
@@ -1097,7 +1085,7 @@ void SlgThinkGaranLeftArm2Custom1_dtorThunk(s32 arg0, s32 arg1) {
 
 void SlgUnitGaranLeftArm2Thinker_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitGaranLeftArm2Thinker_dtor(s32, s32);
-    SlgUnitGaranLeftArm2Thinker_dtor(arg0 - 0x34, arg1);
+    SlgUnitGaranLeftArm2Thinker_dtor(arg0 - offsetof(SlgUnit, f34), arg1);
 }
 
 void SlgUnitGaran1003_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

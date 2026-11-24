@@ -2,13 +2,8 @@
 /* Functions from 0x80228114 to 0x80229938, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "MetroTRK/trk.h"
+#include "revolution/os.h"
 extern TRKStepStatus lbl_8044DF58; /* gTRKStepStatus */
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_802298A8_thread T_fn_802298A8_thread;
-#define T_fn_802298A8_thread_MEMBERS \
-    u8 p0[0x2FC]; \
-    u32 f2FC;
-struct T_fn_802298A8_thread { T_fn_802298A8_thread_MEMBERS };
 
 s32 TRKPPCAccessFPRegister(u64 *, u32, s32);
 
@@ -929,7 +924,7 @@ void GetThreadInfo(s32 *arg0, s32 *arg1) {
             *arg1 = i;
         }
         i++;
-        thread = ((T_fn_802298A8_thread *)thread)->f2FC | 0x80000000;
+        thread = (u32)((OSThread *)thread)->nextActive | 0x80000000;
         if (thread == 0xFFFFFFFF || thread == 0 || thread == 0x80000000) {
             break;
         }

@@ -37,10 +37,7 @@ s32 GnkNew(s32);
 extern s32 gAbkWorkHeap;
 
 typedef struct Unk80064A44Value { u32 value; s32 type; } Unk80064A44Value;
-typedef struct Unk80064A44 { u8 pad[0xBC]; Unk80064A44Value current, lower, upper; u32 unkD4, unkD8; s32 unkDC; } Unk80064A44;
 
-struct RangeValue646FC { s32 value; s32 type; };
-struct Range646FC { u8 pad[0xBC]; RangeValue646FC current, lower, upper; s32 unkD4, unkD8, wrap; };
 
 s32 GnuValue_GetInt(void *);
 f32 GnuValue_GetFloat(void *);
@@ -424,21 +421,20 @@ fn_800643FC(arg0, (long)2);
 }
 
 void GnkDebugMenuItem_SetValue(GnkDebugMenuItem *arg0, GnuMdlInfo *arg1) {
-Range646FC *obj = (Range646FC *)arg0;
 s32 bound;
 s32 value;
-bound = GnuValue_GetInt(&obj->lower);
+bound = GnuValue_GetInt(&arg0->fC4);
 if (GnuValue_GetInt(arg1) < bound) {
-if (arg0->fDC) value = GnuValue_GetInt(&obj->upper);
-else value = GnuValue_GetInt(&obj->lower);
+if (arg0->fDC) value = GnuValue_GetInt(&arg0->fCC);
+else value = GnuValue_GetInt(&arg0->fC4);
 arg0->fBC = value;
 arg0->fC0 = 1;
 return;
 }
-bound = GnuValue_GetInt(&obj->upper);
+bound = GnuValue_GetInt(&arg0->fCC);
 if (GnuValue_GetInt(arg1) > bound) {
-if (arg0->fDC) value = GnuValue_GetInt(&obj->lower);
-else value = GnuValue_GetInt(&obj->upper);
+if (arg0->fDC) value = GnuValue_GetInt(&arg0->fC4);
+else value = GnuValue_GetInt(&arg0->fCC);
 arg0->fBC = value;
 arg0->fC0 = 1;
 return;
@@ -491,25 +487,25 @@ copy2=value;
 fn_800643FC(arg0, (long)2);
 }
 
-void GnkDebugMenuFloatItem_SetValue(Unk80064A44 *arg0, Unk80064A44Value *arg1) {
-Unk80064A44 *self = arg0;
-f32 bound = GnuValue_GetFloat(&self->lower);
+void GnkDebugMenuFloatItem_SetValue(GnkDebugMenuFloatItem *arg0, Unk80064A44Value *arg1) {
+GnkDebugMenuFloatItem *self = arg0;
+f32 bound = GnuValue_GetFloat(&self->fC4);
 f32 value;
 if(GnuValue_GetFloat(arg1)<bound) {
-if(self->unkDC) value=GnuValue_GetFloat(&self->upper);
-else value=GnuValue_GetFloat(&self->lower);
-*(f32*)&self->current.value=value;
-self->current.type=2;
+if(self->fDC) value=GnuValue_GetFloat(&self->fCC);
+else value=GnuValue_GetFloat(&self->fC4);
+*(f32*)&self->fBC=value;
+self->fC0=2;
 } else {
-bound=GnuValue_GetFloat(&self->upper);
+bound=GnuValue_GetFloat(&self->fCC);
 if(GnuValue_GetFloat(arg1)>bound) {
-if(self->unkDC) value=GnuValue_GetFloat(&self->lower);
-else value=GnuValue_GetFloat(&self->upper);
-*(f32*)&self->current.value=value;
-self->current.type=2;
+if(self->fDC) value=GnuValue_GetFloat(&self->fC4);
+else value=GnuValue_GetFloat(&self->fCC);
+*(f32*)&self->fBC=value;
+self->fC0=2;
 } else {
-self->current.value=arg1->value;
-self->current.type=arg1->type;
+self->fBC=arg1->value;
+self->fC0=arg1->type;
 }
 }
 }
