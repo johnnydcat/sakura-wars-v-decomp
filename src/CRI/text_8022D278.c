@@ -7,7 +7,7 @@
 /* S_criProcess8026E334_8022D278: first parameter of criProcess8026E334 */
 /* ADXSJD_OBJ: first parameter of ADXSJD_Destroy */
 /* ADXSJD_OBJ: first parameter of ADXSJD_SetInSj */
-/* ADXSJD_OBJ: first parameter of fn_8022D614, ADXSJD_Start, ADXSJD_GetDecDtLen, ADXSJD_GetDecNumSmpl, ADXSJD_SetDecPos, ADXSJD_SetTrapNumSmpl, ADXSJD_SetTrapCnt, ADXSJD_SetTrapDtLen */
+/* ADXSJD_OBJ: first parameter of ADXSJD_SetMaxDecSmpl, ADXSJD_Start, ADXSJD_GetDecDtLen, ADXSJD_GetDecNumSmpl, ADXSJD_SetDecPos, ADXSJD_SetTrapNumSmpl, ADXSJD_SetTrapCnt, ADXSJD_SetTrapDtLen */
 /* ADXSJD_OBJ: first parameter of ADXSJD_TermSupply */
 /* ADXSJD_OBJ: first parameter of ADXSJD_Stop */
 /* ADXSJD_OBJ: first parameter of adxsjd_decode_prep, adxsjd_decexec_start, adxsjd_decexec_end, ADXSJD_ExecHndl, adxsjd_pad_out, adxsjd_skip_out, ADXSJD_SetLnkSw, ADXSJD_GetDefOutVol, ADXSJD_GetDefPan, ADXSJD_EntryTrapFunc */
@@ -147,7 +147,7 @@ void ADXSJD_SetInSj(ADXSJD_OBJ *arg0, SJ arg1) {
     ADXB_SetAhxInSj(arg0->adxb);
 }
 
-void fn_8022D614(ADXSJD_OBJ *arg0, s32 arg1) {
+void ADXSJD_SetMaxDecSmpl(ADXSJD_OBJ *arg0, s32 arg1) {
     void ADXB_SetAhxDecSmpl();
     arg0->maxdecsmpl = arg1;
     ADXB_SetAhxDecSmpl(arg0->adxb);
@@ -189,7 +189,7 @@ void adxsjd_decode_prep(ADXSJD_OBJ *arg0) {
  s32 ADXB_GetTotalNumSmpl(ADXB); s32 ADXB_GetSfreq(ADXB); s32 ADXB_DecodeHeader();
  s32 ADXB_GetFormat(ADXB); s32 ADXB_GetNumChan(ADXB);
  void SJ_SplitChunk(SJCK *,s32,SJCK *,SJCK *);
- M2C_UNK *fn_80234DF4(void); M2C_UNK ADXERR_CallErrFunc2(s32,s32); void fn_802353C0(void *); M2C_UNK ADXB_SetDefPrm(ADXB);
+ M2C_UNK *ADXB_GetDecErrMode(void); M2C_UNK ADXERR_CallErrFunc2(s32,s32); void fn_802353C0(void *); M2C_UNK ADXB_SetDefPrm(ADXB);
  M2C_UNK memcpy();
  extern Str803CB248 lbl_803CB248;
  SJCK range, rest;
@@ -218,7 +218,7 @@ void adxsjd_decode_prep(ADXSJD_OBJ *arg0) {
   }
   if(n<0){
    SJ_UngetChunk(stream, 1, &range);
-   if(fn_80234DF4()==0) ADXERR_CallErrFunc2((s32)lbl_803CB248.s0,(s32)(lbl_803CB248.s1E));
+   if(ADXB_GetDecErrMode()==0) ADXERR_CallErrFunc2((s32)lbl_803CB248.s0,(s32)(lbl_803CB248.s1E));
    arg0->stat=4;
    return;
   }
@@ -283,7 +283,7 @@ void adxsjd_get_wr(Arg8022D9F4 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
 #pragma opt_loop_invariants off
 
 void adxsjd_decexec_start(ADXSJD_OBJ *arg0) {
-s32 ADXB_GetFormat(ADXB);s32 ADXB_GetNumChan(ADXB);s32 fn_80235620(void*);s32 ADXB_GetBlkSmpl(ADXB);s32 ADXB_GetTotalNumSmpl(ADXB);
+s32 ADXB_GetFormat(ADXB);s32 ADXB_GetNumChan(ADXB);s32 ADXB_GetFmtBps(void*);s32 ADXB_GetBlkSmpl(ADXB);s32 ADXB_GetTotalNumSmpl(ADXB);
 void ADXB_EntryData(ADXB,s32,s32);void ADXB_Start(ADXB);
 s32 ADX_DecodeFooter(u16*,s32,s16*);M2C_UNK ADXERR_CallErrFunc2(s32,s32);
 void SJ_SplitChunk(SJCK*,s32,SJCK*,SJCK*);
@@ -350,7 +350,7 @@ SJ_UngetChunk(stream, 1, &arg0->inck);return;
 }
 }
 if(arg0->xB0!=1&&ADXB_GetFormat(handle)==1) {
-if(fn_80235620(handle)==16) {
+if(ADXB_GetFmtBps(handle)==16) {
 bytes=ADXB_GetNumChan(arg0->adxb);
 samples=arg0->decpos;
 if(samples+(arg0->inck.len/bytes)/2>total) {
@@ -577,9 +577,9 @@ void ADXSJD_SetDecPos(ADXSJD_OBJ *arg0, s32 arg1) {
 }
 
 void ADXSJD_SetLnkSw(ADXSJD_OBJ *arg0, s32 arg1) {
-    void fn_802359C0(void *, s32);
+    void ADXB_SetLnkSw(void *, s32);
     arg0->lnksw = arg1;
-    fn_802359C0(arg0->adxb, arg1);
+    ADXB_SetLnkSw(arg0->adxb, arg1);
 }
 
 void fn_8022E5FC(ADXSJD_OBJ *arg0, s32 arg1) {
@@ -664,7 +664,7 @@ s32 ADXSJD_GetLpEndPos(ADXSJD_OBJ *arg0) {
     return ADXB_GetLpEndPos(arg0->adxb);
 }
 
-s32 fn_8022E698(ADXSJD_OBJ *arg0) {
+s32 ADXSJD_GetLpEndOfst(ADXSJD_OBJ *arg0) {
     M2C_UNK ADXB_GetLpEndOfst(ADXB);
     return ADXB_GetLpEndOfst(arg0->adxb);
 }
@@ -709,7 +709,7 @@ void ADXB_SetAhxDecSmpl(ADXB arg0, s32 arg1);
 
 void ADXB_AhxTermSupply(ADXB arg0);
 
-M2C_UNK * fn_80234DF4(void);
+M2C_UNK * ADXB_GetDecErrMode(void);
 
 void ADXB_Init(void);
 
@@ -733,7 +733,7 @@ M2C_UNK ADXB_GetFormat(ADXB arg0);
 
 s32 ADXB_GetSfreq(ADXB arg0);
 
-s32 fn_80235620(void *arg0);
+s32 ADXB_GetFmtBps(void *arg0);
 
 M2C_UNK ADXB_GetOutBps(ADXB arg0);
 
@@ -761,7 +761,7 @@ M2C_UNK ADXB_TakeSnapshot(ADXB arg0);
 
 void ADXB_RestoreSnapshot(ADXB arg0);
 
-void fn_802359C0(void *arg0, s32 arg1);
+void ADXB_SetLnkSw(void *arg0, s32 arg1);
 
 s32 ADXB_GetStat(ADXB arg0);
 

@@ -48,31 +48,31 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_802865DC(s32, s32, s32);
+s32 UTY_MulDiv(s32, s32, s32);
 
-s32 fn_80270BDC(s32 arg0);
+s32 SFCON_IsEndcodeSkip(s32 arg0);
 
-s32 fn_80272868(void *arg0);
+s32 SFHDS_GetMuxVerNum(void *arg0);
 
 s32 SFLIB_CheckHn(void *arg0);
 
-void fn_8027DE08(SFD_OBJ *arg0) {
-    M2C_UNK fn_8027DE48();
-    void fn_8027E224(SFD_OBJ *);
+void SFSEE_ExecServer(SFD_OBJ *arg0) {
+    M2C_UNK sfsee_ExecHeadAnaly();
+    void sfsee_ExecFinAnaly(SFD_OBJ *);
     if ((s32) ((s32)arg0->x2670) != 0) {
-        fn_8027DE48();
-        fn_8027E224(arg0);
+        sfsee_ExecHeadAnaly();
+        sfsee_ExecFinAnaly(arg0);
     }
 }
 
-s32 fn_8027DE48(SFD_OBJ *arg0);
+s32 sfsee_ExecHeadAnaly(SFD_OBJ *arg0);
 
-s32 fn_8027DE48(SFD_OBJ *arg0) {
-    s32 fn_80280CF4(s32, s32);
+s32 sfsee_ExecHeadAnaly(SFD_OBJ *arg0) {
+    s32 SFTRN_IsSetup(s32, s32);
     s32 fn_8027E748(SFD_OBJ *, s32);
-    s32 fn_80272868(void *);
-    s32 fn_802865DC(s32, s32, s32);
-    void fn_8027E31C(S8026E948 *);
+    s32 SFHDS_GetMuxVerNum(void *);
+    s32 UTY_MulDiv(s32, s32, s32);
+    void sfsee_UpdateEByteRate(S8026E948 *);
     SFD_HDRREC *p;
     s32 flag29, flag28, cond, active;
     s32 v, w;
@@ -80,7 +80,7 @@ s32 fn_8027DE48(SFD_OBJ *arg0) {
 
     p = arg0->x2670;
     if (p->f0 != 0) return;
-    if (fn_80280CF4((s32) arg0, 3) != 0 && fn_8027E748((SFD_OBJ *)((s32) arg0), 6) == 1) {
+    if (SFTRN_IsSetup((s32) arg0, 3) != 0 && fn_8027E748((SFD_OBJ *)((s32) arg0), 6) == 1) {
         flag29 = 1;
         if (p->fD0C == 0) {
             cond = 1;
@@ -92,7 +92,7 @@ s32 fn_8027DE48(SFD_OBJ *arg0) {
         cond = 0;
     }
     if (cond != 0) return;
-    if (fn_80280CF4((s32) arg0, 2) != 0 && fn_8027E748((SFD_OBJ *)((s32) arg0), 5) == 1) {
+    if (SFTRN_IsSetup((s32) arg0, 2) != 0 && fn_8027E748((SFD_OBJ *)((s32) arg0), 5) == 1) {
         flag28 = 1;
         if (p->a.f0 == 0) {
             cond = 1;
@@ -104,18 +104,18 @@ s32 fn_8027DE48(SFD_OBJ *arg0) {
         cond = 0;
     }
     if (cond != 0) return;
-    active = fn_80280CF4((s32) arg0, 1) != 0;
+    active = SFTRN_IsSetup((s32) arg0, 1) != 0;
     if (active) {
         p->v.f0 = 1;
         if (p->hdr.f0 != 0 && p->hdr.fC > 0) {
             rate = p->fDC4;
             max = p->hdr.f34;
             if (rate > 0 && max > 0) {
-                v = fn_802865DC(rate, 1000, max);
+                v = UTY_MulDiv(rate, 1000, max);
             } else {
                 v = p->hdr.fC;
             }
-        } else if (p->hdr.f0 != 0 && fn_80272868(arg0) < 0x6C) {
+        } else if (p->hdr.f0 != 0 && SFHDS_GetMuxVerNum(arg0) < 0x6C) {
             v = (p->v.f4 * 0x800) / 2018;
         } else {
             v = p->v.f4;
@@ -133,14 +133,14 @@ s32 fn_8027DE48(SFD_OBJ *arg0) {
     p->f4 = v;
     p->f8 = w;
     p->f0 = 1;
-    fn_8027E31C(((void *)arg0));
+    sfsee_UpdateEByteRate(((void *)arg0));
     return;
 }
 
-s32 fn_8027E03C(S8026E948 *arg0, s32 arg1) {
+s32 SFD_SetFileSize(S8026E948 *arg0, s32 arg1) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 SFLIB_CheckHn();
-    void fn_8027E31C(S8026E948 *);
+    void sfsee_UpdateEByteRate(S8026E948 *);
     SFD_HDRREC *p;
 
     if (SFLIB_CheckHn() != 0) {
@@ -151,14 +151,14 @@ s32 fn_8027E03C(S8026E948 *arg0, s32 arg1) {
         return 0;
     }
     p->fDC4 = arg1;
-    fn_8027E31C(arg0);
+    sfsee_UpdateEByteRate(arg0);
     return 0;
 }
 
-s32 fn_8027E0B4(S8026E948 *arg0, s32 arg1, s32 arg2) {
+s32 SFD_SetTotTime(S8026E948 *arg0, s32 arg1, s32 arg2) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 SFLIB_CheckHn();
-    void fn_8027E31C(S8026E948 *);
+    void sfsee_UpdateEByteRate(S8026E948 *);
     SFD_HDRREC *p;
 
     if (SFLIB_CheckHn() != 0) {
@@ -170,14 +170,14 @@ s32 fn_8027E0B4(S8026E948 *arg0, s32 arg1, s32 arg2) {
     }
     p->fDC8 = arg1;
     p->fDCC = arg2;
-    fn_8027E31C(arg0);
+    sfsee_UpdateEByteRate(arg0);
     return 0;
 }
 
-s32 fn_8027E13C(S8026E948 *arg0, s32 arg1) {
+s32 SFD_SetByteRate(S8026E948 *arg0, s32 arg1) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 SFLIB_CheckHn();
-    void fn_8027E31C(S8026E948 *);
+    void sfsee_UpdateEByteRate(S8026E948 *);
     SFD_HDRREC *p;
 
     if (SFLIB_CheckHn() != 0) {
@@ -188,11 +188,11 @@ s32 fn_8027E13C(S8026E948 *arg0, s32 arg1) {
         return 0;
     }
     p->fDD0 = arg1;
-    fn_8027E31C(arg0);
+    sfsee_UpdateEByteRate(arg0);
     return 0;
 }
 
-s32 fn_8027E1B4(S8026E948 *arg0, s32 arg1) {
+s32 SFD_SetSeekPos(S8026E948 *arg0, s32 arg1) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 SFLIB_CheckHn();
     SFD_OBJ *p;
@@ -210,12 +210,12 @@ s32 fn_8027E1B4(S8026E948 *arg0, s32 arg1) {
 
 #pragma push
 #pragma optimization_level 1 /* kept (removing it changes the object): per-function optimisation level; no C form reproduces it */
-void fn_8027E224(SFD_OBJ *arg0);
+void sfsee_ExecFinAnaly(SFD_OBJ *arg0);
 #pragma global_optimizer off
 
-void fn_8027E224(SFD_OBJ *arg0) {
-    s32 fn_80270BDC(s32);
-    void fn_8027E31C(S8026E948 *);
+void sfsee_ExecFinAnaly(SFD_OBJ *arg0) {
+    s32 SFCON_IsEndcodeSkip(s32);
+    void sfsee_UpdateEByteRate(S8026E948 *);
     s32 cl;
     SFD_OBJ *self;
     SFD_HDRREC *temp_r30;
@@ -229,7 +229,7 @@ void fn_8027E224(SFD_OBJ *arg0) {
     self = arg0;
     temp_r29 = &arg0->x2674;
     temp_r30 = arg0->x2670;
-    temp_r3 = fn_80270BDC((s32) arg0);
+    temp_r3 = SFCON_IsEndcodeSkip((s32) arg0);
     if (temp_r3 == 0) {
         var_r5 = 0;
         if (temp_r30->fDAC <= 0) {
@@ -263,15 +263,15 @@ void fn_8027E224(SFD_OBJ *arg0) {
             }
         }
         if (var_r5 != 0) {
-            fn_8027E31C((S8026E948 *)self);
+            sfsee_UpdateEByteRate((S8026E948 *)self);
         }
     }
 }
 #pragma pop
-void fn_8027E31C(S8026E948 *arg0);
+void sfsee_UpdateEByteRate(S8026E948 *arg0);
 
-void fn_8027E31C(S8026E948 *arg0) {
-    s32 fn_802865DC(s32, s32, s32);
+void sfsee_UpdateEByteRate(S8026E948 *arg0) {
+    s32 UTY_MulDiv(s32, s32, s32);
     SFD_HDRREC *temp_r31;
     s32 temp_r0;
     s32 var_r3;
@@ -288,7 +288,7 @@ void fn_8027E31C(S8026E948 *arg0) {
     var_r5 = temp_r31->fDC8;
     temp_r4 = temp_r31->fDCC;
     if (var_r3 > 0 && var_r5 > 0) {
-        temp_r31->fDA8 = fn_802865DC(var_r3, temp_r4, var_r5);
+        temp_r31->fDA8 = UTY_MulDiv(var_r3, temp_r4, var_r5);
         return;
     }
     temp_r0 = temp_r31->f4;
@@ -304,7 +304,7 @@ void fn_8027E31C(S8026E948 *arg0) {
         temp_r4 = temp_r31->fDB4;
     }
     if (var_r3 > 0 && var_r5 > 0) {
-        temp_r31->fDA8 = fn_802865DC(var_r3, temp_r4, var_r5);
+        temp_r31->fDA8 = UTY_MulDiv(var_r3, temp_r4, var_r5);
         return;
     }
     temp_r31->fDA8 = temp_r0;
@@ -322,30 +322,30 @@ s32 fn_8027E3D0(S8027E3D0 *arg0) {
 
 s32 SFD_SetCond(SFD_OBJ *arg0,s32 arg1,s32 arg2) {
  extern SFLIB_WORK lbl_80477270;
- s32 fn_80280CF4(s32,s32);
+ s32 SFTRN_IsSetup(s32,s32);
  SFD_OBJ *obj; s32 i; s32 *p; s32 offset; s32 ok;
  if(!arg0) {
  offset=arg1*4; i=0; p=(s32*)(lbl_80477270.hn);
  do { obj=(SFD_OBJ *)*p;
- if(SFLIB_CheckHn(obj)==0) { if(arg1==6 && arg2==1 && fn_80280CF4((s32)obj,3)==0) ok=0; else if(arg1==5 && arg2==1 && fn_80280CF4((s32)obj,2)==0) ok=0; else ok=1; if(ok) obj->cond[offset >> 2]=arg2; }
+ if(SFLIB_CheckHn(obj)==0) { if(arg1==6 && arg2==1 && SFTRN_IsSetup((s32)obj,3)==0) ok=0; else if(arg1==5 && arg2==1 && SFTRN_IsSetup((s32)obj,2)==0) ok=0; else ok=1; if(ok) obj->cond[offset >> 2]=arg2; }
  i++; p++;
  } while(i<8);
  *(s32 *)((u8 *)lbl_80477270.cond + offset)=arg2;
  } else {
  if(SFLIB_CheckHn((void*)arg0)!=0) return SFLIB_SetErr(0,0xFF000112);
- if(arg1==6 && arg2==1 && fn_80280CF4((s32)arg0,3)==0) ok=0; else if(arg1==5 && arg2==1 && fn_80280CF4((s32)arg0,2)==0) ok=0; else ok=1; if(ok) arg0->cond[arg1]=arg2;
- if(arg1==6 && arg2==1 && fn_80280CF4((s32)arg0,3)==0) ok=0; else if(arg1==5 && arg2==1 && fn_80280CF4((s32)arg0,2)==0) ok=0; else ok=1; if(ok) arg0->cond_def[arg1]=arg2;
+ if(arg1==6 && arg2==1 && SFTRN_IsSetup((s32)arg0,3)==0) ok=0; else if(arg1==5 && arg2==1 && SFTRN_IsSetup((s32)arg0,2)==0) ok=0; else ok=1; if(ok) arg0->cond[arg1]=arg2;
+ if(arg1==6 && arg2==1 && SFTRN_IsSetup((s32)arg0,3)==0) ok=0; else if(arg1==5 && arg2==1 && SFTRN_IsSetup((s32)arg0,2)==0) ok=0; else ok=1; if(ok) arg0->cond_def[arg1]=arg2;
  }
  return 0;
 }
 
 void SFSET_SetCond(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
-    s32 fn_80280CF4(s32, s32);
+    s32 SFTRN_IsSetup(s32, s32);
     s32 var_r0;
 
-    if (arg1 == 6 && arg2 == 1 && fn_80280CF4(((s32)arg0), 3) == 0) {
+    if (arg1 == 6 && arg2 == 1 && SFTRN_IsSetup(((s32)arg0), 3) == 0) {
         var_r0 = 0;
-    } else if (arg1 == 5 && arg2 == 1 && fn_80280CF4(((s32)arg0), 2) == 0) {
+    } else if (arg1 == 5 && arg2 == 1 && SFTRN_IsSetup(((s32)arg0), 2) == 0) {
         var_r0 = 0;
     } else {
         var_r0 = 1;
@@ -425,5 +425,5 @@ void fn_8027E8C8(S8027E8C8 *arg0, s32 arg1) {
     }
 }
 
-s32 fn_80280CF4(s32 arg0, s32 arg1);
+s32 SFTRN_IsSetup(s32 arg0, s32 arg1);
 

@@ -27,32 +27,32 @@ static inline s32 inline_decrement(volatile s32 *count) {
     return *count;
 }
 
-s32 fn_8023D288(s8 *arg0, s32 *arg1);
+s32 CRICFG_Read(s8 *arg0, s32 *arg1);
 
-volatile s32 lbl_8048A028[1];
-s32 lbl_8048A02C;
-u64 lbl_8048A030[1];
+volatile s32 utytmr_init_cnt[1];
+s32 utytmr_ch;
+u64 utytmr_unit[1];
 
-void fn_8028678C(s32 arg0) {
+void UTY_InitTmr(s32 arg0) {
 extern const s8 lbl_803D2208[];
 s32 sp8;
-if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
-lbl_8048A028[0]++;
-if(lbl_8048A028[0]<=1 || lbl_8048A02C!=arg0){
-lbl_8048A02C=arg0;
-if(arg0==-1){ lbl_8048A030[0]=1; }
-else { lbl_8048A030[0]=*(u32 *)0x800000F8>>2; }
+if(CRICFG_Read((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
+utytmr_init_cnt[0]++;
+if(utytmr_init_cnt[0]<=1 || utytmr_ch!=arg0){
+utytmr_ch=arg0;
+if(arg0==-1){ utytmr_unit[0]=1; }
+else { utytmr_unit[0]=*(u32 *)0x800000F8>>2; }
 }
 }
-extern volatile s32 lbl_8048A028[];
-extern s32 lbl_8048A02C;
+extern volatile s32 utytmr_init_cnt[];
+extern s32 utytmr_ch;
 
-void fn_80286844(void) {
-    extern volatile s32 lbl_8048A028[];
+void UTY_FinishTmr(void) {
+    extern volatile s32 utytmr_init_cnt[];
 
-    inline_decrement(lbl_8048A028);
-    if (lbl_8048A028[0] < 0) {
-        lbl_8048A028[0] = 0;
+    inline_decrement(utytmr_init_cnt);
+    if (utytmr_init_cnt[0] < 0) {
+        utytmr_init_cnt[0] = 0;
     }
 }
 
@@ -70,23 +70,23 @@ static inline u64 CriGetTimeBase(void) {
     }
     return ((u64)hi << 32) | lo;
 }
-u64 fn_80286870(void) {
-    if (lbl_8048A028[0] <= 0 || lbl_8048A02C == -1) {
+u64 UTY_GetTmr(void) {
+    if (utytmr_init_cnt[0] <= 0 || utytmr_ch == -1) {
         return 0;
     }
     return CriGetTimeBase();
 }
 
-s32 fn_802868B4(void) {
-    extern u64 lbl_8048A030[];
+s32 UTY_IsTmrVoid(void) {
+    extern u64 utytmr_unit[];
 
-    return lbl_8048A030[0] <= 1;
+    return utytmr_unit[0] <= 1;
 }
 
-u64 fn_802868E4(void) {
-    extern u64 lbl_8048A030[];
+u64 UTY_GetTmrUnit(void) {
+    extern u64 utytmr_unit[];
 
-    return lbl_8048A030[0];
+    return utytmr_unit[0];
 }
 
 /* .rodata of this file (0x803D2208-0x803D2210), in ROM order; after the code so that the functions see only their extern declarations */

@@ -43,15 +43,15 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 
 u8 *strstr(u8 *str, u8 *pat);
 
-s32 fn_802824F0();
+s32 SFHLOCAL_GetNbyteB();
 
-u64 fn_802825C0();
+u64 SFHLOCAL_GetNbyteB64();
 
-s32 fn_80282748(s32 arg0, s32 arg1);
+s32 SFHLOCAL_GetSizeofMember(s32 arg0, s32 arg1);
 
-s32 fn_80282AFC(void *arg0, s32 *out);
+s32 SFH_AnlyNumElemAud(void *arg0, s32 *out);
 
-s32 fn_80282B20(void *arg0, s32 *out);
+s32 SFH_AnlyNumElemVid(void *arg0, s32 *out);
 
 s32 fn_80284CA4(s32 arg0) {
     switch (arg0) {
@@ -78,7 +78,7 @@ s32 fn_80284CA4(s32 arg0) {
 
 s32 fn_80284D18(S80284D18 *arg0,s32 *arg1) {
 extern StrPool_803D21E8 lbl_803D21E8;
-s32 fn_802824F0();
+s32 SFHLOCAL_GetNbyteB();
 u8 buf[64];
 s32 minor,major,ok,c;
 s8 *p,*q;
@@ -88,8 +88,8 @@ s32 a,b,x,y;
 if(memcmp(arg0->f4+32,lbl_803D21E8.s0,24)!=0) {
 arg0->f0=-1;return 0;
 }
-a=fn_802824F0(arg0->f4+0x38,fn_80282748(0x38,0x39));
-b=fn_802824F0(arg0->f4+0x39,fn_80282748(0x39,0x3a));
+a=SFHLOCAL_GetNbyteB(arg0->f4+0x38,SFHLOCAL_GetSizeofMember(0x38,0x39));
+b=SFHLOCAL_GetNbyteB(arg0->f4+0x39,SFHLOCAL_GetSizeofMember(0x39,0x3a));
 arg0->f10=(a<<8)|b;
 x=0;y=0;
 memset(buf,0,64);
@@ -121,8 +121,8 @@ ok=1;
 if(!ok) ok=0;
 else {x=major;y=minor;ok=1;}
 if(ok) arg0->fC=(x<<8)|y;
-a=fn_802824F0(arg0->f4+0x3a,fn_80282748(0x3a,0x3b));
-b=fn_802824F0(arg0->f4+0x3b,fn_80282748(0x3b,0x3c));
+a=SFHLOCAL_GetNbyteB(arg0->f4+0x3a,SFHLOCAL_GetSizeofMember(0x3a,0x3b));
+b=SFHLOCAL_GetNbyteB(arg0->f4+0x3b,SFHLOCAL_GetSizeofMember(0x3b,0x3c));
 arg0->f14=(a<<8)|b;
 arg0->f0=2;*arg1=1;return 1;
 }
@@ -141,7 +141,7 @@ s32 fn_80284F58(void *arg0, s32 arg1, s32 *arg2) {
 
 s32 fn_80284FB0(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
     s32 kind;
     s32 value;
@@ -163,7 +163,7 @@ s32 fn_80284FB0(void *arg0, s32 arg1, s32 *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    value = fn_802824F0(entry + 0x20, fn_80282748(0x20, 0x21)) != 0;
+    value = SFHLOCAL_GetNbyteB(entry + 0x20, SFHLOCAL_GetSizeofMember(0x20, 0x21)) != 0;
     *arg2 = value;
     return value;
 }
@@ -171,7 +171,7 @@ s32 fn_80284FB0(void *arg0, s32 arg1, s32 *arg2) {
 void * fn_8028507C(S8024D19C *arg0,s32 arg1);
 
 void *fn_8028507C(S8024D19C *arg0,s32 arg1) {
-s32 fn_802824F0();
+s32 SFHLOCAL_GetNbyteB();
 s32 count1,count2;
 s32 entry_e;
 s32 direct;
@@ -182,22 +182,22 @@ u32 type,index;
 base=(s32)arg0->f4;
 if(arg0->f10<202) {
  direct=0;
- if(fn_80282AFC(arg0,&count1)==0) count1=32;
- if(fn_80282B20(arg0,&count2)==0) count2=16;
+ if(SFH_AnlyNumElemAud(arg0,&count1)==0) count1=32;
+ if(SFH_AnlyNumElemVid(arg0,&count2)==0) count2=16;
 } else { count1=0;direct=1;count2=0; }
 type=arg1&0xE0;index=arg1&0x1F;result=0;
 switch(type) {
 case 0xC0: {
  if(direct) {
  s32 entry=base+index*16+0x1C0;
- value=fn_802824F0(entry,fn_80282748(0,1));
+ value=SFHLOCAL_GetNbyteB(entry,SFHLOCAL_GetSizeofMember(0,1));
  if(value==(u32)arg1) result=(u8*)entry;
  } else {
  s32 i;
  s32 entry=base+0x1C0;
  i=0;
  for(;i<count1;entry+=16,i++) {
- value=fn_802824F0(entry,fn_80282748(0,1));
+ value=SFHLOCAL_GetNbyteB(entry,SFHLOCAL_GetSizeofMember(0,1));
  if(value==(u32)arg1) {result=(u8*)entry;break;}
  }
  }
@@ -205,24 +205,24 @@ break; }
 case 0xE0: {
  if(direct) {
  entry_e=base+index*64+0x3C0;
- value=fn_802824F0(entry_e,fn_80282748(0,1));
+ value=SFHLOCAL_GetNbyteB(entry_e,SFHLOCAL_GetSizeofMember(0,1));
  if(value==(u32)arg1) result=(u8*)entry_e;
  } else {
  s32 i;
  s32 entry=base+0x3C0;
  i=0;
  for(;i<count2;entry+=64,i++) {
- value=fn_802824F0(entry,fn_80282748(0,1));
+ value=SFHLOCAL_GetNbyteB(entry,SFHLOCAL_GetSizeofMember(0,1));
  if(value==(u32)arg1) {result=(u8*)entry;break;}
  }
  }
 break; }
 case 0xA0: {
  s32 entry=base+0x7C0;
- value=fn_802824F0(entry,fn_80282748(0,1));
+ value=SFHLOCAL_GetNbyteB(entry,SFHLOCAL_GetSizeofMember(0,1));
  if(value==(u32)arg1) result=(u8*)entry;
  entry=base+0x7E0;
- value=fn_802824F0(entry,fn_80282748(0,1));
+ value=SFHLOCAL_GetNbyteB(entry,SFHLOCAL_GetSizeofMember(0,1));
  if(value==(u32)arg1) result=(u8*)entry;
 }
 }
@@ -266,35 +266,35 @@ if(!ok) return 0;
 *(s32*)arg1=major; *arg2=minor; return 1;
 }
 
-s32 fn_8028541C(S8024D19C *arg0, s32 *arg1, s32 *arg2) {
-    s32 fn_802824F0();
+s32 SFHVER2_AnlyHdrSfhVer(S8024D19C *arg0, s32 *arg1, s32 *arg2) {
+    s32 SFHLOCAL_GetNbyteB();
 
     *arg1 = 0;
     *arg2 = 0;
-    *arg1 = fn_802824F0(((s32)arg0->f4) + 0x38, fn_80282748(0x38, 0x39), (s32)arg0->f4);
-    *arg2 = fn_802824F0(((s32)arg0->f4) + 0x39, fn_80282748(0x39, 0x3A), (s32)arg0->f4);
+    *arg1 = SFHLOCAL_GetNbyteB(((s32)arg0->f4) + 0x38, SFHLOCAL_GetSizeofMember(0x38, 0x39), (s32)arg0->f4);
+    *arg2 = SFHLOCAL_GetNbyteB(((s32)arg0->f4) + 0x39, SFHLOCAL_GetSizeofMember(0x39, 0x3A), (s32)arg0->f4);
     return 1;
 }
 
-s32 fn_802854AC(S8024D19C *arg0, s32 *arg1, s32 *arg2) {
-    s32 fn_802824F0();
+s32 SFHVER2_AnlyHdrModuleVer(S8024D19C *arg0, s32 *arg1, s32 *arg2) {
+    s32 SFHLOCAL_GetNbyteB();
 
     *arg1 = 0;
     *arg2 = 0;
-    *arg1 = fn_802824F0(((s32)arg0->f4) + 0x3A, fn_80282748(0x3A, 0x3B), (s32)arg0->f4);
-    *arg2 = fn_802824F0(((s32)arg0->f4) + 0x3B, fn_80282748(0x3B, 0x3C), (s32)arg0->f4);
+    *arg1 = SFHLOCAL_GetNbyteB(((s32)arg0->f4) + 0x3A, SFHLOCAL_GetSizeofMember(0x3A, 0x3B), (s32)arg0->f4);
+    *arg2 = SFHLOCAL_GetNbyteB(((s32)arg0->f4) + 0x3B, SFHLOCAL_GetSizeofMember(0x3B, 0x3C), (s32)arg0->f4);
     return 1;
 }
 
 s32 fn_8028553C(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     s32 *out;
     s32 temp_r5;
 
     out = (s32 *) arg1;
     *out = 0;
-    *out = fn_802824F0(((s32)arg0->f4) + 0x12,
-                       fn_80282748(0x12, 0x14),
+    *out = SFHLOCAL_GetNbyteB(((s32)arg0->f4) + 0x12,
+                       SFHLOCAL_GetSizeofMember(0x12, 0x14),
                        (s32)arg0->f4);
     return 1;
 }
@@ -309,116 +309,116 @@ s32 fn_802855AC(void *arg0, s32 *arg1) {
     return 1;
 }
 
-s32 fn_802855BC(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_802824F0();
+s32 SFHVER2_AnlyPackSiz(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHLOCAL_GetNbyteB();
     s32 *out;
     s32 temp_r5;
 
     out = (s32 *) arg1;
     *out = 0;
-    *out = fn_802824F0(((s32)arg0->f4) + 0x12,
-                       fn_80282748(0x12, 0x14),
+    *out = SFHLOCAL_GetNbyteB(((s32)arg0->f4) + 0x12,
+                       SFHLOCAL_GetSizeofMember(0x12, 0x14),
                        (s32)arg0->f4);
     return 1;
 }
 
-s32 fn_8028561C(S8024D19C *arg0, s32 *arg1) {
-    s32 fn_802824F0();
+s32 SFHVER2_AnlyNumElemTot(S8024D19C *arg0, s32 *arg1) {
+    s32 SFHLOCAL_GetNbyteB();
 
     *arg1 = 0;
-    *arg1 = fn_802824F0(((s32)arg0->f4) + 0xC0, fn_80282748(0xC0, 0xC1), (s32)arg0->f4);
+    *arg1 = SFHLOCAL_GetNbyteB(((s32)arg0->f4) + 0xC0, SFHLOCAL_GetSizeofMember(0xC0, 0xC1), (s32)arg0->f4);
     return 1;
 }
 
-s32 fn_8028567C(S8024D19C *arg0, s32 *arg1) {
-    s32 fn_802824F0();
+s32 SFHVER2_AnlyNumElemAud(S8024D19C *arg0, s32 *arg1) {
+    s32 SFHLOCAL_GetNbyteB();
 
     *arg1 = 0;
-    *arg1 = fn_802824F0(((s32)arg0->f4) + 0xC1, fn_80282748(0xC1, 0xC2), (s32)arg0->f4);
+    *arg1 = SFHLOCAL_GetNbyteB(((s32)arg0->f4) + 0xC1, SFHLOCAL_GetSizeofMember(0xC1, 0xC2), (s32)arg0->f4);
     return 1;
 }
 
-s32 fn_802856DC(S8024D19C *arg0, s32 *arg1) {
-    s32 fn_802824F0();
+s32 SFHVER2_AnlyNumElemVid(S8024D19C *arg0, s32 *arg1) {
+    s32 SFHLOCAL_GetNbyteB();
 
     *arg1 = 0;
-    *arg1 = fn_802824F0(arg0->f4 + 0xC2, fn_80282748(0xC2, 0xC3));
+    *arg1 = SFHLOCAL_GetNbyteB(arg0->f4 + 0xC2, SFHLOCAL_GetSizeofMember(0xC2, 0xC3));
     return 1;
 }
 
-s32 fn_8028573C(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_802824F0();
+s32 SFHVER2_AnlyNumElemPrv(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHLOCAL_GetNbyteB();
 
     *(s32 *) arg1 = 0;
-    *(s32 *) arg1 = fn_802824F0(((s32)arg0->f4) + 0xC3, fn_80282748(0xC3, 0xC4), (s32)arg0->f4);
+    *(s32 *) arg1 = SFHLOCAL_GetNbyteB(((s32)arg0->f4) + 0xC3, SFHLOCAL_GetSizeofMember(0xC3, 0xC4), (s32)arg0->f4);
     return 1;
 }
 
-s32 fn_8028579C(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_802824F0();
+s32 SFHVER2_AnlyByteRate(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHLOCAL_GetNbyteB();
 
     *(s32 *) arg1 = 0;
-    *(s32 *) arg1 = fn_802824F0(((s32)arg0->f4) + 0xC4, fn_80282748(0xC4, 0xC8), (s32)arg0->f4);
+    *(s32 *) arg1 = SFHLOCAL_GetNbyteB(((s32)arg0->f4) + 0xC4, SFHLOCAL_GetSizeofMember(0xC4, 0xC8), (s32)arg0->f4);
     return 1;
 }
 
-s32 fn_802857FC(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_802824F0();
+s32 SFHVER2_AnlyMaxPlyLenAud(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHLOCAL_GetNbyteB();
 
     *(s32 *) arg1 = 0;
-    *(s32 *) arg1 = fn_802824F0(((s32)arg0->f4) + 0xC8, fn_80282748(0xC8, 0xCC), (s32)arg0->f4);
+    *(s32 *) arg1 = SFHLOCAL_GetNbyteB(((s32)arg0->f4) + 0xC8, SFHLOCAL_GetSizeofMember(0xC8, 0xCC), (s32)arg0->f4);
     return 1;
 }
 
-s32 fn_8028585C(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_802824F0();
+s32 SFHVER2_AnlyMaxPlyLenVid(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHLOCAL_GetNbyteB();
 
     *(s32 *) arg1 = 0;
-    *(s32 *) arg1 = fn_802824F0(((s32)arg0->f4) + 0xCC, fn_80282748(0xCC, 0xD0), (s32)arg0->f4);
+    *(s32 *) arg1 = SFHLOCAL_GetNbyteB(((s32)arg0->f4) + 0xCC, SFHLOCAL_GetSizeofMember(0xCC, 0xD0), (s32)arg0->f4);
     return 1;
 }
 
-s32 fn_802858BC(S8024D19C *arg0, s32 *arg1) {
-    s32 fn_802824F0();
+s32 SFHVER2_AnlyMaxFrmNum(S8024D19C *arg0, s32 *arg1) {
+    s32 SFHLOCAL_GetNbyteB();
 
     *arg1 = 0;
-    *arg1 = fn_802824F0(arg0->f4 + 0xD0, fn_80282748(0xD0, 0xD4));
+    *arg1 = SFHLOCAL_GetNbyteB(arg0->f4 + 0xD0, SFHLOCAL_GetSizeofMember(0xD0, 0xD4));
     return 1;
 }
 
-s32 fn_8028591C(S80282BF8 *arg0, s32 *arg1) {
-    s32 fn_802824F0();
+s32 SFHVER2_AnlyMaxPicSiz(S80282BF8 *arg0, s32 *arg1) {
+    s32 SFHLOCAL_GetNbyteB();
 
     *arg1 = 0;
-    *arg1 = fn_802824F0(arg0->f4 + 0xD4, fn_80282748(0xD4, 0xD8));
+    *arg1 = SFHLOCAL_GetNbyteB(arg0->f4 + 0xD4, SFHLOCAL_GetSizeofMember(0xD4, 0xD8));
     return 1;
 }
 
-s32 fn_8028597C(S80282C1C *arg0, u64 *arg1) {
-    u64 fn_802825C0(void *, s32);
+s32 SFHVER2_AnlyFileSize(S80282C1C *arg0, u64 *arg1) {
+    u64 SFHLOCAL_GetNbyteB64(void *, s32);
 
     *arg1 = 0;
     if (arg0->f10 < 0xCB) {
         return 0;
     }
-    *arg1 = fn_802825C0(arg0->f4 + 0xE0, fn_80282748(0xE0, 0xE8));
+    *arg1 = SFHLOCAL_GetNbyteB64(arg0->f4 + 0xE0, SFHLOCAL_GetSizeofMember(0xE0, 0xE8));
     return 1;
 }
 
-s32 fn_802859F8(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFHVER2_AnlyElemCodecAud(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     void *result;
     s32 value;
     s32 out;
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_80282748(s32, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetSizeofMember(s32, s32);
+    s32 SFHLOCAL_GetNbyteB();
 
     *arg2 = 0;
     result = fn_8028507C(arg0, arg1);
     if (result == NULL) {
         return 0;
     }
-    value = fn_802824F0((s32) result + 1, fn_80282748(1, 2));
+    value = SFHLOCAL_GetNbyteB((s32) result + 1, SFHLOCAL_GetSizeofMember(1, 2));
     if (arg0->f10 == 0xC8) {
         value = ((value >> 4) & 0xF) + 0x20;
     }
@@ -452,20 +452,20 @@ s32 fn_802859F8(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     return 1;
 }
 
-s32 fn_80285B00(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFHVER2_AnlyElemLayer(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     void *result;
     u32 value;
     s32 out;
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_80282748(s32, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetSizeofMember(s32, s32);
+    s32 SFHLOCAL_GetNbyteB();
 
     *arg2 = 0;
     result = fn_8028507C(arg0, arg1);
     if (result == NULL) {
         return 0;
     }
-    value = fn_802824F0((s32) result + 1, fn_80282748(1, 2));
+    value = SFHLOCAL_GetNbyteB((s32) result + 1, SFHLOCAL_GetSizeofMember(1, 2));
     if (arg0->f10 == 0xC8) {
         out = value & 0xF;
     } else {
@@ -487,9 +487,9 @@ s32 fn_80285B00(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     return 1;
 }
 
-s32 fn_80285BCC(void *arg0, s32 arg1, s32 *arg2) {
+s32 SFHVER2_AnlyElemChNum(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
 
     *arg2 = 0;
@@ -497,13 +497,13 @@ s32 fn_80285BCC(void *arg0, s32 arg1, s32 *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    *arg2 = (fn_802824F0(entry + 2, fn_80282748(2, 3)) >> 4) & 0xF;
+    *arg2 = (SFHLOCAL_GetNbyteB(entry + 2, SFHLOCAL_GetSizeofMember(2, 3)) >> 4) & 0xF;
     return 1;
 }
 
-s32 fn_80285C40(void *arg0, s32 arg1, s32 *arg2) {
+s32 SFHVER2_AnlyElemSmpHz(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
 
     *arg2 = 0;
@@ -511,18 +511,18 @@ s32 fn_80285C40(void *arg0, s32 arg1, s32 *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    *arg2 = fn_802824F0(entry + 2, fn_80282748(2, 5)) & 0xFFFFF;
+    *arg2 = SFHLOCAL_GetNbyteB(entry + 2, SFHLOCAL_GetSizeofMember(2, 5)) & 0xFFFFF;
     return 1;
 }
 
-s32 fn_80285CB4(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFHVER2_AnlyElemCodecVid(S8024D19C *arg0, s32 arg1, s32 *arg2) {
  void *result; u32 value; s32 out;
  void *fn_8028507C(S8024D19C *, s32);
- s32 fn_80282748(s32, s32);
+ s32 SFHLOCAL_GetSizeofMember(s32, s32);
  *arg2=0;
  result=fn_8028507C(arg0,arg1);
  if(result==NULL) return 0;
- value=fn_802824F0((u8*)result+1,fn_80282748(1,2));
+ value=SFHLOCAL_GetNbyteB((u8*)result+1,SFHLOCAL_GetSizeofMember(1,2));
  if(arg0->f10==0xC8) value=((value>>4)&15)+0x40;
  switch(value) {
  case 0x41: out=1; break;
@@ -537,9 +537,9 @@ s32 fn_80285CB4(S8024D19C *arg0, s32 arg1, s32 *arg2) {
  *arg2=out; return 1;
 }
 
-s32 fn_80285DBC(void *arg0, s32 arg1, s32 *arg2) {
+s32 SFHVER2_AnlyElemAvrBitRate(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
     u32 value;
 
@@ -548,7 +548,7 @@ s32 fn_80285DBC(void *arg0, s32 arg1, s32 *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    value = fn_802824F0(entry + 0xC, fn_80282748(0xC, 0x10));
+    value = SFHLOCAL_GetNbyteB(entry + 0xC, SFHLOCAL_GetSizeofMember(0xC, 0x10));
     if (value == 0xFFFFFFFF) {
         value = 0;
     }
@@ -558,7 +558,7 @@ s32 fn_80285DBC(void *arg0, s32 arg1, s32 *arg2) {
 
 s32 fn_80285E3C(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
     u32 value;
 
@@ -567,7 +567,7 @@ s32 fn_80285E3C(void *arg0, s32 arg1, s32 *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    value = fn_802824F0(entry + 0x10, fn_80282748(0x10, 0x14));
+    value = SFHLOCAL_GetNbyteB(entry + 0x10, SFHLOCAL_GetSizeofMember(0x10, 0x14));
     if (value == 0xFFFFFFFF) {
         value = 0;
     }
@@ -575,9 +575,9 @@ s32 fn_80285E3C(void *arg0, s32 arg1, s32 *arg2) {
     return 1;
 }
 
-s32 fn_80285EBC(void *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+s32 SFHVER2_AnlyElemPicSz(void *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
 
     *arg2 = 0;
@@ -586,14 +586,14 @@ s32 fn_80285EBC(void *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     if (entry == NULL) {
         return 0;
     }
-    *arg2 = fn_802824F0(entry + 2, fn_80282748(2, 4));
-    *arg3 = fn_802824F0(entry + 4, fn_80282748(4, 6));
+    *arg2 = SFHLOCAL_GetNbyteB(entry + 2, SFHLOCAL_GetSizeofMember(2, 4));
+    *arg3 = SFHLOCAL_GetNbyteB(entry + 4, SFHLOCAL_GetSizeofMember(4, 6));
     return 1;
 }
 
-s32 fn_80285F58(void *arg0, s32 arg1, s32 *arg2) {
+s32 SFHVER2_AnlyElemPicRate(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
 
     *arg2 = 0;
@@ -601,13 +601,13 @@ s32 fn_80285F58(void *arg0, s32 arg1, s32 *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    *arg2 = fn_802824F0(entry + 0xA, fn_80282748(0xA, 0xC));
+    *arg2 = SFHLOCAL_GetNbyteB(entry + 0xA, SFHLOCAL_GetSizeofMember(0xA, 0xC));
     return 1;
 }
 
-s32 fn_80285FC8(void *arg0, s32 arg1, s32 *arg2) {
+s32 SFHVER2_AnlyFtrColType(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
 
     *arg2 = 0;
@@ -615,13 +615,13 @@ s32 fn_80285FC8(void *arg0, s32 arg1, s32 *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    *arg2 = fn_802824F0(entry + 0x21, fn_80282748(0x21, 0x22));
+    *arg2 = SFHLOCAL_GetNbyteB(entry + 0x21, SFHLOCAL_GetSizeofMember(0x21, 0x22));
     return 1;
 }
 
-s32 fn_80286038(void *arg0, s32 arg1, s32 *arg2) {
+s32 SFHVER2_AnlyFtrPicType(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
 
     *arg2 = 0;
@@ -629,13 +629,13 @@ s32 fn_80286038(void *arg0, s32 arg1, s32 *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    *arg2 = fn_802824F0(entry + 0x22, fn_80282748(0x22, 0x23));
+    *arg2 = SFHLOCAL_GetNbyteB(entry + 0x22, SFHLOCAL_GetSizeofMember(0x22, 0x23));
     return 1;
 }
 
-s32 fn_802860A8(void *arg0, s32 arg1, s32 *arg2) {
+s32 SFHVER2_AnlyFtrFixFlg(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
 
     *arg2 = 0;
@@ -643,13 +643,13 @@ s32 fn_802860A8(void *arg0, s32 arg1, s32 *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    *arg2 = fn_802824F0(entry + 0x23, fn_80282748(0x23, 0x24)) & 1;
+    *arg2 = SFHLOCAL_GetNbyteB(entry + 0x23, SFHLOCAL_GetSizeofMember(0x23, 0x24)) & 1;
     return 1;
 }
 
-s32 fn_8028611C(void *arg0, s32 arg1, s32 *arg2) {
+s32 SFHVER2_AnlyFtrShcFixFlg(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
 
     *arg2 = 0;
@@ -657,13 +657,13 @@ s32 fn_8028611C(void *arg0, s32 arg1, s32 *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    *arg2 = (fn_802824F0(entry + 0x23, fn_80282748(0x23, 0x24)) >> 4) & 1;
+    *arg2 = (SFHLOCAL_GetNbyteB(entry + 0x23, SFHLOCAL_GetSizeofMember(0x23, 0x24)) >> 4) & 1;
     return 1;
 }
 
-s32 fn_80286190(void *arg0, s32 arg1, s32 *arg2) {
+s32 SFHVER2_AnlyFtrExpand(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
 
     *arg2 = 0;
@@ -671,32 +671,13 @@ s32 fn_80286190(void *arg0, s32 arg1, s32 *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    *arg2 = fn_802824F0(entry + 0x24, fn_80282748(0x24, 0x25));
+    *arg2 = SFHLOCAL_GetNbyteB(entry + 0x24, SFHLOCAL_GetSizeofMember(0x24, 0x25));
     return 1;
 }
 
-s32 fn_80286200(void *arg0, s32 arg1, s32 *arg2) {
+s32 SFHVER2_AnlyFtrGopN(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
-    u8 *entry;
-    s32 value;
-
-    *arg2 = 0;
-    entry = fn_8028507C(arg0, arg1);
-    if (entry == NULL) {
-        return 0;
-    }
-    value = fn_802824F0(entry + 0x25, fn_80282748(0x25, 0x26));
-    if (value > 0x3F) {
-        value = -1;
-    }
-    *arg2 = value;
-    return 1;
-}
-
-s32 fn_8028627C(void *arg0, s32 arg1, s32 *arg2) {
-    void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
     s32 value;
 
@@ -705,7 +686,7 @@ s32 fn_8028627C(void *arg0, s32 arg1, s32 *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    value = fn_802824F0(entry + 0x26, fn_80282748(0x26, 0x27));
+    value = SFHLOCAL_GetNbyteB(entry + 0x25, SFHLOCAL_GetSizeofMember(0x25, 0x26));
     if (value > 0x3F) {
         value = -1;
     }
@@ -713,9 +694,28 @@ s32 fn_8028627C(void *arg0, s32 arg1, s32 *arg2) {
     return 1;
 }
 
-s32 fn_802862F8(void *arg0, s32 arg1, s32 *arg2) {
+s32 SFHVER2_AnlyFtrGopM(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
+    u8 *entry;
+    s32 value;
+
+    *arg2 = 0;
+    entry = fn_8028507C(arg0, arg1);
+    if (entry == NULL) {
+        return 0;
+    }
+    value = SFHLOCAL_GetNbyteB(entry + 0x26, SFHLOCAL_GetSizeofMember(0x26, 0x27));
+    if (value > 0x3F) {
+        value = -1;
+    }
+    *arg2 = value;
+    return 1;
+}
+
+s32 SFHVER2_AnlyFtrFxType(void *arg0, s32 arg1, s32 *arg2) {
+    void *fn_8028507C(S8024D19C *, s32);
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
 
     *arg2 = 0;
@@ -723,13 +723,13 @@ s32 fn_802862F8(void *arg0, s32 arg1, s32 *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    *arg2 = fn_802824F0(entry + 0x27, fn_80282748(0x27, 0x28));
+    *arg2 = SFHLOCAL_GetNbyteB(entry + 0x27, SFHLOCAL_GetSizeofMember(0x27, 0x28));
     return 1;
 }
 
-s32 fn_80286368(void *arg0, s32 arg1, s32 *arg2) {
+s32 SFHVER2_AnlyFtrNetWidth(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
     u32 value;
     s32 result;
@@ -739,7 +739,7 @@ s32 fn_80286368(void *arg0, s32 arg1, s32 *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    value = fn_802824F0(entry + 0x28, fn_80282748(0x28, 0x2A));
+    value = SFHLOCAL_GetNbyteB(entry + 0x28, SFHLOCAL_GetSizeofMember(0x28, 0x2A));
     result = ((value >> 1) & 0x3F80) | (value & 0x7F);
     if (result == 0) {
         return 0;
@@ -750,7 +750,7 @@ s32 fn_80286368(void *arg0, s32 arg1, s32 *arg2) {
 
 s32 fn_802863EC(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(S8024D19C *, s32);
-    s32 fn_802824F0();
+    s32 SFHLOCAL_GetNbyteB();
     u8 *entry;
     u32 value;
     s32 result;
@@ -760,7 +760,7 @@ s32 fn_802863EC(void *arg0, s32 arg1, s32 *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    value = fn_802824F0(entry + 0x2A, fn_80282748(0x2A, 0x2C));
+    value = SFHLOCAL_GetNbyteB(entry + 0x2A, SFHLOCAL_GetSizeofMember(0x2A, 0x2C));
     result = ((value >> 1) & 0x3F80) | (value & 0x7F);
     if (result == 0) {
         return 0;
@@ -769,11 +769,11 @@ s32 fn_802863EC(void *arg0, s32 arg1, s32 *arg2) {
     return 1;
 }
 
-s32 fn_80286470(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 UTY_CmpTime(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return (s64) arg0 * arg3 <= (s64) arg2 * arg1;
 }
 
-void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2) {
+void UTY_MemcpyDword(s32 *arg0, s32 *arg1, u32 arg2) {
 s32 a,b,c,d;
 s32 count, blocks;
 count=(arg2&15)+1;
@@ -822,7 +822,7 @@ void fn_80286564(void *arg0, s32 arg1, u32 arg2) {
     }
 }
 
-s32 fn_802865DC(s32 arg0, s32 arg1, s32 arg2) {
+s32 UTY_MulDiv(s32 arg0, s32 arg1, s32 arg2) {
     s64 product;
 
     if (arg2 == 0) {

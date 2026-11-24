@@ -13,10 +13,10 @@ typedef struct MWOBJ_80287 {
     /* 0x08 */ s32 f8;
     /* 0x0C */ s32 fC;
     /* 0x10 */ u8 p10[0x14];
-    /* 0x24 */ void *f24;  /* from fn_80287E70, freed by fn_80287EEC */
+    /* 0x24 */ void *f24;  /* from SFXZ_Create, freed by SFXZ_Destroy */
     /* 0x28 */ s32 f28;
     /* 0x2C */ s32 f2C;
-    /* 0x30 */ void *f30;  /* from fn_80287CB8, freed by fn_80287D44 */
+    /* 0x30 */ void *f30;  /* from SFXA_Create, freed by SFXA_Destroy */
     /* 0x34 */ s32 f34;
     /* 0x38 */ u8 *buf[4]; /* four 0x400-byte buffers in the 32-byte aligned work */
     /* 0x48 */ u8 p48[0x8];
@@ -136,8 +136,8 @@ static inline s32 Error2_80287920(s32 arg0, s32 arg1, const char *msg) {
 }
 
 static inline void Free_80287920(MWOBJ_80287 *arg0) {
-    void fn_80287EEC(s32 *);
-    void fn_80287D44(s32 *);
+    void SFXZ_Destroy(s32 *);
+    void SFXA_Destroy(s32 *);
     extern LIB_8048A048 lbl_8048A048;
     s32 *tmp;
 
@@ -145,13 +145,13 @@ static inline void Free_80287920(MWOBJ_80287 *arg0) {
         s32 *h = arg0->f24;
         tmp = arg0->f30;
         arg0->used = 0;
-        fn_80287EEC(h);
-        fn_80287D44(tmp);
+        SFXZ_Destroy(h);
+        SFXA_Destroy(tmp);
         lbl_8048A048.nobj -= 1;
     }
 }
 
-void fn_8028790C(void *arg0, s32 arg1) {
+void SFX_SetErrFn(void *arg0, s32 arg1) {
     extern LIB_8048A048 lbl_8048A048;
     lbl_8048A048.errfn = arg0;
     lbl_8048A048.errobj = arg1;
@@ -163,11 +163,11 @@ typedef struct Str803D2494 {
     /* 0x048 */ char s48[0x1F]; /* "E202011: SfxAHn: can't create." */
     /* 0x067 */ u8 pad67[0x5];
 } Str803D2494;
-s32 fn_80287920(u8 *arg0, s32 arg1) {
+s32 SFX_Create(u8 *arg0, s32 arg1) {
     extern LIB_8048A048 lbl_8048A048;
     extern Str803D2494 lbl_803D2494;
-    u8 *fn_80287E70(void);
-    u8 *fn_80287CB8(void);
+    u8 *SFXZ_Create(void);
+    u8 *SFXA_Create(void);
     void fn_80287B1C(MWOBJ_80287 *, u8 *, s32);
     MWOBJ_80287 *p;
     u8 *r;
@@ -182,7 +182,7 @@ s32 fn_80287920(u8 *arg0, s32 arg1) {
         return 0;
     }
     fn_80287B1C(p, arg0, arg1);
-    r = fn_80287E70();
+    r = SFXZ_Create();
     if (r == NULL) {
         const char *msg = lbl_803D2494.s29;
         Error2_80287920(0, 0, msg);
@@ -190,7 +190,7 @@ s32 fn_80287920(u8 *arg0, s32 arg1) {
         return 0;
     }
     p->f24 = r;
-    r = fn_80287CB8();
+    r = SFXA_Create();
     if (r == NULL) {
         const char *msg = lbl_803D2494.s48;
         Error2_80287920(0, 0, msg);
@@ -226,9 +226,9 @@ void fn_80287B1C(MWOBJ_80287 *arg0, u8 *arg1, s32 arg2) {
     if (arg0->f28) { arg0->used = 1; } else { return; }
 }
 
-void fn_80287BC4(MWOBJ_80287 *arg0) {
-    void fn_80287EEC(s32 *);
-    void fn_80287D44(s32 *);
+void SFX_Destroy(MWOBJ_80287 *arg0) {
+    void SFXZ_Destroy(s32 *);
+    void SFXA_Destroy(s32 *);
     extern LIB_8048A048 lbl_8048A048;
     s32 *b;
     s32 *a;
@@ -237,13 +237,13 @@ void fn_80287BC4(MWOBJ_80287 *arg0) {
         a = arg0->f24;
         b = arg0->f30;
         arg0->used = 0;
-        fn_80287EEC(a);
-        fn_80287D44(b);
+        SFXZ_Destroy(a);
+        SFXA_Destroy(b);
         lbl_8048A048.nobj -= 1;
     }
 }
 
-s32 fn_80287C20(s32 arg0, s32 arg1, s32 arg2) {
+s32 SFXLIB_Error(s32 arg0, s32 arg1, s32 arg2) {
     extern LIB_8048A048 lbl_8048A048;
     s32 (*func)(s32, const char *);
     s32 ret;
@@ -257,7 +257,7 @@ s32 fn_80287C20(s32 arg0, s32 arg1, s32 arg2) {
     return ret;
 }
 
-s32 fn_80287C54(void) {
+s32 SFX_SetCcirFx(void) {
     extern LIB_8048A048 lbl_8048A048;
     return lbl_8048A048.f14;
 }
@@ -270,17 +270,17 @@ void fn_80287C70(void);
 
 void fn_80287CB4(void);
 
-u8 * fn_80287CB8(void);
+u8 * SFXA_Create(void);
 
-void fn_80287D44(s32 *arg0);
+void SFXA_Destroy(s32 *arg0);
 
 void fn_80287E20(void);
 
 void fn_80287E6C(void);
 
-u8 * fn_80287E70(void);
+u8 * SFXZ_Create(void);
 
-void fn_80287EEC(s32 *arg0);
+void SFXZ_Destroy(s32 *arg0);
 
 void fn_80289068(void);
 

@@ -3,13 +3,13 @@
 #include "cls/S802581E4.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_802598CC: first parameter of criProcess8026E334 */
-/* S8025A174: first parameter of fn_8025A174 */
+/* S8025A174: first parameter of MPV_GetDctCnt */
 #define S8025A174_MEMBERS \
     u8 p0[0xA10]; \
     s32 fA10; \
     s32 fA14;
 typedef struct S8025A174 { S8025A174_MEMBERS } S8025A174;
-/* S8025A3F0: first parameter of fn_8025A3F0 */
+/* S8025A3F0: first parameter of MPVMC08_OneRef1p_TuneC */
 #define S8025A3F0_MEMBERS \
     u8 p0[0x18]; \
     u32 *f18; \
@@ -146,37 +146,37 @@ void fn_80255950(s32 arg0);
 
 void fn_80255FE8(s32 arg0);
 
-s32 fn_802560E0(s32 arg0, u32 arg1, s32 arg2);
+s32 MPVDEC_CheckVersion(s32 arg0, u32 arg1, s32 arg2);
 
 s32 fn_8025738C(void);
 
 void fn_80257B20(void);
 
-void fn_80257B24(void *arg0);
+void MPVERR_InitErrInf(void *arg0);
 
-s32 fn_80257BE8(void *arg0, s32 arg1);
+s32 MPVERR_SetCode(void *arg0, s32 arg1);
 
-void fn_80257C70(void);
+void MPVFRM_Init(void);
 
-void fn_802580C8(void);
+void MPVHDEC_Init(void);
 
-void fn_802581CC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void MPV_SetUsrSj(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void fn_802581E4(void *arg0, s32 arg1, s32 arg2);
+void MPV_SetPicUsrBuf(void *arg0, s32 arg1, s32 arg2);
 
 s32 fn_80259A68(void);
 void fn_80259B20(void);
 void fn_8025B0C0();
 void fn_8025DE08(void);
-void fn_8026097C(void);
-void fn_8026B0A4(void);
-void fn_802864A0(s32*,s32*,u32);
+void MPVM2V_Init(void);
+void MPVSL_Init(void);
+void UTY_MemcpyDword(s32*,s32*,u32);
 void fn_80286564(void *, s32, u32);
 
 s32 fn_802598CC(s32 arg0, void *arg1) {
     void fn_80257B20(void);
-    void fn_802580C8(void);
-    void fn_80257C70(void);
+    void MPVHDEC_Init(void);
+    void MPVFRM_Init(void);
     void fn_80255570(s32 arg0);
     void fn_80255950(s32 arg0);
     s32 ret;
@@ -204,16 +204,16 @@ s32 fn_802598CC(s32 arg0, void *arg1) {
     lbl_80471F20.f54 = arg0;
     lbl_80471F20.f58 = (CriDecSlot_802598CC *)base;
     fn_80257B20();
-    fn_802580C8();
-    fn_80257C70();
-    fn_8026B0A4();
+    MPVHDEC_Init();
+    MPVFRM_Init();
+    MPVSL_Init();
     fn_8025B0C0(work->f1230, work);
     fn_80255570((s32)work);
     fn_8025DE08();
     fn_80255950((s32)work);
     fn_80259B20();
     if (work->f17E0 != 0) {
-        fn_802864A0(work->f17E0, (s32 *)lbl_80471F80, 0x100);
+        UTY_MemcpyDword(work->f17E0, (s32 *)lbl_80471F80, 0x100);
         lbl_80472380 = (s32)work->f1960;
     }
     {
@@ -225,26 +225,26 @@ s32 fn_802598CC(s32 arg0, void *arg1) {
             p++;
         }
     }
-    fn_8026097C();
+    MPVM2V_Init();
     return 0;
 }
 
 s32 fn_80259A68(void) {
-    s32 fn_802560E0(s32, u32, s32);
+    s32 MPVDEC_CheckVersion(s32, u32, s32);
     s32 fn_8025738C();
-    s32 fn_80257BE8(void *, s32);
+    s32 MPVERR_SetCode(void *, s32);
     s32 fn_8025B0B8();
     extern const u8 lbl_803D1534[];
     s32 sp8;
 
     if (fn_8025B0B8() != 0) {
-        return fn_80257BE8(NULL, 0xFF03FF03);
+        return MPVERR_SetCode(NULL, 0xFF03FF03);
     }
-    if (fn_802560E0((s32) lbl_803D1534, 0xDAC, 0x80) != 0) {
-        return fn_80257BE8(NULL, 0xFF03FF07);
+    if (MPVDEC_CheckVersion((s32) lbl_803D1534, 0xDAC, 0x80) != 0) {
+        return MPVERR_SetCode(NULL, 0xFF03FF07);
     }
     if (fn_8025738C() != 0) {
-        return fn_80257BE8(NULL, 0xFF03FF09);
+        return MPVERR_SetCode(NULL, 0xFF03FF09);
     }
     sp8 = 0x01020304;
     if (*(u8 *) &sp8 != 1) {
@@ -311,54 +311,54 @@ arg0->f64=255;
 arg0->f68=0;
 }
 
-void fn_8025DEB8(void);
-void fn_80260980(void);
-void fn_8026B0A8(void);
+void MPVUMC_Finish(void);
+void MPVM2V_Finish(void);
+void MPVSL_Finish(void);
 
-void fn_80259EE4(void) {
-    fn_8025DEB8();
-    fn_8026B0A8();
-    fn_80260980();
+void MPV_Finish(void) {
+    MPVUMC_Finish();
+    MPVSL_Finish();
+    MPVM2V_Finish();
     CriLCInvalidate(lbl_80471F20.f48, (u8 *)lbl_80471F20.f50, 0xdf);
 }
 
-s32 fn_80259FBC(S802581E4 *arg0);
+s32 mpvlib_InitHn(S802581E4 *arg0);
 
-s32 fn_80259F3C(void) {
+s32 MPV_Create(void) {
     CriDecSlot_802598CC *p = inline_80259F3C();
 
     if (p == 0) {
         return 0;
     }
     CriLCAlloc(lbl_80471F20.f48, (u8 *)p, 0x6e);
-    return fn_80259FBC(&p->dec);
+    return mpvlib_InitHn(&p->dec);
 }
 
-s32 fn_80259FBC(S802581E4 *self) {
+s32 mpvlib_InitHn(S802581E4 *self) {
 #pragma sdata_threshold 0
 extern s32 lbl_80472380;
-extern s32 lbl_804739E4;
-extern s32 lbl_804739E8;
-extern s32 lbl_804739EC;
-extern s32 lbl_804739F0;
-extern s32 lbl_804739F4;
-extern s32 lbl_804739F8;
-extern s32 lbl_804739FC;
-void fn_8026B0AC();
-s32 fn_80260984();
+extern s32 mpvvlc_run_level_0c;
+extern s32 mpvvlc_run_level_0b;
+extern s32 mpvvlc_run_level_0a;
+extern s32 mpvvlc_run_level_1;
+extern s32 mpvvlc_run_level_2;
+extern s32 mpvvlc_run_level_4;
+extern s32 mpvvlc_run_level_8;
+void MPVSL_Create();
+s32 MPVM2V_Create();
 void fn_8026C190(void *,const void *,u32);
 s32 i;
 u8 *p11=self->f380,*p9=self->f100;
 u8 *p8=self->f180,*p7=self->f200,*p6=self->f280;
 CriWork_802598CC *base=lbl_80471F20.f50;
 s32 context;
-self->f990=lbl_804739FC;
-self->f994=lbl_804739F8-16;
-self->f998=lbl_804739F4-32;
-self->f99C=lbl_804739F0-32;
-self->f9A0=lbl_804739EC;
-self->f9A4=lbl_804739E8;
-self->f9A8=lbl_804739E4;
+self->f990=mpvvlc_run_level_8;
+self->f994=mpvvlc_run_level_4-16;
+self->f998=mpvvlc_run_level_2-32;
+self->f99C=mpvvlc_run_level_1-32;
+self->f9A0=mpvvlc_run_level_0a;
+self->f9A4=mpvvlc_run_level_0b;
+self->f9A8=mpvvlc_run_level_0c;
 self->f9B8=(s32)base->f11E0;
 self->f9BC=(s32)base->f1200;
 self->f9B0=(s32)base->f1100;
@@ -379,7 +379,7 @@ fn_8026C190(self->fB10,lbl_80471F20.f0,64);
 self->fB54=0;
 self->fB58=0;
 self->fB50=0x7FFFFFFF;
-fn_80257B24(self->fBDC);
+MPVERR_InitErrInf(self->fBDC);
 fn_80255FE8((s32)self);
 fn_80259DFC(&self->fB5C);
 self->fD24=0;
@@ -389,40 +389,40 @@ self->fD00=0;
 self->fD04=0;
 self->fD08=0;
 self->fD38=0;
-for(i=0;i<4;i++) fn_802581CC(self,i,0,0,0);
-fn_802581E4(self,0,0);
+for(i=0;i<4;i++) MPV_SetUsrSj(self,i,0,0,0);
+MPV_SetPicUsrBuf(self,0,0);
 self->fDA8=0;
-fn_8026B0AC(self);
-self->fD54=fn_80260984(self);
+MPVSL_Create(self);
+self->fD54=MPVM2V_Create(self);
 self->fB08=2;
 return (s32)self;
 }
 
-void fn_8025A174(S8025A174 *arg0, s32 *arg1, s32 *arg2) {
+void MPV_GetDctCnt(S8025A174 *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = arg0->fA10;
     *arg2 = arg0->fA14;
 }
 
-void fn_8026098C();
-void fn_8026B0B0();
+void MPVM2V_Destroy();
+void MPVSL_Destroy();
 extern void *lbl_80472384[];
 
 s32 fn_8025A188(S802581E4 *arg0) {
-    s32 fn_80257BE8(void *, s32);
+    s32 MPVERR_SetCode(void *, s32);
 
     if (inline_8025A390(arg0) != 0) {
-        return fn_80257BE8(NULL, 0xFF030201);
+        return MPVERR_SetCode(NULL, 0xFF030201);
     }
-    fn_8026098C(arg0);
-    fn_8026B0B0(arg0);
+    MPVM2V_Destroy(arg0);
+    MPVSL_Destroy(arg0);
     CriLCInvalidate(lbl_80471F20.f48, (u8 *)arg0, 0x6e);
     arg0->fB08 = 1;
     return 0;
 }
 
-s32 fn_8025A244(S802581E4 *arg0,s32 arg1,s32 arg2) {
-s32 fn_80257BE8(void *,s32);
-void fn_80260990();
+s32 MPV_SetCond(S802581E4 *arg0,s32 arg1,s32 arg2) {
+s32 MPVERR_SetCode(void *,s32);
+void MPVM2V_SetCond();
 s32 count;
 CriDecSlot_802598CC *p;
 CriDecSlot_802598CC *dest;
@@ -440,23 +440,23 @@ p++;
 }
 table=lbl_80471F20.f0;
 } else {
-if(inline_8025A390(arg0)!=0) return fn_80257BE8(NULL,0xFF030202);
+if(inline_8025A390(arg0)!=0) return MPVERR_SetCode(NULL,0xFF030202);
 table=arg0->fB10;
 }
 table[arg1]=arg2;
-fn_80260990(arg0);
+MPVM2V_SetCond(arg0);
 return 0;
 }
 
-s32 fn_8025A310(S802581E4 *arg0, s32 arg1, s32 *arg2) {
-    M2C_UNK fn_80257BE8();
+s32 MPV_GetCond(S802581E4 *arg0, s32 arg1, s32 *arg2) {
+    M2C_UNK MPVERR_SetCode();
     s32 *table;
 
     if (arg0 == NULL) {
         table = lbl_80471F20.f0;
     } else {
         if (inline_8025A390(arg0) != 0) {
-            return fn_80257BE8(0, 0xFF030210);
+            return MPVERR_SetCode(0, 0xFF030210);
         }
         table = arg0->fB10;
     }
@@ -464,16 +464,16 @@ s32 fn_8025A310(S802581E4 *arg0, s32 arg1, s32 *arg2) {
     return 0;
 }
 
-void fn_8025A380(S802581E4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_80260994();
+void MPV_SetMbCb(S802581E4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void MPVM2V_SetMbCb();
 
     arg0->fB50 = arg1;
     arg0->fB58 = arg3;
     arg0->fB54 = arg2;
-    fn_80260994();
+    MPVM2V_SetMbCb();
 }
 
-s32 fn_8025A390(S802581E4 *arg0) {
+s32 MPVLIB_CheckHn(S802581E4 *arg0) {
     extern void *lbl_80472384[];
 
     if (arg0 == NULL) {
@@ -486,7 +486,7 @@ s32 fn_8025A390(S802581E4 *arg0) {
     return 0;
 }
 
-void fn_8025A3C4(s32 *arg0) {
+void MPVMC08_Init(s32 *arg0) {
     extern const s32 lbl_803D1540[];
     s32 a = lbl_803D1540[0];
     s32 b = lbl_803D1540[1];
@@ -501,7 +501,7 @@ void fn_8025A3C4(s32 *arg0) {
 
 #pragma push
 
-/* fn_8025A3F0: byte-exact construction (d8x). The target behaves like optimizer-off code: every variable is ONE
+/* MPVMC08_OneRef1p_TuneC: byte-exact construction (d8x). The target behaves like optimizer-off code: every variable is ONE
  * allocator node (global_optimizer off), one variable per role declared in the target's colouring order (c is shared
  * by case 0's row pointer and case 4's third word: that is what puts the pointer in r8). The original very likely had
  * inline `asm { lfdux v1, c, stride }` / `asm { lwzux c, q, stride }` statements in cases 0 and 4 (with them plain
@@ -512,7 +512,7 @@ typedef struct { s32 v; } W1a3; static inline W1a3 Zero_a3(void) { W1a3 w; w.v =
 static inline W1a3 One_a3(void) { W1a3 w; w.v = 1; return w; }
 #pragma global_optimizer off
 
-void fn_8025A3F0(S8025A3F0 *arg0) {
+void MPVMC08_OneRef1p_TuneC(S8025A3F0 *arg0) {
 f64 v0,v1,v2,v3,v4,v5,v6,v7;
 u32 stride; u32 *dst; u8 *q; u32 m2a; u32 t2a; u32 x2a; u32 a; u32 b; u8 *p; u8 *c; u32 d; u32 hi2a; u32 t1a; u32 x1a; u32 hi1a; u32 m1a; u32 t3a; u32 x3a; u32 hi3a; u32 m3a; u32 t2; u32 hi2; u32 m2; u32 x2; u32 t1; u32 hi1; u32 m1; u32 x1; u32 t3; u32 hi3; u32 m3; u32 x3; u32 t2z; u32 hi2z; u32 m2z; u32 x2z; u32 t1z; u32 hi1z; u32 m1z; u32 x1z; u32 t3z; u32 hi3z; u32 m3z; u32 x3z; u32 lo2a; u32 lo1a; u32 lo3a; u32 lo2; u32 lo1; u32 lo3; u32 lo2z; u32 lo1z; u32 lo3z; 
  p = arg0->f24;
@@ -839,13 +839,13 @@ s32 fn_8025B0B8(void) {
     return 0;
 }
 
-s32 fn_80260984(void);
+s32 MPVM2V_Create(void);
 
-void fn_80260990(void);
+void MPVM2V_SetCond(void);
 
-void fn_80260994(void);
+void MPVM2V_SetMbCb(void);
 
-void fn_8026B0AC(void);
+void MPVSL_Create(void);
 
 /* .rodata 0x803D1318-0x803D1550 (this file's constants, in ROM order) */
 

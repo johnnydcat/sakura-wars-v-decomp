@@ -31,8 +31,8 @@ s32 fn_8022D1BC(void) {
     s32 fn_802495F0(void);
     s32 fn_8024587C(void);
     s32 fn_80245900(void);
-    M2C_UNK fn_80245990();
-    M2C_UNK fn_80245A20();
+    M2C_UNK SVM_ExecSvrFs();
+    M2C_UNK SVM_ExecSvrMain();
     M2C_UNK fn_80245AB0();
     M2C_UNK fn_80245B40();
     M2C_UNK fn_80245BD0();
@@ -53,8 +53,8 @@ s32 fn_8022D1BC(void) {
     case 1:
         fn_8024587C();
         fn_80245900();
-        fn_80245990();
-        fn_80245A20();
+        SVM_ExecSvrFs();
+        SVM_ExecSvrMain();
         fn_80245B40();
         fn_80245BD0();
         fn_80245C60();
@@ -74,9 +74,9 @@ s32 fn_8022D1BC(void) {
 s32 fn_8024587C(void);
 
 s32 fn_80245900(void);
-M2C_UNK fn_80245990(s32 arg0, s32 arg1);
+M2C_UNK SVM_ExecSvrFs(s32 arg0, s32 arg1);
 
-s32 fn_80245A20(void);
+s32 SVM_ExecSvrMain(void);
 
 M2C_UNK fn_80245AB0(s32 arg0);
 

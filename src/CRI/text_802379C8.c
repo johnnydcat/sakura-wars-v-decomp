@@ -55,7 +55,7 @@ void ADXERR_Finish(void) {
 }
 
 M2C_UNK ADXERR_CallErrFunc1(s32 arg0) {
-    void fn_80249920(s32, M2C_UNK, s32, s32);
+    void CRICRW_Strncpy(s32, M2C_UNK, s32, s32);
     void SVM_CallErr(const u8 *, ...);
     extern u8 lbl_803CC628[];
     S80237F68_p *base = (S80237F68_p *)lbl_80454AC8;
@@ -63,7 +63,7 @@ M2C_UNK ADXERR_CallErrFunc1(s32 arg0) {
     if (arg0 == 0) {
         SVM_CallErr(lbl_803CC628);
     } else {
-        fn_80249920((s32) base->msg, 0x100, arg0, 0xFF);
+        CRICRW_Strncpy((s32) base->msg, 0x100, arg0, 0xFF);
         if (base->f0 != 0) {
             base->f0(base->f4, base->msg);
         }
@@ -72,8 +72,8 @@ M2C_UNK ADXERR_CallErrFunc1(s32 arg0) {
 }
 
 M2C_UNK ADXERR_CallErrFunc2(s32 arg0, s32 arg1) {
-    void fn_80249920(s32, M2C_UNK, s32, s32);
-    void fn_80249934(s32, M2C_UNK, s32, s32);
+    void CRICRW_Strncpy(s32, M2C_UNK, s32, s32);
+    void CRICRW_Strncat(s32, M2C_UNK, s32, s32);
     void SVM_CallErr(const u8 *, ...);
     extern u8 lbl_803CC628[];
     S80237F68_p *base = (S80237F68_p *)lbl_80454AC8;
@@ -81,8 +81,8 @@ M2C_UNK ADXERR_CallErrFunc2(s32 arg0, s32 arg1) {
     if (arg0 == 0 || arg1 == 0) {
         SVM_CallErr(lbl_803CC628);
     } else {
-        fn_80249920((s32) base->msg, 0x100, arg0, 0xFF);
-        fn_80249934((s32) base->msg, 0x100, arg1, 0xFF);
+        CRICRW_Strncpy((s32) base->msg, 0x100, arg0, 0xFF);
+        CRICRW_Strncat((s32) base->msg, 0x100, arg1, 0xFF);
         if (base->f0 != 0) {
             base->f0(base->f4, base->msg);
         }
@@ -110,22 +110,22 @@ dst[j]=0;
 
 void ADXERR_ItoA2(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
     void adxerr_itoa(s32, s8 *, s32);
-    void fn_80249934(s32, M2C_UNK, s32, s32);
+    void CRICRW_Strncat(s32, M2C_UNK, s32, s32);
     u32 strlen(s8 *);
     extern u8 lbl_803CC628[];
     s32 len;
 
     adxerr_itoa(arg0, arg2, arg3);
-    fn_80249934((s32) arg2, arg3, (s32) (lbl_803CC628 + 6), arg3 - strlen(arg2) - 1);
+    CRICRW_Strncat((s32) arg2, arg3, (s32) (lbl_803CC628 + 6), arg3 - strlen(arg2) - 1);
     len = 4 - strlen(arg2);
     adxerr_itoa(arg1, arg2 + strlen(arg2), len);
 }
 
 void SVM_CallErr(const u8 *fmt, ...);
 
-void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
+void CRICRW_Strncpy(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 
-void fn_80249934(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
+void CRICRW_Strncat(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 

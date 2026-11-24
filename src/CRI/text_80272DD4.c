@@ -36,32 +36,32 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_80270348(s32 arg0, s32 arg1, s32 arg2);
+s32 SFBUF_RingGetWrite(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_802704A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 SFBUF_RingAddWrite(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void fn_80270988(s32 arg0, s32 arg1, s32 arg2);
+void SFBUF_SetPrepFlg(s32 arg0, s32 arg1, s32 arg2);
 
 s32 SFLIB_CheckHn(void *arg0);
 
-s32 fn_80272DD4(void) {
+s32 SFMEM_Init(void) {
     return 0;
 }
 
-s32 fn_80272DDC(void) {
+s32 SFMEM_Finish(void) {
     return 0;
 }
 
-s32 fn_80272DE4(SFD_OBJ *arg0) {
-    fn_80270988(((s32)arg0), arg0->tr[0].bufout, 1);
+s32 SFMEM_ExecServer(SFD_OBJ *arg0) {
+    SFBUF_SetPrepFlg(((s32)arg0), arg0->tr[0].bufout, 1);
     return 0;
 }
 
-s32 fn_80272E10(void) {
+s32 SFMEM_Create(void) {
     return 0;
 }
 
-s32 fn_80272E18(void) {
+s32 SFMEM_Destroy(void) {
     return 0;
 }
 
@@ -69,37 +69,37 @@ s32 fn_80272E20(void) {
     return 0;
 }
 
-s32 fn_80272E28(void) {
+s32 SFMEM_Start(void) {
     return 0;
 }
 
-s32 fn_80272E30(void) {
+s32 SFMEM_Stop(void) {
     return 0;
 }
 
-s32 fn_80272E38(void) {
+s32 SFMEM_Pause(void) {
     return 0;
 }
 
-void fn_80272E40(SFD_OBJ *arg0, s32 arg1) {
-    fn_80270348(((s32)arg0), arg0->tr[0].bufout, arg1);
+void SFMEM_GetWrite(SFD_OBJ *arg0, s32 arg1) {
+    SFBUF_RingGetWrite(((s32)arg0), arg0->tr[0].bufout, arg1);
 }
 
-void fn_80272E4C(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
-    fn_802704A0(((s32)arg0), arg0->tr[0].bufout, *arg1, *arg2);
+void SFMEM_AddWrite(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
+    SFBUF_RingAddWrite(((s32)arg0), arg0->tr[0].bufout, *arg1, *arg2);
 }
 
-void fn_80272E64(s32 arg0) {
+void SFMEM_GetRead(s32 arg0) {
     M2C_UNK SFLIB_SetErr();
     SFLIB_SetErr(arg0, 0xFF000501);
 }
 
-void fn_80272E70(s32 arg0) {
+void SFMEM_AddRead(s32 arg0) {
     M2C_UNK SFLIB_SetErr();
     SFLIB_SetErr(arg0, 0xFF000501);
 }
 
-s32 fn_80272E7C(void) {
+s32 SFMEM_Seek(void) {
     return 0;
 }
 
@@ -124,9 +124,9 @@ s32 fn_80272E84(SFD_OBJ *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 /* .rodata of this file (0x803D1B98-0x803D1BD8) */
 
 const void *const lbl_803D1B98[16] = {
-    (const void *)fn_80272DD4, (const void *)fn_80272DDC, (const void *)fn_80272DE4, (const void *)fn_80272E10,
-    (const void *)fn_80272E18, (const void *)fn_80272E20, (const void *)fn_80272E28, (const void *)fn_80272E30,
-    (const void *)fn_80272E38, (const void *)fn_80272E40, (const void *)fn_80272E4C, (const void *)fn_80272E64,
-    (const void *)fn_80272E70, (const void *)fn_80272E7C, 0, 0
+    (const void *)SFMEM_Init, (const void *)SFMEM_Finish, (const void *)SFMEM_ExecServer, (const void *)SFMEM_Create,
+    (const void *)SFMEM_Destroy, (const void *)fn_80272E20, (const void *)SFMEM_Start, (const void *)SFMEM_Stop,
+    (const void *)SFMEM_Pause, (const void *)SFMEM_GetWrite, (const void *)SFMEM_AddWrite, (const void *)SFMEM_GetRead,
+    (const void *)SFMEM_AddRead, (const void *)SFMEM_Seek, 0, 0
 };
 

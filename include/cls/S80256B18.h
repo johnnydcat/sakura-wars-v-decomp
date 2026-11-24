@@ -1,7 +1,7 @@
 #ifndef CLS_S80256B18_H
 #define CLS_S80256B18_H
 #include "cri/sj.h"
-/* S80256B18: first parameter of fn_80256B18, fn_80257BE8, fn_8025975C, fn_8026B0B4, fn_8026B214 */
+/* S80256B18: first parameter of MPVDEC_ResetDc, MPVERR_SetCode, fn_8025975C, fn_8026B0B4, MPVSL_DecSliceOne */
 #define S80256B18_MEMBERS \
     u8 p0[0xB14]; \
     s32 fB14; \
@@ -17,10 +17,10 @@
     u8 pBF0[0x40]; \
     s16 fC30; \
     u8 pC32[0x2E]; \
-    void (*fC60)(void *, SJ); /* called with the stream joint after a chunk (fn_8026B214) */ \
+    void (*fC60)(void *, SJ); /* called with the stream joint after a chunk (MPVSL_DecSliceOne) */ \
     u8 pC64[0x28]; \
     u32 fC8C; \
-    u8 fC90[0x24]; /* two 0x24-byte sub-objects (fn_80256B00) */ \
+    u8 fC90[0x24]; /* two 0x24-byte sub-objects (MPVDEC_ResetMv) */ \
     u8 fCB4[0x24]; \
     s32 fCD8; \
     s32 fCDC; \

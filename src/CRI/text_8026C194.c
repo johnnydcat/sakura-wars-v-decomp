@@ -4,10 +4,10 @@
 #include "cri/svm.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8026C194: first parameter of criProcess8026E334 */
-/* S8026C19C: first parameter of fn_8026C19C */
-/* S8026C1F0: first parameter of fn_8026C1F0 */
-/* S8026C244: first parameter of fn_8026C244 */
-/* S8026C31C: first parameter of fn_8026C31C, fn_8026C428, fn_8026C508, fn_8026C77C, fn_8026CC70 */
+/* S8026C19C: first parameter of MPS_SetSystemFn */
+/* S8026C1F0: first parameter of MPS_SetPsMapFn */
+/* S8026C244: first parameter of MPS_SetPesFn */
+/* S8026C31C: first parameter of MPSDEC_DecHdMpeg1, fn_8026C428, fn_8026C508, fn_8026C77C, fn_8026CC70 */
 #define S8026C31C_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
@@ -82,47 +82,47 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-void fn_8026C194(void) {
+void MPSDEC_Init(void) {
 
 }
 
-void fn_8026C198(void) {
+void MPSDEC_Finish(void) {
 
 }
 
-void fn_8026C19C(S8026C31C *arg0, void (*arg1)(s32, struct CriHeaderC77C *), s32 arg2) {
-    s32 fn_8026DDDC();
-    if (fn_8026DDDC() == 0) {
+void MPS_SetSystemFn(S8026C31C *arg0, void (*arg1)(s32, struct CriHeaderC77C *), s32 arg2) {
+    s32 MPSLIB_CheckHn();
+    if (MPSLIB_CheckHn() == 0) {
         arg0->fE4 = arg1;
         arg0->fE8 = arg2;
     }
 }
 
-void fn_8026C1F0(S8026C31C *arg0, s32 arg1, s32 arg2) {
-    s32 fn_8026DDDC();
+void MPS_SetPsMapFn(S8026C31C *arg0, s32 arg1, s32 arg2) {
+    s32 MPSLIB_CheckHn();
 
-    if (fn_8026DDDC() == 0) {
+    if (MPSLIB_CheckHn() == 0) {
         arg0->fEC = arg1;
         arg0->fF0 = arg2;
     }
 }
 
-void fn_8026C244(S8026C31C *arg0, void (*arg1)(s32, u8, u64), s32 arg2) {
-    s32 fn_8026DDDC();
+void MPS_SetPesFn(S8026C31C *arg0, void (*arg1)(s32, u8, u64), s32 arg2) {
+    s32 MPSLIB_CheckHn();
 
-    if (fn_8026DDDC() == 0) {
+    if (MPSLIB_CheckHn() == 0) {
         arg0->fF4 = arg1;
         arg0->fF8 = arg2;
     }
 }
 
-void fn_8026C298(S8026C31C *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
+void MPS_DecHd(S8026C31C *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     s32 fn_8026DCA4(void *, s32);
-    s32 fn_8026DDDC();
+    s32 MPSLIB_CheckHn();
 
     *arg3 = 0;
     *arg4 = 0;
-    if (fn_8026DDDC() != 0) {
+    if (MPSLIB_CheckHn() != 0) {
         fn_8026DCA4(NULL, 0xFF020301);
         return;
     }
@@ -131,7 +131,7 @@ void fn_8026C298(S8026C31C *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
 
 s32 fn_8026C428(S8026C31C *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4);
 
-s32 fn_8026C31C(S8026C31C *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
+s32 MPSDEC_DecHdMpeg1(S8026C31C *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     s32 flags, used, result, index;
     while (arg2 >= 4) {
         result=fn_8026C428(arg0,arg1,arg2,&used,&flags);
@@ -156,14 +156,14 @@ s32 fn_8026C428(S8026C31C *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     void fn_8026C508(S8026C31C *, u8 *, s32 *);
     void fn_8026C77C(S8026C31C *, u8 *, s32 *);
     void fn_8026CC70(S8026C31C *, u8 *, s32 *, s32);
-    s32 fn_8026D440(u8 *);
+    s32 MPS_CheckDelim(u8 *);
     s32 result;
     s32 value;
     void (*cb)(s32, u8, u64);
 
     result = 0;
     *arg3 = 0;
-    value = fn_8026D440(arg1);
+    value = MPS_CheckDelim(arg1);
     *arg4 = value;
     switch (value) {
     case 0x10000:
@@ -223,7 +223,7 @@ typedef struct V_fn_8026C77C_sp8_sp8__fC_4 {
     u16 f12;
 } V_fn_8026C77C_sp8_sp8__fC_4;
 void fn_8026C77C(S8026C31C *arg0, u8 *arg1, s32 *arg2) {
-    s32 fn_8026D440(u8 *);
+    s32 MPS_CheckDelim(u8 *);
     CriHeaderC77C sp8[1];
     s32 bits;
     u32 word;
@@ -468,7 +468,7 @@ loop_52:
     }
     temp_r28 = (u8 *)var_r8 + ((s32) (bits + 7) >> 3) - 8;
     *arg2 = (u8 *)temp_r28 - arg1;
-    if ((fn_8026D440(temp_r28) == 0) && ((u32)fn_8026D440((u8 *)temp_r28 + 1) == 0x40000U)) {
+    if ((MPS_CheckDelim(temp_r28) == 0) && ((u32)MPS_CheckDelim((u8 *)temp_r28 + 1) == 0x40000U)) {
         *arg2 += 1;
     }
     temp_r12 = arg0->fE4;
@@ -909,9 +909,9 @@ void fn_8026CC70(S8026C31C *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
 
 #pragma pop
 
-s32 fn_8026D440(u8 *arg0);
+s32 MPS_CheckDelim(u8 *arg0);
 
-s32 fn_8026D440(u8 *arg0) {
+s32 MPS_CheckDelim(u8 *arg0) {
     u8 value;
 
     if (arg0[0] == 0 && arg0[1] == 0 && arg0[2] == 1) {
@@ -948,5 +948,5 @@ default:result=CriFindPacketMask(data,size,mask);return (s32)result;
 
 s32 fn_8026DCA4(void *arg0, s32 arg1);
 
-s32 fn_8026DDDC(void *arg0);
+s32 MPSLIB_CheckHn(void *arg0);
 

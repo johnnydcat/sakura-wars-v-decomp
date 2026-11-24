@@ -80,7 +80,7 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
 
-void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
+void CRICRW_Strncpy(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 
 void fn_80249940(s32 buf, s32 size, s32 fmt, ...);
 
@@ -228,7 +228,7 @@ if(index>=count) return NULL;
 count=index*sizeof(RFMAI_VOL);
 entry=(RFMAI_VOL *)(base+count);
 memset(entry,0,sizeof(RFMAI_VOL));
-fn_80249920((s32)entry->name,9,(s32)name,8);
+CRICRW_Strncpy((s32)entry->name,9,(s32)name,8);
 entry->x00=value;
 entry->x20=0;
 memset(entry->x24,0,8);

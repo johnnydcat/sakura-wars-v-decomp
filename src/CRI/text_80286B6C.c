@@ -5,17 +5,17 @@
 #include "cls/S802869F0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_80286B6C: first parameter of criProcess8026E334 */
-/* S80286FCC: first parameter of fn_80286FCC */
+/* S80286FCC: first parameter of SFX_SetCnvFrmCbFunc */
 #define S80286FCC_MEMBERS \
     u8 p0[0x68]; \
     s32 f68;
 typedef struct S80286FCC { S80286FCC_MEMBERS } S80286FCC;
-/* S80286FD4: first parameter of fn_80286FD4 */
+/* S80286FD4: first parameter of SFX_SetCopyAlphaCbFunc */
 #define S80286FD4_MEMBERS \
     u8 p0[0x6C]; \
     s32 f6C;
 typedef struct S80286FD4 { S80286FD4_MEMBERS } S80286FD4;
-/* S80286FDC: first parameter of fn_80286FDC; merged: S80286FE8, S80286FF4 */
+/* S80286FDC: first parameter of SFX_SetMakeLumiTableCbFunc; merged: S80286FE8, S80286FF4 */
 #define S80286FDC_MEMBERS \
     u8 p0[0x30]; \
     void *f30;
@@ -111,7 +111,7 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_802869F0(void *arg0);
+s32 SFX_GetCnvBottomUp(void *arg0);
 
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
 
@@ -122,29 +122,29 @@ typedef struct V_fn_80286B6C_arg0 {
     void (*f70)(s32);
 } V_fn_80286B6C_arg0;
 void sfxcnv_MakeTable(S802869F0 *arg0, T_fn_80287340_arg1 *arg1, s32 arg2) {
-s32 fn_80287C20(s32,s32,s32);
-s32 fn_80287E18(void*);
-void fn_80287D68(void*,s32,s32);
-void fn_80287DC0(void*,s32,s32);
-void fn_80287DEC(void*,s32,s32);
-void fn_80288B94(void*,s32,u8*);
+s32 SFXLIB_Error(s32,s32,s32);
+s32 SFXA_IsNeedUpdateLumiTbl(void*);
+void SFXA_MakeAlpLumiTbl(void*,s32,s32);
+void SFXA_MakeAlp3110Tbl(void*,s32,s32);
+void SFXA_MakeAlp3211Tbl(void*,s32,s32);
+void SFXZ_MakeCnvZTbl(void*,s32,u8*);
 void fn_80286CF0(s32);
 
 s32 enabled=1;
 s32 state=arg0->f34;
 if(state==100) enabled=0;
 else if(state==arg2) {
-switch(arg2) { case 2: if(fn_80287E18(arg0->f30)!=1) enabled=0; break; case 4: case 5: case 1: case 21: enabled=0; break; }
+switch(arg2) { case 2: if(SFXA_IsNeedUpdateLumiTbl(arg0->f30)!=1) enabled=0; break; case 4: case 5: case 1: case 21: enabled=0; break; }
 }
 if(enabled==1) {
 arg0->f34=arg2;
-switch(arg2) { case 11: case 13: fn_80288B94(arg0->f24,arg1->f4C,((u8*)arg0->f38));
-break; case 2: fn_80287D68(arg0->f30,arg1->f4C,arg0->f38);
-break; case 4: fn_80287DC0(arg0->f30,arg1->f4C,arg0->f38);
-break; case 5: fn_80287DEC(arg0->f30,arg1->f4C,arg0->f38);
+switch(arg2) { case 11: case 13: SFXZ_MakeCnvZTbl(arg0->f24,arg1->f4C,((u8*)arg0->f38));
+break; case 2: SFXA_MakeAlpLumiTbl(arg0->f30,arg1->f4C,arg0->f38);
+break; case 4: SFXA_MakeAlp3110Tbl(arg0->f30,arg1->f4C,arg0->f38);
+break; case 5: SFXA_MakeAlp3211Tbl(arg0->f30,arg1->f4C,arg0->f38);
 break; case 21: { void (*cb)(s32)=arg0->f70; s32 value=arg0->f38; if(cb) cb(value); }
 break; case 1: fn_80286CF0(arg0->f38);
-break; default: fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230.s30));
+break; default: SFXLIB_Error((s32)arg0,(s32)arg1,(s32)(lbl_803D2230.s30));
 }
 }
 }
@@ -159,25 +159,25 @@ void fn_80286CF0(s32 arg0) {
  for(i=0xEC;i<0x100;i++) a[i]=0xFF;
 }
 
-void fn_80286FCC(S80286FCC *arg0, s32 arg1) {
+void SFX_SetCnvFrmCbFunc(S80286FCC *arg0, s32 arg1) {
     arg0->f68 = arg1;
 }
 
-void fn_80286FD4(S80286FD4 *arg0, s32 arg1) {
+void SFX_SetCopyAlphaCbFunc(S80286FD4 *arg0, s32 arg1) {
     arg0->f6C = arg1;
 }
 
-void fn_80286FDC(S80286FDC *arg0, s32 arg1) {
+void SFX_SetMakeLumiTableCbFunc(S80286FDC *arg0, s32 arg1) {
     S80286FDC_f30 *arg0_f30p = (S80286FDC_f30 *)arg0->f30;
     arg0_f30p->f18 = arg1;
 }
 
-void fn_80286FE8(S80286FDC *arg0, s32 arg1) {
+void SFX_SetMakeAlp3TableCbFunc(S80286FDC *arg0, s32 arg1) {
     S80286FDC_f30 *arg0_f30p = (S80286FDC_f30 *)arg0->f30;
     arg0_f30p->f20 = arg1;
 }
 
-void fn_80286FF4(S80286FDC *arg0, s32 arg1) {
+void SFX_SetMakeAlp3110TableCbFunc(S80286FDC *arg0, s32 arg1) {
     S80286FDC_f30 *arg0_f30p = (S80286FDC_f30 *)arg0->f30;
     arg0_f30p->f1C = arg1;
 }
@@ -190,7 +190,7 @@ void sfxcnv_ChkCompoByCbFunc(S802869F0 *arg0,T_fn_80287340_arg1 *arg1,void *arg2
  s32 fn_80287828();
  void sfxcnv_ExecCnvByCbFunc(S802869F0 *,T_fn_80287340_arg1 *,T_fn_80287008_arg2 *,s32);
  void sfxcnv_ExecCopyAlphaByCbFunc(S802869F0 *,s32 *,s32 *);
- s32 fn_80287C20(s32,s32,s32);
+ s32 SFXLIB_Error(s32,s32,s32);
  s32 mode=arg0->f4; s32 kind;
  if(mode==0) { s32 value=fn_80287828(arg1,lbl_803D2230.sBA); mode=value; arg0->f4=value; }
  switch(mode) {
@@ -206,11 +206,11 @@ void sfxcnv_ChkCompoByCbFunc(S802869F0 *arg0,T_fn_80287340_arg1 *arg1,void *arg2
  if(mode==0x51) kind=4; else if(mode==0x61) kind=5; else {kind=5;if(arg1->f94==0x51)kind=4;}
  sfxcnv_MakeTable(arg0,arg1,kind);sfxcnv_ExecCnvByCbFunc(arg0,arg1,arg2,1);return;
  case 0x101: sfxcnv_ExecCnvByCbFunc(arg0,arg1,arg2,0);return;
- default: fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230.sC0));return;
+ default: SFXLIB_Error((s32)arg0,(s32)arg1,(s32)(lbl_803D2230.sC0));return;
  }
 }
 
-s32 fn_80287C20(s32,s32,s32);
+s32 SFXLIB_Error(s32,s32,s32);
 void sfxcnv_ExecCnvByCbFunc(S802869F0 *arg0, T_fn_80287340_arg1 *arg1, T_fn_80287008_arg2 *arg2, s32 arg3);
 
 void sfxcnv_ExecCnvByCbFunc(S802869F0 *arg0, T_fn_80287340_arg1 *arg1, T_fn_80287008_arg2 *arg2, s32 arg3) {
@@ -225,10 +225,10 @@ params[1] = arg0->f50;
 value=arg0->fC;
 if(value==0) {
 params[6]=arg1->f48;
-fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230.sFA));
+SFXLIB_Error((s32)arg0,(s32)arg1,(s32)(lbl_803D2230.sFA));
 } else params[6]=value;
 if(fn_80286AA8(arg0,arg1)==1) params[7]=1; else params[7]=0;
-if(fn_802869F0(arg0)==1) {
+if(SFX_GetCnvBottomUp(arg0)==1) {
 arg2->f4+=arg2->f10*(arg2->fC-1);
 arg2->f10=-arg2->f10;
 }
@@ -237,7 +237,7 @@ if(callback) callback(info,arg2,params);
 }
 
 void sfxcnv_MakeCftSrcBuf(void *arg0, void *src, void *dst) {
-    s32 fn_80287C20(s32, s32, s32);
+    s32 SFXLIB_Error(s32, s32, s32);
     s32 *arg2 = dst;
     s32 *arg1 = src;
     memset(arg2, 0, 0x64);
@@ -272,12 +272,12 @@ void sfxcnv_MakeCftSrcBuf(void *arg0, void *src, void *dst) {
         arg2[12] = arg1[10];
         break;
     default:
-        fn_80287C20((s32) arg0, (s32) arg1, (s32) (lbl_803D2230.s138));
+        SFXLIB_Error((s32) arg0, (s32) arg1, (s32) (lbl_803D2230.s138));
         break;
     }
 }
 
-s32 fn_80287C54(void);
+s32 SFX_SetCcirFx(void);
 void sfxcnv_ExecCopyAlphaByCbFunc(S802869F0 *arg0, s32 *arg1, s32 *arg2);
 
 void sfxcnv_ExecCopyAlphaByCbFunc(S802869F0 *arg0, s32 *arg1, s32 *arg2) {
@@ -300,13 +300,13 @@ void sfxcnv_ExecCopyAlphaByCbFunc(S802869F0 *arg0, s32 *arg1, s32 *arg2) {
  value=arg0->f8;
  if(value==0) {
  output[4]=info[2]*4;
- fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230.s172));
+ SFXLIB_Error((s32)arg0,(s32)arg1,(s32)(lbl_803D2230.s172));
  } else if(arg0->f10==0 && arg0->f74!=0) {
  output[4]=value/arg0->f74;
  } else output[4]=value;
- } else fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230.s1B0));
+ } else SFXLIB_Error((s32)arg0,(s32)arg1,(s32)(lbl_803D2230.s1B0));
  }
- params[0]=fn_80287C54()==1 ? arg0->f38:0;
+ params[0]=SFX_SetCcirFx()==1 ? arg0->f38:0;
  callback=arg0->f6C;
  if(callback) callback(info,output,params);
 }
@@ -334,7 +334,7 @@ void fn_802876B4(s32 arg0, T_fn_80287620_arg1 *arg1, s32 arg2, S802876B4_out *ar
 
 void fn_802876B4(s32 arg0, T_fn_80287620_arg1 *arg1, s32 arg2, S802876B4_out *arg3, s32 arg4) {
     S80287620 *self = (S80287620 *)arg0;
-s32 fn_80287C20(s32,s32,s32);
+s32 SFXLIB_Error(s32,s32,s32);
 extern Str803D2230 lbl_803D2230;
 s32 value;
 s32 mode;
@@ -343,12 +343,12 @@ arg3->pl[arg4].f4=arg1->f44;
 switch(self->f4) {
 case 0x11: case 0x31: case 0x41: case 0x51: case 0x61: case 0x71: case 0xf1: case 0x111: case 0x1001: mode=0; break;
 case 0x21: case 0x101: mode=1; break;
-default: fn_80287C20(0,0,(s32)lbl_803D2230.s0); mode=0; break;
+default: SFXLIB_Error(0,0,(s32)lbl_803D2230.s0); mode=0; break;
 }
 if(mode==1) arg3->pl[arg4].f8=arg1->f48/2;
 else arg3->pl[arg4].f8=arg1->f48;
 value=self->f8;
-if(!value) { value=arg1->f44; fn_80287C20(arg0,(s32)arg1,(s32)(lbl_803D2230.s1F2)); }
+if(!value) { value=arg1->f44; SFXLIB_Error(arg0,(s32)arg1,(s32)(lbl_803D2230.s1F2)); }
 else if(self->f10==0) { s32 divisor=self->f74; if(divisor) value/=divisor; }
 arg3->pl[arg4].fC=value;
 }
@@ -359,15 +359,15 @@ s32 fn_80287828(void) {
     return 0x11;
 }
 
-void fn_80287D68(void *arg0, s32 arg1, s32 arg2);
+void SFXA_MakeAlpLumiTbl(void *arg0, s32 arg1, s32 arg2);
 
-void fn_80287DC0(void *arg0, s32 arg1, s32 arg2);
+void SFXA_MakeAlp3110Tbl(void *arg0, s32 arg1, s32 arg2);
 
-void fn_80287DEC(void *arg0, s32 arg1, s32 arg2);
+void SFXA_MakeAlp3211Tbl(void *arg0, s32 arg1, s32 arg2);
 
-s32 fn_80287E18(void *arg0);
+s32 SFXA_IsNeedUpdateLumiTbl(void *arg0);
 
-void fn_80288B94(void *arg0, s32 arg1, u8 *arg2);
+void SFXZ_MakeCnvZTbl(void *arg0, s32 arg1, u8 *arg2);
 
 /* .rodata of this file (0x803D2230-0x803D2460), in ROM order; after the code so that the functions see only their extern declarations */
 __declspec(section ".rodata") Str803D2230 lbl_803D2230 = {

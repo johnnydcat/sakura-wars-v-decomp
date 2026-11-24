@@ -104,13 +104,13 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_802865DC(s32, s32, s32);
+s32 UTY_MulDiv(s32, s32, s32);
 
 s32 vsprintf(char *s, const char *format, va_list arg);
 
 s32 ADXF_GetFnameRangeEx(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
-void * fn_8022CBF0(s32 arg0);
+void * ADXF_GetFnameFromPt(s32 arg0);
 
 void SVM_Init(void);
 M2C_UNK SVM_SetCbSvrId(M2C_UNK,s32,s32,s32,s32);
@@ -137,12 +137,12 @@ M2C_UNK fn_8022FEE8(s32 arg0);
 
 s32 fn_802404C0(s32,s32,s32,s32,s32);
 
-s32 fn_80240460(s32 arg0, s32 arg1);
+s32 LSC_EntryFname(s32 arg0, s32 arg1);
 
 void LSC_Start(s32 arg);
 
 M2C_UNK LSC_Stop(s32 arg0);
-M2C_UNK fn_80240948(void *arg0, s32 arg1);
+M2C_UNK LSC_Pause(void *arg0, s32 arg1);
 
 s32 LSC_GetStat(void *arg0);
 
@@ -165,12 +165,12 @@ void mwPlyGetCurFrm(MWPLY_OBJ *arg0, MWS_FRM *arg1) {
     void fn_8024BF14(MWPLY_OBJ *, S8024BC74_obj *, MWS_FRM *, void *);
     s32 fn_8024E94C(MWPLY_OBJ *, MWS_FRM *);
     s32 fn_8024E9D0(MWPLY_OBJ *, s32);
-    void fn_8024ED78(void *);
+    void MWSFTAG_UpdateTagInf(void *);
     void fn_8024EFDC(void *, void *, s32 *, s32 *);
     s32 mwPlyGetSfdHn(void *);
     s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
-    s32 fn_8027A8AC(void *);
-    s32 fn_8027D5B0(void *, s32 *);
+    s32 SFD_IsNextFrmReady(void *);
+    s32 SFD_GetFrm(void *, s32 *);
     s32 SFD_RelFrm(s32, s32);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern const StrPool_803CEA50 lbl_803CEA50;
@@ -202,7 +202,7 @@ void mwPlyGetCurFrm(MWPLY_OBJ *arg0, MWS_FRM *arg1) {
         arg1->bufadr = 0;
         return;
     }
-    fn_8027D5B0((void *)temp_r3, &sp10);
+    SFD_GetFrm((void *)temp_r3, &sp10);
     if (sp10 != 0 && arg0->noskip == 0) {
         temp_r26 = arg0->prm.nfrm_pool_wk;
         for (var_r27 = 0; var_r27 < temp_r26; var_r27++) {
@@ -214,13 +214,13 @@ void mwPlyGetCurFrm(MWPLY_OBJ *arg0, MWS_FRM *arg1) {
                 if (var_r3 == 0) {
                     var_r3 = 0;
                 } else {
-                    var_r3 = fn_8027A8AC((void *)var_r3);
+                    var_r3 = SFD_IsNextFrmReady((void *)var_r3);
                 }
             }
             if (var_r3 != 1) break;
             SFD_RelFrm(temp_r3, sp10);
             arg0->nskipdisp += 1;
-            fn_8027D5B0((void *)temp_r3, &sp10);
+            SFD_GetFrm((void *)temp_r3, &sp10);
         }
     }
     if (sp10 != 0) {
@@ -239,7 +239,7 @@ void mwPlyGetCurFrm(MWPLY_OBJ *arg0, MWS_FRM *arg1) {
         arg1->fmt = arg1->frmno;
         arg0->sfh_cur = arg1->x38;
         if (arg0->x4D4 < arg1->x38) {
-            fn_8024ED78(arg0);
+            MWSFTAG_UpdateTagInf(arg0);
         }
         arg0->x4D4 = arg1->x38;
         if (fn_8024E9D0(arg0, arg1->x38) == 1) {
@@ -263,8 +263,8 @@ void fn_8024BF14(MWPLY_OBJ *arg0, S8024BC74_obj *arg1, MWS_FRM *arg2, void *unus
  M2C_UNK memcpy(void *,const void *,unsigned long);
  void fn_8024C39C(MWPLY_OBJ *,S8024BC74_obj *,MWS_FRM *);
  void fn_8024C42C(void *,S8024BC74_obj *,MWS_FRM *);
- s32 fn_8027FE28(void *,s32 *);
- s32 fn_802865DC(s32,s32,s32);
+ s32 SFD_GetFps(void *,s32 *);
+ s32 UTY_MulDiv(s32,s32,s32);
  s32 fn_802890B8(void *,s32);
  s32 fn_8024EA08(MWPLY_OBJ *,s32);
  s32 mwPlyFxGetCompoMode(s32);
@@ -339,7 +339,7 @@ var_r29_done:
     temp_r21 = arg1->f2C;
     temp_r23 = arg1->f24;
     temp_r22 = arg1->f28;
-    if (fn_8027FE28((void *)var_r18, &sp8) != 0) {
+    if (SFD_GetFps((void *)var_r18, &sp8) != 0) {
         MWSFSVM_Error((s32)lbl_803CEA50.s14A);
     }
     var_r4 = sp8;
@@ -353,7 +353,7 @@ var_r29_done:
     } else {
         var_r0 = 0x3E8;
     }
-    temp_r31 = fn_802865DC(temp_r26, var_r4, temp_r25 * var_r0);
+    temp_r31 = UTY_MulDiv(temp_r26, var_r4, temp_r25 * var_r0);
     var_r4_2 = sp8;
     if (((sp8 % 999) == 0) && ((temp_r25 % 999) != 0)) {
         if ((sp8 % 999) == 0) {
@@ -367,7 +367,7 @@ var_r29_done:
     }
     temp_r4 = temp_r21 >> 0x1FU;
     temp_r0 = (temp_r21 << 0x1D) - temp_r4;
-    sp14 = fn_802865DC(temp_r24, var_r4_2, temp_r25 * var_r0_2);
+    sp14 = UTY_MulDiv(temp_r24, var_r4_2, temp_r25 * var_r0_2);
     var_r18 = 0;
     temp_r3_2 = &arg0->sfh[temp_r21 % 8];
     if ((s32) temp_r3_2->valid == 1) {
@@ -504,7 +504,7 @@ void fn_8024C42C(void *arg0, S8024BC74_obj *arg1, MWS_FRM *arg2) {
 }
 
 void fn_8024C4BC(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    void fn_80279F54(s32, s32, s32, void *);
+    void SFD_CalcYccPlane(s32, s32, s32, void *);
     struct {
         s32 unk0;
         s32 unk4;
@@ -513,7 +513,7 @@ void fn_8024C4BC(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
         s16 unkE;
     } info;
 
-    fn_80279F54(arg0, arg1, arg2, &info);
+    SFD_CalcYccPlane(arg0, arg1, arg2, &info);
     arg3[0] = info.unk8;
     arg3[1] = info.unk0;
     arg3[2] = info.unk4;
@@ -564,19 +564,19 @@ s32 fn_8024C5E8(MWPLY_OBJ *arg0) {
 }
 
 void fn_8024C624(s32 arg0, s32 arg1, MWSFD_HDRINF *info) {
-    void *fn_80282778(s32, s32, void *);
-    s32 fn_80282818(void *, s32 *);
-    s32 fn_80282BD4();
-    s32 fn_80282E88(void *, s32, s32 *);
-    s32 fn_80282B20(void *, s32 *);
-    s32 fn_80282AFC(void *, s32 *);
-    s32 fn_80282B68();
-    s32 fn_802829DC(void *, s32, s32 *);
-    s32 fn_80282D64(void *, s32, s32 *);
-    s32 fn_80282BF8();
+    void *SFH_Create(s32, s32, void *);
+    s32 SFH_IsSfdHeader(void *, s32 *);
+    s32 SFH_AnlyMaxFrmNum();
+    s32 SFH_AnlyFtrFxType(void *, s32, s32 *);
+    s32 SFH_AnlyNumElemVid(void *, s32 *);
+    s32 SFH_AnlyNumElemAud(void *, s32 *);
+    s32 SFH_AnlyByteRate();
+    s32 SFH_IsExistStmId(void *, s32, s32 *);
+    s32 SFH_AnlyElemPicRate(void *, s32, s32 *);
+    s32 SFH_AnlyMaxPicSiz();
     void fn_8024D19C(void *, s32 *, s32 *, s32 *, s32 *);
     s32 fn_80282C1C();
-    void fn_8028280C(void *);
+    void SFH_Destroy(void *);
     M2C_UNK MWSFSVM_Error(s32, ...);
     extern const StrPool_803CEA50 lbl_803CEA50;
     u32 var_r28;
@@ -601,19 +601,19 @@ void fn_8024C624(s32 arg0, s32 arg1, MWSFD_HDRINF *info) {
     info->numelem_vid = -1;
     if (arg1 < 0x800 || arg0 == 0) return;
     for (var_r27 = 2; var_r27 <= 3; var_r27++) {
-        void *temp_r3 = fn_80282778(arg0 + ((var_r27 - 1) << 11), arg1 - ((var_r27 - 1) << 11), sp40);
+        void *temp_r3 = SFH_Create(arg0 + ((var_r27 - 1) << 11), arg1 - ((var_r27 - 1) << 11), sp40);
         if (temp_r3 == 0) {
             MWSFSVM_Error((s32) (lbl_803CEA50.s27B));
             continue;
         }
-        if (fn_80282818(temp_r3, &sp30) != 1 || sp30 != 1) {
+        if (SFH_IsSfdHeader(temp_r3, &sp30) != 1 || sp30 != 1) {
             info->numelem_vid = -1;
             info->numelem_aud = -1;
-            fn_8028280C(temp_r3);
+            SFH_Destroy(temp_r3);
             continue;
         }
-            info->numelem_vid = (fn_80282BD4(temp_r3, &sp24) != 1) ? -1 : sp24;
-            if (fn_80282E88(temp_r3, 0xE0, &sp20) != 1) {
+            info->numelem_vid = (SFH_AnlyMaxFrmNum(temp_r3, &sp24) != 1) ? -1 : sp24;
+            if (SFH_AnlyFtrFxType(temp_r3, 0xE0, &sp20) != 1) {
                 var_r0_2 = 0x11;
             } else {
                 switch (sp20) {
@@ -624,15 +624,15 @@ void fn_8024C624(s32 arg0, s32 arg1, MWSFD_HDRINF *info) {
                 }
             }
             info->numelem_aud = var_r0_2;
-            info->x2C = (fn_80282B20(temp_r3, &sp1C) != 1) ? -1 : sp1C;
-            info->x30 = (fn_80282AFC(temp_r3, &sp18) != 1) ? -1 : sp18;
-            info->afreq = (fn_80282B68(temp_r3, &sp14) != 1) ? 0 : sp14 * 8;
+            info->x2C = (SFH_AnlyNumElemVid(temp_r3, &sp1C) != 1) ? -1 : sp1C;
+            info->x30 = (SFH_AnlyNumElemAud(temp_r3, &sp18) != 1) ? -1 : sp18;
+            info->afreq = (SFH_AnlyByteRate(temp_r3, &sp14) != 1) ? 0 : sp14 * 8;
             var_r29 = 0;
             var_r28 = 0xE0;
             sp10 = 0;
             do {
-                if (fn_802829DC(temp_r3, (u8) var_r28, &spC) == 1 && spC == 1) {
-                    if (fn_80282D64(temp_r3, (u8) var_r28, &sp10) != 1) {
+                if (SFH_IsExistStmId(temp_r3, (u8) var_r28, &spC) == 1 && spC == 1) {
+                    if (SFH_AnlyElemPicRate(temp_r3, (u8) var_r28, &sp10) != 1) {
                         var_r29 = 0;
                     } else {
                         var_r0_6 = sp10;
@@ -645,13 +645,13 @@ void fn_8024C624(s32 arg0, s32 arg1, MWSFD_HDRINF *info) {
                 var_r28 += 1;
             } while (var_r28 <= 0xEF);
             info->ach = var_r29;
-            info->x3C = (fn_80282BF8(temp_r3, &sp8) != 1) ? 0 : sp8;
+            info->x3C = (SFH_AnlyMaxPicSiz(temp_r3, &sp8) != 1) ? 0 : sp8;
             fn_8024D19C(temp_r3, &sp2C, &sp28, &info->picrate, &info->maxfrm);
             if (fn_80282C1C(temp_r3, &sp38) != 1) {
                 sp38 = 0;
             }
             info->x40 = sp38;
-            fn_8028280C(temp_r3);
+            SFH_Destroy(temp_r3);
             return;
     }
 }
@@ -788,15 +788,15 @@ void fn_8024CAB8(MWPLY_OBJ *arg0) {
 
 void fn_8024CACC(MWPLY_OBJ *arg0, s32 arg1, s32 arg2);
 void fn_8024CACC(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
-void *fn_80282778(s32, s32, void *);
-s32 fn_80282818(void *, s32 *);
-void fn_8028280C(void *);
-s32 fn_802829DC(void *, s32, s32 *);
-s32 fn_80282D8C(void *, s32, s32 *);
-s32 fn_80282BD4(void *, s32, s32 *);
-s32 fn_80282E88(void *, s32, s32 *);
-s32 fn_80282B68(void *, s32, s32 *);
-s32 fn_80282BF8(void *, s32, s32 *);
+void *SFH_Create(s32, s32, void *);
+s32 SFH_IsSfdHeader(void *, s32 *);
+void SFH_Destroy(void *);
+s32 SFH_IsExistStmId(void *, s32, s32 *);
+s32 SFH_AnlyFtrColType(void *, s32, s32 *);
+s32 SFH_AnlyMaxFrmNum(void *, s32, s32 *);
+s32 SFH_AnlyFtrFxType(void *, s32, s32 *);
+s32 SFH_AnlyByteRate(void *, s32, s32 *);
+s32 SFH_AnlyMaxPicSiz(void *, s32, s32 *);
 s32 fn_80282C1C(void *, s32, s32 *);
 void fn_8024D19C(void *, s32 *, s32 *, s32 *, s32 *);
 void fn_8024CDC4(MWPLY_OBJ *, void *);
@@ -813,35 +813,35 @@ s64 timestamp;
 S8024CACC_e *e;
 arg0->sfh_cnt++;
 if (arg2 < 0x800 || arg1 == 0) return;
-h = fn_80282778(arg1, arg2, sp48);
+h = SFH_Create(arg1, arg2, sp48);
 if (h == 0) {
 MWSFSVM_Error((s32)(lbl_803CEA50.s29C));
 return;
 }
-if (fn_80282818(h, &sp38) != 1 || sp38 != 1) {
-fn_8028280C(h);
+if (SFH_IsSfdHeader(h, &sp38) != 1 || sp38 != 1) {
+SFH_Destroy(h);
 return;
 }
 f27 = 0;
-if (fn_802829DC(h, 0xE0, &v20) != 1 || v20 != 1) f27 = 0;
-else if (fn_80282D8C(h, 0xE0, &v24) != 1) f27 = 0;
+if (SFH_IsExistStmId(h, 0xE0, &v20) != 1 || v20 != 1) f27 = 0;
+else if (SFH_AnlyFtrColType(h, 0xE0, &v24) != 1) f27 = 0;
 else if (v24 == 3) f27 = 1;
 f26 = 0;
-if (fn_802829DC(h, 0xE0, &v18) != 1 || v18 != 1) f26 = 0;
-else if (fn_80282D8C(h, 0xE0, &v1c) != 1) f26 = 0;
+if (SFH_IsExistStmId(h, 0xE0, &v18) != 1 || v18 != 1) f26 = 0;
+else if (SFH_AnlyFtrColType(h, 0xE0, &v1c) != 1) f26 = 0;
 else if (v1c == 9) f26 = 1;
-if (((s32 (*)(void *, s32 *))fn_80282BD4)(h, &v14) != 1) f25 = -1;
+if (((s32 (*)(void *, s32 *))SFH_AnlyMaxFrmNum)(h, &v14) != 1) f25 = -1;
 else f25 = v14;
-if (fn_80282E88(h, 0xE0, &v10) != 1) f24 = 0x11;
+if (SFH_AnlyFtrFxType(h, 0xE0, &v10) != 1) f24 = 0x11;
 else switch (v10) {
 case 1: f24 = 0x21; break;
 case 3: f24 = 0x51; break;
 case 6: f24 = 0x61; break;
 default: f24 = 0x11; break;
 }
-if (((s32 (*)(void *, s32 *))fn_80282B68)(h, &vc) != 1) f23 = 0;
+if (((s32 (*)(void *, s32 *))SFH_AnlyByteRate)(h, &vc) != 1) f23 = 0;
 else f23 = vc * 8;
-if (((s32 (*)(void *, s32 *))fn_80282BF8)(h, &v8) != 1) f22 = 0;
+if (((s32 (*)(void *, s32 *))SFH_AnlyMaxPicSiz)(h, &v8) != 1) f22 = 0;
 else f22 = v8;
 fn_8024D19C(h, &a, &b, &c, &d);
 if (((s32 (*)(void *, s64 *))fn_80282C1C)(h, &ts) != 1) ts = 0;
@@ -862,14 +862,14 @@ e->fF4 = d;
 e->f110 = timestamp;
 e->fE0 = 1;
 arg0->sfh_wr = (arg0->sfh_wr + 1) % 8;
-fn_8028280C(h);
+SFH_Destroy(h);
 }
 void fn_8024CDC4(MWPLY_OBJ *arg0, void *arg1);
 void fn_8024CDC4(MWPLY_OBJ *arg0, void *arg1) {
-    s32 fn_802829DC(void *, s32, s32 *);
+    s32 SFH_IsExistStmId(void *, s32, s32 *);
     s32 fn_80282C44(void *, s32, s32 *);
-    s32 fn_80282C8C(void *, s32, s32 *);
-    s32 fn_80282CB0(void *, s32, s32 *);
+    s32 SFH_AnlyElemLayer(void *, s32, s32 *);
+    s32 SFH_AnlyElemChNum(void *, s32, s32 *);
     void fn_8024CF28(MWPLY_OBJ *);
     s32 sp14;
     s32 sp10;
@@ -888,7 +888,7 @@ void fn_8024CDC4(MWPLY_OBJ *arg0, void *arg1) {
             e->type = 0;
             e->x08 = 0;
             e->x0C = 0;
-            if (fn_802829DC(arg1, id, &sp14) == 1 && sp14 == 1) {
+            if (SFH_IsExistStmId(arg1, id, &sp14) == 1 && sp14 == 1) {
                 e->valid = 1;
                 if (fn_80282C44(arg1, id, &sp10) == 1) {
                     switch (sp10) {
@@ -901,10 +901,10 @@ void fn_8024CDC4(MWPLY_OBJ *arg0, void *arg1) {
                     }
                     e->type = val;
                 }
-                if (fn_80282C8C(arg1, id, &spC) == 1) {
+                if (SFH_AnlyElemLayer(arg1, id, &spC) == 1) {
                     e->x08 = spC;
                 }
-                if (fn_80282CB0(arg1, id, &sp8) == 1) {
+                if (SFH_AnlyElemChNum(arg1, id, &sp8) == 1) {
                     e->x0C = sp8;
                 }
             }
@@ -960,23 +960,23 @@ void fn_8024CF28(MWPLY_OBJ *arg0) {
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_8024D19C(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4);
 void fn_8024D19C(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
-s32 fn_802829DC(void *,s32,s32 *);
-s32 fn_80282D1C();
-s32 fn_80282EAC(void *,s32,s32 *);
-s32 fn_80282ED0(void *,s32,s32 *);
+s32 SFH_IsExistStmId(void *,s32,s32 *);
+s32 SFH_AnlyElemBitRate();
+s32 SFH_AnlyFtrNetWidth(void *,s32,s32 *);
+s32 SFH_AnlyFtrNetHeight(void *,s32,s32 *);
 s32 type, first, second;
 *arg1=0;
 *arg2=0;
 *arg3=0;
 *arg4=0;
-if(fn_802829DC(arg0,0xE0,&type)==1) {
+if(SFH_IsExistStmId(arg0,0xE0,&type)==1) {
 switch(type) {
 case 1:
-if(fn_80282D1C(arg0,0xE0,&first,&second)==1) {
+if(SFH_AnlyElemBitRate(arg0,0xE0,&first,&second)==1) {
 *arg1=first;
 *arg2=second;
-if(fn_80282EAC(arg0,0xE0,&first)!=0) *arg3=first;
-if(fn_80282ED0(arg0,0xE0,&second)!=0) *arg4=second;
+if(SFH_AnlyFtrNetWidth(arg0,0xE0,&first)!=0) *arg3=first;
+if(SFH_AnlyFtrNetHeight(arg0,0xE0,&second)!=0) *arg4=second;
 break;
 }
 }
@@ -985,7 +985,7 @@ break;
 
 void mwPlyGetPlayingHdrInf(MWPLY_OBJ *arg0, MWS_FRM *arg1) {
 s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
-s32 fn_8027FE28(void *,s32 *);
+s32 SFD_GetFps(void *,s32 *);
 s32 fn_8027E764(void *,CriInfo64 *);
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
 extern const StrPool_803CEA50 lbl_803CEA50;
@@ -1001,7 +1001,7 @@ memset(arg1,0,4);
 type=arg0->prm.mode;
 if(type==1 || type==3 || type==7 || type==9) {
 handle=(void *)arg0->sfd;
-fn_8027FE28(handle,&value);
+SFD_GetFps(handle,&value);
 fn_8027E764(handle,&info);
 ring=arg0->sfh_cur%8;
 found=-1;
@@ -1037,8 +1037,8 @@ arg1->x38=p->ach[0].x08;
 #pragma global_optimizer reset
 
 void fn_8024D4BC(MWPLY_OBJ *arg0, s32 arg1) {
-    void fn_8026F6D0();
-    fn_8026F6D0(arg0->sfd);
+    void SFD_SetOutVol();
+    SFD_SetOutVol(arg0->sfd);
 }
 
 void fn_8024D4C4(void) {
@@ -1049,14 +1049,14 @@ void fn_8024D4C8(void) {
 
 }
 
-void fn_8024D4CC(void) {
+void mwPlyRestoreRsc(void) {
 
 }
 
 void mwPlyEntryFname(MWPLY_OBJ *arg0, s32 arg1) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
-    s32 fn_80240460(s32,s32);
+    s32 LSC_EntryFname(s32,s32);
     extern const StrPool_803CED70 lbl_803CED70;
     extern MWSFD_TRREC lbl_80412B58;
     MWSFD_TROBJ *p;
@@ -1073,7 +1073,7 @@ void mwPlyEntryFname(MWPLY_OBJ *arg0, s32 arg1) {
         p->vt->f24(p,&lbl_80412B58.in);
     }
     if(arg0->prm.mode!=0xA) {
-        if(fn_80240460(arg0->lsc,arg1)<0) {
+        if(LSC_EntryFname(arg0->lsc,arg1)<0) {
             arg0->stat=4;
             MWSFSVM_Error((s32)(lbl_803CED70.s55),arg1);
         } else arg0->x94++;
@@ -1137,7 +1137,7 @@ void mwPlySetLpFlg(MWPLY_OBJ *arg0, s32 arg1) {
 }
 
 void mwPlyStartFnameLp(MWPLY_OBJ *arg0, s32 arg1) {
-    void fn_80252FCC(void *, s8 *);
+    void MWSFPLY_RecordFname(void *, s8 *);
     s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
     M2C_UNK MWSFSVM_Error(s32, ...);
     M2C_UNK LSC_Stop(s32);
@@ -1164,7 +1164,7 @@ void mwPlyStartFnameLp(MWPLY_OBJ *arg0, s32 arg1) {
         lbl_804129B0.in.arg[1].val = (void *)arg1;
         p->vt->f24(p, &lbl_804129B0.in);
     }
-    fn_80252FCC(arg0, (s8 *) arg1);
+    MWSFPLY_RecordFname(arg0, (s8 *) arg1);
     if (arg0->prm.mode != 0xA) {
         LSC_Stop(arg0->lsc);
         mwPlyEntryFname(arg0, arg0->x4E8);
@@ -1229,7 +1229,7 @@ void mwPlyEntryAfs(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
  }
  p=arg0->lsc;
  if(ADXF_GetFnameRangeEx(arg1,arg2,arg0->x4E8,(s32)&a,(s32)&b,(s32)&c)==0) {
- fn_802404C0(p,(s32)fn_8022CBF0(arg1),a,b,c); return;
+ fn_802404C0(p,(s32)ADXF_GetFnameFromPt(arg1),a,b,c); return;
  }
  MWSFSVM_Error((s32)(lbl_803CED70.s1EB),arg1,arg2);
 }
@@ -1253,7 +1253,7 @@ void fn_8024DB5C(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
     } else {
         p = arg0->lsc;
         if (ADXF_GetFnameRangeEx(arg1, arg2, arg0->x4E8, (s32) &a, (s32) &b, (s32) &c) == 0) {
-            fn_802404C0(p, (s32) fn_8022CBF0(arg1), a, b, c);
+            fn_802404C0(p, (s32) ADXF_GetFnameFromPt(arg1), a, b, c);
         } else {
             MWSFSVM_Error((s32) (lbl_803CED70.s1EB), arg1, arg2);
         }
@@ -1281,7 +1281,7 @@ void fn_8024DB5C(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
 }
 
 void mwPlyStartFnameRangeLp(MWPLY_OBJ *arg0, s8 *arg1, s32 arg2, s32 arg3) {
-void fn_80252FCC(void *,s8 *);
+void MWSFPLY_RecordFname(void *,s8 *);
 s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
 extern const StrPool_803CED70 lbl_803CED70;
 extern MWSFD_TRREC lbl_80412DD4;
@@ -1289,7 +1289,7 @@ s32 sp8;
 s32 temp;
 MWSFD_TROBJ *p;
 if(MWSFD_IsEnableHndl(arg0)!=1) {MWSFSVM_Error((s32)(lbl_803CED70.s27A));return;}
-fn_80252FCC(arg0,arg1);
+MWSFPLY_RecordFname(arg0,arg1);
 LSC_Stop(arg0->lsc);
 temp=arg0->x4E8;
 if(MWSFD_IsEnableHndl(arg0)!=1) MWSFSVM_Error((s32)(lbl_803CED70.s249));
@@ -1315,12 +1315,12 @@ arg0->x640=1;
 if(arg0->x644==0) arg0->x64C=1;
 }
 
-s32 fn_8024DEC8(void *arg0) {
+s32 MWSFLSC_IsFsStatErr(void *arg0) {
     s32 LSC_GetStat(void *);
     return (LSC_GetStat(arg0) - 3) == 0;
 }
 
-M2C_UNK fn_8024DEF4(T_fn_8024DEF4_arg0 *arg0, s32 arg1) {
+M2C_UNK MWSFLSC_SetFlowLimit(T_fn_8024DEF4_arg0 *arg0, s32 arg1) {
     M2C_UNK LSC_SetFlowLimit(void *, s32);
     void *ptr;
 
@@ -1331,13 +1331,13 @@ M2C_UNK fn_8024DEF4(T_fn_8024DEF4_arg0 *arg0, s32 arg1) {
     return (M2C_UNK) ptr;
 }
 
-M2C_UNK fn_8024DF08(T_fn_8024DEF4_arg0 *arg0, s32 arg1) {
-    M2C_UNK fn_80240948(void *, s32);
+M2C_UNK MWSFLSC_Pause(T_fn_8024DEF4_arg0 *arg0, s32 arg1) {
+    M2C_UNK LSC_Pause(void *, s32);
     void *ptr;
 
     ptr = arg0->f64;
     if (ptr != NULL) {
-        return fn_80240948(ptr, arg1);
+        return LSC_Pause(ptr, arg1);
     }
     return (M2C_UNK) ptr;
 }
@@ -1360,8 +1360,8 @@ void mwPlyLinkStm(MWPLY_OBJ *arg0, s32 arg1) {
 void fn_8024DF94(MWPLY_OBJ *arg0) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     s32 fn_80253370(void *);
-    void fn_802532F0(void *, M2C_UNK, s32 *);
-    s32 fn_8027FE28(void *, s32 *);
+    void MWSFD_GetCond(void *, M2C_UNK, s32 *);
+    s32 SFD_GetFps(void *, s32 *);
     s32 fn_8024C5E8(MWPLY_OBJ *);
     s32 mwPlyGetStat(void *);
     void mwPlyGetTime(void *, s32 *, s32 *);
@@ -1369,7 +1369,7 @@ void fn_8024DF94(MWPLY_OBJ *arg0) {
     s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
     s32 LSC_Stop(s32);
     s32 ADXF_GetFnameRangeEx(s32, s32, s32, s32, s32, s32);
-    void *fn_8022CBF0(s32);
+    void *ADXF_GetFnameFromPt(s32);
     s32 fn_802404C0(s32, s32, s32, s32, s32);
     void LSC_SetLpFlg(u8 *, s32);
     void mwPlyStartSeamless(MWPLY_OBJ *);
@@ -1392,8 +1392,8 @@ void fn_8024DF94(MWPLY_OBJ *arg0) {
         return;
     }
     if (self->x64C == 1 && fn_80253370(self) == 2) {
-        fn_802532F0(self, 0x36, &sp2C);
-        fn_8027FE28((void *)self->sfd, &sp30);
+        MWSFD_GetCond(self, 0x36, &sp2C);
+        SFD_GetFps((void *)self->sfd, &sp30);
         if (sp30 <= 0) {
             MWSFSVM_Error((s32)(lbl_803CED70.s30B));
             result = -1;
@@ -1431,7 +1431,7 @@ void fn_8024DF94(MWPLY_OBJ *arg0) {
                 } else {
                     temp28 = self->lsc;
                     if (ADXF_GetFnameRangeEx(temp30, temp31, self->x4E8, (s32)&sp20, (s32)&sp24, (s32)&sp28) == 0) {
-                        fn_802404C0(temp28, (s32)fn_8022CBF0(temp30), sp20, sp24, sp28);
+                        fn_802404C0(temp28, (s32)ADXF_GetFnameFromPt(temp30), sp20, sp24, sp28);
                     } else {
                         MWSFSVM_Error((s32)(lbl_803CED70.s1EB), temp30, temp31);
                     }
@@ -1644,7 +1644,7 @@ s32 MWSTM_IsFsStatErr(void *arg0) {
     return (ADXSTM_GetStat(arg0) - 4) == 0;
 }
 
-M2C_UNK fn_8024E82C(s32 arg0, s32 arg1) {
+M2C_UNK MWSTM_SetFlowLimit(s32 arg0, s32 arg1) {
     s32 ADXSTM_SetBufSize();
     if (arg0 == 0) {
         return;
@@ -1652,7 +1652,7 @@ M2C_UNK fn_8024E82C(s32 arg0, s32 arg1) {
     ADXSTM_SetBufSize(arg0, arg1);
 }
 
-s32 fn_8024E83C(s32 arg0) {
+s32 MWSTM_GetReadFlg(s32 arg0) {
     s32 fn_8022FEE8(s32);
     return fn_8022FEE8(arg0);
 }
@@ -1675,7 +1675,7 @@ void MWSTM_SetFileRange(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     ADXSTM_SetEos(arg0, arg4);
 }
 
-s32 fn_8024E8B8(s32 arg0) {
+s32 MWSTM_ReqStart(s32 arg0) {
     M2C_UNK ADXSTM_Start();
     return ADXSTM_Start(arg0);
 }
@@ -1701,10 +1701,10 @@ void fn_8024E8F8(void *arg0, s32 arg1, s32 arg2) {
 
 void fn_8024E8FC(void) {
     void fn_80287830(void);
-    void fn_8028790C(void *, s32);
+    void SFX_SetErrFn(void *, s32);
     extern u8 fn_8024E92C[];
     fn_80287830();
-    fn_8028790C(fn_8024E92C, 0);
+    SFX_SetErrFn(fn_8024E92C, 0);
 }
 
 void fn_8024E92C(M2C_UNK arg0, s32 arg1);
@@ -1724,13 +1724,13 @@ s32 fn_8024E93C(s32 arg0, s32 arg1) {
 }
 
 void fn_8024E944(void) {
-    M2C_UNK fn_80287920();
-    fn_80287920();
+    M2C_UNK SFX_Create();
+    SFX_Create();
 }
 
 void fn_8024E948(void) {
-    void fn_80287BC4();
-    fn_80287BC4();
+    void SFX_Destroy();
+    SFX_Destroy();
 }
 
 s32 fn_8024E94C(MWPLY_OBJ *arg0, MWS_FRM *arg1);
@@ -1803,13 +1803,13 @@ void fn_8024EA40(void *arg0, s32 *arg1, s32 *arg2) {
 }
 
 void fn_8024EAFC(MWPLY_OBJ *arg0) {
-    M2C_UNK fn_802868F8();
-    fn_802868F8(arg0->sfx);
+    M2C_UNK SFX_SetCompoMode();
+    SFX_SetCompoMode(arg0->sfx);
 }
 
 s32 mwPlyFxGetCompoMode(s32 arg0);
 
-void fn_8024ED78(void *arg0);
+void MWSFTAG_UpdateTagInf(void *arg0);
 
 void fn_8024EFDC(void *arg0,void *arg1,s32 *arg2,s32 *arg3);
 
@@ -1821,7 +1821,7 @@ void mwply_StartSj(void *arg0, s32 arg1);
 
 void fn_80252F08(void *arg0);
 
-void fn_80252FCC(void *arg0, s8 *arg1);
+void MWSFPLY_RecordFname(void *arg0, s8 *arg1);
 
 void fn_80253178(void *arg0, s32 arg1);
 
@@ -1829,7 +1829,7 @@ s32 mwPlyGetSfdHn(void *arg0);
 
 void MWSFD_SetCond(void *arg0, M2C_UNK arg1, s32 arg2);
 
-void fn_802532F0(void *arg0, M2C_UNK arg1, s32 *arg2);
+void MWSFD_GetCond(void *arg0, M2C_UNK arg1, s32 *arg2);
 
 s32 MWSFD_IsEnableHndl(MWPLY_OBJ *arg0);
 
@@ -1843,13 +1843,13 @@ void fn_80254834(s32 arg0, s32 arg1, s32 arg2);
 
 void fn_802548E0(void *arg0, s32 arg1);
 
-void fn_8026F6D0(s32 arg0, s32 arg1);
+void SFD_SetOutVol(s32 arg0, s32 arg1);
 
-void fn_80279F54(s32 base, s32 width, s32 height, void *arg3);
+void SFD_CalcYccPlane(s32 base, s32 width, s32 height, void *arg3);
 
-s32 fn_8027A8AC(void *arg0);
+s32 SFD_IsNextFrmReady(void *arg0);
 
-s32 fn_8027D5B0(void *arg0, s32 *arg1);
+s32 SFD_GetFrm(void *arg0, s32 *arg1);
 
 s32 SFD_RelFrm(s32 arg0,s32 arg1);
 
@@ -1859,56 +1859,56 @@ void fn_8027E758(void *arg0, s32 arg1, s32 arg2);
 
 s32 fn_8027E764(void *arg0, CriInfo64 *arg1);
 
-s32 fn_8027FE28(void *arg0, s32 *arg1);
+s32 SFD_GetFps(void *arg0, s32 *arg1);
 
-void * fn_80282778(s32 arg0, s32 arg1, void *arg2);
+void * SFH_Create(s32 arg0, s32 arg1, void *arg2);
 
-void fn_8028280C(void *arg0);
+void SFH_Destroy(void *arg0);
 
-s32 fn_80282818(void *arg0,s32 *arg1);
+s32 SFH_IsSfdHeader(void *arg0,s32 *arg1);
 
-s32 fn_802829DC(void *arg0, s32 arg1, s32 *arg2);
+s32 SFH_IsExistStmId(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80282AFC(void *arg0, s32 *out);
+s32 SFH_AnlyNumElemAud(void *arg0, s32 *out);
 
-s32 fn_80282B20(void *arg0, s32 *out);
+s32 SFH_AnlyNumElemVid(void *arg0, s32 *out);
 
-s32 fn_80282B68(void *arg0, s32 arg1, s32 *arg2);
+s32 SFH_AnlyByteRate(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80282BD4(void *arg0, s32 arg1, s32 *arg2);
+s32 SFH_AnlyMaxFrmNum(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80282BF8(void *arg0, s32 arg1, s32 *arg2);
+s32 SFH_AnlyMaxPicSiz(void *arg0, s32 arg1, s32 *arg2);
 
 s32 fn_80282C1C(void *arg0, s32 arg1, s32 *arg2);
 
 s32 fn_80282C44(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80282C8C(void *arg0, s32 arg1, s32 *arg2);
+s32 SFH_AnlyElemLayer(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80282CB0(void *arg0, s32 arg1, s32 *arg2);
+s32 SFH_AnlyElemChNum(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80282D1C(void *arg0, s32 ar2);
+s32 SFH_AnlyElemBitRate(void *arg0, s32 ar2);
 
-s32 fn_80282D64(void *arg0, s32 arg1, s32 *arg2);
+s32 SFH_AnlyElemPicRate(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80282D8C(void *arg0, s32 arg1, s32 *arg2);
+s32 SFH_AnlyFtrColType(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80282E88(void *arg0, s32 arg1, s32 *arg2);
+s32 SFH_AnlyFtrFxType(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80282EAC(void *arg0, s32 arg1, s32 *arg2);
+s32 SFH_AnlyFtrNetWidth(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80282ED0(void *arg0, s32 arg1, s32 *arg2);
+s32 SFH_AnlyFtrNetHeight(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_802868F8();
+s32 SFX_SetCompoMode();
 
 void fn_80287830(void);
 void fn_802878BC(void);
 
-void fn_8028790C(void *arg0, s32 arg1);
+void SFX_SetErrFn(void *arg0, s32 arg1);
 
-s32 fn_80287920(u8 *arg0, s32 arg1);
+s32 SFX_Create(u8 *arg0, s32 arg1);
 
-void fn_80287BC4(s32 *arg0);
+void SFX_Destroy(s32 *arg0);
 
 s32 fn_802890B8(void *arg0, s32 arg1);
 

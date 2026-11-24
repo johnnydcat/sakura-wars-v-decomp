@@ -5,7 +5,7 @@
 #include "cls/Obj803D1470.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_802559F8: first parameter of criProcess8026E334 */
-/* S80256B00: first parameter of fn_80256B00 */
+/* S80256B00: first parameter of MPVDEC_ResetMv */
 #define S80256B00_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
@@ -16,18 +16,18 @@ typedef struct S80256B00 { S80256B00_MEMBERS } S80256B00;
 /* pointee structs (pointer analysis, s58) */
 
 #pragma sdata_threshold 0
-extern s16 *lbl_804739C0;
-extern s16 *lbl_804739C4;
-extern s16 *lbl_804739C8;
-extern s16 *lbl_804739CC;
-extern s16 *lbl_804739D0;
-extern s16 *lbl_804739D4;
-extern s16 *lbl_804739D8;
-extern s16 *lbl_804729F0;
-extern s16 *lbl_80472A38;
+extern s16 *mpvvlc_mbai_i_0;
+extern s16 *mpvvlc_mbai_i_1;
+extern s16 *mpvvlc_mbai_p_0;
+extern s16 *mpvvlc_mbai_p_1;
+extern s16 *mpvvlc_mbai_b_0;
+extern s16 *mpvvlc_mbai_b_1;
+extern s16 *mpvvlc_cbp;
+extern s16 *mpvvlc_p_mbtype;
+extern s16 *mpvvlc_b_mbtype;
 
-extern s16 *lbl_804728A0;
-extern s16 *lbl_804729A8;
+extern s16 *mpvvlc_motion_0;
+extern s16 *mpvvlc_motion_1;
 
 void SJ_SplitChunk(SJCK *src, s32 max, SJCK *out, SJCK *rest);
 
@@ -35,7 +35,7 @@ void SJ_SplitChunk(SJCK *src, s32 max, SJCK *out, SJCK *rest);
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 fn_802560E0(s32 arg0, u32 arg1, s32 arg2) {
+s32 MPVDEC_CheckVersion(s32 arg0, u32 arg1, s32 arg2) {
     s32 strcmp(const s8 *, s32);
     extern const s8 lbl_803D1320[];
 
@@ -55,8 +55,8 @@ typedef struct T_fn_80256158_deref_arg1 {
     void (*f20)(void*,s32,void*);
 } T_fn_80256158_deref_arg1;
 
-void fn_80256158(Obj803D1470 *arg0, void **arg1) {
-s32 fn_80259608(s32);
+void MPVDEC_DecIpicMb(Obj803D1470 *arg0, void **arg1) {
+s32 MPV_GoNextDelimSj(s32);
 SJCK sp10,sp8;
 s32 bits;
 u32 *p,*aligned,*refill;
@@ -79,7 +79,7 @@ if(peek==0)break;
 start=arg0->fCD8;
 for(;;){
 v=acc>>20;if(bits>20)v|=next>>(52-bits);
-if((v>>8)==0)entry=lbl_804739C0[v];else entry=lbl_804739C4[(v>>6)&0x3ffffff];
+if((v>>8)==0)entry=mpvvlc_mbai_i_0[v];else entry=mpvvlc_mbai_i_1[(v>>6)&0x3ffffff];
 length=entry&15;bits+=length;
 if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=length;
 run=((s32)(u8)((u32)entry>>2))>>2;
@@ -134,7 +134,7 @@ bits+=mask;if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=mask;
 SJ_SplitChunk(&arg0->fD2C_ck,(u32)p+((bits+7)>>3)-8-arg0->fD2C,&arg0->fD2C_ck,&sp8);
 ((T_fn_80256158_deref_arg1 *)(*arg1))->f20(arg1,0,&arg0->fD2C);
 ((T_fn_80256158_deref_arg1 *)(*arg1))->f1C(arg1,1,&sp8);
-fn_80259608((s32)arg1);
+MPV_GoNextDelimSj((s32)arg1);
 }
 
 typedef struct T_fn_80256540_deref_arg1 {
@@ -144,9 +144,9 @@ typedef struct T_fn_80256540_deref_arg1 {
     void (*f20)(void*,s32,void*);
 } T_fn_80256540_deref_arg1;
 
-void fn_80256540(Obj803D1470 *arg0, void **arg1) {
-s32 fn_80259608(s32);
-s32 fn_80256B2C(Obj803D1470 *,s32*,s32*,s32*);
+void MPVDEC_DecPpicMb(Obj803D1470 *arg0, void **arg1) {
+s32 MPV_GoNextDelimSj(s32);
+s32 mpvdec_MotionSub(Obj803D1470 *,s32*,s32*,s32*);
 SJCK sp10,sp8;
 s32 bits;
 u32 acc,next;
@@ -178,7 +178,7 @@ if(peek==0)break;
 start=arg0->fCD8;
 for(;;){
 v=acc>>21;if(bits>21)v|=next>>(53-bits);
-if((v>>7)==0)entry=lbl_804739C8[v];else entry=lbl_804739CC[(v>>6)&0x3ffffff];
+if((v>>7)==0)entry=mpvvlc_mbai_p_0[v];else entry=mpvvlc_mbai_p_1[(v>>6)&0x3ffffff];
 length=entry&15;bits+=length;
 if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=length;
 run=((s32)(u8)((u32)entry>>2))>>2;
@@ -211,7 +211,7 @@ arg0->fCF4=0x400;arg0->fCF8=0x400;arg0->fCF0=0x400;
 }
 if(!(arg0->fCE8&32)){
 code2=acc>>27;if(bits>27)code2|=next>>(59-bits);
-entry2=lbl_804729F0[code2];
+entry2=mpvvlc_p_mbtype[code2];
 arg0->fCE8=(u32)entry2>>8;
 bits+=entry2&255;
 if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=(entry2&255);
@@ -224,8 +224,8 @@ arg0->fC8C=value;
 if(arg0->fCE8&8){
 arg0->f980=acc;arg0->f984=next;
 arg0->f988=bits;arg0->f98C=p;
-err=fn_80256B2C(arg0,&arg0->fC90,&arg0->fCA8,&arg0->fCA0);
-err=err|fn_80256B2C(arg0,&arg0->fC90,&arg0->fCAC,&arg0->fCA4);
+err=mpvdec_MotionSub(arg0,&arg0->fC90,&arg0->fCA8,&arg0->fCA0);
+err=err|mpvdec_MotionSub(arg0,&arg0->fC90,&arg0->fCAC,&arg0->fCA4);
 acc=arg0->f980;next=arg0->f984;
 bits=arg0->f988;p=arg0->f98C;
 if(err)break;
@@ -235,7 +235,7 @@ arg0->fCA8=0;arg0->fCAC=0;
 }
 if(arg0->fCE8&2){
 code3=acc>>23;if(bits>23)code3|=next>>(55-bits);
-entry3=lbl_804739D8[code3];
+entry3=mpvvlc_cbp[code3];
 arg0->fCEC=(entry3<<16)&0xFFF00000;
 bits+=entry3&255;
 if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=(entry3&255);
@@ -278,17 +278,17 @@ flag=0;
 SJ_SplitChunk(&arg0->fD2C_ck,(u32)p+((bits+7)>>3)-8-arg0->fD2C,&arg0->fD2C_ck,&sp8);
 ((T_fn_80256540_deref_arg1 *)(*arg1))->f20(arg1,0,&arg0->fD2C);
 ((T_fn_80256540_deref_arg1 *)(*arg1))->f1C(arg1,1,&sp8);
-fn_80259608((s32)arg1);
+MPV_GoNextDelimSj((s32)arg1);
 }
 
-void fn_80256B00(S80256B00 *arg0) {
+void MPVDEC_ResetMv(S80256B00 *arg0) {
     arg0->f10 = 0;
     arg0->f14 = 0;
     arg0->f18 = 0;
     arg0->f1C = 0;
 }
 
-void fn_80256B18(S80256B18 *arg0) {
+void MPVDEC_ResetDc(S80256B18 *arg0) {
     arg0->fCF4 = 0x400;
     arg0->fCF8 = 0x400;
     arg0->fCF0 = 0x400;
@@ -296,9 +296,9 @@ void fn_80256B18(S80256B18 *arg0) {
 
 #pragma global_optimizer reset
 #pragma opt_lifetimes off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
-s32 fn_80256B2C(Obj803D1470 *arg0,s32 *arg1,s32 *arg2,s32 *arg3);
+s32 mpvdec_MotionSub(Obj803D1470 *arg0,s32 *arg1,s32 *arg2,s32 *arg3);
 
-s32 fn_80256B2C(Obj803D1470 *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
+s32 mpvdec_MotionSub(Obj803D1470 *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  s32 bits=arg0->f988;
  u32 word=arg0->f980;
  u32 next=arg0->f984;
@@ -311,8 +311,8 @@ s32 fn_80256B2C(Obj803D1470 *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  u32 extra;
  result=0;
  if(bits>21) value|=next>>(53-bits);
- if(((u32)value>>7)==0) entry=lbl_804728A0[value];
- else entry=lbl_804729A8[(u32)value>>6];
+ if(((u32)value>>7)==0) entry=mpvvlc_motion_0[value];
+ else entry=mpvvlc_motion_1[(u32)value>>6];
  value=(s8)entry;
  if(value==127) result=-1;
  else {
@@ -355,8 +355,8 @@ typedef struct T_fn_80256CB8_deref_arg1 {
 } T_fn_80256CB8_deref_arg1;
 
 void fn_80256CB8(Obj803D1470 *arg0, void **arg1) {
-s32 fn_80259608(s32);
-s32 fn_80256B2C(Obj803D1470 *,s32*,s32*,s32*);
+s32 MPV_GoNextDelimSj(s32);
+s32 mpvdec_MotionSub(Obj803D1470 *,s32*,s32*,s32*);
 SJCK sp10,sp8;
 s32 bits;
 u32 acc,next;
@@ -389,7 +389,7 @@ if(peek==0)break;
 start=arg0->fCD8;
 for(;;){
 v=acc>>21;if(bits>21)v|=next>>(53-bits);
-if((v>>7)==0)entry=lbl_804739D0[v];else entry=lbl_804739D4[(v>>6)&0x3ffffff];
+if((v>>7)==0)entry=mpvvlc_mbai_b_0[v];else entry=mpvvlc_mbai_b_1[(v>>6)&0x3ffffff];
 length=entry&15;bits+=length;
 if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=length;
 run=((s32)(u8)((u32)entry>>2))>>2;
@@ -420,7 +420,7 @@ arg0->fCF4=0x400;arg0->fCF8=0x400;arg0->fCF0=0x400;
 }
 if(!(arg0->fCE8&32)){
 code2=acc>>26;if(bits>26)code2|=next>>(58-bits);
-entry2=lbl_80472A38[code2];
+entry2=mpvvlc_b_mbtype[code2];
 arg0->fCE8=(u32)entry2>>8;
 bits+=entry2&255;
 if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=(entry2&255);
@@ -433,8 +433,8 @@ arg0->fC8C=value;
 if(arg0->fCE8&8){
 arg0->f980=acc;arg0->f984=next;
 arg0->f988=bits;arg0->f98C=p;
-err=fn_80256B2C(arg0,&arg0->fC90,&arg0->fCA8,&arg0->fCA0);
-err=err|fn_80256B2C(arg0,&arg0->fC90,&arg0->fCAC,&arg0->fCA4);
+err=mpvdec_MotionSub(arg0,&arg0->fC90,&arg0->fCA8,&arg0->fCA0);
+err=err|mpvdec_MotionSub(arg0,&arg0->fC90,&arg0->fCAC,&arg0->fCA4);
 acc=arg0->f980;next=arg0->f984;
 bits=arg0->f988;p=arg0->f98C;
 if(err)break;
@@ -442,15 +442,15 @@ if(err)break;
 if(arg0->fCE8&4){
 arg0->f980=acc;arg0->f984=next;
 arg0->f988=bits;arg0->f98C=p;
-err=fn_80256B2C(arg0,&arg0->fCB4,&arg0->fCCC,&arg0->fCC4);
-err=err|fn_80256B2C(arg0,&arg0->fCB4,&arg0->fCD0,&arg0->fCC8);
+err=mpvdec_MotionSub(arg0,&arg0->fCB4,&arg0->fCCC,&arg0->fCC4);
+err=err|mpvdec_MotionSub(arg0,&arg0->fCB4,&arg0->fCD0,&arg0->fCC8);
 acc=arg0->f980;next=arg0->f984;
 bits=arg0->f988;p=arg0->f98C;
 if(err)break;
 }
 if(arg0->fCE8&2){
 code3=acc>>23;if(bits>23)code3|=next>>(55-bits);
-entry3=lbl_804739D8[code3];
+entry3=mpvvlc_cbp[code3];
 arg0->fCEC=(entry3<<16)&0xFFF00000;
 bits+=entry3&255;
 if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=(entry3&255);
@@ -499,10 +499,10 @@ flag=0;
 SJ_SplitChunk(&arg0->fD2C_ck,(u32)p+((bits+7)>>3)-8-arg0->fD2C,&arg0->fD2C_ck,&sp8);
 ((T_fn_80256CB8_deref_arg1 *)(*arg1))->f20(arg1,0,&arg0->fD2C);
 ((T_fn_80256CB8_deref_arg1 *)(*arg1))->f1C(arg1,1,&sp8);
-fn_80259608((s32)arg1);
+MPV_GoNextDelimSj((s32)arg1);
 }
 
-s32 fn_80259608(s32 arg0);
+s32 MPV_GoNextDelimSj(s32 arg0);
 
 /* .rodata 0x803D1318-0x803D1550 (this file's constants, in ROM order) */
 

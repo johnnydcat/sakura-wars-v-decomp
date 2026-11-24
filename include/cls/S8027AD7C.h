@@ -6,7 +6,7 @@
     s32 fDB8; \
     s32 fDBC;
 typedef struct T_S8027AD7C_2670 { T_S8027AD7C_2670_MEMBERS } T_S8027AD7C_2670;
-/* S8027AD7C: first parameter of fn_8027AD7C, fn_8027B220, fn_8027B6A0, fn_8027B9F4, fn_8027BAC8, fn_8027BD80 ... */
+/* S8027AD7C: first parameter of fn_8027AD7C, fn_8027B220, fn_8027B6A0, sfply_AdjustEtrg, sfply_IsBpaOn, sfply_IsBpaOff ... */
 #define S8027AD7C_MEMBERS \
     u8 p0[0x50]; \
     s32 f50; \

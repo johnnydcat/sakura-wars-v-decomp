@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cri/sj.h"
 #include "revolution/ax.h"
-/* AXRNA: one AX playback handle, an element of lbl_80461350[16] (0xE4 bytes); per-channel fields are [2] arrays
+/* AXRNA: one AX playback handle, an element of axrna_obj[16] (0xE4 bytes); per-channel fields are [2] arrays
    indexed by the channel. Some loops walk a channel cursor `AXRNA *p` one s32 at a time (p->x[0] is then the
    channel's x[i]), which is how the original steps its per-channel arrays */
 typedef union AXRNA_Busy { s32 n; volatile s32 v; } AXRNA_Busy;
@@ -53,9 +53,9 @@ typedef struct AXRNA {
 } AXRNA;
 /* .bss of this file (0x80461348-0x80462198), in ROM order */
 
-s32 lbl_80461348 = 0;
-s32 lbl_8046134C[1] = {0};
-AXRNA lbl_80461350[16] = {0};
+s32 axrna_init_cnt = 0;
+s32 axrna_def_adjsfreq_fg[1] = {0};
+AXRNA axrna_obj[16] = {0};
 s32 lbl_80462190[1] = {0};
 s16 *lbl_80462194[1] = {0};
 
@@ -117,13 +117,13 @@ void AXRNA_EntryErrFunc(s32 arg0, s32 arg1) {
 
 void AXRNA_Init(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern const char *const volatile lbl_803CE2DC;
+    extern const char *const volatile axrna_build;
 
-    (void)lbl_803CE2DC;
-    if (lbl_80461348 == 0) {
-        memset(lbl_80461350, 0, sizeof(lbl_80461350));
+    (void)axrna_build;
+    if (axrna_init_cnt == 0) {
+        memset(axrna_obj, 0, sizeof(axrna_obj));
     }
-    lbl_80461348 = lbl_80461348 + 1;
+    axrna_init_cnt = axrna_init_cnt + 1;
 }
 
 void AXRNA_Finish(void) {
@@ -132,15 +132,15 @@ void AXRNA_Finish(void) {
     AXRNA *p;
     s32 i;
 
-    if (--lbl_80461348 == 0) {
-        p = lbl_80461350;
+    if (--axrna_init_cnt == 0) {
+        p = axrna_obj;
         for (i = 0; i < 0x10; i++) {
             if ((s32) p->used == 1) {
                 AXRNA_Destroy(p);
             }
             p++;
         }
-        memset(lbl_80461350, 0, sizeof(lbl_80461350));
+        memset(axrna_obj, 0, sizeof(axrna_obj));
     }
 }
 
@@ -152,8 +152,8 @@ void axrna_voice_drop(u32 arg0) {
 
     for (i = 0; i < 0x10; i++) {
         for (j = 0; j < 2; j++) {
-            if (arg0 == lbl_80461350[i].voice[j]) {
-                tbl = lbl_80461350;
+            if (arg0 == axrna_obj[i].voice[j]) {
+                tbl = axrna_obj;
                 MIXReleaseChannel(tbl[i].voice[j]);
                 tbl[i].voice[j] = 0;
                 return;
@@ -206,8 +206,8 @@ M2C_UNK MIXSetPan(s32,s32);
 void MIXInitChannel(s32,s32,s32,s32,s32,s32,s32,s32,s32);
 s32 AXAcquireVoice(s32,void (*)(u32),s32);
 extern const Str803CE2E0 lbl_803CE2E0;
-extern s32 lbl_8041240C[];
-extern s32 lbl_80412408[];
+extern s32 axrna_pan_tbl[];
+extern s32 axrna_def_src_type[];
 u32 i;
 s32 k,result;
 s32 *src;
@@ -220,9 +220,9 @@ src=arg0;
 for(i=0;i<(u32)arg1;i++,src++){
 if(!*src){RNAERR_CallErrFunc((s32)(lbl_803CE2E0.s4E));return 0;}
 }
-for(i=0;i<16;i++)if(lbl_80461350[i].used==0)break;
+for(i=0;i<16;i++)if(axrna_obj[i].used==0)break;
 if(i==16){RNAERR_CallErrFunc((s32)(lbl_803CE2E0.s76));return 0;}
-p=&lbl_80461350[i];
+p=&axrna_obj[i];
 p->nch=arg1;p->maxnch=arg1;
 for(j=0;j<(u32)p->maxnch;arg0++,j++)p->sjin[j]=(SJ)*arg0;
 p->outvol=0;
@@ -244,25 +244,25 @@ GCRNA_LockCs();
 if(p->voice[i])MIXInitChannel(p->voice[i],3,p->outvol,p->f8C,p->f90,p->f94,0x40,p->f88,p->fader);
 GCRNA_UnlockCs();
 }
-result=lbl_8046134C[0];if(p)p->f9C=result;
-result=lbl_80412408[0];if(p){p->srctype=result;p->f9E=1;}
+result=axrna_def_adjsfreq_fg[0];if(p)p->f9C=result;
+result=axrna_def_src_type[0];if(p){p->srctype=result;p->f9E=1;}
 p->f9E=0;
 AXRNA_SetSfreq(p,0xbb80);
 if(p)p->bitpersmpl=16;
 if(p->maxnch==2){
 if(p && p->maxnch>0 && p->pan[0]!=-15){
 p->pan[0]=-15;GCRNA_LockCs();
-if(p->voice[0])MIXSetPan(p->voice[0],lbl_8041240C[0]);
+if(p->voice[0])MIXSetPan(p->voice[0],axrna_pan_tbl[0]);
 GCRNA_UnlockCs();
 }
 if(p && p->maxnch>1 && p->pan[1]!=15){
 p->pan[1]=15;GCRNA_LockCs();
-if(p->voice[1])MIXSetPan(p->voice[1],lbl_8041240C[30]);
+if(p->voice[1])MIXSetPan(p->voice[1],axrna_pan_tbl[30]);
 GCRNA_UnlockCs();
 }
 }else if(p && p->maxnch>0 && p->pan[0]!=0){
 p->pan[0]=0;GCRNA_LockCs();
-if(p->voice[0])MIXSetPan(p->voice[0],lbl_8041240C[15]);
+if(p->voice[0])MIXSetPan(p->voice[0],axrna_pan_tbl[15]);
 GCRNA_UnlockCs();
 }
 p->tsmode=0;
@@ -622,7 +622,7 @@ void axrna_update_play(AXRNA *); void fn_802484B8(AXRNA *); void fn_802482AC(AXR
 AXRNA *p;
 u32 i;
 GCRNA_LockCs();
-for(i=0,p=lbl_80461350;i<16;i++,p++) {
+for(i=0,p=axrna_obj;i<16;i++,p++) {
 if((s32)p->used==1 && p!=0) {
 if((p==0?-1:((p->flags>>1)&1))==1) axrna_update_play(p);
 if((p==0?-1:(p->flags&1))==1) {
@@ -692,7 +692,7 @@ void AXRNA_SetOutVol(AXRNA *arg0, s32 arg1) {
 static inline s32 ClampPan(s32 x){ s32 t=0xF; s32 v; if(x<0xF) t=x; v=-0xF; if(t>-0xF) v=t; return v; }
 void AXRNA_SetOutPan(AXRNA *arg0, s32 arg1, s32 arg2) {
     M2C_UNK MIXSetPan(s32, s32);
-    extern s32 lbl_8041240C[];
+    extern s32 axrna_pan_tbl[];
     s32 v;
     AXRNA *p;
 
@@ -704,7 +704,7 @@ void AXRNA_SetOutPan(AXRNA *arg0, s32 arg1, s32 arg2) {
             GCRNA_LockCs();
             p = arg0;
             if (p->voice[arg1] != 0) {
-                MIXSetPan(p->voice[arg1], lbl_8041240C[v + 15]);
+                MIXSetPan(p->voice[arg1], axrna_pan_tbl[v + 15]);
             }
             GCRNA_UnlockCs();
         }
@@ -818,7 +818,7 @@ void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3);
 
 /* .rodata of this file (0x803CE2B0-0x803CE830), in ROM order; after the code so that the functions see only their extern declarations */
 const char lbl_803CE2B0[0x2C] = "\nAXRNA Ver.1.15 Build:Oct 28 2009 21:11:24\n";
-__declspec(section ".rodata") const char *const volatile lbl_803CE2DC = lbl_803CE2B0;
+__declspec(section ".rodata") const char *const volatile axrna_build = lbl_803CE2B0;
 const Str803CE2E0 lbl_803CE2E0 = {
     "E1070301:Invalid parameter(maxnch<=0).\n",
     "E1070302:Invalid parameter(sj=null).\n",
@@ -853,8 +853,8 @@ const Str803CE2E0 lbl_803CE2E0 = {
     "E8043002:Invalid parameter(wpadno<0 or wpadno>3).\n"
 };
 
-__declspec(section ".data") s32 lbl_80412408[1] = { 1 };
-s32 lbl_8041240C[31] = { /* pan table: -15..15 -> 0..0x7F */
+__declspec(section ".data") s32 axrna_def_src_type[1] = { 1 };
+s32 axrna_pan_tbl[31] = { /* pan table: -15..15 -> 0..0x7F */
     0x00, 0x04, 0x08, 0x0C, 0x10, 0x14, 0x18, 0x1C, 0x21, 0x25, 0x29, 0x2D, 0x31, 0x35, 0x39, 0x40,
     0x44, 0x48, 0x4C, 0x51, 0x55, 0x59, 0x5D, 0x62, 0x66, 0x6A, 0x6E, 0x73, 0x77, 0x7B, 0x7F
 };

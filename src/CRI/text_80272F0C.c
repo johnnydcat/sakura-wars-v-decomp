@@ -54,9 +54,9 @@ struct T_fn_80274FBC_temp_r8 { T_fn_80274FBC_temp_r8_MEMBERS };
 extern const void *const lbl_803D1BD8[];
 
 #pragma sdata_threshold 0
-extern s32 (*lbl_80489FE4)(void *, void *);
+extern s32 (*SFPLY_SetPtsInfo)(void *, void *);
 
-void fn_80270314(void *, s32, s32, void *);
+void SFBUF_GetUoch(void *, s32, s32, void *);
 void fn_8026C190(void *, const void *, u32);
 
 s32 SFLIB_SetErr();
@@ -94,32 +94,32 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_8025A244(s32 arg0,s32 arg1,s32 arg2);
+s32 MPV_SetCond(s32 arg0,s32 arg1,s32 arg2);
 
-s32 fn_8025A310(void *arg0, s32 arg1, s32 *arg2);
+s32 MPV_GetCond(void *arg0, s32 arg1, s32 *arg2);
 
-void fn_8025A380(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void MPV_SetMbCb(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void fn_8026C19C(void *arg0, s32 arg1, s32 arg2);
+void MPS_SetSystemFn(void *arg0, s32 arg1, s32 arg2);
 
-void fn_8026C1F0(void *arg0, s32 arg1, s32 arg2);
+void MPS_SetPsMapFn(void *arg0, s32 arg1, s32 arg2);
 
-void fn_8026C244(void *arg0, s32 arg1, s32 arg2);
+void MPS_SetPesFn(void *arg0, s32 arg1, s32 arg2);
 
-void fn_8026C298(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4);
+void MPS_DecHd(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4);
 
-s32 fn_8026D440(u8 *arg0);
+s32 MPS_CheckDelim(u8 *arg0);
 
-s32 fn_8026D80C(void *arg0, void *arg1);
+s32 MPS_GetPackHd(void *arg0, void *arg1);
 
-s32 fn_8026D884(void *arg0, void *arg1, s32 arg2);
+s32 MPS_GetSysHd(void *arg0, void *arg1, s32 arg2);
 
-s32 fn_8026D930(void *arg0, void *arg1);
+s32 MPS_GetLastSysHd(void *arg0, void *arg1);
 
-s32 fn_8026D9C8(void *arg0, void *arg1);
+s32 MPS_GetPketHd(void *arg0, void *arg1);
 
-s32 fn_8026DA70(s32 arg0, void *arg1);
-void fn_8026DBE0(void);
+s32 MPS_Init(s32 arg0, void *arg1);
+void MPS_Finish(void);
 
 s32 fn_8026DD2C(void *arg0, void (*arg1)(s32), s32 arg2);
 
@@ -127,33 +127,33 @@ s32 fn_8026DE10(void);
 
 s32 fn_8026DFA8(s32 *arg0);
 
-s32 fn_80270348(s32 arg0, s32 arg1, s32 arg2);
+s32 SFBUF_RingGetWrite(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_80270350(s32 arg0, s32 arg1, s32 arg2);
+s32 SFBUF_RingGetRead(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_802704A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 SFBUF_RingAddWrite(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_802704A8(s32 arg0, s32 arg1, s32 arg2);
+s32 SFBUF_RingAddRead(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_802707F8(s32 arg0, s32 arg1);
+s32 SFBUF_GetRTot(s32 arg0, s32 arg1);
 
-s32 fn_80270808(void *arg0, s32 arg1);
+s32 SFBUF_GetWTot(void *arg0, s32 arg1);
 
-void fn_80270988(s32 arg0, s32 arg1, s32 arg2);
+void SFBUF_SetPrepFlg(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_802709A0(s32 arg0, s32 arg1);
+s32 SFBUF_GetPrepFlg(s32 arg0, s32 arg1);
 
 void fn_802709C0(s32 arg0, s32 arg1, s32 arg2);
 
 s32 fn_802709D8(s32 arg0, s32 arg1);
 
-void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2);
+void SFBUF_GetFlowCnt(void *arg0, s32 *arg1, s32 *arg2);
 
-s64 fn_80270B2C(s64 cur, u32 newlo);
+s64 SFBUF_UpdateFlowCnt(s64 cur, u32 newlo);
 
-s32 fn_80270BDC(s32 arg0);
+s32 SFCON_IsEndcodeSkip(s32 arg0);
 
-s32 fn_80270C0C(s32 arg0);
+s32 SFCON_IsSystemEndcodeSkip(s32 arg0);
 
 s32 fn_80271E20(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4);
 
@@ -164,27 +164,27 @@ M2C_UNK fn_80272BE4(void *arg0, u32 arg1);
 s32 SFLIB_CheckHn(void *arg0);
 
 s32 fn_80272F0C(void) {
-    s32 fn_8026DA70(s32, void *);
+    s32 MPS_Init(s32, void *);
     extern u8 lbl_80477598[];
     extern s32 lbl_80477F28[];
 
-    if (fn_8026DA70(8, lbl_80477598) != 0) {
+    if (MPS_Init(8, lbl_80477598) != 0) {
         return fn_80272BE4(0, 0xFF000D01);
     }
     lbl_80477F28[0] = 0;
     return 0;
 }
 
-s32 fn_80272F64(void) {
-    void fn_8026DBE0(void);
-    fn_8026DBE0();
+s32 SFMPS_Finish(void) {
+    void MPS_Finish(void);
+    MPS_Finish();
     return 0;
 }
 
 s32 fn_80272F88(SFD_OBJ *p){
 extern SFD_TRACER *lbl_8047726C[];
 extern SFTRC_FN lbl_80414E88;
-s32 fn_802732B0(SFD_OBJ *);void fn_80274750(SFD_OBJ *,s32*,s32*);void fn_802747E8(u8*);void fn_8027488C(SFD_OBJ *);s32 fn_80280CC4(s32,s32);void SFSET_SetCond(s32,s32,s32);
+s32 fn_802732B0(SFD_OBJ *);void sfmps_GetStmNum(SFD_OBJ *,s32*,s32*);void sfmps_SetMvInf(u8*);void sfmps_SetMpsHd(SFD_OBJ *);s32 SFTRN_GetPrepFlg(s32,s32);void SFSET_SetCond(s32,s32,s32);
 s32 a,b; SFD_STM *channel; s32 flags,result,limit,value; s32 *state; SFD_TRACER *obj;
 obj=lbl_8047726C[0];
 if(obj){lbl_80414E88.call.arg[0].val=p;obj->vtbl->Trace(obj,&lbl_80414E88.call);}
@@ -193,28 +193,28 @@ if(p->tr[1].bufout2!=8)flags=fn_802709D8((s32)p,p->tr[1].bufout2)&1;
 if(p->tr[1].bufout!=8)flags&=fn_802709D8((s32)p,p->tr[1].bufout);
 if(p->tr[1].bufout3!=8)flags&=fn_802709D8((s32)p,p->tr[1].bufout3);
 if(flags==1)result=0;else{
-fn_8026C19C(*((void **)p->tr[1].hn),p->xD44,p->xD48);
+MPS_SetSystemFn(*((void **)p->tr[1].hn),p->xD44,p->xD48);
 result=fn_802732B0(p);
 if(p->x54==2){
-fn_80274750(p,&a,&b);flags=0;
-if(p->tr[1].bufout2!=8)flags=fn_802709A0((s32)p,p->tr[1].bufout2);
-if(p->tr[1].bufout!=8)flags|=fn_802709A0((s32)p,p->tr[1].bufout);
-if(p->tr[1].bufout3!=8)flags|=fn_802709A0((s32)p,p->tr[1].bufout3);
-if(flags!=1 && fn_802709A0((s32)p,p->tr[1].bufin)==1){
+sfmps_GetStmNum(p,&a,&b);flags=0;
+if(p->tr[1].bufout2!=8)flags=SFBUF_GetPrepFlg((s32)p,p->tr[1].bufout2);
+if(p->tr[1].bufout!=8)flags|=SFBUF_GetPrepFlg((s32)p,p->tr[1].bufout);
+if(p->tr[1].bufout3!=8)flags|=SFBUF_GetPrepFlg((s32)p,p->tr[1].bufout3);
+if(flags!=1 && SFBUF_GetPrepFlg((s32)p,p->tr[1].bufin)==1){
 channel=&p->stm[p->tr[1].bufin];
 value=p->x8;limit=p->cond[22];
 if(value<=0)value=channel->u.x.v.r.f1C;
 if(value<=0)value=limit;
 if(value<limit)limit=value;
-if(fn_80270808(p,0)>=limit){
-if(p->tr[1].bufout2!=8)fn_80270988((s32)p,p->tr[1].bufout2,1);
-if(p->tr[1].bufout!=8)fn_80270988((s32)p,p->tr[1].bufout,1);
-if(p->tr[1].bufout3!=8)fn_80270988((s32)p,p->tr[1].bufout3,1);
+if(SFBUF_GetWTot(p,0)>=limit){
+if(p->tr[1].bufout2!=8)SFBUF_SetPrepFlg((s32)p,p->tr[1].bufout2,1);
+if(p->tr[1].bufout!=8)SFBUF_SetPrepFlg((s32)p,p->tr[1].bufout,1);
+if(p->tr[1].bufout3!=8)SFBUF_SetPrepFlg((s32)p,p->tr[1].bufout3,1);
 }}
-fn_802747E8(((void *)p));state=((s32 *)p->tr[1].hn);
-if(fn_8027E748((s32)p,6)&&fn_8027E748((s32)p,0x50)&&fn_80270808(p,2)==0&&fn_80280CC4((s32)p,6))SFSET_SetCond((s32)p,6,0);
-if(fn_8027E748((s32)p,5)&&fn_8027E748((s32)p,0x4f)&&fn_80270808(p,1)==0&&state[1]==0&&fn_80280CC4((s32)p,7))SFSET_SetCond((s32)p,5,0);
-fn_8027488C(p);
+sfmps_SetMvInf(((void *)p));state=((s32 *)p->tr[1].hn);
+if(fn_8027E748((s32)p,6)&&fn_8027E748((s32)p,0x50)&&SFBUF_GetWTot(p,2)==0&&SFTRN_GetPrepFlg((s32)p,6))SFSET_SetCond((s32)p,6,0);
+if(fn_8027E748((s32)p,5)&&fn_8027E748((s32)p,0x4f)&&SFBUF_GetWTot(p,1)==0&&state[1]==0&&SFTRN_GetPrepFlg((s32)p,7))SFSET_SetCond((s32)p,5,0);
+sfmps_SetMpsHd(p);
 }}
 obj=lbl_8047726C[0];if(obj){
 lbl_80414E88.ret.arg[0].val=&p->plyinf.s_flow;
@@ -226,7 +226,7 @@ return result;
 }
 
 static inline s32 CriAccountInput(SFD_OBJ *arg0, s32 count) {
-s32 error=((s32 (*)(s32,s32,s32))fn_802704A8)((s32)arg0,arg0->tr[1].bufin,count);
+s32 error=((s32 (*)(s32,s32,s32))SFBUF_RingAddRead)((s32)arg0,arg0->tr[1].bufin,count);
 if(error) return error;
 arg0->x39A8+=count;
 return 0;
@@ -237,8 +237,8 @@ s32 fn_802732B0(SFD_OBJ *arg0);
 /* unit-local structs (m2 fork A) */
 s32 fn_802732B0(SFD_OBJ *arg0) {
 s32 fn_80273418(SFD_OBJ *,u32 *,s32 *,s32,s32 *);
-s32 fn_8027350C(SFD_OBJ *,u32,s32,s32 *,s32 *,s32);
-s64 fn_80270B2C();
+s32 sfmps_DecodeOneUnit(SFD_OBJ *,u32,s32,s32 *,s32 *,s32);
+s64 SFBUF_UpdateFlowCnt();
 u32 sp20;
 s32 sp1C,sp18,sp14,sp10,spC,sp8;
 s32 limit,result,handle,done;
@@ -250,7 +250,7 @@ do {
 if(arg0->x70) break;
 result=fn_80273418(arg0,&sp20,&sp1C,handle,&sp14);
 if(result) break;
-result=fn_8027350C(arg0,sp20,sp1C,&sp18,&sp10,sp14);
+result=sfmps_DecodeOneUnit(arg0,sp20,sp1C,&sp18,&sp10,sp14);
 if(result) break;
 arg0->plyinf.s_byte+=sp18;
 arg0->plyinf.s_skip+=sp10;
@@ -259,8 +259,8 @@ result=CriAccountInput(arg0,sp18);
 if(result) break;
 done=sp18+(done+sp10);
 } while(limit==-1 || done<limit);
-fn_80270A2C(arg0->stm[0].u.x.v.s.c.info.f4,&sp8,&spC);
-arg0->plyinf.s_flow=fn_80270B2C(arg0->plyinf.s_flow,sp8);
+SFBUF_GetFlowCnt(arg0->stm[0].u.x.v.s.c.info.f4,&sp8,&spC);
+arg0->plyinf.s_flow=SFBUF_UpdateFlowCnt(arg0->plyinf.s_flow,sp8);
 return result;
 }
 
@@ -274,7 +274,7 @@ s32 fn_80273418(SFD_OBJ *arg0, u32 *arg1, s32 *arg2, s32 arg3, s32 *arg4) {
     *arg1 = 0;
     *arg2 = 0;
     *arg4 = 0;
-    result = fn_80270350((s32)arg0, stream, (s32)info);
+    result = SFBUF_RingGetRead((s32)arg0, stream, (s32)info);
     if (result != 0) return result;
     *arg1 = info[0];
     *arg2 = info[1];
@@ -295,15 +295,15 @@ void fn_802734F8(SFD_OBJ *arg0, void (*arg1)(s32, u32, s32), s32 arg2) {
     }
 }
 
-s32 fn_8027350C(SFD_OBJ *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 arg5);
-s32 fn_8027350C(SFD_OBJ *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 arg5)
+s32 sfmps_DecodeOneUnit(SFD_OBJ *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 arg5);
+s32 sfmps_DecodeOneUnit(SFD_OBJ *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 arg5)
 {
     s32 fn_802744DC(SFD_OBJ *, s32, s32, s32);
-    void fn_80273898(SFD_OBJ *, u8 *, s32, s32 *);
-    void fn_80280CD4(s32, s32, s32);
-    s32 fn_802739F4(void *, s32, s32, s32 *, s32 *);
+    void sfmps_SkipNext(SFD_OBJ *, u8 *, s32, s32 *);
+    void SFTRN_SetTermFlg(s32, s32, s32);
+    s32 sfmps_CopyPketData(void *, s32, s32, s32 *, s32 *);
     void fn_80273844(S80273844 *, u8, s64);
-    void fn_80274968(SFD_OBJ *, void *, void *, s32);
+    void sfmps_SetMpsRaw(SFD_OBJ *, void *, void *, s32);
     s32 flags;
     s32 len;
     s32 n;
@@ -324,35 +324,35 @@ s32 fn_8027350C(SFD_OBJ *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 arg
         return 0;
     }
     if (arg2 >= 4) {
-        big = fn_8026D440((u8 *)arg1);
+        big = MPS_CheckDelim((u8 *)arg1);
     } else {
         big = 0;
     }
-    fn_8026C1F0(h, arg0->xD4C, arg0->xD50);
+    MPS_SetPsMapFn(h, arg0->xD4C, arg0->xD50);
     if (arg0->xD5C != 0) {
-        fn_8026C244(h, (s32)fn_80273844, (s32)arg0);
+        MPS_SetPesFn(h, (s32)fn_80273844, (s32)arg0);
     } else {
-        fn_8026C244(h, 0, 0);
+        MPS_SetPesFn(h, 0, 0);
     }
-    if (((s32 (*)(void *, s32, s32, s32 *, s32 *))fn_8026C298)(h, arg1, arg2, &len, &flags) != 0) {
+    if (((s32 (*)(void *, s32, s32, s32 *, s32 *))MPS_DecHd)(h, arg1, arg2, &len, &flags) != 0) {
         ret = SFLIB_SetErr((s32)arg0, 0xFF000D03);
     }
     if (flags & 0x20000) {
-        fn_80274968(arg0, h, (void *)arg1, arg2);
+        sfmps_SetMpsRaw(arg0, h, (void *)arg1, arg2);
     }
     size = fn_8027E748((s32)arg0, 0x56);
     if (arg0->x39A0 != 0) {
         size = 0x800;
     }
-    if (flags == 0x80000 && fn_80270BDC((s32)arg0) != 0) {
+    if (flags == 0x80000 && SFCON_IsEndcodeSkip((s32)arg0) != 0) {
         { SFMPS_WORK *w = arg0->tr[1].hn; w->f20++; }
         *arg3 = size;
         work->f158 = size;
-    } else if (flags == 0x80000 && fn_80270C0C((s32)arg0) != 0) {
+    } else if (flags == 0x80000 && SFCON_IsSystemEndcodeSkip((s32)arg0) != 0) {
         *arg3 = size;
         work->f158 = size;
     } else if (big == 0) {
-        fn_80273898(arg0, (u8 *)arg1, arg2, arg4);
+        sfmps_SkipNext(arg0, (u8 *)arg1, arg2, arg4);
         *arg3 = *arg4;
         if (*arg4 > 0) {
             if (work->f158 >= 0) {
@@ -369,7 +369,7 @@ s32 fn_8027350C(SFD_OBJ *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 arg
         }
     } else if (!(flags & 0x40000)) {
         if (fn_802709D8((s32)arg0, arg0->tr[1].bufin) == 1) {
-            fn_80280CD4((s32)arg0, 1, 1);
+            SFTRN_SetTermFlg((s32)arg0, 1, 1);
             if (arg0->tr[1].bufout2 != 8)
                 fn_802709C0((s32)arg0, arg0->tr[1].bufout2, 1);
             if (arg0->tr[1].bufout != 8)
@@ -390,7 +390,7 @@ s32 fn_8027350C(SFD_OBJ *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 arg
             }
         }
     } else {
-        ret = fn_802739F4(arg0, arg1 + len, arg2 - len, &n, &done);
+        ret = sfmps_CopyPketData(arg0, arg1 + len, arg2 - len, &n, &done);
         if (done == 1) {
             *arg3 = len + n;
         }
@@ -418,14 +418,14 @@ void fn_80273844(S80273844 *arg0, u8 arg1, s64 arg2) {
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void fn_80273898(SFD_OBJ *arg0, u8 *arg1, s32 arg2, s32 *arg3);
-void fn_80273898(SFD_OBJ *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
+void sfmps_SkipNext(SFD_OBJ *arg0, u8 *arg1, s32 arg2, s32 *arg3);
+void sfmps_SkipNext(SFD_OBJ *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
  s32 n,ok; SFD_STM *q;
  s32 count; 
  *arg3=0; n=arg0->x2C;
  if(arg2>=n+3 && CriZeroBytes73898(arg1,n)) {*arg3=n;return;}
  count=0;
- while(arg2>=4) { if(fn_8026D440(arg1)&0xD0000) {*arg3=count;return;} count++;arg1++;arg2--; }
+ while(arg2>=4) { if(MPS_CheckDelim(arg1)&0xD0000) {*arg3=count;return;} count++;arg1++;arg2--; }
  if(arg2>0 && arg2<4) {
  q=&arg0->stm[arg0->tr[1].bufin];
  if(q->u.x.v.r.f10==0 && (q->u.x.v.r.f20!=0 || q->u.x.v.r.f24[0]!=0)) ok=0;
@@ -436,14 +436,14 @@ void fn_80273898(SFD_OBJ *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
  *arg3=count;
 }
 
-s32 fn_802739F4(void *arg0,s32 arg1,s32 arg2,s32 *arg3,s32 *arg4);
-s32 fn_802739F4(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4)
+s32 sfmps_CopyPketData(void *arg0,s32 arg1,s32 arg2,s32 *arg3,s32 *arg4);
+s32 sfmps_CopyPketData(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4)
 {
   extern s32 lbl_80477F28[];
   extern s32 (*const lbl_803D1C18[])(void *, s32, s32, s32, s32, s32, void *);
   s32 fn_802709D8(s32, s32);
   void fn_802709C0(s32, s32, s32);
-  void fn_80280CD4(s32, s32, s32);
+  void SFTRN_SetTermFlg(s32, s32, s32);
   s32 *new_var;
   s32 SFLIB_SetErr(s32, s32);
   s32 info[12];
@@ -464,7 +464,7 @@ s32 fn_802739F4(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4)
   T_fn_802739F4_obj *obj;
   *arg4 = (*arg3 = 0);
   state = cbarg->tr[1].hn;
-  if (fn_8026D9C8(state->f0, info) != 0)
+  if (MPS_GetPketHd(state->f0, info) != 0)
   {
     ret = SFLIB_SetErr((s32) cbarg, 0xFF000D06);
   }
@@ -499,7 +499,7 @@ s32 fn_802739F4(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4)
   {
     if (fn_802709D8((s32) cbarg, cbarg->tr[1].bufin) == 1)
     {
-      fn_80280CD4((s32) cbarg, 1, 1);
+      SFTRN_SetTermFlg((s32) cbarg, 1, 1);
       if ((cbarg->tr[1].bufout2) != 8)
       {
         fn_802709C0((s32) cbarg, cbarg->tr[1].bufout2, 1);
@@ -582,9 +582,9 @@ s32 fn_802739F4(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4)
 
 }
 
-s32 fn_80273D0C(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
+s32 sfmps_CopyAudio(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     s32 fn_8027E748(s32, s32);
-    s32 fn_80274310(SFD_OBJ *, s32, s32, s32, s64);
+    s32 sfmps_CopyDstBuft(SFD_OBJ *, s32, s32, s32, s64);
     SFMPS_WORK *obj;
     BOOL var;
     s32 ev;
@@ -621,15 +621,15 @@ s32 fn_80273D0C(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
         v = obj->f18;
         obj->f18 = v > arg4 ? arg4 : v;
     }
-    return fn_80274310(arg0, arg0->tr[1].bufout2, arg2, arg3, arg4);
+    return sfmps_CopyDstBuft(arg0, arg0->tr[1].bufout2, arg2, arg3, arg4);
 }
 
-s32 fn_80273EA0(SFD_OBJ *arg0, s32 arg1, T_fn_80273EA0_arg2 *arg2, s32 arg3, s64 arg4) {
+s32 sfmps_CopyVideo(SFD_OBJ *arg0, s32 arg1, T_fn_80273EA0_arg2 *arg2, s32 arg3, s64 arg4) {
     s32 fn_8027E748(s32, s32);
-    void fn_80274750(SFD_OBJ *, s32 *, s32 *);
-    M2C_UNK fn_8026D884(void *, void *, s32);
+    void sfmps_GetStmNum(SFD_OBJ *, s32 *, s32 *);
+    M2C_UNK MPS_GetSysHd(void *, void *, s32);
     void SFSET_SetCond(s32, s32, s32);
-    s32 fn_80274310(SFD_OBJ *, s32, s32, s32, s64);
+    s32 sfmps_CopyDstBuft(SFD_OBJ *, s32, s32, s32, s64);
     s32 spC, sp8;
     s32 sp10[8];
     SFMPS_WORK *t;
@@ -653,7 +653,7 @@ s32 fn_80273EA0(SFD_OBJ *arg0, s32 arg1, T_fn_80273EA0_arg2 *arg2, s32 arg3, s64
         v = arg1;
         goto done;
     case2:
-        fn_80274750(arg0, &sp8, &spC);
+        sfmps_GetStmNum(arg0, &sp8, &spC);
         v = spC;
         if (v >= 2) v = 2;
         else v = arg1;
@@ -662,7 +662,7 @@ s32 fn_80273EA0(SFD_OBJ *arg0, s32 arg1, T_fn_80273EA0_arg2 *arg2, s32 arg3, s64
         v = arg1;
     done:
         t->f34 = v;
-        fn_8026D884((void *) ((s32)t->f0), sp10, 1);
+        MPS_GetSysHd((void *) ((s32)t->f0), sp10, 1);
         if (sp10[3] == -1) {
             SFSET_SetCond((s32) arg0, 0x49, 1);
         }
@@ -703,25 +703,25 @@ s32 fn_80273EA0(SFD_OBJ *arg0, s32 arg1, T_fn_80273EA0_arg2 *arg2, s32 arg3, s64
     if (t->f34 != arg1) {
         return 1;
     }
-    return fn_80274310(arg0, arg0->tr[1].bufout, (s32) arg2, arg3, arg4);
+    return sfmps_CopyDstBuft(arg0, arg0->tr[1].bufout, (s32) arg2, arg3, arg4);
 }
 
-s32 fn_802740B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 sfmps_CopyPrvate(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
-    s32 fn_8027414C(s32, s32, s32, s32);
+    s32 sfmps_CopyUsrSj(s32, s32, s32, s32);
     s32 sp8;
 
     if (fn_80271E20((void *)arg0, arg1, arg2, arg3, &sp8) != 0) {
         if (sp8 != 0) {
-            fn_8027414C(arg0, 0, arg2 - 0x12, arg3 + 0x12);
+            sfmps_CopyUsrSj(arg0, 0, arg2 - 0x12, arg3 + 0x12);
         }
         return 1;
     }
-    return fn_8027414C(arg0, arg1, arg2, arg3);
+    return sfmps_CopyUsrSj(arg0, arg1, arg2, arg3);
 }
 
-s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 sfmps_CopyUsrSj(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 sfmps_CopyUsrSj(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern s32 lbl_80477F28[];
     Unk10 sp18;
     SJCK sp10;
@@ -737,7 +737,7 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     self=(SFD_OBJ *)(arg0); index=arg1; data=arg2; size=arg3;
     if (self->tr[1].bufout3 == 8) return 1;
-    fn_80270314((void *)self, self->tr[1].bufout3, index, &sp18);
+    SFBUF_GetUoch((void *)self, self->tr[1].bufout3, index, &sp18);
     obj = (SJ)(sp18.unk0);
     cb1 = (void (*)(void *, s32))sp18.unk4;
     cb2 = (void (*)(s32, s32))sp18.unk8;
@@ -770,38 +770,38 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return data;
 }
 
-s32 fn_80274308(void) {
+s32 sfmps_CopyPadding(void) {
     return 1;
 }
 
-s32 fn_80274310(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3,s64 arg4);
-s32 fn_80274310(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3,s64 arg4) {
-s32 fn_8027DD24(SFD_OBJ *,s32);
-s32 fn_8027DA1C(SFD_OBJ *,s32,CriQueueEntry *,s32 *);
+s32 sfmps_CopyDstBuft(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3,s64 arg4);
+s32 sfmps_CopyDstBuft(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3,s64 arg4) {
+s32 SFPTS_IsPtsQueFull(SFD_OBJ *,s32);
+s32 SFPTS_WritePtsQue(SFD_OBJ *,s32,CriQueueEntry *,s32 *);
 s32 info[7];
 CriQueueEntry entry, cb1, cb2;
 s32 out;
 s32 p1,n1,p2,n2,extra;
 s32 ret;
-ret=fn_80270348((s32)arg0,arg1,(s32)info);
+ret=SFBUF_RingGetWrite((s32)arg0,arg1,(s32)info);
 if(ret!=0) return ret;
 p1=info[0];n1=info[1];p2=info[2];n2=info[3];extra=info[5];
 if(arg3>n1+n2) return 0;
 if(arg1==1) {
-if(lbl_80489FE4) {
+if(SFPLY_SetPtsInfo) {
 cb1.time=arg4;cb1.f8=arg3;
-if(lbl_80489FE4(&arg0->x1374,&cb1)==-1) return 0;
+if(SFPLY_SetPtsInfo(&arg0->x1374,&cb1)==-1) return 0;
 }
 if(arg4>=0) {
-if(fn_8027DD24(arg0,arg1)!=0) return 0;
+if(SFPTS_IsPtsQueFull(arg0,arg1)!=0) return 0;
 entry.time=arg4;entry.f8=p1;entry.size=arg3;
-ret=fn_8027DA1C(arg0,arg1,&entry,&out);
+ret=SFPTS_WritePtsQue(arg0,arg1,&entry,&out);
 if(ret!=0) return ret;
 }
 } else if(arg1==2) {
-if(lbl_80489FE4) {
+if(SFPLY_SetPtsInfo) {
 cb2.time=arg4;cb2.f8=arg3;
-if(lbl_80489FE4(&arg0->x1368,&cb2)==-1) return 0;
+if(SFPLY_SetPtsInfo(&arg0->x1368,&cb2)==-1) return 0;
 }
 }
 if(arg3<=n1) fn_8026C190((void *)p1,(void *)arg2,arg3);
@@ -809,20 +809,20 @@ else {
 fn_8026C190((void *)p1,(void *)arg2,n1);
 fn_8026C190((void *)p2,(void *)(arg2+n1),arg3-n1);
 }
-ret=fn_802704A0((s32)arg0,arg1,arg3,extra);
+ret=SFBUF_RingAddWrite((s32)arg0,arg1,arg3,extra);
 if(ret!=0) return ret;
 return 1;
 }
 
 s32 fn_802744DC(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 fn_802744DC(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
-s32 fn_8026D440(u8 *);
-s32 fn_802707F8(s32,s32);
+s32 MPS_CheckDelim(u8 *);
+s32 SFBUF_GetRTot(s32,s32);
 void fn_802709C0(s32,s32,s32);
 s32 fn_802709D8(s32,s32);
-s32 fn_80270BDC(s32);
-s32 fn_80270C0C(s32);
-void fn_80280CD4(s32,s32,s32);
+s32 SFCON_IsEndcodeSkip(s32);
+s32 SFCON_IsSystemEndcodeSkip(s32);
+void SFTRN_SetTermFlg(s32,s32,s32);
 SFMPS_WORK *p31;
 s32 t30;
 s32 state;
@@ -830,10 +830,10 @@ BOOL flag,ok;
 p31=((void *)arg0->tr[1].hn);
 t30=arg0->tr[1].bufin;
 if(arg2>=4) {
-state=fn_8026D440((u8*)arg1);
+state=MPS_CheckDelim((u8*)arg1);
 if(state==0x80000) {
 if(arg0->tr[1].x20<0) {
-arg0->tr[1].x20=fn_802707F8((s32)arg0,t30)+4;
+arg0->tr[1].x20=SFBUF_GetRTot((s32)arg0,t30)+4;
 }
 p31->f3C=1;
 } else if(state!=0) {
@@ -844,13 +844,13 @@ state=0;
 }
 if(state!=0x80000) {
 ok=0;
-} else if((fn_80270BDC((s32)arg0)!=0)||(fn_80270C0C((s32)arg0)!=0)) {
+} else if((SFCON_IsEndcodeSkip((s32)arg0)!=0)||(SFCON_IsSystemEndcodeSkip((s32)arg0)!=0)) {
 ok=0;
 } else {
 ok=1;
 }
 if(ok) {
-fn_80280CD4((s32)arg0,1,1);
+SFTRN_SetTermFlg((s32)arg0,1,1);
 if(arg0->tr[1].bufout2!=8) fn_802709C0((s32)arg0,arg0->tr[1].bufout2,1);
 if(arg0->tr[1].bufout!=8) fn_802709C0((s32)arg0,arg0->tr[1].bufout,1);
 if(arg0->tr[1].bufout3!=8) fn_802709C0((s32)arg0,arg0->tr[1].bufout3,1);
@@ -858,7 +858,7 @@ return 0;
 }
 if(arg3<4) {
 if(fn_802709D8((s32)arg0,arg0->tr[1].bufin)==1) {
-fn_80280CD4((s32)arg0,1,1);
+SFTRN_SetTermFlg((s32)arg0,1,1);
 if(arg0->tr[1].bufout2!=8) fn_802709C0((s32)arg0,arg0->tr[1].bufout2,1);
 if(arg0->tr[1].bufout!=8) fn_802709C0((s32)arg0,arg0->tr[1].bufout,1);
 if(arg0->tr[1].bufout3!=8) fn_802709C0((s32)arg0,arg0->tr[1].bufout3,1);
@@ -871,7 +871,7 @@ if(flag) return 0;
 if(arg2<0x40) {
 if((state==0x10000)||(state==0x40000)) {
 if(fn_802709D8((s32)arg0,arg0->tr[1].bufin)==1) {
-fn_80280CD4((s32)arg0,1,1);
+SFTRN_SetTermFlg((s32)arg0,1,1);
 if(arg0->tr[1].bufout2!=8) fn_802709C0((s32)arg0,arg0->tr[1].bufout2,1);
 if(arg0->tr[1].bufout!=8) fn_802709C0((s32)arg0,arg0->tr[1].bufout,1);
 if(arg0->tr[1].bufout3!=8) fn_802709C0((s32)arg0,arg0->tr[1].bufout3,1);
@@ -884,8 +884,8 @@ return 1;
 }
 
 #pragma global_optimizer reset
-void fn_80274750(SFD_OBJ *arg0, s32 *arg1, s32 *arg2);
-void fn_80274750(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
+void sfmps_GetStmNum(SFD_OBJ *arg0, s32 *arg1, s32 *arg2);
+void sfmps_GetStmNum(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     s32 buf[7];
     s32 *p;
     void *h;
@@ -899,7 +899,7 @@ void fn_80274750(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     p = ((s32 *)arg0->tr[1].hn);
     h = (void *) p[0];
     do {
-        fn_8026D884(h, buf, i);
+        MPS_GetSysHd(h, buf, i);
         hmax = (hmax > buf[2]) ? hmax : buf[2];
         w = (w > buf[3]) ? w : buf[3];
         i++;
@@ -910,10 +910,10 @@ void fn_80274750(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     *arg2 = p[1];
 }
 
-void fn_802747E8(u8 *arg0);
-void fn_802747E8(u8 *arg0) {
-    M2C_UNK fn_8026D80C();
-    M2C_UNK fn_8026D884();
+void sfmps_SetMvInf(u8 *arg0);
+void sfmps_SetMvInf(u8 *arg0) {
+    M2C_UNK MPS_GetPackHd();
+    M2C_UNK MPS_GetSysHd();
     s32 sp18[10];
     s32 sp8[4];
     s32 *temp_r31;
@@ -921,11 +921,11 @@ void fn_802747E8(u8 *arg0) {
 
     temp_r31 = *(s32 **) (arg0 + 0x2024);
     temp_r30 = temp_r31[0];
-    fn_8026D80C(temp_r30, sp8);
+    MPS_GetPackHd(temp_r30, sp8);
     if (sp8[3] >= 1) {
         *(s32 *) (arg0 + 0x934) = sp8[3];
     }
-    fn_8026D884(temp_r30, sp18, 1);
+    MPS_GetSysHd(temp_r30, sp18, 1);
     if (sp18[4] != -1) {
         *(s32 *) (arg0 + 0x938) = sp18[4];
     }
@@ -937,8 +937,8 @@ void fn_802747E8(u8 *arg0) {
     }
 }
 
-void fn_8027488C(SFD_OBJ *arg0);
-void fn_8027488C(SFD_OBJ *arg0) {
+void sfmps_SetMpsHd(SFD_OBJ *arg0);
+void sfmps_SetMpsHd(SFD_OBJ *arg0) {
     SFD_HDRREC *rec;
     SFD_VHDRREC *var_r5;
     s64 time;
@@ -974,8 +974,8 @@ void fn_8027488C(SFD_OBJ *arg0) {
     var_r5->f2C = temp_r8->f30;
 }
 
-void fn_80274968(SFD_OBJ *arg0, void *arg1, void *arg2, s32 arg3);
-void fn_80274968(SFD_OBJ *arg0, void *arg1, void *arg2, s32 arg3) {
+void sfmps_SetMpsRaw(SFD_OBJ *arg0, void *arg1, void *arg2, s32 arg3);
+void sfmps_SetMpsRaw(SFD_OBJ *arg0, void *arg1, void *arg2, s32 arg3) {
 s32 info[8];
 SFD_VHDRREC *state;
 SFMPS_WORK *work;
@@ -987,7 +987,7 @@ else if(work=arg0->tr[1].hn, work->f20>0) state=0;
 else state=&p->v;
 if(state && state->f0==0) {
 dest=&state->bufs;
-fn_8026D930(arg1,info);
+MPS_GetLastSysHd(arg1,info);
 size=0xB0;
 if(arg3<0xB0) size=arg3;
 if(info[3]>0) {
@@ -1005,17 +1005,17 @@ fn_8026C190(dest,arg2,size);
 }
 }
 
-s32 fn_80274A44(SFD_OBJ *arg0) {
+s32 SFMPS_Create(SFD_OBJ *arg0) {
     M2C_UNK fn_8026DFA8();
     M2C_UNK SFLIB_SetErr();
-    void fn_80274B00(SFMPS_WORK *);
+    void sfmps_InitInf(SFMPS_WORK *);
     M2C_UNK fn_80274C18(s32 arg0, s32 arg1);
     SFMPS_WORK *temp_r31;
     void *temp_r30;
 
     temp_r31 = &arg0->mps;
     arg0->tr[1].hn = temp_r31;
-    fn_80274B00(temp_r31);
+    sfmps_InitInf(temp_r31);
     temp_r30 = (void *) fn_8026DE10();
     if (temp_r30 == NULL) {
         return SFLIB_SetErr(0, 0xFF000D08);
@@ -1032,8 +1032,8 @@ s32 fn_80274A44(SFD_OBJ *arg0) {
     return 0;
 }
 
-void fn_80274B00(SFMPS_WORK *arg0);
-void fn_80274B00(SFMPS_WORK *arg0) {
+void sfmps_InitInf(SFMPS_WORK *arg0);
+void sfmps_InitInf(SFMPS_WORK *arg0) {
 s32 i;
 arg0->f0=0;
 arg0->f4=0;
@@ -1061,7 +1061,7 @@ M2C_UNK fn_80274C18(s32 arg0, s32 arg1) {
     return SFLIB_SetErr(arg0, arg1);
 }
 
-s32 fn_80274C1C(SFD_OBJ *arg0) {
+s32 SFMPS_Destroy(SFD_OBJ *arg0) {
     M2C_UNK fn_8026DFA8();
     M2C_UNK SFLIB_SetErr();
 
@@ -1075,34 +1075,34 @@ s32 fn_80274C70(void) {
     return 0;
 }
 
-s32 fn_80274C78(void) {
+s32 SFMPS_Start(void) {
     return 0;
 }
 
-s32 fn_80274C80(void) {
+s32 SFMPS_Stop(void) {
     return 0;
 }
 
-s32 fn_80274C88(void) {
+s32 SFMPS_Pause(void) {
     return 0;
 }
 
-void fn_80274C90(s32 arg0) {
+void SFMPS_GetWrite(s32 arg0) {
     M2C_UNK SFLIB_SetErr();
     SFLIB_SetErr(arg0, 0xFF000D0B);
 }
 
-void fn_80274C9C(s32 arg0) {
+void SFMPS_AddWrite(s32 arg0) {
     M2C_UNK SFLIB_SetErr();
     SFLIB_SetErr(arg0, 0xFF000D0B);
 }
 
-void fn_80274CA8(s32 arg0) {
+void SFMPS_GetRead(s32 arg0) {
     M2C_UNK SFLIB_SetErr();
     SFLIB_SetErr(arg0, 0xFF000D0B);
 }
 
-void fn_80274CB4(s32 arg0) {
+void SFMPS_AddRead(s32 arg0) {
     M2C_UNK SFLIB_SetErr();
     SFLIB_SetErr(arg0, 0xFF000D0B);
 }
@@ -1133,8 +1133,8 @@ s32 fn_80274CC0(SFD_OBJ *arg0) {
     fn_802720B4(arg0);
     r28 = (s32)r27->f0;
     r29 = &p->bufs;
-    r31 = ((s32 (*)(s32, void *, s32, s32 *, s32 *))fn_8026C298)(r28, r29, p->bufs.len[0], &spC, &sp8);
-    r3 = ((s32 (*)(s32, void *, s32, s32 *, s32 *))fn_8026C298)(r28, r29->buf[1], r29->len[1], &spC, &sp8);
+    r31 = ((s32 (*)(s32, void *, s32, s32 *, s32 *))MPS_DecHd)(r28, r29, p->bufs.len[0], &spC, &sp8);
+    r3 = ((s32 (*)(s32, void *, s32, s32 *, s32 *))MPS_DecHd)(r28, r29->buf[1], r29->len[1], &spC, &sp8);
     if (r31 != 0 || r3 != 0) {
         err = SFLIB_SetErr((s32)arg0, 0xFF000D0D);
     } else {
@@ -1156,7 +1156,7 @@ s32 fn_80274DEC(SFD_OBJ *arg0) {
 s32 fn_80274DF8(S80274DF8 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK SFLIB_SetErr();
     M2C_UNK SFLIB_CheckHn();
-    M2C_UNK fn_8025A244(s32, s32, s32);
+    M2C_UNK MPV_SetCond(s32, s32, s32);
     s32 var_r3;
 
     if (arg0 == NULL) {
@@ -1170,7 +1170,7 @@ s32 fn_80274DF8(S80274DF8 *arg0, s32 arg1, s32 arg2) {
     if (arg1 == 5) {
         arg2 = 0;
     }
-    if (fn_8025A244(var_r3, arg1, arg2) != 0) {
+    if (MPV_SetCond(var_r3, arg1, arg2) != 0) {
         return SFLIB_SetErr(arg0, 0xFF000F12);
     }
     return 0;
@@ -1194,14 +1194,14 @@ s32 fn_80274EA8(S8026E948 *arg0, s32 *arg1, u32 arg2) {
     }
     var_r31 = arg1;
     for (var_r29 = 0; var_r29 < var_r28; var_r29++) {
-        fn_8025A310(temp_r30, var_r29, var_r31);
+        MPV_GetCond(temp_r30, var_r29, var_r31);
         var_r31 += 1;
     }
     return var_r28;
 }
 
 void fn_80274F40(S8026E948 *arg0, s32 *arg1, s32 arg2) {
-    M2C_UNK fn_8025A244(s32, s32, s32);
+    M2C_UNK MPV_SetCond(s32, s32, s32);
     s32 *var_r31;
     s32 temp_r30;
     s32 var_r29;
@@ -1210,7 +1210,7 @@ void fn_80274F40(S8026E948 *arg0, s32 *arg1, s32 arg2) {
     if (temp_r30 != 0) {
         var_r31 = arg1;
         for (var_r29 = 0; var_r29 < arg2; var_r29++) {
-            fn_8025A244(temp_r30, var_r29, *var_r31);
+            MPV_SetCond(temp_r30, var_r29, *var_r31);
             var_r31 += 1;
         }
     }
@@ -1224,28 +1224,28 @@ void fn_80274FBC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_r8->fD8C = arg1;
     temp_r8->fD88 = arg3;
     temp_r8->fD84 = arg2;
-    fn_8025A380(arg0, arg1, arg2, arg3);
+    MPV_SetMbCb(arg0, arg1, arg2, arg3);
 }
 
-s32 fn_8027DA1C(SFD_OBJ *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3);
+s32 SFPTS_WritePtsQue(SFD_OBJ *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3);
 
-s32 fn_8027DD24(SFD_OBJ *arg0, s32 arg1);
+s32 SFPTS_IsPtsQueFull(SFD_OBJ *arg0, s32 arg1);
 
 void SFSET_SetCond(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_80280CC4(s32 arg0, s32 arg1);
+s32 SFTRN_GetPrepFlg(s32 arg0, s32 arg1);
 
-void fn_80280CD4(s32 arg0, s32 arg1, s32 arg2);
+void SFTRN_SetTermFlg(s32 arg0, s32 arg1, s32 arg2);
 
 /* .rodata of this file (0x803D1BD8-0x803D1C28), in ROM order; after the code so that the functions see only their extern declarations */
 const void *const lbl_803D1BD8[16] = {
-    (const void *)fn_80272F0C, (const void *)fn_80272F64, (const void *)fn_80272F88, (const void *)fn_80274A44,
-    (const void *)fn_80274C1C, (const void *)fn_80274C70, (const void *)fn_80274C78, (const void *)fn_80274C80,
-    (const void *)fn_80274C88, (const void *)fn_80274C90, (const void *)fn_80274C9C, (const void *)fn_80274CA8,
-    (const void *)fn_80274CB4, (const void *)fn_80274CC0, 0, 0
+    (const void *)fn_80272F0C, (const void *)SFMPS_Finish, (const void *)fn_80272F88, (const void *)SFMPS_Create,
+    (const void *)SFMPS_Destroy, (const void *)fn_80274C70, (const void *)SFMPS_Start, (const void *)SFMPS_Stop,
+    (const void *)SFMPS_Pause, (const void *)SFMPS_GetWrite, (const void *)SFMPS_AddWrite, (const void *)SFMPS_GetRead,
+    (const void *)SFMPS_AddRead, (const void *)fn_80274CC0, 0, 0
 };
 __declspec(section ".rodata") s32 (*const lbl_803D1C18[4])(void *, s32, s32, s32, s32, s32, void *) = {
-    (s32 (*)(void *, s32, s32, s32, s32, s32, void *))fn_80273D0C, (s32 (*)(void *, s32, s32, s32, s32, s32, void *))fn_80273EA0, (s32 (*)(void *, s32, s32, s32, s32, s32, void *))fn_802740B4, (s32 (*)(void *, s32, s32, s32, s32, s32, void *))fn_80274308
+    (s32 (*)(void *, s32, s32, s32, s32, s32, void *))sfmps_CopyAudio, (s32 (*)(void *, s32, s32, s32, s32, s32, void *))sfmps_CopyVideo, (s32 (*)(void *, s32, s32, s32, s32, s32, void *))sfmps_CopyPrvate, (s32 (*)(void *, s32, s32, s32, s32, s32, void *))sfmps_CopyPadding
 };
 
 u8 lbl_80477598[2448] = {0};

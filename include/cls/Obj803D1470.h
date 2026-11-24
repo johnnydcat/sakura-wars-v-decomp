@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ803D1470_H
 #define CLS_OBJ803D1470_H
 #include "cri/sj.h"
-/* Obj803D1470: vtable lbl_803D1470 (CRI/text_802580C8.c); ctor/dtor fn_80258D30 */
+/* Obj803D1470: vtable dec_mbs_func (CRI/text_802580C8.c); ctor/dtor mpvhdec_DecPscSj */
 #define Obj803D1470_MEMBERS \
     u8 p0[0x980]; \
     u32 f980; \

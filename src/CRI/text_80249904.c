@@ -60,19 +60,19 @@ void fn_80249918(void *arg0, s32 arg1, void *arg2) {
     strcpy(arg0, arg2);
 }
 
-void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
+void CRICRW_Strncpy(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
     M2C_UNK strncpy(s32, s32, s32);
 
     strncpy(arg0, arg2, arg3);
 }
 
-void fn_8024992C(void *arg0, s32 arg1, void *arg2) {
+void CRICRW_Strcat(void *arg0, s32 arg1, void *arg2) {
     M2C_UNK strcat(void *, void *);
 
     strcat(arg0, arg2);
 }
 
-void fn_80249934(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
+void CRICRW_Strncat(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
     M2C_UNK strncat(s32, s32, s32);
 
     strncat(arg0, arg2, arg3);

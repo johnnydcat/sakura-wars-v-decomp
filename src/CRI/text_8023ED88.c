@@ -36,11 +36,11 @@ struct T_lbl_804552C4 { T_lbl_804552C4_MEMBERS };
     s8 f2;
 struct T_fn_8023F994_arg0 { T_fn_8023F994_arg0_MEMBERS };
 /* .bss of this file (0x804552B8-0x80456270), the ROM's objects in its order */
-s32 lbl_804552B8[1] = {0};
-s32 lbl_804552BC[1] = {0};          /* error callback */
-s32 lbl_804552C0[1] = {0};          /* its argument */
-T_lbl_804552C4 lbl_804552C4 = {0};
-Obj80411EE8 lbl_804552D0[40] = {0};       /* 40 slots of 0x64 */
+s32 gcg_ci_build_ptr[1] = {0};
+s32 gcg_ci_err_func[1] = {0};          /* error callback */
+s32 gcg_ci_err_obj[1] = {0};          /* its argument */
+T_lbl_804552C4 gcg_ci_debug = {0};
+Obj80411EE8 gcg_ci_obj[40] = {0};       /* 40 slots of 0x64 */
 extern s32 lbl_80456270[];            /* the next file's */
 extern u8 lbl_80456278[];
 
@@ -84,12 +84,12 @@ u8 *gcCiGetInterface(void) {
     u8 *buf;
 
     buf = lbl_80456278;
-    t = *(W8023ED88 *)lbl_804552B8;
-    *(W8023ED88 *)lbl_804552B8 = t;
+    t = *(W8023ED88 *)gcg_ci_build_ptr;
+    *(W8023ED88 *)gcg_ci_build_ptr = t;
     memset(buf, 0, 0x100);
-    lbl_804552BC[0] = 0;
-    lbl_804552C0[0] = 0;
-    memset(&lbl_804552C4, 0, 0xC);
+    gcg_ci_err_func[0] = 0;
+    gcg_ci_err_obj[0] = 0;
+    memset(&gcg_ci_debug, 0, 0xC);
     return ((u8 *)lbl_80411EE8);
 }
 #pragma push
@@ -102,13 +102,13 @@ void gcci_ExecOne(Obj80411EE8 *arg0) {
  if((s32)arg0->f2==2) {
  result=DVDGetCommandBlockStatus(&arg0->f28);
  arg0->fC=result;
- lbl_804552C4.f0=result;
+ gcg_ci_debug.f0=result;
  if(result == -1) goto error; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
  if(result == 0) goto complete;
  if(result == 10) goto partial;
  return;
  {
-error: arg0->f2=3; lbl_804552C4.f4=3; return;
+error: arg0->f2=3; gcg_ci_debug.f4=3; return;
  complete:
  size=arg0->f24*arg0->f10;
  DCInvalidateRange(arg0->f8,size);
@@ -123,7 +123,7 @@ error: arg0->f2=3; lbl_804552C4.f4=3; return;
  memset(tail,0,excess);
  DCStoreRange(tail,excess);
  }
- arg0->f2=1; lbl_804552C4.f4=1; return;
+ arg0->f2=1; gcg_ci_debug.f4=1; return;
  partial:
  received=DVDGetTransferredSize(&arg0->f28);
  DCInvalidateRange(arg0->f8,received);
@@ -134,7 +134,7 @@ error: arg0->f2=3; lbl_804552C4.f4=3; return;
  arg0->f2=0;
  arg0->f1C=completed;
  arg0->f20=bytes;
- lbl_804552C4.f4=0;
+ gcg_ci_debug.f4=0;
 
  }
  }
@@ -147,7 +147,7 @@ void gcCiExecServer(void) {
     Obj80411EE8 *var_r31;
     s32 var_r30;
 
-    var_r31 = lbl_804552D0;
+    var_r31 = gcg_ci_obj;
     var_r30 = 0;
     do {
         if ((s32) var_r31->f0 == 1) {
@@ -160,8 +160,8 @@ void gcCiExecServer(void) {
 
 void gcCiEntryErrFunc(s32 arg0, s32 arg1) {
 
-    lbl_804552BC[0] = arg0;
-    lbl_804552C0[0] = arg1;
+    gcg_ci_err_func[0] = arg0;
+    gcg_ci_err_obj[0] = arg1;
 }
 
 typedef struct Str803CD380 {
@@ -203,9 +203,9 @@ s32 gcCiGetFileSize(s32 arg0) {
     if (arg0 == 0) {
         base = lbl_803CD380.s0;
         msg = base;
-        cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
+        cb = (void (*)(s32, u8 *, s32)) gcg_ci_err_func[0];
         if (cb != NULL) {
-            cb(lbl_804552C0[0], msg, 0);
+            cb(gcg_ci_err_obj[0], msg, 0);
         }
         return 0;
     }
@@ -220,9 +220,9 @@ s32 gcCiGetFileSize(s32 arg0) {
     if (DVDOpen(buf, &st) == 0) {
         base = lbl_803CD380.s0;
         msg = base + 0x29;
-        cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
+        cb = (void (*)(s32, u8 *, s32)) gcg_ci_err_func[0];
         if (cb != NULL) {
-            cb(lbl_804552C0[0], msg, 0);
+            cb(gcg_ci_err_obj[0], msg, 0);
         }
         return 0;
     }
@@ -233,9 +233,9 @@ s32 gcCiGetFileSize(s32 arg0) {
     if (DVDClose(&st) == 0) {
         base = lbl_803CD380.s0;
         msg = base + 0x56;
-        cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
+        cb = (void (*)(s32, u8 *, s32)) gcg_ci_err_func[0];
         if (cb != NULL) {
-            cb(lbl_804552C0[0], msg, 0);
+            cb(gcg_ci_err_obj[0], msg, 0);
         }
         return 0;
     }
@@ -249,7 +249,7 @@ s32 strcat(void *, void *);
 u32 strlen(s8 *);
 s32 DVDOpen(void *, void *);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-u8 *base=(u8 *)lbl_804552B8;
+u8 *base=(u8 *)gcg_ci_build_ptr;
 Obj80411EE8 *slot,*slots;
 s32 i;
 Obj80411EE8 *p;
@@ -259,26 +259,26 @@ void (*cb)(s32,u8*,s32);
 u8 *msg;
 s32 v,block;
 if(!arg0) {
-cb=(*(void (**)(s32,u8*,s32))lbl_804552BC);
+cb=(*(void (**)(s32,u8*,s32))gcg_ci_err_func);
 msg=lbl_803CD380.s84;
-if(cb) cb(lbl_804552C0[0],msg,0);
+if(cb) cb(gcg_ci_err_obj[0],msg,0);
 return 0;
 }
 if(arg2) {
-cb=(*(void (**)(s32,u8*,s32))lbl_804552BC);
+cb=(*(void (**)(s32,u8*,s32))gcg_ci_err_func);
 msg=lbl_803CD380.sA6;
-if(cb) cb(lbl_804552C0[0],msg,0);
+if(cb) cb(gcg_ci_err_obj[0],msg,0);
 return 0;
 }
 slot=0;
-p=lbl_804552D0;
+p=gcg_ci_obj;
 for(i=0;i<40;p++,i++) {
-if((s8)p->f0==0) {slots=lbl_804552D0; slot=&slots[i]; break;}
+if((s8)p->f0==0) {slots=gcg_ci_obj; slot=&slots[i]; break;}
 }
 if(!slot) {
-cb=(*(void (**)(s32,u8*,s32))lbl_804552BC);
+cb=(*(void (**)(s32,u8*,s32))gcg_ci_err_func);
 msg=lbl_803CD380.sC8;
-if(cb) cb(lbl_804552C0[0],msg,0);
+if(cb) cb(gcg_ci_err_obj[0],msg,0);
 return 0;
 }
 strcpy(buf,lbl_80456278);
@@ -288,9 +288,9 @@ for(i=0;i<len;i++) {
 if(buf[i]=='\\') buf[i]='/';
 }
 if(DVDOpen(buf,&slot->f28)==0) {
-cb=(*(void (**)(s32,u8*,s32))lbl_804552BC);
+cb=(*(void (**)(s32,u8*,s32))gcg_ci_err_func);
 msg=lbl_803CD380.sF7;
-if(cb) cb(lbl_804552C0[0],msg,0);
+if(cb) cb(gcg_ci_err_obj[0],msg,0);
 memset(slot,0,0x64);
 return 0;
 }
@@ -334,9 +334,9 @@ s32 gcCiSeek(Obj80411EE8 *arg0, s32 arg1, s32 arg2) {
     if (arg0 == NULL) {
         base = lbl_803CD380.s0;
         msg = base + 0x118;
-        cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
+        cb = (void (*)(s32, u8 *, s32)) gcg_ci_err_func[0];
         if (cb != NULL) {
-            cb(lbl_804552C0[0], msg, 0);
+            cb(gcg_ci_err_obj[0], msg, 0);
         }
         return 0;
     }
@@ -367,9 +367,9 @@ s32 gcCiTell(Obj80411EE8 *arg0) {
     if (arg0 == NULL) {
         base = lbl_803CD380.s0;
         msg = base + 0x118;
-        cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
+        cb = (void (*)(s32, u8 *, s32)) gcg_ci_err_func[0];
         if (cb != NULL) {
-            cb(lbl_804552C0[0], msg, 0);
+            cb(gcg_ci_err_obj[0], msg, 0);
         }
         return 0;
     }
@@ -385,7 +385,7 @@ s32 gcCiReqRd(void *object, s32 arg1, s32 arg2)
   s32 DVDReadAsyncPrio(void *, s32, s32, s32, void (*)(void), s32);
   s32 DVDReadPrio(void *, s32, s32, s32, s32);
   void gcci_rd_cbfn(void);
-  u8 *base = (u8 *) lbl_804552B8;
+  u8 *base = (u8 *) gcg_ci_build_ptr;
   Obj80411EE8 *arg0= object;
   s32 i;
   s32 offset;
@@ -403,31 +403,31 @@ s32 gcCiReqRd(void *object, s32 arg1, s32 arg2)
   void (*cb)(s32, u8 *, void *);
   if (!arg0)
   {
-    cb = *((void (**)(s32, u8 *, void *)) lbl_804552BC);
+    cb = *((void (**)(s32, u8 *, void *)) gcg_ci_err_func);
     msg = lbl_803CD380.s118;
     if (cb)
     {
-      cb(lbl_804552C0[0], msg, 0);
+      cb(gcg_ci_err_obj[0], msg, 0);
     }
     return 0;
   }
   if (arg1 < 0)
   {
-    cb = *((void (**)(s32, u8 *, void *)) lbl_804552BC);
+    cb = *((void (**)(s32, u8 *, void *)) gcg_ci_err_func);
     msg = lbl_803CD380.s130;
     if (cb)
     {
-      cb(lbl_804552C0[0], msg, arg0);
+      cb(gcg_ci_err_obj[0], msg, arg0);
     }
     return 0;
   }
   if (!arg2)
   {
-    cb = *((void (**)(s32, u8 *, void *)) lbl_804552BC);
+    cb = *((void (**)(s32, u8 *, void *)) gcg_ci_err_func);
     msg = lbl_803CD380.s14E;
     if (cb)
     {
-      cb(lbl_804552C0[0], msg, arg0);
+      cb(gcg_ci_err_obj[0], msg, arg0);
     }
     return 0;
   }
@@ -450,21 +450,21 @@ s32 gcCiReqRd(void *object, s32 arg1, s32 arg2)
   {
     return 0;
   }
-  if (CriSlotReadingF4B4(lbl_804552D0))
+  if (CriSlotReadingF4B4(gcg_ci_obj))
   {
     return 0;
   }
   if (!arg1)
   {
     arg0->f2 = 1;
-    sub = &lbl_804552C4;
+    sub = &gcg_ci_debug;
     sub->f4 = 1;
     return 0;
   }
   arg0->f20 = 0;
   arg0->f8 = (void *)(arg2);
   arg0->f24 = arg1;
-  slot = lbl_804552D0;
+  slot = gcg_ci_obj;
   for (i = 0; i < 40; i++, slot++)
   {
     if (((s32) slot->f0) == 1)
@@ -483,7 +483,7 @@ s32 gcCiReqRd(void *object, s32 arg1, s32 arg2)
     if (block < 0)
     {
       arg0->f2 = 1;
-      sub = &lbl_804552C4;
+      sub = &gcg_ci_debug;
       sub->f4 = 1;
       return arg1;
     }
@@ -503,7 +503,7 @@ s32 gcCiReqRd(void *object, s32 arg1, s32 arg2)
     return 0;
   }
   arg0->f2 = 2;
-  lbl_804552C4.f4 = 2;
+  gcg_ci_debug.f4 = 2;
   return arg0->f24;
 }
 #pragma global_optimizer reset
@@ -528,33 +528,33 @@ Obj80411EE8 *arg0=object;
 s32 result;
 if (!arg0) {
 msg=lbl_803CD380.s118;
-cb=(*(void (**)(s32,u8*,void*))lbl_804552BC);
-if(cb) cb(lbl_804552C0[0],msg,0);
+cb=(*(void (**)(s32,u8*,void*))gcg_ci_err_func);
+if(cb) cb(gcg_ci_err_obj[0],msg,0);
 } else if(arg0->f2>1) {
 DVDGetCommandBlockStatus(&arg0->f28); DVDGetDriveStatus();
-sub=&lbl_804552C4; sub->f8=1;
+sub=&gcg_ci_debug; sub->f8=1;
 result=DVDCancel(&arg0->f28);
 sub->f8=0;
 if(result<0) {
 msg=lbl_803CD380.s16F;
-cb=(*(void (**)(s32,u8*,void*))lbl_804552BC);
-if(cb) cb(lbl_804552C0[0],msg,arg0);
+cb=(*(void (**)(s32,u8*,void*))gcg_ci_err_func);
+if(cb) cb(gcg_ci_err_obj[0],msg,arg0);
 } else {
 start=OSGetTick()/(*(u32*)0x800000F8/4/1000);
 wrap=-1-start;
 while(!CriIdle8023F7E4(state=arg0->fC)) {
 result=DVDGetCommandBlockStatus(&arg0->f28);
-arg0->fC=result; lbl_804552C4.f0=result;
+arg0->fC=result; gcg_ci_debug.f0=result;
 now=OSGetTick()/(*(u32*)0x800000F8/4/1000);
 elapsed=now>=start ? now-start : wrap+now;
 if((elapsed << __cntlzw(elapsed ^ 2000)) >> 31) {
 msg=lbl_803CD380.s18A;
-cb=(*(void (**)(s32,u8*,void*))lbl_804552BC);
-if(cb) cb(lbl_804552C0[0],msg,arg0);
+cb=(*(void (**)(s32,u8*,void*))gcg_ci_err_func);
+if(cb) cb(gcg_ci_err_obj[0],msg,arg0);
 break;
 }
 }
-arg0->f2=0; lbl_804552C4.f4=0;
+arg0->f2=0; gcg_ci_debug.f4=0;
 DVDGetCommandBlockStatus(&arg0->f28); DVDGetDriveStatus();
 }
 }
@@ -571,9 +571,9 @@ s32 gcCiGetStat(T_fn_8023F994_arg0 *arg0) {
     if (arg0 == NULL) {
         base = lbl_803CD380.s0;
         msg = base + 0x118;
-        cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
+        cb = (void (*)(s32, u8 *, s32)) gcg_ci_err_func[0];
         if (cb != NULL) {
-            cb(lbl_804552C0[0], msg, 0);
+            cb(gcg_ci_err_obj[0], msg, 0);
         }
         return 0;
     }
@@ -590,9 +590,9 @@ s32 gcCiGetSctLen(Obj80411EE8 *arg0) {
     if (arg0 == NULL) {
         base = lbl_803CD380.s0;
         msg = base + 0x1A7;
-        cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
+        cb = (void (*)(s32, u8 *, s32)) gcg_ci_err_func[0];
         if (cb != NULL) {
-            cb(lbl_804552C0[0], msg, 0);
+            cb(gcg_ci_err_obj[0], msg, 0);
         }
         return 0;
     }
@@ -611,15 +611,15 @@ u8 *base;
 u8 *msg;
 if (!arg0) {
 base=lbl_803CD380.s0; msg=base+0x1BF;
-cb=(void (*)(s32,u8 *,s32))lbl_804552BC[0];
-if(cb) cb(lbl_804552C0[0],msg,0);
+cb=(void (*)(s32,u8 *,s32))gcg_ci_err_func[0];
+if(cb) cb(gcg_ci_err_obj[0],msg,0);
 return;
 }
 old=arg0->f10;
 if(old % 32) {
 base=lbl_803CD380.s0; msg=base+0x1D7;
-cb=(void (*)(s32,u8 *,s32))lbl_804552BC[0];
-if(cb) cb(lbl_804552C0[0],msg,0);
+cb=(void (*)(s32,u8 *,s32))gcg_ci_err_func[0];
+if(cb) cb(gcg_ci_err_obj[0],msg,0);
 return;
 }
 count = arg0->f14;
@@ -643,9 +643,9 @@ s32 gcCiGetNumTr(Obj80411EE8 *arg0) {
     if (arg0 == NULL) {
         base = lbl_803CD380.s0;
         msg = base + 0x118;
-        cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
+        cb = (void (*)(s32, u8 *, s32)) gcg_ci_err_func[0];
         if (cb != NULL) {
-            cb(lbl_804552C0[0], msg, 0);
+            cb(gcg_ci_err_obj[0], msg, 0);
         }
         return 0;
     }

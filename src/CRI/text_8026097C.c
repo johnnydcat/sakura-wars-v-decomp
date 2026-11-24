@@ -5,35 +5,35 @@
 /* S_criProcess8026E334_8026097C: first parameter of criProcess8026E334 */
 /* pointee structs (pointer analysis, s58) */
 
-void fn_8026097C(void) {
+void MPVM2V_Init(void) {
 
 }
 
-void fn_80260980(void) {
+void MPVM2V_Finish(void) {
 
 }
 
-s32 fn_80260984(void) {
+s32 MPVM2V_Create(void) {
     return 0;
 }
 
-void fn_8026098C(void) {
+void MPVM2V_Destroy(void) {
 
 }
 
-void fn_80260990(void) {
+void MPVM2V_SetCond(void) {
 
 }
 
-void fn_80260994(void) {
+void MPVM2V_SetMbCb(void) {
 
 }
 
-s32 fn_80260998(void) {
+s32 MPVM2V_DecodePicAtr(void) {
     return -1;
 }
 
-s32 fn_802609A0(void) {
+s32 MPVM2V_DecodeFrm(void) {
     return -1;
 }
 

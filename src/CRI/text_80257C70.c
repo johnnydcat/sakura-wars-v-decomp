@@ -4,7 +4,7 @@
 /* structs of this unit (struct conversion, hgen) */
 /* T_S_criProcess8026E334_80257C70_20AC: what S_criProcess8026E334_80257C70.f20AC points to (struct conversion, step 5) */
 /* S_criProcess8026E334_80257C70: first parameter of criProcess8026E334 */
-/* S80257E4C: first parameter of fn_80257E4C */
+/* S80257E4C: first parameter of MPV_RequestStop */
 #define S80257E4C_MEMBERS \
     u8 p0[0xCFC]; \
     s32 fCFC; \
@@ -38,9 +38,9 @@ void fn_80256080(void *arg0);
 
 void fn_802560C0(void *arg0);
 
-s32 fn_80257BE8(void *arg0, s32 arg1);
+s32 MPVERR_SetCode(void *arg0, s32 arg1);
 
-void fn_80257C70(void) {
+void MPVFRM_Init(void) {
 
 }
 
@@ -54,22 +54,22 @@ typedef struct V_fn_80257C74_p {
     u8 pC34[0xC8];
     s32 fCFC;
 } V_fn_80257C74_p;
-s32 fn_80257C74(V_fn_80257C74_p *arg0, s32 arg1, T_fn_80257C74_q *arg2) {
-s32 fn_8025A390();
-s32 fn_802609A0();
+s32 MPV_DecodeFrmSj(V_fn_80257C74_p *arg0, s32 arg1, T_fn_80257C74_q *arg2) {
+s32 MPVLIB_CheckHn();
+s32 MPVM2V_DecodeFrm();
 void fn_8025DFEC();
-void fn_8025DEBC(void *);
+void MPVUMC_InitOutRfb(void *);
 s32 fn_8026B0B4(void *, s32);
 s32 ret;
 V_fn_80257C74_p *p = arg0;
 s32 a, b;
 T_fn_80257C74_q *q = arg2;
-if (fn_8025A390(p) != 0) return fn_80257BE8(0, 0xFF030209);
-if (p->fCFC == 2) return fn_802609A0(p, arg1, q);
+if (MPVLIB_CheckHn(p) != 0) return MPVERR_SetCode(0, 0xFF030209);
+if (p->fCFC == 2) return MPVM2V_DecodeFrm(p, arg1, q);
 a = p->fBE8;
 b = p->fBEC;
 p->fBF0 = *q;
-fn_8025DEBC(p);
+MPVUMC_InitOutRfb(p);
 fn_80256080(p);
 fn_802560C0(p);
 fn_802559B8(p);
@@ -83,22 +83,22 @@ q->f40 = p->fBF0.f40;
 return ret;
 }
 
-void fn_80257DA4(s32 arg0, s32 arg1) {
- M2C_UNK fn_80257BE8(); s32 fn_8025A390(); s32 fn_80259608(s32); s32 fn_80259860(s32,s32,s32);
+void MPV_SkipFrmSj(s32 arg0, s32 arg1) {
+ M2C_UNK MPVERR_SetCode(); s32 MPVLIB_CheckHn(); s32 MPV_GoNextDelimSj(s32); s32 fn_80259860(s32,s32,s32);
  s32 handle = arg0; s32 code; s32 status;
- if(fn_8025A390()){fn_80257BE8(0,0xFF03020A);return;}
+ if(MPVLIB_CheckHn()){MPVERR_SetCode(0,0xFF03020A);return;}
  code=0xFF030305;
- do {status=fn_80259608(arg1); if(!status)break; if(status&0xCC){code=0;break;}}while(fn_80259860(arg1,1,4)==4);
- fn_80257BE8(handle,code);
+ do {status=MPV_GoNextDelimSj(arg1); if(!status)break; if(status&0xCC){code=0;break;}}while(fn_80259860(arg1,1,4)==4);
+ MPVERR_SetCode(handle,code);
 }
 
-void fn_80257E4C(S80257E4C *arg0) {
-    M2C_UNK fn_80257BE8();
-    s32 fn_8025A390();
+void MPV_RequestStop(S80257E4C *arg0) {
+    M2C_UNK MPVERR_SetCode();
+    s32 MPVLIB_CheckHn();
     void fn_802609A8();
 
-    if (fn_8025A390() != 0) {
-        fn_80257BE8(NULL, 0xFF030211);
+    if (MPVLIB_CheckHn() != 0) {
+        MPVERR_SetCode(NULL, 0xFF030211);
         return;
     }
     arg0->fDA8 = 1;
@@ -107,17 +107,17 @@ void fn_80257E4C(S80257E4C *arg0) {
     }
 }
 
-s32 fn_80259608(s32 arg0);
+s32 MPV_GoNextDelimSj(s32 arg0);
 
 s32 fn_80259860(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_8025A390(void *arg0);
+s32 MPVLIB_CheckHn(void *arg0);
 
-void fn_8025DEBC(void *arg0);
+void MPVUMC_InitOutRfb(void *arg0);
 
 void fn_8025DFEC(void);
 
-s32 fn_802609A0(void);
+s32 MPVM2V_DecodeFrm(void);
 
 void fn_802609A8(void);
 

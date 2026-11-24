@@ -7,7 +7,7 @@
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 /* S_criProcess8026E334_802580C8: first parameter of criProcess8026E334 */
-/* S802581F8: first parameter of fn_802581F8, fn_80258594, fn_80258B68, fn_80259508 (merged: same object) */
+/* S802581F8: first parameter of MPV_GetPicUsr, mpvhdec_DecShcSj, mpvhdec_DecGscSj, mpvhdec_DecSeqUdsc (merged: same object) */
 /* a joint the analyzer copies chunks of one kind to, with a callback */
 typedef struct SfhSjEnt { SJ sj; void (*cb)(void *, s32); void *arg; } SfhSjEnt;
 #define S802581F8_MEMBERS \
@@ -99,24 +99,24 @@ void SJ_SplitChunk(SJCK *src, s32 max, SJCK *out, SJCK *rest);
 
 #pragma use_lmw_stmw on
 
-void fn_80256158(void *arg0, void **arg1);
+void MPVDEC_DecIpicMb(void *arg0, void **arg1);
 
-void fn_80256540(void *arg0, void **arg1);
+void MPVDEC_DecPpicMb(void *arg0, void **arg1);
 
 void fn_80256CB8(void *arg0, void **arg1);
 
-s32 fn_802573D0(u8 *arg0);
+s32 MPV_CheckDelim(u8 *arg0);
 
-s32 fn_80257470(s32 arg0, s32 arg1, s32 arg2);
+s32 MPV_SearchDelim(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_80257BE8(void *arg0, s32 arg1);
+s32 MPVERR_SetCode(void *arg0, s32 arg1);
 
-void fn_802580C8(void) {
-    extern void fn_8025DFF0();
+void MPVHDEC_Init(void) {
+    extern void MPVUMC_Intra();
     extern void fn_8025E1F4();
     extern void fn_8025E2F8();
     extern void fn_8025E3FC();
-    extern void fn_8025ED50();
+    extern void MPVUMC_PpicSkipped();
     extern void fn_8025F704();
 
     memset(lbl_80471E28, 0, 0x28);
@@ -125,37 +125,37 @@ void fn_802580C8(void) {
     memset(table802580C8D, 0, 0x28);
     memset(table802580C8E, 0, 0x28);
 
-    lbl_80471E28[0].fn[0][1] = fn_8025ED50;
-    lbl_80471E28[0].fn[0][2] = fn_8025ED50;
+    lbl_80471E28[0].fn[0][1] = MPVUMC_PpicSkipped;
+    lbl_80471E28[0].fn[0][2] = MPVUMC_PpicSkipped;
     lbl_80471E28[0].fn[0][3] = fn_8025F704;
-    table802580C8B[0].fn[0][1] = fn_8025DFF0;
-    table802580C8B[0].fn[0][2] = fn_8025DFF0;
-    table802580C8B[0].fn[0][3] = fn_8025DFF0;
-    table802580C8B[0].fn[0][4] = fn_8025DFF0;
-    table802580C8B[1].fn[0][1] = fn_8025DFF0;
-    table802580C8B[1].fn[0][2] = fn_8025DFF0;
-    table802580C8B[1].fn[0][3] = fn_8025DFF0;
-    table802580C8B[1].fn[0][4] = fn_8025DFF0;
+    table802580C8B[0].fn[0][1] = MPVUMC_Intra;
+    table802580C8B[0].fn[0][2] = MPVUMC_Intra;
+    table802580C8B[0].fn[0][3] = MPVUMC_Intra;
+    table802580C8B[0].fn[0][4] = MPVUMC_Intra;
+    table802580C8B[1].fn[0][1] = MPVUMC_Intra;
+    table802580C8B[1].fn[0][2] = MPVUMC_Intra;
+    table802580C8B[1].fn[0][3] = MPVUMC_Intra;
+    table802580C8B[1].fn[0][4] = MPVUMC_Intra;
     table802580C8C[0].fn[0][2] = fn_8025E1F4;
     table802580C8C[0].fn[0][3] = fn_8025E1F4;
     table802580C8D[0].fn[0][3] = fn_8025E2F8;
     table802580C8E[0].fn[0][3] = fn_8025E3FC;
 }
 
-void fn_802581CC(S802581F8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void MPV_SetUsrSj(S802581F8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     SfhSjEnt *p = &arg0->fD5C[arg1];
     p->sj = (SJ)arg2;
     p->cb = (void (*)(void *, s32))arg3;
     p->arg = (void *)arg4;
 }
 
-void fn_802581E4(S802581E4 *arg0, s32 arg1, s32 arg2) {
+void MPV_SetPicUsrBuf(S802581E4 *arg0, s32 arg1, s32 arg2) {
     arg0->fD8C = arg1;
     arg0->fD90 = arg2;
     arg0->fD94 = 0;
 }
 
-void fn_802581F8(S802581F8 *arg0, s32 *arg1, s32 *arg2) {
+void MPV_GetPicUsr(S802581F8 *arg0, s32 *arg1, s32 *arg2) {
     if (arg1 != NULL) {
         *arg1 = arg0->fD8C;
     }
@@ -164,39 +164,39 @@ void fn_802581F8(S802581F8 *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
-s32 fn_8025821C(s32 arg0p,void *arg1p) {
+s32 MPV_DecodePicAtrSj(s32 arg0p,void *arg1p) {
 S802581F8 *arg0 = (S802581F8 *)((void*)arg0p);
-s32 fn_8025A390();
+s32 MPVLIB_CheckHn();
 s32 fn_802584D4(S802584D4 *,SJCK *);
-s32 fn_80260998();
+s32 MPVM2V_DecodePicAtr();
 s32 fn_8025975C(S80256B18 *,s32,SJ);
-s32 fn_80258594(S802581F8 *,SJ);
-s32 fn_80258B68(S802581F8 *,SJ);
-s32 fn_80258D30(Obj803D1470 *,SJ);
+s32 mpvhdec_DecShcSj(S802581F8 *,SJ);
+s32 mpvhdec_DecGscSj(S802581F8 *,SJ);
+s32 mpvhdec_DecPscSj(Obj803D1470 *,SJ);
 s32 fn_80259190(S802581F8 *,SJ);
 s32 fn_80259260(S802581F8 *,SJ);
 SJCK range,copy;
 s32 ret,last,kind;
 SJ arg1=(SJ)arg1p;
-if(fn_8025A390(((void *)arg0))) return fn_80257BE8(NULL,0xFF03020C);
+if(MPVLIB_CheckHn(((void *)arg0))) return MPVERR_SetCode(NULL,0xFF03020C);
 arg0->fD94=0;
 SJ_GetChunk(arg1,1,0x7FFFFFFF,&range);
 SJ_UngetChunk(arg1,1,&range);
 copy=range;
-if(fn_802584D4(((void *)arg0),&copy)==2) return fn_80260998(((void *)arg0),arg1);
+if(fn_802584D4(((void *)arg0),&copy)==2) return MPVM2V_DecodePicAtr(((void *)arg0),arg1);
 last=0;
 for(;;) {
 ret=fn_8025975C(((void *)arg0),-1,arg1);
-if(ret) return fn_80257BE8(((void *)arg0),ret);
+if(ret) return MPVERR_SetCode(((void *)arg0),ret);
 SJ_GetChunk(arg1,1,0x7FFFFFFF,&range);
 SJ_UngetChunk(arg1,1,&range);
-if(range.len<4) kind=0; else kind=fn_802573D0(range.data);
+if(range.len<4) kind=0; else kind=MPV_CheckDelim(range.data);
 if(!kind || (kind&3)) break;
 if(kind&0x80) { ret=-2; break; }
 switch(kind) {
-case 0x40: last=0x40; fn_80258594(((void *)arg0),arg1); break;
-case 8: last=8; fn_80258B68(((void *)arg0),arg1); break;
-case 4: last=4; fn_80258D30(((void *)arg0),arg1); break;
+case 0x40: last=0x40; mpvhdec_DecShcSj(((void *)arg0),arg1); break;
+case 8: last=8; mpvhdec_DecGscSj(((void *)arg0),arg1); break;
+case 4: last=4; mpvhdec_DecPscSj(((void *)arg0),arg1); break;
 case 0x10: ((s32(*)(void*,SJ,s32))fn_80259190)(((void *)arg0),arg1,last); break;
 case 0x20: ((s32(*)(void*,SJ,s32))fn_80259260)(((void *)arg0),arg1,last); break;
 }
@@ -204,8 +204,8 @@ case 0x20: ((s32(*)(void*,SJ,s32))fn_80259260)(((void *)arg0),arg1,last); break;
 return ret;
 }
 
-s32 fn_80258420(s32 arg0, s32 *arg1, s32 *arg2) {
-    s32 fn_8025821C(s32, void *);
+s32 MPV_DecodePicAtr(s32 arg0, s32 *arg1, s32 *arg2) {
+    s32 MPV_DecodePicAtrSj(s32, void *);
     s32 ret;
     struct SJ_OBJ *obj;
 
@@ -213,7 +213,7 @@ s32 fn_80258420(s32 arg0, s32 *arg1, s32 *arg2) {
     if (obj == NULL) {
         return -1;
     }
-    ret = fn_8025821C(arg0, obj);
+    ret = MPV_DecodePicAtrSj(arg0, obj);
     *arg2 = arg1[1] - SJ_GetNumData(obj, 1);
     SJ_Destroy(obj);
     return ret;
@@ -222,8 +222,8 @@ s32 fn_80258420(s32 arg0, s32 *arg1, s32 *arg2) {
 s32 fn_802584D4(S802584D4 *arg0, SJCK *arg1);
 
 s32 fn_802584D4(S802584D4 *arg0, SJCK *arg1) {
-    s32 fn_802573D0();
-    s32 fn_80257470(s32, s32, M2C_UNK);
+    s32 MPV_CheckDelim();
+    s32 MPV_SearchDelim(s32, s32, M2C_UNK);
     s32 temp_r0;
     s32 temp_r3;
     s32 temp_r3_2;
@@ -233,15 +233,15 @@ s32 fn_802584D4(S802584D4 *arg0, SJCK *arg1) {
     if (temp_r0 != 0) {
         return temp_r0;
     }
-    temp_r3 = fn_80257470((s32)arg1->data, arg1->len, 0x40);
+    temp_r3 = MPV_SearchDelim((s32)arg1->data, arg1->len, 0x40);
     if (temp_r3 == 0) {
         return arg0->fCFC;
     }
     temp_r3_2 = temp_r3 + 4;
-    if (fn_80257470(temp_r3_2, arg1->len - (temp_r3_2 - (s32)arg1->data), -1) == 0) {
+    if (MPV_SearchDelim(temp_r3_2, arg1->len - (temp_r3_2 - (s32)arg1->data), -1) == 0) {
         return arg0->fCFC;
     }
-    temp_r3_3 = fn_802573D0();
+    temp_r3_3 = MPV_CheckDelim();
     if (temp_r3_3 & 0x10) {
         arg0->fCFC = 2;
     } else if (temp_r3_3 != 0) {
@@ -251,11 +251,11 @@ s32 fn_802584D4(S802584D4 *arg0, SJCK *arg1) {
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-s32 fn_80258594(S802581F8 *arg0, SJ arg1);
+s32 mpvhdec_DecShcSj(S802581F8 *arg0, SJ arg1);
 
-s32 fn_80258594(S802581F8 *arg0, SJ arg1) {
+s32 mpvhdec_DecShcSj(S802581F8 *arg0, SJ arg1) {
     void SJ_SplitChunk(SJCK *, s32, SJCK *, SJCK *);
-    void fn_802864A0(s32 *, s32 *, u32);
+    void UTY_MemcpyDword(s32 *, s32 *, u32);
     void fn_80286564(void *, s32, u32);
     extern s32 *lbl_80471DE8[];
     extern s32 *lbl_80471DF4[];
@@ -432,7 +432,7 @@ s32 fn_80258594(S802581F8 *arg0, SJ arg1) {
             arg0->f300[arg0->f9AC[i]] = b;
         }
     } else {
-        fn_802864A0((s32 *) arg0->f300, lbl_80471DF4[2], 0x10);
+        UTY_MemcpyDword((s32 *) arg0->f300, lbl_80471DF4[2], 0x10);
     }
     v = acc >> 0x1F;
     if (bits == 0x1F) {
@@ -479,9 +479,9 @@ s32 fn_80258594(S802581F8 *arg0, SJ arg1) {
     return 0;
 }
 
-s32 fn_80258B68(S802581F8 *arg0, SJ arg1);
+s32 mpvhdec_DecGscSj(S802581F8 *arg0, SJ arg1);
 
-s32 fn_80258B68(S802581F8 *arg0, SJ arg1) {
+s32 mpvhdec_DecGscSj(S802581F8 *arg0, SJ arg1) {
  
  SJCK out; u32 next; s32 bits; u32 word; u32 *p; u32 value; u32 *aligned; u32 first; u32 addr;
  arg0->fD58=2;
@@ -513,12 +513,12 @@ s32 fn_80258B68(S802581F8 *arg0, SJ arg1) {
  return 0;
 }
 
-s32 fn_80258D30(Obj803D1470 *arg0, SJ arg1);
+s32 mpvhdec_DecPscSj(Obj803D1470 *arg0, SJ arg1);
 
-s32 fn_80258D30(Obj803D1470 *arg0, SJ arg1)
+s32 mpvhdec_DecPscSj(Obj803D1470 *arg0, SJ arg1)
 {
   void SJ_SplitChunk(SJCK *, s32, SJCK *, SJCK *);
-  extern const u32 lbl_803D1470[6];
+  extern const u32 dec_mbs_func[6];
   SJCK sp8;
   u32 next;
   s32 bits;
@@ -719,7 +719,7 @@ s32 fn_80258D30(Obj803D1470 *arg0, SJ arg1)
   col = arg0->fB20;
   sel = ((u32) ((3 - t) | (t - 3))) >> 31;
   idx = mode * 4;
-  tableValue = *((u32 *) ((u8 *) lbl_803D1470 + idx));
+  tableValue = *((u32 *) ((u8 *) dec_mbs_func + idx));
   arg0->fC60 = tableValue;
   rowOff = sel * 0x14;
   tableIndex = idx + rowOff;
@@ -770,7 +770,7 @@ s32 fn_80258D30(Obj803D1470 *arg0, SJ arg1)
 s32 fn_80259190(S802581F8 *arg0, SJ arg1);
 
 s32 fn_80259190(S802581F8 *arg0, SJ arg1) {
-s32 fn_80259608(SJ);
+s32 MPV_GoNextDelimSj(SJ);
 SJCK rest;
 s32 ptr, aligned;
 SJ_GetChunk(arg1,1,0x7FFFFFFF,&arg0->fD2C);
@@ -779,34 +779,34 @@ aligned=ptr&~3;
 SJ_SplitChunk(&arg0->fD2C,aligned+(((ptr-aligned)*8+7)>>3)+4-ptr,&arg0->fD2C,&rest);
 SJ_PutChunk(arg1,0,&arg0->fD2C);
 SJ_UngetChunk(arg1,1,&rest);
-fn_80259608(arg1);
+MPV_GoNextDelimSj(arg1);
 return 0;
 }
 
 s32 fn_80259260(S802581F8 *arg0, SJ arg1);
 
 s32 fn_80259260(S802581F8 *arg0, SJ arg1) {
-s32 fn_80259608(SJ);
-s32 fn_80259358();
+s32 MPV_GoNextDelimSj(SJ);
+s32 mpvhdec_AnalyUd();
 SJCK rest;
 s32 ptr, aligned, result;
 SJ_GetChunk(arg1,1,0x7FFFFFFF,&arg0->fD2C);
 ptr=(s32)arg0->fD2C.data;
 aligned=ptr&~3;
-result=fn_80259358(arg0,ptr,arg0->fD2C.len);
+result=mpvhdec_AnalyUd(arg0,ptr,arg0->fD2C.len);
 SJ_SplitChunk(&arg0->fD2C,aligned+(((ptr-aligned)*8+7)>>3)+4-(s32)arg0->fD2C.data,&arg0->fD2C,&rest);
 SJ_PutChunk(arg1,0,&arg0->fD2C);
 SJ_UngetChunk(arg1,1,&rest);
-fn_80259608(arg1);
+MPV_GoNextDelimSj(arg1);
 return result;
 }
 
-s32 fn_80259358(S802581F8 *arg0, s32 arg1, s32 arg2);
+s32 mpvhdec_AnalyUd(S802581F8 *arg0, s32 arg1, s32 arg2);
 
-s32 fn_80259358(S802581F8 *arg0, s32 arg1, s32 arg2)
+s32 mpvhdec_AnalyUd(S802581F8 *arg0, s32 arg1, s32 arg2)
 {
-  s32 fn_802573D0(u8 *);
-  s32 fn_80259508(S802581F8 *, u8 *, s32);
+  s32 MPV_CheckDelim(u8 *);
+  s32 mpvhdec_DecSeqUdsc(S802581F8 *, u8 *, s32);
   M2C_UNK memcpy();
   SJCK sp10;
   SJCK sp8;
@@ -836,7 +836,7 @@ s32 fn_80259358(S802581F8 *arg0, s32 arg1, s32 arg2)
   n.value = self->fD58;
   while (i < (arg2 - 3))
   {
-    if (fn_802573D0(buf + i) != 0)
+    if (MPV_CheckDelim(buf + i) != 0)
     {
       break;
     }
@@ -849,7 +849,7 @@ s32 fn_80259358(S802581F8 *arg0, s32 arg1, s32 arg2)
   }
   if (n.value == 1)
   {
-    found.value = fn_80259508(self, buf, i);
+    found.value = mpvhdec_DecSeqUdsc(self, buf, i);
   }
   obj = self->fD5C[n.value].sj;
   if (obj != NULL)
@@ -885,9 +885,9 @@ s32 fn_80259358(S802581F8 *arg0, s32 arg1, s32 arg2)
   return ret.value;
 }
 
-s32 fn_80259508(S802581F8 *arg0, u8 *arg1, s32 arg2);
+s32 mpvhdec_DecSeqUdsc(S802581F8 *arg0, u8 *arg1, s32 arg2);
 
-s32 fn_80259508(S802581F8 *arg0, u8 *arg1, s32 arg2) {
+s32 mpvhdec_DecSeqUdsc(S802581F8 *arg0, u8 *arg1, s32 arg2) {
  s32 strncmp(void *, s8 *, s32);
  s32 atoi(u8 *);
  extern s8 lbl_803D1488[16];
@@ -906,16 +906,16 @@ s32 fn_80259508(S802581F8 *arg0, u8 *arg1, s32 arg2) {
    arg0->fD04 = atoi(p + 0x18);
    arg0->fD08 = atoi(p + 0x20);
   }
-  if (fn_802573D0(p) != 0) break;
+  if (MPV_CheckDelim(p) != 0) break;
  }
  if (arg0->fD00 == 8) ret = -1;
  if (arg0->fD00 == 9) ret = -1;
  return ret;
 }
 
-s32 fn_80259608(SJ arg0);
+s32 MPV_GoNextDelimSj(SJ arg0);
 
-s32 fn_80259608(SJ arg0) {
+s32 MPV_GoNextDelimSj(SJ arg0) {
 SJCK range,rest;
 s32 found,result;
 for(;;) {
@@ -925,14 +925,14 @@ SJ_UngetChunk(arg0,1,&range);
 result=0;
 break;
 }
-found=fn_80257470((s32)range.data,range.len,-1);
+found=MPV_SearchDelim((s32)range.data,range.len,-1);
 if(!found) {
 SJ_SplitChunk(&range,range.len-3,&range,&rest);
 SJ_PutChunk(arg0,0,&range);
 SJ_UngetChunk(arg0,1,&rest);
 continue;
 }
-result=fn_802573D0((u8 *)found);
+result=MPV_CheckDelim((u8 *)found);
 SJ_SplitChunk(&range,found-(s32)range.data,&range,&rest);
 SJ_PutChunk(arg0,0,&range);
 SJ_UngetChunk(arg0,1,&rest);
@@ -944,7 +944,7 @@ return result;
 s32 fn_8025975C(S80256B18 *arg0, s32 arg1, SJ arg2);
 
 s32 fn_8025975C(S80256B18 *arg0, s32 arg1, SJ arg2) {
-s32 fn_80259608(SJ);
+s32 MPV_GoNextDelimSj(SJ);
 SJCK pair;
 s32 status;
 s32 result;
@@ -959,7 +959,7 @@ arg0->fBEC++;
 result=-3;
 if(!active) result=-2;
 do {
-status=fn_80259608(arg2);
+status=MPV_GoNextDelimSj(arg2);
 if(!status) break;
 if(status&arg1) {result=0;break;}
 SJ_GetChunk(arg2,1,4,&pair);
@@ -977,26 +977,26 @@ s32 fn_80259860(SJ arg0, s32 arg1, s32 arg2) {
     return sp8[0].len;
 }
 
-void fn_802864A0(s32*,s32*,u32);
+void UTY_MemcpyDword(s32*,s32*,u32);
 void fn_80286564(void *, s32, u32);
 
-s32 fn_8025A390(void *arg0);
+s32 MPVLIB_CheckHn(void *arg0);
 
-void fn_8025DFF0(void *arg0);
+void MPVUMC_Intra(void *arg0);
 
 void fn_8025E1F4(void *arg0);
 
 void fn_8025E2F8(void *arg0);
 void fn_8025E3FC(void *arg0);
 
-void fn_8025ED50(void *arg0, s32 arg1);
+void MPVUMC_PpicSkipped(void *arg0, s32 arg1);
 
 void fn_8025F704(void *arg0, s32 arg1);
 
-s32 fn_80260998(void);
+s32 MPVM2V_DecodePicAtr(void);
 
 /* .rodata 0x803D1318-0x803D1550 (this file's constants, in ROM order) */
 
-const u32 lbl_803D1470[6] = { 0, (u32) fn_80256158, (u32) fn_80256540, (u32) fn_80256CB8, 0, 0 };
+const u32 dec_mbs_func[6] = { 0, (u32) MPVDEC_DecIpicMb, (u32) MPVDEC_DecPpicMb, (u32) fn_80256CB8, 0, 0 };
 __declspec(section ".rodata") s8 lbl_803D1488[0x10] = { 0x49, 0x44, 0x43, 0x50, 0x52, 0x45, 0x43, 0x0, 0x53, 0x54, 0x43, 0x43, 0x4f, 0x44, 0x45, 0x0 };
 

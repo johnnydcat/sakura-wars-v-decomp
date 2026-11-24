@@ -51,11 +51,11 @@ void fn_80248F78(void);
 
 void fn_8024D4C8(void);
 
-void fn_8024D4CC(void);
+void mwPlyRestoreRsc(void);
 
-s32 fn_8024DEC8(void *arg0);
+s32 MWSFLSC_IsFsStatErr(void *arg0);
 
-M2C_UNK fn_8024DF08(void *arg0, s32 arg1);
+M2C_UNK MWSFLSC_Pause(void *arg0, s32 arg1);
 
 void fn_8024DF94(void *arg0);
 
@@ -65,11 +65,11 @@ void MWSFSVM_GotoIdleBorder(void);
 
 s32 MWSTM_IsFsStatErr(void *arg0);
 
-s32 fn_8024E83C(s32 arg0);
+s32 MWSTM_GetReadFlg(s32 arg0);
 
 void MWSTM_SetFileRange(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-s32 fn_8024E8B8(s32 arg0);
+s32 MWSTM_ReqStart(s32 arg0);
 
 void MWSTM_ReqStop(s32 arg0);
 
@@ -81,23 +81,23 @@ MWSFD_LIBWORK *MWSFLIB_GetLibWorkPtr(void);
 
 s32 mwPlySfdStart(void *arg0);
 
-void fn_8025227C(void *arg0);
+void mwPlyTermSupply(void *arg0);
 
 void fn_80252AF8(void *arg0);
 
 void mwPlyPause(void *arg0, s32 arg1);
 
-void fn_80252F64(void *arg0);
+void mwPlyChkSupply(void *arg0);
 
-s32 fn_80253128(s32 arg0);
+s32 MWSFD_IsEndPrepareStop(s32 arg0);
 
 s32 mwPlyGetSfdHn(void *arg0);
 
-s32 fn_80253308(void *arg0);
+s32 MWSFD_GetStmHn(void *arg0);
 
 s32 MWSFD_IsEnableHndl(MWPLY_OBJ *arg0);
 
-void fn_802534A4(void *arg0);
+void MWSFSET_ExecSetCyclicFrameOutput(void *arg0);
 
 void fn_8025382C(void *arg0);
 
@@ -111,7 +111,7 @@ s32 fn_80253930(MWPLY_OBJ *arg0) {
  p=arg0->file_sj;
  if(p) SJ_Reset(p);
  MWSTM_SetFileRange(arg0->stm,arg0->x4E8,arg0->x4F4,arg0->x4F8,arg0->x4FC);
- if(fn_8024E8B8(arg0->stm)==-1) {
+ if(MWSTM_ReqStart(arg0->stm)==-1) {
  arg0->stat=4;
  MWSFLIB_SetErrCode(-102);
  MWSFSVM_Error((s32)"E211141 MWSTM_ReqStart: can't start '%s'",arg0->x4E8);
@@ -122,7 +122,7 @@ s32 fn_80253930(MWPLY_OBJ *arg0) {
  return 1;
 }
 
-void fn_80253A08(MWPLY_OBJ *arg0) {
+void mwlSfdExecDecSvrPlaying(MWPLY_OBJ *arg0) {
     s32 fn_8027E3D0(void *);
     s32 fn_8025493C(MWPLY_OBJ *, s32);
     s32 MWSST_GetStat(void *);
@@ -183,7 +183,7 @@ return result;
 
 s32 MWSFSVR_MainThrdProc(s32 arg0) {
  void fn_8024DF94(void *);
- void fn_802546D4(s32);
+ void mwPlyExecRequestServer(s32);
  s32 MWSFSVR_DecodeServer(s32);
  extern MWSFD_TRREC lbl_80413474;
  extern MWSFD_TRREC lbl_804132CC;
@@ -225,7 +225,7 @@ s32 MWSFSVR_MainThrdProc(s32 arg0) {
  for(i=0;i<8;i++,p++) if(p) fn_8024DF94(p);
  }
  }
- fn_802546D4(arg0);
+ mwPlyExecRequestServer(arg0);
  if(MWSFLIB_GetLibWorkPtr()->main_decode==1) {
  obj=lbl_8046E738[0];
  if(obj) obj->vt->f24(obj,&lbl_80413474.in);
@@ -350,8 +350,8 @@ s32 mwPlyExecSvrHndl(MWPLY_OBJ *arg0) {
 s32 mwSfdExecSvrHndl(MWPLY_OBJ *arg0);
 
 s32 mwSfdExecSvrHndl(MWPLY_OBJ *arg0) {
- s32 fn_8027B170(s32); s32 fn_8027B134(void *); s32 fn_8027E3D0(void *);
- s32 fn_8027C098(void *); s32 fn_8025493C(MWPLY_OBJ *,s32); void fn_80254C5C(s32 *);
+ s32 SFD_ExecOne(s32); s32 fn_8027B134(void *); s32 fn_8027E3D0(void *);
+ s32 fn_8027C098(void *); s32 fn_8025493C(MWPLY_OBJ *,s32); void MWSST_SetLnkSw(s32 *);
  void *handle, *other;
  s32 state, result;
  arg0->mwply_svr_flg=1;
@@ -359,7 +359,7 @@ s32 mwSfdExecSvrHndl(MWPLY_OBJ *arg0) {
  handle=(void *)arg0->sfd;
  lbl_80471D90[0]=arg0;
  arg0->sfd_svr_flg=1;
- fn_8027B170((s32)handle);
+ SFD_ExecOne((s32)handle);
  if(arg0->uni_sj) arg0->x53C=fn_802448E0(arg0->uni_sj,1);
  else arg0->x53C=0;
  state=arg0->stat;
@@ -370,7 +370,7 @@ s32 mwSfdExecSvrHndl(MWPLY_OBJ *arg0) {
  switch(state) {
  case 1:
  other=(void *)arg0->sfd;
- fn_802534A4(arg0);
+ MWSFSET_ExecSetCyclicFrameOutput(arg0);
  if(arg0->x4F0!=1) {
  if(arg0->sst[0].used==1 || arg0->sst[1].used==1)fn_8025382C(arg0);
  else if(fn_8027E3D0((void *)arg0->sfd)==3) {
@@ -381,21 +381,21 @@ s32 mwSfdExecSvrHndl(MWPLY_OBJ *arg0) {
  if(result==4 || result==6)arg0->stat=2;
  }
  break;
- case 2:fn_80253A08(arg0);break;
+ case 2:mwlSfdExecDecSvrPlaying(arg0);break;
  }
  if((void *)arg0->stm && MWSTM_IsFsStatErr((void *)arg0->stm)!=0)arg0->stat=4;
- if((void *)arg0->lsc && fn_8024DEC8((void *)arg0->lsc)==1)arg0->stat=4;
+ if((void *)arg0->lsc && MWSFLSC_IsFsStatErr((void *)arg0->lsc)==1)arg0->stat=4;
  if((u32)(arg0->stat-1)<=1) {
  if((s32)arg0->linkstm_req==1 && LSC_GetNumStm((void *)arg0->lsc)==0) {
- fn_8025227C(arg0);arg0->linkstm_req=0;
+ mwPlyTermSupply(arg0);arg0->linkstm_req=0;
  }
- if((s8)arg0->linkstm==0 && (s8)arg0->linkstm_req==0 && LSC_GetNumStm((void *)arg0->lsc)==0)fn_80252F64(arg0);
+ if((s8)arg0->linkstm==0 && (s8)arg0->linkstm_req==0 && LSC_GetNumStm((void *)arg0->lsc)==0)mwPlyChkSupply(arg0);
  }
  state=arg0->stat;
  if(state!=0 && state!=3) {
  if(fn_8027C098((void*)mwPlyGetSfdHn(arg0))==1) {
- if(fn_8025493C(arg0,0))fn_80254C5C((s32*)(&arg0->sst[0]));
- if(fn_8025493C(arg0,1))fn_80254C5C((s32*)(&arg0->sst[1]));
+ if(fn_8025493C(arg0,0))MWSST_SetLnkSw((s32*)(&arg0->sst[0]));
+ if(fn_8025493C(arg0,1))MWSST_SetLnkSw((s32*)(&arg0->sst[1]));
  }
  }
  }
@@ -455,7 +455,7 @@ void mwlSfdSleepDecSvr(MWPLY_OBJ *arg0) {
         arg0->sleep_bdr = 0;
     }
     temp_r3_2->svr_bdr = 0;
-    fn_8024D4CC();
+    mwPlyRestoreRsc();
     if ((s32) arg0->mwply_svr_flg == 1) {
         var_r29 = 0;
 loop_6:
@@ -480,21 +480,21 @@ loop_6:
 }
 
 void fn_80254634(void *arg0) {
-    fn_8024DF08(arg0, 1);
-    MWSTM_ReqStop(fn_80253308(arg0));
+    MWSFLSC_Pause(arg0, 1);
+    MWSTM_ReqStop(MWSFD_GetStmHn(arg0));
 }
 
-s32 fn_80254670(void *arg0) {
-    return fn_8024E83C(fn_80253308(arg0)) != 1;
+s32 MWSFD_IsFsBdr(void *arg0) {
+    return MWSTM_GetReadFlg(MWSFD_GetStmHn(arg0)) != 1;
 }
 
-void fn_802546A4(s32 arg0) {
+void MWSFD_SetProhibitServer(s32 arg0) {
     MWSFLIB_GetLibWorkPtr()->x34F0 = arg0;
 }
 
-void fn_802546D4(s32 arg0);
+void mwPlyExecRequestServer(s32 arg0);
 
-void fn_802546D4(s32 arg0) {
+void mwPlyExecRequestServer(s32 arg0) {
  MWSFD_LIBWORK *MWSFLIB_GetLibWorkPtr(void);
  void fn_80252AF8();
  s32 fn_80253930(MWPLY_OBJ *);
@@ -509,7 +509,7 @@ void fn_802546D4(s32 arg0) {
  for(i=0;i<8;i++,p++) {
  if(p) {
  if(p->x4F0==1 && fn_80253930(p)==1) p->x4F0=0;
- if(p->x678==1 && fn_80253128((s32)p)==1) fn_80252AF8(p);
+ if(p->x678==1 && MWSFD_IsEndPrepareStop((s32)p)==1) fn_80252AF8(p);
  }
  }
  }
@@ -575,7 +575,7 @@ s32 fn_8025493C(MWPLY_OBJ *arg0, s32 arg1) {
 
 s32 MWSST_GetStat(void *arg0_);
 
-void fn_80254C5C(s32 *arg0);
+void MWSST_SetLnkSw(s32 *arg0);
 
 s32 fn_80272E84(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
@@ -583,7 +583,7 @@ void fn_8027B104(void);
 
 s32 fn_8027B134(void *arg0);
 
-s32 fn_8027B170(s32 arg0);
+s32 SFD_ExecOne(s32 arg0);
 
 s32 fn_8027C098(void *arg0);
 

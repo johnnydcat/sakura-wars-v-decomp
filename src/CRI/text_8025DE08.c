@@ -3,8 +3,8 @@
 /* structs of this unit (struct conversion, hgen) */
 /* T_S_criProcess8026E334_8025DE08_20AC: what S_criProcess8026E334_8025DE08.f20AC points to (struct conversion, step 5) */
 /* S_criProcess8026E334_8025DE08: first parameter of criProcess8026E334 */
-/* S8025DEBC: first parameter of fn_8025DEBC */
-/* S8025DFF0: first parameter of fn_8025DFF0, fn_8025E1F4, fn_8025E2F8, fn_8025E3FC, fn_8025E518, fn_8025ED50, fn_8025F704 */
+/* S8025DEBC: first parameter of MPVUMC_InitOutRfb */
+/* S8025DFF0: first parameter of MPVUMC_Intra, fn_8025E1F4, fn_8025E2F8, fn_8025E3FC, mpvumc_OneReadMb, MPVUMC_PpicSkipped, fn_8025F704 */
 typedef struct T_fn_8025E518_arg4 T_fn_8025E518_arg4;
 typedef struct T_fn_8025E518_arg3 T_fn_8025E518_arg3;
 typedef struct T_fn_8025E518_sub T_fn_8025E518_sub;
@@ -86,7 +86,7 @@ struct T_fn_8025E67C_arg1 { T_fn_8025E67C_arg1_MEMBERS };
     u8 pCE4[0x8]; \
     s32 fCEC;
 typedef struct S8025DFF0 { S8025DFF0_MEMBERS } S8025DFF0;
-/* S8025E83C: first parameter of fn_8025E83C, fn_8025E67C */
+/* S8025E83C: first parameter of mpvumc_BiMakeMb, mpvumc_OneMakeMb */
 /* pointee structs (pointer analysis, s58) */
 
 static inline void CriOffsets8025E2F8(s32 *offsets, s32 x, s32 y, s16 *size) {
@@ -96,7 +96,7 @@ static inline void CriOffsets8025E2F8(s32 *offsets, s32 x, s32 y, s16 *size) {
  offsets[1]=y16+x16*size[1];
 }
 
-void fn_8025A3F0(void *arg0);
+void MPVMC08_OneRef1p_TuneC(void *arg0);
 
 void fn_8025A8D0(void *arg0);
 void fn_8025AD5C(void *arg0);
@@ -107,8 +107,8 @@ void fn_8025AF9C(void *arg0);
 
 /* This file's data (.rodata 0x803D1600-0x803D1648, .bss 0x80473A00-0x80473E58). */
 
-void *lbl_80473A00[8];
-void *lbl_80473A20[8];
+void *mpvumc_oneref[8];
+void *mpvumc_oneref_y[8];
 
  /* forward, inverse */
 void fn_8025DE0C(void);
@@ -118,38 +118,38 @@ void fn_8025DE08(void) {
 }
 
 void fn_8025DE0C(void) {
-    extern void fn_8025A3F0();
+    extern void MPVMC08_OneRef1p_TuneC();
     extern void fn_8025A8D0();
     extern void fn_8025AD5C();
     extern void fn_8025AF9C();
     extern void fn_8025F81C();
     extern void fn_8025FE6C();
     extern void fn_80260324();
-    extern void fn_8026077C();
+    extern void MPVMC16_OneRef4p_TuneC();
 
-    lbl_80473A00[0] = fn_8025A3F0;
-    lbl_80473A00[1] = fn_8025AD5C;
-    lbl_80473A00[2] = fn_8025A8D0;
-    lbl_80473A00[3] = fn_8025AF9C;
-    lbl_80473A00[4] = fn_8025A3F0;
-    lbl_80473A00[5] = fn_8025AD5C;
-    lbl_80473A00[6] = fn_8025A8D0;
-    lbl_80473A00[7] = fn_8025A8D0;
-    lbl_80473A20[0] = fn_8025F81C;
-    lbl_80473A20[1] = fn_80260324;
-    lbl_80473A20[2] = fn_8025FE6C;
-    lbl_80473A20[3] = fn_8026077C;
-    lbl_80473A20[4] = fn_8025F81C;
-    lbl_80473A20[5] = fn_80260324;
-    lbl_80473A20[6] = fn_8025FE6C;
-    lbl_80473A20[7] = fn_8025FE6C;
+    mpvumc_oneref[0] = MPVMC08_OneRef1p_TuneC;
+    mpvumc_oneref[1] = fn_8025AD5C;
+    mpvumc_oneref[2] = fn_8025A8D0;
+    mpvumc_oneref[3] = fn_8025AF9C;
+    mpvumc_oneref[4] = MPVMC08_OneRef1p_TuneC;
+    mpvumc_oneref[5] = fn_8025AD5C;
+    mpvumc_oneref[6] = fn_8025A8D0;
+    mpvumc_oneref[7] = fn_8025A8D0;
+    mpvumc_oneref_y[0] = fn_8025F81C;
+    mpvumc_oneref_y[1] = fn_80260324;
+    mpvumc_oneref_y[2] = fn_8025FE6C;
+    mpvumc_oneref_y[3] = MPVMC16_OneRef4p_TuneC;
+    mpvumc_oneref_y[4] = fn_8025F81C;
+    mpvumc_oneref_y[5] = fn_80260324;
+    mpvumc_oneref_y[6] = fn_8025FE6C;
+    mpvumc_oneref_y[7] = fn_8025FE6C;
 }
 
-void fn_8025DEB8(void) {
+void MPVUMC_Finish(void) {
 
 }
 
-void fn_8025DEBC(S8025DFF0 *arg0) {
+void MPVUMC_InitOutRfb(S8025DFF0 *arg0) {
     s32 v5, v6, v7;
     s16 b, a;
     s32 s9, s10, v0;
@@ -200,10 +200,10 @@ void fn_8025DFEC(void) {
 
 }
 
-static void fn_8025E06C(s16 *src, u32 *blk, u8 *table);
-/* permuter-derived source (register colouring of the block-address set-up); fn_8025E06C does the lookups */
+static void mpvumc_OutputIntra6blk(s16 *src, u32 *blk, u8 *table);
+/* permuter-derived source (register colouring of the block-address set-up); mpvumc_OutputIntra6blk does the lookups */
 #pragma opt_propagation off
-void fn_8025DFF0(S8025DFF0 *arg0)
+void MPVUMC_Intra(S8025DFF0 *arg0)
 {
   short new_var;
   s32 a;
@@ -240,14 +240,14 @@ void fn_8025DFF0(S8025DFF0 *arg0)
   {
     arg0->fAA0.f2C = (y + ((arg0->fC42) * 8)) + 8;
     ;
-    fn_8025E06C((s16 *) arg0, (u32 *) (((u8 *) arg0) + 0xAA0), arg0->f9C0);
+    mpvumc_OutputIntra6blk((s16 *) arg0, (u32 *) (((u8 *) arg0) + 0xAA0), arg0->f9C0);
   }
 }
 #pragma opt_propagation reset
 #define Q8025E06C(o,d) { u8 p0, p1, p2, p3; p0 = table[src[o+0]]; p1 = table[src[o+1]]; p2 = table[src[o+2]]; p3 = table[src[o+3]]; \
  dst[d+0] = p0; dst[d+1] = p1; dst[d+2] = p2; dst[d+3] = p3; }
 #define ROW8025E06C(o) Q8025E06C(o,0) Q8025E06C(o+4,4)
-static void fn_8025E06C(s16 *src, u32 *blk, u8 *table) {
+static void mpvumc_OutputIntra6blk(s16 *src, u32 *blk, u8 *table) {
     s32 stride; s32 n; u8 *dst; s32 i; struct { u32 *p; } b;
     b.p = blk + 1;
     for (n = 6; n > 0; n--) {
@@ -274,14 +274,14 @@ static void fn_8025E06C(s16 *src, u32 *blk, u8 *table) {
 #pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_8025E1F4(S8025DFF0 *arg0) {
-void fn_8025E518();
-void fn_8025E67C(S8025E83C *,void *,s32);
+void mpvumc_OneReadMb();
+void mpvumc_OneMakeMb(S8025E83C *,void *,s32);
 s32 offsets[2];
 s32 a,b,c,e,d;
 s32 a8,b8;
 T_fn_8025E67C_arg1 *q2;
 CriOffsets8025E2F8(offsets,arg0->fCDC,arg0->fCE0,&arg0->fBF0.fC);
-fn_8025E518(arg0,(s32)arg0->fA90.f8,offsets,&arg0->fBF0,&arg0->fC90);
+mpvumc_OneReadMb(arg0,(s32)arg0->fA90.f8,offsets,&arg0->fBF0,&arg0->fC90);
 q2=&arg0->fAA0;
 a=arg0->fCDC;
 b=arg0->fCE0;
@@ -297,18 +297,18 @@ e=d+arg0->fC42*8;
 q2->f1C=d+8;
 q2->f24=e;
 q2->f2C=e+8;
-fn_8025E67C(&arg0->fA90,q2,arg0->fCEC);
+mpvumc_OneMakeMb(&arg0->fA90,q2,arg0->fCEC);
 }
 
 void fn_8025E2F8(S8025DFF0 *arg0) {
- void fn_8025E518();
- void fn_8025E67C(S8025E83C *,void *,s32);
+ void mpvumc_OneReadMb();
+ void mpvumc_OneMakeMb(S8025E83C *,void *,s32);
  s32 offsets[2];
  s32 a,b,c,e,d;
  s32 a8,b8;
  T_fn_8025E67C_arg1 *q2;
  CriOffsets8025E2F8(offsets,arg0->fCDC,arg0->fCE0,&arg0->fC00.fC);
- fn_8025E518(arg0,(s32)arg0->fA90.f8,offsets,&arg0->fC00,&arg0->fCB4);
+ mpvumc_OneReadMb(arg0,(s32)arg0->fA90.f8,offsets,&arg0->fC00,&arg0->fCB4);
  q2=&arg0->fAA0;
  a=arg0->fCDC;
  b=arg0->fCE0;
@@ -324,19 +324,19 @@ void fn_8025E2F8(S8025DFF0 *arg0) {
  q2->f1C=d+8;
  q2->f24=e;
  q2->f2C=e+8;
- fn_8025E67C(&arg0->fA90,q2,arg0->fCEC);
+ mpvumc_OneMakeMb(&arg0->fA90,q2,arg0->fCEC);
 }
 
 void fn_8025E3FC(S8025DFF0 *arg0) {
-void fn_8025E518();
-void fn_8025E83C(S8025E83C *,void *,s32);
+void mpvumc_OneReadMb();
+void mpvumc_BiMakeMb(S8025E83C *,void *,s32);
 s32 offsets[2];
 s32 a,b,c,e,d;
 s32 a8,b8;
 T_fn_8025E67C_arg1 *dst;
 CriOffsets8025E2F8(offsets,arg0->fCDC,arg0->fCE0,&arg0->fBF0.fC);
-fn_8025E518(arg0,(s32)arg0->fA90.f8,offsets,&arg0->fBF0,&arg0->fC90);
-fn_8025E518(arg0,(s32)arg0->fA90.fC,offsets,&arg0->fC00,&arg0->fCB4);
+mpvumc_OneReadMb(arg0,(s32)arg0->fA90.f8,offsets,&arg0->fBF0,&arg0->fC90);
+mpvumc_OneReadMb(arg0,(s32)arg0->fA90.fC,offsets,&arg0->fC00,&arg0->fCB4);
 dst=&arg0->fAA0;
 a=arg0->fCDC;
 b=arg0->fCE0;
@@ -352,14 +352,14 @@ e=d+arg0->fC42*8;
 dst->f1C=d+8;
 dst->f24=e;
 dst->f2C=e+8;
-fn_8025E83C(&arg0->fA90,dst,arg0->fCEC);
+mpvumc_BiMakeMb(&arg0->fA90,dst,arg0->fCEC);
 }
 #pragma opt_propagation reset
 
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void fn_8025E518(S8025DFF0 *arg0,s32 arg1,s32 *arg2,T_fn_8025E518_arg3 *arg3,T_fn_8025E518_arg4 *arg4);
-void fn_8025E518(S8025DFF0 *arg0,s32 arg1,s32 *arg2,T_fn_8025E518_arg3 *arg3,T_fn_8025E518_arg4 *arg4) {
+void mpvumc_OneReadMb(S8025DFF0 *arg0,s32 arg1,s32 *arg2,T_fn_8025E518_arg3 *arg3,T_fn_8025E518_arg4 *arg4);
+void mpvumc_OneReadMb(S8025DFF0 *arg0,s32 arg1,s32 *arg2,T_fn_8025E518_arg3 *arg3,T_fn_8025E518_arg4 *arg4) {
 
 typedef void (*McFn)(void *);
 u8 *tf;
@@ -410,8 +410,8 @@ m16=mode*16;
 a1=arg2[1];
 yb=(y*8)&8;
 a0=arg2[0];
-bg=(u8 *)lbl_80473A20;
-bf=(u8 *)lbl_80473A00;
+bg=(u8 *)mpvumc_oneref_y;
+bf=(u8 *)mpvumc_oneref;
 tg=bg+m16;
 tf=bf+m16;
 hxs=(s32)hx>>2;
@@ -454,8 +454,8 @@ sub->f28=ptr+(dy+stride1);
 g(sub);
 }
 #pragma pop
-void fn_8025E67C(S8025E83C *arg0,void *arg,s32 flags);
-void fn_8025E67C(S8025E83C *arg0,void *arg,s32 flags) {
+void mpvumc_OneMakeMb(S8025E83C *arg0,void *arg,s32 flags);
+void mpvumc_OneMakeMb(S8025E83C *arg0,void *arg,s32 flags) {
  u32 *arg1=(u32*)arg;
  u8 *table; u8 *dst; u32 *src; s16 *delta; u32 stride; s32 block,i;
  delta=arg0->f4;src=arg0->f8;table=arg0->f0;
@@ -486,8 +486,8 @@ void fn_8025E67C(S8025E83C *arg0,void *arg,s32 flags) {
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void fn_8025E83C(S8025E83C *arg0, void *arg1, s32 arg2);
-void fn_8025E83C(S8025E83C *arg0, void *arg1, s32 arg2) {
+void mpvumc_BiMakeMb(S8025E83C *arg0, void *arg1, s32 arg2);
+void mpvumc_BiMakeMb(S8025E83C *arg0, void *arg1, s32 arg2) {
     /* optimizer-off code: statements are in the original's (hand-scheduled) instruction order */
     u32 a0;
     u8 *clip;
@@ -822,8 +822,8 @@ void fn_8025E83C(S8025E83C *arg0, void *arg1, s32 arg2) {
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-void fn_8025ED50(S8025DFF0 *arg0, s32 arg1) {
-void fn_8025EE60(s32 *, T_fn_8025E518_arg3 *, T_fn_8025E518_arg3 *);
+void MPVUMC_PpicSkipped(S8025DFF0 *arg0, s32 arg1) {
+void mpvumc_PpicSkipMb(s32 *, T_fn_8025E518_arg3 *, T_fn_8025E518_arg3 *);
 s32 pos[2];
 s32 end;
 s32 row8, row16, col16, col8;
@@ -846,7 +846,7 @@ col8=arg0->fCE0*8;
 col16=arg0->fCE0*16;
 pos[0] = col8 + row8 * arg0->fBF0.fC;
 pos[1] = col16 + row16 * arg0->fBF0.fE;
-fn_8025EE60(pos,&arg0->fBF0,&arg0->fC00);
+mpvumc_PpicSkipMb(pos,&arg0->fBF0,&arg0->fC00);
 if (++arg0->fCE0 >= arg0->fB64) {
 arg0->fCE0 = 0;
 arg0->fCDC++;
@@ -854,8 +854,8 @@ arg0->fCDC++;
 }
 }
 #pragma pop
-void fn_8025EE60(s32 *arg0, T_fn_8025E518_arg3 *arg1, T_fn_8025E518_arg3 *arg2);
-void fn_8025EE60(s32 *arg0, T_fn_8025E518_arg3 *arg1, T_fn_8025E518_arg3 *arg2) {
+void mpvumc_PpicSkipMb(s32 *arg0, T_fn_8025E518_arg3 *arg1, T_fn_8025E518_arg3 *arg2);
+void mpvumc_PpicSkipMb(s32 *arg0, T_fn_8025E518_arg3 *arg1, T_fn_8025E518_arg3 *arg2) {
     s32 off;
     s32 n; s32 cn;
     u8 *d;
@@ -960,5 +960,5 @@ void fn_8025FE6C(void *arg0);
 
 void fn_80260324(void *arg0);
 
-void fn_8026077C(void *arg0);
+void MPVMC16_OneRef4p_TuneC(void *arg0);
 

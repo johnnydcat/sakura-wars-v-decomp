@@ -1,7 +1,7 @@
 #ifndef CLS_CRIHDR80282EF4_H
 #define CLS_CRIHDR80282EF4_H
 /* CriEnt80282EF4: one 0x40-byte entry of the header's table (26 entries at +0x180); the fields are big-endian
-   byte strings read by fn_80282404(field, width) */
+   byte strings read by SFHLOCAL_GetNbyteL(field, width) */
 typedef struct CriEnt80282EF4 {
     u8 p0[0x18];
     u8 f18;

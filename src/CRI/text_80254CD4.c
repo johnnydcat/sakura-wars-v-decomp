@@ -14,7 +14,7 @@ typedef struct MWSST_ENTRY {
     MWSST_IF *ifc;
     s32 refs;
 } MWSST_ENTRY;
-MWSST_ENTRY lbl_80471D98[2] = {0};
+MWSST_ENTRY mwsstmng[2] = {0};
 
 s32 SJRBF_Create(s32, s32, s32);
 
@@ -55,7 +55,7 @@ void MWSST_StartSj(MWSST_OBJ *arg0) {
     s32 temp_r0;
     s32 temp_r4;
 
-    if (lbl_80471D98[arg0->kind].ifc == NULL) {
+    if (mwsstmng[arg0->kind].ifc == NULL) {
         var_r0 = 0;
     } else if (arg0->used != 1) {
         var_r0 = 0;
@@ -81,7 +81,7 @@ void MWSST_Stop(MWSST_OBJ *arg0) {
     MWSST_IF *temp_r5;
     s32 temp_r0;
 
-    if (lbl_80471D98[arg0->kind].ifc == NULL) {
+    if (mwsstmng[arg0->kind].ifc == NULL) {
         var_r0 = 0;
     } else if (arg0->used != 1) {
         var_r0 = 0;
@@ -109,7 +109,7 @@ s32 MWSST_GetStat(void *arg0_) {
     s32 temp_r0;
 
     var_r5 = 0;
-    if (lbl_80471D98[arg0->kind].ifc == NULL) {
+    if (mwsstmng[arg0->kind].ifc == NULL) {
         var_r0 = 0;
     } else if (arg0->used != 1) {
         var_r0 = 0;
@@ -136,7 +136,7 @@ void MWSST_Pause(MWSST_OBJ *arg0, s32 arg1) {
     MWSST_IF *temp_r4;
     s32 temp_r0;
 
-    if (lbl_80471D98[arg0->kind].ifc == NULL) {
+    if (mwsstmng[arg0->kind].ifc == NULL) {
         var_r0 = 0;
     } else if (arg0->used != 1) {
         var_r0 = 0;
@@ -162,7 +162,7 @@ void MWSST_SetOutVol(void *arg0_, s32 arg1) {
     MWSST_IF *temp_r4;
     s32 temp_r0;
 
-    if (lbl_80471D98[arg0->kind].ifc == NULL) {
+    if (mwsstmng[arg0->kind].ifc == NULL) {
         var_r0 = 0;
     } else if (arg0->used != 1) {
         var_r0 = 0;
@@ -187,7 +187,7 @@ void MWSST_GetOutVol(MWSST_OBJ *arg0, s32 arg1) {
     MWSST_IF *temp_r4;
     s32 temp_r0;
 
-    if (lbl_80471D98[arg0->kind].ifc == NULL) {
+    if (mwsstmng[arg0->kind].ifc == NULL) {
         var_r0 = 0;
     } else if (arg0->used != 1) {
         var_r0 = 0;
@@ -206,13 +206,13 @@ void MWSST_GetOutVol(MWSST_OBJ *arg0, s32 arg1) {
     }
 }
 
-void fn_80254C5C(MWSST_OBJ *arg0) {
+void MWSST_SetLnkSw(MWSST_OBJ *arg0) {
     void (*temp_r12)(s32);
     s32 var_r0;
     MWSST_IF *temp_r4;
     s32 temp_r0;
 
-    if (lbl_80471D98[arg0->kind].ifc == NULL) {
+    if (mwsstmng[arg0->kind].ifc == NULL) {
         var_r0 = 0;
     } else if (arg0->used != 1) {
         var_r0 = 0;
@@ -234,7 +234,7 @@ void fn_80254C5C(MWSST_OBJ *arg0) {
 
 s32 MWSST_Create(MWPLY_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  s32 a,b,c; MWSST_OBJ *obj; MWSST_IF *table; MWSST_ENTRY *entry; s32 result;
- entry=&lbl_80471D98[arg1];table=entry->ifc;
+ entry=&mwsstmng[arg1];table=entry->ifc;
  if(!table)return 0;
  if(table) {
  if(entry->refs==0) {void (*init)(void)=table->x00;if(init)init();}
@@ -259,10 +259,10 @@ s32 MWSST_Create(MWPLY_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  obj->hn=result;obj->used=1;return result;
 }
 
-void fn_80254E74(MWPLY_OBJ *arg0, s32 arg1) {
+void MWSST_Reset(MWPLY_OBJ *arg0, s32 arg1) {
 MWSST_OBJ *p=&arg0->sst[arg1];
 SJ obj=(SJ)p->sj;
-MWSST_IF *entry=lbl_80471D98[p->kind].ifc;
+MWSST_IF *entry=mwsstmng[p->kind].ifc;
 s32 valid;
 MWSST_IF *cbobj;
 void (*cb)(s32);
@@ -287,13 +287,13 @@ obj->vtbl->Reset(obj);
 
 void fn_80254F70(MWSST_OBJ *arg0) {
  MWSST_ENTRY *entry; s32 handle; SJ resource; MWSST_IF *table; s32 valid;
- entry=&lbl_80471D98[arg0->kind];
+ entry=&mwsstmng[arg0->kind];
  if(!entry->ifc)valid=0;else if(arg0->used!=1)valid=0;else valid=arg0->hn!=0;
  if(valid==1) {
  handle=arg0->hn;resource=(SJ)arg0->sj;
  if(handle) {
  MWSFSVM_GotoIdleBorder();
- if(!lbl_80471D98[arg0->kind].ifc)valid=0;else if(arg0->used!=1)valid=0;else valid=arg0->hn!=0;
+ if(!mwsstmng[arg0->kind].ifc)valid=0;else if(arg0->used!=1)valid=0;else valid=arg0->hn!=0;
  if(valid==1) {
  s32 h=arg0->hn;table=arg0->ifc;
  if(h&&table) {void (*stop)(s32)=table->Stop;if(stop)stop(h);}
@@ -317,7 +317,7 @@ void fn_80254F70(MWSST_OBJ *arg0) {
 
 M2C_UNK fn_8025511C(void *arg0, s32 arg1) {
 
-    lbl_80471D98[arg1].ifc = arg0;
+    mwsstmng[arg1].ifc = arg0;
 }
 
 void fn_80255130(MWPLY_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {

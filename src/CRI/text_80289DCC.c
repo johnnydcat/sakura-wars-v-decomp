@@ -46,9 +46,9 @@ typedef struct RofsDirStrings {
 
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
 
-void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
+void CRICRW_Strncpy(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 
-void fn_8024992C(void *arg0, s32 arg1, void *arg2);
+void CRICRW_Strcat(void *arg0, s32 arg1, void *arg2);
 
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
@@ -92,7 +92,7 @@ s32 fn_80289DCC(u8 *arg0, void *arg1) {
     if (!(e->flags & 2)) {
         len -= 2;
     }
-    fn_80249920((s32) e->name, 0x20, (s32) rec->name, len);
+    CRICRW_Strncpy((s32) e->name, 0x20, (s32) rec->name, len);
     e->name[len] = 0;
     if (e->flags & 2) {
         if (e->name[0] == 0) {
@@ -259,7 +259,7 @@ s32 fn_8028A3D0(s32 arg0, s32 arg1, void *arg2) {
     extern RofsDirStrings lbl_803D2880;
     s32 strcmp(const s8 *, s32);
     void fn_80249918(void *, s32, void *);
-    void fn_8024992C(void *, s32, void *);
+    void CRICRW_Strcat(void *, s32, void *);
     void fn_8028FE8C(u8 *);
     u8 sp208[0x200];
     u8 sp8[0x200];
@@ -291,7 +291,7 @@ s32 fn_8028A3D0(s32 arg0, s32 arg1, void *arg2) {
     }
     dot = 0;
 done:
-    if (dot != 1) fn_8024992C(sp8, 0x200, lbl_803D2880.dot);
+    if (dot != 1) CRICRW_Strcat(sp8, 0x200, lbl_803D2880.dot);
     while (lo <= hi) {
         mid = (lo + hi) >> 1;
         entry = &base[mid];

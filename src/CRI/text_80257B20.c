@@ -4,7 +4,7 @@
 #include "cls/S80256B18.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_80257B20: first parameter of criProcess8026E334 */
-/* S80257B24: first parameter of fn_80257B24 */
+/* S80257B24: first parameter of MPVERR_InitErrInf */
 #define S80257B24_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -27,7 +27,7 @@ void fn_80257B20(void) {
 
 }
 
-void fn_80257B24(S80257B24 *arg0) {
+void MPVERR_InitErrInf(S80257B24 *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
     arg0->f8 = 0;
@@ -36,7 +36,7 @@ void fn_80257B24(S80257B24 *arg0) {
 }
 
 s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
-    s32 fn_8025A390();
+    s32 MPVLIB_CheckHn();
     s32 *var_r4;
     HookOwner57B40 owner;
     owner = *(HookOwner57B40 *)&arg0;
@@ -44,7 +44,7 @@ s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
     if (owner.address == 0) {
         var_r4 = (s32 *) lbl_80471E10;
     } else {
-        if (fn_8025A390() != 0) {
+        if (MPVLIB_CheckHn() != 0) {
             lbl_80471E10[2] = (void *) 0xFF030203;
             if (lbl_80471E10[0] != NULL) {
                 ((void (*)(s32, s32)) lbl_80471E10[0])((s32) lbl_80471E10[1], 0xFF030203);
@@ -62,7 +62,7 @@ typedef struct V_fn_80257BE8_arg0 {
     u8 p0[0xBDC];
     void (*fBDC)(s32);
 } V_fn_80257BE8_arg0;
-s32 fn_80257BE8(S80256B18 *arg0, s32 arg1) {
+s32 MPVERR_SetCode(S80256B18 *arg0, s32 arg1) {
     V_fn_80257BE8_arg0 *self = (V_fn_80257BE8_arg0 *)arg0;
     extern void *lbl_80471E10[];
     void (*temp_r12)(s32);
@@ -87,5 +87,5 @@ s32 fn_80257BE8(S80256B18 *arg0, s32 arg1) {
     return arg1;
 }
 
-s32 fn_8025A390(void *arg0);
+s32 MPVLIB_CheckHn(void *arg0);
 

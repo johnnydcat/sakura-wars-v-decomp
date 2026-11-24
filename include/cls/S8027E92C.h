@@ -1,6 +1,6 @@
 #ifndef CLS_S8027E92C_H
 #define CLS_S8027E92C_H
-/* S8027E92C: first parameter of fn_8027E92C */
+/* S8027E92C: first parameter of SFTIM_InitHn */
 #define S8027E92C_MEMBERS \
     u8 p0[0x50]; \
     s32 f50; \

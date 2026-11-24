@@ -9,7 +9,7 @@
 #include "cls/S80282E88.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_802822F0: first parameter of criProcess8026E334 */
-/* S802822F0: first parameter of fn_802822F0, fn_80282D64 (merged) */
+/* S802822F0: first parameter of fn_802822F0, SFH_AnlyElemPicRate (merged) */
 #define S802822F0_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -97,20 +97,20 @@ s32 fn_80282314(SFD_OBJ *arg0, s32 *arg1) {
  return 0;
 }
 
-u32 fn_80282404(void *arg0, s32 arg1) {
+u32 SFHLOCAL_GetNbyteL(void *arg0, s32 arg1) {
  s32 value = 0;
  s32 i;
  for(i=arg1-1;i>=0;i--) value=(value<<8)|((u8 *)arg0)[i];
  return value;
 }
-s32 fn_802824F0(arg0, arg1) u8 *arg0; s32 arg1; {
+s32 SFHLOCAL_GetNbyteB(arg0, arg1) u8 *arg0; s32 arg1; {
  s32 value = 0;
  s32 i;
  for (i = 0; i < arg1; i++) value = (value << 8) | arg0[i];
  return value;
 }
 
-u64 fn_802825C0(arg0, arg1) void *arg0; s32 arg1; {
+u64 SFHLOCAL_GetNbyteB64(arg0, arg1) void *arg0; s32 arg1; {
     u64 value;
     u8 *p;
     s32 i;
@@ -123,9 +123,9 @@ u64 fn_802825C0(arg0, arg1) void *arg0; s32 arg1; {
     return value;
 }
 
-s32 fn_80282748(s32 arg0, s32 arg1);
-s32 fn_80282748(s32 arg0, s32 arg1);
-s32 fn_80282748(s32 arg0, s32 arg1) {
+s32 SFHLOCAL_GetSizeofMember(s32 arg0, s32 arg1);
+s32 SFHLOCAL_GetSizeofMember(s32 arg0, s32 arg1);
+s32 SFHLOCAL_GetSizeofMember(s32 arg0, s32 arg1) {
     return arg1 - arg0;
 }
 
@@ -139,7 +139,7 @@ M2C_UNK fn_80282764(void) {
     return lbl_8048A020[0]--;
 }
 
-void *fn_80282778(s32 arg0, s32 arg1, T_fn_80282778_ret *arg2) {
+void *SFH_Create(s32 arg0, s32 arg1, T_fn_80282778_ret *arg2) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void *ret = NULL;
 
@@ -156,21 +156,21 @@ void *fn_80282778(s32 arg0, s32 arg1, T_fn_80282778_ret *arg2) {
     return ret;
 }
 
-void fn_8028280C(void *arg0) {
+void SFH_Destroy(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
     memset(arg0, 0, 0x18);
 }
 
-s32 fn_80282818(S8024D19C *arg0,s32 *arg1) {
+s32 SFH_IsSfdHeader(S8024D19C *arg0,s32 *arg1) {
 s32 fn_80282EF4(void *,s32 *);
 s32 fn_802831D4(void *,s32,s32 *);
 s32 fn_80283394(void *,s32 *,s32 *);
 s32 fn_802833AC(void *,s32 *,s32 *);
 s32 fn_80284D18(void *,s32 *);
 s32 fn_802852A8(void *,s32,s32 *);
-s32 fn_8028541C(void *,s32 *,s32 *);
-s32 fn_802854AC(void *,s32 *,s32 *);
+s32 SFHVER2_AnlyHdrSfhVer(void *,s32 *,s32 *);
+s32 SFHVER2_AnlyHdrModuleVer(void *,s32 *,s32 *);
 s32 sp20,sp1C,sp18,sp14,sp10,spC,sp8;
 sp20=0;sp1C=0;sp18=0;sp14=0;sp10=0;spC=0;*arg1=0;
 if(arg0->f8<0x800) {arg0->f0=-1;return 0;}
@@ -181,8 +181,8 @@ if(!fn_802833AC(arg0,&sp10,&spC)) {sp10=0;spC=0;}
 arg0->f0=2;
 } else if ((fn_80284D18)(arg0,&sp8) != 0) {
 fn_802852A8(arg0,(s32)&sp20,&sp1C);
-if(!fn_8028541C(arg0,&sp18,&sp14)) return 0;
-if(!fn_802854AC(arg0,&sp10,&spC)) return 0;
+if(!SFHVER2_AnlyHdrSfhVer(arg0,&sp18,&sp14)) return 0;
+if(!SFHVER2_AnlyHdrModuleVer(arg0,&sp10,&spC)) return 0;
 arg0->f0=2;
 }
 if(arg0->f0!=2) {arg0->f0=-1;return 0;}
@@ -193,7 +193,7 @@ arg0->f14=spC+sp10*100;
 return 1;
 }
 
-s32 fn_802829DC(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_IsExistStmId(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80282FA8(void *, u32, s32 *);
     s32 fn_80284F58(void *, s32, s32 *);
     s32 state;
@@ -208,7 +208,7 @@ s32 fn_802829DC(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     return 0;
 }
 
-s32 fn_80282A00(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_IsEffFtrInf(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80283044(void *, s32, s32 *);
     s32 fn_80284FB0(void *, s32, s32 *);
     s32 state;
@@ -223,7 +223,7 @@ s32 fn_80282A00(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     return 0;
 }
 
-s32 fn_80282A24(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyHdrToolVer(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_802831D4(void *, s32, s32 *);
     s32 fn_802852A8(void *, s32, s32 *);
     s32 state;
@@ -238,14 +238,14 @@ s32 fn_80282A24(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     return 0;
 }
 
-s32 fn_80282A48(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_802833C0();
+s32 SFH_AnlyHdrSiz(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHVER1_AnlyHdrSiz();
     s32 fn_8028553C(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
     if (state < 200) {
-        return fn_802833C0(arg0, arg1, arg2);
+        return SFHVER1_AnlyHdrSiz(arg0, arg1, arg2);
     }
     if (state < 300) {
         return fn_8028553C(arg0, arg1, arg2);
@@ -253,14 +253,14 @@ s32 fn_80282A48(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     return 0;
 }
 
-s32 fn_80282A6C(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_80283420();
+s32 SFH_AnlyPackType(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHVER1_AnlyPackType();
     s32 fn_8028559C();
     s32 state;
 
     state = arg0->f10;
     if (state < 200) {
-        return fn_80283420(arg0, arg1, arg2);
+        return SFHVER1_AnlyPackType(arg0, arg1, arg2);
     }
     if (state < 300) {
         return fn_8028559C(arg0, arg1, arg2);
@@ -268,14 +268,14 @@ s32 fn_80282A6C(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     return 0;
 }
 
-s32 fn_80282A90(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_80283480();
+s32 SFH_AnlyPketSizLen(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHVER1_AnlyPketSizLen();
     s32 fn_802855AC();
     s32 state;
 
     state = arg0->f10;
     if (state < 200) {
-        return fn_80283480(arg0, arg1, arg2);
+        return SFHVER1_AnlyPketSizLen(arg0, arg1, arg2);
     }
     if (state < 300) {
         return fn_802855AC(arg0, arg1, arg2);
@@ -283,146 +283,146 @@ s32 fn_80282A90(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     return 0;
 }
 
-s32 fn_80282AB4(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_802834E0();
-    s32 fn_802855BC(void *, s32, s32 *);
+s32 SFH_AnlyPackSiz(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHVER1_AnlyPackSiz();
+    s32 SFHVER2_AnlyPackSiz(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
     if (state < 200) {
-        return fn_802834E0(arg0, arg1, arg2);
+        return SFHVER1_AnlyPackSiz(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_802855BC(arg0, arg1, arg2);
+        return SFHVER2_AnlyPackSiz(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282AD8(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_80283540();
-    s32 fn_8028561C();
+s32 SFH_AnlyNumElemTot(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHVER1_AnlyNumElemTot();
+    s32 SFHVER2_AnlyNumElemTot();
     s32 state;
 
     state = arg0->f10;
     if (state < 200) {
-        return fn_80283540(arg0, arg1, arg2);
+        return SFHVER1_AnlyNumElemTot(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_8028561C(arg0, arg1, arg2);
+        return SFHVER2_AnlyNumElemTot(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282AFC(S8024D19C *arg0, s32 *out) {
-    s32 fn_802835A0();
-    s32 fn_8028567C();
+s32 SFH_AnlyNumElemAud(S8024D19C *arg0, s32 *out) {
+    s32 SFHVER1_AnlyNumElemAud();
+    s32 SFHVER2_AnlyNumElemAud();
     s32 state = arg0->f10;
-    if (state < 200) return fn_802835A0(arg0, out);
-    if (state < 300) return fn_8028567C(arg0, out);
+    if (state < 200) return SFHVER1_AnlyNumElemAud(arg0, out);
+    if (state < 300) return SFHVER2_AnlyNumElemAud(arg0, out);
     return 0;
 }
 
-s32 fn_80282B20(S8024D19C *arg0, s32 *out) {
-    s32 fn_80283600();
-    s32 fn_802856DC();
+s32 SFH_AnlyNumElemVid(S8024D19C *arg0, s32 *out) {
+    s32 SFHVER1_AnlyNumElemVid();
+    s32 SFHVER2_AnlyNumElemVid();
     s32 state = arg0->f10;
-    if (state < 200) return fn_80283600(arg0, out);
-    if (state < 300) return fn_802856DC(arg0, out);
+    if (state < 200) return SFHVER1_AnlyNumElemVid(arg0, out);
+    if (state < 300) return SFHVER2_AnlyNumElemVid(arg0, out);
     return 0;
 }
 
-s32 fn_80282B44(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_80283660();
-    s32 fn_8028573C(void *, s32, s32 *);
+s32 SFH_AnlyNumElemPrv(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHVER1_AnlyNumElemPrv();
+    s32 SFHVER2_AnlyNumElemPrv(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
     if (state < 200) {
-        return fn_80283660(arg0, arg1, arg2);
+        return SFHVER1_AnlyNumElemPrv(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_8028573C(arg0, arg1, arg2);
+        return SFHVER2_AnlyNumElemPrv(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282B68(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_802836C0();
-    s32 fn_8028579C(void *, s32, s32 *);
+s32 SFH_AnlyByteRate(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHVER1_AnlyByteRate();
+    s32 SFHVER2_AnlyByteRate(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
     if (state < 200) {
-        return fn_802836C0(arg0, arg1, arg2);
+        return SFHVER1_AnlyByteRate(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_8028579C(arg0, arg1, arg2);
+        return SFHVER2_AnlyByteRate(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282B8C(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_80283734();
-    s32 fn_802857FC(void *, s32, s32 *);
+s32 SFH_AnlyMaxPlyLenAud(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHVER1_AnlyMaxPlyLenAud();
+    s32 SFHVER2_AnlyMaxPlyLenAud(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
     if (state < 200) {
-        return fn_80283734(arg0, arg1, arg2);
+        return SFHVER1_AnlyMaxPlyLenAud(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_802857FC(arg0, arg1, arg2);
+        return SFHVER2_AnlyMaxPlyLenAud(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282BB0(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_80283794();
-    s32 fn_8028585C(void *, s32, s32 *);
+s32 SFH_AnlyMaxPlyLenVid(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHVER1_AnlyMaxPlyLenVid();
+    s32 SFHVER2_AnlyMaxPlyLenVid(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
     if (state < 200) {
-        return fn_80283794(arg0, arg1, arg2);
+        return SFHVER1_AnlyMaxPlyLenVid(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_8028585C(arg0, arg1, arg2);
+        return SFHVER2_AnlyMaxPlyLenVid(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282BD4(S8024D19C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_802837F4();
-    s32 fn_802858BC();
+s32 SFH_AnlyMaxFrmNum(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHVER1_AnlyMaxFrmNum();
+    s32 SFHVER2_AnlyMaxFrmNum();
     s32 state;
 
     state = arg0->f10;
     if (state < 200) {
-        return fn_802837F4(arg0, arg1, arg2);
+        return SFHVER1_AnlyMaxFrmNum(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_802858BC(arg0, arg1, arg2);
+        return SFHVER2_AnlyMaxFrmNum(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282BF8(S80282BF8 *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_80283854();
-    s32 fn_8028591C();
+s32 SFH_AnlyMaxPicSiz(S80282BF8 *arg0, s32 arg1, s32 *arg2) {
+    s32 SFHVER1_AnlyMaxPicSiz();
+    s32 SFHVER2_AnlyMaxPicSiz();
     s32 state;
 
     state = arg0->f10;
     if (state < 200) {
-        return fn_80283854(arg0, arg1, arg2);
+        return SFHVER1_AnlyMaxPicSiz(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_8028591C(arg0, arg1, arg2);
+        return SFHVER2_AnlyMaxPicSiz(arg0, arg1, arg2);
     }
     return 0;
 }
 
 s32 fn_80282C1C(S80282C1C *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_8028597C();
+    s32 SFHVER2_AnlyFileSize();
     s32 state;
 
     state = arg0->f10;
@@ -430,14 +430,14 @@ s32 fn_80282C1C(S80282C1C *arg0, s32 arg1, s32 *arg2) {
         return 0;
     }
     if (state < 300) {
-        return fn_8028597C(arg0, arg1, arg2);
+        return SFHVER2_AnlyFileSize(arg0, arg1, arg2);
     }
     return 0;
 }
 
 s32 fn_80282C44(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_802838C8(void *, s32, s32 *);
-    s32 fn_802859F8(void *, s32, s32 *);
+    s32 SFHVER2_AnlyElemCodecAud(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -445,14 +445,14 @@ s32 fn_80282C44(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_802838C8(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_802859F8(arg0, arg1, arg2);
+        return SFHVER2_AnlyElemCodecAud(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282C68(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyElemCodecAud(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80283A24(void *, s32, s32 *);
-    s32 fn_80285B00(void *, s32, s32 *);
+    s32 SFHVER2_AnlyElemLayer(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -460,14 +460,14 @@ s32 fn_80282C68(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_80283A24(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_80285B00(arg0, arg1, arg2);
+        return SFHVER2_AnlyElemLayer(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282C8C(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyElemLayer(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80283B60(void *, s32, s32 *);
-    s32 fn_80285BCC(void *, s32, s32 *);
+    s32 SFHVER2_AnlyElemChNum(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -475,14 +475,14 @@ s32 fn_80282C8C(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_80283B60(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_80285BCC(arg0, arg1, arg2);
+        return SFHVER2_AnlyElemChNum(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282CB0(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyElemChNum(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80283C64(void *, s32, s32 *);
-    s32 fn_80285C40(void *, s32, s32 *);
+    s32 SFHVER2_AnlyElemSmpHz(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -490,14 +490,14 @@ s32 fn_80282CB0(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_80283C64(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_80285C40(arg0, arg1, arg2);
+        return SFHVER2_AnlyElemSmpHz(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282CD4(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyElemSmpHz(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80283D68(void *, s32, s32 *);
-    s32 fn_80285CB4(void *, s32, s32 *);
+    s32 SFHVER2_AnlyElemCodecVid(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -505,14 +505,14 @@ s32 fn_80282CD4(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_80283D68(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_80285CB4(arg0, arg1, arg2);
+        return SFHVER2_AnlyElemCodecVid(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282CF8(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyElemCodecVid(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80283EE4(void *, s32, s32 *);
-    s32 fn_80285DBC(void *, s32, s32 *);
+    s32 SFHVER2_AnlyElemAvrBitRate(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -520,14 +520,14 @@ s32 fn_80282CF8(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_80283EE4(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_80285DBC(arg0, arg1, arg2);
+        return SFHVER2_AnlyElemAvrBitRate(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282D1C(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyElemBitRate(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80283FF4();
-    s32 fn_80285EBC();
+    s32 SFHVER2_AnlyElemPicSz();
     s32 state;
 
     state = arg0->f10;
@@ -535,14 +535,14 @@ s32 fn_80282D1C(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_80283FF4(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_80285EBC(arg0, arg1, arg2);
+        return SFHVER2_AnlyElemPicSz(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282D40(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyElemPicSz(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_8028410C(void *, s32, s32 *);
-    s32 fn_80285F58(void *, s32, s32 *);
+    s32 SFHVER2_AnlyElemPicRate(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -550,12 +550,12 @@ s32 fn_80282D40(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_8028410C(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_80285F58(arg0, arg1, arg2);
+        return SFHVER2_AnlyElemPicRate(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282D64(S802822F0 *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyElemPicRate(S802822F0 *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80285E3C(void *, s32, s32 *);
     s32 state;
 
@@ -569,9 +569,9 @@ s32 fn_80282D64(S802822F0 *arg0, s32 arg1, s32 *arg2) {
     return 0;
 }
 
-s32 fn_80282D8C(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyFtrColType(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80284214(void *, s32, s32 *);
-    s32 fn_80285FC8(void *, s32, s32 *);
+    s32 SFHVER2_AnlyFtrColType(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -579,14 +579,14 @@ s32 fn_80282D8C(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_80284214(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_80285FC8(arg0, arg1, arg2);
+        return SFHVER2_AnlyFtrColType(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282DB0(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyFtrPicType(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80284318(void *, s32, s32 *);
-    s32 fn_80286038(void *, s32, s32 *);
+    s32 SFHVER2_AnlyFtrPicType(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -594,14 +594,14 @@ s32 fn_80282DB0(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_80284318(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_80286038(arg0, arg1, arg2);
+        return SFHVER2_AnlyFtrPicType(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282DD4(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyFtrFixFlg(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_8028441C(void *, s32, s32 *);
-    s32 fn_802860A8(void *, s32, s32 *);
+    s32 SFHVER2_AnlyFtrFixFlg(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -609,14 +609,14 @@ s32 fn_80282DD4(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_8028441C(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_802860A8(arg0, arg1, arg2);
+        return SFHVER2_AnlyFtrFixFlg(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282DF8(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyFtrShcFixFlg(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80284524(void *, s32, s32 *);
-    s32 fn_8028611C(void *, s32, s32 *);
+    s32 SFHVER2_AnlyFtrShcFixFlg(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -624,14 +624,14 @@ s32 fn_80282DF8(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_80284524(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_8028611C(arg0, arg1, arg2);
+        return SFHVER2_AnlyFtrShcFixFlg(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282E1C(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyFtrExpand(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_8028462C(void *, s32, s32 *);
-    s32 fn_80286190(void *, s32, s32 *);
+    s32 SFHVER2_AnlyFtrExpand(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -639,14 +639,14 @@ s32 fn_80282E1C(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_8028462C(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_80286190(arg0, arg1, arg2);
+        return SFHVER2_AnlyFtrExpand(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282E40(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyFtrGopN(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80284730(void *, s32, s32 *);
-    s32 fn_80286200(void *, s32, s32 *);
+    s32 SFHVER2_AnlyFtrGopN(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -654,14 +654,14 @@ s32 fn_80282E40(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_80284730(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_80286200(arg0, arg1, arg2);
+        return SFHVER2_AnlyFtrGopN(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282E64(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyFtrGopM(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80284844(void *, s32, s32 *);
-    s32 fn_8028627C(void *, s32, s32 *);
+    s32 SFHVER2_AnlyFtrGopM(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -669,14 +669,14 @@ s32 fn_80282E64(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_80284844(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_8028627C(arg0, arg1, arg2);
+        return SFHVER2_AnlyFtrGopM(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282E88(S80282E88 *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyFtrFxType(S80282E88 *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80284958(void *, s32, s32 *);
-    s32 fn_802862F8(void *, s32, s32 *);
+    s32 SFHVER2_AnlyFtrFxType(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -684,14 +684,14 @@ s32 fn_80282E88(S80282E88 *arg0, s32 arg1, s32 *arg2) {
         return fn_80284958(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_802862F8(arg0, arg1, arg2);
+        return SFHVER2_AnlyFtrFxType(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282EAC(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyFtrNetWidth(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80284A74(void *, s32, s32 *);
-    s32 fn_80286368(void *, s32, s32 *);
+    s32 SFHVER2_AnlyFtrNetWidth(void *, s32, s32 *);
     s32 state;
 
     state = arg0->f10;
@@ -699,12 +699,12 @@ s32 fn_80282EAC(S8024D19C *arg0, s32 arg1, s32 *arg2) {
         return fn_80284A74(arg0, arg1, arg2);
     }
     if (state < 300) {
-        return fn_80286368(arg0, arg1, arg2);
+        return SFHVER2_AnlyFtrNetWidth(arg0, arg1, arg2);
     }
     return 0;
 }
 
-s32 fn_80282ED0(S8024D19C *arg0, s32 arg1, s32 *arg2) {
+s32 SFH_AnlyFtrNetHeight(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80284B8C(void *, s32, s32 *);
     s32 fn_802863EC(void *, s32, s32 *);
     s32 state;
@@ -731,31 +731,31 @@ s32 fn_80283394(void *arg0, s32 *arg1, s32 *arg2);
 
 s32 fn_802833AC(void *arg0, s32 *arg1, s32 *arg2);
 
-s32 fn_802833C0(void *arg0, s32 *arg1);
+s32 SFHVER1_AnlyHdrSiz(void *arg0, s32 *arg1);
 
-s32 fn_80283420(void *arg0, s32 *arg1);
+s32 SFHVER1_AnlyPackType(void *arg0, s32 *arg1);
 
-s32 fn_80283480(void *arg0, s32 *arg1);
+s32 SFHVER1_AnlyPketSizLen(void *arg0, s32 *arg1);
 
-s32 fn_802834E0(void *arg0, s32 *arg1);
+s32 SFHVER1_AnlyPackSiz(void *arg0, s32 *arg1);
 
-s32 fn_80283540(void *arg0, s32 *arg1);
+s32 SFHVER1_AnlyNumElemTot(void *arg0, s32 *arg1);
 
-s32 fn_802835A0(void *arg0, s32 *arg1);
+s32 SFHVER1_AnlyNumElemAud(void *arg0, s32 *arg1);
 
-s32 fn_80283600(void *arg0, s32 *arg1);
+s32 SFHVER1_AnlyNumElemVid(void *arg0, s32 *arg1);
 
-s32 fn_80283660(void *arg0, s32 *arg1);
+s32 SFHVER1_AnlyNumElemPrv(void *arg0, s32 *arg1);
 
-s32 fn_802836C0(void *arg0, s32 *arg1);
+s32 SFHVER1_AnlyByteRate(void *arg0, s32 *arg1);
 
-s32 fn_80283734(void *arg0, s32 *arg1);
+s32 SFHVER1_AnlyMaxPlyLenAud(void *arg0, s32 *arg1);
 
-s32 fn_80283794(void *arg0, u32 *arg1);
+s32 SFHVER1_AnlyMaxPlyLenVid(void *arg0, u32 *arg1);
 
-s32 fn_802837F4(void *arg0, u32 *arg1);
+s32 SFHVER1_AnlyMaxFrmNum(void *arg0, u32 *arg1);
 
-s32 fn_80283854(void *arg0, u32 *arg1);
+s32 SFHVER1_AnlyMaxPicSiz(void *arg0, u32 *arg1);
 
 s32 fn_802838C8(void *arg0, s32 arg1, s32 *arg2);
 
@@ -801,9 +801,9 @@ s32 fn_80284FB0(void *arg0, s32 arg1, s32 *arg2);
 
 s32 fn_802852A8(void *arg0,s32 arg1,s32 *arg2);
 
-s32 fn_8028541C(void *arg0, s32 *arg1, s32 *arg2);
+s32 SFHVER2_AnlyHdrSfhVer(void *arg0, s32 *arg1, s32 *arg2);
 
-s32 fn_802854AC(void *arg0, s32 *arg1, s32 *arg2);
+s32 SFHVER2_AnlyHdrModuleVer(void *arg0, s32 *arg1, s32 *arg2);
 
 s32 fn_8028553C(void *arg0, s32 arg1, s32 *arg2);
 
@@ -811,67 +811,67 @@ s32 fn_8028559C(void *arg0, s32 *arg1);
 
 s32 fn_802855AC(void *arg0, s32 *arg1);
 
-s32 fn_802855BC(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyPackSiz(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_8028561C(void *arg0, s32 *arg1);
+s32 SFHVER2_AnlyNumElemTot(void *arg0, s32 *arg1);
 
-s32 fn_8028567C(void *arg0, s32 *arg1);
+s32 SFHVER2_AnlyNumElemAud(void *arg0, s32 *arg1);
 
-s32 fn_802856DC(void *arg0, s32 *arg1);
+s32 SFHVER2_AnlyNumElemVid(void *arg0, s32 *arg1);
 
-s32 fn_8028573C(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyNumElemPrv(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_8028579C(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyByteRate(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_802857FC(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyMaxPlyLenAud(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_8028585C(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyMaxPlyLenVid(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_802858BC(void *arg0, s32 *arg1);
+s32 SFHVER2_AnlyMaxFrmNum(void *arg0, s32 *arg1);
 
-s32 fn_8028591C(void *arg0, s32 *arg1);
+s32 SFHVER2_AnlyMaxPicSiz(void *arg0, s32 *arg1);
 
-s32 fn_8028597C(void *arg0, u64 *arg1);
+s32 SFHVER2_AnlyFileSize(void *arg0, u64 *arg1);
 
-s32 fn_802859F8(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyElemCodecAud(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80285B00(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyElemLayer(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80285BCC(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyElemChNum(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_802824F0(u8 *arg0, s32 arg1);
+s32 SFHLOCAL_GetNbyteB(u8 *arg0, s32 arg1);
 
-u64 fn_802825C0(void *arg0, s32 arg1);
+u64 SFHLOCAL_GetNbyteB64(void *arg0, s32 arg1);
 
-s32 fn_80285C40(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyElemSmpHz(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80285CB4(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyElemCodecVid(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80285DBC(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyElemAvrBitRate(void *arg0, s32 arg1, s32 *arg2);
 
 s32 fn_80285E3C(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80285EBC(void *arg0, s32 arg1, s32 *arg2, s32 *arg3);
+s32 SFHVER2_AnlyElemPicSz(void *arg0, s32 arg1, s32 *arg2, s32 *arg3);
 
-s32 fn_80285F58(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyElemPicRate(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80285FC8(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyFtrColType(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80286038(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyFtrPicType(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_802860A8(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyFtrFixFlg(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_8028611C(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyFtrShcFixFlg(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80286190(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyFtrExpand(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80286200(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyFtrGopN(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_8028627C(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyFtrGopM(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_802862F8(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyFtrFxType(void *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80286368(void *arg0, s32 arg1, s32 *arg2);
+s32 SFHVER2_AnlyFtrNetWidth(void *arg0, s32 arg1, s32 *arg2);
 
 s32 fn_802863EC(void *arg0, s32 arg1, s32 *arg2);
 

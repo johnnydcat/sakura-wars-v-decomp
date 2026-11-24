@@ -19,53 +19,53 @@ struct T_fn_80258054_context { T_fn_80258054_context_MEMBERS };
 
 typedef struct Unk80257F8C { u8 pad[0xC48]; s32 rate, blocks; u8 padC50[12]; s32 count; } Unk80257F8C;
 
-s32 fn_80257BE8(void *arg0, s32 arg1);
+s32 MPVERR_SetCode(void *arg0, s32 arg1);
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 fn_80257EB0(void *arg0, void *arg1) {
+s32 MPV_GetPicAtr(void *arg0, void *arg1) {
     typedef struct {
         u32 words[0x20];
     } Block80;
-    M2C_UNK fn_80257BE8();
-    s32 fn_8025A390();
+    M2C_UNK MPVERR_SetCode();
+    s32 MPVLIB_CheckHn();
     typedef struct {
         u8 p0[0xB5C];
-        Block80 fB5C; /* the 0x80-byte block fn_80257EB0 copies out */
+        Block80 fB5C; /* the 0x80-byte block MPV_GetPicAtr copies out */
     } Context80257EB0;
     Block80 *out;
     Context80257EB0 *context;
 
     out = arg1;
-    if (fn_8025A390(context = arg0) != 0) {
-        return fn_80257BE8(NULL, 0xFF03020C);
+    if (MPVLIB_CheckHn(context = arg0) != 0) {
+        return MPVERR_SetCode(NULL, 0xFF03020C);
     }
     *out = context->fB5C;
     return 0;
 }
 
-s32 fn_80257F2C(void *arg0, s32 *arg1) {
-    M2C_UNK fn_80257BE8();
-    s32 fn_8025A390();
+s32 MPV_GetBitRate(void *arg0, s32 *arg1) {
+    M2C_UNK MPVERR_SetCode();
+    s32 MPVLIB_CheckHn();
     s32 *out;
     T_fn_80257F2C_context *context;
 
     out = arg1;
-    if (fn_8025A390(context = arg0) != 0) {
-        return fn_80257BE8(0, 0xFF03020D);
+    if (MPVLIB_CheckHn(context = arg0) != 0) {
+        return MPVERR_SetCode(0, 0xFF03020D);
     }
     *out = context->fC48;
     return 0;
 }
 
-s32 fn_80257F8C(Unk80257F8C *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
- s32 fn_8025A390();
+s32 MPV_GetVbvBufSiz(Unk80257F8C *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
+ s32 MPVLIB_CheckHn();
  Unk80257F8C *self=arg0;
  s32 *o3=arg3;
  s32 *o2=arg2;
  s32 *o1=arg1;
  s32 rate;
- if(fn_8025A390(self)!=0) return fn_80257BE8(0,0xFF03020F);
+ if(MPVLIB_CheckHn(self)!=0) return MPVERR_SetCode(0,0xFF03020F);
  *o1=self->blocks<<11;
  *o2=self->count;
  rate=self->rate;
@@ -74,17 +74,17 @@ s32 fn_80257F8C(Unk80257F8C *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  return 0;
 }
 
-s32 fn_80258054(void *arg0, s32 *arg1, s32 *arg2) {
-    s32 fn_8025A390();
-    M2C_UNK fn_80257BE8();
+s32 MPV_GetLinkFlg(void *arg0, s32 *arg1, s32 *arg2) {
+    s32 MPVLIB_CheckHn();
+    M2C_UNK MPVERR_SetCode();
     T_fn_80258054_context *context;
-    if (fn_8025A390(context = arg0) != 0) {
-        return fn_80257BE8(0, 0xFF03020E);
+    if (MPVLIB_CheckHn(context = arg0) != 0) {
+        return MPVERR_SetCode(0, 0xFF03020E);
     }
     *arg1 = context->fC54;
     *arg2 = context->fC58;
     return 0;
 }
 
-s32 fn_8025A390(void *arg0);
+s32 MPVLIB_CheckHn(void *arg0);
 

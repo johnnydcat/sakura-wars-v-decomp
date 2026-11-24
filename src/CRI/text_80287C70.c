@@ -4,7 +4,7 @@
 #include "cri/svm.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_80287C70: first parameter of criProcess8026E334 */
-/* S80287D68: first parameter of fn_80287D68 */
+/* S80287D68: first parameter of SFXA_MakeAlpLumiTbl */
 #define S80287D68_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -12,14 +12,14 @@
     s32 fC; \
     s32 f10;
 typedef struct S80287D68 { S80287D68_MEMBERS } S80287D68;
-/* S80287DC0: first parameter of fn_80287DC0, fn_80287DEC */
+/* S80287DC0: first parameter of SFXA_MakeAlp3110Tbl, SFXA_MakeAlp3211Tbl */
 #define S80287DC0_MEMBERS \
     u8 p0[0x14]; \
     u8 f14; \
     u8 f15; \
     u8 f16;
 typedef struct S80287DC0 { S80287DC0_MEMBERS } S80287DC0;
-/* S80287E18: first parameter of fn_80287E18 */
+/* S80287E18: first parameter of SFXA_IsNeedUpdateLumiTbl */
 #define S80287E18_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
@@ -39,7 +39,7 @@ typedef struct T_fn_80287CB8_e T_fn_80287CB8_e;
 struct T_fn_80287CB8_e { T_fn_80287CB8_e_MEMBERS };
 /* .bss of this file (0x8048A570-0x8048A698), in ROM order */
 typedef struct CriTab80287 { s32 used; s32 count; T_fn_80287CB8_e e[8]; } CriTab80287;
-CriTab80287 lbl_8048A570 = {0};
+CriTab80287 sfxa_work = {0};
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
@@ -64,8 +64,8 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 void fn_80287C70(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-    memset(&lbl_8048A570, 0, 0x128);
-    lbl_8048A570.count = 8;
+    memset(&sfxa_work, 0, 0x128);
+    sfxa_work.count = 8;
 }
 
 void fn_80287CB4(void) {
@@ -74,9 +74,9 @@ void fn_80287CB4(void) {
 
 static inline T_fn_80287CB8_e *fn_80287CB8_FindFree(void) {
     s32 i;
-    T_fn_80287CB8_e *e = lbl_8048A570.e;
+    T_fn_80287CB8_e *e = sfxa_work.e;
 
-    for (i = 0; i < lbl_8048A570.count; i++, e++) {
+    for (i = 0; i < sfxa_work.count; i++, e++) {
         if (e->f0 == 0) {
             return e;
         }
@@ -84,7 +84,7 @@ static inline T_fn_80287CB8_e *fn_80287CB8_FindFree(void) {
     return NULL;
 }
 
-u8 *fn_80287CB8(void) {
+u8 *SFXA_Create(void) {
     T_fn_80287CB8_e *e= fn_80287CB8_FindFree();
 
     if (e != NULL) {
@@ -95,17 +95,17 @@ u8 *fn_80287CB8(void) {
         e->f14 = 0;
         e->f15 = 0x7F;
         e->f16 = 0xFF;
-        lbl_8048A570.used++;
+        sfxa_work.used++;
         e->f0 = 1;
     }
     return ((u8 *)e);
 }
 
-void fn_80287D44(s32 *arg0) {
+void SFXA_Destroy(s32 *arg0) {
 
     if (arg0 != NULL) {
         *arg0 = 0;
-        lbl_8048A570.used -= 1;
+        sfxa_work.used -= 1;
     }
 }
 
@@ -113,7 +113,7 @@ typedef struct T_fn_80287D68_arg0 {
     u8 pad0[0x18];
     void (*f18)(s32, s32, s32, s32);
 } T_fn_80287D68_arg0;
-void fn_80287D68(S80287D68 *arg0, s32 arg1, s32 arg2) {
+void SFXA_MakeAlpLumiTbl(S80287D68 *arg0, s32 arg1, s32 arg2) {
     T_fn_80287D68_arg0 *self = (T_fn_80287D68_arg0 *)arg0;
     void (*temp_r12)(s32, s32, s32, s32);
     s32 a;
@@ -134,7 +134,7 @@ typedef struct T_fn_80287DC0_arg0 {
     u8 pad0[0x1C];
     void (*f1C)(s32, u8, u8, u8);
 } T_fn_80287DC0_arg0;
-void fn_80287DC0(S80287DC0 *arg0, s32 arg1, s32 arg2) {
+void SFXA_MakeAlp3110Tbl(S80287DC0 *arg0, s32 arg1, s32 arg2) {
     T_fn_80287DC0_arg0 *self = (T_fn_80287DC0_arg0 *)arg0;
     void (*temp_r12)(s32, u8, u8, u8);
     u8 a;
@@ -154,7 +154,7 @@ typedef struct T_fn_80287DEC_arg0 {
     u8 pad0[0x20];
     void (*f20)(s32, u8, u8, u8);
 } T_fn_80287DEC_arg0;
-void fn_80287DEC(S80287DC0 *arg0, s32 arg1, s32 arg2) {
+void SFXA_MakeAlp3211Tbl(S80287DC0 *arg0, s32 arg1, s32 arg2) {
     T_fn_80287DEC_arg0 *self = (T_fn_80287DEC_arg0 *)arg0;
     void (*temp_r12)(s32, u8, u8, u8);
     u8 a;
@@ -170,7 +170,7 @@ void fn_80287DEC(S80287DC0 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-s32 fn_80287E18(S80287E18 *arg0) {
+s32 SFXA_IsNeedUpdateLumiTbl(S80287E18 *arg0) {
     return arg0->f4;
 }
 

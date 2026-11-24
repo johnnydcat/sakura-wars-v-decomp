@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ803D1778_H
 #define CLS_OBJ803D1778_H
 /* Obj803D1778: vtable lbl_803D1778 (CRI/text_8026E040.c) */
-/* Obj803D1778_Adx: the ADX driver work record at Obj803D1778.f25C0 (fn_8026EE44) */
+/* Obj803D1778_Adx: the ADX driver work record at Obj803D1778.f25C0 (SFADXT_Create) */
 typedef struct Obj803D1778_Adx {
     struct S8022CFE0 *f0; /* the ADXT handle */
     s32 f4; /* the SJ ring buffer */
@@ -38,8 +38,8 @@ typedef struct Obj803D1778_Cb {
     u8 p934[0xA4]; \
     s64 f9D8; \
     u8 p9E0[0x3B8]; \
-    u8 fD98[0x300]; /* fn_8026E6C8's work buffer */ \
-    u8 f1098[0x10]; /* the time object (fn_80281624 / fn_802816B4; SFD_OBJ pad1094) */ \
+    u8 fD98[0x300]; /* sfadxt_AdjustSync's work buffer */ \
+    u8 f1098[0x10]; /* the time object (fn_80281624 / SFTST_SetSpeed; SFD_OBJ pad1094) */ \
     u8 p10A8[0x1004]; \
     union { void *f20AC; struct Obj803D1778_Adx *f20AC_p; /* the ADX driver work record (f25C0) */ }; \
     u8 p20B0[0x10C]; \

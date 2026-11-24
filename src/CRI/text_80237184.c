@@ -8,7 +8,7 @@
 /* S_criProcess8026E334_80237184: first parameter of criProcess8026E334 */
 /* .bss of this file (0x80454AC0-0x80454AC8), in ROM order */
 
-s32 lbl_80454AC0[1] = {0};
+s32 adxcrs_lvl[1] = {0};
 volatile s32 lbl_80454AC4[1] = {0};
 
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
@@ -31,7 +31,7 @@ void ADXCRS_Init(void) {
 
     lbl_80454AC4[0]++;
     if (lbl_80454AC4[0] == 1) {
-        lbl_80454AC0[0] = 0;
+        adxcrs_lvl[0] = 0;
     }
 }
 
@@ -39,7 +39,7 @@ void ADXCRS_Finish(void) {
 
     lbl_80454AC4[0]--;
     if (lbl_80454AC4[0] == 0) {
-        lbl_80454AC0[0] = 0;
+        adxcrs_lvl[0] = 0;
     }
 }
 

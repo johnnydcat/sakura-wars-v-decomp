@@ -21,7 +21,7 @@ struct Pool_lbl_803CD608 {
 /* S_criProcess8026E334_80240194: first parameter of criProcess8026E334 */
 /* LSC_OBJ: first parameter of LSC_Destroy, LSC_EntryFileRange, LSC_Stop */
 /* LSC_OBJ: first parameter of LSC_SetStmHndl */
-/* LSC_OBJ: first parameter of fn_80240948 */
+/* LSC_OBJ: first parameter of LSC_Pause */
 /* LSC_OBJ: first parameter of LSC_GetStat */
 /* LSC_OBJ: first parameter of LSC_GetNumStm */
 /* LSC_OBJ: first parameter of LSC_SetFlowLimit */
@@ -30,17 +30,17 @@ struct Pool_lbl_803CD608 {
 /* ---- moved from CRI/text_8023FDC0.c ---- */
 
 LSC_OBJ *LSC_Create(SJ arg0p);
-void fn_80240C08(void);
-void fn_80240C0C(void);
+void LSC_Enter(void);
+void LSC_Leave(void);
 LSC_OBJ *fn_80240154(SJ arg0) {
-    void fn_80240C08(void);
-    void fn_80240C0C(void);
+    void LSC_Enter(void);
+    void LSC_Leave(void);
     LSC_OBJ *LSC_Create(SJ);
     LSC_OBJ *temp_r31;
 
-    fn_80240C08();
+    LSC_Enter();
     temp_r31 = LSC_Create(arg0);
-    fn_80240C0C();
+    LSC_Leave();
     return temp_r31;
 }
 /* ---- end of moved functions ---- */
@@ -117,13 +117,13 @@ LSC_OBJ *LSC_Create(SJ arg0p) {
 }
 
 M2C_UNK LSC_Destroy(LSC_OBJ *arg0) {
-void fn_80240C08(void);
-void fn_80240C0C(void);
+void LSC_Enter(void);
+void LSC_Leave(void);
 extern const struct Pool_lbl_803CD608 lbl_803CD608;
 s32 zero;
-fn_80240C08();
+LSC_Enter();
 if(arg0) {
-fn_80240C08();
+LSC_Enter();
 if(!arg0) LSC_CallErrFunc(lbl_803CD608.s5F);
 else {
 if(arg0->stm) {
@@ -134,54 +134,54 @@ if(arg0->stat!=0) {
 zero=0;
 arg0->stat=zero;
 arg0->cur_nsct=zero;
-fn_80240C08();
+LSC_Enter();
 if(!arg0) LSC_CallErrFunc(lbl_803CD608.s88);
 else if(arg0->stat==0) {
 arg0->wr_idx=zero;
 arg0->rd_idx=zero;
 arg0->num_stm=zero;
 }
-fn_80240C0C();
+LSC_Leave();
 arg0->x34=0;
 }
 }
-fn_80240C0C();
+LSC_Leave();
 arg0->used=0;
 memset(arg0,0,0x238);
 }
-fn_80240C0C();
+LSC_Leave();
 }
 
 void LSC_SetStmHndl(LSC_OBJ *arg0, ADXSTM arg1) {
-    void fn_80240C08(void);
-    void fn_80240C0C(void);
+    void LSC_Enter(void);
+    void LSC_Leave(void);
 
-    fn_80240C08();
+    LSC_Enter();
     arg0->stm = arg1;
-    fn_80240C0C();
+    LSC_Leave();
 }
 
-s32 fn_80240460(LSC_OBJ *arg0, s8 *arg1) {
-    void fn_80240C08(void);
-    void fn_80240C0C(void);
+s32 LSC_EntryFname(LSC_OBJ *arg0, s8 *arg1) {
+    void LSC_Enter(void);
+    void LSC_Leave(void);
     s32 LSC_EntryFileRange(LSC_OBJ *, s8 *, s32, s32, s32);
     s32 temp_r31;
 
-    fn_80240C08();
+    LSC_Enter();
     temp_r31 = LSC_EntryFileRange(arg0, arg1, 0, 0, 0xFFFFF);
-    fn_80240C0C();
+    LSC_Leave();
     return temp_r31;
 }
 
 s32 fn_802404C0(LSC_OBJ *arg0, s8 *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void fn_80240C08(void);
-    void fn_80240C0C(void);
+    void LSC_Enter(void);
+    void LSC_Leave(void);
     s32 LSC_EntryFileRange(LSC_OBJ *, s8 *, s32, s32, s32);
     s32 temp_r31;
 
-    fn_80240C08();
+    LSC_Enter();
     temp_r31 = LSC_EntryFileRange(arg0, arg1, arg2, arg3, arg4);
-    fn_80240C0C();
+    LSC_Leave();
     return temp_r31;
 }
 
@@ -225,19 +225,19 @@ return id;
 }
 
 void LSC_Start(LSC_OBJ *arg0) {
-void fn_80240C08(void);
-void fn_80240C0C(void);
+void LSC_Enter(void);
+void LSC_Leave(void);
 void LSC_LockCrs(void *);
 void LSC_UnlockCrs(void *);
 extern const struct Pool_lbl_803CD608 lbl_803CD608;
 s32 lock;
 s32 zero;
-fn_80240C08();
+LSC_Enter();
 if(!arg0) LSC_CallErrFunc(lbl_803CD608.s103);
 else {
 LSC_LockCrs(&lock);
 if(arg0->stat!=0) {
-fn_80240C08();
+LSC_Enter();
 if(!arg0) LSC_CallErrFunc(lbl_803CD608.s5F);
 else {
 if(arg0->stm) {
@@ -248,34 +248,34 @@ if(arg0->stat!=0) {
 zero=0;
 arg0->stat=zero;
 arg0->cur_nsct=zero;
-fn_80240C08();
+LSC_Enter();
 if(!arg0) LSC_CallErrFunc(lbl_803CD608.s88);
 else if(arg0->stat==0) {
 arg0->wr_idx=zero;
 arg0->rd_idx=zero;
 arg0->num_stm=zero;
 }
-fn_80240C0C();
+LSC_Leave();
 arg0->x34=0;
 }
 }
-fn_80240C0C();
+LSC_Leave();
 }
 if(arg0->num_stm>0) arg0->stat=2;
 else arg0->stat=1;
 LSC_UnlockCrs(&lock);
 }
-fn_80240C0C();
+LSC_Leave();
 }
 
 M2C_UNK LSC_Stop(LSC_OBJ *arg0) {
- void fn_80240C08(void);
- void fn_80240C0C(void);
+ void LSC_Enter(void);
+ void LSC_Leave(void);
  void LSC_CallErrFunc(const char *,...);
  void ADXSTM_Stop(ADXSTM);
  extern const struct Pool_lbl_803CD608 lbl_803CD608;
  s32 zero;
- fn_80240C08();
+ LSC_Enter();
  if(arg0==0) LSC_CallErrFunc(lbl_803CD608.s5F);
  else {
  if(arg0->stm!=0) {
@@ -286,27 +286,27 @@ M2C_UNK LSC_Stop(LSC_OBJ *arg0) {
  zero=0;
  arg0->stat = (s8)zero;
  arg0->cur_nsct=zero;
- fn_80240C08();
+ LSC_Enter();
  if(arg0==0) LSC_CallErrFunc(lbl_803CD608.s88);
  else if(arg0->stat==0) {
  arg0->wr_idx=zero;
  arg0->rd_idx=zero;
  arg0->num_stm=zero;
  }
- fn_80240C0C();
+ LSC_Leave();
  arg0->x34=0;
  }
  }
- fn_80240C0C();
+ LSC_Leave();
 }
 
-M2C_UNK fn_80240948(LSC_OBJ *arg0, s32 arg1) {
-    void fn_80240C08(void);
-    void fn_80240C0C(void);
+M2C_UNK LSC_Pause(LSC_OBJ *arg0, s32 arg1) {
+    void LSC_Enter(void);
+    void LSC_Leave(void);
     void LSC_CallErrFunc(const char *, ...);
     extern const struct Pool_lbl_803CD608 lbl_803CD608;
 
-    fn_80240C08();
+    LSC_Enter();
     if (arg0 == NULL) {
         LSC_CallErrFunc(lbl_803CD608.s12C);
     } else if (arg1 == 1) {
@@ -314,12 +314,12 @@ M2C_UNK fn_80240948(LSC_OBJ *arg0, s32 arg1) {
     } else {
         arg0->pause_flag = 0;
     }
-    fn_80240C0C();
+    LSC_Leave();
 }
 
 void LSC_ExecServer(void) {
-    void fn_80240C08(void);
-    void fn_80240C0C(void);
+    void LSC_Enter(void);
+    void LSC_Leave(void);
     void LSC_LockCrs(void *);
     void LSC_UnlockCrs(void *);
     void lsc_ExecHndl(LSC_OBJ *);
@@ -328,7 +328,7 @@ void LSC_ExecServer(void) {
     s32 var_r31;
     LSC_OBJ *var_r30;
 
-    fn_80240C08();
+    LSC_Enter();
     LSC_LockCrs(sp8);
     var_r31 = 0;
     var_r30 = lbl_80456488;
@@ -340,52 +340,52 @@ void LSC_ExecServer(void) {
         var_r30++;
     } while (var_r31 < 0x20);
     LSC_UnlockCrs(sp8);
-    fn_80240C0C();
+    LSC_Leave();
 }
 
 s32 LSC_GetStat(LSC_OBJ *arg0) {
-    void fn_80240C08(void);
-    void fn_80240C0C(void);
+    void LSC_Enter(void);
+    void LSC_Leave(void);
     void LSC_CallErrFunc(const char *, ...);
     extern const struct Pool_lbl_803CD608 lbl_803CD608;
     s32 var_r31;
 
-    fn_80240C08();
+    LSC_Enter();
     if (arg0 == NULL) {
         LSC_CallErrFunc(lbl_803CD608.s155);
         var_r31 = -1;
     } else {
         var_r31 = arg0->stat;
     }
-    fn_80240C0C();
+    LSC_Leave();
     return var_r31;
 }
 
 s32 LSC_GetNumStm(LSC_OBJ *arg0) {
-    void fn_80240C08(void);
-    void fn_80240C0C(void);
+    void LSC_Enter(void);
+    void LSC_Leave(void);
     void LSC_CallErrFunc(const char *, ...);
     extern const struct Pool_lbl_803CD608 lbl_803CD608;
     s32 var_r31;
 
-    fn_80240C08();
+    LSC_Enter();
     if (arg0 == NULL) {
         LSC_CallErrFunc(lbl_803CD608.s17E);
         var_r31 = -1;
     } else {
         var_r31 = arg0->num_stm;
     }
-    fn_80240C0C();
+    LSC_Leave();
     return var_r31;
 }
 
 M2C_UNK LSC_SetFlowLimit(LSC_OBJ *arg0, s32 arg1) {
-    void fn_80240C08(void);
-    void fn_80240C0C(void);
+    void LSC_Enter(void);
+    void LSC_Leave(void);
     void LSC_CallErrFunc(const char *, ...);
     extern const struct Pool_lbl_803CD608 lbl_803CD608;
 
-    fn_80240C08();
+    LSC_Enter();
     if (arg0 == NULL) {
         LSC_CallErrFunc(lbl_803CD608.s2EC);
     } else if (arg1 < 0 || arg1 > arg0->bufsize) {
@@ -393,7 +393,7 @@ M2C_UNK LSC_SetFlowLimit(LSC_OBJ *arg0, s32 arg1) {
     } else {
         arg0->min_val = arg1;
     }
-    fn_80240C0C();
+    LSC_Leave();
 }
 
 typedef struct UnkCallback {
@@ -418,25 +418,25 @@ Ret80240B80 LSC_CallStatFunc(s32 unused) {
 #pragma pop
 
 void LSC_SetLpFlg(LSC_OBJ *arg0, s32 arg1) {
-    void fn_80240C08(void);
-    void fn_80240C0C(void);
+    void LSC_Enter(void);
+    void LSC_Leave(void);
     void LSC_CallErrFunc(const char *, ...);
     extern const struct Pool_lbl_803CD608 lbl_803CD608;
 
-    fn_80240C08();
+    LSC_Enter();
     if (arg0 == NULL) {
         LSC_CallErrFunc(lbl_803CD608.s369);
     } else {
         arg0->loop_flag = arg1;
     }
-    fn_80240C0C();
+    LSC_Leave();
 }
 
-void fn_80240C08(void) {
+void LSC_Enter(void) {
 
 }
 
-void fn_80240C0C(void) {
+void LSC_Leave(void) {
 
 }
 

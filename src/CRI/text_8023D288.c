@@ -123,7 +123,7 @@ s32 strncmp(void *str1, s8 *str2, s32 n);
 
 #pragma use_lmw_stmw on
 
-s32 fn_8023D288(s8 *arg0, s32 *arg1) {
+s32 CRICFG_Read(s8 *arg0, s32 *arg1) {
     T_fn_8023D288_entry *entry;
 
     entry = lbl_80454E28[0];
@@ -138,7 +138,7 @@ s32 fn_8023D288(s8 *arg0, s32 *arg1) {
     return 0;
 }
 
-void fn_8023D33C(void) {
+void cvFsCallUsrErrFn(void) {
     void (*func)(s32) = (void (*)(s32))lbl_80454E30[0];
 
     if (func != NULL) {
@@ -165,7 +165,7 @@ for(j=0;j<n;j++) {u8 c=*p;if((u8)(c-'a')<=25) *p=c-32;p++;}
 result=((CVFS_DEVIF *(*)(void))arg1)();
 result=CriRegisterNamedEntry(base,arg0,result);
 if(!result){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.s46,0);}
-else {void (*set)(void(*)(void),s32)=result->EntryErrFunc;if(set)set(fn_8023D33C,0);}
+else {void (*set)(void(*)(void),s32)=result->EntryErrFunc;if(set)set(cvFsCallUsrErrFn,0);}
 }
 
 void cvFsDelDev(s32 arg0) {

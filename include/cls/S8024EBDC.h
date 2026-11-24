@@ -1,6 +1,6 @@
 #ifndef CLS_S8024EBDC_H
 #define CLS_S8024EBDC_H
-/* S8024EBDC: first parameter of fn_8024EBDC, fn_8024F6C8, mwPlyCalcWorkCprmSfd, fn_8024FA7C, fn_80250A2C, fn_80250B48 */
+/* S8024EBDC: first parameter of MWSFTAG_IsUseAinfSj, fn_8024F6C8, mwPlyCalcWorkCprmSfd, fn_8024FA7C, fn_80250A2C, fn_80250B48 */
 #define S8024EBDC_MEMBERS \
     s32 f0; \
     s32 f4; \

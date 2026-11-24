@@ -41,17 +41,17 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 u64 fn_8028111C(SFD_OBJ *arg0) {
-    s32 fn_802868B4(void);
-    u64 fn_802868E4(void);
-    u64 fn_80286870(void);
+    s32 UTY_IsTmrVoid(void);
+    u64 UTY_GetTmrUnit(void);
+    u64 UTY_GetTmr(void);
     extern SFLIB_WORK lbl_80477270;
     s32 spC;
     s32 sp8;
     void (*cb)(s32, s32 *, s32 *);
 
-    if (fn_802868B4() == 0) {
-        lbl_8048A000 = fn_802868E4();
-        return fn_80286870();
+    if (UTY_IsTmrVoid() == 0) {
+        lbl_8048A000 = UTY_GetTmrUnit();
+        return UTY_GetTmr();
     }
     if (arg0 != NULL && arg0->x54 != 0) {
         cb = arg0->x107C;
@@ -66,17 +66,17 @@ u64 fn_8028111C(SFD_OBJ *arg0) {
 }
 
 u64 fn_802811F4(SFD_OBJ *arg0) {
-s32 fn_802868B4(void);
-u64 fn_802868E4(void);
-u64 fn_80286870(void);
+s32 UTY_IsTmrVoid(void);
+u64 UTY_GetTmrUnit(void);
+u64 UTY_GetTmr(void);
 extern SFLIB_WORK lbl_80477270;
 s32 sp8;
 s32 spC;
 void (*cb)(s32,s32 *,s32 *);
 if(lbl_8048A000==0) {
-if(fn_802868B4()==0) {
-lbl_8048A000=fn_802868E4();
-fn_80286870();
+if(UTY_IsTmrVoid()==0) {
+lbl_8048A000=UTY_GetTmrUnit();
+UTY_GetTmr();
 } else if(arg0!=NULL && arg0->x54!=0 && (cb=arg0->x107C)!=NULL) {
 cb(arg0->x1090,&spC,&sp8);
 lbl_8048A000=(u64)sp8;
@@ -106,9 +106,9 @@ void fn_80281310(SFD_STAT *p, s64 arg1) {
     p->count++;
 }
 
-u64 fn_80286870(void);
+u64 UTY_GetTmr(void);
 
-s32 fn_802868B4(void);
+s32 UTY_IsTmrVoid(void);
 
-u64 fn_802868E4(void);
+u64 UTY_GetTmrUnit(void);
 

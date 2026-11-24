@@ -59,7 +59,7 @@ void fn_8024C8CC(void *arg0);
 
 void mwPlySetLpFlg(void *arg0, s32 arg1);
 
-M2C_UNK fn_8024DF08(void *arg0, s32 arg1);
+M2C_UNK MWSFLSC_Pause(void *arg0, s32 arg1);
 
 void mwPlyLinkStm(void *arg0, s32 arg1);
 
@@ -71,11 +71,11 @@ void fn_8024E8F4(void *arg0, s32 arg1, s32 arg2);
 
 void fn_8024E8F8(void *arg0, s32 arg1, s32 arg2);
 
-s32 fn_8024ECB0(void *arg0);
+s32 MWSFTAG_SetAinfSj(void *arg0);
 
-void fn_8024ED3C(void *arg0);
+void MWSFTAG_InitTagInf(void *arg0);
 
-void fn_8024ED58(void *arg0);
+void MWSFTAG_ResetAinfSj(void *arg0);
 
 void MWSFCRE_SetSupplySj(void *arg0);
 
@@ -92,9 +92,9 @@ void poolfill_80252228_5(void) {
 s32 mwPlySfdStart(MWPLY_OBJ *arg0) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     M2C_UNK MWSFLIB_SetErrCode();
-    s32 fn_8027CB58();
+    s32 SFD_Start();
 
-    if (fn_8027CB58(arg0->sfd) != 0) {
+    if (SFD_Start(arg0->sfd) != 0) {
         MWSFLIB_SetErrCode(-0x133);
         MWSFSVM_Error((s32) ("E20010703G mwPlySfdStart"));
         return -0x133;
@@ -106,11 +106,11 @@ void poolfill_80252228_4(void) {
     MWSFSVM_Error((s32)"E10821A : Invalid value of SFD_GetPaStat : %d");
 }
 
-void fn_8025227C(MWPLY_OBJ *arg0) {
+void mwPlyTermSupply(MWPLY_OBJ *arg0) {
     M2C_UNK MWSFSVM_Error(s32, ...);
-    s32 fn_8027D4B8();
+    s32 SFD_TermSupply();
 
-    if (fn_8027D4B8(arg0->sfd) != 0) {
+    if (SFD_TermSupply(arg0->sfd) != 0) {
         MWSFSVM_Error((s32) ("E06083101 mwPlyTermSupply: can't term"));
     }
 }
@@ -119,28 +119,28 @@ void fn_8025227C(MWPLY_OBJ *arg0) {
 
 /* unit-local structs (m2 fork A) */
 void mw_sfd_start_ex(MWPLY_OBJ *arg0) {
- void *MWSFLIB_GetLibWorkPtr(void); void fn_80254E74(s32,s32);
- s32 fn_80270B80(s32); s32 fn_8027AF0C(void *);
+ void *MWSFLIB_GetLibWorkPtr(void); void MWSST_Reset(s32,s32);
+ s32 SFD_SetConcatPlay(s32); s32 SFD_Standby(void *);
  s32 SFD_GetCond(s32,s32,s32*); s32 SFD_Pause(s32,s32);
  void mwlSfdSleepDecSvr(void*); void MWSST_StartSj(s32*); void MWSST_Pause(s32*,s32); void MWSST_GetOutVol(s32*,s32);
  void fn_80253178(MWPLY_OBJ *,s32); void fn_80253188(MWPLY_OBJ *,s32);
 
  s32 sp8; s32 state; s32 handle; u8 old; void (*callback)(s32);
- MWSFLIB_GetLibWorkPtr(); arg0->x678=0; fn_8024DF08(arg0,0);
+ MWSFLIB_GetLibWorkPtr(); arg0->x678=0; MWSFLSC_Pause(arg0,0);
  if(arg0->sfd!=0) {
  if(MWSFCRE_ResetSfdHn(arg0)) {MWSFSVM_Error((s32)("E0203263 mw_sfd_start_ex: RESET failed."));return;}
- fn_80254E74((s32)arg0,0);fn_80254E74((s32)arg0,1);fn_8024ED58(arg0);
- if(fn_8024ECB0(arg0)){MWSFSVM_Error((s32)("E201213 mw_sfd_start_ex: can't set AddInfSJ"));return;}
- fn_8024ED3C(arg0);fn_8024C8CC(arg0);
+ MWSST_Reset((s32)arg0,0);MWSST_Reset((s32)arg0,1);MWSFTAG_ResetAinfSj(arg0);
+ if(MWSFTAG_SetAinfSj(arg0)){MWSFSVM_Error((s32)("E201213 mw_sfd_start_ex: can't set AddInfSJ"));return;}
+ MWSFTAG_InitTagInf(arg0);fn_8024C8CC(arg0);
  }
  callback=arg0->x680;if(callback)callback(arg0->x67C);
  arg0->x684=-1;arg0->x688=-1;arg0->x68C=-1;
  arg0->ngetfrm=0;arg0->nrelfrm=0;
  if((s32)arg0->linkstm==1){
- if(fn_80270B80(arg0->sfd))MWSFSVM_Error((s32)("E08031101 mwPlyStartXX: can't link stream"));
+ if(SFD_SetConcatPlay(arg0->sfd))MWSFSVM_Error((s32)("E08031101 mwPlyStartXX: can't link stream"));
  MWSST_GetOutVol((s32*)(&arg0->sst[0]),1);MWSST_GetOutVol((s32*)(&arg0->sst[1]),1);
  }
- if(fn_8027AF0C((void *)arg0->sfd)) {MWSFLIB_SetErrCode(-0x137);MWSFSVM_Error((s32)"E20010703F mwPlySfdStandby");}
+ if(SFD_Standby((void *)arg0->sfd)) {MWSFLIB_SetErrCode(-0x137);MWSFSVM_Error((s32)"E20010703F mwPlySfdStandby");}
  old=arg0->pause_flg; state=(s8)old;
  if((s8)old!=0 || state!=0){
  handle=arg0->sfd;
@@ -162,7 +162,7 @@ void mwPlyStartFname(MWPLY_OBJ *arg0, s8 *arg1) {
     u32 strlen(s8 *);
     M2C_UNK MWSFSVM_Error(s32, ...);
     s32 MWSFD_IsEnableHndl(s32 *);
-    void fn_802546A4(s32);
+    void MWSFD_SetProhibitServer(s32);
     void mwPlySetLpFlg(void *, s32);
     void mwPlyLinkStm(void *, s32);
     M2C_UNK mwSfdStop(MWPLY_OBJ *);
@@ -184,13 +184,13 @@ void mwPlyStartFname(MWPLY_OBJ *arg0, s8 *arg1) {
     } else if (arg1 == 0) {
         MWSFSVM_Error((s32) ("E10915C mwPlyStartFname: fname is NULL."));
     } else if (arg0->prm.mode != 0xA) {
-        fn_802546A4(1);
+        MWSFD_SetProhibitServer(1);
         mwPlySetLpFlg(arg0, 0);
         mwPlyLinkStm(arg0, 0);
         arg0->file_sj = (SJ)arg0->sji;
         mwSfdStop(arg0);
         mw_sfd_start_ex(arg0);
-        fn_802546A4(0);
+        MWSFD_SetProhibitServer(0);
         if ((s32) strlen(arg1) > arg0->x4EC) {
             MWSFSVM_Error((s32) ("E211121 filename is longer."));
             strncpy(arg0->x4E8, (s32) arg1, arg0->x4EC);
@@ -243,7 +243,7 @@ void poolfill_80252228_3(void) {
 void mwPlyStartMem(MWPLY_OBJ *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     s32 MWSFD_IsEnableHndl(s32 *);
-    void fn_802546A4(s32);
+    void MWSFD_SetProhibitServer(s32);
     void mwPlySetLpFlg(void *, s32);
     void mwPlyLinkStm(void *, s32);
     M2C_UNK mwSfdStop(MWPLY_OBJ *);
@@ -263,7 +263,7 @@ void mwPlyStartMem(MWPLY_OBJ *arg0, u8 *arg1, s32 arg2, s32 arg3) {
         MWSFSVM_Error((s32) ("E4111701 mwPlyStartMem: can't play file type MPV. Use memory file system(MFS)."));
         return;
     }
-    fn_802546A4(1);
+    MWSFD_SetProhibitServer(1);
     mwPlySetLpFlg(arg0, arg3);
     mwPlyLinkStm(arg0, arg3);
     mwSfdStop(arg0);
@@ -286,7 +286,7 @@ void mwPlyStartMem(MWPLY_OBJ *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     SJ_PutChunk(obj, 1, &arg0->uni_ck);
     arg0->file_sj = arg0->uni_sj;
     mw_sfd_start_ex(arg0);
-    fn_802546A4(0);
+    MWSFD_SetProhibitServer(0);
     MWSFCRE_SetSupplySj(arg0);
 }
 
@@ -294,14 +294,14 @@ void mwply_StartSj(MWPLY_OBJ *arg0, SJ arg1) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     M2C_UNK mwSfdStop();
     void mw_sfd_start_ex();
-    void fn_802546A4(s32);
+    void MWSFD_SetProhibitServer(s32);
     s32 MWSFD_IsEnableHndl(s32 *);
 
     if (MWSFD_IsEnableHndl((s32 *) arg0) != 1) {
         MWSFSVM_Error((s32) ("E1122609 mwply_StartSj: handle is invalid."));
         return;
     }
-    fn_802546A4(1);
+    MWSFD_SetProhibitServer(1);
     mwSfdStop(arg0);
     arg0->file_sj = arg1;
     arg0->x514 = 2;
@@ -309,7 +309,7 @@ void mwply_StartSj(MWPLY_OBJ *arg0, SJ arg1) {
     arg0->x51C = 0;
     arg0->x520 = 0;
     mw_sfd_start_ex(arg0);
-    fn_802546A4(0);
+    MWSFD_SetProhibitServer(0);
 }
 
 M2C_UNK mwSfdStop(MWPLY_OBJ *arg0);
@@ -322,7 +322,7 @@ M2C_UNK mwSfdStop(MWPLY_OBJ *arg0) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     void MWSTM_ReqStop(s32);
     s32 LSC_Stop(s32);
-    M2C_UNK fn_8024DF08(void *, s32);
+    M2C_UNK MWSFLSC_Pause(void *, s32);
 
     s32 saved;
     struct SJ_OBJ *obj;
@@ -366,14 +366,14 @@ M2C_UNK mwSfdStop(MWPLY_OBJ *arg0) {
             arg0->x64C = 2;
         }
         arg0->x678 = 0;
-        fn_8024DF08(arg0, 0);
+        MWSFLSC_Pause(arg0, 0);
     }
 }
 
 void fn_80252AF8(MWPLY_OBJ *arg0) {
 s32 MWSFD_IsEnableHndl(s32 *);
 M2C_UNK MWSFSVM_Error(s32,...);
-void fn_80254634(void *); void fn_8027D3B8(s32);
+void fn_80254634(void *); void SFD_RequestStop(s32);
 extern MWSFD_TRREC lbl_80412F7C;
 extern MWSFD_TRREC lbl_80412EA8;
 
@@ -382,7 +382,7 @@ p=lbl_8046E738[0];
 if(p) { lbl_80412F7C.in.arg[0].val=arg0; p->vt->f24(p,&lbl_80412F7C.in); }
 if(MWSFD_IsEnableHndl((s32*)arg0)!=1) MWSFSVM_Error((s32)("E5090602 mwPlyRequestStop: handle is invalid."));
 else if(arg0->stat!=0 && arg0->x678!=1) {
-arg0->x678=1; fn_8027D3B8(arg0->sfd); fn_80254634(arg0); }
+arg0->x678=1; SFD_RequestStop(arg0->sfd); fn_80254634(arg0); }
 p=lbl_8046E738[0];
 if(p) p->vt->f24(p,&lbl_80412F7C.out);
 p=lbl_8046E738[0];
@@ -446,7 +446,7 @@ void mwPlyStartAfs(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
     M2C_UNK mwSfdStop();
     s32 MWSFD_IsEnableHndl(s32 *);
     s32 mwPlyGetInputSj(void *);
-    void fn_802546A4(s32);
+    void MWSFD_SetProhibitServer(s32);
     s32 ADXF_GetFnameRangeEx(s32, s32, s32, s32, s32, s32);
 
     s32 sp10;
@@ -464,7 +464,7 @@ void mwPlyStartAfs(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
     if (MWSFD_IsEnableHndl((s32 *) arg0) != 1) {
         MWSFSVM_Error((s32) ("E1122609 mwply_StartSj: handle is invalid."));
     } else {
-        fn_802546A4(1);
+        MWSFD_SetProhibitServer(1);
         mwSfdStop(arg0);
         arg0->file_sj = (SJ)temp_r31;
         arg0->x514 = 2;
@@ -472,7 +472,7 @@ void mwPlyStartAfs(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
         arg0->x51C = 0;
         arg0->x520 = 0;
         mw_sfd_start_ex(arg0);
-        fn_802546A4(0);
+        MWSFD_SetProhibitServer(0);
     }
     if (ADXF_GetFnameRangeEx(arg1, arg2, arg0->x4E8, (s32) &sp10, (s32) &sp8, (s32) &spC) == 0) {
         arg0->x4F4 = sp10;
@@ -492,19 +492,19 @@ void fn_80252F08(MWPLY_OBJ *arg0) {
     MWSFD_SetFlowLimit(arg0, (s32) (0.8 * temp_r5), temp_r5);
 }
 
-void fn_80252F64(MWPLY_OBJ *arg0) {
+void mwPlyChkSupply(MWPLY_OBJ *arg0) {
     M2C_UNK MWSFSVM_Error(s32, ...);
-    s32 fn_8027D4B8();
+    s32 SFD_TermSupply();
 
     s32 temp_r0;
 
     temp_r0 = arg0->stm;
-    if (temp_r0 != 0 && MWSTM_GetStat(temp_r0) == 3 && fn_8027D4B8(arg0->sfd) != 0) {
+    if (temp_r0 != 0 && MWSTM_GetStat(temp_r0) == 3 && SFD_TermSupply(arg0->sfd) != 0) {
         MWSFSVM_Error((s32) ("E06083101 mwPlyTermSupply: can't term"));
     }
 }
 
-void fn_80252FCC(MWPLY_OBJ *arg0, s8 *arg1) {
+void MWSFPLY_RecordFname(MWPLY_OBJ *arg0, s8 *arg1) {
     u32 strlen(s8 *);
     M2C_UNK MWSFSVM_Error(s32, ...);
     M2C_UNK strncpy(s32, s32, s32);
@@ -522,7 +522,7 @@ void mwPlyRequestStop(S80253048 *arg0) {
  M2C_UNK MWSFSVM_Error(s32,...);
  s32 MWSFD_IsEnableHndl(s32 *);
  void fn_80254634(void *);
- void fn_8027D3B8(s32);
+ void SFD_RequestStop(s32);
  extern MWSFD_TRREC lbl_80412F7C;
 
  MWSFD_TROBJ *obj;
@@ -535,7 +535,7 @@ void mwPlyRequestStop(S80253048 *arg0) {
  MWSFSVM_Error((s32)("E5090602 mwPlyRequestStop: handle is invalid."));
  } else if(arg0->f4!=0 && arg0->f678!=1) {
  arg0->f678=1;
- fn_8027D3B8(arg0->f58);
+ SFD_RequestStop(arg0->f58);
  fn_80254634(arg0);
  }
  obj=lbl_8046E738[0];
@@ -544,10 +544,10 @@ void mwPlyRequestStop(S80253048 *arg0) {
  }
 }
 
-s32 fn_80253128(s32 arg0) {
+s32 MWSFD_IsEndPrepareStop(s32 arg0) {
     s32 MWSFSVR_IsSvrBdrHndl(s32);
-    s32 fn_80254670();
-    if (fn_80254670() == 0) {
+    s32 MWSFD_IsFsBdr();
+    if (MWSFD_IsFsBdr() == 0) {
         return 0;
     }
     return MWSFSVR_IsSvrBdrHndl(arg0) != 0;
@@ -579,9 +579,9 @@ void mwlSfdSleepDecSvr(void *arg0);
 
 void fn_80254634(void *arg0);
 
-s32 fn_80254670(void *arg0);
+s32 MWSFD_IsFsBdr(void *arg0);
 
-void fn_802546A4(s32 arg0);
+void MWSFD_SetProhibitServer(s32 arg0);
 
 void MWSST_StartSj(s32 *arg0);
 
@@ -591,23 +591,23 @@ void MWSST_Pause(s32 *arg0, s32 arg1);
 
 void MWSST_GetOutVol(s32 *arg0, s32 arg1);
 
-void fn_80254E74(s32 arg0, s32 arg1);
+void MWSST_Reset(s32 arg0, s32 arg1);
 
 /* the same for the decoded run/level/sign in prm */
 
-s32 fn_80270B80(s32 arg0);
+s32 SFD_SetConcatPlay(s32 arg0);
 
 s32 SFD_Pause(s32 arg0, s32 arg1);
 
-s32 fn_8027AF0C(void *arg0);
+s32 SFD_Standby(void *arg0);
 
-s32 fn_8027CB58(void *arg0);
+s32 SFD_Start(void *arg0);
 
 s32 SFD_Stop(void *arg0);
 
-void fn_8027D3B8(s32 arg0);
+void SFD_RequestStop(s32 arg0);
 
-s32 fn_8027D4B8(void *arg0);
+s32 SFD_TermSupply(void *arg0);
 
 s32 SFD_GetCond(s32 arg0, s32 arg1, s32 *arg2);
 

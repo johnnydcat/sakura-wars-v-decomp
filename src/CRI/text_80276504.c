@@ -33,7 +33,7 @@ typedef struct S_SetPlanes_80277C5C_80276504 { S_SetPlanes_80277C5C_80276504_MEM
     u8 p0[0x150]; \
     s64 f150;
 typedef struct S80276C7C { S80276C7C_MEMBERS } S80276C7C;
-/* S802778A8: first parameter of fn_802778A8 */
+/* S802778A8: first parameter of sfmpv_NextTc */
 #define S802778A8_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -45,7 +45,7 @@ typedef struct S80276C7C { S80276C7C_MEMBERS } S80276C7C;
     s16 f1C; \
     s16 f1E;
 typedef struct S802778A8 { S802778A8_MEMBERS } S802778A8;
-/* S80279858: first parameter of fn_80279858, fn_8027A1A0, fn_8027AF0C (merged: same object) */
+/* S80279858: first parameter of sfmpv_SetFrmInf, fn_8027A1A0, SFD_Standby (merged: same object) */
 #define S80279858_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -537,52 +537,52 @@ M2C_UNK memcmp(void *arg0, void *arg1, s32 arg2);
 
 s32 SJRBF_GetFlowCnt(void *arg0, s32 arg1, s32 arg2);
 
-s32 fn_80257470(s32 arg0, s32 arg1, s32 arg2);
+s32 MPV_SearchDelim(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2);
+s32 MPV_IsEmptyBpic(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_802577A4(s32 arg0, s32 arg1, s32 arg2);
+s32 MPV_IsEmptyPpic(s32 arg0, s32 arg1, s32 arg2);
 
 s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2);
 
-s32 fn_80257C74(u8 *arg0, s32 arg1, u8 *arg2);
+s32 MPV_DecodeFrmSj(u8 *arg0, s32 arg1, u8 *arg2);
 
-void fn_80257DA4(s32 arg0, s32 arg1);
-void fn_80257E4C(void *arg0);
+void MPV_SkipFrmSj(s32 arg0, s32 arg1);
+void MPV_RequestStop(void *arg0);
 
-s32 fn_80257EB0(void *arg0, void *arg1);
-s32 fn_80257F2C(void *arg0, s32 *arg1);
-s32 fn_80257F8C(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3);
+s32 MPV_GetPicAtr(void *arg0, void *arg1);
+s32 MPV_GetBitRate(void *arg0, s32 *arg1);
+s32 MPV_GetVbvBufSiz(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3);
 
-s32 fn_80258054(void *arg0, s32 *arg1, s32 *arg2);
+s32 MPV_GetLinkFlg(void *arg0, s32 *arg1, s32 *arg2);
 
-void fn_802581E4(void *arg0, s32 arg1, s32 arg2);
+void MPV_SetPicUsrBuf(void *arg0, s32 arg1, s32 arg2);
 
-void fn_802581F8(void *arg0, s32 *arg1, s32 *arg2);
+void MPV_GetPicUsr(void *arg0, s32 *arg1, s32 *arg2);
 
-s32 fn_8025821C(s32 arg0p,void *arg1p);
+s32 MPV_DecodePicAtrSj(s32 arg0p,void *arg1p);
 
-s32 fn_80258420(s32 arg0, s32 *arg1, s32 *arg2);
+s32 MPV_DecodePicAtr(s32 arg0, s32 *arg1, s32 *arg2);
 
 void fn_80286564(void *, s32, u32);
 
-M2C_UNK fn_80259F3C(void);
+M2C_UNK MPV_Create(void);
 
-void fn_8025A174(void *arg0, s32 *arg1, s32 *arg2);
+void MPV_GetDctCnt(void *arg0, s32 *arg1, s32 *arg2);
 
 s32 fn_8025A188(u8 *arg0);
 
-s32 fn_8025A244(s32 arg0,s32 arg1,s32 arg2);
+s32 MPV_SetCond(s32 arg0,s32 arg1,s32 arg2);
 
 /* intra bloc window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 void fn_8026F750(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_80270350(s32 arg0, s32 arg1, s32 arg2);
+s32 SFBUF_RingGetRead(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_802704A8(s32 arg0, s32 arg1, s32 arg2);
+s32 SFBUF_RingAddRead(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_802707E8(s32 arg0, s32 arg1);
+s32 SFBUF_GetRingBufSiz(s32 arg0, s32 arg1);
 
 void fn_802708D4(void *arg0, s32 arg1, s32 arg2);
 
@@ -596,19 +596,19 @@ M2C_UNK SFLIB_UnlockCs(M2C_UNK *arg0);
 
 s32 fn_80274FD8(void);
 
-s32 fn_80275074(void);
+s32 SFMPV_Finish(void);
 
 s32 fn_80275098(void *arg0);
 
-s32 fn_80275B40(void *arg0, s32 arg1, s32 *arg2);
+s32 sfmpv_SearchDelim(void *arg0, s32 arg1, s32 *arg2);
 
 #pragma global_optimizer off
 static inline s32 IsTimeUp_80278088(S_IsTimeUp_80278088_80276504 *arg0, s32 *busy, s32 *tm) {
-    s32 fn_80286470(s32, s32, s32, s32);
+    s32 UTY_CmpTime(s32, s32, s32, s32);
     s32 t = arg0->f2678;
     if (t < 0) return 0;
     if (*busy != 0) return 0;
-    return fn_80286470(t, arg0->f267C, tm[9], tm[10]) == 0;
+    return UTY_CmpTime(t, arg0->f267C, tm[9], tm[10]) == 0;
 }
 
 static inline s32 IsChannelFree_80278088(SFD_OBJ *arg0, s32 kind) {
@@ -629,14 +629,14 @@ static inline s32 IsChannelFree_80278088(SFD_OBJ *arg0, s32 kind) {
     return v == 0;
 }
 
-s32 fn_80276504(SFD_OBJ *self, s32 *input, s32 stream, s32 flags, s32 *status) {
+s32 sfmpv_DecodePicAtr(SFD_OBJ *self, s32 *input, s32 stream, s32 flags, s32 *status) {
 void SFSET_SetCond(s32,s32,s32);s32 fn_8027E748(s32,s32);
-s32 SFLIB_SetErr(s32,s32);s32 fn_8027AB18(SFD_OBJ *,s32,s32);
+s32 SFLIB_SetErr(s32,s32);s32 SFMPVF_ChkImageSize(SFD_OBJ *,s32,s32);
 s64 fn_80276C7C(S80276C7C *,T_fn_80276C7C_arg1_2 *,T_fn_80276504_packet *,T_fn_80276C7C_arg3_2 *,s32,s64*,s32);
-void fn_80276F54(u8*,u8*,s32);void fn_802775AC(SFD_OBJ *,T_fn_80276504_packet *,s64,s32);
-s32 fn_802779F8(SFD_OBJ *,void*,T_fn_80276504_packet *,BufRange *);
-s32 fn_8027DB18(SFD_OBJ *,s32,u32,CriQueueEntry*);
-void fn_8027F824(s32*,s32*,s32*);
+void fn_80276F54(u8*,u8*,s32);void sfmpv_DoReformTc(SFD_OBJ *,T_fn_80276504_packet *,s64,s32);
+s32 sfmpv_FirstPicAtr(SFD_OBJ *,void*,T_fn_80276504_packet *,BufRange *);
+s32 SFPTS_ReadPtsQue(SFD_OBJ *,s32,u32,CriQueueEntry*);
+void SFTIM_Tc2Time(s32*,s32*,s32*);
 extern SFD_TRACER *lbl_8047726C[];
 CriTimeBlock76504 a,b,c;
 CriQueueEntry queue;
@@ -671,13 +671,13 @@ mask=flags;
 state=self->tr[2].hn;decoder=state->f0;packet=(T_fn_80276504_packet *)state->f14;
 rec=(CriTimeRecord76504*)&self->timefn[4];
 self->x3908=0;
-fn_802581E4(decoder,self->x3904,self->x3900);
+MPV_SetPicUsrBuf(decoder,self->x3904,self->x3900);
 initial=SJRBF_GetFlowCnt((void*)stream,0,1);
 logger=lbl_8047726C[0];if(logger){
 lbl_80415104.in.arg[0].val = decoder;lbl_80415104.in.arg[1].val = &initial;
 logger->vtbl->Trace(logger,&lbl_80415104.in);
 }
-*status=fn_8025821C((s32)decoder,(void*)stream);
+*status=MPV_DecodePicAtrSj((s32)decoder,(void*)stream);
 bytes=SJRBF_GetFlowCnt((void*)stream,0,1)-initial;
 result=CriStatus76504(self,*status,bytes);
 logger=lbl_8047726C[0];if(logger){
@@ -688,10 +688,10 @@ delta=bytes;fn_802708D4(self,self->tr[2].bufin,delta);self->plyinf.v_byte+=delta
 if(delta>0)self->x50=1;
 if(result)return result;
 if(*status==-2)return 0;
-*status=fn_80257EB0(decoder,packet);
+*status=MPV_GetPicAtr(decoder,packet);
 if(*status)return SFLIB_SetErr((s32)self,0xff000f05);
 feature=mask&0x40;
-if(feature&&fn_8027AB18((SFD_OBJ *)(self),packet->f0,packet->f4)){*status=-2;return 0;}
+if(feature&&SFMPVF_ChkImageSize((SFD_OBJ *)(self),packet->f0,packet->f4)){*status=-2;return 0;}
 mode=packet->f18;
 if(mode==1)state->fFC=0;
 else if(self->x40==3){
@@ -700,18 +700,18 @@ if(display){height=display->f7C;
 if(mode==2){if(packet->f14<height&&height<512)state->fFC=1;}
 else if(mode==3&&packet->f14>=height)state->fFC=1;
 }}
-fn_802581F8(decoder,0,&self->x3908);
+MPV_GetPicUsr(decoder,0,&self->x3908);
 id=packet->f30;
 if(state->f94!=id){state->f94=id;state->f98=1;}
 else state->f98=0;
 if(feature){
 callback=self->xD64;cbarg=self->xD68;
-if(callback){found=fn_80257470(input[0],input[1],1);if(found)callback(cbarg,input[0],found+4-input[0]);}
+if(callback){found=MPV_SearchDelim(input[0],input[1],1);if(found)callback(cbarg,input[0],found+4-input[0]);}
 }
-found=fn_80257470(input[0],input[1],4);changed=state->f98;other=self->tr[2].hn;
+found=MPV_SearchDelim(input[0],input[1],4);changed=state->f98;other=self->tr[2].hn;
 channel=self->tr[2].bufin;time=-1;outTime=-1;
 if(found){
-fn_8027DB18(self,channel,found,&queue);
+SFPTS_ReadPtsQue(self,channel,found,&queue);
 codec=lbl_803D1EE0[packet->f10];
 if(self->x88&&self->xE4.f10!=-1)codec=self->xE4.f10;
 time=fn_80276C7C((S80276C7C *)self->timefn,&other->fA0,(T_fn_80276504_packet *)(packet),(T_fn_80276C7C_arg3_2 *)&queue,changed,&outTime,codec);
@@ -727,8 +727,8 @@ if(mask){
 last=rec+2;
 if(!last->v[0])test=0;
 else{
-a=*(CriTimeBlock76504 *)&self->tm;fn_8027F824((s32*)&a,&t0,&rate);
-fn_8027F824(&last->v[1],&t1,&rate);
+a=*(CriTimeBlock76504 *)&self->tm;SFTIM_Tc2Time((s32*)&a,&t0,&rate);
+SFTIM_Tc2Time(&last->v[1],&t1,&rate);
 limit=rate*fn_8027E748((s32)self,0x35);
 lastTime=t1;first=t0;
 if(first<=lastTime)test=1;else test=lastTime+limit<=first;
@@ -740,22 +740,22 @@ enable:
 SFSET_SetCond((s32)self,0x34,1);enabled=1;
 }
 }
-if(enabled==1)fn_802775AC((SFD_OBJ *)(self),(T_fn_80276504_packet *)(packet),time,mask);
+if(enabled==1)sfmpv_DoReformTc((SFD_OBJ *)(self),(T_fn_80276504_packet *)(packet),time,mask);
 base=rec+1;
 if(!base->v[0]){
 b=*(CriTimeBlock76504 *)&self->tm;((s32*)&b)[6]=0;
-fn_8027F824((s32*)&b,&n1,&n2);
+SFTIM_Tc2Time((s32*)&b,&n1,&n2);
 *(CriTimeBlock76504*)&base->v[1]=b;base->v[9]=n1;base->v[10]=n2;base->v[0]=1;
 }
 last=rec+2;
 latest=rec+4;
 c=*(CriTimeBlock76504 *)&self->tm;
-fn_8027F824((s32*)&c,&n0,&n3);
+SFTIM_Tc2Time((s32*)&c,&n0,&n3);
 *(CriTimeBlock76504*)&latest->v[1]=c;latest->v[9]=n0-self->trec[0].time;latest->v[10]=n3;latest->v[0]=1;
 if(last->v[9]<=latest->v[9]){
 *last=*latest;
 }
-result=fn_802779F8((SFD_OBJ *)(self),decoder,(T_fn_80276504_packet *)(packet),(BufRange *)input);
+result=sfmpv_FirstPicAtr((SFD_OBJ *)(self),decoder,(T_fn_80276504_packet *)(packet),(BufRange *)input);
 logger=lbl_8047726C[0];if(logger){
 lbl_804152AC.in.arg[0].val = &packet->f18;lbl_804152AC.in.arg[1].val = &packet->f30;lbl_804152AC.in.arg[2].val = &packet->f68;lbl_804152AC.in.arg[3].val = &self->trec[3].time;
 logger->vtbl->Trace(logger,&lbl_804152AC.in);
@@ -822,7 +822,7 @@ void fn_80276F54();
 #define KEEPP(T, x) x = (T)(u32)x
 #define RI ((SFD_X1268 *)((u8 *)ring + o4))
 void fn_80276F54(u8 *arg0, T_fn_80276504_packet *arg1, s32 arg2) { SFD_OBJ *obj = (SFD_OBJ *)arg0;
-    void fn_8027F824(s32 *, s32 *, s32 *);
+    void SFTIM_Tc2Time(s32 *, s32 *, s32 *);
     s32 end;
     s32 start;
     SFD_X1268 *ring;
@@ -898,7 +898,7 @@ void fn_80276F54(u8 *arg0, T_fn_80276504_packet *arg1, s32 arg2) { SFD_OBJ *obj 
             { SFD_X1268 *q = &ring[p->f7C % 64]; q = (SFD_X1268 *)(u32)q; v = e->x00 + vEnt2->x02; q->x02 = v; }
             mgr->fEC->f3A = v;
             p = mgr->fEC;
-            fn_8027F824((s32 *)(p->f1C), &sp8, &spC);
+            SFTIM_Tc2Time((s32 *)(p->f1C), &sp8, &spC);
             t = sp8 - obj->trec[0].time;
             p->f3C = t;
             p->f40 = spC;
@@ -924,16 +924,16 @@ void fn_80276F54(u8 *arg0, T_fn_80276504_packet *arg1, s32 arg2) { SFD_OBJ *obj 
 #undef KEEPP
 #undef RI
 
-void fn_802775AC(SFD_OBJ *arg0, T_fn_80276504_packet *arg1, s64 time, s32 flag);
-void fn_802775AC(SFD_OBJ *arg0, T_fn_80276504_packet *arg1, s64 time, s32 flag) {
- void fn_802776D0(s64,s32,s32,s32,T_fn_802776D0_out *);
- void fn_802778A8(S802778A8 *,T_fn_802776D0_out *);
+void sfmpv_DoReformTc(SFD_OBJ *arg0, T_fn_80276504_packet *arg1, s64 time, s32 flag);
+void sfmpv_DoReformTc(SFD_OBJ *arg0, T_fn_80276504_packet *arg1, s64 time, s32 flag) {
+ void sfmpv_Pts2Tc(s64,s32,s32,s32,T_fn_802776D0_out *);
+ void sfmpv_NextTc(S802778A8 *,T_fn_802776D0_out *);
  T_fn_802775AC_sub *sub=(T_fn_802775AC_sub *)arg0->timefn;
  s32 a=arg1->f10;
  s32 b=arg1->f1C;
  s32 index=arg1->f14;
  if(time>=0) {
- fn_802776D0(time,a,b,index,(T_fn_802776D0_out *)(&sub->f1C));
+ sfmpv_Pts2Tc(time,a,b,index,(T_fn_802776D0_out *)(&sub->f1C));
  return;
  }
  if(sub->f68==0) {
@@ -950,7 +950,7 @@ void fn_802775AC(SFD_OBJ *arg0, T_fn_80276504_packet *arg1, s64 time, s32 flag) 
  }
  if(flag) {
  s16 v;
- fn_802778A8((S802778A8 *)((S802778A8 *)(sub->f6C)),(T_fn_802776D0_out *)(&sub->f1C));
+ sfmpv_NextTc((S802778A8 *)((S802778A8 *)(sub->f6C)),(T_fn_802776D0_out *)(&sub->f1C));
  v=sub->f3A;
  sub->f4D0[0].x02=v;
  sub->f4D0[index%64].x02=v;
@@ -959,11 +959,11 @@ void fn_802775AC(SFD_OBJ *arg0, T_fn_80276504_packet *arg1, s64 time, s32 flag) 
  sub->st1C=sub->st6C;
 }
 
-void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,T_fn_802776D0_out *out);
+void sfmpv_Pts2Tc(s64 time,s32 index,s32 drop,s32 offset,T_fn_802776D0_out *out);
 /* this file's .rodata from lbl_803D1C28: the driver table, then the frame-rate table lbl_803D1C64 (frames per second by
    stream kind, then the drop-frame timecode divisors for 29.97 and 59.94 fps) */
 typedef struct CriRodata76504 { const void *drivers[15]; s32 fps[9]; s32 drop30[8]; s32 drop60[8]; } CriRodata76504;
-void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,T_fn_802776D0_out *out) {
+void sfmpv_Pts2Tc(s64 time,s32 index,s32 drop,s32 offset,T_fn_802776D0_out *out) {
 s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern const void *const lbl_803D1C28[];
@@ -1024,8 +1024,8 @@ outT->f14=last.value;
 
 #pragma push
 #pragma opt_propagation off
-void fn_802778A8(S802778A8 *arg0,T_fn_802776D0_out *arg1);
-void fn_802778A8(S802778A8 *arg0,T_fn_802776D0_out *arg1) {
+void sfmpv_NextTc(S802778A8 *arg0,T_fn_802776D0_out *arg1);
+void sfmpv_NextTc(S802778A8 *arg0,T_fn_802776D0_out *arg1) {
     volatile S802778A8 *varg0 = arg0;
 s32 half,type,hours,minutes,seconds,frames,field,rate,v,w; S802778A8 *obj = arg0; T_fn_802776D0_out *obj1 = arg1;
 hours=obj->f8;
@@ -1055,8 +1055,8 @@ obj1->f14=frames;
 obj1->f1E=field;
 }
 #pragma pop
-s32 fn_802779F8(SFD_OBJ *arg0, void *arg1, T_fn_80276504_packet *arg2, BufRange *arg3);
-s32 fn_802779F8(SFD_OBJ *arg0, void *arg1, T_fn_80276504_packet *arg2, BufRange *arg3) {
+s32 sfmpv_FirstPicAtr(SFD_OBJ *arg0, void *arg1, T_fn_80276504_packet *arg2, BufRange *arg3);
+s32 sfmpv_FirstPicAtr(SFD_OBJ *arg0, void *arg1, T_fn_80276504_packet *arg2, BufRange *arg3) {
     s32 fn_8027E748(s32,s32);
     s32 SFLIB_SetErr(s32,s32);
     void fn_80277B28(SFD_OBJ *,s32,BufRange *);
@@ -1068,11 +1068,11 @@ s32 fn_802779F8(SFD_OBJ *arg0, void *arg1, T_fn_80276504_packet *arg2, BufRange 
     T_fn_80277C5C_dim *dst=(T_fn_80277C5C_dim *)&arg0->x91C;
     state=arg0->tr[2].hn;
     if(dst->f10!=0) return 0;
-    if(fn_80257F2C(arg1,&sp14)!=0) return SFLIB_SetErr((s32)arg0,0xFF000F16);
-    fn_80257F8C(arg1,&sp10,&spC,&sp8);
+    if(MPV_GetBitRate(arg1,&sp14)!=0) return SFLIB_SetErr((s32)arg0,0xFF000F16);
+    MPV_GetVbvBufSiz(arg1,&sp10,&spC,&sp8);
     if(fn_8027E748((s32)arg0,0x3C)==0) state->f9C=0;
     else {
-        limit=fn_802707E8((s32)arg0,1);
+        limit=SFBUF_GetRingBufSiz((s32)arg0,1);
         value=sp8;
         if(value==-1) { value=sp10; sp8=value; }
         if(value<limit) limit=value;
@@ -1141,7 +1141,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
 {
   s32 SFLIB_SetErr(s32, s32);
-  void fn_80279650(SFD_FRMSLOT *, s32 *, s32);
+  void sfmpv_InitFrmObj(SFD_FRMSLOT *, s32 *, s32);
   s32 *dim = arg1;
   struct { void *p; } outs;
   s32 sizeA;
@@ -1225,8 +1225,8 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
   {
     m = (n < 14) ? n : 14;
     self->x27EC = m + 2;
-    fn_80279650(ctx, self->x27A4, 2);
-    fn_80279650(&ctx[2], self->x27AC, m);
+    sfmpv_InitFrmObj(ctx, self->x27A4, 2);
+    sfmpv_InitFrmObj(&ctx[2], self->x27AC, m);
   }
   else
   {
@@ -1236,7 +1236,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
       m = n;
     }
     self->x27EC = m;
-    fn_80279650(ctx, self->x27AC, m);
+    sfmpv_InitFrmObj(ctx, self->x27AC, m);
   }
   return 0;
 }
@@ -1244,9 +1244,9 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
 
 s32 fn_80278088(void *arg0, s32 *arg1) {
     s32 fn_80282314(void *, s32 *);
-    s32 fn_80278488(SFD_OBJ *arg0, s32 arg1, s32 *arg2);
-    s32 fn_80278554(SFD_OBJ *arg0, s32 arg1);
-    void fn_802783C8(SFD_OBJ *arg0, T_fn_80278088_sub *arg1, s32 arg2);
+    s32 sfmpv_IsEmptyBpic(SFD_OBJ *arg0, s32 arg1, s32 *arg2);
+    s32 sfmpv_IsLate(SFD_OBJ *arg0, s32 arg1);
+    void sfmpv_UpdateDefect(SFD_OBJ *arg0, T_fn_80278088_sub *arg1, s32 arg2);
     extern SFD_TRACER *lbl_8047726C[];
     extern MWSFD_TRREC lbl_80415384;
     extern const StrPool_803D1CC8 lbl_803D1CC8;
@@ -1302,7 +1302,7 @@ s32 fn_80278088(void *arg0, s32 *arg1) {
         result = 1;
         goto end;
     }
-    if (fn_80278488(arg0, kind, arg1) != 0) {
+    if (sfmpv_IsEmptyBpic(arg0, kind, arg1) != 0) {
         obj = lbl_8047726C[0];
         if (obj) {
             lbl_80415384.in.arg[0].val = arg0;
@@ -1334,7 +1334,7 @@ s32 fn_80278088(void *arg0, s32 *arg1) {
         result = 1;
         goto end;
     }
-    if (fn_80278554(arg0, kind) != 0) {
+    if (sfmpv_IsLate(arg0, kind) != 0) {
         obj = lbl_8047726C[0];
         if (obj) {
             lbl_80415384.in.arg[0].val = arg0;
@@ -1346,13 +1346,13 @@ s32 fn_80278088(void *arg0, s32 *arg1) {
     }
     result = 0;
 end:
-    fn_802783C8(arg0, sub, result);
+    sfmpv_UpdateDefect(arg0, sub, result);
     return result;
 }
 
 #pragma push
-void fn_802783C8(SFD_OBJ *arg0, T_fn_80278088_sub *arg1, s32 arg2);
-void fn_802783C8(SFD_OBJ *arg0, T_fn_80278088_sub *arg1, s32 arg2) {
+void sfmpv_UpdateDefect(SFD_OBJ *arg0, T_fn_80278088_sub *arg1, s32 arg2);
+void sfmpv_UpdateDefect(SFD_OBJ *arg0, T_fn_80278088_sub *arg1, s32 arg2) {
     s32 fn_8027E748(s32, s32);
     T_fn_802783C8_state *state;
     s32 enabled;
@@ -1366,7 +1366,7 @@ void fn_802783C8(SFD_OBJ *arg0, T_fn_80278088_sub *arg1, s32 arg2) {
     handle = state->f0;
     mode = state->f4;
     if (enabled != 0) {
-        fn_80258054(handle, &spC, &sp8);
+        MPV_GetLinkFlg(handle, &spC, &sp8);
         if (spC == 1) {
             mode = 5;
         } else {
@@ -1384,23 +1384,23 @@ void fn_802783C8(SFD_OBJ *arg0, T_fn_80278088_sub *arg1, s32 arg2) {
     state->f4 = mode;
 }
 
-s32 fn_80278488(SFD_OBJ *arg0, s32 arg1, s32 *arg2);
-s32 fn_80278488(SFD_OBJ *arg0, s32 arg1, s32 *arg2) {
+s32 sfmpv_IsEmptyBpic(SFD_OBJ *arg0, s32 arg1, s32 *arg2);
+s32 sfmpv_IsEmptyBpic(SFD_OBJ *arg0, s32 arg1, s32 *arg2) {
     s32 fn_8027E748(s32, s32);
-    s32 fn_802574C8(s32, s32, s32);
-    s32 fn_802577A4(s32, s32, s32);
+    s32 MPV_IsEmptyBpic(s32, s32, s32);
+    s32 MPV_IsEmptyPpic(s32, s32, s32);
     s32 ret;
 
     if (fn_8027E748((s32)arg0, 7) != 0) {
         return 0;
     }
     if (arg1 == 3) {
-        ret = fn_802574C8(arg2[0], arg2[1], arg0->x924 * arg0->x928);
+        ret = MPV_IsEmptyBpic(arg2[0], arg2[1], arg0->x924 * arg0->x928);
         if (ret != 0) {
             arg0->plyinf.x10++;
         }
     } else if (arg1 == 2) {
-        ret = fn_802577A4(arg2[0], arg2[1], arg0->x924 * arg0->x928);
+        ret = MPV_IsEmptyPpic(arg2[0], arg2[1], arg0->x924 * arg0->x928);
         if (ret != 0) {
             arg0->plyinf.x14++;
         }
@@ -1410,13 +1410,13 @@ s32 fn_80278488(SFD_OBJ *arg0, s32 arg1, s32 *arg2) {
     return ret;
 }
 
-s32 fn_80278554(SFD_OBJ *arg0, s32 arg1);
-s32 fn_80278554(SFD_OBJ *arg0, s32 arg1) {
-    void fn_8027ECEC(void *, s32);
-    s32 fn_8027ED88(void *, s32);
-    s32 fn_8027F368(void *, s32 *, s32 *);
-    void fn_802802F8(void *, s32 *, s32 *);
-    s32 fn_80286470(s32, s32, s32, s32);
+s32 sfmpv_IsLate(SFD_OBJ *arg0, s32 arg1);
+s32 sfmpv_IsLate(SFD_OBJ *arg0, s32 arg1) {
+    void SFTIM_UpdateItime(void *, s32);
+    s32 SFTIM_GetNextItime(void *, s32);
+    s32 SFTIM_GetTime(void *, s32 *, s32 *);
+    void SFTIM_GetSpeed(void *, s32 *, s32 *);
+    s32 UTY_CmpTime(s32, s32, s32, s32);
     s32 var_r30;
     s32 temp_r29;
     T_fn_802783C8_state *temp_r31;
@@ -1440,20 +1440,20 @@ s32 fn_80278554(SFD_OBJ *arg0, s32 arg1) {
         return callback(arg0, arg1, var_r30, temp_r29);
     }
     if (arg1 == 1) {
-        fn_8027ECEC(sub, var_r30);
+        SFTIM_UpdateItime(sub, var_r30);
     }
     if ((u32) (arg1 - 1) <= 1U) {
-        var_r30 = fn_8027ED88(sub, var_r30);
+        var_r30 = SFTIM_GetNextItime(sub, var_r30);
     }
-    fn_802802F8(arg0, &spC, &sp8);
+    SFTIM_GetSpeed(arg0, &spC, &sp8);
     if (spC <= sp8 && temp_r31->fC >= arg0->cond[38]) {
         return 0;
     }
-    fn_8027F368(arg0, &sp14, &sp10);
+    SFTIM_GetTime(arg0, &sp14, &sp10);
     if (sp14 < 0) {
         return 0;
     }
-    if (fn_80286470(sp14, sp10, var_r30 - (temp_r29 * arg0->cond[42]) / arg0->cond[43], temp_r29) != 0) {
+    if (UTY_CmpTime(sp14, sp10, var_r30 - (temp_r29 * arg0->cond[42]) / arg0->cond[43], temp_r29) != 0) {
         return 0;
     }
     temp_r31->fC = temp_r31->fC + 1;
@@ -1464,10 +1464,10 @@ s32 fn_80278554(SFD_OBJ *arg0, s32 arg1) {
 
 s32 fn_802786A8(SFD_OBJ *arg0, s32 arg1) {
     s32 SJRBF_GetFlowCnt(void *, s32, s32);
-    void fn_80257DA4(s32, s32);
+    void MPV_SkipFrmSj(s32, s32);
     void fn_802708D4(void *, s32, s32);
     s32 SFLIB_SetErr(s32, s32);
-    void fn_8027C910(void *, s32, s32);
+    void SFPLY_AddSkipPic(void *, s32, s32);
     struct Copy44 { s32 w[11]; };
     struct Copy44 *dst;
     struct Copy44 *src;
@@ -1495,7 +1495,7 @@ s32 fn_802786A8(SFD_OBJ *arg0, s32 arg1) {
         dst->w[10] = src->w[10];
     }
     t0 = SJRBF_GetFlowCnt((void *)arg1, 0, 1);
-    t1 = ((s32 (*)(s32, s32))fn_80257DA4)(prev, arg1);
+    t1 = ((s32 (*)(s32, s32))MPV_SkipFrmSj)(prev, arg1);
     delta = SJRBF_GetFlowCnt((void *)arg1, 0, 1) - t0;
     switch (t1) {
     case 0:
@@ -1530,17 +1530,17 @@ s32 fn_802786A8(SFD_OBJ *arg0, s32 arg1) {
     if (state->f6C == 0) {
         state->fF4 = 1;
     }
-    fn_8027C910(arg0, 1, state->f2C);
+    SFPLY_AddSkipPic(arg0, 1, state->f2C);
     return 0;
 }
 
-s32 fn_80278874(SFD_OBJ *arg0, s32 arg1) {
+s32 sfmpv_DecodeFrm(SFD_OBJ *arg0, s32 arg1) {
 M2C_UNK memcpy(void*,const void*,u32);
-s32 fn_80278CE0(SFD_OBJ *,T_fn_80278874_temp_r26 *,T_fn_80278CE0_arg2 *,Obj803D1C28_f2068_fF0 **);
-void fn_80279034(SFD_OBJ *,Obj803D1C28_f2068 *,s32*,s32*);
+s32 sfmpv_SetFrmPara(SFD_OBJ *,T_fn_80278874_temp_r26 *,T_fn_80278CE0_arg2 *,Obj803D1C28_f2068_fF0 **);
+void sfmpv_ReadRefErrCnt(SFD_OBJ *,Obj803D1C28_f2068 *,s32*,s32*);
 void fn_802790B4(SFD_OBJ *);
-void fn_8027A780(s32*);void fn_8027A794(s32*);void fn_8027A7A8(s32*);
-void fn_8027C8E0(void*,s32,s32);
+void fn_8027A780(s32*);void SFMPVF_StbyFrm(s32*);void SFMPVF_RefStbyFrm(s32*);
+void SFPLY_AddDecPic(void*,s32,s32);
 u64 fn_8028111C(void*);
 void fn_80281310(void*,s64);
 extern SFD_TRACER *lbl_8047726C[];
@@ -1572,10 +1572,10 @@ extern SFD_TRACER *lbl_8047726C[];
     temp_r28 = arg0->tr[2].hn;
     temp_r26 = (T_fn_80278874_temp_r26 *)(temp_r28->f14);
     temp_r27 = ((s32)temp_r28->f0);
-    if (fn_80278CE0(arg0,temp_r26, (T_fn_80278CE0_arg2 *)work.header, &sp14) != 0) {
+    if (sfmpv_SetFrmPara(arg0,temp_r26, (T_fn_80278CE0_arg2 *)work.header, &sp14) != 0) {
         return 0;
     }
-    fn_80279034(arg0, temp_r28, &spC, &sp8);
+    sfmpv_ReadRefErrCnt(arg0, temp_r28, &spC, &sp8);
     temp_r23 = sp14->f60;
     memcpy(temp_r23->f0, ((void *)arg0->x3904), arg0->x3908);
     temp_r23->f4 = (s32) arg0->x3908;
@@ -1590,7 +1590,7 @@ extern SFD_TRACER *lbl_8047726C[];
         temp_r5 = lbl_8047726C[0]->vtbl;
         temp_r5->Trace(lbl_8047726C[0],&lbl_804151D8.in);
     }
-    temp_r31 = fn_80257C74((u8*)temp_r27, arg1, work.header);
+    temp_r31 = MPV_DecodeFrmSj((u8*)temp_r27, arg1, work.header);
     sp10 = SJRBF_GetFlowCnt((void*)arg1, 0, 1) - temp_r23_2;
     if (lbl_8047726C[0] != NULL) {
         lbl_804151D8.out.arg[0].val = &sp10;
@@ -1677,14 +1677,14 @@ extern SFD_TRACER *lbl_8047726C[];
         temp_r28->fF8 = 0;
         if ((void *) ((s32)temp_r28->fF0) == NULL) {
             if (((s32) arg0->x40 == 3) && ((u32) (temp_r26->f18 - 1) <= 1U)) {
-                fn_8027A7A8(((void *)sp14));
+                SFMPVF_RefStbyFrm(((void *)sp14));
             } else {
-                fn_8027A794(((void *)sp14));
+                SFMPVF_StbyFrm(((void *)sp14));
             }
-            fn_8025A174((void*)temp_r27, &arg0->plyinf.x08, &arg0->plyinf.x0C);
+            MPV_GetDctCnt((void*)temp_r27, &arg0->plyinf.x08, &arg0->plyinf.x0C);
             temp_r28->fC = 0;
         }
-        fn_8027C8E0(arg0, 1, temp_r26->f18);
+        SFPLY_AddDecPic(arg0, 1, temp_r26->f18);
         arg0->x50 = 1;
     } else if ((void *) ((s32)temp_r28->fF0) == NULL) {
         fn_8027A780(((void *)sp14));
@@ -1692,11 +1692,11 @@ extern SFD_TRACER *lbl_8047726C[];
     return 0;
 }
 
-s32 fn_80278CE0(SFD_OBJ *arg0, T_fn_80278874_temp_r26 *arg1, T_fn_80278CE0_arg2 *arg2, Obj803D1C28_f2068_fF0 **arg3);
-s32 fn_80278CE0(SFD_OBJ *arg0,T_fn_80278874_temp_r26 *arg1,T_fn_80278CE0_arg2 *arg2, Obj803D1C28_f2068_fF0 **arg3) {
+s32 sfmpv_SetFrmPara(SFD_OBJ *arg0, T_fn_80278874_temp_r26 *arg1, T_fn_80278CE0_arg2 *arg2, Obj803D1C28_f2068_fF0 **arg3);
+s32 sfmpv_SetFrmPara(SFD_OBJ *arg0,T_fn_80278874_temp_r26 *arg1,T_fn_80278CE0_arg2 *arg2, Obj803D1C28_f2068_fF0 **arg3) {
  typedef struct { u32 w[4]; } Q16;
- void *fn_8027A6F0(SFD_OBJ *);
- void fn_8027A7BC(s32 *);
+ void *SFMPVF_AllocFrm(SFD_OBJ *);
+ void SFMPVF_EndRefFrm(s32 *);
  extern SFD_TRACER *lbl_8047726C[];
  extern MWSFD_TRREC lbl_8041545C;
  Obj803D1C28_f2068 *s=arg0->tr[2].hn;
@@ -1707,7 +1707,7 @@ s32 fn_80278CE0(SFD_OBJ *arg0,T_fn_80278874_temp_r26 *arg1,T_fn_80278CE0_arg2 *a
  if(s->fF0) {
   *arg3=s->fF0;
  } else {
-  *arg3=fn_8027A6F0(arg0);
+  *arg3=SFMPVF_AllocFrm(arg0);
   if(!*arg3) {
    arg0->plyinf.x2C=1;
    if(lbl_8047726C[0]) {
@@ -1737,7 +1737,7 @@ s32 fn_80278CE0(SFD_OBJ *arg0,T_fn_80278874_temp_r26 *arg1,T_fn_80278CE0_arg2 *a
  if(arg0->x88 && arg0->xE4.f14 && arg0->xE4.f30==1) (*arg3)->fFC=1;
  if(arg0->x40==3) {
   if((u32)(arg1->f18-1)<=1U && !s->fF0) {
-   if(s->fE8) fn_8027A7BC((s32*)s->fE8);
+   if(s->fE8) SFMPVF_EndRefFrm((s32*)s->fE8);
    s->fE8=s->fEC;
    s->fEC=(Obj803D1C28_f2068_fE8 *)*arg3;
   }
@@ -1786,8 +1786,8 @@ s32 fn_80278CE0(SFD_OBJ *arg0,T_fn_80278874_temp_r26 *arg1,T_fn_80278CE0_arg2 *a
 
 #pragma opt_propagation reset
 
-void fn_80279034(SFD_OBJ *arg0, Obj803D1C28_f2068 *arg1, s32 *arg2, s32 *arg3);
-void fn_80279034(SFD_OBJ *arg0, Obj803D1C28_f2068 *arg1, s32 *arg2, s32 *arg3) {
+void sfmpv_ReadRefErrCnt(SFD_OBJ *arg0, Obj803D1C28_f2068 *arg1, s32 *arg2, s32 *arg3);
+void sfmpv_ReadRefErrCnt(SFD_OBJ *arg0, Obj803D1C28_f2068 *arg1, s32 *arg2, s32 *arg3) {
     s32 temp_r0;
     s32 var_r7;
     s32 var_r8;
@@ -1830,7 +1830,7 @@ void fn_802790B4(SFD_OBJ *arg0) {
     Obj803D1C28_f2068 *self;
 typedef struct { s32 v[8]; } Blk20;
 typedef struct { s32 w[11]; } Rec2C;
-void fn_8027F824(s32 *, s32 *, s32 *);
+void SFTIM_Tc2Time(s32 *, s32 *, s32 *);
 Rec2C *base;
 Rec2C *dst;
 Rec2C *rec = (Rec2C *)&arg0->timefn[4];
@@ -1850,7 +1850,7 @@ case 2: flag = 1; break;
 case 3: flag = 1; break;
 }
 if (flag == 0 && arg0->cond[4] != 0) tmp.v[6] = 0;
-fn_8027F824(tmp.v, &t, &n);
+SFTIM_Tc2Time(tmp.v, &t, &n);
 *(Blk20 *)&dst->w[1] = tmp;
 dst->w[9] = t - base->w[9];
 dst->w[10] = n;
@@ -1862,14 +1862,14 @@ s32 fn_802791F0(SFD_OBJ *arg0,s32 arg1,s32 arg2) {
     T_fn_802791F0_arg0 *arg0_s = (T_fn_802791F0_arg0 *)arg0;
  s32 info[7]; s32 found;
  s32 n; u8 *p,*q; s32 length; u8 *second; s32 nonzero, i; u32 hit;
- if(fn_80270350((s32)arg0,arg0->tr[2].bufin,(s32)info)) return 0;
+ if(SFBUF_RingGetRead((s32)arg0,arg0->tr[2].bufin,(s32)info)) return 0;
  if(info[1]==0) return 0;
- hit=fn_80275B40(info,arg2,&found);
+ hit=sfmpv_SearchDelim(info,arg2,&found);
  if(hit==0) {n=info[1]+info[3]-3;arg2=n>0?n:0;}
  else if((u32)info[0]<=hit && hit<(u32)info[0]+info[1]) arg2=hit-info[0];
  else if((u32)info[2]<=hit && hit<(u32)info[2]+info[3]) arg2=info[1]+(hit-info[2]);
  else arg2=0;
- fn_802704A8((s32)arg0,arg0->tr[2].bufin,arg2);
+ SFBUF_RingAddRead((s32)arg0,arg0->tr[2].bufin,arg2);
  p=(u8*)info[0];length=info[1];second=(u8*)info[2];nonzero=0;
  for(i=0;i<(arg2<3?arg2:3);p++,i++) {
  q=i<length?p:second+(i-length);
@@ -1880,13 +1880,13 @@ s32 fn_802791F0(SFD_OBJ *arg0,s32 arg1,s32 arg2) {
  return arg2;
 }
 
-s32 fn_8027939C(SFD_OBJ *arg0) {
+s32 SFMPV_Create(SFD_OBJ *arg0) {
 s32 fn_8027E748(s32, s32);
-s32 fn_802794C8(SFD_OBJ *, SFMPV_WORK *);
+s32 sfmpv_InitInf(SFD_OBJ *, SFMPV_WORK *);
 s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
 M2C_UNK fn_8025A188();
-s32 fn_8027CDE8();
-void fn_8027A054(SFD_OBJ *);
+s32 SFPLY_GetResetFlg();
+void SFMPVF_ResetPicUsrBuf(SFD_OBJ *);
 void fn_80279728(void *, u32);
 SFMPV_WORK *slot;
 s32 h;
@@ -1894,26 +1894,26 @@ s32 ret;
 if (fn_8027E748((s32)arg0, 5) == 0) return 0;
 slot = &arg0->mpv;
 arg0->tr[2].hn = slot;
-ret = fn_802794C8(arg0, slot);
+ret = sfmpv_InitInf(arg0, slot);
 if (ret != 0) return ret;
-h = fn_80259F3C();
+h = MPV_Create();
 if (h == 0) return SFLIB_SetErr(0, 0xFF000F0A);
 if (fn_80257B40(h, fn_80279728, (s32)arg0) != 0) {
 fn_8025A188(h);
 return SFLIB_SetErr(0, 0xFF000F0B);
 }
-fn_8025A244(h, 1, fn_8027E748((s32)arg0, 0));
-fn_8025A244(h, 2, fn_8027E748((s32)arg0, 1));
-fn_8025A244(h, 6, arg0->x40);
+MPV_SetCond(h, 1, fn_8027E748((s32)arg0, 0));
+MPV_SetCond(h, 2, fn_8027E748((s32)arg0, 1));
+MPV_SetCond(h, 6, arg0->x40);
 slot->f0 = h;
-if (fn_8027CDE8() != 0) fn_8027A054(arg0);
+if (SFPLY_GetResetFlg() != 0) SFMPVF_ResetPicUsrBuf(arg0);
 return 0;
 }
 
-s32 fn_802794C8(SFD_OBJ *arg0,SFMPV_WORK *arg1);
-s32 fn_802794C8(SFD_OBJ *arg0,SFMPV_WORK *arg1) {
- s32 fn_80279DD0(SFD_OBJ *); void fn_80279650(SFD_FRMSLOT *,s32 *,s32); void fn_80286564(void *,s32,u32); void fn_8027A1A0(S80279858 *);
- s32 result=fn_80279DD0(arg0); s32 i; u8 *p;
+s32 sfmpv_InitInf(SFD_OBJ *arg0,SFMPV_WORK *arg1);
+s32 sfmpv_InitInf(SFD_OBJ *arg0,SFMPV_WORK *arg1) {
+ s32 SFMPVF_ReadGlobalMpvPara(SFD_OBJ *); void sfmpv_InitFrmObj(SFD_FRMSLOT *,s32 *,s32); void fn_80286564(void *,s32,u32); void fn_8027A1A0(S80279858 *);
+ s32 result=SFMPVF_ReadGlobalMpvPara(arg0); s32 i; u8 *p;
  if(result) return result;
 arg1->f0=0;
 arg0->x27F4=0;
@@ -1928,7 +1928,7 @@ arg1->fF0=0;
 arg1->fF4=0;
 arg1->fF8=0;
 arg1->fFC=0;
-fn_80279650(arg0->frm,arg0->x27AC,16);
+sfmpv_InitFrmObj(arg0->frm,arg0->x27AC,16);
 arg1->fC=0; arg1->f10=0;
 fn_80286564(arg1->f14,-1,32);
 arg1->f94=-1;
@@ -1947,8 +1947,8 @@ arg1->f104=-1; arg1->f100=-1;
 return 0;
 }
 
-void fn_80279650(SFD_FRMSLOT *p, s32 *arg1, s32 arg2);
-void fn_80279650(SFD_FRMSLOT *p, s32 *arg1, s32 arg2) {
+void sfmpv_InitFrmObj(SFD_FRMSLOT *p, s32 *arg1, s32 arg2);
+void sfmpv_InitFrmObj(SFD_FRMSLOT *p, s32 *arg1, s32 arg2) {
  void fn_8027ECB0(void *, s32);
  void fn_80286564(void *, s32, u32);
  s32 *src = arg1;
@@ -1991,9 +1991,9 @@ if (arg1 + 3 <= 1 || arg1 == 0) return;
 if ((arg1 & 0xFFFF0000) == 0xFF040000) fn_80272BE4(arg0,arg1); else SFLIB_SetErr(arg0,arg1);
 }
 
-s32 fn_8027975C(SFD_OBJ *arg0) {
+s32 SFMPV_Destroy(SFD_OBJ *arg0) {
     M2C_UNK SFLIB_SetErr();
-    void fn_80279E98(SFD_OBJ *);
+    void SFMPVF_WriteGlobalMpvPara(SFD_OBJ *);
     M2C_UNK fn_8025A188();
     s32 *temp_r31;
     s32 temp_r30;
@@ -2003,7 +2003,7 @@ s32 fn_8027975C(SFD_OBJ *arg0) {
     if (temp_r30 == 0) {
         return 0;
     }
-    fn_80279E98(arg0);
+    SFMPVF_WriteGlobalMpvPara(arg0);
     if (fn_8025A188(temp_r30) != 0) {
         return SFLIB_SetErr(arg0, 0xFF000F0C);
     }
@@ -2011,48 +2011,48 @@ s32 fn_8027975C(SFD_OBJ *arg0) {
     return 0;
 }
 
-s32 fn_802797E0(SFD_OBJ *arg0) {
-    void fn_80257E4C();
+s32 SFMPV_RequestStop(SFD_OBJ *arg0) {
+    void MPV_RequestStop();
     s32 temp;
 
     temp = *((s32 *)arg0->tr[2].hn);
     if (temp == 0) {
         return 0;
     }
-    fn_80257E4C(temp);
+    MPV_RequestStop(temp);
     return 0;
 }
 
-s32 fn_8027981C(void) {
+s32 SFMPV_Start(void) {
     return 0;
 }
 
-s32 fn_80279824(void) {
+s32 SFMPV_Stop(void) {
     return 0;
 }
 
-s32 fn_8027982C(void) {
+s32 SFMPV_Pause(void) {
     return 0;
 }
 
-void fn_80279834(s32 arg0) {
+void SFMPV_GetWrite(s32 arg0) {
     M2C_UNK SFLIB_SetErr();
     SFLIB_SetErr(arg0, 0xFF000F0D);
 }
 
-void fn_80279840(s32 arg0) {
+void SFMPV_AddWrite(s32 arg0) {
     M2C_UNK SFLIB_SetErr();
     SFLIB_SetErr(arg0, 0xFF000F0D);
 }
 
-void fn_8027984C(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8027A23C();
-    extern void fn_80279858(S80279858 *, T_fn_80279858_arg1 *, T_fn_80279858_arg2 *);
-    fn_8027A23C(arg0, arg1, arg2, fn_80279858);
+void SFMPV_GetRead(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK SFMPVF_GetRead();
+    extern void sfmpv_SetFrmInf(S80279858 *, T_fn_80279858_arg1 *, T_fn_80279858_arg2 *);
+    SFMPVF_GetRead(arg0, arg1, arg2, sfmpv_SetFrmInf);
 }
 
-void fn_80279858(S80279858 *arg0, T_fn_80279858_arg1 *arg1, T_fn_80279858_arg2 *arg2);
-void fn_80279858(S80279858 *arg0, T_fn_80279858_arg1 *arg1, T_fn_80279858_arg2 *arg2) {
+void sfmpv_SetFrmInf(S80279858 *arg0, T_fn_80279858_arg1 *arg1, T_fn_80279858_arg2 *arg2);
+void sfmpv_SetFrmInf(S80279858 *arg0, T_fn_80279858_arg1 *arg1, T_fn_80279858_arg2 *arg2) {
 arg2->f0=arg1->f68;
 arg2->f4=arg1->f6C;
 arg2->f8=arg1->f70;
@@ -2101,15 +2101,15 @@ void fn_802799C4(void) {
     fn_8027A3B4();
 }
 
-s32 fn_802799C8(SFD_OBJ *arg0) {
-    s32 fn_80279A5C(SFD_OBJ *, void *, s32 *);
+s32 SFMPV_Seek(SFD_OBJ *arg0) {
+    s32 sfmpv_ReprocessShc(SFD_OBJ *, void *, s32 *);
     s32 fn_8027E748(s32, s32);
     s32 sp8;
     s32 ret;
     Obj803D1C28_f2068 *state;
 
     state = arg0->tr[2].hn;
-    ret = fn_80279A5C(arg0, state, &sp8);
+    ret = sfmpv_ReprocessShc(arg0, state, &sp8);
     if (ret != 0) {
         return ret;
     }
@@ -2127,9 +2127,9 @@ s32 fn_80279A54(void) {
 }
 
 #pragma global_optimizer off
-s32 fn_80279A5C(SFD_OBJ *arg0,void *arg1,s32 *arg2);
-s32 fn_80279A5C(SFD_OBJ *arg0,void *arg1,s32 *arg2) {
- s32 fn_80258420(s32,s32 *,s32 *);
+s32 sfmpv_ReprocessShc(SFD_OBJ *arg0,void *arg1,s32 *arg2);
+s32 sfmpv_ReprocessShc(SFD_OBJ *arg0,void *arg1,s32 *arg2) {
+ s32 MPV_DecodePicAtr(s32,s32 *,s32 *);
  s32 SFLIB_SetErr(s32,s32);
  s32 input[2];
  s32 output[2];
@@ -2149,12 +2149,12 @@ s32 fn_80279A5C(SFD_OBJ *arg0,void *arg1,s32 *arg2) {
  arg0->trec[0]=p->trec;
  input[0]=(s32)data;
  input[1]=p->data.len;
- if(fn_80258420(handle,input,output)!=0) return SFLIB_SetErr((s32)arg0,0xFF000F1B);
+ if(MPV_DecodePicAtr(handle,input,output)!=0) return SFLIB_SetErr((s32)arg0,0xFF000F1B);
  *arg2=1;return 0;
 }
 #pragma global_optimizer reset
 
-void fn_80279B8C(void) {
+void SFMPVF_InitPool(void) {
     M2C_UNK memset();
 
     memset(s_savedInfo, 0, 0x24);
@@ -2204,16 +2204,16 @@ s32 fn_80279D34(void) {
     return 0;
 }
 
-s32 fn_80279DD0(SFD_OBJ *arg0);
-s32 fn_80279DD0(SFD_OBJ *arg0) {
+s32 SFMPVF_ReadGlobalMpvPara(SFD_OBJ *arg0);
+s32 SFMPVF_ReadGlobalMpvPara(SFD_OBJ *arg0) {
     if (fn_80279D34()) return SFLIB_SetErr(0, 0xFF000F15);
     arg0->x2780 = *(SFD_X2780 *)s_savedInfo;
     memcpy(arg0->x27A4, s_saved28, 8);
     memcpy(arg0->x27AC, s_saved30, 0x40);
     return 0;
 }
-void fn_80279E98(SFD_OBJ *arg0);
-void fn_80279E98(SFD_OBJ *arg0) {
+void SFMPVF_WriteGlobalMpvPara(SFD_OBJ *arg0);
+void SFMPVF_WriteGlobalMpvPara(SFD_OBJ *arg0) {
     M2C_UNK memcpy();
 
     *(SFD_X2780 *) s_savedInfo = arg0->x2780;
@@ -2224,7 +2224,7 @@ void fn_80279E98(SFD_OBJ *arg0) {
     s_saved78 = arg0->x3900;
 }
 
-void fn_80279F54(s32 base, s32 width, s32 height, T_fn_80279F54_arg3 *arg3) {
+void SFD_CalcYccPlane(s32 base, s32 width, s32 height, T_fn_80279F54_arg3 *arg3) {
     s32 alignedW;
     s32 alignedH;
     s32 pitchY;
@@ -2254,8 +2254,8 @@ void fn_80279FD4(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void fn_8027A054(SFD_OBJ *arg0);
-void fn_8027A054(SFD_OBJ *arg0) {
+void SFMPVF_ResetPicUsrBuf(SFD_OBJ *arg0);
+void SFMPVF_ResetPicUsrBuf(SFD_OBJ *arg0) {
     M2C_UNK fn_8027A06C(SFD_OBJ *, s32, s32, s32);
 
     fn_8027A06C(arg0, s_saved70[0], s_saved74, s_saved78);
@@ -2336,12 +2336,12 @@ void fn_8027A1A0(S80279858 *arg0) {
     arg0->f90 = 0;
 }
 
-s32 fn_8027A23C(SFD_OBJ *arg0,void **arg1,s32 *arg2,void (*arg3)(void*,void*,void*));
-s32 fn_8027A23C(SFD_OBJ *arg0,void **arg1,s32 *arg2,void (*arg3)(void*,void*,void*)) {
-void *fn_8027A7E8(SFD_OBJ *); s32 fn_8027FECC(void*,void*); s32 fn_80280398(void*);
+s32 SFMPVF_GetRead(SFD_OBJ *arg0,void **arg1,s32 *arg2,void (*arg3)(void*,void*,void*));
+s32 SFMPVF_GetRead(SFD_OBJ *arg0,void **arg1,s32 *arg2,void (*arg3)(void*,void*,void*)) {
+void *SFMPVF_HoldFrm(SFD_OBJ *); s32 SFTIM_IsGetFrmTime(void*,void*); s32 fn_80280398(void*);
 SFD_FRMSLOT *p; SFD_X1758 *slot; SFD_OBJ *obj = arg0;
 if(fn_8027E748((s32)arg0,15)==0 && obj->x5C==1) {*arg1=0; return 0;}
-p=fn_8027A7E8((void *)arg0);if(!p) {*arg1=0;return 0;}
+p=SFMPVF_HoldFrm((void *)arg0);if(!p) {*arg1=0;return 0;}
 slot=CriFindFrameSlotA23C(arg0,p);
 slot->f0=1;
 arg0->x27F4=p;
@@ -2354,7 +2354,7 @@ obj->x1018=vSFD_FRMBUF->x14;
 SFD_FRMBUF *vSFD_FRMBUF2 = (SFD_FRMBUF *)*arg1;
 obj->x101C=vSFD_FRMBUF2->x18;
 }
-if(fn_8027FECC(arg0,*arg1)==0) {*arg1=0;return 0;}
+if(SFTIM_IsGetFrmTime(arg0,*arg1)==0) {*arg1=0;return 0;}
 if(fn_80280398(arg0)==0) {*arg1=0;return 0;}
 if(obj->x68==2) {
 s32 old=obj->x6C;
@@ -2403,11 +2403,11 @@ s32 fn_8027A3B4(void *input, void *arg1, s32 *arg2) {
  return (s32)arg0;
 }
 
-void fn_8027A600(SFD_OBJ *arg0) {
+void SFMPVF_TermDec(SFD_OBJ *arg0) {
     arg0->x27F0 = 1;
 }
 
-s32 fn_8027A60C(SFD_OBJ *arg0) {
+s32 SFMPVF_IsTermDec(SFD_OBJ *arg0) {
     return arg0->x27F0;
 }
 
@@ -2426,7 +2426,7 @@ void fn_8027A614(SFD_OBJ *arg0) {
     }
 }
 
-s32 fn_8027A650(SFD_OBJ *arg0) {
+s32 SFMPVF_GetNumFrm(SFD_OBJ *arg0) {
     s32 lock[4];
     s32 count;
     SFD_FRMSLOT *entry;
@@ -2450,8 +2450,8 @@ s32 fn_8027A650(SFD_OBJ *arg0) {
     return result;
 }
 
-void * fn_8027A6F0(SFD_OBJ *arg0);
-void *fn_8027A6F0(SFD_OBJ *arg0) {
+void * SFMPVF_AllocFrm(SFD_OBJ *arg0);
+void *SFMPVF_AllocFrm(SFD_OBJ *arg0) {
     s32 lock[4];
     s32 i;
     s32 count;
@@ -2482,22 +2482,22 @@ void fn_8027A780(s32 *arg0) {
     }
 }
 
-void fn_8027A794(s32 *arg0);
-void fn_8027A794(s32 *arg0) {
+void SFMPVF_StbyFrm(s32 *arg0);
+void SFMPVF_StbyFrm(s32 *arg0) {
     if (arg0 != NULL) {
         *arg0 = 2;
     }
 }
 
-void fn_8027A7A8(s32 *arg0);
-void fn_8027A7A8(s32 *arg0) {
+void SFMPVF_RefStbyFrm(s32 *arg0);
+void SFMPVF_RefStbyFrm(s32 *arg0) {
     if (arg0 != NULL) {
         *arg0 = 4;
     }
 }
 
-void fn_8027A7BC(s32 *arg0);
-void fn_8027A7BC(s32 *arg0) {
+void SFMPVF_EndRefFrm(s32 *arg0);
+void SFMPVF_EndRefFrm(s32 *arg0) {
     if (arg0 != NULL) {
         if ((s32) *arg0 == 4) {
             *arg0 = 2;
@@ -2507,8 +2507,8 @@ void fn_8027A7BC(s32 *arg0) {
     }
 }
 
-void * fn_8027A7E8(SFD_OBJ *arg0);
-void *fn_8027A7E8(SFD_OBJ *arg0) {
+void * SFMPVF_HoldFrm(SFD_OBJ *arg0);
+void *SFMPVF_HoldFrm(SFD_OBJ *arg0) {
     s32 lock[4];
     s32 i;
     s32 found;
@@ -2537,14 +2537,14 @@ void *fn_8027A7E8(SFD_OBJ *arg0) {
     return result;
 }
 
-s32 fn_8027A8AC(SFD_OBJ *arg0) {
+s32 SFD_IsNextFrmReady(SFD_OBJ *arg0) {
 s32 SFLIB_SetErr(M2C_UNK,M2C_UNK);
 s32 SFLIB_CheckHn(void *);
 M2C_UNK SFLIB_LockCs(M2C_UNK *);
 M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
-void fn_8027A984(SFD_OBJ *,s32 *,void **);
+void sfmpvf_SearchStbyFrm(SFD_OBJ *,s32 *,void **);
 s32 fn_8027E748(s32,s32);
-s32 fn_8027FF24(void *,s32,s32);
+s32 SFTIM_IsGetFrmTimeTunit(void *,s32,s32);
 s32 sp10;
 T_fn_8027A8AC_spC *spC;
 s32 sp8;
@@ -2555,16 +2555,16 @@ return 0;
 SFLIB_LockCs(&sp10);
 if(arg0->x54!=4) spC=NULL;
 else {
-fn_8027A984(arg0,&sp8,&((void *)spC));
-if(spC!=NULL && fn_8027E748((s32)arg0,15)!=0 && fn_8027FF24(arg0,spC->f44,spC->f48)==0)
+sfmpvf_SearchStbyFrm(arg0,&sp8,&((void *)spC));
+if(spC!=NULL && fn_8027E748((s32)arg0,15)!=0 && SFTIM_IsGetFrmTimeTunit(arg0,spC->f44,spC->f48)==0)
 spC=NULL;
 }
 SFLIB_UnlockCs(&sp10);
 return spC!=NULL;
 }
 
-void fn_8027A984(SFD_OBJ *arg0, s32 *arg1, void **arg2);
-void fn_8027A984(SFD_OBJ *arg0, s32 *arg1, void **arg2) {
+void sfmpvf_SearchStbyFrm(SFD_OBJ *arg0, s32 *arg1, void **arg2);
+void sfmpvf_SearchStbyFrm(SFD_OBJ *arg0, s32 *arg1, void **arg2) {
 s32 fn_8027AA7C(SFD_FRMSLOT *,SFD_FRMSLOT *);
 SFD_FRMSLOT *entry;
 s32 total, count, i, state;
@@ -2625,8 +2625,8 @@ s32 fn_8027AA7C(SFD_FRMSLOT *arg0, SFD_FRMSLOT *arg1) {
     return arg1->xF8 < arg0->xF8;
 }
 
-s32 fn_8027AB18(SFD_OBJ *arg0, s32 arg1, s32 arg2);
-s32 fn_8027AB18(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
+s32 SFMPVF_ChkImageSize(SFD_OBJ *arg0, s32 arg1, s32 arg2);
+s32 SFMPVF_ChkImageSize(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
     s32 (*callback)(s32);
     s32 temp_r0;
     s32 param;
@@ -2644,7 +2644,7 @@ s32 fn_8027AB18(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 SFD_Pause(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8027FD00(void *, M2C_UNK);
+    M2C_UNK SFTIM_Pause(void *, M2C_UNK);
     s32 fn_80280C78(void *, M2C_UNK, M2C_UNK, s32 *, M2C_UNK);
     s32 SFLIB_CheckHn();
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
@@ -2687,7 +2687,7 @@ s32 SFD_Pause(s32 arg0, s32 arg1) {
             if ((temp_r0 != 3) && (temp_r0 != 4)) {
                 var_r31 = 0;
             } else {
-                fn_8027FD00(p, 2);
+                SFTIM_Pause(p, 2);
                 sp8 = 2;
                 temp_r3 = fn_80280C78(p, 7, 8, &sp8, 0);
                 var_r31 = 0;
@@ -2705,7 +2705,7 @@ s32 SFD_Pause(s32 arg0, s32 arg1) {
             if ((temp_r0_2 != 3) && (temp_r0_2 != 4)) {
                 var_r31 = 0;
             } else {
-                fn_8027FD00(p, 1);
+                SFTIM_Pause(p, 1);
                 spC = 1;
                 temp_r3_2 = fn_80280C78(p, 7, 8, &spC, 0);
                 var_r31 = 0;
@@ -2723,7 +2723,7 @@ s32 SFD_Pause(s32 arg0, s32 arg1) {
             if ((temp_r0_4 != 3) && (temp_r0_4 != 4)) {
                 var_r31 = 0;
             } else {
-                fn_8027FD00(p, 0);
+                SFTIM_Pause(p, 0);
                 var_r31 = 0;
                 sp10 = 0;
                 temp_r3_3 = fn_80280C78(p, 7, 8, &sp10, 0);
@@ -2739,7 +2739,7 @@ s32 SFD_Pause(s32 arg0, s32 arg1) {
 }
 
 s32 fn_8027AD7C(SFD_OBJ *arg0, s32 arg1) {
-    M2C_UNK fn_8027FD00(void *, M2C_UNK);
+    M2C_UNK SFTIM_Pause(void *, M2C_UNK);
     s32 fn_80280C78(void *, M2C_UNK, M2C_UNK, s32 *, M2C_UNK);
     s32 sp10;
     s32 spC;
@@ -2762,7 +2762,7 @@ s32 fn_8027AD7C(SFD_OBJ *arg0, s32 arg1) {
             if ((temp_r0 != 3) && (temp_r0 != 4)) {
                 var_r31 = 0;
             } else {
-                fn_8027FD00(arg0, 2);
+                SFTIM_Pause(arg0, 2);
                 sp10 = 2;
                 temp_r3 = fn_80280C78(arg0, 7, 8, &sp10, 0);
                 var_r31 = 0;
@@ -2780,7 +2780,7 @@ s32 fn_8027AD7C(SFD_OBJ *arg0, s32 arg1) {
             if ((temp_r0_2 != 3) && (temp_r0_2 != 4)) {
                 var_r31 = 0;
             } else {
-                fn_8027FD00(arg0, 1);
+                SFTIM_Pause(arg0, 1);
                 spC = 1;
                 temp_r3_2 = fn_80280C78(arg0, 7, 8, &spC, 0);
                 var_r31 = 0;
@@ -2798,7 +2798,7 @@ s32 fn_8027AD7C(SFD_OBJ *arg0, s32 arg1) {
             if ((temp_r0_4 != 3) && (temp_r0_4 != 4)) {
                 var_r31 = 0;
             } else {
-                fn_8027FD00(arg0, 0);
+                SFTIM_Pause(arg0, 0);
                 var_r31 = 0;
                 sp8 = 0;
                 temp_r3_3 = fn_80280C78(arg0, 7, 8, &sp8, 0);
@@ -2812,7 +2812,7 @@ s32 fn_8027AD7C(SFD_OBJ *arg0, s32 arg1) {
     return var_r31;
 }
 
-s32 fn_8027AF0C(S80279858 *arg0) {
+s32 SFD_Standby(S80279858 *arg0) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 SFLIB_CheckHn();
     M2C_UNK fn_8027CC40(void *);
@@ -2835,18 +2835,18 @@ s32 fn_8027AF68(S8027AF68 *arg0) {
 s32 fn_8027AFA0(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK SFLIB_CheckHn();
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
-    void fn_802802EC(void *, s32, s32);
+    void SFTIM_SetSpeed(void *, s32, s32);
     void fn_8026F750(s32, s32, s32);
 
     if (SFLIB_CheckHn() != 0) {
         return SFLIB_SetErr(0, 0xFF000144);
     }
-    fn_802802EC((void *) arg0, arg1, arg2);
+    SFTIM_SetSpeed((void *) arg0, arg1, arg2);
     fn_8026F750(arg0, arg1, arg2);
     return 0;
 }
 
-s32 fn_8027B024(s32 arg0, s32 arg1) {
+s32 SFD_SetAudioCh(s32 arg0, s32 arg1) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 SFLIB_CheckHn();
     s32 SFD_SetCond(s32, s32, s32);
@@ -2870,37 +2870,37 @@ s32 fn_8027B08C(s32 arg0, s32 arg1) {
     return 0;
 }
 
-void fn_8027C8E0(void *arg0, s32 arg1, s32 arg2);
+void SFPLY_AddDecPic(void *arg0, s32 arg1, s32 arg2);
 
-void fn_8027C910(void *arg0, s32 arg1, s32 arg2);
+void SFPLY_AddSkipPic(void *arg0, s32 arg1, s32 arg2);
 
 s32 fn_8027CC40(void *arg0);
 
-s32 fn_8027CDE8(void);
+s32 SFPLY_GetResetFlg(void);
 
-s32 fn_8027DB18(SFD_OBJ *arg0, s32 arg1, u32 arg2, CriQueueEntry *arg3);
+s32 SFPTS_ReadPtsQue(SFD_OBJ *arg0, s32 arg1, u32 arg2, CriQueueEntry *arg3);
 
 void SFSET_SetCond(s32 arg0, s32 arg1, s32 arg2);
 
 void fn_8027ECB0(void *arg0, s32 arg1);
 
-void fn_8027ECEC(void *arg0, s32 arg1);
+void SFTIM_UpdateItime(void *arg0, s32 arg1);
 
-s32 fn_8027ED88(void *arg0, s32 arg1);
+s32 SFTIM_GetNextItime(void *arg0, s32 arg1);
 
-s32 fn_8027F368(void *arg0, s32 *arg1, s32 *arg2);
+s32 SFTIM_GetTime(void *arg0, s32 *arg1, s32 *arg2);
 
-void fn_8027F824(s32 *arg0, s32 *arg1, s32 *arg2);
+void SFTIM_Tc2Time(s32 *arg0, s32 *arg1, s32 *arg2);
 
-M2C_UNK fn_8027FD00(void *arg0, s32 arg1);
+M2C_UNK SFTIM_Pause(void *arg0, s32 arg1);
 
-s32 fn_8027FECC(void *arg0, void *arg1);
+s32 SFTIM_IsGetFrmTime(void *arg0, void *arg1);
 
-s32 fn_8027FF24(void *arg0, s32 arg1, s32 arg2);
+s32 SFTIM_IsGetFrmTimeTunit(void *arg0, s32 arg1, s32 arg2);
 
-void fn_802802EC(void *arg0, s32 arg1, s32 arg2);
+void SFTIM_SetSpeed(void *arg0, s32 arg1, s32 arg2);
 
-void fn_802802F8(void *arg0, s32 *arg1, s32 *arg2);
+void SFTIM_GetSpeed(void *arg0, s32 *arg1, s32 *arg2);
 
 s32 fn_80280398(void *arg0);
 
@@ -2912,16 +2912,16 @@ void fn_80281310(void *arg0, s64 arg1);
 
 s32 fn_80282314(void *arg0, s32 *arg1);
 
-s32 fn_80286470(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 UTY_CmpTime(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 s64 fn_80286634(s64 a, s64 b, s64 c);
 
 /* .rodata of this file (0x803D1C28-0x803D1CF8), in ROM order; after the code so that the functions see only their extern declarations */
 const void *const lbl_803D1C28[15] = {
-    (const void *)fn_80274FD8, (const void *)fn_80275074, (const void *)fn_80275098, (const void *)fn_8027939C,
-    (const void *)fn_8027975C, (const void *)fn_802797E0, (const void *)fn_8027981C, (const void *)fn_80279824,
-    (const void *)fn_8027982C, (const void *)fn_80279834, (const void *)fn_80279840, (const void *)fn_8027984C,
-    (const void *)fn_802799C4, (const void *)fn_802799C8, (const void *)fn_80279A54
+    (const void *)fn_80274FD8, (const void *)SFMPV_Finish, (const void *)fn_80275098, (const void *)SFMPV_Create,
+    (const void *)SFMPV_Destroy, (const void *)SFMPV_RequestStop, (const void *)SFMPV_Start, (const void *)SFMPV_Stop,
+    (const void *)SFMPV_Pause, (const void *)SFMPV_GetWrite, (const void *)SFMPV_AddWrite, (const void *)SFMPV_GetRead,
+    (const void *)fn_802799C4, (const void *)SFMPV_Seek, (const void *)fn_80279A54
 };
 const s32 lbl_803D1C64[25] = { 0, 0x18, 0x18, 0x19, 0x1e, 0x1e, 0x32, 0x3c, 0x3c, 0x1a574, 0x463e, 0x708, 0x706, 0x1c, 0x1e, 0xa, 2, 0x34ae8, 0x8c7c, 0xe10, 0xe0c, 0x38, 0x3c, 0xa, 4 };
 const StrPool_803D1CC8 lbl_803D1CC8 = { "before seek time", "ptype", "empty B", "defect", "late\000\000\000\000\000" };

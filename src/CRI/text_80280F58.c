@@ -27,58 +27,58 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_802708F4(void *arg0, s32 arg1, s32 *arg2, s32 arg3);
+s32 SFBUF_VfrmGetRead(void *arg0, s32 arg1, s32 *arg2, s32 arg3);
 
-s32 fn_80270924(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 SFBUF_VfrmAddRead(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_802709A0(s32 arg0, s32 arg1);
+s32 SFBUF_GetPrepFlg(s32 arg0, s32 arg1);
 
 s32 fn_802709D8(s32 arg0, s32 arg1);
 
-s32 fn_80280268(void *arg0);
+s32 SFTIM_IsVideoTerm(void *arg0);
 
-void fn_80280CB4(s32 arg0, s32 arg1, s32 arg2);
+void SFTRN_SetPrepFlg(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_80280CC4(s32 arg0, s32 arg1);
+s32 SFTRN_GetPrepFlg(s32 arg0, s32 arg1);
 
-void fn_80280CD4(s32 arg0, s32 arg1, s32 arg2);
+void SFTRN_SetTermFlg(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_80280CE4(s32 arg0, s32 arg1);
+s32 SFTRN_GetTermFlg(s32 arg0, s32 arg1);
 
-s32 fn_80280F58(void) {
+s32 SFVOM_Init(void) {
     return 0;
 }
 
-s32 fn_80280F60(void) {
+s32 SFVOM_Finish(void) {
     return 0;
 }
 
-s32 fn_80280F68(SFD_OBJ *arg0) {
+s32 SFVOM_ExecServer(SFD_OBJ *arg0) {
     s32 fn_8027E748(s32,s32);
-    s32 fn_802709A0(s32,s32);
+    s32 SFBUF_GetPrepFlg(s32,s32);
     s32 fn_802709D8(s32,s32);
-    s32 fn_80280CC4(s32,s32);
-    s32 fn_80280CE4(s32,s32);
-    s32 fn_80280268(void *);
-    void fn_80280CB4(s32,s32,s32);
-    void fn_80280CD4(s32,s32,s32);
+    s32 SFTRN_GetPrepFlg(s32,s32);
+    s32 SFTRN_GetTermFlg(s32,s32);
+    s32 SFTIM_IsVideoTerm(void *);
+    void SFTRN_SetPrepFlg(s32,s32,s32);
+    void SFTRN_SetTermFlg(s32,s32,s32);
     s32 ready;
     if (fn_8027E748(((s32)arg0),5)==0) return 0;
-    if (fn_80280CE4(((s32)arg0),6)!=1 && fn_802709D8(((s32)arg0),arg0->tr[6].bufin)==1) {
+    if (SFTRN_GetTermFlg(((s32)arg0),6)!=1 && fn_802709D8(((s32)arg0),arg0->tr[6].bufin)==1) {
         if (fn_8027E748(((s32)arg0),15)==0) ready=1;
-        else ready=fn_80280268((void *)arg0)!=0;
-        if (ready) fn_80280CD4(((s32)arg0),6,1);
+        else ready=SFTIM_IsVideoTerm((void *)arg0)!=0;
+        if (ready) SFTRN_SetTermFlg(((s32)arg0),6,1);
     }
-    if (fn_80280CC4(((s32)arg0),6)!=1 && fn_802709A0(((s32)arg0),arg0->tr[6].bufin)==1)
-        fn_80280CB4(((s32)arg0),6,1);
+    if (SFTRN_GetPrepFlg(((s32)arg0),6)!=1 && SFBUF_GetPrepFlg(((s32)arg0),arg0->tr[6].bufin)==1)
+        SFTRN_SetPrepFlg(((s32)arg0),6,1);
     return 0;
 }
 
-s32 fn_80281054(void) {
+s32 SFVOM_Create(void) {
     return 0;
 }
 
-s32 fn_8028105C(void) {
+s32 SFVOM_Destroy(void) {
     return 0;
 }
 
@@ -86,30 +86,30 @@ s32 fn_80281064(void) {
     return 0;
 }
 
-s32 fn_8028106C(void) {
+s32 SFVOM_Start(void) {
     return 0;
 }
 
-s32 fn_80281074(void) {
+s32 SFVOM_Stop(void) {
     return 0;
 }
 
-s32 fn_8028107C(void) {
+s32 SFVOM_Pause(void) {
     return 0;
 }
 
-void fn_80281084(s32 arg0) {
+void SFVOM_GetWrite(s32 arg0) {
     M2C_UNK SFLIB_SetErr();
     SFLIB_SetErr(arg0, 0xFF000701);
 }
 
-void fn_80281090(s32 arg0) {
+void SFVOM_AddWrite(s32 arg0) {
     M2C_UNK SFLIB_SetErr();
     SFLIB_SetErr(arg0, 0xFF000701);
 }
 
 s32 fn_8028109C(SFD_OBJ *arg0, s32 *arg1, s32 arg2) {
-    s32 fn_802708F4(void *, s32, s32 *, s32);
+    s32 SFBUF_VfrmGetRead(void *, s32, s32 *, s32);
     s32 temp_r0;
     s32 temp_r3;
 
@@ -118,27 +118,27 @@ s32 fn_8028109C(SFD_OBJ *arg0, s32 *arg1, s32 arg2) {
         *arg1 = 0;
         return 0;
     }
-    temp_r3 = fn_802708F4(arg0, arg0->tr[6].bufin, arg1, arg2);
+    temp_r3 = SFBUF_VfrmGetRead(arg0, arg0->tr[6].bufin, arg1, arg2);
     if (temp_r3 != 0) {
         return temp_r3;
     }
     return 0;
 }
 
-void fn_80281100(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80270924(void *, s32, s32, s32);
-    fn_80270924(arg0, arg0->tr[6].bufin, arg1, arg2);
+void SFVOM_AddRead(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK SFBUF_VfrmAddRead(void *, s32, s32, s32);
+    SFBUF_VfrmAddRead(arg0, arg0->tr[6].bufin, arg1, arg2);
 }
 
-s32 fn_80281114(void) {
+s32 SFVOM_Seek(void) {
     return 0;
 }
 
 /* .rodata 0x803D1FC0-0x803D2000: a function table of this file (used by text_802519D4.c) */
 
 const void *const lbl_803D1FC0[16] = {
-    (const void *)fn_80280F58, (const void *)fn_80280F60, (const void *)fn_80280F68, (const void *)fn_80281054,
-    (const void *)fn_8028105C, (const void *)fn_80281064, (const void *)fn_8028106C, (const void *)fn_80281074,
-    (const void *)fn_8028107C, (const void *)fn_80281084, (const void *)fn_80281090, (const void *)fn_8028109C,
-    (const void *)fn_80281100, (const void *)fn_80281114, 0, 0
+    (const void *)SFVOM_Init, (const void *)SFVOM_Finish, (const void *)SFVOM_ExecServer, (const void *)SFVOM_Create,
+    (const void *)SFVOM_Destroy, (const void *)fn_80281064, (const void *)SFVOM_Start, (const void *)SFVOM_Stop,
+    (const void *)SFVOM_Pause, (const void *)SFVOM_GetWrite, (const void *)SFVOM_AddWrite, (const void *)fn_8028109C,
+    (const void *)SFVOM_AddRead, (const void *)SFVOM_Seek, 0, 0
 };

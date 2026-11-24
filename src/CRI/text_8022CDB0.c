@@ -6,15 +6,15 @@
 /* S_criProcess8026E334_8022CDB0: first parameter of criProcess8026E334 */
 /* pointee structs (pointer analysis, s58) */
 /* .bss of this file (0x80450E10-0x80451A70), in ROM order */
-s32 lbl_80450E10[1] = {0};
-s32 lbl_80450E14[1] = {0};
-s32 lbl_80450E18[1] = {0};
-s32 lbl_80450E1C[1] = {0};
-s32 lbl_80450E20[1] = {0};
-s32 lbl_80450E24[1] = {0};
+s32 adxt_init_cnt[1] = {0};
+s32 adxt_svr_id[1] = {0};
+s32 adxt_svr_main_id[1] = {0};
+s32 adxt_output_mono_flag[1] = {0};
+s32 adxt_svr_fs_id[1] = {0};
+s32 adxt_vsync_cnt[1] = {0};
 s32 lbl_80450E28[1] = {0};
 s32 lbl_80450E2C[1] = {0};
-u8 lbl_80450E30[16][0xC4] = {0};/* +0x20: ADXT handles */
+u8 adxt_obj[16][0xC4] = {0};/* +0x20: ADXT handles */
 
 extern u8 lbl_803CAFA0[];
 
@@ -82,20 +82,20 @@ s32 SVM_SetCbSvr(s32,s32,s32,s32,s32);
 void ADXT_Init(void) {
  lbl_80450E28[0] = (s32)lbl_803CAFA0;
  fn_80249904();
- if (lbl_80450E10[0] == 0) {
+ if (adxt_init_cnt[0] == 0) {
  ADXCRS_Init(); ADXCRS_Lock(); SJUNI_Init(); SJRBF_Init();
  SJMEM_Init(); ADXERR_Init(); ADXSTM_Init(); ADXSJD_Init();
  ADXF_Init(); ADXRNA_Init(); LSC_Init(); SVM_Init();
  ((void (*)(s32,s32))ADXRNA_EntryErrFunc)((s32)adxini_rnaerr_cbfn,0);
  LSC_EntryErrFunc((s32)adxini_lscerr_cbfn,0);
- memset(lbl_80450E30,0,0xC40);
+ memset(adxt_obj,0,0xC40);
  SVM_SetCbSvrId(2,1,(s32)adxt_exec_tsvr,0,(s32)lbl_803CAFF8.s0);
- lbl_80450E20[0] = ((s32 (*)(s32,s32,s32,void *))SVM_SetCbSvr)(4,(s32)adxt_exec_fssvr,0,lbl_803CAFF8.sF);
- lbl_80450E18[0] = ((s32 (*)(s32,s32,s32,void *))SVM_SetCbSvr)(5,(s32)adxt_exec_main_thrd,0,lbl_803CAFF8.s1F);
- lbl_80450E24[0]=0; lbl_80450E1C[0]=0;
+ adxt_svr_fs_id[0] = ((s32 (*)(s32,s32,s32,void *))SVM_SetCbSvr)(4,(s32)adxt_exec_fssvr,0,lbl_803CAFF8.sF);
+ adxt_svr_main_id[0] = ((s32 (*)(s32,s32,s32,void *))SVM_SetCbSvr)(5,(s32)adxt_exec_main_thrd,0,lbl_803CAFF8.s1F);
+ adxt_vsync_cnt[0]=0; adxt_output_mono_flag[0]=0;
  ADXT_SetDefSvrFreq(0x3C); ADXCRS_Unlock();
  }
- lbl_80450E10[0]++;
+ adxt_init_cnt[0]++;
 
 }
 
@@ -119,11 +119,11 @@ M2C_UNK ADXT_Destroy(s32);
 
 u8 *p;
 s32 i;
-if(lbl_80450E10[0]<=0) {
+if(adxt_init_cnt[0]<=0) {
 SVM_CallErr1((s32)(lbl_803CAFF8.s33));
 return;
 }
-if(--lbl_80450E10[0]==0) {
+if(--adxt_init_cnt[0]==0) {
 ADXT_DestroyAll();
 ADXRNA_Finish();
 ADXF_Finish();
@@ -131,8 +131,8 @@ ADXSTM_Finish();
 LSC_Finish();
 ADXCRS_Lock();
 SVM_DelCbSvr(2,1);
-SVM_DelCbSvr(4,lbl_80450E20[0]);
-SVM_DelCbSvr(5,lbl_80450E18[0]);
+SVM_DelCbSvr(4,adxt_svr_fs_id[0]);
+SVM_DelCbSvr(5,adxt_svr_main_id[0]);
 SVM_Finish();
 ADXSJD_Finish();
 ADXERR_Finish();
@@ -141,7 +141,7 @@ SJRBF_Finish();
 SJUNI_Finish();
 ADXCRS_Unlock();
 ADXCRS_Finish();
-p=lbl_80450E30[0];
+p=adxt_obj[0];
 i=0;
 do {
 if((s8)*p!=0) {

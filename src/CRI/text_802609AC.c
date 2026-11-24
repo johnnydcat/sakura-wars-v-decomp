@@ -41,13 +41,13 @@ struct T_fn_80264004_arg1 { T_fn_80264004_arg1_MEMBERS };
 
 void SJ_SplitChunk(SJCK *src, s32 max, SJCK *out, SJCK *rest);
 
-void fn_80256B00(void *arg0);
+void MPVDEC_ResetMv(void *arg0);
 
-void fn_80256B18(void *arg0);
+void MPVDEC_ResetDc(void *arg0);
 
-s32 fn_802573D0(u8 *arg0);
+s32 MPV_CheckDelim(u8 *arg0);
 
-s32 fn_80257BE8(void *arg0, s32 arg1);
+s32 MPVERR_SetCode(void *arg0, s32 arg1);
 
 s32 fn_8025975C(void *arg0, s32 arg1, SJ arg2);
 
@@ -57,10 +57,10 @@ extern void *const lbl_803D1610[4];
 
 void *lbl_80473A40[4];
 
-/* permuter-derived source (register colouring of the block-address set-up); fn_8025E06C does the lookups */
+/* permuter-derived source (register colouring of the block-address set-up); mpvumc_OutputIntra6blk does the lookups */
 
 /* b11x: Wz8026077C(0).v folds away but adds pre-optimisation instructions, so mwcc's hidden 100-instruction
-   block split in fn_8026077C falls right after the out[1] store (as in the target). */
+   block split in MPVMC16_OneRef4p_TuneC falls right after the out[1] store (as in the target). */
 
 void fn_802609AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
 
@@ -2613,25 +2613,25 @@ decoded:
     return prm->last;
 }
 
-void fn_8026B0A4(void) {
+void MPVSL_Init(void) {
 
 }
 
-void fn_8026B0A8(void) {
+void MPVSL_Finish(void) {
 
 }
 
-void fn_8026B0AC(void) {
+void MPVSL_Create(void) {
 
 }
 
-void fn_8026B0B0(void) {
+void MPVSL_Destroy(void) {
 
 }
 
 typedef struct Out8026B0B4 { s32 unk0, unk4, unk8, unkC, unk10, unk14; } Out8026B0B4;
 s32 fn_8026B0B4(S80256B18 *arg0, s32 arg1p) {
-    void fn_8026B214(S80256B18 *, SJ, Out8026B0B4 *, s16);
+    void MPVSL_DecSliceOne(S80256B18 *, SJ, Out8026B0B4 *, s16);
     u32 min;
     SJ arg1 = (SJ) arg1p;
     SJCK range;
@@ -2649,11 +2649,11 @@ s32 fn_8026B0B4(S80256B18 *arg0, s32 arg1p) {
         }
         ret = fn_8025975C(arg0, -1, arg1);
         if (ret != 0) {
-            return fn_80257BE8(arg0, ret);
+            return MPVERR_SetCode(arg0, ret);
         }
         SJ_GetChunk(arg1, 1, 0x7FFFFFFF, &range);
         SJ_UngetChunk(arg1, 1, &range);
-        if (range.len >= 4 && (fn_802573D0(range.data) & 1)) {
+        if (range.len >= 4 && (MPV_CheckDelim(range.data) & 1)) {
             u32 v = range.data[3] | 0x100;
             if (min <= v) {
                 min = v;
@@ -2663,7 +2663,7 @@ s32 fn_8026B0B4(S80256B18 *arg0, s32 arg1p) {
             }
             h = arg0->fC30;
             arg0->fC30 = h + 1;
-            fn_8026B214(arg0, arg1, &out, h);
+            MPVSL_DecSliceOne(arg0, arg1, &out, h);
             sum += out.unk8;
             if (out.unk14 == 0) {
                 continue;
@@ -2681,9 +2681,9 @@ s32 fn_8026B0B4(S80256B18 *arg0, s32 arg1p) {
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void fn_8026B214(S80256B18 *arg0, SJ arg1, Out8026B0B4 *arg2, s16 arg3);
+void MPVSL_DecSliceOne(S80256B18 *arg0, SJ arg1, Out8026B0B4 *arg2, s16 arg3);
 
-void fn_8026B214(S80256B18 *arg0, SJ arg1, Out8026B0B4 *arg2, s16 arg3) {
+void MPVSL_DecSliceOne(S80256B18 *arg0, SJ arg1, Out8026B0B4 *arg2, s16 arg3) {
     SJCK sp8;
     u32 acc,next;
     s32 bits;
@@ -2737,9 +2737,9 @@ void fn_8026B214(S80256B18 *arg0, SJ arg1, Out8026B0B4 *arg2, s16 arg3) {
         acc<<=5;
         bits+=5;
     }
-    fn_80256B00(arg0->fC90);
-    fn_80256B00(arg0->fCB4);
-    fn_80256B18(arg0);
+    MPVDEC_ResetMv(arg0->fC90);
+    MPVDEC_ResetMv(arg0->fCB4);
+    MPVDEC_ResetDc(arg0);
     for(;;) {
         if(!(acc>>31)) {
             bits++;

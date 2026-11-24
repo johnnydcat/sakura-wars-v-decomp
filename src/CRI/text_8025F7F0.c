@@ -40,16 +40,16 @@ static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
 
 /* This file's data (.rodata 0x803D1600-0x803D1648, .bss 0x80473A00-0x80473E58). */
 
-const s32 lbl_803D1600[4] = { 0, 0, 0, 0 };
+const s32 mpvmc16_oneref1p_func_table[4] = { 0, 0, 0, 0 };
 
-/* permuter-derived source (register colouring of the block-address set-up); fn_8025E06C does the lookups */
+/* permuter-derived source (register colouring of the block-address set-up); mpvumc_OutputIntra6blk does the lookups */
 
-M2C_UNK fn_8025F7F0(s32 *arg0) {
+M2C_UNK MPVMC16_Init(s32 *arg0) {
 
-    s32 a = lbl_803D1600[0];
-    s32 b = lbl_803D1600[1];
-    s32 c = lbl_803D1600[2];
-    s32 d = lbl_803D1600[3];
+    s32 a = mpvmc16_oneref1p_func_table[0];
+    s32 b = mpvmc16_oneref1p_func_table[1];
+    s32 c = mpvmc16_oneref1p_func_table[2];
+    s32 d = mpvmc16_oneref1p_func_table[3];
 
     arg0[13] = a;
     arg0[14] = b;
@@ -419,12 +419,12 @@ break;
 }
 
 /* b11x: Wz8026077C(0).v folds away but adds pre-optimisation instructions, so mwcc's hidden 100-instruction
-   block split in fn_8026077C falls right after the out[1] store (as in the target). */
+   block split in MPVMC16_OneRef4p_TuneC falls right after the out[1] store (as in the target). */
 typedef struct W8026077C { s32 v; } W8026077C;
 static inline W8026077C Wz8026077C(s32 x) { W8026077C w; w.v = x; return w; }
 #pragma opt_propagation off
 
-void fn_8026077C(S8025FE6C *arg0) {
+void MPVMC16_OneRef4p_TuneC(S8025FE6C *arg0) {
 u32 t8;
 u32 x9;
 u32 y9;

@@ -15,7 +15,7 @@ typedef struct T_fn_80244A28_arg3 T_fn_80244A28_arg3;
     s32 f4;
 struct T_fn_80244A28_arg3 { T_fn_80244A28_arg3_MEMBERS };
 
-extern s32 lbl_80412048[112];
+extern s32 sj_val_to_hexstr_tbl[112];
 
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 struct SJ_OBJ *obj;
@@ -59,24 +59,24 @@ end=p+arg0->f4;
 while(p<end) {
 if(strncmp(p,(s8*)arg1,7)==0) {
 arg3->f0=p+16;
-value=lbl_80412048[p[8]];
-value=value*16+lbl_80412048[p[9]];
-value=value*16+lbl_80412048[p[10]];
-value=value*16+lbl_80412048[p[11]];
-value=value*16+lbl_80412048[p[12]];
-value=value*16+lbl_80412048[p[13]];
-value=value*16+lbl_80412048[p[14]];
+value=sj_val_to_hexstr_tbl[p[8]];
+value=value*16+sj_val_to_hexstr_tbl[p[9]];
+value=value*16+sj_val_to_hexstr_tbl[p[10]];
+value=value*16+sj_val_to_hexstr_tbl[p[11]];
+value=value*16+sj_val_to_hexstr_tbl[p[12]];
+value=value*16+sj_val_to_hexstr_tbl[p[13]];
+value=value*16+sj_val_to_hexstr_tbl[p[14]];
 arg3->f4=value;
 break;
 }
 if(arg2 && strncmp(p,(s8*)arg2,7)==0) return 0;
-value=lbl_80412048[p[8]];
-value=value*16+lbl_80412048[p[9]];
-value=value*16+lbl_80412048[p[10]];
-value=value*16+lbl_80412048[p[11]];
-value=value*16+lbl_80412048[p[12]];
-value=value*16+lbl_80412048[p[13]];
-value=value*16+lbl_80412048[p[14]];
+value=sj_val_to_hexstr_tbl[p[8]];
+value=value*16+sj_val_to_hexstr_tbl[p[9]];
+value=value*16+sj_val_to_hexstr_tbl[p[10]];
+value=value*16+sj_val_to_hexstr_tbl[p[11]];
+value=value*16+sj_val_to_hexstr_tbl[p[12]];
+value=value*16+sj_val_to_hexstr_tbl[p[13]];
+value=value*16+sj_val_to_hexstr_tbl[p[14]];
 p=&p[value+16];
 }
 if(p<end) return (s32)p;
@@ -85,4 +85,4 @@ return 0;
 
 /* .data of this file (0x80412048-0x80412208), in ROM order; after the code so that the functions see only their extern declarations */
 
-s32 lbl_80412048[112] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0, 0, 0, 0, 0, 0, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+s32 sj_val_to_hexstr_tbl[112] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0, 0, 0, 0, 0, 0, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0 };

@@ -15,7 +15,7 @@ u32 lbl_8048A008[6] = {0};
 typedef struct CriLogHeader813A4 { u16 text[137]; } CriLogHeader813A4;
 extern const CriLogHeader813A4 lbl_803D2000;
 
-extern s32 lbl_804761A0;
+extern s32 sfadxt_stat;
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
@@ -26,7 +26,7 @@ M2C_UNK strcpy(void *dst, void *src);
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-void fn_802813A4(SFD_SYNC *arg0) {
+void SFTST_Create(SFD_SYNC *arg0) {
 M2C_UNK memset(void *,s32,s32);
 M2C_UNK strcpy(void *,void *);
 u32 strlen(s8 *);
@@ -82,27 +82,27 @@ log[3]=log[2];
 }
 #pragma pop
 
-void fn_8028157C(s32 *arg0, s32 arg1) {
+void SFTST_SetTstFlg(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
-void fn_80281584(SFD_SYNC *arg0, U64Pair *arg1) {
+void SFTST_SetTolerance(SFD_SYNC *arg0, U64Pair *arg1) {
     arg0->p138 = *arg1;
 }
 
-void fn_802815A8(SFD_SYNC *arg0, U64Pair *arg1) {
+void SFTST_SetExcessErr(SFD_SYNC *arg0, U64Pair *arg1) {
     arg0->p148 = *arg1;
 }
 
-void fn_802815CC(SFD_SYNC *arg0, U64Pair *arg1) {
+void SFTST_SetAdjStart(SFD_SYNC *arg0, U64Pair *arg1) {
     arg0->p158 = *arg1;
 }
 
-void fn_802815F0(SFD_SYNC *arg0, U64Pair *arg1) {
+void SFTST_SetAdjPoff(SFD_SYNC *arg0, U64Pair *arg1) {
     arg0->p168 = *arg1;
 }
 
-void fn_80281614(SFD_SYNC *arg0, s32 arg1) {
+void SFTST_SetMovaveRange(SFD_SYNC *arg0, s32 arg1) {
     if (arg1 > 0) {
         arg0->x10 = arg1;
     }
@@ -112,18 +112,18 @@ void fn_80281624(SFD_SYNC *arg0, s32 arg1) {
     arg0->x4 = arg1;
 }
 
-void fn_8028162C(SFD_SYNC *arg0, s32 arg1) {
+void SFTST_SetAdjFlg(SFD_SYNC *arg0, s32 arg1) {
     arg0->xC = arg1;
 }
 
-void fn_80281634(SFD_SYNC *arg0, T_fn_80281634_arg1 *arg1) {
+void SFTST_GoNextFrame(SFD_SYNC *arg0, T_fn_80281634_arg1 *arg1) {
     if (arg0->xC == 0) {
         arg0->q128 +=
             arg0->q130 * arg1->f0 / arg1->f8;
     }
 }
 
-void fn_802816B4(SFD_SYNC *arg0, s32 arg1, s32 arg2) {
+void SFTST_SetSpeed(SFD_SYNC *arg0, s32 arg1, s32 arg2) {
     arg0->x198 = arg1;
     arg0->x19C = arg2;
 }
@@ -151,7 +151,7 @@ static inline void Shift817A0(SFD_SYNC *self, s32 d) { s32 k; for(k=0;k<self->x1
 void fn_802817A0(SFD_SYNC *arg0,U64Pair *arg1,U64Pair *arg2,U64Pair *arg3);
 void fn_802817A0(SFD_SYNC *arg0,U64Pair *arg1,U64Pair *arg2,U64Pair *arg3) {
 M2C_UNK memset(void*,s32,s32);int sprintf(char*,const char*,...);M2C_UNK strcpy(void*,void*);
-extern const char lbl_803D2114[];extern s32 lbl_804761A0;
+extern const char lbl_803D2114[];extern s32 sfadxt_stat;
 char text[256];
 U64Pair elapsed;
 s64 latest;
@@ -241,7 +241,7 @@ length=sprintf(text,lbl_803D2114,arg0,(s32)(t/rate),ms,(u32)((u64)t>>32),(u32)t,
 self->x1BC,self->x1C0,self->x1C4,self->x1C8,
 self->x4,self->x8,
 self->x1AC,self->x1B0,self->x1A0,self->x1A4,self->x1A8,
-self->x1B4,self->x1B8,lbl_804761A0);
+self->x1B4,self->x1B8,sfadxt_stat);
 strcpy((char*)log.p[2],text);log.p[2]+=length;
 if(log.p[2]>=(u32)((u8*)log.p[1]+log.p[0]-0x400))log.p[2]=log.p[3];
 }

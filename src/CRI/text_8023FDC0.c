@@ -93,7 +93,7 @@ void fn_8023FDC0(void *arg) {
 s32 fn_802404C0(s32,s32,s32,s32,s32);
 Ret80240B80 LSC_CallStatFunc();
 
-void fn_8023FF6C(void *arg) {
+void lsc_StatEnd(void *arg) {
     s32 a, b, c, d;
     LSC_OBJ *h;
     LSC_ENTRY *e;
@@ -140,7 +140,7 @@ break;
 }
 }
 }
-if (arg0->tbl[arg0->rd_idx].stat == 2) fn_8023FF6C(arg0);
+if (arg0->tbl[arg0->rd_idx].stat == 2) lsc_StatEnd(arg0);
 if (arg0->tbl[arg0->rd_idx].stat == 0) fn_8023FDC0(arg0);
 }
 }

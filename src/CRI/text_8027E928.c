@@ -24,7 +24,7 @@
     s32 f24; \
     s32 f28;
 typedef struct S8027ECB0 { S8027ECB0_MEMBERS } S8027ECB0;
-/* S8027ECEC: first parameter of fn_8027ECEC, fn_8027ED88 (merged: same object) */
+/* S8027ECEC: first parameter of SFTIM_UpdateItime, SFTIM_GetNextItime (merged: same object) */
 #define S8027ECEC_MEMBERS \
     u8 p0[0x298]; \
     s32 f298; \
@@ -32,12 +32,12 @@ typedef struct S8027ECB0 { S8027ECB0_MEMBERS } S8027ECB0;
     s32 f2A0; \
     s32 f2A4;
 typedef struct S8027ECEC { S8027ECEC_MEMBERS } S8027ECEC;
-/* S8027F0E0: first parameter of fn_8027F0E0 */
+/* S8027F0E0: first parameter of SFTIM_GetAudioStartSample */
 #define S8027F0E0_MEMBERS \
     u8 p0[0x158]; \
     s64 f158;
 typedef struct S8027F0E0 { S8027F0E0_MEMBERS } S8027F0E0;
-/* S8027F184: first parameter of fn_8027F184 */
+/* S8027F184: first parameter of SFTIM_GetVideoStartSample */
 #define S8027F184_MEMBERS \
     u8 p0[0x110]; \
     s32 f110; \
@@ -47,14 +47,14 @@ typedef struct S8027F0E0 { S8027F0E0_MEMBERS } S8027F0E0;
     s32 f13C; \
     s32 f140;
 typedef struct S8027F184 { S8027F184_MEMBERS } S8027F184;
-/* S8027F1F8: first parameter of fn_8027F1F8 */
+/* S8027F1F8: first parameter of SFTIM_SetStartTime */
 #define S8027F1F8_MEMBERS \
     u8 p0[0x144]; \
     s32 f144; \
     s32 f148;
 typedef struct S8027F1F8 { S8027F1F8_MEMBERS } S8027F1F8;
-/* SFD_OBJ: first parameter of fn_8027F204 */
-/* SFD_OBJ: first parameter of fn_8027FE28 */
+/* SFD_OBJ: first parameter of SFD_GetTime */
+/* SFD_OBJ: first parameter of SFD_GetFps */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8027E92C_arg1 T_fn_8027E92C_arg1;
 typedef struct T_fn_8027F8D8_arg1 T_fn_8027F8D8_arg1;
@@ -192,7 +192,7 @@ typedef struct T_fn_8027FECC_arg1 T_fn_8027FECC_arg1;
     s32 f1F4; \
     s32 f1F8; \
     s32 f1FC; \
-    volatile s32 f200[32]; /* volatile: see fn_8027E92C */ \
+    volatile s32 f200[32]; /* volatile: see SFTIM_InitHn */ \
     s32 f280; \
     s32 f284; \
     s32 f288; \
@@ -320,15 +320,15 @@ s32 lbl_80489FF8[2] = {0};
 /* This file's .rodata from 0x803D1EE0: the frame rates (x1000) by stream kind, the timecode converters by kind and
    field mode, then the functions' literal constants. */
 typedef void (*CriTimecodeFn)(s32, s32 *, s32 *, s32 *, s32);
-void fn_8027F8D8();
-void fn_8027F954();
-void fn_8027F9D8();
-void fn_8027FA5C();
-void fn_8027FAE4();
-void fn_8027FB98();
-void fn_8027FC4C();
+void sftim_Tc2TimeN();
+void sftim_Tc2Time23N();
+void sftim_Tc2Time29N();
+void sftim_Tc2Time59N();
+void sftim_Tc2Time23D();
+void sftim_Tc2Time29D();
+void sftim_Tc2Time59D();
 const s32 lbl_803D1EE0[10] = { 1, 23976, 24000, 25000, 29970, 30000, 50000, 59940, 60000, 0 };
-CriTimecodeFn const lbl_803D1F08[9][2] = { { 0, 0 }, { (CriTimecodeFn)fn_8027F954, (CriTimecodeFn)fn_8027FAE4 }, { (CriTimecodeFn)fn_8027F8D8, (CriTimecodeFn)fn_8027F8D8 }, { (CriTimecodeFn)fn_8027F8D8, (CriTimecodeFn)fn_8027F8D8 }, { (CriTimecodeFn)fn_8027F9D8, (CriTimecodeFn)fn_8027FB98 }, { (CriTimecodeFn)fn_8027F8D8, (CriTimecodeFn)fn_8027F8D8 }, { (CriTimecodeFn)fn_8027F8D8, (CriTimecodeFn)fn_8027F8D8 }, { (CriTimecodeFn)fn_8027FA5C, (CriTimecodeFn)fn_8027FC4C }, { (CriTimecodeFn)fn_8027F8D8, (CriTimecodeFn)fn_8027F8D8 } };
+CriTimecodeFn const lbl_803D1F08[9][2] = { { 0, 0 }, { (CriTimecodeFn)sftim_Tc2Time23N, (CriTimecodeFn)sftim_Tc2Time23D }, { (CriTimecodeFn)sftim_Tc2TimeN, (CriTimecodeFn)sftim_Tc2TimeN }, { (CriTimecodeFn)sftim_Tc2TimeN, (CriTimecodeFn)sftim_Tc2TimeN }, { (CriTimecodeFn)sftim_Tc2Time29N, (CriTimecodeFn)sftim_Tc2Time29D }, { (CriTimecodeFn)sftim_Tc2TimeN, (CriTimecodeFn)sftim_Tc2TimeN }, { (CriTimecodeFn)sftim_Tc2TimeN, (CriTimecodeFn)sftim_Tc2TimeN }, { (CriTimecodeFn)sftim_Tc2Time59N, (CriTimecodeFn)sftim_Tc2Time59D }, { (CriTimecodeFn)sftim_Tc2TimeN, (CriTimecodeFn)sftim_Tc2TimeN } };
 
 extern const s32 lbl_803D1EE0[];
 
@@ -352,7 +352,7 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_802865DC(s32, s32, s32);
+s32 UTY_MulDiv(s32, s32, s32);
 
 s32 SFLIB_CheckHn(void *arg0);
 
@@ -364,30 +364,30 @@ void fn_8027E928(void *arg0) {
 
 }
 
-s32 fn_8027F3E8(SFD_OBJ *, s32 *, s32 *);
-s32 fn_8027F458(SFD_OBJ *, s32 *, s32 *);
+s32 sftim_GetTimeVsync(SFD_OBJ *, s32 *, s32 *);
+s32 sftim_GetTimeUfrm(SFD_OBJ *, s32 *, s32 *);
 s32 fn_8027F494(SFD_OBJ *, s32 *, s32 *);
-s32 fn_8027F518(SFD_OBJ *, s32 *, s32 *);
+s32 sftim_GetTimeExtClock(SFD_OBJ *, s32 *, s32 *);
 typedef struct { s32 v; } W_E92C; static inline W_E92C Wr_E92C(s32 x) { W_E92C w; w.v = x; return w; }
-/* fn_8027E92C: byte-exact hack form (hidden 100-instruction block splits + scheduling):
+/* SFTIM_InitHn: byte-exact hack form (hidden 100-instruction block splits + scheduling):
    - x2AC is a volatile member (store + reload); the volatile chain from x200 (f200[], volatile members) keeps the store in place and
      must START the hidden block (target block starts at the x200 store);
    - the five `+ Wr_E92C(0).v` (zero) byte offsets on f170[] add pre-optimisation instructions (folded away later) and the chained
      `a = b = 0` assignments remove some, so the hidden splits fall at the x200 store and after the x2D8 load. */
 
-void fn_8027E92C(S8027E92C *arg0, T_fn_8027E92C_arg1 *arg1) {
-s32 fn_8027F380(SFD_OBJ *, s32 *, s32 *);
-s32 fn_8027F3E8(SFD_OBJ *, s32 *, s32 *);
-s32 fn_8027F458(SFD_OBJ *, s32 *, s32 *);
+void SFTIM_InitHn(S8027E92C *arg0, T_fn_8027E92C_arg1 *arg1) {
+s32 sftim_GetTimeNone(SFD_OBJ *, s32 *, s32 *);
+s32 sftim_GetTimeVsync(SFD_OBJ *, s32 *, s32 *);
+s32 sftim_GetTimeUfrm(SFD_OBJ *, s32 *, s32 *);
 s32 fn_8027F494(SFD_OBJ *, s32 *, s32 *);
-s32 fn_8027F518(SFD_OBJ *, s32 *, s32 *);
+s32 sftim_GetTimeExtClock(SFD_OBJ *, s32 *, s32 *);
 
-    arg0->fD98 = (void *) &fn_8027F380;
-    arg0->fD9C = (void *) &fn_8027F3E8;
+    arg0->fD98 = (void *) &sftim_GetTimeNone;
+    arg0->fD9C = (void *) &sftim_GetTimeVsync;
     arg0->fDA0 = 0;
-    arg0->fDA4 = (void *) &fn_8027F458;
+    arg0->fDA4 = (void *) &sftim_GetTimeUfrm;
     arg0->fDA8 = (void *) &fn_8027F494;
-    arg0->fDAC = (void *) &fn_8027F518;
+    arg0->fDAC = (void *) &sftim_GetTimeExtClock;
     arg1->f18 = 0;
     arg1->f1C = 0;
     arg1->f20 = 0;
@@ -587,7 +587,7 @@ void fn_8027ECB0(S8027ECB0 *arg0, s32 arg1) {
     arg0->f28 = 1;
 }
 
-void fn_8027ECEC(S8027ECEC *arg0, s32 arg1) {
+void SFTIM_UpdateItime(S8027ECEC *arg0, s32 arg1) {
     s32 prev = arg0->f298;
     s32 oldMax;
     s32 max;
@@ -634,7 +634,7 @@ void fn_8027ECEC(S8027ECEC *arg0, s32 arg1) {
     }
 }
 
-s32 fn_8027ED88(S8027ECEC *arg0, s32 arg1) {
+s32 SFTIM_GetNextItime(S8027ECEC *arg0, s32 arg1) {
     s32 base = arg0->f298;
     s32 next = base + arg0->f29C;
     s32 last = base + arg0->f2A0;
@@ -652,11 +652,11 @@ s32 fn_8027ED88(S8027ECEC *arg0, s32 arg1) {
 
 #pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
-void fn_8027EDBC(void) {
+void SFTIM_VbIn(void) {
     s32 SFLIB_CheckHn(void *);
     M2C_UNK SFLIB_LockCs(M2C_UNK *);
     M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
-    s32 fn_8027F380(SFD_OBJ *, s32 *, s32 *);
+    s32 sftim_GetTimeNone(SFD_OBJ *, s32 *, s32 *);
     extern SFD_TRACER *lbl_8047726C[];
     extern SFLIB_WORK lbl_80477270;
     extern u8 lbl_80415534[];
@@ -711,7 +711,7 @@ void fn_8027EDBC(void) {
         if (fn_8027E748((s32) p, 0x47) != 1) continue;
         SFLIB_LockCs(&lockB);
         cb = p->timefn[fn_8027E748((s32) p, 0xF)];
-        if (cb == NULL) cb = fn_8027F380;
+        if (cb == NULL) cb = sftim_GetTimeNone;
         cb(p, &x, &y);
         SFLIB_UnlockCs(&lockB);
         if (p->x1028 != x || p->x102C != y) {
@@ -736,7 +736,7 @@ void fn_8027EDBC(void) {
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 fn_8027EFFC(SFD_OBJ *arg0) {
+s32 SFTIM_IsStagnant(SFD_OBJ *arg0) {
 M2C_UNK SFLIB_SetErr();
 extern SFLIB_WORK lbl_80477270;
 s32 limit, result, delta, start, divisor;
@@ -762,7 +762,7 @@ return 0;
 }
 #pragma pop
 
-s32 fn_8027F0E0(S8027F0E0 *arg0, s32 arg1) {
+s32 SFTIM_GetAudioStartSample(S8027F0E0 *arg0, s32 arg1) {
     s64 time = arg0->f158;
     s32 result;
 
@@ -775,8 +775,8 @@ s32 fn_8027F0E0(S8027F0E0 *arg0, s32 arg1) {
     return result;
 }
 
-s32 fn_8027F184(S8027F184 *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_802865DC(s32, s32, s32);
+s32 SFTIM_GetVideoStartSample(S8027F184 *arg0, s32 arg1, s32 *arg2) {
+    s32 UTY_MulDiv(s32, s32, s32);
     s32 value;
     s32 a;
     s32 b;
@@ -795,13 +795,13 @@ s32 fn_8027F184(S8027F184 *arg0, s32 arg1, s32 *arg2) {
             return -1;
         }
     }
-    result = fn_802865DC(a, arg1, b);
+    result = UTY_MulDiv(a, arg1, b);
     lbl_80489FF4[0] = a;
     lbl_80489FF8[0] = result;
     return result;
 }
 
-void fn_8027F1F8(S8027F1F8 *arg0, s32 arg1, s32 arg2) {
+void SFTIM_SetStartTime(S8027F1F8 *arg0, s32 arg1, s32 arg2) {
     arg0->f144 = arg1;
     arg0->f148 = arg2;
 }
@@ -809,11 +809,11 @@ void fn_8027F1F8(S8027F1F8 *arg0, s32 arg1, s32 arg2) {
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 fn_8027F204(SFD_OBJ *arg0, s32 *arg1, s32 *arg2)
+s32 SFD_GetTime(SFD_OBJ *arg0, s32 *arg1, s32 *arg2)
 {
   s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
   s32 SFLIB_CheckHn();
-  s32 fn_802865DC(s32, s32, s32);
+  s32 UTY_MulDiv(s32, s32, s32);
   s32 value;
   struct { SFD_TREC *p; } sub;
   if (SFLIB_CheckHn() != 0)
@@ -835,7 +835,7 @@ s32 fn_8027F204(SFD_OBJ *arg0, s32 *arg1, s32 *arg2)
   else
     if (sub.p->valid != 0)
   {
-    *arg1 += fn_802865DC(sub.p->time, value, sub.p->rate);
+    *arg1 += UTY_MulDiv(sub.p->time, value, sub.p->rate);
   }
   return 0;
 }
@@ -843,8 +843,8 @@ s32 fn_8027F204(SFD_OBJ *arg0, s32 *arg1, s32 *arg2)
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 fn_8027F2D0(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
-    s32 fn_802865DC(s32, s32, s32);
+s32 SFTIM_GetTimeSub(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
+    s32 UTY_MulDiv(s32, s32, s32);
     struct { SFD_TREC *p; } sub;
     struct { s32 v; } value;
 
@@ -858,21 +858,21 @@ s32 fn_8027F2D0(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     if (value.v == arg0->xEE0) {
         *arg1 += arg0->xEDC;
     } else if (sub.p->valid != 0) {
-        *arg1 += fn_802865DC(sub.p->time, value.v, sub.p->rate);
+        *arg1 += UTY_MulDiv(sub.p->time, value.v, sub.p->rate);
     }
     return 0;
 }
 #pragma pop
 
-s32 fn_8027F368(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
+s32 SFTIM_GetTime(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = arg0->x1028;
     *arg2 = arg0->x102C;
     return 0;
 }
 
-s32 fn_8027F380(SFD_OBJ *arg0, s32 *arg1, s32 *arg2);
+s32 sftim_GetTimeNone(SFD_OBJ *arg0, s32 *arg1, s32 *arg2);
 
-s32 fn_8027F380(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
+s32 sftim_GetTimeNone(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     s32 temp_r0;
     s32 var_r3;
 
@@ -892,7 +892,7 @@ s32 fn_8027F380(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     return 0;
 }
 
-s32 fn_8027F3E8(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
+s32 sftim_GetTimeVsync(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     extern SFLIB_WORK lbl_80477270;
     s32 temp_r0;
     s32 var_r3;
@@ -913,7 +913,7 @@ s32 fn_8027F3E8(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     return 0;
 }
 
-s32 fn_8027F458(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
+s32 sftim_GetTimeUfrm(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     s32 temp_r0;
 
     temp_r0 = arg0->x54;
@@ -951,7 +951,7 @@ s32 fn_8027F494(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
-s32 fn_8027F518(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
+s32 sftim_GetTimeExtClock(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     s32 spC;
     s32 sp8;
     s32 (*temp_r12)(s32, s32 *, s32 *);
@@ -1002,7 +1002,7 @@ s32 fn_8027F518(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     return temp_r3;
 }
 
-s32 fn_8027F670(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
+s32 SFTIM_ChkRegularTime(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     s32 temp_r0;
 
     temp_r0 = arg0->x54;
@@ -1014,7 +1014,7 @@ s32 fn_8027F670(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     return 1;
 }
 
-s32 fn_8027F6B4(S8026E948 *arg0, s32 arg1) {
+s32 SFD_SetUsrIsSkipFn(S8026E948 *arg0, s32 arg1) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 SFLIB_CheckHn();
 
@@ -1025,7 +1025,7 @@ s32 fn_8027F6B4(S8026E948 *arg0, s32 arg1) {
     return 0;
 }
 
-s32 fn_8027F710(S8026E948 *arg0, s32 arg1, s32 arg2) {
+s32 SFD_SetUsrTimeFn(S8026E948 *arg0, s32 arg1, s32 arg2) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 SFLIB_CheckHn();
 
@@ -1037,7 +1037,7 @@ s32 fn_8027F710(S8026E948 *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-s32 fn_8027F77C(S8026E948 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 SFD_SetExtClockFn(S8026E948 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 SFLIB_CheckHn();
 
@@ -1056,11 +1056,11 @@ s32 fn_8027F77C(S8026E948 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-void fn_8027F814(SFD_OBJ *arg0, SFD_TIMEFN arg1, s32 arg2) {
+void SFTIM_SetTimeFn(SFD_OBJ *arg0, SFD_TIMEFN arg1, s32 arg2) {
     arg0->timefn[arg2] = arg1;
 }
 
-void fn_8027F824(s32 *arg0, s32 *arg1, s32 *arg2) {
+void SFTIM_Tc2Time(s32 *arg0, s32 *arg1, s32 *arg2) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     extern void (*const lbl_803D1F08[][2])(s32, s32 *, s32 *, s32 *, s32);
     extern const s32 lbl_803D1EE0[];
@@ -1076,7 +1076,7 @@ void fn_8027F824(s32 *arg0, s32 *arg1, s32 *arg2) {
     cb(lbl_803D1EE0[arg0[0]], arg0, arg1, arg2, arg0[0] == 1 ? 4 : 10);
 }
 
-void fn_8027F8D8(s32 arg0, T_fn_8027F8D8_arg1 *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+void sftim_Tc2TimeN(s32 arg0, T_fn_8027F8D8_arg1 *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 a, t, u, ticks, sum;
  a = 1000;
  a /= arg4;
@@ -1091,7 +1091,7 @@ void fn_8027F8D8(s32 arg0, T_fn_8027F8D8_arg1 *arg1, s32 *arg2, s32 *arg3, s32 a
 
 static inline s32 Copy8027(s32 x) { return x; }
 
-void fn_8027F954(s32 arg0, T_fn_8027F954_arg1 *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+void sftim_Tc2Time23N(s32 arg0, T_fn_8027F954_arg1 *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 a, b, u, t, remainder;
  a = 24000;
  a /= arg4;
@@ -1104,7 +1104,7 @@ void fn_8027F954(s32 arg0, T_fn_8027F954_arg1 *arg1, s32 *arg2, s32 *arg3, s32 a
  *arg3 = remainder;
 }
 
-void fn_8027F9D8(s32 arg0, T_fn_8027F9D8_arg1 *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+void sftim_Tc2Time29N(s32 arg0, T_fn_8027F9D8_arg1 *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 a, b, u, t, remainder;
  a = 30000;
  a /= arg4;
@@ -1117,7 +1117,7 @@ void fn_8027F9D8(s32 arg0, T_fn_8027F9D8_arg1 *arg1, s32 *arg2, s32 *arg3, s32 a
  *arg3 = remainder;
 }
 
-void fn_8027FA5C(s32 arg0, T_fn_8027FA5C_arg1 *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+void sftim_Tc2Time59N(s32 arg0, T_fn_8027FA5C_arg1 *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 a, b, u, t, remainder;
  a = 60000;
  a /= arg4;
@@ -1130,7 +1130,7 @@ void fn_8027FA5C(s32 arg0, T_fn_8027FA5C_arg1 *arg1, s32 *arg2, s32 *arg3, s32 a
  *arg3 = remainder;
 }
 
-void fn_8027FAE4(s32 arg0, T_fn_8027FAE4_arg1 *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+void sftim_Tc2Time23D(s32 arg0, T_fn_8027FAE4_arg1 *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 frames;
     s32 seconds, minutes, extra, frame;
     s32 result;
@@ -1146,7 +1146,7 @@ void fn_8027FAE4(s32 arg0, T_fn_8027FAE4_arg1 *arg1, s32 *arg2, s32 *arg3, s32 a
     *arg3 = result;
 }
 
-void fn_8027FB98(s32 arg0, T_fn_8027FB98_arg1 *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+void sftim_Tc2Time29D(s32 arg0, T_fn_8027FB98_arg1 *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 frames;
     s32 seconds, minutes, extra, frame;
     s32 result;
@@ -1162,7 +1162,7 @@ void fn_8027FB98(s32 arg0, T_fn_8027FB98_arg1 *arg1, s32 *arg2, s32 *arg3, s32 a
     *arg3 = result;
 }
 
-void fn_8027FC4C(s32 arg0, T_fn_8027FC4C_arg1 *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+void sftim_Tc2Time59D(s32 arg0, T_fn_8027FC4C_arg1 *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 frames;
     s32 seconds, minutes, extra, frame;
     s32 result;
@@ -1178,11 +1178,11 @@ void fn_8027FC4C(s32 arg0, T_fn_8027FC4C_arg1 *arg1, s32 *arg2, s32 *arg3, s32 a
     *arg3 = result;
 }
 
-M2C_UNK fn_8027FD00(SFD_OBJ *arg0, s32 arg1) {
+M2C_UNK SFTIM_Pause(SFD_OBJ *arg0, s32 arg1) {
 volatile SFD_OBJ *va = arg0;
 extern const s32 lbl_803D1EE0[];
 extern SFLIB_WORK lbl_80477270;
-s32 fn_802865DC(s32,s32,s32);
+s32 UTY_MulDiv(s32,s32,s32);
 M2C_UNK lock1, lock2;
 s32 scale, rate, result;
 s32 index;
@@ -1190,19 +1190,19 @@ if(arg1==2) {
 index=arg0->x930;
 if(index==0) {scale=0;rate=0x7512;}
 else {scale=1000;rate=lbl_803D1EE0[index];}
-result=fn_802865DC(lbl_80477270.tim.x0C,scale,rate);
+result=UTY_MulDiv(lbl_80477270.tim.x0C,scale,rate);
 SFLIB_LockCs(&lock1);
 va->x1044=va->x1044+result;
 va->x106C=va->x106C+result;
 SFLIB_UnlockCs(&lock1);
-result=fn_802865DC(arg0->x1080.rate,scale,rate);
+result=UTY_MulDiv(arg0->x1080.rate,scale,rate);
 SFLIB_LockCs(&lock2);
 arg0->x1080.time=arg0->x1080.time+result;
 SFLIB_UnlockCs(&lock2);
 }
 }
 
-void fn_8027FDE8(Obj803D1778 *arg0, s32 *arg1, s32 *arg2) {
+void SFTIM_GetTimeOneFrmVideo(Obj803D1778 *arg0, s32 *arg1, s32 *arg2) {
     extern const s32 lbl_803D1EE0[];
     s32 index = arg0->f930;
 
@@ -1215,7 +1215,7 @@ void fn_8027FDE8(Obj803D1778 *arg0, s32 *arg1, s32 *arg2) {
     *arg2 = lbl_803D1EE0[index];
 }
 
-s32 fn_8027FE28(SFD_OBJ *arg0, s32 *arg1) {
+s32 SFD_GetFps(SFD_OBJ *arg0, s32 *arg1) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 SFLIB_CheckHn();
     extern const s32 lbl_803D1EE0[];
@@ -1239,8 +1239,8 @@ s32 fn_8027FE28(SFD_OBJ *arg0, s32 *arg1) {
     return 0;
 }
 
-s32 fn_8027FECC(SFD_OBJ *arg0, T_fn_8027FECC_arg1 *arg1) {
-    void fn_8027FF64(SFD_OBJ *, s32, s32, s32 *, s32);
+s32 SFTIM_IsGetFrmTime(SFD_OBJ *arg0, T_fn_8027FECC_arg1 *arg1) {
+    void SFTIM_IsExecTime(SFD_OBJ *, s32, s32, s32 *, s32);
     s32 sp8;
     s32 b;
     s32 a;
@@ -1253,27 +1253,27 @@ s32 fn_8027FECC(SFD_OBJ *arg0, T_fn_8027FECC_arg1 *arg1) {
     if (arg0->cond[14] != 0) {
         return 1;
     }
-    fn_8027FF64(arg0, a, b, &sp8, arg0->cond[44]);
+    SFTIM_IsExecTime(arg0, a, b, &sp8, arg0->cond[44]);
     return sp8;
 }
 
-s32 fn_8027FF24(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
-    void fn_8027FF64(SFD_OBJ *, s32, s32, s32 *, s32);
+s32 SFTIM_IsGetFrmTimeTunit(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
+    void SFTIM_IsExecTime(SFD_OBJ *, s32, s32, s32 *, s32);
     s32 sp8;
 
     if (arg0->cond[14] != 0) {
         return 1;
     }
-    fn_8027FF64(arg0, arg1, arg2, &sp8, arg0->cond[44]);
+    SFTIM_IsExecTime(arg0, arg1, arg2, &sp8, arg0->cond[44]);
     return sp8;
 }
 
-void fn_8027FF64(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4);
+void SFTIM_IsExecTime(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4);
 
-void fn_8027FF64(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
+void SFTIM_IsExecTime(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
     volatile SFD_OBJ *va = arg0;
     void fn_80280070(SFD_OBJ *, s32, s32, s32, s32, s32 *);
-    s32 fn_80286470(s32, s32, s32, s32);
+    s32 UTY_CmpTime(s32, s32, s32, s32);
     extern SFLIB_WORK lbl_80477270;
     SFLIB_WORK *g;
     s32 temp_r9;
@@ -1296,7 +1296,7 @@ void fn_8027FF64(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
             return;
         }
         counter = va->x106C;
-        if (fn_80286470(arg1, arg2, counter, g->tim.x0C) != 0) {
+        if (UTY_CmpTime(arg1, arg2, counter, g->tim.x0C) != 0) {
             *arg3 = 1;
             return;
         }
@@ -1308,7 +1308,7 @@ void fn_8027FF64(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
         fn_80280070(arg0, arg1, arg2, temp_r10, temp_r11, arg3);
         return;
     }
-    if (fn_80286470(arg1, arg2, temp_r10, temp_r11) != 0) {
+    if (UTY_CmpTime(arg1, arg2, temp_r10, temp_r11) != 0) {
         *arg3 = 1;
         return;
     }
@@ -1317,12 +1317,12 @@ void fn_8027FF64(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
 void fn_80280070(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 *arg5);
 
 void fn_80280070(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 *arg5) {
-s32 fn_80286470(s32,s32,s32,s32);
+s32 UTY_CmpTime(s32,s32,s32,s32);
 extern SFLIB_WORK lbl_80477270;
 s32 mode, limit, count;
 s32 delta=(arg0->cond[46]*arg4)/10000;
-if(fn_80286470(arg1,arg2,arg3+delta,arg4)==0) { *arg5=0; return; }
-if(fn_80286470(arg1,arg2,arg3-delta,arg4)!=0) {
+if(UTY_CmpTime(arg1,arg2,arg3+delta,arg4)==0) { *arg5=0; return; }
+if(UTY_CmpTime(arg1,arg2,arg3-delta,arg4)!=0) {
 *arg5=1;
 if(arg0->x1068!=arg1 && arg0->x1060!=arg1) {
 arg0->x1060=arg1;
@@ -1333,7 +1333,7 @@ if(arg0->x54!=4) mode=0;
 else if(arg0->x5C!=0) mode=0;
 else mode=arg0->plyinf.bpa==0;
 if(!mode) {
-if(fn_80286470(arg1,arg2,arg3+delta/2,arg4)!=0) {
+if(UTY_CmpTime(arg1,arg2,arg3+delta/2,arg4)!=0) {
 *arg5=1; arg0->x1060=arg1; arg0->x105C++; return;
 }
 *arg5=0; return;
@@ -1342,7 +1342,7 @@ count=arg0->x105C;
 limit=0;
 if(lbl_80477270.tim.vrate==59940 && arg0->x930<=2 && arg0->x1048==arg0->x104C) limit=1;
 if(count<=limit) *arg5=arg0->x1064;
-else if(fn_80286470(arg1,arg2,arg3,arg4)!=0) *arg5=1;
+else if(UTY_CmpTime(arg1,arg2,arg3,arg4)!=0) *arg5=1;
 else *arg5=0;
 arg0->x105C=0;
 arg0->x1064=*arg5;
@@ -1350,8 +1350,8 @@ arg0->x1068=arg1;
 }
 }
 
-s32 fn_80280268(SFD_OBJ *arg0) {
-    s32 fn_80286470(s32, s32, s32, s32);
+s32 SFTIM_IsVideoTerm(SFD_OBJ *arg0) {
+    s32 UTY_CmpTime(s32, s32, s32, s32);
     s32 temp_r8;
     s32 temp_r4;
 
@@ -1363,20 +1363,20 @@ s32 fn_80280268(SFD_OBJ *arg0) {
     if (temp_r8 == -5) {
         return 0;
     }
-    return fn_80286470(temp_r8 + ((temp_r4 * 2000) / 59940), temp_r4, arg0->x1028, arg0->x102C) != 0;
+    return UTY_CmpTime(temp_r8 + ((temp_r4 * 2000) / 59940), temp_r4, arg0->x1028, arg0->x102C) != 0;
 }
 
-void fn_802802EC(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
+void SFTIM_SetSpeed(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
     arg0->x1048 = arg1;
     arg0->x104C = arg2;
 }
 
-void fn_802802F8(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
+void SFTIM_GetSpeed(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = arg0->x1048;
     *arg2 = arg0->x104C;
 }
 
-s32 fn_8028030C(S8026E948 *arg0, s32 arg1, s32 arg2) {
+s32 SFD_SetCyclicFrameOutput(S8026E948 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK SFLIB_SetErr();
     M2C_UNK SFLIB_CheckHn();
     M2C_UNK SFLIB_LockCs(M2C_UNK *);
@@ -1421,7 +1421,7 @@ s32 fn_80280398(SFD_OBJ *arg0) {
     return var_r31;
 }
 
-void fn_80280434(s32 arg0, s32 *arg1, s32 *arg2) {
+void SFD_CalcCycleFromFps(s32 arg0, s32 *arg1, s32 *arg2) {
 extern SFLIB_WORK lbl_80477270;
 f32 temp_f2;
 temp_f2=(f32)lbl_80477270.tim.vrate/(f32)arg0;
@@ -1436,11 +1436,11 @@ if(temp_f2<3.5f) {*arg1=1;*arg2=3;return;}
 *arg1=1;*arg2=(s32)(0.5f+temp_f2);
 }
 
-void fn_802805BC(S8026E948 *arg0, s32 arg1) {
+void SFD_SetLimitTime(S8026E948 *arg0, s32 arg1) {
     arg0->f1390 = arg1;
 }
 
-void fn_802805C4(SFD_OBJ *arg0, s32 *arg1) {
+void SFD_GetLimitTime(SFD_OBJ *arg0, s32 *arg1) {
     s32 result;
     s32 limit;
 
@@ -1460,5 +1460,5 @@ void fn_802805C4(SFD_OBJ *arg0, s32 *arg1) {
     *arg1 = limit;
 }
 
-s32 fn_80286470(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 UTY_CmpTime(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 

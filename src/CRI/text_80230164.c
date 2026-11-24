@@ -5,7 +5,7 @@
 #include "cri/svm.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_80230164: first parameter of criProcess8026E334 */
-/* ADXT_OBJ: first parameter of fn_80230618, ADXT_GetOutVol, ADXT_SetSvrFreq, ADXT_GetErrCode, ADXT_GetStatPause, ADXT_TermSupply, ADXT_SetTimeOfst, ADXT_GetDecNumSmpl, fn_80232418 (merged) */
+/* ADXT_OBJ: first parameter of adxt_Destroy, ADXT_GetOutVol, ADXT_SetSvrFreq, ADXT_GetErrCode, ADXT_GetStatPause, ADXT_TermSupply, ADXT_SetTimeOfst, ADXT_GetDecNumSmpl, fn_80232418 (merged) */
 /* ADXT_OBJ: first parameter of ADXT_GetStat, ADXT_GetNumSmpl, ADXT_GetSfreq (merged) */
 /* ADXT_OBJ: first parameter of adxt_get_smpl_time, adxt_GetTime, ADXT_DiscardSmpl, adxt_InsertSilence (merged) */
 /* ADXT_OBJ: first parameter of adxt_SetOutPan */
@@ -32,11 +32,11 @@ ADXT_OBJ *ADXT_Create(s32 arg0, s32 arg1, s32 arg2) {
 
 typedef union CriIntFloat80231BE4 { f64 d; u32 words[2]; } CriIntFloat80231BE4;
 
-extern __declspec(section ".data") u32 lbl_8040C3FC;
+extern __declspec(section ".data") u32 adxt_time_adjust_sw;
 
 SJ SJRBF_Create(u8 *, s32, s32);
 
-extern s32 lbl_80450E1C;
+extern s32 adxt_output_mono_flag;
 
 typedef struct CriUpdateState {
     void (*begin)(s32); s32 begin_arg;
@@ -58,7 +58,7 @@ s32 lbl_80453664[1] = {0};
 void (*lbl_80453668[1])(void *) = {0};
 void (*lbl_8045366C[1])(void *) = {0};
 s32 lbl_80453670[0x12] = {0};
-extern ADXT_OBJ lbl_80450E30[];
+extern ADXT_OBJ adxt_obj[];
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
@@ -73,7 +73,7 @@ SJ_Destroy(obj);
 }
 }
 
-extern s32 lbl_8040C3F8;
+extern s32 adxstm_seteos_sct;
 
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
@@ -91,7 +91,7 @@ M2C_UNK ADXSJD_GetStat(ADXSJD arg0);
 
 void ADXSJD_SetInSj(ADXSJD arg0, SJ arg1);
 
-void fn_8022D614(void *arg0, s32 arg1);
+void ADXSJD_SetMaxDecSmpl(void *arg0, s32 arg1);
 
 void ADXSJD_TermSupply(ADXSJD arg0);
 
@@ -125,7 +125,7 @@ s32 ADXSJD_GetNumLoop(ADXSJD arg0);
 
 s32 ADXSJD_GetLpStartOfst(ADXSJD arg0);
 
-s32 fn_8022E698(void *arg0);
+s32 ADXSJD_GetLpEndOfst(void *arg0);
 
 s16 ADXSJD_GetDefOutVol(ADXSJD arg0);
 
@@ -152,7 +152,7 @@ M2C_UNK ADXSTM_SetEos(ADXSTM arg0, s32 arg1);
 
 s32 ADXSTM_SetBufSize(ADXSTM arg0, s32 arg1, s32 arg2);
 
-s32 fn_8022FDA0(void *arg0);
+s32 ADXSTM_GetFileSct(void *arg0);
 
 typedef struct Str803CB488 {
     /* 0x000 */ char s0[0x27]; /* "E02080804 adxt_Create: parameter error" */
@@ -203,7 +203,7 @@ typedef struct Str803CB488 {
 } Str803CB488;
 ADXT_OBJ *adxt_Create(s32 arg0, s32 arg1, s32 arg2) {
             M2C_UNK ADXERR_CallErrFunc1(s32);
-    void fn_80230618(ADXT_OBJ *);
+    void adxt_Destroy(ADXT_OBJ *);
     void *ADXRNA_Create(SJ *, s32, s32);
     void *fn_80240154(SJ);
     void LSC_SetStmHndl(void *, ADXSTM);
@@ -227,7 +227,7 @@ ADXT_OBJ *adxt_Create(s32 arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     for (i = 0; i < 16; i++) {
-        if (lbl_80450E30[i].used == 0) {
+        if (adxt_obj[i].used == 0) {
             break;
         }
     }
@@ -235,7 +235,7 @@ ADXT_OBJ *adxt_Create(s32 arg0, s32 arg1, s32 arg2) {
         ADXERR_CallErrFunc1((s32) (lbl_803CB488.s27));
         return 0;
     }
-    p = &lbl_80450E30[i];
+    p = &adxt_obj[i];
     memset(p, 0, 0xC4);
     p->maxnch = arg0;
     work = (arg0 * 0x3060) << 1;
@@ -253,35 +253,35 @@ ADXT_OBJ *adxt_Create(s32 arg0, s32 arg1, s32 arg2) {
     p->sji = 0;
     p->sjf = SJRBF_Create(p->ibuf, p->ibufsize, 0x24);
     if (p->sjf == 0) {
-        fn_80230618(p);
+        adxt_Destroy(p);
         return 0;
     }
     p->stm = ADXSTM_Create(p->sjf, 0);
     if (p->stm == 0) {
-        fn_80230618(p);
+        adxt_Destroy(p);
         return 0;
     }
     for (i = 0; i < arg0; i++) {
         p->sjo[i] = SJRBF_Create(p->obuf + p->obufstride * i * 2,
             p->obufsize * 2, (p->obufstride - p->obufsize) * 2);
         if (p->sjo[i] == 0) {
-            fn_80230618(p);
+            adxt_Destroy(p);
             return 0;
         }
     }
     p->sjd = ADXSJD_Create(p->sjf, arg0, p->sjo);
     if (p->sjd == NULL) {
-        fn_80230618(p);
+        adxt_Destroy(p);
         return 0;
     }
     p->rna = ADXRNA_Create(p->sjo, arg0, base + arg0 * 0x40C0);
     if (p->rna == 0) {
-        fn_80230618(p);
+        adxt_Destroy(p);
         return 0;
     }
     p->lsc = fn_80240154(p->sjf);
     if (p->lsc == 0) {
-        fn_80230618(p);
+        adxt_Destroy(p);
         return 0;
     }
     LSC_SetStmHndl(*(void *volatile *)&p->lsc, p->stm); /* reloaded (the original reads it through another view) */
@@ -319,20 +319,20 @@ ADXT_OBJ *adxt_Create(s32 arg0, s32 arg1, s32 arg2) {
 M2C_UNK ADXT_Destroy(ADXT_OBJ *adxt) {
     void ADXCRS_Enter(void);
     void ADXCRS_Leave(void);
-    void fn_80230618(ADXT_OBJ *);
+    void adxt_Destroy(ADXT_OBJ *);
 
     ADXCRS_Enter();
-    fn_80230618(adxt);
+    adxt_Destroy(adxt);
     ADXCRS_Leave();
 }
 
-void fn_80230618(ADXT_OBJ *arg0) {
+void adxt_Destroy(ADXT_OBJ *arg0) {
 M2C_UNK ADXERR_CallErrFunc1(s32);
 M2C_UNK LSC_Stop(void *);
 M2C_UNK ADXSTM_Destroy(ADXSTM);
 void ADXRNA_Destroy(void *);
 M2C_UNK LSC_Destroy(void *);
-void fn_802337EC(ADXAMP);
+void ADXAMP_Destroy(ADXAMP);
 void adxt_StopWithoutLsc(ADXT_OBJ *);
 void ADXCRS_Lock(void);
 void ADXCRS_Unlock(void);
@@ -368,23 +368,23 @@ obj=arg0->sjo[i];if(obj){arg0->sjo[i]=0;SJ_Destroy(obj);}
 obj=arg0->sjx[i];if(obj){arg0->sjx[i]=0;SJ_Destroy(obj);}
 obj=arg0->sjy[i];if(obj){arg0->sjy[i]=0;SJ_Destroy(obj);}
 }
-p=arg0->amp;if(p){arg0->amp=0;fn_802337EC(p);}
+p=arg0->amp;if(p){arg0->amp=0;ADXAMP_Destroy(p);}
 memset(arg0,0,0xC4);arg0->used=0;ADXCRS_Unlock();
 }
 
 void ADXT_DestroyAll(void) {
     void ADXCRS_Enter(void);
     void ADXCRS_Leave(void);
-    void fn_80230618(ADXT_OBJ *);
+    void adxt_Destroy(ADXT_OBJ *);
    s32 var_r31;
     ADXT_OBJ *var_r30;
 
     ADXCRS_Enter();
     var_r31 = 0;
-    var_r30 = lbl_80450E30;
+    var_r30 = adxt_obj;
     do {
         if ((s32) (u8)var_r30->used == 1) {
-            fn_80230618(var_r30);
+            adxt_Destroy(var_r30);
         }
         var_r31 += 1;
         var_r30++;
@@ -393,7 +393,7 @@ void ADXT_DestroyAll(void) {
 }
 
 void adxt_start_sj(ADXT_OBJ *arg0, SJ arg1) {
-    extern s32 lbl_80450E24[];
+    extern s32 adxt_vsync_cnt[];
     void ADXCRS_Enter(void);
     void ADXCRS_Leave(void);
     void fn_80231A88(ADXT_OBJ *, s32);
@@ -419,7 +419,7 @@ void adxt_start_sj(ADXT_OBJ *arg0, SJ arg1) {
     arg0->trapnsmpl = -1;
     arg0->x9c = 0;
     arg0->decsmpl = 0;
-    arg0->startvsync = lbl_80450E24[0];
+    arg0->startvsync = adxt_vsync_cnt[0];
     arg0->xc0 = 0;
     if (((s8)arg0->mode) == 4) {
         ADXCRS_Enter();
@@ -433,7 +433,7 @@ void adxt_start_sj(ADXT_OBJ *arg0, SJ arg1) {
 
 void adxt_start_stm(ADXT_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 ADXSTM_SetBufSize(arg0->stm, arg0->reload_nsct << 11, arg0->ibuf_nsct << 11);
-ADXSTM_SetEos(arg0->stm, lbl_8040C3F8);
+ADXSTM_SetEos(arg0->stm, adxstm_seteos_sct);
 ADXSTM_EntryEosFunc(arg0->stm, 0, 0);
 ADXSTM_Seek(arg0->stm, 0);
 ADXSTM_StopNw(arg0->stm);
@@ -629,7 +629,7 @@ void adxt_GetTime(ADXT_OBJ *arg0, s32 *arg1, s32 *arg2) {
  s32 __cvt_fp2unsigned(f64);
  M2C_UNK ADXERR_CallErrFunc1(s32);
  extern const Str803CB488 lbl_803CB488;
- extern s32 lbl_80450E24[];
+ extern s32 adxt_vsync_cnt[];
  struct { CriUpdateState *p; } state;
  s32 spC, sp8;
  f32 diff;
@@ -641,15 +641,15 @@ void adxt_GetTime(ADXT_OBJ *arg0, s32 *arg1, s32 *arg2) {
  state.p->time_err=0.0f;
  mode=arg0->stat;
  if ((u8)(mode-3)<=1U) {
- if (!arg0->x72) *arg1=arg0->x9c+(lbl_80450E24[0]-arg0->startvsync)*100;
+ if (!arg0->x72) *arg1=arg0->x9c+(adxt_vsync_cnt[0]-arg0->startvsync)*100;
  else *arg1=arg0->x9c;
  adxt_get_smpl_time(arg0,&spC,&sp8);
  diff=1000.0f*((f32)spC/(f32)sp8-(f32)*arg1/(f32)state.p->time_unit);
  state.p->time_err=diff;
  if(diff>60.0f||diff<-60.0f){
- if(lbl_8040C3FC==1U){saved=state.p->unk20;state.p->unk20=0;adxt_GetTime(arg0,&spC,&sp8);updates=state.p->nsvr;state.p->unk20=saved;state.p->nsvr=updates+1;}
+ if(adxt_time_adjust_sw==1U){saved=state.p->unk20;state.p->unk20=0;adxt_GetTime(arg0,&spC,&sp8);updates=state.p->nsvr;state.p->unk20=saved;state.p->nsvr=updates+1;}
  arg0->x9c=__cvt_fp2unsigned((f32)state.p->time_unit*((f32)spC/(f32)sp8));
- arg0->startvsync=lbl_80450E24[0];
+ arg0->startvsync=adxt_vsync_cnt[0];
  }
  }else if((s8)mode==5){
  spC=ADXSJD_GetTotalNumSmpl(arg0->sjd);
@@ -762,7 +762,7 @@ void adxt_SetOutPan(ADXT_OBJ *arg0, s32 arg1, s32 arg2) {
     } else {
         val = 0;
     }
-    if (lbl_80450E1C == 0) {
+    if (adxt_output_mono_flag == 0) {
         if (var == -0x80) {
             if (ADXSJD_GetNumChan(arg0->sjd) == 2) {
                 amount = 0xF;
@@ -878,7 +878,7 @@ if(ADXSJD_GetNumLoop(stream)>0) arg0->maxdecsmpl=(size/arg0->svrfreq)*3;
 else arg0->maxdecsmpl=((size/arg0->svrfreq)*3)/2;
 block=ADXSJD_GetBlkSmpl(stream)*2;
 arg0->maxdecsmpl=block*((arg0->maxdecsmpl+block)/block);
-fn_8022D614(stream,arg0->maxdecsmpl);
+ADXSJD_SetMaxDecSmpl(stream,arg0->maxdecsmpl);
 }
 }
 ADXCRS_Leave();
@@ -957,7 +957,7 @@ void adxt_ExecServer(void) {
     if(state->begin) state->begin(state->begin_arg);
     ADXSJD_ExecServer();
     state->state=2;
-    entry=lbl_80450E30;
+    entry=adxt_obj;
     i=0;
     do {
         if((s32)(u8)entry->used==1) ADXT_ExecHndl(entry);
@@ -1007,7 +1007,7 @@ void fn_80231A88(ADXT_OBJ *arg0,s32 arg1) {
     if((s32)arg0->mode!=4 && (s32)arg0->lpsw==1 && arg1==0) {
         position=current+ADXSJD_GetDecDtLen(arg0->sjd);
         start=((ADXSJD_GetLpStartOfst(arg0->sjd)+2047)/2048)<<11;
-        length=(((fn_8022E698(arg0->sjd)+2047)/2048)<<11)-start;
+        length=(((ADXSJD_GetLpEndOfst(arg0->sjd)+2047)/2048)<<11)-start;
         if(length<=0) arg0->xc0=0;
         else arg0->xc0=start+length*((position-start)/length);
     }
@@ -1037,7 +1037,7 @@ void adxt_Pause(s32 arg, s32 arg1) {
     void ADXRNA_GetNumData(void);
     void ADXRNA_GetNumRoom(void);
     extern const Str803CB488 lbl_803CB488;
-    extern s32 lbl_80450E24[];
+    extern s32 adxt_vsync_cnt[];
     s32 state;
     s32 n;
     s32 m;
@@ -1067,7 +1067,7 @@ void adxt_Pause(s32 arg, s32 arg1) {
             r30 = arg0->stm;
             r28 = arg0->rna;
             r27 = arg0->sjd;
-            n = fn_8022FDA0(r30);
+            n = ADXSTM_GetFileSct(r30);
             n = n - ADXSTM_Tell(r30);
             if (arg0->reload_nsct < n) n = arg0->reload_nsct;
             if (arg0 == NULL) {
@@ -1100,13 +1100,13 @@ void adxt_Pause(s32 arg, s32 arg1) {
                     if ((n >= lim || m <= ADXSJD_GetBlkSmpl(r27) || ADXSJD_GetStat(r27) == 3) && arg0->x72 == 0) {
                         ((void (*)(void *, s32))ADXRNA_SetPlaySw)(r28, 1);
                         arg0->x73 = 0;
-                        arg0->startvsync = lbl_80450E24[0];
+                        arg0->startvsync = adxt_vsync_cnt[0];
                     }
                 }
             }
         } else {
             ((void (*)(void *, s32))ADXRNA_SetPlaySw)(arg0->rna, 1);
-            arg0->startvsync = lbl_80450E24[0];
+            arg0->startvsync = adxt_vsync_cnt[0];
         }
         saved = lbl_80453658[0];
         lbl_80453658[0] = 0;
@@ -1167,7 +1167,7 @@ s32 ADXT_DiscardSmpl(ADXT_OBJ *arg0, s32 arg1) {
     s32 ADXRNA_DiscardData(s32, s32);
     void adxt_GetTime(ADXT_OBJ *, s32 *, s32 *);
     s32 __cvt_fp2unsigned(f64);
-    extern s32 lbl_80450E24[];
+    extern s32 adxt_vsync_cnt[];
     s32 spC;
     s32 sp8;
     s32 temp_r29;
@@ -1185,7 +1185,7 @@ s32 ADXT_DiscardSmpl(ADXT_OBJ *arg0, s32 arg1) {
         adxt_GetTime(arg0, &sp8, &spC);
         lbl_80453658[0] = temp_r29;
         arg0->x9c = __cvt_fp2unsigned((f32) lbl_80453670[0] * ((f32) sp8 / (f32) spC));
-        arg0->startvsync = lbl_80450E24[0];
+        arg0->startvsync = adxt_vsync_cnt[0];
     }
     ADXCRS_Leave();
     return var_r28;
@@ -1315,7 +1315,7 @@ void ADXRNA_GetNumRoom(void);
 
 M2C_UNK ADXT_ExecHndl(ADXT_OBJ * arg0);
 
-void fn_802337EC(ADXAMP arg0);
+void ADXAMP_Destroy(ADXAMP arg0);
 
 void ADXAMP_Start(ADXAMP arg0);
 
@@ -1401,5 +1401,5 @@ const Str803CB488 lbl_803CB488 = {
     "E02080860 adxt_SetKeyString: parameter error"
 };
 
-__declspec(section ".data") s32 lbl_8040C3F8 = 25;
-u32 lbl_8040C3FC = 1;  /* 0x8040C3FC */  /* no declaration in owner */
+__declspec(section ".data") s32 adxstm_seteos_sct = 25;
+u32 adxt_time_adjust_sw = 1;  /* 0x8040C3FC */  /* no declaration in owner */

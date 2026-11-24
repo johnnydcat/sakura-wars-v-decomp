@@ -3,18 +3,18 @@
 #include "cls/S802869F0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_802868F8: first parameter of criProcess8026E334 */
-/* S80286900: first parameter of fn_80286900 */
+/* S80286900: first parameter of SFX_SetOutBufSize */
 #define S80286900_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
     s32 fC;
 typedef struct S80286900 { S80286900_MEMBERS } S80286900;
-/* S8028690C: first parameter of fn_8028690C */
+/* S8028690C: first parameter of SFX_SetUnitWidth */
 #define S8028690C_MEMBERS \
     u8 p0[0x10]; \
     s32 f10;
 typedef struct S8028690C { S8028690C_MEMBERS } S8028690C;
-/* S80286914: first parameter of fn_80286914 */
+/* S80286914: first parameter of SFX_SetTagInf */
 #define S80286914_MEMBERS \
     u8 p0[0x14]; \
     s32 f14; \
@@ -23,14 +23,14 @@ typedef struct S8028690C { S8028690C_MEMBERS } S8028690C;
     u8 p20[0x4]; \
     void *f24;
 typedef struct S80286914 { S80286914_MEMBERS } S80286914;
-/* S802869A4: first parameter of fn_802869A4 */
+/* S802869A4: first parameter of SFX_GetTagInf */
 #define S802869A4_MEMBERS \
     u8 p0[0x14]; \
     s32 f14; \
     s32 f18; \
     s32 f1C;
 typedef struct S802869A4 { S802869A4_MEMBERS } S802869A4;
-/* S802869D4: first parameter of fn_802869D4 */
+/* S802869D4: first parameter of SFX_GetZfrmRange */
 #define S802869D4_MEMBERS \
     u8 p0[0x24]; \
     s32 f24;
@@ -56,13 +56,13 @@ struct T_fn_80286AA8_arg1 { T_fn_80286AA8_arg1_MEMBERS };
 
 s32 SJ_SearchTag(s32 *arg0, const u8 *arg1, const u8 *arg2, s32 *arg3);
 
-s32 fn_802868F8();
+s32 SFX_SetCompoMode();
 
 typedef struct T_fn_802868F8_arg0 {
     u8 pad0[0x4];
     s32 f4;
 } T_fn_802868F8_arg0;
-s32 fn_802868F8(arg0, arg1)
+s32 SFX_SetCompoMode(arg0, arg1)
 T_fn_802868F8_arg0 *arg0;
 s32 arg1;
 {
@@ -70,20 +70,20 @@ s32 arg1;
     return (s32)arg0;
 }
 
-void fn_80286900(S80286900 *arg0, s32 arg1, s32 arg2);
-void fn_80286900(S80286900 *arg0, s32 arg1, s32 arg2);
-void fn_80286900(S80286900 *arg0, s32 arg1, s32 arg2) {
+void SFX_SetOutBufSize(S80286900 *arg0, s32 arg1, s32 arg2);
+void SFX_SetOutBufSize(S80286900 *arg0, s32 arg1, s32 arg2);
+void SFX_SetOutBufSize(S80286900 *arg0, s32 arg1, s32 arg2) {
     arg0->f8 = arg1;
     arg0->fC = arg2;
 }
 
-void fn_8028690C(S8028690C *arg0, s32 arg1) {
+void SFX_SetUnitWidth(S8028690C *arg0, s32 arg1) {
     arg0->f10 = arg1;
 }
 
-void fn_80286914(volatile S80286914 *arg0, s32 arg1, s32 arg2) {
+void SFX_SetTagInf(volatile S80286914 *arg0, s32 arg1, s32 arg2) {
     s32 SJ_SearchTag(s32 *, const u8 *, const u8 *, s32 *);
-    void fn_80287F10(void *, s32, s32);
+    void SFXZ_SetTagInf(void *, s32, s32);
     extern const u8 lbl_803D2210[16];
     s32 sp10[2];
     s32 sp8[2];
@@ -95,14 +95,14 @@ void fn_80286914(volatile S80286914 *arg0, s32 arg1, s32 arg2) {
     sp10[0] = arg1;
     sp10[1] = arg2;
     if (SJ_SearchTag(sp10, lbl_803D2210, lbl_803D2210 + 5, sp8) == 0) {
-        fn_80287F10(temp_r31, 0, 0);
+        SFXZ_SetTagInf(temp_r31, 0, 0);
     } else {
-        fn_80287F10(temp_r31, sp8[0], sp8[1]);
+        SFXZ_SetTagInf(temp_r31, sp8[0], sp8[1]);
     }
     arg0->f14 = 1; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
 }
 
-void fn_802869A4(S802869A4 *arg0, s32 *arg1, s32 *arg2) {
+void SFX_GetTagInf(S802869A4 *arg0, s32 *arg1, s32 *arg2) {
     if ((s32) arg0->f14 != 1) {
         *arg1 = 0;
         *arg2 = 0;
@@ -112,9 +112,9 @@ void fn_802869A4(S802869A4 *arg0, s32 *arg1, s32 *arg2) {
     *arg2 = arg0->f1C;
 }
 
-void fn_802869D4(S802869D4 *arg0, T_fn_802869D4_arg1 *arg1, void * arg2, void * arg3) {
-    void fn_80287FF4();
-    fn_80287FF4(arg0->f24, arg1->f4C, arg2, arg3);
+void SFX_GetZfrmRange(S802869D4 *arg0, T_fn_802869D4_arg1 *arg1, void * arg2, void * arg3) {
+    void SFXZ_GetZfrmRange();
+    SFXZ_GetZfrmRange(arg0->f24, arg1->f4C, arg2, arg3);
 }
 
 s32 fn_802869E0(S802869E0 *arg0) {
@@ -125,7 +125,7 @@ s32 fn_802869E8(S802869E0 *arg0) {
     return arg0->f5C;
 }
 
-s32 fn_802869F0(S802869F0 *arg0) {
+s32 SFX_GetCnvBottomUp(S802869F0 *arg0) {
     return arg0->f64;
 }
 
@@ -224,9 +224,9 @@ return result;
 
 M2C_UNK * fn_80287C64(void);
 
-void fn_80287F10(void *arg0, s32 arg1, s32 arg2);
+void SFXZ_SetTagInf(void *arg0, s32 arg1, s32 arg2);
 
-void fn_80287FF4(void *arg0, s32 arg1, s32 *arg2, s32 *arg3);
+void SFXZ_GetZfrmRange(void *arg0, s32 arg1, s32 *arg2, s32 *arg3);
 
 s32 fn_802890B8(void *arg0, s32 arg1);
 

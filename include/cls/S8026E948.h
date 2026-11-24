@@ -4,7 +4,7 @@
 typedef struct S8026E948_blk5C { s32 w[0x5C / 4]; } S8026E948_blk5C; /* SFD_OBJ.xD3C.. (copied whole) */
 typedef struct S8026E948_rec12 { s32 a, b, c; } S8026E948_rec12;      /* SFD_HOOKREC */
 typedef struct S8026E948_rec16 { s32 a, b, c, d; } S8026E948_rec16;
-/* S8026E948: first parameter of fn_8026E948, fn_80272868, SFD_SetErrFn, fn_80274EA8, fn_80274F40, SFD_Stop ... */
+/* S8026E948: first parameter of sfadxt_ExcludeHdr, SFHDS_GetMuxVerNum, SFD_SetErrFn, fn_80274EA8, fn_80274F40, SFD_Stop ... */
 #define S8026E948_MEMBERS \
     u8 p0[0x50]; \
     s32 f50; \
@@ -46,7 +46,7 @@ typedef struct S8026E948_rec16 { s32 a, b, c, d; } S8026E948_rec16;
     s32 f108C; \
     s32 f1090; \
     u8 p1094[0x2D4]; \
-    S8026E948_rec12 f1368; /* the stream-data hook records (lbl_80489FE0) */ \
+    S8026E948_rec12 f1368; /* the stream-data hook records (SFPLY_ResetPtsm) */ \
     S8026E948_rec12 f1374; \
     union { \
         S8026E948_rec16 f1380_r; \

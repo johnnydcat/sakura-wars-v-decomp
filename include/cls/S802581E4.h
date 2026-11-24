@@ -44,9 +44,9 @@
     u8 p65[0x3]; \
     s32 f68;
 typedef struct S80259DFC { S80259DFC_MEMBERS } S80259DFC;
-/* S802581E4: the CRI MPV decoder object (0xDAC bytes; pooled in 0xDC0-byte slots); first parameter of fn_802581E4, fn_80259FBC */
+/* S802581E4: the CRI MPV decoder object (0xDAC bytes; pooled in 0xDC0-byte slots); first parameter of MPV_SetPicUsrBuf, mpvlib_InitHn */
 #define S802581E4_MEMBERS \
-    u8 f0[0x80]; /* the work planes fn_80259FBC points fD1C, fD20, fD0C..fD18 and fA98 / fA9C at */ \
+    u8 f0[0x80]; /* the work planes mpvlib_InitHn points fD1C, fD20, fD0C..fD18 and fA98 / fA9C at */ \
     u8 f80[0x80]; \
     u8 f100[0x80]; \
     u8 f180[0x80]; \
@@ -75,13 +75,13 @@ typedef struct S80259DFC { S80259DFC_MEMBERS } S80259DFC;
     u8 pAA0[0x68]; \
     s32 fB08; \
     s32 fB0C; \
-    s32 fB10[16]; /* the decoder's parameter table (copied from lbl_80471F20; fn_8025A244 / fn_8025A310 set / get one) */ \
+    s32 fB10[16]; /* the decoder's parameter table (copied from lbl_80471F20; MPV_SetCond / MPV_GetCond set / get one) */ \
     s32 fB50; \
     s32 fB54; \
     s32 fB58; \
     struct S80259DFC fB5C; \
     u8 pBC8[0x14]; \
-    s32 fBDC[5]; /* fn_80257B24 clears it, fn_80257B40 stores its first two words */ \
+    s32 fBDC[5]; /* MPVERR_InitErrInf clears it, fn_80257B40 stores its first two words */ \
     u8 pBF0[0x10C]; \
     s32 fCFC; \
     s32 fD00; \

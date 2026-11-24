@@ -44,7 +44,7 @@ struct Pool_lbl_803CF5AC {
 };
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8024F6C8: first parameter of criProcess8026E334 */
-/* MWPLY_OBJ: first parameter of fn_802507D8 */
+/* MWPLY_OBJ: first parameter of MWSFCRE_SetCondSfd */
 /* pointee structs (pointer analysis, s58) */
 typedef struct S8024BC74_f4BC S8024BC74_f4BC;
 typedef struct T_fn_80251794_p T_fn_80251794_p;
@@ -119,15 +119,15 @@ void fn_8024E948(void);
 
 void fn_8024EAFC(void *arg0);
 
-s32 fn_8024EBDC(void *arg0);
+s32 MWSFTAG_IsUseAinfSj(void *arg0);
 
-SJ fn_8024EC00(MWPLY_OBJ *arg0);
+SJ MWSFTAG_CreateAinfSj(MWPLY_OBJ *arg0);
 
-void fn_8024EC90(void *arg0);
+void MWSFTAG_DestroyAinfSj(void *arg0);
 
-s32 fn_8024ECB0(void *arg0);
+s32 MWSFTAG_SetAinfSj(void *arg0);
 
-void fn_8024ED3C(void *arg0);
+void MWSFTAG_InitTagInf(void *arg0);
 
 void fn_8024F6C8(MWSFD_CRPRM *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
     s32 n;
@@ -184,7 +184,7 @@ s32 mwPlyCalcWorkCprmSfd(MWSFD_CRPRM *arg0) {
  s32 fn_80255568(void);
  s32 fn_8024FA7C(MWSFD_CRPRM *);
  s32 fn_8024E93C();
- s32 fn_8024EBDC(void *);
+ s32 MWSFTAG_IsUseAinfSj(void *);
  s32 f,e,d,c,b,a;
  u32 t2;
  u32 sum2;
@@ -214,7 +214,7 @@ s32 mwPlyCalcWorkCprmSfd(MWSFD_CRPRM *arg0) {
  size=(u32)f+(u32)size;
  total=size+0x5060;
  result=fn_8024E93C(arg0->max_width,arg0->max_height);
- if(fn_8024EBDC(arg0)==1) result+=0x20000;
+ if(MWSFTAG_IsUseAinfSj(arg0)==1) result+=0x20000;
  return total+result;
 }
 s32 fn_8024FA7C(MWSFD_CRPRM *arg0);
@@ -264,7 +264,7 @@ s32 fn_8024FA7C(MWSFD_CRPRM *arg0) {
     return ok;
 }
 
-s32 fn_8027D8C8(s32, s32);
+s32 SFD_SetSupplySj(s32, s32);
 
 void MWSFCRE_SetSupplySj(MWPLY_OBJ *arg0) {
     s32 info[6];
@@ -302,7 +302,7 @@ void MWSFCRE_SetSupplySj(MWPLY_OBJ *arg0) {
         SFD_SetCond(arg0->sfd, 0x55, 0);
         SFD_SetCond(arg0->sfd, 0x56, 4);
     }
-    if (fn_8027D8C8(obj, (s32)info) != 0) {
+    if (SFD_SetSupplySj(obj, (s32)info) != 0) {
         MWSFLIB_SetErrCode(-0x138);
         MWSFSVM_Error((s32)(lbl_803CF5AC.s11D));
     }
@@ -420,8 +420,8 @@ s32 fn_80250168(void *arg0, void *arg1) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     void fn_80255404(void *);
     void fn_80279BE8(s32 *, s32 *, s32 *);
-    void fn_8026E270(s32 *);
-    s32 fn_8027C31C(void *, s32);
+    void SFD_SetAdxtPara(s32 *);
+    s32 SFD_Create(void *, s32);
     s32 SFD_SetErrFn(void *, s32, s32);
     void MWSFLIB_SfdErrFunc();
     extern const struct Pool_lbl_803CF5AC lbl_803CF5AC;
@@ -546,8 +546,8 @@ mode_done:;
     s.f48 = 0x4000;
     s.f4C = 0;
     fn_80279BE8(lbl_80413818, bufA, bufB);
-    if (a1->mode == 1 || a1->mode == 9) fn_8026E270(lbl_8041383C);
-    handle = (void *)fn_8027C31C(&s, 0);
+    if (a1->mode == 1 || a1->mode == 9) SFD_SetAdxtPara(lbl_8041383C);
+    handle = (void *)SFD_Create(&s, 0);
     if (handle == 0) {
         MWSFLIB_SetErrCode(-0x131);
         MWSFSVM_Error((s32)(lbl_803CF5AC.s1E4));
@@ -607,7 +607,7 @@ void mwsfcre_AttachPicUsrBuf(MWPLY_OBJ *arg0) {
     }
 }
 
-void fn_802507D8(MWPLY_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3) {
+void MWSFCRE_SetCondSfd(MWPLY_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3) {
 s32 fn_80274DF8(void *,s32,s32);
 extern const f32 lbl_803CF5A8;
 s32 h=arg0->sfd;
@@ -681,7 +681,7 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  void MWSFSVR_SetHnMwplySvrFlg();
  void fn_80252F08();
  s32 fn_8027E83C();
- s32 fn_80251420(MWPLY_OBJ *);
+ s32 mwsfcre_MallocCompoWork(MWPLY_OBJ *);
  extern const struct Pool_lbl_803CF5AC lbl_803CF5AC;
  extern MWSFD_TRREC lbl_80412734;
  s32 sp20,sp1C,sp18,sp14,sp10,spC,sp8;
@@ -774,7 +774,7 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  }
  mwsfcre_AttachPicUsrBuf(p);
  fn_8024F6C8(arg0,&sp20,&sp1C,&sp18,&sp14,&sp10,&spC);
- fn_802507D8(p,(s32)arg0,base->x08,base->nfrm_pool);
+ MWSFCRE_SetCondSfd(p,(s32)arg0,base->x08,base->nfrm_pool);
  tmp504=SJRBF_Create(p->rbf_buf,p->rbf_bsize,p->rbf_xsize);
  p->sji=tmp504;
  if (tmp504==0) {
@@ -854,7 +854,7 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  p->lsc=fn_80240154(p->sji);
  p->x94=0;
  LSC_SetStmHndl((void *)p->lsc,p->stm);
- if (fn_80251420(p)==-1) {
+ if (mwsfcre_MallocCompoWork(p)==-1) {
   mwPlyRequestStop(p);
   tr=lbl_8046E738[0];
   if (tr!=NULL) {
@@ -890,8 +890,8 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  }
  p->sfx= (void *)(tmpc8);
  ((void (*)(void *,s32))fn_8024EAFC)(p,p->prm.compo);
- p->x4C0= fn_8024EC00(p);
- if (fn_8024ECB0(p)!=0) {
+ p->x4C0= MWSFTAG_CreateAinfSj(p);
+ if (MWSFTAG_SetAinfSj(p)!=0) {
   MWSFSVM_Error((s32)(lbl_803CF5AC.s54A));
   mwPlyRequestStop(p);
   tr=lbl_8046E738[0];
@@ -908,7 +908,7 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
   obj->nhn-=1;
   return 0;
  }
- fn_8024ED3C(p);
+ MWSFTAG_InitTagInf(p);
  fn_8024C8CC(p);
  fn_8024CAB8(p);
  p->used=1;
@@ -926,13 +926,13 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  return (s32)p;
 }
 
-s32 fn_80251420(MWPLY_OBJ *arg0);
+s32 mwsfcre_MallocCompoWork(MWPLY_OBJ *arg0);
 
-s32 fn_80251420(MWPLY_OBJ *arg0) {
+s32 mwsfcre_MallocCompoWork(MWPLY_OBJ *arg0) {
     s32 fn_8024E93C();
     s32 MWSFD_Malloc(void *, s32);
     void fn_80255404(void *);
-    s32 fn_8024EBDC(void *);
+    s32 MWSFTAG_IsUseAinfSj(void *);
     M2C_UNK MWSFSVM_Error(s32, ...);
     extern const struct Pool_lbl_803CF5AC lbl_803CF5AC;
     MWSFD_CRPRM *p;
@@ -950,7 +950,7 @@ s32 fn_80251420(MWPLY_OBJ *arg0) {
     }
     arg0->sfx_wk = result;
     arg0->sfx_wksiz = temp;
-    if (fn_8024EBDC(p) == 1) {
+    if (MWSFTAG_IsUseAinfSj(p) == 1) {
         result2 = MWSFD_Malloc(arg0, 0x20000);
         if (result2 == 0) {
             MWSFSVM_Error((s32) (lbl_803CF5AC.s593));
@@ -993,20 +993,20 @@ M2C_UNK MWSFCRE_DestroySfd(MWPLY_OBJ *arg0);
 
 M2C_UNK MWSFCRE_DestroySfd(MWPLY_OBJ *arg0) {
     M2C_UNK MWSFSVM_Error(s32, ...);
-    void fn_802546A4(s32);
+    void MWSFD_SetProhibitServer(s32);
     M2C_UNK mwSfdStop(void *);
-    s32 fn_8027C940(s32);
+    s32 SFD_Destroy(s32);
     void fn_80254F70(s32);
     void fn_80255404(void *);
     s32 fn_80255560(void *);
     void *p;
 
     if (arg0 != NULL) {
-        fn_802546A4(1);
+        MWSFD_SetProhibitServer(1);
         mwSfdStop(arg0);
         arg0->used = 0;
-        fn_802546A4(0);
-        fn_8024EC90(arg0);
+        MWSFD_SetProhibitServer(0);
+        MWSFTAG_DestroyAinfSj(arg0);
         if (((s32)arg0->sfx) != 0) {
             ((void (*)(s32)) fn_8024E948)((s32)arg0->sfx);
         }
@@ -1028,7 +1028,7 @@ M2C_UNK MWSFCRE_DestroySfd(MWPLY_OBJ *arg0) {
         if (p != NULL) {
             *(s32 *) p = 0;
         }
-        if (arg0->sfd != 0 && fn_8027C940(arg0->sfd) != 0) {
+        if (arg0->sfd != 0 && SFD_Destroy(arg0->sfd) != 0) {
             MWSFLIB_SetErrCode(-0x132);
             MWSFSVM_Error((s32) (lbl_803CF5AC.s301));
         }
@@ -1151,7 +1151,7 @@ void fn_8025449C(void *arg0, s32 arg1);
 
 void MWSFSVR_SetHnMwplySvrFlg(void *arg0, s32 arg1);
 
-void fn_802546A4(s32 arg0);
+void MWSFD_SetProhibitServer(s32 arg0);
 
 void fn_80254F70(s32 arg0);
 
@@ -1163,7 +1163,7 @@ s32 fn_80255560(void *arg0);
 
 s32 fn_80255568(void);
 
-void fn_8026E270(s32 *arg0);
+void SFD_SetAdxtPara(s32 *arg0);
 
 void fn_80270EA4(s32 arg0,s32 arg1,void *arg2);
 
@@ -1173,9 +1173,9 @@ void fn_80279BE8(s32 *arg0, s32 *arg1, s32 *arg2);
 
 void fn_80279FD4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_8027C31C(void *arg0,s32 arg1);
+s32 SFD_Create(void *arg0,s32 arg1);
 
-s32 fn_8027C940(s32 arg0);
+s32 SFD_Destroy(s32 arg0);
 
 s32 fn_8027E83C(void *arg0, s32 arg1, s32 *arg2);
 

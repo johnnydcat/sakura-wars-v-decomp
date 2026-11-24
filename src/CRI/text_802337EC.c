@@ -13,10 +13,10 @@
 /* pointee structs (pointer analysis, s58) */
 /* .bss of this file (0x80453A90-0x80453AA0), in ROM order */
 
-void (*lbl_80453A90[1])(void *, s32) = {0};
-void (*lbl_80453A94[1])(void *, s32) = {0};
-void (*lbl_80453A98[1])(void *) = {0};
-void (*lbl_80453A9C[1])(s32) = {0};
+void (*ahxsetsjifunc[1])(void *, s32) = {0};
+void (*ahxsetdecsmplfunc[1])(void *, s32) = {0};
+void (*ahxtermsupplyfunc[1])(void *) = {0};
+void (*ahxexecfunc[1])(s32) = {0};
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
@@ -39,7 +39,7 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 void ADXCRS_Lock(void);
 void ADXCRS_Unlock(void);
 
-void fn_802337EC(void *arg0) {
+void ADXAMP_Destroy(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void ADXCRS_Lock(void);
     void ADXCRS_Unlock(void);
@@ -95,7 +95,7 @@ void ADXB_SetAhxInSj(ADXB_OBJ *arg0, s32 arg1) {
     void *temp = arg0->ahx;
 
     if (temp != 0) {
-        lbl_80453A90[0](temp, arg1);
+        ahxsetsjifunc[0](temp, arg1);
     }
 }
 
@@ -103,7 +103,7 @@ void ADXB_SetAhxDecSmpl(ADXB_OBJ *arg0, s32 arg1) {
     void *temp = arg0->ahx;
 
     if (temp != 0) {
-        lbl_80453A94[0](temp, arg1);
+        ahxsetdecsmplfunc[0](temp, arg1);
     }
     arg0->nsmpl96 = arg1;
     arg0->xC0 = arg1 / 96;
@@ -114,14 +114,14 @@ void ADXB_SetAhxDecSmpl(ADXB_OBJ *arg0, s32 arg1) {
 
 void ADXB_ExecOneAhx(s32 arg0) {
 
-    lbl_80453A9C[0](arg0);
+    ahxexecfunc[0](arg0);
 }
 
 void ADXB_AhxTermSupply(ADXB_OBJ *arg0) {
     void *temp = arg0->ahx;
 
     if (temp != 0) {
-        lbl_80453A98[0](temp);
+        ahxtermsupplyfunc[0](temp);
     }
 }
 

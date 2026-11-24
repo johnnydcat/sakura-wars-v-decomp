@@ -12,10 +12,10 @@ typedef struct T_fn_80232AA0_p T_fn_80232AA0_p;
     void *f0;
 struct T_fn_80232AA0_p { T_fn_80232AA0_p_MEMBERS };
 /* .bss of this file (0x804536B8-0x804536C8), in ROM order */
-void (*lbl_804536B8)(void*,s32,s32,s32) = 0;
-s32 lbl_804536BC[1] = {0};
-s32 lbl_804536C0[1] = {0};
-s32 lbl_804536C4[1] = {0};
+void (*adxt_enddecinfo_cbfn)(void*,s32,s32,s32) = 0;
+s32 adxt_dbg_nch[1] = {0};
+s32 adxt_dbg_ndt[1] = {0};
+s32 adxt_dbg_rna_ndata[1] = {0};
 
 /* ---- moved from CRI/text_80230164.c ---- */
 void ADXSJD_SetDecPos(ADXSJD arg0, s32 arg1);
@@ -29,7 +29,7 @@ s32 ADXSJD_GetLpEndPos(ADXSJD arg0);
 void ADXSJD_TakeSnapshot(ADXSJD arg0);
 
 void adxt_trap_entry(ADXT_OBJ * arg0);
-void fn_80232460(void *arg0) {
+void adxt_trap_entry_lps(void *arg0) {
     extern void adxt_trap_entry(ADXT_OBJ *);
     s32 temp_r31;
     ADXT_OBJ *self;
@@ -84,7 +84,7 @@ void ADXCRS_Unlock(void);
 
 M2C_UNK ADXSJD_GetStat(ADXSJD arg0);
 
-void fn_8022D614(void *arg0, s32 arg1);
+void ADXSJD_SetMaxDecSmpl(void *arg0, s32 arg1);
 
 void ADXSJD_TermSupply(ADXSJD arg0);
 
@@ -108,7 +108,7 @@ s32 ADXSJD_GetOutBps(ADXSJD arg0);
 
 s32 ADXSJD_GetBlkSmpl(ADXSJD arg0);
 
-s32 fn_8022E698(void *arg0);
+s32 ADXSJD_GetLpEndOfst(void *arg0);
 
 s32 ADXSJD_GetSpsdInfo(ADXSJD arg0);
 
@@ -124,7 +124,7 @@ void ADXSTM_EntryEosFunc(ADXSTM arg0, s32 arg1, s32 arg2);
 
 M2C_UNK ADXSTM_SetEos(ADXSTM arg0, s32 arg1);
 
-s32 fn_8022FDA0(void *arg0);
+s32 ADXSTM_GetFileSct(void *arg0);
 
 void adxt_start_stm(ADXT_OBJ * arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
 
@@ -217,7 +217,7 @@ void adxt_eos_entry(ADXT_OBJ * arg0) {
 void adxt_nlp_trap_entry(ADXT_OBJ * arg0) {
     void ADXCRS_Lock(void); void ADXCRS_Unlock(void);
     s32 ADX_DecodeFooter(u16 *, s32, s16 *);
-    s32 fn_802370E0(u8 *, s32, s16 *); s32 ADX_ScanInfoCode(u8 *, s32, s16 *);
+    s32 ADX_ScanInfoCodeWav(u8 *, s32, s16 *); s32 ADX_ScanInfoCode(u8 *, s32, s16 *);
     void ADXT_SetLnkSw(ADXT_OBJ *, s32);
     void SJ_SplitChunk(SJCK *, s32, SJCK *, SJCK *);
     SJCK a, c, b, d;
@@ -247,9 +247,9 @@ void adxt_nlp_trap_entry(ADXT_OBJ * arg0) {
     }
     n = hdrA;
     if (((s32 (*)(void *))ADXSJD_GetFormat)(stream) == 1) {
-        okA = fn_802370E0((u8 *)a.data + n, a.len - n, &hdrA);
+        okA = ADX_ScanInfoCodeWav((u8 *)a.data + n, a.len - n, &hdrA);
         if (okA == 0) okB = -1;
-        else okB = fn_802370E0((u8 *)b.data, b.len, &hdrB);
+        else okB = ADX_ScanInfoCodeWav((u8 *)b.data, b.len, &hdrB);
     } else {
         okA = ADX_ScanInfoCode((u8 *)a.data + n, a.len - n, &hdrA);
         if (okA == 0) okB = -1;
@@ -284,7 +284,7 @@ void adxt_nlp_trap_entry(ADXT_OBJ * arg0) {
         ADXT_SetLnkSw(self, 0);
         return;
     }
-    fn_8022D614(stream, self->maxdecsmpl);
+    ADXSJD_SetMaxDecSmpl(stream, self->maxdecsmpl);
     ADXSJD_SetTrapNumSmpl(stream, ADXSJD_GetTotalNumSmpl(stream));
     ADXSJD_SetTrapDtLen(stream, 0);
     ADXSJD_SetTrapCnt(stream, 0);
@@ -329,11 +329,11 @@ else arg0->maxdecsmpl=((rate/arg0->svrfreq)*3)/2;
 block=ADXSJD_GetBlkSmpl(stream)*2;
 }
 arg0->maxdecsmpl=block*((arg0->maxdecsmpl+block)/block);
-fn_8022D614(stream,arg0->maxdecsmpl);
+ADXSJD_SetMaxDecSmpl(stream,arg0->maxdecsmpl);
 if(mode>0){
 if((s32)arg0->mode==2)arg0->lpendmod=0;
 else{
-n=fn_8022E698(stream);
+n=ADXSJD_GetLpEndOfst(stream);
 arg0->lpendmod=(2048-n%2048)%2048;
 sectors=(n+2047)/2048;
 arg0->lpendsct=sectors;
@@ -343,7 +343,7 @@ ADXSTM_EntryEosFunc(arg0->stm,(s32)adxt_eos_entry,(s32)arg0);
 ADXSJD_GetLpEndPos(stream);
 n=ADXSJD_GetLpStartPos(stream);arg0->trapnsmpl=n;
 ADXSJD_SetTrapNumSmpl(stream,n);ADXSJD_SetTrapDtLen(stream,0);ADXSJD_SetTrapCnt(stream,0);
-ADXSJD_EntryTrapFunc(stream,(s32)fn_80232460,(s32)arg0);
+ADXSJD_EntryTrapFunc(stream,(s32)adxt_trap_entry_lps,(s32)arg0);
 }else{
 if(arg0->stm)ADXSTM_SetEos(arg0->stm,0x7FFFFFFF);
 ADXSJD_SetTrapNumSmpl(stream,ADXSJD_GetTotalNumSmpl(stream));
@@ -362,13 +362,13 @@ else {ADXT_SetOutPan(arg0,0,arg0->outpan[0]);ADXT_SetOutPan(arg0,1,arg0->outpan[
 if(arg0->amp)ADXAMP_SetSfreq(arg0->amp,rate);
 if(ADXSJD_GetFormat(stream)==2)ADXRNA_SetStmHdInfo(arg0->rna,ADXSJD_GetSpsdInfo(stream));
 ADXRNA_SetTransSw(arg0->rna,1);
-if(lbl_804536B8)lbl_804536B8(arg0,rate,channels,samples);
+if(adxt_enddecinfo_cbfn)adxt_enddecinfo_cbfn(arg0,rate,channels,samples);
 arg0->stat=2;
 }else if(status==4)arg0->stat=6;
 }
 #pragma opt_common_subs reset
 
-void fn_80232ED0(ADXT_OBJ *arg0) {
+void adxt_stat_prep(ADXT_OBJ *arg0) {
     void ADXRNA_SetPlaySw(void);
     void ADXRNA_GetNumData(void);
     void ADXRNA_GetNumRoom(void);
@@ -376,7 +376,7 @@ void fn_80232ED0(ADXT_OBJ *arg0) {
     M2C_UNK ADXSJD_GetStat(ADXSJD);
     s32 ADXT_GetNumChan(ADXT_OBJ *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_80450E24[];
+    extern s32 adxt_vsync_cnt[];
     SJCK buf;
     s32 n, m, lim;
     void *stream;
@@ -395,7 +395,7 @@ void fn_80232ED0(ADXT_OBJ *arg0) {
             if (arg0->x72 == 0) {
                 ((void (*)(void *, s32))ADXRNA_SetPlaySw)(stream, 1);
                 arg0->x9c = 0;
-                arg0->startvsync = lbl_80450E24[0];
+                arg0->startvsync = adxt_vsync_cnt[0];
             }
             arg0->stat = 3;
         }
@@ -436,7 +436,7 @@ void fn_80233038(ADXT_OBJ *arg0) {
             arg0->x73 = 1;
         }
     } else {
-        n = fn_8022FDA0(r30);
+        n = ADXSTM_GetFileSct(r30);
         n = n - ADXSTM_Tell(r30);
         if (arg0->reload_nsct < n) n = arg0->reload_nsct;
         if (adxt_GetNumSctIbuf(arg0) > n && adxt_GetNumSmplObuf(arg0, 0) > 0) {
@@ -451,7 +451,7 @@ void fn_80233038(ADXT_OBJ *arg0) {
     }
 }
 
-void fn_8023317C(ADXT_OBJ *arg0) {
+void adxt_stat_playing(ADXT_OBJ *arg0) {
     void fn_80233038(ADXT_OBJ *);
     void ADXRNA_SetTransSw();
     s32 n;
@@ -464,11 +464,11 @@ void fn_8023317C(ADXT_OBJ *arg0) {
     }
     if (ADXSJD_GetStat(arg0->sjd) == 3) {
         n = ADXSJD_GetNumChan(arg0->sjd);
-        lbl_804536BC[0] = n;
+        adxt_dbg_nch[0] = n;
         for (i = 0; i < n; i++) {
             obj = arg0->sjo[i];
-            lbl_804536C0[0] = SJ_GetNumData(obj, 1);
-            if (lbl_804536C0[0] >= 0x40) {
+            adxt_dbg_ndt[0] = SJ_GetNumData(obj, 1);
+            if (adxt_dbg_ndt[0] >= 0x40) {
                 break;
             }
         }
@@ -494,16 +494,16 @@ void adxt_ExecHndl(ADXT_OBJ * arg0);
 void adxt_ExecHndl(ADXT_OBJ * arg0) {
  M2C_UNK ADXERR_CallErrFunc1(s32);
  void adxt_stat_decinfo(ADXT_OBJ *);
- void fn_80232ED0(ADXT_OBJ *);
+ void adxt_stat_prep(ADXT_OBJ *);
  s32 LSC_GetStat(void *);
  s32 state;
  if(arg0==0) {ADXERR_CallErrFunc1((s32)(lbl_803CBC18.s69));return;}
  state=(s8)arg0->stat;
- if(state==3) fn_8023317C(arg0);
+ if(state==3) adxt_stat_playing(arg0);
  else if(state==1) adxt_stat_decinfo(arg0);
- else if(state==2) fn_80232ED0(arg0);
+ else if(state==2) adxt_stat_prep(arg0);
  else if(state==4) {
- lbl_804536C4[0]=((s32 (*)(void*))ADXRNA_GetNumData)((void *)arg0->rna);
+ adxt_dbg_rna_ndata[0]=((s32 (*)(void*))ADXRNA_GetNumData)((void *)arg0->rna);
  if(((s32 (*)(void*))ADXRNA_GetNumData)((void *)arg0->rna)<=0) {
  ((void (*)(void*,s32))ADXRNA_SetPlaySw)((void *)arg0->rna,0);
  arg0->stat=5;
@@ -527,7 +527,7 @@ void adxt_ExecHndl(ADXT_OBJ * arg0) {
 
 void ADXAMP_SetSfreq(void *arg0, s32 arg1);
 
-s32 fn_802370E0(u8 *arg0, s32 arg1, s16 *arg2);
+s32 ADX_ScanInfoCodeWav(u8 *arg0, s32 arg1, s16 *arg2);
 
 void ADXCRS_Enter(void);
 

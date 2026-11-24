@@ -83,10 +83,10 @@ static inline void HookReportInvoke(ReportHookBte *report, void *message) {
     report->fn(report->arg, message);
 }
 
-static inline void HookReportSlot(HookState *state, const u8 *message) {    void fn_80249920(s32, M2C_UNK, s32, s32);
+static inline void HookReportSlot(HookState *state, const u8 *message) {    void CRICRW_Strncpy(s32, M2C_UNK, s32, s32);
     if (message == NULL) HookReportInvoke(&lbl_80460F58, NULL);
     else {
-        fn_80249920((s32)lbl_80460E58, 0x100, (s32)message, 0xFF);
+        CRICRW_Strncpy((s32)lbl_80460E58, 0x100, (s32)message, 0xFF);
         if(lbl_80460F58.fn) HookReportInvoke(&lbl_80460F58, lbl_80460E58);
     }
 }
@@ -169,12 +169,12 @@ void SVM_CallErr(const u8 *fmt, ...) {
 }
 
 void SVM_CallErr1(s32 arg0) {
-    void fn_80249920(s32, M2C_UNK, s32, s32);
+    void CRICRW_Strncpy(s32, M2C_UNK, s32, s32);
 
     if (arg0 == 0) {
         lbl_80460F58.fn(lbl_80460F58.arg, NULL);
     } else {
-        fn_80249920((s32) lbl_80460E58, 0x100, arg0, 0xFF);
+        CRICRW_Strncpy((s32) lbl_80460E58, 0x100, arg0, 0xFF);
         if (lbl_80460F58.fn != NULL) {
             lbl_80460F58.fn(lbl_80460F58.arg, lbl_80460E58);
         }
@@ -203,7 +203,7 @@ s32 SVM_SetCbSvr(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 s32 fn_80245058();
 
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-void fn_80249920(s32, M2C_UNK, s32, s32);
+void CRICRW_Strncpy(s32, M2C_UNK, s32, s32);
 struct HookSlot *slot;
 s32 i;
 s32 remaining;
@@ -275,7 +275,7 @@ M2C_UNK SVM_SetCbSvrId(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void fn_80249920(s32, M2C_UNK, s32, s32);
+    void CRICRW_Strncpy(s32, M2C_UNK, s32, s32);
     if ((u32)arg1 > 5) {
         HookReportSlot(0, lbl_803CE0E0.sE9);
     } else if ((u32)arg0 > 7) {
@@ -368,7 +368,7 @@ s32 fn_80245900(void) {
 return RunSlots(&lbl_80460F60[0][0],lbl_804611E0,lbl_80461200,1);
 }
 
-M2C_UNK fn_80245990(s32 arg0, s32 arg1) {
+M2C_UNK SVM_ExecSvrFs(s32 arg0, s32 arg1) {
     s32 result;
     s32 i;
     struct HookSlot *slot;
@@ -390,7 +390,7 @@ M2C_UNK fn_80245990(s32 arg0, s32 arg1) {
     return result;
 }
 
-s32 fn_80245A20(void) {
+s32 SVM_ExecSvrMain(void) {
 return RunSlots(&lbl_80460F60[0][0], lbl_804611E0, lbl_80461200, 3);
 }
 
@@ -499,7 +499,7 @@ lbl_80460E50.fn(lbl_80460E50.arg);
 return result;
 }
 
-void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
+void CRICRW_Strncpy(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 
 void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 

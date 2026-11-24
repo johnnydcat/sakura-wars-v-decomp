@@ -1,6 +1,6 @@
 #ifndef CLS_S80282C1C_H
 #define CLS_S80282C1C_H
-/* S80282C1C: first parameter of fn_80282C1C, fn_8028597C */
+/* S80282C1C: first parameter of fn_80282C1C, SFHVER2_AnlyFileSize */
 #define S80282C1C_MEMBERS \
     u8 p0[0x4]; \
     u8 *f4; \

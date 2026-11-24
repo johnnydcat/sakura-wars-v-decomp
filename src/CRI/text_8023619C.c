@@ -236,7 +236,7 @@ void ADXB_ExecOneWav(S80233FB0 *arg0) {
     }
 }
 
-s32 fn_802370E0(u8 *arg0, s32 arg1, s16 *arg2) {
+s32 ADX_ScanInfoCodeWav(u8 *arg0, s32 arg1, s16 *arg2) {
     M2C_UNK memcmp(void *, void *, s32);
     extern u8 lbl_803CC5A8[16];
     s32 i;

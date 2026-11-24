@@ -80,8 +80,8 @@ loop_1:
     return var_r3;
 }
 
-s32 fn_802807A4(s32 arg0, s32 *arg1, s32 **arg2) {
-s32 fn_80280898(SFD_OBJ *, T_fn_802807A4_src *);
+s32 SFTRN_InitHn(s32 arg0, s32 *arg1, s32 **arg2) {
+s32 sftrn_BuildAll(SFD_OBJ *, T_fn_802807A4_src *);
 s32 SFLIB_SetErr(s32,s32);
 s32 *src;
 s32 *base=*arg2;
@@ -96,18 +96,18 @@ arg1[3]=value;
 arg1[4]=8;arg1[5]=8;arg1[6]=8;arg1[7]=8;
 arg1[8]=-1;
 }
-if(fn_80280898((void*)arg0,(T_fn_802807A4_src *)(base))!=0) return SFLIB_SetErr(arg0,0xFF000302);
+if(sftrn_BuildAll((void*)arg0,(T_fn_802807A4_src *)(base))!=0) return SFLIB_SetErr(arg0,0xFF000302);
 return 0;
 }
 
-s32 fn_80280898(SFD_OBJ *arg0,T_fn_802807A4_src *arg1);
+s32 sftrn_BuildAll(SFD_OBJ *arg0,T_fn_802807A4_src *arg1);
 
-s32 fn_80280898(SFD_OBJ *arg0,T_fn_802807A4_src *arg1) {
-void fn_80280A64(SFD_OBJ *,T_fn_802807A4_src *);
+s32 sftrn_BuildAll(SFD_OBJ *arg0,T_fn_802807A4_src *arg1) {
+void sftrn_BuildSystem(SFD_OBJ *,T_fn_802807A4_src *);
 if(arg1->f4) {
 arg0->tr[0].bufout=0;
 arg0->stm[0].u.x.f4C=0;
-fn_80280A64((void*)arg0,arg1);
+sftrn_BuildSystem((void*)arg0,arg1);
 } else if(arg1->f8) {
 arg0->tr[0].bufout=1;
 arg0->stm[1].u.x.f4C=0;
@@ -161,9 +161,9 @@ arg0->cond_def[5]=0;
 return 0;
 }
 
-void fn_80280A64(SFD_OBJ *arg0, T_fn_802807A4_src *arg1);
+void sftrn_BuildSystem(SFD_OBJ *arg0, T_fn_802807A4_src *arg1);
 
-void fn_80280A64(SFD_OBJ *arg0, T_fn_802807A4_src *arg1) {
+void sftrn_BuildSystem(SFD_OBJ *arg0, T_fn_802807A4_src *arg1) {
 arg0->stm[0].u.x.f50=1; arg0->tr[1].bufin=0;
 if(arg1->f8) {
 arg0->tr[1].bufout=1; arg0->stm[1].u.x.f4C=1; arg0->stm[1].u.x.f50=2; arg0->tr[2].bufin=1; arg0->tr[2].bufout=3; arg0->stm[3].u.x.f4C=2;
@@ -209,24 +209,24 @@ s32 fn_80280C78(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
     return table->functions[arg2](arg0, arg3, arg4, 0);
 }
 
-void fn_80280CB4(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
+void SFTRN_SetPrepFlg(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
     arg0->tr[arg1].prepflg = arg2;
 }
 
-s32 fn_80280CC4(SFD_OBJ *arg0, s32 arg1) {
+s32 SFTRN_GetPrepFlg(SFD_OBJ *arg0, s32 arg1) {
     return arg0->tr[arg1].prepflg;
 }
 
-void fn_80280CD4(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
+void SFTRN_SetTermFlg(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
     arg0->tr[arg1].termflg = arg2;
 }
 
-s32 fn_80280CE4(SFD_OBJ *arg0, s32 arg1) {
+s32 SFTRN_GetTermFlg(SFD_OBJ *arg0, s32 arg1) {
     return arg0->tr[arg1].termflg;
 }
 
 
-s32 fn_80280CF4(SFD_OBJ *arg0, s32 arg1) {
+s32 SFTRN_IsSetup(SFD_OBJ *arg0, s32 arg1) {
     return arg0->tr[arg1].trif != 0;
 }
 

@@ -9,12 +9,12 @@
 /* ADXB_OBJ: first parameter of fn_802353B4 */
 /* ADXB_OBJ: first parameter of ADXB_EntryGetWrFunc */
 /* ADXB_OBJ: first parameter of ADXB_GetSfreq */
-/* ADXB_OBJ: first parameter of fn_80235620 */
+/* ADXB_OBJ: first parameter of ADXB_GetFmtBps */
 /* ADXB_OBJ: first parameter of ADXB_GetBlkSmpl */
 /* ADXB_OBJ: first parameter of ADXB_GetTotalNumSmpl */
 /* ADXB_OBJ: first parameter of ADXB_TakeSnapshot */
 /* ADXB_OBJ: first parameter of ADXB_RestoreSnapshot */
-/* ADXB_OBJ: first parameter of fn_802359C0 */
+/* ADXB_OBJ: first parameter of ADXB_SetLnkSw */
 /* ADXB_OBJ: first parameter of ADXB_GetStat; merged: S80235A5C */
 /* ADXB_OBJ: first parameter of ADXB_GetDecDtLen */
 /* ADXB_OBJ: first parameter of ADXB_GetDecNumSmpl */
@@ -141,7 +141,7 @@ s32 SKG_MakeKey(char *arg0, s32 arg1, s16 *arg2, s16 *arg3, s16 *arg4) {
     return 0;
 }
 
-M2C_UNK *fn_80234DF4(void) {
+M2C_UNK *ADXB_GetDecErrMode(void) {
 
     return *(M2C_UNK **) lbl_80453AB8;
 }
@@ -393,7 +393,7 @@ M2C_UNK ADXB_GetNumChan(ADXB_OBJ *arg0) {
     return (s8) temp_r4;
 }
 
-s32 fn_80235620(ADXB_OBJ *arg0) {
+s32 ADXB_GetFmtBps(ADXB_OBJ *arg0) {
     return arg0->bps;
 }
 
@@ -531,7 +531,7 @@ s32 adxb_SetKey(ADXB_OBJ *arg0, s32 arg1, s16 *arg2, s16 *arg3, s16 *arg4) {
     return 0;
 }
 
-void fn_802359C0(ADXB_OBJ *arg0, s32 arg1) {
+void ADXB_SetLnkSw(ADXB_OBJ *arg0, s32 arg1) {
     if (arg1 == 0) {
         arg0->xAC = 0;
         return;

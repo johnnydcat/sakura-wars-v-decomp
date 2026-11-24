@@ -1,6 +1,6 @@
 #ifndef CLS_S8026EC24_H
 #define CLS_S8026EC24_H
-/* S8026EC24: first parameter of fn_8026EC24 */
+/* S8026EC24: first parameter of sfadxt_ChkTermFlg */
 #define S8026EC24_MEMBERS \
     u8 p0[0x20AC]; \
     void * *f20AC; \

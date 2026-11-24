@@ -82,7 +82,7 @@ typedef struct S80255570 {
 
 M2C_UNK memcpy();
 
-extern s32 lbl_80472790[];
+extern s32 mpvvlc_y_dcsiz[];
 
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 struct SJ_OBJ *obj;
@@ -122,14 +122,14 @@ const u8 lbl_803D12F8[32] = {
 };
 
 void fn_80255570(s32 arg0) {
-extern s32 lbl_804739E4;
-extern s32 lbl_804739E8;
-extern s32 lbl_804739EC;
-extern s32 lbl_804739F0;
-extern s32 lbl_804739F4;
-extern s32 lbl_804739F8;
+extern s32 mpvvlc_run_level_0c;
+extern s32 mpvvlc_run_level_0b;
+extern s32 mpvvlc_run_level_0a;
+extern s32 mpvvlc_run_level_1;
+extern s32 mpvvlc_run_level_2;
+extern s32 mpvvlc_run_level_4;
 M2C_UNK memcpy(void*,const void*,u32);
-void fn_802864A0(s32*,s32*,u32);
+void UTY_MemcpyDword(s32*,s32*,u32);
 void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 S80255570 *d=(S80255570 *)arg0;
 s32 off;
@@ -160,28 +160,28 @@ row+=8;
 }
 lbl_80471DE8.p=d->f1120;
 lbl_80471DF4.p=lbl_80471DA8;
-fn_802864A0(d->f1100,(s32*)lbl_803D1258,8);
+UTY_MemcpyDword(d->f1100,(s32*)lbl_803D1258,8);
 memcpy(d->f11E0,lbl_803D12F8,0x20);
-d->f1200[0].base=lbl_804739F8-0x10;
+d->f1200[0].base=mpvvlc_run_level_4-0x10;
 d->f1200[0].shift=0x15;
-d->f1200[1].base=lbl_804739F4-0x20;
+d->f1200[1].base=mpvvlc_run_level_2-0x20;
 d->f1200[1].shift=0x13;
-d->f1200[2].base=lbl_804739F0-0x20;
+d->f1200[2].base=mpvvlc_run_level_1-0x20;
 d->f1200[2].shift=0x12;
-d->f1200[3].base=lbl_804739EC-0x20;
+d->f1200[3].base=mpvvlc_run_level_0a-0x20;
 d->f1200[3].shift=0x11;
-d->f1200[4].base=lbl_804739E8-0x20;
+d->f1200[4].base=mpvvlc_run_level_0b-0x20;
 d->f1200[4].shift=0x10;
-d->f1200[5].base=lbl_804739E4-0x20;
+d->f1200[5].base=mpvvlc_run_level_0c-0x20;
 d->f1200[5].shift=0x0F;
 ((void (*)(void))fn_802609AC)();
 }
 
 void fn_802558C4(S80255570 *arg0) {
-    extern s32 lbl_80472790[];
-    extern s32 lbl_80472818[];
-    extern s32 lbl_804739DC[];
-    extern s32 lbl_804739E0[];
+    extern s32 mpvvlc_y_dcsiz[];
+    extern s32 mpvvlc_c_dcsiz[];
+    extern s32 mpvvlc2_y_dcsiz[];
+    extern s32 mpvvlc2_c_dcsiz[];
     extern void *lbl_80473A40[4];
     CreateFn *table = lbl_80473A40[2];
 
@@ -195,12 +195,12 @@ void fn_802558C4(S80255570 *arg0) {
         arg0->fD44 = 0;
     }
     if (arg0->fD38 == 0) {
-        arg0->fD4C = lbl_80472790[0];
-        arg0->fD50 = lbl_80472818[0];
+        arg0->fD4C = mpvvlc_y_dcsiz[0];
+        arg0->fD50 = mpvvlc_c_dcsiz[0];
         return;
     }
-    arg0->fD4C = lbl_804739DC[0];
-    arg0->fD50 = lbl_804739E0[0];
+    arg0->fD4C = mpvvlc2_y_dcsiz[0];
+    arg0->fD50 = mpvvlc2_c_dcsiz[0];
 }
 
 void fn_80255950(s32 arg0) {
@@ -223,8 +223,8 @@ void fn_80255950(s32 arg0) {
 void fn_802559B0(void);
 
 void fn_802559B0(void) {
-    M2C_UNK fn_80257BE8();
-    fn_80257BE8(0);
+    M2C_UNK MPVERR_SetCode();
+    MPVERR_SetCode(0);
 }
 
 void fn_802559B8(S80255570 *arg0) {
@@ -238,13 +238,13 @@ void fn_802559B8(S80255570 *arg0) {
 
 void fn_80256028();
 
-s32 fn_80257BE8(void *arg0, s32 arg1);
+s32 MPVERR_SetCode(void *arg0, s32 arg1);
 
-void fn_802864A0(s32*,s32*,u32);
+void UTY_MemcpyDword(s32*,s32*,u32);
 
-void fn_8025A3C4(s32 *arg0);
+void MPVMC08_Init(s32 *arg0);
 
-M2C_UNK fn_8025F7F0(s32 *arg0);
+M2C_UNK MPVMC16_Init(s32 *arg0);
 
 void fn_802609AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 
@@ -357,11 +357,11 @@ s32 fn_80255EA0(S80255570 *arg0) {
 
 void fn_80255FE8(s32 arg0) {
     void fn_80256028();
-    void fn_8025A3C4();
-    M2C_UNK fn_8025F7F0();
+    void MPVMC08_Init();
+    M2C_UNK MPVMC16_Init();
     S80255570 *d = (S80255570 *)arg0;
-    fn_8025A3C4(d->fA4C);
-    fn_8025F7F0(d->fA4C);
+    MPVMC08_Init(d->fA4C);
+    MPVMC16_Init(d->fA4C);
     fn_80256028(arg0);
 }
 

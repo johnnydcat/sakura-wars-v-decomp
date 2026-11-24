@@ -23,7 +23,7 @@ s32 SFLIB_SetErr();
 
 s32 fn_8027E748(s32, s32);
 
-s32 fn_80270B80(s32 arg0) {
+s32 SFD_SetConcatPlay(s32 arg0) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 SFLIB_CheckHn();
     void SFSET_SetCond(s32, s32, s32);
@@ -35,13 +35,13 @@ s32 fn_80270B80(s32 arg0) {
     return 0;
 }
 
-s32 fn_80270BDC(s32 arg0) {
+s32 SFCON_IsEndcodeSkip(s32 arg0) {
     s32 fn_8027E748(s32, s32);
 
     return fn_8027E748(arg0, 0x31) != 0;
 }
 
-s32 fn_80270C0C(s32 arg0) {
+s32 SFCON_IsSystemEndcodeSkip(s32 arg0) {
     s32 fn_8027E748(s32, s32);
 
     if (fn_8027E748(arg0, 0x31) != 0 || fn_8027E748(arg0, 0x38) != 0) {
@@ -50,7 +50,7 @@ s32 fn_80270C0C(s32 arg0) {
     return 0;
 }
 
-s32 fn_80270C64(s32 arg0) {
+s32 SFCON_IsVideoEndcodeSkip(s32 arg0) {
     s32 fn_8027E748(s32, s32);
 
     if (fn_8027E748(arg0, 0x31) != 0 || fn_8027E748(arg0, 0x39) != 0) {
@@ -59,7 +59,7 @@ s32 fn_80270C64(s32 arg0) {
     return 0;
 }
 
-void fn_80270CBC(SFD_OBJ *arg0, s32 arg1) {
+void SFCON_UpdateConcatTime(SFD_OBJ *arg0, s32 arg1) {
     M2C_UNK SFLIB_LockCs();
     M2C_UNK SFLIB_UnlockCs();
     u8 sp8[8];
@@ -77,7 +77,7 @@ void fn_80270CBC(SFD_OBJ *arg0, s32 arg1) {
     SFLIB_UnlockCs(sp8);
 }
 
-M2C_UNK fn_80270D38(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
+M2C_UNK SFCON_WriteTotSmplQue(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
     M2C_UNK SFLIB_LockCs();
     M2C_UNK SFLIB_UnlockCs();
     u8 sp8[8];
@@ -107,7 +107,7 @@ M2C_UNK fn_80270D38(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
     return arg2;
 }
 
-s32 fn_80270DE8(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
+s32 SFCON_ReadTotSmplQue(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     M2C_UNK SFLIB_LockCs();
     M2C_UNK SFLIB_UnlockCs();
     u8 sp8[8];

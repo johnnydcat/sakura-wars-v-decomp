@@ -1,6 +1,6 @@
 #ifndef CLS_S8027A8AC_H
 #define CLS_S8027A8AC_H
-/* S8027A8AC: first parameter of fn_8027A8AC, fn_8027FF24 */
+/* S8027A8AC: first parameter of SFD_IsNextFrmReady, SFTIM_IsGetFrmTimeTunit */
 #define S8027A8AC_MEMBERS \
     u8 p0[0x54]; \
     s32 f54; \

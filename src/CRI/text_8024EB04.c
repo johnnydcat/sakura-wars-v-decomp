@@ -84,8 +84,8 @@ s32 mwPlyFxGetCompoMode(MWPLY_OBJ *arg0) {
 void MWSFSFX_SetOutBufSize(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     s32 MWSFD_IsEnableHndl(s32 *);
-    void fn_80286900(void *, s32, s32);
-    void fn_8028690C(void *, s32);
+    void SFX_SetOutBufSize(void *, s32, s32);
+    void SFX_SetUnitWidth(void *, s32);
     extern Str803CF0A8 lbl_803CF0A8;
     void *temp_r31;
 
@@ -94,11 +94,11 @@ void MWSFSFX_SetOutBufSize(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
         return;
     }
     temp_r31 = arg0->sfx;
-    fn_80286900(temp_r31, arg1, arg2);
-    fn_8028690C(temp_r31, 0);
+    SFX_SetOutBufSize(temp_r31, arg1, arg2);
+    SFX_SetUnitWidth(temp_r31, 0);
 }
 
-s32 fn_8024EBDC(S8024EBDC *arg0) {
+s32 MWSFTAG_IsUseAinfSj(S8024EBDC *arg0) {
     s32 temp_r0;
 
     temp_r0 = arg0->f20;
@@ -108,7 +108,7 @@ s32 fn_8024EBDC(S8024EBDC *arg0) {
     return 0;
 }
 
-SJ fn_8024EC00(MWPLY_OBJ *arg0) {
+SJ MWSFTAG_CreateAinfSj(MWPLY_OBJ *arg0) {
     extern Str803CF0A8 lbl_803CF0A8;
     M2C_UNK MWSFSVM_Error(s32, ...);
     M2C_UNK mwSfdDestroy(void *);
@@ -134,7 +134,7 @@ SJ fn_8024EC00(MWPLY_OBJ *arg0) {
     return var_r3;
 }
 
-void fn_8024EC90(MWPLY_OBJ *arg0) {
+void MWSFTAG_DestroyAinfSj(MWPLY_OBJ *arg0) {
     SJ child = arg0->x4C0;
 
     if (child != NULL) {
@@ -142,8 +142,8 @@ void fn_8024EC90(MWPLY_OBJ *arg0) {
     }
 }
 
-s32 fn_8024ECB0(MWPLY_OBJ *arg0) {
-    extern s32 fn_80280D10(s32, s32, s32, s32);
+s32 MWSFTAG_SetAinfSj(MWPLY_OBJ *arg0) {
+    extern s32 SFD_SetUsrSj(s32, s32, s32, s32);
     s32 temp_r0;
     s32 temp_r5;
     s32 temp_r3;
@@ -162,18 +162,18 @@ s32 fn_8024ECB0(MWPLY_OBJ *arg0) {
     if (temp_r5 == 0) {
         return 0;
     }
-    temp_r3 = fn_80280D10(arg0->sfd, 2, temp_r5, 0);
+    temp_r3 = SFD_SetUsrSj(arg0->sfd, 2, temp_r5, 0);
     return (-temp_r3 | temp_r3) >> 0x1F;
 }
 
-void fn_8024ED3C(MWPLY_OBJ *arg0) {
+void MWSFTAG_InitTagInf(MWPLY_OBJ *arg0) {
     arg0->x4D8 = 0;
     arg0->x4DC = 0;
     arg0->x4E0 = 0;
     arg0->x4D4 = -1;
 }
 
-void fn_8024ED58(MWPLY_OBJ *arg0) {
+void MWSFTAG_ResetAinfSj(MWPLY_OBJ *arg0) {
     SJ child = arg0->x4C0;
 
     if (child != NULL) {
@@ -181,9 +181,9 @@ void fn_8024ED58(MWPLY_OBJ *arg0) {
     }
 }
 
-void fn_8024ED78(MWPLY_OBJ *arg0) {
-    void fn_8024EE30(MWPLY_OBJ *);
-    void fn_80286914(void *, s32, s32);
+void MWSFTAG_UpdateTagInf(MWPLY_OBJ *arg0) {
+    void mwsftag_GetAinfFromSj(MWPLY_OBJ *);
+    void SFX_SetTagInf(void *, s32, s32);
     s32 SJ_SearchTag(s32 *, const u8 *, const u8 *, s32 *);
     extern Str803CF0A8 lbl_803CF0A8;
     s32 sp10[2];
@@ -192,30 +192,30 @@ void fn_8024ED78(MWPLY_OBJ *arg0) {
     void *temp_r31;
 
     if (arg0->x4C0 != 0) {
-        fn_8024EE30(arg0);
+        mwsftag_GetAinfFromSj(arg0);
         temp_r0 = arg0->x4DC;
         temp_r31 = arg0->sfx;
         if (temp_r0 == 0) {
-            fn_80286914(temp_r31, 0, 0);
+            SFX_SetTagInf(temp_r31, 0, 0);
             return;
         }
         sp8[0] = temp_r0;
         sp8[1] = arg0->x4E0;
         if (SJ_SearchTag(sp8, (const u8 *)lbl_803CF0A8.s38D, (const u8 *)lbl_803CF0A8.s395, sp10) == 0) {
-            fn_80286914(temp_r31, 0, 0);
+            SFX_SetTagInf(temp_r31, 0, 0);
             return;
         }
-        fn_80286914(temp_r31, sp10[0], sp10[1]);
+        SFX_SetTagInf(temp_r31, sp10[0], sp10[1]);
     }
 }
 
-void fn_8024EE30(MWPLY_OBJ *arg0);
+void mwsftag_GetAinfFromSj(MWPLY_OBJ *arg0);
 
-void fn_8024EE30(MWPLY_OBJ *arg0) {
+void mwsftag_GetAinfFromSj(MWPLY_OBJ *arg0) {
 M2C_UNK memcpy();
 s32 SJ_SearchTag(s32 *, const u8 *, const u8 *, s32 *);
 extern Str803CF0A8 lbl_803CF0A8;
-s32 fn_80280D10(s32,s32,s32,s32);
+s32 SFD_SetUsrSj(s32,s32,s32,s32);
 
  s32 in[2], out[2];
  SJCK buf;
@@ -237,18 +237,18 @@ s32 fn_80280D10(s32,s32,s32,s32);
  arg0->x4DC=out[0]; mode=arg0->prm.mode;
  arg0->x4E0=out[1]; arg0->x4D8=1;
  if(mode==2 || mode==6 || mode==8 || mode==10) flag=1; else flag=0;
- if(flag!=1 && arg0->x4C0!=0) fn_80280D10(arg0->sfd,2,0,0);
+ if(flag!=1 && arg0->x4C0!=0) SFD_SetUsrSj(arg0->sfd,2,0,0);
 }
 
 void fn_8024EFDC(MWPLY_OBJ *arg0,void *arg1,s32 *arg2,s32 *arg3) {
 extern Str803CF0A8 lbl_803CF0A8;
-M2C_UNK fn_802868F8();
-void fn_802869A4(void*,s32*,s32*); void fn_802869D4(); s32 fn_8028910C(void*,s32);
+M2C_UNK SFX_SetCompoMode();
+void SFX_GetTagInf(void*,s32*,s32*); void SFX_GetZfrmRange(); s32 fn_8028910C(void*,s32);
 s32 *a=arg1; s32 data[38],x,y; s32 v; s32 *q; MWSFD_SFHREC *p; void *handle=arg0->sfx;
 memset(data,0,0x98);
 switch(a[2]){case 1:v=1;break;case 2:v=2;break;case 3:v=3;break;default:MWSFSVM_Error((s32)lbl_803CF0A8.s0);v=3;break;}
 data[0]=v;fn_8024EA40(arg0,arg1,data);data[19]=a[15];
-fn_802869A4(arg0->sfx,&x,&y);
+SFX_GetTagInf(arg0->sfx,&x,&y);
 data[20]=x;data[21]=y;data[22]=0;data[23]=0;
 v=3;switch(arg0->pic_struct){case 1:v=1;break;case 2:v=2;break;case 3:v=3;break;default:MWSFSVM_Error((s32)(lbl_803CF0A8.s26));break;}data[24]=v;
 v=1;switch(arg0->chroma_format){case 1:v=1;break;case 2:v=2;break;case 3:v=3;break;default:MWSFSVM_Error((s32)(lbl_803CF0A8.s4C));break;}data[25]=v;
@@ -266,23 +266,23 @@ if(v==0){p=&arg0->sfh[a[14]%8];
 if(p->valid!=1)v=17;else v=p->compo;
 if(v!=-1){arg0->compo=v;q=(s32*)(&arg0->compo);}else{arg0->compo=17;q=(s32*)(&arg0->compo);}v=*q;
 }
-fn_802868F8((s32)arg0->sfx,v);
-fn_802869D4(handle,data,arg2,arg3);
+SFX_SetCompoMode((s32)arg0->sfx,v);
+SFX_GetZfrmRange(handle,data,arg2,arg3);
 }
 
 void fn_8024F338(MWPLY_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3) {
 extern Str803CF0A8 lbl_803CF0A8;
 void fn_80287620(s32,void*,s32,s32*,u32,u32,s32,s32);
-void fn_80286FCC(void*,s32);
+void SFX_SetCnvFrmCbFunc(void*,s32);
 void sfxcnv_ChkCompoByCbFunc(void*,void*,void*);
-M2C_UNK fn_802868F8();
-void fn_802869A4(void*,s32*,s32*); void fn_802869D4(); s32 fn_8028910C(void*,s32);
+M2C_UNK SFX_SetCompoMode();
+void SFX_GetTagInf(void*,s32*,s32*); void SFX_GetZfrmRange(); s32 fn_8028910C(void*,s32);
 s32 *a=(s32*)arg1; s32 data[38],output[26],y,x; s32 v; s32 *q; MWSFD_SFHREC *p; s32 start,size; void *handle;
 size=a[4]; start=a[3]; handle=arg0->sfx;
 memset(data,0,0x98);
 switch(a[2]){case 1:v=1;break;case 2:v=2;break;case 3:v=3;break;default:MWSFSVM_Error((s32)lbl_803CF0A8.s0);v=3;break;}
 data[0]=v;fn_8024EA40(arg0,(void*)arg1,data);data[19]=a[15];
-fn_802869A4(arg0->sfx,&x,&y);
+SFX_GetTagInf(arg0->sfx,&x,&y);
 data[20]=x;data[21]=y;data[22]=0;data[23]=0;
 v=3;switch(arg0->pic_struct){case 1:v=1;break;case 2:v=2;break;case 3:v=3;break;default:MWSFSVM_Error((s32)(lbl_803CF0A8.s26));break;}data[24]=v;
 v=1;switch(arg0->chroma_format){case 1:v=1;break;case 2:v=2;break;case 3:v=3;break;default:MWSFSVM_Error((s32)(lbl_803CF0A8.s4C));break;}data[25]=v;
@@ -300,9 +300,9 @@ if(v==0){p=&arg0->sfh[a[14]%8];
 if(p->valid!=1)v=17;else v=p->compo;
 if(v!=-1){arg0->compo=v;q=(s32*)(&arg0->compo);}else{arg0->compo=17;q=(s32*)(&arg0->compo);}v=*q;
 }
-fn_802868F8((s32)arg0->sfx,v);
+SFX_SetCompoMode((s32)arg0->sfx,v);
 fn_80287620((s32)handle,data,arg2,output,0,0,start,size);
-fn_80286FCC(handle,arg3);
+SFX_SetCnvFrmCbFunc(handle,arg3);
 sfxcnv_ChkCompoByCbFunc(handle,data,output);
 }
 
@@ -310,21 +310,21 @@ M2C_UNK mwSfdDestroy(void *arg0);
 
 s32 MWSFD_IsEnableHndl(s32 *arg0);
 
-s32 fn_80280D10(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 SFD_SetUsrSj(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_802868F8();
+s32 SFX_SetCompoMode();
 
-void fn_80286900(void *arg0, s32 arg1, s32 arg2);
+void SFX_SetOutBufSize(void *arg0, s32 arg1, s32 arg2);
 
-void fn_8028690C(void *arg0, s32 arg1);
+void SFX_SetUnitWidth(void *arg0, s32 arg1);
 
-void fn_80286914(void *arg0, s32 arg1, s32 arg2);
+void SFX_SetTagInf(void *arg0, s32 arg1, s32 arg2);
 
-void fn_802869A4(void *arg0, s32 *arg1, s32 *arg2);
+void SFX_GetTagInf(void *arg0, s32 *arg1, s32 *arg2);
 
-void fn_802869D4(void *arg0, void *arg1);
+void SFX_GetZfrmRange(void *arg0, void *arg1);
 
-void fn_80286FCC(void *arg0, s32 arg1);
+void SFX_SetCnvFrmCbFunc(void *arg0, s32 arg1);
 
 void sfxcnv_ChkCompoByCbFunc(void *arg0,void *arg1,void *arg2);
 

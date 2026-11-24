@@ -26,21 +26,21 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 
 void fn_802702E0(void *arg0, s32 arg1, s32 arg2, void *arg3);
 
-s32 fn_802709A0(s32 arg0, s32 arg1);
+s32 SFBUF_GetPrepFlg(s32 arg0, s32 arg1);
 
 s32 fn_802709D8(s32 arg0, s32 arg1);
 
 s32 SFLIB_CheckHn(void *arg0);
 
-void fn_80280CB4(s32 arg0, s32 arg1, s32 arg2);
+void SFTRN_SetPrepFlg(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_80280CC4(s32 arg0, s32 arg1);
+s32 SFTRN_GetPrepFlg(s32 arg0, s32 arg1);
 
-void fn_80280CD4(s32 arg0, s32 arg1, s32 arg2);
+void SFTRN_SetTermFlg(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_80280CE4(s32 arg0, s32 arg1);
+s32 SFTRN_GetTermFlg(s32 arg0, s32 arg1);
 
-s32 fn_80280D10(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 SFD_SetUsrSj(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK SFLIB_SetErr();
     M2C_UNK SFLIB_CheckHn();
     s32 count;
@@ -62,25 +62,25 @@ s32 fn_80280D10(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-s32 fn_80280DD0(void) {
+s32 SFUO_Init(void) {
     return 0;
 }
 
-s32 fn_80280DD8(void) {
+s32 SFUO_Finish(void) {
     return 0;
 }
 
-s32 fn_80280DE0(SFD_OBJ *arg0) {
-    if (fn_80280CE4(((s32)arg0), 8) != 1 && fn_802709D8(((s32)arg0), arg0->tr[8].bufin) == 1) {
-        fn_80280CD4(((s32)arg0), 8, 1);
+s32 SFUO_ExecServer(SFD_OBJ *arg0) {
+    if (SFTRN_GetTermFlg(((s32)arg0), 8) != 1 && fn_802709D8(((s32)arg0), arg0->tr[8].bufin) == 1) {
+        SFTRN_SetTermFlg(((s32)arg0), 8, 1);
     }
-    if (fn_80280CC4(((s32)arg0), 8) != 1 && fn_802709A0(((s32)arg0), arg0->tr[8].bufin) == 1) {
-        fn_80280CB4(((s32)arg0), 8, 1);
+    if (SFTRN_GetPrepFlg(((s32)arg0), 8) != 1 && SFBUF_GetPrepFlg(((s32)arg0), arg0->tr[8].bufin) == 1) {
+        SFTRN_SetPrepFlg(((s32)arg0), 8, 1);
     }
     return 0;
 }
 
-s32 fn_80280E78(SFD_OBJ *arg0) {
+s32 SFUO_Create(SFD_OBJ *arg0) {
     void fn_802702E0(void *, s32, s32, void *);
     s32 zero;
     s32 i;
@@ -103,7 +103,7 @@ s32 fn_80280E78(SFD_OBJ *arg0) {
     return 0;
 }
 
-s32 fn_80280EF8(void) {
+s32 SFUO_Destroy(void) {
     return 0;
 }
 
@@ -111,47 +111,47 @@ s32 fn_80280F00(void) {
     return 0;
 }
 
-s32 fn_80280F08(void) {
+s32 SFUO_Start(void) {
     return 0;
 }
 
-s32 fn_80280F10(void) {
+s32 SFUO_Stop(void) {
     return 0;
 }
 
-s32 fn_80280F18(void) {
+s32 SFUO_Pause(void) {
     return 0;
 }
 
-void fn_80280F20(s32 arg0) {
+void SFUO_GetWrite(s32 arg0) {
     M2C_UNK SFLIB_SetErr();
     SFLIB_SetErr(arg0, 0xFF000601);
 }
 
-void fn_80280F2C(s32 arg0) {
+void SFUO_AddWrite(s32 arg0) {
     M2C_UNK SFLIB_SetErr();
     SFLIB_SetErr(arg0, 0xFF000601);
 }
 
-void fn_80280F38(s32 arg0) {
+void SFUO_GetRead(s32 arg0) {
     M2C_UNK SFLIB_SetErr();
     SFLIB_SetErr(arg0, 0xFF000601);
 }
 
-void fn_80280F44(s32 arg0) {
+void SFUO_AddRead(s32 arg0) {
     M2C_UNK SFLIB_SetErr();
     SFLIB_SetErr(arg0, 0xFF000601);
 }
 
-s32 fn_80280F50(void) {
+s32 SFUO_Seek(void) {
     return 0;
 }
 
 /* .rodata 0x803D1F80-0x803D1FC0: a function table of this file (used by text_802519D4.c) */
 const void *const lbl_803D1F80[16] = {
-    (const void *)fn_80280DD0, (const void *)fn_80280DD8, (const void *)fn_80280DE0, (const void *)fn_80280E78,
-    (const void *)fn_80280EF8, (const void *)fn_80280F00, (const void *)fn_80280F08, (const void *)fn_80280F10,
-    (const void *)fn_80280F18, (const void *)fn_80280F20, (const void *)fn_80280F2C, (const void *)fn_80280F38,
-    (const void *)fn_80280F44, (const void *)fn_80280F50, 0, 0
+    (const void *)SFUO_Init, (const void *)SFUO_Finish, (const void *)SFUO_ExecServer, (const void *)SFUO_Create,
+    (const void *)SFUO_Destroy, (const void *)fn_80280F00, (const void *)SFUO_Start, (const void *)SFUO_Stop,
+    (const void *)SFUO_Pause, (const void *)SFUO_GetWrite, (const void *)SFUO_AddWrite, (const void *)SFUO_GetRead,
+    (const void *)SFUO_AddRead, (const void *)SFUO_Seek, 0, 0
 };
 

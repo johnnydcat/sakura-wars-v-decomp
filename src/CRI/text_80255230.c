@@ -140,10 +140,10 @@ void fn_80255340(void) {
 }
 
 void fn_80255344(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
-    void fn_80286FD4(void *, s32);
-    void fn_80286FDC(void *, s32);
-    void fn_80286FE8(void *, s32);
-    void fn_80286FF4(void *, s32);
+    void SFX_SetCopyAlphaCbFunc(void *, s32);
+    void SFX_SetMakeLumiTableCbFunc(void *, s32);
+    void SFX_SetMakeAlp3TableCbFunc(void *, s32);
+    void SFX_SetMakeAlp3110TableCbFunc(void *, s32);
     void fn_80287000(void *, s32);
     void fn_80287618(void *, s32);
     void fn_8024F338(void *, s32, s32, s32);
@@ -154,10 +154,10 @@ void fn_80255344(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
     void *temp_r31 = arg0->sfx;
 
     fn_80287618(temp_r31, 4);
-    fn_80286FD4(temp_r31, (s32) fn_8024B6EC);
-    fn_80286FDC(temp_r31, (s32) fn_8024A800);
-    fn_80286FE8(temp_r31, (s32) fn_8024AED8);
-    fn_80286FF4(temp_r31, (s32) fn_8024AADC);
+    SFX_SetCopyAlphaCbFunc(temp_r31, (s32) fn_8024B6EC);
+    SFX_SetMakeLumiTableCbFunc(temp_r31, (s32) fn_8024A800);
+    SFX_SetMakeAlp3TableCbFunc(temp_r31, (s32) fn_8024AED8);
+    SFX_SetMakeAlp3110TableCbFunc(temp_r31, (s32) fn_8024AADC);
     fn_80287000(temp_r31, (s32) fn_8024B788);
     fn_8024F338(arg0, arg1, arg2, (s32) fn_80249E5C);
 }
@@ -183,13 +183,13 @@ void fn_80255404(MWPLY_OBJ *arg0) {
     }
 }
 
-void fn_80286FD4(void *arg0, s32 arg1);
+void SFX_SetCopyAlphaCbFunc(void *arg0, s32 arg1);
 
-void fn_80286FDC(void *arg0, s32 arg1);
+void SFX_SetMakeLumiTableCbFunc(void *arg0, s32 arg1);
 
-void fn_80286FE8(void *arg0, s32 arg1);
+void SFX_SetMakeAlp3TableCbFunc(void *arg0, s32 arg1);
 
-void fn_80286FF4(void *arg0, s32 arg1);
+void SFX_SetMakeAlp3110TableCbFunc(void *arg0, s32 arg1);
 
 void fn_80287000(void *arg0, s32 arg1);
 

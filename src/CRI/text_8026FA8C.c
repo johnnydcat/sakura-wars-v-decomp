@@ -39,14 +39,14 @@ static inline s32 CheckCfg_80270088(s32 *cfg) {
 }
 
 static inline s32 SelectSlot_80270088(s32 arg0) {
-    s32 fn_80280CF4(s32, s32);
+    s32 SFTRN_IsSetup(s32, s32);
     s32 slot;
-    if (fn_80280CF4(arg0, 1) != 0) {
+    if (SFTRN_IsSetup(arg0, 1) != 0) {
         slot = 0;
-    } else if (fn_80280CF4(arg0, 2) != 0) {
+    } else if (SFTRN_IsSetup(arg0, 2) != 0) {
         slot = 1;
     } else {
-        s32 found = fn_80280CF4(arg0, 3);
+        s32 found = SFTRN_IsSetup(arg0, 3);
         slot = 0;
         if (found != 0) {
             slot = 2;
@@ -77,8 +77,8 @@ void fn_8026FB2C(void *arg0) {
 
 s32 fn_8026FB30(SFD_OBJ *arg0, SFD_STM *arg1, s32 *arg2) {
     s32 fn_8026FCFC(SFD_STM *, s32 *, s32 *, s32, s32);
-    void fn_8026FF2C(SFD_OBJ *, void *, s32 *, s32 *, s32);
-    void fn_8027000C(void *, s32 *, s32 *, s32);
+    void sfbuf_InitVfrmBuf(SFD_OBJ *, void *, s32 *, s32 *, s32);
+    void sfbuf_InitAringBuf(void *, s32 *, s32 *, s32);
     s32 offs[8];
     s32 acc;
     s32 err;
@@ -112,10 +112,10 @@ s32 fn_8026FB30(SFD_OBJ *arg0, SFD_STM *arg1, s32 *arg2) {
     if (err != 0) {
         return err;
     }
-    fn_8026FF2C(arg0, arg1, offs, t, 3);
-    fn_8027000C(arg1, offs, t, 4);
-    fn_8026FF2C(arg0, arg1, offs, t, 5);
-    fn_8027000C(arg1, offs, t, 6);
+    sfbuf_InitVfrmBuf(arg0, arg1, offs, t, 3);
+    sfbuf_InitAringBuf(arg1, offs, t, 4);
+    sfbuf_InitVfrmBuf(arg0, arg1, offs, t, 5);
+    sfbuf_InitAringBuf(arg1, offs, t, 6);
     arg1[7].state = 3;
     arg1[7].kind = 1;
     arg1[7].f8 = 0;
@@ -143,7 +143,7 @@ s32 fn_8026FCFC(SFD_STM *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
     M2C_UNK SFLIB_SetErr();
     M2C_UNK SFLIB_LockCs(M2C_UNK *);
     M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
-    void fn_8027D928(CriQueue *);
+    void SFPTS_InitPtsQue(CriQueue *);
     
     s32 kind;
     s32 state;
@@ -186,7 +186,7 @@ s32 fn_8026FCFC(SFD_STM *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
         arg0->u.x.v.s.c.w[2] = 0;
         arg0->u.x.v.s.c.w[3] = 0;
         SFLIB_UnlockCs((M2C_UNK *)lock);
-        fn_8027D928(&arg0->u.x.v.s.q);
+        SFPTS_InitPtsQue(&arg0->u.x.v.s.q);
     }
     arg0->state = state;
     arg0->kind = kind;
@@ -230,8 +230,8 @@ void fn_8026FE60(SFD_OBJ *arg0) {
         }
     }
 }
-void fn_8026FF2C(SFD_OBJ *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4);
-void fn_8026FF2C(SFD_OBJ *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+void sfbuf_InitVfrmBuf(SFD_OBJ *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4);
+void sfbuf_InitVfrmBuf(SFD_OBJ *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     SFD_STM *temp_r10;
     s32 flag;
     s32 i;
@@ -254,8 +254,8 @@ void fn_8026FF2C(SFD_OBJ *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     }
 }
 
-void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3);
-void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
+void sfbuf_InitAringBuf(void *arg0, s32 *arg1, s32 *arg2, s32 arg3);
+void sfbuf_InitAringBuf(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
     SFD_STM *temp_r8;
     s32 flag;
     s32 v;
@@ -283,11 +283,11 @@ void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
     temp_r8->u.x.v.r.f24[6] = 0;
 }
 
-s32 fn_80270088(s32 arg0, s32 arg1raw) {
+s32 SFBUF_SetSupplySj(s32 arg0, s32 arg1raw) {
     s32 SFLIB_SetErr(s32, s32);
     M2C_UNK SFLIB_LockCs(M2C_UNK *);
     M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
-    void fn_8027D944(CriQueue *);
+    void SFPTS_ResetPtsQue(CriQueue *);
     s32 *arg1 = (s32 *)arg1raw;
     s32 sp8;
     SFD_STM *rec;
@@ -313,22 +313,22 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     dst->w[2] = 0;
     dst->w[3] = 0;
     SFLIB_UnlockCs((M2C_UNK *)&sp8);
-    fn_8027D944((CriQueue *)(dst + 1));
+    SFPTS_ResetPtsQue((CriQueue *)(dst + 1));
     return 0;
 }
 
 s32 fn_8027023C(SFD_OBJ *arg0) {
-    s32 fn_80280CF4(s32, s32);
+    s32 SFTRN_IsSetup(s32, s32);
     s32 var_r0;
     s32 temp_r3;
     SFD_STM *p;
 
-    if (fn_80280CF4((s32) arg0, 1) != 0) {
+    if (SFTRN_IsSetup((s32) arg0, 1) != 0) {
         var_r0 = 0;
-    } else if (fn_80280CF4((s32) arg0, 2) != 0) {
+    } else if (SFTRN_IsSetup((s32) arg0, 2) != 0) {
         var_r0 = 1;
     } else {
-        temp_r3 = fn_80280CF4((s32) arg0, 3);
+        temp_r3 = SFTRN_IsSetup((s32) arg0, 3);
         var_r0 = 0;
         if (temp_r3 != 0) {
             var_r0 = 2;
@@ -347,25 +347,25 @@ void fn_802702E0(SFD_OBJ *arg0, s32 arg1, s32 arg2, SFD_STMENT *arg3) {
     p->u.ent[arg2] = *arg3;
 }
 
-void fn_80270314(SFD_OBJ *arg0, s32 arg1, s32 arg2, SFD_STMENT *arg3) {
+void SFBUF_GetUoch(SFD_OBJ *arg0, s32 arg1, s32 arg2, SFD_STMENT *arg3) {
     SFD_STM *p = &arg0->stm[arg1];
 
     *arg3 = p->u.ent[arg2];
 }
 
-s32 fn_80270348(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80270358();
-    return fn_80270358(arg0, arg1, arg2, 0);
+s32 SFBUF_RingGetWrite(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK sfbuf_RingGetSub();
+    return sfbuf_RingGetSub(arg0, arg1, arg2, 0);
 }
 
-s32 fn_80270350(s32 arg0, s32 arg1, s32 arg2);
-s32 fn_80270350(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80270358();
-    return fn_80270358(arg0, arg1, arg2, 1);
+s32 SFBUF_RingGetRead(s32 arg0, s32 arg1, s32 arg2);
+s32 SFBUF_RingGetRead(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK sfbuf_RingGetSub();
+    return sfbuf_RingGetSub(arg0, arg1, arg2, 1);
 }
 
-s32 fn_80270358(SFD_OBJ *arg0, s32 arg1, s32 *arg2, s32 arg3);
-s32 fn_80270358(SFD_OBJ *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+s32 sfbuf_RingGetSub(SFD_OBJ *arg0, s32 arg1, s32 *arg2, s32 arg3);
+s32 sfbuf_RingGetSub(SFD_OBJ *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     SJCK b;
     SJCK a;
     s32 n;
@@ -400,20 +400,20 @@ s32 fn_80270358(SFD_OBJ *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     return 0;
 }
 
-s32 fn_802704A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_802704B0();
-    return fn_802704B0(arg0, arg1, arg2, 0);
+s32 SFBUF_RingAddWrite(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK sfbuf_RingAddSub();
+    return sfbuf_RingAddSub(arg0, arg1, arg2, 0);
 }
 
-s32 fn_802704A8(s32 arg0, s32 arg1, s32 arg2);
-s32 fn_802704A8(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_802704B0();
-    return fn_802704B0(arg0, arg1, arg2, 1);
+s32 SFBUF_RingAddRead(s32 arg0, s32 arg1, s32 arg2);
+s32 SFBUF_RingAddRead(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK sfbuf_RingAddSub();
+    return sfbuf_RingAddSub(arg0, arg1, arg2, 1);
 }
 
 #pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
-s32 fn_802704B0(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3);
-s32 fn_802704B0(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3){
+s32 sfbuf_RingAddSub(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3);
+s32 sfbuf_RingAddSub(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3){
     SFD_OBJ *o = arg0;
  SJCK range, extra, second, first;
  SJ other;
@@ -454,7 +454,7 @@ s32 fn_802704B0(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3){
  return result;
 }
 
-void fn_80270728(SFD_OBJ *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+void SFBUF_RingGetDlm(SFD_OBJ *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     M2C_UNK SFLIB_LockCs(M2C_UNK *);
     M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
     SFD_STM *entry= &arg0->stm[arg1];
@@ -466,7 +466,7 @@ void fn_80270728(SFD_OBJ *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     SFLIB_UnlockCs(sp8);
 }
 
-void fn_8027078C(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void SFBUF_RingSetDlm(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK SFLIB_LockCs(M2C_UNK *);
     M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
     SFD_STM *entry= &arg0->stm[arg1];
@@ -478,15 +478,15 @@ void fn_8027078C(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SFLIB_UnlockCs(sp8);
 }
 
-s32 fn_802707E8(SFD_OBJ *arg0, s32 arg1) {
+s32 SFBUF_GetRingBufSiz(SFD_OBJ *arg0, s32 arg1) {
     return arg0->stm[arg1].u.x.v.s.c.info.fC;
 }
 
-s32 fn_802707F8(SFD_OBJ *arg0, s32 arg1) {
+s32 SFBUF_GetRTot(SFD_OBJ *arg0, s32 arg1) {
     return arg0->stm[arg1].u.x.v.s.c.w[3];
 }
 
-s32 fn_80270808(SFD_OBJ *arg0, s32 arg1) {
+s32 SFBUF_GetWTot(SFD_OBJ *arg0, s32 arg1) {
     M2C_UNK SFLIB_LockCs(M2C_UNK *);
     M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
     SFD_STM *entry= &arg0->stm[arg1];
@@ -509,8 +509,8 @@ s32 fn_80270808(SFD_OBJ *arg0, s32 arg1) {
     return result;
 }
 
-s32 fn_8027089C(SFD_OBJ *arg0, s32 arg1, s32 *arg2);
-s32 fn_8027089C(SFD_OBJ *arg0, s32 arg1, s32 *arg2) {
+s32 SFBUF_RingGetSj(SFD_OBJ *arg0, s32 arg1, s32 *arg2);
+s32 SFBUF_RingGetSj(SFD_OBJ *arg0, s32 arg1, s32 *arg2) {
     M2C_UNK SFLIB_SetErr();
     SFD_STM *entry= &arg0->stm[arg1];
 
@@ -531,7 +531,7 @@ void fn_802708D4(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-s32 fn_802708F4(SFD_OBJ *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+s32 SFBUF_VfrmGetRead(SFD_OBJ *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 fn_80280C78(void *, M2C_UNK, M2C_UNK, s32 *, M2C_UNK);
     SFD_STM *entry= &arg0->stm[arg1];
 
@@ -541,7 +541,7 @@ s32 fn_802708F4(SFD_OBJ *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     return 0;
 }
 
-s32 fn_80270924(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 SFBUF_VfrmAddRead(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SFD_OBJ *o = arg0;
     s32 fn_80280C78(void *, M2C_UNK, M2C_UNK, s32 *, M2C_UNK);
     SFD_STM *entry;
@@ -556,15 +556,15 @@ s32 fn_80270924(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return result;
 }
 
-void fn_80270988(SFD_OBJ *arg0, s32 arg1, s32 arg2);
-void fn_80270988(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
+void SFBUF_SetPrepFlg(SFD_OBJ *arg0, s32 arg1, s32 arg2);
+void SFBUF_SetPrepFlg(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
     if (arg1 != 8) {
         arg0->stm[arg1].f8 = arg2;
     }
 }
 
-s32 fn_802709A0(SFD_OBJ *arg0, s32 arg1);
-s32 fn_802709A0(SFD_OBJ *arg0, s32 arg1) {
+s32 SFBUF_GetPrepFlg(SFD_OBJ *arg0, s32 arg1);
+s32 SFBUF_GetPrepFlg(SFD_OBJ *arg0, s32 arg1) {
     if (arg1 == 8) {
         return 0;
     }
@@ -586,15 +586,15 @@ s32 fn_802709D8(SFD_OBJ *arg0, s32 arg1) {
 }
 
 s32 fn_802709F8(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80270358();
+    M2C_UNK sfbuf_RingGetSub();
     M2C_UNK sp8[10];
 
-    fn_80270358(arg0, arg1, sp8, 1);
+    sfbuf_RingGetSub(arg0, arg1, sp8, 1);
     return sp8[1] + sp8[3];
 }
 
-void fn_80270A2C(S80243920 *arg0, s32 *arg1, s32 *arg2);
-void fn_80270A2C(S80243920 *arg0, s32 *arg1, s32 *arg2) {
+void SFBUF_GetFlowCnt(S80243920 *arg0, s32 *arg1, s32 *arg2);
+void SFBUF_GetFlowCnt(S80243920 *arg0, s32 *arg1, s32 *arg2) {
     s32 SJMEM_GetBufSize(void *);
     s32 SJRBF_GetFlowCnt(void *, s32, s32);
     S80243920_f0 *v;
@@ -619,8 +619,8 @@ void fn_80270A2C(S80243920 *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
-s64 fn_80270B2C(s64 cur, u32 newlo);
-s64 fn_80270B2C(s64 cur, u32 newlo) {
+s64 SFBUF_UpdateFlowCnt(s64 cur, u32 newlo);
+s64 SFBUF_UpdateFlowCnt(s64 cur, u32 newlo) {
     s32 hi = (s32) ((u64) cur >> 32);
     s32 carry = (u32) cur > newlo;
     s64 sum = (s64) carry;
@@ -633,13 +633,13 @@ M2C_UNK SFLIB_LockCs(M2C_UNK *arg0);
 
 M2C_UNK SFLIB_UnlockCs(M2C_UNK *arg0);
 
-void fn_8027D928(CriQueue *arg0);
+void SFPTS_InitPtsQue(CriQueue *arg0);
 
-void fn_8027D944(CriQueue *arg0);
+void SFPTS_ResetPtsQue(CriQueue *arg0);
 
 s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4);
 
-s32 fn_80280CF4(s32 arg0, s32 arg1);
+s32 SFTRN_IsSetup(s32 arg0, s32 arg1);
 
 /* .bss of this file (0x804761A8-0x804761B0), in ROM order; after the code so that the functions see only their extern declarations */
 

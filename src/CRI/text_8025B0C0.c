@@ -7,55 +7,55 @@
 /* S_criProcess8026E334_8025B0C0: first parameter of criProcess8026E334 */
 /* pointee structs (pointer analysis, s58) */
 /* .bss of this file (0x80472390-0x804739C0), the ROM's objects in its order */
-u8 lbl_80472390[0x400] = {0};
-s32 *lbl_80472790 = 0;
-s8 lbl_80472798[0x80] = {0};
-s32 *lbl_80472818 = 0;
-s8 lbl_80472820[0x80] = {0};
-s32 *lbl_804728A0 = 0;
-s16 lbl_804728A8[0x80] = {0};
-s32 *lbl_804729A8 = 0;
-s16 lbl_804729B0[0x20] = {0};
-s32 *lbl_804729F0 = 0;
-u16 lbl_804729F8[0x20] = {0};
-s32 *lbl_80472A38 = 0;
-u16 lbl_80472A40[0x40] = {0};
-u16 lbl_80472AC0[0x100] = {0};
-u16 lbl_80472CC0[0x40] = {0};
-s16 lbl_80472D40[0x80] = {0};
-s16 lbl_80472E40[0x20] = {0};
-u16 lbl_80472E80[0x80] = {0};
-u16 lbl_80472F80[0x20] = {0};
-s8 lbl_80472FC0[0x400] = {0};
-s8 lbl_804733C0[0x400] = {0};
-s32 lbl_804737C0[0x80] = {0};
+u8 mpvvlt_cbp[0x400] = {0};
+s32 *mpvvlc_y_dcsiz = 0;
+s8 mpvvlt_y_dcsiz[0x80] = {0};
+s32 *mpvvlc_c_dcsiz = 0;
+s8 mpvvlt_c_dcsiz[0x80] = {0};
+s32 *mpvvlc_motion_0 = 0;
+s16 mpvvlt_motion_0[0x80] = {0};
+s32 *mpvvlc_motion_1 = 0;
+s16 mpvvlt_motion_1[0x20] = {0};
+s32 *mpvvlc_p_mbtype = 0;
+u16 mpvvlt_p_mbtype[0x20] = {0};
+s32 *mpvvlc_b_mbtype = 0;
+u16 mpvvlt_b_mbtype[0x40] = {0};
+u16 mpvvlt_mbai_i_0[0x100] = {0};
+u16 mpvvlt_mbai_i_1[0x40] = {0};
+s16 mpvvlt_mbai_p_0[0x80] = {0};
+s16 mpvvlt_mbai_p_1[0x20] = {0};
+u16 mpvvlt_mbai_b_0[0x80] = {0};
+u16 mpvvlt_mbai_b_1[0x20] = {0};
+s8 mpvvlt2_y_dcsiz[0x400] = {0};
+s8 mpvvlt2_c_dcsiz[0x400] = {0};
+s32 mpvvlt_run_level_8[0x80] = {0};
 /* pointers into the tables above, set by fn_8025DC58 (0x804739C0-0x80473A00) */
-s16 *lbl_804739C0 = 0;
-s16 *lbl_804739C4 = 0;
-s16 *lbl_804739C8 = 0;
-s16 *lbl_804739CC = 0;
-s16 *lbl_804739D0 = 0;
-s16 *lbl_804739D4 = 0;
-s16 *lbl_804739D8 = 0;
-s8 *lbl_804739DC = 0;
-s8 *lbl_804739E0 = 0;
-const u32 *lbl_804739E4 = 0;
-const u32 *lbl_804739E8 = 0;
-const u32 *lbl_804739EC = 0;
-const u32 *lbl_804739F0 = 0;
-const u32 *lbl_804739F4 = 0;
-const u32 *lbl_804739F8 = 0;
-s32 *lbl_804739FC = 0;
+s16 *mpvvlc_mbai_i_0 = 0;
+s16 *mpvvlc_mbai_i_1 = 0;
+s16 *mpvvlc_mbai_p_0 = 0;
+s16 *mpvvlc_mbai_p_1 = 0;
+s16 *mpvvlc_mbai_b_0 = 0;
+s16 *mpvvlc_mbai_b_1 = 0;
+s16 *mpvvlc_cbp = 0;
+s8 *mpvvlc2_y_dcsiz = 0;
+s8 *mpvvlc2_c_dcsiz = 0;
+const u32 *mpvvlc_run_level_0c = 0;
+const u32 *mpvvlc_run_level_0b = 0;
+const u32 *mpvvlc_run_level_0a = 0;
+const u32 *mpvvlc_run_level_1 = 0;
+const u32 *mpvvlc_run_level_2 = 0;
+const u32 *mpvvlc_run_level_4 = 0;
+s32 *mpvvlc_run_level_8 = 0;
 
-extern s16 *lbl_804739C0;
-extern s16 *lbl_804739C4;
-extern s16 *lbl_804739C8;
-extern s16 *lbl_804739CC;
-extern s16 *lbl_804739D0;
-extern s16 *lbl_804739D4;
-extern s16 *lbl_804739D8;
+extern s16 *mpvvlc_mbai_i_0;
+extern s16 *mpvvlc_mbai_i_1;
+extern s16 *mpvvlc_mbai_p_0;
+extern s16 *mpvvlc_mbai_p_1;
+extern s16 *mpvvlc_mbai_b_0;
+extern s16 *mpvvlc_mbai_b_1;
+extern s16 *mpvvlc_cbp;
 
-extern const u32 lbl_803D1550[8];
+extern const u32 mpvvlt_run_level_0c[8];
 
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 struct SJ_OBJ *obj;
@@ -73,62 +73,62 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-void fn_802864A0(s32*,s32*,u32);
+void UTY_MemcpyDword(s32*,s32*,u32);
 
 void fn_8025B0C0(s32 arg0) {
     typedef struct { s16 head[0x20]; } Hdr;
-    void fn_8025B1C4(void);
-    void fn_8025B6D8(void);
-    void fn_8025BA74(void);
-    void fn_8025BE20(void);
-    void fn_8025BEC4(void);
-    void fn_8025C00C();
-    s32 fn_8025C3FC(void *);
-    M2C_UNK fn_8025C5A4();
-    void fn_8025CCC8(void);
-    void fn_8025CEF4(void);
-    void fn_8025D120(void);
-    void fn_8025D5BC(void);
-    void fn_8025D9C8(void);
+    void mpvvlc_InitMbaiIpic(void);
+    void mpvvlc_InitMbaiPpic(void);
+    void mpvvlc_InitMbaiBpic(void);
+    void mpvvlc_InitMbTypePpic(void);
+    void mpvvlc_InitMbTypeBpic(void);
+    void mpvvlc_InitMotion();
+    s32 mpvvlc_InitCbpSub1(void *);
+    M2C_UNK mpvvlc_InitCbpSub2();
+    void mpvvlc_InitDcSizY(void);
+    void mpvvlc_InitDcSizC(void);
+    void mpvvlc2_InitDcSizY(void);
+    void mpvvlc2_InitDcSizC(void);
+    void mpvvlc_InitIntRunLevel(void);
     void fn_8025DC58(void);
     s32 *fn_8025DD2C();
-    void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
+    void UTY_MemcpyDword(s32 *arg0, s32 *arg1, u32 arg2);
     s32 *p;
-    fn_8025B1C4();
-    fn_8025B6D8();
-    fn_8025BA74();
-    fn_8025BE20();
-    fn_8025BEC4();
-    fn_8025C00C();
-    fn_8025C3FC(lbl_80472390);
-    fn_8025C5A4();
-    fn_8025CCC8();
-    fn_8025CEF4();
-    fn_8025D120();
-    fn_8025D5BC();
-    fn_8025D9C8();
+    mpvvlc_InitMbaiIpic();
+    mpvvlc_InitMbaiPpic();
+    mpvvlc_InitMbaiBpic();
+    mpvvlc_InitMbTypePpic();
+    mpvvlc_InitMbTypeBpic();
+    mpvvlc_InitMotion();
+    mpvvlc_InitCbpSub1(mpvvlt_cbp);
+    mpvvlc_InitCbpSub2();
+    mpvvlc_InitDcSizY();
+    mpvvlc_InitDcSizC();
+    mpvvlc2_InitDcSizY();
+    mpvvlc2_InitDcSizC();
+    mpvvlc_InitIntRunLevel();
     fn_8025DC58();
     if (arg0 != 0) {
         p = fn_8025DD2C(arg0 + 0x5B0);
-        lbl_80472790 = p - 0x20;
-        fn_802864A0(p - 0x20, (s32 *)lbl_80472798, 0x20);
-        lbl_80472818 = p - 0x40;
-        fn_802864A0(p - 0x40, (s32 *)lbl_80472820, 0x20);
-        lbl_804728A0 = p - 0x80;
-        fn_802864A0(p - 0x80, (s32 *)lbl_804728A8, 0x40);
-        lbl_804729A8 = p - 0x90;
-        fn_802864A0(p - 0x90, (s32 *)lbl_804729B0, 0x10);
-        lbl_804729F0 = p - 0xA0;
-        fn_802864A0(p - 0xA0, (s32 *)lbl_804729F8, 0x10);
-        lbl_80472A38 = p - 0xC0;
-        fn_802864A0(p - 0xC0, (s32 *)lbl_80472A40, 0x20);
+        mpvvlc_y_dcsiz = p - 0x20;
+        UTY_MemcpyDword(p - 0x20, (s32 *)mpvvlt_y_dcsiz, 0x20);
+        mpvvlc_c_dcsiz = p - 0x40;
+        UTY_MemcpyDword(p - 0x40, (s32 *)mpvvlt_c_dcsiz, 0x20);
+        mpvvlc_motion_0 = p - 0x80;
+        UTY_MemcpyDword(p - 0x80, (s32 *)mpvvlt_motion_0, 0x40);
+        mpvvlc_motion_1 = p - 0x90;
+        UTY_MemcpyDword(p - 0x90, (s32 *)mpvvlt_motion_1, 0x10);
+        mpvvlc_p_mbtype = p - 0xA0;
+        UTY_MemcpyDword(p - 0xA0, (s32 *)mpvvlt_p_mbtype, 0x10);
+        mpvvlc_b_mbtype = p - 0xC0;
+        UTY_MemcpyDword(p - 0xC0, (s32 *)mpvvlt_b_mbtype, 0x20);
     }
 }
 
-void fn_8025B1C4(void);
+void mpvvlc_InitMbaiIpic(void);
 
-void fn_8025B1C4(void) {
-u16 *p=lbl_80472AC0;
+void mpvvlc_InitMbaiIpic(void) {
+u16 *p=mpvvlt_mbai_i_0;
 u16 *q;
 u16 v0,v1;
 s32 i,j;
@@ -141,7 +141,7 @@ for(i=0x210;i>=0x160;i-=16) { v0=i|0x440D; v1=i|0x40C; for(j=0;j<1;j++) p[j]=v0;
 for(i=0x150;i>=0x100;i-=16) { v0=i|0x440C; v1=i|0x40B; for(j=0;j<2;j++) p[j]=v0; p+=2; for(j=0;j<2;j++) p[j]=v1; p+=2; }
 for(i=0xF0;i>=0xA0;i-=16) { v0=i|0x440A; v1=i|0x409; for(j=0;j<8;j++) p[j]=v0; p+=8; for(j=0;j<8;j++) p[j]=v1; p+=8; }
 for(i=0x90;i>=0x80;i-=16) { v0=i|0x4409; v1=i|0x408; for(j=0;j<16;j++) p[j]=v0; p+=16; for(j=0;j<16;j++) p[j]=v1; p+=16; }
-q=lbl_80472CC0;
+q=mpvvlt_mbai_i_1;
 for(i=0;i<4;i++) *q++=0x240;
 for(i=0x70;i>=0x60;i-=16) { v0=i|0x4407; v1=i|0x406; for(j=0;j<1;j++) q[j]=v0; q++; for(j=0;j<1;j++) q[j]=v1; q++; }
 for(i=0x50;i>=0x40;i-=16) { v0=i|0x4406; v1=i|0x405; for(j=0;j<2;j++) q[j]=v0; q+=2; for(j=0;j<2;j++) q[j]=v1; q+=2; }
@@ -149,14 +149,14 @@ for(i=0x30;i>=0x20;i-=16) { v0=i|0x4405; v1=i|0x404; for(j=0;j<4;j++) q[j]=v0; q
 for(i=0x10;i>=0x10;i-=16) { v0=i|0x4403; v1=i|0x402; for(j=0;j<16;j++) q[j]=v0; q+=16; for(j=0;j<16;j++) q[j]=v1; q+=16; }
 }
 
-void fn_8025B6D8(void);
+void mpvvlc_InitMbaiPpic(void);
 
-void fn_8025B6D8(void) {
+void mpvvlc_InitMbaiPpic(void) {
 
 s32 v,i;
 struct { s16 v; } j, k;
 s16 *q;
-s16 *p=lbl_80472D40;
+s16 *p=mpvvlt_mbai_p_0;
 *p++=0x240;
 *p++=0x240;
 *p++=0x240;
@@ -202,7 +202,7 @@ p[4]=j.v|0x8809; p[5]=j.v|0x8809; p[6]=j.v|0x8809; p[7]=j.v|0x8809;
 p[8]=j.v|0xA808; p[9]=j.v|0xA808; p[10]=j.v|0xA808; p[11]=j.v|0xA808; p[12]=j.v|0xA808; p[13]=j.v|0xA808; p[14]=j.v|0xA808; p[15]=j.v|0xA808;
 p+=16;
 }
-q=lbl_80472E40;
+q=mpvvlt_mbai_p_1;
 *q++=0x240; *q++=0x240;
 *q++=0x75;*q++=0x65;
 *q++=0x54;*q++=-22443;
@@ -216,14 +216,14 @@ for(i=0;i<1;i++,k.v-=16) {
 *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802;
 }
 }
-void fn_8025BA74(void);
+void mpvvlc_InitMbaiBpic(void);
 
-void fn_8025BA74(void) {
+void mpvvlc_InitMbaiBpic(void) {
 s32 v,i;
 s32 k;
 s32 a,b,c,d,e,f,g;
 s16 *q;
-s16 *p=(s16*)lbl_80472E80;
+s16 *p=(s16*)mpvvlt_mbai_b_0;
 *p++=0x240;
 *p++=0x240;
 *p++=0x240;
@@ -271,7 +271,7 @@ p[8]=e; p[9]=e; p[10]=e; p[11]=e;
 p[12]=g; p[13]=g; p[14]=g; p[15]=g;
 p+=16;
 }
-q=(s16*)lbl_80472F80;
+q=(s16*)mpvvlt_mbai_b_1;
 *q++=0x240; *q++=0x240;
 *q++=0x75;*q++=0x65;
 *q++=0x54;*q++=0x54;
@@ -289,11 +289,11 @@ q+=16;
 }
 }
 
-void fn_8025BE20(void);
+void mpvvlc_InitMbTypePpic(void);
 
-void fn_8025BE20(void) {
+void mpvvlc_InitMbTypePpic(void) {
     
-    u16 *p = lbl_804729F8;
+    u16 *p = mpvvlt_p_mbtype;
     int i;
 
     *p++ = 0x1106;
@@ -311,11 +311,11 @@ void fn_8025BE20(void) {
     }
 }
 
-void fn_8025BEC4(void);
+void mpvvlc_InitMbTypeBpic(void);
 
-void fn_8025BEC4(void) {
+void mpvvlc_InitMbTypeBpic(void) {
  
- u16 *p = lbl_80472A40;
+ u16 *p = mpvvlt_b_mbtype;
  int i;
  *p++ = 0x1f00;
  *p++ = 0x1106;
@@ -331,9 +331,9 @@ void fn_8025BEC4(void) {
  for (i=0;i<16;i++) *p++ = 0xe02;
 }
 
-void fn_8025C00C(void);
+void mpvvlc_InitMotion(void);
 
-void fn_8025C00C(void)
+void mpvvlc_InitMotion(void)
 {
   struct {s16 *first; s16 *second;} tables;
   s16 v0;
@@ -341,7 +341,7 @@ void fn_8025C00C(void)
   s32 i;
   s32 j;
   s32 m;
-  tables.first=lbl_804728A8;
+  tables.first=mpvvlt_motion_0;
   for (i = 0; i < 24; i++)
   {
     *(tables.first++) = 0x7F;
@@ -419,7 +419,7 @@ void fn_8025C00C(void)
     tables.first += 16;
   }
 
-  tables.second = lbl_804729B0;
+  tables.second = mpvvlt_motion_1;
   for (i = 0; i < 2; i++)
   {
     *(tables.second++) = 0x7F;
@@ -492,9 +492,9 @@ void fn_8025C00C(void)
 
 }
 
-s32 fn_8025C3FC(void *arg0);
+s32 mpvvlc_InitCbpSub1(void *arg0);
 
-s32 fn_8025C3FC(void *arg0) {
+s32 mpvvlc_InitCbpSub1(void *arg0) {
  s16 *p=arg0;
  p[0]=0;
  p[1]=0;
@@ -563,9 +563,9 @@ s32 fn_8025C3FC(void *arg0) {
  return (s32)(p+64);
 }
 
-s32 fn_8025C5A4(s16 *p);
+s32 mpvvlc_InitCbpSub2(s16 *p);
 
-s32 fn_8025C5A4(s16 *p) {
+s32 mpvvlc_InitCbpSub2(s16 *p) {
 s32 i;
 for(i=0;i<4;i++) *p++=-24057;
 for(i=0;i<4;i++) *p++=-28153;
@@ -599,11 +599,11 @@ for(i=0;i<64;i++) *p++=0x3c03;
 return (s32)p;
 }
 
-void fn_8025CCC8(void);
+void mpvvlc_InitDcSizY(void);
 
-void fn_8025CCC8(void) {
+void mpvvlc_InitDcSizY(void) {
  s32 i;
- s8 *p=lbl_80472798;
+ s8 *p=mpvvlt_y_dcsiz;
  for(i=0;i<32;i++) *p++=0x12;
  for(i=32;i<64;i++) *p++=0x22;
  for(i=64;i<80;i++) *p++=3;
@@ -615,11 +615,11 @@ void fn_8025CCC8(void) {
  for(i=126;i<128;i++) *p++=-0x79;
 }
 
-void fn_8025CEF4(void);
+void mpvvlc_InitDcSizC(void);
 
-void fn_8025CEF4(void) {
+void mpvvlc_InitDcSizC(void) {
 s32 i;
-s8 *p=lbl_80472820;
+s8 *p=mpvvlt_c_dcsiz;
 for(i=0;i<32;i++) p[i]=2;
 for(i=32;i<64;i++) p[i]=0x12;
 for(i=64;i<96;i++) p[i]=0x22;
@@ -631,12 +631,12 @@ p[126]=0x77;
 p[127]=-120;
 }
 
-void fn_8025D120(void);
+void mpvvlc2_InitDcSizY(void);
 
-void fn_8025D120(void) {
+void mpvvlc2_InitDcSizY(void) {
     
     s32 i;
-    s8 *p = lbl_80472FC0;
+    s8 *p = mpvvlt2_y_dcsiz;
 
     for (i = 0; i < 0x100; i++) *p++ = 0x12;
     for (i = 0x100; i < 0x200; i++) *p++ = 0x22;
@@ -652,12 +652,12 @@ void fn_8025D120(void) {
     for (i = 0x3FE; i < 0x400; i++) *p++ = -0x47;
 }
 
-void fn_8025D5BC(void);
+void mpvvlc2_InitDcSizC(void);
 
-void fn_8025D5BC(void) {
+void mpvvlc2_InitDcSizC(void) {
     
     s32 i;
-    s8 *p = lbl_804733C0;
+    s8 *p = mpvvlt2_c_dcsiz;
 
     for (i = 0; i < 0x100; i++) *p++ = 2;
     for (i = 0x100; i < 0x200; i++) *p++ = 0x12;
@@ -673,11 +673,11 @@ void fn_8025D5BC(void) {
     *p++ = -0x46;
 }
 
-void fn_8025D9C8(void);
+void mpvvlc_InitIntRunLevel(void);
 
-void fn_8025D9C8(void) {
+void mpvvlc_InitIntRunLevel(void) {
     
-    s32 *p=lbl_804737C0;
+    s32 *p=mpvvlt_run_level_8;
     s32 i;
     for(i=0;i<=3;i++)*p++=0;
     for(i=4;i<=7;i++)*p++=0x64040;
@@ -705,75 +705,75 @@ void fn_8025D9C8(void) {
     for(i=96;i<=127;i++)*p++=0x40101;
 }
 
-extern const u32 lbl_803D1570[8];
-extern const u32 lbl_803D1590[8];
-extern const u32 lbl_803D15B0[8];
-extern const u32 lbl_803D15D0[8];
-extern const u32 lbl_803D15F0[4];
+extern const u32 mpvvlt_run_level_0b[8];
+extern const u32 mpvvlt_run_level_0a[8];
+extern const u32 mpvvlt_run_level_1[8];
+extern const u32 mpvvlt_run_level_2[8];
+extern const u32 mpvvlt_run_level_4[4];
 
 void fn_8025DC58(void);
 
 s32 * fn_8025DD2C(s32 *arg0);
 
 /* ---- the file's last functions (were the start of CRI/text_8025DC58.c) ---- */
-const u32 lbl_803D1550[8] = {
+const u32 mpvvlt_run_level_0c[8] = {
     0x12011101, 0x10010F01, 0x03060210, 0x020F020E,
     0x020D020C, 0x020B011F, 0x011E011D, 0x011C011B,
 };
-static const u32 lbl_803D1570[8] = {
+static const u32 mpvvlt_run_level_0b[8] = {
     0x28002700, 0x26002500, 0x24002300, 0x22002100,
     0x20000E01, 0x0D010C01, 0x0B010A01, 0x09010801,
 };
-static const u32 lbl_803D1590[8] = {
+static const u32 mpvvlt_run_level_0a[8] = {
     0x1F001E00, 0x1D001C00, 0x1B001A00, 0x19001800,
     0x17001600, 0x15001400, 0x13001200, 0x11001000,
 };
-static const u32 lbl_803D15B0[8] = {
+static const u32 mpvvlt_run_level_1[8] = {
     0x020A0209, 0x03050403, 0x05020701, 0x06010F00,
     0x0E000D00, 0x0C00011A, 0x01190118, 0x01170116,
 };
-static const u32 lbl_803D15D0[8] = {
+static const u32 mpvvlt_run_level_2[8] = {
     0x0B000208, 0x03040A00, 0x04020207, 0x01150114,
     0x09000113, 0x01120501, 0x03030800, 0x02060111,
 };
-static const u32 lbl_803D15F0[4] = {
+static const u32 mpvvlt_run_level_4[4] = {
     0x01100205, 0x07000302, 0x0401010F, 0x010E0204,
 };
 
 void fn_8025DC58(void) {
-    lbl_804739C0 = (s16 *)lbl_80472AC0;
-    lbl_804739C4 = (s16 *)lbl_80472CC0;
-    lbl_804739C8 = lbl_80472D40;
-    lbl_804739CC = lbl_80472E40;
-    lbl_804739D0 = (s16 *)lbl_80472E80;
-    lbl_804739D4 = (s16 *)lbl_80472F80;
-    lbl_804729F0 = (s32 *)lbl_804729F8;
-    lbl_80472A38 = (s32 *)lbl_80472A40;
-    lbl_804728A0 = (s32 *)lbl_804728A8;
-    lbl_804729A8 = (s32 *)lbl_804729B0;
-    lbl_804739D8 = (s16 *)lbl_80472390;
-    lbl_80472790 = (s32 *)lbl_80472798;
-    lbl_80472818 = (s32 *)lbl_80472820;
-    lbl_804739DC = lbl_80472FC0;
-    lbl_804739E0 = lbl_804733C0;
-    lbl_804739E4 = lbl_803D1550;
-    lbl_804739E8 = lbl_803D1570;
-    lbl_804739EC = lbl_803D1590;
-    lbl_804739F0 = lbl_803D15B0;
-    lbl_804739F4 = lbl_803D15D0;
-    lbl_804739F8 = lbl_803D15F0;
-    lbl_804739FC = lbl_804737C0;
+    mpvvlc_mbai_i_0 = (s16 *)mpvvlt_mbai_i_0;
+    mpvvlc_mbai_i_1 = (s16 *)mpvvlt_mbai_i_1;
+    mpvvlc_mbai_p_0 = mpvvlt_mbai_p_0;
+    mpvvlc_mbai_p_1 = mpvvlt_mbai_p_1;
+    mpvvlc_mbai_b_0 = (s16 *)mpvvlt_mbai_b_0;
+    mpvvlc_mbai_b_1 = (s16 *)mpvvlt_mbai_b_1;
+    mpvvlc_p_mbtype = (s32 *)mpvvlt_p_mbtype;
+    mpvvlc_b_mbtype = (s32 *)mpvvlt_b_mbtype;
+    mpvvlc_motion_0 = (s32 *)mpvvlt_motion_0;
+    mpvvlc_motion_1 = (s32 *)mpvvlt_motion_1;
+    mpvvlc_cbp = (s16 *)mpvvlt_cbp;
+    mpvvlc_y_dcsiz = (s32 *)mpvvlt_y_dcsiz;
+    mpvvlc_c_dcsiz = (s32 *)mpvvlt_c_dcsiz;
+    mpvvlc2_y_dcsiz = mpvvlt2_y_dcsiz;
+    mpvvlc2_c_dcsiz = mpvvlt2_c_dcsiz;
+    mpvvlc_run_level_0c = mpvvlt_run_level_0c;
+    mpvvlc_run_level_0b = mpvvlt_run_level_0b;
+    mpvvlc_run_level_0a = mpvvlt_run_level_0a;
+    mpvvlc_run_level_1 = mpvvlt_run_level_1;
+    mpvvlc_run_level_2 = mpvvlt_run_level_2;
+    mpvvlc_run_level_4 = mpvvlt_run_level_4;
+    mpvvlc_run_level_8 = mpvvlt_run_level_8;
 }
 
 s32 *fn_8025DD2C(s32 *arg0) {
-    void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
+    void UTY_MemcpyDword(s32 *arg0, s32 *arg1, u32 arg2);
     s32 *p;
-    p = arg0 - 0x80; lbl_804739FC = p; fn_802864A0(p, lbl_804737C0, 0x80);
-    p = arg0 - 0x84; lbl_804739F8 = (const u32 *)p; fn_802864A0(p, (s32 *)lbl_803D15F0, 4);
-    p = arg0 - 0x8C; lbl_804739F4 = (const u32 *)p; fn_802864A0(p, (s32 *)lbl_803D15D0, 8);
-    p = arg0 - 0x94; lbl_804739F0 = (const u32 *)p; fn_802864A0(p, (s32 *)lbl_803D15B0, 8);
-    p = arg0 - 0x9C; lbl_804739EC = (const u32 *)p; fn_802864A0(p, (s32 *)lbl_803D1590, 8);
-    p = arg0 - 0xA4; lbl_804739E8 = (const u32 *)p; fn_802864A0(p, (s32 *)lbl_803D1570, 8);
-    p = arg0 - 0xAC; lbl_804739E4 = (const u32 *)p; fn_802864A0(p, (s32 *)lbl_803D1550, 8);
+    p = arg0 - 0x80; mpvvlc_run_level_8 = p; UTY_MemcpyDword(p, mpvvlt_run_level_8, 0x80);
+    p = arg0 - 0x84; mpvvlc_run_level_4 = (const u32 *)p; UTY_MemcpyDword(p, (s32 *)mpvvlt_run_level_4, 4);
+    p = arg0 - 0x8C; mpvvlc_run_level_2 = (const u32 *)p; UTY_MemcpyDword(p, (s32 *)mpvvlt_run_level_2, 8);
+    p = arg0 - 0x94; mpvvlc_run_level_1 = (const u32 *)p; UTY_MemcpyDword(p, (s32 *)mpvvlt_run_level_1, 8);
+    p = arg0 - 0x9C; mpvvlc_run_level_0a = (const u32 *)p; UTY_MemcpyDword(p, (s32 *)mpvvlt_run_level_0a, 8);
+    p = arg0 - 0xA4; mpvvlc_run_level_0b = (const u32 *)p; UTY_MemcpyDword(p, (s32 *)mpvvlt_run_level_0b, 8);
+    p = arg0 - 0xAC; mpvvlc_run_level_0c = (const u32 *)p; UTY_MemcpyDword(p, (s32 *)mpvvlt_run_level_0c, 8);
     return arg0 - 0xAC;
 }

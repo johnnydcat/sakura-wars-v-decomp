@@ -91,11 +91,11 @@ typedef struct T_fn_8026DFA8_base T_fn_8026DFA8_base;
     struct S_inline_8026DDDC_8026DA70 f10[1];
 struct T_fn_8026DFA8_base { T_fn_8026DFA8_base_MEMBERS };
 
-void fn_8026C194(void);
-void fn_8026D804(void);
+void MPSDEC_Init(void);
+void MPSGET_Init(void);
 static inline s32 CriStart8026DA70(void) {
-    fn_8026C194();
-    fn_8026D804();
+    MPSDEC_Init();
+    MPSGET_Init();
     return 0;
 }
 
@@ -146,9 +146,9 @@ static inline void *inline_8026DE10(void) {
 
 void fn_80286564(void *, s32, u32);
 
-void fn_8026C198(void);
+void MPSDEC_Finish(void);
 
-void fn_8026D808(void);
+void MPSGET_Finish(void);
 
 typedef struct CriResult8026DA70 { s32 v; } CriResult8026DA70;
 /* the slot fill hands back an error code (always 0) as a 1-word struct: mwcc's frontend does not fold the
@@ -161,10 +161,10 @@ static inline CriResult8026DA70 CriInitSlotsRes8026DA70(void *entries, s32 count
  r.v = 0;
  return r;
 }
-s32 fn_8026DA70(s32 arg0, void *arg1) {
+s32 MPS_Init(s32 arg0, void *arg1) {
     extern void *lbl_80476170[];
     extern T_fn_8026DFA8_base *lbl_80476174[];
-    extern const u8 lbl_803D1720[];
+    extern const u8 MPSLIB_version_str[];
     void fn_80286564(void *, s32, u32);
     T_fn_8026DFA8_base *w;
     S_inline_8026DDDC_8026DA70 *p;
@@ -172,7 +172,7 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
     s32 i;
 
     sp8 = 0x01020304;
-    lbl_80476170[0] = (void *) lbl_803D1720;
+    lbl_80476170[0] = (void *) MPSLIB_version_str;
     if (*(u8 *) &sp8 != 1) {
         for (;;) {
             ((void (*)(void)) -1)();
@@ -193,7 +193,7 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
     return CriStart8026DA70();
 }
 
-void fn_8026DBE0(void) {
+void MPS_Finish(void) {
  extern T_fn_8026DFA8_base *lbl_80476174[];
  S_inline_8026DDDC_8026DA70 *p;
  s32 i;
@@ -213,8 +213,8 @@ void fn_8026DBE0(void) {
  if(cb!=NULL) cb(base->f4,err);
  } else { p->f0=1; }
  }
- fn_8026C198();
- fn_8026D808();
+ MPSDEC_Finish();
+ MPSGET_Finish();
 }
 
 s32 fn_8026DCA4(S8026DE60 *arg0, s32 arg1) {
@@ -263,7 +263,7 @@ s32 fn_8026DD2C(S_inline_8026DDDC_8026DA70 *arg0, void (*arg1)(s32), s32 arg2) {
     return 0;
 }
 
-s32 fn_8026DDDC(S_inline_8026DDDC_8026DA70 *arg0) {
+s32 MPSLIB_CheckHn(S_inline_8026DDDC_8026DA70 *arg0) {
     extern void *lbl_80476178[];
 
     if (arg0 == NULL) {
@@ -291,7 +291,7 @@ s32 fn_8026DE60(S8026DE60 *arg0);
 
 s32 fn_8026DE60(S8026DE60 *arg0) {
  void fn_80286564(void *,s32,u32);
- s32 fn_8026C31C(void *,u8 *,s32,s32 *,s32 *);
+ s32 MPSDEC_DecHdMpeg1(void *,u8 *,s32,s32 *,s32 *);
  fn_80286564(arg0,0,0x4C);
 arg0->f0=2;
 arg0->f4=0;
@@ -345,7 +345,7 @@ arg0->fC4=-1;
 arg0->fC8=-1;
 arg0->fCC=-1;
 arg0->fD0=0;
-arg0->fD4=(void*)fn_8026C31C;
+arg0->fD4=(void*)MPSDEC_DecHdMpeg1;
 arg0->fD8=0;
 arg0->fDC=0;
 arg0->fE0=0;
@@ -373,10 +373,10 @@ return 0xFF020103;
 return 0;
 }
 
-s32 fn_8026C31C(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4);
+s32 MPSDEC_DecHdMpeg1(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4);
 
 /* .rodata of this file (0x803D1720-0x803D1778), in ROM order; after the code so that the functions see only their extern declarations */
-const u8 lbl_803D1720[0x58] = "\nCRI MPS/WII Ver.2.067 Build:Oct 28 2009 11:37:53\n\0Append: MW4302 WII30Jul2008Patch04\n\0";
+const u8 MPSLIB_version_str[0x58] = "\nCRI MPS/WII Ver.2.067 Build:Oct 28 2009 11:37:53\n\0Append: MW4302 WII30Jul2008Patch04\n\0";
 
 __declspec(section ".data") void *lbl_80476170[1] = {0};
 __declspec(section ".data") T_fn_8026DFA8_base *lbl_80476174[1] = {0};

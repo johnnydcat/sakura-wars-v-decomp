@@ -116,8 +116,8 @@ SJRBF_OBJ *SJRBF_Create(u8 *buf, s32 bsize, s32 xsize) {
 
 SJRBF_OBJ *fn_802427D0(u8 *buf, s32 bsize, s32 xsize) {
     void sjrbf_Reset(SJRBF_OBJ *);
-    extern void *lbl_80411FE8[];
-    extern const SJUUID lbl_803CDD48;
+    extern void *sjrbf_vtbl[];
+    extern const SJUUID sjrbf_uuid;
     SJRBF_OBJ *p;
     s32 count;
     SJRBF_OBJ *sj;
@@ -136,11 +136,11 @@ SJRBF_OBJ *fn_802427D0(u8 *buf, s32 bsize, s32 xsize) {
     } else {
         sj = &lbl_8045BA20[count];
         sj->used = 1;
-        sj->vtbl = (SJ_IF *)lbl_80411FE8;
+        sj->vtbl = (SJ_IF *)sjrbf_vtbl;
         sj->buf = buf;
         sj->bsize = bsize;
         sj->xsize = xsize;
-        sj->uuid = &lbl_803CDD48;
+        sj->uuid = &sjrbf_uuid;
         sj->errfunc = (SJ_ERRFN)SJRBF_Error;
         sj->errobj = sj;
         sj->putfunc = 0;
@@ -155,7 +155,7 @@ void SJRBF_Destroy(SJRBF_OBJ *sj) {
     void SJCRS_Lock(); void SJCRS_Unlock();
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
-    void fn_8024992C(void *, s32, void *);
+    void CRICRW_Strcat(void *, s32, void *);
     extern Str803CDD58 lbl_803CDD58;
     u8 sp48[64], sp8[64];
 
@@ -164,13 +164,13 @@ void SJRBF_Destroy(SJRBF_OBJ *sj) {
     if (!sj) {
         message = lbl_803CDD58.sC;
         fn_80249918(sp8, 64, lbl_803CDD58.s6B);
-        fn_8024992C(sp8, 64, message);
+        CRICRW_Strcat(sp8, 64, message);
         SJERR_CallErr(sp8);
 
     } else if (!sj->used) {
         message = lbl_803CDD58.s77;
         fn_80249918(sp48, 64, lbl_803CDD58.s97);
-        fn_8024992C(sp48, 64, message);
+        CRICRW_Strcat(sp48, 64, message);
         SJERR_CallErr(sp48);
 
     } else { memset(sj, 0, 0x48); sj->used = 0; }
@@ -182,7 +182,7 @@ const SJUUID *SJRBF_GetUuid(SJRBF_OBJ *sj) {
     void SJCRS_Lock(); void SJCRS_Unlock();
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
-    void fn_8024992C(void *, s32, void *);
+    void CRICRW_Strcat(void *, s32, void *);
     extern Str803CDD58 lbl_803CDD58;
     u8 sp48[64], sp8[64];
     const SJUUID *result;
@@ -194,14 +194,14 @@ const SJUUID *SJRBF_GetUuid(SJRBF_OBJ *sj) {
         message = lbl_803CDD58.sC;
         arg = lbl_803CDD58.sA3;
         fn_80249918(sp8, 64, arg);
-        fn_8024992C(sp8, 64, message);
+        CRICRW_Strcat(sp8, 64, message);
         SJERR_CallErr(sp8);
         result = 0;
     } else if (!sj->used) {
         message = lbl_803CDD58.s77;
         arg = lbl_803CDD58.sAF;
         fn_80249918(sp48, 64, arg);
-        fn_8024992C(sp48, 64, message);
+        CRICRW_Strcat(sp48, 64, message);
         SJERR_CallErr(sp48);
         result = 0;
     } else {
@@ -215,7 +215,7 @@ void SJRBF_EntryErrFunc(SJRBF_OBJ *sj, SJ_ERRFN func, void *obj) {
     void SJCRS_Lock(); void SJCRS_Unlock();
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
-    void fn_8024992C(void *, s32, void *);
+    void CRICRW_Strcat(void *, s32, void *);
     extern Str803CDD58 lbl_803CDD58;
     u8 sp48[64], sp8[64];
     u8 *message;
@@ -225,13 +225,13 @@ void SJRBF_EntryErrFunc(SJRBF_OBJ *sj, SJ_ERRFN func, void *obj) {
         message = lbl_803CDD58.sC;
         arg = lbl_803CDD58.sBB;
         fn_80249918(sp8, 64, arg);
-        fn_8024992C(sp8, 64, message);
+        CRICRW_Strcat(sp8, 64, message);
         SJERR_CallErr(sp8);
     } else if (!sj->used) {
         message = lbl_803CDD58.s77;
         arg = lbl_803CDD58.sC7;
         fn_80249918(sp48, 64, arg);
-        fn_8024992C(sp48, 64, message);
+        CRICRW_Strcat(sp48, 64, message);
         SJERR_CallErr(sp48);
     } else {
         sj->errfunc = func;
@@ -253,7 +253,7 @@ M2C_UNK SJRBF_Reset(SJRBF_OBJ *sj) {
 void sjrbf_Reset(SJRBF_OBJ *sj) {
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
-    void fn_8024992C(void *, s32, void *);
+    void CRICRW_Strcat(void *, s32, void *);
     extern Str803CDD58 lbl_803CDD58;
     u8 sp48[64], sp8[64];
     u8 *message;
@@ -265,13 +265,13 @@ void sjrbf_Reset(SJRBF_OBJ *sj) {
         message = lbl_803CDD58.sC;
         arg = lbl_803CDD58.sEB;
         fn_80249918(sp48, 64, arg);
-        fn_8024992C(sp48, 64, message);
+        CRICRW_Strcat(sp48, 64, message);
         SJERR_CallErr(sp48);
     } else if (!sj->used) {
         message = lbl_803CDD58.s77;
         arg = lbl_803CDD58.sF7;
         fn_80249918(sp8, 64, arg);
-        fn_8024992C(sp8, 64, message);
+        CRICRW_Strcat(sp8, 64, message);
         SJERR_CallErr(sp8);
     } else {
         v = sj->bsize;
@@ -291,7 +291,7 @@ s32 SJRBF_GetNumData(SJRBF_OBJ *sj, s32 id) {
     void SJCRS_Lock(); void SJCRS_Unlock();
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
-    void fn_8024992C(void *, s32, void *);
+    void CRICRW_Strcat(void *, s32, void *);
     extern Str803CDD58 lbl_803CDD58;
     u8 sp48[64], sp8[64];
     s32 result;
@@ -301,13 +301,13 @@ s32 SJRBF_GetNumData(SJRBF_OBJ *sj, s32 id) {
     if (!sj) {
         message = lbl_803CDD58.sC;
         fn_80249918(sp8, 64, lbl_803CDD58.s103);
-        fn_8024992C(sp8, 64, message);
+        CRICRW_Strcat(sp8, 64, message);
         SJERR_CallErr(sp8);
         result = 0;
     } else if (!sj->used) {
         message = lbl_803CDD58.s77;
         fn_80249918(sp48, 64, lbl_803CDD58.s10F);
-        fn_8024992C(sp48, 64, message);
+        CRICRW_Strcat(sp48, 64, message);
         SJERR_CallErr(sp48);
         result = 0;
     } else if (id == 1) {
@@ -337,7 +337,7 @@ void SJRBF_GetChunk(SJRBF_OBJ *sj, s32 id, s32 nbyte, SJCK *ck) {
 void sjrbf_GetChunk(SJRBF_OBJ *arg0, s32 id, s32 nbyte, SJCK *ck) {
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
-    void fn_8024992C(void *, s32, void *);
+    void CRICRW_Strcat(void *, s32, void *);
     extern Str803CDD58 lbl_803CDD58;
     u8 sp88[64], sp48[64], sp8[64];
     u8 *message;
@@ -346,10 +346,10 @@ void sjrbf_GetChunk(SJRBF_OBJ *arg0, s32 id, s32 nbyte, SJCK *ck) {
     s32 oldAvailable, remainder, capacity, newPosition;
     SJ_ERRFN cb;
     struct { s32 v; } oldTotal;
-    if (!arg0) { message = lbl_803CDD58.sC; fn_80249918(sp88, 64, lbl_803CDD58.s11B); fn_8024992C(sp88, 64, message); SJERR_CallErr(sp88); return; }
-    if (!sj->used) { message = lbl_803CDD58.s77; fn_80249918(sp48, 64, lbl_803CDD58.s127); fn_8024992C(sp48, 64, message); SJERR_CallErr(sp48); return; }
+    if (!arg0) { message = lbl_803CDD58.sC; fn_80249918(sp88, 64, lbl_803CDD58.s11B); CRICRW_Strcat(sp88, 64, message); SJERR_CallErr(sp88); return; }
+    if (!sj->used) { message = lbl_803CDD58.s77; fn_80249918(sp48, 64, lbl_803CDD58.s127); CRICRW_Strcat(sp48, 64, message); SJERR_CallErr(sp48); return; }
     size = sj->bsize;
-    if (!size) { message = lbl_803CDD58.s133; fn_80249918(sp8, 64, lbl_803CDD58.s14B); fn_8024992C(sp8, 64, message); SJERR_CallErr(sp8); return; }
+    if (!size) { message = lbl_803CDD58.s133; fn_80249918(sp8, 64, lbl_803CDD58.s14B); CRICRW_Strcat(sp8, 64, message); SJERR_CallErr(sp8); return; }
     if (id == 0) {
         available = sj->xsize + (size - sj->wrofs);
         limit = sj->nfree;
@@ -395,14 +395,14 @@ void SJRBF_PutChunk(SJRBF_OBJ *sj, s32 id, SJCK *ck) {
 }
 
 void sjrbf_PutChunk(SJRBF_OBJ *sj, s32 id, SJCK *ck) {
-    void fn_80249918(void *, s32, void *); void fn_8024992C(void *, s32, void *); void SJERR_CallErr(void *); M2C_UNK memcpy();
+    void fn_80249918(void *, s32, void *); void CRICRW_Strcat(void *, s32, void *); void SJERR_CallErr(void *); M2C_UNK memcpy();
     extern Str803CDD58 lbl_803CDD58;
     u8 first[64], second[64]; u8 *message;
     s32 limit, dest, source, n, count, base, offset, end;
     void (*callback)(s32, void *);
     SJ_ERRFN error;
-    if (!sj) { message = lbl_803CDD58.sC; fn_80249918(first, 64, lbl_803CDD58.s157); fn_8024992C(first, 64, message); SJERR_CallErr(first); return; }
-    if (!sj->used) { message = lbl_803CDD58.s77; fn_80249918(second, 64, lbl_803CDD58.s163); fn_8024992C(second, 64, message); SJERR_CallErr(second); return; }
+    if (!sj) { message = lbl_803CDD58.sC; fn_80249918(first, 64, lbl_803CDD58.s157); CRICRW_Strcat(first, 64, message); SJERR_CallErr(first); return; }
+    if (!sj->used) { message = lbl_803CDD58.s77; fn_80249918(second, 64, lbl_803CDD58.s163); CRICRW_Strcat(second, 64, message); SJERR_CallErr(second); return; }
     if (ck->len <= 0 || !ck->data) { return; } else {
         if (id == 1) {
             callback = (void (*)(s32, void *))sj->putfunc;
@@ -442,7 +442,7 @@ void SJRBF_UngetChunk(SJRBF_OBJ *sj, s32 id, SJCK *ck) {
 void sjrbf_UngetChunk(SJRBF_OBJ *sj, s32 id, SJCK *ck) {
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
-    void fn_8024992C(void *, s32, void *);
+    void CRICRW_Strcat(void *, s32, void *);
     extern Str803CDD58 lbl_803CDD58;
     u8 sp88[64], sp48[64], sp8[64];
     u8 *message;
@@ -451,14 +451,14 @@ void sjrbf_UngetChunk(SJRBF_OBJ *sj, s32 id, SJCK *ck) {
     if (!sj) {
         message = lbl_803CDD58.sC;
         fn_80249918(sp88, 64, lbl_803CDD58.s16F);
-        fn_8024992C(sp88, 64, message);
+        CRICRW_Strcat(sp88, 64, message);
         SJERR_CallErr(sp88);
         return;
     }
     if (!sj->used) {
         message = lbl_803CDD58.s77;
         fn_80249918(sp48, 64, lbl_803CDD58.s17B);
-        fn_8024992C(sp48, 64, message);
+        CRICRW_Strcat(sp48, 64, message);
         SJERR_CallErr(sp48);
         return;
     }
@@ -466,7 +466,7 @@ void sjrbf_UngetChunk(SJRBF_OBJ *sj, s32 id, SJCK *ck) {
     if (!count) {
         message = lbl_803CDD58.s133;
         fn_80249918(sp8, 64, lbl_803CDD58.s187);
-        fn_8024992C(sp8, 64, message);
+        CRICRW_Strcat(sp8, 64, message);
         SJERR_CallErr(sp8);
         return;
     }
@@ -518,7 +518,7 @@ s32 SJRBF_IsGetChunk(SJRBF_OBJ *sj, s32 id, s32 nbyte, s32 *rbyte) {
 s32 fn_8024355C(SJRBF_OBJ *sj, s32 id, s32 nbyte, s32 *rbyte) {
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
-    void fn_8024992C(void *, s32, void *);
+    void CRICRW_Strcat(void *, s32, void *);
     extern Str803CDD58 lbl_803CDD58;
     u8 sp48[64], sp8[64];
     s32 result, available, limit;
@@ -527,14 +527,14 @@ s32 fn_8024355C(SJRBF_OBJ *sj, s32 id, s32 nbyte, s32 *rbyte) {
     if (!sj) {
         message = lbl_803CDD58.sC;
         fn_80249918(sp48, 64, lbl_803CDD58.s193);
-        fn_8024992C(sp48, 64, message);
+        CRICRW_Strcat(sp48, 64, message);
         SJERR_CallErr(sp48);
         return 0;
     }
     if (!sj->used) {
         message = lbl_803CDD58.s77;
         fn_80249918(sp8, 64, lbl_803CDD58.s19F);
-        fn_8024992C(sp8, 64, message);
+        CRICRW_Strcat(sp8, 64, message);
         SJERR_CallErr(sp8);
         return 0;
     }
@@ -563,7 +563,7 @@ u8 *SJRBF_GetBufPtr(SJRBF_OBJ *sj) {
     void SJCRS_Lock(); void SJCRS_Unlock();
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
-    void fn_8024992C(void *, s32, void *);
+    void CRICRW_Strcat(void *, s32, void *);
     extern Str803CDD58 lbl_803CDD58;
     u8 sp48[64], sp8[64];
     u8 *result;
@@ -574,14 +574,14 @@ u8 *SJRBF_GetBufPtr(SJRBF_OBJ *sj) {
         message = lbl_803CDD58.sC;
         prefix = lbl_803CDD58.s1AB;
         fn_80249918(sp8, 64, prefix);
-        fn_8024992C(sp8, 64, message);
+        CRICRW_Strcat(sp8, 64, message);
         SJERR_CallErr(sp8);
         result = 0;
     } else if (!sj->used) {
         message = lbl_803CDD58.s77;
         prefix = lbl_803CDD58.s1B7;
         fn_80249918(sp48, 64, prefix);
-        fn_8024992C(sp48, 64, message);
+        CRICRW_Strcat(sp48, 64, message);
         SJERR_CallErr(sp48);
         result = 0;
     } else result = sj->buf;
@@ -593,7 +593,7 @@ s32 SJRBF_GetBufSize(SJRBF_OBJ *sj) {
     void SJCRS_Lock(); void SJCRS_Unlock();
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
-    void fn_8024992C(void *, s32, void *);
+    void CRICRW_Strcat(void *, s32, void *);
     extern Str803CDD58 lbl_803CDD58;
     u8 sp48[64], sp8[64];
     s32 result;
@@ -602,13 +602,13 @@ s32 SJRBF_GetBufSize(SJRBF_OBJ *sj) {
     if (!sj) {
         message = lbl_803CDD58.sC;
         fn_80249918(sp8, 64, lbl_803CDD58.s1C3);
-        fn_8024992C(sp8, 64, message);
+        CRICRW_Strcat(sp8, 64, message);
         SJERR_CallErr(sp8);
         result = 0;
     } else if (!sj->used) {
         message = lbl_803CDD58.s77;
         fn_80249918(sp48, 64, lbl_803CDD58.s1CF);
-        fn_8024992C(sp48, 64, message);
+        CRICRW_Strcat(sp48, 64, message);
         SJERR_CallErr(sp48);
         result = 0;
     } else result = sj->bsize;
@@ -620,7 +620,7 @@ s32 SJRBF_GetXtrSize(SJRBF_OBJ *sj) {
     void SJCRS_Lock(); void SJCRS_Unlock();
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
-    void fn_8024992C(void *, s32, void *);
+    void CRICRW_Strcat(void *, s32, void *);
     extern Str803CDD58 lbl_803CDD58;
     u8 sp48[64], sp8[64];
     s32 result;
@@ -629,13 +629,13 @@ s32 SJRBF_GetXtrSize(SJRBF_OBJ *sj) {
     if (!sj) {
         message = lbl_803CDD58.sC;
         fn_80249918(sp8, 64, lbl_803CDD58.s1DB);
-        fn_8024992C(sp8, 64, message);
+        CRICRW_Strcat(sp8, 64, message);
         SJERR_CallErr(sp8);
         result = 0;
     } else if (!sj->used) {
         message = lbl_803CDD58.s77;
         fn_80249918(sp48, 64, lbl_803CDD58.s1E7);
-        fn_8024992C(sp48, 64, message);
+        CRICRW_Strcat(sp48, 64, message);
         SJERR_CallErr(sp48);
         result = 0;
     } else { result = sj->xsize; }
@@ -647,7 +647,7 @@ s32 SJRBF_GetFlowCnt(SJRBF_OBJ *sj, s32 id, s32 dir) {
     void SJCRS_Lock(); void SJCRS_Unlock();
     void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
-    void fn_8024992C(void *, s32, void *);
+    void CRICRW_Strcat(void *, s32, void *);
     extern Str803CDD58 lbl_803CDD58;
     u8 sp48[64], sp8[64];
     u8 *message;
@@ -658,14 +658,14 @@ s32 SJRBF_GetFlowCnt(SJRBF_OBJ *sj, s32 id, s32 dir) {
         message = lbl_803CDD58.sC;
         arg = lbl_803CDD58.s20B;
         fn_80249918(sp8, 64, arg);
-        fn_8024992C(sp8, 64, message);
+        CRICRW_Strcat(sp8, 64, message);
         SJERR_CallErr(sp8);
         result = 0;
     } else if (!sj->used) {
         message = lbl_803CDD58.s77;
         arg = lbl_803CDD58.s217;
         fn_80249918(sp48, 64, arg);
-        fn_8024992C(sp48, 64, message);
+        CRICRW_Strcat(sp48, 64, message);
         SJERR_CallErr(sp48);
         result = 0;
     } else {
@@ -687,10 +687,10 @@ void SJERR_CallErr(void *arg0);
 
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
 
-void fn_8024992C(void *arg0, s32 arg1, void *arg2);
+void CRICRW_Strcat(void *arg0, s32 arg1, void *arg2);
 
 /* .rodata of this file (0x803CDD48-0x803CDF80), in ROM order; after the code so that the functions see only their extern declarations */
-__declspec(section ".rodata") const SJUUID lbl_803CDD48 = { 0x3b, 0x9a, 0x9e, 0x81, 0xd, 0xbb, 0x11, 0xd2, 0xa6, 0xbf, 0x44, 0x45, 0x53, 0x54, 0, 0 };
+__declspec(section ".rodata") const SJUUID sjrbf_uuid = { 0x3b, 0x9a, 0x9e, 0x81, 0xd, 0xbb, 0x11, 0xd2, 0xa6, 0xbf, 0x44, 0x45, 0x53, 0x54, 0, 0 };
 __declspec(section ".rodata") Str803CDD58 lbl_803CDD58 = {
     "SJRBF Error",
     " : NULL pointer is passed.",
@@ -734,4 +734,4 @@ __declspec(section ".rodata") Str803CDD58 lbl_803CDD58 = {
     "E2004090230"
 };
 
-__declspec(section ".data") void *lbl_80411FE8[12] = { 0, 0, 0, &SJRBF_Destroy, &SJRBF_GetUuid, &SJRBF_Reset, &SJRBF_GetChunk, &SJRBF_UngetChunk, &SJRBF_PutChunk, &SJRBF_GetNumData, &SJRBF_IsGetChunk, &SJRBF_EntryErrFunc };
+__declspec(section ".data") void *sjrbf_vtbl[12] = { 0, 0, 0, &SJRBF_Destroy, &SJRBF_GetUuid, &SJRBF_Reset, &SJRBF_GetChunk, &SJRBF_UngetChunk, &SJRBF_PutChunk, &SJRBF_GetNumData, &SJRBF_IsGetChunk, &SJRBF_EntryErrFunc };

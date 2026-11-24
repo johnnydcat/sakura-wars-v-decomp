@@ -5,7 +5,7 @@ typedef struct StrPool_803D253C { u8 s0[6]; u8 s6[8]; u8 sE[7]; u8 s15[8]; u8 s1
 #include "cri/svm.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_80287E20: first parameter of criProcess8026E334 */
-/* S80287F10: first parameter of fn_80287F10, fn_80287F24, fn_80287FF4, fn_80288B94, fn_80288C80, fn_80288E60 (merged: same object) */
+/* S80287F10: first parameter of SFXZ_SetTagInf, fn_80287F24, SFXZ_GetZfrmRange, SFXZ_MakeCnvZTbl, fn_80288C80, fn_80288E60 (merged: same object) */
 #define S80287F10_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -23,7 +23,7 @@ typedef struct StrPool_803D253C { u8 s0[6]; u8 s6[8]; u8 sE[7]; u8 s15[8]; u8 s1
     u8 p34[0x8]; \
     f32 f3C; \
     f32 f40; \
-    void (*f44)(u8 *, u8 *, f32, f32); /* the output callback (fn_80288B94) */
+    void (*f44)(u8 *, u8 *, f32, f32); /* the output callback (SFXZ_MakeCnvZTbl) */
 typedef struct S80287F10 { S80287F10_MEMBERS } S80287F10;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_803D2500 T_lbl_803D2500;
@@ -84,7 +84,7 @@ struct T_fn_80288E60_src { T_fn_80288E60_src_MEMBERS };
     s32 f3C;
 struct T_fn_80288E60_dst { T_fn_80288E60_dst_MEMBERS };
 /* .bss of this file (0x8048A698-0x8048A908), in ROM order */
-/* lbl_8048A698: the table of eight 0x4C-byte entries fn_80287E70 walks (f0 = count in use, f4 = state, f8 = capacity) */
+/* lbl_8048A698: the table of eight 0x4C-byte entries SFXZ_Create walks (f0 = count in use, f4 = state, f8 = capacity) */
 typedef struct T_lbl_8048A698 {
     s32 f0;
     s32 f4;
@@ -114,7 +114,7 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 
 s32 SJ_SearchTag(s32 *arg0, const u8 *arg1, const u8 *arg2, s32 *arg3);
 
-s32 fn_80287C54(void);
+s32 SFX_SetCcirFx(void);
 
 static inline u8 *fn_80287E70_FindFree(void) {
     s32 i;
@@ -140,7 +140,7 @@ void fn_80287E6C(void) {
 
 }
 
-u8 *fn_80287E70(void) {
+u8 *SFXZ_Create(void) {
     extern const f32 lbl_803D2500[];
     T_fn_80287E70_e *e= (T_fn_80287E70_e *)(fn_80287E70_FindFree());
 
@@ -156,7 +156,7 @@ u8 *fn_80287E70(void) {
     return ((u8 *)e);
 }
 
-void fn_80287EEC(s32 *arg0) {
+void SFXZ_Destroy(s32 *arg0) {
 
     if (arg0 != NULL) {
         *arg0 = 0;
@@ -164,7 +164,7 @@ void fn_80287EEC(s32 *arg0) {
     }
 }
 
-void fn_80287F10(S80287F10 *arg0, s32 arg1, s32 arg2) {
+void SFXZ_SetTagInf(S80287F10 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80287F24();
     arg0->f8 = 1;
     arg0->fC = arg1;
@@ -201,7 +201,7 @@ arg0->f2C=output[0];
 arg0->f30=output[1];
 }
 
-void fn_80287FF4(S80287F10 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+void SFXZ_GetZfrmRange(S80287F10 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
 extern const StrPool_803D253C lbl_803D253C;
 s32 SJ_SearchTag(s32 *, const u8 *, const u8 *, s32 *);
 s32 sscanf(const void *, const void *, ...);
@@ -221,7 +221,7 @@ sscanf((void*)(q+stride*arg1),lbl_803D253C.s29,&a,&b,&c);
 *arg2=b; *arg3=c;
 }
 
-void fn_80288144(void *arg0, s32 lo, s32 hi, u8 *work) {
+void sfxzmv_MakeOrgZ32TblByDirect(void *arg0, s32 lo, s32 hi, u8 *work) {
     u32 *t = (u32 *)work;
     s32 i;
 
@@ -299,12 +299,12 @@ void fn_80288474(void *arg0, s32 arg1, s32 arg2, u8 *buf) {
 }
 
 typedef void (*Fn)(u8 *, u8 *, f32, f32);
-/* CriLutBuf_80288B94: fn_80288B94's buffer: the 0x400-byte output, then the work buffer the table is built in */
+/* CriLutBuf_80288B94: SFXZ_MakeCnvZTbl's buffer: the 0x400-byte output, then the work buffer the table is built in */
 typedef struct CriLutBuf_80288B94 { u8 out[0x400]; u8 work[1]; } CriLutBuf_80288B94;
-void fn_80288B94(S80287F10 *arg0, s32 arg1, CriLutBuf_80288B94 *arg2) {
-    void fn_80287FF4();
+void SFXZ_MakeCnvZTbl(S80287F10 *arg0, s32 arg1, CriLutBuf_80288B94 *arg2) {
+    void SFXZ_GetZfrmRange();
     void fn_80288474(void *, s32, s32, u8 *);
-    void fn_80288144(void *, s32, s32, u8 *);
+    void sfxzmv_MakeOrgZ32TblByDirect(void *, s32, s32, u8 *);
     void fn_80288C80(S80287F10 *, u8 *, u8 *);
     void fn_80288E60(S80287F10 *, T_fn_80288E60_src *, T_fn_80288E60_dst *);
     s32 sa;
@@ -314,15 +314,15 @@ void fn_80288B94(S80287F10 *arg0, s32 arg1, CriLutBuf_80288B94 *arg2) {
     u8 *work;
     Fn cb;
 
-    fn_80287FF4(arg0, arg1, &sa, &sb);
+    SFXZ_GetZfrmRange(arg0, arg1, &sa, &sb);
     b = sb;
     a = sa;
     work = arg2->work;
     memset(arg2->out, 0, sizeof(arg2->out));
-    if (fn_80287C54() == 1) {
+    if (SFX_SetCcirFx() == 1) {
         fn_80288474(arg0, a, b, work);
     } else {
-        fn_80288144(arg0, a, b, work);
+        sfxzmv_MakeOrgZ32TblByDirect(arg0, a, b, work);
     }
     cb = arg0->f44;
     if (cb == NULL) {

@@ -77,7 +77,7 @@ void SVM_SetCbLock(s32 arg0, s32 arg1);
 
 void SVM_SetCbUnlock(s32 arg0, s32 arg1);
 
-M2C_UNK fn_80245990(s32 arg0, s32 arg1);
+M2C_UNK SVM_ExecSvrFs(s32 arg0, s32 arg1);
 
 M2C_UNK fn_80245AB0(s32 arg0);
 
@@ -87,7 +87,7 @@ void SVM_Init(void);
 
 void SVM_Finish(void);
 
-void fn_80248F88(void) {
+void adxm_lock(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK OSDisableScheduler();
@@ -116,7 +116,7 @@ void fn_80248F88(void) {
     lbl_804621D8[0]++;
 }
 
-void fn_80249034(void) {
+void adxm_unlock(void) {
     s32 OSGetCurrentThread();
     M2C_UNK OSSuspendThread(void *);
     M2C_UNK OSSetThreadPriority(s32, s32);
@@ -132,7 +132,7 @@ void fn_80249034(void) {
     }
 }
 
-void fn_8024909C(void) {
+void adxm_goto_mwidle_border(void) {
     M2C_UNK OSSetThreadPriority(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
     void SVM_CallErr1();
@@ -159,7 +159,7 @@ void fn_8024909C(void) {
     }
 }
 
-void fn_80249158(void) {
+void adxm_safe_proc(void) {
     extern volatile s32 lbl_80462198[];
     volatile s32 *p = lbl_80462198;
 
@@ -172,18 +172,18 @@ void fn_80249158(void) {
 #pragma push
 #pragma global_optimizer off
 
-void fn_80249188(void) {
+void adxm_vsync_proc(void) {
     M2C_UNK VIWaitForRetrace(void);
-    M2C_UNK fn_80245990(s32, s32);
+    M2C_UNK SVM_ExecSvrFs(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
-    extern s32 lbl_80450E24[];
+    extern s32 adxt_vsync_cnt[];
     void (*func)(s32);
     s32 tmp;
 
     while (lbl_80462B70[0] == 1) {
         VIWaitForRetrace();
         tmp = lbl_804621E4[0]++;
-        fn_80245990(lbl_80450E24[0]++, tmp);
+        SVM_ExecSvrFs(adxt_vsync_cnt[0]++, tmp);
         if (lbl_80462528[0] == 0) {
             OSResumeThread(lbl_80462530);
             func = (void (*)(s32)) lbl_80462200[0];
@@ -196,7 +196,7 @@ void fn_80249188(void) {
 }
 #pragma pop
 
-void fn_80249230(void) {
+void adxm_fs_proc(void) {
     M2C_UNK VIWaitForRetrace(void);
     M2C_UNK fn_80245AB0(s32);
     extern volatile s32 lbl_80462198[];
@@ -213,7 +213,7 @@ void fn_80249230(void) {
 
 #pragma optimization_level 1
 
-void fn_80249288(void) {
+void adxm_mwidle_proc(void) {
   s32 fn_80245BD0(void);
   M2C_UNK OSResumeThread(volatile void *);
   M2C_UNK OSSuspendThread(void *);
@@ -249,7 +249,7 @@ void fn_80249288(void) {
 }
 #pragma pop
 
-void fn_80249358(void) {
+void ADXM_SetCbErr(void) {
     ((M2C_UNK (*)())SVM_SetCbErr)();
 }
 
@@ -260,10 +260,10 @@ static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackEnd, s32 si
 
 void fn_8024935C(void) {
     extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
-    extern void fn_80249158();
-    extern void fn_80249188();
-    extern void fn_80249230();
-    extern void fn_80249288();
+    extern void adxm_safe_proc();
+    extern void adxm_vsync_proc();
+    extern void adxm_fs_proc();
+    extern void adxm_mwidle_proc();
     s32 OSGetCurrentThread();
     s32 OSGetThreadPriority();
     M2C_UNK OSSetThreadPriority(s32, s32);
@@ -274,10 +274,10 @@ void fn_8024935C(void) {
     s32 enabled;
     s32 priority;
 
-    CriCreateThread4935C(lbl_80462210, fn_80249158, lbl_80462B90 + sizeof(lbl_80462B90), 0x1000, lbl_804621A8[1]);
-    CriCreateThread4935C(lbl_80463B90, fn_80249188, lbl_80463EA8 + sizeof(lbl_80463EA8), 0x2000, lbl_804621A8[3]);
-    CriCreateThread4935C(lbl_80465EA8, fn_80249230, lbl_804661C0 + sizeof(lbl_804661C0), 0x2000, lbl_804621A8[4]);
-    CriCreateThread4935C(lbl_80462530, fn_80249288, lbl_804681C0 + sizeof(lbl_804681C0), 0x2000, lbl_804621A8[6]);
+    CriCreateThread4935C(lbl_80462210, adxm_safe_proc, lbl_80462B90 + sizeof(lbl_80462B90), 0x1000, lbl_804621A8[1]);
+    CriCreateThread4935C(lbl_80463B90, adxm_vsync_proc, lbl_80463EA8 + sizeof(lbl_80463EA8), 0x2000, lbl_804621A8[3]);
+    CriCreateThread4935C(lbl_80465EA8, adxm_fs_proc, lbl_804661C0 + sizeof(lbl_804661C0), 0x2000, lbl_804621A8[4]);
+    CriCreateThread4935C(lbl_80462530, adxm_mwidle_proc, lbl_804681C0 + sizeof(lbl_804681C0), 0x2000, lbl_804621A8[6]);
     lbl_8046A1C0[0] = OSGetCurrentThread();
     if (lbl_804621A8[5] != 0x10) {
         enabled = OSDisableInterrupts();
@@ -304,8 +304,8 @@ void fn_802494A4(s32 arg0) {
     (void) lbl_803CE860[0];
     if (lbl_8046219C[0] == 0) {
         SVM_Init();
-        SVM_SetCbLock((s32) fn_80248F88, 0);
-        SVM_SetCbUnlock((s32) fn_80249034, 0);
+        SVM_SetCbLock((s32) adxm_lock, 0);
+        SVM_SetCbUnlock((s32) adxm_unlock, 0);
         if (arg0 == 0) {
             lbl_804621A8[5] = 0x10;
             lbl_804621A8[0] = 1;
@@ -335,7 +335,7 @@ void fn_802494A4(s32 arg0) {
         OSResumeThread(lbl_80463B90);
         OSResumeThread(lbl_80465EA8);
         OSResumeThread(lbl_80462530);
-        SVM_SetCbBdr(6, (void (*)(s32)) fn_8024909C, 0);
+        SVM_SetCbBdr(6, (void (*)(s32)) adxm_goto_mwidle_border, 0);
     }
     lbl_8046219C[0]++;
 }

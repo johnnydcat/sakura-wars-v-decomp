@@ -3,7 +3,7 @@
 #include "cri/sj.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_80240C18: first parameter of criProcess8026E334 */
-/* Obj80411F50: vtable lbl_80411F50 (CRI/text_80240C18.c) */
+/* Obj80411F50: vtable mfci_vtbl (CRI/text_80240C18.c) */
 #define Obj80411F50_MEMBERS \
     u8 f0; \
     u8 f1; \
@@ -79,13 +79,13 @@ s32 strtoul(s32 str, s32 *end, s32 base);
 
 u8 *mfCiGetInterface(void) {
     extern const volatile s32 lbl_803CD9D0;
-    extern void *lbl_80411F50[];
+    extern void *mfci_vtbl[];
 
     lbl_803CD9D0;
-    return ((u8 *)lbl_80411F50);
+    return ((u8 *)mfci_vtbl);
 }
 
-s32 fn_80240C2C(u8 *arg0, u8 **arg1, s32 arg2) {
+s32 mfci_str_to_uint_ptr(u8 *arg0, u8 **arg1, s32 arg2) {
     s32 var_r0;
     s32 var_r7;
     u8 temp_r6;
@@ -156,7 +156,7 @@ s32 mfCiGetFileSize(u8 *arg0) {
         }
     }
     p = arg0;
-    fn_80240C2C(arg0, &p, 0x10);
+    mfci_str_to_uint_ptr(arg0, &p, 0x10);
     if ((s8) *p != 0) {
         p += 1;
     }
@@ -214,7 +214,7 @@ cb=base->cb;
 if(cb) cb(base->cbarg,base->msg,0);
 }
 end=slot->f1C;
-fn_80240C2C(end,&end,16);
+mfci_str_to_uint_ptr(end,&end,16);
 if(*(s8*)end) end++;
 CriParseSize_80240D88(&end,&size);
 parsed=size;
@@ -345,7 +345,7 @@ cb=(void(*)(s32,u8*,void*))base->cb;
 if(cb) cb(base->cbarg,base->msg,0);
 }
 end=arg0->name;
-addr=fn_80240C2C(end,&end,16);
+addr=mfci_str_to_uint_ptr(end,&end,16);
 if(*(s8*)end)end++;
 CriParseSize_80240D88(&end,&size);
 n=arg0->bytes;
@@ -492,7 +492,7 @@ static inline s32 CriParseHex_80240CB8(MfCiWork *base, u8 *arg0) {
         }
     }
     p = arg0;
-    fn_80240C2C(arg0, &p, 0x10);
+    mfci_str_to_uint_ptr(arg0, &p, 0x10);
     if ((s8) *p != 0) {
         p += 1;
     }
@@ -565,4 +565,4 @@ __declspec(section ".rodata") Str803CD9D4 lbl_803CD9D4 = {
     "E1041002:not enough handle resource.(mfCiOpenEntry)"
 };
 
-__declspec(section ".data") void *lbl_80411F50[26] = { &mfCiExecServer, &mfCiEntryErrFunc, &mfCiGetFileSize, 0, &mfCiOpen, &mfCiClose, &mfCiSeek, &mfCiTell, &mfCiReqRd, 0, &mfCiStopTr, &mfCiGetStat, &mfCiGetSctLen, &mfCiSetSctLen, &mfCiGetNumTr, 0, 0, 0, 0, 0, 0, 0, 0, 0, &mfCiOptFn, 0 };
+__declspec(section ".data") void *mfci_vtbl[26] = { &mfCiExecServer, &mfCiEntryErrFunc, &mfCiGetFileSize, 0, &mfCiOpen, &mfCiClose, &mfCiSeek, &mfCiTell, &mfCiReqRd, 0, &mfCiStopTr, &mfCiGetStat, &mfCiGetSctLen, &mfCiSetSctLen, &mfCiGetNumTr, 0, 0, 0, 0, 0, 0, 0, 0, 0, &mfCiOptFn, 0 };

@@ -5,9 +5,9 @@
 #include "cri/svm.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8022E780: first parameter of criProcess8026E334 */
-/* ADXSTM_OBJ: first parameter of adxstmf_create, ADXSTM_BindFile, ADXSTM_GetStat, ADXSTM_Seek, ADXSTM_Tell, ADXSTM_SetBufSize, ADXSTM_SetReqRdSize, fn_8022FD58, fn_8022FDA0, ADXSTM_SetSj (merged: same object) */
+/* ADXSTM_OBJ: first parameter of adxstmf_create, ADXSTM_BindFile, ADXSTM_GetStat, ADXSTM_Seek, ADXSTM_Tell, ADXSTM_SetBufSize, ADXSTM_SetReqRdSize, fn_8022FD58, ADXSTM_GetFileSct, ADXSTM_SetSj (merged: same object) */
 /* ADXSTM_OBJ: first parameter of ADXSTM_BindFileNw, ADXSTM_ReleaseFileNw, ADXSTM_SetEos, ADXSTM_Start, ADXSTM_Start2, ADXSTM_StopNw (merged: same object) */
-/* ADXSTM_OBJ: first parameter of ADXSTM_ReleaseFile, fn_8022F00C, fn_8022F04C (merged: same object) */
+/* ADXSTM_OBJ: first parameter of ADXSTM_ReleaseFile, ADXSTM_IsOpened, fn_8022F04C (merged: same object) */
 /* ADXSTM_OBJ: first parameter of ADXSTM_Stop */
 /* ADXSTM_OBJ: first parameter of ADXSTM_EntryEosFunc, adxstmf_stat_exec, ADXSTMF_ExecHndl (merged: same object) */
 /* ADXSTM_OBJ: first parameter of ADXSTM_SetPause */
@@ -407,7 +407,7 @@ void ADXSTM_ReleaseFile(ADXSTM_OBJ *arg0) {
     ADXCRS_Leave();
 }
 
-s32 fn_8022F00C(ADXSTM_OBJ *arg0) {
+s32 ADXSTM_IsOpened(ADXSTM_OBJ *arg0) {
     if ((s8) arg0->release_req != 0) {
         return 1;
     }
@@ -849,7 +849,7 @@ void ADXSTM_ExecServer(void) {
     ADXCRS_Leave();
 }
 
-void fn_8022FC94(void) {
+void ADXSTM_ExecFsSvr(void) {
     void ADXCRS_Enter(void);
     void ADXCRS_Leave(void);
     void cvFsExecServer(void);
@@ -859,7 +859,7 @@ void fn_8022FC94(void) {
     ADXCRS_Leave();
 }
 
-void fn_8022FCBC(void) {
+void ADXSTM_ExecFsIdle(void) {
 
 }
 
@@ -895,7 +895,7 @@ s64 fn_8022FD58(ADXSTM_OBJ *arg0) {
     return value;
 }
 
-s32 fn_8022FDA0(ADXSTM_OBJ *arg0) {
+s32 ADXSTM_GetFileSct(ADXSTM_OBJ *arg0) {
     void ADXCRS_Enter(void);
     void ADXCRS_Leave(void);
     s32 value;

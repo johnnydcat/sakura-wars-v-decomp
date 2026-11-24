@@ -79,7 +79,7 @@ void fn_80271DE8(void);
 
 void fn_80271DEC(void);
 
-s32 fn_80272868(S8026E948 *arg0) {
+s32 SFHDS_GetMuxVerNum(S8026E948 *arg0) {
     if ((s32) arg0->f88 != 0) {
         return arg0->f90 + (arg0->f8C * 0x64);
     }
@@ -113,7 +113,7 @@ s32 SFD_IsVersionCompatible(M2C_UNK arg0, s32 arg1) {
 
 s32 SFD_Init(s32 *arg0) {
     void fn_8027B0F4(void);
-    void fn_8028678C(s32);
+    void UTY_InitTmr(s32);
     s32 fn_802729C4(s32 *);
     extern s32 lbl_80477258[];
     extern SFTRC_FN lbl_80414498;
@@ -129,7 +129,7 @@ s32 SFD_Init(s32 *arg0) {
     }
     g[0xCD] = 0x39B0;
     ((void **) g)[0xCE] = lbl_803D1870;
-    fn_8028678C(1);
+    UTY_InitTmr(1);
     SJRBF_Init();
     result = fn_802729C4(arg0);
     if (result == 0) {
@@ -201,10 +201,10 @@ s32 fn_802729C4(s32 *arg0)
 
 s32 fn_80272AA0(void) {
     M2C_UNK SJRBF_Finish(void);
-    s32 fn_8027C940(s32);
+    s32 SFD_Destroy(s32);
     void fn_8027E928(void *);
     s32 fn_8028072C(void **);
-    void fn_80286844(void);
+    void UTY_FinishTmr(void);
     extern SFD_TRACER *lbl_8047726C[];
     extern SFTRC_FN lbl_8041456C;
     extern SFLIB_WORK lbl_80477270;
@@ -227,7 +227,7 @@ s32 fn_80272AA0(void) {
     p = (s32 *) (lbl_80477270.hn);
     for (; i < 8; i++) {
         if (*p != 0) {
-            ret = fn_8027C940(*p);
+            ret = SFD_Destroy(*p);
         }
         p++;
     }
@@ -237,7 +237,7 @@ s32 fn_80272AA0(void) {
     fn_80270B68();
     fn_80271DEC();
     SJRBF_Finish();
-    fn_80286844();
+    UTY_FinishTmr();
     if (err != 0) {
         result = err;
     } else {
@@ -344,7 +344,7 @@ M2C_UNK SFLIB_UnlockCs(M2C_UNK *arg0) {
 
 void fn_8027B0F4(void);
 
-s32 fn_8027C940(s32 arg0);
+s32 SFD_Destroy(s32 arg0);
 
 void fn_8027E8C8(void *arg0, s32 arg1);
 
@@ -354,9 +354,9 @@ s32 fn_80280634(void *arg0, s32 arg1);
 
 s32 fn_8028072C(void **arg0);
 
-void fn_8028678C(s32 arg0);
+void UTY_InitTmr(s32 arg0);
 
-void fn_80286844(void);
+void UTY_FinishTmr(void);
 
 /* .rodata of this file (0x803D1870-0x803D1BD8), in ROM order; the names are the trace labels of the records in auto_data/data_80414498.c; after the code so that the functions see only their extern declarations */
 __declspec(section ".rodata") u8 lbl_803D1870[0x58] = "\nCRI SFD/WII Ver.2.119 Build:Oct 28 2009 11:37:54\n\0Append: MW4302 WII30Jul2008Patch04\n\0";

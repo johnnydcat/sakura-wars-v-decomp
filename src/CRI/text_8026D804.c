@@ -36,52 +36,52 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
-void fn_8026D804(void) {
+void MPSGET_Init(void) {
 
 }
 
-void fn_8026D808(void) {
+void MPSGET_Finish(void) {
 
 }
 
-s32 fn_8026D80C(MpvHandle *arg0, MpvInfo4 *arg1) {
-    s32 fn_8026DDDC(void *);
+s32 MPS_GetPackHd(MpvHandle *arg0, MpvInfo4 *arg1) {
+    s32 MPSLIB_CheckHn(void *);
     s32 fn_8026DCA4(void *, s32);
 
-    if (fn_8026DDDC(arg0) != 0) {
+    if (MPSLIB_CheckHn(arg0) != 0) {
         return fn_8026DCA4(NULL, 0xFF020201);
     }
     *arg1 = arg0->f18;
     return 0;
 }
 
-s32 fn_8026D884(MpvHandle *arg0, MpvInfo8 *arg1, s32 arg2) {
-    s32 fn_8026DDDC(void *);
+s32 MPS_GetSysHd(MpvHandle *arg0, MpvInfo8 *arg1, s32 arg2) {
+    s32 MPSLIB_CheckHn(void *);
     s32 fn_8026DCA4(void *, s32);
 
-    if (fn_8026DDDC(arg0) != 0) {
+    if (MPSLIB_CheckHn(arg0) != 0) {
         return fn_8026DCA4(NULL, 0xFF020202);
     }
     *arg1 = arg0->f48[arg2];
     return 0;
 }
 
-s32 fn_8026D930(MpvHandle *arg0, MpvInfo8 *arg1) {
-    s32 fn_8026DDDC(void *);
+s32 MPS_GetLastSysHd(MpvHandle *arg0, MpvInfo8 *arg1) {
+    s32 MPSLIB_CheckHn(void *);
     s32 fn_8026DCA4(void *, s32);
 
-    if (fn_8026DDDC(arg0) != 0) {
+    if (MPSLIB_CheckHn(arg0) != 0) {
         return fn_8026DCA4(NULL, 0xFF020202);
     }
     *arg1 = arg0->f28;
     return 0;
 }
 
-s32 fn_8026D9C8(MpvHandle *arg0, MpvInfo10 *arg1) {
-    s32 fn_8026DDDC(void *);
+s32 MPS_GetPketHd(MpvHandle *arg0, MpvInfo10 *arg1) {
+    s32 MPSLIB_CheckHn(void *);
     s32 fn_8026DCA4(void *, s32);
 
-    if (fn_8026DDDC(arg0) != 0) {
+    if (MPSLIB_CheckHn(arg0) != 0) {
         return fn_8026DCA4(NULL, 0xFF020203);
     }
     *arg1 = arg0->fA8;
@@ -90,5 +90,5 @@ s32 fn_8026D9C8(MpvHandle *arg0, MpvInfo10 *arg1) {
 
 s32 fn_8026DCA4(void *arg0, s32 arg1);
 
-s32 fn_8026DDDC(void *arg0);
+s32 MPSLIB_CheckHn(void *arg0);
 

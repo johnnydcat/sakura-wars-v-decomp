@@ -158,8 +158,8 @@ typedef struct SFD_STMCFG {
     /* 0x00 */ SFD_STMINFO info;
     /* 0x18 */ s32 w[4];
 } SFD_STMCFG;
-/* time queue of a stream record (SFD_STM.u.x.v.s.q): a ring of time entries (fn_8027D928 clears it,
- * fn_8027DA1C puts, fn_8027DB18 gets, fn_8027DC7C searches) */
+/* time queue of a stream record (SFD_STM.u.x.v.s.q): a ring of time entries (SFPTS_InitPtsQue clears it,
+ * SFPTS_WritePtsQue puts, SFPTS_ReadPtsQue gets, fn_8027DC7C searches) */
 typedef struct CriQueueEntry {
     /* 0x00 */ s64 time;  /* time stamp of the data (-1: none) */
     /* 0x08 */ s32 f8;    /* queue: address of the data in the stream buffer; hook record: the byte count */
@@ -192,7 +192,7 @@ typedef struct SFD_STM {
                     /* 0x1C */ s32 f1C;           /* bytes in it */
                     /* 0x20 */ struct SFD_X1758 *f20;
                     /* 0x24 */ s32 f24[10];
-                } r;                                  /* buffer record (fn_8026FF2C, fn_8027000C) */
+                } r;                                  /* buffer record (sfbuf_InitVfrmBuf, sfbuf_InitAringBuf) */
             } v;
             /* 0x4C */ s32 f4C;
             /* 0x50 */ s32 f50;
@@ -272,7 +272,7 @@ typedef struct SFD_HDRID {
     /* 0x0C */ const void *fC;
 } SFD_HDRID;
 
-/* external clock of the handle (SFD_OBJ.x1080, the time source fn_8027F518 reads through x107C) */
+/* external clock of the handle (SFD_OBJ.x1080, the time source sftim_GetTimeExtClock reads through x107C) */
 typedef struct SFD_EXTCLK {
     /* 0x00 */ s32 last;          /* last tick read (-5: none yet) */
     /* 0x04 */ s32 time;          /* accumulated time */
@@ -280,11 +280,11 @@ typedef struct SFD_EXTCLK {
     /* 0x0C */ s32 wrap;          /* tick counter wrap value */
 } SFD_EXTCLK;
 
-/* playback synchronisation object (0x1D0 bytes, SFD_OBJ.sync; fn_802813A4 clears and initialises it, fn_80281614 ..
+/* playback synchronisation object (0x1D0 bytes, SFD_OBJ.sync; SFTST_Create clears and initialises it, SFTST_SetMovaveRange ..
  * fn_802817A0 in text_802813A4.c drive it) */
-/* SFD creation parameters (0x50 bytes): the first parameter of fn_8027C31C / fn_8027C594, which copies it to the
+/* SFD creation parameters (0x50 bytes): the first parameter of SFD_Create / sfply_InitHn, which copies it to the
  * start of the new SFD_OBJ; MWSFD starts from one of its presets (CRI/data_803D11E8.c). f4 and f44 are printed
- * with %p by fn_8027C31C's trace (f44 = the work area, f48 = its size). */
+ * with %p by SFD_Create's trace (f44 = the work area, f48 = its size). */
 typedef struct S8027C31C {
     /* 0x00 */ u8 *f0;
     /* 0x04 */ s32 f4;
@@ -330,7 +330,7 @@ typedef struct SFD_SYNC {
     /* 0x1CC */ u8 pad1CC[0x4];
 } SFD_SYNC;
 
-/* 0xC-byte records handed to the stream-data hook lbl_80489FE4 (SFD_OBJ.x1368 / x1374) */
+/* 0xC-byte records handed to the stream-data hook SFPLY_SetPtsInfo (SFD_OBJ.x1368 / x1374) */
 typedef struct SFD_HOOKREC {
     /* 0x00 */ s32 f0;
     /* 0x04 */ s32 f4;
@@ -359,10 +359,10 @@ typedef struct SFMPS_WORK {
     /* 0x158 */ s32 f158;
 } SFMPS_WORK;
 
-/* MPEG video (MPV) transfer driver work (0x108 bytes, SFD_OBJ.mpv; tr[2].hn points to it; fn_8027939C creates it,
- * fn_802794C8 initialises it) */
+/* MPEG video (MPV) transfer driver work (0x108 bytes, SFD_OBJ.mpv; tr[2].hn points to it; SFMPV_Create creates it,
+ * sfmpv_InitInf initialises it) */
 typedef struct SFMPV_WORK {
-    /* 0x000 */ s32 f0;           /* the decoder handle (fn_80259F3C) */
+    /* 0x000 */ s32 f0;           /* the decoder handle (MPV_Create) */
     /* 0x004 */ s32 f4;
     /* 0x008 */ s32 f8;
     /* 0x00C */ s32 fC;
@@ -398,8 +398,8 @@ typedef struct SFD_X1268 {
     /* 0x2 */ s16 x02;            /* accumulated from the previous seen entry */
 } SFD_X1268;
 
-/* frame-buffer configuration (SFD_OBJ.x2780, 0x24 bytes): restored from the library copy by fn_80279DD0, saved back
- * by fn_80279E98 (fn_80279BE8 fills that copy); read by fn_80277C5C */
+/* frame-buffer configuration (SFD_OBJ.x2780, 0x24 bytes): restored from the library copy by SFMPVF_ReadGlobalMpvPara, saved back
+ * by SFMPVF_WriteGlobalMpvPara (fn_80279BE8 fills that copy); read by fn_80277C5C */
 typedef struct SFD_X2780 {
     /* 0x00 */ s32 x00;
     /* 0x04 */ s32 x04;
@@ -412,7 +412,7 @@ typedef struct SFD_X2780 {
     /* 0x20 */ s32 x20;           /* the frame buffer area (0: none) */
 } SFD_X2780;
 
-/* ADXT create parameters (7 words; the library default is lbl_80476180) */
+/* ADXT create parameters (7 words; the library default is sfadxt_para) */
 typedef struct SFADXT_PRM {
     /* 0x00 */ s32 f0;
     /* 0x04 */ s32 f4;
@@ -515,12 +515,12 @@ typedef struct SFD_HDRREC {
     /* 0xD10 */ s32 fD10;
     /* 0xD14 */ s32 fD14;
     /* 0xD18 */ u8 pD18[0x90];
-    /* 0xDA8 */ s32 fDA8;         /* frame rate in use (fn_8027E31C) */
+    /* 0xDA8 */ s32 fDA8;         /* frame rate in use (sfsee_UpdateEByteRate) */
     /* 0xDAC */ s32 fDAC;
     /* 0xDB0 */ s32 fDB0;
     /* 0xDB4 */ s32 fDB4;
     /* 0xDB8 */ u8 pDB8[0xC];
-    /* 0xDC4 */ s32 fDC4;         /* user frame rate settings (fn_8027E03C .. fn_8027E13C) */
+    /* 0xDC4 */ s32 fDC4;         /* user frame rate settings (SFD_SetFileSize .. SFD_SetByteRate) */
     /* 0xDC8 */ s32 fDC8;
     /* 0xDCC */ s32 fDCC;
     /* 0xDD0 */ s32 fDD0;
@@ -599,7 +599,7 @@ typedef struct SFD_OBJ {
             /* 0x094C */ u8 pad94C[0x14];
         };
     };
-    /* 0x0960 */ SFD_PLYINF plyinf;  /* player information (cleared by fn_8027C818) */
+    /* 0x0960 */ SFD_PLYINF plyinf;  /* player information (cleared by sfply_InitPlyInf) */
     /* 0x0A08 */ SFLIB_ERRINF err;  /* error callback state */
     /* 0x0A1C */ s32 cond[100];     /* conditions (SFD_SetCond) */
     /* 0x0BAC */ s32 cond_def[100]; /* their defaults */
@@ -623,11 +623,11 @@ typedef struct SFD_OBJ {
     /* 0x0D8C */ s32 xD8C;
     /* 0x0D90 */ s32 xD90;
     /* 0x0D94 */ s32 xD94;
-    /* 0x0D98 */ SFD_TIMEFN timefn[6]; /* time sources, indexed by condition 0xF (filled by fn_8027E92C) */
+    /* 0x0D98 */ SFD_TIMEFN timefn[6]; /* time sources, indexed by condition 0xF (filled by SFTIM_InitHn) */
     /* 0x0DB0 */ u8 padDB0[0x4];
     /* 0x0DB4 */ SFD_TIME tm;          /* time of the current picture */
     /* 0x0DD4 */ SFD_TREC trec[5];     /* time records */
-    /* 0x0EB0 */ SFD_TREC xEB0;     /* a time record (valid, time and rate read by fn_8027F204 / fn_8027F2D0) */
+    /* 0x0EB0 */ SFD_TREC xEB0;     /* a time record (valid, time and rate read by SFD_GetTime / SFTIM_GetTimeSub) */
     /* 0x0EDC */ s32 xEDC;
     /* 0x0EE0 */ s32 xEE0;
     /* 0x0EE4 */ u8 padEE4[0x4];
@@ -664,7 +664,7 @@ typedef struct SFD_OBJ {
     /* 0x1094 */ u8 pad1094[0x4];
     /* 0x1098 */ SFD_SYNC sync;       /* playback synchronisation */
     /* 0x1268 */ SFD_X1268 x1268[64]; /* picture-time ring */
-    /* 0x1368 */ SFD_HOOKREC x1368;   /* stream-data hook records (lbl_80489FE4) */
+    /* 0x1368 */ SFD_HOOKREC x1368;   /* stream-data hook records (SFPLY_SetPtsInfo) */
     /* 0x1374 */ SFD_HOOKREC x1374;
     /* 0x1380 */ s32 x1380;
     /* 0x1384 */ s32 x1384;
@@ -702,7 +702,7 @@ typedef struct SFD_OBJ {
     /* 0x2770 */ u64 x2770;
     /* 0x2778 */ s32 x2778;
     /* 0x277C */ f32 x277C;
-    /* 0x2780 */ SFD_X2780 x2780;     /* saved and restored with x27A4 / x27AC (fn_80279DD0, fn_80279E98) */
+    /* 0x2780 */ SFD_X2780 x2780;     /* saved and restored with x27A4 / x27AC (SFMPVF_ReadGlobalMpvPara, SFMPVF_WriteGlobalMpvPara) */
     /* 0x27A4 */ s32 x27A4[2];        /* the two work frames (fn_80277C5C) */
     /* 0x27AC */ s32 x27AC[16];        /* initial x08 of the frame slots */
     /* 0x27EC */ s32 x27EC;
