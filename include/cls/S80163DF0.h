@@ -12,7 +12,7 @@
     u8 pA8[0x4]; \
     s32 fAC; \
     u8 pB0[0x188]; \
-    void *f238; \
+    struct S801A67E0_f238 *f238; /* the unit's parameter block (cls/S801A67E0.h) */ \
     u8 p23C[0x218]; \
     u32 f454;
 typedef struct S80163DF0 { S80163DF0_MEMBERS } S80163DF0;

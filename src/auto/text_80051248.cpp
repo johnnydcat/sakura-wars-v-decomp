@@ -266,17 +266,12 @@ s32 AbkAction105_GetType(void) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct T_fn_80051530_p {
-    u32 f0;
-    u8 pad4[0x40];
-    u32 f44;
-} T_fn_80051530_p;
 
 void AbkAction105_CalcEnter(AbkAction105 *arg0) {
 void fn_800537EC(AbkAction105 *); s32 fn_80053948(AbkAction105 *); s32 fn_800539CC(AbkAction105 *);
 s32 IzHeap_Alloc(s32,s32,s32); f32 IzItoF(s32);
 u32 offset; f32 *values; f32 *previous;
-T_Obj803E6978_2C *initial;T_Obj803E6978_2C *data; struct {T_fn_80051530_p *p;} typeData; T_Obj803E6978_2C *tail;
+T_Obj803E6978_2C *initial;T_Obj803E6978_2C *data; struct {T_Obj803E6978_2C *p;} typeData; T_Obj803E6978_2C *tail;
 f32 *p;
 u32 startFrame, endFrame;
 s32 kind,i,count; s32 trackIndex; T_Obj803E6978_2C *trackData; s32 allocationSize;
@@ -284,7 +279,7 @@ f32 duration; f32 frameTime;
 u32 swapWord; f32 swapRaw; u32 off; u32 w2; u32 u2; f32 v2;
 if(arg0->f0&0x40000000)return;
 initial=arg0->f2C;
-S800241D8 *res=(S800241D8 *)arg0->f28; /* AbkAction105.f28 is void * in the header */
+S800241D8 *res=arg0->f28;
 count=(s32)ABDA_SWAP32(res->f30->f0);
 if((s32)SwapU32_80048E44(initial->fAC)==1){
 arg0->f90=SwapU32_80048E44(initial->fC0);
@@ -317,7 +312,7 @@ if(!arg0->f34)goto fail;
 fn_800537EC(arg0);
 arg0->f30=fn_800241D8(arg0->f28);
 if(!arg0->f30)goto fail;
-typeData.p=(T_fn_80051530_p *)arg0->f2C;
+typeData.p=arg0->f2C;
 arg0->f7C=SwapU32_80048E44(typeData.p->f44);
 kind=(s32)SwapU32_80048E44(typeData.p->f0);
 if(kind==0)goto type0; /* goto ladder: a switch compiles to a different compare sequence */

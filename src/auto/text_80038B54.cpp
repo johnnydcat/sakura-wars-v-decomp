@@ -209,7 +209,6 @@ static inline f32 SwapF32v_800376C4(f32 x) {
     return *(f32 *)&u;
 }
 
-typedef struct { f32 r, g, b, a; } ColF_8003E18C;
 
 static inline u32 PackColor8003AC5C(const ColF_8003E18C *c) {
 u32 rg=(u8)(s32)(lbl_805711C4[0]*c->r);
@@ -891,7 +890,7 @@ void **keys;
 f32 *prev,*next;
 f32 t,b,g,r,a; f32 cb,cg,cr,ca;
 u32 mode;
-if(abda_swap32s(data->f64)==1)return PackColor8003AC5C((ColF_8003E18C*)arg0->f28);
+if(abda_swap32s(data->f64)==1)return PackColor8003AC5C(&arg0->f28->f0);
 count=abda_swap32s(*(u32*)data->fD4);
 if(count==1||arg0->fAC<lbl_805711CC[0]) {
 UnpackColor8003AC5C(&color,arg0->fC4);
@@ -915,10 +914,10 @@ done:
 mode=arg0->f2C->f64;
 if(abda_swap32s(mode)==2){
 cb=color.b;cg=color.g;cr=color.r;ca=color.a;
-CombineColorShared8003AC5C(&color,&other,ca,cb,cg,cr,PackColor8003AC5C((ColF_8003E18C*)arg0->f28),0);
+CombineColorShared8003AC5C(&color,&other,ca,cb,cg,cr,PackColor8003AC5C(&arg0->f28->f0),0);
 }else if(abda_swap32s(mode)==3){
 cb=color.b;cg=color.g;cr=color.r;ca=color.a;
-CombineColorShared8003AC5C(&color,&other,ca,cb,cg,cr,PackColor8003AC5C((ColF_8003E18C*)arg0->f28),1);
+CombineColorShared8003AC5C(&color,&other,ca,cb,cg,cr,PackColor8003AC5C(&arg0->f28->f0),1);
 }
 if(abda_swap32s(mode)!=0){
 if(color.a>lbl_805711C8[0])color.a=lbl_805711C8[0];

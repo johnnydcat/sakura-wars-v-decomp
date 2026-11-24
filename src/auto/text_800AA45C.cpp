@@ -402,9 +402,9 @@ void GnuDebugConsole_CreateParts(GnuDebugConsole *arg0) {
   GnuParts_ctor(p);
   p->f10=GnuDebugConsoleBg_vtbl;
  }
- arg0->f4C=(GnuDebugConsole_f4C *)p;
+ arg0->f4C=(GnuDebugConsole_f3C *)p;
  GnuParts_SetParent(p,arg0->f50);
- q=(GnuDebugConsole_f3C *)arg0->f4C;
+ q=arg0->f4C;
  q->fB4=-1.0f;
  q->fA4=-1.0f;
  q->fF0|=0x80000000;

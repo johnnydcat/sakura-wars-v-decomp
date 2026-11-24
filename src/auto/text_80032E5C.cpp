@@ -187,7 +187,7 @@ void AbkAction501_CalcEnter(AbkAction501 *arg0) {
  f32 t;
  s32 n;
  if (arg0->f0 & 0x40000000) return;
- arg0->f4C = (Obj803E59E0_f4C *)arg0->f28->f30;
+ arg0->f4C = arg0->f28->f30;
  fn_80033738(arg0);
  t = arg0->fD0 * AbkAction_GetLocalTime(arg0) + arg0->f40;
  arg0->f40 = t;

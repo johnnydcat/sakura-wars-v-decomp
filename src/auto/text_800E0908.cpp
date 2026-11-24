@@ -59,7 +59,7 @@ M2C_UNK IzHeap_Free(s32, s32, s32);
 M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
 
-M2C_UNK GnkMainHeapFree(s32, s32);
+M2C_UNK GnkMainHeapFree(void *, s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -74,7 +74,7 @@ void *GnkPadClient_ctor(void *,s32);
 void *IzFile_ctor(void *,const char *,s32,s32);
 s32 IzFile_IsError(void *);
 void IzFile_Open(void *);
-void IzFile_Read(void *,s32,s32,s32);
+void IzFile_Read(void *,void *,s32,s32);
 s32 IzFile_GetSize(void *);
 
 extern u8 GnuMovie_vtbl[];
@@ -142,9 +142,9 @@ void SysStrap_Phase2Pre(SysStrap *arg0) {
     s32 IzFile_IsError(void *);
     void IzFile_Open(void *);
     s32 IzFile_GetSize(void *);
-    s32 GnkMainHeapAlloc(s32, s32);
-    void IzFile_Read(void *, s32, s32, s32);
-    M2C_UNK TPLBind(s32);
+    S802B8B90 *GnkMainHeapAlloc(s32, s32);
+    void IzFile_Read(void *, void *, s32, s32);
+    M2C_UNK TPLBind(S802B8B90 *);
 
     u8 buf[0x20];
     u8 buf2[0x20];
@@ -183,7 +183,7 @@ void SysStrap_Phase2Pre(SysStrap *arg0) {
         p = p->f0_1;
         w = (p != 0) ? (p->f4 & 0x80000000) : 0;
         if (w != 0) break;
-        DCFlushRange((void *)arg0->f54, (u32)arg0->f50);
+        DCFlushRange(arg0->f54, (u32)arg0->f50);
         TPLBind(arg0->f54);
         resource = (VAtC*)arg0->f4C;
         if(resource) resource->v01(1);
@@ -222,7 +222,7 @@ void SysStrap_Phase2Pre(SysStrap *arg0) {
         p = p->f0_1;
         w = (p != 0) ? (p->f4 & 0x80000000) : 0;
         if (w != 0) break;
-        DCFlushRange((void *)arg0->f54, (u32)arg0->f50);
+        DCFlushRange(arg0->f54, (u32)arg0->f50);
         TPLBind(arg0->f54);
         resource = (VAtC*)arg0->f4C;
         if(resource) resource->v01(1);
@@ -299,8 +299,8 @@ M2C_UNK GXLoadTexObj(M2C_UNK *, M2C_UNK);
 void SysStrap_Phase3Pre(SysStrap *arg0) {
 M2C_UNK sp8[8]; u8 a; s16 width, height;
 if(arg0->f60) {
-if(arg0->f64==0) SysStrap_InitTexObj(sp8,(S802B8B90 *)arg0->f58,0);
-else SysStrap_InitTexObj(sp8,(S802B8B90 *)arg0->f5C,0);
+if(arg0->f64==0) SysStrap_InitTexObj(sp8,arg0->f58,0);
+else SysStrap_InitTexObj(sp8,arg0->f5C,0);
 SysStrap_SetupGX(); GXLoadTexObj(sp8,0); GXBegin(0x80,0,4);
 DrawVertexE1084(0,0,&arg0->f68);
 DrawVertexE1084(640,0,&arg0->f68);

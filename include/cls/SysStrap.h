@@ -12,9 +12,9 @@
     struct GnkPadClient *f48; \
     struct IzFile *f4C; \
     s32 f50; \
-    s32 f54; \
-    s32 f58; \
-    s32 f5C; \
+    struct S802B8B90 *f54; /* the TPL file being loaded (f50 bytes; TPLBind) */ \
+    struct S802B8B90 *f58; /* the two bound TPL files (SysStrap_InitTexObj; f64 selects) */ \
+    struct S802B8B90 *f5C; \
     s32 f60; \
     s32 f64; \
     u8 f68;

@@ -542,7 +542,7 @@ void *SysCoop_ctor(SysCoop *arg0,void *arg1,s32 arg2,s32 arg3) {
  arg0->f3C=0;
  arg0->f40 = 0;
  arg0->f44=arg2;
- arg0->f48=arg3;
+ arg0->f48=(Obj803ECB10 *)arg3;
  arg0->f4C=0;
  arg0->f50=0;
  arg0->f54=0;
@@ -610,7 +610,7 @@ p=(GnkTaskV *)arg0->f40;
 arg0->f10=SysCoop_vtbl;
 if(p) {delete p; arg0->f40=0;}
 q=(DelObjC *)arg0->f58;
-if(q) {delete q; arg0->f58 = (s32)0;}
+if(q) {delete q; arg0->f58 = 0;}
 if(arg0->f60) {
 GnkBufferHeapFree(arg0->f60);
 arg0->f60=0;
@@ -678,21 +678,21 @@ void SysCoop_Phase2Pre(T_SysCoop_Phase2Pre_input *input) {
         if (q) { delete q; arg0->f58 = 0; }
         p = (IzFile *)GnkNew(0x10);
         if (p) p = (IzFile *)IzFile_ctor(p, lbl_803B9CB0.s0, (s32)(lbl_803B9CB0.s17), 0);
-        arg0->f58 = (s32)(p);
+        arg0->f58 = p;
         if (IzFile_IsError(p)) {
             arg0->f4 |= 0x40000000;
             arg0->f34 = 0xD;
             break;
         }
-        IzFile_Open(((void *)arg0->f58));
+        IzFile_Open(arg0->f58);
         arg0->f34 = 2;
     case 2:
-        if (IzFile_IsError(((void *)arg0->f58))) {
+        if (IzFile_IsError(arg0->f58)) {
             arg0->f4 |= 0x40000000;
             arg0->f34 = 0xD;
             break;
         }
-        p = (IzFile *)arg0->f58;
+        p = arg0->f58;
         if ((p->f0 ? p->f0->f4 & 0x80000000 : 0) != 0) break;
         a = IzFile_GetSize(p);
         arg0->f5C = (void *)(a);
@@ -708,10 +708,10 @@ void SysCoop_Phase2Pre(T_SysCoop_Phase2Pre_input *input) {
             arg0->f34 = 0xD;
             break;
         }
-        IzFile_Read(((void *)arg0->f58), a, 0, 0);
+        IzFile_Read(arg0->f58, a, 0, 0);
         arg0->f34 = 3;
     case 3:
-        if (IzFile_IsError(((void *)arg0->f58))) {
+        if (IzFile_IsError(arg0->f58)) {
             arg0->f4 |= 0x40000000;
             arg0->f34 = 0xD;
             break;
@@ -806,8 +806,8 @@ void SysCoop_Phase2Pre(T_SysCoop_Phase2Pre_input *input) {
         }
         if (pad & 0xC0) {
             SysRequestAdvSE(4, 0, 0);
-            if (arg0->f64 == 0) SysCaution_ReqCmdPrint(((void *)arg0->f48), 0, 0x14);
-            else SysCaution_ReqCmdPrint(((void *)arg0->f48), 0, 0x15);
+            if (arg0->f64 == 0) SysCaution_ReqCmdPrint(arg0->f48, 0, 0x14);
+            else SysCaution_ReqCmdPrint(arg0->f48, 0, 0x15);
             arg0->f34 = 0xC;
             arg0->f38 = 0x1E;
             break;
@@ -854,10 +854,10 @@ void SysCoop_Phase2Pre(T_SysCoop_Phase2Pre_input *input) {
     case 12:
         fn_800CC62C(arg0);
         {
-            Obj803ECB10 *child = (Obj803ECB10 *)arg0->f48;
+            Obj803ECB10 *child = arg0->f48;
             if (child->f4 & 0x80000000) break;
         }
-        SysCaution_ReqCmdClose(arg0->f48);
+        SysCaution_ReqCmdClose((s32)arg0->f48);
         SysRequestAdvSE(5, 0, 0);
         arg0->f34 = 7;
         arg0->f38 = 0x1E;

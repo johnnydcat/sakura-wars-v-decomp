@@ -167,7 +167,6 @@ static inline f32 SwapF32v_800376C4(f32 x) {
     return *(f32 *)&u;
 }
 
-typedef struct { f32 r, g, b, a; } ColF_8003E18C;
 
 static inline void SetColF_8003E18C(ColF_8003E18C *c, f32 a, f32 r, f32 g, f32 b) {
     c->a = a; c->r = r; c->g = g; c->b = b;
@@ -714,10 +713,10 @@ done:
     mode = arg0->f2C->f48;
     if (abda_swap32s(mode) == 2) {
         cb = color.b; cg = color.g; cr = color.r; ca = color.a;
-        CombineColorShared8003E18C(&color, &tmpc, ca, cb, cg, cr, PackColor8003E18C((ColF_8003E18C *)arg0->f28), 0);
+        CombineColorShared8003E18C(&color, &tmpc, ca, cb, cg, cr, PackColor8003E18C(&arg0->f28->f0), 0);
     } else if (abda_swap32s(mode) == 3) {
         cb = color.b; cg = color.g; cr = color.r; ca = color.a;
-        CombineColorShared8003E18C(&color, &tmpc, ca, cb, cg, cr, PackColor8003E18C((ColF_8003E18C *)arg0->f28), 1);
+        CombineColorShared8003E18C(&color, &tmpc, ca, cb, cg, cr, PackColor8003E18C(&arg0->f28->f0), 1);
     }
     if (abda_swap32s(mode) != 0) {
         if (color.a > lbl_80571234[0]) color.a = lbl_80571234[0];
@@ -1014,7 +1013,7 @@ void fn_8003F57C(AbkAction103 *arg0) {
             base[i].f58 = base + (u32) (i + 1);
         }
     }
-    arg0->fA0 = (Obj803E5C58_f9C *)arg0->f98;
+    arg0->fA0 = arg0->f98;
     arg0->f9C = 0;
 }
 Obj803E5C58_f9C *AbkAction103_PopFree(AbkAction103 *arg0) {

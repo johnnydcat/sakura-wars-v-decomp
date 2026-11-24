@@ -175,7 +175,7 @@ void AbkAction500_CalcEnter(AbkAction500 *arg0) {
     if (arg0->f0 & 0x40000000) {
         return;
     }
-    arg0->f54 = (struct T_Obj803E5B20_54 *)arg0->f28->f30;
+    arg0->f54 = arg0->f28->f30;
     fn_80035C10(arg0, 1);
 }
 

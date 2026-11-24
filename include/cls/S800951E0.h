@@ -7,6 +7,6 @@
     u8 p8[0x60]; \
     void *f68; \
     u8 p6C[0x50]; \
-    void *fBC;
+    struct S803AF2B4_f8 *fBC; /* the message text (reference-counted string, IzStringRep_Create) */
 typedef struct S800951E0 { S800951E0_MEMBERS } S800951E0;
 #endif

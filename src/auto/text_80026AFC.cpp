@@ -202,7 +202,6 @@ static inline f32 SwapF32v_800376C4(f32 x) {
     return *(f32 *)&u;
 }
 
-typedef struct { f32 r, g, b, a; } ColF_8003E18C;
 
 static inline void SetColF_8003E18C(ColF_8003E18C *c, f32 a, f32 r, f32 g, f32 b) {
     c->a = a; c->r = r; c->g = g; c->b = b;

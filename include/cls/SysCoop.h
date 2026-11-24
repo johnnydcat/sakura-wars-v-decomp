@@ -64,11 +64,11 @@ typedef struct SysContinue { Obj803ECC30_MEMBERS } SysContinue;
     s32 f3C; \
     struct GnkPadClient *f40; \
     s32 f44; /* id */ \
-    s32 f48; \
+    struct Obj803ECB10 *f48; /* the SysCaution dialog (SysCaution_ReqCmdPrint / ReqCmdClose) */ \
     struct IzFile *f4C; /* made by SysDiamantePlayer_ctor */ \
     s32 f50; \
     union { s32 f54; struct VMotion *f54_m; }; /* the motion object (SysDiamantePlayer_CreatePlayer; C++ class VMotion of auto/text_800CA060.cpp) */ \
-    s32 f58; \
+    struct IzFile *f58; /* IzFile_ctor */ \
     void *f5C; \
     void *f60; \
     s32 f64; \

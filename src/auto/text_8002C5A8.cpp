@@ -36,7 +36,6 @@ typedef struct AbkAction351 { Obj803E56A0_MEMBERS } AbkAction351;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E5620_f28 Obj803E5620_f28;
 typedef struct Obj803E5620_f20 Obj803E5620_f20;
-typedef struct Obj803E5660_f2C Obj803E5660_f2C;
 #define Obj803E5620_f28_MEMBERS \
     u8 p0[0x4C]; \
     s32 f4C;
@@ -45,15 +44,11 @@ struct Obj803E5620_f28 { Obj803E5620_f28_MEMBERS };
     u8 p0[0x64]; \
     s32 f64;
 struct Obj803E5620_f20 { Obj803E5620_f20_MEMBERS };
-#define Obj803E5660_f2C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj803E5660_f2C { Obj803E5660_f2C_MEMBERS };
 extern void *AbkAction353_vtbl[16];
 extern void *AbkAction350_vtbl[16];
 extern void *AbkAction351_vtbl[16];
 
-extern s32 gHyCurrentEnv;
+extern S80362C34 *gHyCurrentEnv;
 
 extern s32 gAbkWorkHeap;
 
@@ -92,7 +87,7 @@ s32 AbkLightServer_GetStackDepth(void *arg0);
 
 void AbkLightServer_ApplyLight(void *arg0, s32 arg1);
 
-void AbkLightServer_FreeLight(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void AbkLightServer_FreeLight(s32 arg0, S80362C34 *arg1, s32 arg2, s32 arg3);
 s32 AbkLightServer_GetLight(s32 arg0, s32 arg1);
 
 M2C_UNK AbkAction_dtor(void *arg0, s32 arg1);
@@ -191,8 +186,7 @@ void *AbkAction350_ctor(AbkAction350 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
     arg0->f34 = 0;
     arg0->f38 = -1;
     arg0->f14 |= 0x40;
-    Obj803E5660_f2C *vObj803E5660_f2C = (Obj803E5660_f2C *)arg0->f2C;
-    raw = vObj803E5660_f2C->f4;
+    raw = arg0->f2C->f4;
     if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) >= 8) {
         arg0->f0 |= 0x40000000;
         return arg0;
@@ -235,7 +229,7 @@ s32 AbkAction350_GetType(void) {
 }
 
 void AbkAction350_DrawUpdate(AbkAction350 *arg0) {
-    extern s32 gHyCurrentEnv;
+    extern S80362C34 *gHyCurrentEnv;
     s32 AbkLightServer_GetLight(s32, s32);
     void AbkAction350_AcquireLight(AbkAction350 *);
     M2C_UNK HyLight_SetType(void *, M2C_UNK);
@@ -250,11 +244,11 @@ void AbkAction350_DrawUpdate(AbkAction350 *arg0) {
     }
     h = (void *)AbkLightServer_GetLight(arg0->f20->f64, arg0->f28->f4C);
     arg0->f30 = gHyCurrentEnv;
-    raw = *(u32 *)arg0->f2C;
+    raw = arg0->f2C->f0;
     switch ((s32)ABDA_SWAP32(raw)) {
     case 0:
         HyLight_SetType(h, 0);
-        SetAll_800222C8((S80362C34 *)arg0->f30, (s32)h);
+        SetAll_800222C8(arg0->f30, (s32)h);
         return;
     case 1:
         HyLight_SetType(h, 2);
@@ -266,7 +260,7 @@ void AbkAction350_DrawUpdate(AbkAction350 *arg0) {
         HyLight_SetType(h, 6);
         break;
     }
-    SetSlot_800222C8((S80362C34 *)arg0->f30, arg0->f28->f4C, (s32)h);
+    SetSlot_800222C8(arg0->f30, arg0->f28->f4C, (s32)h);
 }
 
 void AbkAction350_CalcHold(AbkAction350 *arg0) {

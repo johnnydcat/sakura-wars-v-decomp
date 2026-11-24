@@ -6,6 +6,7 @@ typedef struct S_fn_80163FB0_arg0 {
     char f34[0x4];
 } S_fn_80163FB0_arg0;
 #include "cls/S80163DF0.h"
+#include "cls/S801A67E0.h"
 #include "cls/GnkTask.h"
 #include "cls/GnuParts.h"
 #include "cls/Obj803EC830.h"
@@ -27,11 +28,6 @@ extern "C" {
     s32 f58;
 typedef struct SlgArmsSmallNC { Obj804033D0_MEMBERS } SlgArmsSmallNC;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80163DF0_f238 S80163DF0_f238;
-#define S80163DF0_f238_MEMBERS \
-    u8 p0[0x20]; \
-    u32 f20;
-struct S80163DF0_f238 { S80163DF0_f238_MEMBERS };
 
 typedef struct ResourceUpdate64154 { u32 unk0, flags; u8 pad8[0x40]; s32 state; void *child; void **items; u32 count; s32 *keys; } ResourceUpdate64154;
 
@@ -53,7 +49,7 @@ s32 SlgArmsSmallNC_FindMaterial(SlgArmsSmallNC *arg0, u32 arg1);
 void fn_80164EF0(void *arg0);
 
 void *SlgArmsSmallNCCreateInst(S80163DF0 *arg0, s32 arg1) {
-    S80163DF0_f238 *arg0_f238p = (S80163DF0_f238 *)arg0->f238;
+    S801A67E0_f238 *arg0_f238p = arg0->f238;
     s32 GnuSpriteParts_GetActionCount(void *);
     void *SlgArmsSprite_ctor(void *, s32, s32);
     s32 fn_801C173C(void *);

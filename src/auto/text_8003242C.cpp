@@ -4,17 +4,12 @@
 #include "cpp/GnkTask.hpp"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E59A0_f28 Obj803E59A0_f28;
 typedef struct T_Obj803E59A0_30_fC T_Obj803E59A0_30_fC;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 typedef struct T_fn_80032560_node T_fn_80032560_node;
 typedef struct T_fn_80032A50_arg2 T_fn_80032A50_arg2;
 typedef struct T_8003242C_11 T_8003242C_11;
 typedef struct T_8003242C_12 T_8003242C_12;
-#define Obj803E59A0_f28_MEMBERS \
-    u8 p0[0x30]; \
-    struct Obj803E59A0_f3C *f30;
-struct Obj803E59A0_f28 { Obj803E59A0_f28_MEMBERS };
 #define T_Obj803E59A0_30_fC_MEMBERS \
     u8 p0[0x4]; \
     struct T_8003242C_12 **f4;
@@ -341,7 +336,7 @@ void AbkAction614_CalcEnter(AbkAction614 *arg0) {
  u32 raw;
  s32 i, j;
  arg0->f44 = -1;
- vObj803E59A0_f28 = (Obj803E59A0_f28 *)arg0->f28;
+ vObj803E59A0_f28 = arg0->f28;
  arg0->f3C = vObj803E59A0_f28->f30;
  raw = arg0->f2C->f0->f0;
  arg0->f40 = ABDA_SWAP32(raw);

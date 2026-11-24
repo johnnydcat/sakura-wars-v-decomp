@@ -45,7 +45,7 @@ typedef struct T_S801B27DC_1A8 { T_S801B27DC_1A8_MEMBERS } T_S801B27DC_1A8;
     u8 p1EC[0x30]; \
     struct GnuMdlInfo *f21C; /* motion resource table */ \
     u8 p220[0x18]; \
-    void *f238; \
+    struct S801A67E0_f238 *f238; /* the unit's parameter block (cls/S801A67E0.h) */ \
     u8 p23C[0x290]; \
     s32 f4CC;
 typedef struct S801B27DC { S801B27DC_MEMBERS } S801B27DC;

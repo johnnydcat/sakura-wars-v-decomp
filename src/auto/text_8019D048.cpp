@@ -8,6 +8,7 @@
 #include "cls/SlgMain.h"
 #include "cls/SlgUnitSys.h"
 #include "cls/S800951E0.h"
+#include "cls/S803AF2B4.h"
 #include "cpp/GnkTask.hpp"
 #include "cpp/SlgUnit.hpp"
 typedef struct StrPool_803C2878 { char s0[27]; char s1B[20]; char s2F[32]; char s4F[33]; char s70[34]; char s92[43]; char sBD[54]; char sF3[29]; } StrPool_803C2878;
@@ -828,13 +829,13 @@ s32 fn_8020923C(void);
 M2C_UNK GnkErrorf(char*,...);
 void SlgMesWin_EndDisplay(SlgMesWin *);
 s32 strlen(const char*);
-void *IzStringRep_Create(void*,const char*,s32,s32);
+S803AF2B4_f8 *IzStringRep_Create(void*,const char*,s32,s32);
 s32 sp2C,sp28,sp24,sp20,sp1C;
 f32 sp18;
 s32 sp14,sp10,spC,sp8;
 T_fn_8019E22C_entry *entry;
-S800951E0_fBC *old;
-void *result;
+S803AF2B4_f8 *old;
+S803AF2B4_f8 *result;
 char *text;
 s32 index,list,resource,len;
 s32 list2,index2,mode;
@@ -845,14 +846,14 @@ if(arg0->f58==1)goto start; /* goto ladder: a switch compiles to a different com
 if(arg0->f58==2)goto wait;
 goto update;
 start: {
-task=(S800951E0 *)MrsGetUnit(0x1002);
+task=MrsGetUnit(0x1002);
 sp20=arg0->f54;sp24=arg0->f50;sp28=arg0->f4C;sp2C=0;
 MrsUnit_PostCommand4(task,0x10021002,&sp2C,&sp28,&sp24,&sp20);
 arg0->f58=2;
 
 }
 wait: {
-task=(S800951E0 *)MrsGetUnit(0x1002);
+task=MrsGetUnit(0x1002);
 if(!(task->f4&0x80000000)){
 sp18=0.0f;sp1C=0;
 MrsUnit_PostCommand2(task,0x10021000,&sp1C,&sp18);
@@ -889,9 +890,9 @@ goto finish;
 show: {
 index2=arg0->f68;arg0->f4&=~1;list2=arg0->f64;
 if(index2>=0 && (u32)index2<GnuGtpa_GetCount(list2)){
-task=(S800951E0 *)MrsGetUnit(0x1000);
+task=MrsGetUnit(0x1000);
 text=(char*)GnuGtpa_GetString(list2,arg0->f68);
-old=(S800951E0_fBC *)task->fBC;
+old=task->fBC;
 if(old && --old->f8==0)IzFree(old,0);
 if(text && *text){
 len=strlen(text);

@@ -5,6 +5,9 @@
     u32 f0; \
     void *f4;
 typedef struct AbkAction { Obj803E5180_MEMBERS } AbkAction;
+/* ColF_8003E18C: a colour as four floats (the AbkAction colour tracks: fn_8003AC5C / fn_8003E18C interpolate it and
+   pack it to RGBA8; the resource's base colour is the first one of T_Obj803E5BE0_28 / T_Obj803E5C58_28) */
+typedef struct ColF_8003E18C { f32 r, g, b, a; } ColF_8003E18C;
 /* S80022E70: an AbkAction-family object as the shared helpers see it: f14 flags (fn_80022E60 sets / fn_80022E70
    tests bit 0x20), f1C the next object of the parent's chain (AbkAction711.f1C / .f30 walk it) */
 typedef struct S80022E70 {
@@ -196,7 +199,7 @@ typedef struct Obj803E52A0_pair { f32 f0; f32 f4; f32 f8; f32 fC; f32 f10; u32 f
     u8 p18[0x8]; \
     s32 f20; \
     struct T_Obj803E52A0_24 *f24; \
-    void *f28; \
+    struct S800241D8 *f28; /* resource (fn_800241D8) */ \
     struct T_Obj803E52A0_2C *f2C; \
     union { Obj803E52A0_pair *f30; Obj803E52A0_vtx *f30_v; }; /* f5C vertices */ \
     s32 f34; \
@@ -350,6 +353,11 @@ typedef struct T_Obj803E5660_28 { T_Obj803E5660_28_MEMBERS } T_Obj803E5660_28;
     s32 f64;
 typedef struct T_Obj803E5660_20 { T_Obj803E5660_20_MEMBERS } T_Obj803E5660_20;
 /* AbkAction350: vtable AbkAction350_vtbl (auto/text_8002C5A8.cpp); ctor/dtor AbkAction350_ctor, AbkAction350_dtor; alloc size 0x3C; base AbkAction */
+/* Obj803E5660_f2C: what AbkAction350.f2C points to (big-endian words: f0 the light type) */
+typedef struct Obj803E5660_f2C {
+    u32 f0;
+    u32 f4;
+} Obj803E5660_f2C;
 #define Obj803E5660_MEMBERS \
     Obj803E5180_MEMBERS \
     u8 p8[0xC]; \
@@ -358,8 +366,8 @@ typedef struct T_Obj803E5660_20 { T_Obj803E5660_20_MEMBERS } T_Obj803E5660_20;
     struct T_Obj803E5660_20 *f20; \
     u8 p24[0x4]; \
     struct T_Obj803E5660_28 *f28; \
-    void *f2C; \
-    s32 f30; \
+    struct Obj803E5660_f2C *f2C; \
+    struct S80362C34 *f30; /* the environment the light is set in (gHyCurrentEnv) */ \
     s32 f34; \
     s32 f38;
 typedef struct AbkAction350 { Obj803E5660_MEMBERS } AbkAction350;
@@ -416,7 +424,7 @@ typedef struct Obj803E56E0_vtx {
     u8 pC[0x8]; \
     s32 f14; \
     u8 p18[0x10]; \
-    void *f28; /* resource handle (fn_800241D8) */ \
+    struct S800241D8 *f28; /* resource handle (fn_800241D8) */ \
     struct Obj803E56E0_f2C *f2C; \
     s32 f30; \
     struct Obj803E56E0_vtx *f34; /* vertex buffer */ \
@@ -559,11 +567,16 @@ typedef struct Obj803E59A0_f3C {
     u32 **f4;
 } Obj803E59A0_f3C;
 /* AbkAction614: vtable AbkAction614_vtbl (auto/text_8003242C.cpp); ctor/dtor AbkAction614_ctor, AbkAction614_dtor; alloc size 0x4C; base AbkAction */
+/* Obj803E59A0_f28: the resource AbkAction614.f28 points to (fn_800241D8), as AbkAction614 uses it: f30 its id table */
+typedef struct Obj803E59A0_f28 {
+    u8 p0[0x30];
+    struct Obj803E59A0_f3C *f30;
+} Obj803E59A0_f28;
 #define Obj803E59A0_MEMBERS \
     Obj803E5180_MEMBERS \
     void *f8; \
     u8 pC[0x1C]; \
-    void *f28; \
+    struct Obj803E59A0_f28 *f28; /* resource (fn_800241D8) */ \
     struct T_Obj803E59A0_2C *f2C; \
     struct T_Obj803E59A0_30 *f30; \
     struct Obj803E59A0_f34 *f34; \
@@ -608,7 +621,7 @@ typedef struct T_Obj803E59E0_2C { T_Obj803E59E0_2C_MEMBERS } T_Obj803E59E0_2C;
     s32 f20; \
     u8 p24[0x8]; \
     s32 f2C; \
-    s32 f30; \
+    struct Obj803E59E0_f4C *f30; /* AbkAction501_CalcEnter keeps it in f4C */ \
     u8 p34[0x22]; \
     u16 f56;
 typedef struct T_Obj803E59E0_28 { T_Obj803E59E0_28_MEMBERS } T_Obj803E59E0_28;
@@ -727,7 +740,7 @@ typedef struct T_T_Obj803E5B20_28_28 { T_T_Obj803E5B20_28_28_MEMBERS } T_T_Obj80
     u8 p24[0x4]; \
     struct T_T_Obj803E5B20_28_28 *f28; \
     s32 f2C; \
-    s32 f30; \
+    struct T_Obj803E5B20_54 *f30; /* AbkAction500_CalcEnter keeps it in f54 */ \
     u8 p34[0x22]; \
     u16 f56;
 typedef struct T_Obj803E5B20_28 { T_Obj803E5B20_28_MEMBERS } T_Obj803E5B20_28;
@@ -830,7 +843,7 @@ typedef struct Obj803E5B60_f24 { u8 p0[0x40]; s32 f40; /* model */ } Obj803E5B60
     u8 p18[0x8]; \
     s32 f20; \
     Obj803E5B60_f24 *f24; \
-    void *f28; \
+    struct S800241D8 *f28; /* resource (fn_800241D8) */ \
     struct T_Obj803E5B60_2C *f2C; \
     s32 f30; \
     Obj803E5B60_vtx *f34; /* f50 vertex pairs */ \
@@ -1086,7 +1099,8 @@ typedef struct T_Obj803E5BE0_2C { T_Obj803E5BE0_2C_MEMBERS } T_Obj803E5BE0_2C;
 typedef struct T_T_Obj803E5BE0_28_30 { T_T_Obj803E5BE0_28_30_MEMBERS } T_T_Obj803E5BE0_28_30;
 /* T_Obj803E5BE0_28: what AbkAction101.f28 points to (struct conversion, step 5) */
 #define T_Obj803E5BE0_28_MEMBERS \
-    u8 p0[0x30]; \
+    ColF_8003E18C f0; /* base colour (fn_8003AC5C packs it) */ \
+    u8 p10[0x20]; \
     struct T_T_Obj803E5BE0_28_30 *f30; \
     s32 f34; \
     u32 f38;
@@ -1238,7 +1252,8 @@ typedef struct T_Obj803E5C58_2C { T_Obj803E5C58_2C_MEMBERS } T_Obj803E5C58_2C;
 typedef struct T_T_Obj803E5C58_28_30 { T_T_Obj803E5C58_28_30_MEMBERS } T_T_Obj803E5C58_28_30;
 /* T_Obj803E5C58_28: what AbkAction103.f28 points to (struct conversion, step 5) */
 #define T_Obj803E5C58_28_MEMBERS \
-    u8 p0[0x30]; \
+    ColF_8003E18C f0; /* base colour (fn_8003E18C packs it) */ \
+    u8 p10[0x20]; \
     struct T_T_Obj803E5C58_28_30 *f30; \
     void *f34; \
     s32 f38;
@@ -1578,7 +1593,7 @@ typedef struct T_T_Obj803E6978_2C_A4 { T_T_Obj803E6978_2C_A4_MEMBERS } T_T_Obj80
     struct T_T_Obj803E6978_2C_38 *f38; \
     u32 f3C; \
     u32 f40; \
-    u8 p44[0x4]; \
+    u32 f44; \
     u32 f48; \
     u32 f4C; \
     f32 f50; /* byte-swapped end limit (f4C: 1 frames, 2 time) */ \
@@ -1655,7 +1670,7 @@ typedef struct Obj803E6978_f34 { Obj803E6978_f34_MEMBERS } Obj803E6978_f34;
     u8 p18[0x8]; \
     s32 f20; \
     struct T_Obj803E6978_24 *f24; \
-    void *f28; \
+    struct S800241D8 *f28; /* resource (fn_800241D8) */ \
     struct T_Obj803E6978_2C *f2C; \
     s32 f30; \
     struct Obj803E6978_f34 *f34; /* pool of f2C->f48 entries, linked through f58 */ \

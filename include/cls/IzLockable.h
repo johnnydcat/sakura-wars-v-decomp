@@ -21,6 +21,6 @@ typedef struct IzLockable { u8 unused; } IzLockable;
     u8 f6C[0x3C]; /* stream sub-object (IzMutex_ctor / IzMutex_dtor; C++ view: Stream) */ \
     u64 fA8; \
     s32 fB0; \
-    s32 fB4;
+    struct GnkBatch *fB4; /* the batch being run (GnkBatchThread; GnkBatchQueue_Cancel compares it) */
 typedef struct IzThread { Obj8043978C_MEMBERS } IzThread;
 #endif

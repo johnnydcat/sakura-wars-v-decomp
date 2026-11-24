@@ -10,7 +10,7 @@
     struct LogChannel *f40; /* gGnuDebugConsoleChannelCount channels */ \
     s32 f44; \
     s32 f48; \
-    struct GnuDebugConsole_f4C *f4C; \
+    struct GnuDebugConsole_f3C *f4C; /* the background parts (GnuDebugConsoleBg_vtbl) */ \
     struct SlgArmsInfoCoop *f50; \
     f32 f54; \
     s32 f58; \
@@ -26,12 +26,7 @@ typedef struct GnuDebugConsole { GnuDebugConsole_MEMBERS } GnuDebugConsole;
     s32 f14; \
     s32 f18;
 typedef struct LogChannel { LogChannel_MEMBERS } LogChannel;
-/* GnuDebugConsole_f4C: object pointed to by GnuDebugConsole.f4C (pointee struct, s52) */
-#define GnuDebugConsole_f4C_MEMBERS \
-    u8 p0[0xF0]; \
-    s32 fF0;
-typedef struct GnuDebugConsole_f4C { GnuDebugConsole_f4C_MEMBERS } GnuDebugConsole_f4C;
-/* GnuDebugConsole_f3C: object pointed to by GnuDebugConsole.f3C (pointee struct, s52) */
+/* GnuDebugConsole_f3C: the GnuParts members of the console's parts objects as it uses them (f3C the text parts, f4C the background; f34 / f38 GnuTextBuf are set up through the same view) */
 #define GnuDebugConsole_f3C_MEMBERS \
     u8 p0[0x24]; \
     f32 f24; \

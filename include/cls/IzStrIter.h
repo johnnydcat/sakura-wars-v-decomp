@@ -26,7 +26,7 @@ typedef struct IzStrIter_f64 {
     s32 f20[3]; \
     u8 f2C[0x34]; \
     s32 f60; \
-    union { u8 p64[0x174]; IzStrIter_f64 f64[2]; }; /* per-mesh slots (f60 of them; the 0x2DC context has room past f1D8) */ \
+    union { u8 p64[0x174]; IzStrIter_f64 f64[2]; }; /* per-mesh slots: 2 is the real capacity (IzVu_IsValidContext accepts slot 0..1; S803A7A7C keeps per-slot f8[2] / f10[2]; IzVu_ResetPrimState initialises 2 records = S803A31D4.f64[2], followed by the f1CC writer). HyModelData_Compile / HyBspData_Compile index it by mesh (m < f60) without a bound, as the original does */ \
     s32 f1D8; \
     u8 p1DC[0x100]; /* 0x2DC bytes: the context IzVu_InitContext builds on the stack (HyModelData_Compile, HyBspData_Compile, IzVu_CompilePrimBlock) */
 typedef struct IzStrIter { Obj80439F84_MEMBERS } IzStrIter;

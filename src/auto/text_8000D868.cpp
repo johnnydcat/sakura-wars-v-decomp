@@ -958,8 +958,8 @@ void GnkBatchQueue_Cancel(GnkBatchQueue *arg0, GnkBatch *arg1) {
  IzThread *prev;
  IzThread *node;
  IzThread *child =(IzThread *)(arg0->f18);
- if(child && ((void *)child->fB4)==arg1) {
- Obj8043978C_fB4 *entry =(Obj8043978C_fB4 *)(((void *)child->fB4));
+ if(child && child->fB4==arg1) {
+ Obj8043978C_fB4 *entry =(Obj8043978C_fB4 *)child->fB4;
  entry->f1C|=0x8000;
  IzThread_Finish(arg0->f18);
  DeleteObj10((DelObj10 *)arg0->f18);
