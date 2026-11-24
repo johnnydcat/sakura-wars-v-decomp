@@ -1,5 +1,6 @@
 /* Functions from 0x80153768 to 0x801550FC, a part of text_80153758.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cpp/GnkTask.hpp"
 
@@ -639,13 +640,16 @@ void SlgArmsInfoActionOrder_slideOut(V_fn_801539C8_arg0 *arg0) {
 
 extern const f32 lbl_80572F98;
 extern const f32 lbl_80572FB4;
+static inline void SlidePrio_Mark(SlgArmsSprite *obj) {
+    obj->f1F0 = lbl_80572FB4;
+    obj->f1F4 = lbl_80572F98;
+    obj->f13C |= 0x20;
+}
 void SlgArmsInfoActionOrder_setupPriority(V_fn_801539C8_arg0 *arg0) {
-    SlgArmsSprite *obj;
     s32 type;
-    s32 off;
     s32 i;
 
-    for (i = 0, off = 0; i < arg0->f64; i++, off += 4) {
+    for (i = 0; i < arg0->f64; i++) {
         switch (i) {
         case 0:
         case 1:
@@ -660,10 +664,7 @@ void SlgArmsInfoActionOrder_setupPriority(V_fn_801539C8_arg0 *arg0) {
             break;
         default:
             type = (i - 5) % 6 == 0 ? 0x28 : 0x29;
-            obj = *(SlgArmsSprite **)((u8 *)arg0->f60 + off);
-            obj->f1F0 = lbl_80572FB4;
-            obj->f1F4 = lbl_80572F98;
-            obj->f13C |= 0x20;
+            SlidePrio_Mark(arg0->f60[i]);
             break;
         }
         arg0->f60[i]->fE8 = type;
@@ -711,7 +712,7 @@ void SlgArmsInfoActionOrder_detachCursor(V_fn_801539C8_arg0 *arg0) {
 
 void SlgArmsInfoActionOrder_dtor_thunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgArmsInfoActionOrder_dtor(V_fn_801539C8_arg0 *, s32);
-    SlgArmsInfoActionOrder_dtor((V_fn_801539C8_arg0 *)(arg0 - 0x34), arg1);
+    SlgArmsInfoActionOrder_dtor((V_fn_801539C8_arg0 *)(arg0 - offsetof(V_fn_801539C8_arg0, f34)), arg1);
 }
 
 /* data (moved from auto_data/data_80402370.c) */

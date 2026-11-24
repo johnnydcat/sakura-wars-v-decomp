@@ -1133,7 +1133,7 @@ void SlgUnit_Phase2Post(SlgUnitTn2 *arg0) {
  if(arg0->f8C->f4==arg0 && *SlgUnit_GetFieldData(arg0)==2) {
  dt=(gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000?0.0f:gSlgRoot->f50;
  p=gSlgWork->f50;
- if(p) { idx=(&gSlgFlag->f0)[(u32)(gSlgFlag->f8+0xB0)]&15; q=&p->f40[idx]; }
+ if(p) { idx=gSlgFlag->w[(u32)(gSlgFlag->f8+0xB0)]&15; q=&p->f40[idx]; }
  else q=0;
  IzVec_Scale(&v,&q->f10,dt);
  *(V4Words *)&copy=*(V4Words *)&v;

@@ -12,15 +12,7 @@ extern "C" {
     GnuMdlInfo *f21C;
 typedef struct S_SelValue8013AC4C_80140A2C { S_SelValue8013AC4C_80140A2C_MEMBERS } S_SelValue8013AC4C_80140A2C;
 /* SlgUnitChar80003: vtable SlgUnitChar80003_vtbl (auto/text_80140A2C.c) */
-typedef struct SlgUnitChar80003 {
-    u8 p0[0xB4];
-    s32 fB4;
-    u8 pB8[0x228];
-    u8 f2E0[0x70];
-    s32 f350;
-    u8 p354[0x100];
-    s32 f454;
-} SlgUnitChar80003;
+typedef SlgUnit SlgUnitChar80003;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 #define T_lbl_8056FF88_MEMBERS \
@@ -92,13 +84,11 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80140A2C *owner, s32 id, s
 
 extern void *SlgUnitChar80003_vtbl[];
 
-/* T_fn_80140A2C_arg0: what arg0 of SlgUnitChar80003_ctor points to */
-typedef struct T_fn_80140A2C_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_80140A2C_arg0;
-void *SlgUnitChar80003_ctor(T_fn_80140A2C_arg0 *arg0) {
+void *SlgUnitChar80003_ctor(SlgUnitChar80003 *arg0) {
     M2C_UNK SlgUnit_ctor(void *a);
     SlgUnit_ctor(arg0);
-    arg0->f10 = ((u8 *)SlgUnitChar80003_vtbl);
-    arg0->f34 = ((u8 *)SlgUnitChar80003_vtbl) + 0x38;
+    arg0->f10 = SlgUnitChar80003_vtbl;
+    arg0->f34 = &SlgUnitChar80003_vtbl[14];
     return arg0;
 }
 
@@ -120,7 +110,7 @@ void SlgUnitChar80003_EnableCollision(SlgUnitChar80003 *arg0) {
             temp_r3 = SlgMapSys_GetFieldGrid((void *) var_r3, arg0->f454);
             if (temp_r3 != 0) {
                 if (((Obj80406E20V *)arg0)->m800F02F4() != 0) {
-                    ret = SlgGrid_UpdateCollisionObj(temp_r3, (char *)arg0->f2E0, 1, 1, 0x2000);
+                    ret = SlgGrid_UpdateCollisionObj(temp_r3, (char *)&arg0->f2E0, 1, 1, 0x2000);
                     arg0->f350 = temp_r3;
                     if (ret != 0) {
                         arg0->fB4 |= 0x20;

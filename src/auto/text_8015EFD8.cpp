@@ -1090,18 +1090,15 @@ return -1;
 
 u32 SlgArmsSimpleWindow_CountDefeatable(SlgArmsSimpleWindow *arg0) {
     s32 SlgArmsSimpleWindow_CalcDefeatHits(SlgArmsSimpleWindow *, SlgUnit *);
-    s32 off;
     u32 i;
     u32 count;
 
-    off = 0;
     i = 0;
     count = 0;
     while (i < arg0->f1A4) {
-        if (SlgArmsSimpleWindow_CalcDefeatHits(arg0, (SlgUnit *)(*(s32 *) (arg0->f1A0 + off))) >= 0) {
+        if (SlgArmsSimpleWindow_CalcDefeatHits(arg0, ((SlgUnit **)arg0->f1A0)[i]) >= 0) {
             count++;
         }
-        off += 4;
         i++;
     }
     return count;

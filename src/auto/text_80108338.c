@@ -5,6 +5,7 @@
 #include "cls/SlgUnitStateBase.h"
 #include "cls/SlgFreeCursorUnit.h"
 #include "cls/SlgUnit.h"
+#include "cls/HyBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* SlgUnitKusakageScale: vtable SlgUnitKusakageScale_vtbl (auto/text_80108338.c) */
 #define Obj803FB3F4_MEMBERS \
@@ -167,7 +168,7 @@ void SlgUnitKusakageScaleStateDestroy_Phase2Pre(SlgUnitKusakageScaleStateDestroy
     void *t;
     SlgUnit *obj;
     Obj80406E20_f398 *p;
-    void *q;
+    HyObject *q;
 
     IzTask_Phase2Pre(arg0);
     if ((gSlgRoot->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
@@ -211,23 +212,23 @@ void SlgUnitKusakageScaleStateDestroy_Phase2Pre(SlgUnitKusakageScaleStateDestroy
         }
         p = (void *)obj->f398;
         if (p != NULL) {
-            q = (void *)p->f0;
+            q = (HyObject *)p->f0;
             if (q != NULL) {
                 switch (arg0->f4C->f94) {
                 case 0x7D5:
-                    IzModel_SetNodeFlags((s32)q + 0x40, 0, 4);
+                    IzModel_SetNodeFlags((s32)&q->f40, 0, 4);
                     break;
                 case 0x7D6:
-                    IzModel_SetNodeFlags((s32)q + 0x40, 1, 4);
+                    IzModel_SetNodeFlags((s32)&q->f40, 1, 4);
                     break;
                 case 0x7D7:
-                    IzModel_SetNodeFlags((s32)q + 0x40, 2, 4);
+                    IzModel_SetNodeFlags((s32)&q->f40, 2, 4);
                     break;
                 case 0x7D8:
-                    IzModel_SetNodeFlags((s32)q + 0x40, 3, 4);
+                    IzModel_SetNodeFlags((s32)&q->f40, 3, 4);
                     break;
                 case 0x7D9:
-                    IzModel_SetNodeFlags((s32)q + 0x40, 4, 4);
+                    IzModel_SetNodeFlags((s32)&q->f40, 4, 4);
                     break;
                 }
                 arg0->f78 = 1;

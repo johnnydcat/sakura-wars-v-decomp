@@ -1,5 +1,6 @@
 /* Functions from 0x80144264 to 0x801455D0, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/SlgWorkRef.h"
 #include "cls/SlgUnit.h"
 #include "cls/S80142D30.h"
@@ -279,12 +280,6 @@ inline void TileVecSetFlat(TileVec &d, const TileVec &s, f32 y) {
 inline f32 TileVecLenV(TileVec a) {
     f32 IzVec_Length(void *);
     return IzVec_Length((void *)&a);
-}
-static inline u8 *GetMapCell80144624(SlgGridDistCalc *map, s16 x, s16 y) {
-    s32 SlgGrid_GetCellIndex(void *, s16, s32);
-    s32 n = SlgGrid_GetCellIndex(map, x, y);
-    if (n < 0 || n >= map->f48) return 0;
-    return ((u8*)map->f4C) + n * 16;
 }
 /* SlgGridDistCalc_Examine (global_optimizer off): register colouring levers, all byte-exact with the target.
    - struct-member locals are single allocator nodes numbered after every temp, in order of first reference
@@ -647,12 +642,12 @@ extern "C" void SlgGridDistCalc_GetUnitCellSize(const SlgGridDistCalc *arg0, con
 
 void SlgGridDistCalc_Run_thunk(s32 arg0) {
     void SlgGridDistCalc_Run(SlgGridDistCalc *);
-    SlgGridDistCalc_Run((void *)(arg0 - 0x14));
+    SlgGridDistCalc_Run((SlgGridDistCalc *)(arg0 - offsetof(SlgGridDistCalc, f14)));
 }
 
 void SlgGridDistCalc_dtor_thunk(s32 arg0, s32 arg1) {
     void *SlgGridDistCalc_dtor(SlgGridDistCalc *, s32);
-    SlgGridDistCalc_dtor((void *)(arg0 - 0x14), arg1);
+    SlgGridDistCalc_dtor((SlgGridDistCalc *)(arg0 - offsetof(SlgGridDistCalc, f14)), arg1);
 }
 
 s32 SlgGridCell_HasUnitOfKind(void *const *arg0, s32 arg1);

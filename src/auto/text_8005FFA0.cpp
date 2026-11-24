@@ -330,7 +330,7 @@ void *Obj803E70B8_ctor(Obj803E70B8 *arg0) {
     Obj803E70C4_ctor(((Obj803E70C4 *)arg0));
     Obj803E70C4_ctor((Obj803E70C4 *)&arg0->f70);
     arg0->f44 = 0;
-    arg0->f48 = (s32) arg0 + 0x70;
+    arg0->f48 = (s32)&arg0->f70;
     arg0->fB4 = arg0;
     arg0->fB8 = 0;
     return arg0;
