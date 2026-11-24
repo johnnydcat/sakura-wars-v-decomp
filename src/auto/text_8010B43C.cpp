@@ -1,5 +1,6 @@
 /* Functions from 0x8010B43C to 0x8010C708, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 #include "cls/GameGlobals.h"
 #include "cls/IzBase.h"
@@ -941,42 +942,42 @@ M2C_UNK SlgUnitYubiroboThinker_dtor(s32 arg0, s32 arg1) {
 
 void SlgUnitYubirobo_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitYubirobo_dtor(SlgUnit *, s32);
-    SlgUnitYubirobo_dtor((SlgUnit *)(arg0 - 0x34), arg1);
+    SlgUnitYubirobo_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgUnitYubirobo_OnMessageThunk(s32 arg0) {
     void SlgUnitYubirobo_OnMessage(SlgUnitYubirobo *arg0, s32 arg1);
-    ((void (*)(s32))SlgUnitYubirobo_OnMessage)(arg0 - 0x34);
+    ((void (*)(s32))SlgUnitYubirobo_OnMessage)(arg0 - offsetof(SlgUnit, f34));
 }
 
 void SlgUnitYubiroboStateAtkNormal2_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitYubiroboStateAtkNormal2_dtor(SlgUnitStateBase *, s32);
-    SlgUnitYubiroboStateAtkNormal2_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
+    SlgUnitYubiroboStateAtkNormal2_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitYubiroboStateAtkNormal2_OnMessageThunk(s32 arg0) {
     void SlgUnitYubiroboStateAtkNormal2_OnMessage(SlgUnitYubiroboStateAtkNormal2 *arg0,s32 arg1);
-    ((void (*)(s32))SlgUnitYubiroboStateAtkNormal2_OnMessage)(arg0 - 0x34);
+    ((void (*)(s32))SlgUnitYubiroboStateAtkNormal2_OnMessage)(arg0 - offsetof(SlgUnitStateBase, f34));
 }
 
 void SlgUnitYubiroboStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitYubiroboStateAtkNormal_dtor(SlgUnitStateBase *, s32);
-    SlgUnitYubiroboStateAtkNormal_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
+    SlgUnitYubiroboStateAtkNormal_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitYubiroboStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitYubiroboStateAtkNormal_OnMessage(SlgUnitYubiroboStateAtkNormal *, s32);
-    SlgUnitYubiroboStateAtkNormal_OnMessage((SlgUnitYubiroboStateAtkNormal *)(arg0 - 0x34), arg1);
+    SlgUnitYubiroboStateAtkNormal_OnMessage((SlgUnitYubiroboStateAtkNormal *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgThinkYubirobo_dtorThunk(s32 arg0) {
     M2C_UNK SlgThinkYubirobo_dtor(SlgThinkYubirobo *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgThinkYubirobo_dtor)(arg0 - 0x14);
+    ((M2C_UNK (*)(s32))SlgThinkYubirobo_dtor)(arg0 - offsetof(SlgThinkYubirobo, f14));
 }
 
 void SlgUnitYubiroboThinker_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitYubiroboThinker_dtor(s32, s32);
-    SlgUnitYubiroboThinker_dtor(arg0 - 0x34, arg1);
+    SlgUnitYubiroboThinker_dtor(arg0 - offsetof(SlgUnitYubiroboThinker, f34), arg1);
 }
 
 void SlgUnitTn2_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {

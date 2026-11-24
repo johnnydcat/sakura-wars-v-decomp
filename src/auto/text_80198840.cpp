@@ -1,5 +1,6 @@
 /* Functions from 0x80198840 to 0x80198E78, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/SlgMassUnit.h"
 #include "cls/SlgFreeCursorUnit.h"
@@ -310,7 +311,7 @@ M2C_UNK SlgUnitStateMyturnStay_dtor(SlgUnitStateMyturnStay *arg0, s32 arg1) {
 
 void SlgUnitStateMyturnStay_dtor_thunk(s32 arg0) {
     M2C_UNK SlgUnitStateMyturnStay_dtor(SlgUnitStateMyturnStay *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitStateMyturnStay_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitStateMyturnStay_dtor)(arg0 - offsetof(SlgUnitStateBase, f34));
 }
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);

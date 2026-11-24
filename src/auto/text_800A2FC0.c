@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800A8DE0, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/IzBase.h"
 #include "cls/GnkTask.h"
 #include "cls/S800A3B68.h"
@@ -753,7 +754,7 @@ s32 ScrFlag_Save(ScrFlag *arg0, const s32 *arg1, T_ScrFlag_Save_arg2 *arg2, u32 
                 p = (u8 *)((((u >> 24) | ((u >> 8) & 0xFF00)) | ((u << 24) | ((u << 8) & 0xFF0000)))
                     + ((((t >> 24) | ((t >> 8) & 0xFF00)) | ((t << 24) | ((t << 8) & 0xFF0000))) + (u32)p));
             }
-            size = (u32)(p - ((u8 *)arg2)) - 0x10;
+            size = (u32)(p - ((u8 *)arg2)) - sizeof(*arg2);
             arg2->f4 = ((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000));
             size = arg2->f4;
             return (((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000)))
@@ -2396,7 +2397,7 @@ second=tail->f8;
 if(!second){base=tail->f118+tail->f4;}
 else base=(u8*)(tail->fC+(second+(u32)tail));
 buffer=((u8*)arg0->f34);
-if(base+0x118>buffer+arg0->f38)base=buffer;
+if(base+offsetof(T_GnuFileCacheReq_Find_p, f118)>buffer+arg0->f38)base=buffer;
 }
 dst=(T_GnuFileCache_ExecStore_dst *)(((u32)base+15)&~15);
 hdr[4]=((u32)arg1->f34);hdr[5]=((u32)arg1->f38);hdr[0]=0;
@@ -2415,7 +2416,7 @@ else arg0->f3C=0;
 node=(T_GnuFileCacheReq_Find_p *)arg0->f3C;
 if(!node)arg0->f3C=((u8 *)dst);
 else{while((next=node->f0)!=0)node = (T_GnuFileCacheReq_Find_p *)((u8 *)node + next);node->f0=((u8 *)dst)-(u8 *)node;}
-IzMemCopy(dst,hdr,0x118);
+IzMemCopy(dst,hdr,sizeof(hdr));
 p=(GnuMemCopyTask *)GnkNew(0x2C);
 if(p)p=(GnuMemCopyTask *)GnuMemCopyTask_ctor(p,(s32)dst->f118,arg1->f148,dst->f4);
 arg1->f150=p;
@@ -2496,7 +2497,7 @@ second=tail->f8;
 if(!second){base=tail->f118+tail->f4;}
 else base=(u8*)(tail->fC+(second+(u32)tail));
 buffer=((u8*)arg0->f34);
-if(base+0x118>buffer+(u32)part)base=buffer;
+if(base+offsetof(T_GnuFileCacheReq_Find_p, f118)>buffer+(u32)part)base=buffer;
 dst=(T_GnuFileCache_ExecStore_dst *)(((u32)base+15)&~15);
 vfn_800A8570_p = (T_GnuFileCacheReq_Find_p *)src;
 hdr[4]=vfn_800A8570_p->f10;vfn_800A8570_p = (T_GnuFileCacheReq_Find_p *)src; hdr[5]=vfn_800A8570_p->f14;hdr[0]=0;
@@ -2523,7 +2524,7 @@ while(node){
 end=(T_GnuFileCacheReq_Find_p *)arg0->f3C;
 if(!end)arg0->f3C=((u8 *)dst);
 else{while((next=end->f0)!=0)end = (T_GnuFileCacheReq_Find_p *)((u8 *)end + next);end->f0=((u8 *)dst)-(u8 *)end;}
-IzMemCopy(dst,hdr,0x118);
+IzMemCopy(dst,hdr,sizeof(hdr));
 if(dst->fC==0 && vfn_800A8570_p->fC!=0){
 p=(GnuMemCopyTask *)GnkNew(0x2C);if(p)p=(GnuMemCopyTask *)GnuMemCopyTask_ctor(p,(s32)dst->f118,(s32)vfn_800A8570_p->f118,dst->f4);arg1->f150=p;
 }
@@ -2723,9 +2724,9 @@ s32 GnuFileCache_RangesOverlap(GnuFileCache *arg0, u32 arg1, s32 arg2, u32 arg3,
 }
 
 s32 GnuFileCache_EntryOverlaps(GnuFileCache *arg0, u32 arg1, T_GnuFileCacheReq_Find_p *arg2, u32 arg3, T_GnuFileCache_ExecStore_dst *arg4) {
- if(GnuFileCache_RangesOverlap(arg0,arg1,arg2->f4+0x118,arg3,arg4->f4+0x118)) return 1;
- if(arg2->fC!=0 && GnuFileCache_RangesOverlap(arg0,arg1+arg2->fC,arg2->f8,arg3,arg4->f4+0x118)) return 1;
- if(arg4->fC!=0 && GnuFileCache_RangesOverlap(arg0,arg1,arg2->f4+0x118,arg3+arg4->fC,arg4->f8)) return 1;
+ if(GnuFileCache_RangesOverlap(arg0,arg1,arg2->f4+offsetof(T_GnuFileCacheReq_Find_p, f118),arg3,arg4->f4+offsetof(T_GnuFileCacheReq_Find_p, f118))) return 1;
+ if(arg2->fC!=0 && GnuFileCache_RangesOverlap(arg0,arg1+arg2->fC,arg2->f8,arg3,arg4->f4+offsetof(T_GnuFileCacheReq_Find_p, f118))) return 1;
+ if(arg4->fC!=0 && GnuFileCache_RangesOverlap(arg0,arg1,arg2->f4+offsetof(T_GnuFileCacheReq_Find_p, f118),arg3+arg4->fC,arg4->f8)) return 1;
  if(arg2->fC!=0 && arg4->fC!=0 && GnuFileCache_RangesOverlap(arg0,arg1+arg2->fC,arg2->f8,arg3+arg4->fC,arg4->f8)) return 1;
  return 0;
 }
@@ -3166,11 +3167,13 @@ s32 GnuCcol_GetShapeAttr(const T_GnuCcol_GetShapeAttr_arg0 *arg0, s32 arg1) {
     return 0;
 }
 
-s32 GnuCcol_GetShapeWorld(ScrProcess *arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* GnuCcolShape: the shape record GnuCcol_GetShapeWorld fills (two corner points, then a radius) */
+typedef struct GnuCcolShape { f32 a[4]; f32 e[4]; f32 r; } GnuCcolShape;
+s32 GnuCcol_GetShapeWorld(ScrProcess *arg0, GnuCcolShape *arg1, s32 arg2, s32 arg3) {
 void *IzCcol_GetGroupItem(s32,s32); void *IzCcol_GetItemEntry(void*,s32);
-s32 IzCcol_GetEntryBounds(s32,void*);
+s32 IzCcol_GetEntryBounds(GnuCcolShape*,void*);
 void HyObject_ConcatNodeMatrix(void*,void*,s32,s32);
-void IzMtx_MultVec(s32,void*,s32);
+void IzMtx_MultVec(f32*,void*,f32*);
 f32 matrix[12]; IzTask *p; s32 resource;
 resource=arg0->f24;
 if(!resource) return 0;
@@ -3182,8 +3185,8 @@ if(p->f4!=2) return 0;
 if(!IzCcol_GetEntryBounds(arg1,p)) return 0;
 if((arg0->f20) && p->f8>=0) {
 HyObject_ConcatNodeMatrix(((void*)arg0->f20),matrix,arg3,p->f8);
-IzMtx_MultVec(arg1,matrix,arg1);
-IzMtx_MultVec(arg1+0x10,matrix,arg1+0x10);
+IzMtx_MultVec(arg1->a,matrix,arg1->a);
+IzMtx_MultVec(arg1->e,matrix,arg1->e);
 }
 return 1;
 }

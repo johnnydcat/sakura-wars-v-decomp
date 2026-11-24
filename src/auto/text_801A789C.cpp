@@ -372,7 +372,6 @@ Ret801C8D28 SlgUnit_UpdateTransform(void *);
 s32 fn_801C0B18(const void *);
 
 
-static inline void *Manager951B4(s32 offset) { return gSlgMain ? ((void **)gSlgMain)[offset / 4]:0; } 
 
 struct PartnerVt {
     u8 pad[0x10];

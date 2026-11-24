@@ -513,7 +513,7 @@ s32 adxf_LoadPtBothNw(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
             p->f2C = sp18;
             p->f30 = spC;
             p->f10 = 0;
-            device = (T_fn_8022C98C_entry *)((s32 *)lbl_8044E838)[arg1];
+            device = ((T_fn_8022C98C_entry * const *)lbl_8044E838)[arg1];
             p->fC = sp14;
             ADXSTM_BindFileNw(p->f4, (s32) device->f10, p->f30, sp18, (s64) sp10);
         }
@@ -1248,7 +1248,7 @@ p=adxf_CreateAdxFs();
 if(p){
 if(adxf_GetFnameRangeEx(arg0,arg1,0,(s32)&sp8,(s32)&sp14,(s32)&sp10,&spC)<0)status=-3;
 else{
-p->f2C=sp14;p->f30=sp8;p->f10=0;device=(T_fn_8022C98C_entry *)((s32 *)lbl_8044E838)[arg0];p->fC=sp10;
+p->f2C=sp14;p->f30=sp8;p->f10=0;device=((T_fn_8022C98C_entry * const *)lbl_8044E838)[arg0];p->fC=sp10;
 ADXSTM_BindFile(p->f4,(s32)device->f10,p->f30,sp14,(s64)spC);
 if(ADXSTM_GetStat(p->f4)==4){ADXSTM_ReleaseFile(p->f4);status=-1;}else status=0;
 }

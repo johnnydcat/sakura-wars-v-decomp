@@ -22,13 +22,6 @@ extern "C" {
     u32 f60; \
     u32 f64;
 typedef struct T_AmvCTron_UpdateInput_temp_r31 { T_AmvCTron_UpdateInput_temp_r31_MEMBERS } T_AmvCTron_UpdateInput_temp_r31;
-/* T_AmvCTron_SetPartsPosX_p: object behind AmvCTron_SetPartsPosX:p (inferred from its accesses, s51) */
-#define T_AmvCTron_SetPartsPosX_p_MEMBERS \
-    u8 p0[0x9C]; \
-    f32 f9C; \
-    u8 pA0[0x50]; \
-    s32 fF0;
-typedef struct T_AmvCTron_SetPartsPosX_p { T_AmvCTron_SetPartsPosX_p_MEMBERS } T_AmvCTron_SetPartsPosX_p;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_releaseRef_ref T_releaseRef_ref;
 typedef struct T_AmvCTron_Phase3Pre_b T_AmvCTron_Phase3Pre_b;
@@ -986,35 +979,35 @@ s32 AmvCTron_IsOpen(AmvCTron *arg0) {
 }
 
 void AmvCTron_SetPartsPosX(AmvCTron *arg0, f32 farg0) {
-    T_AmvCTron_SetPartsPosX_p *p;
+    GnuSpriteParts *p;
 
-    p = (T_AmvCTron_SetPartsPosX_p *)arg0->f9C;
+    p = arg0->f9C;
     p->f9C = farg0;
     p->fF0 = (s32) (p->fF0 | 0x80000000);
-    p = (T_AmvCTron_SetPartsPosX_p *)arg0->f98;
+    p = arg0->f98;
     p->f9C = farg0;
     p->fF0 = (s32) (p->fF0 | 0x80000000);
-    p = (T_AmvCTron_SetPartsPosX_p *)arg0->fA0;
+    p = arg0->fA0;
     p->f9C = farg0;
     p->fF0 = (s32) (p->fF0 | 0x80000000);
-    p = (T_AmvCTron_SetPartsPosX_p *)arg0->fAC;
+    p = arg0->fAC;
     p->f9C = farg0;
     p->fF0 = (s32) (p->fF0 | 0x80000000);
 }
 
 void fn_801E22B4(AmvCTron *arg0, f32 farg0) {
-    T_AmvCTron_SetPartsPosX_p *p;
+    GnuSpriteParts *p;
 
-    p = (T_AmvCTron_SetPartsPosX_p *)arg0->f9C;
+    p = arg0->f9C;
     p->f9C = farg0;
     p->fF0 = (s32) (p->fF0 | 0x80000000);
-    p = (T_AmvCTron_SetPartsPosX_p *)arg0->f98;
+    p = arg0->f98;
     p->f9C = farg0;
     p->fF0 = (s32) (p->fF0 | 0x80000000);
-    p = (T_AmvCTron_SetPartsPosX_p *)arg0->fA0;
+    p = arg0->fA0;
     p->f9C = farg0;
     p->fF0 = (s32) (p->fF0 | 0x80000000);
-    p = (T_AmvCTron_SetPartsPosX_p *)arg0->fAC;
+    p = arg0->fAC;
     p->f9C = farg0;
     p->fF0 = (s32) (p->fF0 | 0x80000000);
 }

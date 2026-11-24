@@ -1,5 +1,6 @@
 /* Functions from 0x801499A8 to 0x8014B318, found by decomp-toolkit. */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 #include "local/text_801499A8.h"
 #include "cls/Obj804018F0.h"
@@ -242,12 +243,12 @@ static inline void *actor_items(SlgArmsAreaView *arg0, s32 slot) {
 
 void SlgArmsAreaCorDiagram_dtor_thunk(s32 arg0) {
     M2C_UNK SlgArmsAreaCorDiagram_dtor(s32);
-    SlgArmsAreaCorDiagram_dtor(arg0 - 0x34);
+    SlgArmsAreaCorDiagram_dtor(arg0 - offsetof(Obj804018F0, f34));
 }
 
 void SlgArmsAreaCorDiagram_Procedure_thunk(s32 arg0) {
     M2C_UNK SlgArmsAreaCorDiagram_Procedure(s32);
-    SlgArmsAreaCorDiagram_Procedure(arg0 - 0x34);
+    SlgArmsAreaCorDiagram_Procedure(arg0 - offsetof(Obj804018F0, f34));
 }
 
 void *SlgArmsAreaView_ctor(SlgArmsAreaView *arg0) {

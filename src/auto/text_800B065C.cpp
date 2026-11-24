@@ -1,6 +1,7 @@
 /* Functions from 0x800B065C to 0x800B1700, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GnuCameraCtrl.h"
+#include "cls/GnuGro3.h"
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
@@ -48,19 +49,20 @@ extern Triple SysOption_State1_pmf;
 
 s32 HyTexture_IsReady(void *);
 
-s32 GnuGro3_IsReady(GnuCameraCtrl *arg0) {
+s32 GnuGro3_IsReady(GnuGro3 *arg0) {
     s32 HyTexture_IsReady(void *);
     u32 i;
+    HyModel *model;
     HyTexture *p;
 
-    for (i = 0; i < ((u32)arg0->f14); i++) {
-        p = (HyTexture *)(((void **)arg0->f18)[i]);
-        if (p != NULL && p->f90 == 0) {
+    for (i = 0; i < arg0->modelCount; i++) {
+        model = arg0->models[i];
+        if (model != NULL && model->f90 == 0) {
             return 0;
         }
     }
-    for (i = 0; i < ((u32)arg0->f44_s); i++) {
-        p = (HyTexture *)(((void **)arg0->f48_s)[i]);
+    for (i = 0; i < arg0->textureCount; i++) {
+        p = arg0->textures[i];
         if (p != NULL && HyTexture_IsReady(p) == 0) {
             return 0;
         }

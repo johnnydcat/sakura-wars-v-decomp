@@ -1,5 +1,6 @@
 /* Functions from 0x80140A2C to 0x80140C68, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GnuMdlInfo.h"
 #include "cpp/SlgUnit.hpp"
 
@@ -170,7 +171,7 @@ M2C_UNK SlgUnitChar80003_dtor(void *arg0, s32 arg1) {
 
 void SlgUnitChar80003_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitChar80003_dtor(void *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitChar80003_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitChar80003_dtor)(arg0 - offsetof(SlgUnit, f34));
 }
 
 s32 SlgGrid_UpdateCollisionObj(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
