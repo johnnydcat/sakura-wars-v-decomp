@@ -280,12 +280,15 @@ void MrsLipsync_loadhsl(MrsLipsync *arg0) {
     }
 }
 
+/* MrsLipsyncEntry: an (id, offset) pair of a lip-sync file's sorted table (offset from the block start) */
+typedef struct MrsLipsyncEntry { s32 id; s32 offset; } MrsLipsyncEntry;
+
 s32 MrsLipsync_OpenHandle(MrsLipsync *arg0, T_MrsLipsync_OpenHandle_arg1 *arg1, s32 arg2, s32 arg3) {
     void GnkErrorf(void *, ...);
     s32 MrsLipsync_Advance(s32 *, s32);
 
     T_MrsLipsync_OpenHandle_base *base;
-    s32 *table;
+    MrsLipsyncEntry *table;
     s32 hi;
     s32 lo;
     s32 mid;
@@ -301,10 +304,10 @@ s32 MrsLipsync_OpenHandle(MrsLipsync *arg0, T_MrsLipsync_OpenHandle_arg1 *arg1, 
     raw = arg1->f8;
     lo = 0;
     base = (T_MrsLipsync_OpenHandle_base *)((u8 *) arg1 + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
-    table = (s32 *) (((u8 *)base) + base->f4);
+    table = (MrsLipsyncEntry *) (((u8 *)base) + base->f4);
     hi = base->f0 - 1;
     mid = (hi + lo) / 2;
-    while (lo <= hi && arg2 != (id = table[mid * 2])) {
+    while (lo <= hi && arg2 != (id = table[mid].id)) {
         if (id > arg2) {
             hi = mid - 1;
         }
@@ -319,7 +322,7 @@ s32 MrsLipsync_OpenHandle(MrsLipsync *arg0, T_MrsLipsync_OpenHandle_arg1 *arg1, 
         arg0->f4 = 0;
         return 0;
     }
-    arg0->f0 = (s32)(((u8 *)base) + table[mid * 2 + 1]);
+    arg0->f0 = (s32)(((u8 *)base) + table[mid].offset);
     arg0->f4 = 0;
     if (arg3 > 0) {
         MrsLipsync_Advance((s32 *)arg0, arg3);

@@ -5,46 +5,6 @@
 #include "cls/SlgFreeCursorUnit.h"
 #include "cls/SlgUnit.h"
 #include "cls/SlgFile.h"
-/* S_Actor_SetPosFrom_80188938: first parameter of SlgUnitAbk_AttachToUnit (as in cls/S_Actor_SetPosFrom_80188938.h; member types as this unit uses them) */
-typedef struct S_Actor_SetPosFrom_80188938 {
-    void *f0;
-    s32 f4;
-    s32 f8;
-    u8 pC[0x8];
-    u8 f14[0x8];
-    u32 f1C;
-    u8 p20[0x28];
-    struct S801A0C20 *f48;
-    u8 p4C[0x8];
-    u32 f54;
-    u8 p58[0x4C];
-    u32 fA4;
-    u8 pA8[0x4];
-    u32 fAC;
-    u32 fB0;
-    u8 pB4[0x8];
-    f32 fBC;
-    f32 fC0;
-    f32 fC4;
-    f32 fC8;
-    u8 pCC[0x1C];
-    u32 fE8;
-    s32 fEC;
-    s32 fF0;
-    s32 fF4;
-    s32 fF8;
-    f32 fFC;
-    u8 p100[0x4];
-    s32 f104;
-    u8 p108[0x8];
-    s32 f110;
-    u8 f114[0x30];
-    s32 f144;
-    s32 f148;
-    s32 f14C;
-    u8 p150[0xCC];
-    void *f21C;
-} S_Actor_SetPosFrom_80188938;
 #include "cls/GnkTask.h"
 #include "cls/SlgUnitSys.h"
 #include "cpp/GnkTask.hpp"
@@ -57,8 +17,8 @@ extern "C" {
     u8 p0[0x18]; \
     s32 f18;
 typedef struct R_fn_800A6B60 { R_fn_800A6B60_MEMBERS } R_fn_800A6B60;
-/* S_Actor_SetPosFrom_80188938: first parameter of Actor_SetPosFrom; merged with 1 other struct of this unit with a compatible layout (s52) */
 #include "cls/S8019C7D0.h"
+#include "cls/S801B3040.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_80570010 T_lbl_80570010;
@@ -175,7 +135,7 @@ void SlgUnit_SavePosition(void *);
 
 static inline void Actor_v44(Obj80406E20V *p, s32 a, s32 b, s32 c) { p->m801BE074(a, b, c); }
 
-static inline void Actor_SetRotFrom(S_Actor_SetPosFrom_80188938 *actor, T_Actor_SetRotFrom_src *src) { T_Actor_SetRotFrom_src *srcT = src;
+static inline void Actor_SetRotFrom(SlgUnit *actor, T_Actor_SetRotFrom_src *src) { T_Actor_SetRotFrom_src *srcT = src;
     actor->fBC = srcT->f0;
     actor->fC0 = srcT->f4;
     actor->fC4 = srcT->f8;
@@ -183,7 +143,7 @@ static inline void Actor_SetRotFrom(S_Actor_SetPosFrom_80188938 *actor, T_Actor_
     actor->fA4 |= 0x02000000;
     actor->fB0 |= 0x40;
 }
-static inline void Actor_SetPosFrom(S_Actor_SetPosFrom_80188938 *actor, T_Actor_SetPosFrom_src *src) { T_Actor_SetPosFrom_src *srcT = src;
+static inline void Actor_SetPosFrom(SlgUnit *actor, T_Actor_SetPosFrom_src *src) { T_Actor_SetPosFrom_src *srcT = src;
     actor->fEC = srcT->f0;
     actor->fF0 = srcT->f4;
     actor->fF4 = srcT->f8;
@@ -675,22 +635,22 @@ void SlgUnitSys_LoadUnitStatic(void*,s32,s32,s32);
 extern s32 lbl_805738F8;
 extern const f32 lbl_80573320;
 u8 mtx[0x30];
-SlgUnit *obj; Obj80406E20_f3D4 *data; S_Actor_SetPosFrom_80188938 *created; SlgUnitSys *camera; SlgUnit *actor;
+SlgUnit *obj; Obj80406E20_f3D4 *data; S801B3040 *created; SlgUnitSys *camera; SlgUnit *actor;
 s32 kind,idx,v;
 f32 value;
     Obj80406E20_f3D4 *self;
 if(arg0->f70<0)SlgFade_Start(lbl_805738F8,1,lbl_80573320);
 else {
 if(!arg0->f88){
-Actor_SetRotFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,&(arg0->f4C)->f3D4_p->f10);
-Actor_SetPosFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,&(arg0->f4C)->f3D4_p->f40);
+Actor_SetRotFrom(arg0->f4C,&(arg0->f4C)->f3D4_p->f10);
+Actor_SetPosFrom(arg0->f4C,&(arg0->f4C)->f3D4_p->f40);
 }
 if(!arg0->f64){arg0->f6C=0x39;kind=0x12;}
 else {arg0->f6C=0x3B;kind=0x14;}
-created=(S_Actor_SetPosFrom_80188938 *)SlgUnit_AddAbk(arg0->f4C,gSlgWork->f64->f70,kind,arg0->f6C,1);
+created=(S801B3040 *)SlgUnit_AddAbk(arg0->f4C,gSlgWork->f64->f70,kind,arg0->f6C,1);
 if(created){
 idx=(arg0->f4C)->f3D4_p->f88;
-if(idx>=0)((TrackObj*)created->f14)->v03(idx,1);
+if(idx>=0)((TrackObj*)&created->f14)->v03(idx,1);
 created->f110 = 0x2328;
 obj=arg0->f4C;SlgUnit_UpdateTransform(obj);
 data=(arg0->f4C)->f3D4_p;
@@ -751,7 +711,7 @@ extern const f32 lbl_80573338;
 u8 mtx[0x30];
 SlgUnit *obj;
 Obj80406E20_f3D4 *data;
-S_Actor_SetPosFrom_80188938 *created;
+S801B3040 *created;
 s32 kind;
 s32 v;
 s32 idx;
@@ -759,8 +719,8 @@ SlgMain_ChangeField(gSlgMain,(arg0->f4C)->f3D4_p->f84,0);
 SlgUnit_AreaMove(arg0->f4C,(void *)(arg0->f4C)->f3D4);
 if(arg0->f4C->fAC&0x100) fn_801BE754((s32)arg0->f4C);
 else fn_801C16CC((Obj80406E20V *)arg0->f4C,(arg0->f4C)->f3D4_p->f84);
-Actor_SetRotFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,&(arg0->f4C)->f3D4_p->f20);
-Actor_SetPosFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,&(arg0->f4C)->f3D4_p->f50);
+Actor_SetRotFrom(arg0->f4C,&(arg0->f4C)->f3D4_p->f20);
+Actor_SetPosFrom(arg0->f4C,&(arg0->f4C)->f3D4_p->f50);
 SlgUnit_SavePosition(arg0->f4C);
 if(arg0->f78<0) {
 SlgFade_Start(lbl_805738F0,1,lbl_80573338);
@@ -768,7 +728,7 @@ return;
 }
 if(arg0->f68==0) { arg0->f74=0x3A; kind=0x13; }
 else { arg0->f74=0x3C; kind=0x15; }
-created=(S_Actor_SetPosFrom_80188938 *)SlgUnit_AddAbk(arg0->f4C,gSlgWork->f64->f70,kind,arg0->f74,1);
+created=(S801B3040 *)SlgUnit_AddAbk(arg0->f4C,gSlgWork->f64->f70,kind,arg0->f74,1);
 if(created) {
 idx=(arg0->f4C)->f3D4_p->f8C;
 if(idx>=0) ((Sub14Vt*)&created->f14)->v03(idx,1);

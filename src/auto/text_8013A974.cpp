@@ -23,35 +23,6 @@ typedef struct SlgUnitThundercloudThinker {
 } SlgUnitThundercloudThinker;
 #include "cls/SlgThinkCtrl.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC_e T_lbl_8056FFBC_e;
-typedef struct T_fn_8013AC4C_table T_fn_8013AC4C_table;
-typedef struct T_fn_8013AC4C_table_f18 T_fn_8013AC4C_table_f18;
-typedef struct T_fn_8013AC4C_elem T_fn_8013AC4C_elem;
-#define T_lbl_8056FFBC_e_MEMBERS \
-    u8 p0[0x94]; \
-    s32 f94; \
-    u8 p98[0xC]; \
-    u32 fA4; \
-    u8 pA8[0x3AC]; \
-    u32 f454;
-struct T_lbl_8056FFBC_e { T_lbl_8056FFBC_e_MEMBERS };
-#define T_fn_8013AC4C_table_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_8013AC4C_table_f18 *f18; \
-    struct GnuMdlInfo_entry *f1C; /* 12-byte entries */
-struct T_fn_8013AC4C_table { T_fn_8013AC4C_table_MEMBERS };
-#define T_fn_8013AC4C_table_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_fn_8013AC4C_table_f18 { T_fn_8013AC4C_table_f18_MEMBERS };
-#define T_fn_8013AC4C_elem_MEMBERS \
-    u8 p0[0x90]; \
-    s32 f90; \
-    u8 p94[0x10]; \
-    u32 fA4; \
-    u8 pA8[0xA8]; \
-    f32 f150[4]; /* position */
-struct T_fn_8013AC4C_elem { T_fn_8013AC4C_elem_MEMBERS };
 #include "cls/S8019C7D0.h"
 #include "cls/SlgUnit.h"
 #include "cls/SlgUnitStateBase.h"
@@ -305,14 +276,6 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013A974 *owner, s32 id, s
     return entry->f4;
 }
 
-typedef struct V_fn_8013AC4C_owner {
-    u8 p0[0x21C];
-    T_fn_8013AC4C_table *f21C;
-    u8 p220[0x18];
-    struct S801A67E0_f238 *f238;
-    u8 p23C[0x218];
-    u32 f454;
-} V_fn_8013AC4C_owner;
 void SlgThinkThundercloud_Phase2(SlgThinkThundercloud *arg0) {
     extern S8019C7D0 *gSlgMain;
     extern s32 lbl_8056FF18;
@@ -322,8 +285,8 @@ void SlgThinkThundercloud_Phase2(SlgThinkThundercloud *arg0) {
     extern const u8 lbl_803BF548[];
     u32 n;
     void **src;
-    V_fn_8013AC4C_owner *owner;
-    T_fn_8013AC4C_table *table;
+    SlgUnit *owner;
+    GnuMdlInfo *table;
     GnuMdlInfo_entry *entry;
     u32 index;
     s32 value;
@@ -352,7 +315,7 @@ void SlgThinkThundercloud_Phase2(SlgThinkThundercloud *arg0) {
             src = (void **)300;
             break;
         }
-        owner = (V_fn_8013AC4C_owner *)arg0->f2C;
+        owner = arg0->f2C_a;
         if (owner->f21C == NULL) value = 0;
         else {
             index = SlgUnit_RemapResId(owner, 0x44);
@@ -368,7 +331,7 @@ void SlgThinkThundercloud_Phase2(SlgThinkThundercloud *arg0) {
         if (p) {
             ((V4 *)(&p->f14))->v03((s32)src, 1);
         }
-        owner = (V_fn_8013AC4C_owner *)arg0->f2C;
+        owner = arg0->f2C_a;
         if (owner->f21C == NULL) value = 0;
         else {
             index = SlgUnit_RemapResId(owner, 0x44);
@@ -406,7 +369,7 @@ void SlgThinkThundercloud_Phase2(SlgThinkThundercloud *arg0) {
             u32 *count;
             void **list;
             u32 i;
-            T_lbl_8056FFBC_e *o;
+            SlgUnit *o;
             T_lbl_8056FFBC *base2;
             void *cam;
             u32 off;
@@ -424,10 +387,10 @@ void SlgThinkThundercloud_Phase2(SlgThinkThundercloud *arg0) {
             n = base2->f3B4;
             src = base2->f64_s.f1C4;
             for (; i < n; src++, i++) {
-                o = (T_lbl_8056FFBC_e *)(*src);
+                o = (SlgUnit *)(*src);
                 o->fA4 &= ~0x01000000;
-                owner = (V_fn_8013AC4C_owner *)arg0->f2C;
-                if (owner != (void *)o && owner->f454 == o->f454) {
+                owner = arg0->f2C_a;
+                if (owner != (void *)o && owner->f454 == (u32)o->f454 /* (u32): the target compares unsigned (SlgUnit.f454 is s32 in the header) */) {
                     flag = SlgGetCharCategory(o->f94) == 0;
                     if (flag) {
                         o->fA4 |= 0x01000000;
@@ -440,14 +403,14 @@ void SlgThinkThundercloud_Phase2(SlgThinkThundercloud *arg0) {
         ((Obj80406E20V *)arg0->f2C)->m8019A3D0(0x10);
         cam = gSlgMain ? gSlgMain->f88 : 0;
         if (cam == NULL) break;
-        owner = (V_fn_8013AC4C_owner *)arg0->f2C;
+        owner = arg0->f2C_a;
         lbl_8056FF18 = (s32)lbl_803BF548;
-        angle = GnuValue_GetFloat((s32)owner->f238->f7AC[0]);
+        angle = GnuValue_GetFloat((s32)owner->f238_p->f7AC[0]);
         done = 0;
         j = 0;
         off = 0;
         for (; j < *count; list++, j++) {
-            T_fn_8013AC4C_elem *elem = (T_fn_8013AC4C_elem *)(*list);
+            SlgUnit *elem = (SlgUnit *)(*list);
             SlgMtxMakeTransRotY((void *)(lbl_8056FF18 + off), elem->f150);
             elem->fA4 &= ~0x02000000;
             SlgUnitSys_AddDamage(cam, arg0->f2C_a->f90, elem->f90, 0, 1, 2.0f, angle, 0.0f);
@@ -456,7 +419,7 @@ void SlgThinkThundercloud_Phase2(SlgThinkThundercloud *arg0) {
             if (done >= 3) break;
         }
         }
-        owner = (V_fn_8013AC4C_owner *)arg0->f2C;
+        owner = arg0->f2C_a;
         if (owner->f21C == NULL) value = 0;
         else {
             index = SlgUnit_RemapResId(owner, 0x43);
@@ -469,7 +432,7 @@ void SlgThinkThundercloud_Phase2(SlgThinkThundercloud *arg0) {
             } else value = 0;
         }
         SlgUnit_CreateAbkFromDesc(arg0->f2C, value, 0x2968, 0);
-        owner = (V_fn_8013AC4C_owner *)arg0->f2C;
+        owner = arg0->f2C_a;
         if (owner->f21C == NULL) value = 0;
         else {
             index = SlgUnit_RemapResId(owner, 0x43);

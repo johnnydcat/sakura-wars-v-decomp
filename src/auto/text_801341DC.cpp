@@ -1,5 +1,6 @@
 /* Functions from 0x801341DC to 0x801353AC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S801B3040.h"
 #include "local/offsetof.h"
 #include "cls/SlgUnit.h"
 #include "cls/SlgUnitStateBase.h"
@@ -40,10 +41,8 @@ typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct Obj803FF8A0_f4C Obj803FF8A0_f4C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct Obj803FF8A0_f4C_f21C Obj803FF8A0_f4C_f21C;
-typedef struct T_fn_801345D8_effect T_fn_801345D8_effect;
 typedef struct T_fn_80134CB0_obj T_fn_80134CB0_obj;
 typedef struct T_fn_80134CB0_ctx T_fn_80134CB0_ctx;
-typedef struct T_fn_801345D8_other T_fn_801345D8_other;
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -82,12 +81,6 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
     u8 p3B4[0x4]; \
     s32 f3B8;
 struct Obj803FF8A0_f4C_f21C { Obj803FF8A0_f4C_f21C_MEMBERS };
-#define T_fn_801345D8_effect_MEMBERS \
-    u8 p0[0xE8]; \
-    u32 fE8; \
-    u8 pEC[0x28]; \
-    f32 f114[3][4];
-struct T_fn_801345D8_effect { T_fn_801345D8_effect_MEMBERS };
 #define T_fn_80134CB0_obj_MEMBERS \
     u8 p0[0xFC]; \
     f32 fFC;
@@ -96,12 +89,6 @@ struct T_fn_80134CB0_obj { T_fn_80134CB0_obj_MEMBERS };
     u8 p0[0x4C]; \
     s32 f4C;
 struct T_fn_80134CB0_ctx { T_fn_80134CB0_ctx_MEMBERS };
-#define T_fn_801345D8_other_MEMBERS \
-    u8 p0[0x29C]; \
-    f32 f29C; \
-    u8 p2A0[0x4]; \
-    f32 f2A4;
-struct T_fn_801345D8_other { T_fn_801345D8_other_MEMBERS };
 
 extern void *SlgUnitChar10015StateEndTurn_vtbl[];
 extern void *SlgUnitChar10015StateAtkNormal_vtbl[];
@@ -232,12 +219,8 @@ struct UnkSelection {
     virtual void v03(s32, s32); virtual void v04(); virtual void v05();
     virtual void v06(s32);
 };
-struct UnkSelectionOwner {
-    u8 pad[0x14];
-    UnkSelection selection;
-};
-static inline void SelectionSet(UnkSelectionOwner *obj, s32 value) {
-    obj->selection.v03(value, 1);
+static inline void SelectionSet(S801B3040 *obj, s32 value) {
+    ((UnkSelection *)&obj->f14)->v03(value, 1);
 }
 
 extern T_lbl_8056FF88 *gSlgMain;
@@ -260,7 +243,7 @@ extern const f32 lbl_80572CC4 = 0.001f;
 extern const f32 lbl_80572CC8 = 18.204445f;
 extern const f32 lbl_80572CCC = 0.0f;
 
-s32 fn_801341DC(SlgUnit *arg0, s32 arg1, void *arg2, void *arg3) {
+s32 fn_801341DC(SlgUnit *arg0, s32 arg1, s32 *arg2, f32 *arg3) {
     f32 GnuValue_GetFloat(s32);
     f32 IzItoF(s32);
     s32 IzFtoI(f32);
@@ -281,14 +264,14 @@ s32 fn_801341DC(SlgUnit *arg0, s32 arg1, void *arg2, void *arg3) {
     value = IzFtoI(IzItoF(arg1) / var_f31);
     p = HyObject_SetNodeOverride(arg0->f1A8, 2, 0, 0);
     IzMtx_CopyRotY((void *) p, (void *) p, value);
-    *(s32 *) arg2 += value;
+    *arg2 += value;
     if (arg0->f184 != NULL) {
         IzMtx_CopyRotY(arg0->f184, arg0->f184, value);
         arg0->fA4 |= 0x02000000;
         arg0->fB0 |= 0x40;
     }
     value = IzFtoI(lbl_80572CC8);
-    if (IzItoF((s32) IzFAbs((f32) (arg1 - *(s32 *) arg2))) < (f32) value) {
+    if (IzItoF((s32) IzFAbs((f32) (arg1 - *arg2))) < (f32) value) {
         return 1;
     }
     if ((gSlgRoot->f5C->f18 & 0x0ED00000) == 0x0ED00000U) {
@@ -296,14 +279,14 @@ s32 fn_801341DC(SlgUnit *arg0, s32 arg1, void *arg2, void *arg3) {
     } else {
         speed = gSlgRoot->f50;
     }
-    *(f32 *) arg3 += speed;
-    if (*(f32 *) arg3 >= var_f31) {
+    *arg3 += speed;
+    if (*arg3 >= var_f31) {
         return 1;
     }
     return 0;
 }
 
-s32 SlgUnitChar10015_AngleToUnit(SlgUnit *arg0, T_fn_801345D8_other *arg1) {
+s32 SlgUnitChar10015_AngleToUnit(SlgUnit *arg0, SlgUnit *arg1) {
     M2C_UNK SlgUnit_UpdateTransform(void *);
     f64 asin(f32, f32);
     s32 IzFtoI(f32);
@@ -349,12 +332,12 @@ case 5: p=(SlgUnitChar10015StateLockon *)(GnkTask_New(0x74)); if(p) p=(SlgUnitCh
 return 0;
 }
 
-s32 SlgUnitChar10015_SlotB4(SlgUnit *arg0, T_fn_801345D8_other *arg1) {
+s32 SlgUnitChar10015_SlotB4(SlgUnit *arg0, SlgUnit *arg1) {
     s32 SlgUnit_SlotB4();
     extern T_lbl_8056FFBC *gSlgWork;
     s32 ret;
     void **p;
-    T_fn_801345D8_other *obj;
+    SlgUnit *obj;
     s32 a;
     s32 b;
 
@@ -364,7 +347,7 @@ s32 SlgUnitChar10015_SlotB4(SlgUnit *arg0, T_fn_801345D8_other *arg1) {
     }
     p = gSlgWork->fD40;
     if (p != NULL) {
-        obj = (T_fn_801345D8_other *)(*p);
+        obj = (SlgUnit *)(*p);
     } else {
         obj = 0;
     }
@@ -381,7 +364,7 @@ s32 SlgUnitChar10015_SlotB4(SlgUnit *arg0, T_fn_801345D8_other *arg1) {
 
 void *SlgUnitChar10015StateLockon_ctor(SlgUnitChar10015StateLockon *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
 M2C_UNK SlgUnitStateLockon_ctor();
-s32 SlgUnitChar10015_AngleToUnit(SlgUnit *,T_fn_801345D8_other *);
+s32 SlgUnitChar10015_AngleToUnit(SlgUnit *,SlgUnit *);
 M2C_UNK SlgUnit_SetResRemap(s32,s32,s32);
 u32 SlgUnit_RemapResId(void *,s32);
 void *SlgUnit_CreateAbkFromDesc(void *,s32,s32,s32);
@@ -394,7 +377,7 @@ M2C_UNK IzMtx_Copy(void *,void *);
 extern const f32 lbl_80572CCC;
 extern T_lbl_8056FFBC *gSlgWork;
 void **p;
-SlgUnit *owner; GnuMdlInfo *table; GnuMdlInfo_entry *entry; T_fn_801345D8_effect *effect; T_fn_801345D8_other *other;
+SlgUnit *owner; GnuMdlInfo *table; GnuMdlInfo_entry *entry; S801B3040 *effect; SlgUnit *other;
 s32 direction,threshold,id;
 u32 index;
 SlgUnitStateLockon_ctor();
@@ -407,7 +390,7 @@ arg0->f7C=lbl_80572CCC;
 arg0->f80=lbl_80572CCC;
 owner=arg0->f4C;
 p=gSlgWork->fD40;
-other=(T_fn_801345D8_other *)(p?*p:0);
+other=(SlgUnit *)(p?*p:0);
 direction=SlgUnitChar10015_AngleToUnit(owner, other);
 if(direction<0) arg0->f78=-0x2000;
 else arg0->f78=0x2000;
@@ -425,14 +408,14 @@ if(index>=table->f18->f8) entry=0;
 else entry=&table->f1C[index];
 if(entry) { if(!entry->f9) id=0; else id=entry->f4; } else id=0;
 }
-effect=(T_fn_801345D8_effect *)SlgUnit_CreateAbkFromDesc(arg0->f4C,id,0x2A94,0);
+effect=(S801B3040 *)SlgUnit_CreateAbkFromDesc(arg0->f4C,id,0x2A94,0);
 IzMtx_Copy(effect->f114,arg0->f4C->f368);
 effect->fE8|=0xA;
 if(direction<0) {
-SelectionSet((UnkSelectionOwner *)effect,0x64);
+SelectionSet(effect,0x64);
 SlgUnit_SetResRemap((s32)arg0->f4C,0x16,0x43);
 } else {
-SelectionSet((UnkSelectionOwner *)effect,0x65);
+SelectionSet(effect,0x65);
 SlgUnit_SetResRemap((s32)arg0->f4C,0x16,0x44);
 }
 ActorVt_v44_19((ActorVt *)arg0->f4C);
@@ -444,7 +427,7 @@ return arg0;
 
 void SlgUnitChar10015StateLockon_Phase1Pre(SlgUnitChar10015StateLockon *arg0) {
     M2C_UNK IzTask_Phase1Pre();
-    s32 fn_801341DC(SlgUnit *, s32, void *, void *);
+    s32 fn_801341DC(SlgUnit *, s32, s32 *, f32 *);
     f32 GnuValue_GetFloat(s32);
     s32 SlgUnit_FindFirstAbk(s32, s32);
     M2C_UNK IzMtx_Copy(void *, void *);
@@ -455,7 +438,7 @@ void SlgUnitChar10015StateLockon_Phase1Pre(SlgUnitChar10015StateLockon *arg0) {
     f32 sp38[12];
     f32 sp8[12];
     f32 f1;
-    T_fn_801345D8_effect *obj;
+    S801B3040 *obj;
 
     IzTask_Phase1Pre();
     switch (arg0->f70) {
@@ -476,7 +459,7 @@ void SlgUnitChar10015StateLockon_Phase1Pre(SlgUnitChar10015StateLockon *arg0) {
         }
         break;
     }
-    obj = (T_fn_801345D8_effect *)(s32) SlgUnit_FindFirstAbk((s32) arg0->f4C, 0x2A94);
+    obj = (S801B3040 *)(s32) SlgUnit_FindFirstAbk((s32) arg0->f4C, 0x2A94);
     if (obj != NULL) {
         IzMtx_Copy(sp38, arg0->f4C->f368);
         SlgUnit *owner2 = arg0->f4C;
@@ -584,17 +567,17 @@ M2C_UNK IzMtx_Concat(void *a, void *b, void *c);
 typedef struct T_fn_80134BDC_arg0 { u8 p0[0x4C]; union { s32 f4C; SlgUnit *f4C_1; }; } T_fn_80134BDC_arg0;
 void SlgUnitChar10015StateAtkNormal_OnMessage(T_fn_80134BDC_arg0 *arg0, s32 arg1) {
     u8 mtx[0x30];
-    UnkSelectionOwner *owner;
-    T_fn_801345D8_effect *obj;
+    S801B3040 *owner;
+    S801B3040 *obj;
     SlgUnit *cam;
     void *p;
     s32 t;
 
     if (arg1 == 0x2C) {
-        owner = (UnkSelectionOwner *)SlgUnit_FindFirstAbk(arg0->f4C, 0x16);
+        owner = (S801B3040 *)SlgUnit_FindFirstAbk(arg0->f4C, 0x16);
         t = IzIRand(2);
-        owner->selection.v03(t + 100000, 1);
-        obj = (T_fn_801345D8_effect *)SlgUnit_FindNextAbk(arg0->f4C);
+        ((UnkSelection *)&owner->f14)->v03(t + 100000, 1);
+        obj = (S801B3040 *)SlgUnit_FindNextAbk(arg0->f4C);
         cam = arg0->f4C_1;
         SlgUnit_UpdateTransform(cam);
         IzMtx_Copy(mtx, cam->f150);

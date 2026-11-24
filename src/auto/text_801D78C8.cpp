@@ -7,11 +7,6 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_801D95DC_1 { u8 p0[0xBC]; char *fBC; } Vfn_801D95DC_1;
-typedef struct Vfn_801D95DC_2 { u8 p0[0xC0]; s32 fC0; } Vfn_801D95DC_2;
-typedef struct Vfn_801D8390_1 { u8 p0[0x40]; char *f40; s32 f44; } Vfn_801D8390_1;
-typedef struct Vfn_801D8390_3 { u8 p0[0xA4]; s32 fA4; } Vfn_801D8390_3;
 /* T_AdvNLips_Release_arg0: object behind AdvNLips_Init:arg0 (inferred from its accesses, s51) */
 typedef struct T_AdvNLips_Release_arg0 {
     u8 p0[0x4];
@@ -118,7 +113,6 @@ typedef struct Obj803DFE00_f40 Obj803DFE00_f40;
 typedef struct T801D97B0_arg0_f94 T801D97B0_arg0_f94;
 typedef struct T801D97B0_arg0_f94_f38 T801D97B0_arg0_f94_f38;
 typedef struct AdvMessage AdvMessage;
-typedef struct T_AdvNLips_CmdLips_slot T_AdvNLips_CmdLips_slot;
 typedef struct T_AdvNLips_CmdLips_next T_AdvNLips_CmdLips_next;
 typedef struct T_AdvNLips_PadChoiceText_value T_AdvNLips_PadChoiceText_value;
 #define Obj803DFE00_f40_MEMBERS \
@@ -136,16 +130,6 @@ struct T801D97B0_arg0_f94 { T801D97B0_arg0_f94_MEMBERS };
     s32 f10;
 /* the handle table (f38) of the object at f94 */
 struct T801D97B0_arg0_f94_f38 { union { struct { T801D97B0_arg0_f94_f38_MEMBERS }; s32 h[0x20]; }; };
-typedef struct T_AdvNLips_CmdLips_slot {
-    u8 p0[0x8];
-    u8 f8[0x90];
-    void *f98;
-    s32 f9C;
-    void *fA0;
-    s32 fA4;
-    u8 pA8[0x14];
-    void *fBC;
-} T_AdvNLips_CmdLips_slot;
 #define T_AdvNLips_CmdLips_next_MEMBERS \
     void *f0; \
     u8 p4[0x4];
@@ -586,7 +570,7 @@ void AdvNLips_CmdLips(void *arg0) {
     s32 i;
     S801D7D4C *self;
     char *s;
-    T_AdvNLips_CmdLips_slot *slot;
+    S801D7D4C *slot;
     s32 a, b;
     s32 cA, cB, selected, total;
     s32 h;
@@ -611,12 +595,12 @@ void AdvNLips_CmdLips(void *arg0) {
     T0 = (T_AdvNLips_PadChoiceText_value *)res; \
     MrsMesExpandText((void **)&T1, (void **)&T0, 0); \
     AdvNLips_PadChoiceText((void **)&T2, T1 ? T1->fC : (char *)gIzEmptyString); \
-    slot = (T_AdvNLips_CmdLips_slot *)((u8 *)self + self->CNT * 8); \
-    p.v = slot->ARRO; \
+    slot = (S801D7D4C *)((StrIdx801D *)self + self->CNT); \
+    p.s = slot->IDX[0].str; \
     if (p.v != NULL && --p.s->f8 == 0) IzFree(p.v, 0); \
     p.v = T2; \
     if (p.v != NULL) p.s->f8++; \
-    slot->ARRO = p.v; \
+    slot->IDX[0].str = p.s; \
     p.v = T2; if (p.v != NULL && --p.s->f8 == 0) IzFree(p.v, 0); \
     p.v = T1; if (p.v != NULL && --p.s->f8 == 0) IzFree(p.v, 0); \
     p.v = T0; if (p.v != NULL && --p.s->f8 == 0) IzFree(p.v, 0); \
@@ -781,18 +765,18 @@ void AdvNLips_CmdLips(void *arg0) {
         }
         { T_AdvNLips_CmdLips_next *next;
         s32 j;
-        slot = (T_AdvNLips_CmdLips_slot *)self->f8;
+        slot = (S801D7D4C *)((StrIdx801D *)self + 1); /* the object shifted by one entry: slot->fA0_a[-1] = self->fA0_a[j - 1] */
         next = (T_AdvNLips_CmdLips_next *)self->fA8;
         for (j = 1; j < self->f9C; ) {
-            p.v = slot->f98;
+            p.s = slot->fA0_a[-1].str;
             if (p.v != NULL && --p.s->f8 == 0) IzFree(p.v, 0);
             p.v = next->f0;
             if (p.v != NULL) p.s->f8++;
-            slot->f98 = p.v;
+            slot->fA0_a[-1].str = p.s;
             next++;
             j++;
-            slot->f9C = slot->fA4;
-            slot = (T_AdvNLips_CmdLips_slot *)slot->f8;
+            slot->fA0_a[-1].idx = slot->fA0_a[0].idx;
+            slot = (S801D7D4C *)((StrIdx801D *)slot + 1);
         }
         }
         cA=self->f9C;
@@ -1064,7 +1048,7 @@ void fn_801D95DC(S801D7D4C *arg0, s32 arg1) {
     s32 index,handle;
     char *value;
     T801D97B0_arg0 *p;
-    s32 offset;
+    u32 offset; /* a byte offset into the handle table */
     s32 i;
     a=lbl_803C51C8[(u32)(arg0->fB8-1)][arg1];
     MrsResSlot_Command1(arg0->f94->f38->f10,2,&a);
@@ -1075,13 +1059,13 @@ void fn_801D95DC(S801D7D4C *arg0, s32 arg1) {
         index=p->fC0;
         offset=index*4;
         c=index==arg1;
-        MrsResSlot_Command1(*(s32 *)((u8 *)&arg0->f94->f38->h[5]+offset),0x105,&c);
+        MrsResSlot_Command1(arg0->f94->f38->h[5 + offset / sizeof(s32)],0x105,&c);
         value=(char *)arg0->fBC_a[index].str;
         if(value) value+=12; else value=(char *)gIzEmptyString;
         d=value;
-        MrsResSlot_Command1(*(s32 *)((u8 *)&arg0->f94->f38->h[5]+offset),0x101,&d);
+        MrsResSlot_Command1(arg0->f94->f38->h[5 + offset / sizeof(s32)],0x101,&d);
         e=0;
-        MrsResSlot_Command1(*(s32 *)((u8 *)&arg0->f94->f38->h[5]+offset),3,&e);
+        MrsResSlot_Command1(arg0->f94->f38->h[5 + offset / sizeof(s32)],3,&e);
     }
     handle=MrsGetUnit(0x1002);
     f=arg0->fBC_a[arg0->fD4].idx+1;

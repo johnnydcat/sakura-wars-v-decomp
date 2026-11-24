@@ -562,17 +562,11 @@ s32 IzAtan2Idx(f32, f32);
 M2C_UNK IzMtx_SetIdentity(void *);
 f32 IzItoF(s32);
 
-/* unit-local structs (m2 fork A) */
-typedef struct N_fn_80120950_p {
-    u8 p0[0x4];
-    u8 f4[0x84];
-    struct SlgUnitShot *f88;
-} N_fn_80120950_p;
 void SlgUnitRikarittaStateAtkNormal_Phase1Pre(void *arg0) {
 
     s32 n;
     s32 k;
-    N_fn_80120950_p *p;
+    SlgUnitRikarittaStateAtkNormal *p;
     s32 i;
     u8 *self;
     s32 off;
@@ -608,10 +602,10 @@ void SlgUnitRikarittaStateAtkNormal_Phase1Pre(void *arg0) {
             case 3:
                 if (st->fD8 == st->fC4[k] + 0x1A) {
                     for (j = 0; j < 3; j++) {
-                        p = (N_fn_80120950_p *)(self + (n + j) * 4);
-                        if (p->f88 != NULL) {
-                            p->f88->f8C = fade;
-                            p->f88->f18 |= 0x8000;
+                        p = (SlgUnitRikarittaStateAtkNormal *)((SlgUnitShot **)self + (n + j)) /* the state shifted by n + j shot slots */;
+                        if (p->f88_a[0] != NULL) {
+                            p->f88_a[0]->f8C = fade;
+                            p->f88_a[0]->f18 |= 0x8000;
                         }
                     }
                 }
@@ -619,10 +613,10 @@ void SlgUnitRikarittaStateAtkNormal_Phase1Pre(void *arg0) {
             case 4:
                 if (st->fD8 == st->fC4[k] + 0x20) {
                     for (j = 0; j < 3; j++) {
-                        p = (N_fn_80120950_p *)(self + (n + j) * 4);
-                        if (p->f88 != NULL) {
-                            p->f88->f8C = fade;
-                            p->f88->f18 |= 0x8000;
+                        p = (SlgUnitRikarittaStateAtkNormal *)((SlgUnitShot **)self + (n + j));
+                        if (p->f88_a[0] != NULL) {
+                            p->f88_a[0]->f8C = fade;
+                            p->f88_a[0]->f18 |= 0x8000;
                         }
                     }
                 }
@@ -630,10 +624,10 @@ void SlgUnitRikarittaStateAtkNormal_Phase1Pre(void *arg0) {
                     ActorVt_v44((Obj80406E20V *)(st->f4C), 0xF, 0);
                 }
                 if (st->fD8 == st->fC4[k] + 0x3C) {
-                    p = (N_fn_80120950_p *)(self + off);
-                    if (p->f88 != NULL) {
-                        p->f88->f104 = c;
-                        SlgUnitShot_ImpactAtTarget(p->f88);
+                    p = (SlgUnitRikarittaStateAtkNormal *)(self + off);
+                    if (p->f88_a[0] != NULL) {
+                        p->f88_a[0]->f104 = c;
+                        SlgUnitShot_ImpactAtTarget(p->f88_a[0]);
                     }
                 }
                 break;
@@ -643,12 +637,6 @@ void SlgUnitRikarittaStateAtkNormal_Phase1Pre(void *arg0) {
     SlgUnitStateAtkNormal_Phase1Pre(self);
 }
 
-/* unit-local structs (m2 fork A) */
-typedef struct N_fn_80120BCC_ip {
-    u8 p0[0x4];
-    u8 f4[0xC0];
-    s32 fC4;
-} N_fn_80120BCC_ip;
 /* shot slot kB of the state, addressed as the target does: the state shifted by kB words (Rik8011Shifted, seen as its
    first word), then that shifted state's f88_a[0] (Rik8011Slots) */
 typedef union RikPtr8011 { u8 *b; SlgUnitShot **p; SlgUnitRikarittaStateAtkNormal *s; } RikPtr8011;
@@ -882,7 +870,7 @@ void SlgUnitRikarittaStateAtkNormal_OnMessage(SlgUnitRikarittaStateAtkNormal *ar
         break;
     }
     case 0x31: {
- N_fn_80120BCC_ip *ip; s32 base; SlgFreeCursorUnit *own; u32 loop; s32 j,k; u32 n; u32 pick; SlgUnit *chara;
+ SlgUnitRikarittaStateAtkNormal *ip; s32 base; SlgFreeCursorUnit *own; u32 loop; s32 j,k; u32 n; u32 pick; SlgUnit *chara;
         SlgUnit_DeleteAbk(OWNI, 0x2710);
         SlgUnit_DeleteAbk(OWNI, 0x271A);
         SlgUnit_DeleteAbk(OWNI, 0x2724);
@@ -896,7 +884,7 @@ void SlgUnitRikarittaStateAtkNormal_OnMessage(SlgUnitRikarittaStateAtkNormal *ar
         owner->fB0 |= 0x40;
         n = arg0->f60 + 1;
         pick = IzIRand(n);
-        for (ip = (N_fn_80120BCC_ip *)arg0, loop = 0, base = 0; (u32) loop < n; ip = (N_fn_80120BCC_ip *)ip->f4, base += 3, loop++) {
+        for (ip = arg0, loop = 0, base = 0; (u32) loop < n; ip = (SlgUnitRikarittaStateAtkNormal *)((s32 *)ip + 1) /* the state shifted by one group: ip->fC4[0] = arg0->fC4[loop] */, base += 3, loop++) {
             chara = (list[loop % count]);
             desc.res = GetActorEffectId17888(OWN, resId, 5);
             if (loop == pick) {
@@ -910,7 +898,7 @@ void SlgUnitRikarittaStateAtkNormal_OnMessage(SlgUnitRikarittaStateAtkNormal *ar
             desc.one = 1;
             desc.b = 40.0f;
             desc.zero = 0;
-            ip->fC4 = IzFtoI(f);
+            ip->fC4[0] = IzFtoI(f);
             for (j = 0; j < 3; j++) {
                 k = j + base;
                 desc.anim = GetActorAnimationA9B8(OWN, animId, k);
@@ -1228,12 +1216,12 @@ void *SlgUnitRikarittaStateAtkSpecial_ctor(void *arg0) {
         {0, 0, 0.0f, -1e+01f, 0.0f, 0, 0},
     };
     M2C_UNK SlgUnitStateAtkSpecial_ctor(void *);
-    u8 *vtable;
+    void **vtable;
 
     SlgUnitStateAtkSpecial_ctor(arg0);
-    vtable = ((u8 *)SlgUnitRikarittaStateAtkSpecial_vtbl);
-    obj->f10 = vtable;
-    obj->f34.f0 = vtable + 0x38;
+    vtable = SlgUnitRikarittaStateAtkSpecial_vtbl;
+    obj->f10 = (u8 *)vtable;
+    obj->f34.f0 = &vtable[14];
     obj->f68 = (Obj80405540_f80 *)tbl0;
     obj->f6C = 4;
     obj->f70 = (Obj80405540_f80 *)tbl1;

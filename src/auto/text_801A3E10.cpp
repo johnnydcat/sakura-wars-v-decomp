@@ -770,11 +770,10 @@ void SlgUnit_DeleteAllAbk(void*);
 void fn_801B2E58(void*);
 void SlgUnit_ClearResRemap(void*);
 
-typedef struct T_fn_801A4820_walk { u8 p0[0x4]; u8 f4[0x1EC]; Obj80406E20V *f1F0; } T_fn_801A4820_walk;
 void SlgUnit_Release(SlgUnit *arg0){
 
     Obj80406E20V *self = (Obj80406E20V *)arg0;
-Obj80406E20V *p; Obj80406E20V *p400,*p464,*p460,*p1ac,*p1a8,*p1f0,*p4bc;GnkTaskV *d;DelObj4 *d4;s32 offset;u32 i;T_fn_801A4820_walk *walk;
+Obj80406E20V *p; Obj80406E20V *p400,*p464,*p460,*p1ac,*p1a8,*p1f0,*p4bc;GnkTaskV *d;DelObj4 *d4;s32 offset;u32 i;SlgUnit *walk; /* steps one slot per pass: walk->f1F0[0] is arg0->f1F0[i] */
 p=(Obj80406E20V *)arg0->f468;if(p){p->m800074F8();arg0->f468=0;}
 SlgUnit_DeleteAllAbk(arg0);
 p400=(Obj80406E20V *)arg0->f400;if(p400){p400->m800074F8();arg0->f400=0;}
@@ -797,8 +796,8 @@ p1a8=(Obj80406E20V *)arg0->f1A8;if(p1a8){p1a8->m803ABC68();arg0->f1A8=0;}
 {d=(GnkTaskV *)arg0->f228;if(d){delete d;arg0->f228=0;}}
 {d4=(DelObj4 *)arg0->f230;if(d4){delete d4;arg0->f230=0;}}
 {d4=(DelObj4 *)arg0->f234;if(d4){delete d4;arg0->f234=0;}}
-walk=(T_fn_801A4820_walk *)arg0;i=0;
-do{p1f0=walk->f1F0;if(p1f0){p1f0->m803ABC68();walk->f1F0=0;}i++;walk = (T_fn_801A4820_walk *)walk->f4;}while(i<10);
+walk=arg0;i=0;
+do{p1f0=(Obj80406E20V *)walk->f1F0[0];if(p1f0){p1f0->m803ABC68();walk->f1F0[0]=0;}i++;walk = (SlgUnit *)((void **)walk + 1);}while(i<10);
 if(arg0->f184){IzFree(arg0->f184,0);arg0->f184=0;}
 p4bc=(Obj80406E20V *)arg0->f4BC;if(p4bc){p4bc->m800074F8();arg0->f4BC=0;}
 }

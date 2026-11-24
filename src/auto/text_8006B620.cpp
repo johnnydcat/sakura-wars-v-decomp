@@ -17,7 +17,7 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
 typedef struct T_MrsDebugGamma_ResetEntry_arg0 { T_MrsDebugGamma_ResetEntry_arg0_MEMBERS } T_MrsDebugGamma_ResetEntry_arg0;
 /* S8006CC90: first parameter of fn_8006CC90 */
 typedef struct S8006CC90 {
-    struct S8006CC90_f0 *f0;
+    struct S803AF2B4_f8 *f0;
 } S8006CC90;
 /* MrsDebugPlaneList: vtable MrsDebugPlaneList_vtbl (auto/text_8006B620.c) */
 #define MrsDebugPlaneList_MEMBERS \
@@ -30,7 +30,6 @@ typedef struct MrsDebugPlaneList { MrsDebugPlaneList_MEMBERS } MrsDebugPlaneList
 #include "cls/IzHslElement.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
-typedef struct S8006CC90_f0 S8006CC90_f0;
 typedef struct T_MrsDebugPlane_Phase3Pre_obj T_MrsDebugPlane_Phase3Pre_obj;
 typedef struct T_MrsDebugPlaneFace_Phase2Pre_item T_MrsDebugPlaneFace_Phase2Pre_item;
 typedef struct T_MrsDebugPlaneFace_Phase2Pre_item_fA8 T_MrsDebugPlaneFace_Phase2Pre_item_fA8;
@@ -51,10 +50,6 @@ typedef struct Obj803E71D0_f38 {
     u8 p3C[0x7C];
     struct T_MrsDebugScene_Phase3Pre_o *fB8;
 } Obj803E71D0_f38;
-#define S8006CC90_f0_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct S8006CC90_f0 { S8006CC90_f0_MEMBERS };
 #define T_MrsDebugPlane_Phase3Pre_obj_MEMBERS \
     u8 p0[0x94]; \
     s32 f94; \
@@ -114,8 +109,6 @@ typedef struct Params8006C694 { u32 kind; f32 values[6]; u32 flags; } Params8006
 extern const Names8006C694 MrsDebugGammaEntryNames;
 extern const Params8006C694 lbl_803B84D8;
 
-typedef struct Node8006CA80 { void *vtable; s32 kind; void *str; union { s32 integer; f32 real; } value; s32 type; void *name; } Node8006CA80;
-typedef struct PlainValue8006CA80 { S8006CC90_f0 *str; s32 value; s32 flags; } PlainValue8006CA80;
 extern void *lbl_803E7A88[];
 
 
@@ -650,10 +643,10 @@ void MrsDebugGamma_SetEntry(MrsDebugGamma *arg0, s32 arg1, f32 *arg2) {
     f32 *value;
     const char **namep;
     s32 handle;
-    Node8006CA80 *node;
+    IzHslElement *node;
     s32 i;
     const char *name;
-    S8006CC90_f0 *str;
+    S803AF2B4_f8 *str;
     s32 len;
     VTask *obj;
     f32 v;
@@ -661,24 +654,24 @@ void MrsDebugGamma_SetEntry(MrsDebugGamma *arg0, s32 arg1, f32 *arg2) {
     s32 type=1;
     handle=MrsGetUnit(0x105);
     if(handle) {
-        node=(Node8006CA80*)IzHslElement_GetChild(MrsDebugGamma_GetEntry(arg0,arg1),0);
+        node=(IzHslElement*)IzHslElement_GetChild(MrsDebugGamma_GetEntry(arg0,arg1),0);
         *(Names8006C694Words *)&names = *(Names8006C694Words *)&MrsDebugGammaEntryNames;
         value=arg2; namep=names.names;
         for(i=0;i<6;i++,value++,namep++) {
-            f32 v=*value; node->kind=kind; node->type=type; node->value.real=v;
-            str=(S8006CC90_f0 *)node->str;
+            f32 v=*value; node->f4=kind; node->f10=type; node->f8_v.f4_f=v;
+            str=(S803AF2B4_f8 *)node->f8;
             if(str && --str->f8==0) IzFree(str,0);
-            node->str=0;
+            node->f8=0;
             name=*namep;
-            str=(S8006CC90_f0 *)node->name;
+            str=(S803AF2B4_f8 *)node->f14;
             if(str && --str->f8==0) IzFree(str,0);
             if(name && *(const s8*)name) {
                 len=strlen(name);
                 if(!name || len<=0) str=0;
-                else str=(S8006CC90_f0 *)IzStringRep_Create(&node->name,name,len,0);
-                node->name=str;
-            } else node->name=0;
-            node=(Node8006CA80*)IzHslElement_GetNext((s32)node);
+                else str=(S803AF2B4_f8 *)IzStringRep_Create(&node->f14,name,len,0);
+                node->f14=str;
+            } else node->f14=0;
+            node=(IzHslElement*)IzHslElement_GetNext((s32)node);
         }
 
         v=arg2[0];obj=((VTask*)arg0->fFC);a.value_f=v;a.type=2;obj->v14(&a);
@@ -736,9 +729,6 @@ values[5]=1.0f;
 MrsDebugGamma_SetEntry((MrsDebugGamma *)arg0,arg1,values);
 }
 
-typedef struct V_fn_8006CA80_allocated {
-    void* f0;
-} V_fn_8006CA80_allocated;
 s32 MrsDebugGamma_GetEntry(MrsDebugGamma *arg0,s32 arg1) {
 void IzHslElement_ctorRoot(void *);
 void *IzHslElement_AddChild(void *);
@@ -750,50 +740,50 @@ s32 IzHslElement_GetNextNamed(s32,s32);
 M2C_UNK IzHslElement_GetAttr(s32,s32);
 s32 IzHslValue_GetInt(void *);
 unsigned long strlen(const char *);
-PlainValue8006CA80 temp;
-Node8006CA80 *child;
-V_fn_8006CA80_allocated *allocated;
-S8006CC90_f0 *str;
+IzHslValue temp;
+IzHslElement *child;
+IzHslElement *allocated;
+S803AF2B4_f8 *str;
 s8 *name;
 s32 len,i;
-Node8006CA80 *node;
+IzHslElement *node;
 if(!arg0->f11C) {
-allocated=(V_fn_8006CA80_allocated *)GnkNew(0x30);
-if(allocated) { IzHslElement_ctorRoot(allocated); allocated->f0=lbl_803E7A88; }
+allocated=(IzHslElement *)GnkNew(0x30);
+if(allocated) { IzHslElement_ctorRoot(allocated); allocated->f0=(u8 *)lbl_803E7A88; }
 arg0->f11C=allocated;
 }
-node=(Node8006CA80 *)IzHslElement_GetChildNamed(((s32)arg0->f11C),lbl_8056ED94,0);
+node=(IzHslElement *)IzHslElement_GetChildNamed(((s32)arg0->f11C),lbl_8056ED94,0);
 while(node) {
 if(arg1==IzHslValue_GetInt((void *)(IzHslElement_GetAttr((s32)node,lbl_8056ED9C)))) break;
-node=(Node8006CA80 *)IzHslElement_GetNextNamed((s32)node,lbl_8056ED94);
+node=(IzHslElement *)IzHslElement_GetNextNamed((s32)node,lbl_8056ED94);
 }
 if(!node) {
-node=(Node8006CA80 *)IzHslElement_AddChild(arg0->f11C);
+node=(IzHslElement *)IzHslElement_AddChild(arg0->f11C);
 name=(s8*)lbl_8056ED94;
-node->kind=1;
-node->type=2;
-str=(S8006CC90_f0 *)node->str;
+node->f4=1;
+node->f10=2;
+str=(S803AF2B4_f8 *)node->f8;
 if(str && --str->f8==0) IzFree(str,0);
 if(name && *name) {
 len=strlen((char*)name);
 if(!name || len<=0) str=0;
-else str=(S8006CC90_f0 *)IzStringRep_Create(&node->str,(char*)name,len,0);
-node->str=str;
-} else node->str=0;
-temp.str=0;temp.value=arg1;temp.flags=0;
+else str=(S803AF2B4_f8 *)IzStringRep_Create(&node->f8,(char*)name,len,0);
+node->f8=str;
+} else node->f8=0;
+temp.f0=0;temp.f4=arg1;temp.f8=0;
 IzHslElement_SetAttr(node,lbl_8056ED9C,&temp);
 if((u32)&temp!=0) {
-str=temp.str;
+str=temp.f0;
 if(str && --str->f8==0) IzFree(str,0);
 }
 for(i=0;i<6;i++) {
-child=(Node8006CA80 *)IzHslElement_AddChild(node);
-child->kind=0;
-child->type=1;
-child->value.real=1.0f;
-str=(S8006CC90_f0 *)child->str;
+child=(IzHslElement *)IzHslElement_AddChild(node);
+child->f4=0;
+child->f10=1;
+child->f8_v.f4_f=1.0f;
+str=(S803AF2B4_f8 *)child->f8;
 if(str && --str->f8==0) IzFree(str,0);
-child->str=0;
+child->f8=0;
 }
 }
 return (s32)node;
@@ -802,7 +792,7 @@ return (s32)node;
 void *fn_8006CC90(S8006CC90 *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK IzFree(void *, s32);
-    S8006CC90_f0 *obj;
+    S803AF2B4_f8 *obj;
 
     if (arg0 != 0) {
         if (arg0 != 0) {
@@ -1023,7 +1013,7 @@ arg0->f12C = obj;
 void *obj;
 obj = GnkTask_New(0xf0);
 if (obj) obj = GnkDebugMenuInt_ctor(obj, (s32) arg0, -0x4E75, (s32) &lbl_8056EE90, (char *) &lbl_8056EDE8, 0, 0xFF, 0xFF, 1, 0);
-*(void **)&arg0->f130 = obj;
+arg0->f130_p = obj;
 }
 {
 void *obj;

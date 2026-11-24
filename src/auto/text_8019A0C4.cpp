@@ -15,26 +15,6 @@ struct Pool_lbl_803C24F0 {
     char s1C[52];
 };
 /* pointee structs (pointer analysis, s58) */
-typedef struct S801A54EC_f1A8 S801A54EC_f1A8;
-typedef struct Obj80405DD8_f10 Obj80405DD8_f10;
-typedef struct Obj80405DD8_f4 Obj80405DD8_f4;
-typedef struct Obj80405DD8_fC Obj80405DD8_fC;
-#define S801A54EC_f1A8_MEMBERS \
-    u8 p0[0x48]; \
-    s32 f48;
-struct S801A54EC_f1A8 { S801A54EC_f1A8_MEMBERS };
-#define Obj80405DD8_f10_MEMBERS \
-    u8 p0[0xC]; \
-    struct Obj80405DD8_fC *fC;
-struct Obj80405DD8_f10 { Obj80405DD8_f10_MEMBERS };
-#define Obj80405DD8_f4_MEMBERS \
-    u8 p0[0x8]; \
-    struct Obj80405DD8_f10 *f8;
-struct Obj80405DD8_f4 { Obj80405DD8_f4_MEMBERS };
-#define Obj80405DD8_fC_MEMBERS \
-    u8 p0[0x10]; \
-    struct Obj80405DD8_f10 *f10;
-struct Obj80405DD8_fC { Obj80405DD8_fC_MEMBERS };
 
 void *GnkNew(s32);
 
@@ -101,26 +81,20 @@ void SlgUnitStateYell_Slot4C(SlgUnitStateYell *arg0) {
     fn_801B7C8C(((s32)arg0->f4C));
 }
 
-typedef struct V_fn_8019A17C_temp_r4 {
-    u8 p0[0xB0];
-    s32 fB0;
-    u8 pB4[0xF4];
-    S801A54EC_f1A8 *f1A8;
-} V_fn_8019A17C_temp_r4;
 void SlgUnitStateYell_Phase1Pre(SlgUnitStateYell *arg0) {
     M2C_UNK IzTask_Phase1Pre();
     s32 SlgUnit_IsAbkFinished(const void *, s32);
     void fn_801BFC14(s32);
     s32 fn_801C113C(void *);
     s32 var_r0;
-    V_fn_8019A17C_temp_r4 *temp_r4;
+    SlgFreeCursorUnit *temp_r4;
     s32 temp;
 
     IzTask_Phase1Pre();
     if (!((s32)arg0->f48 & 3) && SlgUnit_IsAbkFinished((const void *)arg0->f4C, 0x15) != 0) {
         temp = fn_801C113C(arg0->f4C) == 1;
         if (temp == 0) {
-            temp_r4 = (V_fn_8019A17C_temp_r4 *)arg0->f4C;
+            temp_r4 = arg0->f4C;
             if (temp_r4->f1A8->f48 == 0) {
                 var_r0 = 1;
             } else {
@@ -173,20 +147,12 @@ void *SlgEnvCtrl_vtbl[20] = {
     &SlgEnvCtrl_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgEnvCtrl_Procedure_thunk, &SlgEnvCtrl_Procedure
 };  /* 0x80405DF0 size 0x50 */
 
-typedef struct V_fn_8019A248_arg1 {
-    u8 p0[0x8];
-    s32 f8;
-} V_fn_8019A248_arg1;
-typedef struct V_fn_8019A248_var_r3 {
-    u8 p0[0x10];
-    union { V_fn_8019A248_var_r3 *f10; s32 f10_1; };
-} V_fn_8019A248_var_r3;
-M2C_UNK SlgMsgNode_ctor(s32 arg0,V_fn_8019A248_arg1 *arg1) {
+M2C_UNK SlgMsgNode_ctor(s32 arg0,SlgMsgNode *arg1) {
     void *SlgWorkRef_ctor(void *);
     
     extern struct UpdateObj *gSlgMsgNodeRoot;
-    V_fn_8019A248_var_r3 *var_r3;
-    V_fn_8019A248_var_r3 *temp_r0;
+    SlgMsgNode *var_r3;
+    SlgMsgNode *temp_r0;
     SlgMsgNode *obj = (SlgMsgNode *)arg0;
 
     SlgWorkRef_ctor((void *) arg0);
@@ -198,7 +164,7 @@ M2C_UNK SlgMsgNode_ctor(s32 arg0,V_fn_8019A248_arg1 *arg1) {
         obj->f10 = 0;
         gSlgMsgNodeRoot = (struct UpdateObj *) arg0;
     } else {
-        var_r3 = (V_fn_8019A248_var_r3 *)arg1->f8;
+        var_r3 = (SlgMsgNode *)arg1->f8;
         if (var_r3 == NULL) {
             arg1->f8 = arg0;
             obj->fC = 0;
@@ -206,8 +172,8 @@ M2C_UNK SlgMsgNode_ctor(s32 arg0,V_fn_8019A248_arg1 *arg1) {
             while ((temp_r0 = var_r3->f10) != NULL) {
                 var_r3 = temp_r0;
             }
-            obj->fC = (SlgMsgNode *)var_r3;
-            var_r3->f10_1 = arg0;
+            obj->fC = var_r3;
+            var_r3->f10 = (SlgMsgNode *)arg0;
         }
         obj->f10 = 0;
     }
@@ -218,7 +184,7 @@ M2C_UNK SlgMsgNode_dtor(SlgMsgNode *arg0, s32 arg1) {
     void *SlgWorkRef_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
     extern struct UpdateObj *gSlgMsgNodeRoot;
-    Obj80405DD8_f4 *self;
+    SlgMsgNode *self;
 
     if (arg0 != NULL) {
         if (arg0->f4 == NULL) {
@@ -230,8 +196,8 @@ M2C_UNK SlgMsgNode_dtor(SlgMsgNode *arg0, s32 arg1) {
         if (arg0->fC != NULL) {
             arg0->fC->f10 = arg0->f10;
         } else if (arg0->f4 != NULL) {
-    self = (Obj80405DD8_f4 *)arg0->f4;
-            self->f8 = (Obj80405DD8_f10 *)arg0->f10;
+    self = (SlgMsgNode *)arg0->f4;
+            self->f8 = (s32)arg0->f10;
         }
         SlgWorkRef_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -241,25 +207,18 @@ M2C_UNK SlgMsgNode_dtor(SlgMsgNode *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-typedef struct V_fn_8019A3A0_arg1 {
-    u8 p0[0x4];
-    UpdateObj* f4;
-    UpdateObj* f8;
-    u8 pC[0x4];
-    UpdateObj* f10;
-} V_fn_8019A3A0_arg1;
-UpdateObj *SlgMsgNode_Next(void *arg0, V_fn_8019A3A0_arg1 *arg1) {
+UpdateObj *SlgMsgNode_Next(void *arg0, SlgMsgNode *arg1) {
     UpdateObj *next;
 
-    next = arg1->f8;
+    next = (UpdateObj *)arg1->f8;
     if (next == NULL) {
-        next = arg1->f10;
+        next = (UpdateObj *)arg1->f10;
         while (next == NULL) {
-            arg1 = (V_fn_8019A3A0_arg1 *)arg1->f4;
+            arg1 = (SlgMsgNode *)arg1->f4;
             if (arg1 == NULL) {
                 break;
             }
-            next = arg1->f10;
+            next = (UpdateObj *)arg1->f10;
         }
     }
     return next;
@@ -268,7 +227,7 @@ extern UpdateObj *gSlgMsgNodeRoot;
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1) {
     UpdateObj *obj;
 
-    for (obj = gSlgMsgNodeRoot; obj != NULL; obj = SlgMsgNode_Next(arg0, (V_fn_8019A3A0_arg1 *)obj)) {
+    for (obj = gSlgMsgNodeRoot; obj != NULL; obj = SlgMsgNode_Next(arg0, (SlgMsgNode *)obj)) {
         obj->v02(arg1);
     }
 }
@@ -277,10 +236,10 @@ typedef struct V_fn_8019A444_arg0 {
     u8 p0[0x60];
     f32 f60;
 } V_fn_8019A444_arg0;
-void *SlgEnvCtrl_ctor(SlgEnvCtrl *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
+void *SlgEnvCtrl_ctor(SlgEnvCtrl *arg0, void *arg1, SlgMsgNode *arg2) {
     V_fn_8019A444_arg0 *self = (V_fn_8019A444_arg0 *)arg0;
  M2C_UNK GnkTask_ctor2(void *, s32);
- M2C_UNK SlgMsgNode_ctor(s32,V_fn_8019A248_arg1 *);
+ M2C_UNK SlgMsgNode_ctor(s32,SlgMsgNode *);
 
  void HyCalcScreenTexSize(s32 *,s32 *,s32);
  void *GnkNew(s32);

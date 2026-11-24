@@ -667,6 +667,12 @@ void AdvScrInst_Print(S_VariantStr80209388_80209388 *arg0) {
     }
 }
 
+/* AdvScrInst_Face_sys: the unit MrsGetUnit(0x1000) (only its f0..fF0 prefix is read here) */
+typedef struct AdvScrInst_Face_sys {
+    u8 p0[0xF0];
+    s32 fF0;
+} AdvScrInst_Face_sys;
+
 void AdvScrInst_Face(S80209AF4 *arg0)
 {
   s32 MrsGetUnit(s32);
@@ -685,7 +691,7 @@ void AdvScrInst_Face(S80209AF4 *arg0)
   s32 tb;
   s32 tc;
   s32 td;
-  s8 *new_var2; /* (perm2) a second web for q: it then stays a named value coloured first */
+  AdvScrInst_Face_sys *new_var2; /* (perm2) a second web for q: it then stays a named value coloured first */
   s32 te;
   S_ReleaseObject09AF4_80209388 *obj;
   void *table;
@@ -693,7 +699,7 @@ void AdvScrInst_Face(S80209AF4 *arg0)
   s32 count;
   s32 value;
   s32 q;
-  u8 *new_var;
+  Variant *new_var;
   S80209AF4_p *p = (S80209AF4_p *)MrsGetUnit(0x1002);
   S80209AF4_manager *manager;
   q = MrsGetUnit(0x1000);
@@ -739,7 +745,7 @@ void AdvScrInst_Face(S80209AF4 *arg0)
       goto send;
     }
       value = VariantInt(&arg0->f28);
-      new_var2 = (s8 *) q;
+      new_var2 = (AdvScrInst_Face_sys *) q;
       if (value != ((manager->fB0) ? (manager->fB0->fA) : (0)))
     {
       goto send;
@@ -750,13 +756,13 @@ void AdvScrInst_Face(S80209AF4 *arg0)
       goto send;
     }
       value = VariantInt(&arg0->f50);
-      new_var = (u8 *)&arg0->f28;
+      new_var = &arg0->f28;
       if (value != ((manager->fB0) ? (manager->fB0->fE) : (0)))
     {
       goto send;
     }
       value = VariantInt(&arg0->f64);
-      if (value != (*((s32 *) (new_var2 + 0xf0))))
+      if (value != new_var2->fF0)
     {
       goto send;
     }
