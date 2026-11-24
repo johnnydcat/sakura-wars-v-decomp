@@ -141,7 +141,7 @@ void *MrsLayer_dtor(MrsLayer *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)MrsLayer_vtbl);
         MrsLayer_Release();
-        delete ((Obj803DFE00V *)arg0->fA8);
+        delete ((GnkTaskV *)arg0->fA8);
         MrsPlane_RemoveLayer(arg0->fA4, arg0);
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {

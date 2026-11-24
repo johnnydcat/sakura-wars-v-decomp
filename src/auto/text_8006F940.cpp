@@ -40,7 +40,7 @@ typedef struct T8006FE78_temp_r7 { T8006FE78_temp_r7_MEMBERS } T8006FE78_temp_r7
 /* T8006FFBC_e: object behind MrsFaceResource_load:e (inferred from its accesses, s51) */
 #define T8006FFBC_e_MEMBERS \
     void *f0; \
-    struct T_fn_8006FFBC_o * f4; \
+    struct T_MrsFaceResource_load_o * f4; \
     s16 f8; \
     s16 fA; \
     s16 fC; \
@@ -62,8 +62,8 @@ typedef struct TPushIntArg6FBD4_str { TPushIntArg6FBD4_str_MEMBERS } TPushIntArg
     u8 p0[0xB0]; \
     T8006FE78_temp_r7 *fB0;
 typedef struct S8006FE78 { S8006FE78_MEMBERS } S8006FE78;
-/* S8006FFBC: first parameter of MrsFaceResource_load, MrsFaceResource_loadhsl */
-#define S8006FFBC_MEMBERS \
+/* T_MrsFaceResource_load_arg0: first parameter of MrsFaceResource_load, MrsFaceResource_loadhsl */
+#define T_MrsFaceResource_load_arg0_MEMBERS \
     u8 p0[0x34]; \
     s32 f34; \
     s32 f38; \
@@ -77,29 +77,29 @@ typedef struct S8006FE78 { S8006FE78_MEMBERS } S8006FE78;
     u8 *f94; \
     s32 f98; \
     u8 p9C[0x18]; \
-    struct T_fn_8006FFBC_e * fB4; \
-    struct Obj803DFE00V * fB8;
-typedef struct S8006FFBC { S8006FFBC_MEMBERS } S8006FFBC;
-/* S80070A14: first parameter of MrsFaceObj_init */
-#define S80070A14_MEMBERS \
+    struct T_MrsFaceResource_load_e * fB4; \
+    struct GnkTaskV * fB8;
+typedef struct T_MrsFaceResource_load_arg0 { T_MrsFaceResource_load_arg0_MEMBERS } T_MrsFaceResource_load_arg0;
+/* T_MrsFaceObj_init_arg0: first parameter of MrsFaceObj_init */
+#define T_MrsFaceObj_init_arg0_MEMBERS \
     u8 p0[0x12C]; \
     TPushIntArg6FBD4_str *f12C;
-typedef struct S80070A14 { S80070A14_MEMBERS } S80070A14;
-/* S80070A60: first parameter of MrsFaceObj_status */
-#define S80070A60_MEMBERS \
+typedef struct T_MrsFaceObj_init_arg0 { T_MrsFaceObj_init_arg0_MEMBERS } T_MrsFaceObj_init_arg0;
+/* T_MrsFaceObj_status_arg0: first parameter of MrsFaceObj_status */
+#define T_MrsFaceObj_status_arg0_MEMBERS \
     u8 p0[0x10C]; \
     u32 f10C;
-typedef struct S80070A60 { S80070A60_MEMBERS } S80070A60;
+typedef struct T_MrsFaceObj_status_arg0 { T_MrsFaceObj_status_arg0_MEMBERS } T_MrsFaceObj_status_arg0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct MrsFaceResource_fB0 MrsFaceResource_fB0;
-typedef struct Obj803E7E50_f110 Obj803E7E50_f110;
+typedef struct MrsFaceObjParts_f110 MrsFaceObjParts_f110;
 typedef struct T_fn_8006FE78_temp_r3 T_fn_8006FE78_temp_r3;
-typedef struct T_fn_8006FFBC_e T_fn_8006FFBC_e;
-typedef struct T_fn_8006FFBC_chunk T_fn_8006FFBC_chunk;
-typedef struct T_fn_8006FFBC_cur T_fn_8006FFBC_cur;
-typedef struct T_fn_8006FFBC_o T_fn_8006FFBC_o;
-typedef struct T_fn_80070748_obj T_fn_80070748_obj;
-typedef struct T_fn_80070A14_arg1 T_fn_80070A14_arg1;
+typedef struct T_MrsFaceResource_load_e T_MrsFaceResource_load_e;
+typedef struct T_MrsFaceResource_load_chunk T_MrsFaceResource_load_chunk;
+typedef struct T_MrsFaceResource_load_cur T_MrsFaceResource_load_cur;
+typedef struct T_MrsFaceResource_load_o T_MrsFaceResource_load_o;
+typedef struct T_MrsFaceObjParts_Draw_obj T_MrsFaceObjParts_Draw_obj;
+typedef struct T_MrsFaceObj_init_arg1 T_MrsFaceObj_init_arg1;
 #define MrsFaceResource_fB0_MEMBERS \
     u8 p0[0x8]; \
     u16 f8; \
@@ -108,60 +108,60 @@ typedef struct T_fn_80070A14_arg1 T_fn_80070A14_arg1;
     u16 fE; \
     u16 f10;
 struct MrsFaceResource_fB0 { MrsFaceResource_fB0_MEMBERS };
-#define Obj803E7E50_f110_MEMBERS \
+#define MrsFaceObjParts_f110_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0xA8]; \
     void **fB0;
-struct Obj803E7E50_f110 { Obj803E7E50_f110_MEMBERS };
+struct MrsFaceObjParts_f110 { MrsFaceObjParts_f110_MEMBERS };
 #define T_fn_8006FE78_temp_r3_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
 struct T_fn_8006FE78_temp_r3 { T_fn_8006FE78_temp_r3_MEMBERS };
-#define T_fn_8006FFBC_e_MEMBERS \
-    struct Obj803DFE00V * f0; \
-    struct Obj803DFE00V * f4; \
+#define T_MrsFaceResource_load_e_MEMBERS \
+    struct GnkTaskV * f0; \
+    struct GnkTaskV * f4; \
     s16 f8; \
     s16 fA; \
     s16 fC; \
     s16 fE; \
     u16 f10;
-struct T_fn_8006FFBC_e { T_fn_8006FFBC_e_MEMBERS };
-#define T_fn_8006FFBC_chunk_MEMBERS \
+struct T_MrsFaceResource_load_e { T_MrsFaceResource_load_e_MEMBERS };
+#define T_MrsFaceResource_load_chunk_MEMBERS \
     u32 f0; \
     u32 f4; \
     u32 f8;
-struct T_fn_8006FFBC_chunk { T_fn_8006FFBC_chunk_MEMBERS };
-#define T_fn_8006FFBC_cur_MEMBERS \
+struct T_MrsFaceResource_load_chunk { T_MrsFaceResource_load_chunk_MEMBERS };
+#define T_MrsFaceResource_load_cur_MEMBERS \
     u32 f0; \
     u32 f4; \
     u8 p8[0x8]; \
     s16 f10; \
     s16 f12;
-struct T_fn_8006FFBC_cur { T_fn_8006FFBC_cur_MEMBERS };
-#define T_fn_8006FFBC_o_MEMBERS \
+struct T_MrsFaceResource_load_cur { T_MrsFaceResource_load_cur_MEMBERS };
+#define T_MrsFaceResource_load_o_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x30]; \
     s32 f38; \
     s32 f3C;
-struct T_fn_8006FFBC_o { T_fn_8006FFBC_o_MEMBERS };
-#define T_fn_80070748_obj_MEMBERS \
+struct T_MrsFaceResource_load_o { T_MrsFaceResource_load_o_MEMBERS };
+#define T_MrsFaceObjParts_Draw_obj_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x34]; \
     void *f3C;
-struct T_fn_80070748_obj { T_fn_80070748_obj_MEMBERS };
-#define T_fn_80070A14_arg1_MEMBERS \
+struct T_MrsFaceObjParts_Draw_obj { T_MrsFaceObjParts_Draw_obj_MEMBERS };
+#define T_MrsFaceObj_init_arg1_MEMBERS \
     u8 p0[0x8]; \
     struct TPushIntArg6FBD4_str *f8;
-struct T_fn_80070A14_arg1 { T_fn_80070A14_arg1_MEMBERS };
+struct T_MrsFaceObj_init_arg1 { T_MrsFaceObj_init_arg1_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8006FFBC_e_2 T_fn_8006FFBC_e_2;
-#define T_fn_8006FFBC_e_2_MEMBERS \
+typedef struct T_MrsFaceResource_load_e_2 T_MrsFaceResource_load_e_2;
+#define T_MrsFaceResource_load_e_2_MEMBERS \
     void *f0; \
     void *f4;
-struct T_fn_8006FFBC_e_2 { T_fn_8006FFBC_e_2_MEMBERS };
+struct T_MrsFaceResource_load_e_2 { T_MrsFaceResource_load_e_2_MEMBERS };
 typedef struct { f32 x,y,z,u,v; u32 color; } Vertex70748;
 typedef struct { Vertex70748 v[4]; } Quad70748;
 extern const Quad70748 lbl_803B84F8;
@@ -200,7 +200,7 @@ static inline void PushIntArg6FBD4(T8006FBD4_p *list, s32 v) {
     q->f8 = 0;
 }
 
-void MrsFaceResource_KillEntry(void *arg0, T_fn_8006FFBC_e *arg1);
+void MrsFaceResource_KillEntry(void *arg0, T_MrsFaceResource_load_e *arg1);
 void *MrsFaceRes_dtor(MrsFaceRes *arg0, s32 arg1);
 M2C_UNK MrsResource_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
@@ -265,15 +265,15 @@ M2C_UNK MrsFaceResource_Clear(MrsFaceResource *arg0) {
 void MrsFaceResource_Release(MrsFaceResource *arg0) {
     s32 ofs;
     s32 i;
-    Obj803DFE00V *obj;
+    GnkTaskV *obj;
 
     if ((arg0->f94) != 0) {
         for (i = 0, ofs = 0; i < arg0->f98; ofs += 0x14, i++) {
-            MrsFaceResource_KillEntry(arg0, (T_fn_8006FFBC_e *)((arg0->f94) + ofs));
+            MrsFaceResource_KillEntry(arg0, (T_MrsFaceResource_load_e *)((arg0->f94) + ofs));
         }
     }
-    MrsFaceResource_KillEntry(arg0, (T_fn_8006FFBC_e *)arg0->f9C);
-    obj = ((Obj803DFE00V *)arg0->fB8);
+    MrsFaceResource_KillEntry(arg0, (T_MrsFaceResource_load_e *)arg0->f9C);
+    obj = ((GnkTaskV *)arg0->fB8);
     if (obj != 0) {
         obj->m800074F8();
         arg0->fB8 = (s32)0;
@@ -290,8 +290,8 @@ void MrsFaceResource_ClearEntry(s32 arg0, T8006FB40_arg1 *arg1) {
     arg1->f10 = 0;
 }
 
-void MrsFaceResource_KillEntry(void *arg0, T_fn_8006FFBC_e *arg1) {
-    Obj803DFE00V *obj;
+void MrsFaceResource_KillEntry(void *arg0, T_MrsFaceResource_load_e *arg1) {
+    GnkTaskV *obj;
 
     obj = arg1->f0;
     if (obj != 0) {
@@ -414,7 +414,7 @@ void MrsFaceResource_stop(MrsFaceResource *arg0) {
 #pragma push
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_common_subs off
-void MrsFaceResource_load(S8006FFBC *arg0) {
+void MrsFaceResource_load(T_MrsFaceResource_load_arg0 *arg0) {
     const Tbl_803E7C98 *base = &MrsFaceResource_CommandTable;
     s32 sp18;
     s16 tb;
@@ -423,8 +423,8 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
     u32 t32b;
     s16 t16a;
     s16 t16b;
-    T_fn_8006FFBC_chunk *chunk;
-    Obj803DFE00V *o;
+    T_MrsFaceResource_load_chunk *chunk;
+    GnkTaskV *o;
     void *p;
     s16 *py;
     s16 x;
@@ -435,11 +435,11 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
     s32 count;
     u32 off;
     s32 hsize;
-    T_fn_8006FFBC_cur *cur;
+    T_MrsFaceResource_load_cur *cur;
     u32 a;
     T8006FFBC_e *e;
     s32 i;
-    T_fn_8006FFBC_cur *sec;
+    T_MrsFaceResource_load_cur *sec;
     u32 flags;
 
     switch (arg0->f58) {
@@ -457,17 +457,17 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
             GnkTagErrorf(arg0, (char *)base->msg0);
             goto fail;
         }
-        arg0->fB4 = (T_fn_8006FFBC_e *)(arg0->f94 + arg0->f48 * 0x14);
-        MrsFaceResource_KillEntry(arg0, (T_fn_8006FFBC_e *)arg0->fB4);
+        arg0->fB4 = (T_MrsFaceResource_load_e *)(arg0->f94 + arg0->f48 * 0x14);
+        MrsFaceResource_KillEntry(arg0, (T_MrsFaceResource_load_e *)arg0->fB4);
         MrsFaceResource_ClearEntry((s32)arg0, (T8006FB40_arg1 *)arg0->fB4);
         arg0->f58++;
     case 1:
         o = arg0->fB8;
         {
-        T_fn_8006FFBC_o *vT_fn_8006FFBC_o = (T_fn_8006FFBC_o *)o;
+        T_MrsFaceResource_load_o *vT_fn_8006FFBC_o = (T_MrsFaceResource_load_o *)o;
         if (o != 0 && arg0->f38 == vT_fn_8006FFBC_o->f38 &&
             arg0->f3C == vT_fn_8006FFBC_o->f3C) {
-            T_fn_8006FFBC_e_2 *vT_fn_8006FFBC_e_2 = (T_fn_8006FFBC_e_2 *)arg0->fB4;
+            T_MrsFaceResource_load_e_2 *vT_fn_8006FFBC_e_2 = (T_MrsFaceResource_load_e_2 *)arg0->fB4;
             vT_fn_8006FFBC_e_2->f4 = o;
             arg0->fB8 = 0;
         } else {
@@ -475,7 +475,7 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
             if (p != 0) {
                 p = MrsGrLoader_ctor(p, arg0, arg0->f38, arg0->f3C, 2, 1);
             }
-            T_fn_8006FFBC_e_2 *vT_fn_8006FFBC_e_22 = (T_fn_8006FFBC_e_2 *)arg0->fB4;
+            T_MrsFaceResource_load_e_2 *vT_fn_8006FFBC_e_22 = (T_MrsFaceResource_load_e_2 *)arg0->fB4;
             vT_fn_8006FFBC_e_22->f4 = p;
         }
         }
@@ -504,14 +504,14 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
         }
         off = hdr[2];
         off = (off >> 24) | ((off >> 8) & 0xFF00) | ((off << 24) | ((off << 8) & 0xFF0000));
-        sec = (T_fn_8006FFBC_cur *)((u8 *)hdr + off);
+        sec = (T_MrsFaceResource_load_cur *)((u8 *)hdr + off);
         t32a = sec->f0;
         count = __lwbrx(&t32a, 0);
         t32b = sec->f4;
         hsize = __lwbrx(&t32b, 0);
         px=&t16a; py=&t16b;
-        cur = (T_fn_8006FFBC_cur *)(((u8 *)sec));
-        chunk = (T_fn_8006FFBC_chunk *)(((u8 *)sec) + hsize);
+        cur = (T_MrsFaceResource_load_cur *)(((u8 *)sec));
+        chunk = (T_MrsFaceResource_load_chunk *)(((u8 *)sec) + hsize);
         for (i = 0; i < count; i++) {
             if (chunk->f0 != 0x48544558) {
                 GnkTagErrorf(arg0, (char *)base->msg2);
@@ -527,13 +527,13 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
             {
                 b = chunk->f4;
                 a = chunk->f8;
-                chunk = (T_fn_8006FFBC_chunk *)((u8 *)(((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) +
+                chunk = (T_MrsFaceResource_load_chunk *)((u8 *)(((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) +
                         (((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))) + (u32)chunk)));
             }
-            cur = (T_fn_8006FFBC_cur *)&cur->f4;
+            cur = (T_MrsFaceResource_load_cur *)&cur->f4;
         }
         if (i == count) {
-            chunk = (T_fn_8006FFBC_chunk *)(((u8 *)sec) + hsize);
+            chunk = (T_MrsFaceResource_load_chunk *)(((u8 *)sec) + hsize);
             arg0->fB4->f10 |= 0x1000;
         }
         p = GnkTask_New(0x48);
@@ -541,7 +541,7 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
             p = GnuTexture_ctor2(p, arg0, chunk);
         }
         {
-        T_fn_8006FFBC_e_2 *vT_fn_8006FFBC_e_23 = (T_fn_8006FFBC_e_2 *)arg0->fB4;
+        T_MrsFaceResource_load_e_2 *vT_fn_8006FFBC_e_23 = (T_MrsFaceResource_load_e_2 *)arg0->fB4;
         vT_fn_8006FFBC_e_23->f0 = p;
         }
         arg0->f58++;
@@ -562,7 +562,7 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
             arg0->fB8 = 0;
         }
         e = (T8006FFBC_e *)arg0->fB4;
-        arg0->fB8 = (Obj803DFE00V *)e->f4;
+        arg0->fB8 = (GnkTaskV *)e->f4;
         e->f4 = 0;
         arg0->fB4->f8 = arg0->f38;
         arg0->fB4->fA = arg0->f3C;
@@ -622,23 +622,23 @@ void MrsFaceResource_purge(void *arg0) {
         u8 inl[0x14];
         void *cur;
         u8 padB4[4];
-        Obj803DFE00V *obj;
+        GnkTaskV *obj;
     };
     s32 ofs;
     s32 i;
     Self *self;
-    Obj803DFE00V *obj;
+    GnkTaskV *obj;
     s32 sp8;
 
     self = (Self *) arg0;
     if (self->cur != 0 && self->cur != self->inl) {
-        MrsFaceResource_KillEntry(self, (T_fn_8006FFBC_e *)self->inl);
+        MrsFaceResource_KillEntry(self, (T_MrsFaceResource_load_e *)self->inl);
         IzMemCopy(self->inl, self->cur, 0x14);
         MrsFaceResource_ClearEntry((s32) self, (T8006FB40_arg1 *)self->cur);
         self->cur = self->inl;
     }
     for (i = 0, ofs = 0; i < self->count; ofs += 0x14, i++) {
-        MrsFaceResource_KillEntry(self, (T_fn_8006FFBC_e *)(self->list + ofs));
+        MrsFaceResource_KillEntry(self, (T_MrsFaceResource_load_e *)(self->list + ofs));
         MrsFaceResource_ClearEntry((s32) self, (T8006FB40_arg1 *)(self->list + ofs));
     }
     obj = self->obj;
@@ -655,7 +655,7 @@ u64 IzHslNode_GetChild(ScriptPair *, s32);
 u64 IzHslNode_GetNext(ScriptWord *);
 void MrsUnit_InsertCommand4(void *, s32, s32 *, s32 *, s32 *, s32 *);
 void MrsUnit_InsertCommand0(void *, s32);
-void MrsFaceResource_loadhsl(S8006FFBC *arg0) {
+void MrsFaceResource_loadhsl(T_MrsFaceResource_load_arg0 *arg0) {
  ScriptPair src;
  ScriptWord x, t1,t2,t3,t4,t5,t6,t7,t8;
  s32 a,b,c,d,zero;
@@ -695,15 +695,15 @@ void MrsFaceObjParts_Draw(MrsFaceObjParts *arg0)
   f32 height;
   u32 n;
   u32 color;
-  Obj803E7E50_f110 *owner;
-  T_fn_80070748_obj *obj;
+  MrsFaceObjParts_f110 *owner;
+  T_MrsFaceObjParts_Draw_obj *obj;
   TPushIntArg6FBD4_str *texture;
   void **holder;
-  owner = (Obj803E7E50_f110 *)arg0->f110;
+  owner = (MrsFaceObjParts_f110 *)arg0->f110;
   if (owner != 0)
   {
     holder = owner->fB0;
-    if (((holder == 0) || ((obj = (T_fn_80070748_obj *)(*holder)) == 0)) || (!((owner->f4) & 0x20000000)))
+    if (((holder == 0) || ((obj = (T_MrsFaceObjParts_Draw_obj *)(*holder)) == 0)) || (!((owner->f4) & 0x20000000)))
     {
       texture = 0;
     }
@@ -801,7 +801,7 @@ void *MrsFaceObj_dtor(MrsFaceObj *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 MrsFaceObj_init(S80070A14 *arg0,const T_fn_80070A14_arg1 *arg1) {
+s32 MrsFaceObj_init(T_MrsFaceObj_init_arg0 *arg0,const T_MrsFaceObj_init_arg1 *arg1) {
     M2C_UNK GnkErrorf(void *, ...);
     TPushIntArg6FBD4_str *p;
     TPushIntArg6FBD4_str *q;
@@ -816,7 +816,7 @@ s32 MrsFaceObj_init(S80070A14 *arg0,const T_fn_80070A14_arg1 *arg1) {
     return 1;
 }
 
-s32 MrsFaceObj_status(S80070A60 *arg0, T_fn_8006FE78_temp_r3 *arg1) {
+s32 MrsFaceObj_status(T_MrsFaceObj_status_arg0 *arg0, T_fn_8006FE78_temp_r3 *arg1) {
     M2C_UNK GnkErrorf(void *, ...);
     s32 type;
 
@@ -856,10 +856,10 @@ void *MrsFaceRes_ctor(MrsFaceRes *arg0, M2C_UNK arg1, s32 arg2) {
 }
 
 void *MrsFaceRes_dtor(MrsFaceRes *arg0, s32 arg1) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0 != 0) {
-        child = ((Obj803DFE00V *)arg0->f38);
+        child = ((GnkTaskV *)arg0->f38);
         arg0->f10 = MrsFaceRes_vtbl;
         if (child != 0) {
             child->m800074F8();

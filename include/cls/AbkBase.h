@@ -26,7 +26,7 @@ typedef struct Obj803E5138_f88 Obj803E5138_f88;
     u8 p64[0x8]; \
     s32 f6C; \
     s32 f70; \
-    void (*f74)(f32, s32, s32, s32); /* scene event callback (fn_8001C848) */ \
+    void (*f74)(f32, s32, s32, s32); /* scene event callback (AbkScene_CreateObjectTree) */ \
     u8 p78[0x4]; \
     f32 f7C;
 struct Obj803E5138_f88 { Obj803E5138_f88_MEMBERS };
@@ -36,7 +36,7 @@ typedef struct Obj803E5148_f10_link {
     s32 f4;
     s32 f8; /* node index */
 } Obj803E5148_f10_link;
-/* Obj803E5148_f18: Obj803E5148_f14_fB8.f18[i], the record AbkData.f18 selects (fn_8001F8E8) */
+/* Obj803E5148_f18: Obj803E5148_f14_fB8.f18[i], the record AbkData.f18 selects (AbkData_SelectAction) */
 typedef struct Obj803E5148_f18 {
     u32 f0; /* flags (4: scaled) */
     u32 f4; /* resource id (AbkActionFactory_Find) */
@@ -190,7 +190,7 @@ typedef struct Obj803E50A0_slot {
     s32 fC8; \
     s32 fCC;
 typedef struct AbkPlayer { Obj803E50A0_MEMBERS } AbkPlayer;
-/* Obj803E5138_fB0: AbkScene.fB0[i], one 12-byte record per child (AbkScene_ctor, fn_8001DC68) */
+/* Obj803E5138_fB0: AbkScene.fB0[i], one 12-byte record per child (AbkScene_ctor, AbkScene_SetCurrentMomlistId) */
 typedef struct Obj803E5138_fB0 {
     u32 f0;
     u32 f4;
@@ -251,7 +251,7 @@ struct Obj803E5148_fC { Obj803E5148_fC_MEMBERS };
     struct Obj803E5148_fC *fC; \
     struct Obj803E5148_f10 *f10; \
     union { s32 f14; struct Obj803E5148_f14 *f14_p; }; /* the current entry (f10->f44[i], AbkData_SelectObject) */ \
-    union { s32 f18; struct Obj803E5148_f18 *f18_p; }; /* the selected record (f14_p->fB8[i]->f18[j], fn_8001F8E8) */ \
+    union { s32 f18; struct Obj803E5148_f18 *f18_p; }; /* the selected record (f14_p->fB8[i]->f18[j], AbkData_SelectAction) */ \
     union { struct ScnPair *f1C; s32 f1C_s; void **f1C_v; }; /* f1C_v: f30 objects (AbkLoadResource) */ \
     s32 *f20; /* f30 entries each */ \
     u32 *f24; /* per entry: the f34 generation that loaded it */ \

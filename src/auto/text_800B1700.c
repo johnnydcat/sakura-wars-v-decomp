@@ -5,16 +5,16 @@
 #include "cls/Obj803B34A0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-/* S800B1874: first parameter of GnuNand_SetFileInfo */
-#define S800B1874_MEMBERS \
+/* T_GnuNand_SetFileInfo_arg0: first parameter of GnuNand_SetFileInfo */
+#define T_GnuNand_SetFileInfo_arg0_MEMBERS \
     u8 p0[0x34]; \
     s32 f34;
-typedef struct S800B1874 { S800B1874_MEMBERS } S800B1874;
-/* S800B193C: first parameter of GnuNand_IsBusy */
-#define S800B193C_MEMBERS \
+typedef struct T_GnuNand_SetFileInfo_arg0 { T_GnuNand_SetFileInfo_arg0_MEMBERS } T_GnuNand_SetFileInfo_arg0;
+/* T_GnuNand_IsBusy_arg0: first parameter of GnuNand_IsBusy */
+#define T_GnuNand_IsBusy_arg0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
-typedef struct S800B193C { S800B193C_MEMBERS } S800B193C;
+typedef struct T_GnuNand_IsBusy_arg0 { T_GnuNand_IsBusy_arg0_MEMBERS } T_GnuNand_IsBusy_arg0;
 /* GnuNand: vtable GnuNand_vtbl (auto/text_800B1700.c); ctor/dtor GnuNand_ctor, GnuNand_dtor; alloc size 0x200; base GnkTask */
 #define GnuNand_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -176,7 +176,7 @@ void *GnuNand_dtor(GnuNand *arg0, s32 arg1) {
     return arg0;
 }
 
-void GnuNand_SetFileInfo(S800B1874 *arg0, s32 arg1) {
+void GnuNand_SetFileInfo(T_GnuNand_SetFileInfo_arg0 *arg0, s32 arg1) {
     arg0->f34 = arg1;
 }
 
@@ -213,7 +213,7 @@ M2C_UNK GnuNand_EndAccess(GnuNand *arg0) {
     GnkHbmEnable();
 }
 
-u32 GnuNand_IsBusy(S800B193C *arg0) {
+u32 GnuNand_IsBusy(T_GnuNand_IsBusy_arg0 *arg0) {
     return (u32) arg0->f4 >> 0x1FU;
 }
 

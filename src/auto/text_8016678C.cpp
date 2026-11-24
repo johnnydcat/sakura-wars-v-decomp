@@ -267,20 +267,20 @@ void *SlgArmsTactics_dtor(void *arg0, s32 arg1) {
 }
 
 void SlgArmsTactics_Kill(SlgArmsTactics *arg0) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     GnkPrintf((char *)SlgArmsTacticsStrings.released);
-    child = ((Obj803DFE00V *)arg0->f194);
+    child = ((GnkTaskV *)arg0->f194);
     if (child != NULL) {
         child->m800074F8();
         arg0->f194 = 0;
     }
-    child = ((Obj803DFE00V *)arg0->f198);
+    child = ((GnkTaskV *)arg0->f198);
     if (child != NULL) {
         child->m800074F8();
         arg0->f198 = 0;
     }
-    child = ((Obj803DFE00V *)arg0->f19C);
+    child = ((GnkTaskV *)arg0->f19C);
     if (child != NULL) {
         child->m800074F8();
         arg0->f19C = 0;
@@ -428,15 +428,15 @@ if (held) {
         obj = gSlgMain != NULL ? gSlgMain->fA8 : NULL;
         SlgVoiceMan_StopFile(obj, SlgMakeAbcomAdxPath(arg0->f50));
         if (arg0->f194 != NULL) {
-            ((Obj803DFE00V *)arg0->f194)->m800074F8();
+            ((GnkTaskV *)arg0->f194)->m800074F8();
             arg0->f194 = 0;
         }
         if (arg0->f198 != NULL) {
-            ((Obj803DFE00V *)arg0->f198)->m800074F8();
+            ((GnkTaskV *)arg0->f198)->m800074F8();
             arg0->f198 = 0;
         }
         if (arg0->f19C != NULL) {
-            ((Obj803DFE00V *)arg0->f19C)->m800074F8();
+            ((GnkTaskV *)arg0->f19C)->m800074F8();
             arg0->f19C = 0;
         }
         mgr = gSlgMain; sub = (T_FinishStage66BF0_sub *)(mgr ? mgr->f80 : NULL);
@@ -736,7 +736,7 @@ void SlgArmsTactics_CreateEffect(SlgArmsTactics *arg0) {
  if (info->f4C == NULL || info->f50 == 0) res = 0;
  else res = *info->f4C;
  if (arg0->f194) {
-  ((Obj803DFE00V *)arg0->f194)->m800074F8();
+  ((GnkTaskV *)arg0->f194)->m800074F8();
   arg0->f194 = 0;
  }
  p = (SlgArmsAcrobata *)GnkTask_New(0x4C);
@@ -747,7 +747,7 @@ void SlgArmsTactics_CreateEffect(SlgArmsTactics *arg0) {
  arg0->f194->f44 = 3;
  SlgArmsAcrobata_Start(arg0->f194, res, arg0->f50, 0);
  if (arg0->f198) {
-  ((Obj803DFE00V *)arg0->f198)->m800074F8();
+  ((GnkTaskV *)arg0->f198)->m800074F8();
   arg0->f198 = 0;
  }
  p = (SlgArmsAcrobata *)GnkTask_New(0x4C);
@@ -763,7 +763,7 @@ void SlgArmsTactics_CreateEffect(SlgArmsTactics *arg0) {
  IzMtx_Copy(arg0->f198->f34->f10_m, (s32)sp8);
  if (fn_801C113C(cam) == 0) {
   if (arg0->f19C) {
-   ((Obj803DFE00V *)arg0->f19C)->m800074F8();
+   ((GnkTaskV *)arg0->f19C)->m800074F8();
    arg0->f19C = 0;
   }
   p = (SlgArmsAcrobata *)GnkTask_New(0x4C);

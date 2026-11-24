@@ -23,40 +23,40 @@ typedef struct S_DrawRange800B7CC8_800B75A8 {
     s32 f44;
     s32 f48;
 } S_DrawRange800B7CC8_800B75A8;
-/* S800B7980: first parameter of Obj803EC4A8_AddQuadSegment, Obj803EC4A8_FindSegment (merged) */
-#define S800B7980_MEMBERS \
+/* T_Obj803EC4A8_AddQuadSegment_arg0: first parameter of Obj803EC4A8_AddQuadSegment, Obj803EC4A8_FindSegment (merged) */
+#define T_Obj803EC4A8_AddQuadSegment_arg0_MEMBERS \
     u8 p0[0x14]; \
     void *f14; \
     s32 f18; \
     s32 f1C; \
     f32 f20;
-typedef struct S800B7980 { S800B7980_MEMBERS } S800B7980;
-/* S800B7AC0: first parameter of Obj803EC4A8_AddArcSegment, Obj803EC4A8_DrawRange (merged) */
-#define S800B7AC0_MEMBERS \
+typedef struct T_Obj803EC4A8_AddQuadSegment_arg0 { T_Obj803EC4A8_AddQuadSegment_arg0_MEMBERS } T_Obj803EC4A8_AddQuadSegment_arg0;
+/* T_Obj803EC4A8_AddArcSegment_arg0: first parameter of Obj803EC4A8_AddArcSegment, Obj803EC4A8_DrawRange (merged) */
+#define T_Obj803EC4A8_AddArcSegment_arg0_MEMBERS \
     u8 p0[0x14]; \
     u8 *f14; \
     s32 f18; \
     s32 f1C; \
     f32 f20;
-typedef struct S800B7AC0 { S800B7AC0_MEMBERS } S800B7AC0;
+typedef struct T_Obj803EC4A8_AddArcSegment_arg0 { T_Obj803EC4A8_AddArcSegment_arg0_MEMBERS } T_Obj803EC4A8_AddArcSegment_arg0;
 /* Obj803EC4A8: vtable lbl_803EC4A8 (auto/text_800B75A8.c); ctor/dtor Obj803EC4A8_dtor; base IzBase */
 #define Obj803EC4A8_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct Obj803EC4A8 { Obj803EC4A8_MEMBERS } Obj803EC4A8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800B7980_arg3 T_fn_800B7980_arg3;
-typedef struct T_fn_800B7CC8_arg4 T_fn_800B7CC8_arg4;
-#define T_fn_800B7980_arg3_MEMBERS \
+typedef struct T_Obj803EC4A8_AddQuadSegment_arg3 T_Obj803EC4A8_AddQuadSegment_arg3;
+typedef struct T_Obj803EC4A8_DrawRange_arg4 T_Obj803EC4A8_DrawRange_arg4;
+#define T_Obj803EC4A8_AddQuadSegment_arg3_MEMBERS \
     f32 f0; \
     f32 f4;
-struct T_fn_800B7980_arg3 { T_fn_800B7980_arg3_MEMBERS };
-#define T_fn_800B7CC8_arg4_MEMBERS \
+struct T_Obj803EC4A8_AddQuadSegment_arg3 { T_Obj803EC4A8_AddQuadSegment_arg3_MEMBERS };
+#define T_Obj803EC4A8_DrawRange_arg4_MEMBERS \
     s32 f0; \
     f32 f4; \
     f32 f8; \
     f32 fC; \
     f32 f10;
-struct T_fn_800B7CC8_arg4 { T_fn_800B7CC8_arg4_MEMBERS };
+struct T_Obj803EC4A8_DrawRange_arg4 { T_Obj803EC4A8_DrawRange_arg4_MEMBERS };
 extern const u8 lbl_803B9500[];
 extern void *lbl_803EC4A8[];
 
@@ -235,7 +235,7 @@ void *Obj803EC4A8_dtor(Obj803EC4A8 *arg0, s32 arg1) {
     return arg0;
 }
 
-void Obj803EC4A8_AddQuadSegment(S800B7980 *arg0,const T_fn_800B7980_arg3 *arg1,const T_fn_800B7980_arg3 *arg2,const T_fn_800B7980_arg3 *arg3,const T_fn_800B7980_arg3 *arg4) {
+void Obj803EC4A8_AddQuadSegment(T_Obj803EC4A8_AddQuadSegment_arg0 *arg0,const T_Obj803EC4A8_AddQuadSegment_arg3 *arg1,const T_Obj803EC4A8_AddQuadSegment_arg3 *arg2,const T_Obj803EC4A8_AddQuadSegment_arg3 *arg3,const T_Obj803EC4A8_AddQuadSegment_arg3 *arg4) {
     f32 y4, x4, y3, x3, y2, x2, y1, x1;
     f32 d;
 
@@ -260,7 +260,7 @@ void Obj803EC4A8_AddQuadSegment(S800B7980 *arg0,const T_fn_800B7980_arg3 *arg1,c
     }
 }
 
-void Obj803EC4A8_AddArcSegment(S800B7AC0 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
+void Obj803EC4A8_AddArcSegment(T_Obj803EC4A8_AddArcSegment_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
 f32 IzFAbs(f32);
 f32 angle;
 f32 sum, scale;
@@ -278,7 +278,7 @@ arg0->f1C++;
 }
 }
 
-s32 Obj803EC4A8_FindSegment(S800B7980 *arg0, f32 farg0) {
+s32 Obj803EC4A8_FindSegment(T_Obj803EC4A8_AddQuadSegment_arg0 *arg0, f32 farg0) {
     typedef struct Entry {
         u8 pad0[4];
         f32 unk4;
@@ -304,13 +304,13 @@ static inline void DrawRange800B7CC8(S_DrawRange800B7CC8_800B75A8 *record,s32 c0
  c0,c1,mode,z);
 }
 
-void Obj803EC4A8_DrawRange(S800B7AC0 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_800B7CC8_arg4 *arg4, f32 farg0, f32 farg1, f32 farg2) {
+void Obj803EC4A8_DrawRange(T_Obj803EC4A8_AddArcSegment_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, T_Obj803EC4A8_DrawRange_arg4 *arg4, f32 farg0, f32 farg1, f32 farg2) {
     M2C_UNK HyEnv_PushMatrix(void *);
     M2C_UNK HyEnv_PopMatrix(void *);
     M2C_UNK HyEnv_SetDrawTextureIndexed(void *,s32,s32);
     M2C_UNK HyDrawTexStripProj(void *,s32,s32);
     M2C_UNK IzMtx_CopyTranslate(void *,void *,void *);
-    s32 GnuLerpColorRange(S800B7AC0 *,s32,s32,f32,f32,f32);
+    s32 GnuLerpColorRange(T_Obj803EC4A8_AddArcSegment_arg0 *,s32,s32,f32,f32,f32);
     extern void *gHyCurrentEnv;
     QuadVertex textured[4];
     ColorVertex plain[4];
@@ -408,9 +408,9 @@ DrawRange800B7CC8(record,c0,c1,arg3,farg2,t0,one-t1,t1,u0.v);
     }
 }
 
-s32 GnuLerpColorRange(S800B7AC0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
+s32 GnuLerpColorRange(T_Obj803EC4A8_AddArcSegment_arg0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
-s32 GnuLerpColorRange(S800B7AC0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
+s32 GnuLerpColorRange(T_Obj803EC4A8_AddArcSegment_arg0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
     s32 IzColor_Lerp(s32, s32, f32);
     f32 var_f1;
 

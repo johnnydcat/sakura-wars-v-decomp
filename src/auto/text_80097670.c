@@ -7,18 +7,18 @@ typedef struct S_fn_8009773C_arg0 {
 #include "cls/MrsResObject.h"
 #include "cls/GnuParts.h"
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803EAE50: vtable lbl_803EAE50 (auto/text_80097670.c) */
-#define Obj803EAE50_MEMBERS \
+/* T_MrsCallbackObj_callback_arg0: vtable lbl_803EAE50 (auto/text_80097670.c) */
+#define T_MrsCallbackObj_callback_arg0_MEMBERS \
     u8 p0[0x12C]; \
     s32 f12C; \
     s32 f130;
-typedef struct Obj803EAE50 { Obj803EAE50_MEMBERS } Obj803EAE50;
-/* S800977B0_p1: pointer type inferred from use (tinf): MrsCallbackObj_callback:arg1 */
-#define S800977B0_p1_MEMBERS \
+typedef struct T_MrsCallbackObj_callback_arg0 { T_MrsCallbackObj_callback_arg0_MEMBERS } T_MrsCallbackObj_callback_arg0;
+/* T_MrsCallbackObj_callback_p1: pointer type inferred from use (tinf): MrsCallbackObj_callback:arg1 */
+#define T_MrsCallbackObj_callback_p1_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
     s32 fC;
-typedef struct S800977B0_p1 { S800977B0_p1_MEMBERS } S800977B0_p1;
+typedef struct T_MrsCallbackObj_callback_p1 { T_MrsCallbackObj_callback_p1_MEMBERS } T_MrsCallbackObj_callback_p1;
 extern const u8 lbl_80571AA8[];
 extern struct T_lbl_803EADD8 MrsCallbackObj_CommandTable;
 extern void * MrsCallbackObj_vtbl[];
@@ -83,7 +83,7 @@ s32 MrsCallbackObj_init(void) {
     return 1;
 }
 
-s32 MrsCallbackObj_callback(Obj803EAE50 *arg0, S800977B0_p1 *arg1) {
+s32 MrsCallbackObj_callback(T_MrsCallbackObj_callback_arg0 *arg0, T_MrsCallbackObj_callback_p1 *arg1) {
     s32 a = arg1->fC;
     s32 b = arg1->f8;
 

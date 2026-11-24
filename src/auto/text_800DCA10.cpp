@@ -22,7 +22,7 @@ typedef struct SysLogo {
     s32 f34;
     s32 f38;
     struct GnkPadClient * f3C;
-    Obj803DFE00V *f40;
+    GnkTaskV *f40;
     struct VEntry *f44;
     s32 f48;
 } SysLogo;
@@ -130,12 +130,12 @@ extern void IzTask_Phase4Post();
 void SysLogo_Phase2Pre(SysLogo *arg0) {
 void *GnkTask_New(s32);
 s32 AbkPlayer_IsFinished(s32);
-Obj803DFE00V *p;
+GnkTaskV *p;
 if(lbl_8056FEE8 && (arg0->f3C->f50&0x41000)) arg0->f48=1;
 switch(((u32)arg0->f34)) {
 case 0:
-p=(Obj803DFE00V *)GnkTask_New(0x80);
-if(p) p=(Obj803DFE00V *)SysDiamantePlayer_ctor(p,arg0,0,lbl_803BA640,lbl_803BA640+13,2);
+p=(GnkTaskV *)GnkTask_New(0x80);
+if(p) p=(GnkTaskV *)SysDiamantePlayer_ctor(p,arg0,0,lbl_803BA640,lbl_803BA640+13,2);
 arg0->f40=p;
 arg0->f34=1;
 case 1:

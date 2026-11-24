@@ -10,7 +10,7 @@
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_8019AB38 { S_fn_80197728_8019AB38_MEMBERS } S_fn_80197728_8019AB38;
-/* Obj80405E40: vtable lbl_80405E40 (auto/text_8019AB38.c); ctor/dtor fn_8019ADFC; alloc size 0x48; base GnkTask */
+/* Obj80405E40: vtable Obj80405E40_vtbl (auto/text_8019AB38.c); ctor/dtor Obj80405E40_ctor; alloc size 0x48; base GnkTask */
 #define Obj80405E40_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34;
@@ -71,14 +71,14 @@ void IzMemSet(void*,s32,s32);
 void SlgFlag_Backup(void);
 extern T_lbl_8056FF68 *gSlgFlag;
 extern s32 lbl_8056FF6C;
-extern const StrPool_803C2540 lbl_803C2540;
+extern const StrPool_803C2540 SlgFlagStrings;
 Variant a,b;
 s32 value;
 T_fn_8019AB38_obj *obj;
 gSlgFlag=0;
 gSlgFlag=(T_lbl_8056FF68 *)SysSuspendWork_GetSlgWork();
 if(gSlgFlag){
-GnkPrintf(lbl_803C2540.s0,gSlgFlag,SysSuspendWork_GetSlgWorkSize());
+GnkPrintf(SlgFlagStrings.s0,gSlgFlag,SysSuspendWork_GetSlgWorkSize());
 if(lbl_8056FF6C==0){
 ScrReadFlag(&a,1,5);
 if(a.type==0)value=a.value.i;
@@ -99,7 +99,7 @@ else if(b.type==1)value=(s32)b.value.f;
 else value=0;
 if(&b.obj!=NULL){obj=b.obj;if(obj && --obj->f8==0)IzFree(obj,0);}
 if(value==2)SlgFlag_Backup();
-else GnkPrintf(lbl_803C2540.s31);
+else GnkPrintf(SlgFlagStrings.s31);
 }
 }
 return 1;
@@ -114,11 +114,11 @@ void SlgFlag_Release(void) {
 
 u8 SlgFlag_Get(u32 arg0) {
     M2C_UNK GnkErrorf(char *, ...);
-    extern const StrPool_803C2540 lbl_803C2540;
+    extern const StrPool_803C2540 SlgFlagStrings;
     extern T_lbl_8056FF68 *gSlgFlag;
 
     if (arg0 > 0xFFU) {
-        GnkErrorf((char *) lbl_803C2540.s4B);
+        GnkErrorf((char *) SlgFlagStrings.s4B);
         return 0;
     }
     return gSlgFlag->f300[arg0];
@@ -128,10 +128,10 @@ void SlgFlag_Add(u32 arg0, s32 arg1) {
 M2C_UNK GnkErrorf(char *, ...);
 extern T_lbl_8056FF68 *gSlgFlag;
 extern s32 lbl_8056FF6C;
-extern const StrPool_803C2540 lbl_803C2540;
+extern const StrPool_803C2540 SlgFlagStrings;
 u8 *p;
 if(lbl_8056FF6C==0) {
-if(arg0>0xFF) { GnkErrorf((char*)lbl_803C2540.s4B); return; }
+if(arg0>0xFF) { GnkErrorf((char*)SlgFlagStrings.s4B); return; }
 p=&gSlgFlag->f300[arg0];
 p[0]=p[0]+arg1;
 }
@@ -152,10 +152,10 @@ void SlgFlag_Backup(void) {
 }
 
 extern void IzTask_Kill();
-void fn_8019AE68(s32 arg0, s32 arg1);
-M2C_UNK fn_8019AF78(Obj80405E40 *arg0, s32 arg1);
-void fn_8019AFE0(s32 arg0, s32 arg1);
-void fn_8019AFE8(s32 arg0, s32 arg1);
+void Obj80405E40_Procedure(s32 arg0, s32 arg1);
+M2C_UNK Obj80405E40_dtor(Obj80405E40 *arg0, s32 arg1);
+void Obj80405E40_dtor_thunk(s32 arg0, s32 arg1);
+void Obj80405E40_Procedure_thunk(s32 arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Pre();
@@ -164,15 +164,15 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *lbl_80405E40[20] = {
-    0, 0, &fn_8019AF78, &IzTask_Phase1Pre,
+void *Obj80405E40_vtbl[20] = {
+    0, 0, &Obj80405E40_dtor, &IzTask_Phase1Pre,
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill, 0, 0,
-    &fn_8019AFE0, &SlgMsgNode_BroadcastMessage, &fn_8019AFE8, &fn_8019AE68
+    &Obj80405E40_dtor_thunk, &SlgMsgNode_BroadcastMessage, &Obj80405E40_Procedure_thunk, &Obj80405E40_Procedure
 };  /* 0x80405E40 size 0x50 */
 
-void *fn_8019ADFC(Obj80405E40 *arg0, s32 arg1, s32 arg2) {
+void *Obj80405E40_ctor(Obj80405E40 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     void fn_8019AEBC(s32);
@@ -181,14 +181,14 @@ void *fn_8019ADFC(Obj80405E40 *arg0, s32 arg1, s32 arg2) {
 
     GnkTask_ctor2(arg0, arg1);
     SlgMsgNode_ctor((s32) &arg0->f34, arg2);
-    arg0->f10 = lbl_80405E40;
-    arg0->f34 = &lbl_80405E40[14];
+    arg0->f10 = Obj80405E40_vtbl;
+    arg0->f34 = &Obj80405E40_vtbl[14];
     lbl_8056FF70 = 0;
     fn_8019AEBC(0);
     return arg0;
 }
 
-void fn_8019AE68(s32 arg0, s32 arg1) {
+void Obj80405E40_Procedure(s32 arg0, s32 arg1) {
     extern s32 lbl_8056FF74;
 
     switch (arg1) {
@@ -246,7 +246,7 @@ void fn_8019AEC4(void) {
     }
 }
 
-M2C_UNK fn_8019AF78(Obj80405E40 *arg0, s32 arg1) {
+M2C_UNK Obj80405E40_dtor(Obj80405E40 *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
@@ -261,17 +261,17 @@ M2C_UNK fn_8019AF78(Obj80405E40 *arg0, s32 arg1) {
     return (M2C_UNK)arg0;
 }
 
-void fn_8019AFE0(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8019AF78(Obj80405E40 *, s32);
-    fn_8019AF78((Obj80405E40 *)(arg0 - 0x34), arg1);
+void Obj80405E40_dtor_thunk(s32 arg0, s32 arg1) {
+    M2C_UNK Obj80405E40_dtor(Obj80405E40 *, s32);
+    Obj80405E40_dtor((Obj80405E40 *)(arg0 - 0x34), arg1);
 }
 
-void fn_8019AFE8(s32 arg0, s32 arg1) {
-    void fn_8019AE68(s32, s32);
-    fn_8019AE68(arg0 - 0x34, arg1);
+void Obj80405E40_Procedure_thunk(s32 arg0, s32 arg1) {
+    void Obj80405E40_Procedure(s32, s32);
+    Obj80405E40_Procedure(arg0 - 0x34, arg1);
 }
 
-const StrPool_803C2540 lbl_803C2540 = {
+const StrPool_803C2540 SlgFlagStrings = {
     "[SLG][Flag] Initialized. Addr:0x%08X Size:0x%08X",
     "[SLG][Flag] Resume start.",
     "[Error][SLG][Flag] Over index number.",

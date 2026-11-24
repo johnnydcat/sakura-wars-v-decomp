@@ -14,15 +14,15 @@ typedef struct T8006AB8C_arg3 { union { s32 f0; f32 f0_1; }; void *f4; u8 p8[0x8
     u8 p0[0x8]; \
     s32 f8;
 typedef struct T8006B308_ref { T8006B308_ref_MEMBERS } T8006B308_ref;
-/* S8006A878: first parameter of MrsCore_Pause */
-#define S8006A878_MEMBERS \
+/* T_MrsCore_Pause_arg0: first parameter of MrsCore_Pause */
+#define T_MrsCore_Pause_arg0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
-typedef struct S8006A878 { S8006A878_MEMBERS } S8006A878;
-/* S8006ACBC: first parameter of MrsFlagLogLine_dtor */
-#define S8006ACBC_MEMBERS \
+typedef struct T_MrsCore_Pause_arg0 { T_MrsCore_Pause_arg0_MEMBERS } T_MrsCore_Pause_arg0;
+/* T_MrsFlagLogLine_dtor_arg0: first parameter of MrsFlagLogLine_dtor */
+#define T_MrsFlagLogLine_dtor_arg0_MEMBERS \
     void *f0;
-typedef struct S8006ACBC { S8006ACBC_MEMBERS } S8006ACBC;
+typedef struct T_MrsFlagLogLine_dtor_arg0 { T_MrsFlagLogLine_dtor_arg0_MEMBERS } T_MrsFlagLogLine_dtor_arg0;
 /* MrsScriptSystem: vtable MrsScriptSystem_vtbl (auto/text_8006A228.c); ctor/dtor MrsScriptSystem_dtor */
 #define MrsScriptSystem_MEMBERS \
     u8 p0[0x10]; \
@@ -399,14 +399,14 @@ void *MrsCore_ctor(MrsCore *arg0) {
 
 #pragma cplusplus on
 extern "C" void *MrsCore_dtor(MrsCore *arg0, s32 arg1) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0 != NULL) {
         arg0->f10 = (u8 *)MrsCore_vtbl;
         if ((void *) gMrsCore == arg0) {
             gMrsCore = 0;
         }
-        child = ((Obj803DFE00V *)arg0->f34);
+        child = ((GnkTaskV *)arg0->f34);
         if (child != NULL) {
             child->m800074F8();
             arg0->f34 = (s32)NULL;
@@ -420,22 +420,22 @@ extern "C" void *MrsCore_dtor(MrsCore *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-void MrsCore_Pause(S8006A878 *arg0) {
+void MrsCore_Pause(T_MrsCore_Pause_arg0 *arg0) {
     M2C_UNK MrsUnitManager_PauseUnits(s32, const void *, s32);
     s32 MrsUnitManager_Get();
 
     if (!(arg0->f4 & 0x8000)) {
-        ((volatile S8006A878 *)arg0)->f4 |= 0x8000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        ((volatile T_MrsCore_Pause_arg0 *)arg0)->f4 |= 0x8000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         if (MrsUnitManager_Get() != 0) {
             MrsUnitManager_PauseUnits(MrsUnitManager_Get(), MrsPauseUnitIds, 0x13);
         }
     }
 }
 
-void MrsCore_Resume(S8006A878 *arg0) {
+void MrsCore_Resume(T_MrsCore_Pause_arg0 *arg0) {
 M2C_UNK MrsUnitManager_ResumeUnits(s32,const void*,s32);
 s32 MrsUnitManager_Get();
-if (((volatile S8006A878 *)arg0)->f4&0x8000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+if (((volatile T_MrsCore_Pause_arg0 *)arg0)->f4&0x8000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f4&=~0x8000;
 if(MrsUnitManager_Get()!=0) MrsUnitManager_ResumeUnits(MrsUnitManager_Get(),MrsPauseUnitIds,0x13);
 }
@@ -524,7 +524,7 @@ void *fn_8006AA9C(void *arg0, s32 arg1) {
 }
 
 void MrsPause(void) {
-    void MrsCore_Pause(S8006A878 *);
+    void MrsCore_Pause(T_MrsCore_Pause_arg0 *);
 
     if (gMrsCore != 0) {
         MrsCore_Pause((void *) gMrsCore);
@@ -532,7 +532,7 @@ void MrsPause(void) {
 }
 
 void MrsResume(void) {
-    void MrsCore_Resume(S8006A878 *);
+    void MrsCore_Resume(T_MrsCore_Pause_arg0 *);
 
     if (gMrsCore != 0) {
         MrsCore_Resume((void *) gMrsCore);
@@ -607,7 +607,7 @@ void *MrsFlagLogView_dtor(MrsFlagLogView *arg0, s32 arg1) {
 
 void * MrsFlagLogLine_dtor(void *arg0, s32 arg1);
 void *MrsFlagLogLine_dtor(void *arg0, s32 arg1) {
-    S8006ACBC *self = (S8006ACBC *)arg0;
+    T_MrsFlagLogLine_dtor_arg0 *self = (T_MrsFlagLogLine_dtor_arg0 *)arg0;
     M2C_UNK GnkDelete(void *);
     M2C_UNK IzFree(void *, s32);
     T8006B308_ref *obj;

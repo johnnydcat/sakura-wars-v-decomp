@@ -68,7 +68,7 @@ typedef struct S800C4224_node {
     struct Vfn_800C4224_0 * f24;
     struct Vfn_800C4224_1 * f28;
 } S800C4224_node;
-typedef struct Vfn_800C3548_node { u8 p0[0x28]; Obj803DFE00V *f28; } Vfn_800C3548_node;
+typedef struct Vfn_800C3548_node { u8 p0[0x28]; GnkTaskV *f28; } Vfn_800C3548_node;
 typedef struct Vfn_800C3308_heap { u8 p0[0x8]; s32 f8; } Vfn_800C3308_heap;
 typedef struct S800C3114_next { s32 f0; s32 f4; s32 f8; s32 fC; struct S800C3114_next *f10; } S800C3114_next;
 /* S_ScnElem1C_800C3114: first parameter of ScnElem1C, ScnElem1Cb, ScnElemC59B0, getElem1C */
@@ -629,7 +629,7 @@ struct DelObjC {
     virtual ~DelObjC();
 };
 
-M2C_UNK fn_8001B480(s32, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -881,12 +881,12 @@ void *AbsFile_dtor(AbsFile *arg0, s32 arg1) {
 
 void AbsFile_ReleaseBuffer(AbsFile *, s32);
 M2C_UNK AbsFile_ClearRequests(AbsFile *arg0) {
-    Obj803DFE00V *end;
-    Obj803DFE00V *node;
-    Obj803DFE00V *next;
+    GnkTaskV *end;
+    GnkTaskV *node;
+    GnkTaskV *next;
 
-    end = (Obj803DFE00V *) &arg0->f54;
-    node = (Obj803DFE00V *)arg0->f50;
+    end = (GnkTaskV *) &arg0->f54;
+    node = (GnkTaskV *)arg0->f50;
     while (node != end) {
         Vfn_800C3548_node *vVfn_800C3548_node = (Vfn_800C3548_node *)node;
         next = vVfn_800C3548_node->f28;
@@ -1187,7 +1187,7 @@ void AbsFile_RemoveRequest(s32 arg0, S800C4170_p1 *arg1, s32 arg2, s32 arg3, s32
             ((node->f28))->f24 = node->f24;
             S800C4224 *vS800C4224 = (S800C4224 *)list;
             if (vS800C4224->fC0 == node) vS800C4224->f14 = 6;
-            delete (Obj803DFE00V *)node;
+            delete (GnkTaskV *)node;
             return;
         }
     }
@@ -1595,14 +1595,14 @@ return arg0;
 void *AbsManager_dtor(AbsManager *arg0, s32 arg1) {
     
     extern u8 IzBase_vtbl[];
-    Obj803DF4E0V *child;
+    IzBaseV *child;
     S800C52C8_next *next;
     S800C52C8_next *node;
 
     if (arg0 != NULL) {
         arg0->f10 = AbsManager_vtbl;
         AbsReleaseAst(arg0);
-        child = (Obj803DF4E0V *)arg0->f7C;
+        child = (IzBaseV *)arg0->f7C;
         if (child != NULL) {
             delete child;
         }
@@ -1629,8 +1629,8 @@ M2C_UNK IzMtx_Copy(s32, s32);
 void AbsPhase1Pre(AbsManager *arg0, f32 farg0) {
     extern S800C5698_mgr *gHyCurrentEnv;
     void fn_8001AEA4(s32, s32);
-    s32 fn_8001B764(s32, s32);
-    s32 fn_8001B7A4(s32, s32);
+    s32 AbkPlayer_GetSceneRootMatrix(s32, s32);
+    s32 AbkPlayer_GetSceneRootHyObject(s32, s32);
     void AbsLoadFile(AbsFile *);
     void AbsManager_ReleaseResource(AbsManager *);
     s32 AbsManager_LoadNextSceneResources(AbsManager *);
@@ -1698,7 +1698,7 @@ void AbsPhase1Pre(AbsManager *arg0, f32 farg0) {
                 if (idx != 0) {
                     own->f20[idx]--;
                 }
-                delete (Obj803DFE00V *)obj;
+                delete (GnkTaskV *)obj;
                 Vfn_800C53A8_0 *vVfn_800C53A8_02 = (Vfn_800C53A8_0 *)(arg0->f74 + off);
                 vVfn_800C53A8_02->f0 = 0;
                 continue;
@@ -1710,8 +1710,8 @@ void AbsPhase1Pre(AbsManager *arg0, f32 farg0) {
             if (dst != 0 && src >= 0 && (u32)src < (u32)arg0->f78) {
                 other = (T_AbsPhase1Pre_other *)(((u8 * *)arg0->f74)[src]);
                 if (other != 0 && (key = other->f1C) != 0 &&
-                    (r1 = fn_8001B7A4(key, k = desc->f20)) != 0 &&
-                    (r2 = fn_8001B764(key, k)) != 0) {
+                    (r1 = AbkPlayer_GetSceneRootHyObject(key, k = desc->f20)) != 0 &&
+                    (r2 = AbkPlayer_GetSceneRootMatrix(key, k)) != 0) {
                     fn_8001AEA4(dst, r1);
                     IzMtx_Copy(dst + 0x10, r2);
                 } else {
@@ -1732,8 +1732,8 @@ extern S800C5698_mgr *gHyCurrentEnv;
 static inline S800C5698_mgr *HyEnv_GetCurrentC5698(void) { return gHyCurrentEnv; }
 void AbsPhase3Pre(AbsManager *arg0) {
 void AbsDrawDebug(void *);
-s32 fn_8001B7A4(s32,s32);
-s32 fn_8001B764(s32,s32);
+s32 AbkPlayer_GetSceneRootHyObject(s32,s32);
+s32 AbkPlayer_GetSceneRootMatrix(s32,s32);
 void AbsPlayer_Draw(void *);
 M2C_UNK HyEnv_CommitAttr(void *);
 extern S800C5698_mgr *gHyCurrentEnv;
@@ -1764,8 +1764,8 @@ if(!parent) continue;
 handle=parent->f1C;
 if(!handle) continue;
 key=info->f20;
-if(!fn_8001B7A4(handle,key)) continue;
-if(!fn_8001B764(handle,key)) continue;
+if(!AbkPlayer_GetSceneRootHyObject(handle,key)) continue;
+if(!AbkPlayer_GetSceneRootMatrix(handle,key)) continue;
 }
 if(!current || current->f0!=item->f18->f14->f24) {
 if(offset) {
@@ -1935,7 +1935,7 @@ void AbsManager_ReleaseResource(AbsManager *arg0);
 
 M2C_UNK AbsManager_ClearSynch(AbsManager *arg0);
 
-typedef struct Vfn_800C5EA0_arg0 { u8 p0[0x4]; TaskFlags f4; u8 p8[0xC]; Obj803DFE00V *f14; } Vfn_800C5EA0_arg0;
+typedef struct Vfn_800C5EA0_arg0 { u8 p0[0x4]; TaskFlags f4; u8 p8[0xC]; GnkTaskV *f14; } Vfn_800C5EA0_arg0;
 void AbsReleaseAst(AbsManager *arg0) {
     Vfn_800C5EA0_arg0 *self = (Vfn_800C5EA0_arg0 *)arg0;
     arg0->f4C = -1;
@@ -1966,10 +1966,10 @@ void AbsManager_ReleaseResource(AbsManager *arg0) {
 M2C_UNK AbsManager_DeletePlayers(AbsManager *arg0) {
     u32 i;
 
-    if ((Obj803DFE00V * *)arg0->f74 != NULL) {
+    if ((GnkTaskV * *)arg0->f74 != NULL) {
         for (i = 0; i < (u32)arg0->f78; i++) {
-            if (((Obj803DFE00V * *)arg0->f74)[i] != NULL) {
-                delete ((Obj803DFE00V * *)arg0->f74)[i];
+            if (((GnkTaskV * *)arg0->f74)[i] != NULL) {
+                delete ((GnkTaskV * *)arg0->f74)[i];
             }
         }
         GnkDeleteArray(arg0->f74);
@@ -2418,8 +2418,8 @@ s32 AbkPlayer_IsFinished(s32);
 
 M2C_UNK AbkPlayer_SendMessage(s32, s32, s32, s32, s32);
 void AbsMessageCallback(s32, s32, s32);
-M2C_UNK fn_8036C3AC();
-M2C_UNK fn_80373900();
+M2C_UNK HyObjManager_RequestGarbageCollect();
+M2C_UNK HyTexSystem_RequestGarbageCollect();
 
 s32 fn_800C6EC8(AbsManager *arg0) {
     extern s32 gAbsMessageArg1;
@@ -2492,8 +2492,8 @@ s32 fn_800C6EC8(AbsManager *arg0) {
             flag = 1;
             break;
         case 5:
-            fn_8036C3AC();
-            fn_80373900();
+            HyObjManager_RequestGarbageCollect();
+            HyTexSystem_RequestGarbageCollect();
             flag = 1;
             break;
         case 6:
@@ -2505,7 +2505,7 @@ s32 fn_800C6EC8(AbsManager *arg0) {
             if (idx >= 0) {
                 tmp = (Vobj6EC8 *)(arg0->f74_e[idx]->f1C);
                 if (tmp != 0)
-                    fn_8001B480((s32)tmp, item->f14_d->f18, item->f14_d->f1C, item->f14_d->f20);
+                    AbkPlayer_SetCurrentMomlistId((s32)tmp, item->f14_d->f18, item->f14_d->f1C, item->f14_d->f20);
             }
             flag = 1;
             break;

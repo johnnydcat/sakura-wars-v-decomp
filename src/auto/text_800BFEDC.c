@@ -3,11 +3,11 @@
 #include "cls/HySysParam.h"
 #include "cls/GnuWipe.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S800BFF78: first parameter of GnuWipeFade_SetParam */
-#define S800BFF78_MEMBERS \
+/* T_GnuWipeFade_SetParam_arg0: first parameter of GnuWipeFade_SetParam */
+#define T_GnuWipeFade_SetParam_arg0_MEMBERS \
     u8 p0[0x7C]; \
     f32 f7C;
-typedef struct S800BFF78 { S800BFF78_MEMBERS } S800BFF78;
+typedef struct T_GnuWipeFade_SetParam_arg0 { T_GnuWipeFade_SetParam_arg0_MEMBERS } T_GnuWipeFade_SetParam_arg0;
 /* pointee structs (pointer analysis, s58) */
 extern void *GnuWipeFade_vtbl[];
 
@@ -73,7 +73,7 @@ void *GnuWipeFade_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void GnuWipeFade_SetParam(S800BFF78 *arg0, f32 farg0) {
+void GnuWipeFade_SetParam(T_GnuWipeFade_SetParam_arg0 *arg0, f32 farg0) {
     arg0->f7C = farg0;
 }
 

@@ -555,7 +555,7 @@ void SlgUnitTaigaStateAtkNormal_Phase1Pre(SlgUnitTaigaStateAtkNormal *arg0) {
 void SlgUnitTaigaStateAtkNormal_OnMessage(SlgUnitTaigaStateAtkNormal *arg0, s32 arg1) {
 /* m2c */
 void *GnkTask_New(s32);                               /* extern */
-s32 fn_8001B480(s32, s32, s32, s32);                     /* extern */
+s32 AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);                     /* extern */
 s32 AbkPlayer_SendMessage(void *, s32, s32, s32, s32);                /* extern */
 void *SlgUnitShot_ctor(void *, s32, void *, s32, s32, s32); /* extern */
 void SlgUnitShot_SetSteps(void *, void *, s32);                    /* extern */
@@ -809,7 +809,7 @@ T_fn_80129560_var_r4_6 *var_r4_8;
         temp_r3_4 = (T_fn_80129560_temp_r3_4 *)(SlgUnit_FindFirstAbk(arg0->f4C, (s32)(0x271A)));
         if (temp_r3_4 != NULL) {
             temp_r3_4->fE8 = (s32) (temp_r3_4->fE8 & 0xFFFFFFEF);
-            fn_8001B480((s32)(temp_r3_4->f14), (s32)(0), (s32)(0), (s32)(1));
+            AbkPlayer_SetCurrentMomlistId((s32)(temp_r3_4->f14), (s32)(0), (s32)(0), (s32)(1));
             AbkPlayer_SendMessage((temp_r3_4->f14), (s32)(-1), (s32)(0), (s32)(2), (s32)(lbl_80572B68));
             fn_801B4074(arg0->f4C, (s32)(0x271A), (s32)(0x19A), (s32)(1));
         }
@@ -884,7 +884,7 @@ T_fn_80129560_var_r4_6 *var_r4_8;
         temp_r3_8 = (T_fn_80129560_temp_r3_4 *)(SlgUnit_FindFirstAbk(arg0->f4C, (s32)(0x272E)));
         if (temp_r3_8 != NULL) {
             temp_r3_8->fE8 = (s32) (temp_r3_8->fE8 & 0xFFFFFFEF);
-            fn_8001B480((s32)(temp_r3_8->f14), (s32)(0), (s32)(0), (s32)(1));
+            AbkPlayer_SetCurrentMomlistId((s32)(temp_r3_8->f14), (s32)(0), (s32)(0), (s32)(1));
             AbkPlayer_SendMessage((temp_r3_8->f14), (s32)(-1), (s32)(0), (s32)(2), (s32)(lbl_80572B6C));
             fn_801B4074(arg0->f4C, (s32)(0x272E), (s32)(0x1AE), (s32)(1));
             return;

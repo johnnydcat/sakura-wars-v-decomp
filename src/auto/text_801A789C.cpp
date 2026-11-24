@@ -410,7 +410,7 @@ struct Vt10Actor {
 
 SlgUnit *fn_8019F630(void *arg0, s32 arg1); /* the group leader (SlgUnits_FindById) */
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 #pragma push
 

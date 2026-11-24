@@ -7,56 +7,56 @@ typedef struct S_fn_80098B7C_arg0 {
 #include "cls/MrsResObject.h"
 #include "cls/MrsResource.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80098990: first parameter of MrsTextObj_init */
-#define S80098990_MEMBERS \
+/* T_MrsTextObj_init_arg0: first parameter of MrsTextObj_init */
+#define T_MrsTextObj_init_arg0_MEMBERS \
     u8 p0[0x10C]; \
     s32 f10C;
-typedef struct S80098990 { S80098990_MEMBERS } S80098990;
-/* S80098A74: first parameter of MrsTextObj_status */
-#define S80098A74_MEMBERS \
+typedef struct T_MrsTextObj_init_arg0 { T_MrsTextObj_init_arg0_MEMBERS } T_MrsTextObj_init_arg0;
+/* T_MrsTextObj_status_arg0: first parameter of MrsTextObj_status */
+#define T_MrsTextObj_status_arg0_MEMBERS \
     u8 p0[0x10C]; \
     s32 f10C; \
     u8 p110[0x24]; \
     s32 f134; \
     u8 p138[0x8C]; \
     f32 f1C4;
-typedef struct S80098A74 { S80098A74_MEMBERS } S80098A74;
-/* S80098AE0: first parameter of MrsTextObj_checkend; merged: S80098B40 */
-#define S80098AE0_MEMBERS \
+typedef struct T_MrsTextObj_status_arg0 { T_MrsTextObj_status_arg0_MEMBERS } T_MrsTextObj_status_arg0;
+/* T_MrsTextObj_checkend_arg0: first parameter of MrsTextObj_checkend; merged: S80098B40 */
+#define T_MrsTextObj_checkend_arg0_MEMBERS \
     u8 p0[0x134]; \
     s32 f134;
-typedef struct S80098AE0 { S80098AE0_MEMBERS } S80098AE0;
-/* S80098AF4: first parameter of MrsTextObj_print */
-#define S80098AF4_MEMBERS \
+typedef struct T_MrsTextObj_checkend_arg0 { T_MrsTextObj_checkend_arg0_MEMBERS } T_MrsTextObj_checkend_arg0;
+/* T_MrsTextObj_print_arg0: first parameter of MrsTextObj_print */
+#define T_MrsTextObj_print_arg0_MEMBERS \
     u8 p0[0x134]; \
     s32 f134; \
     u8 p138[0x8C]; \
     f32 f1C4;
-typedef struct S80098AF4 { S80098AF4_MEMBERS } S80098AF4;
+typedef struct T_MrsTextObj_print_arg0 { T_MrsTextObj_print_arg0_MEMBERS } T_MrsTextObj_print_arg0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80098990_unk8 T_fn_80098990_unk8;
-typedef struct T_fn_80098A74_arg1 T_fn_80098A74_arg1;
-typedef struct T_fn_80098B7C_arg1 T_fn_80098B7C_arg1;
-typedef struct T_fn_80098C14_arg2 T_fn_80098C14_arg2;
-#define T_fn_80098990_unk8_MEMBERS \
+typedef struct T_MrsTextObj_init_unk8 T_MrsTextObj_init_unk8;
+typedef struct T_MrsTextObj_status_arg1 T_MrsTextObj_status_arg1;
+typedef struct T_MrsTextObj_speed_arg1 T_MrsTextObj_speed_arg1;
+typedef struct T_MrsTextRes_ctor_arg2 T_MrsTextRes_ctor_arg2;
+#define T_MrsTextObj_init_unk8_MEMBERS \
     u8 p0[0x38]; \
     s32 f38;
-struct T_fn_80098990_unk8 { T_fn_80098990_unk8_MEMBERS };
+struct T_MrsTextObj_init_unk8 { T_MrsTextObj_init_unk8_MEMBERS };
 typedef struct Msg800988B0 { s32 unk0; s32 unk4; s32 unk8; s32 fC; } Msg800988B0;
-#define T_fn_80098A74_arg1_MEMBERS \
+#define T_MrsTextObj_status_arg1_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-struct T_fn_80098A74_arg1 { T_fn_80098A74_arg1_MEMBERS };
-#define T_fn_80098B7C_arg1_MEMBERS \
+struct T_MrsTextObj_status_arg1 { T_MrsTextObj_status_arg1_MEMBERS };
+#define T_MrsTextObj_speed_arg1_MEMBERS \
     u8 p0[0x8]; \
     const s32 f8; \
     const s32 fC;
-struct T_fn_80098B7C_arg1 { T_fn_80098B7C_arg1_MEMBERS };
-#define T_fn_80098C14_arg2_MEMBERS \
+struct T_MrsTextObj_speed_arg1 { T_MrsTextObj_speed_arg1_MEMBERS };
+#define T_MrsTextRes_ctor_arg2_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u32 f8;
-struct T_fn_80098C14_arg2 { T_fn_80098C14_arg2_MEMBERS };
+struct T_MrsTextRes_ctor_arg2 { T_MrsTextRes_ctor_arg2_MEMBERS };
 extern const u32 MrsTextObj_CommandTable[];
 extern u32 MrsTextRes_vtbl[];
 extern u32 MrsTextObj_vtbl[];
@@ -108,9 +108,9 @@ s32 MrsTextObj_init(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
     M2C_UNK GnuTextGtpaInitParam(s32, s32, s32);
     M2C_UNK GnuTextGtpaPrint(s32, s32, s32);
     extern const char lbl_803B8948[];
-    T_fn_80098990_unk8 *unk8; S80098990 *obj = (S80098990 *)arg0;
+    T_MrsTextObj_init_unk8 *unk8; T_MrsTextObj_init_arg0 *obj = (T_MrsTextObj_init_arg0 *)arg0;
 
-    unk8 = (T_fn_80098990_unk8 *)arg1->unk8;
+    unk8 = (T_MrsTextObj_init_unk8 *)arg1->unk8;
     arg0->unk1D0 = unk8->f38;
     if (arg0->unk1D0 == 0) {
         GnkErrorf(lbl_803B8948);
@@ -153,7 +153,7 @@ const u8 lbl_80571B34[6] = {
 const u8 lbl_80571B3C[6] = {
     0x73, 0x70, 0x65, 0x65, 0x64, 0
 };
-s32 MrsTextObj_status(S80098A74 *arg0, T_fn_80098A74_arg1 *arg1) {
+s32 MrsTextObj_status(T_MrsTextObj_status_arg0 *arg0, T_MrsTextObj_status_arg1 *arg1) {
 
     switch (arg1->f8) {
     case 0:
@@ -173,14 +173,14 @@ s32 MrsTextObj_status(S80098A74 *arg0, T_fn_80098A74_arg1 *arg1) {
     return 1;
 }
 
-s32 MrsTextObj_checkend(S80098AE0 *arg0) {
+s32 MrsTextObj_checkend(T_MrsTextObj_checkend_arg0 *arg0) {
     u16 flag;
 
     flag = arg0->f134 & 0x1000;
     return flag == 0;
 }
 
-s32 MrsTextObj_print(S80098AF4 *arg0, const Msg800988B0 *arg1) {
+s32 MrsTextObj_print(T_MrsTextObj_print_arg0 *arg0, const Msg800988B0 *arg1) {
     Obj800988B0 *self = (Obj800988B0 *)arg0;
     M2C_UNK GnuTextBuf_Print(void *, s32);
 
@@ -190,7 +190,7 @@ s32 MrsTextObj_print(S80098AF4 *arg0, const Msg800988B0 *arg1) {
     return 0;
 }
 
-s32 MrsTextObj_putall(S80098AE0 *arg0) {
+s32 MrsTextObj_putall(T_MrsTextObj_checkend_arg0 *arg0) {
     arg0->f134 = (s32) (arg0->f134 & 0xFFFFEFFF);
     return 0;
 }
@@ -201,7 +201,7 @@ s32 MrsTextObj_clear(s32 arg0) {
     return 1;
 }
 
-s32 MrsTextObj_speed(S_fn_80098B7C_arg0 *arg0, const T_fn_80098B7C_arg1 *arg1) {
+s32 MrsTextObj_speed(S_fn_80098B7C_arg0 *arg0, const T_MrsTextObj_speed_arg1 *arg1) {
 M2C_UNK GnuTextBuf_SetSpeed(void *,s32,f32,f32);
 f32 x=(f32)arg1->f8;
 f32 y=(f32)arg1->fC;
@@ -220,7 +220,7 @@ void *GnkNewArray(u32);
 void *GnkNew(u32);
 void *GnuGtpa_Init(void *, void *);
 void IzMemCopy(void *, void *, u32);
-void *MrsTextRes_ctor(MrsTextRes *arg0, void *arg1, T_fn_80098C14_arg2 *arg2, s32 arg3) {
+void *MrsTextRes_ctor(MrsTextRes *arg0, void *arg1, T_MrsTextRes_ctor_arg2 *arg2, s32 arg3) {
     u32 a;
     u32 b;
     u32 size;

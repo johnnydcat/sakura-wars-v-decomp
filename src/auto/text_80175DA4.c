@@ -2566,8 +2566,8 @@ void SlgEventScrInstAbs_slgAbsReleaseResource(S80175EC0 *arg0) {
 
 void SlgEventScrInstAbs_slgAbsGarbageCollection(S80175EC0 *arg0) {
     M2C_UNK ScrValue_Assign(void *, void *);
-    M2C_UNK fn_8036C3AC();
-    M2C_UNK fn_80373900();
+    M2C_UNK HyObjManager_RequestGarbageCollect();
+    M2C_UNK HyTexSystem_RequestGarbageCollect();
     M2C_UNK IzFree(void *, M2C_UNK);
     extern T_lbl_8056FF88 *gSlgMain;
     Tmp77540 tmpB;
@@ -2607,8 +2607,8 @@ void SlgEventScrInstAbs_slgAbsGarbageCollection(S80175EC0 *arg0) {
             }
         }
     } else {
-        fn_8036C3AC();
-        fn_80373900();
+        HyObjManager_RequestGarbageCollect();
+        HyTexSystem_RequestGarbageCollect();
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;

@@ -181,7 +181,7 @@ void fn_801F7AD4(void *, s32);
 M2C_UNK GnkTask_dtor(void *, M2C_UNK);
 M2C_UNK GnkTask_Delete(void *);
 M2C_UNK GnkTagPrintf(void *, const char *, ...);
-u32 fn_8000EF38(void);
+u32 SysBportControlGetMode(void);
 s32 AmvConductor_TestFlag(void *, s32);
 s32 AmvConductor_IsEventRunning(void *);
 f32 IzPadClient_GetAxisRawF(void *, s32);
@@ -292,7 +292,7 @@ void AmvDebug_Phase1Pre(AmvDebug *arg0) {
     if (arg0->f34 == 0) {
         return;
     }
-    if (fn_8000EF38() != 3U || AmvConductor_TestFlag(arg0->f38, 7) == 0 ||
+    if (SysBportControlGetMode() != 3U || AmvConductor_TestFlag(arg0->f38, 7) == 0 ||
         AmvConductor_IsEventRunning(arg0->f38) != 0) {
         ((arg0->f34)->f38)->f48 = 0;
         ((arg0->f34)->f38)->f4C = 0;
@@ -432,7 +432,7 @@ void AmvDebug_DrawInfo(AmvDebug *arg0) {
 }
 
 s32 AmvDebug_IsActive(AmvDebug *arg0) {
-    u32 fn_8000EF38();
+    u32 SysBportControlGetMode();
     s32 GnkIsDebugMode();
     s32 AmvConductor_IsReady(s32);
     T_AmvDebug_IsActive_temp_r4 *temp_r4;
@@ -443,7 +443,7 @@ s32 AmvDebug_IsActive(AmvDebug *arg0) {
     if (GnkIsDebugMode() == 0) {
         return 0;
     }
-    if (fn_8000EF38() != 3U) {
+    if (SysBportControlGetMode() != 3U) {
         return 0;
     }
     temp_r4 = arg0->f34;

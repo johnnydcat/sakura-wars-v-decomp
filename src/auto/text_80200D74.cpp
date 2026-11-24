@@ -369,9 +369,9 @@ void MrsGrClearEbgFlags();
 void AdvCameraPicture_ClearAll();
 void GnuVibSetData(void *, u32, u32);
 void GnuMovie_SetHsl(void *, u32, u32);
-void fn_80201CF4(s32);
+void AdvInit_CreateFaceObj(s32);
 
-extern void *lbl_8056FE00;
+extern void *gMrsGrMgrtTable;
 s32 r;
 u32 x,z,lo,hi,b8,b4;
 ScrFlag *p; T_AdvInit_ctor_p2 *p2; T_AdvInit_ctor_o *p3;
@@ -559,7 +559,7 @@ if(&v.obj!=NULL){o=(T_AdvInit_ctor_o *)v.obj;if(o!=NULL){if(--o->f8==0)IzFree(o,
 r=(s32)GnkNew(0x10);
 if(r!=0)r=MrsResObjFactory_ctor();
 arg0->f34=(VObj *)r;
-MrsResObjFactory_Register((void *)r, (long)0x101, (void *)fn_80201CF4);
+MrsResObjFactory_Register((void *)r, (long)0x101, (void *)AdvInit_CreateFaceObj);
 MrsResObjFactory_SetDefault((long)arg0->f34);
 MrsGrClearEbgFlags();
 AdvCameraPicture_ClearAll();
@@ -591,13 +591,13 @@ hi=__rlwinm(r,8,8,15);
 hi=__rlwimi(hi,r,24,0,7);
 b4=b4|hi;
 GnuMovie_SetHsl(p2,b4+(u32)((s32)b8+(s32)p2),b8);
-lbl_8056FE00=(void*)SysReservedGetAddr(6);
+gMrsGrMgrtTable=(void*)SysReservedGetAddr(6);
 arg0->f0=0x494E4941;
 arg0->f4|=0x20000000;
 return (M2C_UNK)arg0;
 }
 
-void fn_80201CF4(s32 arg0) {
+void AdvInit_CreateFaceObj(s32 arg0) {
     void *GnkNew(s32);
     M2C_UNK MrsFaceObj_ctor(void *, s32);
     void *temp_r3;
@@ -705,7 +705,7 @@ void *AdvSystem_dtor(u8 *arg0, s32 arg1) {
     s32 off;
     s32 i;
     void *mgr;
-    Obj803DFE00V *p;
+    GnkTaskV *p;
 
     if (arg0 != NULL) {
         self->f10 = AdvSystem_vtbl;
@@ -723,7 +723,7 @@ void *AdvSystem_dtor(u8 *arg0, s32 arg1) {
                 off += 4;
             } while (i < 2);
         }
-        p = ((Obj803DFE00V *)self->f3C);
+        p = ((GnkTaskV *)self->f3C);
         if (p != NULL) {
             p->m800074F8();
             self->f3C = 0;

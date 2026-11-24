@@ -253,7 +253,7 @@ static void fn_80197728(S_fn_80197728_80195D74 *arg0) {
     SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 
 void * SlgUnit_CreateAbkFromDesc(void *arg0, void *arg1, s32 arg2, s32 arg3);
 

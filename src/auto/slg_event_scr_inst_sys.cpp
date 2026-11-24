@@ -29,7 +29,7 @@ typedef struct T_lbl_8056FF88 {
     u8 p8[0x2C];
     u8 f34[0x50]; /* the base SlgUnitSys_ctor gets */
     s32 f84;
-    Obj803DFE00V *f88;
+    GnkTaskV *f88;
     u8 p8C[0xC];
     void *f98;
 } T_lbl_8056FF88;
@@ -131,7 +131,7 @@ typedef struct Obj_8017E8B0 {
     u8 p4[0x2BC];
     void *subVt;
     u8 p2C4[0x1C];
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 } Obj_8017E8B0;
 
 void *SlgEventScrInstSysSet_Create(s32 arg0) {
@@ -272,10 +272,10 @@ void SlgEventScrInstSys_slgSysStartBattle(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     void GnkErrorf(const char *, ...);
-    s32 fn_800D987C(void);
+    s32 SysSuspendWork_SaveAdvGame(void);
     M2C_UNK SlgFlag_Restore(void);
     M2C_UNK fn_801C4808(void *);
-    extern const Str803C1AC0 lbl_803C1AC0;
+    extern const Str803C1AC0 SlgEventScrInstSysStrings;
     extern T_lbl_8056FFBC *gSlgWork;
     extern T_lbl_8056FF88 *gSlgMain;
     Variant v;
@@ -285,7 +285,7 @@ void SlgEventScrInstSys_slgSysStartBattle(SlgEventScrInstSys *arg0) {
     void *param;
 
     if (gSlgWork->f0 != 0) {
-        GnkErrorf(lbl_803C1AC0.s0);
+        GnkErrorf(SlgEventScrInstSysStrings.s0);
     }
     if (arg0->f10 != 0) {
         if (arg0->f14[0].type == 0) {
@@ -299,8 +299,8 @@ void SlgEventScrInstSys_slgSysStartBattle(SlgEventScrInstSys *arg0) {
             goto skip;
         }
     }
-    if (fn_800D987C() == 0) {
-        GnkErrorf(lbl_803C1AC0.s28, lbl_803C1AC0.s3A, 0x19F);
+    if (SysSuspendWork_SaveAdvGame() == 0) {
+        GnkErrorf(SlgEventScrInstSysStrings.s28, SlgEventScrInstSysStrings.s3A, 0x19F);
         *(s32 *) 0 = -1;
     }
     SlgFlag_Restore();
@@ -338,14 +338,14 @@ void SlgEventScrInstSys_slgSysEndBattle(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     void GnkErrorf(const char *, ...);
-    extern const Str803C1AC0 lbl_803C1AC0;
+    extern const Str803C1AC0 SlgEventScrInstSysStrings;
     extern T_lbl_8056FFBC *gSlgWork;
     Variant v;
     RefObj *obj;
     s32 count;
 
     if (gSlgWork->f0 == 0) {
-        GnkErrorf(lbl_803C1AC0.s55);
+        GnkErrorf(SlgEventScrInstSysStrings.s55);
     }
     ((VSlotObj *)&arg0->f2C0)->v0C(1);
     v.obj_r = 0;
@@ -430,11 +430,11 @@ void SlgEventScrInstSys_slgSysStartEvent(SlgEventScrInstSys *arg0) {
 M2C_UNK ScrValue_Assign(s32, Variant *);
 M2C_UNK IzFree(void *, M2C_UNK);
 void GnkErrorf(const char *, ...);
-extern const Str803C1AC0 lbl_803C1AC0;
+extern const Str803C1AC0 SlgEventScrInstSysStrings;
 extern T_lbl_8056FFBC *gSlgWork;
 Variant b; Variant a; RefObj *obj; s32 count;
 if(gSlgWork->f4!=0) {
-GnkErrorf(lbl_803C1AC0.s79);
+GnkErrorf(SlgEventScrInstSysStrings.s79);
 b.obj_r = 0; b.value.i = 0; b.type = 0;
 if (b.obj_r != NULL) { if (--b.obj_r->f8 == 0) IzFree(0, 0); }
 b.obj_r = 0;
@@ -457,11 +457,11 @@ void SlgEventScrInstSys_slgSysEndEvent(SlgEventScrInstSys *arg0) {
 M2C_UNK ScrValue_Assign(s32, Variant *);
 M2C_UNK IzFree(void *, M2C_UNK);
 void GnkErrorf(const char *, ...);
-extern const Str803C1AC0 lbl_803C1AC0;
+extern const Str803C1AC0 SlgEventScrInstSysStrings;
 extern T_lbl_8056FFBC *gSlgWork;
 Variant b; Variant a; RefObj *obj; s32 count;
 if(gSlgWork->f4==0) {
-GnkErrorf(lbl_803C1AC0.sA9);
+GnkErrorf(SlgEventScrInstSysStrings.sA9);
 b.obj_r = 0; b.value.i = 0; b.type = 0;
 if (b.obj_r != NULL) { if (--b.obj_r->f8 == 0) IzFree(0, 0); }
 b.obj_r = 0;
@@ -1044,14 +1044,14 @@ void SlgEventScrInstSys_slgSysWaitTime(SlgEventScrInstSys *arg0) {
 void SlgEventScrInstSys_slgSysGarbageCollect(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
-    M2C_UNK fn_8036C3AC(void);
-    M2C_UNK fn_80373900(void);
+    M2C_UNK HyObjManager_RequestGarbageCollect(void);
+    M2C_UNK HyTexSystem_RequestGarbageCollect(void);
     Variant v;
     RefObj *obj;
     s32 count;
 
-    fn_8036C3AC();
-    fn_80373900();
+    HyObjManager_RequestGarbageCollect();
+    HyTexSystem_RequestGarbageCollect();
     v.obj_r = 0;
     v.value.i = 1;
     v.type = 0;
@@ -1334,25 +1334,25 @@ M2C_UNK ScrValue_Assign(s32,Variant*); M2C_UNK IzFree(void*,M2C_UNK);
 void *SysCaution_ctor(void*,void*,s32,s32,s32);
 void SysCaution_ReqCmdPrint(void*,s32,s32); s32 SysCaution_GetResult(void*); void SysCaution_ReqCmdClose(void*);
 void GnkMsFadeBGM(s32,f32,f32); void GnkMsStopBGM(s32); void GnkMsSetBGMMasterVolume(f32);
-s32 fn_800D98EC(); void GnkErrorf(const char*,...);
+s32 SysSuspendWork_LoadAdvGame(); void GnkErrorf(const char*,...);
 s32 GnkGetSequenceId(); M2C_UNK GnkSetNextSequence(s32); M2C_UNK GnkChangeSequence(); void *ScrSystem_Get();
 extern void *lbl_8044AE00[4];
 extern T_lbl_8056FFC8 *gSlgRoot;
 extern T_lbl_8056FFBC *gSlgWork;
 extern s32 lbl_8056F520;
- extern const Str803C1AC0 lbl_803C1AC0;
-void **slots; Variant b,a;Obj803DFE00V *p;
+ extern const Str803C1AC0 SlgEventScrInstSysStrings;
+void **slots; Variant b,a;GnkTaskV *p;
     RefObj *obj; s32 count,busy; f32 dt;
 switch(arg0->f2D8){
 case 0:
 busy=AnyPendingSlots8017E0D8(lbl_8044AE00);
 if(busy)break;
-p=(Obj803DFE00V *)GnkTask_New(200);if(p)p=(Obj803DFE00V *)SysCaution_ctor(p,gSlgRoot->f5C,0,0,0);
+p=(GnkTaskV *)GnkTask_New(200);if(p)p=(GnkTaskV *)SysCaution_ctor(p,gSlgRoot->f5C,0,0,0);
 arg0->f2E0=(Obj803ECB10 *)p;if(!p)break;
 ((VSlotObj *)&arg0->f2C0)->v0C(0x55);
 lbl_8056F520=0;arg0->f2D8++;
 case 1:
-p=(Obj803DFE00V *)arg0->f2E0;
+p=(GnkTaskV *)arg0->f2E0;
 if(!(p->f4&0x20000000))break;
 SysCaution_ReqCmdPrint(p,5,-1);arg0->f2D8++;
 case 2:
@@ -1363,20 +1363,20 @@ SysCaution_ReqCmdClose(arg0->f2E0);
 if(gSlgWork->f3C!=-1){GnkMsFadeBGM(gSlgWork->f3C,0.0f,1.0f);arg0->f2DC=30.0f;}
 arg0->f2D8++;
 case 3:
-p=(Obj803DFE00V *)arg0->f2E0;if(p->f4&0x80000000)break;
+p=(GnkTaskV *)arg0->f2E0;if(p->f4&0x80000000)break;
 if(arg0->f2DC>0.0f){
 if((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000){dt=0.0f;}else dt=gSlgRoot->f50;
 arg0->f2DC-=dt;return;
 }
 if(p){p->m800074F8();arg0->f2E0=0;}
 if(gSlgWork->f3C!=-1){GnkMsStopBGM(gSlgWork->f3C);GnkMsSetBGMMasterVolume(1.0f);}
-if(fn_800D98EC()==0){GnkErrorf(lbl_803C1AC0.s28,lbl_803C1AC0.s3A,0x4F1);*(s32*)0=-1;}
+if(SysSuspendWork_LoadAdvGame()==0){GnkErrorf(SlgEventScrInstSysStrings.s28,SlgEventScrInstSysStrings.s3A,0x4F1);*(s32*)0=-1;}
 if(arg0->f2D4==0){
 a.obj_r=(RefObj *)0;a.value.i=2;a.type=0;ScrWriteFlag(1,5,&a);
 if(&a.obj_r!=NULL){obj=(RefObj *)a.obj_r;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 GnkSetNextSequence(GnkGetSequenceId());
 }else if((u32)arg0->f2D4==1)GnkSetNextSequence(1);
-p=(Obj803DFE00V *)ScrSystem_Get();p->f18|=0x0EF08000;
+p=(GnkTaskV *)ScrSystem_Get();p->f18|=0x0EF08000;
 GnkChangeSequence();lbl_8056F520=1;
 b.obj_r=(RefObj *)0;b.value.i=1;b.type=0;
 if(b.obj_r!=NULL){if(--b.obj_r->f8==0)IzFree(0,0);}b.obj_r=(RefObj *)0;
@@ -1394,7 +1394,7 @@ void SlgEventScrInstSys_Save(SlgEventScrInstSys *arg0) {
     s32 SysSuspendWork_GetSlgWork(void);
     u32 SysSuspendWork_GetSlgWorkSize(void);
     s32 SlgMain_SaveSuspend(T_lbl_8056FF88 *, s32);
-    extern const Str803C1AC0 lbl_803C1AC0;
+    extern const Str803C1AC0 SlgEventScrInstSysStrings;
     extern T_lbl_8056FF88 *gSlgMain;
     extern s32 lbl_8056FF6C;
     Variant b;
@@ -1407,7 +1407,7 @@ void SlgEventScrInstSys_Save(SlgEventScrInstSys *arg0) {
     mgr = gSlgMain;
     size = SlgMain_SaveSuspend(mgr, SysSuspendWork_GetSlgWork() + 0x980) + 0x980;
     if (size > SysSuspendWork_GetSlgWorkSize()) {
-        GnkErrorf(lbl_803C1AC0.sD7, size, SysSuspendWork_GetSlgWorkSize());
+        GnkErrorf(SlgEventScrInstSysStrings.sD7, size, SysSuspendWork_GetSlgWorkSize());
         b.obj_r = 0; b.value.i = 0; b.type = 0;
         if (b.obj_r != NULL) { if (--b.obj_r->f8 == 0) IzFree(0, 0); }
         b.obj_r = 0;
@@ -1417,7 +1417,7 @@ void SlgEventScrInstSys_Save(SlgEventScrInstSys *arg0) {
     } else {
         lbl_8056FF6C = 1;
         gSlgMain->f4 |= 8;
-        GnkPrintf(lbl_803C1AC0.s113, size, SysSuspendWork_GetSlgWorkSize());
+        GnkPrintf(SlgEventScrInstSysStrings.s113, size, SysSuspendWork_GetSlgWorkSize());
         a.obj_r = 0; a.value.i = 1; a.type = 0;
         if (a.obj_r != NULL) { if (--a.obj_r->f8 == 0) IzFree(0, 0); }
         a.obj_r = 0;
@@ -1434,7 +1434,7 @@ extern T_lbl_8056FF88 *gSlgMain;
 extern T_lbl_8056FF68 *gSlgFlag;
 Variant b; Variant a;
 RefObj *obj;
-Obj803DFE00V *p;
+GnkTaskV *p;
 void *sub; s32 count;
 switch(arg0->f2D8) {
 case 0:
@@ -1443,8 +1443,8 @@ ScrWriteFlag(1,5,&a);
 if(&a.obj_r!=NULL) {obj=(RefObj *)a.obj_r; if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 p=gSlgMain->f88;
 if(p) {p->m800074F8();gSlgMain->f88=0;}
-p=(Obj803DFE00V *)GnkTask_New(0xB4);
-if(p) {T_lbl_8056FF88 *m=gSlgMain; sub=m; if(m)sub=m->f34; p=(Obj803DFE00V *)SlgUnitSys_ctor(p,gSlgMain->f84,sub);}
+p=(GnkTaskV *)GnkTask_New(0xB4);
+if(p) {T_lbl_8056FF88 *m=gSlgMain; sub=m; if(m)sub=m->f34; p=(GnkTaskV *)SlgUnitSys_ctor(p,gSlgMain->f84,sub);}
 gSlgMain->f88=p;
 if(gSlgMain->f88==NULL)break;
 SlgMain_ChangeField((void*)gSlgMain,gSlgFlag->f8,1);
@@ -1502,7 +1502,7 @@ M2C_UNK Variant_dtor();
 void *SlgEventScrInstSys_dtor(SlgEventScrInstSys *arg0, s32 arg1) {
     Obj_80178FB4 *arg0_s = (Obj_80178FB4 *)arg0;
     Obj_8017E8B0 *p = (Obj_8017E8B0 *) arg0;
-    Obj803DFE00V *child;
+    GnkTaskV *child;
     Obj80404750_f2B0 *obj;
     s32 count;
     Inner_80178FB4 *temp;
@@ -1710,7 +1710,7 @@ void SlgEventScrInstSys_dtor_thunk(s32 arg0) {
 __declspec(section ".ctors") static void (*const lbl_803B313C)(void) = (void (*)(void))SlgEventScrInstSys_SInit;
 #pragma force_active reset
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const Str803C1AC0 lbl_803C1AC0 = {
+extern const Str803C1AC0 SlgEventScrInstSysStrings = {
     "[Error][SLG][Script] Already in battle.",
     "[SLG][Halt] %d %d",
     "slg_event_scr_inst_sys.cpp",

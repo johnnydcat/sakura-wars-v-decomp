@@ -13,8 +13,8 @@
     u8 pA4[0x4C]; \
     u32 fF0;
 typedef struct T80081260_obj { T80081260_obj_MEMBERS } T80081260_obj;
-/* S8008101C: first parameter of MrsShakeEntry_ctor, MrsShakeEntry_Restore */
-#define S8008101C_MEMBERS \
+/* T_MrsShakeEntry_ctor_arg0: first parameter of MrsShakeEntry_ctor, MrsShakeEntry_Restore */
+#define T_MrsShakeEntry_ctor_arg0_MEMBERS \
     s32 f0; \
     f32 f4; \
     f32 f8; \
@@ -26,10 +26,10 @@ typedef struct T80081260_obj { T80081260_obj_MEMBERS } T80081260_obj;
     f32 f20; \
     s32 f24; \
     s32 f28; \
-    struct S8008101C *f2C;
-typedef struct S8008101C { S8008101C_MEMBERS } S8008101C;
-/* S800810A8: first parameter of MrsShakeEntry_IsActive, MrsShakeEntry_Update */
-#define S800810A8_MEMBERS \
+    struct T_MrsShakeEntry_ctor_arg0 *f2C;
+typedef struct T_MrsShakeEntry_ctor_arg0 { T_MrsShakeEntry_ctor_arg0_MEMBERS } T_MrsShakeEntry_ctor_arg0;
+/* T_MrsShakeEntry_IsActive_arg0: first parameter of MrsShakeEntry_IsActive, MrsShakeEntry_Update */
+#define T_MrsShakeEntry_IsActive_arg0_MEMBERS \
     s32 f0; \
     f32 f4; \
     f32 f8; \
@@ -41,19 +41,19 @@ typedef struct S8008101C { S8008101C_MEMBERS } S8008101C;
     f32 f20; \
     s32 f24; \
     u32 f28; \
-    struct S800810A8 *f2C;
-typedef struct S800810A8 { S800810A8_MEMBERS } S800810A8;
+    struct T_MrsShakeEntry_IsActive_arg0 *f2C;
+typedef struct T_MrsShakeEntry_IsActive_arg0 { T_MrsShakeEntry_IsActive_arg0_MEMBERS } T_MrsShakeEntry_IsActive_arg0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800810D0_p T_fn_800810D0_p;
-typedef struct T_fn_80081260_p T_fn_80081260_p;
-#define T_fn_800810D0_p_MEMBERS \
+typedef struct T_MrsShakeEntry_Update_p T_MrsShakeEntry_Update_p;
+typedef struct T_MrsShakeEntry_Restore_p T_MrsShakeEntry_Restore_p;
+#define T_MrsShakeEntry_Update_p_MEMBERS \
     u8 p0[0xBC]; \
     void *fBC;
-struct T_fn_800810D0_p { T_fn_800810D0_p_MEMBERS };
-#define T_fn_80081260_p_MEMBERS \
+struct T_MrsShakeEntry_Update_p { T_MrsShakeEntry_Update_p_MEMBERS };
+#define T_MrsShakeEntry_Restore_p_MEMBERS \
     u8 p0[0xBC]; \
     struct T80081260_obj *fBC;
-struct T_fn_80081260_p { T_fn_80081260_p_MEMBERS };
+struct T_MrsShakeEntry_Restore_p { T_MrsShakeEntry_Restore_p_MEMBERS };
 extern void IzTask_Kill();
 extern void MrsUnit_SaveHsl();
 extern void MrsUnit_PrintStatus();
@@ -107,10 +107,10 @@ void *MrsShake_dtor(MrsShake *arg0, s32 arg1) {
 
 void MrsShake_Phase2Pre(MrsShake *arg0) {
     s32 MrsShakeEntry_dtor(s32, s32);
-    s32 MrsShakeEntry_IsActive(S800810A8 *);
-    void MrsShakeEntry_Update(S800810A8 *);
-    S800810A8 *var_r31;
-    S800810A8 *var_r30;
+    s32 MrsShakeEntry_IsActive(T_MrsShakeEntry_IsActive_arg0 *);
+    void MrsShakeEntry_Update(T_MrsShakeEntry_IsActive_arg0 *);
+    T_MrsShakeEntry_IsActive_arg0 *var_r31;
+    T_MrsShakeEntry_IsActive_arg0 *var_r30;
 
     var_r30 = NULL;
     var_r31 = arg0->f94;
@@ -135,7 +135,7 @@ void MrsShake_Phase2Pre(MrsShake *arg0) {
 
 void MrsShake_Phase4Pre(MrsShake *arg0) {
     M2C_UNK MrsShakeEntry_Restore();
-    S8008101C *var_r31;
+    T_MrsShakeEntry_ctor_arg0 *var_r31;
 
     var_r31 = arg0->f94;
     while (var_r31 != NULL) {
@@ -146,9 +146,9 @@ void MrsShake_Phase4Pre(MrsShake *arg0) {
 
 s32 MrsShake_Add(MrsShake *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
     void *GnkNew(s32);
-    void *MrsShakeEntry_ctor(S8008101C *, s32, s32, f32, f32, f32, f32, f32);
+    void *MrsShakeEntry_ctor(T_MrsShakeEntry_ctor_arg0 *, s32, s32, f32, f32, f32, f32, f32);
     s32 temp_r31;
-    S8008101C *var_r4;
+    T_MrsShakeEntry_ctor_arg0 *var_r4;
 
     temp_r31 = arg0->f98;
     arg0->f98 = temp_r31 + 1;
@@ -162,8 +162,8 @@ s32 MrsShake_Add(MrsShake *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 
 }
 
 s32 MrsShake_IsActive(MrsShake *arg0, u32 arg1) {
-    s32 MrsShakeEntry_IsActive(S800810A8 *);
-    S800810A8 *var_r31;
+    s32 MrsShakeEntry_IsActive(T_MrsShakeEntry_IsActive_arg0 *);
+    T_MrsShakeEntry_IsActive_arg0 *var_r31;
 
     var_r31 = arg0->f94;
     while (var_r31 != NULL) {
@@ -175,7 +175,7 @@ s32 MrsShake_IsActive(MrsShake *arg0, u32 arg1) {
     return 0;
 }
 
-void *MrsShakeEntry_ctor(S8008101C *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
+void *MrsShakeEntry_ctor(T_MrsShakeEntry_ctor_arg0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
 
     arg0->f28 = arg1;
     arg0->f0 = arg2;
@@ -203,16 +203,16 @@ s32 MrsShakeEntry_dtor(s32 arg0, s32 arg1) {
     return arg0;
 }
 
-s32 MrsShakeEntry_IsActive(S800810A8 *arg0) {
+s32 MrsShakeEntry_IsActive(T_MrsShakeEntry_IsActive_arg0 *arg0) {
     return arg0->f18 < (arg0->fC + (arg0->f4 + arg0->f8));
 }
 
-void MrsShakeEntry_Update(S800810A8 *arg0) {
+void MrsShakeEntry_Update(T_MrsShakeEntry_IsActive_arg0 *arg0) {
  s32 MrsGetUnit(s32);
  void *MrsScene_GetFirstPlane(s32,s32);
  void *MrsScene_GetNextPlane(s32,void*,s32);
  f32 scale,first,last,hold,time,sum;
- s32 mgr; T_fn_800810D0_p *p; T80081260_obj *obj; u32 flags;
+ s32 mgr; T_MrsShakeEntry_Update_p *p; T80081260_obj *obj; u32 flags;
  arg0->f18+=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
  if(MrsShakeEntry_IsActive(arg0)) {
  time=arg0->f18; first=arg0->f4;
@@ -236,13 +236,13 @@ void MrsShakeEntry_Update(S800810A8 *arg0) {
  }
 }
 
-M2C_UNK MrsShakeEntry_Restore(S8008101C *arg0) {
+M2C_UNK MrsShakeEntry_Restore(T_MrsShakeEntry_ctor_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     void *MrsScene_GetFirstPlane(s32, s32);
     void *MrsScene_GetNextPlane(s32, void *, s32);
     
     s32 mgr;
-    T_fn_80081260_p *p;
+    T_MrsShakeEntry_Restore_p *p;
     T80081260_obj *obj;
     u32 flags;
 

@@ -9,7 +9,7 @@ typedef const void *Arg801A1444;
 #include "ActorSpawnVt.h"
 #include "cls/GnkTask.h"
 #include "cls/SlgWorkRef.h"
-typedef struct Str803C2BB0 { char s0[0x26]; char s26[0x13]; char s39[0x22]; char s5B[0xD]; char s68[0x1D]; char s85[0x23]; char sA8[0x19]; char sC1[0x2D]; char sEE[0x22]; } Str803C2BB0; /* lbl_803C2BB0: string pool, one object */
+typedef struct Str803C2BB0 { char s0[0x26]; char s26[0x13]; char s39[0x22]; char s5B[0xD]; char s68[0x1D]; char s85[0x23]; char sA8[0x19]; char sC1[0x2D]; char sEE[0x22]; } Str803C2BB0; /* SlgSoundStrings: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 /* S_Actor_MarkStarted_801A0478: first parameter of Actor_MarkStarted; merged: S801A0B1C */
@@ -236,7 +236,7 @@ void __construct_array(void*,void (*)(void*),void *(*)(void*,s32),s32,s32);
 void memset(void*,s32,u32);
 
 extern s32 lbl_8056F520;
-extern const Str803C2BB0 lbl_803C2BB0;
+extern const Str803C2BB0 SlgSoundStrings;
 s32 i;
 GnkTask_ctor2(arg0,(s32)arg1);
 SlgMsgNode_ctor((s32)&arg0->f34_node,(s32)arg2);
@@ -292,7 +292,7 @@ if(arg4) arg0->f4|=1;
 memset(arg0->f114,0,8);
 arg0->f11C=-1;
 arg0->f4&=~0x20000000;
-GnkPrintf(lbl_803C2BB0.s0,arg0->f4C);
+GnkPrintf(SlgSoundStrings.s0,arg0->f4C);
 return arg0;
 }
 #pragma global_optimizer reset
@@ -326,9 +326,9 @@ void *SlgSoundSlot_dtor(void *arg0, s32 arg1) {
 void SlgSound_Kill(S_Actor_MarkStarted_801A0478 *arg0) {
     M2C_UNK GnkPrintf(const char *, ...);
     M2C_UNK SlgSound_Release(S_Actor_MarkStarted_801A0478 *);
-    extern const Str803C2BB0 lbl_803C2BB0;
+    extern const Str803C2BB0 SlgSoundStrings;
 
-    GnkPrintf(lbl_803C2BB0.s26, lbl_803C2BB0.s0);
+    GnkPrintf(SlgSoundStrings.s26, SlgSoundStrings.s0);
     SlgSound_Release(arg0);
     arg0->f18 = arg0->f18 | 0x80000000;
 }
@@ -336,13 +336,13 @@ void SlgSound_Kill(S_Actor_MarkStarted_801A0478 *arg0) {
 M2C_UNK GnkMsReleaseSoundHandle(void *);
 void SlgSound_StopAll(S_Actor_MarkStarted_801A0478 *);
 void memset(void *, s32, u32);
-extern const Str803C2BB0 lbl_803C2BB0;
+extern const Str803C2BB0 SlgSoundStrings;
 M2C_UNK SlgSound_Release(S_Actor_MarkStarted_801A0478 *arg0) {
     s32 i;
     u32 flags;
-    Obj803DFE00V *obj;
-    GnkPrintf(lbl_803C2BB0.s39, arg0->f4C);
-    obj = (Obj803DFE00V *)arg0->f50;
+    GnkTaskV *obj;
+    GnkPrintf(SlgSoundStrings.s39, arg0->f4C);
+    obj = (GnkTaskV *)arg0->f50;
     if (obj != NULL) {
         obj->m800074F8();
         arg0->f50 = 0;
@@ -369,7 +369,7 @@ void SlgSound_Phase2Pre(S_Actor_MarkStarted_801A0478 *arg0) {
     s32 GnkMsIsSoundFree(void *);
     extern T_lbl_8056FFC8 *gSlgRoot;
 
-    Obj803DFE00V *p;
+    GnkTaskV *p;
     SlgSoundSlot *entry;
     s32 i;
     s32 valid;
@@ -381,7 +381,7 @@ void SlgSound_Phase2Pre(S_Actor_MarkStarted_801A0478 *arg0) {
     }
     switch (arg0->f48) {
     case 1:
-        p = (Obj803DFE00V *)arg0->f50;
+        p = (GnkTaskV *)arg0->f50;
         if (p == NULL) {
             arg0->f48 = 0;
             return;
@@ -491,7 +491,7 @@ s32 SlgSound_Load(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
         s32 v118;
         s32 v11c;
     };
-    extern const Str803C2BB0 lbl_803C2BB0;
+    extern const Str803C2BB0 SlgSoundStrings;
     struct Self *self = (Self *)arg0;
     Obj80406E20V *obj;
 
@@ -509,7 +509,7 @@ s32 SlgSound_Load(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
     self->v11c = GnkMsSaveSoundHeap();
     obj = (Obj80406E20V *)GnkTask_New(0x68);
     if (obj != 0) {
-        obj = (Obj80406E20V *)SysSoundGroupLoader_ctor((s32) obj, (s32) arg0, lbl_803C2BB0.s5B, arg1);
+        obj = (Obj80406E20V *)SysSoundGroupLoader_ctor((s32) obj, (s32) arg0, SlgSoundStrings.s5B, arg1);
     }
     self->child = obj;
     self->v114 = arg1;
@@ -804,7 +804,7 @@ void *SlgSoundMan_ctor(SlgSoundMan *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkErrorf(char *, ...);
     
     extern const Tbl3 lbl_803C2BA0;
-    extern const Str803C2BB0 lbl_803C2BB0;
+    extern const Str803C2BB0 SlgSoundStrings;
     Tbl3 tbl;
     s32 *p;
     s32 off;
@@ -835,21 +835,21 @@ void *SlgSoundMan_ctor(SlgSoundMan *arg0, s32 arg1, s32 arg2) {
             goto fail;
         }
     }
-    GnkPrintf(lbl_803C2BB0.s68);
+    GnkPrintf(SlgSoundStrings.s68);
     return arg0;
 fail:
-    GnkErrorf((char *) lbl_803C2BB0.s85);
+    GnkErrorf((char *) SlgSoundStrings.s85);
     arg0->f4 |= 0x40000000;
     return arg0;
 }
 #pragma global_optimizer reset
 
 void SlgSoundMan_Kill(SlgSoundMan *arg0) {
-    extern const Str803C2BB0 lbl_803C2BB0;
+    extern const Str803C2BB0 SlgSoundStrings;
     Obj80406E20V **slot;
     s32 i;
 
-    GnkPrintf(lbl_803C2BB0.sA8);
+    GnkPrintf(SlgSoundStrings.sA8);
     if (arg0->f54 != -1) {
         GnkMsLoadSoundHeap(arg0->f54);
     }
@@ -879,7 +879,7 @@ s32 SlgSound_canTransfer(SlgSoundMan *arg0, s32 arg1) {
     M2C_UNK GnkPrintf(const char *, ...);
     M2C_UNK GnkErrorf(char *, ...);
     s32 SlgSound_IsAvailable(S_Actor_MarkStarted_801A0478 *arg0);
-    extern const Str803C2BB0 lbl_803C2BB0;
+    extern const Str803C2BB0 SlgSoundStrings;
 
     switch (arg1) {
     case 0:
@@ -894,11 +894,11 @@ s32 SlgSound_canTransfer(SlgSoundMan *arg0, s32 arg1) {
             goto done;
         }
     fail:
-        GnkPrintf(lbl_803C2BB0.sC1, arg1);
+        GnkPrintf(SlgSoundStrings.sC1, arg1);
         return 1;
     }
 done:
-    GnkErrorf((char *) lbl_803C2BB0.sEE);
+    GnkErrorf((char *) SlgSoundStrings.sEE);
     arg0->f4 |= 0x40000000;
     return 0;
 }
@@ -982,7 +982,7 @@ void SlgSoundMan_dtor_thunk(s32 arg0, s32 arg1) {
 M2C_UNK GnkErrorf(char *, ...);
 
 extern const Tbl3 lbl_803C2BA0 = { { 1, 1, 1 } };
-extern const Str803C2BB0 lbl_803C2BB0 = { "[SLG][Sound] Initialized(m_uType=%d).", "[SLG][Sound] Kill.", "[SLG][Sound] Release(m_uType=%d).", "def+SOUND/SE", "[SLG][SoundMan] Initialized.", "[SLG][SoundMan] Initialized Error.", "[SLG][SoundMan] Release.", "[SLG][Sound] _canTransfer() success(nSe=%d).", "[SLG][Sound] _canTransfer() fail." };
+extern const Str803C2BB0 SlgSoundStrings = { "[SLG][Sound] Initialized(m_uType=%d).", "[SLG][Sound] Kill.", "[SLG][Sound] Release(m_uType=%d).", "def+SOUND/SE", "[SLG][SoundMan] Initialized.", "[SLG][SoundMan] Initialized Error.", "[SLG][SoundMan] Release.", "[SLG][Sound] _canTransfer() success(nSe=%d).", "[SLG][Sound] _canTransfer() fail." };
 
 s32 lbl_8056F520 = 1;
 

@@ -152,7 +152,7 @@ struct VEntry {
 
 M2C_UNK GnkTagErrorf(s32, void *, ...);
 
-M2C_UNK fn_8001B480(s32, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 void SysSE_Play(u32, s32, s32);
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 M2C_UNK GnkMainHeapFree(s32, s32);
@@ -217,7 +217,7 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
     void *SysTaskBase_ctor(void *, s32);
     s32 GnkGetPrevSequenceId(void);
     void GnkEnvSetEnable(s32, s32);
-    void *fn_800D8B90(s32, s32, s32, s32);
+    void *Obj803ED380_Create(s32, s32, s32, s32);
     void *GnkNew(s32);
     s32 GnkGetMiyakoWorkSize(void);
     s32 GnkMemMapGetAddr(u32);
@@ -235,7 +235,7 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
     s32 var;
     T_SysEyecatch_ctor_var *model;
     GnkPadClient *obj;
-    Obj803DFE00V *p;
+    GnkTaskV *p;
 
     SysTaskBase_ctor(arg0, arg1);
     z = (Obj803ECF08_f58 *)1; if (!Zero800CD074().v) z = 0; arg0->f4 = (u32)z; /* hack: opaque constant keeps the frontend from folding this; no natural form found */
@@ -266,8 +266,8 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
     arg0->f98 = 0;
     GnkEnvSetEnable(0, 0);
     GnkEnvSetEnable(1, 0);
-    fn_800D8B90((s32) arg0, 1, 0x80, 0x80);
-    p = ((Obj803DFE00V*)arg0->f5C);
+    Obj803ED380_Create((s32) arg0, 1, 0x80, 0x80);
+    p = ((GnkTaskV*)arg0->f5C);
     if (p != NULL) {
         delete p;
         arg0->f5C = (s32)NULL;
@@ -279,7 +279,7 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
     }
     arg0->f5C = (s32)obj;
     obj->f18 = 0;
-    p = ((Obj803DFE00V*)arg0->f58);
+    p = ((GnkTaskV*)arg0->f58);
     if (p != NULL) {
         delete p;
         arg0->f58 = 0;
@@ -292,7 +292,7 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
     obj->f30 = 26.0f;
     obj->f34 = 12.0f;
     arg0->f58->f1B0 = fn_800D88EC();
-    p = ((Obj803DFE00V*)arg0->f90);
+    p = ((GnkTaskV*)arg0->f90);
     if (p != NULL) {
         delete p;
         arg0->f90 = 0;
@@ -315,16 +315,16 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
 
 T_SysEyecatch_ctor_var *SysPlayTime_Get(void);
 void *SysEyecatch_dtor(SysEyecatch *arg0, s32 arg1) {
-Obj803DFE00V *p;
+GnkTaskV *p;
 T_SysEyecatch_ctor_var *r;
 if(arg0) {
 arg0->f10=SysEyecatch_vtbl;
 GnkMsStopBGM(((void*)arg0->f50));
 arg0->f50 = 0;
-p=((Obj803DFE00V*)arg0->f90); if(p) { delete p; arg0->f90=0; }
+p=((GnkTaskV*)arg0->f90); if(p) { delete p; arg0->f90=0; }
 lbl_8044AE00[2]=0;
-p=((Obj803DFE00V*)arg0->f58); if(p) { delete p; arg0->f58=0; }
-p=((Obj803DFE00V*)arg0->f5C); if(p) { delete p; arg0->f5C = 0; }
+p=((GnkTaskV*)arg0->f58); if(p) { delete p; arg0->f58=0; }
+p=((GnkTaskV*)arg0->f5C); if(p) { delete p; arg0->f5C = 0; }
 GnkMsLoadSoundHeap(((void*)arg0->f98));
 r=SysPlayTime_Get();
 r->f18=r->f18&0xF10F7FFF;
@@ -338,7 +338,7 @@ PtmfCD074 SysEyecatch_State1_pmf = { 0, -1, SysEyecatch_State1 };
 void SysEyecatch_StateLoad(SysEyecatch *arg0) {
 s32 SysSaveLoadManager_IsBusy(void); s32 SysSaveLoadManager_GetCaution(void);
 s32 fn_8000830C(void); s32 GnkMsPlayBGM(s32,s32,s32,s32);
-s32 fn_80011F10(s32); void GnkMsResumeBGM(s32);
+s32 GnkMsIsBGMPausedPlaying(s32); void GnkMsResumeBGM(s32);
 void SysGameInfo_Create(s32); s32 SysGameInfo_IsLoading(void);
 s32 GnkMsSaveSoundHeap(void); void SysSE_Create(s32); s32 SysSE_IsLoading(void);
 s32 SysIsLastPartOfEpisode(void); s32 SysGetEpisode(void);
@@ -347,7 +347,7 @@ void fn_8000B1DC(void*,const char*,char*,s32,s32);
 
 extern char lbl_8044ADE0[16];
 Obj803ECF08_f78 *p;
-Obj803DFE00V *q;
+GnkTaskV *q;
 s32 n;
 switch(((u32)arg0->f4C)) {
 case 0:
@@ -360,7 +360,7 @@ arg0->f50=GnkMsPlayBGM(fn_8000830C(),0,1,0);
 arg0->f4C++;
 break;
 case 2:
-if(fn_80011F10(arg0->f50)) {
+if(GnkMsIsBGMPausedPlaying(arg0->f50)) {
 GnkMsResumeBGM(arg0->f50);
 arg0->f4C++;
 } break;
@@ -380,7 +380,7 @@ case 6:
 if(SysSE_IsLoading()==0) arg0->f4C++;
 break;
 case 7:
-q=((Obj803DFE00V*)arg0->f60);
+q=((GnkTaskV*)arg0->f60);
 if(q) { q->m800074F8(); arg0->f60=0; }
 p=(Obj803ECF08_f78 *)GnkTask_New(0x80);
 if(p) p=(Obj803ECF08_f78 *)SysDiamantePlayer_ctor(p,arg0,arg0->f5C,lbl_803B9E38.s0,lbl_803B9E38.sE,2);
@@ -408,15 +408,15 @@ arg0->f4C=0;
 PtmfCD074 SysEyecatch_StateTable = { 0, -1, SysEyecatch_State2 };
 void SysEyecatch_State1(Obj803ECECC *arg0) {
 s32 SysDiamantePlayer_CreatePlayer(s32,s32);
-M2C_UNK fn_8001B480(s32,s32,s32,s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32,s32,s32,s32);
 M2C_UNK fn_800CE9D4(Obj803ECECC *);
 
 switch(arg0->f4C) {
 case 0:
 arg0->f64=(VSwitch *)(SysDiamantePlayer_CreatePlayer(arg0->f60,0));
 if(arg0->f54) {
-fn_8001B480((s32)arg0->f64,1,1,1);
-fn_8001B480((s32)arg0->f64,0x15,1,1);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f64,1,1,1);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f64,0x15,1,1);
 }
 arg0->f44=59.0f;
 arg0->f4C++;
@@ -479,7 +479,7 @@ break;
 
 PtmfCD074 SysEyecatch_State2_pmf = { 0, -1, SysEyecatch_State2 };
 void SysEyecatch_State3(Obj803ECECC *arg0) {
-void *SysMemcardCheck_ctor(void*,s32,s32,s32,s32);void *fn_800D992C(void*,s32,s32);
+void *SysMemcardCheck_ctor(void*,s32,s32,s32,s32);void *SysOverwriteConfirm_ctor(void*,s32,s32);
 void fn_800CED80(Obj803ECECC *);void fn_800CEE94(Obj803ECECC *);void fn_800CEFAC(Obj803ECECC *);void fn_800CF050(Obj803ECECC *);
 
 SysSaveLoadBase *p; u32 flags; s32 next;
@@ -487,7 +487,7 @@ switch(arg0->f4C){
 case 0:
 p=arg0->f8C;
 if(p){
-((Obj803DFE00V *)p)->m800074F8();
+((GnkTaskV *)p)->m800074F8();
 arg0->f8C=(SysSaveLoadBase *)NULL;
 }
 p=(SysSaveLoadBase *)GnkTask_New(0x84);
@@ -500,18 +500,18 @@ if(!(flags&0x80000000)){
 if(!(flags&0x40000000))arg0->f4C=100;else arg0->f4C=400;
 p=arg0->f8C;
 if(p){
-((Obj803DFE00V *)p)->m800074F8();
+((GnkTaskV *)p)->m800074F8();
 arg0->f8C=(SysSaveLoadBase *)NULL;
 }
 }break;
 case 100:
 p=arg0->f8C;
 if(p){
-((Obj803DFE00V *)p)->m800074F8();
+((GnkTaskV *)p)->m800074F8();
 arg0->f8C=(SysSaveLoadBase *)NULL;
 }
 p=(SysSaveLoadBase *)GnkTask_New(0x78);
-if(p)p=(SysSaveLoadBase *)fn_800D992C(p,(s32)arg0,((s32)arg0->f78));
+if(p)p=(SysSaveLoadBase *)SysOverwriteConfirm_ctor(p,(s32)arg0,((s32)arg0->f78));
 arg0->f8C=p;arg0->f4C++;break;
 case 101:
 p=arg0->f8C;
@@ -524,7 +524,7 @@ default:arg0->f4C=0;break;
 }
 p=arg0->f8C;
 if(p){
-((Obj803DFE00V *)p)->m800074F8();
+((GnkTaskV *)p)->m800074F8();
 arg0->f8C=(SysSaveLoadBase *)NULL;
 }
 }break;
@@ -785,7 +785,7 @@ typedef struct Obj803ECF08_f90 {
     u32 f40;
 } Obj803ECF08_f90;
 void SysEyecatch_CreateSubTasks(SysEyecatch *arg0) {
-    Obj803DFE00V *obj;
+    GnkTaskV *obj;
 
     switch (((u32)arg0->f74)) {
     case 1:
@@ -800,11 +800,11 @@ void SysEyecatch_CreateSubTasks(SysEyecatch *arg0) {
         arg0->f74 = 3;
     case 3:
         if ((arg0->f80)) {
-            ((Obj803DFE00V *)arg0->f80)->m800074F8();
+            ((GnkTaskV *)arg0->f80)->m800074F8();
             arg0->f80 = 0;
         }
-        obj = (Obj803DFE00V *)GnkTask_New(0x46C);
-        if (obj) obj = (Obj803DFE00V *)SysSaveLoad_ctor(obj, arg0, arg0->f5C);
+        obj = (GnkTaskV *)GnkTask_New(0x46C);
+        if (obj) obj = (GnkTaskV *)SysSaveLoad_ctor(obj, arg0, arg0->f5C);
         arg0->f80 = (GnkTask *)obj;
         arg0->f74 = 4;
     case 4:
@@ -816,11 +816,11 @@ void SysEyecatch_CreateSubTasks(SysEyecatch *arg0) {
         arg0->f74 = 5;
     case 5:
         if ((arg0->f7C)) {
-            ((Obj803DFE00V *)arg0->f7C)->m800074F8();
+            ((GnkTaskV *)arg0->f7C)->m800074F8();
             arg0->f7C = 0;
         }
-        obj = (Obj803DFE00V *)GnkTask_New(0x100);
-        if (obj) obj = (Obj803DFE00V *)SysTrustChart_ctor(obj, arg0, arg0->f5C, arg0->f78);
+        obj = (GnkTaskV *)GnkTask_New(0x100);
+        if (obj) obj = (GnkTaskV *)SysTrustChart_ctor(obj, arg0, arg0->f5C, arg0->f78);
         arg0->f7C = (GnkTask *)obj;
         arg0->f74 = 6;
     case 6:
@@ -832,11 +832,11 @@ void SysEyecatch_CreateSubTasks(SysEyecatch *arg0) {
         arg0->f74 = 7;
     case 7:
         if ((arg0->f84)) {
-            ((Obj803DFE00V *)arg0->f84)->m800074F8();
+            ((GnkTaskV *)arg0->f84)->m800074F8();
             arg0->f84 = 0;
         }
-        obj = (Obj803DFE00V *)GnkTask_New(0xC4);
-        if (obj) obj = (Obj803DFE00V *)SysCoop_ctor(obj, arg0, arg0->f5C, arg0->f78);
+        obj = (GnkTaskV *)GnkTask_New(0xC4);
+        if (obj) obj = (GnkTaskV *)SysCoop_ctor(obj, arg0, arg0->f5C, arg0->f78);
         arg0->f84 = (GnkTask *)obj;
         arg0->f74 = 8;
     case 8:
@@ -848,11 +848,11 @@ void SysEyecatch_CreateSubTasks(SysEyecatch *arg0) {
         arg0->f74 = 9;
     case 9:
         if ((arg0->f88)) {
-            ((Obj803DFE00V *)arg0->f88)->m800074F8();
+            ((GnkTaskV *)arg0->f88)->m800074F8();
             arg0->f88 = 0;
         }
-        obj = (Obj803DFE00V *)GnkTask_New(0x74);
-        if (obj) obj = (Obj803DFE00V *)SysOption_ctor(obj, arg0, arg0->f5C);
+        obj = (GnkTaskV *)GnkTask_New(0x74);
+        if (obj) obj = (GnkTaskV *)SysOption_ctor(obj, arg0, arg0->f5C);
         arg0->f88 = (GnkTask *)obj;
         arg0->f74 = 10;
     case 10:
@@ -917,17 +917,17 @@ s32 fn_800CE9BC(Obj803ECECC *arg0) {
 }
 
 M2C_UNK fn_800CE9D4(Obj803ECECC *arg0) {
-    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
-    fn_8001B480((s32)arg0->f64, arg0->f68 + 1, 1, 2);
-    fn_8001B480((s32)arg0->f64, arg0->f68 + 0xB, 1, 1);
-    fn_8001B480((s32)arg0->f64, arg0->f68 + 0xC, 1, 1);
-    fn_8001B480((s32)arg0->f64, arg0->f68 + 0x15, 1, 2);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f64, arg0->f68 + 1, 1, 2);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f64, arg0->f68 + 0xB, 1, 1);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f64, arg0->f68 + 0xC, 1, 1);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f64, arg0->f68 + 0x15, 1, 2);
     ((VEntry *)arg0->f64)->v03(0x1F, 1);
     if (arg0->f68 != 5) {
-        fn_8001B480((s32)arg0->f64, 0x1F, 0, 0);
+        AbkPlayer_SetCurrentMomlistId((s32)arg0->f64, 0x1F, 0, 0);
     } else {
-        fn_8001B480((s32)arg0->f64, 0x1F, 0, 0x1E);
+        AbkPlayer_SetCurrentMomlistId((s32)arg0->f64, 0x1F, 0, 0x1E);
     }
 }
 
@@ -941,11 +941,11 @@ s32 k;
 for(i=0;i<6;i++) {
 if(i==arg0->f6C) {
 flag=(arg0->f54!=0 && i==0);
-fn_8001B480(arg0->f64,i+1,1,flag==0?3:7);
+AbkPlayer_SetCurrentMomlistId(arg0->f64,i+1,1,flag==0?3:7);
 }
 if(i==arg0->f68) {
 flag=(arg0->f54!=0 && i==0);
-fn_8001B480(arg0->f64,i+1,1,flag==0?2:6);
+AbkPlayer_SetCurrentMomlistId(arg0->f64,i+1,1,flag==0?2:6);
 }
 }
 for(i=0;i<6;i++) {
@@ -953,57 +953,57 @@ if(i==arg0->f6C) { a[0]=i+11; a[1]=i+12; }
 if(i==arg0->f68) { b[0]=i+11; b[1]=i+12; }
 }
 for(j=0;j<2;j++) {
-if(a[0]!=b[j] && a[1]!=b[j]) fn_8001B480(arg0->f64,b[j],1,1);
-else fn_8001B480(arg0->f64,b[j],1,3);
-if(b[0]!=a[j] && b[1]!=a[j]) fn_8001B480(arg0->f64,a[j],1,2);
+if(a[0]!=b[j] && a[1]!=b[j]) AbkPlayer_SetCurrentMomlistId(arg0->f64,b[j],1,1);
+else AbkPlayer_SetCurrentMomlistId(arg0->f64,b[j],1,3);
+if(b[0]!=a[j] && b[1]!=a[j]) AbkPlayer_SetCurrentMomlistId(arg0->f64,a[j],1,2);
 }
 for(k=0;k<6;k++) {
 if(k==arg0->f6C) {
 flag=(arg0->f54!=0 && k==0);
-fn_8001B480(arg0->f64,k+0x15,1,flag==0?3:5);
+AbkPlayer_SetCurrentMomlistId(arg0->f64,k+0x15,1,flag==0?3:5);
 }
 if(k==arg0->f68) {
 flag=(arg0->f54!=0 && k==0);
-fn_8001B480(arg0->f64,k+0x15,1,flag==0?2:4);
+AbkPlayer_SetCurrentMomlistId(arg0->f64,k+0x15,1,flag==0?2:4);
 }
 }
-fn_8001B480(arg0->f64,0x1F,0,arg0->f68+11);
+AbkPlayer_SetCurrentMomlistId(arg0->f64,0x1F,0,arg0->f68+11);
 }
 
 void fn_800CED80(Obj803ECECC *arg0) {
-    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
     s32 i;
 
     for (i = 0; i < 6; i++) {
         if (i == arg0->f68) {
-            fn_8001B480((s32)arg0->f64, i + 1, 1, 4);
+            AbkPlayer_SetCurrentMomlistId((s32)arg0->f64, i + 1, 1, 4);
         }
     }
-    fn_8001B480((s32)arg0->f64, arg0->f68 + 0xB, 1, 4);
-    fn_8001B480((s32)arg0->f64, arg0->f68 + 0xC, 1, 5);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f64, arg0->f68 + 0xB, 1, 4);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f64, arg0->f68 + 0xC, 1, 5);
     for (i = 0; i < 6; i++) {
         if (i == arg0->f68) {
-            fn_8001B480((s32)arg0->f64, i + 0x15, 1, 6);
+            AbkPlayer_SetCurrentMomlistId((s32)arg0->f64, i + 0x15, 1, 6);
         } else {
-            fn_8001B480((s32)arg0->f64, i + 0x15, 1,
+            AbkPlayer_SetCurrentMomlistId((s32)arg0->f64, i + 0x15, 1,
                         !(arg0->f54 != 0 && i == 0) ? 8 : 0xA);
         }
     }
-    fn_8001B480((s32)arg0->f64, 0x1F, 0, 2);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f64, 0x1F, 0, 2);
 }
 
 void fn_800CEE94(Obj803ECECC *arg0) {
 s32 i;
 for(i=0;i<6;i++) {
-if(i==arg0->f68) fn_8001B480((s32)arg0->f64,i+1,1,5);
+if(i==arg0->f68) AbkPlayer_SetCurrentMomlistId((s32)arg0->f64,i+1,1,5);
 }
-fn_8001B480((s32)arg0->f64,arg0->f68+11,1,5);
-fn_8001B480((s32)arg0->f64,arg0->f68+12,1,4);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f64,arg0->f68+11,1,5);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f64,arg0->f68+12,1,4);
 for(i=0;i<6;i++) {
-if(i==arg0->f68) fn_8001B480((s32)arg0->f64,i+21,1,7);
-else fn_8001B480((s32)arg0->f64,i+21,1,!(arg0->f54!=0 && i==0)?9:11);
+if(i==arg0->f68) AbkPlayer_SetCurrentMomlistId((s32)arg0->f64,i+21,1,7);
+else AbkPlayer_SetCurrentMomlistId((s32)arg0->f64,i+21,1,!(arg0->f54!=0 && i==0)?9:11);
 }
-fn_8001B480((s32)arg0->f64,31,0,arg0->f68+21);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f64,31,0,arg0->f68+21);
 }
 
 void fn_800CEFAC(Obj803ECECC *arg0) {
@@ -1184,7 +1184,7 @@ extern u8 SysSaveLoad_vtbl[];
 
 s32 SysSaveLoadManager_IsBusy(void);
 void *SysMemcardCheck_ctor(void *,s32,s32,s32,s32);
-void *fn_800D992C(void *,s32,s32);
+void *SysOverwriteConfirm_ctor(void *,s32,s32);
 
 void SysSaveLoadInit_ctor(void *arg0,s32 arg1,s32 arg2);
 
@@ -1196,14 +1196,14 @@ void SysSE_Create(s32 arg0);
 
 s32 SysSE_IsLoading(void);
 
-void * fn_800D8B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void * Obj803ED380_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 void SysGameInfo_Create(s32 arg0);
 
 s32 SysGameInfo_IsLoading(void);
 
 s32 GnkMsPlayBGM(s32, s32, s32, s32);
-s32 fn_80011F10(s32);
+s32 GnkMsIsBGMPausedPlaying(s32);
 
 /* .data 803ECF08-803ECFA0 */
 void IzTask_Kill();

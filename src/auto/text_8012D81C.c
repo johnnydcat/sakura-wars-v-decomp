@@ -27,7 +27,7 @@ typedef struct Obj803FEC88_f4C {
     u8 p0[0x21C]; \
     GnuMdlInfo *f21C;
 typedef struct S_SelValue8013AC4C_8012D81C { S_SelValue8013AC4C_8012D81C_MEMBERS } S_SelValue8013AC4C_8012D81C;
-/* S8012DBA8: first parameter of fn_8012DBA8 */
+/* S8012DBA8: first parameter of SlgUnitChar10023StateAtkNormal_AbkCallback */
 #define S8012DBA8_MEMBERS \
     u8 p0[0xF0]; \
     s32 fF0;
@@ -276,7 +276,7 @@ void SlgUnitChar10023StateAtkNormal_OnMessage(SlgUnitChar10023StateAtkNormal *ar
     M2C_UNK IzMtx_Copy(void *, void *);
     M2C_UNK SlgUnitAbk_SetCallback(void *, void *);
     M2C_UNK SlgSePlay(s32, s32, s32, s32, f32);
-    extern void fn_8012DBA8();
+    extern void SlgUnitChar10023StateAtkNormal_AbkCallback();
     extern const f32 lbl_80572BC0;
     GnuMdlInfo *temp_r5;
     GnuMdlInfo_entry *var_r3;
@@ -313,13 +313,13 @@ void SlgUnitChar10023StateAtkNormal_OnMessage(SlgUnitChar10023StateAtkNormal *ar
         SlgUnit_UpdateTransform(temp_r31_2);
         IzMtx_Copy(temp_r30->f114, temp_r31_2->f150);
         temp_r30->fE8 |= 2;
-        SlgUnitAbk_SetCallback(temp_r30, &fn_8012DBA8);
+        SlgUnitAbk_SetCallback(temp_r30, &SlgUnitChar10023StateAtkNormal_AbkCallback);
         SlgSePlay(0x35, 0, 1, -1, lbl_80572BC0);
     }
 }
 
-void fn_8012DBA8(S8012DBA8 *arg0);
-void fn_8012DBA8(S8012DBA8 *arg0) {
+void SlgUnitChar10023StateAtkNormal_AbkCallback(S8012DBA8 *arg0);
+void SlgUnitChar10023StateAtkNormal_AbkCallback(S8012DBA8 *arg0) {
     s32 SlgUnits_FindById(s32, s32);
     extern T_lbl_8056FFBC *gSlgWork;
     SlgUnit *temp_r3;

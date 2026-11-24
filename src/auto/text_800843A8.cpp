@@ -38,14 +38,14 @@ typedef struct T800847F0_record {
     u8 f40; \
     u8 p41[0xCF]; \
     s32 f110; \
-    struct Obj803DFE00V *f114;
+    struct GnkTaskV *f114;
 typedef struct T80084CEC_p { T80084CEC_p_MEMBERS } T80084CEC_p;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80084CEC_mgr T_fn_80084CEC_mgr;
-#define T_fn_80084CEC_mgr_MEMBERS \
+typedef struct T_MrsFace_CmdChange_mgr T_MrsFace_CmdChange_mgr;
+#define T_MrsFace_CmdChange_mgr_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
-struct T_fn_80084CEC_mgr { T_fn_80084CEC_mgr_MEMBERS };
+struct T_MrsFace_CmdChange_mgr { T_MrsFace_CmdChange_mgr_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 void MrsFace_start(void *arg0);
 void MrsFace_stop(MrsFace *arg0);
@@ -143,17 +143,17 @@ s32 MrsPartsMgr_Contains(s32, s32);
 void MrsUnit_DetachMessage(void *, void *);
 s32 MrsGetUnit(s32);
 void MrsFace_Release(MrsFace *arg0) {
-    Obj803DFE00V *a;
-    Obj803DFE00V *b;
+    GnkTaskV *a;
+    GnkTaskV *b;
     void *c;
     s32 mgr;
 
-    a = ((Obj803DFE00V *)arg0->fDC);
+    a = ((GnkTaskV *)arg0->fDC);
     if (a != NULL) {
         delete a;
         arg0->fDC = NULL;
     }
-    b = ((Obj803DFE00V *)arg0->fE4);
+    b = ((GnkTaskV *)arg0->fE4);
     if (b != NULL) {
         b->m800074F8();
         arg0->fE4 = (s32)NULL;
@@ -457,7 +457,7 @@ void MrsFace_CmdChange(MrsFace *arg0) {
     s32 level, id;
     s32 var31, var30, arg44, var27;
     s32 res;
-    T_fn_80084CEC_mgr *mgr;
+    T_MrsFace_CmdChange_mgr *mgr;
     T80084CEC_p *p;
     T80084CEC_p *e8;
 
@@ -483,7 +483,7 @@ void MrsFace_CmdChange(MrsFace *arg0) {
             MrsUnit_SetResult(arg0, &sp1C);
             return;
         }
-        mgr = (T_fn_80084CEC_mgr *)arg0->fE0;
+        mgr = (T_MrsFace_CmdChange_mgr *)arg0->fE0;
         if (mgr->f4 & 0x4000) {
             arg0->fB8 = arg44;
             arg0->fBC = var31;

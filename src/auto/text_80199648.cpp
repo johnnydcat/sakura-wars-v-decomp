@@ -417,7 +417,7 @@ void SlgUnitStateRecover_dtor_thunk(s32 arg0) {
     SlgUnitStateRecover_dtor(arg0 - 0x34);
 }
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 s32 SlgGetCooperationId(s32 arg0, s32 arg1);
 

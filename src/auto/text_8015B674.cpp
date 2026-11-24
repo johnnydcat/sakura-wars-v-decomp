@@ -27,12 +27,12 @@ typedef struct S_isBusy_8015B674 { S_isBusy_8015B674_MEMBERS } S_isBusy_8015B674
     u8 p84[0x150]; \
     u8 *f1D4;
 typedef struct S8015B674_p { S8015B674_p_MEMBERS } S8015B674_p;
-/* S8015C0B0_data: pointer type inferred from use (tinf): fn_8015C0B0:data */
+/* S8015C0B0_data: pointer type inferred from use (tinf): SlgArmsMainGauge_OnMsg72:data */
 #define S8015C0B0_data_MEMBERS \
     u8 p0[0x7E]; \
     s16 f7E;
 typedef struct S8015C0B0_data { S8015C0B0_data_MEMBERS } S8015C0B0_data;
-/* S8015C0B0_obj: pointer type inferred from use (tinf): fn_8015C0B0:obj */
+/* S8015C0B0_obj: pointer type inferred from use (tinf): SlgArmsMainGauge_OnMsg72:obj */
 #define S8015C0B0_obj_MEMBERS \
     u8 p0[0x9C]; \
     f32 f9C; \
@@ -207,25 +207,25 @@ typedef struct V_fn_8015B674_q_q__f344_4 {
     s32 f1B8;
 } V_fn_8015B674_q_q__f344_4;
 void SlgArmsMainGauge_Procedure(SlgArmsMainGauge *arg0, s32 arg1) {
-    void fn_8015BD3C(SlgArmsMainGauge *);
-    void fn_8015BD9C(SlgArmsMainGauge *);
-    void fn_8015BDD8(SlgArmsMainGauge *);
-    void fn_8015BE24(SlgArmsMainGauge *);
-    f32 fn_8015BF14(SlgArmsMainGauge *);
-    void fn_8015BF38(SlgArmsMainGauge *);
-    void fn_8015BFC8(SlgArmsMainGauge *);
-    void fn_8015C030(SlgArmsMainGauge *arg0);
-    void fn_8015BEA8(SlgArmsMainGauge *);
-    void fn_8015C054(SlgArmsMainGauge *);
-    void fn_8015C0B0(SlgArmsMainGauge *);
+    void SlgArmsMainGauge_OnMsg8(SlgArmsMainGauge *);
+    void SlgArmsMainGauge_OnMsg86(SlgArmsMainGauge *);
+    void SlgArmsMainGauge_OnMsg30(SlgArmsMainGauge *);
+    void SlgArmsMainGauge_OnMsg31(SlgArmsMainGauge *);
+    f32 SlgArmsMainGauge_OnMsg33(SlgArmsMainGauge *);
+    void SlgArmsMainGauge_OnMsg35(SlgArmsMainGauge *);
+    void SlgArmsMainGauge_OnMsg37(SlgArmsMainGauge *);
+    void SlgArmsMainGauge_OnMsg39(SlgArmsMainGauge *arg0);
+    void SlgArmsMainGauge_OnMsg28(SlgArmsMainGauge *);
+    void SlgArmsMainGauge_OnMsg29(SlgArmsMainGauge *);
+    void SlgArmsMainGauge_OnMsg72(SlgArmsMainGauge *);
     void fn_8015C294(SlgArmsMainGauge *);
-    void fn_8015C388(SlgArmsMainGauge *);
-    void fn_8015C39C(SlgArmsMainGauge *);
+    void SlgArmsMainGauge_OnMsg16(SlgArmsMainGauge *);
+    void SlgArmsMainGauge_OnMsg17(SlgArmsMainGauge *);
     void fn_8015C3CC(SlgArmsMainGauge *, s32);
-    void fn_8015C4A0(SlgArmsMainGauge *);
-    void fn_8015C4D0(SlgArmsMainGauge *);
-    void fn_8015C538(SlgArmsMainGauge *);
-    void fn_8015C5D8(SlgArmsMainGauge *);
+    void SlgArmsMainGauge_OnMsg99(SlgArmsMainGauge *);
+    void SlgArmsMainGauge_OnMsg100(SlgArmsMainGauge *);
+    void SlgArmsMainGauge_OnMsg98(SlgArmsMainGauge *);
+    void SlgArmsMainGauge_OnMsg84(SlgArmsMainGauge *);
     s32 fn_801A216C(void);
     s32 fn_801C128C(SlgUnit *);
     M2C_UNK SlgArmsAreaCorDiagram_SelectArea_thunk(void *, s32);
@@ -241,34 +241,34 @@ SlgArmsMainGauge *input=arg0;
     }
     switch (arg1) {
     case 8:
-fn_8015BD3C(arg0);
+SlgArmsMainGauge_OnMsg8(arg0);
         break;
     case 86:
-fn_8015BD9C(arg0);
+SlgArmsMainGauge_OnMsg86(arg0);
         break;
     case 30:
-fn_8015BDD8(arg0);
+SlgArmsMainGauge_OnMsg30(arg0);
         break;
     case 31:
-fn_8015BE24(arg0);
+SlgArmsMainGauge_OnMsg31(arg0);
         break;
     case 33:
-fn_8015BF14(arg0);
+SlgArmsMainGauge_OnMsg33(arg0);
         break;
     case 35:
-fn_8015BF38(arg0);
+SlgArmsMainGauge_OnMsg35(arg0);
         break;
     case 37:
-fn_8015BFC8(arg0);
+SlgArmsMainGauge_OnMsg37(arg0);
         break;
     case 39:
-fn_8015C030(arg0);
+SlgArmsMainGauge_OnMsg39(arg0);
         break;
     case 28:
-fn_8015BEA8(arg0);
+SlgArmsMainGauge_OnMsg28(arg0);
         break;
     case 29:
-fn_8015C054(arg0);
+SlgArmsMainGauge_OnMsg29(arg0);
         break;
     case 2:
     case 22:
@@ -323,7 +323,7 @@ fn_80159EE8(arg0, lbl_805730A0);
         }
         break;
     case 72:
-fn_8015C0B0(arg0);
+SlgArmsMainGauge_OnMsg72(arg0);
         break;
     case 54:
     case 56:
@@ -331,10 +331,10 @@ fn_8015C0B0(arg0);
 fn_8015C294(arg0);
         break;
     case 16:
-fn_8015C388(arg0);
+SlgArmsMainGauge_OnMsg16(arg0);
         break;
     case 17:
-fn_8015C39C(arg0);
+SlgArmsMainGauge_OnMsg17(arg0);
         break;
     case 62:
 if (!isUnset(SlgUnits_FindById(&gSlgWork->f64, arg0->f198)->f94) &&
@@ -374,10 +374,10 @@ if ((arg0->f4C == 6 || (input->f4 & 0x40)) && !(input->f4 & 0x80)) {
 fn_8015C3CC(arg0, arg1);
         break;
     case 99:
-fn_8015C4A0(arg0);
+SlgArmsMainGauge_OnMsg99(arg0);
         break;
     case 100:
-fn_8015C4D0(arg0);
+SlgArmsMainGauge_OnMsg100(arg0);
         break;
     case 111:
 {
@@ -405,7 +405,7 @@ fn_8015C4D0(arg0);
         break;
     }
     case 98:
-fn_8015C538(arg0);
+SlgArmsMainGauge_OnMsg98(arg0);
         break;
     case 20:
 if ((void *)SlgUnits_FindById(&gSlgWork->f64, arg0->f198) == (gSlgWork)->f6C) {
@@ -419,11 +419,11 @@ if ((void *)SlgUnits_FindById(&gSlgWork->f64, arg0->f198) == (gSlgWork)->f6C) {
 fn_80159EE8(arg0, lbl_805730A4);
         break;
     case 84:
-fn_8015C5D8(arg0);
+SlgArmsMainGauge_OnMsg84(arg0);
         break;
     }
 }
-void fn_8015BD3C(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg8(SlgArmsMainGauge *arg0) {
     extern S_isBusy_8015B674 *gSlgWork;
 
     arg0->f198 = ((gSlgWork)->f68)->f90;
@@ -435,13 +435,13 @@ void fn_8015BD3C(SlgArmsMainGauge *arg0) {
     }
 }
 
-void fn_8015BD9C(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg86(SlgArmsMainGauge *arg0) {
     void SlgArmsMainGauge_Close(void *);
     SlgArmsMainGauge_Close(arg0);
     arg0->f4 = (s32) ((s32)arg0->f4 & ~0x88);
 }
 
-void fn_8015BDD8(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg30(SlgArmsMainGauge *arg0) {
     M2C_UNK fn_80159F58(void *, f32);
     SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
     extern S_isBusy_8015B674 *gSlgWork;
@@ -451,7 +451,7 @@ void fn_8015BDD8(SlgArmsMainGauge *arg0) {
     }
 }
 
-void fn_8015BE24(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg31(SlgArmsMainGauge *arg0) {
     if (arg0->f214 == 0) {
         if (isFlagged84Mask(1)) {
             arg0->f21C = 5;
@@ -461,7 +461,7 @@ void fn_8015BE24(SlgArmsMainGauge *arg0) {
     }
 }
 
-void fn_8015BEA8(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg28(SlgArmsMainGauge *arg0) {
     M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
     extern const f32 lbl_805730A0;
     extern const f32 lbl_805730AC;
@@ -473,7 +473,7 @@ void fn_8015BEA8(SlgArmsMainGauge *arg0) {
     arg0->f60_p->f60->f124 = lbl_805730AC;
 }
 
-f32 fn_8015BF14(SlgArmsMainGauge *arg0) {
+f32 SlgArmsMainGauge_OnMsg33(SlgArmsMainGauge *arg0) {
     f32 fn_8015A540(void *, f32);
     extern const f32 lbl_805730A0;
 
@@ -483,7 +483,7 @@ f32 fn_8015BF14(SlgArmsMainGauge *arg0) {
     arg0->f4 |= 1;
 }
 
-void fn_8015BF38(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg35(SlgArmsMainGauge *arg0) {
     f32 fn_8015A540(void *, f32);
     SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
     s32 fn_8019F648(S8019F284 *, s32);
@@ -500,7 +500,7 @@ void fn_8015BF38(SlgArmsMainGauge *arg0) {
     }
 }
 
-void fn_8015BFC8(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg37(SlgArmsMainGauge *arg0) {
     f32 fn_8015A540(void *, f32);
     SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
     extern const f32 lbl_805730A0;
@@ -515,7 +515,7 @@ void fn_8015BFC8(SlgArmsMainGauge *arg0) {
     }
 }
 
-void fn_8015C030(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg39(SlgArmsMainGauge *arg0) {
     f32 fn_8015A540(void *, f32);
     extern const f32 lbl_805730A0;
 
@@ -526,7 +526,7 @@ void fn_8015C030(SlgArmsMainGauge *arg0) {
     arg0->f4 |= 4;
 }
 
-void fn_8015C054(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg29(SlgArmsMainGauge *arg0) {
     M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
     extern const f32 lbl_805730A0;
     SlgArmsSprite *temp_r3;
@@ -541,7 +541,7 @@ typedef struct V_fn_8015C0B0_lbl_8056FFBC__f50_index_16 {
     s16 f220;
     s16 f222;
 } V_fn_8015C0B0_lbl_8056FFBC__f50_index_16;
-void fn_8015C0B0(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg72(SlgArmsMainGauge *arg0) {
 void fn_8015AEB4(void*);
 M2C_UNK fn_801590DC(void*,f32);
 M2C_UNK fn_8015927C(void*,f32);
@@ -617,11 +617,11 @@ void fn_8015C294(SlgArmsMainGauge *arg0) {
     }
 }
 
-void fn_8015C388(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg16(SlgArmsMainGauge *arg0) {
     lbl_80402718[1].flag = 0;
 }
 
-void fn_8015C39C(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg17(SlgArmsMainGauge *arg0) {
     void fn_8015AEB4(void *);
 
     fn_8015AEB4(arg0);
@@ -650,7 +650,7 @@ void fn_8015C3CC(SlgArmsMainGauge *arg0, s32 arg1) {
     }
 }
 
-void fn_8015C4A0(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg99(SlgArmsMainGauge *arg0) {
     s32 i;
 
     arg0->f19C = arg0->f198;
@@ -662,7 +662,7 @@ void fn_8015C4A0(SlgArmsMainGauge *arg0) {
     }
 }
 
-void fn_8015C4D0(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg100(SlgArmsMainGauge *arg0) {
     SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
     extern S_isBusy_8015B674 *gSlgWork;
     s32 i;
@@ -674,7 +674,7 @@ void fn_8015C4D0(SlgArmsMainGauge *arg0) {
     }
 }
 
-void fn_8015C538(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg98(SlgArmsMainGauge *arg0) {
     void SlgArmsMainGauge_Close(void *);
     void SlgArmsMainGauge_SetTargetGauge(void *, s32, f32);
     extern T_lbl_8056FF88 *gSlgMain;
@@ -700,7 +700,7 @@ void fn_8015C538(SlgArmsMainGauge *arg0) {
     }
 }
 
-void fn_8015C5D8(SlgArmsMainGauge *arg0) {
+void SlgArmsMainGauge_OnMsg84(SlgArmsMainGauge *arg0) {
 void fn_80159EE8(void *, f32);
 SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
 extern S_isBusy_8015B674 *gSlgWork;

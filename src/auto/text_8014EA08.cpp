@@ -103,14 +103,14 @@ void SlgArmsHelpMe_Phase2Pre(SlgArmsHelpMe *arg0) {
 }
 
 void SlgArmsHelpMe_Slot4C(SlgArmsHelpMe *arg0) {
-    extern u8 lbl_80401CF0[];
+    extern u8 SlgArmsBaseGetTextStrings[];
     s32 idx;
     Obj80402E70_part *p;
 
     SlgArmsBase_CoordinateTexts(arg0);
     idx = -1 - arg0->f190;
     if (idx >= arg0->f5C) {
-        GnkErrorf(lbl_80401CF0);
+        GnkErrorf(SlgArmsBaseGetTextStrings);
         p = 0;
     } else {
         p = arg0->f58[idx];

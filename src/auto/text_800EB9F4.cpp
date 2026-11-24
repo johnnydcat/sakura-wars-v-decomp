@@ -99,7 +99,7 @@ struct DelObj4 {
     u8 pad[4];
     virtual ~DelObj4();
 };
-M2C_UNK fn_8001B480(s32, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
@@ -172,11 +172,11 @@ void *LdPot_dtor(void *arg0, s32 arg1) {
 }
 
 void LdPot_Kill(LdPot *arg0) {
-Obj803DFE00V *p0=((Obj803DFE00V *)arg0->f48); if(p0) {delete p0; arg0->f48=NULL;}
-Obj803DFE00V *p1=(Obj803DFE00V *)arg0->f50; if(p1) {delete p1; arg0->f50= 0;}
-Obj803DFE00V *q0=((Obj803DFE00V *)arg0->f54); if(q0) {q0->m800074F8(); arg0->f54=NULL;}
-Obj803DFE00V *q1=((Obj803DFE00V *)arg0->f58); if(q1) {q1->m800074F8(); arg0->f58=NULL;}
-Obj803DFE00V *q2=((Obj803DFE00V *)arg0->f5C); if(q2) {q2->m800074F8(); arg0->f5C=NULL;}
+GnkTaskV *p0=((GnkTaskV *)arg0->f48); if(p0) {delete p0; arg0->f48=NULL;}
+GnkTaskV *p1=(GnkTaskV *)arg0->f50; if(p1) {delete p1; arg0->f50= 0;}
+GnkTaskV *q0=((GnkTaskV *)arg0->f54); if(q0) {q0->m800074F8(); arg0->f54=NULL;}
+GnkTaskV *q1=((GnkTaskV *)arg0->f58); if(q1) {q1->m800074F8(); arg0->f58=NULL;}
+GnkTaskV *q2=((GnkTaskV *)arg0->f5C); if(q2) {q2->m800074F8(); arg0->f5C=NULL;}
 DelObj4 *r=(DelObj4 *)arg0->f44; if(r) {delete r; arg0->f44= 0;}
 arg0->f18|=0x80000000;
 }
@@ -216,17 +216,17 @@ if(--arg0->f4C==0) {
 arg0->f34=6;
 p=(T_LdPot_Phase2Pre_p *)arg0->f54;
 p->f4|=0x10000000;
-fn_8001B480(arg0->f44,1,1,4);
-fn_8001B480(arg0->f44,11,1,5);
+AbkPlayer_SetCurrentMomlistId(arg0->f44,1,1,4);
+AbkPlayer_SetCurrentMomlistId(arg0->f44,11,1,5);
 }
 break;
 }
 case 3:
 if(arg0->f4C>0) {
 if(--arg0->f4C==0) {
-{ Obj803DFE00V *child=((Obj803DFE00V *)arg0->f54); if(child) { child->m800074F8(); arg0->f54=NULL; } }
-{ Obj803DFE00V *child=((Obj803DFE00V *)arg0->f58); if(child) { child->m800074F8(); arg0->f58=NULL; } }
-{ Obj803DFE00V *child=((Obj803DFE00V *)arg0->f5C); if(child) { child->m800074F8(); arg0->f5C=NULL; } }
+{ GnkTaskV *child=((GnkTaskV *)arg0->f54); if(child) { child->m800074F8(); arg0->f54=NULL; } }
+{ GnkTaskV *child=((GnkTaskV *)arg0->f58); if(child) { child->m800074F8(); arg0->f58=NULL; } }
+{ GnkTaskV *child=((GnkTaskV *)arg0->f5C); if(child) { child->m800074F8(); arg0->f5C=NULL; } }
 }
 } else {
 p=(T_LdPot_Phase2Pre_p *)arg0->f48; flags=p->f54;
@@ -249,15 +249,15 @@ if(arg0->f4C>0) --arg0->f4C;
 else {
 switch(arg0->f38) {
 case 1:
-{ Obj803DFE00V *child=((Obj803DFE00V *)arg0->f54); if(child) { child->m800074F8(); arg0->f54=NULL; } }
+{ GnkTaskV *child=((GnkTaskV *)arg0->f54); if(child) { child->m800074F8(); arg0->f54=NULL; } }
 p=(T_LdPot_Phase2Pre_p *)GnkTask_New(112); if(p) p=(T_LdPot_Phase2Pre_p *)LdPotInput_ctor(p,arg0,arg0->f40);
 arg0->f54=p; break;
 case 0:
-{ Obj803DFE00V *child=((Obj803DFE00V *)arg0->f58); if(child) { child->m800074F8(); arg0->f58=NULL; } }
+{ GnkTaskV *child=((GnkTaskV *)arg0->f58); if(child) { child->m800074F8(); arg0->f58=NULL; } }
 p=(T_LdPot_Phase2Pre_p *)GnkTask_New(92); if(p) p=(T_LdPot_Phase2Pre_p *)LdPotIssue_ctor(p,(s32)arg0,arg0->f40);
 arg0->f58=p; break;
 case 2:
-{ Obj803DFE00V *child=((Obj803DFE00V *)arg0->f5C); if(child) { child->m800074F8(); arg0->f5C=NULL; } }
+{ GnkTaskV *child=((GnkTaskV *)arg0->f5C); if(child) { child->m800074F8(); arg0->f5C=NULL; } }
 p=(T_LdPot_Phase2Pre_p *)GnkTask_New(92); if(p) p=(T_LdPot_Phase2Pre_p *)LdPotHelp_ctor(p,(s32)arg0,arg0->f40);
 arg0->f5C=p; break;
 }
@@ -270,7 +270,7 @@ if((!p || (((u32)p->f4)&0x8000000)) &&
 ((q=(GnkPadClient *)arg0->f58)==NULL || (((u32)q->f4)&0x8000000)) &&
 ((q=(GnkPadClient *)arg0->f5C)==NULL || (((u32)q->f4)&0x8000000))) {
 if(p && (((u32)p->f4)&0x20000000)) {
-fn_8001B480(arg0->f44,99,1,1);
+AbkPlayer_SetCurrentMomlistId(arg0->f44,99,1,1);
 arg0->f4C=60; arg0->f34=4;
 } else fn_800EC334(arg0);
 }

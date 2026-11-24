@@ -7,8 +7,8 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* S80083E58: first parameter of MrsEffLayer_load, MrsEffLayer_CmdPut, MrsEffLayer_CmdErase */
-#define S80083E58_MEMBERS \
+/* T_MrsEffLayer_load_arg0: first parameter of MrsEffLayer_load, MrsEffLayer_CmdPut, MrsEffLayer_CmdErase */
+#define T_MrsEffLayer_load_arg0_MEMBERS \
     u32 f0; \
     struct { u32 pad0 : 16; u32 loaded : 1; } f4; /* the task flags word */ \
     u8 p8[0x2C]; \
@@ -31,7 +31,7 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     u8 fBF; \
     s32 fC0; \
     u32 fC4;
-typedef struct S80083E58 { S80083E58_MEMBERS } S80083E58;
+typedef struct T_MrsEffLayer_load_arg0 { T_MrsEffLayer_load_arg0_MEMBERS } T_MrsEffLayer_load_arg0;
 /* S800840B8: first parameter of MrsEffLayer_CmdRecreate */
 /* S80084110: first parameter of MrsEffLayer_CmdMomListId, MrsEffLayer_CmdStartBranch */
 #include "cls/AmvWorld.h"
@@ -95,7 +95,7 @@ static PmfConst803E9360 lbl_803E9360_ptmfC4 = { { 0x00000000, 0xFFFFFFFF, (u32)M
 static PmfConst803E9360 lbl_803E9360_ptmfD0 = { { 0x00000000, 0xFFFFFFFF, (u32)MrsEffLayer_load } };
 static PmfConst803E9360 lbl_803E9360_ptmfDC = { { 0x00000000, 0xFFFFFFFF, (u32)MrsEffLayer_command } };
 
-static inline void DeleteChild83D58(Obj803DFE00V *p) { delete p; }
+static inline void DeleteChild83D58(GnkTaskV *p) { delete p; }
 struct ObjBase84190 { u8 pad[4]; };
 struct Obj84190 : ObjBase84190 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(s32, s32); };
 static inline void CallV3_84190(Obj84190 *p, s32 a) { p->v3(a, 1); }
@@ -137,7 +137,7 @@ void *MrsEffLayer_dtor(MrsEffLayer *arg0, s32 arg1) {
 }
 
 void MrsEffLayer_Release(MrsEffLayer *arg0) {
-    Obj803DFE00V *child = (Obj803DFE00V *)arg0->fB8;
+    GnkTaskV *child = (GnkTaskV *)arg0->fB8;
     if (child != NULL) {
         DeleteChild83D58(child);
         arg0->fB8 = NULL;
@@ -180,9 +180,9 @@ void MrsEffLayer_stop(MrsEffLayer *arg0) {
     MrsUnit_SetResult(arg0, &sp8);
 }
 
-void MrsEffLayer_load(void *arg0) { S80083E58 *obj = (S80083E58 *)arg0;
+void MrsEffLayer_load(void *arg0) { T_MrsEffLayer_load_arg0 *obj = (T_MrsEffLayer_load_arg0 *)arg0;
     void MrsEffLayer_Release(MrsEffLayer *arg0);
-    u32 fn_8001FEB8(s32, s32);
+    u32 AbkData_GetChunkId(s32, s32);
     void MrsUnit_SetResult(void *, s32 *);
     static const u8 lbl_805719B8[8] = { 5, 4, 4, 3, 2, 2, 1, 0 };
     static const u8 lbl_805719C0[8] = { 1, 2, 0, 1, 2, 0, 1, 0 };
@@ -204,7 +204,7 @@ void MrsEffLayer_load(void *arg0) { S80083E58 *obj = (S80083E58 *)arg0;
         } else {
             var_r3 = 0;
         }
-        idx = fn_8001FEB8(var_r3, obj->fC0);
+        idx = AbkData_GetChunkId(var_r3, obj->fC0);
         hi = idx >> 16;
         a = lbl_805719B8[hi];
         b = lbl_805719C0[hi];
@@ -224,7 +224,7 @@ void MrsEffLayer_load(void *arg0) { S80083E58 *obj = (S80083E58 *)arg0;
 void MrsEffLayer_command(MrsEffLayer *arg0) {
     void MrsEffLayer_CmdPut(MrsEffLayer *arg0);
     void MrsEffLayer_CmdErase(MrsEffLayer *arg0);
-    void MrsEffLayer_CmdRecreate(S80083E58 *arg0);
+    void MrsEffLayer_CmdRecreate(T_MrsEffLayer_load_arg0 *arg0);
     void MrsEffLayer_CmdMomListId(MrsEffLayer *arg0);
     void MrsEffLayer_CmdStartBranch(MrsEffLayer *arg0);
     void GnkTagErrorf(void *, ...);
@@ -232,7 +232,7 @@ void MrsEffLayer_command(MrsEffLayer *arg0) {
     
     s32 spC;
     s32 sp8;
-    S80083E58 *obj = (S80083E58 *)((MrsEffLayer *)((S80083E58 *)((MrsEffLayer *)((MrsEffLayer *)((S80083E58 *)arg0)))));
+    T_MrsEffLayer_load_arg0 *obj = (T_MrsEffLayer_load_arg0 *)((MrsEffLayer *)((T_MrsEffLayer_load_arg0 *)((MrsEffLayer *)((MrsEffLayer *)((T_MrsEffLayer_load_arg0 *)arg0)))));
 
     if (arg0->f38 != 3) {
         spC = 0;
@@ -293,7 +293,7 @@ void MrsEffLayer_CmdErase(MrsEffLayer *arg0) {
     MrsUnit_SetResult(arg0, &sp8);
 }
 
-void MrsEffLayer_CmdRecreate(S80083E58 *arg0) {
+void MrsEffLayer_CmdRecreate(T_MrsEffLayer_load_arg0 *arg0) {
     M2C_UNK MrsEffLayer_CreateEffect(MrsEffLayer *);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
@@ -310,7 +310,7 @@ typedef struct V_fn_80084110_temp_r5 {
     void* f120;
 } V_fn_80084110_temp_r5;
 void MrsEffLayer_CmdMomListId(MrsEffLayer *arg0) {
-    M2C_UNK fn_8001B480(void *, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
     s32 temp_r4;
@@ -327,7 +327,7 @@ void MrsEffLayer_CmdMomListId(MrsEffLayer *arg0) {
             a = arg0->f44;
             temp_r0 = temp_r5->f120;
             if (temp_r0 != NULL) {
-                fn_8001B480(temp_r0, a, b, c);
+                AbkPlayer_SetCurrentMomlistId(temp_r0, a, b, c);
             }
         }
     }
@@ -361,11 +361,11 @@ void MrsEffLayer_CmdStartBranch(MrsEffLayer *arg0) {
 s32 MrsEffLayer_CreateEffect(MrsEffLayer *arg0) {
 void *GnuEffectFile_CreateParts(s32, s32, M2C_UNK);
 M2C_UNK GnuParts_SetParent(void *, s32);
-Obj803DFE00V *obj;
+GnkTaskV *obj;
 void *ret;
     MrsEffLayer *self = arg0;
 if (!(self->f4&0x8000)) return 0;
-obj=(Obj803DFE00V *)(self->fB8);
+obj=(GnkTaskV *)(self->fB8);
 if(obj != NULL) {
 DeleteChild83D58(obj);
 self->fB8=NULL;
@@ -378,7 +378,7 @@ return 1;
 
 #pragma push
 s32 MrsEffLayer_DeleteEffect(MrsEffLayer *arg0) {
-Obj803DFE00V *child=((Obj803DFE00V *)arg0->fB8);
+GnkTaskV *child=((GnkTaskV *)arg0->fB8);
 if(child) { delete child; arg0->fB8=NULL; }
 return 1;
 }

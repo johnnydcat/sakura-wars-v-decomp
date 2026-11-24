@@ -51,14 +51,14 @@ static void fn_80197728(S_fn_80197728_801A21C8 *arg0) {
 
 M2C_UNK SlgRoot_Create(s32 arg0);
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 
 void fn_801A21C8(void) {
     M2C_UNK fn_8000798C();
     fn_8000798C();
 }
 
-void fn_801A21CC(void) {
+void SlgGetTrust(void) {
     M2C_UNK SysGetTrust();
     SysGetTrust();
 }

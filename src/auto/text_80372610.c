@@ -312,11 +312,11 @@ if(state->fB0) {HyDbgPrint_ExitSystem();state->fB0=0;}
 HyPrim_ExitSystem();
 if(state->fAC) {HyLight_ExitSystem();state->fAC=0;}
 if(state->fA8) {HyEnv_ExitSystem();state->fA8=0;}
-if(state->f88) {HyObjManager_DestroySystem(); Obj803DF4E0V *p=(Obj803DF4E0V *)state->f94;if(p){delete p;state->f94=0;}HyObjManager_CheckRemaining();state->f88=0;}
-if(state->f78) {HyTexSystem_Destroy(); Obj803DF4E0V *p=(Obj803DF4E0V *)state->f84;if(p){delete p;state->f84=0;}HyTex_ExitSystem();state->f78=0;}
+if(state->f88) {HyObjManager_DestroySystem(); IzBaseV *p=(IzBaseV *)state->f94;if(p){delete p;state->f94=0;}HyObjManager_CheckRemaining();state->f88=0;}
+if(state->f78) {HyTexSystem_Destroy(); IzBaseV *p=(IzBaseV *)state->f84;if(p){delete p;state->f84=0;}HyTex_ExitSystem();state->f78=0;}
 if(state->fB4) state->fB4=0;
 if(state->f68){IzScreenFx_Exit(state->f74);state->f68=0;}
-if(state->f98){Obj803DF4E0V *p=(Obj803DF4E0V *)state->fA4;if(p){delete p;state->fA4=0;}state->f98=0;}
+if(state->f98){IzBaseV *p=(IzBaseV *)state->fA4;if(p){delete p;state->fA4=0;}state->f98=0;}
 IzVideo_SetPreCopyCallback(0);IzVideo_SetRetraceCallback(0);IzGfx_Exit();fn_803A04C4();HyCallback_ExitSystem();HyError_ExitSystem();return 1;
 }
 #pragma cplusplus reset

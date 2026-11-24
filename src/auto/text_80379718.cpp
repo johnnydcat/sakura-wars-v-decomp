@@ -369,13 +369,13 @@ void IzGetErrorCodeText(char *arg0, s32 arg1) {
     M2C_UNK strcat(char *, const char *);
     M2C_UNK sprintf(char *, const char *, ...);
     M2C_UNK strcpy(void *, s32);
-    extern const ErrName80379 lbl_803DA090[];
+    extern const ErrName80379 IzErrorCodeNames[];
     extern const Str803DA0B8 lbl_803DA0B8;
     s32 i;
 
-    for (i = 0; lbl_803DA090[i].id != 5; i++) {
-        if (arg1 == lbl_803DA090[i].id) {
-            strcpy(arg0, (s32) lbl_803DA090[i].name);
+    for (i = 0; IzErrorCodeNames[i].id != 5; i++) {
+        if (arg1 == IzErrorCodeNames[i].id) {
+            strcpy(arg0, (s32) IzErrorCodeNames[i].name);
             strcat(arg0, lbl_803DA0B8.s0);
             return;
         }
@@ -513,7 +513,7 @@ extern const char lbl_803DA058[18] = "Memory Allocation";
 extern const char lbl_803DA06C[10] = "File Open";
 extern const char lbl_803DA078[10] = "File Read";
 extern const char lbl_803DA084[11] = "File Write";
-extern const ErrName80379 lbl_803DA090[5] = {
+extern const ErrName80379 IzErrorCodeNames[5] = {
     { 1, lbl_803DA058 }, { 2, lbl_803DA06C }, { 3, lbl_803DA078 }, { 4, lbl_803DA084 }, { 5, 0 }
 };
 extern const Str803DA0B8 lbl_803DA0B8 = { ": ", "Code %d: ", "\012", "00000000%x/" };

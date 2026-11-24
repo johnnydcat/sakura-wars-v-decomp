@@ -14,15 +14,15 @@ typedef struct Str803C8FC8 {
 } Str803C8FC8;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Obj80409F7C: vtable lbl_80409F7C (auto/text_801FF218.c) */
+/* Obj80409F7C: vtable AdvExtra_CmdStop_pmf (auto/text_801FF218.c) */
 typedef struct Obj80409F7C {
     u8 p0[0x58];
     s32 f58;
     u8 p5C[0x38];
-    Obj803DFE00V *f94;
+    GnkTaskV *f94;
     s32 f98;
 } Obj80409F7C;
-/* Obj80409F94: vtable lbl_80409F94 (auto/text_801FF218.c) */
+/* Obj80409F94: vtable AdvExtra_CmdExecute_pmf (auto/text_801FF218.c) */
 #define Obj80409F94_MEMBERS \
     u8 p0[0x58]; \
     s32 f58; \
@@ -32,10 +32,10 @@ typedef struct Obj80409F94 { Obj80409F94_MEMBERS } Obj80409F94;
 /* pointee structs (pointer analysis, s58) */
 extern void *AdvExtra_CommandTable[];
 extern void *AdvExtra_vtbl[];
-extern void *lbl_80409F70[];
-extern void *lbl_80409F7C[];
-extern void *lbl_80409F88[];
-extern void *lbl_80409F94[];
+extern void *AdvExtra_CmdStart_pmf[];
+extern void *AdvExtra_CmdStop_pmf[];
+extern void *AdvExtra_CmdSetup_pmf[];
+extern void *AdvExtra_CmdExecute_pmf[];
 
 #pragma readonly_strings on
 void *AdvExtra_dtor(AdvExtra *arg0, s32 arg1);
@@ -58,10 +58,10 @@ extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 void *AdvExtra_CommandTable[0x1A] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10101000, (void *)"Setup", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10101001, (void *)"Execute", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 void *AdvExtra_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvExtra_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus };
-void *lbl_80409F70[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_CmdStart };
-void *lbl_80409F7C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_CmdStop };
-void *lbl_80409F88[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_CmdSetup };
-void *lbl_80409F94[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_CmdExecute };
+void *AdvExtra_CmdStart_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_CmdStart };
+void *AdvExtra_CmdStop_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_CmdStop };
+void *AdvExtra_CmdSetup_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_CmdSetup };
+void *AdvExtra_CmdExecute_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_CmdExecute };
 
 void *AdvExtra_ctor(AdvExtra *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
@@ -96,7 +96,7 @@ void AdvExtra_Init(Obj80409F7C *arg0) {
 }
 
 void AdvExtra_Release(Obj80409F7C *arg0) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     child = arg0->f94;
     if (child != NULL) {
@@ -116,7 +116,7 @@ void AdvExtra_CmdStart(void *arg0) {
 s32 IzTask_Find(void *, s32, s32);
 void MrsUnit_SetResult(void *, s32 *);
 void AdvExtra_CmdStop(Obj80409F7C *arg0) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
     s32 sp8;
 
     switch (arg0->f58) {
@@ -262,10 +262,10 @@ typedef struct { Ent_1FF768 entries[5]; u8 pad[0x44]; } Tbl_1FF768;
 
 void AdvExtra_SInit(void) {
     extern const V3_1FF768 lbl_803C9750;
-    (*(Tbl_1FF768 *)AdvExtra_CommandTable).entries[0].v = (*(V3_1FF768 *)lbl_80409F70);
-    (*(Tbl_1FF768 *)AdvExtra_CommandTable).entries[1].v = (*(V3_1FF768 *)lbl_80409F7C);
-    (*(Tbl_1FF768 *)AdvExtra_CommandTable).entries[2].v = (*(V3_1FF768 *)lbl_80409F88);
-    (*(Tbl_1FF768 *)AdvExtra_CommandTable).entries[3].v = (*(V3_1FF768 *)lbl_80409F94);
+    (*(Tbl_1FF768 *)AdvExtra_CommandTable).entries[0].v = (*(V3_1FF768 *)AdvExtra_CmdStart_pmf);
+    (*(Tbl_1FF768 *)AdvExtra_CommandTable).entries[1].v = (*(V3_1FF768 *)AdvExtra_CmdStop_pmf);
+    (*(Tbl_1FF768 *)AdvExtra_CommandTable).entries[2].v = (*(V3_1FF768 *)AdvExtra_CmdSetup_pmf);
+    (*(Tbl_1FF768 *)AdvExtra_CommandTable).entries[3].v = (*(V3_1FF768 *)AdvExtra_CmdExecute_pmf);
     (*(Tbl_1FF768 *)AdvExtra_CommandTable).entries[4].v = lbl_803C9750;
 }
 

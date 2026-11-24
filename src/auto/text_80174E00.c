@@ -216,10 +216,10 @@ extern T_lbl_8056FF88 *gSlgMain;
 void IzMtx_Copy(void *, s32);
 
 void *SlgCollisionObj_ctor(SlgCollisionObj *arg0, s8 arg1) {
-    void fn_80060480(void *);
+    void Obj803E70C4_ctor(void *);
     extern void *SlgCollisionObj_vtbl[];
 
-    fn_80060480(arg0);
+    Obj803E70C4_ctor(arg0);
     arg0->f6C = SlgCollisionObj_vtbl;
     arg0->f80 = -1;
     arg0->f82 = -1;
@@ -233,14 +233,14 @@ void *SlgCollisionObj_ctor(SlgCollisionObj *arg0, s8 arg1) {
 
 void *SlgCollisionObj_ctor2(SlgCollisionObj *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
-    M2C_UNK fn_8006049C(void *, s32);
+    M2C_UNK Obj803E70C4_dtor(void *, s32);
     void SlgCollisionObj_RemoveFromAllCells(SlgCollisionObj *);
     extern void *SlgCollisionObj_vtbl[];
 
     if (arg0 != NULL) {
         arg0->f6C = SlgCollisionObj_vtbl;
         SlgCollisionObj_RemoveFromAllCells(arg0);
-        fn_8006049C(arg0, 0);
+        Obj803E70C4_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
         }
@@ -451,16 +451,16 @@ void *SlgCollision_ctor(SlgCollision *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkTask_ctor2(void *);
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     M2C_UNK CollQuery_ctor(s32);
-    M2C_UNK fn_8006343C(s32, M2C_UNK);
+    M2C_UNK Obj803E70E0_ctor(s32, M2C_UNK);
     M2C_UNK GnkPrintf(const char *, ...);
     extern void *SlgCollision_vtbl[];
-    extern const Str803C1220 lbl_803C1220;
+    extern const Str803C1220 SlgCollisionStrings;
     extern T_lbl_8056FFBC *gSlgWork;
 
     GnkTask_ctor2(arg0);
     SlgMsgNode_ctor((s32)&arg0->f34, arg2);
     CollQuery_ctor((s32)&arg0->f48);
-    fn_8006343C((s32)&arg0->f104, 2);
+    Obj803E70E0_ctor((s32)&arg0->f104, 2);
     arg0->f10 = SlgCollision_vtbl;
     arg0->f34.f0 = &SlgCollision_vtbl[14];
     arg0->f48.fB8 = &SlgCollision_vtbl[19];
@@ -470,18 +470,18 @@ void *SlgCollision_ctor(SlgCollision *arg0, s32 arg1, s32 arg2) {
     arg0->f114 = 0;
     arg0->f120 = 0;
     arg0->f110->fC = arg0;
-    GnkPrintf(lbl_803C1220.s0);
+    GnkPrintf(SlgCollisionStrings.s0);
     return arg0;
 }
 
 void SlgCollision_Kill(SlgCollision *arg0) {
     void fn_80175938(void);
     M2C_UNK GnkPrintf(const char *, ...);
-    extern const Str803C1220 lbl_803C1220;
+    extern const Str803C1220 SlgCollisionStrings;
 
     fn_80175938();
     (arg0->f110)->fC = 0;
-    GnkPrintf(lbl_803C1220.s1E);
+    GnkPrintf(SlgCollisionStrings.s1E);
     arg0->f18 |= 0x80000000;
 }
 
@@ -498,7 +498,7 @@ s32 SlgCollision_LoadModel(S80175A60 *arg0, T_fn_80175520_arg1 *arg1) {
  void IzMtx_Copy(void*,s32);
  void SlgCollision_AttachField(S80175A60 *,u32);
  void SlgCollision_ReleaseModel(SlgCollision *);
- extern const Str803C1220 lbl_803C1220;
+ extern const Str803C1220 SlgCollisionStrings;
  u32 count;
  T_fn_80175520_res *res;
  s32 off2;
@@ -575,10 +575,10 @@ s32 SlgCollision_LoadModel(S80175A60 *arg0, T_fn_80175520_arg1 *arg1) {
  arg0->f120=0;
  SlgCollision_AttachField(arg0,0);
  arg0->f4|=0x20000000;
- GnkPrintf(lbl_803C1220.s38);
+ GnkPrintf(SlgCollisionStrings.s38);
  return 1;
  fail:
- GnkErrorf(lbl_803C1220.s68);
+ GnkErrorf(SlgCollisionStrings.s68);
  SlgCollision_ReleaseModel((SlgCollision *)arg0);
  return 0;
 }
@@ -589,7 +589,7 @@ void SlgCollision_ReleaseModel(SlgCollision *arg0) {
     void CollCalcBounds(void *, void *);
     void SlgCollision_DetachField(S80175A60 *arg0, u32 arg1);
     void SlgCollision_RemoveObject(S80175A60 *arg0, s32 arg1, s32 arg2);
-    extern const Str803C1220 lbl_803C1220;
+    extern const Str803C1220 SlgCollisionStrings;
     T_fn_801757AC_item *item2;
     u32 n;
     u32 i;
@@ -639,7 +639,7 @@ void SlgCollision_ReleaseModel(SlgCollision *arg0) {
         arg0->f114 = NULL;
     }
     arg0->f4 &= ~0x20000000;
-    GnkPrintf(lbl_803C1220.sA1);
+    GnkPrintf(SlgCollisionStrings.sA1);
 }
 
 void fn_80175938(void);
@@ -778,14 +778,14 @@ void SlgCollision_DetachField(S80175A60 *arg0, u32 arg1) {
 }
 
 void SlgCollision_AddObject(S80175A60 *arg0, s32 arg1, s32 arg2, u32 arg3) {
-    M2C_UNK fn_800605AC(s32);
-    fn_800605AC(arg0->f108[arg2]);
+    M2C_UNK Obj803E70B8_Append(s32);
+    Obj803E70B8_Append(arg0->f108[arg2]);
 }
 
 void SlgCollision_RemoveObject(S80175A60 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800605F0(s32);
+    M2C_UNK Obj803E70B8_Remove(s32);
 
-    fn_800605F0(arg0->f108[arg2]);
+    Obj803E70B8_Remove(arg0->f108[arg2]);
 }
 
 s32 SlgCollision_GetFieldObject(SlgCollision *arg0, s32 arg1, u32 arg2) {
@@ -807,14 +807,14 @@ s32 SlgCollision_GetFieldObject(SlgCollision *arg0, s32 arg1, u32 arg2) {
 }
 
 void *SlgCollision_dtor(SlgCollision *arg0, s32 arg1) {
-    M2C_UNK fn_800634D8(void *, M2C_UNK);
+    M2C_UNK Obj803E70E0_dtor(void *, M2C_UNK);
     M2C_UNK CollQuery_dtor(void *, M2C_UNK);
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
-        fn_800634D8(&arg0->f104, 0);
+        Obj803E70E0_dtor(&arg0->f104, 0);
         CollQuery_dtor(&arg0->f48, 0);
         SlgMsgNode_dtor(&arg0->f34, 0);
         GnkTask_dtor(arg0, 0);
@@ -860,7 +860,7 @@ void * SlgCollision_vtbl[26] = { 0x0, 0x0, (void *)SlgCollision_dtor, (void *)Iz
 void * SlgCollisionObj_vtbl[4] = { 0x0, 0x0, (void *)SlgCollisionObj_dtor, 0x0 };
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-const Str803C1220 lbl_803C1220 = {
+const Str803C1220 SlgCollisionStrings = {
     "[SLG][Collision] Initialized.",
     "[SLG][Collision] Release.",
     "[SLG][Collision] Load collision model complete.",

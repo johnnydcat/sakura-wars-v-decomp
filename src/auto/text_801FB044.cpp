@@ -172,7 +172,7 @@ void *AmvWorld_dtor(AmvWorld *arg0, s32 arg1) {
             GnkMainHeapFree(arg0->f98, 0);
         }
         if (arg0->f38) {
-            ((Obj803DFE00V *)arg0->f38)->m800074F8();
+            ((GnkTaskV *)arg0->f38)->m800074F8();
             arg0->f38 = 0;
         }
         GnkTask_dtor(arg0, 0);

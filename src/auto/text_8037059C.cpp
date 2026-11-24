@@ -26,7 +26,7 @@ typedef struct HyTexCapture {
     s32 f1C;
     s32 f20;
     s32 f24;
-    Obj804395E4V *f28;
+    IzFileBaseV *f28;
     void *f2C;
     s32 f30;
     s32 f34;
@@ -141,7 +141,7 @@ void *HyTexCapture_ctor(HyTexCapture *arg0, s32 arg1, s32 arg2) {
     if (obj != NULL) {
         obj = (HyTexSurface *)HyTexSurface_ctor3(obj, arg1);
     }
-    arg0->f28 = (Obj804395E4V *)((s32)(obj));
+    arg0->f28 = (IzFileBaseV *)((s32)(obj));
     if (obj == NULL) {
         HyError(3, 0x74);
         arg0->f4 |= 0x40000000;
@@ -168,7 +168,7 @@ void *HyTexCapture_ctor(HyTexCapture *arg0, s32 arg1, s32 arg2) {
 void *HyTexCapture_dtor(HyTexCapture *arg0, s32 arg1) {
     extern void * HyTexCapture_vtbl[];
     extern u8 IzBase_vtbl[];
-    Obj804395E4V *child;
+    IzFileBaseV *child;
 
     if (arg0 != NULL) {
         child = arg0->f28;
@@ -223,7 +223,7 @@ self->flags|=0x20000000;
 HyError(3,0x76);
 self->flags|=0x40000000;
 }
-((Obj804395E4V *)arg0->f28)->slot3();
+((IzFileBaseV *)arg0->f28)->slot3();
 arg0->f28=0;
 }
 }

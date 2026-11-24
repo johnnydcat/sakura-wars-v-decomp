@@ -14,7 +14,7 @@ typedef void Ret801C8D28;
 #include "cls/SlgHsl.h"
 #include "cls/SlgFile.h"
 #include "cls/SlgUnit.h"
-typedef struct Str803C4B0C { char s0[0x9]; char s9[0x8]; char s11[0xB]; char s1C[0x11]; char s2D[0x16]; char s43[0x16]; char s59[0x19]; char s72[0x19]; char s8B[0x19]; char sA4[0x7]; char sAB[0x18]; char sC3[0x1C]; char sDF[0x1B]; char sFA[0xD]; char s107[0x15]; char s11C[0x18]; char s134[0x18]; } Str803C4B0C; /* lbl_803C4B0C: string pool, one object */
+typedef struct Str803C4B0C { char s0[0x9]; char s9[0x8]; char s11[0xB]; char s1C[0x11]; char s2D[0x16]; char s43[0x16]; char s59[0x19]; char s72[0x19]; char s8B[0x19]; char sA4[0x7]; char sAB[0x18]; char sC3[0x1C]; char sDF[0x1B]; char sFA[0xD]; char s107[0x15]; char s11C[0x18]; char s134[0x18]; } Str803C4B0C; /* SlgMakePathStrings: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_SetPosFrom_801C8D28: first parameter of Actor_SetPosFrom, Actor_SetRotFrom, fn_801C9A28, fn_801CA40C, fn_801CA56C (merged: same object) */
 #define S_Actor_SetPosFrom_801C8D28_MEMBERS \
@@ -151,7 +151,7 @@ void fn_80197728(S_fn_80197728_801C8D28 *arg0);
 void fn_801B8538(s32);
 void fn_801B7C8C(s32);
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 
 M2C_UNK SlgCollisionObj_ctor2(void *, s32);
 
@@ -312,10 +312,10 @@ char * SlgMakeStageDir(s32 arg0);
 #pragma cplusplus reset
 char *SlgMakeStageDir(s32 arg0) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
-    extern const Str803C4B0C lbl_803C4B0C;
+    extern const Str803C4B0C SlgMakePathStrings;
     extern char gSlgPathBuf[256];
 
-    snprintf(gSlgPathBuf, 0xFF, lbl_803C4B0C.s0, lbl_803C4B0C.s9, arg0);
+    snprintf(gSlgPathBuf, 0xFF, SlgMakePathStrings.s0, SlgMakePathStrings.s9, arg0);
     return gSlgPathBuf;
 }
 
@@ -324,7 +324,7 @@ char * SlgMakeStageEventDir(u32 arg0);
 #pragma cplusplus reset
 char *SlgMakeStageEventDir(u32 arg0) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
-    extern const Str803C4B0C lbl_803C4B0C;
+    extern const Str803C4B0C SlgMakePathStrings;
     extern char gSlgPathBuf[256];
 
     switch (arg0) {
@@ -347,7 +347,7 @@ char *SlgMakeStageEventDir(u32 arg0) {
         arg0 = 9;
         break;
     }
-    snprintf(gSlgPathBuf, 0xFF, lbl_803C4B0C.s11, lbl_803C4B0C.s9, arg0);
+    snprintf(gSlgPathBuf, 0xFF, SlgMakePathStrings.s11, SlgMakePathStrings.s9, arg0);
     return gSlgPathBuf;
 }
 
@@ -356,10 +356,10 @@ char * SlgMakeBs1Path(s32 arg0);
 #pragma cplusplus reset
 char *SlgMakeBs1Path(s32 arg0) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
-    extern const Str803C4B0C lbl_803C4B0C;
+    extern const Str803C4B0C SlgMakePathStrings;
     extern char gSlgPathBuf2[256];
 
-    snprintf(gSlgPathBuf2, 0xFF, lbl_803C4B0C.s1C, arg0);
+    snprintf(gSlgPathBuf2, 0xFF, SlgMakePathStrings.s1C, arg0);
     return gSlgPathBuf2;
 }
 
@@ -368,16 +368,16 @@ char * SlgMakeMapPath(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 char *SlgMakeMapPath(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
-    extern const Str803C4B0C lbl_803C4B0C;
+    extern const Str803C4B0C SlgMakePathStrings;
     extern char gSlgPathBuf2[256];
     extern char gSlgPathBuf3[256];
 
     switch (arg2) {
     case 0:
-        snprintf(gSlgPathBuf2, 0xFF, lbl_803C4B0C.s2D, arg0, arg1);
+        snprintf(gSlgPathBuf2, 0xFF, SlgMakePathStrings.s2D, arg0, arg1);
         return gSlgPathBuf2;
     case 1:
-        snprintf(gSlgPathBuf3, 0xFF, lbl_803C4B0C.s43, arg0, arg1);
+        snprintf(gSlgPathBuf3, 0xFF, SlgMakePathStrings.s43, arg0, arg1);
         return gSlgPathBuf3;
     }
     return NULL;
@@ -388,19 +388,19 @@ char * SlgMakeGardenPath(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 char *SlgMakeGardenPath(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
-    extern const Str803C4B0C lbl_803C4B0C;
+    extern const Str803C4B0C SlgMakePathStrings;
     extern char gSlgPathBuf2[256];
     extern char gSlgPathBuf3[256];
 
     switch (arg2) {
     case 0:
-        snprintf(gSlgPathBuf2, 0xFF, lbl_803C4B0C.s59, arg0, arg1);
+        snprintf(gSlgPathBuf2, 0xFF, SlgMakePathStrings.s59, arg0, arg1);
         return gSlgPathBuf2;
     case 1:
-        snprintf(gSlgPathBuf3, 0xFF, lbl_803C4B0C.s72, arg0, arg1);
+        snprintf(gSlgPathBuf3, 0xFF, SlgMakePathStrings.s72, arg0, arg1);
         return gSlgPathBuf3;
     case 2:
-        snprintf(gSlgPathBuf3, 0xFF, lbl_803C4B0C.s8B, arg0, arg1);
+        snprintf(gSlgPathBuf3, 0xFF, SlgMakePathStrings.s8B, arg0, arg1);
         return gSlgPathBuf3;
     }
     return NULL;
@@ -415,7 +415,7 @@ s32 SlgMakeUnitResPath(Arg801CD344 arg0, s32 arg1) {
     M2C_UNK snprintf(char*,s32,const char*,...);
     extern char gSlgPathBuf2[256];
     extern char gSlgPathBuf3[256];
-    extern const Str803C4B0C lbl_803C4B0C;
+    extern const Str803C4B0C SlgMakePathStrings;
     s32 name;
     T_fn_801CD344_table *table;
     char *p;
@@ -436,7 +436,7 @@ s32 SlgMakeUnitResPath(Arg801CD344 arg0, s32 arg1) {
     p=gSlgPathBuf3;
     while ((s8)*p!='.' && (s8)*p!=0) ++p;
     *p=0;
-    snprintf(gSlgPathBuf2,0xFF,lbl_803C4B0C.sA4,gSlgPathBuf3);
+    snprintf(gSlgPathBuf2,0xFF,SlgMakePathStrings.sA4,gSlgPathBuf3);
     return (s32)gSlgPathBuf2;
 }
 
@@ -445,17 +445,17 @@ char * SlgMakeArmsPath(s32 arg0);
 #pragma cplusplus reset
 char *SlgMakeArmsPath(s32 arg0) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
-    extern const Str803C4B0C lbl_803C4B0C;
+    extern const Str803C4B0C SlgMakePathStrings;
     extern char gSlgPathBuf2[256];
     
     extern T_lbl_8056FF68 *gSlgFlag;
 
     switch (arg0) {
     case 0:
-        snprintf(gSlgPathBuf2, 0xFF, lbl_803C4B0C.sAB, gSlgFlag->f0);
+        snprintf(gSlgPathBuf2, 0xFF, SlgMakePathStrings.sAB, gSlgFlag->f0);
         return gSlgPathBuf2;
     case 1:
-        snprintf(gSlgPathBuf2, 0xFF, lbl_803C4B0C.sC3, gSlgFlag->f0, gSlgFlag->f200);
+        snprintf(gSlgPathBuf2, 0xFF, SlgMakePathStrings.sC3, gSlgFlag->f0, gSlgFlag->f200);
         return gSlgPathBuf2;
     default:
         return SlgArmsFileNames[arg0];
@@ -467,10 +467,10 @@ char * SlgMakeSmallNcPath(s32 arg0, s32 arg1);
 #pragma cplusplus reset
 char *SlgMakeSmallNcPath(s32 arg0, s32 arg1) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
-    extern const Str803C4B0C lbl_803C4B0C;
+    extern const Str803C4B0C SlgMakePathStrings;
     extern char gSlgPathBuf2[256];
 
-    snprintf(gSlgPathBuf2, 0xFF, lbl_803C4B0C.sDF, arg0, arg1);
+    snprintf(gSlgPathBuf2, 0xFF, SlgMakePathStrings.sDF, arg0, arg1);
     return gSlgPathBuf2;
 }
 
@@ -479,19 +479,19 @@ char * SlgMakeAbcomAdxPath(s32 arg0);
 #pragma cplusplus reset
 char *SlgMakeAbcomAdxPath(s32 arg0) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
-    extern const Str803C4B0C lbl_803C4B0C;
+    extern const Str803C4B0C SlgMakePathStrings;
     extern char gSlgPathBuf2[256];
 
-    snprintf(gSlgPathBuf2, 0xFF, lbl_803C4B0C.sFA, arg0 + 1);
+    snprintf(gSlgPathBuf2, 0xFF, SlgMakePathStrings.sFA, arg0 + 1);
     return gSlgPathBuf2;
 }
 
 #pragma cplusplus off
-s32 fn_801CD5D4(void);
+s32 SlgGetSabhelpAdxPath(void);
 #pragma cplusplus reset
-s32 fn_801CD5D4(void) {
-    extern s32 lbl_8056F528;
-    return lbl_8056F528;
+s32 SlgGetSabhelpAdxPath(void) {
+    extern s32 SlgSabhelpAdxPath;
+    return SlgSabhelpAdxPath;
 }
 
 #pragma cplusplus off
@@ -500,7 +500,7 @@ char * SlgMakeUnitStaticPath(s32 arg0, s32 arg1);
 char *SlgMakeUnitStaticPath(s32 arg0, s32 arg1) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
     s32 SlgGetCharCategory(s32);
-    extern const Str803C4B0C lbl_803C4B0C;
+    extern const Str803C4B0C SlgMakePathStrings;
     extern char gSlgPathBuf2[256];
     
     extern T_lbl_8056FF68 *gSlgFlag;
@@ -509,11 +509,11 @@ char *SlgMakeUnitStaticPath(s32 arg0, s32 arg1) {
         return NULL;
     }
     if (arg1 == 0) {
-        snprintf(gSlgPathBuf2, 0xFF, lbl_803C4B0C.s107, SlgCharPathNames[arg0]);
+        snprintf(gSlgPathBuf2, 0xFF, SlgMakePathStrings.s107, SlgCharPathNames[arg0]);
     } else if (arg0 == 6 && gSlgFlag->f0 == 1) {
-        snprintf(gSlgPathBuf2, 0xFF, lbl_803C4B0C.s11C, SlgCharPathNames[arg0]);
+        snprintf(gSlgPathBuf2, 0xFF, SlgMakePathStrings.s11C, SlgCharPathNames[arg0]);
     } else {
-        snprintf(gSlgPathBuf2, 0xFF, lbl_803C4B0C.s134, SlgCharPathNames[arg0]);
+        snprintf(gSlgPathBuf2, 0xFF, SlgMakePathStrings.s134, SlgCharPathNames[arg0]);
     }
     return gSlgPathBuf2;
 }
@@ -560,10 +560,10 @@ __declspec(section ".rodata") unsigned char lbl_803C4AC8[16] = "slg_tactics.arm"
 __declspec(section ".rodata") unsigned char lbl_803C4AD8[23] = "slg_tactics_effect.arm";
 __declspec(section ".rodata") unsigned char lbl_803C4AF0[15] = "slg_helpme.arm";
 const char lbl_803C4B00[12] = "sabhelp.adx";  /* 0x803C4B00 */  /* no declaration in owner */
-const Str803C4B0C lbl_803C4B0C = { "%s/S%02d", "def+SLG", "%s/S%02d/E", "slg_bs1_%02d.bs1", "slg_map_%02d_%02d.g3r", "slg_map_%02d_%02d.g3n", "slg_garden_%02d_%02d.gdr", "slg_garden_%02d_%02d.gdn", "slg_garden_%02d_%02d.gde", "%s.urs", "slg_infomation_%02d.arm", "slg_situation_%02d_%02d.arm", "slg_small_nc_%02d_%02d.arm", "sabcom%d.adx", "slg_st_%s_static.urs", "slg_st_%s_fy_static.urs", "slg_st_%s_f_static.urs" };
+const Str803C4B0C SlgMakePathStrings = { "%s/S%02d", "def+SLG", "%s/S%02d/E", "slg_bs1_%02d.bs1", "slg_map_%02d_%02d.g3r", "slg_map_%02d_%02d.g3n", "slg_garden_%02d_%02d.gdr", "slg_garden_%02d_%02d.gdn", "slg_garden_%02d_%02d.gde", "%s.urs", "slg_infomation_%02d.arm", "slg_situation_%02d_%02d.arm", "slg_small_nc_%02d_%02d.arm", "sabcom%d.adx", "slg_st_%s_static.urs", "slg_st_%s_fy_static.urs", "slg_st_%s_f_static.urs" };
 
 char gSlgPathBuf[256] = {0};
 char gSlgPathBuf2[256] = {0};
 char gSlgPathBuf3[256] = {0};
 
-s32 lbl_8056F528 = (s32)&lbl_803C4B00;
+s32 SlgSabhelpAdxPath = (s32)&lbl_803C4B00;

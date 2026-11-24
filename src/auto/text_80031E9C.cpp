@@ -196,7 +196,7 @@ void AbkAction616_CalcHold(AbkAction616 *arg0) {
 }
 
 void AbkAction616_FreeWork(AbkAction616 *arg0) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0->f30 != 0) {
         IzHeap_Free(gAbkWorkHeap, arg0->f30, 0);
@@ -206,7 +206,7 @@ void AbkAction616_FreeWork(AbkAction616 *arg0) {
         IzHeap_Free(gAbkWorkHeap, arg0->f34, 0);
         arg0->f34 = 0;
     }
-    child = (Obj803DFE00V *)arg0->f38;
+    child = (GnkTaskV *)arg0->f38;
     if (child != NULL) {
         child->m803ABC68();
         arg0->f38 = (s32)NULL;

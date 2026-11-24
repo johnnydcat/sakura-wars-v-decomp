@@ -5,7 +5,7 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S8000F1A8: first parameter of fn_8000F1A8 */
+/* S8000F1A8: first parameter of SysBportControl_GetMode */
 #define S8000F1A8_MEMBERS \
     u8 p0[0x3C]; \
     s32 f3C;
@@ -52,20 +52,20 @@ void SysBportControl_Create(s32 arg0) {
 }
 
 void SysBportControlSetModeNames(s32 arg0, s32 arg1) {
-    extern s32 lbl_8056FC70;
-    extern s32 lbl_8056FC74;
-    lbl_8056FC70 = arg0;
-    lbl_8056FC74 = arg1;
+    extern s32 gSysBportModeNames;
+    extern s32 gSysBportModeCount;
+    gSysBportModeNames = arg0;
+    gSysBportModeCount = arg1;
 }
 
-s32 fn_8000EF38(void) {
-    s32 fn_8000F1A8(S8000F1A8 *);
+s32 SysBportControlGetMode(void) {
+    s32 SysBportControl_GetMode(S8000F1A8 *);
     extern void *gSysBportControl;
 
     if (gSysBportControl == NULL) {
         return 0;
     }
-    return fn_8000F1A8((S8000F1A8 *)gSysBportControl);
+    return SysBportControl_GetMode((S8000F1A8 *)gSysBportControl);
 }
 
 M2C_UNK SysBportControl_ctor(SysBportControl *arg0, s32 arg1);
@@ -76,8 +76,8 @@ void *SysBportControl_dtor(SysBportControl *, s32);
 void SysBportControl_Phase2Pre(void);
 void SysBportControl_Phase3Pre(SysBportControl *);
 /* .sbss of this file */
-s32 lbl_8056FC70 = 0;
-s32 lbl_8056FC74 = 0;
+s32 gSysBportModeNames = 0;
+s32 gSysBportModeCount = 0;
 void *gSysBportControl = 0;
 
 void *SysBportControl_vtbl[14] = {
@@ -135,8 +135,8 @@ void SysBportControl_Phase2Pre(void) {
 }
 
 void SysBportControl_Phase3Pre(SysBportControl *arg0) {
-extern s32 lbl_8056FC70;
-extern s32 lbl_8056FC74;
+extern s32 gSysBportModeNames;
+extern s32 gSysBportModeCount;
 extern const char lbl_803B3AD0[];
 void IzDbgPrint(f32,f32,const char *,...);
 M2C_UNK HyDbgPrint_Push();
@@ -149,19 +149,19 @@ HyDbgPrint_Push();
 HyDbgPrint_SetSize(12);
 switch((u32)arg0->f34) {
 case 3:
-for(i=0,offset=0,y=0;i<(u32)lbl_8056FC74;offset+=4,y+=12,i++) {
-IzDbgPrint(36.0f,(f32)(y+36),*(const char **)(lbl_8056FC70+offset));
+for(i=0,offset=0,y=0;i<(u32)gSysBportModeCount;offset+=4,y+=12,i++) {
+IzDbgPrint(36.0f,(f32)(y+36),*(const char **)(gSysBportModeNames+offset));
 }
 IzDbgPrint(24.0f,(f32)((arg0->f3C+3)*12),lbl_803B3AD0);
 break;
 case 4:
-IzDbgPrint(36.0f,36.0f,((const char **)lbl_8056FC70)[arg0->f3C]);
+IzDbgPrint(36.0f,36.0f,((const char **)gSysBportModeNames)[arg0->f3C]);
 break;
 }
 HyDbgPrint_Pop();
 }
 
-s32 fn_8000F1A8(S8000F1A8 *arg0) {
+s32 SysBportControl_GetMode(S8000F1A8 *arg0) {
     return arg0->f3C;
 }
 

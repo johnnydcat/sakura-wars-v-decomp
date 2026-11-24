@@ -253,7 +253,7 @@ void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 void * fn_8019F630(void *arg0, s32 arg1);
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 
 M2C_UNK GnuVecToAngles(s32*,f32,f32,f32);
 
@@ -279,27 +279,27 @@ void fn_801AC474(void *arg0, struct V4 *arg1, void *arg2);
 
 void SlgUnitCursorBase_Procedure_thunk(s32 arg0, s32 arg1);
 
-void fn_801AE0DC(Obj80406A30 *arg0);
-void fn_801AE478(Obj80406A30 *arg0, s32 arg1);
+void Obj80406A30_Phase2Pre(Obj80406A30 *arg0);
+void Obj80406A30_Procedure(Obj80406A30 *arg0, s32 arg1);
 void SlgCursorInvol_Phase2Pre(SlgCursorInvol *arg0);
 void SlgCursorCoop_Kill(SlgCursorCoop *arg0);
 void SlgCursorCoop_Phase2Pre(SlgCursorCoop *arg0);
 void SlgCursorEnableFly_Phase2Pre(SlgCursorEnableFly *arg0);
-void fn_801AEE68(s32 arg0);
-void fn_801AEE9C(Obj804068F0 *arg0);
-void fn_801AF258(Obj804068F0 *arg0, s32 arg1);
-M2C_UNK fn_801AF4D0(s32 arg0, s32 arg1);
+void Obj804068F0_Kill(s32 arg0);
+void Obj804068F0_Phase2Pre(Obj804068F0 *arg0);
+void Obj804068F0_Procedure(Obj804068F0 *arg0, s32 arg1);
+M2C_UNK Obj80406A30_dtor(s32 arg0, s32 arg1);
 M2C_UNK SlgCursorInvol_dtor(s32 arg0, s32 arg1);
 void *SlgCursorCoop_dtor(void *arg0, s32 arg1);
 void *SlgCursorEnableFly_dtor(void *arg0, s32 arg1);
-void *fn_801AF680(void *arg0, s32 arg1);
-void fn_801AF6EC(s32 arg0, s32 arg1);
-void fn_801AF6F4(s32 arg0);
+void *Obj804068F0_dtor(void *arg0, s32 arg1);
+void Obj80406A30_dtor_thunk(s32 arg0, s32 arg1);
+void Obj80406A30_Procedure_thunk(s32 arg0);
 void SlgCursorInvol_dtor_thunk(s32 arg0, s32 arg1);
 void SlgCursorCoop_dtor_thunk(s32 arg0, s32 arg1);
 void SlgCursorEnableFly_dtor_thunk(s32 arg0, s32 arg1);
-void fn_801AF714(s32 arg0, s32 arg1);
-void fn_801AF71C(s32 arg0, s32 arg1);
+void Obj804068F0_dtor_thunk(s32 arg0, s32 arg1);
+void Obj804068F0_Procedure_thunk(s32 arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -307,12 +307,12 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *lbl_804068F0[20] = {
-    0, 0, &fn_801AF680, &SlgUnitCursorBase_Phase1Pre,
-    &IzTask_Phase1Post, &fn_801AEE9C, &IzTask_Phase2Post, &SlgUnitCursorBase_Phase3Pre,
+void *Obj804068F0_vtbl[20] = {
+    0, 0, &Obj804068F0_dtor, &SlgUnitCursorBase_Phase1Pre,
+    &IzTask_Phase1Post, &Obj804068F0_Phase2Pre, &IzTask_Phase2Post, &SlgUnitCursorBase_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
-    &IzTask_Slot30, &fn_801AEE68, 0, 0,
-    &fn_801AF714, &SlgMsgNode_BroadcastMessage, &fn_801AF71C, &fn_801AF258
+    &IzTask_Slot30, &Obj804068F0_Kill, 0, 0,
+    &Obj804068F0_dtor_thunk, &SlgMsgNode_BroadcastMessage, &Obj804068F0_Procedure_thunk, &Obj804068F0_Procedure
 };  /* 0x804068F0 size 0x50 */
 void *SlgCursorEnableFly_vtbl[20] = {
     0, 0, &SlgCursorEnableFly_dtor, &SlgUnitCursorBase_Phase1Pre,
@@ -335,15 +335,15 @@ void *SlgCursorInvol_vtbl[20] = {
     &IzTask_Slot30, &SlgUnitCursorBase_Kill, 0, 0,
     &SlgCursorInvol_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgUnitCursorBase_Procedure_thunk, &SlgUnitCursorBase_Procedure
 };  /* 0x804069E0 size 0x50 */
-void *lbl_80406A30[20] = {
-    0, 0, &fn_801AF4D0, &SlgUnitCursorBase_Phase1Pre,
-    &IzTask_Phase1Post, &fn_801AE0DC, &IzTask_Phase2Post, &SlgUnitCursorBase_Phase3Pre,
+void *Obj80406A30_vtbl[20] = {
+    0, 0, &Obj80406A30_dtor, &SlgUnitCursorBase_Phase1Pre,
+    &IzTask_Phase1Post, &Obj80406A30_Phase2Pre, &IzTask_Phase2Post, &SlgUnitCursorBase_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitCursorBase_Kill, 0, 0,
-    &fn_801AF6EC, &SlgMsgNode_BroadcastMessage, &fn_801AF6F4, &fn_801AE478
+    &Obj80406A30_dtor_thunk, &SlgMsgNode_BroadcastMessage, &Obj80406A30_Procedure_thunk, &Obj80406A30_Procedure
 };  /* 0x80406A30 size 0x50 */
 
-void *fn_801AE04C(Obj80406A30 *arg0) {
+void *Obj80406A30_ctor(Obj80406A30 *arg0) {
     M2C_UNK SlgUnitCursorBase_ctor();
     s32 fn_801AE55C(Obj80406A30 *);
     void fn_801AE640(Obj80406A30 *);
@@ -354,8 +354,8 @@ void *fn_801AE04C(Obj80406A30 *arg0) {
     T_fn_801AE04C_obj *obj;
 
     SlgUnitCursorBase_ctor(arg0);
-    arg0->f10 = lbl_80406A30;
-    arg0->f34.f0 = lbl_80406A30 + 14;
+    arg0->f10 = Obj80406A30_vtbl;
+    arg0->f34.f0 = Obj80406A30_vtbl + 14;
     arg0->fE8 = 0.0f;
     if (fn_801AE55C(arg0) != 0) {
         fn_801AE640(arg0);
@@ -371,7 +371,7 @@ void *fn_801AE04C(Obj80406A30 *arg0) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_801AE0DC(Obj80406A30 *arg0) {
+void Obj80406A30_Phase2Pre(Obj80406A30 *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     
     S3_801AE0DC HyVecToAnglesV(void *);
@@ -460,7 +460,7 @@ void fn_801AE0DC(Obj80406A30 *arg0) {
 }
 #pragma global_optimizer reset
 
-void fn_801AE478(Obj80406A30 *arg0, s32 arg1) {
+void Obj80406A30_Procedure(Obj80406A30 *arg0, s32 arg1) {
     M2C_UNK SlgUnitCursorBase_Procedure(void *, s32);
     void fn_801AE640(Obj80406A30 *);
     void fn_801AE6F4(Obj80406A30 *);
@@ -807,18 +807,18 @@ SlgUnitCursorBase_Phase2Pre((s32)arg0);
 }
 }
 
-void *fn_801AEE0C(Obj804068F0 *arg0, T_lbl_8056FF68 *arg1) {
+void *Obj804068F0_ctor(Obj804068F0 *arg0, T_lbl_8056FF68 *arg1) {
     M2C_UNK SlgUnitCursorBase_ctor();
     void fn_801AF384(s32, s32);
 
     SlgUnitCursorBase_ctor(arg0);
-    arg0->f10 = lbl_804068F0;
-    arg0->f34.f0 = lbl_804068F0 + 14;
+    arg0->f10 = Obj804068F0_vtbl;
+    arg0->f34.f0 = Obj804068F0_vtbl + 14;
     fn_801AF384(arg1->f8, 0);
     return arg0;
 }
 
-void fn_801AEE68(s32 arg0) {
+void Obj804068F0_Kill(s32 arg0) {
     void fn_801AF46C(void);
     fn_801AF46C();
     SlgUnitCursorBase_Kill(arg0);
@@ -826,7 +826,7 @@ void fn_801AEE68(s32 arg0) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_801AEE9C(Obj804068F0 *arg0) {
+void Obj804068F0_Phase2Pre(Obj804068F0 *arg0) {
 extern T_lbl_8056FFBC *gSlgWork;
 
 S801A67E0 *SlgUnits_FindById(void*,s32);
@@ -903,7 +903,7 @@ SlgUnitCursorBase_Phase2Pre((s32)arg0);
 }
 #pragma global_optimizer reset
 
-void fn_801AF258(Obj804068F0 *arg0, s32 arg1) {
+void Obj804068F0_Procedure(Obj804068F0 *arg0, s32 arg1) {
     extern T_lbl_8056FFBC *gSlgWork;
     M2C_UNK SlgUnitCursorBase_Procedure(void *, s32);
     void fn_801AF384(s32, s32);
@@ -984,7 +984,7 @@ if(b && b->f4C!=4 && b->f4C!=5)
 }
 }
 
-M2C_UNK fn_801AF4D0(s32 arg0, s32 arg1) {
+M2C_UNK Obj80406A30_dtor(s32 arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
@@ -1058,7 +1058,7 @@ void *SlgCursorEnableFly_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_801AF680(void *arg0, s32 arg1) {
+void *Obj804068F0_dtor(void *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
@@ -1076,14 +1076,14 @@ void *fn_801AF680(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801AF6EC(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801AF4D0(s32, s32);
-    fn_801AF4D0(arg0 - 0x34, arg1);
+void Obj80406A30_dtor_thunk(s32 arg0, s32 arg1) {
+    M2C_UNK Obj80406A30_dtor(s32, s32);
+    Obj80406A30_dtor(arg0 - 0x34, arg1);
 }
 
-void fn_801AF6F4(s32 arg0) {
-    void fn_801AE478();
-    fn_801AE478(arg0 - 0x34);
+void Obj80406A30_Procedure_thunk(s32 arg0) {
+    void Obj80406A30_Procedure();
+    Obj80406A30_Procedure(arg0 - 0x34);
 }
 
 void SlgCursorInvol_dtor_thunk(s32 arg0, s32 arg1) {
@@ -1101,14 +1101,14 @@ void SlgCursorEnableFly_dtor_thunk(s32 arg0, s32 arg1) {
     SlgCursorEnableFly_dtor((char *) arg0 - 0x34, arg1);
 }
 
-void fn_801AF714(s32 arg0, s32 arg1) {
-    void *fn_801AF680(void *, s32);
-    fn_801AF680((char *) arg0 - 0x34, arg1);
+void Obj804068F0_dtor_thunk(s32 arg0, s32 arg1) {
+    void *Obj804068F0_dtor(void *, s32);
+    Obj804068F0_dtor((char *) arg0 - 0x34, arg1);
 }
 
-void fn_801AF71C(s32 arg0, s32 arg1) {
-    void fn_801AF258(Obj804068F0 *, s32);
-    fn_801AF258((Obj804068F0 *)(arg0 - 0x34), arg1);
+void Obj804068F0_Procedure_thunk(s32 arg0, s32 arg1) {
+    void Obj804068F0_Procedure(Obj804068F0 *, s32);
+    Obj804068F0_Procedure((Obj804068F0 *)(arg0 - 0x34), arg1);
 }
 
 s32 fn_801C113C();

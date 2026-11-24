@@ -84,16 +84,16 @@ void AbkDelete(void *);
 
 void AbkAction_ResetParams(void);
 
-s32 fn_800220F8(void *arg0);
+s32 AbkLightServer_IsAmbientFree(void *arg0);
 
-s32 fn_80022134(void *arg0);
+s32 AbkLightServer_AllocLight(void *arg0);
 
-s32 fn_80022298(void *arg0);
+s32 AbkLightServer_GetStackDepth(void *arg0);
 
-void fn_800222C8(void *arg0, s32 arg1);
+void AbkLightServer_ApplyLight(void *arg0, s32 arg1);
 
-void fn_80022370(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 fn_8002246C(s32 arg0, s32 arg1);
+void AbkLightServer_FreeLight(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 AbkLightServer_GetLight(s32 arg0, s32 arg1);
 
 M2C_UNK AbkAction_dtor(void *arg0, s32 arg1);
 
@@ -161,11 +161,11 @@ void AbkAction353_CalcUpdate(AbkAction353 *arg0) {
 }
 
 void AbkAction353_DrawUpdate(AbkAction353 *arg0) {
-s32 fn_8002246C(s32,s32);
+s32 AbkLightServer_GetLight(s32,s32);
 M2C_UNK HyLight_SetRange(s32,f32,f32);
 s32 idx;
 if ((arg0->f0&0x40000000) || (idx=arg0->f28->f4C) < 0) return;
-HyLight_SetRange(fn_8002246C(arg0->f20->f64,idx),arg0->f38,arg0->f3C);
+HyLight_SetRange(AbkLightServer_GetLight(arg0->f20->f64,idx),arg0->f38,arg0->f3C);
 }
 
 void AbkAction353_AddParam(AbkAction353 *arg0, u32 arg1, f32 farg0) {
@@ -210,7 +210,7 @@ void *AbkAction350_dtor(AbkAction350 *arg0, s32 arg1) {
         arg0->f4 = AbkAction350_vtbl;
         n = arg0->f28->f4C;
         if (n >= 0 && arg0->f34 == 0) {
-            fn_80022370(arg0->f20->f64, arg0->f30, n, arg0->f38);
+            AbkLightServer_FreeLight(arg0->f20->f64, arg0->f30, n, arg0->f38);
         }
         AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -236,19 +236,19 @@ s32 AbkAction350_GetType(void) {
 
 void AbkAction350_DrawUpdate(AbkAction350 *arg0) {
     extern s32 gHyCurrentEnv;
-    s32 fn_8002246C(s32, s32);
-    void fn_8002CA8C(AbkAction350 *);
+    s32 AbkLightServer_GetLight(s32, s32);
+    void AbkAction350_AcquireLight(AbkAction350 *);
     M2C_UNK HyLight_SetType(void *, M2C_UNK);
     void *h;
     u32 raw;
 
     if (arg0->f28->f4C < 0) {
-        fn_8002CA8C(arg0);
+        AbkAction350_AcquireLight(arg0);
         if (arg0->f28->f4C < 0) {
             return;
         }
     }
-    h = (void *)fn_8002246C(arg0->f20->f64, arg0->f28->f4C);
+    h = (void *)AbkLightServer_GetLight(arg0->f20->f64, arg0->f28->f4C);
     arg0->f30 = gHyCurrentEnv;
     raw = *(u32 *)arg0->f2C;
     switch ((s32)ABDA_SWAP32(raw)) {
@@ -276,16 +276,16 @@ void AbkAction350_CalcHold(AbkAction350 *arg0) {
     if (!((s32)arg0->f0 & 0x40000000) && arg0->f34 == 0) {
         n = arg0->f28->f4C;
         if (n < 8) {
-            fn_80022370(arg0->f20->f64, arg0->f30, n, arg0->f38);
+            AbkLightServer_FreeLight(arg0->f20->f64, arg0->f30, n, arg0->f38);
         }
         arg0->f34 = 1;
         arg0->f0 |= 0x08000000;
     }
 }
 
-void fn_8002CA8C(AbkAction350 *arg0);
+void AbkAction350_AcquireLight(AbkAction350 *arg0);
 
-void fn_8002CA8C(AbkAction350 *arg0) {
+void AbkAction350_AcquireLight(AbkAction350 *arg0) {
     typedef struct {
         u8 pad0[0x20];
         void **unk20;
@@ -295,14 +295,14 @@ void fn_8002CA8C(AbkAction350 *arg0) {
         u8 pad30[8];
         s32 unk38;
     } Self;
-    s32 fn_80022134(void *);
+    s32 AbkLightServer_AllocLight(void *);
     Self *self = (Self *) arg0;
     u32 *hdr;
     s32 n;
 
     hdr = self->unk2C;
     if (((hdr[0] << 24) | ((hdr[0] << 8) & 0xFF0000) | ((hdr[0] >> 8) & 0xFF00) | (hdr[0] >> 24)) == 0) {
-        if (fn_800220F8(self->unk20[0x19]) != 0) {
+        if (AbkLightServer_IsAmbientFree(self->unk20[0x19]) != 0) {
             self->unk28[0x13] = 9;
         } else {
             self->unk28[0x13] = -1;
@@ -310,13 +310,13 @@ void fn_8002CA8C(AbkAction350 *arg0) {
     } else {
         n = hdr[1];
         if (((((n >> 24) & 0xFF) | ((n >> 8) & 0xFF00)) | ((n << 24) | ((n << 8) & 0xFF0000))) < 0) {
-            self->unk28[0x13] = fn_80022134(self->unk20[0x19]);
+            self->unk28[0x13] = AbkLightServer_AllocLight(self->unk20[0x19]);
         } else {
             self->unk28[0x13] = (hdr[1] << 24) | ((hdr[1] << 8) & 0xFF0000) | ((hdr[1] >> 8) & 0xFF00) | (hdr[1] >> 24);
         }
     }
-    fn_800222C8(self->unk20[0x19], self->unk28[0x13]);
-    self->unk38 = fn_80022298(self->unk20[0x19]);
+    AbkLightServer_ApplyLight(self->unk20[0x19], self->unk28[0x13]);
+    self->unk38 = AbkLightServer_GetStackDepth(self->unk20[0x19]);
 }
 
 void *AbkAction351_ctor(AbkAction351 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
@@ -362,7 +362,7 @@ M2C_UNK HyLight_SetPosition(void *, M2C_UNK);
 M2C_UNK HyLight_SetDirection(void *, M2C_UNK);
 f32 sp8[4]; void *h; s32 n;
 if ((arg0->f0&0x40000000) || (n=arg0->f28->f4C)<0) return;
-h=(void *)fn_8002246C(arg0->f20->f64,n);
+h=(void *)AbkLightServer_GetLight(arg0->f20->f64,n);
 IzMtx_GetTrans(sp8,arg1);
 switch(HyLight_GetType(h)){
 case 2:HyLight_SetPosition(h,(M2C_UNK)sp8);break;

@@ -104,16 +104,16 @@ void *LdViewerBase_dtor(void *arg0, s32 arg1) {
 
 void *LdBromideViewer_dtor(LdBromideViewer *arg0, s32 arg1) {
 
-    Obj803DFE00V *obj;
+    GnkTaskV *obj;
 
     if (arg0 != NULL) {
-        obj = ((Obj803DFE00V *)arg0->f538);
+        obj = ((GnkTaskV *)arg0->f538);
         arg0->f10 = LdBromideViewer_vtbl;
         if (obj != NULL) {
             obj->m800074F8();
             arg0->f538 = 0;
         }
-        obj = ((Obj803DFE00V *)arg0->f53C);
+        obj = ((GnkTaskV *)arg0->f53C);
         if (obj != NULL) {
             obj->m800074F8();
             arg0->f53C = 0;

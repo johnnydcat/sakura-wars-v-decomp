@@ -129,7 +129,7 @@ typedef struct Obj804026CC_801558B4 {
     f32 f1F4;
 } Obj804026CC_801558B4;
 
-static inline void DeleteSlot55A90(Obj804026CC_801558B4 *self, u32 i) { if (self->f1D4[i]) { delete (Obj803DF4E0V *)self->f1D4[i]; self->f1D4[i] = 0; } }
+static inline void DeleteSlot55A90(Obj804026CC_801558B4 *self, u32 i) { if (self->f1D4[i]) { delete (IzBaseV *)self->f1D4[i]; self->f1D4[i] = 0; } }
 
 void SlgArmsInfoCoop_Kill(Obj804026CC_801558B4 *arg0);
 void SlgArmsInfoCoop_Phase3Pre(Obj804026CC_801558B4 *arg0);
@@ -207,7 +207,7 @@ void SlgArmsInfoCoop_Kill(Obj804026CC_801558B4 *arg0) {
     GnkPrintf(SlgArmsInfoCoopStrings.s24);
     for (i = 0; i < 6; i++) {
         if (arg0->f1D4[i] != 0) {
-            delete (Obj803DF4E0V *)arg0->f1D4[i];
+            delete (IzBaseV *)arg0->f1D4[i];
             arg0->f1D4[i] = 0;
         }
     }
@@ -630,26 +630,26 @@ void SlgArmsInfoCoop_ReleaseNC(Obj804026CC_801558B4 *arg0) {
 
     for (i = 0; i < 7; i++) {
         if (arg0->f194[i] != 0) {
-            delete (Obj803DF4E0V *)arg0->f194[i];
+            delete (IzBaseV *)arg0->f194[i];
             arg0->f194[i] = 0;
         }
     }
 }
 
 void SlgArmsInfoCoop_DeleteSlot(Obj804026CC_801558B4 *arg0,s32 arg1) {
-Obj803DF4E0V *p;
+IzBaseV *p;
 s32 index;
 index=arg1;
-p=(Obj803DF4E0V *)arg0->f60[index];
+p=(IzBaseV *)arg0->f60[index];
 if(p){delete p;arg0->f60[index]=0;}
 index=arg1+5;
-p=(Obj803DF4E0V *)arg0->f60[index];
+p=(IzBaseV *)arg0->f60[index];
 if(p){delete p;arg0->f60[index]=0;}
 index=arg1+10;
-p=(Obj803DF4E0V *)arg0->f60[index];
+p=(IzBaseV *)arg0->f60[index];
 if(p){delete p;arg0->f60[index]=0;}
 index=arg1+15;
-p=(Obj803DF4E0V *)arg0->f60[index];
+p=(IzBaseV *)arg0->f60[index];
 if(p){delete p;arg0->f60[index]=0;}
 }
 

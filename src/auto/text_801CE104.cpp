@@ -112,7 +112,7 @@ static void fn_80197728(S_fn_80197728_801CE104 *arg0) {
     SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 
@@ -466,7 +466,7 @@ void AdvCameraCollision_Phase2Pre(AdvCameraCollision *arg0) {
 
     u8 sp8[8];
     s32 size;
-    Obj803DFE00V *obj;
+    GnkTaskV *obj;
     f32 step;
     GnuDebugConsole *self;
 
@@ -480,7 +480,7 @@ void AdvCameraCollision_Phase2Pre(AdvCameraCollision *arg0) {
         IzMemCopy(arg0->f38, GnuChunkDecoder_GetBuffer(arg0->f4C), size);
         IzHslNode_Init(sp8);
         IzHsl_Setup(sp8, arg0->f38);
-        obj = ((Obj803DFE00V *)arg0->f4C);
+        obj = ((GnkTaskV *)arg0->f4C);
         if (obj != NULL) {
             obj->m800074F8();
             arg0->f4C = NULL;
@@ -565,7 +565,7 @@ IzMtx_CopyTranslate(mat,mat,&trans);
 Vec4Copy_Init(&scale,(arg0->f44-arg0->f3C)/640.0f,(arg0->f48-arg0->f40)/480.0f,0.0f);
 IzMtx_CopyScale((s32)mat,(s32)mat,&scale);
 obj=obj->fB8;
-((Obj803DFE00V *)obj)->m803ABC6C();
+((GnkTaskV *)obj)->m803ABC6C();
 IzMtx_Concat((s32)mat,(s32)mat,obj->f44);
 z=0.0f;w=1.0f;y0=arg2[1];x0=arg2[0];y1=arg2[3];x1=arg2[2];
 Vec4Copy_Set(&points[0],x0,y0,z,w);

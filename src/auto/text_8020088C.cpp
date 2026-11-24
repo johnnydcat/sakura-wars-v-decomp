@@ -54,15 +54,15 @@ void AdvFuro_Init(AdvFuro *arg0) {
 }
 
 void AdvFuro_Release(AdvFuro *arg0, void *) {
-    Obj803DFE00V *obj;
-    Obj803DFE00V *owned;
+    GnkTaskV *obj;
+    GnkTaskV *owned;
 
-    obj = ((Obj803DFE00V *)arg0->f94);
+    obj = ((GnkTaskV *)arg0->f94);
     if (obj != NULL) {
         obj->m800074F8();
         arg0->f94 = 0;
     }
-    owned = ((Obj803DFE00V *)arg0->f98);
+    owned = ((GnkTaskV *)arg0->f98);
     if (owned != NULL) {
         delete owned;
         arg0->f98 = 0;
@@ -207,16 +207,16 @@ extern void MrsUnit_PrintStatus();
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
 __declspec(section ".data") const u32 AdvFuro_CommandTable[0x14] = { 0x1, (u32)&lbl_80574778, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_80574780, 0x0, 0x0, 0x0, 0x10121000, (u32)&lbl_80574788, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_80574790, 0x0, 0x0, 0x0 };
 __declspec(section ".data") u32 AdvFuro_vtbl[0x10] = { 0x0, 0x0, (u32)AdvFuro_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)AdvFuro_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsUnit_SaveHsl, (u32)MrsUnit_PrintStatus };
-static Ptmf_80200CD4 lbl_8040A1C8 = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_CmdStart };
-static Ptmf_80200CD4 lbl_8040A1D4 = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_CmdStop };
-static Ptmf_80200CD4 lbl_8040A1E0 = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_CmdDestroy };
+static Ptmf_80200CD4 AdvFuro_CmdStart_pmf = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_CmdStart };
+static Ptmf_80200CD4 AdvFuro_CmdStop_pmf = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_CmdStop };
+static Ptmf_80200CD4 AdvFuro_CmdDestroy_pmf = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_CmdDestroy };
 
 extern const PmfFn_80200CD4 lbl_803C9750;
 
 void AdvFuro_SInit(void) {
-    ((Ent_80200CD4 *)AdvFuro_CommandTable)[0].fn = *(PmfFn_80200CD4 *)&lbl_8040A1C8;
-    ((Ent_80200CD4 *)AdvFuro_CommandTable)[1].fn = *(PmfFn_80200CD4 *)&lbl_8040A1D4;
-    ((Ent_80200CD4 *)AdvFuro_CommandTable)[2].fn = *(PmfFn_80200CD4 *)&lbl_8040A1E0;
+    ((Ent_80200CD4 *)AdvFuro_CommandTable)[0].fn = *(PmfFn_80200CD4 *)&AdvFuro_CmdStart_pmf;
+    ((Ent_80200CD4 *)AdvFuro_CommandTable)[1].fn = *(PmfFn_80200CD4 *)&AdvFuro_CmdStop_pmf;
+    ((Ent_80200CD4 *)AdvFuro_CommandTable)[2].fn = *(PmfFn_80200CD4 *)&AdvFuro_CmdDestroy_pmf;
     ((Ent_80200CD4 *)AdvFuro_CommandTable)[3].fn = lbl_803C9750;
 }
 

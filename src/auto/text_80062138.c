@@ -62,7 +62,7 @@ void CollMeshHitsEnd(void);
 
 void fn_800619A4(void *arg0);
 
-void fn_80061B38(void *arg0);
+void CollResult_SortList(void *arg0);
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
@@ -158,7 +158,7 @@ s32 CollSphereMesh(void *arg0, void *arg1, s32 arg2, void *arg3)
     }
 
     fn_800619A4(head);
-    fn_80061B38(head);
+    CollResult_SortList(head);
     CollMeshHitsEnd();
   }
   return 1;
@@ -324,7 +324,7 @@ p->f78 = arg1;
 }
 p=next;
 }
-fn_800619A4(arg3);fn_80061B38(arg3);CollMeshHitsEnd();
+fn_800619A4(arg3);CollResult_SortList(arg3);CollMeshHitsEnd();
 }
 return 1;
 }
@@ -382,7 +382,7 @@ s32 CollMeshLine(S80062B5C *arg0, S80060C20 *arg1, s32 arg2, void *arg3) {
  void CollMeshHitsBegin(void *);
  void CollMeshHitsEnd(void);
  void fn_800619A4(void *);
- void fn_80061B38(void *);
+ void CollResult_SortList(void *);
  s32 HyColl_QuerySegment(s32,void *,void *,s32);
  f32 IzVecDistance(void *,void *);
  Vec4_80048EF0 segment[2], copy1,copy2,tmp1,tmp2;
@@ -415,7 +415,7 @@ s32 CollMeshLine(S80062B5C *arg0, S80060C20 *arg1, s32 arg2, void *arg3) {
  p->f70=IzVecDistance(&segment[0],&segment[1])-p->f24;
  p->f78=arg1;
  }
- fn_800619A4(arg3); fn_80061B38(arg3); CollMeshHitsEnd();
+ fn_800619A4(arg3); CollResult_SortList(arg3); CollMeshHitsEnd();
  }
  return 1;
 }

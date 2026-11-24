@@ -76,13 +76,13 @@ typedef struct SysSaveLoadManager {
     u8 p74[0x10];
     s32 f84;
     s32 f88;
-    Obj803DFE00V *f8C;
+    GnkTaskV *f8C;
     s32 f90;
     s32 f94;
     struct T_SysSaveLoadManager_StateMcSave_q *f98;
-    Obj803DFE00V *f9C;
+    GnkTaskV *f9C;
     struct GnkBatchDecrypt *fA0;
-    Obj803DFE00V *fA4;
+    GnkTaskV *fA4;
 } SysSaveLoadManager;
 /* S800D4234_obj: pointer type inferred from use (tinf): SysAfterEnding_ctor:obj */
 #define S800D4234_obj_MEMBERS \
@@ -282,9 +282,9 @@ void SysAfterEnding_State0(SysAfterEnding *arg0) {
 M2C_UNK __ptmf_test(s32);
 s32 SysSaveLoadManager_IsBusy(void); s32 SysSaveLoadManager_GetCaution(void); s32 fn_8000C308(void);
 void *SysMemcardCheck_ctor(void *,s32,s32,s32,s32);
-void *fn_800D992C(void *,s32,s32);
+void *SysOverwriteConfirm_ctor(void *,s32,s32);
 void fn_800DB770(void);
-Obj803ED438_Ptmf tmp1,tmp2,tmp3; Obj803DFE00V *obj; void *p;
+Obj803ED438_Ptmf tmp1,tmp2,tmp3; GnkTaskV *obj; void *p;
 switch(arg0->f4C) {
 case 0: if(SysSaveLoadManager_IsBusy()==0) { arg0->f70= (Obj803ECB10 *)(SysSaveLoadManager_GetCaution()); arg0->f4C=100; } break;
 case 100: tmp1=menuStateD43A0_1; SysSaveLoadBase_StartCmd((s32)arg0,&tmp1,0); arg0->f4C++; break;
@@ -293,10 +293,10 @@ case 200: SysCaution_ReqCmdPrint(arg0->f70,0,83); arg0->f4C++; break;
 case 201: switch(SysCaution_GetResult(arg0->f70)) { case 1: arg0->f4C=300; break; case 2: arg0->f4C=700; break; } break;
 case 700: SysCaution_ReqCmdPrint(arg0->f70,0,86); arg0->f4C++; break;
 case 701: switch(SysCaution_GetResult(arg0->f70)) { case 1: arg0->f4C=1000; break; case 2: arg0->f4C=200; break; } break;
-case 300: obj=((Obj803DFE00V *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } p=GnkTask_New(0x84); if(p) p=SysMemcardCheck_ctor(p,(s32)arg0,(s32)arg0->f70,0,0); arg0->f74_v=p; arg0->f4C++; break;
-case 301: if(!(arg0->f74->f4&0x80000000)) { if(!(arg0->f74->f4&0x40000000)) arg0->f4C=400; else arg0->f4C=200; obj=((Obj803DFE00V *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } } break;
-case 400: obj=((Obj803DFE00V *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } p=GnkTask_New(0x78); if(p) p=fn_800D992C(p,(s32)arg0,(s32)arg0->f70); arg0->f74_v=p; arg0->f4C++; break;
-case 401: if(!(arg0->f74->f4&0x80000000)) { switch(arg0->f74->f74) { case 1: arg0->f4C=500; break; case 2: arg0->f4C=600; break; case 3: arg0->f4C=200; break; default: arg0->f4C=300; break; } obj=((Obj803DFE00V *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } } break;
+case 300: obj=((GnkTaskV *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } p=GnkTask_New(0x84); if(p) p=SysMemcardCheck_ctor(p,(s32)arg0,(s32)arg0->f70,0,0); arg0->f74_v=p; arg0->f4C++; break;
+case 301: if(!(arg0->f74->f4&0x80000000)) { if(!(arg0->f74->f4&0x40000000)) arg0->f4C=400; else arg0->f4C=200; obj=((GnkTaskV *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } } break;
+case 400: obj=((GnkTaskV *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } p=GnkTask_New(0x78); if(p) p=SysOverwriteConfirm_ctor(p,(s32)arg0,(s32)arg0->f70); arg0->f74_v=p; arg0->f4C++; break;
+case 401: if(!(arg0->f74->f4&0x80000000)) { switch(arg0->f74->f74) { case 1: arg0->f4C=500; break; case 2: arg0->f4C=600; break; case 3: arg0->f4C=200; break; default: arg0->f4C=300; break; } obj=((GnkTaskV *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } } break;
 case 500: SysCaution_ReqCmdPrint(arg0->f70,0,40); arg0->f4C++; break;
 case 501: switch(SysCaution_GetResult(arg0->f70)) { case 1: arg0->f4C=600; break; case 2: arg0->f4C=700; break; default: if(fn_8000C308()) arg0->f4C=300; break; } break;
 case 600: tmp2=menuStateD43A0_2; SysSaveLoadBase_StartCmd((s32)arg0,&tmp2,0); arg0->f4C++; break;
@@ -403,7 +403,7 @@ void SysAfterEnding_State2(S800D4C6C *arg0) {
     M2C_UNK SysCaution_ReqCmdClose(s32);
     M2C_UNK GnkSequenceLockHold();
     M2C_UNK GnkHbmDisable(M2C_UNK);
-    void fn_800D65AC();
+    void SysSaveLoadManager_BuildSystemFile();
     s32 GnkGetBufferHeap(M2C_UNK *);
     void SysSaveLoadManager_McSave();
     s32 SysSaveLoadManager_IsBusy(void);
@@ -422,7 +422,7 @@ void SysAfterEnding_State2(S800D4C6C *arg0) {
         arg0->f6C = arg0->f6C + 1;
         break;
     case 1:
-        fn_800D65AC();
+        SysSaveLoadManager_BuildSystemFile();
         arg0->f6C = arg0->f6C + 1;
         break;
     case 2:
@@ -481,21 +481,21 @@ void *SysAfterLongday_ctor(SysAfterLongday *arg0) {
 
 s32 SysSaveLoadManager_IsBusy(void);
 void *SysMemcardCheck_ctor(void *,s32,s32,s32,s32);
-void *fn_800D992C(void *,s32,s32);
+void *SysOverwriteConfirm_ctor(void *,s32,s32);
 
 void SysAfterLongday_State0(SysAfterEnding *arg0) {
 M2C_UNK __ptmf_test(s32);
-Obj803ED438_Ptmf tmp; Obj803DFE00V *obj; void *p;
+Obj803ED438_Ptmf tmp; GnkTaskV *obj; void *p;
 switch(arg0->f4C) {
 case 0: if(SysSaveLoadManager_IsBusy()==0) { arg0->f70= (Obj803ECB10 *)(SysSaveLoadManager_GetCaution()); arg0->f4C=100; } break;
 case 100: SysCaution_ReqCmdPrint(arg0->f70,0,0x57); arg0->f4C++; break;
 case 101: if(SysCaution_GetResult(arg0->f70)) { if(SysCaution_GetResult(arg0->f70)==1) arg0->f4C=300; else arg0->f4C=200; } break;
 case 200: SysCaution_ReqCmdPrint(arg0->f70,0,0x58); arg0->f4C++; break;
 case 201: if(SysCaution_GetResult(arg0->f70)) { if(SysCaution_GetResult(arg0->f70)==1) arg0->f4C=800; else arg0->f4C=100; } break;
-case 300: obj=((Obj803DFE00V *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } p=GnkTask_New(0x84); if(p) p=SysMemcardCheck_ctor(p,(s32)arg0,(s32)arg0->f70,0,0); arg0->f74_v=p; arg0->f4C++; break;
-case 301: if(!(arg0->f74->f4&0x80000000)) { if(!(arg0->f74->f4&0x40000000)) arg0->f4C=400; else arg0->f4C=100; obj=((Obj803DFE00V *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } } break;
-case 400: obj=((Obj803DFE00V *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } p=GnkTask_New(0x78); if(p) p=fn_800D992C(p,(s32)arg0,(s32)arg0->f70); arg0->f74_v=p; arg0->f4C++; break;
-case 401: if(!(arg0->f74->f4&0x80000000)) { switch(arg0->f74->f74) { case 1: arg0->f4C=500; break; case 2: arg0->f4C=600; break; case 3: arg0->f4C=100; break; default: arg0->f4C=300; break; } obj=((Obj803DFE00V *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } } break;
+case 300: obj=((GnkTaskV *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } p=GnkTask_New(0x84); if(p) p=SysMemcardCheck_ctor(p,(s32)arg0,(s32)arg0->f70,0,0); arg0->f74_v=p; arg0->f4C++; break;
+case 301: if(!(arg0->f74->f4&0x80000000)) { if(!(arg0->f74->f4&0x40000000)) arg0->f4C=400; else arg0->f4C=100; obj=((GnkTaskV *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } } break;
+case 400: obj=((GnkTaskV *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } p=GnkTask_New(0x78); if(p) p=SysOverwriteConfirm_ctor(p,(s32)arg0,(s32)arg0->f70); arg0->f74_v=p; arg0->f4C++; break;
+case 401: if(!(arg0->f74->f4&0x80000000)) { switch(arg0->f74->f74) { case 1: arg0->f4C=500; break; case 2: arg0->f4C=600; break; case 3: arg0->f4C=100; break; default: arg0->f4C=300; break; } obj=((GnkTaskV *)arg0->f74); if(obj) { obj->m800074F8(); arg0->f74=0; } } break;
 case 500: SysCaution_ReqCmdPrint(arg0->f70,0,0x28); arg0->f4C++; break;
 case 501: switch(SysCaution_GetResult(arg0->f70)) { case 1: arg0->f4C=600; break; case 2: arg0->f4C=200; break; default: if(fn_8000C308()) arg0->f4C=300; break; } break;
 case 600: tmp=SysAfterLongday_State1_pmf; SysSaveLoadBase_StartCmd((s32)arg0,&tmp,0); arg0->f4C++; break;
@@ -511,7 +511,7 @@ void SysAfterLongday_State1(S800D4C6C *arg0) {
     M2C_UNK SysCaution_ReqCmdClose(s32);
     M2C_UNK GnkSequenceLockHold();
     M2C_UNK GnkHbmDisable(M2C_UNK);
-    void fn_800D65AC();
+    void SysSaveLoadManager_BuildSystemFile();
     s32 GnkGetBufferHeap(M2C_UNK *);
     void SysSaveLoadManager_McSave();
     s32 SysSaveLoadManager_IsBusy(void);
@@ -530,7 +530,7 @@ void SysAfterLongday_State1(S800D4C6C *arg0) {
         arg0->f6C = arg0->f6C + 1;
         break;
     case 1:
-        fn_800D65AC();
+        SysSaveLoadManager_BuildSystemFile();
         arg0->f6C = arg0->f6C + 1;
         break;
     case 2:
@@ -682,12 +682,12 @@ void SysSaveLoadManager_StateVersion(S800D5694 *arg0) {
 
 void SysSaveLoadManager_StateStart(SysSaveLoadManager *arg0) {
 void *GnkTask_New(s32);
-void fn_800D6588(void);
+void SysSaveLoadManager_BuildGameFile(void);
 M2C_UNK SysSaveLoadBase_EndCmd(void*,s32);
 s32 SysHeapAllocRandom(s32,s32);
 
 s32 busy;
-Obj803DFE00V *p;
+GnkTaskV *p;
 T_SysSaveLoadManager_StateStart_value *value;
 s32 *objects;
 s32 i;
@@ -709,8 +709,8 @@ arg0->f88=0;
 value=(T_SysSaveLoadManager_StateStart_value *)(SysHeapAllocRandom(arg0->f84,0x53100));
 arg0->f88=(s32)value;
 if(value) {
-p=(Obj803DFE00V *)(GnkTask_New(0xc8));
-if(p) p=(Obj803DFE00V *)(SysCaution_ctor(p,(s32)arg0,(s32)(lbl_803BA020.s65),(s32)(lbl_803BA020.s74),arg0->f90));
+p=(GnkTaskV *)(GnkTask_New(0xc8));
+if(p) p=(GnkTaskV *)(SysCaution_ctor(p,(s32)arg0,(s32)(lbl_803BA020.s65),(s32)(lbl_803BA020.s74),arg0->f90));
 arg0->f8C=p;
 arg0->f6C++;
 }
@@ -718,7 +718,7 @@ arg0->f6C++;
 break;
 case 1:
 if(arg0->f8C->f4&0x20000000) {
-fn_800D6588();
+SysSaveLoadManager_BuildGameFile();
 SysSaveLoadBase_EndCmd(arg0,0);
 }
 break;
@@ -728,13 +728,13 @@ break;
 M2C_UNK SysSaveLoadBase_EndCmd(void *, s32);
 
 void SysSaveLoadManager_StateEnd(SysSaveLoadManager *arg0) {
-    Obj803DFE00V *temp_r3;
+    GnkTaskV *temp_r3;
 
     if (arg0->f6C == 0) {
         temp_r3 = arg0->fA4;
         if (temp_r3 != NULL) {
             temp_r3->m800074F8();
-            arg0->fA4 = (Obj803DFE00V *)NULL;
+            arg0->fA4 = (GnkTaskV *)NULL;
         }
         if (arg0->f84 != 0 && arg0->f88 != 0) {
             IzHeap_Free(arg0->f84, arg0->f88, 0);
@@ -747,7 +747,7 @@ void SysSaveLoadManager_StateEnd(SysSaveLoadManager *arg0) {
 
 void SysMemCardRequestSave(s32, s32, s32 *, s32 *);
 void SysSaveLoadManager_StateMcSave(SysSaveLoadManager *arg0) {
-    Obj803DFE00V *p;
+    GnkTaskV *p;
     T_SysSaveLoadManager_StateMcSave_q *q;
     u8 *a4;
     s32 v;
@@ -755,8 +755,8 @@ void SysSaveLoadManager_StateMcSave(SysSaveLoadManager *arg0) {
     switch (arg0->f6C) {
     case 0:
         if (arg0->fA4 == NULL) {
-            p = (Obj803DFE00V *)(GnkTask_New(0xB4));
-            if (p != NULL) p = (Obj803DFE00V *)(SysMcIcon_ctor(p, (s32)arg0));
+            p = (GnkTaskV *)(GnkTask_New(0xB4));
+            if (p != NULL) p = (GnkTaskV *)(SysMcIcon_ctor(p, (s32)arg0));
             arg0->fA4 = p;
         }
         arg0->f6C++;
@@ -776,7 +776,7 @@ void SysSaveLoadManager_StateMcSave(SysSaveLoadManager *arg0) {
             IzHeap_Free(v, (s32)arg0->f98, 0);
             arg0->f98 = 0;
         }
-        p = (Obj803DFE00V *)SysHeapAllocRandom(arg0->f94, 0x53100);
+        p = (GnkTaskV *)SysHeapAllocRandom(arg0->f94, 0x53100);
         arg0->f98 = (T_SysSaveLoadManager_StateMcSave_q *)p;
         if (p == NULL) break;
         IzMemCopy((s32)p, arg0->f88, 0x53100);
@@ -796,10 +796,10 @@ void SysSaveLoadManager_StateMcSave(SysSaveLoadManager *arg0) {
             delete (DelObj10 *)p;
             arg0->f9C = 0;
         }
-        p = (Obj803DFE00V *)(GnkNew(0x30));
+        p = (GnkTaskV *)(GnkNew(0x30));
         if (p != NULL) {
             q = arg0->f98;
-            p = (Obj803DFE00V *)(GnkBatchEncrypt_ctor(p, q->f4, (s32)&q->f5, 0x530FB));
+            p = (GnkTaskV *)(GnkBatchEncrypt_ctor(p, q->f4, (s32)&q->f5, 0x530FB));
         }
         arg0->f9C = p;
         arg0->f6C++;
@@ -926,7 +926,7 @@ void SysSaveLoadManager_CmdEnd(s32 arg0) {
 
     extern Obj803ED438_Ptmf SysSaveLoadManager_StateEnd_pmf;
     Obj803ED438_Ptmf tmp;
-    Obj803DFE00V *obj;
+    GnkTaskV *obj;
     SysSaveLoadManager *self = (SysSaveLoadManager *)arg0;
     if (__ptmf_test(arg0 + 0x50) != 0 || self->f84 == 0) {
         GnkTagErrorf(arg0, (void *)lbl_803BA020.sA2);
@@ -938,7 +938,7 @@ void SysSaveLoadManager_CmdEnd(s32 arg0) {
     obj = self->f8C;
     if (obj) {
         obj->m800074F8();
-        self->f8C = (Obj803DFE00V *)NULL;
+        self->f8C = (GnkTaskV *)NULL;
     }
     GnkTagPrintf(arg0, (void *)lbl_803BA020.sB4);
     }
@@ -1005,14 +1005,14 @@ s32 SysSaveLoadManager_GetResult(void) {
     return gSysSaveLoadManager->f64;
 }
 
-extern Obj803DFE00V *lbl_8056FEB4;
+extern GnkTaskV *lbl_8056FEB4;
 
 void SysSaveLoadInit_ctor(void *arg0,s32 arg1,s32 arg2) {
 M2C_UNK GnkTask_ctor2(void *,s32);
 M2C_UNK GnkTagPrintf(s32,void *,...);
 extern u32 SysSaveLoadInit_vtbl[]; extern char lbl_803ED2C0[];
 extern T_lbl_8056FEB0 *gSysSaveLoadManager;
-Obj803DFE00V *old;
+GnkTaskV *old;
 GnkTask *p =(GnkTask *)(GnkTask_New(0x34));
 if(p) {
 GnkTask_ctor2(p,(s32)arg0);
@@ -1022,7 +1022,7 @@ GnkTagPrintf((s32)p,lbl_803ED2C0);
 SysSaveLoadManager_CmdStart((s32)gSysSaveLoadManager,arg1,arg2);
 old=lbl_8056FEB4;
 if(old) lbl_8056FEB4->m800074F8();
-lbl_8056FEB4=(Obj803DFE00V *)p;
+lbl_8056FEB4=(GnkTaskV *)p;
 p->f4|=0x80000000;
 }
 }
@@ -1082,7 +1082,7 @@ s32 SysSaveLoadManager_IsSystemFileLoaded(void) {
     return gSysSaveLoadManager->f70;
 }
 
-void fn_800D6588(void) {
+void SysSaveLoadManager_BuildGameFile(void) {
     M2C_UNK SysSaveLoadManager_GetSaveData(void);
     M2C_UNK SysSaveBuildGameFile(void);
 
@@ -1090,7 +1090,7 @@ void fn_800D6588(void) {
     SysSaveBuildGameFile();
 }
 
-void fn_800D65AC(void) {
+void SysSaveLoadManager_BuildSystemFile(void) {
     M2C_UNK SysSaveLoadManager_GetSaveData(void);
     M2C_UNK SysSaveBuildSystemFile(void);
 
@@ -1108,14 +1108,14 @@ void fn_800D65D0(void) {
     SysSaveLoadManager_SetSystemFileLoaded(1);
 }
 
-void fn_800D65FC(s32 arg0) {
+void SysSaveLoadManager_SavePlayFile(s32 arg0) {
     s32 SysSaveLoadManager_GetSaveData();
     M2C_UNK SysSavePlayFile(s32, s32);
 
     SysSavePlayFile(SysSaveLoadManager_GetSaveData(), arg0);
 }
 
-void fn_800D6630(s32 arg0) {
+void SysSaveLoadManager_PrintPlayFileInfo(s32 arg0) {
     s32 SysSaveLoadManager_GetSaveData();
     M2C_UNK SysMemCardPrintPlayFileInfo(s32, s32);
 
@@ -1133,7 +1133,7 @@ void SysSaveLoadManager_ClearPlaySlot(s32 arg0) {
     temp_r3->f530F4 = 0;
 }
 
-void fn_800D66A0(void) {
+void SysSaveLoadManager_SaveSuspendFile(void) {
     s32 SysIsSlgSequence(void);
     M2C_UNK SysSaveSuspendFile(s32, s32);
     s32 SysSaveLoadManager_GetSaveData(void);
@@ -1143,7 +1143,7 @@ void fn_800D66A0(void) {
     SysSaveSuspendFile(SysSaveLoadManager_GetSaveData(), temp_r31);
 }
 
-void fn_800D66D8(void) {
+void SysSaveLoadManager_PrintSuspendFileInfo(void) {
     M2C_UNK SysSaveLoadManager_GetSaveData(void);
     M2C_UNK SysMemCardPrintSuspendFileInfo(void);
 
@@ -1278,6 +1278,6 @@ extern const Str803BA020 lbl_803BA020 = {
 };
 
 T_lbl_8056FEB0 *gSysSaveLoadManager = 0;
-Obj803DFE00V *lbl_8056FEB4 = 0;
+GnkTaskV *lbl_8056FEB4 = 0;
 
 } /* extern "C" */

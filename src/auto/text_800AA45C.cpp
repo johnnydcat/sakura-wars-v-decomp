@@ -54,20 +54,20 @@ typedef struct GnuChunkDecoder {
     s32 f54;
 } GnuChunkDecoder;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800AAAB8_sp8 T_fn_800AAAB8_sp8;
-typedef struct T_fn_800AB130_pad T_fn_800AB130_pad;
-#define T_fn_800AAAB8_sp8_MEMBERS \
+typedef struct T_GnuDebugConsole_CreateParts_sp8 T_GnuDebugConsole_CreateParts_sp8;
+typedef struct T_GnuDebugConsole_Phase2Pre_pad T_GnuDebugConsole_Phase2Pre_pad;
+#define T_GnuDebugConsole_CreateParts_sp8_MEMBERS \
     u8 p0[0x8]; \
     f32 f8; \
     f32 fC;
-struct T_fn_800AAAB8_sp8 { T_fn_800AAAB8_sp8_MEMBERS };
+struct T_GnuDebugConsole_CreateParts_sp8 { T_GnuDebugConsole_CreateParts_sp8_MEMBERS };
 /* LogChannelDef: one entry of the log channel table GnuDebugConsoleChannelTable */
 typedef struct LogChannelDef { const char *name; s32 enabled; s32 lines; } LogChannelDef;
-#define T_fn_800AB130_pad_MEMBERS \
+#define T_GnuDebugConsole_Phase2Pre_pad_MEMBERS \
     u8 p0[0x48]; \
     u64 f48; \
     u64 f50;
-struct T_fn_800AB130_pad { T_fn_800AB130_pad_MEMBERS };
+struct T_GnuDebugConsole_Phase2Pre_pad { T_GnuDebugConsole_Phase2Pre_pad_MEMBERS };
 extern void *GnuChunkDecoder_vtbl[];
 extern void *GnuLzDecoder_vtbl[];
 
@@ -310,14 +310,14 @@ void GnkLogSetCallback(void (*)());
 void *GnuDebugConsole_dtor(GnuDebugConsole *arg0,s32 arg1) {
 
 extern s32 gGnuDebugConsole;
-Obj803DFE00V *p;
+GnkTaskV *p;
 if(arg0) {
 arg0->f10=GnuDebugConsole_vtbl;
 GnuDebugConsole_Lock(arg0);
 if((void *)gGnuDebugConsole==arg0) {gGnuDebugConsole=0;GnkLogSetCallback(0);}
 GnuDebugConsole_DeleteParts(arg0);
 GnuDebugConsole_Unlock(arg0);
-p=(Obj803DFE00V *)arg0->f5C;
+p=(GnkTaskV *)arg0->f5C;
 if(p) {delete p;arg0->f5C=0;}
 GnkTask_dtor(arg0,0);
 if(arg1>0) GnkTask_Delete(arg0);
@@ -328,11 +328,11 @@ return arg0;
 void GnuDebugConsole_DeleteParts(GnuDebugConsole *arg0) {
 extern s32 gGnuDebugConsoleChannelCount;
 s32 i;
-if(arg0->f34) { delete (Obj803DFE00V *)arg0->f34; arg0->f34=0; }
-if(arg0->f38) { delete (Obj803DFE00V *)arg0->f38; arg0->f38=0; }
-if(arg0->f3C) { delete (Obj803DFE00V *)arg0->f3C; arg0->f3C=0; }
-if(arg0->f4C) { delete (Obj803DFE00V *)arg0->f4C; arg0->f4C=0; }
-if(arg0->f50) { delete (Obj803DFE00V *)arg0->f50; arg0->f50=0; }
+if(arg0->f34) { delete (GnkTaskV *)arg0->f34; arg0->f34=0; }
+if(arg0->f38) { delete (GnkTaskV *)arg0->f38; arg0->f38=0; }
+if(arg0->f3C) { delete (GnkTaskV *)arg0->f3C; arg0->f3C=0; }
+if(arg0->f4C) { delete (GnkTaskV *)arg0->f4C; arg0->f4C=0; }
+if(arg0->f50) { delete (GnkTaskV *)arg0->f50; arg0->f50=0; }
 if(arg0->f40) {
 for(i=0;i<gGnuDebugConsoleChannelCount;i++) GnkDeleteArray((s32)arg0->f40[i].f0);
 GnkDeleteArray((s32)arg0->f40);
@@ -377,7 +377,7 @@ void GnuDebugConsole_CreateParts(GnuDebugConsole *arg0) {
  s32 i;
  GnuDebugConsole_DeleteParts(arg0);
  GnuGetScreenRect(sp8,0);
- T_fn_800AAAB8_sp8 *vT_fn_800AAAB8_sp8 = (T_fn_800AAAB8_sp8 *)sp8;
+ T_GnuDebugConsole_CreateParts_sp8 *vT_fn_800AAAB8_sp8 = (T_GnuDebugConsole_CreateParts_sp8 *)sp8;
  f31=vT_fn_800AAAB8_sp8->f8-72.0f;
  f30=vT_fn_800AAAB8_sp8->fC-72.0f;
  arg0->f44=(s32)(2.0f*(f31/20.0f));
@@ -559,13 +559,13 @@ void GnuDebugConsole_Phase2Pre(GnuDebugConsole *arg0) {
     extern void *gGnkPads[4];
     extern s32 gGnuDebugConsoleChannelCount;
 
-    T_fn_800AB130_pad *pad;
+    T_GnuDebugConsole_Phase2Pre_pad *pad;
     s32 old;
     LogChannel *e;
 
     GnuDebugConsole_Lock(arg0);
     if ((s32)arg0->f4 & 0x2000) {
-        pad = (T_fn_800AB130_pad *)gGnkPads[1];
+        pad = (T_GnuDebugConsole_Phase2Pre_pad *)gGnkPads[1];
         if ((pad->f48 & 0x20800) || arg0->f54 > 0.0f) {
             arg0->f4 |= 0x8000;
         } else {
@@ -837,7 +837,7 @@ void GnuChunkDecoder_Phase2Pre(GnuChunkDecoder *arg0) {
     u32 IzFourCC(u32);
     s32 GnuChunk_IsCompressed(GnuChunkDecoder_f50_2 *);
     u32 GnuChunk_GetDecodedSize(GnuChunkDecoder_f50_2 *);
-    extern Str803B9050 lbl_803B9050;
+    extern Str803B9050 GnuChunkDecoderStrings;
     s32 hdr[4];
     u32 rawSize, rawOffset;
     u32 magic;
@@ -928,7 +928,7 @@ void GnuChunkDecoder_Phase2Pre(GnuChunkDecoder *arg0) {
     case 11:
         obj = arg0->f48;
         if (obj != 0) {
-            delete (Obj803DFE00V *)obj;
+            delete (GnkTaskV *)obj;
         }
         obj = (GnuLzDecoder *)GnkNew(0x2038);
         if (obj != 0) {
@@ -941,7 +941,7 @@ void GnuChunkDecoder_Phase2Pre(GnuChunkDecoder *arg0) {
         }
         arg0->f48 = obj;
         if (obj == 0) {
-            GnkErrorf(lbl_803B9050.s0);
+            GnkErrorf(GnuChunkDecoderStrings.s0);
             goto error;
         }
         arg0->f38++;
@@ -952,7 +952,7 @@ void GnuChunkDecoder_Phase2Pre(GnuChunkDecoder *arg0) {
             return;
         }
         if ((s32)obj->f18 == 0) {
-            GnkErrorf(lbl_803B9050.s12);
+            GnkErrorf(GnuChunkDecoderStrings.s12);
             goto error;
         }
         arg0->f54 += GnuChunk_GetDecodedSize(arg0->f50);
@@ -971,7 +971,7 @@ void GnuChunkDecoder_Phase2Pre(GnuChunkDecoder *arg0) {
             goto state2;
         }
         if (used > (u32)arg0->f40) {
-            GnkErrorf(lbl_803B9050.s1E);
+            GnkErrorf(GnuChunkDecoderStrings.s1E);
             goto error;
         }
         arg0->f38 = 21;
@@ -1016,7 +1016,7 @@ s32 GnuChunkDecoder_GetSize(GnuDebugConsole *arg0) {
 }
 
 void GnuChunkDecoder_Release(GnuChunkDecoder *arg0, void *unused1) {
-    Obj803DFE00V *child = (Obj803DFE00V *)arg0->f48;
+    GnkTaskV *child = (GnkTaskV *)arg0->f48;
 
     if (child != 0) {
         delete child;
@@ -1126,7 +1126,7 @@ extern const void *const GnuDebugConsoleChannelTable[16] = {
     lbl_803B8FB8, 0, (void *)0x00000064, 0
 };
 extern const QuadVtx GnuDebugConsoleBgVertices[4] = { { 0.0f, 0.0f, 0, (s32)0xE0000000 }, { 0.0f, 0.0f, 0, (s32)0xE0000000 }, { 0.0f, 0.0f, 0, (s32)0xE0000000 }, { 0.0f, 0.0f, 0, (s32)0xE0000000 } };
-__declspec(section ".rodata") Str803B9050 lbl_803B9050 = {
+__declspec(section ".rodata") Str803B9050 GnuChunkDecoderStrings = {
     "Fail Create Batch",
     "Fail Decode",
     "IzChunk:Buffer Over Run"

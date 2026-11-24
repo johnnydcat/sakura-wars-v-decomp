@@ -358,42 +358,42 @@ void HyDebugViewer_DrawRectScaled(s32 arg0,s32 arg1,s32 arg2,u32 arg3,u32 arg4,s
 }
 
 /* .rodata: name tables (ROM order) */
-const char lbl_803D8840[] = "Other Type";
-const char lbl_803D8850[12][14] = { "RGBA_5551", "RGBA_8888", "RGB_888", "ARGB_8888", "ARGB_4444", "ARGB_1555", "RGB_565", "General 8bit", "General 16bit", "General 24bit", "General 32bit", "XRGB_8888" };
-const char lbl_803D88F8[5][10] = { "RAW", "INDEX_4", "INDEX_8", "PALETTE_4", "PALETTE_8" };
-const char lbl_803D8930[5][16] = { "INTERLEAVED", "TWIDDLED", "RASTER", "MPEG MACROBLOCK", "SWIZZLED" };
-const char lbl_803D8980[2][8] = { "Single", "Double" };
-const char lbl_803D8990[5][13] = { "PS2FIXFONT_H", "PS2FIXFONT_L", "FRAME_BUFFER", "LOCAL_BUFFER", "MEMORY_REFER" };
+const char HyDebugViewerOtherTypeName[] = "Other Type";
+const char HyDebugViewerColorFormatNames[12][14] = { "RGBA_5551", "RGBA_8888", "RGB_888", "ARGB_8888", "ARGB_4444", "ARGB_1555", "RGB_565", "General 8bit", "General 16bit", "General 24bit", "General 32bit", "XRGB_8888" };
+const char HyDebugViewerPixelFormatNames[5][10] = { "RAW", "INDEX_4", "INDEX_8", "PALETTE_4", "PALETTE_8" };
+const char HyDebugViewerOrderNames[5][16] = { "INTERLEAVED", "TWIDDLED", "RASTER", "MPEG MACROBLOCK", "SWIZZLED" };
+const char HyDebugViewerBufferNames[2][8] = { "Single", "Double" };
+const char HyDebugViewerSpecialNames[5][13] = { "PS2FIXFONT_H", "PS2FIXFONT_L", "FRAME_BUFFER", "LOCAL_BUFFER", "MEMORY_REFER" };
 
 u8 *HyDebugViewer_ColorFormatName(s32 arg0) {
 
     switch ((u8) arg0) {
     case 1:
-        return (u8 *)lbl_803D8850[0];
+        return (u8 *)HyDebugViewerColorFormatNames[0];
     case 2:
-        return (u8 *)lbl_803D8850[1];
+        return (u8 *)HyDebugViewerColorFormatNames[1];
     case 3:
-        return (u8 *)lbl_803D8850[2];
+        return (u8 *)HyDebugViewerColorFormatNames[2];
     case 4:
-        return (u8 *)lbl_803D8850[3];
+        return (u8 *)HyDebugViewerColorFormatNames[3];
     case 5:
-        return (u8 *)lbl_803D8850[4];
+        return (u8 *)HyDebugViewerColorFormatNames[4];
     case 6:
-        return (u8 *)lbl_803D8850[5];
+        return (u8 *)HyDebugViewerColorFormatNames[5];
     case 7:
-        return (u8 *)lbl_803D8850[6];
+        return (u8 *)HyDebugViewerColorFormatNames[6];
     case 0x10:
-        return (u8 *)lbl_803D8850[7];
+        return (u8 *)HyDebugViewerColorFormatNames[7];
     case 0x11:
-        return (u8 *)lbl_803D8850[8];
+        return (u8 *)HyDebugViewerColorFormatNames[8];
     case 0x12:
-        return (u8 *)lbl_803D8850[9];
+        return (u8 *)HyDebugViewerColorFormatNames[9];
     case 0x13:
-        return (u8 *)lbl_803D8850[10];
+        return (u8 *)HyDebugViewerColorFormatNames[10];
     case 8:
-        return (u8 *)lbl_803D8850[11];
+        return (u8 *)HyDebugViewerColorFormatNames[11];
     default:
-        return (u8 *)lbl_803D8840;
+        return (u8 *)HyDebugViewerOtherTypeName;
     }
 }
 
@@ -405,17 +405,17 @@ u8 *HyDebugViewer_PixelFormatName(u32 arg0) {
 
     switch (arg0 & 0xF00) {
     case 0x0:
-        return (u8 *)lbl_803D88F8[0];
+        return (u8 *)HyDebugViewerPixelFormatNames[0];
     case 0x100:
-        return (u8 *)lbl_803D88F8[1];
+        return (u8 *)HyDebugViewerPixelFormatNames[1];
     case 0x200:
-        return (u8 *)lbl_803D88F8[2];
+        return (u8 *)HyDebugViewerPixelFormatNames[2];
     case 0x800:
-        return (u8 *)lbl_803D88F8[3];
+        return (u8 *)HyDebugViewerPixelFormatNames[3];
     case 0x900:
-        return (u8 *)lbl_803D88F8[4];
+        return (u8 *)HyDebugViewerPixelFormatNames[4];
     default:
-        return (u8 *)lbl_803D8840;
+        return (u8 *)HyDebugViewerOtherTypeName;
     }
 }
 
@@ -423,17 +423,17 @@ u8 *HyDebugViewer_OrderName(u32 arg0) {
 
     switch (arg0 & 0xF000) {
     case 0x0:
-        return (u8 *)lbl_803D8930[0];
+        return (u8 *)HyDebugViewerOrderNames[0];
     case 0x1000:
-        return (u8 *)lbl_803D8930[1];
+        return (u8 *)HyDebugViewerOrderNames[1];
     case 0x2000:
-        return (u8 *)lbl_803D8930[2];
+        return (u8 *)HyDebugViewerOrderNames[2];
     case 0x3000:
-        return (u8 *)lbl_803D8930[3];
+        return (u8 *)HyDebugViewerOrderNames[3];
     case 0x4000:
-        return (u8 *)lbl_803D8930[4];
+        return (u8 *)HyDebugViewerOrderNames[4];
     default:
-        return (u8 *)lbl_803D8840;
+        return (u8 *)HyDebugViewerOtherTypeName;
     }
 }
 
@@ -441,11 +441,11 @@ u8 *HyDebugViewer_BufferName(u32 arg0) {
 
     switch (arg0 & 0xF0000) {
     case 0x0:
-        return (u8 *)lbl_803D8980[0];
+        return (u8 *)HyDebugViewerBufferNames[0];
     case 0x10000:
-        return (u8 *)lbl_803D8980[1];
+        return (u8 *)HyDebugViewerBufferNames[1];
     default:
-        return (u8 *)lbl_803D8840;
+        return (u8 *)HyDebugViewerOtherTypeName;
     }
 }
 
@@ -453,24 +453,24 @@ u8 *HyDebugViewer_SpecialName(u32 arg0) {
 
     switch (arg0 & 0xFF000000) {
     case 0xF2000000:
-        return (u8 *)lbl_803D8990[2];
+        return (u8 *)HyDebugViewerSpecialNames[2];
     case 0xF3000000:
-        return (u8 *)lbl_803D8990[3];
+        return (u8 *)HyDebugViewerSpecialNames[3];
     case 0xF4000000:
-        return (u8 *)lbl_803D8990[4];
+        return (u8 *)HyDebugViewerSpecialNames[4];
     default:
-        return (u8 *)lbl_803D8840;
+        return (u8 *)HyDebugViewerOtherTypeName;
     }
 }
 
 void *HyDebugViewer_SvrColorName(void) {
 
-    return (void *)lbl_803D8840;
+    return (void *)HyDebugViewerOtherTypeName;
 }
 
 void *HyDebugViewer_SvrTypeName(void) {
 
-    return (void *)lbl_803D8840;
+    return (void *)HyDebugViewerOtherTypeName;
 }
 
 u8 *HyDebugViewer_BlendName(u32 arg0) {
@@ -491,7 +491,7 @@ u8 *HyDebugViewer_BlendName(u32 arg0) {
     case 7:
         return (u8 *)HyDebugViewerBlendNames[7];
     default:
-        return (u8 *)lbl_803D8840;
+        return (u8 *)HyDebugViewerOtherTypeName;
     }
 }
 
@@ -505,20 +505,20 @@ u8 *HyDebugViewer_FilterName(u32 arg0) {
     case 3:
         return (u8 *)HyDebugViewerFilterNames[2];
     default:
-        return (u8 *)lbl_803D8840;
+        return (u8 *)HyDebugViewerOtherTypeName;
     }
 }
 
 #pragma push
 #pragma pool_strings off
-char *lbl_8056FAB8[2] = { "Resident", "Dynamic" };
+char *HyDebugViewerResidentNames[2] = { "Resident", "Dynamic" };
 #pragma pop
 
 s32 HyDebugViewer_ResidentName(s32 arg0) {
     if (arg0 != 0) {
-        return (s32)lbl_8056FAB8[0];
+        return (s32)HyDebugViewerResidentNames[0];
     }
-    return (s32)lbl_8056FAB8[1];
+    return (s32)HyDebugViewerResidentNames[1];
 }
 
 void *HyDebugViewer_dtor(void *arg0, s32 arg1);

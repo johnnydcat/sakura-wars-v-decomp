@@ -94,11 +94,11 @@ struct VEntry {
     virtual void v06(s32 arg);
 };
 
-M2C_UNK fn_8001B480(s32, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
-M2C_UNK fn_8001B8D0(s32, s32, s32, s8);
+M2C_UNK AbkPlayer_ChangeCurrentTexture(s32, s32, s32, s8);
 
 
 extern Obj803ED438_Ptmf SysOption_State1_pmf;
@@ -277,18 +277,18 @@ else if(bits&0x40000000) v=(T_LdPotInput_Phase2Pre_v *)fn_800E9BBC(arg0);
 if(((s32)v)!=-1) fn_800E9CA8(arg0,((s32)v));
 break;
 case 4:
-fn_8001B480((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),2);
-fn_8001B480((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f40),3);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),2);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f40),3);
 arg0->f40=arg0->f3C;
 arg0->f34=3;break;
 case 5:
 if(arg0->f50>0) {arg0->f50--;break;}
-fn_8001B480((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),4);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),4);
 arg0->f34=3;
 arg0->f50=0;break;
 case 6:
 fn_800EA140(arg0,1);
-fn_8001B480((s32)arg0->f48,6,1,13);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f48,6,1,13);
 arg0->f48->v01(6);
 arg0->f48->v06(6);
 bits=arg0->f4;
@@ -314,7 +314,7 @@ if(-1.0f!=arg0->f38) {
 arg0->f38-=(f32)(u32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 if(arg0->f38<=0.0f) {
 arg0->f38=-1.0f;
-fn_8001B480((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),2);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),2);
 }
 }
 if(((void*)arg0->f48)) {
@@ -484,12 +484,12 @@ s32 fn_800E9C28(LdPotInput *arg0) {
 void fn_800E9CA8(LdPotInput *arg0, s32 arg1);
 
 void fn_800E9CA8(LdPotInput *arg0, s32 arg1) {
-    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
     void LdPotInput_SetHelpText(LdPotInput *, s32);
     s32 v;
 
     if (arg0->f40 != arg1) {
-        fn_8001B480((s32)arg0->f48, 2, 1, fn_800E9A48((s32) arg0, arg1));
+        AbkPlayer_SetCurrentMomlistId((s32)arg0->f48, 2, 1, fn_800E9A48((s32) arg0, arg1));
         arg0->f34 = 4;
         v = -1;
         switch (arg0->f3C) {
@@ -538,16 +538,16 @@ add: {
 if(arg0->f54>12){SysRequestAdvSE(3,0,0);return;}
 SysRequestAdvSE(1,0,0);
 ((LdPotInput *)(arg0->f54 + (s32)arg0))->f58[-1]=fn_800E9A48((s32)arg0,arg0->f3C);
-fn_8001B480((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),2);
-fn_8001B8D0((s32)arg0->f48,4,arg0->f54,(s8)fn_800E9A48((s32)arg0,arg0->f3C));
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),2);
+AbkPlayer_ChangeCurrentTexture((s32)arg0->f48,4,arg0->f54,(s8)fn_800E9A48((s32)arg0,arg0->f3C));
 
 arg0->f48->v03(7,1);
 
-fn_8001B480((s32)arg0->f48,7,1,arg0->f54);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f48,7,1,arg0->f54);
 if(++arg0->f54>12) {
 arg0->f3C=12;fn_800E9CA8(arg0,12);arg0->f38=-1.0f;return;
 }
-fn_8001B480((s32)arg0->f48,5,1,arg0->f54);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f48,5,1,arg0->f54);
 
 arg0->f48->v06(6);
 
@@ -559,10 +559,10 @@ return;
 remove: {
 if(--arg0->f54<=0){SysRequestAdvSE(3,0,0);arg0->f54=1;return;}
 SysRequestAdvSE(2,0,0);
-if(arg2==0) fn_8001B480((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),2);
-fn_8001B480((s32)arg0->f48,4,arg0->f54,2);
-fn_8001B8D0((s32)arg0->f48,4,arg0->f54,0);
-fn_8001B480((s32)arg0->f48,5,1,arg0->f54);
+if(arg2==0) AbkPlayer_SetCurrentMomlistId((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),2);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f48,4,arg0->f54,2);
+AbkPlayer_ChangeCurrentTexture((s32)arg0->f48,4,arg0->f54,0);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f48,5,1,arg0->f54);
 
 arg0->f48->v06(6);
 
@@ -570,7 +570,7 @@ arg0->f48->v03(6,1);
 
 arg0->f48->v03(7,1);
 
-fn_8001B480((s32)arg0->f48,7,1,arg0->f54);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f48,7,1,arg0->f54);
 if(arg2==0){arg0->f34=5;arg0->f38=29.0f;}else arg0->f34=3;
 arg0->f50=3;
 return;
@@ -580,11 +580,11 @@ if(arg0->f54<=12){SysRequestAdvSE(3,0,0);LdPotInput_SetHelpText(arg0,9);return;}
 if(((s32 (*)(void))LdPotInput_ApplyPassword)()==0){SysRequestAdvSE(1,0,0);arg0->f34=7;arg0->f50=0;return;}
 SysRequestAdvSE(15,0,0);
 arg0->f4|=0x20000000;
-fn_8001B480((s32)arg0->f48,2,1,16);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f48,2,1,16);
 
 arg0->f48->v01(2);
 
-fn_8001B480((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),4);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),4);
 arg0->f34=6;arg0->f50=60;
 return;
 }
@@ -598,12 +598,12 @@ SysRequestAdvSE(2,0,0);fn_800EA140(arg0,arg2);arg0->f34=9;arg0->f50=28;
 void fn_800EA140(LdPotInput *arg0, s32 arg1);
 
 void fn_800EA140(LdPotInput *arg0, s32 arg1) {
-    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
     s32 fn_800E9A48(s32, s32);
     void GnuTextBuf_Restart(void *, s32);
     s32 i;
 
-    fn_8001B480((s32)arg0->f48, 1, 1, 1);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f48, 1, 1, 1);
     if (arg1 == 0) {
         switch (arg0->f3C) {
         case 0:
@@ -616,18 +616,18 @@ void fn_800EA140(LdPotInput *arg0, s32 arg1) {
         case 8:
         case 9:
         case 10:
-            fn_8001B480((s32)arg0->f48, 2, 1, 0xF);
+            AbkPlayer_SetCurrentMomlistId((s32)arg0->f48, 2, 1, 0xF);
             break;
         case 5:
         case 11:
         case 12:
-            fn_8001B480((s32)arg0->f48, 2, 1, 0x10);
+            AbkPlayer_SetCurrentMomlistId((s32)arg0->f48, 2, 1, 0x10);
             break;
         }
     }
-    fn_8001B480((s32)arg0->f48, 3, fn_800E9A48((s32) arg0, arg0->f3C), 1);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f48, 3, fn_800E9A48((s32) arg0, arg0->f3C), 1);
     for (i = 0; i < 0xC; i++) {
-        fn_8001B480((s32)arg0->f48, 4, i + 1, 1);
+        AbkPlayer_SetCurrentMomlistId((s32)arg0->f48, 4, i + 1, 1);
     }
     GnuTextBuf_Restart(arg0->f64, 0);
 }

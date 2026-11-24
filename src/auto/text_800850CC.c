@@ -7,8 +7,8 @@
 /* structs of this unit (struct conversion, hgen) */
 /* T_VariantFloat86A50_p: first parameter of VariantFloat86A50 */
 typedef struct T_VariantFloat86A50_p { u8 p0[0x3C]; union { f32 f3C; s32 f3C_1; }; u8 p40[0xC]; s32 f4C; } T_VariantFloat86A50_p;
-/* S800850CC: first parameter of MrsScrCmd_PlaneCreate, MrsScrCmd_PlaneSearch */
-typedef struct S800850CC {
+/* T_MrsScrCmd_PlaneCreate_arg0: first parameter of MrsScrCmd_PlaneCreate, MrsScrCmd_PlaneSearch */
+typedef struct T_MrsScrCmd_PlaneCreate_arg0 {
     u8 p0[0x10];
     s32 f10;
     union { s32 f14; f32 f14_f; };
@@ -18,31 +18,31 @@ typedef struct S800850CC {
     u8 p2C[0xC];
     s32 f38;
     union { s32 f3C; f32 f3C_f; };
-    struct S800852C8_obj *f40;
+    struct T_MrsScrCmd_PlaneLoad_obj *f40;
     u8 p44[0x8];
     s32 f4C;
     union { s32 f50; f32 f50_f; };
-    struct S800852C8_obj *f54;
+    struct T_MrsScrCmd_PlaneLoad_obj *f54;
     u8 p58[0x8];
     s32 f60;
     union { s32 f64; f32 f64_f; };
     u8 p68[0xC];
     s32 f74;
     union { f32 f78; s32 f78_s; };
-    struct S800852C8_obj *f7C;
+    struct T_MrsScrCmd_PlaneLoad_obj *f7C;
     u8 p80[0x8];
     s32 f88;
     union { s32 f8C; f32 f8C_f; };
-    struct S800852C8_obj *f90;
+    struct T_MrsScrCmd_PlaneLoad_obj *f90;
     u8 p94[0x8];
     s32 f9C;
     u8 pA0[0x1F4];
-    struct S80087D74_f294 *f294;
+    struct T_MrsScrCmd_EffectPut_arg0_f294 *f294;
     s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC];
     u16 f2BC;
-} S800850CC;
-/* S800852C8: first parameter of MrsScrCmd_PlaneLoad, MrsScrCmd_LoadLipsync, MrsScrCmd_Bgm */
-typedef struct S800852C8 {
+} T_MrsScrCmd_PlaneCreate_arg0;
+/* T_MrsScrCmd_PlaneLoad_arg0: first parameter of MrsScrCmd_PlaneLoad, MrsScrCmd_LoadLipsync, MrsScrCmd_Bgm */
+typedef struct T_MrsScrCmd_PlaneLoad_arg0 {
     u8 p0[0x14];
     union { s32 f14; f32 f14_f; };
     u8 p18[0xC];
@@ -56,14 +56,14 @@ typedef struct S800852C8 {
     u8 p68[0xC];
     s32 f74;
     union { s32 f78; f32 f78_f; };
-    struct S800852C8_obj *f7C;
+    struct T_MrsScrCmd_PlaneLoad_obj *f7C;
     u8 p80[0x8];
     s32 f88;
     union { s32 f8C; f32 f8C_f; };
     u8 p90[0xC];
     s32 f9C;
     u8 pA0[0x1F4];
-    struct S8008578C_f294 *f294;
+    struct T_MrsScrCmd_AlphaFade_arg0_f294 *f294;
     s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC];
     u16 f2BC;
     u8 p2BE[0x2];
@@ -71,52 +71,52 @@ typedef struct S800852C8 {
     u8 p2C4[0x8];
     s32 f2CC;
     s32 f2D0;
-} S800852C8;
-/* S800856A4: first parameter of MrsScrCmd_PlaneCue; merged: S80088704, S80088CD0, S8008A074, S8008A1B0, S8008A230 */
-typedef struct S800856A4 {
+} T_MrsScrCmd_PlaneLoad_arg0;
+/* T_MrsScrCmd_PlaneCue_arg0: first parameter of MrsScrCmd_PlaneCue; merged: S80088704, S80088CD0, S8008A074, S8008A1B0, S8008A230 */
+typedef struct T_MrsScrCmd_PlaneCue_arg0 {
     u8 p0[0x14];
     union {
         Variant f14[34];
         struct { u8 p14[0x288]; Variant f29C; /* the command's result */ };
     };
     u16 f2BC;
-} S800856A4;
-/* S8008578C: first parameter of MrsScrCmd_AlphaFade */
-#define S8008578C_MEMBERS \
+} T_MrsScrCmd_PlaneCue_arg0;
+/* T_MrsScrCmd_AlphaFade_arg0: first parameter of MrsScrCmd_AlphaFade */
+#define T_MrsScrCmd_AlphaFade_arg0_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
     union { s32 f14; f32 f14_f; }; \
     u8 p18[0xC]; \
     s32 f24; \
     s32 f28; \
-    struct S800852C8_obj *f2C; \
+    struct T_MrsScrCmd_PlaneLoad_obj *f2C; \
     u8 p30[0x8]; \
     s32 f38; \
     s32 f3C; \
-    struct S800852C8_obj *f40; \
+    struct T_MrsScrCmd_PlaneLoad_obj *f40; \
     u8 p44[0x8]; \
     s32 f4C; \
     u8 p50[0x244]; \
-    struct S8008578C_f294 *f294; \
+    struct T_MrsScrCmd_AlphaFade_arg0_f294 *f294; \
     s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC]; \
     u16 f2BC; \
     u8 p2BE[0x2]; \
     s32 f2C0;
-typedef struct S8008578C { S8008578C_MEMBERS } S8008578C;
-/* S800850CC: first parameter of MrsScrCmd_SetPlanePosition, MrsScrCmd_SetPlaneCenter, MrsScrCmd_SetPlaneScale */
-/* S80088A6C: first parameter of MrsScrCmd_SetPlaneRotation */
-typedef struct S80088A6C {
+typedef struct T_MrsScrCmd_AlphaFade_arg0 { T_MrsScrCmd_AlphaFade_arg0_MEMBERS } T_MrsScrCmd_AlphaFade_arg0;
+/* T_MrsScrCmd_PlaneCreate_arg0: first parameter of MrsScrCmd_SetPlanePosition, MrsScrCmd_SetPlaneCenter, MrsScrCmd_SetPlaneScale */
+/* T_MrsScrCmd_PackEffectMomListId_arg0: first parameter of MrsScrCmd_SetPlaneRotation */
+typedef struct T_MrsScrCmd_PackEffectMomListId_arg0 {
     u8 p0[0x10];
     s32 f10;
     union { s32 f14; f32 f14_f; };
     u8 p18[0xC];
     s32 f24;
     union { s32 f28; f32 f28_f; };
-    struct S800852C8_obj *f2C;
+    struct T_MrsScrCmd_PlaneLoad_obj *f2C;
     u8 p30[0x8];
     s32 f38;
     union { s32 f3C; f32 f3C_f; };
-    struct S800852C8_obj *f40;
+    struct T_MrsScrCmd_PlaneLoad_obj *f40;
     u8 p44[0x8];
     s32 f4C;
     union { s32 f50; f32 f50_f; };
@@ -132,24 +132,24 @@ typedef struct S80088A6C {
     u8 p90[0xC];
     s32 f9C;
     u8 pA0[0x1F4];
-    struct S80087D74_f294 *f294;
+    struct T_MrsScrCmd_EffectPut_arg0_f294 *f294;
     s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC];
     u16 f2BC;
-} S80088A6C;
-/* S800850CC: first parameter of MrsScrCmd_SetPlaneColor */
-/* S80088A6C: first parameter of MrsScrCmd_SetPlaneBlend */
-/* S80086E2C: first parameter of MrsScrCmd_SetPlanePriority */
-typedef struct S80086E2C {
+} T_MrsScrCmd_PackEffectMomListId_arg0;
+/* T_MrsScrCmd_PlaneCreate_arg0: first parameter of MrsScrCmd_SetPlaneColor */
+/* T_MrsScrCmd_PackEffectMomListId_arg0: first parameter of MrsScrCmd_SetPlaneBlend */
+/* T_MrsScrCmd_SetPlanePriority_arg0: first parameter of MrsScrCmd_SetPlanePriority */
+typedef struct T_MrsScrCmd_SetPlanePriority_arg0 {
     u8 p0[0x10];
     s32 f10;
     Variant f14[32];
-    struct S80087D74_f294 *f294;
+    struct T_MrsScrCmd_EffectPut_arg0_f294 *f294;
     s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC];
     u16 f2BC;
-} S80086E2C;
-/* S80086E2C: first parameter of MrsScrCmd_SetPlaneSmall */
-/* S800871F8: first parameter of MrsScrCmd_GetPlaneParam */
-typedef struct S800871F8 {
+} T_MrsScrCmd_SetPlanePriority_arg0;
+/* T_MrsScrCmd_SetPlanePriority_arg0: first parameter of MrsScrCmd_SetPlaneSmall */
+/* T_MrsScrCmd_GetPlaneParam_arg0: first parameter of MrsScrCmd_GetPlaneParam */
+typedef struct T_MrsScrCmd_GetPlaneParam_arg0 {
     u8 p0[0x10];
     s32 f10;
     Variant f14[1];
@@ -177,30 +177,30 @@ typedef struct S800871F8 {
     s32 f2C0;
     u8 p2C4[0x8];
     s32 f2CC;
-} S800871F8;
-/* S80087D74: first parameter of MrsScrCmd_EffectPut */
-typedef struct S80087D74 {
+} T_MrsScrCmd_GetPlaneParam_arg0;
+/* T_MrsScrCmd_EffectPut_arg0: first parameter of MrsScrCmd_EffectPut */
+typedef struct T_MrsScrCmd_EffectPut_arg0 {
     u8 p0[0x10];
     s32 f10;
     Variant f14[3];
     s32 f50;
-    struct S800852C8_obj *f54;
+    struct T_MrsScrCmd_PlaneLoad_obj *f54;
     u8 p58[0x8];
     s32 f60;
     s32 f64;
-    struct S800852C8_obj *f68;
+    struct T_MrsScrCmd_PlaneLoad_obj *f68;
     u8 p6C[0x8];
     s32 f74;
     u8 p78[0x21C];
-    struct S80087D74_f294 *f294;
+    struct T_MrsScrCmd_EffectPut_arg0_f294 *f294;
     s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC];
     u16 f2BC;
     u8 p2BE[0x2];
     s32 f2C0;
-} S80087D74;
-/* S80088A6C: first parameter of MrsScrCmd_EffectErase, MrsScrCmd_EffectRelease, MrsScrCmd_BgmLoad, MrsScrCmd_Vibrate */
-/* S800882E8: first parameter of MrsScrCmd_EffectPrepare, MrsScrCmd_Capture, MrsScrCmd_BgmPlay */
-typedef struct S800882E8 {
+} T_MrsScrCmd_EffectPut_arg0;
+/* T_MrsScrCmd_PackEffectMomListId_arg0: first parameter of MrsScrCmd_EffectErase, MrsScrCmd_EffectRelease, MrsScrCmd_BgmLoad, MrsScrCmd_Vibrate */
+/* T_MrsScrCmd_EffectPrepare_arg0: first parameter of MrsScrCmd_EffectPrepare, MrsScrCmd_Capture, MrsScrCmd_BgmPlay */
+typedef struct T_MrsScrCmd_EffectPrepare_arg0 {
     u8 p0[0x14];
     union {
         Variant f14[34];
@@ -209,66 +209,66 @@ typedef struct S800882E8 {
     u16 f2BC;
     u8 p2BE[0x2];
     s32 f2C0;
-} S800882E8;
-/* S80088A6C: first parameter of MrsScrCmd_EffectMomListId */
-/* S80088A6C: first parameter of MrsScrCmd_EffectStartBranch, MrsScrCmd_PackEffectErase, MrsScrCmd_PadGet, MrsScrCmd_Blur, MrsScrCmd_Mosaic, MrsScrCmd_SlideNcErase */
-/* S80088A6C: first parameter of MrsScrCmd_PackEffectMomListId, MrsScrCmd_ActionCreate */
-/* S800891A8: first parameter of MrsScrCmd_FaceChange */
-typedef struct S800891A8 {
+} T_MrsScrCmd_EffectPrepare_arg0;
+/* T_MrsScrCmd_PackEffectMomListId_arg0: first parameter of MrsScrCmd_EffectMomListId */
+/* T_MrsScrCmd_PackEffectMomListId_arg0: first parameter of MrsScrCmd_EffectStartBranch, MrsScrCmd_PackEffectErase, MrsScrCmd_PadGet, MrsScrCmd_Blur, MrsScrCmd_Mosaic, MrsScrCmd_SlideNcErase */
+/* T_MrsScrCmd_PackEffectMomListId_arg0: first parameter of MrsScrCmd_PackEffectMomListId, MrsScrCmd_ActionCreate */
+/* T_MrsScrCmd_FaceRequest_arg0: first parameter of MrsScrCmd_FaceChange */
+typedef struct T_MrsScrCmd_FaceRequest_arg0 {
     u8 p0[0x10];
     s32 f10;
     Variant f14[2];
     s32 f3C;
-    struct S800852C8_obj *f40;
+    struct T_MrsScrCmd_PlaneLoad_obj *f40;
     u8 p44[0x8];
     s32 f4C;
     s32 f50;
-    struct S800852C8_obj *f54;
+    struct T_MrsScrCmd_PlaneLoad_obj *f54;
     u8 p58[0x8];
     s32 f60;
     s32 f64;
-    struct S800852C8_obj *f68;
+    struct T_MrsScrCmd_PlaneLoad_obj *f68;
     u8 p6C[0x8];
     s32 f74;
     u8 p78[0x21C];
-    struct S8008578C_f294 *f294;
+    struct T_MrsScrCmd_AlphaFade_arg0_f294 *f294;
     s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC];
     u16 f2BC;
     u8 p2BE[0x2];
     s32 f2C0;
-} S800891A8;
-/* S800891A8: first parameter of MrsScrCmd_FaceRequest */
-/* S800891A8: first parameter of MrsScrCmd_Wipe */
-/* S800852C8: first parameter of MrsScrCmd_Wait, MrsScrCmd_ActionWait, MrsScrCmd_ActionKill */
-/* S8008578C: first parameter of MrsScrCmd_BgmOff */
-/* S80088A6C: first parameter of MrsScrCmd_BgmVolume */
-/* S800850CC: first parameter of MrsScrCmd_ActionAddPlane */
-/* S80088A6C: first parameter of MrsScrCmd_ActionSetKey */
-/* S80088A6C: first parameter of MrsScrCmd_ActionBegin */
-/* S80088A6C: first parameter of MrsScrCmd_Smooth */
-/* S800871F8: first parameter of MrsScrCmd_Shake */
-/* S800852C8: first parameter of MrsScrCmd_SlideNcShow */
-/* S800852C8: first parameter of MrsScrCmd_SlideNcScroll */
-/* S800891A8: first parameter of MrsScrCmd_SlideNcExec */
+} T_MrsScrCmd_FaceRequest_arg0;
+/* T_MrsScrCmd_FaceRequest_arg0: first parameter of MrsScrCmd_FaceRequest */
+/* T_MrsScrCmd_FaceRequest_arg0: first parameter of MrsScrCmd_Wipe */
+/* T_MrsScrCmd_PlaneLoad_arg0: first parameter of MrsScrCmd_Wait, MrsScrCmd_ActionWait, MrsScrCmd_ActionKill */
+/* T_MrsScrCmd_AlphaFade_arg0: first parameter of MrsScrCmd_BgmOff */
+/* T_MrsScrCmd_PackEffectMomListId_arg0: first parameter of MrsScrCmd_BgmVolume */
+/* T_MrsScrCmd_PlaneCreate_arg0: first parameter of MrsScrCmd_ActionAddPlane */
+/* T_MrsScrCmd_PackEffectMomListId_arg0: first parameter of MrsScrCmd_ActionSetKey */
+/* T_MrsScrCmd_PackEffectMomListId_arg0: first parameter of MrsScrCmd_ActionBegin */
+/* T_MrsScrCmd_PackEffectMomListId_arg0: first parameter of MrsScrCmd_Smooth */
+/* T_MrsScrCmd_GetPlaneParam_arg0: first parameter of MrsScrCmd_Shake */
+/* T_MrsScrCmd_PlaneLoad_arg0: first parameter of MrsScrCmd_SlideNcShow */
+/* T_MrsScrCmd_PlaneLoad_arg0: first parameter of MrsScrCmd_SlideNcScroll */
+/* T_MrsScrCmd_FaceRequest_arg0: first parameter of MrsScrCmd_SlideNcExec */
 /* MrsScrInst: vtable MrsScrInst_vtbl (auto/text_800850CC.c) */
 #define MrsScrInst_MEMBERS \
     u8 p0[0x2C0]; \
     s32 f2C0;
 typedef struct MrsScrInst { MrsScrInst_MEMBERS } MrsScrInst;
-/* S800850CC_obj: pointer type inferred from use (tinf): MrsScrCmd_PlaneCreate:obj */
-#define S800850CC_obj_MEMBERS \
+/* T_MrsScrCmd_PlaneCreate_obj: pointer type inferred from use (tinf): MrsScrCmd_PlaneCreate:obj */
+#define T_MrsScrCmd_PlaneCreate_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
     u8 pC[0x98]; \
     s32 fA4;
-typedef struct S800850CC_obj { S800850CC_obj_MEMBERS } S800850CC_obj;
-/* S800852C8_obj: pointer type inferred from use (tinf): MrsScrCmd_PlaneLoad:obj */
-#define S800852C8_obj_MEMBERS \
+typedef struct T_MrsScrCmd_PlaneCreate_obj { T_MrsScrCmd_PlaneCreate_obj_MEMBERS } T_MrsScrCmd_PlaneCreate_obj;
+/* T_MrsScrCmd_PlaneLoad_obj: pointer type inferred from use (tinf): MrsScrCmd_PlaneLoad:obj */
+#define T_MrsScrCmd_PlaneLoad_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-typedef struct S800852C8_obj { S800852C8_obj_MEMBERS } S800852C8_obj;
-/* S8008BBE0_node: pointer type inferred from use (tinf): MrsScrCmd_PlaneSearch:entry */
-typedef struct S8008BBE0_node {
+typedef struct T_MrsScrCmd_PlaneLoad_obj { T_MrsScrCmd_PlaneLoad_obj_MEMBERS } T_MrsScrCmd_PlaneLoad_obj;
+/* T_MrsScrCmd_SlideNcErase_node: pointer type inferred from use (tinf): MrsScrCmd_PlaneSearch:entry */
+typedef struct T_MrsScrCmd_SlideNcErase_node {
     u8 p0[0x4];
     u32 f4;
     u8 p8[0x8C];
@@ -277,95 +277,95 @@ typedef struct S8008BBE0_node {
     u32 f9C;
     s32 fA0;
     u8 pA4[0x14];
-    struct S8008BBE0_a *fB8;
+    struct T_MrsScrCmd_SlideNcErase_a *fB8;
     u8 pBC[0x4];
-    struct S8008B52C_entry *fC0;
-} S8008BBE0_node;
-/* S8008578C_f294: pointer type inferred from use (tinf): pointee of S8008578C.f294 */
-#define S8008578C_f294_MEMBERS \
+    struct T_MrsScrCmd_SlideNcShow_entry *fC0;
+} T_MrsScrCmd_SlideNcErase_node;
+/* T_MrsScrCmd_AlphaFade_arg0_f294: pointer type inferred from use (tinf): pointee of T_MrsScrCmd_AlphaFade_arg0.f294 */
+#define T_MrsScrCmd_AlphaFade_arg0_f294_MEMBERS \
     u8 p0[0x650]; \
-    struct S8008578C_q *f650;
-typedef struct S8008578C_f294 { S8008578C_f294_MEMBERS } S8008578C_f294;
-/* S8008578C_q: first parameter of pointer type inferred from use (tinf): MrsScrCmd_AlphaFade:q, pointer type inferred from use (tinf): MrsScrCmd_Wipe:q, pointer type inferred from use (tinf): pointee of S8008578C_f294.f650, pointer type inferred from use (tinf): MrsScrCmd_SlideNcExec:t */
-#define S8008578C_q_MEMBERS \
+    struct T_MrsScrCmd_AlphaFade_q *f650;
+typedef struct T_MrsScrCmd_AlphaFade_arg0_f294 { T_MrsScrCmd_AlphaFade_arg0_f294_MEMBERS } T_MrsScrCmd_AlphaFade_arg0_f294;
+/* T_MrsScrCmd_AlphaFade_q: first parameter of pointer type inferred from use (tinf): MrsScrCmd_AlphaFade:q, pointer type inferred from use (tinf): MrsScrCmd_Wipe:q, pointer type inferred from use (tinf): pointee of T_MrsScrCmd_AlphaFade_arg0_f294.f650, pointer type inferred from use (tinf): MrsScrCmd_SlideNcExec:t */
+#define T_MrsScrCmd_AlphaFade_q_MEMBERS \
     u8 p0[0x14]; \
     s32 f14; \
     u8 p18[0x4]; \
     s32 f1C;
-typedef struct S8008578C_q { S8008578C_q_MEMBERS } S8008578C_q;
-/* S80085A20_child: pointer type inferred from use (tinf): MrsScrCmd_SetPlanePosition:child */
-#define S80085A20_child_MEMBERS \
+typedef struct T_MrsScrCmd_AlphaFade_q { T_MrsScrCmd_AlphaFade_q_MEMBERS } T_MrsScrCmd_AlphaFade_q;
+/* T_MrsScrCmd_SetPlanePosition_child: pointer type inferred from use (tinf): MrsScrCmd_SetPlanePosition:child */
+#define T_MrsScrCmd_SetPlanePosition_child_MEMBERS \
     u8 p0[0x9C]; \
     f32 f9C; \
     f32 fA0; \
     u8 pA4[0x4C]; \
     u32 fF0;
-typedef struct S80085A20_child { S80085A20_child_MEMBERS } S80085A20_child;
-/* S80085A20_node: pointer type inferred from use (tinf): MrsScrCmd_SetPlanePosition:node */
-#define S80085A20_node_MEMBERS \
+typedef struct T_MrsScrCmd_SetPlanePosition_child { T_MrsScrCmd_SetPlanePosition_child_MEMBERS } T_MrsScrCmd_SetPlanePosition_child;
+/* T_MrsScrCmd_SetPlanePosition_node: pointer type inferred from use (tinf): MrsScrCmd_SetPlanePosition:node */
+#define T_MrsScrCmd_SetPlanePosition_node_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0xB0]; \
-    struct S80085A20_child *fB8; \
-    struct S80085A20_child *fBC;
-typedef struct S80085A20_node { S80085A20_node_MEMBERS } S80085A20_node;
-/* S80085CAC_child: pointer type inferred from use (tinf): MrsScrCmd_SetPlaneCenter:child */
-#define S80085CAC_child_MEMBERS \
+    struct T_MrsScrCmd_SetPlanePosition_child *fB8; \
+    struct T_MrsScrCmd_SetPlanePosition_child *fBC;
+typedef struct T_MrsScrCmd_SetPlanePosition_node { T_MrsScrCmd_SetPlanePosition_node_MEMBERS } T_MrsScrCmd_SetPlanePosition_node;
+/* T_MrsScrCmd_SetPlaneCenter_child: pointer type inferred from use (tinf): MrsScrCmd_SetPlaneCenter:child */
+#define T_MrsScrCmd_SetPlaneCenter_child_MEMBERS \
     u8 p0[0xAC]; \
     f32 fAC; \
     f32 fB0; \
     u8 pB4[0x3C]; \
     u32 fF0;
-typedef struct S80085CAC_child { S80085CAC_child_MEMBERS } S80085CAC_child;
-/* S80085CAC_node: pointer type inferred from use (tinf): MrsScrCmd_SetPlaneCenter:node */
-#define S80085CAC_node_MEMBERS \
+typedef struct T_MrsScrCmd_SetPlaneCenter_child { T_MrsScrCmd_SetPlaneCenter_child_MEMBERS } T_MrsScrCmd_SetPlaneCenter_child;
+/* T_MrsScrCmd_SetPlaneCenter_node: pointer type inferred from use (tinf): MrsScrCmd_SetPlaneCenter:node */
+#define T_MrsScrCmd_SetPlaneCenter_node_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0xB0]; \
-    struct S80085CAC_child *fB8; \
-    struct S80085CAC_child *fBC;
-typedef struct S80085CAC_node { S80085CAC_node_MEMBERS } S80085CAC_node;
-/* S80085F38_child: pointer type inferred from use (tinf): MrsScrCmd_SetPlaneScale:child */
-#define S80085F38_child_MEMBERS \
+    struct T_MrsScrCmd_SetPlaneCenter_child *fB8; \
+    struct T_MrsScrCmd_SetPlaneCenter_child *fBC;
+typedef struct T_MrsScrCmd_SetPlaneCenter_node { T_MrsScrCmd_SetPlaneCenter_node_MEMBERS } T_MrsScrCmd_SetPlaneCenter_node;
+/* T_MrsScrCmd_SetPlaneScale_child: pointer type inferred from use (tinf): MrsScrCmd_SetPlaneScale:child */
+#define T_MrsScrCmd_SetPlaneScale_child_MEMBERS \
     u8 p0[0xBC]; \
     f32 fBC; \
     f32 fC0; \
     u8 pC4[0x2C]; \
     u32 fF0;
-typedef struct S80085F38_child { S80085F38_child_MEMBERS } S80085F38_child;
-/* S80085F38_node: pointer type inferred from use (tinf): MrsScrCmd_SetPlaneScale:node */
-#define S80085F38_node_MEMBERS \
+typedef struct T_MrsScrCmd_SetPlaneScale_child { T_MrsScrCmd_SetPlaneScale_child_MEMBERS } T_MrsScrCmd_SetPlaneScale_child;
+/* T_MrsScrCmd_SetPlaneScale_node: pointer type inferred from use (tinf): MrsScrCmd_SetPlaneScale:node */
+#define T_MrsScrCmd_SetPlaneScale_node_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0xB0]; \
-    struct S80085F38_child *fB8; \
-    struct S80085F38_child *fBC;
-typedef struct S80085F38_node { S80085F38_node_MEMBERS } S80085F38_node;
-/* S800861C4_child: pointer type inferred from use (tinf): MrsScrCmd_SetPlaneRotation:child */
-#define S800861C4_child_MEMBERS \
+    struct T_MrsScrCmd_SetPlaneScale_child *fB8; \
+    struct T_MrsScrCmd_SetPlaneScale_child *fBC;
+typedef struct T_MrsScrCmd_SetPlaneScale_node { T_MrsScrCmd_SetPlaneScale_node_MEMBERS } T_MrsScrCmd_SetPlaneScale_node;
+/* T_MrsScrCmd_SetPlaneRotation_child: pointer type inferred from use (tinf): MrsScrCmd_SetPlaneRotation:child */
+#define T_MrsScrCmd_SetPlaneRotation_child_MEMBERS \
     u8 p0[0xD4]; \
     s32 fD4; \
     u8 pD8[0x18]; \
     u32 fF0;
-typedef struct S800861C4_child { S800861C4_child_MEMBERS } S800861C4_child;
-/* S800861C4_node: pointer type inferred from use (tinf): MrsScrCmd_SetPlaneRotation:node */
-#define S800861C4_node_MEMBERS \
+typedef struct T_MrsScrCmd_SetPlaneRotation_child { T_MrsScrCmd_SetPlaneRotation_child_MEMBERS } T_MrsScrCmd_SetPlaneRotation_child;
+/* T_MrsScrCmd_SetPlaneRotation_node: pointer type inferred from use (tinf): MrsScrCmd_SetPlaneRotation:node */
+#define T_MrsScrCmd_SetPlaneRotation_node_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0xB0]; \
-    struct S800861C4_child *fB8; \
-    struct S800861C4_child *fBC;
-typedef struct S800861C4_node { S800861C4_node_MEMBERS } S800861C4_node;
-/* S80086428_node: pointer type inferred from use (tinf): MrsScrCmd_SetPlaneColor:node */
-#define S80086428_node_MEMBERS \
+    struct T_MrsScrCmd_SetPlaneRotation_child *fB8; \
+    struct T_MrsScrCmd_SetPlaneRotation_child *fBC;
+typedef struct T_MrsScrCmd_SetPlaneRotation_node { T_MrsScrCmd_SetPlaneRotation_node_MEMBERS } T_MrsScrCmd_SetPlaneRotation_node;
+/* T_MrsScrCmd_SetPlaneColor_node: pointer type inferred from use (tinf): MrsScrCmd_SetPlaneColor:node */
+#define T_MrsScrCmd_SetPlaneColor_node_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0xB0]; \
     u32 *fB8; \
     u32 *fBC;
-typedef struct S80086428_node { S80086428_node_MEMBERS } S80086428_node;
-/* S80086A50: pointer type inferred from use (tinf): MrsScrCmd_SetPlanePalette:arg0, MrsScrCmd_SetPlanePalette:self */
-typedef struct S80086A50 {
+typedef struct T_MrsScrCmd_SetPlaneColor_node { T_MrsScrCmd_SetPlaneColor_node_MEMBERS } T_MrsScrCmd_SetPlaneColor_node;
+/* T_MrsScrCmd_SetPlanePalette_arg0: pointer type inferred from use (tinf): MrsScrCmd_SetPlanePalette:arg0, MrsScrCmd_SetPlanePalette:self */
+typedef struct T_MrsScrCmd_SetPlanePalette_arg0 {
     u8 p0[0x14];
     union { s32 f14; f32 f14_1; };
     u8 p18[0xC];
@@ -375,21 +375,21 @@ typedef struct S80086A50 {
     s32 f38;
     Variant f3C[6];
     u8 pB4[0x1E0];
-    struct S80087D74_f294 *f294;
+    struct T_MrsScrCmd_EffectPut_arg0_f294 *f294;
     s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC];
     u16 f2BC;
-} S80086A50;
-/* S80086E2C_node: pointer type inferred from use (tinf): MrsScrCmd_SetPlanePriority:node */
-#define S80086E2C_node_MEMBERS \
+} T_MrsScrCmd_SetPlanePalette_arg0;
+/* T_MrsScrCmd_SetPlanePriority_node: pointer type inferred from use (tinf): MrsScrCmd_SetPlanePriority:node */
+#define T_MrsScrCmd_SetPlanePriority_node_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x9C]; \
     s32 fA4; \
     u8 pA8[0x4]; \
     s32 fAC;
-typedef struct S80086E2C_node { S80086E2C_node_MEMBERS } S80086E2C_node;
-/* S800871F8_data: pointer type inferred from use (tinf): MrsScrCmd_GetPlaneParam:data */
-#define S800871F8_data_MEMBERS \
+typedef struct T_MrsScrCmd_SetPlanePriority_node { T_MrsScrCmd_SetPlanePriority_node_MEMBERS } T_MrsScrCmd_SetPlanePriority_node;
+/* T_MrsScrCmd_GetPlaneParam_data: pointer type inferred from use (tinf): MrsScrCmd_GetPlaneParam:data */
+#define T_MrsScrCmd_GetPlaneParam_data_MEMBERS \
     u8 p0[0x74]; \
     u32 f74; \
     u32 f78; \
@@ -406,40 +406,40 @@ typedef struct S80086E2C_node { S80086E2C_node_MEMBERS } S80086E2C_node;
     f32 fC0; \
     u8 pC4[0x10]; \
     s32 fD4;
-typedef struct S800871F8_data { S800871F8_data_MEMBERS } S800871F8_data;
-/* S80087D74_f294: pointer type inferred from use (tinf): pointee of S80087D74.f294 */
-#define S80087D74_f294_MEMBERS \
+typedef struct T_MrsScrCmd_GetPlaneParam_data { T_MrsScrCmd_GetPlaneParam_data_MEMBERS } T_MrsScrCmd_GetPlaneParam_data;
+/* T_MrsScrCmd_EffectPut_arg0_f294: pointer type inferred from use (tinf): pointee of T_MrsScrCmd_EffectPut_arg0.f294 */
+#define T_MrsScrCmd_EffectPut_arg0_f294_MEMBERS \
     u8 p0[0x650]; \
-    struct S80087D74_f294_f650 *f650;
-typedef struct S80087D74_f294 { S80087D74_f294_MEMBERS } S80087D74_f294;
-/* S80087D74_f294_f650: pointer type inferred from use (tinf): pointee of S80087D74_f294.f650 */
-#define S80087D74_f294_f650_MEMBERS \
+    struct T_MrsScrCmd_EffectPut_arg0_f294_f650 *f650;
+typedef struct T_MrsScrCmd_EffectPut_arg0_f294 { T_MrsScrCmd_EffectPut_arg0_f294_MEMBERS } T_MrsScrCmd_EffectPut_arg0_f294;
+/* T_MrsScrCmd_EffectPut_arg0_f294_f650: pointer type inferred from use (tinf): pointee of T_MrsScrCmd_EffectPut_arg0_f294.f650 */
+#define T_MrsScrCmd_EffectPut_arg0_f294_f650_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C;
-typedef struct S80087D74_f294_f650 { S80087D74_f294_f650_MEMBERS } S80087D74_f294_f650;
-/* S8008A2BC_node: pointer type inferred from use (tinf): MrsScrCmd_ActionAddPlane:node */
-#define S8008A2BC_node_MEMBERS \
+typedef struct T_MrsScrCmd_EffectPut_arg0_f294_f650 { T_MrsScrCmd_EffectPut_arg0_f294_f650_MEMBERS } T_MrsScrCmd_EffectPut_arg0_f294_f650;
+/* T_MrsScrCmd_ActionAddPlane_node: pointer type inferred from use (tinf): MrsScrCmd_ActionAddPlane:node */
+#define T_MrsScrCmd_ActionAddPlane_node_MEMBERS \
     u8 p0[0xA0]; \
     u32 fA0;
-typedef struct S8008A2BC_node { S8008A2BC_node_MEMBERS } S8008A2BC_node;
-/* S8008B52C_entry: first parameter of pointer type inferred from use (tinf): MrsScrCmd_SlideNcShow:entry, pointer type inferred from use (tinf): MrsScrCmd_SlideNcErase:b, pointer type inferred from use (tinf): MrsScrCmd_SlideNcScroll:from, pointer type inferred from use (tinf): MrsScrCmd_SlideNcScroll:to */
-#define S8008B52C_entry_MEMBERS \
+typedef struct T_MrsScrCmd_ActionAddPlane_node { T_MrsScrCmd_ActionAddPlane_node_MEMBERS } T_MrsScrCmd_ActionAddPlane_node;
+/* T_MrsScrCmd_SlideNcShow_entry: first parameter of pointer type inferred from use (tinf): MrsScrCmd_SlideNcShow:entry, pointer type inferred from use (tinf): MrsScrCmd_SlideNcErase:b, pointer type inferred from use (tinf): MrsScrCmd_SlideNcScroll:from, pointer type inferred from use (tinf): MrsScrCmd_SlideNcScroll:to */
+#define T_MrsScrCmd_SlideNcShow_entry_MEMBERS \
     u8 p0[0xA0]; \
     f32 fA0; \
     u8 pA4[0x18]; \
     f32 fBC;
-typedef struct S8008B52C_entry { S8008B52C_entry_MEMBERS } S8008B52C_entry;
-/* S8008BBE0_a: pointer type inferred from use (tinf): MrsScrCmd_SlideNcErase:a */
-#define S8008BBE0_a_MEMBERS \
+typedef struct T_MrsScrCmd_SlideNcShow_entry { T_MrsScrCmd_SlideNcShow_entry_MEMBERS } T_MrsScrCmd_SlideNcShow_entry;
+/* T_MrsScrCmd_SlideNcErase_a: pointer type inferred from use (tinf): MrsScrCmd_SlideNcErase:a */
+#define T_MrsScrCmd_SlideNcErase_a_MEMBERS \
     u8 p0[0x9C]; \
     f32 f9C;
-typedef struct S8008BBE0_a { S8008BBE0_a_MEMBERS } S8008BBE0_a;
-/* S8008BBE0_node: pointer type inferred from use (tinf): MrsScrCmd_SlideNcErase:node */
-/* S8008BBE0_node: pointer type inferred from use (tinf): MrsScrCmd_SlideNcScroll:created */
-/* S8008BBE0_node: pointer type inferred from use (tinf): MrsScrCmd_SlideNcScroll:node */
-/* S8008BBE0_node: pointer type inferred from use (tinf): MrsScrCmd_SlideNcScroll:original */
-/* S8008C8B8_temp_r3: pointer type inferred from use (tinf): MrsScriptModule_CreateInstance:temp_r3 */
-typedef struct S8008C8B8_temp_r3 {
+typedef struct T_MrsScrCmd_SlideNcErase_a { T_MrsScrCmd_SlideNcErase_a_MEMBERS } T_MrsScrCmd_SlideNcErase_a;
+/* T_MrsScrCmd_SlideNcErase_node: pointer type inferred from use (tinf): MrsScrCmd_SlideNcErase:node */
+/* T_MrsScrCmd_SlideNcErase_node: pointer type inferred from use (tinf): MrsScrCmd_SlideNcScroll:created */
+/* T_MrsScrCmd_SlideNcErase_node: pointer type inferred from use (tinf): MrsScrCmd_SlideNcScroll:node */
+/* T_MrsScrCmd_SlideNcErase_node: pointer type inferred from use (tinf): MrsScrCmd_SlideNcScroll:original */
+/* T_MrsScriptModule_CreateInstance_temp_r3: pointer type inferred from use (tinf): MrsScriptModule_CreateInstance:temp_r3 */
+typedef struct T_MrsScriptModule_CreateInstance_temp_r3 {
     void *f0;
     u8 p4[0x10];
     u8 f14[0x288];
@@ -448,23 +448,23 @@ typedef struct S8008C8B8_temp_r3 {
     u8 p2A4[0x8];
     s32 f2AC;
     s32 f2B0;
-} S8008C8B8_temp_r3;
+} T_MrsScriptModule_CreateInstance_temp_r3;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800852C8_param T_fn_800852C8_param;
-typedef struct T_fn_800867BC_arg0 T_fn_800867BC_arg0;
-typedef struct T_fn_800871F8_entry T_fn_800871F8_entry;
-#define T_fn_800852C8_param_MEMBERS \
+typedef struct T_MrsScrCmd_PlaneLoad_param T_MrsScrCmd_PlaneLoad_param;
+typedef struct T_MrsScrCmd_SetPlaneBlend_arg0 T_MrsScrCmd_SetPlaneBlend_arg0;
+typedef struct T_MrsScrCmd_GetPlaneParam_entry T_MrsScrCmd_GetPlaneParam_entry;
+#define T_MrsScrCmd_PlaneLoad_param_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
-struct T_fn_800852C8_param { T_fn_800852C8_param_MEMBERS };
-#define T_fn_800867BC_arg0_MEMBERS \
+struct T_MrsScrCmd_PlaneLoad_param { T_MrsScrCmd_PlaneLoad_param_MEMBERS };
+#define T_MrsScrCmd_SetPlaneBlend_arg0_MEMBERS \
     u8 p0[0x28]; \
     f32 f28;
-struct T_fn_800867BC_arg0 { T_fn_800867BC_arg0_MEMBERS };
-#define T_fn_800871F8_entry_MEMBERS \
+struct T_MrsScrCmd_SetPlaneBlend_arg0 { T_MrsScrCmd_SetPlaneBlend_arg0_MEMBERS };
+#define T_MrsScrCmd_GetPlaneParam_entry_MEMBERS \
     u8 p0[0xB8]; \
-    struct S800871F8_data *fB8;
-struct T_fn_800871F8_entry { T_fn_800871F8_entry_MEMBERS };
+    struct T_MrsScrCmd_GetPlaneParam_data *fB8;
+struct T_MrsScrCmd_GetPlaneParam_entry { T_MrsScrCmd_GetPlaneParam_entry_MEMBERS };
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 /* one entry of the script command table: id, argument count, handler, name */
 typedef struct ScriptCmdEntry {
@@ -510,7 +510,7 @@ static inline s32 VariantInt(const Variant *v) {
  return 0;
 }
 
-void MrsScrCmd_PlaneCreate(S800850CC *arg0) {
+void MrsScrCmd_PlaneCreate(T_MrsScrCmd_PlaneCreate_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     s32 MrsScene_CreatePlane(s32,s32,s32,s32);
     void *MrsScene_FindPlane(s32,s32);
@@ -518,7 +518,7 @@ void MrsScrCmd_PlaneCreate(S800850CC *arg0) {
     M2C_UNK IzFree(void *,M2C_UNK);
     Variant empty,value;
     s32 a,b,c,d;
-    S800850CC_obj *obj;
+    T_MrsScrCmd_PlaneCreate_obj *obj;
     s32 count;
     s32 p;
     s32 result;
@@ -555,19 +555,19 @@ else d=0;
     }
 }
 
-void MrsScrCmd_PlaneLoad(S800852C8 *arg0) {
+void MrsScrCmd_PlaneLoad(T_MrsScrCmd_PlaneLoad_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     M2C_UNK MrsUnit_PostCommand1(s32, s32, s32 *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     s32 arg;
     Variant v;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     s32 value;
-    T_fn_800852C8_param *param;
+    T_MrsScrCmd_PlaneLoad_param *param;
 
-    param = (T_fn_800852C8_param *)(MrsGetUnit(0x105));
+    param = (T_MrsScrCmd_PlaneLoad_param *)(MrsGetUnit(0x105));
     switch (arg0->f2C0) {
     case 0:
         if (arg0->f24 == 0) {
@@ -602,9 +602,9 @@ void MrsScrCmd_PlaneLoad(S800852C8 *arg0) {
     }
 }
 
-void MrsScrCmd_PlaneSearch(S800850CC *arg0) {
+void MrsScrCmd_PlaneSearch(T_MrsScrCmd_PlaneCreate_arg0 *arg0) {
 s32 MrsGetUnit(s32);void *MrsScene_GetFirstPlane(s32,s32);void *MrsScene_GetNextPlane(s32,void*,s32);M2C_UNK ScrValue_Assign(s32,Variant*);M2C_UNK IzFree(void*,M2C_UNK);
-Variant empty,value,none;s32 a,b,c,d,e,count;S8008BBE0_node *entry; S800852C8_obj *obj;s32 p;
+Variant empty,value,none;s32 a,b,c,d,e,count;T_MrsScrCmd_SlideNcErase_node *entry; T_MrsScrCmd_PlaneLoad_obj *obj;s32 p;
 p=MrsGetUnit(0x105);
 if(!p){empty.obj=0;empty.value.i=0;empty.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&empty);if(&empty.obj!=NULL){obj=empty.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}return;}
 entry=MrsScene_GetFirstPlane(p,-1);
@@ -630,14 +630,14 @@ next:entry=MrsScene_GetNextPlane(p,entry,-1);
 none.obj=0;none.value.i=0;none.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&none);if(&none.obj!=NULL){obj=none.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 
-void MrsScrCmd_PlaneCue(S800856A4 *arg0) {
+void MrsScrCmd_PlaneCue(T_MrsScrCmd_PlaneCue_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     s32 MrsScene_CountActivePlanes();
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     Variant v2;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
 
     if (MrsGetUnit(0x105) == 0) {
@@ -675,7 +675,7 @@ void MrsScrCmd_PlaneCue(S800856A4 *arg0) {
     }
 }
 
-void MrsScrCmd_AlphaFade(S8008578C *arg0) {
+void MrsScrCmd_AlphaFade(T_MrsScrCmd_AlphaFade_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     s32 MrsScene_CountActivePlanes(s32);
     M2C_UNK MrsUnit_PostCommand1(s32, s32, s32 *);
@@ -688,9 +688,9 @@ void MrsScrCmd_AlphaFade(S8008578C *arg0) {
     s32 b, c, d, e;
     f32 tf;
     s32 tb, tc;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
-    S8008578C_q *q;
+    T_MrsScrCmd_AlphaFade_q *q;
     s32 p = MrsGetUnit(0x105);
 
     switch (arg0->f2C0) {
@@ -763,10 +763,10 @@ void MrsScrCmd_AlphaFade(S8008578C *arg0) {
     }
 }
 
-void MrsScrCmd_SetPlanePosition(S800850CC *arg0) {
+void MrsScrCmd_SetPlanePosition(T_MrsScrCmd_PlaneCreate_arg0 *arg0) {
  s32 MrsGetUnit(s32); void *MrsScene_GetFirstPlane(s32,s32); void *MrsScene_GetNextPlane(s32,void*,s32);
  M2C_UNK ScrValue_Assign(s32,Variant*); M2C_UNK IzFree(void*,M2C_UNK);
- Variant v; s32 manager; struct {s32 value;} id; S800852C8_obj *obj; S80085A20_node *node; S80085A20_child *child; s32 count; s32 side; f32 amount;
+ Variant v; s32 manager; struct {s32 value;} id; T_MrsScrCmd_PlaneLoad_obj *obj; T_MrsScrCmd_SetPlanePosition_node *node; T_MrsScrCmd_SetPlanePosition_child *child; s32 count; s32 side; f32 amount;
  if(arg0->f10<4) {
  obj=arg0->f54;
  arg0->f50=0; arg0->f60=0;
@@ -803,10 +803,10 @@ void MrsScrCmd_SetPlanePosition(S800850CC *arg0) {
  if(&v.obj!=0) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 
-void MrsScrCmd_SetPlaneCenter(S800850CC *arg0) {
+void MrsScrCmd_SetPlaneCenter(T_MrsScrCmd_PlaneCreate_arg0 *arg0) {
  s32 MrsGetUnit(s32); void *MrsScene_GetFirstPlane(s32,s32); void *MrsScene_GetNextPlane(s32,void*,s32);
  M2C_UNK ScrValue_Assign(s32,Variant*); M2C_UNK IzFree(void*,M2C_UNK);
- Variant v; s32 manager; struct { s32 value; } key; S800852C8_obj *obj; S80085CAC_node *node; S80085CAC_child *child; s32 count; s32 side; f32 amount;
+ Variant v; s32 manager; struct { s32 value; } key; T_MrsScrCmd_PlaneLoad_obj *obj; T_MrsScrCmd_SetPlaneCenter_node *node; T_MrsScrCmd_SetPlaneCenter_child *child; s32 count; s32 side; f32 amount;
  if(arg0->f10<4) {
  obj=arg0->f54;
  arg0->f50=0; arg0->f60=0;
@@ -842,10 +842,10 @@ void MrsScrCmd_SetPlaneCenter(S800850CC *arg0) {
  ScrValue_Assign((s32)&arg0->f29C,&v);
  if(&v.obj!=0) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
-void MrsScrCmd_SetPlaneScale(S800850CC *arg0) {
+void MrsScrCmd_SetPlaneScale(T_MrsScrCmd_PlaneCreate_arg0 *arg0) {
  s32 MrsGetUnit(s32); void *MrsScene_GetFirstPlane(s32,s32); void *MrsScene_GetNextPlane(s32,void*,s32);
  M2C_UNK ScrValue_Assign(s32,Variant*); M2C_UNK IzFree(void*,M2C_UNK);
- Variant v; s32 manager; struct { s32 value; } key; S800852C8_obj *obj; S80085F38_node *node; S80085F38_child *child; s32 count; s32 side; f32 amount;
+ Variant v; s32 manager; struct { s32 value; } key; T_MrsScrCmd_PlaneLoad_obj *obj; T_MrsScrCmd_SetPlaneScale_node *node; T_MrsScrCmd_SetPlaneScale_child *child; s32 count; s32 side; f32 amount;
  if(arg0->f10<4) {
  obj=arg0->f54;
  arg0->f50=0; arg0->f60=0;
@@ -882,10 +882,10 @@ void MrsScrCmd_SetPlaneScale(S800850CC *arg0) {
  if(&v.obj!=0) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 
-void MrsScrCmd_SetPlaneRotation(S80088A6C *arg0) {
+void MrsScrCmd_SetPlaneRotation(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
  s32 MrsGetUnit(s32); void *MrsScene_GetFirstPlane(s32,s32); void *MrsScene_GetNextPlane(s32,void*,s32);
  M2C_UNK ScrValue_Assign(s32,Variant*); M2C_UNK IzFree(void*,M2C_UNK);
- Variant v; s32 id; s32 manager; S800852C8_obj *obj; S800861C4_node *node; S800861C4_child *child; s32 count; s32 side; f32 amount;
+ Variant v; s32 id; s32 manager; T_MrsScrCmd_PlaneLoad_obj *obj; T_MrsScrCmd_SetPlaneRotation_node *node; T_MrsScrCmd_SetPlaneRotation_child *child; s32 count; s32 side; f32 amount;
  if(arg0->f10<3) {
  obj=arg0->f40;
  arg0->f3C=0; arg0->f4C=0;
@@ -917,10 +917,10 @@ void MrsScrCmd_SetPlaneRotation(S80088A6C *arg0) {
  if(&v.obj!=0) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 
-void MrsScrCmd_SetPlaneColor(S800850CC *arg0) {
+void MrsScrCmd_SetPlaneColor(T_MrsScrCmd_PlaneCreate_arg0 *arg0) {
 s32 MrsGetUnit(s32); void *MrsScene_GetFirstPlane(s32,s32); void *MrsScene_GetNextPlane(s32,void*,s32);
 M2C_UNK ScrValue_Assign(s32,Variant*); M2C_UNK IzFree(void*,M2C_UNK);
-Variant v; struct {s32 value;} id; s32 color; s32 manager; S80086428_node *node; S800852C8_obj *obj; u32 *child; s32 count,side; struct IndexWord {s32 value;} index; struct TypeWord {s32 value;} type; struct {s32 value;} b,c,e; struct {s32 value;} d;
+Variant v; struct {s32 value;} id; s32 color; s32 manager; T_MrsScrCmd_SetPlaneColor_node *node; T_MrsScrCmd_PlaneLoad_obj *obj; u32 *child; s32 count,side; struct IndexWord {s32 value;} index; struct TypeWord {s32 value;} type; struct {s32 value;} b,c,e; struct {s32 value;} d;
 if(arg0->f10<6) {obj=arg0->f7C; arg0->f78_s=-1; arg0->f88=0; if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);} arg0->f7C=NULL;}
 if(arg0->f10<7) {obj=arg0->f90; arg0->f8C=0; arg0->f9C=0; if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);} arg0->f90=NULL;}
 if(arg0->f24==0) id.value=arg0->f14;
@@ -950,15 +950,15 @@ v.obj=NULL;v.value.i=1;v.type=0;
 arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&v);
 if(&v.obj!=NULL){obj=v.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
-typedef struct T_fn_800867BC_arg0_r5 {
+typedef struct T_MrsScrCmd_SetPlaneBlend_arg0_r5 {
     u8 p0[0x14];
     u8 f14;
     u8 p15[0x13];
     u8 f28;
-} T_fn_800867BC_arg0_r5;
+} T_MrsScrCmd_SetPlaneBlend_arg0_r5;
 void MrsScrCmd_SetPlaneBlend(void *arg0) {
-    T_fn_800867BC_arg0_r5 *q = (T_fn_800867BC_arg0_r5 *)arg0;
-    T_fn_800867BC_arg0 *p = (T_fn_800867BC_arg0 *)arg0;
+    T_MrsScrCmd_SetPlaneBlend_arg0_r5 *q = (T_MrsScrCmd_SetPlaneBlend_arg0_r5 *)arg0;
+    T_MrsScrCmd_SetPlaneBlend_arg0 *p = (T_MrsScrCmd_SetPlaneBlend_arg0 *)arg0;
     s32 MrsGetUnit(s32);
     void *MrsScene_GetFirstPlane(s32, s32);
     void *MrsScene_GetNextPlane(s32, void *, s32);
@@ -973,10 +973,10 @@ void MrsScrCmd_SetPlaneBlend(void *arg0) {
     s32 x;
     void *n;
     s32 handle;
-    T_fn_800852C8_param *node;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_param *node;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
-    S80088A6C *self = (S80088A6C *)arg0;
+    T_MrsScrCmd_PackEffectMomListId_arg0 *self = (T_MrsScrCmd_PackEffectMomListId_arg0 *)arg0;
     x = VariantInt((Variant *)(&q->f14));
     if (VariantInt((Variant *)(&q->f28)) < 0 || (u32)VariantInt((Variant *)(&q->f28)) >= 2) {
         GnkErrorf(((u8 *)"Blend Mode %d Invalid"), VariantInt((Variant *)(&q->f28)));
@@ -1024,10 +1024,10 @@ void MrsPlane_ResetPalette(void *);
 Variant v;
     Variant v2;
     struct { s32 value; } x;
-S80086A50 *self=arg0;
+T_MrsScrCmd_SetPlanePalette_arg0 *self=arg0;
     s32 handle;
     MrsPlane *node;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
 s32 i;
     if(self->f24==0) x.value=self->f14;
@@ -1065,7 +1065,7 @@ else MrsPlane_SetPalette((void*)node,&params);
     if (&v2.obj != NULL) { obj=v2.obj; if(obj) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 }
 
-void MrsScrCmd_SetPlanePriority(S80086E2C *arg0) {
+void MrsScrCmd_SetPlanePriority(T_MrsScrCmd_SetPlanePriority_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     void *MrsScene_GetFirstPlane(s32, s32);
     void *MrsScene_GetNextPlane(s32, void *, s32);
@@ -1077,8 +1077,8 @@ void MrsScrCmd_SetPlanePriority(S80086E2C *arg0) {
     Variant v2;
     s32 x, y, z;
     s32 handle;
-    S80086E2C_node *node;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_SetPlanePriority_node *node;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
 
     x = VariantInt(arg0->f14);
@@ -1132,7 +1132,7 @@ void MrsScrCmd_SetPlanePriority(S80086E2C *arg0) {
     }
 }
 
-void MrsScrCmd_SetPlaneSmall(S80086E2C *arg0) {
+void MrsScrCmd_SetPlaneSmall(T_MrsScrCmd_SetPlanePriority_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     void *MrsScene_GetFirstPlane(s32, s32);
     void *MrsScene_GetNextPlane(s32, void *, s32);
@@ -1145,7 +1145,7 @@ void MrsScrCmd_SetPlaneSmall(S80086E2C *arg0) {
     s32 enabled;
     s32 manager;
     MrsPlane *node;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     value = VariantInt(arg0->f14);
     enabled = VariantInt(&arg0->f14[1]);
@@ -1179,7 +1179,7 @@ void MrsScrCmd_SetPlaneSmall(S80086E2C *arg0) {
     }
 }
 
-void MrsScrCmd_GetPlaneParam(S800871F8 *arg0) {
+void MrsScrCmd_GetPlaneParam(T_MrsScrCmd_GetPlaneParam_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     void *MrsScene_FindPlane(s32, s32);
     M2C_UNK GnkErrorf(void *, ...);
@@ -1187,9 +1187,9 @@ void MrsScrCmd_GetPlaneParam(S800871F8 *arg0) {
     M2C_UNK IzFree(void *, M2C_UNK);
     
     Variant none, v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, bad;
-    T_fn_800871F8_entry *entry;
-    S800871F8_data *data;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_GetPlaneParam_entry *entry;
+    T_MrsScrCmd_GetPlaneParam_data *data;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     s32 p;
     s32 type;
@@ -1357,7 +1357,7 @@ void MrsScrCmd_GetPlaneParam(S800871F8 *arg0) {
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void MrsScrCmd_EffectPut(S80087D74 *arg0) {
+void MrsScrCmd_EffectPut(T_MrsScrCmd_EffectPut_arg0 *arg0) {
 s32 MrsGetUnit(s32);s32 MrsEffMgr_FindRes(s32,s32);
 s32 MrsEffMgr_CreateEffect(s32,s32,s32,s32,s32,s32);
 M2C_UNK MrsEffMgr_ReleaseRes(s32,s32);
@@ -1368,7 +1368,7 @@ Variant first,second;
 s32 param;
 s32 a,b,c,d,e;
 u32 ready;
-S800852C8_obj *obj;
+T_MrsScrCmd_PlaneLoad_obj *obj;
 MrsEffMgr *p =(MrsEffMgr *)(MrsGetUnit(0x11F));
 if(arg0->f2C0==0) goto start; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg0->f2C0==1) goto next;
@@ -1415,13 +1415,13 @@ return;
 }
 #pragma pop
 
-void MrsScrCmd_EffectErase(S80088A6C *arg0) {
+void MrsScrCmd_EffectErase(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
     M2C_UNK MrsGetUnit(s32);
     M2C_UNK MrsEffMgr_DeleteEffect(s32, s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     s32 value;
     s32 param;
@@ -1452,13 +1452,13 @@ void MrsScrCmd_EffectErase(S80088A6C *arg0) {
     }
 }
 
-void MrsScrCmd_EffectPrepare(S800882E8 *arg0) {
+void MrsScrCmd_EffectPrepare(T_MrsScrCmd_EffectPrepare_arg0 *arg0) {
  s32 MrsGetUnit(s32);
  M2C_UNK MrsUnit_PostCommand2(s32,s32,s32*,s32*);
  M2C_UNK ScrValue_Assign(s32,Variant*);
  M2C_UNK IzFree(void*,M2C_UNK);
- Variant v; s32 a; s32 b; S800852C8_obj *obj; s32 count; s32 value; T_fn_800852C8_param *param;
- param=(T_fn_800852C8_param *)(MrsGetUnit(0x11F));
+ Variant v; s32 a; s32 b; T_MrsScrCmd_PlaneLoad_obj *obj; s32 count; s32 value; T_MrsScrCmd_PlaneLoad_param *param;
+ param=(T_MrsScrCmd_PlaneLoad_param *)(MrsGetUnit(0x11F));
  switch(arg0->f2C0) {
  case 0:
  value=VariantInt(arg0->f14);
@@ -1476,13 +1476,13 @@ void MrsScrCmd_EffectPrepare(S800882E8 *arg0) {
  }
 }
 
-void MrsScrCmd_EffectRelease(S80088A6C *arg0) {
+void MrsScrCmd_EffectRelease(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
     M2C_UNK MrsGetUnit(s32);
     M2C_UNK MrsEffMgr_ReleaseRes(s32, s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     s32 value;
     s32 param;
@@ -1513,13 +1513,13 @@ void MrsScrCmd_EffectRelease(S80088A6C *arg0) {
     }
 }
 
-void MrsScrCmd_EffectMomListId(S80088A6C *arg0) {
+void MrsScrCmd_EffectMomListId(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
 M2C_UNK ScrValue_Assign(s32,Variant *);
 M2C_UNK IzFree(void *,M2C_UNK);
 s32 MrsGetUnit(s32);
 M2C_UNK MrsEffMgr_EffectMomListId(s32,s32,s32,s32,s32);
 Variant v;
-S800852C8_obj *obj;
+T_MrsScrCmd_PlaneLoad_obj *obj;
 s32 count;
 s32 a,b,c,d;
 s32 p = MrsGetUnit(0x11F);
@@ -1549,13 +1549,13 @@ if(count==0)IzFree(obj,0);
 }
 }
 
-void MrsScrCmd_EffectStartBranch(S80088A6C *arg0) {
+void MrsScrCmd_EffectStartBranch(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
     M2C_UNK IzFree(void *, M2C_UNK);
     s32 MrsGetUnit(s32);
     M2C_UNK MrsEffMgr_EffectStartBranch(s32, s32, s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     Variant v;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 p;
     s32 a;
     s32 b;
@@ -1598,12 +1598,12 @@ void MrsScrCmd_EffectStartBranch(S80088A6C *arg0) {
 }
 
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void MrsScrCmd_PackEffectPut(S800856A4 *arg0) {
+void MrsScrCmd_PackEffectPut(T_MrsScrCmd_PlaneCue_arg0 *arg0) {
 s32 MrsGetUnit(s32); void *MrsScene_GetFirstPlane(s32,s32); void *MrsScene_GetNextPlane(s32,void*,s32);
 s32 MrsPlane_GetFirstLayer(void*,s32); s32 MrsPlane_GetNextLayer(void*,s32,s32);
 M2C_UNK MrsUnit_PostCommand3(s32,s32,f32*,s32*,s32*);
 M2C_UNK ScrValue_Assign(s32,Variant*); M2C_UNK IzFree(void*,M2C_UNK);
-Variant v; s32 c,b,a; s32 handle; void *node; s32 child; S800852C8_obj *obj; s32 count;
+Variant v; s32 c,b,a; s32 handle; void *node; s32 child; T_MrsScrCmd_PlaneLoad_obj *obj; s32 count;
 handle=MrsGetUnit(0x105);
 node=MrsScene_GetFirstPlane(handle,VariantInt(arg0->f14));
 while(node) {
@@ -1621,7 +1621,7 @@ ScrValue_Assign((s32)&arg0->f29C,&v);
 if(&v.obj!=NULL) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(!count) IzFree(obj,0);}}
 }
 #pragma opt_strength_reduction reset
-void MrsScrCmd_PackEffectErase(S80088A6C *arg0) {
+void MrsScrCmd_PackEffectErase(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
  s32 MrsGetUnit(s32);
  void *MrsScene_GetFirstPlane(s32,s32);
  void *MrsScene_GetNextPlane(s32,void*,s32);
@@ -1635,7 +1635,7 @@ void MrsScrCmd_PackEffectErase(S80088A6C *arg0) {
  s32 handle;
  void *outer;
  s32 inner;
- S800852C8_obj *obj;
+ T_MrsScrCmd_PlaneLoad_obj *obj;
  s32 count, value;
  handle=MrsGetUnit(0x105);
  if(arg0->f24==0) value=arg0->f14;
@@ -1671,7 +1671,7 @@ void MrsScrCmd_PackEffectErase(S80088A6C *arg0) {
  }
 }
 
-void MrsScrCmd_PackEffectMomListId(S80088A6C *arg0) {
+void MrsScrCmd_PackEffectMomListId(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
  s32 MrsGetUnit(s32);
  void *MrsScene_GetFirstPlane(s32,s32);
  void *MrsScene_GetNextPlane(s32,void *,s32);
@@ -1685,7 +1685,7 @@ void MrsScrCmd_PackEffectMomListId(S80088A6C *arg0) {
  s32 handle;
  void *outer;
  s32 inner;
- S800852C8_obj *obj;
+ T_MrsScrCmd_PlaneLoad_obj *obj;
  s32 count,value,v0,v1,v2,v3,type;
  handle=MrsGetUnit(0x105);
  if(arg0->f24==0) value=arg0->f14; else if(arg0->f24==1) value=(s32)arg0->f14_f; else value=0;
@@ -1718,7 +1718,7 @@ v3=arg0->f74;
 }
 
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void MrsScrCmd_PackEffectStartBranch(S800856A4 *arg0) {
+void MrsScrCmd_PackEffectStartBranch(T_MrsScrCmd_PlaneCue_arg0 *arg0) {
  s32 MrsGetUnit(s32);
  void *MrsScene_GetFirstPlane(s32,s32);
  void *MrsScene_GetNextPlane(s32,void*,s32);
@@ -1732,7 +1732,7 @@ void MrsScrCmd_PackEffectStartBranch(S800856A4 *arg0) {
  s32 handle;
  void *outer;
  s32 inner;
- S800852C8_obj *obj;
+ T_MrsScrCmd_PlaneLoad_obj *obj;
  s32 count, t;
  handle=MrsGetUnit(0x105);
  outer=MrsScene_GetFirstPlane(handle,VariantInt(arg0->f14));
@@ -1761,17 +1761,17 @@ void MrsScrCmd_PackEffectStartBranch(S800856A4 *arg0) {
  }
 }
 #pragma opt_strength_reduction reset
-void MrsScrCmd_FaceChange(S800891A8 *arg0) {
+void MrsScrCmd_FaceChange(T_MrsScrCmd_FaceRequest_arg0 *arg0) {
 s32 MrsGetUnit(s32);
 M2C_UNK MrsUnit_PostCommand6(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*);
 M2C_UNK IzFree(void *,M2C_UNK);
 M2C_UNK ScrValue_Assign(s32,Variant *);
 Variant v;
-S800852C8_obj *obj;
+T_MrsScrCmd_PlaneLoad_obj *obj;
 s32 count;
 s32 a,b,c,d,e,f;
 s32 ta,tb,tc,td,tf;
-T_fn_800852C8_param *p =(T_fn_800852C8_param *)(MrsGetUnit(0x105));
+T_MrsScrCmd_PlaneLoad_param *p =(T_MrsScrCmd_PlaneLoad_param *)(MrsGetUnit(0x105));
 switch(arg0->f2C0) {
 case 0:
 if(arg0->f10<3) {
@@ -1820,11 +1820,11 @@ break;
 }
 }
 
-void MrsScrCmd_FaceRequest(S800891A8 *arg0) {
+void MrsScrCmd_FaceRequest(T_MrsScrCmd_FaceRequest_arg0 *arg0) {
 s32 MrsGetUnit(s32);M2C_UNK MrsUnit_PostCommand5(s32,s32,f32*,s32*,s32*,s32*,s32*);
 M2C_UNK ScrValue_Assign(s32,Variant*);M2C_UNK IzFree(void*,M2C_UNK);
-Variant v;S800852C8_obj *obj;s32 count;s32 a,b,c,d,e; s32 ta,tb,tc,td,te;
-T_fn_800852C8_param *p =(T_fn_800852C8_param *)(MrsGetUnit(0x105));
+Variant v;T_MrsScrCmd_PlaneLoad_obj *obj;s32 count;s32 a,b,c,d,e; s32 ta,tb,tc,td,te;
+T_MrsScrCmd_PlaneLoad_param *p =(T_MrsScrCmd_PlaneLoad_param *)(MrsGetUnit(0x105));
 switch(arg0->f2C0) {
 case 0:
 if(arg0->f10<3){obj=arg0->f40;arg0->f3C=0;arg0->f4C=0;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}arg0->f40=0;}
@@ -1841,7 +1841,7 @@ if(&v.obj!=NULL){obj=v.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzF
 }
 }
 
-void MrsScrCmd_Capture(S800882E8 *arg0) {
+void MrsScrCmd_Capture(T_MrsScrCmd_EffectPrepare_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     M2C_UNK MrsUnit_PostCommand1(s32, s32, s32 *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
@@ -1851,11 +1851,11 @@ void MrsScrCmd_Capture(S800882E8 *arg0) {
     s32 arg;
     s32 arg2;
     Variant v;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
-    T_fn_800852C8_param *param;
+    T_MrsScrCmd_PlaneLoad_param *param;
 
-    param = (T_fn_800852C8_param *)(MrsGetUnit(0x105));
+    param = (T_MrsScrCmd_PlaneLoad_param *)(MrsGetUnit(0x105));
     switch (arg0->f2C0) {
     case 0:
         arg = 1;
@@ -1890,7 +1890,7 @@ void MrsScrCmd_Capture(S800882E8 *arg0) {
     }
 }
 
-void MrsScrCmd_Wipe(S800891A8 *arg0) {
+void MrsScrCmd_Wipe(T_MrsScrCmd_FaceRequest_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     M2C_UNK MrsMsg_Init(s32 *);
     M2C_UNK MrsMsg_dtor(s32 *, s32);
@@ -1901,11 +1901,11 @@ void MrsScrCmd_Wipe(S800891A8 *arg0) {
     s32 arg;
     Variant v;
     s32 buf[18];
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     Obj8040A4D0 *param;
     s32 i;
-    S8008578C_q *q;
+    T_MrsScrCmd_AlphaFade_q *q;
 
     param = (Obj8040A4D0 *)(MrsGetUnit(0x11A));
     switch (arg0->f2C0) {
@@ -1933,7 +1933,7 @@ void MrsScrCmd_Wipe(S800891A8 *arg0) {
                 arg0->f2BC |= 0x80;
                 ScrValue_Assign((s32)&arg0->f29C, &v);
                 if (&v.obj != NULL) {
-                    obj = (S800852C8_obj *)(v.obj);
+                    obj = (T_MrsScrCmd_PlaneLoad_obj *)(v.obj);
                     if (obj != NULL) {
                         count = obj->f8 - 1;
                         obj->f8 = count;
@@ -1948,7 +1948,7 @@ void MrsScrCmd_Wipe(S800891A8 *arg0) {
     }
 }
 
-void MrsScrCmd_PadGet(S80088A6C *arg0) {
+void MrsScrCmd_PadGet(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
 u64 __shl2i(u64,s32);
 s32 MrsPad_IsHold(void);
 s32 MrsPad_IsTrigger(void);
@@ -1960,7 +1960,7 @@ M2C_UNK IzFree(void*,M2C_UNK);
 
 Variant a,b;
 s32 x,result,count;
-S800852C8_obj *obj;
+T_MrsScrCmd_PlaneLoad_obj *obj;
 Variant *v;
 if(arg0->f38==0) x=arg0->f28;
 else if(arg0->f38==1) x=(s32)arg0->f28_f;
@@ -2003,19 +2003,19 @@ if(count==0) IzFree(obj,0);
 }
 }
 
-void MrsScrCmd_LoadLipsync(S800852C8 *arg0) {
+void MrsScrCmd_LoadLipsync(T_MrsScrCmd_PlaneLoad_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     M2C_UNK MrsUnit_PostCommand1(s32, s32, s32 *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     s32 arg;
     Variant v;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     s32 value;
-    T_fn_800852C8_param *param;
+    T_MrsScrCmd_PlaneLoad_param *param;
 
-    param = (T_fn_800852C8_param *)(MrsGetUnit(0x117));
+    param = (T_MrsScrCmd_PlaneLoad_param *)(MrsGetUnit(0x117));
     switch (arg0->f2C0) {
     case 0:
         if (arg0->f24 == 0) {
@@ -2051,7 +2051,7 @@ void MrsScrCmd_LoadLipsync(S800852C8 *arg0) {
     }
 }
 
-void MrsScrCmd_Wait(S800852C8 *arg0) {
+void MrsScrCmd_Wait(T_MrsScrCmd_PlaneLoad_arg0 *arg0) {
     
     s32 MrsGetUnit(s32);
     M2C_UNK MrsUnit_PostCommand3(s32, s32, f32 *, s32 *, s32 *);
@@ -2061,7 +2061,7 @@ void MrsScrCmd_Wait(S800852C8 *arg0) {
     f32 a;
     s32 neg;
     s32 b;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     f32 value;
     s32 sign;
@@ -2102,19 +2102,19 @@ void MrsScrCmd_Wait(S800852C8 *arg0) {
     }
 }
 
-void MrsScrCmd_Bgm(S800852C8 *arg0) {
+void MrsScrCmd_Bgm(T_MrsScrCmd_PlaneLoad_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     M2C_UNK MrsUnit_PostCommand1(s32, s32, s32 *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     s32 arg;
     Variant v;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     s32 value;
-    T_fn_800852C8_param *param;
+    T_MrsScrCmd_PlaneLoad_param *param;
 
-    param = (T_fn_800852C8_param *)(MrsGetUnit(0x120));
+    param = (T_MrsScrCmd_PlaneLoad_param *)(MrsGetUnit(0x120));
     switch (arg0->f2C0) {
     case 0:
         if (arg0->f24 == 0) {
@@ -2150,7 +2150,7 @@ void MrsScrCmd_Bgm(S800852C8 *arg0) {
     }
 }
 
-void MrsScrCmd_BgmOff(S8008578C *arg0) {
+void MrsScrCmd_BgmOff(T_MrsScrCmd_AlphaFade_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     M2C_UNK MrsUnit_PostCommand0(s32, s32);
     M2C_UNK MrsUnit_PostCommand1(s32, s32, s32 *);
@@ -2159,7 +2159,7 @@ void MrsScrCmd_BgmOff(S8008578C *arg0) {
     f32 value;
     f32 arg;
     Variant v;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     Obj8040A4D0 *param;
 
@@ -2203,14 +2203,14 @@ void MrsScrCmd_BgmOff(S8008578C *arg0) {
     }
 }
 
-void MrsScrCmd_BgmLoad(S80088A6C *arg0) {
+void MrsScrCmd_BgmLoad(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     M2C_UNK MrsUnit_PostCommand1(s32, s32, s32 *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     s32 arg;
     Variant v;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     s32 value;
     s32 param;
@@ -2242,14 +2242,14 @@ void MrsScrCmd_BgmLoad(S80088A6C *arg0) {
     }
 }
 
-void MrsScrCmd_BgmPlay(S800882E8 *arg0) {
+void MrsScrCmd_BgmPlay(T_MrsScrCmd_EffectPrepare_arg0 *arg0) {
     M2C_UNK MrsGetUnit(s32);
     M2C_UNK MrsUnit_PostCommand0(s32, s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     Obj8040A4D0 *p;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
 
     p = (Obj8040A4D0 *)(MrsGetUnit(0x120));
@@ -2280,7 +2280,7 @@ void MrsScrCmd_BgmPlay(S800882E8 *arg0) {
     }
 }
 
-void MrsScrCmd_BgmVolume(S80088A6C *arg0) {
+void MrsScrCmd_BgmVolume(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     M2C_UNK MrsUnit_PostCommand1(s32, s32, s32 *);
     M2C_UNK MrsUnit_PostCommand2(s32, s32, s32 *, s32 *);
@@ -2290,7 +2290,7 @@ void MrsScrCmd_BgmVolume(S80088A6C *arg0) {
     Variant v;
     f32 a, b, c;
     f32 tx, ty;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     s32 p;
 
@@ -2341,13 +2341,13 @@ void MrsScrCmd_BgmVolume(S80088A6C *arg0) {
     }
 }
 
-void MrsScrCmd_BgmGet(S800856A4 *arg0) {
+void MrsScrCmd_BgmGet(T_MrsScrCmd_PlaneCue_arg0 *arg0) {
     M2C_UNK MrsGetUnit(s32);
     s32 MrsBgm_GetPlayingBGM();
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
 
     MrsGetUnit(0x120);
@@ -2368,12 +2368,12 @@ void MrsScrCmd_BgmGet(S800856A4 *arg0) {
     }
 }
 
-void MrsScrCmd_Vibrate(S80088A6C *arg0) {
+void MrsScrCmd_Vibrate(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
     M2C_UNK GnuVibPlay(s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     s32 value;
 
@@ -2402,12 +2402,12 @@ void MrsScrCmd_Vibrate(S80088A6C *arg0) {
     }
 }
 
-void MrsScrCmd_VibrateOff(S800856A4 *arg0) {
+void MrsScrCmd_VibrateOff(T_MrsScrCmd_PlaneCue_arg0 *arg0) {
     M2C_UNK GnuVibStop();
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
 
     GnuVibStop();
@@ -2428,13 +2428,13 @@ void MrsScrCmd_VibrateOff(S800856A4 *arg0) {
     }
 }
 
-void MrsScrCmd_ActionInit(S800856A4 *arg0) {
+void MrsScrCmd_ActionInit(T_MrsScrCmd_PlaneCue_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     s32 MrsPlnAction_CreateInfo(s32, s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
 
     v.value.i = MrsPlnAction_CreateInfo(MrsGetUnit(0x108), 1);
@@ -2454,7 +2454,7 @@ void MrsScrCmd_ActionInit(S800856A4 *arg0) {
     }
 }
 
-void MrsScrCmd_ActionAddPlane(S800850CC *arg0) {
+void MrsScrCmd_ActionAddPlane(T_MrsScrCmd_PlaneCreate_arg0 *arg0) {
  s32 MrsGetUnit(s32);
  void *MrsScene_GetFirstPlane(s32,s32);
  void *MrsScene_GetNextPlane(s32,void *,s32);
@@ -2463,7 +2463,7 @@ void MrsScrCmd_ActionAddPlane(S800850CC *arg0) {
  M2C_UNK IzFree(void *,M2C_UNK);
  Variant v;
  s32 p,q,a,b,count,x,y,type;
- S8008A2BC_node *node; S800852C8_obj *obj;
+ T_MrsScrCmd_ActionAddPlane_node *node; T_MrsScrCmd_PlaneLoad_obj *obj;
  p=MrsGetUnit(0x108);
  q=MrsGetUnit(0x105);
  node=MrsScene_GetFirstPlane(q,-1);
@@ -2492,7 +2492,7 @@ next:
  if(&v.obj!=NULL) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 }
 
-void MrsScrCmd_ActionCreate(S80088A6C *arg0) {
+void MrsScrCmd_ActionCreate(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
 s32 MrsGetUnit(s32);
 s32 MrsPlnAction_GetAction(s32,s32);
 s32 GnuPartsAction_AddKeyFrame(s32,s32,s32);
@@ -2505,7 +2505,7 @@ M2C_UNK IzFree(void*,M2C_UNK);
 Variant a,b;
 s32 p,n,q,x,y,count;
 f32 f;
-S800852C8_obj *obj;
+T_MrsScrCmd_PlaneLoad_obj *obj;
 p=MrsGetUnit(0x108);
 if(arg0->f24==0) x=arg0->f14;
 else if(arg0->f24==1) x=(s32)arg0->f14_f;
@@ -2540,7 +2540,7 @@ if(&b.obj!=NULL) {obj=b.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) 
 }
 }
 
-void MrsScrCmd_ActionSetKey(S80088A6C *arg0) {
+void MrsScrCmd_ActionSetKey(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
 s32 MrsGetUnit(s32);
 s32 MrsPlnAction_GetAction(s32,s32);
 s32 GnuPartsAction_FindAction(s32,s32);
@@ -2552,7 +2552,7 @@ void GnuKeyFrame_AddKey(s32,f32,f32,f32,f32,f32);
 Variant a,b,c;
 s32 p,n;
 f32 f1,f2,f3,f4,f5;
-S800852C8_obj *obj;
+T_MrsScrCmd_PlaneLoad_obj *obj;
 p=MrsGetUnit(0x108);
 if(arg0->f24==0) n=arg0->f14;
 else if(arg0->f24==1) n=(s32)arg0->f14_f;
@@ -2596,7 +2596,7 @@ ScrValue_Assign((s32)&arg0->f29C,&c);
 if(&c.obj!=NULL) { obj=c.obj; if(obj && --obj->f8==0) IzFree(obj,0); }
 }
 
-void MrsScrCmd_ActionBegin(S80088A6C *arg0) {
+void MrsScrCmd_ActionBegin(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
 s32 MrsGetUnit(s32);
 s32 MrsPlnAction_GetAction(s32,s32);
 void GnuPartsAction_Start(s32,s32,f32,f32,f32);
@@ -2607,7 +2607,7 @@ M2C_UNK IzFree(void*,M2C_UNK);
 Variant a,b;
 s32 p,x,y,count;
 f32 f;
-S800852C8_obj *obj;
+T_MrsScrCmd_PlaneLoad_obj *obj;
 p=MrsGetUnit(0x108);
 if(arg0->f24==0) x=arg0->f14;
 else if(arg0->f24==1) x=(s32)arg0->f14_f;
@@ -2648,13 +2648,13 @@ if(count==0) IzFree(obj,0);
 }
 }
 
-void MrsScrCmd_ActionWait(S800852C8 *arg0) {
+void MrsScrCmd_ActionWait(T_MrsScrCmd_PlaneLoad_arg0 *arg0) {
     M2C_UNK MrsGetUnit(s32);
     s32 MrsPlnAction_PostWait(s32, s32, s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     s32 value;
     s32 param;
@@ -2687,7 +2687,7 @@ void MrsScrCmd_ActionWait(S800852C8 *arg0) {
     }
 }
 
-void MrsScrCmd_ActionKill(S800852C8 *arg0) {
+void MrsScrCmd_ActionKill(T_MrsScrCmd_PlaneLoad_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     s32 MrsPlnAction_IsWaitPending(s32,s32);
     M2C_UNK MrsPlnAction_RequestDelete(s32,s32);
@@ -2695,7 +2695,7 @@ void MrsScrCmd_ActionKill(S800852C8 *arg0) {
     M2C_UNK IzFree(void*,M2C_UNK);
     Variant v,v2;
     s32 manager,count,value;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     manager=MrsGetUnit(0x108);
 if(arg0->f24==0) value=arg0->f14;
     else if(arg0->f24==1) value=(s32)arg0->f14_f;
@@ -2741,7 +2741,7 @@ if(arg0->f24==0) value=arg0->f14;
     }
 }
 
-void MrsScrCmd_Blur(S80088A6C *arg0) {
+void MrsScrCmd_Blur(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     M2C_UNK MrsBlur_SetLevel(s32, f32);
     M2C_UNK MrsBlur_FadeTo(s32, f32, f32);
@@ -2751,7 +2751,7 @@ void MrsScrCmd_Blur(S80088A6C *arg0) {
     Variant v;
     s32 p;
     f32 a, b, c;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     p = MrsGetUnit(0x118);
     if (arg0->f38 == 0) b = (f32)arg0->f28;
@@ -2786,7 +2786,7 @@ void MrsScrCmd_Blur(S80088A6C *arg0) {
     }
 }
 
-void MrsScrCmd_Mosaic(S80088A6C *arg0) {
+void MrsScrCmd_Mosaic(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     void MrsMosaic_FadeTo(s32, f32, f32);
     M2C_UNK ScrValue_Assign(s32,Variant *);
@@ -2795,7 +2795,7 @@ void MrsScrCmd_Mosaic(S80088A6C *arg0) {
     Variant v;
     s32 p;
     f32 x, y;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     p = MrsGetUnit(0x11D);
     if (arg0->f24 == 0) x = (f32)arg0->f14;
@@ -2820,7 +2820,7 @@ void MrsScrCmd_Mosaic(S80088A6C *arg0) {
     }
 }
 
-void MrsScrCmd_Smooth(S80088A6C *arg0) {
+void MrsScrCmd_Smooth(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
     s32 MrsGetUnit(s32);
     void MrsSmooth_FadeTo(s32, f32, f32);
     M2C_UNK ScrValue_Assign(s32,Variant *);
@@ -2829,7 +2829,7 @@ void MrsScrCmd_Smooth(S80088A6C *arg0) {
     Variant v;
     s32 p;
     f32 x, y;
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     p = MrsGetUnit(0x124);
     if (arg0->f10 < 2) {
@@ -2865,7 +2865,7 @@ void MrsScrCmd_Smooth(S80088A6C *arg0) {
     }
 }
 
-void MrsScrCmd_Shake(S800871F8 *arg0) {
+void MrsScrCmd_Shake(T_MrsScrCmd_GetPlaneParam_arg0 *arg0) {
 s32 MrsGetUnit(s32);
 s32 MrsShake_Add(s32,s32,f32,f32,f32,f32,f32);
 s32 MrsShake_IsActive(s32,s32);
@@ -2874,7 +2874,7 @@ M2C_UNK IzFree(void *,M2C_UNK);
 Variant v,v2;
 s32 h,n,wait;
 f32 a,b,c,d,e;
-S800852C8_obj *obj;
+T_MrsScrCmd_PlaneLoad_obj *obj;
 s32 count;
 h=MrsGetUnit(0x11E);
 switch(arg0->f2C0){
@@ -2917,7 +2917,7 @@ break;
 }
 }
 
-void MrsScrCmd_SlideNcShow(S800852C8 *arg0) {
+void MrsScrCmd_SlideNcShow(T_MrsScrCmd_PlaneLoad_arg0 *arg0) {
 s32 MrsGetUnit(s32);
 s32 MrsScene_CreatePlane(s32,s32,s32,s32);
 void *MrsScene_FindPlane(s32,s32);
@@ -2938,8 +2938,8 @@ s32 id,zero;
 f32 px,py,pz,tx,ty,tz;
 f32 f,f31,f30,f29;
 s32 p,count,v,t0,t1,u0,u1,u2;
-MrsPlane *node; S800852C8_obj *obj;
-S8008B52C_entry *entry;
+MrsPlane *node; T_MrsScrCmd_PlaneLoad_obj *obj;
+T_MrsScrCmd_SlideNcShow_entry *entry;
 s32 action;
 s32 sign;
 p=MrsGetUnit(0x105);
@@ -3013,7 +3013,7 @@ break;
 }
 }
 
-void MrsScrCmd_SlideNcErase(S80088A6C *arg0) {
+void MrsScrCmd_SlideNcErase(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
 s32 MrsGetUnit(s32);void *MrsScene_GetFirstPlane(s32,s32);void *MrsScene_GetNextPlane(s32,void*,s32);
 M2C_UNK ScrValue_Assign(s32,Variant*);M2C_UNK IzFree(void*,M2C_UNK);
 void ScrReadFlag(Variant*,s32,s32);M2C_UNK GnkErrorf(void*,...);
@@ -3022,7 +3022,7 @@ extern const f32 lbl_803B8618[][2];
 Variant error,x,y,result;
 s32 id,zero; f32 px,py,pz,tx,ty,tz;
 f32 dx,dy,f;
-S8008BBE0_a *a; S8008B52C_entry *b; S8008BBE0_node *node; s32 action; s32 manager,count; s32 v;S800852C8_obj *obj;
+T_MrsScrCmd_SlideNcErase_a *a; T_MrsScrCmd_SlideNcShow_entry *b; T_MrsScrCmd_SlideNcErase_node *node; s32 action; s32 manager,count; s32 v;T_MrsScrCmd_PlaneLoad_obj *obj;
 manager=MrsGetUnit(0x105);
 node=MrsScene_GetFirstPlane(manager,-1);
 while(node) {
@@ -3059,7 +3059,7 @@ if(&result.obj!=NULL) {obj=result.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(
 }
 }
 
-void MrsScrCmd_SlideNcScroll(S800852C8 *arg0){
+void MrsScrCmd_SlideNcScroll(T_MrsScrCmd_PlaneLoad_arg0 *arg0){
 s32 MrsGetUnit(s32);void *MrsScene_GetFirstPlane(s32,s32);void *MrsScene_GetNextPlane(s32,void*,s32);
 s32 MrsScene_CreatePlane(s32,s32,s32,s32);void *MrsScene_FindPlane(s32,s32);
 M2C_UNK MrsUnit_PostCommand3(s32,s32,f32*,s32*,s32*);M2C_UNK MrsUnit_PostCommand0(s32,s32);
@@ -3072,7 +3072,7 @@ s32 c,b,a;
 s32 id,zero;f32 px,py,pz,tx,ty,tz;
 s32 id2,one;f32 px2,py2,pz2,tx2,ty2,tz2;
 f32 speed;
-void *newNode; S8008BBE0_a *base; S8008B52C_entry *from; S8008B52C_entry *to; S8008BBE0_node *original; S8008BBE0_node *created; s32 manager,action;s32 sign,count,v,t0,t1,u0,u1,u2;S800852C8_obj *obj; S8008BBE0_node *node;u8 *strings=((u8 *)"Blend Mode %d Invalid");
+void *newNode; T_MrsScrCmd_SlideNcErase_a *base; T_MrsScrCmd_SlideNcShow_entry *from; T_MrsScrCmd_SlideNcShow_entry *to; T_MrsScrCmd_SlideNcErase_node *original; T_MrsScrCmd_SlideNcErase_node *created; s32 manager,action;s32 sign,count,v,t0,t1,u0,u1,u2;T_MrsScrCmd_PlaneLoad_obj *obj; T_MrsScrCmd_SlideNcErase_node *node;u8 *strings=((u8 *)"Blend Mode %d Invalid");
 manager=MrsGetUnit(0x105);action=MrsGetUnit(0x119);
 switch(arg0->f2C0){
 case 0:
@@ -3119,7 +3119,7 @@ break;
 }
 }
 
-void MrsScrCmd_SlideNcExec(S800891A8 *arg0) {
+void MrsScrCmd_SlideNcExec(T_MrsScrCmd_FaceRequest_arg0 *arg0) {
 s32 MrsGetUnit(s32);
 M2C_UNK MrsUnit_PostCommand1(s32,s32,s32 *);
 M2C_UNK MrsUnit_PostCommand2(s32,s32,s32 *,s32 *);
@@ -3133,12 +3133,12 @@ s32 arg;
 f32 value;
 s32 idx;
 f32 x;
-S800852C8_obj *obj;
+T_MrsScrCmd_PlaneLoad_obj *obj;
 s32 count;
-T_fn_800852C8_param *p;
+T_MrsScrCmd_PlaneLoad_param *p;
 s32 q;
-S8008578C_q *t;
-p=(T_fn_800852C8_param *)(MrsGetUnit(0x105));
+T_MrsScrCmd_AlphaFade_q *t;
+p=(T_MrsScrCmd_PlaneLoad_param *)(MrsGetUnit(0x105));
 q=MrsGetUnit(0x119);
 switch(arg0->f2C0) {
 case 0: arg=-1; MrsUnit_PostCommand1((s32)p,0x01051004,&arg); arg0->f2C0++;
@@ -3188,7 +3188,7 @@ void *MrsScriptModule_CreateInstance(void) {
     extern M2C_UNK Variant_dtor[];
     extern M2C_UNK ScrInst_vtbl[7];
     
-    S8008C8B8_temp_r3 *temp_r3;
+    T_MrsScriptModule_CreateInstance_temp_r3 *temp_r3;
 
     temp_r3 = GnkNew(0x2D8);
     if (temp_r3 != NULL) {
@@ -3208,7 +3208,7 @@ void *ScrInst_dtor(Obj *arg0, s32 arg1) {
     void GnkDelete();
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
     M2C_UNK Variant_dtor();
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     void **temp;
 
@@ -3255,7 +3255,7 @@ void *MrsScrInst_dtor(Obj *arg0, s32 arg1) {
     void GnkDelete();
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
     M2C_UNK Variant_dtor();
-    S800852C8_obj *obj;
+    T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     void **temp;
 

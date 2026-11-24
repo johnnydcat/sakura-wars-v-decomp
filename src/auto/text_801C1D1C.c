@@ -481,7 +481,7 @@ void * fn_8019F630(void *arg0, s32 arg1);
 void fn_8019F690(s32 arg0, void *arg1, s32 *arg2);
 #pragma cplusplus reset
 
-extern "C" const char lbl_803C2BB0[];
+extern "C" const char SlgSoundStrings[];
 
 #pragma push
 #pragma cplusplus off
@@ -500,7 +500,7 @@ s32 fn_801A5D48(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 extern "C" M2C_UNK GnkErrorf(char *, ...);
 
 #pragma cplusplus off
-void * fn_801A6888(void *arg0, s32 arg1, s32 arg2);
+void * Obj80406490_ctor(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 
 extern "C" void fn_801A6D88(void*);
@@ -595,7 +595,7 @@ void SlgUnitSys_Release(SlgUnitSys *);
 M2C_UNK GnkPrintf(const char *,...);
 M2C_UNK GnkErrorf(char *,...);
 
-extern const struct Pool_lbl_803C4670 lbl_803C4670;
+extern const struct Pool_lbl_803C4670 SlgUnitSysStrings;
 
 extern SlgUnitSys *gSlgUnitSys;
 void *p; s32 parent; s32 parent4;
@@ -643,13 +643,13 @@ p=GnkTask_New(0x6A0); if(p) {parent=(s32)arg0; if(arg0) parent=(s32)&arg0->f34; 
 arg0->f54=p; if(!p) goto fail;
 p=GnkTask_New(0x5C); if(p) {parent=(s32)arg0; if(arg0) parent=(s32)&arg0->f34; p=SlgArmsSmallNC_ctor(p,arg0->f74,parent);}
 arg0->f94= (s32)(p); if(!p) goto fail;
-p=GnkTask_New(0x108); if(p) {parent=(s32)arg0; if(arg0) parent=(s32)&arg0->f34; p=fn_801A6888(p,(s32)arg0,parent);}
+p=GnkTask_New(0x108); if(p) {parent=(s32)arg0; if(arg0) parent=(s32)&arg0->f34; p=Obj80406490_ctor(p,(s32)arg0,parent);}
 arg0->f98=p; if(!p) goto fail;
-GnkPrintf(lbl_803C4670.s0);
+GnkPrintf(SlgUnitSysStrings.s0);
 return arg0;
 fail:
 SlgUnitSys_Release(arg0);
-GnkErrorf((char*)lbl_803C4670.s1C);
+GnkErrorf((char*)SlgUnitSysStrings.s1C);
 arg0->f4|=0x40000000;
 return arg0;
 }
@@ -658,12 +658,12 @@ return arg0;
 void SlgUnitSys_Kill(SlgUnitSys *arg0) {
     M2C_UNK GnkPrintf(const char *, ...);
     void SlgUnitSys_Release(SlgUnitSys *);
-    extern const struct Pool_lbl_803C4670 lbl_803C4670;
+    extern const struct Pool_lbl_803C4670 SlgUnitSysStrings;
     extern SlgUnitSys *gSlgUnitSys;
 
     SlgUnitSys_Release(arg0);
     gSlgUnitSys = NULL;
-    GnkPrintf(lbl_803C4670.s4A);
+    GnkPrintf(SlgUnitSysStrings.s4A);
     arg0->f18 |= 0x80000000;
 }
 
@@ -1119,7 +1119,7 @@ void fn_801C2AEC(T_fn_801C2AEC_arg0 *arg0,const T_fn_801C2AEC_arg1 *arg1) {
 s32 SlgUnitSys_MappingUnit(SlgUnitSys *arg0) {
 void *SlgCreateUnitByChar(void*,void*,s32,void*,void*,s32);
 extern T_lbl_8056FF68 *gSlgFlag; extern s32 lbl_8056FF6C;
-extern const struct Pool_lbl_803C4670 lbl_803C4670;
+extern const struct Pool_lbl_803C4670 SlgUnitSysStrings;
 void fn_801C2DEC(SlgUnitSys *);
 M2C_UNK ScrReadFlag(void*,s32,s32);
 M2C_UNK IzFree(void*,M2C_UNK);
@@ -1127,10 +1127,10 @@ Variant v;
 s32 stride, off; T_fn_801C2B50_data *data; u32 i; s32 value; T_fn_801C2B50_obj *obj; T_fn_801C2B50_entry *entry; void *table; S_Actor_TypeEntry_801C1D1C *resource; StageUnit_801C1D1C *unit; void *base; T_fn_801C2B50_actor *actor; S8019F284 *manager; u32 index,id;
 data=*(void**)arg0->f48;
 if(!(data->f4&0x20000000)) return 0;
-if(gSlgFlag->f20C>=data->f5C) {GnkErrorf((char*)lbl_803C4670.s62);return 0;}
+if(gSlgFlag->f20C>=data->f5C) {GnkErrorf((char*)SlgUnitSysStrings.s62);return 0;}
 fn_801C2DEC(arg0);
 arg0->f48->f1C0=data->f50[gSlgFlag->f20C];
-if(arg0->f48->f1C0>99) {GnkErrorf((char*)lbl_803C4670.s95,99,arg0->f48->f1C0);arg0->f48->f1C0=99;}
+if(arg0->f48->f1C0>99) {GnkErrorf((char*)SlgUnitSysStrings.s95,99,arg0->f48->f1C0);arg0->f48->f1C0=99;}
 ScrReadFlag(&v,1,5);
 if(v.type==0)i=v.value.i;else if(v.type==1)i=(s32)v.value.f;else i=0;
 if((s32)&v.obj!=0){obj=v.obj;if(obj && --obj->f8==0)IzFree(obj,0);}
@@ -1222,7 +1222,7 @@ extern "C" M2C_UNK ScrReadFlag(void *,s32,s32);
 
 extern "C" void SlgCameraSysSetMode(s32);
 extern "C" void SlgUnitSys_SetActive(SlgUnitSys *arg0,s32 arg1,s32 arg2) {
-extern const struct Pool_lbl_803C4670 lbl_803C4670;
+extern const struct Pool_lbl_803C4670 SlgUnitSysStrings;
 extern s32 lbl_8056FF6C;
 extern T_lbl_8056FF68 *gSlgFlag;
 extern S8019C7D0 *gSlgMain;
@@ -1234,15 +1234,15 @@ S801A67E0 *p;
 u32 i,count;
 s32 offset;
 manager=arg0->f48;
-if(&manager->f1C4==NULL) {GnkErrorf((char*)lbl_803C4670.sCA);return;}
+if(&manager->f1C4==NULL) {GnkErrorf((char*)SlgUnitSysStrings.sCA);return;}
 S801A67E0 *obj =0;
 count=manager->f1C0;
 for(i=0,offset=0;i<count;i++,offset+=4) {
 p=(S801A67E0 *)*(void**)((u32)manager->f34+offset);
 if((u32)arg1==((u32)p->f90)){obj=p;break;}
 }
-if(!obj){GnkErrorf((char*)lbl_803C4670.s107);return;}
-if(obj->fAC&1){GnkErrorf((char*)lbl_803C4670.s142);arg0->f48->f4=0;return;}
+if(!obj){GnkErrorf((char*)SlgUnitSysStrings.s107);return;}
+if(obj->fAC&1){GnkErrorf((char*)SlgUnitSysStrings.s142);arg0->f48->f4=0;return;}
 if(obj->f3F8!=3){
 manager->f4_1=obj;
 if(!lbl_8056FF6C) gSlgFlag->f1C=arg1;
@@ -1291,7 +1291,7 @@ extern "C" M2C_UNK fn_801C6614(void *);
 #pragma opt_loop_invariants off
 extern "C" void SlgUnitSys_NextUnitTurn(SlgUnitSys *arg0) {
 
-extern const struct Pool_lbl_803C4670 lbl_803C4670;
+extern const struct Pool_lbl_803C4670 SlgUnitSysStrings;
 extern T_lbl_8044AF00 lbl_8044AF00;
 extern T_lbl_8056FFBC *gSlgWork;
 extern T_lbl_8056FF68 *gSlgFlag;
@@ -1323,7 +1323,7 @@ obj->f7C=value;
 if(!fn_801C6614(obj)) {
 obj->f98=fn_801BEBE8(obj);
 obj->f9C++;
-GnkPrintf(lbl_803C4670.s178,obj->f90,obj->f94);
+GnkPrintf(SlgUnitSysStrings.s178,obj->f90,obj->f94);
 continue;
 }
 }else fn_801C6614(obj);
@@ -1338,7 +1338,7 @@ return;
 }
 if(first){first=0;fn_801C319C(arg0);}else break;
 }
-GnkErrorf((char*)lbl_803C4670.s19E);
+GnkErrorf((char*)SlgUnitSysStrings.s19E);
 }
 #pragma pop
 #pragma cplusplus off
@@ -1410,7 +1410,7 @@ void *SlgUnitSys_GenerateUnit(SlgUnitSys *arg0, s32 arg1, u32 arg2, s32 arg3, co
 extern s32 lbl_8056FF6C;
 extern T_lbl_8056FF68 *gSlgFlag;
 
-extern const struct Pool_lbl_803C4670 lbl_803C4670;
+extern const struct Pool_lbl_803C4670 SlgUnitSysStrings;
 void *SlgCreateUnitByChar(void *,void *,s32,void *,void *,s32);
 struct { s32 zero; u32 entry[4]; s32 id; Vec4Copy pos; u32 rot[4]; Vec4Copy scale; s32 flag; s32 tail[2]; } data;
 
@@ -1436,7 +1436,7 @@ table=game->f64_s.f0;
 base=(S_Actor_TypeEntry_801C1D1C *)table->f54;
 if(!base || arg2>=table->f58) entry=NULL;
 else entry=&table->f54[arg2];
-if(!entry) { GnkErrorf((char*)lbl_803C4670.s1CD,arg2); return NULL; }
+if(!entry) { GnkErrorf((char*)SlgUnitSysStrings.s1CD,arg2); return NULL; }
 base=game->f50;
 if(base) resource=(S801A67E0 *)&base->f20[arg3]; else resource=NULL;
 IzMemSet(((u8*)&data),0,0x54);
@@ -1599,7 +1599,7 @@ void *SlgFile_ctor(void *,void *,const char *,s32);
 void SlgFile_Read(void *,s32,s32);
 void SlgFile_ReadSync(void *,s32,s32);
 void *GnkTask_New(s32); s32 GnkGetBufferHeap(void);
-extern T_lbl_8056FFBC *gSlgWork; extern const struct Pool_lbl_803C4670 lbl_803C4670;
+extern T_lbl_8056FFBC *gSlgWork; extern const struct Pool_lbl_803C4670 SlgUnitSysStrings;
 T_fn_801C410C_p *p; s32 value; void *obj; s32 check;
 arg0->f9C=arg1;
 arg0->fA0=arg2;
@@ -1609,7 +1609,7 @@ check=SlgGetCharCategory(p->f94)==0;
 if(check) {
 value=(s32)SlgMakeUnitStaticPath(p->f94,gSlgWork->f50->f20[arg2].f0!=0);
 obj=GnkTask_New(0x58);
-if(obj) obj=SlgFile_ctor(obj,arg0,lbl_803C4670.s202,value);
+if(obj) obj=SlgFile_ctor(obj,arg0,SlgUnitSysStrings.s202,value);
 arg0->f60=obj;
 if(arg3) SlgFile_ReadSync(arg0->f60,GnkGetBufferHeap(),0);
 else SlgFile_Read(arg0->f60,GnkGetBufferHeap(),0);
@@ -1954,7 +1954,7 @@ extern "C" void fn_801C4808(SlgUnitSys *arg0) { Body801C4808(arg0); }
 extern "C" void *fn_801CE0D8(void);
 #pragma global_optimizer on /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void SlgUnitSys_PulloutUnit(SlgUnitSys *arg0, u32 arg1) {
-extern const struct Pool_lbl_803C4670 lbl_803C4670;
+extern const struct Pool_lbl_803C4670 SlgUnitSysStrings;
 
 extern s32 lbl_8056FF6C;
 
@@ -1963,7 +1963,7 @@ S8019F284 *p;
 s32 id;
 obj=(T_fn_801C4BD0_obj *)SlgUnits_FindById(&gSlgWork->f64_s,arg1);
 if(obj) {
-GnkPrintf(lbl_803C4670.s20F,((void*(*)(s32))fn_801CE0D8)(obj->f94),obj->f90);
+GnkPrintf(SlgUnitSysStrings.s20F,((void*(*)(s32))fn_801CE0D8)(obj->f94),obj->f90);
 SlgUnit_RequestState(obj,2,0,0,1,0.0f);
 id=obj->f94;
 if(!lbl_8056FF6C) gSlgFlag->f24=id;
@@ -2151,7 +2151,7 @@ void fn_801CDD3C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 void * fn_801CE0D8(void);
 
 #pragma cplusplus off
-const struct Pool_lbl_803C4670 lbl_803C4670 = {
+const struct Pool_lbl_803C4670 SlgUnitSysStrings = {
     "[SLG][UnitSys] Initialized.",
     "[Error][SLG][UnitSys] Fail in initialization.",
     "[SLG][UnitSys] Release.",

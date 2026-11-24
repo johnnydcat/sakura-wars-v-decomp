@@ -648,10 +648,10 @@ if(q->fA8 && !q->fA8[j]) return 1;
 return 0;
 }
 
-void fn_8001B480(AbkPlayer *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void AbkPlayer_SetCurrentMomlistId(AbkPlayer *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 AbkData_SelectChunk(void *, u32);
     s32 AbkData_SelectScene(void *, u32);
-    void fn_8001DC68(void *, s32, s32);
+    void AbkScene_SetCurrentMomlistId(void *, s32, s32);
     u32 i;
     void *obj;
 
@@ -662,7 +662,7 @@ void fn_8001B480(AbkPlayer *arg0, s32 arg1, s32 arg2, s32 arg3) {
             if (arg1 == (arg0->f70->f10)->f4 || arg1 == -1) {
                 obj = arg0->fAC[i];
                 if (obj != NULL) {
-                    fn_8001DC68(obj, arg2, arg3);
+                    AbkScene_SetCurrentMomlistId(obj, arg2, arg3);
                 }
             }
         }
@@ -721,29 +721,29 @@ void AbkPlayer_SendMessage(AbkPlayer *arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
     }
 }
 
-s32 fn_8001B764(s32 *arg0) {
+s32 AbkPlayer_GetSceneRootMatrix(s32 *arg0) {
     s32 AbkPlayer_FindScene(AbkPlayer *arg0, s32 arg1);
-    s32 fn_8001DBB4(void *arg0);
+    s32 AbkScene_GetRootMatrix(void *arg0);
     s32 r;
     if (!(*arg0 & 0x40000000) && ((r = ((s32 (*)(s32 *))AbkPlayer_FindScene)(arg0)) != 0)) {
-        return fn_8001DBB4((void *)r);
+        return AbkScene_GetRootMatrix((void *)r);
     }
     return 0;
 }
 
-s32 fn_8001B7A4(s32 *arg0) {
+s32 AbkPlayer_GetSceneRootHyObject(s32 *arg0) {
     s32 AbkPlayer_FindScene(AbkPlayer *arg0, s32 arg1);
-    s32 fn_8001DB90(void *arg0);
+    s32 AbkScene_GetRootHyObject(void *arg0);
     s32 r;
     if (!(*arg0 & 0x40000000) && ((r = ((s32 (*)(s32 *))AbkPlayer_FindScene)(arg0)) != 0)) {
-        return fn_8001DB90((void *)r);
+        return AbkScene_GetRootHyObject((void *)r);
     }
     return 0;
 }
 
-s32 fn_8001B7E4(AbkPlayer *arg0,s32 arg1,s32 arg2,s8 arg3) {
+s32 AbkPlayer_ChangeCurrentModel(AbkPlayer *arg0,s32 arg1,s32 arg2,s8 arg3) {
 s32 AbkData_SelectScene(void *,u32);
-void fn_8001DD18(void *,u32,s8);
+void AbkScene_ChangeCurrentModel(void *,u32,s8);
 u32 j;
 AbkData *obj;
 u32 i;
@@ -756,16 +756,16 @@ if(arg1==arg0->fAC[i]->f90->f4) {
 for(j=0;j<obj->f10->f40;j++) {
 AbkData_SelectObject(obj,j);
 if(obj->f14_p->f4==arg2)
-fn_8001DD18(arg0->fAC[i],j,arg3);
+AbkScene_ChangeCurrentModel(arg0->fAC[i],j,arg3);
 }}}}
 return 1;
 }return 0;
 }
 
 
-s32 fn_8001B8D0(AbkPlayer *arg0,s32 arg1,s32 arg2,s8 arg3) {
+s32 AbkPlayer_ChangeCurrentTexture(AbkPlayer *arg0,s32 arg1,s32 arg2,s8 arg3) {
 s32 AbkData_SelectScene(void *,u32);
-void fn_8001DE18(void *,u32,s8);
+void AbkScene_ChangeCurrentTexture(void *,u32,s8);
 u32 j;
 AbkData *obj;
 u32 i;
@@ -778,7 +778,7 @@ if(obj->f10->f4==arg1) {
 for(j=0;j<obj->f10->f40;j++) {
 AbkData_SelectObject(obj,j);
 if(obj->f14_p->f4==arg2)
-fn_8001DE18(arg0->fAC[i],j,arg3);
+AbkScene_ChangeCurrentTexture(arg0->fAC[i],j,arg3);
 }}}}
 return 1;
 }return 0;
@@ -926,15 +926,15 @@ s32 AbkScene_HasObjects(void *arg0);
 
 void AbkScene_SendMessage(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_8001DB90(void *arg0);
+s32 AbkScene_GetRootHyObject(void *arg0);
 
-s32 fn_8001DBB4(void *arg0);
+s32 AbkScene_GetRootMatrix(void *arg0);
 
-void fn_8001DC68(void *arg0, s32 arg1, s32 arg2);
+void AbkScene_SetCurrentMomlistId(void *arg0, s32 arg1, s32 arg2);
 
-void fn_8001DD18(void *arg0, u32 arg1, s8 arg2);
+void AbkScene_ChangeCurrentModel(void *arg0, u32 arg1, s8 arg2);
 
-void fn_8001DE18(void *arg0, u32 arg1, s8 arg2);
+void AbkScene_ChangeCurrentTexture(void *arg0, u32 arg1, s8 arg2);
 
 s32 AbkData_SelectChunk(void *arg0, u32 arg1);
 

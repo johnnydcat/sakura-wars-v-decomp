@@ -85,7 +85,7 @@ static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-static inline void DeleteObj10(Obj803DFE00V *p) { delete p; } 
+static inline void DeleteObj10(GnkTaskV *p) { delete p; } 
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
@@ -264,7 +264,7 @@ void *AbkAction103_dtor(AbkAction103 *arg0, s32 arg1) {
 }
 
 M2C_UNK AbkAction103_FreeWork(AbkAction103 *arg0, void *unused1) {
-    Obj803DFE00V *child = (Obj803DFE00V *)arg0->fA4;
+    GnkTaskV *child = (GnkTaskV *)arg0->fA4;
 
     if (child != NULL) {
         DeleteObj10(child);
@@ -301,7 +301,7 @@ void AbkAction103_CalcEnter(AbkAction103 *arg0) {
     void fn_8003F64C(AbkAction103 *);
     void fn_8003EB0C(AbkAction103 *, Unk8003EB0C *, f32);
     s32 fn_8003D2D0(AbkAction103 *, Obj803E5C58_f9C *, s32);
-    Obj803E5C58_f9C *fn_8003F614(AbkAction103 *);
+    Obj803E5C58_f9C *AbkAction103_PopFree(AbkAction103 *);
     f32 IzItoF(s32);
     extern s32 gAbkWorkHeap;
     T_Obj803E5C58_28 *p28;
@@ -390,7 +390,7 @@ void AbkAction103_CalcEnter(AbkAction103 *arg0) {
                 raw = p->f5C;
                 if ((s32)SwapU32_80048E44(raw) == 1 &&
                     (f32)arg0->f7C >= SwapF32_8004B150(&p->f60)) break;
-                fn_8003D2D0(arg0, fn_8003F614(arg0), 0);
+                fn_8003D2D0(arg0, AbkAction103_PopFree(arg0), 0);
             }
             for (node = arg0->f9C; node != NULL; node = (Obj803E5C58_f9C *)(((Unk8003EB0C *)node->f58))) {
                 fn_8003EB0C(arg0, (Unk8003EB0C *)node, SwapF32_8004B150(&arg0->f2C->f54));
@@ -414,7 +414,7 @@ extern const f32 lbl_80571258[1] = {0.003921568859368563f};
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void AbkAction103_CalcUpdate(AbkAction103 *arg0,s32 arg1,f32 dt) {
- Obj803E5C58_f9C *fn_8003F614(AbkAction103 *);
+ Obj803E5C58_f9C *AbkAction103_PopFree(AbkAction103 *);
  void fn_8003F64C(AbkAction103 *);
  s32 fn_8003D2D0(AbkAction103 *,Obj803E5C58_f9C *,s32);
  s32 IzFtoI(f32);
@@ -447,7 +447,7 @@ void AbkAction103_CalcUpdate(AbkAction103 *arg0,s32 arg1,f32 dt) {
  if(arg0->f7C>=IzFtoI(SwapF32Pair_8005F35C(&p2->f60))) goto done;
  }
  for(i=0;i<(s32)ABDA_SWAP32(arg0->f2C->f58);i++)
- fn_8003D2D0(arg0,fn_8003F614(arg0),arg1);
+ fn_8003D2D0(arg0,AbkAction103_PopFree(arg0),arg1);
  arg0->f54=lbl_80571230[0];
  }
 done:
@@ -1017,7 +1017,7 @@ void fn_8003F57C(AbkAction103 *arg0) {
     arg0->fA0 = (Obj803E5C58_f9C *)arg0->f98;
     arg0->f9C = 0;
 }
-Obj803E5C58_f9C *fn_8003F614(AbkAction103 *arg0) {
+Obj803E5C58_f9C *AbkAction103_PopFree(AbkAction103 *arg0) {
     Obj803E5C58_f9C *temp_r4;
     Obj803E5C58_f9C *temp_r5;
 

@@ -56,7 +56,7 @@ M2C_UNK GnkDelete(void *);
 
 M2C_UNK MlSfdControl_dtor(void *, s32);
 
-void MlSfdBase_RequestDelete(Obj803DFE00V *arg0);
+void MlSfdBase_RequestDelete(GnkTaskV *arg0);
 
 M2C_UNK MlSfdDraw_ctor(void *arg0, s32 arg1);
 

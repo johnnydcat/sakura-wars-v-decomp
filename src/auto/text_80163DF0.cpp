@@ -138,17 +138,17 @@ void SlgArmsSmallNC_Kill(SlgArmsSmallNC *arg0) {
 
 void SlgArmsSmallNC_Release(SlgArmsSmallNC *arg0){
 u32 i;
-Obj803DFE00V *obj;
+GnkTaskV *obj;
 u32 flags;
 if(arg0->f50!=0){
 for(i=0;i<arg0->f54;i++){
-obj=((Obj803DFE00V**)arg0->f50)[i];
-if(obj){obj->m800074F8();((Obj803DFE00V**)arg0->f50)[i]=0;}
+obj=((GnkTaskV**)arg0->f50)[i];
+if(obj){obj->m800074F8();((GnkTaskV**)arg0->f50)[i]=0;}
 }
 if(arg0->f50){GnkDeleteArray((s32)arg0->f50);arg0->f50=0;}
 }
 if((void*)arg0->f58){GnkDeleteArray(arg0->f58);arg0->f58 = 0;}
-obj=(Obj803DFE00V*)arg0->f4C;
+obj=(GnkTaskV*)arg0->f4C;
 arg0->f54=0;
 if(obj){obj->m800074F8();arg0->f4C = 0;}
 flags=arg0->f4;
@@ -247,7 +247,7 @@ void SlgArmsSmallNC_Phase2Pre(ResourceUpdate64154 *arg0) {
  if(ready){
  child=(SlgFile *)arg0->child;
  if(child){
- ((Obj803DFE00V*)child)->m800074F8();
+ ((GnkTaskV*)child)->m800074F8();
  arg0->child=0;
  }
  arg0->flags|=0x20000000;
@@ -264,7 +264,7 @@ void SlgArmsSmallNC_Phase2Pre(ResourceUpdate64154 *arg0) {
  child=(SlgFile *)arg0->child;
  arg0->flags|=0x40000000;
  if(child){
- ((Obj803DFE00V*)child)->m800074F8();
+ ((GnkTaskV*)child)->m800074F8();
  arg0->child=0;
  }
 }

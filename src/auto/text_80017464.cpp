@@ -152,10 +152,10 @@ M2C_UNK HyDebugViewer_Destroy();
 
 extern GnkSystemMonitor *gGnkSystemMonitor;
 void *GnkSystemMonitor_dtor(GnkSystemMonitor *arg0, s32 arg1) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0 != NULL) {
-        child = ((Obj803DFE00V *)arg0->f48);
+        child = ((GnkTaskV *)arg0->f48);
         arg0->f10 = GnkSystemMonitor_vtbl;
         delete child;
         arg0->f48 = 0;

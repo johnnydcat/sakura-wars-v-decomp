@@ -258,7 +258,7 @@ s32 HyObjManager_GetHeap(void) {
     return gHyObjManager->f14;
 }
 
-void fn_8036C3AC(void) {
+void HyObjManager_RequestGarbageCollect(void) {
     extern TimedList *gHyObjManager;
     if (gHyObjManager != NULL) {
         gHyObjManager->f20 = 1;

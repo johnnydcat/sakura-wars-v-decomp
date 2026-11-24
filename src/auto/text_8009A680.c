@@ -4,11 +4,11 @@
 #include "cls/GnkTask.h"
 #include "cls/Obj803B34A0.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8009A554: first parameter of ScrBinaryList_GetFirstId */
-#define S8009A554_MEMBERS \
+/* T_ScrBinaryList_GetFirstId_arg0: first parameter of ScrBinaryList_GetFirstId */
+#define T_ScrBinaryList_GetFirstId_arg0_MEMBERS \
     u8 p0[0x34]; \
     s32 *f34;
-typedef struct S8009A554 { S8009A554_MEMBERS } S8009A554;
+typedef struct T_ScrBinaryList_GetFirstId_arg0 { T_ScrBinaryList_GetFirstId_arg0_MEMBERS } T_ScrBinaryList_GetFirstId_arg0;
 /* ScrBinaryList: vtable ScrBinaryList_vtbl (auto/text_80098F00.c); ctor/dtor ScrBinaryList_ctor, ScrBinaryList_dtor; alloc size 0x3C; base GnkTask */
 #define ScrBinaryList_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -62,31 +62,31 @@ typedef struct MrsDebugFlagEditor {
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_StrRef_release_obj T_StrRef_release_obj;
-typedef struct T_fn_80099970_arg1 T_fn_80099970_arg1;
-typedef struct T_fn_80099EF4_arg0 T_fn_80099EF4_arg0;
-typedef struct T_fn_8009A498_arg0 T_fn_8009A498_arg0;
-typedef struct T_fn_8009A790_inner T_fn_8009A790_inner;
+typedef struct T_ScrMesMark_Load_arg1 T_ScrMesMark_Load_arg1;
+typedef struct T_ScrBitArray_Get_arg0 T_ScrBitArray_Get_arg0;
+typedef struct T_ScrBinaryList_Release_arg0 T_ScrBinaryList_Release_arg0;
+typedef struct T_MrsDebugFlagEditor_dtor_inner T_MrsDebugFlagEditor_dtor_inner;
 #define T_StrRef_release_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
 struct T_StrRef_release_obj { T_StrRef_release_obj_MEMBERS };
-#define T_fn_80099970_arg1_MEMBERS \
+#define T_ScrMesMark_Load_arg1_MEMBERS \
     u32 f0; \
     u32 f4; \
     u32 f8;
-struct T_fn_80099970_arg1 { T_fn_80099970_arg1_MEMBERS };
-#define T_fn_80099EF4_arg0_MEMBERS \
+struct T_ScrMesMark_Load_arg1 { T_ScrMesMark_Load_arg1_MEMBERS };
+#define T_ScrBitArray_Get_arg0_MEMBERS \
     u8 *f0; \
     s32 f4;
-struct T_fn_80099EF4_arg0 { T_fn_80099EF4_arg0_MEMBERS };
-#define T_fn_8009A498_arg0_MEMBERS \
+struct T_ScrBitArray_Get_arg0 { T_ScrBitArray_Get_arg0_MEMBERS };
+#define T_ScrBinaryList_Release_arg0_MEMBERS \
     u8 p0[0x34]; \
     void *f34;
-struct T_fn_8009A498_arg0 { T_fn_8009A498_arg0_MEMBERS };
-#define T_fn_8009A790_inner_MEMBERS \
+struct T_ScrBinaryList_Release_arg0 { T_ScrBinaryList_Release_arg0_MEMBERS };
+#define T_MrsDebugFlagEditor_dtor_inner_MEMBERS \
     u8 p0[0x4]; \
     struct T_StrRef_release_obj *f4;
-struct T_fn_8009A790_inner { T_fn_8009A790_inner_MEMBERS };
+struct T_MrsDebugFlagEditor_dtor_inner { T_MrsDebugFlagEditor_dtor_inner_MEMBERS };
 
 extern void *memset(void *, int, unsigned long);
 
@@ -181,7 +181,7 @@ s32 ScrMesMark_IsSet(void **arg0,s32 arg1,s32 arg2);
 s32 ScrMesMark_GetSaveSize(s32 *arg0);
 
 s32 ScrMesMark_Save(s32 *arg0, u32 *arg1, s32 arg2);
-s32 ScrMesMark_Load(MrsDebugFlagEditor *arg0, T_fn_80099970_arg1 *arg1);
+s32 ScrMesMark_Load(MrsDebugFlagEditor *arg0, T_ScrMesMark_Load_arg1 *arg1);
 
 s32 ScrMesMark_GetBitPos(s32 arg0, s32 *arg1, s32 *arg2);
 
@@ -205,7 +205,7 @@ void ScrBitArray_Alloc(s32 *arg0, s32 arg1);
 
 void ScrBitArray_Set(u8 **arg0, s32 arg1, s32 arg2);
 
-s32 ScrBitArray_Get(T_fn_80099EF4_arg0 *arg0, s32 arg1);
+s32 ScrBitArray_Get(T_ScrBitArray_Get_arg0 *arg0, s32 arg1);
 
 void ScrBitArray_Clear(s32 *arg0);
 
@@ -227,9 +227,9 @@ void * ScrBinaryList_FindData(ScrBinaryList *arg0, u32 arg1);
 
 #pragma opt_propagation off
 void ** ScrBinaryList_GetName(ScrBinaryList *arg0, u32 arg1);
-void ScrBinaryList_Release(T_fn_8009A498_arg0 *arg0, u32 arg1);
+void ScrBinaryList_Release(T_ScrBinaryList_Release_arg0 *arg0, u32 arg1);
 
-s32 ScrBinaryList_GetFirstId(S8009A554 *arg0);
+s32 ScrBinaryList_GetFirstId(T_ScrBinaryList_GetFirstId_arg0 *arg0);
 
 u32 ScrBinaryList_GetNextId(ScrBinaryList *arg0, u32 arg1);
 
@@ -287,7 +287,7 @@ void *MrsDebugFlagEditor_dtor(MrsDebugFlagEditor *arg0, s32 arg1) {
     M2C_UNK Variant_dtor();
     extern void *MrsDebugFlagEditor_vtbl[];
     extern s32 gMrsDebugFlagEditor;
-    T_fn_8009A790_inner *inner;
+    T_MrsDebugFlagEditor_dtor_inner *inner;
     u8 *ref;
     T_StrRef_release_obj *obj;
     s32 count;
@@ -300,7 +300,7 @@ void *MrsDebugFlagEditor_dtor(MrsDebugFlagEditor *arg0, s32 arg1) {
         fn_8009AC10(arg0);
         ref = arg0->f1EC;
         if (ref != NULL) {
-            inner = (T_fn_8009A790_inner *)(ref + 4);
+            inner = (T_MrsDebugFlagEditor_dtor_inner *)(ref + 4);
             if (inner != NULL && &inner->f4 != NULL) {
                 obj = inner->f4;
                 if (obj != NULL) {

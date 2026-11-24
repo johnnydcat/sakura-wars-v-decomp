@@ -40,20 +40,20 @@ typedef struct TPushIntArgOld_q { TPushIntArgOld_q_MEMBERS } TPushIntArgOld_q;
     u8 pE4[0x138]; \
     TPushIntArgOld_str *f21C;
 typedef struct TPushIntArgOld_str { TPushIntArgOld_str_MEMBERS } TPushIntArgOld_str;
-/* S8007F658: first parameter of MrsScene_LinkPlanes */
-#define S8007F658_MEMBERS \
+/* T_MrsScene_LinkPlanes_arg0: first parameter of MrsScene_LinkPlanes */
+#define T_MrsScene_LinkPlanes_arg0_MEMBERS \
     u8 p0[0x3D4]; \
     s32 f3D4;
-typedef struct S8007F658 { S8007F658_MEMBERS } S8007F658;
+typedef struct T_MrsScene_LinkPlanes_arg0 { T_MrsScene_LinkPlanes_arg0_MEMBERS } T_MrsScene_LinkPlanes_arg0;
 /* S8007F7F8: first parameter of MrsScene_DeletePlane, MrsScene_fade, MrsScene_face, MrsScene_facereq, MrsScene_load, MrsScene_loadid, MrsScene_lock */
 #include "cls/GnuParts.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8007FB18_found T_fn_8007FB18_found;
+typedef struct T_MrsScene_SetupFadePalette_found T_MrsScene_SetupFadePalette_found;
 typedef struct T_PushStrArg7FD54_str T_PushStrArg7FD54_str;
-#define T_fn_8007FB18_found_MEMBERS \
+#define T_MrsScene_SetupFadePalette_found_MEMBERS \
     u8 p0[0x8]; \
     u32 f8;
-struct T_fn_8007FB18_found { T_fn_8007FB18_found_MEMBERS };
+struct T_MrsScene_SetupFadePalette_found { T_MrsScene_SetupFadePalette_found_MEMBERS };
 #define T_PushStrArg7FD54_str_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
@@ -133,7 +133,7 @@ void *MrsScene_dtor(MrsScene *arg0, s32 arg1) {
     if (arg0 != 0) {
         arg0->f10 = (u8 *)MrsScene_vtbl;
         MrsScene_DeletePlanes(arg0);
-        delete ((Obj803DFE00V *)arg0->f3D4);
+        delete ((GnkTaskV *)arg0->f3D4);
         MrsPalette_dtor(arg0->f9C, -1);
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -164,9 +164,9 @@ void MrsScene_Phase3Pre(MrsScene *arg0) {
     M2C_UNK GnkEnvSelect(s32);
     M2C_UNK GnkEnvPush();
     M2C_UNK GnkEnvPop();
-    M2C_UNK MrsScene_LinkPlanes(S8007F658 *arg0);
+    M2C_UNK MrsScene_LinkPlanes(T_MrsScene_LinkPlanes_arg0 *arg0);
     M2C_UNK GnuParts_DrawRoot(s32);
-    MrsScene_LinkPlanes((S8007F658 *)arg0);
+    MrsScene_LinkPlanes((T_MrsScene_LinkPlanes_arg0 *)arg0);
     if (!(arg0->f4 & 0x8000)) {
         GnkEnvPush();
         GnkEnvSelect(arg0->f3D0);
@@ -175,7 +175,7 @@ void MrsScene_Phase3Pre(MrsScene *arg0) {
     }
 }
 
-s32 MrsScene_LinkPlanes(S8007F658 *arg0) {
+s32 MrsScene_LinkPlanes(T_MrsScene_LinkPlanes_arg0 *arg0) {
     void *MrsScene_GetFirstPlane(MrsScene *, s32);
     void *MrsScene_GetNextPlane(void *, void *, s32);
     void *MrsScene_FindPlane(MrsScene *, u32);
@@ -357,7 +357,7 @@ void MrsScene_SetupFadePalette(MrsScene *arg0,s32 arg1) {
 void *MrsScene_GetFirstPlane(MrsScene *,s32); void *MrsScene_GetNextPlane(void *,void *,s32);
 void MrsScene_SetPalette(MrsScene *,void *); void MrsScene_ApplyPalette(MrsScene *); void *memcpy(void *,const void *,u32);
 u32 data[8]; u32 zero[8]; u32 tmp; f32 f;
-MrsScene *self = arg0; T_fn_8007FB18_found *found =0; s32 mode=arg1; f32 *src; u32 *dst; MrsPlane *p; TPushIntArgOld_str *q; s32 empty; s32 i; u32 x;
+MrsScene *self = arg0; T_MrsScene_SetupFadePalette_found *found =0; s32 mode=arg1; f32 *src; u32 *dst; MrsPlane *p; TPushIntArgOld_str *q; s32 empty; s32 i; u32 x;
 for(p=(MrsPlane *)MrsScene_GetFirstPlane(self,-1);p;p=(MrsPlane *)MrsScene_GetNextPlane(self,p,-1)) {
 if(p->f9C==0 && ((mode && (p->f4&0x40)) || (!mode && !(p->f4&0x40)))) {
 q=(TPushIntArgOld_str *)p->fB8; empty=1;
@@ -365,7 +365,7 @@ if(q->f74>>24) empty=0;
 else if(q->f78>>24) empty=0;
 else if(q->f7C>>24) empty=0;
 else if(q->f80>>24) empty=0;
-if(!empty) {q=(TPushIntArgOld_str *)p->fC8; found=(T_fn_8007FB18_found *)(q?q->fE0:0); if(found) break;}
+if(!empty) {q=(TPushIntArgOld_str *)p->fC8; found=(T_MrsScene_SetupFadePalette_found *)(q?q->fE0:0); if(found) break;}
 }}
 if(found) { x=found->f8;
 memcpy(data,(u8*)found+(((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000))),32);

@@ -4,10 +4,10 @@
 #include "cls/GnuCameraCtrl.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800B4718_arg0 T_fn_800B4718_arg0;
-#define T_fn_800B4718_arg0_MEMBERS \
+typedef struct T_GnuValue_GetInt_arg0 T_GnuValue_GetInt_arg0;
+#define T_GnuValue_GetInt_arg0_MEMBERS \
     f32 f0;
-struct T_fn_800B4718_arg0 { T_fn_800B4718_arg0_MEMBERS };
+struct T_GnuValue_GetInt_arg0 { T_GnuValue_GetInt_arg0_MEMBERS };
 
 extern void *GnuMdlInfo_vtbl[];
 
@@ -313,7 +313,7 @@ void GnuMdlInfo_DetachData(GnuMdlInfo *arg0, u32 arg1) {
 }
 
 s32 GnuValue_GetInt(GnuMdlInfo *arg0) {
-    T_fn_800B4718_arg0 *self = (T_fn_800B4718_arg0 *)arg0;
+    T_GnuValue_GetInt_arg0 *self = (T_GnuValue_GetInt_arg0 *)arg0;
     s32 IzFtoI(f32);
     s32 atoi(s32);
 
@@ -330,7 +330,7 @@ s32 GnuValue_GetInt(GnuMdlInfo *arg0) {
 }
 
 f32 GnuValue_GetFloat(GnuMdlInfo *arg0) {
-    T_fn_800B4718_arg0 *self = (T_fn_800B4718_arg0 *)arg0;
+    T_GnuValue_GetInt_arg0 *self = (T_GnuValue_GetInt_arg0 *)arg0;
     f64 atof(s32);
     f32 IzItoF(s32);
     extern const f32 lbl_80571DC8;

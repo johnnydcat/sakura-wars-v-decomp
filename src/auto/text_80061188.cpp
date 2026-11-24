@@ -8,7 +8,7 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* T80061C28_arg2: object behind fn_80061C28:arg2 (inferred from its accesses, s51) */
+/* T80061C28_arg2: object behind CollResult_Swap:arg2 (inferred from its accesses, s51) */
 #define T80061C28_arg2_MEMBERS \
     u8 p0[0x60]; \
     f32 f60; \
@@ -443,7 +443,7 @@ s32 CollMeshHitCallback(void *arg0) {
 }
 
 void fn_800619A4(S80060C20 *arg0) {
- void fn_80061C28(S80060C20 *,struct S80060C20 *,void *);
+ void CollResult_Swap(S80060C20 *,struct S80060C20 *,void *);
  f32 IzFAbs(f32);
  f32 IzVec_Dot(void *,void *);
  
@@ -475,7 +475,7 @@ void fn_800619A4(S80060C20 *arg0) {
  while(candidate2) {
  next2=candidate2->f80;
  if(IzFAbs(height2-candidate2->f70)<epsilon) {
- if(cur->f74<candidate2->f74) fn_80061C28(arg0, cur, (void *)candidate2);
+ if(cur->f74<candidate2->f74) CollResult_Swap(arg0, cur, (void *)candidate2);
  CollResult_dtor(candidate2,1);
  previous2->f80 = next2;
  if(next2) next2->f7C = previous2;
@@ -486,8 +486,8 @@ void fn_800619A4(S80060C20 *arg0) {
  }
 }
 
-void fn_80061B38(S80060C20 *arg0) {
-    void fn_80061C28(S80060C20 *,struct S80060C20 *,void *);
+void CollResult_SortList(S80060C20 *arg0) {
+    void CollResult_Swap(S80060C20 *,struct S80060C20 *,void *);
    f32 IzFAbs(f32);
    
    f32 threshold;
@@ -500,15 +500,15 @@ void fn_80061B38(S80060C20 *arg0) {
    while(cur!=(void *)end) {
    next=cur->f80;
    if(IzFAbs(next->f70-cur->f70)<threshold) {
-   if(next->f74>cur->f74) fn_80061C28(arg0, cur, (void *)next);
-   } else if(cur->f70<next->f70) fn_80061C28(arg0, cur, (void *)next);
+   if(next->f74>cur->f74) CollResult_Swap(arg0, cur, (void *)next);
+   } else if(cur->f70<next->f70) CollResult_Swap(arg0, cur, (void *)next);
    cur=next;
    }
    end=end->f7C;
    }
   }
   
-void fn_80061C28(S80060C20 *arg0, S80060C20 *arg1, T80061C28_arg2 *arg2) {
+void CollResult_Swap(S80060C20 *arg0, S80060C20 *arg1, T80061C28_arg2 *arg2) {
     M2C_UNK IzMemCopy(void *, void *, s32); Obj803EC830 *obj1 = (Obj803EC830 *)arg1;
     struct Quat { f32 x, y, z, w; };
     typedef struct QuatWords { u32 w[sizeof(struct Quat) / 4]; } QuatWords; /* C++ would copy struct Quat member by member */

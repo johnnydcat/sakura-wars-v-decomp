@@ -5,15 +5,15 @@
  * vptr at 0x10 (the cls struct's f10), then the rest of the data, so sizeof == 0x34 and a second base of a derived
  * class lands at 0x34 (see cpp/SlgUnit.hpp). Methods are named after the function in this class's own vtable
  * GnkTask_vtbl (slot k at vtable+8+4k); signatures (without this) harvested from the overrides in the tree by
- * out/tools/vtgen.py; slot 0 is the deleting destructor, so `delete p` works. C++ code only: a call site casts the cls struct pointer, ((Obj803DFE00V *)p)->m800074F8(). */
+ * out/tools/vtgen.py; slot 0 is the deleting destructor, so `delete p` works. C++ code only: a call site casts the cls struct pointer, ((GnkTaskV *)p)->m800074F8(). */
 #include "cls/GnkTask.h"
 #ifdef __cplusplus
-struct Obj803DFE00V {
+struct GnkTaskV {
     s32 f0;
     u32 f4;
     s32 f8;
     void *fC;
-    virtual ~Obj803DFE00V();                                /*  0: deleting dtor GnkTask_dtor (this, s32 flag) */
+    virtual ~GnkTaskV();                                /*  0: deleting dtor GnkTask_dtor (this, s32 flag) */
     virtual void m803ABC60();                               /*  1 */
     virtual void m803ABC64();                               /*  2 */
     virtual void m803ABC68();                               /*  3 */

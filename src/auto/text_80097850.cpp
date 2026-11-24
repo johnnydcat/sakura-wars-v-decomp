@@ -13,60 +13,60 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* S80097AA4: first parameter of MrsEffectObj_speed, MrsEffectObj_creation, MrsEffectObj_isend (merged) */
-typedef struct S80097AA4 {
+/* T_MrsEffectObj_speed_arg0: first parameter of MrsEffectObj_speed, MrsEffectObj_creation, MrsEffectObj_isend (merged) */
+typedef struct T_MrsEffectObj_speed_arg0 {
     u8 p0[0x1C];
-    struct S80097AA4_f1C *f1C;
-} S80097AA4;
-/* S80097D28: first parameter of MrsEffectObj_getstatus */
-#define S80097D28_MEMBERS \
+    struct T_MrsEffectObj_speed_arg0_f1C *f1C;
+} T_MrsEffectObj_speed_arg0;
+/* T_MrsEffectObj_getstatus_arg0: first parameter of MrsEffectObj_getstatus */
+#define T_MrsEffectObj_getstatus_arg0_MEMBERS \
     u8 p0[0x28]; \
     s32 f28;
-typedef struct S80097D28 { S80097D28_MEMBERS } S80097D28;
-/* S80097D30: first parameter of MrsEffectObj_getid */
-#define S80097D30_MEMBERS \
+typedef struct T_MrsEffectObj_getstatus_arg0 { T_MrsEffectObj_getstatus_arg0_MEMBERS } T_MrsEffectObj_getstatus_arg0;
+/* T_MrsEffectObj_getid_arg0: first parameter of MrsEffectObj_getid */
+#define T_MrsEffectObj_getid_arg0_MEMBERS \
     u8 p0[0x24]; \
     s32 f24;
-typedef struct S80097D30 { S80097D30_MEMBERS } S80097D30;
+typedef struct T_MrsEffectObj_getid_arg0 { T_MrsEffectObj_getid_arg0_MEMBERS } T_MrsEffectObj_getid_arg0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80097AA4_f1C S80097AA4_f1C;
-typedef struct T_fn_8009794C_arg1 T_fn_8009794C_arg1;
-typedef struct T_fn_8009794C_arg1_f8 T_fn_8009794C_arg1_f8;
-typedef struct T_fn_80097A10_arg1 T_fn_80097A10_arg1;
-typedef struct T_fn_80097AA4_arg1 T_fn_80097AA4_arg1;
-typedef struct T_fn_80097AC8_arg1 T_fn_80097AC8_arg1;
+typedef struct T_MrsEffectObj_speed_arg0_f1C T_MrsEffectObj_speed_arg0_f1C;
+typedef struct T_MrsEffectObj_init_arg1 T_MrsEffectObj_init_arg1;
+typedef struct T_MrsEffectObj_init_arg1_f8 T_MrsEffectObj_init_arg1_f8;
+typedef struct T_MrsEffectObj_put_arg1 T_MrsEffectObj_put_arg1;
+typedef struct T_MrsEffectObj_speed_arg1 T_MrsEffectObj_speed_arg1;
+typedef struct T_MrsEffectObj_status_arg1 T_MrsEffectObj_status_arg1;
 typedef struct T_80097850_7 T_80097850_7;
-#define S80097AA4_f1C_MEMBERS \
+#define T_MrsEffectObj_speed_arg0_f1C_MEMBERS \
     u8 p0[0x114]; \
     f32 f114; \
     u8 p118[0x4]; \
     u16 f11C; \
     u8 p11E[0x2]; \
     struct QueryObj *f120;
-struct S80097AA4_f1C { S80097AA4_f1C_MEMBERS };
-#define T_fn_8009794C_arg1_MEMBERS \
+struct T_MrsEffectObj_speed_arg0_f1C { T_MrsEffectObj_speed_arg0_f1C_MEMBERS };
+#define T_MrsEffectObj_init_arg1_MEMBERS \
     u8 p0[0x8]; \
-    struct T_fn_8009794C_arg1_f8 *f8; \
+    struct T_MrsEffectObj_init_arg1_f8 *f8; \
     s32 fC;
-struct T_fn_8009794C_arg1 { T_fn_8009794C_arg1_MEMBERS };
-#define T_fn_8009794C_arg1_f8_MEMBERS \
+struct T_MrsEffectObj_init_arg1 { T_MrsEffectObj_init_arg1_MEMBERS };
+#define T_MrsEffectObj_init_arg1_f8_MEMBERS \
     u8 p0[0x38]; \
     s32 f38;
-struct T_fn_8009794C_arg1_f8 { T_fn_8009794C_arg1_f8_MEMBERS };
-#define T_fn_80097A10_arg1_MEMBERS \
+struct T_MrsEffectObj_init_arg1_f8 { T_MrsEffectObj_init_arg1_f8_MEMBERS };
+#define T_MrsEffectObj_put_arg1_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
     s32 f8; \
     s32 fC;
-struct T_fn_80097A10_arg1 { T_fn_80097A10_arg1_MEMBERS };
-#define T_fn_80097AA4_arg1_MEMBERS \
+struct T_MrsEffectObj_put_arg1 { T_MrsEffectObj_put_arg1_MEMBERS };
+#define T_MrsEffectObj_speed_arg1_MEMBERS \
     u8 p0[0x8]; \
     f32 f8;
-struct T_fn_80097AA4_arg1 { T_fn_80097AA4_arg1_MEMBERS };
-#define T_fn_80097AC8_arg1_MEMBERS \
+struct T_MrsEffectObj_speed_arg1 { T_MrsEffectObj_speed_arg1_MEMBERS };
+#define T_MrsEffectObj_status_arg1_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-struct T_fn_80097AC8_arg1 { T_fn_80097AC8_arg1_MEMBERS };
+struct T_MrsEffectObj_status_arg1 { T_MrsEffectObj_status_arg1_MEMBERS };
 #define T_80097850_7_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -146,9 +146,9 @@ void *MrsEffectObj_dtor(MrsEffectObj *arg0, s32 arg1) {
 
 void GnkErrorf(const char *, ...);
 s32 GnuEffectFile_CreateParts(s32, s32, s32);
-s32 MrsEffectObj_init(MrsEffectObj *arg0, T_fn_8009794C_arg1 *arg1);
-extern Str803B8890 lbl_803B8890;
-s32 MrsEffectObj_init(MrsEffectObj *arg0, T_fn_8009794C_arg1 *arg1) {
+s32 MrsEffectObj_init(MrsEffectObj *arg0, T_MrsEffectObj_init_arg1 *arg1);
+extern Str803B8890 MrsEffectObjStrings;
+s32 MrsEffectObj_init(MrsEffectObj *arg0, T_MrsEffectObj_init_arg1 *arg1) {
     Obj *child;
     s32 res;
     s32 id;
@@ -162,7 +162,7 @@ s32 MrsEffectObj_init(MrsEffectObj *arg0, T_fn_8009794C_arg1 *arg1) {
     res = arg1->f8->f38;
     arg0->f20 = res;
     if (res == 0) {
-        GnkErrorf(lbl_803B8890.s0);
+        GnkErrorf(MrsEffectObjStrings.s0);
         return 0;
     }
     id = arg1->fC;
@@ -177,7 +177,7 @@ s32 MrsEffectObj_init(MrsEffectObj *arg0, T_fn_8009794C_arg1 *arg1) {
 M2C_UNK MrsResSlot_Command1(s32,M2C_UNK,s32 *);
 M2C_UNK GnuEffectParts_Play(s32,s32);
 
-s32 MrsEffectObj_put(MrsEffectObj *arg0, const T_fn_80097A10_arg1 *arg1) {
+s32 MrsEffectObj_put(MrsEffectObj *arg0, const T_MrsEffectObj_put_arg1 *arg1) {
     M2C_UNK MrsResSlot_Command1(s32, M2C_UNK, s32 *);
     M2C_UNK GnuEffectParts_Play(s32, s32);
     s32 GnuEffectFile_CreateParts(s32, s32, M2C_UNK);
@@ -200,8 +200,8 @@ s32 MrsEffectObj_put(MrsEffectObj *arg0, const T_fn_80097A10_arg1 *arg1) {
     return 1;
 }
 
-s32 MrsEffectObj_speed(S80097AA4 *arg0, T_fn_80097AA4_arg1 *arg1) {
-    S80097AA4_f1C *temp_r5;
+s32 MrsEffectObj_speed(T_MrsEffectObj_speed_arg0 *arg0, T_MrsEffectObj_speed_arg1 *arg1) {
+    T_MrsEffectObj_speed_arg0_f1C *temp_r5;
 
     temp_r5 = arg0->f1C;
     if (temp_r5 == NULL) {
@@ -211,10 +211,10 @@ s32 MrsEffectObj_speed(S80097AA4 *arg0, T_fn_80097AA4_arg1 *arg1) {
     return 1;
 }
 
-s32 MrsEffectObj_status(MrsEffectObj *arg0, T_fn_80097AC8_arg1 *arg1) {
+s32 MrsEffectObj_status(MrsEffectObj *arg0, T_MrsEffectObj_status_arg1 *arg1) {
 M2C_UNK GnuEffectParts_Play(s32,s32);
 M2C_UNK GnuEffectParts_Stop(void *);
-extern Str803B8890 lbl_803B8890;
+extern Str803B8890 MrsEffectObjStrings;
 GnuEffectParts *obj=arg0->f1C;
 s32 mode;
 if(!obj) return 0;
@@ -255,13 +255,13 @@ break;
 case 4:
 GnuEffectParts_Stop(obj);
 break;
-default: GnkErrorf(lbl_803B8890.s14); return 0;
+default: GnkErrorf(MrsEffectObjStrings.s14); return 0;
 }
 arg0->f28=arg1->f8;
 return 1;
 }
 
-s32 MrsEffectObj_creation(S80097AA4 *arg0, T_fn_80097A10_arg1 *arg1) {
+s32 MrsEffectObj_creation(T_MrsEffectObj_speed_arg0 *arg0, T_MrsEffectObj_put_arg1 *arg1) {
     s32 v;
     QueryObj *obj;
     if (arg0->f1C == NULL) return 0;
@@ -276,15 +276,15 @@ s32 MrsEffectObj_creation(S80097AA4 *arg0, T_fn_80097A10_arg1 *arg1) {
     if (obj != NULL) return obj->slot1(v);
     return 0;
 }
-s32 MrsEffectObj_getstatus(S80097D28 *arg0) {
+s32 MrsEffectObj_getstatus(T_MrsEffectObj_getstatus_arg0 *arg0) {
     return arg0->f28;
 }
 
-s32 MrsEffectObj_getid(S80097D30 *arg0) {
+s32 MrsEffectObj_getid(T_MrsEffectObj_getid_arg0 *arg0) {
     return arg0->f24;
 }
 
-s32 MrsEffectObj_isend(S80097AA4 *arg0) {
+s32 MrsEffectObj_isend(T_MrsEffectObj_speed_arg0 *arg0) {
     u16 flag;
 
     flag = arg0->f1C->f11C & 0x8000;
@@ -438,7 +438,7 @@ __declspec(section ".ctors") static void (*const lbl_803B3100)(void) = MrsEffect
 /* .rodata 803B8878-803B88C0 */
 __declspec(section ".rodata") char lbl_803B8878[0x9] = "creation";
 __declspec(section ".rodata") char lbl_803B8884[0xA] = "getstatus";
-__declspec(section ".rodata") Str803B8890 lbl_803B8890 = {
+__declspec(section ".rodata") Str803B8890 MrsEffectObjStrings = {
     "[Effect]No Resource",
     "[Effect]Unknown Status"
 };

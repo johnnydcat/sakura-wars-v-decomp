@@ -290,7 +290,7 @@ M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 M2C_UNK GnkEnvSelect(M2C_UNK);
 

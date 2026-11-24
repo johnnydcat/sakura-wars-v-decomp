@@ -45,7 +45,7 @@ typedef struct Item801D4150 {
     u8 p0[0xB8];
     Sprite801D4150 *fB8;
 } Item801D4150;
-/* the gauge objects at Plaa.f9C (fn_801D73BC) and Plaa.f1E0 (fn_801D6E34) */
+/* the gauge objects at Plaa.f9C (Obj80407A48_ctor) and Plaa.f1E0 (Obj80407A10_ctor) */
 typedef struct Gauge801D4150 {
     u8 p0[0x4];
     u32 f4;
@@ -69,7 +69,7 @@ typedef struct Gauge801D4150 {
     s32 f4C;
 typedef struct T_AdvAnalogLips_CmdStart_p { T_AdvAnalogLips_CmdStart_p_MEMBERS } T_AdvAnalogLips_CmdStart_p;
 /* the object of vtable AdvAnalogLips_vtbl ('PLAA'); its state functions AdvAnalogLips_CmdStart, AdvAnalogLips_CmdStop, AdvAnalogLips_CmdLips are
- * pointers to members (lbl_804079E8, lbl_804079F4, lbl_80407A00) */
+ * pointers to members (AdvAnalogLips_CmdStart_pmf, AdvAnalogLips_CmdStop_pmf, AdvAnalogLips_CmdLips_pmf) */
 typedef struct Entry801D4150 {
     s32 id;
     f32 x0;
@@ -127,7 +127,7 @@ typedef struct Plaa801D4150 {
     f32 f1D8;
     s32 f1DC;
     Gauge801D4150 *f1E0;
-    struct Obj803DFE00V * f1E4;
+    struct GnkTaskV * f1E4;
     f32 f1E8;
     s32 f1EC;
     s32 f1F0;
@@ -159,9 +159,9 @@ typedef struct Part801D4150 {
 extern Part801D4150 AdvAnalogLips_PartTable[];
 extern void *AdvAnalogLips_CommandTable[];
 extern void *AdvAnalogLips_vtbl[];
-extern void *lbl_804079E8[];
-extern void *lbl_804079F4[];
-extern void *lbl_80407A00[];
+extern void *AdvAnalogLips_CmdStart_pmf[];
+extern void *AdvAnalogLips_CmdStop_pmf[];
+extern void *AdvAnalogLips_CmdLips_pmf[];
 
 extern void IzTask_Kill();
 extern void MrsUnit_SaveHsl();
@@ -305,14 +305,14 @@ void AdvAnalogLips_Init(Plaa801D4150 *arg0) {
 }
 
 M2C_UNK AdvAnalogLips_Release(Plaa801D4150 *arg0) {
-Obj803DFE00V *a,*b,*c,*d,*e;
-a=((Obj803DFE00V *)arg0->f94);
+GnkTaskV *a,*b,*c,*d,*e;
+a=((GnkTaskV *)arg0->f94);
 if(a) { a->m800074F8(); arg0->f94=0; }
-b=((Obj803DFE00V *)arg0->f98);
+b=((GnkTaskV *)arg0->f98);
 if(b) { b->m800074F8(); arg0->f98=0; }
-c=((Obj803DFE00V *)arg0->f9C);
+c=((GnkTaskV *)arg0->f9C);
 if(c) { c->m800074F8(); arg0->f9C=0; }
-d=((Obj803DFE00V *)arg0->f1E0);
+d=((GnkTaskV *)arg0->f1E0);
 if(d) { d->m800074F8(); arg0->f1E0=0; }
 e=arg0->f1E4;
 if(e) { e->m800074F8(); arg0->f1E4=0; }
@@ -646,12 +646,12 @@ void GnkTagErrorf(void*,const char*,...);
 M2C_UNK MrsUnit_SetResult(void*,s32*);
 extern const Str803C4FFC lbl_803C4FFC;
 
-void *fn_801D6E34(void *,void *); void fn_801D6F6C(void *,s32,s32);
-void *fn_801D73BC(void *,void *); void fn_801D74F8(void *,s32);
+void *Obj80407A10_ctor(void *,void *); void Obj80407A10_Setup(void *,s32,s32);
+void *Obj80407A48_ctor(void *,void *); void Obj80407A48_Setup(void *,s32);
 void AdvAnalogLips_DrawCallback(s32,s32);
 void MrsResSlot_Command2(s32,s32,void *,void *);
 s32 fail; void (*callback)(s32,s32); Plaa801D4150 *context; s32 done;
-Obj803DFE00V *p;
+GnkTaskV *p;
 T_AdvAnalogLips_CmdStart_p *file;
 s32 spr,tex,data,res,gtpa;
 s32 spr2,tex2; s32 spr3,tex3;
@@ -665,8 +665,8 @@ fail=-1;MrsUnit_SetResult(arg0,&fail);
 break;
 case 0:
 AdvAnalogLips_Release(arg0);AdvAnalogLips_Init(arg0);
-p=(Obj803DFE00V *)(GnkTask_New(0x168));
-if(p)p=(Obj803DFE00V *)(GnuFile_ctor(p,arg0,lbl_803C4FFC.s1E,lbl_803C4FFC.s2B,1,0,0));
+p=(GnkTaskV *)(GnkTask_New(0x168));
+if(p)p=(GnkTaskV *)(GnuFile_ctor(p,arg0,lbl_803C4FFC.s1E,lbl_803C4FFC.s2B,1,0,0));
 arg0->f98=(T_AdvAnalogLips_CmdStart_p *)p;
 arg0->f58++;
 case 1:
@@ -677,65 +677,65 @@ GnkTagErrorf(arg0,lbl_803C4FFC.s39);goto reset;
 }
 arg0->f58++;
 case 2:
-p=(Obj803DFE00V *)(GnkTask_New(0x164));
-if(p)p=(Obj803DFE00V *)(MrsResSet_ctor(p,arg0,12));
+p=(GnkTaskV *)(GnkTask_New(0x164));
+if(p)p=(GnkTaskV *)(MrsResSet_ctor(p,arg0,12));
 arg0->f94=(Layout801D4150 *)p;
 file=arg0->f98;
 spr=GnuChunk_Find(file->f48,0x48535052,file->f4C);
 file=arg0->f98;
 tex=GnuChunk_Find(file->f48,0x48544558,file->f4C);
 if(!spr || !tex) {GnkTagErrorf(arg0,lbl_803C4FFC.s48);goto reset;}
-p=(Obj803DFE00V *)(GnkTask_New(0x3C));
-if(p)p=(Obj803DFE00V *)(MrsSpriteRes_ctor(p,arg0,spr,tex,lbl_803C4FFC.s0+0x54));
+p=(GnkTaskV *)(GnkTask_New(0x3C));
+if(p)p=(GnkTaskV *)(MrsSpriteRes_ctor(p,arg0,spr,tex,lbl_803C4FFC.s0+0x54));
 MrsResList_Attach(arg0->f94->f40,0,p,1);
 file=arg0->f98;
 data=GnuChunk_Find(file->f48,0x41424441,file->f4C);
 file=arg0->f98;
 res=GnuChunk_Find(file->f48,0x41425253,file->f4C);
 if(!data || !res) {GnkTagErrorf(arg0,lbl_803C4FFC.s48);goto reset;}
-p=(Obj803DFE00V *)(GnkTask_New(0x3C));
-if(p)p=(Obj803DFE00V *)(MrsEffectRes_ctor(p,arg0,data,res,lbl_803C4FFC.s0+0x54));
+p=(GnkTaskV *)(GnkTask_New(0x3C));
+if(p)p=(GnkTaskV *)(MrsEffectRes_ctor(p,arg0,data,res,lbl_803C4FFC.s0+0x54));
 MrsResList_Attach(arg0->f94->f40,1,p,1);
 file=arg0->f98;
 gtpa=GnuChunk_Find(file->f48,0x47545041,file->f4C);
 if(!gtpa) {GnkTagErrorf(arg0,lbl_803C4FFC.s48);goto reset;}
-p=(Obj803DFE00V *)(GnkTask_New(0x40));
-if(p)p=(Obj803DFE00V *)(MrsTextRes_ctor(p,arg0,gtpa,0));
+p=(GnkTaskV *)(GnkTask_New(0x40));
+if(p)p=(GnkTaskV *)(MrsTextRes_ctor(p,arg0,gtpa,0));
 MrsResList_Attach(arg0->f94->f40,2,p,1);
 file=arg0->f98;
 spr2=GnuChunk_FindNth(file->f48,0x48535052,1,file->f4C);
 file=arg0->f98;
 tex2=GnuChunk_FindNth(file->f48,0x48544558,1,file->f4C);
 if(!spr2 || !tex2) {GnkTagErrorf(arg0,lbl_803C4FFC.s48);goto reset;}
-p=(Obj803DFE00V *)(GnkTask_New(0x3C));
-if(p)p=(Obj803DFE00V *)(MrsSpriteRes_ctor(p,arg0,spr2,tex2,lbl_803C4FFC.s0+0x54));
+p=(GnkTaskV *)(GnkTask_New(0x3C));
+if(p)p=(GnkTaskV *)(MrsSpriteRes_ctor(p,arg0,spr2,tex2,lbl_803C4FFC.s0+0x54));
 MrsResList_Attach(arg0->f94->f40,3,p,1);
 file=arg0->f98;
 spr3=GnuChunk_FindNth(file->f48,0x48535052,1,file->f4C);
 file=arg0->f98;
 tex3=GnuChunk_FindNth(file->f48,0x48544558,1,file->f4C);
 if(!spr3 || !tex3) {GnkTagErrorf(arg0,lbl_803C4FFC.s48);goto reset;}
-p=(Obj803DFE00V *)(GnkTask_New(0x5C));
-if(p)p=(Obj803DFE00V *)(GnuSprite_ctor2(p,arg0,spr3,tex3));
+p=(GnkTaskV *)(GnkTask_New(0x5C));
+if(p)p=(GnkTaskV *)(GnuSprite_ctor2(p,arg0,spr3,tex3));
 arg0->f1E4=p;
 arg0->f58++;
 case 3:
 if(arg0->f94->f40->f4&0x80000000)break;
 if(arg0->f1E4->f4&0x80000000)break;
-p=(Obj803DFE00V *)(GnkTask_New(0x4C));
-if(p)p=(Obj803DFE00V *)(fn_801D6E34(p,arg0));
+p=(GnkTaskV *)(GnkTask_New(0x4C));
+if(p)p=(GnkTaskV *)(Obj80407A10_ctor(p,arg0));
 arg0->f1E0=(Gauge801D4150 *)p;
-fn_801D6F6C(arg0->f1E0,((s32)arg0->f1E4),MrsGetUnit(0x1000));
-p=(Obj803DFE00V *)arg0->f98;
+Obj80407A10_Setup(arg0->f1E0,((s32)arg0->f1E4),MrsGetUnit(0x1000));
+p=(GnkTaskV *)arg0->f98;
 if(p) {
 p->m800074F8();
 arg0->f98=0;
 }
 MrsResSet_Setup(arg0->f94,12,AdvAnalogLips_PartTable,0x50,3);
-p=(Obj803DFE00V *)(GnkTask_New(0x60));
-if(p)p=(Obj803DFE00V *)(fn_801D73BC(p,arg0));
+p=(GnkTaskV *)(GnkTask_New(0x60));
+if(p)p=(GnkTaskV *)(Obj80407A48_ctor(p,arg0));
 arg0->f9C=(Gauge801D4150 *)p;
-fn_801D74F8(p,(s32)arg0->f94->f38[2]);
+Obj80407A48_Setup(p,(s32)arg0->f94->f38[2]);
 context=arg0; callback=AdvAnalogLips_DrawCallback;
 MrsResSlot_Command2((s32)arg0->f94->f38[3],0x100,&callback,&context);
 done=0;MrsUnit_SetResult(arg0,&done);
@@ -1093,9 +1093,9 @@ s32 v46;
     }
 }
 void *AdvAnalogLips_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvAnalogLips_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvAnalogLips_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus };
-void *lbl_804079E8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvAnalogLips_CmdStart };
-void *lbl_804079F4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvAnalogLips_CmdStop };
-void *lbl_80407A00[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvAnalogLips_CmdLips, (void *)0x00000000 };
+void *AdvAnalogLips_CmdStart_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvAnalogLips_CmdStart };
+void *AdvAnalogLips_CmdStop_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvAnalogLips_CmdStop };
+void *AdvAnalogLips_CmdLips_pmf[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvAnalogLips_CmdLips, (void *)0x00000000 };
 
 #pragma pop
 
@@ -1268,9 +1268,9 @@ static inline u32 swap32(u32 v) {
 void AdvAnalogLips_SInit(void) {
     AdvAnalogLips_PartTable[5].f10 = swap32(0x41484E52);
     AdvAnalogLips_PartTable[6].f10 = swap32(0x41464141);
-    (*(Unk801D6D70Table *)AdvAnalogLips_CommandTable).entries[0].v = (*(S3 *)lbl_804079E8);
-    (*(Unk801D6D70Table *)AdvAnalogLips_CommandTable).entries[1].v = (*(S3 *)lbl_804079F4);
-    (*(Unk801D6D70Table *)AdvAnalogLips_CommandTable).entries[2].v = (*(S3 *)lbl_80407A00);
+    (*(Unk801D6D70Table *)AdvAnalogLips_CommandTable).entries[0].v = (*(S3 *)AdvAnalogLips_CmdStart_pmf);
+    (*(Unk801D6D70Table *)AdvAnalogLips_CommandTable).entries[1].v = (*(S3 *)AdvAnalogLips_CmdStop_pmf);
+    (*(Unk801D6D70Table *)AdvAnalogLips_CommandTable).entries[2].v = (*(S3 *)AdvAnalogLips_CmdLips_pmf);
     (*(Unk801D6D70Table *)AdvAnalogLips_CommandTable).entries[3].v = lbl_803C9750;
 }
 

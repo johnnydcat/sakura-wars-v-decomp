@@ -1,13 +1,13 @@
 /* Functions from 0x80065DF8 to 0x80065FB4, a part of text_80064BD8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GnkTask.h"
-/* S80065DF8_item: pointer type inferred from use (tinf): GnkDebugPrintHeapInfo:item */
-#define S80065DF8_item_MEMBERS \
+/* T_GnkDebugPrintHeapInfo_item: pointer type inferred from use (tinf): GnkDebugPrintHeapInfo:item */
+#define T_GnkDebugPrintHeapInfo_item_MEMBERS \
     s8 f0; \
     s8 f1; \
     s8 f2; \
     s8 f3;
-typedef struct S80065DF8_item { S80065DF8_item_MEMBERS } S80065DF8_item;
+typedef struct T_GnkDebugPrintHeapInfo_item { T_GnkDebugPrintHeapInfo_item_MEMBERS } T_GnkDebugPrintHeapInfo_item;
 /* structs of this unit (struct conversion, hgen) */
 
 typedef struct Str803B7D90 {
@@ -46,12 +46,12 @@ void GnkDebugPrintHeapInfo(s32 arg0, s32 arg1, s32 arg2) {
  void IzHeap_GetInfo(s32,void*,s32);
  u32 stats[8];
  s32 size;
- S80065DF8_item *item;
+ T_GnkDebugPrintHeapInfo_item *item;
  if(arg0) {
  if(arg1) GnkPrintf(lbl_803B7D90.s0);
  else GnkPrintf(lbl_803B7D90.sD);
  if(arg2) {
- for(item=(S80065DF8_item *)IzHeap_GetFirstBlock(arg0,0);(s32)item;item=(S80065DF8_item *)IzMemGetNextBlock((s32)item,0)) {
+ for(item=(T_GnkDebugPrintHeapInfo_item *)IzHeap_GetFirstBlock(arg0,0);(s32)item;item=(T_GnkDebugPrintHeapInfo_item *)IzMemGetNextBlock((s32)item,0)) {
  size=IzMemGetSize((s32)item,0);
  GnkPrintf(lbl_803B7D90.s26,IzMemGetTag((s32)item,0),(s32)item,size,
  item->f0,item->f1,item->f2,item->f3);

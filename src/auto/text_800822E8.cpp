@@ -8,8 +8,8 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* S80082434: first parameter of MrsWipe_prepare, MrsWipe_wipe */
-#define S80082434_MEMBERS \
+/* T_MrsWipe_prepare_arg0: first parameter of MrsWipe_prepare, MrsWipe_wipe */
+#define T_MrsWipe_prepare_arg0_MEMBERS \
     u8 p0[0x34]; \
     s32 f34; \
     s32 f38; \
@@ -20,23 +20,23 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     s32 f4C; \
     u8 p50[0x8]; \
     s32 f58;
-typedef struct S80082434 { S80082434_MEMBERS } S80082434;
+typedef struct T_MrsWipe_prepare_arg0 { T_MrsWipe_prepare_arg0_MEMBERS } T_MrsWipe_prepare_arg0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80082434_str1 T_fn_80082434_str1;
-typedef struct T_fn_800827EC_temp_r3 T_fn_800827EC_temp_r3;
-#define T_fn_80082434_str1_MEMBERS \
+typedef struct T_MrsWipe_prepare_str1 T_MrsWipe_prepare_str1;
+typedef struct T_MrsWipe_wipe_temp_r3 T_MrsWipe_wipe_temp_r3;
+#define T_MrsWipe_prepare_str1_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
     char fC[1]; /* the text */
-struct T_fn_80082434_str1 { T_fn_80082434_str1_MEMBERS };
-#define T_fn_800827EC_temp_r3_MEMBERS \
+struct T_MrsWipe_prepare_str1 { T_MrsWipe_prepare_str1_MEMBERS };
+#define T_MrsWipe_wipe_temp_r3_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C;
-struct T_fn_800827EC_temp_r3 { T_fn_800827EC_temp_r3_MEMBERS };
+struct T_MrsWipe_wipe_temp_r3 { T_MrsWipe_wipe_temp_r3_MEMBERS };
 void MrsWipe_start(void *arg0);
 void MrsWipe_stop(void *arg0);
-void MrsWipe_prepare(S80082434 *arg0);
-void MrsWipe_wipe(S80082434 *arg0);
+void MrsWipe_prepare(T_MrsWipe_prepare_arg0 *arg0);
+void MrsWipe_wipe(T_MrsWipe_prepare_arg0 *arg0);
 void *MrsWipe_dtor(MrsWipe *arg0, s32 arg1);
 extern void *MrsWipe_vtbl[];
 extern void IzTask_Kill();
@@ -130,32 +130,32 @@ void MrsWipe_stop(void *arg0) {
     MrsUnit_SetResult(arg0, &sp8);
 }
 
-void MrsWipe_prepare(S80082434 *arg0) {
+void MrsWipe_prepare(T_MrsWipe_prepare_arg0 *arg0) {
  s32 GnuWipeManager_Get(void); s32 GnkEnvGetLastIndex(void); void *GnkTask_New(u32);
  void *GnuWipeFade_ctor(void*,s32,s32,u32); void *GnuWipeLine_ctor(void*,s32,s32,u32); void *GnuWipeCircle_ctor(void*,s32,s32,u32); void *GnuWipeColorFade_ctor(void*,s32,s32,u32); void *GnuWipeTexture_ctor(void*,s32,s32,u32);
  void GnuWipeFade_SetParam(void*,f32); void GnuWipeLine_SetParam(void*,s32,s32,s32);
  void GnuWipeCircle_SetParam(void*,u32,s32,f32,f32,f32); void GnuWipeColorFade_SetParam(void*,f32,f32,f32,u32);
- void MrsGetPathname(T_fn_80082434_str1**,s32); void MrsMakePath(T_fn_80082434_str1**,s32,...);
+ void MrsGetPathname(T_MrsWipe_prepare_str1**,s32); void MrsMakePath(T_MrsWipe_prepare_str1**,s32,...);
  void GnuWipeTexture_SetParam(void*,void*,void*,f32,f32); void IzFree(void*,s32);
  s32 GnuWipeManager_SetWipe(s32,void*); void GnuWipeManager_Start(s32); s32 GnuWipeManager_IsBusy(s32); void MrsUnit_SetResult(void*,s32*);
- T_fn_80082434_str1 *sp10,*spC; s32 sp8; s32 manager; Obj803DFE00V *obj;
-    T_fn_80082434_str1 *str1;
+ T_MrsWipe_prepare_str1 *sp10,*spC; s32 sp8; s32 manager; GnkTaskV *obj;
+    T_MrsWipe_prepare_str1 *str1;
     void *str2; u32 color; f32 x,y;
  manager=GnuWipeManager_Get();
  switch(arg0->f58) {
  case 0:
- obj=(Obj803DFE00V *)0;
+ obj=(GnkTaskV *)0;
  switch(arg0->f38) {
- case 1: obj=(Obj803DFE00V *)GnkTask_New(0x84);if(obj) obj=(Obj803DFE00V *)GnuWipeFade_ctor(obj,manager,GnkEnvGetLastIndex(),0xFFFF);
+ case 1: obj=(GnkTaskV *)GnkTask_New(0x84);if(obj) obj=(GnkTaskV *)GnuWipeFade_ctor(obj,manager,GnkEnvGetLastIndex(),0xFFFF);
  GnuWipeFade_SetParam(obj,(f32)arg0->f3C);break;
- case 2: obj=(Obj803DFE00V *)GnkTask_New(0x90);if(obj) obj=(Obj803DFE00V *)GnuWipeLine_ctor(obj,manager,GnkEnvGetLastIndex(),0xFFFF);
+ case 2: obj=(GnkTaskV *)GnkTask_New(0x90);if(obj) obj=(GnkTaskV *)GnuWipeLine_ctor(obj,manager,GnkEnvGetLastIndex(),0xFFFF);
  GnuWipeLine_SetParam(obj,arg0->f3C,arg0->f40,arg0->f44);break;
- case 3: obj=(Obj803DFE00V *)GnkTask_New(0x94);if(obj) obj=(Obj803DFE00V *)GnuWipeCircle_ctor(obj,manager,GnkEnvGetLastIndex(),0xFFFF);
+ case 3: obj=(GnkTaskV *)GnkTask_New(0x94);if(obj) obj=(GnkTaskV *)GnuWipeCircle_ctor(obj,manager,GnkEnvGetLastIndex(),0xFFFF);
  GnuWipeCircle_SetParam(obj,arg0->f48,arg0->f4C,(f32)arg0->f3C,(f32)arg0->f40,(f32)arg0->f44);break;
- case 4: obj=(Obj803DFE00V *)GnkTask_New(0x94);if(obj) obj=(Obj803DFE00V *)GnuWipeColorFade_ctor(obj,manager,GnkEnvGetLastIndex(),0xFFFF);
+ case 4: obj=(GnkTaskV *)GnkTask_New(0x94);if(obj) obj=(GnkTaskV *)GnuWipeColorFade_ctor(obj,manager,GnkEnvGetLastIndex(),0xFFFF);
  color=arg0->f48;
  GnuWipeColorFade_SetParam(obj,(f32)arg0->f3C,(f32)arg0->f40,(f32)arg0->f44,0xFF000000|(color&0xFF00)|((color<<16)&0xFF0000)|((color>>16)&0xFF));break;
- case 5: obj=(Obj803DFE00V *)GnkTask_New(0x694);if(obj) obj=(Obj803DFE00V *)GnuWipeTexture_ctor(obj,manager,GnkEnvGetLastIndex(),0xFFFF);
+ case 5: obj=(GnkTaskV *)GnkTask_New(0x694);if(obj) obj=(GnkTaskV *)GnuWipeTexture_ctor(obj,manager,GnkEnvGetLastIndex(),0xFFFF);
  MrsGetPathname(&sp10,6);MrsMakePath(&spC,6,arg0->f3C);
  str2=spC?spC->fC:gIzEmptyString;
  x=(f32)arg0->f40; y=(f32)arg0->f44;
@@ -173,7 +173,7 @@ void MrsWipe_prepare(S80082434 *arg0) {
  }
 }
 
-void MrsWipe_wipe(S80082434 *arg0) {
+void MrsWipe_wipe(T_MrsWipe_prepare_arg0 *arg0) {
     s32 GnuWipeManager_Get(void);
     M2C_UNK GnuWipeManager_StartOut(void);
     M2C_UNK MrsGetFadeSpeed(void);
@@ -184,7 +184,7 @@ void MrsWipe_wipe(S80082434 *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
     s32 temp_r31;
-    T_fn_800827EC_temp_r3 *temp_r3;
+    T_MrsWipe_wipe_temp_r3 *temp_r3;
 
     temp_r31 = GnuWipeManager_Get();
     switch (arg0->f58) {
@@ -197,7 +197,7 @@ void MrsWipe_wipe(S80082434 *arg0) {
         GnuWipeManager_SetSpeed(temp_r31);
         if (GnuWipeManager_IsBusy(temp_r31) == 0) {
             if (arg0->f34 >= 1) {
-                temp_r3 = (T_fn_800827EC_temp_r3 *)ScrSystem_FindProcess(ScrSystem_Get(), arg0->f38);
+                temp_r3 = (T_MrsWipe_wipe_temp_r3 *)ScrSystem_FindProcess(ScrSystem_Get(), arg0->f38);
                 if (temp_r3 != NULL) {
                     temp_r3->f1C = temp_r3->f1C - 1;
                 }

@@ -123,7 +123,7 @@ typedef struct Str803C21B0 {
     /* 0x01B */ char s1B[0x2D]; /* "[Error][SLG][PadSys] Fail in initialization." */
     /* 0x048 */ char s48[0x18]; /* "[SLG][PadSys] Release." */
 } Str803C21B0;
-extern const Str803C21B0 lbl_803C21B0;
+extern const Str803C21B0 SlgPadSysStrings;
 s32 fn_801C128C(void *);
 
 s32 SlgPadSys_IsInputEnabled(void);
@@ -233,26 +233,26 @@ p->f70[4].threshold=64;
 p->f70[4].maskPos=(u64)16<<32;
 p->f70[4].maskNeg=(u64)32<<32;
 arg0->f4C->f2C=lbl_80573318;
-GnkPrintf(lbl_803C21B0.s0);
+GnkPrintf(SlgPadSysStrings.s0);
 return arg0;
 }
-GnkErrorf((char *)lbl_803C21B0.s1B);
+GnkErrorf((char *)SlgPadSysStrings.s1B);
 return arg0;
 }
 
 void SlgPadSys_Kill(SlgPadSys *arg0) {
     extern SlgPadSys *gSlgPadSys;
-    extern const Str803C21B0 lbl_803C21B0;
-    Obj803DFE00V *owned;
+    extern const Str803C21B0 SlgPadSysStrings;
+    GnkTaskV *owned;
 
-    owned = ((Obj803DFE00V *)arg0->f4C);
+    owned = ((GnkTaskV *)arg0->f4C);
     if (owned != NULL) {
         delete owned;
         arg0->f4C = 0;
     }
     arg0->f48 = 0;
     gSlgPadSys = 0;
-    GnkPrintf(lbl_803C21B0.s48);
+    GnkPrintf(SlgPadSysStrings.s48);
     arg0->f18 |= 0x80000000;
 }
 
@@ -656,7 +656,7 @@ M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 M2C_UNK GnkErrorf(char *, ...);
 
@@ -688,7 +688,7 @@ extern const f32 lbl_80573318 = 2.0f;
 extern const f32 lbl_8057331C = 10430.378f;
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const Str803C21B0 lbl_803C21B0 = {
+extern const Str803C21B0 SlgPadSysStrings = {
     "[SLG][PadSys] Initialized.",
     "[Error][SLG][PadSys] Fail in initialization.",
     "[SLG][PadSys] Release.",

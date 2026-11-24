@@ -109,7 +109,7 @@ static void fn_80197728(S_fn_80197728_801B9B68 *arg0) {
 
 s32 SlgUnits_FindEntryById(S8019F284 *arg0, u32 arg1);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 void SlgUnit_ChangeState(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 

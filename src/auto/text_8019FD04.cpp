@@ -106,7 +106,7 @@ M2C_UNK SlgRoot_Create(s32 arg0) {
     void *SlgRoot_ctor(SlgRoot *, s32);
     M2C_UNK GnkPrintf(const char *, ...);
     extern void *gSlgRoot;
-    extern const Str803C2A58 lbl_803C2A58;
+    extern const Str803C2A58 SlgRootStrings;
     void *obj;
 
     obj = GnkTask_New(0x7C);
@@ -114,7 +114,7 @@ M2C_UNK SlgRoot_Create(s32 arg0) {
         obj = SlgRoot_ctor((SlgRoot *)obj, arg0);
     }
     gSlgRoot = obj;
-    GnkPrintf(lbl_803C2A58.s0);
+    GnkPrintf(SlgRootStrings.s0);
     return (M2C_UNK) gSlgRoot;
 }
 
@@ -254,7 +254,7 @@ void SlgRoot_Kill(SlgRoot *arg0) {
 void SlgRoot_KillChildren(SlgRoot *arg0) {
 extern void *lbl_8044AE00[];
 Obj80406E20V *p;
-Obj803DFE00V *owned;
+GnkTaskV *owned;
 p=arg0->f74;
 if(p) { p->m800074F8(); arg0->f74 = (s32)0; }
 p=(Obj80406E20V*)arg0->f70;
@@ -269,7 +269,7 @@ p=(Obj80406E20V*)arg0->f64;
 if(p) { p->m800074F8(); arg0->f64=0; }
 p=(Obj80406E20V*)arg0->f68;
 if(p) { p->m800074F8(); arg0->f68=0; }
-owned=(Obj803DFE00V*)arg0->f78;
+owned=(GnkTaskV*)arg0->f78;
 if(owned) { delete owned; arg0->f78=0; }
 lbl_8044AE00[0]=0;
 SlgMem_Release();
@@ -382,7 +382,7 @@ void SlgRoot_Phase3Pre(SlgRoot *arg0) {
     M2C_UNK HyDbgPrint_Push();
     M2C_UNK HyEnv_PushAttr(s32);
     void IzDbgPrint(f32, f32, const char *, ...);
-    extern const Str803C2A58 lbl_803C2A58;
+    extern const Str803C2A58 SlgRootStrings;
     extern s32 gHyCurrentEnv;
 
     u32 temp_r0;
@@ -396,7 +396,7 @@ void SlgRoot_Phase3Pre(SlgRoot *arg0) {
         temp_r0 = arg0->f4C + 1;
         arg0->f4C = temp_r0;
         if (temp_r0 < 0x1E) {
-            IzDbgPrint(24.0f, 420.0f, lbl_803C2A58.s2E);
+            IzDbgPrint(24.0f, 420.0f, SlgRootStrings.s2E);
         } else if (temp_r0 > 0x3C) {
             arg0->f4C = 0;
         }
@@ -442,7 +442,7 @@ void SlgRoot_dtor_thunk(s32 arg0, s32 arg1) {
     SlgRoot_dtor(arg0 - 0x34, arg1);
 }
 
-extern const Str803C2A58 lbl_803C2A58 = {
+extern const Str803C2A58 SlgRootStrings = {
     "[SLG][Root] Initialized.",
     "[SLG][Root] Release.",
     "PAUSE"

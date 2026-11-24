@@ -385,7 +385,7 @@ void GnkMsManager_Create(s32 arg0);
 
 void GnkMsSetupVoice(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_80011C24(void);
+s32 GnkMsIsVoiceReady(void);
 
 void GnkMsSetOutputMode(s32 arg0);
 
@@ -417,13 +417,13 @@ void GnkMsPlayMovie(s32 arg0, s32 arg1, s32 arg2);
 
 void GnkMsAddMovie(s32 arg0);
 
-void fn_80011D78(void);
+void GnkMsSystemResumeMovie(void);
 
 void GnkMsStopMovie(void);
 
 void GnkMsPauseMovie(s32 arg0);
 
-void fn_80011D94(void);
+void GnkMsSystemPauseMovie(void);
 
 void GnkMsIsMovieReady(void);
 

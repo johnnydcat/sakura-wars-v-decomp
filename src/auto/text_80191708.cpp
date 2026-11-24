@@ -170,7 +170,7 @@ struct StateHolder {
 M2C_UNK GnkPrintf(const char *, ...);
 
 static inline void LoaderSetState191A08(StateHolder *p,s32 state) { p->state.m8019A3D0(state); }
-static inline void LoaderDestroy191A08(Obj803DFE00V *p) { p->m800074F8(); }
+static inline void LoaderDestroy191A08(GnkTaskV *p) { p->m800074F8(); }
 static inline void LoaderNotify191A08(Obj80406E20V *p,s32 state) { p->m8019A3D0(state); }
 static inline void LoaderStart191A08(Obj80406E20V *p) { p->m801B7410(); }
 
@@ -310,7 +310,7 @@ void SlgUnitAbk_AttachToUnit(void*,s32,s32);
 void fn_801C6608(void*);
 void fn_801BFC14(s32);
 void SlgUnitStateBase_RequestState(void*);
-extern const Str803C2240 lbl_803C2240;
+extern const Str803C2240 SlgUnitStateBootStrings;
 
 extern T_lbl_8056FF94 *gSlgMemPattern;
 Variant a,b;
@@ -333,7 +333,7 @@ if(p->fAC&9){arg0->f60=8;return;}
 if(StageHasPending193BB0(gSlgWork)){fn_801C0CC0(p);return;}
 strcpy(arg0->f70,(const char*)SlgMakeUnitResPath((Arg801CD344)((s32)p->f21C),2));
 p=(S801B3040 *)GnkTask_New(0x58);
-if(p)p=(S801B3040 *)SlgFile_ctor(p,arg0,lbl_803C2240.s0,(s32)arg0->f70);
+if(p)p=(S801B3040 *)SlgFile_ctor(p,arg0,SlgUnitStateBootStrings.s0,(s32)arg0->f70);
 arg0->f64=p;
 if(!p)return;
 id=GnkGetBufferHeap();SlgFile_Read(arg0->f64,id,0);
@@ -349,7 +349,7 @@ case 4:
 end=GnuChunk_GetChild(arg0->f68,1);size0=((u32)end-(u32)GnuChunk_GetChild(arg0->f68,0)+15)&~15;
 end=GnuChunk_GetChild(arg0->f68,2);size1=((u32)end-(u32)GnuChunk_GetChild(arg0->f68,1)+15)&~15;
 buf0=gSlgMemPattern->f10;buf1=(u8*)buf0+size0;
-if(size0+size1>gSlgMemPattern->f14)GnkErrorf((char *)lbl_803C2240.sD,size0+size1);
+if(size0+size1>gSlgMemPattern->f14)GnkErrorf((char *)SlgUnitStateBootStrings.sD,size0+size1);
 IzMemCopy((s32)buf0,(s32)GnuChunk_GetChild(arg0->f68,0),size0);IzMemCopy((s32)buf1,(s32)GnuChunk_GetChild(arg0->f68,1),size1);
 p=(S801B3040 *)GnkNew(0x7C);if(p)p=(S801B3040 *)GnuGro3_ctor(p,buf0,GnuChunk_GetChild(arg0->f68,2));
 vObj80406E20 = (SlgUnit *)arg0->f4C;
@@ -381,7 +381,7 @@ arg0->f60++;
 case 7:
 if(GnuChunk_GetChild(arg0->f68,5) && arg0->f6C){
 if(!SlgSound_IsLoaded((void *)(gSlgMain ? gSlgMain->f9C : 0)->f4C))return;
-arg0->f6C=0;GnkPrintf(lbl_803C2240.s46);
+arg0->f6C=0;GnkPrintf(SlgUnitStateBootStrings.s46);
 }
 if(!AbkData_IsResourceReady(arg0->f4C->f230,(s32)GnuChunk_GetChild(arg0->f68,3),0))return;
 if(GnuChunk_GetChild(arg0->f68,4)){
@@ -391,7 +391,7 @@ if(end && !fn_801BA994(end,(s32)GnuChunk_GetChild(arg0->f68,4)))return;
 }
 if(!GnuGro3_IsReady(arg0->f4C->f224))return;
 p=(S801B3040 *)arg0->f64;
-if(p){LoaderDestroy191A08((Obj803DFE00V *)p);arg0->f64=0;}
+if(p){LoaderDestroy191A08((GnkTaskV *)p);arg0->f64=0;}
 arg0->f60++;
 case 8:
 arg0->f4=(arg0->f4&0x7FFFFFFF)|0x08000000;
@@ -485,7 +485,7 @@ M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 void memset(void *, s32, u32);
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 M2C_UNK SlgSound_Release(s32 arg0);
 
 s32 SlgSound_IsLoaded(void *arg0);
@@ -523,7 +523,7 @@ void *SlgUnitStateBoot_vtbl[22] = {
 };
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const Str803C2240 lbl_803C2240 = {
+extern const Str803C2240 SlgUnitStateBootStrings = {
     "def+SLG/UNIT",
     "[Error][SLG][Boot] Resident file size so large.:0x%xbyte",
     "[SLG][Boot] Unit sound data is loaded.",

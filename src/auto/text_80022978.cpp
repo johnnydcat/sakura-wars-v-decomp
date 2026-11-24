@@ -294,7 +294,7 @@ s32 fn_80022E70(S80022E70 *arg0) {
     return arg0->f14 & 0x20;
 }
 
-M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4) {
+M2C_UNK AbkAction_ApplyVec4Op(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4) {
     if (arg4 == NULL) {
         arg4 = arg1;
     }
@@ -321,7 +321,7 @@ M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4)
     }
 }
 
-M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, const f32 *arg3, s32 arg4) {
+M2C_UNK AbkAction_ApplyTranslation(void *arg0, void *arg1, s32 type, const f32 *arg3, s32 arg4) {
  M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
  M2C_UNK IzMtx_SetTrans(void *, void *);
  M2C_UNK IzMtx_GetTrans(f32 *, void *);
@@ -355,7 +355,7 @@ end:
  return obj;
 }
 
-void fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
+void AbkAction_ApplyLightTranslation(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
     M2C_UNK IzMtx_GetTrans(f32 *, void *);
     s32 HyLight_GetType(void *);
     M2C_UNK HyLight_GetPosition(s32, f32 *);
@@ -365,7 +365,7 @@ void fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
     M2C_UNK IzMtx_CopyRotZYX(s32, s32, s32, s32, s32);
     M2C_UNK IzMtx_MultVec(f32 *, void *, f32 *);
     M2C_UNK IzMtx_MultVecRot(void *, void *, void *);
-    void fn_80023824(void *, f32, f32, f32);
+    void AbkCalcDirAngles(void *, f32, f32, f32);
     extern T_lbl_805709A0 *gHyCurrentEnv;
     f32 v48[4];
     f32 v38[4];
@@ -412,7 +412,7 @@ void fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
             default:
                 return;
             }
-            fn_80023824(v18, v28[0], v28[1], v28[2]);
+            AbkCalcDirAngles(v18, v28[0], v28[1], v28[2]);
             IzMtx_Identity(mtx);
             if (arg2 == 6) {
                 IzMtx_SetTrans(mtx, v38);
@@ -474,7 +474,7 @@ void AbkAction_AddParam(void) {
 
 }
 
-void fn_80023824(void *arg0, f32 farg0, f32 farg1, f32 farg2);
+void AbkCalcDirAngles(void *arg0, f32 farg0, f32 farg1, f32 farg2);
 
 
 static f32 fn_80059F90(f32 arg0) {

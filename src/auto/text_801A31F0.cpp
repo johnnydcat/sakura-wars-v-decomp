@@ -221,7 +221,7 @@ void SlgLight_Pop(void);
 
 void SlgLight_ClearLights(void);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 

@@ -95,7 +95,7 @@ void SlgLight_SetMode(s32 arg0) {
  extern s32 gSlgLightMode;
  s32 AbkGetLightServer();
  s32 AbkLightServer_Setup(s32,s32);
- s32 fn_800222A0(s32,s32,s32);
+ s32 AbkLightServer_SetLightEnable(s32,s32,s32);
  s32 p;
  gSlgLightMode=arg0;
  p=AbkGetLightServer();
@@ -103,24 +103,24 @@ void SlgLight_SetMode(s32 arg0) {
  AbkLightServer_Setup(p,0x20);
  switch(arg0) {
  case 0:
- fn_800222A0(p,0,0);
-fn_800222A0(p,1,0);
-fn_800222A0(p,2,0);
-fn_800222A0(p,3,0);
-fn_800222A0(p,4,0);
-fn_800222A0(p,5,0);
-fn_800222A0(p,6,1);
-fn_800222A0(p,7,1);
+ AbkLightServer_SetLightEnable(p,0,0);
+AbkLightServer_SetLightEnable(p,1,0);
+AbkLightServer_SetLightEnable(p,2,0);
+AbkLightServer_SetLightEnable(p,3,0);
+AbkLightServer_SetLightEnable(p,4,0);
+AbkLightServer_SetLightEnable(p,5,0);
+AbkLightServer_SetLightEnable(p,6,1);
+AbkLightServer_SetLightEnable(p,7,1);
  break;
  case 1:
- fn_800222A0(p,0,1);
-fn_800222A0(p,1,1);
-fn_800222A0(p,2,1);
-fn_800222A0(p,3,1);
-fn_800222A0(p,4,1);
-fn_800222A0(p,5,1);
-fn_800222A0(p,6,1);
-fn_800222A0(p,7,1);
+ AbkLightServer_SetLightEnable(p,0,1);
+AbkLightServer_SetLightEnable(p,1,1);
+AbkLightServer_SetLightEnable(p,2,1);
+AbkLightServer_SetLightEnable(p,3,1);
+AbkLightServer_SetLightEnable(p,4,1);
+AbkLightServer_SetLightEnable(p,5,1);
+AbkLightServer_SetLightEnable(p,6,1);
+AbkLightServer_SetLightEnable(p,7,1);
  break;
  }
  }
@@ -128,27 +128,27 @@ fn_800222A0(p,7,1);
 
 void SlgLight_Push(void) {
     M2C_UNK AbkLightServer_Push();
-    M2C_UNK fn_800222A0(s32, M2C_UNK, M2C_UNK);
+    M2C_UNK AbkLightServer_SetLightEnable(s32, M2C_UNK, M2C_UNK);
     s32 AbkGetLightServer();
     s32 temp_r3;
 
     temp_r3 = AbkGetLightServer();
     if (temp_r3 != 0) {
         AbkLightServer_Push();
-        fn_800222A0(temp_r3, 0, 0);
+        AbkLightServer_SetLightEnable(temp_r3, 0, 0);
     }
 }
 
 void SlgLight_Pop(void) {
     M2C_UNK AbkLightServer_Pop();
-    M2C_UNK fn_800222A0(s32, M2C_UNK, M2C_UNK);
+    M2C_UNK AbkLightServer_SetLightEnable(s32, M2C_UNK, M2C_UNK);
     s32 AbkGetLightServer();
     s32 temp_r3;
 
     temp_r3 = AbkGetLightServer();
     if (temp_r3 != 0) {
         AbkLightServer_Pop();
-        fn_800222A0(temp_r3, 0, 0);
+        AbkLightServer_SetLightEnable(temp_r3, 0, 0);
     }
 }
 

@@ -211,7 +211,7 @@ void GnkDebugMenu_Phase3Pre(GnkDebugMenuBase *arg0) {
  M2C_UNK GnkDebugMenuBase_DrawName(void *);
  s32 fn_80064378(void *arg0);
  void GnkDebugMenuBase_CalcNameWidth(void *);
- void fn_80063FF4(void *, const char *);
+ void GnkDebugMenuBase_PrintLine(void *, const char *);
  void IzDbgPrint(f32,f32,const char *,...);
  
  Obj803E71D0_f38 *o;
@@ -231,7 +231,7 @@ void GnkDebugMenu_Phase3Pre(GnkDebugMenuBase *arg0) {
   o->f1C += o->fC;
   if (((s32)arg0->fE4) != 0 && arg0->f38->f8 == arg0) {
    GnkDebugMenuBase_CalcNameWidth(arg0);
-   fn_80063FF4(arg0, lbl_803B7D60.s1);
+   GnkDebugMenuBase_PrintLine(arg0, lbl_803B7D60.s1);
    o = arg0->f38;
    o->f1C += o->fC;
    o = arg0->f38;
@@ -363,7 +363,7 @@ void * GnkDebugMenuBase_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg
 
 M2C_UNK GnkDebugMenuBase_DrawName(void *arg0);
 
-void fn_80063FF4(void *arg0, const char *arg1);
+void GnkDebugMenuBase_PrintLine(void *arg0, const char *arg1);
 
 void GnkDebugMenuBase_Kill(void *arg0);
 

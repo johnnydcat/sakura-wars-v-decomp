@@ -106,7 +106,7 @@ void SlgUnitStateStay_dtor_thunk(s32 arg0) {
     SlgUnitStateStay_dtor(arg0 - 0x34);
 }
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 
 void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 

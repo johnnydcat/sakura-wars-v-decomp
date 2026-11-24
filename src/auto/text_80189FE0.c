@@ -293,7 +293,7 @@ extern "C" void SlgUnit_ResumeAbk(void *, s32);
 
 extern "C" {
 static inline void LoaderSetState191A08(StateHolder *p,s32 state) { p->state.SetState(state); }
-static inline void LoaderDestroy191A08(SlgFile *p) { { Obj803DFE00V *vObj803DFE00V = (Obj803DFE00V *)p; vObj803DFE00V->m800074F8(); } }
+static inline void LoaderDestroy191A08(SlgFile *p) { { GnkTaskV *vObj803DFE00V = (GnkTaskV *)p; vObj803DFE00V->m800074F8(); } }
 
 }
 
@@ -483,7 +483,7 @@ extern "C" M2C_UNK SlgVibration_Stop(void *);
 extern "C" M2C_UNK IzFree(void *, M2C_UNK);
 
 /* SlgUnitStateAtkCoop's three combatant slots as arrays: resource (f7C), actor (f88), effect (f94) */
-typedef struct BattleSlots8018 { u8 p0[0x7C]; void *f7C[3]; SlgUnit *f88[3]; union { Obj803DFE00V *f94[3]; Obj80406F80_f94 *f94_o[3]; /* the same three objects, read as data */ }; } BattleSlots8018;
+typedef struct BattleSlots8018 { u8 p0[0x7C]; void *f7C[3]; SlgUnit *f88[3]; union { GnkTaskV *f94[3]; Obj80406F80_f94 *f94_o[3]; /* the same three objects, read as data */ }; } BattleSlots8018;
 extern "C" void SlgUnitStateAtkCoop_ReleaseResource(BattleSlots8018 *arg0) {
     s32 var_r29;
     SlgUnit *temp_r28; SlgUnitStateAtkCoop *obj = (SlgUnitStateAtkCoop *)arg0;
@@ -541,7 +541,7 @@ extern "C" void SlgUnitStateAtkCoop_ReleaseResource(BattleSlots8018 *arg0) {
                 }
             }
             {
-                Obj803DFE00V *p94 = arg0->f94[var_r29];
+                GnkTaskV *p94 = arg0->f94[var_r29];
                 if (p94) {
                     p94->m803ABC68();
                     arg0->f94[var_r29] = 0;
@@ -1313,7 +1313,7 @@ void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 void * fn_8019F630(void *arg0, s32 arg1);
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 
 s32 SlgGetCooperationId(s32 arg0, s32 arg1);
 

@@ -9,66 +9,66 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* S80098114: first parameter of MrsSpriteObj_init */
-#define S80098114_MEMBERS \
+/* T_MrsSpriteObj_init_arg0: first parameter of MrsSpriteObj_init */
+#define T_MrsSpriteObj_init_arg0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
     u8 p8[0x14]; \
     GnuSpriteParts *  f1C;
-typedef struct S80098114 { S80098114_MEMBERS } S80098114;
-/* S80098230: first parameter of MrsSpriteObj_put */
-/* S80098230_f1C: what S80098230.f1C points to */
-typedef struct S80098230_f1C { u8 p0[0x124]; f32 f124; } S80098230_f1C;
-typedef struct S80098230 {
+typedef struct T_MrsSpriteObj_init_arg0 { T_MrsSpriteObj_init_arg0_MEMBERS } T_MrsSpriteObj_init_arg0;
+/* T_MrsSpriteObj_put_arg0: first parameter of MrsSpriteObj_put */
+/* T_MrsSpriteObj_put_arg0_f1C: what T_MrsSpriteObj_put_arg0.f1C points to */
+typedef struct T_MrsSpriteObj_put_arg0_f1C { u8 p0[0x124]; f32 f124; } T_MrsSpriteObj_put_arg0_f1C;
+typedef struct T_MrsSpriteObj_put_arg0 {
     u8 p0[0x14];
     s32 f14;
     u8 p18[0x4];
-    S80098230_f1C *f1C;
-} S80098230;
-/* S80098334: first parameter of MrsSpriteObj_frame; merged: S80098384, S800983D4, S80098594, S800985B0 */
-#define S80098334_MEMBERS \
+    T_MrsSpriteObj_put_arg0_f1C *f1C;
+} T_MrsSpriteObj_put_arg0;
+/* T_MrsSpriteObj_frame_arg0: first parameter of MrsSpriteObj_frame; merged: S80098384, S800983D4, S80098594, S800985B0 */
+#define T_MrsSpriteObj_frame_arg0_MEMBERS \
     u8 p0[0x1C]; \
     struct AmvWorld * f1C;
-typedef struct S80098334 { S80098334_MEMBERS } S80098334;
+typedef struct T_MrsSpriteObj_frame_arg0 { T_MrsSpriteObj_frame_arg0_MEMBERS } T_MrsSpriteObj_frame_arg0;
 #include "cls/GnuParts.h"
 #include "cls/AmvWorld.h"
-struct Pool_lbl_803B88D8 {
+struct Pool_MrsSpriteObjStrings {
     char s0[20];
     char s14[22];
     char s2A[18];
     char s3C[28];
 };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80098114_arg1 T_fn_80098114_arg1;
-typedef struct T_fn_80098114_arg1_f8 T_fn_80098114_arg1_f8;
-typedef struct T_fn_80098230_arg1 T_fn_80098230_arg1;
-typedef struct T_fn_80098334_arg1 T_fn_80098334_arg1;
-typedef struct T_fn_800983D4_arg1 T_fn_800983D4_arg1;
-#define T_fn_80098114_arg1_MEMBERS \
+typedef struct T_MrsSpriteObj_init_arg1 T_MrsSpriteObj_init_arg1;
+typedef struct T_MrsSpriteObj_init_arg1_f8 T_MrsSpriteObj_init_arg1_f8;
+typedef struct T_MrsSpriteObj_put_arg1 T_MrsSpriteObj_put_arg1;
+typedef struct T_MrsSpriteObj_frame_arg1 T_MrsSpriteObj_frame_arg1;
+typedef struct T_MrsSpriteObj_status_arg1 T_MrsSpriteObj_status_arg1;
+#define T_MrsSpriteObj_init_arg1_MEMBERS \
     u8 p0[0x8]; \
-    struct T_fn_80098114_arg1_f8 *f8; \
+    struct T_MrsSpriteObj_init_arg1_f8 *f8; \
     s32 fC;
-struct T_fn_80098114_arg1 { T_fn_80098114_arg1_MEMBERS };
-#define T_fn_80098114_arg1_f8_MEMBERS \
+struct T_MrsSpriteObj_init_arg1 { T_MrsSpriteObj_init_arg1_MEMBERS };
+#define T_MrsSpriteObj_init_arg1_f8_MEMBERS \
     u8 p0[0x38]; \
     s32 f38;
-struct T_fn_80098114_arg1_f8 { T_fn_80098114_arg1_f8_MEMBERS };
-#define T_fn_80098230_arg1_MEMBERS \
+struct T_MrsSpriteObj_init_arg1_f8 { T_MrsSpriteObj_init_arg1_f8_MEMBERS };
+#define T_MrsSpriteObj_put_arg1_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
     s32 f8; \
     s32 fC; \
     f32 f10; \
     f32 f14;
-struct T_fn_80098230_arg1 { T_fn_80098230_arg1_MEMBERS };
-#define T_fn_80098334_arg1_MEMBERS \
+struct T_MrsSpriteObj_put_arg1 { T_MrsSpriteObj_put_arg1_MEMBERS };
+#define T_MrsSpriteObj_frame_arg1_MEMBERS \
     u8 p0[0x8]; \
     f32 f8;
-struct T_fn_80098334_arg1 { T_fn_80098334_arg1_MEMBERS };
-#define T_fn_800983D4_arg1_MEMBERS \
+struct T_MrsSpriteObj_frame_arg1 { T_MrsSpriteObj_frame_arg1_MEMBERS };
+#define T_MrsSpriteObj_status_arg1_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-struct T_fn_800983D4_arg1 { T_fn_800983D4_arg1_MEMBERS };
+struct T_MrsSpriteObj_status_arg1 { T_MrsSpriteObj_status_arg1_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -77,7 +77,7 @@ struct T_fn_800983D4_arg1 { T_fn_800983D4_arg1_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* S8009857C: first parameter of MrsSpriteObj_search */
-#define S8009857C_MEMBERS
+#define T_MrsSpriteObj_search_arg0_MEMBERS
 typedef struct { s32 a, b; void *f; } Pmf_98794;
 typedef struct { s32 id; const char *name; Pmf_98794 fn; } Entry_98794;
 extern const Entry_98794 MrsSpriteObj_CommandTable[];
@@ -104,7 +104,7 @@ struct Obj : ObjBase {
 void *MrsSpriteObj_dtor(MrsSpriteObj *arg0, s32 arg1);
 M2C_UNK GnkDelete(void *);
 M2C_UNK MrsResObject_dtor(void *, M2C_UNK);
-void MrsSpriteObj_search(struct T_fn_8009857C_arg0 *arg0, T_fn_800983D4_arg1 *arg1);
+void MrsSpriteObj_search(struct T_MrsSpriteObj_search_arg0 *arg0, T_MrsSpriteObj_status_arg1 *arg1);
 void *MrsSpriteRes_dtor(MrsSpriteRes *arg0, s32 arg1);
 M2C_UNK MrsResource_dtor(void *, M2C_UNK);
 M2C_UNK GnkTask_Delete(void *);
@@ -121,10 +121,10 @@ void *MrsSpriteObj_ctor(MrsSpriteObj *arg0) {
 
 void *MrsSpriteObj_dtor(MrsSpriteObj *arg0, s32 arg1) {
 
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0 != NULL) {
-        child = ((Obj803DFE00V *)arg0->f1C);
+        child = ((GnkTaskV *)arg0->f1C);
         arg0->f10 = MrsSpriteObj_vtbl;
         if (child != NULL) {
             delete child;
@@ -142,9 +142,9 @@ void *GnkNew(s32);
 void *GnuSpriteParts_ctor(void *, s32);
 s32 GnuSpriteParts_SetAction(void *, s32);
 void GnkErrorf(const char *, ...);
-s32 MrsSpriteObj_init(S80098114 *arg0, T_fn_80098114_arg1 *arg1) {
-    extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
-    Obj803DFE00V *child = (Obj803DFE00V *)arg0->f1C;
+s32 MrsSpriteObj_init(T_MrsSpriteObj_init_arg0 *arg0, T_MrsSpriteObj_init_arg1 *arg1) {
+    extern const struct Pool_MrsSpriteObjStrings MrsSpriteObjStrings;
+    GnkTaskV *child = (GnkTaskV *)arg0->f1C;
     s32 res;
     GnuSpriteParts *obj;
     if (child != NULL) {
@@ -152,14 +152,14 @@ s32 MrsSpriteObj_init(S80098114 *arg0, T_fn_80098114_arg1 *arg1) {
         arg0->f1C = 0;
     }
     res = arg1->f8->f38;
-    if (res == 0) { GnkErrorf(lbl_803B88D8.s0); return 0; }
+    if (res == 0) { GnkErrorf(MrsSpriteObjStrings.s0); return 0; }
     obj = (GnuSpriteParts *)GnkNew(0x134);
     if (obj != NULL) obj = (GnuSpriteParts *)GnuSpriteParts_ctor(obj, res);
-    arg0->f1C = (GnuSpriteParts *)((Obj803DFE00V *)obj);
+    arg0->f1C = (GnuSpriteParts *)((GnkTaskV *)obj);
     if (arg0->f4 & 0x8000)
         obj->f128 |= 0x2000;
     if (GnuSpriteParts_SetAction(arg0->f1C, arg1->fC) == 0) {
-        GnkErrorf(lbl_803B88D8.s14); return 0;
+        GnkErrorf(MrsSpriteObjStrings.s14); return 0;
     }
     arg0->f1C->f128 &= 0x7FFF;
     arg0->f1C->fF0 &= ~0x8000;
@@ -173,23 +173,23 @@ static const char lbl_80571AEC[7] = "status";
 static const char lbl_80571AF4[6] = "frame";
 static const char lbl_80571AFC[6] = "speed";
 static const char lbl_80571B04[7] = "search";
-s32 MrsSpriteObj_put(S80098230 *arg0, T_fn_80098230_arg1 *arg1) {
+s32 MrsSpriteObj_put(T_MrsSpriteObj_put_arg0 *arg0, T_MrsSpriteObj_put_arg1 *arg1) {
     void GnkErrorf(const char *, ...);
     M2C_UNK MrsResSlot_Command1(s32, s32, s32 *);
     s32 GnuSpriteParts_SetAction(void *, s32);
     M2C_UNK GnuSpriteParts_SetFrame(void *, f32);
-    extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
+    extern const struct Pool_MrsSpriteObjStrings MrsSpriteObjStrings;
 
     s32 sp8;
-    S80098230_f1C *p;
+    T_MrsSpriteObj_put_arg0_f1C *p;
 
     p = arg0->f1C;
     if (p == NULL) {
-        GnkErrorf(lbl_803B88D8.s2A);
+        GnkErrorf(MrsSpriteObjStrings.s2A);
         return 0;
     }
     if (GnuSpriteParts_SetAction(p, arg1->f8) == 0) {
-        GnkErrorf(lbl_803B88D8.s14);
+        GnkErrorf(MrsSpriteObjStrings.s14);
         return 0;
     }
     if (arg1->f4 >= 2) {
@@ -205,42 +205,42 @@ s32 MrsSpriteObj_put(S80098230 *arg0, T_fn_80098230_arg1 *arg1) {
     return 1;
 }
 
-s32 MrsSpriteObj_frame(S80098334 *arg0, T_fn_80098334_arg1 *arg1) {
+s32 MrsSpriteObj_frame(T_MrsSpriteObj_frame_arg0 *arg0, T_MrsSpriteObj_frame_arg1 *arg1) {
     void GnkErrorf(const char *, ...);
     M2C_UNK GnuSpriteParts_SetFrame(void *, f32);
-    extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
+    extern const struct Pool_MrsSpriteObjStrings MrsSpriteObjStrings;
     AmvWorld *p = arg0->f1C;
 
     if (p == NULL) {
-        GnkErrorf(lbl_803B88D8.s2A);
+        GnkErrorf(MrsSpriteObjStrings.s2A);
         return 0;
     }
     GnuSpriteParts_SetFrame(p, arg1->f8);
     return 1;
 }
 
-s32 MrsSpriteObj_speed(S80098334 *arg0, T_fn_80098334_arg1 *arg1) {
+s32 MrsSpriteObj_speed(T_MrsSpriteObj_frame_arg0 *arg0, T_MrsSpriteObj_frame_arg1 *arg1) {
     void GnkErrorf(const char *, ...);
-    extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
+    extern const struct Pool_MrsSpriteObjStrings MrsSpriteObjStrings;
     AmvWorld *p = arg0->f1C;
 
     if (p == NULL) {
-        GnkErrorf(lbl_803B88D8.s2A);
+        GnkErrorf(MrsSpriteObjStrings.s2A);
         return 0;
     }
     p->f11C = arg1->f8;
     return 1;
 }
 
-s32 MrsSpriteObj_status(S80098334 *arg0, T_fn_800983D4_arg1 *arg1) {
+s32 MrsSpriteObj_status(T_MrsSpriteObj_frame_arg0 *arg0, T_MrsSpriteObj_status_arg1 *arg1) {
     M2C_UNK GnuSpriteParts_SetFrame(void *, f32);
-    extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
+    extern const struct Pool_MrsSpriteObjStrings MrsSpriteObjStrings;
 
     AmvWorld *obj;
 
     obj = arg0->f1C;
     if (obj == NULL) {
-        GnkErrorf(lbl_803B88D8.s2A);
+        GnkErrorf(MrsSpriteObjStrings.s2A);
         return 0;
     }
     switch (arg1->f8) {
@@ -275,28 +275,28 @@ s32 MrsSpriteObj_status(S80098334 *arg0, T_fn_800983D4_arg1 *arg1) {
         arg0->f1C->fF0 |= 0x8000;
         break;
     default:
-        GnkErrorf(lbl_803B88D8.s3C);
+        GnkErrorf(MrsSpriteObjStrings.s3C);
         return 0;
     }
     return 1;
 }
 
-typedef struct T_fn_8009857C_arg0 {
+typedef struct T_MrsSpriteObj_search_arg0 {
     u8 p0[0x1C];
     Obj *f1C;
-} T_fn_8009857C_arg0;
-void MrsSpriteObj_search(T_fn_8009857C_arg0 *arg0, T_fn_800983D4_arg1 *arg1) {
+} T_MrsSpriteObj_search_arg0;
+void MrsSpriteObj_search(T_MrsSpriteObj_search_arg0 *arg0, T_MrsSpriteObj_status_arg1 *arg1) {
     arg0->f1C->set(arg1->f8);
 }
 
-s32 MrsSpriteObj_checkend(S80098334 *arg0) {
+s32 MrsSpriteObj_checkend(T_MrsSpriteObj_frame_arg0 *arg0) {
     AmvWorld *temp_r3;
 
     temp_r3 = arg0->f1C;
     return temp_r3->f118 == temp_r3->f124;
 }
 
-s32 MrsSpriteObj_setendframe(S80098334 *arg0, T_fn_80098334_arg1 *arg1) {
+s32 MrsSpriteObj_setendframe(T_MrsSpriteObj_frame_arg0 *arg0, T_MrsSpriteObj_frame_arg1 *arg1) {
     arg0->f1C->f124 = (f32) arg1->f8;
     return 0;
 }
@@ -417,7 +417,7 @@ __declspec(section ".ctors") static void (*const lbl_803B3104)(void) = MrsSprite
 /* .rodata 803B88C0-803B8930 */
 __declspec(section ".rodata") char lbl_803B88C0[0x9] = "checkend";
 __declspec(section ".rodata") char lbl_803B88CC[0xC] = "setendframe";
-extern const struct Pool_lbl_803B88D8 lbl_803B88D8 = {
+extern const struct Pool_MrsSpriteObjStrings MrsSpriteObjStrings = {
     "[Sprite]No Resource",
     "[Sprite]Action Number",
     "[Sprite]No Sprite",

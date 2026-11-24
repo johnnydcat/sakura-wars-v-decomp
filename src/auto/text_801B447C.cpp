@@ -206,7 +206,7 @@ M2C_UNK GnkDelete(void *);
 
 void SlgMain_ChangeField(void *arg0, s32 arg1, s32 arg2);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 M2C_UNK GnkErrorf(char *, ...);
 s32 SlgGrid_FindFreePos(void *, void *, void *, void *, s32, s32, f32);
@@ -255,7 +255,7 @@ return 1;
 
 s32 SlgUnit_HelpMeCalc(S801B447C *arg0, T801B447C_arg1 *arg1) {
 
-extern char lbl_803C3488[];
+extern char SlgUnitHelpMeCalcStrings[];
 extern T_lbl_8056FF68 *gSlgFlag;
 f32 IzUtoF(u32);
 Vec4Copy trial, out, pos;
@@ -283,7 +283,7 @@ trial.x=pos.x;trial.y=pos.y;trial.z=pos.z;trial.w=pos.w;trial.z=trial.z+step*sca
 if(fn_801B447C(arg0,arg1,&out,&trial))goto found;
 }
 if(old!=arg1->f454)SlgMain_ChangeField(gSlgMain,old,0);
-GnkErrorf(lbl_803C3488);return 0;
+GnkErrorf(SlgUnitHelpMeCalcStrings);return 0;
 found:
 arg0->f474=out.x;arg0->f478=out.y;arg0->f47C=out.z;arg0->f480=out.w;
 entry=SlgUnit_GetFieldData(arg1);
@@ -331,7 +331,7 @@ s32 SlgUnitInfo_Create(Obj4C0C *arg0, s32 arg1) {
     M2C_UNK IzHslNode_Init(void *);
     M2C_UNK IzHsl_Setup(void *, s32);
     s32 IzHsl_GetRoot(void *, s32);
-    extern StrPool_803C34B8 lbl_803C34B8;
+    extern StrPool_803C34B8 SlgUnitInfoStrings;
     u8 sp8[0x10];
 
     IzHslNode_Init(sp8);
@@ -339,7 +339,7 @@ s32 SlgUnitInfo_Create(Obj4C0C *arg0, s32 arg1) {
     if (IzHsl_GetRoot(sp8, arg1) != 0 && SlgUnitInfo_Load(arg0, sp8) != 0) {
         return 1;
     }
-    GnkErrorf(lbl_803C34B8.s0);
+    GnkErrorf(SlgUnitInfoStrings.s0);
     return 0;
 }
 
@@ -374,7 +374,7 @@ s32 SlgUnitInfo_Load(Obj4C0C * object, void *arg1) {
     void SlgHsl_GetVec3(void *, f32 *);
     void SlgHsl_GetVec3Float(void *, f32 *);
     void SlgHsl_GetVec3Vec3Float(void *, f32 *);
-    extern StrPool_803C34B8 lbl_803C34B8;
+    extern StrPool_803C34B8 SlgUnitInfoStrings;
 
     Seek801B4C0C(object, (s32)arg1);
     Seek801B4C0C(object, (s32)(arg0->f14));
@@ -655,7 +655,7 @@ s32 SlgUnitInfo_Load(Obj4C0C * object, void *arg1) {
         p->f7B0 = 2;
         p = (T_fn_801B4C0C_p *)(&p->f8);
     } while (t0 < 0xA);
-    GnkPrintf(lbl_803C34B8.s27, arg0->f1C);
+    GnkPrintf(SlgUnitInfoStrings.s27, arg0->f1C);
     return 1;
 }
 
@@ -668,7 +668,7 @@ void *SlgUnitInfo_vtbl[4] = {
     0, 0, &SlgUnitInfo_dtor, 0
 };  /* 0x80406AE0 size 0x10 */
 
-__declspec(section ".rodata") char lbl_803C3488[41] = "[Error][SLG][Unit] Fail in HelpMeCalc().";
-__declspec(section ".rodata") StrPool_803C34B8 lbl_803C34B8 = { "[Error}[SLG][UINF] return fail: Create", "[SLG][UINF] Load unit information completed. CharId:%d\000\000" };
+__declspec(section ".rodata") char SlgUnitHelpMeCalcStrings[41] = "[Error][SLG][Unit] Fail in HelpMeCalc().";
+__declspec(section ".rodata") StrPool_803C34B8 SlgUnitInfoStrings = { "[Error}[SLG][UINF] return fail: Create", "[SLG][UINF] Load unit information completed. CharId:%d\000\000" };
 
 } /* extern "C" */

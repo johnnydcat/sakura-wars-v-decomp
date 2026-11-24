@@ -18,7 +18,7 @@ typedef struct T_Obj803E57E0_2C { T_Obj803E57E0_2C_MEMBERS } T_Obj803E57E0_2C;
 /* T_Obj803E57E0_28: what AbkAction202.f28 points to (struct conversion, step 5) */
 #define T_Obj803E57E0_28_MEMBERS \
     u8 p0[0x10]; \
-    u8 f10[0x46]; /* the second record (fn_80022E7C) */ \
+    u8 f10[0x46]; /* the second record (AbkAction_ApplyVec4Op) */ \
     u16 f56; \
     u16 f58;
 typedef struct T_Obj803E57E0_28 { T_Obj803E57E0_28_MEMBERS } T_Obj803E57E0_28;
@@ -101,7 +101,7 @@ s32 fn_80022D84(void *arg0);
 
 f32 AbkAction_GetLocalTime(void *arg0);
 
-M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4);
+M2C_UNK AbkAction_ApplyVec4Op(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4);
 
 void AbkAction_AddParam(void);
 
@@ -179,7 +179,7 @@ void AbkAction202_CalcHold(T_fn_80030604_arg0 *arg0) {
 }
 
 void AbkAction202_CalcPost(AbkAction202 *arg0) {
-    M2C_UNK fn_80022E7C();
+    M2C_UNK AbkAction_ApplyVec4Op();
     u32 raw2;
     u32 raw;
     T_Obj803E57E0_2C *obj;
@@ -189,11 +189,11 @@ void AbkAction202_CalcPost(AbkAction202 *arg0) {
         raw = obj->f24;
         if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
             raw2 = obj->f28;
-            fn_80022E7C(arg0, (s32)arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)&arg0->f30, 0);
+            AbkAction_ApplyVec4Op(arg0, (s32)arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)&arg0->f30, 0);
             arg0->f28->f58 |= 2;
         } else {
             raw2 = obj->f28;
-            fn_80022E7C(arg0, (s32)arg0->f28->f10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)&arg0->f30, 0);
+            AbkAction_ApplyVec4Op(arg0, (s32)arg0->f28->f10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)&arg0->f30, 0);
         }
     }
 }

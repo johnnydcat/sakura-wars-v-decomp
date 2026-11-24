@@ -252,7 +252,7 @@ M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 M2C_UNK GnkErrorf(char *, ...);
 
@@ -293,7 +293,7 @@ void fn_801AC52C(SlgUnitCursorBase *);
 M2C_UNK GnkPrintf(const char *,...);
 
 extern const u8 lbl_803C3208[];
-extern const Str803C3328 lbl_803C3328;
+extern const Str803C3328 SlgUnitCursorBaseStrings;
 
 extern T_lbl_8056FFBC *gSlgWork;
 const u8 *entry;
@@ -358,18 +358,18 @@ arg0->fE4=1.0f;goto configured;
 }
 configured:
 fn_801AC52C(arg0);
-GnkPrintf(lbl_803C3328.s0);
+GnkPrintf(SlgUnitCursorBaseStrings.s0);
 arg0->f4|=0x20000000;
 return (s32)arg0;
 }
 #pragma global_optimizer reset
 
 void SlgUnitCursorBase_Kill(T_fn_801AB3E8_arg0 *arg0) {
-    extern const Str803C3328 lbl_803C3328;
+    extern const Str803C3328 SlgUnitCursorBaseStrings;
     DelObj4 *owned;
     u32 a, b;
 
-    GnkPrintf(lbl_803C3328.s26);
+    GnkPrintf(SlgUnitCursorBaseStrings.s26);
     owned = arg0->fD0;
     if (owned != NULL) {
         delete owned;
@@ -494,11 +494,11 @@ void SlgUnitCursorBase_StartTrunk(SlgUnitCursorBase *arg0, s32 arg1, s32 arg2, s
     s32 AbkNew(s32);
     s32 AbkPlayer_ctor(void *, f32);
     void AbkPlayer_Start(void *, s32, s32, s32, s32, s32);
-    M2C_UNK fn_8001B480(void *, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
     M2C_UNK GnkErrorf(char *, ...);
     T_lbl_8056FFBC_f68 *SlgUnits_FindById(void *, s32);
     s32 SlgGetCharCategory(s32);
-    extern const Str803C3328 lbl_803C3328;
+    extern const Str803C3328 SlgUnitCursorBaseStrings;
     extern T_lbl_8056FF68 *gSlgFlag;
 
     AbkPlayer *obj;
@@ -531,7 +531,7 @@ void SlgUnitCursorBase_StartTrunk(SlgUnitCursorBase *arg0, s32 arg1, s32 arg2, s
     }
     arg0->fD0 = obj;
     if (!obj) {
-        GnkErrorf((char *)lbl_803C3328.s49);
+        GnkErrorf((char *)SlgUnitCursorBaseStrings.s49);
         arg0->f4 |= 0x40000000;
         return;
     }
@@ -587,10 +587,10 @@ void SlgUnitCursorBase_StartTrunk(SlgUnitCursorBase *arg0, s32 arg1, s32 arg2, s
             }
         }
         arg0->fC8 = mode;
-        fn_8001B480(arg0->fD0, arg0->fC4, 1, mode);
+        AbkPlayer_SetCurrentMomlistId(arg0->fD0, arg0->fC4, 1, mode);
     } else if (arg2 >= 0) {
         arg0->fC8 = arg2;
-        fn_8001B480(arg0->fD0, arg0->fC4, 1, arg2);
+        AbkPlayer_SetCurrentMomlistId(arg0->fD0, arg0->fC4, 1, arg2);
     }
 }
 
@@ -1074,10 +1074,10 @@ void SlgUnitCursorBase_Procedure_thunk(s32 arg0, s32 arg1) {
     SlgUnitCursorBase_Procedure((SlgUnitCursorBase *)(arg0 - 0x34), arg1);
 }
 
-M2C_UNK fn_8001B480(void *, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
 
 extern const u8 lbl_803C3208[288] = { 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 11, 0, 0, 0, 1, 255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 3, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 2, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 10, 0, 0, 0, 3, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 10, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 2, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 11, 0, 0, 0, 5, 0, 0, 0, 2, 0, 0, 0, 2, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 11, 0, 0, 0, 6, 0, 0, 0, 1, 0, 0, 0, 3, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 76, 204, 205, 0, 0, 0, 6, 0, 0, 0, 7, 255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 7, 0, 0, 0, 8, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 2, 63, 128, 0, 0, 63, 0, 0, 0, 0, 0, 0, 10 };
-extern const Str803C3328 lbl_803C3328 = {
+extern const Str803C3328 SlgUnitCursorBaseStrings = {
     "[SLG][SlgUnitCursorBase] Initialized.",
     "[SLG][SlgUnitCursorBase] Released.",
     "[SLG][SlgUnitCursorBase][Err] StartTrunk() A memory is insufficient."

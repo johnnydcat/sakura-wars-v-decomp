@@ -76,16 +76,16 @@ void *LdPotMenu_ctor(LdPotMenu *arg0) {
 
 void *LdPotMenu_dtor(LdPotMenu *arg0, s32 arg1) {
     
-    Obj803DFE00V *obj;
+    GnkTaskV *obj;
 
     if (arg0 != NULL) {
-        obj = ((Obj803DFE00V *)arg0->f98);
+        obj = ((GnkTaskV *)arg0->f98);
         arg0->f10 = ((M2C_UNK *)LdPotMenu_vtbl);
         if (obj != NULL) {
             obj->m800074F8();
             arg0->f98 = 0;
         }
-        obj = ((Obj803DFE00V *)arg0->f94);
+        obj = ((GnkTaskV *)arg0->f94);
         if (obj != NULL) {
             obj->m800074F8();
             arg0->f94 = 0;
@@ -107,7 +107,7 @@ void LdPotMenu_CmdSetup(LdPotMenu *arg0) {
 s32 spC;
 s32 sp8;
 u32 flags;
-Obj803DFE00V *p;
+GnkTaskV *p;
 switch(arg0->f58) {
 case -1:
 cancel:
@@ -116,10 +116,10 @@ spC=-1;
 MrsUnit_SetResult(arg0,&spC);
 return;
 case 0:
-p=(Obj803DFE00V *)arg0->f94;
+p=(GnkTaskV *)arg0->f94;
 if(p) { p->m800074F8(); arg0->f94=0; }
-p=(Obj803DFE00V *)(GnkTask_New(0x5C));
-if(p) p=(Obj803DFE00V *)(LdPotRes_ctor(p,(s32)arg0,(s32)lbl_803BB9D8.s0,(s32)(lbl_803BB9D8.s10)));
+p=(GnkTaskV *)(GnkTask_New(0x5C));
+if(p) p=(GnkTaskV *)(LdPotRes_ctor(p,(s32)arg0,(s32)lbl_803BB9D8.s0,(s32)(lbl_803BB9D8.s10)));
 arg0->f94=(GnkTask *)p;
 arg0->f58++;
 case 1:
@@ -134,7 +134,7 @@ void *LdPot_ctor(void *, s32, s32);
 void LdPotMenu_CmdExecute(LdPotMenu *arg0) {
 s32 spC;
 s32 sp8;
-Obj803DFE00V *p;
+GnkTaskV *p;
 switch(arg0->f58) {
 case -1:
 cancel:
@@ -144,10 +144,10 @@ MrsUnit_SetResult(arg0,&spC);
 return;
 case 0:
 if(!arg0->f94) goto cancel;
-p=(Obj803DFE00V *)arg0->f98;
+p=(GnkTaskV *)arg0->f98;
 if(p) { p->m800074F8(); arg0->f98=0; }
-p=(Obj803DFE00V *)(GnkTask_New(0x60));
-if(p) p=(Obj803DFE00V *)(LdPot_ctor(p,(s32)arg0,((s32)arg0->f94)));
+p=(GnkTaskV *)(GnkTask_New(0x60));
+if(p) p=(GnkTaskV *)(LdPot_ctor(p,(s32)arg0,((s32)arg0->f94)));
 arg0->f98=(LdPot *)p;
 arg0->f58++;
 return;
@@ -163,7 +163,7 @@ case 3:
 return;
 case 4:
 GnuWipeManager_SetVisible((void *)GnuWipeManager_Get(),1);
-p=(Obj803DFE00V *)arg0->f98;
+p=(GnkTaskV *)arg0->f98;
 if(p) { p->m800074F8(); arg0->f98=0; }
 sp8=0;
 MrsUnit_SetResult(arg0,&sp8);

@@ -213,10 +213,10 @@ s32 IzfsFile_ReadStream(void) {
     return 0;
 }
 
-void IzfsFile_OpenSync(Obj804395E4V *arg0) {
+void IzfsFile_OpenSync(IzFileBaseV *arg0) {
     arg0->slot2();
 }
-void IzfsFile_Slot30(Obj804395E4V *arg0) {
+void IzfsFile_Slot30(IzFileBaseV *arg0) {
     arg0->slot3();
 }
 
@@ -224,15 +224,15 @@ void IzfsFile_GetSizeSync(ObjVt18 *arg0) {
     arg0->s4();
 }
 
-void IzfsFile_SeekSync(Obj804395E4V *arg0) {
+void IzfsFile_SeekSync(IzFileBaseV *arg0) {
     arg0->slot8();
 }
 
-void IzfsFile_ReadSync(Obj804395E4V *arg0) {
+void IzfsFile_ReadSync(IzFileBaseV *arg0) {
     arg0->slot5();
 }
 
-void IzfsFile_Slot3C(Obj804395E4V *arg0) {
+void IzfsFile_Slot3C(IzFileBaseV *arg0) {
     arg0->slot6();
 }
 

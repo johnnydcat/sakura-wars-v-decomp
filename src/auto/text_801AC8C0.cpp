@@ -944,7 +944,7 @@ void SlgFreeCursor_Phase2Pre(SlgFreeCursor *arg0) {
     SlgFreeCursorUnit *src; /* the child actor (SlgFreeCursorUnit_ctor) */
     SlgFreeCursorUnit *obj;
     SlgFreeCursorUnit *found;
-    Obj803DFE00V *p;
+    GnkTaskV *p;
     s32 active;
     f32 t;
     f32 x;
@@ -995,7 +995,7 @@ void SlgFreeCursor_Phase2Pre(SlgFreeCursor *arg0) {
             if (obj != NULL) {
                 arg0->fD8 = obj->f90;
             }
-            p = ((Obj803DFE00V *)arg0->f140);
+            p = ((GnkTaskV *)arg0->f140);
             if (p != NULL) {
                 p->m800074F8();
                 arg0->f140 = 0;
@@ -1074,7 +1074,7 @@ void *SlgFreeCursorUnit_ctor(void *, void *, void *, u32, void *);
 void SlgFreeCursor_createFreeCursor(SlgFreeCursor *arg0) {
 extern T_lbl_8056FF68 *gSlgFlag;
 extern T_lbl_8056FFBC *gSlgWork;
-extern Str803C33B8 lbl_803C33B8;
+extern Str803C33B8 SlgFreeCursorStrings;
 s32 index = gSlgFlag->f8;
 arg0->fFC=index;
 T_lbl_8056FFBC_f50 *table = (gSlgWork->f50);
@@ -1082,7 +1082,7 @@ s32 *entry;
 if(table) entry=(s32*)(table->f20+index*0x17C); else entry=0;
 s32 type=entry ? *entry : 0;
 s32 *slot = &(&arg0->fF0)[type];
-if(*slot<0) { GnkErrorf(lbl_803C33B8.s0); *slot=0; }
+if(*slot<0) { GnkErrorf(SlgFreeCursorStrings.s0); *slot=0; }
 u32 id=0;
 u32 count=gSlgWork->f3B4;
 void **base=&gSlgWork->f228;
@@ -1100,7 +1100,7 @@ if(obj) {void *sub=arg0; if(arg0)sub=&arg0->f34; obj=(Obj80406E20V *)SlgFreeCurs
 arg0->f140=obj;
 if(!obj) { arg0->f4|=0x40000000; return;}
 arg0->fD4|=4;
-GnkPrintf(lbl_803C33B8.s48,id);
+GnkPrintf(SlgFreeCursorStrings.s48,id);
 }
 
 M2C_UNK SlgFreeCursor_dtor(s32 arg0, s32 arg1) {
@@ -1186,7 +1186,7 @@ s32 fn_801C9A28(void *actor, void *pointArg, void *dirArg);
 
 s32 fn_801CAD48(s32 arg0, struct V4 *arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4);
 
-__declspec(section ".rodata") Str803C33B8 lbl_803C33B8 = {
+__declspec(section ".rodata") Str803C33B8 SlgFreeCursorStrings = {
     "[SLG][FreeCursor] SlgFreeCursor::_createFreeCursor() UINF is not found.",
     "[SLG][FreeCursor] Created free cursor(uId=%d)."
 };

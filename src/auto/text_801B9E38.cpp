@@ -300,7 +300,7 @@ typedef struct T801BA068_p {
 } T801BA068_p;
 void SlgMyTurnNc_Phase1Pre(SlgMyTurnNc *arg0) {
 
-    extern const StrPool_803C3550 lbl_803C3550;
+    extern const StrPool_803C3550 SlgMyTurnNcStrings;
     extern T_lbl_8056FF88 *gSlgMain;
     struct Sub14Vt { u8 pad[4]; virtual void v00()=0; virtual void v01()=0; virtual void v02()=0; virtual void v03(s32,s32)=0; };
     void *actor;
@@ -331,7 +331,7 @@ void SlgMyTurnNc_Phase1Pre(SlgMyTurnNc *arg0) {
             break;
         }
         p = (SlgFile *)GnkTask_New(0x58);
-        if (p) p = (SlgFile *)SlgFile_ctor(p, arg0, lbl_803C3550.s0, (s32)cfg);
+        if (p) p = (SlgFile *)SlgFile_ctor(p, arg0, SlgMyTurnNcStrings.s0, (s32)cfg);
         arg0->f54 = p;
         if (p == NULL) goto failed;
         SlgFile_Read(arg0->f54, GnkGetBufferHeap(), 0);
@@ -495,7 +495,7 @@ s32 SlgMyTurnNc_SetResource(SlgMyTurnNc *arg0, void *arg1) {
     M2C_UNK GnkPrintf(const char *, ...);
     M2C_UNK GnkErrorf(char *, ...);
     void fn_801BAAD8(SlgMyTurnNc *);
-    extern const StrPool_803C3550 lbl_803C3550;
+    extern const StrPool_803C3550 SlgMyTurnNcStrings;
     S_Actor_SetPosFrom_801B9E38 *p;
     s32 size;
     arg0->f4 &= ~0x40000000;
@@ -519,12 +519,12 @@ s32 SlgMyTurnNc_SetResource(SlgMyTurnNc *arg0, void *arg1) {
                 AbkLoadResource((s32)arg0->f48->f234, (s32)GnuChunk_GetChild(arg1, 3), 0);
                 GnuMdlInfo_AttachGro3((void *)arg0->f48->f21C, 7, arg0->f48->f228);
                 GnuMdlInfo_AttachData((void *)arg0->f48->f21C, 7, arg0->f48->f234);
-                GnkPrintf(lbl_803C3550.sD);
+                GnkPrintf(SlgMyTurnNcStrings.sD);
                 return 1;
             }
         }
     }
-    GnkErrorf((char *)lbl_803C3550.s2B);
+    GnkErrorf((char *)SlgMyTurnNcStrings.s2B);
     fn_801BAAD8(arg0);
     arg0->f4 |= 0x40000000;
     return 0;
@@ -555,7 +555,7 @@ s32 fn_801BA994(S801BA994 *arg0, s32 arg1) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 M2C_UNK SlgMyTurnNc_ReleaseResource(SlgMyTurnNc *arg0) {
     void fn_801BAAD8(SlgMyTurnNc *);
-    extern const StrPool_803C3550 lbl_803C3550;
+    extern const StrPool_803C3550 SlgMyTurnNcStrings;
 
     if (!(arg0->f4 & 0x08000000)) {
         if (SlgUnit_FindFirstAbk(arg0->f48, 0x2904)) {
@@ -568,7 +568,7 @@ M2C_UNK SlgMyTurnNc_ReleaseResource(SlgMyTurnNc *arg0) {
         fn_801BAAD8(arg0);
         arg0->f50 = 0;
         arg0->f58 = 960.0f;
-        GnkPrintf(lbl_803C3550.s6C);
+        GnkPrintf(SlgMyTurnNcStrings.s6C);
     }
 }
 #pragma global_optimizer reset
@@ -600,7 +600,7 @@ if(p) { Obj80406E20V *vObj80406E20V2 = (Obj80406E20V *)p; vObj80406E20V2->m80007
 if(arg0->f5C) { IzFree(arg0->f5C,0); arg0->f5C=0; }
 }
 
-M2C_UNK fn_8001B480(void *, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
 
 void fn_801BACF8(SlgMyTurnNc *arg0) {
     
@@ -620,7 +620,7 @@ void fn_801BACF8(SlgMyTurnNc *arg0) {
             temp_r3 = (S801B3040 *)SlgUnit_FindFirstAbk(arg0->f48, 0x2904);
             if (temp_r3 != NULL) {
                 arg0->f58 = 10.0f;
-                fn_8001B480(&temp_r3->f14, 0xA, 0, 1);
+                AbkPlayer_SetCurrentMomlistId(&temp_r3->f14, 0xA, 0, 1);
                 StateObj *vStateObj4 = (StateObj *)(&arg0->f34);
                 vStateObj4->SetState(0x5E);
             }
@@ -708,7 +708,7 @@ void *SlgMyTurnNc_vtbl[20] = {
     &SlgMyTurnNc_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMyTurnNc_Procedure_thunk, &SlgMyTurnNc_Procedure
 };  /* 0x80406BD0 size 0x50 */
 
-extern const StrPool_803C3550 lbl_803C3550 = { "def+SLG/UNIT", "[SLG][MyTurnNc] Set resource.", "[Error][SLG][MyTurnNc] Cannot allocate resident resource memory.", "[SLG][MyTurnNc] Release resource.\000\000" };
+extern const StrPool_803C3550 SlgMyTurnNcStrings = { "def+SLG/UNIT", "[SLG][MyTurnNc] Set resource.", "[Error][SLG][MyTurnNc] Cannot allocate resident resource memory.", "[SLG][MyTurnNc] Release resource.\000\000" };
 
 T_lbl_80570010 *gSlgUnitSys = 0;
 

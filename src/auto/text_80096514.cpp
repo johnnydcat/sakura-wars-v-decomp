@@ -8,11 +8,11 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S80096A80: first parameter of MrsResSlot_Release */
-typedef struct S80096A80 {
+/* T_MrsResSlot_Release_arg0: first parameter of MrsResSlot_Release */
+typedef struct T_MrsResSlot_Release_arg0 {
     u8 p0[0x4];
-    Obj803DFE00V *f4;
-} S80096A80;
+    GnkTaskV *f4;
+} T_MrsResSlot_Release_arg0;
 /* MrsResSet: first parameter of MrsResSet_Setup, MrsResSet_LinkParent */
 /* the 0x28-byte slot objects of MrsResSet (constructed by MrsResSlot_ctor) */
 typedef struct MrsResSet {
@@ -64,29 +64,29 @@ typedef struct MrsResSlot {
 } MrsResSlot;
 /* MrsResSet: vtable MrsResSet_vtbl (auto/text_80096514.c); ctor/dtor MrsResSet_ctor, MrsResSet_dtor; alloc size 0x164; base GnkTask */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80096AF8_arg2 T_fn_80096AF8_arg2;
-typedef struct T_fn_80096C94_ret T_fn_80096C94_ret;
-typedef struct T_fn_800974A4_item T_fn_800974A4_item;
+typedef struct T_MrsResSlot_Setup_arg2 T_MrsResSlot_Setup_arg2;
+typedef struct T_MrsResSlot_GetParts_ret T_MrsResSlot_GetParts_ret;
+typedef struct T_MrsResSet_SetPriorities_item T_MrsResSet_SetPriorities_item;
 typedef struct T_80096514_4 T_80096514_4;
-#define T_fn_80096AF8_arg2_MEMBERS \
+#define T_MrsResSlot_Setup_arg2_MEMBERS \
     s32 f0; \
     s32 f4; \
     s32 f8; \
     u8 pC[0x4]; \
     s32 f10; \
     u8 p14[0x8];
-struct T_fn_80096AF8_arg2 { T_fn_80096AF8_arg2_MEMBERS };
-#define T_fn_80096C94_ret_MEMBERS \
+struct T_MrsResSlot_Setup_arg2 { T_MrsResSlot_Setup_arg2_MEMBERS };
+#define T_MrsResSlot_GetParts_ret_MEMBERS \
     u8 p0[0xDC]; \
     s32 fDC; \
     s32 fE0; \
     u8 pE4[0xC]; \
     s32 fF0;
-struct T_fn_80096C94_ret { T_fn_80096C94_ret_MEMBERS };
-#define T_fn_800974A4_item_MEMBERS \
+struct T_MrsResSlot_GetParts_ret { T_MrsResSlot_GetParts_ret_MEMBERS };
+#define T_MrsResSet_SetPriorities_item_MEMBERS \
     u8 p0[0xE8]; \
     s32 fE8;
-struct T_fn_800974A4_item { T_fn_800974A4_item_MEMBERS };
+struct T_MrsResSet_SetPriorities_item { T_MrsResSet_SetPriorities_item_MEMBERS };
 typedef struct T_80096514_4 {
     u8 p0[0x44];
     struct V_fn_80096F90_arg0 *f44;
@@ -347,10 +347,10 @@ void MrsResSlot_ctor(MrsResSlot *arg0) {
 
 void *MrsResSlot_dtor(MrsResSlot *arg0, s32 arg1) {
     extern void *MrsResSlot_vtbl[];
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0 != NULL) {
-        child = (Obj803DFE00V *)arg0->f4;
+        child = (GnkTaskV *)arg0->f4;
         arg0->f0 = (u8 *)MrsResSlot_vtbl;
         if (child != NULL) {
             delete child;
@@ -363,8 +363,8 @@ void *MrsResSlot_dtor(MrsResSlot *arg0, s32 arg1) {
     return arg0;
 }
 
-void MrsResSlot_Release(S80096A80 *arg0) {
-    Obj803DFE00V *child = arg0->f4;
+void MrsResSlot_Release(T_MrsResSlot_Release_arg0 *arg0) {
+    GnkTaskV *child = arg0->f4;
 
     if (child != NULL) {
         delete child;
@@ -373,22 +373,22 @@ void MrsResSlot_Release(S80096A80 *arg0) {
 }
 
 void MrsResSlot_Reload(MrsResSlot *arg0, s32 arg1) {
-    void MrsResSlot_Setup(MrsResSlot *, MrsResSet *, T_fn_80096AF8_arg2 *, s32);
+    void MrsResSlot_Setup(MrsResSlot *, MrsResSet *, T_MrsResSlot_Setup_arg2 *, s32);
 
     if (arg0->f4 == 0) {
-        MrsResSlot_Setup(arg0, (MrsResSet *)arg0->f8, (T_fn_80096AF8_arg2 *)(&arg0->fC), arg1);
+        MrsResSlot_Setup(arg0, (MrsResSet *)arg0->f8, (T_MrsResSlot_Setup_arg2 *)(&arg0->fC), arg1);
     }
 }
 
-void MrsResSlot_Setup(MrsResSlot *arg0, MrsResSet *arg1, T_fn_80096AF8_arg2 *arg2, s32 arg3) {
+void MrsResSlot_Setup(MrsResSlot *arg0, MrsResSet *arg1, T_MrsResSlot_Setup_arg2 *arg2, s32 arg3) {
     s32 spC;
     s32 sp8;
     Obj *obj;
-    Obj803DFE00V *child;
+    GnkTaskV *child;
     V_fn_80096F90_arg0 *ret;
     s32 id;
 
-    child = (Obj803DFE00V *)arg0->f4;
+    child = (GnkTaskV *)arg0->f4;
     if (child != 0) {
         delete child;
         arg0->f4 = 0;
@@ -411,12 +411,12 @@ void MrsResSlot_Setup(MrsResSlot *arg0, MrsResSet *arg1, T_fn_80096AF8_arg2 *arg
         sp8 = arg2->f8;
         spC = (s32) obj;
         MrsResSlot_Command2(arg0, 1, &spC, &sp8);
-        ((T_fn_80096C94_ret *)MrsResSlot_GetParts(arg0))->fF0 |= 0x1000;
+        ((T_MrsResSlot_GetParts_ret *)MrsResSlot_GetParts(arg0))->fF0 |= 0x1000;
         id = arg2->f10;
         if ((u32) id >= 0xFFFFFF && id != -1) {
-            ((T_fn_80096C94_ret *)MrsResSlot_GetParts(arg0))->fE0 = id;
+            ((T_MrsResSlot_GetParts_ret *)MrsResSlot_GetParts(arg0))->fE0 = id;
         } else {
-            ((T_fn_80096C94_ret *)MrsResSlot_GetParts(arg0))->fDC = id;
+            ((T_MrsResSlot_GetParts_ret *)MrsResSlot_GetParts(arg0))->fDC = id;
         }
         IzMemCopy(&arg0->fC, arg2, 0x1C);
         if (arg3 >= 0) {
@@ -612,8 +612,8 @@ void *MrsResSet_dtor(MrsResSet *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 MrsResSet_Setup(MrsResSet *arg0, s32 arg1, T_fn_80096AF8_arg2 *arg2, s32 arg3, s32 arg4) {
-    void MrsResSlot_Setup(MrsResSlot *, MrsResSet *, T_fn_80096AF8_arg2 *, s32);
+s32 MrsResSet_Setup(MrsResSet *arg0, s32 arg1, T_MrsResSlot_Setup_arg2 *arg2, s32 arg3, s32 arg4) {
+    void MrsResSlot_Setup(MrsResSlot *, MrsResSet *, T_MrsResSlot_Setup_arg2 *, s32);
     void MrsResSet_LinkParent(MrsResSet *, s32);
     void MrsResSet_SetPriorities(MrsResSet *);
     s32 i;
@@ -686,11 +686,11 @@ void MrsResSet_SetPriorities(MrsResSet *arg0) {
     s32 MrsResSlot_GetParts(void *);
     s32 i = 0;
     s32 value = arg0->f48;
-    T_fn_800974A4_item *item;
+    T_MrsResSet_SetPriorities_item *item;
     s32 start;
 
     for (; i < arg0->f3C; i++) {
-        item = (T_fn_800974A4_item *)MrsResSlot_GetParts(arg0->f38[i]);
+        item = (T_MrsResSet_SetPriorities_item *)MrsResSlot_GetParts(arg0->f38[i]);
         start = arg0->f38[i]->f20;
         if (start >= 0) {
             value = start;
@@ -708,7 +708,7 @@ void MrsResSet_ReleaseSlots(MrsResSet *arg0, s32 arg1) {
     if (arg0->f38 != NULL) {
         for (i = 0; i < arg0->f3C; i++) {
             if (arg1 < 0 || arg1 == arg0->f38[i]->f10) {
-                MrsResSlot_Release((S80096A80 *)arg0->f38[i]);
+                MrsResSlot_Release((T_MrsResSlot_Release_arg0 *)arg0->f38[i]);
             }
         }
     }

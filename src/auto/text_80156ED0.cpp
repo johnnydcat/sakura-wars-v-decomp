@@ -261,10 +261,10 @@ void *SlgArmsMainGauge_dtor(void *arg0, s32 arg1) {
 M2C_UNK GnkPrintf(void *, ...);
 void SlgArmsMainGauge_Kill(SlgArmsMainGauge *arg0) {
     extern const u8 SlgArmsMainGaugeStrings[];
-    Obj803DFE00V *obj;
+    GnkTaskV *obj;
 
     GnkPrintf(((u8 *)SlgArmsMainGaugeStrings) + 0x25, (SlgArmsMainGaugeStrings));
-    obj = ((Obj803DFE00V *)arg0->f224);
+    obj = ((GnkTaskV *)arg0->f224);
     if (obj != NULL) {
         obj->m800074F8();
         arg0->f224 = NULL;

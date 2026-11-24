@@ -104,10 +104,10 @@ void *MrsBlur_ctor(MrsBlur *arg0, M2C_UNK arg1) {
 void GnkTask_Delete(void *);
 void MrsUnit_dtor(void *, M2C_UNK);
 void *MrsBlur_dtor(MrsBlur *arg0, s32 arg1) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0 != NULL) {
-        child = (Obj803DFE00V *)arg0->f94;
+        child = (GnkTaskV *)arg0->f94;
         arg0->f10 = MrsBlur_vtbl;
         if (child != NULL) {
             child->m803ABC68();
@@ -203,10 +203,10 @@ void MrsBlur_Phase3Pre(MrsBlur *arg0) {
     u8 state[0x18];
     f32 w, h, sw, sh, x, y;
     HyScreen *screen;
-    Obj803DFE00V *p;
-    Obj803DFE00V *child;
+    GnkTaskV *p;
+    GnkTaskV *child;
     if (arg0->fA0 <= 0.0f) {
-        child = (Obj803DFE00V *)arg0->f94;
+        child = (GnkTaskV *)arg0->f94;
         if (child != NULL) {
             child->m803ABC68();
             arg0->f94 = 0;
@@ -214,8 +214,8 @@ void MrsBlur_Phase3Pre(MrsBlur *arg0) {
         return;
     }
     if (arg0->f94 == NULL) {
-        p = (Obj803DFE00V *)GnkNew(0x40);
-        if (p != NULL) p = (Obj803DFE00V *)HyTexSurface_ctor2(p, 0, 0, 0xF2000000, 0, 0, 0);
+        p = (GnkTaskV *)GnkNew(0x40);
+        if (p != NULL) p = (GnkTaskV *)HyTexSurface_ctor2(p, 0, 0, 0xF2000000, 0, 0, 0);
         arg0->f94 = p;
     }
     GnuEnvChange_ctor(state, arg0->f98, arg0->f9C, 1, 1);

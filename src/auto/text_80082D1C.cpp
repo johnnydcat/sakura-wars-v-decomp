@@ -37,12 +37,12 @@ typedef struct MrsClickLayerDebug { MrsClickLayerDebug_MEMBERS } MrsClickLayerDe
 /* pointee structs (pointer analysis, s58) */
 typedef struct MrsClickLayer_f38 MrsClickLayer_f38;
 typedef struct MrsClickLayerDebug_f34 MrsClickLayerDebug_f34;
-typedef struct T_fn_80083740_b T_fn_80083740_b;
-typedef struct T_fn_80083740_b_fA8 T_fn_80083740_b_fA8;
-typedef struct T_fn_80083914_p T_fn_80083914_p;
-typedef struct T_fn_80083914_found T_fn_80083914_found;
-typedef struct T_fn_80083A9C_obj T_fn_80083A9C_obj;
-typedef struct T_fn_80083A9C_current T_fn_80083A9C_current;
+typedef struct T_MrsClickLayer_HitTestScene_b T_MrsClickLayer_HitTestScene_b;
+typedef struct T_MrsClickLayer_HitTestScene_b_fA8 T_MrsClickLayer_HitTestScene_b_fA8;
+typedef struct T_MrsClickLayer_GetMapId_p T_MrsClickLayer_GetMapId_p;
+typedef struct T_MrsClickLayer_GetMapId_found T_MrsClickLayer_GetMapId_found;
+typedef struct T_MrsClickLayer_HitTest_obj T_MrsClickLayer_HitTest_obj;
+typedef struct T_MrsClickLayer_HitTest_current T_MrsClickLayer_HitTest_current;
 #define MrsClickLayer_f38_MEMBERS \
     u8 p0[0x534]; \
     s32 f534;
@@ -51,36 +51,36 @@ struct MrsClickLayer_f38 { MrsClickLayer_f38_MEMBERS };
     u8 p0[0x3D0]; \
     s32 f3D0;
 struct MrsClickLayerDebug_f34 { MrsClickLayerDebug_f34_MEMBERS };
-#define T_fn_80083740_b_MEMBERS \
+#define T_MrsClickLayer_HitTestScene_b_MEMBERS \
     u8 p0[0xA8]; \
-    struct T_fn_80083740_b_fA8 *fA8;
-struct T_fn_80083740_b { T_fn_80083740_b_MEMBERS };
-#define T_fn_80083740_b_fA8_MEMBERS \
+    struct T_MrsClickLayer_HitTestScene_b_fA8 *fA8;
+struct T_MrsClickLayer_HitTestScene_b { T_MrsClickLayer_HitTestScene_b_MEMBERS };
+#define T_MrsClickLayer_HitTestScene_b_fA8_MEMBERS \
     u8 p0[0x14]; \
     u8 f14[0x30]; /* matrix */ \
     u8 p44[0xA4]; \
     u32 fE8;
-struct T_fn_80083740_b_fA8 { T_fn_80083740_b_fA8_MEMBERS };
-#define T_fn_80083914_p_MEMBERS \
+struct T_MrsClickLayer_HitTestScene_b_fA8 { T_MrsClickLayer_HitTestScene_b_fA8_MEMBERS };
+#define T_MrsClickLayer_GetMapId_p_MEMBERS \
     u16 f0; \
     u16 f2; \
     s32 f4[1]; /* per-row offsets of the run-length rows */
-struct T_fn_80083914_p { T_fn_80083914_p_MEMBERS };
-#define T_fn_80083914_found_MEMBERS \
+struct T_MrsClickLayer_GetMapId_p { T_MrsClickLayer_GetMapId_p_MEMBERS };
+#define T_MrsClickLayer_GetMapId_found_MEMBERS \
     u8 f0; \
     u8 f1; \
     u8 f2;
-struct T_fn_80083914_found { T_fn_80083914_found_MEMBERS };
-#define T_fn_80083A9C_obj_MEMBERS \
+struct T_MrsClickLayer_GetMapId_found { T_MrsClickLayer_GetMapId_found_MEMBERS };
+#define T_MrsClickLayer_HitTest_obj_MEMBERS \
     u8 p0[0xA8]; \
-    struct T_fn_80083740_b_fA8 *fA8;
-struct T_fn_80083A9C_obj { T_fn_80083A9C_obj_MEMBERS };
-typedef struct T_fn_80083A9C_current {
+    struct T_MrsClickLayer_HitTestScene_b_fA8 *fA8;
+struct T_MrsClickLayer_HitTest_obj { T_MrsClickLayer_HitTest_obj_MEMBERS };
+typedef struct T_MrsClickLayer_HitTest_current {
     u8 p0[0xA4];
     struct T80083914_arg2 *fA4;
     u8 pA8[0x10];
     T80083914_arg2 *fB8;
-} T_fn_80083A9C_current;
+} T_MrsClickLayer_HitTest_current;
 
 typedef struct DrawVertex_800834D4 {
     f32 x, y, z, u, v;
@@ -379,7 +379,7 @@ s32 count;
 void *group;
 void *item;
 void **p;
-T_fn_80083740_b *b; T_fn_80083740_b *a;
+T_MrsClickLayer_HitTestScene_b *b; T_MrsClickLayer_HitTestScene_b *a;
 s32 n,i;
 count=0;
 group=MrsScene_GetFirstPlane(arg0->f34,-1);
@@ -396,7 +396,7 @@ group=MrsScene_GetNextPlane(arg0->f34,group,-1);
 for(n=count;n>=0;n--) {
 p=items+1;
 for(i=1;i<n;i++) {
-a=(T_fn_80083740_b *)(p[0]); b=(T_fn_80083740_b *)(p[-1]);
+a=(T_MrsClickLayer_HitTestScene_b *)(p[0]); b=(T_MrsClickLayer_HitTestScene_b *)(p[-1]);
 if(b->fA8->fE8<a->fA8->fE8) {
 p[-1]=a;p[0]=b;
 }
@@ -428,14 +428,14 @@ s32 MrsClickLayerDebug_HasArea(MrsClickLayerDebug *arg0, s32 arg1) {
 s32 MrsClickLayer_GetMapId(s32 arg0, s32 arg1, T80083914_arg2 *arg2) {
     u32 v;
     u32 off;
-    T_fn_80083914_p *p;
+    T_MrsClickLayer_GetMapId_p *p;
     s32 *tab;
     s32 n;
     u8 *entry;
     s32 q;
     s32 r;
     s32 m;
-    T_fn_80083914_found *found;
+    T_MrsClickLayer_GetMapId_found *found;
     s32 total;
     u8 c;
     u8 cnt;
@@ -445,7 +445,7 @@ s32 MrsClickLayer_GetMapId(s32 arg0, s32 arg1, T80083914_arg2 *arg2) {
     }
     v = arg2->f8;
     off = ((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000));
-    p = (T_fn_80083914_p *)((u8 *) arg2 + off);
+    p = (T_MrsClickLayer_GetMapId_p *)((u8 *) arg2 + off);
     n = p->f0;
     m = p->f2;
     tab = p->f4;
@@ -455,7 +455,7 @@ s32 MrsClickLayer_GetMapId(s32 arg0, s32 arg1, T80083914_arg2 *arg2) {
     q = arg0 / 4;
     entry = (u8 *)p + tab[arg1];
     r = arg0 % 4;
-    found = (T_fn_80083914_found *)NULL;
+    found = (T_MrsClickLayer_GetMapId_found *)NULL;
     total = 0;
     while (found == NULL) {
         c = entry[0];
@@ -465,13 +465,13 @@ s32 MrsClickLayer_GetMapId(s32 arg0, s32 arg1, T80083914_arg2 *arg2) {
                 total += cnt;
                 entry += cnt * 3 + 2;
             } else {
-                found = (T_fn_80083914_found *)((s32)entry + (q - total) * 3 + 2);
+                found = (T_MrsClickLayer_GetMapId_found *)((s32)entry + (q - total) * 3 + 2);
             }
         } else if (c + total <= q) {
             total += c;
             entry += 4;
         } else {
-            found = (T_fn_80083914_found *)(entry + 1);
+            found = (T_MrsClickLayer_GetMapId_found *)(entry + 1);
         }
     }
     switch (r) {
@@ -495,21 +495,21 @@ void IzMtx_MultVec(void *,void *,void *);
 f32 mat[12];
 union { f32 f[4]; u32 u[4]; } v;
 void **p=arg2;
-T_fn_80083A9C_obj *obj;
-T_fn_80083740_b_fA8 *q;
-T_fn_80083A9C_current *current;
+T_MrsClickLayer_HitTest_obj *obj;
+T_MrsClickLayer_HitTestScene_b_fA8 *q;
+T_MrsClickLayer_HitTest_current *current;
 T80083914_arg2 *offset;
 s32 result;
 f32 y,x;
 T80083914_arg2 *child;
 for(;;) {
-obj=(T_fn_80083A9C_obj *)(*p);
+obj=(T_MrsClickLayer_HitTest_obj *)(*p);
 if(!obj) return 0x3F;
 v.u[0]=0;v.u[1]=0;v.u[2]=0;v.u[3]=0;
 v.f[0]=(f32)arg0;v.f[1]=(f32)arg1;
 q=obj->fA8;
 if(q) {IzMtx_Inverse(mat,q->f14);IzMtx_MultVec(&v,mat,&v);}
-current=(T_fn_80083A9C_current *)(*p);
+current=(T_MrsClickLayer_HitTest_current *)(*p);
 offset=current->fA4;
 offset=offset->fC8;
 child=current->fB8;

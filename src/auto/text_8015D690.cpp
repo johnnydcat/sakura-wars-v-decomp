@@ -387,10 +387,10 @@ void SlgArmsProtectsHelpMeBase_ReleaseNC(SlgArmsProtectsHelpMeBase *arg0) {
     u32 i;
 
     zero = 0;
-    if ((Obj803DFE00V **)arg0->f1A4 != 0) {
+    if ((GnkTaskV **)arg0->f1A4 != 0) {
         for (i = 0; i < (u32)arg0->f1C4; i++) {
-            if (((Obj803DFE00V **)arg0->f1A4)[i] != 0) {
-                delete ((Obj803DFE00V **)arg0->f1A4)[i];
+            if (((GnkTaskV **)arg0->f1A4)[i] != 0) {
+                delete ((GnkTaskV **)arg0->f1A4)[i];
                 arg0->f1A4[i] = zero;
             }
         }
@@ -908,7 +908,7 @@ void SlgArmsProtects_Slot4C(SlgArmsProtects *arg0) {
  M2C_UNK SlgArmsBase_CoordinateTexts(void *);
  M2C_UNK GnkErrorf(const char *,...);
  extern T_lbl_8056FF68 *gSlgFlag;
- extern char lbl_80401CF0[];
+ extern char SlgArmsBaseGetTextStrings[];
  s32 selected,index;
  u32 i,count;
  Obj80402E70_part *obj;
@@ -928,7 +928,7 @@ void SlgArmsProtects_Slot4C(SlgArmsProtects *arg0) {
  }
  SlgArmsBase_CoordinateTexts(arg0);
  index=-1-arg0->f190;
- if(index>=arg0->f5C) { GnkErrorf(lbl_80401CF0); obj=0;}
+ if(index>=arg0->f5C) { GnkErrorf(SlgArmsBaseGetTextStrings); obj=0;}
  else obj=arg0->f58[index];
  obj->fA4&=~1;
  EventSink8015 *vEventSink8015 = (EventSink8015 *)&arg0->f34;

@@ -395,7 +395,7 @@ void SlgUnitStateAtkUnion_Kill(SlgUnitStateAtkUnion *arg0) {
 void SlgUnitStateAtkUnion_ReleaseResource(SlgUnitStateAtkUnion *arg0) {
 extern s32 gSlgVibration;
 M2C_UNK SlgVibration_Stop(void*);
-void *handle; Obj803DFE00V *p; s32 active;
+void *handle; GnkTaskV *p; s32 active;
 active=gSlgMain ? gSlgMain->fB4:0;
 if(active && gSlgVibration) SlgVibration_Stop((void*)gSlgVibration);
 if(arg0->f60==3){
@@ -414,12 +414,12 @@ OSSleepTicks(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
 Actor_fn_801B3A84(arg0->f74,0x26);
 GnuMdlInfo_DetachGro3(arg0->f74->f21C,9);
 GnuMdlInfo_DetachData(arg0->f74->f21C,9);
-p=(Obj803DFE00V *)(arg0->f74->f228);
+p=(GnkTaskV *)(arg0->f74->f228);
 if(p){
 delete p;
 arg0->f74->f228 = 0;
 }
-p=(Obj803DFE00V *)(arg0->f74->f234);
+p=(GnkTaskV *)(arg0->f74->f234);
 if(p){
 delete (DelObj4*)p;
 arg0->f74->f234 = 0;
@@ -428,18 +428,18 @@ if(arg0->f78){
 Actor_fn_801B3A84(arg0->f78,0x26);
 GnuMdlInfo_DetachGro3(arg0->f78->f21C,9);
 GnuMdlInfo_DetachData(arg0->f78->f21C,9);
-p=(Obj803DFE00V *)(arg0->f78->f228);
+p=(GnkTaskV *)(arg0->f78->f228);
 if(p){
 delete p;
 arg0->f78->f228 = 0;
 }
-p=(Obj803DFE00V *)(arg0->f78->f234);
+p=(GnkTaskV *)(arg0->f78->f234);
 if(p){
 delete (DelObj4*)p;
 arg0->f78->f234 = 0;
 }
 }
-p=(Obj803DFE00V *)arg0->f6C;
+p=(GnkTaskV *)arg0->f6C;
 if(p){
 p->m800074F8();
 arg0->f6C=0;
@@ -1000,7 +1000,7 @@ M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 void SlgVibration_Request(void *arg0, s32 arg1, f32 farg0);
 

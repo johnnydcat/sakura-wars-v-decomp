@@ -495,7 +495,7 @@ void SlgUnitMeteorite_Phase2Pre(SlgUnitMeteorite *arg0) {
     M2C_UNK IzTask_Phase2Pre(void *);
     void fn_8012E650(SlgUnitMeteorite *);
     void *SlgMapSys_GetFieldCollision(s32, s32);
-    s32 fn_8001B7A4(void *, s32);
+    s32 AbkPlayer_GetSceneRootHyObject(void *, s32);
     M2C_UNK SlgMapCollision_UpdateTransform(void *);
     M2C_UNK GnkPrintf(void *, ...);
     M2C_UNK AbkPlayer_Calc(s32, f32);
@@ -514,7 +514,7 @@ void SlgUnitMeteorite_Phase2Pre(SlgUnitMeteorite *arg0) {
             temp_r3 = 0;
         }
         temp_r31 = (SlgMapCollision *)SlgMapSys_GetFieldCollision(temp_r3, 0);
-        temp_r3 = fn_8001B7A4((void *) arg0->f52C, 0);
+        temp_r3 = AbkPlayer_GetSceneRootHyObject((void *) arg0->f52C, 0);
         if (temp_r31 != NULL && temp_r3 != 0) {
             temp_r31->f34 = temp_r3;
             SlgMapCollision_UpdateTransform(temp_r31);
@@ -676,7 +676,7 @@ s32 SlgUnitMeteorite_GetSlot(s32 arg0, s32 arg1) {
 #pragma push
 #pragma opt_loop_invariants off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_8012E650(SlgUnitMeteorite *arg0) {
-    s32 fn_8001B7A4(void *, s32);
+    s32 AbkPlayer_GetSceneRootHyObject(void *, s32);
     void *SlgMapSys_GetFieldCollision(s32, s32);
     M2C_UNK HyObject_SetNodeFlag(s32, s32, s32);
     u32 GnuCcol_FindShapeByNode(void *, s32, s32);
@@ -689,8 +689,8 @@ void fn_8012E650(SlgUnitMeteorite *arg0) {
     s32 i;
     SlgCollisionObj *e;
 
-    a = fn_8001B7A4(((void *)arg0->f52C), 0);
-    b = fn_8001B7A4(((void *)arg0->f52C), 1);
+    a = AbkPlayer_GetSceneRootHyObject(((void *)arg0->f52C), 0);
+    b = AbkPlayer_GetSceneRootHyObject(((void *)arg0->f52C), 1);
     if (a != 0 && b != 0) {
         obj = (T_fn_8012E650_obj *)SlgMapSys_GetFieldCollision(gSlgMain != 0 ? gSlgMain->f80 : 0, 0);
         for (i = 1; i < 0x1A; i++) {
@@ -746,7 +746,7 @@ void SlgUnitMeteorite_UpdateTimers(SlgUnitMeteorite *arg0) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_8012E878(SlgUnitMeteorite *arg0, s32 arg1) {
-    s32 fn_8001B7A4(void *, s32);
+    s32 AbkPlayer_GetSceneRootHyObject(void *, s32);
     void HyObject_GetNodeMatrix(s32, void *, s32);
     M2C_UNK IzMtx_SetIdentity(void *);
     extern const s32 lbl_803BEFD0[];
@@ -765,7 +765,7 @@ s32 fn_8012E878(SlgUnitMeteorite *arg0, s32 arg1) {
             *(s32 *)((u8 *)base + offset + 0x4DC) = id;
             *(s32 *)((u8 *)base + offset + 0x4E0) = lbl_803BEFD0[id];
             *(s32 *)((u8 *)base + offset + 0x4E4) = 3;
-            obj = fn_8001B7A4(((void *)base->f52C), 0);
+            obj = AbkPlayer_GetSceneRootHyObject(((void *)base->f52C), 0);
             if (!obj) return 0;
             IzMtx_SetIdentity(mat);
             HyObject_GetNodeMatrix(obj, mat, id);
@@ -780,7 +780,7 @@ s32 fn_8012E878(SlgUnitMeteorite *arg0, s32 arg1) {
 
 
 void SlgUnitMeteorite_Finish(SlgUnitMeteorite *arg0) {
-s32 fn_8001B7A4(void *, s32);
+s32 AbkPlayer_GetSceneRootHyObject(void *, s32);
 s32 IzIRand(s32);
 M2C_UNK GnkPrintf(void *, ...);
 s32 i, start;
@@ -789,7 +789,7 @@ for(i=0;i<3;i++) {
 if(arg0->f4CC[i].unk18>=0) break;
 if(i==2) arg0->fAC|=0x200;
 }
-} else if(fn_8001B7A4(((void*)arg0->f52C),0)) {
+} else if(AbkPlayer_GetSceneRootHyObject(((void*)arg0->f52C),0)) {
 i=IzIRand(25)+1;
 if(i<1)i=1;
 if(i>25)i=25;
@@ -927,7 +927,7 @@ void SlgThinkMeteorite_Phase2(SlgThinkMeteorite *arg0) {
     extern f32 IzVecDistance(void *, void *);
     M2C_UNK IzVec_Sub(void *, void *, void *);
     void IzVec_Scale(void *, void *, f32);
-    s32 fn_8001B7A4(void *, s32);
+    s32 AbkPlayer_GetSceneRootHyObject(void *, s32);
     M2C_UNK HyObject_SetNodeFlag(s32, s32, s32);
     void *SlgMapSys_GetFieldCollision(s32, s32);
     u32 GnuCcol_FindShapeByNode(void *, s32, s32);
@@ -1156,8 +1156,8 @@ void SlgThinkMeteorite_Phase2(SlgThinkMeteorite *arg0) {
         }
         if (arg0->f4C == 9) {
             if (arg0->f34 != 0) {
-                obj1 = fn_8001B7A4(arg0->f34_p, 0);
-                obj2 = fn_8001B7A4(arg0->f34_p, 1);
+                obj1 = AbkPlayer_GetSceneRootHyObject(arg0->f34_p, 0);
+                obj2 = AbkPlayer_GetSceneRootHyObject(arg0->f34_p, 1);
                 if (obj1 != 0 && obj2 != 0) {
                     HyObject_SetNodeFlag(obj1, arg0->f50, 1);
                     HyObject_SetNodeFlag(obj2, arg0->f50, 1);

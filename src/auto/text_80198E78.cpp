@@ -186,13 +186,13 @@ SlgUnit_PauseAbk(arg0->f4C,0x283C);return arg0;
 
 void fn_801BD2D4(void *);
 void SlgUnitStateProtect_Kill(SlgUnitStateProtect *arg0) {
-    Obj803DFE00V *owned;
+    GnkTaskV *owned;
     DelObj4 *owned4;
 
     Actor_fn_801B3A84(arg0->f4C, arg0->f64);
     GnuMdlInfo_DetachGro3(arg0->f4C->f21C, 4);
     GnuMdlInfo_DetachData(arg0->f4C->f21C, 4);
-    owned = (Obj803DFE00V *)arg0->f4C->f228;
+    owned = (GnkTaskV *)arg0->f4C->f228;
     if (owned != NULL) {
         delete owned;
         arg0->f4C->f228 = (s32)NULL;
@@ -326,6 +326,6 @@ void SlgUnitStateProtect_Procedure_thunk(s32 arg0, s32 arg1) {
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 } /* extern "C" */

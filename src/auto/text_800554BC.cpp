@@ -154,14 +154,14 @@ void AbkAction252_CalcHold(AbkAction252 *arg0) {
 }
 
 void fn_8005583C(AbkAction252 *arg0) {
-    Obj803DFE00V *obj;
+    GnkTaskV *obj;
 
-    obj = (Obj803DFE00V *)arg0->f34;
+    obj = (GnkTaskV *)arg0->f34;
     if (obj != 0) {
         obj->m803ABC68();
         arg0->f34 = 0;
     }
-    obj = (Obj803DFE00V *)arg0->f30;
+    obj = (GnkTaskV *)arg0->f30;
     if (obj != 0) {
         obj->m803ABC68();
         arg0->f30 = 0;

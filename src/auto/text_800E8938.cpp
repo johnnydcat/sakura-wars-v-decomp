@@ -24,11 +24,11 @@ typedef struct LdPotHelp {
     s32 f38;
     struct DelObj4 *f3C;
     struct DelObj4 *f40;
-    struct Obj803DFE00V * f44;
+    struct GnkTaskV * f44;
     s32 f48;
     s32 f4C;
-    Obj803DFE00V *f50;
-    Obj803DFE00V *f54;
+    GnkTaskV *f50;
+    GnkTaskV *f54;
     s32 f58;
 } LdPotHelp;
 #include "cls/AbkBase.h"
@@ -98,8 +98,8 @@ struct PotPage {
     struct T_LdPotHelp_Phase2Pre_e_3 *unk44;
     s32 timer;
     s32 sub;
-    Obj803DFE00V *prev;
-    Obj803DFE00V *cur;
+    GnkTaskV *prev;
+    GnkTaskV *cur;
     s32 page;
 };
 
@@ -118,7 +118,7 @@ struct DelObj4 {
     u8 pad[4];
     virtual ~DelObj4();
 };
-M2C_UNK fn_8001B480(s32, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -169,7 +169,7 @@ void *LdPotHelp_ctor(LdPotHelp *arg0, s32 arg1, s32 arg2) {
     if (temp_r3 != NULL) {
         var_r4 = (GnkPadClient *)GnkPadClient_ctor(temp_r3, 0);
     }
-    arg0->f44 = (Obj803DFE00V *)var_r4;
+    arg0->f44 = (GnkTaskV *)var_r4;
     arg0->f48 = 0;
     arg0->f4C = 0;
     arg0->f50 = 0;
@@ -240,13 +240,13 @@ void LdPotHelp_Phase2Pre(PotPage *arg0)
   void fn_800E9134(LdPotHelp *, s32);
   M2C_UNK snprintf(char *, s32, char *, ...);
   void *GnkTask_New(s32);
-  M2C_UNK fn_8001B8D0(s32, s32, s32, s32);
+  M2C_UNK AbkPlayer_ChangeCurrentTexture(s32, s32, s32, s32);
   M2C_UNK AbkPlayer_Calc(s32, f32);
   M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
   extern s32 lbl_8056FEF8;
   char buf[64];
-  Obj803DFE00V *p;
+  GnkTaskV *p;
   s32 bits;
   if (((const PotPage*)arg0)->flags & 0x40000000)
   {
@@ -257,10 +257,10 @@ void LdPotHelp_Phase2Pre(PotPage *arg0)
     case 1:
     {
       s32 value;
-      p = (Obj803DFE00V *)(AbkNew(0xD0));
+      p = (GnkTaskV *)(AbkNew(0xD0));
       if (p)
       {
-        p = (Obj803DFE00V *)(AbkPlayer_ctor(1.0f));
+        p = (GnkTaskV *)(AbkPlayer_ctor(1.0f));
       }
       arg0->unk3C = p;
       if ((!(arg0->unk38->f44)) || ((arg0->unk38->f48) <= 3))
@@ -340,9 +340,9 @@ void LdPotHelp_Phase2Pre(PotPage *arg0)
       arg0->prev = arg0->cur;
       snprintf(buf, 0x3F, (char *)lbl_803BB9F8.fmt, lbl_803BB9F8.name, arg0->page);
     load:
-      p = (Obj803DFE00V *)(GnkTask_New(0x168));
+      p = (GnkTaskV *)(GnkTask_New(0x168));
       if (p)
-        p = (Obj803DFE00V *)(GnuFile_ctor(p, (s32) arg0, (s32) lbl_803BB9F8.def, (s32) buf, 0, 0, 0));
+        p = (GnkTaskV *)(GnuFile_ctor(p, (s32) arg0, (s32) lbl_803BB9F8.def, (s32) buf, 0, 0, 0));
       arg0->cur = p;
       if (p == 0)
       {
@@ -367,7 +367,7 @@ void LdPotHelp_Phase2Pre(PotPage *arg0)
       if (bits & 0x80000000)
         break;
       LdPotHelp_ShowPage((LdPotHelp *)arg0);
-      fn_8001B480((s32) arg0->unk3C, 2, 1, 2);
+      AbkPlayer_SetCurrentMomlistId((s32) arg0->unk3C, 2, 1, 2);
       {
         s32 sub = arg0->sub;
         lbl_8056FEF8 = 5;
@@ -379,7 +379,7 @@ void LdPotHelp_Phase2Pre(PotPage *arg0)
         lbl_8056FEF8--;
       else
       {
-        fn_8001B8D0((s32) arg0->unk3C, 2, 1, (s8) (arg0->page - 1));
+        AbkPlayer_ChangeCurrentTexture((s32) arg0->unk3C, 2, 1, (s8) (arg0->page - 1));
         arg0->sub = 0;
       }
       break;
@@ -418,7 +418,7 @@ void LdPotHelp_ShowPage(LdPotHelp *arg0) {
 void *AbkNew(s32);
 void *AbkPlayer_ctor(f32);
 M2C_UNK AbkPlayer_Start(void *,s32,s32,s32,s32,s32);
-M2C_UNK fn_8001B480(void *,s32,s32,s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(void *,s32,s32,s32);
 M2C_UNK AbkData_RebindResource(s32,s32,s32,s32);
 
 s32 value;
@@ -434,13 +434,13 @@ p=(AbkPlayer *)AbkNew(0xD0);
 if(p) p=(AbkPlayer *)AbkPlayer_ctor(1.0f);
 arg0->f40=(DelObj4 *)p;
 AbkPlayer_Start(p,value,0,0,0,0);
-if(arg0->f4&1) fn_8001B480(arg0->f40,0,1,2);
+if(arg0->f4&1) AbkPlayer_SetCurrentMomlistId(arg0->f40,0,1,2);
     self = (Obj803F76B0_f50 *)arg0->f54;
 AbkData_RebindResource(value,self->f48,100,0);
 if(arg0->f50) {
 p=(AbkPlayer *)(arg0->f40);
 ((VMotion *)p)->v03(1,1);
-fn_8001B480(arg0->f40,1,1,2);
+AbkPlayer_SetCurrentMomlistId(arg0->f40,1,1,2);
     obj = (Obj803F76B0_f50 *)arg0->f50;
 AbkData_RebindResource(value,obj->f48,101,0);
 }
@@ -448,23 +448,23 @@ arg0->f4|=1;
 }
 
 void fn_800E9134(LdPotHelp *arg0, s32 arg1) {
-    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
-    fn_8001B480((s32)arg0->f3C, 4, arg1 != 0 ? 1 : 2, 2);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f3C, 4, arg1 != 0 ? 1 : 2, 2);
     arg0->f34 = 3;
     arg0->f48 = 9;
 }
 
 void fn_800E918C(LdPotHelp *arg0) {
     VObj4 *self;
-    fn_8001B480((s32)arg0->f3C, 1, 1, 1);
-    fn_8001B480((s32)arg0->f3C, 2, 1, 1);
-    fn_8001B480((s32)arg0->f3C, 2, 2, 1);
-    fn_8001B480((s32)arg0->f3C, 2, 3, 1);
-    fn_8001B480((s32)arg0->f3C, 3, 1, 1);
-    fn_8001B480((s32)arg0->f3C, 4, 1, 1);
-    fn_8001B480((s32)arg0->f3C, 4, 2, 1);
-    fn_8001B480(((s32)arg0->f40), 0, 1, 1);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f3C, 1, 1, 1);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f3C, 2, 1, 1);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f3C, 2, 2, 1);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f3C, 2, 3, 1);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f3C, 3, 1, 1);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f3C, 4, 1, 1);
+    AbkPlayer_SetCurrentMomlistId((s32)arg0->f3C, 4, 2, 1);
+    AbkPlayer_SetCurrentMomlistId(((s32)arg0->f40), 0, 1, 1);
     self = (VObj4 *)arg0->f40;
     self->v06(1);
     arg0->f34 = 4;

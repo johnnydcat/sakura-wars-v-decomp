@@ -21,16 +21,16 @@ typedef struct ScrBinaryList {
     union { void *f34; s32 f34_1; };
     u32 f38;
 } ScrBinaryList;
-/* S8009A3D0: first parameter of ScrBinaryList_FindData; merged: S8009A400, S8009A570 */
-#define S8009A3D0_MEMBERS \
+/* T_ScrBinaryList_FindData_arg0: first parameter of ScrBinaryList_FindData; merged: S8009A400, S8009A570 */
+#define T_ScrBinaryList_FindData_arg0_MEMBERS \
     u8 p0[0x34]; \
-    struct T_fn_8009A3D0_p *f34;
-typedef struct S8009A3D0 { S8009A3D0_MEMBERS } S8009A3D0;
-/* S8009A554: first parameter of ScrBinaryList_GetFirstId */
-#define S8009A554_MEMBERS \
+    struct T_ScrBinaryList_FindData_p *f34;
+typedef struct T_ScrBinaryList_FindData_arg0 { T_ScrBinaryList_FindData_arg0_MEMBERS } T_ScrBinaryList_FindData_arg0;
+/* T_ScrBinaryList_GetFirstId_arg0: first parameter of ScrBinaryList_GetFirstId */
+#define T_ScrBinaryList_GetFirstId_arg0_MEMBERS \
     u8 p0[0x34]; \
     s32 *f34;
-typedef struct S8009A554 { S8009A554_MEMBERS } S8009A554;
+typedef struct T_ScrBinaryList_GetFirstId_arg0 { T_ScrBinaryList_GetFirstId_arg0_MEMBERS } T_ScrBinaryList_GetFirstId_arg0;
 /* ScrBinaryList: vtable ScrBinaryList_vtbl (auto/text_80098F00.c); ctor/dtor ScrBinaryList_ctor, ScrBinaryList_dtor; alloc size 0x3C; base GnkTask */
 /* MrsDebugFlagEditor: vtable MrsDebugFlagEditor_vtbl (auto/text_80098F00.c); ctor/dtor MrsDebugFlagEditor_ctor, MrsDebugFlagEditor_dtor; alloc size 0x248; base GnkTask */
 #define MrsDebugFlagEditor_MEMBERS \
@@ -65,46 +65,46 @@ typedef struct MrsDebugFlagEditor { MrsDebugFlagEditor_MEMBERS } MrsDebugFlagEdi
 #include "cls/ScrHandle.h"
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct S8009A2A0_f34 S8009A2A0_f34;
+typedef struct T_ScrBinaryList_Add_arg0_f34 T_ScrBinaryList_Add_arg0_f34;
 typedef struct T_StrRef_release_obj T_StrRef_release_obj;
-typedef struct T_fn_80099970_arg1 T_fn_80099970_arg1;
-typedef struct T_fn_80099EF4_arg0 T_fn_80099EF4_arg0;
-typedef struct T_fn_8009A20C_p T_fn_8009A20C_p;
-typedef struct T_fn_8009A3D0_p T_fn_8009A3D0_p;
-typedef struct T_fn_8009A3D0_p_f4 T_fn_8009A3D0_p_f4;
-#define S8009A2A0_f34_MEMBERS \
+typedef struct T_ScrMesMark_Load_arg1 T_ScrMesMark_Load_arg1;
+typedef struct T_ScrBitArray_Get_arg0 T_ScrBitArray_Get_arg0;
+typedef struct T_ScrBinaryList_Clear_p T_ScrBinaryList_Clear_p;
+typedef struct T_ScrBinaryList_FindData_p T_ScrBinaryList_FindData_p;
+typedef struct T_ScrBinaryList_FindData_p_f4 T_ScrBinaryList_FindData_p_f4;
+#define T_ScrBinaryList_Add_arg0_f34_MEMBERS \
     u32 f0; \
     u8 p4[0x8]; \
-    struct S8009A2A0_f34 *fC;
-struct S8009A2A0_f34 { S8009A2A0_f34_MEMBERS };
+    struct T_ScrBinaryList_Add_arg0_f34 *fC;
+struct T_ScrBinaryList_Add_arg0_f34 { T_ScrBinaryList_Add_arg0_f34_MEMBERS };
 #define T_StrRef_release_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
 struct T_StrRef_release_obj { T_StrRef_release_obj_MEMBERS };
-#define T_fn_80099970_arg1_MEMBERS \
+#define T_ScrMesMark_Load_arg1_MEMBERS \
     u32 f0; \
     u32 f4; \
     u32 f8;
-struct T_fn_80099970_arg1 { T_fn_80099970_arg1_MEMBERS };
-#define T_fn_80099EF4_arg0_MEMBERS \
+struct T_ScrMesMark_Load_arg1 { T_ScrMesMark_Load_arg1_MEMBERS };
+#define T_ScrBitArray_Get_arg0_MEMBERS \
     u8 *f0; \
     s32 f4;
-struct T_fn_80099EF4_arg0 { T_fn_80099EF4_arg0_MEMBERS };
-#define T_fn_8009A20C_p_MEMBERS \
+struct T_ScrBitArray_Get_arg0 { T_ScrBitArray_Get_arg0_MEMBERS };
+#define T_ScrBinaryList_Clear_p_MEMBERS \
     u8 p0[0x8]; \
     struct T_StrRef_release_obj *f8; \
-    struct T_fn_8009A20C_p *fC;
-struct T_fn_8009A20C_p { T_fn_8009A20C_p_MEMBERS };
-#define T_fn_8009A3D0_p_MEMBERS \
+    struct T_ScrBinaryList_Clear_p *fC;
+struct T_ScrBinaryList_Clear_p { T_ScrBinaryList_Clear_p_MEMBERS };
+#define T_ScrBinaryList_FindData_p_MEMBERS \
     u32 f0; \
-    struct T_fn_8009A3D0_p_f4 *f4; \
+    struct T_ScrBinaryList_FindData_p_f4 *f4; \
     void * f8; \
-    struct T_fn_8009A3D0_p *fC;
-struct T_fn_8009A3D0_p { T_fn_8009A3D0_p_MEMBERS };
-#define T_fn_8009A3D0_p_f4_MEMBERS \
+    struct T_ScrBinaryList_FindData_p *fC;
+struct T_ScrBinaryList_FindData_p { T_ScrBinaryList_FindData_p_MEMBERS };
+#define T_ScrBinaryList_FindData_p_f4_MEMBERS \
     u8 p0[0x8]; \
     u32 f8;
-struct T_fn_8009A3D0_p_f4 { T_fn_8009A3D0_p_f4_MEMBERS };
+struct T_ScrBinaryList_FindData_p_f4 { T_ScrBinaryList_FindData_p_f4_MEMBERS };
 
 extern void *memset(void *, int, unsigned long);
 
@@ -200,7 +200,7 @@ s32 ScrMesMark_IsSet(void **arg0,s32 arg1,s32 arg2);
 s32 ScrMesMark_GetSaveSize(s32 *arg0);
 
 s32 ScrMesMark_Save(s32 *arg0, u32 *arg1, s32 arg2);
-s32 ScrMesMark_Load(MrsDebugFlagEditor *arg0, T_fn_80099970_arg1 *arg1);
+s32 ScrMesMark_Load(MrsDebugFlagEditor *arg0, T_ScrMesMark_Load_arg1 *arg1);
 
 s32 ScrMesMark_GetBitPos(s32 arg0, s32 *arg1, s32 *arg2);
 
@@ -224,7 +224,7 @@ void ScrBitArray_Alloc(s32 *arg0, s32 arg1);
 
 void ScrBitArray_Set(u8 **arg0, s32 arg1, s32 arg2);
 
-s32 ScrBitArray_Get(T_fn_80099EF4_arg0 *arg0, s32 arg1);
+s32 ScrBitArray_Get(T_ScrBitArray_Get_arg0 *arg0, s32 arg1);
 
 void ScrBitArray_Clear(s32 *arg0);
 
@@ -274,8 +274,8 @@ void ScrBinaryList_Clear(ScrBinaryList *arg0);
 void ScrBinaryList_Clear(ScrBinaryList *arg0) {
     void GnkDelete();
     M2C_UNK IzFree(void *, M2C_UNK);
-    T_fn_8009A20C_p *p = arg0->f34;
-    T_fn_8009A20C_p *next;
+    T_ScrBinaryList_Clear_p *p = arg0->f34;
+    T_ScrBinaryList_Clear_p *next;
     T_StrRef_release_obj *obj;
     s32 count;
 
@@ -353,10 +353,10 @@ M2C_UNK ScrBinaryList_Add(ScrBinaryList *arg0, s32 arg1, s32 arg2, u8 *arg3) {
 }
 
 #pragma cplusplus off
-void * ScrBinaryList_FindData(S8009A3D0 *arg0, u32 arg1);
+void * ScrBinaryList_FindData(T_ScrBinaryList_FindData_arg0 *arg0, u32 arg1);
 #pragma cplusplus reset
-void *ScrBinaryList_FindData(S8009A3D0 *arg0, u32 arg1) {
-    T_fn_8009A3D0_p *p;
+void *ScrBinaryList_FindData(T_ScrBinaryList_FindData_arg0 *arg0, u32 arg1) {
+    T_ScrBinaryList_FindData_p *p;
 
     p = arg0->f34;
     while (p != NULL) {
@@ -370,10 +370,10 @@ void *ScrBinaryList_FindData(S8009A3D0 *arg0, u32 arg1) {
 
 #pragma opt_propagation off
 #pragma cplusplus off
-void ** ScrBinaryList_GetName(S8009A3D0 *arg0, u32 arg1);
+void ** ScrBinaryList_GetName(T_ScrBinaryList_FindData_arg0 *arg0, u32 arg1);
 #pragma cplusplus reset
-void **ScrBinaryList_GetName(S8009A3D0 *arg0, u32 arg1) {
-    T_fn_8009A3D0_p *p;
+void **ScrBinaryList_GetName(T_ScrBinaryList_FindData_arg0 *arg0, u32 arg1) {
+    T_ScrBinaryList_FindData_p *p;
     void *tmp;
     void **result;
     p = arg0->f34;
@@ -434,9 +434,9 @@ void ScrBinaryList_Release(ScrBinaryList *arg0, u32 arg1) {
 }
 
 #pragma cplusplus off
-s32 ScrBinaryList_GetFirstId(S8009A554 *arg0);
+s32 ScrBinaryList_GetFirstId(T_ScrBinaryList_GetFirstId_arg0 *arg0);
 #pragma cplusplus reset
-s32 ScrBinaryList_GetFirstId(S8009A554 *arg0) {
+s32 ScrBinaryList_GetFirstId(T_ScrBinaryList_GetFirstId_arg0 *arg0) {
     s32 *temp_r3;
 
     temp_r3 = arg0->f34;
@@ -447,10 +447,10 @@ s32 ScrBinaryList_GetFirstId(S8009A554 *arg0) {
 }
 
 #pragma cplusplus off
-u32 ScrBinaryList_GetNextId(S8009A3D0 *arg0, u32 arg1);
+u32 ScrBinaryList_GetNextId(T_ScrBinaryList_FindData_arg0 *arg0, u32 arg1);
 #pragma cplusplus reset
-u32 ScrBinaryList_GetNextId(S8009A3D0 *arg0, u32 arg1) {
-    T_fn_8009A3D0_p *p;
+u32 ScrBinaryList_GetNextId(T_ScrBinaryList_FindData_arg0 *arg0, u32 arg1) {
+    T_ScrBinaryList_FindData_p *p;
     u32 result;
     u32 *next;
 
@@ -476,7 +476,7 @@ typedef struct V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000 {
 } V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000;
 s32 ScrBinaryList_GetSignature(void) {
     void *ScrBinaryList_FindData();
-    T_fn_8009A3D0_p_f4 *temp_r3;
+    T_ScrBinaryList_FindData_p_f4 *temp_r3;
     u32 x;
 
     temp_r3 = ScrBinaryList_FindData();
@@ -501,7 +501,7 @@ s32 ScrBinaryList_CheckSignature(s32 arg0, s32 arg1, s32 arg2) {
 u32 ScrBinaryList_NewId(ScrBinaryList *arg0);
 #pragma cplusplus reset
 u32 ScrBinaryList_NewId(ScrBinaryList *arg0) {
-    S8009A2A0_f34 *node;
+    T_ScrBinaryList_Add_arg0_f34 *node;
     u32 id;
 
     arg0->f38 += 1;

@@ -660,7 +660,7 @@ void AmvPuppet_Phase3Pre(AmvPuppet *arg0) {
     void HyEnv_CommitAttr(void *);
     s32 HyAttr_SetFlags(s32, s32, s32);
     s32 AmvConductor_GetMapType(s32);
-    s32 fn_801E7B80(s32);
+    s32 AmvConductor_GetMapCollisionNo(s32);
     M2C_UNK HyObject_Draw(s32);
     M2C_UNK HyEnv_PopLight(void *);
     M2C_UNK HyEnv_PopAttr(void *);
@@ -742,7 +742,7 @@ struct { f32 *p; } d2;
         d2.p[2] = col2.v[2];
         d2.p[3] = col2.v[3];
     } else if (AmvConductor_GetMapType(arg0->f34) != 1) {
-        if ((((s32 (*)(s32, void *)) fn_801E7B80)(arg0->f34, &arg0->fE0) % 10) & 4) {
+        if ((((s32 (*)(s32, void *)) AmvConductor_GetMapCollisionNo)(arg0->f34, &arg0->fE0) % 10) & 4) {
             HyEnv_CommitAttr(obj);
             HyAttr_SetFlags(((s32)obj->f120), -1, 0x10);
             if (AmvConductor_GetMapType(arg0->f34) == 0) {
@@ -882,11 +882,11 @@ void AmvPuppet_SetPosXYZ(AmvPuppet *arg0, f32 farg0, f32 farg1, f32 farg2) {
 }
 
 void AmvPuppet_SetPos(AmvPuppet *arg0, T_AmvPuppet_SetPlace_pos *arg1) {
-    s32 fn_801E7B80(s32);
+    s32 AmvConductor_GetMapCollisionNo(s32);
     void AmvRoute_SetPos(s32, s32, s32);
     M2C_UNK IzVec_Copy(s32, s32);
 
-    if (fn_801E7B80(arg0->f34) < 0) {
+    if (AmvConductor_GetMapCollisionNo(arg0->f34) < 0) {
         arg1->f4 = lbl_80574488;
     }
     IzVec_Copy((long)(&arg0->fE0), (long)arg1);
@@ -941,7 +941,7 @@ void AmvPuppet_GetPos(s32 arg0, s32 arg1) {
     IzVec_Copy(arg1, arg0 + 0xE0, arg0);
 }
 
-s32 fn_801F52FC(s32 arg0) {
+s32 AmvPuppet_GetPosPtr(s32 arg0) {
     return arg0 + 0xE0;
 }
 

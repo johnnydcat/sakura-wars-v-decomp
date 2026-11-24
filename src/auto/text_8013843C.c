@@ -368,7 +368,7 @@ void fn_801386A0(SlgUnitKodoku *arg0);
 void fn_801386A0(SlgUnitKodoku *arg0) {
     s32 SlgUnit_FindFirstAbk(s32, s32);
     M2C_UNK SlgUnit_DeleteAbk(s32, s32);
-    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
     S801CBC9C *temp_r3;
     u32 count;
     s32 scaled;
@@ -384,8 +384,8 @@ void fn_801386A0(SlgUnitKodoku *arg0) {
                     count = 3;
                 }
                 scaled = count * 2;
-                fn_8001B480((s32)temp_r3->f14, 0x3E8, 0x64, scaled);
-                fn_8001B480((s32)temp_r3->f14, 0x3EA, 0x64, scaled);
+                AbkPlayer_SetCurrentMomlistId((s32)temp_r3->f14, 0x3E8, 0x64, scaled);
+                AbkPlayer_SetCurrentMomlistId((s32)temp_r3->f14, 0x3EA, 0x64, scaled);
             }
         }
     }
@@ -452,7 +452,7 @@ void *SlgUnitKodokuStateDestroy_ctor(SlgUnitKodokuStateDestroy *arg0, SlgUnitKod
 void SlgUnitKodokuStateDestroy_Phase1Pre(SlgUnitKodokuStateDestroy *arg0) {
     typedef struct { f32 x, y, z, w; } Vec4f;
     s32 AbkPlayer_IsScenePlaying(void *, s32);
-    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
     M2C_UNK SlgUnitStateDestroy_Phase1Pre(void *);
     M2C_UNK SlgSePlay(s32, s32, s32, s32, f32);
     extern T_lbl_8056FFC8 *gSlgRoot;
@@ -481,7 +481,7 @@ void SlgUnitKodokuStateDestroy_Phase1Pre(SlgUnitKodokuStateDestroy *arg0) {
         n = (arg0->f4C)->f9C;
         if (n > 3) n = 3;
         if (n < 0) n = 0;
-        fn_8001B480((s32)((u8 *)&obj->f14), 0x3E9, 0x64, n);
+        AbkPlayer_SetCurrentMomlistId((s32)((u8 *)&obj->f14), 0x3E9, 0x64, n);
         SlgSePlay(0x1F, 0, 1, -1, lbl_80572D58);
         arg0->f74++;
         break;
@@ -532,7 +532,7 @@ extern "C" void *SlgThinkKodokuOsen_ctor(SlgThinkKodokuOsen *arg0, void *arg1, s
     M2C_UNK SlgThinkBase_ctor(void *, s32, s32, s32);
     M2C_UNK GnkPrintf(void *, ...);
     s32 SlgUnit_FindFirstAbk(s32, s32);
-    void fn_8001B480(void *, s32, s32, s32);
+    void AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
     
     extern const SlgThinkKodokuOsenStrings SlgThinkKodokuOsen_strings;
     extern const f32 lbl_80572D58;
@@ -553,8 +553,8 @@ extern "C" void *SlgThinkKodokuOsen_ctor(SlgThinkKodokuOsen *arg0, void *arg1, s
     ret = (S801CBC9C *)SlgUnit_FindFirstAbk((s32) obj, 0x2710);
     if (ret != NULL && count != 0) {
         len = count * 2 - 1;
-        fn_8001B480(ret->f14, 0x3E8, 0x64, len);
-        fn_8001B480(ret->f14, 0x3EA, 0x64, len);
+        AbkPlayer_SetCurrentMomlistId(ret->f14, 0x3E8, 0x64, len);
+        AbkPlayer_SetCurrentMomlistId(ret->f14, 0x3EA, 0x64, len);
     }
     if ((u32) count == 3) {
         if (lbl_8056FF6C == 0) {
@@ -608,7 +608,7 @@ extern "C" void *SlgThinkKodokuOsen_dtor(SlgThinkKodokuOsen *arg0, s32 arg1) {
     return arg0;
 }
 
-extern "C" void fn_8001B480(void *, s32, s32, s32);
+extern "C" void AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
 extern "C" void SlgThinkKodokuOsen_Phase2(SlgThinkKodokuOsen *arg0) {
     extern const f32 lbl_80572D58;
     extern const f32 lbl_80572D70;
@@ -629,8 +629,8 @@ extern "C" void SlgThinkKodokuOsen_Phase2(SlgThinkKodokuOsen *arg0) {
             else flag = (gSlgPadSys->f80 & 0x200020) != 0;
             if (flag) {
                 t = (S801CBC9C *) SlgUnit_FindFirstAbk((s32) arg0->f2C, 0x2710);
-                fn_8001B480(t->f14, 0x3E8, 0x64, arg0->f2C_a->f9C * 2);
-                fn_8001B480(t->f14, 0x3EA, 0x64, arg0->f2C_a->f9C * 2);
+                AbkPlayer_SetCurrentMomlistId(t->f14, 0x3E8, 0x64, arg0->f2C_a->f9C * 2);
+                AbkPlayer_SetCurrentMomlistId(t->f14, 0x3EA, 0x64, arg0->f2C_a->f9C * 2);
                 arg0->f34++;
                 break;
             }

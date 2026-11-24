@@ -286,7 +286,7 @@ static void fn_80197728(SlgUnit *arg0) {
 
 s32 fn_8019F648(void *arg0, u32 arg1);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 #pragma push
 

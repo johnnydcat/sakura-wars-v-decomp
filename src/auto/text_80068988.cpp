@@ -24,7 +24,7 @@ struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
 
 extern "C" {
-extern StrPool_803B8218 lbl_803B8218;
+extern StrPool_803B8218 GnkDebugScreenStrings;
 extern void IzTask_Phase1Pre();
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -116,115 +116,115 @@ arg0->f0 = 0x43534447;
 {
 void *obj0;
 obj0=GnkTask_New(0x140);
-if(obj0)obj0=GnkDebugMenuSwitch_ctor(obj0,(s32)arg0,-0x2904,(s32)lbl_803B8218.s0,0,1);
+if(obj0)obj0=GnkDebugMenuSwitch_ctor(obj0,(s32)arg0,-0x2904,(s32)GnkDebugScreenStrings.s0,0,1);
 arg0->fF4 = (s32)obj0;
 }
 {
 void *obj1;
 obj1=GnkTask_New(0xf0);
-if(obj1)obj1=GnkDebugMenuInt_ctor(obj1,(s32)arg0,-10498,(s32)(lbl_803B8218.sA),lbl_803B8218.s18,0,10000,(s32)HySystem_GetScreenWidth(),16,0);
+if(obj1)obj1=GnkDebugMenuInt_ctor(obj1,(s32)arg0,-10498,(s32)(GnkDebugScreenStrings.sA),GnkDebugScreenStrings.s18,0,10000,(s32)HySystem_GetScreenWidth(),16,0);
 arg0->fFC=obj1;
 }
 {
 void *obj2;
 obj2=GnkTask_New(0xf0);
-if(obj2)obj2=GnkDebugMenuInt_ctor(obj2,(s32)arg0,-10497,(s32)(lbl_803B8218.s1B),lbl_803B8218.s18,0,10000,(s32)HySystem_GetScreenHeight(),16,0);
+if(obj2)obj2=GnkDebugMenuInt_ctor(obj2,(s32)arg0,-10497,(s32)(GnkDebugScreenStrings.s1B),GnkDebugScreenStrings.s18,0,10000,(s32)HySystem_GetScreenHeight(),16,0);
 arg0->f100 = (s32)obj2;
 }
 {
 void *obj3;
 obj3=GnkTask_New(0xf0);
-if(obj3)obj3=GnkDebugMenuFloat_ctor(obj3,(s32)arg0,-10496,(s32)(lbl_803B8218.s2A),lbl_803B8218.s36,0,0.0f,180.0f,0.0f,0.10000000149011612f);
+if(obj3)obj3=GnkDebugMenuFloat_ctor(obj3,(s32)arg0,-10496,(s32)(GnkDebugScreenStrings.s2A),GnkDebugScreenStrings.s36,0,0.0f,180.0f,0.0f,0.10000000149011612f);
 arg0->f104=obj3;
 }
 {
 void *obj4;
 obj4=GnkTask_New(0xf0);
-if(obj4)obj4=GnkDebugMenuFloat_ctor(obj4,(s32)arg0,-10495,(s32)(lbl_803B8218.s3B),lbl_803B8218.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
+if(obj4)obj4=GnkDebugMenuFloat_ctor(obj4,(s32)arg0,-10495,(s32)(GnkDebugScreenStrings.s3B),GnkDebugScreenStrings.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
 arg0->f108=(GnkDebugMenuBase *)obj4;
 }
 {
 void *obj5;
 obj5=GnkTask_New(0xf0);
-if(obj5)obj5=GnkDebugMenuFloat_ctor(obj5,(s32)arg0,-10494,(s32)(lbl_803B8218.s46),lbl_803B8218.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
+if(obj5)obj5=GnkDebugMenuFloat_ctor(obj5,(s32)arg0,-10494,(s32)(GnkDebugScreenStrings.s46),GnkDebugScreenStrings.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
 arg0->f10C=obj5;
 }
 {
 void *obj6;
 obj6=GnkTask_New(0xf0);
-if(obj6)obj6=GnkDebugMenuFloat_ctor(obj6,(s32)arg0,-10493,(s32)(lbl_803B8218.s51),lbl_803B8218.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
+if(obj6)obj6=GnkDebugMenuFloat_ctor(obj6,(s32)arg0,-10493,(s32)(GnkDebugScreenStrings.s51),GnkDebugScreenStrings.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
 arg0->f110=obj6;
 }
 {
 void *obj7;
 obj7=GnkTask_New(0xf0);
-if(obj7)obj7=GnkDebugMenuFloat_ctor(obj7,(s32)arg0,-10492,(s32)(lbl_803B8218.s5C),lbl_803B8218.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
+if(obj7)obj7=GnkDebugMenuFloat_ctor(obj7,(s32)arg0,-10492,(s32)(GnkDebugScreenStrings.s5C),GnkDebugScreenStrings.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
 arg0->f114=obj7;
 }
 {
 void *obj8;
 obj8=GnkTask_New(0xf0);
-if(obj8)obj8=GnkDebugMenuFloat_ctor(obj8,(s32)arg0,-10491,(s32)(lbl_803B8218.s67),lbl_803B8218.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
+if(obj8)obj8=GnkDebugMenuFloat_ctor(obj8,(s32)arg0,-10491,(s32)(GnkDebugScreenStrings.s67),GnkDebugScreenStrings.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
 arg0->f118=obj8;
 }
 {
 void *obj9;
 obj9=GnkTask_New(0xf0);
-if(obj9)obj9=GnkDebugMenuFloat_ctor(obj9,(s32)arg0,-10490,(s32)(lbl_803B8218.s74),lbl_803B8218.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
+if(obj9)obj9=GnkDebugMenuFloat_ctor(obj9,(s32)arg0,-10490,(s32)(GnkDebugScreenStrings.s74),GnkDebugScreenStrings.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
 arg0->f11C=obj9;
 }
 {
 void *obj10;
 obj10=GnkTask_New(0xf0);
-if(obj10)obj10=GnkDebugMenuFloat_ctor(obj10,(s32)arg0,-10489,(s32)(lbl_803B8218.s81),lbl_803B8218.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
+if(obj10)obj10=GnkDebugMenuFloat_ctor(obj10,(s32)arg0,-10489,(s32)(GnkDebugScreenStrings.s81),GnkDebugScreenStrings.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
 arg0->f120=obj10;
 }
 {
 void *obj11;
 obj11=GnkTask_New(0xf0);
-if(obj11)obj11=GnkDebugMenuFloat_ctor(obj11,(s32)arg0,-10488,(s32)(lbl_803B8218.s8C),lbl_803B8218.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
+if(obj11)obj11=GnkDebugMenuFloat_ctor(obj11,(s32)arg0,-10488,(s32)(GnkDebugScreenStrings.s8C),GnkDebugScreenStrings.s36,0,-1000.0f,1000.0f,0.0f,1.0f);
 arg0->f124 = (s32)obj11;
 }
 {
 void *obj12;
 obj12=GnkTask_New(0xf0);
-if(obj12)obj12=GnkDebugMenuFloat_ctor(obj12,(s32)arg0,-10487,(s32)(lbl_803B8218.s97),lbl_803B8218.sA2,0,0.0f,100.0f,0.0f,0.009999999776482582f);
+if(obj12)obj12=GnkDebugMenuFloat_ctor(obj12,(s32)arg0,-10487,(s32)(GnkDebugScreenStrings.s97),GnkDebugScreenStrings.sA2,0,0.0f,100.0f,0.0f,0.009999999776482582f);
 arg0->f128 = (s32)obj12;
 }
 {
 void *obj13;
 obj13=GnkTask_New(0xf0);
-if(obj13)obj13=GnkDebugMenuFloat_ctor(obj13,(s32)arg0,-10486,(s32)(lbl_803B8218.sA5),lbl_803B8218.sA2,0,0.0f,100.0f,0.0f,0.009999999776482582f);
+if(obj13)obj13=GnkDebugMenuFloat_ctor(obj13,(s32)arg0,-10486,(s32)(GnkDebugScreenStrings.sA5),GnkDebugScreenStrings.sA2,0,0.0f,100.0f,0.0f,0.009999999776482582f);
 arg0->f12C=obj13;
 }
 {
 void *obj14;
 obj14=GnkTask_New(0xf0);
-if(obj14)obj14=GnkDebugMenuFloat_ctor(obj14,(s32)arg0,-10485,(s32)(lbl_803B8218.sB0),lbl_803B8218.sA2,0,0.0f,100.0f,0.0f,0.009999999776482582f);
+if(obj14)obj14=GnkDebugMenuFloat_ctor(obj14,(s32)arg0,-10485,(s32)(GnkDebugScreenStrings.sB0),GnkDebugScreenStrings.sA2,0,0.0f,100.0f,0.0f,0.009999999776482582f);
 arg0->f130_p=obj14;
 }
 {
 void *obj15;
 obj15=GnkTask_New(0xf0);
-if(obj15)obj15=GnkDebugMenuFloat_ctor(obj15,(s32)arg0,-10484,(s32)(lbl_803B8218.sBB),lbl_803B8218.sA2,0,0.0f,100.0f,0.0f,0.009999999776482582f);
+if(obj15)obj15=GnkDebugMenuFloat_ctor(obj15,(s32)arg0,-10484,(s32)(GnkDebugScreenStrings.sBB),GnkDebugScreenStrings.sA2,0,0.0f,100.0f,0.0f,0.009999999776482582f);
 arg0->f134=obj15;
 }
 {
 void *obj16;
 obj16=GnkTask_New(0xf0);
-if(obj16)obj16=GnkDebugMenuFloat_ctor(obj16,(s32)arg0,-10483,(s32)(lbl_803B8218.sC6),lbl_803B8218.s36,0,0.0f,100000.0f,0.0f,1.0f);
+if(obj16)obj16=GnkDebugMenuFloat_ctor(obj16,(s32)arg0,-10483,(s32)(GnkDebugScreenStrings.sC6),GnkDebugScreenStrings.s36,0,0.0f,100000.0f,0.0f,1.0f);
 arg0->f138=obj16;
 }
 {
 void *obj17;
 obj17=GnkTask_New(0xf0);
-if(obj17)obj17=GnkDebugMenuFloat_ctor(obj17,(s32)arg0,-10482,(s32)(lbl_803B8218.sD0),lbl_803B8218.s36,0,0.0f,100000.0f,0.0f,1.0f);
+if(obj17)obj17=GnkDebugMenuFloat_ctor(obj17,(s32)arg0,-10482,(s32)(GnkDebugScreenStrings.sD0),GnkDebugScreenStrings.s36,0,0.0f,100000.0f,0.0f,1.0f);
 arg0->f13C = (s32)obj17;
 }
 {
 void *obj18;
 obj18=GnkTask_New(0xf0);
-if(obj18)obj18=GnkDebugMenuLabel_ctor(obj18,(s32)arg0,-0x28f1,(s32)(lbl_803B8218.sD9));
+if(obj18)obj18=GnkDebugMenuLabel_ctor(obj18,(s32)arg0,-0x28f1,(s32)(GnkDebugScreenStrings.sD9));
 arg0->f140=obj18;
 }
 GnkDebugScreen_ReadScreen(arg0);return arg0;
@@ -605,6 +605,6 @@ void *GnkDebugScreen_vtbl[20] = {
 };
 
 /* .rodata 0x803B8218-0x803B82F8 */
-__declspec(section ".rodata") StrPool_803B8218 lbl_803B8218 = { "Force Set", "Display Width", "%d", "Display Height", "Perspective", "%.1f", "Center3D X", "Center3D Y", "Center2D X", "Center2D Y", "Rect Start X", "Rect Start Y", "Rect End X", "Rect End Y", "Aspect3D X", "%f", "Aspect3D Y", "Aspect2D X", "Aspect2D Y", "Clip Near", "Clip Far", "Init\000\000" };
+__declspec(section ".rodata") StrPool_803B8218 GnkDebugScreenStrings = { "Force Set", "Display Width", "%d", "Display Height", "Perspective", "%.1f", "Center3D X", "Center3D Y", "Center2D X", "Center2D Y", "Rect Start X", "Rect Start Y", "Rect End X", "Rect End Y", "Aspect3D X", "%f", "Aspect3D Y", "Aspect2D X", "Aspect2D Y", "Clip Near", "Clip Far", "Init\000\000" };
 
 } /* extern "C" */

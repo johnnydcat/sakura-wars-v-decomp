@@ -189,7 +189,7 @@ void * SlgUnitStateGuard_ctor(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 
 void * SlgUnitStateHelpMe_ctor(void *arg0, s32 arg1, s32 arg2, void *arg3);
 
-void * fn_80195B7C(void *arg0);
+void * Obj80405AB8_ctor(void *arg0);
 
 void * SlgUnitStateJump_ctor(void *arg0,s32 arg1,s32 arg2,s32 arg3,u32 arg4);
 
@@ -216,7 +216,7 @@ s32 SlgUnit_CreateStatusGauge(void *);
 
 void * SlgUnitStateYell_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 
 M2C_UNK GnkErrorf(char *, ...);
 
@@ -231,7 +231,7 @@ void *SlgUnitState_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK GnkErrorf(char *, ...);
     void *SlgUnitStateAtkCoop_ctor();
     void *SlgUnitStateJump_ctor();
-    extern char lbl_803C35E0[];
+    extern char SlgUnitStateCreateStrings[];
     typedef void *(*CreateFn)(void *, void *, s32, s32, s32);
     void *p;
 
@@ -239,7 +239,7 @@ void *SlgUnitState_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     case 1:
         p = GnkTask_New(0x60);
         if (p != NULL) {
-            return ((CreateFn) fn_80195B7C)(p, arg0, arg1, arg2, arg3);
+            return ((CreateFn) Obj80405AB8_ctor)(p, arg0, arg1, arg2, arg3);
         }
         return p;
     case 2:
@@ -400,7 +400,7 @@ void *SlgUnitState_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return p;
     case 0:
     default:
-        GnkErrorf(lbl_803C35E0, arg1);
+        GnkErrorf(SlgUnitStateCreateStrings, arg1);
         break;
     }
     return NULL;
@@ -877,4 +877,4 @@ M2C_UNK SlgUnit_DeleteStatusGauge(void *arg0);
 
 void fn_801CAC58(void *arg0);
 
-__declspec(section ".rodata") char lbl_803C35E0[55] = "[Error][SLG][Unit] Not found state machine. StateID=%d";
+__declspec(section ".rodata") char SlgUnitStateCreateStrings[55] = "[Error][SLG][Unit] Not found state machine. StateID=%d";

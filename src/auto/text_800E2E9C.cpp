@@ -66,7 +66,7 @@ s32 MrsPad_IsTrigger(s32, s32);
 
 M2C_UNK MrsUnit_dtor(void *, s32);
 
-M2C_UNK fn_8001B480(s32, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
@@ -135,23 +135,23 @@ return arg0;
 #pragma opt_common_subs off
 typedef struct T_LdBromideMain_dtor_e {
     u8 p0[0xAC];
-    Obj803DFE00V *fAC;
+    GnkTaskV *fAC;
 } T_LdBromideMain_dtor_e;
 void *LdBromideMain_dtor(LdBromideMain *arg0, s32 arg1) {
  
-    Obj803DFE00V *p;
-    Obj803DFE00V *q;
+    GnkTaskV *p;
+    GnkTaskV *q;
     s32 offset;
     s32 i;
 
     if (arg0) {
-        p = ((Obj803DFE00V *)arg0->f98);
+        p = ((GnkTaskV *)arg0->f98);
         arg0->f10 = LdBromideMain_vtbl;
         if (p) {
             delete p;
             arg0->f98 = 0;
         }
-        q = ((Obj803DFE00V *)arg0->f94);
+        q = ((GnkTaskV *)arg0->f94);
         if (q) {
             q->m800074F8();
             arg0->f94 = 0;
@@ -453,8 +453,8 @@ void LdBromideMain_CmdExecute(LdBromideMain *arg0) {
         }
         LdBromideMain_SetTextures(arg0);
         if (arg0->f98->f120 != NULL) arg0->f98->f120->v03(0xC, 1);
-        if (arg0->f98->f120 != NULL) fn_8001B480((s32)arg0->f98->f120, 0xC, 0, 0);
-        if (arg0->f98->f120 != NULL) fn_8001B480((s32)arg0->f98->f120, 0, 0, 1);
+        if (arg0->f98->f120 != NULL) AbkPlayer_SetCurrentMomlistId((s32)arg0->f98->f120, 0xC, 0, 0);
+        if (arg0->f98->f120 != NULL) AbkPlayer_SetCurrentMomlistId((s32)arg0->f98->f120, 0, 0, 1);
         arg0->fA0 = 15.0f;
         arg0->f58++;
         break;
@@ -493,8 +493,8 @@ void LdBromideMain_CmdExecute(LdBromideMain *arg0) {
         }
         LdBromideMain_SetTextures(arg0);
         if (arg0->f98->f120 != NULL) arg0->f98->f120->v03(0xB, 1);
-        if (arg0->f98->f120 != NULL) fn_8001B480((s32)arg0->f98->f120, 0xB, 0, 0);
-        if (arg0->f98->f120 != NULL) fn_8001B480((s32)arg0->f98->f120, 0, 0, 2);
+        if (arg0->f98->f120 != NULL) AbkPlayer_SetCurrentMomlistId((s32)arg0->f98->f120, 0xB, 0, 0);
+        if (arg0->f98->f120 != NULL) AbkPlayer_SetCurrentMomlistId((s32)arg0->f98->f120, 0, 0, 2);
         arg0->fA0 = 15.0f;
         arg0->f58++;
         break;
@@ -529,7 +529,7 @@ void LdBromideMain_CmdExecute(LdBromideMain *arg0) {
     state50:
         arg0->f58 = 50;
         arg0->f4 &= ~0x8000;
-        if (arg0->f98->f120 != NULL) fn_8001B480((s32)arg0->f98->f120, 0xD, 0, 1);
+        if (arg0->f98->f120 != NULL) AbkPlayer_SetCurrentMomlistId((s32)arg0->f98->f120, 0xD, 0, 1);
         arg0->fA0 = 20.0f;
         arg0->f58++;
         break;
@@ -550,7 +550,7 @@ void LdBromideMain_CmdExecute(LdBromideMain *arg0) {
             }
         }
         if (arg0->f98 != NULL) {
-            delete ((Obj803DFE00V *)arg0->f98);
+            delete ((GnkTaskV *)arg0->f98);
             arg0->f98 = (Obj803F7158_f98 *)NULL;
         }
         sp8 = arg0->f9C;

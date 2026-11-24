@@ -90,10 +90,10 @@ void *LdMovieViewer_ctor(LdMovieViewer *arg0) {
 
 void *LdMovieViewer_dtor(LdMovieViewer *arg0, s32 arg1) {
     
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0 != NULL) {
-        child = ((Obj803DFE00V *)arg0->f31C);
+        child = ((GnkTaskV *)arg0->f31C);
         arg0->f10 = ((u8 *)LdMovieViewer_vtbl);
         if (child != NULL) {
             child->m800074F8();
@@ -248,7 +248,7 @@ void LdMovieViewer_CmdExecute(LdMovieViewer *arg0) {
     M2C_UNK MrsUnit_PostCommandWait1(void *, s32, s32, f32 *);
     M2C_UNK MrsUnit_PostCommand0(void *, s32);
     void GnkFileChangeDisk(s32);
-    s32 fn_80011C24(void);
+    s32 GnkMsIsVoiceReady(void);
     void MrsUnit_PostCommand1(s32, s32, s32 *);
     void MrsUnit_PostCommand2(s32, s32, void *, void *);
     void LdMovieViewer_SetWipe(LdMovieViewer *);
@@ -294,7 +294,7 @@ void LdMovieViewer_CmdExecute(LdMovieViewer *arg0) {
     case 12:
         if (((T_LdMovieViewer_CmdExecute_x100F *)MrsGetUnit(0x100F))->f4 & 0x80000000) break;
         if (((T_LdMovieViewer_CmdExecute_x100F *)MrsGetUnit(0x120))->f4 & 0x80000000) break;
-        if (fn_80011C24() == 0) break;
+        if (GnkMsIsVoiceReady() == 0) break;
         off = arg0->f32C * sizeof(Ent);
         rows = (const u8 *)lbl_803BB958[arg0->f318][0];
         v = *(const s16 *)(rows + off);

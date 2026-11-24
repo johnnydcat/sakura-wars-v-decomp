@@ -278,20 +278,20 @@ if(((u32)entry->f80)==arg0->f454 && entry->f84==id)return (s32)entry;
 return 0;
 }
 
-void fn_801A6914(Obj80406490 *arg0);
+void Obj80406490_Kill(Obj80406490 *arg0);
 
-void fn_801A694C(Obj80406490 *arg0);
+void Obj80406490_Phase2Pre(Obj80406490 *arg0);
 
-void fn_801A6A88(Obj80406490 *arg0);
+void Obj80406490_Phase3Post(Obj80406490 *arg0);
 
-void fn_801A6B88(Obj80406490 *arg0);
+void Obj80406490_Phase4Pre(Obj80406490 *arg0);
 
 void fn_801A6D88(void*);
 void fn_801A6BC8(void *arg0,s32 arg1);
 
 void fn_801A6E38(void *arg0, s32 arg1);
 
-void fn_801A6EDC(void *arg0, s32 arg1);
+void Obj80406490_Procedure(void *arg0, s32 arg1);
 
 s32 fn_801A6F24(void *);
 
@@ -310,11 +310,11 @@ void fn_801A73DC(void *arg0);
 
 M2C_UNK fn_801A77C0(void *arg0);
 
-void * fn_801A7824(void *arg0, s32 arg1);
+void * Obj80406490_dtor(void *arg0, s32 arg1);
 
-void fn_801A788C(s32 arg0, s32 arg1);
+void Obj80406490_dtor_thunk(s32 arg0, s32 arg1);
 
-void fn_801A7894(s32 arg0, s32 arg1);
+void Obj80406490_Procedure_thunk(s32 arg0, s32 arg1);
 
 s32 fn_80169A2C(s32, s32, s32);
 
@@ -345,7 +345,7 @@ s32 SlgUnit_AreaMove(S801A62EC *arg0, void *__restrict arg1) {
     T_fn_801A62EC_arg1 *self = (T_fn_801A62EC_arg1 *)arg1;
     extern T_lbl_8056FF88 *gSlgMain;
     
-    extern const Str803C2EF8 lbl_803C2EF8;
+    extern const Str803C2EF8 SlgUnitAreaMoveStrings;
     f32 pos[4];
     SlgUnitModelEntry *model;
     S8016A040 *entry;
@@ -391,7 +391,7 @@ s32 SlgUnit_AreaMove(S801A62EC *arg0, void *__restrict arg1) {
     if (SlgGrid_FindFreePos(obj, pos, model->f294, pos, 0,
                     fn_801CC868(flag != 0, arg0->f94),
                     1.10000002f) == 0) {
-        GnkErrorf(lbl_803C2EF8.s0);
+        GnkErrorf(SlgUnitAreaMoveStrings.s0);
         return 0;
     }
     arg0->f474 = pos[0];
@@ -472,14 +472,14 @@ s32 SlgUnit_LoadAreaMoveRes(volatile S801A672C *arg0) {
     void *SlgFile_ctor(void *, void *, const char *, s32);
     void SlgFile_Read(void *, s32, s32);
     s32 SlgMakeUnitResPath(Arg801CD344, s32);
-    extern const Str803C2EF8 lbl_803C2EF8;
+    extern const Str803C2EF8 SlgUnitAreaMoveStrings;
     s32 temp_r31;
     SlgFile *var_r3;
     if (arg0->fB4 & 8) return 1;
     arg0->fB4 = arg0->fB4 | 8; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     temp_r31 = SlgMakeUnitResPath((Arg801CD344)arg0->f21C, 8);
     var_r3 = (SlgFile *)(GnkTask_New(0x58));
-    if (var_r3 != NULL) var_r3 = (SlgFile *)(SlgFile_ctor(var_r3, ((S801A672C *)arg0), lbl_803C2EF8.s27, temp_r31));
+    if (var_r3 != NULL) var_r3 = (SlgFile *)(SlgFile_ctor(var_r3, ((S801A672C *)arg0), SlgUnitAreaMoveStrings.s27, temp_r31));
     arg0->f4BC = var_r3;
     if (var_r3 == NULL) return 0;
     SlgFile_Read(arg0->f4BC, GnkGetBufferHeap(), 0);
@@ -521,23 +521,23 @@ extern void IzTask_Phase3Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *lbl_80406490[20] = {
-    0, 0, &fn_801A7824, &IzTask_Phase1Pre,
-    &IzTask_Phase1Post, &fn_801A694C, &IzTask_Phase2Post, &IzTask_Phase3Pre,
-    &fn_801A6A88, &fn_801A6B88, &IzTask_Phase4Post, &IzTask_CanDelete,
-    &IzTask_Slot30, &fn_801A6914, 0, 0,
-    &fn_801A788C, &SlgMsgNode_BroadcastMessage, &fn_801A7894, &fn_801A6EDC
+void *Obj80406490_vtbl[20] = {
+    0, 0, &Obj80406490_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &Obj80406490_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &Obj80406490_Phase3Post, &Obj80406490_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &Obj80406490_Kill, 0, 0,
+    &Obj80406490_dtor_thunk, &SlgMsgNode_BroadcastMessage, &Obj80406490_Procedure_thunk, &Obj80406490_Procedure
 };  /* 0x80406490 size 0x50 */
 
-void *fn_801A6888(Obj80406490 *arg0, s32 arg1, s32 arg2) {
+void *Obj80406490_ctor(Obj80406490 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     void IzMemSet(void *, s32, s32);
 
     GnkTask_ctor2(arg0, arg1);
     SlgMsgNode_ctor((s32) &arg0->f34, arg2);
-    arg0->f10 = lbl_80406490;
-    arg0->f34.f0 = &lbl_80406490[14];
+    arg0->f10 = Obj80406490_vtbl;
+    arg0->f34.f0 = &Obj80406490_vtbl[14];
     arg0->f48 = 0;
     arg0->f4C = 0;
     arg0->f50 = 0;
@@ -546,13 +546,13 @@ void *fn_801A6888(Obj80406490 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void fn_801A6914(Obj80406490 *arg0) {
+void Obj80406490_Kill(Obj80406490 *arg0) {
     void fn_801A6D88(void *);
     fn_801A6D88(arg0);
     arg0->f18 = (u32)(s32) (((s32)arg0->f18) | 0x80000000);
 }
 
-void fn_801A694C(Obj80406490 *arg0) {
+void Obj80406490_Phase2Pre(Obj80406490 *arg0) {
     void fn_801A6BC8(void *, s32);
     void fn_801A6D88(void *);
     void fn_801A6E38(void *, s32);
@@ -611,7 +611,7 @@ void fn_801A694C(Obj80406490 *arg0) {
     }
 }
 
-void fn_801A6A88(Obj80406490 *arg0) {
+void Obj80406490_Phase3Post(Obj80406490 *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     extern s32 gHyCurrentEnv;
     M2C_UNK HyEnv_CommitAttr(void *);
@@ -647,7 +647,7 @@ void fn_801A6A88(Obj80406490 *arg0) {
     }
 }
 
-void fn_801A6B88(Obj80406490 *arg0) {
+void Obj80406490_Phase4Pre(Obj80406490 *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     M2C_UNK fn_801A738C(void *);
     M2C_UNK fn_801A77C0(void *);
@@ -663,7 +663,7 @@ void fn_801A6B88(Obj80406490 *arg0) {
     }
 }
 
-extern const Str803C2EF8 lbl_803C2EF8 = {
+extern const Str803C2EF8 SlgUnitAreaMoveStrings = {
     "[Error][SLG][Unit] Fail in AreaMove().",
     "def+SLG/UNIT"
 };

@@ -109,7 +109,7 @@ struct VEntry {
     virtual void v06(s32 arg);
 };
 
-M2C_UNK fn_8001B480(s32, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 void SysSE_Play(u32, s32, s32);
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
@@ -176,7 +176,7 @@ void *SysOption_ctor(SysOption *arg0,void *arg1,s32 arg2) {
  arg0->f70=0;
  SysOption_Release(arg0);
  p=arg0->f58;
- if(p) { delete (Obj803DFE00V *)p; arg0->f58=0; }
+ if(p) { delete (GnkTaskV *)p; arg0->f58=0; }
  p=(GnkPadClient *)GnkNew(0x218);
  if(p) p=(GnkPadClient *)GnkPadClient_ctor(p,0);
  arg0->f58=p;
@@ -193,17 +193,17 @@ s32 AbkGetHeap(void);
 s32 AbkSetHeap(s32);
 void *SysOption_dtor(SysOption *arg0, s32 arg1) {
  extern u32 SysOption_vtbl[];
- Obj803DFE00V *p;
- Obj803DFE00V *q;
+ GnkTaskV *p;
+ GnkTaskV *q;
  if(arg0) {
- p=((Obj803DFE00V*)arg0->f58);
+ p=((GnkTaskV*)arg0->f58);
  arg0->f10=SysOption_vtbl;
  if(p) { delete p; arg0->f58=0; }
- p=((Obj803DFE00V*)arg0->f50);
+ p=((GnkTaskV*)arg0->f50);
  if(p) { delete p; arg0->f50=0; }
  arg0->f70=AbkGetHeap();
  AbkSetHeap(arg0->f5C);
- q=(Obj803DFE00V *)arg0->f60;
+ q=(GnkTaskV *)arg0->f60;
  if(q) { q->m800074F8(); arg0->f60 = 0; }
  AbkSetHeap(arg0->f70);
  arg0->f70=0;
@@ -218,7 +218,7 @@ void *p;
 switch(arg0->f4C) {
 case 0:
 if(arg0->f60) {
-((Obj803DFE00V *)arg0->f60)->m800074F8();
+((GnkTaskV *)arg0->f60)->m800074F8();
 arg0->f60 = (s32)NULL;
 }
 p=GnkTask_New(0x80);
@@ -281,7 +281,7 @@ case 1:
 if(SysSE_Get()) SysSE_Play(0x9c45,0,0);
 arg0->f44=35.0f;arg0->f4C++;break;
 case 2:
-fn_8001B480((s32)arg0->f68,3,1,1);SysOption_SetItemsState((S800D125C *)arg0,1);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f68,3,1,1);SysOption_SetItemsState((S800D125C *)arg0,1);
 arg0->f44=15.0f;arg0->f4C++;break;
 case 3:
 arg0->f34=SysOption_StateTable;arg0->f4C=0;break;
@@ -567,8 +567,8 @@ extern Obj803ED438_Ptmf SysOption_State1_pmf2;
 VObj4 *p; Vfn_800D0180_arg0 *obj = (Vfn_800D0180_arg0 *)arg0;
 switch(arg0->f4C) {
 case 0:
-fn_8001B480((s32)arg0->f68,1,1,1);
-fn_8001B480((s32)arg0->f68,5,1,1);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f68,1,1,1);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f68,5,1,1);
 fn_800D0A24(arg0,4); SysOption_SetItemsState((S800D125C *)arg0,4); MrsGetUnit(0x100f);
 AdvSound_SetBgmVolume(1.0f); GnkMsSetBGMMasterVolume(1.0f);
 arg0->f44=30.0f;
@@ -591,7 +591,7 @@ break;
 }
 
 void SysOption_Release(SysOption *arg0) {
-    Obj803DFE00V *child = ((Obj803DFE00V*)arg0->f50);
+    GnkTaskV *child = ((GnkTaskV*)arg0->f50);
 
     if (child != NULL) {
         delete child;
@@ -704,8 +704,8 @@ void fn_800D0A24(SysOption *arg0, s32 arg1) {
     case 0:
         arg0->f68->v03(6, 1);
         arg0->f68->v03(7, 1);
-        fn_8001B480((s32)arg0->f68, 6, 1, 0);
-        fn_8001B480((s32)arg0->f68, 7, 1, 0);
+        AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 6, 1, 0);
+        AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 7, 1, 0);
         break;
     case 1:
         node = (SysMenuItemView *)arg0->f50;
@@ -715,32 +715,32 @@ void fn_800D0A24(SysOption *arg0, s32 arg1) {
         default:
             switch (arg0->f54) {
             default:
-                fn_8001B480((s32)arg0->f68, 7, 1, value + 3);
+                AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 7, 1, value + 3);
                 break;
             case 7:
-                fn_8001B480((s32)arg0->f68, 6, 1, 6);
-                fn_8001B480((s32)arg0->f68, 7, 1, 0xC);
+                AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 6, 1, 6);
+                AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 7, 1, 0xC);
                 break;
             case 8:
-                fn_8001B480((s32)arg0->f68, 6, 1, 8);
-                fn_8001B480((s32)arg0->f68, 7, 1, 0xD);
+                AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 6, 1, 8);
+                AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 7, 1, 0xD);
                 break;
             }
             break;
         case 7:
             if (arg0->f54 != 8) {
-                fn_8001B480((s32)arg0->f68, 6, 1, 5);
-                fn_8001B480((s32)arg0->f68, 7, 1, 0xB);
+                AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 6, 1, 5);
+                AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 7, 1, 0xB);
             } else {
-                fn_8001B480((s32)arg0->f68, 6, 1, 0xA);
+                AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 6, 1, 0xA);
             }
             break;
         case 8:
             if (arg0->f54 == 7) {
-                fn_8001B480((s32)arg0->f68, 6, 1, 9);
+                AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 6, 1, 9);
             } else {
-                fn_8001B480((s32)arg0->f68, 6, 1, 7);
-                fn_8001B480((s32)arg0->f68, 7, 1, 0xE);
+                AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 6, 1, 7);
+                AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 7, 1, 0xE);
             }
             break;
         }
@@ -750,9 +750,9 @@ void fn_800D0A24(SysOption *arg0, s32 arg1) {
         if (__rlwnm(1, __cntlzw(node->f34), 31, 31)) id = -1;
         else id = ((SysMenuItem_GetChild(node, node->f1C)))->f14;
         if ((u32) (id - 7) > 1) {
-            fn_8001B480((s32)arg0->f68, 7, 1, 0xF);
+            AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 7, 1, 0xF);
         }
-        fn_8001B480((s32)arg0->f68, 6, 1, 4);
+        AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 6, 1, 4);
         break;
     }
 }
@@ -768,15 +768,15 @@ switch(arg1) {
 case 0:
 obj=(VEntry *)((arg0->f68));
 obj->v03(4,1);
-fn_8001B480((s32)arg0->f68,4,1,0);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f68,4,1,0);
 break;
 case 1:
 index=value+3;
 if(value>=7) index++;
-fn_8001B480((s32)arg0->f68,4,1,index);
+AbkPlayer_SetCurrentMomlistId((s32)arg0->f68,4,1,index);
 break;
-case 3: fn_8001B480((s32)arg0->f68,4,1,2); break;
-case 4: fn_8001B480((s32)arg0->f68,4,1,13); break;
+case 3: AbkPlayer_SetCurrentMomlistId((s32)arg0->f68,4,1,2); break;
+case 4: AbkPlayer_SetCurrentMomlistId((s32)arg0->f68,4,1,13); break;
 }
 }
 
@@ -827,7 +827,7 @@ void fn_800D0DDC(SysOption *arg0, s32 arg1, s32 arg2) {
             }
             break;
         }
-        fn_8001B480((s32)arg0->f68, id, 1, value);
+        AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, id, 1, value);
         id = arg1 + 0x1F;
         if (arg2 == 0) {
             (arg0->f68)->v03(id, 1);
@@ -888,7 +888,7 @@ void fn_800D0DDC(SysOption *arg0, s32 arg1, s32 arg2) {
             }
             break;
         }
-        fn_8001B480((s32)arg0->f68, id, 1, value);
+        AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, id, 1, value);
         if (arg1 == 6) {
             if (arg2 == 0) {
                 (arg0->f68)->v03(0x26, 1);
@@ -899,7 +899,7 @@ void fn_800D0DDC(SysOption *arg0, s32 arg1, s32 arg2) {
             case 2: value = 1; break;
             case 4: value = 3; break;
             }
-            fn_8001B480((s32)arg0->f68, 0x26, 1, value);
+            AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, 0x26, 1, value);
         }
         break;
     case 7:
@@ -914,7 +914,7 @@ void fn_800D0DDC(SysOption *arg0, s32 arg1, s32 arg2) {
         case 2: value = 4; break;
         case 4: value = 5; break;
         }
-        fn_8001B480((s32)arg0->f68, id2, 1, value);
+        AbkPlayer_SetCurrentMomlistId((s32)arg0->f68, id2, 1, value);
         break;
     }
     }
@@ -955,7 +955,7 @@ s32 fn_800094F8(void);
 s32 fn_80009614(void);
 s32 SysOptionGetSoundMode(void);
 s32 fn_80009854(void);
-s32 fn_8000997C(void);
+s32 SysOptionGetVibration(void);
 s32 SysOptionGetRingtone(void);
 s32 SysIsRingtoneUnlocked(s32);
 s32 SysMenuItem_SetCursor(void *,s32);
@@ -992,7 +992,7 @@ SysMenuItem_SetCursor(e,SysMenuItem_GetChildIndex(e,fn_80009854()));
 list=arg0->f50;
 if(list->f34<=0) e=0;
 else e=(SysMenuItem *)SysMenuItem_FindChild(list,5);
-SysMenuItem_SetCursor(e,SysMenuItem_GetChildIndex(e,fn_8000997C()));
+SysMenuItem_SetCursor(e,SysMenuItem_GetChildIndex(e,SysOptionGetVibration()));
 list=arg0->f50;
 if(list->f34<=0) e=0;
 else e=(SysMenuItem *)SysMenuItem_FindChild(list,6);
@@ -1005,7 +1005,7 @@ void fn_80009480(s32);
 void fn_80009598(s32);
 void SysOptionSetSoundMode(s32);
 void fn_800097E0(s32);
-void fn_800098F4(s32);
+void SysOptionSetVibration(s32);
 void SysOptionSetRingtone(s32);
 void SysOption_ApplySettings(SysOption *arg0) {
     SysMenuItemList *list;
@@ -1047,7 +1047,7 @@ void SysOption_ApplySettings(SysOption *arg0) {
     else e = (SysMenuItemView *)SysMenuItem_FindChild(list, 5);
     if (__rlwnm(1, __cntlzw(e->f34), 31, 31)) id = -1;
     else id = ((SysMenuItem_GetChild(e, e->f1C)))->f14;
-    fn_800098F4(id);
+    SysOptionSetVibration(id);
     list = arg0->f50;
     if (list->f34 <= 0) e = 0;
     else e = (SysMenuItemView *)SysMenuItem_FindChild(list, 6);

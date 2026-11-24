@@ -124,7 +124,7 @@ void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 s32 SlgMain_SaveSuspend(void *arg0, s32 *arg1);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 extern void SlgMsgNode_OnMessage();
 void *SlgStartMenu_dtor(SlgStartMenu *arg0, s32 arg1);
@@ -158,7 +158,7 @@ void *SlgStartMenu_ctor(SlgStartMenu *arg0, s32 arg1, s32 arg2) {
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     M2C_UNK GnkPrintf(const char *, ...);
     
-    extern const Str803C2CC0 lbl_803C2CC0;
+    extern const Str803C2CC0 SlgStartMenuStrings;
 
     GnkTask_ctor2(arg0, arg1);
     SlgMsgNode_ctor((s32) &arg0->f34, arg2);
@@ -167,7 +167,7 @@ void *SlgStartMenu_ctor(SlgStartMenu *arg0, s32 arg1, s32 arg2) {
     arg0->f0 = 0x454D5353;
     arg0->f48 = 0;
     arg0->f4C = 0;
-    GnkPrintf(lbl_803C2CC0.s0);
+    GnkPrintf(SlgStartMenuStrings.s0);
     return arg0;
 }
 
@@ -187,10 +187,10 @@ void *SlgStartMenu_dtor(SlgStartMenu *arg0, s32 arg1) {
 }
 
 void SlgStartMenu_Kill(SlgStartMenu *arg0) {
-    extern const Str803C2CC0 lbl_803C2CC0;
+    extern const Str803C2CC0 SlgStartMenuStrings;
     Obj80406E20V *owned;
 
-    GnkPrintf(lbl_803C2CC0.s1E, lbl_803C2CC0.s0);
+    GnkPrintf(SlgStartMenuStrings.s1E, SlgStartMenuStrings.s0);
     owned = arg0->f4C;
     if (owned != NULL) {
         owned->m800074F8();
@@ -206,7 +206,7 @@ s32 SysSuspendWork_GetSlgWork(void); s32 SysSuspendWork_GetSlgWorkSize(void);
 s32 GnkGetBufferHeap(void);
 void *SysStartMenu_ctor(void *,void *,s32,s32,s32);
 M2C_UNK GnkErrorf(char *,...);
-extern const Str803C2CC0 lbl_803C2CC0;
+extern const Str803C2CC0 SlgStartMenuStrings;
 extern T_lbl_8056FF40 *gSlgPadSys;
 extern T_lbl_8056FFC8 *gSlgRoot;
 
@@ -221,8 +221,8 @@ if(!active) break;
 p=gSlgRoot->f5C;
 if(p) {
 size=SlgMain_SaveSuspend(p,(s32*)(SysSuspendWork_GetSlgWork()+0x980))+0x980;
-if(size>(u32)SysSuspendWork_GetSlgWorkSize()) { GnkErrorf((char *)lbl_803C2CC0.s35,size,SysSuspendWork_GetSlgWorkSize()); return; }
-GnkPrintf(lbl_803C2CC0.s71,size,SysSuspendWork_GetSlgWorkSize());
+if(size>(u32)SysSuspendWork_GetSlgWorkSize()) { GnkErrorf((char *)SlgStartMenuStrings.s35,size,SysSuspendWork_GetSlgWorkSize()); return; }
+GnkPrintf(SlgStartMenuStrings.s71,size,SysSuspendWork_GetSlgWorkSize());
 }
 p=gSlgWork->f68;
 if(p->f3F8!=6) SlgUnit_RequestState(p,6,0,0,1,0.0f);
@@ -421,7 +421,7 @@ M2C_UNK GnkErrorf(char *, ...);
 
 void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 
-extern const Str803C2CC0 lbl_803C2CC0 = {
+extern const Str803C2CC0 SlgStartMenuStrings = {
     "[SLG][StartMenu] Initialized.",
     "[SLG][StartMenu] Kill.",
     "[Error][SLG][Save] Failed write. size: 0x%08X limit: 0x%08X",

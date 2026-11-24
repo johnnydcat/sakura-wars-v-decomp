@@ -38,7 +38,7 @@ typedef struct S80023640 {
     u8 p14[0x4]; \
     u32 f18;
 typedef struct S80023BB0 { S80023BB0_MEMBERS } S80023BB0;
-/* S80023D54: first parameter of fn_80023D54; merged: S80023DD8 */
+/* S80023D54: first parameter of AbkGetABRSChunk; merged: S80023DD8 */
 #define S80023D54_MEMBERS \
     u32 f0; \
     u8 p4[0x8]; \
@@ -147,7 +147,7 @@ f32 AbkNextRandom(void) {
     return 0.00390625f * IzUtoF(AbkRandomTable[++*(u8 *)gAbkRandomIndex]);
 }
 
-void fn_8002346C(void *arg0, void *arg1, u32 arg2, s32 arg3, f32 farg0) {
+void AbkDrawKeyCurve(void *arg0, void *arg1, u32 arg2, s32 arg3, f32 farg0) {
 s32 fn;
 f32 IzUtoF(u32);
 M2C_UNK IzKeyCurve_Eval(void *, void *, f32);
@@ -187,7 +187,7 @@ GnkDeleteArray((s32)buf);
 }
 }
 
-void fn_8002359C(AbkActionFactory *arg0) {
+void AbkClampColor(AbkActionFactory *arg0) {
 
     f32 temp_f1;
     f32 temp_f1_2;
@@ -269,7 +269,7 @@ f32 fn_80023768(s32 arg0, f32 farg0, f32 farg1, f32 farg2) {
     return var_f29;
 }
 
-void fn_80023824(T_fn_80023824_arg0 *arg0, f32 farg0, f32 farg1, f32 farg2) {
+void AbkCalcDirAngles(T_fn_80023824_arg0 *arg0, f32 farg0, f32 farg1, f32 farg2) {
     f64 asin(f32, f32);
     s32 IzFtoI(f32);
     f32 IzFSqrt(f32);
@@ -445,7 +445,7 @@ fail:
     return 0;
 }
 
-s32 fn_80023D54(S80023D54 *arg0, u32 arg1) {
+s32 AbkGetABRSChunk(S80023D54 *arg0, u32 arg1) {
     u32 x;
 
     if (arg0 == NULL) {
@@ -464,7 +464,7 @@ s32 fn_80023D54(S80023D54 *arg0, u32 arg1) {
     return ((Vfn_80023D54_0 *)((u8 *) arg0 + arg1 * 8))->f1C;
 }
 
-s32 fn_80023DD8(S80023D54 *arg0, u32 arg1) {
+s32 AbkGetABRSChunkId(S80023D54 *arg0, u32 arg1) {
     u32 x;
     s32 val;
 
@@ -485,7 +485,7 @@ s32 fn_80023DD8(S80023D54 *arg0, u32 arg1) {
     return __lwbrx(&val, 0);
 }
 
-u32 fn_80023E70(AbkActionFactory *arg0) {
+u32 AbkGetABRSChunkCount(AbkActionFactory *arg0) {
     u32 x;
 
     if (arg0 == NULL) {

@@ -313,7 +313,7 @@ arg0->f40=0;
 }
 if(arg0->f44) {
 for(u32 i=0;i<((u32)arg0->f48);i++) {
-Obj803DF4E0V *p=((Obj803DF4E0V **)arg0->f44)[i];
+IzBaseV *p=((IzBaseV **)arg0->f44)[i];
 if(p) {delete p;arg0->f44[i]=0;}
 }
 if(arg0->f44) {GnkDeleteArray(arg0->f44);arg0->f44=0;}
@@ -530,10 +530,10 @@ void *SlgArmsSimpleWindow_dtor(void *arg0, s32 arg1) {
 }
 
 void SlgArmsSimpleWindow_Kill(SlgArmsSimpleWindow *arg0) {
-    Obj803DF4E0V *owned;
+    IzBaseV *owned;
 
     GnkPrintf(SlgArmsSimpleWindowStrings.s28);
-    owned = ((Obj803DF4E0V *)arg0->f194);
+    owned = ((IzBaseV *)arg0->f194);
     if (owned != NULL) {
         delete owned;
         arg0->f194 = NULL;
@@ -549,11 +549,11 @@ void SlgArmsSimpleWindow_close(SlgArmsSimpleWindow *);
 void SlgArmsSimpleWindow_UpdateColor(SlgArmsSimpleWindow *);
 
 void SlgArmsSimpleWindow_Phase2Pre(SlgArmsSimpleWindow *arg0) {
-struct State {s32 value;}; State state; Obj803DF4E0V *owned; s32 i;
+struct State {s32 value;}; State state; IzBaseV *owned; s32 i;
 if((((u32)arg0->f4)&0x40000000)||arg0->f4C==5)return;
 state=*(State*)(&arg0->f4C); switch(state.value){
 case 0:
-owned=((Obj803DF4E0V *)arg0->f194);
+owned=((IzBaseV *)arg0->f194);
 if(owned!=NULL){delete owned;arg0->f194=NULL;}
 arg0->f194=SlgArmsSmallNCCreateInst(arg0->f198,0xC9);
 SlgArmsBase_ClearSprCoordinates(arg0);

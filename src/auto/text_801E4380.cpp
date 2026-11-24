@@ -1895,7 +1895,7 @@ s32 AmvConductor_SetEventPuppet(Obj80408900_801E4380 *arg0, s32 arg1, s32 arg2) 
     return 1;
 }
 
-s32 fn_801E7B80(Obj80408900_801E4380 *arg0) {
+s32 AmvConductor_GetMapCollisionNo(Obj80408900_801E4380 *arg0) {
     s32 AmvMap_GetCollisionNo(void *, void *);
     Scene801E4380 *temp = arg0->f98;
 
@@ -2507,7 +2507,7 @@ s32 AmvConductor_IsControllable(Obj80408900_801E4380 *arg0) {
 
 s32 AmvConductor_GetNearEventPuppetPlace(Obj80408900_801E4380 *arg0) {
     s32 AmvPuppet_GetMode(s32);
-    s32 fn_801F52FC(s32);
+    s32 AmvPuppet_GetPosPtr(s32);
     f32 IzVecDistance(void *, s32);
     
     s32 sp8[6];
@@ -2518,7 +2518,7 @@ s32 AmvConductor_GetNearEventPuppetPlace(Obj80408900_801E4380 *arg0) {
     limit = 35.0f;
     for (i = 0; i < 3; i++) {
         if (arg0->fA0[i] != 0 && AmvPuppet_GetMode((s32)arg0->fA0[i]) == 6 &&
-            IzVecDistance(sp8, fn_801F52FC((s32)arg0->fA0[i])) < limit && AmvConductor_TestFlag(arg0, 0x10) != 0) {
+            IzVecDistance(sp8, AmvPuppet_GetPosPtr((s32)arg0->fA0[i])) < limit && AmvConductor_TestFlag(arg0, 0x10) != 0) {
             return arg0->f48C[i].f8;
         }
     }
@@ -2527,7 +2527,7 @@ s32 AmvConductor_GetNearEventPuppetPlace(Obj80408900_801E4380 *arg0) {
 
 s32 AmvConductor_GetNearEventPuppetChar(Obj80408900_801E4380 *arg0) {
     s32 AmvPuppet_GetMode(s32);
-    s32 fn_801F52FC(s32);
+    s32 AmvPuppet_GetPosPtr(s32);
     f32 IzVecDistance(void *, s32);
     
     s32 sp8[6];
@@ -2538,7 +2538,7 @@ s32 AmvConductor_GetNearEventPuppetChar(Obj80408900_801E4380 *arg0) {
     limit = 35.0f;
     for (i = 0; i < 3; i++) {
         if (arg0->fA0[i] != 0 && AmvPuppet_GetMode((s32)arg0->fA0[i]) == 6 &&
-            IzVecDistance(sp8, fn_801F52FC((s32)arg0->fA0[i])) < limit && AmvConductor_TestFlag(arg0, 0x10) != 0) {
+            IzVecDistance(sp8, AmvPuppet_GetPosPtr((s32)arg0->fA0[i])) < limit && AmvConductor_TestFlag(arg0, 0x10) != 0) {
             return arg0->f48C[i].f0;
         }
     }
@@ -3339,7 +3339,7 @@ s32 j;
 s32 i;
 Obj80408900_801E4380 *base=arg0;
 VChild *p;
-Obj803DFE00V *owned;
+GnkTaskV *owned;
 p=base->fE4; if(p) {p->v3(); base->fE4=0;}
 p=base->fE8; if(p) {p->v3(); base->fE8=0;}
 p=((VChild *)base->f98); if(p) {p->destroy(); base->f98=0;}
@@ -3351,7 +3351,7 @@ p=(VChild *)base->fA0[i]; if(p) {p->destroy(); base->fA0[i]=0;}
 }
 AmvConductor_ClearPuppetInfo(base,-1);
 for(j=0;j<0x36;j++) {
-owned=((Obj803DFE00V *)base->fFC[j].f0);
+owned=((GnkTaskV *)base->fFC[j].f0);
 if(owned) {delete owned; base->fFC[j].f0=0;}
 if(base->fFC[j].f4) {GnkMainHeapFree(base->fFC[j].f4,0); base->fFC[j].f4=NULL;}
 }

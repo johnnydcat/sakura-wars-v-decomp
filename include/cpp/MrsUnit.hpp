@@ -8,7 +8,7 @@
 #include "cpp/GnkTask.hpp"
 #include "cls/MrsUnit.h"
 #ifdef __cplusplus
-struct MrsUnitV : Obj803DFE00V {
+struct MrsUnitV : GnkTaskV {
     virtual void m8006B61C(void *, s8 *);                   /* 12: empty in the base; overrides MrsLipsync_SaveHsl etc. (this, void *, s8 *) */
     virtual void m80093DC0(s32);                            /* 13 */
 };

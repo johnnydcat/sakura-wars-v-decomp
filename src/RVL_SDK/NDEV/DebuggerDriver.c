@@ -21,32 +21,32 @@
 #include <revolution/os.h>
 
 static u8 lbl_8056F588 = 128;
-static u32 lbl_80570058;
-static u32 lbl_80570054;
-static u8 lbl_80570050;
-static __OSInterruptHandler lbl_8057004C;
-static __OSInterruptHandler lbl_80570048;
+static u32 __DBRecvDataSize;
+static u32 __DBRecvMail;
+static u8 __DBEXIInputFlag;
+static __OSInterruptHandler __DBDbgCallback;
+static __OSInterruptHandler __DBMtrCallback;
 
 static void __DBWaitForSendMail(void);
 
 void __DBMtrHandler(s16 type, OSContext* ctx) {
-    lbl_80570050 = TRUE;
+    __DBEXIInputFlag = TRUE;
 
-    if (lbl_80570048 != NULL)
-        lbl_80570048(0, ctx);
+    if (__DBMtrCallback != NULL)
+        __DBMtrCallback(0, ctx);
 }
 
 void __DBIntrHandler(s16 type, OSContext* ctx) {
     __PIRegs[0] = 0x1000;
-    if (lbl_8057004C != NULL)
-        lbl_8057004C(type, ctx);
+    if (__DBDbgCallback != NULL)
+        __DBDbgCallback(type, ctx);
 }
 
 void DBInitComm(u8** flagOut, __OSInterruptHandler handler) {
     BOOL enabled = OSDisableInterrupts();
 
-    *flagOut = &lbl_80570050;
-    lbl_80570048 = handler;
+    *flagOut = &__DBEXIInputFlag;
+    __DBMtrCallback = handler;
     __DBEXIInit();
 
     OSRestoreInterrupts(enabled);
@@ -64,9 +64,9 @@ static void __DBCheckMailBox(void) {
         u32 mail;
         __DBReadMailbox(&mail);
         if (ODEMUIsValidMail(mail)) {
-            lbl_80570054 = mail;
-            lbl_80570058 = ODEMUGetSize(mail);
-            lbl_80570050 = TRUE;
+            __DBRecvMail = mail;
+            __DBRecvDataSize = ODEMUGetSize(mail);
+            __DBEXIInputFlag = TRUE;
         }
     }
 }
@@ -74,29 +74,29 @@ static void __DBCheckMailBox(void) {
 void DBInitInterrupts(void) {
     __OSMaskInterrupts(0x18000);
     __OSMaskInterrupts(0x40);
-    lbl_8057004C = __DBMtrHandler;
+    __DBDbgCallback = __DBMtrHandler;
     __OSSetInterruptHandler(0x19, __DBIntrHandler);
     __OSUnmaskInterrupts(0x40);
 }
 
 u32 DBQueryData(void) {
-    lbl_80570050 = FALSE;
+    __DBEXIInputFlag = FALSE;
 
-    if (lbl_80570058 == 0) {
+    if (__DBRecvDataSize == 0) {
         BOOL enabled = OSDisableInterrupts();
         __DBCheckMailBox();
         OSRestoreInterrupts(enabled);
     }
 
-    return lbl_80570058;
+    return __DBRecvDataSize;
 }
 
 BOOL DBRead(void* dst, u32 size) {
     BOOL enabled = OSDisableInterrupts();
 
-    __DBRead(ODEMUGetPc2NngcOffset(lbl_80570054) + 0x1000, dst, ROUND_UP(size, 4));
-    lbl_80570058 = 0;
-    lbl_80570050 = FALSE;
+    __DBRead(ODEMUGetPc2NngcOffset(__DBRecvMail) + 0x1000, dst, ROUND_UP(size, 4));
+    __DBRecvDataSize = 0;
+    __DBEXIInputFlag = FALSE;
 
     OSRestoreInterrupts(enabled);
 

@@ -72,8 +72,8 @@ typedef struct S801D3A10 {
     s32 f58;
     u8 p5C[0x38];
     struct HyBase *f94;
-    Obj803DFE00V *f98[8];
-    Obj803DFE00V *fB8;
+    GnkTaskV *f98[8];
+    GnkTaskV *fB8;
 } S801D3A10;
 #include "cls/HyBase.h"
 /* pointee structs (pointer analysis, s58) */
@@ -212,10 +212,10 @@ void AdvCameraPicture_Init(AdvCameraPicture *arg0) {
 
 void AdvCameraPicture_Release(AdvCameraPicture *arg0) {
     s32 i;
-    Obj803DFE00V *owned;
-    Obj803DFE00V *obj;
+    GnkTaskV *owned;
+    GnkTaskV *obj;
 
-    owned = ((Obj803DFE00V *)arg0->f94);
+    owned = ((GnkTaskV *)arg0->f94);
     if (owned != NULL) {
         delete owned;
         arg0->f94 = (s32)NULL;
@@ -223,7 +223,7 @@ void AdvCameraPicture_Release(AdvCameraPicture *arg0) {
     for (i = 0; i < 8; i++) {
         AdvCameraPicture_ClearPhoto(arg0, 0, i);
     }
-    obj = ((Obj803DFE00V *)arg0->fB8);
+    obj = ((GnkTaskV *)arg0->fB8);
     if (obj != NULL) {
         obj->m803ABC68();
         arg0->fB8 = (s32)NULL;
@@ -276,13 +276,13 @@ s32 *AdvCameraPicture_GetPhoto(void *arg0, u32 arg1, s32 arg2) {
 void AdvCameraPicture_ClearPhoto(void *arg0, s32 arg1, s32 arg2) {
     AdvCameraPicture *self = (AdvCameraPicture *)arg0;
     s32 *chunk;
-    Obj803DFE00V *obj;
+    GnkTaskV *obj;
 
     chunk = AdvCameraPicture_GetSlot(arg0, arg1, arg2);
     if (chunk != NULL) {
         *chunk = 0x53454741;
         if (arg1 == 0) {
-            obj = (Obj803DFE00V *)self->f98[arg2];
+            obj = (GnkTaskV *)self->f98[arg2];
             if (obj != NULL) {
                 obj->m803ABC68();
                 self->f98[arg2] = 0;
@@ -683,20 +683,20 @@ void AdvCameraPicture_CmdCapture(S801D3A10 *arg0) {
     s32 *data[68];
     f32 rect[4];
     IzHslValue arg;
-    Obj803DFE00V *sp10;
+    GnkTaskV *sp10;
     s32 spC;
     s32 sp8;
     IzHslElement *obj;
     T_AdvCameraPicture_CmdCapture_ctx *ctx;
     ScriptMgr *mgr;
     s32 idx;
-    Obj803DFE00V *r;
+    GnkTaskV *r;
     s32 flag;
     f32 scale;
     IzHslElement *str;
     const char *text;
     S80362BB0 *m;
-    Obj803DFE00V *zero;
+    GnkTaskV *zero;
     f32 w, h;
 
     ctx = (T_AdvCameraPicture_CmdCapture_ctx *)MrsGetUnit(0x11C);
@@ -718,9 +718,9 @@ void AdvCameraPicture_CmdCapture(S801D3A10 *arg0) {
         break;
     case 1:
         arg0->f4 &= ~0x4000;
-        r = (Obj803DFE00V *)GnkNew(0x34);
+        r = (GnkTaskV *)GnkNew(0x34);
         if (r != NULL) {
-            r = (Obj803DFE00V *)HyTexCapture_ctor(r, ((s32 (*)(void *))MrsRender_Render)(ctx), 0);
+            r = (GnkTaskV *)HyTexCapture_ctor(r, ((s32 (*)(void *))MrsRender_Render)(ctx), 0);
         }
         arg0->f94 = (HyBase *)r;
         arg0->f58++;
@@ -737,7 +737,7 @@ void AdvCameraPicture_CmdCapture(S801D3A10 *arg0) {
             str->f4 = 1;
             str->f10 = 2;
             text = lbl_803C4F40.s71;
-            r = (Obj803DFE00V *)str->f8;
+            r = (GnkTaskV *)str->f8;
             if (r != NULL) {
                 if (--r->f8 == 0) {
                     IzFree(r, 0);
@@ -746,9 +746,9 @@ void AdvCameraPicture_CmdCapture(S801D3A10 *arg0) {
             if (text != NULL && *text != 0) {
                 s32 len = strlen(text);
                 if (text == NULL || len <= 0) {
-                    r = (Obj803DFE00V *)NULL;
+                    r = (GnkTaskV *)NULL;
                 } else {
-                    r = (Obj803DFE00V *)IzStringRep_Create(&str->f8, text, len, 0);
+                    r = (GnkTaskV *)IzStringRep_Create(&str->f8, text, len, 0);
                 }
                 str->f8 = (S803AF2B4_f8 *)r;
             } else {
@@ -759,7 +759,7 @@ void AdvCameraPicture_CmdCapture(S801D3A10 *arg0) {
             arg.f8 = 1;
             IzHslElement_SetAttr(str, lbl_803C4F40.s85, &arg);
             if (&arg != NULL) {
-                r = (Obj803DFE00V *)arg.f0;
+                r = (GnkTaskV *)arg.f0;
                 if (r != NULL) {
                     if (--r->f8 == 0) {
                         IzFree(r, 0);
@@ -775,16 +775,16 @@ void AdvCameraPicture_CmdCapture(S801D3A10 *arg0) {
         arg0->f58++;
         break;
     case 3:
-        r = (Obj803DFE00V *)GnkNew(0x40);
+        r = (GnkTaskV *)GnkNew(0x40);
         if (r != NULL) {
-            r = (Obj803DFE00V *)HyTexSurface_ctor(r, arg0->f94->f20, 0);
+            r = (GnkTaskV *)HyTexSurface_ctor(r, arg0->f94->f20, 0);
         }
         arg0->fB8 = r;
         arg0->f58++;
         break;
     case 4:
         if (arg0->f94 != NULL) {
-            delete ((Obj803DFE00V *)arg0->f94);
+            delete ((GnkTaskV *)arg0->f94);
             arg0->f94 = 0;
         }
         ctx->f4 = (ctx->f4 | 0x2000) & ~0x4000;
@@ -810,26 +810,26 @@ void AdvCameraPicture_CmdCapture(S801D3A10 *arg0) {
             arg0->fB8->m803ABC68();
             arg0->fB8 = zero;
         }
-        r = (Obj803DFE00V *)GnkNew(0x34);
+        r = (GnkTaskV *)GnkNew(0x34);
         if (r != NULL) {
-            r = (Obj803DFE00V *)HyTexCapture_ctor(r, ((s32 (*)(void *))MrsRender_Render)(ctx), 0);
+            r = (GnkTaskV *)HyTexCapture_ctor(r, ((s32 (*)(void *))MrsRender_Render)(ctx), 0);
         }
         arg0->f94 = (HyBase *)r;
         arg0->f58++;
     case 5:
         if (arg0->f94->f4 & 0x80000000) break;
-        r = (Obj803DFE00V *)GnkNew(0x40);
+        r = (GnkTaskV *)GnkNew(0x40);
         if (r != NULL) {
-            r = (Obj803DFE00V *)HyTexSurface_ctor(r, arg0->f94->f20, 0);
+            r = (GnkTaskV *)HyTexSurface_ctor(r, arg0->f94->f20, 0);
         }
         sp10 = r;
         if (arg0->f98[idx] != NULL) {
             arg0->f98[idx]->m803ABC68();
             arg0->f98[idx] = 0;
         }
-        r = (Obj803DFE00V *)GnkNew(0x48);
+        r = (GnkTaskV *)GnkNew(0x48);
         if (r != NULL) {
-            r = (Obj803DFE00V *)HyTexture_ctor2(r, &(void *)sp10, 1);
+            r = (GnkTaskV *)HyTexture_ctor2(r, &(void *)sp10, 1);
         }
         arg0->f98[idx] = r;
         while (!HyTexture_IsReady(arg0->f98[idx])) {
@@ -837,7 +837,7 @@ void AdvCameraPicture_CmdCapture(S801D3A10 *arg0) {
         }
         sp10->m803ABC68();
         if (arg0->f94 != NULL) {
-            delete ((Obj803DFE00V *)arg0->f94);
+            delete ((GnkTaskV *)arg0->f94);
             arg0->f94 = 0;
         }
         ctx->f4 = ((ctx->f4 & ~0x2000) | 0x4000) & ~0x40;
@@ -880,21 +880,21 @@ M2C_UNK AdvCameraPicture_vtbl[19] = {
     (M2C_UNK)IzTask_CanDelete, (M2C_UNK)IzTask_Slot30, (M2C_UNK)IzTask_Kill, (M2C_UNK)MrsUnit_SaveHsl, (M2C_UNK)MrsUnit_PrintStatus,
     0, 0, 0,
 };
-static Ptmf801D406C_data lbl_8040773C = { 0, -1, (u32)AdvCameraPicture_CmdStart };
-static Ptmf801D406C_data lbl_80407748 = { 0, -1, (u32)AdvCameraPicture_CmdStop };
-static Ptmf801D406C_data lbl_80407754 = { 0, -1, (u32)AdvCameraPicture_CmdCapture };
-static Ptmf801D406C_data lbl_80407760 = { 0, -1, (u32)AdvCameraPicture_CmdRestore };
-static Ptmf801D406C_data lbl_8040776C = { 0, -1, (u32)AdvCameraPicture_CmdMakeFilm };
+static Ptmf801D406C_data AdvCameraPicture_CmdStart_pmf = { 0, -1, (u32)AdvCameraPicture_CmdStart };
+static Ptmf801D406C_data AdvCameraPicture_CmdStop_pmf = { 0, -1, (u32)AdvCameraPicture_CmdStop };
+static Ptmf801D406C_data AdvCameraPicture_CmdCapture_pmf = { 0, -1, (u32)AdvCameraPicture_CmdCapture };
+static Ptmf801D406C_data AdvCameraPicture_CmdRestore_pmf = { 0, -1, (u32)AdvCameraPicture_CmdRestore };
+static Ptmf801D406C_data AdvCameraPicture_CmdMakeFilm_pmf = { 0, -1, (u32)AdvCameraPicture_CmdMakeFilm };
 extern const Ptmf801D406C lbl_803C9750; /* __ptmf_null */
 
 void AdvCameraPicture_SInit(void) {
     ((s32 *)AdvCameraPictureSlotBase)[1] = AdvCameraPictureSlotBase[0] + 8;
     ((s32 *)AdvCameraPictureSlotBase)[2] = AdvCameraPictureSlotBase[1] + 0x28;
-    AdvCameraPicture_CommandTable[0].fn = *(Ptmf801D406C *)&lbl_8040773C;
-    AdvCameraPicture_CommandTable[1].fn = *(Ptmf801D406C *)&lbl_80407748;
-    AdvCameraPicture_CommandTable[2].fn = *(Ptmf801D406C *)&lbl_80407754;
-    AdvCameraPicture_CommandTable[3].fn = *(Ptmf801D406C *)&lbl_80407760;
-    AdvCameraPicture_CommandTable[4].fn = *(Ptmf801D406C *)&lbl_8040776C;
+    AdvCameraPicture_CommandTable[0].fn = *(Ptmf801D406C *)&AdvCameraPicture_CmdStart_pmf;
+    AdvCameraPicture_CommandTable[1].fn = *(Ptmf801D406C *)&AdvCameraPicture_CmdStop_pmf;
+    AdvCameraPicture_CommandTable[2].fn = *(Ptmf801D406C *)&AdvCameraPicture_CmdCapture_pmf;
+    AdvCameraPicture_CommandTable[3].fn = *(Ptmf801D406C *)&AdvCameraPicture_CmdRestore_pmf;
+    AdvCameraPicture_CommandTable[4].fn = *(Ptmf801D406C *)&AdvCameraPicture_CmdMakeFilm_pmf;
     AdvCameraPicture_CommandTable[5].fn = lbl_803C9750;
 }
 

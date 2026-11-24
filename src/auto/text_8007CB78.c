@@ -53,11 +53,11 @@ typedef struct SyncChunk8007 { MrsParts_f32 f0; MrsParts_f32 f4; } SyncChunk8007
     u32 f8; /* payload offset */
 typedef struct S_ChunkNext_8007CB78 { S_ChunkNext_8007CB78_MEMBERS } S_ChunkNext_8007CB78;
 typedef S_ChunkNext_8007CB78 S_ChunkPayload_8007CB78;
-/* S8007E744: first parameter of MrsPartsMgr_Contains */
-#define S8007E744_MEMBERS \
+/* T_MrsPartsMgr_Contains_arg0: first parameter of MrsPartsMgr_Contains */
+#define T_MrsPartsMgr_Contains_arg0_MEMBERS \
     u8 p0[0x94]; \
     T8007E744_p *f94;
-typedef struct S8007E744 { S8007E744_MEMBERS } S8007E744;
+typedef struct T_MrsPartsMgr_Contains_arg0 { T_MrsPartsMgr_Contains_arg0_MEMBERS } T_MrsPartsMgr_Contains_arg0;
 /* pointee structs (pointer analysis, s58) */
 
 
@@ -108,11 +108,11 @@ extern "C" M2C_UNK GnkDelete(void *);
 extern "C" M2C_UNK GnkMainHeapFree(void *, s32);
 extern "C" void *MrsPartsMgr_dtor(MrsPartsMgr *arg0, s32 arg1);
 /* the list owner of MrsPartsMgr_Release: Node8007E list head at 0x94 */
-typedef struct T_fn_8007E6CC_arg0 {
+typedef struct T_MrsPartsMgr_Release_arg0 {
     u8 p0[0x94];
     Node8007E *f94;
-} T_fn_8007E6CC_arg0;
-extern "C" void MrsPartsMgr_Release(T_fn_8007E6CC_arg0 *arg0, Node8007E *arg1);
+} T_MrsPartsMgr_Release_arg0;
+extern "C" void MrsPartsMgr_Release(T_MrsPartsMgr_Release_arg0 *arg0, Node8007E *arg1);
 extern "C" M2C_UNK MrsUnit_dtor(void *, s32);
 extern "C" M2C_UNK GnkTask_Delete(void *);
 #pragma cplusplus reset
@@ -764,7 +764,7 @@ void *MrsPartsMgr_Acquire(MrsParts *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma cplusplus on
-void MrsPartsMgr_Release(T_fn_8007E6CC_arg0 *arg0, Node8007E *arg1) {
+void MrsPartsMgr_Release(T_MrsPartsMgr_Release_arg0 *arg0, Node8007E *arg1) {
     Node8007E *cur;
     Node8007E *prev;
 
@@ -792,7 +792,7 @@ check:
 }
 #pragma cplusplus reset
 
-s32 MrsPartsMgr_Contains(S8007E744 *arg0, void *arg1) {
+s32 MrsPartsMgr_Contains(T_MrsPartsMgr_Contains_arg0 *arg0, void *arg1) {
     T8007E744_p *p;
 
     for (p = arg0->f94; p != NULL; p = p->f54C) {

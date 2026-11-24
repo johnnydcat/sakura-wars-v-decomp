@@ -3,8 +3,8 @@
 #include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803EACE8: vtable lbl_803EACE8 (auto/text_80095DDC.c) */
-#define Obj803EACE8_MEMBERS \
+/* T_MrsWait_Wait_arg0: vtable lbl_803EACE8 (auto/text_80095DDC.c) */
+#define T_MrsWait_Wait_arg0_MEMBERS \
     u8 p0[0x34]; \
     s32 f34; \
     f32 f38; \
@@ -14,13 +14,13 @@
     s32 f58; \
     u8 p5C[0x38]; \
     f32 f94;
-typedef struct Obj803EACE8 { Obj803EACE8_MEMBERS } Obj803EACE8;
+typedef struct T_MrsWait_Wait_arg0 { T_MrsWait_Wait_arg0_MEMBERS } T_MrsWait_Wait_arg0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80095EDC_obj T_fn_80095EDC_obj;
-#define T_fn_80095EDC_obj_MEMBERS \
+typedef struct T_MrsWait_Wait_obj T_MrsWait_Wait_obj;
+#define T_MrsWait_Wait_obj_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C;
-struct T_fn_80095EDC_obj { T_fn_80095EDC_obj_MEMBERS };
+struct T_MrsWait_Wait_obj { T_MrsWait_Wait_obj_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -75,7 +75,7 @@ void *MrsWait_dtor(void *arg0, s32 arg1) {
 
 #pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_propagation off
-void MrsWait_Wait(Obj803EACE8 *arg0) {
+void MrsWait_Wait(T_MrsWait_Wait_arg0 *arg0) {
 s32 MrsPad_IsTrigger(s32,s32);
 void MrsUnit_SetResult(void *,s32 *);
 void *ScrSystem_Get(void);
@@ -87,7 +87,7 @@ s32 mask;
 s32 handle;
 s32 enabled;
 f32 elapsed, duration;
-T_fn_80095EDC_obj *obj;
+T_MrsWait_Wait_obj *obj;
 switch(arg0->f58) {
 case 0:
 if(arg0->f34<2) arg0->f3C=0;

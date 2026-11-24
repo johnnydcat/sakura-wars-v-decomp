@@ -4,8 +4,8 @@
 /* structs of this unit (struct conversion, hgen) */
 #include "cls/Variant.h"
 #include "cls/ScrFlag.h"
-/* S8009E97C: first parameter of ScrCoreCmd_WriteFlagS, ScrCoreCmd_WriteFlagG, ScrCoreCmd_WriteFlagW, ScrCoreCmd_WriteFlagT, ScrCoreCmd_WriteFlagR, ScrCoreCmd_WriteFlagM, ScrCoreCmd_WriteFlagMd */
-typedef struct S8009E97C {
+/* T_ScrCoreCmd_WriteFlagS_arg0: first parameter of ScrCoreCmd_WriteFlagS, ScrCoreCmd_WriteFlagG, ScrCoreCmd_WriteFlagW, ScrCoreCmd_WriteFlagT, ScrCoreCmd_WriteFlagR, ScrCoreCmd_WriteFlagM, ScrCoreCmd_WriteFlagMd */
+typedef struct T_ScrCoreCmd_WriteFlagS_arg0 {
     u8 p0[0x14];
     union {
         Variant v14;
@@ -25,9 +25,9 @@ typedef struct S8009E97C {
     Variant f29C;
     u8 p2B0[0xC];
     u16 f2BC;
-} S8009E97C;
-/* S8009ED18: first parameter of ScrCoreCmd_Add, ScrCoreCmd_Sub, ScrCoreCmd_Mul, ScrCoreCmd_Div, ScrCoreCmd_Mod, ScrCoreCmd_Eq, ScrCoreCmd_Ne, ScrCoreCmd_Gt, ScrCoreCmd_Lt, ScrCoreCmd_Ge, ScrCoreCmd_Le */
-typedef struct S8009ED18 {
+} T_ScrCoreCmd_WriteFlagS_arg0;
+/* T_ScrCoreCmd_Add_arg0: first parameter of ScrCoreCmd_Add, ScrCoreCmd_Sub, ScrCoreCmd_Mul, ScrCoreCmd_Div, ScrCoreCmd_Mod, ScrCoreCmd_Eq, ScrCoreCmd_Ne, ScrCoreCmd_Gt, ScrCoreCmd_Lt, ScrCoreCmd_Ge, ScrCoreCmd_Le */
+typedef struct T_ScrCoreCmd_Add_arg0 {
     u8 p0[0x14];
     u8 f14[0x10];
     s32 f24;
@@ -37,12 +37,12 @@ typedef struct S8009ED18 {
     Variant f29C; /* the command's result (ScrValue_Assign) */
     u8 p2B0[0xC];
     u16 f2BC;
-} S8009ED18;
-/* S8009D888_obj: pointer type inferred from use (tinf): ScrCoreInst_LogCall:obj, ScrCoreInst_LogCall:replacement */
-#define S8009D888_obj_MEMBERS \
+} T_ScrCoreCmd_Add_arg0;
+/* T_ScrCoreInst_LogCall_obj: pointer type inferred from use (tinf): ScrCoreInst_LogCall:obj, ScrCoreInst_LogCall:replacement */
+#define T_ScrCoreInst_LogCall_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-typedef struct S8009D888_obj { S8009D888_obj_MEMBERS } S8009D888_obj;
+typedef struct T_ScrCoreInst_LogCall_obj { T_ScrCoreInst_LogCall_obj_MEMBERS } T_ScrCoreInst_LogCall_obj;
 /* ScrCoreInst_f294: pointer type inferred from use (tinf): ScrCoreCmd_Call:ctx, ScrCoreCmd_Thread:p */
 #define ScrCoreInst_f294_MEMBERS \
     u8 p0[0x14]; \
@@ -53,12 +53,12 @@ typedef struct S8009D888_obj { S8009D888_obj_MEMBERS } S8009D888_obj;
     s32 f628; \
     u8 p62C[0x4]; \
     u8 f630[0x20]; /* embedded object (ScrFuncRef_GetLabel) */ \
-    struct S800A19D4_q *f650; \
+    struct T_ScrCoreCmd_Thread_q *f650; \
     u8 p654[0xC]; \
     s32 f660;
 typedef struct ScrCoreInst_f294 { ScrCoreInst_f294_MEMBERS } ScrCoreInst_f294;
-/* S800A19D4_q: pointer type inferred from use (tinf): ScrCoreCmd_Thread:q, ScrCoreCmd_0081:owner, ScrCoreCmd_0080:owner */
-#define S800A19D4_q_MEMBERS \
+/* T_ScrCoreCmd_Thread_q: pointer type inferred from use (tinf): ScrCoreCmd_Thread:q, ScrCoreCmd_0081:owner, ScrCoreCmd_0080:owner */
+#define T_ScrCoreCmd_Thread_q_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0xC]; \
@@ -66,16 +66,16 @@ typedef struct ScrCoreInst_f294 { ScrCoreInst_f294_MEMBERS } ScrCoreInst_f294;
     u8 p18[0x1C]; \
     s32 f34; \
     s32 f38;
-typedef struct S800A19D4_q { S800A19D4_q_MEMBERS } S800A19D4_q;
-/* S800A1B64_p: pointer type inferred from use (tinf): ScrCoreCmd_DeleteThread:p */
-#define S800A1B64_p_MEMBERS \
+typedef struct T_ScrCoreCmd_Thread_q { T_ScrCoreCmd_Thread_q_MEMBERS } T_ScrCoreCmd_Thread_q;
+/* T_ScrCoreCmd_DeleteThread_p: pointer type inferred from use (tinf): ScrCoreCmd_DeleteThread:p */
+#define T_ScrCoreCmd_DeleteThread_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0xC]; \
     s32 f14;
-typedef struct S800A1B64_p { S800A1B64_p_MEMBERS } S800A1B64_p;
-/* S800A23A8_temp_r3: pointer type inferred from use (tinf): ScrCoreModule_CreateInstance:temp_r3 */
-typedef struct S800A23A8_temp_r3 {
+typedef struct T_ScrCoreCmd_DeleteThread_p { T_ScrCoreCmd_DeleteThread_p_MEMBERS } T_ScrCoreCmd_DeleteThread_p;
+/* T_ScrCoreModule_CreateInstance_temp_r3: pointer type inferred from use (tinf): ScrCoreModule_CreateInstance:temp_r3 */
+typedef struct T_ScrCoreModule_CreateInstance_temp_r3 {
     void *f0;
     u8 p4[0x10];
     u8 f14[0x288];
@@ -84,7 +84,7 @@ typedef struct S800A23A8_temp_r3 {
     u8 p2A4[0x8];
     s32 f2AC;
     s32 f2B0;
-} S800A23A8_temp_r3;
+} T_ScrCoreModule_CreateInstance_temp_r3;
 #include "cls/ScrProcess.h"
 struct Pool_lbl_803B8BCC {
     char s0[1];
@@ -97,16 +97,16 @@ struct Pool_lbl_803B8BCC {
     char s14[24];
 };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800A1868_p T_fn_800A1868_p;
-typedef struct T_fn_800A1DC0_p T_fn_800A1DC0_p;
-#define T_fn_800A1868_p_MEMBERS \
+typedef struct T_ScrCoreCmd_Module_p T_ScrCoreCmd_Module_p;
+typedef struct T_ScrCoreCmd_StopReqThread_p T_ScrCoreCmd_StopReqThread_p;
+#define T_ScrCoreCmd_Module_p_MEMBERS \
     u8 p0[0x660]; \
     s32 f660;
-struct T_fn_800A1868_p { T_fn_800A1868_p_MEMBERS };
-#define T_fn_800A1DC0_p_MEMBERS \
+struct T_ScrCoreCmd_Module_p { T_ScrCoreCmd_Module_p_MEMBERS };
+#define T_ScrCoreCmd_StopReqThread_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
-struct T_fn_800A1DC0_p { T_fn_800A1DC0_p_MEMBERS };
+struct T_ScrCoreCmd_StopReqThread_p { T_ScrCoreCmd_StopReqThread_p_MEMBERS };
 
 extern void *memset(void *, int, unsigned long);
 
@@ -187,7 +187,7 @@ static inline void StrRef_init(void **self, const char *s) {
 
 static inline void StrRef_release(void **self) {
     s32 count;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
 
     obj = *self;
     if (obj != NULL) {
@@ -233,7 +233,7 @@ void ScrValue_ToString(void**,s32);
 extern const struct Pool_lbl_803B8BCC lbl_803B8BCC;
 char textA[512],padA[512],textB[512],padB[512];
 void *first,*second,*replacement;
-s32 str;const char *name;S8009D888_obj *obj;s32 count,v; s32 eq;
+s32 str;const char *name;T_ScrCoreInst_LogCall_obj *obj;s32 count,v; s32 eq;
 str=(s32)lbl_803B8BCC.s0;
 obj=arg0->f2B0;
 eq=strcmp(obj?(s32)((void *)obj)+0xc:gIzEmptyString,str)==0;
@@ -299,7 +299,7 @@ void ScrCoreCmd_F000(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
 
     v.obj = NULL;
@@ -323,7 +323,7 @@ void ScrCoreCmd_0000(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
 
     v.obj = NULL;
@@ -347,7 +347,7 @@ void ScrCoreCmd_0001(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
 
     v.obj = NULL;
@@ -369,7 +369,7 @@ void ScrCoreCmd_0001(ScrCoreInst *arg0) {
 
 void ScrCoreCmd_0010(ScrCoreInst *arg0) {
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
 
     v.value.i = ScrCodeReader_ReadU32(&arg0->f294->f628);
@@ -391,7 +391,7 @@ void ScrCoreCmd_0010(ScrCoreInst *arg0) {
 
 void ScrCoreCmd_0012(ScrCoreInst *arg0) {
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     u32 bits;
 
@@ -417,7 +417,7 @@ void ScrCoreCmd_0011(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 a;
     s32 b;
@@ -444,7 +444,7 @@ void ScrCoreCmd_0013(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
 
     ScrInst_ReadFlag(&v, arg0, 2, ScrCodeReader_ReadU32((u8 *)&arg0->f294->f628));
@@ -466,7 +466,7 @@ void ScrCoreCmd_0014(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
 
     ScrInst_ReadFlag(&v, arg0, 3, ScrCodeReader_ReadU32((u8 *)&arg0->f294->f628));
@@ -488,7 +488,7 @@ void ScrCoreCmd_8000(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
 
@@ -514,7 +514,7 @@ void ScrCoreCmd_9000(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 a;
     s32 b;
@@ -541,7 +541,7 @@ void ScrCoreCmd_A000(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
 
     ScrInst_ReadFlag(&v, arg0, 0, arg0->f298);
@@ -562,7 +562,7 @@ void ScrCoreCmd_A000(ScrCoreInst *arg0) {
 void ScrCoreCmd_B000(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
 
     ScrInst_ReadFlag(&v, arg0, 1, arg0->f298);
@@ -583,7 +583,7 @@ void ScrCoreCmd_B000(ScrCoreInst *arg0) {
 void ScrCoreCmd_C000(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
 
     ScrInst_ReadFlag(&v, arg0, 4, arg0->f298);
@@ -604,7 +604,7 @@ void ScrCoreCmd_C000(ScrCoreInst *arg0) {
 void ScrCoreCmd_D000(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
 
     ScrInst_ReadFlag(&v, arg0, 5, arg0->f298);
@@ -625,7 +625,7 @@ void ScrCoreCmd_D000(ScrCoreInst *arg0) {
 void ScrCoreCmd_E000(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
 
     ScrInst_ReadFlag(&v, arg0, 6, arg0->f298);
@@ -647,7 +647,7 @@ void ScrCoreCmd_ReadFlagS(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
 
@@ -677,7 +677,7 @@ void ScrCoreCmd_ReadFlagG(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
 
@@ -707,7 +707,7 @@ void ScrCoreCmd_ReadFlagW(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
 
@@ -737,7 +737,7 @@ void ScrCoreCmd_ReadFlagT(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
 
@@ -767,7 +767,7 @@ void ScrCoreCmd_ReadFlagR(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
 
@@ -797,7 +797,7 @@ void ScrCoreCmd_ReadFlagM(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
 
@@ -827,7 +827,7 @@ void ScrCoreCmd_ReadFlagMd(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
 
@@ -853,7 +853,7 @@ void ScrCoreCmd_ReadFlagMd(ScrCoreInst *arg0) {
     }
 }
 
-void ScrCoreCmd_WriteFlagS(S8009E97C *arg0) {
+void ScrCoreCmd_WriteFlagS(T_ScrCoreCmd_WriteFlagS_arg0 *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     s32 value;
 
@@ -869,7 +869,7 @@ void ScrCoreCmd_WriteFlagS(S8009E97C *arg0) {
     ScrValue_Assign(&arg0->f29C, &arg0->v14);
 }
 
-void ScrCoreCmd_WriteFlagG(S8009E97C *arg0) {
+void ScrCoreCmd_WriteFlagG(T_ScrCoreCmd_WriteFlagS_arg0 *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     s32 value;
 
@@ -885,7 +885,7 @@ void ScrCoreCmd_WriteFlagG(S8009E97C *arg0) {
     ScrValue_Assign(&arg0->f29C, &arg0->v14);
 }
 
-void ScrCoreCmd_WriteFlagW(S8009E97C *arg0) {
+void ScrCoreCmd_WriteFlagW(T_ScrCoreCmd_WriteFlagS_arg0 *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     s32 value;
 
@@ -901,7 +901,7 @@ void ScrCoreCmd_WriteFlagW(S8009E97C *arg0) {
     ScrValue_Assign(&arg0->f29C, &arg0->v14);
 }
 
-void ScrCoreCmd_WriteFlagT(S8009E97C *arg0) {
+void ScrCoreCmd_WriteFlagT(T_ScrCoreCmd_WriteFlagS_arg0 *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     s32 value;
 
@@ -917,7 +917,7 @@ void ScrCoreCmd_WriteFlagT(S8009E97C *arg0) {
     ScrValue_Assign(&arg0->f29C, &arg0->v14);
 }
 
-void ScrCoreCmd_WriteFlagR(S8009E97C *arg0) {
+void ScrCoreCmd_WriteFlagR(T_ScrCoreCmd_WriteFlagS_arg0 *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     s32 value;
 
@@ -933,7 +933,7 @@ void ScrCoreCmd_WriteFlagR(S8009E97C *arg0) {
     ScrValue_Assign(&arg0->f29C, &arg0->v14);
 }
 
-void ScrCoreCmd_WriteFlagM(S8009E97C *arg0) {
+void ScrCoreCmd_WriteFlagM(T_ScrCoreCmd_WriteFlagS_arg0 *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     s32 value;
 
@@ -949,7 +949,7 @@ void ScrCoreCmd_WriteFlagM(S8009E97C *arg0) {
     ScrValue_Assign(&arg0->f29C, &arg0->v14);
 }
 
-void ScrCoreCmd_WriteFlagMd(S8009E97C *arg0) {
+void ScrCoreCmd_WriteFlagMd(T_ScrCoreCmd_WriteFlagS_arg0 *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     s32 value;
 
@@ -967,7 +967,7 @@ void ScrCoreCmd_WriteFlagMd(S8009E97C *arg0) {
 
 /* ---- functions from auto/text_8009ED18.c (same original file: merged) ---- */
 
-void ScrCoreCmd_Add(S8009ED18 *arg0) {
+void ScrCoreCmd_Add(T_ScrCoreCmd_Add_arg0 *arg0) {
  Variant a,b;
  s32 t=arg0->f38;
  if(arg0->f24==1 || t==1) {
@@ -976,18 +976,18 @@ void ScrCoreCmd_Add(S8009ED18 *arg0) {
  a.obj=0; a.value.f=x+y; a.type=1;
  arg0->f2BC|=0x80;
  ScrValue_Assign(&arg0->f29C, &a);
- if(&a.obj!=0 && a.obj!=0){S8009D888_obj *obj =a.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+ if(&a.obj!=0 && a.obj!=0){T_ScrCoreInst_LogCall_obj *obj =a.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
  } else {
  s32 x=VariantInt((Variant *)&arg0->f14);
  s32 y=VariantInt((Variant *)&arg0->f28);
  b.obj=0;b.value.i=x+y;b.type=0;
  arg0->f2BC|=0x80;
  ScrValue_Assign(&arg0->f29C, &b);
- if(&b.obj!=0 && b.obj!=0){S8009D888_obj *obj =b.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+ if(&b.obj!=0 && b.obj!=0){T_ScrCoreInst_LogCall_obj *obj =b.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
  }
 }
 
-void ScrCoreCmd_Sub(S8009ED18 *arg0) {
+void ScrCoreCmd_Sub(T_ScrCoreCmd_Add_arg0 *arg0) {
  Variant a,b;
  s32 t=arg0->f38;
  if(arg0->f24==1 || t==1) {
@@ -996,24 +996,24 @@ void ScrCoreCmd_Sub(S8009ED18 *arg0) {
  a.obj=0; a.value.f=x-y; a.type=1;
  arg0->f2BC|=0x80;
  ScrValue_Assign(&arg0->f29C, &a);
- if(&a.obj!=0 && a.obj!=0){S8009D888_obj *obj =a.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+ if(&a.obj!=0 && a.obj!=0){T_ScrCoreInst_LogCall_obj *obj =a.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
  } else {
  s32 x=VariantInt((Variant *)&arg0->f14);
  s32 y=VariantInt((Variant *)&arg0->f28);
  b.obj=0;b.value.i=x-y;b.type=0;
  arg0->f2BC|=0x80;
  ScrValue_Assign(&arg0->f29C, &b);
- if(&b.obj!=0 && b.obj!=0){S8009D888_obj *obj =b.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+ if(&b.obj!=0 && b.obj!=0){T_ScrCoreInst_LogCall_obj *obj =b.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
  }
 }
 
-void ScrCoreCmd_Mul(S8009ED18 *arg0) {
+void ScrCoreCmd_Mul(T_ScrCoreCmd_Add_arg0 *arg0) {
 M2C_UNK ScrValue_Assign(Variant *, Variant *);
 Variant *a = (Variant *)&arg0->f14;
 Variant *b = (Variant *)&arg0->f28;
 Variant v;
 Variant r;
-S8009D888_obj *obj;
+T_ScrCoreInst_LogCall_obj *obj;
 s32 count;
 s32 ta = arg0->f24;
 s32 tb = arg0->f38;
@@ -1032,7 +1032,7 @@ if(&r.obj!=NULL) { obj=r.obj; if(obj!=NULL) { count=obj->f8-1; obj->f8=count; if
 }
 }
 
-void ScrCoreCmd_Div(S8009ED18 *arg0) {
+void ScrCoreCmd_Div(T_ScrCoreCmd_Add_arg0 *arg0) {
  Variant c,a,b;
  s32 u;
  s32 t;
@@ -1042,27 +1042,27 @@ void ScrCoreCmd_Div(S8009ED18 *arg0) {
  c.obj=0; c.value.i=0; c.type=0;
  arg0->f2BC|=0x80;
  ScrValue_Assign(&arg0->f29C, &c);
- if(&c.obj!=0 && c.obj!=0){S8009D888_obj *obj =c.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+ if(&c.obj!=0 && c.obj!=0){T_ScrCoreInst_LogCall_obj *obj =c.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
  } else if(u==1 || t==1) {
  f32 x=VariantFloat((Variant *)&arg0->f14);
  f32 y=VariantFloat((Variant *)(&arg0->f28[0]));
  a.obj=0; a.value.f=x/y; a.type=1;
  arg0->f2BC|=0x80;
  ScrValue_Assign(&arg0->f29C, &a);
- if(&a.obj!=0 && a.obj!=0){S8009D888_obj *obj =a.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+ if(&a.obj!=0 && a.obj!=0){T_ScrCoreInst_LogCall_obj *obj =a.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
  } else {
  s32 x=VariantInt((Variant *)&arg0->f14);
  s32 y=VariantInt((Variant *)(&arg0->f28[0]));
  b.obj=0;b.value.i=x/y;b.type=0;
  arg0->f2BC|=0x80;
  ScrValue_Assign(&arg0->f29C, &b);
- if(&b.obj!=0 && b.obj!=0){S8009D888_obj *obj =b.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+ if(&b.obj!=0 && b.obj!=0){T_ScrCoreInst_LogCall_obj *obj =b.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
  }
 }
 
 #pragma push
 
-void ScrCoreCmd_Mod(S8009ED18 *arg0) {
+void ScrCoreCmd_Mod(T_ScrCoreCmd_Add_arg0 *arg0) {
 Variant a,b;
 s32 x,y,t=arg0->f38;
 if(arg0->f24!=0 || t!=0)goto zero;
@@ -1072,26 +1072,26 @@ zero:
 a.obj=0;a.value.i=0;a.type=0;
 arg0->f2BC|=0x80;
 ScrValue_Assign(&arg0->f29C, &a);
-if(&a.obj!=0 && a.obj!=0){S8009D888_obj *obj =a.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+if(&a.obj!=0 && a.obj!=0){T_ScrCoreInst_LogCall_obj *obj =a.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
 } else {
 x=VariantInt((Variant *)&arg0->f14);
 y=VariantInt((Variant *)(&arg0->f28[0]));
 b.obj=0;b.type=0;b.value.i=x%y;
 arg0->f2BC|=0x80;
 ScrValue_Assign(&arg0->f29C, &b);
-if(&b.obj!=0 && b.obj!=0){S8009D888_obj *obj =b.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+if(&b.obj!=0 && b.obj!=0){T_ScrCoreInst_LogCall_obj *obj =b.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
 }
 }
 
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-void ScrCoreCmd_Eq(S8009ED18 *arg0) {
+void ScrCoreCmd_Eq(T_ScrCoreCmd_Add_arg0 *arg0) {
 M2C_UNK ScrValue_Assign(Variant *,Variant *);
 s32 strcmp(s32,s32);
 Variant *a=(Variant*)&arg0->f14;
 Variant *b=(Variant*)&arg0->f28;
 Variant v,w,x;
-S8009D888_obj *obj;
+T_ScrCoreInst_LogCall_obj *obj;
 s32 count;
 s32 result;
 Variant *vp;
@@ -1117,13 +1117,13 @@ if(&x.obj!=NULL) { obj=x.obj; if(obj) { count=obj->f8-1;obj->f8=count;if(count==
 }
 }
 
-void ScrCoreCmd_Ne(S8009ED18 *arg0) {
+void ScrCoreCmd_Ne(T_ScrCoreCmd_Add_arg0 *arg0) {
 M2C_UNK ScrValue_Assign(Variant *,Variant *);
 s32 strcmp(s32,s32);
 Variant *a=(Variant*)&arg0->f14;
 Variant *b=(Variant*)&arg0->f28;
 Variant v,w,x;
-S8009D888_obj *obj;
+T_ScrCoreInst_LogCall_obj *obj;
 s32 count;
 s32 result;
 Variant *vp;
@@ -1149,7 +1149,7 @@ if(&x.obj!=NULL) { obj=x.obj; if(obj) { count=obj->f8-1;obj->f8=count;if(count==
 }
 }
 
-void ScrCoreCmd_Gt(S8009ED18 *arg0) {
+void ScrCoreCmd_Gt(T_ScrCoreCmd_Add_arg0 *arg0) {
  Variant a,b;
  Variant *vp;
  s32 t=arg0->f38;
@@ -1159,18 +1159,18 @@ void ScrCoreCmd_Gt(S8009ED18 *arg0) {
  a.obj=0; vp=&a; a.value.i=x>y; a.type=0;
  arg0->f2BC|=0x80;
  ScrValue_Assign(&arg0->f29C, vp);
- if(&vp->obj!=0 && vp->obj!=0){S8009D888_obj *obj =vp->obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+ if(&vp->obj!=0 && vp->obj!=0){T_ScrCoreInst_LogCall_obj *obj =vp->obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
  } else {
  s32 x=VariantInt((Variant *)&arg0->f14);
  s32 y=VariantInt((Variant *)&arg0->f28);
  vp=VariantInitInt(&b,x>y);
  arg0->f2BC|=0x80;
  ScrValue_Assign(&arg0->f29C, vp);
- if(&vp->obj!=0 && vp->obj!=0){S8009D888_obj *obj =vp->obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+ if(&vp->obj!=0 && vp->obj!=0){T_ScrCoreInst_LogCall_obj *obj =vp->obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
  }
 }
 
-void ScrCoreCmd_Lt(S8009ED18 *arg0) {
+void ScrCoreCmd_Lt(T_ScrCoreCmd_Add_arg0 *arg0) {
  Variant a,b;
 Variant *p;
  s32 t=arg0->f38;
@@ -1181,7 +1181,7 @@ Variant *p;
  a.obj=0; a.value.i=x<y; a.type=0;
  arg0->f2BC|=0x80;
 ScrValue_Assign(&arg0->f29C, p);
- if(&p->obj!=0 && a.obj!=0){S8009D888_obj *obj =a.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+ if(&p->obj!=0 && a.obj!=0){T_ScrCoreInst_LogCall_obj *obj =a.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
  } else {
  s32 x=VariantInt((Variant *)&arg0->f14);
  s32 y=VariantInt((Variant *)&arg0->f28);
@@ -1189,11 +1189,11 @@ ScrValue_Assign(&arg0->f29C, p);
  b.obj=0;b.value.i=x<y;b.type=0;
  arg0->f2BC|=0x80;
 ScrValue_Assign(&arg0->f29C, p);
- if(&p->obj!=0 && b.obj!=0){S8009D888_obj *obj =b.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+ if(&p->obj!=0 && b.obj!=0){T_ScrCoreInst_LogCall_obj *obj =b.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
  }
 }
 
-void ScrCoreCmd_Ge(S8009ED18 *arg0) {
+void ScrCoreCmd_Ge(T_ScrCoreCmd_Add_arg0 *arg0) {
  Variant a,b;
 Variant *p;
  s32 t=arg0->f38;
@@ -1204,7 +1204,7 @@ Variant *p;
  a.obj=0; a.value.i=x>=y; a.type=0;
  arg0->f2BC|=0x80;
 ScrValue_Assign(&arg0->f29C, p);
- if(&p->obj!=0 && a.obj!=0){S8009D888_obj *obj =a.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+ if(&p->obj!=0 && a.obj!=0){T_ScrCoreInst_LogCall_obj *obj =a.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
  } else {
  s32 x=VariantInt((Variant *)&arg0->f14);
  s32 y=VariantInt((Variant *)&arg0->f28);
@@ -1212,11 +1212,11 @@ ScrValue_Assign(&arg0->f29C, p);
  b.obj=0;b.value.i=x>=y;b.type=0;
  arg0->f2BC|=0x80;
 ScrValue_Assign(&arg0->f29C, p);
- if(&p->obj!=0 && b.obj!=0){S8009D888_obj *obj =b.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+ if(&p->obj!=0 && b.obj!=0){T_ScrCoreInst_LogCall_obj *obj =b.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
  }
 }
 
-void ScrCoreCmd_Le(S8009ED18 *arg0) {
+void ScrCoreCmd_Le(T_ScrCoreCmd_Add_arg0 *arg0) {
  Variant a,b;
  Variant *p;
  s32 t=arg0->f38;
@@ -1227,7 +1227,7 @@ void ScrCoreCmd_Le(S8009ED18 *arg0) {
  a.obj=0; a.value.i=x<=y; a.type=0;
  arg0->f2BC|=0x80;
  ScrValue_Assign(&arg0->f29C, p);
- if(&p->obj!=0 && a.obj!=0){S8009D888_obj *obj =a.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+ if(&p->obj!=0 && a.obj!=0){T_ScrCoreInst_LogCall_obj *obj =a.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
  } else {
  s32 x=VariantInt((Variant *)&arg0->f14);
  s32 y=VariantInt((Variant *)&arg0->f28);
@@ -1235,7 +1235,7 @@ void ScrCoreCmd_Le(S8009ED18 *arg0) {
  b.obj=0;b.value.i=x<=y;b.type=0;
  arg0->f2BC|=0x80;
  ScrValue_Assign(&arg0->f29C, p);
- if(&p->obj!=0 && b.obj!=0){S8009D888_obj *obj =b.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
+ if(&p->obj!=0 && b.obj!=0){T_ScrCoreInst_LogCall_obj *obj =b.obj;s32 n=obj->f8-1;obj->f8=n;if(n==0)IzFree(obj,0);}
  }
 }
 
@@ -1254,7 +1254,7 @@ void ScrCoreCmd_BitAnd(ScrCoreInst *arg0) {
     Variant v;
     f32 x, y;
     s32 r;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     V_fn_800A040C_arg0 *self = (V_fn_800A040C_arg0 *)arg0;
     if (arg0->f24 == 0) x = (f32)arg0->f14;
@@ -1288,7 +1288,7 @@ void ScrCoreCmd_BitOr(ScrCoreInst *arg0) {
     Variant v;
     f32 x, y;
     s32 result;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     V_fn_800A040C_arg0 *self = (V_fn_800A040C_arg0 *)arg0;
     if (arg0->f24==0) x=(f32)arg0->f14;
@@ -1401,7 +1401,7 @@ void ScrCoreCmd_Random(ScrCoreInst *arg0) {
     M2C_UNK IzFRand();
     s32 IzFtoI();
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
 
@@ -1439,7 +1439,7 @@ typedef struct V_fn_800A09F0_arg0 {
 } V_fn_800A09F0_arg0;
 void ScrCoreCmd_Abs(ScrCoreInst *arg0) {
 
-Variant v,v2; Variant *p; S8009D888_obj *obj; s32 count; f32 value; s32 iv;
+Variant v,v2; Variant *p; T_ScrCoreInst_LogCall_obj *obj; s32 count; f32 value; s32 iv;
     V_fn_800A09F0_arg0 *self = (V_fn_800A09F0_arg0 *)arg0;
 if(arg0->f24==1) {
 if(arg0->f24==0) value=(f32)arg0->f14; else if(arg0->f24==1) value=self->f14; else value=0.0f;
@@ -1462,7 +1462,7 @@ if((s32)&p->obj != 0) { obj=v2.obj; if((s32)obj != 0) { count=obj->f8-1; obj->f8
 void ScrCoreCmd_Not(ScrCoreInst *arg0) {
 Variant v, v2;
 s32 value;
-S8009D888_obj *obj;
+T_ScrCoreInst_LogCall_obj *obj;
 s32 count;
 if (arg0->f24==0) {
 if (arg0->f24==0) value=arg0->f14;
@@ -1488,7 +1488,7 @@ void ScrCoreCmd_And(ScrCoreInst *arg0) {
 Variant v, v2;
 s32 value;
 u32 value2;
-S8009D888_obj *obj;
+T_ScrCoreInst_LogCall_obj *obj;
 s32 count;
     V_fn_800A040C_arg0 *self = (V_fn_800A040C_arg0 *)arg0;
 if (arg0->f24==0 || arg0->f28.type==0) {
@@ -1520,7 +1520,7 @@ void ScrCoreCmd_Or(ScrCoreInst *arg0) {
 Variant v, v2;
 s32 value;
 u32 value2;
-S8009D888_obj *obj;
+T_ScrCoreInst_LogCall_obj *obj;
 s32 count;
     V_fn_800A040C_arg0 *self = (V_fn_800A040C_arg0 *)arg0;
 if (arg0->f24==0 || arg0->f28.type==0) {
@@ -1552,7 +1552,7 @@ void ScrCoreCmd_Xor(ScrCoreInst *arg0) {
 Variant v, v2;
 s32 value;
 u32 value2;
-S8009D888_obj *obj;
+T_ScrCoreInst_LogCall_obj *obj;
 s32 count;
     V_fn_800A040C_arg0 *self = (V_fn_800A040C_arg0 *)arg0;
 if (arg0->f24==0 || arg0->f28.type==0) {
@@ -1588,7 +1588,7 @@ void ScrCoreCmd_Sin(ScrCoreInst *arg0) {
     f32 IzSinIdx(s32, f32);
 
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     f32 value;
     f32 scaled;
@@ -1625,7 +1625,7 @@ void ScrCoreCmd_Cos(ScrCoreInst *arg0) {
     f32 IzCosIdx(s32, f32);
 
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     f32 value;
     f32 scaled;
@@ -1660,7 +1660,7 @@ void ScrCoreCmd_Sqrt(ScrCoreInst *arg0) {
 
 f32 IzFSqrt(f32);
 Variant v,v2;
-S8009D888_obj *obj;
+T_ScrCoreInst_LogCall_obj *obj;
 s32 count;
 f32 value;
 if(arg0->f24==0) value=(f32)arg0->f14;
@@ -1682,7 +1682,7 @@ void ScrCoreCmd_Jump(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
     s32 result;
@@ -1727,7 +1727,7 @@ void ScrCoreCmd_If(ScrCoreInst *arg0) {
 extern const struct Pool_lbl_803B8BCC lbl_803B8BCC;
 void IzWarning(const char *, ...);
 Variant v;
-S8009D888_obj *obj;
+T_ScrCoreInst_LogCall_obj *obj;
 s32 count,value,result;
     V_fn_800A040C_arg0 *self = (V_fn_800A040C_arg0 *)arg0;
 if(arg0->f24==0) value=arg0->f14; else if(arg0->f24==1) value=(s32)self->f14; else value=0;
@@ -1749,7 +1749,7 @@ void ScrCoreCmd_Switch(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
     s32 result;
@@ -1800,7 +1800,7 @@ void ScrCoreCmd_Call(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
     s32 result;
@@ -1852,7 +1852,7 @@ void ScrCoreCmd_Return(ScrCoreInst *arg0) {
     M2C_UNK GnkErrorf(const char *, ...);
     extern char lbl_803EBF94[];
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 *stack;
 
@@ -1888,9 +1888,9 @@ Variant v,v2;
 s32 name;
 VariantObj *str;
 Variant *entry;
-T_fn_800A1868_p *p;
+T_ScrCoreCmd_Module_p *p;
 s32 i;
-S8009D888_obj *obj;
+T_ScrCoreInst_LogCall_obj *obj;
 s32 count;
 if(arg0->f24!=2) name=(s32)lbl_8056ED60;
 else { str=arg0->f14_v.obj_r; if(str!=NULL)name=(s32)str->fC;else name=gIzEmptyString; }
@@ -1921,11 +1921,11 @@ void ScrCoreCmd_Thread(ScrCoreInst *arg0) {
     M2C_UNK ScrHandle_WriteFlag(s32, s32, s32, void *);
     s32 name;
     VariantObj *str;
-    S800A19D4_q *q;
+    T_ScrCoreCmd_Thread_q *q;
     ScrCoreInst_f294 *p;
     s32 b;
     s32 a;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     Variant *entry;
     ScrProcess *obj2;
     void *id;
@@ -2002,8 +2002,8 @@ s32 ScrSystem_Get(void);
 void *ScrSystem_FindProcess(s32,s32);
 Variant v,v2;
 s32 value;
-S800A1B64_p *p;
-S8009D888_obj *obj;
+T_ScrCoreCmd_DeleteThread_p *p;
+T_ScrCoreInst_LogCall_obj *obj;
 s32 count;
 if(arg0->f24==0)value=arg0->f14;
 else if(arg0->f24==1)value=(s32)arg0->f14_v.value.f;
@@ -2029,7 +2029,7 @@ s32 ScrSystem_Get(void);
 void *ScrSystem_FindProcess(s32,s32);
 Variant v,v2;
 s32 value;
-S8009D888_obj *obj;
+T_ScrCoreInst_LogCall_obj *obj;
 s32 count;
 if(arg0->f24==0) value=arg0->f14;
 else if(arg0->f24==1) value=(s32)arg0->f14_v.value.f;
@@ -2056,10 +2056,10 @@ void ScrCoreCmd_StopReqThread(ScrCoreInst *arg0) {
     s32 ScrSystem_Get();
     void *ScrSystem_FindProcess(s32, s32);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
-    T_fn_800A1DC0_p *p;
+    T_ScrCoreCmd_StopReqThread_p *p;
 
     if (arg0->f24 == 0) {
         value = arg0->f14;
@@ -2092,7 +2092,7 @@ void ScrCoreCmd_StopReqThread(ScrCoreInst *arg0) {
 void ScrCoreCmd_CheckStopReqThread(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
 
@@ -2119,7 +2119,7 @@ void ScrCoreCmd_WaitThread(ScrCoreInst *arg0) {
     s32 ScrSystem_Get();
     void *ScrSystem_FindProcess(s32, s32);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
 
@@ -2160,7 +2160,7 @@ void ScrCoreCmd_Synch(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
 
     arg0->f2BC |= 0x20;
@@ -2193,9 +2193,9 @@ void ScrCoreCmd_0081(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
-    S800A19D4_q *owner;
+    T_ScrCoreCmd_Thread_q *owner;
 
     owner = arg0->f294->f650;
     if (owner != NULL) {
@@ -2221,9 +2221,9 @@ void ScrCoreCmd_0081(ScrCoreInst *arg0) {
 void ScrCoreCmd_0080(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
-    S800A19D4_q *owner;
+    T_ScrCoreCmd_Thread_q *owner;
 
     owner = arg0->f294->f650;
     if (owner != NULL) {
@@ -2253,7 +2253,7 @@ void ScrCoreCmd_InitMetrics(ScrCoreInst *arg0) {
     ScrFlag *ScrFlag_Get(void);
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
 
     ScrBitArray_Clear(&ScrFlag_Get()->f4C);
@@ -2278,7 +2278,7 @@ void ScrCoreCmd_InitMetricsOne(ScrCoreInst *arg0) {
     ScrFlag *ScrFlag_Get(void);
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     s32 value;
     ScrFlag *param;
@@ -2312,7 +2312,7 @@ void ScrCoreCmd_InitMetricsOne(ScrCoreInst *arg0) {
 void ScrCoreCmd_GetArgNum(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     Variant v;
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
 
     v.value.i = arg0->f294->f660;
@@ -2354,7 +2354,7 @@ void *ScrCoreModule_CreateInstance(void) {
     extern M2C_UNK Variant_dtor[];
     extern M2C_UNK ScrInst_vtbl[7];
     extern void *ScrCoreInst_vtbl[];
-    S800A23A8_temp_r3 *temp_r3;
+    T_ScrCoreModule_CreateInstance_temp_r3 *temp_r3;
 
     temp_r3 = GnkNew(0x2C0);
     if (temp_r3 != NULL) {
@@ -2374,7 +2374,7 @@ void *ScrCoreInst_dtor(Obj *arg0, s32 arg1) {
     void GnkDelete();
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
     M2C_UNK Variant_dtor();
-    S8009D888_obj *obj;
+    T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     void **temp;
 

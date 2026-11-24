@@ -80,7 +80,7 @@ typedef struct TPushStringArg801FD_q {
     struct V_AdvClickCursor_Phase2Pre_arg0_f50 *f50; \
     struct V_AdvClickCursor_Phase2Pre_arg0_f54 *f54;
 typedef struct AdvClickCursor { Obj80409DF0_MEMBERS } AdvClickCursor;
-/* Obj80409E28: vtable lbl_80409E28 (auto/text_801FC3FC.c) */
+/* Obj80409E28: vtable AdvClick_CmdStart_pmf (auto/text_801FC3FC.c) */
 #define Obj80409E28_MEMBERS \
     u8 p0[0x58]; \
     s32 f58; \
@@ -90,7 +90,7 @@ typedef struct AdvClickCursor { Obj80409DF0_MEMBERS } AdvClickCursor;
     s32 f2EC; \
     void *f2F0;
 typedef struct Obj80409E28 { Obj80409E28_MEMBERS } Obj80409E28;
-/* Obj80409E40: vtable lbl_80409E40 (auto/text_801FC3FC.c) */
+/* Obj80409E40: vtable AdvClick_CmdLoadHsl_pmf (auto/text_801FC3FC.c) */
 #define Obj80409E40_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -110,7 +110,7 @@ typedef struct Obj80409E28 { Obj80409E28_MEMBERS } Obj80409E28;
     u8 pC0[0x28]; \
     s32 fE8;
 typedef struct Obj80409E40 { Obj80409E40_MEMBERS } Obj80409E40;
-/* Obj80409E4C: vtable lbl_80409E4C (auto/text_801FC3FC.c) */
+/* Obj80409E4C: vtable AdvClick_CmdCursor_pmf (auto/text_801FC3FC.c) */
 #define Obj80409E4C_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -171,10 +171,10 @@ extern const char lbl_80574610[4] = "";
 extern void *AdvClick_CommandTable[0x1A];
 extern void *AdvClick_vtbl[0x10];
 extern void *AdvClickCursor_vtbl[0xE];
-extern void *lbl_80409E28[0x3];
-extern void *lbl_80409E34[0x3];
-extern void *lbl_80409E40[0x3];
-extern void *lbl_80409E4C[0x3];
+extern void *AdvClick_CmdStart_pmf[0x3];
+extern void *AdvClick_CmdStop_pmf[0x3];
+extern void *AdvClick_CmdLoadHsl_pmf[0x3];
+extern void *AdvClick_CmdCursor_pmf[0x3];
 
 void *IzHslElement_AddChild(void *);
 void IzFree(void *, s32);
@@ -1305,16 +1305,16 @@ extern void IzTask_Slot30();
 void *AdvClick_CommandTable[0x1A] = { (void *)0x00000001, (void *)&lbl_805745F0, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)&lbl_805745F8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)&lbl_80574600, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x100A1000, (void *)&lbl_80574608, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_80574610, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 void *AdvClick_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvClick_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)AdvClick_SaveHsl, (void *)MrsUnit_PrintStatus };
 void *AdvClickCursor_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvClickCursor_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvClickCursor_Phase2Pre, (void *)IzTask_Phase2Post, (void *)AdvClickCursor_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
-void *lbl_80409E28[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_CmdStart };
-void *lbl_80409E34[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_CmdStop };
-void *lbl_80409E40[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_CmdLoadHsl };
-void *lbl_80409E4C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_CmdCursor };
+void *AdvClick_CmdStart_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_CmdStart };
+void *AdvClick_CmdStop_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_CmdStop };
+void *AdvClick_CmdLoadHsl_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_CmdLoadHsl };
+void *AdvClick_CmdCursor_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_CmdCursor };
 void AdvClick_SInit(void) {
     extern const V3_1FE4FC lbl_803C9750;
-    (*(Tbl_1FE4FC *)AdvClick_CommandTable).entries[0].v = (*(V3_1FE4FC *)lbl_80409E28);
-    (*(Tbl_1FE4FC *)AdvClick_CommandTable).entries[1].v = (*(V3_1FE4FC *)lbl_80409E34);
-    (*(Tbl_1FE4FC *)AdvClick_CommandTable).entries[2].v = (*(V3_1FE4FC *)lbl_80409E40);
-    (*(Tbl_1FE4FC *)AdvClick_CommandTable).entries[3].v = (*(V3_1FE4FC *)lbl_80409E4C);
+    (*(Tbl_1FE4FC *)AdvClick_CommandTable).entries[0].v = (*(V3_1FE4FC *)AdvClick_CmdStart_pmf);
+    (*(Tbl_1FE4FC *)AdvClick_CommandTable).entries[1].v = (*(V3_1FE4FC *)AdvClick_CmdStop_pmf);
+    (*(Tbl_1FE4FC *)AdvClick_CommandTable).entries[2].v = (*(V3_1FE4FC *)AdvClick_CmdLoadHsl_pmf);
+    (*(Tbl_1FE4FC *)AdvClick_CommandTable).entries[3].v = (*(V3_1FE4FC *)AdvClick_CmdCursor_pmf);
     (*(Tbl_1FE4FC *)AdvClick_CommandTable).entries[4].v = lbl_803C9750;
 }
 

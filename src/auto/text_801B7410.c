@@ -207,7 +207,7 @@ static inline BOOL Actor_fn_801C113C_Is0(SlgUnitEntGun *arg0) {
 
 #pragma cplusplus on
 #include "cpp/SlgUnit.hpp"
-typedef struct Str803C3518 { char s0[0x1E]; char s1E[0x1A]; } Str803C3518; /* lbl_803C3518: string pool, one object */
+typedef struct Str803C3518 { char s0[0x1E]; char s1E[0x1A]; } Str803C3518; /* SlgMsgRouterStrings: string pool, one object */
 
 extern "C" Ret801C8D28 SlgUnit_UpdateTransform(void *);
 
@@ -265,7 +265,7 @@ void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 void * fn_8019F630(void *arg0, s32 arg1);
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 
 f32 IzSegmentDistance(s32,s32,void*,void*);
 
@@ -1449,7 +1449,7 @@ void *SlgMsgRouter_ctor(SlgMsgRouter *arg0, s32 arg1) {
     extern u8 IzBase_vtbl[16];
     
     extern s32 gSlgMsgRouter;
-    extern const Str803C3518 lbl_803C3518;
+    extern const Str803C3518 SlgMsgRouterStrings;
     M2C_UNK GnkPrintf(const char *, ...);
 
     arg0->f10 = IzBase_vtbl;
@@ -1463,7 +1463,7 @@ void *SlgMsgRouter_ctor(SlgMsgRouter *arg0, s32 arg1) {
     arg0->f0 = 0x524D5553;
     gSlgMsgRouter = (s32) arg0;
     IzMemSet(&arg0->f28, 0, 0x20);
-    GnkPrintf(lbl_803C3518.s0);
+    GnkPrintf(SlgMsgRouterStrings.s0);
     return arg0;
 }
 
@@ -1472,7 +1472,7 @@ void *SlgMsgRouter_dtor(SlgMsgRouter *arg0, s32 arg1) {
     M2C_UNK GnkPrintf(const char *, ...);
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     extern s32 gSlgMsgRouter;
-    extern const Str803C3518 lbl_803C3518;
+    extern const Str803C3518 SlgMsgRouterStrings;
     
     extern u8 IzBase_vtbl[];
     T_fn_801B9A90_node *next;
@@ -1489,7 +1489,7 @@ void *SlgMsgRouter_dtor(SlgMsgRouter *arg0, s32 arg1) {
         }
         gSlgMsgRouter = 0;
         arg0->f44 = 0;
-        GnkPrintf(lbl_803C3518.s1E);
+        GnkPrintf(SlgMsgRouterStrings.s1E);
         SlgMsgNode_dtor((void *) ((s32)&arg0->f14), 0);
         if (arg0 != NULL) {
             arg0->f10 = IzBase_vtbl;
@@ -1511,7 +1511,7 @@ void fn_801CAC58(void *arg0);
 
 void fn_801CDD3C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 
-const Str803C3518 lbl_803C3518 = { "[SLG][MsgRouter] Initialized.", "[SLG][MsgRouter] Release." };
+const Str803C3518 SlgMsgRouterStrings = { "[SLG][MsgRouter] Initialized.", "[SLG][MsgRouter] Release." };
 
 s8 lbl_80570000 = 0;
 /* 8-aligned: another original file's .sbss/.bss starts here (this unit holds several files) */

@@ -1066,8 +1066,8 @@ void SysOptionApply(s32 arg0) {
     s32 SysOptionGetSoundMode(void);
     void fn_800097E0(s32);
     s32 fn_80009854(void);
-    void fn_800098F4(s32);
-    s32 fn_8000997C(void);
+    void SysOptionSetVibration(s32);
+    s32 SysOptionGetVibration(void);
     void SysOptionSetRingtone(s32);
     s32 SysOptionGetRingtone(void);
     M2C_UNK GetInstance__Q44nw4r3snd6detail9AxManagerFv();
@@ -1095,7 +1095,7 @@ void SysOptionApply(s32 arg0) {
         var_r29 = fn_80009614();
         var_r28 = SysOptionGetSoundMode();
         var_r27 = fn_80009854();
-        var_r26 = fn_8000997C();
+        var_r26 = SysOptionGetVibration();
         var_r25 = SysOptionGetRingtone();
     }
     fn_80009360(var_r31);
@@ -1103,7 +1103,7 @@ void SysOptionApply(s32 arg0) {
     fn_80009598(var_r29);
     SysOptionSetSoundMode(var_r28);
     fn_800097E0(var_r27);
-    fn_800098F4(var_r26);
+    SysOptionSetVibration(var_r26);
     SysOptionSetRingtone(var_r25);
 }
 
@@ -1410,7 +1410,7 @@ s32 fn_80009854(void) {
     return result != 0;
 }
 
-void fn_800098F4(s32 arg0) {
+void SysOptionSetVibration(s32 arg0) {
     M2C_UNK ScrWriteFlag(s32, s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK GnuVibSetEnable(s32);
@@ -1437,7 +1437,7 @@ void fn_800098F4(s32 arg0) {
     GnuVibSetEnable(flag == 0);
 }
 
-s32 fn_8000997C(void) {
+s32 SysOptionGetVibration(void) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;

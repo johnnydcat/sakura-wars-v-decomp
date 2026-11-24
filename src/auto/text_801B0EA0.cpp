@@ -337,7 +337,7 @@ void SlgLight_ClearLights(void);
 
 void fn_8019B310(void);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 M2C_UNK SlgCollisionObj_ctor2(void *, s32);
 
@@ -485,7 +485,7 @@ s32 SlgUnit_SetMdlNumber(S_Motion_SegApplyFloats_801B0EA0 *arg0, s32 arg1, s32 a
     void SlgUnit_SetMotion(S801B27DC *, s32);
     void *SlgUnit_CreateAbkAttached(void *, void *, s32, void *);
     M2C_UNK GnkErrorf(char *, ...);
-    extern char lbl_803C3450[];
+    extern char SlgUnitSetMdlNumberStrings[];
     
     s32 sel;
     u32 id;
@@ -584,7 +584,7 @@ s32 SlgUnit_SetMdlNumber(S_Motion_SegApplyFloats_801B0EA0 *arg0, s32 arg1, s32 a
     for (j = 0, off = 0; j < arg0->f1B0; off += 0xC, j++) {
         obj = (HyObject *)*(void **)(((u8 *)arg0->f1AC) + off);
         if (obj != NULL) {
-            ((Obj803DFE00V *)obj)->m803ABC68();
+            ((GnkTaskV *)obj)->m803ABC68();
             *(void **)(((u8 *)arg0->f1AC) + off) = NULL;
         }
     }
@@ -651,7 +651,7 @@ s32 SlgUnit_SetMdlNumber(S_Motion_SegApplyFloats_801B0EA0 *arg0, s32 arg1, s32 a
     }
     return 1;
 fail:
-    GnkErrorf(lbl_803C3450, arg0->f90, id);
+    GnkErrorf(SlgUnitSetMdlNumberStrings, arg0->f90, id);
     return 0;
 }
 
@@ -1140,7 +1140,7 @@ void fn_801B2E58(S800F4BA8 *arg0) {
 void * SlgUnit_CreateAbkAttached(void *arg0, void *arg1, s32 arg2, void *arg3);
 
 __declspec(section ".rodata") struct V4 lbl_803C3430[2] = { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f } };
-__declspec(section ".rodata") char lbl_803C3450[54] = "[Error][SLG] Illigal mdl number.\n  UnitId:%d MdlId:%d";
+__declspec(section ".rodata") char SlgUnitSetMdlNumberStrings[54] = "[Error][SLG] Illigal mdl number.\n  UnitId:%d MdlId:%d";
 
 s8 lbl_8056FFF0 = 0;
 

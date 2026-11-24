@@ -15,12 +15,12 @@ extern "C" {
 /* S801F0300: first parameter of AmvFile_IsIniLoaded; merged: S801F0678, S801F072C */
 typedef struct S801F0300 {
     u8 p0[0x38];
-    struct Obj803DFE00V *f38;
+    struct GnkTaskV *f38;
 } S801F0300;
 /* S801F0328: first parameter of AmvFile_IsMapLoaded; merged: S801F0698, S801F077C */
 typedef struct S801F0328 {
     u8 p0[0x3C];
-    struct Obj803DFE00V *f3C;
+    struct GnkTaskV *f3C;
 } S801F0328;
 /* AmvFile: vtable AmvFile_vtbl (auto/text_801F0194.c); ctor/dtor AmvFile_ctor, AmvFile_dtor; alloc size 0x4C */
 typedef struct AmvFile {
@@ -30,9 +30,9 @@ typedef struct AmvFile {
     void *f10;
     u8 p14[0x20];
     s32 f34;
-    Obj803DFE00V *f38;
-    Obj803DFE00V *f3C;
-    union { struct { s32 f40; s32 f44; s32 f48; }; void *f40_1[3]; Obj803DFE00V *f40_v[3]; s32 f40_i[3]; };
+    GnkTaskV *f38;
+    GnkTaskV *f3C;
+    union { struct { s32 f40; s32 f44; s32 f48; }; void *f40_1[3]; GnkTaskV *f40_v[3]; s32 f40_i[3]; };
 } AmvFile;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_AmvFile_GetPuppetFile_temp_r3 T_AmvFile_GetPuppetFile_temp_r3;
@@ -101,7 +101,7 @@ void *AmvFile_ctor(AmvFile *arg0, s32 arg1) {
 
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void *AmvFile_dtor(AmvFile *arg0, s32 arg1) {
-    Obj803DFE00V *obj;
+    GnkTaskV *obj;
     s32 offset;
     s32 i;
     if (arg0 != NULL) {
@@ -117,10 +117,10 @@ void *AmvFile_dtor(AmvFile *arg0, s32 arg1) {
             arg0->f3C = 0;
         }
         for (i = 0, offset = 0; i < 3; i++, offset += 4) {
-            obj = *(Obj803DFE00V **)((u8 *)arg0->f40_v + offset);
+            obj = *(GnkTaskV **)((u8 *)arg0->f40_v + offset);
             if (obj != NULL) {
                 obj->m800074F8();
-                *(Obj803DFE00V **)((u8 *)arg0->f40_v + offset) = 0;
+                *(GnkTaskV **)((u8 *)arg0->f40_v + offset) = 0;
             }
         }
         GnkTask_dtor(arg0, 0);
@@ -131,7 +131,7 @@ void *AmvFile_dtor(AmvFile *arg0, s32 arg1) {
 #pragma opt_strength_reduction reset
 
 s32 AmvFile_IsIniLoaded(S801F0300 *arg0) {
-    Obj803DFE00V *temp_r3;
+    GnkTaskV *temp_r3;
 
     temp_r3 = arg0->f38;
     if ((temp_r3 == NULL) || (temp_r3->f4 & 0x80000000)) {
@@ -141,7 +141,7 @@ s32 AmvFile_IsIniLoaded(S801F0300 *arg0) {
 }
 
 s32 AmvFile_IsMapLoaded(S801F0328 *arg0) {
-    Obj803DFE00V *temp_r3;
+    GnkTaskV *temp_r3;
 
     temp_r3 = arg0->f3C;
     if ((temp_r3 != NULL) && (temp_r3->f4 & 0x80000000)) {
@@ -174,7 +174,7 @@ void AmvFile_LoadIni(AmvFile *arg0) {
         if (var_r3 != 0) {
             var_r3 = GnuFile_ctor(var_r3, arg0, AmvFile_Strings.s0, AmvIniFileName, 0, 0, 0);
         }
-        arg0->f38 = (Obj803DFE00V *)var_r3;
+        arg0->f38 = (GnkTaskV *)var_r3;
     }
 }
 
@@ -192,15 +192,15 @@ void AmvFile_LoadMap(AmvFile *arg0,s32 arg1){
  case 0:{
  s32 p=GnkTask_New(0x168);
  if(p) p=GnuFile_ctor(p,arg0,AmvFile_Strings.s0,AmvMapDayFiles[arg1],0,0,0);
- arg0->f3C=(Obj803DFE00V *)p;break;}
+ arg0->f3C=(GnkTaskV *)p;break;}
 case 1:{
  s32 p=GnkTask_New(0x168);
  if(p) p=GnuFile_ctor(p,arg0,AmvFile_Strings.s0,AmvMapNightFiles[arg1],0,0,0);
- arg0->f3C=(Obj803DFE00V *)p;break;}
+ arg0->f3C=(GnkTaskV *)p;break;}
 case 2:{
  s32 p=GnkTask_New(0x168);
  if(p) p=GnuFile_ctor(p,arg0,AmvFile_Strings.s0,AmvMapFogFiles[arg1],0,0,0);
- arg0->f3C=(Obj803DFE00V *)p;break;}
+ arg0->f3C=(GnkTaskV *)p;break;}
  default:arg0->f3C=0;GnkTagErrorf(arg0,AmvFile_Strings.s2E);break;
  }
  if(arg0->f3C)GnkTagPrintf(arg0,AmvFile_Strings.s41,arg1,kind);
@@ -226,7 +226,7 @@ void AmvFile_LoadPuppet(AmvFile *arg0, s32 arg1, s32 arg2) {
 }
 
 void *AmvFile_GetIniFile(S801F0300 *arg0) {
-    Obj803DFE00V *temp_r3;
+    GnkTaskV *temp_r3;
 
     temp_r3 = arg0->f38;
     if ((temp_r3 == NULL) || !(temp_r3->f4 & 0x20000000)) {
@@ -236,7 +236,7 @@ void *AmvFile_GetIniFile(S801F0300 *arg0) {
 }
 
 void *AmvFile_GetMapFile(S801F0328 *arg0) {
-    Obj803DFE00V *temp_r3;
+    GnkTaskV *temp_r3;
 
     temp_r3 = arg0->f3C;
     if ((temp_r3 == NULL) || !(temp_r3->f4 & 0x20000000)) {
@@ -260,7 +260,7 @@ void *AmvFile_GetPuppetFile(AmvFile *arg0, s32 arg1) {
 }
 
 void AmvFile_ReleaseIni(S801F0300 *arg0) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     child = (arg0->f38);
     if (child != NULL) {
@@ -270,7 +270,7 @@ void AmvFile_ReleaseIni(S801F0300 *arg0) {
 }
 
 void AmvFile_ReleaseMap(S801F0328 *arg0) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     child = (arg0->f3C);
     if (child != NULL) {
@@ -279,7 +279,7 @@ void AmvFile_ReleaseMap(S801F0328 *arg0) {
     }
 }
 
-typedef struct T_AmvFile_GetPuppetFile_a_2 { u8 p0[0x40]; union { Obj803DFE00V *f40[1]; s32 f40_1[1]; }; } T_AmvFile_GetPuppetFile_a_2;
+typedef struct T_AmvFile_GetPuppetFile_a_2 { u8 p0[0x40]; union { GnkTaskV *f40[1]; s32 f40_1[1]; }; } T_AmvFile_GetPuppetFile_a_2;
 void AmvFile_ReleasePuppets(T_AmvFile_GetPuppetFile_a_2 *arg0) {
     s32 zero;
     s32 i;

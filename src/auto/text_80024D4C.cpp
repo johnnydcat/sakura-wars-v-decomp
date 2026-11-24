@@ -112,7 +112,7 @@ static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
 M2C_UNK IzHeap_Free(s32, void *, s32);
 
-static inline void DeleteObj10(Obj803DFE00V *p) { delete p; } 
+static inline void DeleteObj10(GnkTaskV *p) { delete p; } 
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor(void *);
@@ -232,8 +232,8 @@ M2C_UNK AbkAction122_FreeWork(AbkAction122 *arg0, void *unused1);
 M2C_UNK AbkAction122_FreeWork(AbkAction122 *arg0, void *unused1) {
  M2C_UNK IzHeap_Free(s32,void *,s32);
  extern s32 gAbkWorkHeap;
- Obj803DFE00V *q;
- q=(Obj803DFE00V *)arg0->f90; if(q!=0){DeleteObj10(q);arg0->f90 = 0;}
+ GnkTaskV *q;
+ q=(GnkTaskV *)arg0->f90; if(q!=0){DeleteObj10(q);arg0->f90 = 0;}
  if(arg0->f8C!=0){IzHeap_Free(gAbkWorkHeap,arg0->f8C,0);arg0->f8C=0;}
  if(arg0->f88!=0){IzHeap_Free(gAbkWorkHeap,arg0->f88,0);arg0->f88=0;}
  if(arg0->f84!=0){IzHeap_Free(gAbkWorkHeap,arg0->f84,0);arg0->f84=0;}

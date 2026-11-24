@@ -270,7 +270,7 @@ void SlgUnitStateAreaMove_Kill(SlgUnitStateAreaMove *arg0) {
 }
 
 void SlgUnitStateAreaMove_ReleaseResource(SlgUnitStateAreaMove *arg0) {
-    Obj803DFE00V *owned;
+    GnkTaskV *owned;
     DelObj4 *owned4;
 
     Actor_fn_801B3A84(arg0->f4C, 0x39);
@@ -279,7 +279,7 @@ void SlgUnitStateAreaMove_ReleaseResource(SlgUnitStateAreaMove *arg0) {
     Actor_fn_801B3A84(arg0->f4C, 0x3C);
     GnuMdlInfo_DetachGro3(arg0->f4C->f21C, 8);
     GnuMdlInfo_DetachData(arg0->f4C->f21C, 8);
-    owned = (Obj803DFE00V *)(arg0->f4C)->f228;
+    owned = (GnkTaskV *)(arg0->f4C)->f228;
     if (owned != NULL) {
         delete owned;
         arg0->f4C->f228 = (s32)NULL;
@@ -855,7 +855,7 @@ void SlgMain_ChangeField(void *arg0, s32 arg1, s32 arg2);
 
 void SlgFade_Start(s32 arg0, s32 arg1, f32 farg0);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 Ret801C3E70 fn_801C3E70(void *);
 

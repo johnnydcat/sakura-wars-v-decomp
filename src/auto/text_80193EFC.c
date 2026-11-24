@@ -85,5 +85,5 @@ static void fn_80197728(S_fn_80197728_80193EFC *arg0) {
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 

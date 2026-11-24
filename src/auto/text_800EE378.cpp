@@ -68,7 +68,7 @@ static inline s32 PadRepeat(u64 mask) {
 M2C_UNK GnkTagErrorf(s32, void *, ...);
 M2C_UNK MrsUnit_dtor(void *, s32);
 
-M2C_UNK fn_8001B480(void *, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
 
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 M2C_UNK GnkMainHeapFree(s32, s32);
@@ -159,17 +159,17 @@ void *LdSoundViewer_ctor(LdSoundViewer *arg0) {
 
 void *LdSoundViewer_dtor(LdSoundViewer *arg0, s32 arg1) {
 
-Obj803DFE00V *p;
-Obj803DFE00V *q;
+GnkTaskV *p;
+GnkTaskV *q;
 if(arg0) {
-p=((Obj803DFE00V *)arg0->f98);
+p=((GnkTaskV *)arg0->f98);
 arg0->f10=((u8 *)LdSoundViewer_vtbl);
 if(p) {delete p; arg0->f98=0;}
-q=((Obj803DFE00V *)arg0->f94);
+q=((GnkTaskV *)arg0->f94);
 if(q) {q->m800074F8(); arg0->f94=0;}
-q=((Obj803DFE00V *)arg0->fA0);
+q=((GnkTaskV *)arg0->fA0);
 if(q) {q->m800074F8(); arg0->fA0=0;}
-q=((Obj803DFE00V *)arg0->f9C);
+q=((GnkTaskV *)arg0->f9C);
 if(q) {q->m800074F8(); arg0->f9C=0;}
 if(arg0->fA4) {GnkMainHeapFree(arg0->fA4,0); arg0->fA4=0;}
 GnuTextParts_dtor(&arg0->f5A8,-1);
@@ -268,7 +268,7 @@ void LdSoundViewer_SetPageText(LdSoundViewer *arg0) {
 void LdSoundViewer_MoveCursor(LdSoundViewer *arg0, s32 arg1) {
     LdSoundViewer *self = (LdSoundViewer *)arg0;
     M2C_UNK SysRequestAdvSE(s32, s32, s32);
-    M2C_UNK fn_8001B480(void *, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
     void LdSoundViewer_UpdateTrackTexts(LdSoundViewer *, s32);
     u32 temp_r31;
     s32 temp_r5;
@@ -290,11 +290,11 @@ void LdSoundViewer_MoveCursor(LdSoundViewer *arg0, s32 arg1) {
     } while (temp_r0 < 0 || (u32) temp_r0 >= 0x24);
     SysRequestAdvSE(8, 0, 0);
     if (arg0->f98->f120 != 0) {
-        fn_8001B480(arg0->f98->f120, temp_r31 + 1, 0, 0);
+        AbkPlayer_SetCurrentMomlistId(arg0->f98->f120, temp_r31 + 1, 0, 0);
     }
     temp_r4 = arg0->f6C0 + 1;
     if (arg0->f98->f120 != 0) {
-        fn_8001B480(arg0->f98->f120, temp_r4, 0, 1);
+        AbkPlayer_SetCurrentMomlistId(arg0->f98->f120, temp_r4, 0, 1);
     }
     LdSoundViewer_UpdateTrackTexts(arg0, 1);
 }
@@ -368,11 +368,11 @@ void LdSoundViewer_CmdSetup(LdSoundViewer *arg0) {
         arg0->fA4 = GnkMainHeapAlloc(GnuChunkDecoder_GetSize(arg0->fA0), 0);
         IzMemCopy(arg0->fA4, GnuChunkDecoder_GetBuffer(arg0->fA0), GnuChunkDecoder_GetSize(arg0->fA0));
         if (arg0->f9C != 0) {
-            ((Obj803DFE00V *)arg0->f9C)->m800074F8();
+            ((GnkTaskV *)arg0->f9C)->m800074F8();
             arg0->f9C = 0;
         }
         if (arg0->fA0 != 0) {
-            ((Obj803DFE00V *)arg0->fA0)->m800074F8();
+            ((GnkTaskV *)arg0->fA0)->m800074F8();
             arg0->fA0 = 0;
         }
         for (i = 0; i < 8; i++) {
@@ -393,7 +393,7 @@ typedef struct V_LdSoundViewer_CmdExecute_q {
 } V_LdSoundViewer_CmdExecute_q;
 void LdSoundViewer_CmdExecute(LdSoundViewer *arg0) {
     M2C_UNK SysRequestAdvSE(s32, s32, s32);
-    M2C_UNK fn_8001B480(void *, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
     s32 MrsBgm_GetPlayingBGM(s32);
     void LdSoundViewer_UpdateTrackTexts(LdSoundViewer *, s32);
     void LdSoundViewer_SetTrackText(LdSoundViewer *, s32, s32);
@@ -450,7 +450,7 @@ void LdSoundViewer_CmdExecute(LdSoundViewer *arg0) {
         if (GnuWipeManager_IsBusy((void *) GnuWipeManager_Get()) != 0) break;
         k = arg0->f6C0 + 1;
         if (arg0->f98->f120 != 0) {
-            fn_8001B480(arg0->f98->f120, k, 0, 1);
+            AbkPlayer_SetCurrentMomlistId(arg0->f98->f120, k, 0, 1);
         }
     case 9:
     case9:
@@ -470,7 +470,7 @@ void LdSoundViewer_CmdExecute(LdSoundViewer *arg0) {
                 obj->SetVisible(0xC, 1);
             }
             if (arg0->f98->f120 != 0) {
-                fn_8001B480(arg0->f98->f120, 0xC, 0, 0);
+                AbkPlayer_SetCurrentMomlistId(arg0->f98->f120, 0xC, 0, 0);
             }
             goto case15;
         }
@@ -486,7 +486,7 @@ void LdSoundViewer_CmdExecute(LdSoundViewer *arg0) {
                 obj->SetVisible(0xB, 1);
             }
             if (arg0->f98->f120 != 0) {
-                fn_8001B480(arg0->f98->f120, 0xB, 0, 0);
+                AbkPlayer_SetCurrentMomlistId(arg0->f98->f120, 0xB, 0, 0);
             }
             goto case15;
         }
@@ -506,15 +506,15 @@ void LdSoundViewer_CmdExecute(LdSoundViewer *arg0) {
             if (k < 0 || (u32) k >= 0x24) {
                 q->f6E0 = 0;
                 if (arg0->f98->f120 != 0) {
-                    fn_8001B480(arg0->f98->f120, j + 1, 0, 3);
+                    AbkPlayer_SetCurrentMomlistId(arg0->f98->f120, j + 1, 0, 3);
                 }
             } else if (q->f6E0 != 0) {
                 if (arg0->f98->f120 != 0) {
-                    fn_8001B480(arg0->f98->f120, j + 1, 0, 2);
+                    AbkPlayer_SetCurrentMomlistId(arg0->f98->f120, j + 1, 0, 2);
                 }
             } else {
                 if (arg0->f98->f120 != 0) {
-                    fn_8001B480(arg0->f98->f120, j + 1, 0, 4);
+                    AbkPlayer_SetCurrentMomlistId(arg0->f98->f120, j + 1, 0, 4);
                 }
                 q->f6E0 = 1;
             }
@@ -555,7 +555,7 @@ void LdSoundViewer_CmdExecute(LdSoundViewer *arg0) {
         k = c + 1;
         }
         if (arg0->f98->f120 != 0) {
-            fn_8001B480(arg0->f98->f120, k, 0, 1);
+            AbkPlayer_SetCurrentMomlistId(arg0->f98->f120, k, 0, 1);
         }
         if ((arg0->f4 & 0x8000) && arg0->f6C4 == arg0->f6BC) {
             obj = (VObj4_800EEAD8 *)(((void *)arg0->f98->f120));
@@ -564,7 +564,7 @@ void LdSoundViewer_CmdExecute(LdSoundViewer *arg0) {
             }
             k = arg0->f6C8;
             if (arg0->f98->f120 != 0) {
-                fn_8001B480(arg0->f98->f120, 0xE, 0, k);
+                AbkPlayer_SetCurrentMomlistId(arg0->f98->f120, 0xE, 0, k);
             }
         }
         goto case9;
@@ -590,7 +590,7 @@ void LdSoundViewer_CmdExecute(LdSoundViewer *arg0) {
         }
         k = arg0->f6C8;
         if (arg0->f98->f120 != 0) {
-            fn_8001B480(arg0->f98->f120, 0xE, 0, k);
+            AbkPlayer_SetCurrentMomlistId(arg0->f98->f120, 0xE, 0, k);
         }
         sp10 = arg0->f6D0 = lbl_803BC088[arg0->f6C8 + arg0->f6C4 * 6][1];
         MrsUnit_PostCommand1(arg0->f6DC, 0x1201000, &sp10);
@@ -610,7 +610,7 @@ void LdSoundViewer_CmdExecute(LdSoundViewer *arg0) {
         }
         GnuWipeManager_SetVisible((void *) GnuWipeManager_Get(), 1);
         if (arg0->f98 != 0) {
-            delete ((Obj803DFE00V *)arg0->f98);
+            delete ((GnkTaskV *)arg0->f98);
             arg0->f98 = 0;
         }
         for (j = 0, q = (V_LdSoundViewer_CmdExecute_q *)arg0->fA8; j < 8; j++, q = (V_LdSoundViewer_CmdExecute_q *)((GnuTextBuf *)q + 1)) {

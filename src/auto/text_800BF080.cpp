@@ -100,10 +100,10 @@ M2C_UNK GnuWipe_ctor(GnuWipe *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 M2C_UNK GnuWipe_dtor(GnuWipe *arg0, s32 arg1) {
 
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0 != NULL) {
-        child = (Obj803DFE00V *)arg0->f34;
+        child = (GnkTaskV *)arg0->f34;
         arg0->f10 = GnuWipe_vtbl;
         if (child != NULL) {
             child->m803ABC68();

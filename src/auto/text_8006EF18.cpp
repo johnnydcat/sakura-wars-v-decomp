@@ -11,22 +11,22 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
 #include "cls/IzHslElement.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct GnuFile_f48 GnuFile_f48;
-typedef struct T_fn_8006F64C_arg1 T_fn_8006F64C_arg1;
-typedef struct T_fn_8006F64C_base T_fn_8006F64C_base;
+typedef struct T_MrsLipsync_OpenHandle_arg1 T_MrsLipsync_OpenHandle_arg1;
+typedef struct T_MrsLipsync_OpenHandle_base T_MrsLipsync_OpenHandle_base;
 #define GnuFile_f48_MEMBERS \
     u32 f0; \
     u32 f4; \
     void *f8;
 struct GnuFile_f48 { GnuFile_f48_MEMBERS };
-#define T_fn_8006F64C_arg1_MEMBERS \
+#define T_MrsLipsync_OpenHandle_arg1_MEMBERS \
     u32 f0; \
     u8 p4[0x4]; \
     u32 f8;
-struct T_fn_8006F64C_arg1 { T_fn_8006F64C_arg1_MEMBERS };
-#define T_fn_8006F64C_base_MEMBERS \
+struct T_MrsLipsync_OpenHandle_arg1 { T_MrsLipsync_OpenHandle_arg1_MEMBERS };
+#define T_MrsLipsync_OpenHandle_base_MEMBERS \
     s32 f0; \
     s32 f4;
-struct T_fn_8006F64C_base { T_fn_8006F64C_base_MEMBERS };
+struct T_MrsLipsync_OpenHandle_base { T_MrsLipsync_OpenHandle_base_MEMBERS };
 void MrsLipsync_start(void *arg0);
 void MrsLipsync_stop(MrsLipsync *arg0);
 void MrsLipsync_load(MrsLipsync *arg0);
@@ -280,11 +280,11 @@ void MrsLipsync_loadhsl(MrsLipsync *arg0) {
     }
 }
 
-s32 MrsLipsync_OpenHandle(MrsLipsync *arg0, T_fn_8006F64C_arg1 *arg1, s32 arg2, s32 arg3) {
+s32 MrsLipsync_OpenHandle(MrsLipsync *arg0, T_MrsLipsync_OpenHandle_arg1 *arg1, s32 arg2, s32 arg3) {
     void GnkErrorf(void *, ...);
     s32 MrsLipsync_Advance(s32 *, s32);
 
-    T_fn_8006F64C_base *base;
+    T_MrsLipsync_OpenHandle_base *base;
     s32 *table;
     s32 hi;
     s32 lo;
@@ -300,7 +300,7 @@ s32 MrsLipsync_OpenHandle(MrsLipsync *arg0, T_fn_8006F64C_arg1 *arg1, s32 arg2, 
     }
     raw = arg1->f8;
     lo = 0;
-    base = (T_fn_8006F64C_base *)((u8 *) arg1 + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
+    base = (T_MrsLipsync_OpenHandle_base *)((u8 *) arg1 + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
     table = (s32 *) (((u8 *)base) + base->f4);
     hi = base->f0 - 1;
     mid = (hi + lo) / 2;

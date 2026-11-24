@@ -5,7 +5,7 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Config801D76C8: colour ramp of an Obj80407A48 (0x18 bytes, copied in by fn_801D7628, defaults set by fn_801D76C8) */
+/* Config801D76C8: colour ramp of an Obj80407A48 (0x18 bytes, copied in by Obj80407A48_SetupWithConfig, defaults set by Obj80407A48_SetDefaultConfig) */
 typedef struct Config801D76C8 {
     s32 count;
     const s32 *first;
@@ -14,14 +14,14 @@ typedef struct Config801D76C8 {
     const s32 *third;
     f32 scale;
 } Config801D76C8;
-/* Obj80407A48: first parameter of fn_801D74F8, fn_801D7628 */
+/* Obj80407A48: first parameter of Obj80407A48_Setup, Obj80407A48_SetupWithConfig */
 typedef struct Obj80407A48 {
     u8 p0[0x4];
     u32 f4;
     u8 p8[0x8];
     void *f10;
     u8 p14[0x20];
-    union { Obj803DFE00V *f34; void *f34_1; };
+    union { GnkTaskV *f34; void *f34_1; };
     f32 f38;
     f32 f3C;
     s32 f40;
@@ -29,13 +29,13 @@ typedef struct Obj80407A48 {
     Config801D76C8 config;
 } Obj80407A48;
 static inline s32 GetEntry_801D77C4(const s32 *table, s32 i) { return table[i]; }
-/* Obj80407A48: vtable lbl_80407A48 (auto/text_801D73BC.c); ctor/dtor fn_801D73BC, fn_801D7408; alloc size 0x60 */
+/* Obj80407A48: vtable Obj80407A48_vtbl (auto/text_801D73BC.c); ctor/dtor Obj80407A48_ctor, Obj80407A48_dtor; alloc size 0x60 */
 /* pointee structs (pointer analysis, s58) */
 extern const u32 lbl_803C50B0[48];
 
-void * fn_801D7408(Obj80407A48 *arg0, s32 arg1);
-void fn_801D7708(Obj80407A48 *arg0);
-extern void *lbl_80407A48[];
+void * Obj80407A48_dtor(Obj80407A48 *arg0, s32 arg1);
+void Obj80407A48_Phase2Pre(Obj80407A48 *arg0);
+extern void *Obj80407A48_vtbl[];
 extern void IzTask_Kill();
 extern void IzTask_Phase1Pre();
 extern void IzTask_Phase1Post();
@@ -46,7 +46,7 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *lbl_80407A48[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801D7408, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)fn_801D7708, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
+void *Obj80407A48_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)Obj80407A48_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)Obj80407A48_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
 
 static inline f32 FrameStep_801D7708(void) {
     extern T_lbl_8043B210 gGnkSequenceParam;
@@ -54,26 +54,26 @@ static inline f32 FrameStep_801D7708(void) {
     return (f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
 }
 
-void *fn_801D73BC(Obj80407A48 *arg0, void *owner) {
+void *Obj80407A48_ctor(Obj80407A48 *arg0, void *owner) {
     M2C_UNK GnkTask_ctor2();
-    void fn_801D7474(Obj80407A48 *arg0);
-    void fn_801D76C8(void *);
+    void Obj80407A48_Init(Obj80407A48 *arg0);
+    void Obj80407A48_SetDefaultConfig(void *);
 
     GnkTask_ctor2();
-    arg0->f10 = lbl_80407A48;
-    ((void (*)(void *, void *))fn_801D7474)(arg0, lbl_80407A48);
-    fn_801D76C8(arg0);
+    arg0->f10 = Obj80407A48_vtbl;
+    ((void (*)(void *, void *))Obj80407A48_Init)(arg0, Obj80407A48_vtbl);
+    Obj80407A48_SetDefaultConfig(arg0);
     return arg0;
 }
 
-void *fn_801D7408(Obj80407A48 *arg0, s32 arg1) {
+void *Obj80407A48_dtor(Obj80407A48 *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void fn_801D74A0(Obj80407A48 *, void *);
+    void Obj80407A48_Release(Obj80407A48 *, void *);
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_80407A48;
-        fn_801D74A0(arg0, lbl_80407A48);
+        arg0->f10 = Obj80407A48_vtbl;
+        Obj80407A48_Release(arg0, Obj80407A48_vtbl);
         GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -82,7 +82,7 @@ void *fn_801D7408(Obj80407A48 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801D7474(Obj80407A48 *arg0) {
+void Obj80407A48_Init(Obj80407A48 *arg0) {
 
     arg0->f34 = 0;
     arg0->f38 = 0.0f;
@@ -92,8 +92,8 @@ void fn_801D7474(Obj80407A48 *arg0) {
     arg0->f4 = arg0->f4 & 0xFFFF0000;
 }
 
-void fn_801D74A0(Obj80407A48 *arg0, void *arg1) {
-    Obj803DFE00V *child = arg0->f34;
+void Obj80407A48_Release(Obj80407A48 *arg0, void *arg1) {
+    GnkTaskV *child = arg0->f34;
 
     if (child != NULL) {
         delete child;
@@ -101,9 +101,9 @@ void fn_801D74A0(Obj80407A48 *arg0, void *arg1) {
     }
 }
 
-void fn_801D74F8(Obj80407A48 *arg0,s32 arg1) {
- void fn_801D76C8(void *);
- void fn_801D77B4(s32,Obj80407A48 *);
+void Obj80407A48_Setup(Obj80407A48 *arg0,s32 arg1) {
+ void Obj80407A48_SetDefaultConfig(void *);
+ void Obj80407A48_DrawCallback(s32,Obj80407A48 *);
  void *GnkNew(s32);
  void *Obj803EC4A8_ctor(void *,s32);
  void Obj803EC4A8_AddQuadSegment(void *,const void *,const void *,const void *,const void *);
@@ -116,31 +116,31 @@ void fn_801D74F8(Obj80407A48 *arg0,s32 arg1) {
  s32 j;
  const u8 *q;
  void *obj;
- fn_801D74A0(arg0,(void *)arg1);
- fn_801D7474(arg0);
- fn_801D76C8(arg0);
+ Obj80407A48_Release(arg0,(void *)arg1);
+ Obj80407A48_Init(arg0);
+ Obj80407A48_SetDefaultConfig(arg0);
  obj=GnkNew(0x24);
  if(obj!=NULL) obj=Obj803EC4A8_ctor(obj,arg0->config.count);
  arg0->f34_1=obj;
  for(i=0,p=(const u8 *)lbl_803C50B0;i<3;i++,p+=32) Obj803EC4A8_AddQuadSegment(arg0->f34_1,p,p+8,p+16,p+24);
  Obj803EC4A8_AddArcSegment(arg0->f34_1,0x800,-0x4000,0x4000,556.0f,392.0f,54.0f,54.0f,66.0f,67.0f);
  for(j=3,q=(const u8 *)lbl_803C50B0+96;j<6;j++,q+=32) Obj803EC4A8_AddQuadSegment(arg0->f34_1,q,q+8,q+16,q+24);
- sp8=(s32)arg0; spC=(s32)fn_801D77B4;
+ sp8=(s32)arg0; spC=(s32)Obj80407A48_DrawCallback;
  MrsResSlot_Command2(arg1,0x100,&spC,&sp8);
 }
 
-s32 fn_801D7628(Obj80407A48 *arg0, s32 arg1, void *arg2) {
+s32 Obj80407A48_SetupWithConfig(Obj80407A48 *arg0, s32 arg1, void *arg2) {
     void *GnkNew(s32);
     void *Obj803EC4A8_ctor(void *, s32);
     M2C_UNK IzMemCopy(void *, void *, s32);
     M2C_UNK MrsResSlot_Command2(s32, M2C_UNK, s32 *, s32 *);
-    void fn_801D77B4(s32, Obj80407A48 *);
+    void Obj80407A48_DrawCallback(s32, Obj80407A48 *);
     s32 spC;
     s32 sp8;
     void *obj;
 
-    fn_801D74A0(arg0, (void *) arg1);
-    fn_801D7474(arg0);
+    Obj80407A48_Release(arg0, (void *) arg1);
+    Obj80407A48_Init(arg0);
     IzMemCopy(&arg0->config, arg2, 0x18);
     obj = GnkNew(0x24);
     if (obj != NULL) {
@@ -148,12 +148,12 @@ s32 fn_801D7628(Obj80407A48 *arg0, s32 arg1, void *arg2) {
     }
     arg0->f34_1 = obj;
     sp8 = (s32) arg0;
-    spC = (s32) fn_801D77B4;
+    spC = (s32) Obj80407A48_DrawCallback;
     MrsResSlot_Command2(arg1, 0x100, &spC, &sp8);
     return ((s32)arg0->f34_1);
 }
 
-void fn_801D76C8(void *arg0) { /* void *: the static locals' symbols carry the C++ signature */
+void Obj80407A48_SetDefaultConfig(void *arg0) { /* void *: the static locals' symbols carry the C++ signature */
     static const s32 colorsA[7] = {0xFFEEBA31, 0xFF71DF5E, 0xFF55E3E4, 0xFF55E3E4, 0xFF55E3E4, 0xFF4D96F9, 0xFF594FE1};
     static const s32 colorsB[7] = {0xFFFFFF9E, 0xFFC8FFDB, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFCFFFFF, 0xFFDBEAFF};
     static const s32 flags[8] = {1, 1, 1, 0, 0, 1, 1, 0};
@@ -169,7 +169,7 @@ void fn_801D76C8(void *arg0) { /* void *: the static locals' symbols carry the C
 }
 extern const u32 lbl_803C50B0[48] = { 0x43270000, 0x43DF0000, 0x43270000, 0x43E58000, 0x43B30000, 0x43DF0000, 0x43B30000, 0x43E58000, 0x43B30000, 0x43DF0000, 0x43B30000, 0x43E58000, 0x44088000, 0x43DF0000, 0x44088000, 0x43E58000, 0x44088000, 0x43DF0000, 0x44088000, 0x43E58000, 0x440B0000, 0x43DF0000, 0x440B0000, 0x43E58000, 0x440B0000, 0x43A28000, 0x440B0000, 0x43A90000, 0x44088000, 0x43A28000, 0x44088000, 0x43A90000, 0x44088000, 0x43A28000, 0x44088000, 0x43A90000, 0x43B30000, 0x43A28000, 0x43B30000, 0x43A90000, 0x43B30000, 0x43A28000, 0x43B30000, 0x43A90000, 0x43270000, 0x43A28000, 0x43270000, 0x43A90000 };
 
-void fn_801D7708(Obj80407A48 *arg0) {
+void Obj80407A48_Phase2Pre(Obj80407A48 *arg0) {
     extern T_lbl_8043B210 gGnkSequenceParam;
     f32 t;
 
@@ -186,12 +186,12 @@ void fn_801D7708(Obj80407A48 *arg0) {
     }
 }
 
-void fn_801D77B4(s32 arg0, Obj80407A48 *arg1) {
-    void fn_801D77C4(Obj80407A48 *, s32);
-    fn_801D77C4(arg1, arg0);
+void Obj80407A48_DrawCallback(s32 arg0, Obj80407A48 *arg1) {
+    void Obj80407A48_Draw(Obj80407A48 *, s32);
+    Obj80407A48_Draw(arg1, arg0);
 }
 
-void fn_801D77C4(Obj80407A48 *arg0,s32 arg1){
+void Obj80407A48_Draw(Obj80407A48 *arg0,s32 arg1){
 s32 Obj803EC4A8_FindSegment(s32,f32);
 s32 GnuLerpColorSin(s32,s32,f32);
 void Obj803EC4A8_DrawRange(s32,s32,s32,s32,s32,f32,f32,f32);

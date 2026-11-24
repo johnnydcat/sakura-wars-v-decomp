@@ -209,7 +209,7 @@ void GnkMsSetupVoice(s32 arg0, s32 arg1, s32 *arg2) {
     GnkMsManager_SetupVoice(gGnkMsManager, arg0, arg1, arg2, arg0);
 }
 
-s32 fn_80011C24(void) {
+s32 GnkMsIsVoiceReady(void) {
     extern GnkMsManager *gGnkMsManager;
     return (gGnkMsManager)->f48 != 0;
 }
@@ -313,10 +313,10 @@ void GnkMsAddMovie(s32 arg0) {
     GnkMsManager_AddMovie(gGnkMsManager, arg0);
 }
 
-void fn_80011D78(void) {
-    M2C_UNK fn_80013854(GnkMsManager *arg0);
+void GnkMsSystemResumeMovie(void) {
+    M2C_UNK GnkMsManager_SystemResumeMovie(GnkMsManager *arg0);
     extern GnkMsManager *gGnkMsManager;
-    fn_80013854(gGnkMsManager);
+    GnkMsManager_SystemResumeMovie(gGnkMsManager);
 }
 
 void GnkMsStopMovie(void) {
@@ -331,10 +331,10 @@ void GnkMsPauseMovie(s32 arg0) {
     GnkMsManager_PauseMovie(gGnkMsManager, arg0);
 }
 
-void fn_80011D94(void) {
-    M2C_UNK fn_80013848(GnkMsManager *arg0);
+void GnkMsSystemPauseMovie(void) {
+    M2C_UNK GnkMsManager_SystemPauseMovie(GnkMsManager *arg0);
     extern GnkMsManager *gGnkMsManager;
-    fn_80013848(gGnkMsManager);
+    GnkMsManager_SystemPauseMovie(gGnkMsManager);
 }
 
 void GnkMsIsMovieReady(void) {
@@ -412,11 +412,11 @@ s32 IzFtoU(f32);
 
 M2C_UNK HyScreen_GetViewportSize(s32,f32*,f32*);
 
-s32 fn_80012C94(s32, s32);
+s32 GnkMsManager_GetHeapFreeMax(s32, s32);
 void GnkMsManager_UpdateBGMFade(GnkMsManager *);
 
-s32 fn_800194D0(void);
-s32 fn_800194F4(void);
+s32 GnkHbmBlock(void);
+s32 GnkHbmUnblock(void);
 
 M2C_UNK Update__Q34nw4r3snd18SoundArchivePlayerFv(s32);
 void __dt__Q34nw4r3snd18SoundArchivePlayerFv(void *, s32);
@@ -860,9 +860,9 @@ struct VBase48 {
     virtual void v04(); virtual void v05(); virtual void v06();
 };
 
-static inline void DeleteObj10(Obj803DF4E0V *p) { delete p; } 
+static inline void DeleteObj10(IzBaseV *p) { delete p; } 
 static inline void CallObjV01(Obj *p) { p->v01(); } 
-static inline void CallVTask11(Obj803DFE00V *p) { p->m800074F8(); } 
+static inline void CallVTask11(GnkTaskV *p) { p->m800074F8(); } 
 
 void *GnkTask_New(s32);
 
@@ -922,10 +922,10 @@ s32 GnkMsIsBGMPaused(s32 arg0) {
     return 0;
 }
 
-void fn_80011F10(s32 arg0) {
-    M2C_UNK fn_80013C84(GnkMsManager *, s32);
+void GnkMsIsBGMPausedPlaying(s32 arg0) {
+    M2C_UNK GnkMsManager_IsBGMPausedPlaying(GnkMsManager *, s32);
     extern GnkMsManager *gGnkMsManager;
-    fn_80013C84(gGnkMsManager, arg0);
+    GnkMsManager_IsBGMPausedPlaying(gGnkMsManager, arg0);
 }
 
 void GnkMsSetBGMVolume(s32 arg0, f32 farg0) {
@@ -1243,7 +1243,7 @@ void *GnkMsManager_dtor(GnkMsManager *arg0, s32 arg1) {
 }
 
 s32 GnkMsManager_CanDelete(GnkMsManager *arg0) {
-Obj803DFE00V *obj = (Obj803DFE00V *)arg0;
+GnkTaskV *obj = (GnkTaskV *)arg0;
 switch(arg0->f34) {
 case 0:
 GnkMsManager_StopBGM(arg0,0);
@@ -1257,7 +1257,7 @@ obj->m803ABC68();
 obj->m803ABC78();
 if(arg0->f38 && MlSfdSystem_IsBusy()==0) {
 if(arg0->f44) {
-delete (Obj803DF4E0V *)arg0->f44;
+delete (IzBaseV *)arg0->f44;
 arg0->f44=0;
 }
 arg0->f34++;
@@ -1268,7 +1268,7 @@ return 0;
 }
 
 void GnkMsManager_Phase2Pre(GnkMsManager *arg0) {
-    Obj803DF4E0V *o;
+    IzBaseV *o;
     s32 r;
     u32 v, w;
     f32 f, denom;
@@ -1279,13 +1279,13 @@ void GnkMsManager_Phase2Pre(GnkMsManager *arg0) {
     if (arg0->f48 == 0 && arg0->f50 != 0) {
         switch ((u32)arg0->f64) {
         case 0:
-            o = (Obj803DF4E0V *)arg0->f44;
+            o = (IzBaseV *)arg0->f44;
             if (o) {
                 DeleteObj10(o);
                 arg0->f44 = 0;
             }
-            o = (Obj803DF4E0V *)GnkNew(0x38);
-            if (o) o = (Obj803DF4E0V *)(IzAfsPartition_ctor(o, arg0->f50, arg0->f54, &arg0->f58));
+            o = (IzBaseV *)GnkNew(0x38);
+            if (o) o = (IzBaseV *)(IzAfsPartition_ctor(o, arg0->f50, arg0->f54, &arg0->f58));
             arg0->f44 = (T_Obj803DFC78_44 *)o;
             IzAfsPartitionLoadNw();
             arg0->f64 = arg0->f64 + 1;
@@ -1324,20 +1324,20 @@ void GnkMsManager_Phase2Pre(GnkMsManager *arg0) {
         arg0->f80 = 0;
         arg0->f84 = 0;
         r = GnkGetBufferHeap();
-        v = fn_80012C94((s32)arg0, r);
+        v = GnkMsManager_GetHeapFreeMax((s32)arg0, r);
         MlSfdWork_RegistHeap((s32)arg0->f6C->f50, r, v, v, 0, 0x7F);
         r = HyTexSystem_GetHeap();
-        v = fn_80012C94((s32)arg0, r);
+        v = GnkMsManager_GetHeapFreeMax((s32)arg0, r);
         v = (u32)((0.8f) * (f32)v);
         w = v > 0x1E0000U ? 0x1E0000U : v;
         MlSfdWork_RegistHeap((s32)arg0->f6C->f50, r, v, w, 0, 0x7E);
         r = HyObjManager_GetHeap();
-        v = fn_80012C94((s32)arg0, r);
+        v = GnkMsManager_GetHeapFreeMax((s32)arg0, r);
         v = (u32)((0.8f) * (f32)v);
         w = v > 0x1E0000U ? 0x1E0000U : v;
         MlSfdWork_RegistHeap((s32)arg0->f6C->f50, r, v, w, 0, 0x7C);
         r = GnkGetMainHeap();
-        v = fn_80012C94((s32)arg0, r);
+        v = GnkMsManager_GetHeapFreeMax((s32)arg0, r);
         v = v >> 1;
         MlSfdWork_RegistHeap((s32)arg0->f6C->f50, r, v, v, 0, 0x7B);
         arg0->fB8 = 2;
@@ -1360,7 +1360,7 @@ void GnkMsManager_Phase2Pre(GnkMsManager *arg0) {
         arg0->fD0 = 0;
         arg0->fD4 = (f32)arg0->f79C;
         ((void (*)(s32, s32))MlSfdControl_SetVolume)((s32)arg0->f6C->f0, ((volatile GnkMsManager *)arg0)->f79C); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-        fn_800194D0();
+        GnkHbmBlock();
     case 4:
         T_Obj803DFC78_6C_f0 *movie = (T_Obj803DFC78_6C_f0 *)arg0->f6C->f0;
         if (movie->f15C != 0) {
@@ -1394,7 +1394,7 @@ void GnkMsManager_Phase2Pre(GnkMsManager *arg0) {
             u32 fl = movie->f4;
             if ((fl & 0x08000000) || (fl & 0x40000000)) {
                 arg0->fB8 = 5;
-                fn_800194F4();
+                GnkHbmUnblock();
             }
         }
         break;
@@ -1420,7 +1420,7 @@ void GnkMsManager_Phase4Pre(void) {
 
 }
 
-s32 fn_80012C94(s32 arg0, s32 arg1) {
+s32 GnkMsManager_GetHeapFreeMax(s32 arg0, s32 arg1) {
     void IzHeap_GetInfo(s32, void *, s32);
     T_fn_80012C94_sp8 sp8;
 
@@ -1876,9 +1876,9 @@ M2C_UNK GnkMsManager_AddMovie(GnkMsManager *arg0, s32 arg1) {
 }
 
 M2C_UNK GnkMsManager_StopMovie(GnkMsManager *arg0) {
-    M2C_UNK fn_800194F4();
+    M2C_UNK GnkHbmUnblock();
     void **slot;
-    Obj803DFE00V *p;
+    GnkTaskV *p;
     GnkMsManager *obj = arg0;
 
     slot = (void **)obj->f6C;
@@ -1886,7 +1886,7 @@ M2C_UNK GnkMsManager_StopMovie(GnkMsManager *arg0) {
         CallObjV01((Obj *)(*slot));
         obj->f6C = 0;
     }
-    p = (Obj803DFE00V *)obj->fB0;
+    p = (GnkTaskV *)obj->fB0;
     if (p != NULL) {
         CallVTask11(p);
         obj->fB0 = (s32)NULL;
@@ -1895,7 +1895,7 @@ M2C_UNK GnkMsManager_StopMovie(GnkMsManager *arg0) {
     obj->fC0 = 0;
     obj->fC4 = 0;
     obj->fC8 = 0;
-    fn_800194F4();
+    GnkHbmUnblock();
 }
 
 #pragma push
@@ -1913,11 +1913,11 @@ void GnkMsManager_PauseMovie(GnkMsManager *arg0, s32 arg1) {
 }
 #pragma pop
 
-M2C_UNK fn_80013848(GnkMsManager *arg0) {
+M2C_UNK GnkMsManager_SystemPauseMovie(GnkMsManager *arg0) {
     arg0->fC4 = 1;
 }
 
-M2C_UNK fn_80013854(GnkMsManager *arg0) {
+M2C_UNK GnkMsManager_SystemResumeMovie(GnkMsManager *arg0) {
     arg0->fC4 = 0;
 }
 
@@ -2112,7 +2112,7 @@ s32 GnkMsManager_IsBGMPaused(GnkMsManager *arg0, s32 arg1) {
     return 0;
 }
 
-s32 fn_80013C84(GnkMsManager *arg0, s32 arg1) {
+s32 GnkMsManager_IsBGMPausedPlaying(GnkMsManager *arg0, s32 arg1) {
 s32 ADXT_GetStat(s32);
 s32 ADXT_GetStatPause(s32);
 s32 state;

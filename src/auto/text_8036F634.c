@@ -112,10 +112,10 @@ void HyMorphMotion_Slot0C(void) {
 }
 
 void HyMorphMotion_Slot10(HyMorphMotion *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8038F354(void *, s32, s32);
+    M2C_UNK HyMorphMotionData_Relocate(void *, s32, s32);
 
     if (arg1 != 0 && arg2 != 0 && arg0->f14C != 0) {
-        fn_8038F354(&arg0->f3C, arg1, arg2);
+        HyMorphMotionData_Relocate(&arg0->f3C, arg1, arg2);
     }
 }
 

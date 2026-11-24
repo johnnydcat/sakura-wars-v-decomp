@@ -43,7 +43,7 @@ s32 AbkData_SelectObject(void *, u32);
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 #define ABDA_SWAP16(x) ((u16) (((x) >> 8) | ((x) << 8)))
 
-void fn_8001DC68(AbkScene *arg0, s32 arg1, s32 arg2) {
+void AbkScene_SetCurrentMomlistId(AbkScene *arg0, s32 arg1, s32 arg2) {
     M2C_UNK AbkData_SelectObject(void *, u32);
     u32 i;
 
@@ -59,7 +59,7 @@ void fn_8001DC68(AbkScene *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_8001DD18(AbkScene *arg0, u32 arg1, s8 arg2) {
+void AbkScene_ChangeCurrentModel(AbkScene *arg0, u32 arg1, s8 arg2) {
     void AbkObject_CreateBody(void *, s8, s8);
     AbkObject *node;
     u32 offset;
@@ -91,7 +91,7 @@ void fn_8001DD18(AbkScene *arg0, u32 arg1, s8 arg2) {
 
 void AbkObject_CreateBody(void *, s8, s8);
 
-void fn_8001DE18(AbkScene *arg0, u32 arg1, s8 arg2) {
+void AbkScene_ChangeCurrentTexture(AbkScene *arg0, u32 arg1, s8 arg2) {
     AbkObject *node;
     u32 offset;
     if (!(arg0->f0 & 0x40000000) && arg1 < arg0->fAC && arg0->fB0) {

@@ -318,12 +318,12 @@ M2C_UNK AbkAction620_CalcEnter(AbkAction620 *arg0) {
 }
 
 void AbkAction620_CalcUpdate(AbkAction620 *arg0) {
-    M2C_UNK fn_80034AD8(AbkAction620 *);
+    M2C_UNK AbkAction620_SetModel(AbkAction620 *);
 
     if ((s32)arg0->f0 & 0x40000000) {
         return;
     }
-    fn_80034AD8(arg0);
+    AbkAction620_SetModel(arg0);
 }
 
 M2C_UNK fn_80034A10(AbkAction620 *arg0);
@@ -358,8 +358,8 @@ s32 fn_80034A90(AbkAction620 *arg0) {
     return result;
 }
 
-M2C_UNK fn_80034AD8(AbkAction620 *arg0);
-M2C_UNK fn_80034AD8(AbkAction620 *arg0) {
+M2C_UNK AbkAction620_SetModel(AbkAction620 *arg0);
+M2C_UNK AbkAction620_SetModel(AbkAction620 *arg0) {
     M2C_UNK HyObject_SetModel(s32, s32);
     s32 temp;
 

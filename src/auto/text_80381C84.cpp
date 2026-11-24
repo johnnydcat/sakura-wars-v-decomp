@@ -740,11 +740,11 @@ extern void * IzLockable_vtbl[];
 extern void * IzThreadManager_vtbl[];
 extern T_lbl_80570AAC *gIzThreadManager;
 s32 IzThreadManager_Create(const PadCopyPair *arg0) {
-    Obj803DF4E0V *mgr;
+    IzBaseV *mgr;
     S8038297C_mgr *m;
 
     if (gIzThreadManager == 0) {
-        mgr = (Obj803DF4E0V *)GnkNew(0xC8);
+        mgr = (IzBaseV *)GnkNew(0xC8);
         if (mgr != NULL) {
             m = (S8038297C_mgr *)mgr;
             IzSyncObject_ctor((IzSyncObject *)mgr, 2);
@@ -845,36 +845,36 @@ u64 IzTicksToMicroseconds(u64 arg0) {
 
 void HyErrorInit(void) {
     extern HyErrorTableData HyErrorTable;
-    extern T_fn_80382D68_p *lbl_8056B6B0[32];
+    extern T_fn_80382D68_p *gHyErrorTableBuckets[32];
     extern s32 lbl_80570AB0;
     extern s32 lbl_80570AB4;
-    extern void (*lbl_80570AB8)(s32, s32, void *);
+    extern void (*gHyReportErrorCallback)(s32, s32, void *);
     s32 i;
     s32 idx;
 
-    clearHashBuckets(lbl_8056B6B0);
+    clearHashBuckets(gHyErrorTableBuckets);
     for (i = 0; HyErrorTable.e[i].f0 != 0x49; i++) {
         idx = HyErrorTable.e[i].f0 % 32;
-        HyErrorTable.e[i].f8 = lbl_8056B6B0[idx];
-        lbl_8056B6B0[idx] = &HyErrorTable.e[i];
+        HyErrorTable.e[i].f8 = gHyErrorTableBuckets[idx];
+        gHyErrorTableBuckets[idx] = &HyErrorTable.e[i];
     }
     lbl_80570AB0 = 3;
     lbl_80570AB4 = 0;
-    lbl_80570AB8 = 0;
+    gHyReportErrorCallback = 0;
 }
 
 void HyReportError(s32 arg0, s32 arg1) {
-    extern T_fn_80382D68_p *lbl_8056B6B0[32];
-    extern void (*lbl_80570AB8)(s32, s32, void *);
+    extern T_fn_80382D68_p *gHyErrorTableBuckets[32];
+    extern void (*gHyReportErrorCallback)(s32, s32, void *);
     T_fn_80382D68_p *p;
 
-    for (p = lbl_8056B6B0[arg1 % 32]; p != NULL; p = p->f8) {
+    for (p = gHyErrorTableBuckets[arg1 % 32]; p != NULL; p = p->f8) {
         if (p->f0 == arg1) {
             break;
         }
     }
-    if (lbl_80570AB8 != NULL) {
-        lbl_80570AB8(arg0, arg1, p);
+    if (gHyReportErrorCallback != NULL) {
+        gHyReportErrorCallback(arg0, arg1, p);
     }
 }
 
@@ -1095,9 +1095,9 @@ s32 gIzThreadShutdown = 0;  /* 0x80570AA8 */
 T_lbl_80570AAC *gIzThreadManager = 0;  /* 0x80570AAC */
 s32 lbl_80570AB0 = 0;  /* 0x80570AB0 */
 s32 lbl_80570AB4 = 0;  /* 0x80570AB4 */
-void (*lbl_80570AB8)(s32, s32, void *) = 0;  /* 0x80570AB8 */
+void (*gHyReportErrorCallback)(s32, s32, void *) = 0;  /* 0x80570AB8 */
 
-T_fn_80382D68_p *lbl_8056B6B0[32] = {0};  /* 0x8056B6B0 */
+T_fn_80382D68_p *gHyErrorTableBuckets[32] = {0};  /* 0x8056B6B0 */
 s32 lbl_8056B730[4] = {0};  /* 0x8056B730 */
 
 } /* extern "C" */

@@ -11,7 +11,7 @@ extern "C" {
     f32 f14; \
     f32 f18;
 typedef struct S80062F30 { S80062F30_MEMBERS } S80062F30;
-/* Obj803E70E0: vtable lbl_803E70E0 (auto/text_80062F30.c); ctor/dtor fn_8006343C, fn_800634D8 */
+/* Obj803E70E0: vtable Obj803E70E0_vtbl (auto/text_80062F30.c); ctor/dtor Obj803E70E0_ctor, Obj803E70E0_dtor */
 #define Obj803E70E0_MEMBERS \
     u32 f0; \
     s32 f4; \
@@ -29,7 +29,7 @@ typedef struct T_fn_80062F30_arg3 T_fn_80062F30_arg3;
     f32 f18; \
     f32 f1C;
 struct T_fn_80062F30_arg3 { T_fn_80062F30_arg3_MEMBERS };
-extern void *lbl_803E70E0[4];
+extern void *Obj803E70E0_vtbl[4];
 
 M2C_UNK IzVec_Sub(void*,void*,void*);
 
@@ -63,7 +63,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-void * fn_800604DC(void *arg0);
+void * Obj803E70B8_ctor(void *arg0);
 
 typedef struct Vec4_80048EF0Words { u32 w[sizeof(Vec4_80048EF0) / 4]; } Vec4_80048EF0Words; /* Vec4_80048EF0 as words: C++ would copy it member by member */
 s32 CollRaySphere(S80062F30 *arg0, S80060C20 *arg1, void *arg2, T_fn_80062F30_arg3 *arg3){
@@ -152,35 +152,35 @@ f32 CollPointCapsuleDistance(void *arg0, const f32 *arg1, void *arg2) {
     return IzPointSegmentDistance(arg2, arg0, &xf) - arg1[8];
 }
 
-void *fn_8006343C(Obj803E70E0 *arg0, u32 arg1) {
+void *Obj803E70E0_ctor(Obj803E70E0 *arg0, u32 arg1) {
     s32 GnkNew(s32);
     s32 GnkNewArray(s32);
-    void *fn_800604DC(void *);
+    void *Obj803E70B8_ctor(void *);
 
     s32 off;
     u32 i;
     s32 obj;
 
-    arg0->f8 = lbl_803E70E0;
+    arg0->f8 = Obj803E70E0_vtbl;
     arg0->f0 = arg1;
     arg0->f4 = 0;
     arg0->f4 = GnkNewArray(arg1 * 4);
     for (i = 0, off = 0; i < arg0->f0; i++, off += 4) {
         obj = GnkNew(0xE4);
         if (obj != 0) {
-            obj = (s32) fn_800604DC((void *) obj);
+            obj = (s32) Obj803E70B8_ctor((void *) obj);
         }
         *(s32 *) (arg0->f4 + off) = obj;
     }
     return arg0;
 }
 
-void *fn_800634D8(Obj803E70E0 *arg0,s32 arg1){
+void *Obj803E70E0_dtor(Obj803E70E0 *arg0,s32 arg1){
 
  u32 i;
  s32 zero;
  if(arg0){
- arg0->f8=lbl_803E70E0;
+ arg0->f8=Obj803E70E0_vtbl;
  if(arg0->f4){
  zero=0;
  for(i=0;i<arg0->f0;i++){
@@ -200,8 +200,8 @@ void *fn_800634D8(Obj803E70E0 *arg0,s32 arg1){
 }
 
 /* .data 0x803E70E0-0x803E70F0 */
-void *lbl_803E70E0[4] = {
-    0, 0, &fn_800634D8, 0
+void *Obj803E70E0_vtbl[4] = {
+    0, 0, &Obj803E70E0_dtor, 0
 };
 
 } /* extern "C" */

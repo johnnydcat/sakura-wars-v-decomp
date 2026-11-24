@@ -148,7 +148,7 @@ typedef struct S801A67E0_f238 {
     f32 f7FC;
     s32 f800;
 } S801A67E0_f238;
-/* S801A67E0: first parameter of GetGaugeLevel, SlgUnit_ReleaseAreaMoveRes, SlgUnit_DeleteAbkByOwner, SlgUnit_RestartAbk, fn_801B43D8, fn_801BC3EC ... */
+/* S801A67E0: first parameter of GetGaugeLevel, SlgUnit_ReleaseAreaMoveRes, SlgUnit_DeleteAbkByOwner, SlgUnit_RestartAbk, fn_801B43D8, SlgUnit_OnMsg8 ... */
 #define S801A67E0_MEMBERS \
     s32 f0; \
     u8 p4[0x30]; \

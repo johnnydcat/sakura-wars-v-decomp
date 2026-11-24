@@ -36,14 +36,14 @@ typedef struct T_AdvPhoto_CmdDisplay_loaded {
     u8 pF4[0x2C];
     T_AdvPhoto_CmdDisplay_loaded *f120;
 } T_AdvPhoto_CmdDisplay_loaded;
-/* Obj80407648: vtable lbl_80407648 (auto/text_801D1C10.c) */
+/* Obj80407648: vtable AdvPhoto_CmdStart_pmf (auto/text_801D1C10.c) */
 typedef struct Obj80407648 {
     u8 p0[0x58];
     s32 f58;
     u8 p5C[0x38];
     struct AdvPhoto *f94;
 } Obj80407648;
-/* Obj8040766C: vtable lbl_8040766C (auto/text_801D1C10.c) */
+/* Obj8040766C: vtable AdvPhoto_CmdDisplay_pmf (auto/text_801D1C10.c) */
 #define Obj8040766C_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -70,10 +70,10 @@ typedef struct AdvPhoto AdvPhoto;
 struct Obj80407608_f98 { Obj80407608_f98_MEMBERS };
 extern void *AdvPhoto_CommandTable[];
 extern void *AdvPhoto_vtbl[];
-extern void *lbl_80407648[];
-extern void *lbl_80407654[];
-extern void *lbl_80407660[];
-extern void *lbl_8040766C[];
+extern void *AdvPhoto_CmdStart_pmf[];
+extern void *AdvPhoto_CmdStop_pmf[];
+extern void *AdvPhoto_CmdLoad_pmf[];
+extern void *AdvPhoto_CmdDisplay_pmf[];
 #pragma push /* the file's pragma state at its start, restored for the initialiser */
 
 struct VOwner;
@@ -144,20 +144,20 @@ void AdvPhoto_Init(VOwner *arg0) {
 }
 
 void AdvPhoto_Release(VOwner *arg0) {
-    Obj803DFE00V *child;
-    Obj803DFE00V *owned;
+    GnkTaskV *child;
+    GnkTaskV *owned;
 
-    child = ((Obj803DFE00V *)arg0->child);
+    child = ((GnkTaskV *)arg0->child);
     if (child != NULL) {
         child->m800074F8();
         arg0->f94 = NULL;
     }
-    owned = ((Obj803DFE00V *)arg0->child2);
+    owned = ((GnkTaskV *)arg0->child2);
     if (owned != NULL) {
         delete owned;
         arg0->f98 = NULL;
     }
-    child = ((Obj803DFE00V *)arg0->child3);
+    child = ((GnkTaskV *)arg0->child3);
     if (child != NULL) {
         child->m800074F8();
         arg0->f9C = NULL;
@@ -319,7 +319,7 @@ void AdvCameraPicture_BeginCapture(void*);void MrsUnit_PostCommandWait1(void*,vo
 void GnkTagErrorf(void*,const char*,...);void IzString_Format(void**,const char*,...);
 void *GnkTask_New(s32);void *GnuTexture_ctor(void*,void*,const char*,const char*,s32);
 void IzFree(void*,s32);void SysRequestAdvSE(s32,s32,s32);
-void *GnuEffectFile_CreateParts(void*,s32,s32);void AbkData_SetResource(void*,void*,u32,s32,s32,s32);void fn_8001B480(void*,s32,s32,s32);
+void *GnuEffectFile_CreateParts(void*,s32,s32);void AbkData_SetResource(void*,void*,u32,s32,s32,s32);void AbkPlayer_SetCurrentMomlistId(void*,s32,s32,s32);
 extern const Str803C4EE0 lbl_803C4EE0;extern const char *gIzEmptyString;extern T_lbl_8043B210 gGnkSequenceParam;
 
 void *str;s32 error0,request,error11,error16,done21,done31;
@@ -344,7 +344,7 @@ error11=-1;MrsUnit_SetResult(arg0,&error11);break;
 case 15:
 load:
 arg0->f58=15;
-{Obj803DFE00V *child = (Obj803DFE00V *)arg0->f9C;if(child){
+{GnkTaskV *child = (GnkTaskV *)arg0->f9C;if(child){
 child->m800074F8();
 arg0->f9C=0;}}
 str=0;IzString_Format(&str,lbl_803C4EE0.s33,arg0->fA4);
@@ -358,7 +358,7 @@ case 16:
 if(status&0x80000000)break;
 if((status&0x40000000)||!(status&0x20000000)){
 GnkTagErrorf(arg0,lbl_803C4EE0.s1D,arg0->fA4);
-{Obj803DFE00V *child = (Obj803DFE00V *)arg0->f9C;if(child){
+{GnkTaskV *child = (GnkTaskV *)arg0->f9C;if(child){
 child->m800074F8();
 arg0->f9C=0;}}
 error16=-1;MrsUnit_SetResult(arg0,&error16);break;
@@ -375,7 +375,7 @@ arg0->f98->fE8=0xffff;
 p=arg0->f98;p->fF0|=0x1000;
 p=arg0->f94;
 AbkData_SetResource((p->f4&0x20000000)?p->f34:0,arg0->fA0,0x48544558,1,0,0);
-p=arg0->f98->f120;if(p)fn_8001B480(p,0,0,0);
+p=arg0->f98->f120;if(p)AbkPlayer_SetCurrentMomlistId(p,0,0,0);
 arg0->fA8=60.0f;arg0->f58++;break;
 case 21:
 arg0->fA8-=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
@@ -383,7 +383,7 @@ if(!(arg0->fA8>0.0f)){arg0->f4|=0x8000;done21=0;MrsUnit_SetResult(arg0,&done21);
 case 30:
 hide:
 arg0->f58=30;SysRequestAdvSE(0x4e77,0,0);
-p=arg0->f98->f120;if(p)fn_8001B480(p,0,0,1);
+p=arg0->f98->f120;if(p)AbkPlayer_SetCurrentMomlistId(p,0,0,1);
 arg0->fA8=60.0f;arg0->f58++;
 case 31:
 arg0->fA8-=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
@@ -391,10 +391,10 @@ if(!(arg0->fA8>0.0f)){arg0->f4&=~0x8000;done31=0;MrsUnit_SetResult(arg0,&done31)
 }
 }
 void *AdvPhoto_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvPhoto_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvPhoto_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)AdvPhoto_SaveHsl, (void *)MrsUnit_PrintStatus };
-void *lbl_80407648[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_CmdStart };
-void *lbl_80407654[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_CmdStop };
-void *lbl_80407660[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_CmdLoad };
-void *lbl_8040766C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_CmdDisplay };
+void *AdvPhoto_CmdStart_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_CmdStart };
+void *AdvPhoto_CmdStop_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_CmdStop };
+void *AdvPhoto_CmdLoad_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_CmdLoad };
+void *AdvPhoto_CmdDisplay_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_CmdDisplay };
 
 #pragma pop
 /* ---- the file's static initialiser (was auto/text_801D25BC.c) ---- */
@@ -415,10 +415,10 @@ typedef struct {
 void AdvPhoto_SInit(void) {
     extern const S3 lbl_803C9750;
 
-    (*(Table801D25BC *)AdvPhoto_CommandTable).entries[0].v = (*(S3 *)lbl_80407648);
-    (*(Table801D25BC *)AdvPhoto_CommandTable).entries[1].v = (*(S3 *)lbl_80407654);
-    (*(Table801D25BC *)AdvPhoto_CommandTable).entries[2].v = (*(S3 *)lbl_80407660);
-    (*(Table801D25BC *)AdvPhoto_CommandTable).entries[3].v = (*(S3 *)lbl_8040766C);
+    (*(Table801D25BC *)AdvPhoto_CommandTable).entries[0].v = (*(S3 *)AdvPhoto_CmdStart_pmf);
+    (*(Table801D25BC *)AdvPhoto_CommandTable).entries[1].v = (*(S3 *)AdvPhoto_CmdStop_pmf);
+    (*(Table801D25BC *)AdvPhoto_CommandTable).entries[2].v = (*(S3 *)AdvPhoto_CmdLoad_pmf);
+    (*(Table801D25BC *)AdvPhoto_CommandTable).entries[3].v = (*(S3 *)AdvPhoto_CmdDisplay_pmf);
     (*(Table801D25BC *)AdvPhoto_CommandTable).entries[4].v = lbl_803C9750;
 }
 

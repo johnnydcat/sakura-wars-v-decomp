@@ -544,7 +544,7 @@ void SlgArmsBase_DeleteSpr(SlgArmsBase *arg0) {
     zero = 0;
     for (i = 0; i < arg0->f64; i++) {
         if (arg0->f60[i] != NULL) {
-            delete (Obj803DFE00V *)arg0->f60[i];
+            delete (GnkTaskV *)arg0->f60[i];
             arg0->f60[i] = (SlgArmsSprite *)zero;
         }
     }
@@ -562,8 +562,8 @@ void SlgArmsBase_DeleteText(SlgArmsBase *arg0) {
 
     zero = 0;
     for (i = 0, off = 0; i < arg0->f5C; off += 4, i++) {
-        if (*(Obj803DFE00V **)(arg0->f58 + off) != NULL) {
-            delete *(Obj803DFE00V **)(arg0->f58 + off);
+        if (*(GnkTaskV **)(arg0->f58 + off) != NULL) {
+            delete *(GnkTaskV **)(arg0->f58 + off);
             *(s32 *)(arg0->f58 + off) = zero;
         }
     }
@@ -582,8 +582,8 @@ void SlgArmsBase_DeletePrimitiveGauge(SlgArmsBase *arg0) {
 
     zero = 0;
     for (i = 0, off = 0; i < arg0->f6C; off += 4, i++) {
-        if (*(Obj803DFE00V **)(arg0->f68 + off) != NULL) {
-            delete *(Obj803DFE00V **)(arg0->f68 + off);
+        if (*(GnkTaskV **)(arg0->f68 + off) != NULL) {
+            delete *(GnkTaskV **)(arg0->f68 + off);
             *(s32 *)(arg0->f68 + off) = zero;
         }
     }
@@ -602,8 +602,8 @@ void fn_8014C264(SlgArmsBase *arg0) {
 
     zero = 0;
     for (i = 0, off = 0; i < arg0->f74; off += 4, i++) {
-        if (*(Obj803DFE00V **)(arg0->f70 + off) != NULL) {
-            delete *(Obj803DFE00V **)(arg0->f70 + off);
+        if (*(GnkTaskV **)(arg0->f70 + off) != NULL) {
+            delete *(GnkTaskV **)(arg0->f70 + off);
             *(s32 *)(arg0->f70 + off) = zero;
         }
     }

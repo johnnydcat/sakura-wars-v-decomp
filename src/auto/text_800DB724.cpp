@@ -10,10 +10,10 @@ typedef struct StrPool_803BA620 { char s0[13]; char sD[19]; } StrPool_803BA620;
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
-void fn_8001B480(void *, s32, s32, s32);
+void AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_800DBBF0_1_arg0 { u8 p0[0x68]; Obj803DFE00V *f68; } Vfn_800DBBF0_1_arg0;
+typedef struct Vfn_800DBBF0_1_arg0 { u8 p0[0x68]; GnkTaskV *f68; } Vfn_800DBBF0_1_arg0;
 /* Obj803ED728: first parameter of SysMainTitle_Phase2Pre */
 #include "cls/AbkBase.h"
 /* pointee structs (pointer analysis, s58) */
@@ -106,7 +106,7 @@ void SysSE_Create(s32 arg0);
 
 s32 SysSE_IsLoading(void);
 
-void * fn_800D8B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void * Obj803ED380_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 void SysMainTitle_Create(s32 arg0) {
     void *GnkTask_New(s32);
@@ -134,7 +134,7 @@ s32 fn_800DB77C(void) {
     return lbl_8056FEE0;
 }
 
-typedef struct Vfn_800DB784_arg0 { u8 p0[0x34]; Obj803ED438_Ptmf f34; s32 f40; f32 f44; u8 p48[0x4]; s32 f4C; u8 p50[0x4]; struct Obj803DFE00V * f54; struct Obj803ED8F8 *f58; struct Obj803ED8F8 * f5C; u8 p60[0x10]; struct Obj803ED770_f70 *f70; s32 f74; struct Obj803ED8F8 * f78; struct VEntry * f7C; u8 p80[0x10]; s32 f90; } Vfn_800DB784_arg0;
+typedef struct Vfn_800DB784_arg0 { u8 p0[0x34]; Obj803ED438_Ptmf f34; s32 f40; f32 f44; u8 p48[0x4]; s32 f4C; u8 p50[0x4]; struct GnkTaskV * f54; struct Obj803ED8F8 *f58; struct Obj803ED8F8 * f5C; u8 p60[0x10]; struct Obj803ED770_f70 *f70; s32 f74; struct Obj803ED8F8 * f78; struct VEntry * f7C; u8 p80[0x10]; s32 f90; } Vfn_800DB784_arg0;
 M2C_UNK SysMainTitle_ctor(Obj803ED728 *arg0, s32 arg1) {
  void *SysTaskBase_ctor(void *,s32);
  u32 VIGetTvFormat(void);
@@ -144,7 +144,7 @@ M2C_UNK SysMainTitle_ctor(Obj803ED728 *arg0, s32 arg1) {
  void GnkEnvSetEnable(s32, s32);
  void *GnkPadClient_ctor(void *,s32);
  void SysSaveLoadInit_ctor(void *,s32,s32);
- void *fn_800D8B90(s32, s32, s32, s32);
+ void *Obj803ED380_Create(s32, s32, s32, s32);
  void *SysBlackout_ctor(void *, s32, s32, s32);
  void *SysWpadCheck_ctor(void *, s32, s32);
  void *IzHeap_ctor(void *, s32, s32, s32);
@@ -177,12 +177,12 @@ M2C_UNK SysMainTitle_ctor(Obj803ED728 *arg0, s32 arg1) {
  GnkEnvSetEnable(0,0);
  GnkEnvSetEnable(1,0);
  p=(GnkPadClient *)arg0->f6C;
- if(p) { delete (Obj803DFE00V *)p; arg0->f6C=0; }
+ if(p) { delete (GnkTaskV *)p; arg0->f6C=0; }
  obj=(IzHeap *)GnkNew(0x24);
  if(obj) { b=GnkGetMiyakoWorkSize(); obj=(IzHeap *)IzHeap_ctor(obj,GnkMemMapGetAddr(1),b,0x40); }
  arg0->f6C=obj;
  obj->f18=0;
- fn_800D8B90((s32)arg0,1,0x80,0x80);
+ Obj803ED380_Create((s32)arg0,1,0x80,0x80);
  p=(GnkPadClient *)arg0->f6C;
  SysSaveLoadInit_ctor(arg0,(s32)p,(s32)p);
  p=(GnkPadClient *)GnkNew(0x218);
@@ -194,7 +194,7 @@ M2C_UNK SysMainTitle_ctor(Obj803ED728 *arg0, s32 arg1) {
  if(p) p=(GnkPadClient *)SysBlackout_ctor(p,(s32)arg0,0,2);
  arg0->f58=p;
  p=(GnkPadClient *)arg0->f80;
- if(p) { delete (Obj803DFE00V *)p; arg0->f80=0; }
+ if(p) { delete (GnkTaskV *)p; arg0->f80=0; }
  p=(GnkPadClient *)GnkTask_New(0x54);
  if(p) p=(GnkPadClient *)SysWpadCheck_ctor(p,(s32)arg0,3);
  arg0->f80=(Obj803ED728_f80 *)p;
@@ -205,16 +205,16 @@ M2C_UNK SysMainTitle_ctor(Obj803ED728 *arg0, s32 arg1) {
  return (s32)arg0;
 }
 void *SysMainTitle_dtor(Obj803ED728 *arg0, s32 arg1) {
-Obj803DFE00V *p;
+GnkTaskV *p;
 if(arg0) {
 arg0->f10=SysMainTitle_vtbl;
 GnkMsStopBGM(arg0->f74);
 arg0->f74=0;
 GnkMsLoadSoundHeap(arg0->f98);
-p=((Obj803DFE00V*)arg0->f80); if(p) { delete p; arg0->f80=0; }
+p=((GnkTaskV*)arg0->f80); if(p) { delete p; arg0->f80=0; }
 lbl_8044AE00[1]=0;
-p=((Obj803DFE00V*)arg0->f70); if(p) { delete p; arg0->f70=0; }
-p=((Obj803DFE00V*)arg0->f6C); if(p) { delete p; arg0->f6C=0; }
+p=((GnkTaskV*)arg0->f70); if(p) { delete p; arg0->f70=0; }
+p=((GnkTaskV*)arg0->f6C); if(p) { delete p; arg0->f6C=0; }
 if(arg0) GnkTask_dtor(arg0,0);
 if(arg1>0) GnkTask_Delete(arg0);
 } return arg0;
@@ -252,11 +252,11 @@ void SysMainTitle_State0(Obj803ED740 *arg0) {
 
 void SysMainTitle_State2(Obj803ED740 *);
 
-typedef struct Vfn_800DBBF0_arg0 { u8 p0[0x34]; Obj803ED438_Ptmf f34; u8 p38[0x30]; Obj803DFE00V *f68; } Vfn_800DBBF0_arg0;
+typedef struct Vfn_800DBBF0_arg0 { u8 p0[0x34]; Obj803ED438_Ptmf f34; u8 p38[0x30]; GnkTaskV *f68; } Vfn_800DBBF0_arg0;
 void SysMainTitle_State2(Obj803ED740 *arg0) {
 extern Obj803ED438_Ptmf SysMainTitle_StateMain_pmf;
 extern Obj803ED438_Ptmf SysMainTitle_StateLoad_pmf;
-    Obj803DFE00V *obj; Vfn_800DBBF0_1_arg0 *self = (Vfn_800DBBF0_1_arg0 *)arg0; Vfn_800DBBF0_arg0 *obj0 = (Vfn_800DBBF0_arg0 *)arg0;
+    GnkTaskV *obj; Vfn_800DBBF0_1_arg0 *self = (Vfn_800DBBF0_1_arg0 *)arg0; Vfn_800DBBF0_arg0 *obj0 = (Vfn_800DBBF0_arg0 *)arg0;
 
     switch (arg0->f4C) {
     case 0:
@@ -266,9 +266,9 @@ extern Obj803ED438_Ptmf SysMainTitle_StateLoad_pmf;
             obj->m800074F8();
             self->f68 = 0;
         }
-        obj = (Obj803DFE00V *)GnkTask_New(0x84);
+        obj = (GnkTaskV *)GnkTask_New(0x84);
         if (obj != 0) {
-            obj = (Obj803DFE00V *)SysMemcardCheck_ctor(obj, (s32)arg0, arg0->f64, 1, 1);
+            obj = (GnkTaskV *)SysMemcardCheck_ctor(obj, (s32)arg0, arg0->f64, 1, 1);
         }
         self->f68 = obj;
         arg0->f4C++;
@@ -305,7 +305,7 @@ extern Obj803ED438_Ptmf SysMainTitle_StateLoad_pmf;
 void *SysLogo_ctor(void *, s32);
 s32 GnkHbmDisable(s32);
 s32 GnkMsPlayBGM(s32, s32, s32, s32);
-s32 fn_80011F10(s32);
+s32 GnkMsIsBGMPausedPlaying(s32);
 void fn_800DF8CC(void *);
 
 extern void IzTask_CanDelete();
@@ -331,7 +331,7 @@ void SysMainTitle_StateLoad(Vfn_800DB784_arg0 *arg0) {
     extern s32 SysMainTitle_State5_pmf[];
     extern s32 SysMainTitle_StateMain_pmf2[];
     
-    Obj803DFE00V *p;
+    GnkTaskV *p;
     u32 flags;
 
     switch (arg0->f4C) {
@@ -340,9 +340,9 @@ void SysMainTitle_StateLoad(Vfn_800DB784_arg0 *arg0) {
             arg0->f54->m800074F8();
             arg0->f54 = 0;
         }
-        p = (Obj803DFE00V *)GnkTask_New(0x4C);
+        p = (GnkTaskV *)GnkTask_New(0x4C);
         if (p != NULL) {
-            p = (Obj803DFE00V *)SysLogo_ctor(p, (s32) arg0);
+            p = (GnkTaskV *)SysLogo_ctor(p, (s32) arg0);
         }
         arg0->f54 = p;
         GnkHbmDisable(1);
@@ -357,9 +357,9 @@ void SysMainTitle_StateLoad(Vfn_800DB784_arg0 *arg0) {
         break;
     case 10:
         if (arg0->f78 == NULL) {
-            p = (Obj803DFE00V *)GnkTask_New(0x80);
+            p = (GnkTaskV *)GnkTask_New(0x80);
             if (p != NULL) {
-                p = (Obj803DFE00V *)SysDiamantePlayer_ctor(p, arg0, 0, lbl_803BA620.s0, lbl_803BA620.sD, 2);
+                p = (GnkTaskV *)SysDiamantePlayer_ctor(p, arg0, 0, lbl_803BA620.s0, lbl_803BA620.sD, 2);
             }
             arg0->f78 = (Obj803ED8F8 *)p;
         }
@@ -377,7 +377,7 @@ void SysMainTitle_StateLoad(Vfn_800DB784_arg0 *arg0) {
         arg0->f4C++;
         break;
     case 13:
-        if (fn_80011F10(arg0->f74) != 0) {
+        if (GnkMsIsBGMPausedPlaying(arg0->f74) != 0) {
             arg0->f4C = 0x14;
         }
         break;
@@ -389,7 +389,7 @@ void SysMainTitle_StateLoad(Vfn_800DB784_arg0 *arg0) {
         break;
     case 21:
         if (arg0->f90 == 0) {
-            p = (Obj803DFE00V *)arg0->f58;
+            p = (GnkTaskV *)arg0->f58;
             p->f4 |= 0x10000000;
             arg0->f90 = 1;
         }
@@ -485,13 +485,13 @@ M2C_UNK GnkSetNextSequence(s32);
 extern Obj803ED438_Ptmf SysMainTitle_State6_pmf;
 extern Obj803ED438_Ptmf SysMainTitle_StateLoad_pmf2;
 struct St { u8 pad[0x34]; Obj803ED438_Ptmf pos; u8 pad2[0x4C-0x40]; s32 state; };
-Obj803DFE00V *p;
+GnkTaskV *p;
 switch(arg0->f4C) {
 case 0:
 GnkHbmEnable();
 if(!arg0->f78) {
-p=(Obj803DFE00V *)GnkTask_New(0x80);
-if(p) p=(Obj803DFE00V *)SysDiamantePlayer_ctor(p,arg0,0,lbl_803BA620.s0,lbl_803BA620.sD,2);
+p=(GnkTaskV *)GnkTask_New(0x80);
+if(p) p=(GnkTaskV *)SysDiamantePlayer_ctor(p,arg0,0,lbl_803BA620.s0,lbl_803BA620.sD,2);
 arg0->f78=(Obj803ED8F8 *)p;
 }
 arg0->f4C++; break;
@@ -502,14 +502,14 @@ case 2:
 if(!arg0->f74) arg0->f74=GnkMsPlayBGM(28,0,1,0);
 arg0->f4C++; break;
 case 3:
-if(fn_80011F10(arg0->f74)) arg0->f4C++;
+if(GnkMsIsBGMPausedPlaying(arg0->f74)) arg0->f4C++;
 break;
 case 4:
 arg0->f7C=(VEntry *)(SysDiamantePlayer_CreatePlayer(((s32)arg0->f78),0));
 arg0->f44=130.0f;
 if(!arg0->f5C) {
-p=(Obj803DFE00V *)GnkTask_New(0x7C);
-if(p) p=(Obj803DFE00V *)SysMainMenu_ctor(p,(s32)arg0);
+p=(GnkTaskV *)GnkTask_New(0x7C);
+if(p) p=(GnkTaskV *)SysMainMenu_ctor(p,(s32)arg0);
 arg0->f5C=(Obj803ED8F8 *)p;
 }
 arg0->f4C++; break;
@@ -534,7 +534,7 @@ break;
 if((arg0->f70->f50&0x41000) || (arg0->f70->f50&0x100010)) {
 SysSE_Play(40001,0,0);
 GnkMsFadeBGM(arg0->f74,0.0f,1.5f);
-fn_8001B480((void *)arg0->f7C, (long)10, (long)1, (long)2);
+AbkPlayer_SetCurrentMomlistId((void *)arg0->f7C, (long)10, (long)1, (long)2);
 arg0->f7C->v01(10);
 arg0->f40=1;
 arg0->f44=15.0f;
@@ -545,18 +545,18 @@ break;
 if(arg0->f44<=0.0f) arg0->f4C++;
 break;
 case 8:
-fn_8001B480((void *)arg0->f7C, (long)11, (long)1, (long)1);
+AbkPlayer_SetCurrentMomlistId((void *)arg0->f7C, (long)11, (long)1, (long)1);
 GnkMsFadeBGM(arg0->f74,0.0f,2.0f);
 arg0->f40=1;
 arg0->f44=60.0f;
 arg0->f4C++; break;
 case 9:
-p=(Obj803DFE00V *)arg0->f78;
+p=(GnkTaskV *)arg0->f78;
 if(p) {
 p->m800074F8();
 arg0->f78=0;
 }
-p=(Obj803DFE00V *)arg0->f5C;
+p=(GnkTaskV *)arg0->f5C;
 if(p) {
 p->m800074F8();
 arg0->f5C=0;
@@ -574,7 +574,7 @@ void *SysMainMenu_ctor(void *,s32);
 void GnkChangeSequence(void *);
 
 s32 state=arg0->f4C;
-Obj803DFE00V *p;
+GnkTaskV *p;
 Obj803ED438_Ptmf *data;
 switch(state) {
 case 0:
@@ -583,8 +583,8 @@ arg0->f74=0;
 arg0->f4C++; break;
 case 1:
 if(!arg0->f5C) {
-p=(Obj803DFE00V *)GnkTask_New(0x7C);
-if(p) p=(Obj803DFE00V *)SysMainMenu_ctor(p,(s32)arg0);
+p=(GnkTaskV *)GnkTask_New(0x7C);
+if(p) p=(GnkTaskV *)SysMainMenu_ctor(p,(s32)arg0);
 arg0->f5C=(Obj803ED8F8 *)p;
 }
 arg0->f4C++; break;
@@ -596,14 +596,14 @@ arg0->f5C->f4|=0x10000000;
 arg0->f44=30.0f;
 arg0->f4C++; break;
 case 4:
-p=(Obj803DFE00V *)arg0->f78;
+p=(GnkTaskV *)arg0->f78;
 if(p) {
 p->m800074F8();
 arg0->f78=0;
 }
 arg0->f4C++; break;
 case 5:
-p=(Obj803DFE00V *)arg0->f5C;
+p=(GnkTaskV *)arg0->f5C;
 if(!(p->f4&0x80000000)) {
 GnkChangeSequence(p);
 data=&lbl_803C9750;
@@ -627,7 +627,7 @@ switch(arg0->f4C) {
 case 0:
 SysNowLoading_End();
 if((arg0->f60)) {
-Obj803DFE00V *vObj803DFE00V = (Obj803DFE00V *)arg0->f60;
+GnkTaskV *vObj803DFE00V = (GnkTaskV *)arg0->f60;
 vObj803DFE00V->m800074F8();
 arg0->f60=0;
 }
@@ -663,7 +663,7 @@ Vfn_800DB784_arg0 *vVfn_800DB784_arg0 = (Vfn_800DB784_arg0 *)arg0;
 vVfn_800DB784_arg0->f34=SysMainTitle_State2_pmf2;
 arg0->f4C=0;
 if((arg0->f60)) {
-Obj803DFE00V *vObj803DFE00V2 = (Obj803DFE00V *)arg0->f60;
+GnkTaskV *vObj803DFE00V2 = (GnkTaskV *)arg0->f60;
 vObj803DFE00V2->m800074F8();
 arg0->f60=0;
 }

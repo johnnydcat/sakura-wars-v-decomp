@@ -9,7 +9,7 @@ extern "C" {
 /* view structs (m2: per-function views of raw-offset accesses) */
 #define T_lbl_8044AE00_MEMBERS \
     u8 p0[0xC]; \
-    struct Obj803DFE00V *fC;
+    struct GnkTaskV *fC;
 struct T_lbl_8044AE00 { T_lbl_8044AE00_MEMBERS };
 /* AdvSequence: vtable AdvSequence_vtbl (auto/text_8021213C.c); ctor/dtor AdvSequence_ctor, AdvSequence_dtor; alloc size 0x3C; base GnkTask */
 typedef struct AdvSequence {
@@ -26,7 +26,7 @@ typedef struct AdvSequence {
     s32 f28;
     u8 p2C[0x8];
     s32 f34;
-    Obj803DFE00V *f38;
+    GnkTaskV *f38;
 } AdvSequence;
 /* S80212198_child: pointer type inferred from use (tinf): AdvSequence_dtor:child, AdvSequence_Phase2Pre:p */
 /* S80212240_a: pointer type inferred from use (tinf): AdvSequence_Phase2Pre:a */
@@ -97,7 +97,7 @@ extern u32 AdvSequence_vtbl[];
 extern T_lbl_8044AE00 lbl_8044AE00;
 
 void *AdvSequence_dtor(AdvSequence *arg0, s32 arg1) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0 != NULL) {
         child = arg0->f38;
@@ -128,7 +128,7 @@ void GnkChangeSequence(void);M2C_UNK GnkSetNextSequence(s32,void*);
 s32 setup[7];ScriptValue12240 v1,v2,v3,v4,v5;
 S80212240_a *a;
 s32 id,flag,test,active,out;
-MrsEnvFade *c; S80212240_b *b; Obj803DFE00V *p;
+MrsEnvFade *c; S80212240_b *b; GnkTaskV *p;
 a=(S80212240_a *)(MrsGetUnit(0x115));b=(S80212240_b *)(MrsGetUnit(0x100B));c=(MrsEnvFade *)MrsGetUnit(0x11B);
 switch(arg0->f34){
 case 0:
@@ -137,7 +137,7 @@ setup[2]=0x80000;setup[3]=0x10000;setup[4]=0x4000;setup[5]=0x40000;setup[6]=0x48
 MrsMemory_Request(setup);arg0->f34++;
 case 1:
 if(MrsMemory_Check()!=0)return;
-p=(Obj803DFE00V *)(GnkTask_New(0x54));if(p)p=(Obj803DFE00V *)(SysWpadCheck_ctor(p,arg0,0));
+p=(GnkTaskV *)(GnkTask_New(0x54));if(p)p=(GnkTaskV *)(SysWpadCheck_ctor(p,arg0,0));
 arg0->f38=p;lbl_8044AE00.fC=p;
 if(GnkGetSequenceId()==0x76C)goto state10; /* goto ladder: a switch compiles to a different compare sequence */
 case 5:

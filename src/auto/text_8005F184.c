@@ -105,7 +105,7 @@ s32 fn_80022D84(void *arg0);
 
 void AbkAction_AddParam(void);
 
-void fn_80023824(void *arg0, f32 farg0, f32 farg1, f32 farg2);
+void AbkCalcDirAngles(void *arg0, f32 farg0, f32 farg1, f32 farg2);
 
 
 
@@ -177,7 +177,7 @@ void AbkAction300_CalcUpdate(AbkAction300 *arg0) {
     M2C_UNK IzMtx_Transpose();
     M2C_UNK IzMtx_MultVecRot();
     s32 HyCamera_GetViewMatrixPtr(s32);
-    void fn_80023824(void *, f32, f32, f32);
+    void AbkCalcDirAngles(void *, f32, f32, f32);
     f32 IzFAbs(f32);
     extern S80362BB0 *gHyCurrentEnv;
     
@@ -197,7 +197,7 @@ void AbkAction300_CalcUpdate(AbkAction300 *arg0) {
     }
     IzMtx_Transpose(mtx, HyCamera_GetViewMatrixPtr(gHyCurrentEnv->f24));
     IzMtx_MultVecRot(v, mtx, arg0->f38);
-    fn_80023824(ang, v[0], v[1], v[2]);
+    AbkCalcDirAngles(ang, v[0], v[1], v[2]);
     if (ang[1] > 0x8000) {
         ang[1] -= 0x10000;
     } else if (ang[1] < -0x8000) {

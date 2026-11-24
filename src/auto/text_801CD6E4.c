@@ -130,7 +130,7 @@ void fn_80197728(S_fn_80197728_801C8D28 *arg0);
 void fn_801B8538(s32);
 void fn_801B7C8C(s32);
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 
 M2C_UNK SlgCollisionObj_ctor2(void *, s32);
 
@@ -271,7 +271,7 @@ char * SlgMakeSmallNcPath(s32 arg0, s32 arg1);
 
 char * SlgMakeAbcomAdxPath(s32 arg0);
 
-s32 fn_801CD5D4(void);
+s32 SlgGetSabhelpAdxPath(void);
 
 char * SlgMakeUnitStaticPath(s32 arg0, s32 arg1);
 
@@ -384,7 +384,7 @@ s32 SlgHsl_FindSymbol(void *arg0, s32 arg1, const char *arg2) {
     void *IzHslNode_GetName(void *);
     u64 IzHslNode_GetChild(s32, s32);
     u64 IzHslNode_GetNext(void *);
-    extern const StrPool_803C4C58 lbl_803C4C58;
+    extern const StrPool_803C4C58 SlgHslStrings;
     union Time it;
     union Time first;
     union Time next;
@@ -407,7 +407,7 @@ s32 SlgHsl_FindSymbol(void *arg0, s32 arg1, const char *arg2) {
         it.w[1] = next.w[1];
     }
     if (IzHslNode_GetKind(&it) == 0xC0) {
-        GnkErrorf((char *) lbl_803C4C58.s0, arg2);
+        GnkErrorf((char *) SlgHslStrings.s0, arg2);
         count = -1;
     }
     return count;
@@ -439,13 +439,13 @@ void SlgHsl_GetVec4(void *arg0, f32 *arg1);
 void SlgHsl_GetVec4(void *arg0, f32 *arg1) {
     M2C_UNK SlgHsl_NextValue();
     M2C_UNK sscanf(s32, const char *, ...);
-    extern const StrPool_803C4C58 lbl_803C4C58;
+    extern const StrPool_803C4C58 SlgHslStrings;
 
-    sscanf(SlgHsl_NextValue(arg0), lbl_803C4C58.s31, arg1, arg1 + 1, arg1 + 2, arg1 + 3);
+    sscanf(SlgHsl_NextValue(arg0), SlgHslStrings.s31, arg1, arg1 + 1, arg1 + 2, arg1 + 3);
 }
 
 void SlgMtxMakeFromAxes(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 
 M2C_UNK IzHslNode_Init(void *);
 
-const StrPool_803C4C58 lbl_803C4C58 = { "[Error}[SLG][GameInfo] Not found same symbol: %s", "(%f,%f,%f,%f)\000(0x%x,0x%x,0x%x,0x%x)\000(%f,%f,%f)\000((%f,%f,%f),%f)\000((%f,%f,%f), (%f,%f,%f),%f)\000((%f,%f,%f), %f)\000\000\000" };
+const StrPool_803C4C58 SlgHslStrings = { "[Error}[SLG][GameInfo] Not found same symbol: %s", "(%f,%f,%f,%f)\000(0x%x,0x%x,0x%x,0x%x)\000(%f,%f,%f)\000((%f,%f,%f),%f)\000((%f,%f,%f), (%f,%f,%f),%f)\000((%f,%f,%f), %f)\000\000\000" };

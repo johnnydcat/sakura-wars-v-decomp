@@ -31,7 +31,7 @@ typedef struct Obj80407358_menu {
     f32 f5C;
     s32 f60;
 } Obj80407358_menu;
-/* Obj804074C8: vtable lbl_804074C8 (auto/text_801D0128.c) */
+/* Obj804074C8: vtable AdvCamera_CmdStart_pmf (auto/text_801D0128.c) */
 typedef struct Obj804074C8 {
     u8 p0[0x4];
     u32 f4;
@@ -45,7 +45,7 @@ typedef struct Obj804074C8 {
     u8 fD4[0x4];
     s32 fD8;
 } Obj804074C8;
-/* Obj804074EC: vtable lbl_804074EC (auto/text_801D0128.c) */
+/* Obj804074EC: vtable AdvCamera_CmdAddInfo_pmf (auto/text_801D0128.c) */
 #define Obj804074EC_MEMBERS \
     u8 p0[0x34]; \
     s32 f34; \
@@ -58,7 +58,7 @@ typedef struct Obj804074C8 {
     u8 p50[0x78]; \
     void *fC8;
 typedef struct Obj804074EC { Obj804074EC_MEMBERS } Obj804074EC;
-/* Obj804074F8: vtable lbl_804074F8 (auto/text_801D0128.c) */
+/* Obj804074F8: vtable AdvCamera_CmdBegin_pmf (auto/text_801D0128.c) */
 #define Obj804074F8_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -85,14 +85,14 @@ typedef struct Obj804074EC { Obj804074EC_MEMBERS } Obj804074EC;
     u8 pC0[0xC]; \
     struct Obj80407358_menu *fCC;
 typedef struct Obj804074F8 { Obj804074F8_MEMBERS } Obj804074F8;
-/* Obj80407504: vtable lbl_80407504 (auto/text_801D0128.c) */
+/* Obj80407504: vtable AdvCamera_CmdLens_pmf (auto/text_801D0128.c) */
 #define Obj80407504_MEMBERS \
     u8 p0[0x38]; \
     s32 f38; \
     u8 p3C[0x90]; \
     struct Obj80407358_menu *fCC;
 typedef struct Obj80407504 { Obj80407504_MEMBERS } Obj80407504;
-/* Obj80407510: vtable lbl_80407510 (auto/text_801D0128.c) */
+/* Obj80407510: vtable AdvCamera_CmdBgId_pmf (auto/text_801D0128.c) */
 #define Obj80407510_MEMBERS \
     u8 p0[0x38]; \
     s32 f38; \
@@ -193,13 +193,13 @@ struct T_AdvCamera_CmdAddInfo_temp_r3 { T_AdvCamera_CmdAddInfo_temp_r3_MEMBERS }
 struct T_AdvCamera_CmdBegin_p { T_AdvCamera_CmdBegin_p_MEMBERS };
 extern void *AdvCamera_CommandTable[];
 extern void *AdvCamera_vtbl[];
-extern void *lbl_804074C8[];
-extern void *lbl_804074D4[];
-extern void *lbl_804074E0[];
-extern void *lbl_804074EC[];
-extern void *lbl_804074F8[];
-extern void *lbl_80407504[];
-extern void *lbl_80407510[];
+extern void *AdvCamera_CmdStart_pmf[];
+extern void *AdvCamera_CmdStop_pmf[];
+extern void *AdvCamera_CmdExec_pmf[];
+extern void *AdvCamera_CmdAddInfo_pmf[];
+extern void *AdvCamera_CmdBegin_pmf[];
+extern void *AdvCamera_CmdLens_pmf[];
+extern void *AdvCamera_CmdBgId_pmf[];
 
 #pragma readonly_strings on
 
@@ -960,13 +960,13 @@ void AdvCamera_CmdExec(Obj804074E0 *arg0) {
     }
 }
 void *AdvCamera_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvCamera_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvCamera_Phase2Pre, (void *)IzTask_Phase2Post, (void *)AdvCamera_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus };
-void *lbl_804074C8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvCamera_CmdStart };
-void *lbl_804074D4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvCamera_CmdStop };
-void *lbl_804074E0[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvCamera_CmdExec };
-void *lbl_804074EC[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvCamera_CmdAddInfo };
-void *lbl_804074F8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvCamera_CmdBegin };
-void *lbl_80407504[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvCamera_CmdLens };
-void *lbl_80407510[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvCamera_CmdBgId, (void *)0x00000000 };
+void *AdvCamera_CmdStart_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvCamera_CmdStart };
+void *AdvCamera_CmdStop_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvCamera_CmdStop };
+void *AdvCamera_CmdExec_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvCamera_CmdExec };
+void *AdvCamera_CmdAddInfo_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvCamera_CmdAddInfo };
+void *AdvCamera_CmdBegin_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvCamera_CmdBegin };
+void *AdvCamera_CmdLens_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvCamera_CmdLens };
+void *AdvCamera_CmdBgId_pmf[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvCamera_CmdBgId, (void *)0x00000000 };
 
 extern const f32 lbl_80573A58;
 extern const f32 lbl_80573A5C;
@@ -1078,13 +1078,13 @@ typedef struct Unk801D1B10Table {
 extern Vec3u32 lbl_803C9750;
 
 void AdvCamera_SInit(void) {
-    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[0].v = (*(Vec3u32 *)lbl_804074C8);
-    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[1].v = (*(Vec3u32 *)lbl_804074D4);
-    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[2].v = (*(Vec3u32 *)lbl_804074E0);
-    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[3].v = (*(Vec3u32 *)lbl_804074EC);
-    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[4].v = (*(Vec3u32 *)lbl_804074F8);
-    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[5].v = (*(Vec3u32 *)lbl_80407504);
-    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[6].v = (*(Vec3u32 *)lbl_80407510);
+    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[0].v = (*(Vec3u32 *)AdvCamera_CmdStart_pmf);
+    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[1].v = (*(Vec3u32 *)AdvCamera_CmdStop_pmf);
+    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[2].v = (*(Vec3u32 *)AdvCamera_CmdExec_pmf);
+    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[3].v = (*(Vec3u32 *)AdvCamera_CmdAddInfo_pmf);
+    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[4].v = (*(Vec3u32 *)AdvCamera_CmdBegin_pmf);
+    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[5].v = (*(Vec3u32 *)AdvCamera_CmdLens_pmf);
+    (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[6].v = (*(Vec3u32 *)AdvCamera_CmdBgId_pmf);
     (*(Unk801D1B10Table *)AdvCamera_CommandTable).entries[7].v = lbl_803C9750;
 }
 

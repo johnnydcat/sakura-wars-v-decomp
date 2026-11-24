@@ -86,7 +86,7 @@ M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 
 /* data (moved from auto_data/data_804053F0.c) */
 extern void IzTask_Phase1Post();

@@ -11,7 +11,7 @@ typedef struct Vfn_8038EE90_0 { u8 p0[0x4]; u32 f4; struct T_fn_8038EE90_e **f8;
     u8 p4[0x2]; \
     u16 f6;
 typedef struct S8038EE04 { S8038EE04_MEMBERS } S8038EE04;
-/* S8038F354: first parameter of fn_8038F354, HyMorphMotionData_Load (merged) */
+/* S8038F354: first parameter of HyMorphMotionData_Relocate, HyMorphMotionData_Load (merged) */
 typedef struct S8038F354 {
     u8 p0[0x30];
     u8 *f30;
@@ -508,7 +508,7 @@ void *HyDescTable_Select(const S8038EE04 *arg0, s32 arg1) {
     return var_r31;
 }
 
-void fn_8038EE90(Vfn_8038EE90_0 **arg0) {
+void HyMorphMotionData_SwapShape(Vfn_8038EE90_0 **arg0) {
     void IzVu_CompilePrimBlock(void *, s32, s32);
     u32 i;
     for (i = 0; i < (*arg0)->f4; i++) {
@@ -583,7 +583,7 @@ void fn_8038EE90(Vfn_8038EE90_0 **arg0) {
     u16 fC; \
     u8 pE[0x2];
 typedef struct N_fn_8038F19C_var_r30 { N_fn_8038F19C_var_r30_MEMBERS } N_fn_8038F19C_var_r30;
-s32 fn_8038F19C(u8 *arg0, u8 *arg1) {
+s32 HyMorphMotionData_LoadShape(u8 *arg0, u8 *arg1) {
     s32 IzChunk_GetMagic(s32 *);
     u8 *IzChunk_GetData(u8 *);
     void IzChunk_Relocate(u8 *, s32);
@@ -613,7 +613,7 @@ s32 fn_8038F19C(u8 *arg0, u8 *arg1) {
             data = *slot;
             z = data[3];
             data[3] = __lwbrx(&z, 0);
-            fn_8038EE90((Vfn_8038EE90_0 **)arg0);
+            HyMorphMotionData_SwapShape((Vfn_8038EE90_0 **)arg0);
             return 1;
         }
     }
@@ -621,7 +621,7 @@ s32 fn_8038F19C(u8 *arg0, u8 *arg1) {
     return 0;
 }
 
-void fn_8038F290(Vfn_8038EE90_0 **arg0) {
+void HyMorphMotionData_ReleaseShape(Vfn_8038EE90_0 **arg0) {
     void IzVu_FreePrimBlock(void *);
     u32 i;
     s32 j;
@@ -645,7 +645,7 @@ void fn_8038F290(Vfn_8038EE90_0 **arg0) {
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 fn_8038F354(S8038F354 *arg0, u32 arg1, u8 *arg2) {
+s32 HyMorphMotionData_Relocate(S8038F354 *arg0, u32 arg1, u8 *arg2) {
 u8 *IzChunk_GetData(u8 *);
 s32 IzChunk_GetMagic(s32 *);
 void IzChunk_RelocateTo(void *,s64,s32);
@@ -686,8 +686,8 @@ s32 IzChunk_GetMagic(s32 *);
 u8 *IzChunk_GetData(u8 *);
 void HyReportError(s32,s32);
 M2C_UNK IzStdMemZero(M2C_UNK,M2C_UNK);
-u8 *fn_8038F81C(u8 *);
-u8 *fn_8038F8D4(u8 *);
+u8 *HyMorphMotionData_LoadKFML(u8 *);
+u8 *HyMorphMotionData_LoadKFMM(u8 *);
 u32 a,b,c; f32 d; u32 e,f,g; f32 h; u32 k,l,m;
 S8038F81C *p; S8038F354_f34 *q; T_fn_8038F500_r *r;
 s32 foundM;
@@ -701,13 +701,13 @@ while (!flag.v || !foundM) {
 id=IzChunk_GetMagic((s32*)p);
 if(id==0x454F4643) break;
 if(id==0x4B464D4C) {
-q=(S8038F354_f34 *)fn_8038F81C((u8 *)p); self->f30=(u8 *)q;
+q=(S8038F354_f34 *)HyMorphMotionData_LoadKFML((u8 *)p); self->f30=(u8 *)q;
 a=q->f0; q->f0=__lwbrx(&a,0);
 q=(S8038F354_f34 *)self->f30;
 b=q->f4; q->f4=__lwbrx(&b,0);
 flag.v=1;
 } else if(id==0x4B464D4D) {
-q=(S8038F354_f34 *)fn_8038F8D4((u8 *)p); self->f34=q;
+q=(S8038F354_f34 *)HyMorphMotionData_LoadKFMM((u8 *)p); self->f34=q;
 c=q->f0; q->f0=__lwbrx(&c,0);
 q=self->f34;
 d=q->f4_1; q->f4=__lwbrx(&d,0);
@@ -739,7 +739,7 @@ return flag.v && foundM;
 }
 
 void HyMorphMotionData_Release(S8038F78C *arg0) {
-    void fn_8038F290(Vfn_8038EE90_0 **);
+    void HyMorphMotionData_ReleaseShape(Vfn_8038EE90_0 **);
     M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
     Vfn_8038EE90_0 *obj;
     s32 off;
@@ -749,7 +749,7 @@ void HyMorphMotionData_Release(S8038F78C *arg0) {
         for (i = 0, off = 0; i < arg0->f30->f4; off += 4, i++) {
             obj = *(Vfn_8038EE90_0 **)(arg0->f30->f8 + off);
             if (obj != 0) {
-                fn_8038F290(&obj);
+                HyMorphMotionData_ReleaseShape(&obj);
             }
         }
     }
@@ -759,9 +759,9 @@ void HyMorphMotionData_Release(S8038F78C *arg0) {
 /* chunk header of the model file ("HSHP" ...): words are little-endian in the file */
 typedef struct HSHP_CHUNK { u32 magic; u32 f4; u32 f8; u16 fC; u16 fE; } HSHP_CHUNK;
 
-u8 * fn_8038F81C(u8 *arg0);
-u8 *fn_8038F81C(u8 *arg0) {
-    s32 fn_8038F19C(u8 *, u8 *);
+u8 * HyMorphMotionData_LoadKFML(u8 *arg0);
+u8 *HyMorphMotionData_LoadKFML(u8 *arg0) {
+    s32 HyMorphMotionData_LoadShape(u8 *, u8 *);
     void IzChunk_Relocate(u8 *, s32);
     s32 IzChunk_GetMagic(s32 *);
     u8 *IzChunk_GetData(u8 *);
@@ -772,7 +772,7 @@ u8 *fn_8038F81C(u8 *arg0) {
 
     p = (HSHP_CHUNK *)IzChunk_GetData(arg0);
     while (IzChunk_GetMagic((s32 *)p) == 'HSHP') {
-        if (fn_8038F19C(buf, (u8 *)p) == 0) {
+        if (HyMorphMotionData_LoadShape(buf, (u8 *)p) == 0) {
             return NULL;
         }
         a = p->f4;
@@ -785,8 +785,8 @@ u8 *fn_8038F81C(u8 *arg0) {
     return IzChunk_GetData((u8 *)p);
 }
 
-u8 * fn_8038F8D4(u8 *arg0);
-u8 *fn_8038F8D4(u8 *arg0) {
+u8 * HyMorphMotionData_LoadKFMM(u8 *arg0);
+u8 *HyMorphMotionData_LoadKFMM(u8 *arg0) {
     void HyReportError(s32, s32);
     void IzChunk_Relocate(u8 *, s32);
     s32 IzChunk_GetMagic(s32 *);

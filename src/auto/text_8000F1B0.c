@@ -3,7 +3,7 @@
 #include "cls/GnkTask.h"
 #include "cls/Obj803B34F0.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8000F1A8: first parameter of fn_8000F1A8 */
+/* S8000F1A8: first parameter of SysBportControl_GetMode */
 #define S8000F1A8_MEMBERS \
     u8 p0[0x3C]; \
     s32 f3C;
@@ -37,7 +37,7 @@ void SysBportControl_Create(s32 arg0);
 
 void SysBportControlSetModeNames(s32 arg0, s32 arg1);
 
-s32 fn_8000EF38(void);
+s32 SysBportControlGetMode(void);
 
 M2C_UNK SysBportControl_ctor(SysBportControl *arg0, s32 arg1);
 void IzTask_Phase1Pre(); void IzTask_Phase1Post(); void IzTask_Phase2Post();  void IzTask_Phase3Post();
@@ -53,8 +53,8 @@ void SysBportControl_Phase2Pre(void);
 
 void SysBportControl_Phase3Pre(SysBportControl *arg0);
 
-s32 fn_8000F1A8(S8000F1A8 *arg0);
-s32 fn_8000F1A8(S8000F1A8 *arg0);
+s32 SysBportControl_GetMode(S8000F1A8 *arg0);
+s32 SysBportControl_GetMode(S8000F1A8 *arg0);
 
 #pragma cplusplus off
 void GnkSetDebugMode(s32 arg0);

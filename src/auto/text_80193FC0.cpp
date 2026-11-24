@@ -273,7 +273,7 @@ GnuMdlInfo_DetachGro3(arg0->f4C->f21C,4);
 GnuMdlInfo_DetachData(arg0->f4C->f21C,4);
 p=(SlgFile *)arg0->f4C->f228;
 if(p) {
-delete (Obj803DFE00V*)p;
+delete (GnkTaskV*)p;
 arg0->f4C->f228 = 0;
 }
 p=(SlgFile *)arg0->f4C->f234;
@@ -283,7 +283,7 @@ arg0->f4C->f234 = 0;
 }
 p=arg0->f64;
 if(p) {
-((Obj803DFE00V *)p)->m800074F8();
+((GnkTaskV *)p)->m800074F8();
 arg0->f64 = 0;
 }
 }
@@ -433,7 +433,7 @@ static void fn_80197728(SlgUnitStateFriendCounter *arg0) {
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 void fn_801B3068(void *arg0, s32 arg1);
 

@@ -162,9 +162,9 @@ void *SlgCameraSys_ctor(SlgCameraSys *arg0, s32 arg1, s32 arg2) {
 void SlgCameraSys_Kill(SlgCameraSys *arg0) {
     extern SlgCameraSys *gSlgCameraSys;
     extern const StrPool_803C11B8 SlgCameraSysStrings;
-    Obj803DFE00V *owned;
+    GnkTaskV *owned;
 
-    owned = ((Obj803DFE00V*)arg0->f50);
+    owned = ((GnkTaskV*)arg0->f50);
     if (owned != NULL) {
         delete owned;
         arg0->f50 = 0;

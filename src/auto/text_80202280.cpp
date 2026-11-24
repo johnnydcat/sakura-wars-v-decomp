@@ -74,7 +74,7 @@ typedef struct T_AdvLogWin_CmdDisplay_item { T_AdvLogWin_CmdDisplay_item_MEMBERS
     u8 p0[0x4]; \
     u32 f4;
 typedef struct S_Menu_Repeat_80202280 { S_Menu_Repeat_80202280_MEMBERS } S_Menu_Repeat_80202280;
-/* Obj8040A4B8: vtable lbl_8040A4B8 (auto/text_80202280.c) */
+/* Obj8040A4B8: vtable AdvLogWin_CmdStart_pmf (auto/text_80202280.c) */
 #define Obj8040A4B8_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -98,7 +98,7 @@ typedef struct S_Menu_Repeat_80202280 { S_Menu_Repeat_80202280_MEMBERS } S_Menu_
     struct MrsMesLog *f117C; \
     s32 f1180;
 typedef struct Obj8040A4B8 { Obj8040A4B8_MEMBERS } Obj8040A4B8;
-/* Obj8040A4C4: vtable lbl_8040A4C4 (auto/text_80202280.c) */
+/* Obj8040A4C4: vtable AdvLogWin_CmdStop_pmf (auto/text_80202280.c) */
 typedef struct Obj8040A4C4 {
     u8 p0[0x4];
     s32 f4;
@@ -145,7 +145,7 @@ typedef struct Obj8040A4C4 {
     f32 f1178;
     s32 f117C;
 } Obj8040A4C4;
-/* Obj8040A4C4: vtable lbl_8040A4DC (auto/text_80202280.c) */
+/* Obj8040A4C4: vtable AdvLogWin_CmdDisplay_pmf (auto/text_80202280.c) */
 #include "cls/GnuTextBuf.h"
 struct Pool_lbl_803C9200 {
     char s0[20];
@@ -219,10 +219,10 @@ struct T_80202280_17 { T_80202280_17_MEMBERS };
 extern void *AdvLogWin_ResSetTable[];
 extern void *AdvLogWin_CommandTable[];
 extern void *AdvLogWin_vtbl[];
-extern void *lbl_8040A4B8[];
-extern void *lbl_8040A4C4[];
-extern void *lbl_8040A4D0[];
-extern void *lbl_8040A4DC[];
+extern void *AdvLogWin_CmdStart_pmf[];
+extern void *AdvLogWin_CmdStop_pmf[];
+extern void *AdvLogWin_CmdLoadHsl_pmf[];
+extern void *AdvLogWin_CmdDisplay_pmf[];
 
 typedef struct Obj8040A4D0_f38 Pair;
 typedef union { u64 v; Pair i; } Word;
@@ -368,22 +368,22 @@ void AdvLogWin_Init(Obj8040A4B8 *arg0) {
 
 typedef struct V_AdvLogWin_Release_arg0 {
     u8 p0[0x94];
-    union { Obj803DFE00V * p; void * p2; } f94;
+    union { GnkTaskV * p; void * p2; } f94;
     u8 p98[0x8];
-    union { Obj803DFE00V * p; void * p2; } fA0;
+    union { GnkTaskV * p; void * p2; } fA0;
     u8 pA4[0x10DC];
-    union { Obj803DFE00V * p; void * p2; } f1180;
+    union { GnkTaskV * p; void * p2; } f1180;
 } V_AdvLogWin_Release_arg0;
 typedef struct V_AdvLogWin_Release_cur {
     u8 p0[0x4];
     u8 f4[0xAC]; /* embedded object */
-    union { Obj803DFE00V * p; void * p2; } fB0;
+    union { GnkTaskV * p; void * p2; } fB0;
 } V_AdvLogWin_Release_cur;
 M2C_UNK AdvLogWin_Release(Obj8040A4C4 *arg0) {
     V_AdvLogWin_Release_arg0 *self = (V_AdvLogWin_Release_arg0 *)arg0;
     M2C_UNK GnkMainHeapFree(void *, s32);
     void AdvLogWin_StopVoice(Obj8040A4C4 *);
-    Obj803DFE00V *p;
+    GnkTaskV *p;
     u8 *slot;
     V_AdvLogWin_Release_cur *cur;
     s32 i;
@@ -394,7 +394,7 @@ M2C_UNK AdvLogWin_Release(Obj8040A4C4 *arg0) {
         p->m800074F8();
         self->f94.p2 = NULL;
     }
-    p = ((Obj803DFE00V *)arg0->f98);
+    p = ((GnkTaskV *)arg0->f98);
     if (p) {
         p->m800074F8();
         arg0->f98 = 0;
@@ -404,7 +404,7 @@ M2C_UNK AdvLogWin_Release(Obj8040A4C4 *arg0) {
         p->m800074F8();
         self->fA0.p2 = NULL;
     }
-    p = ((Obj803DFE00V *)arg0->f1140);
+    p = ((GnkTaskV *)arg0->f1140);
     if (p) {
         p->m800074F8();
         arg0->f1140 = 0;
@@ -507,7 +507,7 @@ void AdvLogWin_AddLog(AdvLogWin *arg0, void *arg1) {
     MrsMesLog_AddEntry(arg0->f117C, buf);
 }
 
-void fn_80202730(Obj8040A4C4 *arg0) {
+void AdvLogWin_ResetLog(Obj8040A4C4 *arg0) {
     void MrsMesLog_Reset(s32);
     s32 temp;
 
@@ -632,7 +632,7 @@ void AdvLogWin_SetLine(Obj8040A4C4 *arg0, s32 arg1) {
     s8 *s;
     void *p;
     T_RcStr_Release_str *q;
-    Obj803DFE00V *o;
+    GnkTaskV *o;
 
     slot = (T_AdvLogWin_SetLine_pp *)(arg0->fA4 + arg1 * 0x28);
     GnuTextBuf_Clear(slot->f4);
@@ -640,7 +640,7 @@ void AdvLogWin_SetLine(Obj8040A4C4 *arg0, s32 arg1) {
     slot->f20 = 0.0f;
     pp = (void **)slot;
     for (i = 0; i < 3; i++, pp++) {
-        o = (Obj803DFE00V *)pp[3];
+        o = (GnkTaskV *)pp[3];
         if (o != NULL) {
             delete o;
             pp[3] = NULL;
@@ -926,7 +926,7 @@ void fn_80203600(Obj8040A4C4 *arg0, s32 arg1) {
     }
 }
 
-static inline void CallObjV34(Obj803DFE00V *p) { p->m800074F8(); } 
+static inline void CallObjV34(GnkTaskV *p) { p->m800074F8(); } 
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
@@ -992,7 +992,7 @@ void AdvLogWin_Phase2Pre(AdvLogWin *arg0) {
         p = (T_AdvLogWin_Phase2Pre_p *)((arg0->f1180));
         if ((s32)p != 0 && (p->f4 & 0x80000000) == 0) {
             if ((s32)p != 0) {
-                CallObjV34((Obj803DFE00V *)p);
+                CallObjV34((GnkTaskV *)p);
                 arg0->f1180 = 0;
             }
             arg0->f4 &= ~0x400;
@@ -1117,12 +1117,12 @@ v=GnuGtpa_GetParamInt(parser,0x29,6,0);arg0->f1144=(v&0xff000000)|(v&0xff00)|((v
 v=GnuGtpa_GetParamInt(parser,0x2a,6,0);arg0->f1148=(v&0xff000000)|(v&0xff00)|((v<<16)&0xff0000)|((v>>16)&0xff);
 p=arg0->fA0;
 if(p){
-((Obj803DFE00V *)p)->m800074F8();
+((GnkTaskV *)p)->m800074F8();
 arg0->fA0=0;
 }
 p=arg0->f94;
 if(p){
-((Obj803DFE00V *)p)->m800074F8();
+((GnkTaskV *)p)->m800074F8();
 arg0->f94=0;
 }
 arg0->f58++;
@@ -1517,10 +1517,10 @@ struct Cmd {
     s32 d;
 };
 void *AdvLogWin_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvLogWin_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvLogWin_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)AdvLogWin_SaveHsl, (void *)MrsUnit_PrintStatus };
-void *lbl_8040A4B8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdStart };
-void *lbl_8040A4C4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdStop };
-void *lbl_8040A4D0[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdLoadHsl };
-void *lbl_8040A4DC[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdDisplay };
+void *AdvLogWin_CmdStart_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdStart };
+void *AdvLogWin_CmdStop_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdStop };
+void *AdvLogWin_CmdLoadHsl_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdLoadHsl };
+void *AdvLogWin_CmdDisplay_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdDisplay };
 
 void AdvLogTagMessage(s32 arg0) {
     M2C_UNK MrsMesLog_AddEntry(s32, void *);
@@ -1583,10 +1583,10 @@ static inline u32 swap32(u32 v) {
 void AdvLogWin_SInit(void) {
     *(u32 *)(&AdvLogWin_ResSetTable[53]) = swap32(0x41444B41);
     *(u32 *)(&AdvLogWin_ResSetTable[60]) = swap32(0x41444B42);
-    (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[0].v = (*(Vec3u32 *)lbl_8040A4B8);
-    (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[1].v = (*(Vec3u32 *)lbl_8040A4C4);
-    (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[2].v = (*(Vec3u32 *)lbl_8040A4D0);
-    (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[3].v = (*(Vec3u32 *)lbl_8040A4DC);
+    (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[0].v = (*(Vec3u32 *)AdvLogWin_CmdStart_pmf);
+    (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[1].v = (*(Vec3u32 *)AdvLogWin_CmdStop_pmf);
+    (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[2].v = (*(Vec3u32 *)AdvLogWin_CmdLoadHsl_pmf);
+    (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[3].v = (*(Vec3u32 *)AdvLogWin_CmdDisplay_pmf);
     (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[4].v = lbl_803C9750;
 }
 

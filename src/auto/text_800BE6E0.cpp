@@ -72,7 +72,7 @@ M2C_UNK GnuWipe_dtor(void *, s32);
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void *GnuWipeTexture_dtor(GnuWipeTexture *arg0, s32 arg1) {
- Obj803DFE00V *p;
+ GnkTaskV *p;
 
  if(arg0) {
  arg0->f10=GnuWipeTexture_vtbl;
@@ -81,11 +81,11 @@ void *GnuWipeTexture_dtor(GnuWipeTexture *arg0, s32 arg1) {
  while(HyTexture_IsReady(arg0->f680)==0)
  OSSleepTicks(((s64)5*((*(u32 *)0x800000F8/4)/125000))/8);
  }
- p=(Obj803DFE00V *)arg0->f688;
+ p=(GnkTaskV *)arg0->f688;
  if(p) {p->m800074F8(); arg0->f688=0;}
- p=(Obj803DFE00V *)arg0->f684;
+ p=(GnkTaskV *)arg0->f684;
  if(p) {p->m803ABC68(); arg0->f684=0;}
- p=(Obj803DFE00V *)arg0->f680;
+ p=(GnkTaskV *)arg0->f680;
  if(p) {p->m803ABC68(); arg0->f680=0;}
  if((u8*)&arg0->f690) { GnuWipeTexture_f690 *ref = (GnuWipeTexture_f690 *)arg0->f690; if(ref && --ref->f8==0) IzFree(ref,0); }
  if((u8*)&arg0->f68C) { GnuWipeTexture_f690 *ref = (GnuWipeTexture_f690 *)arg0->f68C; if(ref && --ref->f8==0) IzFree(ref,0); }
@@ -156,7 +156,7 @@ void GnuWipeTexture_Prepare(GnuWipeTexture *arg0) {
     void HyTexUnit_SetPalette(s32, HyPalette *);
 
     extern void *gIzEmptyString;
-    Obj803DFE00V *t;
+    GnkTaskV *t;
     HyTexture *src;
     HyPalette *dst;
     s32 p;
@@ -216,7 +216,7 @@ void GnuWipeTexture_Prepare(GnuWipeTexture *arg0) {
         for (j = 0, off = 0; j < src->f3C; off += 4, j++) {
             HyTexUnit_SetPalette(M2C_FIELD(src->f44_p, s32 *, off), dst);
         }
-        t = (Obj803DFE00V *)arg0->f688;
+        t = (GnkTaskV *)arg0->f688;
         if (t != NULL) {
             t->m800074F8();
             arg0->f688 = 0;
@@ -310,7 +310,7 @@ HyPrim_End();
 M2C_UNK GnuWipe_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 extern u8 lbl_803B9758[];
-void GnuWipe_Phase2Pre(Obj803DFE00V *arg0);
+void GnuWipe_Phase2Pre(GnkTaskV *arg0);
 
 void GnuWipe_Phase3Pre(void *arg0);
 

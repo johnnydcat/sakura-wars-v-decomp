@@ -22,7 +22,7 @@ extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* the menu windows this one opens (f1D4..f1E4; ctors SlgArmsInformation_ctor, SlgArmsSituation_ctor, SlgArmsTactics_ctor, SlgArmsProtects_ctor, SlgArmsHelpMe_ctor):
    actors with their flags at f4, the window state at f4C and a close request at f198 */
-struct MenuWindow8014 : Obj803DFE00V {
+struct MenuWindow8014 : GnkTaskV {
     u8 p34[0x18];
     s32 f4C;
     u8 p50[0x148];
@@ -1007,7 +1007,7 @@ void SlgArmsCommandMenu_GetText(SlgArmsCommandMenu *arg0) {
 s32 SlgArmsCommandMenu_GetSprNum(SlgArmsCommandMenu *);
 void SlgArmsText_SetRectColor0(void *,u32);
 void SlgArmsText_SetRectColor1(void *,u32);
-extern u8 lbl_80401CF0[];
+extern u8 SlgArmsBaseGetTextStrings[];
 SlgArmsCommandMenu *cursor;
 s32 half;
 s32 i;
@@ -1020,7 +1020,7 @@ do {
 s32 index=i+1;
 s32 offset=index-arg0->f190-1;
 if(index<0 || offset>=arg0->f5C) {
-GnkErrorf(lbl_80401CF0);
+GnkErrorf(SlgArmsBaseGetTextStrings);
 p=(SlgArmsText *)NULL;
 } else p=arg0->f58[offset];
 if(half>i) {
@@ -1214,11 +1214,11 @@ void SlgArmsCommandMenu_Close(SlgArmsCommandMenu *arg0, s32 arg1) {
 
 void SlgArmsCommandMenu_ReleasePreLoads(SlgArmsCommandMenu *);
 void SlgArmsCommandMenu_KillChildren(SlgArmsCommandMenu *arg0) {
-    Obj803DFE00V *a;
-    Obj803DFE00V *b;
-    Obj803DFE00V *c;
-    Obj803DFE00V *d;
-    Obj803DFE00V *e;
+    GnkTaskV *a;
+    GnkTaskV *b;
+    GnkTaskV *c;
+    GnkTaskV *d;
+    GnkTaskV *e;
 
     a = arg0->f1D4;
     if (a != NULL) {
@@ -1408,6 +1408,6 @@ void *SlgArmsCommandMenu_vtbl[20] = {
     &IzTask_Slot30, &SlgArmsCommandMenu_Kill, 0, 0,
     &SlgArmsCommandMenu_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgArmsCommandMenu_Procedure_thunk, &SlgArmsCommandMenu_Procedure
 };
-u8 lbl_80401CF0[40] = "[SLG][SlgArmsBase] GetText() error.(%d)";
+u8 SlgArmsBaseGetTextStrings[40] = "[SLG][SlgArmsBase] GetText() error.(%d)";
 
 } /* extern "C" */

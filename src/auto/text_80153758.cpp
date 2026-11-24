@@ -469,10 +469,10 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
                     o->f340 = i + 1;
                     SlgArmsSprite_SetAction(o->f60[i + 1], 0xB, 0, -1, lbl_80572F98, lbl_80572F98);
                     o->f60[i + 1]->f128 |= 0x4000;
-                    if (o->f60[i + 2]) { delete (Obj803DFE00V *)o->f60[i + 2]; o->f60[i + 2] = 0; }
-                    if (o->f60[i + 3]) { delete (Obj803DFE00V *)o->f60[i + 3]; o->f60[i + 3] = 0; }
-                    if (o->f60[i + 4]) { delete (Obj803DFE00V *)o->f60[i + 4]; o->f60[i + 4] = 0; }
-                    if (o->f60[i + 5]) { delete (Obj803DFE00V *)o->f60[i + 5]; o->f60[i + 5] = 0; }
+                    if (o->f60[i + 2]) { delete (GnkTaskV *)o->f60[i + 2]; o->f60[i + 2] = 0; }
+                    if (o->f60[i + 3]) { delete (GnkTaskV *)o->f60[i + 3]; o->f60[i + 3] = 0; }
+                    if (o->f60[i + 4]) { delete (GnkTaskV *)o->f60[i + 4]; o->f60[i + 4] = 0; }
+                    if (o->f60[i + 5]) { delete (GnkTaskV *)o->f60[i + 5]; o->f60[i + 5] = 0; }
                 }
                 grp++;
             }
@@ -677,10 +677,10 @@ void SlgArmsInfoActionOrder_releaseNC(V_fn_801539C8_arg0 *arg0) {
     u32 i;
 
     zero = 0;
-    if ((Obj803DFE00V * *)arg0->f334 != NULL) {
+    if ((GnkTaskV * *)arg0->f334 != NULL) {
         for (i = 0; i < arg0->f1A0; i++) {
-            if (((Obj803DFE00V * *)arg0->f334)[i] != NULL) {
-                delete ((Obj803DFE00V * *)arg0->f334)[i];
+            if (((GnkTaskV * *)arg0->f334)[i] != NULL) {
+                delete ((GnkTaskV * *)arg0->f334)[i];
                 arg0->f334[i] = zero;
             }
         }

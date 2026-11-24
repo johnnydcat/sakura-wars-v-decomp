@@ -245,17 +245,17 @@ __declspec(section ".data") const Ent_801DF368 AdvStick_CommandTable[4] = {
     { 0x0, lbl_80573E48, { 0, 0, 0 } },
 };
 __declspec(section ".data") u32 AdvStick_vtbl[0x10] = { 0x0, 0x0, (u32)AdvStick_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)AdvStick_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsUnit_SaveHsl, (u32)MrsUnit_PrintStatus };
-static Ptmf_801DF368 lbl_80408480 = { 0x0, 0xFFFFFFFF, (u32)AdvStick_CmdStart };
-static Ptmf_801DF368 lbl_8040848C = { 0x0, 0xFFFFFFFF, (u32)AdvStick_CmdStop };
-static Ptmf_801DF368 lbl_80408498 = { 0x0, 0xFFFFFFFF, (u32)AdvStick_CmdLips };
+static Ptmf_801DF368 AdvStick_CmdStart_pmf = { 0x0, 0xFFFFFFFF, (u32)AdvStick_CmdStart };
+static Ptmf_801DF368 AdvStick_CmdStop_pmf = { 0x0, 0xFFFFFFFF, (u32)AdvStick_CmdStop };
+static Ptmf_801DF368 AdvStick_CmdLips_pmf = { 0x0, 0xFFFFFFFF, (u32)AdvStick_CmdLips };
 
 extern const Ptmf_801DF368 lbl_803C9750;
 
 void AdvStick_SInit(void) {
     Ent_801DF368 *table = (Ent_801DF368 *)AdvStick_CommandTable;
-    table[0].fn = lbl_80408480;
-    table[1].fn = lbl_8040848C;
-    table[2].fn = lbl_80408498;
+    table[0].fn = AdvStick_CmdStart_pmf;
+    table[1].fn = AdvStick_CmdStop_pmf;
+    table[2].fn = AdvStick_CmdLips_pmf;
     table[3].fn = lbl_803C9750;
 }
 

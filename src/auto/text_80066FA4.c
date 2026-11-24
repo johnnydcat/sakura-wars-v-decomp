@@ -98,12 +98,12 @@ struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
 #include "cls/HyBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80067BC4_p T_fn_80067BC4_p;
-typedef struct T_fn_80067BC4_p {
+typedef struct T_GnkDebugLight_ClearParamItems_p T_GnkDebugLight_ClearParamItems_p;
+typedef struct T_GnkDebugLight_ClearParamItems_p {
     u8 p0[0x4];
     u8 f4[0xF0];
     union { void *fF4; Obj803E71D0V *fF4_1; s32 fF4_2; };
-} T_fn_80067BC4_p;
+} T_GnkDebugLight_ClearParamItems_p;
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
@@ -456,17 +456,17 @@ extern "C" void GnkDebugLight_RemoveLight(GnkDebugLight *arg0, s32 arg1) {
 }
 extern "C" void GnkDebugLight_ClearParamItems(GnkDebugLight *arg0) {
     s32 zero;
-    T_fn_80067BC4_p *p;
+    T_GnkDebugLight_ClearParamItems_p *p;
     u32 i;
 
     zero = 0;
-    p = (T_fn_80067BC4_p *)(&arg0->f8);
+    p = (T_GnkDebugLight_ClearParamItems_p *)(&arg0->f8);
     for (i = 2; i < 0x13; i++) {
         if (p->fF4 != NULL) {
             p->fF4_1->m800074F8();
             p->fF4_2 = zero;
         }
-        p = (T_fn_80067BC4_p *)((u8 *)p->f4);
+        p = (T_GnkDebugLight_ClearParamItems_p *)((u8 *)p->f4);
     }
 }
 

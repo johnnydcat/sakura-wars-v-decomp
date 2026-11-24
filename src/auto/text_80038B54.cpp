@@ -316,7 +316,7 @@ void *AbkAction101_dtor(AbkAction101 *arg0, s32 arg1) {
 }
 
 void AbkAction101_FreeWork(AbkAction101 *arg0, void *arg1) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0->fCC != 0) {
         IzHeap_Free(gAbkWorkHeap, (s32)arg0->fCC, 0);
@@ -326,7 +326,7 @@ void AbkAction101_FreeWork(AbkAction101 *arg0, void *arg1) {
         IzHeap_Free(gAbkWorkHeap, (s32)arg0->fD8, 0);
         arg0->fD8 = 0;
     }
-    child = (Obj803DFE00V *)arg0->fDC;
+    child = (GnkTaskV *)arg0->fDC;
     if (child != NULL) {
         delete child;
         arg0->fDC = (s32)NULL;
@@ -362,8 +362,8 @@ void AbkAction101_CalcEnter(AbkAction101 *arg0) {
     s32 IzHeap_Alloc(s32, s32, s32);
     s32 IzFtoU(f64);
     f32 IzItoF(s32);
-    void *fn_8003A98C(AbkAction101 *);
-    void fn_8003A9C4(AbkAction101 *);
+    void *AbkAction101_PopFree(AbkAction101 *);
+    void AbkAction101_CollectDead(AbkAction101 *);
     s32 fn_800398CC(AbkAction101 *, Obj803E5BE0_fD0 *, s32);
     s32 fn_8003BB8C(AbkAction101 *);
     void fn_8003BE84(AbkAction101 *);
@@ -472,13 +472,13 @@ void AbkAction101_CalcEnter(AbkAction101 *arg0) {
             for (i = 0; p = arg0->f2C, raw = p->f74, i < (s32) ABDA_SWAP32(raw); i++) {
                 raw = p->f78;
                 if ((s32) ABDA_SWAP32(raw) == 1 && (f32) arg0->f90 >= SwapF32_8004B150(&p->f7C)) break;
-                fn_800398CC(arg0, (Obj803E5BE0_fD0 *)(fn_8003A98C(arg0)), 0);
+                fn_800398CC(arg0, (Obj803E5BE0_fD0 *)(AbkAction101_PopFree(arg0)), 0);
             }
             for (obj = arg0->fD0; obj != 0; obj = (Obj803E5BE0_fD0 *)(((s32)obj->f74))) {
                 s = SwapF32_8004B150(&arg0->f2C->f70);
                 fn_8003BF30(arg0, (void *) obj, s);
             }
-            fn_8003A9C4(arg0);
+            AbkAction101_CollectDead(arg0);
         }
     }
     return;
@@ -499,7 +499,7 @@ extern const f32 lbl_805711EC[1] = {0.003921568859368563f};
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void AbkAction101_CalcUpdate(AbkAction101 *arg0,s32 arg1,f32 dt) {
-void *fn_8003A98C(AbkAction101 *); void fn_8003A9C4(AbkAction101 *);
+void *AbkAction101_PopFree(AbkAction101 *); void AbkAction101_CollectDead(AbkAction101 *);
 s32 fn_800398CC(AbkAction101 *,Obj803E5BE0_fD0 *,s32);
 M2C_UNK HyCamera_GetViewMatrix(void *, s32); M2C_UNK IzMtx_ClearTrans(); M2C_UNK IzMtx_Transpose();
 M2C_UNK IzVec_Cross(f32 *, f32 *, f32 *); void IzVec_Normalize(s32,s32);
@@ -529,7 +529,7 @@ raw=data->f78;
 if((s32)ABDA_SWAP32(raw)==1) {
 if(arg0->f90>=IzFtoI(ReadSwapF32(&data->f7C))) break;
 }
-fn_800398CC(arg0,(Obj803E5BE0_fD0 *)(fn_8003A98C(arg0)),arg1);
+fn_800398CC(arg0,(Obj803E5BE0_fD0 *)(AbkAction101_PopFree(arg0)),arg1);
 arg0->fA0=lbl_805711C0[0];
 }
 }
@@ -552,7 +552,7 @@ IzVec_Cross(&arg0->f70, arg0->f60, vec);
 IzVec_Normalize((s32)arg0->f60,(s32)arg0->f60);
 IzVec_Normalize((s32)&arg0->f70,(s32)&arg0->f70);
 }
-fn_8003A9C4(arg0);
+AbkAction101_CollectDead(arg0);
 }
 
 void AbkAction101_CalcExit(AbkAction101 *arg0, void *arg1) {
@@ -609,7 +609,7 @@ typedef struct T_fn_800398CC_arg1 {
 } T_fn_800398CC_arg1;
 
 s32 fn_800398CC(AbkAction101 *arg0, Obj803E5BE0_fD0 *arg1, s32 arg2) {
-    f32 fn_8003AA50(f32, f32);
+    f32 AbkAction101_RandRange(f32, f32);
     void fn_8003AAA0(AbkAction101 *,f32 *,f32 *,f32 *);
     void IzVec_Normalize(s32,s32);
     M2C_UNK IzQuat_ToMtx(void *, void *);
@@ -626,7 +626,7 @@ s32 fn_800398CC(AbkAction101 *arg0, Obj803E5BE0_fD0 *arg1, s32 arg2) {
     u32 *data; T_fn_800398CC_arg1 *obj1 = (T_fn_800398CC_arg1 *)arg1;
     if (!arg1) return 0;
     if ((s32)ABDA_SWAP32(arg0->f2C->f0)==2) {
-        SetVec4_80031B38((T_fn_8003C680_arg1 *)direction,((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,SwapF32Pair_8005F35C((f32 *)arg0->f2C+1),SwapF32Pair_8005F35C((f32 *)arg0->f2C+2)),((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,SwapF32Pair_8005F35C((f32 *)arg0->f2C+3),SwapF32Pair_8005F35C((f32 *)arg0->f2C+4)),((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,SwapF32Pair_8005F35C((f32 *)arg0->f2C+5),SwapF32Pair_8005F35C((f32 *)arg0->f2C+6)),lbl_805711C8[0]);
+        SetVec4_80031B38((T_fn_8003C680_arg1 *)direction,((f32 (*)(void *,f32,f32))AbkAction101_RandRange)(arg0,SwapF32Pair_8005F35C((f32 *)arg0->f2C+1),SwapF32Pair_8005F35C((f32 *)arg0->f2C+2)),((f32 (*)(void *,f32,f32))AbkAction101_RandRange)(arg0,SwapF32Pair_8005F35C((f32 *)arg0->f2C+3),SwapF32Pair_8005F35C((f32 *)arg0->f2C+4)),((f32 (*)(void *,f32,f32))AbkAction101_RandRange)(arg0,SwapF32Pair_8005F35C((f32 *)arg0->f2C+5),SwapF32Pair_8005F35C((f32 *)arg0->f2C+6)),lbl_805711C8[0]);
         IzVec_Normalize((s32)direction,(s32)direction);
         fn_8003AAA0(arg0,rotation,lbl_803B7B38,direction);
         IzQuat_ToMtx(arg0->fD8[arg1->f60],rotation);
@@ -731,13 +731,13 @@ s32 fn_800398CC(AbkAction101 *arg0, Obj803E5BE0_fD0 *arg1, s32 arg2) {
         IzVec_Scale(offset,offset,radius);
         ((M2C_UNK (*)(void *, void *, s32))IzStdMemcpy)(&arg1->f30,offset,16);
     } else if ((s32)SwapU32_80048E44(arg0->f2C->f8C)==0) {
-SetVec4_80031B38((T_fn_8003C680_arg1 *)(&arg1->f30),((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->f90),SwapF32Pair_8005F35C(&arg0->f2C->f94)),((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->f98),SwapF32Pair_8005F35C(&arg0->f2C->f9C)),((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->fA0),SwapF32Pair_8005F35C(&arg0->f2C->fA4)),lbl_805711C8[0]);
+SetVec4_80031B38((T_fn_8003C680_arg1 *)(&arg1->f30),((f32 (*)(void *,f32,f32))AbkAction101_RandRange)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->f90),SwapF32Pair_8005F35C(&arg0->f2C->f94)),((f32 (*)(void *,f32,f32))AbkAction101_RandRange)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->f98),SwapF32Pair_8005F35C(&arg0->f2C->f9C)),((f32 (*)(void *,f32,f32))AbkAction101_RandRange)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->fA0),SwapF32Pair_8005F35C(&arg0->f2C->fA4)),lbl_805711C8[0]);
 }
-SetVec4_80031B38((T_fn_8003C680_arg1 *)arg1->f20,((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->fB0),SwapF32Pair_8005F35C(&arg0->f2C->fB4)),((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->fB8),SwapF32Pair_8005F35C(&arg0->f2C->fBC)),((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->fC0),SwapF32Pair_8005F35C(&arg0->f2C->fC4)),lbl_805711C8[0]);
-    width=((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->f44),SwapF32Pair_8005F35C(&arg0->f2C->f48));
-    if ((s32)ABDA_SWAP32(arg0->f2C->f54)==0) height=((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->f4C),SwapF32Pair_8005F35C(&arg0->f2C->f50));
+SetVec4_80031B38((T_fn_8003C680_arg1 *)arg1->f20,((f32 (*)(void *,f32,f32))AbkAction101_RandRange)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->fB0),SwapF32Pair_8005F35C(&arg0->f2C->fB4)),((f32 (*)(void *,f32,f32))AbkAction101_RandRange)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->fB8),SwapF32Pair_8005F35C(&arg0->f2C->fBC)),((f32 (*)(void *,f32,f32))AbkAction101_RandRange)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->fC0),SwapF32Pair_8005F35C(&arg0->f2C->fC4)),lbl_805711C8[0]);
+    width=((f32 (*)(void *,f32,f32))AbkAction101_RandRange)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->f44),SwapF32Pair_8005F35C(&arg0->f2C->f48));
+    if ((s32)ABDA_SWAP32(arg0->f2C->f54)==0) height=((f32 (*)(void *,f32,f32))AbkAction101_RandRange)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->f4C),SwapF32Pair_8005F35C(&arg0->f2C->f50));
     else { height=width/SwapF32Pair_8005F35C(&arg0->f2C->f44); height=height*SwapF32Pair_8005F35C(&arg0->f2C->f4C); }
-    arg1->f68=IzFtoI(lbl_805711E0[0]*((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->f80),SwapF32Pair_8005F35C(&arg0->f2C->f84)));
+    arg1->f68=IzFtoI(lbl_805711E0[0]*((f32 (*)(void *,f32,f32))AbkAction101_RandRange)(arg0,SwapF32Pair_8005F35C(&arg0->f2C->f80),SwapF32Pair_8005F35C(&arg0->f2C->f84)));
     if ((s32)ABDA_SWAP32(arg0->f2C->f104)==0) arg1->f5C=SwapF32Pair_8005F35C(&arg0->f2C->fE8);
     else arg1->f5C=IzFRand(SwapF32Pair_8005F35C(&arg0->f2C->fE8));
     if ((s32)ABDA_SWAP32(arg0->f2C->fDC)==1) {
@@ -783,7 +783,7 @@ SetVec4_80031B38((T_fn_8003C680_arg1 *)arg1->f20,((f32 (*)(void *,f32,f32))fn_80
 }
 #pragma opt_common_subs reset
 
-void *fn_8003A98C(AbkAction101 *arg0) {
+void *AbkAction101_PopFree(AbkAction101 *arg0) {
     Obj803E5BE0_fD0 *temp_r4;
     Obj803E5BE0_fD0 *temp_r5;
 
@@ -804,7 +804,7 @@ typedef struct T_fn_8003A9C4_cur {
     u8 pad0[0x74];
     void * f74;
 } T_fn_8003A9C4_cur;
-void fn_8003A9C4(AbkAction101 *arg0) {
+void AbkAction101_CollectDead(AbkAction101 *arg0) {
     Obj803E5BE0_fD0 *p;
     Obj803E5BE0_fD0 *t;
     Obj803E5BE0_fD0 *cur;
@@ -837,7 +837,7 @@ void fn_8003A9C4(AbkAction101 *arg0) {
     }
 }
 
-f32 fn_8003AA50(f32 farg0, f32 farg1) {
+f32 AbkAction101_RandRange(f32 farg0, f32 farg1) {
     f32 AbkNextRandom();
     return ((farg1 - farg0) * AbkNextRandom()) + farg0;
 }

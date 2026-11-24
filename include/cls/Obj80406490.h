@@ -2,7 +2,7 @@
 #define CLS_OBJ80406490_H
 #include "cls/GnkTask.h"
 #include "cls/SlgWorkRef.h"
-/* Obj80406490: vtable lbl_80406490 (auto/text_801A60F4.cpp); ctor/dtor fn_801A6888; alloc size 0x108; base GnkTask */
+/* Obj80406490: vtable Obj80406490_vtbl (auto/text_801A60F4.cpp); ctor/dtor Obj80406490_ctor; alloc size 0x108; base GnkTask */
 #define Obj80406490_MEMBERS \
     Obj803DFE00_MEMBERS \
     struct SlgMsgNode f34; \

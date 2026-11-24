@@ -188,9 +188,9 @@ void GnuGro3_Release(GnuGro3 *arg0) {
 
 void GnuGro3_ReleaseModels(GnuGro3 *arg0) {
 u32 i;
-Obj803DFE00V *p;
+GnkTaskV *p;
 if(arg0->models) {
-for(i=0;i<arg0->modelCount && (p=((Obj803DFE00V **)arg0->models)[i])!=0;i++) {
+for(i=0;i<arg0->modelCount && (p=((GnkTaskV **)arg0->models)[i])!=0;i++) {
 p->m803ABC68();
 }
 GnkDeleteArray(arg0->models);
@@ -203,9 +203,9 @@ arg0->modelCount = 0;
 void GnuGro3_ReleaseMotions(GnuGro3 *arg0) {
     M2C_UNK GnkDeleteArray(void *);
     u32 i;
-    Obj803DFE00V *p;
+    GnkTaskV *p;
     if (arg0->motions) {
-        for (i = 0; i < arg0->motionCount && (p = ((Obj803DFE00V **)arg0->motions)[i]) != 0; i++) {
+        for (i = 0; i < arg0->motionCount && (p = ((GnkTaskV **)arg0->motions)[i]) != 0; i++) {
             p->m803ABC68();
         }
         GnkDeleteArray(arg0->motions);
@@ -224,9 +224,9 @@ void GnuGro3_ReleaseMotions(GnuGro3 *arg0) {
 void GnuGro3_ReleaseMorphMotions(GnuGro3 *arg0) {
 M2C_UNK GnkDeleteArray(void *);
 u32 i;
-Obj803DFE00V *p;
+GnkTaskV *p;
 if(arg0->morphMotions) {
-for(i=0;i<arg0->morphMotionCount && (p=((Obj803DFE00V **)arg0->morphMotions)[i])!=0;i++) {
+for(i=0;i<arg0->morphMotionCount && (p=((GnkTaskV **)arg0->morphMotions)[i])!=0;i++) {
 p->m803ABC68();
 }
 GnkDeleteArray(arg0->morphMotions);

@@ -1,6 +1,6 @@
 #ifndef CLS_S80019320_H
 #define CLS_S80019320_H
-/* S80019320: first parameter of fn_80019320; the 0x2FD8-byte object GnkHbm_ctor constructs (gGnkHbm) */
+/* S80019320: first parameter of GnkHbm_SetIconEnable; the 0x2FD8-byte object GnkHbm_ctor constructs (gGnkHbm) */
 #define S80019320_MEMBERS \
     u8 p0[0x2F60]; \
     s32 f2F60; \

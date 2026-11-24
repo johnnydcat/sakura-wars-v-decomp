@@ -66,7 +66,7 @@ void * IzAdxFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 void *IzFile_ctor(IzFile *arg0,char *arg1,s32 arg2,s32 arg3){
  s32 IzFileServer_Get(void); M2C_UNK IzWarning(void*,...);
- void fn_8037C520(void*,u8*,char*);s32 IzFileServer_GetDeviceType(void*,s32);
+ void IzFileServer_NormalizeLetterThunk(void*,u8*,char*);s32 IzFileServer_GetDeviceType(void*,s32);
  void *GnkNew(s32);void *IzfsFile_ctor(void*);
  extern void *IzFile_vtbl[4];
  extern const StrPool_803DA0D8 lbl_803DA0D8;
@@ -80,7 +80,7 @@ void *IzFile_ctor(IzFile *arg0,char *arg1,s32 arg2,s32 arg3){
  while(n<=16 && (ch=*src)!=0 && ch!='+'){*dst=ch;dst++;n++;src++;}
  if(n>16){IzWarning((u8  *)lbl_803DA0D8.s1C);arg0->f8=1;return arg0;}
  if(arg1[n]==0){IzWarning((u8  *)lbl_803DA0D8.s37);type=0;}
- else{name[n]=0;fn_8037C520((void*)ctx,key,name);type=IzFileServer_GetDeviceType((void*)ctx,(s32)key);}
+ else{name[n]=0;IzFileServer_NormalizeLetterThunk((void*)ctx,key,name);type=IzFileServer_GetDeviceType((void*)ctx,(s32)key);}
  arg0->f4=type;
  switch(type){
  default:obj=(Obj80439418_f0 *)GnkNew(0xC4);if(obj)obj=(Obj80439418_f0 *)((void*(*)(void*,char*,s32))IzfsFile_ctor)(obj,arg1,arg2);arg0->f0=obj;break;
@@ -95,11 +95,11 @@ void *IzFile_ctor(IzFile *arg0,char *arg1,s32 arg2,s32 arg3){
 
 void *IzFile_dtor(IzFile *arg0, s32 arg1) {
     extern void *IzFile_vtbl[4];
-    Obj803DFE00V *child;
+    GnkTaskV *child;
     u32 kind;
 
     if (arg0 != NULL) {
-        child = ((Obj803DFE00V *)arg0->f0);
+        child = ((GnkTaskV *)arg0->f0);
         arg0->fC = ((u8 *)IzFile_vtbl);
         if (child != NULL) {
             kind = arg0->f4 - 1;
@@ -200,7 +200,7 @@ s32 IzFileBase_ReadSync(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 s32 IzFileServer_Get(void);
 
-void fn_8037C520(void *arg0, u8 *dst, char *src);
+void IzFileServer_NormalizeLetterThunk(void *arg0, u8 *dst, char *src);
 
 s32 IzFileServer_GetDeviceType(void *arg0, s32 arg1);
 

@@ -10,7 +10,7 @@
 #include "cpp/GnkTask.hpp"
 #include "cls/GnkDebugMenuBase.h"
 #ifdef __cplusplus
-struct Obj803E71D0V : Obj803DFE00V {
+struct Obj803E71D0V : GnkTaskV {
     virtual void slot12();                                  /* 12: null in GnkDebugMenuBase_vtbl (pure virtual) */
     virtual u64 m80063C40();                                /* 13: the node's value (8 bytes, returned in r3:r4) */
     virtual void m80063C2C(void *);                         /* 14: set the value from a variant */

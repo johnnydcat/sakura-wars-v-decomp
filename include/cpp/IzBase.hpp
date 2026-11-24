@@ -9,29 +9,29 @@
  * give it different signatures, so a C++ derivation would not reproduce the slot numbers.
  * Method names: the function in that slot of the class's own vtable (`m<addr>`), `slotN` for a pure slot;
  * signatures (without this) harvested from the overrides by vtgen.py (P6) and from the call sites.
- * C++ only - call sites cast the cls struct pointer to the view: ((Obj803DF4E0V *)p). */
+ * C++ only - call sites cast the cls struct pointer to the view: ((IzBaseV *)p). */
 #include "cls/IzBase.h"
 #include "cls/IzFileBase.h"
 #include "cls/HyBase.h"
 #ifdef __cplusplus
 /* IzBase: vtable IzBase_vtbl (auto/text_8000B5C4.c), vptr at 0x10 */
-struct Obj803DF4E0V {
+struct IzBaseV {
     s32 f0;
     u32 f4;
     s32 f8;
     s32 fC;
-    virtual ~Obj803DF4E0V();                                /*  0: deleting dtor IzBase_dtor (this, s32 flag) */
+    virtual ~IzBaseV();                                /*  0: deleting dtor IzBase_dtor (this, s32 flag) */
     virtual s32 slot1(s32, u16, u32);                       /*  1: pure; overrides x29 */
 };
 /* IzFileBase: vtable IzFileBase_vtbl (auto/text_8037A490.c), vptr at 0x10; derived from IzBase (cls). The
  * abstract stream class of the 8036xxxx-803Bxxxx library: slots 1-18 are pure (implemented e.g. by IzAdxFile,
  * auto/text_803750B8.cpp). */
-struct Obj804395E4V {
+struct IzFileBaseV {
     s32 f0;
     u32 f4;
     s32 f8;
     s32 fC;
-    virtual ~Obj804395E4V();                                /*  0: deleting dtor IzFileBase_dtor (this, s32 flag) */
+    virtual ~IzFileBaseV();                                /*  0: deleting dtor IzFileBase_dtor (this, s32 flag) */
     virtual s32 slot1();                                    /*  1 */
     virtual s32 slot2();                                    /*  2 */
     virtual s32 slot3();                                    /*  3 */

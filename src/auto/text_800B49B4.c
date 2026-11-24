@@ -29,9 +29,9 @@ typedef struct T800B5738_item {
     void *f24;
 } T800B5738_item;
 /* TAppendIntB5738_parent: object behind AppendFloatB5738:parent, AppendIntB5738:parent, GnuPartsAction_SaveHsl:entry, GnuPartsAction_SaveHsl:group (+1 more) (inferred from its accesses, s51) */
-typedef struct TAppendIntB5738_parent { u8 p0[0x4]; s32 f4; struct T_fn_800B5738_str *f8; union { s32 fC; f32 fC_1; }; s32 f10; } TAppendIntB5738_parent;
-/* S800B4AC8: first parameter of GnuKeyFrame_AddKey */
-#define S800B4AC8_MEMBERS \
+typedef struct TAppendIntB5738_parent { u8 p0[0x4]; s32 f4; struct T_GnuPartsAction_SaveHsl_str *f8; union { s32 fC; f32 fC_1; }; s32 f10; } TAppendIntB5738_parent;
+/* T_GnuKeyFrame_AddKey_arg0: first parameter of GnuKeyFrame_AddKey */
+#define T_GnuKeyFrame_AddKey_arg0_MEMBERS \
     u8 p0[0x8]; \
     struct T800B4AC8_a_elem *f8; \
     s32 fC; \
@@ -41,7 +41,7 @@ typedef struct TAppendIntB5738_parent { u8 p0[0x4]; s32 f4; struct T_fn_800B5738
     u32 f1C; \
     u32 f20; \
     void *f24;
-typedef struct S800B4AC8 { S800B4AC8_MEMBERS } S800B4AC8;
+typedef struct T_GnuKeyFrame_AddKey_arg0 { T_GnuKeyFrame_AddKey_arg0_MEMBERS } T_GnuKeyFrame_AddKey_arg0;
 /* GnuPartsAction: vtable GnuPartsAction_vtbl (auto/text_800B49B4.c); ctor/dtor GnuPartsAction_ctor, GnuPartsAction_dtor; alloc size 0x54; base GnkTask */
 typedef struct GnuPartsAction {
     s32 f0;
@@ -74,28 +74,28 @@ typedef struct GnuPartsAction {
     T800B5078_var_r30 *f24;
 typedef struct GnuKeyFrame { GnuKeyFrame_MEMBERS } GnuKeyFrame;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800B5000_temp_r3 T_fn_800B5000_temp_r3;
-typedef struct T_fn_800B5224_var_r3 T_fn_800B5224_var_r3;
-typedef struct T_fn_800B5000_temp_r3_f0 T_fn_800B5000_temp_r3_f0;
-typedef struct T_fn_800B5738_str T_fn_800B5738_str;
-#define T_fn_800B5000_temp_r3_MEMBERS \
-    struct T_fn_800B5000_temp_r3_f0 *f0; \
+typedef struct T_GnuPartsAction_AddTarget_temp_r3 T_GnuPartsAction_AddTarget_temp_r3;
+typedef struct T_GnuPartsAction_FindAction_var_r3 T_GnuPartsAction_FindAction_var_r3;
+typedef struct T_GnuPartsAction_AddTarget_temp_r3_f0 T_GnuPartsAction_AddTarget_temp_r3_f0;
+typedef struct T_GnuPartsAction_SaveHsl_str T_GnuPartsAction_SaveHsl_str;
+#define T_GnuPartsAction_AddTarget_temp_r3_MEMBERS \
+    struct T_GnuPartsAction_AddTarget_temp_r3_f0 *f0; \
     s32 f4; \
-    struct T_fn_800B5000_temp_r3 *f8;
-struct T_fn_800B5000_temp_r3 { T_fn_800B5000_temp_r3_MEMBERS };
-#define T_fn_800B5224_var_r3_MEMBERS \
+    struct T_GnuPartsAction_AddTarget_temp_r3 *f8;
+struct T_GnuPartsAction_AddTarget_temp_r3 { T_GnuPartsAction_AddTarget_temp_r3_MEMBERS };
+#define T_GnuPartsAction_FindAction_var_r3_MEMBERS \
     u8 p0[0x20]; \
     u32 f20; \
-    struct T_fn_800B5224_var_r3 *f24;
-struct T_fn_800B5224_var_r3 { T_fn_800B5224_var_r3_MEMBERS };
-#define T_fn_800B5000_temp_r3_f0_MEMBERS \
+    struct T_GnuPartsAction_FindAction_var_r3 *f24;
+struct T_GnuPartsAction_FindAction_var_r3 { T_GnuPartsAction_FindAction_var_r3_MEMBERS };
+#define T_GnuPartsAction_AddTarget_temp_r3_f0_MEMBERS \
     u8 p0[0x108]; \
     s32 f108;
-struct T_fn_800B5000_temp_r3_f0 { T_fn_800B5000_temp_r3_f0_MEMBERS };
-#define T_fn_800B5738_str_MEMBERS \
+struct T_GnuPartsAction_AddTarget_temp_r3_f0 { T_GnuPartsAction_AddTarget_temp_r3_f0_MEMBERS };
+#define T_GnuPartsAction_SaveHsl_str_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-struct T_fn_800B5738_str { T_fn_800B5738_str_MEMBERS };
+struct T_GnuPartsAction_SaveHsl_str { T_GnuPartsAction_SaveHsl_str_MEMBERS };
 extern const Str803B9430 lbl_803B9430;
 extern void *GnuPartsAction_vtbl[];
 extern void *GnuKeyFrame_vtbl[];
@@ -106,7 +106,7 @@ void *IzStringRep_Create();
 void IzFree();
 s32 strlen();
 static inline void ReleaseValueB5738(TAppendIntB5738_parent *node) {
-T_fn_800B5738_str *p=node->f8;
+T_GnuPartsAction_SaveHsl_str *p=node->f8;
 if(p && --p->f8==0) IzFree(p,0);
 }
 static inline void AppendIntB5738(TAppendIntB5738_parent *parent,s32 value) {
@@ -196,7 +196,7 @@ void GnuKeyFrame_Init(struct { u8 pad[4]; f32 unk4; s32 unk8; s32 unkC; s32 unk1
     }
 }
 
-s32 GnuKeyFrame_AddKey(S800B4AC8 *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend);
+s32 GnuKeyFrame_AddKey(T_GnuKeyFrame_AddKey_arg0 *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend);
 typedef struct T800B4AC8_a_elem {
     f32 f0;
     f32 f4;
@@ -204,7 +204,7 @@ typedef struct T800B4AC8_a_elem {
     f32 fC;
     f32 f10;
 } T800B4AC8_a_elem;
-s32 GnuKeyFrame_AddKey(S800B4AC8 *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend) {
+s32 GnuKeyFrame_AddKey(T_GnuKeyFrame_AddKey_arg0 *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend) {
     s32 GnkNewArray(s32);
     M2C_UNK GnkDeleteArray(s32);
     M2C_UNK IzMemCopy(s32,s32,s32);
@@ -350,9 +350,9 @@ void GnuPartsAction_Release(GnuPartsAction *arg0) {
     }
 }
 
-void GnuPartsAction_AddTarget(GnuPartsAction *arg0, T_fn_800B5000_temp_r3_f0 *arg1) {
+void GnuPartsAction_AddTarget(GnuPartsAction *arg0, T_GnuPartsAction_AddTarget_temp_r3_f0 *arg1) {
     void *GnkNew(M2C_UNK);
-    T_fn_800B5000_temp_r3 *temp_r3;
+    T_GnuPartsAction_AddTarget_temp_r3 *temp_r3;
 
     temp_r3 = GnkNew(0xC);
     temp_r3->f0 = arg1;
@@ -435,7 +435,7 @@ s32 GnuPartsAction_AddKeyFrame(GnuPartsAction *arg0, s32 arg1, s32 arg2) {
 void *GnuPartsAction_FindAction(GnuPartsAction *arg0, u32 arg1) {
     M2C_UNK GnkErrorf(char *, ...);
 
-    T_fn_800B5224_var_r3 *node;
+    T_GnuPartsAction_FindAction_var_r3 *node;
 
     for (node = arg0->f34; node != NULL; node = node->f24) {
         if (node->f20 == arg1) {
@@ -701,7 +701,7 @@ void *GnkNew(s32);
 
 ScriptValue outer,inner,element;
 ScriptValue t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30,t31,t32,t33,t34,t35,t36,t37,t38,t39;
-S800B4AC8 *node;
+T_GnuKeyFrame_AddKey_arg0 *node;
 f32 a,b,c,d,e;
 GnuPartsAction_Release(arg0);
 GnuPartsAction_Clear(arg0);
@@ -739,7 +739,7 @@ outer.words[0]=t14.words[0];outer.words[1]=t14.words[1];
 while(IzHslNode_GetKind(&outer)!=0xc0){
 t15.value=IzHslNode_GetChild(&outer,0);
 inner.words[0]=t15.words[0];inner.words[1]=t15.words[1];
-node=(S800B4AC8 *)GnkNew(0x28);if((void *)node)GnuKeyFrame_ctor((void *)node);
+node=(T_GnuKeyFrame_AddKey_arg0 *)GnkNew(0x28);if((void *)node)GnuKeyFrame_ctor((void *)node);
 t16.value=IzHslNode_GetValue(&inner);
 node->f18=t16.words[1];
 t17.value=IzHslNode_GetNext(&inner);

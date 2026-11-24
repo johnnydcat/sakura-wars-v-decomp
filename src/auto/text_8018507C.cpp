@@ -190,7 +190,7 @@ void *SlgMapSys_ctor(SlgMapSys *arg0, s32 arg1, s32 arg2) {
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     M2C_UNK GnkPrintf(const char *, ...);
     extern void *SlgMapSys_vtbl[];
-    extern const StrPool_803C20B8 lbl_803C20B8;
+    extern const StrPool_803C20B8 SlgMapSysStrings;
     extern T_lbl_8056FFBC *gSlgWork;
     extern const f32 lbl_805732F8;
     extern const f32 lbl_805732FC;
@@ -235,16 +235,16 @@ void *SlgMapSys_ctor(SlgMapSys *arg0, s32 arg1, s32 arg2) {
     lbl_8056FF70 = 0;
     lbl_8056FF78 = 0;
     lbl_8056FF7C = NULL;
-    GnkPrintf(lbl_803C20B8.s0);
+    GnkPrintf(SlgMapSysStrings.s0);
     return arg0;
 }
 
 void SlgMapSys_Kill(SlgMapSys *arg0) {
     M2C_UNK GnkPrintf(const char *, ...);
-    extern const StrPool_803C20B8 lbl_803C20B8;
+    extern const StrPool_803C20B8 SlgMapSysStrings;
 
     SlgMapSys_Release((s32)arg0);
-    GnkPrintf(lbl_803C20B8.s18);
+    GnkPrintf(SlgMapSysStrings.s18);
     arg0->f18 |= 0x80000000;
 }
 
@@ -478,7 +478,7 @@ s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
     void *AbkData_ctor(void *, void *);
     u32 AbkData_GetChunkCount(void *);
     M2C_UNK AbkLoadResource(s32, s32, s32);
-    void *fn_8001FEB8(void *, u32);
+    void *AbkData_GetChunkId(void *, u32);
     void *GnuGro3_ctor(void *, void *, void *);
     void *SlgGrid_ctor(void *, void *, void *);
     void SlgGrid_Load(void *, void *, s32, s32);
@@ -490,7 +490,7 @@ s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
     M2C_UNK IzMemCopy(s32, s32, s32);
     void IzMemSet(void *, s32, s32);
     M2C_UNK IzMtx_Identity(s32);
-    extern const StrPool_803C20B8 lbl_803C20B8;
+    extern const StrPool_803C20B8 SlgMapSysStrings;
     GnuGro3 *res;
     Obj803EC830 *c2;
     SlgMapSys *c;
@@ -527,7 +527,7 @@ s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
         p = (Obj803EC830 *)(IzMalloc(size, 0));
         arg0->f6C = (SlgMapCollision *)p;
         if (p == NULL) {
-            GnkErrorf((char *)lbl_803C20B8.s2C);
+            GnkErrorf((char *)SlgMapSysStrings.s2C);
             goto fail;
         }
         IzMemCopy((s32)p, (s32)c, size);
@@ -555,7 +555,7 @@ s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
         goto fail;
     }
     for (i = 0; i < arg0->f5C; i++) {
-        ((void**)arg0->f58)[i] = fn_8001FEB8(((void*)arg0->f60), i);
+        ((void**)arg0->f58)[i] = AbkData_GetChunkId(((void*)arg0->f60), i);
     }
 
     if (res->f5C == NULL || res->g3erCount <= 2) {
@@ -686,7 +686,7 @@ s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
     arg0->f8C = 0;
     return 1;
 fail:
-    GnkErrorf((char *)lbl_803C20B8.s5B);
+    GnkErrorf((char *)SlgMapSysStrings.s5B);
     SlgMapSys_Release((s32)arg0);
     return 0;
 }
@@ -723,7 +723,7 @@ s32 SlgMapSys_LoadNonResident(SlgMapSys *arg0, s32 arg1) {
     M2C_UNK AbkLoadResource(s32, s32, s32);
     M2C_UNK GnuGro3_Setup(void *, s32, s32);
     void SlgMapSys_CreateParts(SlgMapSys *);
-    extern const StrPool_803C20B8 lbl_803C20B8;
+    extern const StrPool_803C20B8 SlgMapSysStrings;
     s32 *temp_r3;
     s32 var_r4;
     GnuGro3 *temp_r31;
@@ -740,10 +740,10 @@ s32 SlgMapSys_LoadNonResident(SlgMapSys *arg0, s32 arg1) {
         AbkLoadResource(arg0->f60, var_r4, 0);
         arg0->f4 |= 0x20000000;
         SlgMapSys_CreateParts(arg0);
-        GnkPrintf(lbl_803C20B8.s93);
+        GnkPrintf(SlgMapSysStrings.s93);
         return 1;
     }
-    GnkErrorf((char *)lbl_803C20B8.sB9);
+    GnkErrorf((char *)SlgMapSysStrings.sB9);
     SlgMapSys_Release((s32)arg0);
     return 0;
 }
@@ -1592,7 +1592,7 @@ void SlgLight_Pop(void);
 
 void SlgLight_ClearLights(void);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 M2C_UNK GnkDeleteArray(void *);
 
@@ -1624,7 +1624,7 @@ extern const f32 lbl_80573308 = 1.0f;
 extern const f32 lbl_8057330C = 0.0f;
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const StrPool_803C20B8 lbl_803C20B8 = { "[SLG][Map] Initialized.", "[SLG][Map] Release.", "[Error][SLG][Map] Can't alloc prim col memory.", "[Error][SLG][MapSys] Fail in loading map resident data.", "[SLG][MapSys] Load map data complete.", "[Error][SLG][MapSys] Fail in loading map non-resident data.\000\000\000" };
+extern const StrPool_803C20B8 SlgMapSysStrings = { "[SLG][Map] Initialized.", "[SLG][Map] Release.", "[Error][SLG][Map] Can't alloc prim col memory.", "[Error][SLG][MapSys] Fail in loading map resident data.", "[SLG][MapSys] Load map data complete.", "[Error][SLG][MapSys] Fail in loading map non-resident data.\000\000\000" };
 
 void *gSlgPadSys = 0;
 

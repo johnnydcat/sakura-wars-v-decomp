@@ -98,16 +98,16 @@ void *LdEbg_ctor(Obj803F7328 *arg0) {
 
 void *LdEbg_dtor(Obj803F7328 *arg0, s32 arg1) {
 
-    Obj803DFE00V *obj;
+    GnkTaskV *obj;
 
     if (arg0 != NULL) {
-        obj = ((Obj803DFE00V *)arg0->f598);
+        obj = ((GnkTaskV *)arg0->f598);
         arg0->f10 = LdEbg_vtbl;
         if (obj != NULL) {
             obj->m800074F8();
             arg0->f598 = 0;
         }
-        obj = ((Obj803DFE00V *)arg0->f59C);
+        obj = ((GnkTaskV *)arg0->f59C);
         if (obj != NULL) {
             obj->m800074F8();
             arg0->f59C = 0;

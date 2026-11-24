@@ -107,7 +107,7 @@ s32 SlgUnits_FindEntryById(void *arg0, u32 arg1);
 
 void fn_8019F588(s32 arg0, s32 arg1);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 M2C_UNK SlgSound_Release(s32 arg0);
 
 void SlgUnit_DeleteAllAbk(void*);
@@ -257,7 +257,7 @@ enabled=gSlgWork->f50->f20[self->fA0].f0!=0;
 fn_801A5D48(old,self->f60->f3C,enabled,1,1);
 p=self->f60;
 if(p){
-((Obj803DFE00V*)p)->m800074F8();
+((GnkTaskV*)p)->m800074F8();
 self->f60=0;
 }
 index=0;count=gSlgWork->f3B4;list=(void**)gSlgWork->f228;
@@ -277,7 +277,7 @@ p=self->f48_r;
 if(p->f4==((void**)p)[self->f9C+13])p->f4=0;
 p=(Obj80406FD8_f60 *)(self->f48->f34[self->f9C]);
 if(p){
-((Obj803DFE00V*)p)->m800074F8();
+((GnkTaskV*)p)->m800074F8();
 self->f48->f34[self->f9C]=0;
 }
 base=self;if(self)base=&self->f34;
@@ -309,52 +309,52 @@ void fn_801C5D58(void) {
 }
 
 void SlgUnitSys_Procedure(SlgUnitSys *arg0, s32 arg1) {
-    void fn_801C6070(SlgUnitSys *);
-    void fn_801C6048(void);
-    void fn_801C5E74(SlgUnitSys *);
-    void fn_801C5EE0(void);
-    void fn_801C604C(void);
-    void fn_801C5EE4(SlgUnitSys *);
-    void fn_801C5FF8(void);
-    void fn_801C6014(SlgUnitSys *);
-    void fn_801C602C(SlgUnitSys *);
-    void fn_801C6050(SlgUnitSys *);
-    void fn_801C6060(SlgUnitSys *);
+    void SlgUnitSys_OnMsg1(SlgUnitSys *);
+    void SlgUnitSys_OnMsg3(void);
+    void SlgUnitSys_OnMsg6(SlgUnitSys *);
+    void SlgUnitSys_OnMsg7(void);
+    void SlgUnitSys_OnMsg8(void);
+    void SlgUnitSys_OnMsg12(SlgUnitSys *);
+    void SlgUnitSys_OnMsg13(void);
+    void SlgUnitSys_OnMsg14(SlgUnitSys *);
+    void SlgUnitSys_OnMsg15(SlgUnitSys *);
+    void SlgUnitSys_OnMsg16(SlgUnitSys *);
+    void SlgUnitSys_OnMsg17(SlgUnitSys *);
     Obj80406FD8_f78 *p;
 
     switch (arg1) {
     case 1:
-        fn_801C6070(arg0);
+        SlgUnitSys_OnMsg1(arg0);
         break;
     case 6:
-        fn_801C5E74(arg0);
+        SlgUnitSys_OnMsg6(arg0);
         break;
     case 7:
-        fn_801C5EE0();
+        SlgUnitSys_OnMsg7();
         break;
     case 3:
-        fn_801C6048();
+        SlgUnitSys_OnMsg3();
         break;
     case 0xC:
-        fn_801C5EE4(arg0);
+        SlgUnitSys_OnMsg12(arg0);
         break;
     case 0xD:
-        fn_801C5FF8();
+        SlgUnitSys_OnMsg13();
         break;
     case 0xE:
-        fn_801C6014(arg0);
+        SlgUnitSys_OnMsg14(arg0);
         break;
     case 0xF:
-        fn_801C602C(arg0);
+        SlgUnitSys_OnMsg15(arg0);
         break;
     case 8:
-        fn_801C604C();
+        SlgUnitSys_OnMsg8();
         break;
     case 0x10:
-        fn_801C6050(arg0);
+        SlgUnitSys_OnMsg16(arg0);
         break;
     case 0x11:
-        fn_801C6060(arg0);
+        SlgUnitSys_OnMsg17(arg0);
         break;
     case 0x53:
     case 0x72:
@@ -372,9 +372,9 @@ void SlgUnitSys_Procedure(SlgUnitSys *arg0, s32 arg1) {
     }
 }
 
-void fn_801C5E74(SlgUnitSys *arg0);
+void SlgUnitSys_OnMsg6(SlgUnitSys *arg0);
 
-void fn_801C5E74(SlgUnitSys *arg0) {
+void SlgUnitSys_OnMsg6(SlgUnitSys *arg0) {
     extern T_lbl_8056FF68 *gSlgFlag;
     extern s32 lbl_8056FF6C;
     extern T_lbl_8056FFBC *gSlgWork;
@@ -390,16 +390,16 @@ void fn_801C5E74(SlgUnitSys *arg0) {
     }
 }
 
-void fn_801C5EE0(void);
+void SlgUnitSys_OnMsg7(void);
 
-void fn_801C5EE0(void) {
+void SlgUnitSys_OnMsg7(void) {
 
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_801C5EE4(SlgUnitSys *arg0);
+void SlgUnitSys_OnMsg12(SlgUnitSys *arg0);
 
-void fn_801C5EE4(SlgUnitSys *arg0) {
+void SlgUnitSys_OnMsg12(SlgUnitSys *arg0) {
 s32 SlgGetCharCategory(s32);
 extern T_lbl_8056FFBC *gSlgWork;
 extern T_lbl_80570010 *gSlgUnitSys;
@@ -421,9 +421,9 @@ if(!lbl_8056FF6C) gSlgFlag->f288=0;
 }
 arg0->f54->f18|=0x0EF08000;
 }
-void fn_801C5FF8(void);
+void SlgUnitSys_OnMsg13(void);
 
-void fn_801C5FF8(void) {
+void SlgUnitSys_OnMsg13(void) {
 #pragma global_optimizer reset
     extern T_lbl_80570010 *gSlgUnitSys;
     if ((void *) gSlgUnitSys != NULL) {
@@ -431,62 +431,62 @@ void fn_801C5FF8(void) {
     }
 }
 
-void fn_801C6014(SlgUnitSys *arg0);
+void SlgUnitSys_OnMsg14(SlgUnitSys *arg0);
 
-void fn_801C6014(SlgUnitSys *arg0) {
+void SlgUnitSys_OnMsg14(SlgUnitSys *arg0) {
     arg0->f68 = 0;
     arg0->f70 = 0;
     arg0->f48->f8 = 0;
 }
 
-void fn_801C602C(SlgUnitSys *arg0);
+void SlgUnitSys_OnMsg15(SlgUnitSys *arg0);
 
-void fn_801C602C(SlgUnitSys *arg0) {
+void SlgUnitSys_OnMsg15(SlgUnitSys *arg0) {
     Obj80406FD8_f78 *temp_r4;
 
     temp_r4 = arg0->f54;
     temp_r4->f18 = (s32) (((s32)temp_r4->f18) & 0xF10F7FFF);
 }
 
-void fn_801C6048(void);
+void SlgUnitSys_OnMsg3(void);
 
-void fn_801C6048(void) {
+void SlgUnitSys_OnMsg3(void) {
     Ret801C3E70 fn_801C3E70(void *);
     ((Ret801C3E70 (*)(void))fn_801C3E70)();
 }
 
-void fn_801C604C(void);
+void SlgUnitSys_OnMsg8(void);
 
-void fn_801C604C(void) {
+void SlgUnitSys_OnMsg8(void) {
     Ret801C3E70 fn_801C3E70(void *);
 
     ((Ret801C3E70 (*)(void))fn_801C3E70)();
 }
 
-void fn_801C6050(SlgUnitSys *arg0);
+void SlgUnitSys_OnMsg16(SlgUnitSys *arg0);
 
-void fn_801C6050(SlgUnitSys *arg0) {
+void SlgUnitSys_OnMsg16(SlgUnitSys *arg0) {
     VisibilityUpdateReturn fn_801C355C();
     arg0->f4 = (s32) (((s32)arg0->f4) | 1);
     fn_801C355C();
 }
 
-void fn_801C6060(SlgUnitSys *arg0);
+void SlgUnitSys_OnMsg17(SlgUnitSys *arg0);
 
-void fn_801C6060(SlgUnitSys *arg0) {
+void SlgUnitSys_OnMsg17(SlgUnitSys *arg0) {
     M2C_UNK fn_801C3858(void *arg0);
     arg0->f4 = (s32) (((s32)arg0->f4) & 0xFFFFFFFE);
     fn_801C3858(arg0);
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_801C6070(SlgUnitSys *arg0);
+void SlgUnitSys_OnMsg1(SlgUnitSys *arg0);
 
 typedef struct T801C6070_e {
     u8 p0[0x4C];
     s32 f4C;
 } T801C6070_e;
-void fn_801C6070(SlgUnitSys *arg0) {
+void SlgUnitSys_OnMsg1(SlgUnitSys *arg0) {
     M2C_UNK SysRequestAdvSE(s32, s32, s32);
     M2C_UNK SlgSound_Release(s32);
     extern T_lbl_8056FF68 *gSlgFlag;

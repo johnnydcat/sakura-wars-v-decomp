@@ -88,7 +88,7 @@ void AbkAction_DrawPost(void);
 
 s32 fn_80022D84(void *arg0);
 
-M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4);
+M2C_UNK AbkAction_ApplyVec4Op(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4);
 
 void AbkAction_AddParam(void);
 
@@ -140,7 +140,7 @@ void AbkAction200_CalcHold(AbkAction200 *arg0) {
 }
 
 void AbkAction200_CalcPost(AbkAction200 *arg0) {
-    M2C_UNK fn_80022E7C();
+    M2C_UNK AbkAction_ApplyVec4Op();
     u32 raw2;
     u32 raw;
     T_fn_8002FA44_obj *obj;
@@ -150,11 +150,11 @@ void AbkAction200_CalcPost(AbkAction200 *arg0) {
         raw = obj->f10;
         if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
             raw2 = obj->f14;
-            fn_80022E7C(arg0, arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), arg0->f30, 0);
+            AbkAction_ApplyVec4Op(arg0, arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), arg0->f30, 0);
             arg0->f28->f58 |= 2;
         } else {
             raw2 = obj->f14;
-            fn_80022E7C(arg0, ((s32)arg0->f28) + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)&arg0->f30, 0);
+            AbkAction_ApplyVec4Op(arg0, ((s32)arg0->f28) + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)&arg0->f30, 0);
         }
     }
 }

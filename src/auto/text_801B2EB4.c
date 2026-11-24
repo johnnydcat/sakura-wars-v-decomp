@@ -87,7 +87,7 @@ void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 s32 SlgUnits_FindEntryById(void *arg0, u32 arg1);
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 
 s32 AbkPlayer_ctor(void*,f32);
 void AbkPlayer_Start(void*,s32,s32,s32,s32,s32);

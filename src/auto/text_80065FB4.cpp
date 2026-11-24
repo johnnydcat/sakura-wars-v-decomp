@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/GnkDebugMenuBase.h"
 #include "cpp/GnkDebugMenuBase.hpp"
-struct Pool_lbl_803B7E90 {
+struct Pool_GnkDebugBgColorStrings {
     u8 s0[2];
     u8 s2[6];
     u8 s8[2];
@@ -19,7 +19,7 @@ struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
 
 extern "C" {
 
-extern const struct Pool_lbl_803B7E90 lbl_803B7E90;
+extern const struct Pool_GnkDebugBgColorStrings GnkDebugBgColorStrings;
 extern void IzTask_Phase1Pre();
 extern void IzTask_Phase1Post();
 
@@ -85,16 +85,16 @@ GnkDebugMenu_ctor(arg0, a1, a2, a3);
 arg0->f10=GnkDebugBgColor_vtbl;
 arg0->f0 = 0x43424447;
 p=GnkTask_New(0xF0);
-if(p!=NULL) p=GnkDebugMenuGauge_ctor(p,arg0,-10000,lbl_803B7E90.s0,lbl_803B7E90.s2,0,0.0f,1.0f,0.0f,0.00999999978f);
+if(p!=NULL) p=GnkDebugMenuGauge_ctor(p,arg0,-10000,GnkDebugBgColorStrings.s0,GnkDebugBgColorStrings.s2,0,0.0f,1.0f,0.0f,0.00999999978f);
 arg0->fF4 = (s32)p;
 p=GnkTask_New(0xF0);
-if(p!=NULL) p=GnkDebugMenuGauge_ctor(p,arg0,-9999,lbl_803B7E90.s8,lbl_803B7E90.s2,0,0.0f,1.0f,0.0f,0.00999999978f);
+if(p!=NULL) p=GnkDebugMenuGauge_ctor(p,arg0,-9999,GnkDebugBgColorStrings.s8,GnkDebugBgColorStrings.s2,0,0.0f,1.0f,0.0f,0.00999999978f);
 arg0->fF8 = (s32)p;
 p=GnkTask_New(0xF0);
-if(p!=NULL) p=GnkDebugMenuGauge_ctor(p,arg0,-9998,lbl_803B7E90.sA,lbl_803B7E90.s2,0,0.0f,1.0f,0.0f,0.00999999978f);
+if(p!=NULL) p=GnkDebugMenuGauge_ctor(p,arg0,-9998,GnkDebugBgColorStrings.sA,GnkDebugBgColorStrings.s2,0,0.0f,1.0f,0.0f,0.00999999978f);
 arg0->fFC=p;
 p=GnkTask_New(0xF0);
-if(p!=NULL) p=GnkDebugMenuGauge_ctor(p,arg0,-9997,lbl_803B7E90.sC,lbl_803B7E90.s2,0,0.0f,1.0f,0.0f,0.00999999978f);
+if(p!=NULL) p=GnkDebugMenuGauge_ctor(p,arg0,-9997,GnkDebugBgColorStrings.sC,GnkDebugBgColorStrings.s2,0,0.0f,1.0f,0.0f,0.00999999978f);
 arg0->f100 = (s32)p;
 return arg0;
 }
@@ -153,7 +153,7 @@ void *GnkDebugBgColor_vtbl[20] = {
 
 /* .rodata 0x803B7E90-0x803B7F48 */
 
-extern const struct Pool_lbl_803B7E90 lbl_803B7E90 = {
+extern const struct Pool_GnkDebugBgColorStrings GnkDebugBgColorStrings = {
     {0x52, 0x00},
     {0x25, 0x33, 0x2E, 0x32, 0x66, 0x00},
     {0x47, 0x00},

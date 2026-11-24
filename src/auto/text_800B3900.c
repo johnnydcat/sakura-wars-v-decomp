@@ -2,8 +2,8 @@
 #include "common.h"
 #include "cls/GnkBatch.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S800B3BD8: first parameter of GnuMtx44ToMtx, GnuMtxToMtx44 (merged) */
-#define S800B3BD8_MEMBERS \
+/* T_GnuMtx44ToMtx_arg0: first parameter of GnuMtx44ToMtx, GnuMtxToMtx44 (merged) */
+#define T_GnuMtx44ToMtx_arg0_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8; \
@@ -19,17 +19,17 @@
     f32 f30; \
     f32 f34; \
     f32 f38;
-typedef struct S800B3BD8 { S800B3BD8_MEMBERS } S800B3BD8;
+typedef struct T_GnuMtx44ToMtx_arg0 { T_GnuMtx44ToMtx_arg0_MEMBERS } T_GnuMtx44ToMtx_arg0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
-typedef struct T_fn_800B3BD8_arg1 T_fn_800B3BD8_arg1;
-typedef struct T_fn_800B3E2C_arg0 T_fn_800B3E2C_arg0;
+typedef struct T_GnuMtx44ToMtx_arg1 T_GnuMtx44ToMtx_arg1;
+typedef struct T_GnuGetScreenRect_arg0 T_GnuGetScreenRect_arg0;
 typedef struct T_fn_800B3CA0_arg3 T_fn_800B3CA0_arg3;
 #define T_lbl_805709A0_MEMBERS \
     u8 p0[0x28]; \
     s32 f28;
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
-#define T_fn_800B3BD8_arg1_MEMBERS \
+#define T_GnuMtx44ToMtx_arg1_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8; \
@@ -45,13 +45,13 @@ struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
     f32 f30; \
     f32 f34; \
     f32 f38;
-struct T_fn_800B3BD8_arg1 { T_fn_800B3BD8_arg1_MEMBERS };
-#define T_fn_800B3E2C_arg0_MEMBERS \
+struct T_GnuMtx44ToMtx_arg1 { T_GnuMtx44ToMtx_arg1_MEMBERS };
+#define T_GnuGetScreenRect_arg0_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8; \
     f32 fC;
-struct T_fn_800B3E2C_arg0 { T_fn_800B3E2C_arg0_MEMBERS };
+struct T_GnuGetScreenRect_arg0 { T_GnuGetScreenRect_arg0_MEMBERS };
 #define T_fn_800B3CA0_arg3_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -186,7 +186,7 @@ void GnuGetScreenProjInvMtx44(f32 *m, s32 arg1) {
     m[15] = lbl_80571DB8;
 }
 
-void GnuMtx44ToMtx(S800B3BD8 *arg0, T_fn_800B3BD8_arg1 *arg1) {
+void GnuMtx44ToMtx(T_GnuMtx44ToMtx_arg0 *arg0, T_GnuMtx44ToMtx_arg1 *arg1) {
     arg0->f0 = (f32) arg1->f0;
     arg0->f4 = (f32) arg1->f10;
     arg0->f8 = (f32) arg1->f20;
@@ -201,7 +201,7 @@ void GnuMtx44ToMtx(S800B3BD8 *arg0, T_fn_800B3BD8_arg1 *arg1) {
     arg0->f2C = (f32) arg1->f38;
 }
 
-void GnuMtxToMtx44(S800B3BD8 *arg0, T_fn_800B3CA0_arg3 *arg1) {
+void GnuMtxToMtx44(T_GnuMtx44ToMtx_arg0 *arg0, T_fn_800B3CA0_arg3 *arg1) {
     arg0->f0 = (f32) arg1->f0;
     arg0->f10 = (f32) arg1->f4;
     arg0->f20 = (f32) arg1->f8;
@@ -235,9 +235,9 @@ MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(sp1C0);
 MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(sp140);
 MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(sp80);
 MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(spC0);
-GnuMtxToMtx44((S800B3BD8 *)sp140,(T_fn_800B3CA0_arg3 *)sp10);
-GnuMtxToMtx44((S800B3BD8 *)spC0,arg4);
-GnuMtxToMtx44((S800B3BD8 *)sp80,arg3);
+GnuMtxToMtx44((T_GnuMtx44ToMtx_arg0 *)sp140,(T_fn_800B3CA0_arg3 *)sp10);
+GnuMtxToMtx44((T_GnuMtx44ToMtx_arg0 *)spC0,arg4);
+GnuMtxToMtx44((T_GnuMtx44ToMtx_arg0 *)sp80,arg3);
 C_MTX44Inverse(sp140,sp180);
 GnuGetScreenProjMtx44(sp200,arg1);
 GnuGetScreenProjInvMtx44(sp1C0,arg1);
@@ -253,10 +253,10 @@ IzMtx44Concat(sp100,sp40);
 IzMtx44Concat(sp100,sp200);
 IzMtx44Concat(sp100,sp140);
 IzMtx44Concat(sp100,sp80);
-GnuMtx44ToMtx(arg0,(T_fn_800B3BD8_arg1 *)sp100);
+GnuMtx44ToMtx(arg0,(T_GnuMtx44ToMtx_arg1 *)sp100);
 }
 
-void GnuGetScreenRect(T_fn_800B3E2C_arg0 *arg0, s32 arg1) {
+void GnuGetScreenRect(T_GnuGetScreenRect_arg0 *arg0, s32 arg1) {
     M2C_UNK HyScreen_GetSize(s32, f32 *, f32 *);
     M2C_UNK HyScreen_GetViewportPos(s32, f32 *, f32 *);
     M2C_UNK HyScreen_GetViewportSize(s32, f32 *, f32 *);

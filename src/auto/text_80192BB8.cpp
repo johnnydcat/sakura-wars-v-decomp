@@ -232,12 +232,12 @@ void SlgUnitStateDestroy_Slot4C(void) {
 
 M2C_UNK GnkBufferHeapFree(void *);
 void SlgUnitStateDestroy_ReleaseResource(SlgUnitStateDestroy *arg0) {
-    Obj803DFE00V *owned;
+    GnkTaskV *owned;
     DelObj4 *owned4;
     Obj80406E20V *child;
 
     Actor_fn_801B3A84(arg0->f4C, 4);
-    owned = (Obj803DFE00V *)arg0->f4C->f228;
+    owned = (GnkTaskV *)arg0->f4C->f228;
     if (owned != NULL) {
         delete owned;
         arg0->f4C->f228 = (s32)NULL;
@@ -318,7 +318,7 @@ typedef struct N_fn_80192DD4_a {
 #define N_fn_80192DD4_arg0_MEMBERS \
     u8 p0[0x60]; \
     s32 f60; \
-    union { void *f64; Obj803DFE00V *f64_pObj803DFE00V; }; \
+    union { void *f64; GnkTaskV *f64_pObj803DFE00V; }; \
     void *f68; \
     s32 f6C; \
     f32 f70;
@@ -706,7 +706,7 @@ void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 void SlgFade_Start(s32 arg0, s32 arg1, f32 farg0);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 s32 fn_801A5D48(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 

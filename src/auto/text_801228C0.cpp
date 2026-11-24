@@ -716,7 +716,7 @@ void SlgUnitSubaruStateAtkNormal_Kill(SlgUnitSubaruStateAtkNormal *arg0) {
     SlgUnit_DeleteAbk((s32)arg0->f4C, 0xC350);
     for (i = 0; i < 5; i++) {
         if (arg0->f88[i] != 0) {
-            ((Obj803DFE00V *)arg0->f88[i])->m800074F8();
+            ((GnkTaskV *)arg0->f88[i])->m800074F8();
             arg0->f88[i] = 0;
         }
     }
@@ -738,7 +738,7 @@ void SlgUnitSubaruStateAtkNormal_Phase1Pre(SlgUnitSubaruStateAtkNormal *arg0) {
         obj = arg0->f88[i];
         if (obj != NULL && (obj->f4 & 0x08000000)) {
             if (obj != NULL) {
-                ((Obj803DFE00V *)obj)->m800074F8();
+                ((GnkTaskV *)obj)->m800074F8();
                 arg0->f88[i] = 0;
             }
         }

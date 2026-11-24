@@ -607,9 +607,9 @@ s32 fn_8000C190(void);
 
 s32 fn_8000C1C8(void);
 
-s32 fn_8000C21C(void);
+s32 SysMemCardIsDataExist(void);
 
-s32 fn_8000C270(void);
+s32 SysMemCardIsCapacityOk(void);
 
 s32 SysMemCardIsDataBroken(void);
 
@@ -618,7 +618,7 @@ s32 fn_8000C308(void);
 s32 fn_8000C358(void);
 s32 fn_8000C3A8(void);
 
-s64 fn_8000C3EC(void);
+s64 SysMemCardGetNandStatus(void);
 
 void SysTaskBase_Phase4Pre(void *arg0);
 

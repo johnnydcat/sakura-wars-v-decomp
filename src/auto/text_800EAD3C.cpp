@@ -26,7 +26,7 @@ typedef struct LdPotIssue {
     struct DelObj4 *f3C;
     struct GnkPadClient *f40;
     s32 f44;
-    Obj803DFE00V *f48;
+    GnkTaskV *f48;
     s8 f4C[0x10]; /* digits (LdPotIssue_MakePassword) */
 } LdPotIssue;
 #include "cls/S80362BB0.h"
@@ -98,11 +98,11 @@ struct DelObj4 {
     u8 pad[4];
     virtual ~DelObj4();
 };
-M2C_UNK fn_8001B480(s32, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
-M2C_UNK fn_8001B8D0(s32, s32, s32, s8);
+M2C_UNK AbkPlayer_ChangeCurrentTexture(s32, s32, s32, s8);
 
 typedef struct Triple {
     s32 unk0;
@@ -178,7 +178,7 @@ void *LdPotIssue_dtor(void *arg0, s32 arg1) {
 
 void LdPotIssue_Kill(LdPotIssue *arg0) {
     if (arg0->f40 != NULL) {
-        delete ((Obj803DFE00V *)arg0->f40);
+        delete ((GnkTaskV *)arg0->f40);
         arg0->f40 = 0;
     }
     if (arg0->f3C != NULL) {
@@ -226,7 +226,7 @@ else v=v->f8;
 AbkPlayer_Start(((void*)arg0->f3C),(s32)v,0,0,0,0);
 p=GnkNew(0xA0);
 if(p) p=(void*)GnuTextBuf_ctor(p,1,1);
-arg0->f48= (Obj803DFE00V *)((s32)(p));
+arg0->f48= (GnkTaskV *)((s32)(p));
 o=arg0->f38;
 v=o->f58;
 if(v==0 || o->f50==0) v=0;
@@ -246,8 +246,8 @@ arg0->f44-=1;
 bits=arg0->f40->f50_w[1];
 if((bits&0x01000000) || (bits&0x02000000)) {
 SysRequestAdvSE(1,0,0);
-fn_8001B480(((s32)arg0->f3C),1,1,1);
-for(i=0;i<16;i++) fn_8001B480(((s32)arg0->f3C),2,i+1,1);
+AbkPlayer_SetCurrentMomlistId(((s32)arg0->f3C),1,1,1);
+for(i=0;i<16;i++) AbkPlayer_SetCurrentMomlistId(((s32)arg0->f3C),2,i+1,1);
 GnuTextBuf_Restart(((void*)arg0->f48),0);
 arg0->f34=3;
 arg0->f44=0;
@@ -316,10 +316,10 @@ void LdPotIssue_Phase3Pre(T_LdPotIssue_Phase3Pre_self *arg0) {
 void fn_800EB24C(LdPotIssue *arg0);
 
 void fn_800EB24C(LdPotIssue *arg0) {
- M2C_UNK fn_8001B8D0(s32,s32,s32,s8);
+ M2C_UNK AbkPlayer_ChangeCurrentTexture(s32,s32,s32,s8);
  s32 i=0;
  do {
- fn_8001B8D0(((s32)arg0->f3C),2,i+1,arg0->f4C[i]);
+ AbkPlayer_ChangeCurrentTexture(((s32)arg0->f3C),2,i+1,arg0->f4C[i]);
  i++;
  }while(i<16);
 }

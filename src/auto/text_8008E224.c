@@ -9,8 +9,8 @@
     s32 f8;
 typedef struct T8008E31C_str { T8008E31C_str_MEMBERS } T8008E31C_str;
 typedef struct Pair { s32 hi,lo; } Pair;
-/* S8008E634: first parameter of MrsBgm_BGMStop, MrsBgm_BGMVolume, MrsBgm_loadhsl */
-#define S8008E634_MEMBERS \
+/* T_MrsBgm_BGMStop_arg0: first parameter of MrsBgm_BGMStop, MrsBgm_BGMVolume, MrsBgm_loadhsl */
+#define T_MrsBgm_BGMStop_arg0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
     u8 p8[0x2C]; \
@@ -24,7 +24,7 @@ typedef struct Pair { s32 hi,lo; } Pair;
     u8 p98[0x4]; \
     f32 f9C; \
     s32 fA0;
-typedef struct S8008E634 { S8008E634_MEMBERS } S8008E634;
+typedef struct T_MrsBgm_BGMStop_arg0 { T_MrsBgm_BGMStop_arg0_MEMBERS } T_MrsBgm_BGMStop_arg0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct { u32 a, b, c; } Ptmf_8008ED1C;
 typedef struct { u32 id; u32 name; Ptmf_8008ED1C fn; } Ent_8008ED1C;
@@ -140,7 +140,7 @@ void MrsBgm_SaveHsl(MrsBgm *arg0, void *arg1, s8 *arg2) {
 
 void MrsBgm_BGMPlay(MrsBgm *arg0) {
 s32 GnkMsPlayBGM(s32,s32,s32,s32);
-s32 fn_80011F10(s32);
+s32 GnkMsIsBGMPausedPlaying(s32);
 M2C_UNK GnkMsSetBGMVolume(s32,f32);
 M2C_UNK GnkMsResumeBGM(s32);
 M2C_UNK GnkTagErrorf(void *,char *,...);
@@ -171,7 +171,7 @@ spC=-1; MrsUnit_SetResult(arg0,&spC); return;
 }
 arg0->f58++;
 case 2:
-if(fn_80011F10(arg0->fA0)) {
+if(GnkMsIsBGMPausedPlaying(arg0->fA0)) {
 GnkMsSetBGMVolume(arg0->fA0,arg0->f9C);
 GnkMsResumeBGM(arg0->fA0);
 arg0->f98=arg0->f38;
@@ -181,7 +181,7 @@ sp8=0; MrsUnit_SetResult(arg0,&sp8);
 }
 }
 
-void MrsBgm_BGMStop(S8008E634 *arg0) {
+void MrsBgm_BGMStop(T_MrsBgm_BGMStop_arg0 *arg0) {
 M2C_UNK GnkMsStopBGM(s32);
 M2C_UNK GnkMsSetBGMVolume(s32,f32);
 M2C_UNK GnkTagErrorf(void *,char *,...);
@@ -231,7 +231,7 @@ sp8=0; MrsUnit_SetResult(arg0,&sp8);
 break;
 }
 }
-void MrsBgm_BGMVolume(S8008E634 *arg0) {
+void MrsBgm_BGMVolume(T_MrsBgm_BGMStop_arg0 *arg0) {
 M2C_UNK GnkMsSetBGMVolume(s32,f32);
 void MrsUnit_SetResult(void *,s32 *);
 void ScrReadFlag(void *,s32,s32);
@@ -288,7 +288,7 @@ zero2=0; MrsUnit_SetResult(arg0,&zero2);
 }
 void MrsBgm_BGMLoad(MrsBgm *arg0) {
 s32 GnkMsPlayBGM(s32,s32,s32,s32);
-s32 fn_80011F10(s32);
+s32 GnkMsIsBGMPausedPlaying(s32);
 M2C_UNK GnkTagErrorf(void *,char *,...);
 void MrsUnit_SetResult(void *,s32 *);
 void MrsUnit_InsertCommand0(void *,s32);
@@ -314,7 +314,7 @@ arg0->f98=arg0->f38;
 arg0->f4|=0x4000;
 arg0->f58++;
 case 2:
-if(fn_80011F10(arg0->fA0)) {
+if(GnkMsIsBGMPausedPlaying(arg0->fA0)) {
 sp8=0; MrsUnit_SetResult(arg0,&sp8);
 }
 }
@@ -348,7 +348,7 @@ void MrsBgm_BGMLoadPlay(MrsBgm *arg0) {
     }
 }
 
-void MrsBgm_loadhsl(S8008E634 *arg0) {
+void MrsBgm_loadhsl(T_MrsBgm_BGMStop_arg0 *arg0) {
 typedef union Word { u64 v; s32 i[2]; f32 f[2]; } Word;
 u64 IzHslNode_GetAttr(Pair *,s32);
 void MrsUnit_InsertCommand1(void *,s32,s32 *);

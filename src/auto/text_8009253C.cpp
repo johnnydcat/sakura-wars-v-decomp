@@ -101,19 +101,19 @@ void *MrsUnit_dtor(u8 *, s32);
 void *MrsPad_dtor(MrsPad *arg0, s32 arg1) {
     extern MrsPad *gMrsPad;
     extern void *MrsPad_vtbl[];
-    Obj803DFE00V *p;
+    GnkTaskV *p;
 
     if (arg0 != NULL) {
         arg0->f10 = MrsPad_vtbl;
         if (gMrsPad == arg0) {
             gMrsPad = (MrsPad *)NULL;
         }
-        p = ((Obj803DFE00V *)arg0->f94);
+        p = ((GnkTaskV *)arg0->f94);
         if (p != NULL) {
             delete p;
             arg0->f94 = 0;
         }
-        p = ((Obj803DFE00V *)arg0->fB0);
+        p = ((GnkTaskV *)arg0->fB0);
         if (p != NULL) {
             delete p;
             arg0->fB0 = 0;

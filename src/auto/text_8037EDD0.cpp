@@ -156,7 +156,7 @@ arg0->f70[i].maskNeg_w[0]=lbl_803DA528[i].f10;
  self->f488=arg0;
  mgr=arg0->f14_s; p=&mgr->f18[(u32)arg0->f20];
  arg0->f1B4=p->f4C;arg0->f38=p->f0.f8;
- ((Obj803DFE00V*)arg0)->m803ABC60();
+ ((GnkTaskV*)arg0)->m803ABC60();
  return arg0;
 }
 

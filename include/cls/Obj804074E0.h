@@ -8,7 +8,7 @@ typedef struct Obj804074E0_fCC {
     s32 f6C;
     s32 f70;
 } Obj804074E0_fCC;
-/* Obj804074E0: vtable lbl_804074E0 (auto/text_801D0128.cpp) */
+/* Obj804074E0: vtable AdvCamera_CmdExec_pmf (auto/text_801D0128.cpp) */
 #define Obj804074E0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

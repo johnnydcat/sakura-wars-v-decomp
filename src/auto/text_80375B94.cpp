@@ -142,7 +142,7 @@ void IzAdxFinish(void) {
             }
         }
         lbl_80570A58 = 0;
-        delete (Obj803DF4E0V *)gIzAfsPartitionList;
+        delete (IzBaseV *)gIzAfsPartitionList;
         gIzAfsPartitionList = 0;
     }
 }

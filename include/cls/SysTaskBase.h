@@ -210,8 +210,8 @@ typedef struct SysMemCard { Obj803DDC78_MEMBERS } SysMemCard;
     s32 f7C; \
     s32 f80;
 typedef struct SysMemcardCheck { Obj803ED348_MEMBERS } SysMemcardCheck;
-/* Obj803ED518: vtable lbl_803ED518 (auto/text_800D7E74.cpp); ctor/dtor fn_800D992C; alloc size 0x78; base SysSaveLoadBase */
+/* SysOverwriteConfirm: vtable SysOverwriteConfirm_StateStart_pmf (auto/text_800D7E74.cpp); ctor/dtor SysOverwriteConfirm_ctor; alloc size 0x78; base SysSaveLoadBase */
 #define Obj803ED518_MEMBERS \
     Obj803ED400_MEMBERS
-typedef struct Obj803ED518 { Obj803ED518_MEMBERS } Obj803ED518;
+typedef struct SysOverwriteConfirm { Obj803ED518_MEMBERS } SysOverwriteConfirm;
 #endif

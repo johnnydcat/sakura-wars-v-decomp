@@ -14,11 +14,11 @@ typedef struct ActorOwner {
     u8 p8[0x50];
     s32 f58;
     u8 p5C[0x38];
-    union { Obj803DFE00V *child94; struct T_AdvSelect_CmdStart_p *f94; };
-    union { Obj803DFE00V *child98; struct T_AdvSelect_CmdStart_p *f98; };
+    union { GnkTaskV *child94; struct T_AdvSelect_CmdStart_p *f94; };
+    union { GnkTaskV *child98; struct T_AdvSelect_CmdStart_p *f98; };
     u8 p9C[0x30];
-    union { Obj803DFE00V *childCC; struct T_AdvSelect_CmdStart_p *fCC; };
-    union { Obj803DFE00V *childD0; struct T_AdvSelect_CmdStart_p *fD0; };
+    union { GnkTaskV *childCC; struct T_AdvSelect_CmdStart_p *fCC; };
+    union { GnkTaskV *childD0; struct T_AdvSelect_CmdStart_p *fD0; };
 } ActorOwner;
 /* T_AdvSelect_ShuffleChoices_p: object behind AdvSelect_ShuffleChoices:p (inferred from its accesses, s51) */
 #define T_AdvSelect_ShuffleChoices_p_MEMBERS \
@@ -63,10 +63,10 @@ typedef struct T801DB0DC_q3 {
 #define S801D9D4C_MEMBERS \
     struct T_AdvSelect_ShuffleChoices_p *f0;
 typedef struct S801D9D4C { S801D9D4C_MEMBERS } S801D9D4C;
-/* ActorOwner: vtable lbl_80408048 (auto/text_801D9CC8.c) */
+/* ActorOwner: vtable AdvSelect_CmdStart_pmf (auto/text_801D9CC8.c) */
 /* T_AdvSelect_CmdLips_item: one selectable item of Obj80408060 */
 typedef struct T_AdvSelect_CmdLips_item { void *str; s32 id; } T_AdvSelect_CmdLips_item;
-/* Obj80408060: vtable lbl_80408060 (auto/text_801D9CC8.c) */
+/* Obj80408060: vtable AdvSelect_CmdLips_pmf (auto/text_801D9CC8.c) */
 #define Obj80408060_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -120,9 +120,9 @@ struct T_AdvSelect_SetShakeOffset_temp_r3_2 { T_AdvSelect_SetShakeOffset_temp_r3
 extern void *AdvSelect_PartTable[];
 extern void *AdvSelect_CommandTable[];
 extern void *AdvSelect_vtbl[];
-extern void *lbl_80408048[];
-extern void *lbl_80408054[];
-extern void *lbl_80408060[];
+extern void *AdvSelect_CmdStart_pmf[];
+extern void *AdvSelect_CmdStop_pmf[];
+extern void *AdvSelect_CmdLips_pmf[];
 
 void AdvSelect_Phase2Pre(void);
 extern void IzTask_Kill();
@@ -371,8 +371,8 @@ void AdvSelect_CmdStart(ActorOwner *arg0) {
  void *GnuSprite_ctor2(void*,void*,void*,void*);
  void AdvSelect_Release(ActorOwner *);
  void AdvSelect_Init(ActorOwner *);
- void *fn_801D6E34(void*,void*);
- void fn_801D6F6C(void*,void*,s32);
+ void *Obj80407A10_ctor(void*,void*);
+ void Obj80407A10_Setup(void*,void*,s32);
  s32 MrsGetUnit(s32);
  M2C_UNK GnkTagErrorf(void*,const char*,...);
  M2C_UNK MrsUnit_SetResult(void*,s32*);
@@ -392,7 +392,7 @@ void AdvSelect_CmdStart(ActorOwner *arg0) {
   AdvSelect_Release(arg0);AdvSelect_Init(arg0);
   p=(T_AdvSelect_CmdStart_p *)(GnkTask_New(0x168));
   if(p)p=(T_AdvSelect_CmdStart_p *)(GnuFile_ctor(p,arg0,"def+ADV/LIPS","ADV_SELECT.BFX",1,0,0));
-  arg0->child98=(Obj803DFE00V *)p;
+  arg0->child98=(GnkTaskV *)p;
   arg0->f58++;
  case 1:
   flags=arg0->child98->f4;
@@ -433,9 +433,9 @@ void AdvSelect_CmdStart(ActorOwner *arg0) {
   if(arg0->f94->f40->f4&0x80000000)break;
   if(arg0->fD0->f4&0x80000000)break;
   p=(T_AdvSelect_CmdStart_p *)(GnkTask_New(0x4C));
-  if(p)p=(T_AdvSelect_CmdStart_p *)(fn_801D6E34(p,arg0));
+  if(p)p=(T_AdvSelect_CmdStart_p *)(Obj80407A10_ctor(p,arg0));
   arg0->fCC=p;
-  fn_801D6F6C(arg0->fCC,arg0->fD0,MrsGetUnit(0x1000));
+  Obj80407A10_Setup(arg0->fCC,arg0->fD0,MrsGetUnit(0x1000));
   if(arg0->child98!=NULL){arg0->child98->m800074F8();arg0->child98=0;}
   MrsResSet_Setup(arg0->f94,0xD,((u8 *)AdvSelect_PartTable),0x50,3);
   done=0;MrsUnit_SetResult(arg0,&done);
@@ -553,9 +553,9 @@ obj->f4&=~0x80;{s32 result=obj->items[obj->fB8].id+1;MrsUnit_SetResult(obj,&resu
 }
 }
 void *AdvSelect_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvSelect_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvSelect_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus };
-void *lbl_80408048[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvSelect_CmdStart };
-void *lbl_80408054[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvSelect_CmdStop };
-void *lbl_80408060[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvSelect_CmdLips, (void *)0x00000000 };
+void *AdvSelect_CmdStart_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvSelect_CmdStart };
+void *AdvSelect_CmdStop_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvSelect_CmdStop };
+void *AdvSelect_CmdLips_pmf[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvSelect_CmdLips, (void *)0x00000000 };
 
 #pragma opt_common_subs reset
 
@@ -644,9 +644,9 @@ lbl_8044B870.tag[1][2]=SwapTag(0x58585858);
 lbl_8044B870.tag[2][0]=SwapTag(0x4E464141);
 lbl_8044B870.tag[2][1]=SwapTag(0x4E464142);
 lbl_8044B870.tag[2][2]=SwapTag(0x4E464143);
-(*(TagTable *)AdvSelect_CommandTable).e[0].action=(*(TagTriple *)lbl_80408048);
-(*(TagTable *)AdvSelect_CommandTable).e[1].action=(*(TagTriple *)lbl_80408054);
-(*(TagTable *)AdvSelect_CommandTable).e[2].action=(*(TagTriple *)lbl_80408060);
+(*(TagTable *)AdvSelect_CommandTable).e[0].action=(*(TagTriple *)AdvSelect_CmdStart_pmf);
+(*(TagTable *)AdvSelect_CommandTable).e[1].action=(*(TagTriple *)AdvSelect_CmdStop_pmf);
+(*(TagTable *)AdvSelect_CommandTable).e[2].action=(*(TagTriple *)AdvSelect_CmdLips_pmf);
 (*(TagTable *)AdvSelect_CommandTable).e[3].action=lbl_803C9750;
 }
 

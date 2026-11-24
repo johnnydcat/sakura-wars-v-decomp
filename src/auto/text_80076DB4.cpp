@@ -23,39 +23,39 @@ typedef struct MrsGrLoader {
     s32 f48;
     void *f4C;
     void *f50;
-    struct T_fn_8007752C_temp_r3 *f54;
+    struct T_MrsGrLoader_dtor_temp_r3 *f54;
 } MrsGrLoader;
-/* S80077298: first parameter of MrsBlink_Lock; merged: S800772B8 */
-#define S80077298_MEMBERS \
+/* T_MrsBlink_Lock_arg0: first parameter of MrsBlink_Lock; merged: S800772B8 */
+#define T_MrsBlink_Lock_arg0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
-typedef struct S80077298 { S80077298_MEMBERS } S80077298;
-/* S800772C8: first parameter of MrsBlink_IsLocked */
-#define S800772C8_MEMBERS \
+typedef struct T_MrsBlink_Lock_arg0 { T_MrsBlink_Lock_arg0_MEMBERS } T_MrsBlink_Lock_arg0;
+/* T_MrsBlink_IsLocked_arg0: first parameter of MrsBlink_IsLocked */
+#define T_MrsBlink_IsLocked_arg0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
-typedef struct S800772C8 { S800772C8_MEMBERS } S800772C8;
+typedef struct T_MrsBlink_IsLocked_arg0 { T_MrsBlink_IsLocked_arg0_MEMBERS } T_MrsBlink_IsLocked_arg0;
 /* MrsBlink: vtable MrsBlink_vtbl (auto/text_80076DB4.c); ctor/dtor MrsBlink_ctor; alloc size 0x44 */
 /* MrsGrLoader: vtable MrsGrLoader_vtbl (auto/text_80076DB4.c); ctor/dtor MrsGrLoader_ctor, MrsGrLoader_dtor; alloc size 0x58 */
 #include "cls/GnuFile.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FE00 T_lbl_8056FE00;
-typedef struct T_fn_8007752C_temp_r3 T_fn_8007752C_temp_r3;
-typedef struct T_fn_8007823C_table T_fn_8007823C_table;
-#define T_lbl_8056FE00_MEMBERS \
+typedef struct T_gMrsGrMgrtTable T_gMrsGrMgrtTable;
+typedef struct T_MrsGrLoader_dtor_temp_r3 T_MrsGrLoader_dtor_temp_r3;
+typedef struct T_MrsGrLoader_FindMgrtEntry_table T_MrsGrLoader_FindMgrtEntry_table;
+#define T_gMrsGrMgrtTable_MEMBERS \
     u32 f0; \
     u8 p4[0x4]; \
     u32 f8;
-struct T_lbl_8056FE00 { T_lbl_8056FE00_MEMBERS };
-#define T_fn_8007752C_temp_r3_MEMBERS \
+struct T_gMrsGrMgrtTable { T_gMrsGrMgrtTable_MEMBERS };
+#define T_MrsGrLoader_dtor_temp_r3_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
     char fC[1]; /* the text */
-struct T_fn_8007752C_temp_r3 { T_fn_8007752C_temp_r3_MEMBERS };
-#define T_fn_8007823C_table_MEMBERS \
+struct T_MrsGrLoader_dtor_temp_r3 { T_MrsGrLoader_dtor_temp_r3_MEMBERS };
+#define T_MrsGrLoader_FindMgrtEntry_table_MEMBERS \
     u32 f0; \
     u32 f4;
-struct T_fn_8007823C_table { T_fn_8007823C_table_MEMBERS };
+struct T_MrsGrLoader_FindMgrtEntry_table { T_MrsGrLoader_FindMgrtEntry_table_MEMBERS };
 void MrsBlink_Phase1Pre(MrsGrLoader *arg0);
 void *MrsBlink_dtor(void *arg0, s32 arg1);
 
@@ -89,10 +89,10 @@ M2C_UNK IzFree(void *, s32);
 typedef struct RefCounted80076DB4 { u8 p0[0x8]; s32 f8; } RefCounted80076DB4;
 #define REF_RELEASE(o) do { void *ref_ = (o); if (ref_ != NULL) { RefCounted80076DB4 *vRefCounted80076DB4 = (RefCounted80076DB4 *)ref_; s32 cnt_ = vRefCounted80076DB4->f8 - 1; vRefCounted80076DB4->f8 = cnt_; if (cnt_ == 0) IzFree(ref_, 0); } } while (0)
 #define REF_SET(dst, src) do { void *new_; REF_RELEASE(dst); new_ = (src); RefCounted80076DB4 *vRefCounted80076DB42 = (RefCounted80076DB4 *)new_; if (new_ != NULL) vRefCounted80076DB42->f8++; (dst) = new_; } while (0)
-#define REF_STR(o) ((o) != NULL ? (void *)((T_fn_8007752C_temp_r3 *)(o))->fC : gIzEmptyString)
+#define REF_STR(o) ((o) != NULL ? (void *)((T_MrsGrLoader_dtor_temp_r3 *)(o))->fC : gIzEmptyString)
 extern void *gIzEmptyString;
 
-extern u8 *lbl_8056FE00;
+extern u8 *gMrsGrMgrtTable;
 static inline u32 Swap32_8007823C(u32 x) {
 return ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
 }
@@ -224,7 +224,7 @@ void MrsBlink_SetMode(MrsGrLoader *arg0, s32 arg1) {
  }
 }
 
-void MrsBlink_Lock(S80077298 *arg0) {
+void MrsBlink_Lock(T_MrsBlink_Lock_arg0 *arg0) {
     s32 temp_r4;
 
     temp_r4 = arg0->f4 | 0x4000;
@@ -234,11 +234,11 @@ void MrsBlink_Lock(S80077298 *arg0) {
     }
 }
 
-void MrsBlink_Unlock(S80077298 *arg0) {
+void MrsBlink_Unlock(T_MrsBlink_Lock_arg0 *arg0) {
     arg0->f4 = (s32) (arg0->f4 & 0xFFFF9FFF);
 }
 
-s32 MrsBlink_IsLocked(S800772C8 *arg0) {
+s32 MrsBlink_IsLocked(T_MrsBlink_IsLocked_arg0 *arg0) {
     return ((u32) arg0->f4 >> 0xDU) & 1;
 }
 
@@ -296,7 +296,7 @@ void *MrsGrLoader_ctor(MrsGrLoader *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     arg0->f10 = ((u8 *)MrsGrLoader_vtbl);
     arg0->f4C = (void *)0;
     arg0->f50 = (void *)0;
-    arg0->f54 = (T_fn_8007752C_temp_r3 *)0;
+    arg0->f54 = (T_MrsGrLoader_dtor_temp_r3 *)0;
     arg0->f0 = 0x4C52474D;
     arg0->f34 = 0;
     arg0->f38 = arg2;
@@ -321,7 +321,7 @@ void *MrsGrLoader_dtor(MrsGrLoader *arg0, s32 arg1) {
     M2C_UNK GnkTask_Delete(void *);
     
     s32 temp_r0;
-    T_fn_8007752C_temp_r3 *temp_r3;
+    T_MrsGrLoader_dtor_temp_r3 *temp_r3;
 
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)MrsGrLoader_vtbl);
@@ -335,7 +335,7 @@ void *MrsGrLoader_dtor(MrsGrLoader *arg0, s32 arg1) {
             }
         }
         if ((&arg0->f50 != NULL) && (arg0->f50 != NULL)) {
-            temp_r3 = (T_fn_8007752C_temp_r3 *)arg0->f50;
+            temp_r3 = (T_MrsGrLoader_dtor_temp_r3 *)arg0->f50;
             temp_r0 = temp_r3->f8 - 1;
             temp_r3->f8 = temp_r0;
             if (temp_r0 == 0) {
@@ -343,7 +343,7 @@ void *MrsGrLoader_dtor(MrsGrLoader *arg0, s32 arg1) {
             }
         }
         if ((&arg0->f4C != NULL) && (arg0->f4C != NULL)) {
-            temp_r3 = (T_fn_8007752C_temp_r3 *)arg0->f4C;
+            temp_r3 = (T_MrsGrLoader_dtor_temp_r3 *)arg0->f4C;
             temp_r0 = temp_r3->f8 - 1;
             temp_r3->f8 = temp_r0;
             if (temp_r0 == 0) {
@@ -360,15 +360,15 @@ void *MrsGrLoader_dtor(MrsGrLoader *arg0, s32 arg1) {
 
 void GnkBufferHeapFree(s32);
 void MrsGrLoader_Release(MrsGrLoader *arg0) {
-extern s32 lbl_8056FDFC[1];
-Obj803DFE00V *child;
-child = (Obj803DFE00V *)arg0->f44;
+extern s32 gMrsGrLoaderReadCount[1];
+GnkTaskV *child;
+child = (GnkTaskV *)arg0->f44;
 if (child != NULL) { child->m800074F8(); arg0->f44 = 0; }
 if (arg0->f48 != 0 && (arg0->f4&0x4000)) {
 GnkBufferHeapFree(arg0->f48); arg0->f48=0;
 }
 if (arg0->f4_1&0x2000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-lbl_8056FDFC[0]-=1; arg0->f4&=0xFFFFDFFF;
+gMrsGrLoaderReadCount[0]-=1; arg0->f4&=0xFFFFDFFF;
 }
 }
 
@@ -407,14 +407,14 @@ static inline void SetupChild776B4(MrsGrLoader *owner, u32 v, void **pt3, void *
 }
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void MrsGrLoader_Phase2Pre(MrsGrLoader *arg0) {
-    extern s32 lbl_8056FDF8;
-    extern u8 lbl_8043BBF8[];
+    extern s32 gMrsGrFileType;
+    extern u8 gMrsGrLoaderHostDir[];
     
-    extern s32 lbl_8056FDFC[1];
-    S800772C8 *obj;
+    extern s32 gMrsGrLoaderReadCount[1];
+    T_MrsBlink_IsLocked_arg0 *obj;
     GnuFile *child;
-    T_fn_8007752C_temp_r3 *s1;
-    T_fn_8007752C_temp_r3 *s2;
+    T_MrsGrLoader_dtor_temp_r3 *s1;
+    T_MrsGrLoader_dtor_temp_r3 *s2;
     u32 f;
     u32 flags;
     s32 mode;
@@ -431,18 +431,18 @@ void MrsGrLoader_Phase2Pre(MrsGrLoader *arg0) {
         void *t1;
         void *t2;
         s32 r;
-        MrsMakePath(&t1, lbl_8056FDF8, arg0->f40, arg0->f38, arg0->f3C_s);
+        MrsMakePath(&t1, gMrsGrFileType, arg0->f40, arg0->f38, arg0->f3C_s);
         REF_SET(arg0->f4C, t1);
         REF_RELEASE(t1);
-        MrsGetPathname(&t2, lbl_8056FDF8);
+        MrsGetPathname(&t2, gMrsGrFileType);
         REF_SET(arg0->f50, t2);
         REF_RELEASE(t2);
         if (arg0->f40 == 0) {
             MrsGrSetEbgSeen(arg0->f38);
         }
-        if ((s8)lbl_8043BBF8[0] != 0) {
+        if ((s8)gMrsGrLoaderHostDir[0] != 0) {
             arg0->f4 |= 0x4000;
-            s1 = (T_fn_8007752C_temp_r3 *)arg0->f4C;
+            s1 = (T_MrsGrLoader_dtor_temp_r3 *)arg0->f4C;
             r = MrsGrLoader_ReadFile((s32)arg0, (s32)REF_STR(s1));
             arg0->f48 = r;
             if (r != 0) {
@@ -454,19 +454,19 @@ void MrsGrLoader_Phase2Pre(MrsGrLoader *arg0) {
     }
     case 10:
         arg0->f34 = 10;
-        if (lbl_8056FDFC[0] >= 16) {
+        if (gMrsGrLoaderReadCount[0] >= 16) {
             break;
         }
-        lbl_8056FDFC[0]++;
+        gMrsGrLoaderReadCount[0]++;
         arg0->f4 |= 0x2000;
-        s1 = (T_fn_8007752C_temp_r3 *)arg0->f4C;
+        s1 = (T_MrsGrLoader_dtor_temp_r3 *)arg0->f4C;
         if (MrsGrLoader_IsExist((s32)REF_STR(s1)) == 1) {
             child = (GnuFile *)(GnkTask_New(0x168));
             if (child != NULL) {
-                s1 = (T_fn_8007752C_temp_r3 *)arg0->f4C;
+                s1 = (T_MrsGrLoader_dtor_temp_r3 *)arg0->f4C;
                 f = arg0->f4 & 0x8000;
-                s1 = (T_fn_8007752C_temp_r3 *)(REF_STR(s1));
-                s2 = (T_fn_8007752C_temp_r3 *)arg0->f50;
+                s1 = (T_MrsGrLoader_dtor_temp_r3 *)(REF_STR(s1));
+                s2 = (T_MrsGrLoader_dtor_temp_r3 *)arg0->f50;
                 child = (GnuFile *)(GnuFile_ctor(child, arg0, REF_STR(s2), s1, f, 0, 0));
             }
             arg0->f44 = child;
@@ -485,13 +485,13 @@ void MrsGrLoader_Phase2Pre(MrsGrLoader *arg0) {
             goto done;
         }
         if (child != NULL) {
-            delete (Obj803DFE00V *)child;
+            delete (GnkTaskV *)child;
             arg0->f44 = 0;
         }
     case 20:
     state20:
         arg0->f34 = 20;
-        obj = (S800772C8 *)(MrsGrLoader_FindMgrtEntry(arg0, arg0->f40, (u32)arg0->f38, arg0->f3C_u));
+        obj = (T_MrsBlink_IsLocked_arg0 *)(MrsGrLoader_FindMgrtEntry(arg0, arg0->f40, (u32)arg0->f38, arg0->f3C_u));
         if (obj == NULL) {
             goto state31;
         }
@@ -518,7 +518,7 @@ void MrsGrLoader_Phase2Pre(MrsGrLoader *arg0) {
             goto done;
         }
         if (child != NULL) {
-            delete (Obj803DFE00V *)child;
+            delete (GnkTaskV *)child;
             arg0->f44 = 0;
         }
     case 30:
@@ -551,10 +551,10 @@ void MrsGrLoader_Phase2Pre(MrsGrLoader *arg0) {
             }
             child = (GnuFile *)(GnkTask_New(0x168));
             if (child != NULL) {
-                s1 = (T_fn_8007752C_temp_r3 *)arg0->f4C;
+                s1 = (T_MrsGrLoader_dtor_temp_r3 *)arg0->f4C;
                 f = arg0->f4 & 0x8000;
-                s1 = (T_fn_8007752C_temp_r3 *)(REF_STR(s1));
-                s2 = (T_fn_8007752C_temp_r3 *)arg0->f50;
+                s1 = (T_MrsGrLoader_dtor_temp_r3 *)(REF_STR(s1));
+                s2 = (T_MrsGrLoader_dtor_temp_r3 *)arg0->f50;
                 child = (GnuFile *)(GnuFile_ctor(child, arg0, REF_STR(s2), s1, f, 0, 0));
             }
             arg0->f44 = child;
@@ -569,10 +569,10 @@ void MrsGrLoader_Phase2Pre(MrsGrLoader *arg0) {
             REF_RELEASE(t10);
             child = (GnuFile *)(GnkTask_New(0x168));
             if (child != NULL) {
-                s1 = (T_fn_8007752C_temp_r3 *)arg0->f4C;
+                s1 = (T_MrsGrLoader_dtor_temp_r3 *)arg0->f4C;
                 f = arg0->f4 & 0x8000;
-                s1 = (T_fn_8007752C_temp_r3 *)(REF_STR(s1));
-                s2 = (T_fn_8007752C_temp_r3 *)arg0->f50;
+                s1 = (T_MrsGrLoader_dtor_temp_r3 *)(REF_STR(s1));
+                s2 = (T_MrsGrLoader_dtor_temp_r3 *)arg0->f50;
                 child = (GnuFile *)(GnuFile_ctor(child, arg0, REF_STR(s2), s1, f, 0, 0));
             }
             arg0->f44 = child;
@@ -610,10 +610,10 @@ s32 fn_8000EB9C(void *); s32 GnkDebugHstFileLoad(void *,s32);
 s32 GnkBufferHeapAlloc(s32,s32); void GnkBufferHeapFree(s32);
 void GnkTagErrorf(s32,void *,...); M2C_UNK IzString_Format(void **,char *,...);
 M2C_UNK IzFree(void *,M2C_UNK);
-extern u8 lbl_8043BBF8[]; extern char lbl_8056F048[6];  extern void *gIzEmptyString;
-T_fn_8007752C_temp_r3 *sp8; T_fn_8007752C_temp_r3 *obj; s32 size; u8 *base=((u8 *)"file read error"); s32 result;
+extern u8 gMrsGrLoaderHostDir[]; extern char lbl_8056F048[6];  extern void *gIzEmptyString;
+T_MrsGrLoader_dtor_temp_r3 *sp8; T_MrsGrLoader_dtor_temp_r3 *obj; s32 size; u8 *base=((u8 *)"file read error"); s32 result;
 sp8=0;
-IzString_Format((void **)&sp8,lbl_8056F048,lbl_8043BBF8,arg1);
+IzString_Format((void **)&sp8,lbl_8056F048,gMrsGrLoaderHostDir,arg1);
 size=fn_8000EB9C(sp8 ? (void *)sp8->fC : gIzEmptyString);
 if(size<0) {GnkTagErrorf(arg0,base+0x98); obj=sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return 0;}
 result=GnkBufferHeapAlloc(size,0);
@@ -630,8 +630,8 @@ s32 MrsGrLoader_IsExist(s32 arg0) {
     M2C_UNK IzString_Format(void **, char *, ...);
     extern char lbl_8056F050[7];
     extern void *gIzEmptyString;
-    T_fn_8007752C_temp_r3 *sp8;
-    T_fn_8007752C_temp_r3 *obj;
+    T_MrsGrLoader_dtor_temp_r3 *sp8;
+    T_MrsGrLoader_dtor_temp_r3 *obj;
     s32 count;
 
     if (fn_8000D5CC() != 2) {
@@ -671,14 +671,14 @@ s32 high;
 u32 searchKey;
 s32 mid,low;
 u32 count,offset;
-T_fn_8007823C_table *table;
-T_lbl_8056FE00 *vT_lbl_8056FE00 = (T_lbl_8056FE00 *)lbl_8056FE00;
-if(lbl_8056FE00==NULL || vT_lbl_8056FE00->f0!=0x4D475254) return NULL;
+T_MrsGrLoader_FindMgrtEntry_table *table;
+T_gMrsGrMgrtTable *vT_lbl_8056FE00 = (T_gMrsGrMgrtTable *)gMrsGrMgrtTable;
+if(gMrsGrMgrtTable==NULL || vT_lbl_8056FE00->f0!=0x4D475254) return NULL;
 if(!MrsGrLoader_MakeMgrtKey(arg0,&key,arg1,arg2,arg3)) return NULL;
 low=0;
 searchKey=key;
-T_lbl_8056FE00 *vT_lbl_8056FE002 = (T_lbl_8056FE00 *)lbl_8056FE00;
-table=(T_fn_8007823C_table *)(lbl_8056FE00+Swap32_8007823C(vT_lbl_8056FE002->f8));
+T_gMrsGrMgrtTable *vT_lbl_8056FE002 = (T_gMrsGrMgrtTable *)gMrsGrMgrtTable;
+table=(T_MrsGrLoader_FindMgrtEntry_table *)(gMrsGrMgrtTable+Swap32_8007823C(vT_lbl_8056FE002->f8));
 count=table->f0;
 offset=table->f4;
 entries=(Row4_u16 *)(((u8 *)table)+Swap32_8007823C(offset));
@@ -719,7 +719,7 @@ void MrsGrClearEbgFlags(void) {
     M2C_UNK ScrWriteFlag(s32, s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    T_fn_8007752C_temp_r3 *obj;
+    T_MrsGrLoader_dtor_temp_r3 *obj;
     s32 count;
     s32 i;
 
@@ -729,7 +729,7 @@ void MrsGrClearEbgFlags(void) {
         v.type = 0;
         ScrWriteFlag(0, i, &v);
         if (&v.obj != NULL) {
-            obj = (T_fn_8007752C_temp_r3 *)v.obj;
+            obj = (T_MrsGrLoader_dtor_temp_r3 *)v.obj;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -747,7 +747,7 @@ void MrsGrSetEbgSeen(s32 arg0) {
  M2C_UNK IzFree(void *, M2C_UNK);
  Variant v;
  Variant out;
- T_fn_8007752C_temp_r3 *obj;
+ T_MrsGrLoader_dtor_temp_r3 *obj;
  s32 count;
  s32 value;
  s32 index;
@@ -765,8 +765,8 @@ void MrsGrSetEbgSeen(s32 arg0) {
  out.value.i = (1 << bit) | value;
  out.type = 0;
  ScrWriteFlag(0,index,&out);
- if (&out.obj != NULL) { obj=(T_fn_8007752C_temp_r3 *)out.obj; if(obj != NULL) {count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0);}}
- if (&v.obj != NULL) { obj=(T_fn_8007752C_temp_r3 *)v.obj; if(obj != NULL) {count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0);}}
+ if (&out.obj != NULL) { obj=(T_MrsGrLoader_dtor_temp_r3 *)out.obj; if(obj != NULL) {count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0);}}
+ if (&v.obj != NULL) { obj=(T_MrsGrLoader_dtor_temp_r3 *)v.obj; if(obj != NULL) {count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0);}}
  }
 }
 
@@ -774,7 +774,7 @@ s32 MrsGrIsEbgSeen(s32 arg0) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    T_fn_8007752C_temp_r3 *obj;
+    T_MrsGrLoader_dtor_temp_r3 *obj;
     s32 value;
     s32 result;
     s32 count;
@@ -796,7 +796,7 @@ s32 MrsGrIsEbgSeen(s32 arg0) {
     }
     result = ((1 << bit) & value) != 0;
     if (&v.obj != NULL) {
-        obj = (T_fn_8007752C_temp_r3 *)v.obj;
+        obj = (T_MrsGrLoader_dtor_temp_r3 *)v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -819,9 +819,9 @@ char lbl_803E8688[] = "Fail Read File.";
 
 void *MrsGrLoader_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)MrsGrLoader_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)MrsGrLoader_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
 
-u8 *lbl_8056FE00 = 0;
+u8 *gMrsGrMgrtTable = 0;
 
-u8 lbl_8043BBF8[264] = {0};
+u8 gMrsGrLoaderHostDir[264] = {0};
 
 char lbl_8056F048[6] = "%s/%s";
 char lbl_8056F050[7] = "DEF:%s";

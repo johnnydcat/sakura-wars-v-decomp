@@ -423,7 +423,7 @@ void IzFileServer_NormalizeLetter(u8 *dst, const char *src) {
 
 #pragma dont_inline on
 
-void fn_8037C520(void *arg0, u8 *dst, char *src) {
+void IzFileServer_NormalizeLetterThunk(void *arg0, u8 *dst, char *src) {
     IzFileServer_NormalizeLetter(dst, src);
 }
 

@@ -1892,8 +1892,8 @@ void IzString_AppendFormatV(s32 *arg0, const char *arg1, va_list arg2) {
 
 void IzString_ToZenkaku(S803AD05C **arg0) {
     extern void *IzSjisStrIter_vtbl[3];
-    extern const u32 lbl_803DBD54[33];
-    extern const u32 lbl_803DBC90[49];
+    extern const u32 IzZenkakuKanaTable[33];
+    extern const u32 IzZenkakuAsciiTable[49];
     M2C_UNK IzMalloc(s32, M2C_UNK);
     M2C_UNK IzFree(s32, M2C_UNK);
     void IzWarning(const char *, ...);
@@ -1935,13 +1935,13 @@ void IzString_ToZenkaku(S803AD05C **arg0) {
             c = it.c0;
             if ((u8)(c + 0xE0) <= 0x60) {
                 i = (c - 0x20) * 2;
-                p[0] = ((const u8 *)lbl_803DBC90)[i];
-                p[1] = ((const u8 *)lbl_803DBC90)[i + 1];
+                p[0] = ((const u8 *)IzZenkakuAsciiTable)[i];
+                p[1] = ((const u8 *)IzZenkakuAsciiTable)[i + 1];
                 p += 2;
             } else if ((u8)(c + 0x60) <= 0x3F) {
                 i = (c - 0xA0) * 2;
-                p[0] = ((const u8 *)lbl_803DBD54)[i];
-                p[1] = ((const u8 *)lbl_803DBD54)[i + 1];
+                p[0] = ((const u8 *)IzZenkakuKanaTable)[i];
+                p[1] = ((const u8 *)IzZenkakuKanaTable)[i + 1];
                 p += 2;
             } else {
                 *p = c;
@@ -3142,7 +3142,7 @@ void *IzStrIter_vtbl[3] = {
 };  /* 0x80439F84 size 0xC */
 
 const StrPool803DBC58 lbl_803DBC58 = { "task system must not be 0.\n", "task parent must not be 0.\n" };  /* 0x803DBC58 size 0x38 */
-const u32 lbl_803DBC90[49] = {
+const u32 IzZenkakuAsciiTable[49] = {
     0x81408149, 0x81688194, 0x81908193, 0x81958166, 0x8169816A, 0x8196817B, 0x8143817C, 0x8144815E,
     0x824F8250, 0x82518252, 0x82538254, 0x82558256, 0x82578258, 0x81468147, 0x81838181, 0x81848148,
     0x81978260, 0x82618262, 0x82638264, 0x82658266, 0x82678268, 0x8269826A, 0x826B826C, 0x826D826E,
@@ -3151,7 +3151,7 @@ const u32 lbl_803DBC90[49] = {
     0x82908291, 0x82928293, 0x82948295, 0x82968297, 0x82988299, 0x829A816F, 0x81628170, 0x8160815F,
     0
 };  /* 0x803DBC90 size 0xC4 */
-const u32 lbl_803DBD54[33] = {
+const u32 IzZenkakuKanaTable[33] = {
     0x81408142, 0x81758176, 0x81418145, 0x83928340, 0x83428344, 0x83468348, 0x83838385, 0x83878362,
     0x815B8341, 0x83438345, 0x83478349, 0x834A834C, 0x834E8350, 0x83528354, 0x83568358, 0x835A835C,
     0x835E8360, 0x83638365, 0x83678369, 0x836A836B, 0x836C836D, 0x836E8371, 0x83748377, 0x837A837D,

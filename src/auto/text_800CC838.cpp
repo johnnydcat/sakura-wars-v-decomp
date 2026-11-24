@@ -176,7 +176,7 @@ SysExplanation *p;
 s32 i;
 SysExplanation *q;
 s32 j;
-Obj803DFE00V *obj;
+GnkTaskV *obj;
 for(i=0,p=(SysExplanation *)((u8*)arg0);i<11;i++,p = (SysExplanation *)&p->f4) {
 obj=p->f4C;
 if(obj) { delete obj; p->f4C=0; }
@@ -192,7 +192,7 @@ if(obj) { delete obj; arg0->f78=0; }
 if(arg0->f80) {
 while(!HyTexture_IsReady(arg0->f80))
 OSSleepTicks((s64)5*((*(u32*)0x800000F8/4)/1000));
-((Obj803DFE00V *)arg0->f80)->m803ABC68();
+((GnkTaskV *)arg0->f80)->m803ABC68();
 arg0->f80=0;
 }
 if(arg0->f3C) {
@@ -206,7 +206,7 @@ arg0->f4&=0xFFFF0000;
 
 void SysExplanation_Phase2Pre(SysExplanation *arg0) {
 extern T_800CC838_1 *gGnkPads[4];
-Obj803DFE00V *p; u32 flags; f32 dt;
+GnkTaskV *p; u32 flags; f32 dt;
 void *GnkTask_New(s32); void *GnkNew(s32);
 void *HyTexture_ctor(void*,s32,s32);
 M2C_UNK SysRequestAdvSE(s32,s32,s32);
@@ -224,8 +224,8 @@ if(arg0->f7C) {
 arg0->f7C->m800074F8();
 arg0->f7C=0;
 }
-p=(Obj803DFE00V *)GnkTask_New(0x168);
-if(p) p=(Obj803DFE00V *)GnuFile_ctor(p,(s32)arg0,(s32)lbl_803B9E10,lbl_803ECCD8[arg0->f38],1,0,0);
+p=(GnkTaskV *)GnkTask_New(0x168);
+if(p) p=(GnkTaskV *)GnuFile_ctor(p,(s32)arg0,(s32)lbl_803B9E10,lbl_803ECCD8[arg0->f38],1,0,0);
 arg0->f7C=p;
 arg0->f34++;
 case 1:
@@ -236,10 +236,10 @@ GnkTagErrorf((s32)arg0,(void *)lbl_803B9E24); goto failed;
 }
 arg0->f34++;
 case 2:
-p=(Obj803DFE00V *)arg0->f80;
+p=(GnkTaskV *)arg0->f80;
 if(!p) {
-p=(Obj803DFE00V *)GnkNew(0x48);
-if(p) { GnuFile *file=(GnuFile *)arg0->f7C; p=(Obj803DFE00V *)(HyTexture_ctor(p,file->f48,0)); }
+p=(GnkTaskV *)GnkNew(0x48);
+if(p) { GnuFile *file=(GnuFile *)arg0->f7C; p=(GnkTaskV *)(HyTexture_ctor(p,file->f48,0)); }
 arg0->f80=(HyTexture *)p;
 break;
 }

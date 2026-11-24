@@ -10,11 +10,11 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* S8006C970: first parameter of MrsDebugGamma_ResetEntry */
-#define S8006C970_MEMBERS \
+/* T_MrsDebugGamma_ResetEntry_arg0: first parameter of MrsDebugGamma_ResetEntry */
+#define T_MrsDebugGamma_ResetEntry_arg0_MEMBERS \
     u8 p0[0x120]; \
     s32 f120;
-typedef struct S8006C970 { S8006C970_MEMBERS } S8006C970;
+typedef struct T_MrsDebugGamma_ResetEntry_arg0 { T_MrsDebugGamma_ResetEntry_arg0_MEMBERS } T_MrsDebugGamma_ResetEntry_arg0;
 /* S8006CC90: first parameter of fn_8006CC90 */
 typedef struct S8006CC90 {
     struct S8006CC90_f0 *f0;
@@ -31,10 +31,10 @@ typedef struct MrsDebugPlaneList { MrsDebugPlaneList_MEMBERS } MrsDebugPlaneList
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
 typedef struct S8006CC90_f0 S8006CC90_f0;
-typedef struct T_fn_8006B8CC_obj T_fn_8006B8CC_obj;
-typedef struct T_fn_8006BA14_item T_fn_8006BA14_item;
-typedef struct T_fn_8006BA14_item_fA8 T_fn_8006BA14_item_fA8;
-typedef struct T_fn_8006E780_o T_fn_8006E780_o;
+typedef struct T_MrsDebugPlane_Phase3Pre_obj T_MrsDebugPlane_Phase3Pre_obj;
+typedef struct T_MrsDebugPlaneFace_Phase2Pre_item T_MrsDebugPlaneFace_Phase2Pre_item;
+typedef struct T_MrsDebugPlaneFace_Phase2Pre_item_fA8 T_MrsDebugPlaneFace_Phase2Pre_item_fA8;
+typedef struct T_MrsDebugScene_Phase3Pre_o T_MrsDebugScene_Phase3Pre_o;
 typedef struct Obj803E71D0_f38 {
     u8 p0[0x8];
     void *f8;
@@ -49,35 +49,35 @@ typedef struct Obj803E71D0_f38 {
     s32 f34;
     s32 f38;
     u8 p3C[0x7C];
-    struct T_fn_8006E780_o *fB8;
+    struct T_MrsDebugScene_Phase3Pre_o *fB8;
 } Obj803E71D0_f38;
 #define S8006CC90_f0_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
 struct S8006CC90_f0 { S8006CC90_f0_MEMBERS };
-#define T_fn_8006B8CC_obj_MEMBERS \
+#define T_MrsDebugPlane_Phase3Pre_obj_MEMBERS \
     u8 p0[0x94]; \
     s32 f94; \
     s32 f98; \
     u32 f9C;
-struct T_fn_8006B8CC_obj { T_fn_8006B8CC_obj_MEMBERS };
-#define T_fn_8006BA14_item_MEMBERS \
+struct T_MrsDebugPlane_Phase3Pre_obj { T_MrsDebugPlane_Phase3Pre_obj_MEMBERS };
+#define T_MrsDebugPlaneFace_Phase2Pre_item_MEMBERS \
     u8 p0[0xA0]; \
     s32 fA0; \
     u8 pA4[0x4]; \
-    struct T_fn_8006BA14_item_fA8 *fA8; \
+    struct T_MrsDebugPlaneFace_Phase2Pre_item_fA8 *fA8; \
     s32 fAC; \
     u8 pB0[0x4]; \
     struct GnkDebugMenuBase *fB4;
-struct T_fn_8006BA14_item { T_fn_8006BA14_item_MEMBERS };
-#define T_fn_8006BA14_item_fA8_MEMBERS \
+struct T_MrsDebugPlaneFace_Phase2Pre_item { T_MrsDebugPlaneFace_Phase2Pre_item_MEMBERS };
+#define T_MrsDebugPlaneFace_Phase2Pre_item_fA8_MEMBERS \
     u8 p0[0x74]; \
     u32 f74; \
     u32 f78; \
     u32 f7C; \
     u32 f80;
-struct T_fn_8006BA14_item_fA8 { T_fn_8006BA14_item_fA8_MEMBERS };
-typedef struct T_fn_8006E780_o {
+struct T_MrsDebugPlaneFace_Phase2Pre_item_fA8 { T_MrsDebugPlaneFace_Phase2Pre_item_fA8_MEMBERS };
+typedef struct T_MrsDebugScene_Phase3Pre_o {
     u8 p0[0x14];
     u8 f14[0x88];
     f32 f9C;
@@ -90,7 +90,7 @@ typedef struct T_fn_8006E780_o {
     f32 fC0;
     u8 pC4[0x10];
     s32 fD4;
-} T_fn_8006E780_o;
+} T_MrsDebugScene_Phase3Pre_o;
 /* Obj803E7A88: vtable lbl_803E7A88 (auto/text_8006B620.c) */
 #define Obj803E7A88_MEMBERS
 
@@ -112,7 +112,7 @@ extern s32 gAbkWorkHeap;
 typedef struct Names8006C694 { const char *names[6]; } Names8006C694;
 typedef struct Params8006C694 { u32 kind; f32 values[6]; u32 flags; } Params8006C694;
 typedef struct FloatValue8006C694 { f32 value; s32 type; } FloatValue8006C694;
-extern const Names8006C694 lbl_803B84C0;
+extern const Names8006C694 MrsDebugGammaEntryNames;
 extern const Params8006C694 lbl_803B84D8;
 
 typedef struct Node8006CA80 { void *vtable; s32 kind; void *str; union { s32 integer; f32 real; } value; s32 type; void *name; } Node8006CA80;
@@ -172,7 +172,7 @@ M2C_UNK GnkTask_Delete(void *);
 
 void MrsScene_SetPalette(void *, void *);
 void MrsDebugGamma_SetEntry(MrsDebugGamma *, s32, f32 *);
-void MrsDebugGamma_ResetEntry(S8006C970 *, s32, M2C_UNK);
+void MrsDebugGamma_ResetEntry(T_MrsDebugGamma_ResetEntry_arg0 *, s32, M2C_UNK);
 extern const Params8006C694 lbl_803B8460;
 extern const Params8006C694 lbl_803B8480;
 extern const Params8006C694 lbl_803B84A0;
@@ -279,7 +279,7 @@ char lbl_8056EEA0[8] = " Param4";
 char lbl_8056EEA8[8] = " Param5";
 char lbl_8056EEB0[8] = " Param6";
 char lbl_8056EEB8[6] = " INIT";
-char lbl_803E773C[0x6C] = { 0x4E, 0x43, 0x20, 0x25, 0x64, 0x2C, 0x25, 0x64, 0x00, 0x00, 0x00, 0x00, 0x41, 0x4C, 0x4C, 0x2D, 0x47, 0x41, 0x4D, 0x4D, 0x41, 0x20, 0x00, 0x00, 0x52, 0x2D, 0x47, 0x41, 0x4D, 0x4D, 0x41, 0x20, 0x20, 0x20, 0x00, 0x00, 0x47, 0x2D, 0x47, 0x41, 0x4D, 0x4D, 0x41, 0x20, 0x20, 0x20, 0x00, 0x00, 0x42, 0x2D, 0x47, 0x41, 0x4D, 0x4D, 0x41, 0x20, 0x20, 0x20, 0x00, 0x00, 0x41, 0x4C, 0x4C, 0x2D, 0x42, 0x52, 0x49, 0x47, 0x48, 0x54, 0x00, 0x00, 0x52, 0x2D, 0x42, 0x52, 0x49, 0x47, 0x48, 0x54, 0x20, 0x20, 0x00, 0x00, 0x47, 0x2D, 0x42, 0x52, 0x49, 0x47, 0x48, 0x54, 0x20, 0x20, 0x00, 0x00, 0x42, 0x2D, 0x42, 0x52, 0x49, 0x47, 0x48, 0x54, 0x20, 0x20, 0x00, 0x00 };
+char MrsDebugPlaneStrings[0x6C] = { 0x4E, 0x43, 0x20, 0x25, 0x64, 0x2C, 0x25, 0x64, 0x00, 0x00, 0x00, 0x00, 0x41, 0x4C, 0x4C, 0x2D, 0x47, 0x41, 0x4D, 0x4D, 0x41, 0x20, 0x00, 0x00, 0x52, 0x2D, 0x47, 0x41, 0x4D, 0x4D, 0x41, 0x20, 0x20, 0x20, 0x00, 0x00, 0x47, 0x2D, 0x47, 0x41, 0x4D, 0x4D, 0x41, 0x20, 0x20, 0x20, 0x00, 0x00, 0x42, 0x2D, 0x47, 0x41, 0x4D, 0x4D, 0x41, 0x20, 0x20, 0x20, 0x00, 0x00, 0x41, 0x4C, 0x4C, 0x2D, 0x42, 0x52, 0x49, 0x47, 0x48, 0x54, 0x00, 0x00, 0x52, 0x2D, 0x42, 0x52, 0x49, 0x47, 0x48, 0x54, 0x20, 0x20, 0x00, 0x00, 0x47, 0x2D, 0x42, 0x52, 0x49, 0x47, 0x48, 0x54, 0x20, 0x20, 0x00, 0x00, 0x42, 0x2D, 0x42, 0x52, 0x49, 0x47, 0x48, 0x54, 0x20, 0x20, 0x00, 0x00 };
 char lbl_803E77A8[13] = "Red   Gamma ";
 char lbl_803E77B8[13] = "Green Gamma ";
 char lbl_803E77C8[13] = "Blue  Gamma ";
@@ -351,14 +351,14 @@ void MrsDebugPlane_Phase3Pre(MrsDebugPlane *arg0) {
  s32 MrsGetUnit(s32);
  void *MrsScene_FindPlane(s32,s32);
  s32 id;
- T_fn_8006B8CC_obj *obj;
+ T_MrsDebugPlane_Phase3Pre_obj *obj;
  Obj803E71D0_f38 *p;
  id=MrsGetUnit(0x105);
  if(id && fn_80064378(arg0)) {
  GnkDebugMenuBase_DrawName(arg0);
- obj=(T_fn_8006B8CC_obj *)MrsScene_FindPlane(id,arg0->fF4);
+ obj=(T_MrsDebugPlane_Phase3Pre_obj *)MrsScene_FindPlane(id,arg0->fF4);
  if(obj) {
- if(obj->f9C==1) GnkDebugMenuBase_Printf(arg0,lbl_803E773C,obj->f94,obj->f98);
+ if(obj->f9C==1) GnkDebugMenuBase_Printf(arg0,MrsDebugPlaneStrings,obj->f94,obj->f98);
  else GnkDebugMenuBase_Printf(arg0,lbl_8056EDA4,obj->f94);
  } else GnkDebugMenuBase_Printf(arg0,lbl_8056EDAC);
  p=arg0->f38;
@@ -384,13 +384,13 @@ void MrsDebugPlaneFace_Phase2Pre(MrsDebugPlaneFace *arg0) {
  void *MrsPlane_GetFirstLayer(void*,s32);
  void *MrsPlane_GetNextLayer(void*,void*,s32);
  void IzTask_Phase2Pre(void*);
- void *group; s32 handle; T_fn_8006BA14_item *item; T_fn_8006BA14_item_fA8 *data;
+ void *group; s32 handle; T_MrsDebugPlaneFace_Phase2Pre_item *item; T_MrsDebugPlaneFace_Phase2Pre_item_fA8 *data;
  handle=MrsGetUnit(0x105);
  if(handle) {
  if(((u32)arg0->fF8)!=((u32)arg0->fF4)) {
  group=MrsScene_FindPlane(handle,arg0->fF8);
  if(group) {
- for(item=(T_fn_8006BA14_item *)MrsPlane_GetFirstLayer(group,-1);item;item=(T_fn_8006BA14_item *)MrsPlane_GetNextLayer(group,item,-1)) {
+ for(item=(T_MrsDebugPlaneFace_Phase2Pre_item *)MrsPlane_GetFirstLayer(group,-1);item;item=(T_MrsDebugPlaneFace_Phase2Pre_item *)MrsPlane_GetNextLayer(group,item,-1)) {
  item->fAC=0;
  data=item->fA8;
  data->f74=(data->f74&0xFFFFFF00)|0xFF;
@@ -404,12 +404,12 @@ void MrsDebugPlaneFace_Phase2Pre(MrsDebugPlaneFace *arg0) {
  group=MrsScene_FindPlane(handle,arg0->fF4);
  if(group) {
  arg0->f100=0;
- for(item=(T_fn_8006BA14_item *)MrsPlane_GetFirstLayer(group,-1);item;item=(T_fn_8006BA14_item *)MrsPlane_GetNextLayer(group,item,-1)) {
+ for(item=(T_MrsDebugPlaneFace_Phase2Pre_item *)MrsPlane_GetFirstLayer(group,-1);item;item=(T_MrsDebugPlaneFace_Phase2Pre_item *)MrsPlane_GetNextLayer(group,item,-1)) {
  if(item->fA0==2) ++arg0->f100;
  }
  IzTask_Phase2Pre(arg0);
  arg0->f100=0;
- for(item=(T_fn_8006BA14_item *)MrsPlane_GetFirstLayer(group,-1);item;item=(T_fn_8006BA14_item *)MrsPlane_GetNextLayer(group,item,-1)) {
+ for(item=(T_MrsDebugPlaneFace_Phase2Pre_item *)MrsPlane_GetFirstLayer(group,-1);item;item=(T_MrsDebugPlaneFace_Phase2Pre_item *)MrsPlane_GetNextLayer(group,item,-1)) {
  if(item->fA0==2) {
  if(arg0->fF0==arg0->f100) {
  item->fAC=1;
@@ -664,7 +664,7 @@ void MrsDebugGamma_SetEntry(MrsDebugGamma *arg0, s32 arg1, f32 *arg2) {
     handle=MrsGetUnit(0x105);
     if(handle) {
         node=(Node8006CA80*)IzHslElement_GetChild(MrsDebugGamma_GetEntry(arg0,arg1),0);
-        *(Names8006C694Words *)&names = *(Names8006C694Words *)&lbl_803B84C0;
+        *(Names8006C694Words *)&names = *(Names8006C694Words *)&MrsDebugGammaEntryNames;
         value=arg2; namep=names.names;
         for(i=0;i<6;i++,value++,namep++) {
             f32 v=*value; node->kind=kind; node->type=type; node->value.real=v;
@@ -696,7 +696,7 @@ void MrsDebugGamma_SetEntry(MrsDebugGamma *arg0, s32 arg1, f32 *arg2) {
     }
 }
 
-void MrsDebugGamma_ResetEntry(S8006C970 *arg0, s32 arg1, M2C_UNK arg_sp0) {
+void MrsDebugGamma_ResetEntry(T_MrsDebugGamma_ResetEntry_arg0 *arg0, s32 arg1, M2C_UNK arg_sp0) {
 void MrsDebugGamma_SetEntry(MrsDebugGamma *, s32, f32 *);
 s32 IzHslValue_GetInt(void *);
 f32 IzHslValue_GetFloat(s32);
@@ -844,8 +844,8 @@ static SelOpt8006EDB4 sMode8006EDB4[8] = {
     SelOpt8006EDB4("Mono-Alpha", 6),
 };
 #pragma pop
-s32 lbl_8056FDF8 = 0;
-s32 lbl_8056FDFC = 0;  /* .sbss tail 0x8056FDFC (counter used by text_80076DB4.c) */
+s32 gMrsGrFileType = 0;
+s32 gMrsGrLoaderReadCount = 0;  /* .sbss tail 0x8056FDFC (counter used by text_80076DB4.c) */
 
 #pragma push
 void *MrsDebugScene_ctor(MrsDebugScene *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -861,10 +861,10 @@ VAt10_8006CD08 *obj;
 obj = (VAt10_8006CD08 *)GnkTask_New(0x140);
 if (obj) obj = (VAt10_8006CD08 *)GnkDebugMenuSelect_ctor2(obj, (s32) arg0, -0x4E6A, (s32) &lbl_8056EDD0, (const Unk80065930 *)sGrid8006EDB4, 2, 1);
 arg0->f15C_p = obj;
-if (lbl_8056FDF8 == 0) {
+if (gMrsGrFileType == 0) {
 a0[0] = 0; a0[1] = 1;
 obj->v16(a0);
-} else if (lbl_8056FDF8 == 1) {
+} else if (gMrsGrFileType == 1) {
 a1[0] = 1; a1[1] = 1;
 obj->v16(a1);
 }
@@ -1111,7 +1111,7 @@ s32 set23[2];
 s32 set24[2];
 s32 set25[2];
 s32 set26[2];
- extern s32 lbl_8056FDF8;
+ extern s32 gMrsGrFileType;
  s32 first;
  s32 *color;
  f32 *out;
@@ -1201,7 +1201,7 @@ case 24:case 25:
  s32 c,b,a;a=0;b=0;c=sum;MrsUnit_PostCommand3((s32)manager,0x1051003,&c,&b,&a);
  f32 f;s32 e,d;d=0;e=2;f=1.0f;MrsUnit_PostCommand3((s32)manager,0x1051002,&f,&e,&d);MrsUnit_PostCommand0((s32)manager,0x1051005);
  }break;
-case 26: {value70=((VValue *)arg0->f15C_p)->v13();s32 value=GnuValue_GetInt(&value70);lbl_8056FDF8=value;}break;
+case 26: {value70=((VValue *)arg0->f15C_p)->v13();s32 value=GnuValue_GetInt(&value70);gMrsGrFileType=value;}break;
 case 21:
  {value68=((VValue*)arg0->f148)->v13();s32 enabled=GnuValue_GetInt(&value68);if(enabled) manager->f4|=0x80;else manager->f4&=~0x80;}break;
 
@@ -1284,7 +1284,7 @@ void MrsDebugScene_Phase3Pre(MrsDebugScene *arg0) {
     GnkDebugMenuBase *self; struct P6E780 { s32 x, y; } s; struct P6E780 *ps=&s;
  f32 px,py;
  f32 ax,bx;
- T_fn_8006E780_o *o;
+ T_MrsDebugScene_Phase3Pre_o *o;
  Obj803E71D0_f38 *p;
  S80362BB0 *ctx;
  MrsDebugScene *q;
@@ -1294,7 +1294,7 @@ void MrsDebugScene_Phase3Pre(MrsDebugScene *arg0) {
  GnkDebugMenu_Phase3Pre(arg0);
  mgr=MrsGetUnit(0x105);
  if(mgr==0) return;
- o=(T_fn_8006E780_o *)0;
+ o=(T_MrsDebugScene_Phase3Pre_o *)0;
  self = arg0->f108;
  p=(Obj803E71D0_f38 *)MrsScene_FindPlane(mgr,self->fF4);
  if(p) o=p->fB8;
@@ -1451,7 +1451,7 @@ void *lbl_803E7A88[3] = { 0, 0, (void *)fn_8006BE90 };
 extern const Params8006C694 lbl_803B8460 = { 1, { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }, 0 };
 extern const Params8006C694 lbl_803B8480 = { 1, { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f }, 0 };
 extern const Params8006C694 lbl_803B84A0 = { 1, { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }, 0 };
-extern const Names8006C694 lbl_803B84C0 = { { lbl_803E77A8, lbl_803E77B8, lbl_803E77C8, lbl_803E77D8, lbl_803E77E8, lbl_803E77F8 } };
+extern const Names8006C694 MrsDebugGammaEntryNames = { { lbl_803E77A8, lbl_803E77B8, lbl_803E77C8, lbl_803E77D8, lbl_803E77E8, lbl_803E77F8 } };
 extern const Params8006C694 lbl_803B84D8 = { 1, { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }, 0 };
 
 } /* extern "C" */

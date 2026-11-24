@@ -291,7 +291,7 @@ void *SlgEnvCtrl_ctor(SlgEnvCtrl *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
  M2C_UNK GnkPrintf(const char *,...);
  M2C_UNK GnkErrorf(char *,...);
  
- extern const struct Pool_lbl_803C24F0 lbl_803C24F0;
+ extern const struct Pool_lbl_803C24F0 SlgEnvCtrlStrings;
  
  s32 spC,sp8;
  void *p;
@@ -328,11 +328,11 @@ void *SlgEnvCtrl_ctor(SlgEnvCtrl *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
  arg0->f64 = (s32)q;
  if(q) {
  arg0->f4|=0x20000000;
- GnkPrintf(lbl_803C24F0.s0);
+ GnkPrintf(SlgEnvCtrlStrings.s0);
  return arg0;
  }
  }
- GnkErrorf((char *)lbl_803C24F0.s1C);
+ GnkErrorf((char *)SlgEnvCtrlStrings.s1C);
  arg0->f4|=0x40000000;
  return arg0;
 }
@@ -376,7 +376,7 @@ void * SlgWorkRef_dtor(void *arg0, s32 arg1);
 
 extern const s32 SlgEnvCtrlEnvEnableTable[2][4] = { { 1, 1, 1, 1 }, { 1, 1, 1, 1 } }; /* used by text_8019A698 */
 
-extern const struct Pool_lbl_803C24F0 lbl_803C24F0 = {
+extern const struct Pool_lbl_803C24F0 SlgEnvCtrlStrings = {
     "[SLG][EnvCtrl] Initialized.",
     "[Error][SLG][EnvCtrl] Fail in initialization.\0\0\0\0\0\0"
 };

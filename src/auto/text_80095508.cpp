@@ -21,25 +21,25 @@ typedef struct MrsUnitManager_f94 {
     MrsUnitManager_f94 *fC;
 } MrsUnitManager_f94;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8009598C_str T_fn_8009598C_str;
-typedef struct T_fn_80095C58_obj T_fn_80095C58_obj;
-#define T_fn_8009598C_str_MEMBERS \
+typedef struct T_MrsUnitManager_SaveHsl_str T_MrsUnitManager_SaveHsl_str;
+typedef struct T_MrsUnitManager_ResumeUnits_obj T_MrsUnitManager_ResumeUnits_obj;
+#define T_MrsUnitManager_SaveHsl_str_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-struct T_fn_8009598C_str { T_fn_8009598C_str_MEMBERS };
-#define T_fn_80095C58_obj_MEMBERS \
+struct T_MrsUnitManager_SaveHsl_str { T_MrsUnitManager_SaveHsl_str_MEMBERS };
+#define T_MrsUnitManager_ResumeUnits_obj_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
-struct T_fn_80095C58_obj { T_fn_80095C58_obj_MEMBERS };
+struct T_MrsUnitManager_ResumeUnits_obj { T_MrsUnitManager_ResumeUnits_obj_MEMBERS };
 /* S80095848: first parameter of MrsUnitManager_FindUnit */
-#define S80095848_MEMBERS
+#define T_MrsUnitManager_FindUnit_arg0_MEMBERS
 typedef struct { u32 a, b, c; } Ptmf_80095D3C;
 /* one command of the table MrsUnitManager_CommandTable: id, name, handler (pointer to member, filled in by the static initialiser MrsUnitManager_SInit) */
 typedef struct { u32 id; u32 name; Ptmf_80095D3C fn; } Ent_80095D3C;
 extern const Ent_80095D3C MrsUnitManager_CommandTable[4];
 extern u32 lbl_803EAB98[];
 extern u32 lbl_803EABAC[];
-extern u32 lbl_803EABC8[];
+extern u32 MrsUnitManagerStrings[];
 extern u32 lbl_803EABF8[];
 extern u32 lbl_803EAC08[];
 extern u32 MrsUnitManager_vtbl[];
@@ -190,7 +190,7 @@ s32 MrsUnitManager_FindUnit(MrsUnitManager *arg0, u32 arg1) {
             }
         }
     }
-    GnkErrorf((char *)lbl_803EABC8);
+    GnkErrorf((char *)MrsUnitManagerStrings);
     return 0;
 }
 
@@ -229,14 +229,14 @@ void MrsUnitManager_SaveHsl(MrsUnitManager *arg0, s32 arg1, s8 *arg2) {
  Event9598C *data;
  MrsUnitManager_f94 *node;
  s32 i;
- T_fn_8009598C_str *str;
+ T_MrsUnitManager_SaveHsl_str *str;
  void *res;
  s32 len;
  MrsUnitV *obj;
  data = (Event9598C *)IzHslElement_AddChild(arg1);
  data->unk4=1;
  data->unk10=2;
- str=(T_fn_8009598C_str *)data->str;
+ str=(T_MrsUnitManager_SaveHsl_str *)data->str;
  if(str != NULL) { if(--str->f8==0) IzFree(str,0); }
  if(arg2 != NULL && *arg2 != 0) {
  len=strlen(arg2);
@@ -298,11 +298,11 @@ void MrsUnitManager_PauseUnits(MrsUnitManager *arg0, u16 *arg1, s32 arg2) {
     s32 MrsUnitManager_FindUnit(MrsUnitManager *, u32);
     u16 *p;
     s32 i;
-    T_fn_80095C58_obj *obj;
+    T_MrsUnitManager_ResumeUnits_obj *obj;
 
     p = arg1;
     for (i = 0; i < arg2; i++) {
-        obj = (T_fn_80095C58_obj *)MrsUnitManager_FindUnit(arg0, *p);
+        obj = (T_MrsUnitManager_ResumeUnits_obj *)MrsUnitManager_FindUnit(arg0, *p);
         if (obj != NULL) {
             obj->f18 |= 0x0EF08000;
         }
@@ -315,12 +315,12 @@ void MrsUnitManager_ResumeUnits(MrsUnitManager *arg0, u16 *arg1, s32 arg2) {
     u32 mask;
     u16 *p;
     s32 i;
-    T_fn_80095C58_obj *obj;
+    T_MrsUnitManager_ResumeUnits_obj *obj;
 
     mask = 0xF10F7FFF;
     p = arg1;
     for (i = 0; i < arg2; i++) {
-        obj = (T_fn_80095C58_obj *)MrsUnitManager_FindUnit(arg0, *p);
+        obj = (T_MrsUnitManager_ResumeUnits_obj *)MrsUnitManager_FindUnit(arg0, *p);
         if (obj != NULL) {
             obj->f18 &= mask;
         }
@@ -385,7 +385,7 @@ extern void MrsUnitManager_stop();
 __declspec(section ".data") const Ent_80095D3C MrsUnitManager_CommandTable[4] = { { 0x1, (u32)&lbl_8056F468 }, { 0x2, (u32)&lbl_8056F470 }, { 0x3, (u32)&lbl_8056F478 }, { 0x0, (u32)&lbl_8056F480 } };
 __declspec(section ".data") u32 lbl_803EAB98[0x5] = { 0x5B414456, 0x20554E49, 0x54205354, 0x41545553, 0x5D000000 };
 __declspec(section ".data") u32 lbl_803EABAC[0x7] = { 0x4661696C, 0x20496E69, 0x74204D72, 0x73556E69, 0x744D616E, 0x61676572, 0x0 };
-__declspec(section ".data") u32 lbl_803EABC8[0xC] = { 0x556E6974, 0x20496420, 0x6E6F7420, 0x666F756E, 0x64000000, 0x556E6974, 0x204E756D, 0x62657220, 0x6F757420, 0x6F662072, 0x616E6765, 0x0 };
+__declspec(section ".data") u32 MrsUnitManagerStrings[0xC] = { 0x556E6974, 0x20496420, 0x6E6F7420, 0x666F756E, 0x64000000, 0x556E6974, 0x204E756D, 0x62657220, 0x6F757420, 0x6F662072, 0x616E6765, 0x0 };
 __declspec(section ".data") u32 lbl_803EABF8[0x4] = { 0x696C6C65, 0x67616C20, 0x6E616D65, 0x0 };
 __declspec(section ".data") u32 lbl_803EAC08[0x4] = { 0x6E6F7420, 0x666F756E, 0x64000000, 0x0 };
 __declspec(section ".data") u32 MrsUnitManager_vtbl[0x10] = { 0x0, 0x0, (u32)MrsUnitManager_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsUnitManager_SaveHsl, (u32)MrsUnit_PrintStatus };

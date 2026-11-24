@@ -218,7 +218,7 @@ void GnkDebugMenuBase_Printf(GnkDebugMenuBase *arg0, void *fmt, ...) {
     GnkDebugMenuBase_DrawText(arg0, x + blk->fC * blk->f44, blk->f1C, buf);
 }
 
-void fn_80063FF4(GnkDebugMenuBase *arg0, const char *arg1) {
+void GnkDebugMenuBase_PrintLine(GnkDebugMenuBase *arg0, const char *arg1) {
 void IzDbgPrint(f32,f32,const char *,...);
 u32 strlen(const char *);
 

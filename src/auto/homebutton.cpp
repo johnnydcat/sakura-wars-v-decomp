@@ -108,7 +108,7 @@ extern "C" {
     s32 f2FCC; \
     u32 f2FD0;
 typedef struct S80017D64 { S80017D64_MEMBERS } S80017D64;
-/* S80018CE8: first parameter of fn_80018CE8, pointer type inferred from use (tinf): GnkHbm_MovePointerByClassicDpad:arg1 */
+/* S80018CE8: first parameter of GnkHbm_MovePointerByClassicStick, pointer type inferred from use (tinf): GnkHbm_MovePointerByClassicDpad:arg1 */
 #define S80018CE8_MEMBERS \
     f32 f0; \
     f32 f4;
@@ -129,7 +129,7 @@ typedef struct S800182E4_temp_r3 { S800182E4_temp_r3_MEMBERS } S800182E4_temp_r3
 #include "cls/IzPadClient.h"
 /* pointee structs (pointer analysis, s58) */
 
-s32 fn_800194F4(void);
+s32 GnkHbmUnblock(void);
 
 s32 GnkNew(s32);
 
@@ -605,7 +605,7 @@ void GnkHbm_Draw(S80017D64 *arg0);
 
 void GnkHbm_Draw(S80017D64 *arg0) {
     M2C_UNK GnkHbm_SetupGX();
-    void fn_8001906C(S80017D64 *, u8);
+    void GnkHbm_DrawIcon(S80017D64 *, u8);
     M2C_UNK HBMDraw();
     if ((s32) arg0->f2F68 != 0) {
         GnkHbm_SetupGX();
@@ -614,14 +614,14 @@ void GnkHbm_Draw(S80017D64 *arg0) {
     }
     if (((s32) arg0->f2F90 != 0) && ((s32) arg0->f2F74 != 0) && ((s32) arg0->f2F70 != 0)) {
         GnkHbm_SetupGX();
-        fn_8001906C(arg0, arg0->f2F80);
+        GnkHbm_DrawIcon(arg0, arg0->f2F80);
     }
 }
 
 void GnkHbm_Start(S80017D64 *arg0);
 
 void GnkHbm_Start(S80017D64 *arg0) {
-    void fn_80018B24(S80017D64 *);
+    void GnkHbm_InitControllerData(S80017D64 *);
     M2C_UNK GnkHbm_SetAspect(S80017D64 *, s32, s32);
     M2C_UNK HBMInit();
     M2C_UNK HBMSetAdjustFlag(s32);
@@ -633,7 +633,7 @@ void GnkHbm_Start(S80017D64 *arg0) {
     arg0->f50 = temp_r6 + 0xB0;
     arg0->f60 = temp_r6 + 0x160;
     arg0->f70 = temp_r6 + 0x210;
-    fn_80018B24(arg0);
+    GnkHbm_InitControllerData(arg0);
     GnkHbm_SetAspect(arg0, arg0->f2F84, arg0->f2F88);
     HBMInit();
     HBMSetAdjustFlag(1);
@@ -674,9 +674,9 @@ void GnkHbm_CreateSound(S80017D64 *arg0) {
     HBMCreateSound(arg0->f2FAC, arg0->f2FA8, size);
 }
 
-void fn_80018B24(S80017D64 *arg0);
+void GnkHbm_InitControllerData(S80017D64 *arg0);
 
-void fn_80018B24(S80017D64 *arg0) {
+void GnkHbm_InitControllerData(S80017D64 *arg0) {
     
     arg0->f44 = 0.0f;
     arg0->f48 = 0.0f;
@@ -727,7 +727,7 @@ void GnkHbm_ReadController(S80017D64 *arg0) {
     s32 WPADProbe(s32, s32 *);
     s32 KPADRead(s32, void *, s32);
     s32 GnkHbm_MovePointerByClassicDpad(s32, S80018CE8 *);
-    s32 fn_80018CE8(S80018CE8 *, V_fn_80018B60_p1_i_0x10__f40 *, f32, f32);
+    s32 GnkHbm_MovePointerByClassicStick(S80018CE8 *, V_fn_80018B60_p1_i_0x10__f40 *, f32, f32);
     void VISetBlack(s32);
     void VIFlush(void);
     void *memcpy(void *, const void *, unsigned long);
@@ -767,7 +767,7 @@ void GnkHbm_ReadController(S80017D64 *arg0) {
             V_fn_80018B60_p2_i_0xB0 *vV_fn_80018B60_p2_i_0xB0 = (V_fn_80018B60_p2_i_0xB0 *)(p2 + i * 0xB0);
             t = GnkHbm_MovePointerByClassicDpad(vV_fn_80018B60_p2_i_0xB0->f60,
                             (S80018CE8 *)(p3 + i * 0x10));
-            t2 = fn_80018CE8((S80018CE8 *)(p3 + i * 0x10),
+            t2 = GnkHbm_MovePointerByClassicStick((S80018CE8 *)(p3 + i * 0x10),
                              vV_fn_80018B60_p1_i_0x10->f40,
                              vV_fn_80018B60_p1_i_0x10->f40->f6C,
                              vV_fn_80018B60_p1_i_0x10->f40->f70);
@@ -807,9 +807,9 @@ f32 GnkHbmClampStick(f32 farg0, f32 farg1) {
     return var_f2;
 }
 
-s32 fn_80018CE8(S80018CE8 *arg0, V_fn_80018B60_p1_i_0x10__f40 *arg1, f32 farg0, f32 farg1);
+s32 GnkHbm_MovePointerByClassicStick(S80018CE8 *arg0, V_fn_80018B60_p1_i_0x10__f40 *arg1, f32 farg0, f32 farg1);
 
-s32 fn_80018CE8(S80018CE8 *arg0, V_fn_80018B60_p1_i_0x10__f40 *arg1, f32 farg0, f32 farg1) {
+s32 GnkHbm_MovePointerByClassicStick(S80018CE8 *arg0, V_fn_80018B60_p1_i_0x10__f40 *arg1, f32 farg0, f32 farg1) {
     f32 GnkHbmClampStick(f32, f32);
 
     f32 temp_f30;
@@ -895,9 +895,9 @@ GXSetCurrentMtx(3);
 }
 
 extern const u32 lbl_80570F50;
-void fn_8001906C(S80017D64 *arg0,u8 arg1);
+void GnkHbm_DrawIcon(S80017D64 *arg0,u8 arg1);
 
-void fn_8001906C(S80017D64 *arg0,u8 arg1) {
+void GnkHbm_DrawIcon(S80017D64 *arg0,u8 arg1) {
 M2C_UNK GXClearVtxDesc(void);
 M2C_UNK GXSetVtxAttrFmt(s32,s32,s32,s32,s32);
 M2C_UNK GXSetVtxDesc(s32,s32);
@@ -987,16 +987,16 @@ M2C_UNK GnkHbm_SetAspect(S80017D64 *arg0, s32 arg1, s32 arg2) {
 void GnkHbm_Reset(S80017D64 *arg0);
 
 void GnkHbm_Reset(S80017D64 *arg0) {
-    M2C_UNK fn_800194F4();
+    M2C_UNK GnkHbmUnblock();
     arg0->f2F64 = 0;
     arg0->f2F70 = 0;
     arg0->f2F68 = 0;
     arg0->f2F74 = 0;
-    fn_800194F4();
+    GnkHbmUnblock();
     arg0->f2F60 = 2;
 }
 
-void fn_80019320(S80019320 *arg0, s32 arg1) {
+void GnkHbm_SetIconEnable(S80019320 *arg0, s32 arg1) {
     arg0->f2F90 = arg1;
     if (arg1 != 0) {
         arg0->f2F70 = 1;

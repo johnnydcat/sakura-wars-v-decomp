@@ -646,12 +646,12 @@ extern "C" void GnkPrintf(void *, ...);
 extern "C" void SlgArmsInformation_Kill(SlgArmsInformation *arg0) {
  extern T_lbl_8056FF40 *gSlgPadSys;
  extern const StrPool_803BFFA0 SlgArmsInformationStrings;
- Obj803DFE00V *p;
+ GnkTaskV *p;
  DelChild *d;
- Obj803DFE00V *q;
+ GnkTaskV *q;
  s32 value;
  T_lbl_8056FF40_f4C *state;
- p=((Obj803DFE00V *)arg0->f368);
+ p=((GnkTaskV *)arg0->f368);
  if(p){p->m803ABC68();arg0->f368=0;}
  d=((DelChild *)arg0->f36C);
  if(d){delete d;arg0->f36C=0;}
@@ -663,12 +663,12 @@ extern "C" void SlgArmsInformation_Kill(SlgArmsInformation *arg0) {
  state->f30=(s32)state->f30;
  state->f34=value;
  }
- q=((Obj803DFE00V *)arg0->f198);
+ q=((GnkTaskV *)arg0->f198);
  if(q){delete q;arg0->f198=0;}
- p=((Obj803DFE00V *)arg0->f350);if(p){p->m800074F8();arg0->f350=0;}
-p=((Obj803DFE00V *)arg0->f354);if(p){p->m800074F8();arg0->f354=0;}
-p=((Obj803DFE00V *)arg0->f364);if(p){p->m803ABC68();arg0->f364=0;}
-p=((Obj803DFE00V *)arg0->f360);if(p){p->m800074F8();arg0->f360=0;}
+ p=((GnkTaskV *)arg0->f350);if(p){p->m800074F8();arg0->f350=0;}
+p=((GnkTaskV *)arg0->f354);if(p){p->m800074F8();arg0->f354=0;}
+p=((GnkTaskV *)arg0->f364);if(p){p->m803ABC68();arg0->f364=0;}
+p=((GnkTaskV *)arg0->f360);if(p){p->m800074F8();arg0->f360=0;}
  SlgArmsInformation_broadcastPageLeaveMsg(arg0,arg0->f48);
  {
  SoundIface *vSoundIface = (SoundIface *)(&arg0->vt34);
@@ -1435,13 +1435,13 @@ void SlgArmsInformation_setupPriority(SlgArmsInformation *);
  arg0->f4C=3;arg0->f54=0.0f;
  if(child){
 #pragma cplusplus on
- ((Obj803DFE00V*)child)->m800074F8();
+ ((GnkTaskV*)child)->m800074F8();
 #pragma cplusplus reset
 arg0->f350=NULL;}
  child=arg0->f354;
  if(child){
 #pragma cplusplus on
- ((Obj803DFE00V*)child)->m800074F8();
+ ((GnkTaskV*)child)->m800074F8();
 #pragma cplusplus reset
 arg0->f354=NULL;}
  }
@@ -1455,13 +1455,13 @@ arg0->f354=NULL;}
  child=arg0->f350;
  if(child && child->f4C==5){if(child){
 #pragma cplusplus on
- ((Obj803DFE00V*)child)->m800074F8();
+ ((GnkTaskV*)child)->m800074F8();
 #pragma cplusplus reset
 arg0->f350=NULL;}}
  child=arg0->f354;
  if(child && child->f4C==8){if(child){
 #pragma cplusplus on
- ((Obj803DFE00V*)child)->m800074F8();
+ ((GnkTaskV*)child)->m800074F8();
 #pragma cplusplus reset
 arg0->f354=NULL;}}
  if((u32)(arg0->f48-3)<=1 && (arg0->f4&2) && ((s32)arg0->f1B8[arg0->f344])){
@@ -1576,7 +1576,7 @@ void SlgArmsInformation_open(SlgArmsInformation *arg0) {
  obj=arg0->f350;
  if(obj) {
  #pragma cplusplus on
- ((Obj803DFE00V*)obj)->m800074F8();
+ ((GnkTaskV*)obj)->m800074F8();
  #pragma cplusplus reset
  arg0->f350=0;
  }
@@ -1602,7 +1602,7 @@ void SlgArmsInformation_open(SlgArmsInformation *arg0) {
  obj=arg0->f354;
  if(obj) {
  #pragma cplusplus on
- ((Obj803DFE00V*)obj)->m800074F8();
+ ((GnkTaskV*)obj)->m800074F8();
  #pragma cplusplus reset
  arg0->f354=0;
  }
@@ -2140,8 +2140,8 @@ extern "C" void fn_80151E18(SlgArmsInformation *arg0, void *arg1) {
         p->fF0 &= ~0x8000;
     }
     SlgArmsSprite_RemoveChildSprite(self->ctx[2], arg0->f198);
-    if (((Obj803DFE00V *)arg0->f198) != NULL) {
-        delete ((Obj803DFE00V *)arg0->f198);
+    if (((GnkTaskV *)arg0->f198) != NULL) {
+        delete ((GnkTaskV *)arg0->f198);
         arg0->f198 = 0;
     }
     arg0->f198 = (SlgArmsInfoCoop *)(SlgArmsSmallNCCreateInst(arg1, 0x81));
@@ -2329,10 +2329,10 @@ scene->f4C|=4;return 1;
 extern "C" void SlgArmsInformation_releaseModel(SlgArmsInformation *arg0) {
     extern T_lbl_8056FF88 *gSlgMain;
     extern T_lbl_8056FFC8 *gSlgRoot;
-    Obj803DFE00V *child;
+    GnkTaskV *child;
     T_lbl_8056FFC8_f6C *p;
 
-    child = ((Obj803DFE00V *)arg0->f368);
+    child = ((GnkTaskV *)arg0->f368);
     arg0->f4 &= ~2;
     if (child != NULL) {
         child->m803ABC68();
@@ -2363,7 +2363,7 @@ extern "C" void OSSleepTicks(u64);
 extern "C" s32 SlgUnits_FindById(void*,s32);
 extern "C" void *GnkTask_New(s32);
 extern "C" void *ArmsSysGetResourcePreLoad(s32);
-extern "C" void *fn_801550FC(void*,s32,void*);
+extern "C" void *Obj804023C0_ctor(void*,s32,void*);
 
 s32 SlgArmsInformation_createTexture(SlgArmsInformation *arg0) {
  extern T_lbl_8056FFBC *gSlgWork;
@@ -2391,7 +2391,7 @@ s32 SlgArmsInformation_createTexture(SlgArmsInformation *arg0) {
  if(!stream)return 0;
  while(!HyTexture_IsReady(arg0->f364))OSSleepTicks((u32)((*(u32*)0x800000F8/4)/1000000));
  obj=(Obj804023C0 *)GnkTask_New(0x5C);
- if(obj){SlgArmsInformation *p = arg0;if(arg0)p=(SlgArmsInformation *)(&arg0->vt34);obj=(Obj804023C0 *)fn_801550FC(obj,((s32)arg0),p);}
+ if(obj){SlgArmsInformation *p = arg0;if(arg0)p=(SlgArmsInformation *)(&arg0->vt34);obj=(Obj804023C0 *)Obj804023C0_ctor(obj,((s32)arg0),p);}
  arg0->f360=obj;
  if(!obj)return 0;
  obj->f4C=arg0->f364;
@@ -2409,15 +2409,15 @@ s32 SlgArmsInformation_createTexture(SlgArmsInformation *arg0) {
 
 extern "C" void SlgArmsInformation_releaseTexture(void *arg0) {
     SlgArmsInformation *self = (SlgArmsInformation *)arg0;
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
-    child = ((Obj803DFE00V *)self->f360);
+    child = ((GnkTaskV *)self->f360);
     self->f4 &= ~2;
     if (child != NULL) {
         child->m800074F8();
         self->f360 = NULL;
     }
-    child = ((Obj803DFE00V *)self->f364);
+    child = ((GnkTaskV *)self->f364);
     if (child != NULL) {
         child->m803ABC68();
         self->f364 = 0;
@@ -2431,7 +2431,7 @@ extern "C" void *AbkNew(s32);
 extern "C" void *AbkPlayer_ctor(void*,f32);
 extern "C" void AbkPlayer_Start(void*,void*,u32,s32,s32,s32);
 extern "C" u32 AbkData_GetChunkCount(void*);
-extern "C" u32 fn_8001FEB8(void*,u32);
+extern "C" u32 AbkData_GetChunkId(void*,u32);
 extern "C" s32 *SlgUnit_GetFieldData(void*);
 
 extern "C" void SlgArmsInformation_setupAbk(SlgArmsInformation *,struct ModelPose152F *,u32,u32);
@@ -2466,7 +2466,7 @@ IzMtx_Copy(arg0->f36C->f10_m,position);done=1;
 }else{
 if(!list)return 0;
 for(i=0;i<AbkData_GetChunkCount(list);i++){
-word=fn_8001FEB8(list,i);kindValue=(u8)(word>>16);high.v=word>>24;kind.v=kindValue;ok=0;
+word=AbkData_GetChunkId(list,i);kindValue=(u8)(word>>16);high.v=word>>24;kind.v=kindValue;ok=0;
 if((u16)word==(u16)item->f94){
 switch(arg0->f48){case 3:if(kind.v==0)ok=1;break;case 4:if(kind.v==2&&fn_801535BC(arg0,(S801C0EEC *)item))ok=1;else if(kind.v==1)ok=1;break;}
 if(ok){

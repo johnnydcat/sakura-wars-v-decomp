@@ -114,10 +114,10 @@ arg0->f64=0;
 
 void *SysStrap_dtor(SysStrap *arg0, s32 arg1) {
     
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0 != 0) {
-        child = (Obj803DFE00V *)arg0->f48;
+        child = (GnkTaskV *)arg0->f48;
         arg0->f10 = ((M2C_UNK *)SysStrap_vtbl);
         delete child;
         GnkMainHeapFree(arg0->f58, 0);

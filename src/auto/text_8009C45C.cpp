@@ -16,30 +16,30 @@ extern "C" {
     u8 pC[0x4]; \
     s32 f10;
 typedef struct T8009CC28_root { T8009CC28_root_MEMBERS } T8009CC28_root;
-/* S8009C748: first parameter of ScrInst_WriteFlag */
-#define S8009C748_MEMBERS \
+/* T_ScrInst_WriteFlag_arg0: first parameter of ScrInst_WriteFlag */
+#define T_ScrInst_WriteFlag_arg0_MEMBERS \
     u8 p0[0x294]; \
     s32 f294;
-typedef struct S8009C748 { S8009C748_MEMBERS } S8009C748;
-/* S8009D2B8: first parameter of ScrModuleTable_ctor, ScrModuleTable_Add */
-#define S8009D2B8_MEMBERS \
-    union { s32 f0; struct T_fn_8009D47C_e *f0e; }; \
+typedef struct T_ScrInst_WriteFlag_arg0 { T_ScrInst_WriteFlag_arg0_MEMBERS } T_ScrInst_WriteFlag_arg0;
+/* T_ScrModuleTable_ctor_arg0: first parameter of ScrModuleTable_ctor, ScrModuleTable_Add */
+#define T_ScrModuleTable_ctor_arg0_MEMBERS \
+    union { s32 f0; struct T_ScrModuleTable_Add_e *f0e; }; \
     s32 f4; \
     s32 f8; \
     s32 fC;
-typedef struct S8009D2B8 { S8009D2B8_MEMBERS } S8009D2B8;
-/* S8009D308: first parameter of ScrModuleTable_dtor, ScrModuleTable_Remove, ScrModuleTable_FindInstruction */
-#define S8009D308_MEMBERS \
-    struct T_fn_8009D47C_e *f0; \
+typedef struct T_ScrModuleTable_ctor_arg0 { T_ScrModuleTable_ctor_arg0_MEMBERS } T_ScrModuleTable_ctor_arg0;
+/* T_ScrModuleTable_dtor_arg0: first parameter of ScrModuleTable_dtor, ScrModuleTable_Remove, ScrModuleTable_FindInstruction */
+#define T_ScrModuleTable_dtor_arg0_MEMBERS \
+    struct T_ScrModuleTable_Add_e *f0; \
     s32 f4;
-typedef struct S8009D308 { S8009D308_MEMBERS } S8009D308;
+typedef struct T_ScrModuleTable_dtor_arg0 { T_ScrModuleTable_dtor_arg0_MEMBERS } T_ScrModuleTable_dtor_arg0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct ScrCoreInst_f2B0 ScrCoreInst_f2B0;
 typedef struct T_StrRef_release_obj T_StrRef_release_obj;
-typedef struct T_fn_8009C45C_arg1 T_fn_8009C45C_arg1;
-typedef struct T_fn_8009CC28_child T_fn_8009CC28_child;
-typedef struct T_fn_8009D47C_e T_fn_8009D47C_e;
-typedef struct T_fn_8009D47C_p T_fn_8009D47C_p;
+typedef struct T_ScrInst_Init_arg1 T_ScrInst_Init_arg1;
+typedef struct T_ScrInst_Save_child T_ScrInst_Save_child;
+typedef struct T_ScrModuleTable_Add_e T_ScrModuleTable_Add_e;
+typedef struct T_ScrModuleTable_Add_p T_ScrModuleTable_Add_p;
 #define ScrCoreInst_f2B0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; /* length */ \
@@ -51,7 +51,7 @@ struct ScrCoreInst_f2B0 { ScrCoreInst_f2B0_MEMBERS };
     s32 f8; /* reference count */ \
     char fC[4]; /* the characters */
 struct T_StrRef_release_obj { T_StrRef_release_obj_MEMBERS };
-#define T_fn_8009C45C_arg1_MEMBERS \
+#define T_ScrInst_Init_arg1_MEMBERS \
     volatile u16 f0; \
     volatile u16 f2; \
     s32 f4; \
@@ -59,22 +59,22 @@ struct T_StrRef_release_obj { T_StrRef_release_obj_MEMBERS };
     volatile s32 fC; \
     volatile s32 f10; \
     const char *f14;
-struct T_fn_8009C45C_arg1 { T_fn_8009C45C_arg1_MEMBERS };
-typedef struct T_fn_8009CC28_child { u8 p0[0x4]; s32 f4; union { struct T_StrRef_release_obj *f8; void *f8_1; }; u8 pC[0x4]; s32 f10; } T_fn_8009CC28_child;
-typedef struct T_fn_8009D47C_e {
+struct T_ScrInst_Init_arg1 { T_ScrInst_Init_arg1_MEMBERS };
+typedef struct T_ScrInst_Save_child { u8 p0[0x4]; s32 f4; union { struct T_StrRef_release_obj *f8; void *f8_1; }; u8 pC[0x4]; s32 f10; } T_ScrInst_Save_child;
+typedef struct T_ScrModuleTable_Add_e {
     u16 f0;
     u16 f2;
     s32 f4;
     s32 f8;
-    struct T_fn_8009D47C_p *fC[17];
+    struct T_ScrModuleTable_Add_p *fC[17];
     struct ScrTable *f50;
-} T_fn_8009D47C_e;
+} T_ScrModuleTable_Add_e;
 /* a command record of a script table: id, ..., next record in its hash bucket */
-#define T_fn_8009D47C_p_MEMBERS \
+#define T_ScrModuleTable_Add_p_MEMBERS \
     u16 f0; \
     u8 p2[0x16]; \
-    struct T_fn_8009D47C_p *f18;
-struct T_fn_8009D47C_p { T_fn_8009D47C_p_MEMBERS };
+    struct T_ScrModuleTable_Add_p *f18;
+struct T_ScrModuleTable_Add_p { T_ScrModuleTable_Add_p_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct ScriptProperty { void *str; s32 value,type; } ScriptProperty;
@@ -183,7 +183,7 @@ typedef struct ScriptCmd8009C45C {
     s32 f2B8;
     u16 f2BC;
 } ScriptCmd8009C45C;
-void ScrInst_Init(ScriptDispatch *arg0, T_fn_8009C45C_arg1 *arg1, ScrHandle *arg2, s32 arg3, s32 arg4) {
+void ScrInst_Init(ScriptDispatch *arg0, T_ScrInst_Init_arg1 *arg1, ScrHandle *arg2, s32 arg3, s32 arg4) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK GnkErrorf(const char *, ...);
     s32 *ScrHandle_GetBinaryData(void *);
@@ -272,13 +272,13 @@ void ScrInst_Init(ScriptDispatch *arg0, T_fn_8009C45C_arg1 *arg1, ScrHandle *arg
     }
 }
 
-void ScrInst_ReadFlag(void *arg0, S8009C748 *arg1, s32 arg2, u32 arg3) {
+void ScrInst_ReadFlag(void *arg0, T_ScrInst_WriteFlag_arg0 *arg1, s32 arg2, u32 arg3) {
     M2C_UNK ScrHandle_ReadFlag(void *, s32);
 
     ScrHandle_ReadFlag(arg0, arg1->f294);
 }
 
-void ScrInst_WriteFlag(S8009C748 *arg0) {
+void ScrInst_WriteFlag(T_ScrInst_WriteFlag_arg0 *arg0) {
     M2C_UNK ScrHandle_WriteFlag(void *, u32, s32, void *);
     ((M2C_UNK (*)(s32))ScrHandle_WriteFlag)(arg0->f294);
 }
@@ -435,7 +435,7 @@ s32 ScrSystem_AddSaveChunk(s32,void*);s32 ScrSystem_Get(void);
 extern const StrPool_803B8AD8 lbl_803B8AD8;
 s32 context[4];
 ScriptProperty a,b,c,d,e;
-T8009CC28_root *root; T_fn_8009CC28_child *child; T_StrRef_release_obj *obj; void *result;
+T8009CC28_root *root; T_ScrInst_Save_child *child; T_StrRef_release_obj *obj; void *result;
 const char *name,*name2,*text;
 void **dest;
 u32 flag;
@@ -462,7 +462,7 @@ if(&c.str){obj=(T_StrRef_release_obj *)c.str;if(obj&&--obj->f8==0)IzFree(obj,0);
 d.value=arg0->f10;d.str=0;d.type=0;
 IzHslElement_SetAttr(root,lbl_803B8AD8.s28,&d);
 if(&d.str){obj=(T_StrRef_release_obj *)d.str;if(obj&&--obj->f8==0)IzFree(obj,0);}
-child=(T_fn_8009CC28_child *)IzHslElement_AddChild(root);
+child=(T_ScrInst_Save_child *)IzHslElement_AddChild(root);
 child->f4=1;child->f10=2;
 name2=lbl_803B8AD8.s2D;
 obj=child->f8;if(obj&&--obj->f8==0)IzFree(obj,0);
@@ -534,7 +534,7 @@ ScrFlagStore_ClearStrings(p);
 if(p!=0) CipherStore_Release(p);}
 }
 
-void *ScrModuleTable_ctor(S8009D2B8 *arg0) {
+void *ScrModuleTable_ctor(T_ScrModuleTable_ctor_arg0 *arg0) {
     s32 GnkNewArray(s32);
 
     arg0->f4 = 0;
@@ -544,7 +544,7 @@ void *ScrModuleTable_ctor(S8009D2B8 *arg0) {
     return arg0;
 }
 
-void *ScrModuleTable_dtor(S8009D308 *arg0, s32 arg1) {
+void *ScrModuleTable_dtor(T_ScrModuleTable_dtor_arg0 *arg0, s32 arg1) {
     s32 i;
     ScrTable *zero;
 
@@ -567,7 +567,7 @@ void *ScrModuleTable_dtor(S8009D308 *arg0, s32 arg1) {
     return arg0;
 }
 
-void ScrModuleTable_Remove(S8009D308 *arg0, u32 arg1) {
+void ScrModuleTable_Remove(T_ScrModuleTable_dtor_arg0 *arg0, u32 arg1) {
     s32 i;
 
     for (i = 0; i < arg0->f4; i++) {
@@ -582,10 +582,10 @@ void ScrModuleTable_Remove(S8009D308 *arg0, u32 arg1) {
     }
 }
 
-s32 ScrModuleTable_Add(S8009D2B8 *arg0, ScrTable *arg1, u16 arg2, u16 arg3, s32 arg4) {
-T_fn_8009D47C_e *e;
+s32 ScrModuleTable_Add(T_ScrModuleTable_ctor_arg0 *arg0, ScrTable *arg1, u16 arg2, u16 arg3, s32 arg4) {
+T_ScrModuleTable_Add_e *e;
 s32 nw;
-T_fn_8009D47C_p *p;
+T_ScrModuleTable_Add_p *p;
 u16 v;
 s32 i;
 if(arg0->f4==arg0->f8) {
@@ -598,7 +598,7 @@ GnkDeleteArray(arg0->f0);
 arg0->f0=nw;
 }
 e=&arg0->f0e[arg0->f4];
-p=(T_fn_8009D47C_p *)arg1->data();
+p=(T_ScrModuleTable_Add_p *)arg1->data();
 e->f8=arg0->fC;
 arg0->fC++;
 for(i=0;i<17;i++) e->fC[i]=0;
@@ -626,22 +626,22 @@ typedef struct V_fn_8009D604_p {
 } V_fn_8009D604_p;
 typedef struct V_fn_8009D604_entry_hash_4 {
     u8 p0[0xC];
-    T_fn_8009D47C_p *fC;
+    T_ScrModuleTable_Add_p *fC;
 } V_fn_8009D604_entry_hash_4;
 s32 ScrModuleTable_FindInstruction(Arg8009D604 arg0,s32 arg1,ScrHandle *arg2,s32 arg3) {
-    S8009D308 *self = (S8009D308 *)arg0;
+    T_ScrModuleTable_dtor_arg0 *self = (T_ScrModuleTable_dtor_arg0 *)arg0;
  extern const StrPool_803B8AD8 lbl_803B8AD8;
  s32 count=self->f4;
  s32 hash=(arg1+(arg1>>8))%17;
  for(s32 i=0;i<count;++i){
- T_fn_8009D47C_e *entry =&self->f0[i];
+ T_ScrModuleTable_Add_e *entry =&self->f0[i];
  u32 key=entry->f8;
  if(key){
  s32 range=0;
  if(entry->f0<=(u32)arg1 && entry->f2>=(u32)arg1) range=1;
  if(range && !entry->f4)continue;
  if(!range && entry->f4)continue;
- V_fn_8009D604_entry_hash_4 *vV_fn_8009D604_entry_hash_4 = (V_fn_8009D604_entry_hash_4 *)((u8 *)entry+hash*4); for(T_fn_8009D47C_p *node=vV_fn_8009D604_entry_hash_4->fC; /* hack: entry + hash * 4 (as bytes) keeps the target's add operand order; entry->fC[hash] adds them the other way round */node;node=node->f18){
+ V_fn_8009D604_entry_hash_4 *vV_fn_8009D604_entry_hash_4 = (V_fn_8009D604_entry_hash_4 *)((u8 *)entry+hash*4); for(T_ScrModuleTable_Add_p *node=vV_fn_8009D604_entry_hash_4->fC; /* hack: entry + hash * 4 (as bytes) keeps the target's add operand order; entry->fC[hash] adds them the other way round */node;node=node->f18){
  if(node->f0==(u32)arg1){
  s32 n=arg2->f6A4;
  ScriptDispatch *obj=0;
@@ -658,7 +658,7 @@ s32 ScrModuleTable_FindInstruction(Arg8009D604 arg0,s32 arg1,ScrHandle *arg2,s32
  arg2->f664[arg2->f6A4].f4=obj;
  ++arg2->f6A4;
  }}
- ScrInst_Init(obj,(T_fn_8009C45C_arg1 *)node,arg2,arg3,cached);obj->finish();return (s32)obj;
+ ScrInst_Init(obj,(T_ScrInst_Init_arg1 *)node,arg2,arg3,cached);obj->finish();return (s32)obj;
  }}}
  }
  GnkErrorf(lbl_803B8AD8.s39);return 0;

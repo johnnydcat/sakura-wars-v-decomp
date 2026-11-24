@@ -17,7 +17,7 @@ typedef struct Vfn_80374E8C_arg0 {
     u8 f24[0x1C];
     u32 f40;
     u8 p44[0x20];
-    struct Obj804395E4V *f64;
+    struct IzFileBaseV *f64;
     u8 f68[0x10];
     u32 f78;
     u8 p7C[0x18];
@@ -35,7 +35,7 @@ typedef struct ChainObj {
     struct ChainOwner *owner;
     u32 unk40;
     u8 p44[0x20];
-    Obj804395E4V *f64;
+    IzFileBaseV *f64;
 } ChainObj;
 typedef struct Vfn_8037486C_arg0 {
     u8 p0[0x24];
@@ -66,7 +66,7 @@ typedef struct HyTexSystem {
     s32 f28;
     union { void *f2C; s32 f2C_1; };
     s32 f30;
-    union { Obj803DF4E0V *f34; void *f34_1; };
+    union { IzBaseV *f34; void *f34_1; };
     s32 f38;
     s32 f3C;
     s32 f40;
@@ -237,7 +237,7 @@ s32 HyTexSystem_Destroy(void) {
 
     result = HyPaletteSystem_Destroy();
     if (gHyTexSystem != NULL) {
-        delete (Obj803DF4E0V *)gHyTexSystem;
+        delete (IzBaseV *)gHyTexSystem;
         gHyTexSystem = 0;
     } else {
         HyError(3, 0x18);
@@ -263,7 +263,7 @@ s32 HyTexSystem_GetHeap(void) {
     return result;
 }
 
-void fn_80373900(void) {
+void HyTexSystem_RequestGarbageCollect(void) {
     extern HyTexSystem *gHyTexSystem;
     if ((void *) gHyTexSystem != NULL) {
         gHyTexSystem->f30 = 1;
@@ -312,7 +312,7 @@ void *HyTexSystem_ctor(HyTexSystem *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
 void *HyTexSystem_dtor(HyTexSystem *arg0, s32 arg1) {
     extern void * HyTexSystem_vtbl[];
     extern u8 IzBase_vtbl[];
-    Obj803DF4E0V *child;
+    IzBaseV *child;
 
     if (arg0 != NULL) {
         child = arg0->f34;
@@ -728,8 +728,8 @@ s32 HyTexUnit_NeedsPalette(Vfn_80374E8C_arg0 *arg0) {
 }
 
 s32 HyTexUnit_SetPalette(Vfn_80374E8C_arg0 *arg0, S80375028_obj *arg1) {
-    Obj804395E4V *child;
-    Obj804395E4V *var_r3;
+    IzFileBaseV *child;
+    IzFileBaseV *var_r3;
 
     if (HyTexUnit_NeedsPalette(arg0) == 0) {
         HyError(3, 0x26);
@@ -744,9 +744,9 @@ s32 HyTexUnit_SetPalette(Vfn_80374E8C_arg0 *arg0, S80375028_obj *arg1) {
         HyError(3, 0x27);
         return 0;
     }
-    var_r3 = (Obj804395E4V *)GnkNew(0x40);
+    var_r3 = (IzFileBaseV *)GnkNew(0x40);
     if (var_r3 != NULL) {
-        var_r3 = (Obj804395E4V *)HyPalette_ctor2(var_r3, arg1);
+        var_r3 = (IzFileBaseV *)HyPalette_ctor2(var_r3, arg1);
     }
     arg0->f64 = var_r3;
     if (var_r3 == NULL) {
@@ -944,7 +944,7 @@ void *HyTexUnit_dtor(HyTexUnit *arg0, s32 arg1) {
     void IzClutInfo_Zero(void *);
     extern void * HyTexUnit_vtbl[];
     extern u8 IzBase_vtbl[];
-    Obj804395E4V *child;
+    IzFileBaseV *child;
     s32 offset;
     s32 i; ChainObj *obj = (ChainObj *)arg0;
 

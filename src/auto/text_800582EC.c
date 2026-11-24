@@ -130,11 +130,11 @@ void AbkAction_DrawHold(void);
 
 void AbkAction_DrawPost(void);
 
-M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4);
+M2C_UNK AbkAction_ApplyVec4Op(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4);
 
 void AbkAction_AddParam(void);
 
-void fn_8002359C(void *arg0);
+void AbkClampColor(void *arg0);
 
 void *AbkAction600_ctor(AbkAction600 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 void IzKeyCurve_ctor(void*); f32 IzUtoF(u32); void fn_80059C58(AbkAction600 *,f32*,f32*);
@@ -561,8 +561,8 @@ void fn_80059708(AbkAction600 *arg0, s32 arg1) {
   side.x*=width;side.y*=width;side.z*=width; }
   if(arg0->f28->f58&2) {
    u32 raw=arg0->f2C->f14;
-   fn_80022E7C(arg0,(f32 *)&color,ABDA_SWAP32(raw),(f32 *)(node->f38),(f32 *)arg0->f28);
-   fn_8002359C(&color);
+   AbkAction_ApplyVec4Op(arg0,(f32 *)&color,ABDA_SWAP32(raw),(f32 *)(node->f38),(f32 *)arg0->f28);
+   AbkClampColor(&color);
   } else {
    CopyVec4_80014FB4(&color,(Vec4_8003EB0C *)(node->f38));
   }

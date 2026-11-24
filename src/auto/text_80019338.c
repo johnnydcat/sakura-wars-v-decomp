@@ -15,7 +15,7 @@ M2C_UNK GnkHbm_Update(void *arg0);
 
 void GnkHbm_Reset(void *arg0);
 
-void fn_80019320(void *arg0, s32 arg1);
+void GnkHbm_SetIconEnable(void *arg0, s32 arg1);
 
 void GnkHbmCreate(void) {
     void *GnkHbm_ctor(s32);
@@ -70,23 +70,23 @@ s32 GnkHbmDisable(s32 arg0) {
     extern S80019320 *gGnkHbm;
     if (gGnkHbm != NULL) {
         gGnkHbm->f2F64 = 0;
-        fn_80019320(gGnkHbm, arg0);
+        GnkHbm_SetIconEnable(gGnkHbm, arg0);
         return 1;
     }
     return 0;
 }
 
-s32 fn_80019464(void) {
+s32 GnkHbmEnableIcon(void) {
     extern S80019320 *gGnkHbm;
     if (gGnkHbm != NULL) {
         gGnkHbm->f2F70 = 1;
-        fn_80019320(gGnkHbm, 1);
+        GnkHbm_SetIconEnable(gGnkHbm, 1);
         return 1;
     }
     return 0;
 }
 
-s32 fn_800194AC(void) {
+s32 GnkHbmDisableIcon(void) {
     extern S80019320 *gGnkHbm;
     if (gGnkHbm != NULL) {
         gGnkHbm->f2F70 = 0;
@@ -95,7 +95,7 @@ s32 fn_800194AC(void) {
     return 0;
 }
 
-s32 fn_800194D0(void) {
+s32 GnkHbmBlock(void) {
     extern S80019320 *gGnkHbm;
     if (gGnkHbm != NULL) {
         gGnkHbm->f2F8C = 1;
@@ -104,7 +104,7 @@ s32 fn_800194D0(void) {
     return 0;
 }
 
-s32 fn_800194F4(void) {
+s32 GnkHbmUnblock(void) {
     extern S80019320 *gGnkHbm;
     if (gGnkHbm != NULL) {
         gGnkHbm->f2F8C = 0;

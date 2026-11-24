@@ -14,12 +14,12 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* S800B66F4: first parameter of GnuPartsManager_AddDraw */
-#define S800B66F4_MEMBERS \
+/* T_GnuPartsManager_AddDraw_arg0: first parameter of GnuPartsManager_AddDraw */
+#define T_GnuPartsManager_AddDraw_arg0_MEMBERS \
     u8 p0[0x84]; \
     s32 f84[512]; \
     s32 f884;
-typedef struct S800B66F4 { S800B66F4_MEMBERS } S800B66F4;
+typedef struct T_GnuPartsManager_AddDraw_arg0 { T_GnuPartsManager_AddDraw_arg0_MEMBERS } T_GnuPartsManager_AddDraw_arg0;
 /* GnuPartsManager: first parameter of GnuPartsManager_EndPrim, GnuPartsManager_FlushDraw */
 typedef struct GnuPartsManager {
     s32 f0;
@@ -39,75 +39,75 @@ typedef struct GnuPartsManager {
     s32 f3C;
     s32 f40;
     GnuParts *f44[16]; /* hash buckets (GnuPartsManager_Hash), chained through the entries' f10C */
-    Obj803DFE00V *f84;
+    GnkTaskV *f84;
     u8 p88[0x7FC];
     s32 f884;
 } GnuPartsManager;
 /* GnuPartsManager: vtable GnuPartsManager_vtbl (auto/text_800B6370.c); ctor/dtor GnuPartsManager_ctor; alloc size 0x888; base GnkTask */
-/* S800B6A00_p: pointer type inferred from use (tinf): GnuParts_dtor:p */
-#define S800B6A00_p_MEMBERS \
+/* T_GnuParts_dtor_p: pointer type inferred from use (tinf): GnuParts_dtor:p */
+#define T_GnuParts_dtor_p_MEMBERS \
     u8 p0[0xF8]; \
     s32 fF8; \
     u8 pFC[0x8]; \
-    S800B6A00_p *f104;
-typedef struct S800B6A00_p { S800B6A00_p_MEMBERS } S800B6A00_p;
-/* S800B6BC4: pointer type inferred from use (tinf): GnuParts_SetParent:arg0, GnuParts_SetParent:temp_r3 */
-#define S800B6BC4_MEMBERS \
+    T_GnuParts_dtor_p *f104;
+typedef struct T_GnuParts_dtor_p { T_GnuParts_dtor_p_MEMBERS } T_GnuParts_dtor_p;
+/* T_GnuParts_SetParent_arg0: pointer type inferred from use (tinf): GnuParts_SetParent:arg0, GnuParts_SetParent:temp_r3 */
+#define T_GnuParts_SetParent_arg0_MEMBERS \
     u8 p0[0xF8]; \
-    struct S800B6BC4_p1 *fF8; \
+    struct T_GnuParts_SetParent_p1 *fF8; \
     u8 pFC[0x4]; \
-    S800B6BC4 *f100; \
-    S800B6BC4 *f104;
-typedef struct S800B6BC4 { S800B6BC4_MEMBERS } S800B6BC4;
-/* S800B6BC4_p1: pointer type inferred from use (tinf): GnuParts_SetParent:arg1 */
-#define S800B6BC4_p1_MEMBERS \
+    T_GnuParts_SetParent_arg0 *f100; \
+    T_GnuParts_SetParent_arg0 *f104;
+typedef struct T_GnuParts_SetParent_arg0 { T_GnuParts_SetParent_arg0_MEMBERS } T_GnuParts_SetParent_arg0;
+/* T_GnuParts_SetParent_p1: pointer type inferred from use (tinf): GnuParts_SetParent:arg1 */
+#define T_GnuParts_SetParent_p1_MEMBERS \
     u8 p0[0xFC]; \
-    S800B6BC4 *fFC;
-typedef struct S800B6BC4_p1 { S800B6BC4_p1_MEMBERS } S800B6BC4_p1;
-/* S800B6C78_mgr: pointer type inferred from use (tinf): GnuParts_DrawRootSorted:mgr */
-#define S800B6C78_mgr_MEMBERS \
+    T_GnuParts_SetParent_arg0 *fFC;
+typedef struct T_GnuParts_SetParent_p1 { T_GnuParts_SetParent_p1_MEMBERS } T_GnuParts_SetParent_p1;
+/* T_GnuParts_DrawRootSorted_mgr: pointer type inferred from use (tinf): GnuParts_DrawRootSorted:mgr */
+#define T_GnuParts_DrawRootSorted_mgr_MEMBERS \
     u8 p0[0x120]; \
-    struct S800B6C78_mgr_f120 *f120;
-typedef struct S800B6C78_mgr { S800B6C78_mgr_MEMBERS } S800B6C78_mgr;
-/* S800B6C78_mgr_f120: pointer type inferred from use (tinf): pointee of S800B6C78_mgr.f120 */
-#define S800B6C78_mgr_f120_MEMBERS \
+    struct T_GnuParts_DrawRootSorted_mgr_f120 *f120;
+typedef struct T_GnuParts_DrawRootSorted_mgr { T_GnuParts_DrawRootSorted_mgr_MEMBERS } T_GnuParts_DrawRootSorted_mgr;
+/* T_GnuParts_DrawRootSorted_mgr_f120: pointer type inferred from use (tinf): pointee of T_GnuParts_DrawRootSorted_mgr.f120 */
+#define T_GnuParts_DrawRootSorted_mgr_f120_MEMBERS \
     u8 p0[0x42]; \
     u16 f42;
-typedef struct S800B6C78_mgr_f120 { S800B6C78_mgr_f120_MEMBERS } S800B6C78_mgr_f120;
-/* S800B6D98_dst: pointer type inferred from use (tinf): GnuParts_DrawTree:dst */
-#define S800B6D98_dst_MEMBERS \
+typedef struct T_GnuParts_DrawRootSorted_mgr_f120 { T_GnuParts_DrawRootSorted_mgr_f120_MEMBERS } T_GnuParts_DrawRootSorted_mgr_f120;
+/* T_GnuParts_DrawTree_dst: pointer type inferred from use (tinf): GnuParts_DrawTree:dst */
+#define T_GnuParts_DrawTree_dst_MEMBERS \
     u8 p0[0x74]; \
     u32 f74; \
     u8 p78[0xC]; \
     u32 f84;
-typedef struct S800B6D98_dst { S800B6D98_dst_MEMBERS } S800B6D98_dst;
-/* S800B6D98_m: pointer type inferred from use (tinf): GnuParts_DrawTree:m */
-#define S800B6D98_m_MEMBERS \
+typedef struct T_GnuParts_DrawTree_dst { T_GnuParts_DrawTree_dst_MEMBERS } T_GnuParts_DrawTree_dst;
+/* T_GnuParts_DrawTree_m: pointer type inferred from use (tinf): GnuParts_DrawTree:m */
+#define T_GnuParts_DrawTree_m_MEMBERS \
     u8 p0[0x42]; \
     u16 f42; \
     u8 p44[0x8]; \
     u8 f4C;
-typedef struct S800B6D98_m { S800B6D98_m_MEMBERS } S800B6D98_m;
-/* S800B6D98_mgr: pointer type inferred from use (tinf): GnuParts_DrawTree:mgr */
-#define S800B6D98_mgr_MEMBERS \
+typedef struct T_GnuParts_DrawTree_m { T_GnuParts_DrawTree_m_MEMBERS } T_GnuParts_DrawTree_m;
+/* T_GnuParts_DrawTree_mgr: pointer type inferred from use (tinf): GnuParts_DrawTree:mgr */
+#define T_GnuParts_DrawTree_mgr_MEMBERS \
     u8 p0[0x120]; \
-    struct S800B6D98_m *f120;
-typedef struct S800B6D98_mgr { S800B6D98_mgr_MEMBERS } S800B6D98_mgr;
-/* S800B7230: pointer type inferred from use (tinf): GnuParts_CalcMatrix:arg0 */
-#define S800B7230_MEMBERS \
+    struct T_GnuParts_DrawTree_m *f120;
+typedef struct T_GnuParts_DrawTree_mgr { T_GnuParts_DrawTree_mgr_MEMBERS } T_GnuParts_DrawTree_mgr;
+/* T_GnuParts_CalcMatrix_arg0: pointer type inferred from use (tinf): GnuParts_CalcMatrix:arg0 */
+#define T_GnuParts_CalcMatrix_arg0_MEMBERS \
     u8 p0[0xAC]; \
     f32 fAC; \
     f32 fB0; \
     f32 fB4;
-typedef struct S800B7230 { S800B7230_MEMBERS } S800B7230;
-/* S800B74E0_p1: pointer type inferred from use (tinf): GnuParts_GetNodeMatrix:arg1 */
-#define S800B74E0_p1_MEMBERS \
+typedef struct T_GnuParts_CalcMatrix_arg0 { T_GnuParts_CalcMatrix_arg0_MEMBERS } T_GnuParts_CalcMatrix_arg0;
+/* T_GnuParts_GetNodeMatrix_p1: pointer type inferred from use (tinf): GnuParts_GetNodeMatrix:arg1 */
+#define T_GnuParts_GetNodeMatrix_p1_MEMBERS \
     u8 p0[0x30]; \
     s32 f30; \
     s32 f34;
-typedef struct S800B74E0_p1 { S800B74E0_p1_MEMBERS } S800B74E0_p1;
-/* S800B7588: pointer type inferred from use (tinf): GnuArcParam_Set:arg0 */
-#define S800B7588_MEMBERS \
+typedef struct T_GnuParts_GetNodeMatrix_p1 { T_GnuParts_GetNodeMatrix_p1_MEMBERS } T_GnuParts_GetNodeMatrix_p1;
+/* T_GnuArcParam_Set_arg0: pointer type inferred from use (tinf): GnuArcParam_Set:arg0 */
+#define T_GnuArcParam_Set_arg0_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8; \
@@ -115,14 +115,14 @@ typedef struct S800B74E0_p1 { S800B74E0_p1_MEMBERS } S800B74E0_p1;
     f32 f10; \
     f32 f14; \
     s32 f18;
-typedef struct S800B7588 { S800B7588_MEMBERS } S800B7588;
+typedef struct T_GnuArcParam_Set_arg0 { T_GnuArcParam_Set_arg0_MEMBERS } T_GnuArcParam_Set_arg0;
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800B6D98_buf T_fn_800B6D98_buf;
-#define T_fn_800B6D98_buf_MEMBERS \
+typedef struct T_GnuParts_DrawTree_buf T_GnuParts_DrawTree_buf;
+#define T_GnuParts_DrawTree_buf_MEMBERS \
     u8 p0[0x30]; \
     u32 f30;
-struct T_fn_800B6D98_buf { T_fn_800B6D98_buf_MEMBERS };
+struct T_GnuParts_DrawTree_buf { T_GnuParts_DrawTree_buf_MEMBERS };
 extern const u8 lbl_803B94B0[];
 extern const char lbl_803B94C0[];
 extern const struct Pool_lbl_803B94D0 lbl_803B94D0;
@@ -306,7 +306,7 @@ void GnuPartsManager_ResetPrim(GnuPartsManager *arg0) {
     }
 }
 
-void GnuPartsManager_AddDraw(S800B66F4 *arg0, s32 arg1, s32 arg2) {
+void GnuPartsManager_AddDraw(T_GnuPartsManager_AddDraw_arg0 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkErrorf(char *, ...);
 
     if (arg0->f884 >= 0x100) {
@@ -339,13 +339,13 @@ s32 GnuPartsManager_IsBatching(GnuPartsManager *arg0) {
     return arg0->f3C;
 }
 
-typedef struct T_fn_800B676C_arg0 {
+typedef struct T_GnuPartsManager_SortDraw_arg0 {
     u8 p0[0x84];
     u8 f84;
     u8 p85[0x3FF];
     u8 f484;
-} T_fn_800B676C_arg0;
-void GnuPartsManager_SortDraw(T_fn_800B676C_arg0 *arg0,s32 arg1,s32 arg2) {
+} T_GnuPartsManager_SortDraw_arg0;
+void GnuPartsManager_SortDraw(T_GnuPartsManager_SortDraw_arg0 *arg0,s32 arg1,s32 arg2) {
 u32 pivot;
 s32 right;
 s32 left;
@@ -372,19 +372,19 @@ if(arg2-arg1==1) return;
 if(pivot>keys[left]) left++;
 else right--;
 }
-if(arg1<right) GnuPartsManager_SortDraw((T_fn_800B676C_arg0 *)(arg0),arg1,right);
-if(left<arg2) GnuPartsManager_SortDraw((T_fn_800B676C_arg0 *)(arg0),left,arg2);
+if(arg1<right) GnuPartsManager_SortDraw((T_GnuPartsManager_SortDraw_arg0 *)(arg0),arg1,right);
+if(left<arg2) GnuPartsManager_SortDraw((T_GnuPartsManager_SortDraw_arg0 *)(arg0),left,arg2);
 }
 
 void *HyEnv_GetMatrix(void *);
 
 void GnuPartsManager_FlushDraw(GnuPartsManager *arg0) {
-    extern S800B6C78_mgr *gHyCurrentEnv;
+    extern T_GnuParts_DrawRootSorted_mgr *gHyCurrentEnv;
     GnuPartsManager *p;
     s32 i;
 
     if (arg0->f884 > 0) {
-        GnuPartsManager_SortDraw((T_fn_800B676C_arg0 *)(arg0), 0, arg0->f884 - 1);
+        GnuPartsManager_SortDraw((T_GnuPartsManager_SortDraw_arg0 *)(arg0), 0, arg0->f884 - 1);
         IzMtx_Identity(HyEnv_GetMatrix(gHyCurrentEnv));
         GnuPartsManager_BeginPrim(arg0);
         p = arg0;
@@ -434,13 +434,13 @@ M2C_UNK GnuParts_dtor(GnuParts *arg0, s32 arg1) {
     extern u8 IzBase_vtbl[];
 
     extern GnuPartsManager *gGnuPartsManager;
-    S800B6A00_p *p;
+    T_GnuParts_dtor_p *p;
 
     if (arg0 != 0) {
         arg0->f10 = GnuParts_vtbl;
         GnuParts_Release();
         GnuParts_Detach(arg0);
-        p = (S800B6A00_p *)arg0->fFC;
+        p = (T_GnuParts_dtor_p *)arg0->fFC;
         while (p != 0) {
             p->fF8 = 0;
             p = p->f104;
@@ -462,12 +462,12 @@ M2C_UNK GnuParts_dtor(GnuParts *arg0, s32 arg1) {
 
 void GnuParts_Init(GnuParts *arg0);
 
-typedef struct T_fn_800B6B20_arg0 {
+typedef struct T_GnuParts_ResetTransform_arg0 {
     u8 p0[0x14];
     u8 f14;
     u8 p15[0x2F];
     u8 f44;
-} T_fn_800B6B20_arg0;
+} T_GnuParts_ResetTransform_arg0;
 void GnuParts_Init(GnuParts *arg0) {
     s32 GnkEnvGetLastIndex();
     void GnuParts_ResetTransform(s32);
@@ -491,7 +491,7 @@ void GnuParts_ResetTransform(s32 arg0);
 
 void GnuParts_ResetTransform(s32 arg0) {
     GnuParts *arg0_t = (GnuParts *)arg0;
-    T_fn_800B6B20_arg0 *arg0T = (T_fn_800B6B20_arg0 *)arg0;
+    T_GnuParts_ResetTransform_arg0 *arg0T = (T_GnuParts_ResetTransform_arg0 *)arg0;
     GnuParts *q = arg0_t;
     GnuParts *p = q;
     GnuParts *self = p;
@@ -520,9 +520,9 @@ void GnuParts_ResetTransform(s32 arg0) {
     obj->f94 = 3;
 }
 
-void GnuParts_SetParent(S800B6BC4 *arg0, S800B6BC4_p1 *arg1) {
+void GnuParts_SetParent(T_GnuParts_SetParent_arg0 *arg0, T_GnuParts_SetParent_p1 *arg1) {
     M2C_UNK GnuParts_Detach(void *arg0);
-    S800B6BC4 *temp_r3;
+    T_GnuParts_SetParent_arg0 *temp_r3;
 
     GnuParts_Detach(arg0);
     if (arg1 != 0) {
@@ -537,7 +537,7 @@ void GnuParts_SetParent(S800B6BC4 *arg0, S800B6BC4_p1 *arg1) {
 }
 
 M2C_UNK GnuParts_DrawRoot(SlgArmsInfoCoop *arg0) {
-    extern S800B6C78_mgr *gHyCurrentEnv;
+    extern T_GnuParts_DrawRootSorted_mgr *gHyCurrentEnv;
 
     M2C_UNK HyEnv_PushMatrix(void *);
     M2C_UNK HyEnv_PopMatrix(void *);
@@ -549,7 +549,7 @@ M2C_UNK GnuParts_DrawRoot(SlgArmsInfoCoop *arg0) {
 }
 
 void GnuParts_DrawRootSorted(SlgArmsInfoCoop *arg0) {
-extern S800B6C78_mgr *gHyCurrentEnv;
+extern T_GnuParts_DrawRootSorted_mgr *gHyCurrentEnv;
 extern GnuPartsManager *gGnuPartsManager;
 
 M2C_UNK HyEnv_PushMatrix(void *); M2C_UNK HyEnv_PopMatrix(void *);
@@ -558,7 +558,7 @@ M2C_UNK GnkEnvPush(void); M2C_UNK GnkEnvPop(void); M2C_UNK GnkEnvSelect(s32);
 void GnuParts_DrawTree(SlgArmsInfoCoop *,s32,SlgArmsInfoCoop *,const void *,s32,s32);
 u64 value;
 u64 saved;
-S800B6C78_mgr *mgr;
+T_GnuParts_DrawRootSorted_mgr *mgr;
 HyEnv_PushMatrix(gHyCurrentEnv);
 gGnuPartsManager->f884=0;
 GnuParts_DrawTree(arg0,1,0,lbl_803B94C0,3,1);
@@ -585,10 +585,10 @@ HyEnv_PopMatrix(gHyCurrentEnv);
 #pragma opt_loop_invariants off
 void GnuParts_DrawTree(SlgArmsInfoCoop *arg0, s32 arg1, SlgArmsInfoCoop *arg2, const void *arg3, s32 arg4, s32 arg5);
 
-typedef struct T_fn_800B735C_arg0 {
+typedef struct T_GnuParts_CombineNodeMatrix_arg0 {
     u8 p0[0x14];
     u8 f14;
-} T_fn_800B735C_arg0;
+} T_GnuParts_CombineNodeMatrix_arg0;
 void GnuParts_DrawTree(SlgArmsInfoCoop *arg0, s32 arg1, SlgArmsInfoCoop *arg2, const void *arg3, s32 arg4, s32 arg5) {
     M2C_UNK IzMtx_Copy(u32, u32);
     void IzMtx_Concat(s32, void *, void *);
@@ -602,10 +602,10 @@ void GnuParts_DrawTree(SlgArmsInfoCoop *arg0, s32 arg1, SlgArmsInfoCoop *arg2, c
     M2C_UNK GnkEnvPush();
     M2C_UNK GnkEnvSelect(s32);
     M2C_UNK GnkEnvPop();
-    s32 GnuParts_CombineNodeMatrix(T_fn_800B735C_arg0 *, SlgArmsInfoCoop *, s32, u32 *);
-    extern S800B6C78_mgr *gHyCurrentEnv;
+    s32 GnuParts_CombineNodeMatrix(T_GnuParts_CombineNodeMatrix_arg0 *, SlgArmsInfoCoop *, s32, u32 *);
+    extern T_GnuParts_DrawRootSorted_mgr *gHyCurrentEnv;
     extern GnuPartsManager *gGnuPartsManager;
-    S800B6D98_mgr *mgr;
+    T_GnuParts_DrawTree_mgr *mgr;
     u8 *buf;
     u32 flags;
     s32 count;
@@ -620,7 +620,7 @@ void GnuParts_DrawTree(SlgArmsInfoCoop *arg0, s32 arg1, SlgArmsInfoCoop *arg2, c
         GnkEnvPush();
         GnkEnvSelect(arg0->fE4);
     }
-    mgr = (S800B6D98_mgr *)gHyCurrentEnv;
+    mgr = (T_GnuParts_DrawTree_mgr *)gHyCurrentEnv;
     if (arg0->fF0 & 0x800) {
         s32 v;
         HyEnv_PushAttr(mgr);
@@ -629,7 +629,7 @@ void GnuParts_DrawTree(SlgArmsInfoCoop *arg0, s32 arg1, SlgArmsInfoCoop *arg2, c
         mgr->f120->f4C = (u8) v;
     }
     if (arg0->fF0 & 0x1000) {
-        S800B6D98_m *m;
+        T_GnuParts_DrawTree_m *m;
         s32 v;
         m = mgr->f120;
         v = arg0->fE8;
@@ -650,14 +650,14 @@ void GnuParts_DrawTree(SlgArmsInfoCoop *arg0, s32 arg1, SlgArmsInfoCoop *arg2, c
         }
         out = (s32)arg0;
         {
-S800B6D98_dst *dst;
+T_GnuParts_DrawTree_dst *dst;
 u32 *colors=(u32*)arg3;
     s32 i;
     u32 a;
     u32 c;
     for (i = 0; i < 4; i++) {
 c = colors[i];
-        dst=(S800B6D98_dst *)(out+i*4);
+        dst=(T_GnuParts_DrawTree_dst *)(out+i*4);
         if (c != 0xFFFFFFFF) {
             a = dst->f74;
             dst->f84 = ((((c >> 24) * (a >> 24) + 0xFF) >> 8) << 24) |
@@ -692,7 +692,7 @@ c = colors[i];
             NodeCallB6D98_v01(obj);
             HyPrim_End();
         } else {
-            GnuPartsManager_AddDraw((S800B66F4 *)gGnuPartsManager, (s32) arg0, (s32)(mgr->f120->f42));
+            GnuPartsManager_AddDraw((T_GnuPartsManager_AddDraw_arg0 *)gGnuPartsManager, (s32) arg0, (s32)(mgr->f120->f42));
         }
     }
     count = 0;
@@ -727,7 +727,7 @@ c = colors[i];
         p = (SlgArmsInfoCoop *)arg0->fFC;
         while (p != 0) {
             if (p->fDC >= 0) {
-                if (GnuParts_CombineNodeMatrix((T_fn_800B735C_arg0 *)((void *) arg0), (SlgArmsInfoCoop *)buf, (s32) sp18, sp8) != 0) {
+                if (GnuParts_CombineNodeMatrix((T_GnuParts_CombineNodeMatrix_arg0 *)((void *) arg0), (SlgArmsInfoCoop *)buf, (s32) sp18, sp8) != 0) {
                     GnuParts_DrawTree(p, arg1, (SlgArmsInfoCoop *)sp18, sp8, arg0->f98, arg5);
                     buf += 0x38;
                 }
@@ -756,7 +756,7 @@ M2C_UNK IzMtx_Identity(void *);
 M2C_UNK IzMtx_CopyTranslate(void *,void *,void *);
 M2C_UNK IzMtx_CopyScale(void *,void *,void *);
 M2C_UNK IzMtx_CopyRotZYX(void *,void *,s32,s32,s32);
-union { f32 f[4]; u32 w[4]; } v; f32 x,y,z; S800B7230 *obj = (S800B7230 *)arg0;
+union { f32 f[4]; u32 w[4]; } v; f32 x,y,z; T_GnuParts_CalcMatrix_arg0 *obj = (T_GnuParts_CalcMatrix_arg0 *)arg0;
 IzMtx_Identity(&arg0->matrix);
 IzMtx_CopyTranslate(&arg0->matrix,&arg0->matrix,&arg0->position);
 IzMtx_CopyTranslate(&arg0->matrix,&arg0->matrix,&arg0->pivot);
@@ -797,12 +797,12 @@ void GnuParts_Draw(void) {
 
 }
 
-s32 GnuParts_CombineNodeMatrix(T_fn_800B735C_arg0 *arg0, SlgArmsInfoCoop *arg1, s32 arg2, u32 *arg3);
+s32 GnuParts_CombineNodeMatrix(T_GnuParts_CombineNodeMatrix_arg0 *arg0, SlgArmsInfoCoop *arg1, s32 arg2, u32 *arg3);
 
 /* k is a counter nobody reads; the target keeps its increments (opt_dead_assignments off) */
 #pragma opt_dead_assignments off
-s32 GnuParts_CombineNodeMatrix(T_fn_800B735C_arg0 *arg0, SlgArmsInfoCoop *arg1, s32 arg2, u32 *arg3) {
-    T_fn_800B6D98_buf *self = (T_fn_800B6D98_buf *)arg1;
+s32 GnuParts_CombineNodeMatrix(T_GnuParts_CombineNodeMatrix_arg0 *arg0, SlgArmsInfoCoop *arg1, s32 arg2, u32 *arg3) {
+    T_GnuParts_DrawTree_buf *self = (T_GnuParts_DrawTree_buf *)arg1;
     void IzMtx_Concat(s32, void *, void *);
     u8 *p = (u8 *)arg0;
     s32 i;
@@ -835,7 +835,7 @@ s32 GnuParts_CombineNodeMatrix(T_fn_800B735C_arg0 *arg0, SlgArmsInfoCoop *arg1, 
     return 1;
 }
 
-void GnuParts_GetNodeMatrix(void *arg0, S800B74E0_p1 *arg1) {
+void GnuParts_GetNodeMatrix(void *arg0, T_GnuParts_GetNodeMatrix_p1 *arg1) {
     M2C_UNK IzMtx_SetIdentity(void *);
 
     IzMtx_SetIdentity(arg1);
@@ -881,7 +881,7 @@ s32 GnuPartsManager_Get(void) {
     return (s32)gGnuPartsManager;
 }
 
-void GnuArcParam_Set(S800B7588 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
+void GnuArcParam_Set(T_GnuArcParam_Set_arg0 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
     arg0->f0 = farg0;
     arg0->f4 = farg1;
     arg0->f8 = farg2;

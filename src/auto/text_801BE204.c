@@ -127,7 +127,7 @@ M2C_UNK SlgUnitStateBase_ctor(SlgUnitStateBase *arg0, Obj80406F80_f4C *arg1, s32
     M2C_UNK GnkTask_ctor2(void *, s32);
     M2C_UNK SlgMsgNode_ctor(s32, s32);
 
-    extern const Str803C45E8 lbl_803C45E8;
+    extern const Str803C45E8 SlgUnitStateBaseStrings;
     s32 src;
     s32 temp;
 
@@ -148,7 +148,7 @@ M2C_UNK SlgUnitStateBase_ctor(SlgUnitStateBase *arg0, Obj80406F80_f4C *arg1, s32
     arg0->f5C = 0.0f;
     temp = (s32)SlgUnitStateNames[arg2];
     if (temp != 0) {
-        GnkPrintf(lbl_803C45E8.s0, arg1->f90, temp);
+        GnkPrintf(SlgUnitStateBaseStrings.s0, arg1->f90, temp);
     }
     return (s32) arg0;
 }
@@ -156,12 +156,12 @@ M2C_UNK SlgUnitStateBase_ctor(SlgUnitStateBase *arg0, Obj80406F80_f4C *arg1, s32
 M2C_UNK SlgUnitStateBase_Kill(SlgUnitStateBase *arg0) {
     M2C_UNK GnkPrintf(const char *, ...);
     
-    extern const Str803C45E8 lbl_803C45E8;
+    extern const Str803C45E8 SlgUnitStateBaseStrings;
     s32 temp;
 
     temp = (s32)SlgUnitStateNames[arg0->f50];
     if (temp != 0) {
-        GnkPrintf(lbl_803C45E8.s25, arg0->f4C->f90, temp);
+        GnkPrintf(SlgUnitStateBaseStrings.s25, arg0->f4C->f90, temp);
     }
     arg0->f18 |= 0x80000000;
 }
@@ -205,7 +205,7 @@ __declspec(section ".rodata") unsigned char lbl_803C45A8[10] = "AREA MOVE";
 __declspec(section ".rodata") unsigned char lbl_803C45B4[14] = "GENERATE UNIT";
 __declspec(section ".rodata") unsigned char lbl_803C45C8[16] = "COUNTERATTACKED";
 __declspec(section ".rodata") unsigned char lbl_803C45D8[16] = "EXTERN OPERATED";
-const Str803C45E8 lbl_803C45E8 = {
+const Str803C45E8 SlgUnitStateBaseStrings = {
     "[SLG][State] Start. Unit:%d State:%s",
     "[SLG][State] End. Unit:%d State:%s"
 };

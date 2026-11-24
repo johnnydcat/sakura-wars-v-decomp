@@ -16,7 +16,7 @@ typedef struct S_fn_80197728_801A27D4 { S_fn_80197728_801A27D4_MEMBERS } S_fn_80
 #define S801A2CF0_MEMBERS \
     u8 p0[0x4]; \
     u8 f4[0x30]; \
-    union { struct SlgVoice *f34; struct SlgVoice *f34_a[2]; struct Obj803DFE00V *f34_v[2]; struct Obj80406370V *f34_o[2]; };
+    union { struct SlgVoice *f34; struct SlgVoice *f34_a[2]; struct GnkTaskV *f34_v[2]; struct Obj80406370V *f34_o[2]; };
 typedef struct S801A2CF0 { S801A2CF0_MEMBERS } S801A2CF0;
 /* SlgVoiceMan: vtable SlgVoiceMan_vtbl (auto/text_801A27D4.c); ctor/dtor SlgVoiceMan_ctor; alloc size 0x3C; base GnkTask */
 typedef struct SlgVoiceMan {
@@ -32,7 +32,7 @@ typedef struct SlgVoiceMan {
     void *f24;
     s32 f28;
     u8 p2C[0x8];
-    union { struct { Obj803DFE00V *f34; s32 f38; }; Obj803DFE00V *f34_v[2]; };
+    union { struct { GnkTaskV *f34; s32 f38; }; GnkTaskV *f34_v[2]; };
 } SlgVoiceMan;
 /* SlgVoice: vtable SlgVoice_vtbl (auto/text_801A27D4.c); ctor/dtor SlgVoice_ctor; alloc size 0x14C; base GnkTask */
 #define Obj80406370_MEMBERS \
@@ -48,7 +48,7 @@ typedef struct SlgVoice { Obj80406370_MEMBERS } SlgVoice;
 /* Str803C2D68: this unit's string pool */
 typedef struct Str803C2D68 { char f0[0x14]; char f14[0x25]; char f39[0x27]; char f60[0x2A]; char f8A[0x22]; char fAC[0x23]; char fCF[0x2B]; u8 pFA[0x6]; } Str803C2D68;
 /* Obj80406370V: C++ view of SlgVoice (the voice player) */
-struct Obj80406370V : Obj803DFE00V { s32 f34; s32 f38; f32 f3C; s32 f40; char f44[0x100]; s32 f144; s32 f148; };
+struct Obj80406370V : GnkTaskV { s32 f34; s32 f38; f32 f3C; s32 f40; char f44[0x100]; s32 f144; s32 f148; };
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
@@ -93,7 +93,7 @@ static void fn_80197728(S_fn_80197728_801A27D4 *arg0) {
     SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 void SlgVoice_Kill(SlgVoice *arg0);
 void SlgVoice_Phase2Pre(SlgVoice *arg0);
@@ -143,7 +143,7 @@ void SlgVoice_Kill(SlgVoice *arg0) {
 }
 
 void SlgVoice_Phase2Pre(SlgVoice *arg0) {
-    extern const Str803C2D68 lbl_803C2D68;
+    extern const Str803C2D68 SlgVoiceStrings;
     extern T_lbl_8056FFC8 *gSlgRoot;
     
     s32 GnkMsPlayVoice(const void *, void *, s32, s32);
@@ -161,7 +161,7 @@ void SlgVoice_Phase2Pre(SlgVoice *arg0) {
                 if (arg0->f38 == 0) {
                     arg0->f144 = GnkMsPlayVoiceById(arg0->f40, 1, 0);
                 } else if (arg0->f38 == 1) {
-                    arg0->f144 = GnkMsPlayVoice(lbl_803C2D68.f0, arg0->f44, 1, 0);
+                    arg0->f144 = GnkMsPlayVoice(SlgVoiceStrings.f0, arg0->f44, 1, 0);
                 }
             }
             if (arg0->f3C > 0.0f) {
@@ -192,7 +192,7 @@ void SlgVoice_Phase2Pre(SlgVoice *arg0) {
 }
 
 s32 SlgVoice_Play(SlgVoice *arg0, s32 arg1, s32 arg2, f32 farg0) {
-    extern const Str803C2D68 lbl_803C2D68;
+    extern const Str803C2D68 SlgVoiceStrings;
     s32 GnkMsPlayVoiceById(s32, s32, s32);
     void SlgVoice_Stop(SlgVoice *arg0);
     M2C_UNK GnkPrintf(const char *, ...);
@@ -208,13 +208,13 @@ s32 SlgVoice_Play(SlgVoice *arg0, s32 arg1, s32 arg2, f32 farg0) {
     arg0->f40 = arg1;
     arg0->f34 = 1;
     arg0->f38 = 0;
-    GnkPrintf(lbl_803C2D68.f14, arg1, farg0);
+    GnkPrintf(SlgVoiceStrings.f14, arg1, farg0);
     arg0->f4 |= 0x80000000;
     return arg0->f144;
 }
 
 s32 SlgVoice_PlayFile(SlgVoice *arg0, const char *arg1, s32 arg2, f32 farg0) {
-    extern const Str803C2D68 lbl_803C2D68;
+    extern const Str803C2D68 SlgVoiceStrings;
     u32 IzStrLen(const char *);
     void IzStrCpy(void *, const char *);
     s32 GnkMsPlayVoice(const void *, void *, s32, s32);
@@ -227,12 +227,12 @@ s32 SlgVoice_PlayFile(SlgVoice *arg0, const char *arg1, s32 arg2, f32 farg0) {
     }
     SlgVoice_Stop(arg0);
     arg0->f148 = arg2;
-    arg0->f144 = GnkMsPlayVoice(lbl_803C2D68.f0, (void *) arg1, 1, 0);
+    arg0->f144 = GnkMsPlayVoice(SlgVoiceStrings.f0, (void *) arg1, 1, 0);
     arg0->f3C = farg0;
     IzStrCpy(arg0->f44, arg1);
     arg0->f34 = 1;
     arg0->f38 = 1;
-    GnkPrintf(lbl_803C2D68.f39, (s32)arg0->f44, farg0);
+    GnkPrintf(SlgVoiceStrings.f39, (s32)arg0->f44, farg0);
     arg0->f4 |= 0x80000000;
     return arg0->f144;
 }
@@ -274,7 +274,7 @@ void SlgVoiceMan_Kill(SlgVoiceMan *arg0) {
 
 void SlgVoiceMan_Phase2Pre(SlgVoiceMan *arg0) {
     u32 i;
-    Obj803DFE00V *p;
+    GnkTaskV *p;
     s32 flags;
 
     if (!(arg0->f4 & 0x40000000)) {
@@ -297,7 +297,7 @@ void SlgVoiceMan_Phase2Pre(SlgVoiceMan *arg0) {
 s32 SlgVoiceMan_Play(S801A2CF0 *arg0,s32 arg1,s32 arg2,f32 farg0) {
 void *GnkTask_New(s32);
 M2C_UNK GnkErrorf(char *,...);
-extern const Str803C2D68 lbl_803C2D68;
+extern const Str803C2D68 SlgVoiceStrings;
 u32 i;
 SlgVoice *p;
 void *created;
@@ -314,13 +314,13 @@ if(!created) return -1;
 return SlgVoice_Play((SlgVoice *)created,arg1,arg2,farg0);
 }
 }
-GnkErrorf((char *)lbl_803C2D68.f60,arg1);
+GnkErrorf((char *)SlgVoiceStrings.f60,arg1);
 for(i=0;i<2;i++,arg0=(S801A2CF0 *)(arg0->f4)) {
 p=arg0->f34;
 if(p) {
 switch(p->f38) {
-case 0: GnkErrorf((char *)lbl_803C2D68.f8A,i,p->f40); break;
-case 1: GnkErrorf((char *)lbl_803C2D68.fAC,i,p->f44); break;
+case 0: GnkErrorf((char *)SlgVoiceStrings.f8A,i,p->f40); break;
+case 1: GnkErrorf((char *)SlgVoiceStrings.fAC,i,p->f44); break;
 }
 }
 }
@@ -332,7 +332,7 @@ s32 SlgVoiceMan_PlayFile(S801A2CF0 *arg0, const char *arg1, s32 arg2, f32 farg0)
     void SlgVoiceMan_StopFile(S801A2CF0 *, s32);
     void *GnkTask_New(s32);
     M2C_UNK GnkErrorf(char *, ...);
-    extern const Str803C2D68 lbl_803C2D68;
+    extern const Str803C2D68 SlgVoiceStrings;
     u32 i;
     SlgVoice *p;
     void *created;
@@ -352,13 +352,13 @@ s32 SlgVoiceMan_PlayFile(S801A2CF0 *arg0, const char *arg1, s32 arg2, f32 farg0)
             return SlgVoice_PlayFile((SlgVoice *)created, arg1, arg2, farg0);
         }
     }
-    GnkErrorf((char *)lbl_803C2D68.fCF, arg1);
+    GnkErrorf((char *)SlgVoiceStrings.fCF, arg1);
     for (i = 0; i < 2; i++, arg0 = (S801A2CF0 *)(arg0->f4)) {
         p = arg0->f34;
         if (p) {
             switch (p->f38) {
-            case 0: GnkErrorf((char *)lbl_803C2D68.f8A, i, p->f40); break;
-            case 1: GnkErrorf((char *)lbl_803C2D68.fAC, i, p->f44); break;
+            case 0: GnkErrorf((char *)SlgVoiceStrings.f8A, i, p->f40); break;
+            case 1: GnkErrorf((char *)SlgVoiceStrings.fAC, i, p->f44); break;
             }
         }
     }
@@ -401,7 +401,7 @@ void SlgVoiceMan_StopFile(S801A2CF0 *arg0, s32 arg1) {
 }
 
 void SlgVoiceMan_StopAll(SlgVoiceMan *arg0) {
-    Obj803DFE00V *zero;
+    GnkTaskV *zero;
     SlgVoiceMan *p;
     u32 i;
 
@@ -446,7 +446,7 @@ M2C_UNK GnkErrorf(char *, ...);
 
 void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 
-extern const Str803C2D68 lbl_803C2D68 = {
+extern const Str803C2D68 SlgVoiceStrings = {
     "DISK1/SOUND/ADXARMS",
     "[SLG][Voice] PlayId:%d, StartTime:%f",
     "[SLG][Voice] FileName:%s, StartTime:%f",

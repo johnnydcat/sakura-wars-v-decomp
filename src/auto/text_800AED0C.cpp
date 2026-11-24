@@ -14,7 +14,7 @@ extern "C" {
     Obj803DF4E0_MEMBERS
 typedef struct GnuEnvChange { GnuEnvChange_MEMBERS } GnuEnvChange;
 /* pointee structs (pointer analysis, s58) */
-extern const StrPool_803B9168 lbl_803B9168;
+extern const StrPool_803B9168 GnuFileStrings;
 extern void *GnuFile_vtbl[];
 
 s32 strlen();
@@ -217,7 +217,7 @@ void *GnuFile_dtor(GnuFile *arg0, s32 arg1) {
             arg0->f5C = 0;
         }
         if (arg0->f58 != 0) {
-            Obj803DFE00V *vObj803DFE00V = (Obj803DFE00V *)arg0->f58;
+            GnkTaskV *vObj803DFE00V = (GnkTaskV *)arg0->f58;
             vObj803DFE00V->m800074F8();
             arg0->f58 = 0;
         }
@@ -237,7 +237,7 @@ void GnuFile_Phase2Pre(GnuFile *arg0) {
     switch (arg0->f34) {
     case 0:
         arg0->f4 |= 0x80000000;
-        sprintf((s32) arg0->f68, (void *) lbl_803B9168.s0, arg0->f3C, arg0->f40);
+        sprintf((s32) arg0->f68, (void *) GnuFileStrings.s0, arg0->f3C, arg0->f40);
         if (arg0->f38 != 0) {
             GnuFileCacheReq_Find(arg0->f58, (s32) arg0->f68, 0, 0);
             arg0->f34 = 1;
@@ -326,7 +326,7 @@ void GnuFile_Phase2Pre(GnuFile *arg0) {
         w = arg0->f58->f4;
         if ((w & 0x80000000) == 0) {
             if (w & 0x40000000) {
-                GnkPrintf(lbl_803B9168.s6);
+                GnkPrintf(GnuFileStrings.s6);
             }
             w = arg0->f4;
             arg0->f34 = 10;
@@ -367,7 +367,7 @@ void GnuFile_Phase2Pre(GnuFile *arg0) {
         break;
     case 11:
         if (arg0->f50 == 0) {
-            GnkErrorf((char *) (lbl_803B9168.s27));
+            GnkErrorf((char *) (GnuFileStrings.s27));
             w = arg0->f4;
             arg0->f50 = 1;
             arg0->f4 = (w & 0x7FFFFFFF) | 0x40000000;
@@ -390,7 +390,7 @@ void GnuFile_RetryRead(GnuFile *arg0) {
         GnkBufferHeapFree(p);
         arg0->f48 = (s32)NULL;
     }
-    GnkTagErrorf((s32) arg0, (void *) (lbl_803B9168.s40), arg0->f68);
+    GnkTagErrorf((s32) arg0, (void *) (GnuFileStrings.s40), arg0->f68);
     arg0->f34 = 2;
 }
 
@@ -417,6 +417,6 @@ void *GnuFile_vtbl[14] = {
 };
 
 /* .rodata 803B9168-803B91D8 */
-extern const StrPool_803B9168 lbl_803B9168 = { "%s/%s", "[GnuFile][War]Cache write error.", "[GnuFile]Critical error.", "[Gnk][War] %s File Read Error...Retrying.\000\000\000\000\000\000" };
+extern const StrPool_803B9168 GnuFileStrings = { "%s/%s", "[GnuFile][War]Cache write error.", "[GnuFile]Critical error.", "[Gnk][War] %s File Read Error...Retrying.\000\000\000\000\000\000" };
 
 } /* extern "C" */

@@ -202,7 +202,7 @@ void SlgGridDistCalc_Run(SlgGridDistCalc *arg0) {
  }
  }
  heap=arg0->f186A54;
- if(heap) { delete (Obj803DFE00V *)heap; arg0->f186A54=NULL; }
+ if(heap) { delete (GnkTaskV *)heap; arg0->f186A54=NULL; }
  #pragma cplusplus reset
  }
 }

@@ -324,13 +324,13 @@ void SlgArmsSituation_Kill(SlgArmsSituation *arg0) {
  void fn_801CBFB4(void*); s32 fn_801CC724(s32); s32 fn_801CC6C0(s32);
  extern const f32 lbl_80573120; extern const f32 lbl_80573128; extern const f32 lbl_8057312C;
  extern const Str803C0790 SlgArmsSituationStrings;
- Obj803DFE00V *p; Obj80403380_f1FC *list; S801A67E0 *entry; s32 offset; u32 n,i; T_fn_80161C18_mgr *mgr; T_fn_80161C18_mgr2 *mgr2; s32 sub80,sub88; s32 id,type;
+ GnkTaskV *p; Obj80403380_f1FC *list; S801A67E0 *entry; s32 offset; u32 n,i; T_fn_80161C18_mgr *mgr; T_fn_80161C18_mgr2 *mgr2; s32 sub80,sub88; s32 id,type;
  mgr=(T_fn_80161C18_mgr *)gSlgMain;sub80=mgr?mgr->f80:0;
  if(sub80) SlgMapSys_StartFade(mgr?gSlgMain->f80:0,lbl_80573128,lbl_8057312C);
  mgr2=(T_fn_80161C18_mgr2 *)gSlgMain;sub88=mgr2?mgr2->f88:0;
  if(sub88) fn_801C3994(mgr2?gSlgMain->f88:0,lbl_80573128,lbl_8057312C);
  if(gSlgMain)SlgMain_StartFade(gSlgMain,lbl_80573128,lbl_80573120);
- p=(Obj803DFE00V *)(((void *)arg0->f1FC));
+ p=(GnkTaskV *)(((void *)arg0->f1FC));
  if(p){
  p->m800074F8();
  arg0->f1FC= 0;
@@ -370,7 +370,7 @@ s32 SlgArmsSituation_Create(SlgArmsSituation *);
 void SlgArmsSituation_Open(SlgArmsSituation *);
 void SlgArmsSituation_Close(SlgArmsSituation *);
 void SlgArmsSituation_ChangeArea(SlgArmsSituation *,s32,s32);
-s32 fn_80168D1C(void*);
+s32 SlgBs1_GetScriptChunk2(void*);
 void SlgEvent_LoadEventScript(void*,s32,s32);
 void SlgMain_StartFade(void*,f32,f32);
 extern S8019C7D0 *gSlgMain;
@@ -391,7 +391,7 @@ arg0->f4C=2;
 mgr=gSlgMain;
 a=mgr?gSlgMain->f98:0;
 b=mgr?gSlgMain->f7C:0;
-SlgEvent_LoadEventScript(a,fn_80168D1C(b),0);
+SlgEvent_LoadEventScript(a,SlgBs1_GetScriptChunk2(b),0);
 }return;
 case 2:
 if(!SlgArmsSituation_Create(arg0))goto failed;
@@ -515,7 +515,7 @@ void SlgArmsSituation_RequestOpen(SlgArmsSituation *arg0) {
 
 void SlgArmsSituation_Open(SlgArmsSituation *arg0)
 {
-  s32 fn_8001B480(void *, s32, s32, s32);
+  s32 AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
   s32 SlgArmsAreaCorDiagram_OpenForCurrent(s32);
   void SlgArmsSituation_ChangeArea(SlgArmsSituation *, s32, s32);
   extern const f32 lbl_80573130;
@@ -530,27 +530,27 @@ void SlgArmsSituation_Open(SlgArmsSituation *arg0)
   n = 0;
   if (arg0->f1D4 != 0) {
     model->set(0xB, 1);
-    fn_8001B480(model, 0xB, 0, 0);
+    AbkPlayer_SetCurrentMomlistId(model, 0xB, 0, 0);
     n = 1;
   }
   if (arg0->f1D8 != 0) {
     model->set(0xC, 1);
-    fn_8001B480(model, 0xC, 0, n * 2);
+    AbkPlayer_SetCurrentMomlistId(model, 0xC, 0, n * 2);
     n++;
   }
   if (arg0->f1DC != 0) {
     model->set(0xD, 1);
-    fn_8001B480(model, 0xD, 0, n * 2);
+    AbkPlayer_SetCurrentMomlistId(model, 0xD, 0, n * 2);
     n++;
   }
   if (arg0->f1E0 != 0) {
     model->set(0xE, 1);
-    fn_8001B480(model, 0xE, 0, n * 2);
+    AbkPlayer_SetCurrentMomlistId(model, 0xE, 0, n * 2);
     n++;
   }
   if (arg0->f1E4 != 0) {
     model->set(0xF, 1);
-    fn_8001B480(model, 0xF, 0, n * 2);
+    AbkPlayer_SetCurrentMomlistId(model, 0xF, 0, n * 2);
   }
   if (arg0->f1E8 != 0) model->set(0x10, 1);
   if (arg0->f1EC != 0) model->set(0x11, 1);
@@ -562,7 +562,7 @@ void SlgArmsSituation_Open(SlgArmsSituation *arg0)
 }
 
 void SlgArmsSituation_Close(SlgArmsSituation *arg0) {
-    s32 fn_8001B480(void *, s32, s32, s32);
+    s32 AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
     M2C_UNK SlgArmsAreaCorDiagram_Close(s32, f32);
     M2C_UNK SlgSound_Play(s32, s32, s32, s32, s32, f32);
     extern S8019C7D0 *gSlgMain;
@@ -571,44 +571,44 @@ void SlgArmsSituation_Close(SlgArmsSituation *arg0) {
     T_fn_801625E8_obj *obj;
     s32 i;
 
-    fn_8001B480(arg0->f198->f34, 0, 0, 1);
+    AbkPlayer_SetCurrentMomlistId(arg0->f198->f34, 0, 0, 1);
     handle = arg0->f19C->f34;
-    fn_8001B480(handle, 0, 0, 1);
-    fn_8001B480(handle, 1, 0, 1);
+    AbkPlayer_SetCurrentMomlistId(handle, 0, 0, 1);
+    AbkPlayer_SetCurrentMomlistId(handle, 1, 0, 1);
     i = 0;
     if (arg0->f1D4 != 0) {
-        fn_8001B480(handle, 0xB, 0, 1);
+        AbkPlayer_SetCurrentMomlistId(handle, 0xB, 0, 1);
         i = 1;
     }
     if (arg0->f1D8 != 0) {
-        fn_8001B480(handle, 0xC, 0, i * 2 + 1);
+        AbkPlayer_SetCurrentMomlistId(handle, 0xC, 0, i * 2 + 1);
         i += 1;
     }
     if (arg0->f1DC != 0) {
-        fn_8001B480(handle, 0xD, 0, i * 2 + 1);
+        AbkPlayer_SetCurrentMomlistId(handle, 0xD, 0, i * 2 + 1);
         i += 1;
     }
     if (arg0->f1E0 != 0) {
-        fn_8001B480(handle, 0xE, 0, i * 2 + 1);
+        AbkPlayer_SetCurrentMomlistId(handle, 0xE, 0, i * 2 + 1);
         i += 1;
     }
     if (arg0->f1E4 != 0) {
-        fn_8001B480(handle, 0xF, 0, i * 2 + 1);
+        AbkPlayer_SetCurrentMomlistId(handle, 0xF, 0, i * 2 + 1);
     }
     if (arg0->f1E8 != 0) {
-        fn_8001B480(handle, 0x10, 0, 1);
+        AbkPlayer_SetCurrentMomlistId(handle, 0x10, 0, 1);
     }
     if (arg0->f1EC != 0) {
-        fn_8001B480(handle, 0x11, 0, 1);
+        AbkPlayer_SetCurrentMomlistId(handle, 0x11, 0, 1);
     }
     if (arg0->f1F0 != 0) {
-        fn_8001B480(handle, 0x15, 0, 1);
+        AbkPlayer_SetCurrentMomlistId(handle, 0x15, 0, 1);
     }
     if (arg0->f1F4 != 0) {
-        fn_8001B480(handle, 0x16, 0, 1);
+        AbkPlayer_SetCurrentMomlistId(handle, 0x16, 0, 1);
     }
     if (arg0->f1F8 != 0) {
-        fn_8001B480(handle, 0x17, 0, 1);
+        AbkPlayer_SetCurrentMomlistId(handle, 0x17, 0, 1);
     }
     arg0->f1C0 = lbl_80573134;
     arg0->f1BC = lbl_80573128 + lbl_80573134;
@@ -816,28 +816,28 @@ fail:
 s32 SlgArmsSituation_Release(SlgArmsSituation *arg0) {
 if(arg0->f1B0) {
 for(u32 i=0;i<((u32)arg0->f1B8);++i) {
-Obj803DFE00V *p=((Obj803DFE00V **)arg0->f1B0)[i];
-if(p) {p->m800074F8(); ((Obj803DFE00V **)arg0->f1B0)[i]=0;}
+GnkTaskV *p=((GnkTaskV **)arg0->f1B0)[i];
+if(p) {p->m800074F8(); ((GnkTaskV **)arg0->f1B0)[i]=0;}
 }
 if(arg0->f1B0) {GnkDeleteArray((s32)arg0->f1B0); arg0->f1B0=0;}
 }
 if(arg0->f1B4) {
 for(u32 i=0;i<((u32)arg0->f1B8);++i) {
-Obj803DFE00V *p=((Obj803DFE00V **)arg0->f1B4)[i];
-if(p) {p->m800074F8(); ((Obj803DFE00V **)arg0->f1B4)[i]=0;}
+GnkTaskV *p=((GnkTaskV **)arg0->f1B4)[i];
+if(p) {p->m800074F8(); ((GnkTaskV **)arg0->f1B4)[i]=0;}
 }
 if(arg0->f1B4) {GnkDeleteArray((s32)arg0->f1B4); arg0->f1B4=0;}
 }
 arg0->f1B8=0;
 if(arg0->f1A8) {
 for(u32 i=0;i<((u32)arg0->f1AC);++i) {
-Obj803DFE00V *p=((Obj803DFE00V **)arg0->f1A8)[i];
+GnkTaskV *p=((GnkTaskV **)arg0->f1A8)[i];
 if(p) {p->m800074F8(); arg0->f1A8[i]=0;}
 }
 if(arg0->f1A8) {GnkDeleteArray((s32)arg0->f1A8); arg0->f1A8=0;}
 }
 arg0->f1AC=0;
-for(s32 i=0;i<4;++i) { Obj803DFE00V *p=((Obj803DFE00V *)arg0->f198); if(p) {p->m800074F8(); arg0->f198=0;} arg0=(SlgArmsSituation *)(&arg0->f4); }
+for(s32 i=0;i<4;++i) { GnkTaskV *p=((GnkTaskV *)arg0->f198); if(p) {p->m800074F8(); arg0->f198=0;} arg0=(SlgArmsSituation *)(&arg0->f4); }
 return 1;
 }
 CamMgr80161938 *GnkEnvGet(s32);
@@ -1028,7 +1028,7 @@ normal_transform:
 }
 #pragma pop
 
-s32 fn_8001B480(void *, s32, s32, s32);
+s32 AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
 M2C_UNK AbkPlayer_Restart(void *);
 M2C_UNK SlgUnit_ResetMotionFrame(void *);
 M2C_UNK SlgArmsAreaCorDiagram_SelectArea_thunk(s32, s32);
@@ -1061,8 +1061,8 @@ void SlgArmsSituation_ChangeArea(SlgArmsSituation *self, s32 arg1, s32 arg2) {
     }
     model = self->f19C->f34;
     if (arg1 < 0) {
-        if (model != 0 && self->f1F0 != 0) fn_8001B480(model, 0x15, 0, 2);
-        if (model != 0 && self->f1F8 != 0) fn_8001B480(model, 0x17, 0, 2);
+        if (model != 0 && self->f1F0 != 0) AbkPlayer_SetCurrentMomlistId(model, 0x15, 0, 2);
+        if (model != 0 && self->f1F8 != 0) AbkPlayer_SetCurrentMomlistId(model, 0x17, 0, 2);
         if (self->f1C4 == 0) {
             e = FindStageEntry2816();
             self->f1C4 = (e != 0 ? ((s32)e->f4) : 0) - 1;
@@ -1070,8 +1070,8 @@ void SlgArmsSituation_ChangeArea(SlgArmsSituation *self, s32 arg1, s32 arg2) {
             self->f1C4 = self->f1C4 - 1;
         }
     } else if (arg1 > 0) {
-        if (model != 0 && self->f1F4 != 0) fn_8001B480(model, 0x16, 0, 2);
-        if (model != 0 && self->f1F8 != 0) fn_8001B480(model, 0x17, 0, 2);
+        if (model != 0 && self->f1F4 != 0) AbkPlayer_SetCurrentMomlistId(model, 0x16, 0, 2);
+        if (model != 0 && self->f1F8 != 0) AbkPlayer_SetCurrentMomlistId(model, 0x17, 0, 2);
         e = FindStageEntry2816();
         if ((u32)(self->f1C4 + 1) >= (e != 0 ? e->f4 : 0)) {
             self->f1C4 = 0;
@@ -1135,11 +1135,11 @@ void SlgArmsSituation_ChangeArea(SlgArmsSituation *self, s32 arg1, s32 arg2) {
                 if (m2 != 0) AbkPlayer_Restart(m2);
             }
             if (self->f1D0 == 0) {
-                fn_8001B480(m1s.p, 0, 0, 0);
-                if (m2 != 0) fn_8001B480(m2, 0, 0, 0);
+                AbkPlayer_SetCurrentMomlistId(m1s.p, 0, 0, 0);
+                if (m2 != 0) AbkPlayer_SetCurrentMomlistId(m2, 0, 0, 0);
             } else {
-                fn_8001B480(m1s.p, 0, 0, 1);
-                if (m2 != 0) fn_8001B480(m2, 0, 0, 1);
+                AbkPlayer_SetCurrentMomlistId(m1s.p, 0, 0, 1);
+                if (m2 != 0) AbkPlayer_SetCurrentMomlistId(m2, 0, 0, 1);
             }
             if (gSlgWork->f64.f4 == u) {
                 self->f1A4->f18 &= 0xF10F7FFF;
@@ -1147,9 +1147,9 @@ void SlgArmsSituation_ChangeArea(SlgArmsSituation *self, s32 arg1, s32 arg2) {
                 if (m3 != 0) {
                     AbkPlayer_Restart(m3);
                     if (self->f1D0 == 0) {
-                        fn_8001B480(m3, 0, 0, 0);
+                        AbkPlayer_SetCurrentMomlistId(m3, 0, 0, 0);
                     } else {
-                        fn_8001B480(m3, 0, 0, 1);
+                        AbkPlayer_SetCurrentMomlistId(m3, 0, 0, 1);
                     }
                 }
             }
@@ -1206,7 +1206,7 @@ void *GnkTask_New(s32);
 SlgArmsAcrobata *SlgArmsAcrobata_ctor(void *, void *);
 M2C_UNK SlgArmsAcrobata_Start(void *, s32, s32, s32);
 
-s32 fn_80168D1C(void *self);
+s32 SlgBs1_GetScriptChunk2(void *self);
 
 /* data (moved from auto_data/data_80403330.c) */
 extern void IzTask_Phase1Post();

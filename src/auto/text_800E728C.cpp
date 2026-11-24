@@ -71,7 +71,7 @@ s32 MrsPad_IsTrigger(s32, s32);
 M2C_UNK GnkTagErrorf(s32, void *, ...);
 M2C_UNK MrsUnit_dtor(void *, s32);
 
-M2C_UNK fn_8001B480(s32, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 M2C_UNK GnkMainHeapFree(s32, s32);
@@ -165,17 +165,17 @@ void *LdPhotoViewer_ctor(LdPhotoViewer *arg0) {
 
 void *LdPhotoViewer_dtor(LdPhotoViewer *arg0, s32 arg1) {
 
-Obj803DFE00V *p;
-Obj803DFE00V *q;
+GnkTaskV *p;
+GnkTaskV *q;
 if(arg0) {
-p=((Obj803DFE00V *)arg0->f9C);
+p=((GnkTaskV *)arg0->f9C);
 arg0->f10=((u8 *)LdPhotoViewer_vtbl);
 if(p) {delete p; arg0->f9C=0;}
-q=((Obj803DFE00V *)arg0->f98);
+q=((GnkTaskV *)arg0->f98);
 if(q) {q->m800074F8(); arg0->f98=0;}
-q=((Obj803DFE00V *)arg0->f94);
+q=((GnkTaskV *)arg0->f94);
 if(q) {q->m800074F8(); arg0->f94=0;}
-q=((Obj803DFE00V *)arg0->f258);
+q=((GnkTaskV *)arg0->f258);
 if(q) {q->m800074F8(); arg0->f258=0;}
 if(arg0->fA0) {GnkMainHeapFree(arg0->fA0,0); arg0->fA0=0;}
 GnuTextBuf_dtor(&arg0->f1B8,-1);
@@ -380,7 +380,7 @@ void LdPhotoViewer_CmdSetup(LdPhotoViewer *arg0) {
         GnuTextGtpaInitParam((s32)&arg0->f1B8, arg0->fA0, 0);
         LdPhotoViewer_SetPageText(arg0);
         if (arg0->f94 != NULL) {
-            ((Obj803DFE00V *)arg0->f94)->m800074F8();
+            ((GnkTaskV *)arg0->f94)->m800074F8();
             arg0->f94 = 0;
         }
         ok = 0;
@@ -503,7 +503,7 @@ void LdPhotoViewer_CmdExecute(LdPhotoViewer *arg0) {
         }
         LdPhotoViewer_LoadPage(arg0, 1, arg0->f260);
         if (arg0->f9C->f120 != NULL) arg0->f9C->f120->v03(0xC, 1);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0xC, 0, 0);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0xC, 0, 0);
         arg0->f58++;
         break;
     case 16:
@@ -513,11 +513,11 @@ void LdPhotoViewer_CmdExecute(LdPhotoViewer *arg0) {
     case 17:
         arg0->f4 &= ~0x4000;
         LdPhotoViewer_SetPageText(arg0);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0, 0, 1);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x14, 0, 1);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x15, 0, 1);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x16, 0, 1);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x17, 0, 1);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0, 0, 1);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x14, 0, 1);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x15, 0, 1);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x16, 0, 1);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x17, 0, 1);
         arg0->f270 = 10.0f;
         arg0->f58++;
         break;
@@ -536,10 +536,10 @@ void LdPhotoViewer_CmdExecute(LdPhotoViewer *arg0) {
         if (arg0->f9C->f120 != NULL) arg0->f9C->f120->v03(0x15, 1);
         if (arg0->f9C->f120 != NULL) arg0->f9C->f120->v03(0x16, 1);
         if (arg0->f9C->f120 != NULL) arg0->f9C->f120->v03(0x17, 1);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x14, 0, 2);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x15, 0, 2);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x16, 0, 2);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x17, 0, 2);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x14, 0, 2);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x15, 0, 2);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x16, 0, 2);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x17, 0, 2);
         if (arg0->f9C->f120 != NULL) arg0->f9C->f120->v06(0xC);
         arg0->f270 += 10.0f;
         arg0->f58++;
@@ -560,7 +560,7 @@ void LdPhotoViewer_CmdExecute(LdPhotoViewer *arg0) {
         }
         LdPhotoViewer_LoadPage(arg0, 1, arg0->f260);
         if (arg0->f9C->f120 != NULL) arg0->f9C->f120->v03(0xB, 1);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0xB, 0, 0);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0xB, 0, 0);
         arg0->f58++;
         break;
     case 21:
@@ -570,11 +570,11 @@ void LdPhotoViewer_CmdExecute(LdPhotoViewer *arg0) {
     case 22:
         arg0->f4 &= ~0x4000;
         LdPhotoViewer_SetPageText(arg0);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0, 0, 1);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x14, 0, 1);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x15, 0, 1);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x16, 0, 1);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x17, 0, 1);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0, 0, 1);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x14, 0, 1);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x15, 0, 1);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x16, 0, 1);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x17, 0, 1);
         arg0->f270 = 10.0f;
         arg0->f58++;
         break;
@@ -593,10 +593,10 @@ void LdPhotoViewer_CmdExecute(LdPhotoViewer *arg0) {
         if (arg0->f9C->f120 != NULL) arg0->f9C->f120->v03(0x15, 1);
         if (arg0->f9C->f120 != NULL) arg0->f9C->f120->v03(0x16, 1);
         if (arg0->f9C->f120 != NULL) arg0->f9C->f120->v03(0x17, 1);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x14, 0, 2);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x15, 0, 2);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x16, 0, 2);
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x17, 0, 2);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x14, 0, 2);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x15, 0, 2);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x16, 0, 2);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0x17, 0, 2);
         if (arg0->f9C->f120 != NULL) arg0->f9C->f120->v06(0xB);
         arg0->f270 += 10.0f;
         arg0->f58++;
@@ -612,7 +612,7 @@ void LdPhotoViewer_CmdExecute(LdPhotoViewer *arg0) {
     state50:
         arg0->f58 = 50;
         arg0->f4 &= ~0xC000;
-        if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0xD, 0, 1);
+        if (arg0->f9C->f120_pvoid != NULL) AbkPlayer_SetCurrentMomlistId(arg0->f9C->f120_s32, 0xD, 0, 1);
         arg0->f270 = 20.0f;
         arg0->f58++;
         break;
@@ -624,7 +624,7 @@ void LdPhotoViewer_CmdExecute(LdPhotoViewer *arg0) {
         }
         GnuWipeManager_SetVisible((void *)GnuWipeManager_Get(), 1);
         if (arg0->f9C != NULL) {
-            delete ((Obj803DFE00V *)arg0->f9C);
+            delete ((GnkTaskV *)arg0->f9C);
             arg0->f9C = 0;
         }
         AdvCameraPicture_ReleasePhoto(arg0->f25C, 0, -1);

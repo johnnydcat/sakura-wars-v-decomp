@@ -41,8 +41,8 @@ typedef struct T800818E4_node {
     struct T800818E4_obj_fBC *fBC; \
     void *fC0;
 typedef struct T800818E4_obj { T800818E4_obj_MEMBERS } T800818E4_obj;
-/* S8008154C: first parameter of MrsSlideNc_param */
-#define S8008154C_MEMBERS \
+/* T_MrsSlideNc_param_arg0: first parameter of MrsSlideNc_param */
+#define T_MrsSlideNc_param_arg0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x30]; \
@@ -56,9 +56,9 @@ typedef struct T800818E4_obj { T800818E4_obj_MEMBERS } T800818E4_obj;
     f32 f54; \
     u8 p58[0x3C]; \
     T8008154C_node *f94;
-typedef struct S8008154C { S8008154C_MEMBERS } S8008154C;
-/* S800818E4: first parameter of MrsSlideNc_exec */
-#define S800818E4_MEMBERS \
+typedef struct T_MrsSlideNc_param_arg0 { T_MrsSlideNc_param_arg0_MEMBERS } T_MrsSlideNc_param_arg0;
+/* T_MrsSlideNc_exec_arg0: first parameter of MrsSlideNc_exec */
+#define T_MrsSlideNc_exec_arg0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x2C]; \
@@ -69,7 +69,7 @@ typedef struct S8008154C { S8008154C_MEMBERS } S8008154C;
     s32 f58; \
     u8 p5C[0x38]; \
     T800818E4_node *f94;
-typedef struct S800818E4 { S800818E4_MEMBERS } S800818E4;
+typedef struct T_MrsSlideNc_exec_arg0 { T_MrsSlideNc_exec_arg0_MEMBERS } T_MrsSlideNc_exec_arg0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T800818E4_obj_fBC T800818E4_obj_fBC;
 typedef struct T800818E4_node_f8 T800818E4_node_f8;
@@ -85,8 +85,8 @@ struct T800818E4_obj_fBC { T800818E4_obj_fBC_MEMBERS };
 struct T800818E4_node_f8 { T800818E4_node_f8_MEMBERS };
 void MrsSlideNc_start(void *arg0);
 void MrsSlideNc_stop(MrsSlideNc *arg0);
-void MrsSlideNc_param(S8008154C *arg0);
-void MrsSlideNc_exec(S800818E4 *arg0);
+void MrsSlideNc_param(T_MrsSlideNc_param_arg0 *arg0);
+void MrsSlideNc_exec(T_MrsSlideNc_exec_arg0 *arg0);
 void *MrsSlideNc_dtor(MrsSlideNc *arg0, s32 arg1);
 extern struct EvtHandler80081 MrsSlideNc_CommandTable[];
 extern void *MrsSlideNc_vtbl[];
@@ -172,14 +172,14 @@ void MrsSlideNc_DeleteAll(MrsSlideNc *arg0) {
 }
 
 void MrsSlideNc_KillEntry(MrsSlideNc *arg0, T800818E4_node *arg1) {
-    Obj803DFE00V *obj;
+    GnkTaskV *obj;
 
-    obj = ((Obj803DFE00V *)arg1->f8);
+    obj = ((GnkTaskV *)arg1->f8);
     if (obj != NULL) {
         obj->m800074F8();
         arg1->f8 = (T800818E4_node_f8 *)NULL;
     }
-    obj = ((Obj803DFE00V *)arg1->fC);
+    obj = ((GnkTaskV *)arg1->fC);
     if (obj != NULL) {
         obj->m800074F8();
         arg1->fC = (T800818E4_node_f8 *)NULL;
@@ -206,7 +206,7 @@ void MrsSlideNc_stop(MrsSlideNc *arg0) {
     MrsUnit_SetResult(arg0, &sp8);
 }
 
-void MrsSlideNc_param(S8008154C *arg0){
+void MrsSlideNc_param(T_MrsSlideNc_param_arg0 *arg0){
 void *GnkNew(s32);
 void *GnkTask_New(s32);
 void GnkTagErrorf(void*,void*,...);
@@ -278,7 +278,7 @@ break;
 zero2=0;MrsUnit_SetResult(arg0,&zero2);
 }
 
-void MrsSlideNc_exec(S800818E4 *arg0) {
+void MrsSlideNc_exec(T_MrsSlideNc_exec_arg0 *arg0) {
     
     s32 MrsGetUnit(s32);
     void *MrsScene_FindPlane(s32, s32);

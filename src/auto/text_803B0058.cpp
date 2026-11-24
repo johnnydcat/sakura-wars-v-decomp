@@ -58,7 +58,7 @@ M2C_UNK GnkDelete(void *);
 
 M2C_UNK MlSfdControl_dtor(void *, s32);
 
-void MlSfdBase_RequestDelete(Obj803DFE00V *arg0) {
+void MlSfdBase_RequestDelete(GnkTaskV *arg0) {
     arg0->m803ABC6C();
     arg0->m803ABC64();
     arg0->f4 |= 0x8000;
@@ -401,9 +401,9 @@ fail:
     return 0;
 }
 void MlSfdDraw_ReleaseTexture(MlSfdDraw *arg0) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
-    child = ((Obj803DFE00V *)arg0->f4);
+    child = ((GnkTaskV *)arg0->f4);
     if (child != NULL) {
         child->m803ABC68();
         arg0->f4 = 0;

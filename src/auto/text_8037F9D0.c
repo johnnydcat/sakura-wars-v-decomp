@@ -479,7 +479,7 @@ extern "C" s32 IzPadServer_Destroy(void) {
  extern s32 gIzPadServer;
  extern const Str803DA708 lbl_803DA708;
  if (gIzPadServer != 0) {
- delete (Obj803DF4E0V *)gIzPadServer;
+ delete (IzBaseV *)gIzPadServer;
  gIzPadServer=0;
  return 1;
  }

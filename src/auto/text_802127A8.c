@@ -74,9 +74,9 @@ M2C_UNK AdvSound_vtbl[16] = {
     (s32)IzTask_Phase3Pre, (s32)IzTask_Phase3Post, (s32)IzTask_Phase4Pre, (s32)IzTask_Phase4Post, (s32)IzTask_CanDelete, (s32)IzTask_Slot30,
     (s32)IzTask_Kill, (s32)AdvSound_SaveHsl, (s32)MrsUnit_PrintStatus,
 };
-static Ptmf_802131C4 lbl_8040B398 = { 0, -1, (s32)AdvSound_CmdLoadHsl };
-static Ptmf_802131C4 lbl_8040B3A4 = { 0, -1, (s32)AdvSound_CmdLoadBank };
-static Ptmf_802131C4 lbl_8040B3B0 = { 0, -1, (s32)AdvSound_CmdWait };
+static Ptmf_802131C4 AdvSound_CmdLoadHsl_pmf = { 0, -1, (s32)AdvSound_CmdLoadHsl };
+static Ptmf_802131C4 AdvSound_CmdLoadBank_pmf = { 0, -1, (s32)AdvSound_CmdLoadBank };
+static Ptmf_802131C4 AdvSound_CmdWait_pmf = { 0, -1, (s32)AdvSound_CmdWait };
 /* string pool of the code below */
 const Str803C9674 lbl_803C9674 = {
     "[ADV][SE]Force Stop No %d.",
@@ -475,9 +475,9 @@ extern const Ptmf_802131C4 lbl_803C9750;
 
 void AdvSound_SInit(void) {
     Ent_802131C4 *t = (Ent_802131C4 *)AdvSound_CommandTable;
-    t[0].fn = lbl_8040B398;
-    t[1].fn = lbl_8040B3A4;
-    t[2].fn = lbl_8040B3B0;
+    t[0].fn = AdvSound_CmdLoadHsl_pmf;
+    t[1].fn = AdvSound_CmdLoadBank_pmf;
+    t[2].fn = AdvSound_CmdWait_pmf;
     t[3].fn = lbl_803C9750;
 }
 

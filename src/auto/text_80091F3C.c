@@ -4,8 +4,8 @@
 #include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* MrsMovie: first parameter of MrsMovie_Init */
-/* S80092178: first parameter of MrsMovie_Play */
-#define S80092178_MEMBERS \
+/* T_MrsMovie_Play_arg0: first parameter of MrsMovie_Play */
+#define T_MrsMovie_Play_arg0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
     u8 p8[0x2C]; \
@@ -16,16 +16,16 @@
     s32 f58; \
     u8 p5C[0x38]; \
     f32 f94;
-typedef struct S80092178 { S80092178_MEMBERS } S80092178;
+typedef struct T_MrsMovie_Play_arg0 { T_MrsMovie_Play_arg0_MEMBERS } T_MrsMovie_Play_arg0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8009202C_p T_fn_8009202C_p;
-typedef struct T_fn_8009202C_p {
+typedef struct T_MrsMovie_Init_p T_MrsMovie_Init_p;
+typedef struct T_MrsMovie_Init_p {
     u8 p0[0x4];
     u8 f4[0x34];
     s32 f38;
-} T_fn_8009202C_p;
+} T_MrsMovie_Init_p;
 void MrsMovie_Init(MrsMovie *arg0);
-void MrsMovie_Play(S80092178 *arg0);
+void MrsMovie_Play(T_MrsMovie_Play_arg0 *arg0);
 void *MrsMovie_dtor(MrsMovie *arg0, s32 arg1);
 extern void *MrsMovie_CommandTable[];
 extern void *MrsMovie_vtbl[];
@@ -110,7 +110,7 @@ M2C_UNK GnkTagErrorf(void*,char*,...);
 void MrsUnit_SetResult(void*,s32*);
 
 s32 a,b,c;
-T_fn_8009202C_p *p;
+T_MrsMovie_Init_p *p;
 s32 i;
 switch(arg0->f58) {
 case 0:
@@ -119,8 +119,8 @@ MrsMovie_Reset(arg0);
 if(!GnkMsPlayMovie(arg0->f38,1,0)) {
 GnkTagErrorf(arg0,lbl_803EA988); a=-1; MrsUnit_SetResult(arg0,&a); return;
 }
-p=(T_fn_8009202C_p *)(&arg0->f4);
-for(i=1;i<arg0->f34;p=(T_fn_8009202C_p *)p->f4,i++) {
+p=(T_MrsMovie_Init_p *)(&arg0->f4);
+for(i=1;i<arg0->f34;p=(T_MrsMovie_Init_p *)p->f4,i++) {
 if(p->f38>=0 && !GnkMsAddMovie(p->f38)) {
 GnkTagErrorf(arg0,lbl_803EA988); b=-1; MrsUnit_SetResult(arg0,&b); return;
 }
@@ -138,7 +138,7 @@ break;
 }
 
 
-void MrsMovie_Play(S80092178 *arg0) {
+void MrsMovie_Play(T_MrsMovie_Play_arg0 *arg0) {
 M2C_UNK GnkTagErrorf(void *, char *, ...);
 void MrsUnit_SetResult(void *, s32 *);
 M2C_UNK GnkMsStopMovie(void);

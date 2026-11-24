@@ -104,7 +104,7 @@ void *AmvEvent_ctor(AmvEvent *arg0, s32 arg1, s32 arg2) {
 }
 
 void *AmvEvent_dtor(AmvEvent *arg0, s32 arg1) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0 != NULL) {
         arg0->f10 = AmvEvent_vtbl;
@@ -112,7 +112,7 @@ void *AmvEvent_dtor(AmvEvent *arg0, s32 arg1) {
             GnkBufferHeapFree(arg0->f64);
             arg0->f64 = 0;
         }
-        child = (Obj803DFE00V *)arg0->f38;
+        child = (GnkTaskV *)arg0->f38;
         if (child != NULL) {
             child->m800074F8();
             arg0->f38 = (s32)NULL;
@@ -229,7 +229,7 @@ void AmvEvent_Phase2Pre(AmvEvent *arg0) {
  IzMemCopy((s32)p,arg0->f38->f48,copySize2);
  p=(GnuFile *)arg0->f38;
  if(p){
- ((Obj803DFE00V*)p)->m800074F8();
+ ((GnkTaskV*)p)->m800074F8();
  arg0->f38=0;
  }
  }

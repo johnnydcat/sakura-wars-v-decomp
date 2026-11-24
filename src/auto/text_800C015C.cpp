@@ -64,7 +64,7 @@ M2C_UNK GnuWipe_dtor(void *, s32);
 M2C_UNK GnuWipe_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 extern u8 lbl_803B9758[];
-void GnuWipe_Phase2Pre(Obj803DFE00V *arg0);
+void GnuWipe_Phase2Pre(GnkTaskV *arg0);
 
 void GnuWipe_Phase3Pre(void *arg0);
 

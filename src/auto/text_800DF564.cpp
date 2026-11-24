@@ -99,10 +99,10 @@ void *SysBlackout_ctor(SysBlackout *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 void *SysBlackout_dtor(SysBlackout *arg0, s32 arg1) {
     
-    Obj803DFE00V *temp_r0;
+    GnkTaskV *temp_r0;
 
     if (arg0 != NULL) {
-        temp_r0 = (Obj803DFE00V *)arg0->f3C;
+        temp_r0 = (GnkTaskV *)arg0->f3C;
         arg0->f10 = ((M2C_UNK *)SysBlackout_vtbl);
         delete temp_r0;
         GnkTask_dtor(arg0, 0);

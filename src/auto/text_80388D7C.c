@@ -1376,19 +1376,19 @@ void C_MTXLightPerspective(f32 *,f32,f32,f32,f32,f32,f32);
 
 #pragma pop
 
-void fn_8038B884(s32 arg0, s16 arg1) {
+void IzMesh_EmitPosIndex16(s32 arg0, s16 arg1) {
     *(s16 *) 0xCC008000 = arg1;
 }
 
-void fn_8038B890(s32 arg0, s16 arg1) {
+void IzMesh_EmitNrmIndex16(s32 arg0, s16 arg1) {
     *(s16 *) 0xCC008000 = arg1;
 }
 
-void fn_8038B89C(s32 arg0, s16 arg1) {
+void IzMesh_EmitClr0Index16(s32 arg0, s16 arg1) {
     *(s16 *) 0xCC008000 = arg1;
 }
 
-void fn_8038B8A8(s32 arg0, s16 arg1) {
+void IzMesh_EmitTexIndex16(s32 arg0, s16 arg1) {
     *(s16 *) 0xCC008000 = arg1;
 }
 
@@ -1413,11 +1413,11 @@ void IzMesh_Submit(Mesh803898D0 *arg0, Mesh803898D0 *arg1) {
  if(arg0->unk18){GXSetArray(14,arg0->unk18,8);if(arg0->unk18!=arg1->unk18) DCFlushRange(arg0->unk18,arg0->count*8);}
  if(lbl_8056FB14 && arg0->unk30){GXCallDisplayList((void*)arg0->unk30,arg0->unk2c);return;}
  list.count=0;
- GXSetVtxAttrFmt(0,9,1,4,0);GXSetVtxDesc(9,3);list.emit[list.count++]=fn_8038B884;
- if(arg0->unk14){GXSetVtxAttrFmt(0,10,0,4,0);GXSetVtxDesc(10,3);list.emit[list.count++]=fn_8038B890;}
- if(arg0->colors){GXSetVtxAttrFmt(0,11,1,5,0);GXSetVtxDesc(11,3);list.emit[list.count++]=fn_8038B89C;}
- if(arg0->texcoords){GXSetVtxAttrFmt(0,13,1,4,0);GXSetVtxDesc(13,3);list.emit[list.count++]=fn_8038B8A8;}
- if(arg0->unk18){GXSetVtxAttrFmt(0,14,1,4,0);GXSetVtxDesc(14,3);list.emit[list.count++]=fn_8038B8A8;}
+ GXSetVtxAttrFmt(0,9,1,4,0);GXSetVtxDesc(9,3);list.emit[list.count++]=IzMesh_EmitPosIndex16;
+ if(arg0->unk14){GXSetVtxAttrFmt(0,10,0,4,0);GXSetVtxDesc(10,3);list.emit[list.count++]=IzMesh_EmitNrmIndex16;}
+ if(arg0->colors){GXSetVtxAttrFmt(0,11,1,5,0);GXSetVtxDesc(11,3);list.emit[list.count++]=IzMesh_EmitClr0Index16;}
+ if(arg0->texcoords){GXSetVtxAttrFmt(0,13,1,4,0);GXSetVtxDesc(13,3);list.emit[list.count++]=IzMesh_EmitTexIndex16;}
+ if(arg0->unk18){GXSetVtxAttrFmt(0,14,1,4,0);GXSetVtxDesc(14,3);list.emit[list.count++]=IzMesh_EmitTexIndex16;}
  count=arg0->unk1c;
  GXBegin(lbl_8056FB60,0,(u16)count);
  for(i=0;i<count;i++){

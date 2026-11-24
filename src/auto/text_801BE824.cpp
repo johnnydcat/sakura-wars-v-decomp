@@ -495,7 +495,7 @@ void fn_8019F588(s32 arg0, s32 arg1);
 
 void SlgFade_Start(s32 arg0, s32 arg1, f32 farg0);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 M2C_UNK SlgSound_Release(s32 arg0);
 
 void fn_801A23DC(s32 arg0,s32 arg1);
@@ -592,7 +592,7 @@ s32 fn_801BEBE8(S801A67E0 *);
 void fn_801BE980(S801A67E0 *arg0) {
 extern T_lbl_8056FF68 *gSlgFlag;
 extern s32 lbl_8056FF6C;
-GnuMdlInfo_f18 *header; GnuMdlInfo *table; GnuMdlInfo_f20 *data; Obj803DFE00V *p; void *value; s32 id;
+GnuMdlInfo_f18 *header; GnuMdlInfo *table; GnuMdlInfo_f20 *data; GnkTaskV *p; void *value; s32 id;
 p=(Obj80406E20V *)arg0->f460;
 if(p) { p->f4&=~1; SlgMyTurnNc_ReleaseResource(arg0->f460); }
 p=(Obj80406E20V *)arg0->f468;
@@ -1836,7 +1836,7 @@ s32 SlgUnit_LoadWreckModel(S801C1A50 *arg0, s32 arg1) {
     void SlgFile_ReadSync(void *, s32, s32);
     s32 SlgMakeUnitResPath(Arg801CD344, s32);
     M2C_UNK GnkErrorf(char *, ...);
-    extern const Str803C4630 lbl_803C4630;
+    extern const Str803C4630 SlgUnitWreckModelStrings;
     void *var_r31;
     void *temp_r30;
 
@@ -1846,7 +1846,7 @@ s32 SlgUnit_LoadWreckModel(S801C1A50 *arg0, s32 arg1) {
     }
     var_r31 = GnkTask_New(0x58);
     if (var_r31 != NULL) {
-        var_r31 = SlgFile_ctor(var_r31, arg0, lbl_803C4630.f0, (s32) temp_r30);
+        var_r31 = SlgFile_ctor(var_r31, arg0, SlgUnitWreckModelStrings.f0, (s32) temp_r30);
     }
     if (var_r31 != NULL) {
         if (arg1 != 0) {
@@ -1856,7 +1856,7 @@ s32 SlgUnit_LoadWreckModel(S801C1A50 *arg0, s32 arg1) {
         }
         return (s32) var_r31;
     }
-    GnkErrorf((char *) lbl_803C4630.fD);
+    GnkErrorf((char *) SlgUnitWreckModelStrings.fD);
     return 0;
 }
 
@@ -2069,7 +2069,7 @@ s32 IzCollBoxCapsule(void *,void *);
 
 void SlgFile_ReadSync(void *arg0,s32 arg1,s32 arg2);
 
-extern const Str803C4630 lbl_803C4630 = {
+extern const Str803C4630 SlgUnitWreckModelStrings = {
     "def+SLG/UNIT",
     "[Error][SLG][Unit] Fail to read wreck model."
 };

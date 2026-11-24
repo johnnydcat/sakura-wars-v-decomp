@@ -413,13 +413,13 @@ void SlgMovie_Fade(SlgMovie *arg0, s32 arg1, f32 farg0) {
 }
 
 void fn_8019EF7C(s32 arg0) {
-    M2C_UNK fn_80011D94();
-    fn_80011D94();
+    M2C_UNK GnkMsSystemPauseMovie();
+    GnkMsSystemPauseMovie();
 }
 
 void fn_8019EF80(s32 arg0) {
-    M2C_UNK fn_80011D78();
-    fn_80011D78();
+    M2C_UNK GnkMsSystemResumeMovie();
+    GnkMsSystemResumeMovie();
 }
 
 s32 SlgMovie_IsLoaded(SlgMovie *arg0) {
@@ -764,7 +764,7 @@ s32 SlgGetBattleIndex(void *arg0) {
     return 26;
 }
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 
 s32 fn_801BECA8(void *arg0);
 

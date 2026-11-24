@@ -180,8 +180,8 @@ void AbkAction500_CalcEnter(AbkAction500 *arg0) {
 }
 
 void AbkAction500_CalcUpdate(AbkAction500 *arg0, void *arg1, f32 farg0) {
-    void fn_8003536C(AbkAction500 *);
-    void fn_800353C0(AbkAction500 *);
+    void AbkAction500_SetMotionFrame(AbkAction500 *);
+    void AbkAction500_SetMorphMotionFrame(AbkAction500 *);
     void fn_80035414(AbkAction500 *);
     void fn_80035500(AbkAction500 *,void*);
     void fn_800356D4(AbkAction500 *);
@@ -242,9 +242,9 @@ void AbkAction500_CalcUpdate(AbkAction500 *arg0, void *arg1, f32 farg0) {
         case 0:
             temp_r5 = arg0->f3C->f14;
             if ((abda_swap32s(temp_r5)) == 0) {
-                fn_8003536C(arg0);
+                AbkAction500_SetMotionFrame(arg0);
             } else {
-                fn_800353C0(arg0);
+                AbkAction500_SetMorphMotionFrame(arg0);
             }
             break;
         case 4:
@@ -426,9 +426,9 @@ void fn_80035290(AbkAction500 *arg0) {
     }
 }
 
-void fn_8003536C(AbkAction500 *arg0);
+void AbkAction500_SetMotionFrame(AbkAction500 *arg0);
 
-void fn_8003536C(AbkAction500 *arg0) {
+void AbkAction500_SetMotionFrame(AbkAction500 *arg0) {
     M2C_UNK HyObject_SetMotion(T_T_Obj803E5B20_28_20 *, u32);
     M2C_UNK HyObject_SetFrame(s32, void *, f32);
 
@@ -438,9 +438,9 @@ void fn_8003536C(AbkAction500 *arg0) {
     ((M2C_UNK (*)(T_T_Obj803E5B20_28_20 *, f32)) HyObject_SetFrame)(arg0->f28->f20, arg0->f40);
 }
 
-void fn_800353C0(AbkAction500 *arg0);
+void AbkAction500_SetMorphMotionFrame(AbkAction500 *arg0);
 
-void fn_800353C0(AbkAction500 *arg0) {
+void AbkAction500_SetMorphMotionFrame(AbkAction500 *arg0) {
     M2C_UNK HyObject_SetMorphMotion(T_T_Obj803E5B20_28_20 *, u32);
     M2C_UNK HyObject_SetMorphFrame(s32, void *, f32);
 
@@ -649,7 +649,7 @@ void fn_80035AAC(AbkAction500 *arg0) {
 case 5:
         if(gHyCurrentEnv->f24==arg0->f6C)
             gHyCurrentEnv->f24=0;
-        if(arg0->f0&4) ((Obj803DFE00V *)arg0->f6C)->m803ABC68();
+        if(arg0->f0&4) ((GnkTaskV *)arg0->f6C)->m803ABC68();
         arg0->f6C=0;
     goto done;
 case 7:
@@ -661,13 +661,13 @@ case 7:
                 HyLightSet_SetLight(manager->f180,index,0);
             }
         }
-        if(arg0->f0&4) ((Obj803DFE00V *)arg0->f6C)->m803ABC68();
+        if(arg0->f0&4) ((GnkTaskV *)arg0->f6C)->m803ABC68();
         arg0->f6C=0;
     goto done;
 case 6:
         if(gHyCurrentEnv->f28==arg0->f6C)
             gHyCurrentEnv->f28=0;
-        if(arg0->f0&4) ((Obj803DFE00V *)arg0->f6C)->m803ABC68();
+        if(arg0->f0&4) ((GnkTaskV *)arg0->f6C)->m803ABC68();
         arg0->f6C=0;
 done:
     arg0->f0&=~4;

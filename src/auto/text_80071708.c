@@ -44,7 +44,7 @@ typedef struct S_CellAt74134_80071708 {
     s32 f35C;
     s32 f360;
     u8 f364[0x4];
-    struct T_fn_80071CB4_cell *f368; /* (f36C + 2) * f370 cells */
+    struct T_MrsMessage_Parse_cell *f368; /* (f36C + 2) * f370 cells */
     s32 f36C;
     s32 f370;
     f32 f374;
@@ -55,47 +55,47 @@ typedef struct S_CellAt74134_80071708 {
     s32 f388;
     s32 f38C;
 } S_CellAt74134_80071708;
-/* S800719DC: first parameter of MrsMessageCell_dtor */
-#define S800719DC_MEMBERS \
+/* T_MrsMessageCell_dtor_arg0: first parameter of MrsMessageCell_dtor */
+#define T_MrsMessageCell_dtor_arg0_MEMBERS \
     struct MrsUnit_Str *f0;
-typedef struct S800719DC { S800719DC_MEMBERS } S800719DC;
-/* S800735AC: first parameter of Variant_ctor */
-#define S800735AC_MEMBERS \
+typedef struct T_MrsMessageCell_dtor_arg0 { T_MrsMessageCell_dtor_arg0_MEMBERS } T_MrsMessageCell_dtor_arg0;
+/* T_Variant_ctor_arg0: first parameter of Variant_ctor */
+#define T_Variant_ctor_arg0_MEMBERS \
     s32 f0; \
     s32 f4; \
     u8 p8[0x8]; \
     s32 f10;
-typedef struct S800735AC { S800735AC_MEMBERS } S800735AC;
-/* S80073700: first parameter of MrsMessageSpan_ctor, MrsMessageSpan_SetRange */
-#define S80073700_MEMBERS \
+typedef struct T_Variant_ctor_arg0 { T_Variant_ctor_arg0_MEMBERS } T_Variant_ctor_arg0;
+/* T_MrsMessageSpan_ctor_arg0: first parameter of MrsMessageSpan_ctor, MrsMessageSpan_SetRange */
+#define T_MrsMessageSpan_ctor_arg0_MEMBERS \
     f32 f0; \
     f32 f4; \
     s32 f8; \
     s32 fC; \
     s32 f10;
-typedef struct S80073700 { S80073700_MEMBERS } S80073700;
-/* S80073750: first parameter of MrsMessageSpan_dtor */
-#define S80073750_MEMBERS \
+typedef struct T_MrsMessageSpan_ctor_arg0 { T_MrsMessageSpan_ctor_arg0_MEMBERS } T_MrsMessageSpan_ctor_arg0;
+/* T_MrsMessageSpan_dtor_arg0: first parameter of MrsMessageSpan_dtor */
+#define T_MrsMessageSpan_dtor_arg0_MEMBERS \
     u8 p0[0x10]; \
     s32 f10;
-typedef struct S80073750 { S80073750_MEMBERS } S80073750;
-/* S800737CC: first parameter of MrsMessageSpan_Add */
-#define S800737CC_MEMBERS \
+typedef struct T_MrsMessageSpan_dtor_arg0 { T_MrsMessageSpan_dtor_arg0_MEMBERS } T_MrsMessageSpan_dtor_arg0;
+/* T_MrsMessageSpan_Add_arg0: first parameter of MrsMessageSpan_Add */
+#define T_MrsMessageSpan_Add_arg0_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
     s32 fC; \
     s32 *f10;
-typedef struct S800737CC { S800737CC_MEMBERS } S800737CC;
-/* S80073830: first parameter of MrsMessageSpan_Distribute */
-#define S80073830_MEMBERS \
+typedef struct T_MrsMessageSpan_Add_arg0 { T_MrsMessageSpan_Add_arg0_MEMBERS } T_MrsMessageSpan_Add_arg0;
+/* T_MrsMessageSpan_Distribute_arg0: first parameter of MrsMessageSpan_Distribute */
+#define T_MrsMessageSpan_Distribute_arg0_MEMBERS \
     f32 f0; \
     f32 f4; \
     s32 f8; \
     u8 pC[0x4]; \
-    struct T_fn_80071CB4_cell **f10; /* f8 cells */
-typedef struct S80073830 { S80073830_MEMBERS } S80073830;
-/* S80073E44: first parameter of MrsMessage_init */
-#define S80073E44_MEMBERS \
+    struct T_MrsMessage_Parse_cell **f10; /* f8 cells */
+typedef struct T_MrsMessageSpan_Distribute_arg0 { T_MrsMessageSpan_Distribute_arg0_MEMBERS } T_MrsMessageSpan_Distribute_arg0;
+/* T_MrsMessage_init_arg0: first parameter of MrsMessage_init */
+#define T_MrsMessage_init_arg0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x30]; \
@@ -103,7 +103,7 @@ typedef struct S80073830 { S80073830_MEMBERS } S80073830;
     s32 f3C; \
     s8 *f40; \
     s32 f44; \
-    struct T_fn_80073E44_data *f48; \
+    struct T_MrsMessage_init_data *f48; \
     u8 p4C[0x318]; \
     T80074134_obj *f364; \
     void *f368; \
@@ -111,33 +111,33 @@ typedef struct S80073830 { S80073830_MEMBERS } S80073830;
     s32 f370; \
     u8 p374[0x8]; \
     void *f37C;
-typedef struct S80073E44 { S80073E44_MEMBERS } S80073E44;
+typedef struct T_MrsMessage_init_arg0 { T_MrsMessage_init_arg0_MEMBERS } T_MrsMessage_init_arg0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80071CB4_cell T_fn_80071CB4_cell;
-typedef struct T_fn_80071CB4_entry T_fn_80071CB4_entry;
-typedef struct T_fn_80073678_entry T_fn_80073678_entry;
-typedef struct T_fn_80073E44_data T_fn_80073E44_data;
-#define T_fn_80071CB4_cell_MEMBERS \
+typedef struct T_MrsMessage_Parse_cell T_MrsMessage_Parse_cell;
+typedef struct T_MrsMessage_Parse_entry T_MrsMessage_Parse_entry;
+typedef struct T_MrsMessage_CountRunningProcesses_entry T_MrsMessage_CountRunningProcesses_entry;
+typedef struct T_MrsMessage_init_data T_MrsMessage_init_data;
+#define T_MrsMessage_Parse_cell_MEMBERS \
     struct MrsUnit_Str *f0; \
     f32 f4; \
     u32 f8;
-struct T_fn_80071CB4_cell { T_fn_80071CB4_cell_MEMBERS };
-#define T_fn_80071CB4_entry_MEMBERS \
+struct T_MrsMessage_Parse_cell { T_MrsMessage_Parse_cell_MEMBERS };
+#define T_MrsMessage_Parse_entry_MEMBERS \
     s32 f0; \
     struct MrsUnit_Str *f4; \
     u8 p8[0x8]; \
     void *f10;
-struct T_fn_80071CB4_entry { T_fn_80071CB4_entry_MEMBERS };
-#define T_fn_80073678_entry_MEMBERS \
+struct T_MrsMessage_Parse_entry { T_MrsMessage_Parse_entry_MEMBERS };
+#define T_MrsMessage_CountRunningProcesses_entry_MEMBERS \
     s32 f0; \
     u8 p4[0x8]; \
     u32 fC;
-struct T_fn_80073678_entry { T_fn_80073678_entry_MEMBERS };
-#define T_fn_80073E44_data_MEMBERS \
+struct T_MrsMessage_CountRunningProcesses_entry { T_MrsMessage_CountRunningProcesses_entry_MEMBERS };
+#define T_MrsMessage_init_data_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u32 f8;
-struct T_fn_80073E44_data { T_fn_80073E44_data_MEMBERS };
+struct T_MrsMessage_init_data { T_MrsMessage_init_data_MEMBERS };
 extern void IzTask_Kill();
 extern void MrsUnit_SaveHsl();
 extern void MrsUnit_PrintStatus();
@@ -183,7 +183,7 @@ extern u32 MrsMessage_vtbl[0x10];
 
 void MrsUnit_SetResult(void *,s32 *);
 
-static inline void *AppendCell74134(T_fn_80071CB4_cell *cell, void *v, const char *s, s32 len) {
+static inline void *AppendCell74134(T_MrsMessage_Parse_cell *cell, void *v, const char *s, s32 len) {
     s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     s32 IzStringRep_Append(void *, void *, const char *, s32);
     if (len <= 0) {
@@ -194,20 +194,20 @@ static inline void *AppendCell74134(T_fn_80071CB4_cell *cell, void *v, const cha
     }
     return (void *)IzStringRep_Append(cell, v, s, len);
 }
-static inline T_fn_80071CB4_cell *CellAt74134(S_CellAt74134_80071708 *p, s32 col, s32 row) {
-    T_fn_80071CB4_cell *data=p->f368;
+static inline T_MrsMessage_Parse_cell *CellAt74134(S_CellAt74134_80071708 *p, s32 col, s32 row) {
+    T_MrsMessage_Parse_cell *data=p->f368;
     s32 width;
-    T_fn_80071CB4_cell *result;
+    T_MrsMessage_Parse_cell *result;
     if(!data || col>(width=p->f36C+2) || row>p->f370)result=0;
     else result=data+(col+row*width);
     return result;
 }
-static inline T_fn_80071CB4_cell *GetCell74134(S_CellAt74134_80071708 *p) {
-    T_fn_80071CB4_cell *data=p->f368;
+static inline T_MrsMessage_Parse_cell *GetCell74134(S_CellAt74134_80071708 *p) {
+    T_MrsMessage_Parse_cell *data=p->f368;
     s32 row=p->f360;
     s32 col=p->f35C;
     s32 width;
-    T_fn_80071CB4_cell *result;
+    T_MrsMessage_Parse_cell *result;
     if(!data || col>(width=p->f36C+2) || row>p->f370)result=0;
     else result=data+(col+row*width);
     return result;
@@ -357,7 +357,7 @@ void MrsMessage_Clear(void *arg0) {
 void MrsMessage_Release(MrsMessage *arg0);
 void MrsMessage_Release(MrsMessage *arg0) {
     void MrsMessage_ReleaseProcesses(MrsMessage *);
-    void *MrsMessageCell_dtor(S800719DC *, s32);
+    void *MrsMessageCell_dtor(T_MrsMessageCell_dtor_arg0 *, s32);
     M2C_UNK __destroy_new_array(s32, void *);
     M2C_UNK GnkMainHeapFree(s32, s32);
     s32 temp;
@@ -375,8 +375,8 @@ void MrsMessage_Release(MrsMessage *arg0) {
     }
 }
 
-void * MrsMessageCell_dtor(S800719DC *arg0, s32 arg1);
-void *MrsMessageCell_dtor(S800719DC *arg0, s32 arg1) {
+void * MrsMessageCell_dtor(T_MrsMessageCell_dtor_arg0 *arg0, s32 arg1);
+void *MrsMessageCell_dtor(T_MrsMessageCell_dtor_arg0 *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK IzFree(void *, s32);
     MrsUnit_Str *obj;
@@ -401,7 +401,7 @@ void MrsMessage_ClearCells(S_CellAt74134_80071708 *arg0) {
     M2C_UNK IzFree(void *, s32);
     
     s32 zero;
-    T_fn_80071CB4_cell *list;
+    T_MrsMessage_Parse_cell *list;
     s32 off;
     s32 i;
     MrsUnit_Str *ref;
@@ -534,11 +534,11 @@ void MrsMessage_Phase3Pre(s32 arg0) {
 s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg2, s32 arg3) {
     u32 strlen(const char *);
     s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
-    void *MrsMessageSpan_ctor(S80073700 *, s32);
-    void *MrsMessageSpan_dtor(S80073750 *, s32);
-    void MrsMessageSpan_Distribute(S80073830 *);
-    s32 MrsMessageSpan_Add(S800737CC *, s32);
-    void MrsMessageSpan_SetRange(S80073700 *, f32, f32);
+    void *MrsMessageSpan_ctor(T_MrsMessageSpan_ctor_arg0 *, s32);
+    void *MrsMessageSpan_dtor(T_MrsMessageSpan_dtor_arg0 *, s32);
+    void MrsMessageSpan_Distribute(T_MrsMessageSpan_Distribute_arg0 *);
+    s32 MrsMessageSpan_Add(T_MrsMessageSpan_Add_arg0 *, s32);
+    void MrsMessageSpan_SetRange(T_MrsMessageSpan_ctor_arg0 *, f32, f32);
     M2C_UNK GnkTagErrorf(void *, char *, ...);
     s32 MrsMessage_IsKinsokuChar(S_CellAt74134_80071708 *, void *);
     M2C_UNK IzStrIter_Copy(void *, void *);
@@ -552,7 +552,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
     s32 ScrSystem_FindProcess(void *, s32);
     Vfn_80071CB4_1 *ScrProcess_GetCurrentHandle(void *);
     void ScrHandle_WriteFlag(void *, u32, s32, void *);
-    void Variant_ctor(S800735AC *);
+    void Variant_ctor(T_Variant_ctor_arg0 *);
     void Variant_dtor();
     extern char *gIzEmptyString;
     
@@ -586,13 +586,13 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
     char *cstr;
     void *menu;
     s32 len, i;
-    T_fn_80071CB4_cell *cell;
+    T_MrsMessage_Parse_cell *cell;
     MrsUnit_Str *str;
-    T_fn_80071CB4_cell *cellData;
+    T_MrsMessage_Parse_cell *cellData;
     s32 cellWidth;
     char *msg, *pos;
-    T_fn_80071CB4_entry *entry;
-    f32 k2, k1, fz, fw, fh; IzStrIter *itemT = (IzStrIter *)item; MrsMessage *obj = (MrsMessage *)arg0; S80073750 *listT = (S80073750 *)list;
+    T_MrsMessage_Parse_entry *entry;
+    f32 k2, k1, fz, fw, fh; IzStrIter *itemT = (IzStrIter *)item; MrsMessage *obj = (MrsMessage *)arg0; T_MrsMessageSpan_dtor_arg0 *listT = (T_MrsMessageSpan_dtor_arg0 *)list;
 
     base = (char *)MrsMessage_CommandTable;
     MrsMessage_ClearCells(arg0);
@@ -611,7 +611,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
     IzStrIter_Attach(&it, &obj->f94);
     col = 0;
     row = 0;
-    MrsMessageSpan_ctor((S80073700 *)list, (arg0->f36C + 2) * arg0->f370);
+    MrsMessageSpan_ctor((T_MrsMessageSpan_ctor_arg0 *)list, (arg0->f36C + 2) * arg0->f370);
     fz = 0.0f;
     text = (char *)it.unkC;
     k1 = 2.0f;
@@ -624,9 +624,9 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
     s2 = (char *)&lbl_8056EFE8;
         switch (it.unk10) {
         case 2:
-            cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
+            cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
             cell->f4 = fz;
-            cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
+            cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
             cell->f8 |= 0x4000;
             done = 1;
             break;
@@ -647,7 +647,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                 IzStrIter_dtor(&it, 0);
                 return 0;
             }
-            cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
+            cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
             if (*text != 0) {
                 len = strlen((char *)it.unkC);
                 str = cell->f0;
@@ -657,13 +657,13 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                 cell->f0 = str;
             }
             if (first) {
-                cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
+                cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
                 cell->f4 = fz;
-                cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
+                cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
                 cell->f8 |= 0x2000;
             } else {
-                cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
-                MrsMessageSpan_Add((S800737CC *)list, (s32)cell);
+                cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
+                MrsMessageSpan_Add((T_MrsMessageSpan_Add_arg0 *)list, (s32)cell);
             }
             col++;
             IzStrIter_Next(&it, 1);
@@ -714,8 +714,8 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                         return 0;
                     }
                     if (arg3 != 0) {
-                        MrsMessageSpan_Distribute((S80073830 *)list);
-                        MrsMessageSpan_SetRange((S80073700 *)list, fw, fh);
+                        MrsMessageSpan_Distribute((T_MrsMessageSpan_Distribute_arg0 *)list);
+                        MrsMessageSpan_SetRange((T_MrsMessageSpan_ctor_arg0 *)list, fw, fh);
                         first = 0;
                     }
                     IzStrIter_dtor((Iter80073 *)attr, 0);
@@ -777,7 +777,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                     name = str;
                     IzStrIter_Next((Iter80073 *)item, 1);
                     IzStrIter_Copy(&it, item);
-                    entry = (T_fn_80071CB4_entry *)table;
+                    entry = (T_MrsMessage_Parse_entry *)table;
                     count = 0;
                     do {
                         if (*text == 0x29) {
@@ -903,7 +903,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                     break;
                 }
                 if (MrsStrIterMatch(&it, (s32)&lbl_8056EFDC) != 0) {
-                    cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
+                    cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
                     cell->f8 |= 0x1000;
                     IzStrIter_dtor((Iter80073 *)attr, 0);
                     break;
@@ -911,7 +911,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                 IzStrIter_dtor((Iter80073 *)attr, 0);
             }
             if (*text == 0x40) {
-                cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
+                cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
                 if (s0 != NULL && *s0 != 0) {
                     len = strlen(s0);
                     str = cell->f0;
@@ -923,7 +923,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                 IzStrIter_Next(&it, 1);
                 if (*text == 0x40 || *text == 0x2F || *text == 0x6E || *text == 0x4E || *text == 0x78 || *text == 0x58) {
                     cellData=arg0->f368;
-                    if(!cellData || col>(cellWidth=arg0->f36C+2) || row>arg0->f370)cell=(T_fn_80071CB4_cell *)0;
+                    if(!cellData || col>(cellWidth=arg0->f36C+2) || row>arg0->f370)cell=(T_MrsMessage_Parse_cell *)0;
                     else cell=cellData+(col+row*cellWidth);
                     if (*text != 0) {
                         len = strlen((char *)it.unkC);
@@ -937,7 +937,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                     break;
                 }
                 while (it.unk10 == 0 && *text != 0x3A) {
-                    cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
+                    cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
                     if (*text != 0) {
                         len = strlen((char *)it.unkC);
                         str = cell->f0;
@@ -948,7 +948,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                     }
                     IzStrIter_Next(&it, 1);
                 }
-                cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
+                cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
                 if (s1 != NULL && *s1 != 0) {
                     len = strlen(s1);
                     str = cell->f0;
@@ -977,7 +977,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                     return 0;
                 }
                 cellData=arg0->f368;
-                if(!cellData || col>(cellWidth=arg0->f36C+2) || row>arg0->f370)cell=(T_fn_80071CB4_cell *)0;
+                if(!cellData || col>(cellWidth=arg0->f36C+2) || row>arg0->f370)cell=(T_MrsMessage_Parse_cell *)0;
                 else cell=cellData+(col+row*cellWidth);
                 if (s2 != NULL && *s2 != 0) {
                     len = strlen(s2);
@@ -987,9 +987,9 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                     }
                     cell->f0 = str;
                 }
-                cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
+                cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
                 cell->f4 = fz;
-                cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
+                cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
                 cell->f8 |= 0x8000;
                 col = 0;
                 row++;
@@ -1026,7 +1026,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                 IzStrIter_dtor(&it, 0);
                 return 0;
             }
-            cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
+            cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
             if (*text != 0) {
                 len = strlen((char *)it.unkC);
                 str = cell->f0;
@@ -1036,27 +1036,27 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                 cell->f0 = str;
             }
             if (first) {
-                cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
+                cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
                 cell->f4 = fz;
-                cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
+                cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
                 cell->f8 |= 0x2000;
             } else {
-                cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
-                MrsMessageSpan_Add((S800737CC *)list, (s32)cell);
+                cell = (T_MrsMessage_Parse_cell *)CellAt74134(arg0, col, row);
+                MrsMessageSpan_Add((T_MrsMessageSpan_Add_arg0 *)list, (s32)cell);
             }
             col++;
             IzStrIter_Next(&it, 1);
             break;
         }
     }
-    MrsMessageSpan_Distribute((S80073830 *)list);
+    MrsMessageSpan_Distribute((T_MrsMessageSpan_Distribute_arg0 *)list);
     MrsMessageSpan_dtor(listT, -1);
     IzStrIter_dtor(&it, 0);
     return 1;
 }
 
-void Variant_ctor(S800735AC *arg0);
-void Variant_ctor(S800735AC *arg0) {
+void Variant_ctor(T_Variant_ctor_arg0 *arg0);
+void Variant_ctor(T_Variant_ctor_arg0 *arg0) {
     arg0->f4 = 0;
     arg0->f0 = 0;
     arg0->f10 = 0;
@@ -1086,11 +1086,11 @@ s32 MrsMessage_IsKinsokuChar(S_CellAt74134_80071708 *arg0, void *arg1) {
 s32 MrsMessage_CountRunningProcesses(S_CellAt74134_80071708 *arg0) {
     void *ScrSystem_Get(void);
     s32 ScrSystem_FindProcess(void *, s32);
-    T_fn_80073678_entry *entry;
+    T_MrsMessage_CountRunningProcesses_entry *entry;
     s32 count;
     s32 i;
 
-    entry = (T_fn_80073678_entry *)arg0->f254;
+    entry = (T_MrsMessage_CountRunningProcesses_entry *)arg0->f254;
     count = 0;
     for (i = 0; i < arg0->f358; i++) {
         if (entry->fC == 2) {
@@ -1106,8 +1106,8 @@ s32 MrsMessage_CountRunningProcesses(S_CellAt74134_80071708 *arg0) {
     return count;
 }
 
-void * MrsMessageSpan_ctor(S80073700 *arg0, s32 arg1);
-void *MrsMessageSpan_ctor(S80073700 *arg0, s32 arg1) {
+void * MrsMessageSpan_ctor(T_MrsMessageSpan_ctor_arg0 *arg0, s32 arg1);
+void *MrsMessageSpan_ctor(T_MrsMessageSpan_ctor_arg0 *arg0, s32 arg1) {
     s32 GnkNewArray(s32);
 
     arg0->f4 = 0.0f;
@@ -1118,8 +1118,8 @@ void *MrsMessageSpan_ctor(S80073700 *arg0, s32 arg1) {
     return arg0;
 }
 
-void * MrsMessageSpan_dtor(S80073750 *arg0, s32 arg1);
-void *MrsMessageSpan_dtor(S80073750 *arg0, s32 arg1) {
+void * MrsMessageSpan_dtor(T_MrsMessageSpan_dtor_arg0 *arg0, s32 arg1);
+void *MrsMessageSpan_dtor(T_MrsMessageSpan_dtor_arg0 *arg0, s32 arg1) {
     M2C_UNK GnkDeleteArray(s32);
     M2C_UNK GnkDelete(void *);
 
@@ -1135,15 +1135,15 @@ void *MrsMessageSpan_dtor(S80073750 *arg0, s32 arg1) {
     return arg0;
 }
 
-void MrsMessageSpan_SetRange(S80073700 *arg0, f32 farg0, f32 farg1);
-void MrsMessageSpan_SetRange(S80073700 *arg0, f32 farg0, f32 farg1) {
+void MrsMessageSpan_SetRange(T_MrsMessageSpan_ctor_arg0 *arg0, f32 farg0, f32 farg1);
+void MrsMessageSpan_SetRange(T_MrsMessageSpan_ctor_arg0 *arg0, f32 farg0, f32 farg1) {
     arg0->f0 = farg0;
     arg0->f4 = farg1;
     arg0->f8 = 0;
 }
 
-s32 MrsMessageSpan_Add(S800737CC *arg0, s32 arg1);
-s32 MrsMessageSpan_Add(S800737CC *arg0, s32 arg1) {
+s32 MrsMessageSpan_Add(T_MrsMessageSpan_Add_arg0 *arg0, s32 arg1);
+s32 MrsMessageSpan_Add(T_MrsMessageSpan_Add_arg0 *arg0, s32 arg1) {
     void GnkErrorf(void *, ...);
 
     if (arg0->f8 + 1 >= arg0->fC) {
@@ -1155,8 +1155,8 @@ s32 MrsMessageSpan_Add(S800737CC *arg0, s32 arg1) {
     return 1;
 }
 
-void MrsMessageSpan_Distribute(S80073830 *arg0);
-void MrsMessageSpan_Distribute(S80073830 *arg0) {
+void MrsMessageSpan_Distribute(T_MrsMessageSpan_Distribute_arg0 *arg0);
+void MrsMessageSpan_Distribute(T_MrsMessageSpan_Distribute_arg0 *arg0) {
     f32 step;
     s32 i;
 
@@ -1170,7 +1170,7 @@ void MrsMessageSpan_Distribute(S80073830 *arg0) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_800738BC(S_CellAt74134_80071708 *arg0,T_fn_80071CB4_cell * __restrict arg1) {
+void fn_800738BC(S_CellAt74134_80071708 *arg0,T_MrsMessage_Parse_cell * __restrict arg1) {
 M2C_UNK IzFree(void*,s32);
 s32 IzStringRep_Create(void*,const char*,s32,M2C_UNK);
 u32 strlen(const char*);
@@ -1310,7 +1310,7 @@ void MrsMessage_stop(void *arg0) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void MrsMessageCell_ctor(s32 *);
 
-void MrsMessage_init(S80073E44 *arg0) {
+void MrsMessage_init(T_MrsMessage_init_arg0 *arg0) {
  void MrsMessage_Release(MrsMessage *);
  void MrsMessage_Clear(void *);
  M2C_UNK IzFree(void *,s32);
@@ -1323,7 +1323,7 @@ void MrsMessage_init(S80073E44 *arg0) {
  void MrsUnit_SetResult(void *,s32 *);
  s32 zero;
  s8 *name;
- T_fn_80073E44_data *data;
+ T_MrsMessage_init_data *data;
  s32 count,size,len,width,height;
  T80074134_obj *old;
  u32 a,b;
@@ -1436,7 +1436,7 @@ void MrsMessage_play(S_CellAt74134_80071708 *arg0) {
     MrsUnit_Str *name;
     s32 active;
     s32 skip;
-    T_fn_80071CB4_cell *cell;
+    T_MrsMessage_Parse_cell *cell;
     v=arg0->f58;
     switch (v) {
     case 0:
@@ -1468,7 +1468,7 @@ void MrsMessage_play(S_CellAt74134_80071708 *arg0) {
                 if(arg0->f374>0.0f) {
                     s32 col;
                     s32 row;
-                    T_fn_80071CB4_cell *data;
+                    T_MrsMessage_Parse_cell *data;
                     s32 width;
                     data=arg0->f368;
                     row=arg0->f360;

@@ -138,7 +138,7 @@ void *SlgEvent_ctor(SlgEvent *arg0, s32 arg1, void *arg2) {
     s32 ScrSystem_RegisterModule(void *, void *);
     M2C_UNK GnkPrintf(const char *, ...);
     M2C_UNK GnkErrorf(const char *, ...);
-    void fn_80184C34(s32);
+    void SlgEvent_ScriptLogCallback(s32);
     extern void *SlgEvent_vtbl[];
     extern u8 lbl_803E7620[];
     extern void *SlgEventScrInstSysSet_vtbl[];
@@ -146,7 +146,7 @@ void *SlgEvent_ctor(SlgEvent *arg0, s32 arg1, void *arg2) {
     extern void *SlgEventScrInstAbsSet_vtbl[];
     extern void *SlgEventScrInstSys2Set_vtbl[];
     extern void *SlgEventScrInstCamSet_vtbl[];
-    extern const Str803C1FE0 lbl_803C1FE0;
+    extern const Str803C1FE0 SlgEventStrings;
     extern s32 gSlgEvent;
     S800A4098 *mgr;
     T_fn_801836EC_p *p;
@@ -238,19 +238,19 @@ void *SlgEvent_ctor(SlgEvent *arg0, s32 arg1, void *arg2) {
     if (!(arg0->f90 = ScrSystem_RegisterModule(mgr, p))) goto fail;
 
 }
-    if (mgr) mgr->f40 = (void *)fn_80184C34;
-    GnkPrintf(lbl_803C1FE0.s0);
+    if (mgr) mgr->f40 = (void *)SlgEvent_ScriptLogCallback;
+    GnkPrintf(SlgEventStrings.s0);
     return arg0;
 fail:
-    GnkErrorf(lbl_803C1FE0.s1A);
+    GnkErrorf(SlgEventStrings.s1A);
     arg0->f4 |= 0x40000000;
     return arg0;
 }
 
 void SlgEvent_Kill(SlgEvent *arg0) {
-extern const Str803C1FE0 lbl_803C1FE0;
+extern const Str803C1FE0 SlgEventStrings;
 extern s32 gSlgEvent;
-Obj803DF4E0V *obj;
+IzBaseV *obj;
 s32 handle;
 SlgEvent *p;
 S800A40AC *manager;
@@ -273,7 +273,7 @@ do {s32 item=p->f80;if(item)ScrSystem_UnregisterModule(manager,item);i++;p = (Sl
 Obj80406E20V *child=arg0->f4C;
 if(child){child->m800074F8();arg0->f4C=0;}
 gSlgEvent=0;
-GnkPrintf(lbl_803C1FE0.s46);
+GnkPrintf(SlgEventStrings.s46);
 arg0->f18|=0x80000000;
 }
 
@@ -290,7 +290,7 @@ s32 AbsSetStreamingFile(void *,s32);
 void AbsManager_PlayStart(void *,s32);
 void SlgMovie_Resume(void *);
 void *MrsGetUnit(s32);
-void fn_80202730();
+void AdvLogWin_ResetLog();
 void AbsPhase1Pre(void *,f32);
 void *ScrSystem_FindProcess(void *,s32);
 extern s32 gSlgEvtHeap;
@@ -317,7 +317,7 @@ SlgEvent_SwapScriptHeader(arg0,(void*)arg0->f50);
 SlgEvent_LoadEventScript(arg0,arg0->f50,(s32)gSlgWork->f1C);
 p=arg0->loader;
 if(p) {
-((Obj803DFE00V*)p)->m800074F8();
+((GnkTaskV*)p)->m800074F8();
 arg0->loader=0;
 }
 arg0->state=6;
@@ -338,7 +338,7 @@ if(!AbsSetStreamingFile(arg0->f58,arg0->f54)) goto fail;
 AbsManager_PlayStart(arg0->f58,arg0->f6C);
 p=arg0->loader;
 if(p) {
-((Obj803DFE00V*)p)->m800074F8();
+((GnkTaskV*)p)->m800074F8();
 arg0->loader=0;
 }
 arg0->state++;
@@ -353,7 +353,7 @@ gSlgWork->fC=0;
 SlgEvent_ReleaseEventScript(arg0);
 arg0->f64=0;
 SlgMovie_Resume(gSlgRoot->f64);
-if(MrsGetUnit(0x1003)) fn_80202730();
+if(MrsGetUnit(0x1003)) AdvLogWin_ResetLog();
 arg0->state=0;
 break;
 }
@@ -382,7 +382,7 @@ arg0->f50=0;
 }
 p=arg0->loader;
 if(p) {
-((Obj803DFE00V*)p)->m800074F8();
+((GnkTaskV*)p)->m800074F8();
 arg0->loader=0;
 }
 arg0->state=0;
@@ -418,7 +418,7 @@ void SlgEvent_Phase4Pre(SlgEvent *arg0) {
 }
 
 s32 SlgEvent_LoadScript(SlgEvent *arg0,s32 arg1) {
- extern const Str803C1FE0 lbl_803C1FE0;
+ extern const Str803C1FE0 SlgEventStrings;
  extern T_lbl_8056FFBC *gSlgWork;
  void *ScrSystem_Get(void);
  void *ScrSystem_FindProcess(void *,s32);
@@ -433,7 +433,7 @@ s32 SlgEvent_LoadScript(SlgEvent *arg0,s32 arg1) {
  arg0->f94=0;
  temp=ScrSystem_AddBinary(manager,arg1,0,0);arg0->f94=temp;
  if(temp) {
- temp=ScrSystem_CreateProcess(manager,temp,lbl_803C1FE0.s5C,1,0);arg0->f98=temp;
+ temp=ScrSystem_CreateProcess(manager,temp,SlgEventStrings.s5C,1,0);arg0->f98=temp;
  if(temp) {
  entry=(T_fn_8018401C_entry *)ScrSystem_FindProcess(manager,temp);
  if(entry) {
@@ -489,7 +489,7 @@ void SlgEvent_SuspendScript(SlgEvent *arg0) {
 }
 
 s32 SlgEvent_LoadEventScript(SlgEvent *arg0, s32 arg1, s32 arg2) {
-    extern const Str803C1FE0 lbl_803C1FE0;
+    extern const Str803C1FE0 SlgEventStrings;
     void *ScrSystem_Get(void);
     void *ScrSystem_FindProcess(void *, s32);
     s32 ScrSystem_AddBinary(void *, s32, s32, s32);
@@ -504,7 +504,7 @@ s32 SlgEvent_LoadEventScript(SlgEvent *arg0, s32 arg1, s32 arg2) {
         temp = ScrSystem_AddBinary(obj, arg1, 0, arg2);
         arg0->f9C = temp;
         if (temp != 0) {
-            temp = ScrSystem_CreateProcess(obj, temp, lbl_803C1FE0.s5C, 1, 0);
+            temp = ScrSystem_CreateProcess(obj, temp, SlgEventStrings.s5C, 1, 0);
             arg0->fA0 = temp;
             if (temp != 0) {
                 entry = (T_fn_8018401C_entry *)ScrSystem_FindProcess(obj, temp);
@@ -642,7 +642,7 @@ void SlgEnvCtrl_RequestGarbageCollection(void *);
 void SlgEvent_AbsPlayEnd(SlgEvent *arg0) {
     extern s32 gSlgEvtHeap;
     extern T_lbl_8056FFC8 *gSlgRoot;
-    Obj803DF4E0V *obj;
+    IzBaseV *obj;
     s32 temp;
     s32 temp2;
 
@@ -829,7 +829,7 @@ void SlgEvent_SimpleNoticeCallback(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
     SlgEvent_AddSimpleNotice((SlgEvent *)gSlgEvent, arg0, arg1, arg2, arg0, arg3);
 }
 
-void fn_80184C34(s32 arg0) {
+void SlgEvent_ScriptLogCallback(s32 arg0) {
     M2C_UNK GnkLogPuts(M2C_UNK, s32);
     GnkLogPuts(4, arg0);
 }
@@ -842,12 +842,12 @@ s32 SlgEvent_AllocAbrHeaps(SlgEvent *arg0, s32 arg1) {
  void AbsHeap_AddHeap(void *, s32, s32, s32);
  s32 IzHeap_ctor(void *, s32, s32, s32);
  s32 IzHeap_Alloc(s32, s32, s32);
- extern const Str803C1FE0 lbl_803C1FE0;
+ extern const Str803C1FE0 SlgEventStrings;
  extern const SlgEvtHeapConfig lbl_803C1F40[];
  extern T_lbl_8056FF94 *gSlgMemPattern;
  extern s32 gSlgEvtHeap;
  const SlgEvtHeapConfig *e;
- Obj803DF4E0V *p;
+ IzBaseV *p;
  if (arg0->f58 == 0) return 0;
  e = &lbl_803C1F40[arg1];
  if (e->heap[0].mode) {
@@ -865,12 +865,12 @@ s32 SlgEvent_AllocAbrHeaps(SlgEvent *arg0, s32 arg1) {
   if (e->heap[2].mode == 2) n = e->heap[2].size;
   arg0->f78 = IzHeap_Alloc(HyObjManager_GetHeap(), n, 0);
   if (arg0->f78) {
-   p = (Obj803DF4E0V *)GnkNew(0x24);
-   if (p) p = (Obj803DF4E0V *)IzHeap_ctor(p, arg0->f78, n, 0x40);
+   p = (IzBaseV *)GnkNew(0x24);
+   if (p) p = (IzBaseV *)IzHeap_ctor(p, arg0->f78, n, 0x40);
    arg0->f70 = p;
    AbsHeap_AddHeap(&arg0->f58->f30, (s32)p, -1, 0);
   } else {
-   GnkErrorf(lbl_803C1FE0.s61);
+   GnkErrorf(SlgEventStrings.s61);
    AbsHeap_AddHeap(&arg0->f58->f30, HyObjManager_GetHeap(), n, 0);
   }
  }
@@ -879,12 +879,12 @@ s32 SlgEvent_AllocAbrHeaps(SlgEvent *arg0, s32 arg1) {
   if (e->heap[3].mode == 2) n = e->heap[3].size;
   arg0->f7C = IzHeap_Alloc(HyTexSystem_GetHeap(), n, 0);
   if (arg0->f7C) {
-   p = (Obj803DF4E0V *)GnkNew(0x24);
-   if (p) p = (Obj803DF4E0V *)IzHeap_ctor(p, arg0->f7C, n, 0x40);
+   p = (IzBaseV *)GnkNew(0x24);
+   if (p) p = (IzBaseV *)IzHeap_ctor(p, arg0->f7C, n, 0x40);
    arg0->f74 = p;
    AbsHeap_AddHeap(&arg0->f58->f30, (s32)p, -1, 0);
   } else {
-   GnkErrorf(lbl_803C1FE0.s9A);
+   GnkErrorf(SlgEventStrings.s9A);
    AbsHeap_AddHeap(&arg0->f58->f30, HyTexSystem_GetHeap(), n, 0);
   }
  }
@@ -964,7 +964,7 @@ void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 void SlgMovie_Resume(void *arg0);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 M2C_UNK GnkErrorf(const char *, ...);
 
@@ -999,7 +999,7 @@ extern const SlgEvtHeapConfig lbl_803C1F40[4] = {
     { { { 2, 1048576 }, { 1, -1 }, { 2, 1048576 }, { 2, 524288 }, { 3, -1 } } },
     { { { 2, 1048576 }, { 1, -1 }, { 2, 2097152 }, { 2, 524288 }, { 3, -1 } } }
 };
-extern const Str803C1FE0 lbl_803C1FE0 = {
+extern const Str803C1FE0 SlgEventStrings = {
     "[SLG][Event] Initialized.",
     "[Error][SLG][Event] Fail in initialization.",
     "[SLG][Event] Release.",

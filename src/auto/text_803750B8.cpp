@@ -360,7 +360,7 @@ s32 IzAdxFile_Slot30(void) {
 void IzAdxFile_GetSizeSync(ObjVt18 *arg0) {
     arg0->s4();
 }
-void IzAdxFile_SeekSync(Obj804395E4V *arg0) {
+void IzAdxFile_SeekSync(IzFileBaseV *arg0) {
     arg0->slot8();
 }
 

@@ -5,16 +5,16 @@
 #include "cls/Obj803B34F0.h"
 #include "cls/GnuWipe.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S800C11A4: first parameter of GnuWipeManager_Start, GnuWipeManager_StartOut (merged) */
-#define S800C11A4_MEMBERS \
+/* T_GnuWipeManager_Start_arg0: first parameter of GnuWipeManager_Start, GnuWipeManager_StartOut (merged) */
+#define T_GnuWipeManager_Start_arg0_MEMBERS \
     u8 p0[0x34]; \
     s32 f34;
-typedef struct S800C11A4 { S800C11A4_MEMBERS } S800C11A4;
-/* S800C11D4: first parameter of GnuWipeManager_IsBusy, GnuWipeManager_SetSpeed (merged) */
-#define S800C11D4_MEMBERS \
+typedef struct T_GnuWipeManager_Start_arg0 { T_GnuWipeManager_Start_arg0_MEMBERS } T_GnuWipeManager_Start_arg0;
+/* T_GnuWipeManager_IsBusy_arg0: first parameter of GnuWipeManager_IsBusy, GnuWipeManager_SetSpeed (merged) */
+#define T_GnuWipeManager_IsBusy_arg0_MEMBERS \
     u8 p0[0x34]; \
     void *f34;
-typedef struct S800C11D4 { S800C11D4_MEMBERS } S800C11D4;
+typedef struct T_GnuWipeManager_IsBusy_arg0 { T_GnuWipeManager_IsBusy_arg0_MEMBERS } T_GnuWipeManager_IsBusy_arg0;
 /* GnuWipeManager: vtable GnuWipeManager_vtbl (auto/text_800C0510.c); ctor/dtor GnuWipeManager_ctor, GnuWipeManager_dtor; alloc size 0x3C; base GnkTask */
 #define GnuWipeManager_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -70,7 +70,7 @@ M2C_UNK GnuWipe_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 
 extern u8 lbl_803B9758[];
-extern "C" void GnuWipe_Phase2Pre(Obj803DFE00V *arg0);
+extern "C" void GnuWipe_Phase2Pre(GnkTaskV *arg0);
 
 #pragma cplusplus off
 void GnuWipe_Phase3Pre(void *arg0);
@@ -390,12 +390,12 @@ M2C_UNK GnuWipeManager_ctor(GnuWipeManager *arg0, s32 arg1) {
 extern "C" void *GnuWipeManager_dtor(GnuWipeManager *arg0,s32 arg1) {
 
 extern s32 gGnuWipeManager;
-Obj803DFE00V *p;
+GnkTaskV *p;
 if(arg0) {
-p=(Obj803DFE00V *)arg0->f34;
+p=(GnkTaskV *)arg0->f34;
 arg0->f10=GnuWipeManager_vtbl;
 if(p) {p->m800074F8(); arg0->f34=0;}
-p=(Obj803DFE00V *)arg0->f38;
+p=(GnkTaskV *)arg0->f38;
 if(p) {p->m800074F8(); arg0->f38=0;}
 if((u32)gGnuWipeManager==(u32)arg0) gGnuWipeManager=0;
 GnkTask_dtor(arg0,0);
@@ -415,7 +415,7 @@ void GnuWipeManager_SetVisible(GnuWipeManager *arg0, s32 arg1) {
     GnuWipe_SetVisible(arg0->f38, arg1);
 }
 
-s32 GnuWipeManager_Start(S800C11A4 *arg0) {
+s32 GnuWipeManager_Start(T_GnuWipeManager_Start_arg0 *arg0) {
     M2C_UNK GnuWipe_Start(void *);
     s32 temp_r3;
 
@@ -426,7 +426,7 @@ s32 GnuWipeManager_Start(S800C11A4 *arg0) {
     return 0;
 }
 
-s32 GnuWipeManager_StartOut(S800C11A4 *arg0) {
+s32 GnuWipeManager_StartOut(T_GnuWipeManager_Start_arg0 *arg0) {
     M2C_UNK GnuWipe_StartOut(void *);
     s32 temp_r3;
 
@@ -439,8 +439,8 @@ s32 GnuWipeManager_StartOut(S800C11A4 *arg0) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" s32 GnuWipeManager_IsBusy(S800C11D4 *arg0) {
-    Obj803DFE00V *temp_r4 = (Obj803DFE00V *)arg0->f34;
+extern "C" s32 GnuWipeManager_IsBusy(T_GnuWipeManager_IsBusy_arg0 *arg0) {
+    GnkTaskV *temp_r4 = (GnkTaskV *)arg0->f34;
 
     if (temp_r4 == NULL) {
         return 0;
@@ -474,7 +474,7 @@ s32 GnuWipeManager_SetWipe(GnuWipeManager *arg0, void *arg1) {
 #pragma push
 #pragma cplusplus on
 extern "C" void GnuWipeManager_Phase2Pre(GnuWipeManager *arg0) {
-    Obj803DFE00V *temp_r4 = (Obj803DFE00V *)arg0->f34;
+    GnkTaskV *temp_r4 = (GnkTaskV *)arg0->f34;
 
     {
     GnuWipe *vObj803EC888 = (GnuWipe *)temp_r4;
@@ -488,7 +488,7 @@ extern "C" void GnuWipeManager_Phase2Pre(GnuWipeManager *arg0) {
 }
 #pragma pop
 
-void GnuWipeManager_SetSpeed(S800C11D4 *arg0, f32 farg0) {
+void GnuWipeManager_SetSpeed(T_GnuWipeManager_IsBusy_arg0 *arg0, f32 farg0) {
     GnuWipe *temp_r3;
 
     temp_r3 = arg0->f34;

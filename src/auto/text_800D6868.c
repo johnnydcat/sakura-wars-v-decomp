@@ -75,7 +75,7 @@ void SysSaveLoadManager_McLoad(s32 arg0);
 
 void fn_800D6448(void);
 
-void fn_800D6588(void);
+void SysSaveLoadManager_BuildGameFile(void);
 
 void fn_800D65D0(void);
 
@@ -128,7 +128,7 @@ T_SysMemcardCheck_StateStart_arg0 *arg0=self;
 u8 *data=(u8*)&SysMemcardCheck_StateTable;
 Obj803ED438_Ptmf tmp0,tmp1,tmp2,tmp3,tmp4;
 s32 __ptmf_test(s32);
-void SysMemCardRequestCheckCard(void); void SysMemCardRequestCheckFile(void); s32 SysMemCardIsBusy(void); u64 fn_8000C3EC(void);
+void SysMemCardRequestCheckCard(void); void SysMemCardRequestCheckFile(void); s32 SysMemCardIsBusy(void); u64 SysMemCardGetNandStatus(void);
 void SysSaveLoadBase_StartCmd(s32,void*,s32);
 void SysCaution_ReqCmdPrint(void*,s32,s32); s32 SysCaution_GetResult(void*);
 void GnkHbmReset(void);
@@ -158,7 +158,7 @@ extern const f32 lbl_8057208C;
         return;
     case 0x1:
         if (SysSaveLoadManager_IsBusy() == 0) {
-            fn_800D6588();
+            SysSaveLoadManager_BuildGameFile();
             arg0->f4C = 0x64;
         }
         return;
@@ -180,7 +180,7 @@ extern const f32 lbl_8057208C;
         break;
     case 0x67:
         if(SysMemCardIsBusy()==0) {
-            switch(fn_8000C3EC()) {
+            switch(SysMemCardGetNandStatus()) {
             case 0: arg0->f4C=0x12C; break;
             case 1: case 2: arg0->f4C=0xBB8; break;
             case 6: case 8: case 9: arg0->f4C=0xC80; break;
@@ -225,7 +225,7 @@ extern const f32 lbl_8057208C;
                 arg0->f4C = 0x834;
                 return;
             default:
-                switch(fn_8000C3EC()) {
+                switch(SysMemCardGetNandStatus()) {
                 case 6: case 8: case 9: arg0->f4C=0xC80; break;
                 default: arg0->f4C=0xC1C; break;
                 }
@@ -242,7 +242,7 @@ extern const f32 lbl_8057208C;
         break;
     case 0x193:
         if(SysMemCardIsBusy()==0) {
-            switch(fn_8000C3EC()) {
+            switch(SysMemCardGetNandStatus()) {
             case 0: arg0->f4C=0x194; break;
             case 1: case 2: arg0->f4C=0xBB8; break;
             case 6: case 8: case 9: arg0->f4C=0xC80; break;
@@ -428,7 +428,7 @@ extern const f32 lbl_8057208C;
         }
         break;
     case 0xBB8:
-        switch(fn_8000C3EC()) {
+        switch(SysMemCardGetNandStatus()) {
         case 1: SysCaution_ReqCmdPrint(arg0->f70,0,0x62); break;
         case 2: SysCaution_ReqCmdPrint(arg0->f70,0,0x63); break;
         }
@@ -461,7 +461,7 @@ extern const f32 lbl_8057208C;
         }
         break;
     case 0xC1C:
-        fn_8000C3EC();
+        SysMemCardGetNandStatus();
         arg0->f4C = (s32) (arg0->f4C + 1);
         return;
     case 0xC1D:
@@ -472,7 +472,7 @@ extern const f32 lbl_8057208C;
         }
         break;
     case 0xC80:
-        switch(fn_8000C3EC()) {
+        switch(SysMemCardGetNandStatus()) {
         case 8: case 9: SysCaution_ReqCmdPrint(arg0->f70,0,0x61); break;
         case 6: SysCaution_ReqCmdPrint(arg0->f70,0,0x65); break;
         }
@@ -490,12 +490,12 @@ extern const f32 lbl_8057208C;
 }
 void SysMemcardCheck_StateDataExistCheck(S800D74F0 *arg0) {
 s32 SysMemCardIsBusy();
-s32 fn_8000C21C();
+s32 SysMemCardIsDataExist();
 M2C_UNK GnkTagPrintf(s32, void *, ...);
 M2C_UNK SysSaveLoadBase_EndCmd(void *, s32);
 
 if(arg0->f6C==0 && SysMemCardIsBusy()==0) {
-if(fn_8000C21C()!=0) {
+if(SysMemCardIsDataExist()!=0) {
 GnkTagPrintf((s32)arg0,(void *)(lbl_803BA128.s11A));
 SysSaveLoadBase_EndCmd(arg0,9);
 } else {
@@ -510,7 +510,7 @@ void SysMemcardCheck_StateDataBrokenCheck(S800D74F0 *arg0) {
     s32 SysMemCardIsDataBroken();
     s32 SysMemCardIsError();
     M2C_UNK SysMemCardRequestDelete();
-    u64 fn_8000C3EC(void);
+    u64 SysMemCardGetNandStatus(void);
     s32 GnkGetBufferHeap();
     void SysSaveLoadManager_McLoad(s32);
     s32 SysSaveLoadManager_IsBusy(void);
@@ -551,7 +551,7 @@ void SysMemcardCheck_StateDataBrokenCheck(S800D74F0 *arg0) {
         if (SysMemCardIsBusy() != 0) {
             break;
         }
-        switch (fn_8000C3EC()) {
+        switch (SysMemCardGetNandStatus()) {
         case 8:
         case 9:
             GnkTagPrintf((s32)arg0, (void *)(lbl_803BA128.s157));
@@ -565,7 +565,7 @@ void SysMemcardCheck_StateDataBrokenCheck(S800D74F0 *arg0) {
             arg0->f6C = 0x12C;
             break;
         default:
-            GnkTagPrintf((s32)arg0, (void *)(lbl_803BA128.s18D), fn_8000C3EC());
+            GnkTagPrintf((s32)arg0, (void *)(lbl_803BA128.s18D), SysMemCardGetNandStatus());
             arg0->f64 = 1;
             SysSaveLoadBase_EndCmd(arg0, 0);
             break;
@@ -624,7 +624,7 @@ void SysMemcardCheck_StateDataBrokenCheck(S800D74F0 *arg0) {
             arg0->f6C = 0x1F4;
             break;
         }
-        switch (fn_8000C3EC()) {
+        switch (SysMemCardGetNandStatus()) {
         case 0:
             GnkTagPrintf((s32)arg0, (void *)(lbl_803BA128.s1AE));
             break;
@@ -635,7 +635,7 @@ void SysMemcardCheck_StateDataBrokenCheck(S800D74F0 *arg0) {
             SysSaveLoadBase_EndCmd(arg0, 0);
             break;
         default:
-            GnkTagPrintf((s32)arg0, (void *)(lbl_803BA128.s1ED), fn_8000C3EC());
+            GnkTagPrintf((s32)arg0, (void *)(lbl_803BA128.s1ED), SysMemCardGetNandStatus());
             SysSaveLoadBase_EndCmd(arg0, 0);
             arg0->f6C = 0x258;
             break;
@@ -671,7 +671,7 @@ void SysMemcardCheck_State3(void *arg0) {
 
 void SysMemcardCheck_StateCapacityCheck(S800D74F0 *arg0) {
     s32 SysMemCardIsBusy();
-    s32 fn_8000C270();
+    s32 SysMemCardIsCapacityOk();
     M2C_UNK GnkTagPrintf(s32, void *, ...);
     M2C_UNK SysSaveLoadBase_EndCmd(void *, s32);
     void SysCaution_ReqCmdPrint(void *, s32, s32);
@@ -685,7 +685,7 @@ void SysMemcardCheck_StateCapacityCheck(S800D74F0 *arg0) {
         if (SysMemCardIsBusy() != 0) {
             break;
         }
-        if (fn_8000C270() != 0) {
+        if (SysMemCardIsCapacityOk() != 0) {
             GnkTagPrintf((s32)arg0, (void *)(lbl_803BA128.s22F));
             SysSaveLoadBase_EndCmd(arg0, 7);
         } else {
@@ -713,7 +713,7 @@ void SysMemcardCheck_StateDataCreateCheck(S800D74F0 *arg0) {
     void SysCaution_ReqCmdPrint(void *, s32, s32);
     s32 SysCaution_GetResult(void *);
     s32 SysMemCardIsBusy(void);
-    u64 fn_8000C3EC(void);
+    u64 SysMemCardGetNandStatus(void);
     M2C_UNK GnkSequenceLockHold();
     M2C_UNK GnkHbmDisable(M2C_UNK);
     s32 GnkGetBufferHeap();
@@ -752,7 +752,7 @@ void SysMemcardCheck_StateDataCreateCheck(S800D74F0 *arg0) {
                 arg0->f6C = 0x64;
                 break;
             }
-            switch (fn_8000C3EC()) {
+            switch (SysMemCardGetNandStatus()) {
             case 0:
                 GnkTagPrintf((s32)arg0, (void *)(lbl_803BA128.s2B6));
                 break;
@@ -767,7 +767,7 @@ void SysMemcardCheck_StateDataCreateCheck(S800D74F0 *arg0) {
                 arg0->f6C = 0xC8;
                 break;
             default:
-                GnkTagPrintf((s32)arg0, (void *)(lbl_803BA128.s2F5), fn_8000C3EC());
+                GnkTagPrintf((s32)arg0, (void *)(lbl_803BA128.s2F5), SysMemCardGetNandStatus());
                 SysSaveLoadBase_EndCmd(arg0, 0);
                 break;
             }

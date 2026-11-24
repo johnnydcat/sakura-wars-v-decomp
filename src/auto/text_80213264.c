@@ -30,7 +30,7 @@ typedef struct T_AdvSuspend_SaveGame_data { T_AdvSuspend_SaveGame_data_MEMBERS }
     u16 fE; \
     T_AdvSuspend_SaveGame_data f10;
 typedef struct S80213CA4 { S80213CA4_MEMBERS } S80213CA4;
-/* Obj8040B4BC: vtable lbl_8040B4BC (auto/text_80213264.c) */
+/* Obj8040B4BC: vtable AdvSuspend_CmdMemSave_pmf (auto/text_80213264.c) */
 #define Obj8040B4BC_MEMBERS \
     u8 p0[0x58]; \
     s32 f58; \
@@ -39,7 +39,7 @@ typedef struct S80213CA4 { S80213CA4_MEMBERS } S80213CA4;
     s32 f98; \
     s32 f9C;
 typedef struct Obj8040B4BC { Obj8040B4BC_MEMBERS } Obj8040B4BC;
-/* Obj8040B4C8: vtable lbl_8040B4C8 (auto/text_80213264.c) */
+/* Obj8040B4C8: vtable AdvSuspend_CmdLoad_pmf (auto/text_80213264.c) */
 #define Obj8040B4C8_MEMBERS \
     u8 p0[0x58]; \
     s32 f58; \
@@ -91,10 +91,10 @@ typedef struct PtmfConst80213264 { S3 fn; u32 pad; } PtmfConst80213264;
 typedef struct CmdEntry80213264 { u32 id; const char *name; S3 fn; } CmdEntry80213264;
 extern CmdEntry80213264 AdvSuspend_CommandTable[5];
 extern void *AdvSuspend_vtbl[];
-extern S3 lbl_8040B4A4;
-extern S3 lbl_8040B4B0;
-extern S3 lbl_8040B4BC;
-extern PtmfConst80213264 lbl_8040B4C8;
+extern S3 AdvSuspend_CmdStart_pmf;
+extern S3 AdvSuspend_CmdStop_pmf;
+extern S3 AdvSuspend_CmdMemSave_pmf;
+extern PtmfConst80213264 AdvSuspend_CmdLoad_pmf;
 typedef union SaveWord137F0 { u64 value; struct { u32 hi, lo; } words; } SaveWord137F0;
 #pragma readonly_strings on
 
@@ -181,9 +181,9 @@ void AdvSuspend_Init(S80213264 *arg0) {
 
 #pragma cplusplus on
 extern "C" void AdvSuspend_Release(S802132BC *arg0, void *) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
-    child = (Obj803DFE00V *)arg0->fA0;
+    child = (GnkTaskV *)arg0->fA0;
     if (child != NULL) {
         child->m800074F8();
         arg0->fA0 = NULL;
@@ -343,7 +343,7 @@ GnuWipe_StartOut(arg0->fA0);arg0->f58++;break;
 case 4:
 if(GnuWipe_IsBusy(arg0->fA0))break;
 {void *child=arg0->fA0;if(child){
-((Obj803DFE00V*)child)->m800074F8();
+((GnkTaskV*)child)->m800074F8();
 arg0->fA0=0;}}
 arg0->f58++;
 case 5:
@@ -352,7 +352,7 @@ case 10:
 recover:
 arg0->f58=10;
 {void *child=arg0->fA0;if(child){
-((Obj803DFE00V*)child)->m800074F8();
+((GnkTaskV*)child)->m800074F8();
 arg0->fA0=0;}}
 {T_AdvSuspend_CmdLoad_sys *sys =(T_AdvSuspend_CmdLoad_sys *)MrsGetUnit(0x1000);void *name;p=lbl_803C96B0.s1C;
 owner=sys->fBC;if(owner&&--owner->f8==0)IzFree(owner,0);
@@ -367,10 +367,10 @@ arg0->f58=11;error=-1;MrsUnit_SetResult(arg0,&error);break;
 }
 }
 void *AdvSuspend_vtbl[0x13] __attribute__((aligned(8))) = { (void *)0x00000000, (void *)0x00000000, (void *)AdvSuspend_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvSuspend_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
-S3 lbl_8040B4A4 = { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_CmdStart };
-S3 lbl_8040B4B0 = { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_CmdStop };
-S3 lbl_8040B4BC = { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_CmdMemSave };
-PtmfConst80213264 lbl_8040B4C8 = { { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_CmdLoad }, 0 };
+S3 AdvSuspend_CmdStart_pmf = { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_CmdStart };
+S3 AdvSuspend_CmdStop_pmf = { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_CmdStop };
+S3 AdvSuspend_CmdMemSave_pmf = { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_CmdMemSave };
+PtmfConst80213264 AdvSuspend_CmdLoad_pmf = { { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_CmdLoad }, 0 };
 
 #pragma opt_propagation reset
 #pragma cplusplus off
@@ -544,10 +544,10 @@ void AdvSuspend_SInit(void) {
     extern const S3 lbl_803C9750;
     CmdEntry80213264 *d = AdvSuspend_CommandTable;
     d[0].fn.a = 0;
-    d[0].fn = lbl_8040B4A4;
-    d[1].fn = lbl_8040B4B0;
-    d[2].fn = lbl_8040B4BC;
-    d[3].fn = lbl_8040B4C8.fn;
+    d[0].fn = AdvSuspend_CmdStart_pmf;
+    d[1].fn = AdvSuspend_CmdStop_pmf;
+    d[2].fn = AdvSuspend_CmdMemSave_pmf;
+    d[3].fn = AdvSuspend_CmdLoad_pmf.fn;
     d[4].fn = lbl_803C9750;
 }
 

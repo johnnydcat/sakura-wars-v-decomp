@@ -53,7 +53,7 @@ extern T_lbl_8056FF68 *gSlgFlag;
 extern T_lbl_8056FF88 *gSlgMain;
 
 extern const s32 lbl_803C22B0[16][7];
-extern const char lbl_803C2470[];
+extern const char SlgUnitStateCaptainCommandStrings[];
 
 M2C_UNK IzTask_Phase1Pre();
 
@@ -211,7 +211,7 @@ p=(R_fn_8019F208 *)SlgUnits_FindEntryByCharId(&gSlgWork->f64,6,0);
  }
  if(selected>=0) {
  SlgVoiceMan_Play(gSlgMain?gSlgMain->fA8:0,selected,0,0.0f);
- GnkPrintf(lbl_803C2470,selected);
+ GnkPrintf(SlgUnitStateCaptainCommandStrings,selected);
  }
 }
 
@@ -247,7 +247,7 @@ M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 
 /* data (moved from auto_data/data_804056D0.c) */
 extern void IzTask_Phase1Post();
@@ -271,4 +271,4 @@ void *SlgUnitStateCaptainCommand_vtbl[22] = {
 
 /* data (moved from auto_data/rodata_803C0250.c) */
 const s32 lbl_803C22B0[16][7] = { { 2, 0, 0, 0, 0, 1, 110401 }, { 2, 3, 0, 0, 0, 2, 110413 }, { 2, 4, 0, 0, 0, 2, 110414 }, { 2, 5, 0, 0, 0, 2, 110415 }, { 2, 6, 0, 0, 0, 2, 110416 }, { 2, 3, 4, 0, 0, 3, 110417 }, { 2, 3, 5, 0, 0, 3, 110418 }, { 2, 3, 6, 0, 0, 3, 110419 }, { 2, 4, 5, 0, 0, 3, 110420 }, { 2, 4, 6, 0, 0, 3, 110421 }, { 2, 5, 6, 0, 0, 3, 110422 }, { 2, 3, 4, 5, 0, 4, 110423 }, { 2, 3, 4, 6, 0, 4, 110424 }, { 2, 3, 5, 6, 0, 4, 110425 }, { 2, 4, 5, 6, 0, 4, 110426 }, { 2, 3, 4, 5, 6, 5, 110411 } };
-const char lbl_803C2470[44] = "[SLG][CaptainCommand] ConsentVoiceId=%d.";
+const char SlgUnitStateCaptainCommandStrings[44] = "[SLG][CaptainCommand] ConsentVoiceId=%d.";

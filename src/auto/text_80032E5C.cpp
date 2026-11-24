@@ -207,8 +207,8 @@ void AbkAction501_CalcEnter(AbkAction501 *arg0) {
 }
 
 void AbkAction501_CalcUpdate(AbkAction501 *arg0, f32 farg1) {
-    void fn_80033708(AbkAction501 *);
-    void fn_80033718(AbkAction501 *);
+    void AbkAction501_SetFrame(AbkAction501 *);
+    void AbkAction501_SetMorphFrame(AbkAction501 *);
     void fn_80033738(AbkAction501 *);
     void fn_80033D30(AbkAction501 *, s32, s32);
     M2C_UNK HyObject_BlendFromPrevious(s32, f32, f32);
@@ -224,9 +224,9 @@ void AbkAction501_CalcUpdate(AbkAction501 *arg0, f32 farg1) {
     if (!(arg0->f0 & 0x08000000)) {
         if (arg0->f28->f2C == 0) {
             if (ABDA_SWAP32(arg0->f3C->fC) == 0) {
-                fn_80033708(arg0);
+                AbkAction501_SetFrame(arg0);
             } else {
-                fn_80033718(arg0);
+                AbkAction501_SetMorphFrame(arg0);
             }
         }
         if (arg0->f0 & 0x40000000) {
@@ -383,9 +383,9 @@ void fn_8003362C(AbkAction501 *arg0) {
     }
 }
 
-void fn_80033708(AbkAction501 *arg0);
+void AbkAction501_SetFrame(AbkAction501 *arg0);
 
-void fn_80033708(AbkAction501 *arg0) {
+void AbkAction501_SetFrame(AbkAction501 *arg0) {
     M2C_UNK HyObject_SetFrame(s32, void *, f32);
     T_Obj803E59E0_28 *temp_r4;
 
@@ -393,9 +393,9 @@ void fn_80033708(AbkAction501 *arg0) {
     HyObject_SetFrame(temp_r4->f20, temp_r4, arg0->f40);
 }
 
-void fn_80033718(AbkAction501 *arg0);
+void AbkAction501_SetMorphFrame(AbkAction501 *arg0);
 
-void fn_80033718(AbkAction501 *arg0) {
+void AbkAction501_SetMorphFrame(AbkAction501 *arg0) {
     M2C_UNK HyObject_SetMorphFrame(s32, void *, f32);
     T_Obj803E59E0_28 *temp_r4;
 

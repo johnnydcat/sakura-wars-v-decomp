@@ -8,23 +8,23 @@
 typedef struct StrPool_803B9640 { char s0[23]; char s17[25]; char s30[16]; char s40[15]; char s4F[33]; char s70[56]; } StrPool_803B9640;
 /* structs of this unit (struct conversion, hgen) */
 /* GnuTextBuf: object behind GnuTextGtpaInitParam:arg0 (inferred from its accesses, s51) */
-/* S800B9470: first parameter of GnuText_AddBuf */
-#define S800B9470_MEMBERS \
+/* T_GnuText_AddBuf_arg0: first parameter of GnuText_AddBuf */
+#define T_GnuText_AddBuf_arg0_MEMBERS \
     u8 p0[0x1610]; \
     GnuTextBuf *f1610;
-typedef struct S800B9470 { S800B9470_MEMBERS } S800B9470;
-/* S800B95D0: first parameter of GnuText_FontNextFrame */
-#define S800B95D0_MEMBERS \
+typedef struct T_GnuText_AddBuf_arg0 { T_GnuText_AddBuf_arg0_MEMBERS } T_GnuText_AddBuf_arg0;
+/* T_GnuText_FontNextFrame_arg0: first parameter of GnuText_FontNextFrame */
+#define T_GnuText_FontNextFrame_arg0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
-typedef struct S800B95D0 { S800B95D0_MEMBERS } S800B95D0;
+typedef struct T_GnuText_FontNextFrame_arg0 { T_GnuText_FontNextFrame_arg0_MEMBERS } T_GnuText_FontNextFrame_arg0;
 /* S800BA7A4: first parameter of GnuTextBuf_DisableGlyphs; merged: S800BA7B4 */
-/* S800BC1CC: first parameter of GnuTextParts_AddBuf */
-#define S800BC1CC_MEMBERS \
+/* T_GnuTextParts_AddBuf_arg0: first parameter of GnuTextParts_AddBuf */
+#define T_GnuTextParts_AddBuf_arg0_MEMBERS \
     u8 p0[0x110]; \
-    struct S800BC1CC_f110 *f110;
-typedef struct S800BC1CC { S800BC1CC_MEMBERS } S800BC1CC;
-/* S800BC238: first parameter of GnuTextParts_RemoveBuf */
+    struct T_GnuTextParts_AddBuf_arg0_f110 *f110;
+typedef struct T_GnuTextParts_AddBuf_arg0 { T_GnuTextParts_AddBuf_arg0_MEMBERS } T_GnuTextParts_AddBuf_arg0;
+/* T_GnuTextParts_RemoveBuf_arg0: first parameter of GnuTextParts_RemoveBuf */
 /* a node of the list headed at f110 (prev/next at 0x60/0x64) */
 typedef struct Node800BC238 {
     u8 pad[0x60];
@@ -32,19 +32,19 @@ typedef struct Node800BC238 {
     struct Node800BC238 *next;
     s32 unk68;
 } Node800BC238;
-#define S800BC238_MEMBERS \
+#define T_GnuTextParts_RemoveBuf_arg0_MEMBERS \
     u8 p0[0x110]; \
     Node800BC238 *f110;
-typedef struct S800BC238 { S800BC238_MEMBERS } S800BC238;
-/* T_fn_800B95F0_entry: one of the 125 0x2C-byte glyph-style cache entries of GnuText (0x1C-byte key, hash, use count, list links) */
-#define T_fn_800B95F0_entry_MEMBERS \
+typedef struct T_GnuTextParts_RemoveBuf_arg0 { T_GnuTextParts_RemoveBuf_arg0_MEMBERS } T_GnuTextParts_RemoveBuf_arg0;
+/* T_GnuText_AddTextInfo_entry: one of the 125 0x2C-byte glyph-style cache entries of GnuText (0x1C-byte key, hash, use count, list links) */
+#define T_GnuText_AddTextInfo_entry_MEMBERS \
     u8 f0[0x1C]; \
     u16 f1C; \
     u16 f1E; \
     s32 f20; \
-    struct T_fn_800B95F0_entry *f24; \
-    struct T_fn_800B95F0_entry *f28;
-struct T_fn_800B95F0_entry { T_fn_800B95F0_entry_MEMBERS };
+    struct T_GnuText_AddTextInfo_entry *f24; \
+    struct T_GnuText_AddTextInfo_entry *f28;
+struct T_GnuText_AddTextInfo_entry { T_GnuText_AddTextInfo_entry_MEMBERS };
 /* GnuText: vtable GnuText_vtbl (auto/text_800B8F94.c); ctor/dtor GnuText_ctor, GnuText_dtor; alloc size 0x1614; base GnkTask */
 typedef struct GnuText {
     s32 f0;
@@ -59,14 +59,14 @@ typedef struct GnuText {
     void *f24;
     s32 f28;
     u8 p2C[0x8];
-    struct T_fn_800B95F0_entry f34[125];
+    struct T_GnuText_AddTextInfo_entry f34[125];
     u8 f15B0[0x4A];
     u16 f15FA;
     u32 f15FC;
     u32 f1600;
     void *f1604;
-    struct T_fn_800B95F0_entry *f1608;
-    struct T_fn_800B95F0_entry *f160C;
+    struct T_GnuText_AddTextInfo_entry *f1608;
+    struct T_GnuText_AddTextInfo_entry *f160C;
     GnuTextBuf *f1610;
 } GnuText;
 /* HyFont: vtable HyFont_vtbl (Izumi/text_80363E1C.c); ctor/dtor HyFont_ctor, HyFont_dtor; alloc size 0xE60; base IzBase */
@@ -112,46 +112,46 @@ typedef struct GnuText {
     f32 fE58; \
     f32 fE5C;
 typedef struct HyFont { Obj80438AF8_MEMBERS } HyFont;
-/* S800B94D8_2: pointer type inferred from use (tinf): GnuText_RemoveBuf:arg0 */
-#define S800B94D8_2_MEMBERS \
+/* T_GnuText_RemoveBuf_2: pointer type inferred from use (tinf): GnuText_RemoveBuf:arg0 */
+#define T_GnuText_RemoveBuf_2_MEMBERS \
     u8 p0[0x1610]; \
     void *f1610;
-typedef struct S800B94D8_2 { S800B94D8_2_MEMBERS } S800B94D8_2;
+typedef struct T_GnuText_RemoveBuf_2 { T_GnuText_RemoveBuf_2_MEMBERS } T_GnuText_RemoveBuf_2;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S800BC1CC_f110 S800BC1CC_f110;
-typedef struct T_fn_800B8F94_base T_fn_800B8F94_base;
+typedef struct T_GnuTextParts_AddBuf_arg0_f110 T_GnuTextParts_AddBuf_arg0_f110;
+typedef struct T_GnuText_ctor_base T_GnuText_ctor_base;
 typedef struct GnuTextParts GnuTextParts;
-typedef struct T_fn_800B95F0_entry T_fn_800B95F0_entry;
-typedef struct T_fn_800B9988_ptr T_fn_800B9988_ptr;
-typedef struct T_fn_800BBE84_var_r4 T_fn_800BBE84_var_r4;
-typedef struct T_fn_800BBF10_q T_fn_800BBF10_q;
-typedef struct T_fn_800BA140_arg2 T_fn_800BA140_arg2;
-typedef struct T_fn_800BB44C_glyph T_fn_800BB44C_glyph;
-#define S800BC1CC_f110_MEMBERS \
+typedef struct T_GnuText_AddTextInfo_entry T_GnuText_AddTextInfo_entry;
+typedef struct T_GnuTextBuf_dtor_ptr T_GnuTextBuf_dtor_ptr;
+typedef struct T_GnuTextParts_dtor_var_r4 T_GnuTextParts_dtor_var_r4;
+typedef struct T_GnuTextParts_Draw_q T_GnuTextParts_Draw_q;
+typedef struct T_GnuTextBuf_DrawText_arg2 T_GnuTextBuf_DrawText_arg2;
+typedef struct T_GnuTextBuf_GetLineWidth_glyph T_GnuTextBuf_GetLineWidth_glyph;
+#define T_GnuTextParts_AddBuf_arg0_f110_MEMBERS \
     u8 p0[0x60]; \
-    struct S800BC1CC_f110 *f60; \
-    struct S800BC1CC_f110 *f64; \
-    struct S800BC1CC *f68;
-struct S800BC1CC_f110 { S800BC1CC_f110_MEMBERS };
-#define T_fn_800B8F94_base_MEMBERS \
+    struct T_GnuTextParts_AddBuf_arg0_f110 *f60; \
+    struct T_GnuTextParts_AddBuf_arg0_f110 *f64; \
+    struct T_GnuTextParts_AddBuf_arg0 *f68;
+struct T_GnuTextParts_AddBuf_arg0_f110 { T_GnuTextParts_AddBuf_arg0_f110_MEMBERS };
+#define T_GnuText_ctor_base_MEMBERS \
     u8 p0[0x8]; \
     u32 f8;
-struct T_fn_800B8F94_base { T_fn_800B8F94_base_MEMBERS };
-#define T_fn_800B9988_ptr_MEMBERS \
+struct T_GnuText_ctor_base { T_GnuText_ctor_base_MEMBERS };
+#define T_GnuTextBuf_dtor_ptr_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-struct T_fn_800B9988_ptr { T_fn_800B9988_ptr_MEMBERS };
-#define T_fn_800BBE84_var_r4_MEMBERS \
+struct T_GnuTextBuf_dtor_ptr { T_GnuTextBuf_dtor_ptr_MEMBERS };
+#define T_GnuTextParts_dtor_var_r4_MEMBERS \
     u8 p0[0x60]; \
     s32 f60; \
-    struct T_fn_800BBE84_var_r4 *f64; \
+    struct T_GnuTextParts_dtor_var_r4 *f64; \
     s32 f68;
-struct T_fn_800BBE84_var_r4 { T_fn_800BBE84_var_r4_MEMBERS };
-#define T_fn_800BBF10_q_MEMBERS \
+struct T_GnuTextParts_dtor_var_r4 { T_GnuTextParts_dtor_var_r4_MEMBERS };
+#define T_GnuTextParts_Draw_q_MEMBERS \
     u8 p0[0x14]; \
     u32 f14;
-struct T_fn_800BBF10_q { T_fn_800BBF10_q_MEMBERS };
-#define T_fn_800BA140_arg2_MEMBERS \
+struct T_GnuTextParts_Draw_q { T_GnuTextParts_Draw_q_MEMBERS };
+#define T_GnuTextBuf_DrawText_arg2_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8; \
@@ -176,8 +176,8 @@ struct T_fn_800BBF10_q { T_fn_800BBF10_q_MEMBERS };
     f32 f54; \
     f32 f58; \
     u32 f5C;
-struct T_fn_800BA140_arg2 { T_fn_800BA140_arg2_MEMBERS };
-#define T_fn_800BB44C_glyph_MEMBERS \
+struct T_GnuTextBuf_DrawText_arg2 { T_GnuTextBuf_DrawText_arg2_MEMBERS };
+#define T_GnuTextBuf_GetLineWidth_glyph_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8; \
@@ -187,7 +187,7 @@ struct T_fn_800BA140_arg2 { T_fn_800BA140_arg2_MEMBERS };
     u8 p12[0x2]; \
     f32 f14; \
     u32 f18;
-struct T_fn_800BB44C_glyph { T_fn_800BB44C_glyph_MEMBERS };
+struct T_GnuTextBuf_GetLineWidth_glyph { T_GnuTextBuf_GetLineWidth_glyph_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -295,7 +295,7 @@ GnuTextParts *a; GnuTextParts *b;
 struct { u32 v; } sig;
 GnuTextParts *c;
 struct { u32 v; } magic;
-GnuTextParts *d; u8 *e; T_fn_800B8F94_base *base;
+GnuTextParts *d; u8 *e; T_GnuText_ctor_base *base;
 void *font;
 u32 offset, size;
 int i;
@@ -306,7 +306,7 @@ arg0->f0 = 0x4D585447;
 arg0->f1610=0;
 sig.v=*(u32*)GnkMemMapGetAddr(5);
 if(sig.v!=IzFourCC(0x53464E54)) {GnkTagErrorf((s32)arg0,(void*)lbl_803B9640.s0);goto error;}
-base=(T_fn_800B8F94_base *)GnkMemMapGetAddr(5);
+base=(T_GnuText_ctor_base *)GnkMemMapGetAddr(5);
 a=(GnuTextParts *)((u8 *)base+Swap32_B071C(base->f8));
 offset=a->f4; size=a->f8;
 b=(GnuTextParts *)(Swap32_B071C(size)+(Swap32_B071C(offset)+(u32)a));
@@ -367,7 +367,7 @@ void *GnuText_dtor(GnuText *arg0, s32 arg1) {
     return arg0;
 }
 
-void GnuText_AddBuf(S800B9470 *arg0, GnuTextBuf *arg1) {
+void GnuText_AddBuf(T_GnuText_AddBuf_arg0 *arg0, GnuTextBuf *arg1) {
     void GnuText_RemoveBuf();
     GnuTextBuf *temp_r0;
 
@@ -384,8 +384,8 @@ void GnuText_AddBuf(S800B9470 *arg0, GnuTextBuf *arg1) {
     arg0->f1610 = arg1;
 }
 
-void GnuText_RemoveBuf(S800B94D8_2 *arg0, void *arg1);
-void GnuText_RemoveBuf(S800B94D8_2 *arg0, void *arg1) {
+void GnuText_RemoveBuf(T_GnuText_RemoveBuf_2 *arg0, void *arg1);
+void GnuText_RemoveBuf(T_GnuText_RemoveBuf_2 *arg0, void *arg1) {
     typedef struct Node {
         u8 pad[0x58];
         struct Node *prev;
@@ -437,8 +437,8 @@ void GnuText_RefreshBufs(GnuText *arg0) {
     }
 }
 
-void GnuText_FontNextFrame(S800B95D0 *arg0) {
-    volatile S800B95D0 *va = arg0;
+void GnuText_FontNextFrame(T_GnuText_FontNextFrame_arg0 *arg0) {
+    volatile T_GnuText_FontNextFrame_arg0 *va = arg0;
     M2C_UNK HyFont_NextFrame();
 
     if (va->f4 & 0x4000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
@@ -453,9 +453,9 @@ s32 memcmp(void*,s32,s32);
 M2C_UNK IzMemCopy(s32,s32,s32);
 M2C_UNK GnkTagErrorf(s32,void*,...);
 
-T_fn_800B95F0_entry *entry;
+T_GnuText_AddTextInfo_entry *entry;
 u16 hash;
-T_fn_800B95F0_entry *p;
+T_GnuText_AddTextInfo_entry *p;
 hash=GnuText_HashTextInfo(arg0,(u16*)arg1);
 for(p=arg0->f1608;p;p=p->f24) {
 if(p->f1C==hash && memcmp(p,(s32)arg1,0x1C)==0) {
@@ -478,8 +478,8 @@ return (s8)(((u32)entry-(u32)&arg0->f34[0])/sizeof(arg0->f34[0]));
 }
 
 void GnuText_ReleaseTextInfo(GnuText *arg0, s8 arg1) {
-    T_fn_800B95F0_entry *node = &arg0->f34[arg1];
-    T_fn_800B95F0_entry *head;
+    T_GnuText_AddTextInfo_entry *node = &arg0->f34[arg1];
+    T_GnuText_AddTextInfo_entry *head;
 
     if (--node->f20 <= 0) {
         if (node->f28 != NULL) {
@@ -521,7 +521,7 @@ u16 GnuText_HashTextInfo(GnuText *arg0, u16 *arg1) {
 
 M2C_UNK GnuTextBuf_ctor(GnuTextBuf *arg0, s32 arg1, s32 arg2) {
     void GnuTextBuf_Resize(GnuTextBuf *, s32, s32);
-    void GnuText_AddBuf(S800B9470 *, GnuTextBuf *);
+    void GnuText_AddBuf(T_GnuText_AddBuf_arg0 *, GnuTextBuf *);
     extern void *GnuTextBuf_vtbl[];
 
     extern struct GnuText *gGnuText;
@@ -597,7 +597,7 @@ if(arg0->f18) {GnkDeleteArray(((s32)arg0->f18)); arg0->f18=NULL;}
 if(gGnuText) GnuText_RemoveBuf((void *)gGnuText,arg0);
 if(arg0->f68) GnuTextParts_RemoveBuf((void *)arg0->f68,arg0);
 if(&self->ref != NULL) {
-T_fn_800B9988_ptr *ptr =self->ref;
+T_GnuTextBuf_dtor_ptr *ptr =self->ref;
 if(ptr && --ptr->f8==0) IzFree(ptr,0);
 }
 if(arg0) {arg0->f10=IzBase_vtbl; arg0->f0=0x44414544;}
@@ -804,7 +804,7 @@ typedef struct GlyphQuad800BA7E8 { u8 v[4][0x18]; } GlyphQuad800BA7E8;
 s32 GnuTextBuf_DrawText(GnuTextBuf *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     M2C_UNK GnkErrorf(char *, ...);
     s32 GnuText_GetTextInfo(s32, s8);
-    s32 GnuTextBuf_PutGlyphQuad(GnuTextBuf *, T_fn_800BA140_arg2 *, u32, f32, f32, f32, f32, f32, f32, f32, f32);
+    s32 GnuTextBuf_PutGlyphQuad(GnuTextBuf *, T_GnuTextBuf_DrawText_arg2 *, u32, f32, f32, f32, f32, f32, f32, f32, f32);
     f32 GnuTextBuf_GetLineWidth(GnuTextBuf *, u8 **);
     void *HyFont_Get();
     s32 HyFont_GetAsciiUV(void *, f32 *, u32);
@@ -829,7 +829,7 @@ s32 GnuTextBuf_DrawText(GnuTextBuf *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg
     s32 count;
     GnuTextBuf_line *entry;
     s32 i;
-    T_fn_800BB44C_glyph *glyph;
+    T_GnuTextBuf_GetLineWidth_glyph *glyph;
     s32 alpha;
     const u8 *tbl;
     s32 col;
@@ -1017,8 +1017,8 @@ void GnuTextBuf_EnableGlyphs(GnuText *arg0) {
     }
 }
 
-s32 GnuTextBuf_PutGlyphQuad(GnuTextBuf *arg0, T_fn_800BA140_arg2 *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1);
-s32 GnuTextBuf_PutGlyphQuad(GnuTextBuf *arg0, T_fn_800BA140_arg2 *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1) {
+s32 GnuTextBuf_PutGlyphQuad(GnuTextBuf *arg0, T_GnuTextBuf_DrawText_arg2 *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1);
+s32 GnuTextBuf_PutGlyphQuad(GnuTextBuf *arg0, T_GnuTextBuf_DrawText_arg2 *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1) {
     
     u32 v;
     f32 dx, dy;
@@ -1668,8 +1668,8 @@ M2C_UNK GnuTextParts_ctor(GnuTextParts *arg0) {
 
 void *GnuTextParts_dtor(GnuTextParts *arg0, s32 arg1) {
     M2C_UNK GnuParts_dtor(void *, s32);
-    T_fn_800BBE84_var_r4 *var_r4;
-    T_fn_800BBE84_var_r4 *temp_r5;
+    T_GnuTextParts_dtor_var_r4 *var_r4;
+    T_GnuTextParts_dtor_var_r4 *temp_r5;
 
     if (arg0 != NULL) {
         var_r4 = ((void *)arg0->f110);
@@ -1717,7 +1717,7 @@ void GnuTextParts_Draw(void *arg0) {
     u32 mul;
     void *p;
     s32 left;
-    T_fn_800BBF10_q *q;
+    T_GnuTextParts_Draw_q *q;
     s32 size;
     s32 n;
     s32 max;
@@ -1770,7 +1770,7 @@ void GnuTextParts_Draw(void *arg0) {
             node = node->f64;
             left -= n;
             used += n;
-            p = (T_fn_800BBF10_q *) p + n;
+            p = (T_GnuTextParts_Draw_q *) p + n;
         }
         if (check != 0xFFFFU) {
             q = buf;
@@ -1800,9 +1800,9 @@ void GnuTextParts_Draw(void *arg0) {
 }
 #pragma global_optimizer reset
 
-void GnuTextParts_AddBuf(S800BC1CC *arg0, S800BC1CC_f110 *arg1) {
+void GnuTextParts_AddBuf(T_GnuTextParts_AddBuf_arg0 *arg0, T_GnuTextParts_AddBuf_arg0_f110 *arg1) {
     void GnuTextParts_RemoveBuf();
-    S800BC1CC_f110 *temp_r0;
+    T_GnuTextParts_AddBuf_arg0_f110 *temp_r0;
 
     GnuTextParts_RemoveBuf();
     temp_r0 = arg0->f110;
@@ -1818,8 +1818,8 @@ void GnuTextParts_AddBuf(S800BC1CC *arg0, S800BC1CC_f110 *arg1) {
     arg1->f68 = arg0;
 }
 
-void GnuTextParts_RemoveBuf(S800BC238 *arg0, void *arg1);
-void GnuTextParts_RemoveBuf(S800BC238 *arg0, void *arg1) {
+void GnuTextParts_RemoveBuf(T_GnuTextParts_RemoveBuf_arg0 *arg0, void *arg1);
+void GnuTextParts_RemoveBuf(T_GnuTextParts_RemoveBuf_arg0 *arg0, void *arg1) {
     Node800BC238 *node = arg1;
     Node800BC238 *next;
 

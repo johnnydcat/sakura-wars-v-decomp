@@ -38,23 +38,23 @@ typedef struct S_ReleaseValue79_80079480 {
     union { s32 fC; f32 fC_1; };
     s32 f10;
 } S_ReleaseValue79_80079480;
-/* S80079C30: first parameter of MrsPlane_GetDrawRect */
-#define S80079C30_MEMBERS \
+/* T_MrsPlane_GetDrawRect_arg0: first parameter of MrsPlane_GetDrawRect */
+#define T_MrsPlane_GetDrawRect_arg0_MEMBERS \
     u8 p0[0xC8]; \
     s32 fC8;
-typedef struct S80079C30 { S80079C30_MEMBERS } S80079C30;
-/* S8007A4F0: first parameter of MrsPlane_DisableScale */
-#define S8007A4F0_MEMBERS \
+typedef struct T_MrsPlane_GetDrawRect_arg0 { T_MrsPlane_GetDrawRect_arg0_MEMBERS } T_MrsPlane_GetDrawRect_arg0;
+/* T_MrsPlane_DisableScale_arg0: first parameter of MrsPlane_DisableScale */
+#define T_MrsPlane_DisableScale_arg0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
     u8 p8[0x94]; \
     u8 f9C[1]; /* blend source data */
-typedef struct S8007A4F0 { S8007A4F0_MEMBERS } S8007A4F0;
+typedef struct T_MrsPlane_DisableScale_arg0 { T_MrsPlane_DisableScale_arg0_MEMBERS } T_MrsPlane_DisableScale_arg0;
 /* MrsPlaneEx: first parameter of MrsPlane_face, MrsPlane_mouth, MrsPlane_eye, MrsPlane_lock */
-/* S8007AE78: first parameter of MrsPlane_facereq */
+/* T_MrsPlane_facereq_arg0: first parameter of MrsPlane_facereq */
 /* Req8007AE78: one queued request of MrsPlane_facereq (0x14 bytes) */
 typedef struct Req8007AE78 { s32 f0; s32 f4; s32 f8; s32 fC; f32 f10; } Req8007AE78;
-#define S8007AE78_MEMBERS \
+#define T_MrsPlane_facereq_arg0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x2C]; \
@@ -67,21 +67,21 @@ typedef struct Req8007AE78 { s32 f0; s32 f4; s32 f8; s32 fC; f32 f10; } Req8007A
     u8 p4C[0x80]; \
     Req8007AE78 fCC[16]; /* queued requests, f20C used */ \
     s32 f20C;
-typedef struct S8007AE78 { S8007AE78_MEMBERS } S8007AE78;
+typedef struct T_MrsPlane_facereq_arg0 { T_MrsPlane_facereq_arg0_MEMBERS } T_MrsPlane_facereq_arg0;
 /* MrsPlaneParts: vtable MrsPlaneParts_vtbl (auto/text_80079480.c) */
 typedef struct MrsPlaneParts {
     u8 p0[0x110];
-    S80079C30 *f110;
+    T_MrsPlane_GetDrawRect_arg0 *f110;
 } MrsPlaneParts;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80079C30_temp_r7 T_fn_80079C30_temp_r7;
-typedef struct T_fn_8007AFAC_value T_fn_8007AFAC_value;
-typedef struct T_fn_8007BB70_arg0 T_fn_8007BB70_arg0;
-typedef struct T_fn_8007BB70_arg0_fC4 T_fn_8007BB70_arg0_fC4;
+typedef struct T_MrsPlane_GetDrawRect_temp_r7 T_MrsPlane_GetDrawRect_temp_r7;
+typedef struct T_MrsPlane_load_value T_MrsPlane_load_value;
+typedef struct T_MrsPlane_RemoveLayer_arg0 T_MrsPlane_RemoveLayer_arg0;
+typedef struct T_MrsPlane_RemoveLayer_arg0_fC4 T_MrsPlane_RemoveLayer_arg0_fC4;
 typedef struct T_AppendGroup79_str T_AppendGroup79_str;
-typedef struct T_fn_8007AFAC_value_fD8 T_fn_8007AFAC_value_fD8;
+typedef struct T_MrsPlane_load_value_fD8 T_MrsPlane_load_value_fD8;
 typedef struct T_80079480_8 T_80079480_8;
-#define T_fn_80079C30_temp_r7_MEMBERS \
+#define T_MrsPlane_GetDrawRect_temp_r7_MEMBERS \
     u8 p0[0xC]; \
     s16 fC; \
     s16 fE; \
@@ -90,15 +90,15 @@ typedef struct T_80079480_8 T_80079480_8;
     f32 f1C; \
     f32 f20; \
     f32 f24;
-struct T_fn_80079C30_temp_r7 { T_fn_80079C30_temp_r7_MEMBERS };
-typedef struct T_fn_8007AFAC_value {
+struct T_MrsPlane_GetDrawRect_temp_r7 { T_MrsPlane_GetDrawRect_temp_r7_MEMBERS };
+typedef struct T_MrsPlane_load_value {
     u8 p0[0x4];
     u32 f4;
     u8 p8[0x98];
     u8 fA0[0x30];
     s32 fD0;
     u8 pD4[0x4];
-    struct T_fn_8007AFAC_value_fD8 *fD8;
+    struct T_MrsPlane_load_value_fD8 *fD8;
     u8 pDC[0x8];
     s32 fE4;
     u8 pE8[0x40];
@@ -107,23 +107,23 @@ typedef struct T_fn_8007AFAC_value {
     f32 f52C;
     f32 f530;
     s32 f534;
-} T_fn_8007AFAC_value;
-#define T_fn_8007BB70_arg0_MEMBERS \
+} T_MrsPlane_load_value;
+#define T_MrsPlane_RemoveLayer_arg0_MEMBERS \
     u8 p0[0xC4]; \
-    struct T_fn_8007BB70_arg0_fC4 *fC4;
-struct T_fn_8007BB70_arg0 { T_fn_8007BB70_arg0_MEMBERS };
-#define T_fn_8007BB70_arg0_fC4_MEMBERS \
+    struct T_MrsPlane_RemoveLayer_arg0_fC4 *fC4;
+struct T_MrsPlane_RemoveLayer_arg0 { T_MrsPlane_RemoveLayer_arg0_MEMBERS };
+#define T_MrsPlane_RemoveLayer_arg0_fC4_MEMBERS \
     u8 p0[0xB0]; \
-    struct T_fn_8007BB70_arg0_fC4 *fB0;
-struct T_fn_8007BB70_arg0_fC4 { T_fn_8007BB70_arg0_fC4_MEMBERS };
+    struct T_MrsPlane_RemoveLayer_arg0_fC4 *fB0;
+struct T_MrsPlane_RemoveLayer_arg0_fC4 { T_MrsPlane_RemoveLayer_arg0_fC4_MEMBERS };
 #define T_AppendGroup79_str_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
 struct T_AppendGroup79_str { T_AppendGroup79_str_MEMBERS };
-#define T_fn_8007AFAC_value_fD8_MEMBERS \
+#define T_MrsPlane_load_value_fD8_MEMBERS \
     u8 p0[0x34]; \
     void *f34;
-struct T_fn_8007AFAC_value_fD8 { T_fn_8007AFAC_value_fD8_MEMBERS };
+struct T_MrsPlane_load_value_fD8 { T_MrsPlane_load_value_fD8_MEMBERS };
 #define T_80079480_8_MEMBERS \
     u8 p0[0x3C]; \
     f32 f3C;
@@ -173,7 +173,7 @@ typedef union { u64 v; struct { s32 hi, lo; } i; } ScriptWord79;
 #pragma cplusplus on
 #include "cpp/GnkTask.hpp"
 /* Node8007: an object of the MrsPlaneEx.fC4 list (next link at 0xB0, fA8 its model) */
-struct Node8007 : Obj803DFE00V {
+struct Node8007 : GnkTaskV {
     u8 p34[0x74];
     s32 fA8;
     u8 pAC[0x4];
@@ -181,13 +181,13 @@ struct Node8007 : Obj803DFE00V {
 };
 #pragma cplusplus reset
 
-/* T_fn_8007BB54_arg1: an object put on the MrsPlaneEx.fC4 list (C view of Node8007) */
-typedef struct T_fn_8007BB54_arg1 {
+/* T_MrsPlane_AddLayer_arg1: an object put on the MrsPlaneEx.fC4 list (C view of Node8007) */
+typedef struct T_MrsPlane_AddLayer_arg1 {
     u8 p0[0xA8];
     s32 fA8;
     u8 pAC[0x4];
     void *fB0;
-} T_fn_8007BB54_arg1;
+} T_MrsPlane_AddLayer_arg1;
 /* MrsPlaneEx: MrsPlane as this unit uses it (the header struct plus the members this unit accesses) */
 typedef struct MrsPlaneEx {
     s32 f0;
@@ -239,7 +239,7 @@ typedef struct MrsPlaneEx {
     union { struct GnuPartsEx *fBC; s32 fBC_1; };
     union { void *fC0; s32 fC0_1; };
     void *fC4;
-    T_fn_8007AFAC_value *fC8;
+    T_MrsPlane_load_value *fC8;
     u8 fCC[0x18];
     struct T_80079480_8 *fE4;
     u8 pE8[0x124];
@@ -269,7 +269,7 @@ static inline void SetScale8007(MrsPlaneEx *arg0, f32 xy, f32 z) {
 void MrsPlane_ApplyPalette(MrsPlaneEx *);
 
 static inline void *GetBlendSource8007(MrsPlaneEx *arg0) {
-    S8007A4F0 *temp;
+    T_MrsPlane_DisableScale_arg0 *temp;
 
     if (arg0->fB4 != NULL) {
         return arg0->fB4;
@@ -445,15 +445,15 @@ extern "C" void MrsPlane_Release(MrsPlaneEx *);
 extern "C" void MrsUnit_dtor(void *,s32);
 extern "C" void GnkTask_Delete(void *);
 extern "C" void *MrsPlane_dtor(MrsPlaneEx *arg0,s32 arg1){
-Obj803DFE00V *p;
+GnkTaskV *p;
 if(arg0){
 arg0->f10=MrsPlane_vtbl;
 ((void (*)(void *))MrsPlane_Release)(arg0);
-p=((Obj803DFE00V *)arg0->fC0);if(p){delete p;arg0->fC0=0;}
-p=((Obj803DFE00V *)arg0->fB8);if(p){delete p;arg0->fB8=0;}
-p=((Obj803DFE00V *)arg0->fBC);if(p){delete p;arg0->fBC=0;}
-p=((Obj803DFE00V *)arg0->fB4);if(p){delete p;arg0->fB4=0;}
-p=((Obj803DFE00V *)arg0->f228);if(p){delete p;arg0->f228=0;}
+p=((GnkTaskV *)arg0->fC0);if(p){delete p;arg0->fC0=0;}
+p=((GnkTaskV *)arg0->fB8);if(p){delete p;arg0->fB8=0;}
+p=((GnkTaskV *)arg0->fBC);if(p){delete p;arg0->fBC=0;}
+p=((GnkTaskV *)arg0->fB4);if(p){delete p;arg0->fB4=0;}
+p=((GnkTaskV *)arg0->f228);if(p){delete p;arg0->f228=0;}
 MrsUnit_dtor(arg0,0);
 if(arg1>0)GnkTask_Delete(arg0);
 }
@@ -478,14 +478,14 @@ void *MrsPlaneParts_dtor(void *arg0, s32 arg1) {
 extern "C" void *MrsGetUnit(s32);
 extern "C" void MrsPartsMgr_Release(void *, s32);
 extern "C" void MrsPlane_Release(MrsPlaneEx *arg0) {
- Obj803DFE00V *node;
+ GnkTaskV *node;
  Node8007 *item;
  Node8007 *next;
  void *obj;
- node=((Obj803DFE00V *)arg0->f218);
+ node=((GnkTaskV *)arg0->f218);
  if(node != NULL) {node->m803ABC68(); arg0->f218=0;}
- if(arg0->f220!=NULL) {delete ((Obj803DFE00V *)arg0->f220); arg0->f220=NULL;}
- if(arg0->f224!=NULL) {delete ((Obj803DFE00V *)arg0->f224); arg0->f224=NULL;}
+ if(arg0->f220!=NULL) {delete ((GnkTaskV *)arg0->f220); arg0->f220=NULL;}
+ if(arg0->f224!=NULL) {delete ((GnkTaskV *)arg0->f224); arg0->f224=NULL;}
  item=(Node8007 *)arg0->fC4;
  while(item!=NULL) {next=item->fB0; if(item!=NULL) item->m800074F8(); item=next;}
  arg0->fC4=NULL;
@@ -513,7 +513,7 @@ void MrsPlane_SetScene(MrsPlaneEx *arg0, s32 arg1) {
 void MrsPlane_Phase2Pre(MrsPlaneEx *arg0) {
     GnuPartsEx *temp_r3;
     GnuPartsEx *temp_r3_2;
-    S8007A4F0 *temp_r4;
+    T_MrsPlane_DisableScale_arg0 *temp_r4;
 
     temp_r4 = arg0->f214;
     if (temp_r4 != NULL) {
@@ -583,9 +583,9 @@ void MrsPlane_SetPalette(MrsPlaneEx *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void MrsPlane_ResetPalette(MrsPlaneEx *arg0) {
-    Obj803DFE00V *owned;
+    GnkTaskV *owned;
 
-    owned = ((Obj803DFE00V *)arg0->fB4);
+    owned = ((GnkTaskV *)arg0->fB4);
     if (owned != NULL) {
         delete owned;
         arg0->fB4 = NULL;
@@ -602,7 +602,7 @@ void MrsPlane_ApplyPalette(MrsPlaneEx *arg0) {
 M2C_UNK MrsPalette_Apply(void *, void *, void *, s32);
 M2C_UNK HyPaletteUnit_SetColors(void *, void *);
 u8 buf[0x400];
-MrsPlaneEx_f218 *obj; void *src; T_fn_8007AFAC_value *param; void *dflt; s32 count;
+MrsPlaneEx_f218 *obj; void *src; T_MrsPlane_load_value *param; void *dflt; s32 count;
 obj=arg0->f218;
 if(obj) {
 src=GetBlendSource8007(arg0);
@@ -624,10 +624,10 @@ void MrsPlane_SetBlend(MrsPlaneEx *arg0, s32 arg1) {
     temp_r3->fF0 = (s32) (((s32)temp_r3->fF0) | 0x800);
 }
 
-s32 MrsPlane_GetDrawRect(S80079C30 *arg0, f32 *arg1, f32 *arg2) {
+s32 MrsPlane_GetDrawRect(T_MrsPlane_GetDrawRect_arg0 *arg0, f32 *arg1, f32 *arg2) {
     
     s32 temp_r0;
-    T_fn_80079C30_temp_r7 *temp_r7;
+    T_MrsPlane_GetDrawRect_temp_r7 *temp_r7;
 
     temp_r0 = arg0->fC8;
     if (temp_r0 == 0) {
@@ -654,14 +654,14 @@ void fn_80079CEC(MrsPlaneEx *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_80079CF0(MrsPlaneEx *arg0) {
-    Obj803DFE00V *owned;
+    GnkTaskV *owned;
 
-    owned = ((Obj803DFE00V *)arg0->f220);
+    owned = ((GnkTaskV *)arg0->f220);
     if (owned != NULL) {
         delete owned;
         arg0->f220 = NULL;
     }
-    owned = ((Obj803DFE00V *)arg0->f224);
+    owned = ((GnkTaskV *)arg0->f224);
     if (owned != NULL) {
         delete owned;
         arg0->f224 = NULL;
@@ -712,7 +712,7 @@ next:;
 #pragma cplusplus reset
 
 void MrsPlane_EnableScale(MrsPlaneEx *arg0) {
-    T_fn_8007AFAC_value *p;
+    T_MrsPlane_load_value *p;
 
     p = arg0->fC8;
     arg0->f4 = (s32) (arg0->f4 | 0x10);
@@ -972,7 +972,7 @@ void MrsPlane_face(MrsPlaneEx *arg0) {
     }
 }
 
-void MrsPlane_facereq(S8007AE78 *arg0) {
+void MrsPlane_facereq(T_MrsPlane_facereq_arg0 *arg0) {
  void MrsUnit_SetResult(void *,s32 *);
  void GnkTagErrorf(void *,const char *,...);
  
@@ -1023,19 +1023,19 @@ void MrsPlane_load(MrsPlaneEx *arg0) {
     s32 sp3C;
     s32 sp38;
     void *sp34;
-    T_fn_8007AFAC_value *sp30;
+    T_MrsPlane_load_value *sp30;
     MrsPlaneEx_f218 *sp2C;
-    T_fn_8007AFAC_value *sp28;
+    T_MrsPlane_load_value *sp28;
     MrsPlaneEx_f218 *sp24;
     s32 sp20;
     s32 sp1C;
     void *sp18;
-    T_fn_8007AFAC_value_fD8 *sp14;
+    T_MrsPlane_load_value_fD8 *sp14;
     s32 sp10;
-    T_fn_8007AFAC_value *spC;
+    T_MrsPlane_load_value *spC;
     s32 sp8;
     void *mgr;
-    T_fn_8007AFAC_value *c8;
+    T_MrsPlane_load_value *c8;
     void *v128;
     void *value;
     HyPalette *p;
@@ -1388,7 +1388,7 @@ void MrsPlane_SetEye(MrsPlaneEx *arg0, s32 arg1, s32 arg2) {
 }
 
 void MrsPlane_AddLayer(MrsPlaneEx *arg0, void *arg1) {
-    T_fn_8007BB54_arg1 *node = arg1;
+    T_MrsPlane_AddLayer_arg1 *node = arg1;
     M2C_UNK GnuParts_SetParent();
     node->fB0 = arg0->fC4;
     arg0->fC4 = node;
@@ -1396,12 +1396,12 @@ void MrsPlane_AddLayer(MrsPlaneEx *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void MrsPlane_RemoveLayer(T_fn_8007BB70_arg0 *arg0, Obj803DFE00V *arg1) {
+extern "C" void MrsPlane_RemoveLayer(T_MrsPlane_RemoveLayer_arg0 *arg0, GnkTaskV *arg1) {
  Node8007 *cur = (Node8007 *)arg0->fC4;
  Node8007 *prev = 0;
  while (cur != 0) {
  if (cur == arg1) {
- if (prev == 0) arg0->fC4 = (T_fn_8007BB70_arg0_fC4 *)cur->fB0;
+ if (prev == 0) arg0->fC4 = (T_MrsPlane_RemoveLayer_arg0_fC4 *)cur->fB0;
  else prev->fB0 = cur->fB0;
  cur->m800074F8(); return;
  }
@@ -1417,7 +1417,7 @@ extern "C" void MrsPlaneParts_Draw(MrsPlaneParts *arg0) {
 f32 vertices[20];
 
 f32 outer[4],inner[4];
-S80079C30 *p = arg0->f110;
+T_MrsPlane_GetDrawRect_arg0 *p = arg0->f110;
 if(p && MrsPlane_GetDrawRect(p,outer,inner)) {
 HyPrim_Begin();
 HyPrim_BeginPacket(8,1);

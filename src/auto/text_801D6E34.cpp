@@ -6,7 +6,7 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Obj80407A10: vtable lbl_80407A10 (auto/text_801D6E34.c); ctor/dtor fn_801D6E34, fn_801D6E78; alloc size 0x4C */
+/* Obj80407A10: vtable Obj80407A10_vtbl (auto/text_801D6E34.c); ctor/dtor Obj80407A10_ctor, Obj80407A10_dtor; alloc size 0x4C */
 #define Obj80407A10_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -20,7 +20,7 @@ extern "C" {
     f32 f44; \
     s32 f48;
 typedef struct Obj80407A10 { Obj80407A10_MEMBERS } Obj80407A10;
-/* S801D73A4: pointer type inferred from use (tinf): fn_801D73A4:arg0 */
+/* S801D73A4: pointer type inferred from use (tinf): Obj80407A10_Phase3Pre:arg0 */
 #define S801D73A4_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -29,10 +29,10 @@ typedef struct Obj80407A10 { Obj80407A10_MEMBERS } Obj80407A10;
 typedef struct S801D73A4 { S801D73A4_MEMBERS } S801D73A4;
 /* pointee structs (pointer analysis, s58) */
 
-void *fn_801D6E78(Obj80407A10 *arg0, s32 arg1);
-void fn_801D7060(Obj80407A10 *arg0);
-void fn_801D73A4(S801D73A4 *arg0);
-extern void *lbl_80407A10[];
+void *Obj80407A10_dtor(Obj80407A10 *arg0, s32 arg1);
+void Obj80407A10_Phase2Pre(Obj80407A10 *arg0);
+void Obj80407A10_Phase3Pre(S801D73A4 *arg0);
+extern void *Obj80407A10_vtbl[];
 extern void IzTask_Kill();
 extern void IzTask_Phase1Pre();
 extern void IzTask_Phase1Post();
@@ -42,26 +42,26 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *lbl_80407A10[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801D6E78, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)fn_801D7060, (void *)IzTask_Phase2Post, (void *)fn_801D73A4, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
+void *Obj80407A10_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)Obj80407A10_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)Obj80407A10_Phase2Pre, (void *)IzTask_Phase2Post, (void *)Obj80407A10_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
 
-void *fn_801D6E34(Obj80407A10 *arg0, void *owner) {
-    void fn_801D6EE4(Obj80407A10 *);
+void *Obj80407A10_ctor(Obj80407A10 *arg0, void *owner) {
+    void Obj80407A10_Init(Obj80407A10 *);
     M2C_UNK GnkTask_ctor2();
 
     GnkTask_ctor2();
-    arg0->f10 = ((u8 *)lbl_80407A10);
-    fn_801D6EE4(arg0);
+    arg0->f10 = ((u8 *)Obj80407A10_vtbl);
+    Obj80407A10_Init(arg0);
     return arg0;
 }
 
-void *fn_801D6E78(Obj80407A10 *arg0, s32 arg1) {
+void *Obj80407A10_dtor(Obj80407A10 *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void fn_801D6F08(Obj80407A10 *);
+    void Obj80407A10_Release(Obj80407A10 *);
 
     if (arg0 != NULL) {
-        arg0->f10 = ((u8 *)lbl_80407A10);
-        fn_801D6F08(arg0);
+        arg0->f10 = ((u8 *)Obj80407A10_vtbl);
+        Obj80407A10_Release(arg0);
         GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -70,7 +70,7 @@ void *fn_801D6E78(Obj80407A10 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801D6EE4(Obj80407A10 *arg0) {
+void Obj80407A10_Init(Obj80407A10 *arg0) {
     arg0->f38 = 0;
     arg0->f34 = 0;
     arg0->f3C = 0;
@@ -78,10 +78,10 @@ void fn_801D6EE4(Obj80407A10 *arg0) {
     arg0->f4 = (s32) (arg0->f4 & 0xFFFF0000);
 }
 
-void fn_801D6F08(Obj80407A10 *arg0) {
-    Obj803DF4E0V *child;
+void Obj80407A10_Release(Obj80407A10 *arg0) {
+    IzBaseV *child;
 
-    child = (Obj803DF4E0V *)arg0->f38;
+    child = (IzBaseV *)arg0->f38;
     if (child != NULL) {
         delete child;
         arg0->f38 = 0;
@@ -89,7 +89,7 @@ void fn_801D6F08(Obj80407A10 *arg0) {
     arg0->f4 = (s32) (arg0->f4 & 0xFFFF0000);
 }
 
-void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2) {
+void Obj80407A10_Setup(void *arg0, s32 arg1, s32 arg2) {
     typedef struct Vec801D6F6C {
         f32 x;
         f32 y;
@@ -97,16 +97,16 @@ void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2) {
     static const Vec801D6F6C lbl_80573BA8 = { 104.0f, 384.0f };
     void *GnkNew(s32);
     void *GnuSpriteParts_ctor(void *, s32);
-    void fn_801D6EE4(Obj80407A10 *);
-    void fn_801D6F08(Obj80407A10 *);
+    void Obj80407A10_Init(Obj80407A10 *);
+    void Obj80407A10_Release(Obj80407A10 *);
     s32 fn_802061C0(s32);
     GnuSpriteParts *p;
     f32 x;
     f32 y;
     Obj80407A10 *self = (Obj80407A10 *)arg0;
 
-    fn_801D6F08((Obj80407A10 *)arg0);
-    fn_801D6EE4((Obj80407A10 *)arg0);
+    Obj80407A10_Release((Obj80407A10 *)arg0);
+    Obj80407A10_Init((Obj80407A10 *)arg0);
     self->f34 = arg1;
     p = (GnuSpriteParts *)GnkNew(0x134);
     if (p != NULL) {
@@ -130,7 +130,7 @@ void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2) {
     self->f4 |= 0x8000;
 }
 
-void fn_801D7060(Obj80407A10 *arg0) {
+void Obj80407A10_Phase2Pre(Obj80407A10 *arg0) {
     s32 MrsGetUnit(s32); void MrsUnit_PostCommand1(s32,s32,void*);
     void GnuSpriteParts_SetAction(void*,s32); f32 IzCosIdx(s32); s32 IzColor_Lerp(s32,u32,f32);
     extern T_lbl_8043B210 gGnkSequenceParam;
@@ -230,7 +230,7 @@ void fn_801D7060(Obj80407A10 *arg0) {
     }
 }
 
-void fn_801D73A4(S801D73A4 *arg0) {
+void Obj80407A10_Phase3Pre(S801D73A4 *arg0) {
     M2C_UNK GnuParts_DrawRoot(s32);
 
     if (arg0->f4 & 0x4000) {

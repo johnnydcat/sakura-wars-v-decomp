@@ -98,13 +98,13 @@ f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
 s32 fn_80022E30(void *arg0);
 
-M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4);
+M2C_UNK AbkAction_ApplyTranslation(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4);
 
-void fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
+void AbkAction_ApplyLightTranslation(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 
 void AbkAction_AddParam(void);
 
-void fn_8002346C(void *arg0, void *arg1, u32 arg2, s32 arg3, f32 farg0);
+void AbkDrawKeyCurve(void *arg0, void *arg1, u32 arg2, s32 arg3, f32 farg0);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -239,7 +239,7 @@ void AbkAction9_CalcHold(AbkAction9 *arg0) {
 }
 
 void AbkAction9_CalcPost(AbkAction9 *arg0, void *arg1) {
-    M2C_UNK fn_80022F6C();
+    M2C_UNK AbkAction_ApplyTranslation();
     u32 flags;
 
     flags = arg0->f0;
@@ -249,12 +249,12 @@ void AbkAction9_CalcPost(AbkAction9 *arg0, void *arg1) {
     if ((flags & 0x10000000) == 0 || (flags & 1) != 0) {
         return;
     }
-    fn_80022F6C(arg0, arg1, arg0->f9C, (void *)&arg0->f5C, 0);
+    AbkAction_ApplyTranslation(arg0, arg1, arg0->f9C, (void *)&arg0->f5C, 0);
 }
 
 void AbkAction9_DrawPost(AbkAction9 *arg0, void *arg1) {
-    void fn_800230DC(void *, void *, s32, void *, s32);
-    void fn_8002346C(void *, void *, u32, s32, f32);
+    void AbkAction_ApplyLightTranslation(void *, void *, s32, void *, s32);
+    void AbkDrawKeyCurve(void *, void *, u32, s32, f32);
     
     extern char gIzIdentityMtx[];
     u32 ofs;
@@ -271,7 +271,7 @@ void AbkAction9_DrawPost(AbkAction9 *arg0, void *arg1) {
         return;
     }
     raw = (arg0->f2C)->fC;
-    fn_800230DC(arg0, arg1, arg0->f9C, &arg0->f5C, ABDA_SWAP32(raw));
+    AbkAction_ApplyLightTranslation(arg0, arg1, arg0->f9C, &arg0->f5C, ABDA_SWAP32(raw));
     if (fn_80022E30(arg0) != 0) {
         sum = 0.0f;
         for (i = 0, ofs = 0; p = (arg0->f2C)->f0, i < ABDA_SWAP32(p->f0); ofs += 4, i++) {
@@ -280,9 +280,9 @@ void AbkAction9_DrawPost(AbkAction9 *arg0, void *arg1) {
             sum += *(f32 *) &u0;
         }
         if (((u32)arg0->f9C) <= 1) {
-            fn_8002346C((u8 *)&arg0->f30, (u8 *)&arg0->f6C, 100, -1, sum);
+            AbkDrawKeyCurve((u8 *)&arg0->f30, (u8 *)&arg0->f6C, 100, -1, sum);
         } else if (arg0->f9C == 2) {
-            fn_8002346C((u8 *)&arg0->f30, gIzIdentityMtx, 100, -1, sum);
+            AbkDrawKeyCurve((u8 *)&arg0->f30, gIzIdentityMtx, 100, -1, sum);
         }
     }
 }

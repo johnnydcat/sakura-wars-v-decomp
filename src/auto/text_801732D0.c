@@ -3,14 +3,14 @@
 #include "cls/GameState.h"
 #include "cls/SlgCameraSys.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_fn_80174094_801732D0: first parameter of fn_80174094 */
+/* S_fn_80174094_801732D0: first parameter of SlgCameraSys_OnMsg0 */
 #define S_fn_80174094_801732D0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x114]; \
     u32 f11C;
 typedef struct S_fn_80174094_801732D0 { S_fn_80174094_801732D0_MEMBERS } S_fn_80174094_801732D0;
-/* S_fn_80174130_801732D0: first parameter of fn_80174130 */
+/* S_fn_80174130_801732D0: first parameter of SlgCameraSys_OnMsg1 */
 #define S_fn_80174130_801732D0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -393,33 +393,33 @@ fn_80170FD4(arg0,0);
 
 #pragma pop
 
-void fn_80174140(SlgCameraSys *);
-void fn_80174190(SlgCameraSys *);
-void fn_801741D8(SlgCameraSys *);
-void fn_801741E8(SlgCameraSys *);
-void fn_80174280(SlgCameraSys *);
-void fn_801742D4(void);
-void fn_801742D8(void);
-void fn_801742DC(SlgCameraSys *);
-void fn_801742EC(SlgCameraSys *);
-static void fn_80174094(S_fn_80174094_801732D0 *arg0);
-static void fn_80174130(S_fn_80174130_801732D0 *arg0);
+void SlgCameraSys_OnMsg2(SlgCameraSys *);
+void SlgCameraSys_OnMsg3(SlgCameraSys *);
+void SlgCameraSys_OnMsg10(SlgCameraSys *);
+void SlgCameraSys_OnMsg11(SlgCameraSys *);
+void SlgCameraSys_OnMsg8(SlgCameraSys *);
+void SlgCameraSys_OnMsg16(void);
+void SlgCameraSys_OnMsg17(void);
+void SlgCameraSys_OnMsg12(SlgCameraSys *);
+void SlgCameraSys_OnMsg13(SlgCameraSys *);
+static void SlgCameraSys_OnMsg0(S_fn_80174094_801732D0 *arg0);
+static void SlgCameraSys_OnMsg1(S_fn_80174130_801732D0 *arg0);
 
 void SlgCameraSys_Procedure(SlgCameraSys *arg0, u32 arg1) {
 extern T_lbl_8056FF68 *gSlgFlag;
-void fn_80174140(SlgCameraSys *);
-void fn_80174190(SlgCameraSys *);
-void fn_801741D8(SlgCameraSys *);
-void fn_801741E8(SlgCameraSys *);
-void fn_80174280(SlgCameraSys *);
-void fn_801742D4(void);
-void fn_801742D8(void);
-void fn_801742DC(SlgCameraSys *);
-void fn_801742EC(SlgCameraSys *);
-void fn_8017433C(SlgCameraSys *);
-void fn_801744B8(SlgCameraSys *);
+void SlgCameraSys_OnMsg2(SlgCameraSys *);
+void SlgCameraSys_OnMsg3(SlgCameraSys *);
+void SlgCameraSys_OnMsg10(SlgCameraSys *);
+void SlgCameraSys_OnMsg11(SlgCameraSys *);
+void SlgCameraSys_OnMsg8(SlgCameraSys *);
+void SlgCameraSys_OnMsg16(void);
+void SlgCameraSys_OnMsg17(void);
+void SlgCameraSys_OnMsg12(SlgCameraSys *);
+void SlgCameraSys_OnMsg13(SlgCameraSys *);
+void SlgCameraSys_OnMsg74(SlgCameraSys *);
+void SlgCameraSys_OnMsg87(SlgCameraSys *);
 void fn_80170D1C(void *);
-void fn_801744FC(SlgCameraSys *);
+void SlgCameraSys_OnMsg91(SlgCameraSys *);
 void SlgCameraSys_OnMsg51(void *);
 void SlgCameraSys_OnMsg52(void);
 void SlgCameraSys_OnMsg54(void);
@@ -427,7 +427,7 @@ void SlgCameraSys_OnMsg92(void *);
 void SlgCameraSys_OnMsg93(void *);
 void SlgCameraSys_OnMsg94(void *);
 void SlgCameraSys_OnMsg95(void *);
-void fn_80174284(SlgCameraSys *);
+void SlgCameraSys_OnMsg70(SlgCameraSys *);
 void SlgCameraSys_OnMsg71(void *);
 void SlgCameraSys_OnMsg72(void *);
 void SlgCameraSys_OnMsg76(void *);
@@ -437,27 +437,27 @@ void SlgCameraSys_OnMsg111(void *);
 void *mgr, *data, *entry, *obj;
 switch(arg1) {
 case 0:
-fn_80174094(((void *)arg0)); return;
+SlgCameraSys_OnMsg0(((void *)arg0)); return;
 case 1:
-fn_80174130(((void *)arg0)); return;
+SlgCameraSys_OnMsg1(((void *)arg0)); return;
 case 2:
-fn_80174140(arg0); return;
+SlgCameraSys_OnMsg2(arg0); return;
 case 3:
-fn_80174190(arg0); return;
+SlgCameraSys_OnMsg3(arg0); return;
 case 10:
-fn_801741D8(arg0); return;
+SlgCameraSys_OnMsg10(arg0); return;
 case 11:
-fn_801741E8(arg0); return;
+SlgCameraSys_OnMsg11(arg0); return;
 case 8:
-fn_80174280(arg0); return;
+SlgCameraSys_OnMsg8(arg0); return;
 case 16:
-fn_801742D4(); return;
+SlgCameraSys_OnMsg16(); return;
 case 17:
-fn_801742D8(); return;
+SlgCameraSys_OnMsg17(); return;
 case 74:
-fn_8017433C(arg0); return;
+SlgCameraSys_OnMsg74(arg0); return;
 case 87:
-fn_801744B8(arg0); return;
+SlgCameraSys_OnMsg87(arg0); return;
 case 88:
 arg0->f60=6; fn_80170D1C(arg0); return;
 case 89:
@@ -465,11 +465,11 @@ arg0->f60=7; fn_80170D1C(arg0); return;
 case 90:
 arg0->f60=8; fn_80170D1C(arg0); return;
 case 12:
-fn_801742DC(arg0); return;
+SlgCameraSys_OnMsg12(arg0); return;
 case 13:
-fn_801742EC(arg0); return;
+SlgCameraSys_OnMsg13(arg0); return;
 case 91:
-fn_801744FC(arg0); return;
+SlgCameraSys_OnMsg91(arg0); return;
 case 51:
 SlgCameraSys_OnMsg51(arg0); return;
 case 52:
@@ -489,7 +489,7 @@ SlgCameraSys_OnMsg94(arg0); return;
 case 95:
 SlgCameraSys_OnMsg95(arg0); return;
 case 70:
-fn_80174284(arg0); return;
+SlgCameraSys_OnMsg70(arg0); return;
 case 71:
 SlgCameraSys_OnMsg71(arg0); return;
 case 72:
@@ -519,7 +519,7 @@ default: return;
 }
 }
 
-static void fn_80174094(S_fn_80174094_801732D0 *arg0) {
+static void SlgCameraSys_OnMsg0(S_fn_80174094_801732D0 *arg0) {
     extern T_lbl_8056FF68 *gSlgFlag;
     T_fn_80174094_obj *obj; T80173AAC_entry *entry; T_lbl_8056FFBC_f50 *data; T_lbl_8056FFBC *mgr;
     arg0->f4&=~0x40;
@@ -534,11 +534,11 @@ static void fn_80174094(S_fn_80174094_801732D0 *arg0) {
     }
 }
 
-static void fn_80174130(S_fn_80174130_801732D0 *arg0) {
+static void SlgCameraSys_OnMsg1(S_fn_80174130_801732D0 *arg0) {
     arg0->f4|=0x40;
 }
 
-void fn_80174140(SlgCameraSys *arg0) {
+void SlgCameraSys_OnMsg2(SlgCameraSys *arg0) {
     M2C_UNK HyCamera_SetUp(void *, const void *);
     extern T_lbl_805709A0 *gHyCurrentEnv;
     extern const u8 lbl_803C4928[];
@@ -549,7 +549,7 @@ void fn_80174140(SlgCameraSys *arg0) {
     fn_8016F920(arg0, 0);
 }
 
-void fn_80174190(SlgCameraSys *arg0) {
+void SlgCameraSys_OnMsg3(SlgCameraSys *arg0) {
     M2C_UNK SlgCameraSys_SetMoveFrames(void *, s32);
     void SlgCameraSysSetMode(M2C_UNK);
 
@@ -558,11 +558,11 @@ void fn_80174190(SlgCameraSys *arg0) {
     SlgCameraSysSetMode(1);
 }
 
-void fn_801741D8(SlgCameraSys *arg0) {
+void SlgCameraSys_OnMsg10(SlgCameraSys *arg0) {
     arg0->f4 = (u32)(s32) (((s32)arg0->f4) & 0xDFFFFFFF);
 }
 
-void fn_801741E8(SlgCameraSys *arg0) {
+void SlgCameraSys_OnMsg11(SlgCameraSys *arg0) {
     M2C_UNK fn_80173150(void *);
     extern T_lbl_8056FFBC *gSlgWork;
     extern T_lbl_8056FF68 *gSlgFlag;
@@ -587,13 +587,13 @@ void fn_801741E8(SlgCameraSys *arg0) {
     arg0->f4 |= 0x20000000;
 }
 
-void fn_80174280(SlgCameraSys *arg0) {
+void SlgCameraSys_OnMsg8(SlgCameraSys *arg0) {
     void fn_80170408(void *);
     fn_80170408(arg0);
 }
 
-void fn_80174284(SlgCameraSys *arg0);
-void fn_80174284(SlgCameraSys *arg0) {
+void SlgCameraSys_OnMsg70(SlgCameraSys *arg0);
+void SlgCameraSys_OnMsg70(SlgCameraSys *arg0) {
     void SlgCameraSys_Update();
     s32 temp_r31;
 
@@ -603,21 +603,21 @@ void fn_80174284(SlgCameraSys *arg0) {
     fn_8016F920(arg0, temp_r31);
 }
 
-void fn_801742D4(void) {
+void SlgCameraSys_OnMsg16(void) {
 
 }
 
-void fn_801742D8(void) {
+void SlgCameraSys_OnMsg17(void) {
 
 }
 
-void fn_801742DC(SlgCameraSys *arg0) {
+void SlgCameraSys_OnMsg12(SlgCameraSys *arg0) {
     void SlgCameraSys_PushState(void *);
     arg0->f4 = (u32)(s32) (((s32)arg0->f4) | 0x1040);
     SlgCameraSys_PushState(arg0);
 }
 
-void fn_801742EC(SlgCameraSys *arg0) {
+void SlgCameraSys_OnMsg13(SlgCameraSys *arg0) {
     void SlgCameraSys_PopState(void *);
     SlgCameraSys_PopState(arg0);
     arg0->f4 &= ~0x40;
@@ -625,8 +625,8 @@ void fn_801742EC(SlgCameraSys *arg0) {
     arg0->f4 &= ~0x1000;
 }
 
-void fn_8017433C(SlgCameraSys *arg0);
-void fn_8017433C(SlgCameraSys *arg0) {
+void SlgCameraSys_OnMsg74(SlgCameraSys *arg0);
+void SlgCameraSys_OnMsg74(SlgCameraSys *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     extern T_lbl_8056FF68 *gSlgFlag;
     void fn_80171598(void *, void *, void *, void *);
@@ -675,15 +675,15 @@ void fn_8017433C(SlgCameraSys *arg0) {
     t->fAC = 1;
 }
 
-void fn_801744B8(SlgCameraSys *arg0);
-void fn_801744B8(SlgCameraSys *arg0) {
+void SlgCameraSys_OnMsg87(SlgCameraSys *arg0);
+void SlgCameraSys_OnMsg87(SlgCameraSys *arg0) {
     fn_8016F920(arg0, 0);
     arg0->f4 |= 0x40;
     arg0->fF4 = arg0->f60;
 }
 
-void fn_801744FC(SlgCameraSys *arg0);
-void fn_801744FC(SlgCameraSys *arg0) {
+void SlgCameraSys_OnMsg91(SlgCameraSys *arg0);
+void SlgCameraSys_OnMsg91(SlgCameraSys *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     extern T_lbl_8056FF68 *gSlgFlag;
     f32 *a;

@@ -190,7 +190,7 @@ void SlgEventScrInstSys2_slgSysBgmLoadStart(S8017A400 *arg0) {
 void SlgEventScrInstSys2_slgSysBgmWaitLoad(S8017A400 *arg0) {
 M2C_UNK ScrValue_Assign(Variant *, Variant *);
 M2C_UNK IzFree(void *,M2C_UNK);
-s32 fn_80011F10(s32);
+s32 GnkMsIsBGMPausedPlaying(s32);
 extern T_lbl_8056FFBC *gSlgWork;
 Variant b; Variant a; Obj80404240_f2B0 *obj; s32 count; s32 value;
 value=gSlgWork->f3C;
@@ -212,7 +212,7 @@ obj->f8=count;
 if(count==0) IzFree(obj,0);
 }
 }
-} else if(fn_80011F10(value)!=0) {
+} else if(GnkMsIsBGMPausedPlaying(value)!=0) {
 a.obj=NULL;
 a.value.i=1;
 a.type=0;

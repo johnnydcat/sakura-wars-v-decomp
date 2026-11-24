@@ -45,11 +45,11 @@ M2C_UNK SlgUnitStateBase_ctor();
 
 extern void SlgMsgNode_OnMessage();
 extern void SlgUnitStateBase_CanChangeState();
-void fn_80195C24(void);
-void fn_80195C28(void);
-void fn_80195C2C(Obj80405AB8 *arg0);
-M2C_UNK fn_80195D00(void *arg0, s32 arg1);
-void fn_80195D6C(s32 arg0);
+void Obj80405AB8_Kill(void);
+void Obj80405AB8_Slot4C(void);
+void Obj80405AB8_Phase1Pre(Obj80405AB8 *arg0);
+M2C_UNK Obj80405AB8_dtor(void *arg0, s32 arg1);
+void Obj80405AB8_dtor_thunk(s32 arg0);
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -57,16 +57,16 @@ extern void IzTask_Phase3Post();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *lbl_80405AB8[22] = {
-    0, 0, &fn_80195D00, &fn_80195C2C,
+void *Obj80405AB8_vtbl[22] = {
+    0, 0, &Obj80405AB8_dtor, &Obj80405AB8_Phase1Pre,
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateBase_Phase3Pre,
     &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
-    &IzTask_Slot30, &fn_80195C24, 0, 0,
-    &fn_80195D6C, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &fn_80195C28,
+    &IzTask_Slot30, &Obj80405AB8_Kill, 0, 0,
+    &Obj80405AB8_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &Obj80405AB8_Slot4C,
     &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405AB8 size 0x58 */
 
-void *fn_80195B7C(Obj80405AB8 *arg0) {
+void *Obj80405AB8_ctor(Obj80405AB8 *arg0) {
     M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
     M2C_UNK SlgUnitStateBase_ctor();
     s32 HyObject_GetFrameCount(s32);
@@ -74,8 +74,8 @@ void *fn_80195B7C(Obj80405AB8 *arg0) {
     f32 IzFRand(s32);
 
     SlgUnitStateBase_ctor(arg0);
-    arg0->f10 = lbl_80405AB8;
-    arg0->f34.f0 = &lbl_80405AB8[14];
+    arg0->f10 = Obj80405AB8_vtbl;
+    arg0->f34.f0 = &Obj80405AB8_vtbl[14];
     arg0->f0 = 0x59415453;
     SlgUnit_SetMdlNumber((s32)arg0->f4C, 0, 0, -1);
     if (1.0f == arg0->f4C->f238_p->f794) {
@@ -85,17 +85,17 @@ void *fn_80195B7C(Obj80405AB8 *arg0) {
     return arg0;
 }
 
-void fn_80195C24(void) {
+void Obj80405AB8_Kill(void) {
     M2C_UNK SlgUnitStateBase_Kill();
 
     SlgUnitStateBase_Kill();
 }
 
-void fn_80195C28(void) {
+void Obj80405AB8_Slot4C(void) {
 
 }
 
-void fn_80195C2C(Obj80405AB8 *arg0) {
+void Obj80405AB8_Phase1Pre(Obj80405AB8 *arg0) {
     M2C_UNK IzTask_Phase1Pre();
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
@@ -132,7 +132,7 @@ void fn_80195C2C(Obj80405AB8 *arg0) {
     }
 }
 
-M2C_UNK fn_80195D00(void *arg0, s32 arg1) {
+M2C_UNK Obj80405AB8_dtor(void *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
@@ -149,9 +149,9 @@ M2C_UNK fn_80195D00(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-void fn_80195D6C(s32 arg0) {
-    M2C_UNK fn_80195D00();
-    fn_80195D00(arg0 - 0x34);
+void Obj80405AB8_dtor_thunk(s32 arg0) {
+    M2C_UNK Obj80405AB8_dtor();
+    Obj80405AB8_dtor(arg0 - 0x34);
 }
 
 static void fn_80197728(S_fn_80197728_80195B7C *arg0) {

@@ -84,7 +84,7 @@ struct VMotion {
 
 M2C_UNK MrsUnit_dtor(void *, s32);
 
-M2C_UNK fn_8001B480(s32, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
@@ -165,15 +165,15 @@ void *LdEbgViewer_ctor(LdEbgViewer *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
 
 void *LdEbgViewer_dtor(LdEbgViewer *arg0, s32 arg1) {
 
-Obj803DFE00V *p;
-Obj803DFE00V *q;
+GnkTaskV *p;
+GnkTaskV *q;
 if(arg0) {
-p=((Obj803DFE00V *)arg0->f98);
+p=((GnkTaskV *)arg0->f98);
 arg0->f10=((u8 *)LdEbgViewer_vtbl);
 if(p) {delete p; arg0->f98=0;}
-q=((Obj803DFE00V *)arg0->f94);
+q=((GnkTaskV *)arg0->f94);
 if(q) {q->m800074F8(); arg0->f94=0;}
-q=(Obj803DFE00V *)arg0->fBC;
+q=(GnkTaskV *)arg0->fBC;
 if(q) {q->m800074F8(); arg0->fBC=0;}
 if(arg0->fA4) {GnkDeleteArray((s32)arg0->fA4); arg0->fA4=0;}
 if(arg0) MrsUnit_dtor(arg0,0);
@@ -370,26 +370,26 @@ case 15:state15:arg0->f58=15;
 do{if(++arg0->fAC>=arg0->fA8)arg0->fAC=0;}while(arg0->fA4[arg0->fAC].f8);
 
 if(arg0->f98->f120)(arg0->f98)->f120->v03(3,1);
-if((arg0->f98)->f120)fn_8001B480((s32)arg0->f98->f120,3,0,0);
+if((arg0->f98)->f120)AbkPlayer_SetCurrentMomlistId((s32)arg0->f98->f120,3,0,0);
 LdEbgViewer_ShowImage(arg0);LdEbgViewer_HideImage(arg0);arg0->f58++;break;
 case 20:state20:arg0->f58=20;
 do{if(--arg0->fAC<0)arg0->fAC=arg0->fA8-1;}while(arg0->fA4[arg0->fAC].f8);
 
 if(arg0->f98->f120)(arg0->f98)->f120->v03(2,1);
-if((arg0->f98)->f120)fn_8001B480((s32)arg0->f98->f120,2,0,0);
+if((arg0->f98)->f120)AbkPlayer_SetCurrentMomlistId((s32)arg0->f98->f120,2,0,0);
 LdEbgViewer_ShowImage(arg0);LdEbgViewer_HideImage(arg0);arg0->f58++;break;
 case 30:state30:arg0->f58=30;arg0->f4&=~0x8000;
 
 if(arg0->f98->f120)(arg0->f98)->f120->v03(4,1);
-if((arg0->f98)->f120)fn_8001B480((s32)arg0->f98->f120,4,0,0);
+if((arg0->f98)->f120)AbkPlayer_SetCurrentMomlistId((s32)arg0->f98->f120,4,0,0);
 p=(T_LdEbgViewer_CmdExecute_position *)GnkTask_New(0x8C);if(p)p=(T_LdEbgViewer_CmdExecute_position *)SysExplanation_ctor(p,(s32)arg0,13);
 arg0->fBC=(GnkTask *)p;arg0->f58++;break;
 case 31:
 if(arg0->fBC->f4&0x80000000)break;
-if(arg0->fBC){((Obj803DFE00V *)arg0->fBC)->m800074F8();arg0->fBC=0;}
+if(arg0->fBC){((GnkTaskV *)arg0->fBC)->m800074F8();arg0->fBC=0;}
 arg0->f4|=0x8000;goto state10;
 case 50:state50:arg0->f58=50;GnuWipeManager_SetVisible((void*)GnuWipeManager_Get(),1);
-if(arg0->f98){delete ((Obj803DFE00V *)arg0->f98);arg0->f98=0;}
+if(arg0->f98){delete ((GnkTaskV *)arg0->f98);arg0->f98=0;}
 arg0->f4&=~0x8000;zero=0.0f;MrsUnit_PostCommandWait1(arg0,arg0->fA0,0x1051002,&zero);
 MrsUnit_PostCommandWait0(arg0,arg0->fA0,0x1051005);arg0->f58++;break;
 case 51:result=arg0->fAC;MrsUnit_SetResult(arg0,&result);break;

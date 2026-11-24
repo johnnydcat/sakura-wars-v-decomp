@@ -16,8 +16,8 @@ extern "C" {
     u32 f4; \
     u8 p8[0xA0]; \
     struct Obj * fA8; \
-    struct Obj803DFE00V * fAC; \
-    struct Obj803DFE00V * fB0;
+    struct GnkTaskV * fAC; \
+    struct GnkTaskV * fB0;
 typedef struct T_AdvFace_Release_arg0 { T_AdvFace_Release_arg0_MEMBERS } T_AdvFace_Release_arg0;
 /* T_AdvFace_Phase3Pre_p: object behind AdvFace_Phase3Pre:p (inferred from its accesses, s51) */
 #define T_AdvFace_Phase3Pre_p_MEMBERS \
@@ -34,7 +34,7 @@ typedef struct T_AdvFace_Phase3Pre_p { T_AdvFace_Phase3Pre_p_MEMBERS } T_AdvFace
     u8 pC[0x10]; \
     s32 f1C;
 typedef struct T_AdvFace_CmdFace_obj { T_AdvFace_CmdFace_obj_MEMBERS } T_AdvFace_CmdFace_obj;
-/* Obj8040A0B8: vtable lbl_8040A0B8 (auto/text_801FF814.c) */
+/* Obj8040A0B8: vtable AdvFace_CmdStart_pmf (auto/text_801FF814.c) */
 #define Obj8040A0B8_MEMBERS \
     u8 p0[0x58]; \
     s32 f58; \
@@ -42,7 +42,7 @@ typedef struct T_AdvFace_CmdFace_obj { T_AdvFace_CmdFace_obj_MEMBERS } T_AdvFace
     s32 f98; \
     struct Obj8040A0B8_f9C * f9C;
 typedef struct Obj8040A0B8 { Obj8040A0B8_MEMBERS } Obj8040A0B8;
-/* Obj8040A0D0: vtable lbl_8040A0D0 (auto/text_801FF814.c) */
+/* Obj8040A0D0: vtable AdvFace_CmdFace_pmf (auto/text_801FF814.c) */
 #define Obj8040A0D0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -62,7 +62,7 @@ typedef struct Obj8040A0B8 { Obj8040A0B8_MEMBERS } Obj8040A0B8;
     f32 fA4; \
     T_AdvFace_CmdFace_obj *fA8;
 typedef struct Obj8040A0D0 { Obj8040A0D0_MEMBERS } Obj8040A0D0;
-/* Obj8040A0DC: vtable lbl_8040A0DC (auto/text_801FF814.c) */
+/* Obj8040A0DC: vtable AdvFace_CmdFaceOff_pmf (auto/text_801FF814.c) */
 #define Obj8040A0DC_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -79,7 +79,7 @@ typedef struct Obj8040A0D0 { Obj8040A0D0_MEMBERS } Obj8040A0D0;
     f32 fA4; \
     struct Obj * fA8;
 typedef struct Obj8040A0DC { Obj8040A0DC_MEMBERS } Obj8040A0DC;
-/* Obj8040A0E8: vtable lbl_8040A0E8 (auto/text_801FF814.c) */
+/* Obj8040A0E8: vtable AdvFace_CmdFaceLoad_pmf (auto/text_801FF814.c) */
 #define Obj8040A0E8_MEMBERS \
     u8 p0[0x34]; \
     s32 f34; \
@@ -100,14 +100,14 @@ typedef struct V_AdvFace_CmdFaceLoad_arg0_f9C_arg0_f38 {
     u8 p0[0xD4];
     s32 fD4[1];
 } V_AdvFace_CmdFaceLoad_arg0_f9C_arg0_f38;
-/* Obj8040A0F4: vtable lbl_8040A0F4 (auto/text_801FF814.c) */
+/* Obj8040A0F4: vtable AdvFace_CmdFacePurge_pmf (auto/text_801FF814.c) */
 #define Obj8040A0F4_MEMBERS \
     u8 p0[0x58]; \
     s32 f58; \
     u8 p5C[0x3C]; \
     struct Obj8040A0F4_f98 * f98;
 typedef struct Obj8040A0F4 { Obj8040A0F4_MEMBERS } Obj8040A0F4;
-/* Obj8040A100: vtable lbl_8040A100 (auto/text_801FF814.c) */
+/* Obj8040A100: vtable AdvFace_CmdLipsFace_pmf (auto/text_801FF814.c) */
 #define Obj8040A100_MEMBERS \
     u8 p0[0x38]; \
     s32 f38; \
@@ -169,13 +169,13 @@ typedef void (PmfClass_UnkVec3::*UnkVec3)(); /* {0, -1, fn}: a pointer to member
 typedef struct CmdEntry_801FF814 { u32 id; const char *name; UnkVec3 v; } CmdEntry_801FF814;
 extern CmdEntry_801FF814 AdvFace_CommandTable[];
 extern void *AdvFace_vtbl[];
-extern void *lbl_8040A0B8[];
-extern void *lbl_8040A0C4[];
-extern void *lbl_8040A0D0[];
-extern void *lbl_8040A0DC[];
-extern void *lbl_8040A0E8[];
-extern void *lbl_8040A0F4[];
-extern void *lbl_8040A100[];
+extern void *AdvFace_CmdStart_pmf[];
+extern void *AdvFace_CmdStop_pmf[];
+extern void *AdvFace_CmdFace_pmf[];
+extern void *AdvFace_CmdFaceOff_pmf[];
+extern void *AdvFace_CmdFaceLoad_pmf[];
+extern void *AdvFace_CmdFacePurge_pmf[];
+extern void *AdvFace_CmdLipsFace_pmf[];
 
 extern s32 gHyCurrentEnv;
 
@@ -267,7 +267,7 @@ void AdvFace_Init(AdvFace *arg0) {
 
 void AdvFace_Release(T_AdvFace_Release_arg0 *arg0) {
     Obj *child;
-    Obj803DFE00V *owned;
+    GnkTaskV *owned;
 
     child = arg0->fA8;
     if (child != NULL) {
@@ -313,14 +313,14 @@ void fn_801FFA18(void *arg0, void **arg1) {
 }
 
 void AdvFace_ReleaseFaces(AdvFace *arg0) {
-    Obj803DFE00V *owned;
+    GnkTaskV *owned;
 
-    owned = ((Obj803DFE00V *)arg0->fAC);
+    owned = ((GnkTaskV *)arg0->fAC);
     if (owned != NULL) {
         delete owned;
         arg0->fAC = 0;
     }
-    owned = ((Obj803DFE00V *)arg0->fB0);
+    owned = ((GnkTaskV *)arg0->fB0);
     if (owned != NULL) {
         delete owned;
         arg0->fB0 = 0;
@@ -496,13 +496,13 @@ void AdvFace_CmdFace(Obj8040A0D0 *arg0) {
     }
 }
 void *AdvFace_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvFace_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)AdvFace_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)AdvFace_PrintStatus };
-void *lbl_8040A0B8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdStart };
-void *lbl_8040A0C4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdStop };
-void *lbl_8040A0D0[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdFace };
-void *lbl_8040A0DC[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdFaceOff };
-void *lbl_8040A0E8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdFaceLoad };
-void *lbl_8040A0F4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdFacePurge };
-void *lbl_8040A100[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdLipsFace, (void *)0x00000000 };
+void *AdvFace_CmdStart_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdStart };
+void *AdvFace_CmdStop_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdStop };
+void *AdvFace_CmdFace_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdFace };
+void *AdvFace_CmdFaceOff_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdFaceOff };
+void *AdvFace_CmdFaceLoad_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdFaceLoad };
+void *AdvFace_CmdFacePurge_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdFacePurge };
+void *AdvFace_CmdLipsFace_pmf[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdLipsFace, (void *)0x00000000 };
 
 
 void AdvFace_CmdFaceLoad(Obj8040A0E8 *arg0) {
@@ -766,13 +766,13 @@ void AdvFace_DrawCallback(T_AdvFace_Draw_arg1 *arg0, AdvFace *arg1) {
 extern UnkVec3 lbl_803C9750;
 
 void AdvFace_SInit(void) {
-AdvFace_CommandTable[0].v = (*(UnkVec3 *)lbl_8040A0B8);
-AdvFace_CommandTable[1].v = (*(UnkVec3 *)lbl_8040A0C4);
-AdvFace_CommandTable[2].v = (*(UnkVec3 *)lbl_8040A0D0);
-AdvFace_CommandTable[3].v = (*(UnkVec3 *)lbl_8040A0DC);
-AdvFace_CommandTable[4].v = (*(UnkVec3 *)lbl_8040A0E8);
-AdvFace_CommandTable[5].v = (*(UnkVec3 *)lbl_8040A0F4);
-AdvFace_CommandTable[6].v = (*(UnkVec3 *)lbl_8040A100);
+AdvFace_CommandTable[0].v = (*(UnkVec3 *)AdvFace_CmdStart_pmf);
+AdvFace_CommandTable[1].v = (*(UnkVec3 *)AdvFace_CmdStop_pmf);
+AdvFace_CommandTable[2].v = (*(UnkVec3 *)AdvFace_CmdFace_pmf);
+AdvFace_CommandTable[3].v = (*(UnkVec3 *)AdvFace_CmdFaceOff_pmf);
+AdvFace_CommandTable[4].v = (*(UnkVec3 *)AdvFace_CmdFaceLoad_pmf);
+AdvFace_CommandTable[5].v = (*(UnkVec3 *)AdvFace_CmdFacePurge_pmf);
+AdvFace_CommandTable[6].v = (*(UnkVec3 *)AdvFace_CmdLipsFace_pmf);
 AdvFace_CommandTable[7].v = lbl_803C9750;
 }
 

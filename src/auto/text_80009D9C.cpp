@@ -99,7 +99,7 @@ typedef struct SysControl {
     s32 f3C;
     s32 f40;
     u32 f44;
-    Obj803DFE00V *f48;
+    GnkTaskV *f48;
 } SysControl;
 
 /* the task class of vtable SysDebugCommand_vtbl (constructed in SysDebugCommand_Create); fields named by offset */
@@ -271,7 +271,7 @@ return arg0;
 
 /* unit-local structs (m2 fork A) */
 void *SysControl_dtor(SysControl *arg0, s32 arg1) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0 != NULL) {
         child = arg0->f48;
@@ -289,7 +289,7 @@ void *SysControl_dtor(SysControl *arg0, s32 arg1) {
 }
 
 void *SysSoundGroupLoader_ctor(void *, void *, char *, char *);
-u32 fn_8000EF38();
+u32 SysBportControlGetMode();
 M2C_UNK GnkSetDebugMode(M2C_UNK);
 s32 GnkIsDebugMode();
 u32 GnkFileGetDiskNo();
@@ -298,7 +298,7 @@ M2C_UNK GnkSystemMonitor_Disable();
 void *GnkTask_New(s32);
 extern void *gGnkPads[];
 void SysControl_Phase2Pre(SysControl *arg0) {
-    Obj803DFE00V *p;
+    GnkTaskV *p;
     T_fn_8000A034_obj *obj;
     u32 v;
 
@@ -309,9 +309,9 @@ void SysControl_Phase2Pre(SysControl *arg0) {
         }
         arg0->f34 = 1;
     case 1:
-        p = (Obj803DFE00V *)GnkTask_New(0x68);
+        p = (GnkTaskV *)GnkTask_New(0x68);
         if (p != NULL) {
-            p = (Obj803DFE00V *)SysSoundGroupLoader_ctor(p, arg0, lbl_803DCA78.sD6, lbl_803DCA78.sE3);
+            p = (GnkTaskV *)SysSoundGroupLoader_ctor(p, arg0, lbl_803DCA78.sD6, lbl_803DCA78.sE3);
         }
         arg0->f48 = p;
         arg0->f34 = 2;
@@ -333,7 +333,7 @@ void SysControl_Phase2Pre(SysControl *arg0) {
             arg0->f44 = v;
             SysControl_SetupVoice((s32) arg0, (s32) v);
         }
-        if (fn_8000EF38() != 1) {
+        if (SysBportControlGetMode() != 1) {
             GnkSystemMonitor_Disable();
             return;
         }

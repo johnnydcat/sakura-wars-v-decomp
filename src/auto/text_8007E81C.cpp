@@ -234,16 +234,16 @@ void MrsRender_SetupScreen(MrsRender *arg0) {
 }
 
 void MrsRender_Stop(MrsRender *arg0) {
-    Obj803DFE00V *obj;
+    GnkTaskV *obj;
 
     if (arg0->f4 & 0x80) {
         GnkEnvEntry_Release(&arg0->fAC);
-        obj = ((Obj803DFE00V *)arg0->fC4);
+        obj = ((GnkTaskV *)arg0->fC4);
         if (obj != NULL) {
             obj->m803ABC68();
             arg0->fC4 = NULL;
         }
-        obj = ((Obj803DFE00V *)arg0->fC8);
+        obj = ((GnkTaskV *)arg0->fC8);
         if (obj != NULL) {
             obj->m803ABC68();
             arg0->fC8 = NULL;

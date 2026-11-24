@@ -247,7 +247,7 @@ typedef struct SlgUnitStateGenerate { Obj804059B0_MEMBERS } SlgUnitStateGenerate
 #define Obj80405A08_MEMBERS \
     Obj80406F80_MEMBERS
 typedef struct SlgUnitStateGuard { Obj80405A08_MEMBERS } SlgUnitStateGuard;
-/* Obj80405AB8: vtable lbl_80405AB8 (auto/text_80195B7C.c); ctor/dtor fn_80195B7C; base SlgUnitStateBase */
+/* Obj80405AB8: vtable Obj80405AB8_vtbl (auto/text_80195B7C.c); ctor/dtor Obj80405AB8_ctor; base SlgUnitStateBase */
 #define Obj80405AB8_MEMBERS \
     Obj80406F80_MEMBERS
 typedef struct Obj80405AB8 { Obj80405AB8_MEMBERS } Obj80405AB8;

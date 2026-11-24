@@ -23,7 +23,7 @@ typedef struct S803B20BC { S803B20BC_MEMBERS } S803B20BC;
     u8 p0[0x4]; \
     s32 f4; \
     u8 p8[0x24]; \
-    struct Obj803DFE00V *f2C;
+    struct GnkTaskV *f2C;
 typedef struct S803B2280 { S803B2280_MEMBERS } S803B2280;
 /* S803B25D8: first parameter of MlSfdControl_Pause; merged: S803B25EC, S803B269C */
 #define S803B25D8_MEMBERS \
@@ -205,10 +205,10 @@ struct VOpen {
     u8 file[0x4C];
     s32 handle;
 };
-static inline void VLoad_reset(Obj803DFE00V *obj) {
+static inline void VLoad_reset(GnkTaskV *obj) {
     obj->m803ABC64();
 }
-static inline s32 VLoad_load(Obj803DFE00V *obj) {
+static inline s32 VLoad_load(GnkTaskV *obj) {
     return obj->m803ABC70();
 }
 
@@ -232,7 +232,7 @@ void * MlSfdBase_ctor(void *arg0);
 
 void * MlSfdBase_dtor(void *arg0, s32 arg1);
 
-void MlSfdBase_RequestDelete(Obj803DFE00V *arg0);
+void MlSfdBase_RequestDelete(GnkTaskV *arg0);
 
 s32 MlSfdGetWorkArea(void);
 
@@ -279,12 +279,12 @@ M2C_UNK MlSfdControl_ctor(MlSfdControl *arg0) {
 s32 MlSfdControl_dtor(MlSfdControl *arg0, s32 arg1) {
     void MlSfdControl_Release(MlSfdControl *);
     extern void *MlSfdControl_vtbl[12];
-    Obj803DF4E0V *child;
+    IzBaseV *child;
     Obj8043A0E0_f20 *node;
     Obj8043A0E0_f20 *cur;
 
     if (arg0 != NULL) {
-        child = ((Obj803DF4E0V *)arg0->f2C);
+        child = ((IzBaseV *)arg0->f2C);
         arg0->f10 = ((u8 *)MlSfdControl_vtbl);
         if (child != NULL) {
             delete child;
@@ -384,7 +384,7 @@ s32 MlSfdControl_Analyze(S803B2280 *arg0) {
     }
     if (arg0->f2C != NULL) {
         delete arg0->f2C;
-        arg0->f2C = (Obj803DFE00V *)NULL;
+        arg0->f2C = (GnkTaskV *)NULL;
     }
     return 0;
 }
@@ -418,7 +418,7 @@ if(!arg1) return 0;
 if(!arg0->f20) return 0;
 MlSfdControl_DetachAudioWork(arg0);
 MlSfdControl_DestroyHandle((s32)arg0);
-VLoad_reset((Obj803DFE00V *)arg0);
+VLoad_reset((GnkTaskV *)arg0);
 MlSfdControl_FreeWork((s32)arg0);
 arg0->f4&=~0x20000000;
 arg0->f4&=~0x08000000;
@@ -426,7 +426,7 @@ arg0->f4&=~0x00004000;
 if(!MlSfdControl_SetupCreateParam(arg0, (T_fn_803B296C_arg1 *)&arg0->f30, arg1)) return 0;
 arg0->f24=arg1->f14;
 if(!MlSfdControl_AllocWork(arg0)) return 0;
-if(!VLoad_load((Obj803DFE00V *)arg0)) return 0;
+if(!VLoad_load((GnkTaskV *)arg0)) return 0;
 if(!MlSfdControl_CreateHandle(arg0)) return 0;
 if(!MlSfdControl_AttachAudioWork(arg0)) return 0;
 fn_802536D4(arg0->f7C,lbl_80575C80);
@@ -578,7 +578,7 @@ default:return 0;
 p=(S803B1F90_child *)(arg0->f2C);
 if(!p) return 0;
 if(p->f4&0x40000000) {
-delete (Obj803DFE00V*)p;
+delete (GnkTaskV*)p;
 arg0->f2C=NULL;
 return 0;
 }

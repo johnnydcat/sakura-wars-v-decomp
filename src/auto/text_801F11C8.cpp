@@ -70,7 +70,7 @@ typedef struct AmvMap {
     Obj804096C8_Slot f74[19];
     union {
         struct { s32 f1A4; s32 f1A8; s32 f1AC; s32 f1B0; };
-        s32 f1A4_a[4]; /* per node: the last fn_8001B480 mode */
+        s32 f1A4_a[4]; /* per node: the last AbkPlayer_SetCurrentMomlistId mode */
     };
     s32 f1B4;
     s32 f1B8;
@@ -80,7 +80,7 @@ typedef struct AmvMap {
     s32 f1C8;
     s32 f1CC;
     struct HyModel *f1D0;
-    Obj803DFE00V *f1D4;
+    GnkTaskV *f1D4;
     void *f1D8;
     s32 f1DC;
     struct S801E417C *f1E0;
@@ -168,9 +168,9 @@ typedef struct T_801F11C8_11 T_801F11C8_11;
 struct T_SetEffectPosition_p { T_SetEffectPosition_p_MEMBERS };
 typedef struct T_AmvMap_dtor_base {
     u8 p0[0x3C];
-    Obj803DFE00V *f3C;
+    GnkTaskV *f3C;
     u8 p40[0x1C];
-    Obj803DFE00V *f5C;
+    GnkTaskV *f5C;
 } T_AmvMap_dtor_base;
 #define T_AmvMap_SetupTags_p_MEMBERS \
     u8 p0[0x45C]; \
@@ -236,7 +236,7 @@ struct DelObj4 {
     virtual ~DelObj4();
 };
 
-static inline void CallVChildV3(Obj803DFE00V *p) { p->m803ABC68(); } 
+static inline void CallVChildV3(GnkTaskV *p) { p->m803ABC68(); } 
 static inline void DeleteObj4(DelObj4 *p) { delete p; } 
 
 M2C_UNK GnkTask_dtor(void *, s32);
@@ -308,7 +308,7 @@ return arg0;
 
 typedef struct V_AmvMap_dtor_arg0_offset {
     u8 p0[0x1D8];
-    Obj803DFE00V *f1D8;
+    GnkTaskV *f1D8;
 } V_AmvMap_dtor_arg0_offset;
 typedef struct V_AmvMap_dtor_arg0_off {
     u8 p0[0x3C];
@@ -316,12 +316,12 @@ typedef struct V_AmvMap_dtor_arg0_off {
 } V_AmvMap_dtor_arg0_off;
 typedef struct V_AmvMap_dtor_arg0_off3 {
     u8 p0[0x4C];
-    Obj803DFE00V *f4C;
+    GnkTaskV *f4C;
 } V_AmvMap_dtor_arg0_off3;
 void *AmvMap_dtor(AmvMap *arg0, s32 arg1) {
     void AmvMapModel_dtor(void *, s32);
     
-    Obj803DFE00V *p;
+    GnkTaskV *p;
     s32 off3;
     s32 k;
     s32 j;
@@ -331,44 +331,44 @@ void *AmvMap_dtor(AmvMap *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->f10 = AmvMap_vtbl;
-        p = (Obj803DFE00V *)((DelObj4 *)((Obj803DFE00V *)((DelObj4 *)((DelObj4 *)((Obj803DFE00V *)arg0->f1E0)))));
+        p = (GnkTaskV *)((DelObj4 *)((GnkTaskV *)((DelObj4 *)((DelObj4 *)((GnkTaskV *)arg0->f1E0)))));
         if (p != NULL) {
             CallVChildV3(p);
             arg0->f1E0 = (S801E417C *)NULL;
         }
-        p = (Obj803DFE00V *)((DelObj4 *)((Obj803DFE00V *)((DelObj4 *)((DelObj4 *)((Obj803DFE00V *)arg0->f1D0)))));
+        p = (GnkTaskV *)((DelObj4 *)((GnkTaskV *)((DelObj4 *)((DelObj4 *)((GnkTaskV *)arg0->f1D0)))));
         if (p != NULL) {
             CallVChildV3(p);
             arg0->f1D0 = (HyModel *)NULL;
         }
-        p = (Obj803DFE00V *)((DelObj4 *)((Obj803DFE00V *)((DelObj4 *)((DelObj4 *)arg0->f1D4))));
+        p = (GnkTaskV *)((DelObj4 *)((GnkTaskV *)((DelObj4 *)((DelObj4 *)arg0->f1D4))));
         if (p != NULL) {
             CallVChildV3(p);
             arg0->f1D4 = 0;
         }
         for (i = 0, offset = 0; i < 2; i++, offset += 4) {
             V_AmvMap_dtor_arg0_offset *vV_fn_801F1338_arg0_offset = (V_AmvMap_dtor_arg0_offset *)((u8 *) arg0 + offset);
-            p = (Obj803DFE00V *)((DelObj4 *)((Obj803DFE00V *)((DelObj4 *)((DelObj4 *)(vV_fn_801F1338_arg0_offset->f1D8)))));
+            p = (GnkTaskV *)((DelObj4 *)((GnkTaskV *)((DelObj4 *)((DelObj4 *)(vV_fn_801F1338_arg0_offset->f1D8)))));
             if (p != NULL) {
                 CallVChildV3(p);
                 V_AmvMap_dtor_arg0_offset *vV_fn_801F1338_arg0_offset2 = (V_AmvMap_dtor_arg0_offset *)((u8 *) arg0 + offset);
                 vV_fn_801F1338_arg0_offset2->f1D8 = 0;
             }
         }
-        p = (Obj803DFE00V *)((DelObj4 *)((Obj803DFE00V *)((DelObj4 *)((DelObj4 *)((Obj803DFE00V *)(((void*)arg0->f6C)))))));
+        p = (GnkTaskV *)((DelObj4 *)((GnkTaskV *)((DelObj4 *)((DelObj4 *)((GnkTaskV *)(((void*)arg0->f6C)))))));
         if (p != NULL) {
             AmvMapModel_dtor(p, 1);
             arg0->f6C = (s32)NULL;
         }
         for (j = 0, off = 0; j < 4; j++, off += 4) {
             T_AmvMap_dtor_base *base = (T_AmvMap_dtor_base *)((u8 *) arg0 + off);
-            p = (Obj803DFE00V *)((DelObj4 *)((Obj803DFE00V *)((DelObj4 *)((DelObj4 *)base->f5C))));
+            p = (GnkTaskV *)((DelObj4 *)((GnkTaskV *)((DelObj4 *)((DelObj4 *)base->f5C))));
             if (p != NULL) {
                 DeleteObj4((DelObj4 *)p);
                 base = (T_AmvMap_dtor_base *)((u8 *) arg0 + off);
                 base->f5C = 0;
             }
-            p = (Obj803DFE00V *)((DelObj4 *)((Obj803DFE00V *)((DelObj4 *)((DelObj4 *)base->f3C))));
+            p = (GnkTaskV *)((DelObj4 *)((GnkTaskV *)((DelObj4 *)((DelObj4 *)base->f3C))));
             if (p != NULL) {
                 DeleteObj4((DelObj4 *)p);
                 V_AmvMap_dtor_arg0_off *vV_fn_801F1338_arg0_off = (V_AmvMap_dtor_arg0_off *)((u8 *) arg0 + off);
@@ -377,7 +377,7 @@ void *AmvMap_dtor(AmvMap *arg0, s32 arg1) {
         }
         for (k = 0, off3 = 0; k < 4; k++, off3 += 4) {
             V_AmvMap_dtor_arg0_off3 *vV_fn_801F1338_arg0_off3 = (V_AmvMap_dtor_arg0_off3 *)((u8 *) arg0 + off3);
-            p = (Obj803DFE00V *)((DelObj4 *)((Obj803DFE00V *)((DelObj4 *)((DelObj4 *)(vV_fn_801F1338_arg0_off3->f4C)))));
+            p = (GnkTaskV *)((DelObj4 *)((GnkTaskV *)((DelObj4 *)((DelObj4 *)(vV_fn_801F1338_arg0_off3->f4C)))));
             if (p != NULL) {
                 GnkMainHeapFree((s32) p, 0);
                 V_AmvMap_dtor_arg0_off3 *vV_fn_801F1338_arg0_off32 = (V_AmvMap_dtor_arg0_off3 *)((u8 *) arg0 + off3);
@@ -657,13 +657,13 @@ void AmvMap_GetCollisionNo(AmvMap *arg0, void * arg1) {
 }
 
 void fn_801F1B84(AmvMap *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
     if (arg1 < arg0->f1B8) {
         if (arg0->f5C_a[arg1] != 0) {
             if (arg4 != arg0->f1A4_a[arg1]) {
                 arg0->f1A4_a[arg1] = arg4;
-                fn_8001B480(arg0->f5C_a[arg1], arg2, arg3, arg4);
+                AbkPlayer_SetCurrentMomlistId(arg0->f5C_a[arg1], arg2, arg3, arg4);
             }
         }
     }
@@ -1380,7 +1380,7 @@ void fn_801F32E8(AmvMap *arg0, s32 arg1) {
         arg0->f1D0 = (HyModel *)obj;
         obj = (S801E417C *)GnkNew(0x48);
         if (obj != NULL) obj = (S801E417C *)HyTexture_ctor(obj, GnuChunk_GetChild(arg1, idx + 1), 0);
-        arg0->f1D4 = (Obj803DFE00V *)obj;
+        arg0->f1D4 = (GnkTaskV *)obj;
         while (((u32)arg0->f1D0->f90) != 0) {
             OSSleepTicks(0, (*(u32 *)0x800000F8 >> 2) / 1000000);
         }

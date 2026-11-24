@@ -249,7 +249,7 @@ M2C_UNK MlSfdControl_dtor(void *, s32);
 void *GnkNew(s32);
 void *MlSfdSystem_ctor(MlSfdSystem *, s32, f32);
 
-void MlSfdBase_RequestDelete(Obj803DFE00V *arg0);
+void MlSfdBase_RequestDelete(GnkTaskV *arg0);
 
 u32 MlSfdBase_TickTtl(void *arg0);
 
@@ -301,7 +301,7 @@ s32 MlSfdSystem_Create(s32 arg0, f32 farg0) {
 
 void MlSfdSystem_Destroy(void) {
  extern s32 gMlSfdSystem;
- if(gMlSfdSystem) { delete (Obj803DFE00V *)gMlSfdSystem; gMlSfdSystem=0; }
+ if(gMlSfdSystem) { delete (GnkTaskV *)gMlSfdSystem; gMlSfdSystem=0; }
 }
 
 void MlSfdSystem_Exec(void) {

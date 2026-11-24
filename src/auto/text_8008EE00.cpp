@@ -31,7 +31,7 @@ extern char lbl_803EA7E4[];
 extern char lbl_803EA7F0[];
 extern char lbl_803EA7FC[];
 extern char lbl_803EA808[];
-extern void *lbl_803EA814[];
+extern void *MrsMemoryAreaNames[];
 /* MrsMemory_CommandTable: this class's message table (the two handler member-function pointers are filled in by MrsMemory_SInit;
    spelled as three words, see there) followed by its format strings */
 typedef struct { s32 w[3]; } S3W_8008EE00;
@@ -55,29 +55,29 @@ extern void *lbl_803EA928[];
 #include "stdarg.h"
 #include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803EA928: vtable lbl_803EA928 (auto/text_8008EE00.c) */
-#define Obj803EA928_MEMBERS \
+/* T_MrsMemory_setup_arg0: vtable lbl_803EA928 (auto/text_8008EE00.c) */
+#define T_MrsMemory_setup_arg0_MEMBERS \
     u8 p0[0x58]; \
     s32 f58;
-typedef struct Obj803EA928 { Obj803EA928_MEMBERS } Obj803EA928;
+typedef struct T_MrsMemory_setup_arg0 { T_MrsMemory_setup_arg0_MEMBERS } T_MrsMemory_setup_arg0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FE08 T_lbl_8056FE08;
-typedef struct T_fn_8008EE00_copy T_fn_8008EE00_copy;
-typedef struct T_fn_8008F31C_q T_fn_8008F31C_q;
+typedef struct T_MrsMakePath_copy T_MrsMakePath_copy;
+typedef struct T_MrsMemory_PrintArea_q T_MrsMemory_PrintArea_q;
 #define T_lbl_8056FE08_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
 struct T_lbl_8056FE08 { T_lbl_8056FE08_MEMBERS };
-#define T_fn_8008EE00_copy_MEMBERS \
+#define T_MrsMakePath_copy_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-struct T_fn_8008EE00_copy { T_fn_8008EE00_copy_MEMBERS };
-#define T_fn_8008F31C_q_MEMBERS \
+struct T_MrsMakePath_copy { T_MrsMakePath_copy_MEMBERS };
+#define T_MrsMemory_PrintArea_q_MEMBERS \
     u8 p0[0x94]; \
     s32 f94; \
     u8 p98[0x14]; \
     s32 fAC;
-struct T_fn_8008F31C_q { T_fn_8008F31C_q_MEMBERS };
+struct T_MrsMemory_PrintArea_q { T_MrsMemory_PrintArea_q_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -102,11 +102,11 @@ extern const char *lbl_8056F3B4;
 extern const char *lbl_8056F3B8;
 extern const char *lbl_8056F3BC;
 va_list ap;
-T_fn_8008EE00_copy *temp =0;
+T_MrsMakePath_copy *temp =0;
 const char *str;
 u32 flag;
 s32 len,result,index;
-T_fn_8008EE00_copy *ref; T_fn_8008EE00_copy *copy;
+T_MrsMakePath_copy *ref; T_MrsMakePath_copy *copy;
 if(arg1<=3) goto small;
 if((s32)arg1==4) goto type4; /* goto ladder: a switch compiles to a different compare sequence */
 if((s32)arg1==6) goto type6;
@@ -220,14 +220,14 @@ void *MrsMemory_ctor(MrsMemory *arg0, s32 arg1) {
 void *MrsMemory_dtor(MrsMemory *arg0, s32 arg1) {
 
     extern MrsMemory *gMrsMemory;
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0 != NULL) {
         arg0->f10 = MrsMemory_vtbl;
         if ((void *) gMrsMemory == arg0) {
             gMrsMemory = 0;
         }
-        child = ((Obj803DFE00V *)arg0->fC4);
+        child = ((GnkTaskV *)arg0->fC4);
         if (child != NULL) {
             child->m800074F8();
             arg0->fC4 = NULL;
@@ -240,20 +240,20 @@ void *MrsMemory_dtor(MrsMemory *arg0, s32 arg1) {
     return arg0;
 }
 
-void MrsMemory_PrintArea(Obj803EA928 *arg0) {
+void MrsMemory_PrintArea(T_MrsMemory_setup_arg0 *arg0) {
 M2C_UNK GnkTagPrintf(void *, char *, ...);
-s32 off; char *base; char **names; s32 i; T_fn_8008F31C_q *q; s32 count;
+s32 off; char *base; char **names; s32 i; T_MrsMemory_PrintArea_q *q; s32 count;
 base=lbl_803EA7D8;i=0;off=0;names=(char**)(base+0x48);
 do {
-q=(T_fn_8008F31C_q *)((char*)arg0+off);count=q->fAC;
+q=(T_MrsMemory_PrintArea_q *)((char*)arg0+off);count=q->fAC;
 if(count!=0) GnkTagPrintf(arg0,base+0x88,*names,q->f94,q->f94+count-1,count);
 else GnkTagPrintf(arg0,base+0xA8,*names);
 i++;names++;off+=4;
 }while(i<6);
 }
-void MrsMemory_setup(Obj803EA928 *arg0) {
+void MrsMemory_setup(T_MrsMemory_setup_arg0 *arg0) {
     void IzMemCopy(void *, void *, s32);
-    void MrsMemory_PrintArea(Obj803EA928 *);
+    void MrsMemory_PrintArea(T_MrsMemory_setup_arg0 *);
     M2C_UNK GnkTagPrintf(void *, char *, ...);
     void MrsUnit_SetResult(void *, s32 *);
     void *MrsGetUnit(s32);
@@ -438,10 +438,10 @@ char lbl_803EA7F0[11] = "Mes Log   ";
 char lbl_803EA7FC[11] = "Save Area ";
 char lbl_803EA808[11] = "File Cache";
 #pragma force_active on
-void *lbl_803EA814[9] = {
+void *MrsMemoryAreaNames[9] = {
     (void *)0x46726565, (void *)0x20417265, (void *)0x61200000, &lbl_803EA7D8,
     &lbl_803EA7E4, &lbl_803EA7F0, &lbl_803EA7FC, &lbl_803EA808,
-    &lbl_803EA814
+    &MrsMemoryAreaNames
 };
 #pragma force_active reset
 MsgTbl_8008EE00 MrsMemory_CommandTable = {

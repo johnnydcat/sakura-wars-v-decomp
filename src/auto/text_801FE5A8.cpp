@@ -122,7 +122,7 @@ s32 HyFont_Get(void);
 s32 HyGlyphCache_CountUsed(void *);
 void GnkDebugPrintHeapInfo(s32, s32, s32);
 void fn_801FF160(AdvDebug *);
-u32 fn_8000EF38(void);
+u32 SysBportControlGetMode(void);
 s32 GnkIsDebugMode(void);
 
 M2C_UNK GnkTask_ctor2(void *);
@@ -278,7 +278,7 @@ void AdvDebug_Phase1Pre(AdvDebug *arg0) {
     if (GnkIsDebugMode() == 0) {
         return;
     }
-    if (fn_8000EF38() != 2) {
+    if (SysBportControlGetMode() != 2) {
         (self->f88)->f38->f48 = 0;
         (self->f88)->f38->f4C = 0;
         (self->f88)->f38->f28 = 0;

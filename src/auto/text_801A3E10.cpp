@@ -255,7 +255,7 @@ void fn_801B8538(s32);
 
 M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 void *HyObject_ctor(void *);
 
@@ -280,7 +280,7 @@ void fn_801BBE88(void*);Ret801C8D28 SlgUnit_UpdateTransform(void*);
 s32 SlgUnit_RemapResId(void*,s32);void SlgUnitAbk_AttachToUnit(void*,s32,s32);
 void *SlgUnit_CreateAbkFromDesc(void*,void*,s32,s32);void *SlgUnitState_Create(void*,s32,s32,s32);
 M2C_UNK GnkPrintf(const char*,...);M2C_UNK GnkErrorf(char*,...);
-extern void *SlgUnit_vtbl[];extern const struct Pool_lbl_803C2E68 lbl_803C2E68;
+extern void *SlgUnit_vtbl[];extern const struct Pool_lbl_803C2E68 SlgUnitStrings;
 
     BOOL ordinary;
     GnuMdlInfo *command; void *handle;
@@ -741,7 +741,7 @@ block_115:
                     var_r0_7 = (s32)(SlgUnitState_Create(arg0, 1, 0, 0));
                 }
                 arg0->f400 = (void *)var_r0_7;
-                GnkPrintf(lbl_803C2E68.s0, arg3, arg0->f94);
+                GnkPrintf(SlgUnitStrings.s0, arg3, arg0->f94);
                 return arg0;
             }
             goto block_118;
@@ -749,7 +749,7 @@ block_115:
         goto loop_16;
     }
 block_118:
-    GnkErrorf((char*)lbl_803C2E68.s29, arg3, arg0->f94);
+    GnkErrorf((char*)SlgUnitStrings.s29, arg3, arg0->f94);
     arg0->f4 = (s32) (arg0->f4 | 0x40000000);
     return arg0;
 }
@@ -758,10 +758,10 @@ block_118:
 void SlgUnit_Kill(SlgUnit *arg0) {
     M2C_UNK GnkPrintf(const char *, ...);
     void SlgUnit_Release(SlgUnit *);
-    extern const struct Pool_lbl_803C2E68 lbl_803C2E68;
+    extern const struct Pool_lbl_803C2E68 SlgUnitStrings;
 
     SlgUnit_Release(arg0);
-    GnkPrintf(lbl_803C2E68.s64, arg0->f90, arg0->f94);
+    GnkPrintf(SlgUnitStrings.s64, arg0->f90, arg0->f94);
     arg0->f18 |= 0x80000000;
 }
 
@@ -774,16 +774,16 @@ typedef struct T_fn_801A4820_walk { u8 p0[0x4]; u8 f4[0x1EC]; Obj80406E20V *f1F0
 void SlgUnit_Release(SlgUnit *arg0){
 
     Obj80406E20V *self = (Obj80406E20V *)arg0;
-Obj80406E20V *p; Obj80406E20V *p400,*p464,*p460,*p1ac,*p1a8,*p1f0,*p4bc;Obj803DFE00V *d;DelObj4 *d4;s32 offset;u32 i;T_fn_801A4820_walk *walk;
+Obj80406E20V *p; Obj80406E20V *p400,*p464,*p460,*p1ac,*p1a8,*p1f0,*p4bc;GnkTaskV *d;DelObj4 *d4;s32 offset;u32 i;T_fn_801A4820_walk *walk;
 p=(Obj80406E20V *)arg0->f468;if(p){p->m800074F8();arg0->f468=0;}
 SlgUnit_DeleteAllAbk(arg0);
 p400=(Obj80406E20V *)arg0->f400;if(p400){p400->m800074F8();arg0->f400=0;}
 p464=(Obj80406E20V *)arg0->f464;if(p464){p464->m800074F8();arg0->f464=0;}
 p460=(Obj80406E20V *)arg0->f460;if(p460){p460->m800074F8();arg0->f460=0;}
-{d=(Obj803DFE00V *)arg0->f3F4;if(d){delete d;arg0->f3F4=0;}}
-{d=(Obj803DFE00V *)arg0->f3F0;if(d){delete d;arg0->f3F0=0;}}
-{d=(Obj803DFE00V *)arg0->f3EC;if(d){delete d;arg0->f3EC=0;}}
-{d=(Obj803DFE00V *)arg0->f21C;if(d){delete d;arg0->f21C=0;}}
+{d=(GnkTaskV *)arg0->f3F4;if(d){delete d;arg0->f3F4=0;}}
+{d=(GnkTaskV *)arg0->f3F0;if(d){delete d;arg0->f3F0=0;}}
+{d=(GnkTaskV *)arg0->f3EC;if(d){delete d;arg0->f3EC=0;}}
+{d=(GnkTaskV *)arg0->f21C;if(d){delete d;arg0->f21C=0;}}
 if(arg0->f1AC){
 for(i=0,offset=0;i<((u32)arg0->f1B0);offset+=12,i++){
 p1ac=(Obj80406E20V *)((SlgUnit_res *)((u8 *)arg0->f1AC+offset))->f0;
@@ -793,8 +793,8 @@ if(arg0->f1AC){GnkDeleteArray(arg0->f1AC);arg0->f1AC=0;}
 }
 fn_801B2E58(arg0);SlgUnit_ClearResRemap(arg0);self->m801C01AC();
 p1a8=(Obj80406E20V *)arg0->f1A8;if(p1a8){p1a8->m803ABC68();arg0->f1A8=0;}
-{d=(Obj803DFE00V *)arg0->f224;if(d){delete d;arg0->f224=0;}}
-{d=(Obj803DFE00V *)arg0->f228;if(d){delete d;arg0->f228=0;}}
+{d=(GnkTaskV *)arg0->f224;if(d){delete d;arg0->f224=0;}}
+{d=(GnkTaskV *)arg0->f228;if(d){delete d;arg0->f228=0;}}
 {d4=(DelObj4 *)arg0->f230;if(d4){delete d4;arg0->f230=0;}}
 {d4=(DelObj4 *)arg0->f234;if(d4){delete d4;arg0->f234=0;}}
 walk=(T_fn_801A4820_walk *)arg0;i=0;
@@ -1418,7 +1418,7 @@ void fn_801BBE88(void *arg0);
 
 f32 fn_801BC04C(const void *arg0);
 
-extern const struct Pool_lbl_803C2E68 lbl_803C2E68 = {
+extern const struct Pool_lbl_803C2E68 SlgUnitStrings = {
     "[SLG][Unit] Initialized. Unit:%d Char:%d",
     "[Error][SLG][Unit] Fail in initialization. Unit:%d Char:%d",
     "[SLG][Unit] Release. Unit:%d Char:%d\0\0\0\0\0\0\0"

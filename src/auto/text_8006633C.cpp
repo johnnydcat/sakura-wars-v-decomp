@@ -10,7 +10,7 @@ typedef struct StrPool_803B7F48 { char s0[368]; } StrPool_803B7F48;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
-typedef struct T_fn_80066D3C_first T_fn_80066D3C_first;
+typedef struct T_GnkDebugCamera_GetAxis_first T_GnkDebugCamera_GetAxis_first;
 #define T_lbl_805709A0_MEMBERS \
     u8 p0[0x24]; \
     s32 f24;
@@ -32,20 +32,20 @@ struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
     s32 f48; \
     s32 f4C;
 struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
-#define T_fn_80066D3C_first_MEMBERS \
+#define T_GnkDebugCamera_GetAxis_first_MEMBERS \
     u8 p0[0x158]; \
     const u64 f158; \
     const s32 f160; \
     const s32 f164; \
     const s32 f168;
-struct T_fn_80066D3C_first { T_fn_80066D3C_first_MEMBERS };
+struct T_GnkDebugCamera_GetAxis_first { T_GnkDebugCamera_GetAxis_first_MEMBERS };
 
 extern "C" {
 extern StrPool_803B7F48 lbl_803B7F48;
-extern const f32 lbl_803B80B8[][4];
-extern const f32 lbl_803B80D8[][4];
-extern const u8 lbl_803B80F8[];
-extern StrPool_803B8108 lbl_803B8108;
+extern const f32 GnkDebugCameraPresetPositions[][4];
+extern const f32 GnkDebugCameraPresetTargets[][4];
+extern const u8 GnkDebugCameraUpVector[];
+extern StrPool_803B8108 GnkDebugCameraStrings;
 extern void IzTask_Phase1Pre();
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -122,7 +122,7 @@ void * GnkDebugMenuSwitch_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct T_fn_8006633C_arg0 {
+typedef struct T_GnkDebugCamera_ctor_arg0 {
     u8 pad0[0xF4];
     f32 fF4;
     f32 fF8;
@@ -134,9 +134,9 @@ typedef struct T_fn_8006633C_arg0 {
     f32 f110;
     u8 pad114[0x44];
     ConfigTable_8006633C f158;
-} T_fn_8006633C_arg0;
+} T_GnkDebugCamera_ctor_arg0;
 void *GnkDebugCamera_ctor(GnkDebugCamera *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
-T_fn_8006633C_arg0 *self = (T_fn_8006633C_arg0 *)arg0;
+T_GnkDebugCamera_ctor_arg0 *self = (T_GnkDebugCamera_ctor_arg0 *)arg0;
 
 extern T_lbl_805709A0 *gHyCurrentEnv;
 extern const f32 lbl_80571738;
@@ -174,16 +174,16 @@ self->f158=*(ConfigTable_8006633C *)(&lbl_803B7F48.s0[32]);
 arg0->f2A8=0;
 arg0->f2AC=0;
 obj=(Obj803E71D0V *)GnkTask_New(240);
-if(obj) obj=(Obj803E71D0V *)GnkDebugMenuLabel_ctor(obj,(s32)arg0,-10200,(s32)(lbl_803B8108.s0));
+if(obj) obj=(Obj803E71D0V *)GnkDebugMenuLabel_ctor(obj,(s32)arg0,-10200,(s32)(GnkDebugCameraStrings.s0));
 arg0->f114=obj;
 obj=(Obj803E71D0V *)GnkTask_New(320);
-if(obj) obj=(Obj803E71D0V *)GnkDebugMenuSwitch_ctor(obj,(s32)arg0,-10199,(s32)(lbl_803B8108.sF),0,1);
+if(obj) obj=(Obj803E71D0V *)GnkDebugMenuSwitch_ctor(obj,(s32)arg0,-10199,(s32)(GnkDebugCameraStrings.sF),0,1);
 arg0->f118=obj;
 obj=(Obj803E71D0V *)GnkTask_New(240);
-if(obj) obj=(Obj803E71D0V *)GnkDebugMenuLabel_ctor(obj,(s32)arg0,-10198,(s32)(lbl_803B8108.s19));
+if(obj) obj=(Obj803E71D0V *)GnkDebugMenuLabel_ctor(obj,(s32)arg0,-10198,(s32)(GnkDebugCameraStrings.s19));
 arg0->f11C=obj;
 obj=(Obj803E71D0V *)GnkTask_New(240);
-if(obj) obj=(Obj803E71D0V *)GnkDebugMenuLabel_ctor(obj,(s32)arg0,-10197,(s32)(lbl_803B8108.s25));
+if(obj) obj=(Obj803E71D0V *)GnkDebugMenuLabel_ctor(obj,(s32)arg0,-10197,(s32)(GnkDebugCameraStrings.s25));
 arg0->f120=obj;
 HyCamera_GetPosition(arg0->f124,(f32 *)(&arg0->fF4));
 HyCamera_GetTarget(arg0->f124,&arg0->f104);
@@ -207,18 +207,18 @@ void *GnkDebugCamera_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct T_fn_80066588_pad {
+typedef struct T_GnkDebugCamera_Phase2Pre_pad {
     u8 pad0[0x50];
     u64 f50;
-} T_fn_80066588_pad;
+} T_GnkDebugCamera_Phase2Pre_pad;
 
-typedef struct T_fn_80066588_arg0 {
+typedef struct T_GnkDebugCamera_Phase2Pre_arg0 {
     u8 p0[0x138];
     u64 f138;
     u64 f140;
     u64 f148;
     u64 f150;
-} T_fn_80066588_arg0;
+} T_GnkDebugCamera_Phase2Pre_arg0;
 void GnkDebugCamera_Phase2Pre(GnkDebugCamera *arg0) {
 s32 GnkIsDebugMode(void);
 void GnkDebugMenu_Phase2Pre(void *); void GnkDebugCamera_SetPreset(GnkDebugCamera *,s32); void GnkDebugCamera_Apply(GnkDebugCamera *);
@@ -231,7 +231,7 @@ M2C_UNK HyCamera_OrbitPitch(s32,s32); M2C_UNK HyCamera_OrbitYaw(s32,s32);
 M2C_UNK HyPointsToAngles(void *,void *,void *); s32 IzFtoI(f32);
 M2C_UNK IzMtx_MultVecRot(void *, void *, void *); M2C_UNK IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
 f32 matrix[12],delta[4],position[4],target[4]; s32 angles[4]; f32 transformed[4],zoom[4];
-u64 value; T_fn_80066588_pad *pad; Obj803E71D0_f38 *manager; s32 mode,active,amount; f32 scale; T_fn_80066588_arg0 *obj = (T_fn_80066588_arg0 *)arg0;
+u64 value; T_GnkDebugCamera_Phase2Pre_pad *pad; Obj803E71D0_f38 *manager; s32 mode,active,amount; f32 scale; T_GnkDebugCamera_Phase2Pre_arg0 *obj = (T_GnkDebugCamera_Phase2Pre_arg0 *)arg0;
 GnkDebugMenu_Phase2Pre(arg0);
 if(GnkIsDebugMode()) {
 mode=arg0->f2A8;
@@ -239,7 +239,7 @@ if(mode==0 && ((void *)arg0->f38->f8)!=arg0) {
 value=((Obj803E71D0V *)arg0->f118)->m80063C40();
 if(GnuValue_GetInt(&value)) GnkDebugCamera_Apply(arg0);
 } else {
-if(mode) pad=0; else pad=(T_fn_80066588_pad *)(arg0->f38->f28);
+if(mode) pad=0; else pad=(T_GnkDebugCamera_Phase2Pre_pad *)(arg0->f38->f28);
 if(pad) {
 if(mode==0 && arg0->f128==0) {
 manager=arg0->f38; active=0;
@@ -351,7 +351,7 @@ void GnkDebugCamera_Phase3Pre(GnkDebugCamera *arg0) {
     IzMtx_CopyTranslate(m, m, (s32) sp18);
     HyDrawAxisCirclesDefault(sp38, sp28, 0);
     HyEnv_PopMatrix((void *) gHyCurrentEnv);
-    base = lbl_803B8108.s0;
+    base = GnkDebugCameraStrings.s0;
     IzDbgPrint((f32) pos.x, (f32) pos.y, (const char *) (base + 0x31), sp58[0], sp58[1], sp58[2]);
     pos.y += arg0->f38->fC;
     IzDbgPrint((f32) pos.x, (f32) pos.y, (const char *) (base + 0x47), sp48[0], sp48[1], sp48[2]);
@@ -366,13 +366,13 @@ M2C_UNK HyCamera_SetPosition(s32, f32 *);
 M2C_UNK HyCamera_SetTarget(s32, void *);
 M2C_UNK HyCamera_SetRoll(s32,s32);
 const f32 *p;
-p=lbl_803B80B8[arg1];
+p=GnkDebugCameraPresetPositions[arg1];
 arg0->fF4=p[0];
 arg0->fF8=p[1];
 arg0->fFC=p[2];
 arg0->f100=p[3];
 if(arg0->f124) HyCamera_SetPosition(arg0->f124, (float *)p);
-p=lbl_803B80D8[arg1];
+p=GnkDebugCameraPresetTargets[arg1];
 arg0->f104=p[0];
 arg0->f108=p[1];
 arg0->f10C=p[2];
@@ -388,9 +388,9 @@ f32 GnkDebugCamera_GetAxis(const void *arg0, S80015350 *arg1, s32 arg2) {
 extern const f32 lbl_8057173C;
 u64 mask2;
 s32 mode2;
-const T_fn_80066D3C_first *first = (T_fn_80066D3C_first *)((const u8 *)arg0+arg2*0x18);
+const T_GnkDebugCamera_GetAxis_first *first = (T_GnkDebugCamera_GetAxis_first *)((const u8 *)arg0+arg2*0x18);
 u64 mask=first->f158;
-const T_fn_80066D3C_first *second = (T_fn_80066D3C_first *)((const u8 *)arg0+(arg2+7)*0x18);
+const T_GnkDebugCamera_GetAxis_first *second = (T_GnkDebugCamera_GetAxis_first *)((const u8 *)arg0+(arg2+7)*0x18);
 f32 value=0.0f;
 if(mask==0 || (first->f160!=0 && (mask & arg1->f48)!=0) || (first->f160==0 && (mask & arg1->f48)==0)) {
 if(first->f168) value=-GnkPadClient_GetButtonAxis(arg1,first->f164);
@@ -408,7 +408,7 @@ return value;
 f32 GnkDebugCamera_GetSpeed(GnkDebugCamera *arg0, S80015350 *arg1, s32 arg2);
 
 f32 GnkDebugCamera_GetSpeed(GnkDebugCamera *arg0, S80015350 *arg1, s32 arg2) {
-    T_fn_80066588_arg0 *self = (T_fn_80066588_arg0 *)arg0;
+    T_GnkDebugCamera_Phase2Pre_arg0 *self = (T_GnkDebugCamera_Phase2Pre_arg0 *)arg0;
     extern T_lbl_8043B210 gGnkSequenceParam;
 
     if (arg2 != 0 && (arg1->f48 & self->f150) != 0) {
@@ -425,7 +425,7 @@ void GnkDebugCamera_Apply(GnkDebugCamera *arg0) {
     M2C_UNK HyCamera_SetRoll(s32, s32);
     M2C_UNK HyCamera_SetUp(s32, const void *);
 
-    HyCamera_SetUp(arg0->f124, lbl_803B80F8);
+    HyCamera_SetUp(arg0->f124, GnkDebugCameraUpVector);
     HyCamera_SetPosition(arg0->f124, (f32 *) (&arg0->fF4));
     HyCamera_SetTarget(arg0->f124, &arg0->f104);
     HyCamera_SetRoll(arg0->f124, ((s32)arg0->f12C));
@@ -444,14 +444,14 @@ void *GnkDebugCamera_vtbl[20] = {
 
 /* .rodata 0x803B7F48-0x803B8170 */
 __declspec(section ".rodata") StrPool_803B7F48 lbl_803B7F48 = { "\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000 \000 \000\000\000\000\000\020\000\020\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\004\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\005\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\011\000\000\000\001\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\002\000\000\000\001\000\000\000\000\000\000\000\000\000\000\000\200\000\000\000\000\000\000\000\013\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\012\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000" };
-const f32 lbl_803B80B8[2][4] = {
+const f32 GnkDebugCameraPresetPositions[2][4] = {
     0.0f, 0.0f, 200.0f, 0.0f, 0.0f, 0.0f, 500.0f, 0.0f
 };
-const f32 lbl_803B80D8[2][4] = {
+const f32 GnkDebugCameraPresetTargets[2][4] = {
     0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f
 };
-extern const u8 lbl_803B80F8[0x10] =
+extern const u8 GnkDebugCameraUpVector[0x10] =
     "\0\0\0\0?\200";
-__declspec(section ".rodata") StrPool_803B8108 lbl_803B8108 = { "Operate Camera", "Force Set", "Init(Z=200)", "Init(Z=500)\000Pos(%.2f, %.2f, %.2f)\000Int(%.2f, %.2f, %.2f)\000Roll(%.2f)" };
+__declspec(section ".rodata") StrPool_803B8108 GnkDebugCameraStrings = { "Operate Camera", "Force Set", "Init(Z=200)", "Init(Z=500)\000Pos(%.2f, %.2f, %.2f)\000Int(%.2f, %.2f, %.2f)\000Roll(%.2f)" };
 
 } /* extern "C" */

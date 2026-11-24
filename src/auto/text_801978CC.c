@@ -573,7 +573,7 @@ void SlgUnitStateMove_dtor_thunk(s32 arg0) {
     SlgUnitStateMove_dtor(arg0 - offsetof(SlgUnitStateMove, f34));
 }
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 
 void * SlgUnit_CreateAbkFromDesc(void *arg0, void *arg1, s32 arg2, s32 arg3);
 

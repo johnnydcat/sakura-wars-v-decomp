@@ -152,7 +152,7 @@ static inline void Vec3Set_80025B28(Vec3_80025B28 *d, const Vec3_80025B28 *s) {
 
 static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
-static inline void DeleteObj10(Obj803DFE00V *p) { delete p; } 
+static inline void DeleteObj10(GnkTaskV *p) { delete p; } 
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
@@ -284,10 +284,10 @@ void AbkAction120_FreeWork(AbkAction120 *arg0, void *unused1);
 void AbkAction120_FreeWork(AbkAction120 *arg0, void *unused1) {
  M2C_UNK IzHeap_Free(s32,s32,s32);
  extern s32 gAbkWorkHeap;
- Obj803DFE00V *q;
- Obj803DFE00V *r;
- q=(Obj803DFE00V *)arg0->f40; if(q!=0){DeleteObj10(q);arg0->f40 = (s32)0;}
- r=(Obj803DFE00V *)arg0->f3C; if(r!=0){DeleteObj10(r);arg0->f3C = (s32)0;}
+ GnkTaskV *q;
+ GnkTaskV *r;
+ q=(GnkTaskV *)arg0->f40; if(q!=0){DeleteObj10(q);arg0->f40 = (s32)0;}
+ r=(GnkTaskV *)arg0->f3C; if(r!=0){DeleteObj10(r);arg0->f3C = (s32)0;}
  if(arg0->f58!=0){IzHeap_Free(gAbkWorkHeap,(s32)arg0->f58,0);arg0->f58=0;}
  if(arg0->f54!=0){IzHeap_Free(gAbkWorkHeap,arg0->f54,0);arg0->f54=0;}
  if(arg0->f50!=0){IzHeap_Free(gAbkWorkHeap,arg0->f50,0);arg0->f50=0;}

@@ -209,7 +209,7 @@ p->fF0|=0x1000;
 }
 p=(GnuSpriteParts *)arg0->fB0;
 if(p) {
-((Obj803DFE00V*)p)->m800074F8();
+((GnkTaskV*)p)->m800074F8();
 arg0->fB0=0;
 }
 arg0->fB4=6;break;
@@ -924,19 +924,19 @@ M2C_UNK GnkTagPrintf(void *, const char *, ...);
 void AmvCTron_Release(AmvCTron *arg0) {
 
     s32 i;
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     if (arg0->fB0 != NULL) {
-        delete ((Obj803DFE00V *)arg0->fB0);
+        delete ((GnkTaskV *)arg0->fB0);
         arg0->fB0 = 0;
     }
     for (i = 0; i < 6; i++) {
         if (arg0->f98_child[i] != 0) {
-            delete (Obj803DFE00V *)arg0->f98_child[i];
+            delete (GnkTaskV *)arg0->f98_child[i];
             arg0->f98_child[i] = 0;
         }
     }
-    child = ((Obj803DFE00V *)arg0->f94);
+    child = ((GnkTaskV *)arg0->f94);
     if (child != NULL) {
         child->m800074F8();
         arg0->f94 = 0;

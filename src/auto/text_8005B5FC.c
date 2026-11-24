@@ -70,9 +70,9 @@ void AbkAction_DrawHold(void);
 
 s32 fn_80022D84(void *arg0);
 
-M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4);
+M2C_UNK AbkAction_ApplyTranslation(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4);
 
-void fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
+void AbkAction_ApplyLightTranslation(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 
 void AbkAction_AddParam(void);
 
@@ -143,19 +143,19 @@ void AbkAction0_CalcHold(AbkAction0 *arg0) {
 
 void AbkAction0_CalcPost(AbkAction0 *arg0, void *arg1, f32 scale) {
     
-    M2C_UNK fn_80022F6C();
+    M2C_UNK AbkAction_ApplyTranslation();
     
     f32 vec[4];
     if (!(arg0->f0 & 0x10000000) || (arg0->f0 & 1)) return;
     {
         
         ScaleVec3_8005B788(vec, scale, SwapF32p_8004747C(&arg0->f2C->f0[0]), SwapF32p_8004747C(&arg0->f2C->f0[1]), SwapF32p_8004747C(&arg0->f2C->f0[2]));
-        fn_80022F6C(arg0, arg1, ABDA_SWAP32(arg0->f2C->fC), vec, 0);
+        AbkAction_ApplyTranslation(arg0, arg1, ABDA_SWAP32(arg0->f2C->fC), vec, 0);
     }
 }
 
 void AbkAction0_DrawPost(AbkAction0 *arg0, void *arg1, f32 scale) {
-    void fn_800230DC(void *, void *, s32, void *, s32);
+    void AbkAction_ApplyLightTranslation(void *, void *, s32, void *, s32);
     f32 vec[4];
     u32 raw1;
     u32 raw2;
@@ -163,7 +163,7 @@ void AbkAction0_DrawPost(AbkAction0 *arg0, void *arg1, f32 scale) {
         ScaleVec3_8005B788(vec, scale, SwapF32p_8004747C(&arg0->f2C->f0[0]), SwapF32p_8004747C(&arg0->f2C->f0[1]), SwapF32p_8004747C(&arg0->f2C->f0[2]));
         raw2 = arg0->f2C->f10;
         raw1 = arg0->f2C->fC;
-        fn_800230DC(arg0, arg1, ABDA_SWAP32(raw1), vec, ABDA_SWAP32(raw2));
+        AbkAction_ApplyLightTranslation(arg0, arg1, ABDA_SWAP32(raw1), vec, ABDA_SWAP32(raw2));
     }
 }
 

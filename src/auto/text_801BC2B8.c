@@ -201,7 +201,7 @@ static void fn_80197728(S_fn_80197728_801BC2B8 *arg0) {
 void * fn_8019F630(void *arg0, s32 arg1);
 #pragma cplusplus reset
 
-extern "C" const char lbl_803C2BB0[];
+extern "C" const char SlgSoundStrings[];
 
 extern "C" f32 IzVec_Length(struct Quat *);
 
@@ -210,36 +210,36 @@ extern "C" void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 #pragma cplusplus reset
 
 Ret801BC2B8 SlgUnit_OnMessage(S801A67E0 *arg0, s32 arg1) {
-    void fn_801BC3E8(void);
-    void fn_801BC3EC(S801A67E0 *);
-    void fn_801BC4F8(S801A67E0 *);
-    void fn_801BCCA0(S801A67E0 *);
-    void fn_801BCD00(void);
-    void fn_801BCD04(S801A67E0 *);
-    void fn_801BCD70(S801A67E0 *);
-    void fn_801BCFD8(struct Obj80406E20V *);
-    void fn_801BD03C(S801A67E0 *);
-    void fn_801BD0B4(S801A67E0 *);
-    void fn_801BD0D4(S801A67E0 *);
-    void fn_801BD144(S801A67E0 *);
-    void fn_801BD148(S801A67E0 *);
-    void fn_801BD164(S801A67E0 *);
+    void SlgUnit_OnMsg0(void);
+    void SlgUnit_OnMsg8(S801A67E0 *);
+    void SlgUnit_OnMsg16(S801A67E0 *);
+    void SlgUnit_OnMsg17(S801A67E0 *);
+    void SlgUnit_OnMsg3(void);
+    void SlgUnit_OnMsg73(S801A67E0 *);
+    void SlgUnit_OnMsg74(S801A67E0 *);
+    void SlgUnit_OnMsg11(struct Obj80406E20V *);
+    void SlgUnit_OnMsg12(S801A67E0 *);
+    void SlgUnit_OnMsg13(S801A67E0 *);
+    void SlgUnit_OnMsg15(S801A67E0 *);
+    void SlgUnit_OnMsg36(S801A67E0 *);
+    void SlgUnit_OnMsg96(S801A67E0 *);
+    void SlgUnit_OnMsg97(S801A67E0 *);
     void SlgUnit_SavePosition(void *);
     void SlgUnit_RestoreSavedPosition(void *);
     void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
     switch ((u32) arg1) {
     case 0:
-fn_801BC3E8();
+SlgUnit_OnMsg0();
         break;
     case 8:
-fn_801BC3EC(arg0);
+SlgUnit_OnMsg8(arg0);
         break;
     case 16:
-fn_801BC4F8(arg0);
+SlgUnit_OnMsg16(arg0);
         break;
     case 17:
-fn_801BCCA0(arg0);
+SlgUnit_OnMsg17(arg0);
         break;
     case 2:
 if (arg0->f3F8 == 9) {
@@ -247,37 +247,37 @@ if (arg0->f3F8 == 9) {
         }
         break;
     case 3:
-fn_801BCD00();
+SlgUnit_OnMsg3();
         break;
     case 73:
-fn_801BCD04(arg0);
+SlgUnit_OnMsg73(arg0);
         break;
     case 74:
-fn_801BCD70(arg0);
+SlgUnit_OnMsg74(arg0);
         break;
     case 18:
 arg0->fB0 |= 0x40;
         break;
     case 11:
-fn_801BCFD8((struct Obj80406E20V *) arg0);
+SlgUnit_OnMsg11((struct Obj80406E20V *) arg0);
         break;
     case 12:
-fn_801BD03C(arg0);
+SlgUnit_OnMsg12(arg0);
         break;
     case 13:
-fn_801BD0B4(arg0);
+SlgUnit_OnMsg13(arg0);
         break;
     case 15:
-fn_801BD0D4(arg0);
+SlgUnit_OnMsg15(arg0);
         break;
     case 36:
-fn_801BD144(arg0);
+SlgUnit_OnMsg36(arg0);
         break;
     case 96:
-fn_801BD148(arg0);
+SlgUnit_OnMsg96(arg0);
         break;
     case 97:
-fn_801BD164(arg0);
+SlgUnit_OnMsg97(arg0);
         break;
     case 69:
 if (arg0->f8C->f4 != arg0 && (((s32)arg0->f54) & 2)) {
@@ -311,15 +311,15 @@ void SlgUnit_BroadcastMessage(SlgUnit *arg0, s32 arg1) {
 
 }
 
-void fn_801BC3E8(void);
+void SlgUnit_OnMsg0(void);
 
-void fn_801BC3E8(void) {
+void SlgUnit_OnMsg0(void) {
 
 }
 
-void fn_801BC3EC(S801A67E0 *arg0);
+void SlgUnit_OnMsg8(S801A67E0 *arg0);
 
-void fn_801BC3EC(S801A67E0 *arg0) {
+void SlgUnit_OnMsg8(S801A67E0 *arg0) {
 M2C_UNK ScrReadFlag(void *,s32,s32);
 M2C_UNK IzFree(void *,M2C_UNK);
 M2C_UNK fn_801BF154(u8 *);
@@ -352,14 +352,14 @@ return;
 if(arg0->f3F8!=2) SlgUnit_RequestState(arg0,2,0,0,1,0.0f);
 }
 
-void fn_801BC4F8(S801A67E0 *arg0);
+void SlgUnit_OnMsg16(S801A67E0 *arg0);
 
 typedef struct V_fn_801BC4F8_it {
     u8 p0[0x4];
     u8 f4[0xB4C];
     void *fB50;
 } V_fn_801BC4F8_it;
-void fn_801BC4F8(S801A67E0 *arg0) {
+void SlgUnit_OnMsg16(S801A67E0 *arg0) {
 extern f32 lbl_8057379C;
 s32 SlgGetCharCategory(s32);
 void IzMtx_MultVec(void*,void*,void*);
@@ -482,9 +482,9 @@ arg0->fA4|=0x02000000;arg0->fB0|=0x40;
 if((cond=((u32)__cntlzw(SlgGetCharCategory(arg0->f94))>>5)) && (cond=((u32)__cntlzw(fn_801C113C(arg0)-1)>>5))) SlgUnit_RestartAbk(arg0,0x29cc);
 }
 
-void fn_801BCCA0(S801A67E0 *arg0);
+void SlgUnit_OnMsg17(S801A67E0 *arg0);
 
-void fn_801BCCA0(S801A67E0 *arg0) {
+void SlgUnit_OnMsg17(S801A67E0 *arg0) {
     s32 SlgGetCharCategory(s32);
     s32 fn_801C113C(void *);
     void SlgUnit_RestartAbk(void *, s32);
@@ -499,16 +499,16 @@ void fn_801BCCA0(S801A67E0 *arg0) {
     }
 }
 
-void fn_801BCD00(void);
+void SlgUnit_OnMsg3(void);
 
-void fn_801BCD00(void) {
+void SlgUnit_OnMsg3(void) {
     M2C_UNK fn_801BF154();
     fn_801BF154();
 }
 
-void fn_801BCD04(S801A67E0 *arg0);
+void SlgUnit_OnMsg73(S801A67E0 *arg0);
 
-void fn_801BCD04(S801A67E0 *arg0) {
+void SlgUnit_OnMsg73(S801A67E0 *arg0) {
     s32 SlgGetCharCategory(s32);
     s32 flag;
 
@@ -520,9 +520,9 @@ void fn_801BCD04(S801A67E0 *arg0) {
     }
 }
 
-void fn_801BCD70(S801A67E0 *arg0);
+void SlgUnit_OnMsg74(S801A67E0 *arg0);
 
-void fn_801BCD70(S801A67E0 *arg0) {
+void SlgUnit_OnMsg74(S801A67E0 *arg0) {
     s32 SlgGetCharCategory(s32);
     s32 flag;
 
@@ -602,7 +602,7 @@ void fn_801BCFC8(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801BCFD8(Obj80406E20V *arg0) {
+extern "C" void SlgUnit_OnMsg11(Obj80406E20V *arg0) {
     if (fn_801BFF68(arg0, 1) != 0) {
         arg0->m801BFFF8();
     } else {
@@ -612,7 +612,7 @@ extern "C" void fn_801BCFD8(Obj80406E20V *arg0) {
 
 extern "C" void fn_801CBF44(void *);
 
-extern "C" void fn_801BD03C(S801A67E0 *arg0) {
+extern "C" void SlgUnit_OnMsg12(S801A67E0 *arg0) {
     fn_801CBF44(arg0);
     if (arg0->f8C->f4 != arg0 && (((s32)arg0->fA4) & 0x01000000)) {
         SlgUnit_PauseAbk(arg0, 0x283C);
@@ -625,9 +625,9 @@ extern "C" void fn_801BD03C(S801A67E0 *arg0) {
 
 #pragma cplusplus reset
 
-void fn_801BD0B4(S801A67E0 *arg0);
+void SlgUnit_OnMsg13(S801A67E0 *arg0);
 
-void fn_801BD0B4(S801A67E0 *arg0) {
+void SlgUnit_OnMsg13(S801A67E0 *arg0) {
     void fn_801CBFB4(void *);
     extern T_lbl_8056FFBC *gSlgWork;
 
@@ -639,7 +639,7 @@ void fn_801BD0B4(S801A67E0 *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void fn_801BD0D4(S801A67E0 *arg0) {
+extern "C" void SlgUnit_OnMsg15(S801A67E0 *arg0) {
     if (arg0->f8C->f4 != arg0 && (((s32)arg0->fA4) & 0x01000000)) {
         SlgUnit_ResumeAbk(arg0, 0x283C);
     }
@@ -650,16 +650,16 @@ extern "C" void fn_801BD0D4(S801A67E0 *arg0) {
 }
 #pragma cplusplus reset
 
-void fn_801BD144(S801A67E0 *arg0);
+void SlgUnit_OnMsg36(S801A67E0 *arg0);
 
-void fn_801BD144(S801A67E0 *arg0) {
+void SlgUnit_OnMsg36(S801A67E0 *arg0) {
     M2C_UNK SlgUnit_DeleteStatusGauge(void *);
     SlgUnit_DeleteStatusGauge(arg0);
 }
 
-void fn_801BD148(S801A67E0 *arg0);
+void SlgUnit_OnMsg96(S801A67E0 *arg0);
 
-void fn_801BD148(S801A67E0 *arg0) {
+void SlgUnit_OnMsg96(S801A67E0 *arg0) {
     M2C_UNK fn_801B43D8(void *, s32);
 
     if (arg0->f8C->f4 == arg0) {
@@ -667,9 +667,9 @@ void fn_801BD148(S801A67E0 *arg0) {
     }
 }
 
-void fn_801BD164(S801A67E0 *arg0);
+void SlgUnit_OnMsg97(S801A67E0 *arg0);
 
-void fn_801BD164(S801A67E0 *arg0) {
+void SlgUnit_OnMsg97(S801A67E0 *arg0) {
     s32 SlgGetCharCategory();
     s32 fn_801C113C();
     void *SlgUnit_AddAbk(void *, s32, s32, s32, s32);

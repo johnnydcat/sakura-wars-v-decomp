@@ -83,9 +83,9 @@ s32 fn_80022D84(void *arg0);
 
 f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
-M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4);
+M2C_UNK AbkAction_ApplyTranslation(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4);
 
-void fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
+void AbkAction_ApplyLightTranslation(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 
 void AbkAction_AddParam(void);
 
@@ -189,7 +189,7 @@ void AbkAction2_CalcHold(AbkAction2 *arg0) {
 }
 
 void AbkAction2_CalcPost(AbkAction2 *arg0, void *arg1) {
-    M2C_UNK fn_80022F6C();
+    M2C_UNK AbkAction_ApplyTranslation();
     u32 raw;
     s32 type;
 
@@ -198,11 +198,11 @@ void AbkAction2_CalcPost(AbkAction2 *arg0, void *arg1) {
     }
     raw = arg0->f2C->f10;
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
-    fn_80022F6C(arg0, arg1, type, (void *)&arg0->f30, 0);
+    AbkAction_ApplyTranslation(arg0, arg1, type, (void *)&arg0->f30, 0);
 }
 
 void AbkAction2_DrawPost(AbkAction2 *arg0, void *arg1) {
-    void fn_800230DC(void *, void *, s32, void *, s32);
+    void AbkAction_ApplyLightTranslation(void *, void *, s32, void *, s32);
     S80059E94_obj *obj;
     u32 raw;
     u32 raw2;
@@ -217,7 +217,7 @@ void AbkAction2_DrawPost(AbkAction2 *arg0, void *arg1) {
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     raw2 = obj->f14;
     type2 = ((raw2 << 24) & 0xFF000000) | ((raw2 << 8) & 0xFF0000) | ((raw2 >> 8) & 0xFF00) | ((raw2 >> 24) & 0xFF);
-    fn_800230DC(arg0, arg1, type, (void *)&arg0->f30, type2);
+    AbkAction_ApplyLightTranslation(arg0, arg1, type, (void *)&arg0->f30, type2);
 }
 
 /* .data 0x803E6C38-0x803E6C78 */

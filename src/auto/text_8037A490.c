@@ -46,32 +46,32 @@ M2C_UNK GnkDelete(void *);
 
 typedef StreamCmdHead Cmd12;
 
-Cmd12 lbl_80439428[1] = {{0, 0x10, 0x10}};
-Cmd12 lbl_80439434 = {0, 0x18, 0x10};
-Cmd12 lbl_80439440 = {0, 0x10, 0x10};
-Cmd12 lbl_8043944C = {0, 0x18, 0x10};
-Cmd12 lbl_80439458 = {0, 0x28, 0x10};
-Cmd12 lbl_80439464 = {0, 0x1C, 0x10};
-Cmd12 lbl_80439470 = {0, 0x10, 0x10};
-Cmd12 lbl_8043947C = {0, 0x18, 0x10};
-Cmd12 lbl_80439488 = {0, 0x28, 0x10};
-Cmd12 lbl_80439494 = {0, 0x1C, 0x10};
-Cmd12 lbl_804394A0 = {0, 0x10, 0x10};
-Cmd12 lbl_804394AC = {0, 0x18, 0x10};
-Cmd12 lbl_804394B8 = {0, 0x28, 0x10};
-Cmd12 lbl_804394C4 = {0, 0x24, 0x10};
-Cmd12 lbl_804394D0 = {0, 0x14, 0x10};
-Cmd12 lbl_804394DC = {0, 0x20, 0x10};
-Cmd12 lbl_804394E8 = {0, 0x2C, 0x10};
-Cmd12 lbl_804394F4 = {0, 0x34, 0x10};
-Cmd12 lbl_80439500 = {0, 0x2C, 0x10};
-Cmd12 lbl_8043950C = {0, 0x34, 0x10};
-Cmd12 lbl_80439518 = {0, 0x40, 0x10};
-Cmd12 lbl_80439524 = {0, 0x38, 0x10};
-Cmd12 lbl_80439530 = {0, 0x2C, 0x10};
-Cmd12 lbl_8043953C = {0, 0x34, 0x10};
-Cmd12 lbl_80439548 = {0, 0x40, 0x10};
-Cmd12 lbl_80439554 = {0, 0x38, 0x10};
+Cmd12 IzFileBase_DoOpen_pmfOpen[1] = {{0, 0x10, 0x10}};
+Cmd12 IzFileBase_DoOpen_pmfGetSize = {0, 0x18, 0x10};
+Cmd12 IzFileBase_DoRead_pmfOpen = {0, 0x10, 0x10};
+Cmd12 IzFileBase_DoRead_pmfGetSize = {0, 0x18, 0x10};
+Cmd12 IzFileBase_DoRead_pmfSeek = {0, 0x28, 0x10};
+Cmd12 IzFileBase_DoRead_pmfRead = {0, 0x1C, 0x10};
+Cmd12 IzFileBase_DoLoad_pmfOpen = {0, 0x10, 0x10};
+Cmd12 IzFileBase_DoLoad_pmfGetSize = {0, 0x18, 0x10};
+Cmd12 IzFileBase_DoLoad_pmfSeek = {0, 0x28, 0x10};
+Cmd12 IzFileBase_DoLoad_pmfRead = {0, 0x1C, 0x10};
+Cmd12 IzFileBase_DoLoadStream_pmfOpen = {0, 0x10, 0x10};
+Cmd12 IzFileBase_DoLoadStream_pmfGetSize = {0, 0x18, 0x10};
+Cmd12 IzFileBase_DoLoadStream_pmfSeek = {0, 0x28, 0x10};
+Cmd12 IzFileBase_DoLoadStream_pmfReadStream = {0, 0x24, 0x10};
+Cmd12 IzFileBase_DoSlot14_pmfSlot14 = {0, 0x14, 0x10};
+Cmd12 IzFileBase_DoSlot14_pmfSlot20 = {0, 0x20, 0x10};
+Cmd12 IzFileBase_DoOpenSync_pmfOpenSync = {0, 0x2C, 0x10};
+Cmd12 IzFileBase_DoOpenSync_pmfGetSizeSync = {0, 0x34, 0x10};
+Cmd12 IzFileBase_DoReadSync_pmfOpenSync = {0, 0x2C, 0x10};
+Cmd12 IzFileBase_DoReadSync_pmfGetSizeSync = {0, 0x34, 0x10};
+Cmd12 IzFileBase_DoReadSync_pmfSeekSync = {0, 0x40, 0x10};
+Cmd12 IzFileBase_DoReadSync_pmfReadSync = {0, 0x38, 0x10};
+Cmd12 IzFileBase_DoLoadSync_pmfOpenSync = {0, 0x2C, 0x10};
+Cmd12 IzFileBase_DoLoadSync_pmfGetSizeSync = {0, 0x34, 0x10};
+Cmd12 IzFileBase_DoLoadSync_pmfSeekSync = {0, 0x40, 0x10};
+Cmd12 IzFileBase_DoLoadSync_pmfReadSync = {0, 0x38, 0x10};
 
 u8 HyTexCapture_vtbl[];
 
@@ -302,8 +302,8 @@ s32 IzFileBase_Fail(IzFileBase *arg0, s32 arg1) {
 
 s32 IzFileBase_DoOpen(IzFileBase *arg0) {
  s32 IzFileBase_CallOp(void *,StreamCmdHead *,s32,s32,s32,s32);
- extern Cmd12 lbl_80439428[];
- extern Cmd12 lbl_80439434;
+ extern Cmd12 IzFileBase_DoOpen_pmfOpen[];
+ extern Cmd12 IzFileBase_DoOpen_pmfGetSize;
  Cmd12 cmd1;
  Cmd12 cmd2;
  s32 state=arg0->f38;
@@ -315,13 +315,13 @@ zero:
  if(arg0->f28>=0) return 1;
  if(arg0->f16==0){
  arg0->f38=state+1;
- cmd1=lbl_80439428[0];
+ cmd1=IzFileBase_DoOpen_pmfOpen[0];
  if(IzFileBase_CallOp(arg0,(&cmd1),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return IzFileBase_Fail(arg0,3);
  return 0;
  }
 one:
  arg0->f38=2;
- cmd2=lbl_80439434;
+ cmd2=IzFileBase_DoOpen_pmfGetSize;
  if(IzFileBase_CallOp(arg0,(&cmd2),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return IzFileBase_Fail(arg0,3);
  return 0;
 }
@@ -363,7 +363,7 @@ s32 IzFileBase_DoRead(IzFileBase *arg0)
   if ((arg0->f16) == 0)
   {
     arg0->f38 = state + 1;
-    cmd1 = lbl_80439440;
+    cmd1 = IzFileBase_DoRead_pmfOpen;
     if (!IzFileBase_CallOp(arg0, (&cmd1), arg0->f48, arg0->f4C, arg0->f50, arg0->f54))
     {
       return IzFileBase_Fail(arg0, 3);
@@ -377,7 +377,7 @@ s32 IzFileBase_DoRead(IzFileBase *arg0)
   if ((((s32)arg0->f28)) < 0)
   {
     arg0->f38 = 2;
-    cmd2 = lbl_8043944C;
+    cmd2 = IzFileBase_DoRead_pmfGetSize;
     if (!IzFileBase_CallOp(arg0, (&cmd2), arg0->f48, arg0->f4C, arg0->f50, arg0->f54))
     {
       return IzFileBase_Fail(arg0, 3);
@@ -407,7 +407,7 @@ s32 IzFileBase_DoRead(IzFileBase *arg0)
     arg0->f54 = size - pos;
   }
   (arg0->f38)++;
-  cmd3 = lbl_80439458;
+  cmd3 = IzFileBase_DoRead_pmfSeek;
   if (!IzFileBase_CallOp(arg0, (&cmd3), arg0->f48, arg0->f4C, arg0->f50, arg0->f54))
   {
     return IzFileBase_Fail(arg0, 3);
@@ -416,7 +416,7 @@ s32 IzFileBase_DoRead(IzFileBase *arg0)
   three:
   arg0->f38 = state + 1;
 
-  cmd4 = lbl_80439464;
+  cmd4 = IzFileBase_DoRead_pmfRead;
   if (!IzFileBase_CallOp(arg0, (&cmd4), arg0->f48, arg0->f4C, arg0->f50, arg0->f54))
   {
     return IzFileBase_Fail(arg0, 3);
@@ -441,12 +441,12 @@ if(state==6)return 1;
 return IzFileBase_Fail(arg0,1);
 zero:
 if(arg0->f16==0) {arg0->f38=state+1;
-cmd1=lbl_80439470;
+cmd1=IzFileBase_DoLoad_pmfOpen;
 if(!IzFileBase_CallOp(arg0,(&cmd1),arg0->f48,arg0->f4C,arg0->f50,arg0->f54))return IzFileBase_Fail(arg0,3);return 0;}
 one:
 arg0->f38=1;
 if(arg0->f28<0) {arg0->f38=2;
-cmd2=lbl_8043947C;
+cmd2=IzFileBase_DoLoad_pmfGetSize;
 if(!IzFileBase_CallOp(arg0,(&cmd2),arg0->f48,arg0->f4C,arg0->f50,arg0->f54))return IzFileBase_Fail(arg0,3);return 0;}
 two:
 size=((u32)arg0->f28);
@@ -468,11 +468,11 @@ if(!arg0->f24){IzWarning((u8 *)lbl_803DA160.bufAlloc);return IzFileBase_Fail(arg
 arg0->f38++;
 four:
 arg0->f38++;
-cmd3=lbl_80439488;
+cmd3=IzFileBase_DoLoad_pmfSeek;
 if(!IzFileBase_CallOp(arg0,(&cmd3),arg0->f48,arg0->f4C,arg0->f50,arg0->f54))return IzFileBase_Fail(arg0,3);return 0;
 five:
 arg0->f38=state+1;
-cmd4=lbl_80439494;
+cmd4=IzFileBase_DoLoad_pmfRead;
 if(!IzFileBase_CallOp(arg0,(&cmd4),arg0->f48,arg0->f24,arg0->f50,arg0->f54))return IzFileBase_Fail(arg0,3);return 0;
 }
 
@@ -496,7 +496,7 @@ s32 IzFileBase_DoLoadStream(IzFileBase *arg0) {
 zero:
  if(arg0->f16==0) {
  arg0->f38=state+1;
- cmd1=lbl_804394A0;
+ cmd1=IzFileBase_DoLoadStream_pmfOpen;
  if(!IzFileBase_CallOp(arg0,(&cmd1),0,0,0,0)) return IzFileBase_Fail(arg0,3);
  return 0;
  }
@@ -504,7 +504,7 @@ one:
  arg0->f38=1;
  if(arg0->f28<0) {
  arg0->f38=2;
- cmd2=lbl_804394AC;
+ cmd2=IzFileBase_DoLoadStream_pmfGetSize;
  if(!IzFileBase_CallOp(arg0,(&cmd2),0,0,0,0)) return IzFileBase_Fail(arg0,3);
  return 0;
  }
@@ -519,21 +519,21 @@ two:
  obj->f8=arg0->f54;
  obj->fC=(void *)arg0->f48;
  arg0->f38++;
- cmd3=lbl_804394B8;
+ cmd3=IzFileBase_DoLoadStream_pmfSeek;
  if(!IzFileBase_CallOp(arg0,(&cmd3),0,0,0,0)) return IzFileBase_Fail(arg0,3);
  return 0;
 three:
  arg0->f38++;
- cmd4=lbl_804394C4;
+ cmd4=IzFileBase_DoLoadStream_pmfReadStream;
  if(!IzFileBase_CallOp(arg0,(&cmd4),0,0,0,0)) return IzFileBase_Fail(arg0,3);
  return 0;
 }
 #pragma global_optimizer reset
 
-s32 fn_8037B410(IzFileBase *arg0) {
+s32 IzFileBase_DoSlot14(IzFileBase *arg0) {
     /* Cmd12: file-scope type */
-    extern Cmd12 lbl_804394D0;
-    extern Cmd12 lbl_804394DC;
+    extern Cmd12 IzFileBase_DoSlot14_pmfSlot14;
+    extern Cmd12 IzFileBase_DoSlot14_pmfSlot20;
     s32 IzFileBase_CallOp(void *, StreamCmdHead *, s32, s32, s32, s32);
     Cmd12 cmd1;
     Cmd12 cmd2;
@@ -550,14 +550,14 @@ s32 fn_8037B410(IzFileBase *arg0) {
     }
 state0:
     arg0->f38++;
-    cmd1 = lbl_804394D0;
+    cmd1 = IzFileBase_DoSlot14_pmfSlot14;
     if (IzFileBase_CallOp(arg0, (&cmd1), arg0->f48, arg0->f4C, arg0->f50, arg0->f54) == 0) {
         return IzFileBase_Fail(arg0, 3);
     }
     return 0;
 state1:
     arg0->f38 = 2;
-    cmd2 = lbl_804394DC;
+    cmd2 = IzFileBase_DoSlot14_pmfSlot20;
     if (IzFileBase_CallOp(arg0, (&cmd2), arg0->f48, arg0->f4C, arg0->f50, arg0->f54) == 0) {
         return IzFileBase_Fail(arg0, 3);
     }
@@ -566,8 +566,8 @@ state1:
 
 s32 IzFileBase_DoOpenSync(IzFileBase *arg0) {
  s32 IzFileBase_CallOp(void *,StreamCmdHead *,s32,s32,s32,s32);
- extern Cmd12 lbl_804394E8;
- extern Cmd12 lbl_804394F4;
+ extern Cmd12 IzFileBase_DoOpenSync_pmfOpenSync;
+ extern Cmd12 IzFileBase_DoOpenSync_pmfGetSizeSync;
  Cmd12 cmd1;
  Cmd12 cmd2;
  s32 state=arg0->f38;
@@ -579,13 +579,13 @@ zero:
  if(arg0->f28>=0) return 1;
  if(arg0->f16==0){
  arg0->f38=state+1;
- cmd1=lbl_804394E8;
+ cmd1=IzFileBase_DoOpenSync_pmfOpenSync;
  if(IzFileBase_CallOp(arg0,(&cmd1),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return IzFileBase_Fail(arg0,3);
  return 0;
  }
 one:
  arg0->f38=2;
- cmd2=lbl_804394F4;
+ cmd2=IzFileBase_DoOpenSync_pmfGetSizeSync;
  if(IzFileBase_CallOp(arg0,(&cmd2),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return IzFileBase_Fail(arg0,3);
  return 0;
 }
@@ -596,12 +596,12 @@ Cmd12 cmd1,cmd2,cmd3,cmd4;
 switch(arg0->f38){case 0:goto state0;case 1:goto state1;case 2:goto state2;case 3:goto state3;case 4:return 1;default:return IzFileBase_Fail(arg0,1);}
 state0:if(arg0->f16==0){
 arg0->f38++;
-cmd1=lbl_80439500;
+cmd1=IzFileBase_DoReadSync_pmfOpenSync;
 if(IzFileBase_CallOp(arg0,(&cmd1),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0)return IzFileBase_Fail(arg0,3);return 0;}
 state1:arg0->f38=1;
 if(((s32)arg0->f28)<0){
 arg0->f38=2;
-cmd2=lbl_8043950C;
+cmd2=IzFileBase_DoReadSync_pmfGetSizeSync;
 if(IzFileBase_CallOp(arg0,(&cmd2),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0)return IzFileBase_Fail(arg0,3);return 0;}
 state2:arg0->f38=2;
 if(arg0->f50>=arg0->f28){IzWarning((u8 *)lbl_803DA160.badSeek);return IzFileBase_Fail(arg0,13);}
@@ -609,10 +609,10 @@ if(arg0->f54){
 if(arg0->f50+arg0->f54>arg0->f28){IzWarning((u8 *)lbl_803DA160.tooLarge);arg0->f54=arg0->f28-arg0->f50;}
 }else arg0->f54=arg0->f28-arg0->f50;
 arg0->f38++;
-cmd3=lbl_80439518;
+cmd3=IzFileBase_DoReadSync_pmfSeekSync;
 if(IzFileBase_CallOp(arg0,(&cmd3),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0)return IzFileBase_Fail(arg0,3);return 0;
 state3:arg0->f38++;
-cmd4=lbl_80439524;
+cmd4=IzFileBase_DoReadSync_pmfReadSync;
 if(IzFileBase_CallOp(arg0,(&cmd4),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0)return IzFileBase_Fail(arg0,3);return 0;
 }
 
@@ -637,7 +637,7 @@ s32 IzFileBase_DoLoadSync(IzFileBase *arg0) {
 zero:
  if(arg0->f16==0) {
  arg0->f38=state+1;
- a=lbl_80439530;
+ a=IzFileBase_DoLoadSync_pmfOpenSync;
  if(IzFileBase_CallOp(arg0,(&a),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return IzFileBase_Fail(arg0,3);
  return 0;
  }
@@ -645,7 +645,7 @@ one:
  arg0->f38=1;
  if(arg0->f28<0) {
  arg0->f38=2;
- b=lbl_8043953C;
+ b=IzFileBase_DoLoadSync_pmfGetSizeSync;
  if(IzFileBase_CallOp(arg0,(&b),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return IzFileBase_Fail(arg0,3);
  return 0;
  }
@@ -678,20 +678,20 @@ three:
  arg0->f38++;
 four:
  arg0->f38++;
- c=lbl_80439548;
+ c=IzFileBase_DoLoadSync_pmfSeekSync;
  if(IzFileBase_CallOp(arg0,(&c),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return IzFileBase_Fail(arg0,3);
  return 0;
 five:
  arg0->f38=state+1;
- d=lbl_80439554;
+ d=IzFileBase_DoLoadSync_pmfReadSync;
  if(IzFileBase_CallOp(arg0,(&d),arg0->f48,arg0->f24,arg0->f50,arg0->f54)==0) return IzFileBase_Fail(arg0,3);
  return 0;
 }
 
-s32 fn_8037BC18(IzFileBase *arg0) {
+s32 IzFileBase_DoSlot30(IzFileBase *arg0) {
     /* Cmd12: file-scope type */
-    extern Cmd12 lbl_80439560;
-    extern Cmd12 lbl_8043956C;
+    extern Cmd12 IzFileBase_DoSlot30_pmfSlot30;
+    extern Cmd12 IzFileBase_DoSlot30_pmfSlot3C;
     s32 IzFileBase_CallOp(void *, StreamCmdHead *, s32, s32, s32, s32);
     Cmd12 cmd1;
     Cmd12 cmd2;
@@ -708,14 +708,14 @@ s32 fn_8037BC18(IzFileBase *arg0) {
     }
 state0:
     arg0->f38++;
-    cmd1 = lbl_80439560;
+    cmd1 = IzFileBase_DoSlot30_pmfSlot30;
     if (IzFileBase_CallOp(arg0, (&cmd1), arg0->f48, arg0->f4C, arg0->f50, arg0->f54) == 0) {
         return IzFileBase_Fail(arg0, 3);
     }
     return 0;
 state1:
     arg0->f38 = 2;
-    cmd2 = lbl_8043956C;
+    cmd2 = IzFileBase_DoSlot30_pmfSlot3C;
     if (IzFileBase_CallOp(arg0, (&cmd2), arg0->f48, arg0->f4C, arg0->f50, arg0->f54) == 0) {
         return IzFileBase_Fail(arg0, 3);
     }
@@ -811,17 +811,17 @@ const StreamMsgs8037A490 lbl_803DA160 = {
     "read request size is too large. limited to file-end.", "File buffer alloc fail."
 };
 
-Cmd12 lbl_80439560 = { 0, 0x30, 0x10 };
-Cmd12 lbl_8043956C = { 0, 0x3C, 0x10 };
+Cmd12 IzFileBase_DoSlot30_pmfSlot30 = { 0, 0x30, 0x10 };
+Cmd12 IzFileBase_DoSlot30_pmfSlot3C = { 0, 0x3C, 0x10 };
 Cmd12 IzFileBase_opOpen = { 0, -1, (s32) IzFileBase_DoOpen };
 Cmd12 IzFileBase_opRead = { 0, -1, (s32) IzFileBase_DoRead };
 Cmd12 IzFileBase_opLoad = { 0, -1, (s32) IzFileBase_DoLoad };
 Cmd12 IzFileBase_opLoadStream = { 0, -1, (s32) IzFileBase_DoLoadStream };
-Cmd12 lbl_804395A8 = { 0, -1, (s32) fn_8037B410 };
+Cmd12 IzFileBase_opSlot14 = { 0, -1, (s32) IzFileBase_DoSlot14 };
 Cmd12 IzFileBase_opOpenSync = { 0, -1, (s32) IzFileBase_DoOpenSync };
 Cmd12 IzFileBase_opReadSync = { 0, -1, (s32) IzFileBase_DoReadSync };
 Cmd12 IzFileBase_opLoadSync = { 0, -1, (s32) IzFileBase_DoLoadSync };
-Cmd12 lbl_804395D8 = { 0, -1, (s32) fn_8037BC18 };
+Cmd12 IzFileBase_opSlot30 = { 0, -1, (s32) IzFileBase_DoSlot30 };
 void *IzFileBase_vtbl[21] = {
     0, 0, &IzFileBase_dtor, 0,
     0, 0, 0, 0,

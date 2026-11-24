@@ -110,7 +110,7 @@ typedef struct T8020923C_temp_r3 { T8020923C_temp_r3_MEMBERS } T8020923C_temp_r3
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S802065C0 { S802065C0_MEMBERS } S802065C0;
-/* Obj8040A770: vtable lbl_8040A770 (auto/text_80205688.c) */
+/* Obj8040A770: vtable AdvMessage_CmdStart_pmf (auto/text_80205688.c) */
 #define Obj8040A770_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -142,7 +142,7 @@ typedef struct S802065C0 { S802065C0_MEMBERS } S802065C0;
     s32 f108; \
     s32 f10C;
 typedef struct Obj8040A770 { Obj8040A770_MEMBERS } Obj8040A770;
-/* Obj8040A788: vtable lbl_8040A788 (auto/text_80205688.c) */
+/* Obj8040A788: vtable AdvMessage_CmdLoadHsl_pmf (auto/text_80205688.c) */
 #define Obj8040A788_MEMBERS \
     u8 p0[0x38]; \
     void *f38; \
@@ -153,7 +153,7 @@ typedef struct Obj8040A770 { Obj8040A770_MEMBERS } Obj8040A770;
     u8 pB4[0x20]; \
     s32 fD4;
 typedef struct Obj8040A788 { Obj8040A788_MEMBERS } Obj8040A788;
-/* Obj8040A794: vtable lbl_8040A794 (auto/text_80205688.c) */
+/* Obj8040A794: vtable AdvMessage_CmdDisplay_pmf (auto/text_80205688.c) */
 #define Obj8040A794_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -168,7 +168,7 @@ typedef struct Obj8040A788 { Obj8040A788_MEMBERS } Obj8040A788;
     u8 p98[0x4]; \
     f32 f9C;
 typedef struct Obj8040A794 { Obj8040A794_MEMBERS } Obj8040A794;
-/* Obj8040A7A0: vtable lbl_8040A7A0 (auto/text_80205688.c) */
+/* Obj8040A7A0: vtable AdvMessage_CmdPrint_pmf (auto/text_80205688.c) */
 #define Obj8040A7A0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -201,7 +201,7 @@ typedef struct Obj8040A794 { Obj8040A794_MEMBERS } Obj8040A794;
     s32 f10C; \
     s32 f110;
 typedef struct Obj8040A7A0 { Obj8040A7A0_MEMBERS } Obj8040A7A0;
-/* Obj8040A7AC: vtable lbl_8040A7AC (auto/text_80205688.c) */
+/* Obj8040A7AC: vtable AdvMessage_CmdLips_pmf (auto/text_80205688.c) */
 #define Obj8040A7AC_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -214,7 +214,7 @@ typedef struct Obj8040A7A0 { Obj8040A7A0_MEMBERS } Obj8040A7A0;
     u8 pA0[0x4]; \
     struct Obj8040A7AC_fA4 *fA4;
 typedef struct Obj8040A7AC { Obj8040A7AC_MEMBERS } Obj8040A7AC;
-/* Obj8040A7B8: vtable lbl_8040A7B8 (auto/text_80205688.c) */
+/* Obj8040A7B8: vtable AdvMessage_CmdVoice_pmf (auto/text_80205688.c) */
 #define Obj8040A7B8_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -310,13 +310,13 @@ struct T_80205688_25 { T_80205688_25_MEMBERS };
 extern void *AdvMessage_ResSetTable[];
 extern void *AdvMessage_CommandTable[];
 extern void *AdvMessage_vtbl[];
-extern void *lbl_8040A770[];
-extern void *lbl_8040A77C[];
-extern void *lbl_8040A788[];
-extern void *lbl_8040A794[];
-extern void *lbl_8040A7A0[];
-extern void *lbl_8040A7AC[];
-extern void *lbl_8040A7B8[];
+extern void *AdvMessage_CmdStart_pmf[];
+extern void *AdvMessage_CmdStop_pmf[];
+extern void *AdvMessage_CmdLoadHsl_pmf[];
+extern void *AdvMessage_CmdDisplay_pmf[];
+extern void *AdvMessage_CmdPrint_pmf[];
+extern void *AdvMessage_CmdLips_pmf[];
+extern void *AdvMessage_CmdVoice_pmf[];
 #pragma readonly_strings on
 extern const char *lbl_8056F568 = "FaceEffect";
 extern const char *lbl_8056F56C = "Effect";
@@ -331,7 +331,7 @@ typedef struct StringNode { s32 unk0, unk4; void *str; s32 unkC, unk10; } String
 M2C_UNK GnkMainHeapFree(void *, s32);
 M2C_UNK GnkMsStopVoice(s32);
 /* a class derived from GnkTask (not identified) with a first own virtual at slot 12 */
-struct ScriptObject : Obj803DFE00V {
+struct ScriptObject : GnkTaskV {
     virtual void m12(void *, const u8 *);
 };
 extern T_lbl_8043B210 gGnkSequenceParam;
@@ -384,7 +384,7 @@ typedef struct T_AdvMessage_dtor_arg0 {
     struct ScriptObject *fB4;
     void *fB8;
     void *fBC;
-    Obj803DFE00V *fC0;
+    GnkTaskV *fC0;
     u8 pC4[0x4];
     s32 fC8;
     u8 pCC[0x34];
@@ -504,7 +504,7 @@ void AdvMessage_Init(Obj8040A770 *arg0) {
 
 void AdvMessage_Release(T_AdvMessage_dtor_arg0 *arg0) {
     ScriptObject *p;
-    Obj803DFE00V *owned;
+    GnkTaskV *owned;
     p=arg0->fA4;
     if(p) { p->m800074F8(); arg0->fA4=0; }
     p=arg0->fA8;
@@ -1485,13 +1485,13 @@ break;
     (void) p29; (void) i28; (void) i24; (void) i27; (void) i23; (void) i26; (void) i31;
 }
 void *AdvMessage_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvMessage_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvMessage_Phase2Pre, (void *)IzTask_Phase2Post, (void *)AdvMessage_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)AdvMessage_SaveHsl, (void *)MrsUnit_PrintStatus };
-void *lbl_8040A770[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_CmdStart };
-void *lbl_8040A77C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_CmdStop };
-void *lbl_8040A788[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_CmdLoadHsl };
-void *lbl_8040A794[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_CmdDisplay };
-void *lbl_8040A7A0[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_CmdPrint };
-void *lbl_8040A7AC[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_CmdLips };
-void *lbl_8040A7B8[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_CmdVoice, (void *)0x00000000 };
+void *AdvMessage_CmdStart_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_CmdStart };
+void *AdvMessage_CmdStop_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_CmdStop };
+void *AdvMessage_CmdLoadHsl_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_CmdLoadHsl };
+void *AdvMessage_CmdDisplay_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_CmdDisplay };
+void *AdvMessage_CmdPrint_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_CmdPrint };
+void *AdvMessage_CmdLips_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_CmdLips };
+void *AdvMessage_CmdVoice_pmf[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvMessage_CmdVoice, (void *)0x00000000 };
 
 void AdvMessage_CmdVoice(Obj8040A7B8 *arg0) {
  s32 GnkMsPlayVoiceById(s32,s32,s32); void GnkMsPauseVoice(s32,s32); s32 GnkMsIsVoicePlaying(s32); s32 GnkMsIsVoicePlayEnd(s32);
@@ -1583,7 +1583,7 @@ typedef struct T_AdvSetFaceEffect_f40 {
 } T_AdvSetFaceEffect_f40;
 s32 AdvSetFaceEffect(T_AdvSetFaceEffect_self *arg0,s32 arg1) {
  M2C_UNK GnkTagErrorf(void*,const u8*,...);
- s32 AbkData_GetChunkCount(s32); u32 fn_8001FEB8(s32,s32);
+ s32 AbkData_GetChunkCount(s32); u32 AbkData_GetChunkId(s32,s32);
  T_AdvSetFaceEffect_f40 *MrsResList_FindResource(s32,s32); s32 MrsResSlot_Command0(s32,s32);
  M2C_UNK MrsResSlot_Command1(s32,s32,s32*);
  void IzHslNode_Init(Pair*); void IzHsl_GetRoot(Pair*,s32);
@@ -1633,7 +1633,7 @@ s32 AdvSetFaceEffect(T_AdvSetFaceEffect_self *arg0,s32 arg1) {
  p=(T8020923C_temp_r3 *)MrsResList_FindResource(self->fA4->f40,2)->f38;
  if(p->f4&0x20000000)script=p->f34;else script=0;
  count=AbkData_GetChunkCount(script);
- for(i=0;i<count;i++)if(id==fn_8001FEB8(script,i))break;
+ for(i=0;i<count;i++)if(id==AbkData_GetChunkId(script,i))break;
  if(i==count)GnkTagErrorf(self,lbl_803C92E8.s8D,self->fF0);
  else {
  change=1;
@@ -1703,13 +1703,13 @@ typedef struct Entry80209288 {
 typedef struct Vec3Words { u32 w[sizeof(Vec3) / 4]; } Vec3Words; /* Vec3 as words: C++ would copy it member by member */
 extern Vec3Words lbl_803C9750;
 void AdvMessage_SInit(void) {
-    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[0].pos = *(Vec3Words *)((u8 *)lbl_8040A770);
-    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[1].pos = *(Vec3Words *)((u8 *)lbl_8040A77C);
-    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[2].pos = *(Vec3Words *)((u8 *)lbl_8040A788);
-    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[3].pos = *(Vec3Words *)((u8 *)lbl_8040A794);
-    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[4].pos = *(Vec3Words *)((u8 *)lbl_8040A7A0);
-    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[5].pos = *(Vec3Words *)((u8 *)lbl_8040A7AC);
-    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[6].pos = *(Vec3Words *)((u8 *)lbl_8040A7B8);
+    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[0].pos = *(Vec3Words *)((u8 *)AdvMessage_CmdStart_pmf);
+    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[1].pos = *(Vec3Words *)((u8 *)AdvMessage_CmdStop_pmf);
+    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[2].pos = *(Vec3Words *)((u8 *)AdvMessage_CmdLoadHsl_pmf);
+    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[3].pos = *(Vec3Words *)((u8 *)AdvMessage_CmdDisplay_pmf);
+    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[4].pos = *(Vec3Words *)((u8 *)AdvMessage_CmdPrint_pmf);
+    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[5].pos = *(Vec3Words *)((u8 *)AdvMessage_CmdLips_pmf);
+    *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[6].pos = *(Vec3Words *)((u8 *)AdvMessage_CmdVoice_pmf);
     *(Vec3Words *)&((Entry80209288 *)((M2C_UNK *)AdvMessage_CommandTable))[7].pos = *&lbl_803C9750;
 }
 

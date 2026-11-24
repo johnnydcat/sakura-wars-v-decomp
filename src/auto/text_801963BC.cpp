@@ -250,7 +250,7 @@ struct VtStageUnit {
 };
 
 static inline void ActorBegin96AF4(VtStageUnit *p) { p->v16(); }
-static inline void ActorDelete96AF4(Obj803DFE00V *p) { p->m803ABC68(); }
+static inline void ActorDelete96AF4(GnkTaskV *p) { p->m803ABC68(); }
 
 struct VtHitActor {
     u8 pad[0x10];
@@ -590,7 +590,7 @@ if((s32)actor->f3B4==3 && gSlgRoot->f64 && !arg0->f64){
 if(actor->fAC&4)sound=-1;else if(actor->f3B8==3)sound=0x992;else sound=actor->f238_p->f278;
 if(sound>=0){SlgMovie_LoadStart(gSlgRoot->f64,sound,0,-1.0f);arg0->f64=1;}}}
 if((void *)arg0->f4C->f39C){
-p=(HyObject *)arg0->f68;if(p){ActorDelete96AF4((Obj803DFE00V *)p);arg0->f68=0;}
+p=(HyObject *)arg0->f68;if(p){ActorDelete96AF4((GnkTaskV *)p);arg0->f68=0;}
 p=(HyObject *)GnkNew(0x150);if(p)p=(HyObject *)HyObject_ctor(p);arg0->f68=p;
 if(p){vObj80406E20 = (SlgUnit *)arg0->f4C; resource=(Obj80406E20_f398 *)vObj80406E20->f39C;if(resource)HyObject_SetModel(p,resource->f0);}
 }

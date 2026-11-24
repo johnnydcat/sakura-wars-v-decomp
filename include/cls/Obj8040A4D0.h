@@ -4,7 +4,7 @@
 typedef struct Obj8040A4D0_f38 { s32 hi; s32 lo; } Obj8040A4D0_f38;
 /* Obj8040A4D0_f1158: one (s16, s16) pair AdvLogWin_CmdLoadHsl reads from the HSL list */
 typedef struct Obj8040A4D0_f1158 { s16 f0; s16 f2; } Obj8040A4D0_f1158;
-/* Obj8040A4D0: vtable lbl_8040A4D0 (auto/text_80202280.cpp) */
+/* Obj8040A4D0: vtable AdvLogWin_CmdLoadHsl_pmf (auto/text_80202280.cpp) */
 #define Obj8040A4D0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

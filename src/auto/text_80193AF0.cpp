@@ -315,7 +315,7 @@ static void fn_80197728(SlgUnitStateEndTurn *arg0) {
     SlgUnit_DeleteAbk(((s32)arg0->f4C), 0x2A94);
 }
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 

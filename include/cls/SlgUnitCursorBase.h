@@ -45,7 +45,7 @@ typedef struct Obj80406768_fBC {
     f32 fE0; \
     f32 fE4;
 typedef struct SlgUnitCursorBase { Obj80406768_MEMBERS } SlgUnitCursorBase;
-/* Obj804068F0: vtable lbl_804068F0 (auto/text_801AE04C.c); ctor/dtor fn_801AEE0C; base SlgUnitCursorBase */
+/* Obj804068F0: vtable Obj804068F0_vtbl (auto/text_801AE04C.c); ctor/dtor Obj804068F0_ctor; base SlgUnitCursorBase */
 #define Obj804068F0_MEMBERS \
     Obj80406768_MEMBERS
 typedef struct Obj804068F0 { Obj804068F0_MEMBERS } Obj804068F0;
@@ -53,7 +53,7 @@ typedef struct Obj804068F0 { Obj804068F0_MEMBERS } Obj804068F0;
 #define Obj80406990_MEMBERS \
     Obj80406768_MEMBERS
 typedef struct SlgCursorCoop { Obj80406990_MEMBERS } SlgCursorCoop;
-/* Obj80406A30: vtable lbl_80406A30 (auto/text_801AE04C.c); ctor/dtor fn_801AE04C; base SlgUnitCursorBase */
+/* Obj80406A30: vtable Obj80406A30_vtbl (auto/text_801AE04C.c); ctor/dtor Obj80406A30_ctor; base SlgUnitCursorBase */
 #define Obj80406A30_MEMBERS \
     Obj80406768_MEMBERS \
     f32 fE8;

@@ -20,7 +20,7 @@ extern "C" {
     void *f34; \
     u8 p38[0x10]; \
     void * *f48; \
-    struct Obj803DF4E0V * f4C;
+    struct IzBaseV * f4C;
 typedef struct SlgBs1 { Obj80403530_MEMBERS } SlgBs1;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF90 T_lbl_8056FF90;
@@ -368,7 +368,7 @@ s32 SlgBs1_Load(SlgBs1 *arg0, u32 *arg1) {
     SlgEvent_SwapScriptHeader(gSlgMain ? gSlgMain->f98 : NULL, GnuChunk_GetChild(list, 3));
     p = GnkNew(0x7C);
     if (p) p = GnuGro3_ctor(p, 0, 0);
-    arg0->f4C = (Obj803DF4E0V *)p;
+    arg0->f4C = (IzBaseV *)p;
     if (p == NULL) goto fail;
     arg1 = (u32 *)GnuChunk_GetChild((s32)arg1, 6);
     if (!GnuGro3_Setup(arg0->f4C, (void *)GnuChunk_GetChild(list, 0), (s32)arg1)) goto fail;
@@ -388,9 +388,9 @@ fail:
 }
 
 void SlgBs1_Release(SlgBs1 *arg0) {
-    Obj803DF4E0V *owned;
+    IzBaseV *owned;
 
-    owned = *((Obj803DF4E0V**)arg0->f48);
+    owned = *((IzBaseV**)arg0->f48);
     if (owned != NULL) {
         delete owned;
         *arg0->f48 = NULL;
@@ -402,13 +402,13 @@ void SlgBs1_Release(SlgBs1 *arg0) {
     }
 }
 
-s32 fn_80168D1C(void *arg0) {
+s32 SlgBs1_GetScriptChunk2(void *arg0) {
     M2C_UNK GnuChunk_GetChild(s32, M2C_UNK);
     extern T_lbl_8056FF90 *gSlgMemFixArea;
     return GnuChunk_GetChild(gSlgMemFixArea->f8, 2);
 }
 
-void fn_80168D2C(void) {
+void SlgBs1_GetScriptChunk3(void) {
     M2C_UNK GnuChunk_GetChild(s32, M2C_UNK);
     extern T_lbl_8056FF90 *gSlgMemFixArea;
 

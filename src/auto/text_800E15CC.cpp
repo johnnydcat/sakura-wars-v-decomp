@@ -29,7 +29,7 @@ typedef struct SysWpadCheck {
     s32 f38;
     s32 f3C;
     s32 f40;
-    Obj803DFE00V *f44;
+    GnkTaskV *f44;
     f32 f48;
     f32 f4C;
     f32 f50;
@@ -135,7 +135,7 @@ void *SysWpadCheck_ctor(SysWpadCheck *arg0, s32 arg1, s32 arg2) {
 
 void *SysWpadCheck_dtor(SysWpadCheck *arg0, s32 arg1) {
 f32 value;
-Obj803DFE00V *obj;
+GnkTaskV *obj;
 if(arg0 != NULL) {
 arg0->f10=((u8 *)SysWpadCheck_vtbl);
 if(arg0->f44!=NULL) {
@@ -160,9 +160,9 @@ void SysWpadCheck_Phase2Pre(SysWpadCheck *arg0) {
     void GnkMsPauseVoice(s32, s32);
     void GnkMsSetVoiceVolume(s32, f32);
     s32 GnkMsGetVoiceVolume(s32);
-    void fn_80011D78(void);
+    void GnkMsSystemResumeMovie(void);
     s32 GnkMsPauseMovie(s32);
-    void fn_80011D94(void);
+    void GnkMsSystemPauseMovie(void);
     void GnkMsPauseAllSounds(s32);
     void *GnkTask_New(s32);
     u32 GnkHbmIsEnabled(void);
@@ -188,9 +188,9 @@ void SysWpadCheck_Phase2Pre(SysWpadCheck *arg0) {
     u32 sp8;
     s32 r;
     f32 f, f31;
-    Obj803DFE00V *p;
+    GnkTaskV *p;
     AxManager *ax;
-    Obj803DFE00V *q;
+    GnkTaskV *q;
     u32 flags;
     T_SysWpadCheck_Phase2Pre_fp *fp;
 
@@ -214,10 +214,10 @@ void SysWpadCheck_Phase2Pre(SysWpadCheck *arg0) {
             p->m800074F8();
             arg0->f44 = 0;
         }
-        q = (Obj803DFE00V *)GnkTask_New(0xC8);
+        q = (GnkTaskV *)GnkTask_New(0xC8);
         p = q;
         if (q != NULL) {
-            p = (Obj803DFE00V *)SysCaution_ctor(q, (s32) arg0, (s32) lbl_803BA740.s0, (s32) (lbl_803BA740.sF), GnkGetMainHeap());
+            p = (GnkTaskV *)SysCaution_ctor(q, (s32) arg0, (s32) lbl_803BA740.s0, (s32) (lbl_803BA740.sF), GnkGetMainHeap());
         }
         arg0->f44 = p;
         arg0->f34 = 3;
@@ -230,7 +230,7 @@ void SysWpadCheck_Phase2Pre(SysWpadCheck *arg0) {
             fp->f18 = fp->f18 | 0x0EF08000;
         }
         GnkMsPauseMovie(1);
-        fn_80011D94();
+        GnkMsSystemPauseMovie();
         switch ((u32) arg0->f38) {
         case 0:
             AdvSystemPause();
@@ -240,11 +240,11 @@ void SysWpadCheck_Phase2Pre(SysWpadCheck *arg0) {
             break;
         case 1:
             AdvSystemPause();
-            p = (Obj803DFE00V *)gSlgRoot->f5C;
+            p = (GnkTaskV *)gSlgRoot->f5C;
             if (p != NULL) p->f18 = p->f18 | 0x0EF08000;
-            p = (Obj803DFE00V *)gSlgRoot->f64;
+            p = (GnkTaskV *)gSlgRoot->f64;
             if (p != NULL) p->f18 = p->f18 | 0x0EF08000;
-            p = (Obj803DFE00V *)ScrSystem_Get();
+            p = (GnkTaskV *)ScrSystem_Get();
             p->f18 = p->f18 | 0x0EF08000;
             break;
         }
@@ -260,7 +260,7 @@ void SysWpadCheck_Phase2Pre(SysWpadCheck *arg0) {
         arg0->f50 = f;
         GnkMsSetVoiceVolume(0, 0.0f);
         GnkMsSetVoiceVolume(1, 0.0f);
-        p = (Obj803DFE00V *)GetInstance__Q44nw4r3snd6detail9AxManagerFv();
+        p = (GnkTaskV *)GetInstance__Q44nw4r3snd6detail9AxManagerFv();
         SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(p, 0x1E, 0.0f);
         GnkMsPauseVoice(0, 1);
         GnkMsPauseVoice(1, 1);
@@ -276,7 +276,7 @@ void SysWpadCheck_Phase2Pre(SysWpadCheck *arg0) {
             fp->f18 = fp->f18 & 0xF10F7FFF;
         }
         GnkMsPauseMovie(0);
-        fn_80011D78();
+        GnkMsSystemResumeMovie();
         switch ((u32) arg0->f38) {
         case 0:
             AdvSystemResume();
@@ -286,18 +286,18 @@ void SysWpadCheck_Phase2Pre(SysWpadCheck *arg0) {
             break;
         case 1:
             AdvSystemResume();
-            p = (Obj803DFE00V *)gSlgRoot->f5C;
+            p = (GnkTaskV *)gSlgRoot->f5C;
             if (p != NULL) p->f18 = p->f18 & 0xF10F7FFF;
-            p = (Obj803DFE00V *)gSlgRoot->f64;
+            p = (GnkTaskV *)gSlgRoot->f64;
             if (p != NULL) p->f18 = p->f18 & 0xF10F7FFF;
-            p = (Obj803DFE00V *)ScrSystem_Get();
+            p = (GnkTaskV *)ScrSystem_Get();
             p->f18 = p->f18 & 0xF10F7FFF;
             break;
         }
         GnkMsSetVoiceVolume(0, arg0->f48);
         GnkMsSetVoiceVolume(1, arg0->f4C);
         f31 = arg0->f50;
-        p = (Obj803DFE00V *)GetInstance__Q44nw4r3snd6detail9AxManagerFv();
+        p = (GnkTaskV *)GetInstance__Q44nw4r3snd6detail9AxManagerFv();
         SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(p, 0, f31);
         GnkMsPauseVoice(0, 0);
         GnkMsPauseVoice(1, 0);

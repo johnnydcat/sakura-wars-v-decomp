@@ -208,7 +208,7 @@ void *HyTexSurface_ctor(HyTexSurface *arg0, s32 arg1, s32 arg2) {
     }
     if (child->f4 & 0x40000000) {
         HyError(3, 0x24);
-        delete ((Obj803DF4E0V *)arg0->f3C);
+        delete ((IzBaseV *)arg0->f3C);
         arg0->f3C = 0;
         arg0->f4 |= 0x40000000;
         return arg0;
@@ -241,7 +241,7 @@ arg0->f3C= (s32)(child);
 if(!child){HyError(3,0x24);arg0->f4|=0x40000000;return arg0;}
 if(child->f4&0x40000000){
 HyError(3,0x24);
-delete ((Obj803DF4E0V *)arg0->f3C);
+delete ((IzBaseV *)arg0->f3C);
 arg0->f3C=0;
 arg0->f4|=0x40000000;return arg0;
 }
@@ -286,7 +286,7 @@ void *HyTexSurface_ctor3(HyTexSurface *arg0, s32 arg1) {
     }
     if (obj->f4 & 0x40000000) {
         HyError(3, 0x24);
-        delete ((Obj803DF4E0V *)arg0->f3C);
+        delete ((IzBaseV *)arg0->f3C);
         arg0->f3C = 0;
         arg0->f4 |= 0x40000000;
         return arg0;
@@ -308,7 +308,7 @@ void *HyTexSurface_dtor(HyTexSurface *arg0, s32 arg1) {
             count = ref->f38 - 1;
             ref->f38 = count;
             if (count <= 0) {
-                delete ((Obj803DF4E0V *)arg0->f3C);
+                delete ((IzBaseV *)arg0->f3C);
             }
             arg0->f3C = 0;
         }
@@ -436,7 +436,7 @@ void *HyTexture_ctor(HyTexture *arg0,T_fn_80370FFC_arg1 *arg1,s32 arg2){
  if(!obj){HyError(3,0x21);arg0->f4|=0x40000000;return arg0;}
  if(obj->f4&0x40000000){
  HyError(3,0x24);
- delete (Obj803DF4E0V*)*p;
+ delete (IzBaseV*)*p;
  *p=0;
  arg0->f4|=0x40000000;return arg0;
  }
@@ -500,7 +500,7 @@ void *HyTexture_ctor3(HyTexture *arg0,T_fn_8037158C_arg1 *arg1){
  *p=obj;
  if(!obj){HyError(3,0x21);arg0->f4|=0x40000000;return arg0;}
  if(obj->f4&0x40000000){
- HyError(3,0x24);delete (Obj803DF4E0V*)*p;*p=0;
+ HyError(3,0x24);delete (IzBaseV*)*p;*p=0;
  arg0->f4|=0x40000000;return arg0;
  }
  obj->f38++;
@@ -512,13 +512,13 @@ void *HyTexture_ctor3(HyTexture *arg0,T_fn_8037158C_arg1 *arg1){
 void *HyTexture_dtor(HyTexture *arg0, s32 arg1) {
     extern void * HyTexture_vtbl[];
     s32 i;
-    Obj803DF4E0V **p;
+    IzBaseV **p;
     s32 count;
 
     if (arg0 != NULL) {
         arg0->f10 = HyTexture_vtbl;
         if (arg0->f40 != 0) {
-            p = ((Obj803DF4E0V **)arg0->f44);
+            p = ((IzBaseV **)arg0->f44);
             for (i = 0; i < arg0->f3C; i++) {
                 if (*p != NULL) {
                     count = ((Vfn_803717DC_0 *)(*p))->f38 - 1;

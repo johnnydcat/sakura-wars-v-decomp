@@ -68,7 +68,7 @@ void *MrsBody_dtor(MrsBody *arg0, s32 arg1) {
 
 #pragma push
 void MrsBody_Release(MrsBody *arg0) {
-Obj803DFE00V *child=((Obj803DFE00V *)arg0->fB8);
+GnkTaskV *child=((GnkTaskV *)arg0->fB8);
 if(child) { delete child; arg0->fB8=(s32)NULL; }
 }
 #pragma pop

@@ -22,25 +22,25 @@ typedef struct DivCgData {
     struct DivCgData_f38 *f38;
     s32 f3C;
     s32 f40;
-    union { f32 f44; u8 *f44_1; struct S800AC6A4_tex **f44_2; };      /* textures */
+    union { f32 f44; u8 *f44_1; struct T_DivCg_Draw_tex **f44_2; };      /* textures */
     f32 f48;
     s32 f4C;
 } DivCgData;
-/* S800AC6A4_data: pointer type inferred from use (tinf): DivCg_Draw:data */
-#define S800AC6A4_data_MEMBERS \
+/* T_DivCg_Draw_data: pointer type inferred from use (tinf): DivCg_Draw:data */
+#define T_DivCg_Draw_data_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x4]; \
     s32 fC; \
     s32 f10;
-typedef struct S800AC6A4_data { S800AC6A4_data_MEMBERS } S800AC6A4_data;
-/* S800AC6A4_hdr: first parameter of pointer type inferred from use (tinf): DivCg_Draw:hdr, pointer type inferred from use (tinf): DivCg_Draw:s */
-#define S800AC6A4_hdr_MEMBERS \
+typedef struct T_DivCg_Draw_data { T_DivCg_Draw_data_MEMBERS } T_DivCg_Draw_data;
+/* T_DivCg_Draw_hdr: first parameter of pointer type inferred from use (tinf): DivCg_Draw:hdr, pointer type inferred from use (tinf): DivCg_Draw:s */
+#define T_DivCg_Draw_hdr_MEMBERS \
     u8 p0[0x2]; \
     s16 f2; \
     s32 f4;
-typedef struct S800AC6A4_hdr { S800AC6A4_hdr_MEMBERS } S800AC6A4_hdr;
-/* S800AC6A4_strip: pointer type inferred from use (tinf): DivCg_Draw:strip */
+typedef struct T_DivCg_Draw_hdr { T_DivCg_Draw_hdr_MEMBERS } T_DivCg_Draw_hdr;
+/* T_DivCg_Draw_strip: pointer type inferred from use (tinf): DivCg_Draw:strip */
 /* StripVtx: one vertex of a strip record (position, texture coordinates) */
 typedef struct StripVtx {
     f32 x;
@@ -48,7 +48,7 @@ typedef struct StripVtx {
     f32 u;
     f32 v;
 } StripVtx;
-typedef struct S800AC6A4_strip {
+typedef struct T_DivCg_Draw_strip {
     s32 f0;
     s32 f4;                     /* vertex count */
     u32 f8;
@@ -58,19 +58,19 @@ typedef struct S800AC6A4_strip {
     f32 f18;
     f32 f1C;
     StripVtx vtx[3];            /* f4 vertices */
-} S800AC6A4_strip;
-/* S800AC6A4_tex: a texture of the list DivCgData.f44 (its image header at 0x68: IzTexInfo_GetWidth = width, IzTexInfo_GetHeight = height) */
-typedef struct S800AC6A4_texhdr {
+} T_DivCg_Draw_strip;
+/* T_DivCg_Draw_tex: a texture of the list DivCgData.f44 (its image header at 0x68: IzTexInfo_GetWidth = width, IzTexInfo_GetHeight = height) */
+typedef struct T_DivCg_Draw_texhdr {
     u32 f0;
     u16 w;
     u16 h;
-} S800AC6A4_texhdr;
-typedef struct S800AC6A4_tex {
+} T_DivCg_Draw_texhdr;
+typedef struct T_DivCg_Draw_tex {
     u8 p0[0x68];
-    S800AC6A4_texhdr f68;
-} S800AC6A4_tex;
-/* S800AD508_arg1: pointer type inferred from use (tinf): DivCgData_Setup:arg1, DivCgData_Setup:data */
-typedef struct S800AD508_arg1 {
+    T_DivCg_Draw_texhdr f68;
+} T_DivCg_Draw_tex;
+/* T_DivCgData_Setup_arg1: pointer type inferred from use (tinf): DivCgData_Setup:arg1, DivCgData_Setup:data */
+typedef struct T_DivCgData_Setup_arg1 {
     u32 f0;
     u32 f4;
     u32 f8;
@@ -79,14 +79,14 @@ typedef struct S800AD508_arg1 {
     s32 f14;
     union { f32 f18; u32 f18_1; };
     union { f32 f1C; u32 f1C_1; };
-} S800AD508_arg1;
-/* S800AC6A4_strip: pointer type inferred from use (tinf): DivCgData_Setup:count, DivCgData_Setup:id, DivCgData_Setup:offset, DivCgData_Setup:record, DivCgData_Setup:v */
-/* S800AD508_group: pointer type inferred from use (tinf): DivCgData_Setup:group */
-#define S800AD508_group_MEMBERS \
+} T_DivCgData_Setup_arg1;
+/* T_DivCg_Draw_strip: pointer type inferred from use (tinf): DivCgData_Setup:count, DivCgData_Setup:id, DivCgData_Setup:offset, DivCgData_Setup:record, DivCgData_Setup:v */
+/* T_DivCgData_Setup_group: pointer type inferred from use (tinf): DivCgData_Setup:group */
+#define T_DivCgData_Setup_group_MEMBERS \
     u16 f0; \
     s16 f2; \
     u32 f4;
-typedef struct S800AD508_group { S800AD508_group_MEMBERS } S800AD508_group;
+typedef struct T_DivCgData_Setup_group { T_DivCgData_Setup_group_MEMBERS } T_DivCgData_Setup_group;
 /* S_SetColors_800AC6A4_p1: pointer type inferred from use (tinf): SetColors_800AC6A4:v, DivCg_Draw:v, DivCg_Draw:verts, DivCg_DrawGrid:arg5 */
 #define S_SetColors_800AC6A4_p1_MEMBERS \
     f32 f0; \
@@ -117,7 +117,7 @@ typedef struct S_SetColors_800AC6A4_p1 { S_SetColors_800AC6A4_p1_MEMBERS } S_Set
 /* pointee structs (pointer analysis, s58) */
 typedef struct DivCgData_f38 DivCgData_f38;
 typedef struct DivCg DivCg;
-typedef struct T_fn_800AD508_record T_fn_800AD508_record;
+typedef struct T_DivCgData_Setup_record T_DivCgData_Setup_record;
 #define DivCgData_f38_MEMBERS \
     u8 p0[0xC]; \
     s32 fC; \
@@ -126,7 +126,7 @@ typedef struct T_fn_800AD508_record T_fn_800AD508_record;
     f32 f18; \
     f32 f1C;
 struct DivCgData_f38 { DivCgData_f38_MEMBERS };
-#define T_fn_800AD508_record_MEMBERS \
+#define T_DivCgData_Setup_record_MEMBERS \
     u32 f0; \
     u32 f4; \
     u32 f8; \
@@ -136,17 +136,17 @@ struct DivCgData_f38 { DivCgData_f38_MEMBERS };
     f32 f18; \
     f32 f1C; \
     struct StripVtx f20[1]; /* f4 vertices */
-struct T_fn_800AD508_record { T_fn_800AD508_record_MEMBERS };
+struct T_DivCgData_Setup_record { T_DivCgData_Setup_record_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800AD508_record_2 T_fn_800AD508_record_2;
-#define T_fn_800AD508_record_2_MEMBERS \
+typedef struct T_DivCgData_Setup_record_2 T_DivCgData_Setup_record_2;
+#define T_DivCgData_Setup_record_2_MEMBERS \
     u8 p0[0x8]; \
     u64 f8; \
     u32 f10; \
     u32 f14; \
     u32 f18; \
     u32 f1C;
-struct T_fn_800AD508_record_2 { T_fn_800AD508_record_2_MEMBERS };
+struct T_DivCgData_Setup_record_2 { T_DivCgData_Setup_record_2_MEMBERS };
 extern const char lbl_803B9100[];
 extern void *DivCg_vtbl[];
 extern void *DivCgData_vtbl[];
@@ -267,7 +267,7 @@ return arg0;
 }
 #pragma cplusplus reset
 
-void DivCgData_Setup(DivCgData *, S800AD508_arg1 *);
+void DivCgData_Setup(DivCgData *, T_DivCgData_Setup_arg1 *);
 void *HyTexture_ctor(void *, s32, s32);
 void *GnkNew(s32);
 /* DivCgFile_800AC25C: the head of a loaded DivCg file (f8: byte-swapped offset of its strip data) */
@@ -286,7 +286,7 @@ extern "C" void DivCgData_Phase2Pre(DivCgData *arg0) {
     case 0:
         p = *(u8**)(&arg0->f34);
         { DivCgFile_800AC25C *file = (DivCgFile_800AC25C *)p; v = file->f8; }
-        DivCgData_Setup(arg0, (S800AD508_arg1 *)(p + ((v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24))));
+        DivCgData_Setup(arg0, (T_DivCgData_Setup_arg1 *)(p + ((v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24))));
         (arg0->f4C)++;
     case 1:
         v = *(u32*)(*(u8**)(&arg0->f3C) + 4);
@@ -313,12 +313,12 @@ extern "C" void DivCgData_Phase2Pre(DivCgData *arg0) {
 }
 #pragma cplusplus reset
 
-/* T_fn_800AC524_child: what child of DivCg_ctor points to */
-typedef struct T_fn_800AC524_child { u8 p0[0x10]; void (**f10)(void *); /* vtable */ } T_fn_800AC524_child;
+/* T_DivCg_ctor_child: what child of DivCg_ctor points to */
+typedef struct T_DivCg_ctor_child { u8 p0[0x10]; void (**f10)(void *); /* vtable */ } T_DivCg_ctor_child;
 void *DivCg_ctor(DivCg *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnuParts_ctor(void *);
 
-    T_fn_800AC524_child *child;
+    T_DivCg_ctor_child *child;
 
     GnuParts_ctor(arg0);
     arg0->f118 = arg2;
@@ -373,8 +373,8 @@ void fn_800AC630(DivCgData *arg0) {
 
 s32 IzTexInfo_GetWidth();
 s32 IzTexInfo_GetHeight();
-static inline u32 TexGetW_800AC6A4(S800AC6A4_tex *t) { return IzTexInfo_GetWidth(&t->f68); }
-static inline u32 TexGetH_800AC6A4(S800AC6A4_tex *t) { return IzTexInfo_GetHeight(&t->f68); }
+static inline u32 TexGetW_800AC6A4(T_DivCg_Draw_tex *t) { return IzTexInfo_GetWidth(&t->f68); }
+static inline u32 TexGetH_800AC6A4(T_DivCg_Draw_tex *t) { return IzTexInfo_GetHeight(&t->f68); }
 static inline u32 TexW_800AC6A4(DivCgData *o, s32 idx) {
     if (idx < o->f3C) return TexGetW_800AC6A4(o->f44_2[idx]);
     return 0;
@@ -425,9 +425,9 @@ void DivCg_Draw(DivCg *arg0) {
     f32 texWidth, texHeight;
     s32 qi;
     u8 *hdr;
-    S800AC6A4_strip *strip;
+    T_DivCg_Draw_strip *strip;
     void *mtx;
-    S800AC6A4_data *data;
+    T_DivCg_Draw_data *data;
     s32 lastTex;
     s32 multi;
     u32 col;
@@ -435,7 +435,7 @@ void DivCg_Draw(DivCg *arg0) {
     struct {StripVtx *p;} q20, q30, q40, q50;
     V18 *v;
     void *obj;
-    S800AC6A4_tex *tex;
+    T_DivCg_Draw_tex *tex;
     s32 idx;
     s32 triangleIndex;
     s32 vis;
@@ -446,7 +446,7 @@ void DivCg_Draw(DivCg *arg0) {
     data = arg0->f110->f38;
     if (idx < 0 || idx >= data->fC) return;
     if (arg0->f124 == 0) {
-        S800AC6A4_hdr *s = (S800AC6A4_hdr *)((u8 *)data + data->f10);
+        T_DivCg_Draw_hdr *s = (T_DivCg_Draw_hdr *)((u8 *)data + data->f10);
         DivCg *e;
         e = (DivCg *)((u8 *)s + s->f4);
         arg0->f124 = 1;
@@ -501,8 +501,8 @@ void DivCg_Draw(DivCg *arg0) {
     hdr = (u8 *)data + data->f10;
     hdr += arg0->f11C * 8;
     {
-    S800AC6A4_hdr *vS800AC6A4_hdr = (S800AC6A4_hdr *)hdr;
-    strip = (S800AC6A4_strip *)(hdr + vS800AC6A4_hdr->f4);
+    T_DivCg_Draw_hdr *vS800AC6A4_hdr = (T_DivCg_Draw_hdr *)hdr;
+    strip = (T_DivCg_Draw_strip *)(hdr + vS800AC6A4_hdr->f4);
     HyPrim_Begin();
     HyPrim_BeginPacket(3, 1);
     if (vis) {
@@ -546,7 +546,7 @@ void DivCg_Draw(DivCg *arg0) {
                 }
             }
             if (cull) {
-                strip = (S800AC6A4_strip *)(&strip->vtx[1] + (strip->f4 - 1));
+                strip = (T_DivCg_Draw_strip *)(&strip->vtx[1] + (strip->f4 - 1));
                 continue;
             }
             n = strip->f4 - 2;
@@ -649,12 +649,12 @@ void DivCg_Draw(DivCg *arg0) {
                 }
                 HyPrim_AddTexVerts((s32)verts, ntris * 3, 3);
             }
-            strip = (S800AC6A4_strip *)(&strip->vtx[1] + (strip->f4 - 1));
+            strip = (T_DivCg_Draw_strip *)(&strip->vtx[1] + (strip->f4 - 1));
         }
     }
     if (arg0->f120 & 0x80) {
         HyPrim_BeginPacket(8, 1);
-        strip = (S800AC6A4_strip *)(hdr + vS800AC6A4_hdr->f4);
+        strip = (T_DivCg_Draw_strip *)(hdr + vS800AC6A4_hdr->f4);
         for (k = 0; k < vS800AC6A4_hdr->f2; k++) {
             tri[0][2] = tri[1][2] = tri[2][2] = 0.0f;
             for (j = 0; j < strip->f4 - 2; j++) {
@@ -666,7 +666,7 @@ void DivCg_Draw(DivCg *arg0) {
             { f32 x,y; y=strip->vtx[0].y; x=strip->vtx[0].x; tri[0][0]=x; tri[0][1]=y; }
             { f32 x,y; y=strip->vtx[j + 1].y; x=strip->vtx[j + 1].x; tri[1][0]=x; tri[1][1]=y; }
             HyPrim_AddFlatVerts(tri, 2, 2, -1);
-            strip = (S800AC6A4_strip *)(&strip->vtx[1] + (strip->f4 - 1));
+            strip = (T_DivCg_Draw_strip *)(&strip->vtx[1] + (strip->f4 - 1));
         }
     }
     }
@@ -705,7 +705,7 @@ s32 DivCg_LerpByte(DivCg *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-void DivCgData_Setup(DivCgData *arg0,S800AD508_arg1 *data)
+void DivCgData_Setup(DivCgData *arg0,T_DivCgData_Setup_arg1 *data)
 {
   s32 GnkNewArray(s32);
   M2C_UNK IzMemCopy(s32, s32, s32);
@@ -734,7 +734,7 @@ void DivCgData_Setup(DivCgData *arg0,S800AD508_arg1 *data)
   f32 v3;
   u16 id;
   s16 count;
-  S800AD508_group *group;
+  T_DivCgData_Setup_group *group;
   u32 *px;
   StripVtx *v;                /* v[2] = vertex k (the record header is two vertices long) */
   u32 *py;
@@ -744,7 +744,7 @@ void DivCgData_Setup(DivCgData *arg0,S800AD508_arg1 *data)
   s32 j;
   s32 k;
   s32 record;
-  S800AD508_arg1 *arg1 = data;
+  T_DivCgData_Setup_arg1 *arg1 = data;
   h0 = arg1->f0;
   arg1->f0 = __lwbrx(&h0, 0);
   h1 = arg1->f4;
@@ -776,7 +776,7 @@ void DivCgData_Setup(DivCgData *arg0,S800AD508_arg1 *data)
     }
     arg0->f3C = (s32)(obj);
   }
-  group = (S800AD508_group *)(((u8 *)arg0->f38) + (arg0->f38->f10));
+  group = (T_DivCgData_Setup_group *)(((u8 *)arg0->f38) + (arg0->f38->f10));
   for (i = 0; i < (arg0->f38->fC); group++, i++)
   {
     record = group->f0;
@@ -801,31 +801,31 @@ void DivCgData_Setup(DivCgData *arg0,S800AD508_arg1 *data)
     for (; j < (group->f2); j++)
     {
       {
-      T_fn_800AD508_record *vT_fn_800AD508_record = (T_fn_800AD508_record *)record;
+      T_DivCgData_Setup_record *vT_fn_800AD508_record = (T_DivCgData_Setup_record *)record;
       k = vT_fn_800AD508_record->f0;
       }
       a = k;
       k = __lwbrx(&a, 0);
       {
-      T_fn_800AD508_record *vT_fn_800AD508_record2 = (T_fn_800AD508_record *)record;
+      T_DivCgData_Setup_record *vT_fn_800AD508_record2 = (T_DivCgData_Setup_record *)record;
       vT_fn_800AD508_record2->f0 = k;
       }
       {
-      T_fn_800AD508_record *vT_fn_800AD508_record3 = (T_fn_800AD508_record *)record;
+      T_DivCgData_Setup_record *vT_fn_800AD508_record3 = (T_DivCgData_Setup_record *)record;
       k = vT_fn_800AD508_record3->f4;
       }
       b = k;
       k = __lwbrx(&b, 0);
       {
-      T_fn_800AD508_record *vT_fn_800AD508_record4 = (T_fn_800AD508_record *)record;
+      T_DivCgData_Setup_record *vT_fn_800AD508_record4 = (T_DivCgData_Setup_record *)record;
       vT_fn_800AD508_record4->f4 = k;
       }
       {
-      T_fn_800AD508_record *vT_fn_800AD508_record5 = (T_fn_800AD508_record *)record;
+      T_DivCgData_Setup_record *vT_fn_800AD508_record5 = (T_DivCgData_Setup_record *)record;
       k = vT_fn_800AD508_record5->f8;
       }
       {
-      T_fn_800AD508_record *vT_fn_800AD508_record6 = (T_fn_800AD508_record *)record;
+      T_DivCgData_Setup_record *vT_fn_800AD508_record6 = (T_DivCgData_Setup_record *)record;
       pw = (u32 *) (vT_fn_800AD508_record6->fC);
       }
       original.value = (((u64) ((u32) k)) << 32) | ((u32) pw);
@@ -836,42 +836,42 @@ void DivCgData_Setup(DivCgData *arg0,S800AD508_arg1 *data)
       pw = (u32 *) __lwbrx(&hi, 0);
       swapped.words[0] = (u32) pw;
       {
-      T_fn_800AD508_record_2 *vT_fn_800AD508_record_2 = (T_fn_800AD508_record_2 *)record;
+      T_DivCgData_Setup_record_2 *vT_fn_800AD508_record_2 = (T_DivCgData_Setup_record_2 *)record;
       vT_fn_800AD508_record_2->f8 = swapped.value;
       {
-      T_fn_800AD508_record *vT_fn_800AD508_record7 = (T_fn_800AD508_record *)record;
+      T_DivCgData_Setup_record *vT_fn_800AD508_record7 = (T_DivCgData_Setup_record *)record;
       f0 = vT_fn_800AD508_record7->f10;
       }
       k = __lwbrx(&f0, 0);
       vT_fn_800AD508_record_2->f10 = k;
       {
-      T_fn_800AD508_record *vT_fn_800AD508_record8 = (T_fn_800AD508_record *)record;
+      T_DivCgData_Setup_record *vT_fn_800AD508_record8 = (T_DivCgData_Setup_record *)record;
       f1 = vT_fn_800AD508_record8->f14;
       }
       k = __lwbrx(&f1, 0);
       vT_fn_800AD508_record_2->f14 = k;
       {
-      T_fn_800AD508_record *vT_fn_800AD508_record9 = (T_fn_800AD508_record *)record;
+      T_DivCgData_Setup_record *vT_fn_800AD508_record9 = (T_DivCgData_Setup_record *)record;
       f2 = vT_fn_800AD508_record9->f18;
       }
       k = __lwbrx(&f2, 0);
       vT_fn_800AD508_record_2->f18 = k;
       {
-      T_fn_800AD508_record *vT_fn_800AD508_record10 = (T_fn_800AD508_record *)record;
+      T_DivCgData_Setup_record *vT_fn_800AD508_record10 = (T_DivCgData_Setup_record *)record;
       f3 = vT_fn_800AD508_record10->f1C;
       }
       k = __lwbrx(&f3, 0);
       vT_fn_800AD508_record_2->f1C = k;
       }
       {
-      T_fn_800AD508_record *verts = (T_fn_800AD508_record *)record;
+      T_DivCgData_Setup_record *verts = (T_DivCgData_Setup_record *)record;
       px = (u32 *) &verts->f20[0].x;
       py = (u32 *) &verts->f20[0].y;
       pz = (u32 *) &verts->f20[0].u;
       pw = (u32 *) &verts->f20[0].v;
       }
       {
-      T_fn_800AD508_record *vT_fn_800AD508_record11 = (T_fn_800AD508_record *)record;
+      T_DivCgData_Setup_record *vT_fn_800AD508_record11 = (T_DivCgData_Setup_record *)record;
       for (k = 0, v = (StripVtx *) record; k < (((s32)vT_fn_800AD508_record11->f4)); px += 4, v++, py += 4, pz += 4, pw += 4, k++)
       {
         v0 = *((f32 *) px);
@@ -886,10 +886,10 @@ void DivCgData_Setup(DivCgData *arg0,S800AD508_arg1 *data)
       }
 
       {
-      T_fn_800AD508_record *done = (T_fn_800AD508_record *)record;
+      T_DivCgData_Setup_record *done = (T_DivCgData_Setup_record *)record;
       record = record + (((((s32)done->f4)) - 1) * sizeof(StripVtx));
       }
-      record += sizeof(T_fn_800AD508_record);
+      record += sizeof(T_DivCgData_Setup_record);
     }
 
   }

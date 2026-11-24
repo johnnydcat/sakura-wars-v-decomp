@@ -14,28 +14,28 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
 #include "cls/GnuDebugConsole.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct MrsScript_fB0 MrsScript_fB0;
-typedef struct T_fn_8008D4A8_arg1 T_fn_8008D4A8_arg1;
-typedef struct T_fn_8008D8F0_hdr T_fn_8008D8F0_hdr;
-typedef struct T_fn_8008DF74_obj2 T_fn_8008DF74_obj2;
+typedef struct T_MrsScript_InitDefine_arg1 T_MrsScript_InitDefine_arg1;
+typedef struct T_MrsScript_load_hdr T_MrsScript_load_hdr;
+typedef struct T_MrsScript_run_obj2 T_MrsScript_run_obj2;
 /* a reference-counted string: f8 the count, fC the text */
 #define MrsScript_fB0_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
     char fC[1];
 struct MrsScript_fB0 { MrsScript_fB0_MEMBERS };
-#define T_fn_8008D4A8_arg1_MEMBERS \
+#define T_MrsScript_InitDefine_arg1_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u32 f8;
-struct T_fn_8008D4A8_arg1 { T_fn_8008D4A8_arg1_MEMBERS };
-#define T_fn_8008D8F0_hdr_MEMBERS \
+struct T_MrsScript_InitDefine_arg1 { T_MrsScript_InitDefine_arg1_MEMBERS };
+#define T_MrsScript_load_hdr_MEMBERS \
     u8 p0[0x8]; \
     u32 f8;
-struct T_fn_8008D8F0_hdr { T_fn_8008D8F0_hdr_MEMBERS };
-#define T_fn_8008DF74_obj2_MEMBERS \
+struct T_MrsScript_load_hdr { T_MrsScript_load_hdr_MEMBERS };
+#define T_MrsScript_run_obj2_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
-struct T_fn_8008DF74_obj2 { T_fn_8008DF74_obj2_MEMBERS };
+struct T_MrsScript_run_obj2 { T_MrsScript_run_obj2_MEMBERS };
 
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 /* the header MrsScript_load byte-swaps inside the loaded file (at the offset its file header gives) */
@@ -169,7 +169,7 @@ void MrsScript_Release(MrsScript *arg0) {
     }
 }
 
-s32 MrsScript_InitDefine(MrsScript *arg0, T_fn_8008D4A8_arg1 *arg1) {
+s32 MrsScript_InitDefine(MrsScript *arg0, T_MrsScript_InitDefine_arg1 *arg1) {
     M2C_UNK GnkMainHeapFree(void *, s32);
     void *GnkMainHeapAlloc(u32, s32);
     void GnkTagErrorf(void *, const char *, ...);
@@ -481,7 +481,7 @@ void MrsScript_load(MrsScript *arg0) {
         void *name;
         struct Obj80406E20V *child;
         s32 v;
-        T_fn_8008D8F0_hdr *hdr;
+        T_MrsScript_load_hdr *hdr;
         HslHeader8D8F0 *h;
         u32 *e;
         u32 off;
@@ -503,7 +503,7 @@ void MrsScript_load(MrsScript *arg0) {
             GnkTagErrorf(arg0, msg + 0x130);
             goto fail;
         }
-        hdr = (T_fn_8008D8F0_hdr *)(MrsMemory_GetAreaAddr(0));
+        hdr = (T_MrsScript_load_hdr *)(MrsMemory_GetAreaAddr(0));
         off = hdr->f8;
         off = ((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000));
         h = (HslHeader8D8F0 *)((u8 *)hdr + off);
@@ -580,7 +580,7 @@ void MrsScript_run(MrsScript *arg0) {
             arg0->f94 = ScrSystem_CreateProcess(obj, arg0->f98, sp18.w[1], 1, 0);
         }
         {
-            T_fn_8008DF74_obj2 *obj2 = (T_fn_8008DF74_obj2 *)ScrSystem_FindProcess((s32) obj, (s32) arg0->f94);
+            T_MrsScript_run_obj2 *obj2 = (T_MrsScript_run_obj2 *)ScrSystem_FindProcess((s32) obj, (s32) arg0->f94);
             if (obj2 == NULL) {
                 GnkTagErrorf(arg0, msg + 0x1C4);
                 spC = 0;

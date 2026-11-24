@@ -19,12 +19,12 @@ typedef struct T_AdvNLips_Release_arg0 {
     u8 p8[0x50];
     s32 f58;
     u8 p5C[0x38];
-    union { Obj803DFE00V *f94; struct T_AdvNLips_CmdStart_p *f94_1; };
-    union { Obj803DFE00V *f98; struct T_AdvNLips_CmdStart_p *f98_1; };
+    union { GnkTaskV *f94; struct T_AdvNLips_CmdStart_p *f94_1; };
+    union { GnkTaskV *f98; struct T_AdvNLips_CmdStart_p *f98_1; };
     u8 p9C[0x48];
-    union { Obj803DFE00V *fE4; struct T_AdvNLips_CmdStart_p *fE4_1; };
-    union { Obj803DFE00V *fE8; struct T_AdvNLips_CmdStart_p *fE8_1; };
-    union { Obj803DFE00V *fEC; struct T_AdvNLips_CmdStart_p *fEC_1; };
+    union { GnkTaskV *fE4; struct T_AdvNLips_CmdStart_p *fE4_1; };
+    union { GnkTaskV *fE8; struct T_AdvNLips_CmdStart_p *fE8_1; };
+    union { GnkTaskV *fEC; struct T_AdvNLips_CmdStart_p *fEC_1; };
     u8 fF0[0x4];
     s32 fF4;
 } T_AdvNLips_Release_arg0;
@@ -93,8 +93,8 @@ typedef struct S801D7D4C {
     u8 fF0[0x4];
     s32 fF4;
 } S801D7D4C;
-/* T_AdvNLips_Release_arg0: vtable lbl_80407DB8 (auto/text_801D78C8.c) */
-/* Obj80407DD0: vtable lbl_80407DD0 (auto/text_801D78C8.c) */
+/* T_AdvNLips_Release_arg0: vtable AdvNLips_CmdStart_pmf (auto/text_801D78C8.c) */
+/* Obj80407DD0: vtable AdvNLips_CmdLips_pmf (auto/text_801D78C8.c) */
 typedef struct Obj80407DD0 {
     u8 p0[0x58];
     s32 f58;
@@ -165,9 +165,9 @@ extern InitRecord AdvNLips_CommandTable[];
 #pragma pool_strings on
 extern void *AdvNLips_PartTable[];
 extern void *AdvNLips_vtbl[];
-extern void *lbl_80407DB8[];
-extern void *lbl_80407DC4[];
-extern void *lbl_80407DD0[];
+extern void *AdvNLips_CmdStart_pmf[];
+extern void *AdvNLips_CmdStop_pmf[];
+extern void *AdvNLips_CmdLips_pmf[];
 
 void AdvNLips_Phase2Pre(void);
 extern void IzTask_Kill();
@@ -207,13 +207,13 @@ static inline f32 FrameStep_801D7708(void) {
     return (f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
 }
 
-void * fn_801D6E34(void *arg0, void *owner);
+void * Obj80407A10_ctor(void *arg0, void *owner);
 
-void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2);
+void Obj80407A10_Setup(void *arg0, s32 arg1, s32 arg2);
 
-void * fn_801D73BC(void *arg0, void *owner);
+void * Obj80407A48_ctor(void *arg0, void *owner);
 
-void fn_801D74F8(void *arg0,s32 arg1);
+void Obj80407A48_Setup(void *arg0,s32 arg1);
 
 void *AdvNLips_ctor(AdvNLips *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
@@ -294,7 +294,7 @@ void AdvNLips_Init(T_AdvNLips_Release_arg0 *arg0) {
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 M2C_UNK AdvNLips_Release(T_AdvNLips_Release_arg0 *arg0) {
-    Obj803DFE00V *p;
+    GnkTaskV *p;
 
     if (arg0->f94 != NULL) {
         arg0->f94->m800074F8();
@@ -487,19 +487,19 @@ p=arg0->f94_1;
 if(p->f40->f4&0x80000000)break;
 if(arg0->fEC_1->f4&0x80000000)break;
 p=(T_AdvNLips_CmdStart_p *)GnkTask_New(0x4C);
-if(p)p=(T_AdvNLips_CmdStart_p *)fn_801D6E34(p,arg0);
+if(p)p=(T_AdvNLips_CmdStart_p *)Obj80407A10_ctor(p,arg0);
 arg0->fE8_1=p;
-fn_801D6F6C(arg0->fE8_1,((s32)arg0->fEC_1),MrsGetUnit(0x1000));
+Obj80407A10_Setup(arg0->fE8_1,((s32)arg0->fEC_1),MrsGetUnit(0x1000));
 p=arg0->f98_1;
 if(p) {
-((Obj803DFE00V*)p)->m800074F8();
+((GnkTaskV*)p)->m800074F8();
 arg0->f98_1=0;
 }
 MrsResSet_Setup(arg0->f94_1,19,((u8 *)AdvNLips_PartTable),0x50,3);
 p=(T_AdvNLips_CmdStart_p *)GnkTask_New(0x60);
-if(p)p=(T_AdvNLips_CmdStart_p *)fn_801D73BC(p,arg0);
+if(p)p=(T_AdvNLips_CmdStart_p *)Obj80407A48_ctor(p,arg0);
 arg0->fE4_1=p;
-fn_801D74F8(p,arg0->f94_1->f38->f8);
+Obj80407A48_Setup(p,arg0->f94_1->f38->f8);
 done=0;MrsUnit_SetResult(arg0,&done);
 break;
 }
@@ -1032,9 +1032,9 @@ void AdvNLips_CmdLips(void *arg0) {
 #undef PRESSED
 }
 void *AdvNLips_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvNLips_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvNLips_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus };
-void *lbl_80407DB8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvNLips_CmdStart };
-void *lbl_80407DC4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvNLips_CmdStop };
-void *lbl_80407DD0[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvNLips_CmdLips, (void *)0x00000000 };
+void *AdvNLips_CmdStart_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvNLips_CmdStart };
+void *AdvNLips_CmdStop_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvNLips_CmdStop };
+void *AdvNLips_CmdLips_pmf[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvNLips_CmdLips, (void *)0x00000000 };
 
 #pragma pop
 
@@ -1182,9 +1182,9 @@ lbl_8044B848[1][2]=SwapInitTag(0x58585858);
 lbl_8044B848[2][0]=SwapInitTag(0x4E464141);
 lbl_8044B848[2][1]=SwapInitTag(0x4E464142);
 lbl_8044B848[2][2]=SwapInitTag(0x4E464143);
-AdvNLips_CommandTable[0].action=(*(InitTriple *)lbl_80407DB8);
-AdvNLips_CommandTable[1].action=(*(InitTriple *)lbl_80407DC4);
-AdvNLips_CommandTable[2].action=(*(InitTriple *)lbl_80407DD0);
+AdvNLips_CommandTable[0].action=(*(InitTriple *)AdvNLips_CmdStart_pmf);
+AdvNLips_CommandTable[1].action=(*(InitTriple *)AdvNLips_CmdStop_pmf);
+AdvNLips_CommandTable[2].action=(*(InitTriple *)AdvNLips_CmdLips_pmf);
 AdvNLips_CommandTable[3].action=lbl_803C9750;
 }
 

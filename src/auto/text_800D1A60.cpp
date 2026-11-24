@@ -20,7 +20,7 @@ typedef struct Obj803ED0F0 Obj803ED0F0;
     u8 p0[0x10]; \
     void *f10; \
     u8 p14[0x3C]; \
-    Obj803DFE00V *f50;
+    GnkTaskV *f50;
 typedef struct SysSaveLoad { Obj803ED120_MEMBERS } SysSaveLoad;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803ED060_f64 Obj803ED060_f64;
@@ -128,12 +128,12 @@ struct DelObj4 {
     u8 pad[4];
     virtual ~DelObj4();
 };
-M2C_UNK fn_8001B480(s32, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 void SysSE_Play(u32, s32, s32);
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
 s32 SysDiamantePlayer_CreatePlayer(s32, s32);
-M2C_UNK fn_8001B8D0(s32, s32, s32, s8);
+M2C_UNK AbkPlayer_ChangeCurrentTexture(s32, s32, s32, s8);
 
 typedef struct Obj803ED0F0 {
     u8 p0[0x4];
@@ -296,7 +296,7 @@ arg0->f45C=0;
 arg0->f464=0;
 SysSaveLoad_DeletePlayers(arg0);
 p=arg0->f50;
-if(p) { delete (Obj803DFE00V*)p; arg0->f50=0; }
+if(p) { delete (GnkTaskV*)p; arg0->f50=0; }
 p=(GnkPadClient *)(GnkNew(0x218));
 if(p) p=(GnkPadClient *)(GnkPadClient_ctor(p,0));
 arg0->f50=p;
@@ -304,7 +304,7 @@ p->f30=12.0f;
 p->f34=6.0f;
 { void *timer = fn_800D88EC(); GnkPadClient *snd = arg0->f50; snd->f1B0 = timer; }
 p=(GnkPadClient *)arg0->f64;
-if(p) { ((Obj803DFE00V *)p)->m800074F8(); arg0->f64 = 0; }
+if(p) { ((GnkTaskV *)p)->m800074F8(); arg0->f64 = 0; }
 p=(GnkPadClient *)(GnkTask_New(0x80));
 if(p) p=(GnkPadClient *)(SysDiamantePlayer_ctor(p,arg0,arg0->f60,lbl_803BA000.s0,lbl_803BA000.sE,2));
 arg0->f64 = (s32)p;
@@ -322,7 +322,7 @@ void *SysSaveLoad_dtor(SysSaveLoad *arg0, s32 arg1) {
         SysSaveLoad_DeletePlayers((Obj803ED060 *)arg0);
         if (arg0->f50 != NULL) {
             delete arg0->f50;
-            arg0->f50 = (Obj803DFE00V *)NULL;
+            arg0->f50 = (GnkTaskV *)NULL;
         }
         if (arg0 != NULL) {
             GnkTask_dtor(arg0, 0);
@@ -640,7 +640,7 @@ defaultResult:
 void SysSaveLoad_State5(Obj803ED060 *arg0) {
  s32 SysCaution_GetResult(void *); s32 fn_8000C308(void); s32 SysSaveLoadManager_IsBusy(void); s32 SysSaveLoadManager_GetResult(void);
  s32 GnkGetBufferHeap(); void SysCaution_ReqCmdPrint(void *,s32,s32); M2C_UNK SysCaution_ReqCmdClose(s32);
- void fn_800D65AC(void); void fn_800D65FC(s32); void SysSaveLoadManager_McSave(s32);
+ void SysSaveLoadManager_BuildSystemFile(void); void SysSaveLoadManager_SavePlayFile(s32); void SysSaveLoadManager_McSave(s32);
  void SysSaveLoad_ReadSlotInfo(Obj803ED060 *); void fn_800D3D50(Obj803ED060 *,u32,s32); void fn_800D3AC0(Obj803ED060 *,u32,s32); void fn_800D3D7C(Obj803ED060 *,s32); void fn_800D3BC8(Obj803ED060 *,s32);
  M2C_UNK GnkSequenceLockHold(); M2C_UNK GnkSequenceUnlock(); M2C_UNK GnkHbmEnable(); M2C_UNK GnkHbmDisable(M2C_UNK);
  extern s32 lbl_8056FCE8;
@@ -663,7 +663,7 @@ void SysSaveLoad_State5(Obj803ED060 *arg0) {
  arg0->f4C++;
  } break;
  case 101:
- fn_800D65AC();fn_800D65FC(arg0->f54+arg0->f58*8);
+ SysSaveLoadManager_BuildSystemFile();SysSaveLoadManager_SavePlayFile(arg0->f54+arg0->f58*8);
  SysSaveLoadManager_McSave(GnkGetBufferHeap()); arg0->f4C++;break;
  case 102:
  if(SysSaveLoadManager_IsBusy()==0) {
@@ -701,11 +701,11 @@ void SysSaveLoad_State5(Obj803ED060 *arg0) {
  }
 }
 
-void fn_800D6630(s32 arg0);
+void SysSaveLoadManager_PrintPlayFileInfo(s32 arg0);
 void SysSaveLoad_State6(Obj803ED0F0 *arg0) {
     switch (arg0->f4C) {
     case 0:
-        fn_800D6630(arg0->f54 + arg0->f58 * 8);
+        SysSaveLoadManager_PrintPlayFileInfo(arg0->f54 + arg0->f58 * 8);
         arg0->f4C++;
         break;
     case 1:
@@ -918,7 +918,7 @@ void SysSaveLoad_ReadSlotInfo(Obj803ED060 *arg0) {
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_propagation off
 void fn_800D2ECC(Obj803ED060 *arg0, s32 arg1, u32 arg2) {
-M2C_UNK fn_8001B7E4(s32,s32,s32,s8);
+M2C_UNK AbkPlayer_ChangeCurrentModel(s32,s32,s32,s8);
 u32 SysPlayTimeHours(u32);
 u32 SysPlayTimeMinutes(u32);
 u32 offset=arg2*4;
@@ -929,80 +929,80 @@ u32 col,row;
 u32 rowbase;
 u32 a,b;
 s32 state;
-fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,100,(s8)(number/10));
-fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,101,(s8)(number%10));
+AbkPlayer_ChangeCurrentTexture(*(s32 *)((u8 *)base+offset),1,100,(s8)(number/10));
+AbkPlayer_ChangeCurrentTexture(*(s32 *)((u8 *)base+offset),1,101,(s8)(number%10));
 row=arg1*128; col=arg2*16;
 rowbase=(u32)arg0+row;
 entry=(T_fn_800D2ECC_entry *)(rowbase+col);
 state=arg0->f150[arg1][arg2].f0;
 switch(state) {
 case 0:
-fn_8001B7E4(*(s32 *)((u8 *)base+offset),1,102,8);
-fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,102,2);
+AbkPlayer_ChangeCurrentModel(*(s32 *)((u8 *)base+offset),1,102,8);
+AbkPlayer_ChangeCurrentTexture(*(s32 *)((u8 *)base+offset),1,102,2);
 break;
 case 8:
-fn_8001B7E4(*(s32 *)((u8 *)base+offset),1,102,(s8)(state-1));
-fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,102,1);
+AbkPlayer_ChangeCurrentModel(*(s32 *)((u8 *)base+offset),1,102,(s8)(state-1));
+AbkPlayer_ChangeCurrentTexture(*(s32 *)((u8 *)base+offset),1,102,1);
 break;
 default:
-fn_8001B7E4(*(s32 *)((u8 *)base+offset),1,102,(s8)(state-1));
+AbkPlayer_ChangeCurrentModel(*(s32 *)((u8 *)base+offset),1,102,(s8)(state-1));
 }
 if(entry->f150) {
 rowbase=(u32)arg0+row;
 entry=(T_fn_800D2ECC_entry *)(rowbase+col);
 a=SysPlayTimeHours(entry->f154);
 b=SysPlayTimeMinutes(entry->f154);
-fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,103,(s8)(a/10));
-fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,104,(s8)(a%10));
-fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,106,(s8)(b/10));
-fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,107,(s8)(b%10));
+AbkPlayer_ChangeCurrentTexture(*(s32 *)((u8 *)base+offset),1,103,(s8)(a/10));
+AbkPlayer_ChangeCurrentTexture(*(s32 *)((u8 *)base+offset),1,104,(s8)(a%10));
+AbkPlayer_ChangeCurrentTexture(*(s32 *)((u8 *)base+offset),1,106,(s8)(b/10));
+AbkPlayer_ChangeCurrentTexture(*(s32 *)((u8 *)base+offset),1,107,(s8)(b%10));
 } else {
-fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,103,10);
-fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,104,10);
-fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,106,10);
-fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,107,10);
+AbkPlayer_ChangeCurrentTexture(*(s32 *)((u8 *)base+offset),1,103,10);
+AbkPlayer_ChangeCurrentTexture(*(s32 *)((u8 *)base+offset),1,104,10);
+AbkPlayer_ChangeCurrentTexture(*(s32 *)((u8 *)base+offset),1,106,10);
+AbkPlayer_ChangeCurrentTexture(*(s32 *)((u8 *)base+offset),1,107,10);
 }
 }
 
 void fn_800D3114(Obj803ED060 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-M2C_UNK fn_8001B7E4(s32,s32,s32,s8);
+M2C_UNK AbkPlayer_ChangeCurrentModel(s32,s32,s32,s8);
 u32 SysPlayTimeHours(u32);
 u32 SysPlayTimeMinutes(u32);
 s32 *base =arg0->f450_a+arg1;
 u32 number=arg3+arg2*8+1;
 u32 col, row, rowbase, tab; T_fn_800D3114_ent *ent;
 u32 a,b;
-fn_8001B8D0(*base,1,200,(s8)(number/10));
-fn_8001B8D0(*base,1,201,(s8)(number%10));
+AbkPlayer_ChangeCurrentTexture(*base,1,200,(s8)(number/10));
+AbkPlayer_ChangeCurrentTexture(*base,1,201,(s8)(number%10));
 row=arg2*128; col=arg3*16;
 tab=(u32)arg0->f150+row;
 Obj803ED060_cell *cell = (Obj803ED060_cell *)(tab+col);
 if(cell->f0) {
-fn_8001B7E4(*base,1,202,(s8)(cell->f0-1));
-if(cell->f0==8) fn_8001B8D0(*base,1,202,1);
-else fn_8001B8D0(*base,1,202,0);
+AbkPlayer_ChangeCurrentModel(*base,1,202,(s8)(cell->f0-1));
+if(cell->f0==8) AbkPlayer_ChangeCurrentTexture(*base,1,202,1);
+else AbkPlayer_ChangeCurrentTexture(*base,1,202,0);
 rowbase=(u32)arg0+row;
 ent=(T_fn_800D3114_ent *)(rowbase+col);
-fn_8001B8D0(*base,1,208,(s8)ent->f158);
-fn_8001B7E4(*base,1,209,(s8)(cell->f0-1));
+AbkPlayer_ChangeCurrentTexture(*base,1,208,(s8)ent->f158);
+AbkPlayer_ChangeCurrentModel(*base,1,209,(s8)(cell->f0-1));
 rowbase=(u32)arg0+row;
 ent=(T_fn_800D3114_ent *)(rowbase+col);
 a=SysPlayTimeHours(ent->f154);
 b=SysPlayTimeMinutes(ent->f154);
-fn_8001B8D0(*base,1,203,(s8)(a/10));
-fn_8001B8D0(*base,1,204,(s8)(a%10));
-fn_8001B8D0(*base,1,206,(s8)(b/10));
-fn_8001B8D0(*base,1,207,(s8)(b%10));
+AbkPlayer_ChangeCurrentTexture(*base,1,203,(s8)(a/10));
+AbkPlayer_ChangeCurrentTexture(*base,1,204,(s8)(a%10));
+AbkPlayer_ChangeCurrentTexture(*base,1,206,(s8)(b/10));
+AbkPlayer_ChangeCurrentTexture(*base,1,207,(s8)(b%10));
 } else {
-fn_8001B7E4(*base,1,202,0);
-fn_8001B8D0(*base,1,202,2);
-fn_8001B8D0(*base,1,208,0);
-fn_8001B7E4(*base,1,209,0);
-fn_8001B8D0(*base,1,209,2);
-fn_8001B8D0(*base,1,203,10);
-fn_8001B8D0(*base,1,204,10);
-fn_8001B8D0(*base,1,206,10);
-fn_8001B8D0(*base,1,207,10);
+AbkPlayer_ChangeCurrentModel(*base,1,202,0);
+AbkPlayer_ChangeCurrentTexture(*base,1,202,2);
+AbkPlayer_ChangeCurrentTexture(*base,1,208,0);
+AbkPlayer_ChangeCurrentModel(*base,1,209,0);
+AbkPlayer_ChangeCurrentTexture(*base,1,209,2);
+AbkPlayer_ChangeCurrentTexture(*base,1,203,10);
+AbkPlayer_ChangeCurrentTexture(*base,1,204,10);
+AbkPlayer_ChangeCurrentTexture(*base,1,206,10);
+AbkPlayer_ChangeCurrentTexture(*base,1,207,10);
 }
 }
 
@@ -1013,8 +1013,8 @@ void fn_800D33B8(Obj803ED060 *arg0) {
 
     temp = SysDiamantePlayer_CreatePlayer(arg0->f64, 0);
     arg0->f6C = temp;
-    fn_8001B8D0(temp, 0x13, 0, arg0->f58 + 1);
-    fn_8001B8D0(arg0->f6C, 0xA, 0, 6);
+    AbkPlayer_ChangeCurrentTexture(temp, 0x13, 0, arg0->f58 + 1);
+    AbkPlayer_ChangeCurrentTexture(arg0->f6C, 0xA, 0, 6);
     ((VMotion *)arg0->f6C)->v06(0xE);
 }
 
@@ -1066,7 +1066,7 @@ void fn_800D35D8(Obj803ED060 *arg0) {
     for(i=0;i<8;i++,p = (Obj803ED060 *)&p->f4) {
         s32 child=(s32)SysDiamantePlayer_NewPlayer(arg0->f64,2);
         p->f70=child;
-        fn_8001B480(child,12,1,6);
+        AbkPlayer_SetCurrentMomlistId(child,12,1,6);
         ((M2C_UNK (*)(s32,s32))IzMtx_Copy)(p->f70+0x10,(s32)matrix);
         x-=2.0f;
         y-=11.0f;
@@ -1079,9 +1079,9 @@ void fn_800D35D8(Obj803ED060 *arg0) {
         IzMtx_CopyTranslate(matrix,matrix,&position);
     }
     arg0->f70_m[arg0->f54]->v03(13,1);
-    fn_8001B480(arg0->f70_a[arg0->f54],12,1,0);
+    AbkPlayer_SetCurrentMomlistId(arg0->f70_a[arg0->f54],12,1,0);
     ((VMotion *)arg0->f6C)->v03(14,1);
-    fn_8001B480(arg0->f6C,14,1,arg0->f54);
+    AbkPlayer_SetCurrentMomlistId(arg0->f6C,14,1,arg0->f54);
 }
 
 void fn_800D3784(Obj803ED060 *arg0) {
@@ -1104,19 +1104,19 @@ typedef struct T800D35D8_a_3 {
     s32 f450[1];
 } T800D35D8_a_3;
 M2C_UNK fn_800D3830(Obj803ED060 *arg0) {
-M2C_UNK fn_8001B480(s32,s32,s32,s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32,s32,s32,s32);
 
 VMotion *p; Obj803ED0F0 *obj = (Obj803ED0F0 *)arg0; T800D35D8_a_3 *self = (T800D35D8_a_3 *)arg0; void *(*table)[8];
-fn_8001B480(arg0->f70_a[arg0->f54],12,1,1);
+AbkPlayer_SetCurrentMomlistId(arg0->f70_a[arg0->f54],12,1,1);
 table=(void *(*)[8])arg0->f90_a;
 fn_800D8C1C(table[arg0->f58][arg0->f54],lbl_803B9FB0,1,-1,12);
 p=(VMotion *)(self->f70[arg0->f54]);
 p->v03(13,1);
-fn_8001B480(arg0->f70_a[arg0->f54],13,1,21);
-fn_8001B480(arg0->f6C,14,1,arg0->f54+23);
+AbkPlayer_SetCurrentMomlistId(arg0->f70_a[arg0->f54],13,1,21);
+AbkPlayer_SetCurrentMomlistId(arg0->f6C,14,1,arg0->f54+23);
 p=arg0->f450_m[arg0->f5C];
 p->v03(-1,1);
-fn_8001B480(self->f450[arg0->f5C],-1,1,7);
+AbkPlayer_SetCurrentMomlistId(self->f450[arg0->f5C],-1,1,7);
 fn_800D3114(arg0,arg0->f5C,arg0->f58,arg0->f54);
 }
 typedef struct T800D3968_entry {
@@ -1130,7 +1130,7 @@ void fn_800D3968(Obj803ED060 *arg0) {
     s32 prev;
     s32 next;
 
-    fn_8001B480(arg0->f70_a[arg0->f54], 0xD, 1, 0x16);
+    AbkPlayer_SetCurrentMomlistId(arg0->f70_a[arg0->f54], 0xD, 1, 0x16);
     for (i = 0; i < 8; i++) {
         cur = arg0->f54;
         prev = cur - 1;
@@ -1146,7 +1146,7 @@ void fn_800D3968(Obj803ED060 *arg0) {
         }
     }
     fn_800D8C1C(arg0->f90_m[arg0->f58][arg0->f54], lbl_803B9FB0, 1, -1, 0x14);
-    fn_8001B480(arg0->f70_a[arg0->f54], 0xC, 1, 7);
+    AbkPlayer_SetCurrentMomlistId(arg0->f70_a[arg0->f54], 0xC, 1, 7);
     fn_800D8C1C(arg0->f450_m[arg0->f5C], lbl_803B9FD4, 1, -1, 8);
     arg0->f5C = (arg0->f5C + 1) % 2;
 }
@@ -1188,11 +1188,11 @@ void fn_800D3BC8(Obj803ED060 *arg0, s32 arg1) {
 M2C_UNK fn_800D3C6C(Obj803ED060 *arg0,s32 arg1) {
 void fn_800D3AC0(Obj803ED060 *,u32,s32);
 u32 i;
-fn_8001B480(arg0->f6C,0x13,0,1);
-fn_8001B8D0(arg0->f6C,0x13,0,(s8)(arg0->f58+1));
-fn_8001B480(arg0->f6C,10,1,arg1 ? 18 : 19);
+AbkPlayer_SetCurrentMomlistId(arg0->f6C,0x13,0,1);
+AbkPlayer_ChangeCurrentTexture(arg0->f6C,0x13,0,(s8)(arg0->f58+1));
+AbkPlayer_SetCurrentMomlistId(arg0->f6C,10,1,arg1 ? 18 : 19);
 for(i=0;i<8;i++) fn_800D3AC0(arg0,i,arg1);
-fn_8001B480(arg0->f70_a[arg0->f54],13,1,arg1 ? 1 : 2);
+AbkPlayer_SetCurrentMomlistId(arg0->f70_a[arg0->f54],13,1,arg1 ? 1 : 2);
 fn_800D3BC8(arg0,arg1);
 }
 
@@ -1279,7 +1279,7 @@ void fn_800D3F94(Obj803ED060 *arg0) {
 u32 j;
 u32 i;
 D3F94Obj *child;
-fn_8001B480(arg0->f6C,10,1,5);
+AbkPlayer_SetCurrentMomlistId(arg0->f6C,10,1,5);
 i=0;
 do {
 if(i==((u32)arg0->f54))
@@ -1291,17 +1291,17 @@ i++;
 j=0;
 do {
 if(j==((u32)arg0->f54)) {
-fn_8001B480(arg0->f70_a[(u32)arg0->f54],12,1,5);
-fn_8001B480(arg0->f70_a[(u32)arg0->f54],13,1,5);
+AbkPlayer_SetCurrentMomlistId(arg0->f70_a[(u32)arg0->f54],12,1,5);
+AbkPlayer_SetCurrentMomlistId(arg0->f70_a[(u32)arg0->f54],13,1,5);
 } else {
-fn_8001B480(arg0->f70_a[j],12,1,11);
-fn_8001B480(arg0->f70_a[j],13,1,11);
+AbkPlayer_SetCurrentMomlistId(arg0->f70_a[j],12,1,11);
+AbkPlayer_SetCurrentMomlistId(arg0->f70_a[j],13,1,11);
 }
 j++;
 }while(j<8);
-fn_8001B480(arg0->f6C,14,1,10);
-fn_8001B480(arg0->f6C,10,0,5);
-fn_8001B480(arg0->f6C,19,0,5);
+AbkPlayer_SetCurrentMomlistId(arg0->f6C,14,1,10);
+AbkPlayer_SetCurrentMomlistId(arg0->f6C,10,0,5);
+AbkPlayer_SetCurrentMomlistId(arg0->f6C,19,0,5);
 fn_800D8C1C(arg0->f450_m[arg0->f5C],lbl_803B9FD4,1,-1,5);
 arg0->f5C=(arg0->f5C+1)%2;
 child=(D3F94Obj *)(arg0->f450_m[arg0->f5C]);
@@ -1338,9 +1338,9 @@ s32 SysSaveLoadManager_GetSaveData(void);
 
 s32 SysSaveLoadManager_GetPlaySlot(s32 arg0);
 
-void fn_800D65AC(void);
+void SysSaveLoadManager_BuildSystemFile(void);
 
-void fn_800D65FC(s32 arg0);
+void SysSaveLoadManager_SavePlayFile(s32 arg0);
 
 void SysSaveLoadManager_ClearPlaySlot(s32 arg0);
 

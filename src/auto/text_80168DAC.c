@@ -880,7 +880,7 @@ s32 fn_801699D8(S801699D8 *arg0, s32 arg1) {
 s32 fn_80169A2C(S80169C08 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
-    s32 fn_801A21CC(s32);
+    s32 SlgGetTrust(s32);
     s32 SlgGetCooperationId(s32, s32);
     s32 SlgGetCharCategory(s32);
     Variant v;
@@ -897,7 +897,7 @@ s32 fn_80169A2C(S80169C08 *arg0, s32 arg1, s32 arg2) {
         if (arg1 == 1) {
             arg1 = arg2;
         }
-        value = fn_801A21CC(arg1);
+        value = SlgGetTrust(arg1);
         for (lvl = 0; lvl < 5; lvl++) {
             if (value < arg0->levels[lvl].f4) break;
         }
@@ -930,7 +930,7 @@ s32 fn_80169A2C(S80169C08 *arg0, s32 arg1, s32 arg2) {
 s32 fn_80169C08(S80169C08 *arg0) {
 M2C_UNK ScrReadFlag(void *,s32,s32);
 M2C_UNK IzFree(void *,M2C_UNK);
-s32 fn_801A21CC(s32);
+s32 SlgGetTrust(s32);
 Variant v,v2,v3,v4;
 T801692F4_obj *obj;
 struct { s32 n; } first;
@@ -951,7 +951,7 @@ else second.n=0;
 if(&v2.obj!=NULL) { obj=v2.obj; if(obj) {if(--obj->f8==0) IzFree(obj,0);} }
 if((u32)(second.n/100) < arg0->f784) return 0;
 for(i=2;i<7;i++) {
-if(fn_801A21CC(i) < arg0->f788) return 0;
+if(SlgGetTrust(i) < arg0->f788) return 0;
 }
 for(j=7,i=0x70;j<=9;j++,i+=16) {
 ScrReadFlag(&v3,1,i);
@@ -979,7 +979,7 @@ return 1;
 
 s32 fn_80169F08(S80169F08 *arg0) {
     s32 fn_80169C08();
-    s32 fn_801A21CC(s32);
+    s32 SlgGetTrust(s32);
     s32 sum;
     s32 i;
     s32 rank;
@@ -989,7 +989,7 @@ s32 fn_80169F08(S80169F08 *arg0) {
     }
     sum = 0;
     for (i = 2; i < 7; i++) {
-        sum += fn_801A21CC(i);
+        sum += SlgGetTrust(i);
     }
     rank = 0;
     if (sum >= arg0->f584) {

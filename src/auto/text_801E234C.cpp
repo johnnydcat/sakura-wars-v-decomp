@@ -9,10 +9,10 @@ extern "C" {
 #define Obj80408820_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
-    struct Obj803DFE00V * f38; \
+    struct GnkTaskV * f38; \
     u8 p3C[0x4]; \
-    struct Obj803DFE00V * f40; \
-    struct Obj803DFE00V * f44; \
+    struct GnkTaskV * f40; \
+    struct GnkTaskV * f44; \
     char *f48; \
     char *f4C; \
     f32 f50; \
@@ -319,7 +319,7 @@ M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
 void *AmvCamera_dtor(AmvCamera *arg0, s32 arg1) {
 
-Obj803DFE00V *p;
+GnkTaskV *p;
 if(arg0) {
 arg0->f10=AmvCamera_vtbl;
 GnkMainHeapFree(arg0->f48,0);
@@ -376,7 +376,7 @@ void AmvCamera_Phase2Pre(AmvCamera *arg0) {
             v = GnkEnvGet(1)->f28;
             p = (S801E241C_p *)GnuCameraCtrl_ctor(p, GnkEnvGet(1)->f24, v);
         }
-        arg0->f38 = (Obj803DFE00V *)p;
+        arg0->f38 = (GnkTaskV *)p;
         arg0->f48 = GnkMainHeapAlloc(0x108, 0);
         arg0->f4C = GnkMainHeapAlloc(0x108, 0);
         if (arg0->f48 == NULL || arg0->f4C == NULL) {
@@ -388,12 +388,12 @@ void AmvCamera_Phase2Pre(AmvCamera *arg0) {
         if (p != NULL) {
             p = (S801E241C_p *)IzKeyCurve_ctor2(p, arg0->f48, 3);
         }
-        arg0->f40 = (Obj803DFE00V *)p;
+        arg0->f40 = (GnkTaskV *)p;
         p = (S801E241C_p *)GnkNew(0x2C);
         if (p != NULL) {
             p = (S801E241C_p *)IzKeyCurve_ctor2(p, arg0->f4C, 3);
         }
-        arg0->f44 = (Obj803DFE00V *)p;
+        arg0->f44 = (GnkTaskV *)p;
         if (arg0->f38 == NULL || arg0->f40 == NULL || arg0->f44 == NULL) {
             GnkTagErrorf(arg0, (void *)"[AMV] AMCamera Error (_PHASE_INIT)");
             arg0->f70 = -1;
@@ -482,7 +482,7 @@ void AmvCamera_Phase2Pre(AmvCamera *arg0) {
 
 void AmvCamera_Phase3Pre(AmvCamera *arg0) {
     M2C_UNK GnuCameraCtrl_DrawDebug(void *);
-    Obj803DFE00V *temp;
+    GnkTaskV *temp;
 
     if (arg0->f88 != 0) {
         temp = arg0->f38;

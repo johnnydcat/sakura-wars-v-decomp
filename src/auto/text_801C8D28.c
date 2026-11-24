@@ -271,7 +271,7 @@ void fn_80197728(S_fn_80197728_801C8D28 *arg0);
 void fn_801B8538(s32);
 void fn_801B7C8C(s32);
 
-const char lbl_803C2BB0[];
+const char SlgSoundStrings[];
 
 M2C_UNK SlgCollisionObj_ctor2(void *, s32);
 
@@ -1617,7 +1617,7 @@ char * SlgMakeSmallNcPath(s32 arg0, s32 arg1);
 
 char * SlgMakeAbcomAdxPath(s32 arg0);
 
-s32 fn_801CD5D4(void);
+s32 SlgGetSabhelpAdxPath(void);
 
 char * SlgMakeUnitStaticPath(s32 arg0, s32 arg1);
 

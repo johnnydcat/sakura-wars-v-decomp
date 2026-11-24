@@ -90,7 +90,7 @@ M2C_UNK IzMtx_Identity();
 M2C_UNK GnkTagErrorf(s32, void *, ...);
 M2C_UNK MrsUnit_dtor(void *, s32);
 
-M2C_UNK fn_8001B480(s32, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 M2C_UNK GnkMainHeapFree(s32, s32);
@@ -110,11 +110,11 @@ typedef struct V_call_8001B480_arg0__f98 {
 } V_call_8001B480_arg0__f98;
 static inline void call_8001B480(LdCatalog *arg0, s32 arg1, s32 arg2, s32 arg3) {
     V_call_8001B480_arg0__f98 *self = (V_call_8001B480_arg0__f98 *)arg0->f98;
-    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
     s32 temp_r3 = self->f120;
 
     if (temp_r3 != 0) {
-        fn_8001B480(temp_r3, arg1, arg2, arg3);
+        AbkPlayer_SetCurrentMomlistId(temp_r3, arg1, arg2, arg3);
     }
 }
 
@@ -305,23 +305,23 @@ void *LdCatalog_dtor(LdCatalog *arg0, s32 arg1) {
 }
 
 void LdCatalog_Release(LdCatalog *arg0) {
-    Obj803DFE00V *p;
+    GnkTaskV *p;
     s32 i, j;
     if (arg0->f98) {
-        delete ((Obj803DFE00V *)arg0->f98);
+        delete ((GnkTaskV *)arg0->f98);
         arg0->f98 = 0;
     }
-    p = ((Obj803DFE00V *)arg0->f94);
+    p = ((GnkTaskV *)arg0->f94);
     if (p) { p->m800074F8(); arg0->f94 = 0; }
-    p = ((Obj803DFE00V *)arg0->fC0);
+    p = ((GnkTaskV *)arg0->fC0);
     if (p) { p->m800074F8(); arg0->fC0 = 0; }
     if (arg0->fBC) {
         for (i = 0; i < arg0->fB8; i++) {
             for (j = 0; j < 9; j++) {
-                p = ((Obj803DFE00V *(*)[9])arg0->fBC)[i][j];
+                p = ((GnkTaskV *(*)[9])arg0->fBC)[i][j];
                 if (p) {
                     p->m803ABC68();
-                    ((Obj803DFE00V *(*)[9])arg0->fBC)[i][j] = 0;
+                    ((GnkTaskV *(*)[9])arg0->fBC)[i][j] = 0;
                 }
             }
         }
@@ -347,7 +347,7 @@ void LdCatalog_Release(LdCatalog *arg0) {
         GnkMainHeapFree(arg0->fC8, 0);
         arg0->fC8 = 0;
     }
-    p = ((Obj803DFE00V *)arg0->f220);
+    p = ((GnkTaskV *)arg0->f220);
     if (p) { p->m800074F8(); arg0->f220 = 0; }
 }
 
@@ -496,7 +496,7 @@ void LdCatalog_Phase2Pre(LdCatalog *arg0)
   file = arg0->fC0;
   if (file)
   {
-    ((Obj803DFE00V *)file)->m800074F8();
+    ((GnkTaskV *)file)->m800074F8();
     arg0->fC0 = 0;
   }
   arg0->f4 |= 0x8000;
@@ -544,7 +544,7 @@ typedef struct Obj803F72C0_f98 {
     VMotion *f120;
 } Obj803F72C0_f98;
 void LdCatalog_SetPageThumbnails(LdCatalog *arg0, s32 arg1) {
-    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
     M2C_UNK AbkData_SetResource(s32, s32, s32, s32, s32, s32);
     s32 LdCatalog_IsItemLocked(LdCatalog *arg0, s32 arg1, s32 arg2);
 
@@ -587,12 +587,12 @@ void LdCatalog_SetPageThumbnails(LdCatalog *arg0, s32 arg1) {
                 if (LdCatalog_IsItemLocked(arg0, row, j)) {
                     obj = ((arg0->f98)->f120);
                     if (obj != NULL) {
-                        fn_8001B480((s32)obj, id, 0, 3);
+                        AbkPlayer_SetCurrentMomlistId((s32)obj, id, 0, 3);
                     }
                 } else {
                     obj = ((arg0->f98)->f120);
                     if (obj != NULL) {
-                        fn_8001B480((s32)obj, id, 0, 0);
+                        AbkPlayer_SetCurrentMomlistId((s32)obj, id, 0, 0);
                     }
                 }
             } else {
@@ -751,7 +751,7 @@ arg0->f58=5;
 for(i=0;i<4;i++){value=(T_LdCatalog_CmdExecute_value *)lbl_8044AE00[i];if(value && value->f3C==1 && value->f40==0){busy=1;goto checked;}}
 busy=0;
 checked: if(busy)break;
-if(arg0->f220){((Obj803DFE00V *)arg0->f220)->m800074F8();arg0->f220=0;}
+if(arg0->f220){((GnkTaskV *)arg0->f220)->m800074F8();arg0->f220=0;}
 p=(Obj803ECB10 *)(GnkTask_New(0xC8));
 if(p)p=(Obj803ECB10 *)(SysCaution_ctor(p,(s32)arg0,(s32)(lbl_803BAA1C.s29),(s32)(lbl_803BAA1C.s38),0));
 arg0->f220=p;
@@ -761,7 +761,7 @@ if(!SysCaution_GetResult(arg0->f220))break;
 SysCaution_ReqCmdClose((s32)arg0->f220);arg0->f58++;break;
 case 7:
 p=(Obj803ECB10 *)(arg0->f220);if(p->f4&0x80000000)break;
-if(p){((Obj803DFE00V *)p)->m800074F8();arg0->f220=0;}
+if(p){((GnkTaskV *)p)->m800074F8();arg0->f220=0;}
 case 10:case 26:case 31:
 ready: arg0->f58=10;arg0->f4|=0x6000;
 if(arg0->fA8>9){
@@ -784,14 +784,14 @@ arg0->f58=15;LdCatalog_DeselectItem(arg0,arg0->f9C,arg0->fA0);LdCatalog_SetPageT
 if(--arg0->f9C<0)arg0->f9C=arg0->fB8-1;
 while(!((arg0->fA0+arg0->f9C*9)<arg0->fA8 && arg0->fAC_p[arg0->fA0+arg0->f9C*9].f8!=3))--arg0->fA0;
 if(arg0->f98->f120)arg0->f98->f120->v03(12,1);
-if(arg0->f98->f120)fn_8001B480((s32)arg0->f98->f120,12,0,0);
+if(arg0->f98->f120)AbkPlayer_SetCurrentMomlistId((s32)arg0->f98->f120,12,0,0);
 goto slideprev;
 case 20:nextpage:
 arg0->f58=20;LdCatalog_DeselectItem(arg0,arg0->f9C,arg0->fA0);LdCatalog_SetPageThumbnails(arg0,arg0->f9C);
 if(++arg0->f9C>=arg0->fB8)arg0->f9C=0;
 while(!((arg0->fA0+arg0->f9C*9)<arg0->fA8 && arg0->fAC_p[arg0->fA0+arg0->f9C*9].f8!=3))--arg0->fA0;
 if(arg0->f98->f120)arg0->f98->f120->v03(11,1);
-if(arg0->f98->f120)fn_8001B480((s32)arg0->f98->f120,11,0,0);
+if(arg0->f98->f120)AbkPlayer_SetCurrentMomlistId((s32)arg0->f98->f120,11,0,0);
 goto slidenext;
 case 25:up:
 arg0->f58=25;old=arg0->fA0;
@@ -815,7 +815,7 @@ case 45:slidenext:
 arg0->f58=45;arg0->f4&=~0x6000;
 arg0->f20C=obj->f21C->f8;
 if(arg0->fB4 && arg0->f98->f120)arg0->f98->f120->v06(14);
-if(arg0->f98->f120)fn_8001B480((s32)arg0->f98->f120,0,0,2);
+if(arg0->f98->f120)AbkPlayer_SetCurrentMomlistId((s32)arg0->f98->f120,0,0,2);
 LdCatalog_SelectItem(arg0,arg0->f9C,arg0->fA0);arg0->fA4=20.0f;arg0->f58++;break;
 case 46:
 arg0->fA4-=((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);
@@ -825,7 +825,7 @@ case 50:slideprev:
 arg0->f58=50;arg0->f4&=~0x6000;
 arg0->f20C=obj->f21C->f4;
 if(arg0->fB4 && arg0->f98->f120)arg0->f98->f120->v06(14);
-if(arg0->f98->f120)fn_8001B480((s32)arg0->f98->f120,0,0,1);
+if(arg0->f98->f120)AbkPlayer_SetCurrentMomlistId((s32)arg0->f98->f120,0,0,1);
 LdCatalog_SelectItem(arg0,arg0->f9C,arg0->fA0);arg0->fA4=20.0f;arg0->f58++;break;
 case 51:
 arg0->fA4-=((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);
@@ -837,20 +837,20 @@ case 56:
 arg0->fA4-=((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);if(arg0->fA4>0.0f)break;LdCatalog_SetCaption(arg0);goto ready;
 case 60:cancel:
 arg0->f58=60;arg0->f4&=~0x6000;
-if(arg0->f98->f120)fn_8001B480((s32)arg0->f98->f120,13,0,1);
+if(arg0->f98->f120)AbkPlayer_SetCurrentMomlistId((s32)arg0->f98->f120,13,0,1);
 arg0->fA4=20.0f;arg0->f58++;break;
 case 61:
 arg0->fA4-=((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);if(arg0->fA4>0.0f)break;
 GnuWipeManager_SetVisible((void*)GnuWipeManager_Get(),1);
-if(arg0->f98){delete (Obj803DFE00V*)arg0->f98;arg0->f98=0;}
+if(arg0->f98){delete (GnkTaskV*)arg0->f98;arg0->f98=0;}
 result0=-1;MrsUnit_SetResult(arg0,&result0);break;
 case 70:accept:
-arg0->f58=70;if(arg0->f98->f120)fn_8001B480((s32)arg0->f98->f120,1,0,10);
+arg0->f58=70;if(arg0->f98->f120)AbkPlayer_SetCurrentMomlistId((s32)arg0->f98->f120,1,0,10);
 arg0->fA4=40.0f;arg0->f58++;break;
 case 71:
 arg0->fA4-=((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);if(arg0->fA4>0.0f)break;
 MenuClearFlags63AC(arg0,0x6000);GnuWipeManager_SetVisible((void*)GnuWipeManager_Get(),1);
-if(arg0->f98){delete (Obj803DFE00V*)arg0->f98;arg0->f98=0;}
+if(arg0->f98){delete (GnkTaskV*)arg0->f98;arg0->f98=0;}
 result1=arg0->fA0+arg0->f9C*9;MrsUnit_SetResult(arg0,&result1);break;
 }
 }

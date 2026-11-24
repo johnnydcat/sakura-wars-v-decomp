@@ -62,7 +62,7 @@ typedef struct GnkAssistPermanence {
     s32 f4C;
     s32 f50;
     s32 f54;
-    Obj803DFE00V *f58;
+    GnkTaskV *f58;
     s32 f5C;
     s32 f60;
     union { s32 f64; u32 f64_1; };
@@ -655,7 +655,7 @@ void GnkAssistPermanence_Phase2Pre(void *arg0) {
             break;
         }
         found = (GnkPermanence *)ent->f8_fn(arg0);
-        obj->f58 = (Obj803DFE00V *)found;
+        obj->f58 = (GnkTaskV *)found;
         if (found == NULL) {
             obj->f50 = 2;
             obj->f54 = 2;

@@ -6,11 +6,11 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-/* S80096314: first parameter of MrsResList_FindResource */
-typedef struct S80096314 {
+/* T_MrsResList_FindResource_arg0: first parameter of MrsResList_FindResource */
+typedef struct T_MrsResList_FindResource_arg0 {
     u8 p0[0x34];
-    struct T_fn_80096314_p *f34;
-} S80096314;
+    struct T_MrsResList_FindResource_p *f34;
+} T_MrsResList_FindResource_arg0;
 /* MrsResList: vtable MrsResList_vtbl (auto/text_80096048.c); ctor/dtor MrsResList_ctor, MrsResList_dtor; alloc size 0x3C; base GnkTask */
 #define MrsResList_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -18,23 +18,23 @@ typedef struct S80096314 {
     void *f38;
 typedef struct MrsResList { MrsResList_MEMBERS } MrsResList;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800960FC_obj T_fn_800960FC_obj;
-typedef struct T_fn_8009625C_arg2 T_fn_8009625C_arg2;
-typedef struct T_fn_80096314_p T_fn_80096314_p;
-#define T_fn_800960FC_obj_MEMBERS \
+typedef struct T_MrsResource_dtor_obj T_MrsResource_dtor_obj;
+typedef struct T_MrsResList_Attach_arg2 T_MrsResList_Attach_arg2;
+typedef struct T_MrsResList_FindResource_p T_MrsResList_FindResource_p;
+#define T_MrsResource_dtor_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-struct T_fn_800960FC_obj { T_fn_800960FC_obj_MEMBERS };
-#define T_fn_8009625C_arg2_MEMBERS \
+struct T_MrsResource_dtor_obj { T_MrsResource_dtor_obj_MEMBERS };
+#define T_MrsResList_Attach_arg2_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
-struct T_fn_8009625C_arg2 { T_fn_8009625C_arg2_MEMBERS };
-#define T_fn_80096314_p_MEMBERS \
+struct T_MrsResList_Attach_arg2 { T_MrsResList_Attach_arg2_MEMBERS };
+#define T_MrsResList_FindResource_p_MEMBERS \
     s32 f0; \
     u8 p4[0x4]; \
     s32 f8; \
-    struct T_fn_80096314_p *fC;
-struct T_fn_80096314_p { T_fn_80096314_p_MEMBERS };
+    struct T_MrsResList_FindResource_p *fC;
+struct T_MrsResList_FindResource_p { T_MrsResList_FindResource_p_MEMBERS };
 
 struct ObjBase {
     u8 pad[0x10];
@@ -58,7 +58,7 @@ struct Obj : ObjBase {
 
 typedef struct RefHolder {
     u8 p0[0x34];
-    T_fn_800960FC_obj *ref;
+    T_MrsResource_dtor_obj *ref;
 } RefHolder;
 
 M2C_UNK GnkTagErrorf(void *, const char *, ...);
@@ -110,7 +110,7 @@ void *MrsResource_dtor(RefHolder *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
     M2C_UNK IzFree(void *, s32);
-    T_fn_800960FC_obj *obj;
+    T_MrsResource_dtor_obj *obj;
 
     if (arg0 != NULL) {
         if (&arg0->ref != NULL) {
@@ -158,7 +158,7 @@ void *MrsResList_dtor(MrsResList *arg0, s32 arg1) {
     return arg0;
 }
 
-void MrsResList_Attach(MrsResList *arg0, s32 arg1, T_fn_8009625C_arg2 *arg2, s32 arg3) {
+void MrsResList_Attach(MrsResList *arg0, s32 arg1, T_MrsResList_Attach_arg2 *arg2, s32 arg3) {
     void *GnkNew(s32);
     M2C_UNK GnkTagErrorf(void *, const char *, ...);
     extern const char lbl_803B8838[];
@@ -180,8 +180,8 @@ void MrsResList_Attach(MrsResList *arg0, s32 arg1, T_fn_8009625C_arg2 *arg2, s32
     }
 }
 
-s32 MrsResList_FindResource(S80096314 *arg0, s32 arg1) {
-    T_fn_80096314_p *p;
+s32 MrsResList_FindResource(T_MrsResList_FindResource_arg0 *arg0, s32 arg1) {
+    T_MrsResList_FindResource_p *p;
 
     p = arg0->f34;
     while (p != NULL) {

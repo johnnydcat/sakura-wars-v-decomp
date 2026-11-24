@@ -6,11 +6,11 @@
     Obj803DFE00_MEMBERS \
     s32 f34; \
     s32 f38; \
-    struct Obj803DFE00V *f3C; \
-    struct Obj803DFE00V *f40; \
+    struct GnkTaskV *f3C; \
+    struct GnkTaskV *f40; \
     s32 f44; \
-    struct Obj803DFE00V *f48; \
-    struct Obj803DFE00V *f4C; \
+    struct GnkTaskV *f48; \
+    struct GnkTaskV *f4C; \
     s32 f50; \
     s32 f54; \
     s32 f58; \
@@ -21,8 +21,8 @@
     s32 f6C; \
     s32 f70; \
     s32 f74; \
-    struct Obj803DFE00V *f78; \
-    struct Obj803DFE00V *f7C; \
+    struct GnkTaskV *f78; \
+    struct GnkTaskV *f7C; \
     struct HyTexture *f80; \
     u8 f84; \
     u8 p85[0x3]; \

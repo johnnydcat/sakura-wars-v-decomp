@@ -208,7 +208,7 @@ s32 IzHeap_Alloc(s32, s32, s32);
 
 void AbkAction_ResetParams(void);
 
-s32 fn_8002246C(s32 arg0, s32 arg1);
+s32 AbkLightServer_GetLight(s32 arg0, s32 arg1);
 
 M2C_UNK AbkAction_dtor(void *arg0, s32 arg1);
 
@@ -234,11 +234,11 @@ void AbkAction_DrawPost(void);
 
 s32 fn_80022D84(void *arg0);
 
-M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4);
+M2C_UNK AbkAction_ApplyVec4Op(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4);
 
 void AbkAction_AddParam(void);
 
-void fn_8002359C(void *arg0);
+void AbkClampColor(void *arg0);
 
 s32 fn_800241D8(void *arg0);
 
@@ -328,7 +328,7 @@ s32 AbkAction613_GetType(void) {
     return 0x265;
 }
 
-f32 fn_8002B0F4(AbkAction613 *self, f32 farg0, f32 farg1) {
+f32 AbkAction613_RandRange(AbkAction613 *self, f32 farg0, f32 farg1) {
     f32 IzFRand(f32);
     f32 d = farg1 - farg0;
 
@@ -356,12 +356,12 @@ void AbkAction613_CalcEnter(AbkAction613 *arg0) {
  arg0->fA4=p;
  ((f32 *)arg0->fC0)[i]=ReadSwapF32(&p->f4);
  p=arg0->fA4;
- value=fn_8002B0F4(arg0,ReadSwapF32(&p->f38),ReadSwapF32(&p->f3C));
+ value=AbkAction613_RandRange(arg0,ReadSwapF32(&p->f38),ReadSwapF32(&p->f3C));
  ((f32 *)arg0->fBC)[i*4]=value;
  p=arg0->fA4;
- ((f32 *)arg0->fBC)[i*4+1]=fn_8002B0F4(arg0,ReadSwapF32(&p->f40),SwapF32p_8004747C(&p->f44));
+ ((f32 *)arg0->fBC)[i*4+1]=AbkAction613_RandRange(arg0,ReadSwapF32(&p->f40),SwapF32p_8004747C(&p->f44));
  p=arg0->fA4;
- ((f32 *)arg0->fBC)[i*4+2]=fn_8002B0F4(arg0,SwapF32p_8004747C(&p->f48),SwapF32p_8004747C(&p->f4C));
+ ((f32 *)arg0->fBC)[i*4+2]=AbkAction613_RandRange(arg0,SwapF32p_8004747C(&p->f48),SwapF32p_8004747C(&p->f4C));
  }
  arg0->f0|=0x10000000; return;
  }}
@@ -542,8 +542,8 @@ entry=arg0->fA4;
       if(alpha>255)alpha=255;if(alpha<0)alpha=0;
       if(arg0->f28->f58&2){
         raw=data->f20;
-        fn_80022E7C(arg0,color,ABDA_SWAP32(raw),(f32*)((u8*)(void*)arg0->fBC+colorOffset),((void *)arg0->f28));
-        fn_8002359C((u8*)(void*)arg0->fBC+colorOffset);c=color;
+        AbkAction_ApplyVec4Op(arg0,color,ABDA_SWAP32(raw),(f32*)((u8*)(void*)arg0->fBC+colorOffset),((void *)arg0->f28));
+        AbkClampColor((u8*)(void*)arg0->fBC+colorOffset);c=color;
       packed=PackColor8002B424(lbl_805710B4[0],c);
       }else {c=(f32*)((u8*)(void*)arg0->fBC+colorOffset);
       packed=PackColor8002B424(lbl_805710B4[0],c);
@@ -628,7 +628,7 @@ s32 AbkAction352_GetType(void) {
 }
 
 void AbkAction352_DrawUpdate(AbkAction352 *arg0) {
-    s32 fn_8002246C(s32, s32);
+    s32 AbkLightServer_GetLight(s32, s32);
     M2C_UNK HyLight_SetColor(void *, M2C_UNK);
     void HyLight_SetColor2(void *, void *);
     f32 v[4];
@@ -641,7 +641,7 @@ void AbkAction352_DrawUpdate(AbkAction352 *arg0) {
     if ((arg0->f0 & 0x40000000) || (idx = arg0->f28->f4C) < 0) {
         return;
     }
-    h = (void *) fn_8002246C(arg0->f20->f64, idx);
+    h = (void *) AbkLightServer_GetLight(arg0->f20->f64, idx);
     obj = arg0->f2C;
     raw = obj->f4;
     if ((s32) ABDA_SWAP32(raw) == 0) {

@@ -310,7 +310,7 @@ typedef void Ret801C8D28;
 static inline u32 CellFlags801C8958(const T_fn_801C8958_cell *p) { return p->f4; }
 
 #include "ActorSpawnVt.h"
-typedef struct Str803C48B8 { char s0[0x37]; char s37[0x29]; } Str803C48B8; /* lbl_803C48B8: string pool, one object */
+typedef struct Str803C48B8 { char s0[0x37]; char s37[0x29]; } Str803C48B8; /* SlgThinkCtrlStrings: string pool, one object */
 
 M2C_UNK IzMemCopy(s32, s32, s32);
 
@@ -446,7 +446,7 @@ void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 u8 SlgFlag_Get(u32 arg0);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 f32 IzFRand(f32);
 
@@ -1410,7 +1410,7 @@ extern const f32 lbl_8057388C;
 extern const f32 lbl_80573888;
 extern const s16 lbl_80573898[4];
 extern const s16 lbl_805738A0[4];
-extern const Str803C48B8 lbl_803C48B8;
+extern const Str803C48B8 SlgThinkCtrlStrings;
 f32 rect[4],left[4],right[4],pos[4];
 s16 cx,cy,lx,ly,rx,ry,bx,by;
 u32 mask;
@@ -1515,7 +1515,7 @@ if((s16)best2>e){best2=e;bestx=wnx.v;besty=wny.v;cell->f4|=0x80000000;break;}
 if((s16)best2!=0)goto fail;
 success:
 chosen->f4|=0x40000000;
-GnkPrintf(lbl_803C48B8.s0,arg1->f90,(s16)bestx,(s16)besty);
+GnkPrintf(SlgThinkCtrlStrings.s0,arg1->f90,(s16)bestx,(s16)besty);
 return 1;
 fail:
 SlgThinkCtrl_DeletePath(arg0);return 0;
@@ -1524,7 +1524,7 @@ SlgThinkCtrl_DeletePath(arg0);return 0;
 s32 SlgThinkCtrl_SelectGoal(TileSearchC835C *arg0, s16 arg1, s16 arg2) {
 extern const s16 lbl_805738A8[4];
 extern const s16 lbl_805738B0[4];
-extern const Str803C48B8 lbl_803C48B8;
+extern const Str803C48B8 SlgThinkCtrlStrings;
 S801C6278_f54 *map; S801C6278_f54 *m; DelObj *obj; T_fn_801C8958_cell *entry;
 s32 idx;
 s32 x,y;
@@ -1579,7 +1579,7 @@ break;
 }while(i<4);
 if(best!=0)goto fail;
 success:
-GnkPrintf(lbl_803C48B8.s37,(s16)x,(s16)y);
+GnkPrintf(SlgThinkCtrlStrings.s37,(s16)x,(s16)y);
 return 1;
 fail:
 SlgThinkCtrl_DeletePath(arg0);
@@ -1670,6 +1670,6 @@ extern const s16 lbl_805738A0[4] = { 0, -1, 0, 1 };  /* 0x805738A0 size 0x8 */
 extern const s16 lbl_805738A8[4] = { -1, 0, 1, 0 };  /* 0x805738A8 size 0x8 */
 extern const s16 lbl_805738B0[4] = { 0, -1, 0, 1 };  /* 0x805738B0 size 0x8 */
 
-extern const Str803C48B8 lbl_803C48B8 = { "[SLG][Think] Target candidacy unit id: %d : ( %d, %d )", "[SLG][Think] Goal candidacy: ( %d, %d )" };
+extern const Str803C48B8 SlgThinkCtrlStrings = { "[SLG][Think] Target candidacy unit id: %d : ( %d, %d )", "[SLG][Think] Goal candidacy: ( %d, %d )" };
 
 } /* extern "C" */

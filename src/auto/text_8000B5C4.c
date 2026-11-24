@@ -905,7 +905,7 @@ s32 fn_8000C1C8(void) {
     return 0;
 }
 
-s32 fn_8000C21C(void) {
+s32 SysMemCardIsDataExist(void) {
     s32 SysMemCardIsBusy(void);
     extern SysMemCard *gSysMemCard;
     s32 temp_r0;
@@ -920,7 +920,7 @@ s32 fn_8000C21C(void) {
     return 0;
 }
 
-s32 fn_8000C270(void) {
+s32 SysMemCardIsCapacityOk(void) {
     s32 SysMemCardIsBusy(void);
     extern SysMemCard *gSysMemCard;
     s32 temp_r0;
@@ -988,7 +988,7 @@ s32 fn_8000C3A8(void) {
     return 0;
 }
 
-s64 fn_8000C3EC(void) {
+s64 SysMemCardGetNandStatus(void) {
     extern SysMemCard *gSysMemCard;
     return gSysMemCard->fD8_64;
 }
@@ -1136,8 +1136,8 @@ s32 SysSaveSuspendFile(S8000C4E0 *arg0, s32 arg1) {
  u32 SysSuspendWork_GetAdvWorkSize();
  void *SysSuspendWork_GetSlgWork();
  u32 SysSuspendWork_GetSlgWorkSize();
- void *fn_800D980C();
- u32 fn_800D9848();
+ void *SysSuspendWork_GetAdvGameWork();
+ u32 SysSuspendWork_GetAdvGameWorkSize();
  s32 SysPlayTime_GetSeconds();
  s32 AdvSuspend_SaveGame(void*,s32);
  u32 AdvSuspend_CalcGameSize();
@@ -1165,8 +1165,8 @@ s32 SysSaveSuspendFile(S8000C4E0 *arg0, s32 arg1) {
   void *src;
   u32 size;
   u8 *dst;
-  src = fn_800D980C();
-  size = fn_800D9848();
+  src = SysSuspendWork_GetAdvGameWork();
+  size = SysSuspendWork_GetAdvGameWorkSize();
   dst = p->f10.part.a;
   if (size > 0x11C0) return 0;
   IzMemCopy(dst, src, size);
@@ -1186,7 +1186,7 @@ s32 SysSaveSuspendFile(S8000C4E0 *arg0, s32 arg1) {
 s32 SysMemCardPrintSuspendFileInfo(S8000C4E0 *arg0) {
 M2C_UNK GnkPrintf(const void *, ...);
 u32 SysSuspendWork_GetAdvWorkSize();
-u32 fn_800D9848();
+u32 SysSuspendWork_GetAdvGameWorkSize();
 u32 AdvSuspend_CalcGameSize();
 s32 AdvSuspend_LoadGame(void *);
 u32 SysSuspendWork_GetSlgWorkSize();
@@ -1195,7 +1195,7 @@ void fn_80008580(void);
 M2C_UNK IzMemCopy(void *, void *, s32);
 void *SysSuspendWork_GetAdvWork();
 void *SysSuspendWork_GetSlgWork();
-void *fn_800D980C();
+void *SysSuspendWork_GetAdvGameWork();
 M2C_UNK SysPlayTime_Set(s32);
 SaveTail8000B5C4 *p;
 s32 value;
@@ -1218,8 +1218,8 @@ void *dst;
 void *src;
 u32 size;
 dst = p->f10.part.a;
-src = fn_800D980C();
-size = fn_800D9848();
+src = SysSuspendWork_GetAdvGameWork();
+size = SysSuspendWork_GetAdvGameWorkSize();
 if (size > 0x11C0) return 0;
 IzMemCopy(src, dst, 0x11C0);
 dst = p->f10.part.b;

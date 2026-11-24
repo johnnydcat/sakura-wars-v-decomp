@@ -315,7 +315,7 @@ extern void *SlgUnitStateAtkSpecial_vtbl[];
 
 extern T_lbl_8056FF68 *gSlgFlag;
 extern s32 lbl_8056FF6C;
-void fn_800194AC(void);
+void GnkHbmDisableIcon(void);
 M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
 void SlgUnit_SavePosition(void *);
 void SlgUnit_RequestState(void *,s32,s32,s32,s32,f32);
@@ -340,7 +340,7 @@ arg0->f88=-1;
 arg0->f8C=0;
 arg0->f90=0;
 arg0->f94=0;
-fn_800194AC();
+GnkHbmDisableIcon();
 p=(SlgFreeCursorUnit *)ScrSystem_Get(); p->f18|=0x0EF08000;
 if (Actor_IsZero(arg0->f4C)) {
 p=(SlgFreeCursorUnit *)gSlgWork->f50;
@@ -374,7 +374,7 @@ return arg0;
 
 void SlgUnitStateAtkSpecial_Kill(SlgUnitStateBase *arg0) {
     void GnkMsSetBGMVolume(s32, f32);
-    M2C_UNK fn_80019464(void);
+    M2C_UNK GnkHbmEnableIcon(void);
     void *ScrSystem_Get(void);
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     M2C_UNK SlgUnitStateBase_Kill(void *);
@@ -386,7 +386,7 @@ void SlgUnitStateAtkSpecial_Kill(SlgUnitStateBase *arg0) {
     if (gSlgWork->f3C != -1) {
         GnkMsSetBGMVolume(gSlgWork->f3C, 1.0f);
     }
-    fn_80019464();
+    GnkHbmEnableIcon();
     obj = (R_fn_800A6B60 *)ScrSystem_Get();
     obj->f18 = (s32) (obj->f18 & 0xF10F7FFF);
     SlgUnitStateBase_Kill(arg0);
@@ -1199,7 +1199,7 @@ void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 void SlgSound_StopAll(s32);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 void SlgVoiceMan_StopFile(void *arg0, s32 arg1);
 

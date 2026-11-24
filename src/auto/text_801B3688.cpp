@@ -220,7 +220,7 @@ struct SubNode {
     SubNode *next;
 };
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 EmbeddedAt14 * SlgUnitAbk_ctor(EmbeddedAt14 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 
@@ -632,12 +632,12 @@ void SlgUnit_SendAbkMessage(S801A5624 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
 
 /* unit-local structs (m2 fork A) */
 void fn_801B42C4(S801A5624 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_8001B480(void *, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
     N_fn_801B3FF8_p *p;
 
     for (p = arg0->f3E0; p != NULL; p = p->fF4) {
         if (arg1 < 0 || arg1 == p->fEC) {
-            fn_8001B480((u8 *)&p->f14, arg2, arg3, arg4);
+            AbkPlayer_SetCurrentMomlistId((u8 *)&p->f14, arg2, arg3, arg4);
         }
     }
 }
@@ -690,6 +690,6 @@ void fn_801B444C(S801B444C *arg0, s32 arg1, f32 farg0) {
 
 #include "Actor801CD6E4.h"
 
-M2C_UNK fn_8001B480(void *, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
 
 } /* extern "C" */

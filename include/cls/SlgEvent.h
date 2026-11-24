@@ -39,14 +39,14 @@ typedef struct SlgEventSeLink {
     union { struct Obj80406E20V *f4C; struct SlgFile *loader; }; \
     s32 f50; \
     s32 f54; \
-    union { struct AbsManager *f58; struct Obj803DF4E0V *f58_v; }; /* AbsManager_ctor object; f58_v for delete */ \
+    union { struct AbsManager *f58; struct IzBaseV *f58_v; }; /* AbsManager_ctor object; f58_v for delete */ \
     struct SlgEventNotice *f5C; \
     struct SlgEventSeLink *f60; \
     s32 f64; \
     union { s32 f68; u32 unk68; }; \
     s32 f6C; \
-    struct Obj803DF4E0V *f70; \
-    struct Obj803DF4E0V *f74; \
+    struct IzBaseV *f70; \
+    struct IzBaseV *f74; \
     s32 f78; \
     s32 f7C; \
     s32 f80; \

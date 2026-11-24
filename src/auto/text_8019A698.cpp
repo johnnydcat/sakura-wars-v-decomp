@@ -186,11 +186,11 @@ void SlgEnvCtrl_SetEnvEnables(SlgEnvCtrl *arg0, s32 arg1) {
 }
 
 void SlgEnvCtrl_RequestGarbageCollection(void *arg0) {
-    M2C_UNK fn_8036C3AC(void);
-    M2C_UNK fn_80373900(void);
+    M2C_UNK HyObjManager_RequestGarbageCollect(void);
+    M2C_UNK HyTexSystem_RequestGarbageCollect(void);
 
-    fn_8036C3AC();
-    fn_80373900();
+    HyObjManager_RequestGarbageCollect();
+    HyTexSystem_RequestGarbageCollect();
 }
 
 M2C_UNK SlgEnvCtrl_dtor(SlgUnit *arg0, s32 arg1) {

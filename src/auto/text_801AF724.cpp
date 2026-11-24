@@ -226,7 +226,7 @@ void SlgMain_ChangeField(void *arg0, s32 arg1, s32 arg2);
 
 void * fn_8019F630(void *arg0, s32 arg1);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 s32 SlgGetCooperationId(s32 arg0, s32 arg1);
 

@@ -168,6 +168,6 @@ static void fn_80197728(SlgUnitStateGenerate *arg0) {
     SlgUnit_DeleteAbk((s32)arg0->f4C, 0x2A94);
 }
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 } /* extern "C" */

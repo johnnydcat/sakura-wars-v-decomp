@@ -17,7 +17,7 @@ typedef struct S80175A60_f104 S80175A60_f104;
     u8 p0[0x4]; \
     s32 *f4; \
     void *f8; /* vtable &SlgCollision_vtbl[22] */
-struct S80175A60_f104 { S80175A60_f104_MEMBERS }; /* built by fn_8006343C; the transform fn_80061018 / CollQuery_Begin take */
+struct S80175A60_f104 { S80175A60_f104_MEMBERS }; /* built by Obj803E70E0_ctor; the transform fn_80061018 / CollQuery_Begin take */
 #define S80175A60_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

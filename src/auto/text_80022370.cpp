@@ -16,9 +16,9 @@ extern s32 gHyCurrentEnv;
 
 extern s32 gAbkWorkHeap;
 
-static inline void CallVTask03(Obj803DFE00V *p) { p->m803ABC68(); } 
+static inline void CallVTask03(GnkTaskV *p) { p->m803ABC68(); } 
 
-void fn_80022370(AbkLightServer *arg0, S80362C34 *arg1, s32 arg2, s32 arg3) {
+void AbkLightServer_FreeLight(AbkLightServer *arg0, S80362C34 *arg1, s32 arg2, s32 arg3) {
 M2C_UNK HyEnv_CommitLight(void *);
 M2C_UNK HyLightSet_SetLight(s32,s32,s32);
 M2C_UNK HyLightSet_SetAmbient(s32,s32);
@@ -48,7 +48,7 @@ HyLightSet_SetAmbient(arg1->f180,value);
 }
 }
 
-s32 fn_8002246C(AbkLightServer *arg0, s32 arg1) {
+s32 AbkLightServer_GetLight(AbkLightServer *arg0, s32 arg1) {
     if (arg0->f0 & 0x40000000) {
         return 0;
     }
@@ -197,13 +197,13 @@ void AbkLightServer_ReleaseLights(AbkLightServer *arg0) {
     AbkLightServer *self = arg0;
     zero = 0;
     for (i = 0; i < self->f10; i++) {
-        Obj803DFE00V *obj = (Obj803DFE00V *)self->f8[i].f0;
+        GnkTaskV *obj = (GnkTaskV *)self->f8[i].f0;
         if (obj != NULL) {
             CallVTask03(obj);
             self->f8[i].f0 = (void *)zero;
         }
         for (j = 0; j < 8; j++) {
-            obj = (Obj803DFE00V *)self->f8[i].f4[j];
+            obj = (GnkTaskV *)self->f8[i].f4[j];
             if (obj != NULL) {
                 CallVTask03(obj);
                 self->f8[i].f4[j] = (void *)zero;

@@ -144,6 +144,6 @@ void *SlgUnitStateYell_ctor(SlgUnitStateYell *arg0, s32 arg1, s32 arg2, s32 arg3
     return arg0;
 }
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 } /* extern "C" */

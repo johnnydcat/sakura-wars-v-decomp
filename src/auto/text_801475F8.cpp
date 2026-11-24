@@ -23,7 +23,7 @@ typedef struct SlgThinkManager {
     s32 f20;
     s32 f24;
     s32 f28;
-    Obj803DFE00V *f2C;
+    GnkTaskV *f2C;
     s32 f30;
     s32 f34;
     s32 f38;
@@ -139,8 +139,8 @@ M2C_UNK SlgThinkManager_dtor(SlgThinkManager *arg0, s32 arg1) {
 }
 
 void SlgThinkManager_Phase2(SlgThinkManager *arg0) {
-    Obj803DFE00V *task;
-    Obj803DFE00V *next;
+    GnkTaskV *task;
+    GnkTaskV *next;
 
     if ((arg0->f4 & 0x10000000) == 0) {
         return;
@@ -151,7 +151,7 @@ void SlgThinkManager_Phase2(SlgThinkManager *arg0) {
             if (!(task->f4 & 0x08000000)) {
                 break;
             }
-            next = (Obj803DFE00V *)task->f28;
+            next = (GnkTaskV *)task->f28;
             if (task != NULL) {
                 delete task;
                 arg0->f2C = 0;
@@ -164,7 +164,7 @@ void SlgThinkManager_Phase2(SlgThinkManager *arg0) {
     }
 }
 void SlgThinkManager_Phase3(SlgThinkManager *arg0) {
-    Obj803DFE00V *task;
+    GnkTaskV *task;
 
     if (arg0->f4 & 0x10000000) {
         task = arg0->f2C;
@@ -175,7 +175,7 @@ void SlgThinkManager_Phase3(SlgThinkManager *arg0) {
 }
 
 void SlgThinkManager_Phase4(SlgThinkManager *arg0) {
-    Obj803DFE00V *task;
+    GnkTaskV *task;
 
     if (arg0->f4 & 0x10000000) {
         task = arg0->f2C;
@@ -192,12 +192,12 @@ void SlgThinkManager_Reset(SlgThinkManager *arg0) {
 }
 
 void SlgThinkManager_Clear(SlgThinkManager *arg0) {
-    Obj803DFE00V *node;
-    Obj803DFE00V *next;
+    GnkTaskV *node;
+    GnkTaskV *next;
 
     node = arg0->f2C;
     while (node != NULL) {
-        next = ((Obj803DFE00V *)node->f28);
+        next = ((GnkTaskV *)node->f28);
         if (node != NULL) {
             delete node;
         }
@@ -209,11 +209,11 @@ void SlgThinkManager_Clear(SlgThinkManager *arg0) {
 void *SlgThinkManager_AddThink(SlgThinkManager *arg0, s32 arg1) {
     void *fn_801C7EB0(s32, s32, void *);
     Obj804013E8_f28 *p = (Obj804013E8_f28 *)arg0->f28;
-    Obj803DFE00V *node;
+    GnkTaskV *node;
     SlgUnit *cur;
     SlgUnit *next;
 
-    node = (Obj803DFE00V *)fn_801C7EB0(p->f468, arg1, p);
+    node = (GnkTaskV *)fn_801C7EB0(p->f468, arg1, p);
     if (node == NULL) {
         return NULL;
     }

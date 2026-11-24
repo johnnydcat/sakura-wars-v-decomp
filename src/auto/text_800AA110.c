@@ -1,24 +1,24 @@
 /* Functions from 0x800AA110 to 0x800AA45C, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S800AA110: first parameter of GnuCod_Load */
-#define S800AA110_MEMBERS \
+/* T_GnuCod_Load_arg0: first parameter of GnuCod_Load */
+#define T_GnuCod_Load_arg0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0xC]; \
     u32 f14; \
     s32 f18;
-typedef struct S800AA110 { S800AA110_MEMBERS } S800AA110;
+typedef struct T_GnuCod_Load_arg0 { T_GnuCod_Load_arg0_MEMBERS } T_GnuCod_Load_arg0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800AA110_arg1 T_fn_800AA110_arg1;
-typedef struct T_fn_800AA110_record T_fn_800AA110_record;
-typedef struct T_fn_800AA110_source T_fn_800AA110_source;
-#define T_fn_800AA110_arg1_MEMBERS \
+typedef struct T_GnuCod_Load_arg1 T_GnuCod_Load_arg1;
+typedef struct T_GnuCod_Load_record T_GnuCod_Load_record;
+typedef struct T_GnuCod_Load_source T_GnuCod_Load_source;
+#define T_GnuCod_Load_arg1_MEMBERS \
     u32 f0; \
     u32 f4; \
     u32 f8;
-struct T_fn_800AA110_arg1 { T_fn_800AA110_arg1_MEMBERS };
-#define T_fn_800AA110_record_MEMBERS \
+struct T_GnuCod_Load_arg1 { T_GnuCod_Load_arg1_MEMBERS };
+#define T_GnuCod_Load_record_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8; \
@@ -39,8 +39,8 @@ struct T_fn_800AA110_arg1 { T_fn_800AA110_arg1_MEMBERS };
     u32 f70; \
     u32 f74; \
     f32 f78;
-struct T_fn_800AA110_record { T_fn_800AA110_record_MEMBERS };
-#define T_fn_800AA110_source_MEMBERS \
+struct T_GnuCod_Load_record { T_GnuCod_Load_record_MEMBERS };
+#define T_GnuCod_Load_source_MEMBERS \
     u8 p0[0x10]; \
     u32 f10; \
     u8 p14[0xC]; \
@@ -49,7 +49,7 @@ struct T_fn_800AA110_record { T_fn_800AA110_record_MEMBERS };
     u32 f30; \
     u32 f34; \
     u8 p38[0x8];
-struct T_fn_800AA110_source { T_fn_800AA110_source_MEMBERS };
+struct T_GnuCod_Load_source { T_GnuCod_Load_source_MEMBERS };
 
 static inline void SwapFloatAD508(f32 *p) { f32 raw=*p; f32 value=raw; u32 sw=__lwbrx(&value,0); *(u32*)p=sw; }
 static inline void SwapWordPtrAD508(u32 *p) { u32 value=*p; u32 sw=__lwbrx(&value,0); *p=sw; }
@@ -66,14 +66,14 @@ typedef struct Triple {
 
 extern Triple SysOption_State1_pmf;
 
-s32 GnuCod_Load(S800AA110 *arg0,const T_fn_800AA110_arg1 *arg1) {
+s32 GnuCod_Load(T_GnuCod_Load_arg0 *arg0,const T_GnuCod_Load_arg1 *arg1) {
  void GnuCod_Release(void*);
  s32 GnkNewArray(s32);
  M2C_UNK GnkDeleteArray(s32);
  s32 offset;
- T_fn_800AA110_source *source;
+ T_GnuCod_Load_source *source;
  u32 i,v;
- T_fn_800AA110_record *record;
+ T_GnuCod_Load_record *record;
  s32 j;
  GnuCod_Release(arg0);
  if(arg1->f0==0x47434F44){
@@ -85,9 +85,9 @@ s32 GnuCod_Load(S800AA110 *arg0,const T_fn_800AA110_arg1 *arg1) {
  if(!arg0->f18)goto error;
  v=arg1->f8;
  v=__rlwimi((v>>8)&0xFF00,v,8,24,31)|__rlwimi((v<<8)&0xFF0000,v,24,0,7);
- source=(T_fn_800AA110_source *)((u8*)arg1+v);
+ source=(T_GnuCod_Load_source *)((u8*)arg1+v);
  for(i=0,offset=0;i<arg0->f14;offset+=128,i++,source++){
- record=(T_fn_800AA110_record *)(((u8 *)arg0->f18)+offset);
+ record=(T_GnuCod_Load_record *)(((u8 *)arg0->f18)+offset);
  for(j=0;j<4;j++)((f32*)record)[j]=((f32*)source)[j];
  for(j=0;j<4;j++)(&record->f10)[j]=(&source->f10)[j];
  for(j=0;j<4;j++)(&record->f20)[j]=(&source->f20)[j];

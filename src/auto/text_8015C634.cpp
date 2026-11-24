@@ -511,8 +511,8 @@ void SlgArmsPrimitiveGauge_releaseRect(SlgArmsPrimitiveGauge *arg0) {
 
     zero = 0;
     for (i = 0, off = 0; i < arg0->f54; off += 4, i++) {
-        if (*(Obj803DFE00V **)(arg0->f50 + off) != NULL) {
-            delete *(Obj803DFE00V **)(arg0->f50 + off);
+        if (*(GnkTaskV **)(arg0->f50 + off) != NULL) {
+            delete *(GnkTaskV **)(arg0->f50 + off);
             *(s32 *)(arg0->f50 + off) = zero;
         }
     }

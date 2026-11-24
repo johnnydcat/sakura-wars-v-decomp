@@ -98,10 +98,10 @@ void MlSfdAnalyze_FreeBuffer(MlSfdAnalyze *);
 void *MlSfdAnalyze_dtor(MlSfdAnalyze *arg0, s32 arg1) {
     extern void *MlSfdAnalyze_vtbl[4];
     extern u8 IzBase_vtbl[];
-    Obj803DF4E0V *child;
+    IzBaseV *child;
 
     if (arg0 != NULL) {
-        child = (Obj803DF4E0V *)arg0->f28;
+        child = (IzBaseV *)arg0->f28;
         arg0->f10 = ((u8 *)MlSfdAnalyze_vtbl);
         if (child != NULL) {
             delete child;
@@ -202,17 +202,17 @@ return 0;
 
 M2C_UNK mwPlyGetHdrInf(s32, s32, void *);
 void MlSfdAnalyze_Update(MlSfdAnalyze *arg0) {
-    Obj803DF4E0V *child;
+    IzBaseV *child;
     u32 flags;
 
     flags = arg0->f4;
     if (!(flags & 0x40000000) && !(flags & 0x08000000) && (flags & 0x20000000)) {
         if (flags & 0x80000000) {
-            child = (Obj803DF4E0V *)arg0->f28;
+            child = (IzBaseV *)arg0->f28;
             if (child != NULL) {
                 if (child->f4 & 0x40000000) {
                     do {
-                        child = (Obj803DF4E0V *)arg0->f28;
+                        child = (IzBaseV *)arg0->f28;
                         delete child;
                         arg0->f28 = 0;
                         arg0->f4 &= ~0x80000000;
@@ -309,7 +309,7 @@ void *MlSfdBase_dtor(MlSfdBase *arg0, s32 arg1) {
     return arg0;
 }
 
-void MlSfdBase_RequestDelete(Obj803DFE00V *arg0);
+void MlSfdBase_RequestDelete(GnkTaskV *arg0);
 
 s32 MlSfdSystem_Regist(s32 arg0);
 

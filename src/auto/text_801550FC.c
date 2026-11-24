@@ -4,12 +4,12 @@
 #include "cls/Obj804023C0.h"
 #include "cls/SlgUnit.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S801551D4_temp_r31: pointer type inferred from use (tinf): fn_801551D4:temp_r31 */
+/* S801551D4_temp_r31: pointer type inferred from use (tinf): Obj804023C0_Phase3Pre:temp_r31 */
 #define S801551D4_temp_r31_MEMBERS \
     u8 p0[0x120]; \
     struct S801551D4_temp_r4 *f120;
 typedef struct S801551D4_temp_r31 { S801551D4_temp_r31_MEMBERS } S801551D4_temp_r31;
-/* S801551D4_temp_r4: pointer type inferred from use (tinf): fn_801551D4:temp_r4 */
+/* S801551D4_temp_r4: pointer type inferred from use (tinf): Obj804023C0_Phase3Pre:temp_r4 */
 #define S801551D4_temp_r4_MEMBERS \
     u8 p0[0x42]; \
     u16 f42;
@@ -49,15 +49,15 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 
 typedef struct Vec4_801552D0 { f32 x, y, z, w; } Vec4_801552D0;
 
-void *fn_801550FC(Obj804023C0 *arg0, s32 arg1, s32 arg2) {
+void *Obj804023C0_ctor(Obj804023C0 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkTask_ctor2();
     M2C_UNK SlgMsgNode_ctor(s32, s32);
-    extern void *lbl_804023C0[];
+    extern void *Obj804023C0_vtbl[];
 
     GnkTask_ctor2();
     SlgMsgNode_ctor((s32)&arg0->f34_node, arg2);
-    arg0->f10 = ((M2C_UNK *)lbl_804023C0);
-    arg0->f34 = ((M2C_UNK *)lbl_804023C0) + 14;
+    arg0->f10 = ((M2C_UNK *)Obj804023C0_vtbl);
+    arg0->f34 = ((M2C_UNK *)Obj804023C0_vtbl) + 14;
     arg0->actor = 0;
     arg0->f4C = 0;
     arg0->phase = 0.0f;
@@ -65,11 +65,11 @@ void *fn_801550FC(Obj804023C0 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void fn_80155170(Obj804023C0 *arg0) {
+void Obj804023C0_Kill(Obj804023C0 *arg0) {
     arg0->f18 = (s32) (arg0->f18 | 0x80000000);
 }
 
-void fn_80155180(Obj804023C0 *arg0) {
+void Obj804023C0_Phase2Pre(Obj804023C0 *arg0) {
     void fn_801552CC(Obj804023C0 *);
     s32 fn_801C113C(SlgUnit *);
     SlgUnit *temp;
@@ -88,7 +88,7 @@ typedef struct V_fn_801552D0_lbl_805709A0 {
     u8 p0[0x28];
     void * f28;
 } V_fn_801552D0_lbl_805709A0;
-void fn_801551D4(Obj804023C0 *arg0) {
+void Obj804023C0_Phase3Pre(Obj804023C0 *arg0) {
     extern V_fn_801552D0_lbl_805709A0 *gHyCurrentEnv;
     M2C_UNK HyEnv_CommitAttr();
     s32 fn_801C113C(SlgUnit *);
@@ -114,7 +114,7 @@ void fn_801551D4(Obj804023C0 *arg0) {
     }
 }
 
-void fn_80155278(Obj804023C0 *arg0) {
+void Obj804023C0_Phase4Pre(Obj804023C0 *arg0) {
     void fn_80155788(Obj804023C0 *);
     s32 fn_801C113C(SlgUnit *);
     SlgUnit *temp;
@@ -266,7 +266,7 @@ void fn_80155788(Obj804023C0 *arg0) {
     }
 }
 
-Obj804023C0 *fn_80155844(Obj804023C0 *arg0, s32 arg1) {
+Obj804023C0 *Obj804023C0_dtor(Obj804023C0 *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
@@ -281,9 +281,9 @@ Obj804023C0 *fn_80155844(Obj804023C0 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801558AC(s32 arg0, s32 arg1) {
-    Obj804023C0 *fn_80155844(Obj804023C0 *, s32);
-    fn_80155844((Obj804023C0 *)(arg0 - 0x34), arg1);
+void Obj804023C0_dtor_thunk(s32 arg0, s32 arg1) {
+    Obj804023C0 *Obj804023C0_dtor(Obj804023C0 *, s32);
+    Obj804023C0_dtor((Obj804023C0 *)(arg0 - 0x34), arg1);
 }
 
 /* data (moved from auto_data/data_80402370.c) */
@@ -296,10 +296,10 @@ extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 extern void SlgMsgNode_BroadcastMessage();
 extern void SlgMsgNode_OnMessage();
-void *lbl_804023C0[20] = {
-    0, 0, &fn_80155844, &IzTask_Phase1Pre,
-    &IzTask_Phase1Post, &fn_80155180, &IzTask_Phase2Post, &fn_801551D4,
-    &IzTask_Phase3Post, &fn_80155278, &IzTask_Phase4Post, &IzTask_CanDelete,
-    &IzTask_Slot30, &fn_80155170, 0, 0,
-    &fn_801558AC, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, 0
+void *Obj804023C0_vtbl[20] = {
+    0, 0, &Obj804023C0_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &Obj804023C0_Phase2Pre, &IzTask_Phase2Post, &Obj804023C0_Phase3Pre,
+    &IzTask_Phase3Post, &Obj804023C0_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &Obj804023C0_Kill, 0, 0,
+    &Obj804023C0_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, 0
 };

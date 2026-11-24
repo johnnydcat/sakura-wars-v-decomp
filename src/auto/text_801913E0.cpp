@@ -182,7 +182,7 @@ static void fn_80197728(S_fn_80197728_801913E0 *arg0) {
 
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 

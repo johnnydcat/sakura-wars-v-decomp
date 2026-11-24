@@ -18,14 +18,14 @@ extern "C" {
 #define Obj803F77B8_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
-    Obj803DFE00V *f38; \
+    GnkTaskV *f38; \
     s32 f3C; \
     s32 f40; \
     s32 f44; \
     s32 f48; \
     s32 f4C; \
     s32 f50; \
-    Obj803DFE00V *f54; \
+    GnkTaskV *f54; \
     union { s32 *f58; u32 f58_u; };
 typedef struct LdPotRes { Obj803F77B8_MEMBERS } LdPotRes;
 /* S800EC740_sp8: pointer type inferred from use (tinf): LdPotPassword_CheckChecksum:sp8, LdPotPassword_CalcChecksum:arg2, LdPotPassword_SetChecksum:arg2, LdPotPassword_VerifyChecksum:arg2 */
@@ -85,7 +85,7 @@ struct DelObj4 {
     virtual ~DelObj4();
 };
 
-M2C_UNK fn_8001B480(s32, s32, s32, s32);
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
@@ -134,12 +134,12 @@ s32 LdPot_MoveCursor(void *obj, s32 arg1) {
 }
 
 void LdPot_SetCursor(LdPot *arg0, s32 arg1) {
-    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+    M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
     if (arg0->f3C != arg1) {
-        fn_8001B480(arg0->f44, 2, 1, arg1 + 5);
-        fn_8001B480(arg0->f44, arg1 + 0xA, 1, 2);
-        fn_8001B480(arg0->f44, arg0->f3C + 0xA, 1, 3);
+        AbkPlayer_SetCurrentMomlistId(arg0->f44, 2, 1, arg1 + 5);
+        AbkPlayer_SetCurrentMomlistId(arg0->f44, arg1 + 0xA, 1, 2);
+        AbkPlayer_SetCurrentMomlistId(arg0->f44, arg0->f3C + 0xA, 1, 3);
         arg0->f3C = arg1;
     }
 }
@@ -162,12 +162,12 @@ void fn_800EC310(LdPot *arg0) {
 void fn_800EC334(LdPot *arg0) {
     s32 i;
 
-    fn_8001B480(arg0->f44, 1, 1, 1);
-    fn_8001B480(arg0->f44, 2, 1, 9);
+    AbkPlayer_SetCurrentMomlistId(arg0->f44, 1, 1, 1);
+    AbkPlayer_SetCurrentMomlistId(arg0->f44, 2, 1, 9);
     for (i = 0; i < 4; i++) {
-        fn_8001B480(arg0->f44, i + 0xA, 1, 1);
+        AbkPlayer_SetCurrentMomlistId(arg0->f44, i + 0xA, 1, 1);
     }
-    fn_8001B480(arg0->f44, 0x63, 1, 1);
+    AbkPlayer_SetCurrentMomlistId(arg0->f44, 0x63, 1, 1);
     arg0->f34 = 4;
     arg0->f4C = 0x3A;
 }
@@ -175,17 +175,17 @@ void fn_800EC334(LdPot *arg0) {
 void fn_800EC3D4(LdPot *arg0) {
     s32 i;
 
-    fn_8001B480(arg0->f44, 1, 1, 4);
-    fn_8001B480(arg0->f44, 2, 1, 9);
+    AbkPlayer_SetCurrentMomlistId(arg0->f44, 1, 1, 4);
+    AbkPlayer_SetCurrentMomlistId(arg0->f44, 2, 1, 9);
     for (i = 0; i < 4; i++) {
         if (i == arg0->f38) {
-            fn_8001B480(arg0->f44, i + 0xA, 1, 5);
+            AbkPlayer_SetCurrentMomlistId(arg0->f44, i + 0xA, 1, 5);
         } else {
-            fn_8001B480(arg0->f44, i + 0xA, 1, 4);
+            AbkPlayer_SetCurrentMomlistId(arg0->f44, i + 0xA, 1, 4);
         }
     }
     if (arg0->f38 == 2) {
-        fn_8001B480(arg0->f44, 0x63, 1, 1);
+        AbkPlayer_SetCurrentMomlistId(arg0->f44, 0x63, 1, 1);
     }
     arg0->f34 = 5;
     arg0->f4C = 0x1C;
@@ -399,7 +399,7 @@ arg0->f18|=0x80000000;
 void LdPotRes_Phase2Pre(LdPotRes *arg0) {
 s32 *GnuChunk_Next(s32 *);
 s32 LdPotRes_CreateResource(LdPotRes *,s32);
-Obj803DFE00V *p;
+GnkTaskV *p;
 u32 flags;
 s32 *chunk;
     GnuFile *self;
@@ -411,8 +411,8 @@ if(p) {
 p->m800074F8();
 arg0->f38=0;
 }
-p=(Obj803DFE00V *)(GnkTask_New(0x168));
-if(p) p=(Obj803DFE00V *)(GnuFile_ctor(p,(s32)arg0,arg0->f3C,arg0->f40,0,0,0));
+p=(GnkTaskV *)(GnkTask_New(0x168));
+if(p) p=(GnkTaskV *)(GnuFile_ctor(p,(s32)arg0,arg0->f3C,arg0->f40,0,0,0));
 arg0->f38=p;
 if(!p) { GnkErrorf((char*)lbl_803BBC90.s0); arg0->f34=0; return; }
 arg0->f34++;
@@ -427,8 +427,8 @@ if(p) {
 p->m800074F8();
 arg0->f54=0;
 }
-p=(Obj803DFE00V *)(GnkTask_New(0x168));
-if(p) p=(Obj803DFE00V *)(GnuFile_ctor(p,(s32)arg0,arg0->f3C,(s32)(lbl_803BBC90.s54),0,0,0));
+p=(GnkTaskV *)(GnkTask_New(0x168));
+if(p) p=(GnkTaskV *)(GnuFile_ctor(p,(s32)arg0,arg0->f3C,(s32)(lbl_803BBC90.s54),0,0,0));
 arg0->f54=p;
 if(!p) { GnkErrorf((char*)lbl_803BBC90.s0); arg0->f34=0; return; }
 arg0->f34++;

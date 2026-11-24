@@ -27,7 +27,7 @@ typedef struct AdvCameraIf {
     u8 p2C[0x8];
     struct MrsResSetV *f34;
     struct GnuTextureV *f38;
-    Obj803DFE00V *f3C;
+    GnkTaskV *f3C;
     s32 f40;
     s32 f44;
     s32 f48;
@@ -45,17 +45,17 @@ typedef struct T_AdvCameraIf_Load_m T_AdvCameraIf_Load_m;
 typedef struct T_AdvCameraIf_Update_m T_AdvCameraIf_Update_m;
 typedef struct T_AdvCameraIf_DrawOverlay_arg1 T_AdvCameraIf_DrawOverlay_arg1;
 /* the MrsResSet_ctor object (vtable MrsResSet_vtbl, alloc 0x164; auto/text_80096514.cpp): f38 = its 10 slot objects */
-struct MrsResSetV : Obj803DFE00V {
+struct MrsResSetV : GnkTaskV {
     void *f34;
     void **f38;
     s32 f3C;
     GnkTask *f40;
 };
 /* the GnuTexture_ctor2 object (vtable GnuTexture_vtbl, alloc 0x48; auto/text_800BC65C.cpp) */
-struct GnuTextureV : Obj803DFE00V {
-    Obj803DFE00V *f34;
+struct GnuTextureV : GnkTaskV {
+    GnkTaskV *f34;
     void *f38;
-    Obj803DFE00V *f3C;
+    GnkTaskV *f3C;
 };
 #define T_AdvCameraIf_Load_m_MEMBERS \
     u8 p0[0x9C]; \
@@ -197,7 +197,7 @@ void *AdvCameraIf_dtor(AdvCameraIf *arg0, s32 arg1) {
 }
 
 void AdvCameraIf_Release(AdvCameraIf *arg0, void *arg1) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
     child = arg0->f34;
     if (child != NULL) {
@@ -253,7 +253,7 @@ s32 GnuChunk_FindById(s32,s32,s32);void *GnuTexture_ctor2(void*,void*,s32);
 extern const Str803C4E30 lbl_803C4E30;extern const s32 lbl_803C4D90[6][4];
 void AdvCameraIf_DrawCallback(T_AdvCameraIf_DrawOverlay_arg1 *,S801CFFEC *);
 s32 mode,callback,self;f32 alpha;
-s32 size;const s32 (*table)[4];u32 j;s32 offset,i;Obj803DFE00V *p; MrsResSetV *l; T_AdvCameraIf_Load_m *m; s32 a,a2,a3,a4,b,b2;
+s32 size;const s32 (*table)[4];u32 j;s32 offset,i;GnkTaskV *p; MrsResSetV *l; T_AdvCameraIf_Load_m *m; s32 a,a2,a3,a4,b,b2;
 s32 state=arg0->f48;
 if(state==-1)goto fail;
 else if(state==0)goto state0;
@@ -269,18 +269,18 @@ arg0->f4=(arg0->f4&0x7fffffff)|0x40000000;
 arg0->f18|=0x0ef08000;
 return;
 state0:
-p=(Obj803DFE00V *)GnkTask_New(0x164);if(p)p=(Obj803DFE00V *)MrsResSet_ctor(p,arg0,10);arg0->f34=(MrsResSetV *)p;
+p=(GnkTaskV *)GnkTask_New(0x164);if(p)p=(GnkTaskV *)MrsResSet_ctor(p,arg0,10);arg0->f34=(MrsResSetV *)p;
 a=GnuChunk_Find(arg0->f40,0x48535052,0);b=GnuChunk_Find(arg0->f40,0x48544558,0);
 if(!a||!b){GnkTagErrorf(arg0,lbl_803C4E30.s0);goto fail;}
-p=(Obj803DFE00V *)GnkTask_New(0x3c);if(p)p=(Obj803DFE00V *)MrsSpriteRes_ctor(p,arg0,a,b,lbl_803C4E30.sC);
+p=(GnkTaskV *)GnkTask_New(0x3c);if(p)p=(GnkTaskV *)MrsSpriteRes_ctor(p,arg0,a,b,lbl_803C4E30.sC);
 MrsResList_Attach(arg0->f34->f40,0,p,1);
 a2=GnuChunk_Find(arg0->f40,0x41424441,0);b2=GnuChunk_Find(arg0->f40,0x41425253,0);
 if(!a2||!b2){GnkTagErrorf(arg0,lbl_803C4E30.s0);goto fail;}
-p=(Obj803DFE00V *)GnkTask_New(0x3c);if(p)p=(Obj803DFE00V *)MrsEffectRes_ctor(p,arg0,a2,b2,lbl_803C4E30.sC);
+p=(GnkTaskV *)GnkTask_New(0x3c);if(p)p=(GnkTaskV *)MrsEffectRes_ctor(p,arg0,a2,b2,lbl_803C4E30.sC);
 MrsResList_Attach(arg0->f34->f40,1,p,1);
 a3=GnuChunk_Find(arg0->f40,0x434d4247,0);
 if(!a3){GnkTagErrorf(arg0,lbl_803C4E30.s0);goto fail;}
-p=(Obj803DFE00V *)GnkTask_New(0x58);if(p)p=(Obj803DFE00V *)GnuChunkDecoder_ctor(p,arg0,a3,0,0);arg0->f3C=p;arg0->f48++;
+p=(GnkTaskV *)GnkTask_New(0x58);if(p)p=(GnkTaskV *)GnuChunkDecoder_ctor(p,arg0,a3,0,0);arg0->f3C=p;arg0->f48++;
 state1:
 p=arg0->f3C;
 if(p->f4&0x80000000)return;
@@ -309,7 +309,7 @@ state3:
 if(arg0->f60<0)return;
 a4=GnuChunk_FindById(arg0->f44,arg0->f60,0);if(!a4)a4=(s32)GnuChunk_GetChild(((void*)arg0->f44),0);
 if(!a4){GnkTagErrorf(arg0,lbl_803C4E30.s0);goto fail;}
-p=(Obj803DFE00V *)GnkTask_New(0x48);if(p)p=(Obj803DFE00V *)GnuTexture_ctor2(p,arg0,a4);arg0->f38=(GnuTextureV *)p;arg0->f48++;return;
+p=(GnkTaskV *)GnkTask_New(0x48);if(p)p=(GnkTaskV *)GnuTexture_ctor2(p,arg0,a4);arg0->f38=(GnuTextureV *)p;arg0->f48++;return;
 state4:
 if(arg0->f38->f4&0x80000000)return;
 GnkMainHeapFree(arg0->f44,0);arg0->f44=0;arg0->f4|=0x20000000;

@@ -3610,20 +3610,20 @@ void AdvScrInst_SetupExtra(S802112E8 *arg0) {
 #pragma cplusplus on
 extern "C" void AdvScrInst_AfterEnding(AdvScrInst *arg0) {
     Variant v;
-    Obj803DFE00V *p;
+    GnkTaskV *p;
     S_ReleaseObject09AF4_80209388 *obj;
     s32 count;
 
     switch (arg0->f2C0) {
     case 0:
-        p = (Obj803DFE00V *) GnkTask_New(0x7C);
+        p = (GnkTaskV *) GnkTask_New(0x7C);
         if (p != NULL) {
-            p = (Obj803DFE00V *) SysAfterEnding_ctor(p, ScrSystem_Get());
+            p = (GnkTaskV *) SysAfterEnding_ctor(p, ScrSystem_Get());
         }
         arg0->f2DC = (SysAfterEnding *)p;
         arg0->f2C0++;
     case 1:
-        p = ((Obj803DFE00V *)arg0->f2DC);
+        p = ((GnkTaskV *)arg0->f2DC);
         if (!(p->f4 & 0x80000000)) {
             p->m800074F8();
             v.obj = NULL;
@@ -3664,7 +3664,7 @@ extern "C" void AdvScrInst_AfterLongday(AdvScrInst *arg0) {
         arg0->f2C0++;
     case 1:
         if (!(arg0->f2DC->f4 & 0x80000000)) {
-            ((Obj803DFE00V *)arg0->f2DC)->m800074F8();
+            ((GnkTaskV *)arg0->f2DC)->m800074F8();
             v.obj = NULL;
             v.value.i = 0;
             v.type = 0;
@@ -3723,9 +3723,9 @@ void AdvScrInst_Init(AdvScrInst *arg0) {
 
 #pragma cplusplus on
 extern "C" void AdvScrInst_Uninit(AdvScrInst *arg0) {
-    Obj803DFE00V *child;
+    GnkTaskV *child;
 
-    child = ((Obj803DFE00V *)arg0->f2DC);
+    child = ((GnkTaskV *)arg0->f2DC);
     if (child != NULL) {
         child->m800074F8();
         arg0->f2DC = 0;

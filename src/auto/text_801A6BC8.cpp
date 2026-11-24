@@ -201,7 +201,7 @@ typedef struct Member801A6BC8 {
 } Member801A6BC8;
 Member801A6BC8 *fn_8019F630(Group801A6BC8 *arg0, s32 arg1);
 
-extern const char lbl_803C2BB0[];
+extern const char SlgSoundStrings[];
 
 void *HyObject_ctor(void *);
 M2C_UNK HyObject_SetModel(void *, s32);
@@ -292,7 +292,7 @@ void fn_801A6E38(Obj80406490_801A6BC8 *arg0, s32 arg1) {
     }
 }
 
-void fn_801A6EDC(Obj80406490_801A6BC8 *arg0, s32 arg1) {
+void Obj80406490_Procedure(Obj80406490_801A6BC8 *arg0, s32 arg1) {
     extern T_lbl_8056FFBC *gSlgWork;
     T_lbl_8056FFBC_f68 *temp;
 
@@ -584,7 +584,7 @@ M2C_UNK fn_801A77C0(Obj80406490_801A6BC8 *arg0) {
     }
 }
 
-void *fn_801A7824(Obj80406490_801A6BC8 *arg0, s32 arg1) {
+void *Obj80406490_dtor(Obj80406490_801A6BC8 *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
@@ -599,14 +599,14 @@ void *fn_801A7824(Obj80406490_801A6BC8 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801A788C(s32 arg0, s32 arg1) {
-    void *fn_801A7824(Obj80406490_801A6BC8 *, s32);
-    fn_801A7824((Obj80406490_801A6BC8 *)(arg0 - 0x34), arg1);
+void Obj80406490_dtor_thunk(s32 arg0, s32 arg1) {
+    void *Obj80406490_dtor(Obj80406490_801A6BC8 *, s32);
+    Obj80406490_dtor((Obj80406490_801A6BC8 *)(arg0 - 0x34), arg1);
 }
 
-void fn_801A7894(s32 arg0, s32 arg1) {
-    void fn_801A6EDC(Obj80406490_801A6BC8 *, s32);
-    fn_801A6EDC((Obj80406490_801A6BC8 *)(arg0 - 0x34), arg1);
+void Obj80406490_Procedure_thunk(s32 arg0, s32 arg1) {
+    void Obj80406490_Procedure(Obj80406490_801A6BC8 *, s32);
+    Obj80406490_Procedure((Obj80406490_801A6BC8 *)(arg0 - 0x34), arg1);
 }
 
 f32 IzVec_Length(struct Quat *);
