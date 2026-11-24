@@ -1,13 +1,10 @@
 /* Functions from 0x800B3FA8 to 0x800B49B4, a part of text_800B3900.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GnuMdlInfo.h"
+#include "cls/GnuValue.h"
 #include "cls/GnuCameraCtrl.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_GnuValue_GetInt_arg0 T_GnuValue_GetInt_arg0;
-#define T_GnuValue_GetInt_arg0_MEMBERS \
-    f32 f0;
-struct T_GnuValue_GetInt_arg0 { T_GnuValue_GetInt_arg0_MEMBERS };
 
 extern void *GnuMdlInfo_vtbl[];
 
@@ -312,67 +309,65 @@ void GnuMdlInfo_DetachData(GnuMdlInfo *arg0, u32 arg1) {
     arg0->f20[(u8) arg1] = 0;
 }
 
-s32 GnuValue_GetInt(GnuMdlInfo *arg0) {
-    T_GnuValue_GetInt_arg0 *self = (T_GnuValue_GetInt_arg0 *)arg0;
+s32 GnuValue_GetInt(GnuValue *arg0) {
     s32 IzFtoI(f32);
     s32 atoi(s32);
 
-    switch (arg0->f4) {
+    switch (arg0->type) {
     case 1:
-        return arg0->f0;
+        return arg0->value;
     case 2:
-        return IzFtoI(self->f0);
+        return IzFtoI(arg0->value_f);
     case 3:
-        return atoi(arg0->f0);
+        return atoi(arg0->value);
     default:
         return 0;
     }
 }
 
-f32 GnuValue_GetFloat(GnuMdlInfo *arg0) {
-    T_GnuValue_GetInt_arg0 *self = (T_GnuValue_GetInt_arg0 *)arg0;
+f32 GnuValue_GetFloat(GnuValue *arg0) {
     f64 atof(s32);
     f32 IzItoF(s32);
     extern const f32 lbl_80571DC8;
 
-    switch (arg0->f4) {
+    switch (arg0->type) {
     case 1:
-        return IzItoF(arg0->f0);
+        return IzItoF(arg0->value);
     case 2:
-        return self->f0;
+        return arg0->value_f;
     case 3:
-        return atof(arg0->f0);
+        return atof(arg0->value);
     default:
         return lbl_80571DC8;
     }
 }
 
-s32 GnuValue_GetString(GnuMdlInfo *arg0) {
-    if (arg0->f4 == 3) {
-        return arg0->f0;
+s32 GnuValue_GetString(GnuValue *arg0) {
+    if (arg0->type == 3) {
+        return arg0->value;
     }
     return 0;
 }
 
-s32 GnuValue_Equals(GnuMdlInfo *arg0, GnuMdlInfo *arg1) {
-    s32 GnuValue_GetInt(GnuMdlInfo *);
-    f32 GnuValue_GetFloat(GnuMdlInfo *);
-    s32 GnuValue_GetString(GnuMdlInfo *);
+s32 GnuValue_Equals(GnuValue *arg0, GnuValue *arg1) {
+    s32 GnuValue_GetInt(GnuValue *);
+    f32 GnuValue_GetFloat(GnuValue *);
+    s32 GnuValue_GetString(GnuValue *);
     s32 strcmp(void *, void *);
     f32 temp_f31;
     f32 temp_f1;
     s32 temp_r31;
     s32 temp_r3;
 
-    if (arg0->f4 == 2 || arg1->f4 == 2) {
+    if (arg0->type == 2 || arg1->type == 2) {
         temp_f31 = GnuValue_GetFloat(arg1);
         temp_f1 = GnuValue_GetFloat(arg0);
         return temp_f1 == temp_f31;
     }
-    if (arg0->f4 == 3 && arg1->f4 == 3) {
-        return strcmp((void *) arg0->f0, (void *) GnuValue_GetString(arg1)) == 0;
+    if (arg0->type == 3 && arg1->type == 3) {
+        return strcmp((void *) arg0->value, (void *) GnuValue_GetString(arg1)) == 0;
     }
-    if (arg0->f4 != 0) {
+    if (arg0->type != 0) {
         temp_r31 = GnuValue_GetInt(arg1);
         temp_r3 = GnuValue_GetInt(arg0);
         return temp_r3 == temp_r31;
@@ -385,31 +380,31 @@ s32 GnuValue_NotEquals(void) {
     return GnuValue_Equals() == 0;
 }
 
-void *GnuValue_Add(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 arg1) {
-    s32 GnuValue_GetInt(GnuMdlInfo *);
-    f32 GnuValue_GetFloat(GnuMdlInfo *);
+void *GnuValue_Add(GnuValue *arg0, GnuValue *arg1) {
+    s32 GnuValue_GetInt(GnuValue *);
+    f32 GnuValue_GetFloat(GnuValue *);
 
     if (arg0->type == 2) {
-        arg0->v.f += GnuValue_GetFloat((GnuMdlInfo *)arg1);
+        arg0->value_f += GnuValue_GetFloat(arg1);
         return arg0;
     }
     if (arg0->type == 1) {
-        arg0->v.i += GnuValue_GetInt((GnuMdlInfo *)arg1);
+        arg0->value += GnuValue_GetInt(arg1);
         return arg0;
     }
     return arg0;
 }
 
-void *GnuValue_Sub(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 arg1) {
-    s32 GnuValue_GetInt(GnuMdlInfo *);
-    f32 GnuValue_GetFloat(GnuMdlInfo *);
+void *GnuValue_Sub(GnuValue *arg0, GnuValue *arg1) {
+    s32 GnuValue_GetInt(GnuValue *);
+    f32 GnuValue_GetFloat(GnuValue *);
 
     if (arg0->type == 2) {
-        arg0->v.f -= GnuValue_GetFloat((GnuMdlInfo *)arg1);
+        arg0->value_f -= GnuValue_GetFloat(arg1);
         return arg0;
     }
     if (arg0->type == 1) {
-        arg0->v.i -= GnuValue_GetInt((GnuMdlInfo *)arg1);
+        arg0->value -= GnuValue_GetInt(arg1);
         return arg0;
     }
     return arg0;

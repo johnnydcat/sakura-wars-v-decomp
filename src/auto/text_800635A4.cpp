@@ -8,7 +8,6 @@
 typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
 typedef struct Obj803E70F0_f38_f0 Obj803E70F0_f38_f0;
 typedef struct Obj803E70F0_f38_f28 Obj803E70F0_f38_f28;
-typedef struct T_fn_80063C2C_arg1 T_fn_80063C2C_arg1;
 #define Obj803E71D0_f38_MEMBERS \
     struct Obj803E70F0_f38_f0 *f0; \
     void *f4; \
@@ -36,10 +35,6 @@ struct Obj803E70F0_f38_f0 { Obj803E70F0_f38_f0_MEMBERS };
     u8 p58[0xC]; \
     s32 f64;
 struct Obj803E70F0_f38_f28 { Obj803E70F0_f38_f28_MEMBERS };
-#define T_fn_80063C2C_arg1_MEMBERS \
-    s32 f0; \
-    s32 f4;
-struct T_fn_80063C2C_arg1 { T_fn_80063C2C_arg1_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -331,19 +326,13 @@ s32 GnkDebugMenuBase_Slot44(void) {
     return 0;
 }
 
-void GnkDebugMenuBase_SetValue(GnkDebugMenuBase *arg0, T_fn_80063C2C_arg1 *arg1) {
-    arg0->fBC = (s32) arg1->f0;
-    arg0->fC0 = (s32) arg1->f4;
+void GnkDebugMenuBase_SetValue(GnkDebugMenuBase *arg0, GnuValue *arg1) {
+    arg0->current.value = arg1->value;
+    arg0->current.type = arg1->type;
 }
 
-#pragma pack(push, 4)
-typedef struct T_fn_80063C40_arg0_6 {
-    u8 pad0[0xBC];
-    u64 fBC;
-} T_fn_80063C40_arg0_6;
-#pragma pack(pop)
-u64 GnkDebugMenuBase_GetValue(T_fn_80063C40_arg0_6 *arg0) {
-    return arg0->fBC;
+u64 GnkDebugMenuBase_GetValue(GnkDebugMenuBase *arg0) {
+    return *(u64 *)&arg0->current; /* the 8-byte value returned in r3:r4 */
 }
 
 void *GnkDebugMenu_dtor(void *arg0, s32 arg1) {

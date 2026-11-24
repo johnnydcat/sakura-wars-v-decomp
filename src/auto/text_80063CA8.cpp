@@ -1,7 +1,6 @@
 /* Functions from 0x80063CA8 to 0x80064BD8, a part of text_800635A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GnkDebugMenuBase.h"
-#include "cls/GnuMdlInfo.h"
 #include "cpp/GnkDebugMenuBase.hpp"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
@@ -36,7 +35,6 @@ s32 GnkNew(s32);
 
 extern s32 gAbkWorkHeap;
 
-typedef struct Unk80064A44Value { u32 value; s32 type; } Unk80064A44Value;
 
 
 s32 GnuValue_GetInt(void *);
@@ -98,15 +96,15 @@ void *GnkDebugMenuBase_ctor(GnkDebugMenuBase *arg0, GnkDebugMenuBase *arg1, s32 
     GnkDebugMenuBase *p;
     Obj803E71D0_f38 *blk;
     GnkTask_ctor2(arg0);
-    arg0->fBC = 0;
+    arg0->current.value = 0;
     arg0->f10 = GnkDebugMenuBase_vtbl;
-    arg0->fC0 = 0;
-    arg0->fC4 = 0;
-    arg0->fC8 = 0;
-    arg0->fCC = 0;
-    arg0->fD0 = 0;
-    arg0->fD4 = 0;
-    arg0->fD8 = 0;
+    arg0->current.type = 0;
+    arg0->lower.value = 0;
+    arg0->lower.type = 0;
+    arg0->upper.value = 0;
+    arg0->upper.type = 0;
+    arg0->step.value = 0;
+    arg0->step.type = 0;
     arg0->f0 = 0x424D4447;
     arg0->f34 = arg2;
     strncpy(arg0->f3C, (void *)arg3, 0x3F);
@@ -116,14 +114,14 @@ void *GnkDebugMenuBase_ctor(GnkDebugMenuBase *arg0, GnkDebugMenuBase *arg1, s32 
     arg0->fE8 = 0;
     arg0->fEC = 0;
     arg0->f38 = 0;
-    arg0->fBC = 0;
-    arg0->fC0 = 1;
-    arg0->fC4 = 0;
-    arg0->fC8 = 1;
-    arg0->fCC = 0;
-    arg0->fD0 = 1;
-    arg0->fD4 = 0;
-    arg0->fD8 = 1;
+    arg0->current.value = 0;
+    arg0->current.type = 1;
+    arg0->lower.value = 0;
+    arg0->lower.type = 1;
+    arg0->upper.value = 0;
+    arg0->upper.type = 1;
+    arg0->step.value = 0;
+    arg0->step.type = 1;
     arg0->fDC = 1;
     if (arg0->f34 == 0) {
         arg0->f38 = (Obj803E71D0_f38 *)GnkNew(0x58);
@@ -389,7 +387,7 @@ void GnkDebugMenuItem_Input(GnkDebugMenuBase *arg0) {
 void GnuValue_Add(void *,void *);
 void GnuValue_Sub(void *,void *);
 
-Unk80064A44Value value,copy1,copy2,a,b,c,d,e,f;
+GnuValue value,copy1,copy2,a,b,c,d,e,f;
 f32 step;
 u32 flags;
 Obj803E71D0_f38 *input =arg0->f38;
@@ -399,48 +397,48 @@ fn_800643FC(arg0, (long)1);return;
 value.value=0;value.type=0;
 flags=input->f28->f64;
 if(flags&8) {
-step=GnuValue_GetInt(&arg0->fD4);
-value.value=GnuValue_GetInt(&arg0->fBC);value.type=1;
+step=GnuValue_GetInt(&arg0->step);
+value.value=GnuValue_GetInt(&arg0->current);value.type=1;
 flags=arg0->f38->f28->f4C;
-if(flags&0x140) { a.type=2;*(f32*)&a.value=100.0f*step;GnuValue_Add(&value,&a); }
-else if(flags&0x280) { b.type=2;*(f32*)&b.value=10.0f*step;GnuValue_Add(&value,&b); }
-else { *(f32*)&c.value=step;c.type=2;GnuValue_Add(&value,&c); }
+if(flags&0x140) { a.type=2;a.value_f=100.0f*step;GnuValue_Add(&value,&a); }
+else if(flags&0x280) { b.type=2;b.value_f=10.0f*step;GnuValue_Add(&value,&b); }
+else { c.value_f=step;c.type=2;GnuValue_Add(&value,&c); }
 copy1=value;
 ((Obj803E71D0V*)arg0)->m80063C2C(&copy1);
 } else if(flags&4) {
-step=GnuValue_GetInt(&arg0->fD4);
-value.value=GnuValue_GetInt(&arg0->fBC);value.type=1;
+step=GnuValue_GetInt(&arg0->step);
+value.value=GnuValue_GetInt(&arg0->current);value.type=1;
 flags=arg0->f38->f28->f4C;
-if(flags&0x140) { d.type=2;*(f32*)&d.value=100.0f*step;GnuValue_Sub(&value,&d); }
-else if(flags&0x280) { e.type=2;*(f32*)&e.value=10.0f*step;GnuValue_Sub(&value,&e); }
-else { *(f32*)&f.value=step;f.type=2;GnuValue_Sub(&value,&f); }
+if(flags&0x140) { d.type=2;d.value_f=100.0f*step;GnuValue_Sub(&value,&d); }
+else if(flags&0x280) { e.type=2;e.value_f=10.0f*step;GnuValue_Sub(&value,&e); }
+else { f.value_f=step;f.type=2;GnuValue_Sub(&value,&f); }
 copy2=value;
 ((Obj803E71D0V*)arg0)->m80063C2C(&copy2);
 } else return;
 fn_800643FC(arg0, (long)2);
 }
 
-void GnkDebugMenuItem_SetValue(GnkDebugMenuItem *arg0, GnuMdlInfo *arg1) {
+void GnkDebugMenuItem_SetValue(GnkDebugMenuItem *arg0, GnuValue *arg1) {
 s32 bound;
 s32 value;
-bound = GnuValue_GetInt(&arg0->fC4);
+bound = GnuValue_GetInt(&arg0->lower);
 if (GnuValue_GetInt(arg1) < bound) {
-if (arg0->fDC) value = GnuValue_GetInt(&arg0->fCC);
-else value = GnuValue_GetInt(&arg0->fC4);
-arg0->fBC = value;
-arg0->fC0 = 1;
+if (arg0->fDC) value = GnuValue_GetInt(&arg0->upper);
+else value = GnuValue_GetInt(&arg0->lower);
+arg0->current.value = value;
+arg0->current.type = 1;
 return;
 }
-bound = GnuValue_GetInt(&arg0->fCC);
+bound = GnuValue_GetInt(&arg0->upper);
 if (GnuValue_GetInt(arg1) > bound) {
-if (arg0->fDC) value = GnuValue_GetInt(&arg0->fC4);
-else value = GnuValue_GetInt(&arg0->fCC);
-arg0->fBC = value;
-arg0->fC0 = 1;
+if (arg0->fDC) value = GnuValue_GetInt(&arg0->lower);
+else value = GnuValue_GetInt(&arg0->upper);
+arg0->current.value = value;
+arg0->current.type = 1;
 return;
 }
-arg0->fBC = arg1->f0;
-arg0->fC0 = arg1->f4;
+arg0->current.value = arg1->value;
+arg0->current.type = arg1->type;
 }
 
 void *GnkDebugMenuFloatItem_ctor(GnkDebugMenuBase *arg0, GnkDebugMenuBase *arg1, s32 arg2, s32 arg3, char *arg4, s32 arg5) {
@@ -456,7 +454,7 @@ void GnkDebugMenuFloatItem_Input(GnkDebugMenuBase *arg0) {
 void GnuValue_Add(void *,void *);
 void GnuValue_Sub(void *,void *);
 
-Unk80064A44Value value,copy1,copy2,a,b,c,d,e,f;
+GnuValue value,copy1,copy2,a,b,c,d,e,f;
 f32 step;
 u32 flags;
 Obj803E71D0_f38 *input =arg0->f38;
@@ -466,46 +464,46 @@ fn_800643FC(arg0, (long)1);return;
 value.value=0;value.type=0;
 flags=input->f28->f64;
 if(flags&8) {
-step=GnuValue_GetFloat(&arg0->fD4);
-*(f32*)&value.value=GnuValue_GetFloat(&arg0->fBC);value.type=2;
+step=GnuValue_GetFloat(&arg0->step);
+value.value_f=GnuValue_GetFloat(&arg0->current);value.type=2;
 flags=arg0->f38->f28->f4C;
-if(flags&0x140) { a.type=2;*(f32*)&a.value=100.0f*step;GnuValue_Add(&value,&a); }
-else if(flags&0x280) { b.type=2;*(f32*)&b.value=10.0f*step;GnuValue_Add(&value,&b); }
-else { *(f32*)&c.value=step;c.type=2;GnuValue_Add(&value,&c); }
+if(flags&0x140) { a.type=2;a.value_f=100.0f*step;GnuValue_Add(&value,&a); }
+else if(flags&0x280) { b.type=2;b.value_f=10.0f*step;GnuValue_Add(&value,&b); }
+else { c.value_f=step;c.type=2;GnuValue_Add(&value,&c); }
 copy1=value;
 ((Obj803E71D0V*)arg0)->m80063C2C(&copy1);
 } else if(flags&4) {
-step=GnuValue_GetFloat(&arg0->fD4);
-*(f32*)&value.value=GnuValue_GetFloat(&arg0->fBC);value.type=2;
+step=GnuValue_GetFloat(&arg0->step);
+value.value_f=GnuValue_GetFloat(&arg0->current);value.type=2;
 flags=arg0->f38->f28->f4C;
-if(flags&0x140) { d.type=2;*(f32*)&d.value=100.0f*step;GnuValue_Sub(&value,&d); }
-else if(flags&0x280) { e.type=2;*(f32*)&e.value=10.0f*step;GnuValue_Sub(&value,&e); }
-else { *(f32*)&f.value=step;f.type=2;GnuValue_Sub(&value,&f); }
+if(flags&0x140) { d.type=2;d.value_f=100.0f*step;GnuValue_Sub(&value,&d); }
+else if(flags&0x280) { e.type=2;e.value_f=10.0f*step;GnuValue_Sub(&value,&e); }
+else { f.value_f=step;f.type=2;GnuValue_Sub(&value,&f); }
 copy2=value;
 ((Obj803E71D0V*)arg0)->m80063C2C(&copy2);
 } else return;
 fn_800643FC(arg0, (long)2);
 }
 
-void GnkDebugMenuFloatItem_SetValue(GnkDebugMenuFloatItem *arg0, Unk80064A44Value *arg1) {
+void GnkDebugMenuFloatItem_SetValue(GnkDebugMenuFloatItem *arg0, GnuValue *arg1) {
 GnkDebugMenuFloatItem *self = arg0;
-f32 bound = GnuValue_GetFloat(&self->fC4);
+f32 bound = GnuValue_GetFloat(&self->lower);
 f32 value;
 if(GnuValue_GetFloat(arg1)<bound) {
-if(self->fDC) value=GnuValue_GetFloat(&self->fCC);
-else value=GnuValue_GetFloat(&self->fC4);
-*(f32*)&self->fBC=value;
-self->fC0=2;
+if(self->fDC) value=GnuValue_GetFloat(&self->upper);
+else value=GnuValue_GetFloat(&self->lower);
+self->current.value_f=value;
+self->current.type=2;
 } else {
-bound=GnuValue_GetFloat(&self->fCC);
+bound=GnuValue_GetFloat(&self->upper);
 if(GnuValue_GetFloat(arg1)>bound) {
-if(self->fDC) value=GnuValue_GetFloat(&self->fC4);
-else value=GnuValue_GetFloat(&self->fCC);
-*(f32*)&self->fBC=value;
-self->fC0=2;
+if(self->fDC) value=GnuValue_GetFloat(&self->lower);
+else value=GnuValue_GetFloat(&self->upper);
+self->current.value_f=value;
+self->current.type=2;
 } else {
-self->fBC=arg1->value;
-self->fC0=arg1->type;
+self->current.value=arg1->value;
+self->current.type=arg1->type;
 }
 }
 }

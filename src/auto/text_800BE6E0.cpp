@@ -3,16 +3,12 @@
 #include "cls/HySysParam.h"
 #include "cls/GnkTask.h"
 #include "cls/GnuWipe.h"
+#include "cls/S803AF2B4.h"
 #include "cpp/GnkTask.hpp"
 #include "cls/HyBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct GnuWipeTexture_f690 GnuWipeTexture_f690;
 typedef struct HyTexture HyTexture;
-#define GnuWipeTexture_f690_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct GnuWipeTexture_f690 { GnuWipeTexture_f690_MEMBERS };
 
 extern "C" {
 extern const u8 lbl_803B9748[];
@@ -87,8 +83,8 @@ void *GnuWipeTexture_dtor(GnuWipeTexture *arg0, s32 arg1) {
  if(p) {p->m803ABC68(); arg0->f684=0;}
  p=(GnkTaskV *)arg0->f680;
  if(p) {p->m803ABC68(); arg0->f680=0;}
- if((u8*)&arg0->f690) { GnuWipeTexture_f690 *ref = (GnuWipeTexture_f690 *)arg0->f690; if(ref && --ref->f8==0) IzFree(ref,0); }
- if((u8*)&arg0->f68C) { GnuWipeTexture_f690 *ref = (GnuWipeTexture_f690 *)arg0->f68C; if(ref && --ref->f8==0) IzFree(ref,0); }
+ if((u8*)&arg0->f690) { S803AF2B4_f8 *ref = arg0->f690; if(ref && --ref->f8==0) IzFree(ref,0); }
+ if((u8*)&arg0->f68C) { S803AF2B4_f8 *ref = arg0->f68C; if(ref && --ref->f8==0) IzFree(ref,0); }
  GnuWipe_dtor(arg0,0);
  if(arg1>0) GnkTask_Delete(arg0);
  }
@@ -99,21 +95,20 @@ void *GnuWipeTexture_dtor(GnuWipeTexture *arg0, s32 arg1) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void GnuWipeTexture_SetParam(GnuWipeTexture *arg0, char *arg1, char *arg2, f32 a, f32 b) {
-    struct Str { u8 pad[8]; s32 ref; };
     void IzFree(void *, s32);
     void *IzStringRep_Create(void *, char *, s32, s32);
     s32 strlen(s32);
-    struct Str *s;
-    struct Str *r;
-    struct Str *t;
+    S803AF2B4_f8 *s;
+    S803AF2B4_f8 *r;
+    S803AF2B4_f8 *t;
     s32 len;
     if (b > a) {
         b = a;
     }
     arg0->f678 = a;
     arg0->f67C = b;
-    s = (struct Str *)arg0->f68C;
-    if (s != 0 && --s->ref == 0) {
+    s = arg0->f68C;
+    if (s != 0 && --s->f8 == 0) {
         IzFree(s, 0);
     }
     if (arg1 != 0 && *arg1 != 0) {
@@ -121,14 +116,14 @@ void GnuWipeTexture_SetParam(GnuWipeTexture *arg0, char *arg1, char *arg2, f32 a
         if (arg1 == 0 || len <= 0) {
             r = 0;
         } else {
-            r = (Str *)IzStringRep_Create((u8 *)&arg0->f68C, arg1, len, 0);
+            r = (S803AF2B4_f8 *)IzStringRep_Create(&arg0->f68C, arg1, len, 0);
         }
-        arg0->f68C = (s32)r;
+        arg0->f68C = r;
     } else {
         arg0->f68C = 0;
     }
-    t = (struct Str *)arg0->f690;
-    if (t != 0 && --t->ref == 0) {
+    t = arg0->f690;
+    if (t != 0 && --t->f8 == 0) {
         IzFree(t, 0);
     }
     if (arg2 != 0 && *arg2 != 0) {
@@ -136,9 +131,9 @@ void GnuWipeTexture_SetParam(GnuWipeTexture *arg0, char *arg1, char *arg2, f32 a
         if (arg2 == 0 || len <= 0) {
             r = 0;
         } else {
-            r = (Str *)IzStringRep_Create((u8 *)&arg0->f690, arg2, len, 0);
+            r = (S803AF2B4_f8 *)IzStringRep_Create(&arg0->f690, arg2, len, 0);
         }
-        arg0->f690 = (s32)r;
+        arg0->f690 = r;
     } else {
         arg0->f690 = 0;
     }
@@ -180,8 +175,8 @@ void GnuWipeTexture_Prepare(GnuWipeTexture *arg0) {
         p = (s32) GnkTask_New(0x168);
         if (p != 0) {
             p = (s32) GnuFile_ctor((void *) p, (s32) arg0,
-                arg0->f68C ? arg0->f68C + 0xC : (s32) gIzEmptyString,
-                arg0->f690 ? arg0->f690 + 0xC : (s32) gIzEmptyString,
+                arg0->f68C ? (s32) arg0->f68C->fC : (s32) gIzEmptyString,
+                arg0->f690 ? (s32) arg0->f690->fC : (s32) gIzEmptyString,
                 1, 0, 0);
         }
         arg0->f688 = (HyTexture *)p;

@@ -111,7 +111,6 @@ extern s32 gAbkWorkHeap;
 
 typedef struct Names8006C694 { const char *names[6]; } Names8006C694;
 typedef struct Params8006C694 { u32 kind; f32 values[6]; u32 flags; } Params8006C694;
-typedef struct FloatValue8006C694 { f32 value; s32 type; } FloatValue8006C694;
 extern const Names8006C694 MrsDebugGammaEntryNames;
 extern const Params8006C694 lbl_803B84D8;
 
@@ -119,7 +118,6 @@ typedef struct Node8006CA80 { void *vtable; s32 kind; void *str; union { s32 int
 typedef struct PlainValue8006CA80 { S8006CC90_f0 *str; s32 value; s32 flags; } PlainValue8006CA80;
 extern void *lbl_803E7A88[];
 
-typedef struct Unk80064A44Value { u32 value; s32 type; } Unk80064A44Value;
 
 typedef struct Unk80065930Pair {
     s32 unk0;
@@ -502,12 +500,12 @@ Params8006C694 params;
 f32 vals[6];
 Params8006C694 params2;
 u64 q0;
-Unk80064A44Value c0,c1,c2;
+GnuValue c0,c1,c2;
 u64 q1;
-Unk80064A44Value d0,d1,d2;
+GnuValue d0,d1,d2;
 u64 q2,q3,q4,q5,q6,q7;
 u64 q8,q9,q10,q11,q12,q13;
-Unk80064A44Value e0,e1,e2,e3,e4,e5,e6,e7;
+GnuValue e0,e1,e2,e3,e4,e5,e6,e7;
 f32 f31;
 s32 handle,ok,sel;
 Obj803E71D0_f38 *obj;
@@ -525,16 +523,16 @@ switch(sel) {
 case 0:
 q0=((VValue*)arg0->fF4)->v13();
 f31=GnuValue_GetFloat(&q0);
-o=((VValue*)arg0->fFC);*(f32*)&c0.value=f31;c0.type=2;o->v14(&c0);
-o=((VValue*)arg0->f104);*(f32*)&c1.value=f31;c1.type=2;o->v14(&c1);
-o=((VValue*)arg0->f10C);*(f32*)&c2.value=f31;c2.type=2;o->v14(&c2);
+o=((VValue*)arg0->fFC);c0.value_f=f31;c0.type=2;o->v14(&c0);
+o=((VValue*)arg0->f104);c1.value_f=f31;c1.type=2;o->v14(&c1);
+o=((VValue*)arg0->f10C);c2.value_f=f31;c2.type=2;o->v14(&c2);
 goto common;
 case 1:
 q1=((VValue*)arg0->fF8)->v13();
 f31=GnuValue_GetFloat(&q1);
-o=((VValue*)arg0->f100);*(f32*)&d0.value=f31;d0.type=2;o->v14(&d0);
-o=((VValue*)arg0->f108);*(f32*)&d1.value=f31;d1.type=2;o->v14(&d1);
-o=((VValue*)arg0->f110);*(f32*)&d2.value=f31;d2.type=2;o->v14(&d2);
+o=((VValue*)arg0->f100);d0.value_f=f31;d0.type=2;o->v14(&d0);
+o=((VValue*)arg0->f108);d1.value_f=f31;d1.type=2;o->v14(&d1);
+o=((VValue*)arg0->f110);d2.value_f=f31;d2.type=2;o->v14(&d2);
 common:
 *(Params8006C694Words *)&params = *(Params8006C694Words *)&lbl_803B8460;
 q2=((VValue*)arg0->fFC)->v13();params.values[0]=GnuValue_GetFloat(&q2);
@@ -553,14 +551,14 @@ q13=((VValue*)arg0->f110)->v13();vals[5]=GnuValue_GetFloat(&q13);
 MrsDebugGamma_SetEntry(arg0,arg0->f124,vals);
 break;
 case 8:
-o=((VValue*)arg0->fF4);*(f32*)&e0.value=1.0f;e0.type=2;o->v14(&e0);
-o=((VValue*)arg0->fF8);*(f32*)&e1.value=1.0f;e1.type=2;o->v14(&e1);
-o=((VValue*)arg0->fFC);*(f32*)&e2.value=1.0f;e2.type=2;o->v14(&e2);
-o=((VValue*)arg0->f100);*(f32*)&e3.value=1.0f;e3.type=2;o->v14(&e3);
-o=((VValue*)arg0->f104);*(f32*)&e4.value=1.0f;e4.type=2;o->v14(&e4);
-o=((VValue*)arg0->f108);*(f32*)&e5.value=1.0f;e5.type=2;o->v14(&e5);
-o=((VValue*)arg0->f10C);*(f32*)&e6.value=1.0f;e6.type=2;o->v14(&e6);
-o=((VValue*)arg0->f110);*(f32*)&e7.value=1.0f;e7.type=2;o->v14(&e7);
+o=((VValue*)arg0->fF4);e0.value_f=1.0f;e0.type=2;o->v14(&e0);
+o=((VValue*)arg0->fF8);e1.value_f=1.0f;e1.type=2;o->v14(&e1);
+o=((VValue*)arg0->fFC);e2.value_f=1.0f;e2.type=2;o->v14(&e2);
+o=((VValue*)arg0->f100);e3.value_f=1.0f;e3.type=2;o->v14(&e3);
+o=((VValue*)arg0->f104);e4.value_f=1.0f;e4.type=2;o->v14(&e4);
+o=((VValue*)arg0->f108);e5.value_f=1.0f;e5.type=2;o->v14(&e5);
+o=((VValue*)arg0->f10C);e6.value_f=1.0f;e6.type=2;o->v14(&e6);
+o=((VValue*)arg0->f110);e7.value_f=1.0f;e7.type=2;o->v14(&e7);
 *(Params8006C694Words *)&params2 = *(Params8006C694Words *)&lbl_803B8480;
 MrsScene_SetPalette((void*)handle,&params2);
 break;
@@ -588,7 +586,7 @@ void MrsDebugGamma_ApplyEntry(MrsDebugGamma *arg0, s32 arg1) {
     void MrsScene_SetPalette(void *, void *);
     f32 vals[6];
     Params8006C694 s;
-    FloatValue8006C694 a, b, c, d, e, f;
+    GnuValue a, b, c, d, e, f;
     f32 *p;
     s32 i;
     s32 node;
@@ -617,27 +615,27 @@ void MrsDebugGamma_ApplyEntry(MrsDebugGamma *arg0, s32 arg1) {
     s.values[5] = vals[5];
     MrsScene_SetPalette((void *) i, &s);
     obj = ((VValue*)arg0->fFC);
-    a.value = vals[0];
+    a.value_f = vals[0];
     a.type = 2;
     obj->v14(&a);
     obj = ((VValue*)arg0->f104);
-    b.value = vals[1];
+    b.value_f = vals[1];
     b.type = 2;
     obj->v14(&b);
     obj = ((VValue*)arg0->f10C);
-    c.value = vals[2];
+    c.value_f = vals[2];
     c.type = 2;
     obj->v14(&c);
     obj = ((VValue*)arg0->f100);
-    d.value = vals[3];
+    d.value_f = vals[3];
     d.type = 2;
     obj->v14(&d);
     obj = ((VValue*)arg0->f108);
-    e.value = vals[4];
+    e.value_f = vals[4];
     e.type = 2;
     obj->v14(&e);
     obj = ((VValue*)arg0->f110);
-    f.value = vals[5];
+    f.value_f = vals[5];
     f.type = 2;
     obj->v14(&f);
 }
@@ -648,7 +646,7 @@ void MrsDebugGamma_SetEntry(MrsDebugGamma *arg0, s32 arg1, f32 *arg2) {
     unsigned long strlen(const char *);
     Names8006C694 names;
     Params8006C694 params;
-    FloatValue8006C694 a,b,c,d,e,f;
+    GnuValue a,b,c,d,e,f;
     f32 *value;
     const char **namep;
     s32 handle;
@@ -683,12 +681,12 @@ void MrsDebugGamma_SetEntry(MrsDebugGamma *arg0, s32 arg1, f32 *arg2) {
             node=(Node8006CA80*)IzHslElement_GetNext((s32)node);
         }
 
-        v=arg2[0];obj=((VTask*)arg0->fFC);a.value=v;a.type=2;obj->v14(&a);
-        v=arg2[1];obj=((VTask*)arg0->f104);b.value=v;b.type=2;obj->v14(&b);
-        v=arg2[2];obj=((VTask*)arg0->f10C);c.value=v;c.type=2;obj->v14(&c);
-        v=arg2[3];obj=((VTask*)arg0->f100);d.value=v;d.type=2;obj->v14(&d);
-        v=arg2[4];obj=((VTask*)arg0->f108);e.value=v;e.type=2;obj->v14(&e);
-        v=arg2[5];obj=((VTask*)arg0->f110);f.value=v;f.type=2;obj->v14(&f);
+        v=arg2[0];obj=((VTask*)arg0->fFC);a.value_f=v;a.type=2;obj->v14(&a);
+        v=arg2[1];obj=((VTask*)arg0->f104);b.value_f=v;b.type=2;obj->v14(&b);
+        v=arg2[2];obj=((VTask*)arg0->f10C);c.value_f=v;c.type=2;obj->v14(&c);
+        v=arg2[3];obj=((VTask*)arg0->f100);d.value_f=v;d.type=2;obj->v14(&d);
+        v=arg2[4];obj=((VTask*)arg0->f108);e.value_f=v;e.type=2;obj->v14(&e);
+        v=arg2[5];obj=((VTask*)arg0->f110);f.value_f=v;f.type=2;obj->v14(&f);
         *(Params8006C694Words *)&params = *(Params8006C694Words *)&lbl_803B84D8;
         params.values[0]=arg2[0];params.values[1]=arg2[1];params.values[2]=arg2[2];
         params.values[3]=arg2[3];params.values[4]=arg2[4];params.values[5]=arg2[5];

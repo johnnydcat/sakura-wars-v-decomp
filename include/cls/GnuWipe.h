@@ -35,8 +35,8 @@ typedef struct GnuWipe { GnuWipe_MEMBERS } GnuWipe;
     struct HyTexture *f680; /* HyTexture_ctor object (alloc 0x48) */ \
     struct HyPalette *f684; /* HyPalette_ctor object (alloc 0x40) */ \
     struct HyTexture *f688; \
-    s32 f68C; \
-    s32 f690;
+    struct S803AF2B4_f8 *f68C; /* reference-counted strings (IzStringRep_Create; characters at +0xC), GnuFile_ctor's 2nd / 3rd strings */ \
+    struct S803AF2B4_f8 *f690;
 typedef struct GnuWipeTexture { GnuWipeTexture_MEMBERS } GnuWipeTexture;
 /* GnuWipeCircle: vtable GnuWipeCircle_vtbl (auto/text_800BF600.c); ctor/dtor GnuWipeCircle_ctor, GnuWipeCircle_dtor; alloc size 0x94; base GnuWipe */
 #define GnuWipeCircle_MEMBERS \

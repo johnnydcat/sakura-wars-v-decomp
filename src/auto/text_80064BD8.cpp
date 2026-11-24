@@ -57,8 +57,6 @@ s32 GnkNew(s32);
 
 extern s32 gAbkWorkHeap;
 
-typedef struct Unk80064A44Value { union { u32 value; f32 f0; }; s32 type; } Unk80064A44Value;
-typedef struct Unk80064A44 { u8 pad[0xBC]; Unk80064A44Value current, lower, upper; u32 unkD4, unkD8; s32 unkDC; } Unk80064A44;
 
 typedef struct Unk80065930Pair {
     s32 unk0;
@@ -148,31 +146,30 @@ void GnkDebugMenuLabel_Phase3Pre(GnkDebugMenuLabel *arg0) {
     }
 }
 
-typedef struct Unk80064A44ValueWords { u32 w[sizeof(Unk80064A44Value) / 4]; } Unk80064A44ValueWords; /* Unk80064A44Value as words: C++ would copy it member by member */
+typedef struct GnuValueWords { u32 w[sizeof(GnuValue) / 4]; } GnuValueWords; /* GnuValue as words: C++ would copy it member by member */
 void *GnkDebugMenuInt_ctor(GnkDebugMenuInt *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     
-    Unk80064A44 *self = (Unk80064A44 *) arg0;
-    Unk80064A44Value t5, t6, t7, t8, c1, c2; Obj803E71D0V *obj = (Obj803E71D0V *)arg0;
+    GnuValue t5, t6, t7, t8, c1, c2; Obj803E71D0V *obj = (Obj803E71D0V *)arg0;
 
     GnkDebugMenuItem_ctor(arg0, arg1, arg2, arg3, arg4, arg9);
     t5.value = arg5;
     t5.type = 1;
     arg0->f10 = GnkDebugMenuInt_vtbl;
     arg0->f0 = 0x49494447;
-    *(Unk80064A44ValueWords *)&self->lower = *(Unk80064A44ValueWords *)&t5;
-    *(Unk80064A44ValueWords *)&c1 = *(Unk80064A44ValueWords *)&self->current;
+    *(GnuValueWords *)&arg0->lower = *(GnuValueWords *)&t5;
+    *(GnuValueWords *)&c1 = *(GnuValueWords *)&arg0->current;
     obj->m80063C2C(&c1);
     t6.value = arg6;
     t6.type = 1;
-    *(Unk80064A44ValueWords *)&self->upper = *(Unk80064A44ValueWords *)&t6;
-    *(Unk80064A44ValueWords *)&c2 = *(Unk80064A44ValueWords *)&self->current;
+    *(GnuValueWords *)&arg0->upper = *(GnuValueWords *)&t6;
+    *(GnuValueWords *)&c2 = *(GnuValueWords *)&arg0->current;
     obj->m80063C2C(&c2);
     t7.value = arg7;
     t7.type = 1;
     obj->m80063C2C(&t7);
     t8.value = arg8;
     t8.type = 1;
-    *(Unk80064A44ValueWords *)&self->unkD4 = *(Unk80064A44ValueWords *)&t8;
+    *(GnuValueWords *)&arg0->step = *(GnuValueWords *)&t8;
     return arg0;
 }
 
@@ -185,30 +182,29 @@ void GnkDebugMenuInt_Phase3Pre(GnkDebugMenuInt *arg0) {
 
     if (fn_80064378(arg0) != 0) {
         GnkDebugMenuBase_DrawName(arg0);
-        GnkDebugMenuBase_Printf(arg0, arg0->f7C, GnuValue_GetInt(&arg0->fBC));
+        GnkDebugMenuBase_Printf(arg0, arg0->f7C, GnuValue_GetInt(&arg0->current));
         temp_r4 = arg0->f38;
         temp_r4->f1C = (s32) (temp_r4->f1C + temp_r4->fC);
     }
 }
 
 void *GnkDebugMenuFloat_ctor(GnkDebugMenuFloat *arg0, s32 a, s32 b, s32 c, char *d, s32 e, f32 x, f32 y, f32 z, f32 w) {
-Unk80064A44Value vx, vy, vz, vw, cur1, cur2;
-Unk80064A44 *self = (Unk80064A44 *)arg0; Obj803E71D0V *obj = (Obj803E71D0V *)arg0;
+GnuValue vx, vy, vz, vw, cur1, cur2; Obj803E71D0V *obj = (Obj803E71D0V *)arg0;
 GnkDebugMenuFloatItem_ctor(arg0,a,b,c,d,e);
-*(f32 *)&vx.value=x; vx.type=2;
+vx.value_f=x; vx.type=2;
 arg0->f10=GnkDebugMenuFloat_vtbl;
 arg0->f0 = 0x46494447;
-*(Unk80064A44ValueWords *)&self->lower = *(Unk80064A44ValueWords *)&vx;
-*(Unk80064A44ValueWords *)&cur1 = *(Unk80064A44ValueWords *)&self->current;
+*(GnuValueWords *)&arg0->lower = *(GnuValueWords *)&vx;
+*(GnuValueWords *)&cur1 = *(GnuValueWords *)&arg0->current;
 obj->m80063C2C(&cur1);
-*(f32 *)&vy.value=y; vy.type=2;
-*(Unk80064A44ValueWords *)&self->upper = *(Unk80064A44ValueWords *)&vy;
-*(Unk80064A44ValueWords *)&cur2 = *(Unk80064A44ValueWords *)&self->current;
+vy.value_f=y; vy.type=2;
+*(GnuValueWords *)&arg0->upper = *(GnuValueWords *)&vy;
+*(GnuValueWords *)&cur2 = *(GnuValueWords *)&arg0->current;
 obj->m80063C2C(&cur2);
-*(f32 *)&vz.value=z; vz.type=2;
+vz.value_f=z; vz.type=2;
 obj->m80063C2C(&vz);
-*(f32 *)&vw.value=w; vw.type=2;
-*(Unk80064A44Value *)(&arg0->fD4)=vw;
+vw.value_f=w; vw.type=2;
+arg0->step=vw;
 return arg0;
 }
 
@@ -221,7 +217,7 @@ void GnkDebugMenuFloat_Phase3Pre(GnkDebugMenuFloat *arg0) {
 
     if (fn_80064378(arg0) != 0) {
         GnkDebugMenuBase_DrawName(arg0);
-        GnkDebugMenuBase_Printf(arg0, arg0->f7C, GnuValue_GetFloat(&arg0->fBC));
+        GnkDebugMenuBase_Printf(arg0, arg0->f7C, GnuValue_GetFloat(&arg0->current));
         temp_r4 = arg0->f38;
         temp_r4->f1C = (s32) (temp_r4->f1C + temp_r4->fC);
     }
@@ -229,23 +225,22 @@ void GnkDebugMenuFloat_Phase3Pre(GnkDebugMenuFloat *arg0) {
 
 void *GnkDebugMenuGauge_ctor(GnkDebugMenuGauge *arg0,void *arg1,s32 arg2,const u8 *arg3,const u8 *arg4,s32 arg5,f32 farg0,f32 farg1,f32 farg2,f32 farg3) {
  
- Unk80064A44 *self=(Unk80064A44*)arg0;
- Unk80064A44Value t0,t1,t2,t3,c1,c2; Obj803E71D0V *obj = (Obj803E71D0V *)arg0;
+ GnuValue t0,t1,t2,t3,c1,c2; Obj803E71D0V *obj = (Obj803E71D0V *)arg0;
  GnkDebugMenuFloatItem_ctor(arg0,(s32)arg1,arg2,(s32)arg3,(char*)arg4,arg5);
- (&t0)->f0=farg0; t0.type=2;
+ (&t0)->value_f=farg0; t0.type=2;
  arg0->f10=GnkDebugMenuGauge_vtbl;
  arg0->f0 = 0x47464447;
- *(Unk80064A44ValueWords *)&self->lower = *(Unk80064A44ValueWords *)&t0;
- *(Unk80064A44ValueWords *)&c1 = *(Unk80064A44ValueWords *)&self->current;
+ *(GnuValueWords *)&arg0->lower = *(GnuValueWords *)&t0;
+ *(GnuValueWords *)&c1 = *(GnuValueWords *)&arg0->current;
  obj->m80063C2C(&c1);
- (&t1)->f0=farg1; t1.type=2;
- *(Unk80064A44ValueWords *)&self->upper = *(Unk80064A44ValueWords *)&t1;
- *(Unk80064A44ValueWords *)&c2 = *(Unk80064A44ValueWords *)&self->current;
+ (&t1)->value_f=farg1; t1.type=2;
+ *(GnuValueWords *)&arg0->upper = *(GnuValueWords *)&t1;
+ *(GnuValueWords *)&c2 = *(GnuValueWords *)&arg0->current;
  obj->m80063C2C(&c2);
- (&t2)->f0=farg2; t2.type=2;
+ (&t2)->value_f=farg2; t2.type=2;
  obj->m80063C2C(&t2);
- (&t3)->f0=farg3; t3.type=2;
- *(Unk80064A44Value*)&self->unkD4=t3;
+ (&t3)->value_f=farg3; t3.type=2;
+ *(GnuValue*)&arg0->step=t3;
  return arg0;
 }
 
@@ -258,7 +253,6 @@ void GnkDebugMenuGauge_Phase3Pre(GnkDebugMenuGauge *arg0) {
     M2C_UNK strncat(void *, void *, s32);
     u32 strlen(const char *);
     
-    Unk80064A44 *self = (Unk80064A44 *)arg0;
     char buf[0x40];
     char *p;
     u32 i;
@@ -266,13 +260,13 @@ void GnkDebugMenuGauge_Phase3Pre(GnkDebugMenuGauge *arg0) {
     Obj803E71D0_f38 *temp_r4;
 
     if (fn_80064378(arg0) != 0) {
-        if (GnuValue_GetFloat(&self->current) >= GnuValue_GetFloat(&self->upper)) {
+        if (GnuValue_GetFloat(&arg0->current) >= GnuValue_GetFloat(&arg0->upper)) {
             pos = 10;
-        } else if (GnuValue_GetFloat(&self->current) <= GnuValue_GetFloat(&self->lower)) {
+        } else if (GnuValue_GetFloat(&arg0->current) <= GnuValue_GetFloat(&arg0->lower)) {
             pos = 0;
         } else {
-            pos = IzFtoU(10.0f * (GnuValue_GetFloat(&self->current) - GnuValue_GetFloat(&self->lower)) /
-                              (GnuValue_GetFloat(&self->upper) - GnuValue_GetFloat(&self->lower)));
+            pos = IzFtoU(10.0f * (GnuValue_GetFloat(&arg0->current) - GnuValue_GetFloat(&arg0->lower)) /
+                              (GnuValue_GetFloat(&arg0->upper) - GnuValue_GetFloat(&arg0->lower)));
         }
         buf[0] = '|';
         p = buf + 1;
@@ -286,7 +280,7 @@ void GnkDebugMenuGauge_Phase3Pre(GnkDebugMenuGauge *arg0) {
         *p = 0;
         strncat(buf, arg0->f7C, 0x3F - strlen(buf));
         GnkDebugMenuBase_DrawName(arg0);
-        GnkDebugMenuBase_Printf(arg0, buf, GnuValue_GetFloat(&self->current));
+        GnkDebugMenuBase_Printf(arg0, buf, GnuValue_GetFloat(&arg0->current));
         temp_r4 = arg0->f38;
         temp_r4->f1C = (s32) (temp_r4->f1C + temp_r4->fC);
     }
@@ -322,25 +316,25 @@ void *GnkDebugMenuSelect_ctor2(GnkDebugMenuSelect *arg0, s32 arg1, s32 arg2, s32
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 M2C_UNK GnkDebugMenuSelect_Init(GnkDebugMenuSelect *arg0) {
- Unk80064A44Value sp20,sp18,sp10,sp8; Obj803E71D0V *obj = (Obj803E71D0V *)arg0;
+ GnuValue sp20,sp18,sp10,sp8; Obj803E71D0V *obj = (Obj803E71D0V *)arg0;
  arg0->f0 = 0x53534447;
  arg0->fF0_p=0;
  arg0->fF4_b=0;
  arg0->f13C=0;
- arg0->fC4=-1;
- arg0->fC8=1;
- sp18.value=GnuValue_GetInt(&arg0->fBC);
+ arg0->lower.value=-1;
+ arg0->lower.type=1;
+ sp18.value=GnuValue_GetInt(&arg0->current);
  sp18.type=1;
  obj->m80063C2C(&sp18);
- arg0->fCC=-1;
- arg0->fD0=1;
- sp10.value=GnuValue_GetInt(&arg0->fBC);
+ arg0->upper.value=-1;
+ arg0->upper.type=1;
+ sp10.value=GnuValue_GetInt(&arg0->current);
  sp10.type=1;
  obj->m80063C2C(&sp10);
  sp8.value=-1; sp8.type=1;
  obj->m80063C2C(&sp8);
- arg0->fD4=1;
- arg0->fD8=1;
+ arg0->step.value=1;
+ arg0->step.type=1;
  sp20.value=1; sp20.type=1;
 }
 #pragma global_optimizer reset
@@ -388,7 +382,7 @@ void GnkDebugMenuSelect_Phase3Pre(GnkDebugMenuSelect *arg0) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *strncpy(void *,const void *,u32);
 s32 GnkDebugMenuSelect_InsertEntry(GnkDebugMenuSelect *arg0, s32 index, char *name, T_fn_8006560C_value *value) {
-Unk80064A44Value sp10,sp8;
+GnuValue sp10,sp8;
 Obj803E72A8_fF0 **link;
 Obj803E72A8_fF0 *node;
 Obj803E72A8_fF0 *old; Obj803E71D0V *obj = (Obj803E71D0V *)arg0;
@@ -407,13 +401,13 @@ node->f0=old;
 strncpy(node->f4,name,0x3F);
 node->f44_w[0]=value->f0;
 node->f44_w[1]=value->f4;
-arg0->fC4=0;
-arg0->fC8=1;
-sp10.value=GnuValue_GetInt(&arg0->fBC);sp10.type=1;
+arg0->lower.value=0;
+arg0->lower.type=1;
+sp10.value=GnuValue_GetInt(&arg0->current);sp10.type=1;
 obj->m80063C2C(&sp10);
-arg0->fCC=GnuValue_GetInt(&arg0->fCC)+1;
-arg0->fD0=1;
-sp8.value=GnuValue_GetInt(&arg0->fBC);sp8.type=1;
+arg0->upper.value=GnuValue_GetInt(&arg0->upper)+1;
+arg0->upper.type=1;
+sp8.value=GnuValue_GetInt(&arg0->current);sp8.type=1;
 obj->m80063C2C(&sp8);
 arg0->f13C++;
 return 1;
@@ -426,21 +420,20 @@ return 0;
 #pragma global_optimizer reset
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 M2C_UNK GnkDebugMenuSelect_ClearEntries(GnkDebugMenuSelect *arg0) {
-    Unk80064A44 *arg0_s = (Unk80064A44 *)arg0;
-Unk80064A44Value sp18,sp10,sp8;
+GnuValue sp18,sp10,sp8;
 Obj803E72A8_fF0 *next;
 Obj803E72A8_fF0 *node=arg0->fF0_p;
 while(node) { next=node->f0;GnkDelete(node);node=next; }
 arg0->fF0_p=0;
 arg0->fF4_b=0;
 arg0->f13C=0;
-arg0->fC4=-1;
-arg0->fC8=1;
-sp18.value=GnuValue_GetInt(&arg0_s->current);sp18.type=1;
+arg0->lower.value=-1;
+arg0->lower.type=1;
+sp18.value=GnuValue_GetInt(&arg0->current);sp18.type=1;
 ((Obj803E71D0V *)arg0)->m80063C2C(&sp18);
-arg0->fCC=-1;
-arg0->fD0=1;
-sp10.value=GnuValue_GetInt(&arg0_s->current);sp10.type=1;
+arg0->upper.value=-1;
+arg0->upper.type=1;
+sp10.value=GnuValue_GetInt(&arg0->current);sp10.type=1;
 ((Obj803E71D0V *)arg0)->m80063C2C(&sp10);
 sp8.value=-1;sp8.type=1;
 ((Obj803E71D0V *)arg0)->m80063C2C(&sp8);
@@ -455,7 +448,7 @@ Obj803E72A8_fF0 *GnkDebugMenuSelect_GetCurrentEntry(GnkDebugMenuSelect *arg0) {
     s32 n;
 
     node = arg0->fF0_p;
-    n = GnuValue_GetInt(&arg0->fBC);
+    n = GnuValue_GetInt(&arg0->current);
     while (node != 0 && n-- > 0) {
         node = node->f0;
     }
@@ -512,13 +505,13 @@ void *GnkDebugMenuSwitch_ctor(GnkDebugMenuSelect *arg0, s32 arg1, s32 arg2, s32 
     Obj803E71D0V *arg0_v = (Obj803E71D0V *)arg0;
     s32 GnkDebugMenuSelect_InsertEntry(GnkDebugMenuSelect *, s32, char *, T_fn_8006560C_value *);
 
-    Unk80064A44Value a,b,c,ta,tb;
+    GnuValue a,b,c,ta,tb;
     GnkDebugMenuSelect_ctor(arg0,arg1,arg2,arg3,arg5);
     arg0->f10=GnkDebugMenuSwitch_vtbl;
     arg0->f0=0x57534447;
-    a.value=0; a.type=1; *(Unk80064A44ValueWords *)&ta = *(Unk80064A44ValueWords *)&a;
+    a.value=0; a.type=1; *(GnuValueWords *)&ta = *(GnuValueWords *)&a;
     GnkDebugMenuSelect_InsertEntry(arg0,arg0->f13C,lbl_803B7D78.s8,(T_fn_8006560C_value *)(&ta));
-    b.value=1; b.type=1; *(Unk80064A44ValueWords *)&tb = *(Unk80064A44ValueWords *)&b;
+    b.value=1; b.type=1; *(GnuValueWords *)&tb = *(GnuValueWords *)&b;
     GnkDebugMenuSelect_InsertEntry(arg0,arg0->f13C,lbl_803B7D78.sC,(T_fn_8006560C_value *)(&tb));
     c.value=arg4!=0; c.type=1;
     arg0_v->m80063C2C(&c);
@@ -528,21 +521,21 @@ void *GnkDebugMenuSwitch_ctor(GnkDebugMenuSelect *arg0, s32 arg1, s32 arg2, s32 
 void *GnkDebugMenuTriState_ctor(GnkDebugMenuSelect *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 GnkDebugMenuSelect_InsertEntry(GnkDebugMenuSelect *, s32, char *, T_fn_8006560C_value *);
 
-    Unk80064A44Value a, b, c, d, ta, tb, tc, e, td; Obj803E71D0V *obj = (Obj803E71D0V *)arg0;
+    GnuValue a, b, c, d, ta, tb, tc, e, td; Obj803E71D0V *obj = (Obj803E71D0V *)arg0;
     GnkDebugMenuSelect_ctor(arg0,arg1,arg2,arg3,arg5);
     arg0->f10=GnkDebugMenuTriState_vtbl;
     arg0->f0=0x53334447;
     a.value=-1; a.type=1;
-    *(Unk80064A44ValueWords *)&ta = *(Unk80064A44ValueWords *)&a;
+    *(GnuValueWords *)&ta = *(GnuValueWords *)&a;
     GnkDebugMenuSelect_InsertEntry(arg0,arg0->f13C,lbl_803B7D78.sF,(T_fn_8006560C_value *)(&ta));
     b.value=0; b.type=1;
-    *(Unk80064A44ValueWords *)&tb = *(Unk80064A44ValueWords *)&b;
+    *(GnuValueWords *)&tb = *(GnuValueWords *)&b;
     GnkDebugMenuSelect_InsertEntry(arg0,arg0->f13C,lbl_803B7D78.s8,(T_fn_8006560C_value *)(&tb));
     c.value=1; c.type=1;
-    *(Unk80064A44ValueWords *)&tc = *(Unk80064A44ValueWords *)&c;
+    *(GnuValueWords *)&tc = *(GnuValueWords *)&c;
     GnkDebugMenuSelect_InsertEntry(arg0,arg0->f13C,lbl_803B7D78.sC,(T_fn_8006560C_value *)(&tc));
     d.value=arg4; d.type=1;
-    *(Unk80064A44ValueWords *)&td = *(Unk80064A44ValueWords *)&d;
+    *(GnuValueWords *)&td = *(GnuValueWords *)&d;
     e.value=obj->m80063C24(&td);
     e.type=1;
     obj->m80063C2C(&e);

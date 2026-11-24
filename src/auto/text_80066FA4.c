@@ -67,7 +67,6 @@ extern S80362BB0 *gHyCurrentEnv;
 
 extern s32 gAbkWorkHeap;
 
-typedef struct FloatValue8006C694 { f32 value; s32 type; } FloatValue8006C694;
 
 typedef struct Unk80065930Pair {
     s32 unk0;
@@ -344,11 +343,11 @@ extern "C" void GnkDebugLight_Phase2Pre(GnkDebugLight *arg0) {
  arg0->f15C=(f32)(f64)x; arg0->f160_f=rotation[1]; arg0->f164=rotation[2]; arg0->f168=rotation[3];
  ((VTransform67390 *)&arg0->f148_o)->v01(arg0->f38->f28);
  rotation[0]=arg0->f15C; rotation[1]=arg0->f160_f; rotation[2]=arg0->f164; rotation[3]=arg0->f168;
- FloatValue8006C694 a,b,c;
+ GnuValue a,b,c;
  Obj803E71D0V *control;
- control=((Obj803E71D0V*)arg0->f12C); a.value=rotation[0]; a.type=2; control->m80063C2C(&a);
- control=((Obj803E71D0V*)arg0->f130_p); b.value=rotation[1]; b.type=2; control->m80063C2C(&b);
- control=((Obj803E71D0V*)arg0->f134); c.value=rotation[2]; c.type=2; control->m80063C2C(&c);
+ control=((Obj803E71D0V*)arg0->f12C); a.value_f=rotation[0]; a.type=2; control->m80063C2C(&a);
+ control=((Obj803E71D0V*)arg0->f130_p); b.value_f=rotation[1]; b.type=2; control->m80063C2C(&b);
+ control=((Obj803E71D0V*)arg0->f134); c.value_f=rotation[2]; c.type=2; control->m80063C2C(&c);
  GnkDebugLight_SetVec(arg0,id,(s32)rotation);
  }
  if(arg0->f138) {

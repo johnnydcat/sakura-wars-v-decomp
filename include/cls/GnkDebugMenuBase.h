@@ -2,6 +2,7 @@
 #define CLS_OBJ803E71D0_H
 #include "cls/GnkTask.h"
 #include "cls/IzBase.h"
+#include "cls/GnuValue.h"
 /* Obj803E71D0_f38: the shared block f38 points to (0x58 bytes, allocated by the first node of a chain); each unit
    completes it with the members it uses */
 struct Obj803E71D0_f38;
@@ -26,14 +27,10 @@ typedef struct Obj803E72A8_fF0 {
     struct Obj803E71D0_f38 *f38; \
     u8 f3C[0x40]; \
     u8 f7C[0x40]; \
-    s32 fBC; \
-    s32 fC0; \
-    s32 fC4; \
-    s32 fC8; \
-    s32 fCC; \
-    s32 fD0; \
-    s32 fD4; \
-    s32 fD8; \
+    struct GnuValue current;  /* the item's value (printed by the _Phase3Pre handlers, clamped to lower..upper) */ \
+    struct GnuValue lower;    /* the range the value is clamped to (GnkDebugMenuItem_SetValue, GnkDebugMenuGauge_Phase3Pre) */ \
+    struct GnuValue upper; \
+    struct GnuValue step;     /* the amount GnkDebugMenuItem_Input / GnkDebugMenuFloatItem_Input add or subtract (x10 / x100) */ \
     s32 fDC; \
     struct GnkDebugMenuBase *fE0; \
     struct GnkDebugMenuBase *fE4; \
@@ -164,14 +161,10 @@ typedef struct GnkDebugBgColor { GnkDebugBgColor_MEMBERS } GnkDebugBgColor;
     struct Obj803E71D0_f38 *f38; \
     u8 f3C[0x40]; \
     u8 f7C[0x40]; \
-    s32 fBC; \
-    s32 fC0; \
-    s32 fC4; \
-    s32 fC8; \
-    s32 fCC; \
-    s32 fD0; \
-    s32 fD4; \
-    s32 fD8; \
+    struct GnuValue current; \
+    struct GnuValue lower; \
+    struct GnuValue upper; \
+    struct GnuValue step; \
     s32 fDC; \
     struct GnkDebugMenuBase *fE0; \
     struct GnkDebugMenuBase *fE4; \
