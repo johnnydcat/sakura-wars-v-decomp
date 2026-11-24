@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cri/sfd.h"
 #include "cri/sj.h"
+#include "cri/svm.h"
 #include "cls/S8026E948.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8027DE08: first parameter of criProcess8026E334 */
@@ -42,10 +43,6 @@ SJ_Destroy(obj);
 }
 }
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;

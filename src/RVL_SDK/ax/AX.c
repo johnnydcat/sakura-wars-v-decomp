@@ -3,11 +3,6 @@
 
 extern M2C_UNK Control_804EF140[100];
 
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
-
 extern u32 lbl_80435928[32];
 extern u32 lbl_804359A8[6];
 
@@ -17,11 +12,6 @@ volatile u32 __SIRegs[64] : 0xCD006400;
 void OSRegisterVersion(const char *id);
 
 void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...);
-
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
 
 static u8 *const ControlPtr_587B0 = (u8 *)Control_804EF140;
 

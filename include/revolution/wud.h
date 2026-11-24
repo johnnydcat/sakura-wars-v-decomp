@@ -3,6 +3,7 @@
 /* Wii SDK WUD library (Wii Remote device manager over the BT stack). Layouts after ogws
    include/revolution/WUD/WUD.h + WUDInternal.h (CC0), checked against this game's code. */
 #include "common.h"
+#include "revolution/os.h"
 
 #define WUD_ADDR_LEN 6
 
@@ -78,7 +79,7 @@ typedef struct WUDCB {
     /* 0x70A */ u8 pmID;
     /* 0x70B */ s8 syncRssi;
     /* 0x70C */ u8 pad_0x70C[4];
-    /* 0x710 */ u8 alarm[0x30];            /* OSAlarm */
+    /* 0x710 */ OSAlarm alarm;
     /* 0x740 */ u32 hhFlags;
     /* 0x744 */ u16 bufferStatus0;
     /* 0x746 */ u16 bufferStatus1;

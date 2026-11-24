@@ -147,11 +147,6 @@ extern s32 lbl_804761A0;
 
 extern void (*lbl_804761A4)(void *,s32,s32,s32);
 
-typedef struct U64Pair {
-    u64 a;
-    u64 b;
-} U64Pair;
-
 
 
 s32 fn_802865DC(s32, s32, s32);

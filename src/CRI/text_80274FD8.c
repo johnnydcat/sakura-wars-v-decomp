@@ -1,6 +1,7 @@
 /* Functions from 0x80274FD8 to 0x80276504, a part of text_8026E0E8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cri/sj.h"
+#include "cri/svm.h"
 #include "cri/sfd.h"
 #include "local/offsetof.h"
 #include "cri/mwsfd.h"
@@ -98,10 +99,6 @@ SJ_Destroy(obj);
 
 ;
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;

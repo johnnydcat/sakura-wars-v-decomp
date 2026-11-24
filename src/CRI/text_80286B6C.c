@@ -1,6 +1,7 @@
 /* Functions from 0x80286B6C to 0x80287830, a part of text_802813A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cri/sj.h"
+#include "cri/svm.h"
 #include "cls/S802869F0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_80286B6C: first parameter of criProcess8026E334 */
@@ -105,10 +106,6 @@ SJ_Destroy(obj);
 }
 }
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;

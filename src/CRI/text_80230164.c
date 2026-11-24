@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cri/adx.h"
 #include "cri/sj.h"
+#include "cri/svm.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_80230164: first parameter of criProcess8026E334 */
 /* ADXT_OBJ: first parameter of fn_80230618, ADXT_GetOutVol, ADXT_SetSvrFreq, ADXT_GetErrCode, ADXT_GetStatPause, ADXT_TermSupply, ADXT_SetTimeOfst, ADXT_GetDecNumSmpl, fn_80232418 (merged) */
@@ -74,10 +75,6 @@ SJ_Destroy(obj);
 
 extern s32 lbl_8040C3F8;
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;

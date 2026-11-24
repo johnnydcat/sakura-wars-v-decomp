@@ -3,6 +3,7 @@
 #include "local/text_80272868.h"
 #include "cri/sfd.h"
 #include "cri/sj.h"
+#include "cri/svm.h"
 #include "cls/S8026E948.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
@@ -88,10 +89,6 @@ typedef struct {
     s32 size;
 } BufRange;
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;

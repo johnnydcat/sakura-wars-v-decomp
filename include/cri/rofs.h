@@ -11,7 +11,7 @@ typedef struct RFMAI_DIRENT {
     /* 0x04 */ u32 x04;
     /* 0x08 */ u32 x08;
     /* 0x0C */ u8 x0C;
-    /* 0x0D */ u8 padD[0x1];
+    /* 0x0D */ u8 x0D;             /* name checksum: (0xDA + the upper-cased name bytes) >> 2, set by fn_80289DCC */
     /* 0x0E */ char name[0x22];
 } RFMAI_DIRENT;
 

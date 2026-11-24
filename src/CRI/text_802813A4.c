@@ -4,23 +4,7 @@
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_802813A4: first parameter of criProcess8026E334 */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80281584_arg0 T_fn_80281584_arg0;
-typedef struct T_fn_802815A8_arg0 T_fn_802815A8_arg0;
-typedef struct T_fn_802815CC_arg0 T_fn_802815CC_arg0;
-typedef struct T_fn_802815F0_arg0 T_fn_802815F0_arg0;
 typedef struct T_fn_80281634_arg1 T_fn_80281634_arg1;
-#define T_fn_80281584_arg0_MEMBERS \
-    u8 unused;
-struct T_fn_80281584_arg0 { T_fn_80281584_arg0_MEMBERS };
-#define T_fn_802815A8_arg0_MEMBERS \
-    u8 unused;
-struct T_fn_802815A8_arg0 { T_fn_802815A8_arg0_MEMBERS };
-#define T_fn_802815CC_arg0_MEMBERS \
-    u8 unused;
-struct T_fn_802815CC_arg0 { T_fn_802815CC_arg0_MEMBERS };
-#define T_fn_802815F0_arg0_MEMBERS \
-    u8 unused;
-struct T_fn_802815F0_arg0 { T_fn_802815F0_arg0_MEMBERS };
 #define T_fn_80281634_arg1_MEMBERS \
     s64 f0; \
     s64 f8;
@@ -34,11 +18,6 @@ extern const CriLogHeader813A4 lbl_803D2000;
 extern s32 lbl_804761A0;
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-
-typedef struct U64Pair {
-    u64 a;
-    u64 b;
-} U64Pair;
 
 M2C_UNK strcpy(void *dst, void *src);
 
@@ -107,40 +86,20 @@ void fn_8028157C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
-typedef struct T_fn_80281584_arg0_802813A4 {
-    u8 p0[0x138];
-    U64Pair f138;
-} T_fn_80281584_arg0_802813A4;
-void fn_80281584(T_fn_80281584_arg0 *arg0, U64Pair *arg1) {
-    T_fn_80281584_arg0_802813A4 *self = (T_fn_80281584_arg0_802813A4 *)arg0;
-    self->f138 = *arg1;
+void fn_80281584(SFD_SYNC *arg0, U64Pair *arg1) {
+    arg0->p138 = *arg1;
 }
 
-typedef struct T_fn_802815A8_arg0_802813A4 {
-    u8 p0[0x148];
-    U64Pair f148;
-} T_fn_802815A8_arg0_802813A4;
-void fn_802815A8(T_fn_802815A8_arg0 *arg0, U64Pair *arg1) {
-    T_fn_802815A8_arg0_802813A4 *self = (T_fn_802815A8_arg0_802813A4 *)arg0;
-    self->f148 = *arg1;
+void fn_802815A8(SFD_SYNC *arg0, U64Pair *arg1) {
+    arg0->p148 = *arg1;
 }
 
-typedef struct T_fn_802815CC_arg0_802813A4 {
-    u8 p0[0x158];
-    U64Pair f158;
-} T_fn_802815CC_arg0_802813A4;
-void fn_802815CC(T_fn_802815CC_arg0 *arg0, U64Pair *arg1) {
-    T_fn_802815CC_arg0_802813A4 *self = (T_fn_802815CC_arg0_802813A4 *)arg0;
-    self->f158 = *arg1;
+void fn_802815CC(SFD_SYNC *arg0, U64Pair *arg1) {
+    arg0->p158 = *arg1;
 }
 
-typedef struct T_fn_802815F0_arg0_802813A4 {
-    u8 p0[0x168];
-    U64Pair f168;
-} T_fn_802815F0_arg0_802813A4;
-void fn_802815F0(T_fn_802815F0_arg0 *arg0, U64Pair *arg1) {
-    T_fn_802815F0_arg0_802813A4 *self = (T_fn_802815F0_arg0_802813A4 *)arg0;
-    self->f168 = *arg1;
+void fn_802815F0(SFD_SYNC *arg0, U64Pair *arg1) {
+    arg0->p168 = *arg1;
 }
 
 void fn_80281614(SFD_SYNC *arg0, s32 arg1) {
@@ -261,10 +220,10 @@ if(self->x8==0){
 }
 predicted=self->q180==-1?0:((s64)elapsed.a-self->q180)*(s64)arg1->b/(s64)elapsed.b+self->q188;
 arg3->a=predicted;arg3->b=arg1->b;
-if(predicted<self->q128)*arg3=(*(U64Pair*)&self->q128);
-(*(U64Pair*)&self->q108)=*arg1;
-(*(U64Pair*)&self->q118)=elapsed;
-(*(U64Pair*)&self->q128)=*arg3;
+if(predicted<self->q128)*arg3=self->p128;
+self->p108=*arg1;
+self->p118=elapsed;
+self->p128=*arg3;
 difference=(s32)(arg1->a-arg3->a);
 if(self->x8==0){
  previous=self->x1BC;self->x1BC=previous>difference?previous:difference;

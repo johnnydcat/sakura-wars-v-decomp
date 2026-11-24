@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cri/adx.h"
 #include "cri/sj.h"
+#include "cri/svm.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_80232500: first parameter of criProcess8026E334 */
 /* ADXT_OBJ: first parameter of adxt_eos_entry */
@@ -73,10 +74,6 @@ SJ_Destroy(obj);
 }
 }
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;

@@ -282,6 +282,38 @@ typedef struct SFD_EXTCLK {
 
 /* playback synchronisation object (0x1D0 bytes, SFD_OBJ.sync; fn_802813A4 clears and initialises it, fn_80281614 ..
  * fn_802817A0 in text_802813A4.c drive it) */
+/* SFD creation parameters (0x50 bytes): the first parameter of fn_8027C31C / fn_8027C594, which copies it to the
+ * start of the new SFD_OBJ; MWSFD starts from one of its presets (CRI/data_803D11E8.c). f4 and f44 are printed
+ * with %p by fn_8027C31C's trace (f44 = the work area, f48 = its size). */
+typedef struct S8027C31C {
+    /* 0x00 */ u8 *f0;
+    /* 0x04 */ s32 f4;
+    /* 0x08 */ s32 f8;
+    /* 0x0C */ s32 fC;
+    /* 0x10 */ s32 f10;
+    /* 0x14 */ s32 f14;
+    /* 0x18 */ s32 f18;
+    /* 0x1C */ s32 f1C;
+    /* 0x20 */ s32 f20;
+    /* 0x24 */ s32 f24;
+    /* 0x28 */ s32 f28;
+    /* 0x2C */ s32 f2C;
+    /* 0x30 */ s32 f30;
+    /* 0x34 */ s32 f34;
+    /* 0x38 */ s32 f38;
+    /* 0x3C */ s32 f3C;
+    /* 0x40 */ s32 f40;
+    /* 0x44 */ s32 f44;
+    /* 0x48 */ u32 f48;
+    /* 0x4C */ s32 f4C;
+} S8027C31C;
+
+/* a 64-bit time and its unit (count, per-second rate) as the SFD clock functions pass it around */
+typedef struct U64Pair {
+    u64 a;
+    u64 b;
+} U64Pair;
+
 typedef struct SFD_SYNC {
     /* 0x000 */ s32 x0;
     /* 0x004 */ s32 x4;
@@ -290,7 +322,10 @@ typedef struct SFD_SYNC {
     /* 0x010 */ s32 x10;          /* samples in win */
     /* 0x014 */ s32 x14;
     /* 0x018 */ s32 win[60];
-    /* 0x108 */ s64 q108, q110, q118, q120, q128, q130, q138, q140, q148, q150, q158, q160, q168, q170, q178, q180, q188, q190;
+    /* 0x108 */ union {
+        struct { s64 q108, q110, q118, q120, q128, q130, q138, q140, q148, q150, q158, q160, q168, q170, q178, q180, q188, q190; };
+        struct { U64Pair p108, p118, p128, p138, p148, p158, p168, p178, p188; }; /* the same words as (time, unit) pairs */
+    };
     /* 0x198 */ s32 x198, x19C, x1A0, x1A4, x1A8, x1AC, x1B0, x1B4, x1B8, x1BC, x1C0, x1C4, x1C8;
     /* 0x1CC */ u8 pad1CC[0x4];
 } SFD_SYNC;

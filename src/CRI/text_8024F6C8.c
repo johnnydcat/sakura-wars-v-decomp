@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cri/sj.h"
 #include "cri/mwsfd.h"
+#include "cri/sfd.h"
 struct Pool_lbl_803CF5AC {
     char s0[37];
     char s25[45];
@@ -69,12 +70,10 @@ struct T_fn_802517D8_p { T_fn_802517D8_p_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
-typedef struct CriInfo72 { s32 words[18]; } CriInfo72;
 
-typedef struct CriConfig80 { s32 words[20]; } CriConfig80;
-extern CriConfig80 lbl_80413728;
-extern CriConfig80 lbl_80413778;
-extern CriConfig80 lbl_804137C8;
+extern S8027C31C lbl_80413728;
+extern S8027C31C lbl_80413778;
+extern S8027C31C lbl_804137C8;
 #pragma sdata_threshold 0
 extern s32 lbl_8046E67C;
 extern s32 lbl_8046E680[];
@@ -387,7 +386,7 @@ static inline s32 HasAudio80250168(MWSFD_CRPRM *cfg) {
     return 1;
 }
 
-void fn_8024FFE8(s32 arg0, s32 arg1, CriConfig80 *arg2, MWPLY_OBJ *arg3) {
+void fn_8024FFE8(s32 arg0, s32 arg1, S8027C31C *arg2, MWPLY_OBJ *arg3) {
 extern const struct Pool_lbl_803CF5AC lbl_803CF5AC;
 if(arg0==1) goto case1; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
 if(arg0==2) goto case2;
@@ -442,7 +441,7 @@ s32 fn_80250168(void *arg0, void *arg1) {
     s32 *g;
     s32 bufA[2];
     s32 bufB[16];
-    CriConfig80 s;
+    S8027C31C s;
     s32 w16, h16, hw, hh, frame, stride;
     s32 height,width;
     s32 tt;
@@ -519,8 +518,8 @@ s32 fn_80250168(void *arg0, void *arg1) {
     lbl_8041383C[6] = p30;
     fn_8024FFE8(a1->mode, a1->x40, &s, a0);
     frame=g[3];
-    s.words[11] = lbl_804124B0[0];
-    if (frame != 0) g[3] = frame - frame % s.words[11];
+    s.f2C = lbl_804124B0[0];
+    if (frame != 0) g[3] = frame - frame % s.f2C;
     format=a1->buffmt;
     if (format==0) goto mode0; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
     if (format==1) goto mode1;
@@ -533,19 +532,19 @@ mode2: mode=2; goto mode_done;
 mode3: mode=3; goto mode_done;
 mode_default: MWSFSVM_Error((s32)lbl_803CF5AC.s0); mode=3;
 mode_done:;
-    s.words[1] = vbuf;
-    s.words[2] = g[3];
-    s.words[3] = g[4];
-    s.words[4] = g[5];
-    s.words[10] = g[2];
-    s.words[12] = save_count;
-    s.words[13] = a1->x34;
-    s.words[14] = save_w;
-    s.words[15] = save_h;
-    s.words[16] = mode;
-    s.words[17] = p21;
-    s.words[18] = 0x4000;
-    s.words[19] = 0;
+    s.f4 = vbuf;
+    s.f8 = g[3];
+    s.fC = g[4];
+    s.f10 = g[5];
+    s.f28 = g[2];
+    s.f30 = save_count;
+    s.f34 = a1->x34;
+    s.f38 = save_w;
+    s.f3C = save_h;
+    s.f40 = mode;
+    s.f44 = p21;
+    s.f48 = 0x4000;
+    s.f4C = 0;
     fn_80279BE8(lbl_80413818, bufA, bufB);
     if (a1->mode == 1 || a1->mode == 9) fn_8026E270(lbl_8041383C);
     handle = (void *)fn_8027C31C(&s, 0);
@@ -1105,11 +1104,11 @@ typedef struct T_fn_80251818_data T_fn_80251818_data;
     s32 f2C; \
     u8 p30[0x10];
 struct T_fn_80251818_data { T_fn_80251818_data_MEMBERS };
-void mwPlyGetHdrInf(s32 arg0,s32 arg1,CriInfo72 *arg2) {
+void mwPlyGetHdrInf(s32 arg0,s32 arg1,MWSFD_HDRINF *arg2) {
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
 
 void fn_80270EA4(s32,s32,void *);
-CriInfo72 info;
+MWSFD_HDRINF info;
 T_fn_80251818_data data;
 s32 kind;
 if(!arg0 || !arg2) {MWSFSVM_Error((s32)(lbl_803CF5AC.s68B));return;}
@@ -1117,7 +1116,7 @@ memset(&info,0,0x48);
 memset(arg2,0,0x48);
 if(arg1<=0) {MWSFSVM_Error((s32)(lbl_803CF5AC.s6B2));return;}
 fn_80270EA4(arg0,arg1,&data);
-if((s32)data.f0!=1 || (s32)data.f1!=1) {*arg2=info;arg2->words[0]=0;return;}
+if((s32)data.f0!=1 || (s32)data.f1!=1) {*arg2=info;arg2->valid=0;return;}
 kind=0;
 if(data.f4==0) {
 if(data.f8!=0 && data.fC==0) kind=2;
@@ -1125,14 +1124,14 @@ if(data.f8!=0 && data.fC==0) kind=2;
 kind=1;
 if(data.fC==0) kind=3;
 }
-info.words[1]=kind;
-info.words[2]=data.f14;
-info.words[3]=data.f18;
-info.words[6]=data.f20;
-info.words[13]=data.f2C;
-info.words[14]=(s8)data.f28;
+info.mode=kind;
+info.width=data.f14;
+info.height=data.f18;
+info.fxtype=data.f20;
+info.x34=data.f2C;
+info.x38=(s8)data.f28;
 fn_8024C624(arg0,arg1,&info);
-info.words[0]=info.words[1]!=0;
+info.valid=info.mode!=0;
 *arg2=info;
 }
 

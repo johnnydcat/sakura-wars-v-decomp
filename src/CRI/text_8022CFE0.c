@@ -1,6 +1,7 @@
 /* Functions from 0x8022CFE0 to 0x8022D148, a part of text_8022CFE0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cri/sj.h"
+#include "cri/svm.h"
 #include "cls/S8022CFE0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8022CFE0: first parameter of criProcess8026E334 */
@@ -23,10 +24,6 @@ SJ_Destroy(obj);
 
 void adxt_start_sj(void *, s32);
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;

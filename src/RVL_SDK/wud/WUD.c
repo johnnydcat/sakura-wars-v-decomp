@@ -503,7 +503,7 @@ s32 __wudSyncDone(void) {
             }
         }
     }
-    OSCancelAlarm(base->alarm);
+    OSCancelAlarm(&base->alarm);
     if (lbl_805703B0 == 0) {
         level = OSDisableInterrupts();
         lbl_804AA480.discoverable = 0;
@@ -1050,7 +1050,7 @@ void __wudDeleteHandler(void) {
  case 8:
  level=OSDisableInterrupts();mode=state->connectable;OSRestoreInterrupts(level);
  level=OSDisableInterrupts();state->discoverable=0;state->connectable=mode;OSRestoreInterrupts(level);
- BTA_DmSetVisibility(0,mode);OSCancelAlarm(state->alarm);
+ BTA_DmSetVisibility(0,mode);OSCancelAlarm(&state->alarm);
  cb=state->clearDevCB;state->deleteState=0;
  if(cb)cb(1);
  state->deleteState=0;break;
@@ -1156,7 +1156,7 @@ void __wudStackHandler(void) {
         break;
     case 3:
         if (base->linkKeyState == 0) {
-            OSCancelAlarm(base->alarm);
+            OSCancelAlarm(&base->alarm);
             BTM_ReadLocalVersion(&info);
             WUD_DEBUGPrint((s32)(lbl_8041967C), info.a);
             WUD_DEBUGPrint((s32)(lbl_80419694), info.b);
@@ -1532,7 +1532,7 @@ void __wudInitHandler(void) {
   __wudInitDevInfo();
   break;
   case 5:
-  OSCancelAlarm(base->alarm);
+  OSCancelAlarm(&base->alarm);
   base->libStatus=1;
   BTA_EnableBluetooth((void (*)(void)) __wudSecurityEventStackCallback);
  base->initState=6;
@@ -1562,7 +1562,7 @@ switch((s32)state.p->shutdownState){
 case 1:result=lbl_805703AC;if((u32)SCCheckStatus()!=1){
 result &= SCSetBtDeviceInfoArray(&lbl_804AAD38.s);result &= SCSetBtCmpDevInfoArray(&lbl_804AC3E0.s);
 if(result){state.p->shutdownState=2;SCFlushAsync((s32)__wudShutdownFlushCallback);}else state.p->shutdownState=3;}break;
-case 3:OSCancelAlarm(state.p->alarm);BTA_DisableBluetooth();break;
+case 3:OSCancelAlarm(&state.p->alarm);BTA_DisableBluetooth();break;
 }
 }
 
@@ -1647,8 +1647,8 @@ base->hidRecvCB=0;
 base->initState=1;
 SCInit();
 if(_linkedWBC && _initWBC) _initWBC();
-OSCreateAlarm(base->alarm);
-OSSetPeriodicAlarm(base->alarm,OSGetTime(),(s64)((*(u32 *)0x800000F8 / 4) / 1000 * 10),(void (*)(void))__wudInitHandler0);
+OSCreateAlarm(&base->alarm);
+OSSetPeriodicAlarm(&base->alarm,OSGetTime(),(s64)((*(u32 *)0x800000F8 / 4) / 1000 * 10),(void (*)(void))__wudInitHandler0);
 lbl_805703A8=1;
 lbl_805703D4=0;
 return 1;
@@ -1687,7 +1687,7 @@ level=OSDisableInterrupts();
 inner=OSDisableInterrupts();
 if(!base->syncState && !base->deleteState && base->stackState==4 && base->initState==6) {OSRestoreInterrupts(inner);busy=0;}
 else {OSRestoreInterrupts(inner);busy=1;}
-if(busy) OSCancelAlarm(base->alarm);
+if(busy) OSCancelAlarm(&base->alarm);
 memset(lbl_804AAD38.s.regist,0,sizeof(lbl_804AAD38.s.regist));
 node=lbl_804AA480.stdListHead;
 address=lbl_804AAD38.s.regist[0].addr;name=(u8 *)&lbl_804AAD38.s.regist[0].info;
@@ -1712,8 +1712,8 @@ n=n->next;addr+=0x56;nm+=0x56;key+=0x56;
 inner=OSDisableInterrupts();num=lbl_804AA480.devSmpNums;OSRestoreInterrupts(inner);
 lbl_804AC3E0.s.num=num;
 } else lbl_804AC3E0.s.num=0;
-base->shutdownState=1;OSCreateAlarm(base->alarm);
-OSSetPeriodicAlarm(base->alarm,OSGetTime(),(s64)((*(u32*)0x800000F8/4)/1000*10),(void(*)(void))__wudShutdownHandler0);
+base->shutdownState=1;OSCreateAlarm(&base->alarm);
+OSSetPeriodicAlarm(&base->alarm,OSGetTime(),(s64)((*(u32*)0x800000F8/4)/1000*10),(void(*)(void))__wudShutdownHandler0);
 base->libStatus=4;OSRestoreInterrupts(level);
 }
 
@@ -1836,8 +1836,8 @@ void OSSetPeriodicAlarm(void *,s64,s64,void (*)(void));
  level=OSDisableInterrupts();
  lbl_805703D5=c; base->syncState=1; base->syncLoopNum=b; base->syncType=a; base->syncSkipChecks=d!=0; base->syncedNum=0;
  base->waitStartSearchFrames=50; base->waitIncomingFrames=200;
- OSCreateAlarm(base->alarm);
- OSSetPeriodicAlarm(base->alarm,OSGetTime(),(s64)((*(u32*)0x800000F8/4)/1000*20),(void(*)(void))__wudSyncHandler0);
+ OSCreateAlarm(&base->alarm);
+ OSSetPeriodicAlarm(&base->alarm,OSGetTime(),(s64)((*(u32*)0x800000F8/4)/1000*20),(void(*)(void))__wudSyncHandler0);
  OSRestoreInterrupts(level); result=1;
  }
  } return result;
@@ -2535,8 +2535,8 @@ void __wudSecurityEventStackCallback(u32 arg0, u8 *arg1) {
         WUD_DEBUGPrint((s32) lbl_80419C00, p.cb->hostAddr[0], p.cb->hostAddr[1], p.cb->hostAddr[2], p.cb->hostAddr[3], p.cb->hostAddr[4], p.cb->hostAddr[5]);
         BTA_HhEnable(0x12, (void *) WUDiHidHostEventCallback);
         p.cb->stackState = 1;
-        OSCreateAlarm(p.cb->alarm);
-        OSSetPeriodicAlarm(p.cb->alarm, OSGetTime(), (u64) ((*(u32 *) 0x800000F8 / 4) / 1000 * 10), (void (*)(void)) __wudStackHandler0);
+        OSCreateAlarm(&p.cb->alarm);
+        OSSetPeriodicAlarm(&p.cb->alarm, OSGetTime(), (u64) ((*(u32 *) 0x800000F8 / 4) / 1000 * 10), (void (*)(void)) __wudStackHandler0);
         p.cb->libStatus = 2;
         return;
     case 1:
@@ -2777,8 +2777,8 @@ p=&lbl_804AA480;
 WUD_DEBUGPrint((s32)(lbl_80419958));
 level=OSDisableInterrupts();state=(s8)(p->libStatus);OSRestoreInterrupts(level);
 if((u32)state==3 && !WudBusy802CFE00()){
-inner=OSDisableInterrupts();p->deleteState=1;OSCreateAlarm(p->alarm);
-OSSetPeriodicAlarm(p->alarm,OSGetTime(),(u64)((*(u32*)0x800000F8/4)/1000*20),(void(*)(void))__wudDeleteHandler0);OSRestoreInterrupts(inner);
+inner=OSDisableInterrupts();p->deleteState=1;OSCreateAlarm(&p->alarm);
+OSSetPeriodicAlarm(&p->alarm,OSGetTime(),(u64)((*(u32*)0x800000F8/4)/1000*20),(void(*)(void))__wudDeleteHandler0);OSRestoreInterrupts(inner);
 }}break;
 case 10:base->serialPortStatus=arg1[1];break;
 case 16:OSPanic("WUD.c",0x14DE,(char*)lbl_80419F70);break;

@@ -1,6 +1,7 @@
 /* Functions from 0x80244D08 to 0x80245F84, a part of text_80244D08.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cri/sj.h"
+#include "cri/svm.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_HookReportInvoke_80244D08: first parameter of HookReportInvoke */
 #define S_HookReportInvoke_80244D08_MEMBERS \
@@ -54,10 +55,6 @@ const Pool_lbl_803CE0E0 lbl_803CE0E0 = {
 };  /* 0x803CE0E0 size 0x1B8 */
 /* ---- end of generated data ---- */
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
@@ -65,29 +62,6 @@ static inline s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-typedef struct ReportHookBte {
-    /* 0x00 */ void (*fn)(s32, void *);
-    /* 0x04 */ s32 arg;
-} ReportHookBte;
-typedef struct HookState {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 depth;
-    /* 0x08 */ s32 state;
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ HookCallback callbacks[2];
-    /* 0x020 */ u8 message[0x100];
-    /* 0x120 */ ReportHookBte report;
-    /* 0x128 */ struct HookSlot {
-        s32 (*fn)(s32);
-        s32 arg;
-        s32 unk8;
-    } slots[8][6];
-    /* 0x368 */ HookCallback pad368[8];
-    /* 0x3A8 */ s32 running[8];
-    /* 0x3C8 */ s32 counts[8];
-    /* 0x3E8 */ HookCallback extra[2];
-    /* 0x3F8 */ s32 unk3F8;
-} HookState;
 /* SVM .bss (0x80460E38-0x80461240), the ROM's objects in its order */
 volatile s32 lbl_80460E38 = 0;            /* +0x000: unk0 */
 volatile s32 lbl_80460E3C = 0;            /* +0x004: depth */

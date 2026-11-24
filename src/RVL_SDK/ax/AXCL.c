@@ -1,11 +1,6 @@
 /* Functions from 0x8035B3E0 to 0x8035BED0, a part of text_8035B3E0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
-
 extern s32 __AXClMode;
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
@@ -15,10 +10,6 @@ M2C_UNK DCFlushRange(void *addr, s32 size);
 
 void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...);
 
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
 typedef struct
 
 s32 __OSReadROM(void *arg0, s32 arg1, s32 arg2);

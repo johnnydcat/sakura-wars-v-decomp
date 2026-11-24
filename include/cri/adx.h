@@ -44,7 +44,7 @@ typedef struct ADXB_OBJ {
     /* 0x0C */ s8 x0c;
     /* 0x0D */ s8 bps;             /* bits per sample */
     /* 0x0E */ s8 nch;
-    /* 0x0F */ u8 x0f;
+    /* 0x0F */ s8 x0f;
     /* 0x10 */ s32 fmt;
     /* 0x14 */ s32 sfreq;
     /* 0x18 */ s32 total_nsmpl;

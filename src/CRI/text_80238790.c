@@ -1,6 +1,7 @@
 /* Functions from 0x80238790 to 0x8023A20C, a part of text_802379C8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cri/sj.h"
+#include "cri/svm.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_S_criProcess8026E334_80238790_20AC: what S_criProcess8026E334_80238790.f20AC points to (struct conversion, step 5) */
 /* S_criProcess8026E334_80238790: first parameter of criProcess8026E334 */
@@ -45,37 +46,11 @@ SJ_Destroy(obj);
 }
 }
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 #
-typedef struct HookState {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 depth;
-    /* 0x08 */ s32 state;
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ HookCallback callbacks[2];
-    /* 0x020 */ u8 message[0x100];
-    /* 0x120 */ struct {
-        void (*fn)(s32, void *);
-        s32 arg;
-    } report;
-    /* 0x128 */ struct HookSlot {
-        s32 (*fn)(s32);
-        s32 arg;
-        s32 unk8;
-    } slots[8][6];
-    /* 0x368 */ HookCallback pad368[8];
-    /* 0x3A8 */ s32 running[8];
-    /* 0x3C8 */ s32 counts[8];
-    /* 0x3E8 */ HookCallback extra[2];
-    /* 0x3F8 */ s32 unk3F8;
-} HookState;
 
 static s32 lbl_80460E48[0x46];
 static struct HookSlot s_slots[8][6];

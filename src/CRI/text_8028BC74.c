@@ -1,6 +1,7 @@
 /* Functions from 0x8028BC74 to 0x80290EFC, a part of text_80289220.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cri/sj.h"
+#include "cri/svm.h"
 #include "cri/rofs.h"
 #include "cls/S80289F34.h"
 #include "cls/S8028B3C0.h"
@@ -72,10 +73,6 @@ SJ_Destroy(obj);
 }
 }
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;

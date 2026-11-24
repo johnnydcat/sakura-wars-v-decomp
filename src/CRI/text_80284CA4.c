@@ -2,6 +2,7 @@
 #include "common.h"
 typedef struct StrPool_803D21E8 { u8 s0[25]; u8 s19[7]; } StrPool_803D21E8;
 #include "cri/sj.h"
+#include "cri/svm.h"
 #include "cls/S8024D19C.h"
 #include "cls/S80282BF8.h"
 #include "cls/S80282C1C.h"
@@ -35,10 +36,6 @@ SJ_Destroy(obj);
 
 #include "stdarg.h"
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;

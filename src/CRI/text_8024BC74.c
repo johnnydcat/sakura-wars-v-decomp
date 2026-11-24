@@ -1,6 +1,7 @@
 /* Functions from 0x8024BC74 to 0x8024EB04, a part of text_8024BC74.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cri/sj.h"
+#include "cri/svm.h"
 #include "cri/mwsfd.h"
 #include "cri/sfd.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -42,22 +43,6 @@ typedef struct S8024BC74_obj { S8024BC74_obj_MEMBERS } S8024BC74_obj;
     s32 f0; \
     s32 f4;
 typedef struct S8024C39C_temp_r4 { S8024C39C_temp_r4_MEMBERS } S8024C39C_temp_r4;
-/* S8024C624_p2: pointer type inferred from use (tinf): fn_8024C624:info */
-#define S8024C624_p2_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10; \
-    s32 f14; \
-    u8 p18[0x4]; \
-    s32 f1C; \
-    s32 f20; \
-    s32 f24; \
-    s32 f28; \
-    s32 f2C; \
-    s32 f30; \
-    u8 p34[0x8]; \
-    s32 f3C; \
-    u64 f40;
-typedef struct S8024C624_p2 { S8024C624_p2_MEMBERS } S8024C624_p2;
 /* S8024CACC_e: pointer type inferred from use (tinf): fn_8024CACC:e */
 #define S8024CACC_e_MEMBERS \
     u8 p0[0xE0]; \
@@ -114,10 +99,6 @@ SJ_Destroy(obj);
 typedef struct StrPool_803CED70 { char s0[45]; char s2D[40]; char s55[47]; char s84[48]; char sB4[42]; char sDE[43]; char s109[47]; char s138[42]; char s162[44]; char s18E[50]; char s1C0[43]; char s1EB[49]; char s21C[45]; char s249[49]; char s27A[145]; char s30B[45]; } StrPool_803CED70;
 typedef struct StrPool_803CEA50 { char s0[130]; char s82[60]; char sBE[44]; char sEA[49]; char s11B[47]; char s14A[30]; char s168[135]; char s1EF[140]; char s27B[33]; char s29C[82]; char s2EE[50]; } StrPool_803CEA50;
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
@@ -582,7 +563,7 @@ s32 fn_8024C5E8(MWPLY_OBJ *arg0) {
     return entry->fps;
 }
 
-void fn_8024C624(s32 arg0, s32 arg1, S8024C624_p2 *info) {
+void fn_8024C624(s32 arg0, s32 arg1, MWSFD_HDRINF *info) {
     void *fn_80282778(s32, s32, void *);
     s32 fn_80282818(void *, s32 *);
     s32 fn_80282BD4();
@@ -617,7 +598,7 @@ void fn_8024C624(s32 arg0, s32 arg1, S8024C624_p2 *info) {
     s32 spC;
     s32 sp8;
 
-    info->f1C = -1;
+    info->numelem_vid = -1;
     if (arg1 < 0x800 || arg0 == 0) return;
     for (var_r27 = 2; var_r27 <= 3; var_r27++) {
         void *temp_r3 = fn_80282778(arg0 + ((var_r27 - 1) << 11), arg1 - ((var_r27 - 1) << 11), sp40);
@@ -626,12 +607,12 @@ void fn_8024C624(s32 arg0, s32 arg1, S8024C624_p2 *info) {
             continue;
         }
         if (fn_80282818(temp_r3, &sp30) != 1 || sp30 != 1) {
-            info->f1C = -1;
-            info->f20 = -1;
+            info->numelem_vid = -1;
+            info->numelem_aud = -1;
             fn_8028280C(temp_r3);
             continue;
         }
-            info->f1C = (fn_80282BD4(temp_r3, &sp24) != 1) ? -1 : sp24;
+            info->numelem_vid = (fn_80282BD4(temp_r3, &sp24) != 1) ? -1 : sp24;
             if (fn_80282E88(temp_r3, 0xE0, &sp20) != 1) {
                 var_r0_2 = 0x11;
             } else {
@@ -642,10 +623,10 @@ void fn_8024C624(s32 arg0, s32 arg1, S8024C624_p2 *info) {
                 default: var_r0_2 = 0x11; break;
                 }
             }
-            info->f20 = var_r0_2;
-            info->f2C = (fn_80282B20(temp_r3, &sp1C) != 1) ? -1 : sp1C;
-            info->f30 = (fn_80282AFC(temp_r3, &sp18) != 1) ? -1 : sp18;
-            info->f24 = (fn_80282B68(temp_r3, &sp14) != 1) ? 0 : sp14 * 8;
+            info->numelem_aud = var_r0_2;
+            info->x2C = (fn_80282B20(temp_r3, &sp1C) != 1) ? -1 : sp1C;
+            info->x30 = (fn_80282AFC(temp_r3, &sp18) != 1) ? -1 : sp18;
+            info->afreq = (fn_80282B68(temp_r3, &sp14) != 1) ? 0 : sp14 * 8;
             var_r29 = 0;
             var_r28 = 0xE0;
             sp10 = 0;
@@ -663,13 +644,13 @@ void fn_8024C624(s32 arg0, s32 arg1, S8024C624_p2 *info) {
                 }
                 var_r28 += 1;
             } while (var_r28 <= 0xEF);
-            info->f28 = var_r29;
-            info->f3C = (fn_80282BF8(temp_r3, &sp8) != 1) ? 0 : sp8;
-            fn_8024D19C(temp_r3, &sp2C, &sp28, &info->f10, &info->f14);
+            info->ach = var_r29;
+            info->x3C = (fn_80282BF8(temp_r3, &sp8) != 1) ? 0 : sp8;
+            fn_8024D19C(temp_r3, &sp2C, &sp28, &info->picrate, &info->maxfrm);
             if (fn_80282C1C(temp_r3, &sp38) != 1) {
                 sp38 = 0;
             }
-            info->f40 = sp38;
+            info->x40 = sp38;
             fn_8028280C(temp_r3);
             return;
     }

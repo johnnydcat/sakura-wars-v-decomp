@@ -221,7 +221,7 @@ typedef struct MWSFD_INIT_PRM {
     /* 0x1C */ s32 x1C;
 } MWSFD_INIT_PRM;
 
-/* mwPlyGetHdrInf output (0x30 bytes) */
+/* mwPlyGetHdrInf output (0x48 bytes: mwPlyGetHdrInf clears 0x48, fn_8024C624 fills it up to x40) */
 typedef struct MWSFD_HDRINF {
     /* 0x00 */ s32 valid;
     /* 0x04 */ s32 mode;          /* file type as MWSFD_CRPRM.mode */
@@ -235,6 +235,11 @@ typedef struct MWSFD_HDRINF {
     /* 0x24 */ s32 afreq;
     /* 0x28 */ s32 ach;
     /* 0x2C */ s32 x2C;
+    /* 0x30 */ s32 x30;
+    /* 0x34 */ s32 x34;
+    /* 0x38 */ s32 x38;
+    /* 0x3C */ s32 x3C;
+    /* 0x40 */ u64 x40;
 } MWSFD_HDRINF;
 
 /* library work (mwsfdlib, 0x34F8 bytes): settings and the eight player handles */

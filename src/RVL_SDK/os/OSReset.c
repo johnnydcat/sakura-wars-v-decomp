@@ -11,11 +11,6 @@ typedef struct T___OSShutdownDevices_thread T___OSShutdownDevices_thread;
     struct T___OSShutdownDevices_thread *f2FC;
 struct T___OSShutdownDevices_thread { T___OSShutdownDevices_thread_MEMBERS };
 
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
-
 extern s32 AreWeInitialized_805706C4;
 extern s32 __DVDLongFileNameFlag;
 extern s32 __PADSpec;
@@ -99,11 +94,6 @@ void __OSStopAudioSystem(void);
 
 void OSPanic(const char *file, s32 line, const char *fmt, ...);
 void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...);
-
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
 
 void __OSReboot(s32 arg0, s32 arg1);
 

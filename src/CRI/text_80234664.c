@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cri/adx.h"
 #include "cri/sj.h"
+#include "cri/svm.h"
 /* structs of this unit (struct conversion, hgen) */
 /* ADXB_OBJ: first parameter of adxb_DefGetWr, adxb_DefAddWr, ADXB_DecodeHeaderAdx, ADXB_DecodeHeader, adxb_SetKey, fn_802353C0, ADXB_SetDefPrm, ADXB_GetPcmBuf, ADXB_GetOutBps, ADXB_GetLpStartPos, ADXB_GetLpStartOfst, ADXB_GetLpEndPos, ADXB_GetAinfLen, ADXB_GetDefOutVol, ADXB_Reset, ADXB_GetNumChan, ADXB_Stop */
 /* ADXB_OBJ: first parameter of ADXB_Destroy */
@@ -44,21 +45,6 @@ ADXB_OBJ lbl_80453AC0[16] = {0};
 
 extern const s16 lbl_803CBCC0[];
 
-typedef struct Unk80236408 {
-s16 unk0, unk2;
-u8 pad4[8];
-s8 unkC,unkD,unkE,unkF;
-s32 unk10,unk14,unk18;
-s16 unk1C,unk1E;
-s32 unk20;
-s16 unk24,unk26;
-s32 unk28,unk2C,unk30,nk,d68[0x20];
-s32 unk88,unk8C;
-u8 pad90[8];
-s16 unk98,unk9A;
-s32 unk9C;
-} Unk80236408;
-
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
@@ -72,10 +58,6 @@ SJ_Destroy(obj);
 }
 }
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
@@ -122,7 +104,7 @@ void ADXB_ExecOneAhx(ADXB arg0);
 
 s32 ADXB_CheckAiff(void * arg0);
 
-s16 ADXB_DecodeHeaderAiff(void * arg0,s32 arg1,s32 arg2);
+s16 ADXB_DecodeHeaderAiff(ADXB_OBJ *arg0,s32 arg1,s32 arg2);
 
 void ADXB_ExecOneAiff(ADXB arg0);
 
@@ -272,7 +254,7 @@ p->x02=1;
 if(ADX_DecodeInfo(data,size,&result,(u8 *)&p->x0c,(u8 *)&p->bps,(u8 *)&p->x0f,(u8 *)&p->nch,&p->sfreq,&p->total_nsmpl,&p->fmt)<0)return 0;
 if(p->x0c>4){
 if(!p->ahx){ADXERR_CallErrFunc2((s32)(lbl_803CC4C0.s3E),(s32)(lbl_803CC4C0.s5E));return -1;}
-((u8*)p)[13]=8;((u8*)p)[15]=((u8*)p)[14]*0xc0;p->fmt=0x60;
+p->bps=8;p->x0f=p->nch*0xc0;p->fmt=0x60;
 p->x98=10;
 p->x1c=0;p->x24=0;p->x26=0;
 p->x20=0;p->x28=0;p->x2c=0;p->x30=0;p->x34=0;p->x88=0;
@@ -293,7 +275,7 @@ ADX_DecodeInfoAinf((u8*)data,size,&p->ainf_len,(u8 *)&p->ainf[0],&p->def_outvol,
 p->x98=0;
 }
 p->out_nch=p->nch;
-p->x54=*(s8 *)&p->x0f;
+p->x54=p->x0f;
 p->out_fmt=p->fmt;
 p->pcmbuf=p->x3c;
 p->pcmbuf_nsmpl=p->x40;
@@ -347,13 +329,13 @@ s32 ADXB_DecodeHeader(ADXB_OBJ *arg0, T_fn_80235478_arg1 *arg1, s32 arg2) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     s32 ADXB_DecodeHeaderAdx(ADXB, void *, s32);
     s32 ADXB_CheckSpsd(void *);
-    s32 ADXB_DecodeHeaderSpsd(void *, s32, s32);
+    s32 ADXB_DecodeHeaderSpsd(ADXB_OBJ *, s32, s32);
     s32 ADXB_CheckWav(void *);
-    s32 ADXB_DecodeHeaderWav(void *, s32, s32);
+    s32 ADXB_DecodeHeaderWav(ADXB_OBJ *, s32, s32);
     s32 ADXB_CheckAiff(void *);
-    s16 ADXB_DecodeHeaderAiff(void *, s32, s32);
+    s16 ADXB_DecodeHeaderAiff(ADXB_OBJ *, s32, s32);
     s32 ADXB_CheckAu(void *);
-    s16 ADXB_DecodeHeaderAu(void *, s32, s32);
+    s16 ADXB_DecodeHeaderAu(ADXB_OBJ *, s32, s32);
 
     arg0->ainf_len = 0;
     arg0->def_outvol = 0;
@@ -364,16 +346,16 @@ s32 ADXB_DecodeHeader(ADXB_OBJ *arg0, T_fn_80235478_arg1 *arg1, s32 arg2) {
         return ADXB_DecodeHeaderAdx(arg0, arg1, arg2);
     }
     if (ADXB_CheckSpsd(arg1) != 0) {
-        return ADXB_DecodeHeaderSpsd((Unk80236408 *) arg0, (s32) arg1, arg2);
+        return ADXB_DecodeHeaderSpsd(arg0, (s32) arg1, arg2);
     }
     if (ADXB_CheckWav(arg1) != 0) {
-        return ADXB_DecodeHeaderWav((Unk80236408 *) arg0, (s32) arg1, arg2);
+        return ADXB_DecodeHeaderWav(arg0, (s32) arg1, arg2);
     }
     if (ADXB_CheckAiff(arg1) != 0) {
-        return ((s32 (*)(Unk80236408 *, s32, s32)) ADXB_DecodeHeaderAiff)((Unk80236408 *) arg0, (s32) arg1, arg2);
+        return ((s32 (*)(ADXB_OBJ *, s32, s32)) ADXB_DecodeHeaderAiff)(arg0, (s32) arg1, arg2);
     }
     if (ADXB_CheckAu(arg1) != 0) {
-        return ((s32 (*)(Unk80236408 *, s32, s32)) ADXB_DecodeHeaderAu)((Unk80236408 *) arg0, (s32) arg1, arg2);
+        return ((s32 (*)(ADXB_OBJ *, s32, s32)) ADXB_DecodeHeaderAu)(arg0, (s32) arg1, arg2);
     }
     return -1;
 }
@@ -564,7 +546,7 @@ s32 ADXB_GetStat(ADXB_OBJ *arg0) {
 void ADXB_EntryData(ADXB_OBJ *arg0, u8 *arg1, s32 arg2) {
     if (arg0->x98 == 0) {
         arg0->inbuf = arg1;
-        arg0->inbuf_nsmpl = arg2 / (s8)arg0->x0f;
+        arg0->inbuf_nsmpl = arg2 / arg0->x0f;
         arg0->x74 = 0;
     } else {
         arg0->inbuf_nsmpl = arg2 / ((arg0->bps / 8) * arg0->nch);
@@ -777,7 +759,7 @@ arg0->cb_nbyte=arg0->dec_nbyte;
 }
 }
 
-s32 ADXB_DecodeHeaderWav(void * arg0,s32 arg1,s32 arg2);
+s32 ADXB_DecodeHeaderWav(ADXB_OBJ *arg0,s32 arg1,s32 arg2);
 
 s32 ADXB_CheckWav(void * arg0);
 
@@ -797,13 +779,13 @@ M2C_UNK ADXERR_CallErrFunc1(s32 arg0);
 
 M2C_UNK ADXERR_CallErrFunc2(s32 arg0, s32 arg1);
 
-s32 ADXB_DecodeHeaderSpsd(void * arg0,s32 arg1,s32 arg2);
+s32 ADXB_DecodeHeaderSpsd(ADXB_OBJ *arg0,s32 arg1,s32 arg2);
 
 s32 ADXB_CheckSpsd(void * arg0);
 
 s32 ADXB_CheckAu(void * arg0);
 
-s16 ADXB_DecodeHeaderAu(void * arg0,s32 arg1,s32 arg2);
+s16 ADXB_DecodeHeaderAu(ADXB_OBJ *arg0,s32 arg1,s32 arg2);
 
 void fn_80249940(s32 buf, s32 size, s32 fmt, ...);
 

@@ -2,16 +2,16 @@
    (802554A0's string literal precedes them, so they are not its defined objects; 80255570 addresses its .rodata from
    lbl_803D1258 as the section's first object). Read by CRI/text_8024F6C8.c. */
 #include "common.h"
-typedef struct CriConfig80 { s32 words[20]; } CriConfig80;
+#include "cri/sfd.h"
 extern const u8 lbl_803D1778[];
 extern const u8 lbl_803D1BD8[];
 
 extern const void *const lbl_803D11E8[];
 extern const void *const lbl_803D120C[];
 extern const void *const lbl_803D1230[];
-CriConfig80 lbl_80413728 = { { (s32)&lbl_803D11E8, 0, 65536, 329728, 73728, 0, 0, 0, 0, 0, 0, 2048, 3, 0, 0, 0, 3, 0, 0, 0 } };
-CriConfig80 lbl_80413778 = { { (s32)&lbl_803D120C, 0, 65536, 329728, 73728, 0, 0, 0, 0, 0, 0, 2048, 3, 0, 0, 0, 3, 0, 0, 0 } };
-CriConfig80 lbl_804137C8 = { { (s32)&lbl_803D1230, 0, 65536, 329728, 73728, 0, 0, 0, 0, 0, 0, 2048, 3, 0, 0, 0, 3, 0, 0, 0 } };
+S8027C31C lbl_80413728 = { (u8 *)&lbl_803D11E8, 0, 65536, 329728, 73728, 0, 0, 0, 0, 0, 0, 2048, 3, 0, 0, 0, 3, 0, 0, 0 };
+S8027C31C lbl_80413778 = { (u8 *)&lbl_803D120C, 0, 65536, 329728, 73728, 0, 0, 0, 0, 0, 0, 2048, 3, 0, 0, 0, 3, 0, 0, 0 };
+S8027C31C lbl_804137C8 = { (u8 *)&lbl_803D1230, 0, 65536, 329728, 73728, 0, 0, 0, 0, 0, 0, 2048, 3, 0, 0, 0, 3, 0, 0, 0 };
 u32 lbl_80413818[9] = {
     0x000000C0, 0x000000F0, 0x00000160, 0x000001E0, 0, 0x00000160, 0x000001E0, 4,
     0

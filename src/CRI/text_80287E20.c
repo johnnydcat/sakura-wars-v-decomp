@@ -2,6 +2,7 @@
 #include "common.h"
 typedef struct StrPool_803D253C { u8 s0[6]; u8 s6[8]; u8 sE[7]; u8 s15[8]; u8 s1D[4]; u8 s21[8]; u8 s29[459]; } StrPool_803D253C;
 #include "cri/sj.h"
+#include "cri/svm.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_80287E20: first parameter of criProcess8026E334 */
 /* S80287F10: first parameter of fn_80287F10, fn_80287F24, fn_80287FF4, fn_80288B94, fn_80288C80, fn_80288E60 (merged: same object) */
@@ -106,10 +107,6 @@ SJ_Destroy(obj);
 }
 }
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;

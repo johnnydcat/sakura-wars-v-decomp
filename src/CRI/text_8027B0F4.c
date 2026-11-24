@@ -3,6 +3,7 @@
 #include "local/text_80272868.h"
 #include "cri/sfd.h"
 #include "cri/sj.h"
+#include "cri/svm.h"
 #include "cls/S8026E948.h"
 /* SFD_OBJ: what SFD_OBJ.f2670 points to (struct conversion, step 5) */
 /* SFD_OBJ: first parameter of fn_8027AD7C, fn_8027B220, fn_8027B6A0, fn_8027B9F4, fn_8027BAC8, fn_8027BD80 ... */
@@ -12,28 +13,6 @@
 /* view structs (m2: per-function views of raw-offset accesses) */
 /* T_S_criProcess8026E334_8027B0F4_20AC: what S_criProcess8026E334_8027B0F4.f20AC points to (struct conversion, step 5) */
 /* S_criProcess8026E334_8027B0F4: first parameter of criProcess8026E334 */
-/* S8027C31C: SFD create parameters (first parameter of fn_8027C31C, fn_8027C594) */
-#define S8027C31C_MEMBERS \
-    u8 *f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14; \
-    s32 f18; \
-    s32 f1C; \
-    s32 f20; \
-    s32 f24; \
-    u8 p28[0x4]; \
-    s32 f2C; \
-    s32 f30; \
-    u8 p34[0x4]; \
-    s32 f38; \
-    s32 f3C; \
-    s32 f40; \
-    s32 f44; \
-    u32 f48;
-typedef struct S8027C31C { S8027C31C_MEMBERS } S8027C31C;
 /* SFD_OBJ: first parameter of fn_8027C818, fn_8027D928, fn_8027D5B0, fn_8027DD5C, fn_8027B134, SFD_RelFrm, fn_8027D944, CriResetStateB220, CriStopState_8027C940, fn_8027CC84_stop, fn_8027D3B8, fn_8027D4B8, fn_8027C098 */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8027CDF8_cfg T_fn_8027CDF8_cfg;
@@ -58,7 +37,6 @@ p->x58=1;
 return 0;
 }
 
-typedef struct CriConfig8027C594 { u32 words[20]; } CriConfig8027C594;
 extern s32 lbl_80489FDC;
 extern __declspec(section ".rodata") const f32 lbl_803D1E8C;
 
@@ -121,10 +99,6 @@ typedef struct {
     Unk74Sub unk13BC[3];
 } Unk74Owner;
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
@@ -817,7 +791,7 @@ s32 fn_8027C594(S8027C31C *arg0,s32 arg1) {
  obj=(SFD_OBJ *)(((u32)base+31)&~31);
  obj->x58=0; obj->x54=0;
  arg0->f4=((u32)arg0->f4+31)&~31;
- *(CriConfig8027C594*)obj=*(CriConfig8027C594*)arg0;
+ *(S8027C31C *)obj=*arg0;
  obj->x50=1;
  obj->x5C=0;
  obj->x60=0;

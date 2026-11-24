@@ -2,11 +2,6 @@
    the declarations are that file's. */
 #include "common.h"
 
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
-
 s32 OSDisableInterrupts(void);
 
 M2C_UNK OSRestoreInterrupts(s32 arg0);
@@ -23,11 +18,6 @@ void __OSUnhandledException(s16, void *, u32, u32);
 void DCInvalidateRange(void *arg0, u32 arg1);
 
 void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...);
-
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
 
 M2C_UNK __OSMaskInterrupts(M2C_UNK global);
 

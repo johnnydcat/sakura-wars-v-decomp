@@ -1,6 +1,8 @@
 /* Functions from 0x8023619C to 0x80237184, a part of text_80232500.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cri/sj.h"
+#include "cri/svm.h"
+#include "cri/adx.h"
 #include "cls/S80233FB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
@@ -8,23 +10,6 @@
 /* pointee structs (pointer analysis, s58) */
 
 M2C_UNK memcpy();
-
-typedef struct Unk80236408 {
-s16 unk0, unk2;
-u8 pad4[8];
-s8 unkC,unkD,unkE,unkF;
-s32 unk10,unk14,unk18;
-s16 unk1C,unk1E;
-s32 unk20;
-s16 unk24,unk26;
-s32 unk28,unk2C,unk30,unk34,unk38,unk3C,unk40,unk44,unk48,unk4C;
-s32 unk50,unk54,unk58,unk5C,unk60,unk64;
-u8 pad68[0x20];
-s32 unk88,unk8C;
-u8 pad90[8];
-s16 unk98,unk9A;
-s32 unk9C;
-} Unk80236408;
 
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 struct SJ_OBJ *obj;
@@ -37,10 +22,6 @@ SJ_Destroy(obj);
 }
 }
 
-typedef struct HookCallback {
-    /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ s32 arg;
-} HookCallback;
 
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
@@ -112,29 +93,29 @@ s32 ADX_DecodeInfoWav(s32 arg0, s32 arg1, s16 *arg2, void *arg3, void *arg4, voi
 }
 #pragma opt_propagation reset
 
-s32 ADXB_DecodeHeaderWav(Unk80236408 *arg0,s32 arg1,s32 arg2) {
+s32 ADXB_DecodeHeaderWav(ADXB_OBJ *arg0,s32 arg1,s32 arg2) {
 s16 value;
 s32 result;
-arg0->unk2=1;
-result=ADX_DecodeInfoWav(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&arg0->unk9C);
+arg0->x02=1;
+result=ADX_DecodeInfoWav(arg1,arg2,&value,&arg0->x0c,&arg0->bps,&arg0->x0f,&arg0->nch,&arg0->sfreq,&arg0->total_nsmpl,&arg0->fmt,&arg0->x9c);
 if(result<0) return result;
-arg0->unk1C=0;
-arg0->unk26=0;
-arg0->unk24=0;
-arg0->unk34=0;
-arg0->unk30=0;
-arg0->unk2C=0;
-arg0->unk28=0;
-arg0->unk20=0;
-arg0->unk50=arg0->unkE;
-arg0->unk54=arg0->unkF;
-arg0->unk58=arg0->unk10;
-arg0->unk5C=arg0->unk3C;
-arg0->unk60=arg0->unk40;
-arg0->unk64=arg0->unk44;
-arg0->unk8C=0;
-arg0->unk88=0;
-arg0->unk98=1;
+arg0->x1c=0;
+arg0->x26=0;
+arg0->x24=0;
+arg0->x34=0;
+arg0->x30=0;
+arg0->x2c=0;
+arg0->x28=0;
+arg0->x20=0;
+arg0->out_nch=arg0->nch;
+arg0->x54=arg0->x0f;
+arg0->out_fmt=arg0->fmt;
+arg0->pcmbuf=arg0->x3c;
+arg0->pcmbuf_nsmpl=arg0->x40;
+arg0->pcmbuf_chofst=arg0->x44;
+arg0->x8c=0;
+arg0->x88=0;
+arg0->x98=1;
 return value;
 }
 
