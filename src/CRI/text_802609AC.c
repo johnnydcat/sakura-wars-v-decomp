@@ -39,12 +39,7 @@ typedef struct T_fn_80264004_arg1 T_fn_80264004_arg1;
     u8 *f2C;
 struct T_fn_80264004_arg1 { T_fn_80264004_arg1_MEMBERS };
 
-typedef struct {
-    s32 start;
-    s32 size;
-} BufRange;
-
-void SJ_SplitChunk(BufRange *src, s32 max, BufRange *out, BufRange *rest);
+void SJ_SplitChunk(SJCK *src, s32 max, SJCK *out, SJCK *rest);
 
 void fn_80256B00(void *arg0);
 
@@ -2689,7 +2684,7 @@ s32 fn_8026B0B4(S80256B18 *arg0, s32 arg1p) {
 void fn_8026B214(S80256B18 *arg0, SJ arg1, Out8026B0B4 *arg2, s16 arg3);
 
 void fn_8026B214(S80256B18 *arg0, SJ arg1, Out8026B0B4 *arg2, s16 arg3) {
-    BufRange sp8;
+    SJCK sp8;
     u32 acc,next;
     s32 bits;
     u32 *p;
@@ -2707,7 +2702,7 @@ void fn_8026B214(S80256B18 *arg0, SJ arg1, Out8026B0B4 *arg2, s16 arg3) {
     t27=arg0->fBE8;
     arg0->fD48=arg0->fB50;
     t26=arg0->fBEC;
-    SJ_GetChunk(arg1,1,0x7FFFFFFF,(SJCK *)&arg0->fD2C);
+    SJ_GetChunk(arg1,1,0x7FFFFFFF,&arg0->fD2C_ck);
     addr=arg0->fD2C;
     aligned=(u32*)(addr&~3);
     bits=(addr-(u32)aligned)*8;
@@ -2759,10 +2754,10 @@ void fn_8026B214(S80256B18 *arg0, SJ arg1, Out8026B0B4 *arg2, s16 arg3) {
     }
     mask=bits&7;
     arg0->fD34=mask;
-    SJ_SplitChunk((BufRange*)(&arg0->fD2C),((u32)p+((bits-mask+7)>>3)-8)-arg0->fD2C,(BufRange*)(&arg0->fD2C),&sp8);
-    SJ_PutChunk(arg1,0,(SJCK *)&arg0->fD2C);
-    SJ_UngetChunk(arg1,1,(SJCK *)&sp8);
-    arg0->fC60(arg0,(void **)arg1);
+    SJ_SplitChunk(&arg0->fD2C_ck,((u32)p+((bits-mask+7)>>3)-8)-arg0->fD2C,&arg0->fD2C_ck,&sp8);
+    SJ_PutChunk(arg1,0,&arg0->fD2C_ck);
+    SJ_UngetChunk(arg1,1,&sp8);
+    arg0->fC60(arg0,arg1);
     if(arg0->fCD8>=arg0->fCE4) arg2->unk14=1;
     arg2->unk0=arg0->fBE8-t27;
     arg2->unk4=arg0->fBEC-t26;

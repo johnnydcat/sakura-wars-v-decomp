@@ -31,7 +31,7 @@
     u8 p1CC[0x50]; \
     void *f21C; \
     u8 p220[0x18]; \
-    s32 f238; \
+    union { s32 f238; struct S801A67E0_f238 *f238_p; /* the unit's parameter block (cls/S801A67E0.h), as SlgUnit.f238_p */ }; \
     u8 p23C[0x3C]; \
     f32 f278; \
     f32 f27C; \

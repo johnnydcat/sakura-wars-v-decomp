@@ -216,9 +216,9 @@ void SlgGarden_Release(SlgGarden *arg0, void *unused1) {
     arg0->f48 = 0;
     if (arg0->f38) {
         for (k = 0; k < arg0->f3C; k++) {
-            if (((void **)arg0->f38)[k]) {
-                delete (DelObj10 *) ((void **)arg0->f38)[k];
-                ((void **)arg0->f38)[k] = 0;
+            if (arg0->f38_p[k]) {
+                delete arg0->f38_p[k];
+                arg0->f38_p[k] = 0;
             }
         }
         if (arg0->f38) {
@@ -444,16 +444,12 @@ if(arg6) *arg6=(s32)arg0->f2C_p[arg1];
 return 1;
 }
 
-typedef struct Obj80403590_8016C240 {
-    u8 p0[0x38];
-    void **f38;
-} Obj80403590_8016C240;
 void *SlgGarden_FindUnitEntry(SlgGarden *arg0, s32 arg1) {
     u32 i;
 
     for (i = 0; i < arg0->f3C; i++) {
-        if (arg1 == ((T_8016C240_23 *)((void **)arg0->f38)[i])->f1C) {
-            return ((Obj80403590_8016C240 *)arg0)->f38[i];
+        if (arg1 == ((T_8016C240_23 **)arg0->f38)[i]->f1C) { /* the entry id (through a second view of the array: one typed access for both loads changes the code) */
+            return arg0->f38_p[i];
         }
     }
     return NULL;
@@ -1108,10 +1104,10 @@ fail:
 GnkErrorf(SlgGardenStrings.s159);
 if(arg0->f38) {
 for(j=0;j<arg0->f3C;j++) {
-obj=(DelObj10 *)(((void **)arg0->f38)[j]);
+obj=arg0->f38_p[j];
 if(obj) {
 delete obj;
-((void **)arg0->f38)[j]=0;
+arg0->f38_p[j]=0;
 }
 }
 if(arg0->f38) {GnkDeleteArray(arg0->f38);arg0->f38=0;}

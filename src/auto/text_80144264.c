@@ -163,9 +163,9 @@ void SlgGridDistCalc_Run(SlgGridDistCalc *arg0) {
  void SlgGridDistCalc_GetUnitCellSize(SlgGridDistCalc *,SlgUnit *,s16 *,s16 *); M2C_UNK SlgUnit_UpdateTransform(void *);
  
  s32 SlgGridDistCalc_AllocExamineWork(SlgGridDistCalc *,s16,s16,s8,s32,s16,s32);
- void SlgGridDistCalc_Examine(SlgGridDistCalc *,void *);
+ void SlgGridDistCalc_Examine(SlgGridDistCalc *,SlgGridDistCalc_work *);
  extern T_lbl_8056FFBC *gSlgWork;
- SlgUnit *actor; Obj80401200_f44 *data; void *heap; SlgUnit *obj; u32 count; void **list,**cursor; void *owner; u32 i; void *owner2; u32 j; SlgUnit *currentActor;
+ SlgUnit *actor; Obj80401200_f44 *data; void *heap; SlgUnit *obj; SlgGridDistCalc_work *work; u32 count; void **list,**cursor; void *owner; u32 i; void *owner2; u32 j; SlgUnit *currentActor;
     SlgUnit *self;
     SlgUnit *p;
  obj=gSlgWork->f64_s.f4; arg0->f38=obj;
@@ -191,8 +191,8 @@ void SlgGridDistCalc_Run(SlgGridDistCalc *arg0) {
  actor=arg0->f38; SlgUnit_UpdateTransform(actor);
  SlgGrid_PosToCell(arg0->f34,&arg0->f40,&arg0->f42,&actor->f268);
  SlgGridDistCalc_AllocExamineWork(arg0,arg0->f40,arg0->f42,0,0,0,1);
- for(obj=(SlgUnit *)arg0->f186A58;obj;obj=(SlgUnit *)arg0->f186A58) SlgGridDistCalc_Examine(arg0,obj);
- for(obj=(SlgUnit *)arg0->f186A60;obj;obj=(SlgUnit *)arg0->f186A60) SlgGridDistCalc_Examine(arg0,obj);
+ for(work=arg0->f186A58;work;work=arg0->f186A58) SlgGridDistCalc_Examine(arg0,work);
+ for(work=arg0->f186A60;work;work=arg0->f186A60) SlgGridDistCalc_Examine(arg0,work);
  if(fn_801BFF68(((s32)arg0->f38),1)) {
  ((Obj80406E20V*)arg0->f38)->m801BFFF8();
  currentActor=arg0->f38; owner2=currentActor->f46C; if(!owner2) owner2=currentActor;
@@ -293,18 +293,7 @@ static inline u8 *GetMapCell80144624(SlgGridDistCalc *map, s16 x, s16 y) {
    - `x = 0; if (One80144624().v) x = call;` keeps vb / field.v a variable node (two reaching definitions): the
      frontend cannot fold the one-word-struct guard, the backend removes it. */
 struct W80144624 { s32 v; }; static inline W80144624 One80144624() { W80144624 w; w.v = 1; return w; }
-/* V_fn_80144624_arg1: an examine work node (0x10 bytes, IzHeap_Alloc'ed by SlgGridDistCalc_AllocExamineWork, queued on
-   SlgGridDistCalc.f186A58/f186A5C or f186A60/f186A64) */
-typedef struct V_fn_80144624_arg1 {
-    struct V_fn_80144624_arg1 *f0; /* next in the queue */
-    s32 f4; /* the cell it came from */
-    s16 f8;
-    s16 fA;
-    s16 fC;
-    u8 fE;
-} V_fn_80144624_arg1;
-extern "C" void SlgGridDistCalc_Examine(SlgGridDistCalc *arg0, SlgUnit *arg1){
-    V_fn_80144624_arg1 *self = (V_fn_80144624_arg1 *)arg1;
+extern "C" void SlgGridDistCalc_Examine(SlgGridDistCalc *arg0, SlgGridDistCalc_work *arg1){
 s32 SlgGrid_GetCellIndex(void*,s16,s32);
 void SlgGrid_CellToPos(void*,void*,s16,s32,s32);
 s32 SlgGridDistCalc_IsAreaBlocked(SlgGridDistCalc *,s16,s16,s16,s16,s32);
@@ -358,11 +347,11 @@ TileCapsule *cam2;
 T_fn_80144624_n1 *ob3;
 s16 nd;
 field.v=0;saved.v=0;r3.v=0;
-y=self->fA;
+y=arg1->fA;
 if(One80144624().v)field.v=arg0->f34; /* hack: opaque constant keeps the frontend from folding this; no natural form found */
-x=self->f8;
-depth=self->fC;
-dir=self->fE;
+x=arg1->f8;
+depth=arg1->fC;
+dir=arg1->fE;
 link=(Obj80406E20_f4 *)((arg1->f4));
 idx=SlgGrid_GetCellIndex(field.v,x,y);
 if(idx<0||idx>=field.v->f48)cell.ptr=0;
@@ -491,9 +480,9 @@ if(!(dir&2)&&y<arg0->f34->f7A-1)SlgGridDistCalc_AllocExamineWork(arg0,x,y+1,1,(s
 }
 done:
 if(arg0->f186A58==arg1){
-if(!(arg0->f186A58=((void*)arg1->f0)))arg0->f186A5C=0;
+if(!(arg0->f186A58=arg1->f0))arg0->f186A5C=0;
 }else{
-if(!(arg0->f186A60=((void*)arg1->f0)))arg0->f186A64=0;
+if(!(arg0->f186A60=arg1->f0))arg0->f186A64=0;
 }
 IzHeap_Free((s32)arg0->f186A54,(s32)arg1,0);
 if(!link)cell.ptr->f4&=~0x0C000000;
@@ -572,9 +561,9 @@ s32 SlgGridDistCalc_AllocExamineWork(SlgGridDistCalc *arg0, s16 arg1, s16 arg2, 
     void *IzHeap_Alloc(s32 a, s32 b, s32 c);
     M2C_UNK GnkErrorf(char *a, ...);
     extern const Str803BF800 SlgGridDistCalcStrings;
-    V_fn_80144624_arg1 *node;
+    SlgGridDistCalc_work *node;
 
-    node = (V_fn_80144624_arg1 *)IzHeap_Alloc(((s32)arg0->f186A54), 0x10, 0);
+    node = (SlgGridDistCalc_work *)IzHeap_Alloc(((s32)arg0->f186A54), 0x10, 0);
     if (node == NULL) {
         GnkErrorf((char *)SlgGridDistCalcStrings.s38);
         return 0;
@@ -587,19 +576,19 @@ s32 SlgGridDistCalc_AllocExamineWork(SlgGridDistCalc *arg0, s16 arg1, s16 arg2, 
     node->fC = arg5;
     if (arg6 != 0) {
         if (arg0->f186A5C != NULL) {
-            ((V_fn_80144624_arg1 *)arg0->f186A5C)->f0 = node;
+            arg0->f186A5C->f0 = node;
         }
-        arg0->f186A5C = (u8 *)node;
+        arg0->f186A5C = node;
         if ((arg0->f186A58) == NULL) {
-            arg0->f186A58 = (void *)node;
+            arg0->f186A58 = node;
         }
     } else {
         if (arg0->f186A64 != NULL) {
-            ((V_fn_80144624_arg1 *)arg0->f186A64)->f0 = node;
+            arg0->f186A64->f0 = node;
         }
-        arg0->f186A64 = (u8 *)node;
+        arg0->f186A64 = node;
         if ((arg0->f186A60) == NULL) {
-            arg0->f186A60 = (void *)node;
+            arg0->f186A60 = node;
         }
     }
     return 1;

@@ -580,20 +580,6 @@ void SlgUnitTenkafubuStateAtkNormal_Slot58(SlgUnitTenkafubuStateAtkNormal *arg0)
  }
 }
 
-typedef struct Rec80112F6C {
-    s32 id;
-    f32 dist;
-    f32 pos[4];
-    f32 dir[4];
-    s32 active;
-} Rec80112F6C;
-
-typedef struct Owner80112F6C {
-    u8 unk0[0x4C];
-    void *unk4C;
-    u8 unk50[0x48];
-    Rec80112F6C recs[7];
-} Owner80112F6C;
 
 void fn_80112F6C(SlgUnitTenkafubuStateAtkNormal *arg0) {
     M2C_UNK SlgUnits_FindByCharId(void *, s32, s32);
@@ -612,68 +598,67 @@ void fn_80112F6C(SlgUnitTenkafubuStateAtkNormal *arg0) {
     f32 d;
     f32 dot;
     struct { f32 *value; } r28;
-    struct { Owner80112F6C *value; } r29;
+    struct { SlgUnitTenkafubuStateAtkNormal *value; } r29;
     struct { f32 *value; } r27;
     struct { f32 *value; } r26;
     struct { f32 *value; } r25;
     struct { f32 *value; } r24;
-    Owner80112F6C *r23;
+    SlgUnitTenkafubuStateAtkNormal *r23;
     s32 sortIndex;
     s32 k;
     s32 i;
-    Owner80112F6C *p;
+    SlgUnitTenkafubuStateAtkNormal *p;
     u8 *q;
     s32 j;
-    Owner80112F6C *o = (Owner80112F6C *)arg0;
 
-    p = (Owner80112F6C *)((Rec80112F6C *)arg0 + 1); /* the owner shifted by i records: p->recs[-1] is recs[i - 1] */
+    p = (SlgUnitTenkafubuStateAtkNormal *)((SlgUnitTenkafubuStateAtkNormal_rec *)arg0 + 1); /* the owner shifted by i records: p->f98[-1] is f98[i - 1] */
     for (i = 1; i < 8; i++) {
-        p->recs[-1].id = i;
+        p->f98[-1].id = i;
         obj = (SlgUnit *)SlgUnits_FindByCharId(&gSlgWork->f64_s, i, (long)0);
         if (obj != NULL) {
             j = i - 1;
-            o->recs[j].pos[0] = obj->fBC;
-            o->recs[j].pos[1] = obj->fC0;
-            o->recs[j].pos[2] = obj->fC4;
-            o->recs[j].pos[3] = obj->fC8;
-            IzVec_Sub(o->recs[j].dir, &obj->fBC, &arg0->f4C->fBC);
-            p->recs[-1].dist = IzVec_Length((u8 *)&o->recs[j] + offsetof(Rec80112F6C, dir)); /* a byte address: the target does not reuse the IzVec_Sub argument */
-            p->recs[-1].active = 1;
+            arg0->f98[j].f8[0] = obj->fBC;
+            arg0->f98[j].f8[1] = obj->fC0;
+            arg0->f98[j].f8[2] = obj->fC4;
+            arg0->f98[j].f8[3] = obj->fC8;
+            IzVec_Sub(arg0->f98[j].f18, &obj->fBC, &arg0->f4C->fBC);
+            p->f98[-1].dist = IzVec_Length((u8 *)&arg0->f98[j] + offsetof(SlgUnitTenkafubuStateAtkNormal_rec, f18)); /* a byte address: the target does not reuse the IzVec_Sub argument */
+            p->f98[-1].f28 = 1;
         } else {
-            p->recs[-1].pos[2] = lbl_805727EC;
-            p->recs[-1].pos[1] = lbl_805727EC;
-            p->recs[-1].pos[0] = lbl_805727EC;
-            p->recs[-1].pos[3] = lbl_805727E8;
-            p->recs[-1].dir[2] = lbl_805727EC;
-            p->recs[-1].dir[1] = lbl_805727EC;
-            p->recs[-1].dir[0] = lbl_805727EC;
-            p->recs[-1].dir[3] = lbl_805727E8;
-            p->recs[-1].dist = lbl_805727FC;
-            p->recs[-1].active = 0;
+            p->f98[-1].f8[2] = lbl_805727EC;
+            p->f98[-1].f8[1] = lbl_805727EC;
+            p->f98[-1].f8[0] = lbl_805727EC;
+            p->f98[-1].f8[3] = lbl_805727E8;
+            p->f98[-1].f18[2] = lbl_805727EC;
+            p->f98[-1].f18[1] = lbl_805727EC;
+            p->f98[-1].f18[0] = lbl_805727EC;
+            p->f98[-1].f18[3] = lbl_805727E8;
+            p->f98[-1].dist = lbl_805727FC;
+            p->f98[-1].f28 = 0;
         }
-        p = (Owner80112F6C *)((Rec80112F6C *)p + 1);
+        p = (SlgUnitTenkafubuStateAtkNormal *)((SlgUnitTenkafubuStateAtkNormal_rec *)p + 1);
     }
     for (sortIndex = 6; sortIndex > 0; sortIndex--) {
-        if (o->recs[sortIndex].dist < o->recs[sortIndex - 1].dist) {
-            r23 = (Owner80112F6C *)&o->recs[sortIndex - 1];
+        if (arg0->f98[sortIndex].dist < arg0->f98[sortIndex - 1].dist) {
+            r23 = (SlgUnitTenkafubuStateAtkNormal *)&arg0->f98[sortIndex - 1];
             IzMemCopy((s32)sp28, (s32)r23, 0x2C);
-            q = (u8 *)r23; r23 = (Owner80112F6C *)&o->recs[sortIndex];
+            q = (u8 *)r23; r23 = (SlgUnitTenkafubuStateAtkNormal *)&arg0->f98[sortIndex];
             IzMemCopy((s32)q, (s32)r23, 0x2C);
             IzMemCopy((s32)r23, (s32)sp28, 0x2C);
             sortIndex = 7;
         }
     }
-    r29.value = o; /* the owner shifted by k records (r29.value->recs[0] is recs[k]); the f32 cursors walk recs[k].dir / .pos */
-    r28.value = o->recs[0].dir;
-    r27.value = o->recs[0].pos;
+    r29.value = arg0; /* the owner shifted by k records (r29.value->f98[0] is f98[k]); the f32 cursors walk f98[k].f18 / .f8 */
+    r28.value = arg0->f98[0].f18;
+    r27.value = arg0->f98[0].f8;
     r26.value = r27.value;
     for (k = 0; k < 6; k++) {
-        if (r29.value->recs[0].active != 0) {
+        if (r29.value->f98[0].f28 != 0) {
             IzVec_Normalize(sp18, r28.value);
             j = k + 1;
-            r23 = (Owner80112F6C *)((Rec80112F6C *)o + j);
-            r25.value = r23->recs[0].dir;
-            r24.value = r23->recs[0].pos;
+            r23 = (SlgUnitTenkafubuStateAtkNormal *)((SlgUnitTenkafubuStateAtkNormal_rec *)arg0 + j);
+            r25.value = r23->f98[0].f18;
+            r24.value = r23->f98[0].f8;
             for (; j < 7; j++) {
                 IzVec_Normalize(sp8, r25.value);
                 dot = IzVec_Dot(sp18, sp8);
@@ -681,19 +666,19 @@ void fn_80112F6C(SlgUnitTenkafubuStateAtkNormal *arg0) {
                     d = IzVecDistance(r27.value, r24.value);
                     if (!(d > lbl_80572804)) {
                         if (IzPointLineDistance(r24.value, r26.value, 0) < lbl_8057280C * d + lbl_80572808) {
-                            r23->recs[0].active = 0;
+                            r23->f98[0].f28 = 0;
                         }
                     }
                 }
-                r25.value += sizeof(Rec80112F6C) / sizeof(f32);
-                r24.value += sizeof(Rec80112F6C) / sizeof(f32);
-                r23 = (Owner80112F6C *)((Rec80112F6C *)r23 + 1);
+                r25.value += sizeof(SlgUnitTenkafubuStateAtkNormal_rec) / sizeof(f32);
+                r24.value += sizeof(SlgUnitTenkafubuStateAtkNormal_rec) / sizeof(f32);
+                r23 = (SlgUnitTenkafubuStateAtkNormal *)((SlgUnitTenkafubuStateAtkNormal_rec *)r23 + 1);
             }
         }
-        r29.value = (Owner80112F6C *)((Rec80112F6C *)r29.value + 1);
-        r28.value += sizeof(Rec80112F6C) / sizeof(f32);
-        r27.value += sizeof(Rec80112F6C) / sizeof(f32);
-        r26.value += sizeof(Rec80112F6C) / sizeof(f32);
+        r29.value = (SlgUnitTenkafubuStateAtkNormal *)((SlgUnitTenkafubuStateAtkNormal_rec *)r29.value + 1);
+        r28.value += sizeof(SlgUnitTenkafubuStateAtkNormal_rec) / sizeof(f32);
+        r27.value += sizeof(SlgUnitTenkafubuStateAtkNormal_rec) / sizeof(f32);
+        r26.value += sizeof(SlgUnitTenkafubuStateAtkNormal_rec) / sizeof(f32);
     }
 }
 

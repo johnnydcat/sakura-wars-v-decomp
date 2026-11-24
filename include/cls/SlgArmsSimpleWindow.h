@@ -25,7 +25,7 @@
     s32 f74; \
     u8 p78[0x11C]; \
     void *f194; \
-    union { s32 f198; struct SlgArmsSprite *f198_p; /* the character object */ }; \
+    union { s32 f198; struct SlgUnit *f198_u; /* the character object (SlgArmsSimpleWindow_RequestOpen arg1) */ }; \
     s32 f19C; \
     s32 f1A0; \
     u32 f1A4;

@@ -44,7 +44,7 @@ typedef struct Obj80403590_row { Obj80403590_row_MEMBERS } Obj80403590_row;
     union { s32 f2C; struct DelObj4 **f2C_p; /* owned objects (deleted by the dtor) */ }; \
     void * *f30; \
     s32 f34; \
-    s32 f38; \
+    union { s32 f38; struct DelObj10 **f38_p; /* the unit-info objects (SlgUnitInfo_ctor), f3C of them (deleted by the dtor) */ }; \
     u32 f3C; \
     void *f40; \
     void * *f44; \

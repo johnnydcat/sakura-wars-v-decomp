@@ -521,12 +521,22 @@ typedef struct SlgUnitTn2TailStateLockon { Obj803FC240_MEMBERS } SlgUnitTn2TailS
     s32 fBC;
 typedef struct SlgUnitTenkafubuStateAtkSpecial { Obj803FC3E0_MEMBERS } SlgUnitTenkafubuStateAtkSpecial;
 /* SlgUnitTenkafubuStateAtkNormal: vtable SlgUnitTenkafubuStateAtkNormal_vtbl (auto/text_801125B8.cpp); ctor/dtor SlgUnitTenkafubuStateAtkNormal_ctor; alloc size 0x1CC; base SlgUnitStateAtkNormal */
+/* SlgUnitTenkafubuStateAtkNormal_rec: a 0x2C-byte record of SlgUnitTenkafubuStateAtkNormal.f98, one per character id
+ * 1..7 (fn_80112F6C fills them from SlgUnits_FindByCharId and sorts them by dist; alloc size 0x1CC = 0x98 + 7 * 0x2C) */
+typedef struct SlgUnitTenkafubuStateAtkNormal_rec {
+    s32 id; /* the character id (SlgUnits_FindByCharId) */
+    f32 dist; /* IzVec_Length(f18): the sort key */
+    f32 f8[4]; /* the character's fBC..fC8 */
+    f32 f18[4]; /* its fBC minus the owner's fBC (IzVec_Sub) */
+    s32 f28; /* 1 = found */
+} SlgUnitTenkafubuStateAtkNormal_rec;
 #define Obj803FC468_MEMBERS \
     Obj804054A0_MEMBERS \
     s32 f88; \
     s32 f8C; \
     s32 f90; \
-    s32 f94;
+    s32 f94; \
+    SlgUnitTenkafubuStateAtkNormal_rec f98[7];
 typedef struct SlgUnitTenkafubuStateAtkNormal { Obj803FC468_MEMBERS } SlgUnitTenkafubuStateAtkNormal;
 /* SlgUnitUkikumoStateDestroy: vtable SlgUnitUkikumoStateDestroy_vtbl (auto/text_801143CC.cpp); ctor/dtor SlgUnitUkikumoStateDestroy_ctor; alloc size 0x7C; base SlgUnitStateDestroy */
 #define Obj803FC6E0_MEMBERS \
@@ -663,7 +673,7 @@ typedef struct SlgUnitSubaruStateAtkSpecial { Obj803FDD68_MEMBERS } SlgUnitSubar
 /* SlgUnitSubaruStateAtkNormal: vtable SlgUnitSubaruStateAtkNormal_vtbl (auto/text_801228C0.cpp); ctor/dtor SlgUnitSubaruStateAtkNormal_ctor; alloc size 0x64/0x70/0x8C/0xA0; base SlgUnitStateAtkNormal */
 #define Obj803FDDF0_MEMBERS \
     Obj804054A0_MEMBERS \
-    u8 p88[0x14]; \
+    struct SlgUnitShot *f88[5]; /* the shots (SlgUnitShot_ctor in SlgUnitSubaruStateAtkNormal_OnMessage), released by _Kill / _Phase1Pre */ \
     s32 f9C;
 typedef struct SlgUnitSubaruStateAtkNormal { Obj803FDDF0_MEMBERS } SlgUnitSubaruStateAtkNormal;
 /* SlgUnitSagiittaStateAtkSpecial: vtable SlgUnitSagiittaStateAtkSpecial_vtbl (auto/text_80125270.c); ctor/dtor SlgUnitSagiittaStateAtkSpecial_ctor; base SlgUnitStateAtkSpecial */

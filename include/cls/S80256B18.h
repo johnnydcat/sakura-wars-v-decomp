@@ -1,5 +1,6 @@
 #ifndef CLS_S80256B18_H
 #define CLS_S80256B18_H
+#include "cri/sj.h"
 /* S80256B18: first parameter of fn_80256B18, fn_80257BE8, fn_8025975C, fn_8026B0B4, fn_8026B214 */
 #define S80256B18_MEMBERS \
     u8 p0[0xB14]; \
@@ -16,7 +17,7 @@
     u8 pBF0[0x40]; \
     s16 fC30; \
     u8 pC32[0x2E]; \
-    void (*fC60)(void *, void **); \
+    void (*fC60)(void *, SJ); /* called with the stream joint after a chunk (fn_8026B214) */ \
     u8 pC64[0x28]; \
     u32 fC8C; \
     u8 fC90[0x24]; /* two 0x24-byte sub-objects (fn_80256B00) */ \
@@ -32,8 +33,7 @@
     u8 pCFC[0x28]; \
     s32 fD24; \
     s32 fD28; \
-    u32 fD2C; \
-    s32 fD30; \
+    union { SJCK fD2C_ck; /* the current chunk */ struct { u32 fD2C; s32 fD30; }; }; \
     s32 fD34; \
     u8 pD38[0x10]; \
     s32 fD48; \

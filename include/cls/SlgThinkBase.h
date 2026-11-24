@@ -90,13 +90,17 @@ typedef struct SlgThinkGaranRevolveCustom1 { Obj803FA28C_MEMBERS } SlgThinkGaran
     union { s32 f7C; f32 f7C_f; };
 typedef struct SlgThinkKusakageCustom1 { Obj803FACE4_MEMBERS } SlgThinkKusakageCustom1;
 /* SlgThinkKusakageTail: vtable SlgThinkKusakageTail_vtbl (auto/text_80108880.cpp); ctor/dtor SlgThinkKusakageTail_ctor, SlgThinkKusakageTail_dtor; alloc size 0xFC; base SlgThinkBase */
+/* SlgThinkKusakageTail_vec: a saved actor vector (an actor's fBC..fC8; SlgThinkKusakageTail.f40, read back for IzVec_Add) */
+typedef struct SlgThinkKusakageTail_vec { f32 x, y, z, w; } SlgThinkKusakageTail_vec;
 #define Obj803FB560_MEMBERS \
-    Obj804013B8_MEMBERS \
-    u8 p80[0x24]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x2C]; \
+    /* SlgThinkBase (cls) members up to 0x40; this class keeps an array from 0x40 */ \
+    Obj803DF4E0_HEAD20_MEMBERS \
+    Obj803DF4E0_MID20_MEMBERS \
+    union { s32 f30; f32 f30_f; }; \
+    union { s32 f34; f32 f34_f; }; \
+    union { s32 f38; f32 f38_f; /* timer (SlgThinkKusakageTail_Phase2 adds the frame step) */ }; \
+    union { s32 f3C; f32 f3C_f; }; \
+    SlgThinkKusakageTail_vec f40[10]; /* the actors' saved fBC..fC8 (SlgThinkKusakageTail_Phase2) */ \
     f32 fE0; \
     f32 fE4; \
     f32 fE8; \
@@ -255,7 +259,24 @@ typedef struct SlgThinkTenkafubuCustom1 { Obj803FC524_MEMBERS } SlgThinkTenkafub
 typedef struct SlgThinkUkikumoCustom1 { Obj803FC6B4_MEMBERS } SlgThinkUkikumoCustom1;
 /* SlgThinkMeteorite: vtable SlgThinkMeteorite_vtbl (auto/text_8012DE60.cpp); ctor/dtor SlgThinkMeteorite_ctor, SlgThinkMeteorite_dtor; alloc size 0xC0; base SlgThinkBase */
 #define Obj803FEF5C_MEMBERS \
-    Obj804013B8_MEMBERS
+    /* SlgThinkBase (cls) members, with f2C / f34 as this class uses them and an array from 0x5C */ \
+    Obj803DF4E0_HEAD20_MEMBERS \
+    union { s32 f20; f32 f20_f; }; \
+    s32 f24; \
+    s32 f28; \
+    union { void *f2C; struct SlgUnit *f2C_a; struct SlgUnitMeteorite *f2C_m; /* the owning actor (an SlgUnitMeteorite, auto/text_8012DE60.cpp) */ }; \
+    union { s32 f30; f32 f30_f; }; \
+    union { s32 f34; f32 f34_f; struct Obj803FEF88_f52C *f34_p; /* the owner's f52C */ }; \
+    union { s32 f38; f32 f38_f; }; \
+    union { s32 f3C; f32 f3C_f; }; \
+    union { s32 f40; f32 f40_f; }; \
+    union { s32 f44; f32 f44_f; }; \
+    union { s32 f48; f32 f48_f; }; \
+    union { s32 f4C; f32 f4C_f; }; \
+    union { s32 f50; f32 f50_f; }; \
+    union { s32 f54; f32 f54_f; }; \
+    union { s32 f58; f32 f58_f; }; \
+    u32 f5C[25]; /* per-slot busy flags (fn_8012FB20 marks the chosen one of the 25 positions) */
 typedef struct SlgThinkMeteorite { Obj803FEF5C_MEMBERS } SlgThinkMeteorite;
 /* SlgThinkAkagi: vtable SlgThinkAkagi_vtbl (auto/text_801308FC.cpp); ctor/dtor SlgThinkAkagi_ctor, SlgThinkAkagi_dtor; alloc size 0x3C; base SlgThinkBase */
 #define Obj803FF234_MEMBERS \

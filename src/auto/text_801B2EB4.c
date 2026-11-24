@@ -118,7 +118,7 @@ EmbeddedAt14 *SlgUnitAbk_ctor(EmbeddedAt14 *arg0, SlgMassUnit *arg1, s32 arg2, s
 
     base = (s32) arg1;
     if (arg1 != NULL) {
-        base = (s32) arg1 + 0x34;
+        base = (s32) &arg1->f34;
     }
     SlgMsgNode_ctor((s32) arg0, base);
     AbkPlayer_ctor(&arg0->sub, 1.0f);

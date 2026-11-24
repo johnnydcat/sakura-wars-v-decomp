@@ -245,7 +245,7 @@ void SlgArmsSprite_Update(SlgArmsSprite *arg0) {
         if (arg0->f160 != 0 && same) {
             arg0->f168 += 1;
             if ((u32)arg0->f164 > arg0->f168) {
-                { s32 *ids = (s32 *)arg0->f160; SlgArmsSprite_SetAction(arg0, ids[arg0->f168], 0, -1, 0.0f, 0.0f); }
+                SlgArmsSprite_SetAction(arg0, arg0->f160_p[arg0->f168], 0, -1, 0.0f, 0.0f);
 
             } else {
                 arg0->f168 = 0;
@@ -665,7 +665,7 @@ void SlgArmsSprite_SetActionList(SlgArmsSprite *arg0, s32 arg1, s32 arg2) {
     arg0->f168 = 0;
     arg0->f160 = GnkNewArray(arg2 * 4);
     IzMemCopy(arg0->f160, arg1, arg0->f164 * 4);
-    SlgArmsSprite_SetAction(arg0, *(s32 *)arg0->f160, 0, -1, 0.0f, 0.0f);
+    SlgArmsSprite_SetAction(arg0, arg0->f160_p[0], 0, -1, 0.0f, 0.0f);
     arg0->f13C |= 1;
     arg0->f13C &= ~2;
 }

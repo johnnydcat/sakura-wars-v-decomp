@@ -20,7 +20,6 @@ void SlgUnitSys_LoadUnitStatic(void *, s32, s32, s32);
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vec4_80108E04 { f32 x, y, z, w; } Vec4_80108E04;
-typedef struct Vfn_80108E04_arg0 { u8 p0[0x38]; union { f32 f38; f32 f38_1; }; u8 p3C[0x4]; Vec4_80108E04 f40[10]; /* saved positions */ } Vfn_80108E04_arg0;
 typedef struct Vfn_80108E04_o { u8 p0[0x40]; f32 f40; f32 f44; f32 f48; f32 f4C; u8 p50[0x54]; u32 fA4; u8 pA8[0x8]; u32 fB0; } Vfn_80108E04_o;
 /* SlgFreeCursorUnit: first parameter of NudgeActorPos80108E04 */
 /* SlgUnitKusakageTailThinker: vtable SlgUnitKusakageTailThinker_vtbl (auto/text_80108880.c) */
@@ -434,9 +433,7 @@ static inline void NudgeActorPos80108E04(SlgFreeCursorUnit *p) {
     p->fB0 |= 0x40;
 }
 
-/* the actor this task object works on (IzBase::f2C is untyped in the task base) */
-static inline SlgUnit *Target_80108E04(SlgThinkKusakageTail *o) { return (SlgUnit *)o->f2C; }
-void SlgThinkKusakageTail_Phase2(SlgThinkKusakageTail *arg0) { Vfn_80108E04_arg0 *obj = (Vfn_80108E04_arg0 *)arg0;
+void SlgThinkKusakageTail_Phase2(SlgThinkKusakageTail *arg0) {
     
     M2C_UNK SlgUnits_FindByCharId(s32, s32, s32);
     M2C_UNK IzMtx_SetIdentity(void *);
@@ -515,7 +512,7 @@ else arg0->f4|=0x8000000;
 }else arg0->f4|=0x8000000;
 break;
     case 1:
-owner=Target_80108E04(arg0);
+owner=arg0->f2C_a;
 if(!owner->f21C) res=0;
 else {
 index=SlgUnit_RemapResId(owner,0x44);
@@ -528,7 +525,7 @@ else res=(T_fn_80108E04_res *)(s32)entry->f0;
 }else res=0;
 }
         if (res == 0) break;
-owner=Target_80108E04(arg0);
+owner=arg0->f2C_a;
 if(!owner->f21C) resource=(T_fn_80108E04_entry_f4 *)NULL;
 else {
 index=SlgUnit_RemapResId(owner,0x44);
@@ -541,7 +538,7 @@ else resource=(T_fn_80108E04_entry_f4 *)entry->f0;
 }else resource=(T_fn_80108E04_entry_f4 *)NULL;
 }
         res = resource->f4;
-owner=Target_80108E04(arg0);
+owner=arg0->f2C_a;
 if(!owner->f21C) resource=(T_fn_80108E04_entry_f4 *)NULL;
 else {
 index=SlgUnit_RemapResId(owner,0x44);
@@ -554,7 +551,7 @@ else resource=(T_fn_80108E04_entry_f4 *)entry->f4->f0;
 }else resource=(T_fn_80108E04_entry_f4 *)NULL;
 }
         eff = (S801B3040 *)SlgUnit_CreateAbkFromDesc(arg0->f2C, (s32)resource, 0x2710, 1);
-owner=Target_80108E04(arg0);
+owner=arg0->f2C_a;
 if(!owner->f21C) resource=(T_fn_80108E04_entry_f4 *)NULL;
 else {
 index=SlgUnit_RemapResId(owner,0x44);
@@ -568,34 +565,34 @@ else resource=&entry->f4[1];
 }
         effect2 = SlgUnit_CreateAbkFromDesc(arg0->f2C, (s32)resource, 0x2710, 0);
         if (res == 0 || eff == NULL || effect2 == NULL) break;
-        SlgUnit_SetMotion(Target_80108E04(arg0)->f46C, (s32)res);
+        SlgUnit_SetMotion(arg0->f2C_a->f46C, (s32)res);
         SlgUnit_DeleteAbk(((s32)arg0->f2C), 0x2B5C);
         IzMtx_Identity(work.mtx);
-        x=Target_80108E04(arg0)->f46C->fBC;
+        x=arg0->f2C_a->f46C->fBC;
 *(s32 *)&work.v.x = 0; *(s32 *)&work.v.y = 0; *(s32 *)&work.v.z = 0; *(s32 *)&work.v.w = 0;
         work.v.x = x;
         IzMtx_CopyTranslate(work.mtx, work.mtx, &work.v);
         IzMtx_Copy(&eff->f114, work.mtx);
         eff->fE8 |= 2;
-        SlgUnitAbk_AttachToUnit(effect2, Target_80108E04(arg0)->f46C->f90, -1);
+        SlgUnitAbk_AttachToUnit(effect2, arg0->f2C_a->f46C->f90, -1);
         p=(SlgFreeCursorUnit *)arg0->f2C;
         ActorVt_v44((Obj80406E20V *)p, 0x1A, 1);
-        fn_801BFED8(arg0->f2C, Target_80108E04(arg0)->f7E);
-        obj->f38_1 = lbl_805726D0;
+        fn_801BFED8(arg0->f2C, arg0->f2C_a->f7E);
+        arg0->f38_f = lbl_805726D0;
         arg0->f34 = 2;
     case 2:
         if ((gSlgRoot->f5C->f18 & 0x0ED00000) == 0x0ED00000) step = lbl_805726D0;
         else step = gSlgRoot->f50;
-        obj->f38_1 += step;
-        if (obj->f38_1 > lbl_805726D8) {
+        arg0->f38_f += step;
+        if (arg0->f38_f > lbl_805726D8) {
             if (lbl_8056FF6C == 0) gSlgFlag->f24C = 1;
-            SlgUnit_RestoreMotion((s32)Target_80108E04(arg0)->f46C);
+            SlgUnit_RestoreMotion((s32)arg0->f2C_a->f46C);
             arg0->f4 |= 0x8000000;
             arg0->f34 = 0xB;
         }
         break;
     case 3:
-owner=Target_80108E04(arg0);
+owner=arg0->f2C_a;
 if(!owner->f21C) resource=(T_fn_80108E04_entry_f4 *)NULL;
 else {
 index=SlgUnit_RemapResId(owner,0x45);
@@ -608,7 +605,7 @@ else resource=(T_fn_80108E04_entry_f4 *)entry->f0;
 }else resource=(T_fn_80108E04_entry_f4 *)NULL;
 }
         if (resource == 0) break;
-owner=Target_80108E04(arg0);
+owner=arg0->f2C_a;
 if(!owner->f21C) resource=(T_fn_80108E04_entry_f4 *)NULL;
 else {
 index=SlgUnit_RemapResId(owner,0x45);
@@ -621,7 +618,7 @@ else resource=(T_fn_80108E04_entry_f4 *)entry->f0;
 }else resource=(T_fn_80108E04_entry_f4 *)NULL;
 }
         eff = (S801B3040 *)resource->f4;
-owner=Target_80108E04(arg0);
+owner=arg0->f2C_a;
 if(!owner->f21C) resource=(T_fn_80108E04_entry_f4 *)NULL;
 else {
 index=SlgUnit_RemapResId(owner,0x45);
@@ -636,7 +633,7 @@ else resource=(T_fn_80108E04_entry_f4 *)&entry->f0[1];
         /* case 3 keeps the animation id in eff and the second effect in animation (the original
            variable roles: they give the allocator the target's numbering) */
         effect2 = (void*)resource->f4;
-owner=Target_80108E04(arg0);
+owner=arg0->f2C_a;
 if(!owner->f21C) resource=(T_fn_80108E04_entry_f4 *)NULL;
 else {
 index=SlgUnit_RemapResId(owner,0x45);
@@ -649,7 +646,7 @@ else resource=(T_fn_80108E04_entry_f4 *)&entry->f4->f0;
 }else resource=(T_fn_80108E04_entry_f4 *)NULL;
 }
         res = (T_fn_80108E04_res *)(s32)SlgUnit_CreateAbkFromDesc(arg0->f2C, (s32)resource, 0x2710, 1);
-owner=Target_80108E04(arg0);
+owner=arg0->f2C_a;
 if(!owner->f21C) resource=(T_fn_80108E04_entry_f4 *)NULL;
 else {
 index=SlgUnit_RemapResId(owner,0x45);
@@ -662,7 +659,7 @@ else resource=&entry->f4[1];
 }else resource=(T_fn_80108E04_entry_f4 *)NULL;
 }
         animation = (s32)SlgUnit_CreateAbkFromDesc(arg0->f2C, (s32)resource, 0x2710, 0);
-owner=Target_80108E04(arg0);
+owner=arg0->f2C_a;
 if(!owner->f21C) resource=(T_fn_80108E04_entry_f4 *)NULL;
 else {
 index=SlgUnit_RemapResId(owner,0x45);
@@ -676,32 +673,32 @@ else resource=&entry->f4[2];
 }
         eff3 = (void*)SlgUnit_CreateAbkFromDesc(arg0->f2C, (s32)resource, 0x2710, 0);
         if (eff == 0 || effect2 == 0 || (s32)res == 0 || animation == 0 || eff3 == 0) break;
-        o = (SlgUnitSys *)(Target_80108E04(arg0)->f46C);
+        o = (SlgUnitSys *)(arg0->f2C_a->f46C);
         arg0->fE0 = o->fBC;
         y=o->fC0; arg0->fE4 = y;
         z=o->fC4; arg0->fE8 = z;
         arg0->fEC = o->fC8;
-        o = (SlgUnitSys *)(Target_80108E04(arg0)->f46C);
+        o = (SlgUnitSys *)(arg0->f2C_a->f46C);
         o->fBC = lbl_805726D0;
         o->fC0 = y;
         o->fC4 = z;
         o->fC8 = lbl_805726DC;
         o->fA4_u |= 0x2000000;
         o->fB0_u |= 0x40;
-SlgUnit_SetMotion(Target_80108E04(arg0)->f46C,(s32)eff);
-sub=Target_80108E04(arg0)->f46C;
+SlgUnit_SetMotion(arg0->f2C_a->f46C,(s32)eff);
+sub=arg0->f2C_a->f46C;
 SlgUnit_UpdateTransform(sub);
 IzMtx_CopyRotY(sub->f150,sub->f150,0x4000);
 SlgUnit_SetMotion(object.p,(s32)effect2);
 SlgUnit_DeleteAbk(((s32)arg0->f2C),0x2B5C);
 IzMtx_Identity(work.mtx);
-x=Target_80108E04(arg0)->f46C->fBC;
+x=arg0->f2C_a->f46C->fBC;
 *(s32*)&work.v2.x=0;*(s32*)&work.v2.y=0;*(s32*)&work.v2.z=0;*(s32*)&work.v2.w=0;
 work.v2.x=x;
 IzMtx_CopyTranslate(work.mtx,work.mtx,&work.v2);
 IzMtx_Copy(res->f114,work.mtx);
 res->fE8|=2;
-SlgUnitAbk_AttachToUnit((void*)animation,Target_80108E04(arg0)->f46C->f90,-1);
+SlgUnitAbk_AttachToUnit((void*)animation,arg0->f2C_a->f46C->f90,-1);
 SlgUnitAbk_AttachToUnit(eff3,object.p->f90,-1);
 if(arg0->fF0)fn_801B4074(((s32)arg0->f2C),0x2710,0x4CE,1);
 if(arg0->fF4)fn_801B4074(((s32)arg0->f2C),0x2710,0x4D8,1);
@@ -710,24 +707,24 @@ for(i=0,j=0,slot=r27;i<r24;slot++,i++){
 if ((u32)__cntlzw(fn_801C113C(*slot)) >> 5){
 p=*slot;
 if(p->f94!=0x4E21){
-obj->f40[j].x=p->fBC;
-obj->f40[j].y=p->fC0;
-obj->f40[j].z=p->fC4;
-obj->f40[j].w=p->fC8;
+arg0->f40[j].x=p->fBC;
+arg0->f40[j].y=p->fC0;
+arg0->f40[j].z=p->fC4;
+arg0->f40[j].w=p->fC8;
 if(++j==10)j=9;
 }}}
 SlgSeStop(0x40);
 p=(SlgFreeCursorUnit *)arg0->f2C;
 ActorVt_v44((Obj80406E20V *)p,0x19,1);
-fn_801BFED8(arg0->f2C,Target_80108E04(arg0)->f7E);
+fn_801BFED8(arg0->f2C,arg0->f2C_a->f7E);
 arg0->f34=4;
-obj->f38=lbl_805726D0;
+arg0->f38_f=lbl_805726D0;
 arg0->f3C=0;
 
     case 4:
 if((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000)step=lbl_805726D0;
 else step=gSlgRoot->f50;
-obj->f38+=step;
+arg0->f38_f+=step;
 i=++arg0->f3C;
 if(i==0x88)((M2C_UNK (*)(void*,s32))SlgUnit_Vibrate)(arg0->f2C,0x14);
 else if(i==0x95)((M2C_UNK (*)(void*,s32))SlgUnit_Vibrate)(arg0->f2C,0x15);
@@ -746,7 +743,7 @@ for(i=0,j=0;i<r24;r27++,i++){
 if ((u32)__cntlzw(fn_801C113C(*r27)) >> 5){
 p=*r27;
 if(p->f94!=0x4E21){
-IzVec_Add(&work.transformed.x,&obj->f40[j].x,(s32)work.matrix3);
+IzVec_Add(&work.transformed.x,&arg0->f40[j].x,(s32)work.matrix3);
 p=*r27;
 p->fBC=work.transformed.x;
 p->fC0=work.transformed.y;
@@ -756,27 +753,27 @@ p->fA4|=0x2000000;
 p->fB0|=0x40;
 if(++j==10)j=9;
 }}}
-if(!(obj->f38>lbl_805726E0))break;
+if(!(arg0->f38_f>lbl_805726E0))break;
 if(!lbl_8056FF6C)gSlgFlag->f248=0;
 if(!lbl_8056FF6C)gSlgFlag->f24C=2;
-p=Target_80108E04(arg0)->f46C;
+p=arg0->f2C_a->f46C;
 p->fBC=arg0->fE0;
 p->fC0=arg0->fE4;
 p->fC4=arg0->fE8;
 p->fC8=arg0->fEC;
 p->fA4|=0x2000000;
 p->fB0|=0x40;
-SlgUnit_RestoreMotion((s32)Target_80108E04(arg0)->f46C);
+SlgUnit_RestoreMotion((s32)arg0->f2C_a->f46C);
 SlgUnit_RestoreMotion((s32)object.p);
 object.p->fB0|=4;
 object.p->fAC&=~0x200;
-obj->f38=lbl_805726D0;
+arg0->f38_f=lbl_805726D0;
 if(arg0->fF0){
 p=(SlgFreeCursorUnit *)SlgUnits_FindByCharId((s32)&gSlgWork->f64,1,0);
 o=(SlgUnitSys *)(gSlgMain?gSlgMain->f88:NULL);
 SlgUnitSys_LoadUnitStatic(o,p->f90,4,0);
 }
-owner=Target_80108E04(arg0);
+owner=arg0->f2C_a;
 if(!owner->f21C)resource=(T_fn_80108E04_entry_f4 *)NULL;
 else{
 index=SlgUnit_RemapResId(owner,0x43);
@@ -787,7 +784,7 @@ if(entry){if(!entry->f9)resource=(T_fn_80108E04_entry_f4 *)NULL;else resource=en
 else resource=(T_fn_80108E04_entry_f4 *)NULL;
 }
 eff=(S801B3040 *)SlgUnit_CreateAbkFromDesc(arg0->f2C,(s32)resource,0x2B5C,1);
-if(eff)SlgUnitAbk_AttachToUnit(eff,Target_80108E04(arg0)->f46C->f90,-1);
+if(eff)SlgUnitAbk_AttachToUnit(eff,arg0->f2C_a->f46C->f90,-1);
 arg0->f34=5;
 break;
     case 5:
@@ -866,7 +863,7 @@ break;
             if(res){
                 p=*r27;
                 if(p->f454==3){
-                    SlgUnitSys_AddKill((s32)effect2,Target_80108E04(arg0)->f90,p->f90,lbl_805726D0);
+                    SlgUnitSys_AddKill((s32)effect2,arg0->f2C_a->f90,p->f90,lbl_805726D0);
                     p->fA4|=0x8000;
                     res2=1;
                 }

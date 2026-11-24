@@ -325,13 +325,13 @@ void fn_800F2330(SlgUnitDoukokuI *arg0) {
 #pragma pop
 
 void SlgUnitDoukokuI_Slot64(SlgUnitDoukokuI *arg0) {
-    f32 GnuValue_GetFloat(s32);
+    f32 GnuValue_GetFloat(void *);
     M2C_UNK SlgUnit_Slot64();
     f32 temp_f1;
 
     SlgUnit_Slot64();
     if ((s32) arg0->f4CC >= 0) {
-        temp_f1 = GnuValue_GetFloat(arg0->f238 + 0x7AC);
+        temp_f1 = GnuValue_GetFloat(arg0->f238_p->f7AC[0]);
         arg0->f3D0 = (f32) (arg0->f3D0 * temp_f1);
         arg0->f3CC = (f32) (arg0->f3CC * temp_f1);
     }
@@ -633,7 +633,7 @@ M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
 M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
 
-f32 GnuValue_GetFloat(s32);
+f32 GnuValue_GetFloat(void *);
 
 M2C_UNK HyObject_SetFrame(s32, f32);
 

@@ -6,11 +6,15 @@
     u8 p0[0x10]; \
     s32 f10; \
     union { \
-        Variant f14_v; /* the command's first argument */ \
-        struct { s32 f14; void *f18; u8 p1C[0x8]; s32 f24; }; \
+        Variant f14_a[32]; /* the command's arguments (ScrInst_Load fills all 32, ScrInst_LogCall prints f10 of them) */ \
+        struct { \
+            union { \
+                Variant f14_v; /* the command's first argument */ \
+                struct { s32 f14; void *f18; u8 p1C[0x8]; s32 f24; }; \
+            }; \
+            Variant f28; /* the second argument */ \
+        }; \
     }; \
-    Variant f28; /* the second argument */ \
-    u8 p3C[0x258]; \
     struct ScrCoreInst_f294 *f294; \
     s32 f298; \
     Variant f29C; /* the command's result */ \

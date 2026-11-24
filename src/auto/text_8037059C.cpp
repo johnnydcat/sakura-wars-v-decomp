@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/IzBase.h"
 #include "cls/HyBase.h"
+#include "cls/HyTexUnit.h"
 #include "cpp/IzBase.hpp"
 
 extern "C" {
@@ -11,7 +12,7 @@ extern "C" {
     u8 p0[0x18]; \
     struct S80370814 *f18; \
     u8 p1C[0xC]; \
-    struct T_fn_8037074C_child *f28;
+    struct HyTexSurface *f28;
 typedef struct S80370814 { S80370814_MEMBERS } S80370814;
 /* HyTexCapture: vtable HyTexCapture_vtbl (auto/text_8037059C.c); ctor/dtor HyTexCapture_ctor, HyTexCapture_dtor; alloc size 0x34; base IzBase */
 typedef struct HyTexCapture {
@@ -50,15 +51,10 @@ typedef struct HyTexCapture {
 } HyTexCapture;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80439320_f18 Obj80439320_f18;
-typedef struct T_fn_8037074C_child T_fn_8037074C_child;
 #define Obj80439320_f18_MEMBERS \
     u8 p0[0x14]; \
     struct HyTexCapture *f14;
 struct Obj80439320_f18 { Obj80439320_f18_MEMBERS };
-#define T_fn_8037074C_child_MEMBERS \
-    u8 p0[0x3C]; \
-    void *f3C;
-struct T_fn_8037074C_child { T_fn_8037074C_child_MEMBERS };
 
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
@@ -156,7 +152,7 @@ void *HyTexCapture_ctor(HyTexCapture *arg0, s32 arg1, s32 arg2) {
         arg0->f4 |= 0x40000000;
         return arg0;
     }
-    ret = IzHtsf_CalcSize(((u8 *)obj->f3C) + 0x68);
+    ret = IzHtsf_CalcSize(obj->f3C_tex->f68_o); /* the texture unit's HTSF descriptor */
     arg0->f24 = ret;
     if (ret == 0) {
         HyError(3, 0x75);
@@ -221,14 +217,14 @@ HyError(3,0x73);
 self->flags|=0x40000000;
 return;
 }
-if(IzHtsf_Build(self->buffer,(char*)arg0->f28->f3C+0x68)) {
+if(IzHtsf_Build(self->buffer,arg0->f28->f3C_tex->f68_o)) {
 self->flags|=0x20000000;
 } else {
 HyError(3,0x76);
 self->flags|=0x40000000;
 }
 ((Obj804395E4V *)arg0->f28)->slot3();
-arg0->f28=(T_fn_8037074C_child *)NULL;
+arg0->f28=0;
 }
 }
 }

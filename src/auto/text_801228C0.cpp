@@ -700,18 +700,12 @@ void *SlgUnitSubaruStateAtkNormal_ctor(SlgUnitSubaruStateAtkNormal *arg0) {
     SlgUnitStateAtkNormal_ctor(arg0);
     arg0->f10 = SlgUnitSubaruStateAtkNormal_vtbl;
     arg0->f34.f0 = &SlgUnitSubaruStateAtkNormal_vtbl[14];
-    IzMemSet((s32) arg0 + 0x88, 0, 0x14);
+    IzMemSet((s32) arg0->f88, 0, 0x14);
     arg0->f9C = 0;
     return arg0;
 }
 
-typedef struct T_fn_801230E4_p {
-    u8 p0[0x4];
-    u8 f4[0x84];
-    Obj80406E20V *f88;
-} T_fn_801230E4_p;
 void SlgUnitSubaruStateAtkNormal_Kill(SlgUnitSubaruStateAtkNormal *arg0) {
-    T_fn_801230E4_p *p;
     s32 i;
 
     SlgUnit_DeleteAbk((s32)arg0->f4C, 0x2710);
@@ -720,13 +714,11 @@ void SlgUnitSubaruStateAtkNormal_Kill(SlgUnitSubaruStateAtkNormal *arg0) {
     SlgUnit_DeleteAbk((s32)arg0->f4C, 0x272E);
     SlgUnit_DeleteAbk((s32)arg0->f4C, 0x2738);
     SlgUnit_DeleteAbk((s32)arg0->f4C, 0xC350);
-    p = (T_fn_801230E4_p *)arg0;
     for (i = 0; i < 5; i++) {
-        if (p->f88 != 0) {
-            p->f88->m800074F8();
-            p->f88 = 0;
+        if (arg0->f88[i] != 0) {
+            ((Obj803DFE00V *)arg0->f88[i])->m800074F8();
+            arg0->f88[i] = 0;
         }
-        p = (T_fn_801230E4_p *)(p->f4);
     }
     SlgUnitStateAtkNormal_Kill(arg0);
 }
@@ -735,29 +727,21 @@ void SlgUnitSubaruStateAtkNormal_Exit(SlgUnitSubaruStateAtkNormal *arg0) {
     vObj80406E20V3->m801BE0F0(0x1A);
     SlgUnitStateAtkNormal_Slot4C(arg0);
 }
-typedef struct T_fn_801231FC_p {
-    u8 p0[0x4];
-    u8 f4[0x84];
-    union { Obj80406E20V *f88; void *f88_pvoid; };
-} T_fn_801231FC_p;
 void SlgUnitSubaruStateAtkNormal_Phase1Pre(SlgUnitSubaruStateAtkNormal *arg0) {
     M2C_UNK SlgUnitSubaruStateAtkNormal_PlaceEffect(SlgUnitSubaruStateAtkNormal *);
     extern T_lbl_8056FF68 *gSlgFlag;
-    Obj80406E20V *obj;
-    T_fn_801231FC_p *p;
+    SlgUnitShot *obj;
     s32 i;
     s32 n;
 
-    p = (T_fn_801231FC_p *)arg0;
     for (i = 0; i < 5; i++) {
-        obj = p->f88;
+        obj = arg0->f88[i];
         if (obj != NULL && (obj->f4 & 0x08000000)) {
             if (obj != NULL) {
-                obj->m800074F8();
-                p->f88_pvoid = NULL;
+                ((Obj803DFE00V *)obj)->m800074F8();
+                arg0->f88[i] = 0;
             }
         }
-        p = (T_fn_801231FC_p *)p->f4;
     }
     if ((gSlgFlag->f0 == 1) && (gSlgFlag->fC == 1) && ((u32)arg0->f60 == 4)) {
         n = arg0->f9C + 1;

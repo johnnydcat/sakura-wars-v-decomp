@@ -328,7 +328,7 @@ p2=StrRef_appendRange(&msg,p2,text2,len2);
 msg=p2;
 }
 
-for(entry=&arg0->f14_v+arg2;arg2<arg0->f10;entry++,arg2++) {
+for(entry=&arg0->f14_a[arg2];arg2<arg0->f10;entry++,arg2++) {
 ScrValue_ToString(&item,entry);
 p1=(ScrCoreInst_f2B0 *)msg;
 if(p1 && p1->f4>0) {
@@ -522,7 +522,7 @@ CipherStore_Setup(context,lbl_80571B88,1,0);
 ScrFlagStore_ClearStrings(context);
 e=IzHslNode_GetAttr(arg1,lbl_803B8AD8.s32);
 ScrFlagStore_Load(context,ScrSystem_FindSaveFlags(ScrSystem_Get(),((u32*)&e)[1]));
-dest=&arg0->f14_v;
+dest=arg0->f14_a;
 for(i=0;i<32;i++,dest++) {
 ScrFlagStore_Read(&v,context,0,i);
 ScrValue_Assign(dest,&v);

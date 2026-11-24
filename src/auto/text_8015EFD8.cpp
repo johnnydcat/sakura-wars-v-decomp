@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/GnkTask.h"
 #include "cls/SlgArmsSimpleWindow.h"
+#include "cls/SlgUnit.h"
 #include "cls/GnuTextBuf.h"
 #include "cpp/IzBase.hpp"
 #include "cls/S801C8D28.h"
@@ -43,7 +44,6 @@ typedef struct T_fn_8015FF18_arg0 T_fn_8015FF18_arg0;
 typedef struct T_fn_801605A4_other T_fn_801605A4_other;
 typedef struct T_fn_801605A4_other_f80 T_fn_801605A4_other_f80;
 typedef struct T_fn_80160744_q T_fn_80160744_q;
-typedef struct T_fn_80161574_arg1 T_fn_80161574_arg1;
 typedef struct Obj80403330_f60 Obj80403330_f60;
 typedef struct T_8015EFD8_15 T_8015EFD8_15;
 #define T_lbl_8056FFBC_MEMBERS \
@@ -117,10 +117,6 @@ struct T_fn_801605A4_other_f80 { T_fn_801605A4_other_f80_MEMBERS };
     s32 f24; \
     s32 f28;
 struct T_fn_80160744_q { T_fn_80160744_q_MEMBERS };
-#define T_fn_80161574_arg1_MEMBERS \
-    u8 p0[0x6E]; \
-    s16 f6E;
-struct T_fn_80161574_arg1 { T_fn_80161574_arg1_MEMBERS };
 #define Obj80403330_f60_MEMBERS \
     struct SlgArmsSprite *f0; \
     struct SlgArmsSprite *f4; \
@@ -205,7 +201,7 @@ M2C_UNK SlgArmsSprite_SetAction(void*,s32,s32,s32,f32,f32);
 void SlgArmsBase_SetupSprLayout(void*,void*);
 void SlgArmsSimpleWindow_SetTargets(SlgArmsSimpleWindow *,s32,s32);
 s32 SlgArmsSimpleWindow_GetOpenType(SlgArmsSimpleWindow *,T_lbl_8056FFBC_f68 *);
-s32 SlgArmsSimpleWindow_CalcDefeatHits(SlgArmsSimpleWindow *,T_fn_80161574_arg1 *);
+s32 SlgArmsSimpleWindow_CalcDefeatHits(SlgArmsSimpleWindow *,SlgUnit *);
 void SlgArmsSimpleWindow_UpdateDefeatNum(SlgArmsSimpleWindow *);
 void SlgArmsSimpleWindow_UpdateTargetNum(SlgArmsSimpleWindow *);
 s32 SlgUnits_IndexOfOrdered(void*,s32);
@@ -783,42 +779,26 @@ void SlgArmsSimpleWindow_UpdateTargets(SlgArmsSimpleWindow *arg0) {
 }
 #pragma pop
 
-/* T80160744_p: the character object behind SlgArmsSimpleWindow.f198 */
-typedef struct T80160744_p {
-    u8 p0[0x6C];
-    s16 f6C;
-    s16 f6E;
-    u8 p70[0x2];
-    s16 f72;
-    s16 f74;
-    u8 p76[0x2E];
-    s32 fA4;
-    u8 pA8[0x1F4];
-    f32 f29C[3];
-} T80160744_p;
 void SlgArmsSimpleWindow_open(SlgArmsSimpleWindow *arg0) {
 UIInitColors colors;
 UIInitVec vec;
 u32 tag1,tag2,tag3,key;
 f32 ratio,denom;
 s32 mode,color,index,n,resource,kind=0;
-T_lbl_8056FFBC_f68 *current; SlgArmsSprite *p; T_fn_80160744_q *q; T80160744_p *chr;
+T_lbl_8056FFBC_f68 *current; SlgArmsSprite *p; T_fn_80160744_q *q; SlgUnit *chr;
 current=gSlgWork->f68;
 arg0->f4 &= ~2;
-if(!current || !(p=arg0->f198_p)) return;
-if(current->f3B4==1) { bool valid=SlgGetCharCategory(p->f94)==0; if(!valid) return; }
+if(!current || !(chr=arg0->f198_u)) return;
+if(current->f3B4==1) { bool valid=SlgGetCharCategory(chr->f94)==0; if(!valid) return; }
 mode=arg0->f19C;
 switch(mode) {
 case 0:
 q=(T_fn_80160744_q *)GnkEnvGet(1);
 vec=*&lbl_8056B6A0;
-p=arg0->f198_p;
-SlgUnit_UpdateTransform(p);
+chr=arg0->f198_u;
+SlgUnit_UpdateTransform(chr);
 resource=q->f28;
-{
-T80160744_p *vT80160744_p2 = (T80160744_p *)p;
-HyScreen_ProjectToVec(resource,HyCamera_GetViewMatrixPtr(q->f24), vT80160744_p2->f29C,&vec);
-}
+HyScreen_ProjectToVec(resource,HyCamera_GetViewMatrixPtr(q->f24), &chr->f29C,&vec);
 if(*(f32*)&vec > 0.5f*HySystem_GetScreenWidth()) kind=0; else kind=2;
 break;
 case 1:kind=2;break;
@@ -836,7 +816,7 @@ GnkPrintf(SlgArmsSimpleWindowStrings.s87);
 SlgArmsBase_SetupSprLayout(arg0,lbl_80403020);
 bool valid=SlgGetCharCategory(current->f94)==0;
 if(valid) {
-n=SlgArmsSimpleWindow_CalcDefeatHits(arg0,(T_fn_80161574_arg1 *)arg0->f198);
+n=SlgArmsSimpleWindow_CalcDefeatHits(arg0,arg0->f198_u);
 if(n<0) {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {SlgArmsSprite_SetAction(*(SlgArmsSprite **)((u8 *)arg0->f60->f28 + off), 0x1C, 0, -1, 0.0f, 0.0f);}}
 else {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {SlgArmsSprite_SetAction(*(SlgArmsSprite **)((u8 *)arg0->f60->f28 + off), (i <= n ? 0x1D : 0x1E), 0, -1, 0.0f, 0.0f);}}
 } else {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {SlgArmsSprite_SetAction(*(SlgArmsSprite **)((u8 *)arg0->f60->f28 + off), 0x1C, 0, -1, 0.0f, 0.0f);}}
@@ -845,11 +825,10 @@ case 1:GnkPrintf(SlgArmsSimpleWindowStrings.sB2);SlgArmsBase_SetupSprLayout(arg0
 case 2:GnkPrintf(SlgArmsSimpleWindowStrings.sDE);SlgArmsBase_SetupSprLayout(arg0,lbl_804030C8);break;
 case 3:GnkPrintf(SlgArmsSimpleWindowStrings.s107);SlgArmsBase_SetupSprLayout(arg0,lbl_80403138);break;
 }
-T80160744_p *vT80160744_p = (T80160744_p *)arg0->f198;
-if(vT80160744_p->fA4 &4) {SlgArmsSprite_SetAction(arg0->f60->f14, 0x1F, 0, -1, 0.0f, 0.0f);}
+if(arg0->f198_u->fA4 &4) {SlgArmsSprite_SetAction(arg0->f60->f14, 0x1F, 0, -1, 0.0f, 0.0f);}
 else {p=(arg0->f60->f14);p->fF0&=~0x8000;}
 SlgArmsSimpleWindow_UpdateDefeatNum(arg0);SlgArmsSimpleWindow_UpdateTargetNum(arg0);
-n=SlgUnits_IndexOfOrdered(&gSlgWork->f64,((s32)arg0->f198_p->f90));
+n=SlgUnits_IndexOfOrdered(&gSlgWork->f64,arg0->f198_u->f90);
 if(n<0) {
 SlgArmsSprite_SetAction(arg0->f60->f8, 0x19, 0, -1, 0.0f, 0.0f);
 SlgArmsSprite_SetAction(arg0->f60->f4, 0x19, 0, -1, 0.0f, 0.0f);
@@ -867,7 +846,7 @@ fn_8014BD4C(arg0);
 s32 resource2;
 SlgArmsText *obj;
 resource2=gSlgWork->f64->f60;
-index=SlgArmsSimpleWindow_GetUnitTextId(arg0,arg0->f198_p->f94);
+index=SlgArmsSimpleWindow_GetUnitTextId(arg0,arg0->f198_u->f94);
 obj=arg0->f58_a[0];
 if(index>=0) {SlgArmsText_Print(obj,resource2,index);obj->fA4&=~1;} else GnuTextBuf_Clear(obj);
 obj=arg0->f58_a[2];SlgArmsText_Print(obj,resource2,12);obj->fA4&=~1;
@@ -885,22 +864,22 @@ colors=*(const UIInitColors*)lbl_803C0608;
 Obj803EC4A8_AddQuadSegment(((void *)*arg0->f70_i),colors.v,colors.v+2,colors.v+4,colors.v+6);
 arg0->f68_a[0]->f1C=*arg0->f70_i;
 arg0->f68_a[1]->f1C=*arg0->f70_i;
-chr=(T80160744_p *)arg0->f198;
+chr=arg0->f198_u;
 n=chr->f6C;
 if(n<=0) ratio=0.0f;
 else { s32 total=chr->f6E;denom=IzItoF(n);ratio=IzItoF(total)/denom;
 if(ratio>1.0f)ratio=1.0f;
 if(ratio<0.0f)ratio=0.0f;
 }
-SlgArmsPrimitiveGauge_SetupHp(arg0->f68_a[0],0xC9,((void *)arg0->f198),ratio);
-chr=(T80160744_p *)arg0->f198;
+SlgArmsPrimitiveGauge_SetupHp(arg0->f68_a[0],0xC9,arg0->f198_u,ratio);
+chr=arg0->f198_u;
 n=chr->f72;
 if(n<=0) ratio=0.0f;
 else { s32 total=chr->f74;denom=IzItoF(n);ratio=IzItoF(total)/denom;
 if(ratio>1.0f)ratio=1.0f;
 if(ratio<0.0f)ratio=0.0f;
 }
-fn_8015D498(arg0->f68_a[1],0xC9,((void *)arg0->f198),ratio);
+fn_8015D498(arg0->f68_a[1],0xC9,arg0->f198_u,ratio);
 tag2=0x534C4853;
 key=__lwbrx(&tag2,0);p=(arg0->f60->f0);
 index=((UIInitObj*)p)->find(key);
@@ -912,7 +891,7 @@ SlgArmsSprite_SetupCoordinatePrim(arg0->f60->f0,arg0->f68_a[1],index);
 if(arg0->f48==2) {
 color=0xFF646464;
 if(gSlgWork->f2F84!=0)color=-1;
-if(((T80160744_p *)arg0->f198)->f74<gSlgWork->f50->fBE) {
+if(arg0->f198_u->f74<gSlgWork->f50->fBE) {
 color=0xFF646464;p=(arg0->f60->f44);p->f128|=0x4000;
 } else {
 arg0->f4|=2;p=(arg0->f60->f44);p->f128&=0xBFFF;
@@ -1090,7 +1069,7 @@ if(!(13 <= result && 221 >= result)) return -1;
 return result;
 }
 
-s32 SlgArmsSimpleWindow_CalcDefeatHits(SlgArmsSimpleWindow *arg0, T_fn_80161574_arg1 *arg1) {
+s32 SlgArmsSimpleWindow_CalcDefeatHits(SlgArmsSimpleWindow *arg0, SlgUnit *arg1) {
 f32 fn_801AFD10(void *,void *,s32,s32,s32,s32);
 f32 IzFAbs(f32);
 extern T_lbl_8056FF88 *gSlgMain;
@@ -1110,7 +1089,7 @@ return -1;
 }
 
 u32 SlgArmsSimpleWindow_CountDefeatable(SlgArmsSimpleWindow *arg0) {
-    s32 SlgArmsSimpleWindow_CalcDefeatHits(SlgArmsSimpleWindow *, T_fn_80161574_arg1 *);
+    s32 SlgArmsSimpleWindow_CalcDefeatHits(SlgArmsSimpleWindow *, SlgUnit *);
     s32 off;
     u32 i;
     u32 count;
@@ -1119,7 +1098,7 @@ u32 SlgArmsSimpleWindow_CountDefeatable(SlgArmsSimpleWindow *arg0) {
     i = 0;
     count = 0;
     while (i < arg0->f1A4) {
-        if (SlgArmsSimpleWindow_CalcDefeatHits(arg0, (T_fn_80161574_arg1 *)(*(s32 *) (arg0->f1A0 + off))) >= 0) {
+        if (SlgArmsSimpleWindow_CalcDefeatHits(arg0, (SlgUnit *)(*(s32 *) (arg0->f1A0 + off))) >= 0) {
             count++;
         }
         off += 4;

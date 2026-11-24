@@ -139,7 +139,7 @@ typedef struct GnuTextParts { GnuTextParts_MEMBERS } GnuTextParts;
     s32 f154; \
     s32 f158; \
     s32 f15C; \
-    s32 f160; \
+    union { s32 f160; s32 *f160_p; /* GnkNewArray(f164 * 4): the SlgArmsSprite_SetAction ids, f168 the current index */ }; \
     s32 f164; \
     u32 f168; \
     s32 f16C; \

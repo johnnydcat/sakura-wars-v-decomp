@@ -19,7 +19,7 @@ typedef struct Obj80401BA0_f194 {
     s32 f4C; \
     u8 p50[0x4]; \
     f32 f54; \
-    void * *f58; \
+    union { void **f58; struct SlgArmsText **f58_a; /* the SlgArmsText objects (SlgArmsBase_CreateText) */ }; \
     u8 p5C[0x4]; \
     struct SlgArmsSprite **f60; \
     u8 p64[0xFC]; \

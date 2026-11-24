@@ -53,6 +53,16 @@ typedef struct Obj80401200_f50 {
     u8 p60[0x4]; \
     s16 f64;
 typedef struct Obj80401200_f44 { Obj80401200_f44_MEMBERS } Obj80401200_f44;
+/* SlgGridDistCalc_work: an examine work node (0x10 bytes, IzHeap_Alloc'ed by SlgGridDistCalc_AllocExamineWork, queued on
+ * SlgGridDistCalc.f186A58/f186A5C or f186A60/f186A64) */
+typedef struct SlgGridDistCalc_work {
+    struct SlgGridDistCalc_work *f0; /* next in the queue */
+    s32 f4; /* the cell it came from */
+    s16 f8;
+    s16 fA;
+    s16 fC;
+    u8 fE;
+} SlgGridDistCalc_work;
 /* SlgGridDistCalc: vtable SlgGridDistCalc_vtbl (auto/text_80144264.c); ctor/dtor SlgGridDistCalc_ctor, SlgGridDistCalc_dtor; base SlgMsgNode */
 #define Obj80401200_MEMBERS \
     Obj80405DD8_MEMBERS \
@@ -71,10 +81,10 @@ typedef struct Obj80401200_f44 { Obj80401200_f44_MEMBERS } Obj80401200_f44;
     struct Obj80401200_f50 *f50; \
     u8 f54[0x186A00]; \
     void *f186A54; \
-    void *f186A58; \
-    u8 *f186A5C; \
-    void *f186A60; \
-    u8 *f186A64;
+    SlgGridDistCalc_work *f186A58; /* the two examine-work queues (head, tail) */ \
+    SlgGridDistCalc_work *f186A5C; \
+    SlgGridDistCalc_work *f186A60; \
+    SlgGridDistCalc_work *f186A64;
 typedef struct SlgGridDistCalc { Obj80401200_MEMBERS } SlgGridDistCalc;
 /* SlgMapCollision: vtable SlgMapCollision_vtbl (auto/text_80187714.c); ctor/dtor SlgMapCollision_ctor, SlgMapCollision_dtor; alloc size 0x40; base SlgMsgNode */
 #define Obj80405118_MEMBERS \

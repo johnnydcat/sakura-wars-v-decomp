@@ -1,10 +1,12 @@
 #ifndef CLS_OBJ804063A8_H
 #define CLS_OBJ804063A8_H
+#include "cls/SlgWorkRef.h"
 /* SlgMassUnit: vtable SlgMassUnit_vtbl (auto/text_801A31F0.cpp) */
 #define Obj804063A8_MEMBERS \
     u32 f0; /* 'TNUM' (0x544E554D), stored by the ctor */ \
     u32 f4; \
-    u8 p8[0x40]; \
+    u8 p8[0x2C]; \
+    struct SlgMsgNode f34; /* second base (the vtable store at 0x34 in the SlgUnit ctors; SlgMsgNode_ctor parent of SlgUnitAbk_ctor) */ \
     s32 f48; \
     s32 f4C; \
     s32 f50; \

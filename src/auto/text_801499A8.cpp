@@ -4,6 +4,7 @@
 #include "local/text_801499A8.h"
 #include "cls/Obj804018F0.h"
 #include "cls/SlgArmsAreaView.h"
+#include "cls/GnuTextBuf.h"
 #include "cls/GnuParts.h"
 #include "cls/S801A67E0.h"
 #include "cpp/SlgUnit.hpp"
@@ -669,9 +670,9 @@ void SlgArmsAreaView_UpdateOpen(SlgArmsAreaView *arg0) {
  arg0->f4C=1;
  arg0->f4=flags&~6;
  }
- if(!(arg0->f60[index]->fF0&0x8000)) { Tgroup_find_w_id *text=(Tgroup_find_w_id *)arg0->f58[0]; text->fA4|=1; }
- if(!(arg0->f60[SlgArmsAreaViewPanels[1].slot]->fF0&0x8000)) { Tgroup_find_w_id *text=(Tgroup_find_w_id *)arg0->f58[1]; text->fA4|=1; }
- if(!(arg0->f60[SlgArmsAreaViewPanels[2].slot]->fF0&0x8000)) { Tgroup_find_w_id *text=(Tgroup_find_w_id *)arg0->f58[2]; text->fA4|=1; }
+ if(!(arg0->f60[index]->fF0&0x8000)) arg0->f58_a[0]->fA4|=1;
+ if(!(arg0->f60[SlgArmsAreaViewPanels[1].slot]->fF0&0x8000)) arg0->f58_a[1]->fA4|=1;
+ if(!(arg0->f60[SlgArmsAreaViewPanels[2].slot]->fF0&0x8000)) arg0->f58_a[2]->fA4|=1;
 }
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 SlgArmsAreaView_SetupArea(SlgArmsAreaView *self,s32 which,s32 actor) {
@@ -690,7 +691,7 @@ s32 SlgArmsAreaView_SetupArea(SlgArmsAreaView *self,s32 which,s32 actor) {
  SlgArmsSprite *obj;
  void *other; SlgArmsSprite *o0; SlgArmsSprite *o1; SlgArmsSprite *o2; SlgArmsSprite *o3; SlgArmsSprite *o4; SlgArmsSprite *o5;
  s32 valid,cur,index,endSlot;
- Tgroup_find_w_id *attachment; Tgroup_find_w_id *linked; SlgArmsSprite *root;
+ SlgArmsText *attachment; SlgArmsText *linked; SlgArmsSprite *root;
  SlgArmsSprite **roots;
  entry=&SlgArmsAreaViewPanels[arg1];
  obj=(SlgArmsSprite *)(arg0->f60[entry->slot]);
@@ -734,19 +735,19 @@ reset:
  }
  index=SlgArmsAreaView_GetAreaTextId(arg0,arg2);
  if(index>=0) {
- offset=arg1*4;
- attachment=(Tgroup_find_w_id *)(M2C_FIELD(arg0->f58,void**,offset));
+ offset=arg1*4; /* byte offset of the text in f58 (an index form changes the code) */
+ attachment=*(SlgArmsText **)((u8 *)arg0->f58_a + offset);
  attachment->fA4&=~1;
- SlgArmsText_Print(M2C_FIELD(arg0->f58,void**,offset),gSlgWork->f64->f60,index);
+ SlgArmsText_Print(*(SlgArmsText **)((u8 *)arg0->f58_a + offset),gSlgWork->f64->f60,index);
  cur=((Actor801499A8*)arg0->f60[entry->slot])->v3(entry->attach);
- linked=(Tgroup_find_w_id *)(M2C_FIELD(arg0->f58,void**,offset));
- linked->fBC=arg0->f60[entry->slot];
+ linked=*(SlgArmsText **)((u8 *)arg0->f58_a + offset);
+ linked->fBC=(struct GnuSpriteParts *)arg0->f60[entry->slot];
  if(cur!=-1)linked->fC4=cur;
  endSlot=entry->slot;
  roots=arg0->f60;
  root=(SlgArmsSprite *)roots[endSlot];
  root->f1D4=0;root->f1D8=0;
- SlgArmsSprite_SetupCoordinateText(arg0->f60[endSlot],M2C_FIELD(arg0->f58,void**,offset));
+ SlgArmsSprite_SetupCoordinateText(arg0->f60[endSlot],*(SlgArmsText **)((u8 *)arg0->f58_a + offset));
  }
  return result;
 }
