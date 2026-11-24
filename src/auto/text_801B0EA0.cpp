@@ -6,6 +6,7 @@
 #include "cls/S801B0EA0.h"
 #include "cls/S801B27DC.h"
 #include "cls/SlgUnit.h"
+#include "cls/SlgFreeCursorUnit.h"
 #include "cls/ScrProcess.h"
 #include "cls/HyBase.h"
 #include "cls/S80175A60.h"
@@ -130,7 +131,7 @@ typedef struct T_fn_801B2E58_p T_fn_801B2E58_p;
     u8 p0[0x44]; \
     s32 f44; \
     u8 p48[0x8]; \
-    struct S80175A60 *f50; \
+    struct T_lbl_8056FFBC_f50 *f50; /* the stage data */ \
     struct T_lbl_8056FFBC_f54 *f54; \
     u8 p58[0x8]; \
     struct S80175A60 *f60; \
@@ -150,8 +151,9 @@ struct T_lbl_8056FFBC_f54 { T_lbl_8056FFBC_f54_MEMBERS };
     u8 p4[0x4]; \
     u8 f8;
 struct T_Actor_MotionRes_entry { T_Actor_MotionRes_entry_MEMBERS };
+typedef struct Model801B0EA0 { u8 p0[0x40]; u8 f40[0x2C]; /* its level-of-detail block (IzModelLod_SetDistance) */ } Model801B0EA0;
 #define T_fn_801B1148_seg_MEMBERS \
-    s32 f0; \
+    union { s32 f0; struct Model801B0EA0 *f0_m; }; \
     s32 f4; \
     s32 f8; \
     s32 fC; \
@@ -182,6 +184,8 @@ struct T_fn_801B1B48_arg1 { T_fn_801B1B48_arg1_MEMBERS };
 struct T_fn_801B1B48_entry { T_fn_801B1B48_entry_MEMBERS };
 /* S8017_StageRec: one 0x17C-byte record of the stage table S80175A60.f20 (indexed by gSlgFlag->f8); fD0: its model matrix */
 typedef struct S8017_StageRec { u8 p0[0xD0]; f32 fD0[3][4]; u8 p100[0x7C]; } S8017_StageRec;
+typedef struct StageType_801B0EA0 { u8 p0[0x20]; f32 f20; u8 p24[0x4]; } StageType_801B0EA0; /* a 0x28-byte record of the stage data's f40 table */
+struct T_lbl_8056FFBC_f50 { u8 p0[0x20]; S8017_StageRec *f20; u8 p24[0x1C]; StageType_801B0EA0 *f40; }; /* the stage data (gSlgWork->f50) */
 #define T_fn_801B1B48_entry_f0_MEMBERS \
     u32 f0;
 struct T_fn_801B1B48_entry_f0 { T_fn_801B1B48_entry_f0_MEMBERS };
@@ -235,16 +239,16 @@ static inline T_fn_801B1148_entry *Motion_Part(S_Motion_Part_801B0EA0 *set, u8 i
     if (index >= set->f9) return (T_fn_801B1148_entry *) NULL;
     return &set->f4[index];
 }
-static inline void Model_SetParam(u8 *model, s32 i, f32 v) {
+static inline void Model_SetParam(Model801B0EA0 *model, s32 i, f32 v) {
     M2C_UNK IzModelLod_SetDistance(void *, s32, f32);
-    IzModelLod_SetDistance(model + 0x40, i, v);
+    IzModelLod_SetDistance(model->f40, i, v);
 }
 static inline void Motion_SegApplyFloats(S_Motion_SegApplyFloats_801B0EA0 *actor, T_fn_801B1148_seg *seg) {
     s32 off;
     s32 i;
     if (seg->f0 != 0) {
         for (i = 0, off = 0; i < 2; i++, off += 4) {
-            Model_SetParam(*(u8 **)seg, i, *(f32 *)(actor->f238 + off + 0x3A8));
+            Model_SetParam(seg->f0_m, i, *(f32 *)(actor->f238 + off + 0x3A8));
         }
     }
 }
@@ -355,7 +359,7 @@ typedef struct T_lbl_80570010 {
     u32 f58;
 } T_lbl_80570010;
 
-void fn_801B0EA0(u8 *arg0) {
+void fn_801B0EA0(SlgUnit *arg0) {
     extern void *SlgUnits_FindByCharId(void *, s32, s32);
     extern f32 fn_801BC04C(const void*);
     extern void *HyCamera_GetViewMatrixPtr(void *);
@@ -367,65 +371,68 @@ void fn_801B0EA0(u8 *arg0) {
     extern s32 gHyCurrentEnv;
 
     f32 v[5];
-    u8 *r31;
+    S80362BB0 *r31;
     s32 b30;
     s32 b29;
     s32 t;
-    u8 *p;
+    SlgUnit *p;
+    SlgFreeCursorUnit *c;
+    StageType_801B0EA0 *st;
+    T_lbl_8056FFBC_f50 *sd;
     s32 m;
     f32 d;
 
-    r31 = (u8 *)gHyCurrentEnv;
+    r31 = (S80362BB0 *)gHyCurrentEnv;
     b30 = 0;
     b29 = 0;
     Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0;
     if (vObj80406E20V->m801C03C4() == 0) {
         return;
     }
-    if (*(s32 *)(arg0 + 0x3F8) == 0x17) {
-        p = (u8 *)SlgUnits_FindByCharId(&gSlgWork->f64, gSlgFlag->f288, 0);
-        if (p != NULL && (*(u32 *)(p + 0xB0) & 1)) {
+    if (arg0->f3F8 == 0x17) {
+        p = (SlgUnit *)SlgUnits_FindByCharId(&gSlgWork->f64, gSlgFlag->f288, 0);
+        if (p != NULL && (p->fB0 & 1)) {
             return;
         }
-    } else if (*(u32 *)(arg0 + 0xB0) & 1) {
+    } else if (arg0->fB0 & 1) {
         return;
     }
-    if (*(u32 *)(arg0 + 0xAC) & 0x108) {
+    if (arg0->fAC & 0x108) {
         return;
     }
-    if (*(u8 **)(*(u8 **)(arg0 + 0x8C) + 4) != arg0) {
+    if (arg0->f8C->f4 != arg0) {
         if (gSlgUnitSys != NULL) {
             m = gSlgUnitSys->f58 & 2;
         } else {
             m = 0;
         }
-        if (m == 0 && (*(u32 *)(arg0 + 0x54) & 0x8000) && !(*(u32 *)(arg0 + 0xB0) & 8)) {
-            p = *(u8 **)(arg0 + 0x46C);
-            if (p != NULL) {
-                t = *(u32 *)(p + 0xB0);
+        if (m == 0 && (arg0->f54 & 0x8000) && !(arg0->fB0 & 8)) {
+            c = arg0->f46C;
+            if (c != NULL) {
+                t = c->fB0;
                 b30 = t & 0x100;
                 b29 = t & 0x200;
             } else {
-                t = *(s32 *)(r31 + 0x28);
-                if (HyScreen_IsSphereVisible(t, HyCamera_GetViewMatrixPtr(*(void **)(r31 + 0x24)), (f32 *)(arg0 + 0x2CC), *(f32 *)(arg0 + 0x2DC)) == 0) {
+                t = r31->f28;
+                if (HyScreen_IsSphereVisible(t, HyCamera_GetViewMatrixPtr((void *)r31->f24), arg0->f2CC, arg0->f2DC) == 0) {
                     b30 = 1;
                 }
-                v[0] = *(f32 *)(arg0 + 0x2CC);
-                v[1] = *(f32 *)(arg0 + 0x2D0);
-                v[2] = *(f32 *)(arg0 + 0x2D4);
-                v[3] = *(f32 *)(arg0 + 0x2D8);
-                p = ((u8 *)gSlgWork->f50);
-                if (p != NULL) {
+                v[0] = arg0->f2CC[0];
+                v[1] = arg0->f2CC[1];
+                v[2] = arg0->f2CC[2];
+                v[3] = arg0->f2CC[3];
+                sd = gSlgWork->f50;
+                if (sd != NULL) {
                     t = gSlgFlag->f8 + 0xB0;
                     t = gSlgFlag->uw[t] & 0xF;
-                    p = *(u8 **)(p + 0x40) + t * 0x28;
+                    st = &sd->f40[t];
                 } else {
-                    p = (u8 *)NULL;
+                    st = 0;
                 }
-                d = 2.0f * *(f32 *)(arg0 + 0x264) + IzFAbs(*(f32 *)(arg0 + 0x258) - *(f32 *)(arg0 + 0x248));
-                v[4] = d * *(f32 *)(p + 0x20) + *(f32 *)(arg0 + 0x2DC);
-                t = *(s32 *)(r31 + 0x28);
-                if (HyScreen_IsSphereVisible(t, HyCamera_GetViewMatrixPtr(*(void **)(r31 + 0x24)), v, v[4]) == 0) {
+                d = 2.0f * arg0->f264 + IzFAbs(arg0->f258 - arg0->f248);
+                v[4] = d * st->f20 + arg0->f2DC;
+                t = r31->f28;
+                if (HyScreen_IsSphereVisible(t, HyCamera_GetViewMatrixPtr((void *)r31->f24), v, v[4]) == 0) {
                     b29 = 1;
                 }
             }
@@ -434,29 +441,29 @@ void fn_801B0EA0(u8 *arg0) {
     if (0.0f == fn_801BC04C(arg0)) {
         return;
     }
-    t = *(u32 *)(arg0 + 0xB0) | 0x800;
-    *(u32 *)(arg0 + 0xB0) = t;
+    t = arg0->fB0 | 0x800;
+    arg0->fB0 = t;
     if (t & 6) {
         return;
     }
-    if ((*(u32 *)(arg0 + 0xAC) & 1) && !(*(u32 *)(arg0 + 0x54) & 0x800) && !(t & 0x4000)) {
+    if ((arg0->fAC & 1) && !(arg0->f54 & 0x800) && !(t & 0x4000)) {
         return;
     }
     if (b30 == 0) {
-        *(u32 *)(arg0 + 0xB0) |= 0x400;
+        arg0->fB0 |= 0x400;
     }
     if (Actor_IsOne(arg0)) {
         return;
     }
-    if (*(volatile u32 *)(arg0 + 0xB0) & 0x20) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    if (*(volatile u32 *)&arg0->fB0 & 0x20) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         return;
     }
     if (!(gSlgWork->f60->f4 & 0x20000000)) {
-        *(u32 *)(arg0 + 0xB0) |= 0x40;
+        arg0->fB0 |= 0x40;
         return;
     }
     if (b29 == 0) {
-        *(u32 *)(arg0 + 0xB0) |= 0x1000;
+        arg0->fB0 |= 0x1000;
     }
 }
 
@@ -628,7 +635,7 @@ s32 SlgUnit_SetMdlNumber(S_Motion_SegApplyFloats_801B0EA0 *arg0, s32 arg1, s32 a
                         s32 offset;
                         if(seg->f0!=0) {
                             for(offset=0,i=0;offset<2;offset++,i+=4)
-                                Model_SetParam(*(u8**)seg,offset,*(f32*)(arg0->f238+i+0x3A8));
+                                Model_SetParam(seg->f0_m,offset,*(f32*)(arg0->f238+i+0x3A8));
                         }
                     }
                 }
@@ -838,9 +845,9 @@ i=0;if(count){matrix=arg0->f150;for(;i<count;i++){
  V4_CopyFloats(&test[0],&ray[0]);*(V4Words *)&t180 = V4_Add(&ray[0],&ray[1]);V4_CopyFloats(&test[1],&t180);
  object=arg0;
  for(j=0;j<arg0->f218;object=Shift801B(object,4),j++){
- stage=gSlgWork->f50;
- if(stage)entry=(T_fn_801B1B48_entry *)(stage->f20+gSlgFlag->f8*0x17C);else entry=0;
- if(entry){S8017_StageRec *rec=(S8017_StageRec *)entry;transform=rec->fD0;}else transform=0;
+ {T_lbl_8056FFBC_f50 *sd=gSlgWork->f50; S8017_StageRec *rec;
+ if(sd)rec=&sd->f20[gSlgFlag->f8];else rec=0;
+ if(rec){transform=rec->fD0;}else transform=0;}
  res=object->f1F0[0]->f3C;
  if(!res)collision=0;else if(!res->f3C)collision=0;
  else{IzRender_SetModelMtx(transform);collision=(S801B1B48_collision *)(IzCollCache_QuerySegment(res->f3C,test,(s32)arg4));}

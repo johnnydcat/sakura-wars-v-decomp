@@ -133,8 +133,11 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
     u8 p8C[0x1C]; \
     s32 fA8; \
     u8 pAC[0x17C]; \
-    u8 f228[0x18C]; \
-    u32 f3B4;
+    void *f228[99]; /* the unit table */ \
+    u32 f3B4; \
+    u8 p3B8[0x7F8]; \
+    s32 fBB0; /* the count of fBB4 */ \
+    union { struct T_fn_8011052C_sub *fBB4[99]; /* the units picked by SlgThinkGodExplode_Phase2 */ s32 fBB4_w[99]; };
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 extern const f32 lbl_805727B8;
 extern const f32 lbl_805727BC;
@@ -590,7 +593,7 @@ s32 SlgUnitTn2GodThinker_IsThinkEnabled(s32 arg0, s32 arg1) {
         }
         found = 0;
         count = gSlgWork->f3B4;
-        p = (void **) (gSlgWork->f228);
+        p = gSlgWork->f228;
         for (i = 0; i < count; i++) {
             obj = (T_fn_801101E0_obj *)p[i];
             if (obj->f454 == 1) {
@@ -716,10 +719,6 @@ typedef struct T_fn_8011052C_x1B58 {
     u8 pad0[0xB0];
     u32 fB0;
 } T_fn_8011052C_x1B58;
-typedef struct T_fn_8011052C_manager {
-    u8 p0[0xBB4];
-    u8 fBB4;
-} T_fn_8011052C_manager;
 void SlgThinkGodExplode_Phase2(SlgThinkGodExplode *arg0) {
     extern T_lbl_8056FF40 *gSlgPadSys;
     extern T_lbl_8056FFC8 *gSlgRoot;
@@ -749,7 +748,7 @@ void SlgThinkGodExplode_Phase2(SlgThinkGodExplode *arg0) {
     u32 index;
     void *table;
     void *entry;
-    T_fn_8011052C_manager *manager;
+    T_lbl_8056FFBC *manager;
     UnkSelectionOwner *e3;
 
     switch (arg0->f34) {
@@ -777,13 +776,13 @@ void SlgThinkGodExplode_Phase2(SlgThinkGodExplode *arg0) {
         if (arg0->f38 > lbl_805727B8) break;
         arg0->f34++;
     case 2: {
-        manager = (T_fn_8011052C_manager *)((void *)gSlgWork);
-        count = (s32 *)(&manager->fBB4);
+        manager = gSlgWork;
+        count = manager->fBB4_w; /* then --count = &manager->fBB0 (the target derives the count slot from the list) */
         *--count = 0;
-        list = (T_fn_8011052C_sub **)manager;
-        list += 0x2ED;
+        list = &manager->fBB4[1]; /* &fBB4[1] then list--: a form CSE does not merge with count */
+        list--;
         n = gSlgWork->f3B4;
-        src = (void **)gSlgWork->f228;
+        src = gSlgWork->f228;
         for (i = 0; i < n; i++) {
             sub = (T_fn_8011052C_sub *)(*src);
             sub->fA4 &= ~0x01000000;
@@ -833,7 +832,7 @@ void SlgThinkGodExplode_Phase2(SlgThinkGodExplode *arg0) {
                     arg0->f40++;
                 }
                 ((Obj80406E20V *)arg0->f2C)->m801BE0F0(0x1B);
-                manager=(T_fn_8011052C_manager *)((void*)gSlgMain);
+                manager=gSlgMain;
                 if ((manager != NULL ? gSlgMain->fA8 : 0) != 0) {
                     SlgVoiceMan_Stop(manager != NULL ? gSlgMain->fA8 : 0, arg0->f2C_p->f238_p->f5EC);
                 }
@@ -1011,11 +1010,11 @@ void SlgUnitTn2God_dtorThunk(s32 arg0, s32 arg1) {
 
 void SlgUnitTn2GodStateGenerate_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitTn2GodStateGenerate_dtor(T_fn_80110F48_arg0 *, s32);
-    SlgUnitTn2GodStateGenerate_dtor((T_fn_80110F48_arg0 *)((void *)(arg0 - 0x34)), arg1);
+    SlgUnitTn2GodStateGenerate_dtor((T_fn_80110F48_arg0 *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgThinkGodExplode_dtorThunk(s32 arg0) {
-    ((void *(*)(s32))SlgThinkGodExplode_dtor)(arg0 - 0x14);
+    ((void *(*)(s32))SlgThinkGodExplode_dtor)(arg0 - offsetof(SlgThinkGodExplode, f14));
 }
 
 void SlgUnitTn2GodThinker_dtorThunk(s32 arg0, s32 arg1) {

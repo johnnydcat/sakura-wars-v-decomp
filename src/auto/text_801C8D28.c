@@ -771,7 +771,7 @@ void fn_801CAC58(SlgFreeCursorUnit *arg0) {
     arg0->fB0 |= 0x40;
 }
 
-s32 fn_801CAD48(s32 arg0, struct V4 *arg1, struct V4 *arg2, struct V4 *arg3, M2C_UNK arg4);
+s32 fn_801CAD48(struct SlgFreeCursorUnit *arg0, struct V4 *arg1, struct V4 *arg2, struct V4 *arg3, M2C_UNK arg4);
 
 typedef struct V_fn_801CAD48_item {
     u8 p0[0x54];
@@ -799,7 +799,7 @@ typedef struct V_fn_801CAD48_fn_801C1198_void_arg0 {
     u8 p0[0x20];
     f32 f20;
 } V_fn_801CAD48_fn_801C1198_void_arg0;
-s32 fn_801CAD48(s32 arg0, struct V4 *arg1, struct V4 *arg2, struct V4 *arg3, M2C_UNK arg4) {
+s32 fn_801CAD48(SlgFreeCursorUnit *arg0, struct V4 *arg1, struct V4 *arg2, struct V4 *arg3, M2C_UNK arg4) {
 void SlgCollisionObj_ctor(void*,s32);M2C_UNK SlgCollisionObj_ctor2(void*,s32);void fn_80175364(void*,s32);void CollCalcBounds(void*,void*);
 s32 SlgCollision_QueryInField(void*,s32,void*,void*,void*,s32);
 M2C_UNK IzPointSegmentDistance(void*,void*,void*);M2C_UNK IzVec_Cross(f32*,void*,void*);M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);
@@ -810,8 +810,7 @@ extern f32 lbl_805738BC;
 extern f32 lbl_805738C0;
 extern f32 lbl_805738C8;
 extern f32 lbl_805738E8;
-extern const f32 lbl_805738B8; SlgFreeCursorUnit *self = (SlgFreeCursorUnit *)arg0;
-    SlgUnitTn2 *obj0 = (SlgUnitTn2 *)arg0;
+extern const f32 lbl_805738B8; SlgFreeCursorUnit *self = arg0;
 typedef struct { union { struct Quat p; struct V4 pv; }; f32 h; } Box0;
 typedef struct { union { struct Quat p; struct V4 pv; }; union { struct Quat q; struct V4 qv; }; f32 h; } Box1;
 typedef union { Box0 b0; Box1 b1; struct { u8 p0[0x40]; s32 kind; } k; } CollShape; /* kind 0: Box0, 1: Box1 (f40) */
@@ -836,7 +835,7 @@ f32 bx,bm,bz;
 f32 z,m,one,half;
 
 self->f4C8=-1;
-mode=SlgUnit_GetFieldData((void*)arg0)->f0;
+mode=SlgUnit_GetFieldData(arg0)->f0;
 if((u32)(mode-1) > 1) {
 if(mode==0) {
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
@@ -849,8 +848,8 @@ gSlgWork->f60->fF4&=~16;
 fn_80175364(flags,1);if(!(self->f54&2))flags[0]|=0x80;
 SlgCollisionObj_ctor(&obj,0);obj.f80=self->f90;value=obj.f80;if(obj.f82<0)obj.f82=value;
 *(struct Quat *)&obj=*(struct Quat *)&ray.pos;*(struct Quat *)&obj.f10=*(struct Quat *)&ray.step;obj.f40=4;CollCalcBounds(obj.f4C,&obj);
-id=obj0->f454;world=gSlgWork->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(CollResult *)SlgCollision_QueryInField(world,id,&obj,sub,flags,1);
-if(!result){ray.step.y=-ray.step.y;*(struct Quat *)&obj=*(struct Quat *)&ray.pos;*(struct Quat *)&obj.f10=*(struct Quat *)&ray.step;obj.f40=4;CollCalcBounds(obj.f4C,&obj);id=obj0->f454;world=gSlgWork->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(CollResult *)SlgCollision_QueryInField(world,id,&obj,sub,flags,1);if(!result){SlgCollisionObj_ctor2(&obj,-1);return 0;}}
+id=self->f454;world=gSlgWork->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(CollResult *)SlgCollision_QueryInField(world,id,&obj,sub,flags,1);
+if(!result){ray.step.y=-ray.step.y;*(struct Quat *)&obj=*(struct Quat *)&ray.pos;*(struct Quat *)&obj.f10=*(struct Quat *)&ray.step;obj.f40=4;CollCalcBounds(obj.f4C,&obj);id=self->f454;world=gSlgWork->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(CollResult *)SlgCollision_QueryInField(world,id,&obj,sub,flags,1);if(!result){SlgCollisionObj_ctor2(&obj,-1);return 0;}}
 shape=result->f78;
 if(shape->k.kind==0){
 s0.p=shape->b0.p;s0.h=shape->b0.h;
@@ -867,7 +866,7 @@ out.x=bx;out.y=bm;out.z=bz;out.w=lbl_805738C0;
 }else{
 out.x=result->pos.x;out.y=result->pos.y;out.z=result->pos.z;out.w=result->pos.w;
 }
-SlgUnit_UpdateTransform((void*)arg0);
+SlgUnit_UpdateTransform(arg0);
 count=gSlgWork->f3B4;list=&gSlgWork->f228;
 half=lbl_805738B8;one=lbl_805738C0;
 for(i=0;i<count;list++,i++){
@@ -892,24 +891,24 @@ if(cand.y>out.y){out.y=cand.y;self->f4C8=item->f90;}
 V4_CopyFloats(arg1,&out);
 SlgCollisionObj_ctor2(&obj,-1);}
 } else {
-IzPointSegmentDistance(&center,arg1,&SlgUnit_GetFieldData((void*)arg0)->f70);
+IzPointSegmentDistance(&center,arg1,&SlgUnit_GetFieldData(arg0)->f70);
 d=V4_Sub((arg1),&center);
-resource=&SlgUnit_GetFieldData((void*)arg0)->f80;IzVec_Cross((f32*)&delta,resource,&d);
-resource=&SlgUnit_GetFieldData((void*)arg0)->f80;IzVec_Cross((f32*)&dir,&delta,resource);
+resource=&SlgUnit_GetFieldData(arg0)->f80;IzVec_Cross((f32*)&delta,resource,&d);
+resource=&SlgUnit_GetFieldData(arg0)->f80;IzVec_Cross((f32*)&dir,&delta,resource);
 e=V4_NegateXYZ(&dir);V4_CopyFloats(&dir,&e);
 IzVec_Normalize((struct Quat*)&dir,(struct Quat*)&dir);
-f=V4_Scale(&dir,fn_801C1198((void*)arg0)->f20);
+f=V4_Scale(&dir,fn_801C1198(arg0)->f20);
 g=V4_Sub((&center),&f);V4_CopyFloats(arg1,&g);
 }
 if(arg2){arg2->x=center.x;arg2->y=center.y;arg2->z=center.z;arg2->w=center.w;}
 if(lbl_805738BC==dir.x && lbl_805738BC==dir.y && lbl_805738BC==dir.z){if(self->f94==0x4E3A)dir.x=lbl_805738C0;else dir.z=lbl_805738C8;}
 if(arg3){arg3->x=dir.x;arg3->y=dir.y;arg3->z=dir.z;arg3->w=dir.w;}
 if(arg4){
-if(SlgUnit_GetFieldData((void*)arg0)->f0!=2){
+if(SlgUnit_GetFieldData(arg0)->f0!=2){
 IzMtx_Identity(arg4);IzMtx_SetTrans(arg4,arg1);
 GnuVecToAngles(angles,dir.x,dir.y,dir.z);IzMtx_CopyRotZYX(arg4,arg4,angles[0],angles[1],angles[2]);
 }else {
-resource=&SlgUnit_GetFieldData((void*)arg0)->f80;IzVec_Normalize((struct Quat*)&axis,(struct Quat*)(resource));
+resource=&SlgUnit_GetFieldData(arg0)->f80;IzVec_Normalize((struct Quat*)&axis,(struct Quat*)(resource));
 other=V4_NegateXYZ(&axis);V4_CopyFloats(&axis,&other);
 IzVec_Cross((f32*)&cross,&dir,&axis);
 SlgMtxMakeFromAxes(arg4,(s32)&axis,(s32)&cross,(s32)&dir,arg1);

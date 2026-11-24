@@ -85,7 +85,9 @@ typedef struct SlgUnitDianaStateAtkNormal {
         Obj80406E20V *f88_a[6]; /* the six effects */
     };
     s32 fA0;
-    u8 fA4[0x118];
+    f32 fA4[5][12]; /* a matrix per effect */
+    f32 f194[5]; /* per-effect height offset */
+    f32 f1A8[5]; /* and its speed */
     s32 f1BC;
     s32 f1C0;
 } SlgUnitDianaStateAtkNormal;
@@ -550,11 +552,6 @@ void SlgUnitDianaStateAtkNormal_Kill(SlgUnitDianaStateAtkNormal *arg0) {
     SlgUnitStateAtkNormal_Kill(arg0);
 }
 
-typedef struct T_fn_8011B878_p {
-    u8 p0[0x4];
-    u8 f4[0x84];
-    void *f88;
-} T_fn_8011B878_p;
 
 typedef struct T_fn_8011B878_obj {
     u8 pad0[0x4];
@@ -565,13 +562,7 @@ typedef struct T_fn_8011B878_obj {
 
 } T_fn_8011B878_obj;
 
-typedef struct T_fn_8011B878_values {
-    u8 p0[0x4];
-    u8 f4[0x190];
-    f32 f194;
-    u8 p198[0x10];
-    f32 f1A8;
-} T_fn_8011B878_values;
+
 void SlgUnitDianaStateAtkNormal_Phase1Pre(SlgUnitDianaStateAtkNormal *arg0) {
 void *HyObject_GetNodeMatrixPtr(s32,s32);
 M2C_UNK IzMtx_Concat(void*,void*,void*);
@@ -582,19 +573,19 @@ M2C_UNK SlgUnit_SetMotion(void*,s32);
 u8 matrix[0x30]; f32 vec[4];
 void *bone; S_ActorSubResFDC48_8011B450 *owner; T_fn_8011B878_obj *obj; GnuMdlInfo *table; GnuMdlInfo_entry *entry; S8011B878_item *item;
 s32 id;
-T_fn_8011B878_values *values;
-u8 *mat;
+SlgUnitDianaStateAtkNormal *values;
+f32 (*mat)[12];
 s32 i;
-u8 *mat2;
-T_fn_8011B878_p *p;
+f32 (*mat2)[12];
+SlgUnitDianaStateAtkNormal *p;
 s32 j; u32 index;
-p=(T_fn_8011B878_p *)((u8*)arg0);
-for(i=0;i<6;i++,p = (T_fn_8011B878_p *)((u8 *)p->f4)) {
-obj=(T_fn_8011B878_obj *)(p->f88);
+p=arg0;
+for(i=0;i<6;i++,p = (SlgUnitDianaStateAtkNormal *)((Obj80406E20V **)p + 1)) { /* the owner shifted by i slots: p->f88_a[0] is f88_a[i] */
+obj=(T_fn_8011B878_obj *)(p->f88_a[0]);
 if(obj && (obj->f4&0x08000000)) {
 if(obj) {
 ((Obj80406E20V*)obj)->m800074F8();
-p->f88=NULL;
+p->f88_a[0]=0;
 }
 }
 }
@@ -602,21 +593,21 @@ bone=HyObject_GetNodeMatrixPtr(arg0->fA0,1);
 obj=(T_fn_8011B878_obj *)arg0->f4C;
 SlgUnit_UpdateTransform(obj);
 IzMtx_Concat(matrix,obj->f150,bone);
-mat=arg0->fA4; values=(T_fn_8011B878_values *)((u8*)arg0); mat2=mat;
+mat=arg0->fA4; values=arg0; mat2=mat;
 j=0; id=0x2710; do {
 obj=(T_fn_8011B878_obj *)SlgUnit_FindFirstAbk((s32)arg0->f4C,id);
 if(obj) {
 vec[2]=lbl_805728E8; vec[1]=lbl_805728E8; vec[0]=lbl_805728E8; vec[3]=lbl_805728F0;
 IzMtx_MultVec(vec,matrix,vec);
-vec[1]+=values->f194;
+vec[1]+=values->f194[0];
 IzMtx_Identity(mat);
 IzMtx_CopyTranslate(mat,mat,vec);
 IzMtx_Copy(obj->f114,mat2);
 obj->fE8|=2;
-values->f194+=values->f1A8;
-values->f1A8+=lbl_805728F4;
+values->f194[0]+=values->f1A8[0];
+values->f1A8[0]+=lbl_805728F4;
 }
-j++; id+=10; values = (T_fn_8011B878_values *)((u8 *)values->f4); mat+=0x30; mat2+=0x30;
+j++; id+=10; values = (SlgUnitDianaStateAtkNormal *)((f32 *)values + 1); mat++; mat2++; /* values: the owner shifted by j floats */
 } while(j<5);
 if(arg0->f60==4) {
 if(++arg0->f1BC>75 && arg0->f1C0==0) {
@@ -707,7 +698,7 @@ SlgUnitDianaStateAtkNormal_GetTargetOffset((s32)self,&directionA);
 self->f4C->fF0=IzAtan2Idx(directionA.x,directionA.z);
 effect=(SlgUnitShot *)self->f4C;effect->fA4_1|=0x2000000;effect->fB0|=0x40;
 IzIRand(5);
-a=lbl_805728E8;slot=(SlgUnitDianaStateAtkNormal *)((u8*)self);n=gSlgWork->fBB0;actors=(void **)&gSlgWork->fBB4;
+a=lbl_805728E8;slot=self;n=gSlgWork->fBB0;actors=gSlgWork->f64_s.fB50;
 d=lbl_80572910;c=lbl_80572908;i=0;e=lbl_8057290C;f=lbl_80572904;b=lbl_805728F8;h=lbl_805728FC;g=lbl_80572900;
 do {
 descriptors[0].animation=GetActorAnimationA9B8(self->f4C,0x45,i);
@@ -722,7 +713,7 @@ effect=(SlgUnitShot *)(slot->f88);effect->f100=0x13;effect->f108=0;
 SlgUnitShot_ScatterTarget(slot->f88,lbl_80572914);
 effect=(SlgUnitShot *)(slot->f88);i++;effect->f50|=4;
 slot->f88->f50|=8;
-effect=(SlgUnitShot *)(slot->f88);slot = (SlgUnitDianaStateAtkNormal *)((u8 *)slot->f4);effect->f104=0xb;
+effect=(SlgUnitShot *)(slot->f88);slot = (SlgUnitDianaStateAtkNormal *)((Obj80406E20V **)slot + 1); /* the owner shifted by i slots: slot->f88 is f88_a[i] */effect->f104=0xb;
 }while(i<4);
 descriptors[0].animation=GetActorAnimationA9B8(self->f4C,0x45,4);
 descriptors[0].effect=GetActorEffectId17888(self->f4C,0x43,5);
@@ -751,7 +742,7 @@ SlgUnit_DeleteAbk((s32)self->f4C,0x2710);SlgUnit_DeleteAbk((s32)self->f4C,0x271a
 SlgUnitDianaStateAtkNormal_GetTargetOffset((s32)self,&directionB);self->f4C->fF0=IzAtan2Idx(-directionB.x,-directionB.z);
 effect2=(SlgUnitShot *)self->f4C;effect2->fA4_1|=0x2000000;effect2->fB0|=0x40;
 total=self->f60+1;IzIRand(total);
-a2=lbl_80572924;slot2=(SlgUnitDianaStateAtkNormal *)((u8*)self);n2=gSlgWork->fBB0;actors2=(void **)&gSlgWork->fBB4;
+a2=lbl_80572924;slot2=self;n2=gSlgWork->fBB0;actors2=gSlgWork->f64_s.fB50;
 b2=lbl_80572934;i2=0;c2=lbl_80572930;d2=lbl_8057292C;e2=lbl_80572928;f2=lbl_805728FC;
 for(;i2<total;){
 desc2.animation=GetActorAnimationA9B8(self->f4C,0x45,i2);desc2.effect=GetActorEffectId17888(self->f4C,0x43,5);
@@ -765,7 +756,7 @@ effect2=slot2->f88;effect2->f100=i2+0xf;effect2->f108=0;
 resource=GetActorEffectId17888(self->f4C,0x44,2);slot2->f88->fFC=resource;
 SlgUnitShot_ScatterTarget(slot2->f88,lbl_80572914);
 effect2=slot2->f88;i2++;effect2->f50|=4;slot2->f88->f50|=8;
-effect2=slot2->f88;slot2 = (SlgUnitDianaStateAtkNormal *)((u8 *)&slot2->f4);effect2->f104=0xb;
+effect2=slot2->f88;slot2 = (SlgUnitDianaStateAtkNormal *)((Obj80406E20V **)slot2 + 1);effect2->f104=0xb;
 }
 fn_801B4100((s32)self->f4C,0x16,0x190);fn_801B4100((s32)self->f4C,0x16,0x1a4);fn_801B4074((s32)self->f4C,0x16,0x1c2,1);
 actors2=gSlgWork->fD40;if(actors2)lead=(S8011BAE4_lead *)(*actors2);else lead=0;

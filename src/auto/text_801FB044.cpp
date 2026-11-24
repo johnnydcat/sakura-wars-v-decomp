@@ -239,7 +239,7 @@ state2:
 if(!(arg0->f38->f4&0x20000000))return;
 p=arg0->f94;if(p&&(*(u32*)p&0x80000000))return;
 if(!AbkData_IsResourceReady(arg0->f94,GnuChunk_GetChild(arg0->f90->f48,2),1))return;
-for(i=0,cursor=arg0;i<21;i++,cursor=(AmvWorld *)(&cursor->f4)){
+for(i=0,cursor=arg0;i<21;i++,cursor=(AmvWorld *)((T_Obj80409D10_3C **)cursor+1)){ /* the world shifted by i slots: f3C is slot i */
 obj=(GnuSpriteParts *)GnkNew(0x134);if(obj)obj=(GnuSpriteParts *)GnuSpriteParts_ctor(obj,arg0->f38);
 cursor->f3C=(T_Obj80409D10_3C *)obj;obj->fF0|=0x1000;
 }
@@ -327,41 +327,32 @@ s32 AmvWorld_IsAnimEnd(S801FB884 *arg0) {
     return temp_r3->f118 >= end - 2.0f;
 }
 
-typedef struct T801FB8AC_p {
-    u8 p0[0x4];
-    u8 f4[0x48];
-    struct GnuSpriteParts *f4C;
-    u8 p50[0x10];
-    struct GnuSpriteParts *f60;
-    u8 p64[0x10];
-    struct GnuSpriteParts *f74;
-} T801FB8AC_p;
 void fn_801FB8AC(AmvWorld *arg0) {
 M2C_UNK GnuSpriteParts_SetAction(void*,s32); void GnuParts_SetParent(void*,void*);
 void fn_801FC23C(Holder801F*,s32,s32,s32,s32,s32);
 T_AmvWorld_Phase2Pre_e_2 *MrsGetUnit(s32); void AmvCTron_SetOpen(s32,s32); void AmvCTron_SetPriority(s32,s32);
  
 s32 codes[5],other[5];s32 a,b,c,d,e,f,g,h,j,k,l,m;
-s32 *bits;T801FB8AC_p *p;s32 *cp,*op; s32 anim,i,result;u32 swapped;f32 speed; Holder801F *obj = (Holder801F *)arg0;
+s32 *bits;Holder801F *p;s32 *cp,*op; s32 anim,i,result;u32 swapped;f32 speed; Holder801F *obj = (Holder801F *)arg0;
 GnuSpriteParts_SetAction(arg0->f3C,0);
 arg0->f3C->fE8=0x97;
 arg0->f3C->f128|=0x8000;
 arg0->f3C->f128|=0x4000;
 a=0x574D4141;codes[0]=__lwbrx(&a,0);b=0x574D4142;codes[1]=__lwbrx(&b,0);c=0x574D4143;codes[2]=__lwbrx(&c,0);d=0x574D4144;codes[3]=__lwbrx(&d,0);e=0x574D4145;codes[4]=__lwbrx(&e,0);
 f=0x574D4147;other[0]=__lwbrx(&f,0);g=0x574D4148;other[1]=__lwbrx(&g,0);h=0x574D4149;other[2]=__lwbrx(&h,0);j=0x574D414A;other[3]=__lwbrx(&j,0);k=0x574D414B;other[4]=__lwbrx(&k,0);
-p=(T801FB8AC_p *)((u8 *)arg0);speed=1.0f;bits=lbl_80409CFC;cp=codes;op=other;i=0;anim=3;
+p=obj;speed=1.0f;bits=lbl_80409CFC;cp=codes;op=other;i=0;anim=3;
 do{
 if(arg0->fB4&(1<<*bits)){
-GnuSpriteParts_SetAction(p->f74,14);
-p->f74->fE8=0x99;
-p->f74->f128|=0x8000;
-p->f74->f11C=speed;
-p->f74->f128|=0x4000;
+GnuSpriteParts_SetAction(p->items[14],14);
+p->items[14]->fE8=0x99;
+p->items[14]->f128|=0x8000;
+p->items[14]->f11C=speed;
+p->items[14]->f128|=0x4000;
 fn_801FC23C(obj,0,*cp,i+14,0,-1);fn_801FC23C(obj,1,*op,i+4,1,0x9B);fn_801FC23C(obj,1,*op,i+9,1,0x9C);
-GnuSpriteParts_SetAction(p->f60,anim);p->f60->f11C=speed;
-GnuSpriteParts_SetAction(p->f4C,2);p->f4C->f11C=speed;op++;
+GnuSpriteParts_SetAction(p->items[9],anim);p->items[9]->f11C=speed;
+GnuSpriteParts_SetAction(p->items[4],2);p->items[4]->f11C=speed;op++;
 }
-i++;bits++;p = (T801FB8AC_p *)((u8 *)p->f4);cp++;anim+=2;
+i++;bits++;p = (Holder801F *)((GnuSpriteParts **)p + 1); /* the holder shifted by i slots */cp++;anim+=2;
 }while(i<5);
 GnuSpriteParts_SetAction(arg0->f88,15);arg0->f88->f11C=1.0f;obj->items[19]->fE8=0x98;arg0->f88->f128|=0x4000;
 GnuSpriteParts_SetAction(arg0->f8C,19);arg0->f8C->f11C=1.0f;obj->items[20]->fE8=0x9D;arg0->f8C->f128|=0x4000;
@@ -435,22 +426,22 @@ void fn_801FBEF8(AmvWorld *arg0) {
  
  f32 matrix[12], pos[4], delta[4];
  s32 obj, anim;
- T801FB8AC_p *p;
+ Holder801F *p;
  s32 i;
  f32 time; Holder801F *self = (Holder801F *)arg0;
  obj=arg0->f38->f48;
  time=HySprite_GetAnimEndOf(obj,1);
  GnuSpriteParts_SetFrame(arg0->f40,time);
- p=(T801FB8AC_p *)((u8 *)arg0); i=0; anim=3;
+ p=self; i=0; anim=3;
  do {
  if(i!=arg0->fA4) {
- GnuSpriteParts_SetAction(p->f60,anim);
- p->f60->fE8=0x9C;
- GnuSpriteParts_SetAction(p->f4C,2);
- p->f4C->f128&=0x7FFF;
- GnuSpriteParts_SetAction(p->f74,14);
+ GnuSpriteParts_SetAction(p->items[9],anim);
+ p->items[9]->fE8=0x9C;
+ GnuSpriteParts_SetAction(p->items[4],2);
+ p->items[4]->f128&=0x7FFF;
+ GnuSpriteParts_SetAction(p->items[14],14);
  }
- i++;anim+=2;p = (T801FB8AC_p *)((u8 *)&p->f4);
+ i++;anim+=2;p = (Holder801F *)((GnuSpriteParts **)p + 1); /* the holder shifted by i slots */
  }while(i<5);
  GnuSpriteParts_SetAction(self->items[arg0->fA4+9],arg0->fA4*2+4);
  self->items[arg0->fA4+9]->fE8=0x9C;

@@ -1,6 +1,8 @@
 /* Functions from 0x8018C9F0 to 0x8018D934, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameState.h"
+#include "cls/GameGlobals.h"
+#include "local/offsetof.h"
 #include "cls/SlgUnitChar10002StateAtkNormal.h"
 
 #include "ActorSpawnVt.h"
@@ -22,26 +24,13 @@ void SlgUnit_SavePosition(SlgFreeCursorUnit *);
 typedef struct R_fn_800A6B60 { R_fn_800A6B60_MEMBERS } R_fn_800A6B60;
 #include "cls/SlgHsl.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct Obj803FF070_f80 Obj803FF070_f80;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_8018C9F0_other T_fn_8018C9F0_other;
 typedef struct T_fn_8018D578_p T_fn_8018D578_p;
-typedef struct T_lbl_8056FFBC {
-    u8 p0[0x50];
-    struct SlgFreeCursorUnit *f50;
-    u8 p54[0x10];
-    struct SlgGarden *f64;
-    u8 p68[0x1C0];
-    u8 f228[0x18C];
-    u32 f3B4;
-    u8 p3B8[0x7F8];
-    u32 fBB0;
-    void *fBB4;
-} T_lbl_8056FFBC;
+struct T_lbl_8056FFBC_f50 { u8 p0[0xAC]; f32 fAC; u8 pB0[0x134]; s32 f1E4; }; /* the stage data (gSlgWork->f50) */
 #define T_lbl_8056FF40_MEMBERS \
     u8 p0[0x78]; \
     u64 f78; \
@@ -53,10 +42,6 @@ struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define Obj803FF070_f80_MEMBERS \
-    s32 f0; \
-    f32 f4;
-struct Obj803FF070_f80 { Obj803FF070_f80_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x88]; \
     void *f88; \
@@ -156,12 +141,12 @@ extern void *SlgUnitStateAtkNormal_vtbl[];
 
 extern T_lbl_8056FF68 *gSlgFlag;
 extern s32 lbl_8056FF6C;
-T_fn_8018C9F0_other *other; void **list; u32 count,i; Obj80406E20V *actor; SlgFreeCursorUnit *p; s32 value; f32 zero; u8 *vtable;
+T_fn_8018C9F0_other *other; void **list; u32 count,i; Obj80406E20V *actor; SlgFreeCursorUnit *p; s32 value; f32 zero; void **vtable;
 SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4);
-vtable=((u8 *)SlgUnitStateAtkNormal_vtbl);
+vtable=SlgUnitStateAtkNormal_vtbl;
 zero=0.0f;
 arg0->f10 = vtable;
-arg0->f34.f0 = vtable+0x38;
+arg0->f34.f0 = &vtable[14];
 arg0->f0 = 0x4E4B5441;
 arg0->f60=0;
 arg0->f64=zero;
@@ -175,7 +160,7 @@ arg0->f84=0;
 p=(SlgFreeCursorUnit *)ScrSystem_Get(); p->f18|=0x0EF08000;
 if(!gSlgFlag->f284) {
 count=gSlgWork->f3B4;
-list=(void **)gSlgWork->f228;
+list=gSlgWork->f64_s.f1C4;
 for(i=0;i<count;list++,i++) {
 actor=(Obj80406E20V *)(*list);
 other=(T_fn_8018C9F0_other *)actor->m801A8EBC();
@@ -189,8 +174,8 @@ arg0->f78 = (s32)actor; break;
 }
 }
 }
-p=gSlgWork->f50;
-if(p==NULL) value=0; else value=p->f1E4;
+{T_lbl_8056FFBC_f50 *stage=gSlgWork->f50;
+if(stage==NULL) value=0; else value=stage->f1E4;}
 p=arg0->f4C;
 p->fA0+=value;
 SlgUnit_SavePosition(arg0->f4C);
@@ -205,7 +190,7 @@ return arg0;
 actor=(Obj80406E20V *)arg0->f4C;
 if(actor->fA4&0x80000000) actor->m8019A3D0(16);
 value=gSlgFlag->f284;
-if(value) SlgUnit_RequestState(SlgUnits_FindByCharId((u8*)&gSlgWork->f64,value,0),0x17,0,0,1,0.0f);
+if(value) SlgUnit_RequestState(SlgUnits_FindByCharId(&gSlgWork->f64_s,value,0),0x17,0,0,1,0.0f);
 return arg0;
 }
 
@@ -268,7 +253,7 @@ if(arg0->f7C==0) {
 p=(SlgUnit *)arg0->f4C;
 Actor_v18((Obj80406E20V *)p,14);
 }
-if(gSlgFlag->f284) SlgUnit_RequestState(SlgUnits_FindByCharId((u8*)&gSlgWork->f64,gSlgFlag->f284,0),2,0,0,1,0.0f);
+if(gSlgFlag->f284) SlgUnit_RequestState(SlgUnits_FindByCharId(&gSlgWork->f64_s,gSlgFlag->f284,0),2,0,0,1,0.0f);
 }
 q=arg0->f80;
 if(q) {
@@ -277,10 +262,6 @@ if((mgr?gSlgMain->fA8:0)) SlgVoiceMan_Stop(mgr?gSlgMain->fA8:0,*q);
 }
 }
 
-typedef struct T_fn_8018CEA4_f50 {
-    u8 pad0[0xAC];
-    f32 fAC;
-} T_fn_8018CEA4_f50;
 
 
 typedef struct T_fn_8018CEA4_tbl {
@@ -294,7 +275,7 @@ void SlgUnitStateAtkNormal_Phase1Pre(SlgUnitStateAtkNormal *arg0) {
     s32 fn_801C128C(void *);
     M2C_UNK fn_801BFED8(void *, s32);
     void SlgUnitSys_UnholdDamage(void *);
-    f32 GnuValue_GetFloat(s32);
+    f32 GnuValue_GetFloat(void *);
     M2C_UNK fn_801B43D8(void *, s32);
     void SlgUnitStateBase_RequestState(void *);
     M2C_UNK SlgGarden_FindUnitEntry(void *, s32);
@@ -377,7 +358,7 @@ void SlgUnitStateAtkNormal_Phase1Pre(SlgUnitStateAtkNormal *arg0) {
             if (ok != 0) {
                 if (arg0->f84 == 0 && arg0->f4C->f94 >= 100 && arg0->f4C->f94 <= 115) {
                     arg0->f84 = 1;
-                    arg0->f68 += GnuValue_GetFloat(arg0->f4C->f238 + 0x7AC);
+                    arg0->f68 += GnuValue_GetFloat(arg0->f4C->f238_p->f7AC);
                     return;
                 }
             finish:
@@ -395,7 +376,7 @@ void SlgUnitStateAtkNormal_Phase1Pre(SlgUnitStateAtkNormal *arg0) {
                 && fn_801C128C(arg0->f4C) == 0 && arg0->f74 == 0
                 && 0.0f != arg0->f64
                 && ((VtStageUnit *)arg0->f4C)->v20(1, 1) != 0
-                && arg0->f64 >= ((T_fn_8018CEA4_f50 *)gSlgWork->f50)->fAC) {
+                && arg0->f64 >= gSlgWork->f50->fAC) {
                 if (!(arg0->f48 & 0x11)) {
                     ((VtStageUnit *)arg0->f4C)->v2D(arg0->f60 + 10);
                 }
@@ -415,7 +396,7 @@ void SlgUnitStateAtkNormal_Phase1Pre(SlgUnitStateAtkNormal *arg0) {
     unit = arg0->f4C;
     if (unit->fAC & 4) {
         key = unit->f94 + 50000;
-        tbl = (T_fn_8018CEA4_tbl *)SlgGarden_FindUnitEntry(gSlgWork->f64, key);
+        tbl = (T_fn_8018CEA4_tbl *)SlgGarden_FindUnitEntry(gSlgWork->f64_s.f0, key);
         if (tbl != 0) {
             arg0->f68 = (tbl->f32C[arg0->f60]);
         }
@@ -500,7 +481,7 @@ s32 mode,enabled,check,id; f32 scale,amount;
 if(!(arg0->f48&0x21)){
 world=gSlgWork;
 count=world->fBB0;
-list=&world->fBB4;
+list=world->f64_s.fB50;
 manager=gSlgMain?((s32)gSlgMain->f88):0;
 if(manager){
 owner=arg0->f4C;
@@ -548,40 +529,40 @@ void SlgUnitStateAtkNormal_PlayVoice(SlgUnitStateAtkNormal *self) {
     f32 IzFRand(s32);
     extern T_lbl_8056FF88 *gSlgMain;
     
-    Obj803FF070_f80 *b;
-    Obj803FF070_f80 *a;
-    u8 *data;
+    S801A67E0_f238_snd *b;
+    S801A67E0_f238_snd *a;
+    S801A67E0_f238 *data;
     SlgFreeCursorUnit *obj;
     s32 first,second;
     unsigned mode;
-    Obj803FF070_f80 *old;
-    Obj803FF070_f80 *selected;
-    selected=(Obj803FF070_f80 *)0;
+    S801A67E0_f238_snd *old;
+    S801A67E0_f238_snd *selected;
+    selected=(S801A67E0_f238_snd *)0;
     obj=self->f4C;
-    data=(u8 *)obj->f238;
+    data=obj->f238_p;
     if (!(obj->fAC&4)) {
         mode=(u32)self->f60;
         if (mode==0) goto zero; /* goto ladder: a switch compiles to a different compare sequence */
         if (mode==2) goto two;
         if (mode==4) goto four;
         goto chosen;
-        zero: selected=(Obj803FF070_f80 *)(data+0x554); goto chosen;
+        zero: selected=&data->f554[0]; goto chosen;
         two: first=1; second=2; goto choose;
         four: first=3; second=4;
         {
         choose:
-            a=(Obj803FF070_f80 *)(data+first*8+0x554);
-            b=(Obj803FF070_f80 *)(data+second*8+0x554);
+            a=&data->f554[first];
+            b=&data->f554[second];
             if (a->f0>=0) {
                 if (b->f0>=0) {
-                    a=(Obj803FF070_f80 *)(((f32 (*)(f32))IzFRand)(1.0f)<0.5f ? a:(void *)b);
+                    a=(S801A67E0_f238_snd *)(((f32 (*)(f32))IzFRand)(1.0f)<0.5f ? a:(void *)b);
                     selected=a;
                 } else selected=a;
             } else if (b->f0>=0) selected=b;
         }
         chosen:
         if (selected) {
-            old=(Obj803FF070_f80 *)self->f80;
+            old=(S801A67E0_f238_snd *)self->f80;
             if (old) SlgVoiceMan_Stop(gSlgMain?gSlgMain->fA8:0,old->f0);
             SlgVoiceMan_Play(gSlgMain?gSlgMain->fA8:0,selected->f0,0,selected->f4);
             self->f80 = (long *)selected;
@@ -591,7 +572,7 @@ void SlgUnitStateAtkNormal_PlayVoice(SlgUnitStateAtkNormal *self) {
 
 void SlgUnitStateAtkNormal_dtor_thunk(s32 arg0) {
     M2C_UNK SlgUnitStateAtkNormal_dtor(s32);
-    SlgUnitStateAtkNormal_dtor(arg0 - 0x34);
+    SlgUnitStateAtkNormal_dtor(arg0 - offsetof(SlgUnitStateAtkNormal, f34));
 }
 
 void SlgUnitStateBase_RequestState(void *arg0);

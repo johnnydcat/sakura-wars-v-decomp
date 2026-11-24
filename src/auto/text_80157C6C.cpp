@@ -164,11 +164,10 @@ typedef struct S8015927C_self { S8015927C_self_MEMBERS } S8015927C_self;
 typedef struct S801595B4_obj { S801595B4_obj_MEMBERS } S801595B4_obj;
 /* S801595B4_obj_f50: pointer type inferred from use (tinf): pointee of S801595B4_obj.f50 */
 #define S801595B4_obj_f50_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4; \
-    void *f8; \
-    void *fC; \
-    void *f10;
+    union { \
+        struct { u8 p0[0x4]; void *f4; void *f8; void *fC; void *f10; }; \
+        struct S80159B94_obj *f0_a[5]; /* the gauge objects by index */ \
+    };
 typedef struct S801595B4_obj_f50 { S801595B4_obj_f50_MEMBERS } S801595B4_obj_f50;
 /* S801595B4_p: pointer type inferred from use (tinf): fn_801595B4:p */
 #define S801595B4_p_MEMBERS \
@@ -309,7 +308,6 @@ struct T_80157C6C_13 { T_80157C6C_13_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
-typedef struct Obj8015 { u8 pad[0x60]; void **nodes; u8 pad2[0x1B4]; s32 rot; s32 pad3; s32 dir; } Obj8015;
 
 typedef struct Motion8015 {
  s32 type;
@@ -490,7 +488,7 @@ typedef struct T80157C7C_e {
 } T80157C7C_e;
 void SlgArmsMainGauge_Bootup(SlgArmsMainGauge *arg0)
 {
-  Obj8015 *self = (Obj8015 *)arg0;
+  SlgArmsMainGauge *self = arg0;
   extern u8 SlgArmsMainGaugeLayout[];
   s32 sp14;
   s32 sp10;
@@ -523,7 +521,7 @@ void SlgArmsMainGauge_Bootup(SlgArmsMainGauge *arg0)
   node->fF0 &= ~0x8000;
   for (i = 13; i < 21; i++) {
     angle = AngleFixed8015(lbl_803C0250[i - 13][0]);
-    node = (S8015A0F0_n *)(self->nodes[i]);
+    node = (S8015A0F0_n *)(self->f60[i]);
     node->fD4 = angle;
     node->fF0 |= 0x80000000;
   }
@@ -1198,8 +1196,7 @@ void SlgArmsMainGauge_SetTargetGauge(SlgArmsMainGauge *arg0, s32 arg1, f32 farg0
         }
         if (0.0f != speed) {
             f32 frame;
-            S801595B4_obj *vS801595B4_obj = (S801595B4_obj *)((void **)arg0->f68_p->f8);
-            obj = (S80159B94_obj *)(((void **)vS801595B4_obj->f50)[arg1]);
+            obj = arg0->f68_p->f8->f50->f0_a[arg1];
             frame = obj->f1C;
             obj->f24 = 0.0f;
             obj->f20 = 1;
@@ -1231,7 +1228,7 @@ void fn_80159EE8(SlgArmsMainGauge *arg0, f32 farg0) {
 M2C_UNK fn_80159F58(SlgArmsMainGauge *arg0, f32 farg0) {
     s32 fn_8015B594(const SlgArmsMainGauge *);
     M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
-    void fn_8015A0F0(Obj8015 *, s32, s32, f32);
+    void fn_8015A0F0(SlgArmsMainGauge *, s32, s32, f32);
     s32 fn_8015ABE4(SlgArmsMainGauge *, s32);
     
     SlgArmsMainGauge *self = arg0;
@@ -1265,7 +1262,7 @@ M2C_UNK fn_80159F58(SlgArmsMainGauge *arg0, f32 farg0) {
                 cur = 3;
             }
         } while (cur != self->f50);
-        fn_8015A0F0((Obj8015 *)self, offset * 0x2D, (long)0, farg0);
+        fn_8015A0F0(self, offset * 0x2D, (long)0, farg0);
         if (1.0f != farg0) {
             if (offset < 0) {
                 SlgArmsSprite_SetAction(self->f60_p->f5C, 0x3A, 0, -1, 0.0f, 0.0f);
@@ -1277,7 +1274,7 @@ M2C_UNK fn_80159F58(SlgArmsMainGauge *arg0, f32 farg0) {
     }
 }
 
-void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
+void fn_8015A0F0(SlgArmsMainGauge *self, s32 delta, s32 noUpdate, f32 speed) {
     typedef struct { s32 type; f32 a, b, c; s32 cur; s32 angle; } Rot8015;
     f32 fn_8015A540(SlgArmsMainGauge *, f32);
 
@@ -1293,13 +1290,13 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
         return;
     }
     if (1.0f != speed) {
-        if (self->rot + delta >= 360) {
+        if (self->f218 + delta >= 360) {
             fn_8015A0F0(self, -360, 0, 1.0f);
-        } else if (self->rot + delta <= -360) {
+        } else if (self->f218 + delta <= -360) {
             fn_8015A0F0(self, 360, 0, 1.0f);
         }
-        angle = AngleFixed8015(self->rot + delta);
-        node = (SlgArmsSprite *)self->nodes[12];
+        angle = AngleFixed8015(self->f218 + delta);
+        node = self->f60[12];
         current = node->fD4;
         base.a = 0.0f;
         base.type = 1;
@@ -1309,7 +1306,7 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
         base.c = 0.0f;
         IzMemCopy(&node->f19C, &base, 0x18);
         for (i = 13, offset = 0x34; i < 21; i++, offset += 4) {
-            node = (SlgArmsSprite *)M2C_FIELD(self->nodes, void **, offset);
+            node = M2C_FIELD(self->f60, SlgArmsSprite **, offset);
             sub.cur = node->fD4;
             sub.a = 0.0f;
             sub.type = 1;
@@ -1319,30 +1316,30 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
             IzMemCopy(&node->f19C, &sub, 0x18);
         }
     } else {
-        s32 a = AngleFixed8015(self->rot + delta);
-        S8015A0F0_n *n = (S8015A0F0_n *)self->nodes[12];
+        s32 a = AngleFixed8015(self->f218 + delta);
+        SlgArmsSprite *n = self->f60[12];
         n->fD4 = a;
         n->fF0 |= 0x80000000;
         for (i = 13; i < 21; i++) {
             s32 next = AngleFixed8015(lbl_803C0250[i - 13][0]);
-            n = (S8015A0F0_n *)self->nodes[i];
+            n = self->f60[i];
             n->fD4 = a + next;
             n->fF0 |= 0x80000000;
         }
     }
-    self->rot = (self->rot + delta) % 360;
+    self->f218 = (self->f218 + delta) % 360;
     if (noUpdate == 0) {
-        self->dir = self->rot % 360 / 45 - 2;
-        if (self->dir < 0) {
-            self->dir += 8;
+        self->f220 = self->f218 % 360 / 45 - 2;
+        if (self->f220 < 0) {
+            self->f220 += 8;
         }
-        if (self->dir != 0) {
-            self->dir = 8 - self->dir;
-            if (self->dir > 8) {
-                self->dir -= 8;
+        if (self->f220 != 0) {
+            self->f220 = 8 - self->f220;
+            if (self->f220 > 8) {
+                self->f220 -= 8;
             }
         }
-        fn_8015A540((SlgArmsMainGauge *)self, 1.0f / speed);
+        fn_8015A540(self, 1.0f / speed);
     }
 }
 
@@ -1794,7 +1791,7 @@ void fn_8015B1E0(SlgArmsMainGauge *arg0, S8015B170_p1 *arg1) {
         fn_80158DF8(arg0, (long)1, (long)((s16)((gSlgWork->f50)->f220[idx].f2 / data->f7E)));
     }
     quarter = arg0->f220 % 4;
-    fn_8015A0F0((Obj8015 *)arg0, (quarter - fn_8015B594(arg0)) * 45, (long)0, 1.0f);
+    fn_8015A0F0(arg0, (quarter - fn_8015B594(arg0)) * 45, (long)0, 1.0f);
     fn_8015A540(arg0, 0.0f);
     fn_8015A98C(arg0, (long)0);
     fn_8015AAB8(arg0, (long)0);

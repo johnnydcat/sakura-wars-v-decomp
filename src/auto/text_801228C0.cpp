@@ -118,8 +118,7 @@ struct Obj803FDF68_f8C { Obj803FDF68_f8C_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0xBB0]; \
     u32 fBB0; \
-    struct T_lbl_8056FFBC_fBB4 *fBB4; \
-    u8 pBB8[0x188]; \
+    union { struct T_lbl_8056FFBC_fBB4 *fBB4[99]; void *fBB4_v[99]; }; /* the actors, fBB0 of them */ \
     struct T_lbl_8056FFBC_fD40 *fD40;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
@@ -630,7 +629,7 @@ const f32 *points; T_fn_80122C74_weights *weights; const Pool801228C0 *base=(con
 void **list; u32 count; void *manager; s32 resource; u32 i; S801B444C *actor;
 SlgUnit *owner; GnuMdlInfo_entry *entry; GnuMdlInfo *table; S801B3040 *effect; u32 index; s32 region,key;
 f32 c31,c30,c29,c28; f64 farLimit; f32 c26; f64 nearLimit; f32 c24,c23,c22,c21,value,height; f32 distance; f32 result;
-count=gSlgWork->fBB0; list=(void**)(&gSlgWork->fBB4);
+count=gSlgWork->fBB0; list=gSlgWork->fBB4_v;
 manager=gSlgMain ? gSlgMain->f88:NULL;
 if(!manager) return;
 owner=arg0->f4C; key=arg0->f60+0x1B;
@@ -760,10 +759,6 @@ void SlgUnitSubaruStateAtkNormal_Phase1Pre(SlgUnitSubaruStateAtkNormal *arg0) {
  * declared = coloured first among the named locals). n48/actors48/slot48 stay one-member structs (late-numbered
  * webs), and `cnt=(u32)(s32)cnt;` keeps the self->0x60 load a named (low-numbered) node so the gSlgWork base is
  * coloured before it. No code is generated for any of this. */
-typedef struct T_fn_801232D4_v {
-    u8 p0[0x88];
-    struct T_fn_801232D4_f88 *f88;
-} T_fn_801232D4_v;
 
 typedef struct T_fn_801232D4_f98 {
     u8 pad0[0xF8];
@@ -781,14 +776,7 @@ typedef struct T_fn_801232D4_effect48 {
     s32 f108;
 } T_fn_801232D4_effect48;
 
-typedef struct T_fn_801232D4_f88 {
-    u8 pad0[0x50];
-    u32 f50;
-    u8 pad54[0xA4];
-    s32 fF8;
-} T_fn_801232D4_f88;
 void SlgUnitSubaruStateAtkNormal_OnMessage(T_fn_801232D4_self *arg0,s32 event){
-    T_fn_801232D4_v *vfn_801232D4_v;
 s32 fn_801C1A10(void*);
 void SlgUnitSubaruStateAtkNormal_GetTargetOffset(M2C_UNK,Vec4*);void SlgUnitSubaruStateAtkNormal_RaiseTargets(s32,s32);
 M2C_UNK SlgUnitAbk_AttachToUnit(void*,s32,s32);
@@ -804,7 +792,7 @@ f32 matrix[12];
 EffectStep232D4 step;
 Vec4 directionA,directionB;
 UnkVec4_1045 position;
-s32 variant49; s32 special; SlgUnitShot *effect49; S_ActorSubResFDC48_801228C0 *owner48; s32 nextVariant; S_ActorSubResFDC48_801228C0 *owner48b; s32 anim48; T_fn_801232D4_self *slot49; S_ActorSubResFDC48_801228C0 *owner49b; s32 kind49; T_lbl_8056FFBC_fD40 *manager; s32 check; s32 anim49; u32 total; s32 kind; s32 action; s32 kind48; S_ActorSubResFDC48_801228C0 *owner49d; s32 variant48; u32 n49; T_fn_801232D4_lead *lead; u32 i; S_ActorSubResFDC48_801228C0 *owner49; void **actors49; s32 action49; u32 j; S_ActorSubResFDC48_801228C0 *owner49c; T_fn_801232D4_actor48 *actor48; T_fn_801232D4_actor48 *actor49; s32 action48; struct {void **v;} actors48; struct {u8 *v;} slot48; struct {u32 v;} n48; T_fn_801232D4_self *self = arg0; u32 actorIndex; s32 res49; T_fn_801232D4_effect48 *effect48; s32 res48; s32 resource; S801B3040 *effect; u32 cnt; 
+s32 variant49; s32 special; SlgUnitShot *effect49; S_ActorSubResFDC48_801228C0 *owner48; s32 nextVariant; S_ActorSubResFDC48_801228C0 *owner48b; s32 anim48; T_fn_801232D4_self *slot49; S_ActorSubResFDC48_801228C0 *owner49b; s32 kind49; T_lbl_8056FFBC_fD40 *manager; s32 check; s32 anim49; u32 total; s32 kind; s32 action; s32 kind48; S_ActorSubResFDC48_801228C0 *owner49d; s32 variant48; u32 n49; T_fn_801232D4_lead *lead; u32 i; S_ActorSubResFDC48_801228C0 *owner49; void **actors49; s32 action49; u32 j; S_ActorSubResFDC48_801228C0 *owner49c; T_fn_801232D4_actor48 *actor48; T_fn_801232D4_actor48 *actor49; s32 action48; struct {void **v;} actors48; struct {T_fn_801232D4_self *v;} slot48; struct {u32 v;} n48; T_fn_801232D4_self *self = arg0; u32 actorIndex; s32 res49; T_fn_801232D4_effect48 *effect48; s32 res48; s32 resource; S801B3040 *effect; u32 cnt; 
 f32 value;
 special=fn_801C1A10(self->f4C)==1;
 switch (event) {
@@ -816,7 +804,7 @@ if(effect)SlgUnitAbk_AttachToUnit(effect,self->f4C->f90,-1);
 resource=GetActorEffectId17888((self->f4C), kind, 1);
 effect=(S801B3040 *)SlgUnit_CreateAbkFromDesc(self->f4C,resource,0x271a,0);
 if(effect){SlgUnitAbk_AttachToUnit(effect,self->f4C->f90,-1);effect->fE8|=16;}
-check=SlgGetCharCategory(gSlgWork->fBB4->f94)==3;
+check=SlgGetCharCategory(gSlgWork->fBB4[0]->f94)==3;
 if(!check)SlgUnitSubaruStateAtkNormal_RaiseTargets((s32)self,special);
 SlgUnit_RestartAbk(((s32)self->f4C),0x29cc);return;
 case 45:
@@ -859,8 +847,8 @@ effect48=(T_fn_801232D4_effect48 *)SlgUnit_CreateAbkFromDesc(self->f4C,res48,0x2
 if(effect48)SlgUnitAbk_AttachToUnit(effect48,self->f4C->f90,-1);
 if(special){SlgUnitSubaruStateAtkNormal_GetTargetOffset((s32)self,&directionA);self->f4C->fF0=IzAtan2Idx(directionA.x,directionA.z);}
 owner48=self->f4C;owner48->fA4|=0x2000000;owner48->fB0|=0x40;
-n48.v=gSlgWork->fBB0;actors48.v=(void**)(&gSlgWork->fBB4);
-slot48.v=(u8*)self;i=0;variant48=0;
+n48.v=gSlgWork->fBB0;actors48.v=gSlgWork->fBB4_v;
+slot48.v=self;i=0;variant48=0;
 do{
 nextVariant=variant48+1;actor48=(T_fn_801232D4_actor48 *)(actors48.v[i%n48.v]);
 steps[0].animation=GetActorAnimationA9B8((self->f4C), anim48, (s32)((u8)variant48));
@@ -872,15 +860,12 @@ steps[1].time=10.0f;steps[1].rate=0.0f;steps[1].mode=1;
 if(special)value=32.0f;else value=40.0f;steps[1].scale=value;
 steps[1].flags=0;
 effect48=(T_fn_801232D4_effect48 *)GnkTask_New(0x124);if(effect48)effect48=(T_fn_801232D4_effect48 *)SlgUnitShot_ctor(effect48,((s32)self->f4C),actor48,i+0x4e20,0,i);
-vfn_801232D4_v = (T_fn_801232D4_v *)slot48.v;
-vfn_801232D4_v->f88=(T_fn_801232D4_f88 *)effect48;
+slot48.v->f88=(SlgUnitShot *)effect48;
 SlgUnitShot_SetSteps(effect48,steps,2);
-vfn_801232D4_v = (T_fn_801232D4_v *)slot48.v;
-vfn_801232D4_v->f88->fF8=0xc350;
-value=actor48->f298;T_fn_801232D4_v *vT_fn_801232D4_v = (T_fn_801232D4_v *)slot48.v; SlgUnitShot_ScatterTarget(vT_fn_801232D4_v->f88,value);
-vfn_801232D4_v = (T_fn_801232D4_v *)slot48.v;
-vfn_801232D4_v->f88->f50|=4;
-i++;variant48+=2;slot48.v+=4;
+slot48.v->f88->fF8=0xc350;
+value=actor48->f298;SlgUnitShot_ScatterTarget(slot48.v->f88,value);
+slot48.v->f88->f50|=4;
+i++;variant48+=2;slot48.v=(T_fn_801232D4_self *)((SlgUnitShot **)slot48.v+1); /* the owner shifted by i slots: f88 is effect i */
 }while(i<4);
 steps[0].animation=GetActorAnimationA9B8((self->f4C), anim48, 9);
 steps[0].effect=GetActorEffectId17888((self->f4C), kind48, 6);
@@ -910,7 +895,7 @@ SlgUnit_DeleteAbk(((s32)self->f4C),0x2724);
 SlgUnit_DeleteAbk(((s32)self->f4C),0x272e);
 if(special){SlgUnitSubaruStateAtkNormal_GetTargetOffset((s32)self,&directionB);self->f4C->fF0=IzAtan2Idx(-directionB.x,-directionB.z);}
 owner49=self->f4C;owner49->fA4|=0x2000000;owner49->fB0|=0x40;
-n49=gSlgWork->fBB0;actors49=(void**)(&gSlgWork->fBB4);cnt=self->f60;cnt=(u32)(s32)cnt;total=cnt+1; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
+n49=gSlgWork->fBB0;actors49=gSlgWork->fBB4_v;cnt=self->f60;cnt=(u32)(s32)cnt;total=cnt+1; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
 slot49=self;j=0;variant49=1;
 for(;j<total;variant49+=2,slot49 = (T_fn_801232D4_self *)(slot49->f4),j++){
 actorIndex=(j%n49)*4;actor49=(T_fn_801232D4_actor48 *)actors49[actorIndex>>2];
@@ -969,7 +954,7 @@ void SlgUnitSubaruStateAtkNormal_GetTargetOffset(M2C_UNK arg0, Vec4 *arg1) {
     T_lbl_8056FFBC_fBB4 *temp_r31;
     T_lbl_8056FFBC_fBB4_f46C *temp_r30;
 
-    temp_r31 = gSlgWork->fBB4;
+    temp_r31 = gSlgWork->fBB4[0];
     temp_r30 = temp_r31->f46C;
     if (temp_r30 != NULL) {
         SlgUnit_UpdateTransform(temp_r30);
@@ -1017,7 +1002,7 @@ void SlgUnitSubaruStateAtkNormal_RaiseTargets(s32 arg0, s32 arg1) {
     temp_f31 = 300.0f;
     var_r29 = 0U;
     temp_r30 = gSlgWork->fBB0;
-    var_r31 = (T_fn_80124588_temp_r3_2 **)&gSlgWork->fBB4;
+    var_r31 = (T_fn_80124588_temp_r3_2 **)gSlgWork->fBB4_v;
     while (var_r29 < temp_r30) {
         temp_r3 = SlgGetCharCategory((*var_r31)->f94);
         if ((temp_r3 != 0) && (temp_r3 != 3)) {
@@ -1051,7 +1036,7 @@ s32 type;
 obj = (R_fn_801B4334 *)SlgUnit_FindFirstAbk((s32)arg0->f4C,0x3D);
 if (obj != NULL) {
 IzMtx_Identity(mat);
-type = gSlgWork->fBB4->f94;
+type = gSlgWork->fBB4[0]->f94;
 switch (type) {
 case 2000: case 2001: case 2002: break;
 case 2005: case 2006:
@@ -1133,11 +1118,11 @@ void SlgUnitSubaruStateAtkSpecial_MarkNonBossTargets(SlgUnitSubaruStateLockon *a
     T_fn_801248D0_temp_r28 *temp_r28;
     s32 flag;
 
-    flag = (SlgGetCharCategory(gSlgWork->fBB4->f94) - 3) == 0;
+    flag = (SlgGetCharCategory(gSlgWork->fBB4[0]->f94) - 3) == 0;
     if (flag) {
         i = 0;
         temp_r31 = gSlgWork->fBB0;
-        var_r30 = (void **)&gSlgWork->fBB4;
+        var_r30 = gSlgWork->fBB4_v;
         while (i < temp_r31) {
             temp_r28 = (T_fn_801248D0_temp_r28 *)(*var_r30);
             flag = (SlgGetCharCategory(temp_r28->f94) - 3) == 0;
@@ -1197,7 +1182,7 @@ void SlgUnitSubaruStateAtkSpecial_Slot80(SlgUnitSubaruStateAtkSpecial *arg0) {
     c = fn_801C113C(arg0->f4C) == 1;
     if (c) return;
     count = gSlgWork->fBB0;
-    list = (void **) (&gSlgWork->fBB4);
+    list = gSlgWork->fBB4_v;
     if (gSlgMain != NULL) {
         obj = gSlgMain->f88;
     } else {

@@ -117,7 +117,7 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p0[0x4]; \
     u32 f4;
 struct S801C6278_f50 { S801C6278_f50_MEMBERS };
-typedef struct T_fn_801C6614_dst { union { u32 f0; void *f0_1; }; f32 f4; u8 p8[0x4]; s32 fC; } T_fn_801C6614_dst;
+typedef struct T_fn_801C6614_dst { union { u32 f0; void *f0_1; }; f32 f4; s32 f8; s32 fC; } T_fn_801C6614_dst; /* a candidate row: id, distance, score, kind */
 #define T_fn_801C6614_src_MEMBERS \
     u32 f0; \
     u8 p4[0x40]; \
@@ -821,10 +821,9 @@ void fn_801C6F0C(TileSearchC835C *arg0) {
     void SlgGridMoveList_Smooth(void *);
     s32 fn_801C0B18(const void *);
     s32 IzIRand(s32); VtActionSelector *self = (VtActionSelector *)arg0;
-    typedef struct { u32 id; f32 dist; s32 score; s32 kind; } Sel;
     u32 d1, d2, d3, d4;
     S801C6278_f4C *config;
-    struct { s32 v; } mS; struct { u32 v; } lcS; struct { S801C6278_f4C **p; } listS; struct { Sel *p; } tableS; struct { s32 v; } nS; struct { u8 *p; } chS;
+    struct { s32 v; } mS; struct { u32 v; } lcS; struct { S801C6278_f4C **p; } listS; struct { T_fn_801C6614_dst *p; } tableS; struct { s32 v; } nS; struct { u8 *p; } chS;
     
     T_fn_801C6F0C_found *found;
     void *obj;
@@ -989,27 +988,27 @@ void fn_801C6F0C(TileSearchC835C *arg0) {
     }
     {
         u32 i;
-        tableS.p = (Sel *)&lbl_8044AF00;
+        tableS.p = lbl_8044AF00.f0;
         u32 count = ((u32)lbl_8044AF00.f630);
         for (i = 0; count > i; i++) {
             u32 id;
             u32 c1, c2, c3, c4;
             u32 sel = 0;
-            id = tableS.p[i].id;
+            id = tableS.p[i].f0;
             if ((c1 = arg0->f284, c1 = (u32)(s32)c1, c1 == id)) sel = 1; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
             else if ((c2 = arg0->f288, c2 = (u32)(s32)c2, c2 == id)) sel = 1;
             else if ((c3 = arg0->f28C, c3 = (u32)(s32)c3, c3 == id)) sel = 1;
             else if ((c4 = arg0->f290, c4 = (u32)(s32)c4, c4 == id)) sel = 1;
             if (sel != 0) {
                 for (s32 j = i; (u32)j < count - 1; j++) {
-                    tableS.p[j].id = tableS.p[j + 1].id;
-                    tableS.p[j].dist = tableS.p[j + 1].dist;
-                    tableS.p[j].score = tableS.p[j + 1].score;
-                    tableS.p[j].kind = tableS.p[j + 1].kind;
+                    tableS.p[j].f0 = tableS.p[j + 1].f0;
+                    tableS.p[j].f4 = tableS.p[j + 1].f4;
+                    tableS.p[j].f8 = tableS.p[j + 1].f8;
+                    tableS.p[j].fC = tableS.p[j + 1].fC;
                 }
                 count--;
             } else {
-                tableS.p[i].score = self->SelectScore(tableS.p[i].id, tableS.p[i].kind);
+                tableS.p[i].f8 = self->SelectScore(tableS.p[i].f0, tableS.p[i].fC);
             }
         }
         while (count != 0) {
@@ -1019,10 +1018,10 @@ void fn_801C6F0C(TileSearchC835C *arg0) {
             bestId = 0;
             bestIndex = -1;
             for (u32 i = 0; count > i; i++) {
-                if (((Sel *)&lbl_8044AF00)[i].score > bestScore) {
-                    bestId = ((Sel *)&lbl_8044AF00)[i].id;
+                if (lbl_8044AF00.f0[i].f8 > bestScore) {
+                    bestId = lbl_8044AF00.f0[i].f0;
                     bestIndex = (s32)i;
-                    bestScore = ((Sel *)&lbl_8044AF00)[i].score;
+                    bestScore = lbl_8044AF00.f0[i].f8;
                 }
             }
             if (bestIndex < 0) break;
@@ -1067,10 +1066,10 @@ void fn_801C6F0C(TileSearchC835C *arg0) {
                 }
             }
             for (s32 j = bestIndex; (u32)j < count - 1; j++) {
-                ((Sel *)&lbl_8044AF00)[j].id = ((Sel *)&lbl_8044AF00)[j + 1].id;
-                ((Sel *)&lbl_8044AF00)[j].dist = ((Sel *)&lbl_8044AF00)[j + 1].dist;
-                ((Sel *)&lbl_8044AF00)[j].score = ((Sel *)&lbl_8044AF00)[j + 1].score;
-                ((Sel *)&lbl_8044AF00)[j].kind = ((Sel *)&lbl_8044AF00)[j + 1].kind;
+                lbl_8044AF00.f0[j].f0 = lbl_8044AF00.f0[j + 1].f0;
+                lbl_8044AF00.f0[j].f4 = lbl_8044AF00.f0[j + 1].f4;
+                lbl_8044AF00.f0[j].f8 = lbl_8044AF00.f0[j + 1].f8;
+                lbl_8044AF00.f0[j].fC = lbl_8044AF00.f0[j + 1].fC;
             }
             count--;
         }
