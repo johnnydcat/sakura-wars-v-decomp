@@ -4,6 +4,7 @@ typedef struct StrPool803DBC58 { char s0[0x1C]; char s1C[0x1C]; } StrPool803DBC5
 typedef struct StrPool803DBE00 { char s0[0xF]; char sF[0x19]; } StrPool803DBE00; /* IzHslNode_GetValue / IzHslNode_GetNext messages */
 #include "cls/IzBase.h"
 #include "cls/IzStrIter.h"
+#include "cls/IzHslElement.h"
 /* IzTask: vtable IzTask_vtbl (auto/text_803AA360.c); ctor/dtor IzTask_ctor, IzTask_ctor2, IzTask_dtor; base IzBase (as in cls/IzTask.h; member types as this unit uses them) */
 typedef struct IzTask {
     s32 f0;
@@ -230,7 +231,6 @@ typedef struct T_fn_803AB86C_arg0_f30 T_fn_803AB86C_arg0_f30;
 typedef struct T_fn_803ABBE4_arg0 T_fn_803ABBE4_arg0;
 typedef struct T_fn_803ABBE4_arg0_f30 T_fn_803ABBE4_arg0_f30;
 typedef struct T_fn_803ABC90_owner T_fn_803ABC90_owner;
-typedef struct T_fn_803AD27C_arg1 T_fn_803AD27C_arg1;
 #define T_fn_803AA400_entry_MEMBERS \
     u8 p0[0x4]; \
     u16 f4; \
@@ -279,11 +279,6 @@ struct T_fn_803ABBE4_arg0_f30 { T_fn_803ABBE4_arg0_f30_MEMBERS };
     u8 p0[0x1C]; \
     s32 f1C;
 struct T_fn_803ABC90_owner { T_fn_803ABC90_owner_MEMBERS };
-#define T_fn_803AD27C_arg1_MEMBERS \
-    u32 f0; /* 'GHSL' */ \
-    u8 p4[0x4]; \
-    u32 f8; /* the root block's offset (little-endian) */
-struct T_fn_803AD27C_arg1 { T_fn_803AD27C_arg1_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 
 static inline u32 StrNodeDifferent(u8 *a, s32 b) { s32 strcmp(u8 *,s32); return strcmp(a,b)!=0; }
@@ -462,7 +457,7 @@ if(!IzVif_ConvertEntry((s32)arg0,(s32)buffer,(s32)&state,entry)) return 0;
 return IzVif_ExecuteConvert((s32)arg0,(s32)buffer,(s32)&state,arg1->f10,arg1->fC) != 0;
 }
 
-s32 HyModelData_CompileMesh(IzTask *arg0, u32 arg1, void *arg2) {
+s32 HyModelData_CompileMesh(IzStrIter *arg0, u32 arg1, void *arg2) {
     void IzStdMemcpy();
     s32 IzAlloc32(s32);
     void IzDma_ExecuteChain(void *, void *);
@@ -471,10 +466,10 @@ s32 HyModelData_CompileMesh(IzTask *arg0, u32 arg1, void *arg2) {
     switch (arg1) {
     case 2:
     case 4:
-        arg0->f70 = 0;
+        arg0->f64[0].fC = 0;
         arg2 = NULL;
-        arg0->f74 = 1;
-        arg0->f78 = 1;
+        arg0->f64[0].f10 = 1;
+        arg0->f64[0].f14 = 1;
         break;
     case 3:
         arg2 = NULL;
@@ -483,7 +478,7 @@ s32 HyModelData_CompileMesh(IzTask *arg0, u32 arg1, void *arg2) {
     if (arg2 != NULL) {
         IzDma_ExecuteChain(arg0, arg2);
         temp_r31 = IzAlloc32(0xB4);
-        IzStdMemcpy(temp_r31, (u8 *)&arg0->f64, 0xB4);
+        IzStdMemcpy(temp_r31, arg0->f64, sizeof(IzStrIter_f64));
         return temp_r31;
     }
     return 0;
@@ -648,7 +643,7 @@ void HyModelData_Compile(T_fn_803AA9CC_arg0 *arg0) {
     u8 *grp;
     s32 koff;
     s32 moff;
-    u8 *ctxe;
+    IzStrIter *ctxe; /* &ctx advanced one slot per mesh: ctxe->f64[0] is slot m */
     u32 kind;
     u8 *set;
     u32 k;
@@ -673,22 +668,22 @@ void HyModelData_Compile(T_fn_803AA9CC_arg0 *arg0) {
                 ent = HyMdlGroupAt(grp)->f4 + koff;
                 IzVu_InitContext(&ctx, HyMdlSetAt(set)->f4, arg0->f34);
                 ctx.fC_w = base + 0x57FFA8;
-                ctxe = (u8 *)&ctx;
+                ctxe = &ctx;
                 ctx.f4 = base;
                 ctx.f1C = base + 0x53FFAC;
                 ctx.f14 = base + 0x59FFA6;
                 ctx.f60 = HyMdlEntryAt(ent)->f0;
-                for (m = 0, moff = 0; m < HyMdlEntryAt(ent)->f0; moff += 0x10, ctxe += 0xB4, m++) {
+                for (m = 0, moff = 0; m < HyMdlEntryAt(ent)->f0; moff += 0x10, ctxe = (IzStrIter *)((u8 *)ctxe + sizeof(IzStrIter_f64)), m++) {
                     el = HyMdlEntryAt(ent)->f4 + moff;
                     obj = HyMdlElemAt(el)->f8;
                     if (obj != NULL) {
                         if (HyMdlElemAt(el)->f2 & 0x4000) {
                             b = HyMdlMatAt(obj)->f36;
-                            *(u8 *)(ctxe + 0x114) = (u32)((b << 8) - b) >> 7;
+                            ctxe->f64[0].fB0 = (u32)((b << 8) - b) >> 7;
                         }
-                        *(s16 *)(ctxe + 0x68) = HyMdlMatAt(obj)->f34;
+                        ctxe->f64[0].f4 = HyMdlMatAt(obj)->f34;
                     }
-                    res = (void *)HyModelData_CompileMesh((IzTask *)(&ctx), kind, HyMdlElemAt(el)->fC);
+                    res = (void *)HyModelData_CompileMesh(&ctx, kind, HyMdlElemAt(el)->fC);
                     HyMdlElemAt(el)->fC = res;
                     if (res != NULL) {
                         res->f4 = fn_803A3048(ctx.f2C, m);
@@ -772,7 +767,7 @@ void HyBspData_Compile(T_fn_803AA9CC_arg0 *arg0) {
     u8 *grp;
     s32 koff;
     s32 moff;
-    u8 *ctxe;
+    IzStrIter *ctxe; /* &ctx advanced one slot per mesh: ctxe->f64[0] is slot m */
     u32 kind;
     u8 *set;
     u32 k;
@@ -797,22 +792,22 @@ void HyBspData_Compile(T_fn_803AA9CC_arg0 *arg0) {
                 ent = HyMdlGroupAt(grp)->f4 + koff;
                 IzVu_InitContext(&ctx, HyMdlSetAt(set)->f4, arg0->f34);
                 ctx.fC_w = base + 0x57FFA8;
-                ctxe = (u8 *)&ctx;
+                ctxe = &ctx;
                 ctx.f4 = base;
                 ctx.f1C = base + 0x53FFAC;
                 ctx.f14 = base + 0x59FFA6;
                 ctx.f60 = HyMdlEntryAt(ent)->f0;
-                for (m = 0, moff = 0; m < HyMdlEntryAt(ent)->f0; moff += 0x10, ctxe += 0xB4, m++) {
+                for (m = 0, moff = 0; m < HyMdlEntryAt(ent)->f0; moff += 0x10, ctxe = (IzStrIter *)((u8 *)ctxe + sizeof(IzStrIter_f64)), m++) {
                     el = HyMdlEntryAt(ent)->f4 + moff;
                     obj = HyMdlElemAt(el)->f8;
                     if (obj != NULL) {
                         if (HyMdlElemAt(el)->f2 & 0x4000) {
                             b = HyMdlMatAt(obj)->f36;
-                            *(u8 *)(ctxe + 0x114) = (u32)((b << 8) - b) >> 7;
+                            ctxe->f64[0].fB0 = (u32)((b << 8) - b) >> 7;
                         }
-                        *(s16 *)(ctxe + 0x68) = HyMdlMatAt(obj)->f34;
+                        ctxe->f64[0].f4 = HyMdlMatAt(obj)->f34;
                     }
-                    res = (void *)HyModelData_CompileMesh((IzTask *)(&ctx), kind, HyMdlElemAt(el)->fC);
+                    res = (void *)HyModelData_CompileMesh(&ctx, kind, HyMdlElemAt(el)->fC);
                     HyMdlElemAt(el)->fC = res;
                     if (res != NULL) {
                         res->f4 = fn_803A3048(ctx.f2C, m);
@@ -2304,7 +2299,7 @@ void *IzHslNode_Init(IzStrIter *arg0) {
     return arg0;
 }
 
-s32 IzHsl_Setup(s32 arg0,const T_fn_803AD27C_arg1 *arg1) {
+s32 IzHsl_Setup(s32 arg0,const IzHslFile *arg1) {
     u32 sp10;
     u32 spC;
     u32 sp8;
@@ -2338,7 +2333,7 @@ s32 IzHsl_Setup(s32 arg0,const T_fn_803AD27C_arg1 *arg1) {
 typedef struct IzHslBlock803AA360 { s32 f0; u8 f4[4]; } IzHslBlock803AA360;
 typedef union IzHslPtr803AA360 { u8 *b; IzHslBlock803AA360 *blk; } IzHslPtr803AA360;
 static inline IzHslBlock803AA360 *IzHslBlockAt(u8 *p) { IzHslPtr803AA360 u; u.b = p; return u.blk; }
-static inline T_fn_803AD27C_arg1 *IzHslHdr(u8 *p) { union { u8 *b; T_fn_803AD27C_arg1 *h; } u; u.b = p; return u.h; }
+static inline IzHslFile *IzHslHdr(u8 *p) { union { u8 *b; IzHslFile *h; } u; u.b = p; return u.h; }
 s32 IzHsl_GetRoot(u32 *arg0, u8 *arg1) {
     u32 x;
     u32 off;

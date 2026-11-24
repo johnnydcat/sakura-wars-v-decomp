@@ -1,7 +1,6 @@
 /* Functions from 0x803AE7C4 to 0x803AEA3C, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/S803AF2B4.h"
-#include "cls/S803AF3A8.h"
+#include "cls/IzHslElement.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 
@@ -12,12 +11,12 @@ s32 IzHslWriter_WriteNode(s32 arg0,s32 arg1,u8 *arg2);
 
 s32 IzHslWriter_InternString(void *arg0, void *arg1);
 
-s32 IzHslWriter_WriteElement(s32 arg0,s32 arg1,S803AF2B4 *arg2) {
+s32 IzHslWriter_WriteElement(s32 arg0,s32 arg1,IzHslElement *arg2) {
 s32 IzHslWriter_InternString(void *,void *);
 s32 IzHslWriter_IntSize(void *,s32);
 void IzHslWriter_PutInt(void *,u8 *,u32,s32);
 M2C_UNK IzHslValue_ToString(void *);
-s32 IzHslWriter_WriteAttrs(s32,u8 *,u8 *,void *);
+s32 IzHslWriter_WriteAttrs(s32,u8 *,IzHslValue *,void *);
 s32 IzHslWriter_WriteNode(s32,s32,u8 *);
 void *IzHslElement_GetChild(void *,s32);
 s32 IzHslElement_GetNext(void *);
@@ -29,7 +28,7 @@ u8 *sizepos,*endpos;
 struct {s32 value;} tag;
 s32 len;
 u8 *attrs;
-S803AF3A8 *node;
+IzHslAttr *node;
 s32 shift;
 s32 childsize,childlen;
 u8 *tail;
@@ -38,9 +37,9 @@ struct {s32 value;} totallen; struct {s32 value;} id; s32 shift2;
 S803AF2B4_f8 *p;
 struct {s32 value;} attrsize;
 p=arg2->f8;
-if((p?p->f4:0)==0) IzHslValue_ToString(&arg2->f8);
+if((p?p->f4:0)==0) IzHslValue_ToString(&arg2->f8_v);
 p=arg2->f8;
-id.value=IzHslWriter_InternString((void*)arg0,p?((u8 *)p)+12:gIzEmptyString);
+id.value=IzHslWriter_InternString((void*)arg0,p?p->fC:gIzEmptyString);
 len=IzHslWriter_IntSize((void*)arg0,id.value);
 tag.value=(len-1)<<4;
 out=(u8*)arg1+1;
@@ -54,7 +53,7 @@ out+=8;attrs=out;
 node=arg2->f2C;
 while(node) {
 p=node->f0;
-out+=IzHslWriter_WriteAttrs(arg0,out,((u8 *)node)+4,p?((u8 *)p)+12:gIzEmptyString);
+out+=IzHslWriter_WriteAttrs(arg0,out,&node->f4,p?p->fC:gIzEmptyString);
 node=node->f14;
 }
 attrsize.value=out-(u8*)arg1;
@@ -67,7 +66,7 @@ endpos-=shift;attrs-=shift;out-=shift;attrsize.value-=shift;
 node=IzHslElement_GetChild(arg2,0);
 while(node) {
 out+=IzHslWriter_WriteNode(arg0,(s32)out,(u8 *)node);
-node=(S803AF3A8 *)IzHslElement_GetNext(node);
+node=(IzHslAttr *)IzHslElement_GetNext(node); /* the child loop reuses the attribute cursor */
 }
 childsize=out-(u8*)arg1;
 childlen=IzHslWriter_IntSize((void*)arg0,childsize);
@@ -88,7 +87,7 @@ IzHslWriter_PutInt((void*)arg0,endpos,totalsize.value,totallen.value);
 return out-(u8*)arg1;
 }
 
-s32 IzHslWriter_WriteAttrs(s32 arg0, u8 *arg1, u8 *arg2, void *arg3);
+s32 IzHslWriter_WriteAttrs(s32 arg0, u8 *arg1, IzHslValue *arg2, void *arg3);
 
 s32 IzHslWriter_IntSize(void *arg0, s32 arg1);
 

@@ -16,72 +16,14 @@ typedef struct T_S_SetSlot_800373F4_80024D4C_120 { T_S_SetSlot_800373F4_80024D4C
     u8 p0[0x120]; \
     struct T_S_SetSlot_800373F4_80024D4C_120 *f120;
 typedef struct S_SetSlot_800373F4_80024D4C { S_SetSlot_800373F4_80024D4C_MEMBERS } S_SetSlot_800373F4_80024D4C;
-/* T_S800265B4_2C: what S800265B4.f2C points to (struct conversion, step 5) */
-#define T_S800265B4_2C_MEMBERS \
-    u8 p0[0x24]; \
-    u32 f24; \
-    u8 p28[0x10]; \
-    f32 f38; \
-    f32 f3C; \
-    f32 f40; \
-    u8 p44[0x10]; \
-    f32 f54;
-typedef struct T_S800265B4_2C { T_S800265B4_2C_MEMBERS } T_S800265B4_2C;
-/* S800265B4: first parameter of fn_800265B4, fn_800267E0 */
-#define S800265B4_MEMBERS \
-    u8 p0[0x8]; \
-    struct Obj803E5260_f8 *f8; \
-    u8 pC[0x14]; \
-    s32 f20; \
-    struct Obj803E5260_f24 *f24; \
-    u8 p28[0x4]; \
-    struct T_S800265B4_2C *f2C;
-typedef struct S800265B4 { S800265B4_MEMBERS } S800265B4;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E5260_f24 Obj803E5260_f24;
-typedef struct Obj803E5260_f8 Obj803E5260_f8;
-typedef struct Obj803E5260_f8_f10 Obj803E5260_f8_f10;
-typedef struct T_fn_80025458_startData T_fn_80025458_startData;
-typedef struct T_fn_80025458_owner T_fn_80025458_owner;
-typedef struct T_fn_80025458_data T_fn_80025458_data;
 typedef struct T_fn_800265B4_v T_fn_800265B4_v;
-typedef struct T_80024D4C_9 T_80024D4C_9;
-#define Obj803E5260_f24_MEMBERS \
-    u8 p0[0x40]; \
-    s32 f40;
-struct Obj803E5260_f24 { Obj803E5260_f24_MEMBERS };
-#define Obj803E5260_f8_MEMBERS \
-    u8 p0[0x10]; \
-    struct Obj803E5260_f8_f10 *f10;
-struct Obj803E5260_f8 { Obj803E5260_f8_MEMBERS };
-#define Obj803E5260_f8_f10_MEMBERS \
-    u8 p0[0x18]; \
-    s32 f18;
-struct Obj803E5260_f8_f10 { Obj803E5260_f8_f10_MEMBERS };
-#define T_fn_80025458_startData_MEMBERS \
-    u32 f0; \
-    f32 f4;
-struct T_fn_80025458_startData { T_fn_80025458_startData_MEMBERS };
-#define T_fn_80025458_owner_MEMBERS \
-    u8 p0[0x4C]; \
-    f32 f4C;
-struct T_fn_80025458_owner { T_fn_80025458_owner_MEMBERS };
-#define T_fn_80025458_data_MEMBERS \
-    u8 p0[0x4]; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_fn_80025458_data { T_fn_80025458_data_MEMBERS };
 #define T_fn_800265B4_v_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8; \
     f32 fC;
 struct T_fn_800265B4_v { T_fn_800265B4_v_MEMBERS };
-#define T_80024D4C_9_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_80024D4C_9 { T_80024D4C_9_MEMBERS };
 extern void *AbkAction122_vtbl[16];
 
 void IzVec_Normalize(s32,s32);
@@ -124,7 +66,6 @@ extern T_lbl_805709A0 *gHyCurrentEnv;
 
 extern s32 gAbkWorkHeap;
 
-typedef struct Unk80025458 { u32 flags; u8 p4[0x20]; struct T_fn_80025458_owner_2 *owner; u32 unk28; T_fn_80025458_data *data; u8 p30[0x1C]; f32 time; } Unk80025458;
 
 static inline void SetSlot_800373F4(S_SetSlot_800373F4_80024D4C *ctx, s32 slot) {
  M2C_UNK HyEnv_CommitAttr(void *);
@@ -136,38 +77,8 @@ typedef Obj803E5260_key Vec4_8003EB0C; /* x, y, z, w */
 /* the vector as words: C copies the struct with integer loads, C++ member by member */
 typedef struct Vec4_8003EB0CWords { u32 w[sizeof(Vec4_8003EB0C) / 4]; } Vec4_8003EB0CWords;
 
-typedef struct Vec3_80025B28 { f32 x, y, z; } Vec3_80025B28;
-
-typedef struct Vtx_80025B28 { Vec3_80025B28 pos; f32 u, v, pad; } Vtx_80025B28;
 static inline void SetUV_80025B28(Vtx_80025B28 *p, f32 u, f32 v) { p->u = u; p->v = v; }
 
-typedef struct Trail_80025B28 {
-    u8 pad0[0x24];
-    struct T_fn_80025B28_unk24 *unk24;
-    f32 *unk28;
-    u32 *unk2C;
-    u8 pad30[0x8];
-    s32 unk38;
-    s32 unk3C;
-    s32 unk40;
-    u8 pad44[0x4];
-    s32 unk48;
-    f32 unk4C;
-    u8 pad50[0x4];
-    f32 unk54;
-    f32 unk58;
-    u8 pad5C[0x10];
-    s32 unk6C;
-    u8 pad70[0x4];
-    Vtx_80025B28 *unk74;
-    u8 pad78[0x4];
-    u8 *unk7C;
-    s32 *unk80;
-    f32 *unk84;
-    u8 *unk88;
-    f32 *unk8C;
-    void *unk90;
-} Trail_80025B28;
 static inline void Vec3Sub_80025B28(Vec3_80025B28 *d, const Vec3_80025B28 *a, const Vec3_80025B28 *b) {
     f32 z = a->z - b->z;
     f32 y = a->y - b->y;
@@ -199,7 +110,7 @@ static inline void Vec3Values_80025B28(Vec3_80025B28 *d, f32 x, f32 y, f32 z) { 
 
 static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
-M2C_UNK IzHeap_Free(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, void *, s32);
 
 static inline void DeleteObj10(Obj803DFE00V *p) { delete p; } 
 
@@ -319,17 +230,17 @@ void *AbkAction122_dtor(AbkAction122 *arg0, s32 arg1) {
 M2C_UNK AbkAction122_FreeWork(AbkAction122 *arg0, void *unused1);
 
 M2C_UNK AbkAction122_FreeWork(AbkAction122 *arg0, void *unused1) {
- M2C_UNK IzHeap_Free(s32,s32,s32);
+ M2C_UNK IzHeap_Free(s32,void *,s32);
  extern s32 gAbkWorkHeap;
  Obj803DFE00V *q;
  q=(Obj803DFE00V *)arg0->f90; if(q!=0){DeleteObj10(q);arg0->f90 = 0;}
- if(arg0->f8C!=0){IzHeap_Free(gAbkWorkHeap,(s32)arg0->f8C,0);arg0->f8C=0;}
+ if(arg0->f8C!=0){IzHeap_Free(gAbkWorkHeap,arg0->f8C,0);arg0->f8C=0;}
  if(arg0->f88!=0){IzHeap_Free(gAbkWorkHeap,arg0->f88,0);arg0->f88=0;}
- if(arg0->f84!=0){IzHeap_Free(gAbkWorkHeap,(s32)arg0->f84,0);arg0->f84=0;}
+ if(arg0->f84!=0){IzHeap_Free(gAbkWorkHeap,arg0->f84,0);arg0->f84=0;}
  if(arg0->f80!=0){IzHeap_Free(gAbkWorkHeap,arg0->f80,0);arg0->f80=0;}
  if(arg0->f7C!=0){IzHeap_Free(gAbkWorkHeap,arg0->f7C,0);arg0->f7C=0;}
- if(arg0->f78!=0){IzHeap_Free(gAbkWorkHeap,(s32)arg0->f78,0);arg0->f78=0;}
- if(arg0->f74!=0){IzHeap_Free(gAbkWorkHeap,(s32)arg0->f74,0);arg0->f74 = 0;}
+ if(arg0->f78!=0){IzHeap_Free(gAbkWorkHeap,arg0->f78,0);arg0->f78=0;}
+ if(arg0->f74!=0){IzHeap_Free(gAbkWorkHeap,arg0->f74,0);arg0->f74 = 0;}
 }
 
 void AbkAction122_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
@@ -355,7 +266,7 @@ extern const f32 lbl_80571018[1] = {2.0f};
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void AbkAction122_CalcEnter(AbkAction122 *arg0) {
-s32 IzHeap_Alloc(s32,s32,s32); s32 IzKeyCurve_ctor2(s32,s32,s32);
+s32 IzHeap_Alloc(s32,s32,s32); s32 IzKeyCurve_ctor2(s32,u8 *,s32);
 void HyScreen_GetSize(s32,void*,void*); void fn_8002576C(AbkAction122 *,f32);
 extern s32 gAbkWorkHeap;
 extern T_lbl_805709A0 *gHyCurrentEnv;
@@ -394,11 +305,11 @@ if((s32)SwapU32_80048E44(arg0->f2C->f34)==0) arg0->f6C=1; else arg0->f6C=0;
 arg0->f74 = (Obj803E5260_vtx2 *)IzHeap_Alloc(gAbkWorkHeap,arg0->f34*24,0);
 arg0->f78=(f32 *)IzHeap_Alloc(gAbkWorkHeap,(arg0->f34/2)*4,0);
 arg0->f84=(Obj803E5260_key *)IzHeap_Alloc(gAbkWorkHeap,arg0->f40*16,0);
-arg0->f80=IzHeap_Alloc(gAbkWorkHeap,arg0->f40*4,0);
-arg0->f88=IzHeap_Alloc(gAbkWorkHeap,arg0->f38*16,0);
+arg0->f80=(s32 *)IzHeap_Alloc(gAbkWorkHeap,arg0->f40*4,0);
+arg0->f88=(u8 *)IzHeap_Alloc(gAbkWorkHeap,arg0->f38*16,0);
 if(!arg0->f74||!arg0->f78||!arg0->f84||!arg0->f80||!arg0->f88) goto fail;
 if(arg0->f6C) {
-arg0->f7C=IzHeap_Alloc(gAbkWorkHeap,arg0->f40*88,0);
+arg0->f7C=(u8 *)IzHeap_Alloc(gAbkWorkHeap,arg0->f40*88,0);
 arg0->f8C=(f32 *)IzHeap_Alloc(gAbkWorkHeap,arg0->f40*4,0);
 if(!arg0->f7C||!arg0->f8C)goto fail;
 obj=GnkNew(44); if(obj) obj=IzKeyCurve_ctor2(obj,arg0->f7C,arg0->f40);
@@ -428,40 +339,36 @@ arg0->f0|=0x40000000;
 }
 #pragma pop
 
-typedef struct T_fn_80025458_owner_2 {
-    u8 pad0[0x40];
-    void* f40;
-} T_fn_80025458_owner_2;
 void AbkAction122_CalcUpdate(AbkAction122 *arg0,s32 arg1,f32 dt) {
 void fn_8002576C(AbkAction122 *,f32);
-void fn_80025B28(Trail_80025B28 *,s32,f32);
+void fn_80025B28(AbkAction122 *,s32,f32);
 void fn_800264C8(AbkAction122 *);
 extern const f32 lbl_80571008;
-Unk80025458 *self=(Unk80025458*)arg0;
-T_fn_80025458_owner *owner;
-T_fn_80025458_data *data;
-T_fn_80025458_startData *startData;
+AbkAction122 *self=arg0;
+Obj803E5260_f24_f40 *owner;
+T_Obj803E5260_2C *data;
+T_Obj803E5260_2C *startData;
 f32 current;
-if(self->flags&0x40000000) return;
-owner=(T_fn_80025458_owner *)(self->owner->f40);
-if(owner && (startData=(T_fn_80025458_startData *)self->data, SwapU32_80048E44(startData->f0))) {
+if(self->f0&0x40000000) return;
+owner=self->f24->f40_p;
+if(owner && (startData=self->f2C, SwapU32_80048E44(startData->f0))) {
 current=owner->f4C;
 if(current<SwapF32p_8004747C(&startData->f4)) return;
 if(current<=0.0001f+SwapF32p_8004747C(&startData->f4)) fn_8002576C(arg0, current);
 } else {
 f32 time=AbkAction_GetLocalTime(arg0);
-data=self->data;
+data=self->f2C;
 if(time<SwapF32p_8004747C(&data->f4)) return;
 if(time<=0.0001f+SwapF32p_8004747C(&data->f4)) fn_8002576C(arg0, time);
 }
-data=self->data;
-if(self->time<=SwapF32p_8004747C(&data->f8) || SwapF32p_8004747C(&data->f8)<0.0f) {
-fn_80025B28((Trail_80025B28 *)arg0,arg1,dt);
-} else if(self->time<=SwapF32p_8004747C(&data->f8)+SwapF32p_8004747C(&data->fC)) {
-fn_80025B28((Trail_80025B28 *)arg0,arg1,dt);
+data=self->f2C;
+if(self->f4C<=SwapF32p_8004747C(&data->f8) || SwapF32p_8004747C(&data->f8)<0.0f) {
+fn_80025B28(arg0,arg1,dt);
+} else if(self->f4C<=SwapF32p_8004747C(&data->f8)+SwapF32p_8004747C(&data->fC)) {
+fn_80025B28(arg0,arg1,dt);
 fn_800264C8(arg0);
-} else self->flags|=0x08000000;
-self->time+=dt;
+} else self->f0|=0x08000000;
+self->f4C+=dt;
 }
 
 void AbkAction122_CalcExit(void) {
@@ -474,7 +381,7 @@ void AbkAction122_CalcHold(void) {
 }
 
 void AbkAction122_DrawUpdate(AbkAction122 *arg0) {
-M2C_UNK HyDrawTexStrip(s32,s32,s32);
+M2C_UNK HyDrawTexStrip(void *,s32,s32);
 M2C_UNK HyEnv_PushMatrix(void *);
 M2C_UNK HyEnv_PopMatrix(void *);
 s32 HyEnv_GetMatrix(void *);
@@ -489,7 +396,7 @@ s32 slot;
 S80362BB0 *ctx;
 s32 old;
 S_SetSlot_800373F4_80024D4C *restore; S80362BB0_f120 *state;
-if((arg0->f0&0x40000000) || ((T_80024D4C_9 *)arg0->f80)->f4==0) return;
+if((arg0->f0&0x40000000) || arg0->f80[1]==0) return;
 ctx=(S80362BB0 *)gHyCurrentEnv;
 HyEnv_PushAttr(ctx);
 HyEnv_SetDrawTextureIndexed(ctx,arg0->f70,arg0->f44);
@@ -505,7 +412,7 @@ old=current->f120->f4C;
 SetSlot_800373F4(current,slot);
 HyEnv_PushMatrix((void*)gHyCurrentEnv);
 IzMtx_Identity((void*)HyEnv_GetMatrix((void*)gHyCurrentEnv));
-HyDrawTexStrip((s32)arg0->f74,arg0->f34,1);
+HyDrawTexStrip(arg0->f74,arg0->f34,1);
 HyEnv_PopMatrix((void*)gHyCurrentEnv);
 restore=(S_SetSlot_800373F4_80024D4C *)gHyCurrentEnv;
 SetSlot_800373F4(restore, old);
@@ -530,7 +437,7 @@ void fn_8002576C(AbkAction122 *arg0, f32 farg0) {
     arg0->f4C = ReadSwapF32(&data->f4);
     scale *= IzItoF(SwapU32_80048E44(data->f68));
     for (i = 0; i < arg0->f40; i++) {
-        ((s32 *)arg0->f80)[i] = 0;
+        arg0->f80[i] = 0;
     }
     for (i = 0, k = 0; i < arg0->f34 / 2; i++, k++) {
         if (i > 0 && i % (arg0->f48 + 1) == 0) {
@@ -572,21 +479,17 @@ void fn_8002576C(AbkAction122 *arg0, f32 farg0) {
     }
 }
 
-void fn_80025B28(Trail_80025B28 *arg0, s32 arg1, f32 arg2);
+void fn_80025B28(AbkAction122 *arg0, s32 arg1, f32 arg2);
 
-typedef struct T_fn_80025B28_unk24 {
-    u8 pad0[0x40];
-    s32 f40;
-} T_fn_80025B28_unk24;
-void fn_80025B28(Trail_80025B28 *arg0, s32 arg1, f32 arg2) {
-    void fn_800265B4(S800265B4 *, s32, s32);
+void fn_80025B28(AbkAction122 *arg0, s32 arg1, f32 arg2) {
+    void fn_800265B4(AbkAction122 *, s32, s32);
     void fn_800266FC(AbkAction122 *, s32, s32, s32);
-    void fn_800267E0(S800265B4 *, void *, void *);
+    void fn_800267E0(AbkAction122 *, void *, void *);
     void fn_80026868(AbkAction122 *, s32, s32);
     M2C_UNK HyCamera_GetPosition(s32, f32 *);
     f32 IzVecDistance(void *, void *);
-    void IzKeyCurve_SetKeys(void *, void *, u32);
-    M2C_UNK IzKeyCurve_Eval(void *, void *, f32);
+    void IzKeyCurve_SetKeys(s32, void *, u32);
+    M2C_UNK IzKeyCurve_Eval(s32, void *, f32);
     void IzKeyCurve_SetKey(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
     f32 IzItoF(s32);
     f32 IzFAbs(f32);
@@ -605,7 +508,7 @@ void fn_80025B28(Trail_80025B28 *arg0, s32 arg1, f32 arg2) {
     s32 pi;
     s32 k;
     s32 col;
-    Trail_80025B28 *t;
+    AbkAction122 *t;
     s32 idx;
     s32 j;
     s32 n;
@@ -633,8 +536,8 @@ void fn_80025B28(Trail_80025B28 *arg0, s32 arg1, f32 arg2) {
     u32 x;
 
     t = arg0;
-    if (t->unk24->f40 != 0 && abda_swap32s(t->unk2C[9]) >= 0) {
-        fn_800265B4((S800265B4 *)t, (s32)q, arg1);
+    if (t->f24->f40 != 0 && abda_swap32s(t->f2C->f24) >= 0) {
+        fn_800265B4(t, (s32)q, arg1);
     } else {
         q[2] = 0.0f;
         q[1] = 0.0f;
@@ -642,157 +545,157 @@ void fn_80025B28(Trail_80025B28 *arg0, s32 arg1, f32 arg2) {
         q[3] = lbl_80571010[0];
         IzMtx_GetTrans(q, (void *)arg1);
     }
-    if (t->unk80[0] == 0) {
-        IzVec_Copy((long)t->unk84, (long)q);
-        if (t->unk6C != 0) {
-            t->unk8C[0] = 0.0f;
-            IzKeyCurve_SetKey(t->unk7C, t->unk8C[0], t->unk84[0], t->unk84[1], t->unk84[2],
+    if (t->f80[0] == 0) {
+        IzVec_Copy((long)t->f84_f, (long)q);
+        if (t->f6C != 0) {
+            t->f8C[0] = 0.0f;
+            IzKeyCurve_SetKey(t->f7C, t->f8C[0], t->f84_f[0], t->f84_f[1], t->f84_f[2],
                         0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
         }
-        t->unk80[0] = 1;
+        t->f80[0] = 1;
         return;
     }
-    raw = ((f32 *)t->unk2C)[1];
+    raw = t->f2C->f4;
     bits = __lwbrx(&raw, 0);
     alpha = *(f32 *)&bits;
-    alpha = t->unk4C - alpha;
-    if (arg2 > 0.0001f && t->unk80[t->unk3C] != 0) {
-        t->unk3C++;
+    alpha = t->f4C - alpha;
+    if (arg2 > 0.0001f && t->f80[t->f3C] != 0) {
+        t->f3C++;
     }
-    j = t->unk3C;
+    j = t->f3C;
     if (j > 0) {
         --j;
-        if (t->unk80[j] == 0) {
-            t->unk3C = j;
+        if (t->f80[j] == 0) {
+            t->f3C = j;
         }
     }
-    if (t->unk3C >= t->unk40) {
+    if (t->f3C >= t->f40) {
         if (IzFAbs(arg2) > 0.0001f) {
             zero = 0.0f;
-            for (j = 0; j < t->unk40 - 1; j++) {
-                IzVec_Copy((long)(&t->unk84[j * 4]), (long)(&t->unk84[(j + 1) * 4]));
-                if (t->unk6C != 0) {
-                    t->unk8C[j] = t->unk8C[j + 1];
-                    IzKeyCurve_SetKey(t->unk7C + j * 0x58, t->unk8C[j], t->unk84[j * 4], t->unk84[j * 4 + 1],
-                                t->unk84[j * 4 + 2], zero, zero, zero, zero, zero);
+            for (j = 0; j < t->f40 - 1; j++) {
+                IzVec_Copy((long)(&t->f84_f[j * 4]), (long)(&t->f84_f[(j + 1) * 4]));
+                if (t->f6C != 0) {
+                    t->f8C[j] = t->f8C[j + 1];
+                    IzKeyCurve_SetKey(t->f7C + j * 0x58, t->f8C[j], t->f84_f[j * 4], t->f84_f[j * 4 + 1],
+                                t->f84_f[j * 4 + 2], zero, zero, zero, zero, zero);
                 }
             }
         }
-        t->unk3C = t->unk40 - 1;
-        x = t->unk2C[4];
-        denominator = IzItoF(t->unk38);
+        t->f3C = t->f40 - 1;
+        x = t->f2C->f10;
+        denominator = IzItoF(t->f38);
         step = IzItoF(abda_swap32s(x)) / denominator;
     } else {
-        denominator = IzItoF(t->unk38);
-        step = IzItoF(t->unk3C) / denominator;
+        denominator = IzItoF(t->f38);
+        step = IzItoF(t->f3C) / denominator;
     }
-    IzStdMemcpy((s32)&t->unk84[t->unk3C * 4], (s32)q, 0x10);
-    t->unk80[t->unk3C] = 1;
-    if (t->unk6C != 0) {
-        t->unk8C[t->unk3C] = alpha;
-        n = t->unk3C;
-        IzKeyCurve_SetKey(t->unk7C + n * 0x58, t->unk8C[n], t->unk84[n * 4], t->unk84[n * 4 + 1],
-                    t->unk84[n * 4 + 2], 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    IzStdMemcpy((s32)&t->f84_f[t->f3C * 4], (s32)q, 0x10);
+    t->f80[t->f3C] = 1;
+    if (t->f6C != 0) {
+        t->f8C[t->f3C] = alpha;
+        n = t->f3C;
+        IzKeyCurve_SetKey(t->f7C + n * 0x58, t->f8C[n], t->f84_f[n * 4], t->f84_f[n * 4 + 1],
+                    t->f84_f[n * 4 + 2], 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     }
-    if (t->unk80[1] == 0) {
+    if (t->f80[1] == 0) {
         return;
     }
-    if (t->unk6C != 0) {
-        IzKeyCurve_SetKeys(t->unk90, t->unk7C, t->unk3C + 1);
+    if (t->f6C != 0) {
+        IzKeyCurve_SetKeys(t->f90, t->f7C, t->f3C + 1);
     }
     HyCamera_GetPosition(gHyCurrentEnv->f24, cam);
     zero = 0.0f;
-    for (j = 0; j < t->unk38; j++) {
-        if (t->unk6C != 0) {
-            IzKeyCurve_Eval(t->unk90, t->unk88 + j * 0x10, alpha);
+    for (j = 0; j < t->f38; j++) {
+        if (t->f6C != 0) {
+            IzKeyCurve_Eval(t->f90, t->f88 + j * 0x10, alpha);
         } else if (j == 0) {
-            IzStdMemcpy((s32)(t->unk88 + j * 0x10), (s32)&t->unk84[t->unk3C * 4], 0x10);
+            IzStdMemcpy((s32)(t->f88 + j * 0x10), (s32)&t->f84_f[t->f3C * 4], 0x10);
         } else {
-            fn_80026868((AbkAction122 *)t, (s32)(t->unk88 + j * 0x10), j);
+            fn_80026868(t, (s32)(t->f88 + j * 0x10), j);
         }
-        fn_800267E0((S800265B4 *)t, t->unk88 + j * 0x10, cam);
+        fn_800267E0(t, t->f88 + j * 0x10, cam);
         alpha -= step;
         if (alpha < zero) {
             alpha = zero;
         }
     }
-    if (abda_swap32s(t->unk2C[0x1A]) == 0) {
-        uv = t->unk28;
-        vstep = (uv[17] - uv[15]) / IzItoF(t->unk38);
+    if (abda_swap32s(t->f2C->f68) == 0) {
+        uv = t->f28_f;
+        vstep = (uv[17] - uv[15]) / IzItoF(t->f38);
     } else {
-        uv = t->unk28;
-        vstep = (uv[17] - uv[15]) / IzItoF(t->unk48);
+        uv = t->f28_f;
+        vstep = (uv[17] - uv[15]) / IzItoF(t->f48);
     }
-    width = t->unk54;
+    width = t->f54;
     i = 0;
     k = 0;
     col = 0;
     off = 0;
-    for (; i < t->unk38;) {
+    for (; i < t->f38;) {
         idx = k * 2;
         pi = (k - 1) * 2;
-        if (i == 0 || abda_swap32s(t->unk2C[0xC]) == 1) {
-            if (i == t->unk38 - 1) {
-                IzVec_Sub(d0, t->unk88 + (i - 1) * 0x10, t->unk88 + off);
+        if (i == 0 || abda_swap32s(t->f2C->f30) == 1) {
+            if (i == t->f38 - 1) {
+                IzVec_Sub(d0, t->f88 + (i - 1) * 0x10, t->f88 + off);
             } else {
-                IzVec_Sub(d0, t->unk88 + off, t->unk88 + (i + 1) * 0x10);
+                IzVec_Sub(d0, t->f88 + off, t->f88 + (i + 1) * 0x10);
             }
-            IzVec_Sub(d1, t->unk88 + off, cam);
+            IzVec_Sub(d1, t->f88 + off, cam);
             IzVec_Cross(&dir.x, d0, d1);
         }
-        width -= t->unk58;
+        width -= t->f58;
         IzVec_Normalize((s32)&dir, (s32)&dir);
         IzVec_Scale(&dir, &dir, width);
-        Vec3Sub_80025B28((Vec3_80025B28 *)&a, (Vec3_80025B28 *)(t->unk88 + off), (Vec3_80025B28 *)&dir);
+        Vec3Sub_80025B28((Vec3_80025B28 *)&a, (Vec3_80025B28 *)(t->f88 + off), (Vec3_80025B28 *)&dir);
         a.w = lbl_80571010[0];
-        Vec3Add_80025B28((Vec3_80025B28 *)&b, (Vec3_80025B28 *)&dir, (Vec3_80025B28 *)(t->unk88 + off));
+        Vec3Add_80025B28((Vec3_80025B28 *)&b, (Vec3_80025B28 *)&dir, (Vec3_80025B28 *)(t->f88 + off));
         b.w = lbl_80571010[0];
-        if (abda_swap32s(t->unk2C[0xC]) == 1) {
+        if (abda_swap32s(t->f2C->f30) == 1) {
             if (i > 0) {
-                Vec3Set_80025B28((Vec3_80025B28 *)&prev, &t->unk74[pi].pos);
+                Vec3Set_80025B28((Vec3_80025B28 *)&prev, &t->f74_v[pi].pos);
                 prev.w = lbl_80571010[0];
                 alpha = IzVecDistance(&prev, &b);
                 if (IzVecDistance(&prev, &a) < alpha) {
-                    Vec3Set_80025B28(&t->unk74[idx].pos, (Vec3_80025B28 *)&a);
-                    Vec3Set_80025B28(&t->unk74[idx + 1].pos, (Vec3_80025B28 *)&b);
+                    Vec3Set_80025B28(&t->f74_v[idx].pos, (Vec3_80025B28 *)&a);
+                    Vec3Set_80025B28(&t->f74_v[idx + 1].pos, (Vec3_80025B28 *)&b);
                 } else {
-                    Vec3Set_80025B28(&t->unk74[idx].pos, (Vec3_80025B28 *)&b);
-                    Vec3Set_80025B28(&t->unk74[idx + 1].pos, (Vec3_80025B28 *)&a);
+                    Vec3Set_80025B28(&t->f74_v[idx].pos, (Vec3_80025B28 *)&b);
+                    Vec3Set_80025B28(&t->f74_v[idx + 1].pos, (Vec3_80025B28 *)&a);
                 }
             } else {
-                Vec3Set_80025B28(&t->unk74[0].pos, (Vec3_80025B28 *)&a);
-                Vec3Values_80025B28(&t->unk74[1].pos, b.x, b.y, b.z);
+                Vec3Set_80025B28(&t->f74_v[0].pos, (Vec3_80025B28 *)&a);
+                Vec3Values_80025B28(&t->f74_v[1].pos, b.x, b.y, b.z);
             }
         } else {
-            Vec3Set_80025B28(&t->unk74[idx].pos, (Vec3_80025B28 *)&a);
-            Vec3Set_80025B28(&t->unk74[idx + 1].pos, (Vec3_80025B28 *)&b);
+            Vec3Set_80025B28(&t->f74_v[idx].pos, (Vec3_80025B28 *)&a);
+            Vec3Set_80025B28(&t->f74_v[idx + 1].pos, (Vec3_80025B28 *)&b);
         }
-        switch (abda_swap32s(t->unk2C[7])) {
+        switch (abda_swap32s(t->f2C->f1C)) {
         case 1:
-            if (col == t->unk48) {
-                u0 = t->unk28[17];
+            if (col == t->f48) {
+                u0 = t->f28_f[17];
             } else {
-                u0 = vstep * IzItoF(col) + t->unk28[15];
+                u0 = vstep * IzItoF(col) + t->f28_f[15];
             }
-            SetUV_80025B28(&t->unk74[idx], u0, t->unk28[16]);
-            SetUV_80025B28(&t->unk74[idx + 1], u0, t->unk28[18]);
+            SetUV_80025B28(&t->f74_v[idx], u0, t->f28_f[16]);
+            SetUV_80025B28(&t->f74_v[idx + 1], u0, t->f28_f[18]);
             break;
         case 2:
-            fn_800266FC((AbkAction122 *)t, (s32)&a, (s32)&u0, (s32)&v0);
-            fn_800266FC((AbkAction122 *)t, (s32)&b, (s32)&u1, (s32)&v1);
-            SetUV_80025B28(&t->unk74[idx], u0, v0);
-            SetUV_80025B28(&t->unk74[idx + 1], u1, v1);
+            fn_800266FC(t, (s32)&a, (s32)&u0, (s32)&v0);
+            fn_800266FC(t, (s32)&b, (s32)&u1, (s32)&v1);
+            SetUV_80025B28(&t->f74_v[idx], u0, v0);
+            SetUV_80025B28(&t->f74_v[idx + 1], u1, v1);
             break;
         }
-        if (i > 0 && i % t->unk48 == 0 && i < t->unk38 - 1) {
+        if (i > 0 && i % t->f48 == 0 && i < t->f38 - 1) {
             s32 m = (k + 1) * 2;
-            Vec3Values_80025B28(&t->unk74[m].pos, t->unk74[idx].pos.x, t->unk74[idx].pos.y, t->unk74[idx].pos.z);
-            Vec3Set_80025B28(&t->unk74[m + 1].pos, &(t->unk74 + idx)[1].pos);
-            switch (abda_swap32s(t->unk2C[7])) {
+            Vec3Values_80025B28(&t->f74_v[m].pos, t->f74_v[idx].pos.x, t->f74_v[idx].pos.y, t->f74_v[idx].pos.z);
+            Vec3Set_80025B28(&t->f74_v[m + 1].pos, &(t->f74_v + idx)[1].pos);
+            switch (abda_swap32s(t->f2C->f1C)) {
             case 1:
             case 2:
-                SetUV_80025B28(&t->unk74[m], t->unk28[15], t->unk74[idx].v);
-                SetUV_80025B28(&t->unk74[m + 1], t->unk28[15], t->unk74[idx + 1].v);
+                SetUV_80025B28(&t->f74_v[m], t->f28_f[15], t->f74_v[idx].v);
+                SetUV_80025B28(&t->f74_v[m + 1], t->f28_f[15], t->f74_v[idx + 1].v);
                 break;
             }
             col = 0;
@@ -832,9 +735,9 @@ void fn_800264C8(AbkAction122 *arg0) {
     }
 }
 
-void fn_800265B4(S800265B4 *arg0, s32 arg1, s32 arg2);
+void fn_800265B4(AbkAction122 *arg0, s32 arg1, s32 arg2);
 
-void fn_800265B4(S800265B4 *arg0, s32 arg1, s32 arg2) {
+void fn_800265B4(AbkAction122 *arg0, s32 arg1, s32 arg2) {
  M2C_UNK HyObject_ConcatNodeMatrix(s32, s32, s32, s32);
  M2C_UNK IzMtx_Copy(u32, u32);
  M2C_UNK IzMtx_Identity(void*);
@@ -881,9 +784,9 @@ void fn_800266FC(AbkAction122 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_80023640(fn_800241D8(arg0->f28), arg2, arg3, x, y);
 }
 
-void fn_800267E0(S800265B4 *arg0, void *arg1, void *arg2);
+void fn_800267E0(AbkAction122 *arg0, void *arg1, void *arg2);
 
-void fn_800267E0(S800265B4 *arg0, void *arg1, void *arg2) {
+void fn_800267E0(AbkAction122 *arg0, void *arg1, void *arg2) {
     M2C_UNK IzVec_Sub(void*,void*,void*);
     void IzVec_Normalize(s32, s32);
     void IzVec_Scale(void *, void *, f32);
@@ -941,7 +844,7 @@ void AbkAction122_OnMessage(AbkAction122 *arg0, s32 arg1, Vec4_8003EB0CWords *ar
  for (i=0,index=0,off=0;i<count;index+=4,off+=0x58,i++,p++) {
  p->x+=delta.x; p->y+=delta.y; p->z+=delta.z;
  if (arg0->f6C) {
- IzKeyCurve_SetKey((u8 *)arg0->f7C+off,M2C_FIELD(arg0->f8C,f32 *,index),p->x,p->y,p->z,0.0f,0.0f,0.0f,0.0f,0.0f);
+ IzKeyCurve_SetKey(arg0->f7C+off,M2C_FIELD(arg0->f8C,f32 *,index),p->x,p->y,p->z,0.0f,0.0f,0.0f,0.0f,0.0f);
  }
  }
  }

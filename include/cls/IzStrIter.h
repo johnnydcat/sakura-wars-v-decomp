@@ -1,6 +1,19 @@
 #ifndef CLS_OBJ80439F84_H
 #define CLS_OBJ80439F84_H
 /* IzStrIter: vtable IzStrIter_vtbl (auto/text_803AA360.c); ctor/dtor IzStrIter_ctor; size 0x2DC (stack contexts of HyModelData_Compile / HyBspData_Compile / IzVu_CompilePrimBlock) */
+/* IzStrIter_f64: one 0xB4-byte per-mesh slot of the compile context (HyModelData_Compile / HyBspData_Compile set
+   f4 and fB0 of slot m from the mesh's material; HyModelData_CompileMesh resets fC..f14 and copies slot 0 out) */
+typedef struct IzStrIter_f64 {
+    u8 p0[0x4];
+    s16 f4;
+    u8 p6[0x6];
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    u8 p18[0x98];
+    u8 fB0;
+    u8 pB1[0x3];
+} IzStrIter_f64;
 #define Obj80439F84_MEMBERS \
     union { void *f0; s32 f0_1; }; \
     s32 f4; \
@@ -13,7 +26,7 @@
     s32 f20[3]; \
     u8 f2C[0x34]; \
     s32 f60; \
-    u8 p64[0x174]; \
+    union { u8 p64[0x174]; IzStrIter_f64 f64[2]; }; /* per-mesh slots (f60 of them; the 0x2DC context has room past f1D8) */ \
     s32 f1D8; \
     u8 p1DC[0x100]; /* 0x2DC bytes: the context IzVu_InitContext builds on the stack (HyModelData_Compile, HyBspData_Compile, IzVu_CompilePrimBlock) */
 typedef struct IzStrIter { Obj80439F84_MEMBERS } IzStrIter;

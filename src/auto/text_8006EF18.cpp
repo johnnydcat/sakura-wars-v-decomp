@@ -8,7 +8,7 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
 
 /* structs of this unit (struct conversion, hgen) */
 #include "cls/GnuFile.h"
-#include "cls/S803AF53C.h"
+#include "cls/IzHslElement.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct GnuFile_f48 GnuFile_f48;
 typedef struct T_fn_8006F64C_arg1 T_fn_8006F64C_arg1;
@@ -211,12 +211,12 @@ void MrsLipsync_load(MrsLipsync *arg0) {
  }
 }
 
-S803AF53C *IzHslElement_AddChild(void *);
+IzHslElement *IzHslElement_AddChild(void *);
 void *IzStringRep_Create(void *, s8 *, s32, s32);
 s32 strlen(s8 *);
 void IzHslElement_SetAttr(void *, s32, void *);
 void MrsLipsync_SaveHsl(MrsLipsync *arg0, void *arg1, s8 *arg2) {
- S803AF53C *p;
+ IzHslElement *p;
  S803AF2B4_f8 *str;
  s32 len, v;
  p=IzHslElement_AddChild(arg1);

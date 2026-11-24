@@ -109,10 +109,6 @@ static inline void SetSlot_800373F4(S_SetSlot_800373F4_80026AFC *ctx, s32 slot) 
  ctx->f120->f4C=slot;
 }
 
-typedef struct Vec3_80025B28 { f32 x, y, z; } Vec3_80025B28;
-
-typedef struct Vtx_80025B28 { Vec3_80025B28 pos; f32 u, v, pad; } Vtx_80025B28;
-
 typedef struct SplineState27A10 {
     u8 p0[0x28];
     f32 *uv;

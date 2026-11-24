@@ -54,7 +54,7 @@ typedef struct T_Obj803E51E0_2C { T_Obj803E51E0_2C_MEMBERS } T_Obj803E51E0_2C;
 typedef struct AbkAction605 { Obj803E51E0_MEMBERS } AbkAction605;
 /* T_Obj803E5260_2C: what AbkAction122.f2C points to (struct conversion, step 5) */
 #define T_Obj803E5260_2C_MEMBERS \
-    u8 p0[0x4]; \
+    u32 f0; \
     f32 f4; \
     f32 f8; \
     f32 fC; \
@@ -63,17 +63,19 @@ typedef struct AbkAction605 { Obj803E51E0_MEMBERS } AbkAction605;
     f32 f18; \
     u32 f1C; \
     u32 f20; \
-    u8 p24[0x4]; \
+    u32 f24; \
     f32 f28; \
     f32 f2C; \
-    u8 p30[0x4]; \
+    u32 f30; \
     u32 f34; \
-    u8 p38[0xC]; \
+    f32 f38; \
+    f32 f3C; \
+    f32 f40; \
     f32 f44; \
     f32 f48; \
     f32 f4C; \
     f32 f50; \
-    u8 p54[0x4]; \
+    f32 f54; \
     f32 f58; \
     f32 f5C; \
     f32 f60; \
@@ -91,15 +93,28 @@ typedef struct Obj803E5260_vtx2 {
 } Obj803E5260_vtx2;
 /* Obj803E5260_key: one 0x10-byte entry of AbkAction122.f84 */
 typedef struct Obj803E5260_key { f32 x, y, z, w; } Obj803E5260_key;
+/* Vec3_80025B28 / Vtx_80025B28: one 0x18-byte strip vertex (pos, uv) as AbkAction122 (fn_80025B28) and AbkAction123
+   (auto/text_80026AFC.cpp) fill their vertex arrays one vertex at a time */
+typedef struct Vec3_80025B28 { f32 x, y, z; } Vec3_80025B28;
+typedef struct Vtx_80025B28 { Vec3_80025B28 pos; f32 u, v, pad; } Vtx_80025B28;
+/* Obj803E5260_f8: what AbkAction122.f8 points to (the action's data; f10->f18 selects the attach matrix) */
+typedef struct Obj803E5260_f8_f10 { u8 p0[0x18]; s32 f18; } Obj803E5260_f8_f10;
+typedef struct Obj803E5260_f8 { u8 p0[0x10]; struct Obj803E5260_f8_f10 *f10; } Obj803E5260_f8;
+/* Obj803E5260_f24: what AbkAction122.f24 points to; f40 is the attached object (a HyObject handle for
+   HyObject_ConcatNodeMatrix, its f4C a time for AbkAction122_CalcUpdate) */
+typedef struct Obj803E5260_f24_f40 { u8 p0[0x4C]; f32 f4C; } Obj803E5260_f24_f40;
+typedef struct Obj803E5260_f24 { u8 p0[0x40]; union { s32 f40; struct Obj803E5260_f24_f40 *f40_p; }; } Obj803E5260_f24;
 /* AbkAction122: vtable AbkAction122_vtbl (auto/text_80024D4C.cpp); ctor/dtor AbkAction122_ctor, AbkAction122_dtor; alloc size 0x94; base AbkAction */
 #define Obj803E5260_MEMBERS \
     Obj803E5180_MEMBERS \
-    f32 f8; \
+    struct Obj803E5260_f8 *f8; \
     f32 fC; \
     u8 p10[0x4]; \
     s32 f14; \
-    u8 p18[0x10]; \
-    void *f28; \
+    u8 p18[0x8]; \
+    s32 f20; \
+    struct Obj803E5260_f24 *f24; \
+    union { void *f28; f32 *f28_f; }; \
     struct T_Obj803E5260_2C *f2C; \
     s32 f30; \
     s32 f34; \
@@ -118,12 +133,12 @@ typedef struct Obj803E5260_key { f32 x, y, z, w; } Obj803E5260_key;
     f32 f68; \
     s32 f6C; \
     s32 f70; \
-    struct Obj803E5260_vtx2 *f74; /* f34 / 2 vertex pairs */ \
+    union { struct Obj803E5260_vtx2 *f74; struct Vtx_80025B28 *f74_v; }; /* f34 / 2 vertex pairs (f34 vertices) */ \
     f32 *f78; /* per-pair heights */ \
-    s32 f7C; \
-    s32 f80; \
-    struct Obj803E5260_key *f84; /* f40 keys */ \
-    s32 f88; \
+    u8 *f7C; /* f40 0x58-byte IzKeyCurve keys */ \
+    s32 *f80; /* f40 flags */ \
+    union { struct Obj803E5260_key *f84; f32 *f84_f; }; /* f40 keys */ \
+    u8 *f88; /* f38 0x10-byte vec4s */ \
     f32 *f8C; \
     s32 f90;
 typedef struct AbkAction122 { Obj803E5260_MEMBERS } AbkAction122;
@@ -1648,7 +1663,7 @@ typedef struct Obj803E6978_f34 { Obj803E6978_f34_MEMBERS } Obj803E6978_f34;
     struct Obj803E6978_f34 *f3C; \
     void *f40; \
     void *f44; \
-    s32 f48; \
+    u8 *f48; /* f88 0x58-byte IzKeyCurve keys */ \
     f32 *f4C; /* f88 cumulative key times: [0] start, [1] step */ \
     s32 f50; \
     union { void *f54; f32 (*f54_v)[4]; }; /* f88 vec4s */ \

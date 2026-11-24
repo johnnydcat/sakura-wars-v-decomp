@@ -11,7 +11,6 @@
 #include "cls/ScrFlag.h"
 #include "cls/GnkBatch.h"
 #include "cls/IzHslElement.h"
-#include "cls/S803AF53C.h"
 /* IzTask: local copy of cls/IzTask.h (this unit declares more of its fields) */
 /* IzTask: vtable IzTask_vtbl (auto/text_803AA360.c); ctor/dtor IzTask_ctor, IzTask_ctor2, IzTask_dtor; base IzBase */
 #define Obj80439F30_MEMBERS \
@@ -1994,7 +1993,7 @@ typedef struct { s32 pad; u32 hi:16; u32 lo:16; } Hdr;
 void *IzHslElement_AddChild(void *);
 void IzHslElement_SetAttr(void *, s32, void *);
 void ScrValue_SaveHsl(void *, void *, const char *);
-void ScrHandle_Save(ScrHandle *, S803AF53C *);
+void ScrHandle_Save(ScrHandle *, IzHslElement *);
 ScrFlag *ScrFlag_Get(void);
 ScrSystem *ScrSystem_Get(void);
 s32 strlen(s32);
@@ -2007,7 +2006,7 @@ s32 ScrFlagStore_GetSaveSize(void *, s32, s32);
 s32 ScrFlagStore_Save(void *, s32 *, s32, void *, u32);
 extern const Str803B8C60 lbl_803B8C60;
 
-S803AF53C *ev;
+IzHslElement *ev;
 u8 *cleanup;
 s8 *name;
 s32 offset;
@@ -2021,7 +2020,7 @@ Val t1f0,t1fa,t205,t20c,t160;
 s32 range[2];
 T_fn_800A3568_p *buf;
 T_ReleaseEntryA5C9C_ptr *ref;
-ev=(S803AF53C *)IzHslElement_AddChild(arg1);
+ev=IzHslElement_AddChild(arg1);
 ev->f4=1;
 ev->f10=2;
 name=(s8*)(lbl_803B8C60.sE8);
@@ -2069,7 +2068,7 @@ cleanup=(u8*)collection;
 CipherStore_Release(cleanup); ScrFlagStore_ClearStrings(cleanup); if(cleanup) CipherStore_Release(cleanup);
 }
 
-void ScrHandle_Save(ScrHandle *arg0, S803AF53C *arg1) {
+void ScrHandle_Save(ScrHandle *arg0, IzHslElement *arg1) {
 typedef struct { void *str; s32 value; s32 flags; } Val;
 void *IzHslElement_AddChild(void *);
 void IzHslElement_SetAttr(void *, s32, void *);
@@ -2090,11 +2089,11 @@ s32 ScrSystem_AddSaveChunk(ScrSystem *,T_fn_800A3568_p *);
 void IzFree(void*,s32);
 extern const Str803B8C60 lbl_803B8C60;
 
-S803AF53C *ev;
+IzHslElement *ev;
 u8 *cleanup;
 s8 *name;
 s32 offset;
-ScrHandle *cursor; S803AF53C *ev3; S803AF53C *node; IzHslElement *ev2;
+ScrHandle *cursor; IzHslElement *ev3; IzHslElement *node; IzHslElement *ev2;
 s32 i;
 S803AF2B4_f8 *str;
 s32 len;
@@ -2105,7 +2104,7 @@ s32 range[2];
 T_fn_800A3568_p *buf;
 T_ReleaseEntryA5C9C_ptr *ref;
 s32 j;
-ev=(S803AF53C *)IzHslElement_AddChild(arg1);
+ev=IzHslElement_AddChild(arg1);
 ev->f4=1;
 ev->f10=2;
 name=(s8*)(lbl_803B8C60.s213);
@@ -2131,20 +2130,20 @@ IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s137),&t628);
 if((u32)&t628.str != 0) { ref=t628.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 ScrValue_SaveHsl((void*)(&arg0->f63C),ev,lbl_803B8C60.s13E);
 if(arg0->f524>0) {
-ev2=(IzHslElement *)IzHslElement_AddChild(ev);
+ev2=IzHslElement_AddChild(ev);
 ev2->f4=1;
 ev2->f10=2;
 name=(s8*)(lbl_803B8C60.s14E);
-str=(S803AF2B4_f8 *)ev2->f8;
+str=ev2->f8;
 if(str && --str->f8==0) IzFree(str,0);
 if(name && *name) {
 len=strlen((s32)name);
 if(!name || len<=0) str=NULL;
 else str=(S803AF2B4_f8*)IzStringRep_Create((void *)&ev2->f8,(char*)name,len,0);
-ev2->f8= (u32)(str);
-} else ev2->f8= 0;
+ev2->f8=str;
+} else ev2->f8=NULL;
 for(i=0,cursor=arg0;i<arg0->f524;cursor = (ScrHandle *)&cursor->f4,i++) {
-node=(S803AF53C *)IzHslElement_AddChild(ev2);
+node=IzHslElement_AddChild(ev2);
 v=cursor->f528;
 node->f4=0;
 node->f10=0;
@@ -2155,7 +2154,7 @@ node->f8=NULL;
 }
 }
 if(arg0->f20>0) {
-ev3=(S803AF53C *)IzHslElement_AddChild(ev);
+ev3=IzHslElement_AddChild(ev);
 ev3->f4=1;
 ev3->f10=2;
 name=(s8*)(lbl_803B8C60.s145);

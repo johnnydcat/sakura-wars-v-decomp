@@ -257,7 +257,7 @@ void AbkAction105_FreeWork(AbkAction105 *arg0, void *unused1) {
  if((s32)arg0->f54!=0){IzHeap_Free(gAbkWorkHeap,(s32)arg0->f54,0);arg0->f54 = (void *)0;}
  p=arg0->f40; if(p!=0){GnkDelete(p);arg0->f40=0;}
  if(arg0->f4C!=0){IzHeap_Free(gAbkWorkHeap,(s32)arg0->f4C,0);arg0->f4C=0;}
- if(arg0->f48!=0){IzHeap_Free(gAbkWorkHeap,arg0->f48,0);arg0->f48=0;}
+ if(arg0->f48!=0){IzHeap_Free(gAbkWorkHeap,(s32)arg0->f48,0);arg0->f48=0;}
  q=(Obj803DFE00V *)arg0->f44; if(q!=0){DeleteObj10(q);arg0->f44=0;}
  r=(Obj803DFE00V *)arg0->f50; if(r!=0){DeleteObj10(r);arg0->f50 = (s32)0;}
  if(arg0->f34!=0){IzHeap_Free(gAbkWorkHeap,(s32)arg0->f34,0);arg0->f34=0;}
@@ -511,11 +511,11 @@ f32 step;
             step = lbl_805714E8[0];
             for (k = 0, off10 = 0, off4 = 0, off58 = 0; k < arg0->f88; off10 += 16, off4 += 4, off58 += 88, k++) {
                 rec = (T_fn_80051A70_v70 *)((u8 *) arg0->f54 + off10);
-                IzKeyCurve_SetKey((u8 *) arg0->f48 + off58, M2C_FIELD(arg0->f4C, f32 *, off4),
+                IzKeyCurve_SetKey(arg0->f48 + off58, M2C_FIELD(arg0->f4C, f32 *, off4),
                             rec->f0, rec->f4, rec->f8,
                             step, step, step, step, step);
             }
-            IzKeyCurve_SetKeys(arg0->f44, (void *)arg0->f48, (u32)arg0->f88);
+            IzKeyCurve_SetKeys(arg0->f44, arg0->f48, (u32)arg0->f88);
             t = lbl_805714E8[0];
             step = arg0->f4C[1] / IzItoF(cnt);
             for (j = 0; j < cnt; j++) {
@@ -1011,13 +1011,13 @@ s32 fn_80053948(AbkAction105 *arg0) {
     s32 var_r3;
 
     temp_r3 = IzHeap_Alloc(gAbkWorkHeap, arg0->f88 * 0x58, 0);
-    arg0->f48 = temp_r3;
+    arg0->f48 = (u8 *)temp_r3;
     if (temp_r3 == 0) {
         return 0;
     }
     var_r3 = GnkNew(0x2C);
     if (var_r3 != 0) {
-        var_r3 = IzKeyCurve_ctor2(var_r3, arg0->f48, arg0->f88);
+        var_r3 = IzKeyCurve_ctor2(var_r3, (s32)arg0->f48, arg0->f88);
     }
     arg0->f44 = (void *)var_r3;
     if (var_r3 == 0) {

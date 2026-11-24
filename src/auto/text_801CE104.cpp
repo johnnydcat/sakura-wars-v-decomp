@@ -368,13 +368,13 @@ s32 AdvCameraCollision_ParseHsl(AdvCameraCollision *arg0, s32 arg1, s32 arg2, Po
                     item = IzHslElement_GetChildNamed(node, (s32)(lbl_803C4D3C.s3F), j);
                     v = IzHslElement_GetChild(item, 0);
                     pose = &arg3[IzHslValue_GetInt(IzHslElement_GetAttr(item, (s32)(lbl_803C4D3C.s49)))];
-                    pose->x = (f32)IzHslValue_GetInt(&v->f8);
+                    pose->x = (f32)IzHslValue_GetInt(&v->f8_v);
                     v = IzHslElement_GetNext(v);
-                    pose->y = (f32)IzHslValue_GetInt(&v->f8);
+                    pose->y = (f32)IzHslValue_GetInt(&v->f8_v);
                     v = IzHslElement_GetNext(v);
-                    pose->z = (f32)IzHslValue_GetInt(&v->f8);
+                    pose->z = (f32)IzHslValue_GetInt(&v->f8_v);
                     v = IzHslElement_GetNext(v);
-                    pose->w = (f32)IzHslValue_GetInt(&v->f8);
+                    pose->w = (f32)IzHslValue_GetInt(&v->f8_v);
                     pose->flag = 1;
                     j++;
                 }
