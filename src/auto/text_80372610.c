@@ -655,6 +655,7 @@ void *HyLoader_ThreadMain(void *arg) {
     return 0;
 }
 
+#define HYLOADER_STACK_SIZE 0xC3D70 /* the loader thread's heap-allocated stack */
 void HyLoader_StartThread(void);
 void HyLoader_StartThread(void) {
     M2C_UNK OSCreateThread(s32, void *, s32, void *, s32, s32, s32);
@@ -666,8 +667,8 @@ void HyLoader_StartThread(void) {
     extern s32 gHyLoaderRunning;
 
     gHyLoaderRunning = 1;
-    gHyLoaderStack = IzMalloc(0xC3D70, 0);
-    OSCreateThread((s32)gHyLoaderThread, HyLoader_ThreadMain, 0, (u8 *)gHyLoaderStack + 0xC3D70, 0xC3D70, 0x1F, 1);
+    gHyLoaderStack = IzMalloc(HYLOADER_STACK_SIZE, 0);
+    OSCreateThread((s32)gHyLoaderThread, HyLoader_ThreadMain, 0, (u8 *)gHyLoaderStack + HYLOADER_STACK_SIZE, HYLOADER_STACK_SIZE, 0x1F, 1);
     OSResumeThread((s32)gHyLoaderThread);
 }
 

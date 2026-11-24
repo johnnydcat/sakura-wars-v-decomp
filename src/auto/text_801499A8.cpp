@@ -694,7 +694,7 @@ s32 SlgArmsAreaView_SetupArea(SlgArmsAreaView *self,s32 which,s32 actor) {
  SlgArmsText *attachment; SlgArmsText *linked; SlgArmsSprite *root;
  SlgArmsSprite **roots;
  entry=&SlgArmsAreaViewPanels[arg1];
- obj=(SlgArmsSprite *)(arg0->f60[entry->slot]);
+ obj=(arg0->f60[entry->slot]);
  result=0;
  if(!(arg0->f4&4)&&(obj->fF0&0x8000)) {
  cur=obj->f114;valid=0;
@@ -711,22 +711,22 @@ reset:
  first=entry->first;
  count=n;
 
- o0=(SlgArmsSprite *)(arg0->f60[first+0]);
+ o0=(arg0->f60[first+0]);
  o0->fF0&=~0x8000;
- o1=(SlgArmsSprite *)(arg0->f60[first+1]);
+ o1=(arg0->f60[first+1]);
  o1->fF0&=~0x8000;
- o2=(SlgArmsSprite *)(arg0->f60[first+2]);
+ o2=(arg0->f60[first+2]);
  o2->fF0&=~0x8000;
- o3=(SlgArmsSprite *)(arg0->f60[first+3]);
+ o3=(arg0->f60[first+3]);
  o3->fF0&=~0x8000;
- o4=(SlgArmsSprite *)(arg0->f60[first+4]);
+ o4=(arg0->f60[first+4]);
  o4->fF0&=~0x8000;
- o5=(SlgArmsSprite *)(arg0->f60[first+5]);
+ o5=(arg0->f60[first+5]);
  o5->fF0&=~0x8000;
  if(count>=1&&count<=6) {
  base=entry->base;p=items;offset=(count-1)<<24;slot=entry->slot*4;
  for(i=0;i<count;i++) {
- obj=(SlgArmsSprite *)(arg0->f60[first+i]);
+ obj=(arg0->f60[first+i]);
  SlgArmsSprite_SetAction(obj,(*p)->f94+11,0,-1,0.0f,0.0f);
  cur=((Actor801499A8*)arg0->f60[slot >> 2])->v3(base-offset);
  SlgArmsSprite_AttachSpriteToBone(arg0->f60[slot >> 2],obj,cur);
@@ -745,7 +745,7 @@ reset:
  if(cur!=-1)linked->fC4=cur;
  endSlot=entry->slot;
  roots=arg0->f60;
- root=(SlgArmsSprite *)roots[endSlot];
+ root=roots[endSlot];
  root->f1D4=0;root->f1D8=0;
  SlgArmsSprite_SetupCoordinateText(arg0->f60[endSlot],*(SlgArmsText **)((u8 *)arg0->f58_a + offset));
  }
@@ -781,7 +781,7 @@ void SlgArmsAreaView_PlayOpenAnim(SlgArmsAreaView *arg0, s32 arg1) {
     extern T_lbl_8056FFBC *gSlgWork;
     
     Group80401940 *entry = &SlgArmsAreaViewPanels[arg1];
-    SlgArmsSprite *obj = (SlgArmsSprite *)arg0->f60[entry->slot];
+    SlgArmsSprite *obj = arg0->f60[entry->slot];
     s32 v;
 
     if (gSlgWork->f90 != 0) {
@@ -797,7 +797,7 @@ s32 SlgArmsAreaView_PlayCloseAnim(SlgArmsAreaView *arg0, s32 arg1) {
     M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
 
     Group80401940 *entry = &SlgArmsAreaViewPanels[arg1];
-    SlgArmsSprite *obj = (SlgArmsSprite *)arg0->f60[entry->slot];
+    SlgArmsSprite *obj = arg0->f60[entry->slot];
     s32 cur;
 
     if (!(obj->fF0 & 0x8000)) {
@@ -823,7 +823,7 @@ void SlgArmsAreaView_PlayIdleAnim(SlgArmsAreaView *arg0, s32 arg1) {
     s32 found;
     s32 cur;
     Group80401940 *entry = &SlgArmsAreaViewPanels[arg1];
-    SlgArmsSprite *obj = (SlgArmsSprite *)arg0->f60[entry->slot];
+    SlgArmsSprite *obj = arg0->f60[entry->slot];
     s32 v;
 
     if (obj->fF0 & 0x8000) {

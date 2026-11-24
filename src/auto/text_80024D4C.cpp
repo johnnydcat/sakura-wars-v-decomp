@@ -834,17 +834,16 @@ void AbkAction122_OnMessage(AbkAction122 *arg0, s32 arg1, Vec4_8003EB0CWords *ar
  void IzKeyCurve_SetKey(void *, f32,f32,f32,f32,f32,f32,f32,f32,f32);
  extern const f32 lbl_80571008;
  Vec4_8003EB0C delta;
- s32 index, off;
  Vec4_8003EB0C *p;
  s32 i, count;
  if (arg1 == 0) {
  *(Vec4_8003EB0CWords *)&delta=*arg2;
  p=arg0->f84;
  count=arg0->f40;
- for (i=0,index=0,off=0;i<count;index+=4,off+=0x58,i++,p++) {
+ for (i=0;i<count;i++,p++) {
  p->x+=delta.x; p->y+=delta.y; p->z+=delta.z;
  if (arg0->f6C) {
- IzKeyCurve_SetKey(arg0->f7C+off,M2C_FIELD(arg0->f8C,f32 *,index),p->x,p->y,p->z,0.0f,0.0f,0.0f,0.0f,0.0f);
+ IzKeyCurve_SetKey(arg0->f7C+i*0x58,arg0->f8C[i],p->x,p->y,p->z,0.0f,0.0f,0.0f,0.0f,0.0f);
  }
  }
  }

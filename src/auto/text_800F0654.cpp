@@ -1,5 +1,6 @@
 /* Functions from 0x800F0654 to 0x800F0BA0, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/SlgUnitDoukokuB.h"
 #include "cls/SlgUnitStateBase.h"
@@ -284,12 +285,12 @@ s32 SlgUnitDoukokuBStateAtkNormal_dtor(SlgUnitDoukokuBStateAtkNormal *arg0, s32 
 
 void SlgUnitDoukokuB_dtorThunk(s32 arg0, s32 arg1) {
     s32 SlgUnitDoukokuB_dtor(SlgUnit *, s32);
-    SlgUnitDoukokuB_dtor((SlgUnit *)((char *) arg0 - 0x34), arg1);
+    SlgUnitDoukokuB_dtor((SlgUnit *)((char *) arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgUnitDoukokuBStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     s32 SlgUnitDoukokuBStateAtkNormal_dtor(SlgUnitDoukokuBStateAtkNormal *, s32);
-    SlgUnitDoukokuBStateAtkNormal_dtor((SlgUnitDoukokuBStateAtkNormal *)((char *) arg0 - 0x34), arg1);
+    SlgUnitDoukokuBStateAtkNormal_dtor((SlgUnitDoukokuBStateAtkNormal *)((char *) arg0 - offsetof(SlgUnitDoukokuBStateAtkNormal, f34)), arg1);
 }
 
 void SlgUnitDoukokuC_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

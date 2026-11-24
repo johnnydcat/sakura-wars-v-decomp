@@ -230,7 +230,7 @@ arg0->f58=1;
 GnkTagErrorf(arg0,lbl_803C96B0.s0);
 arg0->f9C=-1;error=-1;MrsUnit_SetResult(arg0,&error);return;
 case 0:
-arg0->f94=(S80213CA4 *)(MrsMemory_GetAreaAddr(3));
+arg0->f94=(MrsMemory_GetAreaAddr(3));
 capacity=MrsMemory_GetAreaSize(3);data=arg0->f94;
 arg0->f98=capacity;arg0->f9C=0;
 if(!((u8 *)data) || (u32)capacity<=0x20) {invalid=-1;MrsUnit_SetResult(arg0,&invalid);return;}
@@ -324,9 +324,11 @@ other=(u8*)MrsGetUnit(0x100d);
 AdvCameraPicture_LoadFilm((s32)other,GnuChunk_FindNth(chunk,0x41504943,0,0),2);
 AdvCameraPicture_LoadFilm((s32)other,GnuChunk_FindNth(chunk,0x41504943,1,0),0);arg0->f58++;break;
 case 2:
-if(((V_AdvSuspend_CmdLoad_fn_80095D1C_0x100d *)(MrsGetUnit(0x100d)))->f4&0x80000000)break;
+{V_AdvSuspend_CmdLoad_fn_80095D1C_0x100d *camera=(V_AdvSuspend_CmdLoad_fn_80095D1C_0x100d *)MrsGetUnit(0x100d);
+if(camera->f4&0x80000000)break;}
 {S80213CA4 *data=arg0->f94;
-p=GnuChunk_Find(((T_AdvSuspend_CmdMemSave_chunk *)(swapSaveWord(data->f8)+(u8 *)data))->f10,0x53504552,0);}
+T_AdvSuspend_CmdMemSave_chunk *base=(T_AdvSuspend_CmdMemSave_chunk *)(swapSaveWord(data->f8)+(u8 *)data);
+p=GnuChunk_Find(base->f10,0x53504552,0);}
 if(!ScrFlag_LoadSuspend(ScrFlag_Get(),p))goto failed;
 {S80213CA4 *data=arg0->f94;
 chunk=((T_AdvSuspend_CmdMemSave_chunk *)(swapSaveWord(data->f8)+(u8 *)data))->f10;}
@@ -534,7 +536,10 @@ s32 fn_802141F4(const S80213CA4 *arg0) {
     size = arg0->f8;
     lo = (size >> 24) | ((size >> 8) & 0xFF00);
     hi = (size << 24) | ((size << 8) & 0xFF0000);
-    temp_r31 = GnuChunk_Find(((T_AdvSuspend_CmdMemSave_chunk *)((u8 *)arg0 + (lo | hi)))->f10, 0x53504552, 0);
+    {
+        T_AdvSuspend_CmdMemSave_chunk *chunk = (T_AdvSuspend_CmdMemSave_chunk *)((u8 *)arg0 + (lo | hi));
+        temp_r31 = GnuChunk_Find(chunk->f10, 0x53504552, 0);
+    }
     return ScrFlag_CheckSaveData(ScrFlag_Get(), temp_r31) != 0;
 }
 

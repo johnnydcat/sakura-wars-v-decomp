@@ -753,19 +753,6 @@ s32 AbkData_SwapMomlist(AbkData *, s32, s32, u32, s32);
  * field indexes with explicit shifts (its own CSE temps): that moves mwcc's hidden >100-instruction block
  * split to where the original has it (see memory mwcc-regalloc: HIDDEN BLOCK SPLITS). */
 #define ENTRY_8001F148 (arg0->fC->f28[arg1]->f44[arg2])
-typedef struct T_m_ENTRY_SHL_8001F148_arg0 {
-    u8 pad0[0xC];
-    struct T_m_ENTRY_SHL_8001F148_fC *fC;
-} T_m_ENTRY_SHL_8001F148_arg0;
-typedef struct T_m_ENTRY_SHL_8001F148_fC {
-    u8 pad0[0x28];
-    u8 * f28;
-} T_m_ENTRY_SHL_8001F148_fC;
-typedef struct T_m_ENTRY_SHL_8001F148_deref_arg1 {
-    u8 pad0[0x44];
-    u8 * f44;
-} T_m_ENTRY_SHL_8001F148_deref_arg1;
-#define ENTRY_SHL_8001F148 (*(u8 **)((u8 *)((T_m_ENTRY_SHL_8001F148_deref_arg1 *)(*(void **)((u8 *)((T_m_ENTRY_SHL_8001F148_arg0 *)arg0)->fC->f28 + (arg1 << 2))))->f44 + (arg2 << 2)))
 static inline void SwapU32_8001F148(u32 *p) { u32 v = *p; v = __lwbrx(&v, 0); *p = v; }
 static inline void SwapF32_8001F148(f32 *p) { u32 r; f32 v = *p; r = __lwbrx(&v, 0); *(u32 *)&v = r; *(u32 *)p = *(u32 *)&v; }
 
@@ -782,7 +769,7 @@ s32 AbkData_SwapObject(AbkData *arg0, u32 arg1, u32 arg2, s32 arg3) {
         SwapF32_8001F148((f32 *)&ENTRY_8001F148->f14);
         SwapF32_8001F148((f32 *)&ENTRY_8001F148->f18);
         SwapF32_8001F148((f32 *)&ENTRY_8001F148->f1C);
-        SwapF32_8001F148((f32 *)(ENTRY_SHL_8001F148 + 0x20));
+        SwapF32_8001F148((f32 *)&arg0->fC->f28[(u32)arg1]->f44[(u32)arg2]->f20); /* (u32): a no-op conversion of the u32 indexes; the plain ENTRY_8001F148 form changes the code */
         SwapF32_8001F148((f32 *)&ENTRY_8001F148->f24);
         SwapF32_8001F148((f32 *)&ENTRY_8001F148->f28);
         SwapF32_8001F148((f32 *)&ENTRY_8001F148->f2C);

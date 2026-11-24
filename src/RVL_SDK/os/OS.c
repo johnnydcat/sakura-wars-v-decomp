@@ -32,6 +32,19 @@ extern BOOL __OSInReboot;
 
 static OSBootInfo* volatile BootInfo;
 
+/* the disc's boot info 2 block (bi2.bin) that the apploader leaves at *(0x800000F4) */
+typedef struct OSBI2 {
+    u32 debugMonitorSize;
+    u32 simMemSize;
+    u32 argOffset;
+    u32 debugFlag;
+    u32 trackLocation;
+    u32 trackSize;
+    u32 countryCode;
+    u32 unk1C;
+    u32 unk20;
+    u32 padSpec;
+} OSBI2;
 static u32* BI2DebugFlag;
 static u32 BI2DebugFlagHolder;
 
@@ -460,7 +473,7 @@ static void ReportOSInfo(void) {
 #pragma push
 #pragma global_optimizer off
 void OSInit(void) {
-    void* bi2StartAddr;
+    OSBI2* bi2StartAddr;
     void* arenaAddr;
     void* tmp;
     u32 revision, version, date;
@@ -481,10 +494,10 @@ void OSInit(void) {
     PPCMthid4(0x83900000); PPCDisableSpeculation(); PPCSetFpNonIEEEMode();
     BootInfo = (OSBootInfo*)OSPhysicalToCached(0);
     BI2DebugFlag = 0; __DVDLongFileNameFlag = 0;
-    bi2StartAddr = *(void**)OSPhysicalToCached(0xF4);
+    bi2StartAddr = *(OSBI2**)OSPhysicalToCached(0xF4);
     if (bi2StartAddr) {
-        BI2DebugFlag = (u32*)((u8*)bi2StartAddr + 12);
-        __PADSpec = *(u32*)((u8*)bi2StartAddr + 0x24);
+        BI2DebugFlag = &bi2StartAddr->debugFlag;
+        __PADSpec = bi2StartAddr->padSpec;
         *(u8*)OSPhysicalToCached(0x30E8) = *BI2DebugFlag;
         *(u8*)OSPhysicalToCached(0x30E9) = __PADSpec;
     } else if (((OSBootInfo*)OSPhysicalToCached(0))->arenaHi) {

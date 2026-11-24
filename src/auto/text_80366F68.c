@@ -751,7 +751,7 @@ void HyDebugViewer_DrawTextureInfoPage(void *arg0, s32 arg1, s32 arg2, s32 *arg3
     s32 v;
     f32 f;
     s32 reset;
-    HyDebugViewer *self = (HyDebugViewer *)arg0;
+    HyDebugViewer *self = arg0;
 #define PRINT ((void (*)(f32, f32, const char *, ...))IzDbgPrint)
 
     count = self->f204;

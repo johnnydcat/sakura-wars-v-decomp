@@ -490,7 +490,7 @@ extern "C" void SlgUnitStateAtkCoop_ReleaseResource(BattleSlots8018 *arg0) {
 
     SlgUnitStateAtkCoop_DeleteAbks(obj);
     {
-        SlgMain *g = (SlgMain *)gSlgMain;
+        SlgMain *g = gSlgMain;
         s32 v = g ? ((s32)g->fB4) : 0;
         if (v) {
             s32 q = gSlgVibration;
@@ -944,7 +944,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         } else if(!(arg0->f48&0x11))
             SlgSound_Play(GetUnk9C()->f48,0x27,0,1,-1,0.0f);
         mgr4=arg0->f4C;
-        effect2=(S801CBC9C *)SlgUnit_CreateAbkFromDesc(arg0->f4C,Actor_SubResource(mgr4,0x25),0x28A3,0); effect2 = (S801CBC9C *)((u8 *)(u32)effect2); /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
+        effect2=SlgUnit_CreateAbkFromDesc(arg0->f4C,Actor_SubResource(mgr4,0x25),0x28A3,0); effect2 = (S801CBC9C *)((u8 *)(u32)effect2); /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
         p=(void*)(gSlgMain ? gSlgMain->fB4 : 0);
         ready2=gSlgWork->f2F74==0;
         if(p && gSlgVibration) SlgVibration_Request((void*)gSlgVibration,0x5E,30.0f);

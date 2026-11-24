@@ -4,15 +4,6 @@
 #include "cpp/GnkTask.hpp"
 #include "cls/S800241D8.h"
 /* structs of this unit (struct conversion, hgen) */
-/* T80051530_data: object behind AbkAction105_CalcEnter:data (inferred from its accesses, s51) */
-#define T80051530_data_MEMBERS \
-    u8 p0[0xB0]; \
-    u32 fB0; \
-    u8 pB4[0x14]; \
-    u32 fC8; \
-    u32 fCC; \
-    u32 fD0;
-typedef struct T80051530_data { T80051530_data_MEMBERS } T80051530_data;
 /* pointee structs (pointer analysis, s58) */
 typedef struct S800241D8_f30 S800241D8_f30;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
@@ -294,7 +285,7 @@ void AbkAction105_CalcEnter(AbkAction105 *arg0) {
 void fn_800537EC(AbkAction105 *); s32 fn_80053948(AbkAction105 *); s32 fn_800539CC(AbkAction105 *);
 s32 IzHeap_Alloc(s32,s32,s32); f32 IzItoF(s32);
 u32 offset; f32 *values; f32 *previous;
-T_Obj803E6978_2C *initial;T80051530_data *data; struct {T_fn_80051530_p *p;} typeData; T_Obj803E6978_2C *tail;
+T_Obj803E6978_2C *initial;T_Obj803E6978_2C *data; struct {T_fn_80051530_p *p;} typeData; T_Obj803E6978_2C *tail;
 f32 *p;
 u32 startFrame, endFrame;
 s32 kind,i,count; s32 trackIndex; T_Obj803E6978_2C *trackData; s32 allocationSize;
@@ -302,14 +293,15 @@ f32 duration; f32 frameTime;
 u32 swapWord; f32 swapRaw; u32 off; u32 w2; u32 u2; f32 v2;
 if(arg0->f0&0x40000000)return;
 initial=arg0->f2C;
-count=(s32)ABDA_SWAP32(((T_fn_80051530_f28 *)arg0->f28)->f30->f0);
+T_fn_80051530_f28 *res=(T_fn_80051530_f28 *)arg0->f28; /* AbkAction105.f28 is void * in the header */
+count=(s32)ABDA_SWAP32(res->f30->f0);
 if((s32)SwapU32_80048E44(initial->fAC)==1){
 arg0->f90=SwapU32_80048E44(initial->fC0);
 if((s32)SwapU32_80048E44(initial->fC4)>0)arg0->f94=SwapU32_80048E44(initial->fC4);
 else arg0->f94=arg0->f90;
 arg0->f80=arg0->f90*arg0->f94;
 if(!count)goto fail;
-data=(T80051530_data *)arg0->f2C;
+data=arg0->f2C;
 if((s32)SwapU32_80048E44(data->fB0)>=count)goto fail;
 startFrame=data->fC8;
 if((s32)SwapU32_80048E44(startFrame)<0 || (s32)SwapU32_80048E44(startFrame)>=arg0->f80)goto fail;
@@ -624,7 +616,7 @@ data=arg0->f2C;
 lo=(rawc0=data->f7C,pairc0[0]=rawc0,*(u32*)&pairc0[1]=__lwbrx(pairc0,0),pairc0[1]);hi=(rawc8=data->f80,pairc8[0]=rawc8,*(u32*)&pairc8[1]=__lwbrx(pairc8,0),pairc8[1]);base=(rawd0=data->f7C,paird0[0]=rawd0,*(u32*)&paird0[1]=__lwbrx(paird0,0),paird0[1]);
 hi-=lo;
 IzVec_Scale(vec,vec,base+IzFRand(hi));
-IzStdMemcpy((s32)(void *)arg1+0x10,(s32)vec,16);
+IzStdMemcpy((s32)&arg1->f10,(s32)vec,16);
 } else if(ABDA_SWAP32(mode)==0) {
 data=arg0->f2C;
 hi=(raw90=data->f78,pair90[0]=raw90,*(u32*)&pair90[1]=__lwbrx(pair90,0),pair90[1]);lo=(raw98=data->f74,pair98[0]=raw98,*(u32*)&pair98[1]=__lwbrx(pair98,0),pair98[1]);z=fn_8005263C(arg0,lo,hi);
@@ -944,10 +936,10 @@ return IzFtoI(lbl_80571518[0]*(angle-lbl_805714EC[0]));
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_800537EC(AbkAction105 *arg0) {
-s32 off; u32 raw; u8 *base; s32 i;
-for(i=0,off=0; raw=arg0->f2C->f48,i<(s32)ABDA_SWAP32(raw);off+=0x5C,i++){
+u32 raw; s32 i;
+for(i=0; raw=arg0->f2C->f48,i<(s32)ABDA_SWAP32(raw);i++){
 if(i==(s32)ABDA_SWAP32(raw)-1) arg0->f34[i].f58=0;
-else {base=(u8 *)arg0->f34;((Obj803E6978_f34 *)(base+off))->f58=(Obj803E6978_f34 *)(base+(u32)(i+1)*0x5C);}
+else {Obj803E6978_f34 *pool=arg0->f34;pool[i].f58=&pool[(u32)(i+1)];} /* (u32): keeps i+1 from folding into the displacement */
 }
 arg0->f3C=arg0->f34;
 arg0->f38 = 0;

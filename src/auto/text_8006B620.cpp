@@ -670,13 +670,13 @@ void MrsDebugGamma_SetEntry(MrsDebugGamma *arg0, s32 arg1, f32 *arg2) {
             f32 v=*value; node->kind=kind; node->type=type; node->value.real=v;
             str=(S8006CC90_f0 *)node->str;
             if(str && --str->f8==0) IzFree(str,0);
-            node->str=(S8006CC90_f0 *)0;
+            node->str=0;
             name=*namep;
             str=(S8006CC90_f0 *)node->name;
             if(str && --str->f8==0) IzFree(str,0);
             if(name && *(const s8*)name) {
                 len=strlen(name);
-                if(!name || len<=0) str=(S8006CC90_f0 *)0;
+                if(!name || len<=0) str=0;
                 else str=(S8006CC90_f0 *)IzStringRep_Create(&node->name,name,len,0);
                 node->name=str;
             } else node->name=0;
@@ -778,11 +778,11 @@ str=(S8006CC90_f0 *)node->str;
 if(str && --str->f8==0) IzFree(str,0);
 if(name && *name) {
 len=strlen((char*)name);
-if(!name || len<=0) str=(S8006CC90_f0 *)0;
+if(!name || len<=0) str=0;
 else str=(S8006CC90_f0 *)IzStringRep_Create(&node->str,(char*)name,len,0);
 node->str=str;
-} else node->str=(S8006CC90_f0 *)0;
-temp.str=(S8006CC90_f0 *)0;temp.value=arg1;temp.flags=0;
+} else node->str=0;
+temp.str=0;temp.value=arg1;temp.flags=0;
 IzHslElement_SetAttr(node,lbl_8056ED9C,&temp);
 if((u32)&temp!=0) {
 str=temp.str;
@@ -795,7 +795,7 @@ child->type=1;
 child->value.real=1.0f;
 str=(S8006CC90_f0 *)child->str;
 if(str && --str->f8==0) IzFree(str,0);
-child->str=(S8006CC90_f0 *)0;
+child->str=0;
 }
 }
 return (s32)node;
@@ -1294,7 +1294,7 @@ void MrsDebugScene_Phase3Pre(MrsDebugScene *arg0) {
  GnkDebugMenu_Phase3Pre(arg0);
  mgr=MrsGetUnit(0x105);
  if(mgr==0) return;
- o=(T_MrsDebugScene_Phase3Pre_o *)0;
+ o=0;
  self = arg0->f108;
  p=(Obj803E71D0_f38 *)MrsScene_FindPlane(mgr,self->fF4);
  if(p) o=p->fB8;

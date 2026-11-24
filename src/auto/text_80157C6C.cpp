@@ -954,8 +954,8 @@ void fn_80159420(SlgArmsMainGauge *arg0, s32 arg1, s32 arg2, f32 farg0) {
     struct Entry804027B8 *e;
 
     e = &lbl_804027B8[arg1];
-    obj1 = (SlgArmsSprite *)arg0->f60[e->f8];
-    obj2 = (SlgArmsSprite *)arg0->f60[e->f14];
+    obj1 = arg0->f60[e->f8];
+    obj2 = arg0->f60[e->f14];
     if (e->enabled == 0) {
         return;
     }
@@ -1387,7 +1387,7 @@ void fn_8015A74C(SlgArmsMainGauge *arg0) {
     SlgArmsSprite *model;
     s32 id;
     if (fn_8015B594(arg0) == 1) {
-        model = (SlgArmsSprite *)arg0->f60[(u32)(arg0->f220 + 13)];
+        model = arg0->f60[(u32)(arg0->f220 + 13)];
         id = model->f114;
         if (id == 0x27 || id == 0x2A || id == 0x2D || id == 0x30 || id == 0x46) {
             if (SlgUnits_FindById(&gSlgWork->f64_s, arg0->f198)->f3B8 == 2) {

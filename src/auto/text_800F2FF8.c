@@ -728,7 +728,7 @@ void SlgUnitEnt_SetupSpirals(SlgUnitEnt *arg0) {
         result = 0;
     }
     if (&v.obj != NULL) {
-        obj = (S801752C8 *)v.obj;
+        obj = v.obj;
         if (obj != 0) {
             s32 count = obj->f8 - 1;
             obj->f8 = count;
