@@ -49,11 +49,6 @@ typedef struct V_fn_80382880_arg0 {
     union { u8 f60[0x2C]; struct { u8 p60[0x4]; u32 f64; u8 p68[0x1C]; s32 f84; s32 f88; }; }; /* sub-object (IzHeap_ctor) */ \
     u8 f8C[0x3C];  /* sub-object (IzMutex_ctor) */
 typedef struct S8038297C_mgr { S8038297C_mgr_MEMBERS } S8038297C_mgr;
-/* S80382E20_temp_r4: pointer type inferred from use (tinf): HyStackFree:temp_r4 */
-#define S80382E20_temp_r4_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S80382E20_temp_r4 { S80382E20_temp_r4_MEMBERS } S80382E20_temp_r4;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_80570AAC T_lbl_80570AAC;
 typedef struct T_fn_803825F4_arg1 T_fn_803825F4_arg1;
@@ -97,15 +92,19 @@ extern void *gIzAfsPartitionList;
 ;
 ;
 
-typedef struct {
+/* a block header of the stack allocator (count = the size in blocks including the header) */
+typedef struct StackBlock {
     s32 count;
-    void *owner;
+    struct StackHeap *owner;
     u8 pad8[8];
 } StackBlock;
 
-typedef struct {
-    s32 base;
-    StackBlock *top;
+/* the stack allocator (lbl_8056B730, 0x10 bytes): blocks are taken downwards from top */
+typedef struct StackHeap {
+    s32 base; /* the 64-byte aligned start */
+    StackBlock *top; /* the current top (the aligned end at first) */
+    s32 size; /* top - base after HyStackInit */
+    s32 fC;
 } StackHeap;
 
 typedef struct ChainOwner {
@@ -879,16 +878,16 @@ void HyReportError(s32 arg0, s32 arg1) {
 }
 
 void HyStackInit(s32 arg0, s32 arg1) {
-    extern s32 lbl_8056B730[4];
+    extern StackHeap lbl_8056B730;
 
-    lbl_8056B730[0] = (arg0 + 0x3F) & 0xFFFFFFC0;
-    lbl_8056B730[1] = (arg0 + arg1) & 0xFFFFFFC0;
-    lbl_8056B730[2] = lbl_8056B730[1] - lbl_8056B730[0];
+    lbl_8056B730.base = (arg0 + 0x3F) & 0xFFFFFFC0;
+    lbl_8056B730.top = (StackBlock *)((arg0 + arg1) & 0xFFFFFFC0);
+    lbl_8056B730.size = (s32)lbl_8056B730.top - lbl_8056B730.base;
 }
 
 void *HyStackAlloc(s32 arg0) {
-    extern s32 lbl_8056B730[4];
-    StackHeap *heap = (StackHeap *)lbl_8056B730;
+    extern StackHeap lbl_8056B730;
+    StackHeap *heap = &lbl_8056B730;
     s32 count = arg0 + 1;
 
     heap->top -= count;
@@ -897,16 +896,11 @@ void *HyStackAlloc(s32 arg0) {
     return heap->top + 1;
 }
 
-typedef struct V_fn_80382E20_arg0 {
-    s32 f0;
-    void * f4;
-    u8 p8[0x8];
-} V_fn_80382E20_arg0;
-void HyStackFree(V_fn_80382E20_arg0 *arg0) {
-    S80382E20_temp_r4 *temp_r4;
+void HyStackFree(StackBlock *arg0) {
+    StackHeap *heap;
 
-    temp_r4 = (S80382E20_temp_r4 *)(arg0[-1].f4);
-    temp_r4->f4 = (s32) (temp_r4->f4 + (arg0[-1].f0 * 0x10));
+    heap = arg0[-1].owner;
+    heap->top = heap->top + arg0[-1].count;
 }
 
 extern const char lbl_803DA920[22] = "Bad compiler setting.";
@@ -1098,6 +1092,6 @@ s32 lbl_80570AB4 = 0;  /* 0x80570AB4 */
 void (*gHyReportErrorCallback)(s32, s32, void *) = 0;  /* 0x80570AB8 */
 
 T_fn_80382D68_p *gHyErrorTableBuckets[32] = {0};  /* 0x8056B6B0 */
-s32 lbl_8056B730[4] = {0};  /* 0x8056B730 */
+StackHeap lbl_8056B730 = {0};  /* 0x8056B730 */
 
 } /* extern "C" */

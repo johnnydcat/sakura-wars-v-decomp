@@ -13,19 +13,35 @@ struct T_BootOffsetDED0_buffer { T_BootOffsetDED0_buffer_MEMBERS };
 #define T_fn_8034DED0_lowmem_MEMBERS \
     s32 f0; \
     u8 p4[0x317C]; \
-    s32 f3180;
+    s32 f3180; \
+    u8 f3184;
 struct T_fn_8034DED0_lowmem { T_fn_8034DED0_lowmem_MEMBERS };
+/* the 0x2000-byte argument block: f8 = offset of the argc word, then the argv offsets; the strings fill it from the end */
 #define T_fn_8034D510_base_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
+    union { \
+        struct { u8 p0[0x8]; s32 f8; }; \
+        u8 bytes[0x2000]; \
+    };
 struct T_fn_8034D510_base { T_fn_8034D510_base_MEMBERS };
+
+/* the exec parameter block (the SDK's OSExecParams, include/sdk/rvl/revolution/os/OSExecParams.h; that header is
+   not on this unit's include path) */
+typedef struct OSExecParams {
+    BOOL valid;
+    u32 restartCode;
+    u32 bootDol;
+    void *regionStart;
+    void *regionEnd;
+    BOOL argsUseDefault;
+    void *argsAddr;
+} OSExecParams;
 
 extern M2C_UNK Control_804EF140[100];
 
-static inline s32 *SaveExecParamsDED0(s32 *params) {
+static inline OSExecParams *SaveExecParamsDED0(OSExecParams *params) {
 void *OSAllocFromMEM1ArenaLo(u32,u32);M2C_UNK memcpy(void*,void*,s32);
-s32 *copy=((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(28,1);
-memcpy(copy,params,28);
+OSExecParams *copy=((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(sizeof(OSExecParams),1);
+memcpy(copy,params,sizeof(OSExecParams));
 *(void**)0x800030F0=copy;
 return copy;
 }
@@ -95,22 +111,22 @@ s32 PackArgs(void *arg0, s32 arg1, s32 *arg2) {
     if (arg1 == 0) {
         base->f8 = 0;
     } else {
-        top = (u8 *)base + 0x2000;
+        top = base->bytes + sizeof(base->bytes);
         n = arg1;
         while (--arg1 >= 0) {
             s = (u8 *)arg2[arg1];
             top -= strlen((char *)s) + 1;
             strcpy((char *)top, (char *)s);
-            arg2[arg1] = top - (u8 *)base;
+            arg2[arg1] = top - base->bytes;
         }
-        offset = (u32)(top - (u8 *)base) & ~3;
-        dst = (s32 *)((u8 *)base + offset);
+        offset = (u32)(top - base->bytes) & ~3;
+        dst = (s32 *)&base->bytes[offset];
         dst -= n + 1;
         for (j = 0; j < n + 1; j++) {
             dst[j] = arg2[j];
         }
         dst[-1] = n;
-        base->f8 = (u8 *)(dst - 1) - (u8 *)base;
+        base->f8 = (u8 *)(dst - 1) - base->bytes;
     }
     return 1;
 }
@@ -153,27 +169,27 @@ s32 PackInstallerArgs(void *arg0,s32 arg1,s32 *arg2) {
  memset(base,0,0x2000);
  if(arg1==0) base->f8=0;
  else {
- top=(u8 *)base+0x2000;
+ top=base->bytes+sizeof(base->bytes);
  n=arg1;
  while(--arg1>=0) {
  if(arg1<2 || arg1%2) {
  s=(u8*)arg2[arg1];
  top-=strlen((char*)s)+1;
  strcpy((char*)top,(char*)s);
- arg2[arg1]=top-(u8 *)base;
+ arg2[arg1]=top-base->bytes;
  } else {
  s=(u8*)arg2[arg1];
  top-=wcslen(s)*4+1;
  Utf16ToArg((s8*)top,(s8*)s);
- arg2[arg1]=top-(u8 *)base;
+ arg2[arg1]=top-base->bytes;
  }
  }
- offset=(u32)(top-(u8 *)base)&~3;
- dst=(s32*)((u8 *)base+offset);
+ offset=(u32)(top-base->bytes)&~3;
+ dst=(s32*)&base->bytes[offset];
  dst-=n+1;
  for(j=0;j<(u32)(n+1);j++) dst[j]=arg2[j];
  dst[-1]=n;
- base->f8=(u8*)(dst-1)-(u8 *)base;
+ base->f8=(u8*)(dst-1)-base->bytes;
  }
  return 1;
 }
@@ -196,13 +212,13 @@ static void Callback(void) {
     Prepared = 1;
 }
 
-void __OSGetExecParams(s32 *params) {
+void __OSGetExecParams(OSExecParams *params) {
     M2C_UNK memcpy(void *, void *, s32);
 
     if (*(u32 *)0x800030F0 >= 0x80000000) {
-        memcpy(params, *(void **)0x800030F0, 0x1C);
+        memcpy(params, *(void **)0x800030F0, sizeof(OSExecParams));
     } else {
-        *params = 0;
+        params->valid = 0;
     }
 }
 
@@ -359,20 +375,20 @@ u8 b1b0[48],b180[48],b150[48],b120[48],bf0[48],bc0[48],b90[48],b60[48];
 u64 title[4] __attribute__((aligned(32)));
 u32 fileOffset,size;void *dest;
 void (*finish)(void);s32 (*mainfn)(void**,u32*,u32*);void (*init)(void*);
-ImgHeader *header; s32 *params,*copy; T_fn_8034DED0_lowmem *lowmem;u8 *buffer;s32 offset,newFormat;u32 loadOffset,loadSize; void *loadDest;
+ImgHeader *header; OSExecParams *params,*copy; T_fn_8034DED0_lowmem *lowmem;u8 *buffer;s32 offset,newFormat;u32 loadOffset,loadSize; void *loadDest;
 OSDisableInterrupts();
 if(__OSInReboot)lbl_80570718=*(s32*)0x80003194;
 __OSRestoreCodeExecOnMEM1(0xBA2CF);
-params=((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(28,1);
-params[0]=1;params[1]=arg1;params[3]=arg2;params[4]=arg3;params[5]=arg4;
-if(!arg4){params[6]=(s32)((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(0x2000,1);if((u32)lbl_80570718==2&&!__OSInReboot)PackInstallerArgs((void*)params[6],argc,argv);else PackArgs((void*)params[6],argc,argv);}
+params=((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(sizeof(OSExecParams),1);
+params->valid=1;params->restartCode=arg1;params->regionStart=(void*)arg2;params->regionEnd=(void*)arg3;params->argsUseDefault=arg4;
+if(!arg4){params->argsAddr=((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(0x2000,1);if((u32)lbl_80570718==2&&!__OSInReboot)PackInstallerArgs(params->argsAddr,argc,argv);else PackArgs(params->argsAddr,argc,argv);}
 DVDInit();DVDSetAutoInvalidation(1);DVDResume();Prepared=0;__DVDPrepareResetAsync(Callback);
 __OSMaskInterrupts(-16);__OSUnmaskInterrupts(16);OSEnableInterrupts();
 while(Prepared!=1){}
 __OSLaunchNextFirmware();
 if((u32)arg1==0xA0000000&&!__OSInReboot){
 if(ESP_InitLib()!=0)return;if(ESP_GetTitleId(title)!=0)return;if(((s32(*)(void))ESP_CloseLib)()!=0)return;
-snprintf((char*)params[6]+argv[1],17,"%016llx",title[0]);
+snprintf((char*)params->argsAddr+argv[1],17,"%016llx",title[0]); /* argv[1] = the argument's offset in the block (PackArgs) */
 }
 header=((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(32,32);
 offset=BootOffsetDED0(b120);
@@ -386,7 +402,7 @@ if((u32)entry==0xFFFFFFFF){
 offset=BootOffsetDED0(bf0);
 entry=((header->size+32)>>2)+offset;
 }
-params[2]=entry;
+params->bootDol=entry;
 header->entry(&init,&mainfn,&finish);
 copy=SaveExecParamsDED0(params);
 init((void*)OSReport);((void(*)(void*))OSSetArenaLo)(copy);
@@ -394,7 +410,7 @@ while(mainfn(&dest,&size,&fileOffset)){
 loadOffset=fileOffset>>__DVDLayoutFormat;loadSize=size;loadDest=dest;DVDReadAbsAsyncPrio(bc0,loadDest,loadSize,loadOffset,0,0);while(DVDGetCommandBlockStatus(bc0)!=0){if(DVDGetCommandBlockStatus(bc0)>2||DVDGetCommandBlockStatus(bc0)<0)__OSReturnToMenuForError();}
 }
 entry=((s32(*)(void))finish)();
-lowmem=(T_fn_8034DED0_lowmem *)0x80000000; lowmem->f3180=lowmem->f0;((u8 *)lowmem)[0x3184]=0x80;
+lowmem=(T_fn_8034DED0_lowmem *)0x80000000; lowmem->f3180=lowmem->f0;lowmem->f3184=0x80;
 copy=SaveExecParamsDED0(params);
 *(volatile u32*)0xCC003024=7;OSDisableInterrupts();((void(*)(u32))Run)(entry);
 }else{

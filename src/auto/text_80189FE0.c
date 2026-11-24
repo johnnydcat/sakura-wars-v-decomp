@@ -431,7 +431,7 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
 #pragma pop
 
 void SlgUnitStateAtkCoop_Kill(void *arg0) {
-    void SlgUnitStateAtkCoop_ReleaseResource(struct BattleSlots8018 *);
+    void SlgUnitStateAtkCoop_ReleaseResource(SlgUnitStateAtkCoop *);
     
     
     R_fn_800A6B60 *obj;
@@ -482,13 +482,11 @@ extern "C" void SlgUnitStateAtkCoop_WaitLoad(SlgUnitStateAtkCoop *, s32);
 extern "C" M2C_UNK SlgVibration_Stop(void *);
 extern "C" M2C_UNK IzFree(void *, M2C_UNK);
 
-/* SlgUnitStateAtkCoop's three combatant slots as arrays: resource (f7C), actor (f88), effect (f94) */
-typedef struct BattleSlots8018 { u8 p0[0x7C]; void *f7C[3]; SlgUnit *f88[3]; union { GnkTaskV *f94[3]; Obj80406F80_f94 *f94_o[3]; /* the same three objects, read as data */ }; } BattleSlots8018;
-extern "C" void SlgUnitStateAtkCoop_ReleaseResource(BattleSlots8018 *arg0) {
+extern "C" void SlgUnitStateAtkCoop_ReleaseResource(SlgUnitStateAtkCoop *arg0) {
     s32 var_r29;
-    SlgUnit *temp_r28; SlgUnitStateAtkCoop *obj = (SlgUnitStateAtkCoop *)arg0;
+    SlgUnit *temp_r28;
 
-    SlgUnitStateAtkCoop_DeleteAbks(obj);
+    SlgUnitStateAtkCoop_DeleteAbks(arg0);
     {
         SlgMain *g = gSlgMain;
         s32 v = g ? ((s32)g->fB4) : 0;
@@ -499,20 +497,20 @@ extern "C" void SlgUnitStateAtkCoop_ReleaseResource(BattleSlots8018 *arg0) {
             }
         }
     }
-    switch (obj->f60) {
+    switch (arg0->f60) {
     case 2:
-        SlgUnitStateAtkCoop_WaitLoad(obj, 0);
+        SlgUnitStateAtkCoop_WaitLoad(arg0, 0);
         break;
     case 5:
-        SlgUnitStateAtkCoop_WaitLoad(obj, 1);
+        SlgUnitStateAtkCoop_WaitLoad(arg0, 1);
         break;
     case 8:
-        SlgUnitStateAtkCoop_WaitLoad(obj, 2);
+        SlgUnitStateAtkCoop_WaitLoad(arg0, 2);
         break;
     }
     var_r29 = 0;
     do {
-        temp_r28 = arg0->f88[var_r29];
+        temp_r28 = arg0->f88_a[var_r29];
         if (temp_r28) {
             void *p21 = temp_r28->f21C;
             if (p21) {
@@ -534,28 +532,28 @@ extern "C" void SlgUnitStateAtkCoop_ReleaseResource(BattleSlots8018 *arg0) {
                 }
             }
             {
-                void *p7c = arg0->f7C[var_r29];
+                void *p7c = arg0->f7C_a[var_r29];
                 if (p7c) {
                     IzFree(p7c, 0);
-                    arg0->f7C[var_r29] = NULL;
+                    arg0->f7C_a[var_r29] = NULL;
                 }
             }
             {
-                GnkTaskV *p94 = arg0->f94[var_r29];
+                GnkTaskV *p94 = (GnkTaskV *)arg0->f94_a[var_r29];
                 if (p94) {
                     p94->m803ABC68();
-                    arg0->f94[var_r29] = 0;
+                    arg0->f94_a[var_r29] = 0;
                 }
             }
-            arg0->f88[var_r29] = 0;
+            arg0->f88_a[var_r29] = 0;
         }
         var_r29++;
     } while (var_r29 < 3);
     {
-        Obj80406E20V *p64 = (Obj80406E20V *)(obj)->f64;
+        Obj80406E20V *p64 = (Obj80406E20V *)(arg0)->f64;
         if (p64) {
             p64->m800074F8();
-            obj->f64 = 0;
+            arg0->f64 = 0;
         }
     }
 }
@@ -615,7 +613,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
     void fn_801C0CC0();
     void SlgVibration_Request(void *,s32,f32); void SlgUnitSys_UnholdDamage(void *);
     f32 matBase[12], matEffect[12], matFinal[12], matAnim[12], matOffset[12];
-    Variant b, a, d, c; BattleSlots8018 *self = (BattleSlots8018 *)arg0;
+    Variant b, a, d, c;
     struct {void **slot;} reference;
     f32 facing[4];
     S3_801AE0DC angles;
@@ -833,7 +831,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
     case 12:
     L_case12: {
         SlgFreeCursorUnit *mgr; SlgUnit *actor;
-        BattleSlots8018 *cursor;
+        SlgUnitStateAtkCoop *cursor;
         s32 i, i2;
         SlgUnit *actor2;
         s32 index;
@@ -883,21 +881,22 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
             IzMtx_Identity((s32)matBase);
             IzMtx_SetTrans((s32)matBase,&actor->fBC);
             IzMtx_CopyRotZYX((s32)matBase,(s32)matBase,angles.a,angles.b,angles.c);
-            for(cursor=self,i=0;i<3;i++,cursor=(BattleSlots8018 *)&cursor->p0[4]) { actor=cursor->f88[0];
+            /* cursor = the owner shifted by i slots, so cursor->f88_a[0] is f88_a[i] (the target steps one pointer by 4) */
+            for(cursor=arg0,i=0;i<3;i++,cursor=(SlgUnitStateAtkCoop *)((void **)cursor + 1)) { actor=cursor->f88_a[0];
 
                 if(actor) IzMtx_Copy(actor->f150,(s32)matBase);
 
             }
         }
         for(i2=0;i2<3;i2++) {
-            actor2=self->f88[i2];
+            actor2=arg0->f88_a[i2];
             if(actor2) {
                 SlgUnit_PauseAbk(actor2,0x283C);
                 if(i2==0) SlgUnit_SetMdlNumber((s32)actor2,0x24,0,-1);
                 else SlgUnit_RequestState(actor2,0x12,0,0,1,0.0f);
                 if(Actor_IsOne(arg0->f4C)) {
                     p=GnkNew(0x150);if(p)p=HyObject_ctor(p);
-                    self->f94[i2]=p;
+                    arg0->f94_a[i2]=(GnkTask *)p;
                     if(p) {
                         index=i2+(arg0->f74?3:0);
                         if (!actor2->f21C) resource = NULL;
@@ -914,9 +913,9 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
                             }
                             else resource = NULL;
                         }
-                        HyObject_SetModel(self->f94[i2],resource->f0);
-                        HyObject_SetMotion(self->f94[i2],resource->f4);
-                        HyObject_SetFrame((s32)(self)->f94[i2],0.0f);
+                        HyObject_SetModel(arg0->f94_a[i2],resource->f0);
+                        HyObject_SetMotion(arg0->f94_a[i2],resource->f4);
+                        HyObject_SetFrame((s32)arg0->f94_a[i2],0.0f);
                     }
                 }
             }
@@ -974,12 +973,12 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         arg0->f68=0.0f;
         arg0->f60++;
     }
-    case 13: {void *transform;SlgUnit *p;BattleSlots8018 *cursor13;SlgFreeCursorUnit *linked;s32 i13;SlgUnit *actor13;u32 flags;
+    case 13: {void *transform;SlgUnit *p;SlgUnitStateAtkCoop *cursor13;SlgFreeCursorUnit *linked;s32 i13;SlgUnit *actor13;u32 flags;
         if(Actor_IsOne(arg0->f4C)) {
-            for(cursor13=self,i13=0;i13<3;i13++,cursor13 = (BattleSlots8018 *)&cursor13->p0[4]) {
-                actor13=cursor13->f88[0];
-                if(actor13 && cursor13->f94_o[0]) {
-                    HyObject_GetNodeMatrix(cursor13->f94_o[0],matAnim,0);
+            for(cursor13=arg0,i13=0;i13<3;i13++,cursor13 = (SlgUnitStateAtkCoop *)((void **)cursor13 + 1)) {
+                actor13=cursor13->f88_a[0];
+                if(actor13 && ((Obj80406F80_f94 *)cursor13->f94_a[0])) {
+                    HyObject_GetNodeMatrix(((Obj80406F80_f94 *)cursor13->f94_a[0]),matAnim,0);
                     p=gSlgWork->fBB4;linked=p->f46C;
                     if(linked){SlgUnit_UpdateTransform(linked);transform=linked->f150;}
                     else{SlgUnit_UpdateTransform(p);transform=p->f150;}
@@ -1043,24 +1042,24 @@ f32 value;
 f32 step;
 f32 elapsed;
 s32 i;
-Obj80406F80_f94 *obj; BattleSlots8018 *self = (BattleSlots8018 *)arg0;
+Obj80406F80_f94 *obj;
 SlgUnitStateBase_Phase4Pre(arg0);
 if (!(arg0->f48&3)) {
 if (arg0->f60==13 && Actor_fn_801C113C_Is1(arg0->f4C)) {
 base=1.0f;
 i=0;
 do {
-obj=self->f94_o[i];
+obj=(Obj80406F80_f94 *)arg0->f94_a[i];
 if(obj) {
 if ((gSlgRoot->f5C->f18 & 0x0ED00000) == 0x0ED00000) delta=0.0f; else delta=gSlgRoot->f50;
 current=obj->f4C;
 if(current+delta < ((f32 (*)(s32))HyObject_GetFrameCount)((s32)obj)-base) {
 step=((gSlgRoot->f5C->f18 & 0x0ED00000) == 0x0ED00000 ? 0.0f : gSlgRoot->f50);
-value=self->f94_o[i]->f4C;
+{ Obj80406F80_f94 *o2 = (Obj80406F80_f94 *)arg0->f94_a[i]; value=o2->f4C; }
 
 value+=step;
-} else value=((f32 (*)(s32))HyObject_GetFrameCount)((s32)(self)->f94[i])-base;
-HyObject_SetFrame((s32)(self)->f94[i],value);
+} else value=((f32 (*)(s32))HyObject_GetFrameCount)((s32)arg0->f94_a[i])-base;
+HyObject_SetFrame((s32)arg0->f94_a[i],value);
 }
 i++;
 } while(i<3);
@@ -1144,7 +1143,7 @@ M2C_UNK AbkLoadResource(s32,s32,s32);
 void GnuMdlInfo_AttachGro3(void *,s32,void *);
 void GnuMdlInfo_AttachData(void *,s32,void *);
 s32 size;
-BattleSlots8018 *slot;
+SlgUnitStateAtkCoop *slot;
 void *p;
 s32 offset;
 SlgUnit *obj;
@@ -1164,18 +1163,18 @@ ready=1;
 }
 if(ready) return 1;
 size=fn_801CCFB4(handle,1);
-slot=(BattleSlots8018 *)&((BattleSlots8018 *)arg0)->p0[offset];
+slot=(SlgUnitStateAtkCoop *)((u8 *)arg0+offset);
 
 p=IzMalloc(size,0);
-slot->f7C[0]=p;
+slot->f7C_a[0]=p;
 if(!p) return 0;
 IzMemCopy((s32)p,(s32)handle,size);
 p=GnkNew(0x7C);
-if(p) p=GnuGro3_ctor(p,GnuChunk_GetChild(slot->f7C[0],0),GnuChunk_GetChild(handle,2));
+if(p) p=GnuGro3_ctor(p,GnuChunk_GetChild(slot->f7C_a[0],0),GnuChunk_GetChild(handle,2));
 obj->f228=(s32)p;
 if(!p) return 0;
 p=(void *)AbkNew(0x3C);
-if(p) p=AbkData_ctor(p,GnuChunk_GetChild(slot->f7C[0],1));
+if(p) p=AbkData_ctor(p,GnuChunk_GetChild(slot->f7C_a[0],1));
 obj->f234=(s32)p;
 if(!p) return 0;
 AbkLoadResource(obj->f234,(s32)GnuChunk_GetChild(handle,3),0);

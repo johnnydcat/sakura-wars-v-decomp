@@ -986,7 +986,6 @@ u32 e,d;
 Obj803EC830 *p;
 u32 size;
 u32 i;
-s32 offset;
 DelObj10 *obj;
 Obj803EC830 *chunk;
 u32 chunkSize;
@@ -1012,7 +1011,7 @@ if(!arg0->f48)return 1;
 arg0->f44=(void **)(GnkNewArray(arg0->f48*4));
 if(!arg0->f44)goto fail;
 IzMemSet((s32)arg0->f44,0,arg0->f48*4);
-for(i=0,offset=0;i<arg0->f48;offset+=4,i++){
+for(i=0;i<arg0->f48;i++){
 chunk=(Obj803EC830 *)GnuChunk_GetChild((s32)arg2,i);
 e=chunk->f8;d=chunk->f4;
 chunkSize=(((e>>24)|((e>>8)&0xFF00))|((e<<24)|((e<<8)&0xFF0000)))+(((d>>24)|((d>>8)&0xFF00))|((d<<24)|((d<<8)&0xFF0000)));
@@ -1021,8 +1020,8 @@ anim=IzMalloc(chunkSize,0);
 if(!anim)goto fail;
 IzMemCopy((s32)anim,(s32)chunk,chunkSize);GnkDecryptChunk(0x82,(s32)anim);
 obj=(DelObj10 *)GnkNew(0x68);if(obj)obj=(DelObj10 *)SlgAiInfo_ctor(obj);
-*(void**)((u8*)arg0->f44+offset)=obj;
-obj=(DelObj10 *)(*(void**)((u8*)arg0->f44+offset));
+arg0->f44[i]=obj;
+obj=(DelObj10 *)arg0->f44[i];
 if(!obj)goto fail;
 if(!SlgAiInfo_Create(obj,anim,arg0->f40,sp18,sp10,sp8))goto fail;
 if(anim){IzFree(anim,0);anim=0;}
@@ -1126,7 +1125,7 @@ M2C_UNK IzMemCopy(s32,s32,s32);
 extern s32 gSlgGdrHeap;
 extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
 u32 a,b,size,i;
-s32 offset;
+s32 slot;
 u8 *end;
 void *mem;
 if(arg1->f0==0x55475233) {
@@ -1143,19 +1142,19 @@ if(arg0->f24) {
 IzMemSet(arg0->f24,0,arg0->f34*4);
 b=arg1->f8;
 arg1=(Obj803EC830 *)((u8*)arg1+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000))));
-offset=0;
+slot=0;
 while((void *)arg1 && (void *)arg1<end) {
 b=arg1->f8; a=arg1->f4;
 size=(((((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000))))+15)&~15;
-*(void**)((u8*)arg0->f20+offset)=IzHeap_Alloc(gSlgGdrHeap,size,0);
-if(!*(void**)((u8*)arg0->f20+offset)) goto fail;
-IzMemCopy(*(s32*)((u8*)arg0->f20+offset),(s32)arg1,size);
+arg0->f20[slot]=IzHeap_Alloc(gSlgGdrHeap,size,0);
+if(!arg0->f20[slot]) goto fail;
+IzMemCopy((s32)arg0->f20[slot],(s32)arg1,size);
 mem=GnkNew(0x7C);
 if(mem) mem=GnuGro3_ctor(mem,0,0);
-*(void**)(arg0->f24+offset)=mem;
-if(!*(void**)(arg0->f24+offset)) goto fail;
-GnuGro3_Setup(*(void**)(arg0->f24+offset),*(void**)((u8*)arg0->f20+offset),0);
-offset+=4; arg1=(Obj803EC830 *)GnuChunk_Next((s32*)arg1);
+arg0->f24_p[slot]=(DelObj10 *)mem;
+if(!arg0->f24_p[slot]) goto fail;
+GnuGro3_Setup(arg0->f24_p[slot],arg0->f20[slot],0);
+slot++; arg1=(Obj803EC830 *)GnuChunk_Next((s32*)arg1);
 }
 return 1;
 }
@@ -1165,7 +1164,7 @@ fail:
 GnkErrorf(SlgGardenStrings.s18B);
 if(arg0->f38) {
 for(i=0;i<((u32)arg0->f34);i++){
-if(((DelObj10 **)arg0->f24)[i]) { delete ((DelObj10 **)arg0->f24)[i]; ((DelObj10 **)arg0->f24)[i]=0; }
+if(arg0->f24_p[i]) { delete arg0->f24_p[i]; arg0->f24_p[i]=0; }
 }
 if(arg0->f24) {GnkDeleteArray(arg0->f24);arg0->f24=0;}
 }
@@ -1174,7 +1173,7 @@ return 0;
 s32 SlgGarden_solveUnitGro3N(SlgGarden *arg0, Obj803EC830 *arg1) {
 s32 *GnuChunk_Next(s32 *);
 extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
-s32 offset;
+s32 slot;
 u32 end;
 u8 *p;
 u32 i;
@@ -1187,12 +1186,12 @@ size.value=(((size.value>>24)|((size.value>>8)&0xFF00U))|((size.value<<24)|((siz
 p=(u8*)arg1+off.value;
 end=size.value+(u32)p;
 if(arg0->f24){
-offset=0;
+slot=0;
 while(p && (u32)p<end){
-void *obj=*(void**)(arg0->f24+offset);
+void *obj=arg0->f24_p[slot];
 if(!obj) goto fail;
 GnuGro3_Setup(obj,p,0);
-offset+=4;
+slot++;
 p=(u8*)GnuChunk_Next((s32*)p);
 }
 return 1;
@@ -1202,8 +1201,8 @@ fail:
 GnkErrorf(SlgGardenStrings.s1B7);
 if(arg0->f38){
 for(i=0;i<((u32)arg0->f34);i++){
-DelObj10 *obj=((DelObj10 **)arg0->f24)[i];
-if(obj){delete obj;((DelObj10 **)arg0->f24)[i]=0;}
+DelObj10 *obj=arg0->f24_p[i];
+if(obj){delete obj;arg0->f24_p[i]=0;}
 }
 if(arg0->f24){GnkDeleteArray(arg0->f24); arg0->f24=0;}
 }
@@ -1218,7 +1217,7 @@ M2C_UNK IzMemCopy(s32,s32,s32);
 extern s32 gSlgGdrHeap;
 extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
 u32 a,b,size,i;
-s32 offset;
+s32 slot;
 u8 *end;
 void *mem;
 if(arg1->f0==0x55414352) {
@@ -1234,18 +1233,18 @@ if(arg0->f2C) {
 IzMemSet(arg0->f2C,0,arg0->f34*4);
 b=arg1->f8;
 arg1=(Obj803EC830 *)((u8*)arg1+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000))));
-offset=0;
+slot=0;
 while((void *)arg1 && (void *)arg1<end) {
 b=arg1->f8; a=arg1->f4;
 size=(((((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000))))+15)&~15;
-*(void**)((u8*)arg0->f28+offset)=IzHeap_Alloc(gSlgGdrHeap,size,0);
-if(!*(void**)((u8*)arg0->f28+offset)) goto fail;
-IzMemCopy(*(s32*)((u8*)arg0->f28+offset),(s32)arg1,size);
+arg0->f28[slot]=IzHeap_Alloc(gSlgGdrHeap,size,0);
+if(!arg0->f28[slot]) goto fail;
+IzMemCopy((s32)arg0->f28[slot],(s32)arg1,size);
 mem=AbkNew(0x3C);
-if(mem) mem=AbkData_ctor(mem,*(void**)((u8*)arg0->f28+offset));
-*(void**)(arg0->f2C+offset)=mem;
-if(!*(void**)(arg0->f2C+offset)) goto fail;
-offset+=4; arg1=(Obj803EC830 *)GnuChunk_Next((s32*)arg1);
+if(mem) mem=AbkData_ctor(mem,arg0->f28[slot]);
+arg0->f2C_p[slot]=(DelObj4 *)mem;
+if(!arg0->f2C_p[slot]) goto fail;
+slot++; arg1=(Obj803EC830 *)GnuChunk_Next((s32*)arg1);
 }
 return 1;
 }
@@ -1255,7 +1254,7 @@ fail:
 GnkErrorf(SlgGardenStrings.s1E3);
 if(arg0->f38) {
 for(i=0;i<((u32)arg0->f34);i++){
-if(((DelObj4 **)arg0->f2C)[i]) { delete ((DelObj4 **)arg0->f2C)[i]; ((DelObj4 **)arg0->f2C)[i]=0; }
+if(arg0->f2C_p[i]) { delete arg0->f2C_p[i]; arg0->f2C_p[i]=0; }
 }
 if(arg0->f2C) {GnkDeleteArray(arg0->f2C);arg0->f2C=0;}
 }
@@ -1265,7 +1264,7 @@ return 0;
 s32 SlgGarden_solveUnitAcrobataN(SlgGarden *arg0, Obj803EC830 *arg1) {
 s32 *GnuChunk_Next(s32 *);
 extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
-s32 offset;
+s32 slot;
 u32 end;
 u8 *p;
 u32 i;
@@ -1278,12 +1277,12 @@ size.value=(((size.value>>24)|((size.value>>8)&0xFF00U))|((size.value<<24)|((siz
 p=(u8*)arg1+off.value;
 end=size.value+(u32)p;
 if(arg0->f2C){
-offset=0;
+slot=0;
 while(p && (u32)p<end){
-void *obj=*(void**)(arg0->f2C+offset);
+void *obj=arg0->f2C_p[slot];
 if(!obj) goto fail;
 AbkLoadResource(obj,p,0);
-offset+=4;
+slot++;
 p=(u8*)GnuChunk_Next((s32*)p);
 }
 return 1;
@@ -1293,8 +1292,8 @@ fail:
 GnkErrorf(SlgGardenStrings.s213);
 if(arg0->f38){
 for(i=0;i<((u32)arg0->f34);i++){
-DelObj4 *obj=((DelObj4 **)arg0->f2C)[i];
-if(obj){delete obj;((DelObj4 **)arg0->f2C)[i]=0;}
+DelObj4 *obj=arg0->f2C_p[i];
+if(obj){delete obj;arg0->f2C_p[i]=0;}
 }
 if(arg0->f2C){GnkDeleteArray(arg0->f2C); arg0->f2C=0;}
 }
