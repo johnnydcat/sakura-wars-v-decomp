@@ -5,6 +5,7 @@
 #include "cls/GnuMdlInfo.h"
 #include "cls/GnkTask.h"
 #include "cls/SlgFile.h"
+#include "cls/S801A67E0.h"
 #include "cpp/SlgUnit.hpp"
 #include "cls/Obj803EC830.h"
 #include "cls/S801B3040.h"
@@ -44,7 +45,7 @@ extern "C" {
     S_Actor_SetPosFrom_801B9E38 *f228; \
     u8 p22C[0x8]; \
     S_Actor_SetPosFrom_801B9E38 *f234; \
-    s32 f238; \
+    struct S801A67E0_f238 *f238; \
     u8 p23C[0x1BC]; \
     s32 f3F8;
 typedef struct S_Actor_SetPosFrom_801B9E38 { S_Actor_SetPosFrom_801B9E38_MEMBERS } S_Actor_SetPosFrom_801B9E38;
@@ -309,7 +310,7 @@ void SlgMyTurnNc_Phase1Pre(SlgMyTurnNc *arg0) {
     T_fn_801BA068_obj *obj;
     s32 slot;
     void *res;
-    SlgFile *p;
+    union { SlgFile *file; S801A67E0_f238_snd *voice; } p;
     void *table;
     void *entry;
     u32 index;
@@ -331,22 +332,22 @@ void SlgMyTurnNc_Phase1Pre(SlgMyTurnNc *arg0) {
             arg0->f50 = 0;
             break;
         }
-        p = (SlgFile *)GnkTask_New(0x58);
-        if (p) p = (SlgFile *)SlgFile_ctor(p, arg0, SlgMyTurnNcStrings.s0, (s32)cfg);
-        arg0->f54 = p;
-        if (p == NULL) goto failed;
+        p.file = (SlgFile *)GnkTask_New(0x58);
+        if (p.file) p.file = (SlgFile *)SlgFile_ctor(p.file, arg0, SlgMyTurnNcStrings.s0, (s32)cfg);
+        arg0->f54 = p.file;
+        if (p.file == NULL) goto failed;
         SlgFile_Read(arg0->f54, GnkGetBufferHeap(), 0);
         arg0->f50++;
     case 2:
         if (SlgPadSys_IsAnyInput()) { fn_801BACF8(arg0); break; }
-        p = arg0->f54;
-        if (p->f4 & 0x80000000) break;
+        p.file = arg0->f54;
+        if (p.file->f4 & 0x80000000) break;
         if ((s32)arg0->f48->f228 != 0 || (s32)arg0->f48->f234 != 0) {
-            if (!AbkData_IsResourceReady((s32)arg0->f48->f234, (s32)GnuChunk_GetChild(p->f3C_p, 3), 0)) break;
+            if (!AbkData_IsResourceReady((s32)arg0->f48->f234, (s32)GnuChunk_GetChild(p.file->f3C_p, 3), 0)) break;
             if (!GnuGro3_IsReady((s32)arg0->f48->f228)) break;
             goto child_block;
         } else {
-            SlgMyTurnNc_SetResource(arg0, p->f3C_p);
+            SlgMyTurnNc_SetResource(arg0, p.file->f3C_p);
             break;
         }
     child_block:
@@ -401,13 +402,10 @@ void SlgMyTurnNc_Phase1Pre(SlgMyTurnNc *arg0) {
         vSub14Vt->v03(mode, 1);
         if (arg0->f4C == 1 && slot >= 0) {
             s32 st;
-            s32 address=arg0->f48->f238;
-            address += slot * 8;
-            p=(SlgFile *)(address+0x554);
+            p.voice = &arg0->f48->f238->f554[slot];
             st = SlgGetBattleIndex(&arg0->f34);
-            if (p && st != 0x15 && st != 0x16) {
-                T801BA068_p *vT801BA068_p = (T801BA068_p *)p;
-                SlgVoiceMan_Play(gSlgMain ? gSlgMain->fA8 : 0, p->f0, 0, vT801BA068_p->f4);
+            if (p.voice && st != 0x15 && st != 0x16) {
+                SlgVoiceMan_Play(gSlgMain ? gSlgMain->fA8 : 0, p.voice->f0, 0, p.voice->f4);
             }
         }
         StateObj *vStateObj = (StateObj *)(&arg0->f34);

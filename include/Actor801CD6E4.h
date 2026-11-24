@@ -9,7 +9,10 @@
 struct Base801CD6E4 {
     u8 pad00[0x10];
     virtual void v00();
-    u8 pad14[0x7AC - 0x14];
+    u8 pad14[0x98 - 0x14];
+    u8 f98[0xF0];  /* cleared by SlgUnitInfo_ctor */
+    u8 f188[0xF0]; /* cleared by SlgUnitInfo_ctor */
+    u8 pad278[0x7AC - 0x278];
     Base801CD6E4();
 };
 struct Pair801CD6E4 {

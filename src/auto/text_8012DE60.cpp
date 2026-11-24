@@ -386,17 +386,6 @@ struct Actor8012DE60 : Actor801A3E10 {
     Actor8012DE60(s32 arg1, s32 arg2, s32 arg3, void *arg4);
     virtual void v00();
 };
-typedef struct TActor8012DE60_Actor8012DE60_e {
-    u8 p0[0x14];
-    s32 f14;
-    s32 *f18;
-} TActor8012DE60_Actor8012DE60_e;
-typedef struct TActor8012DE60_Actor8012DE60_this {
-    u8 p0[0x4];
-    u32 f4;
-    u8 p8[0x218];
-    void *f220;
-} TActor8012DE60_Actor8012DE60_this;
 Actor8012DE60::Actor8012DE60(s32 arg1, s32 arg2, s32 arg3, void *arg4) : Actor801A3E10(arg1, arg2, arg3, arg4) {
     s32 *arr;
     s32 v;
@@ -422,8 +411,8 @@ Actor8012DE60::Actor8012DE60(s32 arg1, s32 arg2, s32 arg3, void *arg4) : Actor80
         unk538[i] = 0;
     }
     unk52C = SlgMapSys_FindKind9Part((void *) gSlgMain != NULL ? gSlgMain->f80 : 0, 0, 0);
-    arr = ((TActor8012DE60_Actor8012DE60_e *)((TActor8012DE60_Actor8012DE60_this *)this)->f220)->f18;
-    if (arr == NULL || ((TActor8012DE60_Actor8012DE60_e *)((TActor8012DE60_Actor8012DE60_this *)this)->f220)->f14 == 0) {
+    arr = f220->f18;
+    if (arr == NULL || f220->f14 == 0) {
         v = 0;
     } else {
         v = *arr;
@@ -436,7 +425,7 @@ Actor8012DE60::Actor8012DE60(s32 arg1, s32 arg2, s32 arg3, void *arg4) : Actor80
         }
         unk530 = p;
     } else {
-        ((TActor8012DE60_Actor8012DE60_this *)this)->f4 |= 0x40000000;
+        f4 |= 0x40000000;
     }
     unk4CC[0].x = lbl_80572BD0;
     unk4CC[0].y = lbl_80572BC8;

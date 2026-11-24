@@ -113,7 +113,8 @@ typedef struct S801A67E0_f238 {
     f32 f4F0;
     f32 f4F4;
     f32 f4F8;
-    u8 p4FC[0x90];
+    u8 p4FC[0x58];
+    S801A67E0_f238_snd f554[7]; /* the turn voices, indexed by slot up to 11 (past the array, into f58C..: SlgMyTurnNc_Phase1Pre) */
     S801A67E0_f238_snd f58C; /* the sounds picked by fn_801B05AC */
     S801A67E0_f238_snd f594;
     u8 p59C[0x20];

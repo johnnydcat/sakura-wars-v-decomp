@@ -1231,7 +1231,7 @@ static inline s32 ScnPair2Co(AbkData *o, u32 i, u32 off, s32 k) {
 }
 #define PAIRO(o, off) ((ScnPair *)((u8 *)o->f1C + (off)))
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
-#define PAIR2Q(o,i,k) if ((i) >= ((ScnGrp *)o)->f14->f30) v = 0; else { ScnGrp *vScnGrp = (ScnGrp *)o; qq = vScnGrp->f2C; v = qq[(i)*2+(k)]; }
+#define PAIR2Q(o,i,k) if ((i) >= ((ScnGrp *)o)->f14->f30) v = 0; else { qq = (o)->f2C_w; v = qq[(i)*2+(k)]; }
 s32 AbsFile_AllocLoadBuffer(AbsFile *arg0) {
     void *AbkNew(s32);
     s32 *AbkData_ctor(void *, u32 *);

@@ -307,8 +307,8 @@ struct Owner801B49EC : Base801CD6E4 {
 };
 /* SlgUnitInfo_ctor (ldscript.tpl alias) */
 Owner801B49EC::Owner801B49EC() {
-    IzMemSet((u8 *)this + 0x98, 0, 0xF0);
-    IzMemSet((u8 *)this + 0x188, 0, 0xF0);
+    IzMemSet(f98, 0, sizeof(f98));
+    IzMemSet(f188, 0, sizeof(f188));
 }
 #pragma pop
 

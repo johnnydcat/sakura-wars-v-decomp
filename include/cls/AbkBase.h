@@ -256,7 +256,7 @@ struct Obj803E5148_fC { Obj803E5148_fC_MEMBERS };
     s32 *f20; /* f30 entries each */ \
     u32 *f24; /* per entry: the f34 generation that loaded it */ \
     s32 *f28; \
-    u8 * f2C; \
+    union { u8 *f2C; s32 *f2C_w; /* f2C_w: the resource pairs as words (auto/text_800C3114.cpp) */ }; \
     u32 f30; \
     s32 f34; \
     s32 f38; \
