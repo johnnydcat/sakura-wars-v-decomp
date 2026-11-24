@@ -1447,6 +1447,9 @@ const s32 lbl_80571CA8[2] = {
 const s32 lbl_80571CB0[2] = {
     5, 0
 };
+/* the element at a byte offset of an array (the target steps a named byte offset) */
+typedef union VariantPtr800A { u8 *b; struct Variant *v; ScrHandle *h; } VariantPtr800A;
+static inline struct Variant *VariantAt800A(struct Variant *base, s32 off) { VariantPtr800A u; u.v = base; u.b += off; return u.v; }
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *ScrHandle_ctor2(ScrHandle *arg0, ScriptValue *arg1, ScrProcess *arg2) {
 M2C_UNK __construct_array(void*,void*,void*,s32,s32);
@@ -1511,7 +1514,7 @@ CipherStore_Setup(collection,range,1,0);ScrFlagStore_ClearStrings(collection);
 t8.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s160);
 ScrFlagStore_Load(collection,ScrSystem_FindSaveFlags(ScrSystem_Get(),t8.words[1]));
 i=0;if(count>0){offset=0;for(;i<count;offset+=20,i++){
-ScrFlagStore_Read(&element,collection,5,i);ScrValue_Assign(((u8*)arg0->f658)+offset,&element);
+ScrFlagStore_Read(&element,collection,5,i);ScrValue_Assign(VariantAt800A(arg0->f658,offset),&element);
 ReleaseEntryA5C9C((void**)(element.pad+4));
 }}
 cleanup=collection;CipherStore_Release(cleanup);ScrFlagStore_ClearStrings(cleanup);if(cleanup)CipherStore_Release(cleanup);
@@ -1523,6 +1526,8 @@ arg0->f4|=0x20000000;return arg0;
 
 extern "C" M2C_UNK __destroy_new_array(void *, void *);
 
+/* the handle shifted by off bytes: its f664[0] is then the slot at that byte offset */
+static inline ScrHandle *HandleShift800A(ScrHandle *h, s32 off) { VariantPtr800A u; u.h = h; u.b += off; return u.h; }
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void *ScrHandle_dtor(ScrHandle *arg0,s32 arg1) {
@@ -1539,8 +1544,8 @@ if(p) {delete p; arg0->f654=0;}
 q=((DelObj0*)arg0->f1C);
 if(q && !(((ScriptCommand5720 *)q)->f2BC&1)) delete q;
 for(i=0,offset=0;i<arg0->f6A4;offset+=8,i++) {
-q=(DelObj0 *)((ScrHandle_f664 *)((u8 *)arg0->f664+offset))->f4;
-if(q) {delete q; ((ScrHandle_f664 *)((u8 *)arg0->f664+offset))->f4=0;}
+q=(DelObj0 *)HandleShift800A(arg0,offset)->f664[0].f4;
+if(q) {delete q; HandleShift800A(arg0,offset)->f664[0].f4=0;}
 }
 if(arg0->f658) {
 __destroy_new_array(arg0->f658,Variant_dtor);
@@ -1897,7 +1902,7 @@ void *ScrProcess_ctor2(ScrProcess *arg0,ScriptValue *arg1){
  if(count>0){
  offset=0;
  for(;i<count;offset+=20,i++){
- ScrFlagStore_Read(&entry,collection,6,i);ScrValue_Assign(((u8*)arg0->f3C)+offset,&entry);
+ ScrFlagStore_Read(&entry,collection,6,i);ScrValue_Assign(VariantAt800A(arg0->f3C,offset),&entry);
  ReleaseEntryA5C9C((void**)(entry.pad+4));
  }
  }
@@ -2056,7 +2061,7 @@ collection[0]=0; collection[2]=0; collection[1]=0; collection[3]=0;
 CipherStore_Setup(collection,range,1,0);
 ScrFlagStore_ClearStrings(collection);
 i=0; offset=0;
-for(;i<count;offset+=20,i++) ScrFlagStore_Write(collection,6,i,(u8 *)arg0->f3C+offset);
+for(;i<count;offset+=20,i++) ScrFlagStore_Write(collection,6,i,VariantAt800A(arg0->f3C,offset));
 n=ScrFlagStore_GetSaveSize(collection,(s32)&lbl_80571CA0,1);
 buf=(T_ScrFlag_Save_p *)__alloca(n);
 ScrFlagStore_Save(collection,(s32*)&lbl_80571CA0,1,buf,n);

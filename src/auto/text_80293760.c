@@ -69,8 +69,10 @@ struct AxNode80293760 : AxNonCopyable80293760 {
 struct AxListImpl80293760 : AxNonCopyable80293760 {
     u32 size;
     AxNode80293760 node;
-    /* LinkListImpl::Initialize_(); &node written as this + offsetof(node) (the game stores through 0xC(this), not through &node) */
-    AxListImpl80293760() { size = 0; node.next = (AxNode80293760 *)((u8 *)this + offsetof(AxListImpl80293760, node)); node.prev = (AxNode80293760 *)((u8 *)this + offsetof(AxListImpl80293760, node)); }
+    /* LinkListImpl::Initialize_() */
+    AxListImpl80293760() { size = 0; node.next = NodeOf(this); node.prev = NodeOf(this); }
+    /* &l->node through a const view: the target computes it again for each store */
+    static AxNode80293760 *NodeOf(const AxListImpl80293760 *l) { union { const AxNode80293760 *c; AxNode80293760 *p; } u; u.c = &l->node; return u.p; }
 };
 struct AxList80293760 : AxListImpl80293760 {
     AxList80293760() {}
@@ -352,6 +354,9 @@ p->mNextAxRegisterCallback();
 }
 }
 
+/* &base[i], derived through a const view: as in the target, the second &mAuxFadeVolume[arg1] is computed again, not reused */
+typedef union SndMovePtr80293760 { const SndMoveValueF32 *c; SndMoveValueF32 *p; } SndMovePtr80293760;
+static inline SndMoveValueF32 *SndMoveAt(const SndMoveValueF32 *base, s32 i) { SndMovePtr80293760 u; u.c = &base[i]; return u.p; }
 void ClearEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBusi(AxManager *arg0,s32 arg1,s32 arg2) {
 
 void ShutdownEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBus(AxManager *,s32);
@@ -363,13 +368,13 @@ p=&arg0->mAuxFadeVolume[arg1];
 if(p->mCounter < p->mFrame) {
 s32 max=p->mFrame; s32 cur=p->mCounter;
 if(cur>=max) v=p->mTarget; else v=p->mOrigin+(f32)cur*(p->mTarget-p->mOrigin)/(f32)max;
-p=(SndMoveValueF32 *)((u8 *)arg0->mAuxFadeVolume+arg1*16); /* &mAuxFadeVolume[arg1], re-derived as the target does (a byte offset, not an index) */
+p=SndMoveAt(arg0->mAuxFadeVolume,arg1);
 p->mOrigin=v; p->mTarget=0.0f; p->mFrame=0; p->mCounter=0;
 }
 } else {
 p=&arg0->mAuxFadeVolume[arg1];
 if(p->mCounter>=p->mFrame) v=p->mTarget; else v=p->mOrigin+(f32)p->mCounter*(p->mTarget-p->mOrigin)/(f32)p->mFrame;
-p=(SndMoveValueF32 *)((u8 *)arg0->mAuxFadeVolume+arg1*16); /* &mAuxFadeVolume[arg1], re-derived as the target does (a byte offset, not an index) */
+p=SndMoveAt(arg0->mAuxFadeVolume,arg1);
 p->mOrigin=v; p->mTarget=0.0f; p->mFrame=(arg2+2)/3; p->mCounter=0;
 }
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x801C61A4 to 0x801C8D28, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 #include "cls/SlgUnitTn2Thinker.h"
 #include "cls/SlgUnitChar10023Thinker.h"
@@ -1637,7 +1638,7 @@ s32 SlgThinkCtrl_GetNextPathPos(SlgThinkCtrl *arg0,V4 *arg1) {
 
 void SlgThinkCtrl_dtor_thunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgThinkCtrl_dtor(s32, s32);
-    SlgThinkCtrl_dtor(arg0 - 0x34, arg1);
+    SlgThinkCtrl_dtor(arg0 - offsetof(SlgThinkCtrl, f34), arg1);
 }
 
 s32 fn_801CAD48(s32 arg0, struct V4 *arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4);

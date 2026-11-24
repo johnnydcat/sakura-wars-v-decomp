@@ -1,5 +1,6 @@
 /* Functions from 0x801391B0 to 0x8013A74C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/SlgFreeCursorUnit.h"
@@ -65,27 +66,6 @@ typedef struct SlgUnitKodokuGeneStateDestroy { u8 p0[0x10]; void *f10; u8 p14[0x
     u8 p0[0x60]; \
     s32 f60;
 typedef struct SlgUnitKodokuGeneStateEndTurn { Obj804001F4_MEMBERS } SlgUnitKodokuGeneStateEndTurn;
-/* SlgUnitKodokuGene: vtable SlgUnitKodokuGene_vtbl (auto/text_8013953C.c); ctor/dtor SlgUnitKodokuGene_ctor; alloc size 0x520 */
-#define Obj80400248_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4; \
-    u8 p8[0x8]; \
-    u8 *f10; \
-    u8 p14[0x20]; \
-    u8 *f34; \
-    u8 p38[0x58]; \
-    s32 f90; \
-    u8 p94[0x10]; \
-    u32 fA4; \
-    u8 pA8[0x4]; \
-    s32 fAC; \
-    u32 fB0; \
-    u8 pB4[0x3C]; \
-    s32 fF0; \
-    s32 fF4; \
-    u8 pF8[0x124]; \
-    GnuMdlInfo *f21C;
-typedef struct SlgUnitKodokuGene { Obj80400248_MEMBERS } SlgUnitKodokuGene;
 #include "cls/SlgUnitChar10015StateEndTurn.h"
 #include "cls/SlgHsl.h"
 /* pointee structs (pointer analysis, s58) */
@@ -240,6 +220,29 @@ typedef struct T_fn_8013A178_state {
     f32 f50;
 } T_fn_8013A178_state;
 struct S8013A178_f4C { S8013A178_f4C_MEMBERS };
+/* SlgUnitKodokuGene: vtable SlgUnitKodokuGene_vtbl (auto/text_8013953C.c); ctor/dtor SlgUnitKodokuGene_ctor; alloc size 0x520 */
+#define Obj80400248_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x8]; \
+    u8 *f10; \
+    u8 p14[0x20]; \
+    u8 *f34; \
+    u8 p38[0x58]; \
+    s32 f90; \
+    u8 p94[0x10]; \
+    u32 fA4; \
+    u8 pA8[0x4]; \
+    s32 fAC; \
+    u32 fB0; \
+    u8 pB4[0x3C]; \
+    s32 fF0; \
+    s32 fF4; \
+    u8 pF8[0x124]; \
+    GnuMdlInfo *f21C; \
+    u8 p220[0x2AC]; \
+    struct T_fn_8013A178_state f4CC; /* the generate state (cleared by the ctor) */
+typedef struct SlgUnitKodokuGene { Obj80400248_MEMBERS } SlgUnitKodokuGene;
 
 extern T_lbl_8056FF40 *gSlgPadSys;
 extern T_lbl_8056FFC8 *gSlgRoot;
@@ -439,7 +442,7 @@ void *SlgUnitKodokuGene_ctor(SlgUnitKodokuGene *arg0) {
     SlgUnit_ctor();
     arg0->f10 = ((u8 *)SlgUnitKodokuGene_vtbl);
     arg0->f34 = (u8 *)&SlgUnitKodokuGene_vtbl[14];
-    IzMemSet((s32) arg0 + 0x4CC, 0, 0x54);
+    IzMemSet((s32) &arg0->f4CC, 0, sizeof(arg0->f4CC));
     return arg0;
 }
 
@@ -977,28 +980,28 @@ void *SlgUnitKodokuGeneThinker_dtor(SlgUnitStateBase *arg0, s32 arg1) {
 }
 void SlgUnitKodokuGene_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitKodokuGene_dtor(SlgUnit *, s32);
-    SlgUnitKodokuGene_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitKodokuGene_dtor((void *)(arg0 - offsetof(SlgUnitKodokuGene, f34)), arg1);
 }
 void SlgUnitKodokuGene_OnMessageThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitKodokuGene_OnMessage(s32, s32);
-    SlgUnitKodokuGene_OnMessage(arg0 - 0x34, arg1);
+    SlgUnitKodokuGene_OnMessage(arg0 - offsetof(SlgUnitKodokuGene, f34), arg1);
 }
 void SlgUnitKodokuGeneStateEndTurn_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitKodokuGeneStateEndTurn_dtor();
-    SlgUnitKodokuGeneStateEndTurn_dtor(arg0 - 0x34);
+    SlgUnitKodokuGeneStateEndTurn_dtor(arg0 - offsetof(SlgUnitStateBase, f34));
 }
 void SlgUnitKodokuGeneStateGenerate_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitKodokuGeneStateGenerate_dtor(SlgUnitStateBase *, s32);
-    SlgUnitKodokuGeneStateGenerate_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitKodokuGeneStateGenerate_dtor((void *)(arg0 - offsetof(SlgUnitKodokuGeneStateGenerate, f34)), arg1);
 }
 void SlgUnitKodokuGeneStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitKodokuGeneStateDestroy_dtor(SlgUnitStateBase *, s32);
-    SlgUnitKodokuGeneStateDestroy_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitKodokuGeneStateDestroy_dtor((void *)(arg0 - offsetof(SlgUnitKodokuGeneStateDestroy, f34)), arg1);
 }
 
 void SlgUnitKodokuGeneThinker_dtorThunk(s32 arg0, s32 arg1) {
     void *SlgUnitKodokuGeneThinker_dtor(SlgUnitStateBase *, s32);
-    SlgUnitKodokuGeneThinker_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitKodokuGeneThinker_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitChar10008_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

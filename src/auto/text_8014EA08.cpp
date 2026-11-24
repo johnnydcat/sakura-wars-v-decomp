@@ -1,5 +1,6 @@
 /* Functions from 0x8014EA08 to 0x8014EDB0, a part of text_8014B3A8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/SlgArmsProtectsHelpMeBase.h"
 #include "cpp/Sub34.hpp"
@@ -172,7 +173,7 @@ void SlgArmsProtectsHelpMeBase_Slot50(void) {
 
 void SlgArmsHelpMe_dtor_thunk(s32 arg0) {
     M2C_UNK SlgArmsHelpMe_dtor(s32);
-    SlgArmsHelpMe_dtor(arg0 - 0x34);
+    SlgArmsHelpMe_dtor(arg0 - offsetof(SlgArmsHelpMe, f34));
 }
 
 /* data (moved from auto_data/data_80401CA0.c) */

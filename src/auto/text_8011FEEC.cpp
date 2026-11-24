@@ -1,5 +1,6 @@
 /* Functions from 0x8011FEEC to 0x801228C0, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/SlgFreeCursorUnit.h"
 #include "cls/S801B3040.h"
@@ -648,6 +649,11 @@ typedef struct N_fn_80120BCC_ip {
     u8 f4[0xC0];
     s32 fC4;
 } N_fn_80120BCC_ip;
+/* shot slot kB of the state, addressed as the target does: the state shifted by kB words (Rik8011Shifted, seen as its
+   first word), then that shifted state's f88_a[0] (Rik8011Slots) */
+typedef union RikPtr8011 { u8 *b; SlgUnitShot **p; SlgUnitRikarittaStateAtkNormal *s; } RikPtr8011;
+static inline SlgUnitShot **Rik8011Shifted(SlgUnitRikarittaStateAtkNormal *s, s32 off) { RikPtr8011 u; u.s = s; u.b += off; return u.p; }
+static inline SlgUnitShot **Rik8011Slots(SlgUnitShot **shifted) { RikPtr8011 u; u.p = shifted; return u.s->f88_a; }
 void SlgUnitRikarittaStateAtkNormal_OnMessage(SlgUnitRikarittaStateAtkNormal *arg0, s32 arg1) {
     s32 resId;
     s32 animId;
@@ -849,16 +855,16 @@ void SlgUnitRikarittaStateAtkNormal_OnMessage(SlgUnitRikarittaStateAtkNormal *ar
                     }
                     p = (SlgUnitShot *)SlgUnitShot_ctor(p, (s32) ownF, charaB, kB + 0x4E20, eF, 4);
                 }
-                slot = (SlgUnitShot **)((u8*)arg0 + kB * 4);
-                    slot = (SlgUnitShot **)((u8*)slot + 0x88);
+                slot = Rik8011Shifted(arg0, kB * 4);
+                slot = Rik8011Slots(slot);
                 *slot = p;
             } else {
                 p = (SlgUnitShot *)GnkTask_New(0x124);
                 if (p != NULL) {
                     p = (SlgUnitShot *)SlgUnitShot_ctor(p, OWNI, charaB, kB + 0x4E20, 0, 4);
                 }
-                slot = (SlgUnitShot **)((u8*)arg0 + kB * 4);
-                    slot = (SlgUnitShot **)((u8*)slot + 0x88);
+                slot = Rik8011Shifted(arg0, kB * 4);
+                slot = Rik8011Slots(slot);
                 *slot = p;
             }
             SlgUnitShot_SetSteps(*slot, &desc, 1);
@@ -1097,6 +1103,8 @@ void SlgUnitRikarittaStateAtkSpecial2_Phase2Pre(SlgUnitRikarittaStateAtkSpecial2
         }
     }
 }
+/* the unit at byte offset off of a unit table (the target steps a named byte offset) */
+static inline SlgUnit *UnitAt8011(SlgUnit **t, s32 off) { union { u8 *b; SlgUnit **p; } u; u.p = t; u.b += off; return *u.p; }
 
 void SlgUnitRikarittaStateAtkSpecial2_OnMessage(SlgUnitRikarittaStateAtkSpecial2 *arg0,s32 arg1) {
  M2C_UNK SlgUnitAbk_AttachToUnit(void*,s32,s32); M2C_UNK SlgUnit_UpdateTransform(void*);
@@ -1119,7 +1127,7 @@ void SlgUnitRikarittaStateAtkSpecial2_OnMessage(SlgUnitRikarittaStateAtkSpecial2
  }
  if(!manager || !value)return;
  for(i=0,offset=0;i<(u32)arg0->fA8;offset+=4,i++){
- actor=*(SlgUnit **)((u8 *)arg0->fA4 + offset);
+ actor=UnitAt8011(arg0->fA4,offset);
  SlgUnit_UpdateTransform(actor);
  height=20.0f+actor->f298;
  effect=(S801B3040 *)SlgUnit_CreateAbkFromDesc(arg0->f4C,value,0xC35A,0);
@@ -1371,43 +1379,43 @@ M2C_UNK SlgUnitRikarittaStateAtkSpecial_dtor(SlgUnitRikarittaStateAtkSpecial *ar
 }
 
 void SlgUnitRikaritta_dtorThunk(s32 arg0, s32 arg1) {
-    M2C_UNK SlgUnitRikaritta_dtor(void *, s32);
-    SlgUnitRikaritta_dtor((char *)arg0 - 0x34, arg1);
+    M2C_UNK SlgUnitRikaritta_dtor(SlgUnit *, s32);
+    SlgUnitRikaritta_dtor((SlgUnit *)((char *)arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgUnitRikarittaStateAtkNormal2_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitRikarittaStateAtkNormal2_dtor(void *arg0, s32 arg1);
-    SlgUnitRikarittaStateAtkNormal2_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitRikarittaStateAtkNormal2_dtor((void *)(arg0 - offsetof(SlgUnitRikarittaStateAtkNormal2, f34)), arg1);
 }
 
 void SlgUnitRikarittaStateAtkNormal2_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitRikarittaStateAtkNormal2_OnMessage(SlgUnitRikarittaStateAtkNormal2 *, s32);
-    SlgUnitRikarittaStateAtkNormal2_OnMessage((SlgUnitRikarittaStateAtkNormal2 *)(arg0 - 0x34), arg1);
+    SlgUnitRikarittaStateAtkNormal2_OnMessage((SlgUnitRikarittaStateAtkNormal2 *)(arg0 - offsetof(SlgUnitRikarittaStateAtkNormal2, f34)), arg1);
 }
 
 void SlgUnitRikarittaStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitRikarittaStateAtkNormal_dtor(void *arg0, s32 arg1);
-    SlgUnitRikarittaStateAtkNormal_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitRikarittaStateAtkNormal_dtor((void *)(arg0 - offsetof(SlgUnitRikarittaStateAtkNormal, f34)), arg1);
 }
 
 void SlgUnitRikarittaStateAtkNormal_OnMessageThunk(s32 arg0) {
     void SlgUnitRikarittaStateAtkNormal_OnMessage(SlgUnitRikarittaStateAtkNormal *arg0, s32 arg1);
-    ((void (*)(s32))SlgUnitRikarittaStateAtkNormal_OnMessage)(arg0 - 0x34);
+    ((void (*)(s32))SlgUnitRikarittaStateAtkNormal_OnMessage)(arg0 - offsetof(SlgUnitRikarittaStateAtkNormal, f34));
 }
 
 void SlgUnitRikarittaStateAtkSpecial2_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitRikarittaStateAtkSpecial2_dtor(void *arg0, s32 arg1);
-    SlgUnitRikarittaStateAtkSpecial2_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitRikarittaStateAtkSpecial2_dtor((void *)(arg0 - offsetof(SlgUnitRikarittaStateAtkSpecial2, f34)), arg1);
 }
 
 void SlgUnitRikarittaStateAtkSpecial2_OnMessageThunk(s32 arg0) {
     void SlgUnitRikarittaStateAtkSpecial2_OnMessage(SlgUnitRikarittaStateAtkSpecial2 *arg0,s32 arg1);
-    ((void (*)(s32))SlgUnitRikarittaStateAtkSpecial2_OnMessage)(arg0 - 0x34);
+    ((void (*)(s32))SlgUnitRikarittaStateAtkSpecial2_OnMessage)(arg0 - offsetof(SlgUnitRikarittaStateAtkSpecial2, f34));
 }
 
 void SlgUnitRikarittaStateAtkSpecial_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitRikarittaStateAtkSpecial_dtor(void *arg0, s32 arg1);
-    SlgUnitRikarittaStateAtkSpecial_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitRikarittaStateAtkSpecial_dtor((void *)(arg0 - offsetof(SlgUnitRikarittaStateAtkSpecial, f34)), arg1);
 }
 
 void SlgUnitSubaru_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

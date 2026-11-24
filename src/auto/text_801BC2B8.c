@@ -1,5 +1,6 @@
 /* Functions from 0x801BC2B8 to 0x801BD224, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/S801A67E0.h"
 #include "cls/SlgUnit.h"
 #include "cls/S8019F284.h"
@@ -693,7 +694,7 @@ void SlgUnit_OnMsg97(S801A67E0 *arg0) {
 
 void SlgUnit_dtor_thunk(s32 arg0) {
     M2C_UNK SlgUnit_dtor(s32);
-    SlgUnit_dtor(arg0 - 0x34);
+    SlgUnit_dtor(arg0 - offsetof(SlgUnit, f34));
 }
 
 s32 fn_801C113C();

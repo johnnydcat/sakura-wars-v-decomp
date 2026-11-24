@@ -63,14 +63,12 @@ typedef struct T_fn_80389A68_table T_fn_80389A68_table;
 typedef struct T_fn_80389A68_entry T_fn_80389A68_entry;
 typedef struct T_fn_80389E04_arg2 T_fn_80389E04_arg2;
 typedef struct T_fn_80389E04_arg2_fC T_fn_80389E04_arg2_fC;
-typedef struct T_fn_8038B430_src T_fn_8038B430_src;
 typedef struct T_fn_8038BBFC_v T_fn_8038BBFC_v;
 typedef struct T_fn_8038BBFC_w T_fn_8038BBFC_w;
 typedef struct T_fn_8038C190_arg1 T_fn_8038C190_arg1;
 typedef struct T_fn_8038C190_entry T_fn_8038C190_entry;
 typedef struct T_fn_8038C8B4_arg1 T_fn_8038C8B4_arg1;
 typedef struct T_fn_8038C8B4_group T_fn_8038C8B4_group;
-typedef struct T_fn_8038C8B4_item T_fn_8038C8B4_item;
 typedef struct T_fn_8038CDD8_p T_fn_8038CDD8_p;
 typedef struct T_fn_8038CCEC_found T_fn_8038CCEC_found;
 /* T_lbl_8056E020: the GX render state (0x400 bytes), as this unit uses it; f174: the eight 0x50-byte light records
@@ -112,20 +110,17 @@ typedef struct T_lbl_8056DC08 {
     f32 f34;
 } T_lbl_8056DC08;
 typedef struct T_lbl_8056D8B8 {
-    u32 f0;
-    u32 f4;
-    u8 f8[0xC];
-    u32 f14;
-    u8 p18[0xC];
+    u32 f0; /* the number of texture stages */
+    union { struct { u32 f4; u8 f8[0xC]; }; u32 tex[4]; }; /* per stage: the texture (list entry / slot) */
+    union { struct { u32 f14; u8 p18[0xC]; }; u32 mode[4]; }; /* per stage: the mode (0x40, 0x20, 1, ...) */
     u32 f24;
     u32 f28;
-    f32 f2C;
-    f32 f30;
-    f32 f34;
-    f32 f38;
-    u8 p3C[0x10];
+    union { struct { f32 f2C; f32 f30; f32 f34; f32 f38; u8 p3C[0x10]; }; struct { f32 s, t; } scale[4]; }; /* per stage: texture scale */
     u32 f4C;
 } T_lbl_8056D8B8;
+typedef union D8B8Ptr { u8 *b; T_lbl_8056D8B8 *p; } D8B8Ptr;
+/* the stage table shifted by off bytes (off = 4 * stage: f4 / f14 then address that stage's words) */
+static inline T_lbl_8056D8B8 *D8B8Shift(T_lbl_8056D8B8 *p, s32 off) { D8B8Ptr u; u.p = p; u.b += off; return u.p; }
 #define T_lbl_8056E500_MEMBERS \
     u8 p0[0x8]; \
     f32 f8; \
@@ -225,10 +220,6 @@ struct T_fn_80389E04_arg2 { T_fn_80389E04_arg2_MEMBERS };
     u8 pA4[0xC]; \
     u8 fB0;
 struct T_fn_80389E04_arg2_fC { T_fn_80389E04_arg2_fC_MEMBERS };
-#define T_fn_8038B430_src_MEMBERS \
-    u8 p0[0xC]; \
-    s32 fC;
-struct T_fn_8038B430_src { T_fn_8038B430_src_MEMBERS };
 #define T_fn_8038BBFC_v_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -258,12 +249,8 @@ struct T_fn_8038C8B4_arg1 { T_fn_8038C8B4_arg1_MEMBERS };
 #define T_fn_8038C8B4_group_MEMBERS \
     u8 p0[0x8]; \
     u32 f8; \
-    void *fC;
+    union { void *fC; struct S8038BD7C *fC_items; /* f8 items */ };
 struct T_fn_8038C8B4_group { T_fn_8038C8B4_group_MEMBERS };
-#define T_fn_8038C8B4_item_MEMBERS \
-    u8 p0[0x8]; \
-    void *f8;
-struct T_fn_8038C8B4_item { T_fn_8038C8B4_item_MEMBERS };
 #define T_fn_8038CDD8_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -387,7 +374,10 @@ extern s32 lbl_8056FB60;
 
 /* MeshSkin_80388D7C: one 0x18-byte skinning record of Mesh803898D0.items (up to four bone weights) */
 typedef struct MeshSkin_80388D7C { f32 w[4]; u8 bone[4]; u32 n; } MeshSkin_80388D7C;
-typedef struct Mesh803898D0 { union { struct { u32 count, unk4; union { void *vertices; MeshVtx8038 *vertices_v; }; void *colors, *texcoords, *unk14, *unk18; u32 unk1c; union { u32 unk20; u16 *unk20_p; /* unk1c vertex indices */ }; u32 count24; MeshSkin_80388D7C *items; u32 unk2c, unk30, unk34; }; MeshBlock89A68 blk[2]; /* copied as two 7-word blocks */ }; } Mesh803898D0;
+typedef struct Mesh803898D0 { union { struct { u32 count, unk4; union { void *vertices; MeshVtx8038 *vertices_v; }; void *colors, *texcoords; union { void *unk14; MeshVtx8038 *unk14_v; }; void *unk18; u32 unk1c; union { u32 unk20; u16 *unk20_p; /* unk1c vertex indices */ }; u32 count24; MeshSkin_80388D7C *items; u32 unk2c, unk30, unk34; }; MeshBlock89A68 blk[2]; /* copied as two 7-word blocks */ }; } Mesh803898D0;
+/* the vertex at a byte offset of a vertex buffer */
+typedef union MeshPtr8038 { u8 *b; MeshVtx8038 *vtx; } MeshPtr8038;
+static inline MeshVtx8038 *MeshVtxAt(u8 *base, s32 off) { MeshPtr8038 u; u.b = base + off; return u.vtx; }
 
 extern T_lbl_8056E500 lbl_8056E500;
 
@@ -528,21 +518,17 @@ lbl_80570AF8=mask;
 #pragma push
 #pragma opt_lifetimes off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
-typedef struct V_fn_803893C8_arg0__f8_index {
-    f32 f0;
-} V_fn_803893C8_arg0__f8_index;
-typedef struct V_fn_803893C8_arg0__f8_index_2 {
-    u8 p0[0x4];
-    f32 f4;
-    f32 f8;
-} V_fn_803893C8_arg0__f8_index_2;
-typedef struct V_fn_803893C8_arg1__fC_off4_src4 {
-    u32 f0;
-} V_fn_803893C8_arg1__fC_off4_src4;
-typedef struct V_fn_803893C8_arg0__f10_index {
-    u8 p0[0x4];
-    f32 f4;
-} V_fn_803893C8_arg0__f10_index;
+/* MorphV3 / MorphV2 / u32 colour: the elements of the morph target streams (a byte offset selects the element).
+   The x / s source reads go through the const (read-only) accessor: as in the target, their address is not shared with y / z. */
+typedef struct MorphV3 { f32 x, y, z; u8 pC[0x4]; } MorphV3; /* a 16-byte position / normal */
+typedef struct MorphV2 { f32 s, t; } MorphV2; /* an 8-byte texture coordinate (f10 / f18) or the first 8 bytes of a 24-byte f28 element */
+typedef union MorphPtr { u8 *b; MorphV3 *v3; MorphV2 *v2; u32 *c; } MorphPtr;
+typedef union MorphCPtr { const u8 *b; const MorphV3 *v3; const MorphV2 *v2; } MorphCPtr;
+static inline MorphV3 *MorphV3At(u8 *base, s32 off) { MorphPtr u; u.b = base + off; return u.v3; }
+static inline MorphV2 *MorphV2At(u8 *base, s32 off) { MorphPtr u; u.b = base + off; return u.v2; }
+static inline const MorphV3 *MorphV3AtC(const u8 *base, s32 off) { MorphCPtr u; u.b = base + off; return u.v3; }
+static inline const MorphV2 *MorphV2AtC(const u8 *base, s32 off) { MorphCPtr u; u.b = base + off; return u.v2; }
+static inline u32 *MorphColAt(u8 *base, s32 off) { MorphPtr u; u.b = base + off; return u.c; }
 typedef struct V_fn_803893C8_arg2_a4 {
     f32 f0[9];
     f32 f24[9];
@@ -572,22 +558,22 @@ if(m200) {
 s32 index=off16+dst16;
 u8 *sourceBase=arg1->f8;
 f32 weight=weights[9];
-((V_fn_803893C8_arg0__f8_index *)((u8*)(void *)arg0->f8+index))->f0 = weight*M2C_FIELD(sourceBase,f32*,off16+src16)+M2C_FIELD(arg0->f8,f32*,index);
-((V_fn_803893C8_arg0__f8_index_2 *)(arg0->f8+index))->f4 = weight*((V_fn_803893C8_arg0__f8_index_2 *)(sourceBase+(off16+src16)))->f4+((V_fn_803893C8_arg0__f8_index_2 *)(arg0->f8+index))->f4;
-((V_fn_803893C8_arg0__f8_index_2 *)(arg0->f8+index))->f8 = weight*((V_fn_803893C8_arg0__f8_index_2 *)(sourceBase+(off16+src16)))->f8+((V_fn_803893C8_arg0__f8_index_2 *)(arg0->f8+index))->f8;
+MorphV3At(arg0->f8,index)->x = weight*MorphV3AtC(sourceBase,off16+src16)->x+MorphV3AtC(arg0->f8,index)->x;
+MorphV3At(arg0->f8,index)->y = weight*MorphV3At(sourceBase,off16+src16)->y+MorphV3At(arg0->f8,index)->y;
+MorphV3At(arg0->f8,index)->z = weight*MorphV3At(sourceBase,off16+src16)->z+MorphV3At(arg0->f8,index)->z;
 }if(m100) {
 s32 index=off16+dst16;
 u8 *sourceBase=arg1->f14;
 f32 weight=weights[0];
-((V_fn_803893C8_arg0__f8_index *)((u8*)(void *)arg0->f14+index))->f0 = weight*M2C_FIELD(sourceBase,f32*,off16+src16)+M2C_FIELD(arg0->f14,f32*,index);
-((V_fn_803893C8_arg0__f8_index_2 *)(arg0->f14+index))->f4 = weight*((V_fn_803893C8_arg0__f8_index_2 *)(sourceBase+(off16+src16)))->f4+((V_fn_803893C8_arg0__f8_index_2 *)(arg0->f14+index))->f4;
-((V_fn_803893C8_arg0__f8_index_2 *)(arg0->f14+index))->f8 = weight*((V_fn_803893C8_arg0__f8_index_2 *)(sourceBase+(off16+src16)))->f8+((V_fn_803893C8_arg0__f8_index_2 *)(arg0->f14+index))->f8;
+MorphV3At(arg0->f14,index)->x = weight*MorphV3AtC(sourceBase,off16+src16)->x+MorphV3AtC(arg0->f14,index)->x;
+MorphV3At(arg0->f14,index)->y = weight*MorphV3At(sourceBase,off16+src16)->y+MorphV3At(arg0->f14,index)->y;
+MorphV3At(arg0->f14,index)->z = weight*MorphV3At(sourceBase,off16+src16)->z+MorphV3At(arg0->f14,index)->z;
 }if(m800) {
-u32 *out=(u32*)((u8*)arg0->fC+(off4+dst4));
+u32 *out=MorphColAt(arg0->fC,off4+dst4);
 Color4f result, input, product;
 f32 weight;
 a=*out;
-b=((V_fn_803893C8_arg1__fC_off4_src4 *)((u8*)arg1->fC+(off4+src4)))->f0;
+b=*MorphColAt(arg1->fC,off4+src4);
 
 weight=weights[27];
 result.a=0.00392156886f*(f32)(a>>24); result.b=0.00392156886f*(f32)((a>>16)&255);
@@ -604,15 +590,15 @@ s32 index; u8 *dstBase; u8 *sourceBase;
 f32 weight;
 sourceBase=arg1->f10; index=off8+dst8; dstBase=arg0->f10;
 weight=weights[36];
-((V_fn_803893C8_arg0__f8_index *)(dstBase+index))->f0 = weight*M2C_FIELD(sourceBase,f32*,off8+src8)+M2C_FIELD(dstBase,f32*,index);
-((V_fn_803893C8_arg0__f10_index *)(arg0->f10+index))->f4 = weight*((V_fn_803893C8_arg0__f10_index *)(sourceBase+(off8+src8)))->f4+((V_fn_803893C8_arg0__f10_index *)(arg0->f10+index))->f4;
+MorphV2At(dstBase,index)->s = weight*MorphV2AtC(sourceBase,off8+src8)->s+MorphV2AtC(dstBase,index)->s;
+MorphV2At(arg0->f10,index)->t = weight*MorphV2At(sourceBase,off8+src8)->t+MorphV2At(arg0->f10,index)->t;
 }if(m2000) {
 s32 index; u8 *dstBase; u8 *sourceBase;
 f32 weight;
 sourceBase=arg1->f18; index=off8+dst8; dstBase=arg0->f18;
 weight=weights[45];
-((V_fn_803893C8_arg0__f8_index *)(dstBase+index))->f0 = weight*M2C_FIELD(sourceBase,f32*,off8+src8)+M2C_FIELD(dstBase,f32*,index);
-((V_fn_803893C8_arg0__f10_index *)(arg0->f18+index))->f4 = weight*((V_fn_803893C8_arg0__f10_index *)(sourceBase+(off8+src8)))->f4+((V_fn_803893C8_arg0__f10_index *)(arg0->f18+index))->f4;
+MorphV2At(dstBase,index)->s = weight*MorphV2AtC(sourceBase,off8+src8)->s+MorphV2AtC(dstBase,index)->s;
+MorphV2At(arg0->f18,index)->t = weight*MorphV2At(sourceBase,off8+src8)->t+MorphV2At(arg0->f18,index)->t;
 }off16+=16;off4+=4;off8+=8;
 }
 if((flags&0x400) && arg0->f0==arg1->f0) {
@@ -624,8 +610,8 @@ sourceBase=arg1->f28;
 index=off+dst24;
 dstBase=arg0->f28;
 weight=weights[18];
-((V_fn_803893C8_arg0__f8_index *)(dstBase+index))->f0=weight*M2C_FIELD(sourceBase,f32*,off+src24)+M2C_FIELD(dstBase,f32*,index);
-((V_fn_803893C8_arg0__f10_index *)(arg0->f28+index))->f4=weight*((V_fn_803893C8_arg0__f10_index *)(sourceBase+(off+src24)))->f4+((V_fn_803893C8_arg0__f10_index *)(arg0->f28+index))->f4;
+MorphV2At(dstBase,index)->s=weight*MorphV2AtC(sourceBase,off+src24)->s+MorphV2AtC(dstBase,index)->s;
+MorphV2At(arg0->f28,index)->t=weight*MorphV2At(sourceBase,off+src24)->t+MorphV2At(arg0->f28,index)->t;
 }
 }
 }
@@ -928,7 +914,7 @@ texDone:
                     }
                 }
                 var_r22 += 1;
-                var_r25 = (T_lbl_8056D8B8 *)&var_r25->f4;
+                var_r25 = D8B8Shift(var_r25, sizeof(var_r25->tex[0]));
                 if ((u32) lbl_8056D8B8.f0 < var_r22) {
                     lbl_8056D8B8.f0 = var_r22;
                 }
@@ -953,7 +939,7 @@ texDone:
     var_r10 = 0U;
     flags.p->f28 = 0;
     while (var_r10 < (u32) lbl_8056D8B8.f0) {
-        entry.p = (T_lbl_8056D8B8 *)((u8 *)flags.p + var_r9);
+        entry.p = D8B8Shift(flags.p, var_r9);
         flags.p->f24 = (s32) (flags.p->f24 | entry.p->f14);
         temp_r0_4 = entry.p->f14;
         if(temp_r0_4==0x20)goto white;if((s32)temp_r0_4==0)goto normal;goto flagsDone;
@@ -1040,7 +1026,6 @@ void *IzMesh_BlendMatrices(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
     M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
     void IzStdMemcpy();
     
-    s32 offset;
     f32 *out;
     u32 i, j;
     f32 *result;
@@ -1048,9 +1033,8 @@ void *IzMesh_BlendMatrices(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
     f32 zero;
     result = (f32*)IzScratch_Alloc(arg0->count24 * 0x30);
     zero = 0.0f;
-    out = result;
-    for(i=0,offset=0;i<arg0->count24;offset+=0x18,out+=12,i++) {
-        entry=(MeshSkin_80388D7C *)((u8*)arg0->items+offset);
+    for(i=0;i<arg0->count24;i++) {
+        entry=&arg0->items[i]; out=&result[i*12];
         if(entry->n) {
             IzStdMemZero((s32)out,0x30);
             for(j=0;j<((u32)entry->n);j++) {
@@ -1219,9 +1203,9 @@ void fn_8038A7F0(S8038A7F0 *arg0, f32 *arg1) {
         s32 j;
         for (j = 0; j < 3; j++) {
             k = (outIdx + j) * 16;
-            IzMtx_MultVec((f32 *)(buf1 + k), (s32)(arg1 + arg0->f8_v[tri[j]].s.fC * 12), &tv[j].pos.x);
-            IzMtx_MultVecRot((f32 *)(buf2 + k), arg1 + arg0->f8_v[tri[j]].s.fC * 12, &tv[j].nrm.x);
-            ((T_fn_8038B430_src *)(buf1 + boff.value + j * 16))->fC = tri[j];
+            IzMtx_MultVec(&MeshVtxAt(buf1, k)->v.x, (s32)(arg1 + arg0->f8_v[tri[j]].s.fC * 12), &tv[j].pos.x);
+            IzMtx_MultVecRot(&MeshVtxAt(buf2, k)->v.x, arg1 + arg0->f8_v[tri[j]].s.fC * 12, &tv[j].nrm.x);
+            MeshVtxAt(buf1 + boff.value, j * 16)->s.fC = tri[j];
         }
         }
         outIdx += 3;
@@ -1276,35 +1260,29 @@ void IzMesh_SkinVerticesTo(f32 *arg0, f32 *arg1, Mesh803898D0 *arg2, f32 (*arg3)
  M2C_UNK IzMtx_MultVec();
  void IzMtx_MultVecRot();
  f32 matrix[12];
- s32 offset;
- f32 *out0,*out1;
  u32 i,j;
  s32 k;
  MeshSkin_80388D7C *entry;
- s32 offset2;
- f32 *out2,*out3;
  u32 i2;
  if(arg2->count24) {
- out0=arg0;out1=arg1;
- for(i=0,offset=0;i<arg2->count;offset+=16,out0+=4,out1+=4,i++) {
- entry=&arg2->items[((T_fn_8038B430_src *)((u8*)arg2->vertices+offset))->fC];
+ for(i=0;i<arg2->count;i++) {
+ entry=&arg2->items[arg2->vertices_v[i].s.fC];
  if(entry->n) {
  IzStdMemZero((s32)matrix,48);
  for(j=0;j<((u32)entry->n);j++) {
  for(k=0;k<12;k++)matrix[k]+=entry->w[j]*arg3[entry->bone[j]][k];
  }
  } else IzStdMemcpy(matrix,arg3,48);
- if(arg0)IzMtx_MultVec(out0,(s32)matrix,(f32*)((u8*)arg2->vertices+offset));
- if(arg1)IzMtx_MultVecRot(out1,(s32)matrix,(f32*)((u8*)arg2->unk14+offset));
+ if(arg0)IzMtx_MultVec(&arg0[i*4],(s32)matrix,&arg2->vertices_v[i]);
+ if(arg1)IzMtx_MultVecRot(&arg1[i*4],(s32)matrix,&arg2->unk14_v[i]);
  }
  } else {
- out2=arg0;out3=arg1;
- for(i2=0,offset2=0;i2<arg2->count;offset2+=16,out2+=4,out3+=4,i2++) {
+ for(i2=0;i2<arg2->count;i2++) {
  if(arg0) {
- T_fn_8038B430_src *src = (T_fn_8038B430_src *)((u8*)arg2->vertices+offset2);
- IzMtx_MultVec(out2,(s32)arg3[src->fC],src);
+ MeshVtx8038 *src = &arg2->vertices_v[i2];
+ IzMtx_MultVec(&arg0[i2*4],(s32)arg3[src->s.fC],src);
  }
- if(arg1)IzMtx_MultVecRot(out3,(s32)arg3[((T_fn_8038B430_src *)((u8*)arg2->vertices+offset2))->fC],(f32*)((u8*)arg2->unk14+offset2));
+ if(arg1)IzMtx_MultVecRot(&arg1[i2*4],(s32)arg3[arg2->vertices_v[i2].s.fC],&arg2->unk14_v[i2]);
  }
  }
 }
@@ -1890,18 +1868,18 @@ void fn_8038C8B4(S8038BD7C *arg0, T_fn_8038C8B4_arg1 *arg1, u8 *arg2) {
  }
  IzMtx_Identity(world);IzStdMemcpy(normal,world,48);IzMtx_ClearTrans(normal);
  GXLoadPosMtxImm(world,0);GXLoadNrmMtxImm(normal,0);GXInvalidateVtxCache();GXSetCurrentMtx(0);
- {u32 pass;u32 i;Mesh803898D0 *out;u32 offset;u32 j;T_fn_8038C8B4_group *group;
+ {u32 pass;u32 i;u32 n;u32 j;T_fn_8038C8B4_group *group;
  for(pass=0;pass<lbl_8056FB70;pass++){
  if(pass==0){GXSetCullMode(lbl_8056FB78[mode]);GXSetBlendMode(1,1,1,5);}
  else{GXSetCullMode(lbl_8056FB80[mode]);GXSetBlendMode(3,1,1,5);}
- out=buffer;
+ n=0;
  for(i=0;i<arg1->f0;i++){
  group=&arg1->f4[i];
- for(j=0,offset=0;j<group->f8;offset+=12,j++){
- T_fn_8038C8B4_item *item = (T_fn_8038C8B4_item *)((u8*)group->fC+offset);
+ for(j=0;j<group->f8;j++){
+ S8038BD7C *item = &group->fC_items[j];
  Mesh803898D0 *original=item->f8;
- if(original)IzMesh_SubmitThunk(out,original);
- out++;
+ if(original)IzMesh_SubmitThunk(&buffer[n],original);
+ n++;
  }
  }
  }
@@ -1950,8 +1928,10 @@ M2C_UNK IzModel_DrawMeshGroupEx(s32 arg0, EntryList * __restrict arg1, s32 arg2)
 
 #pragma opt_lifetimes off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
+/* T_lbl_80570BB0: the scratch work area lbl_80570BB0 points to (fFC00: the culling context of IzCull_ClipPoints), as in text_80388290.c */
+typedef struct T_lbl_80570BB0 { u8 p0[0xFC00]; u8 fFC00[4]; /* size unknown */ } T_lbl_80570BB0;
 void fn_8038CDD8(Arg8038CDD8 arg0, void *arg1, void *arg2, s32 arg3, void *arg4) {
-    extern s32 lbl_80570BB0;
+    extern T_lbl_80570BB0 *lbl_80570BB0;
     extern s32 lbl_8056FB10;
     s32 HyIsRenderPass(s32);
     void fn_8039B420(s32 *, s32 *, s32 *);
@@ -1968,7 +1948,7 @@ void fn_8038CDD8(Arg8038CDD8 arg0, void *arg1, void *arg2, s32 arg3, void *arg4)
     s32 context;
     s32 off;
 
-    context = lbl_80570BB0 + 0xFC00;
+    context = (s32)&lbl_80570BB0->fFC00;
     if (lbl_8056FB10 != -1) {
         if (HyIsRenderPass(lbl_8056FB10) != 0) {
             saved[0] = saved[1] = saved[2] = lbl_8056FB10;

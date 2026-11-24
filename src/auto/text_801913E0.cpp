@@ -1,5 +1,6 @@
 /* Functions from 0x801913E0 to 0x80191708, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cpp/SlgUnit.hpp"
 
@@ -171,7 +172,7 @@ void SlgUnitStateBeginTurn_Phase3Pre(void *arg0) {
 
 void SlgUnitStateBeginTurn_dtor_thunk(s32 arg0) {
     M2C_UNK SlgUnitStateBeginTurn_dtor(s32);
-    SlgUnitStateBeginTurn_dtor(arg0 - 0x34);
+    SlgUnitStateBeginTurn_dtor(arg0 - offsetof(SlgUnitStateBeginTurn, f34));
 }
 
 static void fn_80197728(S_fn_80197728_801913E0 *arg0) {

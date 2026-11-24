@@ -1061,32 +1061,26 @@ void fn_800CC62C(SysCoop *arg0) {
 }
 
 void fn_800CC724(SysCoop *arg0) {
-    SysCoop *p; /* steps one slot (4 bytes) at a time */
     u32 i;
 
-    p = arg0;
     for (i = 0; i < 5; i++) {
         arg0->f54_m->v03(i + 0xB, 1);
-        if (p->f6C == 0) {
+        if (arg0->f6C_a[i] == 0) {
             AbkPlayer_SetCurrentMomlistId(arg0->f54, i + 0xB, 1, 3);
         }
-        p = (SysCoop *)&p->f4;
     }
 }
 
 void fn_800CC7B0(SysCoop *arg0) {
     M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
-    SysCoop *p; /* steps one slot (4 bytes) at a time */
     u32 i;
 
-    p = arg0;
     for (i = 0; i < 5; i++) {
-        if (p->f6C == 0) {
+        if (arg0->f6C_a[i] == 0) {
             AbkPlayer_SetCurrentMomlistId(arg0->f54, i + 0xB, 1, 4);
         } else {
             AbkPlayer_SetCurrentMomlistId(arg0->f54, i + 0xB, 1, 2);
         }
-        p = (SysCoop *)&p->f4;
     }
 }
 

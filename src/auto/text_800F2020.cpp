@@ -589,12 +589,12 @@ M2C_UNK SlgUnitDoukokuIStateDestroy_dtor(SlgUnitDoukokuIStateDestroy *arg0, s32 
 
 void SlgUnitDoukokuI_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitDoukokuI_dtor(SlgUnit *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitDoukokuI_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitDoukokuI_dtor)(arg0 - offsetof(SlgUnit, f34));
 }
 
 void SlgUnitDoukokuI_OnMessageThunk(s32 arg0) {
     M2C_UNK SlgUnitDoukokuI_OnMessage(SlgUnitDoukokuI *, s32);
-    ((M2C_UNK (*)(s32))SlgUnitDoukokuI_OnMessage)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitDoukokuI_OnMessage)(arg0 - offsetof(SlgUnit, f34));
 }
 
 void SlgUnitDoukokuIStateMove_dtorThunk(s32 arg0, s32 arg1) {
@@ -604,12 +604,12 @@ void SlgUnitDoukokuIStateMove_dtorThunk(s32 arg0, s32 arg1) {
 
 void SlgUnitDoukokuIStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     void *SlgUnitDoukokuIStateAtkNormal_dtor(SlgUnitDoukokuIStateAtkNormal *, s32);
-    SlgUnitDoukokuIStateAtkNormal_dtor((SlgUnitDoukokuIStateAtkNormal *)(arg0 - 0x34), arg1);
+    SlgUnitDoukokuIStateAtkNormal_dtor((SlgUnitDoukokuIStateAtkNormal *)(arg0 - offsetof(SlgUnitDoukokuIStateAtkNormal, f34)), arg1);
 }
 
 void SlgUnitDoukokuIStateDestroy_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitDoukokuIStateDestroy_dtor(SlgUnitDoukokuIStateDestroy *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitDoukokuIStateDestroy_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitDoukokuIStateDestroy_dtor)(arg0 - offsetof(SlgUnitDoukokuIStateDestroy, f34));
 }
 
 void SlgUnitChar500_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

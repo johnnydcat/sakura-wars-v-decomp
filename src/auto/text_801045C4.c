@@ -86,9 +86,9 @@ typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x68]; \
-    void *f68; \
+    struct Obj803FAA60_f4C_f46C *f68; /* the current actor */ \
     u8 p6C[0xB48]; \
-    s32 fBB4;
+    struct Obj803FAA60_f4C_f46C *fBB4; /* the first unit */
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
@@ -306,7 +306,7 @@ M2C_UNK SlgUnitIwaCan_OnMessage(SlgUnitIwaCan *arg0, s32 arg1) {
             p->fC8 = arg0->fC8;
             p->fA4 |= 0x02000000;
             p->fB0 |= 0x40;
-            IzVec_Sub((void *) sp8, (void *) ((s32) gSlgWork->f68 + 0xBC), (void *) ((s32) arg0 + 0xBC));
+            IzVec_Sub((void *) sp8, &gSlgWork->f68->fBC, &arg0->fBC);
             sp8[1] = lbl_80572624;
             IzVec_Normalize(sp8, sp8);
             temp_r3 = SlgDirToYaw(sp8);
@@ -340,16 +340,16 @@ void SlgUnitIwaCanStateLockon_Phase2Pre(SlgUnitIwaCanStateLockon *arg0) {
     s32 SlgDirToYaw(f32 *);
     f32 sp8[2];
     s32 temp_r3;
-    s32 q;
+    Obj803FAA60_f4C_f46C *q;
     Obj803FAA60_f4C_f46C *r;
 
     SlgUnitStateLockon_Phase2Pre();
     q = gSlgWork->fBB4;
     r = arg0->f4C->f46C;
-    if (q == 0 || (s32)r == 0) {
+    if (q == 0 || r == 0) {
         return;
     }
-    IzVec_Sub((void *) sp8, (void *) (q + 0xBC), (void *) ((s32)r + 0xBC));
+    IzVec_Sub((void *) sp8, &q->fBC, &r->fBC);
     sp8[1] = lbl_80572624;
     IzVec_Normalize(sp8, sp8);
     if (arg0->f4C->f94 == 0xBBA) {

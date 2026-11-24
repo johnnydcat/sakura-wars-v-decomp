@@ -1,5 +1,6 @@
 /* Functions from 0x8011B450 to 0x8011D700, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 struct S_fn_8011D5E8_arg0;
 struct S_fn_8011D578_arg0;
@@ -1035,36 +1036,36 @@ M2C_UNK SlgUnitDianaStateAtkSpecial_dtor(S_fn_8011D5E8_arg0 *arg0, s32 arg1) {
 
 void SlgUnitDiana_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitDiana_dtor(struct S_fn_8011D420_arg0 *, s32);
-    SlgUnitDiana_dtor((S_fn_8011D420_arg0 *)((char *)arg0 - 0x34), arg1);
+    SlgUnitDiana_dtor((S_fn_8011D420_arg0 *)((char *)arg0 - offsetof(S_fn_8011D420_arg0, f34)), arg1);
 }
 
 void SlgUnitDianaStateBeginTurn_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitDianaStateBeginTurn_dtor(struct S_fn_8011D498_arg0 *, s32);
-    SlgUnitDianaStateBeginTurn_dtor((S_fn_8011D498_arg0 *)((void *)(arg0 - 0x34)), arg1);
+    SlgUnitDianaStateBeginTurn_dtor((S_fn_8011D498_arg0 *)((void *)(arg0 - offsetof(S_fn_8011D498_arg0, f34))), arg1);
 }
 
 void SlgUnitDianaStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitDianaStateAtkNormal_dtor(struct S_fn_8011D508_arg0 *, s32);
-    SlgUnitDianaStateAtkNormal_dtor((S_fn_8011D508_arg0 *)((void *)(arg0 - 0x34)), arg1);
+    SlgUnitDianaStateAtkNormal_dtor((S_fn_8011D508_arg0 *)((void *)(arg0 - offsetof(S_fn_8011D508_arg0, f34))), arg1);
 }
 
 void SlgUnitDianaStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitDianaStateAtkNormal_OnMessage(SlgUnitDianaStateAtkNormal *, s32);
-    SlgUnitDianaStateAtkNormal_OnMessage((SlgUnitDianaStateAtkNormal *)(arg0 - 0x34), arg1);
+    SlgUnitDianaStateAtkNormal_OnMessage((SlgUnitDianaStateAtkNormal *)(arg0 - offsetof(S_fn_8011D508_arg0, f34)), arg1);
 }
 
 void SlgUnitDianaStateAtkSpecial2_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitDianaStateAtkSpecial2_dtor(struct S_fn_8011D578_arg0 *, s32);
-    SlgUnitDianaStateAtkSpecial2_dtor((S_fn_8011D578_arg0 *)((void *)(arg0 - 0x34)), arg1);
+    SlgUnitDianaStateAtkSpecial2_dtor((S_fn_8011D578_arg0 *)((void *)(arg0 - offsetof(S_fn_8011D578_arg0, f34))), arg1);
 }
 
 void SlgUnitDianaStateAtkSpecial2_OnMessageThunk(s32 arg0, s32 arg1) {
-    SlgUnitDianaStateAtkSpecial2_OnMessage((void *)(arg0 - 0x34), arg1);
+    SlgUnitDianaStateAtkSpecial2_OnMessage((void *)(arg0 - offsetof(S_fn_8011D578_arg0, f34)), arg1);
 }
 
 void SlgUnitDianaStateAtkSpecial_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitDianaStateAtkSpecial_dtor(struct S_fn_8011D5E8_arg0 *, s32);
-    SlgUnitDianaStateAtkSpecial_dtor((S_fn_8011D5E8_arg0 *)((void *)(arg0 - 0x34)), arg1);
+    SlgUnitDianaStateAtkSpecial_dtor((S_fn_8011D5E8_arg0 *)((void *)(arg0 - offsetof(S_fn_8011D5E8_arg0, f34))), arg1);
 }
 
 void SlgUnitGemini_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

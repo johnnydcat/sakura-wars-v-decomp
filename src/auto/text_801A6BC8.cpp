@@ -1,5 +1,6 @@
 /* Functions from 0x801A6BC8 to 0x801A789C, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/Obj80406490.h"
 #include "cpp/SlgUnit.hpp"
 
@@ -21,7 +22,6 @@ typedef struct T_lbl_8056FFBC_f64_f6C T_lbl_8056FFBC_f64_f6C;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_fn_801A7298_p T_fn_801A7298_p;
 typedef struct T_fn_801A73DC_base_f2F58 T_fn_801A73DC_base_f2F58;
 struct Quat {
     union {
@@ -104,13 +104,6 @@ struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_fn_801A7298_p_MEMBERS \
-    u8 p0[0x4]; \
-    u8 f4[0x58]; \
-    s32 f5C; \
-    u8 p60[0x8]; \
-    s32 f68;
-struct T_fn_801A7298_p { T_fn_801A7298_p_MEMBERS };
 #define T_fn_801A73DC_base_f2F58_MEMBERS \
     u8 p0[0x10]; \
     f32 f10; \
@@ -399,8 +392,10 @@ IzMtx_Copy(arg0->track[0]->f10,(s32)m);
 alpha=((gSlgRoot->f5C->f18&0x0ed00000)==0x0ed00000)?0.0f:gSlgRoot->f50;
 AbkPlayer_Calc(arg0->track[0],alpha);
 }
+/* the object shifted by off bytes: its track[0] / model[0] are then slot off / 4's (the target steps the object pointer) */
+static inline Obj80406490_801A6BC8 *Shift801A(Obj80406490_801A6BC8 *p, u32 off) { union { u8 *b; Obj80406490_801A6BC8 *p; } u; u.p = p; u.b += off; return u.p; }
 
-void fn_801A7298(void *arg0) {
+void fn_801A7298(Obj80406490_801A6BC8 *arg0) {
     extern s32 gHyCurrentEnv;
     M2C_UNK AbkPlayer_Draw(s32);
     M2C_UNK HyEnv_CommitAttr(void *, void *);
@@ -409,23 +404,23 @@ void fn_801A7298(void *arg0) {
     M2C_UNK HyEnv_SetMatrix(s32, void *);
     M2C_UNK HyObject_DrawFx(s32);
     u32 i;
-    s8 *mtx;
+    f32 *mtx;
     Render801A6BC8 *temp_r31;
     Depth801A6BC8 *temp_r4;
-    T_fn_801A7298_p *p;
+    Obj80406490_801A6BC8 *p;
     u64 temp_r30;
     u32 j;
-    T_fn_801A7298_p *base;
+    Obj80406490_801A6BC8 *base;
 
     i = 0;
-    base = (T_fn_801A7298_p *)arg0;
+    base = arg0;
     p = base;
     do {
-        if (p->f5C != 0) {
-            AbkPlayer_Draw(p->f5C);
+        if (p->track[0] != 0) {
+            AbkPlayer_Draw((s32)p->track[0]);
         }
         i++;
-        p = (T_fn_801A7298_p *)(p->f4);
+        p = Shift801A(p, sizeof(p->track[0]));
     } while (i < 3);
     temp_r31 = (Render801A6BC8 *)gHyCurrentEnv;
     temp_r4 = temp_r31->f120;
@@ -433,16 +428,16 @@ void fn_801A7298(void *arg0) {
     HyEnv_CommitAttr(temp_r31, temp_r4);
     temp_r31->f120->f42 = 0x1770;
     HyEnv_PushMatrix(gHyCurrentEnv);
-    mtx = (s8 *)base + 0x74;
+    mtx = base->mtx[0];
     j = 0;
     do {
-        if (base->f68 != 0) {
+        if (base->model[0] != 0) {
             HyEnv_SetMatrix(gHyCurrentEnv, mtx);
-            HyObject_DrawFx(base->f68);
+            HyObject_DrawFx((s32)base->model[0]);
         }
         j++;
-        base = (T_fn_801A7298_p *)(base->f4);
-        mtx += 0x30;
+        base = Shift801A(base, sizeof(base->model[0]));
+        mtx += 12;
     } while (j < 3);
     HyEnv_PopMatrix(gHyCurrentEnv);
     temp_r31 = (Render801A6BC8 *)gHyCurrentEnv;
@@ -601,12 +596,12 @@ void *Obj80406490_dtor(Obj80406490_801A6BC8 *arg0, s32 arg1) {
 
 void Obj80406490_dtor_thunk(s32 arg0, s32 arg1) {
     void *Obj80406490_dtor(Obj80406490_801A6BC8 *, s32);
-    Obj80406490_dtor((Obj80406490_801A6BC8 *)(arg0 - 0x34), arg1);
+    Obj80406490_dtor((Obj80406490_801A6BC8 *)(arg0 - offsetof(Obj80406490_801A6BC8, f34)), arg1);
 }
 
 void Obj80406490_Procedure_thunk(s32 arg0, s32 arg1) {
     void Obj80406490_Procedure(Obj80406490_801A6BC8 *, s32);
-    Obj80406490_Procedure((Obj80406490_801A6BC8 *)(arg0 - 0x34), arg1);
+    Obj80406490_Procedure((Obj80406490_801A6BC8 *)(arg0 - offsetof(Obj80406490_801A6BC8, f34)), arg1);
 }
 
 f32 IzVec_Length(struct Quat *);

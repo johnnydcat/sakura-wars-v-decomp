@@ -92,6 +92,9 @@ typedef struct BlockHead8037 {
     u32 size;
     u32 unk20, unk24, unk28, unk2C;
 } BlockHead8037;
+/* HeapArea8037: the start of a heap area as IzHeapArea_Init lays it out (with no extra alignment): the heap header,
+   padding to 0x40, the first block's header; the first block's data follows (at 0x70) */
+typedef struct HeapArea8037 { HeapHead8037 head; u8 p38[0x8]; BlockHead8037 first; } HeapArea8037;
 
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
@@ -137,8 +140,8 @@ s32 IzHeapArea_Init(void *arg0, s32 arg1, s32 arg2, s32 name) {
 extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
 HeapHead8037 *heap=arg0; u32 size=arg1, align=arg2, hdr, rem; BlockHead8037 *blk;
 if(!heap){IzWarning(lbl_803DA3E8.s17,name);return 0;}
-hdr=0x70; rem=(u32)((u8*)heap+0x70)%align;
-if(rem)hdr=align-rem+0x70;
+hdr=sizeof(HeapArea8037); rem=(u32)((u8*)heap+sizeof(HeapArea8037))%align;
+if(rem)hdr=align-rem+sizeof(HeapArea8037);
 if(size<=hdr){IzError(lbl_803DA3E8.s30,name);return 0;}
 blk=(BlockHead8037*)((u8*)heap+hdr)-1;
 heap->magic=0x42485A49;
@@ -184,7 +187,7 @@ typedef struct V_fn_8037D63C_heap {
 } V_fn_8037D63C_heap;
 void *IzHeapArea_Alloc(s32 arg0,s32 size,s32 tag){
  T_fn_8037D63C_block *heap =IzHeapArea_Check((s32*)arg0,tag);
-    V_fn_8037D63C_heap *heap_s = (V_fn_8037D63C_heap *)heap; T_fn_8037D63C_block *block; u8 *alloc; V_fn_8037D63C_next *next; T_fn_8037D63C_block **link; T_fn_8037D63C_block *freeNext; u8 **freeLink; u32 rem;
+    V_fn_8037D63C_heap *heap_s = (V_fn_8037D63C_heap *)heap; T_fn_8037D63C_block *block; u8 *alloc; V_fn_8037D63C_next *next; T_fn_8037D63C_block **link; T_fn_8037D63C_block *freeNext; T_fn_8037D63C_block **freeLink; u32 rem;
  if(!heap)goto fail;
 {
  link=&heap->f18;
@@ -216,9 +219,9 @@ if(!block){fail:return NULL;}
  next=(V_fn_8037D63C_next *)(((u8*)heap->f1C));vT_fn_8037D63C_block->fC_1=((u8 *)next);if(next)next->f8=alloc;
  heap_s->f1C=alloc;vT_fn_8037D63C_block->f8=NULL;
  }
- freeLink=(u8**)&heap->f18;block->f8=NULL;
- while((freeNext=(T_fn_8037D63C_block *)(*freeLink))!=NULL){if(((u32)freeNext->f1C)>=((u32)block->f1C))break;block->f8_1=((u8 *)freeNext);freeLink=(u8**)(*freeLink+12);}
- block->fC_1=((u8 *)freeNext);if(freeNext)(freeNext)->f8_1=((u8 *)block);*freeLink=((u8 *)block);
+ freeLink=&heap->f18;block->f8=NULL;
+ while((freeNext=*freeLink)!=NULL){if(((u32)freeNext->f1C)>=((u32)block->f1C))break;block->f8_1=((u8 *)freeNext);freeLink=&(*freeLink)->fC;}
+ block->fC_1=((u8 *)freeNext);if(freeNext)(freeNext)->f8_1=((u8 *)block);*freeLink=block;
  heap_s->f20++;heap_s->f24++;
  }
  return alloc+sizeof(BlockHead8037);

@@ -1129,7 +1129,7 @@ void SlgUnitEntAxStateLockon_dtorThunk(s32 arg0, s32 arg1) {
 
 void SlgUnitStateLockon_OnMessageThunk(s32 arg0) {
     M2C_UNK SlgUnitStateLockon_Procedure(s32);
-    SlgUnitStateLockon_Procedure(arg0 - 0x34);
+    SlgUnitStateLockon_Procedure(arg0 - offsetof(SlgUnitStateLockon, f34));
 }
 
 void SlgUnitEntAxStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
@@ -1152,7 +1152,7 @@ void SlgThinkEntAxUpDown_dtorThunk(void *arg0, s32 arg1) {
 
 void SlgUnitEntAxThinker_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitEntAxThinker_dtor(s32, s32);
-    SlgUnitEntAxThinker_dtor(arg0 - 0x34, arg1);
+    SlgUnitEntAxThinker_dtor(arg0 - offsetof(SlgUnitEntAxThinker, f34), arg1);
 }
 
 void SlgUnitEntGun_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

@@ -465,6 +465,8 @@ typedef struct S_Motion_SegApplyFloats_801B0EA0_f1BC {
     u8 f8;
     u8 f9;
 } S_Motion_SegApplyFloats_801B0EA0_f1BC;
+/* the motion slot at byte offset off of f1AC (the target steps a named byte offset) */
+static inline T_fn_801B1148_slot *SlotAt801B(T_fn_801B1148_slot *t, s32 off) { union { u8 *b; T_fn_801B1148_slot *s; } u; u.s = t; u.b += off; return u.s; }
 s32 SlgUnit_SetMdlNumber(S_Motion_SegApplyFloats_801B0EA0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK SlgUnit_DeleteAbks(s32, s32);
     M2C_UNK HyObject_ClearBlend(void *);
@@ -582,10 +584,10 @@ s32 SlgUnit_SetMdlNumber(S_Motion_SegApplyFloats_801B0EA0 *arg0, s32 arg1, s32 a
         Motion_SegApplyFloats(arg0, seg);
     }
     for (j = 0, off = 0; j < arg0->f1B0; off += 0xC, j++) {
-        obj = (HyObject *)*(void **)(((u8 *)arg0->f1AC) + off);
+        obj = SlotAt801B(arg0->f1AC, off)->f0;
         if (obj != NULL) {
             ((GnkTaskV *)obj)->m803ABC68();
-            *(void **)(((u8 *)arg0->f1AC) + off) = NULL;
+            SlotAt801B(arg0->f1AC, off)->f0 = 0;
         }
     }
     if (arg0->f1AC != NULL) {
@@ -731,6 +733,8 @@ struct T_fn_801B1B48_query {
     u8 p44[0x8];
     u8 f4C[0x3C];
 };
+/* the object shifted by off bytes (its f1F0[0] is then entry off / 4 of f1F0) */
+static inline S801B0EA0 *Shift801B(S801B0EA0 *p, s32 off) { union { u8 *b; S801B0EA0 *p; } u; u.p = p; u.b += off; return u.p; }
 
 void fn_801B1B48(S801B0EA0 *arg0,T_fn_801B1B48_arg1 *arg1,T_fn_801B1B48_arg2 *arg2,void *arg3,void *arg4) {
     volatile S801B0EA0 *varg0 = arg0;
@@ -833,7 +837,7 @@ i=0;if(count){matrix=arg0->f150;for(;i<count;i++){
  }else{
  V4_CopyFloats(&test[0],&ray[0]);*(V4Words *)&t180 = V4_Add(&ray[0],&ray[1]);V4_CopyFloats(&test[1],&t180);
  object=arg0;
- for(j=0;j<arg0->f218;object=(S801B0EA0 *)((u8*)((void *)object)+4),j++){
+ for(j=0;j<arg0->f218;object=Shift801B(object,4),j++){
  stage=gSlgWork->f50;
  if(stage)entry=(T_fn_801B1B48_entry *)(stage->f20+gSlgFlag->f8*0x17C);else entry=0;
  if(entry){S8017_StageRec *rec=(S8017_StageRec *)entry;transform=rec->fD0;}else transform=0;

@@ -1,5 +1,6 @@
 /* Functions from 0x8016678C to 0x801682DC, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GnuParts.h"
 #include "cls/SlgArmsAcrobata.h"
 #include "cls/AbkBase.h"
@@ -897,11 +898,11 @@ s32 SlgArmsTactics_Decide(SlgArmsTactics *arg0) {
 
 void SlgArmsTactics_dtor_thunk(s32 arg0, s32 arg1) {
     void *SlgArmsTactics_dtor(void *, s32);
-    SlgArmsTactics_dtor((void *) (arg0 - 0x34), arg1);
+    SlgArmsTactics_dtor((void *) (arg0 - offsetof(SlgArmsTactics, f34)), arg1);
 }
 
 void SlgArmsTactics_Procedure_thunk(s32 arg0, s32 arg1) {
-    SlgArmsTactics_Procedure(arg0 - 0x34, arg1);
+    SlgArmsTactics_Procedure(arg0 - offsetof(SlgArmsTactics, f34), arg1);
 }
 
 /* data (moved from auto_data/data_804034CC.c) */
