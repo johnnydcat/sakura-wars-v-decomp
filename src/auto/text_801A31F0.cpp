@@ -391,6 +391,7 @@ void SlgMassUnit_Kill(SlgMassUnit *arg0) {
 
 f32 IzSegmentDistance(s32,s32,void*,void*);
 void fn_801B3054(void*,s32,s32);
+static inline T_fn_801A365C_bounds *Bounds31F0(T_lbl_8056FFBC_f68 *a){return (T_fn_801A365C_bounds *)a->f244;}
 void SlgMassUnit_Phase2Pre(SlgMassUnit *arg0) {
 ActorSpawnVt *self = (ActorSpawnVt *)arg0;
 
@@ -399,7 +400,6 @@ struct V4 player[2], trigger[2];
 struct V4 tempPlayer,tempTrigger;
 T_lbl_8056FFBC_f68 *actor;
 T_fn_801A365C_bounds *bounds;
-s32 offset;
 u32 i;
 S801A33A8 *item;
 f32 dt;
@@ -410,7 +410,7 @@ if(!(arg0->f54&0x20000)) return;
 actor=gSlgWork->f68;
 if(!actor) return;
 SlgUnit_UpdateTransform(actor);
-bounds=(T_fn_801A365C_bounds *)actor->f244;
+bounds=Bounds31F0(actor);
 player[0].x=bounds->f0;
 player[0].y=bounds->f4;
 player[0].z=bounds->f8;
@@ -419,8 +419,8 @@ player[0].w=bounds->fC;
 V4_CopyFloats(&player[1],&tempPlayer);
 if(!self->v25()) return;
 if(arg0->f454!=actor->f454) return;
-for(i=0,offset=0;i<arg0->f4D0;offset+=4,i++) {
-item=*(S801A33A8 **)((u8 *)arg0->f4CC+offset);
+for(i=0;i<arg0->f4D0;i++) {
+item=(S801A33A8 *)arg0->f4CC[i];
 if(item->f0&2) continue;
 if(item->f0&1) {
 if(SlgUnit_IsAbkFinished(arg0,i)) {Actor_fn_801B3A84(arg0,i);SlgMassUnitMember_DeleteModel(item);}

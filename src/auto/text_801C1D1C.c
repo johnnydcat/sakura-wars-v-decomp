@@ -1640,16 +1640,14 @@ s32 SlgUnitSys_IsUnitStaticLoaded(SlgUnitSys *arg0) {
 }
 
 extern "C" void fn_801C4258(S_Body801C4808_801C1D1C *arg0) {
-    s32 offset;
     u32 i;
     u32 count;
     Obj80406E20V *obj;
 
     i = 0;
-    offset = 0;
     count = arg0->f48->f1C0;
     for (; i < count; i++) {
-        obj = (Obj80406E20V *)*(void **)((u8 *)arg0->f48->f34 + offset);
+        obj = (Obj80406E20V *)arg0->f48->f34[i];
         if (obj != NULL) {
             if (fn_801BFF68(obj, 1) != 0) {
                 obj->m801BFFF8();
@@ -1657,38 +1655,29 @@ extern "C" void fn_801C4258(S_Body801C4808_801C1D1C *arg0) {
                 obj->m801C01AC();
             }
         }
-        offset += 4;
     }
 }
 
+static inline Obj80406E20V *UnitAt42F8(S8019F284 *l, u32 i) { return i >= l->f1C0 ? 0 : (Obj80406E20V *)l->f34[i]; }
 extern "C" s32 fn_801C42F8(void *arg0, u8 *arg1) {
     extern T_lbl_8056FFBC *gSlgWork;
     Obj80406E20V *obj;
-    s32 offset;
     s32 pos;
     u32 i;
     u32 count;
-    S8019F284 *list;
 
     pos = 0;
     i = 0;
-    offset = 0;
     *arg1 = pos;
     pos += 0x10;
     count = gSlgWork->f64_s.f1C0;
     for (; i < count; i++) {
-        list = &gSlgWork->f64_s;
-        if (i >= list->f1C0) {
-            obj = 0;
-        } else {
-            obj = *(Obj80406E20V **)((u32)list->f34 + offset);
-        }
+        obj = UnitAt42F8(&gSlgWork->f64_s, i);
         if (obj->f4A4 >= 0) {
             *arg1 += 1;
         }
         pos += (obj->m801BD9DC(arg1 + pos) + 0xF) & ~0xF;
         pos += (obj->m800F02E4(arg1 + pos) + 0xF) & ~0xF;
-        offset += 4;
     }
     return pos;
 }
@@ -2087,7 +2076,7 @@ extern "C" s32 fn_801C55D4(S_Body801C4808_801C1D1C *arg0) {
         if (list == NULL || (u32)j >= arg0->f48->f0->f34) {
             item = 0;
         } else {
-            item = *(T_fn_801C55D4_item **)((u8 *)list + offset);
+            item = list[offset / 4];
         }
         if (AbkData_IsResourceReady((s32)item, 0, 1) == 0) {
             return 0;
@@ -2096,7 +2085,7 @@ extern "C" s32 fn_801C55D4(S_Body801C4808_801C1D1C *arg0) {
         if (list == NULL || (u32)j >= arg0->f48->f0->f34) {
             item = 0;
         } else {
-            item = *(T_fn_801C55D4_item **)((u8 *)list + offset);
+            item = list[offset / 4];
         }
         if (GnuGro3_IsReady((s32)item) == 0) {
             return 0;

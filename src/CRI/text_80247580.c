@@ -689,31 +689,22 @@ void AXRNA_SetOutVol(AXRNA *arg0, s32 arg1) {
     }
 }
 
+static inline s32 ClampPan(s32 x){ s32 t=0xF; s32 v; if(x<0xF) t=x; v=-0xF; if(t>-0xF) v=t; return v; }
 void AXRNA_SetOutPan(AXRNA *arg0, s32 arg1, s32 arg2) {
     M2C_UNK MIXSetPan(s32, s32);
     extern s32 lbl_8041240C[];
     s32 v;
-    s32 temp;
-    s32 offs;
     AXRNA *p;
 
     if (arg0 != NULL && arg1 < arg0->maxnch) {
-        temp = 0xF;
-        if (arg2 < 0xF) {
-            temp = arg2;
-        }
-        v = -0xF;
-        if (temp > -0xF) {
-            v = temp;
-        }
-        offs = arg1 * 4;
+        v = ClampPan(arg2);
         p = arg0;
-        if (v != *(s32 *)((u8 *)p->pan + offs)) {
-            *(s32 *)((u8 *)p->pan + offs) = v;
+        if (v != p->pan[arg1]) {
+            p->pan[arg1] = v;
             GCRNA_LockCs();
             p = arg0;
-            if (*(s32 *)((u8 *)p->voice + offs) != 0) {
-                MIXSetPan(*(s32 *)((u8 *)p->voice + offs), lbl_8041240C[v + 15]);
+            if (p->voice[arg1] != 0) {
+                MIXSetPan(p->voice[arg1], lbl_8041240C[v + 15]);
             }
             GCRNA_UnlockCs();
         }

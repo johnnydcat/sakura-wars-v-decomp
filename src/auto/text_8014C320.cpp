@@ -963,36 +963,35 @@ void SlgArmsCommandMenu_Open(SlgArmsCommandMenu *arg0, s32 arg1) {
 
 void SlgArmsCommandMenu_RestoreScrFlags(SlgArmsCommandMenu *);
 
+static inline S801A67E0 *Scene8014DAE0(T_lbl_8056FFBC *w){return w->f68;}
 void fn_8014DAE0(SlgArmsCommandMenu *arg0){
  extern T_lbl_8056FFBC *gSlgWork;
  
- S801A67E0 *scene=gSlgWork->f68;
+ S801A67E0 *scene=Scene8014DAE0(gSlgWork);
  s32 count=SlgArmsCommandMenu_GetSprNum(arg0);
- s32 offset;
  SlgArmsCommandMenu *p =arg0;
  s32 j=0;
  s32 i=0;
- offset=0;
- for(;i<count;offset+=4,i++){
+ for(;i<count;i++){
  if(i%2==0){
- SlgArmsSprite *child =*(SlgArmsSprite **)((u8 *)arg0->f60 + offset);
+ SlgArmsSprite *child =arg0->f60[i];
  s32 motion=11;
  if(arg0->f50!=j)motion=2;
  SlgArmsSprite_SetAction(child,motion,0.0f,1,1,0.0f);
- SlgArmsSprite *obj =*(SlgArmsSprite **)((u8 *)arg0->f60 + offset);
+ SlgArmsSprite *obj =arg0->f60[i];
  obj->f9C=(-20.0f)+obj->f9C;
  obj->fF0|=0x80000000;
  }else{
  s32 motion;
  if(p->f194[0]==2){
- SlgArmsSprite **objs=(SlgArmsSprite **)((u8 *)arg0->f60+offset);
+ SlgArmsSprite **objs=&arg0->f60[i];
  SlgArmsSprite *prev =objs[-1];
  SlgArmsSprite *cur =objs[0];
  motion=7;
  cur->f9C=prev->f9C;
  cur->fF0|=0x80000000;
  }else motion=6;
- SlgArmsSprite_SetAction((*(SlgArmsSprite **)((u8 *)arg0->f60 + offset)),motion,0.0f,1,-1,0.0f);
+ SlgArmsSprite_SetAction((arg0->f60[i]),motion,0.0f,1,-1,0.0f);
  p = (SlgArmsCommandMenu *)&p->f4;j++;
  }}
  SlgArmsCommandMenu_RestoreScrFlags(arg0);

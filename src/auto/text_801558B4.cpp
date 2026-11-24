@@ -430,7 +430,7 @@ Obj804026CC_801558B4 *walk;
 s32 j;
 walk=arg0;rp=ready;tagPtr=&tagB;
 for(i=0,j=0;i<5;i++,walk=(Obj804026CC_801558B4 *)&walk->f4,j+=4){
-obj=*(SlgArmsSprite **)((u8*)arg0->f60+j);if(obj){
+obj=arg0->f60[i];if(obj){
 if(*rp){m1.x=obj->f9C;m1.a=0.0f;m1.type=1;m1.y=0.0f;m1.b=0.25f;m1.c=0.0f;IzMemCopy(&obj->f16C,&m1,0x18);
 }else{
 m2.x=obj->f9C;m2.a=0.0f;m2.type=1;m2.y=(-30.0f);m2.b=0.25f;m2.c=0.0f;IzMemCopy(&obj->f16C,&m2,0x18);

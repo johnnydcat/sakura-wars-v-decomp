@@ -42,7 +42,7 @@ typedef struct T_GetUnk9C_ret T_GetUnk9C_ret;
 typedef struct T_fn_80184E94_arg1 T_fn_80184E94_arg1;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x9C]; \
-    void *f9C;
+    struct T_GetUnk9C_ret *f9C;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x64]; \
@@ -116,10 +116,10 @@ void *GnkTask_New(s32);
 
 M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
 
-static inline void *GetUnk9C(void) {
+static inline T_GetUnk9C_ret *GetUnk9C(void) {
     extern T_lbl_8056FF88 *gSlgMain;
 
-    return gSlgMain != NULL ? gSlgMain->f9C : NULL;
+    return gSlgMain != NULL ? gSlgMain->f9C : 0;
 }
 
 struct StateObj {
@@ -802,7 +802,7 @@ void SlgEvent_PlayLinkedSe(SlgEvent *arg0, s32 arg1, s32 arg2) {
 
     for (e = arg0->f60; e != NULL; e = e->f0) {
         if (e->f4 == arg1 && e->f8 == arg2) {
-            SlgSound_Play(((T_GetUnk9C_ret *)GetUnk9C())->f50, e->fC, 0, 1, -1, lbl_805732F4);
+            SlgSound_Play(GetUnk9C()->f50, e->fC, 0, 1, -1, lbl_805732F4);
         }
     }
 }

@@ -794,7 +794,7 @@ Word t1,t2,t3,t4,t5;
 s32 i,j,k;
 s32 str;
 IzHslNode_Init(&list); IzHslNode_Init(&group); IzHslNode_Init(&entries); IzHslNode_Init(&item); IzHslNode_Init(&result);
-t1.v=IzHslNode_GetChild((s32)arg0+0x48,0); list=t1;
+{AmvEvent *ev=(AmvEvent *)arg0; t1.v=IzHslNode_GetChild((s32)ev->f48,0);} list=t1;
 for(i=0;i<IzHslNode_GetChildCount(&list.v);i++){
 t2.v=IzHslNode_GetChild((s32)&list,i);group=t2;
 for(j=0;j<IzHslNode_GetChildCount(&group.v);j++){
