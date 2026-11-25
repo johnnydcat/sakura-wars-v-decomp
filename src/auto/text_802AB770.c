@@ -6,7 +6,11 @@
 void OnShutdownSoundThread__Q44nw4r3snd6detail10StrmPlayerFv(s32);
 void OnUpdateVoiceSoundThread__Q44nw4r3snd6detail10StrmPlayerFv(s32);
 void OnUpdateFrameSoundThread__Q44nw4r3snd6detail10StrmPlayerFv(s32);
+#ifdef TARGET_PC
+void *__dt__Q44nw4r3snd6detail10StrmPlayerFv(s32, s32);
+#else
 void __dt__Q44nw4r3snd6detail10StrmPlayerFv(s32);
+#endif
 
 void fn_802AB770(s32 arg0) {
     OnShutdownSoundThread__Q44nw4r3snd6detail10StrmPlayerFv(arg0 - 0xB4);
@@ -20,6 +24,12 @@ void fn_802AB790(s32 arg0) {
     OnUpdateFrameSoundThread__Q44nw4r3snd6detail10StrmPlayerFv(arg0 - 0xB4);
 }
 
+#ifdef TARGET_PC
+void *fn_802AB7A0(s32 arg0, s32 arg1) { /* PC: dtor thunk forwards r4 (flag) and the result */
+    return __dt__Q44nw4r3snd6detail10StrmPlayerFv(arg0 - 0xB4, arg1);
+}
+#else
 void fn_802AB7A0(s32 arg0) {
     __dt__Q44nw4r3snd6detail10StrmPlayerFv(arg0 - 0xB4);
 }
+#endif

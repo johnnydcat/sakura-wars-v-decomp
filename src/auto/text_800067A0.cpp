@@ -20,7 +20,12 @@ extern "C" {
 
 struct DelObj4 {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 M2C_UNK GnkTask_dtor(void *, s32);
@@ -71,7 +76,11 @@ extern const IdPair lbl_803B3238[];
 extern const IdPair lbl_803B3258[];
 extern const s8 SysEpisodePartCounts[8] = { 4, 6, 6, 4, 5, 4, 7, 3 };
 
+#ifdef TARGET_PC
+void * AbkControl_Create(s32 arg0) {
+#else
 void AbkControl_Create(s32 arg0) {
+#endif
     void *AbkControl_ctor(AbkControl *, s32);
     void *GnkTask_New(s32);
     extern void *gAbkControl;
@@ -82,6 +91,9 @@ void AbkControl_Create(s32 arg0) {
         var_r3 = AbkControl_ctor((AbkControl *)var_r3, arg0);
     }
     gAbkControl = var_r3;
+#ifdef TARGET_PC
+    return (void *)var_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 void *AbkControl_dtor(AbkControl *, s32);
@@ -98,7 +110,31 @@ void *AbkControl_vtbl[14] = {
 
 void *AbkControl_ctor(AbkControl *arg0, s32 arg1) {
     M2C_UNK AbkControl_RegisterActionTypes(AbkControl *);
+#ifndef TARGET_PC
     M2C_UNK GnkGetEffectHeap(u8 *);
+#endif
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+    M2C_UNK AbkHeapInit(s32);
+    M2C_UNK fn_8001BA44(void);
+    s32 AbkNew(M2C_UNK);
+    s32 AbkLightServer_ctor(s32);
+    M2C_UNK AbkSetLightServer(s32);
+    s32 AbkActionFactory_ctor(s32);
+    M2C_UNK AbkSetActionFactory(s32);
+    s32 GnkGetEffectHeap(void);
+    s32 var_r3;
+
+    /* PC: the PPC calls took their arguments from what r3/r4 held (see the asm) */
+    GnkTask_ctor2(arg0, (void *)arg1);
+    arg0->f10 = AbkControl_vtbl;
+    AbkHeapInit(GnkGetEffectHeap());
+    fn_8001BA44();
+    var_r3 = AbkNew(0x1C);
+    if (var_r3 != 0) {
+        var_r3 = AbkActionFactory_ctor(var_r3);
+    }
+#else
     M2C_UNK GnkTask_ctor2();
     M2C_UNK AbkHeapInit();
     M2C_UNK fn_8001BA44();
@@ -118,15 +154,23 @@ void *AbkControl_ctor(AbkControl *arg0, s32 arg1) {
     if (var_r3 != 0) {
         var_r3 = AbkActionFactory_ctor();
     }
+#endif
     arg0->f34 = var_r3;
     AbkControl_RegisterActionTypes(arg0);
     AbkSetActionFactory(arg0->f34);
     var_r3 = AbkNew(0x18);
     if (var_r3 != 0) {
+#ifdef TARGET_PC
+        var_r3 = AbkLightServer_ctor(var_r3);
+    }
+    arg0->f38 = var_r3;
+    AbkSetLightServer(var_r3);
+#else
         var_r3 = AbkLightServer_ctor();
     }
     arg0->f38 = var_r3;
     AbkSetLightServer();
+#endif
     arg0->f0 = 0x54434341;
     arg0->f4 = (arg0->f4 & 0x7FFFFFFF) | 0x20000000;
     return arg0;
@@ -140,10 +184,10 @@ void *AbkControl_dtor(AbkControl *arg0, s32 arg1) {
     if (arg0 != NULL) {
         DelObj4 *obj = (DelObj4 *)arg0->f38;
         arg0->f10 = AbkControl_vtbl;
-        delete obj;
+        SWV_VDELETE(obj);
         arg0->f38 = 0;
         AbkClearLightServer();
-        delete (DelObj4 *)arg0->f34;
+        SWV_VDELETE((DelObj4 *)arg0->f34);
         arg0->f34 = 0;
         AbkClearActionFactory();
         fn_8001BA44();
@@ -531,12 +575,20 @@ if(cond2) result=result<9?result:9;
 return result;
 }
 
+#ifdef TARGET_PC
+s32 fn_80007BA4(s32 arg0) {
+    s32 temp_r3;
+    s32 var_r3;
+
+    temp_r3 = fn_8000798C(arg0); /* PC: r3 (arg0) passed through on PPC */
+#else
 s32 fn_80007BA4(void) {
     s32 fn_8000798C();
     s32 temp_r3;
     s32 var_r3;
 
     temp_r3 = fn_8000798C();
+#endif
     if (temp_r3 <= -1) {
         return 0;
     }
@@ -1050,9 +1102,17 @@ SysSetMaxTrust(5,VarTmp08BB0(0,0x94).Int());
 SysSetMaxTrust(6,VarTmp08BB0(0,0x95).Int());
 for(i=0;i<=9;i++) {
 s32 value = VarTmp08BB0(0,i+0x96).Int();
+#ifdef TARGET_PC
+{ VarTmp08BB0 t(value); ScrWriteFlag(1,i+0xA0,&t.data); }
+#else
 ScrWriteFlag(1,i+0xA0,&VarTmp08BB0(value).data);
+#endif
 }
+#ifdef TARGET_PC
+{ VarTmp08BB0 t(1); ScrWriteFlag(1,0x1F,&t.data); }
+#else
 ScrWriteFlag(1,0x1F,&VarTmp08BB0(1).data);
+#endif
 }
 
 void SysOptionApply(s32 arg0) {
@@ -1070,8 +1130,13 @@ void SysOptionApply(s32 arg0) {
     s32 SysOptionGetVibration(void);
     void SysOptionSetRingtone(s32);
     s32 SysOptionGetRingtone(void);
+#ifdef TARGET_PC
+    M2C_UNK GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
+    s32 GetOutputMode__Q44nw4r3snd6detail9AxManagerFv(s32);
+#else
     M2C_UNK GetInstance__Q44nw4r3snd6detail9AxManagerFv();
     s32 GetOutputMode__Q44nw4r3snd6detail9AxManagerFv();
+#endif
     s32 var_r31;
     s32 var_r30;
     s32 var_r29;
@@ -1084,8 +1149,12 @@ void SysOptionApply(s32 arg0) {
         var_r31 = 0;
         var_r30 = 0;
         var_r29 = 1;
+#ifdef TARGET_PC
+        var_r28 = GetOutputMode__Q44nw4r3snd6detail9AxManagerFv(GetInstance__Q44nw4r3snd6detail9AxManagerFv()) == 3; /* PC: r3 = GetInstance() */
+#else
         GetInstance__Q44nw4r3snd6detail9AxManagerFv();
         var_r28 = GetOutputMode__Q44nw4r3snd6detail9AxManagerFv() == 3;
+#endif
         var_r27 = 0;
         var_r26 = 1;
         var_r25 = 0;

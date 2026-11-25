@@ -44,7 +44,11 @@ void fn_801BFC14(s32);
 
 M2C_UNK fn_801BFED8(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_Kill(void *);
+#else
 M2C_UNK SlgUnitStateBase_Kill();
+#endif
 M2C_UNK SlgUnitStateBase_Phase4Pre();
 
 void fn_801C02F0(void *,s32);
@@ -62,12 +66,20 @@ M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
 
 extern void SlgMsgNode_OnMessage();
 extern void SlgUnitStateBase_CanChangeState();
+#ifdef TARGET_PC
+void SlgUnitStateGuard_Kill(void *arg0);
+#else
 void SlgUnitStateGuard_Kill(void);
+#endif
 void SlgUnitStateGuard_Slot4C(SlgUnitStateGuard *arg0);
 void SlgUnitStateGuard_Phase1Pre(SlgUnitStateGuard *arg0);
 void SlgUnitStateGuard_Phase3Pre(void *arg0);
 M2C_UNK SlgUnitStateGuard_dtor(SlgUnitStateBase *arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitStateGuard_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitStateGuard_dtor_thunk(s32 arg0);
+#endif
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -123,10 +135,22 @@ SlgUnit_SavePosition(arg0->f4C);
 return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateGuard_Kill(void *arg0) {
+#else
 void SlgUnitStateGuard_Kill(void) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateBase_Kill(void *);
+#else
     M2C_UNK SlgUnitStateBase_Kill();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_Kill(arg0);
+#else
     SlgUnitStateBase_Kill();
+#endif
 }
 
 void SlgUnitStateGuard_Slot4C(SlgUnitStateGuard *arg0) {
@@ -182,9 +206,17 @@ M2C_UNK SlgUnitStateGuard_dtor(SlgUnitStateBase *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateGuard_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitStateGuard_dtor_thunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitStateGuard_dtor(SlgUnitStateBase *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitStateGuard_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitStateGuard_dtor)(arg0 - 0x34);
+#endif
 }
 
 static void fn_80197728(S_fn_80197728_80194D98 *arg0) {

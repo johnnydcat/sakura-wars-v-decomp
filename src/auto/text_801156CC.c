@@ -79,7 +79,12 @@ s32 SlgUnit_ResumeChar(void);
 
 s32 SlgUnit_CreateThinker(void);
 
+#ifdef TARGET_PC
+struct Obj80406E20_f240;
+void *SlgUnit_ctor(void *a, s32, s32, s32, struct Obj80406E20_f240 *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 void IzMtx_CopyRotY(void *a, void *b, s32 c);
 
@@ -91,10 +96,22 @@ s32 SlgUnits_FindByCharId(S8019F284 *, s32, s32);
 
 /* T_fn_801156CC_arg0: what arg0 of SlgUnitUkikumo4006_ctor points to */
 typedef struct T_fn_801156CC_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x494]; s32 f4CC; } T_fn_801156CC_arg0;
+#ifdef TARGET_PC
+void *SlgUnitUkikumo4006_ctor(T_fn_801156CC_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, struct Obj80406E20_f240 *arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+#else
 void *SlgUnitUkikumo4006_ctor(T_fn_801156CC_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnit_ctor(void *a, s32, s32, s32, struct Obj80406E20_f240 *);
+#else
     M2C_UNK SlgUnit_ctor();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor();
+#endif
     arg0->f10 = SlgUnitUkikumo4006_vtbl;
     arg0->f34 = &SlgUnitUkikumo4006_vtbl[14];
     arg0->f4CC = 0;
@@ -103,7 +120,11 @@ void *SlgUnitUkikumo4006_ctor(T_fn_801156CC_arg0 *arg0) {
 
 s32 SlgUnitUkikumo4006_CreateState(SlgUnitUkikumo4006 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkTask_New(s32);
+#ifdef TARGET_PC
+    void *SlgUnitUkikumo4006StateDestroy_ctor(SlgUnitUkikumo4006StateDestroy *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4);
+#else
     void *SlgUnitUkikumo4006StateDestroy_ctor();
+#endif
     void *temp_r3;
 
     if (arg0->f4 & 0x40000000) {
@@ -123,7 +144,11 @@ void SlgUnitUkikumo4006_OnMessage(SlgUnitUkikumo4006 *arg0, s32 arg1) {
     M2C_UNK SlgUnit_OnMessage();
     Obj803FC8AC_f4CC *temp_r3;
 
+#ifdef TARGET_PC
+    SlgUnit_OnMessage(arg0, arg1); /* PC: r3/r4 passed through */
+#else
     SlgUnit_OnMessage();
+#endif
     if (arg1 == 9) {
         temp_r3 = arg0->f4CC;
         if (temp_r3 != NULL) {
@@ -133,14 +158,30 @@ void SlgUnitUkikumo4006_OnMessage(SlgUnitUkikumo4006 *arg0, s32 arg1) {
     }
 }
 
+#ifdef TARGET_PC
+void * SlgUnitUkikumo4006StateDestroy_ctor(SlgUnitUkikumo4006StateDestroy *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4);
+#else
 void * SlgUnitUkikumo4006StateDestroy_ctor(SlgUnitUkikumo4006StateDestroy *arg0);
+#endif
+#ifdef TARGET_PC
+void *SlgUnitUkikumo4006StateDestroy_ctor(SlgUnitUkikumo4006StateDestroy *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4) {
+#else
 void *SlgUnitUkikumo4006StateDestroy_ctor(SlgUnitUkikumo4006StateDestroy *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDestroy_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor(void *);
+#endif
 
     f32 v;
     void **p;
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, pc_a1, pc_a2, pc_a3, pc_a4); /* PC: r4-r7 passed through */
+#else
     SlgUnitStateDestroy_ctor(arg0);
+#endif
     p = SlgUnitUkikumo4006StateDestroy_vtbl;
     v = lbl_80572838;
     arg0->f10 = p;
@@ -227,8 +268,16 @@ arg0->f7C=1;
 
 M2C_UNK SlgUnitUkikumo4006_dtor(SlgUnit *arg0, s32 arg1);
 M2C_UNK SlgUnitUkikumo4006StateDestroy_dtor(SlgUnitStateBase *arg0, s32 arg1);
+#ifdef TARGET_PC
+M2C_UNK SlgUnitUkikumo4006_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitUkikumo4006_dtorThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitUkikumo4006_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitUkikumo4006_OnMessageThunk(s32 arg0);
+#endif
 void SlgUnitUkikumo4006StateDestroy_dtorThunk(s32 arg0, s32 arg1);
 
 M2C_UNK SlgUnit_SlotB0(void *);
@@ -322,14 +371,38 @@ M2C_UNK SlgUnitUkikumo4006StateDestroy_dtor(SlgUnitStateBase *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitUkikumo4006_dtorThunk(s32 arg0, s32 arg1) { /* PC: thunk forwards arg1 and the result */
+#else
 void SlgUnitUkikumo4006_dtorThunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitUkikumo4006_dtor(SlgUnit *, s32);
+#else
     M2C_UNK SlgUnitUkikumo4006_dtor();
+#endif
+#ifdef TARGET_PC
+    return SlgUnitUkikumo4006_dtor((SlgUnit *)(arg0 - 0x34), arg1);
+#else
     SlgUnitUkikumo4006_dtor(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitUkikumo4006_OnMessageThunk(s32 arg0, s32 arg1) { /* PC: thunk forwards arg1 */
+#else
 void SlgUnitUkikumo4006_OnMessageThunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    void SlgUnitUkikumo4006_OnMessage(SlgUnitUkikumo4006 *, s32);
+#else
     void SlgUnitUkikumo4006_OnMessage();
+#endif
+#ifdef TARGET_PC
+    SlgUnitUkikumo4006_OnMessage((SlgUnitUkikumo4006 *)(arg0 - 0x34), arg1);
+#else
     SlgUnitUkikumo4006_OnMessage(arg0 - 0x34);
+#endif
 }
 
 void SlgUnitUkikumo4006StateDestroy_dtorThunk(s32 arg0, s32 arg1) {
@@ -337,7 +410,11 @@ void SlgUnitUkikumo4006StateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitUkikumo4006StateDestroy_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitUkikumo4017_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitUkikumo4017_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitUkikumo4017_ctor();
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -346,6 +423,9 @@ void SlgUnitUkikumo4017_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitUkikumo4017_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitUkikumo4017_ctor(void *arg0);

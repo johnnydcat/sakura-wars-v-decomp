@@ -179,10 +179,18 @@ typedef struct {
 } Obj_80178FB4;
 
 s32 fn_80175DA4(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 IzLineIsParallel(s32, s32);
+#else
     s32 IzLineIsParallel();
+#endif
     f32 IzPlanePlaneIntersect(s32, s32, M2C_UNK);
     
+#ifdef TARGET_PC
+    if ((IzLineIsParallel(arg0, arg1) != 0) && (IzPlanePlaneIntersect(arg0, arg1, 0) < 0.01f)) {
+#else
     if ((IzLineIsParallel() != 0) && (IzPlanePlaneIntersect(arg0, arg1, 0) < 0.01f)) {
+#endif
         return 1;
     }
     return 0;
@@ -193,7 +201,11 @@ void *SlgEventScrInstAbsSet_Create(s32 arg0) {
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     void *GnkNew(s32);
     extern M2C_UNK Variant_ctor[];
+#ifdef TARGET_PC
+    void *Variant_dtor(void *, s32);
+#else
     extern M2C_UNK Variant_dtor[];
+#endif
     extern M2C_UNK ScrInst_vtbl[7];
     SlgEventScrInstAbs *temp_r3;
 
@@ -2730,7 +2742,11 @@ void *SlgEventScrInstAbs_dtor(SlgEventScrInstAbs *arg0, s32 arg1) {
     M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK GnkDelete(void *);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
+#ifdef TARGET_PC
+    void *Variant_dtor(void *, s32);
+#else
     M2C_UNK Variant_dtor();
+#endif
     Obj80403C88_f2B0 *obj;
     s32 count;
     Inner_80178FB4 *temp;
@@ -2806,40 +2822,40 @@ extern void SlgMsgNode_BroadcastMessage();
    0x804038D0, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 #pragma readonly_strings on
 ScriptCmd804038D0 SlgEventScrAbsCmdTable[34] = {
-    { 0x42000800, 0x00000004, { 0, 0, 0 }, "slgAbsPlayStart" },
-    { 0x42010000, 0x00000000, { 0, 0, 0 }, "slgAbsPlayEnd" },
-    { 0x42020000, 0x00000000, { 0, 0, 0 }, "slgAbsIsPlayEnd" },
-    { 0x42030000, 0x00000001, { 0, 0, 0 }, "slgAbsPause" },
-    { 0x42040000, 0x00000000, { 0, 0, 0 }, "slgAbsIsLoaded" },
-    { 0x42050000, 0x00000001, { 0, 0, 0 }, "slgAbsSetPreLoadLevel" },
-    { 0x42060000, 0x00000001, { 0, 0, 0 }, "slgAbsSendSignal" },
-    { 0x42070000, 0x00000002, { 0, 0, 0 }, "slgAbsWaitSimpleNotice" },
-    { 0x42080000, 0x00000000, { 0, 0, 0 }, "slgAbsStopLoadResource" },
-    { 0x42090000, 0x00000000, { 0, 0, 0 }, "slgAbsResumeLoadResource" },
-    { 0x420A0000, 0x00000000, { 0, 0, 0 }, "slgAbsGetSceneId" },
-    { 0x420B0000, 0x00000000, { 0, 0, 0 }, "slgAbsGetNextSceneId" },
-    { 0x420C0000, 0x00000001, { 0, 0, 0 }, "slgAbsWaitStartScene" },
-    { 0x420D0000, 0x00000001, { 0, 0, 0 }, "slgAbsWaitEndScene" },
-    { 0x420E0000, 0x00000002, { 0, 0, 0 }, "slgAbsDecideSceneLink" },
-    { 0x420F0000, 0x00000001, { 0, 0, 0 }, "slgAbsResetSceneLink" },
-    { 0x42100000, 0x00000000, { 0, 0, 0 }, "slgAbsReleasePreLoadResource" },
-    { 0x42110000, 0x00000001, { 0, 0, 0 }, "slgAbsSynch" },
-    { 0x42120000, 0x00000001, { 0, 0, 0 }, "slgAbsStopDraw" },
-    { 0x42130000, 0x00000001, { 0, 0, 0 }, "slgAbsTrunkStopCreation" },
-    { 0x42140000, 0x00000001, { 0, 0, 0 }, "slgAbsTrunkResumeCreation" },
-    { 0x42150800, 0x00000002, { 0, 0, 0 }, "slgAbsTrunkStartBranch" },
-    { 0x42160000, 0x00000001, { 0, 0, 0 }, "slgAbsTrunkFinishBranch" },
-    { 0x42170000, 0x00000001, { 0, 0, 0 }, "slgAbsTrunkSleepBranch" },
-    { 0x42180000, 0x00000001, { 0, 0, 0 }, "slgAbsTrunkAwakeBranch" },
-    { 0x42190000, 0x00000003, { 0, 0, 0 }, "slgAbsTrunkSetCurrentMomlistId" },
-    { 0x421A0000, 0x00000004, { 0, 0, 0 }, "slgAbsTrunkSetMomentumControlId" },
-    { 0x421B0000, 0x00000003, { 0, 0, 0 }, "slgAbsTrunkChangeCurrentModel" },
-    { 0x421C0000, 0x00000003, { 0, 0, 0 }, "slgAbsTrunkChangeCurrentTexture" },
-    { 0x421D0000, 0x00000001, { 0, 0, 0 }, "slgAbsForcePlayScene" },
-    { 0x421E0000, 0x00000000, { 0, 0, 0 }, "slgAbsReleaseResource" },
-    { 0x421F0000, 0x00000000, { 0, 0, 0 }, "slgAbsGarbageCollection" },
-    { 0x42200000, 0x00000001, { 0, 0, 0 }, "slgAbsWaitLoadScene" },
-    { 0x7FFF0000, 0x00000000, { 0, 0, 0 }, 0 },
+    { SWV_U16PAIR(0x42000800), 0x00000004, { 0, 0, 0 }, "slgAbsPlayStart" },
+    { SWV_U16PAIR(0x42010000), 0x00000000, { 0, 0, 0 }, "slgAbsPlayEnd" },
+    { SWV_U16PAIR(0x42020000), 0x00000000, { 0, 0, 0 }, "slgAbsIsPlayEnd" },
+    { SWV_U16PAIR(0x42030000), 0x00000001, { 0, 0, 0 }, "slgAbsPause" },
+    { SWV_U16PAIR(0x42040000), 0x00000000, { 0, 0, 0 }, "slgAbsIsLoaded" },
+    { SWV_U16PAIR(0x42050000), 0x00000001, { 0, 0, 0 }, "slgAbsSetPreLoadLevel" },
+    { SWV_U16PAIR(0x42060000), 0x00000001, { 0, 0, 0 }, "slgAbsSendSignal" },
+    { SWV_U16PAIR(0x42070000), 0x00000002, { 0, 0, 0 }, "slgAbsWaitSimpleNotice" },
+    { SWV_U16PAIR(0x42080000), 0x00000000, { 0, 0, 0 }, "slgAbsStopLoadResource" },
+    { SWV_U16PAIR(0x42090000), 0x00000000, { 0, 0, 0 }, "slgAbsResumeLoadResource" },
+    { SWV_U16PAIR(0x420A0000), 0x00000000, { 0, 0, 0 }, "slgAbsGetSceneId" },
+    { SWV_U16PAIR(0x420B0000), 0x00000000, { 0, 0, 0 }, "slgAbsGetNextSceneId" },
+    { SWV_U16PAIR(0x420C0000), 0x00000001, { 0, 0, 0 }, "slgAbsWaitStartScene" },
+    { SWV_U16PAIR(0x420D0000), 0x00000001, { 0, 0, 0 }, "slgAbsWaitEndScene" },
+    { SWV_U16PAIR(0x420E0000), 0x00000002, { 0, 0, 0 }, "slgAbsDecideSceneLink" },
+    { SWV_U16PAIR(0x420F0000), 0x00000001, { 0, 0, 0 }, "slgAbsResetSceneLink" },
+    { SWV_U16PAIR(0x42100000), 0x00000000, { 0, 0, 0 }, "slgAbsReleasePreLoadResource" },
+    { SWV_U16PAIR(0x42110000), 0x00000001, { 0, 0, 0 }, "slgAbsSynch" },
+    { SWV_U16PAIR(0x42120000), 0x00000001, { 0, 0, 0 }, "slgAbsStopDraw" },
+    { SWV_U16PAIR(0x42130000), 0x00000001, { 0, 0, 0 }, "slgAbsTrunkStopCreation" },
+    { SWV_U16PAIR(0x42140000), 0x00000001, { 0, 0, 0 }, "slgAbsTrunkResumeCreation" },
+    { SWV_U16PAIR(0x42150800), 0x00000002, { 0, 0, 0 }, "slgAbsTrunkStartBranch" },
+    { SWV_U16PAIR(0x42160000), 0x00000001, { 0, 0, 0 }, "slgAbsTrunkFinishBranch" },
+    { SWV_U16PAIR(0x42170000), 0x00000001, { 0, 0, 0 }, "slgAbsTrunkSleepBranch" },
+    { SWV_U16PAIR(0x42180000), 0x00000001, { 0, 0, 0 }, "slgAbsTrunkAwakeBranch" },
+    { SWV_U16PAIR(0x42190000), 0x00000003, { 0, 0, 0 }, "slgAbsTrunkSetCurrentMomlistId" },
+    { SWV_U16PAIR(0x421A0000), 0x00000004, { 0, 0, 0 }, "slgAbsTrunkSetMomentumControlId" },
+    { SWV_U16PAIR(0x421B0000), 0x00000003, { 0, 0, 0 }, "slgAbsTrunkChangeCurrentModel" },
+    { SWV_U16PAIR(0x421C0000), 0x00000003, { 0, 0, 0 }, "slgAbsTrunkChangeCurrentTexture" },
+    { SWV_U16PAIR(0x421D0000), 0x00000001, { 0, 0, 0 }, "slgAbsForcePlayScene" },
+    { SWV_U16PAIR(0x421E0000), 0x00000000, { 0, 0, 0 }, "slgAbsReleaseResource" },
+    { SWV_U16PAIR(0x421F0000), 0x00000000, { 0, 0, 0 }, "slgAbsGarbageCollection" },
+    { SWV_U16PAIR(0x42200000), 0x00000001, { 0, 0, 0 }, "slgAbsWaitLoadScene" },
+    { SWV_U16PAIR(0x7FFF0000), 0x00000000, { 0, 0, 0 }, 0 },
 };
 void *SlgEventScrInstAbs_vtbl[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())SlgEventScrInstAbs_dtor), (void *)SlgEventScrInstAbs_Init, (void *)ScrInst_Slot10, (void *)ScrInst_LogCall, (void *)ScrInst_LogResult, (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstAbs_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
 void *SlgEventScrInstAbsSet_vtbl[0xA] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())SlgEventScrInstAbsSet_dtor), (void *)((void (*)())SlgEventScrInstAbsSet_GetCmdTable), (void *)((void (*)())SlgEventScrInstAbsSet_Create), (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstAbsSet_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
@@ -2914,12 +2930,28 @@ void SlgEventScrInstAbs_SInit(void) {
 }
 
 /* ---- moved from auto/text_80179570.c (functions 0x80179570-0x80179580: same original file) ---- */
+#ifdef TARGET_PC
+void SlgEventScrInstAbsSet_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgEventScrInstAbsSet_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgEventScrInstAbsSet_dtor)(arg0 - 4, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgEventScrInstAbsSet_dtor)(arg0 - 4);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgEventScrInstAbs_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgEventScrInstAbs_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgEventScrInstAbs_dtor)(arg0 - 0x2C0, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgEventScrInstAbs_dtor)(arg0 - 0x2C0);
+#endif
 }
 /* ---- end of moved functions ---- */
 

@@ -44,11 +44,20 @@ typedef struct ChainObj {
 struct ObjBase { u8 pad[0x10]; };
 
 struct ObjVt18 : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_ObjVt18; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void s0() { return SWV_VFN(swv_vt_ObjVt18, 0x8, void (*)(void *))((void *)this); }
+    void s1() { return SWV_VFN(swv_vt_ObjVt18, 0xC, void (*)(void *))((void *)this); }
+    void s2() { return SWV_VFN(swv_vt_ObjVt18, 0x10, void (*)(void *))((void *)this); }
+    void s3() { return SWV_VFN(swv_vt_ObjVt18, 0x14, void (*)(void *))((void *)this); }
+    void s4() { return SWV_VFN(swv_vt_ObjVt18, 0x18, void (*)(void *))((void *)this); }
+#else
     virtual void s0();
     virtual void s1();
     virtual void s2();
     virtual void s3();
     virtual void s4();
+#endif
 };
 s32 IzFileServer_CloseIdleFile(void *arg0);
 

@@ -21,11 +21,20 @@ u8 lbl_8057016D = 0;  /* 0x8057016D size 0x1 */
 
 #pragma cplusplus on
 struct ListObj802945 {
+#ifdef TARGET_PC
+    void *swv_vt_ListObj802945; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_ListObj802945, 0x8, void (*)(void *))((void *)this); }
+    void v1() { return SWV_VFN(swv_vt_ListObj802945, 0xC, void (*)(void *))((void *)this); }
+    void release() { return SWV_VFN(swv_vt_ListObj802945, 0x10, void (*)(void *))((void *)this); }
+    void v14() { return SWV_VFN(swv_vt_ListObj802945, 0x14, void (*)(void *))((void *)this); }
+    void v18() { return SWV_VFN(swv_vt_ListObj802945, 0x18, void (*)(void *))((void *)this); }
+#else
     virtual void v0();
     virtual void v1();
     virtual void release();
     virtual void v14();
     virtual void v18();
+#endif
 };
 /* an effect in AxManager.mFxList: linked through the node after its vtable pointer */
 struct FxBase80293760 : ListObj802945 {
@@ -80,8 +89,20 @@ struct AxList80293760 : AxListImpl80293760 {
 struct AxFxList80293760 {
     u32 size;
     AxNode80293760 node;
+#ifdef TARGET_PC
+    /* ldscript.tpl: __ct__16AxFxList80293760Fv = fn_80293970, __dt__16AxFxList80293760Fv = fn_80293990 */
+    AxFxList80293760() {
+        void swv_fn_80293970(void *) SWV_CSYM("fn_80293970");
+        swv_fn_80293970(this);
+    }
+    ~AxFxList80293760() {
+        void *swv_fn_80293990(void *, s32) SWV_CSYM("fn_80293990");
+        swv_fn_80293990(this, 0);
+    }
+#else
     AxFxList80293760();
     ~AxFxList80293760();
+#endif
 };
 struct AxMoveValue80293760 {
     f32 mOrigin;
@@ -126,6 +147,10 @@ AxManager80293760::AxManager80293760()
         mEffectProcessTick[i] = 0;
     }
 }
+#ifdef TARGET_PC
+/* ldscript.tpl: fn_80293760 = __ct__17AxManager80293760Fv (an mwcc constructor returns this) */
+extern "C" M2C_UNK fn_80293760(void *p) { return (M2C_UNK)SWV_PLACE(p) AxManager80293760(); }
+#endif
 
 #pragma cplusplus off
 

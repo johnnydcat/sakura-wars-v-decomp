@@ -76,7 +76,11 @@ void *MrsWait_dtor(void *arg0, s32 arg1) {
 #pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_propagation off
 void MrsWait_Wait(T_MrsWait_Wait_arg0 *arg0) {
+#ifdef TARGET_PC
+s32 MrsPad_IsTrigger(u64);
+#else
 s32 MrsPad_IsTrigger(s32,s32);
+#endif
 void MrsUnit_SetResult(void *,s32 *);
 void *ScrSystem_Get(void);
 void *ScrSystem_FindProcess(void *,s32);
@@ -101,7 +105,11 @@ duration=arg0->f38;
 enabled=arg0->f3C;
 handle=arg0->f40;
 arg0->f94=elapsed;
+#ifdef TARGET_PC
+if(elapsed>=duration || (enabled!=0 && (mask=0x1000000,MrsPad_IsTrigger((u64)(u32)mask)!=0))) { /* PPC: r3:r4 = 0:mask */
+#else
 if(elapsed>=duration || (enabled!=0 && (mask=0x1000000,MrsPad_IsTrigger(0,mask)!=0))) {
+#endif
 obj=ScrSystem_FindProcess(ScrSystem_Get(),handle);
 if(obj!=NULL) obj->f1C--;
 sp8=0;

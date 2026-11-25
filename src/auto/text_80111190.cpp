@@ -140,9 +140,20 @@ void *GnkTask_New(s32);
 
 struct UnkSelection {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_UnkSelection; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_UnkSelection, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_UnkSelection, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_UnkSelection, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_UnkSelection, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_UnkSelection, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_UnkSelection, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_UnkSelection, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02();
     virtual void v03(s32, s32); virtual void v04(); virtual void v05();
     virtual void v06(s32);
+#endif
 };
 struct UnkSelectionOwner {
     u8 pad[0x14];
@@ -155,7 +166,11 @@ M2C_UNK SlgUnit_DeleteAbk(s32, s32);
 
 M2C_UNK HyObject_SetNodeFlag(s32, s32, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 s32 SlgUnits_FindByCharId(s32, s32, s32);
 
@@ -178,12 +193,21 @@ if(arg0 != 0) { obj->selection.v03(SlgUnitTn2HoeBodyChannels[(u32)(arg0-1)],1); 
 }
 /* ---- end of moved functions (pragma state balanced) ---- */
 
+#ifdef TARGET_PC
+void *SlgUnitTn2Hoe_ctor(SlgUnitTn2Hoe *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+ M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 void *SlgUnitTn2Hoe_ctor(SlgUnitTn2Hoe *arg0) {
  M2C_UNK SlgUnit_ctor(void *a);
+#endif
  M2C_UNK HyObject_SetNodeFlag(s32,s32,s32);
  
  s32 id;
+#ifdef TARGET_PC
+ SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3..r7 forwarded */
+#else
  SlgUnit_ctor(arg0);
+#endif
  id=arg0->f94;
  arg0->f10=SlgUnitTn2Hoe_vtbl;
  arg0->f34=&SlgUnitTn2Hoe_vtbl[14];
@@ -279,10 +303,18 @@ s32 SlgUnitTn2Hoe_CreateState(SlgUnitTn2Hoe *arg0, s32 arg1, s32 arg2, s32 arg3)
 #pragma global_optimizer reset
 
 void SlgUnitTn2Hoe_OnMessage(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_OnMessage(s32, s32);
+#else
     M2C_UNK SlgUnit_OnMessage(s32);
+#endif
     void SlgUnitTn2Hoe_UpdatePartCount(s32);
 
+#ifdef TARGET_PC
+    SlgUnit_OnMessage(arg0, arg1); /* PC: r4 = arg1 */
+#else
     SlgUnit_OnMessage(arg0);
+#endif
     if (arg1 == 0) {
         SlgUnitTn2Hoe_UpdatePartCount(arg0);
     }
@@ -317,12 +349,20 @@ void SlgUnitTn2Hoe_UpdatePartCount(s32 arg0) {
 }
 
 void *SlgUnitTn2HoeStateDestroy_ctor(SlgUnitTn2HoeStateDestroy *arg0, SlgUnitTn2Hoe *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDestroy_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor(void *);
+#endif
     s32 SlgUnits_FindByCharId(s32, s32, s32);
     
     extern T_lbl_8056FFBC *gSlgWork;
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, unused1, unused2, unused3, unused4); /* PC: r4-r7 passed through */
+#else
     SlgUnitStateDestroy_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitTn2HoeStateDestroy_vtbl;
     arg0->f34.f0 = &SlgUnitTn2HoeStateDestroy_vtbl[14];
     arg0->f74 = 0;
@@ -448,7 +488,20 @@ void SlgUnitTn2HoeStateDestroy_Phase1Pre(SlgUnitTn2HoeStateDestroy *arg0) {
             if (eff != NULL && n > 0) {
                 arg0->f80 = 1;
                 {
-                    struct V6 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03() = 0; virtual void v04() = 0; virtual void v05() = 0; virtual void v06(s32) = 0; };
+                    struct V6 { s32 pad; 
+#ifdef TARGET_PC
+                    void *swv_vt_V6; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+                    void v00() { return SWV_VFN(swv_vt_V6, 0x8, void (*)(void *))((void *)this); }
+                    void v01() { return SWV_VFN(swv_vt_V6, 0xC, void (*)(void *))((void *)this); }
+                    void v02() { return SWV_VFN(swv_vt_V6, 0x10, void (*)(void *))((void *)this); }
+                    void v03() { return SWV_VFN(swv_vt_V6, 0x14, void (*)(void *))((void *)this); }
+                    void v04() { return SWV_VFN(swv_vt_V6, 0x18, void (*)(void *))((void *)this); }
+                    void v05() { return SWV_VFN(swv_vt_V6, 0x1C, void (*)(void *))((void *)this); }
+                    void v06(s32 a0) { return SWV_VFN(swv_vt_V6, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
+                    virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03() = 0; virtual void v04() = 0; virtual void v05() = 0; virtual void v06(s32) = 0;
+#endif
+                     };
                     ((V6 *)eff->f14)->v06(n);
                 }
             }
@@ -517,7 +570,11 @@ void SlgUnitTn2HoeStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitTn2HoeStateDestroy_dtor((char *)arg0 - offsetof(SlgUnitTn2HoeStateDestroy, f34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitTn2Tail_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitTn2Tail_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitTn2Tail_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -526,6 +583,9 @@ void SlgUnitTn2Tail_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitTn2Tail_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitTn2Tail_ctor(void *arg0);

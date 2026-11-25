@@ -127,27 +127,43 @@ AbkLightServer_SetLightEnable(p,7,1);
 }
 
 void SlgLight_Push(void) {
+#ifdef TARGET_PC
+    M2C_UNK AbkLightServer_Push(s32);
+#else
     M2C_UNK AbkLightServer_Push();
+#endif
     M2C_UNK AbkLightServer_SetLightEnable(s32, M2C_UNK, M2C_UNK);
     s32 AbkGetLightServer();
     s32 temp_r3;
 
     temp_r3 = AbkGetLightServer();
     if (temp_r3 != 0) {
+#ifdef TARGET_PC
+        AbkLightServer_Push(temp_r3); /* PC: r3 = AbkGetLightServer() */
+#else
         AbkLightServer_Push();
+#endif
         AbkLightServer_SetLightEnable(temp_r3, 0, 0);
     }
 }
 
 void SlgLight_Pop(void) {
+#ifdef TARGET_PC
+    M2C_UNK AbkLightServer_Pop(s32);
+#else
     M2C_UNK AbkLightServer_Pop();
+#endif
     M2C_UNK AbkLightServer_SetLightEnable(s32, M2C_UNK, M2C_UNK);
     s32 AbkGetLightServer();
     s32 temp_r3;
 
     temp_r3 = AbkGetLightServer();
     if (temp_r3 != 0) {
+#ifdef TARGET_PC
+        AbkLightServer_Pop(temp_r3); /* PC: r3 = AbkGetLightServer() */
+#else
         AbkLightServer_Pop();
+#endif
         AbkLightServer_SetLightEnable(temp_r3, 0, 0);
     }
 }

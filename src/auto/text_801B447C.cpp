@@ -209,7 +209,11 @@ void SlgMain_ChangeField(void *arg0, s32 arg1, s32 arg2);
 extern const char SlgSoundStrings[];
 
 M2C_UNK GnkErrorf(char *, ...);
+#ifdef TARGET_PC
+s32 SlgGrid_FindFreePos(void *, void *, void *, void *, s32, s32, s32, s32, s32, s32, f32);
+#else
 s32 SlgGrid_FindFreePos(void *, void *, void *, void *, s32, s32, f32);
+#endif
 M2C_UNK fn_8016A040(void *, void *, void *);
 
 f32 IzFRand(f32);
@@ -236,7 +240,11 @@ table=gSlgWork->f64;
 index=arg0->f240->f8[index];
 models=table->f38;
 if(!models||index>=table->f3C)model=0;else model=models[index];
+#ifdef TARGET_PC
+result=SlgGrid_FindFreePos(obj,&proposed,model->f294,(void*)pos,0,arg1->f45C,0,0,0,0,1.10000002f) /* PC: arg6..arg9 (r9/r10/stack) unused by the callee; the f32 must land in the 11th slot */;
+#else
 result=SlgGrid_FindFreePos(obj,&proposed,model->f294,(void*)pos,0,arg1->f45C,1.10000002f);
+#endif
 x=saved.x;y=saved.y;z=saved.z;w=saved.w;
 arg0->fBC=x;arg0->fC0=y;arg0->fC4=z;arg0->fC8=w;
 arg0->fA4|=0x02000000;arg0->fB0|=0x40;
@@ -303,10 +311,22 @@ return 1;
 struct Owner801B49EC : Base801CD6E4 {
     Pair801CD6E4 pairs[10];
     Owner801B49EC();
+#ifdef TARGET_PC
+    void v00() { return SWV_VFN(swv_vt_Base801CD6E4, 0x8, void (*)(void *))((void *)this); }
+#else
     virtual void v00();
+#endif
 };
+#ifdef TARGET_PC
+extern void *swv_SlgUnitInfo_vtbl[] SWV_CSYM("SlgUnitInfo_vtbl");
+/* ldscript.tpl: SlgUnitInfo_ctor = __ct__13Owner801B49ECFv (an mwcc constructor returns this) */
+extern "C" void *SlgUnitInfo_ctor(void *p) { return SWV_PLACE(p) Owner801B49EC(); }
+#endif
 /* SlgUnitInfo_ctor (ldscript.tpl alias) */
 Owner801B49EC::Owner801B49EC() {
+#ifdef TARGET_PC
+    swv_vt_Base801CD6E4 = swv_SlgUnitInfo_vtbl; /* __vt__13Owner801B49EC = SlgUnitInfo_vtbl */
+#endif
     IzMemSet(f98, 0, sizeof(f98));
     IzMemSet(f188, 0, sizeof(f188));
 }

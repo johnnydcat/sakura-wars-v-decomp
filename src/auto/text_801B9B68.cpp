@@ -90,11 +90,34 @@ extern void *gSlgMain;
 
 struct ReadyActor {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_ReadyActor; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_ReadyActor, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_ReadyActor, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_ReadyActor, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_ReadyActor, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_ReadyActor, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_ReadyActor, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_ReadyActor, 0x20, void (*)(void *))((void *)this); }
+    void v07() { return SWV_VFN(swv_vt_ReadyActor, 0x24, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_ReadyActor, 0x28, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_ReadyActor, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_ReadyActor, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_ReadyActor, 0x34, void (*)(void *))((void *)this); }
+    void v12() { return SWV_VFN(swv_vt_ReadyActor, 0x38, void (*)(void *))((void *)this); }
+    void v13() { return SWV_VFN(swv_vt_ReadyActor, 0x3C, void (*)(void *))((void *)this); }
+    void v14() { return SWV_VFN(swv_vt_ReadyActor, 0x40, void (*)(void *))((void *)this); }
+    void v15() { return SWV_VFN(swv_vt_ReadyActor, 0x44, void (*)(void *))((void *)this); }
+    void v16() { return SWV_VFN(swv_vt_ReadyActor, 0x48, void (*)(void *))((void *)this); }
+    void v17() { return SWV_VFN(swv_vt_ReadyActor, 0x4C, void (*)(void *))((void *)this); }
+    s32 IsReady() { return SWV_VFN(swv_vt_ReadyActor, 0x50, s32 (*)(void *))((void *)this); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual s32 IsReady();
+#endif
 };
 
 static inline void *Manager951B4(s32 offset) { return gSlgMain ? ((void **)gSlgMain)[offset / 4]:0; } 
@@ -102,9 +125,13 @@ static inline void *Manager951B4(s32 offset) { return gSlgMain ? ((void **)gSlgM
 M2C_UNK GnkDelete(void *);
 
 static void fn_80197728(S_fn_80197728_801B9B68 *arg0) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+#endif
     arg0->f60 = 1;
-    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(PC_CAST(void *) arg0->f4C, 0x2A94);
 }
 
 s32 SlgUnits_FindEntryById(S8019F284 *arg0, u32 arg1);
@@ -193,7 +220,11 @@ M2C_UNK SlgStateRequest_Push(s32 arg0, T_fn_801B9D28_arg1 *arg1) {
 }
 
 void SlgStateRequest_Apply(void *arg0, T_fn_801B9B68_p *arg1) {
+#ifdef TARGET_PC
+    s32 SlgUnits_FindEntryById(S8019F284 *, u32);
+#else
     void *SlgUnits_FindEntryById(S8019F284 *, s32);
+#endif
     void SlgUnit_ChangeState(void *, s32, s32, s32);
     extern T_lbl_8056FFBC *gSlgWork;
     SlgUnit *p;

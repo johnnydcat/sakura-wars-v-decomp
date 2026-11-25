@@ -44,8 +44,15 @@ struct T_fn_8035F774_obj { T_fn_8035F774_obj_MEMBERS };
     s16 f4;
 struct T_fn_8035F774_obj_f40 { T_fn_8035F774_obj_f40_MEMBERS };
 
+#ifdef TARGET_PC
+extern volatile u32 __IPCRegs[8]; /* PC: Hollywood IPC registers, emulated by the platform layer */
+#else
 volatile u32 __IPCRegs[8] : 0xCD000000;
+#endif
 
+#ifdef TARGET_PC
+M2C_UNK HyError(s32, s32);
+#endif
 s32 HyBase_Slot1C(void);
 
 s32 HyBase_Slot18(void *arg0);
@@ -124,14 +131,24 @@ void HyBase_Release(s32 arg0) {
     }
 }
 
+#ifdef TARGET_PC
+/* PC: r4 (container size) passes through untouched to HyObjManager_AllocContainer */
+s32 HyBase_AllocContainer(HyBase *arg0, s32 size) {
+    s32 HyObjManager_AllocContainer(s32, s32);
+#else
 s32 HyBase_AllocContainer(HyBase *arg0) {
     s32 HyObjManager_AllocContainer(s32);
+#endif
     s32 temp_r3;
 
     if ((s32) arg0->f20 != 0) {
         return 0;
     }
+#ifdef TARGET_PC
+    temp_r3 = HyObjManager_AllocContainer(arg0->f24, size);
+#else
     temp_r3 = HyObjManager_AllocContainer(arg0->f24);
+#endif
     arg0->f20 = temp_r3;
     return temp_r3 != 0;
 }
@@ -203,24 +220,44 @@ void HyModel_Slot10(void) {
 
 }
 
+#ifdef TARGET_PC
+/* PC: r4/r5 (node index, callback) pass through untouched */
+s32 HyModel_EnableNodeCallback(S8035F6C8 *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK IzModel_EnableNodeCallback(s32, s32, s32);
+#else
 s32 HyModel_EnableNodeCallback(S8035F6C8 *arg0) {
     M2C_UNK IzModel_EnableNodeCallback(s32);
+#endif
 
     if ((s32) arg0->f38 != 1) {
         HyError(3, 0x3F);
         return 0;
     }
+#ifdef TARGET_PC
+    return IzModel_EnableNodeCallback((s32) &arg0->f40, arg1, arg2);
+#else
     return IzModel_EnableNodeCallback((s32) &arg0->f40);
+#endif
 }
 
+#ifdef TARGET_PC
+/* PC: r4 (node index) passes through untouched */
+s32 HyModel_DisableNodeCallback(S8035F6C8 *arg0, s32 arg1) {
+    M2C_UNK IzModel_DisableNodeCallback(s32, s32);
+#else
 s32 HyModel_DisableNodeCallback(S8035F6C8 *arg0) {
     M2C_UNK IzModel_DisableNodeCallback(s32);
+#endif
 
     if ((s32) arg0->f38 != 1) {
         HyError(3, 0x3F);
         return 0;
     }
+#ifdef TARGET_PC
+    return IzModel_DisableNodeCallback((s32) &arg0->f40, arg1);
+#else
     return IzModel_DisableNodeCallback((s32) &arg0->f40);
+#endif
 }
 
 f32 fn_8035F70C(S8035F6C8 *arg0) {
@@ -245,7 +282,7 @@ void *HyModel_SetupChunk(void **arg0) {
  s32 HyModelData_GetKind(void*);
  T_fn_8035F774_obj *obj =arg0[0];
  switch(*(u32*)arg0[1]) {
- case 0x484D444C:
+ case SWV_FOURCC(0x484D444C):
  if(HyModelData_Create(&obj->f40,obj->f20)) {
  obj->f70=1;
  switch(HyModelData_GetKind(&obj->f40)) {
@@ -257,7 +294,7 @@ void *HyModel_SetupChunk(void **arg0) {
  obj->f7C=obj->f40->f4;
  }else {HyError(3,0x3e);return 0;}
  break;
- case 0x48425350:
+ case SWV_FOURCC(0x48425350):
  if(HyModelData_BindBsp(&obj->f3C,obj->f20)) {
  obj->f74=1;
  obj->f38=1;
@@ -350,14 +387,22 @@ typedef struct V_fn_8035FA90_self_unk3C {
     u8 p0[0x10];
     u16 * f10;
 } V_fn_8035FA90_self_unk3C;
+#ifdef TARGET_PC
+s32 HyMotion_CalcNode(void *arg0, s32 arg1, S8035F6C8 *arg2, s32 arg3, f32 arg4) {
+#else
 s32 HyMotion_CalcNode(void *arg0, s32 arg1, S8035F6C8 *arg2, s32 arg3) {
+#endif
     typedef struct {
         u8 pad0[0x3C];
         V_fn_8035FA90_self_unk3C *unk3C;
         u8 pad40[4];
         s32 unk44;
     } Self;
+#ifdef TARGET_PC
+    s32 IzMotion_EvalNode(f32 *, void *, u8 *const *, s32, f32);
+#else
     s32 IzMotion_EvalNode(u8 *, s32, void **);
+#endif
     M2C_UNK IzPose_CalcNodeMatrix(s32, u8 *, u16);
     Self *self = arg0;
     u8 sp8[0x38];
@@ -365,7 +410,11 @@ s32 HyMotion_CalcNode(void *arg0, s32 arg1, S8035F6C8 *arg2, s32 arg3) {
 
     ret = 0;
     if (self->unk44 != 0) {
+#ifdef TARGET_PC
+        if (IzMotion_EvalNode((f32 *)sp8, (void *)&arg2->f40, (u8 *const *)&self->unk3C, arg3, arg4) != 0) {
+#else
         if (IzMotion_EvalNode(sp8, (s32)&arg2->f40, &(void *)self->unk3C) != 0) {
+#endif
             IzPose_CalcNodeMatrix(arg1, sp8, self->unk3C->f10[arg3]);
             ret = 1;
         } else {

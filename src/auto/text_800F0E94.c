@@ -68,8 +68,13 @@ typedef struct T_fn_800F12D8_arg0 {
     char f34;
 } T_fn_800F12D8_arg0;
 s32 SlgUnitDoukokuDStateAtkNormal_dtor(T_fn_800F12D8_arg0 *arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitDoukokuD_dtorThunk(s32 arg0, s32 arg1);
+void SlgUnitDoukokuD_BroadcastMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitDoukokuD_dtorThunk(s32 arg0);
 void SlgUnitDoukokuD_BroadcastMessageThunk(s32 arg0);
+#endif
 void SlgUnitDoukokuDStateAtkNormal_dtorThunk(s32 arg0, s32 arg1);
 M2C_UNK SlgUnitStateAtkNormal_Kill();
 M2C_UNK SlgUnitStateAtkNormal_Slot4C(void *);
@@ -138,9 +143,17 @@ extern T_lbl_8056FF88 *gSlgMain;
 
 /* T_fn_800F0E94_arg0: what arg0 of SlgUnitDoukokuD_ctor points to */
 typedef struct T_fn_800F0E94_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_800F0E94_arg0;
+#ifdef TARGET_PC
+void *SlgUnitDoukokuD_ctor(T_fn_800F0E94_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: r4-r7 forwarded to SlgUnit_ctor */
+#else
 void *SlgUnitDoukokuD_ctor(T_fn_800F0E94_arg0 *arg0) {
+#endif
     M2C_UNK SlgUnit_ctor();
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor();
+#endif
     arg0->f10 = SlgUnitDoukokuD_vtbl;
     arg0->f34 = &SlgUnitDoukokuD_vtbl[0xE];
     return arg0;
@@ -203,12 +216,21 @@ M2C_UNK SlgUnitDoukokuD_BroadcastMessage(s32 arg0,s32 arg1) {
  ((M2C_UNK (*)(void *,s32))SlgUnit_BroadcastMessage)((void *)arg0,arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitDoukokuDStateAtkNormal_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void *SlgUnitDoukokuDStateAtkNormal_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: r4-r7 forwarded */
+#else
 void * SlgUnitDoukokuDStateAtkNormal_ctor(void *arg0);
 void *SlgUnitDoukokuDStateAtkNormal_ctor(void *arg0) {
+#endif
     T_fn_800F1068_arg0 *self = (T_fn_800F1068_arg0 *)arg0;
     M2C_UNK SlgUnitStateAtkNormal_ctor();
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnitStateAtkNormal_ctor();
+#endif
     self->f10 = SlgUnitDoukokuDStateAtkNormal_vtbl;
     self->f34 = &SlgUnitDoukokuDStateAtkNormal_vtbl[0xE];
     self->f48 = self->f48 | 0x20;
@@ -299,22 +321,38 @@ s32 SlgUnitDoukokuDStateAtkNormal_dtor(T_fn_800F12D8_arg0 *arg0, s32 arg1) {
     return (s32) arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitDoukokuD_dtorThunk(s32 arg0, s32 arg1) { /* PC: thunk forwards r4 */
+    SlgUnitDoukokuD_dtor((void *) (arg0 - 0x34), arg1);
+}
+#else
 void SlgUnitDoukokuD_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitDoukokuD_dtor();
     SlgUnitDoukokuD_dtor(arg0 - 0x34);
 }
+#endif
 
+#ifdef TARGET_PC
+void SlgUnitDoukokuD_BroadcastMessageThunk(s32 arg0, s32 arg1) { /* PC: thunk forwards r4 */
+    SlgUnitDoukokuD_BroadcastMessage(arg0 - 0x34, arg1);
+}
+#else
 void SlgUnitDoukokuD_BroadcastMessageThunk(s32 arg0) {
     M2C_UNK SlgUnitDoukokuD_BroadcastMessage();
     SlgUnitDoukokuD_BroadcastMessage(arg0 - 0x34);
 }
+#endif
 
 void SlgUnitDoukokuDStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     s32 SlgUnitDoukokuDStateAtkNormal_dtor(T_fn_800F12D8_arg0 *, s32);
     SlgUnitDoukokuDStateAtkNormal_dtor((T_fn_800F12D8_arg0 *)((char *) arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitDoukokuE_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitDoukokuE_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitDoukokuE_ctor();
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -323,6 +361,9 @@ void SlgUnitDoukokuE_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitDoukokuE_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitDoukokuE_ctor(void *arg0);

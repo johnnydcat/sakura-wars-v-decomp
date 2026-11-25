@@ -116,7 +116,11 @@ struct T_fn_8035E35C_temp_r3 { T_fn_8035E35C_temp_r3_MEMBERS };
     const f32 f3C;
 struct T_fn_8035E42C_arg0 { T_fn_8035E42C_arg0_MEMBERS };
 
+#ifdef TARGET_PC
+extern volatile u32 __IPCRegs[8]; /* PC: Hollywood IPC registers, emulated by the platform layer */
+#else
 volatile u32 __IPCRegs[8] : 0xCD000000;
+#endif
 
 #pragma cplusplus on
 struct ObjBase {
@@ -124,10 +128,18 @@ struct ObjBase {
 };
 
 struct Slot3Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Slot3Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Slot3Obj, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_Slot3Obj, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Slot3Obj, 0x10, void (*)(void *))((void *)this); }
+    void slot3() { return SWV_VFN(swv_vt_Slot3Obj, 0x14, void (*)(void *))((void *)this); }
+#else
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
     virtual void slot3();
+#endif
 };
 
 #pragma cplusplus reset
@@ -188,12 +200,12 @@ s32 HyCollCache_Build(HyCollCache *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
  if(((s32 (*)(void*,s32))HyBase_AllocContainer)(arg0,size)==0) {
  arg0->f4|=0x40000000; return 0;
  }
- data=((void *)arg0->f20);
+ data=PC_CAST(Obj80438A40_f20 *)((void *)arg0->f20);
  data->f0=0x48565847;
  arg0->f44=arg5;
  arg0->f40=size;
  v=data->f8;
- p=(u8*)data+(((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)));
+ p=(u8*)data+SWV_SWAP32(v, (((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000))));
  arg0->f3C= (s32)(p);
  IzCollCache_InitHeader(p,size);
  IzRender_SetModelMtx((void*)arg2);
@@ -356,7 +368,11 @@ s32 i = idx-1;
 fn_8039B674((arg0->f10>>2)&1,lbl_803D8738[i],idx);
 }
 void fn_8039B610(s32, s32);
+#ifdef TARGET_PC
+void fn_8039D30C(f64);
+#else
 void fn_8039D30C(f32);
+#endif
 
 
 void fn_8035E0C8(const S8035E0C8 *arg0) {
@@ -378,7 +394,11 @@ void fn_8035E0C8(const S8035E0C8 *arg0) {
 void fn_8035E150(S8035E0C8 *arg0) {
     void HySetDefaultTexFilter(s32);
     void HySetDefaultTexWrap(s32, s32);
+#ifdef TARGET_PC
+    void HySetDefaultTexWrap64(s64);
+#else
     void HySetDefaultTexWrap64(s32);
+#endif
     u8 bits;
     u32 mode;
     u32 mask;
@@ -393,7 +413,11 @@ void fn_8035E150(S8035E0C8 *arg0) {
         }
         HySetDefaultTexWrap(lbl_803D8768[mode], mode);
     } else {
+#ifdef TARGET_PC
+        HySetDefaultTexWrap64((s64)mode); /* PPC: r3=0 (high), r4=mode (low) */
+#else
         HySetDefaultTexWrap64(0);
+#endif
     }
     fn_8035E0C8(arg0);
 }
@@ -448,7 +472,7 @@ void HyAttr_ApplyFog(S8035E0C8 *arg0) {
     u32 temp_r0;
     T_fn_8035E35C_temp_r3 *temp_r3;
 
-    temp_r3 = HySystem_GetDisplay();
+    temp_r3 = PC_CAST(T_fn_8035E35C_temp_r3 *) HySystem_GetDisplay();
     if (arg0->f10 & 0x40) {
         temp_r3->f20 = 1;
         IzFog_Enable();
@@ -480,11 +504,19 @@ void fn_8035E42C(const T_fn_8035E42C_arg0 *arg0) {
     fn_8039D3AC((arg0->f10 >> 22) & 1);
 }
 
+#ifdef TARGET_PC
+s32 HySetNodeCallback(void *arg0) {
+    void IzModel_SetNodeCallback(s32);
+    IzModel_SetNodeCallback((s32)arg0);
+    return 1;
+}
+#else
 s32 HySetNodeCallback(void) {
     M2C_UNK IzModel_SetNodeCallback();
     IzModel_SetNodeCallback();
     return 1;
 }
+#endif
 
 
 

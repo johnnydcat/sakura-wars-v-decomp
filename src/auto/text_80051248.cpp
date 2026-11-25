@@ -111,9 +111,9 @@ typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 /* Vec4_8003EB0C as words: C copies it with integer loads, C++ member by member */
 typedef struct Vec4_8003EB0CWords { u32 w[sizeof(Vec4_8003EB0C) / 4]; } Vec4_8003EB0CWords;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
-static inline void DeleteObj10(GnkTaskV *p) { delete p; } 
+static inline void DeleteObj10(GnkTaskV *p) { SWV_VDELETE(p); } 
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
@@ -142,7 +142,11 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 }
 
 static inline u32 PackClampedColor8005268C(AbkAction105 *obj,f32 r,f32 g,f32 a,f32 b) {
+#ifdef TARGET_PC
+f32 AbkAction105_Clamp(AbkAction105 *,f32,f32,f32); s32 IzFtoU(f64);
+#else
 f32 AbkAction105_Clamp(AbkAction105 *,f32,f32,f32); s32 IzFtoU();
+#endif
 return (u8)((s32 (*)(f64))IzFtoU)(AbkAction105_Clamp(obj,lbl_80571508[0]*r,lbl_805714E8[0],lbl_80571508[0])) | (((u8)((s32 (*)(f64))IzFtoU)(AbkAction105_Clamp(obj,lbl_80571508[0]*g,lbl_805714E8[0],lbl_80571508[0]))<<8) | ((((s32 (*)(f64))IzFtoU)(AbkAction105_Clamp(obj,lbl_80571508[0]*a,lbl_805714E8[0],lbl_80571508[0]))<<24) | ((u8)((s32 (*)(f64))IzFtoU)(AbkAction105_Clamp(obj,lbl_80571508[0]*b,lbl_805714E8[0],lbl_80571508[0]))<<16)));
 }
 
@@ -212,9 +216,9 @@ arg0->fA8=lbl_805714E8[0];
 arg0->f9C=lbl_805714E8[0];
 arg0->fBC=0;
 raw=obj->f34;
-if ((s32)(((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)))!=1) goto done;
+if ((s32)SWV_SWAP32(raw, (((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000))))!=1) goto done;
 raw2=*(u32 *)obj->f38;
-if ((((raw2>>24)|((raw2>>8)&0xFF00))|((raw2<<24)|((raw2<<8)&0xFF0000)))>=2) {
+if (SWV_SWAP32(raw2, (((raw2>>24)|((raw2>>8)&0xFF00))|((raw2<<24)|((raw2<<8)&0xFF0000))))>=2) {
 done: return arg0;
 }
 arg0->f0|=0x40000000;
@@ -250,7 +254,11 @@ void AbkAction105_FreeWork(AbkAction105 *arg0, void *unused1) {
  if(arg0->f34!=0){IzHeap_Free(gAbkWorkHeap,(s32)arg0->f34,0);arg0->f34=0;}
 }
 
+#ifdef TARGET_PC
+void * AbkAction105_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction105_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction105_ctor(AbkAction105 *, void *, M2C_UNK, M2C_UNK);
     AbkAction105 *ptr;
 
@@ -258,6 +266,9 @@ void AbkAction105_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction105_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction105_GetType(void) {
@@ -522,15 +533,27 @@ f32 step;
 
 #pragma global_optimizer reset
 
+#ifdef TARGET_PC
+void AbkAction105_CalcExit(AbkAction105 *arg0, void *arg1) { /* PC: b AbkAction105_FreeWork passes r3/r4 */
+#else
 void AbkAction105_CalcExit(void) {
+#endif
     void AbkAction105_FreeWork(AbkAction105 *arg0, void *unused1);
+#ifdef TARGET_PC
+    AbkAction105_FreeWork(arg0, arg1);
+#else
     ((void (*)(void))AbkAction105_FreeWork)();
+#endif
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void AbkAction105_DrawUpdate(AbkAction105 *arg0, void *arg1) {
+#ifdef TARGET_PC
+void fn_80052E50(AbkAction105 *,Obj803E6978_f34 *,void *,f32);
+#else
 void fn_80052E50(AbkAction105 *,void *,void *,f32);
+#endif
 M2C_UNK HyPrim_Begin(void);
 M2C_UNK HyPrim_End(void);
 M2C_UNK HyPrim_BeginPacket(s32,s32);
@@ -654,7 +677,11 @@ f32 fn_8005263C(AbkAction105 *arg0, f32 farg0, f32 farg1) {
 }
 
 s32 fn_8005268C(AbkAction105 *arg0,f32 time) {
+#ifdef TARGET_PC
+f32 AbkAction105_Clamp(AbkAction105 *,f32,f32,f32); s32 IzFtoU(f64);
+#else
 f32 AbkAction105_Clamp(AbkAction105 *,f32,f32,f32); s32 IzFtoU();
+#endif
 T_T_Obj803E6978_2C_A4 *track; T_Obj803E6978_2C *owner; f32 *prev,*next; s32 count,i,offset; u32 color,part; f32 a,r,g,b,t;
 owner=arg0->f2C; track=owner->fA4;
 count=ABDA_SWAP32(track->f0);
@@ -745,7 +772,11 @@ else arg1->f48=arg1->f48 + 1;
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80052E50(AbkAction105 *arg0,Obj803E6978_f34 *arg1,void *unused,f32 dt) {
  void fn_80053D44(AbkAction105 *,Obj803E6978_f34 *,f32);
+#ifdef TARGET_PC
+ void fn_80053218(AbkAction105 *,Obj803E6978_f34 *,f32);
+#else
  void fn_80053218(AbkAction105 *,void*,f32);
+#endif
  s32 fn_800534DC(AbkAction105 *,f32*);
  M2C_UNK IzKeyCurve_Eval(void*,void*,f32);
  s32 fn_8005268C(AbkAction105 *,f32);
@@ -804,7 +835,7 @@ void fn_80052E50(AbkAction105 *arg0,Obj803E6978_f34 *arg1,void *unused,f32 dt) {
 void fn_80053218(AbkAction105 *arg0, Obj803E6978_f34 *arg1, f32 farg0) {
     f32 IzVec_Length(void*);
     u32 raw = arg0->f2C->f9C;
-    s32 type = ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    s32 type = SWV_SWAP32(raw, ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     switch (type) {
     case 0:
         arg1->f38 -= farg0;
@@ -879,7 +910,11 @@ return 1;
 s32 fn_800534DC(AbkAction105 *arg0, f32 *arg1) {
 f32 IzVec_Dot(void*,void*);
 void IzVec_Normalize(s32,s32);
+#ifdef TARGET_PC
+f64 acos(f64);
+#else
 f64 acos(f32);
+#endif
 void fn_802930B4(const char*,s32,const char*,...);
 s32 IzFtoI(f32);
 f32 IzFAbs(f32);

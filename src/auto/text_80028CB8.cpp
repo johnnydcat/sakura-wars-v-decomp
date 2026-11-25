@@ -111,7 +111,11 @@ void *AbkAction452_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction452_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction452_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction452_ctor(AbkAction452 *, void *, M2C_UNK, M2C_UNK);
     AbkAction452 *ptr;
 
@@ -119,6 +123,9 @@ void AbkAction452_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction452_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction452_GetType(void) {
@@ -139,7 +146,7 @@ void AbkAction452_CalcUpdate(AbkAction452 *arg0) {
     temp_r30 = gHyCurrentEnv->f24;
     if (temp_r30 != 0) {
         temp_r4 = *arg0->f2C;
-        if ((((temp_r4 << 24) & 0xFF000000) | ((temp_r4 << 8) & 0xFF0000) | ((temp_r4 >> 8) & 0xFF00) | ((temp_r4 >> 24) & 0xFF)) != 0) {
+        if (SWV_SWAP32(temp_r4, (((temp_r4 << 24) & 0xFF000000) | ((temp_r4 << 8) & 0xFF0000) | ((temp_r4 >> 8) & 0xFF00) | ((temp_r4 >> 24) & 0xFF))) != 0) {
             var_r31 = HyCamera_GetRoll(temp_r30);
         } else {
             var_r31 = 0;
@@ -185,7 +192,11 @@ void *AbkAction451_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction451_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction451_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction451_ctor(AbkAction451 *, void *, M2C_UNK, M2C_UNK);
     AbkAction451 *ptr;
 
@@ -193,6 +204,9 @@ void AbkAction451_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction451_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction451_GetType(void) {
@@ -207,7 +221,7 @@ void AbkAction451_CalcUpdate(Unk80028F88 *arg0, void *arg1) {
 
     temp_r31 = gHyCurrentEnv->f24;
     temp_r7 = *arg0->unk2C;
-    if ((((temp_r7 << 24) & 0xFF000000) | ((temp_r7 << 8) & 0xFF0000) | ((temp_r7 >> 8) & 0xFF00) | ((temp_r7 >> 24) & 0xFF)) != 0) {
+    if (SWV_SWAP32(temp_r7, (((temp_r7 << 24) & 0xFF000000) | ((temp_r7 << 8) & 0xFF0000) | ((temp_r7 >> 8) & 0xFF00) | ((temp_r7 >> 24) & 0xFF))) != 0) {
         HyCamera_GetTarget((void *)temp_r31, (void *)arg0->unk30);
         Unk80028F88_mul(arg0->unk30, arg1);
     } else {
@@ -219,7 +233,11 @@ void AbkAction451_CalcUpdate(Unk80028F88 *arg0, void *arg1) {
 void *AbkAction625_ctor(AbkAction625 *arg0, void *unused1, s32 unused2, s32 unused3) {
     void *AbkAction_ctor(void *, void *, s32, s32);
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, unused1, unused2, unused3); /* r4..r6 passed through per asm */
+#else
     ((Ret80022978 (*)(void *))AbkAction_ctor)(arg0);
+#endif
     arg0->f4 = AbkAction625_vtbl;
     arg0->f14 = (s32) (arg0->f14 | 0x40);
     return arg0;
@@ -238,7 +256,11 @@ void *AbkAction625_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction625_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction625_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction625_ctor(AbkAction625 *arg0, void *unused1, s32 unused2, s32 unused3);
     AbkAction625 *ptr;
 
@@ -246,6 +268,9 @@ void AbkAction625_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction625_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction625_GetType(void) {

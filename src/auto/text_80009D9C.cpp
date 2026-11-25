@@ -19,7 +19,7 @@ typedef struct T_fn_8000B3AC_arg0 T_fn_8000B3AC_arg0;
 typedef struct T_fn_8000B440_arg0 T_fn_8000B440_arg0;
 #define T_fn_8000A034_obj_MEMBERS \
     u8 p0[0x48]; \
-    union { u64 f48; struct { u32 f48_hi; s32 f4C; }; }; \
+    union { u64 f48; struct { u32 SWV_U64_HALVES(f48_hi, f4C); }; }; \
     u8 p50[0x4]; \
     s32 f54;
 struct T_fn_8000A034_obj { T_fn_8000A034_obj_MEMBERS };
@@ -106,7 +106,11 @@ typedef struct SysControl {
 
 /* the task class of vtable SysDiamantePlayer_vtbl (constructed in SysDiamantePlayer_ctor); fields named by offset */
 /* state bits of SysDiamantePlayer.f4 */
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+typedef struct { u32 rest : 29; u32 ready : 1; u32 error : 1; u32 busy : 1; } Flags;
+#else
 typedef struct { u32 busy : 1; u32 error : 1; u32 ready : 1; u32 rest : 29; } Flags;
+#endif
 typedef struct SysDiamantePlayer {
     s32 f0;
     union { u32 f4; Flags flags; };
@@ -170,9 +174,21 @@ void SysControl_SetupVoice(s32, s32);
 
 struct DelObj4 {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
-struct DelObjC { u8 pad[0xC]; virtual ~DelObjC(); };
+struct DelObjC { u8 pad[0xC]; 
+#ifdef TARGET_PC
+    void *swv_vt_DelObjC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObjC, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
+    virtual ~DelObjC();
+#endif
+     };
 void SysDiamantePlayer_Kill(SysDiamantePlayer *);
 void OSSleepTicks(s64);
 s32 GnuChunk_GetNth(void *,s32);
@@ -189,7 +205,11 @@ void IzTask_Phase1Pre(); void IzTask_Phase1Post(); void IzTask_Phase2Post(); voi
 void IzTask_Phase4Pre(); void IzTask_Phase4Post(); void IzTask_CanDelete(); void IzTask_Slot30();
 
 struct N_fn_80009DE0_arg0;
+#ifdef TARGET_PC
+void * SysControl_Create(s32 arg0) {
+#else
 void SysControl_Create(s32 arg0) {
+#endif
     void *SysControl_ctor(SysControl *, s32);
     void *GnkTask_New(s32);
     extern void *gSysControl;
@@ -200,6 +220,9 @@ void SysControl_Create(s32 arg0) {
         var_r3 = (SysControl *)(SysControl_ctor(var_r3, arg0));
     }
     gSysControl = var_r3;
+#ifdef TARGET_PC
+    return (void *)var_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 void *SysControl_dtor(SysControl *, s32);
@@ -339,7 +362,7 @@ void SysControl_Phase2Pre(SysControl *arg0) {
         }
         GnkSystemMonitor_Enable();
         obj = (T_fn_8000A034_obj *)gGnkPads[1];
-        if ((obj->f4C & 0x400000) && (obj->f54 & 0x400)) {
+        if ((obj->f4C & 0x400000) && (SWV_U64_LO(obj->f54) & 0x400)) {
             arg0->f40 = 1;
             arg0->f38 = 0x78;
             if (GnkIsDebugMode() != 0) {
@@ -348,7 +371,7 @@ void SysControl_Phase2Pre(SysControl *arg0) {
                 GnkSetDebugMode(1);
             }
         }
-        if (obj->f54 & 0x80) {
+        if (SWV_U64_LO(obj->f54) & 0x80) {
             if (arg0->f3C != 0) {
                 arg0->f3C = 0;
             } else {
@@ -387,7 +410,11 @@ void SysControl_SetupVoice(s32 arg0, s32 arg1) {
     s32 SysReservedGetAddr(u32);
     u32 fn_8000D5CC();
     M2C_UNK GnkMsSetupVoice(void *, void *, s32 *);
+#ifdef TARGET_PC
+    void GnkMsSetAdxList(s32);
+#else
     M2C_UNK GnkMsSetAdxList();
+#endif
         s32 args[3];
 
     args[0] = 0;
@@ -399,8 +426,12 @@ void SysControl_SetupVoice(s32 arg0, s32 arg1) {
         } else {
             GnkMsSetupVoice(lbl_803DCA78.sB, lbl_803DCA78.s123, args);
         }
+#ifdef TARGET_PC
+        GnkMsSetAdxList(SysReservedGetAddr(3));
+#else
         SysReservedGetAddr(3);
         GnkMsSetAdxList();
+#endif
         return;
     }
     if (fn_8000D5CC() == 2U) {
@@ -408,8 +439,12 @@ void SysControl_SetupVoice(s32 arg0, s32 arg1) {
     } else {
         GnkMsSetupVoice(lbl_803DCA78.sB, lbl_803DCA78.s139, args);
     }
+#ifdef TARGET_PC
+    GnkMsSetAdxList(SysReservedGetAddr(4));
+#else
     SysReservedGetAddr(4);
     GnkMsSetAdxList();
+#endif
 }
 
 void SysDebugCommand_Phase2Pre(SysDebugCommand *arg0) {
@@ -580,8 +615,13 @@ void *SysDiamantePlayer_ctor(SysDiamantePlayer *arg0, s32 arg1, s32 arg2, s32 ar
     union {
         u32 word;
         struct {
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+            u32 rest : 31;
+            u32 valid : 1;
+#else
             u32 valid : 1;
             u32 rest : 31;
+#endif
         } bits;
     } flags;
 
@@ -634,7 +674,14 @@ char lbl_803DCDD8[0x30] = "[Sys][Err]Diamante Player Critical Error.";
 static inline u32 LoaderBusy_8000A8E4(void *loader) {
     return *(void **)loader ? ((VLoaderBusy_8000A8E4_0 *)(*(void **)loader))->f4 & 0x80000000 : 0;
 }
-struct LoaderVt_8000A8E4 { u8 pad[0xC]; virtual void Delete(s32); };
+struct LoaderVt_8000A8E4 { u8 pad[0xC]; 
+#ifdef TARGET_PC
+    void *swv_vt_LoaderVt_8000A8E4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void Delete(s32 a0) { return SWV_VFN(swv_vt_LoaderVt_8000A8E4, 0x8, void (*)(void *, s32))((void *)this, a0); }
+#else
+    virtual void Delete(s32);
+#endif
+     };
 #pragma push
 /* the global gGnkSequenceParam (0x60 bytes): f0 a count, f44 a scale */
 void SysDiamantePlayer_Phase2Pre(SysDiamantePlayer *arg0) {
@@ -708,8 +755,8 @@ void SysDiamantePlayer_Phase2Pre(SysDiamantePlayer *arg0) {
         if (arg0->f7C == 0) {
             a = ((arg0->f54))->f4;
             b = ((arg0->f54))->f8;
-            n = (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
-                 + (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000)));
+            n = SWV_SWAP32(a, (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000))))
+                 + SWV_SWAP32(b, (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000))));
             p = (LoaderVt_8000A8E4 *)IzHeap_Alloc(arg0->f60, n, 0);
             arg0->f58 = p;
             if (p == NULL) break;
@@ -866,13 +913,13 @@ OSSleepTicks((s64)((*(u32 *)0x800000F8/4)/125000)*5/8);
 }
 }
 obj=(DelObjC *)arg0->f4C;
-if(obj) { delete obj; arg0->f4C=0; }
+if(obj) { SWV_VDELETE(obj); arg0->f4C=0; }
 if(arg0->f68) {
 i=0;
 while(i<AbkData_GetChunkCount(arg0->f64)) {
 entry=(DelObj4 *)arg0->f68[i];
 if(entry) {
-delete entry;
+SWV_VDELETE(entry);
 arg0->f68[i]=0;
 }
 i++;
@@ -881,7 +928,7 @@ GnkMainHeapFree(arg0->f68,0);
 arg0->f68=0;
 }
 entry=(DelObj4 *)arg0->f64;
-if(entry) { delete entry; arg0->f64=0; }
+if(entry) { SWV_VDELETE(entry); arg0->f64=0; }
 if(arg0->f54) {
 GnkBufferHeapFree(arg0->f54);
 arg0->f54=0;
@@ -908,8 +955,16 @@ void fn_8000B1DC(T_fn_8000B1DC_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
 }
 
 s32 SysDiamantePlayer_CreatePlayer(T_fn_8000B214_arg0 *arg0, u32 arg1) {
+#ifdef TARGET_PC
+    void SysDiamantePlayer_DeletePlayer(T_fn_8000B214_arg0 *, s32);
+#else
     M2C_UNK SysDiamantePlayer_DeletePlayer(T_fn_8000B214_arg0 *, u32);
+#endif
+#ifdef TARGET_PC
+    s32 AbkPlayer_ctor(s32, f32);
+#else
     s32 AbkPlayer_ctor(f32);
+#endif
     M2C_UNK AbkPlayer_Start(s32, s32, u32, M2C_UNK, M2C_UNK, M2C_UNK);
     s32 AbkNew(M2C_UNK);
     u32 AbkData_GetChunkCount(s32);
@@ -919,7 +974,11 @@ s32 SysDiamantePlayer_CreatePlayer(T_fn_8000B214_arg0 *arg0, u32 arg1) {
         SysDiamantePlayer_DeletePlayer(arg0, arg1);
         temp_r3 = AbkNew(0xD0);
         if (temp_r3 != 0) {
+#ifdef TARGET_PC
+            temp_r3 = AbkPlayer_ctor(temp_r3, 1.0f);
+#else
             temp_r3 = AbkPlayer_ctor(1.0f);
+#endif
         }
         arg0->f68_h[arg1] = temp_r3;
         AbkPlayer_Start(arg0->f68_h[arg1], arg0->f64, arg1, 0, 0, 0);
@@ -940,7 +999,7 @@ void SysDiamantePlayer_DeletePlayer(T_fn_8000B214_arg0 *arg0, s32 arg1) {
         off = 0;
         zero = 0;
         while (i < AbkData_GetChunkCount(arg0->f64)) {
-            delete *(DelObj4 **)(arg0->f68 + off);
+            SWV_VDELETE(*(DelObj4 **)(arg0->f68 + off));
             i++;
             *(s32 *)(arg0->f68 + off) = zero;
             off += 4;
@@ -949,14 +1008,18 @@ void SysDiamantePlayer_DeletePlayer(T_fn_8000B214_arg0 *arg0, s32 arg1) {
         off = arg1 * 4;
         obj = *(DelObj4 **)(arg0->f68 + off);
         if (obj != NULL) {
-            delete obj;
+            SWV_VDELETE(obj);
             *(s32 *)(arg0->f68 + off) = 0;
         }
     }
 }
 
 s32 SysDiamantePlayer_NewPlayer(T_fn_8000B3AC_arg0 *arg0, u32 arg1) {
+#ifdef TARGET_PC
+    s32 AbkPlayer_ctor(s32, f32);
+#else
     s32 AbkPlayer_ctor(f32);
+#endif
     M2C_UNK AbkPlayer_Start(s32, s32, u32, M2C_UNK, M2C_UNK, M2C_UNK);
     s32 AbkNew(M2C_UNK);
     u32 AbkData_GetChunkCount(s32);
@@ -967,7 +1030,11 @@ s32 SysDiamantePlayer_NewPlayer(T_fn_8000B3AC_arg0 *arg0, u32 arg1) {
         temp_r3 = AbkNew(0xD0);
         var_r31 = temp_r3;
         if (temp_r3 != 0) {
+#ifdef TARGET_PC
+            var_r31 = AbkPlayer_ctor(temp_r3, 1.0f);
+#else
             var_r31 = AbkPlayer_ctor(1.0f);
+#endif
         }
         AbkPlayer_Start(var_r31, arg0->f64, arg1, 0, 0, 0);
         return var_r31;

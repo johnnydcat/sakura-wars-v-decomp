@@ -61,7 +61,11 @@ static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32
 
 extern T_lbl_8043B210 gGnkSequenceParam;
 
+#ifdef TARGET_PC
+M2C_UNK IzMtx_Identity(void *);
+#else
 M2C_UNK IzMtx_Identity();
+#endif
 
 M2C_UNK GnkTagErrorf(s32, void *, ...);
 
@@ -179,16 +183,16 @@ s32 j;
 GnkTaskV *obj;
 for(i=0,p=(SysExplanation *)((u8*)arg0);i<11;i++,p = (SysExplanation *)&p->f4) {
 obj=p->f4C;
-if(obj) { delete obj; p->f4C=0; }
+if(obj) { SWV_VDELETE(obj); p->f4C=0; }
 }
 for(j=0,q=(SysExplanation *)((u8*)arg0);j<2;j++,q = (SysExplanation *)&q->f4) {
 obj=q->f40;
-if(obj) { delete obj; q->f40=0; }
+if(obj) { SWV_VDELETE(obj); q->f40=0; }
 }
 obj=arg0->f48;
-if(obj) { delete obj; arg0->f48=0; }
+if(obj) { SWV_VDELETE(obj); arg0->f48=0; }
 obj=arg0->f78;
-if(obj) { delete obj; arg0->f78=0; }
+if(obj) { SWV_VDELETE(obj); arg0->f78=0; }
 if(arg0->f80) {
 while(!HyTexture_IsReady(arg0->f80))
 OSSleepTicks((s64)5*((*(u32*)0x800000F8/4)/1000));
@@ -214,7 +218,11 @@ switch(arg0->f34) {
 case -1:
 failed:
 arg0->f34=-1;
+#ifdef TARGET_PC
+((void (*)(void*, void *))SysExplanation_Release)(arg0, 0); /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
 ((void (*)(void*))SysExplanation_Release)(arg0);
+#endif
 arg0->f4=(arg0->f4&0x7FFFFFFF)|0x40000000;
 arg0->f18|=0x0EF08000;
 break;
@@ -275,7 +283,11 @@ arg0->f84=(s32)(255.899994f*(arg0->f88/30.0f)); break;
 arg0->f84=0;
 case 40:
 arg0->f34=40;
+#ifdef TARGET_PC
+((void (*)(void*, void *))SysExplanation_Release)(arg0, 0); /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
 ((void (*)(void*))SysExplanation_Release)(arg0);
+#endif
 arg0->f4=(arg0->f4&0x7FFFFFFF)|0x20000000;
 arg0->f18|=0x0EF08000;
 break;
@@ -288,7 +300,11 @@ void SysExplanation_Phase3Pre(SysExplanation *arg0) {
 M2C_UNK GnkEnvPush(); M2C_UNK GnkEnvSelectLast(); M2C_UNK GnkEnvPop();
 M2C_UNK HyEnv_PushMatrix(void *); M2C_UNK HyEnv_PushAttr(void *); M2C_UNK HyEnv_CommitAttr(void *);
 M2C_UNK HyAttr_SetFlags(void *,s32,s32);
+#ifdef TARGET_PC
+M2C_UNK HyEnv_GetMatrix(void *); M2C_UNK IzMtx_Identity(void *);
+#else
 M2C_UNK HyEnv_GetMatrix(void *); M2C_UNK IzMtx_Identity();
+#endif
 M2C_UNK HyEnv_SetDrawTextureIndexed(void *,s32,s32);
 M2C_UNK HyDrawTexStripProj(void *,s32,s32);
 M2C_UNK HyEnv_PopAttr(void *); M2C_UNK HyEnv_PopMatrix(void *);
@@ -305,7 +321,11 @@ HyEnv_CommitAttr(mgr);
 mgr->f120->f42=0xFFFF;
 HyEnv_CommitAttr(mgr);
 HyAttr_SetFlags(mgr->f120,-1,0x800);
+#ifdef TARGET_PC
+IzMtx_Identity((void *)HyEnv_GetMatrix(gHyCurrentEnv)); /* PC: r3 = HyEnv_GetMatrix result per asm */
+#else
 HyEnv_GetMatrix(gHyCurrentEnv); IzMtx_Identity();
+#endif
 HyEnv_SetDrawTextureIndexed(mgr,(s32)arg0->f80,0);
 HyEnv_CommitAttr(mgr);
 mgr->f120->f4D=(mgr->f120->f4D&0xF8)|1;
@@ -320,7 +340,11 @@ HyEnv_PopAttr(mgr); HyEnv_PopMatrix(mgr); GnkEnvPop();
 }
 }
 
+#ifdef TARGET_PC
+void * SysEyecatch_Create(s32 arg0) {
+#else
 void SysEyecatch_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK SysEyecatch_ctor(void *, s32);
     void *obj;
@@ -329,6 +353,9 @@ void SysEyecatch_Create(s32 arg0) {
     if (obj != NULL) {
         SysEyecatch_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 M2C_UNK SysEyecatch_ctor(void *arg0, s32 arg1);

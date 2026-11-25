@@ -84,13 +84,23 @@ void *GnkTask_New(s32);
 /* The small notifier embedded at +0x14 of an actor: its vtable sits at the
    start of the object and slot 1 takes the event id. */
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 /* T_fn_80104418_arg0: what arg0 of SlgUnitIwaC_ctor points to */
 typedef struct T_fn_80104418_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_80104418_arg0;
+#ifdef TARGET_PC
+void *SlgUnitIwaC_ctor(T_fn_80104418_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+    M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through per asm */
+#else
 void *SlgUnitIwaC_ctor(T_fn_80104418_arg0 *arg0) {
     M2C_UNK SlgUnit_ctor(void *a);
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitIwaC_vtbl);
     arg0->f34 = &SlgUnitIwaC_vtbl[14];
     return arg0;
@@ -137,7 +147,11 @@ void SlgUnitIwaC_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitIwaC_dtor((SlgUnit *)((char *)arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitIwaCan_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitIwaCan_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitIwaCan_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -146,6 +160,9 @@ void SlgUnitIwaCan_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitIwaCan_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitIwaCan_ctor(void *arg0);

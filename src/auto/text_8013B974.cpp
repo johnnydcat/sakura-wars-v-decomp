@@ -222,7 +222,11 @@ s32 SlgUnit_CreateState(void);
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
 
 extern const s32 lbl_803BCA40[];
@@ -270,8 +274,16 @@ typedef struct T8013B974_lbl_8056FF68 {
     u8 p254[0x4];
     s32 f258;
 } T8013B974_lbl_8056FF68;
+#ifdef TARGET_PC
+void *SlgUnitTrain1_ctor(SlgUnitTrain1 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: r4-r7 passed through to SlgUnit_ctor */
+#else
 void *SlgUnitTrain1_ctor(SlgUnitTrain1 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *);
+#endif
     s32 GnkNew(s32);
     s32 HyObject_ctor4(s32, s32, s32);
     extern void *SlgUnitTrain1_vtbl[];
@@ -282,7 +294,11 @@ void *SlgUnitTrain1_ctor(SlgUnitTrain1 *arg0) {
     s32 v;
     s32 obj; Obj80400748_8013B974 *self = (Obj80400748_8013B974 *)arg0;
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitTrain1_vtbl);
     arg0->f34 = &SlgUnitTrain1_vtbl[14];
     arg0->f4CC = 0;
@@ -533,7 +549,11 @@ void SlgUnitTrain1_Phase3Pre(SlgUnitTrain1 *arg0) {
     M2C_UNK GnkEnvPush();
     M2C_UNK GnkEnvPop();
     M2C_UNK GnkEnvSelect(s32);
+#ifdef TARGET_PC
+    f32 fn_801BC04C(const void *);
+#else
     f32 fn_801BC04C();
+#endif
     M2C_UNK SlgUnit_Phase3Pre(void *);
     M2C_UNK SlgUnit_UpdateTransform(void *);
     M2C_UNK HyEnv_PushMatrix(s32);
@@ -558,7 +578,11 @@ void SlgUnitTrain1_Phase3Pre(SlgUnitTrain1 *arg0) {
 
     if (gSlgFlag->f248 == 0
             || arg0->f4FC != 0
+#ifdef TARGET_PC
+            || fn_801BC04C(arg0) < 0.01f) { /* PC: r3 = arg0 per asm */
+#else
             || fn_801BC04C() < 0.01f) {
+#endif
         return;
     }
     SlgUnit_Phase3Pre(arg0);
@@ -925,12 +949,20 @@ break;
 }
 
 s32 SlgUnitTrain1Thinker_GetThinkCost(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s16 SlgThinkCtrl_GetThinkCost(s32, s32);
+#else
     M2C_UNK SlgThinkCtrl_GetThinkCost();
+#endif
 
     if (arg1 == 0xA) {
         return 1;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_GetThinkCost(arg0, arg1); /* PC: r3-r4 passed through (tail call) per asm */
+#else
     return SlgThinkCtrl_GetThinkCost();
+#endif
 }
 
 s32 SlgUnitTrain1Thinker_IsThinkEnabled(s32 arg0, s32 arg1) {
@@ -994,9 +1026,17 @@ M2C_UNK SlgUnitTrain1Thinker_dtor(SlgUnitTrain1Thinker *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitTrain1_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitTrain1_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitTrain1_dtor(SlgUnitTrain1 *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitTrain1_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitTrain1_dtor)(arg0 - 0x34);
+#endif
 }
 
 void SlgUnitTrain1_OnMessageThunk(s32 arg0, s32 arg1) {
@@ -1004,17 +1044,37 @@ void SlgUnitTrain1_OnMessageThunk(s32 arg0, s32 arg1) {
     SlgUnitTrain1_OnMessage((SlgUnitTrain1 *)(arg0 - offsetof(SlgUnitTrain1, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgThinkTrain1_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgThinkTrain1_dtorThunk(s32 arg0) {
+#endif
     void *SlgThinkTrain1_dtor(SlgThinkTrain1 *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((void * (*)(s32, s32))SlgThinkTrain1_dtor)(arg0 - 0x14, arg1);
+#else
     ((void * (*)(s32))SlgThinkTrain1_dtor)(arg0 - 0x14);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitTrain1Thinker_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitTrain1Thinker_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitTrain1Thinker_dtor(SlgUnitTrain1Thinker *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitTrain1Thinker_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitTrain1Thinker_dtor)(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitChar20059_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitChar20059_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitChar20059_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -1023,6 +1083,9 @@ void SlgUnitChar20059_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, s32, s32, s32, s32))SlgUnitChar20059_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitChar20059_ctor(void *arg0);

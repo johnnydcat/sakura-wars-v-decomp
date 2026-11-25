@@ -1,5 +1,8 @@
 /* Functions from 0x8039F0B8 to 0x8039F67C, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#ifdef TARGET_PC
+#include "revolution/gx_wgpipe.h"
+#endif
 
 #include "stdarg.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -35,6 +38,9 @@ void IzDbgPrint_Exit(void) {
 }
 
 void IzDbgPrint(f32 farg0, f32 farg1, const char *fmt, ...) {
+#ifdef TARGET_PC
+    typedef __builtin_va_list va_list_t; /* PC: native va_list instead of the PPC one */
+#else
     typedef struct {
         char gpr;
         char fpr;
@@ -42,6 +48,7 @@ void IzDbgPrint(f32 farg0, f32 farg1, const char *fmt, ...) {
         char *input_arg_area;
         char *reg_save_area;
     } va_list_t[1];
+#endif
     s32 IzDbgPrint_GetSize(void);
     s32 IzDbgPrint_GetColor(void);
     M2C_UNK IzDbgFont_DrawString(s32, s32, s32, s32, s32, s32, s32, s32, u8 *);
@@ -133,6 +140,47 @@ void IzDbgFont_DrawGlyph(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     t1 = arg9 + gIzDbgFontHeader->f12;
     GXBegin(0x80, 0, 4);
 
+#ifdef TARGET_PC
+    SWV_WGP_S16(x0);
+    SWV_WGP_S16(y0);
+    SWV_WGP_S16(0);
+    SWV_WGP_U8(arg4);
+    SWV_WGP_U8(arg5);
+    SWV_WGP_U8(arg6);
+    SWV_WGP_U8(arg7);
+    SWV_WGP_S16(s0);
+    SWV_WGP_S16(t0);
+
+    SWV_WGP_S16(x1);
+    SWV_WGP_S16(y0);
+    SWV_WGP_S16(0);
+    SWV_WGP_U8(arg4);
+    SWV_WGP_U8(arg5);
+    SWV_WGP_U8(arg6);
+    SWV_WGP_U8(arg7);
+    SWV_WGP_S16(s1);
+    SWV_WGP_S16(t0);
+
+    SWV_WGP_S16(x1);
+    SWV_WGP_S16(y1);
+    SWV_WGP_S16(0);
+    SWV_WGP_U8(arg4);
+    SWV_WGP_U8(arg5);
+    SWV_WGP_U8(arg6);
+    SWV_WGP_U8(arg7);
+    SWV_WGP_S16(s1);
+    SWV_WGP_S16(t1);
+
+    SWV_WGP_S16(x0);
+    SWV_WGP_S16(y1);
+    SWV_WGP_S16(0);
+    SWV_WGP_U8(arg4);
+    SWV_WGP_U8(arg5);
+    SWV_WGP_U8(arg6);
+    SWV_WGP_U8(arg7);
+    SWV_WGP_S16(s0);
+    SWV_WGP_S16(t1);
+#else
     *(volatile s16 *) 0xCC008000 = x0;
     *(volatile s16 *) 0xCC008000 = y0;
     *(volatile s16 *) 0xCC008000 = 0;
@@ -172,6 +220,7 @@ void IzDbgFont_DrawGlyph(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     *(volatile u8 *) 0xCC008000 = arg7;
     *(volatile s16 *) 0xCC008000 = s0;
     *(volatile s16 *) 0xCC008000 = t1;
+#endif
 }
 
 void IzDbgFont_LoadSheet(s32 arg0) {
@@ -187,6 +236,11 @@ void IzDbgFont_LoadSheet(s32 arg0) {
     GXLoadTexObj(obj, 0);
 }
 
+#ifdef TARGET_PC
+/* SDK prototypes (GXTransform.h / GXTev.h / GXAttr.h; enums are int) */
+void GXLoadPosMtxImm(const void *, u32); void GXSetCurrentMtx(u32); void GXLoadTexMtxImm(const void *, u32, s32);
+void GXSetTevOp(s32, s32); void GXClearVtxDesc(void); void GXSetVtxDesc(s32, s32); void GXSetVtxAttrFmt(s32, s32, s32, s32, u8);
+#endif
 void IzDbgFont_SetupGx(void) {
  M2C_UNK GXSetProjection(u8*,s32); M2C_UNK PSMTXIdentity(); void GXSetZMode(s32,s32,s32); M2C_UNK GXSetNumTexGens(u8); M2C_UNK GXSetNumTevStages(u8); M2C_UNK GXSetNumChans(s32); M2C_UNK GXSetTexCoordGen2(s32,s32,s32,s32,s32,s32); M2C_UNK GXSetTevOrder(s32,s32,s32,s32); M2C_UNK GXSetBlendMode(s32,s32,s32,s32);
  M2C_UNK C_MTXOrtho(u8*,f32,f32,f32,f32,f32,f32);

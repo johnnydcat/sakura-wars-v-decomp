@@ -22,7 +22,11 @@ struct T_fn_8035E924_arg1 { T_fn_8035E924_arg1_MEMBERS };
 
 typedef struct CameraVec4 { f32 x, y, z, w; } CameraVec4;
 
+#ifdef TARGET_PC
+extern volatile u32 __IPCRegs[8]; /* PC: Hollywood IPC registers, emulated by the platform layer */
+#else
 volatile u32 __IPCRegs[8] : 0xCD000000;
+#endif
 
 M2C_UNK HyBase_dtor(void *, s32);
 M2C_UNK GnkDelete(void *);
@@ -32,6 +36,10 @@ void HyBase_Release(s32);
 s32 HyBase_Slot1C(void);
 
 s32 HyBase_Slot18(void *arg0);
+
+#ifdef TARGET_PC
+M2C_UNK HyError(s32, s32);
+#endif
 
 void *HyCamera_ctor(HyCamera *arg0) {
     M2C_UNK HyBase_ctor(void *, s32);
@@ -214,11 +222,19 @@ void HyCamera_AddRoll(HyCamera *arg0, s32 arg1) {
     HyCamera_SetRoll(arg0, arg0->fF0 + arg1);
 }
 
+#ifdef TARGET_PC
+void HyCamera_SetUp(HyCamera *arg0, const void *arg1) {
+    M2C_UNK IzVec_Copy(s32, s32);
+    IzVec_Copy((s32)&arg0->fE0, (s32)arg1);
+    arg0->fF4 = 1;
+}
+#else
 void HyCamera_SetUp(HyCamera *arg0) {
     M2C_UNK IzVec_Copy(s32);
     IzVec_Copy((s32)&arg0->fE0);
     arg0->fF4 = 1;
 }
+#endif
 
 void HyCamera_MovePosition(HyCamera *arg0, T_fn_8035E924_arg1 *arg1) {
     M2C_UNK HyCamera_Translate(HyCamera *, f32, f32, f32, s32, s32);
@@ -297,7 +313,11 @@ void HyCamera_GetViewMatrix(HyCamera *arg0, s32 arg1) {
 
 s32 HyCamera_GetViewMatrixPtr(HyCamera *arg0) {
     M2C_UNK HyCamera_UpdateMatrix();
+#ifdef TARGET_PC
+    HyCamera_UpdateMatrix(arg0);
+#else
     HyCamera_UpdateMatrix();
+#endif
     return (s32)arg0->f90;
 }
 
@@ -307,13 +327,24 @@ s32 HyCamera_ApplyMotion(HyCamera *a, HyCameraMotion *b) {
     M2C_UNK HyCamData_GetTarget(void *, void *);
     M2C_UNK HyCamData_GetUp(void *, void *);
     M2C_UNK HyCamData_GetRot(void *, void *);
+#ifdef TARGET_PC
+    M2C_UNK HyCamMotionData_Eval(void *, void *, f32);
+#else
     M2C_UNK HyCamMotionData_Eval(void *, void *);
+#endif
     f32 sp8[4];
     s32 ret = 0;
 
     if ((a->f4 & 0x20000000) && (b->f4 & 0x20000000)) {
+#ifdef TARGET_PC
+        {
+            f32 frame = HyCameraMotion_GetFrame(b); /* f1 = frame, left for Eval */
+            HyCamMotionData_Eval(a->f3C_cam, &b->f3C, frame);
+        }
+#else
         HyCameraMotion_GetFrame(b);
         HyCamMotionData_Eval(a->f3C_cam, &b->f3C);
+#endif
         HyCamData_GetPos(&a->fC0, a->f3C_cam);
         HyCamData_GetTarget(&a->fD0, a->f3C_cam);
         HyCamData_GetUp(&a->fE0, a->f3C_cam);
@@ -332,7 +363,11 @@ s32 HyCamera_ApplyMotionMatrix(HyCamera *arg0, S8035F118 *arg1) {
     s32 HyCamData_Init(void *, s32);
     M2C_UNK HyCamData_Release(void *);
     M2C_UNK HyCamData_CalcViewMtx(void *, void *);
+#ifdef TARGET_PC
+    M2C_UNK HyCamMotionData_Eval(void *, void *, f32);
+#else
     M2C_UNK HyCamMotionData_Eval(void *, void *);
+#endif
     u8 sp8[0x30];
     u8 sp38[0x60];
     s32 ret = 0;
@@ -345,8 +380,15 @@ s32 HyCamera_ApplyMotionMatrix(HyCamera *arg0, S8035F118 *arg1) {
         }
         arg0->fF4 = 1;
         HyCamera_UpdateMatrix(arg0);
+#ifdef TARGET_PC
+        {
+            f32 frame = HyCameraMotion_GetFrame(arg1); /* f1 = frame, left for Eval */
+            HyCamMotionData_Eval(sp38, arg1->f3C, frame);
+        }
+#else
         HyCameraMotion_GetFrame(arg1);
         HyCamMotionData_Eval(sp38, arg1->f3C);
+#endif
         HyCamData_CalcViewMtx(sp8, sp38);
         HyCamData_Release(sp38);
         p = arg0->f90;
@@ -367,6 +409,9 @@ arg0->fC0=vx;arg0->fC4=vy;arg0->fC8=vz;}
 if(arg2){vx=arg0->fD0;vz=arg0->fD8;vx+=x;vy=arg0->fD4;vz+=z;y=vy+y;
 arg0->fD0=vx;arg0->fD4=y;arg0->fD8=vz;}
 arg0->fF4=1;
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 #pragma scheduling reset
 M2C_UNK HyCamera_TranslateLocal(HyCamera *arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2);

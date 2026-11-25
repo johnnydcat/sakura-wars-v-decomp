@@ -234,7 +234,11 @@ M2C_UNK GnuTextGtpaPrint(s32 arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
+#ifdef TARGET_PC
+void * GnuText_Create(s32 arg0) {
+#else
 void GnuText_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK GnuText_ctor(void *, s32);
     void *temp_r3;
@@ -243,6 +247,9 @@ void GnuText_Create(s32 arg0) {
     if (temp_r3 != 0) {
         GnuText_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 void GnuText_BeginFrame(void) {
@@ -355,7 +362,11 @@ void GnuTexture_Phase2Pre(GnuTexture *arg0) {
     default:
     fail:
         arg0->f44 = -1;
+#ifdef TARGET_PC
+        ((void (*)(void *, void *))GnuTexture_Release)(arg0, 0); /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
         ((void (*)(void *)) GnuTexture_Release)(arg0);
+#endif
         arg0->f4 = (arg0->f4 & 0x7FFFFFFF) | 0x40000000;
         break;
     case 0:
@@ -369,7 +380,12 @@ void GnuTexture_Phase2Pre(GnuTexture *arg0) {
             GnkTagErrorf((s32) arg0, (char *)GnuTextureStrings.s0);
             goto fail;
         }
+#ifdef TARGET_PC
+        T_GnuTexture_Phase2Pre_p *vS800BCA14_p;
+        vS800BCA14_p = (T_GnuTexture_Phase2Pre_p *)p;
+#else
         T_GnuTexture_Phase2Pre_p *vS800BCA14_p = (T_GnuTexture_Phase2Pre_p *)p;
+#endif
         arg0->f40 = vS800BCA14_p->f48;
         arg0->f44++;
         goto state2;
@@ -416,7 +432,7 @@ void GnuTexture_Phase2Pre(GnuTexture *arg0) {
         }
         q = arg0->f38;
         if (q != NULL) {
-            delete q;
+            SWV_VDELETE(q);
             arg0->f38 = 0;
         }
         arg0->f4 = (arg0->f4 & 0x7FFFFFFF) | 0x20000000;
@@ -465,7 +481,7 @@ void *GnuMovie_dtor(GnuMovie *arg0, s32 arg1) {
         arg0->f10 = GnuMovie_vtbl;
         GnuMovie_Stop(arg0);
         if (arg0->f108 != NULL) {
-            delete (arg0->f108);
+            SWV_VDELETE((arg0->f108));
             arg0->f108 = 0;
         }
         GnkTask_dtor(arg0, 0);
@@ -673,7 +689,11 @@ s32 GnuMovie_SetHsl(s32 *arg0, s32 arg1) {
     return 1;
 }
 
+#ifdef TARGET_PC
+void * GnuVibration_Create(s32 arg0) {
+#else
 void GnuVibration_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     s32 GnuVibration_ctor(GnuVibration *, s32);
     extern s32 gGnuVibration;
@@ -684,6 +704,9 @@ void GnuVibration_Create(s32 arg0) {
         var_r3 = (void *) GnuVibration_ctor((GnuVibration *)var_r3, arg0);
     }
     gGnuVibration = (s32) var_r3;
+#ifdef TARGET_PC
+    return (void *)var_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 s32 GnuVibration_ctor(GnuVibration *arg0, s32 arg1) {
@@ -733,11 +756,11 @@ void *GnuVibration_dtor(GnuVibration *arg0, s32 arg1) {
         obj = arg0->f8C;
         arg0->f10 = GnuVibration_vtbl;
         if (obj != NULL) {
-            delete obj;
+            SWV_VDELETE(obj);
             arg0->f8C = 0;
         }
         if (arg0->f94 != NULL) {
-            delete (arg0->f94);
+            SWV_VDELETE((arg0->f94));
             arg0->f94 = 0;
         }
         GnkTask_dtor(arg0, 0);
@@ -830,7 +853,7 @@ M2C_UNK GnuVibration_SetData(T_GnuVibration_SetData_arg0 *arg0, s32 arg1) {
 
     if (arg1 != 0) {
         temp_r31 = *(u32 *) arg1;
-        if (temp_r31 == IzFourCC(0x41534144)) {
+        if (temp_r31 == IzFourCC(SWV_FOURCC(0x41534144))) {
             arg0->f74 = arg1;
         }
     }
@@ -851,9 +874,9 @@ u32 magic;
 BDRecord *record;
 if(arg1) {
 magic=arg1->f0;
-if(magic==IzFourCC(0x41534144)){
+if(magic==IzFourCC(SWV_FOURCC(0x41534144))){
 offset=arg1->f8;
-offset=((offset>>24)|((offset>>8)&0xFF00))|((offset<<24)|((offset<<8)&0xFF0000));
+offset=SWV_SWAP32(offset, ((offset>>24)|((offset>>8)&0xFF00))|((offset<<24)|((offset<<8)&0xFF0000)));
 record=(BDRecord*)((u8 *)arg1+offset);
 arg0->f34=record->a;
 arg0->f36=record->b;
@@ -885,15 +908,15 @@ s32 GnuVibration_PlayIndex(GnuVibration *arg0, u32 arg1) {
         i = 0;
         for (;;) {
             magic = p->f0;
-            if (magic != IzFourCC(0x41534144)) {
+            if (magic != IzFourCC(SWV_FOURCC(0x41534144))) {
                 break;
             }
             if (i != arg1) {
                 b = p->f8;
                 i++;
                 a = p->f4;
-                p = (T_GnuVibration_PlayIndex_p *)(((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000)))
-                            + (((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) + (u32) p));
+                p = (T_GnuVibration_PlayIndex_p *)(SWV_SWAP32(b, ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))))
+                            + (SWV_SWAP32(a, ((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000)))) + (u32) p));
             } else {
                 return GnuVibration_StartPattern(arg0, p);
             }
@@ -931,9 +954,17 @@ void GnuVibration_SetEnable(T_GnuVibration_SetEnable_arg0 *arg0, s32 arg1) {
 }
 
 void GnuVibSetData(s32 arg0) {
+#ifdef TARGET_PC
+    M2C_UNK GnuVibration_SetData(T_GnuVibration_SetData_arg0 *, s32);
+#else
     M2C_UNK GnuVibration_SetData(s32, s32);
+#endif
     extern s32 gGnuVibration;
+#ifdef TARGET_PC
+    GnuVibration_SetData((T_GnuVibration_SetData_arg0 *) gGnuVibration, arg0);
+#else
     GnuVibration_SetData(gGnuVibration, arg0);
+#endif
 }
 
 void GnuVibPlay(s32 arg0) {
@@ -961,11 +992,19 @@ void GnuVibSetEnable(s32 arg0) {
 }
 
 void GnuVibSetPause(s32 arg0) {
+#ifdef TARGET_PC
+    void GnuVibration_SetPause(GnuVibration *, s32);
+#else
     void GnuVibration_SetPause(void *, s32);
+#endif
     extern s32 gGnuVibration;
 
     if (gGnuVibration != 0) {
+#ifdef TARGET_PC
+        GnuVibration_SetPause((GnuVibration *) gGnuVibration, arg0);
+#else
         GnuVibration_SetPause((void *) gGnuVibration, arg0);
+#endif
     }
 }
 
@@ -1215,14 +1254,14 @@ void *GnuChunk_FindById(Obj803EC830 *arg0, u32 arg1, s32 arg2) {
     u32 *pb;
     s32 i;
     u32 *a;
-    a = (u32 *)((u8 *)arg0 + (((((u32)arg0->f14) >> 24) | ((((u32)arg0->f14) >> 8) & 0xFF00)) | ((((u32)arg0->f14) << 24) | ((((u32)arg0->f14) << 8) & 0xFF0000))));
-    b = (u32 *)((u8 *)arg0 + (((((u32)arg0->f18) >> 24) | ((((u32)arg0->f18) >> 8) & 0xFF00)) | ((((u32)arg0->f18) << 24) | ((((u32)arg0->f18) << 8) & 0xFF0000))));
+    a = (u32 *)((u8 *)arg0 + SWV_SWAP32((u32)arg0->f14, (((((u32)arg0->f14) >> 24) | ((((u32)arg0->f14) >> 8) & 0xFF00)) | ((((u32)arg0->f14) << 24) | ((((u32)arg0->f14) << 8) & 0xFF0000)))));
+    b = (u32 *)((u8 *)arg0 + SWV_SWAP32((u32)arg0->f18, (((((u32)arg0->f18) >> 24) | ((((u32)arg0->f18) >> 8) & 0xFF00)) | ((((u32)arg0->f18) << 24) | ((((u32)arg0->f18) << 8) & 0xFF0000)))));
     pa = a;
     pb = b;
-    count = (((((u32)arg0->f10) >> 24) | ((((u32)arg0->f10) >> 8) & 0xFF00)) | ((((u32)arg0->f10) << 24) | ((((u32)arg0->f10) << 8) & 0xFF0000)));
+    count = SWV_SWAP32((u32)arg0->f10, (((((u32)arg0->f10) >> 24) | ((((u32)arg0->f10) >> 8) & 0xFF00)) | ((((u32)arg0->f10) << 24) | ((((u32)arg0->f10) << 8) & 0xFF0000))));
     for (i = 0; i < count; i++) {
-        if ((((*pa >> 24) | ((*pa >> 8) & 0xFF00)) | ((*pa << 24) | ((*pa << 8) & 0xFF0000))) != 0 && arg1 == (((*pb >> 24) | ((*pb >> 8) & 0xFF00)) | ((*pb << 24) | ((*pb << 8) & 0xFF0000)))) {
-            if (!arg2) return (u8 *)arg0 + (((a[i] >> 24) | ((a[i] >> 8) & 0xFF00)) | ((a[i] << 24) | ((a[i] << 8) & 0xFF0000)));
+        if (SWV_SWAP32(*pa, (((*pa >> 24) | ((*pa >> 8) & 0xFF00)) | ((*pa << 24) | ((*pa << 8) & 0xFF0000)))) != 0 && arg1 == SWV_SWAP32(*pb, (((*pb >> 24) | ((*pb >> 8) & 0xFF00)) | ((*pb << 24) | ((*pb << 8) & 0xFF0000))))) {
+            if (!arg2) return (u8 *)arg0 + SWV_SWAP32(a[i], (((a[i] >> 24) | ((a[i] >> 8) & 0xFF00)) | ((a[i] << 24) | ((a[i] << 8) & 0xFF0000))));
             arg2 -= 1;
         }
         pa++;
@@ -1237,16 +1276,19 @@ void *GnuChunk_GetChild(Obj803EC830 *arg0, u32 arg1) {
     u32 off;
 
     x = ((u32)arg0->f10);
-    if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
+    if (arg1 >= SWV_SWAP32(x, (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))))) {
         return NULL;
     }
     x = ((u32)arg0->f14);
-    p = (u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
+    p = (u32 *) ((u8 *) arg0 + SWV_SWAP32(x, (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))));
     x = p[arg1];
     off = x << 24;
     off = __rlwimi(off, x, 8, 8, 15);
     off = __rlwimi(off, x, 24, 16, 23);
     off |= x >> 24;
+#ifdef TARGET_PC
+    off = x; /* PC: the data is little-endian, no swap */
+#endif
     if (off != 0) {
         return (u8 *) arg0 + off;
     }
@@ -1258,20 +1300,20 @@ u32 GnuChunk_GetChildId(GnuMovie *arg0, u32 arg1) {
     u32 *p;
 
     x = ((u32)arg0->f10);
-    if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
+    if (arg1 >= SWV_SWAP32(x, (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))))) {
         return 0;
     }
     x = arg0->f18;
-    p = (u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
+    p = (u32 *) ((u8 *) arg0 + SWV_SWAP32(x, (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))));
     x = p[arg1];
-    return ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    return SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
 }
 
 s32 *GnuChunk_GetNth(s32 *arg0, s32 arg1) {
     s32 *GnuChunk_Next(s32 *);
 
     while (arg0 != NULL) {
-        if (*arg0 == 0x454F4643) {
+        if (*arg0 == SWV_FOURCC(0x454F4643)) {
             break;
         }
         if (arg1 == 0) {
@@ -1293,9 +1335,9 @@ s32 *GnuChunk_Next(s32 *arg0) {
     }
     x = arg0[2];
     y = arg0[1];
-    cur = (s32 *) ((u32) (((y << 24) | ((y << 8) & 0xFF0000) | ((y >> 8) & 0xFF00) | (y >> 24)) + (u8 *) ((u8 *) ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) + (u32) arg0) + 0xF) & ~0xF);
-    while (*cur != 0x454F4643) {
-        if (cur[0] == 0 && (x = cur[1], ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) == 0) && (x = cur[2], ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) == 0)) {
+    cur = (s32 *) ((u32) (SWV_SWAP32(y, ((y << 24) | ((y << 8) & 0xFF0000) | ((y >> 8) & 0xFF00) | (y >> 24))) + (u8 *) ((u8 *) SWV_SWAP32(x, ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24))) + (u32) arg0) + 0xF) & ~0xF);
+    while (*cur != SWV_FOURCC(0x454F4643)) {
+        if (cur[0] == 0 && (x = cur[1], SWV_SWAP32(x, ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24))) == 0) && (x = cur[2], SWV_SWAP32(x, ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24))) == 0)) {
             cur += 4;
         } else {
             return cur;
@@ -1317,10 +1359,13 @@ s32 GnuChunk_CountChildren(s32 *arg0) {
     count = 0;
     x = arg0[1];
     y = arg0[2];
-    len = (x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24);
+    len = SWV_SWAP32(x, (x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24));
     size = ((y << 8) & 0xFF0000) | (y << 24);
     size = (size & ~0xFF00) | ((y >> 8) & 0xFF00);
     size = (size & ~0xFF) | (y >> 24);
+#ifdef TARGET_PC
+    size = y; /* PC: the data is little-endian, no swap */
+#endif
     cur = (u8 *) arg0 + size;
     end = (u8 *) (len + (u32) cur);
     while (cur != NULL && (u32) cur < (u32) end) {

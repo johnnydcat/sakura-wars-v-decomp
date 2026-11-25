@@ -217,7 +217,7 @@ M2C_UNK fn_8006A040(Obj803E7560 *arg0, T_fn_8006A040_arg1 *arg1, T_fn_80069D28_a
     IzMtx_MultVecRot(v18, HyCamera_GetViewMatrixPtr(obj), (u8 *)&arg0->f14);
     switch (IzPadClient_GetDeviceType(arg1)) {
     case 1:
-        if (arg1->f54 & 0x20) {
+        if (SWV_U64_LO(arg1->f54) & 0x20) {
             t = ((f32 (*)(T_fn_8006A040_arg1 *, s32))IzPadClient_GetAxisF)(arg1, 0);
             v[0] = ((f32 (*)(T_fn_8006A040_arg1 *, s32))IzPadClient_GetAxisF)(arg1, 1);
             v[1] = t;

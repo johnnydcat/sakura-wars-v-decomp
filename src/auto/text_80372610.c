@@ -98,7 +98,14 @@ typedef struct T_lbl_8050D8F8 {
 
 #pragma cplusplus on
 #include "cpp/IzBase.hpp"
-struct InitHeap726DC { u8 pad[16]; virtual void destroy(s32); };
+struct InitHeap726DC { u8 pad[16]; 
+#ifdef TARGET_PC
+    void *swv_vt_InitHeap726DC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void destroy(s32 a0) { return SWV_VFN(swv_vt_InitHeap726DC, 0x8, void (*)(void *, s32))((void *)this, a0); }
+#else
+    virtual void destroy(s32);
+#endif
+     };
 
 #pragma cplusplus reset
 
@@ -117,7 +124,11 @@ static T_lbl_8050D530 gHyPerfInfoWork;
 static GfxState gHySystem;
 static T_lbl_8050D8B0 lbl_8050D8B0;
 static T_lbl_8050D8D8 lbl_8050D8D8;
+#ifdef TARGET_PC
+extern "C" { T_lbl_8050D8F8 gHyDisplay; } /* PC: the C regions declare it with C linkage */
+#else
 T_lbl_8050D8F8 gHyDisplay;
+#endif
 #pragma cplusplus reset
 
 /* a model / texture load request: the loader thread sets its done flag */
@@ -183,8 +194,15 @@ void HyTexCapture_ExitSystem(void);
 
 void HyTexCapture_UpdateAll(void);
 
+#ifdef TARGET_PC
+extern u8 HyTexCapture_vtbl[];
+#else
 u8 HyTexCapture_vtbl[];
+#endif
 
+#ifdef TARGET_PC
+#define __cvt_fp2unsigned(x) ((u32)(x))
+#endif
 void *IzMalloc(s32,s32);
 M2C_UNK IzHeap_Alloc(s32,s32,s32);
 
@@ -231,7 +249,11 @@ s32 HySystem_Init(const Cfg726DC *arg0,s32 arg1) {
 M2C_UNK IzMemCopy(void*,void*,s32); M2C_UNK IzMemSet(void*,s32,s32);
 void IzGfx_Init(void*,s32,s32); void HyDescTable_Init(void); s32 fn_8039ADCC(void);
 void IzVideo_SetPreCopyCallback(s32); void IzVideo_SetRetraceCallback(s32); void fn_8039D200(s32,s32);
+#ifdef TARGET_PC
+M2C_UNK IzView_SetMode(s32,void*); M2C_UNK IzView_SetScreenSize(f32,f32);
+#else
 M2C_UNK IzView_SetMode(s32,void*); M2C_UNK IzView_SetScreenSize(void*,f32,f32);
+#endif
 void IzView_SetOffset(f32,f32); M2C_UNK IzView_SetScissor(f32,f32,f32,f32); M2C_UNK IzView_SetNear(f32); M2C_UNK IzView_SetFar(f32);
 M2C_UNK IzView_SetProjection(f32,f32,f32,f32,f32); M2C_UNK IzView_SetViewport(f32,f32,f32,f32); M2C_UNK IzView_Update(void);
 void *GnkNew(s32); void *IzHeap_ctor(void*,s32,s32,s32); s32 HyTexSystem_Create(s32,s32,s32,s32);
@@ -261,26 +283,34 @@ IzView_SetNear(-1.0f);IzView_SetFar(-65535.0f);
 IzView_SetProjection(0.5f*(f32)(u32)arg0->w,0.5f*(f32)(u32)arg0->h,1.0f,1.0f,500.0f);
 IzView_SetViewport(0.0f,0.0f,1.0f,1.0f);IzView_Update();
 if(!HyTex_InitSystem()) { fail1:HyError(4,3);result=0;} else {
-heap=GnkNew(36);if(heap)heap=IzHeap_ctor(heap,state->f7C,state->f80,64);
+heap=PC_CAST(struct InitHeap726DC *)GnkNew(36);if(heap)heap=PC_CAST(struct InitHeap726DC *)IzHeap_ctor(heap,state->f7C,state->f80,64);
 state->f84=heap;
 if(!heap){HyTex_ExitSystem();goto fail1;}
 result=HyTexSystem_Create((s32)heap,arg0->x38,a,b);
-if(!result){heap=state->f84;if(heap){
+if(!result){heap=PC_CAST(struct InitHeap726DC *)state->f84;if(heap){
+#ifdef TARGET_PC
+heap->destroy(1); /* PC: the pragmas would make pc_xform close extern "C" inside this function */
+#else
 #pragma cplusplus on
 heap->destroy(1);
 #pragma cplusplus reset
+#endif
 }state->f84=0;HyTex_ExitSystem();goto fail1;}
 state->f78=1;}
 ok=0;if(result)ok=1;
 if(!HyObjManager_ClearSystem()){fail2:HyError(4,2);result=0;}else{
 if(state->f90>0){
-heap=GnkNew(36);if(heap)heap=IzHeap_ctor(heap,state->f8C,state->f90,64);
+heap=PC_CAST(struct InitHeap726DC *)GnkNew(36);if(heap)heap=PC_CAST(struct InitHeap726DC *)IzHeap_ctor(heap,state->f8C,state->f90,64);
 state->f94=heap;if(!heap){HyObjManager_CheckRemaining();goto fail2;}
 result=HyObjManager_CreateSystem((s32)heap);
-if(!result){heap=state->f94;if(heap){
+if(!result){heap=PC_CAST(struct InitHeap726DC *)state->f94;if(heap){
+#ifdef TARGET_PC
+heap->destroy(1); /* PC: the pragmas would make pc_xform close extern "C" inside this function */
+#else
 #pragma cplusplus on
 heap->destroy(1);
 #pragma cplusplus reset
+#endif
 }state->f94=0;HyObjManager_CheckRemaining();goto fail2;}
 }else{state->f94=0;result=HyObjManager_CreateSystem(0);if(!result){HyObjManager_CheckRemaining();goto fail2;}}
 state->f88=1;}
@@ -312,11 +342,11 @@ if(state->fB0) {HyDbgPrint_ExitSystem();state->fB0=0;}
 HyPrim_ExitSystem();
 if(state->fAC) {HyLight_ExitSystem();state->fAC=0;}
 if(state->fA8) {HyEnv_ExitSystem();state->fA8=0;}
-if(state->f88) {HyObjManager_DestroySystem(); IzBaseV *p=(IzBaseV *)state->f94;if(p){delete p;state->f94=0;}HyObjManager_CheckRemaining();state->f88=0;}
-if(state->f78) {HyTexSystem_Destroy(); IzBaseV *p=(IzBaseV *)state->f84;if(p){delete p;state->f84=0;}HyTex_ExitSystem();state->f78=0;}
+if(state->f88) {HyObjManager_DestroySystem(); IzBaseV *p=(IzBaseV *)state->f94;if(p){SWV_VDELETE(p);state->f94=0;}HyObjManager_CheckRemaining();state->f88=0;}
+if(state->f78) {HyTexSystem_Destroy(); IzBaseV *p=(IzBaseV *)state->f84;if(p){SWV_VDELETE(p);state->f84=0;}HyTex_ExitSystem();state->f78=0;}
 if(state->fB4) state->fB4=0;
 if(state->f68){IzScreenFx_Exit(state->f74);state->f68=0;}
-if(state->f98){IzBaseV *p=(IzBaseV *)state->fA4;if(p){delete p;state->fA4=0;}state->f98=0;}
+if(state->f98){IzBaseV *p=(IzBaseV *)state->fA4;if(p){SWV_VDELETE(p);state->fA4=0;}state->f98=0;}
 IzVideo_SetPreCopyCallback(0);IzVideo_SetRetraceCallback(0);IzGfx_Exit();fn_803A04C4();HyCallback_ExitSystem();HyError_ExitSystem();return 1;
 }
 #pragma cplusplus reset
@@ -464,25 +494,41 @@ s32 HySystem_GetViewMode(void) {
 
 void HySystem_SetScreenWidth(f32 arg0) {
     extern T_lbl_8050D8F8 gHyDisplay;
+#ifdef TARGET_PC
+    M2C_UNK IzView_SetScreenSize(f32, f32);
+#else
     M2C_UNK IzView_SetScreenSize(void *, f32, f32);
+#endif
     M2C_UNK IzView_Update(void);
     f64 d;
 
     gHyDisplay.fC = arg0;
     d = arg0;
+#ifdef TARGET_PC
+    IzView_SetScreenSize(d, gHyDisplay.f10); /* PC: callee reads f1/f2 only; r3 was stale */
+#else
     IzView_SetScreenSize(&gHyDisplay, d, gHyDisplay.f10);
+#endif
     IzView_Update();
 }
 
 void HySystem_SetScreenHeight(f32 arg0) {
     extern T_lbl_8050D8F8 gHyDisplay;
+#ifdef TARGET_PC
+    M2C_UNK IzView_SetScreenSize(f32, f32);
+#else
     M2C_UNK IzView_SetScreenSize(void *, f32, f32);
+#endif
     M2C_UNK IzView_Update(void);
     f64 d;
 
     gHyDisplay.f10 = arg0;
     d = arg0;
+#ifdef TARGET_PC
+    IzView_SetScreenSize(gHyDisplay.fC, d); /* PC: callee reads f1/f2 only; r3 was stale */
+#else
     IzView_SetScreenSize(&gHyDisplay, gHyDisplay.fC, d);
+#endif
     IzView_Update();
 }
 
@@ -520,7 +566,9 @@ f32 IzUtoF(u32);
 M2C_UNK GXGetViewportv(f32*);
 M2C_UNK GXSetViewport(f32,f32,f32,f32,f32,f32);
 M2C_UNK GXSetScissor(s32,s32,s32,s32);
+#ifndef TARGET_PC
 M2C_UNK __cvt_fp2unsigned();
+#endif
 f32 saved[6];
 u32 width,height;
 GfxState *state = &gHySystem;
@@ -549,7 +597,9 @@ extern s32 gHyRenderTexSavedViewMode;
 extern f32 gHyRenderTexSavedWidth;
 extern f32 gHyRenderTexSavedHeight;
 extern f32 gHyRenderTexSavedViewport[6];
+#ifndef TARGET_PC
 M2C_UNK __cvt_fp2unsigned();
+#endif
 M2C_UNK GXSetTexCopySrc(s32,u16,u16,u16);
 M2C_UNK GXSetTexCopyDst(u16,u16,s32,s32);
 M2C_UNK GXCopyTex(s32,s32);
@@ -606,6 +656,11 @@ void HyLoader_QueueTexture(TexLoad *arg0, s32 arg1) {
 
 /* The SDK's OSInitFastCast() (OSFastCast.h, as in the SS decomp, CC0): GQR2-5 for u8/u16/s8/s16 fast casts.
    mtspr of a GQR has no C form; the SDK itself writes it as inline asm. */
+#ifdef TARGET_PC
+/* PC: the GQR2-5 quantiser set-up has no host meaning (paired-single code is rewritten in C) */
+static inline void OSInitFastCast(void) {
+}
+#else
 static inline void OSInitFastCast(void) {
     asm {
         li r3, 4
@@ -622,6 +677,7 @@ static inline void OSInitFastCast(void) {
         mtspr 0x395, r3
     }
 }
+#endif
 void OSSleepTicks(u64);
 s32 HyModel_SetupChunk(ModelLoad **);
 void *HyTexUnit_SetupChunk(TexLoad **);

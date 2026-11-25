@@ -14,7 +14,11 @@ extern s32 lbl_8056FAC0;
 extern void *gIzAfsPartitionList;
 
 extern class StreamTarget;;
+#ifdef TARGET_PC
+typedef swv_ptmf StreamMethod;
+#else
 typedef s32 (StreamTarget::*StreamMethod)();
+#endif
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 
 ;
@@ -388,7 +392,11 @@ M2C_UNK IzPrint(void *fmt, ...) {
     va_list ap;
     char buf[0x200];
 
+#ifdef TARGET_PC
+    __builtin_va_start(ap, fmt);
+#else
     __builtin_va_info(&ap);
+#endif
     vsprintf(buf, fmt, ap);
     IzOutput((s32) buf);
 }
@@ -401,7 +409,11 @@ M2C_UNK IzInfo(void *fmt, ...) {
     char buf[0x200];
 
     if (gIzLog[2] >= 3) {
+#ifdef TARGET_PC
+        __builtin_va_start(ap, fmt);
+#else
         __builtin_va_info(&ap);
+#endif
         vsprintf(buf, fmt, ap);
         IzOutput((s32) buf);
         IzOutput((s32) (lbl_803DA0B8.sD));
@@ -420,7 +432,11 @@ M2C_UNK IzError(void *fmt, ...) {
     if (gIzLog[2] >= 1) {
         sprintf(buf, lbl_803DA0B8.sF, 0);
         IzOutput((s32) (buf + strlen((s32) buf) - 9));
+#ifdef TARGET_PC
+        __builtin_va_start(ap, fmt);
+#else
         __builtin_va_info(&ap);
+#endif
         vsprintf(buf, fmt, ap);
         IzOutput((s32) buf);
         IzOutput((s32) (lbl_803DA0B8.sD));
@@ -439,7 +455,11 @@ M2C_UNK IzWarning(void *fmt, ...) {
     if (gIzLog[2] >= 2) {
         sprintf(buf, lbl_803DA0B8.sF, 0);
         IzOutput((s32) (buf + strlen((s32) buf) - 9));
+#ifdef TARGET_PC
+        __builtin_va_start(ap, fmt);
+#else
         __builtin_va_info(&ap);
+#endif
         vsprintf(buf, fmt, ap);
         IzOutput((s32) buf);
         IzOutput((s32) (lbl_803DA0B8.sD));

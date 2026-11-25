@@ -28,7 +28,7 @@ typedef struct T_MrsBgm_BGMStop_arg0 { T_MrsBgm_BGMStop_arg0_MEMBERS } T_MrsBgm_
 /* pointee structs (pointer analysis, s58) */
 typedef struct { u32 a, b, c; } Ptmf_8008ED1C;
 typedef struct { u32 id; u32 name; Ptmf_8008ED1C fn; } Ent_8008ED1C;
-extern const Ent_8008ED1C MrsBgm_CommandTable[];
+extern SWV_DATA_CONST Ent_8008ED1C MrsBgm_CommandTable[];
 extern u32 lbl_803EA52C[];
 extern u32 lbl_803EA538[];
 extern u32 lbl_803EA548[];
@@ -401,9 +401,9 @@ extern void MrsUnit_PrintStatus();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
-__declspec(section ".data") u32 lbl_803EA488[0x3] = { 0x42474D56, 0x6F6C756D, 0x65000000 };
-__declspec(section ".data") u32 lbl_803EA494[0x3] = { 0x42474D4C, 0x6F616450, 0x6C617900 };
-__declspec(section ".data") const Ent_8008ED1C MrsBgm_CommandTable[7] = {
+__declspec(section ".data") u32 lbl_803EA488[0x3] = { SWV_FOURCC(0x42474D56), SWV_FOURCC(0x6F6C756D), SWV_FOURCC(0x65000000) };
+__declspec(section ".data") u32 lbl_803EA494[0x3] = { SWV_FOURCC(0x42474D4C), SWV_FOURCC(0x6F616450), SWV_FOURCC(0x6C617900) };
+__declspec(section ".data") SWV_DATA_CONST Ent_8008ED1C MrsBgm_CommandTable[7] = {
     { 0x3, (u32)&lbl_8056F368, { 0x0, 0x0, 0x0 } },
     { 0x1201000, (u32)&lbl_8056F370, { 0x0, 0x0, 0x0 } },
     { 0x1201001, (u32)&lbl_8056F378, { 0x0, 0x0, 0x0 } },
@@ -412,10 +412,10 @@ __declspec(section ".data") const Ent_8008ED1C MrsBgm_CommandTable[7] = {
     { 0x1201004, (u32)&lbl_803EA494, { 0x0, 0x0, 0x0 } },
     { 0x0, (u32)&lbl_8056F388, { 0x0, 0x0, 0x0 } }
 };
-__declspec(section ".data") u32 lbl_803EA52C[0x3] = { 0x42474D20, 0x4572726F, 0x72000000 };
-__declspec(section ".data") u32 lbl_803EA538[0x4] = { 0x506C6179, 0x2042474D, 0x20457272, 0x6F720000 };
-__declspec(section ".data") u32 lbl_803EA548[0x4] = { 0x4C6F6164, 0x2042474D, 0x20457272, 0x6F720000 };
-__declspec(section ".data") u32 lbl_803EA558[0x4] = { 0x42474D20, 0x4E6F7420, 0x4C6F6164, 0x65640000 };
+__declspec(section ".data") u32 lbl_803EA52C[0x3] = { SWV_FOURCC(0x42474D20), SWV_FOURCC(0x4572726F), SWV_FOURCC(0x72000000) };
+__declspec(section ".data") u32 lbl_803EA538[0x4] = { SWV_FOURCC(0x506C6179), SWV_FOURCC(0x2042474D), SWV_FOURCC(0x20457272), SWV_FOURCC(0x6F720000) };
+__declspec(section ".data") u32 lbl_803EA548[0x4] = { SWV_FOURCC(0x4C6F6164), SWV_FOURCC(0x2042474D), SWV_FOURCC(0x20457272), SWV_FOURCC(0x6F720000) };
+__declspec(section ".data") u32 lbl_803EA558[0x4] = { SWV_FOURCC(0x42474D20), SWV_FOURCC(0x4E6F7420), SWV_FOURCC(0x4C6F6164), SWV_FOURCC(0x65640000) };
 __declspec(section ".data") u32 MrsBgm_vtbl[0x10] = { 0x0, 0x0, (u32)MrsBgm_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsBgm_SaveHsl, (u32)MrsUnit_PrintStatus };
 static Ptmf_8008ED1C lbl_803EA5A8 = { 0x0, 0xFFFFFFFF, (u32)MrsBgm_loadhsl };
 static Ptmf_8008ED1C lbl_803EA5B4 = { 0x0, 0xFFFFFFFF, (u32)MrsBgm_BGMPlay };

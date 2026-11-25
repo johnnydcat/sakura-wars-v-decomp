@@ -97,8 +97,16 @@ void *SlgMapCollision_dtor(SlgMapCollision *arg0, s32 arg1) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 
+#ifdef TARGET_PC
+s32 SlgMapCollision_Load(SlgMapCollision *arg0, void *arg1) {
+#else
 s32 SlgMapCollision_Load(SlgMapCollision *arg0) {
+#endif
+#ifdef TARGET_PC
+s32 GnuCcol_Setup(void*, void*);
+#else
 s32 GnuCcol_Setup(void*);
+#endif
 s32 GnuCcol_GetShapeAttr(void*,u32);
 s32 GnuCcol_GetShapeWorld(void*,ReqB*,u32,void*);
 void CollCalcBounds(void*,void*);
@@ -113,7 +121,11 @@ u32 offset;
 u32 i;
 s32 size;
 void *p; Field80187714 *entry; SlgCollisionObj *dest; T_lbl_8056FFBC_f50 *world;
+#ifdef TARGET_PC
+if(!GnuCcol_Setup(arg0->f14, arg1) /* PC: r4 = incoming arg1 (chunk) passed through */) return 0;
+#else
 if(!GnuCcol_Setup(arg0->f14)) return 0;
+#endif
 count=arg0->f30;
 size=count*4;
 p=GnkNewArray(size);
@@ -165,7 +177,11 @@ M2C_UNK SlgMapCollision_Release(SlgMapCollision *arg0) {
             arg0->f3C = NULL;
         }
     }
+#ifdef TARGET_PC
+    return (M2C_UNK)(GnuCcol_Clear(arg0->f14)); /* PC: the PPC returned its r3 */
+#else
     GnuCcol_Clear(arg0->f14);
+#endif
 }
 
 VOID SlgMapCollision_Attach(SlgMapCollision *arg0, s32 arg1) {

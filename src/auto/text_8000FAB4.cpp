@@ -16,7 +16,11 @@ typedef struct Str803B3E68 {
     /* 0x0C2 */ u8 padC2[0x6];
 } Str803B3E68;
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803DFC40: first parameter of GnkEnvManager_Clear */
@@ -89,18 +93,41 @@ extern const u32 lbl_803B3E58[4];
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 struct DelObj10 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj10, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj10();
+#endif
 };
 struct VTask {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VTask; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VTask, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VTask, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VTask, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_VTask, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_VTask, 0x18, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_VTask, 0x1C, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_VTask, 0x20, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_VTask, 0x24, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_VTask, 0x28, void (*)(void *))((void *)this); }
+    void v12() { return SWV_VFN(swv_vt_VTask, 0x2C, void (*)(void *))((void *)this); }
+    void v13() { return SWV_VFN(swv_vt_VTask, 0x30, void (*)(void *))((void *)this); }
+    void v14(void *a0) { return SWV_VFN(swv_vt_VTask, 0x34, void (*)(void *, void *))((void *)this, a0); }
+    void v15() { return SWV_VFN(swv_vt_VTask, 0x38, void (*)(void *))((void *)this); }
+    void v16() { return SWV_VFN(swv_vt_VTask, 0x3C, void (*)(void *))((void *)this); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(void *); virtual void v15();
     virtual void v16();
+#endif
 };
 
 void *GnkTask_New(s32);
@@ -407,7 +434,7 @@ DelObj10 *p;
 VTask *q;
 if(arg0) {
 p=(DelObj10 *)arg0->f0;
-if(p) {delete p; arg0->f0=0;}
+if(p) {SWV_VDELETE(p); arg0->f0=0;}
 q=arg0->f4;
 if(q) {q->v03(); arg0->f4=0;}
 q=arg0->f8;

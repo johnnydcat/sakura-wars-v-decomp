@@ -158,7 +158,11 @@ typedef struct T_AdvClick_UpdateAreas_view {
     s32 f48;
 } T_AdvClick_UpdateAreas_view;
 struct PmfClass_V3_1FE4FC;
+#ifdef TARGET_PC
+typedef swv_ptmf V3_1FE4FC; /* {0, -1, fn}: a pointer to member function */
+#else
 typedef void (PmfClass_V3_1FE4FC::*V3_1FE4FC)(); /* {0, -1, fn}: a pointer to member function */
+#endif
 typedef struct { u8 pad[8]; V3_1FE4FC v; } Ent_1FE4FC;
 typedef struct { Ent_1FE4FC entries[5]; u8 pad[0x7C]; } Tbl_1FE4FC;
 /* .sdata2 names of the command table AdvClick_CommandTable (defined with the tables at the end of the file) */
@@ -217,6 +221,21 @@ struct ObjBase {
     u8 pad[0x10];
 };
 struct Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0(s32 a0) { return SWV_VFN(swv_vt_Obj, 0x8, void (*)(void *, s32))((void *)this, a0); }
+    void slot1() { return SWV_VFN(swv_vt_Obj, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Obj, 0x10, void (*)(void *))((void *)this); }
+    void slot3() { return SWV_VFN(swv_vt_Obj, 0x14, void (*)(void *))((void *)this); }
+    void slot4() { return SWV_VFN(swv_vt_Obj, 0x18, void (*)(void *))((void *)this); }
+    void slot5() { return SWV_VFN(swv_vt_Obj, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_Obj, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_Obj, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_Obj, 0x28, void (*)(void *))((void *)this); }
+    void slot9() { return SWV_VFN(swv_vt_Obj, 0x2C, void (*)(void *))((void *)this); }
+    void slot10() { return SWV_VFN(swv_vt_Obj, 0x30, void (*)(void *))((void *)this); }
+    void destroy() { return SWV_VFN(swv_vt_Obj, 0x34, void (*)(void *))((void *)this); }
+#else
     virtual void slot0(s32);
     virtual void slot1();
     virtual void slot2();
@@ -229,6 +248,7 @@ struct Obj : ObjBase {
     virtual void slot9();
     virtual void slot10();
     virtual void destroy();
+#endif
 };
 
 typedef struct Entry801FCCDC {
@@ -244,12 +264,20 @@ typedef struct Table801FCCDC {
 } Table801FCCDC;
 
 void *AdvClickCursor_ctor(AdvClickCursor *arg0, void *arg1) {
+#ifdef TARGET_PC
+    void GnkTask_ctor2(void *, void *);
+#else
     void GnkTask_ctor2(void *);
+#endif
     void IzPadClient_SetDPD(s32, s32, s32);
 
     extern s32 gGnkPads[];
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1);
+#else
     GnkTask_ctor2(arg0);
+#endif
     arg0->f38 = 0.0f;
     arg0->f10 = AdvClickCursor_vtbl;
     arg0->f34 = 0.0f;

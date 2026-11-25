@@ -4,7 +4,11 @@
 #include "cls/SlgUnit.h"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 
 typedef void VOID;
@@ -103,7 +107,7 @@ static inline void *ResChunk85888(GnuGro3 *res, u32 index) {
 }
 extern T_lbl_8056FFBC *gSlgWork;
 
-static inline u32 Swap32_85888(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
+static inline u32 Swap32_85888(u32 x) { return SWV_SWAP32(x, (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))); }
 
 extern T_lbl_8056FF68 *gSlgFlag;
 extern void *gSlgMain;
@@ -130,6 +134,64 @@ struct ActorVt;
 
 struct ActorVt {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_ActorVt; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_ActorVt, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_ActorVt, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_ActorVt, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_ActorVt, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_ActorVt, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_ActorVt, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_ActorVt, 0x20, void (*)(void *))((void *)this); }
+    void v07() { return SWV_VFN(swv_vt_ActorVt, 0x24, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_ActorVt, 0x28, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_ActorVt, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_ActorVt, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_ActorVt, 0x34, void (*)(void *))((void *)this); }
+    void v12() { return SWV_VFN(swv_vt_ActorVt, 0x38, void (*)(void *))((void *)this); }
+    void v13() { return SWV_VFN(swv_vt_ActorVt, 0x3C, void (*)(void *))((void *)this); }
+    void v14() { return SWV_VFN(swv_vt_ActorVt, 0x40, void (*)(void *))((void *)this); }
+    void v15() { return SWV_VFN(swv_vt_ActorVt, 0x44, void (*)(void *))((void *)this); }
+    void v16(s32 a0) { return SWV_VFN(swv_vt_ActorVt, 0x48, void (*)(void *, s32))((void *)this, a0); }
+    s32 v17() { return SWV_VFN(swv_vt_ActorVt, 0x4C, s32 (*)(void *))((void *)this); }
+    void v18(s32 a0) { return SWV_VFN(swv_vt_ActorVt, 0x50, void (*)(void *, s32))((void *)this, a0); }
+    void v19() { return SWV_VFN(swv_vt_ActorVt, 0x54, void (*)(void *))((void *)this); }
+    s32 v20() { return SWV_VFN(swv_vt_ActorVt, 0x58, s32 (*)(void *))((void *)this); }
+    s32 v21() { return SWV_VFN(swv_vt_ActorVt, 0x5C, s32 (*)(void *))((void *)this); }
+    void v22() { return SWV_VFN(swv_vt_ActorVt, 0x60, void (*)(void *))((void *)this); }
+    void v23() { return SWV_VFN(swv_vt_ActorVt, 0x64, void (*)(void *))((void *)this); }
+    s32 v24() { return SWV_VFN(swv_vt_ActorVt, 0x68, s32 (*)(void *))((void *)this); }
+    s32 v25() { return SWV_VFN(swv_vt_ActorVt, 0x6C, s32 (*)(void *))((void *)this); }
+    void v26() { return SWV_VFN(swv_vt_ActorVt, 0x70, void (*)(void *))((void *)this); }
+    void v27() { return SWV_VFN(swv_vt_ActorVt, 0x74, void (*)(void *))((void *)this); }
+    void v28() { return SWV_VFN(swv_vt_ActorVt, 0x78, void (*)(void *))((void *)this); }
+    void v29() { return SWV_VFN(swv_vt_ActorVt, 0x7C, void (*)(void *))((void *)this); }
+    void v30() { return SWV_VFN(swv_vt_ActorVt, 0x80, void (*)(void *))((void *)this); }
+    s32 v31() { return SWV_VFN(swv_vt_ActorVt, 0x84, s32 (*)(void *))((void *)this); }
+    void v32() { return SWV_VFN(swv_vt_ActorVt, 0x88, void (*)(void *))((void *)this); }
+    s32 v33() { return SWV_VFN(swv_vt_ActorVt, 0x8C, s32 (*)(void *))((void *)this); }
+    s32 v34(s32 a0, s32 a1, s32 a2) { return SWV_VFN(swv_vt_ActorVt, 0x90, s32 (*)(void *, s32, s32, s32))((void *)this, a0, a1, a2); }
+    s32 v35(s32 a0, s32 a1) { return SWV_VFN(swv_vt_ActorVt, 0x94, s32 (*)(void *, s32, s32))((void *)this, a0, a1); }
+    s32 v36() { return SWV_VFN(swv_vt_ActorVt, 0x98, s32 (*)(void *))((void *)this); }
+    s32 v37(s32 a0, s32 a1, s32 a2) { return SWV_VFN(swv_vt_ActorVt, 0x9C, s32 (*)(void *, s32, s32, s32))((void *)this, a0, a1, a2); }
+    s32 v38(s32 a0, s32 a1, s32 a2) { return SWV_VFN(swv_vt_ActorVt, 0xA0, s32 (*)(void *, s32, s32, s32))((void *)this, a0, a1, a2); }
+    s32 v39() { return SWV_VFN(swv_vt_ActorVt, 0xA4, s32 (*)(void *))((void *)this); }
+    void v40() { return SWV_VFN(swv_vt_ActorVt, 0xA8, void (*)(void *))((void *)this); }
+    void *v41() { return SWV_VFN(swv_vt_ActorVt, 0xAC, void * (*)(void *))((void *)this); }
+    void v42() { return SWV_VFN(swv_vt_ActorVt, 0xB0, void (*)(void *))((void *)this); }
+    s32 v43(void *a0) { return SWV_VFN(swv_vt_ActorVt, 0xB4, s32 (*)(void *, void *))((void *)this, a0); }
+    void v44(s32 a0, s32 a1, s32 a2) { return SWV_VFN(swv_vt_ActorVt, 0xB8, void (*)(void *, s32, s32, s32))((void *)this, a0, a1, a2); }
+    void v45(s32 a0) { return SWV_VFN(swv_vt_ActorVt, 0xBC, void (*)(void *, s32))((void *)this, a0); }
+    void v46() { return SWV_VFN(swv_vt_ActorVt, 0xC0, void (*)(void *))((void *)this); }
+    void v47() { return SWV_VFN(swv_vt_ActorVt, 0xC4, void (*)(void *))((void *)this); }
+    void v48() { return SWV_VFN(swv_vt_ActorVt, 0xC8, void (*)(void *))((void *)this); }
+    void v49() { return SWV_VFN(swv_vt_ActorVt, 0xCC, void (*)(void *))((void *)this); }
+    void v50() { return SWV_VFN(swv_vt_ActorVt, 0xD0, void (*)(void *))((void *)this); }
+    s32 v51(void *a0) { return SWV_VFN(swv_vt_ActorVt, 0xD4, s32 (*)(void *, void *))((void *)this, a0); }
+    s32 v52(void *a0) { return SWV_VFN(swv_vt_ActorVt, 0xD8, s32 (*)(void *, void *))((void *)this, a0); }
+    s32 v53(void *a0) { return SWV_VFN(swv_vt_ActorVt, 0xDC, s32 (*)(void *, void *))((void *)this, a0); }
+    s32 v54(void *a0) { return SWV_VFN(swv_vt_ActorVt, 0xE0, s32 (*)(void *, void *))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
@@ -149,15 +211,27 @@ struct ActorVt {
     virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
     virtual void v50(); virtual s32 v51(void *arg);
     virtual s32 v52(void *arg); virtual s32 v53(void *arg); virtual s32 v54(void *arg);
+#endif
 };
 
 
 struct ClipObj {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_ClipObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_ClipObj, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_ClipObj, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_ClipObj, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_ClipObj, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_ClipObj, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_ClipObj, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_ClipObj, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02();
     virtual void v03(s32 arg0, s32 arg1);
     virtual void v04(); virtual void v05();
     virtual void v06(s32 arg0);
+#endif
 };
 
 s32 IzFtoI(f32);
@@ -168,11 +242,21 @@ struct ObjBase {
 };
 
 struct DelObj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj();
+#endif
 };
 
 struct ListObj {
+#ifdef TARGET_PC
+    void *swv_vt_ListObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_ListObj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~ListObj();
+#endif
 };
 
 struct ObjBase4 {
@@ -180,7 +264,12 @@ struct ObjBase4 {
 };
 
 struct DelObj4 : ObjBase4 {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 M2C_UNK GnkPrintf(const char *, ...);
@@ -545,12 +634,20 @@ s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
         AbkLoadResource(arg0->f60, (s32)c, 0);
     }
     arg0->f5C = AbkData_GetChunkCount(((void*)arg0->f60));
+#ifdef TARGET_PC
+    arg0->f54 = (s32 *)(p = (Obj803EC830 *)GnkNewArray(arg0->f5C * 4));
+#else
     arg0->f54 = (s32 *)p = (s32 *)GnkNewArray(arg0->f5C * 4);
+#endif
     if (p == NULL) {
         goto fail;
     }
     IzMemSet(p, 0, arg0->f5C * 4);
+#ifdef TARGET_PC
+    arg0->f58 = (u32 *)(p = (Obj803EC830 *)GnkNewArray(arg0->f5C * 4));
+#else
     arg0->f58 = (u32 *)p = (u32 *)GnkNewArray(arg0->f5C * 4);
+#endif
     if (p == NULL) {
         goto fail;
     }
@@ -564,7 +661,11 @@ s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
         c2 = (Obj803EC830 *)res->f5C[2];
     }
     if (c2 != NULL && (arg0->fD0 = Swap32_85888(((u32)c2->f10))) != 0) {
+#ifdef TARGET_PC
+        arg0->fD4 = (HyModel **)(p = (Obj803EC830 *)GnkNewArray(arg0->fD0 * 4));
+#else
         arg0->fD4 = (HyModel **)p = (HyModel **)GnkNewArray(arg0->fD0 * 4);
+#endif
         if (p == NULL) {
             goto fail;
         }
@@ -595,7 +696,11 @@ s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
         }
         IzMemCopy((s32)p, (s32)c, size);
         if ((arg0->fDC = Swap32_85888(((u32)arg0->fE4->f10))) != 0) {
+#ifdef TARGET_PC
+            arg0->fE0 = (void **)(p = (Obj803EC830 *)GnkNewArray(arg0->fDC * 4));
+#else
             arg0->fE0 = (void **)p = (void **)GnkNewArray(arg0->fDC * 4);
+#endif
             if (p == NULL) {
                 goto fail;
             }
@@ -626,7 +731,11 @@ s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
         c4 = (Obj803EC830 *)res->f5C[4];
     }
     if (c4 != NULL && (arg0->fEC = Swap32_85888(((u32)c4->f10))) != 0) {
+#ifdef TARGET_PC
+        arg0->fF0 = (void **)(p = (Obj803EC830 *)GnkNewArray(arg0->fEC * 4));
+#else
         arg0->fF0 = (void **)p = (void **)GnkNewArray(arg0->fEC * 4);
+#endif
         if (p == NULL) {
             goto fail;
         }
@@ -669,7 +778,11 @@ s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
 
     arg0->f80 = gSlgWork->f50->f3C_u;
     if (arg0->f80 != 0) {
+#ifdef TARGET_PC
+        arg0->f84 = (void **)(p = (Obj803EC830 *)GnkNewArray(arg0->f80 * 4));
+#else
         arg0->f84 = (void **)p = (void **)GnkNewArray(arg0->f80 * 4);
+#endif
         if (p == NULL) {
             goto fail;
         }
@@ -764,12 +877,12 @@ void SlgMapSys_Release(s32 arg0) {
  if((a0->f54)) {GnkDeleteArray((a0->f54));a0->f54 = 0;}
  if((a0->f58)) {GnkDeleteArray((a0->f58));a0->f58 = 0;}
  if((a0->f60)) {
-  delete (DelObj4*)a0->f60;
+  SWV_VDELETE((DelObj4*)a0->f60);
   a0->f60 = 0;
  }
  a0->f5C = 0;
  if(a0->f48->f0) {
-  delete (DelObj*)a0->f48->f0;
+  SWV_VDELETE((DelObj*)a0->f48->f0);
   a0->f48->f0=0;
  }
  if(a0->f84) {
@@ -797,7 +910,7 @@ void SlgMapSys_Release(s32 arg0) {
   for(i=0;i<a0->fDC;i++) {
    p=(ActorSpawnVt *)a0->fE0[i];
    if(p) {
-    delete (ListObj*)p;
+    SWV_VDELETE((ListObj*)p);
     a0->fE0[i]=0;
    }
   }
@@ -1036,7 +1149,7 @@ void SlgMapSys_ReleaseParts(SlgMapSys *arg0) {
         for (i = 0; i < arg0->f5C; i++) {
             obj = ((DelObj4**)arg0->f54)[i];
             if (obj != NULL) {
-                delete obj;
+                SWV_VDELETE(obj);
                 arg0->f54[i] = zero;
             }
         }
@@ -1049,7 +1162,11 @@ void SlgMapSys_ReleaseParts(SlgMapSys *arg0) {
 
 void SlgMapSys_CreateParts(SlgMapSys *arg0) {
     void SlgMapSys_ReleaseParts(SlgMapSys *);
+#ifdef TARGET_PC
+    void SlgMapSys_CreateKind0Parts(s32);
+#else
     M2C_UNK SlgMapSys_CreateKind0Parts(void *);
+#endif
     M2C_UNK AbkData_HasChunk(s32, u32);
     s32 AbkNew(M2C_UNK);
     M2C_UNK AbkPlayer_ctor(void *, f32);
@@ -1084,7 +1201,11 @@ void SlgMapSys_CreateParts(SlgMapSys *arg0) {
                     }
                 }
             }
+#ifdef TARGET_PC
+            SlgMapSys_CreateKind0Parts((s32)arg0);
+#else
             SlgMapSys_CreateKind0Parts(arg0);
+#endif
         }
     }
 }
@@ -1100,7 +1221,7 @@ void SlgMapSys_ReleaseKind0Parts(SlgMapSys *arg0) {
             if ((arg0->f58[i] >> 24) == 0) {
                 obj = ((DelObj4**)arg0->f54)[i];
                 if (obj != NULL) {
-                    delete obj;
+                    SWV_VDELETE(obj);
                     arg0->f54[i] = zero;
                 }
             }
@@ -1158,7 +1279,7 @@ void SlgMapSys_ReleaseKind4Parts(SlgMapSys *arg0) {
             if ((arg0->f58[i] >> 24) == 4) {
                 obj = ((DelObj4**)arg0->f54)[i];
                 if (obj != NULL) {
-                    delete obj;
+                    SWV_VDELETE(obj);
                     arg0->f54[i] = zero;
                 }
             }
@@ -1171,7 +1292,11 @@ typedef struct V_fn_80186CA0_arg0 {
     s32 fBC;
 } V_fn_80186CA0_arg0;
 void SlgMapSys_CreateKind4Parts(V_fn_80186CA0_arg0 *arg0) { SlgMapSys *self = (SlgMapSys *)arg0;
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+    typedef struct { u32 lo : 8; u32 pad : 8; u32 b : 8; u32 kind : 8; } Ent;
+#else
     typedef struct { u32 kind : 8; u32 b : 8; u32 pad : 8; u32 lo : 8; } Ent;
+#endif
     void SlgMapSys_ReleaseKind4Parts(SlgMapSys *);
     s32 AbkData_HasChunk(s32, u32);
     s32 AbkNew(s32);
@@ -1222,7 +1347,7 @@ void SlgMapSys_ReleaseFieldPart(SlgMapSys *arg0) {
             if ((arg0->f58[i] >> 24) == 0xA) {
                 obj = ((DelObj4**)arg0->f54)[i];
                 if (obj != NULL) {
-                    delete obj;
+                    SWV_VDELETE(obj);
                     arg0->f54[i] = zero;
                 }
             }

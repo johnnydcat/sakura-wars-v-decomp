@@ -4,7 +4,11 @@
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T_MrsEffResInfo_ctor_arg0: first parameter of MrsEffResInfo_ctor */
@@ -187,10 +191,18 @@ struct Obj4Base {
     u8 pad[0x4];
 };
 struct Obj4 : Obj4Base {
+#ifdef TARGET_PC
+    void *swv_vt_Obj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Obj4, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_Obj4, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Obj4, 0x10, void (*)(void *))((void *)this); }
+    void set(s32 a0, s32 a1) { return SWV_VFN(swv_vt_Obj4, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+#else
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
     virtual void set(s32, s32);
+#endif
 };
 M2C_UNK GnkDelete(void *);
 M2C_UNK GnkTagErrorf(void *, M2C_UNK *, ...);
@@ -692,7 +704,7 @@ void *MrsEffInfo_dtor(void *arg0, s32 arg1) {
         temp_r3 = *(GnkTaskV **)arg0;
         temp_cr0_eq = temp_r3 == NULL;
         if (temp_cr0_eq == 0) {
-            delete temp_r3;
+            SWV_VDELETE(temp_r3);
             *(void **)arg0 = NULL;
         }
         if (arg1 > 0) {

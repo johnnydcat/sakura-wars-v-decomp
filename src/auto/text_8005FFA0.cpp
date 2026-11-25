@@ -65,7 +65,7 @@ extern s32 gAbkWorkHeap;
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
@@ -139,7 +139,11 @@ void *AbkAction303_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction303_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction303_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction303_ctor(AbkAction303 *, void *, M2C_UNK, M2C_UNK);
     AbkAction303 *ptr;
 
@@ -147,6 +151,9 @@ void AbkAction303_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction303_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction303_GetType(void) {
@@ -154,7 +161,11 @@ s32 AbkAction303_GetType(void) {
 }
 
 void AbkAction303_CalcUpdate(AbkAction303 *arg0) {
+#ifdef TARGET_PC
+    void fn_8036B2B4(s32, s32, f32, f32);
+#else
     M2C_UNK fn_8036B2B4(s32, s32, u32, f32, f32, f32);
+#endif
     M2C_UNK fn_8036B2EC(s32, s32, f32 *, f32 *, u32);
     f32 spC;
     f32 sp8;
@@ -173,7 +184,7 @@ void AbkAction303_CalcUpdate(AbkAction303 *arg0) {
     temp_r6 = arg0->f28;
     if ((s32) temp_r6->f2C == 8) {
         temp_r5 = arg0->f2C->f0;
-        if ((__rlwimi((temp_r5 >> 8) & 0xFF00, temp_r5, 8, 24, 31) | (__rlwimi((temp_r5 << 8) & 0xFF0000, temp_r5, 24, 0, 7))) != 0) {
+        if ((SWV_SWAP32(temp_r5, __rlwimi((temp_r5 >> 8) & 0xFF00, temp_r5, 8, 24, 31) | (__rlwimi((temp_r5 << 8) & 0xFF0000, temp_r5, 24, 0, 7)))) != 0) {
             temp_r6->f3C = (f32) (temp_r6->f3C + arg0->f30);
             temp_r4 = arg0->f28;
             temp_r4->f40 = (f32) (temp_r4->f40 + arg0->f34);
@@ -195,9 +206,13 @@ void AbkAction303_CalcUpdate(AbkAction303 *arg0) {
     temp_r0 = temp_r6->f20;
     if (temp_r0 != 0) {
         temp_r7 = arg0->f2C->f4;
-        fn_8036B2EC(temp_r0, __rlwimi((temp_r7 >> 8) & 0xFF00, temp_r7, 8, 24, 31) | (__rlwimi((temp_r7 << 8) & 0xFF0000, temp_r7, 24, 0, 7)), &spC, &sp8, temp_r7);
+        fn_8036B2EC(temp_r0, SWV_SWAP32(temp_r7, __rlwimi((temp_r7 >> 8) & 0xFF00, temp_r7, 8, 24, 31) | (__rlwimi((temp_r7 << 8) & 0xFF0000, temp_r7, 24, 0, 7))), &spC, &sp8, temp_r7);
         temp_r5_2 = arg0->f2C->f4;
-        fn_8036B2B4((arg0->f28)->f20, __rlwimi((temp_r5_2 >> 8) & 0xFF00, temp_r5_2, 8, 24, 31) | (__rlwimi((temp_r5_2 << 8) & 0xFF0000, temp_r5_2, 24, 0, 7)), temp_r5_2, spC + arg0->f30, sp8 + arg0->f34, spC);
+#ifdef TARGET_PC
+        fn_8036B2B4((arg0->f28)->f20, SWV_SWAP32(temp_r5_2, __rlwimi((temp_r5_2 >> 8) & 0xFF00, temp_r5_2, 8, 24, 31) | (__rlwimi((temp_r5_2 << 8) & 0xFF0000, temp_r5_2, 24, 0, 7))), spC + arg0->f30, sp8 + arg0->f34); /* PC: callee reads r3,r4,f1,f2 only */
+#else
+        fn_8036B2B4((arg0->f28)->f20, SWV_SWAP32(temp_r5_2, __rlwimi((temp_r5_2 >> 8) & 0xFF00, temp_r5_2, 8, 24, 31) | (__rlwimi((temp_r5_2 << 8) & 0xFF0000, temp_r5_2, 24, 0, 7))), temp_r5_2, spC + arg0->f30, sp8 + arg0->f34, spC);
+#endif
     }
 }
 
@@ -243,7 +258,11 @@ void *AbkAction621_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction621_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction621_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction621_ctor(AbkAction621 *, void *, M2C_UNK, M2C_UNK);
     AbkAction621 *ptr;
 
@@ -251,6 +270,9 @@ void AbkAction621_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction621_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction621_GetType(void) {

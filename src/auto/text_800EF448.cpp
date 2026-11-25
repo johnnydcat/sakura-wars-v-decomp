@@ -161,15 +161,25 @@ s32 SlgUnitDoukoku1Custom1_dtor(SlgUnit *arg0, s32 arg1);
 s32 SlgUnitDoukoku1Custom1StateDestroy_dtor(SlgUnitDoukoku1Custom1StateDestroy *arg0, s32 arg1);
 void *SlgUnitDoukoku1Custom1Thinker_dtor(SlgUnitDoukoku1Custom1Thinker *arg0, s32 arg1);
 void SlgUnitDoukoku1Custom1_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnit_OnMessageThunk(s32 arg0, s32 arg1);
+void SlgUnit_BroadcastMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnit_OnMessageThunk(s32 arg0);
 void SlgUnit_BroadcastMessageThunk(s32 arg0);
+#endif
 void SlgUnitDoukoku1Custom1StateDestroy_dtorThunk(s32 arg0, s32 arg1);
 void SlgThinkDoukoku1Custom1_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitDoukoku1Custom1Thinker_dtorThunk(s32 arg0, s32 arg1);
 M2C_UNK SlgUnit_Kill(s32);
 M2C_UNK SlgUnit_SlotB0(void *);
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_OnMessage(s32, s32);
+M2C_UNK SlgUnit_BroadcastMessage(s32, s32);
+#else
 M2C_UNK SlgUnit_OnMessage(s32);
 M2C_UNK SlgUnit_BroadcastMessage(s32);
+#endif
 M2C_UNK IzTask_Phase2Pre(void *);
 extern void SlgUnitStateDestroy_Kill();
 extern void SlgUnitStateDestroy_Slot4C();
@@ -267,7 +277,11 @@ typedef struct {
     f32 w;
 } Vec4;
 
+#ifdef TARGET_PC
+void * LdEbg_Create(s32 arg0) {
+#else
 void LdEbg_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK LdEbg_ctor(void *, s32);
     void *temp_r3;
@@ -276,9 +290,16 @@ void LdEbg_Create(s32 arg0) {
     if (temp_r3 != 0) {
         LdEbg_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * LdPhotoViewer_Create(s32 arg0) {
+#else
 void LdPhotoViewer_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK LdPhotoViewer_ctor(void *, s32);
     void *temp_r3;
@@ -287,9 +308,16 @@ void LdPhotoViewer_Create(s32 arg0) {
     if (temp_r3 != 0) {
         LdPhotoViewer_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * LdBromideViewer_Create(s32 arg0) {
+#else
 void LdBromideViewer_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK LdBromideViewer_ctor(void *, s32);
     void *temp_r3;
@@ -298,9 +326,16 @@ void LdBromideViewer_Create(s32 arg0) {
     if (temp_r3 != 0) {
         LdBromideViewer_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * LdSoundViewer_Create(s32 arg0) {
+#else
 void LdSoundViewer_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK LdSoundViewer_ctor(void *, s32);
     void *temp_r3;
@@ -309,9 +344,16 @@ void LdSoundViewer_Create(s32 arg0) {
     if (temp_r3 != 0) {
         LdSoundViewer_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * LdMovieViewer_Create(s32 arg0) {
+#else
 void LdMovieViewer_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK LdMovieViewer_ctor(void *, s32);
     void *temp_r3;
@@ -320,9 +362,16 @@ void LdMovieViewer_Create(s32 arg0) {
     if (temp_r3 != 0) {
         LdMovieViewer_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * LdPotMenu_Create(s32 arg0) {
+#else
 void LdPotMenu_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK LdPotMenu_ctor(void *, s32);
     void *obj;
@@ -331,6 +380,9 @@ void LdPotMenu_Create(s32 arg0) {
     if (obj != NULL) {
         LdPotMenu_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 s32 LdCreateViewer(void *arg0, s32 arg1) {
@@ -349,7 +401,11 @@ s32 LdCreateViewer(void *arg0, s32 arg1) {
     return 0;
 }
 
+#ifdef TARGET_PC
+void * SlgUnitDoukoku1Custom1_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitDoukoku1Custom1_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitDoukoku1Custom1_ctor(struct SlgUnit *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4);
     void *GnkTask_New(s32);
     SlgUnit *temp_r3;
@@ -358,12 +414,21 @@ void SlgUnitDoukoku1Custom1_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitDoukoku1Custom1_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void *SlgUnitDoukoku1Custom1_ctor(SlgUnit *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+
+    SlgUnit_ctor(arg0, (s32)unused1, unused2, unused3, (void *)unused4); /* PC: r4-r7 passed through per asm */
+#else
     M2C_UNK SlgUnit_ctor(void *a);
 
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitDoukoku1Custom1_vtbl);
     arg0->f34 = &SlgUnitDoukoku1Custom1_vtbl[14];
     arg0->f4CC = 0;
@@ -574,7 +639,11 @@ obj->m801C01AC();
                                     }
                                     temp_r29 = arg0->f4D4;
                                     projection=SlgMapSys_GetFieldGrid((void*)var_r3_3, temp_r29->f454);
+#ifdef TARGET_PC
+                                    ((s32 (*)(s32,void*,s32,void*,s32,s32,s32,s32,s32,s32,f32))SlgGrid_FindFreePos)(projection,vec, temp_r29->f238 + 0x294, arg0->fBC, 0, 0, 0, 0, 0, 0 /* arg6..arg9 unused by callee */, 1.10000002f);
+#else
                                     ((s32 (*)(s32,void*,s32,void*,s32,s32,f32))SlgGrid_FindFreePos)(projection,vec, temp_r29->f238 + 0x294, arg0->fBC, 0, 0, 1.10000002f);
+#endif
                                     temp_r3_5 = arg0->f4D4;
                                     temp_r3_5->fBC = vec[0];
                                     temp_r3_5->fC0 = vec[1];
@@ -806,21 +875,37 @@ void SlgMsgNode_OnMessage(void) {
 }
 
 s32 SlgUnitDoukoku1Custom1Thinker_GetThinkCost(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgThinkCtrl_GetThinkCost(s32, s32);
+#else
     M2C_UNK SlgThinkCtrl_GetThinkCost();
+#endif
 
     if (arg1 == 0xA) {
         return 1;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_GetThinkCost(arg0, arg1); /* PC: tail call, r3/r4 passed through */
+#else
     return SlgThinkCtrl_GetThinkCost();
+#endif
 }
 
 s32 SlgUnitDoukoku1Custom1Thinker_IsThinkEnabled(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgThinkCtrl_IsThinkEnabled(s32, s32);
+#else
     M2C_UNK SlgThinkCtrl_IsThinkEnabled();
+#endif
 
     if (arg1 == 0xA) {
         return 1;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_IsThinkEnabled(arg0, arg1); /* PC: tail call, r3/r4 passed through */
+#else
     return SlgThinkCtrl_IsThinkEnabled();
+#endif
 }
 
 s32 SlgUnitDoukoku1Custom1Thinker_CreateThink(SlgUnitDoukoku1Custom1Thinker *arg0, s32 arg1) {
@@ -928,6 +1013,18 @@ void SlgUnitDoukoku1Custom1_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitDoukoku1Custom1_dtor((SlgUnit *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+/* PC: r4 (message) passes through the thunks */
+void SlgUnit_OnMessageThunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgUnit_OnMessage(s32, s32);
+    SlgUnit_OnMessage(arg0 - 0x34, arg1);
+}
+
+void SlgUnit_BroadcastMessageThunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgUnit_BroadcastMessage(s32, s32);
+    SlgUnit_BroadcastMessage(arg0 - 0x34, arg1);
+}
+#else
 void SlgUnit_OnMessageThunk(s32 arg0) {
     M2C_UNK SlgUnit_OnMessage(s32);
     SlgUnit_OnMessage(arg0 - 0x34);
@@ -937,6 +1034,7 @@ void SlgUnit_BroadcastMessageThunk(s32 arg0) {
     M2C_UNK SlgUnit_BroadcastMessage(s32);
     SlgUnit_BroadcastMessage(arg0 - 0x34);
 }
+#endif
 
 void SlgUnitDoukoku1Custom1StateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitDoukoku1Custom1StateDestroy_dtor(SlgUnitDoukoku1Custom1StateDestroy *, s32);
@@ -953,7 +1051,11 @@ void SlgUnitDoukoku1Custom1Thinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitDoukoku1Custom1Thinker_dtor((SlgUnitDoukoku1Custom1Thinker *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitDoukokuA_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitDoukokuA_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitDoukokuA_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -962,11 +1064,18 @@ void SlgUnitDoukokuA_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitDoukokuA_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitDoukokuA_ctor(void *arg0);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 /* The actor's placement tail: keep the previous rotation, zero the offset and
    mark the transform dirty. */

@@ -4,7 +4,11 @@
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T80082A98_temp_r3: object behind MrsBody_Phase2Pre:temp_r3 (inferred from its accesses, s51) */
@@ -32,7 +36,7 @@ void *MrsBody_ctor(MrsBody *arg0, M2C_UNK arg1) {
     void MrsBody_Clear(MrsBody *);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
     extern u32 MrsBody_vtbl[0x10];
-    extern const u32 MrsBody_CommandTable[0x14];
+    extern SWV_DATA_CONST u32 MrsBody_CommandTable[0x14];
 
     MrsLayer_ctor(arg0, arg1, 0x10C);
     arg0->f10 = MrsBody_vtbl;
@@ -69,7 +73,7 @@ void *MrsBody_dtor(MrsBody *arg0, s32 arg1) {
 #pragma push
 void MrsBody_Release(MrsBody *arg0) {
 GnkTaskV *child=((GnkTaskV *)arg0->fB8);
-if(child) { delete child; arg0->fB8=(s32)NULL; }
+if(child) { SWV_VDELETE(child); arg0->fB8=(s32)NULL; }
 }
 #pragma pop
 
@@ -180,7 +184,7 @@ extern void MrsUnit_PrintStatus();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
-extern __declspec(section ".data") const u32 MrsBody_CommandTable[0x14] = { 0x1, (u32)&lbl_8056F220, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_8056F228, 0x0, 0x0, 0x0, 0x10B1001, (u32)&lbl_8056F230, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_8056F238, 0x0, 0x0, 0x0 };
+extern __declspec(section ".data") SWV_DATA_CONST u32 MrsBody_CommandTable[0x14] = { 0x1, (u32)&lbl_8056F220, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_8056F228, 0x0, 0x0, 0x0, 0x10B1001, (u32)&lbl_8056F230, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_8056F238, 0x0, 0x0, 0x0 };
 __declspec(section ".data") u32 MrsBody_vtbl[0x10] = { 0x0, 0x0, (u32)((void (*)())MrsBody_dtor), (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)MrsBody_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsUnit_SaveHsl, (u32)MrsUnit_PrintStatus };
 static Ptmf_80082C7C lbl_803E9228 = { 0x0, 0xFFFFFFFF, (u32)MrsBody_start };
 static Ptmf_80082C7C lbl_803E9234 = { 0x0, 0xFFFFFFFF, (u32)MrsBody_stop };

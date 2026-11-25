@@ -107,9 +107,17 @@ typedef struct T_fn_800FE38C_arg0 {
     char f34;
 } T_fn_800FE38C_arg0;
 s32 SlgUnitGaran1002StateDestroy_dtor(T_fn_800FE38C_arg0 *arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitGaran1002_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitGaran1002_dtorThunk(s32 arg0);
+#endif
 void SlgUnitGaran1002StateAtkNormal_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitGaran1002StateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitGaran1002StateAtkNormal_OnMessageThunk(s32 arg0);
+#endif
 void SlgUnitGaran1002StateDestroy_dtorThunk(s32 arg0, s32 arg1);
 M2C_UNK SlgUnitStateAtkNormal_Kill();
 M2C_UNK SlgUnitStateAtkNormal_Slot4C(void *);
@@ -224,12 +232,23 @@ typedef struct {
     f32 w;
 } Vec4;
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
+#ifdef TARGET_PC
+void *SlgUnitGaran1002_ctor(SlgUnitGaran1002 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3..r7 forwarded */
+#else
 void *SlgUnitGaran1002_ctor(SlgUnitGaran1002 *arg0) {
     M2C_UNK SlgUnit_ctor(void *);
 
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitGaran1002_vtbl);
     arg0->f34 = &SlgUnitGaran1002_vtbl[14];
     arg0->f4CC = -1;
@@ -248,7 +267,11 @@ typedef struct T_fn_800FDA28_arg0 {
 s32 SlgUnitGaran1002_CreateState(SlgUnitGaran1002 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
     void *SlgUnitGaran1002StateAtkNormal_ctor();
+#ifdef TARGET_PC
+    void *SlgUnitGaran1002StateDestroy_ctor(SlgUnitGaran1002StateDestroy *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4);
+#else
     void *SlgUnitGaran1002StateDestroy_ctor();
+#endif
     extern T_lbl_8056FFBC *gSlgWork;
     s32 temp_r6;
     s32 var_r3;
@@ -321,12 +344,21 @@ s32 SlgUnitGaran1002_CreateState(SlgUnitGaran1002 *arg0, s32 arg1, s32 arg2, s32
     }
 }
 
+#ifdef TARGET_PC
+void * SlgUnitGaran1002StateAtkNormal_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void *SlgUnitGaran1002StateAtkNormal_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    T_fn_800FDA28_arg0 *self = (T_fn_800FDA28_arg0 *)arg0;
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, s32, s32, s32, s32);
+
+    SlgUnitStateAtkNormal_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3..r7 forwarded */
+#else
 void * SlgUnitGaran1002StateAtkNormal_ctor(void *arg0);
 void *SlgUnitGaran1002StateAtkNormal_ctor(void *arg0) {
     T_fn_800FDA28_arg0 *self = (T_fn_800FDA28_arg0 *)arg0;
     M2C_UNK SlgUnitStateAtkNormal_ctor();
 
     SlgUnitStateAtkNormal_ctor();
+#endif
     self->f10 = ((u8 *)SlgUnitGaran1002StateAtkNormal_vtbl);
     self->f34 = &SlgUnitGaran1002StateAtkNormal_vtbl[14];
     self->f48 = self->f48 | 8;
@@ -531,14 +563,30 @@ void SlgUnitGaran1002StateAtkNormal_OnMessage(SlgUnitGaran1002StateAtkNormal *ar
 
 }
 
+#ifdef TARGET_PC
+void * SlgUnitGaran1002StateDestroy_ctor(SlgUnitGaran1002StateDestroy *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4);
+#else
 void * SlgUnitGaran1002StateDestroy_ctor(SlgUnitGaran1002StateDestroy *arg0);
+#endif
+#ifdef TARGET_PC
+void *SlgUnitGaran1002StateDestroy_ctor(SlgUnitGaran1002StateDestroy *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4) {
+#else
 void *SlgUnitGaran1002StateDestroy_ctor(SlgUnitGaran1002StateDestroy *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDestroy_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor(void *);
+#endif
 
     f32 v;
     u8 *p;
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, pc_a1, pc_a2, pc_a3, pc_a4); /* PC: r4-r7 passed through */
+#else
     SlgUnitStateDestroy_ctor(arg0);
+#endif
     p = ((u8 *)SlgUnitGaran1002StateDestroy_vtbl);
     v = 0.0f;
     arg0->f10 = (void *)p;
@@ -625,9 +673,21 @@ s32 SlgUnitGaran1002StateDestroy_dtor(T_fn_800FE38C_arg0 *arg0, s32 arg1) {
     return (s32)arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitGaran1002_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitGaran1002_dtorThunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitGaran1002_dtor(void *, s32);
+#else
     M2C_UNK SlgUnitGaran1002_dtor();
+#endif
+#ifdef TARGET_PC
+    SlgUnitGaran1002_dtor((void *)(arg0 - 0x34), arg1);
+#else
     SlgUnitGaran1002_dtor(arg0 - 0x34);
+#endif
 }
 
 void SlgUnitGaran1002StateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
@@ -635,9 +695,21 @@ void SlgUnitGaran1002StateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitGaran1002StateAtkNormal_dtor((void *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitGaran1002StateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitGaran1002StateAtkNormal_OnMessageThunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    void SlgUnitGaran1002StateAtkNormal_OnMessage(SlgUnitGaran1002StateAtkNormal *, s32);
+#else
     void SlgUnitGaran1002StateAtkNormal_OnMessage();
+#endif
+#ifdef TARGET_PC
+    SlgUnitGaran1002StateAtkNormal_OnMessage((SlgUnitGaran1002StateAtkNormal *)(arg0 - 0x34), arg1);
+#else
     SlgUnitGaran1002StateAtkNormal_OnMessage(arg0 - 0x34);
+#endif
 }
 
 void SlgUnitGaran1002StateDestroy_dtorThunk(s32 arg0, s32 arg1) {
@@ -645,7 +717,11 @@ void SlgUnitGaran1002StateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitGaran1002StateDestroy_dtor((T_fn_800FE38C_arg0 *)((char *)arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitGaranLeftArm2_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitGaranLeftArm2_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitGaranLeftArm2_ctor();
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -654,6 +730,9 @@ void SlgUnitGaranLeftArm2_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitGaranLeftArm2_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitGaranLeftArm2_ctor(void *arg0);

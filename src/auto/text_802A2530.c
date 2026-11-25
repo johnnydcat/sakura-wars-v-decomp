@@ -1,6 +1,10 @@
 /* Functions from 0x802A2530 to 0x802A41C4, split off text_802A108C.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 #include "nw4r/snd_DvdSoundArchive.h"
+#if defined(TARGET_PC) && defined(__cplusplus)
+#undef NULL
+#define NULL 0 /* PC: ((void *)0) does not convert to T * in C++ */
+#endif
 /* structs of this unit (struct conversion, hgen) */
 /* S802A2530: first parameter of fn_802A2530 */
 #define S802A2530_MEMBERS \
@@ -35,6 +39,27 @@ typedef struct Info802A2A50 {
     s32 unk14;
 } Info802A2A50;
 
+#ifdef TARGET_PC
+/* PC: real prototypes (the definitions below); C++ reads () as (void) */
+s32 ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(const SoundArchiveFileReader *, u32, s32 *);
+char *strncpy(char *, const char *, __SIZE_TYPE__);
+char *strncat(char *, const char *, __SIZE_TYPE__);
+__SIZE_TYPE__ strlen(const char *);
+s32 ReadFileInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8FileInfo(const SoundArchiveFileReader *, u32, s32 *);
+s32 ReadFilePos__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive7FilePos(const SoundArchiveFileReader *, u32, u32, u32 *);
+s32 ReadGroupItemInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo(const SoundArchiveFileReader *, u32, u32, u32 *);
+s32 GetPlayerCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(const SoundArchiveFileReader *);
+s32 GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(const SoundArchiveFileReader *, u32);
+s32 ReadSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9SoundInfo(const SoundArchiveFileReader *, u32, s32 *);
+s32 ReadSeqSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive12SeqSoundInfo(SoundArchiveFileReader *, s32, SoundArchiveSeqSoundInfo *);
+s32 ReadStrmSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive13StrmSoundInfo(SoundArchiveFileReader *, s32, SoundArchiveStrmSoundInfo *);
+s32 ReadWaveSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive13WaveSoundInfo(SoundArchiveFileReader *, s32, SoundArchiveWaveSoundInfo *);
+s32 ReadPlayerInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive10PlayerInfo(const SoundArchiveFileReader *, u32, s32 *);
+s32 ReadSoundArchivePlayerInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(const SoundArchiveFileReader *, s32 *);
+s32 ReadBankInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8BankInfo(const SoundArchiveFileReader *, u32, s32 *);
+s32 ConvertLabelStringToId__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPCQ54nw4r3snd6detail16SoundArchiveFile10StringTreePCc(const SoundArchiveFileReader *, const SoundArchiveFileStringTree *, const char *);
+s32 fn_802A3A70(SoundArchiveFileReader *, s32, SndDataRef *);
+#else
 M2C_UNK ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo();
 M2C_UNK strncpy();
 M2C_UNK strncat();
@@ -42,25 +67,64 @@ s32 strlen();
 s32 ReadFileInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8FileInfo();
 s32 ReadFilePos__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive7FilePos();
 s32 ReadGroupItemInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo();
+#endif
 
 #pragma cplusplus on
 
 struct VFileSys {
+#ifdef TARGET_PC
+    void *swv_vt_VFileSys; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void s0() { return SWV_VFN(swv_vt_VFileSys, 0x8, void (*)(void *))((void *)this); }
+    void s1() { return SWV_VFN(swv_vt_VFileSys, 0xC, void (*)(void *))((void *)this); }
+    void s2() { return SWV_VFN(swv_vt_VFileSys, 0x10, void (*)(void *))((void *)this); }
+    void s3() { return SWV_VFN(swv_vt_VFileSys, 0x14, void (*)(void *))((void *)this); }
+    s32 openId(s32 a0, s32 a1, s32 a2, s32 a3) { return SWV_VFN(swv_vt_VFileSys, 0x18, s32 (*)(void *, s32, s32, s32, s32))((void *)this, a0, a1, a2, a3); }
+    s32 openPath(s32 a0, s32 a1, char *a2, s32 a3, s32 a4) { return SWV_VFN(swv_vt_VFileSys, 0x1C, s32 (*)(void *, s32, s32, char *, s32, s32))((void *)this, a0, a1, a2, a3, a4); }
+#else
     virtual void s0();
     virtual void s1();
     virtual void s2();
     virtual void s3();
     virtual s32 openId(s32, s32, s32, s32);
     virtual s32 openPath(s32, s32, char *, s32, s32);
+#endif
     SoundArchiveFileReader *mFileReader; /* the SoundArchive seen as a C++ class */
     char root[256];
 };
 
 struct VRequest3BF0 {
+#ifdef TARGET_PC
+    void *swv_vt_VRequest3BF0; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void s0() { return SWV_VFN(swv_vt_VRequest3BF0, 0x8, void (*)(void *))((void *)this); }
+    void *slotC(u32 a0) { return SWV_VFN(swv_vt_VRequest3BF0, 0xC, void * (*)(void *, u32))((void *)this, a0); }
+#else
     virtual void s0();
     virtual void *slotC(u32);
+#endif
 };
 struct VStream3BF0 {
+#ifdef TARGET_PC
+    void *swv_vt_VStream3BF0; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void s0() { return SWV_VFN(swv_vt_VStream3BF0, 0x8, void (*)(void *))((void *)this); }
+    void s1() { return SWV_VFN(swv_vt_VStream3BF0, 0xC, void (*)(void *))((void *)this); }
+    void release() { return SWV_VFN(swv_vt_VStream3BF0, 0x10, void (*)(void *))((void *)this); }
+    s32 read(void *a0, u32 a1) { return SWV_VFN(swv_vt_VStream3BF0, 0x14, s32 (*)(void *, void *, u32))((void *)this, a0, a1); }
+    void s4() { return SWV_VFN(swv_vt_VStream3BF0, 0x18, void (*)(void *))((void *)this); }
+    void s5() { return SWV_VFN(swv_vt_VStream3BF0, 0x1C, void (*)(void *))((void *)this); }
+    void s6() { return SWV_VFN(swv_vt_VStream3BF0, 0x20, void (*)(void *))((void *)this); }
+    void s7() { return SWV_VFN(swv_vt_VStream3BF0, 0x24, void (*)(void *))((void *)this); }
+    void s8() { return SWV_VFN(swv_vt_VStream3BF0, 0x28, void (*)(void *))((void *)this); }
+    s32 valid() { return SWV_VFN(swv_vt_VStream3BF0, 0x2C, s32 (*)(void *))((void *)this); }
+    void s10() { return SWV_VFN(swv_vt_VStream3BF0, 0x30, void (*)(void *))((void *)this); }
+    void s11() { return SWV_VFN(swv_vt_VStream3BF0, 0x34, void (*)(void *))((void *)this); }
+    void s12() { return SWV_VFN(swv_vt_VStream3BF0, 0x38, void (*)(void *))((void *)this); }
+    void s13() { return SWV_VFN(swv_vt_VStream3BF0, 0x3C, void (*)(void *))((void *)this); }
+    u32 size() { return SWV_VFN(swv_vt_VStream3BF0, 0x40, u32 (*)(void *))((void *)this); }
+    void s15() { return SWV_VFN(swv_vt_VStream3BF0, 0x44, void (*)(void *))((void *)this); }
+    void s16() { return SWV_VFN(swv_vt_VStream3BF0, 0x48, void (*)(void *))((void *)this); }
+    void s17() { return SWV_VFN(swv_vt_VStream3BF0, 0x4C, void (*)(void *))((void *)this); }
+    s32 state() { return SWV_VFN(swv_vt_VStream3BF0, 0x50, s32 (*)(void *))((void *)this); }
+#else
     virtual void s0();
     virtual void s1();
     virtual void release();
@@ -80,6 +144,7 @@ struct VStream3BF0 {
     virtual void s16();
     virtual void s17();
     virtual s32 state();
+#endif
 };
 struct Loader3BF0 {
     u8 pad0[0x18];
@@ -96,10 +161,17 @@ M2C_UNK OSUnlockMutex(s32);
 
 extern void * lbl_80415D38[];
 
+#ifdef TARGET_PC
+u32 fn_802A2530(S802A2530 *arg0, const char *arg1) {
+    u32 ConvertLabelStringToSoundId__Q34nw4r3snd12SoundArchiveCFPCc(SoundArchive *, const char *);
+    return ConvertLabelStringToSoundId__Q34nw4r3snd12SoundArchiveCFPCc((SoundArchive *)arg0->f10, arg1); /* PC: PPC passed r4 through, returned r3 */
+}
+#else
 void fn_802A2530(S802A2530 *arg0) {
     void ConvertLabelStringToSoundId__Q34nw4r3snd12SoundArchiveCFPCc();
     ConvertLabelStringToSoundId__Q34nw4r3snd12SoundArchiveCFPCc(arg0->f10);
 }
+#endif
 
 void __ct__Q34nw4r3snd12SoundArchiveFv(SoundArchive *arg0) {
     arg0->vtable = lbl_80415D38;
@@ -132,7 +204,9 @@ void Shutdown__Q34nw4r3snd12SoundArchiveFv(SoundArchive *arg0) {
 }
 
 u32 GetPlayerCount__Q34nw4r3snd12SoundArchiveCFv(SoundArchive *arg0) {
+#ifndef TARGET_PC
     s32 GetPlayerCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv();
+#endif
     return GetPlayerCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(arg0->mFileReader);
 }
 
@@ -141,6 +215,14 @@ s32 GetGroupCount__Q34nw4r3snd12SoundArchiveCFv(SoundArchive *arg0) {
     return GetGroupCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(arg0->mFileReader);
 }
 
+#ifdef TARGET_PC
+u32 ConvertLabelStringToSoundId__Q34nw4r3snd12SoundArchiveCFPCc(SoundArchive *arg0, const char *arg1) {
+    SoundArchiveFileReader *temp_r3;
+
+    temp_r3 = arg0->mFileReader;
+    return ConvertLabelStringToId__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPCQ54nw4r3snd6detail16SoundArchiveFile10StringTreePCc(temp_r3, temp_r3->mStringTreeSound, arg1); /* PC: PPC returned r3 */
+}
+#else
 void ConvertLabelStringToSoundId__Q34nw4r3snd12SoundArchiveCFPCc(arg0, arg1)
 SoundArchive *arg0;
 const char *arg1;
@@ -151,55 +233,92 @@ const char *arg1;
     temp_r3 = arg0->mFileReader;
     ConvertLabelStringToId__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPCQ54nw4r3snd6detail16SoundArchiveFile10StringTreePCc(temp_r3, temp_r3->mStringTreeSound, arg1);
 }
+#endif
 
+#ifdef TARGET_PC
+s32 GetSoundType__Q34nw4r3snd12SoundArchiveCFUl(SoundArchive *arg0, u32 arg1) {
+    return GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(arg0->mFileReader, arg1); /* PC: PPC passed r4 through, returned r3 */
+}
+#else
 void GetSoundType__Q34nw4r3snd12SoundArchiveCFUl(SoundArchive *arg0) {
     M2C_UNK GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl();
     GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(arg0->mFileReader);
 }
+#endif
 
+#ifdef TARGET_PC
+s32 ReadSoundInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive9SoundInfo(SoundArchive *arg0, u32 arg1, void *arg2) {
+    return ReadSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9SoundInfo(arg0->mFileReader, arg1, (s32 *)arg2); /* PC: PPC passed r4/r5 through, returned r3 */
+}
+#else
 void ReadSoundInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive9SoundInfo(SoundArchive *arg0) {
     s32 ReadSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9SoundInfo();
     ReadSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9SoundInfo(arg0->mFileReader);
 }
+#endif
 
 s32 ReadSeqSoundInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive12SeqSoundInfo(SoundArchive *arg0, s32 arg1, void *arg2) {
+#ifndef TARGET_PC
     s32 ReadSeqSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive12SeqSoundInfo();
-    return ReadSeqSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive12SeqSoundInfo(arg0->mFileReader, arg1, arg2);
+#endif
+    return ReadSeqSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive12SeqSoundInfo(arg0->mFileReader, arg1, PC_CAST(SoundArchiveSeqSoundInfo *)arg2);
 }
 
+#ifdef TARGET_PC
+s32 detail_ReadStrmSoundInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive13StrmSoundInfo(SoundArchive *arg0, s32 arg1, void *arg2) {
+    return ReadStrmSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive13StrmSoundInfo(arg0->mFileReader, arg1, (SoundArchiveStrmSoundInfo *)arg2); /* PC: PPC passed r4/r5 through, returned r3 */
+}
+#else
 void detail_ReadStrmSoundInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive13StrmSoundInfo(SoundArchive *arg0) {
     M2C_UNK ReadStrmSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive13StrmSoundInfo();
     ReadStrmSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive13StrmSoundInfo(arg0->mFileReader);
 }
+#endif
 
+#ifdef TARGET_PC
+s32 detail_ReadWaveSoundInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive13WaveSoundInfo(SoundArchive *arg0, s32 arg1, void *arg2) {
+    return ReadWaveSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive13WaveSoundInfo(arg0->mFileReader, arg1, (SoundArchiveWaveSoundInfo *)arg2); /* PC: PPC passed r4/r5 through, returned r3 */
+}
+#else
 void detail_ReadWaveSoundInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive13WaveSoundInfo(SoundArchive *arg0) {
     M2C_UNK ReadWaveSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive13WaveSoundInfo();
     ReadWaveSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive13WaveSoundInfo(arg0->mFileReader);
 }
+#endif
 
 s32 ReadPlayerInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive10PlayerInfo(SoundArchive *arg0, u32 index, void *out) {
+#ifndef TARGET_PC
     s32 ReadPlayerInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive10PlayerInfo();
-    return ReadPlayerInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive10PlayerInfo(arg0->mFileReader, index, out);
+#endif
+    return ReadPlayerInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive10PlayerInfo(arg0->mFileReader, index, PC_CAST(s32 *)out);
 }
 
 s32 ReadSoundArchivePlayerInfo__Q34nw4r3snd12SoundArchiveCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(SoundArchive *arg0, void *arg1) {
+#ifndef TARGET_PC
     s32 ReadSoundArchivePlayerInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo();
-    return ReadSoundArchivePlayerInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(arg0->mFileReader, arg1);
+#endif
+    return ReadSoundArchivePlayerInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(arg0->mFileReader, PC_CAST(s32 *)arg1);
 }
 
 s32 ReadBankInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive8BankInfo(SoundArchive *arg0, s32 arg1, void *arg2) {
+#ifndef TARGET_PC
     s32 ReadBankInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8BankInfo();
-    return ReadBankInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8BankInfo(arg0->mFileReader, arg1, arg2);
+#endif
+    return ReadBankInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8BankInfo(arg0->mFileReader, arg1, PC_CAST(s32 *)arg2);
 }
 
 s32 detail_ReadGroupInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(struct VFileSys *arg0, s32 arg1, s32 *arg2) {
+#ifndef TARGET_PC
     M2C_UNK ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo();
+#endif
     return ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(arg0->mFileReader, arg1, arg2);
 }
 
 s32 detail_ReadGroupItemInfo__Q34nw4r3snd12SoundArchiveCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo(SoundArchive *arg0, u32 arg1, u32 arg2, void *out) {
+#ifndef TARGET_PC
     s32 ReadGroupItemInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo();
-    return ReadGroupItemInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo(arg0->mFileReader, arg1, arg2, out);
+#endif
+    return ReadGroupItemInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo(arg0->mFileReader, arg1, arg2, PC_CAST(u32 *)out);
 }
 
 s32 detail_GetFileCount__Q34nw4r3snd12SoundArchiveCFv(SoundArchive *arg0) {
@@ -208,13 +327,17 @@ s32 detail_GetFileCount__Q34nw4r3snd12SoundArchiveCFv(SoundArchive *arg0) {
 }
 
 s32 detail_ReadFileInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive8FileInfo(SoundArchive *arg0, u32 index, void *out) {
+#ifndef TARGET_PC
     M2C_UNK ReadFileInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8FileInfo();
-    return ReadFileInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8FileInfo(arg0->mFileReader, index, out);
+#endif
+    return ReadFileInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8FileInfo(arg0->mFileReader, index, PC_CAST(s32 *)out);
 }
 
 s32 detail_ReadFilePos__Q34nw4r3snd12SoundArchiveCFUlUlPQ44nw4r3snd12SoundArchive7FilePos(SoundArchive *arg0, u32 index, u32 entry, void *out) {
+#ifndef TARGET_PC
     s32 ReadFilePos__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive7FilePos();
-    return ReadFilePos__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive7FilePos(arg0->mFileReader, index, entry, out);
+#endif
+    return ReadFilePos__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive7FilePos(arg0->mFileReader, index, entry, PC_CAST(u32 *)out);
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
@@ -245,7 +368,7 @@ extern "C" s32 detail_OpenFileStream__Q34nw4r3snd12SoundArchiveCFUlPvi(VFileSys 
  return self->openPath(arg2,arg3,full,0,b);
  }
  if(!ReadFilePos__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive7FilePos(self->mFileReader,arg1,0,index)) return 0;
- if(!ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(self->mFileReader,index[0],&info)) return 0;
+ if(!ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(self->mFileReader,index[0],PC_CAST(s32 *)&info)) return 0;
  if(!ReadGroupItemInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo(self->mFileReader,index[0],index[1],entry)) return 0;
  path=info.path; b=info.unk8+entry[1]; c=entry[2];
  if(path) {
@@ -270,7 +393,7 @@ extern "C" s32 detail_OpenGroupStream__Q34nw4r3snd12SoundArchiveCFUlPvi(VFileSys
     s32 len1;
     s32 len2;
 
-    if (ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(arg0->mFileReader, arg1, &info) == 0) {
+    if (ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(arg0->mFileReader, arg1, PC_CAST(s32 *)&info) == 0) {
         return 0;
     }
     name = info.path;
@@ -303,7 +426,7 @@ extern "C" s32 detail_OpenGroupWaveDataStream__Q34nw4r3snd12SoundArchiveCFUlPvi(
     s32 len1;
     s32 len2;
 
-    if (ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(arg0->mFileReader, arg1, &info) == 0) {
+    if (ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(arg0->mFileReader, arg1, PC_CAST(s32 *)&info) == 0) {
         return 0;
     }
     name = info.path;
@@ -375,7 +498,7 @@ s32 GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(const SoundArch
     const SoundArchiveFileSoundCommonInfo *e;
     s32 kind;
 
-    table = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(arg0->mInfo->soundTableRef.refType, arg0->mInfo->soundTableRef.value, arg0->mInfo);
+    table = PC_CAST(const SndDataRefTable *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(arg0->mInfo->soundTableRef.refType, arg0->mInfo->soundTableRef.value, arg0->mInfo);
     if (table == NULL) {
         return 0;
     }
@@ -383,7 +506,7 @@ s32 GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(const SoundArch
         return 0;
     }
     if (arg0->mHeader.fileHeader.version >= 0x101) {
-        e = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType, table->item[arg1].value, arg0->mInfo);
+        e = PC_CAST(const SoundArchiveFileSoundCommonInfo *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType, table->item[arg1].value, arg0->mInfo);
         if (e == NULL) {
             return 0;
         }
@@ -408,10 +531,10 @@ const SoundArchiveFileInfo *h;
 const SndDataRefTable *table;
 const SoundArchiveFileSoundCommonInfo *e;
 h=arg0->mInfo;
-table=GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->soundTableRef.refType,h->soundTableRef.value,h);
+table=PC_CAST(const SndDataRefTable *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->soundTableRef.refType,h->soundTableRef.value,h);
 if(table==NULL) e=NULL;
 else if(arg1>=table->count) e=NULL;
-else if(arg0->mHeader.fileHeader.version>=0x101) e=GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType,table->item[arg1].value,arg0->mInfo);
+else if(arg0->mHeader.fileHeader.version>=0x101) e=PC_CAST(const SoundArchiveFileSoundCommonInfo *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType,table->item[arg1].value,arg0->mInfo);
 else { e=(const SoundArchiveFileSoundCommonInfo *)table->item[arg1].value; e=(const SoundArchiveFileSoundCommonInfo *)((u32)e+(u32)arg0->mInfo); } /* version 1.0: plain offsets */
 if(e==NULL) return 0;
 arg2[0]=e->fileId;
@@ -426,17 +549,23 @@ return 1;
 }
 
 s32 ReadSeqSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive12SeqSoundInfo(SoundArchiveFileReader *arg0, s32 arg1, SoundArchiveSeqSoundInfo *arg2) {
+#ifndef TARGET_PC
     s32 GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl();
     s32 fn_802A3A70();
+#endif
     SndDataRef ref;
     SoundArchiveFileSeqSoundInfo *var_r3;
 
+#ifdef TARGET_PC
+    if (GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(arg0, arg1) != 1) { /* PC: PPC passed arg1 in r4 */
+#else
     if (GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(arg0) != 1) {
+#endif
         var_r3 = NULL;
     } else if (0 == (fn_802A3A70)(arg0, arg1, &ref)) {
         var_r3 = NULL;
     } else {
-        var_r3 = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(ref.refType, ref.value, arg0->mInfo);
+        var_r3 = PC_CAST(SoundArchiveFileSeqSoundInfo *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(ref.refType, ref.value, arg0->mInfo);
     }
     if (var_r3 == NULL) {
         return 0;
@@ -454,18 +583,24 @@ s32 ReadSeqSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd
 }
 
 s32 ReadStrmSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive13StrmSoundInfo(SoundArchiveFileReader *arg0, s32 arg1, SoundArchiveStrmSoundInfo *arg2) {
+#ifndef TARGET_PC
     s32 GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl();
     s32 fn_802A3A70(SoundArchiveFileReader *, s32, SndDataRef *);
+#endif
     SndDataRef key;
     SoundArchiveFileStrmSoundInfo *entry;
     u16 v;
 
+#ifdef TARGET_PC
+    if (GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(arg0, arg1) != 2) { /* PC: PPC passed arg1 in r4 */
+#else
     if (GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(arg0) != 2) {
+#endif
         entry = NULL;
     } else if (0 == (fn_802A3A70)(arg0, arg1, &key)) {
         entry = NULL;
     } else {
-        entry = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(key.refType, key.value, arg0->mInfo);
+        entry = PC_CAST(SoundArchiveFileStrmSoundInfo *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(key.refType, key.value, arg0->mInfo);
     }
     if (entry == NULL) {
         return 0;
@@ -490,17 +625,23 @@ s32 ReadStrmSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3sn
 }
 
 s32 ReadWaveSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive13WaveSoundInfo(SoundArchiveFileReader *arg0, s32 arg1, SoundArchiveWaveSoundInfo *arg2) {
+#ifndef TARGET_PC
     M2C_UNK GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl();
     s32 fn_802A3A70(SoundArchiveFileReader *, s32, SndDataRef *);
+#endif
     SndDataRef key;
     SoundArchiveFileWaveSoundInfo *entry;
 
+#ifdef TARGET_PC
+    if (GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(arg0, arg1) != 3) { /* PC: PPC passed arg1 in r4 */
+#else
     if (GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(arg0) != 3) {
+#endif
         entry = NULL;
     } else if (0 == (fn_802A3A70)(arg0, arg1, &key)) {
         entry = NULL;
     } else {
-        entry = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(key.refType, key.value, arg0->mInfo);
+        entry = PC_CAST(SoundArchiveFileWaveSoundInfo *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(key.refType, key.value, arg0->mInfo);
     }
     if (entry == NULL) {
         return 0;
@@ -519,13 +660,13 @@ s32 ReadBankInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12So
     const SndDataRefTable *table;
     const s32 *var_r3;
 
-    table = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(arg0->mInfo->bankTableRef.refType, arg0->mInfo->bankTableRef.value, arg0->mInfo);
+    table = PC_CAST(const SndDataRefTable *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(arg0->mInfo->bankTableRef.refType, arg0->mInfo->bankTableRef.value, arg0->mInfo);
     if (table == NULL) {
         var_r3 = NULL;
     } else if (arg1 >= table->count) {
         var_r3 = NULL;
     } else {
-        var_r3 = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType, table->item[arg1].value, arg0->mInfo);
+        var_r3 = PC_CAST(const s32 *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType, table->item[arg1].value, arg0->mInfo);
     }
     if (var_r3 == NULL) {
         return 0;
@@ -540,13 +681,13 @@ s32 ReadPlayerInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12
     const SoundArchiveFilePlayerInfo *e;
 
     h = arg0->mInfo;
-    table = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->playerTableRef.refType, h->playerTableRef.value, h);
+    table = PC_CAST(const SndDataRefTable *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->playerTableRef.refType, h->playerTableRef.value, h);
     if (table == NULL) {
         e = NULL;
     } else if (arg1 >= table->count) {
         e = NULL;
     } else {
-        e = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType, table->item[arg1].value, arg0->mInfo);
+        e = PC_CAST(const SoundArchiveFilePlayerInfo *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType, table->item[arg1].value, arg0->mInfo);
     }
     if (e == NULL) {
         return 0;
@@ -562,12 +703,12 @@ s32 ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12S
     const SoundArchiveFileGroupInfo *e;
     const u32 *p;
     h=arg0->mInfo;
-    table=GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->groupTableRef.refType,h->groupTableRef.value,h);
+    table=PC_CAST(const SndDataRefTable *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->groupTableRef.refType,h->groupTableRef.value,h);
     if(table==NULL) e=NULL;
     else if(arg1>=table->count) e=NULL;
-    else e=GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType,table->item[arg1].value,arg0->mInfo);
+    else e=PC_CAST(const SoundArchiveFileGroupInfo *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType,table->item[arg1].value,arg0->mInfo);
     if(e==NULL) return 0;
-    p=GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(e->itemTableRef.refType,e->itemTableRef.value,arg0->mInfo);
+    p=PC_CAST(const u32 *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(e->itemTableRef.refType,e->itemTableRef.value,arg0->mInfo);
     if(p==NULL) return 0;
     arg2[1]=(s32)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(e->extFilePathRef.refType,e->extFilePathRef.value,arg0->mInfo);
     arg2[2]=e->offset;
@@ -584,15 +725,15 @@ const SndDataRefTable *table;
 const SoundArchiveFileGroupInfo *e;
 const u32 *p;
 h=arg0->mInfo;
-table=GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->groupTableRef.refType,h->groupTableRef.value,h);
+table=PC_CAST(const SndDataRefTable *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->groupTableRef.refType,h->groupTableRef.value,h);
 if(table==NULL) e=NULL;
 else if(arg1>=table->count) e=NULL;
-else e=GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType,table->item[arg1].value,arg0->mInfo);
+else e=PC_CAST(const SoundArchiveFileGroupInfo *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType,table->item[arg1].value,arg0->mInfo);
 if(e==NULL) return 0;
-table=GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(e->itemTableRef.refType,e->itemTableRef.value,arg0->mInfo);
+table=PC_CAST(const SndDataRefTable *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(e->itemTableRef.refType,e->itemTableRef.value,arg0->mInfo);
 if(table==NULL) return 0;
 if(arg2>=table->count) return 0;
-p=GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg2].refType,table->item[arg2].value,arg0->mInfo);
+p=PC_CAST(const u32 *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg2].refType,table->item[arg2].value,arg0->mInfo);
 if(p==NULL) return 0;
 arg3[0]=p[0]; arg3[1]=p[1]; arg3[2]=p[2]; arg3[3]=p[3]; arg3[4]=p[4];
 return 1;
@@ -603,7 +744,7 @@ s32 ReadSoundArchivePlayerInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPQ44
     u16 *p;
 
     h = arg0->mInfo;
-    p = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->soundArchivePlayerInfoRef.refType, h->soundArchivePlayerInfoRef.value, h);
+    p = PC_CAST(u16 *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->soundArchivePlayerInfoRef.refType, h->soundArchivePlayerInfoRef.value, h);
     if (arg1 == NULL) {
         return 0;
     }
@@ -622,7 +763,7 @@ s32 GetPlayerCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(const SoundArc
     s32 *p;
 
     h = arg0->mInfo;
-    p = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->playerTableRef.refType, h->playerTableRef.value, h);
+    p = PC_CAST(s32 *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->playerTableRef.refType, h->playerTableRef.value, h);
     if (p == NULL) {
         return 0;
     }
@@ -634,7 +775,7 @@ s32 GetGroupCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(const SoundArch
     s32 *p;
 
     h = arg0->mInfo;
-    p = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->groupTableRef.refType, h->groupTableRef.value, h);
+    p = PC_CAST(s32 *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->groupTableRef.refType, h->groupTableRef.value, h);
     if (p == NULL) {
         return 0;
     }
@@ -646,7 +787,7 @@ s32 GetFileCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(const SoundArchi
     s32 *temp_r3;
 
     header = arg0->mInfo;
-    temp_r3 = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(header->fileTableRef.refType, header->fileTableRef.value, header);
+    temp_r3 = PC_CAST(s32 *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(header->fileTableRef.refType, header->fileTableRef.value, header);
     if (temp_r3 == NULL) {
         return 0;
     }
@@ -660,18 +801,18 @@ s32 ReadFileInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12So
     const u32 *p;
 
     h = arg0->mInfo;
-    table = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->fileTableRef.refType, h->fileTableRef.value, h);
+    table = PC_CAST(const SndDataRefTable *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->fileTableRef.refType, h->fileTableRef.value, h);
     if (table == NULL) {
         return 0;
     }
     if (arg1 >= table->count) {
         return 0;
     }
-    e = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType, table->item[arg1].value, arg0->mInfo);
+    e = PC_CAST(const SoundArchiveFileFileInfo *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType, table->item[arg1].value, arg0->mInfo);
     if (e == NULL) {
         return 0;
     }
-    p = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(e->filePosTableRef.refType, e->filePosTableRef.value, arg0->mInfo);
+    p = PC_CAST(const u32 *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(e->filePosTableRef.refType, e->filePosTableRef.value, arg0->mInfo);
     if (p == NULL) {
         return 0;
     }
@@ -688,22 +829,24 @@ const SndDataRefTable *table;
 const SoundArchiveFileFileInfo *e;
 const u32 *p;
 h=arg0->mInfo;
-table=GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->fileTableRef.refType,h->fileTableRef.value,h);
+table=PC_CAST(const SndDataRefTable *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->fileTableRef.refType,h->fileTableRef.value,h);
 if(table==NULL) return 0;
 if(arg1>=table->count) return 0;
-e=GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType,table->item[arg1].value,arg0->mInfo);
+e=PC_CAST(const SoundArchiveFileFileInfo *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg1].refType,table->item[arg1].value,arg0->mInfo);
 if(e==NULL) return 0;
-table=GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(e->filePosTableRef.refType,e->filePosTableRef.value,arg0->mInfo);
+table=PC_CAST(const SndDataRefTable *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(e->filePosTableRef.refType,e->filePosTableRef.value,arg0->mInfo);
 if(table==NULL) return 0;
 if(arg2>=table->count) return 0;
-p=GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg2].refType,table->item[arg2].value,arg0->mInfo);
+p=PC_CAST(const u32 *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(table->item[arg2].refType,table->item[arg2].value,arg0->mInfo);
 if(p==NULL) return 0;
 arg3[0]=p[0]; arg3[1]=p[1];
 return 1;
 }
 
 s32 ConvertLabelStringToId__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPCQ54nw4r3snd6detail16SoundArchiveFile10StringTreePCc(const SoundArchiveFileReader *arg0, const SoundArchiveFileStringTree *arg1, const char *arg2) {
+#ifndef TARGET_PC
     s32 strlen(const char *);
+#endif
     s32 strcmp(const char *, const char *);
     const SoundArchiveFileStringTreeNode *node;
     s32 index;
@@ -761,7 +904,7 @@ s32 fn_802A3A70(SoundArchiveFileReader * __restrict arg0, s32 arg1, SndDataRef *
     const SoundArchiveFileSoundCommonInfo *e;
     SndDataRef ref;
 
-    table = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(arg0->mInfo->soundTableRef.refType, arg0->mInfo->soundTableRef.value, arg0->mInfo);
+    table = PC_CAST(const SndDataRefTable *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(arg0->mInfo->soundTableRef.refType, arg0->mInfo->soundTableRef.value, arg0->mInfo);
     if (table == NULL) {
         return 0;
     }
@@ -770,7 +913,7 @@ s32 fn_802A3A70(SoundArchiveFileReader * __restrict arg0, s32 arg1, SndDataRef *
     }
     if (arg0->mHeader.fileHeader.version >= 0x101) {
         entry = &table->item[arg1];
-        e = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(entry->refType, entry->value, arg0->mInfo);
+        e = PC_CAST(const SoundArchiveFileSoundCommonInfo *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(entry->refType, entry->value, arg0->mInfo);
         if (e == NULL) {
             return 0;
         }
@@ -791,10 +934,17 @@ s32 fn_802A3A70(SoundArchiveFileReader * __restrict arg0, s32 arg1, SndDataRef *
     return 1;
 }
 void *__ct__Q44nw4r3snd6detail18SoundArchiveLoaderFRCQ34nw4r3snd12SoundArchive(S802A3B70 *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void OSInitMutex(void *);
+    arg0->f18 = arg1;
+    arg0->f21C = 0;
+    OSInitMutex(arg0); /* PC: PPC passed arg0 in r3 (the mutex is at offset 0) */
+#else
     M2C_UNK OSInitMutex();
     arg0->f18 = arg1;
     arg0->f21C = 0;
     OSInitMutex();
+#endif
     return arg0;
 }
 

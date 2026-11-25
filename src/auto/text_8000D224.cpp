@@ -114,7 +114,14 @@ typedef struct Unk8000D224 {
     s32 unk64;
 } Unk8000D224;
 
-struct DelObjC { u8 pad[0xC]; virtual ~DelObjC(); };
+struct DelObjC { u8 pad[0xC]; 
+#ifdef TARGET_PC
+    void *swv_vt_DelObjC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObjC, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
+    virtual ~DelObjC();
+#endif
+     };
 
 M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
@@ -698,11 +705,19 @@ M2C_UNK SysSoundManager_RequestAdvSE(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32
 void SysSoundManager_RequestSeBank(s32 arg0, s32 arg1);
 
 void *SysSoundGroupLoader_ctor(Unk8000D224 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
     void SysSoundGroupLoader_Init(SysSoundGroupLoader *);
     s32 GnkMsGetBankGroup(s32);
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, (void *)arg1);
+#else
     GnkTask_ctor2(arg0);
+#endif
     arg0->unk10 = (u8 *)SysSoundGroupLoader_vtbl;
     SysSoundGroupLoader_Init((SysSoundGroupLoader *)arg0);
     arg0->unk34 = 0;
@@ -741,8 +756,12 @@ if(arg0 != NULL) {
 arg0->f10=(u8 *)SysSoundGroupLoader_vtbl;
 child=arg0->f44;
 if(child != NULL) {
-delete child;
+SWV_VDELETE(child);
+#ifdef TARGET_PC
+arg0->f44 = 0;
+#else
 arg0->f44 = (s32)NULL;
+#endif
 }
 if(arg0->f38==0 && arg0->f4C!=0) {
 GnkBufferHeapFree(arg0->f4C);
@@ -1016,7 +1035,11 @@ void GnkMsSetupSoundArchive(void);
 
 s32 GnkMsGetBankGroup(s32 arg0);
 
+#ifdef TARGET_PC
+M2C_UNK GnkTask_ctor2(void *arg0, void *arg1);
+#else
 M2C_UNK GnkTask_ctor2(void *arg0);
+#endif
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;

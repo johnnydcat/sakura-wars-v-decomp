@@ -448,7 +448,11 @@ typedef struct Str803C1220 {
     /* 0x0CB */ u8 padCB[0x5];
 } Str803C1220;
 void *SlgCollision_ctor(SlgCollision *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     M2C_UNK CollQuery_ctor(s32);
     M2C_UNK Obj803E70E0_ctor(s32, M2C_UNK);
@@ -457,7 +461,11 @@ void *SlgCollision_ctor(SlgCollision *arg0, s32 arg1, s32 arg2) {
     extern const Str803C1220 SlgCollisionStrings;
     extern T_lbl_8056FFBC *gSlgWork;
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, (void *) arg1); /* PC: r4 = arg1 (parent) per asm */
+#else
     GnkTask_ctor2(arg0);
+#endif
     SlgMsgNode_ctor((s32)&arg0->f34, arg2);
     CollQuery_ctor((s32)&arg0->f48);
     Obj803E70E0_ctor((s32)&arg0->f104, 2);
@@ -475,11 +483,19 @@ void *SlgCollision_ctor(SlgCollision *arg0, s32 arg1, s32 arg2) {
 }
 
 void SlgCollision_Kill(SlgCollision *arg0) {
+#ifdef TARGET_PC
+    void fn_80175938(SlgCollision *);
+#else
     void fn_80175938(void);
+#endif
     M2C_UNK GnkPrintf(const char *, ...);
     extern const Str803C1220 SlgCollisionStrings;
 
+#ifdef TARGET_PC
+    fn_80175938(arg0);
+#else
     fn_80175938();
+#endif
     (arg0->f110)->fC = 0;
     GnkPrintf(SlgCollisionStrings.s1E);
     arg0->f18 |= 0x80000000;
@@ -642,11 +658,18 @@ void SlgCollision_ReleaseModel(SlgCollision *arg0) {
     GnkPrintf(SlgCollisionStrings.sA1);
 }
 
+#ifdef TARGET_PC
+void fn_80175938(SlgCollision *arg0);
+void fn_80175938(SlgCollision *arg0) {
+    SlgCollision_ReleaseModel(arg0);
+}
+#else
 void fn_80175938(void);
 void fn_80175938(void) {
     Ret801757AC SlgCollision_ReleaseModel();
     SlgCollision_ReleaseModel();
 }
+#endif
 
 void SlgCollision_Phase2Pre(SlgCollision *arg0) {
     extern T_lbl_8056FF68 *gSlgFlag;
@@ -709,7 +732,11 @@ static void SlgCollision_OnMsg11(S80175A60 *arg0) {
 
 void SlgCollision_AttachField(S80175A60 *arg0, u32 arg1);
 void SlgCollision_DetachField(S80175A60 *arg0, u32 arg1);
+#ifdef TARGET_PC
+s32 SlgCollision_AddObject(S80175A60 *arg0, s32 arg1, s32 arg2, u32 arg3); /* PC: returns Obj803E70B8_Append's result (tail call) */
+#else
 void SlgCollision_AddObject(S80175A60 *arg0, s32 arg1, s32 arg2, u32 arg3);
+#endif
 void SlgCollision_RemoveObject(S80175A60 *arg0, s32 arg1, s32 arg2);
 
 void SlgCollision_ChangeField(S80175A60 *arg0, u32 arg1) {
@@ -777,15 +804,29 @@ void SlgCollision_DetachField(S80175A60 *arg0, u32 arg1) {
     }
 }
 
+#ifdef TARGET_PC
+s32 SlgCollision_AddObject(S80175A60 *arg0, s32 arg1, s32 arg2, u32 arg3) {
+    s32 Obj803E70B8_Append(s32, s32);
+    return Obj803E70B8_Append(arg0->f108[arg2], arg1); /* PC: tail call forwards r4 = arg1 and the result */
+#else
 void SlgCollision_AddObject(S80175A60 *arg0, s32 arg1, s32 arg2, u32 arg3) {
     M2C_UNK Obj803E70B8_Append(s32);
     Obj803E70B8_Append(arg0->f108[arg2]);
+#endif
 }
 
 void SlgCollision_RemoveObject(S80175A60 *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    M2C_UNK Obj803E70B8_Remove(s32, s32);
+#else
     M2C_UNK Obj803E70B8_Remove(s32);
+#endif
 
+#ifdef TARGET_PC
+    Obj803E70B8_Remove(arg0->f108[arg2], arg1); /* PC: tail call forwards r4 = arg1 */
+#else
     Obj803E70B8_Remove(arg0->f108[arg2]);
+#endif
 }
 
 s32 SlgCollision_GetFieldObject(SlgCollision *arg0, s32 arg1, u32 arg2) {
@@ -825,26 +866,44 @@ void *SlgCollision_dtor(SlgCollision *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgCollision_dtor_thunk(s32 arg0, s32 arg1) {
+    SlgCollision_dtor((SlgCollision *)(arg0 - 0x34), arg1);
+}
+#else
 void SlgCollision_dtor_thunk(s32 arg0) {
     void *SlgCollision_dtor();
     SlgCollision_dtor(arg0 - 0x34);
 }
+#endif
 
 void SlgCollision_Procedure_thunk(s32 arg0, s32 arg1) {
     void SlgCollision_Procedure(void *, s32);
     SlgCollision_Procedure((void *) (arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgCollision_dtor_thunk2(s32 arg0, s32 arg1) {
+    SlgCollision_dtor((SlgCollision *)(arg0 - 0x48), arg1);
+}
+#else
 void SlgCollision_dtor_thunk2(s32 arg0) {
     void *SlgCollision_dtor();
     SlgCollision_dtor(arg0 - 0x48);
 }
+#endif
 
+#ifdef TARGET_PC
+void SlgCollision_dtor_thunk3(s32 arg0, s32 arg1) {
+    SlgCollision_dtor((SlgCollision *)(arg0 - 0x104), arg1);
+}
+#else
 void SlgCollision_dtor_thunk3(s32 arg0) {
     void *SlgCollision_dtor();
 
     SlgCollision_dtor(arg0 - 0x104);
 }
+#endif
 
 /* .data (after fn_80175364's jump table): the class vtables of this file */
 extern void IzTask_Phase1Pre();

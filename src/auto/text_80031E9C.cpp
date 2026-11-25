@@ -16,7 +16,7 @@ s32 IzFtoI(f32);
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -104,7 +104,11 @@ void *AbkAction616_dtor(AbkAction616 *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction616_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction616_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction616_ctor(AbkAction616 *, void *, M2C_UNK, M2C_UNK);
     AbkAction616 *ptr;
 
@@ -112,6 +116,9 @@ void AbkAction616_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction616_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction616_GetType(void) {

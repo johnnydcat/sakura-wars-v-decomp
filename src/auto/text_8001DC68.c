@@ -40,8 +40,8 @@ extern s32 gAbkWorkHeap;
 
 s32 AbkData_SelectObject(void *, u32);
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
-#define ABDA_SWAP16(x) ((u16) (((x) >> 8) | ((x) << 8)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
+#define ABDA_SWAP16(x) SWV_SWAP16(x, ((u16) (((x) >> 8) | ((x) << 8))))
 
 void AbkScene_SetCurrentMomlistId(AbkScene *arg0, s32 arg1, s32 arg2) {
     M2C_UNK AbkData_SelectObject(void *, u32);
@@ -139,7 +139,7 @@ IzWarning(lbl_803B7808.chunkNull);
 goto fail;
 }
 offset=arg0->f18;
-if(arg0->f0!=0x41424441) {
+if(arg0->f0!=SWV_FOURCC(0x41424441)) {
 IzWarning(lbl_803B7808.wrong);
 goto fail;
 }
@@ -154,17 +154,24 @@ swapped=((report<<8)&0xFF0000);
 swapped |= report<<24;
 swapped=(swapped&~0xFF00)|((report>>8)&0xFF00);
 swapped=(swapped&~0xFF)|(report>>24);
+#ifdef TARGET_PC
+swapped=report; /* PC: the data is little-endian, no swap */
+#endif
 IzWarning(lbl_803B7808.abdaVer,swapped/100,swapped%100);
 goto fail;
 }
 chunk=(T_fn_8001DF18_chunk *)((u8 *)arg0+ABDA_SWAP32(offset));
-if(chunk->f0!=0x504F4630) {
+if(chunk->f0!=SWV_FOURCC(0x504F4630)) {
 IzWarning(lbl_803B7808.noPof0);
 goto fail;
 }
 chunkOffset=chunk->f8;
 IzPof0Apply(((s32)arg0),(u8 *)chunk+ABDA_SWAP32(chunkOffset));
+#ifdef TARGET_PC
+arg0->fC=0x100; /* PC: the PPC stored u16 1, i.e. the LE file flag 0x100 ("relocated") */
+#else
 arg0->fC=1;
+#endif
 }
 return ((s32)arg0);
 fail:
@@ -176,7 +183,7 @@ s32 AbkGetABDASubChunk(S8001E0A4 *arg0, u32 arg1) {
     u32 x;
     T_fn_8001E0A4_p *p;
 
-    if (arg0 != 0 && arg0->f0 == 0x41424441) {
+    if (arg0 != 0 && arg0->f0 == SWV_FOURCC(0x41424441)) {
         flags = arg0->fC;
         if (!(!ABDA_SWAP16(flags) & 0x100)) {
             x = arg0->f14;

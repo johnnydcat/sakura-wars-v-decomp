@@ -61,9 +61,18 @@ M2C_UNK IzMtx_Concat(void *, void *, void *);
 M2C_UNK IzMtx_GetTrans(void *, void *);
 
 struct VModel : DelBase10 {
+#ifdef TARGET_PC
+    void *swv_vt_VModel; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_VModel, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_VModel, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_VModel, 0x10, void (*)(void *))((void *)this); }
+    s32 slot3(s32 a0) { return SWV_VFN(swv_vt_VModel, 0x14, s32 (*)(void *, s32))((void *)this, a0); }
+    void slot4() { return SWV_VFN(swv_vt_VModel, 0x18, void (*)(void *))((void *)this); }
+#else
     virtual void slot0(); virtual void slot1(); virtual void slot2();
     virtual s32 slot3(s32);
     virtual void slot4();
+#endif
     u8 p14[0x30];
     u8 f44[0x30];
 };
@@ -254,7 +263,11 @@ s32 SlgArmsText_Error(GnuTextBuf *arg0, void *fmt, ...) {
 M2C_UNK vsprintf(char *, void *, va_list);
 va_list ap;
 char buf[0x200];
+#ifdef TARGET_PC
+__builtin_va_start(ap, fmt);
+#else
 __builtin_va_info(&ap);
+#endif
 vsprintf(buf,fmt,ap);
 GnkErrorf(buf);
 arg0->f4|=0x40000000;
@@ -262,13 +275,21 @@ return 0;
 }
 
 void *SlgBs1_ctor(SlgBs1 *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, s32);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     extern void *SlgBs1_vtbl[];
     extern T_lbl_8056FFBC *gSlgWork;
     s32 *p;
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1); /* PC: r4 = arg1 per asm */
+#else
     GnkTask_ctor2(arg0);
+#endif
     SlgMsgNode_ctor((s32)&arg0->f34, arg2);
     arg0->f10 = SlgBs1_vtbl;
     arg0->f34 = &SlgBs1_vtbl[14];
@@ -317,7 +338,7 @@ s32 SlgBs1_Load(SlgBs1 *arg0, u32 *arg1) {
 
     bufA = NULL;
     bufB = NULL;
-    if (arg1 == NULL || *arg1 != 0x42533120) goto fail;
+    if (arg1 == NULL || *arg1 != SWV_FOURCC(0x42533120)) goto fail;
     if (*arg0->f48 == NULL) {
         p = GnkNew(0xB9C);
         if (p) p = SlgGameInfo_ctor(p);
@@ -329,8 +350,8 @@ s32 SlgBs1_Load(SlgBs1 *arg0, u32 *arg1) {
     b = (u32 *)GnuChunk_GetChild((s32)arg1, 5);
     hi = a[2];
     lo = a[1];
-    size = (((hi >> 24) | ((hi >> 8) & 0xFF00)) | ((hi << 24) | ((hi << 8) & 0xFF0000))) +
-           (((lo >> 24) | ((lo >> 8) & 0xFF00)) | ((lo << 24) | ((lo << 8) & 0xFF0000)));
+    size = SWV_SWAP32(hi, (((hi >> 24) | ((hi >> 8) & 0xFF00)) | ((hi << 24) | ((hi << 8) & 0xFF0000)))) +
+           SWV_SWAP32(lo, (((lo >> 24) | ((lo >> 8) & 0xFF00)) | ((lo << 24) | ((lo << 8) & 0xFF0000))));
     if (size == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
     bufA = IzMalloc(size, 0);
     if (bufA == NULL) goto fail;
@@ -338,8 +359,8 @@ s32 SlgBs1_Load(SlgBs1 *arg0, u32 *arg1) {
     GnkDecryptChunk(0x97, (s32)bufA);
     lo = b[1];
     hi = b[2];
-    sizeB = (((hi >> 24) | ((hi >> 8) & 0xFF00)) | ((hi << 24) | ((hi << 8) & 0xFF0000))) +
-           (((lo >> 24) | ((lo >> 8) & 0xFF00)) | ((lo << 24) | ((lo << 8) & 0xFF0000)));
+    sizeB = SWV_SWAP32(hi, (((hi >> 24) | ((hi >> 8) & 0xFF00)) | ((hi << 24) | ((hi << 8) & 0xFF0000)))) +
+           SWV_SWAP32(lo, (((lo >> 24) | ((lo >> 8) & 0xFF00)) | ((lo << 24) | ((lo << 8) & 0xFF0000))));
     if (sizeB == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
     bufB = IzMalloc(sizeB, 0);
     if (bufB == NULL) goto fail;
@@ -392,12 +413,12 @@ void SlgBs1_Release(SlgBs1 *arg0) {
 
     owned = *((IzBaseV**)arg0->f48);
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         *arg0->f48 = NULL;
     }
     owned = arg0->f4C;
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->f4C = 0;
     }
 }
@@ -408,11 +429,20 @@ s32 SlgBs1_GetScriptChunk2(void *arg0) {
     return GnuChunk_GetChild(gSlgMemFixArea->f8, 2);
 }
 
+#ifdef TARGET_PC
+void * SlgBs1_GetScriptChunk3(void) { /* PC: callers read r3 */
+#else
 void SlgBs1_GetScriptChunk3(void) {
+#endif
     M2C_UNK GnuChunk_GetChild(s32, M2C_UNK);
     extern T_lbl_8056FF90 *gSlgMemFixArea;
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnuChunk_GetChild(gSlgMemFixArea->f8, 3); /* PC: the PPC returned its r3 */
+#else
     GnuChunk_GetChild(gSlgMemFixArea->f8, 3);
+#endif
 }
 
 void *SlgBs1_dtor(SlgBs1 *arg0, s32 arg1) {

@@ -97,7 +97,11 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80145C34 *owner, s32 id, s
 
 s32 SlgGrid_GetCellIndex(void *arg0, s16 arg1, s32 arg2);
 
+#ifdef TARGET_PC
+void * SlgGridMoveList_ctor(SlgGridMoveList *arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void SlgGridMoveList_ctor(SlgGridMoveList *arg0, s32 arg1) {
+#endif
 
     arg0->f4 = 0;
     arg0->f8 = 0;
@@ -108,6 +112,9 @@ void SlgGridMoveList_ctor(SlgGridMoveList *arg0, s32 arg1) {
     arg0->f18 = 0;
     arg0->f1C = 0;
     arg0->f20 = arg1;
+#ifdef TARGET_PC
+    return (void *)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void *SlgGridMoveList_dtor(SlgGridMoveList *arg0, s32 arg1) {
@@ -335,6 +342,10 @@ M2C_UNK SlgGridMoveList_Remove(SlgGridMoveList *arg0, void *arg1) {
     } else {
         arg0->f18 = n->prev;
     }
+#ifdef TARGET_PC
+    return (M2C_UNK)(GnkDelete(n)); /* PC: the PPC returned its r3 */
+#else
     GnkDelete(n);
+#endif
 }
 

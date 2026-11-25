@@ -89,9 +89,17 @@ s32 GnkIsPerfMeter(void) {
 }
 
 #pragma cplusplus off
+#ifdef TARGET_PC
+void *GnkMainSequence_Create(s32 arg0);
+#else
 void GnkMainSequence_Create(s32 arg0);
+#endif
 #pragma cplusplus reset
+#ifdef TARGET_PC
+void * GnkMainSequence_Create(s32 arg0) {
+#else
 void GnkMainSequence_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     void *GnkMainSequence_ctor(GnkMainSequence *, s32);
     void *temp_r3;
@@ -100,6 +108,9 @@ void GnkMainSequence_Create(s32 arg0) {
     if (temp_r3 != 0) {
         GnkMainSequence_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 void * GnkMainSequence_ctor(GnkMainSequence *arg0, s32 arg1);
@@ -120,9 +131,15 @@ void *GnkMainSequence_vtbl[14] = {
 void * GnkMainSequence_ctor(GnkMainSequence *arg0, s32 arg1);
 #pragma cplusplus reset
 void *GnkMainSequence_ctor(GnkMainSequence *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, s32);
+
+    GnkTask_ctor2(arg0, arg1);
+#else
     M2C_UNK GnkTask_ctor2();
 
     GnkTask_ctor2();
+#endif
     arg0->f10 = (u8 *)GnkMainSequence_vtbl;
     return arg0;
 }
@@ -195,7 +212,11 @@ M2C_UNK HyDbgPrint_Push();
 M2C_UNK HyDbgPrint_SetSize();
 M2C_UNK HyDbgPrint_Pop();
 
+#ifdef TARGET_PC
+M2C_UNK GnkTask_ctor2(void *arg0, s32 arg1);
+#else
 M2C_UNK GnkTask_ctor2(void *arg0);
+#endif
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;

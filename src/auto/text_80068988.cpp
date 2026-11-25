@@ -107,7 +107,11 @@ void * GnkDebugMenuFloat_ctor(void *arg0, s32 a, s32 b, s32 c, char *d, s32 e, f
 void * GnkDebugMenuSwitch_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 void *GnkDebugScreen_ctor(GnkDebugScreen *arg0,s32 arg1,s32 arg2,s32 arg3) {
+#ifdef TARGET_PC
+f32 HySystem_GetScreenWidth(void);f32 HySystem_GetScreenHeight(void);void GnkDebugScreen_ReadScreen(T80069B04_arg0*);
+#else
 f32 HySystem_GetScreenWidth(void);f32 HySystem_GetScreenHeight(void);void GnkDebugScreen_ReadScreen(void*);
+#endif
 
 GnkDebugMenu_ctor(arg0,arg1,arg2,arg3);
 arg0->f10=GnkDebugScreen_vtbl;
@@ -226,7 +230,7 @@ obj18=GnkTask_New(0xf0);
 if(obj18)obj18=GnkDebugMenuLabel_ctor(obj18,(s32)arg0,-0x28f1,(s32)(GnkDebugScreenStrings.sD9));
 arg0->f140=obj18;
 }
-GnkDebugScreen_ReadScreen(arg0);return arg0;
+GnkDebugScreen_ReadScreen(PC_CAST(T80069B04_arg0 *) arg0);return arg0;
 }
 
 void *GnkDebugScreen_dtor(void *arg0, s32 arg1) {
@@ -429,7 +433,11 @@ void GnkDebugScreen_Apply(GnkDebugScreen *arg0) {
     void GnkDebugScreen_ApplyCenter2D(GnkDebugScreen *);
     void GnkDebugScreen_ApplyRect(GnkDebugScreen *);
     void GnkDebugScreen_ApplyAspect3D(GnkDebugScreen *);
+#ifdef TARGET_PC
+    void GnkDebugScreen_ApplyAspect2D(T80069B04_arg0 *);
+#else
     void GnkDebugScreen_ApplyAspect2D(void *);
+#endif
     void GnkDebugScreen_ApplyClip(GnkDebugScreen *);
 
     GnkDebugScreen_ApplyDisplaySize();
@@ -438,7 +446,7 @@ void GnkDebugScreen_Apply(GnkDebugScreen *arg0) {
     GnkDebugScreen_ApplyCenter2D(arg0);
     GnkDebugScreen_ApplyRect(arg0);
     GnkDebugScreen_ApplyAspect3D(arg0);
-    GnkDebugScreen_ApplyAspect2D(arg0);
+    GnkDebugScreen_ApplyAspect2D(PC_CAST(T80069B04_arg0 *) arg0);
     GnkDebugScreen_ApplyClip(arg0);
 }
 

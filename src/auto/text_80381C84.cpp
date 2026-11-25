@@ -129,21 +129,43 @@ struct StreamBase {
     u8 pad[0x10];
 };
 struct Stream : StreamBase {
+#ifdef TARGET_PC
+    void *swv_vt_Stream; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Stream, 0x8, void (*)(void *))((void *)this); }
+    s32 open(s32 a0) { return SWV_VFN(swv_vt_Stream, 0xC, s32 (*)(void *, s32))((void *)this, a0); }
+    void close() { return SWV_VFN(swv_vt_Stream, 0x10, void (*)(void *))((void *)this); }
+#else
     virtual void slot0();
     virtual s32 open(s32);
     virtual void close();
+#endif
 };
 struct StreamJob : StreamBase {
+#ifdef TARGET_PC
+ void *swv_vt_StreamJob; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+ void slot0() { return SWV_VFN(swv_vt_StreamJob, 0x8, void (*)(void *))((void *)this); }
+ void slot1() { return SWV_VFN(swv_vt_StreamJob, 0xC, void (*)(void *))((void *)this); }
+ void slot2() { return SWV_VFN(swv_vt_StreamJob, 0x10, void (*)(void *))((void *)this); }
+ void start(void *a0) { return SWV_VFN(swv_vt_StreamJob, 0x14, void (*)(void *, void *))((void *)this, a0); }
+#else
  virtual void slot0();
  virtual void slot1();
  virtual void slot2();
  virtual void start(void *);
+#endif
 };
 
 struct StreamOwner : StreamBase {
+#ifdef TARGET_PC
+    void *swv_vt_StreamOwner; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void destroy(s32 a0) { return SWV_VFN(swv_vt_StreamOwner, 0x8, void (*)(void *, s32))((void *)this, a0); }
+    s32 open(s32 a0) { return SWV_VFN(swv_vt_StreamOwner, 0xC, s32 (*)(void *, s32))((void *)this, a0); }
+    void close() { return SWV_VFN(swv_vt_StreamOwner, 0x10, void (*)(void *))((void *)this); }
+#else
     virtual void destroy(s32);
     virtual s32 open(s32);
     virtual void close();
+#endif
 };
 struct StreamRef {
     s32 magic;
@@ -157,6 +179,18 @@ struct StreamRef {
 struct ObjBase { u8 pad[0x10]; };
 
 struct Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Obj, 0x8, void (*)(void *))((void *)this); }
+    s32 slot1() { return SWV_VFN(swv_vt_Obj, 0xC, s32 (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Obj, 0x10, void (*)(void *))((void *)this); }
+    void slot3() { return SWV_VFN(swv_vt_Obj, 0x14, void (*)(void *))((void *)this); }
+    void slot4(void *a0) { return SWV_VFN(swv_vt_Obj, 0x18, void (*)(void *, void *))((void *)this, a0); }
+    void slot5() { return SWV_VFN(swv_vt_Obj, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_Obj, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_Obj, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_Obj, 0x28, void (*)(void *))((void *)this); }
+#else
     virtual void slot0();
     virtual s32 slot1();
     virtual void slot2();
@@ -166,6 +200,7 @@ struct Obj : ObjBase {
     virtual void slot6();
     virtual void slot7();
     virtual void slot8();
+#endif
 };
 
 void *GnkNew(s32);
@@ -766,7 +801,7 @@ s32 IzThreadManager_Create(const PadCopyPair *arg0) {
             return 0;
         }
         if (mgr->f4 & 0x40000000) {
-            delete mgr;
+            SWV_VDELETE(mgr);
             gIzThreadManager = 0;
             return 0;
         }

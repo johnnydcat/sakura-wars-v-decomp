@@ -120,7 +120,12 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct DelObj4 {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 M2C_UNK GnkTagErrorf(s32, void *, ...);
@@ -177,7 +182,7 @@ DelObj4 *p;
 if(arg0) {
 p=((DelObj4 *)arg0->f120);
 arg0->f10=GnuEffectParts_vtbl;
-if(p) {delete p; arg0->f120=0;}
+if(p) {SWV_VDELETE(p); arg0->f120=0;}
 if(arg0->f110) GnuEffectFile_RemoveParts((T_GnuEffectFile_RemoveParts_arg0 *)arg0->f110,(u32)arg0);
 GnuParts_dtor(arg0,0);
 if(arg1>0) GnkDelete(arg0);
@@ -185,15 +190,23 @@ if(arg1>0) GnkDelete(arg0);
 return arg0;
 }
 void GnuEffectParts_Play(GnuEffectParts *arg0,s32 arg1) {
+#ifdef TARGET_PC
+void *AbkPlayer_ctor(AbkPlayer *, f32);
+#else
 void *AbkPlayer_ctor(f32);
+#endif
 M2C_UNK AbkPlayer_Start(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
 void *AbkNew(M2C_UNK);
 DelObj4 *owned=((DelObj4 *)arg0->f120);
 AbkPlayer *p;
 T_GnuEffectParts_ctor_arg1 *self;
-if(owned) {delete owned;arg0->f120=NULL;}
+if(owned) {SWV_VDELETE(owned);arg0->f120=NULL;}
 p=(AbkPlayer *)(AbkNew(0xD0));
+#ifdef TARGET_PC
+if(p) p=(AbkPlayer *)(AbkPlayer_ctor(p,1.0f)); /* r3 = AbkNew result */
+#else
 if(p) p=(AbkPlayer *)(AbkPlayer_ctor(1.0f));
+#endif
 arg0->f120=p;
 arg0->f124=arg1;
 p->fA4=1;
@@ -204,7 +217,7 @@ void GnuEffectParts_Stop(GnuEffectParts *arg0) {
     DelObj4 *owned = ((DelObj4 *)arg0->f120);
 
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->f120 = NULL;
     }
     arg0->f124 = -1;
@@ -287,7 +300,7 @@ void *GnuEffectFile_ctor(GnuEffectFile *arg0, s32 arg1, u32 *arg2, u32 *arg3) {
     GnuEffectFile_Clear(arg0);
     arg0->f38 = (s32)(arg2);
     arg0->f3C = (s32)(arg3);
-    if (arg2 == NULL || arg3 == NULL || *arg2 != 0x41424441 || *arg3 != 0x41425253) {
+    if (arg2 == NULL || arg3 == NULL || *arg2 != SWV_FOURCC(0x41424441) || *arg3 != SWV_FOURCC(0x41425253)) {
         GnkTagErrorf((s32) arg0, (void *)GnuEffectFileStrings.s0);
         arg0->f4 |= 0x40000000;
         return arg0;
@@ -375,7 +388,7 @@ node=next;
 }
 obj=(DelObj4 *)arg0->f34;
 arg0->f50=0;
-if(obj) {delete obj; arg0->f34=0;}
+if(obj) {SWV_VDELETE(obj); arg0->f34=0;}
 if(arg0->f4&0x4000) {
 GnkMainHeapFree(arg0->f38,0);
 arg0->f38=0;
@@ -400,7 +413,7 @@ s32 GnuEffectFile_SetupAbkData(GnuEffectFile *arg0, u32 *arg1, u32 *arg2) {
     s32 AbkData_IsResourceReady(s32 *, s32, s32);
     s32 *obj;
 
-    if (*arg1 != 0x41424441 || *arg2 != 0x41425253) {
+    if (*arg1 != SWV_FOURCC(0x41424441) || *arg2 != SWV_FOURCC(0x41425253)) {
         GnkTagErrorf((s32)arg0, (void *)(GnuEffectFileStrings.sE));
         return 0;
     }
@@ -472,7 +485,7 @@ void GnuEffectFile_Phase2Pre(GnuEffectFile *arg0) {
  stage6:
  arg0->f4C=6;
  p=(T_GnuEffectFile_ctor_p2 *)arg0->f38;a=p->f4;b=p->f8;
- size=(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)));
+ size=SWV_SWAP32(a, (((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000))))+SWV_SWAP32(b, (((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000))));
  memory=GnkMainHeapAlloc(size,0);
  ((M2C_UNK(*)(s32,s32,s32))IzMemCopy)(memory,arg0->f38,size);
  arg0->f38=memory;

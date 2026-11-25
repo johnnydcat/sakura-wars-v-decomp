@@ -103,7 +103,11 @@ void *GnkTask_New(s32);
 
 extern T_lbl_8056FF88 *gSlgMain;
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 const s32 lbl_803BCA40[];
 
@@ -113,9 +117,15 @@ f32 GnuValue_GetFloat(s32);
 
 /* T_fn_8013A74C_arg0: what arg0 of SlgUnitChar10008_ctor points to */
 typedef struct T_fn_8013A74C_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_8013A74C_arg0;
+#ifdef TARGET_PC
+void *SlgUnitChar10008_ctor(T_fn_8013A74C_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through */
+#else
 void *SlgUnitChar10008_ctor(T_fn_8013A74C_arg0 *arg0) {
     M2C_UNK SlgUnit_ctor();
     SlgUnit_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitChar10008_vtbl);
     arg0->f34 = &SlgUnitChar10008_vtbl[14];
     return arg0;
@@ -131,9 +141,15 @@ s32 SlgUnitChar10008_CreateState(void *arg0, s32 arg1) {
 }
 
 void SlgUnitChar10008_OnMessage(SlgUnitChar10008 *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_OnMessage(s32, s32);
+
+    SlgUnit_OnMessage((s32)arg0, arg1); /* PC: r4 = arg1 per asm */
+#else
     M2C_UNK SlgUnit_OnMessage(s32);
 
     SlgUnit_OnMessage((s32)arg0);
+#endif
     if (arg1 == 0 && (arg0->fAC & 1)) {
         fn_8013A810((void *)arg0);
     }
@@ -185,7 +201,11 @@ void SlgUnitChar10008_OnMessageThunk(s32 arg0, s32 arg1) {
     SlgUnitChar10008_OnMessage((SlgUnitChar10008 *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitThundercloud_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitThundercloud_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitThundercloud_ctor();
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -194,6 +214,9 @@ void SlgUnitThundercloud_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitThundercloud_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitThundercloud_ctor(void *arg0);

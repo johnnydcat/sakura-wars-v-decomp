@@ -244,7 +244,11 @@ static inline void Body801C4808(S_Body801C4808_801BE388 *arg0) {
     s32 fn_801C0C48(void *);
     s32 GnuValue_GetInt(void *);
     s32 fn_801C128C(void *);
+#ifdef TARGET_PC
+    s32 fn_801A64EC(Arg801A64EC, s32);
+#else
     s32 fn_801A64EC(void *, s32);
+#endif
     s32 fn_801C6614(void *);
     void SlgUnitSys_SetActive(void *, s32, s32);
     void fn_801C319C(void *);

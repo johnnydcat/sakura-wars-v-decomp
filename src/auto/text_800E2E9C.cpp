@@ -34,6 +34,16 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct VMotion {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VMotion; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VMotion, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VMotion, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VMotion, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VMotion, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_VMotion, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VMotion, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VMotion, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -41,10 +51,26 @@ struct VMotion {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg1);
+#endif
 };
 
 struct VObj10 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VObj10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VObj10, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VObj10, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VObj10, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_VObj10, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_VObj10, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VObj10, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_VObj10, 0x20, void (*)(void *))((void *)this); }
+    void v07() { return SWV_VFN(swv_vt_VObj10, 0x24, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_VObj10, 0x28, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_VObj10, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_VObj10, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_VObj10, 0x34, void (*)(void *))((void *)this); }
+#else
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -57,12 +83,17 @@ struct VObj10 {
     virtual void v09();
     virtual void v10();
     virtual void v11();
+#endif
 };
 s32 MrsPad_IsRepeat(u64);
 static inline s32 PadTrigger(u64 mask) {
     return MrsPad_IsRepeat(mask);
 }
+#ifdef TARGET_PC
+s32 MrsPad_IsTrigger(u64);
+#else
 s32 MrsPad_IsTrigger(s32, s32);
+#endif
 
 M2C_UNK MrsUnit_dtor(void *, s32);
 
@@ -148,7 +179,7 @@ void *LdBromideMain_dtor(LdBromideMain *arg0, s32 arg1) {
         p = ((GnkTaskV *)arg0->f98);
         arg0->f10 = LdBromideMain_vtbl;
         if (p) {
-            delete p;
+            SWV_VDELETE(p);
             arg0->f98 = 0;
         }
         q = ((GnkTaskV *)arg0->f94);
@@ -224,14 +255,14 @@ void LdBromideMain_SetTextures(LdBromideMain *arg0) {
         if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(3);
         if (LdBromideMain_IsTextureReady(arg0, 0) != 0) {
             o = arg0->fAC_a[0];
-            AbkData_SetResource(res, (o->f4 & 0x20000000) ? o->f3C : 0, 0x48544558, 0, 0, 0);
+            AbkData_SetResource(res, (o->f4 & 0x20000000) ? o->f3C : 0, SWV_FOURCC(0x48544558), 0, 0, 0);
             if (arg0->f98->f120 != NULL) arg0->f98->f120->v03(1, 1);
         }
         if (LdBromideMain_IsTextureReady(arg0, 1) != 0) {
             o = arg0->fAC_a[1];
-            AbkData_SetResource(res, (o->f4 & 0x20000000) ? o->f3C : 0, 0x48544558, 1, 0, 0);
+            AbkData_SetResource(res, (o->f4 & 0x20000000) ? o->f3C : 0, SWV_FOURCC(0x48544558), 1, 0, 0);
             o = arg0->fAC_a[1];
-            AbkData_SetResource(res, (o->f4 & 0x20000000) ? o->f3C : 0, 0x48544558, 2, 0, 0);
+            AbkData_SetResource(res, (o->f4 & 0x20000000) ? o->f3C : 0, SWV_FOURCC(0x48544558), 2, 0, 0);
             if (arg0->f98->f120 != NULL) arg0->f98->f120->v03(2, 1);
             if (arg0->f98->f120 != NULL) arg0->f98->f120->v03(3, 1);
         }
@@ -239,7 +270,7 @@ void LdBromideMain_SetTextures(LdBromideMain *arg0) {
         q = arg0;
         for (i = 0; i < 3; i++, q = (LdBromideMain *)&q->f4) {
             if (q->fAC != NULL && (q->fAC_a[0]->f4 & 0x20000000)) {
-                AbkData_SetResource(res, GetRes3C_E3108(q->fAC_a[0]), 0x48544558, i, 0, 0);
+                AbkData_SetResource(res, GetRes3C_E3108(q->fAC_a[0]), SWV_FOURCC(0x48544558), i, 0, 0);
                 if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(i + 1);
                 if (arg0->f98->f120 != NULL) arg0->f98->f120->v03(i + 1, 1);
             } else {
@@ -389,7 +420,11 @@ void LdBromideMain_CmdExecute(LdBromideMain *arg0) {
     s32 GnuWipeManager_StartOut(void *);
     s32 GnuWipeManager_IsBusy(void *);
     void GnuWipeManager_SetVisible(void *, s32);
+#ifdef TARGET_PC
+    s32 MrsPad_IsTrigger(u64);
+#else
     s32 MrsPad_IsTrigger(s32, s32);
+#endif
     void MrsUnit_SetResult(void *, s32 *);
             
     GnuEffectParts *p;
@@ -440,7 +475,11 @@ void LdBromideMain_CmdExecute(LdBromideMain *arg0) {
                 goto state20;
             }
         }
+#ifdef TARGET_PC
+        if (MrsPad_IsTrigger(0x200020ULL) == 0) { /* PC: (r3=hi 0, r4=lo 0x200020) is one u64 */
+#else
         if (MrsPad_IsTrigger(0, 0x200020) == 0) {
+#endif
             break;
         }
         SysRequestAdvSE(2, 0, 0);
@@ -550,7 +589,7 @@ void LdBromideMain_CmdExecute(LdBromideMain *arg0) {
             }
         }
         if (arg0->f98 != NULL) {
-            delete ((GnkTaskV *)arg0->f98);
+            SWV_VDELETE(((GnkTaskV *)arg0->f98));
             arg0->f98 = (Obj803F7158_f98 *)NULL;
         }
         sp8 = arg0->f9C;

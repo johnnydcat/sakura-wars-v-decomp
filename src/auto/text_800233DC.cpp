@@ -110,8 +110,8 @@ extern S80362BB0 *gHyCurrentEnv;
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
-#define ABDA_SWAP16(x) ((u16) (((x) >> 8) | ((x) << 8)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
+#define ABDA_SWAP16(x) SWV_SWAP16(x, ((u16) (((x) >> 8) | ((x) << 8))))
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -140,9 +140,13 @@ f32 AbkGetRandom(s32 arg0) {
 }
 
 f32 AbkNextRandom(void) {
+#ifdef TARGET_PC
+    f32 IzUtoF(u32);
+#else
     f32 IzUtoF(u8);
+#endif
     
-    extern const u8 gAbkRandomIndex[8];
+    extern SWV_DATA_CONST u8 gAbkRandomIndex[8];
     
     return 0.00390625f * IzUtoF(AbkRandomTable[++*(u8 *)gAbkRandomIndex]);
 }
@@ -244,7 +248,11 @@ HyScreen_GetViewportSize(gHyCurrentEnv->f28,&spC,&sp8);
 }
 
 f32 fn_80023768(s32 arg0, f32 farg0, f32 farg1, f32 farg2) {
+#ifdef TARGET_PC
+    f64 fmod(f64, f64);
+#else
     f64 atan2(f32, f32);
+#endif
     f32 temp_f0;
     f32 var_f29;
 
@@ -258,7 +266,11 @@ f32 fn_80023768(s32 arg0, f32 farg0, f32 farg1, f32 farg2) {
         }
         break;
     case 2:
+#ifdef TARGET_PC
+        temp_f0 = (f32) fmod(farg0 - farg1, farg2 - farg1);
+#else
         temp_f0 = (f32) atan2(farg0 - farg1, farg2 - farg1);
+#endif
         if (var_f29 < farg1) {
             var_f29 = farg2 - temp_f0;
         } else if (var_f29 > farg2) {
@@ -270,12 +282,24 @@ f32 fn_80023768(s32 arg0, f32 farg0, f32 farg1, f32 farg2) {
 }
 
 void AbkCalcDirAngles(T_fn_80023824_arg0 *arg0, f32 farg0, f32 farg1, f32 farg2) {
+#ifdef TARGET_PC
+    f64 atan2(f64, f64);
+#else
     f64 asin(f32, f32);
+#endif
     s32 IzFtoI(f32);
     f32 IzFSqrt(f32);
 
+#ifdef TARGET_PC
+    arg0->f4 = IzFtoI(10430.378f * (f32) atan2(farg0, farg2));
+#else
     arg0->f4 = IzFtoI(10430.378f * (f32) asin(farg0, farg2));
+#endif
+#ifdef TARGET_PC
+    arg0->f0 = -IzFtoI(10430.378f * (f32) atan2(farg1, IzFSqrt(farg0 * farg0 + farg2 * farg2)));
+#else
     arg0->f0 = -IzFtoI(10430.378f * (f32) asin(farg1, IzFSqrt(farg0 * farg0 + farg2 * farg2)));
+#endif
     arg0->f8 = 0;
 }
 
@@ -412,7 +436,7 @@ void *AbkSetupABRS(S80023BB0 *arg0) {
         IzWarning(lbl_803B7A18.s0);
         goto fail;
     }
-    if (arg0->f0 != 0x41425253) {
+    if (arg0->f0 != SWV_FOURCC(0x41425253)) {
         IzWarning(lbl_803B7A18.s1F);
         goto fail;
     }
@@ -427,12 +451,15 @@ void *AbkSetupABRS(S80023BB0 *arg0) {
             swapped = (swapped & 0xFF000000) | ((report << 8) & 0xFF0000);
             swapped = (swapped & ~0xFF00) | ((report >> 8) & 0xFF00);
             swapped = (swapped & ~0xFF) | (report >> 24);
+#ifdef TARGET_PC
+            swapped = report; /* PC: the data is little-endian, no swap */
+#endif
             IzWarning(lbl_803B7A18.s9C, swapped / 100, swapped % 100);
             goto fail;
         }
         offset = arg0->f18;
         chunk = (T_fn_80023BB0_chunk *)((u8 *) arg0 + ABDA_SWAP32(offset));
-        if (chunk->f0 != 0x504F4630) {
+        if (chunk->f0 != SWV_FOURCC(0x504F4630)) {
             IzWarning(lbl_803B7A18.sC1);
             goto fail;
         }
@@ -451,14 +478,14 @@ s32 AbkGetABRSChunk(S80023D54 *arg0, u32 arg1) {
     if (arg0 == NULL) {
         return 0;
     }
-    if (arg0->f0 != 0x41425253) {
+    if (arg0->f0 != SWV_FOURCC(0x41425253)) {
         return 0;
     }
     if (!ABDA_SWAP16(arg0->fC) & 0x100) {
         return 0;
     }
     x = arg0->f14;
-    if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
+    if (arg1 >= SWV_SWAP32(x, (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))))) {
         return 0;
     }
     return ((Vfn_80023D54_0 *)((u8 *) arg0 + arg1 * 8))->f1C;
@@ -471,14 +498,14 @@ s32 AbkGetABRSChunkId(S80023D54 *arg0, u32 arg1) {
     if (arg0 == NULL) {
         return 0;
     }
-    if (arg0->f0 != 0x41425253) {
+    if (arg0->f0 != SWV_FOURCC(0x41425253)) {
         return 0;
     }
     if (!ABDA_SWAP16(arg0->fC) & 0x100) {
         return 0;
     }
     x = arg0->f14;
-    if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
+    if (arg1 >= SWV_SWAP32(x, (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))))) {
         return 0;
     }
     val = ((S80362BB0 *)((u8 *) arg0 + arg1 * 8))->f20;
@@ -491,11 +518,11 @@ u32 AbkGetABRSChunkCount(AbkActionFactory *arg0) {
     if (arg0 == NULL) {
         return 0;
     }
-    if (arg0->f0 != 0x41425253) {
+    if (arg0->f0 != SWV_FOURCC(0x41425253)) {
         return 0;
     }
     x = ((u32)arg0->f14);
-    return ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    return SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
 }
 
 static f32 fn_80059F90(f32 arg0) {
@@ -559,7 +586,7 @@ __declspec(section ".rodata") Str803B7A18 lbl_803B7A18 = {
 };
 
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
-extern __declspec(section ".sdata") const u8 gAbkRandomIndex[8] = {0}; /* an 8-byte LookupState80023428 (index byte first) */
+extern __declspec(section ".sdata") SWV_DATA_CONST u8 gAbkRandomIndex[8] = {0}; /* an 8-byte LookupState80023428 (index byte first) */
 s32 gAbkActionFactory = 0;
 
 } /* extern "C" */

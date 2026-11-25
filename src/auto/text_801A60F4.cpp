@@ -233,7 +233,11 @@ M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 M2C_UNK GnkErrorf(const char *, ...);
+#ifdef TARGET_PC
+s32 SlgGrid_FindFreePos(void *, void *, void *, void *, s32, s32, s32, s32, s32, s32, f32);
+#else
 s32 SlgGrid_FindFreePos(void *, void *, void *, void *, s32, s32, f32);
+#endif
 M2C_UNK fn_8016A040(void *, void *, void *);
 s32 fn_801CC868(s32, s32);
 f32 IzFRand(f32);
@@ -388,9 +392,15 @@ s32 SlgUnit_AreaMove(S801A62EC *arg0, void *__restrict arg1) {
     } else {
         model = tbl[idx];
     }
+#ifdef TARGET_PC
+    if (SlgGrid_FindFreePos(obj, pos, model->f294, pos, 0,
+                    fn_801CC868(flag != 0, arg0->f94), 0, 0, 0, 0, /* PC: arg6..arg9 (r9/r10/stack) unused by the callee */
+                    1.10000002f) == 0) {
+#else
     if (SlgGrid_FindFreePos(obj, pos, model->f294, pos, 0,
                     fn_801CC868(flag != 0, arg0->f94),
                     1.10000002f) == 0) {
+#endif
         GnkErrorf(SlgUnitAreaMoveStrings.s0);
         return 0;
     }

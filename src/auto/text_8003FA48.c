@@ -64,7 +64,7 @@ extern s32 gAbkWorkHeap;
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -98,7 +98,11 @@ static inline f32 SwapF32_8004747C(f32 v) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 s32 IzHeap_Alloc(s32, s32, s32);
 
@@ -129,7 +133,11 @@ void *AbkAction104_ctor(AbkAction104 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
  void *AbkAction_ctor();
  f32 IzFRand(f32);
 
+#ifdef TARGET_PC
+ AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 forwarded */
+#else
  AbkAction_ctor(arg0);
+#endif
  arg0->f4 = AbkAction104_vtbl;
  arg0->f14 = arg0->f14 | 0x40;
  arg0->f30 = 0;
@@ -155,7 +163,11 @@ f32 fn_8003FB24(const f32 *arg0) {
 void *AbkAction104_dtor(AbkAction104 *arg0, s32 arg1) {
     M2C_UNK IzHeap_Free(s32, s32, s32);
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
     extern s32 gAbkWorkHeap;
 
     if (arg0 != NULL) {
@@ -173,7 +185,11 @@ void *AbkAction104_dtor(AbkAction104 *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction104_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction104_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction104_ctor(AbkAction104 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -181,6 +197,9 @@ void AbkAction104_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction104_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction104_GetType(void) {
@@ -225,10 +244,14 @@ void AbkAction104_CalcEnter(AbkAction104 *arg0) {
 u32 fn_8003FD4C(u32 *arg0) {
     u32 x = *arg0;
 
-    return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000));
+    return SWV_SWAP32(x, (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
 }
 
+#ifdef TARGET_PC
+void AbkAction104_CalcUpdate(AbkAction104 *arg0, s32 swv_r4, f32 farg0) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction104_CalcUpdate(AbkAction104 *arg0, f32 farg0) {
+#endif
     s32 fn_80040754(AbkAction104 *, s32);
     f32 IzVec_Length(void *);
     M2C_UNK IzVec_Add();
@@ -375,10 +398,17 @@ void fn_80040410(T_fn_80040410_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f8 = arg3;
 }
 
+#ifdef TARGET_PC
+/* PC: tail call 'b IzVec_Length' forwarding r3 */
+f32 fn_80040420(const f32 *arg0) {
+    return IzVec_Length((void *) arg0);
+}
+#else
 void fn_80040420(void) {
     f32 IzVec_Length();
     IzVec_Length();
 }
+#endif
 
 void AbkAction104_DrawUpdate(AbkAction104 *arg0) {
 M2C_UNK HyEnv_PushAttr(void *);
@@ -470,13 +500,25 @@ s32 fn_80040754(AbkAction104 *arg0, s32 arg1) {
     u32 fn_8003FD4C(u32 *);
     void fn_80040404(s32, s32);
     void fn_80040410(T_fn_80040410_arg0 *, s32, s32, s32);
+#ifdef TARGET_PC
+    f32 fn_80040420(const f32 *);
+#else
     void fn_80040420(void);
+#endif
     s32 fn_80040708(void);
     s32 fn_80041550(S80041550 *);
+#ifdef TARGET_PC
+    void fn_80041558(f32 *, const f32 *, const f32 *);
+#else
     void fn_80041558(void);
+#endif
     void fn_8004155C(s32);
     void fn_80041564(T_fn_80041564_arg0 *, f32, f32, f32);
+#ifdef TARGET_PC
+    void fn_8004157C(f32 *, f32 *, f32 *);
+#else
     void fn_8004157C(void);
+#endif
     void fn_80041580(s32, f32);
     void fn_80041588(s32, s32);
     void fn_80041590(T_fn_80041564_arg0 *, const T_fn_80041590_arg1 *);
@@ -503,7 +545,11 @@ s32 fn_80040754(AbkAction104 *arg0, s32 arg1) {
 #define PART (&arg0->f40[arg1])
 #define F(m) fn_8003FB24(&arg0->f2C->m)
 #define D(m) fn_8003FD4C(&arg0->f2C->m)
+#ifdef TARGET_PC
+#define RANGE(lo, hi) fn_800415F4(lo, hi) /* r3 stale; callee reads only f1, f2 */
+#else
 #define RANGE(lo, hi) ((f32 (*)(void *, f32, f32)) fn_800415F4)(arg0, lo, hi)
+#endif
 #define IRANGE(lo, hi) fn_80041670(arg0, lo, hi)
 #define RAND1() (IzFRand(2.0f) - 1.0f)
 #define H(x) ((x) / 2.0f)
@@ -616,11 +662,19 @@ s32 fn_80041550(S80041550 *arg0) {
     return arg0->f24;
 }
 
+#ifdef TARGET_PC
+/* PC: tail call 'b IzVec_Sub' forwarding r3-r5 */
+void fn_80041558(f32 *arg0, const f32 *arg1, const f32 *arg2);
+void fn_80041558(f32 *arg0, const f32 *arg1, const f32 *arg2) {
+    IzVec_Sub(arg0, (void *) arg1, (void *) arg2);
+}
+#else
 void fn_80041558(void);
 void fn_80041558(void) {
     M2C_UNK IzVec_Sub();
     IzVec_Sub();
 }
+#endif
 
 void fn_8004155C(s32 arg0);
 void fn_8004155C(s32 arg0) {
@@ -638,11 +692,20 @@ void fn_80041564(T_fn_80041564_arg0 *arg0, f32 farg0, f32 farg1, f32 farg2) {
     arg0->fC = 1.0f;
 }
 
+#ifdef TARGET_PC
+/* PC: tail call 'b IzVec_Cross' forwarding r3-r5 */
+void fn_8004157C(f32 *arg0, f32 *arg1, f32 *arg2);
+void fn_8004157C(f32 *arg0, f32 *arg1, f32 *arg2) {
+    void IzVec_Cross(f32 *, f32 *, f32 *);
+    IzVec_Cross(arg0, arg1, arg2);
+}
+#else
 void fn_8004157C(void);
 void fn_8004157C(void) {
     M2C_UNK IzVec_Cross();
     IzVec_Cross();
 }
+#endif
 
 void fn_80041580(s32 arg0, f32 farg0);
 void fn_80041580(s32 arg0, f32 farg0) {

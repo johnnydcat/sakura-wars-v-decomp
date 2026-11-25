@@ -134,7 +134,11 @@ s32 SlgThinkCtrl_CreateThink(void);
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 void *SlgUnitGaran1004_PickLowerHp(S80101978 *arg0, S80101978 *arg1) {
     f32 IzItoF(s32);
@@ -256,10 +260,22 @@ s32 SlgUnitGaran1004_SelectRecoverTarget(void) {
 
 /* T_fn_80101D5C_arg0: what arg0 of SlgUnitGaran1004_ctor points to */
 typedef struct T_fn_80101D5C_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x494]; s32 f4CC; } T_fn_80101D5C_arg0;
+#ifdef TARGET_PC
+void *SlgUnitGaran1004_ctor(T_fn_80101D5C_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: r4-r7 passed through to SlgUnit_ctor */
+#else
 void *SlgUnitGaran1004_ctor(T_fn_80101D5C_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *a);
+#endif
     
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitGaran1004_vtbl;
     arg0->f34 = &SlgUnitGaran1004_vtbl[14];
     arg0->f4CC = -1;
@@ -281,6 +297,9 @@ void *SlgUnitGaran1004_CreateThinker(s32 arg0) {
     return temp_r3;
 }
 
+#ifdef TARGET_PC
+struct T_fn_80101FCC_arg0;
+#endif
 s32 SlgUnitGaran1004_CreateState(SlgUnitGaran1004 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern T_lbl_8056FFBC *gSlgWork;
     void *GnkTask_New(s32);
@@ -354,9 +373,17 @@ s32 SlgUnitGaran1004_CreateState(SlgUnitGaran1004 *arg0, s32 arg1, s32 arg2, s32
 /* T_fn_80101FCC_arg0: what arg0 of SlgUnitGaran1004StateRecover_ctor points to */
 typedef struct T_fn_80101FCC_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x10]; s32 f48; u8 p4C[0x24]; s32 f70; s32 f74; s32 f78; } T_fn_80101FCC_arg0;
 void *SlgUnitGaran1004StateRecover_ctor(T_fn_80101FCC_arg0 *arg0, SlgUnitGaran1004 *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateRecover_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateRecover_ctor(void *);
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateRecover_ctor(arg0, unused1, unused2, unused3, unused4); /* PC: r3-r7 passed through per asm */
+#else
     SlgUnitStateRecover_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitGaran1004StateRecover_vtbl;
     arg0->f34 = &SlgUnitGaran1004StateRecover_vtbl[14];
     arg0->f70 = 0;
@@ -375,8 +402,15 @@ void SlgUnitGaran1004StateRecover_Kill(SlgUnitGaran1004StateRecover *arg0) {
     SlgUnitStateRecover_Kill(arg0);
 }
 
+#ifdef TARGET_PC
+struct T_fn_80102468_arg1;
+#endif
 void SlgUnitGaran1004StateRecover_Phase1Pre(SlgUnitGaran1004StateRecover *arg0) {
+#ifdef TARGET_PC
+M2C_UNK SlgUnits_FindByCharId(s32, s32, s32); M2C_UNK fn_801B4074(s32,s32,s32,s32); s32 fn_80102468(s32,struct T_fn_80102468_arg1*); s32 fn_801024F8(s32,T80101E0C_r*); f32 IzItoF(s32);
+#else
 M2C_UNK SlgUnits_FindByCharId(s32, s32, s32); M2C_UNK fn_801B4074(s32,s32,s32,s32); s32 fn_80102468(s32,void*); s32 fn_801024F8(s32,void*); f32 IzItoF(s32);
+#endif
 void SlgUnitStateRecover_Phase1Pre(void*); void SlgUnit_CreateStatusGauge(void*);void SlgUnit_ApplyPendingDeltas(void*);void SlgUnitStatusGauge_Start(void*);
 s32 SlgUnitStatusGauge_IsSettled(void*);void fn_801C04AC(void*,s32,s32);M2C_UNK fn_801BFC14(s32);
 M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32); M2C_UNK SlgUnitAbk_AttachToUnit(void*,s32,s32);
@@ -472,7 +506,11 @@ extern T_lbl_8056FF68 *gSlgFlag;
                     }
                     temp_r3 = (T80101E0C_r *)SlgUnit_CreateAbkFromDesc(arg0->f4C, var_r4_2, 0x4E21, 1);
                     SlgUnitAbk_AttachToUnit(temp_r3, temp_r30->f90, -1);
+#ifdef TARGET_PC
+                    fn_801B4074((s32)arg0->f4C, 0x4E20, fn_80102468((s32)arg0, (struct T_fn_80102468_arg1 *)arg0->f70), 1);
+#else
                     fn_801B4074((s32)arg0->f4C, 0x4E20, fn_80102468((s32)arg0, arg0->f70), 1);
+#endif
                     fn_801B4074((s32)arg0->f4C, 0x4E21, fn_801024F8((s32)arg0, arg0->f70), 1);
                     temp_r3_4 = arg0->f4C;
                     fn_801BFED8(temp_r3_4, temp_r3_4->f7E);
@@ -633,7 +671,11 @@ s32 SlgUnitGaran1004_dtor(SlgUnit *arg0, s32 arg1);
 M2C_UNK SlgUnitGaran1004StateRecover_dtor(SlgUnit *arg0, s32 arg1);
 void * SlgUnitGaran1004Thinker_dtor(SlgUnit *arg0, s32 arg1);
 void SlgUnitGaran1004_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitGaran1004StateRecover_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitGaran1004StateRecover_dtorThunk(s32 arg0);
+#endif
 void SlgUnitGaran1004Thinker_dtorThunk(s32 arg0, s32 arg1);
 
 M2C_UNK SlgUnit_SlotB0(void *);
@@ -697,14 +739,22 @@ void *SlgUnitGaran1004_vtbl[0x3A] = { (void *)0x00000000, (void *)0x00000000, (v
 
 s32 SlgUnitGaran1004Thinker_EvaluateTarget(s32 arg0, s32 arg1, s32 arg2) {
     s32 SlgUnitGaran1004_SelectRecoverTarget();
+#ifdef TARGET_PC
+    s32 SlgThinkCtrl_EvaluateTarget(s32, s32, s32);
+#else
     s32 SlgThinkCtrl_EvaluateTarget();
+#endif
     s32 temp_r3;
 
     if (arg2 == 0) {
         temp_r3 = SlgUnitGaran1004_SelectRecoverTarget();
         return ((s32) ~((temp_r3 - arg1) | (arg1 - temp_r3)) >> 0x1F) & 0x64;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_EvaluateTarget(arg0, arg1, arg2); /* PC: r3-r5 passed through per asm */
+#else
     return SlgThinkCtrl_EvaluateTarget();
+#endif
 }
 
 s32 SlgUnitGaran1004_dtor(SlgUnit *arg0, s32 arg1) {
@@ -765,9 +815,17 @@ void SlgUnitGaran1004_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitGaran1004_dtor((SlgUnit *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitGaran1004StateRecover_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitGaran1004StateRecover_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitGaran1004StateRecover_dtor(SlgUnit *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitGaran1004StateRecover_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitGaran1004StateRecover_dtor)(arg0 - 0x34);
+#endif
 }
 
 void SlgUnitGaran1004Thinker_dtorThunk(s32 arg0, s32 arg1) {
@@ -775,7 +833,11 @@ void SlgUnitGaran1004Thinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitGaran1004Thinker_dtor((SlgUnit *)((char *)arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitIwaA_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitIwaA_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitIwaA_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -784,6 +846,9 @@ void SlgUnitIwaA_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitIwaA_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitIwaA_ctor(void *arg0);

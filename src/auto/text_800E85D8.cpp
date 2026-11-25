@@ -64,10 +64,18 @@ s32 GnuWipeManager_IsBusy(void *arg0);
 
 s32 GnuWipeManager_Get(void);
 
+#ifdef TARGET_PC
+void *LdPotMenu_ctor(LdPotMenu *arg0, void *arg1) { /* PC: r4 forwarded to LdViewerBase_ctor */
+#else
 void *LdPotMenu_ctor(LdPotMenu *arg0) {
+#endif
     M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
 
+#ifdef TARGET_PC
+    LdViewerBase_ctor(arg0, (M2C_UNK)arg1);
+#else
     ((M2C_UNK (*)(void *))LdViewerBase_ctor)(arg0);
+#endif
     arg0->f10 = ((M2C_UNK *)LdPotMenu_vtbl);
     arg0->f94 = 0;
     arg0->f98 = 0;

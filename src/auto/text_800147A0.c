@@ -99,7 +99,11 @@ extern const char lbl_803B7268[];
 
 typedef struct Unk80015350Entry { s32 unk0, unk4; union { u64 unk8; struct { u32 hi, lo; } unk8w; }; u64 unk10; } Unk80015350Entry;
 extern const Unk80015350Entry lbl_803B7148[];
+#ifdef TARGET_PC
+f32 IzPadClient_GetAxisF(void *, s32);
+#else
 f32 IzPadClient_GetAxisF(void *);
+#endif
 
 extern const f32 lbl_80570E98[];
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
@@ -167,23 +171,39 @@ M2C_UNK GnkPadUpdate() {
 
 void *GnkPadClient_ctor(GnkPadClient *arg0, s32 arg1) {
     void GnkPadClient_Init(GnkPadClient *, void *);
+#ifdef TARGET_PC
+    M2C_UNK IzPadClient_ctor(void *, s32);
+#else
     M2C_UNK IzPadClient_ctor();
+#endif
     extern void *GnkPadClient_vtbl[];
 
+#ifdef TARGET_PC
+    IzPadClient_ctor(arg0, arg1); /* PC: r4 = arg1 per asm */
+#else
     IzPadClient_ctor();
+#endif
     arg0->f10 = (void *)GnkPadClient_vtbl;
     GnkPadClient_Init(arg0, GnkPadClient_vtbl);
     return arg0;
 }
 
 void *GnkPadClient_ctor2(GnkPadClient *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
+#ifdef TARGET_PC
+    M2C_UNK IzPadClient_ctor(void *, s32);
+#else
     M2C_UNK IzPadClient_ctor(void *);
+#endif
     void GnkPadClient_Init(GnkPadClient *, void *);
     s32 GnkPadClient_SetupHistory(GnkPadClient *, s32, f32);
     void fn_80014B64();
     extern void *GnkPadClient_vtbl[];
 
+#ifdef TARGET_PC
+    IzPadClient_ctor(arg0, arg1); /* PC: r4 = arg1 per asm */
+#else
     IzPadClient_ctor(arg0);
+#endif
     arg0->f10 = (void *)GnkPadClient_vtbl;
     GnkPadClient_Init(arg0, GnkPadClient_vtbl);
     if (arg2 == 0 || GnkPadClient_SetupHistory(arg0, arg3, farg0) != 0) {
@@ -309,11 +329,19 @@ ListNode214 *GnkPadClient_dtor(ListNode214 *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void fn_80014B64(GnkPadClient *arg0);
+void fn_80014B64(GnkPadClient *arg0) { /* PC: r3 forwarded */
+    M2C_UNK GnkPadClient_FreeHistory(GnkPadClient *);
+    GnkPadClient_FreeHistory(arg0);
+}
+#else
 void fn_80014B64(void);
 void fn_80014B64(void) {
     M2C_UNK GnkPadClient_FreeHistory();
     GnkPadClient_FreeHistory();
 }
+#endif
 
 s32 GnkPadClient_SetupHistory(GnkPadClient *arg0, s32 arg1, f32 farg0);
 s32 GnkPadClient_SetupHistory(GnkPadClient *arg0, s32 arg1, f32 farg0) {
@@ -429,10 +457,18 @@ return 1;
 
 void GnkPadClient_PostUpdate(ListNode214 *arg0);
 void GnkPadClient_PostUpdate(ListNode214 *arg0) {
+#ifdef TARGET_PC
+    void GnkPadClient_RecordFrame(GnkPadClient *arg0);
+#else
     void GnkPadClient_RecordFrame();
+#endif
     if (!(arg0->f4 & 0x40000000)) {
         if ((s32) arg0->f1BC != 0) {
+#ifdef TARGET_PC
+            GnkPadClient_RecordFrame((GnkPadClient *) arg0);
+#else
             GnkPadClient_RecordFrame();
+#endif
         }
         arg0->f1EC = 0;
         arg0->f1E8 = 0;
@@ -520,8 +556,14 @@ f32 GnkPadClient_GetButtonAxis(S80015350 *arg0, s32 arg1) {
  } else {
   u32 low = entry->unk8w.lo;
  u32 high = entry->unk8w.hi;
+#ifdef TARGET_PC
+ /* PC: r4 = low word of entry->unk8 / entry->unk10 per asm (lwz r4,0xc / 0x14(entry)) */
+ if (((low ^ -1) | high) != 0) value = IzPadClient_GetAxisF(arg0, (s32)(u32)entry->unk8);
+  if (entry->unk0 && entry->unk10 != 0xFFFFFFFFULL) value -= IzPadClient_GetAxisF(arg0, (s32)(u32)entry->unk10);
+#else
  if (((low ^ -1) | high) != 0) value = IzPadClient_GetAxisF(arg0);
   if (entry->unk0 && entry->unk10 != 0xFFFFFFFFULL) value -= IzPadClient_GetAxisF(arg0);
+#endif
  }
  return value;
 }
@@ -620,7 +662,11 @@ extern void *GnkRootTask_vtbl[14];
 extern f32 gGnkFrameRate;
 extern s32 lbl_8056EC64;
 
+#ifdef TARGET_PC
+const u8 lbl_803B70A0[144] = { 16, 1, 16, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 160, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 64, 0, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 const u8 lbl_803B70A0[144] = { 0, 0, 0, 0, 0, 16, 1, 16, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 160, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+#endif
 const s32 lbl_803B7130[6] = { 1, 0, 3, 2, 5, 4 };
 const Unk80015350Entry lbl_803B7148[12] = { { 0, 0, 0xFFFFFFFFULL, 0xFFFFFFFFULL }, { 0, 0, 0x1ULL, 0xFFFFFFFFULL }, { 0, 0, 0x0ULL, 0xFFFFFFFFULL }, { 1, 1, 0x100010ULL, 0x200020ULL }, { 1, 1, 0x8ULL, 0x4ULL }, { 1, 1, 0x1ULL, 0x2ULL }, { 1, 1, 0x41000ULL, 0x82000ULL }, { 0, 0, 0x3ULL, 0xFFFFFFFFULL }, { 0, 0, 0x2ULL, 0xFFFFFFFFULL }, { 0, 0, 0x5ULL, 0xFFFFFFFFULL }, { 0, 0, 0x4ULL, 0xFFFFFFFFULL }, { 1, 0, 0x7ULL, 0x6ULL } };
 extern const char lbl_803B7268[136];

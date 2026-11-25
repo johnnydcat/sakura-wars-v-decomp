@@ -640,7 +640,12 @@ void MrsScrCmd_PlaneCue(T_MrsScrCmd_PlaneCue_arg0 *arg0) {
     T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
 
+#ifdef TARGET_PC
+    s32 pc_unit;
+    if ((pc_unit = MrsGetUnit(0x105)) == 0) {
+#else
     if (MrsGetUnit(0x105) == 0) {
+#endif
         v.obj = NULL;
         v.value.i = 0;
         v.type = 0;
@@ -657,7 +662,11 @@ void MrsScrCmd_PlaneCue(T_MrsScrCmd_PlaneCue_arg0 *arg0) {
             }
         }
     } else {
+#ifdef TARGET_PC
+        v2.value.i = MrsScene_CountActivePlanes(pc_unit); /* PC: r3 = MrsGetUnit(0x105) */
+#else
         v2.value.i = MrsScene_CountActivePlanes();
+#endif
         v2.obj = NULL;
         v2.type = 0;
         arg0->f2BC |= 0x80;
@@ -1950,10 +1959,17 @@ void MrsScrCmd_Wipe(T_MrsScrCmd_FaceRequest_arg0 *arg0) {
 
 void MrsScrCmd_PadGet(T_MrsScrCmd_PackEffectMomListId_arg0 *arg0) {
 u64 __shl2i(u64,s32);
+#ifdef TARGET_PC
+s32 MrsPad_IsHold(u64);
+s32 MrsPad_IsTrigger(u64);
+s32 MrsPad_IsTrigger2(u64);
+s32 MrsPad_IsRepeat(u64);
+#else
 s32 MrsPad_IsHold(void);
 s32 MrsPad_IsTrigger(void);
 s32 MrsPad_IsTrigger2(void);
 s32 MrsPad_IsRepeat(void);
+#endif
 M2C_UNK GnkErrorf(void*,...);
 M2C_UNK ScrValue_Assign(s32,Variant*);
 M2C_UNK IzFree(void*,M2C_UNK);
@@ -1965,15 +1981,26 @@ Variant *v;
 if(arg0->f38==0) x=arg0->f28;
 else if(arg0->f38==1) x=(s32)arg0->f28_f;
 else x=0;
+#ifdef TARGET_PC
+u64 pc_mask = ((u32)x < 64) ? ((u64)1 << x) : 0; /* PC: __shl2i(1,x) left the mask in r3:r4 for MrsPad_Is*(u64) */
+#else
 __shl2i(1,x);
+#endif
 if(arg0->f24==0) x=arg0->f14;
 else if(arg0->f24==1) x=(s32)arg0->f14_f;
 else x=0;
 switch(x) {
+#ifdef TARGET_PC
+case 0: result=MrsPad_IsHold(pc_mask); break;
+case 1: result=MrsPad_IsTrigger(pc_mask); break;
+case 2: result=MrsPad_IsTrigger2(pc_mask); break;
+case 3: result=MrsPad_IsRepeat(pc_mask); break;
+#else
 case 0: result=MrsPad_IsHold(); break;
 case 1: result=MrsPad_IsTrigger(); break;
 case 2: result=MrsPad_IsTrigger2(); break;
 case 3: result=MrsPad_IsRepeat(); break;
+#endif
 default:
 GnkErrorf(((u8 *)"script:Invalid Key Type"));
 a.obj=NULL; a.value.i=0; a.type=0;
@@ -2350,8 +2377,12 @@ void MrsScrCmd_BgmGet(T_MrsScrCmd_PlaneCue_arg0 *arg0) {
     T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
 
+#ifdef TARGET_PC
+    v.value.i = MrsBgm_GetPlayingBGM(MrsGetUnit(0x120)); /* PC: r3 = MrsGetUnit(0x120) */
+#else
     MrsGetUnit(0x120);
     v.value.i = MrsBgm_GetPlayingBGM();
+#endif
     v.obj = NULL;
     v.type = 0;
     arg0->f2BC |= 0x80;
@@ -3207,7 +3238,11 @@ void *ScrInst_dtor(Obj *arg0, s32 arg1) {
     M2C_UNK IzFree(void *, M2C_UNK);
     void GnkDelete();
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
+#ifdef TARGET_PC
+    extern M2C_UNK Variant_dtor[];
+#else
     M2C_UNK Variant_dtor();
+#endif
     T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     void **temp;
@@ -3254,7 +3289,11 @@ void *MrsScrInst_dtor(Obj *arg0, s32 arg1) {
     M2C_UNK IzFree(void *, M2C_UNK);
     void GnkDelete();
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
+#ifdef TARGET_PC
+    extern M2C_UNK Variant_dtor[];
+#else
     M2C_UNK Variant_dtor();
+#endif
     T_MrsScrCmd_PlaneLoad_obj *obj;
     s32 count;
     void **temp;
@@ -3292,10 +3331,17 @@ void *MrsScrInst_dtor(Obj *arg0, s32 arg1) {
 }
 
 void *MrsScriptModule_dtor(void *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void GnkDelete();
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        GnkDelete(arg0); /* PC: PPC passed arg0 in r3 */
+#else
     void GnkDelete();
 
     if ((arg0 != NULL) && (arg1 > 0)) {
         GnkDelete();
+#endif
     }
     return arg0;
 }
@@ -3350,62 +3396,62 @@ char lbl_803E991C[] = "SlideNcShow";
 char lbl_803E9928[] = "SlideNcScroll";
 char lbl_803E9938[] = "SlideNcExec";
 ScriptCmdEntry MrsScriptCommandTable[56] = {
-    { 0x10001000, 3, { 0, 0, 0 }, lbl_803E96D8, 0 },
-    { 0x10011000, 1, { 0, 0, 0 }, lbl_803E96E4, 0 },
-    { 0x10021800, 4, { 0, 0, 0 }, lbl_803E96F0, 0 },
-    { 0x10031000, 0, { 0, 0, 0 }, lbl_803E96FC, 0 },
-    { 0x10041800, 4, { 0, 0, 0 }, lbl_803E9708, 0 },
-    { 0x10051800, 5, { 0, 0, 0 }, lbl_803E9714, 0 },
-    { 0x10101800, 3, { 0, 0, 0 }, lbl_803E9720, 0 },
-    { 0x10110000, 0, { 0, 0, 0 }, lbl_8056F2B8, 0 },
-    { 0x10120800, 8, { 0, 0, 0 }, lbl_8056F2C0, 0 },
-    { 0x10200000, 2, { 0, 0, 0 }, lbl_8056F2C8, 0 },
-    { 0x10210000, 1, { 0, 0, 0 }, lbl_803E972C, 0 },
-    { 0x10220000, 1, { 0, 0, 0 }, lbl_8056F2D0, 0 },
-    { 0x10300000, 1, { 0, 0, 0 }, lbl_8056F2D8, 0 },
-    { 0x10310800, 1, { 0, 0, 0 }, lbl_8056F2DC, 0 },
-    { 0x10320000, 1, { 0, 0, 0 }, lbl_8056F2E8, 0 },
-    { 0x10330000, 0, { 0, 0, 0 }, lbl_8056F2F0, 0 },
-    { 0x10340800, 2, { 0, 0, 0 }, lbl_803E9738, 0 },
-    { 0x10350000, 0, { 0, 0, 0 }, lbl_8056F2F8, 0 },
-    { 0x10400000, 1, { 0, 0, 0 }, lbl_8056F300, 0 },
-    { 0x10410000, 0, { 0, 0, 0 }, lbl_803E9744, 0 },
-    { 0x10801800, 4, { 0, 0, 0 }, lbl_803E9750, 0 },
-    { 0x10811800, 4, { 0, 0, 0 }, lbl_803E9764, 0 },
-    { 0x10821800, 4, { 0, 0, 0 }, lbl_803E9774, 0 },
-    { 0x10831800, 3, { 0, 0, 0 }, lbl_803E9784, 0 },
-    { 0x10841800, 7, { 0, 0, 0 }, lbl_803E9798, 0 },
-    { 0x10851000, 2, { 0, 0, 0 }, lbl_803E97A8, 0 },
-    { 0x10861800, 3, { 0, 0, 0 }, lbl_803E97B8, 0 },
-    { 0x10871800, 8, { 0, 0, 0 }, lbl_803E97D0, 0 },
-    { 0x10881000, 2, { 0, 0, 0 }, lbl_803E97E0, 0 },
-    { 0x10890000, 2, { 0, 0, 0 }, lbl_803E97F0, 0 },
-    { 0x10C01800, 5, { 0, 0, 0 }, lbl_803E9800, 0 },
-    { 0x10C10000, 1, { 0, 0, 0 }, lbl_803E980C, 0 },
-    { 0x10C21000, 1, { 0, 0, 0 }, lbl_803E9818, 0 },
-    { 0x10C30000, 1, { 0, 0, 0 }, lbl_803E9828, 0 },
-    { 0x10C40000, 4, { 0, 0, 0 }, lbl_803E9838, 0 },
-    { 0x10C50000, 2, { 0, 0, 0 }, lbl_803E9848, 0 },
-    { 0x10E00000, 2, { 0, 0, 0 }, lbl_803E985C, 0 },
-    { 0x10E10000, 2, { 0, 0, 0 }, lbl_803E9870, 0 },
-    { 0x10E20000, 5, { 0, 0, 0 }, lbl_803E9880, 0 },
-    { 0x10E30000, 3, { 0, 0, 0 }, lbl_803E9894, 0 },
-    { 0x11001000, 0, { 0, 0, 0 }, lbl_803E98AC, 0 },
-    { 0x11011800, 3, { 0, 0, 0 }, lbl_803E98B8, 0 },
-    { 0x11021000, 5, { 0, 0, 0 }, lbl_803E98C8, 0 },
-    { 0x11031000, 7, { 0, 0, 0 }, lbl_803E98D8, 0 },
-    { 0x11040000, 3, { 0, 0, 0 }, lbl_803E98E8, 0 },
-    { 0x11050000, 1, { 0, 0, 0 }, lbl_803E98F4, 0 },
-    { 0x11061000, 1, { 0, 0, 0 }, lbl_803E9900, 0 },
-    { 0x11800800, 2, { 0, 0, 0 }, lbl_8056F308, 0 },
-    { 0x11810000, 2, { 0, 0, 0 }, lbl_8056F310, 0 },
-    { 0x11820800, 7, { 0, 0, 0 }, lbl_8056F318, 0 },
-    { 0x11830800, 2, { 0, 0, 0 }, lbl_8056F320, 0 },
-    { 0x12001000, 2, { 0, 0, 0 }, lbl_803E990C, 0 },
-    { 0x12011000, 7, { 0, 0, 0 }, lbl_803E991C, 0 },
-    { 0x12021000, 6, { 0, 0, 0 }, lbl_803E9928, 0 },
-    { 0x12031000, 0, { 0, 0, 0 }, lbl_803E9938, 0 },
-    { 0x7FFF0000, 0, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0x10001000), 3, { 0, 0, 0 }, lbl_803E96D8, 0 },
+    { SWV_U16PAIR(0x10011000), 1, { 0, 0, 0 }, lbl_803E96E4, 0 },
+    { SWV_U16PAIR(0x10021800), 4, { 0, 0, 0 }, lbl_803E96F0, 0 },
+    { SWV_U16PAIR(0x10031000), 0, { 0, 0, 0 }, lbl_803E96FC, 0 },
+    { SWV_U16PAIR(0x10041800), 4, { 0, 0, 0 }, lbl_803E9708, 0 },
+    { SWV_U16PAIR(0x10051800), 5, { 0, 0, 0 }, lbl_803E9714, 0 },
+    { SWV_U16PAIR(0x10101800), 3, { 0, 0, 0 }, lbl_803E9720, 0 },
+    { SWV_U16PAIR(0x10110000), 0, { 0, 0, 0 }, lbl_8056F2B8, 0 },
+    { SWV_U16PAIR(0x10120800), 8, { 0, 0, 0 }, lbl_8056F2C0, 0 },
+    { SWV_U16PAIR(0x10200000), 2, { 0, 0, 0 }, lbl_8056F2C8, 0 },
+    { SWV_U16PAIR(0x10210000), 1, { 0, 0, 0 }, lbl_803E972C, 0 },
+    { SWV_U16PAIR(0x10220000), 1, { 0, 0, 0 }, lbl_8056F2D0, 0 },
+    { SWV_U16PAIR(0x10300000), 1, { 0, 0, 0 }, lbl_8056F2D8, 0 },
+    { SWV_U16PAIR(0x10310800), 1, { 0, 0, 0 }, lbl_8056F2DC, 0 },
+    { SWV_U16PAIR(0x10320000), 1, { 0, 0, 0 }, lbl_8056F2E8, 0 },
+    { SWV_U16PAIR(0x10330000), 0, { 0, 0, 0 }, lbl_8056F2F0, 0 },
+    { SWV_U16PAIR(0x10340800), 2, { 0, 0, 0 }, lbl_803E9738, 0 },
+    { SWV_U16PAIR(0x10350000), 0, { 0, 0, 0 }, lbl_8056F2F8, 0 },
+    { SWV_U16PAIR(0x10400000), 1, { 0, 0, 0 }, lbl_8056F300, 0 },
+    { SWV_U16PAIR(0x10410000), 0, { 0, 0, 0 }, lbl_803E9744, 0 },
+    { SWV_U16PAIR(0x10801800), 4, { 0, 0, 0 }, lbl_803E9750, 0 },
+    { SWV_U16PAIR(0x10811800), 4, { 0, 0, 0 }, lbl_803E9764, 0 },
+    { SWV_U16PAIR(0x10821800), 4, { 0, 0, 0 }, lbl_803E9774, 0 },
+    { SWV_U16PAIR(0x10831800), 3, { 0, 0, 0 }, lbl_803E9784, 0 },
+    { SWV_U16PAIR(0x10841800), 7, { 0, 0, 0 }, lbl_803E9798, 0 },
+    { SWV_U16PAIR(0x10851000), 2, { 0, 0, 0 }, lbl_803E97A8, 0 },
+    { SWV_U16PAIR(0x10861800), 3, { 0, 0, 0 }, lbl_803E97B8, 0 },
+    { SWV_U16PAIR(0x10871800), 8, { 0, 0, 0 }, lbl_803E97D0, 0 },
+    { SWV_U16PAIR(0x10881000), 2, { 0, 0, 0 }, lbl_803E97E0, 0 },
+    { SWV_U16PAIR(0x10890000), 2, { 0, 0, 0 }, lbl_803E97F0, 0 },
+    { SWV_U16PAIR(0x10C01800), 5, { 0, 0, 0 }, lbl_803E9800, 0 },
+    { SWV_U16PAIR(0x10C10000), 1, { 0, 0, 0 }, lbl_803E980C, 0 },
+    { SWV_U16PAIR(0x10C21000), 1, { 0, 0, 0 }, lbl_803E9818, 0 },
+    { SWV_U16PAIR(0x10C30000), 1, { 0, 0, 0 }, lbl_803E9828, 0 },
+    { SWV_U16PAIR(0x10C40000), 4, { 0, 0, 0 }, lbl_803E9838, 0 },
+    { SWV_U16PAIR(0x10C50000), 2, { 0, 0, 0 }, lbl_803E9848, 0 },
+    { SWV_U16PAIR(0x10E00000), 2, { 0, 0, 0 }, lbl_803E985C, 0 },
+    { SWV_U16PAIR(0x10E10000), 2, { 0, 0, 0 }, lbl_803E9870, 0 },
+    { SWV_U16PAIR(0x10E20000), 5, { 0, 0, 0 }, lbl_803E9880, 0 },
+    { SWV_U16PAIR(0x10E30000), 3, { 0, 0, 0 }, lbl_803E9894, 0 },
+    { SWV_U16PAIR(0x11001000), 0, { 0, 0, 0 }, lbl_803E98AC, 0 },
+    { SWV_U16PAIR(0x11011800), 3, { 0, 0, 0 }, lbl_803E98B8, 0 },
+    { SWV_U16PAIR(0x11021000), 5, { 0, 0, 0 }, lbl_803E98C8, 0 },
+    { SWV_U16PAIR(0x11031000), 7, { 0, 0, 0 }, lbl_803E98D8, 0 },
+    { SWV_U16PAIR(0x11040000), 3, { 0, 0, 0 }, lbl_803E98E8, 0 },
+    { SWV_U16PAIR(0x11050000), 1, { 0, 0, 0 }, lbl_803E98F4, 0 },
+    { SWV_U16PAIR(0x11061000), 1, { 0, 0, 0 }, lbl_803E9900, 0 },
+    { SWV_U16PAIR(0x11800800), 2, { 0, 0, 0 }, lbl_8056F308, 0 },
+    { SWV_U16PAIR(0x11810000), 2, { 0, 0, 0 }, lbl_8056F310, 0 },
+    { SWV_U16PAIR(0x11820800), 7, { 0, 0, 0 }, lbl_8056F318, 0 },
+    { SWV_U16PAIR(0x11830800), 2, { 0, 0, 0 }, lbl_8056F320, 0 },
+    { SWV_U16PAIR(0x12001000), 2, { 0, 0, 0 }, lbl_803E990C, 0 },
+    { SWV_U16PAIR(0x12011000), 7, { 0, 0, 0 }, lbl_803E991C, 0 },
+    { SWV_U16PAIR(0x12021000), 6, { 0, 0, 0 }, lbl_803E9928, 0 },
+    { SWV_U16PAIR(0x12031000), 0, { 0, 0, 0 }, lbl_803E9938, 0 },
+    { SWV_U16PAIR(0x7FFF0000), 0, { 0, 0, 0 }, 0, 0 },
 };
 void *MrsScriptModule_vtbl[0x5] = { (void *)0x00000000, (void *)0x00000000, (void *)MrsScriptModule_dtor, (void *)MrsScriptModule_GetCommandTable, (void *)MrsScriptModule_CreateInstance };
 void *MrsScrInst_vtbl[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)MrsScrInst_dtor, (void *)MrsScrInst_Slot0C, (void *)ScrInst_Slot10, (void *)ScrInst_LogCall, (void *)ScrInst_LogResult };

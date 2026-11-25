@@ -11,6 +11,23 @@
 /* AbkAction: vtable AbkAction_vtbl (auto/text_80022978.cpp), vptr at 0x4 */
 struct Obj803E5180V {
     u32 f0;
+#ifdef TARGET_PC
+    void *swv_vt_Obj803E5180V; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void *m80022A28(s32 a0) { return SWV_VFN(swv_vt_Obj803E5180V, 0x8, void * (*)(void *, s32))((void *)this, a0); }
+    void m80022C3C(s32 a0, f32 a1) { return SWV_VFN(swv_vt_Obj803E5180V, 0xC, void (*)(void *, s32, f32))((void *)this, a0, a1); }
+    void m80022C40(s32 a0, f32 a1) { return SWV_VFN(swv_vt_Obj803E5180V, 0x10, void (*)(void *, s32, f32))((void *)this, a0, a1); }
+    void m80022C44(s32 a0, f32 a1) { return SWV_VFN(swv_vt_Obj803E5180V, 0x14, void (*)(void *, s32, f32))((void *)this, a0, a1); }
+    void m80022C48(s32 a0, f32 a1) { return SWV_VFN(swv_vt_Obj803E5180V, 0x18, void (*)(void *, s32, f32))((void *)this, a0, a1); }
+    void m80022C4C(s32 a0, f32 a1) { return SWV_VFN(swv_vt_Obj803E5180V, 0x1C, void (*)(void *, s32, f32))((void *)this, a0, a1); }
+    void m80022D70() { return SWV_VFN(swv_vt_Obj803E5180V, 0x20, void (*)(void *))((void *)this); }
+    void m80022D74(s32 a0, f32 a1) { return SWV_VFN(swv_vt_Obj803E5180V, 0x24, void (*)(void *, s32, f32))((void *)this, a0, a1); }
+    void m80022D78() { return SWV_VFN(swv_vt_Obj803E5180V, 0x28, void (*)(void *))((void *)this); }
+    void m80022D7C(s32 a0, f32 a1) { return SWV_VFN(swv_vt_Obj803E5180V, 0x2C, void (*)(void *, s32, f32))((void *)this, a0, a1); }
+    void m80022D80(s32 a0, f32 a1) { return SWV_VFN(swv_vt_Obj803E5180V, 0x30, void (*)(void *, s32, f32))((void *)this, a0, a1); }
+    void m80022AC4(s32 a0, void *a1) { return SWV_VFN(swv_vt_Obj803E5180V, 0x34, void (*)(void *, s32, void *))((void *)this, a0, a1); }
+    void m800233D8(u32 a0, f32 a1) { return SWV_VFN(swv_vt_Obj803E5180V, 0x38, void (*)(void *, u32, f32))((void *)this, a0, a1); }
+    void m80021C54() { return SWV_VFN(swv_vt_Obj803E5180V, 0x3C, void (*)(void *))((void *)this); }
+#else
     virtual void *m80022A28(s32);                          /*  0: impl x27 */
     virtual void m80022C3C(s32, f32);                       /*  1: impl x27 */
     virtual void m80022C40(s32, f32);                       /*  2: impl x27 */
@@ -25,6 +42,7 @@ struct Obj803E5180V {
     virtual void m80022AC4(s32, void *);                    /* 11: impl x27 */
     virtual void m800233D8(u32, f32);                       /* 12: helper */
     virtual void m80021C54();                               /* 13: helper */
+#endif
 };
 #endif
 #endif

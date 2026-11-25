@@ -30,6 +30,18 @@ void SlgArmsAreaView_InitTables(void) {
     base[2].attach = value;
 }
 /* ---- moved from auto/text_8014B3A8.c (functions 0x8014B3A8-0x8014B3B8: same original file) ---- */
+#ifdef TARGET_PC
+/* PC: thunks forward r4 (and the dtor's r3 result) per asm (subi r3,r3,0x34; b target) */
+void *SlgArmsAreaView_dtor_thunk(s32 arg0, s32 arg1) {
+    void *SlgArmsAreaView_dtor(s32, s32);
+    return SlgArmsAreaView_dtor(arg0 - 0x34, arg1);
+}
+
+void SlgArmsAreaView_Procedure_thunk(s32 arg0, u32 arg1) {
+    void SlgArmsAreaView_Procedure(s32, u32);
+    SlgArmsAreaView_Procedure(arg0 - 0x34, arg1);
+}
+#else
 void SlgArmsAreaView_dtor_thunk(s32 arg0) {
     M2C_UNK SlgArmsAreaView_dtor(s32);
     SlgArmsAreaView_dtor(arg0 - 0x34);
@@ -39,6 +51,7 @@ void SlgArmsAreaView_Procedure_thunk(s32 arg0) {
     M2C_UNK SlgArmsAreaView_Procedure(s32);
     SlgArmsAreaView_Procedure(arg0 - 0x34);
 }
+#endif
 /* ---- end of moved functions (pragma state balanced) ---- */
 
 #pragma force_active on

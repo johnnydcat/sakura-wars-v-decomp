@@ -113,7 +113,17 @@ M2C_UNK IzMtx_Copy(void *, void *);
 s32 SlgUnit_FindFirstAbk(s32, s32);
 
 void *GnkTask_New(s32);
-struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
+struct V4 { s32 pad; 
+#ifdef TARGET_PC
+    void *swv_vt_V4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_V4, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_V4, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_V4, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_V4, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+#else
+    virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0;
+#endif
+     };
 M2C_UNK SlgUnit_Kill(s32);
 
 M2C_UNK SlgUnitStateAtkNormal_Slot4C(void *);
@@ -155,16 +165,26 @@ s32 SlgUnit_CreateThinker(void);
 
 void SlgUnitStateAtkNormal_BeginStep(void);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
 
 extern void *SlgUnitTn1Te_vtbl[];
 
 /* T_fn_8010A540_arg0: what arg0 of SlgUnitTn1Te_ctor points to */
 typedef struct T_fn_8010A540_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_8010A540_arg0;
+#ifdef TARGET_PC
+void *SlgUnitTn1Te_ctor(T_fn_8010A540_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+    M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through per asm */
+#else
 void *SlgUnitTn1Te_ctor(T_fn_8010A540_arg0 *arg0) {
     M2C_UNK SlgUnit_ctor(void *a);
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitTn1Te_vtbl);
     arg0->f34 = &SlgUnitTn1Te_vtbl[14];
     return arg0;
@@ -273,10 +293,18 @@ void SlgUnitTn1Te_BroadcastMessage(SlgUnitTn1TeStateAtkNormal *arg0, s32 arg1) {
 }
 
 void *SlgUnitTn1TeStateAtkNormal_ctor(SlgUnitTn1TeStateAtkNormal *arg0, SlgUnitTn1Te *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor(void *);
+#endif
     extern void *SlgUnitTn1TeStateAtkNormal_vtbl[];
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, unused1, unused2, unused3, unused4); /* PC: r4-r7 passed through per asm */
+#else
     SlgUnitStateAtkNormal_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitTn1TeStateAtkNormal_vtbl);
     arg0->f34.f0 = &SlgUnitTn1TeStateAtkNormal_vtbl[14];
     arg0->f88 = 0;
@@ -534,7 +562,11 @@ void SlgUnitTn1TeStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
     SlgUnitTn1TeStateAtkNormal_OnMessage((SlgUnitTn1TeStateAtkNormal *)(arg0 - offsetof(SlgUnitTn1TeStateAtkNormal, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitYubirobo_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitYubirobo_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitYubirobo_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -543,6 +575,9 @@ void SlgUnitYubirobo_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitYubirobo_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitYubirobo_ctor(void *arg0);

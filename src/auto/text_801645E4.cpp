@@ -114,9 +114,18 @@ M2C_UNK IzMtx_Concat(void *, void *, void *);
 M2C_UNK IzMtx_GetTrans(void *, void *);
 
 struct VModel : DelBase10 {
+#ifdef TARGET_PC
+    void *swv_vt_VModel; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_VModel, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_VModel, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_VModel, 0x10, void (*)(void *))((void *)this); }
+    s32 slot3(s32 a0) { return SWV_VFN(swv_vt_VModel, 0x14, s32 (*)(void *, s32))((void *)this, a0); }
+    void slot4() { return SWV_VFN(swv_vt_VModel, 0x18, void (*)(void *))((void *)this); }
+#else
     virtual void slot0(); virtual void slot1(); virtual void slot2();
     virtual s32 slot3(s32);
     virtual void slot4();
+#endif
 };
 
 void *SlgArmsSprite_ctor(SlgArmsSprite *arg0, s32 arg1, s32 arg2) {
@@ -216,7 +225,11 @@ void SlgArmsSprite_Update(SlgArmsSprite *arg0) {
     s32 SlgArmsTimer_Update(void *);
     M2C_UNK SlgArmsSprite_SetAction(SlgArmsSprite *, s32, s32, s32, f32, f32);
     M2C_UNK GnkDeleteArray(s32);
+#ifdef TARGET_PC
+    void SlgArmsSprite_CoordinateSprite(SlgArmsSprite *, GnuSpriteParts *);
+#else
     void SlgArmsSprite_CoordinateSprite(SlgArmsSprite *, void *);
+#endif
     void SlgArmsPrimitiveGauge_Coordinate(void *);
     void SlgArmsText_Coordinate(void *);
     void SlgArmsPrimitiveGauge_Update(void *);
@@ -366,7 +379,7 @@ void SlgArmsSprite_Update(SlgArmsSprite *arg0) {
         if (!eq || (arg0->f13C & 1)) {
             q = arg0->f1CC;
             while (q != NULL) {
-                SlgArmsSprite_CoordinateSprite(q, arg0);
+                SlgArmsSprite_CoordinateSprite(q, PC_CAST(GnuSpriteParts *) arg0);
                 q = q->f134;
             }
             q = arg0->f1DC;

@@ -92,7 +92,11 @@ void SlgUnit_PreDraw(void);
 void SlgUnit_BroadcastMessageThunk(s32 arg0);
 s32 SlgUnit_ResumeChar(void);
 void SlgUnitAhab_Kill(s32 arg0);
+#ifdef TARGET_PC
+void SlgUnitAhab_Phase3Pre(void *arg0);
+#else
 void SlgUnitAhab_Phase3Pre(void);
+#endif
 void SlgUnitAhab_OnMessage(SlgUnitAhab *arg0, s32 arg1);
 s32 SlgUnitAhab_CreateState(void);
 void * SlgUnitAhab_CreateThinker(s32 arg0);
@@ -103,10 +107,26 @@ s32 SlgUnitAhabThinker_GetThinkCost(s32 arg0, s32 arg1);
 s32 SlgUnitAhabThinker_CreateThink(SlgUnitAhabThinker *arg0, s32 arg1);
 M2C_UNK SlgUnitAhab_dtor(SlgUnitAhab *arg0, s32 arg1);
 M2C_UNK SlgUnitAhabThinker_dtor(SlgUnitAhabThinker *arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitAhab_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitAhab_dtorThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitAhab_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitAhab_OnMessageThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgThinkAhabRise_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgThinkAhabRise_dtorThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitAhabThinker_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitAhabThinker_dtorThunk(s32 arg0);
+#endif
 M2C_UNK SlgUnit_SlotB0(void *);
 M2C_UNK IzTask_Phase2Pre(void *);
 extern void SlgMsgNode_BroadcastMessage();
@@ -204,13 +224,34 @@ s32 GnkNew(s32);
 s32 SlgUnit_FindFirstAbk(s32, s32);
 
 void *GnkTask_New(s32);
-struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
+struct V4 { s32 pad; 
+#ifdef TARGET_PC
+    void *swv_vt_V4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_V4, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_V4, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_V4, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_V4, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+#else
+    virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0;
+#endif
+     };
 
 struct UnkSelection {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_UnkSelection; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_UnkSelection, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_UnkSelection, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_UnkSelection, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_UnkSelection, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_UnkSelection, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_UnkSelection, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_UnkSelection, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02();
     virtual void v03(s32, s32); virtual void v04(); virtual void v05();
     virtual void v06(s32);
+#endif
 };
 struct UnkSelectionOwner {
     u8 pad[0x14];
@@ -228,7 +269,11 @@ extern T_lbl_8056FF88 *gSlgMain;
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
 
 s32 IzIRand(s32);
@@ -275,7 +320,11 @@ void fn_8013F95C(void);
 /* ---- moved from auto/text_8013E738.c (functions 0x8013F7CC-0x8013FA10: same original file) ---- */
 
 void fn_8013F7CC(void) {
+#ifdef TARGET_PC
+    s32 SlgUnits_FindByCharId(s32, s32, s32);
+#else
     s32 SlgUnits_FindByCharId(void *, s32, s32);
+#endif
     void IzMtx_GetTrans(void *, u32, s32, s32);
     M2C_UNK IzMtx_SetTrans(void *, void *);
     f32 IzItoF(s32);
@@ -312,7 +361,11 @@ void fn_8013F7CC(void) {
             }
         }
         if (slot != 0) {
+#ifdef TARGET_PC
+            p = (T_fn_8013F7CC_p *)SlgUnits_FindByCharId(((s32)&gSlgWork->f64_s), (long)0x4E3A, (long)0);
+#else
             p = (T_fn_8013F7CC_p *)SlgUnits_FindByCharId((void *)((s32)&gSlgWork->f64_s), (long)0x4E3A, (long)0);
+#endif
             if (p != NULL) {
                 diff = gSlgFlag->f244 - p->f9C;
                 n = diff + 1;
@@ -367,14 +420,23 @@ void fn_8013F95C(void) {
 }
 /* ---- end of moved functions (pragma state balanced) ---- */
 
+#ifdef TARGET_PC
+void *SlgUnitAhab_ctor(SlgUnitAhab *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 void *SlgUnitAhab_ctor(SlgUnitAhab *arg0) {
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 M2C_UNK SlgUnitAbk_AttachToUnit(void *,s32,s32);
 
 GnuMdlInfo *table; GnuMdlInfo_entry *entry; S801B3040 *p;
 u32 index;
 s32 value;
+#ifdef TARGET_PC
+SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through per asm */
+#else
 SlgUnit_ctor(arg0);
+#endif
 arg0->f10=((u8 *)SlgUnitAhab_vtbl);
 arg0->f34=&SlgUnitAhab_vtbl[0xE];
 if(!arg0->f21C) value=0;
@@ -434,16 +496,32 @@ void SlgUnitAhab_Kill(s32 arg0) {
     SlgUnit_Kill(arg0);
 }
 
+#ifdef TARGET_PC
+void SlgUnitAhab_Phase3Pre(void *arg0) {
+    void SlgUnit_Phase3Pre(void *);
+
+    SlgUnit_Phase3Pre(arg0);
+}
+#else
 void SlgUnitAhab_Phase3Pre(void) {
     M2C_UNK SlgUnit_Phase3Pre();
 
     SlgUnit_Phase3Pre();
 }
+#endif
 
 void SlgUnitAhab_OnMessage(SlgUnitAhab *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void SlgUnit_OnMessage(void *, s32);
+#else
     M2C_UNK SlgUnit_OnMessage(s32);
+#endif
     M2C_UNK fn_8013FE0C(SlgUnitAhab *);
+#ifdef TARGET_PC
+    void fn_80140024(SlgUnitAhab *, s32);
+#else
     void fn_80140024(void *, s32);
+#endif
     M2C_UNK SlgUnit_DeleteAbk(s32, s32);
     M2C_UNK SlgSeStop(s32);
     u32 SlgUnit_RemapResId(void *, s32);
@@ -458,7 +536,11 @@ void SlgUnitAhab_OnMessage(SlgUnitAhab *arg0, s32 arg1) {
     u32 index;
     s32 value;
 
+#ifdef TARGET_PC
+    SlgUnit_OnMessage(arg0, arg1);
+#else
     SlgUnit_OnMessage((s32) arg0);
+#endif
     switch (arg1) {
     case 0:
         fn_8013FE0C(arg0);
@@ -506,7 +588,11 @@ void SlgUnitAhab_OnMessage(SlgUnitAhab *arg0, s32 arg1) {
 
 s32 fn_8013FE0C(SlgUnitAhab *arg0) {
     M2C_UNK SlgSePlay(s32, s32, s32, s32, f32);
+#ifdef TARGET_PC
+    void fn_80140024(SlgUnitAhab *, s32);
+#else
     void fn_80140024(void *, s32);
+#endif
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, s32);
     M2C_UNK IzMtx_Copy(void *, void *);
@@ -762,12 +848,20 @@ void SlgThinkAhabRise_Phase2(SlgThinkAhabRise *arg0) {
 }
 
 s32 SlgUnitAhabThinker_GetThinkCost(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgThinkCtrl_GetThinkCost(s32, s32);
+#else
     M2C_UNK SlgThinkCtrl_GetThinkCost();
+#endif
 
     if (arg1 == 0xA) {
         return 0;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_GetThinkCost(arg0, arg1); /* PC: tail call, r3/r4 passed through */
+#else
     return SlgThinkCtrl_GetThinkCost();
+#endif
 }
 
 s32 SlgUnitAhabThinker_CreateThink(SlgUnitAhabThinker *arg0, s32 arg1) {
@@ -824,27 +918,63 @@ M2C_UNK SlgUnitAhabThinker_dtor(SlgUnitAhabThinker *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitAhab_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitAhab_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitAhab_dtor(SlgUnitAhab *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitAhab_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitAhab_dtor)(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitAhab_OnMessageThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitAhab_OnMessageThunk(s32 arg0) {
+#endif
     void SlgUnitAhab_OnMessage(SlgUnitAhab *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((void (*)(s32, s32))SlgUnitAhab_OnMessage)(arg0 - 0x34, arg1);
+#else
     ((void (*)(s32))SlgUnitAhab_OnMessage)(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgThinkAhabRise_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgThinkAhabRise_dtorThunk(s32 arg0) {
+#endif
     void *SlgThinkAhabRise_dtor(SlgThinkAhabRise *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((void * (*)(s32, s32))SlgThinkAhabRise_dtor)(arg0 - 0x14, arg1);
+#else
     ((void * (*)(s32))SlgThinkAhabRise_dtor)(arg0 - 0x14);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitAhabThinker_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitAhabThinker_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitAhabThinker_dtor(SlgUnitAhabThinker *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitAhabThinker_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitAhabThinker_dtor)(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitChar20027_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitChar20027_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitChar20027_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -853,6 +983,9 @@ void SlgUnitChar20027_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitChar20027_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitChar20027_ctor(void *arg0);

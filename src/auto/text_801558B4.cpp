@@ -12,7 +12,11 @@ typedef struct Str803C01DC {
     /* 0x073 */ u8 pad73[0x1];
 } Str803C01DC;
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 #include "cls/SlgArmsPrimitiveGauge.h"
@@ -129,19 +133,31 @@ typedef struct Obj804026CC_801558B4 {
     f32 f1F4;
 } Obj804026CC_801558B4;
 
-static inline void DeleteSlot55A90(Obj804026CC_801558B4 *self, u32 i) { if (self->f1D4[i]) { delete (IzBaseV *)self->f1D4[i]; self->f1D4[i] = 0; } }
+static inline void DeleteSlot55A90(Obj804026CC_801558B4 *self, u32 i) { if (self->f1D4[i]) { SWV_VDELETE((IzBaseV *)self->f1D4[i]); self->f1D4[i] = 0; } }
 
 void SlgArmsInfoCoop_Kill(Obj804026CC_801558B4 *arg0);
 void SlgArmsInfoCoop_Phase3Pre(Obj804026CC_801558B4 *arg0);
 void SlgArmsInfoCoop_ReleaseNC(Obj804026CC_801558B4 *arg0);
 M2C_UNK GnkPrintf(const char *, ...);
+#ifdef TARGET_PC
+M2C_UNK SlgArmsBase_Phase3Pre(void *);
+#else
 M2C_UNK SlgArmsBase_Phase3Pre(void);
+#endif
 M2C_UNK SlgArmsSprite_Draw(s32);
 struct TagObj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_TagObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_TagObj, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_TagObj, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_TagObj, 0x10, void (*)(void *))((void *)this); }
+    void *find(u32 a0) { return SWV_VFN(swv_vt_TagObj, 0x14, void * (*)(void *, u32))((void *)this, a0); }
+#else
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
     virtual void *find(u32);
+#endif
 };
 
 extern const Str803C01DC SlgArmsInfoCoopStrings;
@@ -207,7 +223,7 @@ void SlgArmsInfoCoop_Kill(Obj804026CC_801558B4 *arg0) {
     GnkPrintf(SlgArmsInfoCoopStrings.s24);
     for (i = 0; i < 6; i++) {
         if (arg0->f1D4[i] != 0) {
-            delete (IzBaseV *)arg0->f1D4[i];
+            SWV_VDELETE((IzBaseV *)arg0->f1D4[i]);
             arg0->f1D4[i] = 0;
         }
     }
@@ -223,7 +239,11 @@ void SlgArmsInfoCoop_Phase2Pre(Obj804026CC_801558B4 *arg0) {
  s32 SlgArmsBase_CountDown(void*);
  void SlgArmsInfoCoop_Setup(Obj804026CC_801558B4 *arg0);
  void SlgArmsInfoCoop_SlideOut(Obj804026CC_801558B4 *);
+#ifdef TARGET_PC
+ void SlgArmsInfoCoop_DeleteSlot(Obj804026CC_801558B4 *,s32);
+#else
  void SlgArmsInfoCoop_DeleteSlot(void*,s32);
+#endif
  void *GnkNew(u32);
  void *SlgArmsSprite_ctor(void*,void*,s32);
  u32 fn_801CC49C(Chara801558B4 **,s32*);
@@ -299,7 +319,11 @@ void SlgArmsInfoCoop_Phase3Pre(Obj804026CC_801558B4 *arg0) {
     case 0:
         return;
     default:
+#ifdef TARGET_PC
+        SlgArmsBase_Phase3Pre(arg0);
+#else
         SlgArmsBase_Phase3Pre();
+#endif
         for (i = 0; i < 6; i++) {
             if (arg0->f1D4[i] != 0) {
                 SlgArmsSprite_Draw((s32) arg0->f1D4[i]);
@@ -314,7 +338,11 @@ void SlgArmsInfoCoop_Phase3Pre(Obj804026CC_801558B4 *arg0) {
 }
 
 void SlgArmsInfoCoop_Phase3Post(Obj804026CC_801558B4 *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsBase_Phase3Post(void *);
+#else
     M2C_UNK SlgArmsBase_Phase3Post();
+#endif
     s32 v;
 
     if (arg0->f4 & 0x40000000) {
@@ -326,7 +354,11 @@ void SlgArmsInfoCoop_Phase3Post(Obj804026CC_801558B4 *arg0) {
     case 0:
         return;
     default:
+#ifdef TARGET_PC
+        SlgArmsBase_Phase3Post(arg0);
+#else
         SlgArmsBase_Phase3Post();
+#endif
     }
 }
 
@@ -417,7 +449,7 @@ obj=arg0->f60[20];obj->f9C=(-800.0f);obj->fF0|=0x80000000;
 if(!mainReady){
 arg0->f1D4[5]->f128|=0x4000;
 SlgArmsSprite_SetAction(arg0->f1D4[5],0,0,-1,0.0f,0.0f);
-tagA=0x534c4c48;key=__lwbrx(&tagA,0);
+tagA=SWV_FOURCC(0x534c4c48);key=__lwbrx(&tagA,0);
 res=((TagObj*)arg0->f60[21])->find(key);
 SlgArmsSprite_AttachSpriteToBone(arg0->f60[21],arg0->f1D4[5],res);
 
@@ -438,7 +470,7 @@ m2.x=obj->f9C;m2.a=0.0f;m2.type=1;m2.y=(-30.0f);m2.b=0.25f;m2.c=0.0f;IzMemCopy(&
 obj=walk->f1D4[0];if(obj){
 obj->f128|=0x4000;
 SlgArmsSprite_SetAction(walk->f1D4[0],0,0,-1,0.0f,0.0f);
-tagB=0x534c4c42;key=__lwbrx(tagPtr,0);
+tagB=SWV_FOURCC(0x534c4c42);key=__lwbrx(tagPtr,0);
 res=((TagObj*)arg0->f60[i])->find(key);
 SlgArmsSprite_AttachSpriteToBone(*(SlgArmsSprite **)((u8*)arg0->f60+j),walk->f1D4[0],res);
 
@@ -458,7 +490,7 @@ for(i=0;i<count;i++){
 obj=SlgArmsSmallNCCreateInst(members[i],0x3d);arg0->f194[i]=obj;
 if(obj){
 index=SlgArmsInfoCoop_GetSlotSpr(arg0,n);if(index>=0){
-tagC=0x534c4c41;key=__lwbrx(&tagC,0);
+tagC=SWV_FOURCC(0x534c4c41);key=__lwbrx(&tagC,0);
 res=((TagObj*)arg0->f60[index])->find(key);
 SlgArmsSprite_AttachSpriteToBone(arg0->f60[index],arg0->f194[i],res);
 
@@ -471,7 +503,7 @@ arg0->f194[i]->f74=lbl_8056F500;
 struct {SlgArmsSprite **value;} slot;
 slot.value=&arg0->f194[i];
 slot.value[0]=SlgArmsSmallNCCreateInst(owner,0x3d);
-if(slot.value[0]){tagD=0x534c4c47;key=__lwbrx(&tagD,0);
+if(slot.value[0]){tagD=SWV_FOURCC(0x534c4c47);key=__lwbrx(&tagD,0);
 res=((TagObj*)arg0->f60[21])->find(key);
 SlgArmsSprite_AttachSpriteToBone(arg0->f60[21],slot.value[0],res);
 
@@ -536,7 +568,7 @@ void SlgArmsInfoCoop_SetupGauge(Obj804026CC_801558B4 *arg0, Chara801558B4 *arg1,
                 }
                 fn_8015D498(arg0->f68[i + 1], 0x3E, arg1, ratio);
             }
-            tagA = 0x534C4C48;
+            tagA = SWV_FOURCC(0x534C4C48);
             key = __lwbrx(&tagA, 0);
             res = ((TagObj *)arg0->f60[21])->find(key);
             SlgArmsSprite_SetupCoordinatePrim(arg0->f60[21], arg0->f68[i], res);
@@ -571,7 +603,7 @@ void SlgArmsInfoCoop_SetupGauge(Obj804026CC_801558B4 *arg0, Chara801558B4 *arg1,
             }
             idx = SlgArmsInfoCoop_GetSlotSpr(arg0, count);
             if (idx >= 0) {
-                tagC = 0x534C4C42;
+                tagC = SWV_FOURCC(0x534C4C42);
                 key = __lwbrx(&tagC, 0);
                 res = ((TagObj *)arg0->f60[idx])->find(key);
                 SlgArmsSprite_SetupCoordinatePrim(arg0->f60[idx], arg0->f68[i], res);
@@ -630,7 +662,7 @@ void SlgArmsInfoCoop_ReleaseNC(Obj804026CC_801558B4 *arg0) {
 
     for (i = 0; i < 7; i++) {
         if (arg0->f194[i] != 0) {
-            delete (IzBaseV *)arg0->f194[i];
+            SWV_VDELETE((IzBaseV *)arg0->f194[i]);
             arg0->f194[i] = 0;
         }
     }
@@ -641,16 +673,16 @@ IzBaseV *p;
 s32 index;
 index=arg1;
 p=(IzBaseV *)arg0->f60[index];
-if(p){delete p;arg0->f60[index]=0;}
+if(p){SWV_VDELETE(p);arg0->f60[index]=0;}
 index=arg1+5;
 p=(IzBaseV *)arg0->f60[index];
-if(p){delete p;arg0->f60[index]=0;}
+if(p){SWV_VDELETE(p);arg0->f60[index]=0;}
 index=arg1+10;
 p=(IzBaseV *)arg0->f60[index];
-if(p){delete p;arg0->f60[index]=0;}
+if(p){SWV_VDELETE(p);arg0->f60[index]=0;}
 index=arg1+15;
 p=(IzBaseV *)arg0->f60[index];
-if(p){delete p;arg0->f60[index]=0;}
+if(p){SWV_VDELETE(p);arg0->f60[index]=0;}
 }
 
 s32 SlgArmsInfoCoop_GetSlotSpr(Obj804026CC_801558B4 *arg0, s32 arg1) {
@@ -723,22 +755,22 @@ void SlgArmsInfoCoop_InitTables(void) {
 Layout801558B4 *base = SlgArmsInfoCoopLayout;
 u32 a,b,c,d,e,f;
 u32 value;
-a=0x534C4C42;
+a= SWV_FOURCC(0x534C4C42);
 value=__lwbrx(&a,0);
 base[10].f10=value;
-b=0x534C4C42;
+b= SWV_FOURCC(0x534C4C42);
 value=__lwbrx(&b,0);
 base[11].f10=value;
-c=0x534C4C42;
+c= SWV_FOURCC(0x534C4C42);
 value=__lwbrx(&c,0);
 base[12].f10=value;
-d=0x534C4C42;
+d= SWV_FOURCC(0x534C4C42);
 value=__lwbrx(&d,0);
 base[13].f10=value;
-e=0x534C4C42;
+e= SWV_FOURCC(0x534C4C42);
 value=__lwbrx(&e,0);
 base[14].f10=value;
-f=0x534C4C48;
+f= SWV_FOURCC(0x534C4C48);
 value=__lwbrx(&f,0);
 base[22].f10=value;
 }

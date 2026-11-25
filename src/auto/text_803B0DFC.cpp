@@ -214,6 +214,16 @@ M2C_UNK IzWarning(const char *, ...);
 
 typedef struct {
     u32 unk0;
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+    u32 unk4_18 : 14;
+    u32 unk4_17 : 1;
+    u32 unk4_5 : 12;
+    u32 unk4_4 : 1;
+    u32 unk4_3 : 1;
+    u32 unk4_2 : 1;
+    u32 unk4_1 : 1;
+    u32 unk4_0 : 1;
+#else
     u32 unk4_0 : 1;
     u32 unk4_1 : 1;
     u32 unk4_2 : 1;
@@ -222,14 +232,23 @@ typedef struct {
     u32 unk4_5 : 12;
     u32 unk4_17 : 1;
     u32 unk4_18 : 14;
+#endif
 } FlagObj;
 
 struct VItem {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VItem; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void release(s32 a0) { return SWV_VFN(swv_vt_VItem, 0x8, void (*)(void *, s32))((void *)this, a0); }
+    void v1() { return SWV_VFN(swv_vt_VItem, 0xC, void (*)(void *))((void *)this); }
+    void v2() { return SWV_VFN(swv_vt_VItem, 0x10, void (*)(void *))((void *)this); }
+    void stop() { return SWV_VFN(swv_vt_VItem, 0x14, void (*)(void *))((void *)this); }
+#else
     virtual void release(s32);
     virtual void v1();
     virtual void v2();
     virtual void stop();
+#endif
 };
 typedef struct {
     u8 pad[0x14];
@@ -241,7 +260,12 @@ M2C_UNK IzFree(void *, M2C_UNK);
 
 struct VDel {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VDel; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void release(s32 a0) { return SWV_VFN(swv_vt_VDel, 0x8, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void release(s32);
+#endif
 };
 M2C_UNK GnkDelete(void *);
 
@@ -301,7 +325,7 @@ s32 MlSfdSystem_Create(s32 arg0, f32 farg0) {
 
 void MlSfdSystem_Destroy(void) {
  extern s32 gMlSfdSystem;
- if(gMlSfdSystem) { delete (GnkTaskV *)gMlSfdSystem; gMlSfdSystem=0; }
+ if(gMlSfdSystem) { SWV_VDELETE((GnkTaskV *)gMlSfdSystem); gMlSfdSystem=0; }
 }
 
 void MlSfdSystem_Exec(void) {
@@ -366,7 +390,7 @@ void *MlSfdSystem_ctor(MlSfdSystem *arg0, s32 arg1, f32 arg2) {
     arg0->fC = 0;
     arg0->f10 = ((u8 *)MlSfdSystem_vtbl);
     x = IzFourCC(0x53464453);
-    arg0->f0 = (s32)(((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
+    arg0->f0 = (s32)SWV_SWAP32(x, (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
     arg0->f14 = (void *)0x10;
     IzMemSet(&arg0->f18, 0, 0x40);
     arg0->f58 = 0;
@@ -542,7 +566,7 @@ void *MlSfdWork_ctor(MlSfdWork *arg0, s32 arg1) {
     arg0->f0->f10 = &MlSfdWork_vtbl[6];
     arg0->f0->f160 = (u8 *)&arg0->f18 - (u8 *)arg0->f0;
     x = IzFourCC(0x53464457);
-    arg0->f0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    arg0->f0->f0 = SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
@@ -873,8 +897,10 @@ s32 MlSfdWork_UnregistMemory(MlSfdWork *arg0, Obj8043A098_f8 *arg1) {
 
 /* MlSfdWork_dtorThunk: Obj803B0DFC's virtual-base thunk for its destructor, emitted by the compiler (see VBase803B.h); its
    other thunks are the same weak functions as Obj803B0BC0's in text_803B0BC0.c, which the linker keeps */
+#ifndef TARGET_PC /* PC: the thunks are PORT/platform/compat/src/swv_cxx_aliases.c (mwcc's object model) */
 #include "VBase803B.h"
 void Obj803B0DFC::key() {}
+#endif
 
 u32 IzFourCC(u32);
 M2C_UNK IzMemSet(void *, s32, s32);

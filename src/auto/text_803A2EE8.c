@@ -236,11 +236,17 @@ s32 IzVu_IsValidPrimSetup(S803A31D4 *arg0) {
 
 s32 IzVu_IsReady(s32 arg0) {
     s32 IzVu_IsValidBuffers(s32);
+#ifndef TARGET_PC
     s32 IzVu_IsValidPrimSetup();
+#endif
     s32 var_r31;
 
     var_r31 = 0;
+#ifdef TARGET_PC
+    if ((IzVu_IsValidPrimSetup((S803A31D4 *)arg0) != 0) && (IzVu_IsValidBuffers(arg0) != 0)) {
+#else
     if ((IzVu_IsValidPrimSetup() != 0) && (IzVu_IsValidBuffers(arg0) != 0)) {
+#endif
         var_r31 = 1;
     }
     return var_r31;

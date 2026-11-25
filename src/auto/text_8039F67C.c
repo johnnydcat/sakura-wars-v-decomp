@@ -16,7 +16,11 @@ f32 IzFSqrt(f32);
 
 M2C_UNK IzSinCosIdx(f32 *arg0, f32 *arg1, s32 arg2);
 
+#ifdef TARGET_PC
+s32 IzAtan2Idx(f32, f32);
+#else
 s32 IzAtan2Idx(void);
+#endif
 
 void IzQuat_FromAxisAngle(S8039F67C *arg0, const T_fn_8039F67C_arg1 *arg1, s32 arg2) {
     f32 IzFSqrt(f32);
@@ -123,7 +127,11 @@ void IzQuat_ToMtx(f32 *m, const f32 *q) {
 
 void IzMtx_ToEulerOrder(f32 * __restrict out, f32 * __restrict m, s32 *order) {
     f32 IzFSqrt(f32);
+#ifdef TARGET_PC
+    s32 IzAtan2Idx(f32, f32);
+#else
     s32 IzAtan2Idx();
+#endif
     f32 norm;
     s32 a, b, c;
 

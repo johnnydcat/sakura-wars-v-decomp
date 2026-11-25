@@ -110,12 +110,12 @@ void *MrsPad_dtor(MrsPad *arg0, s32 arg1) {
         }
         p = ((GnkTaskV *)arg0->f94);
         if (p != NULL) {
-            delete p;
+            SWV_VDELETE(p);
             arg0->f94 = 0;
         }
         p = ((GnkTaskV *)arg0->fB0);
         if (p != NULL) {
-            delete p;
+            SWV_VDELETE(p);
             arg0->fB0 = 0;
         }
         MrsUnit_dtor((u8 *) arg0, 0);
@@ -155,7 +155,7 @@ void MrsPad_UpdateCursorMove(MrsPad *arg0) {
         arg0->f94_a[i].f0->f2C = scale * gGnkSequenceParam.f44;
         arg0->f94_a[i].f4 = MrsPad_StepAxisLevel(arg0, (s16)IzPadClient_GetAxisRaw(arg0->f94_a[i].f0, idx1), arg0->f94_a[i].f4);
         arg0->f94_a[i].f8 = MrsPad_StepAxisLevel(arg0, -(s16)IzPadClient_GetAxisRaw(arg0->f94_a[i].f0, idx2), arg0->f94_a[i].f8);
-        if (arg0->f94_a[i].f0->f48_w[1] & 0x02000000) {
+        if (arg0->f94_a[i].f0->f48_w[SWV_W64LO] & 0x02000000) {
             if (arg0->f94_a[i].f4 == 2 && arg0->f94_a[i].f8 == 2) f26 = lbl_803B86B8[0];
             else f26 = lbl_803B86B8[3];
         } else {
@@ -179,12 +179,12 @@ void MrsPad_UpdateCursorMove(MrsPad *arg0) {
         }
         f1 = 0.0f;
         f2 = f1;
-        f0 = (arg0->f94_a[i].f0->f48_w[1] & 0x02000000) ? 8.0f : 4.0f;
-        if (arg0->f94_a[i].f0->f48_w[1] & 1) f2 = f2 - f0;
-        if (arg0->f94_a[i].f0->f48_w[1] & 2) f2 = f2 + f0;
-        if (arg0->f94_a[i].f0->f48_w[1] & 4) f1 = f1 - f0;
-        if (arg0->f94_a[i].f0->f48_w[1] & 8) f1 = f1 + f0;
-        if ((arg0->f94_a[i].f0->f48_w[1] & 3) && (arg0->f94_a[i].f0->f48_w[1] & 0xC)) {
+        f0 = (arg0->f94_a[i].f0->f48_w[SWV_W64LO] & 0x02000000) ? 8.0f : 4.0f;
+        if (arg0->f94_a[i].f0->f48_w[SWV_W64LO] & 1) f2 = f2 - f0;
+        if (arg0->f94_a[i].f0->f48_w[SWV_W64LO] & 2) f2 = f2 + f0;
+        if (arg0->f94_a[i].f0->f48_w[SWV_W64LO] & 4) f1 = f1 - f0;
+        if (arg0->f94_a[i].f0->f48_w[SWV_W64LO] & 8) f1 = f1 + f0;
+        if ((arg0->f94_a[i].f0->f48_w[SWV_W64LO] & 3) && (arg0->f94_a[i].f0->f48_w[SWV_W64LO] & 0xC)) {
             f1 *= 0.707099974f;
             f2 *= 0.707099974f;
         }
@@ -344,7 +344,11 @@ void fn_80092D94(s32 arg0) {
     fn_8037F9B8(((s32)p->f94), arg0);
 }
 
+#ifdef TARGET_PC
+void * MrsPad_Create(s32 arg0) {
+#else
 void MrsPad_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK MrsPad_ctor(MrsPad *, s32);
     MrsPad *temp_r3;
@@ -353,6 +357,9 @@ void MrsPad_Create(s32 arg0) {
     if (temp_r3 != 0) {
         MrsPad_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 void * MrsUnit_ctor(void *arg0, s32 arg1, s32 arg2);

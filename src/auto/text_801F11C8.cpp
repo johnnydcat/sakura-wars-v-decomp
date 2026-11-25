@@ -222,6 +222,16 @@ typedef struct MoveVector3848 { union { s32 x; f32 f0; }; union { s32 y; f32 f4;
 
 struct VSlot {
     u8 pad[0x4];
+#ifdef TARGET_PC
+    void *swv_vt_VSlot; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_VSlot, 0x8, void (*)(void *))((void *)this); }
+    void v1() { return SWV_VFN(swv_vt_VSlot, 0xC, void (*)(void *))((void *)this); }
+    void v2() { return SWV_VFN(swv_vt_VSlot, 0x10, void (*)(void *))((void *)this); }
+    void v3(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VSlot, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v4() { return SWV_VFN(swv_vt_VSlot, 0x18, void (*)(void *))((void *)this); }
+    void v5() { return SWV_VFN(swv_vt_VSlot, 0x1C, void (*)(void *))((void *)this); }
+    void set(s32 a0) { return SWV_VFN(swv_vt_VSlot, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -229,15 +239,21 @@ struct VSlot {
     virtual void v4();
     virtual void v5();
     virtual void set(s32 arg);
+#endif
 };
 
 struct DelObj4 {
     u8 pad[0x4];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 static inline void CallVChildV3(GnkTaskV *p) { p->m803ABC68(); } 
-static inline void DeleteObj4(DelObj4 *p) { delete p; } 
+static inline void DeleteObj4(DelObj4 *p) { SWV_VDELETE(p); } 
 
 M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
@@ -253,7 +269,11 @@ void AmvAngleToVec(void *arg0, s32 arg1);
 extern void *AmvMap_vtbl[14];
 
 void *AmvMap_ctor(AmvMap *arg0,T_AmvMap_SetupTags_p *arg1,T_801F11C8_11 *arg2,s32 arg3) {
+#ifdef TARGET_PC
+M2C_UNK GnkTask_ctor2(void *, void *);
+#else
 M2C_UNK GnkTask_ctor2(void *);
+#endif
 M2C_UNK GnkTagErrorf(void *, void *, ...);
 s32 AmvConductor_GetMapType(s32);
 void AmvMap_SetFlag(AmvMap *,s32,s32);
@@ -261,8 +281,13 @@ void AmvMap_SetFlag(AmvMap *,s32,s32);
 extern s32 lbl_803C7360[];
 extern Str803C7628 lbl_803C7628;
 s32 value;
+#ifdef TARGET_PC
+GnkTask_ctor2(arg0,arg1); /* PC: r4 = arg1 (parent) */
+arg0->f10=AmvMap_vtbl;
+#else
 GnkTask_ctor2(arg0);
 arg0->f10=AmvMap_vtbl;
+#endif
 arg0->f0=0x504D4D41;
 arg0->f34=arg1;
 arg0->f38=arg2;
@@ -479,8 +504,8 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
                 for (q = (u8 *)arg0, j = 0, i = arg0->f1B8 + 1; j < arg0->f1B8; q += 4, j++, i++) {
                     size = AmvMap_GetChunk(data, i)->f8;
                     x = AmvMap_GetChunk(data, i)->f4;
-                    size = (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))) +
-                           (((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000)));
+                    size = SWV_SWAP32(x, (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) +
+                           SWV_SWAP32(size, (((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000))));
                     r = GnkMainHeapAlloc(size, 0);
                     S801F151C_q *vS801F151C_q = (S801F151C_q *)q;
                     vS801F151C_q->f4C = r;
@@ -580,7 +605,7 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
             if (r >= 0) {
                 arg0->f74[r].f4 = data;
                 if (arg0->f74[arg0->f1BC].f4 < 5 &&
-                    (cursor->f4C & 0x440)) {
+                    (SWV_U64_LO(cursor->f4C) & 0x440)) {
                     arg0->f1BC = -1;
                 }
             }
@@ -651,10 +676,18 @@ s32 AmvMap_TestFlag(AmvMap *arg0, s32 arg1) {
     return arg0->f1C8 & (1 << arg1);
 }
 
+#ifdef TARGET_PC
+/* PC: a tail call (b AmvMapModel_GetHeight) whose r3 result the callers use */
+s32 AmvMap_GetCollisionNo(AmvMap *arg0, void * arg1) {
+    M2C_UNK AmvMapModel_GetHeight(s32, void *);
+    return AmvMapModel_GetHeight(arg0->f6C, arg1);
+}
+#else
 void AmvMap_GetCollisionNo(AmvMap *arg0, void * arg1) {
     M2C_UNK AmvMapModel_GetHeight(s32, void *);
     AmvMapModel_GetHeight(arg0->f6C, arg1);
 }
+#endif
 
 void fn_801F1B84(AmvMap *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
@@ -1231,7 +1264,11 @@ state_done:
 void fn_801F2CC0(AmvMap *arg0, S80362BB0 *arg1) {
     s32 AmvConductor_GetMapType(s32);
     void HyEnv_CommitAttr(void *);
+#ifdef TARGET_PC
+    u8 __cvt_fp2unsigned(f64);
+#else
     u8 __cvt_fp2unsigned(f32);
+#endif
     extern const T_fn_801F2CC0_entry lbl_803C73A8[];
     extern const f32 lbl_805743F8;
     f32 color[4];
@@ -1353,7 +1390,11 @@ void fn_801F32E8(AmvMap *arg0, s32 arg1) {
     void *GnkNew(s32);
     s32 GnuChunk_GetChild(s32, s32);
     s32 AmvConductor_GetMapType(s32);
+#ifdef TARGET_PC
+    void OSSleepTicks(s64); /* OSTime: the (0, x) pair was the u64 in r3:r4 */
+#else
     s32 OSSleepTicks(s32, s32);
+#endif
     void *HyModel_ctor(void *, s32);
     void *HyMotion_ctor(void *, s32);
     void *HyObject_ctor3(void *, void *);
@@ -1382,10 +1423,18 @@ void fn_801F32E8(AmvMap *arg0, s32 arg1) {
         if (obj != NULL) obj = (S801E417C *)HyTexture_ctor(obj, GnuChunk_GetChild(arg1, idx + 1), 0);
         arg0->f1D4 = (GnkTaskV *)obj;
         while (((u32)arg0->f1D0->f90) != 0) {
+#ifdef TARGET_PC
+            OSSleepTicks((s64)((*(u32 *)0x800000F8 >> 2) / 1000000));
+#else
             OSSleepTicks(0, (*(u32 *)0x800000F8 >> 2) / 1000000);
+#endif
         }
         while (HyTexture_IsReady(arg0->f1D4) == 0) {
+#ifdef TARGET_PC
+            OSSleepTicks((s64)((*(u32 *)0x800000F8 >> 2) / 1000000));
+#else
             OSSleepTicks(0, (*(u32 *)0x800000F8 >> 2) / 1000000);
+#endif
         }
         ep = arg0;
         for (i = 0; i < 2; i++) {
@@ -1421,7 +1470,11 @@ void fn_801F32E8(AmvMap *arg0, s32 arg1) {
         if (obj != NULL) obj = (S801E417C *)HyModel_ctor(obj, GnuChunk_GetChild(arg1, idx));
         arg0->f1D0 = (HyModel *)obj;
         while (((u32)arg0->f1D0->f90) != 0) {
+#ifdef TARGET_PC
+            OSSleepTicks((s64)((*(u32 *)0x800000F8 >> 2) / 1000000));
+#else
             OSSleepTicks(0, (*(u32 *)0x800000F8 >> 2) / 1000000);
+#endif
         }
         obj = (S801E417C *)GnkNew(0x48);
         if (obj != NULL) obj = (S801E417C *)HyMotion_ctor(obj, GnuChunk_GetChild(arg1, idx + 1));
@@ -1688,7 +1741,11 @@ void *AmvMap_vtbl[14] = {
     &IzTask_Slot30, &IzTask_Kill
 };  /* 0x804096C8 size 0x38 */
 
+#ifdef TARGET_PC
+__declspec(section ".rodata") u8 lbl_803C7010[848] = { 0, 0, 12, 195, 0, 0, 32, 66, 0, 0, 22, 195, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 72, 66, 0, 0, 150, 195, 0, 0, 0, 0, 0, 0, 32, 195, 0, 0, 32, 66, 0, 0, 52, 194, 0, 0, 0, 0, 0, 0, 32, 193, 0, 0, 112, 66, 0, 0, 150, 195, 0, 0, 0, 0, 0, 0, 200, 195, 0, 0, 112, 66, 0, 0, 72, 195, 0, 0, 0, 0, 0, 0, 140, 66, 0, 0, 112, 66, 0, 0, 150, 195, 0, 0, 0, 0, 0, 0, 47, 196, 0, 0, 140, 66, 0, 0, 240, 194, 0, 0, 0, 0, 0, 0, 42, 195, 0, 0, 12, 66, 0, 0, 132, 66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 160, 193, 0, 0, 52, 66, 0, 0, 135, 195, 0, 0, 0, 0, 0, 0, 200, 195, 0, 0, 140, 66, 0, 0, 52, 195, 0, 0, 0, 0, 0, 0, 22, 195, 0, 0, 72, 66, 0, 0, 42, 195, 0, 0, 0, 0, 0, 0, 160, 66, 0, 0, 240, 65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 72, 195, 0, 0, 72, 66, 0, 0, 72, 66, 0, 0, 0, 0, 0, 0, 192, 192, 0, 0, 12, 66, 0, 0, 42, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 66, 0, 128, 172, 195, 0, 0, 0, 0, 0, 0, 250, 195, 0, 0, 32, 66, 0, 0, 130, 194, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 240, 194, 0, 0, 240, 65, 0, 0, 32, 65, 0, 0, 0, 0, 0, 0, 122, 195, 0, 0, 112, 66, 0, 0, 150, 195, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 66, 0, 0, 175, 195, 0, 0, 0, 0, 0, 0, 52, 195, 0, 0, 140, 66, 0, 0, 200, 195, 0, 0, 0, 0, 0, 0, 240, 193, 0, 0, 240, 65, 0, 0, 220, 66, 0, 0, 0, 0, 0, 0, 32, 65, 0, 0, 32, 66, 0, 0, 250, 195, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 196, 0, 0, 112, 66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 160, 194, 0, 0, 140, 66, 0, 0, 52, 195, 0, 0, 0, 0, 0, 0, 52, 195, 0, 0, 72, 66, 0, 0, 200, 194, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 66, 0, 0, 72, 195, 0, 0, 0, 0, 0, 0, 130, 195, 0, 0, 12, 66, 0, 0, 240, 193, 0, 0, 0, 0, 0, 0, 52, 67, 0, 0, 240, 65, 0, 0, 72, 194, 0, 0, 0, 0, 0, 0, 240, 65, 0, 0, 32, 66, 0, 0, 150, 195, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 67, 0, 0, 240, 65, 0, 0, 42, 195, 0, 0, 0, 0, 0, 0, 12, 195, 0, 0, 240, 65, 0, 0, 42, 195, 0, 0, 0, 0, 0, 0, 220, 194, 0, 0, 240, 65, 0, 0, 32, 195, 0, 0, 0, 0, 0, 0, 220, 66, 0, 0, 240, 65, 0, 0, 32, 195, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 66, 0, 0, 72, 195, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 240, 65, 0, 0, 200, 194, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 200, 66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 66, 0, 0, 112, 193, 0, 0, 0, 0, 0, 0, 3, 195, 0, 0, 12, 66, 0, 0, 184, 193, 0, 0, 0, 0, 0, 0, 240, 194, 0, 0, 32, 66, 0, 0, 32, 194, 0, 0, 0, 0, 0, 0, 112, 66, 0, 0, 240, 65, 0, 0, 240, 193, 0, 0, 0, 0, 0, 0, 220, 66, 0, 0, 240, 65, 0, 0, 160, 194, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 __declspec(section ".rodata") u8 lbl_803C7010[848] = { 195, 12, 0, 0, 66, 32, 0, 0, 195, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 72, 0, 0, 195, 150, 0, 0, 0, 0, 0, 0, 195, 32, 0, 0, 66, 32, 0, 0, 194, 52, 0, 0, 0, 0, 0, 0, 193, 32, 0, 0, 66, 112, 0, 0, 195, 150, 0, 0, 0, 0, 0, 0, 195, 200, 0, 0, 66, 112, 0, 0, 195, 72, 0, 0, 0, 0, 0, 0, 66, 140, 0, 0, 66, 112, 0, 0, 195, 150, 0, 0, 0, 0, 0, 0, 196, 47, 0, 0, 66, 140, 0, 0, 194, 240, 0, 0, 0, 0, 0, 0, 195, 42, 0, 0, 66, 12, 0, 0, 66, 132, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 193, 160, 0, 0, 66, 52, 0, 0, 195, 135, 0, 0, 0, 0, 0, 0, 195, 200, 0, 0, 66, 140, 0, 0, 195, 52, 0, 0, 0, 0, 0, 0, 195, 22, 0, 0, 66, 72, 0, 0, 195, 42, 0, 0, 0, 0, 0, 0, 66, 160, 0, 0, 65, 240, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 195, 72, 0, 0, 66, 72, 0, 0, 66, 72, 0, 0, 0, 0, 0, 0, 192, 192, 0, 0, 66, 12, 0, 0, 67, 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 32, 0, 0, 195, 172, 128, 0, 0, 0, 0, 0, 195, 250, 0, 0, 66, 32, 0, 0, 194, 130, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 194, 240, 0, 0, 65, 240, 0, 0, 65, 32, 0, 0, 0, 0, 0, 0, 195, 122, 0, 0, 66, 112, 0, 0, 195, 150, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 32, 0, 0, 195, 175, 0, 0, 0, 0, 0, 0, 195, 52, 0, 0, 66, 140, 0, 0, 195, 200, 0, 0, 0, 0, 0, 0, 193, 240, 0, 0, 65, 240, 0, 0, 66, 220, 0, 0, 0, 0, 0, 0, 65, 32, 0, 0, 66, 32, 0, 0, 195, 250, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 196, 22, 0, 0, 66, 112, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 194, 160, 0, 0, 66, 140, 0, 0, 195, 52, 0, 0, 0, 0, 0, 0, 195, 52, 0, 0, 66, 72, 0, 0, 194, 200, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 32, 0, 0, 195, 72, 0, 0, 0, 0, 0, 0, 195, 130, 0, 0, 66, 12, 0, 0, 193, 240, 0, 0, 0, 0, 0, 0, 67, 52, 0, 0, 65, 240, 0, 0, 194, 72, 0, 0, 0, 0, 0, 0, 65, 240, 0, 0, 66, 32, 0, 0, 195, 150, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 67, 7, 0, 0, 65, 240, 0, 0, 195, 42, 0, 0, 0, 0, 0, 0, 195, 12, 0, 0, 65, 240, 0, 0, 195, 42, 0, 0, 0, 0, 0, 0, 194, 220, 0, 0, 65, 240, 0, 0, 195, 32, 0, 0, 0, 0, 0, 0, 66, 220, 0, 0, 65, 240, 0, 0, 195, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 32, 0, 0, 195, 72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65, 240, 0, 0, 194, 200, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 200, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 12, 0, 0, 193, 112, 0, 0, 0, 0, 0, 0, 195, 3, 0, 0, 66, 12, 0, 0, 193, 184, 0, 0, 0, 0, 0, 0, 194, 240, 0, 0, 66, 32, 0, 0, 194, 32, 0, 0, 0, 0, 0, 0, 66, 112, 0, 0, 65, 240, 0, 0, 193, 240, 0, 0, 0, 0, 0, 0, 66, 220, 0, 0, 65, 240, 0, 0, 194, 160, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+#endif
 __declspec(section ".rodata") s32 lbl_803C7360[18] = { 3, 4, 3, 2, 2, 2, 3, 4, 2, 3, 2, 2, 2, 3, 2, 1, 2, 2 };
 extern const T_fn_801F2CC0_entry lbl_803C73A8[18] = {
     { 0.0f, -5000.0f, 0.0f, 0.3f, 1.0f, 0.4f, 0.5f, 0.55f },

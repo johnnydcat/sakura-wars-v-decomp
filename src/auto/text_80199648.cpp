@@ -82,7 +82,11 @@ void fn_801BFC14(s32);
 
 M2C_UNK fn_801BFED8(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_Kill(void *);
+#else
 M2C_UNK SlgUnitStateBase_Kill();
+#endif
 M2C_UNK SlgUnitStateBase_Phase4Pre();
 
 void fn_801C02F0(void *,s32);
@@ -104,7 +108,11 @@ M2C_UNK IzFree(void *, M2C_UNK);
 
 void fn_801C04AC(void *arg0, s32 arg1, s32 arg2);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_ctor(void *, void *, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateBase_ctor();
+#endif
 
 static void fn_80197728(SlgUnitStateRecover *arg0) {
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
@@ -114,12 +122,24 @@ static void fn_80197728(SlgUnitStateRecover *arg0) {
 
 extern void SlgMsgNode_OnMessage();
 extern void SlgUnitStateBase_CanChangeState();
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateRecover_dtor(s32, s32);
+#else
 M2C_UNK SlgUnitStateRecover_dtor(s32);
+#endif
+#ifdef TARGET_PC
+void SlgUnitStateRecover_Kill(void *arg0);
+#else
 void SlgUnitStateRecover_Kill(void);
+#endif
 void SlgUnitStateRecover_Slot4C(SlgUnitStateRecover *arg0);
 void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0);
 void SlgUnitStateRecover_Phase3Pre(void *arg0);
+#ifdef TARGET_PC
+void SlgUnitStateRecover_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitStateRecover_dtor_thunk(s32 arg0);
+#endif
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -136,10 +156,22 @@ void *SlgUnitStateRecover_vtbl[22] = {
     &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405CD0 size 0x58 */
 
+#ifdef TARGET_PC
+void *SlgUnitStateRecover_ctor(SlgUnitStateRecover *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitStateRecover_ctor(SlgUnitStateRecover *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateBase_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateBase_ctor();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateBase_ctor();
+#endif
     arg0->f10 = SlgUnitStateRecover_vtbl;
     arg0->f34 = &SlgUnitStateRecover_vtbl[14];
     arg0->f0 = 0x52564352;
@@ -150,10 +182,22 @@ void *SlgUnitStateRecover_ctor(SlgUnitStateRecover *arg0) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateRecover_Kill(void *arg0) {
+#else
 void SlgUnitStateRecover_Kill(void) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateBase_Kill(void *);
+#else
     M2C_UNK SlgUnitStateBase_Kill();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_Kill(arg0);
+#else
     SlgUnitStateBase_Kill();
+#endif
 }
 
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
@@ -383,9 +427,21 @@ void SlgUnitStateRecover_Phase3Pre(void *arg0) {
  if (arg0) return;
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateRecover_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitStateRecover_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateRecover_dtor(s32, s32);
+#else
     M2C_UNK SlgUnitStateRecover_dtor(s32);
+#endif
+#ifdef TARGET_PC
+    SlgUnitStateRecover_dtor(arg0 - offsetof(SlgUnitStateRecover, f34), arg1); /* PC: r4 passed through */
+#else
     SlgUnitStateRecover_dtor(arg0 - offsetof(SlgUnitStateRecover, f34));
+#endif
 }
 
 extern const char SlgSoundStrings[];

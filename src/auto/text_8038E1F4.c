@@ -164,7 +164,7 @@ M2C_UNK IzModel_DrawPose(void *arg0, void *arg1);
 s32 IzModel_FindNodeById(void **arg0, u32 arg1);
 
 void fn_8038E1F4(void *arg0, const void *arg1) {
-    extern const s32 lbl_8056FB88;
+    extern SWV_DATA_CONST s32 lbl_8056FB88;
     f32 *dst = (f32 *)arg0;
     const f32 *src = (const f32 *)arg1;
 
@@ -597,9 +597,9 @@ s32 HyMorphMotionData_LoadShape(u8 *arg0, u8 *arg1) {
 
     slot = (u32 **) arg0;
     *slot = NULL;
-    if (IzChunk_GetMagic((s32 *) arg1) == 0x48534850) {
+    if (IzChunk_GetMagic((s32 *) arg1) == SWV_FOURCC(0x48534850)) {
         var_r30 = (N_fn_8038F19C_var_r30 *)IzChunk_GetData(arg1);
-        if (IzChunk_GetMagic((s32 *) var_r30) == 0x4B465348) {
+        if (IzChunk_GetMagic((s32 *) var_r30) == SWV_FOURCC(0x4B465348)) {
             if (!(var_r30->fC & 0x100)) {
                 IzChunk_Relocate((u8 *)var_r30, 1);
             }
@@ -656,17 +656,17 @@ s64 offset;
 p=(S8038F81C *)IzChunk_GetData(arg2);
 offset=(s64)(u32)arg2-(s64)arg1;
 p=(S8038F81C *)IzChunk_GetData((u8 *)p);
-while((u32)IzChunk_GetMagic((s32*)p)==0x48534850) {
+while((u32)IzChunk_GetMagic((s32*)p)==SWV_FOURCC(0x48534850)) {
 IzChunk_RelocateTo(IzChunk_GetData((u8 *)p),offset,1);
 b=p->f8; a=p->f4;
-p=(S8038F81C *)((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+(u32)p));
+p=(S8038F81C *)(SWV_SWAP32(a, (((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000))))+(SWV_SWAP32(b, (((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000))))+(u32)p));
 }
 IzChunk_RelocateTo(p,offset,1);
 arg0->f30=IzChunk_GetData((u8 *)p);
 b=p->f8; a=p->f4;
-next=(T_fn_8038F354_next *)((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+(u32)p));
+next=(T_fn_8038F354_next *)(SWV_SWAP32(a, (((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000))))+(SWV_SWAP32(b, (((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000))))+(u32)p));
 b=next->f8; a=next->f4;
-p=(S8038F81C *)((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+(u32)next));
+p=(S8038F81C *)(SWV_SWAP32(a, (((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000))))+(SWV_SWAP32(b, (((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000))))+(u32)next));
 p=(S8038F81C *)IzChunk_GetData((u8 *)p);
 IzChunk_RelocateTo(p,offset,1);
 arg0->f34=(S8038F354_f34 *)IzChunk_GetData((u8 *)p);
@@ -694,19 +694,19 @@ s32 foundM;
 u32 id,i,j;
 struct {s32 v;} flag={0};
 foundM=0;
-if ((u32)IzChunk_GetMagic((s32*)arg1)!=0x484D5250) { HyReportError(3,0x3B); return 0; }
+if ((u32)IzChunk_GetMagic((s32*)arg1)!=SWV_FOURCC(0x484D5250)) { HyReportError(3,0x3B); return 0; }
 IzStdMemZero((s32)self,0x110);
 p=(S8038F81C *)IzChunk_GetData(arg1);
 while (!flag.v || !foundM) {
 id=IzChunk_GetMagic((s32*)p);
-if(id==0x454F4643) break;
-if(id==0x4B464D4C) {
+if(id==SWV_FOURCC(0x454F4643)) break;
+if(id==SWV_FOURCC(0x4B464D4C)) {
 q=(S8038F354_f34 *)HyMorphMotionData_LoadKFML((u8 *)p); self->f30=(u8 *)q;
 a=q->f0; q->f0=__lwbrx(&a,0);
 q=(S8038F354_f34 *)self->f30;
 b=q->f4; q->f4=__lwbrx(&b,0);
 flag.v=1;
-} else if(id==0x4B464D4D) {
+} else if(id==SWV_FOURCC(0x4B464D4D)) {
 q=(S8038F354_f34 *)HyMorphMotionData_LoadKFMM((u8 *)p); self->f34=q;
 c=q->f0; q->f0=__lwbrx(&c,0);
 q=self->f34;
@@ -732,7 +732,7 @@ m=q->f18; q->f18=__lwbrx(&m,0);
 foundM=1;
 }
 {u32 x=p->f4, y=p->f8;
-p = (S8038F81C *)(((((x & 0xFF) << 24) | ((x & 0xFF00) << 8) | ((x & 0xFF0000) >> 8) | ((x & 0xFF000000) >> 24)) + (u32)p) + (((y & 0xFF) << 24) | ((y & 0xFF00) << 8) | ((y & 0xFF0000) >> 8) | ((y & 0xFF000000) >> 24)));
+p = (S8038F81C *)((SWV_SWAP32(x, (((x & 0xFF) << 24) | ((x & 0xFF00) << 8) | ((x & 0xFF0000) >> 8) | ((x & 0xFF000000) >> 24))) + (u32)p) + SWV_SWAP32(y, (((y & 0xFF) << 24) | ((y & 0xFF00) << 8) | ((y & 0xFF0000) >> 8) | ((y & 0xFF000000) >> 24))));
 }
 }
 return flag.v && foundM;
@@ -771,13 +771,13 @@ u8 *HyMorphMotionData_LoadKFML(u8 *arg0) {
     HSHP_CHUNK *p;
 
     p = (HSHP_CHUNK *)IzChunk_GetData(arg0);
-    while (IzChunk_GetMagic((s32 *)p) == 'HSHP') {
+    while (IzChunk_GetMagic((s32 *)p) == SWV_FOURCC('HSHP')) {
         if (HyMorphMotionData_LoadShape(buf, (u8 *)p) == 0) {
             return NULL;
         }
         a = p->f4;
         b = p->f8;
-        p = (HSHP_CHUNK *)(((((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24)) + (u32)p) + (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24)));
+        p = (HSHP_CHUNK *)((SWV_SWAP32(a, (((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24))) + (u32)p) + SWV_SWAP32(b, (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24))));
     }
     if (!(p->fC & 0x100)) {
         IzChunk_Relocate((u8 *)p, 1);
@@ -794,7 +794,7 @@ u8 *HyMorphMotionData_LoadKFMM(u8 *arg0) {
     u8 *p;
 
     p = IzChunk_GetData(arg0);
-    if (IzChunk_GetMagic((s32 *)p) == 'KFMI') {
+    if (IzChunk_GetMagic((s32 *)p) == SWV_FOURCC('KFMI')) {
         if (!(*(u16 *)(p + 0xC) & 0x100)) {
             IzChunk_Relocate(p, 1);
         }
@@ -931,6 +931,6 @@ s32 gIzPoseAttachModel = 0;  /* 0x80570B38 */
 S8038F9FC *gIzPoseAttachPose = 0;  /* 0x80570B3C */
 u8 *gHyCurDesc = 0;  /* 0x80570B40 */
 
-__declspec(section ".sdata") const s32 lbl_8056FB88 = 1;  /* 0x8056FB88 size 0x8 */
+__declspec(section ".sdata") SWV_DATA_CONST s32 lbl_8056FB88 = 1;  /* 0x8056FB88 size 0x8 */
 
 s32 gHyDescTable[128] = {0};  /* 0x8056DC40 */

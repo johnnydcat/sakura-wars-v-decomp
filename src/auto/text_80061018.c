@@ -49,7 +49,11 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
+#ifdef TARGET_PC
+void * fn_80061018(S_SavedNode8006103C_80061018 *arg0, s32 arg1, s32 arg2, T_80061018_2 *arg3, s32 arg4, s32 arg5, s32 arg6) { /* PC: callers read r3 */
+#else
 void fn_80061018(S_SavedNode8006103C_80061018 *arg0, s32 arg1, s32 arg2, T_80061018_2 *arg3, s32 arg4, s32 arg5, s32 arg6) {
+#endif
     s32 fn_8006103C(S_SavedNode8006103C_80061018 *, s32);
 
     arg0->f0 = arg6;
@@ -59,7 +63,12 @@ void fn_80061018(S_SavedNode8006103C_80061018 *arg0, s32 arg1, s32 arg2, T_80061
     arg0->fC = arg5;
     arg0->f10 = 0;
     arg0->f14 = 0;
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)fn_8006103C(arg0, arg1); /* PC: the PPC returned its r3 */
+#else
     fn_8006103C(arg0, arg1);
+#endif
 }
 
 static inline void *SavedNode8006103C(S_SavedNode8006103C_80061018 *self, T_SavedNode8006103C_group *group, u32 i) {

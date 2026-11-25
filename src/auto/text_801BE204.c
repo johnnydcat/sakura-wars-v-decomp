@@ -73,11 +73,19 @@ const char lbl_80573808[8] = "PROTECT";  /* 0x80573808 */
 const char lbl_80573810[8] = "HELP ME";  /* 0x80573810 */
 const char lbl_80573818[7] = "CUSTOM";  /* 0x80573818 */
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_dtor(s32, s32);
+#else
 M2C_UNK SlgUnitStateBase_dtor(s32);
+#endif
 extern void SlgMsgNode_OnMessage();
 extern void SlgUnitStateBase_CanChangeState();
 extern void SlgUnitStateBase_Exit();
+#ifdef TARGET_PC
+void SlgUnitStateBase_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitStateBase_dtor_thunk(s32 arg0);
+#endif
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -179,16 +187,31 @@ M2C_UNK SlgUnitStateBase_Phase4Pre(SlgUnitStateBase *arg0) {
     masked = gSlgRoot->f5C->f18 & 0x0ED00000;
     v = masked == 0x0ED00000 ? 0.0f : gSlgRoot->f50;
     arg0->f5C = arg0->f5C + v;
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateBase_RequestState(SlgUnitStateAreaMove *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) {
+    void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
+    SlgUnit_RequestState((void *)arg0->f4C, arg1, arg2, arg3, arg4, farg0); /* PC: r4..r7 and f1 passed through (tail call) */
+#else
 void SlgUnitStateBase_RequestState(SlgUnitStateAreaMove *arg0) {
     void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
     ((void (*)(s32)) SlgUnit_RequestState)((s32)arg0->f4C);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateBase_dtor_thunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgUnitStateBase_dtor(s32, s32);
+    SlgUnitStateBase_dtor(arg0 - 0x34, arg1); /* PC: r4 passed through */
+#else
 void SlgUnitStateBase_dtor_thunk(s32 arg0) {
     M2C_UNK SlgUnitStateBase_dtor(s32);
     SlgUnitStateBase_dtor(arg0 - 0x34);
+#endif
 }
 
 __declspec(section ".rodata") unsigned char lbl_803C4528[11] = "BEGIN_TURN";

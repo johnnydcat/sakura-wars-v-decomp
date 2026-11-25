@@ -93,7 +93,11 @@ void * IzVideo_GetRenderMode(void);
 
 void IzRand_Init(void);
 
+#ifdef TARGET_PC
+void IzMtx_Identity(void *);
+#else
 void IzMtx_Identity(void);
+#endif
 
 void IzMtx_Concat(s32 arg0, s32 arg1, s32 arg2);
 
@@ -111,7 +115,11 @@ void IzMtx_CopyRotY(s32 arg0, s32 arg1, s32 arg2);
 
 void IzMtx_CopyRotZ(s32 arg0, s32 arg1, s32 arg2);
 
+#ifdef TARGET_PC
+void IzStdMemcpy(void *, const void *, u32);
+#else
 void IzStdMemcpy(void);
+#endif
 
 void IzQuat_ToMtx(f32 *m, const f32 *q);
 
@@ -142,7 +150,11 @@ void fn_8039FE5C(void) {
 }
 
 void IzRender_ResetModelMtx(void) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     extern u8 gIzModelMtx[0x30];
 
     IzStdMemcpy(gIzModelMtx, (lbl_803DB7A0), 0x30);
@@ -153,14 +165,22 @@ void IzRender_ExitModelMtx(void) {
 }
 
 void IzRender_SetModelMtx(s32 arg0) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     extern u8 gIzModelMtx[0x30];
 
     IzStdMemcpy(gIzModelMtx, arg0, 0x30);
 }
 
 void fn_8039FE98(void) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     extern u8 lbl_8056EA60[0x30];
 
     IzStdMemcpy(lbl_8056EA60, (lbl_803DB7A0), 0x30);
@@ -171,7 +191,11 @@ void fn_8039FEB0(void) {
 }
 
 void IzRender_ResetViewMtx(void) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     extern u8 gIzViewMtx[0x30];
     extern u8 gIzViewInvMtx[0x30];
 
@@ -184,7 +208,11 @@ void IzRender_ExitViewMtx(void) {
 }
 
 void IzRender_SetViewMtx(s32 arg0) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     void IzMtx_Inverse();
     extern u8 gIzViewMtx[0x30];
     extern u8 gIzViewInvMtx[0x30];
@@ -291,7 +319,11 @@ void IzSys_Boot(void) {
     s32 MEMAllocFromAllocator(void *, s32);
     void MEMInitAllocatorForExpHeap(void *, s32, s32);
     u16 OSGetFontEncode();
+#ifdef TARGET_PC
+    s32 OSInitFont(void *); void IzVideo_ConfigureRenderMode();
+#else
     void OSInitFont(), IzVideo_ConfigureRenderMode();
+#endif
     extern const u32 lbl_803DB890[10];
     extern void *gIzDbgFontHeader;
     extern s32 gIzMem1Base;
@@ -332,7 +364,11 @@ void IzSys_Boot(void) {
         remaining-=0x20000;
         gIzMem2Size=remaining-0x120;
     }
+#ifdef TARGET_PC
+    OSInitFont(gIzDbgFontHeader); IzVideo_ConfigureRenderMode(); /* PC: r3 = the font buffer just stored */
+#else
     OSInitFont(); IzVideo_ConfigureRenderMode();
+#endif
 }
 #pragma global_optimizer reset
 
@@ -438,12 +474,24 @@ void IzSys_Exit(void) {
 
 }
 
+#ifdef TARGET_PC
+void IzGfx_Init(const s32 *arg0, u8 *arg1, s32 arg2) {
+#else
 void IzGfx_Init(void) {
+#endif
+#ifdef TARGET_PC
+    void IzVideo_Init(const s32 *arg0, u8 *arg1, s32 arg2);
+#else
     void IzVideo_Init();
+#endif
     M2C_UNK IzRState_Init();
     M2C_UNK HyErrorInit();
 
+#ifdef TARGET_PC
+    IzVideo_Init(arg0, arg1, arg2); /* PC: r3-r5 passed through */
+#else
     IzVideo_Init();
+#endif
     fn_8039B1F8();
     IzRender_InitMtxState();
     IzRState_Init();
@@ -460,6 +508,9 @@ void fn_803A04C4(void) {
 void IzGfx_Exit(void) {
     void fn_803A1350();
     void fn_803A1354();
+#ifdef TARGET_PC
+    void fn_80383F70(void);
+#endif
 
     IzVideo_ExitCallbacks();
     fn_80383F70();
@@ -506,7 +557,11 @@ s32 IzVideo_CallPreCopyCallback(void) {
 }
 
 void IzHtsf_CopyImage(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     IzStdMemcpy(arg0, arg2, arg3 * arg4 * arg6);
 }
 
@@ -526,13 +581,13 @@ s32 IzHtsf_Build(u32 *destination, const Texture05B4 *input) {
         return 0;
     }
     IzHtsf_CopyImage(out+8,format,data,width,height,0,4);
-    a=0x46535448; out[0]=__lwbrx(&a,0);
+    a=SWV_FOURCC(0x46535448); out[0]=__lwbrx(&a,0);
     size=width*height*4;
     b=size+0x10; out[1]=__lwbrx(&b,0);
     c=0x10; out[2]=__lwbrx(&c,0);
     zero=0;
     d=zero; out[3]=__lwbrx(&d,0);
-    e=0x54525650; out[4]=__lwbrx(&e,0);
+    e=SWV_FOURCC(0x54525650); out[4]=__lwbrx(&e,0);
     f=size+8; out[5]=__lwbrx(&f,0);
     g=0x6010; out[6]=__lwbrx(&g,0);
     h=width+(height<<16); out[7]=__lwbrx(&h,0);
@@ -547,15 +602,31 @@ s32 IzHtsf_CalcSize(S803A0718 *arg0) {
     return (arg0->f4 * arg0->f6 * 4) + 0x30;
 }
 
+#ifdef TARGET_PC
+void IzMtx_BillboardXZ(s32 arg0, s32 arg1) { /* PC: callers pass (dst, dst) */
+#else
 void IzMtx_BillboardXZ(s32 arg0) {
+#endif
     void IzMtx_BillboardZ(s32, s32);
+#ifdef TARGET_PC
+    void IzMtx_BillboardX(void *, void *);
+#else
     void IzMtx_BillboardX();
+#endif
+#ifdef TARGET_PC
+    IzMtx_BillboardX((void *)arg0, (void *)arg1); /* PC: r3/r4 passed through */
+#else
     IzMtx_BillboardX();
+#endif
     IzMtx_BillboardZ(arg0, arg0);
 }
 
 void IzMtx_BillboardY(void *arg0, void *arg1) {
+#ifdef TARGET_PC
+    void IzMtx_Identity(void *);
+#else
     void IzMtx_Identity();
+#endif
     void IzVec_Cross(f32 *, f32 *, f32 *);
     f32 IzVec_Dot(const f32 *, const f32 *);
     M2C_UNK IzVec_Normalize(f32 *, const f32 *);
@@ -596,7 +667,11 @@ void IzMtx_BillboardY(void *arg0, void *arg1) {
 void IzMtx_BillboardZ(s32 arg0, s32 arg1);
 
 void IzMtx_BillboardZ(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void IzMtx_Identity(void *);
+#else
     void IzMtx_Identity();
+#endif
     void IzVec_Cross(f32 *, f32 *, f32 *);
     f32 IzVec_Dot(const f32 *, const f32 *);
     M2C_UNK IzVec_Normalize(f32 *, const f32 *);
@@ -637,7 +712,11 @@ void IzMtx_BillboardZ(s32 arg0, s32 arg1) {
 void IzMtx_BillboardX(void *arg0, void *arg1);
 
 void IzMtx_BillboardX(void *arg0, void *arg1) {
+#ifdef TARGET_PC
+    void IzMtx_Identity(void *);
+#else
     void IzMtx_Identity();
+#endif
     void IzVec_Cross(f32 *, f32 *, f32 *);
     f32 IzVec_Dot(const f32 *, const f32 *);
     M2C_UNK IzVec_Normalize(f32 *, const f32 *);
@@ -751,7 +830,11 @@ void IzVec3i_Lerp(S803A0F2C *arg0, const S803A0F2C *arg1, const S803A0F2C *arg2,
 }
 
 void IzVec_Copy(M2C_UNK arg0, M2C_UNK arg1) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
 
     IzStdMemcpy(arg0, arg1, 0x10);
 }
@@ -807,8 +890,16 @@ void IzDispBuf_Init(void *arg0);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
+#ifdef TARGET_PC
+extern u8 IzTaskSystem_vtbl[];
+#else
 u8 IzTaskSystem_vtbl[];
+#endif
+#ifdef TARGET_PC
+extern u8 IzBase_vtbl[];
+#else
 u8 IzBase_vtbl[];
+#endif
 
   /* 0x80575C10 */
   /* 0x80575C14 */
@@ -828,8 +919,8 @@ const u32 lbl_803DB880[4] = {
     0, 0, 0, 0x3F800000
 };  /* 0x803DB880 size 0x10 */
 const u32 lbl_803DB890[10] = {
-    0x4D656D31, 0x3A255820, 0x25582025, 0x58202564, 0x4D420A00, 0x4D656D32, 0x3A255820, 0x25582025,
-    0x58202564, 0x4D420A00
+    SWV_FOURCC(0x4D656D31), SWV_FOURCC(0x3A255820), SWV_FOURCC(0x25582025), SWV_FOURCC(0x58202564), SWV_FOURCC(0x4D420A00), SWV_FOURCC(0x4D656D32), SWV_FOURCC(0x3A255820), SWV_FOURCC(0x25582025),
+    SWV_FOURCC(0x58202564), SWV_FOURCC(0x4D420A00)
 };  /* 0x803DB890 size 0x28 */
 __declspec(section ".rodata") f32 lbl_803DB8B8[4] = { 1.0f, 0.0f, 0.0f, 0.0f };  /* 0x803DB8B8 size 0x10 */
 const u32 lbl_803DB8C8[4] = {

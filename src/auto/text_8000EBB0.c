@@ -689,6 +689,9 @@ M2C_UNK GnkLogPuts(M2C_UNK arg0, s32 arg1) {
 M2C_UNK GnkPrintf(const void *arg0, ...);
 #pragma cplusplus reset
 M2C_UNK GnkPrintf(const void *arg0, ...) {
+#ifdef TARGET_PC
+    typedef __builtin_va_list va_list_t; /* PC: native va_list instead of the PPC one */
+#else
     typedef struct {
         char gpr;
         char fpr;
@@ -696,17 +699,25 @@ M2C_UNK GnkPrintf(const void *arg0, ...) {
         char *input_arg_area;
         char *reg_save_area;
     } va_list_t[1];
+#endif
     M2C_UNK GnkVLogf(s32, s32, void *, void *);
     va_list_t list;
 
     __builtin_va_info(&list);
+#ifdef TARGET_PC
+    return (M2C_UNK)(GnkVLogf(1, 0, (void *) arg0, list)); /* PC: the PPC returned its r3 */
+#else
     GnkVLogf(1, 0, (void *) arg0, list);
+#endif
 }
 
 #pragma cplusplus off
 M2C_UNK GnkErrorf(void *arg0, ...);
 #pragma cplusplus reset
 M2C_UNK GnkErrorf(void *arg0, ...) {
+#ifdef TARGET_PC
+    typedef __builtin_va_list va_list_t; /* PC: native va_list instead of the PPC one */
+#else
     typedef struct {
         char gpr;
         char fpr;
@@ -714,11 +725,16 @@ M2C_UNK GnkErrorf(void *arg0, ...) {
         char *input_arg_area;
         char *reg_save_area;
     } va_list_t[1];
+#endif
     M2C_UNK GnkVLogf(s32, s32, void *, void *);
     va_list_t list;
 
     __builtin_va_info(&list);
+#ifdef TARGET_PC
+    return (M2C_UNK)(GnkVLogf(0, 0, arg0, list)); /* PC: the PPC returned its r3 */
+#else
     GnkVLogf(0, 0, arg0, list);
+#endif
 }
 
 M2C_UNK GnkVLogf(s32 arg0, s32 arg1, void *arg2, void *arg3) {
@@ -743,7 +759,11 @@ len=strlen(buffer);
 buffer[len]='\n';
 end=buffer+(len+1);
 *end=0;
+#ifdef TARGET_PC
+return (M2C_UNK)(GnkLogPuts(arg0,(s32)buffer)); /* PC: the PPC returned its r3 */
+#else
 GnkLogPuts(arg0,(s32)buffer);
+#endif
 }
 
 static f32 fn_80059F90(f32 arg0) {
@@ -760,7 +780,11 @@ __declspec(section ".sdata") const u8 *gGnkLogChannels = lbl_803B3A98;
 s32 lbl_8056EC5C = 5;
 
 extern const u32 lbl_803B3948[30];
+#ifdef TARGET_PC
+const u8 lbl_803B3A98[40] = { 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 const u8 lbl_803B3A98[40] = { 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+#endif
 __declspec(section ".rodata") char lbl_803B3AC0[16] = 
     "%s\0"
     "%08x/\0\0\0\0\0\0\0";

@@ -159,10 +159,18 @@ void * SlgUnitKusakage_CreateThinker(s32 arg0);
 s32 SlgUnitKusakage_CreateState(SlgUnitKusakage *arg0, s32 arg1, s32 arg2, s32 arg3);
 void SlgUnitKusakage_Phase2Pre(SlgUnitKusakage *arg0);
 void SlgUnitKusakage_OnMessage(SlgUnitKusakage *arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitKusakageStateAtkSpecial_Kill(void *arg0);
+#else
 void SlgUnitKusakageStateAtkSpecial_Kill(void);
+#endif
 void SlgUnitKusakageStateAtkSpecial_Phase2Pre(SlgUnitKusakageStateAtkSpecial *arg0);
 void SlgUnitKusakageStateAtkSpecial_OnMessage(SlgUnitKusakageStateAtkSpecial *arg0,s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitKusakageStateDestroy_Kill(void *arg0);
+#else
 void SlgUnitKusakageStateDestroy_Kill(void);
+#endif
 void SlgUnitKusakageStateDestroy_Phase2Pre(SlgUnitKusakageStateDestroy *arg0);
 void * SlgThinkKusakageCustom1_dtor(SlgThinkKusakageCustom1 *arg0, s32 arg1);
 void SlgThinkKusakageCustom1_Phase2(void *arg0);
@@ -175,7 +183,11 @@ void * SlgUnitKusakageThinker_dtor(SlgUnitKusakageThinker *arg0, s32 arg1);
 s32 SlgUnitKusakageStateAtkSpecial_dtor(SlgUnitKusakageStateAtkSpecial *arg0, s32 arg1);
 s32 SlgUnitKusakageStateDestroy_dtor(SlgUnitKusakageStateDestroy *arg0, s32 arg1);
 void SlgUnitKusakage_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitKusakage_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitKusakage_OnMessageThunk(s32 arg0);
+#endif
 void SlgThinkKusakageCustom1_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitKusakageThinker_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitKusakageStateAtkSpecial_dtorThunk(s32 arg0, s32 arg1);
@@ -331,13 +343,29 @@ extern T_lbl_8056FF88 *gSlgMain;
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
+#ifdef TARGET_PC
+void *SlgUnitKusakage_ctor(SlgUnitKusakage *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: r4-r7 forwarded to SlgUnit_ctor */
+#else
 void *SlgUnitKusakage_ctor(SlgUnitKusakage *arg0) {
+#endif
+#ifdef TARGET_PC
+ M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
  M2C_UNK SlgUnit_ctor();
+#endif
  M2C_UNK fn_801B2D98(s32,s32,s32);
  
+#ifdef TARGET_PC
+ SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
  SlgUnit_ctor(arg0);
+#endif
  arg0->f10=((u8 *)SlgUnitKusakage_vtbl);
  arg0->f34=&SlgUnitKusakage_vtbl[14];
  arg0->f4CC=-1;
@@ -383,7 +411,11 @@ s32 SlgUnitKusakage_CreateState(SlgUnitKusakage *arg0, s32 arg1, s32 arg2, s32 a
     M2C_UNK fn_801B4100(s32, s32, s32);
     M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
     void *SlgUnitKusakageStateAtkSpecial_ctor();
+#ifdef TARGET_PC
+    void *SlgUnitKusakageStateDestroy_ctor(SlgUnitKusakageStateDestroy *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4);
+#else
     void *SlgUnitKusakageStateDestroy_ctor();
+#endif
     extern T_lbl_8056FFBC *gSlgWork;
     s32 temp_r6;
     s32 var_r3;
@@ -531,11 +563,27 @@ case 6:
  }
 }
 
+#ifdef TARGET_PC
+void * SlgUnitKusakageStateAtkSpecial_ctor(SlgUnitKusakageStateAtkSpecial *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4);
+#else
 void * SlgUnitKusakageStateAtkSpecial_ctor(SlgUnitKusakageStateAtkSpecial *arg0);
+#endif
+#ifdef TARGET_PC
+void *SlgUnitKusakageStateAtkSpecial_ctor(SlgUnitKusakageStateAtkSpecial *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4) {
+#else
 void *SlgUnitKusakageStateAtkSpecial_ctor(SlgUnitKusakageStateAtkSpecial *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkSpecial_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkSpecial_ctor();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkSpecial_ctor(arg0, pc_a1, pc_a2, pc_a3, pc_a4); /* PC: r3 = arg0 */ /* PC: r4-r7 passed through */
+#else
     SlgUnitStateAtkSpecial_ctor();
+#endif
     arg0->f10 = SlgUnitKusakageStateAtkSpecial_vtbl;
     arg0->f34 = &SlgUnitKusakageStateAtkSpecial_vtbl[14];
     arg0->fA4 = 0;
@@ -543,9 +591,17 @@ void *SlgUnitKusakageStateAtkSpecial_ctor(SlgUnitKusakageStateAtkSpecial *arg0) 
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitKusakageStateAtkSpecial_Kill(void *arg0) { /* PC: tail call forwards r3 */
+#else
 void SlgUnitKusakageStateAtkSpecial_Kill(void) {
+#endif
     M2C_UNK SlgUnitStateAtkSpecial_Kill();
+#ifdef TARGET_PC
+    SlgUnitStateAtkSpecial_Kill(arg0);
+#else
     SlgUnitStateAtkSpecial_Kill();
+#endif
 }
 
 void SlgUnitKusakageStateAtkSpecial_Phase2Pre(SlgUnitKusakageStateAtkSpecial *arg0) {
@@ -621,15 +677,31 @@ void **p;
     }
 }
 
+#ifdef TARGET_PC
+void * SlgUnitKusakageStateDestroy_ctor(SlgUnitKusakageStateDestroy *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4);
+#else
 void * SlgUnitKusakageStateDestroy_ctor(SlgUnitKusakageStateDestroy *arg0);
+#endif
+#ifdef TARGET_PC
+void *SlgUnitKusakageStateDestroy_ctor(SlgUnitKusakageStateDestroy *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4) {
+#else
 void *SlgUnitKusakageStateDestroy_ctor(SlgUnitKusakageStateDestroy *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDestroy_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor(void *);
+#endif
     M2C_UNK SlgUnit_Vibrate(s32, s32, void *);
 
     f32 v;
     u8 *p;
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, pc_a1, pc_a2, pc_a3, pc_a4); /* PC: r4-r7 passed through */
+#else
     SlgUnitStateDestroy_ctor(arg0);
+#endif
     p = ((u8 *)SlgUnitKusakageStateDestroy_vtbl);
     v = lbl_80572634;
     arg0->f10 = (void *)p;
@@ -640,10 +712,22 @@ void *SlgUnitKusakageStateDestroy_ctor(SlgUnitKusakageStateDestroy *arg0) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitKusakageStateDestroy_Kill(void *arg0) { /* PC: tail call forwards r3 */
+#else
 void SlgUnitKusakageStateDestroy_Kill(void) {
+#endif
+#ifdef TARGET_PC
+    void SlgUnitStateDestroy_Kill(void *);
+#else
     M2C_UNK SlgUnitStateDestroy_Kill();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_Kill(arg0);
+#else
     SlgUnitStateDestroy_Kill();
+#endif
 }
 
 void SlgUnitKusakageStateDestroy_Phase2Pre(SlgUnitKusakageStateDestroy *arg0) {
@@ -654,7 +738,11 @@ M2C_UNK fn_801B4074(s32,s32,s32,s32);
 extern T_lbl_8056FFBC *gSlgWork;
 extern T_lbl_8056FFC8 *gSlgRoot;
 SlgFreeCursorUnit *p; s32 result; f32 dt;
+#ifdef TARGET_PC
+IzTask_Phase2Pre(arg0); /* PC: same call as in ..._AtkSpecial_Phase2Pre (callee ignores it) */
+#else
 IzTask_Phase2Pre();
+#endif
 p=arg0->f4C;
 p->fB0|=0x8000000;
 result=SlgUnit_FindFirstAbk((s32)arg0->f4C,4);
@@ -887,12 +975,20 @@ void SlgUnitStateAtkSpecial_Slot78(void) {
 }
 
 s32 SlgUnitKusakageThinker_GetThinkCost(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s16 SlgThinkCtrl_GetThinkCost(void *, s32);
+#else
     M2C_UNK SlgThinkCtrl_GetThinkCost();
+#endif
 
     if (arg1 == 0xA) {
         return 1;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_GetThinkCost((void *) arg0, arg1); /* PC: tail call forwards r3/r4 */
+#else
     return SlgThinkCtrl_GetThinkCost();
+#endif
 }
 
 s32 SlgUnitKusakageThinker_IsThinkEnabled(SlgUnitKusakageThinker *arg0, s32 arg1) {
@@ -905,7 +1001,11 @@ s32 SlgUnitKusakageThinker_IsThinkEnabled(SlgUnitKusakageThinker *arg0, s32 arg1
         arg0->f294 = 1;
         return 1;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_IsThinkEnabled(arg0, arg1); /* PC: tail call forwards r3/r4 */
+#else
     return SlgThinkCtrl_IsThinkEnabled();
+#endif
 }
 
 s32 SlgUnitKusakageThinker_CreateThink(SlgUnitKusakageThinker *arg0, s32 arg1) {
@@ -1004,10 +1104,16 @@ void SlgUnitKusakage_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitKusakage_dtor((SlgUnitKusakage *)((char *)arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitKusakage_OnMessageThunk(s32 arg0, s32 arg1) { /* PC: thunk forwards r4 */
+    SlgUnitKusakage_OnMessage((SlgUnitKusakage *)(arg0 - 0x34), arg1);
+}
+#else
 void SlgUnitKusakage_OnMessageThunk(s32 arg0) {
     void SlgUnitKusakage_OnMessage();
     SlgUnitKusakage_OnMessage((void *)(arg0 - 0x34));
 }
+#endif
 
 void SlgThinkKusakageCustom1_dtorThunk(s32 arg0, s32 arg1) {
     void *SlgThinkKusakageCustom1_dtor(SlgThinkKusakageCustom1 *, s32);
@@ -1034,7 +1140,11 @@ void SlgUnitKusakageStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitKusakageStateDestroy_dtor((SlgUnitKusakageStateDestroy *)((char *)arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitKusakageLeftArm_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitKusakageLeftArm_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitKusakageLeftArm_ctor();
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -1043,6 +1153,9 @@ void SlgUnitKusakageLeftArm_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitKusakageLeftArm_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitKusakageLeftArm_ctor(void *arg0);

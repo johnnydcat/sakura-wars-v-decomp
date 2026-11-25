@@ -55,7 +55,7 @@ static inline void CopyVec4_80014FB4(Vec4_8003EB0C *dst, const Vec4_8003EB0C *sr
  dst->x=src->x;dst->y=src->y;dst->z=src->z;dst->w=src->w;
 }
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -108,7 +108,11 @@ static inline void SetTrackVec4_800582EC(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 s32 IzHeap_Alloc(s32, s32, s32);
 
@@ -144,7 +148,11 @@ u32 i,mask;
 u32 count,groups,divisor,quotient;
 T_Obj803E6BB8_2C *data; void *values;
 f32 zero, value;
+#ifdef TARGET_PC
+AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 passed through */ arg0->f4=AbkAction600_vtbl;IzKeyCurve_ctor(arg0->f34);
+#else
 AbkAction_ctor(arg0);arg0->f4=AbkAction600_vtbl;IzKeyCurve_ctor(arg0->f34);
+#endif
 arg0->f14|=0x40;arg0->f60=0;
 arg0->f70=0;arg0->f6C=0;arg0->f68=0;
 count=SwapU32_80048E44(arg0->f2C->f0)+1;
@@ -193,7 +201,11 @@ arg0->f0|=0x40000000;return arg0;
 }
 
 void *AbkAction600_dtor(AbkAction600 *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
     M2C_UNK AbkAction_dtor(void *, s32);
     M2C_UNK AbkAction600_FreeWork();
     M2C_UNK IzKeyCurve_dtor(void *, s32);
@@ -210,7 +222,11 @@ void *AbkAction600_dtor(AbkAction600 *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction600_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction600_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction600_ctor(AbkAction600 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -218,6 +234,9 @@ void AbkAction600_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction600_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction600_GetType(void) {
@@ -279,7 +298,11 @@ void fn_80059708(AbkAction600 *,s32);
 M2C_UNK IzMtx_Inverse();
 
 if (!(arg0->f0&0x40000000)) {
+#ifdef TARGET_PC
+IzMtx_Inverse(arg0->f114, arg1); /* PC: r4 = arg1 per asm */
+#else
 IzMtx_Inverse(arg0->f114);
+#endif
 if(arg0->f0&0x20) {
 if(arg0->f170<=0.0f) {
 fn_80058EAC(arg0,arg1,1);
@@ -301,9 +324,21 @@ fn_80059708(arg0,arg1);
 }
 }
 
+#ifdef TARGET_PC
+void AbkAction600_CalcExit(AbkAction600 *arg0) {
+#else
 void AbkAction600_CalcExit(void) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK AbkAction600_FreeWork(AbkAction600 *);
+#else
     M2C_UNK AbkAction600_FreeWork();
+#endif
+#ifdef TARGET_PC
+    AbkAction600_FreeWork(arg0); /* PC: tail call forwards r3 */
+#else
     AbkAction600_FreeWork();
+#endif
 }
 
 M2C_UNK AbkAction600_FreeWork(AbkAction600 *arg0);

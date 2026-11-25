@@ -201,7 +201,11 @@ void SlgSound_Procedure(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1);
 void SlgSoundMan_Kill(SlgSoundMan *arg0);
 s32 SlgSound_dtor(s32 arg0, s32 arg1);
 M2C_UNK SlgSoundMan_dtor(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgSound_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgSound_dtor_thunk(s32 arg0);
+#endif
 void SlgSound_Procedure_thunk(s32 arg0, s32 arg1);
 void SlgSoundMan_dtor_thunk(s32 arg0, s32 arg1);
 extern void IzTask_Phase1Post();
@@ -477,11 +481,19 @@ s32 GnkMsSaveSoundHeap();
 s32 SlgSound_Load(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
     struct Self {
         u8 pad0[4];
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+        u32 ready : 1;
+        u32 pad2 : 28;
+        u32 failed : 1;
+        u32 pad1 : 1;
+        u32 busy : 1;
+#else
         u32 busy : 1;
         u32 pad1 : 1;
         u32 failed : 1;
         u32 pad2 : 28;
         u32 ready : 1;
+#endif
         u8 pad8[0x40];
         s32 state;
         u8 pad4c[4];
@@ -964,9 +976,17 @@ M2C_UNK SlgSoundMan_dtor(s32 arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgSound_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgSound_dtor_thunk(s32 arg0) {
+#endif
     M2C_UNK SlgSound_dtor(s32, s32);
+#ifdef TARGET_PC
+    ((s32 (*)(s32, s32))SlgSound_dtor)(arg0 - 0x34, arg1);
+#else
     ((s32 (*)(s32))SlgSound_dtor)(arg0 - 0x34);
+#endif
 }
 
 void SlgSound_Procedure_thunk(s32 arg0, s32 arg1) {

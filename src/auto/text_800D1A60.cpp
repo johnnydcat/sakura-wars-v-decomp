@@ -61,6 +61,16 @@ extern void *SysSaveLoad_vtbl[];
 
 struct D3F94Pad { unsigned pad; };
 struct D3F94Obj : D3F94Pad {
+#ifdef TARGET_PC
+    void *swv_vt_D3F94Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void s0() { return SWV_VFN(swv_vt_D3F94Obj, 0x8, void (*)(void *))((void *)this); }
+    void s1() { return SWV_VFN(swv_vt_D3F94Obj, 0xC, void (*)(void *))((void *)this); }
+    void s2() { return SWV_VFN(swv_vt_D3F94Obj, 0x10, void (*)(void *))((void *)this); }
+    void s3() { return SWV_VFN(swv_vt_D3F94Obj, 0x14, void (*)(void *))((void *)this); }
+    void s4() { return SWV_VFN(swv_vt_D3F94Obj, 0x18, void (*)(void *))((void *)this); }
+    void s5() { return SWV_VFN(swv_vt_D3F94Obj, 0x1C, void (*)(void *))((void *)this); }
+    void s8(int a0) { return SWV_VFN(swv_vt_D3F94Obj, 0x20, void (*)(void *, int))((void *)this, a0); }
+#else
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -68,6 +78,7 @@ struct D3F94Obj : D3F94Pad {
     virtual void s4();
     virtual void s5();
     virtual void s8(int);
+#endif
 };
 
 void *fn_800D88EC(void);
@@ -96,6 +107,16 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct VMotion {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VMotion; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VMotion, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VMotion, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VMotion, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VMotion, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_VMotion, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VMotion, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VMotion, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -103,6 +124,7 @@ struct VMotion {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg1);
+#endif
     u8 p8[0x8];
     f32 f10[3][4]; /* model matrix */
 };
@@ -111,6 +133,17 @@ static inline void MotionCall03(VMotion *p, s32 a, s32 b) { p->v03(a,b); }
 static inline void MotionCall06(VMotion *p, s32 a) { p->v06(a); } 
 
 typedef struct TaskFlags {
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+    u32 b31 : 1;
+    u32 b30 : 1;
+    u32 b29 : 1;
+    u32 pad : 24;
+    u32 b4 : 1;
+    u32 b3 : 1;
+    u32 b2 : 1;
+    u32 b1 : 1;
+    u32 b0 : 1;
+#else
     u32 b0 : 1;
     u32 b1 : 1;
     u32 b2 : 1;
@@ -120,13 +153,19 @@ typedef struct TaskFlags {
     u32 b29 : 1;
     u32 b30 : 1;
     u32 b31 : 1;
+#endif
 } TaskFlags;
 
 M2C_UNK IzMtx_Identity(void *);
 
 struct DelObj4 {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 void SysSE_Play(u32, s32, s32);
@@ -296,7 +335,7 @@ arg0->f45C=0;
 arg0->f464=0;
 SysSaveLoad_DeletePlayers(arg0);
 p=arg0->f50;
-if(p) { delete (GnkTaskV*)p; arg0->f50=0; }
+if(p) { SWV_VDELETE((GnkTaskV*)p); arg0->f50=0; }
 p=(GnkPadClient *)(GnkNew(0x218));
 if(p) p=(GnkPadClient *)(GnkPadClient_ctor(p,0));
 arg0->f50=p;
@@ -321,7 +360,7 @@ void *SysSaveLoad_dtor(SysSaveLoad *arg0, s32 arg1) {
         arg0->f10 = SysSaveLoad_vtbl;
         SysSaveLoad_DeletePlayers((Obj803ED060 *)arg0);
         if (arg0->f50 != NULL) {
-            delete arg0->f50;
+            SWV_VDELETE(arg0->f50);
             arg0->f50 = (GnkTaskV *)NULL;
         }
         if (arg0 != NULL) {
@@ -421,7 +460,11 @@ M2C_UNK SysSaveLoad_Draw(void *arg0) {
     }
     HyEnv_PopAttr(mgr);
     HyEnv_PopMatrix(mgr);
+#ifdef TARGET_PC
+    return (M2C_UNK)(GnkEnvPop()); /* PC: the PPC returned its r3 */
+#else
     GnkEnvPop();
+#endif
 }
 
 void SysSaveLoad_StateLoad(Obj803ED060 *arg0) {
@@ -865,7 +908,7 @@ arg0->f5C=0;
 p=(T_SysSaveLoad_DeletePlayers_p *)arg0;
 for(i=0;i<8;i++,p = (T_SysSaveLoad_DeletePlayers_p *)(p->f4)) {
 if(p->f70!=0) {
-delete p->f70;
+SWV_VDELETE(p->f70);
 p->f70=0;
 }
 }
@@ -874,14 +917,14 @@ for(i=0;i<6;i++,row+=0x20) {
 p=(T_SysSaveLoad_DeletePlayers_p *)row;
 for(j=0;j<8;j++,p = (T_SysSaveLoad_DeletePlayers_p *)(p->f4)) {
 if(p->f90!=0) {
-delete p->f90;
+SWV_VDELETE(p->f90);
 p->f90=0;
 }
 }
 }
 for(k=0;k<2;k++,arg0=(Obj803ED060 *)&arg0->f4) {
 if((arg0->f450)!=0) {
-delete ((DelObj4 *)arg0->f450);
+SWV_VDELETE(((DelObj4 *)arg0->f450));
 arg0->f450=0;
 }
 }

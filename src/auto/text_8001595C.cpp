@@ -95,21 +95,53 @@ void *memset(void *, int, unsigned long);
 
 struct DelObj10 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj10, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj10();
+#endif
 };
 struct VTask {
     u8 p0[0x4];
     u32 f4; /* flags */
     u8 p8[0x8];
+#ifdef TARGET_PC
+    void *swv_vt_VTask; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VTask, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VTask, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VTask, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_VTask, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_VTask, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VTask, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_VTask, 0x20, void (*)(void *))((void *)this); }
+    void v07() { return SWV_VFN(swv_vt_VTask, 0x24, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_VTask, 0x28, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_VTask, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_VTask, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_VTask, 0x34, void (*)(void *))((void *)this); }
+    void v12() { return SWV_VFN(swv_vt_VTask, 0x38, void (*)(void *))((void *)this); }
+    void v13() { return SWV_VFN(swv_vt_VTask, 0x3C, void (*)(void *))((void *)this); }
+    void v14(void *a0) { return SWV_VFN(swv_vt_VTask, 0x40, void (*)(void *, void *))((void *)this, a0); }
+    void v15() { return SWV_VFN(swv_vt_VTask, 0x44, void (*)(void *))((void *)this); }
+    void v16() { return SWV_VFN(swv_vt_VTask, 0x48, void (*)(void *))((void *)this); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(void *); virtual void v15();
     virtual void v16();
+#endif
 };
 struct VObjTask {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VObjTask; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VObjTask, 0x8, void (*)(void *))((void *)this); }
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VObjTask, 0xC, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(s32 arg);
+#endif
 };
 
 M2C_UNK GnkTask_dtor(void *, s32);
@@ -400,7 +432,7 @@ s32 GnkRootRelease(void) {
     }
     obj = (DelObj10 *) gGnkTaskSystem;
     if (obj != NULL) {
-        delete obj;
+        SWV_VDELETE(obj);
         gGnkTaskSystem = 0;
     }
     GnkPrintf(lbl_803B72F0.s44);
@@ -419,12 +451,20 @@ void fn_80015D90(void) {
 }
 
 void *GnkRootTask_ctor(GnkRootTask *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#ifdef TARGET_PC
+    void *GnkTask_ctor(void *, void *);
+#else
     void *GnkTask_ctor(void *);
+#endif
     M2C_UNK GnkPrintf(const void *, ...);
     
     extern struct Pool_lbl_803B72F0 lbl_803B72F0;
 
+#ifdef TARGET_PC
+    GnkTask_ctor(arg0, (void *) arg1); /* PC: r4 = arg1 passed through */
+#else
     GnkTask_ctor(arg0);
+#endif
     arg0->f10 = GnkRootTask_vtbl;
     arg0->f34 = 0;
     arg0->f38 = arg2;
@@ -555,7 +595,11 @@ void GnkSequenceLock(void);
 
 void GnkSequenceLockHold(void);
 
+#ifdef TARGET_PC
+void * GnkTask_ctor(void *arg0, void *arg1);
+#else
 void * GnkTask_ctor(void *arg0);
+#endif
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;

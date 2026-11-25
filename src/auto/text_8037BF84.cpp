@@ -109,7 +109,11 @@ extern s32 lbl_8056FAC0;
 extern void *gIzAfsPartitionList;
 
 extern class StreamTarget;;
+#ifdef TARGET_PC
+typedef swv_ptmf StreamMethod;
+#else
 typedef s32 (StreamTarget::*StreamMethod)();
+#endif
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 
 typedef struct ChainOwner {
@@ -131,9 +135,28 @@ typedef struct ChainObj {
 } ChainObj;
 
 struct ObjBase { u8 pad[0x4]; s32 f4; u8 pad8[0x8]; };
-struct DelObj10 : ObjBase { virtual ~DelObj10(); };
+struct DelObj10 : ObjBase { 
+#ifdef TARGET_PC
+    void *swv_vt_DelObj10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj10, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
+    virtual ~DelObj10();
+#endif
+     };
 
 struct Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Obj, 0x8, void (*)(void *))((void *)this); }
+    s32 slot1() { return SWV_VFN(swv_vt_Obj, 0xC, s32 (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Obj, 0x10, void (*)(void *))((void *)this); }
+    void slot3() { return SWV_VFN(swv_vt_Obj, 0x14, void (*)(void *))((void *)this); }
+    void slot4(void *a0) { return SWV_VFN(swv_vt_Obj, 0x18, void (*)(void *, void *))((void *)this, a0); }
+    void slot5() { return SWV_VFN(swv_vt_Obj, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_Obj, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_Obj, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_Obj, 0x28, void (*)(void *))((void *)this); }
+#else
     virtual void slot0();
     virtual s32 slot1();
     virtual void slot2();
@@ -143,6 +166,7 @@ struct Obj : ObjBase {
     virtual void slot6();
     virtual void slot7();
     virtual void slot8();
+#endif
     u8 p14[0x4];
     Obj *f18;
 };
@@ -189,7 +213,7 @@ s32 IzFileServer_Destroy(void) {
  extern s32 gIzFileServer;
  extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
  if (gIzFileServer != 0) {
- delete (DelObj10 *)gIzFileServer;
+ SWV_VDELETE((DelObj10 *)gIzFileServer);
  gIzFileServer=0;
  return 1;
  }
@@ -224,13 +248,21 @@ s32 IzFileServer_Assign(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 s32 IzFileServer_Unassign(s32 arg0) {
+#ifdef TARGET_PC
+    s32 IzFileServer_UnassignDevice(IzFileServer *, s32);
+#else
     s32 IzFileServer_UnassignDevice(s32, s32);
+#endif
     M2C_UNK IzWarning(const void *, ...);
     extern s32 gIzFileServer;
     extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 
     if (gIzFileServer != 0) {
+#ifdef TARGET_PC
+        return IzFileServer_UnassignDevice((IzFileServer *)gIzFileServer, arg0);
+#else
         return IzFileServer_UnassignDevice(gIzFileServer, arg0);
+#endif
     }
     IzWarning(lbl_803DA1F8.s1B);
     return 0;

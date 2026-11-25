@@ -72,10 +72,18 @@ extern u8 lbl_803B9758[];
 
 M2C_UNK GnuWipe_NextState(void *arg0);
 
+#ifdef TARGET_PC
+void *GnuWipeColorFade_ctor(GnuWipeColorFade *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#else
 void *GnuWipeColorFade_ctor(GnuWipeColorFade *arg0) {
+#endif
     M2C_UNK GnuWipe_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
+#ifdef TARGET_PC
+    GnuWipe_ctor(arg0, arg1, arg2, arg3); /* PC: r3..r6 passed through */
+#else
     ((M2C_UNK (*)(void))GnuWipe_ctor)();
+#endif
     arg0->f10 = GnuWipeColorFade_vtbl;
     return arg0;
 }
@@ -100,13 +108,24 @@ void GnuWipeColorFade_SetParam(GnuWipeColorFade *arg0, s32 arg1, f32 farg0, f32 
     arg0->f90 = arg1;
 }
 
+#ifdef TARGET_PC
+void GnuWipeColorFade_Prepare(void *arg0) {
+    M2C_UNK GnuWipe_NextState(void *arg0);
+    GnuWipe_NextState(arg0); /* PC: tail call, r3 = this passed through */
+}
+#else
 void GnuWipeColorFade_Prepare(void) {
     M2C_UNK GnuWipe_NextState(void *arg0);
     ((M2C_UNK (*)(void))GnuWipe_NextState)();
 }
+#endif
 
 void GnuWipeColorFade_Update(GnuWipeColorFade *arg0) {
+#ifdef TARGET_PC
+u32 __cvt_fp2unsigned(f64);
+#else
 u32 __cvt_fp2unsigned(f32);
+#endif
 extern T_lbl_8043B210 gGnkSequenceParam;
 
 s32 state;

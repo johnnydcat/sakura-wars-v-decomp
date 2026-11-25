@@ -50,11 +50,19 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 typedef struct Vec4_801552D0 { f32 x, y, z, w; } Vec4_801552D0;
 
 void *Obj804023C0_ctor(Obj804023C0 *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2();
+#endif
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     extern void *Obj804023C0_vtbl[];
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, (void *) arg1); /* PC: r3, r4 = arg0, arg1 (parent) per asm */
+#else
     GnkTask_ctor2();
+#endif
     SlgMsgNode_ctor((s32)&arg0->f34_node, arg2);
     arg0->f10 = ((M2C_UNK *)Obj804023C0_vtbl);
     arg0->f34 = ((M2C_UNK *)Obj804023C0_vtbl) + 14;
@@ -151,8 +159,16 @@ void fn_801552D0(Obj804023C0 *arg0) {
  f32 IzItoF(s32);
  f32 HyScreen_GetFocalLength(void *);
  void GnkEnvPush(void);void GnkEnvPop(void);void GnkEnvSelect(s32);
+#ifdef TARGET_PC
+ M2C_UNK HyEnv_CommitAttr();void HyEnv_PushMatrix(void *);void *HyEnv_GetMatrix(void *);void HyEnv_PopMatrix(void *);
+#else
  M2C_UNK HyEnv_CommitAttr();void HyEnv_PushMatrix(void *);void HyEnv_GetMatrix(void *);void HyEnv_PopMatrix(void *);
+#endif
+#ifdef TARGET_PC
+ void IzMtx_Identity(void *);void HyPrim_Begin(void);void HyPrim_End(void);
+#else
  void IzMtx_Identity(void);void HyPrim_Begin(void);void HyPrim_End(void);
+#endif
  void HyPrim_BeginPacket(s32,s32);void HyPrim_SetTextureUnit(s32,s32);void HyPrim_SetBlendMode(s32);void HyPrim_BeginBatch(s32);void HyPrim_EndBatch(void);
  u32 IzColor_Lerp(u32,u32,f32);
  void HyPrim_AddBatchVertexMtx(u32,void *,f32,f32,f32,f32,f32);
@@ -222,7 +238,11 @@ void fn_801552D0(Obj804023C0 *arg0) {
  GnkEnvPush();GnkEnvSelect(1);
  context=(void*)gHyCurrentEnv;saved=context->f120->f42;
  HyEnv_CommitAttr(context);context->f120->f42=0x1B58;
+#ifdef TARGET_PC
+ HyEnv_PushMatrix((void*)gHyCurrentEnv);IzMtx_Identity(HyEnv_GetMatrix((void*)gHyCurrentEnv)); /* PC: r3 = HyEnv_GetMatrix() */ HyPrim_Begin();HyPrim_BeginPacket(1,1);
+#else
  HyEnv_PushMatrix((void*)gHyCurrentEnv);HyEnv_GetMatrix((void*)gHyCurrentEnv);IzMtx_Identity();HyPrim_Begin();HyPrim_BeginPacket(1,1);
+#endif
  HyPrim_SetTextureUnit(arg0->f4C,0);HyPrim_SetBlendMode(3);HyPrim_BeginBatch(4);
  for(i=0;i<count;i++){
  if(fixed)scale=1.0f;else scale=(nearPlane+depth)/screen;

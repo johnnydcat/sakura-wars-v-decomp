@@ -144,7 +144,14 @@ typedef struct ListOwner {
 } ListOwner;
 
 struct ObjBase { u8 pad[0x10]; };
-struct DelObj10 : ObjBase { virtual ~DelObj10(); };
+struct DelObj10 : ObjBase { 
+#ifdef TARGET_PC
+    void *swv_vt_DelObj10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj10, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
+    virtual ~DelObj10();
+#endif
+     };
 
 M2C_UNK HyError(s32, s32);
 struct TimedNode : DelObj10 {
@@ -216,7 +223,7 @@ s32 HyObjManager_DestroySystem(void) {
 
     var_r31 = 0;
     if (gHyObjManager != NULL) {
-        delete (DelObj10 *)gHyObjManager;
+        SWV_VDELETE((DelObj10 *)gHyObjManager);
         gHyObjManager = (TimedList *)NULL;
         var_r31 = 1;
     } else {
@@ -304,7 +311,7 @@ fn_8036C3C4();
 node=(TimedNode*)arg0->f1C;
 while(node){
 next=node->next;
-delete node;
+SWV_VDELETE(node);
 self->f28--;
 node=next;
 }
@@ -331,7 +338,7 @@ void HyObjManager_FlushDeferred(TimedList *arg0) {
             if (node->next != NULL) {
                 node->next->prev = node->prev;
             }
-            delete node;
+            SWV_VDELETE(node);
             list->count--;
         }
         node = next;
@@ -389,8 +396,8 @@ void *HyObjManager_CloneChunk(TimedList *arg0, T_fn_8036C6AC_arg1 *arg1) {
 
     b = arg1->f8;
     a = arg1->f4;
-    size = (((a >> 24) | ((a >> 8) & (s32)0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
-         + (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000)));
+    size = SWV_SWAP32(a, (((a >> 24) | ((a >> 8) & (s32)0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000))))
+         + SWV_SWAP32(b, (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000))));
     if (arg0->f14 != 0) {
         p = (void *)IzHeap_Alloc(arg0->f14, size, 0);
     } else {
@@ -424,8 +431,8 @@ void *HyObjManager_AllocContainer(TimedList *arg0, s32 arg1) {
         return NULL;
     }
     p->f0 = 0x454D5054;
-    p->f4 = ((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000));
-    p->f8 = 0x10000000;
+    p->f4 = SWV_SWAP32(size, ((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000)));
+    p->f8 = SWV_FOURCC(0x10000000);
     p->fC = 0;
     p->fE = 0;
     return p;
@@ -475,7 +482,7 @@ arg0->f3C = (s32)child;
 if(!child){HyError(3,0x39);arg0->f4|=0x40000000;return arg0;}
 if(child->f4&0x40000000){
 HyError(3,0x39);
-delete (DelObj10*)arg0->f3C;
+SWV_VDELETE((DelObj10*)arg0->f3C);
 arg0->f3C = (s32)0;
 arg0->f4|=0x40000000;return arg0;
 }
@@ -525,7 +532,7 @@ void *HyPalette_dtor(HyPalette *arg0, s32 arg1) {
             count = ref->f20 - 1;
             ref->f20 = count;
             if (count <= 0) {
-                delete (DelObj10 *)arg0->f3C;
+                SWV_VDELETE((DelObj10 *)arg0->f3C);
             }
             arg0->f3C = (s32)NULL;
         }

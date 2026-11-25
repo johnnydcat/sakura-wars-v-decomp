@@ -11,7 +11,11 @@ struct Pool_lbl_803B94D0 {
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T_GnuPartsManager_AddDraw_arg0: first parameter of GnuPartsManager_AddDraw */
@@ -129,7 +133,20 @@ extern const struct Pool_lbl_803B94D0 lbl_803B94D0;
 extern void *GnuParts_vtbl[];
 extern void *GnuPartsManager_vtbl[];
 
-struct VNodeB6D98 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(s32,s32); virtual s32 v03(s32); virtual void v04(); virtual s32 v05(); virtual void v06(); };
+struct VNodeB6D98 { u8 pad[0x10]; 
+#ifdef TARGET_PC
+    void *swv_vt_VNodeB6D98; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VNodeB6D98, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VNodeB6D98, 0xC, void (*)(void *))((void *)this); }
+    void v02(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VNodeB6D98, 0x10, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    s32 v03(s32 a0) { return SWV_VFN(swv_vt_VNodeB6D98, 0x14, s32 (*)(void *, s32))((void *)this, a0); }
+    void v04() { return SWV_VFN(swv_vt_VNodeB6D98, 0x18, void (*)(void *))((void *)this); }
+    s32 v05() { return SWV_VFN(swv_vt_VNodeB6D98, 0x1C, s32 (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_VNodeB6D98, 0x20, void (*)(void *))((void *)this); }
+#else
+    virtual void v00(); virtual void v01(); virtual void v02(s32,s32); virtual s32 v03(s32); virtual void v04(); virtual s32 v05(); virtual void v06();
+#endif
+     };
 static inline void NodeCallB6D98_v01(VNodeB6D98 *p) { p->v01(); } 
 
 static inline void NodeCallB6D98_v04(VNodeB6D98 *p) { p->v04(); } 
@@ -545,7 +562,11 @@ M2C_UNK GnuParts_DrawRoot(SlgArmsInfoCoop *arg0) {
 
     HyEnv_PushMatrix(gHyCurrentEnv);
     GnuParts_DrawTree(arg0, 1, 0, lbl_803B94B0, 3, 0);
+#ifdef TARGET_PC
+    return (M2C_UNK)(HyEnv_PopMatrix(gHyCurrentEnv)); /* PC: the PPC returned its r3 */
+#else
     HyEnv_PopMatrix(gHyCurrentEnv);
+#endif
 }
 
 void GnuParts_DrawRootSorted(SlgArmsInfoCoop *arg0) {
@@ -791,6 +812,9 @@ M2C_UNK GnuParts_Detach(void *arg0) {
     node->prev = 0;
     node->next = 0;
     node->owner = 0;
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void GnuParts_Draw(void) {
@@ -865,7 +889,11 @@ s32 GnuParts_IsBatching(void) {
     return GnuPartsManager_IsBatching(gGnuPartsManager);
 }
 
+#ifdef TARGET_PC
+void * GnuPartsManager_Create(s32 arg0) {
+#else
 void GnuPartsManager_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     void *GnuPartsManager_ctor(GnuPartsManager *, s32);
     GnuPartsManager *temp_r3;
@@ -874,6 +902,9 @@ void GnuPartsManager_Create(s32 arg0) {
     if (temp_r3 != 0) {
         GnuPartsManager_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 s32 GnuPartsManager_Get(void) {

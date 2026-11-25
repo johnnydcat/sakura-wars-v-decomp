@@ -17,7 +17,7 @@ extern const char lbl_80574790[4] = "";
 extern const volatile f32 lbl_80574794 = 100.0f;
 extern const volatile f32 lbl_80574798 = 1.0f;
 extern const volatile f32 lbl_8057479C = 0.5f;
-extern const u32 AdvFuro_CommandTable[0x14];
+extern SWV_DATA_CONST u32 AdvFuro_CommandTable[0x14];
 extern u32 AdvFuro_vtbl[0x10];
 
 void *AdvFuro_ctor(AdvFuro *arg0, M2C_UNK arg1) {
@@ -64,7 +64,7 @@ void AdvFuro_Release(AdvFuro *arg0, void *) {
     }
     owned = ((GnkTaskV *)arg0->f98);
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->f98 = 0;
     }
     arg0->f4 = arg0->f4 & 0xFFFF0000;
@@ -187,7 +187,11 @@ void AdvFuro_CmdDestroy(AdvFuro *arg0) {
 /* the file's command table, vtable and PTMF constants with their static initialiser (was text_80200CD4.c) */
 typedef struct { u32 a, b, c; } Ptmf_80200CD4;
 struct PmfClass_80200CD4;
+#ifdef TARGET_PC
+typedef swv_ptmf PmfFn_80200CD4; /* a pointer to member function */
+#else
 typedef void (PmfClass_80200CD4::*PmfFn_80200CD4)(); /* a pointer to member function */
+#endif
 typedef struct { u32 id; u32 name; PmfFn_80200CD4 fn; } Ent_80200CD4;
 
 extern void MrsUnit_Phase1Pre();
@@ -205,7 +209,7 @@ extern void MrsUnit_PrintStatus();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
-__declspec(section ".data") const u32 AdvFuro_CommandTable[0x14] = { 0x1, (u32)&lbl_80574778, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_80574780, 0x0, 0x0, 0x0, 0x10121000, (u32)&lbl_80574788, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_80574790, 0x0, 0x0, 0x0 };
+__declspec(section ".data") SWV_DATA_CONST u32 AdvFuro_CommandTable[0x14] = { 0x1, (u32)&lbl_80574778, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_80574780, 0x0, 0x0, 0x0, 0x10121000, (u32)&lbl_80574788, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_80574790, 0x0, 0x0, 0x0 };
 __declspec(section ".data") u32 AdvFuro_vtbl[0x10] = { 0x0, 0x0, (u32)AdvFuro_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)AdvFuro_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsUnit_SaveHsl, (u32)MrsUnit_PrintStatus };
 static Ptmf_80200CD4 AdvFuro_CmdStart_pmf = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_CmdStart };
 static Ptmf_80200CD4 AdvFuro_CmdStop_pmf = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_CmdStop };

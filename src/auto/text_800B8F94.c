@@ -201,7 +201,7 @@ void IzFree();
 
 
 
-static inline u32 Swap32_B071C(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
+static inline u32 Swap32_B071C(u32 x) { return SWV_SWAP32(x, (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))); }
 
 static inline s32 IsHalfChar_BB44C(u8 c) { s32 r = 0; if ((u8)(c + 0xE0) <= 0x5E) r = 1; return r; }
 static inline s32 IsLeadLow_BB44C(u8 c) { s32 r = 0; if ((u8)(c + 0x7F) <= 0x1E) r = 1; return r; }
@@ -305,7 +305,7 @@ if(!gGnuText)gGnuText=arg0;
 arg0->f0 = 0x4D585447;
 arg0->f1610=0;
 sig.v=*(u32*)GnkMemMapGetAddr(5);
-if(sig.v!=IzFourCC(0x53464E54)) {GnkTagErrorf((s32)arg0,(void*)lbl_803B9640.s0);goto error;}
+if(sig.v!=IzFourCC(SWV_FOURCC(0x53464E54))) {GnkTagErrorf((s32)arg0,(void*)lbl_803B9640.s0);goto error;}
 base=(T_GnuText_ctor_base *)GnkMemMapGetAddr(5);
 a=(GnuTextParts *)((u8 *)base+Swap32_B071C(base->f8));
 offset=a->f4; size=a->f8;
@@ -317,7 +317,7 @@ d=(GnuTextParts *)(Swap32_B071C(size)+(Swap32_B071C(offset)+(u32)c));
 offset=d->f4; size=d->f8;
 e=(u8*)(Swap32_B071C(size)+(Swap32_B071C(offset)+(u32)d));
 magic.v=*(u32*)e;
-if(magic.v!=IzFourCC(0x48465052))e=0;
+if(magic.v!=IzFourCC(SWV_FOURCC(0x48465052)))e=0;
 font=HyFont_Create(a,b,c,d,e);
 if(!font){GnkTagErrorf((s32)arg0,(void*)(lbl_803B9640.s17));goto error;}
 HyFont_SetPalette(HyFont_Get(font),7);
@@ -371,7 +371,11 @@ void GnuText_AddBuf(T_GnuText_AddBuf_arg0 *arg0, GnuTextBuf *arg1) {
     void GnuText_RemoveBuf();
     GnuTextBuf *temp_r0;
 
+#ifdef TARGET_PC
+    GnuText_RemoveBuf(arg0, arg1); /* PC: r3, r4 = arg0, arg1 per asm */
+#else
     GnuText_RemoveBuf();
+#endif
     temp_r0 = arg0->f1610;
     if (temp_r0 == NULL) {
         arg0->f1610 = arg1;
@@ -577,7 +581,11 @@ void *GnuTextBuf_dtor(GnuTextBuf *arg0,s32 arg1) {
 void IzFree(void *,s32);
 M2C_UNK GnkDelete(void *);
 M2C_UNK GnkDeleteArray(s32);
+#ifdef TARGET_PC
+void GnuTextParts_RemoveBuf(T_GnuTextParts_RemoveBuf_arg0 *,void *);
+#else
 void GnuTextParts_RemoveBuf(void *,void *);
+#endif
 extern void *GnuTextBuf_vtbl[]; extern u8 IzBase_vtbl[];
 extern struct GnuText *gGnuText;
 s32 count,i;
@@ -595,7 +603,11 @@ if(arg0->f14) {GnkDeleteArray(((s32)arg0->f14)); arg0->f14=NULL;}
 }
 if(arg0->f18) {GnkDeleteArray(((s32)arg0->f18)); arg0->f18=NULL;}
 if(gGnuText) GnuText_RemoveBuf((void *)gGnuText,arg0);
+#ifdef TARGET_PC
+if(arg0->f68) GnuTextParts_RemoveBuf((T_GnuTextParts_RemoveBuf_arg0 *)arg0->f68,arg0);
+#else
 if(arg0->f68) GnuTextParts_RemoveBuf((void *)arg0->f68,arg0);
+#endif
 if(&self->ref != NULL) {
 T_GnuTextBuf_dtor_ptr *ptr =self->ref;
 if(ptr && --ptr->f8==0) IzFree(ptr,0);
@@ -723,7 +735,11 @@ void GnuTextBuf_SetRectColor(GnuTextBuf *arg0, s32 arg1, s32 arg2, s32 arg3, s32
                 } else {
                     buf.unkC = arg5;
                 }
+#ifdef TARGET_PC
+                cell->f1 = ((s8 (*)(void *, UnkBB714 *, u8))GnuText_AddTextInfo)((void *) gGnuText, &buf, 0); /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
                 cell->f1 = ((s8 (*)(void *, UnkBB714 *)) GnuText_AddTextInfo)((void *) gGnuText, &buf);
+#endif
                 if (type == 1) {
                     col++;
                 }
@@ -1172,7 +1188,11 @@ loop:
         case 'T':case 't':p++;if(!GnuTextBuf_ReadFloatArg(arg0,&p,&fTab))goto loop;
         IzMemSet((s32)&buf,0,0x1c);buf.unk4=fTab;cur[0]=9;
         if((s8)cur[1]>=0)GnuText_ReleaseTextInfo((void*)gGnuText,(s8)cur[1]);
+#ifdef TARGET_PC
+        cur[1]=((s8 (*)(void*,UnkBB714*, u8))GnuText_AddTextInfo)((void*)gGnuText,&buf, 0);goto end; /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
         cur[1]=((s8(*)(void*,UnkBB714*))GnuText_AddTextInfo)((void*)gGnuText,&buf);goto end;
+#endif
         case 'F':case 'f':
             p++;switch((s32)*p){
             case 'C':case 'c':p++;if(GnuTextBuf_ReadHexArg(arg0,&p,(s32*)&fontColor))arg0->f40 = (s32)((((fontColor>>16)&0xFF)|(fontColor&0xFF00)) | ((fontColor&0xFF000000)|((fontColor&0xFF)<<16)));goto loop;
@@ -1612,6 +1632,9 @@ M2C_UNK GnuTextBuf_UpdateTimer(GnuTextBuf *arg0) {
         temp_f1 = (f32) (u32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
         arg0->f94 = arg0->f94 + temp_f1;
     }
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void GnuTextBuf_NewLine(void *arg0);
@@ -1696,7 +1719,11 @@ void GnuTextParts_Draw(void *arg0) {
     s32 GnkNewArray(s32);
     M2C_UNK GnkDeleteArray(s32);
     s32 GnuParts_SetPrim(void *, s32, u32);
+#ifdef TARGET_PC
+    s32 GnuParts_IsBatching(void);
+#else
     s32 GnuParts_IsBatching();
+#endif
     s32 GnuTextBuf_DrawText(GnuTextBuf *, s32, s32, s32, s32 *);
     M2C_UNK HyPrim_SetTexture(s32);
     M2C_UNK HyPrim_SetBlendMode(s32);
@@ -1787,7 +1814,11 @@ void GnuTextParts_Draw(void *arg0) {
         if (sp8 != 0 && used > 0) {
             HyPrim_SetTexture(sp8);
             HyPrim_SetBlendMode(self->f98);
+#ifdef TARGET_PC
+            if (GnuParts_IsBatching() != 0) {
+#else
             if (GnuParts_IsBatching(self) != 0) {
+#endif
                 HyPrim_AddTexVertsMtx((s32) buf, used, 4, (s32)&self->f14);
             } else {
                 HyPrim_AddTexVerts((s32) buf, used, 4);
@@ -1801,10 +1832,18 @@ void GnuTextParts_Draw(void *arg0) {
 #pragma global_optimizer reset
 
 void GnuTextParts_AddBuf(T_GnuTextParts_AddBuf_arg0 *arg0, T_GnuTextParts_AddBuf_arg0_f110 *arg1) {
+#ifdef TARGET_PC
+    void GnuTextParts_RemoveBuf(T_GnuTextParts_RemoveBuf_arg0 *, void *);
+#else
     void GnuTextParts_RemoveBuf();
+#endif
     T_GnuTextParts_AddBuf_arg0_f110 *temp_r0;
 
+#ifdef TARGET_PC
+    GnuTextParts_RemoveBuf((T_GnuTextParts_RemoveBuf_arg0 *)arg0, arg1);
+#else
     GnuTextParts_RemoveBuf();
+#endif
     temp_r0 = arg0->f110;
     if (temp_r0 == NULL) {
         arg0->f110 = arg1;
@@ -1918,10 +1957,10 @@ void *GnuText_vtbl[14] = {
 /* .rodata 803B9588-803B96E8 */
 const Outline803B9588 lbl_803B9588 = { { { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 2, 0, 0, 0, 0, 0, 0, 0, 0, 1 }, { 9, 1, 1, 1, 1, 0, 1, 1, 1, 1 }, { 5, 0, 1, 0, 1, 0, 1, 0, 1, 0 }, { 2, 0, 0, 0, 0, 0, 0, 0, 1, 0 } } };
 const u32 GnuTextHankakuKanaTable[33] = {
-    0x81408142, 0x81758176, 0x81418145, 0x83928340, 0x83428344, 0x83468348, 0x83838385, 0x83878362,
-    0x815B8341, 0x83438345, 0x83478349, 0x834A834C, 0x834E8350, 0x83528354, 0x83568358, 0x835A835C,
-    0x835E8360, 0x83638365, 0x83678369, 0x836A836B, 0x836C836D, 0x836E8371, 0x83748377, 0x837A837D,
-    0x837E8380, 0x83818382, 0x83848386, 0x83888389, 0x838A838B, 0x838C838D, 0x838F8393, 0x814A814B,
+    SWV_FOURCC(0x81408142), SWV_FOURCC(0x81758176), SWV_FOURCC(0x81418145), SWV_FOURCC(0x83928340), SWV_FOURCC(0x83428344), SWV_FOURCC(0x83468348), SWV_FOURCC(0x83838385), SWV_FOURCC(0x83878362),
+    SWV_FOURCC(0x815B8341), SWV_FOURCC(0x83438345), SWV_FOURCC(0x83478349), SWV_FOURCC(0x834A834C), SWV_FOURCC(0x834E8350), SWV_FOURCC(0x83528354), SWV_FOURCC(0x83568358), SWV_FOURCC(0x835A835C),
+    SWV_FOURCC(0x835E8360), SWV_FOURCC(0x83638365), SWV_FOURCC(0x83678369), SWV_FOURCC(0x836A836B), SWV_FOURCC(0x836C836D), SWV_FOURCC(0x836E8371), SWV_FOURCC(0x83748377), SWV_FOURCC(0x837A837D),
+    SWV_FOURCC(0x837E8380), SWV_FOURCC(0x83818382), SWV_FOURCC(0x83848386), SWV_FOURCC(0x83888389), SWV_FOURCC(0x838A838B), SWV_FOURCC(0x838C838D), SWV_FOURCC(0x838F8393), SWV_FOURCC(0x814A814B),
     0
 };
 const StrPool_803B9640 lbl_803B9640 = { "[FTL] Font not Loaded.", "[FTL] Font Startup Fail.", "Use List Remain", "Text Info Full", "[ERR] Font Texture Surface Error", "[ERR] GnuText : Buffer Overflow!\000[ERR] Text Format\000\000\000\000\000" };

@@ -28,7 +28,7 @@ const volatile f32 lbl_80573E54 = 400.0f;
 const volatile f32 lbl_80573E58 = 140.0f;
 typedef struct { u32 a, b, c; } Ptmf_801DF368;
 typedef struct { u32 id; const char *name; Ptmf_801DF368 fn; } Ent_801DF368;
-extern const Ent_801DF368 AdvStick_CommandTable[4];
+extern SWV_DATA_CONST Ent_801DF368 AdvStick_CommandTable[4];
 extern u32 AdvStick_vtbl[0x10];
 #pragma readonly_strings on
 #pragma pool_strings on
@@ -134,7 +134,11 @@ void AdvStick_CmdStop(AdvStick *arg0) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void AdvStick_CmdLips(AdvStick *arg0) {
     extern void *lbl_803C5820[];
+#ifdef TARGET_PC
+    s32 MrsPad_IsTrigger(u64);
+#else
     s32 MrsPad_IsTrigger(s32, s32);
+#endif
     void MrsUnit_SetResult(void *, s32 *);
     M2C_UNK MrsUnit_PostCommand1(s32, s32, s32 *);
     s32 MrsGetUnit(s32);
@@ -170,15 +174,27 @@ L_zero:
     arg0->f58 = state + 1;
 L_one:
     m = 0x01000000;
+#ifdef TARGET_PC
+    if (MrsPad_IsTrigger((u64)(u32)m) != 0) goto L_ten;
+#else
     if (MrsPad_IsTrigger(0, m) != 0) goto L_ten;
+#endif
     m = 0x10000000;
+#ifdef TARGET_PC
+    if (MrsPad_IsTrigger((u64)(u32)m) != 0) {
+#else
     if (MrsPad_IsTrigger(0, m) != 0) {
+#endif
         v = arg0->f94 - 1;
         arg0->f94 = v;
         if (v < 0) arg0->f94 = 0;
     }
     m = 0x20000000;
+#ifdef TARGET_PC
+    if (MrsPad_IsTrigger((u64)(u32)m) != 0) {
+#else
     if (MrsPad_IsTrigger(0, m) != 0) {
+#endif
         v = arg0->f94 + 1;
         arg0->f94 = v;
         if (v >= 3) arg0->f94 = 3;
@@ -238,7 +254,7 @@ extern void MrsUnit_PrintStatus();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
-__declspec(section ".data") const Ent_801DF368 AdvStick_CommandTable[4] = {
+__declspec(section ".data") SWV_DATA_CONST Ent_801DF368 AdvStick_CommandTable[4] = {
     { 0x1, lbl_80573E30, { 0, 0, 0 } },
     { 0x2, lbl_80573E38, { 0, 0, 0 } },
     { 0x10081000, lbl_80573E40, { 0, 0, 0 } },

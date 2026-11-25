@@ -19,6 +19,44 @@ extern const f32 lbl_80574FA8[2]; /* {65536.0f, 65536.0f} */
 
 /* nw4r::math::MTX34RotXYZFIdx (paired-single version: three table lookups, then the rotation matrix) */
 
+#ifdef TARGET_PC
+/* PC: the paired-single block in C (same products and sums as the asm; nw4r's C MTX34RotXYZFIdx) */
+static void SinCos802935B0(f32 f, f32 *s, f32 *c) {
+    f32 a = __builtin_fabsf(f);
+    f32 r;
+    u16 idx;
+    const SinCosSample802932CC *e;
+    while (a > lbl_80574FA8[0]) {
+        a -= lbl_80574FA8[0];
+    }
+    idx = (a >= 65535.0f) ? 0xFFFF : (u16)a; /* psq_st through GQR3 (u16, saturating, truncating) */
+    r = a - (f32)idx;
+    e = &lbl_803D2EC8[idx & 0xff];
+    *s = e->sin_val + r * e->sin_delta;
+    *c = e->cos_val + r * e->cos_delta;
+    if (!(f >= lbl_80574FA0)) *s = -*s;
+}
+
+f32 *MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(f32 *pMtx, f32 fx, f32 fy, f32 fz) {
+    f32 sx, cx, sy, cy, sz, cz;
+    SinCos802935B0(fx, &sx, &cx);
+    SinCos802935B0(fy, &sy, &cy);
+    SinCos802935B0(fz, &sz, &cz);
+    pMtx[0] = cz * cy;                      /* _00 */
+    pMtx[1] = (sx * cz) * sy + (-cx * sz);  /* _01 */
+    pMtx[2] = (cx * cz) * sy + (sx * sz);   /* _02 */
+    pMtx[3] = 0.0f;                         /* _03 */
+    pMtx[4] = sz * cy;                      /* _10 */
+    pMtx[5] = (sx * sz) * sy + (cx * cz);   /* _11 */
+    pMtx[6] = (cx * sz) * sy + (-sx * cz);  /* _12 */
+    pMtx[7] = 0.0f;                         /* _13 */
+    pMtx[8] = -sy;                          /* _20 */
+    pMtx[9] = sx * cy;                      /* _21 */
+    pMtx[10] = cx * cy;                     /* _22 */
+    pMtx[11] = 0.0f;                        /* _23 */
+    return pMtx;
+}
+#else
 f32 *MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(register f32 *pMtx, register f32 fx, register f32 fy, register f32 fz) {
     register f32 c_max, sc_x, c_negmax, sc_y, c_zero, sc_z, m0, abs_xy, tval, m4, abs_z, m1, fxy, m3, frac, m2, tdel,
         tneg;
@@ -125,9 +163,19 @@ f32 *MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(register f32 *pMtx, re
 
     return pMtx;
 }
+#endif
 
 /* nw4r::math::MTX44Identity */
 
+#ifdef TARGET_PC
+f32 *MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(f32 *pMtx) {
+    s32 i;
+    for (i = 0; i < 16; i++) {
+        pMtx[i] = (i % 5 == 0) ? lbl_80574FA4 : lbl_80574FA0;
+    }
+    return pMtx;
+}
+#else
 f32 *MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(register f32 *pMtx) {
     register f32 c_zero = lbl_80574FA0, c_one = lbl_80574FA4;
     register f32 c_01, c_10;
@@ -148,6 +196,7 @@ f32 *MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(register f32 *pMtx) {
 
     return pMtx;
 }
+#endif
 
 const f32 lbl_80574FA0 = 0.0f;  /* 0x80574FA0 */
 const f32 lbl_80574FA4 = 1.0f;  /* 0x80574FA4 */

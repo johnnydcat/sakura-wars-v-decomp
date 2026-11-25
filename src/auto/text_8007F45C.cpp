@@ -4,7 +4,11 @@
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T8007F658_found: object behind MrsScene_LinkPlanes:found, MrsScene_loadhsl:node, MrsScene_load:node (inferred from its accesses, s51) */
@@ -68,6 +72,22 @@ struct ObjBase {
     u8 pad[0x10];
 };
 struct Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Obj, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_Obj, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Obj, 0x10, void (*)(void *))((void *)this); }
+    void slot3() { return SWV_VFN(swv_vt_Obj, 0x14, void (*)(void *))((void *)this); }
+    void slot4() { return SWV_VFN(swv_vt_Obj, 0x18, void (*)(void *))((void *)this); }
+    void slot5() { return SWV_VFN(swv_vt_Obj, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_Obj, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_Obj, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_Obj, 0x28, void (*)(void *))((void *)this); }
+    void slot9() { return SWV_VFN(swv_vt_Obj, 0x2C, void (*)(void *))((void *)this); }
+    void slot10() { return SWV_VFN(swv_vt_Obj, 0x30, void (*)(void *))((void *)this); }
+    void destroy() { return SWV_VFN(swv_vt_Obj, 0x34, void (*)(void *))((void *)this); }
+    void dispatch(void *a0, u8 *a1) { return SWV_VFN(swv_vt_Obj, 0x38, void (*)(void *, void *, u8 *))((void *)this, a0, a1); }
+#else
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -81,6 +101,7 @@ struct Obj : ObjBase {
     virtual void slot10();
     virtual void destroy();
     virtual void dispatch(void *, u8 *);
+#endif
 };
 
 void MrsScene_DeletePlanes(MrsScene *arg0);
@@ -94,7 +115,7 @@ typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 /* command table entry {id, name, pointer to member function}; the functions are filled in by MrsScene_SInit */
 typedef union PmfU_8007F45C { PtmfConst raw; Pmf fn; } PmfU_8007F45C;
 typedef struct CmdEnt_8007F45C { u32 id; const char *name; mutable PmfU_8007F45C fn; } CmdEnt_8007F45C;
-extern const CmdEnt_8007F45C MrsScene_CommandTable[11];
+extern SWV_DATA_CONST CmdEnt_8007F45C MrsScene_CommandTable[11];
 extern u32 lbl_803E8E54[0x5];
 extern u32 MrsScene_vtbl[0x10];
 
@@ -133,7 +154,7 @@ void *MrsScene_dtor(MrsScene *arg0, s32 arg1) {
     if (arg0 != 0) {
         arg0->f10 = (u8 *)MrsScene_vtbl;
         MrsScene_DeletePlanes(arg0);
-        delete ((GnkTaskV *)arg0->f3D4);
+        SWV_VDELETE(((GnkTaskV *)arg0->f3D4));
         MrsPalette_dtor(arg0->f9C, -1);
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -368,7 +389,7 @@ else if(q->f80>>24) empty=0;
 if(!empty) {q=(TPushIntArgOld_str *)p->fC8; found=(T_MrsScene_SetupFadePalette_found *)(q?q->fE0:0); if(found) break;}
 }}
 if(found) { x=found->f8;
-memcpy(data,(u8*)found+(((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000))),32);
+memcpy(data,(u8*)found+SWV_SWAP32(x, (((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000)))),32);
 tmp=data[0]; data[0]=__lwbrx(&tmp,0);
 src=(f32*)data; dst=data+1; for(i=0;i<7;i++) {f=*++src; *dst++=__lwbrx(&f,0);}
 MrsScene_SetPalette(self,data);
@@ -734,7 +755,7 @@ extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 extern void IzTask_Kill();
 extern void MrsUnit_PrintStatus();
-__declspec(section ".data") extern const CmdEnt_8007F45C MrsScene_CommandTable[11] = {
+__declspec(section ".data") extern SWV_DATA_CONST CmdEnt_8007F45C MrsScene_CommandTable[11] = {
     { 0x1, lbl_8056F160, { { 0, 0, 0 } } },
     { 0x2, lbl_8056F168, { { 0, 0, 0 } } },
     { 0x3, lbl_8056F170, { { 0, 0, 0 } } },
@@ -747,7 +768,7 @@ __declspec(section ".data") extern const CmdEnt_8007F45C MrsScene_CommandTable[1
     { 0x1051006, lbl_8056F1A0, { { 0, 0, 0 } } },
     { 0x0, lbl_8056F1A8, { { 0, 0, 0 } } },
 };
-u32 lbl_803E8E54[0x5] = { 0x546F6F20, 0x4D616E79, 0x20506C61, 0x6E657321, 0x00000000 };
+u32 lbl_803E8E54[0x5] = { SWV_FOURCC(0x546F6F20), SWV_FOURCC(0x4D616E79), SWV_FOURCC(0x20506C61), SWV_FOURCC(0x6E657321), SWV_FOURCC(0x00000000) };
 u32 MrsScene_vtbl[0x10] = { 0x0, 0x0, (u32)MrsScene_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)MrsScene_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsScene_SaveHsl, (u32)MrsUnit_PrintStatus };
 static PmfU_8007F45C lbl_803E8D78_ptmf130 = { { 0x00000000, 0xFFFFFFFF, (u32)MrsScene_start } };
 static PmfU_8007F45C lbl_803E8D78_ptmf13C = { { 0x00000000, 0xFFFFFFFF, (u32)MrsScene_stop } };

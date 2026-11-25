@@ -46,9 +46,17 @@ void *Obj80407A10_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)
 
 void *Obj80407A10_ctor(Obj80407A10 *arg0, void *owner) {
     void Obj80407A10_Init(Obj80407A10 *);
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2();
+#endif
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, owner); /* PC: r3-r4 passed through */
+#else
     GnkTask_ctor2();
+#endif
     arg0->f10 = ((u8 *)Obj80407A10_vtbl);
     Obj80407A10_Init(arg0);
     return arg0;
@@ -83,7 +91,7 @@ void Obj80407A10_Release(Obj80407A10 *arg0) {
 
     child = (IzBaseV *)arg0->f38;
     if (child != NULL) {
-        delete child;
+        SWV_VDELETE(child);
         arg0->f38 = 0;
     }
     arg0->f4 = (s32) (arg0->f4 & 0xFFFF0000);

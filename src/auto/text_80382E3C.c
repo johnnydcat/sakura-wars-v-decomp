@@ -53,7 +53,14 @@ extern void *gIzAfsPartitionList;
 typedef struct { u8 pad0[0x28]; s32 unk28, unk2C; u8 data[0x30]; } Entry60;
 typedef struct HitRecord60 HitRecord60;
 #pragma cplusplus on
-class HitTest { public: virtual s32 test(void *); };
+class HitTest { public: 
+#ifdef TARGET_PC
+    void *swv_vt_HitTest; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    s32 test(void *a0) { return SWV_VFN(swv_vt_HitTest, 0x8, s32 (*)(void *, void *))((void *)this, a0); }
+#else
+    virtual s32 test(void *);
+#endif
+     };
 #pragma cplusplus reset
 
 typedef struct ChainOwner {
@@ -116,7 +123,11 @@ typedef struct Param80382E3C {
     s32 count;
 } Param80382E3C;
 
+#ifdef TARGET_PC
+extern u8 HyTexCapture_vtbl[];
+#else
 u8 HyTexCapture_vtbl[];
+#endif
 
 #pragma push
 
@@ -137,8 +148,12 @@ s.zero2=0;
 s.zero1=0;
 s.a=IzCollCapsule_vtbl;
 s.b=&gIzCollSettings;
-s.result=NULL;
+s.result=PC_CAST(Param80382E3C_result *)NULL;
+#ifdef TARGET_PC
+if(IzColl_TestModel(s.shape.w,&s.a,0,0,0,0,0,0) && s.result) /* PC: the callee reads only r3/r4 (asm); the rest of its declared params are unused */
+#else
 if(((s32 (*)(s32 *,void **))IzColl_TestModel)(s.shape.w,&s.a) && s.result)
+#endif
  s.result->f24=IzFSqrt(s.result->f24);
 return s.result;
 }
@@ -261,8 +276,12 @@ s.zero2=0;
 s.zero1=0;
 s.a=IzCollSegment_vtbl;
 s.b=&gIzCollSettings;
-s.result=NULL;
+s.result=PC_CAST(Param80382E3C_result *)NULL;
+#ifdef TARGET_PC
+if(IzColl_TestModel(s.shape.w,&s.a,0,0,0,0,0,0) && s.result) /* PC: the callee reads only r3/r4 (asm); the rest of its declared params are unused */
+#else
 if(((s32 (*)(s32 *,void **))IzColl_TestModel)(s.shape.w,&s.a) && s.result)
+#endif
  s.result->f24=IzFSqrt(s.result->f24);
 return s.result;
 }
@@ -418,18 +437,26 @@ s.zero2=0;
 s.zero1=0;
 s.a=IzCollSphere_vtbl;
 s.b=&gIzCollSettings;
-s.result=NULL;
+s.result=PC_CAST(Param80382E3C_result *)NULL;
+#ifdef TARGET_PC
+if(IzColl_TestModel(s.shape.w,&s.a,0,0,0,0,0,0) && s.result) /* PC: the callee reads only r3/r4 (asm); the rest of its declared params are unused */
+#else
 if(((s32 (*)(s32 *,void **))IzColl_TestModel)(s.shape.w,&s.a) && s.result)
+#endif
  s.result->f24=IzFSqrt(s.result->f24);
 return (s32)s.result;
 }
 
 void IzCollSphere_TestTriangle(IzCollSphere *arg0, M2C_UNK arg1) {
+#ifdef TARGET_PC
+    s32 IzColl_SphereTriangleHit(void *, void *, void *, void *);
+#else
     M2C_UNK IzColl_SphereTriangleHit();
+#endif
     s32 temp_r5;
 
     temp_r5 = arg0->f78;
-    IzColl_SphereTriangleHit(arg0, arg1, temp_r5, temp_r5 + 0x10);
+    IzColl_SphereTriangleHit(arg0, PC_CAST(void *)arg1, PC_CAST(void *)temp_r5, PC_CAST(void *)(temp_r5 + 0x10));
 }
 
 void IzCollCache_Init(S80383AD8 *arg0, s32 arg1) {
@@ -469,7 +496,7 @@ s32 IzCollCache_StoreHits(void *arg0) {
     extern Entry60 gIzCollHits[64];
     extern s32 gIzCollHitCount;
     M2C_UNK IzStdMemcpy(void *, s32, s32);
-    Hdr *hdr = arg0;
+    Hdr *hdr = PC_CAST(Hdr *)arg0;
     s32 result = 0;
     s32 count = gIzCollHitCount;
     u8 *dst;
@@ -496,10 +523,19 @@ s32 IzCollCache_StoreHits(void *arg0) {
     return result;
 }
 
+#ifdef TARGET_PC
+void * IzCollCache_Build(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void IzCollCache_Build(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    IzCollCache_Init((void *) arg0, arg2);
+#endif
+    IzCollCache_Init(PC_CAST(S80383AD8 *)(void *) arg0, arg2);
     ((void (*)(s32, s32, s32))IzColl_QuerySphere)(arg1, arg2, arg3);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzCollCache_StoreHits((void *) arg0); /* PC: the PPC returned its r3 */
+#else
     IzCollCache_StoreHits((void *) arg0);
+#endif
 }
 
 s32 IzCollCache_CalcSize(s32 arg0) {

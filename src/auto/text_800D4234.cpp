@@ -144,7 +144,14 @@ extern s32 lbl_8044AE00[4];
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-struct VDeleteC4224 { u8 pad[0x10]; virtual ~VDeleteC4224(); };
+struct VDeleteC4224 { u8 pad[0x10]; 
+#ifdef TARGET_PC
+    void *swv_vt_VDeleteC4224; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_VDeleteC4224, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
+    virtual ~VDeleteC4224();
+#endif
+     };
 void *GnkTask_New(s32);
 
 M2C_UNK GnkTask_dtor(void *, s32);
@@ -152,7 +159,12 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct DelObj10 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj10, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj10();
+#endif
 };
 
 M2C_UNK GnkTagErrorf(s32, void *, ...);
@@ -232,7 +244,11 @@ s32 SysSaveLoadManager_GetCaution(void);
 
 extern u8 SysSaveLoad_vtbl[];
 
+#ifdef TARGET_PC
+void *SysAfterEnding_ctor(SysAfterEnding *arg0, s32 arg1) {
+#else
 void *SysAfterEnding_ctor(SysAfterEnding *arg0) {
+#endif
 M2C_UNK SysSaveLoadBase_ctor(void *arg0, s32 arg1);
 s32 GnkGetBufferHeap(M2C_UNK *);
 void SysSaveLoadInit_ctor(void *,s32,s32);
@@ -243,7 +259,11 @@ Variant a,b;
 s32 value;
 S800D4234_obj *obj;
 s32 count;
+#ifdef TARGET_PC
+SysSaveLoadBase_ctor(arg0, arg1); /* PC: r3,r4 passed through */
+#else
 ((M2C_UNK (*)(void))SysSaveLoadBase_ctor)();
+#endif
 arg0->f10=SysAfterEnding_vtbl;
 arg0->f70=0;
 arg0->f74=0;
@@ -405,7 +425,11 @@ void SysAfterEnding_State2(S800D4C6C *arg0) {
     M2C_UNK GnkHbmDisable(M2C_UNK);
     void SysSaveLoadManager_BuildSystemFile();
     s32 GnkGetBufferHeap(M2C_UNK *);
+#ifdef TARGET_PC
+    void SysSaveLoadManager_McSave(s32);
+#else
     void SysSaveLoadManager_McSave();
+#endif
     s32 SysSaveLoadManager_IsBusy(void);
     M2C_UNK GnkSequenceUnlock();
     M2C_UNK GnkHbmEnable();
@@ -426,8 +450,12 @@ void SysAfterEnding_State2(S800D4C6C *arg0) {
         arg0->f6C = arg0->f6C + 1;
         break;
     case 2:
+#ifdef TARGET_PC
+        SysSaveLoadManager_McSave(GnkGetBufferHeap((long *)arg0));
+#else
         GnkGetBufferHeap((long *)arg0);
         SysSaveLoadManager_McSave();
+#endif
         arg0->f6C = arg0->f6C + 1;
         break;
     case 3:
@@ -461,14 +489,22 @@ void *SysAfterEnding_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void *SysAfterLongday_ctor(SysAfterLongday *arg0, s32 arg1) {
+#else
 void *SysAfterLongday_ctor(SysAfterLongday *arg0) {
+#endif
     s32 GnkGetBufferHeap(M2C_UNK *);
     void SysSaveLoadInit_ctor(void *, s32, M2C_UNK);
     M2C_UNK SysSaveLoadBase_ctor(void *arg0, s32 arg1);
     extern Obj803ED438_Ptmf SysAfterLongday_State0_pmf;
     extern M2C_UNK SysAfterLongday_vtbl[14];
 
+#ifdef TARGET_PC
+    SysSaveLoadBase_ctor(arg0, arg1); /* PC: r3,r4 passed through */
+#else
     ((M2C_UNK (*)(void))SysSaveLoadBase_ctor)();
+#endif
     arg0->f10 = SysAfterLongday_vtbl;
     arg0->f70 = 0;
     arg0->f74 = 0;
@@ -513,7 +549,11 @@ void SysAfterLongday_State1(S800D4C6C *arg0) {
     M2C_UNK GnkHbmDisable(M2C_UNK);
     void SysSaveLoadManager_BuildSystemFile();
     s32 GnkGetBufferHeap(M2C_UNK *);
+#ifdef TARGET_PC
+    void SysSaveLoadManager_McSave(s32);
+#else
     void SysSaveLoadManager_McSave();
+#endif
     s32 SysSaveLoadManager_IsBusy(void);
     M2C_UNK GnkSequenceUnlock();
     M2C_UNK GnkHbmEnable();
@@ -534,8 +574,12 @@ void SysAfterLongday_State1(S800D4C6C *arg0) {
         arg0->f6C = arg0->f6C + 1;
         break;
     case 2:
+#ifdef TARGET_PC
+        SysSaveLoadManager_McSave(GnkGetBufferHeap((long *)arg0));
+#else
         GnkGetBufferHeap((long *)arg0);
         SysSaveLoadManager_McSave();
+#endif
         arg0->f6C = arg0->f6C + 1;
         break;
     case 3:
@@ -621,9 +665,9 @@ void *SysSaveLoadManager_dtor(SysSaveLoadManager *arg0, s32 arg1) {
             arg0->f94 = 0;
         }
         p = (VDeleteC4224 *)arg0->f9C;
-        if (p != NULL) { delete p; arg0->f9C = 0; }
+        if (p != NULL) { SWV_VDELETE(p); arg0->f9C = 0; }
         p = (VDeleteC4224 *)arg0->fA0;
-        if (p != NULL) { delete p; arg0->fA0 = 0; }
+        if (p != NULL) { SWV_VDELETE(p); arg0->fA0 = 0; }
         if ((u32) gSysSaveLoadManager == (u32) arg0) {
             gSysSaveLoadManager = 0;
         }
@@ -793,7 +837,7 @@ void SysSaveLoadManager_StateMcSave(SysSaveLoadManager *arg0) {
     case 0xC9:
         p = arg0->f9C;
         if (p) {
-            delete (DelObj10 *)p;
+            SWV_VDELETE((DelObj10 *)p);
             arg0->f9C = 0;
         }
         p = (GnkTaskV *)(GnkNew(0x30));
@@ -808,7 +852,7 @@ void SysSaveLoadManager_StateMcSave(SysSaveLoadManager *arg0) {
         p = arg0->f9C;
         if (!(p->f4 & 0x80000000)) {
             if (p) {
-                delete (DelObj10 *)p;
+                SWV_VDELETE((DelObj10 *)p);
                 arg0->f9C = 0;
             }
             arg0->f6C = 0x12C;
@@ -877,7 +921,7 @@ break;
 case 100: arg0->f64=1; arg0->f6C=300; break;
 case 200:
 p=arg0->fA0;
-if(p) { delete (DelObj10*)p; arg0->fA0=0; }
+if(p) { SWV_VDELETE((DelObj10*)p); arg0->fA0=0; }
 p=(GnkBatchDecrypt *)(GnkNew(0x30));
 if(p) p=(GnkBatchDecrypt *)(GnkBatchDecrypt_ctor(p,(arg0->f98)->f4,&arg0->f98->f5,0x530fb));
 arg0->fA0=p;
@@ -886,7 +930,7 @@ break;
 case 201:
 p=arg0->fA0;
 if(!(p->f4&0x80000000)) {
-if(p) { delete (DelObj10*)p; arg0->fA0=0; }
+if(p) { SWV_VDELETE((DelObj10*)p); arg0->fA0=0; }
 if(!SysMemCardCheckGameFile(arg0->f98)) { arg0->f64=1; arg0->f6C=300; }
 else { IzMemCopy(arg0->f88,(s32)arg0->f98,0x53100); arg0->f6C=300; }
 }
@@ -983,7 +1027,11 @@ void SysSaveLoadManager_CmdMcLoad(s32 arg0, s32 arg1) { SysSaveLoadManager *obj 
     GnkTagPrintf(arg0, (void *)lbl_803BA020.sF9);
 }
 
+#ifdef TARGET_PC
+void * SysSaveLoadManager_Create(void *arg0) {
+#else
 void SysSaveLoadManager_Create(void *arg0) {
+#endif
     void *GnkTask_New(s32);
     void *SysSaveLoadManager_ctor(SysSaveLoadManager *, void *);
     SysSaveLoadManager *ptr;
@@ -992,6 +1040,9 @@ void SysSaveLoadManager_Create(void *arg0) {
     if (ptr != NULL) {
         SysSaveLoadManager_ctor(ptr, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 s32 SysSaveLoadManager_IsBusy(void) {
@@ -1084,27 +1135,47 @@ s32 SysSaveLoadManager_IsSystemFileLoaded(void) {
 
 void SysSaveLoadManager_BuildGameFile(void) {
     M2C_UNK SysSaveLoadManager_GetSaveData(void);
+#ifdef TARGET_PC
+    M2C_UNK SysSaveBuildGameFile(s32);
+
+    SysSaveBuildGameFile(SysSaveLoadManager_GetSaveData()); /* PC: r3 = the GetSaveData result */
+#else
     M2C_UNK SysSaveBuildGameFile(void);
 
     SysSaveLoadManager_GetSaveData();
     SysSaveBuildGameFile();
+#endif
 }
 
 void SysSaveLoadManager_BuildSystemFile(void) {
     M2C_UNK SysSaveLoadManager_GetSaveData(void);
+#ifdef TARGET_PC
+    M2C_UNK SysSaveBuildSystemFile(s32);
+
+    SysSaveBuildSystemFile(SysSaveLoadManager_GetSaveData()); /* PC: r3 = the GetSaveData result */
+#else
     M2C_UNK SysSaveBuildSystemFile(void);
 
     SysSaveLoadManager_GetSaveData();
     SysSaveBuildSystemFile();
+#endif
 }
 
 void fn_800D65D0(void) {
+#ifdef TARGET_PC
+    M2C_UNK SysMemCardPrintSystemFileInfo(s32);
+#else
     M2C_UNK SysMemCardPrintSystemFileInfo();
+#endif
     void SysSaveLoadManager_SetSystemFileLoaded(s32);
     M2C_UNK SysSaveLoadManager_GetSaveData(void);
 
+#ifdef TARGET_PC
+    SysMemCardPrintSystemFileInfo(SysSaveLoadManager_GetSaveData()); /* PC: r3 = the GetSaveData result */
+#else
     SysSaveLoadManager_GetSaveData();
     SysMemCardPrintSystemFileInfo();
+#endif
     SysSaveLoadManager_SetSystemFileLoaded(1);
 }
 
@@ -1145,10 +1216,16 @@ void SysSaveLoadManager_SaveSuspendFile(void) {
 
 void SysSaveLoadManager_PrintSuspendFileInfo(void) {
     M2C_UNK SysSaveLoadManager_GetSaveData(void);
+#ifdef TARGET_PC
+    M2C_UNK SysMemCardPrintSuspendFileInfo(s32);
+
+    SysMemCardPrintSuspendFileInfo(SysSaveLoadManager_GetSaveData()); /* PC: r3 = the GetSaveData result */
+#else
     M2C_UNK SysMemCardPrintSuspendFileInfo(void);
 
     SysSaveLoadManager_GetSaveData();
     SysMemCardPrintSuspendFileInfo();
+#endif
 }
 
 void fn_800D66FC(void) {

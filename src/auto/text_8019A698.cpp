@@ -49,9 +49,13 @@ extern S80362BB0 *gHyCurrentEnv;
 
 
 static void fn_80197728(S_fn_80197728_8019A698 *arg0) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+#endif
     arg0->f60 = 1;
-    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(PC_CAST(void *)arg0->f4C, 0x2A94);
 }
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);

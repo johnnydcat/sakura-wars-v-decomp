@@ -52,10 +52,18 @@ s32 SlgUnitThundercloudThinker_IsThinkEnabled(s32 arg0, s32 arg1);
 s32 SlgUnitThundercloudThinker_CreateThink(SlgUnitThundercloudThinker *arg0, s32 arg1);
 M2C_UNK SlgUnitThundercloud_dtor(SlgUnit *, s32);
 M2C_UNK SlgUnitThundercloudThinker_dtor(SlgUnitStateBase *, s32);
+#ifdef TARGET_PC
+void SlgUnitThundercloud_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitThundercloud_dtorThunk(s32 arg0);
+#endif
 void SlgUnitThundercloud_OnMessageThunk(s32 arg0, s32 arg1);
 void SlgThinkThundercloud_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitThundercloudThinker_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitThundercloudThinker_dtorThunk(s32 arg0);
+#endif
 M2C_UNK SlgUnit_SlotB0(void *);
 M2C_UNK IzTask_Phase2Pre(void *);
 extern void SlgMsgNode_BroadcastMessage();
@@ -128,7 +136,17 @@ void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
 s32 GnkNew(s32);
 
 void *GnkTask_New(s32);
-struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
+struct V4 { s32 pad; 
+#ifdef TARGET_PC
+    void *swv_vt_V4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_V4, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_V4, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_V4, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_V4, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+#else
+    virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0;
+#endif
+     };
 M2C_UNK SlgUnit_Kill(s32);
 M2C_UNK GnkPrintf(void *, ...);
 M2C_UNK SlgThinkBase_dtor(void *, s32);
@@ -140,7 +158,11 @@ extern S8019C7D0 *gSlgMain;
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 extern const s32 lbl_803BCA40[];
 
@@ -152,9 +174,21 @@ f32 GnuValue_GetFloat(s32);
 
 /* T_fn_8013A974_arg0: what arg0 of SlgUnitThundercloud_ctor points to */
 typedef struct T_fn_8013A974_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_8013A974_arg0;
+#ifdef TARGET_PC
+void *SlgUnitThundercloud_ctor(T_fn_8013A974_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+#else
 void *SlgUnitThundercloud_ctor(T_fn_8013A974_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *a);
+#endif
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitThundercloud_vtbl);
     arg0->f34 = &SlgUnitThundercloud_vtbl[14];
     return arg0;
@@ -463,12 +497,20 @@ void SlgThinkThundercloud_Phase2(SlgThinkThundercloud *arg0) {
 #pragma pop
 
 s32 SlgUnitThundercloudThinker_GetThinkCost(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s16 SlgThinkCtrl_GetThinkCost(void *, s32);
+#else
     M2C_UNK SlgThinkCtrl_GetThinkCost();
+#endif
 
     if (arg1 == 0xA) {
         return 1;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_GetThinkCost((void *)arg0, arg1); /* PC: r3-r4 passed through */
+#else
     return SlgThinkCtrl_GetThinkCost();
+#endif
 }
 
 s32 SlgUnitThundercloudThinker_IsThinkEnabled(s32 arg0, s32 arg1) {
@@ -535,9 +577,17 @@ M2C_UNK SlgUnitThundercloudThinker_dtor(SlgUnitStateBase *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitThundercloud_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitThundercloud_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitThundercloud_dtor(SlgUnit *, s32);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitThundercloud_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitThundercloud_dtor)(arg0 - 0x34);
+#endif
 }
 
 void SlgUnitThundercloud_OnMessageThunk(s32 arg0, s32 arg1) {
@@ -550,12 +600,24 @@ void SlgThinkThundercloud_dtorThunk(s32 arg0, s32 arg1) {
     SlgThinkThundercloud_dtor((SlgThinkThundercloud *)(arg0 - offsetof(SlgThinkThundercloud, f14)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitThundercloudThinker_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitThundercloudThinker_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitThundercloudThinker_dtor(SlgUnitStateBase *, s32);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitThundercloudThinker_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitThundercloudThinker_dtor)(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitChar20003_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitChar20003_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitChar20003_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -565,11 +627,17 @@ void SlgUnitChar20003_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitChar20003_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitChar20003_ctor(void *arg0);
 
 /* data (moved from auto_data/rodata_803BEFD0.c) */
+#ifdef TARGET_PC
+extern const u8 lbl_803BF548[64] = { 0, 0, 0x70, 0xC2, 0, 0, 0, 0, 0, 0, 0xA0, 0xC2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xF0, 0x41, 0, 0, 0, 0, 0, 0, 0xF0, 0x41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0xC3, 0, 0, 0, 0, 0, 0, 0x70, 0x42, 0, 0, 0, 0, 0x38, 0x4E, 0, 0, 0, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 lbl_803BF548[64] = {
     0xC2, 0x70, 0, 0, 0, 0, 0, 0,
     0xC2, 0xA0, 0, 0, 0, 0, 0, 0,
@@ -580,6 +648,7 @@ extern const u8 lbl_803BF548[64] = {
     0x42, 0x70, 0, 0, 0, 0, 0, 0,
     0, 0, 0x4E, 0x38, 0, 0, 0, 0
 };
+#endif
 
 s32 lbl_8056FF18 = 0;
 

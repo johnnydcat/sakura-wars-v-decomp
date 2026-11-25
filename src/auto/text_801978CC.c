@@ -138,7 +138,11 @@ M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
+#ifdef TARGET_PC
+M2C_UNK IzTask_Phase2Pre(void *);
+#else
 M2C_UNK IzTask_Phase2Pre();
+#endif
 
 extern void *gSlgMain;
 
@@ -161,7 +165,11 @@ static inline BOOL isUnset(s32 arg0) {
     return SlgGetCharCategory(arg0) == 0;
 }
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_Kill(void *);
+#else
 M2C_UNK SlgUnitStateBase_Kill();
+#endif
 M2C_UNK SlgUnitStateBase_Phase4Pre();
 M2C_UNK fn_801B43D8(void *, s32);
 
@@ -171,14 +179,31 @@ M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
 static inline struct V4 V4_NegateXYZ(const struct V4 *v) { struct V4 r; r.x=-v->x; r.y=-v->y; r.z=-v->z; r.w=v->w; return r; }
 static inline void V4_CopyFloats(struct V4 *d, const struct V4 *s) { f32 x,y,z,w; x=s->x;y=s->y;z=s->z;w=s->w;d->x=x;d->y=y;d->z=z;d->w=w; }
 
+#ifdef TARGET_PC
+static inline struct V4 V4_Scale(const struct V4 *a, f32 f) { M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32); struct V4 r; IzVec_Scale((struct Quat *)&r, (struct Quat *)a, f); return r; } /* PC: explicit out pointer (i386 sret ABI differs) */
+#else
 static inline struct V4 V4_Scale(const struct V4 *a, f32 f) { M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32); return ((struct V4 (*)(const struct V4 *, f32))IzVec_Scale)(a, f); }
+#endif
 
+#ifdef TARGET_PC
+static inline struct V4 V4_Add(const struct V4 *a, const struct V4 *b) { struct V4 r; ((void (*)(void *, const void *, const void *))IzVec_Add)(&r, a, b); return r; } /* PC: explicit out pointer (i386 sret ABI differs) */
+#else
 static inline struct V4 V4_Add(const struct V4 *a, const struct V4 *b) { return IzVec_Add(a, (s32)b); }
+#endif
+#ifdef TARGET_PC
+static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { struct V4 r; ((void (*)(void *, const void *, const void *))IzVec_Sub)(&r, a, b); return r; } /* PC: explicit out pointer (i386 sret ABI differs) */
+#else
 static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { return ((struct V4 (*)(const void *, const void *))IzVec_Sub)(a, b); }
+#endif
 
 static inline void Actor_fn_801B3A84(SlgUnit *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+    SlgUnit_DeleteAbk(arg0, arg1);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     SlgUnit_DeleteAbk((s32) arg0, arg1);
+#endif
 }
 
 static inline BOOL Actor_fn_801C113C_Is1(void *arg0) {
@@ -215,7 +240,11 @@ extern "C" s32 SlgGetCharCategory(s32);
 
 #pragma cplusplus reset
 
+#ifdef TARGET_PC
+void SlgUnitStateBase_Phase3Pre(s32);
+#else
 void SlgUnitStateBase_Phase3Pre();
+#endif
 
 s32 SlgPadSys_IsStickInput(void);
 
@@ -225,17 +254,29 @@ M2C_UNK IzMtx_CopyRotY(s32, s32, s32);
 
 void SlgUnitStateBase_RequestState(void *arg0);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_ctor(void *, void *, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateBase_ctor();
+#endif
 
 extern void SlgMsgNode_OnMessage();
 extern void SlgUnitStateBase_CanChangeState();
+#ifdef TARGET_PC
+void *SlgUnitStateMove_dtor(void *, s32);
+#else
 M2C_UNK SlgUnitStateMove_dtor(s32);
+#endif
 void SlgUnitStateMove_Kill(SlgUnitStateBase *arg0);
 void *SlgUnitStateMove_Slot4C(T_fn_80197A58_arg0 *arg0);
 void SlgUnitStateMove_Phase1Pre(struct Obj80406E20V *arg0);
 void SlgUnitStateMove_Phase2Pre(void *arg0);
 void SlgUnitStateMove_Phase3Pre(s32 arg0);
+#ifdef TARGET_PC
+void SlgUnitStateMove_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitStateMove_dtor_thunk(s32 arg0);
+#endif
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -255,7 +296,11 @@ void *SlgUnitStateMove_vtbl[22] = {
 #pragma cplusplus on
 typedef void *Arg80198684;
 extern "C" void fn_80198684(S80198684 *, S801B3040 *, void *, s32);
+#ifdef TARGET_PC
+extern "C" void *SlgUnitStateMove_ctor(SlgUnitStateMove *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: ctor args forwarded to SlgUnitStateBase_ctor */
+#else
 extern "C" void *SlgUnitStateMove_ctor(SlgUnitStateMove *arg0) {
+#endif
 M2C_UNK SlgUnit_SetMdlNumber(s32,s32,s32,s32);
 void fn_801C02F0(void *,s32);
 void SlgUnitAbk_SetCallback(void *,s32);
@@ -263,8 +308,13 @@ void SlgUnitAbk_SetCallback(void *,s32);
 extern T_lbl_8056FF50 *gSlgUnitStateMove;
 SlgUnit *p;
 void *obj;
+#ifdef TARGET_PC
+SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4);
+arg0->f10=SlgUnitStateMove_vtbl;
+#else
 SlgUnitStateBase_ctor(arg0);
 arg0->f10=SlgUnitStateMove_vtbl;
+#endif
 arg0->f34=&SlgUnitStateMove_vtbl[14];
 arg0->f0 = 0x45564F4D;
 gSlgUnitStateMove=(T_lbl_8056FF50 *)arg0;
@@ -287,12 +337,16 @@ return arg0;
 #pragma cplusplus reset
 
 void SlgUnitStateMove_Kill(SlgUnitStateBase *arg0) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbks(void *, s32);
+#else
     M2C_UNK SlgUnit_DeleteAbks(s32, s32);
+#endif
     extern T_lbl_8056FF50 *gSlgUnitStateMove;
 
     gSlgUnitStateMove = 0;
-    SlgUnit_DeleteAbks((s32)arg0->f4C, 0xA);
-    SlgUnit_DeleteAbks((s32)arg0->f4C, 0xC);
+    SlgUnit_DeleteAbks(PC_CAST(void *)(s32)arg0->f4C, 0xA);
+    SlgUnit_DeleteAbks(PC_CAST(void *)(s32)arg0->f4C, 0xC);
     SlgUnitStateBase_Kill(arg0);
 }
 
@@ -511,29 +565,29 @@ void fn_80198684(S80198684 *arg0, S801B3040 *arg1, void *arg2, s32 arg3) {
 
     mtx2 = arg2;
 
-    temp = (void *) SlgUnits_FindById(&gSlgWork->f64_s, arg0->fF0);
+    temp = PC_CAST(SlgUnit *)(void *) SlgUnits_FindById(&gSlgWork->f64_s, arg0->fF0);
     if (temp == NULL || (type = temp->f94) == 6 || type == 0xC356) {
         return;
     }
     id = gSlgUnitStateMove->f60 != 0 ? 0xD : 0xB;
     if (temp->f21C == NULL) {
-        arg1 = NULL;
+        arg1 = PC_CAST(S801B3040 *)NULL;
     } else {
         index = SlgUnit_RemapResId(temp, id);
         table = temp->f21C;
         if (index >= table->f18->f8) {
-            entry = NULL;
+            entry = PC_CAST(T_fn_80198684_entry *)NULL;
         } else {
             entry = (T_fn_80198684_entry *)&table->f1C[index];
         }
         if (entry != NULL) {
             if (entry->f9 == 0) {
-                arg1 = NULL;
+                arg1 = PC_CAST(S801B3040 *)NULL;
             } else {
-                arg1 = (void *) entry->f4;
+                arg1 = PC_CAST(S801B3040 *)(void *) entry->f4;
             }
         } else {
-            arg1 = NULL;
+            arg1 = PC_CAST(S801B3040 *)NULL;
         }
     }
     child = (void *)temp->f1A8;
@@ -558,12 +612,22 @@ void fn_80198684(S80198684 *arg0, S801B3040 *arg1, void *arg2, s32 arg3) {
 }
 #pragma pop
 
+#ifdef TARGET_PC
+void SlgUnitStateMove_dtor_thunk(s32 arg0, s32 arg1) {
+    SlgUnitStateMove_dtor((void *)(arg0 - offsetof(SlgUnitStateMove, f34)), arg1);
+}
+#else
 void SlgUnitStateMove_dtor_thunk(s32 arg0) {
     M2C_UNK SlgUnitStateMove_dtor(s32);
     SlgUnitStateMove_dtor(arg0 - offsetof(SlgUnitStateMove, f34));
 }
+#endif
 
+#ifdef TARGET_PC
+extern const char SlgSoundStrings[];
+#else
 const char SlgSoundStrings[];
+#endif
 
 void * SlgUnit_CreateAbkFromDesc(void *arg0, void *arg1, s32 arg2, s32 arg3);
 

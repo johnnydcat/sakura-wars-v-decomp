@@ -40,7 +40,11 @@ static inline BOOL Game_IsBusy(void) {
 
 M2C_UNK fn_801BFED8(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_Kill(void *);
+#else
 M2C_UNK SlgUnitStateBase_Kill();
+#endif
 M2C_UNK SlgUnitStateBase_Phase4Pre();
 
 void SlgUnit_SavePosition(void *);
@@ -54,12 +58,24 @@ M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
 
 extern void SlgMsgNode_OnMessage();
 extern void SlgUnitStateBase_CanChangeState();
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateGenerate_dtor(s32, s32);
+#else
 M2C_UNK SlgUnitStateGenerate_dtor(s32);
+#endif
+#ifdef TARGET_PC
+void SlgUnitStateGenerate_Kill(void *arg0);
+#else
 void SlgUnitStateGenerate_Kill(void);
+#endif
 void SlgUnitStateGenerate_Slot4C(void);
 void SlgUnitStateGenerate_Phase1Pre(SlgUnitStateGenerate *arg0);
 void SlgUnitStateGenerate_Phase3Pre(void *arg0);
+#ifdef TARGET_PC
+void SlgUnitStateGenerate_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitStateGenerate_dtor_thunk(s32 arg0);
+#endif
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -76,13 +92,21 @@ void *SlgUnitStateGenerate_vtbl[22] = {
     &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x804059B0 size 0x58 */
 
+#ifdef TARGET_PC
+void *SlgUnitStateGenerate_ctor(SlgUnitStateGenerate *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitStateGenerate_ctor(SlgUnitStateGenerate *arg0) {
+#endif
     
     extern T_lbl_8056FFBC *gSlgWork;
     T_lbl_8056FFBC_f50 *obj;
     s32 val;
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4); /* r4..r7 passed through per asm */
+#else
     ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
+#endif
     arg0->f10 = SlgUnitStateGenerate_vtbl;
     arg0->f34.f0 = &SlgUnitStateGenerate_vtbl[14];
     arg0->f0 = 0x454E4547;
@@ -97,10 +121,22 @@ void *SlgUnitStateGenerate_ctor(SlgUnitStateGenerate *arg0) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateGenerate_Kill(void *arg0) {
+#else
 void SlgUnitStateGenerate_Kill(void) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateBase_Kill(void *);
+#else
     M2C_UNK SlgUnitStateBase_Kill();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_Kill(arg0);
+#else
     SlgUnitStateBase_Kill();
+#endif
 }
 
 void SlgUnitStateGenerate_Slot4C(void) {
@@ -157,9 +193,21 @@ void SlgUnitStateGenerate_Phase3Pre(void *arg0) {
  if (arg0) return;
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateGenerate_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitStateGenerate_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateGenerate_dtor(s32, s32);
+#else
     M2C_UNK SlgUnitStateGenerate_dtor(s32);
+#endif
+#ifdef TARGET_PC
+    SlgUnitStateGenerate_dtor(arg0 - offsetof(SlgUnitStateGenerate, f34), arg1); /* PC: r4 passed through */
+#else
     SlgUnitStateGenerate_dtor(arg0 - offsetof(SlgUnitStateGenerate, f34));
+#endif
 }
 
 static void fn_80197728(SlgUnitStateGenerate *arg0) {

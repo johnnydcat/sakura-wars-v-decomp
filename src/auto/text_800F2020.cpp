@@ -101,11 +101,23 @@ M2C_UNK SlgUnitDoukokuI_dtor(SlgUnit *arg0, s32 arg1);
 s32 SlgUnitDoukokuIStateMove_dtor(SlgUnitDoukokuIStateMove *arg0, s32 arg1);
 void * SlgUnitDoukokuIStateAtkNormal_dtor(SlgUnitDoukokuIStateAtkNormal *arg0, s32 arg1);
 M2C_UNK SlgUnitDoukokuIStateDestroy_dtor(SlgUnitDoukokuIStateDestroy *arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitDoukokuI_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitDoukokuI_dtorThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitDoukokuI_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitDoukokuI_OnMessageThunk(s32 arg0);
+#endif
 void SlgUnitDoukokuIStateMove_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitDoukokuIStateAtkNormal_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitDoukokuIStateDestroy_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitDoukokuIStateDestroy_dtorThunk(s32 arg0);
+#endif
 M2C_UNK SlgUnit_Kill(s32);
 M2C_UNK SlgUnit_SlotB0(void *);
 M2C_UNK IzTask_Phase2Pre(void *);
@@ -173,9 +185,17 @@ void fn_801BFED8(void *, s16);
 
 u32 SlgUnit_RemapResId(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_ctor(void *, void *, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateBase_ctor(void *, void *);
+#endif
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateMove_ctor(void *, void *, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateMove_ctor(void *, void *);
+#endif
 
 static inline void ActorVt_v18(Obj80406E20V *obj, s32 value) { obj->m8019A3D0(value); }
 
@@ -185,10 +205,17 @@ M2C_UNK SlgUnit_SetResRemap(s32, s32, s32);
 
 /* T_fn_800F2020_arg0: what arg0 of SlgUnitDoukokuI_ctor points to */
 typedef struct T_fn_800F2020_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x494]; s32 f4CC; } T_fn_800F2020_arg0;
+#ifdef TARGET_PC
+void *SlgUnitDoukokuI_ctor(T_fn_800F2020_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+    
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* r4..r7 passed through */
+#else
 void *SlgUnitDoukokuI_ctor(T_fn_800F2020_arg0 *arg0) {
     M2C_UNK SlgUnit_ctor(void *a);
     
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitDoukokuI_vtbl);
     arg0->f34 = &SlgUnitDoukokuI_vtbl[14];
     arg0->f4CC = -1;
@@ -197,7 +224,11 @@ void *SlgUnitDoukokuI_ctor(T_fn_800F2020_arg0 *arg0) {
 
 s32 SlgUnitDoukokuI_CreateState(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkTask_New(s32);
+#ifdef TARGET_PC
+    void *SlgUnitDoukokuIStateAtkNormal_ctor(SlgUnitDoukokuIStateAtkNormal *arg0, SlgUnitDoukokuI *arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
     void *SlgUnitDoukokuIStateAtkNormal_ctor(SlgUnitDoukokuIStateAtkNormal *arg0, SlgUnitDoukokuI *arg1);
+#endif
     void *SlgUnitDoukokuIStateMove_ctor(SlgUnitDoukokuIStateMove *arg0,T_fn_800F2194_arg0 *arg1, s32 unused2, s32 unused3, s32 unused4);
     void *SlgUnitDoukokuIStateDestroy_ctor(SlgUnitDoukokuIStateDestroy *arg0, T_fn_800F283C_arg1 *arg1, s32 unused2, s32 unused3, s32 unused4);
     extern T_lbl_8056FFBC *gSlgWork;
@@ -295,10 +326,17 @@ HyObject_SetFrame((s32)arg0->f1AC[i].f0,arg0->f1C8);
 #pragma push
 
 M2C_UNK SlgUnitDoukokuI_OnMessage(SlgUnitDoukokuI *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_OnMessage(s32, s32);
+    M2C_UNK SlgUnit_RequestState(void *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32);
+
+    SlgUnit_OnMessage((s32)arg0, arg1);
+#else
     M2C_UNK SlgUnit_OnMessage(s32);
     M2C_UNK SlgUnit_RequestState(void *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32);
 
     SlgUnit_OnMessage((s32)arg0);
+#endif
     if (arg1 == 2 && arg0->f3F8 == 7) {
         SlgUnit_RequestState((void *) arg0, 6, 0, 0, 1, 0.0f);
     }
@@ -326,10 +364,17 @@ void fn_800F2330(SlgUnitDoukokuI *arg0) {
 
 void SlgUnitDoukokuI_Slot64(SlgUnitDoukokuI *arg0) {
     f32 GnuValue_GetFloat(void *);
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_Slot64(void *);
+    f32 temp_f1;
+
+    SlgUnit_Slot64(arg0);
+#else
     M2C_UNK SlgUnit_Slot64();
     f32 temp_f1;
 
     SlgUnit_Slot64();
+#endif
     if ((s32) arg0->f4CC >= 0) {
         temp_f1 = GnuValue_GetFloat(arg0->f238_p->f7AC[0]);
         arg0->f3D0 = (f32) (arg0->f3D0 * temp_f1);
@@ -350,7 +395,11 @@ void *SlgUnitDoukokuIStateMove_ctor(SlgUnitDoukokuIStateMove *arg0,T_fn_800F2194
     s32 value;
     GnuMdlInfo_entry *entry;
     S801B3040 *obj;
+#ifdef TARGET_PC
+    SlgUnitStateMove_ctor(arg0,arg1,unused2,unused3,unused4);
+#else
     SlgUnitStateMove_ctor(arg0,arg1);
+#endif
     arg0->f10=((u8 *)SlgUnitDoukokuIStateMove_vtbl);
     arg0->f34=&SlgUnitDoukokuIStateMove_vtbl[14];
     if(arg1->f4CC>=0) {
@@ -400,13 +449,21 @@ void SlgUnitDoukokuIStateMove_Kill(T_fn_800F2598_arg0 *arg0) {
     SlgUnitStateMove_Kill(arg0);
 }
 
+#ifdef TARGET_PC
+void *SlgUnitDoukokuIStateAtkNormal_ctor(SlgUnitDoukokuIStateAtkNormal *arg0, SlgUnitDoukokuI *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitDoukokuIStateAtkNormal_ctor(SlgUnitDoukokuIStateAtkNormal *arg0, SlgUnitDoukokuI *arg1) {
+#endif
     M2C_UNK SlgUnit_SetMdlNumber(s32,s32,s32,s32);
     M2C_UNK SlgUnit_SavePosition(s32);
     extern T_lbl_8056FFBC *gSlgWork;
     Obj80406F80_f4C *p;
     void **list;
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0,arg1,arg2,arg3,arg4); /* r5..r7 passed through */
+#else
     SlgUnitStateBase_ctor(arg0,arg1);
+#endif
     arg0->f10 = ((u8 *)SlgUnitDoukokuIStateAtkNormal_vtbl);
     arg0->f34.f0 = &SlgUnitDoukokuIStateAtkNormal_vtbl[14];
     arg0->f60 = 0;
@@ -432,10 +489,17 @@ void *SlgUnitDoukokuIStateAtkNormal_ctor(SlgUnitDoukokuIStateAtkNormal *arg0, Sl
 }
 
 void SlgUnitDoukokuIStateAtkNormal_Kill(SlgUnitDoukokuIStateAtkNormal *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateBase_Kill(void *);
+    Obj80406F80_f4C *temp_r3;
+
+    SlgUnitStateBase_Kill(arg0);
+#else
     M2C_UNK SlgUnitStateBase_Kill();
     Obj80406F80_f4C *temp_r3;
 
     SlgUnitStateBase_Kill();
+#endif
     temp_r3 = (Obj80406F80_f4C *)arg0->f4C;
     temp_r3->fB0 = (s32) (temp_r3->fB0 | 0x08000000);
 }
@@ -468,14 +532,22 @@ s32 SlgUnitDoukokuIStateAtkNormal_CanChangeState(SlgUnitDoukokuIStateAtkNormal *
 }
 
 void *SlgUnitDoukokuIStateDestroy_ctor(SlgUnitDoukokuIStateDestroy *arg0, T_fn_800F283C_arg1 *arg1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDestroy_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor(void *);
+#endif
     M2C_UNK SlgUnit_UpdateTransform(void *);
     M2C_UNK SlgUnit_SavePosition(s32);
     
     extern T_lbl_8056FFBC *gSlgWork;
     T_fn_800F283C_arg1 *obj;
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, arg1, unused2, unused3, unused4); /* r4..r7 passed through */
+#else
     SlgUnitStateDestroy_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitDoukokuIStateDestroy_vtbl);
     arg0->f34.f0 = &SlgUnitDoukokuIStateDestroy_vtbl[14];
     if (arg1->f4CC >= 0) {
@@ -505,7 +577,11 @@ s32 SlgUnitDoukokuI_ScriptCommand(T_fn_800F2930_arg0 *arg0) {
 }
 
 s32 SlgUnitDoukokuI_SlotB4(SlgUnitDoukokuI *arg0, T_fn_800F206C_var_r3_2 *arg1) {
+#ifdef TARGET_PC
+    s32 SlgUnit_SlotB4(void *, void *);
+#else
     s32 SlgUnit_SlotB4();
+#endif
 
     if (arg0->f4CC >= 0) {
         return 0;
@@ -513,7 +589,11 @@ s32 SlgUnitDoukokuI_SlotB4(SlgUnitDoukokuI *arg0, T_fn_800F206C_var_r3_2 *arg1) 
     if (arg1->f94 == 0x4E23) {
         return 1;
     }
+#ifdef TARGET_PC
+    return SlgUnit_SlotB4(arg0, arg1);
+#else
     return SlgUnit_SlotB4();
+#endif
 }
 
 M2C_UNK SlgUnitDoukokuI_dtor(SlgUnit *arg0, s32 arg1) {
@@ -587,14 +667,30 @@ M2C_UNK SlgUnitDoukokuIStateDestroy_dtor(SlgUnitDoukokuIStateDestroy *arg0, s32 
     return (M2C_UNK) arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitDoukokuI_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitDoukokuI_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitDoukokuI_dtor(SlgUnit *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitDoukokuI_dtor)(arg0 - offsetof(SlgUnit, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitDoukokuI_dtor)(arg0 - offsetof(SlgUnit, f34));
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitDoukokuI_OnMessageThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitDoukokuI_OnMessageThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitDoukokuI_OnMessage(SlgUnitDoukokuI *, s32);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitDoukokuI_OnMessage)(arg0 - offsetof(SlgUnit, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitDoukokuI_OnMessage)(arg0 - offsetof(SlgUnit, f34));
+#endif
 }
 
 void SlgUnitDoukokuIStateMove_dtorThunk(s32 arg0, s32 arg1) {
@@ -607,12 +703,24 @@ void SlgUnitDoukokuIStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitDoukokuIStateAtkNormal_dtor((SlgUnitDoukokuIStateAtkNormal *)(arg0 - offsetof(SlgUnitDoukokuIStateAtkNormal, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitDoukokuIStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitDoukokuIStateDestroy_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitDoukokuIStateDestroy_dtor(SlgUnitDoukokuIStateDestroy *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitDoukokuIStateDestroy_dtor)(arg0 - offsetof(SlgUnitDoukokuIStateDestroy, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitDoukokuIStateDestroy_dtor)(arg0 - offsetof(SlgUnitDoukokuIStateDestroy, f34));
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitChar500_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitChar500_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitChar500_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -621,13 +729,20 @@ void SlgUnitChar500_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitChar500_ctor(temp_r3, (long)arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitChar500_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 

@@ -129,10 +129,18 @@ f32 HyMorphMotion_GetFrameCount(S8036F7A4 *arg0) {
     return ret;
 }
 
+#ifdef TARGET_PC
+/* PC: a tail call (b IzPose_CalcSize) whose r3 result the callers use (HyAlloc(HyPose_GetSize(..))) */
+s32 HyPose_GetSize(HyBase *arg0) {
+    s32 IzPose_CalcSize(s32);
+    return IzPose_CalcSize((s32)&arg0->f40);
+}
+#else
 void HyPose_GetSize(HyBase *arg0) {
     M2C_UNK IzPose_CalcSize(s32);
     IzPose_CalcSize((s32)&arg0->f40);
 }
+#endif
 
 void HyPose_SetBindPose(s32 arg0, HyBase *arg1) {
     M2C_UNK IzPose_Init(s32, s32);
@@ -192,13 +200,23 @@ void HyPose_LocalToWorld(s32 arg0, HyBase *arg1, s32 arg2) {
 }
 
 void fn_8036FA74(void *arg0, HyBase *arg1, void *arg2, HyBase *arg3, f32 weight, f32 blend) {
+#ifdef TARGET_PC
+    M2C_UNK fn_803906C0(void *, s32, void *, s32, f32, f32);
+    fn_803906C0(arg0, (s32)&arg1->f40, arg2, (s32)&arg3->f3C, weight, blend); /* PC: f1/f2 passed through per asm */
+#else
     M2C_UNK fn_803906C0(void *, s32, void *, s32);
     fn_803906C0(arg0, (s32)&arg1->f40, arg2, (s32)&arg3->f3C);
+#endif
 }
 
 void HyPose_ApplyMorphMotion(s32 arg0, s32 arg1, HyBase *arg2, f32 weight) {
+#ifdef TARGET_PC
+    M2C_UNK HyMorphMotion_EvalNodes(s32, s32, s32, f32);
+    HyMorphMotion_EvalNodes(arg0, (s32)&arg2->f3C, arg1, weight); /* PC: f1 passed through per asm */
+#else
     M2C_UNK HyMorphMotion_EvalNodes(s32, s32, s32);
     HyMorphMotion_EvalNodes(arg0, (s32)&arg2->f3C, arg1);
+#endif
 }
 
 s32 HySprite_DrawCallback(S8036FA90 *arg0, s32 arg1) {

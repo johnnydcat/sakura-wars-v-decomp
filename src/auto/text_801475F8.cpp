@@ -58,7 +58,11 @@ M2C_UNK SlgUnit_Vibrate(void *, s32);
 
 void SlgMsgNode_OnMessage(void);
 M2C_UNK SlgThinkManager_dtor(SlgThinkManager *arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgThinkManager_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgThinkManager_dtor_thunk(s32 arg0);
+#endif
 extern void SlgMsgNode_BroadcastMessage();
 void *SlgThinkManager_vtbl[0x8] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkManager_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkManager_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
 
@@ -153,7 +157,7 @@ void SlgThinkManager_Phase2(SlgThinkManager *arg0) {
             }
             next = (GnkTaskV *)task->f28;
             if (task != NULL) {
-                delete task;
+                SWV_VDELETE(task);
                 arg0->f2C = 0;
             }
             arg0->f2C = next;
@@ -199,7 +203,7 @@ void SlgThinkManager_Clear(SlgThinkManager *arg0) {
     while (node != NULL) {
         next = ((GnkTaskV *)node->f28);
         if (node != NULL) {
-            delete node;
+            SWV_VDELETE(node);
         }
         node = next;
     }
@@ -229,9 +233,17 @@ void *SlgThinkManager_AddThink(SlgThinkManager *arg0, s32 arg1) {
     return node;
 }
 
+#ifdef TARGET_PC
+void SlgThinkManager_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgThinkManager_dtor_thunk(s32 arg0) {
+#endif
     M2C_UNK SlgThinkManager_dtor(SlgThinkManager *, s32);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgThinkManager_dtor)(arg0 - 0x14, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgThinkManager_dtor)(arg0 - 0x14);
+#endif
 }
 
 } /* extern "C" */

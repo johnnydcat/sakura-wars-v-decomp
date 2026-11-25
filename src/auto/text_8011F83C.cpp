@@ -53,7 +53,11 @@ void SlgUnitRatchetStateMove_OnMessage(SlgUnitRatchetStateMove *arg0, s32 arg1);
 s32 SlgUnitRatchet_dtor(void *arg0, s32 arg1);
 M2C_UNK SlgUnitRatchetStateMove_dtor(void *arg0, s32 arg1);
 void SlgUnitRatchet_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitRatchetStateMove_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitRatchetStateMove_dtorThunk(s32 arg0);
+#endif
 void SlgUnitRatchetStateMove_OnMessageThunk(s32 arg0, s32 arg1);
 M2C_UNK SlgUnitStateMove_Kill(void *);
 M2C_UNK SlgUnit_SlotB0(void *);
@@ -119,7 +123,11 @@ typedef struct { f32 x, y, z, w; } UnkVec4_1045;
 
 extern const u32 lbl_803BD4B0[];extern const u32 lbl_803BD4C0[];
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateMove_ctor(void *, void *, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateMove_ctor();
+#endif
 
 s32 GnkNew(s32);
 
@@ -127,13 +135,21 @@ void *GnkTask_New(s32);
 
 M2C_UNK SlgUnit_Kill(s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 extern const s32 lbl_803BCA40[];
 
 typedef struct UnkVec4_1045Words { u32 w[sizeof(UnkVec4_1045) / 4]; } UnkVec4_1045Words; /* UnkVec4_1045 as words: C++ would copy it member by member */
 M2C_UNK SlgUnitRatchet_ctor(SlgUnitRatchet *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *);
+#endif
     s32 GnkNew(s32);
     s32 HyObject_ctor4(s32,s32,s32);
     s32 HyLight_ctor(s32);
@@ -143,7 +159,11 @@ M2C_UNK SlgUnitRatchet_ctor(SlgUnitRatchet *arg0, s32 arg1, s32 arg2, s32 arg3, 
     Obj803FD9C8_f220_f18 *data;
     s32 value;
     s32 obj;
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, (void *)arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitRatchet_vtbl;
     arg0->f34 = &SlgUnitRatchet_vtbl[0xE];
     arg0->f4CC = 0;
@@ -288,8 +308,16 @@ void SlgUnitRatchet_Phase3Pre(SlgUnitRatchet *arg0) {
 }
 
 void *SlgUnitRatchetStateMove_ctor(SlgUnitRatchet *arg0, s32 unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateMove_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateMove_ctor();
+#endif
+#ifdef TARGET_PC
+    SlgUnitStateMove_ctor(arg0, (void *)unused1, unused2, unused3, unused4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateMove_ctor();
+#endif
     arg0->f10 = SlgUnitRatchetStateMove_vtbl;
     arg0->f34 = &SlgUnitRatchetStateMove_vtbl[0xE];
     return arg0;
@@ -354,16 +382,28 @@ void SlgUnitRatchet_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitRatchet_dtor((char *)arg0 - 0x34, arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitRatchetStateMove_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitRatchetStateMove_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitRatchetStateMove_dtor(void *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitRatchetStateMove_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitRatchetStateMove_dtor)(arg0 - 0x34);
+#endif
 }
 
 void SlgUnitRatchetStateMove_OnMessageThunk(s32 arg0, s32 arg1) {
     SlgUnitRatchetStateMove_OnMessage((SlgUnitRatchetStateMove *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitRikaritta_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitRikaritta_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitRikaritta_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -372,6 +412,9 @@ void SlgUnitRikaritta_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitRikaritta_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitRikaritta_ctor(void *arg0);

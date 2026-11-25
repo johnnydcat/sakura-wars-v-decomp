@@ -709,11 +709,11 @@ GnkTaskV *obj;
 if(p) {
 for(i=0;i<8;i+=2) { if(p[i]) p[i]=0; }
 obj=(GnkTaskV *)gSlgEvtHeap;
-if(obj) {delete obj; gSlgEvtHeap=0;}
+if(obj) {SWV_VDELETE(obj); gSlgEvtHeap=0;}
 obj=(GnkTaskV *)gSlgMapHeap;
-if(obj) {delete obj; gSlgMapHeap=0;}
+if(obj) {SWV_VDELETE(obj); gSlgMapHeap=0;}
 obj=(GnkTaskV *)gSlgGdrHeap;
-if(obj) {delete obj; gSlgGdrHeap=0;}
+if(obj) {SWV_VDELETE(obj); gSlgGdrHeap=0;}
 gSlgMemPattern=NULL;
 if(!lbl_8056FF6C) gSlgFlag->f4=-1;
 }
@@ -803,7 +803,7 @@ void SlgMesWin_Kill(SlgMesWin *arg0) {
     GnkPrintf(SlgMesWinStrings.s1B);
     owned = ((GnkTaskV *)arg0->f48);
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->f48 = 0;
     }
     gSlgMesWin = 0;
@@ -924,7 +924,11 @@ void SlgMesWin_Phase3Pre(SlgMesWin *arg0) {
     M2C_UNK GnuEnvChange_ctor(void *, s32, s32, s32, s32);
     M2C_UNK GnuEnvChange_dtor(void *, s32);
     M2C_UNK GnuTextBuf_Draw(s32);
+#ifdef TARGET_PC
+    s32 __cvt_fp2unsigned(f64);
+#else
     s32 __cvt_fp2unsigned(f32);
+#endif
     
     u8 sp8[0x20];
     T_fn_8019E5EC_p *p;

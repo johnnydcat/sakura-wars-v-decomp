@@ -140,12 +140,21 @@ void HySprite_Init(void *arg0, void *arg1) {
     }
 }
 
+#ifdef TARGET_PC
+void *HySprite_ctor(HySprite *arg0, s32 arg1) {
+    void HySprite_Init(void *, void *);
+    M2C_UNK HyBase_ctor(void *, s32);
+    extern void * HySprite_vtbl[];
+
+    HyBase_ctor(arg0, arg1); /* PC: r3/r4 forwarded */
+#else
 void *HySprite_ctor(HySprite *arg0) {
     void HySprite_Init(void *, void *);
     M2C_UNK HyBase_ctor();
     extern void * HySprite_vtbl[];
 
     HyBase_ctor();
+#endif
     arg0->f10 = HySprite_vtbl;
     HySprite_Init(arg0, HySprite_vtbl);
     return arg0;
@@ -296,14 +305,26 @@ s32 HySprite_GetNode(S8036FD00 *arg0, s32 arg1) {
     return arg0->f78->f8 + (arg1 * 0xA0);
 }
 
+#ifdef TARGET_PC
+s32 HySprite_FindNode(s32 arg0, s32 arg1, u32 arg2) {
+    s32 HySprData_FindNode(s32, s32, u32);
+    return HySprData_FindNode(arg0 + 0x3C, arg1, arg2); /* PC: r4/r5 passed through, r3 returned (tail call) */
+#else
 void HySprite_FindNode(s32 arg0) {
     M2C_UNK HySprData_FindNode(s32);
     HySprData_FindNode(arg0 + 0x3C);
+#endif
 }
 
+#ifdef TARGET_PC
+s32 HySprite_GetNodeCount(s32 arg0, s32 arg1) {
+    s32 HySprData_GetNodeCount(s32, s32);
+    return HySprData_GetNodeCount(arg0 + 0x3C, arg1); /* PC: r4 passed through, r3 returned (tail call) */
+#else
 void HySprite_GetNodeCount(s32 arg0) {
     M2C_UNK HySprData_GetNodeCount(s32);
     HySprData_GetNodeCount(arg0 + 0x3C);
+#endif
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */

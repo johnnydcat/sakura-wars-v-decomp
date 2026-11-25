@@ -7,7 +7,11 @@
 #include "cls/GnuMdlInfo.h"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T801828A0_value: object behind ActorValue8018119C:obj, SlgEventScrInstUnit_slgUnitCheckTouchUnit:v2, SlgEventScrInstUnit_slgUnitSendExternalParam:value, SlgEventScrInstUnit_slgUnitAddLife:value (+1 more) (inferred from its accesses, s51) */
@@ -171,9 +175,70 @@ if(r>1.0f) r=1.0f;
 if(r<0.0f) r=0.0f;
 return r;
 }
-struct VSub80182CB0 { virtual void v00() = 0; virtual void v01(s32) = 0; virtual void v02() = 0; virtual void v03(s32) = 0; };
+struct VSub80182CB0 { 
+#ifdef TARGET_PC
+    void *swv_vt_VSub80182CB0; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VSub80182CB0, 0x8, void (*)(void *))((void *)this); }
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VSub80182CB0, 0xC, void (*)(void *, s32))((void *)this, a0); }
+    void v02() { return SWV_VFN(swv_vt_VSub80182CB0, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0) { return SWV_VFN(swv_vt_VSub80182CB0, 0x14, void (*)(void *, s32))((void *)this, a0); }
+#else
+    virtual void v00() = 0; virtual void v01(s32) = 0; virtual void v02() = 0; virtual void v03(s32) = 0;
+#endif
+     };
 struct VActor8018119C {
  u8 pad[0x10];
+#ifdef TARGET_PC
+ void *swv_vt_VActor8018119C; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+ void v00() { return SWV_VFN(swv_vt_VActor8018119C, 0x8, void (*)(void *))((void *)this); }
+ void v01() { return SWV_VFN(swv_vt_VActor8018119C, 0xC, void (*)(void *))((void *)this); }
+ void v02() { return SWV_VFN(swv_vt_VActor8018119C, 0x10, void (*)(void *))((void *)this); }
+ void v03() { return SWV_VFN(swv_vt_VActor8018119C, 0x14, void (*)(void *))((void *)this); }
+ void v04() { return SWV_VFN(swv_vt_VActor8018119C, 0x18, void (*)(void *))((void *)this); }
+ void v05() { return SWV_VFN(swv_vt_VActor8018119C, 0x1C, void (*)(void *))((void *)this); }
+ void v06() { return SWV_VFN(swv_vt_VActor8018119C, 0x20, void (*)(void *))((void *)this); }
+ void v07() { return SWV_VFN(swv_vt_VActor8018119C, 0x24, void (*)(void *))((void *)this); }
+ void v08() { return SWV_VFN(swv_vt_VActor8018119C, 0x28, void (*)(void *))((void *)this); }
+ void v09() { return SWV_VFN(swv_vt_VActor8018119C, 0x2C, void (*)(void *))((void *)this); }
+ void v10() { return SWV_VFN(swv_vt_VActor8018119C, 0x30, void (*)(void *))((void *)this); }
+ void v11() { return SWV_VFN(swv_vt_VActor8018119C, 0x34, void (*)(void *))((void *)this); }
+ void v12() { return SWV_VFN(swv_vt_VActor8018119C, 0x38, void (*)(void *))((void *)this); }
+ void v13() { return SWV_VFN(swv_vt_VActor8018119C, 0x3C, void (*)(void *))((void *)this); }
+ void v14() { return SWV_VFN(swv_vt_VActor8018119C, 0x40, void (*)(void *))((void *)this); }
+ void v15() { return SWV_VFN(swv_vt_VActor8018119C, 0x44, void (*)(void *))((void *)this); }
+ void v16() { return SWV_VFN(swv_vt_VActor8018119C, 0x48, void (*)(void *))((void *)this); }
+ void v17() { return SWV_VFN(swv_vt_VActor8018119C, 0x4C, void (*)(void *))((void *)this); }
+ void v18() { return SWV_VFN(swv_vt_VActor8018119C, 0x50, void (*)(void *))((void *)this); }
+ void v19() { return SWV_VFN(swv_vt_VActor8018119C, 0x54, void (*)(void *))((void *)this); }
+ void v20() { return SWV_VFN(swv_vt_VActor8018119C, 0x58, void (*)(void *))((void *)this); }
+ void v21() { return SWV_VFN(swv_vt_VActor8018119C, 0x5C, void (*)(void *))((void *)this); }
+ void v22() { return SWV_VFN(swv_vt_VActor8018119C, 0x60, void (*)(void *))((void *)this); }
+ void v23() { return SWV_VFN(swv_vt_VActor8018119C, 0x64, void (*)(void *))((void *)this); }
+ void v24() { return SWV_VFN(swv_vt_VActor8018119C, 0x68, void (*)(void *))((void *)this); }
+ void v25() { return SWV_VFN(swv_vt_VActor8018119C, 0x6C, void (*)(void *))((void *)this); }
+ void v26() { return SWV_VFN(swv_vt_VActor8018119C, 0x70, void (*)(void *))((void *)this); }
+ void v27() { return SWV_VFN(swv_vt_VActor8018119C, 0x74, void (*)(void *))((void *)this); }
+ void v28() { return SWV_VFN(swv_vt_VActor8018119C, 0x78, void (*)(void *))((void *)this); }
+ void v29() { return SWV_VFN(swv_vt_VActor8018119C, 0x7C, void (*)(void *))((void *)this); }
+ void v30() { return SWV_VFN(swv_vt_VActor8018119C, 0x80, void (*)(void *))((void *)this); }
+ void v31() { return SWV_VFN(swv_vt_VActor8018119C, 0x84, void (*)(void *))((void *)this); }
+ void v32() { return SWV_VFN(swv_vt_VActor8018119C, 0x88, void (*)(void *))((void *)this); }
+ void v33() { return SWV_VFN(swv_vt_VActor8018119C, 0x8C, void (*)(void *))((void *)this); }
+ void v34() { return SWV_VFN(swv_vt_VActor8018119C, 0x90, void (*)(void *))((void *)this); }
+ void v35() { return SWV_VFN(swv_vt_VActor8018119C, 0x94, void (*)(void *))((void *)this); }
+ void v36() { return SWV_VFN(swv_vt_VActor8018119C, 0x98, void (*)(void *))((void *)this); }
+ void v37() { return SWV_VFN(swv_vt_VActor8018119C, 0x9C, void (*)(void *))((void *)this); }
+ void v38() { return SWV_VFN(swv_vt_VActor8018119C, 0xA0, void (*)(void *))((void *)this); }
+ void v39() { return SWV_VFN(swv_vt_VActor8018119C, 0xA4, void (*)(void *))((void *)this); }
+ void v40() { return SWV_VFN(swv_vt_VActor8018119C, 0xA8, void (*)(void *))((void *)this); }
+ void v41() { return SWV_VFN(swv_vt_VActor8018119C, 0xAC, void (*)(void *))((void *)this); }
+ void v42() { return SWV_VFN(swv_vt_VActor8018119C, 0xB0, void (*)(void *))((void *)this); }
+ void v43() { return SWV_VFN(swv_vt_VActor8018119C, 0xB4, void (*)(void *))((void *)this); }
+ void v44() { return SWV_VFN(swv_vt_VActor8018119C, 0xB8, void (*)(void *))((void *)this); }
+ void v45() { return SWV_VFN(swv_vt_VActor8018119C, 0xBC, void (*)(void *))((void *)this); }
+ void v46() { return SWV_VFN(swv_vt_VActor8018119C, 0xC0, void (*)(void *))((void *)this); }
+ s32 v47(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VActor8018119C, 0xC4, s32 (*)(void *, s32, s32))((void *)this, a0, a1); }
+#else
  virtual void v00();
  virtual void v01();
  virtual void v02();
@@ -222,6 +287,7 @@ struct VActor8018119C {
  virtual void v45();
  virtual void v46();
  virtual s32 v47(s32,s32);
+#endif
 };
 static inline s32 ActorValue8018119C(VActor8018119C *obj,s32 a,s32 b) { return obj->v47(a,b); }
 
@@ -252,7 +318,11 @@ void *SlgEventScrInstUnitSet_Create(s32 arg0) {
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     void *GnkNew(s32);
     extern M2C_UNK Variant_ctor[];
+#ifdef TARGET_PC
+    void *Variant_dtor(void *, s32);
+#else
     extern M2C_UNK Variant_dtor[];
+#endif
     extern M2C_UNK ScrInst_vtbl[7];
     R_fn_8000D760 *temp_r3;
 
@@ -411,7 +481,11 @@ void SlgEventScrInstUnit_slgUnitCheckTouchChar(S_GetIntValue_8017EEB0 *arg0) {
 M2C_UNK ScrValue_Assign(void *, void *);
 M2C_UNK IzFree(void *, M2C_UNK);
 void *SlgUnits_FindById(void *,s32);
+#ifdef TARGET_PC
+s32 fn_801C113C(void *);
+#else
 s32 fn_801C113C(void);
+#endif
 f32 IzVecDistance(void *, void *);
 extern T_lbl_8056FFBC *gSlgWork;
 Variant c; Variant b; Variant a; Obj80404D28_f2B0 *obj; s32 count; SlgUnit *value;
@@ -425,7 +499,11 @@ ScrValue_Assign(arg0->f29C,&c);
 if ((char *)&c + 4 != 0) { obj=c.obj_r; if (obj) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 return; }
 radius = value->f264;
+#ifdef TARGET_PC
+flag = !fn_801C113C(value); /* PC: r3 = value */
+#else
 flag = !fn_801C113C();
+#endif
 if (flag) { sys = gSlgWork; range = sys->f50->f24; }
 else { sys = gSlgWork; range = sys->f50->f28; }
 n = sys->f3B4;
@@ -652,15 +730,27 @@ void SlgEventScrInstUnit_slgUnitGetBodyType(S_GetIntValue_8017EEB0 *arg0) {
 M2C_UNK ScrValue_Assign(void *, void *);
 M2C_UNK IzFree(void *, M2C_UNK);
 void *SlgUnits_FindById(void *,s32);
+#ifdef TARGET_PC
+s32 fn_801C113C(void *); void *pc_unit;
+#else
 s32 fn_801C113C(void);
+#endif
 extern T_lbl_8056FFBC *gSlgWork;
 Variant b; Variant a; Obj80404D28_f2B0 *obj; s32 count;
+#ifdef TARGET_PC
+if((pc_unit = SlgUnits_FindById(gSlgWork->f64,GetIntValue(arg0))) == NULL) { b.obj_r = (Obj80404D28_f2B0 *)NULL; b.value.i = -1; b.type = 0;
+#else
 if(SlgUnits_FindById(gSlgWork->f64,GetIntValue(arg0)) == NULL) { b.obj_r = (Obj80404D28_f2B0 *)NULL; b.value.i = -1; b.type = 0;
+#endif
 if (b.obj_r != NULL) { if (--b.obj_r->f8 == 0) IzFree(0, 0); }
 b.obj_r = (Obj80404D28_f2B0 *)NULL;
 arg0->f2BC |= 0x80;
 ScrValue_Assign(arg0->f29C,&b);
+#ifdef TARGET_PC
+if (&b.obj_r != NULL) { obj=b.obj_r; if (obj != NULL) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } } } else { a.obj_r = (Obj80404D28_f2B0 *)NULL; a.value.i = 0; a.type = 0; a.value.i=fn_801C113C(pc_unit); /* PC: r3 = the SlgUnits_FindById result */ a.type=0;
+#else
 if (&b.obj_r != NULL) { obj=b.obj_r; if (obj != NULL) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } } } else { a.obj_r = (Obj80404D28_f2B0 *)NULL; a.value.i = 0; a.type = 0; a.value.i=fn_801C113C(); a.type=0;
+#endif
 obj = a.obj_r;
 if (obj != NULL) { if (--obj->f8 == 0) IzFree(obj, 0); }
 a.obj_r = (Obj80404D28_f2B0 *)NULL;
@@ -1538,7 +1628,11 @@ void *SlgEventScrInstUnit_dtor(SlgEventScrInstUnit *arg0, s32 arg1) {
     M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK GnkDelete(void *);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
+#ifdef TARGET_PC
+    void *Variant_dtor(void *, s32);
+#else
     M2C_UNK Variant_dtor();
+#endif
     Obj80404D28_f2B0 *obj;
     s32 count;
     Inner_80178FB4 *temp;
@@ -1606,15 +1700,23 @@ extern void ScrInst_LogCall();
 extern void ScrInst_LogResult();
 extern void SlgMsgNode_OnMessage();
 
+#ifdef TARGET_PC
+extern void SlgEventScrInstUnitSet_dtor_thunk(s32, s32 arg1);
+#else
 extern void SlgEventScrInstUnitSet_dtor_thunk(s32);
+#endif
+#ifdef TARGET_PC
+extern void SlgEventScrInstUnit_dtor_thunk(s32, s32 arg1);
+#else
 extern void SlgEventScrInstUnit_dtor_thunk(s32);
+#endif
 extern void SlgMsgNode_BroadcastMessage();
 /* SlgEventScrInstUnit_SInit is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((u8 *)SlgEventScrUnitCmdTable)
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x80404938, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 #pragma readonly_strings on
-void *SlgEventScrUnitCmdTable[0xFC] = { (void *)0x41000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetActiveNo", (void *)0x00000000, (void *)0x41010000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetActiveCharId", (void *)0x00000000, (void *)0x41020000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetCharIdByUnitNo", (void *)0x00000000, (void *)0x41030000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitCheckTouchUnit", (void *)0x00000000, (void *)0x41040000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitCheckTouchChar", (void *)0x00000000, (void *)0x41050000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetTurnNum", (void *)0x00000000, (void *)0x41060000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetLife", (void *)0x00000000, (void *)0x41070000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetLifeRate", (void *)0x00000000, (void *)0x41080000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetSoul", (void *)0x00000000, (void *)0x41090000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetSoulRate", (void *)0x00000000, (void *)0x410A0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetExistEnemyNum", (void *)0x00000000, (void *)0x410B0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetCharType", (void *)0x00000000, (void *)0x410C0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetBodyType", (void *)0x00000000, (void *)0x410D0000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetDestroyNum", (void *)0x00000000, (void *)0x410E0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitSetHeroineChar", (void *)0x00000000, (void *)0x410F0000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetUnitNoByCharId", (void *)0x00000000, (void *)0x41100000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetAtkSeries", (void *)0x00000000, (void *)0x41110000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitIsLifeLittle", (void *)0x00000000, (void *)0x41120000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetFieldNo", (void *)0x00000000, (void *)0x41130000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetDamageAttacker", (void *)0x00000000, (void *)0x41140000, (void *)0x00000003, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitSendExternalParam", (void *)0x00000000, (void *)0x41150000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetExistCharNum", (void *)0x00000000, (void *)0x41160000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetLastAtkType", (void *)0x00000000, (void *)0x41170000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitCheckIntersectPrimCol", (void *)0x00000000, (void *)0x41180000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetCharNumIntersectPrimCol", (void *)0x00000000, (void *)0x41190000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetCoopLevel", (void *)0x00000000, (void *)0x411A0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitIsStatusAbnormal", (void *)0x00000000, (void *)0x411B0800, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitActiveEndTurn", (void *)0x00000000, (void *)0x411C0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitChangeNextTurn", (void *)0x00000000, (void *)0x411D0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetLifeMax", (void *)0x00000000, (void *)0x411E0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetSoulMax", (void *)0x00000000, (void *)0x411F0000, (void *)0x00000004, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitAddLife", (void *)0x00000000, (void *)0x41200000, (void *)0x00000004, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitAddSoul", (void *)0x00000000, (void *)0x41210000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitDamageInstantDeath", (void *)0x00000000, (void *)0x41220000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetDamageAttackerCharId", (void *)0x00000000, (void *)0x7FFF0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+void *SlgEventScrUnitCmdTable[0xFC] = { (void *)SWV_U16PAIR(0x41000000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetActiveNo", (void *)0x00000000, (void *)SWV_U16PAIR(0x41010000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetActiveCharId", (void *)0x00000000, (void *)SWV_U16PAIR(0x41020000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetCharIdByUnitNo", (void *)0x00000000, (void *)SWV_U16PAIR(0x41030000), (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitCheckTouchUnit", (void *)0x00000000, (void *)SWV_U16PAIR(0x41040000), (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitCheckTouchChar", (void *)0x00000000, (void *)SWV_U16PAIR(0x41050000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetTurnNum", (void *)0x00000000, (void *)SWV_U16PAIR(0x41060000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetLife", (void *)0x00000000, (void *)SWV_U16PAIR(0x41070000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetLifeRate", (void *)0x00000000, (void *)SWV_U16PAIR(0x41080000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetSoul", (void *)0x00000000, (void *)SWV_U16PAIR(0x41090000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetSoulRate", (void *)0x00000000, (void *)SWV_U16PAIR(0x410A0000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetExistEnemyNum", (void *)0x00000000, (void *)SWV_U16PAIR(0x410B0000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetCharType", (void *)0x00000000, (void *)SWV_U16PAIR(0x410C0000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetBodyType", (void *)0x00000000, (void *)SWV_U16PAIR(0x410D0000), (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetDestroyNum", (void *)0x00000000, (void *)SWV_U16PAIR(0x410E0000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitSetHeroineChar", (void *)0x00000000, (void *)SWV_U16PAIR(0x410F0000), (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetUnitNoByCharId", (void *)0x00000000, (void *)SWV_U16PAIR(0x41100000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetAtkSeries", (void *)0x00000000, (void *)SWV_U16PAIR(0x41110000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitIsLifeLittle", (void *)0x00000000, (void *)SWV_U16PAIR(0x41120000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetFieldNo", (void *)0x00000000, (void *)SWV_U16PAIR(0x41130000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetDamageAttacker", (void *)0x00000000, (void *)SWV_U16PAIR(0x41140000), (void *)0x00000003, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitSendExternalParam", (void *)0x00000000, (void *)SWV_U16PAIR(0x41150000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetExistCharNum", (void *)0x00000000, (void *)SWV_U16PAIR(0x41160000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetLastAtkType", (void *)0x00000000, (void *)SWV_U16PAIR(0x41170000), (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitCheckIntersectPrimCol", (void *)0x00000000, (void *)SWV_U16PAIR(0x41180000), (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetCharNumIntersectPrimCol", (void *)0x00000000, (void *)SWV_U16PAIR(0x41190000), (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetCoopLevel", (void *)0x00000000, (void *)SWV_U16PAIR(0x411A0000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitIsStatusAbnormal", (void *)0x00000000, (void *)SWV_U16PAIR(0x411B0800), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitActiveEndTurn", (void *)0x00000000, (void *)SWV_U16PAIR(0x411C0000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitChangeNextTurn", (void *)0x00000000, (void *)SWV_U16PAIR(0x411D0000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetLifeMax", (void *)0x00000000, (void *)SWV_U16PAIR(0x411E0000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetSoulMax", (void *)0x00000000, (void *)SWV_U16PAIR(0x411F0000), (void *)0x00000004, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitAddLife", (void *)0x00000000, (void *)SWV_U16PAIR(0x41200000), (void *)0x00000004, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitAddSoul", (void *)0x00000000, (void *)SWV_U16PAIR(0x41210000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitDamageInstantDeath", (void *)0x00000000, (void *)SWV_U16PAIR(0x41220000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetDamageAttackerCharId", (void *)0x00000000, (void *)SWV_U16PAIR(0x7FFF0000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 void *SlgEventScrInstUnit_vtbl[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())SlgEventScrInstUnit_dtor), (void *)SlgEventScrInstUnit_Init, (void *)ScrInst_Slot10, (void *)ScrInst_LogCall, (void *)ScrInst_LogResult, (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstUnit_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
 void *SlgEventScrInstUnitSet_vtbl[0xA] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())SlgEventScrInstUnitSet_dtor), (void *)((void (*)())SlgEventScrInstUnitSet_GetCmdTable), (void *)((void (*)())SlgEventScrInstUnitSet_Create), (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstUnitSet_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
 static PtmfConst lbl_80404938_ptmf448 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstUnit_slgUnitGetActiveNo };
@@ -1691,12 +1793,28 @@ void SlgEventScrInstUnit_SInit(void) {
     *(Pmf *)(&SlgEventScrUnitCmdTable[240]) = *(Pmf *)&lbl_80404938_ptmf5E0;
 }
 /* ---- moved from auto/text_801836DC.c (functions 0x801836DC-0x801836EC: same original file) ---- */
+#ifdef TARGET_PC
+void SlgEventScrInstUnitSet_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgEventScrInstUnitSet_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgEventScrInstUnitSet_dtor)(arg0 - 4, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgEventScrInstUnitSet_dtor)(arg0 - 4);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgEventScrInstUnit_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgEventScrInstUnit_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgEventScrInstUnit_dtor)(arg0 - 0x2C0, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgEventScrInstUnit_dtor)(arg0 - 0x2C0);
+#endif
 }
 /* ---- end of moved functions (pragma state balanced) ---- */
 

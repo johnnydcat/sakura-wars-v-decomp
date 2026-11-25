@@ -54,8 +54,16 @@ typedef struct T_fn_80102BC4_arg0 {
 } T_fn_80102BC4_arg0;
 M2C_UNK SlgUnitIwaAStateAtkNormal_dtor(T_fn_80102BC4_arg0 *arg0, s32 arg1);
 void SlgUnitIwaA_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitIwaAStateAtkNormal_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitIwaAStateAtkNormal_dtorThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitIwaAStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitIwaAStateAtkNormal_OnMessageThunk(s32 arg0);
+#endif
 M2C_UNK SlgUnitStateAtkNormal_Kill();
 M2C_UNK SlgUnitStateAtkNormal_Slot4C(void *);
 void SlgUnitStateAtkNormal_Phase1Pre();
@@ -120,18 +128,37 @@ void *GnkTask_New(s32);
 
 extern T_lbl_8056FF88 *gSlgMain;
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 /* T_fn_80102848_arg0: what arg0 of SlgUnitIwaA_ctor points to */
 typedef struct T_fn_80102848_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_80102848_arg0;
+#ifdef TARGET_PC
+void *SlgUnitIwaA_ctor(T_fn_80102848_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: r4-r7 forwarded to SlgUnit_ctor */
+#else
 void *SlgUnitIwaA_ctor(T_fn_80102848_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *a);
+#endif
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitIwaA_vtbl);
     arg0->f34 = &SlgUnitIwaA_vtbl[14];
     return arg0;
 }
 
+#ifdef TARGET_PC
+typedef struct T_fn_80102920_arg0 T_fn_80102920_arg0; /* PC: C++ would make the 'struct' below a block-local type */
+#endif
 s32 SlgUnitIwaA_CreateState(SlgUnitIwaA *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkTask_New(s32);
     void *SlgUnitIwaAStateAtkNormal_ctor(struct T_fn_80102920_arg0 *arg0, SlgUnitIwaA *unused1, s32 unused2, s32 unused3, s32 unused4);
@@ -153,8 +180,13 @@ s32 SlgUnitIwaA_CreateState(SlgUnitIwaA *arg0, s32 arg1, s32 arg2, s32 arg3) {
 /* T_fn_80102920_arg0: what arg0 of SlgUnitIwaAStateAtkNormal_ctor points to */
 typedef struct T_fn_80102920_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_80102920_arg0;
 void *SlgUnitIwaAStateAtkNormal_ctor(T_fn_80102920_arg0 *arg0, SlgUnitIwaA *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    void *SlgUnitStateAtkNormal_ctor(void *, s32, s32, s32, s32);
+    SlgUnitStateAtkNormal_ctor(arg0, (s32) unused1, unused2, unused3, unused4); /* PC: r3-r7 forwarded */
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor();
     SlgUnitStateAtkNormal_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitIwaAStateAtkNormal_vtbl);
     arg0->f34 = &SlgUnitIwaAStateAtkNormal_vtbl[14];
     return arg0;
@@ -244,17 +276,37 @@ void SlgUnitIwaA_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitIwaA_dtor((T_fn_80102B4C_arg0 *)((void *)(arg0 - 0x34)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitIwaAStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitIwaAStateAtkNormal_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitIwaAStateAtkNormal_dtor(T_fn_80102BC4_arg0 *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitIwaAStateAtkNormal_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitIwaAStateAtkNormal_dtor)(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitIwaAStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitIwaAStateAtkNormal_OnMessageThunk(s32 arg0) {
+#endif
     void SlgUnitIwaAStateAtkNormal_OnMessage(SlgUnitIwaAStateAtkNormal *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((void (*)(s32, s32))SlgUnitIwaAStateAtkNormal_OnMessage)(arg0 - 0x34, arg1);
+#else
     ((void (*)(s32))SlgUnitIwaAStateAtkNormal_OnMessage)(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitIwaB_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitIwaB_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitIwaB_ctor(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -263,6 +315,9 @@ void SlgUnitIwaB_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitIwaB_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitIwaB_ctor(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);

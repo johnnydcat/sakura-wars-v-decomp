@@ -4,7 +4,11 @@
 #include "cls/MrsUnit.h"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T80083914_arg2: object behind MrsClickLayer_GetMapId:arg2, MrsClickLayer_GetMapId:m, MrsClickLayer_GetMapId:n, MrsClickLayer_GetMapId:v (+3 more) (inferred from its accesses, s51) */
@@ -93,16 +97,28 @@ struct ObjBase {
     u8 pad[0x10];
 };
 struct Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Obj, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_Obj, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Obj, 0x10, void (*)(void *))((void *)this); }
+    void destroy() { return SWV_VFN(swv_vt_Obj, 0x14, void (*)(void *))((void *)this); }
+#else
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
     virtual void destroy();
+#endif
 };
 void *GnkNew(s32);
 void *GnkBufferHeapAlloc(u32,s32);
 void GnkBufferHeapFree(void *);
 void GnuGetScreenRect(void *,s32);
+#ifdef TARGET_PC
+u32 __cvt_fp2unsigned(f64);
+#else
 u32 __cvt_fp2unsigned(f32);
+#endif
 s32 MrsClickLayer_HitTestScene(MrsClickLayerDebug *,s32,s32);
 void MrsClickLayerDebug_ClearAreaBits(MrsClickLayerDebug *);
 void MrsClickLayerDebug_SetAreaBit(MrsClickLayerDebug *,s32);
@@ -123,7 +139,7 @@ void *MrsClickLayer_ctor(MrsClickLayer *arg0, M2C_UNK arg1) {
     void MrsClickLayer_Clear(MrsClickLayer *);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
     extern u32 MrsClickLayer_vtbl[0x10];
-    extern const Ent_80083BC4 MrsClickLayer_CommandTable[4];
+    extern SWV_DATA_CONST Ent_80083BC4 MrsClickLayer_CommandTable[4];
 
     MrsLayer_ctor(arg0, arg1, 0x10F);
     arg0->f10 = MrsClickLayer_vtbl;
@@ -156,7 +172,11 @@ void *MrsClickLayer_dtor(MrsClickLayer *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void MrsClickLayer_Release(void *arg0, void *arg1) {
+#else
 void MrsClickLayer_Release(void) {
+#endif
 
 }
 
@@ -174,7 +194,11 @@ void MrsClickLayer_stop(MrsClickLayer *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
+#ifdef TARGET_PC
+    MrsClickLayer_Release(arg0, 0); /* r3 passes through; the PC body is empty */
+#else
     ((void (*)(void))MrsClickLayer_Release)();
+#endif
     MrsClickLayer_Clear(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
@@ -314,8 +338,13 @@ void MrsClickLayerDebug_Highlight(MrsClickLayerDebug *arg0, s32 arg1) {
 
 void GnuEnvChange_ctor(void *,s32,s32,s32,s32);
 void GnuEnvChange_dtor(void *,s32);
+#ifdef TARGET_PC
+void *HyEnv_GetMatrix(s32);
+void IzMtx_Identity(void *);
+#else
 void HyEnv_GetMatrix(s32);
 void IzMtx_Identity(void);
+#endif
 u32 IzTexInfo_GetWidth(void *);
 u32 IzTexInfo_GetHeight(void *);
 f32 IzFAbs(f32);
@@ -327,7 +356,7 @@ void IzDbgPrint(f32,f32,const char *,...);
 void HyDbgPrint_Pop(void);
 void MrsClickLayerDebug_Phase3Pre(MrsClickLayerDebug *arg0) {
 extern s32 gHyCurrentEnv;
-extern const char lbl_803E92A0[];
+extern SWV_DATA_CONST char lbl_803E92A0[];
 
 DrawVertex_800834D4 vertices[4];
 u8 state[24];
@@ -335,7 +364,11 @@ f32 u0,v0,u1,v1,x0,y0,y1,x1;
 u32 color;
 if(arg0->f38) {
 GnuEnvChange_ctor(state,arg0->f34->f3D0,0xFFFE,1,1);
+#ifdef TARGET_PC
+IzMtx_Identity(HyEnv_GetMatrix(gHyCurrentEnv)); /* PC: r3 = the HyEnv_GetMatrix result */
+#else
 HyEnv_GetMatrix(gHyCurrentEnv);IzMtx_Identity();
+#endif
 u0=arg0->f40/(f32)IzTexInfo_GetWidth(arg0->f38->f3C_tex->f68_o);
 v0=arg0->f44/(f32)IzTexInfo_GetHeight(arg0->f38->f3C_tex->f68_o);
 u1=arg0->f48/(f32)IzTexInfo_GetWidth(arg0->f38->f3C_tex->f68_o);
@@ -444,7 +477,7 @@ s32 MrsClickLayer_GetMapId(s32 arg0, s32 arg1, T80083914_arg2 *arg2) {
         return 0xFF;
     }
     v = arg2->f8;
-    off = ((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000));
+    off = SWV_SWAP32(v, ((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000)));
     p = (T_MrsClickLayer_GetMapId_p *)((u8 *) arg2 + off);
     n = p->f0;
     m = p->f2;
@@ -549,13 +582,13 @@ extern void MrsUnit_PrintStatus();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
-extern __declspec(section ".data") const Ent_80083BC4 MrsClickLayer_CommandTable[4] = {
+extern __declspec(section ".data") SWV_DATA_CONST Ent_80083BC4 MrsClickLayer_CommandTable[4] = {
     { 0x1, (u32)&lbl_8056F240, { 0x0, 0x0, 0x0 } },
     { 0x2, (u32)&lbl_8056F248, { 0x0, 0x0, 0x0 } },
     { 0x10B1001, (u32)&lbl_8056F250, { 0x0, 0x0, 0x0 } },
     { 0x0, (u32)&lbl_8056F258, { 0x0, 0x0, 0x0 } },
 };
-extern __declspec(section ".data") const char lbl_803E92A0[0x10] = "Collision:%d";
+extern __declspec(section ".data") SWV_DATA_CONST char lbl_803E92A0[0x10] = "Collision:%d";
 __declspec(section ".data") char lbl_803E92B0[0x10] = "ClickLayer Full";
 __declspec(section ".data") u32 MrsClickLayerDebug_vtbl[0xE] = { 0x0, 0x0, (u32)((void (*)())MrsClickLayerDebug_dtor), (u32)IzTask_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)MrsClickLayerDebug_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill };
 __declspec(section ".data") u32 MrsClickLayer_vtbl[0x10] = { 0x0, 0x0, (u32)((void (*)())MrsClickLayer_dtor), (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsUnit_SaveHsl, (u32)MrsUnit_PrintStatus };

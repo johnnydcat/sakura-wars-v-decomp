@@ -79,10 +79,18 @@ s32 GnuWipeManager_SetWipe(void *arg0, void *arg1);
 
 s32 GnuWipeManager_Get(void);
 
+#ifdef TARGET_PC
+void *LdBromideViewer_ctor(LdBromideViewer *arg0, void *arg1) { /* PC: r4 forwarded to LdViewerBase_ctor */
+#else
 void *LdBromideViewer_ctor(LdBromideViewer *arg0) {
+#endif
     M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
 
+#ifdef TARGET_PC
+    LdViewerBase_ctor(arg0, (M2C_UNK)arg1);
+#else
     ((M2C_UNK (*)(void *))LdViewerBase_ctor)(arg0);
+#endif
     arg0->f10 = LdBromideViewer_vtbl;
     arg0->f538 = 0;
     arg0->f53C = 0;
@@ -164,6 +172,11 @@ void LdBromideViewer_WipeOut(LdBromideViewer *unused0) {
     GnuWipeManager_StartOut((void *) GnuWipeManager_Get());
 }
 
+#ifdef TARGET_PC
+s32 LdBromideViewer_IsWipeBusy(void) { /* PC: r3 = GnuWipeManager_Get() passed on and IsBusy's r3 returned, per asm */
+    return GnuWipeManager_IsBusy((void *)GnuWipeManager_Get());
+}
+#else
 void LdBromideViewer_IsWipeBusy(void) {
     M2C_UNK GnuWipeManager_Get(void);
     M2C_UNK GnuWipeManager_IsBusy(void *arg0);
@@ -171,6 +184,7 @@ void LdBromideViewer_IsWipeBusy(void) {
     GnuWipeManager_Get();
     ((s32 (*)(void))GnuWipeManager_IsBusy)();
 }
+#endif
 
 s32 LdBromideViewer_GetItemState(LdBromideViewer *arg0, const ItemDef800E22D4 *arg1) {
 void IzFree(void *, s32);

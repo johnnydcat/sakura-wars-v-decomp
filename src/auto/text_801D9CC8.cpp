@@ -351,11 +351,15 @@ extern const s32 lbl_803C52B0[3][3] = {
     { 11, 12, 12 },
     { 8, 9, 10 }
 };  /* 0x803C52B0 size 0x24 */
+#ifdef TARGET_PC
+extern const u8 lbl_803C52D4[36] = { 0x0E, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00 };  /* 0x803C52D4 size 0x24 */ /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 lbl_803C52D4[36] = {
     0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x10,
     0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x00, 0x00, 0x0E,
     0x00, 0x00, 0x00, 0x0F
 };  /* 0x803C52D4 size 0x24 */
+#endif
 
 void AdvSelect_CmdStart(ActorOwner *arg0) {
  void *GnkTask_New(s32);
@@ -626,7 +630,11 @@ void AdvSelect_Phase2Pre(void) {
 /* ---- the file's static initialiser (was auto/text_801DB304.c) ---- */
 extern T8044B870 lbl_8044B870;
 struct PmfClass_TagTriple;
+#ifdef TARGET_PC
+typedef swv_ptmf TagTriple; /* {0, -1, fn}: a pointer to member function */
+#else
 typedef void (PmfClass_TagTriple::*TagTriple)(); /* {0, -1, fn}: a pointer to member function */
+#endif
 
 extern TagTriple lbl_803C9750;
 typedef struct { u32 id, flags; TagTriple action; } TagEntry;
@@ -635,15 +643,15 @@ typedef struct { TagEntry e[12]; u8 pad[8]; } TagTable;
 static inline u32 SwapTag(u32 tag) { return __lwbrx(&tag, 0); }
 
 void AdvSelect_SInit(void) {
-lbl_8044B870.tag[0][0]=SwapTag(0x4E464142);
-lbl_8044B870.tag[0][1]=SwapTag(0x58585858);
-lbl_8044B870.tag[0][2]=SwapTag(0x58585858);
-lbl_8044B870.tag[1][0]=SwapTag(0x4E464241);
-lbl_8044B870.tag[1][1]=SwapTag(0x4E464242);
-lbl_8044B870.tag[1][2]=SwapTag(0x58585858);
-lbl_8044B870.tag[2][0]=SwapTag(0x4E464141);
-lbl_8044B870.tag[2][1]=SwapTag(0x4E464142);
-lbl_8044B870.tag[2][2]=SwapTag(0x4E464143);
+lbl_8044B870.tag[0][0]=SwapTag(SWV_FOURCC(0x4E464142));
+lbl_8044B870.tag[0][1]=SwapTag(SWV_FOURCC(0x58585858));
+lbl_8044B870.tag[0][2]=SwapTag(SWV_FOURCC(0x58585858));
+lbl_8044B870.tag[1][0]=SwapTag(SWV_FOURCC(0x4E464241));
+lbl_8044B870.tag[1][1]=SwapTag(SWV_FOURCC(0x4E464242));
+lbl_8044B870.tag[1][2]=SwapTag(SWV_FOURCC(0x58585858));
+lbl_8044B870.tag[2][0]=SwapTag(SWV_FOURCC(0x4E464141));
+lbl_8044B870.tag[2][1]=SwapTag(SWV_FOURCC(0x4E464142));
+lbl_8044B870.tag[2][2]=SwapTag(SWV_FOURCC(0x4E464143));
 (*(TagTable *)AdvSelect_CommandTable).e[0].action=(*(TagTriple *)AdvSelect_CmdStart_pmf);
 (*(TagTable *)AdvSelect_CommandTable).e[1].action=(*(TagTriple *)AdvSelect_CmdStop_pmf);
 (*(TagTable *)AdvSelect_CommandTable).e[2].action=(*(TagTriple *)AdvSelect_CmdLips_pmf);

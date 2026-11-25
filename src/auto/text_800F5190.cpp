@@ -161,12 +161,21 @@ s32 SlgUnitEntAx_GetSpiralAngle(void *arg0);
 
 void fn_800F4EEC(void *arg0);
 
+#ifdef TARGET_PC
+void *SlgUnitEntAx_ctor(SlgUnitEntAx *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+    M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 void *SlgUnitEntAx_ctor(SlgUnitEntAx *arg0) {
     M2C_UNK SlgUnit_ctor(void *a);
+#endif
     M2C_UNK IzMtx_Identity(void*);
     M2C_UNK fn_801C1B48(void *a, u8 *b);
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through per asm */
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitEntAx_vtbl;
     arg0->f34 = (u8 *)&SlgUnitEntAx_vtbl[14];
     IzMtx_Identity(arg0->f4CC);
@@ -357,12 +366,20 @@ void SlgUnitEntAx_BroadcastMessage(SlgUnitEntAx *arg0, s32 arg1) {
 }
 
 void SlgUnitEntAx_OnMessage(SlgUnitEntAx *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_OnMessage(void *, s32);
+#else
     M2C_UNK SlgUnit_OnMessage();
+#endif
     void SlgUnitEntAx_UpdateBody(void *);
     s32 SlgUnit_FindFirstAbk(s32, s32);
     R_fn_801B4334 *temp_r3;
 
+#ifdef TARGET_PC
+    SlgUnit_OnMessage(arg0, arg1); /* PC: r3/r4 = arg0/arg1 per asm */
+#else
     SlgUnit_OnMessage();
+#endif
     switch (arg1) {
     case 0:
         SlgUnitEntAx_UpdateBody(arg0);
@@ -395,9 +412,15 @@ void SlgUnitEntAx_UpdateBody(void *) {
 }
 
 void *SlgUnitEntAxStateLockon_ctor(SlgUnitEntAxStateLockon *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateLockon_ctor(void *, void *, s32, s32, s32);
+
+    SlgUnitStateLockon_ctor(arg0, owner, type, arg2, arg3); /* PC: r4-r7 passed through per asm */
+#else
     M2C_UNK SlgUnitStateLockon_ctor(void *);
 
     SlgUnitStateLockon_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitEntAxStateLockon_vtbl;
     arg0->f34.f0 = &SlgUnitEntAxStateLockon_vtbl[14];
     arg0->f70 = 0;
@@ -489,10 +512,18 @@ p->fE8|=2;
 }
 
 void *SlgUnitEntAxStateAtkNormal_ctor(SlgUnitEntAxStateAtkNormal *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor(void *);
+#endif
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, owner, type, arg2, arg3); /* PC: r4-r7 passed through per asm */
+#else
     SlgUnitStateAtkNormal_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitEntAxStateAtkNormal_vtbl;
     arg0->f34.f0 = &SlgUnitEntAxStateAtkNormal_vtbl[14];
     arg0->f88 = 0;
@@ -594,9 +625,17 @@ void SlgUnitEntAxStateAtkNormal_OnMessage(SlgUnitEntAxStateAtkNormal *arg0, s32 
 }
 
 void *SlgUnitEntAxStateDestroy_ctor(SlgUnitEntAxStateDestroy *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDestroy_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor(void *);
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, owner, type, arg2, arg3); /* PC: r4-r7 passed through */
+#else
     SlgUnitStateDestroy_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitEntAxStateDestroy_vtbl;
     arg0->f34.f0 = &SlgUnitEntAxStateDestroy_vtbl[14];
     arg0->f74 = 0;
@@ -962,12 +1001,20 @@ void SlgThinkEntAxUpDown_NotifyBody(SlgThinkEntAxUpDown *arg0) {
 }
 
 s32 SlgUnitEntAxThinker_GetThinkCost(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgThinkCtrl_GetThinkCost(s32, s32);
+#else
     M2C_UNK SlgThinkCtrl_GetThinkCost();
+#endif
 
     if (arg1 == 0xA) {
         return 0;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_GetThinkCost(arg0, arg1); /* PC: tail call, r3/r4 passed through */
+#else
     return SlgThinkCtrl_GetThinkCost();
+#endif
 }
 
 s32 SlgUnitEntAxThinker_CreateThink(SlgUnitEntAxThinker *arg0, s32 arg1) {
@@ -1105,8 +1152,16 @@ M2C_UNK SlgUnitEntAxThinker_dtor(s32 arg0, s32 arg1) {
 }
 
 void SlgUnitEntAx_dtorThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 SlgUnitEntAx_dtor(SlgUnitEntAxThinker *, s32);
+#else
     s32 SlgUnitEntAx_dtor(void *, s32);
+#endif
+#ifdef TARGET_PC
+    SlgUnitEntAx_dtor((SlgUnitEntAxThinker *)((char *) arg0 - offsetof(SlgUnitEntAx, f34)), arg1);
+#else
     SlgUnitEntAx_dtor((char *) arg0 - offsetof(SlgUnitEntAx, f34), arg1);
+#endif
 }
 
 void SlgUnitEntAx_OnMessageThunk(s32 arg0, s32 arg1) {
@@ -1127,10 +1182,17 @@ void SlgUnitEntAxStateLockon_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitEntAxStateLockon_dtor((SlgUnitEntAxThinker *)(arg0 - offsetof(SlgUnitEntAxThinker, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateLockon_OnMessageThunk(s32 arg0, s32 arg1) { /* PC: r4 (message) passes through */
+    M2C_UNK SlgUnitStateLockon_Procedure(s32, s32);
+    SlgUnitStateLockon_Procedure(arg0 - offsetof(SlgUnitStateLockon, f34), arg1);
+}
+#else
 void SlgUnitStateLockon_OnMessageThunk(s32 arg0) {
     M2C_UNK SlgUnitStateLockon_Procedure(s32);
     SlgUnitStateLockon_Procedure(arg0 - offsetof(SlgUnitStateLockon, f34));
 }
+#endif
 
 void SlgUnitEntAxStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitEntAxStateAtkNormal_dtor((SlgUnitEntAxThinker *)(arg0 - offsetof(SlgUnitEntAxThinker, f34)), arg1);
@@ -1155,7 +1217,11 @@ void SlgUnitEntAxThinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitEntAxThinker_dtor(arg0 - offsetof(SlgUnitEntAxThinker, f34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitEntGun_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitEntGun_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitEntGun_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -1164,6 +1230,9 @@ void SlgUnitEntGun_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitEntGun_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
@@ -1188,7 +1257,11 @@ void * SlgUnitEntGun_ctor(void *arg0);
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 M2C_UNK fn_801C1B48(void *a, u8 *b);
 void IzMtx_CopyRotY(void *a, void *b, s32 c);
@@ -1210,7 +1283,11 @@ void SlgUnitStateDestroy_Phase4Pre();
 void SlgUnitStateLockon_Phase2Pre();
 void SlgUnitStateLockon_Phase3Pre();
 void SlgUnitStateLockon_Phase4Pre();
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateLockon_Procedure(s32, s32);
+#else
 M2C_UNK SlgUnitStateLockon_Procedure(s32);
+#endif
 void SlgUnitStateLockon_Slot5C();
 void SlgUnitStateStay_Kill();
 void SlgUnitStateStay_Slot4C();

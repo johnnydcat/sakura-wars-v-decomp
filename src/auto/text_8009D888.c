@@ -1375,9 +1375,15 @@ void ScrCoreCmd_Min(ScrCoreInst *arg0) {
 
 void ScrCoreCmd_Random(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
+#ifdef TARGET_PC
+    f32 IzItoF(s32);
+    f32 IzFRand(f32);
+    s32 IzFtoI(f32);
+#else
     M2C_UNK IzItoF(s32);
     M2C_UNK IzFRand();
     s32 IzFtoI();
+#endif
     Variant v;
     T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
@@ -1390,9 +1396,13 @@ void ScrCoreCmd_Random(ScrCoreInst *arg0) {
     } else {
         value = 0;
     }
+#ifdef TARGET_PC
+    v.value.i = IzFtoI(IzFRand(IzItoF(value)));
+#else
     IzItoF(value);
     IzFRand();
     v.value.i = IzFtoI();
+#endif
     v.obj = NULL;
     v.type = 0;
     arg0->f2BC |= 0x80;
@@ -1696,9 +1706,21 @@ void ScrCoreCmd_Jump(ScrCoreInst *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void ScrCoreCmd_LabelJump(ScrCoreInst *arg0) {
+#else
 void ScrCoreCmd_LabelJump(void) {
+#endif
+#ifdef TARGET_PC
+    void ScrCoreCmd_Jump(ScrCoreInst *);
+#else
     void ScrCoreCmd_Jump();
+#endif
+#ifdef TARGET_PC
+    ScrCoreCmd_Jump(arg0);
+#else
     ScrCoreCmd_Jump();
+#endif
 }
 
 void ScrCoreCmd_If(ScrCoreInst *arg0) {
@@ -1970,9 +1992,21 @@ void ScrCoreCmd_Thread(ScrCoreInst *arg0) {
 }
 #pragma global_optimizer reset
 
+#ifdef TARGET_PC
+void ScrCoreCmd_Process(ScrCoreInst *arg0) {
+#else
 void ScrCoreCmd_Process(void) {
+#endif
+#ifdef TARGET_PC
+    void ScrCoreCmd_Thread(ScrCoreInst *);
+#else
     void ScrCoreCmd_Thread();
+#endif
+#ifdef TARGET_PC
+    ScrCoreCmd_Thread(arg0);
+#else
     ScrCoreCmd_Thread();
+#endif
 }
 
 void ScrCoreCmd_DeleteThread(ScrCoreInst *arg0) {
@@ -2329,7 +2363,11 @@ void *ScrCoreModule_CreateInstance(void) {
     M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     void *GnkNew(s32);
     extern M2C_UNK Variant_ctor[];
+#ifdef TARGET_PC
+    void *Variant_dtor(void *, s32);
+#else
     extern M2C_UNK Variant_dtor[];
+#endif
     extern M2C_UNK ScrInst_vtbl[7];
     extern void *ScrCoreInst_vtbl[];
     T_ScrCoreModule_CreateInstance_temp_r3 *temp_r3;
@@ -2351,7 +2389,11 @@ void *ScrCoreInst_dtor(Obj *arg0, s32 arg1) {
     M2C_UNK IzFree(void *, M2C_UNK);
     void GnkDelete();
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
+#ifdef TARGET_PC
+    void *Variant_dtor(void *, s32);
+#else
     M2C_UNK Variant_dtor();
+#endif
     T_ScrCoreInst_LogCall_obj *obj;
     s32 count;
     void **temp;
@@ -2389,10 +2431,18 @@ void *ScrCoreInst_dtor(Obj *arg0, s32 arg1) {
 }
 
 void *ScrCoreModule_dtor(void *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void GnkDelete(void *);
+#else
     void GnkDelete(void);
+#endif
 
     if ((arg0 != NULL) && (arg1 > 0)) {
+#ifdef TARGET_PC
+        GnkDelete(arg0);
+#else
         GnkDelete();
+#endif
     }
     return arg0;
 }
@@ -2457,83 +2507,83 @@ extern u8 lbl_803B8BBC[];
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x803EB350, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 ScriptOp803EB350 ScrCoreCommandTable[77] = {
-    { 0x00009000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0x00019000, 0x00000001, { 0, 0, 0 }, 0, 0 },
-    { 0x00021000, 0x00000001, { 0, 0, 0 }, 0, 0 },
-    { 0x00039000, 0x00000002, { 0, 0, 0 }, &lbl_80571BA8, 0 },
-    { 0x00101000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0x00111000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0x00121000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0x00131000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0x00141000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0x00151000, 0x00000001, { 0, 0, 0 }, &lbl_80571BB0, 0 },
-    { 0x00161000, 0x00000001, { 0, 0, 0 }, &lbl_80571BB4, 0 },
-    { 0x00171000, 0x00000001, { 0, 0, 0 }, &lbl_80571BB8, 0 },
-    { 0x00181000, 0x00000001, { 0, 0, 0 }, &lbl_80571BBC, 0 },
-    { 0x00191000, 0x00000001, { 0, 0, 0 }, &lbl_80571BC0, 0 },
-    { 0x001A1000, 0x00000001, { 0, 0, 0 }, &lbl_80571BC4, 0 },
-    { 0x001B1000, 0x00000001, { 0, 0, 0 }, &lbl_80571BC8, 0 },
-    { 0x001D5000, 0x00000002, { 0, 0, 0 }, &lbl_80571BB0, 0 },
-    { 0x001E5000, 0x00000002, { 0, 0, 0 }, &lbl_80571BB4, 0 },
-    { 0x001F5000, 0x00000002, { 0, 0, 0 }, &lbl_80571BB8, 0 },
-    { 0x00205000, 0x00000002, { 0, 0, 0 }, &lbl_80571BBC, 0 },
-    { 0x00215000, 0x00000002, { 0, 0, 0 }, &lbl_80571BC0, 0 },
-    { 0x00224000, 0x00000002, { 0, 0, 0 }, &lbl_80571BC4, 0 },
-    { 0x00234000, 0x00000002, { 0, 0, 0 }, &lbl_80571BC8, 0 },
-    { 0x00409000, 0x00000001, { 0, 0, 0 }, &lbl_80571BCC, 0 },
-    { 0x00419000, 0x00000002, { 0, 0, 0 }, &lbl_80571BD4, 0 },
-    { 0x00439000, 0x00000001, { 0, 0, 0 }, &lbl_80571BD8, 0 },
-    { 0x00449000, 0x00000000, { 0, 0, 0 }, &lbl_80571BE0, 0 },
-    { 0x00451800, 0x00000020, { 0, 0, 0 }, &lbl_80571BE8, 0 },
-    { 0x00461000, 0x00000000, { 0, 0, 0 }, &lbl_80571BF0, 0 },
-    { 0x00471000, 0x00000001, { 0, 0, 0 }, &lbl_80571BF8, 0 },
-    { 0x00489000, 0x00000001, { 0, 0, 0 }, &lbl_803B8B38, 0 },
-    { 0x00499000, 0x00000001, { 0, 0, 0 }, &lbl_803B8B44, 0 },
-    { 0x004A0800, 0x00000020, { 0, 0, 0 }, &lbl_80571C00, 0 },
-    { 0x004B0800, 0x00000020, { 0, 0, 0 }, &lbl_80571C08, 0 },
-    { 0x004C0000, 0x00000001, { 0, 0, 0 }, &lbl_803B8B50, 0 },
-    { 0x004D0000, 0x00000000, { 0, 0, 0 }, &lbl_803B8B60, 0 },
-    { 0x004E0000, 0x00000001, { 0, 0, 0 }, &lbl_803B8B74, 0 },
-    { 0x004F0000, 0x00000001, { 0, 0, 0 }, &lbl_803B8B88, 0 },
-    { 0x00500000, 0x00000001, { 0, 0, 0 }, &lbl_803B8B98, 0 },
-    { 0x00603000, 0x00000002, { 0, 0, 0 }, &lbl_80571C10, 0 },
-    { 0x00613000, 0x00000002, { 0, 0, 0 }, &lbl_80571C14, 0 },
-    { 0x00623000, 0x00000002, { 0, 0, 0 }, &lbl_80571C18, 0 },
-    { 0x00633000, 0x00000002, { 0, 0, 0 }, &lbl_80571C1C, 0 },
-    { 0x00643000, 0x00000002, { 0, 0, 0 }, &lbl_80571C20, 0 },
-    { 0x00653000, 0x00000002, { 0, 0, 0 }, &lbl_80571C24, 0 },
-    { 0x00663000, 0x00000002, { 0, 0, 0 }, &lbl_80571C28, 0 },
-    { 0x00673000, 0x00000002, { 0, 0, 0 }, &lbl_80571C2C, 0 },
-    { 0x00683000, 0x00000002, { 0, 0, 0 }, &lbl_80571C30, 0 },
-    { 0x00693000, 0x00000002, { 0, 0, 0 }, &lbl_80571C34, 0 },
-    { 0x006A3000, 0x00000002, { 0, 0, 0 }, &lbl_80571C38, 0 },
-    { 0x006B3000, 0x00000002, { 0, 0, 0 }, &lbl_80571C3C, 0 },
-    { 0x006C3000, 0x00000002, { 0, 0, 0 }, &lbl_80571C40, 0 },
-    { 0x006D3000, 0x00000002, { 0, 0, 0 }, &lbl_80571C44, 0 },
-    { 0x006E3000, 0x00000002, { 0, 0, 0 }, &lbl_80571C48, 0 },
-    { 0x006F1000, 0x00000001, { 0, 0, 0 }, &lbl_80571C4C, 0 },
-    { 0x00701000, 0x00000001, { 0, 0, 0 }, &lbl_80571C54, 0 },
-    { 0x00711000, 0x00000001, { 0, 0, 0 }, &lbl_80571C58, 0 },
-    { 0x00721000, 0x00000002, { 0, 0, 0 }, &lbl_80571C5C, 0 },
-    { 0x00731000, 0x00000002, { 0, 0, 0 }, &lbl_80571C60, 0 },
-    { 0x00741000, 0x00000002, { 0, 0, 0 }, &lbl_80571C64, 0 },
-    { 0x00751000, 0x00000001, { 0, 0, 0 }, &lbl_80571C68, 0 },
-    { 0x00761000, 0x00000001, { 0, 0, 0 }, &lbl_80571C6C, 0 },
-    { 0x00771000, 0x00000001, { 0, 0, 0 }, &lbl_80571C70, 0 },
-    { 0x00801000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0x00811000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0x00900000, 0x00000000, { 0, 0, 0 }, &lbl_803B8BA4, 0 },
-    { 0x00911000, 0x00000000, { 0, 0, 0 }, &lbl_803B8BB0, 0 },
-    { 0x00920000, 0x00000001, { 0, 0, 0 }, &lbl_803B8BBC, 0 },
-    { 0x80001000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0x90001000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0xA0001000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0xB0001000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0xC0001000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0xD0001000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0xE0001000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0xF0009000, 0x00000000, { 0, 0, 0 }, 0, 0 },
-    { 0x7FFF0000, 0x00000000, { 0, 0, 0 }, 0, 0 }
+    { SWV_U16PAIR(0x00009000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0x00019000), 0x00000001, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0x00021000), 0x00000001, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0x00039000), 0x00000002, { 0, 0, 0 }, &lbl_80571BA8, 0 },
+    { SWV_U16PAIR(0x00101000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0x00111000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0x00121000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0x00131000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0x00141000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0x00151000), 0x00000001, { 0, 0, 0 }, &lbl_80571BB0, 0 },
+    { SWV_U16PAIR(0x00161000), 0x00000001, { 0, 0, 0 }, &lbl_80571BB4, 0 },
+    { SWV_U16PAIR(0x00171000), 0x00000001, { 0, 0, 0 }, &lbl_80571BB8, 0 },
+    { SWV_U16PAIR(0x00181000), 0x00000001, { 0, 0, 0 }, &lbl_80571BBC, 0 },
+    { SWV_U16PAIR(0x00191000), 0x00000001, { 0, 0, 0 }, &lbl_80571BC0, 0 },
+    { SWV_U16PAIR(0x001A1000), 0x00000001, { 0, 0, 0 }, &lbl_80571BC4, 0 },
+    { SWV_U16PAIR(0x001B1000), 0x00000001, { 0, 0, 0 }, &lbl_80571BC8, 0 },
+    { SWV_U16PAIR(0x001D5000), 0x00000002, { 0, 0, 0 }, &lbl_80571BB0, 0 },
+    { SWV_U16PAIR(0x001E5000), 0x00000002, { 0, 0, 0 }, &lbl_80571BB4, 0 },
+    { SWV_U16PAIR(0x001F5000), 0x00000002, { 0, 0, 0 }, &lbl_80571BB8, 0 },
+    { SWV_U16PAIR(0x00205000), 0x00000002, { 0, 0, 0 }, &lbl_80571BBC, 0 },
+    { SWV_U16PAIR(0x00215000), 0x00000002, { 0, 0, 0 }, &lbl_80571BC0, 0 },
+    { SWV_U16PAIR(0x00224000), 0x00000002, { 0, 0, 0 }, &lbl_80571BC4, 0 },
+    { SWV_U16PAIR(0x00234000), 0x00000002, { 0, 0, 0 }, &lbl_80571BC8, 0 },
+    { SWV_U16PAIR(0x00409000), 0x00000001, { 0, 0, 0 }, &lbl_80571BCC, 0 },
+    { SWV_U16PAIR(0x00419000), 0x00000002, { 0, 0, 0 }, &lbl_80571BD4, 0 },
+    { SWV_U16PAIR(0x00439000), 0x00000001, { 0, 0, 0 }, &lbl_80571BD8, 0 },
+    { SWV_U16PAIR(0x00449000), 0x00000000, { 0, 0, 0 }, &lbl_80571BE0, 0 },
+    { SWV_U16PAIR(0x00451800), 0x00000020, { 0, 0, 0 }, &lbl_80571BE8, 0 },
+    { SWV_U16PAIR(0x00461000), 0x00000000, { 0, 0, 0 }, &lbl_80571BF0, 0 },
+    { SWV_U16PAIR(0x00471000), 0x00000001, { 0, 0, 0 }, &lbl_80571BF8, 0 },
+    { SWV_U16PAIR(0x00489000), 0x00000001, { 0, 0, 0 }, &lbl_803B8B38, 0 },
+    { SWV_U16PAIR(0x00499000), 0x00000001, { 0, 0, 0 }, &lbl_803B8B44, 0 },
+    { SWV_U16PAIR(0x004A0800), 0x00000020, { 0, 0, 0 }, &lbl_80571C00, 0 },
+    { SWV_U16PAIR(0x004B0800), 0x00000020, { 0, 0, 0 }, &lbl_80571C08, 0 },
+    { SWV_U16PAIR(0x004C0000), 0x00000001, { 0, 0, 0 }, &lbl_803B8B50, 0 },
+    { SWV_U16PAIR(0x004D0000), 0x00000000, { 0, 0, 0 }, &lbl_803B8B60, 0 },
+    { SWV_U16PAIR(0x004E0000), 0x00000001, { 0, 0, 0 }, &lbl_803B8B74, 0 },
+    { SWV_U16PAIR(0x004F0000), 0x00000001, { 0, 0, 0 }, &lbl_803B8B88, 0 },
+    { SWV_U16PAIR(0x00500000), 0x00000001, { 0, 0, 0 }, &lbl_803B8B98, 0 },
+    { SWV_U16PAIR(0x00603000), 0x00000002, { 0, 0, 0 }, &lbl_80571C10, 0 },
+    { SWV_U16PAIR(0x00613000), 0x00000002, { 0, 0, 0 }, &lbl_80571C14, 0 },
+    { SWV_U16PAIR(0x00623000), 0x00000002, { 0, 0, 0 }, &lbl_80571C18, 0 },
+    { SWV_U16PAIR(0x00633000), 0x00000002, { 0, 0, 0 }, &lbl_80571C1C, 0 },
+    { SWV_U16PAIR(0x00643000), 0x00000002, { 0, 0, 0 }, &lbl_80571C20, 0 },
+    { SWV_U16PAIR(0x00653000), 0x00000002, { 0, 0, 0 }, &lbl_80571C24, 0 },
+    { SWV_U16PAIR(0x00663000), 0x00000002, { 0, 0, 0 }, &lbl_80571C28, 0 },
+    { SWV_U16PAIR(0x00673000), 0x00000002, { 0, 0, 0 }, &lbl_80571C2C, 0 },
+    { SWV_U16PAIR(0x00683000), 0x00000002, { 0, 0, 0 }, &lbl_80571C30, 0 },
+    { SWV_U16PAIR(0x00693000), 0x00000002, { 0, 0, 0 }, &lbl_80571C34, 0 },
+    { SWV_U16PAIR(0x006A3000), 0x00000002, { 0, 0, 0 }, &lbl_80571C38, 0 },
+    { SWV_U16PAIR(0x006B3000), 0x00000002, { 0, 0, 0 }, &lbl_80571C3C, 0 },
+    { SWV_U16PAIR(0x006C3000), 0x00000002, { 0, 0, 0 }, &lbl_80571C40, 0 },
+    { SWV_U16PAIR(0x006D3000), 0x00000002, { 0, 0, 0 }, &lbl_80571C44, 0 },
+    { SWV_U16PAIR(0x006E3000), 0x00000002, { 0, 0, 0 }, &lbl_80571C48, 0 },
+    { SWV_U16PAIR(0x006F1000), 0x00000001, { 0, 0, 0 }, &lbl_80571C4C, 0 },
+    { SWV_U16PAIR(0x00701000), 0x00000001, { 0, 0, 0 }, &lbl_80571C54, 0 },
+    { SWV_U16PAIR(0x00711000), 0x00000001, { 0, 0, 0 }, &lbl_80571C58, 0 },
+    { SWV_U16PAIR(0x00721000), 0x00000002, { 0, 0, 0 }, &lbl_80571C5C, 0 },
+    { SWV_U16PAIR(0x00731000), 0x00000002, { 0, 0, 0 }, &lbl_80571C60, 0 },
+    { SWV_U16PAIR(0x00741000), 0x00000002, { 0, 0, 0 }, &lbl_80571C64, 0 },
+    { SWV_U16PAIR(0x00751000), 0x00000001, { 0, 0, 0 }, &lbl_80571C68, 0 },
+    { SWV_U16PAIR(0x00761000), 0x00000001, { 0, 0, 0 }, &lbl_80571C6C, 0 },
+    { SWV_U16PAIR(0x00771000), 0x00000001, { 0, 0, 0 }, &lbl_80571C70, 0 },
+    { SWV_U16PAIR(0x00801000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0x00811000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0x00900000), 0x00000000, { 0, 0, 0 }, &lbl_803B8BA4, 0 },
+    { SWV_U16PAIR(0x00911000), 0x00000000, { 0, 0, 0 }, &lbl_803B8BB0, 0 },
+    { SWV_U16PAIR(0x00920000), 0x00000001, { 0, 0, 0 }, &lbl_803B8BBC, 0 },
+    { SWV_U16PAIR(0x80001000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0x90001000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0xA0001000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0xB0001000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0xC0001000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0xD0001000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0xE0001000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0xF0009000), 0x00000000, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0x7FFF0000), 0x00000000, { 0, 0, 0 }, 0, 0 }
 };
 void *ScrCoreModule_vtbl[0x5] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())ScrCoreModule_dtor), (void *)((void (*)())ScrCoreModule_GetCommandTable), (void *)((void (*)())ScrCoreModule_CreateInstance) };
 void *ScrCoreInst_vtbl[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())ScrCoreInst_dtor), (void *)ScrInst_Slot0C, (void *)ScrInst_Slot10, (void *)ScrCoreInst_LogCall, (void *)ScrCoreInst_LogResult };

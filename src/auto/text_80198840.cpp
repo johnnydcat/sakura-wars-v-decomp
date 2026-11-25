@@ -111,7 +111,11 @@ void SlgUnitStateMyturnStay_Kill(SlgUnitStateMyturnStay *arg0);
 void SlgUnitStateMyturnStay_Slot4C(SlgUnitStateMyturnStay *arg0);
 void SlgUnitStateMyturnStay_Phase1Pre(SlgUnitStateMyturnStay *arg0);
 M2C_UNK SlgUnitStateMyturnStay_dtor(SlgUnitStateMyturnStay *arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitStateMyturnStay_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitStateMyturnStay_dtor_thunk(s32 arg0);
+#endif
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -128,12 +132,20 @@ void *SlgUnitStateMyturnStay_vtbl[22] = {
     &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405C20 size 0x58 */
 
+#ifdef TARGET_PC
+void *SlgUnitStateMyturnStay_ctor(SlgUnitStateMyturnStay *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: ctor args forwarded to SlgUnitStateBase_ctor */
+#else
 void *SlgUnitStateMyturnStay_ctor(SlgUnitStateMyturnStay *arg0) {
+#endif
 
     extern SlgUnitStateMyturnStay *gSlgUnitStateMyturnStay;
     SlgUnit *obj;
     s32 kind;
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0, (s32)arg1, arg2, arg3, arg4);
+#else
     ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
+#endif
     arg0->f10 = SlgUnitStateMyturnStay_vtbl;
     arg0->f34.f0 = &SlgUnitStateMyturnStay_vtbl[14];
     arg0->f0 = 0x5453544D;
@@ -210,7 +222,11 @@ void fn_80198AD4(SlgUnitStateMyturnStay *arg0) {
  void SlgUnitAbk_AttachToUnit(void *,s32,s32);
  void SlgUnitAbk_SetCallback(void *,s32);
  void fn_80198CA4(S_Actor_SetPosFrom_80198840 *,s32,s32,s32);
+#ifdef TARGET_PC
+ f32 IzFRand(f32);
+#else
  f32 IzFRand(s32);
+#endif
 
  void *value; GnuMdlInfo_entry *entry; GnuMdlInfo *table; S801B3040 *obj; S801A67E0_f238 *data;
  SlgFreeCursorUnit *initial; void *check; SlgFreeCursorUnit *actor;
@@ -221,7 +237,11 @@ void fn_80198AD4(SlgUnitStateMyturnStay *arg0) {
  &&SlgUnit_IsAbkFinished(initial,0x2710)) {
  actor=arg0->f4C;
  data=actor->f238_p;
+#ifdef TARGET_PC
+ if(IzFRand(1.0f)<=data->f798) { /* PC: IzFRand(f32) reads f1 only; r3 was a stale actor */
+#else
  if(((f32 (*)(void *,f32))IzFRand)(actor,1.0f)<=data->f798) {
+#endif
  obj=(S801B3040 *)arg0->f4C;
  if(!obj->f21C) check=0;
  else {
@@ -309,9 +329,17 @@ M2C_UNK SlgUnitStateMyturnStay_dtor(SlgUnitStateMyturnStay *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateMyturnStay_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitStateMyturnStay_dtor_thunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitStateMyturnStay_dtor(SlgUnitStateMyturnStay *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitStateMyturnStay_dtor)(arg0 - offsetof(SlgUnitStateBase, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitStateMyturnStay_dtor)(arg0 - offsetof(SlgUnitStateBase, f34));
+#endif
 }
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);

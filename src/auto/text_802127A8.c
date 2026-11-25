@@ -63,7 +63,7 @@ Key8056F580 lbl_8056F580 = {"BankId", 0};
  * the initialiser's epilogue restores pass its stores (a C++ table of PTMFs in the original). */
 typedef struct { s32 a, b, c; } Ptmf_802131C4;
 typedef struct { s32 id; s32 name; Ptmf_802131C4 fn; } Ent_802131C4;
-__declspec(section ".data") const Ent_802131C4 AdvSound_CommandTable[4] = {
+__declspec(section ".data") SWV_DATA_CONST Ent_802131C4 AdvSound_CommandTable[4] = {
     { 3, (s32)"loadhsl" },
     { 0x100F1000, (s32)"loadbank" },
     { 0x100F1001, (s32)"wait" },

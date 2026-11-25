@@ -10,7 +10,11 @@ typedef struct Str803B8890 {
     /* 0x02B */ u8 pad2B[0x5];
 } Str803B8890;
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T_MrsEffectObj_speed_arg0: first parameter of MrsEffectObj_speed, MrsEffectObj_creation, MrsEffectObj_isend (merged) */
@@ -75,23 +79,50 @@ struct T_80097850_7 { T_80097850_7_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct { u32 a, b, c; } Ptmf_80097F10;
 typedef struct { u32 id; u32 name; Ptmf_80097F10 fn; } Ent_80097F10;
-extern const Ent_80097F10 MrsEffectObj_CommandTable[];
+extern SWV_DATA_CONST Ent_80097F10 MrsEffectObj_CommandTable[];
 extern u32 MrsEffectRes_vtbl[];
 extern u32 MrsEffectObj_vtbl[];
 
 struct QueryBase { u32 unk0; };
 struct QueryObj : QueryBase {
+#ifdef TARGET_PC
+    void *swv_vt_QueryObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    s32 slot0(s32 a0) { return SWV_VFN(swv_vt_QueryObj, 0x8, s32 (*)(void *, s32))((void *)this, a0); }
+    s32 slot1(s32 a0) { return SWV_VFN(swv_vt_QueryObj, 0xC, s32 (*)(void *, s32))((void *)this, a0); }
+    s32 slot2(s32 a0) { return SWV_VFN(swv_vt_QueryObj, 0x10, s32 (*)(void *, s32))((void *)this, a0); }
+#else
     virtual s32 slot0(s32);
     virtual s32 slot1(s32);
     virtual s32 slot2(s32);
+#endif
 };
 struct ObjBase {
     u8 pad[0x10];
 };
 struct Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_Obj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~Obj();
+#endif
 };
 struct VObj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_VObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_VObj, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_VObj, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_VObj, 0x10, void (*)(void *))((void *)this); }
+    void slot3() { return SWV_VFN(swv_vt_VObj, 0x14, void (*)(void *))((void *)this); }
+    void slot4() { return SWV_VFN(swv_vt_VObj, 0x18, void (*)(void *))((void *)this); }
+    void slot5() { return SWV_VFN(swv_vt_VObj, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_VObj, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_VObj, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_VObj, 0x28, void (*)(void *))((void *)this); }
+    void slot9() { return SWV_VFN(swv_vt_VObj, 0x2C, void (*)(void *))((void *)this); }
+    void slot10() { return SWV_VFN(swv_vt_VObj, 0x30, void (*)(void *))((void *)this); }
+    void destroy() { return SWV_VFN(swv_vt_VObj, 0x34, void (*)(void *))((void *)this); }
+#else
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -104,6 +135,7 @@ struct VObj : ObjBase {
     virtual void slot9();
     virtual void slot10();
     virtual void destroy();
+#endif
 };
 void *MrsEffectRes_dtor(MrsEffectRes *arg0, s32 arg1);
 M2C_UNK MrsResource_dtor(void *, s32);
@@ -112,10 +144,18 @@ void *MrsEffectObj_dtor(MrsEffectObj *arg0, s32 arg1);
 M2C_UNK GnkDelete(void *);
 M2C_UNK MrsResObject_dtor(void *, M2C_UNK);
 
+#ifdef TARGET_PC
+void *MrsEffectObj_ctor(MrsEffectObj *arg0, s32 arg1) {
+#else
 void *MrsEffectObj_ctor(MrsEffectObj *arg0) {
+#endif
     M2C_UNK MrsResObject_ctor(void *, s32);
 
+#ifdef TARGET_PC
+    MrsResObject_ctor(arg0, arg1); /* r4 passed through per asm */
+#else
     ((M2C_UNK (*)(void *))MrsResObject_ctor)(arg0);
+#endif
     arg0->f10 = MrsEffectObj_vtbl;
     arg0->f18 = (void *)MrsEffectObj_CommandTable;
     arg0->f1C = 0;
@@ -133,7 +173,7 @@ void *MrsEffectObj_dtor(MrsEffectObj *arg0, s32 arg1) {
         child = (Obj *)arg0->f1C;
         arg0->f10 = MrsEffectObj_vtbl;
         if (child != NULL) {
-            delete child;
+            SWV_VDELETE(child);
             arg0->f1C = 0;
         }
         MrsResObject_dtor(arg0, 0);
@@ -156,7 +196,7 @@ s32 MrsEffectObj_init(MrsEffectObj *arg0, T_MrsEffectObj_init_arg1 *arg1) {
 
     child = (Obj *)arg0->f1C;
     if (child != NULL) {
-        delete child;
+        SWV_VDELETE(child);
         arg0->f1C = 0;
     }
     res = arg1->f8->f38;
@@ -395,7 +435,7 @@ extern void IzTask_Kill();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
-__declspec(section ".data") const Ent_80097F10 MrsEffectObj_CommandTable[9] = {
+__declspec(section ".data") SWV_DATA_CONST Ent_80097F10 MrsEffectObj_CommandTable[9] = {
     { 0x1, (u32)&lbl_80571AB0, { 0x0, 0x0, 0x0 } },
     { 0x2, (u32)&lbl_80571AB8, { 0x0, 0x0, 0x0 } },
     { 0x3, (u32)&lbl_80571ABC, { 0x0, 0x0, 0x0 } },

@@ -206,9 +206,17 @@ void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 M2C_UNK GnkDelete(void *);
 
 static void fn_80197728(S_fn_80197728_801AF724 *arg0) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+#endif
     arg0->f60 = 1;
+#ifdef TARGET_PC
+    SlgUnit_DeleteAbk((void *) arg0->f4C, 0x2A94);
+#else
     SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
+#endif
 }
 
 

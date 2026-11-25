@@ -38,6 +38,16 @@ typedef struct S803B0344 { S803B0344_MEMBERS } S803B0344;
 
 typedef struct {
     u32 unk0;
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+    u32 unk4_18 : 14;
+    u32 unk4_17 : 1;
+    u32 unk4_5 : 12;
+    u32 unk4_4 : 1;
+    u32 unk4_3 : 1;
+    u32 unk4_2 : 1;
+    u32 unk4_1 : 1;
+    u32 unk4_0 : 1;
+#else
     u32 unk4_0 : 1;
     u32 unk4_1 : 1;
     u32 unk4_2 : 1;
@@ -46,13 +56,21 @@ typedef struct {
     u32 unk4_5 : 12;
     u32 unk4_17 : 1;
     u32 unk4_18 : 14;
+#endif
 } FlagObj;
 
 struct VInit {
     u8 pad[0x48];
+#ifdef TARGET_PC
+    void *swv_vt_VInit; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_VInit, 0x8, void (*)(void *))((void *)this); }
+    void v1() { return SWV_VFN(swv_vt_VInit, 0xC, void (*)(void *))((void *)this); }
+    void init() { return SWV_VFN(swv_vt_VInit, 0x10, void (*)(void *))((void *)this); }
+#else
     virtual void v0();
     virtual void v1();
     virtual void init();
+#endif
 };
 M2C_UNK GnkDelete(void *);
 
@@ -97,7 +115,7 @@ M2C_UNK MlSfdDraw_ctor(MlSfdDraw *arg0, s32 arg1) {
     arg0->f0->f10 = &MlSfdDraw_vtbl[7];
     arg0->f0->f160 = (u8 *)&arg0->f50 - (u8 *)arg0->f0;
     x = IzFourCC(0x53464444);
-    arg0->f0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    arg0->f0->f0 = SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
     arg0->f4 = 0;
     arg0->f8 = 0.0f;
     arg0->fC = 0.0f;
@@ -411,8 +429,10 @@ void MlSfdDraw_ReleaseTexture(MlSfdDraw *arg0) {
 }
 
 /* MlSfdDraw_ReleaseTextureThunk..MlSfdDraw_dtorThunk: Obj803B0058's virtual-base thunks, emitted by the compiler (see VBase803B.h) */
+#ifndef TARGET_PC /* PC: the thunks are PORT/platform/compat/src/swv_cxx_aliases.c (mwcc's object model) */
 #include "VBase803B.h"
 void Obj803B0058::key() {}
+#endif
 
 void MlSfdControl_Stop(void *arg0);
 

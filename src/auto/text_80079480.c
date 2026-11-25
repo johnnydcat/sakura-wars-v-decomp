@@ -143,21 +143,21 @@ extern u32 MrsPlaneParts_vtbl[0x8];
 extern u32 MrsPlane_vtbl[0x10];
 
 static inline void ReleaseValue79(S_ReleaseValue79_80079480 *node) {
-T_AppendGroup79_str *p=node->f8;
+T_AppendGroup79_str *p=PC_CAST(T_AppendGroup79_str *) node->f8;
 if(p && --p->f8==0) IzFree(p,0);
 }
 static inline void AppendInt79(void *parent,s32 value) {
-S_ReleaseValue79_80079480 *node=IzHslElement_AddChild(parent);
+S_ReleaseValue79_80079480 *node=PC_CAST(S_ReleaseValue79_80079480 *) IzHslElement_AddChild(parent);
 node->f4=0; node->f10=0; node->fC=value;
 ReleaseValue79(node); node->f8=0;
 }
 static inline void AppendFloat79(void *parent,f32 value) {
-S_ReleaseValue79_80079480 *node=IzHslElement_AddChild(parent);
+S_ReleaseValue79_80079480 *node=PC_CAST(S_ReleaseValue79_80079480 *) IzHslElement_AddChild(parent);
 node->f4=0; node->f10=1; node->fC_1=value;
 ReleaseValue79(node); node->f8=0;
 }
 static inline void *AppendGroup79(void *parent,const char *name) {
-S_ReleaseValue79_80079480 *node=IzHslElement_AddChild(parent); void *str; s32 len;
+S_ReleaseValue79_80079480 *node=PC_CAST(S_ReleaseValue79_80079480 *) IzHslElement_AddChild(parent); void *str; s32 len;
 node->f4=1; node->f10=2;
 ReleaseValue79(node);
 if(name && *name) { len=strlen(name); if(!name || len<=0) str=0; else str=IzStringRep_Create(&node->f8,name,len,0); node->f8=str; }
@@ -166,7 +166,11 @@ return node;
 }
 extern T_lbl_8043B210 gGnkSequenceParam;
 
+#ifdef TARGET_PC
+typedef union Color8007 { u32 value; struct { u32 rgb:24; u32 alpha:8; } bits; } Color8007; /* PC: LE bit-field order, 'alpha' stays bits 24-31 of value */
+#else
 typedef union Color8007 { u32 value; struct { u32 alpha:8; u32 rgb:24; } bits; } Color8007;
+#endif
 
 typedef union { u64 v; struct { s32 hi, lo; } i; } ScriptWord79;
 
@@ -255,13 +259,13 @@ typedef struct MrsPlaneEx {
 static inline void SetScale8007(MrsPlaneEx *arg0, f32 xy, f32 z) {
     TSetScale8007_p *p;
 
-    p = arg0->fC0;
+    p = PC_CAST(TSetScale8007_p *) arg0->fC0;
     p->fBC = xy;
     p->fF0 = (s32) (p->fF0 | 0x80000000);
-    p = arg0->fC0;
+    p = PC_CAST(TSetScale8007_p *) arg0->fC0;
     p->fC0 = xy;
     p->fF0 = (s32) (p->fF0 | 0x80000000);
-    p = arg0->fC0;
+    p = PC_CAST(TSetScale8007_p *) arg0->fC0;
     p->fA0 = z;
     p->fF0 = (s32) (p->fF0 | 0x80000000);
 }
@@ -274,7 +278,7 @@ static inline void *GetBlendSource8007(MrsPlaneEx *arg0) {
     if (arg0->fB4 != NULL) {
         return arg0->fB4;
     }
-    temp = arg0->f214;
+    temp = PC_CAST(T_MrsPlane_DisableScale_arg0 *) arg0->f214;
     if (temp != NULL && ((u32)arg0->f9C) == 1) {
         return temp->f9C;
     }
@@ -302,7 +306,7 @@ void *MrsPlane_ctor(MrsPlaneEx *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, 
         var_r0 = 2;
     }
     arg0->fA4 = var_r0;
-    temp_r4 = arg0->fC0;
+    temp_r4 = PC_CAST(T80079480_temp_r4 *) arg0->fC0;
     temp_r4->fAC = 320.0f;
     temp_r4->fF0 = (s32) (temp_r4->fF0 | 0x80000000);
     return arg0;
@@ -382,23 +386,27 @@ void *MrsPlane_ctor(MrsPlaneEx *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, 
 typedef struct GnuPartsEx { GnuPartsEx_MEMBERS } GnuPartsEx;
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 typedef struct Cmd80079480 { u32 id; u8 *name; PtmfConst pmf; } Cmd80079480;
-extern const Cmd80079480 MrsPlane_CommandTable[11];
+extern SWV_DATA_CONST Cmd80079480 MrsPlane_CommandTable[11];
 void MrsPlane_Init(MrsPlaneEx *arg0) {
 s32 GnkNew(M2C_UNK);
 void MrsPlane_SetBlend(MrsPlaneEx *,s32);
 void *GnuParts_ctor(void *);
+#ifdef TARGET_PC
+void GnuParts_SetParent(void *, void *);
+#else
 M2C_UNK GnuParts_SetParent();
+#endif
 void MrsUnit_AddCommandTable(void *,void *);
 GnuPartsEx *p;
 arg0->fA0=0;
 p=(GnuPartsEx *)GnkNew(0x110);
-if(p) p=GnuParts_ctor(p);
+if(p) p=PC_CAST(GnuPartsEx *) GnuParts_ctor(p);
 arg0->fB8=(GnuParts *)p;
 p=(GnuPartsEx *)GnkNew(0x110);
-if(p) p=GnuParts_ctor(p);
+if(p) p=PC_CAST(GnuPartsEx *) GnuParts_ctor(p);
 arg0->fBC=p;
 p=(GnuPartsEx *)GnkNew(0x110);
-if(p) p=GnuParts_ctor(p);
+if(p) p=PC_CAST(GnuPartsEx *) GnuParts_ctor(p);
 arg0->fC0=p;
 GnuParts_SetParent(arg0->fB8,arg0->fBC);
 GnuParts_SetParent(arg0->fC0,arg0->fB8);
@@ -449,11 +457,11 @@ GnkTaskV *p;
 if(arg0){
 arg0->f10=MrsPlane_vtbl;
 ((void (*)(void *))MrsPlane_Release)(arg0);
-p=((GnkTaskV *)arg0->fC0);if(p){delete p;arg0->fC0=0;}
-p=((GnkTaskV *)arg0->fB8);if(p){delete p;arg0->fB8=0;}
-p=((GnkTaskV *)arg0->fBC);if(p){delete p;arg0->fBC=0;}
-p=((GnkTaskV *)arg0->fB4);if(p){delete p;arg0->fB4=0;}
-p=((GnkTaskV *)arg0->f228);if(p){delete p;arg0->f228=0;}
+p=((GnkTaskV *)arg0->fC0);if(p){SWV_VDELETE(p);arg0->fC0=0;}
+p=((GnkTaskV *)arg0->fB8);if(p){SWV_VDELETE(p);arg0->fB8=0;}
+p=((GnkTaskV *)arg0->fBC);if(p){SWV_VDELETE(p);arg0->fBC=0;}
+p=((GnkTaskV *)arg0->fB4);if(p){SWV_VDELETE(p);arg0->fB4=0;}
+p=((GnkTaskV *)arg0->f228);if(p){SWV_VDELETE(p);arg0->f228=0;}
 MrsUnit_dtor(arg0,0);
 if(arg1>0)GnkTask_Delete(arg0);
 }
@@ -484,8 +492,8 @@ extern "C" void MrsPlane_Release(MrsPlaneEx *arg0) {
  void *obj;
  node=((GnkTaskV *)arg0->f218);
  if(node != NULL) {node->m803ABC68(); arg0->f218=0;}
- if(arg0->f220!=NULL) {delete ((GnkTaskV *)arg0->f220); arg0->f220=NULL;}
- if(arg0->f224!=NULL) {delete ((GnkTaskV *)arg0->f224); arg0->f224=NULL;}
+ if(arg0->f220!=NULL) {SWV_VDELETE(((GnkTaskV *)arg0->f220)); arg0->f220=NULL;}
+ if(arg0->f224!=NULL) {SWV_VDELETE(((GnkTaskV *)arg0->f224)); arg0->f224=NULL;}
  item=(Node8007 *)arg0->fC4;
  while(item!=NULL) {next=item->fB0; if(item!=NULL) item->m800074F8(); item=next;}
  arg0->fC4=NULL;
@@ -515,7 +523,7 @@ void MrsPlane_Phase2Pre(MrsPlaneEx *arg0) {
     GnuPartsEx *temp_r3_2;
     T_MrsPlane_DisableScale_arg0 *temp_r4;
 
-    temp_r4 = arg0->f214;
+    temp_r4 = PC_CAST(T_MrsPlane_DisableScale_arg0 *) arg0->f214;
     if (temp_r4 != NULL) {
         if (temp_r4->f4 & 0x80) {
             temp_r3 = (GnuPartsEx *)arg0->f228;
@@ -544,7 +552,7 @@ void MrsPlane_Phase3Pre(MrsPlaneEx *arg0) {
 M2C_UNK MrsPlane_GetFirstLayer(MrsPlaneEx *arg0, s32 arg1) {
     T80079A30_var_r3 *node;
 
-    for (node = arg0->fC4; node != NULL; node = ((void *)node->fB0)) {
+    for (node = PC_CAST(T80079A30_var_r3 *) arg0->fC4; node != NULL; node = PC_CAST(T80079A30_var_r3 *) ((void *)node->fB0)) {
         if (arg1 == -1 || arg1 == node->fA0) {
             return (M2C_UNK)node;
         }
@@ -566,14 +574,22 @@ s32 MrsPlane_GetNextLayer(MrsPlaneEx *arg0, MrsPlaneEx *arg1, s32 arg2) {
 void MrsPlane_SetPalette(MrsPlaneEx *arg0, s32 arg1) {
     s32 GnkNew(M2C_UNK);
     void MrsPlane_ApplyPalette(MrsPlaneEx *);
+#ifdef TARGET_PC
+    void MrsPalette_ctor(void *); /* PC: defined void; mwcc read r3, which still held 'this' */
+#else
     s32 MrsPalette_ctor();
+#endif
     M2C_UNK MrsPalette_Setup(s32, s32);
     s32 var_r3;
 
     if ((s32) arg0->fB4_1 == 0) {
         var_r3 = GnkNew(0x334);
         if (var_r3 != 0) {
+#ifdef TARGET_PC
+            MrsPalette_ctor((void *) var_r3); /* PC: r3 = GnkNew result; var_r3 unchanged */
+#else
             var_r3 = MrsPalette_ctor();
+#endif
         }
         arg0->fB4_1 = var_r3;
     }
@@ -587,7 +603,7 @@ extern "C" void MrsPlane_ResetPalette(MrsPlaneEx *arg0) {
 
     owned = ((GnkTaskV *)arg0->fB4);
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->fB4 = NULL;
     }
     MrsPlane_ApplyPalette(arg0);
@@ -633,7 +649,7 @@ s32 MrsPlane_GetDrawRect(T_MrsPlane_GetDrawRect_arg0 *arg0, f32 *arg1, f32 *arg2
     if (temp_r0 == 0) {
         return 0;
     }
-    temp_r7 = (void *) (temp_r0 + 0xA0);
+    temp_r7 = PC_CAST(T_MrsPlane_GetDrawRect_temp_r7 *) (void *) (temp_r0 + 0xA0);
     if (temp_r7 == NULL) {
         return 0;
     }
@@ -658,12 +674,12 @@ extern "C" void fn_80079CF0(MrsPlaneEx *arg0) {
 
     owned = ((GnkTaskV *)arg0->f220);
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->f220 = NULL;
     }
     owned = ((GnkTaskV *)arg0->f224);
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->f224 = NULL;
     }
 }
@@ -741,8 +757,8 @@ void MrsPlane_stop(void *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    MrsPlane_Release(arg0);
-    MrsPlane_Clear(arg0);
+    MrsPlane_Release(PC_CAST(MrsPlaneEx *) arg0);
+    MrsPlane_Clear(PC_CAST(MrsPlaneEx *) arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
 }
@@ -756,7 +772,11 @@ void MrsPlane_loadhsl(MrsPlaneEx *arg0) {
     u64 IzHslNode_GetNext(void *);
     u64 IzHslNode_GetNextNamed(void *, void *);
     s32 GnkNew(M2C_UNK);
+#ifdef TARGET_PC
+    void MrsPalette_ctor(void *);
+#else
     s32 MrsPalette_ctor();
+#endif
     void MrsPalette_LoadHsl(void *, void *);
     void MrsLoadPartsHsl(void *, void *);
     void MrsUnit_SetResult(void *, s32 *);
@@ -827,7 +847,11 @@ void MrsPlane_loadhsl(MrsPlaneEx *arg0) {
             if (arg0->fB4 == 0) {
                 obj = GnkNew(0x334);
                 if (obj != 0) {
+#ifdef TARGET_PC
+                    MrsPalette_ctor((void *) obj); /* PC: void ctor, r3 still == obj */
+#else
                     obj = MrsPalette_ctor(obj);
+#endif
                 }
                 arg0->fB4 = (void *)obj;
             }
@@ -934,7 +958,7 @@ void MrsPlane_face(MrsPlaneEx *arg0) {
     }
     switch (arg0->f58) {
     case 0: {
-        MrsPlaneEx *item = (void *) MrsPlane_GetFirstLayer(arg0, -1);
+        MrsPlaneEx *item = PC_CAST(MrsPlaneEx *) (void *) MrsPlane_GetFirstLayer(arg0, -1);
         while (item != NULL) {
             sp1C = e;
             sp20 = d;
@@ -945,7 +969,7 @@ void MrsPlane_face(MrsPlaneEx *arg0) {
             sp34 = 0;
             sp38 = 2;
             MrsUnit_PostCommandWait8(arg0, item, 0x10B1000, &sp38, &sp34, &sp30, &sp2C, &sp28, &sp24, &sp20, &sp1C);
-            item = (void *) MrsPlane_GetNextLayer(arg0, item, -1);
+            item = PC_CAST(MrsPlaneEx *) (void *) MrsPlane_GetNextLayer(arg0, item, -1);
         }
         arg0->f58 += 1;
         break;
@@ -1061,11 +1085,11 @@ void MrsPlane_load(MrsPlaneEx *arg0) {
             arg0->f9C = arg0->f40;
         }
         MrsPlane_Release(arg0);
-        p = ((void *)arg0->fBC);
+        p = PC_CAST(HyPalette *) ((void *)arg0->fBC);
         arg0->f4 |= 0x40;
         p->fF0 &= 0xFFFF7FFF;
         value = MrsPartsMgr_Acquire(mgr, arg0->f94, arg0->f98, arg0->f9C);
-        arg0->fC8 = value;
+        arg0->fC8 = PC_CAST(T_MrsPlane_load_value *) value;
         sp34 = arg0->fCC;
         sp38 = arg0->f20C;
         MrsUnit_PostCommandWait2(arg0, value, 0x01071000, &sp38, (s32 *) &sp34);
@@ -1080,15 +1104,15 @@ void MrsPlane_load(MrsPlaneEx *arg0) {
             if (n > 0) {
                 p = (HyPalette *) GnkNew(0x40);
                 if (p != NULL) {
-                    p = HyPalette_ctor(p, (u8) sub->f28, n, v128);
+                    p = PC_CAST(HyPalette *) HyPalette_ctor(p, (u8) sub->f28, n, v128);
                 }
                 arg0->f218 = (MrsPlaneEx_f218 *)p;
                 MrsPlane_ApplyPalette(arg0);
             }
             if (arg0->fC8->fD0 != 0) {
-                sub = GnkTask_New(0xC0);
+                sub = PC_CAST(MrsBody *) GnkTask_New(0xC0);
                 if (sub != NULL) {
-                    sub = MrsBody_ctor(sub, arg0);
+                    sub = PC_CAST(MrsBody *) MrsBody_ctor(sub, arg0);
                 }
                 MrsPlane_AddLayer(arg0, sub);
                 sp2C = arg0->f218;
@@ -1167,7 +1191,11 @@ void MrsPlane_load(MrsPlaneEx *arg0) {
         arg0->fA4 = (s8) arg0->fA4;
         arg0->fAC = (s16) arg0->fAC;
         arg0->f20C = 0;
+#ifdef TARGET_PC
+        arg0->f4 |= 0x8000; /* PC: big-endian bit-field 'done' (bit 15 from LSB) */
+#else
         ((struct { u32 pad : 16; u32 done : 1; u32 rest : 15; } *) (&arg0->f4))->done = 1;
+#endif
         sp8 = 0;
         MrsUnit_SetResult(arg0, &sp8);
         break;
@@ -1298,7 +1326,7 @@ spC=2;sp10=3;MrsUnit_PostCommandWait2(arg0,node,0x010B1000,&sp10,&spC);
 }
 arg0->f210=duration;++arg0->f58;break;
 case 1:
-p=((void *)arg0->fBC);p->fF0|=0x8000;
+p=PC_CAST(MrsLayerEx *) ((void *)arg0->fBC);p->fF0|=0x8000;
 delta=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 arg0->f210-=delta*MrsGetFadeSpeed();
 if(arg0->f210<0.0f)arg0->f210=0.0f;
@@ -1315,7 +1343,7 @@ case 2:other=1.0f;alpha=arg0->f210/duration;break;
 }
 for(node=(MrsLayerEx *)MrsPlane_GetFirstLayer(arg0,-1);node;node=(MrsLayerEx *)MrsPlane_GetNextLayer(arg0,(MrsPlaneEx *)node,-1)){
 if(MrsLayer_GetBlend(node)<=2U){
-p=node->fA8;
+p=PC_CAST(MrsLayerEx *) node->fA8;
 first.value=(s32)(255.0f*other)<<24;first.value|=p->f74&0xFFFFFF;p->f74=first.value;
 color.value=p->f78&0xFFFFFF;
 color.bits.alpha=(s32)(255.0f*other);
@@ -1327,7 +1355,7 @@ color.value=p->f80&0xFFFFFF;
 color.bits.alpha=(s32)(255.0f*other);
 p->f80=color.value;
 }else{
-p=node->fA8;
+p=PC_CAST(MrsLayerEx *) node->fA8;
 first.value=(s32)(255.0f*alpha)<<24;first.value|=p->f74&0xFFFFFF;p->f74=first.value;
 color.value=p->f78&0xFFFFFF;
 color.bits.alpha=(s32)(255.0f*alpha);
@@ -1344,7 +1372,7 @@ if(!(arg0->f210>0.0f))++arg0->f58;
 break;
 case 2:
 for(node=(MrsLayerEx *)MrsPlane_GetFirstLayer(arg0,-1);node;node=(MrsLayerEx *)MrsPlane_GetNextLayer(arg0,(MrsPlaneEx *)node,-1)){
-p=node->fA8;
+p=PC_CAST(MrsLayerEx *) node->fA8;
 p->f74=(p->f74&0xFFFFFF)|0xFF000000;
 p->f78=(p->f78&0xFFFFFF)|0xFF000000;
 p->f7C=(void *)((((u32)p->f7C)&0xFFFFFF)|0xFF000000);
@@ -1388,11 +1416,19 @@ void MrsPlane_SetEye(MrsPlaneEx *arg0, s32 arg1, s32 arg2) {
 }
 
 void MrsPlane_AddLayer(MrsPlaneEx *arg0, void *arg1) {
-    T_MrsPlane_AddLayer_arg1 *node = arg1;
+    T_MrsPlane_AddLayer_arg1 *node = PC_CAST(T_MrsPlane_AddLayer_arg1 *) arg1;
+#ifdef TARGET_PC
+    void GnuParts_SetParent(void *, void *);
+#else
     M2C_UNK GnuParts_SetParent();
+#endif
     node->fB0 = arg0->fC4;
     arg0->fC4 = node;
+#ifdef TARGET_PC
+    GnuParts_SetParent((void *) node->fA8, arg0->fC0); /* PC: 3rd arg was ignored by the callee */
+#else
     GnuParts_SetParent(node->fA8, arg0->fC0, arg0);
+#endif
 }
 
 #pragma cplusplus on
@@ -1470,7 +1506,7 @@ extern u8 lbl_8056F0D4[];
 extern u8 lbl_8056F0DC[];
 /* MrsPlane_CommandTable: command table {id, name, member function} passed to MrsUnit_AddCommandTable; the PTMFs are filled by the
    static initialiser MrsPlane_SInit (const: the game writes the PTMFs through a cast) */
-__declspec(section ".data") extern const Cmd80079480 MrsPlane_CommandTable[11] = {
+__declspec(section ".data") extern SWV_DATA_CONST Cmd80079480 MrsPlane_CommandTable[11] = {
     { 0x00000001, lbl_8056F098, { 0, 0, 0 } },
     { 0x00000002, lbl_8056F0A0, { 0, 0, 0 } },
     { 0x00000003, lbl_8056F0A8, { 0, 0, 0 } },

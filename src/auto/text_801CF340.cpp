@@ -264,7 +264,11 @@ else if(state==4)goto state4;
 return;
 fail:
 arg0->f48=-1;
+#ifdef TARGET_PC
+((void (*)(void*, void *))AdvCameraIf_Release)(arg0, 0); /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
 ((void (*)(void*))AdvCameraIf_Release)(arg0);
+#endif
 arg0->f4=(arg0->f4&0x7fffffff)|0x40000000;
 arg0->f18|=0x0ef08000;
 return;
@@ -499,7 +503,11 @@ void AdvCameraIf_DrawCallback(T_AdvCameraIf_DrawOverlay_arg1 *arg0, S801CFFEC *a
 M2C_UNK AdvCameraIf_DrawOverlay(S801CFFEC *arg0,T_AdvCameraIf_DrawOverlay_arg1 *arg1);
 
 M2C_UNK AdvCameraIf_DrawOverlay(S801CFFEC *arg0,T_AdvCameraIf_DrawOverlay_arg1 *arg1) {
+#ifdef TARGET_PC
+s32 __cvt_fp2unsigned(f64);
+#else
 s32 __cvt_fp2unsigned(f32);
+#endif
 void HyDrawColorStripProj(void *,s32,s32);
 
 DrawQuad v;

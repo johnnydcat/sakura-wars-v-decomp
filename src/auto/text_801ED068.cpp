@@ -149,6 +149,23 @@ typedef struct { f32 x,y,z; u32 color; } DebugVertexED;
 
 struct VChild {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VChild; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_VChild, 0x8, void (*)(void *))((void *)this); }
+    void v1() { return SWV_VFN(swv_vt_VChild, 0xC, void (*)(void *))((void *)this); }
+    void v2() { return SWV_VFN(swv_vt_VChild, 0x10, void (*)(void *))((void *)this); }
+    void v3() { return SWV_VFN(swv_vt_VChild, 0x14, void (*)(void *))((void *)this); }
+    void v4() { return SWV_VFN(swv_vt_VChild, 0x18, void (*)(void *))((void *)this); }
+    void v5() { return SWV_VFN(swv_vt_VChild, 0x1C, void (*)(void *))((void *)this); }
+    void v6() { return SWV_VFN(swv_vt_VChild, 0x20, void (*)(void *))((void *)this); }
+    void v7() { return SWV_VFN(swv_vt_VChild, 0x24, void (*)(void *))((void *)this); }
+    void v8() { return SWV_VFN(swv_vt_VChild, 0x28, void (*)(void *))((void *)this); }
+    void v9() { return SWV_VFN(swv_vt_VChild, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_VChild, 0x30, void (*)(void *))((void *)this); }
+    void destroy() { return SWV_VFN(swv_vt_VChild, 0x34, void (*)(void *))((void *)this); }
+    void v12() { return SWV_VFN(swv_vt_VChild, 0x38, void (*)(void *))((void *)this); }
+    u64 get() { return SWV_VFN(swv_vt_VChild, 0x3C, u64 (*)(void *))((void *)this); }
+#else
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -163,6 +180,7 @@ struct VChild {
     virtual void destroy();
     virtual void v12();
     virtual u64 get();
+#endif
 };
 VChild *GnkDebugMenuBase_FindById(void *, s32);
 s32 GnuValue_GetInt(u64 *);
@@ -299,8 +317,8 @@ void AmvDebug_Phase1Pre(AmvDebug *arg0) {
         ((arg0->f34)->f38)->f28 = 0;
         return;
     }
-    if ((gGnkPads[1]->f4C & 0x400000) &&
-        (gGnkPads[1]->f54 & 0x400)) {
+    if ((SWV_U64_LO(gGnkPads[1]->f4C) & 0x400000) &&
+        (SWV_U64_LO(gGnkPads[1]->f54) & 0x400)) {
         ((arg0->f34)->f38)->f48 =
             !(arg0->f34)->f38_v->f48; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         ((arg0->f34)->f38)->f4C =

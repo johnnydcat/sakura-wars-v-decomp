@@ -41,7 +41,7 @@ extern void *LdPhotoViewer_vtbl[];
 
 void IzFree(void *, s32);
 
-static inline u32 Swap32_B071C(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
+static inline u32 Swap32_B071C(u32 x) { return SWV_SWAP32(x, (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))); }
 
 s32 MrsGetUnit(s32);
 
@@ -55,6 +55,16 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct VMotion {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VMotion; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VMotion, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VMotion, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VMotion, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VMotion, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_VMotion, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VMotion, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VMotion, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -62,11 +72,20 @@ struct VMotion {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg1);
+#endif
 };
 
+#ifdef TARGET_PC
+M2C_UNK IzMtx_Identity(void *);
+#else
 M2C_UNK IzMtx_Identity();
+#endif
 
+#ifdef TARGET_PC
+s32 MrsPad_IsTrigger(u64);
+#else
 s32 MrsPad_IsTrigger(s32, s32);
+#endif
 
 M2C_UNK GnkTagErrorf(s32, void *, ...);
 M2C_UNK MrsUnit_dtor(void *, s32);
@@ -136,7 +155,11 @@ s32 GnuWipeManager_IsBusy(void *arg0);
 
 s32 GnuWipeManager_Get(void);
 
+#ifdef TARGET_PC
+void *LdPhotoViewer_ctor(LdPhotoViewer *arg0, s32 arg1) {
+#else
 void *LdPhotoViewer_ctor(LdPhotoViewer *arg0) {
+#endif
     M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
     M2C_UNK GnuTextParts_ctor(void *);
     M2C_UNK GnuTextBuf_ctor(void *, s32, s32);
@@ -144,7 +167,11 @@ void *LdPhotoViewer_ctor(LdPhotoViewer *arg0) {
 
     s32 zero;
 
+#ifdef TARGET_PC
+    LdViewerBase_ctor(arg0, arg1); /* r4 passed through per asm */
+#else
     ((M2C_UNK (*)(void *))LdViewerBase_ctor)(arg0);
+#endif
     arg0->f10 = ((u8 *)LdPhotoViewer_vtbl);
     GnuTextParts_ctor(&arg0->fA4);
     GnuTextBuf_ctor(&arg0->f1B8, 1, 1);
@@ -170,7 +197,7 @@ GnkTaskV *q;
 if(arg0) {
 p=((GnkTaskV *)arg0->f9C);
 arg0->f10=((u8 *)LdPhotoViewer_vtbl);
-if(p) {delete p; arg0->f9C=0;}
+if(p) {SWV_VDELETE(p); arg0->f9C=0;}
 q=((GnkTaskV *)arg0->f98);
 if(q) {q->m800074F8(); arg0->f98=0;}
 q=((GnkTaskV *)arg0->f94);
@@ -195,13 +222,21 @@ void LdPhotoViewer_Phase3Pre(LdPhotoViewer *arg0) {
     M2C_UNK GnuEnvChange_dtor(void *, s32);
     M2C_UNK GnuTextBuf_Draw(void *);
     M2C_UNK HyEnv_GetMatrix(void *);
+#ifdef TARGET_PC
+    M2C_UNK IzMtx_Identity(void *);
+#else
     M2C_UNK IzMtx_Identity();
+#endif
     extern void *gHyCurrentEnv;
     u8 sp8[0x20];
 
     GnuEnvChange_ctor(sp8, 3, 0x64, 1, 1);
+#ifdef TARGET_PC
+    IzMtx_Identity((void *)HyEnv_GetMatrix(gHyCurrentEnv)); /* PC: r3 = HyEnv_GetMatrix() result */
+#else
     HyEnv_GetMatrix(gHyCurrentEnv);
     IzMtx_Identity();
+#endif
     if (arg0->f4 & 0x4000) {
         GnuTextBuf_Draw(&arg0->f1B8);
     }
@@ -228,7 +263,7 @@ if(value==0){
 p=(T_LdPhotoViewer_SetPhotoTextures_p *)arg0->f258;
 if(p->f4&0x20000000)value=p->f3C;else value=0;
 }
-AbkData_SetResource(handle,value,0x48544558,i,0,0);
+AbkData_SetResource(handle,value,SWV_FOURCC(0x48544558),i,0,0);
 }
 }
 
@@ -435,7 +470,11 @@ typedef struct Obj803F7620_f9C {
     union { VMotion * f120; void * f120_pvoid; s32 f120_s32; };
 } Obj803F7620_f9C;
 void LdPhotoViewer_CmdExecute(LdPhotoViewer *arg0) {
+#ifdef TARGET_PC
+    s32 MrsPad_IsTrigger(u64);
+#else
     s32 MrsPad_IsTrigger(s32, s32);
+#endif
     M2C_UNK AdvCameraPicture_ReleasePhoto(s32, M2C_UNK, s32);
             
     s32 count;
@@ -490,7 +529,11 @@ void LdPhotoViewer_CmdExecute(LdPhotoViewer *arg0) {
                 goto state20;
             }
         }
+#ifdef TARGET_PC
+        if (MrsPad_IsTrigger(0x200020ULL) != 0) {
+#else
         if (MrsPad_IsTrigger(0, 0x200020) != 0) {
+#endif
             SysRequestAdvSE(2, 0, 0);
             goto state50;
         }
@@ -624,7 +667,7 @@ void LdPhotoViewer_CmdExecute(LdPhotoViewer *arg0) {
         }
         GnuWipeManager_SetVisible((void *)GnuWipeManager_Get(), 1);
         if (arg0->f9C != NULL) {
-            delete ((GnkTaskV *)arg0->f9C);
+            SWV_VDELETE(((GnkTaskV *)arg0->f9C));
             arg0->f9C = 0;
         }
         AdvCameraPicture_ReleasePhoto(arg0->f25C, 0, -1);

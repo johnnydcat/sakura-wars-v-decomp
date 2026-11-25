@@ -129,7 +129,7 @@ void *IzHeapArea_Check(s32 *arg0, s32 arg1) {
     M2C_UNK IzWarning(const void *, ...);
     extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
 
-    if (arg0 == NULL || *arg0 != 0x42485A49) {
+    if (arg0 == NULL || *arg0 != SWV_FOURCC(0x42485A49)) {
         IzWarning(lbl_803DA3E8.s0, arg1);
         return NULL;
     }
@@ -144,7 +144,7 @@ hdr=sizeof(HeapArea8037); rem=(u32)((u8*)heap+sizeof(HeapArea8037))%align;
 if(rem)hdr=align-rem+sizeof(HeapArea8037);
 if(size<=hdr){IzError(lbl_803DA3E8.s30,name);return 0;}
 blk=(BlockHead8037*)((u8*)heap+hdr)-1;
-heap->magic=0x42485A49;
+heap->magic= SWV_FOURCC(0x42485A49);
 heap->flags=12;
 heap->self=heap;
 heap->size=size;
@@ -332,7 +332,7 @@ M2C_UNK IzHeapBlock_AddRef(V_fn_8037DAC4_arg0 *arg0, s32 arg1) {
     extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
     u32 count;
 
-    if (arg0 == NULL || (arg0[-1].f0 != 0x80485A49 && arg0[-1].f0 != IzFourCC(0x21555345))) {
+    if (arg0 == NULL || (arg0[-1].f0 != 0x80485A49 && arg0[-1].f0 != IzFourCC(SWV_FOURCC(0x21555345)))) {
         IzWarning(lbl_803DA3E8.s7E, arg1);
         return 0;
     }
@@ -350,7 +350,7 @@ s32 IzHeapBlock_GetSize(V_fn_8037DB84_arg0 *arg0, s32 arg1) {
     u32 IzFourCC(u32);
     extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
 
-    if (arg0 == NULL || ((arg0[-1].f0 & 0xFFFFFF) != 0x485A49 && arg0[-1].f0 != IzFourCC(0x21555345))) {
+    if (arg0 == NULL || ((arg0[-1].f0 & 0xFFFFFF) != 0x485A49 && arg0[-1].f0 != IzFourCC(SWV_FOURCC(0x21555345)))) {
         IzWarning(lbl_803DA3E8.s7E, arg1);
         return 0;
     }
@@ -362,7 +362,7 @@ s32 IzHeapBlock_GetTag(V_fn_8037DC10_arg0 *arg0, s32 arg1) {
     u32 IzFourCC(u32);
     extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
 
-    if (arg0 == NULL || (arg0[-1].f0 != 0x80485A49 && arg0[-1].f0 != IzFourCC(0x21555345))) {
+    if (arg0 == NULL || (arg0[-1].f0 != 0x80485A49 && arg0[-1].f0 != IzFourCC(SWV_FOURCC(0x21555345)))) {
         IzWarning(lbl_803DA3E8.s7E, arg1);
         return 0;
     }
@@ -380,7 +380,7 @@ s32 IzHeapBlock_GetRefCount(V_fn_8037DC98_arg0 *arg0, s32 arg1) {
     u32 IzFourCC(u32);
     extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
 
-    if (arg0 == 0 || (arg0[-1].f0 != 0x80485A49 && arg0[-1].f0 != IzFourCC(0x21555345))) {
+    if (arg0 == 0 || (arg0[-1].f0 != 0x80485A49 && arg0[-1].f0 != IzFourCC(SWV_FOURCC(0x21555345)))) {
         IzWarning(lbl_803DA3E8.s7E, arg1);
         return 0;
     }
@@ -437,10 +437,18 @@ M2C_UNK IzHeapArea_GetInfo(s32 arg0, T_fn_8037DD20_arg1 *arg1, s32 arg2) {
 }
 
 s32 IzHeapArea_GetSize(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void *IzHeapArea_Check(s32 *, s32);
+#else
     void *IzHeapArea_Check();
+#endif
     T_fn_8037D63C_block *temp_r3;
 
+#ifdef TARGET_PC
+    temp_r3 = PC_CAST(T_fn_8037D63C_block *) IzHeapArea_Check((s32 *)arg0, arg1);
+#else
     temp_r3 = IzHeapArea_Check();
+#endif
     if (temp_r3 == NULL) {
         return 0;
     }
@@ -448,10 +456,18 @@ s32 IzHeapArea_GetSize(s32 arg0, s32 arg1) {
 }
 
 s32 IzHeapArea_GetAlign(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void *IzHeapArea_Check(s32 *, s32);
+#else
     void *IzHeapArea_Check();
+#endif
     T_fn_8037D63C_block *temp_r3;
 
+#ifdef TARGET_PC
+    temp_r3 = PC_CAST(T_fn_8037D63C_block *) IzHeapArea_Check((s32 *)arg0, arg1);
+#else
     temp_r3 = IzHeapArea_Check();
+#endif
     if (temp_r3 == NULL) {
         return 0;
     }
@@ -459,10 +475,18 @@ s32 IzHeapArea_GetAlign(s32 arg0, s32 arg1) {
 }
 
 s32 IzHeapArea_GetFirstBlock(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void *IzHeapArea_Check(s32 *, s32);
+#else
     void *IzHeapArea_Check();
+#endif
     T_fn_8037D63C_block *node;
 
+#ifdef TARGET_PC
+    node = PC_CAST(T_fn_8037D63C_block *) IzHeapArea_Check((s32 *)arg0, arg1);
+#else
     node = IzHeapArea_Check();
+#endif
     if (node == NULL) {
         return 0;
     }
@@ -482,7 +506,7 @@ s32 IzHeapBlock_GetNext(T_fn_8037DE9C_arg0 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         temp_r31 = arg0[-1].f0;
-        if (temp_r31 == IzFourCC(0x21555345)) {
+        if (temp_r31 == IzFourCC(SWV_FOURCC(0x21555345))) {
             return 0;
         }
         if ((temp_r31 & 0xFFFFFF) == 0x485A49) {
@@ -532,7 +556,7 @@ void *IzSysAlloc(s32 arg0, s32 arg1, s32 arg2) {
     {
     V_fn_8037DF48_var_r30 *blk = (V_fn_8037DF48_var_r30 *)var_r30 - 1;
     blk->f4 = arg2;
-    blk->f0 = IzFourCC(0x21555345);
+    blk->f0 = IzFourCC(SWV_FOURCC(0x21555345));
     blk->f18 = 0;
     blk->f1C = arg0;
     blk->f10 = temp_r3;
@@ -571,7 +595,7 @@ void IzSysFree(V_fn_8037DFEC_arg0 *arg0, s32 arg1) {
         IzHeapArea_Free((void *)arg0, arg1);
         return;
     }
-    if (arg0[-1].f0 != IzFourCC(0x21555345)) {
+    if (arg0[-1].f0 != IzFourCC(SWV_FOURCC(0x21555345))) {
 error:
         IzError(lbl_803DA3E8.s66, arg1);
         return;
@@ -580,7 +604,7 @@ error:
         arg0[-1].f28--;
         return;
     }
-    arg0[-1].f0 = IzFourCC(0x46524545);
+    arg0[-1].f0 = IzFourCC(SWV_FOURCC(0x46524545));
     GnkFree(arg0[-1].f10);
 }
 

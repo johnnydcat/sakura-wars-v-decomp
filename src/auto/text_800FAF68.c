@@ -166,8 +166,13 @@ M2C_UNK SlgUnit_Kill(s32);
 extern T_lbl_8056FF88 *gSlgMain;
 
 typedef union Vec4IF_800FAF68 { s32 i[4]; f32 f[4]; } Vec4IF_800FAF68;
+#ifdef TARGET_PC
+void *SlgUnitGaran_ctor(SlgUnitGaran *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+    M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 void *SlgUnitGaran_ctor(SlgUnitGaran *arg0) {
     M2C_UNK SlgUnit_ctor();
+#endif
     s32 fn_801B2D98(s32, s32, s32);
     s32 HyObject_SetNodeOverride(s32, s32, s32, s32);
     M2C_UNK IzMtx_CopyTranslate(void *, void *, void *);
@@ -184,7 +189,11 @@ void *SlgUnitGaran_ctor(SlgUnitGaran *arg0) {
     s32 zero;
     s32 one;
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through per asm */
+#else
     SlgUnit_ctor(arg0);
+#endif
     zero = 0;
     one = 1;
     x = 0.0f;
@@ -270,7 +279,11 @@ void SlgUnitGaran_Kill(s32 arg0) {
 s32 SlgUnitGaran_CreateState(SlgUnitGaran *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern T_lbl_8056FFBC *gSlgWork;
     void *GnkTask_New(s32);
+#ifdef TARGET_PC
+    void *SlgUnitGaranStateAtkNormal_ctor(SlgUnitGaranStateAtkNormal *, void *, s32, s32, s32);
+#else
     void *SlgUnitGaranStateAtkNormal_ctor(SlgUnitGaranStateAtkNormal *);
+#endif
     u32 SlgUnit_RemapResId(void *, s32);
     M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
@@ -522,10 +535,17 @@ void fn_800FB8F8(SlgUnitGaran *arg0) {
     arg0->f4E4 = zero;
 }
 
+#ifdef TARGET_PC
+void * SlgUnitGaranStateAtkNormal_ctor(SlgUnitGaranStateAtkNormal *arg0, void *owner, s32 arg2, s32 arg3, s32 arg4);
+void *SlgUnitGaranStateAtkNormal_ctor(SlgUnitGaranStateAtkNormal *arg0, void *owner, s32 arg2, s32 arg3, s32 arg4) { /* PC: ctor args forwarded */
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, void *, s32, s32, s32);
+    SlgUnitStateAtkNormal_ctor(arg0, owner, arg2, arg3, arg4); /* PC: r3-r7 passed through per asm */
+#else
 void * SlgUnitGaranStateAtkNormal_ctor(SlgUnitGaranStateAtkNormal *arg0);
 void *SlgUnitGaranStateAtkNormal_ctor(SlgUnitGaranStateAtkNormal *arg0) {
     M2C_UNK SlgUnitStateAtkNormal_ctor();
     SlgUnitStateAtkNormal_ctor();
+#endif
     arg0->f10 = SlgUnitGaranStateAtkNormal_vtbl;
     arg0->f34 = &SlgUnitGaranStateAtkNormal_vtbl[14];
     return arg0;
@@ -608,7 +628,11 @@ void SlgUnitGaranStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
     SlgUnitGaranStateAtkNormal_OnMessage((void *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitGaran1001_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitGaran1001_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitGaran1001_ctor();
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -617,11 +641,18 @@ void SlgUnitGaran1001_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitGaran1001_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitGaran1001_ctor(void *arg0);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
 
 const s32 lbl_803BCA40[];

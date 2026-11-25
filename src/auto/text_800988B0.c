@@ -57,7 +57,7 @@ struct T_MrsTextObj_speed_arg1 { T_MrsTextObj_speed_arg1_MEMBERS };
     u32 f4; \
     u32 f8;
 struct T_MrsTextRes_ctor_arg2 { T_MrsTextRes_ctor_arg2_MEMBERS };
-extern const u32 MrsTextObj_CommandTable[];
+extern SWV_DATA_CONST u32 MrsTextObj_CommandTable[];
 extern u32 MrsTextRes_vtbl[];
 extern u32 MrsTextObj_vtbl[];
 
@@ -71,14 +71,26 @@ typedef struct {
 
 typedef const Msg800988B0 *MsgArg988BE0;
 
+#ifdef TARGET_PC
+Obj800988B0 *MrsTextObj_ctor(Obj800988B0 *arg0, s32 arg1) {
+#else
 Obj800988B0 *MrsTextObj_ctor(Obj800988B0 *arg0) {
+#endif
     MrsTextObj *self = (MrsTextObj *)arg0;
+#ifdef TARGET_PC
+    M2C_UNK MrsResObject_ctor(void *, s32);
+#else
     M2C_UNK MrsResObject_ctor(void *);
+#endif
     M2C_UNK GnuTextParts_ctor(s32);
     M2C_UNK GnuTextBuf_ctor(s32, M2C_UNK, M2C_UNK);
     M2C_UNK GnuTextParts_AddBuf(s32, s32);
 
+#ifdef TARGET_PC
+    MrsResObject_ctor(arg0, arg1);
+#else
     MrsResObject_ctor(arg0);
+#endif
     self->f10 = MrsTextObj_vtbl;
     GnuTextParts_ctor((s32) arg0->sub1C);
     GnuTextBuf_ctor((s32) arg0->sub, 1, 1);
@@ -231,8 +243,8 @@ void *MrsTextRes_ctor(MrsTextRes *arg0, void *arg1, T_MrsTextRes_ctor_arg2 *arg2
     arg0->f10 = MrsTextRes_vtbl;
     b = arg2->f8;
     a = arg2->f4;
-    size = (((a << 24) & 0xFF000000) | ((a << 8) & 0xFF0000) | ((a >> 8) & 0xFF00) | ((a >> 24) & 0xFF))
-         + (((b << 24) & 0xFF000000) | ((b << 8) & 0xFF0000) | ((b >> 8) & 0xFF00) | ((b >> 24) & 0xFF));
+    size = SWV_SWAP32(a, (((a << 24) & 0xFF000000) | ((a << 8) & 0xFF0000) | ((a >> 8) & 0xFF00) | ((a >> 24) & 0xFF)))
+         + SWV_SWAP32(b, (((b << 24) & 0xFF000000) | ((b << 8) & 0xFF0000) | ((b >> 8) & 0xFF00) | ((b >> 24) & 0xFF)));
     mem = GnkNewArray(size);
     arg0->f38 = (s32)(mem);
     if (mem != NULL) {
@@ -303,7 +315,7 @@ extern void IzTask_Kill();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
-__declspec(section ".data") const u32 MrsTextObj_CommandTable[0x32] = { 0x1, (u32)&lbl_80571B10, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_80571B18, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_80571B1C, 0x0, 0x0, 0x0, 0x100, (u32)&lbl_803B8930, 0x0, 0x0, 0x0, 0x101, (u32)&lbl_80571B24, 0x0, 0x0, 0x0, 0x102, (u32)&lbl_80571B2C, 0x0, 0x0, 0x0, 0x103, (u32)&lbl_80571B34, 0x0, 0x0, 0x0, 0x104, (u32)&lbl_80571B3C, 0x0, 0x0, 0x0, 0x105, (u32)&lbl_803B893C, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
+__declspec(section ".data") SWV_DATA_CONST u32 MrsTextObj_CommandTable[0x32] = { 0x1, (u32)&lbl_80571B10, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_80571B18, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_80571B1C, 0x0, 0x0, 0x0, 0x100, (u32)&lbl_803B8930, 0x0, 0x0, 0x0, 0x101, (u32)&lbl_80571B24, 0x0, 0x0, 0x0, 0x102, (u32)&lbl_80571B2C, 0x0, 0x0, 0x0, 0x103, (u32)&lbl_80571B34, 0x0, 0x0, 0x0, 0x104, (u32)&lbl_80571B3C, 0x0, 0x0, 0x0, 0x105, (u32)&lbl_803B893C, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
 __declspec(section ".data") u32 MrsTextRes_vtbl[0x10] = { 0x0, 0x0, (u32)MrsTextRes_dtor, (u32)IzTask_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsTextRes_IsType, 0x0 };
 __declspec(section ".data") u32 MrsTextObj_vtbl[0x4] = { 0x0, 0x0, (u32)MrsTextObj_dtor, (u32)MrsTextObj_GetParts };
 static Ptmf_80098DB0 lbl_803EB238 = { 0x0, 0xFFFFFFFF, (u32)MrsTextObj_init };

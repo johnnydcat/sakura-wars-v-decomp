@@ -55,11 +55,19 @@ static inline f32 FrameStep_801D7708(void) {
 }
 
 void *Obj80407A48_ctor(Obj80407A48 *arg0, void *owner) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2();
+#endif
     void Obj80407A48_Init(Obj80407A48 *arg0);
     void Obj80407A48_SetDefaultConfig(void *);
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, owner); /* PC: r3/r4 forwarded (GnkTask_ctor2 passes r4 on to IzTask_ctor2) */
+#else
     GnkTask_ctor2();
+#endif
     arg0->f10 = Obj80407A48_vtbl;
     ((void (*)(void *, void *))Obj80407A48_Init)(arg0, Obj80407A48_vtbl);
     Obj80407A48_SetDefaultConfig(arg0);
@@ -96,8 +104,8 @@ void Obj80407A48_Release(Obj80407A48 *arg0, void *arg1) {
     GnkTaskV *child = arg0->f34;
 
     if (child != NULL) {
-        delete child;
-        arg0->f34 = (s32)NULL;
+        SWV_VDELETE(child);
+        arg0->f34 = PC_CAST(GnkTaskV *) (s32)NULL;
     }
 }
 

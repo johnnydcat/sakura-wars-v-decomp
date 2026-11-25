@@ -6,7 +6,11 @@
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T_MrsSpriteObj_init_arg0: first parameter of MrsSpriteObj_init */
@@ -80,7 +84,7 @@ struct T_MrsSpriteObj_status_arg1 { T_MrsSpriteObj_status_arg1_MEMBERS };
 #define T_MrsSpriteObj_search_arg0_MEMBERS
 typedef struct { s32 a, b; void *f; } Pmf_98794;
 typedef struct { s32 id; const char *name; Pmf_98794 fn; } Entry_98794;
-extern const Entry_98794 MrsSpriteObj_CommandTable[];
+extern SWV_DATA_CONST Entry_98794 MrsSpriteObj_CommandTable[];
 extern void * MrsSpriteRes_vtbl[];
 extern void * MrsSpriteObj_vtbl[];
 
@@ -88,6 +92,21 @@ struct ObjBase {
     u8 pad[0x10];
 };
 struct Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Obj, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_Obj, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Obj, 0x10, void (*)(void *))((void *)this); }
+    void set(s32 a0) { return SWV_VFN(swv_vt_Obj, 0x14, void (*)(void *, s32))((void *)this, a0); }
+    void slot4() { return SWV_VFN(swv_vt_Obj, 0x18, void (*)(void *))((void *)this); }
+    void slot5() { return SWV_VFN(swv_vt_Obj, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_Obj, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_Obj, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_Obj, 0x28, void (*)(void *))((void *)this); }
+    void slot9() { return SWV_VFN(swv_vt_Obj, 0x2C, void (*)(void *))((void *)this); }
+    void slot10() { return SWV_VFN(swv_vt_Obj, 0x30, void (*)(void *))((void *)this); }
+    void destroy() { return SWV_VFN(swv_vt_Obj, 0x34, void (*)(void *))((void *)this); }
+#else
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -100,6 +119,7 @@ struct Obj : ObjBase {
     virtual void slot9();
     virtual void slot10();
     virtual void destroy();
+#endif
 };
 void *MrsSpriteObj_dtor(MrsSpriteObj *arg0, s32 arg1);
 M2C_UNK GnkDelete(void *);
@@ -109,10 +129,18 @@ void *MrsSpriteRes_dtor(MrsSpriteRes *arg0, s32 arg1);
 M2C_UNK MrsResource_dtor(void *, M2C_UNK);
 M2C_UNK GnkTask_Delete(void *);
 
+#ifdef TARGET_PC
+void *MrsSpriteObj_ctor(MrsSpriteObj *arg0, s32 arg1) {
+#else
 void *MrsSpriteObj_ctor(MrsSpriteObj *arg0) {
+#endif
     M2C_UNK MrsResObject_ctor(void *, s32);
 
+#ifdef TARGET_PC
+    MrsResObject_ctor(arg0, arg1); /* PC: r4 passed through (callers pass 2 args) */
+#else
     ((M2C_UNK (*)(void *))MrsResObject_ctor)(arg0);
+#endif
     arg0->f10 = MrsSpriteObj_vtbl;
     arg0->f18 = (void *)MrsSpriteObj_CommandTable;
     arg0->f1C = 0;
@@ -127,7 +155,7 @@ void *MrsSpriteObj_dtor(MrsSpriteObj *arg0, s32 arg1) {
         child = ((GnkTaskV *)arg0->f1C);
         arg0->f10 = MrsSpriteObj_vtbl;
         if (child != NULL) {
-            delete child;
+            SWV_VDELETE(child);
             arg0->f1C = 0;
         }
         MrsResObject_dtor(arg0, 0);
@@ -148,7 +176,7 @@ s32 MrsSpriteObj_init(T_MrsSpriteObj_init_arg0 *arg0, T_MrsSpriteObj_init_arg1 *
     s32 res;
     GnuSpriteParts *obj;
     if (child != NULL) {
-        delete child;
+        SWV_VDELETE(child);
         arg0->f1C = 0;
     }
     res = arg1->f8->f38;
@@ -379,7 +407,7 @@ void IzTask_Phase4Post(); void IzTask_CanDelete(); void IzTask_Slot30(); void Iz
 
 // The original is a C++ table filled at start-up (pointer-to-member casts): the object is const, so mwcc
 // lets the epilogue restores pass its stores (the "early restore" shape).
-extern __declspec(section ".data") const Entry_98794 MrsSpriteObj_CommandTable[9] = {
+extern __declspec(section ".data") SWV_DATA_CONST Entry_98794 MrsSpriteObj_CommandTable[9] = {
     { 1, lbl_80571AE0 }, { 2, lbl_80571AE8 }, { 3, lbl_80571AEC },
     { 0x100, lbl_80571AF4 }, { 0x101, lbl_80571AFC }, { 0x102, lbl_80571B04 },
     { 0x103, lbl_803B88C0 }, { 0x104, lbl_803B88CC }, { 0 },

@@ -299,25 +299,41 @@ extern void *GnuFileCacheReq_vtbl[];
 extern void *GnuFileCache_vtbl[];
 extern void *GnuCcol_vtbl[];
 
+#ifdef TARGET_PC
+void *IzHslElement_AddChild(void *);
+#else
 void *IzHslElement_AddChild();
+#endif
+#ifdef TARGET_PC
+void *IzStringRep_Create(void *, char *, s32, s32);
+#else
 void *IzStringRep_Create();
+#endif
+#ifdef TARGET_PC
+void IzFree(void *, s32);
+#else
 void IzFree();
+#endif
+#ifdef TARGET_PC
+s32 strlen(s32);
+#else
 s32 strlen();
+#endif
 static inline void ReleaseValueB5738(S_ReleaseValueB5738_800A2FC0 *node) {
-T_ReleaseEntryA5C9C_ptr *p=node->f8;
+T_ReleaseEntryA5C9C_ptr *p=PC_CAST(T_ReleaseEntryA5C9C_ptr *) node->f8;
 if(p && --p->f8==0) IzFree(p,0);
 }
 static inline void AppendIntB5738(void *parent,s32 value) {
-S_ReleaseValueB5738_800A2FC0 *node=IzHslElement_AddChild(parent);
+S_ReleaseValueB5738_800A2FC0 *node=PC_CAST(S_ReleaseValueB5738_800A2FC0 *) IzHslElement_AddChild(parent);
 node->f4=0; node->f10=0; node->fC=value;
 ReleaseValueB5738(node); node->f8=0;
 }
 
 static inline void *AppendGroupB5738(IzHslElement *parent,const char *name) {
-S_ReleaseValueB5738_800A2FC0 *node=IzHslElement_AddChild(parent); void *str; s32 len;
+S_ReleaseValueB5738_800A2FC0 *node=PC_CAST(S_ReleaseValueB5738_800A2FC0 *) IzHslElement_AddChild(parent); void *str; s32 len;
 node->f4=1; node->f10=2;
 ReleaseValueB5738(node);
-if(name && *name) { len=strlen(name); if(!name || len<=0) str=0; else str=IzStringRep_Create(&node->f8,name,len,0); node->f8=str; }
+if(name && *name) { len=strlen(PC_CAST(s32) name); if(!name || len<=0) str=0; else str=IzStringRep_Create(&node->f8,PC_CAST(char *) name,len,0); node->f8=str; }
 else node->f8=0;
 return node;
 }
@@ -333,16 +349,36 @@ typedef struct Variant {
 #pragma cplusplus on
 #include "cpp/IzBase.hpp"
 #include "cpp/GnkTask.hpp"
-struct VAt10 { u8 pad[0x10]; virtual void v01(s32); };
+struct VAt10 { u8 pad[0x10]; 
+#ifdef TARGET_PC
+    void *swv_vt_VAt10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VAt10, 0x8, void (*)(void *, s32))((void *)this, a0); }
+#else
+    virtual void v01(s32);
+#endif
+     };
 
 /* the script command object (arg0->f1C_cmd) */
 struct ScriptCommand5720 {
+#ifdef TARGET_PC
+    void *swv_vt_ScriptCommand5720; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void destroy(s32 a0) { return SWV_VFN(swv_vt_ScriptCommand5720, 0x8, void (*)(void *, s32))((void *)this, a0); }
+    void v0C() { return SWV_VFN(swv_vt_ScriptCommand5720, 0xC, void (*)(void *))((void *)this); }
+    void finish() { return SWV_VFN(swv_vt_ScriptCommand5720, 0x10, void (*)(void *))((void *)this); }
+    void start(s32 a0, s32 a1) { return SWV_VFN(swv_vt_ScriptCommand5720, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void record() { return SWV_VFN(swv_vt_ScriptCommand5720, 0x18, void (*)(void *))((void *)this); }
+#else
     virtual void destroy(s32);
     virtual void v0C();
     virtual void finish();
     virtual void start(s32, s32);
     virtual void record();
+#endif
+#ifdef TARGET_PC
+    swv_ptmf state;
+#else
     void (ScriptCommand5720::*state)();
+#endif
     u8 p10[0x288];
     s32 f298;
     Elem14 f29C;
@@ -414,7 +450,14 @@ extern "C" void *GnkTask_New(s32);
 extern "C" M2C_UNK GnkTask_dtor(void *, s32);
 extern "C" M2C_UNK GnkTask_Delete(void *);
 
-struct DelObj0 { virtual ~DelObj0(); };
+struct DelObj0 { 
+#ifdef TARGET_PC
+    void *swv_vt_DelObj0; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj0, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
+    virtual ~DelObj0();
+#endif
+     };
 
 extern "C" M2C_UNK GnkTagErrorf(s32, void *, ...);
 
@@ -448,7 +491,7 @@ ScrSystem *ScrSystem_Get(void);
 static inline void ReleaseEntryA5C9C(void **ref) {
     void IzFree(void *, s32);
     T_ReleaseEntryA5C9C_ptr *ptr;
-    if (ref && (ptr = *ref)) {
+    if (ref && (ptr = PC_CAST(T_ReleaseEntryA5C9C_ptr *) *ref)) {
         if (--ptr->f8 == 0) IzFree(ptr, 0);
     }
 }
@@ -457,7 +500,7 @@ static inline void fn_800A3FE8_release(void **ref) {
     void IzFree(void *, s32);
     T_ReleaseEntryA5C9C_ptr *ptr;
 
-    if (ref != NULL && (ptr = *ref) != NULL) {
+    if (ref != NULL && (ptr = PC_CAST(T_ReleaseEntryA5C9C_ptr *) *ref) != NULL) {
         if (--ptr->f8 == 0) {
             IzFree(ptr, 0);
         }
@@ -553,7 +596,11 @@ void ScrFlag_Setup(ScrFlag *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
 #pragma global_optimizer reset
 
 s32 ScrFlag_GetCount(ScrFlag *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 CipherStore_GetCount(void *, s32);
+#else
     s32 CipherStore_GetCount();
+#endif
     M2C_UNK GnkErrorf(char *, ...);
     extern const Str803B8C60 lbl_803B8C60;
 
@@ -563,7 +610,11 @@ s32 ScrFlag_GetCount(ScrFlag *arg0, s32 arg1) {
     case 2:
     case 3:
     case 4:
+#ifdef TARGET_PC
+        return CipherStore_GetCount(&arg0->f34, arg1);
+#else
         return CipherStore_GetCount(&arg0->f34);
+#endif
     case 5:
         return arg0->f60;
     case 6:
@@ -620,6 +671,64 @@ void ScrFlag_Write(ScrFlag *arg0,s32 arg1,s32 arg2,void *arg3) {
  }
 }
 
+#ifdef TARGET_PC
+/* PC: these wrappers are tail calls on the target; their callers use the s32 result (r3). */
+s32 ScrFlag_SaveSuspend(ScrFlag *arg0, T_ScrFlag_Save_arg2 *arg1, u32 arg2) {
+    s32 ScrFlag_Save(ScrFlag *, const s32 *, T_ScrFlag_Save_arg2 *, u32);
+    extern s32 ScrFlagSaveDescs[12];
+    return ScrFlag_Save(arg0, ScrFlagSaveDescs, arg1, arg2);
+}
+
+s32 ScrFlag_LoadSuspend(ScrFlag *arg0,T_ScrFlag_CheckSaveData_arg1 *arg1) {
+    s32 ScrFlag_Load(ScrFlag *, T_lbl_803B8C08 *, T_ScrFlag_CheckSaveData_arg1 *);
+    extern s32 ScrFlagSaveDescs[12];
+
+    return ScrFlag_Load(arg0, (T_lbl_803B8C08 *)ScrFlagSaveDescs, arg1);
+}
+
+s32 ScrFlag_GetSystemSaveSize(ScrFlag *arg0) {
+    s32 ScrFlag_GetSaveSize(ScrFlag *, const s32 *);
+    extern s32 ScrFlagSaveDescs[12];
+    return ScrFlag_GetSaveSize(arg0, &ScrFlagSaveDescs[4]);
+}
+
+s32 ScrFlag_SaveSystem(ScrFlag *arg0, T_ScrFlag_Save_arg2 *arg1, u32 arg2) {
+    s32 ScrFlag_Save(ScrFlag *, const s32 *, T_ScrFlag_Save_arg2 *, u32);
+    extern s32 ScrFlagSaveDescs[12];
+    return ScrFlag_Save(arg0, &ScrFlagSaveDescs[4], arg1, arg2);
+}
+
+s32 ScrFlag_LoadSystem(ScrFlag *arg0, T_ScrFlag_CheckSaveData_arg1 *arg1) {
+    s32 ScrFlag_Load(ScrFlag *, T_lbl_803B8C08 *, T_ScrFlag_CheckSaveData_arg1 *);
+    extern s32 ScrFlagSaveDescs[12];
+    return ScrFlag_Load(arg0, (T_lbl_803B8C08 *)&ScrFlagSaveDescs[4], arg1);
+}
+
+s32 ScrFlag_GetGameSaveSize(ScrFlag *arg0) {
+    s32 ScrFlag_GetSaveSize(ScrFlag *, const s32 *);
+    extern s32 ScrFlagSaveDescs[12];
+    return ScrFlag_GetSaveSize(arg0, &ScrFlagSaveDescs[8]);
+}
+
+s32 ScrFlag_SaveGame(ScrFlag *arg0, T_ScrFlag_Save_arg2 *arg1, u32 arg2) {
+    s32 ScrFlag_Save(ScrFlag *, const s32 *, T_ScrFlag_Save_arg2 *, u32);
+    extern s32 ScrFlagSaveDescs[12];
+    return ScrFlag_Save(arg0, &ScrFlagSaveDescs[8], arg1, arg2);
+}
+
+s32 ScrFlag_LoadGame(ScrFlag *arg0,T_ScrFlag_CheckSaveData_arg1 *arg1) {
+    s32 ScrFlag_Load(ScrFlag *, T_lbl_803B8C08 *, T_ScrFlag_CheckSaveData_arg1 *);
+    extern s32 ScrFlagSaveDescs[12];
+    return ScrFlag_Load(arg0, (T_lbl_803B8C08 *)(ScrFlagSaveDescs + 8), arg1);
+}
+
+s32 ScrFlag_CheckSaveData(ScrFlag *arg0, T_ScrFlag_CheckSaveData_arg1 *arg1) {
+    s32 ScrFlagStore_Verify(void *, const void *);
+    u32 temp = arg1->f8;
+
+    return ScrFlagStore_Verify(&arg0->f34, ((const u8 *)arg1) + SWV_SWAP32(temp, (((temp >> 24) | ((temp >> 8) & 0xFF00)) | (((temp << 24)) | ((temp << 8) & 0xFF0000)))));
+}
+#else
 void ScrFlag_SaveSuspend(ScrFlag *arg0, s32 arg1, s32 arg2) {
     M2C_UNK ScrFlag_Save();
     extern s32 ScrFlagSaveDescs[12];
@@ -675,6 +784,7 @@ void ScrFlag_CheckSaveData(ScrFlag *arg0, T_ScrFlag_CheckSaveData_arg1 *arg1) {
 
     ScrFlagStore_Verify(&arg0->f34, ((const u8 *)arg1) + (((temp >> 24) | ((temp >> 8) & 0xFF00)) | (((temp << 24)) | ((temp << 8) & 0xFF0000))));
 }
+#endif
 
 s32 ScrFlag_GetSaveSize(ScrFlag *arg0, const s32 *arg1) {
     s32 ScrMesMark_GetSaveSize(void *);
@@ -704,10 +814,10 @@ s32 ScrFlag_Save(ScrFlag *arg0, const s32 *arg1, T_ScrFlag_Save_arg2 *arg2, u32 
 
     if (arg3 >= 0x10) {
         arg2->f0 = 0x53504552;
-        u = arg2->f8 = 0x10000000;
+        u = arg2->f8 = SWV_FOURCC(0x10000000);
         arg2->fE = 0;
         arg2->fC = 0;
-        p = ((u8 *)arg2) + (((u >> 24) | ((u >> 8) & 0xFF00)) | ((u << 24) | ((u << 8) & 0xFF0000)));
+        p = ((u8 *)arg2) + SWV_SWAP32(u, (((u >> 24) | ((u >> 8) & 0xFF00)) | ((u << 24) | ((u << 8) & 0xFF0000))));
         arg3 -= 0x10;
         if (ScrFlagStore_Save(&arg0->f34, (s32 *)arg1[0], arg1[1], p, arg3) >= 0) {
             { struct {u32 first, second;} words;
@@ -723,6 +833,9 @@ s32 ScrFlag_Save(ScrFlag *arg0, const s32 *arg1, T_ScrFlag_Save_arg2 *arg2, u32 
             b = ((words.second << 8) & 0xFF0000) | (b & ~0xFF0000);
             b = ((words.second >> 8) & 0xFF00) | (b & ~0xFF00);
             b = (words.second >> 24) | (b & ~0xFF);
+#ifdef TARGET_PC
+            a = words.first; b = words.second; /* PC: the data is little-endian, no swap */
+#endif
             arg3 -= b + a;
             p += b + a;
             }
@@ -741,6 +854,9 @@ s32 ScrFlag_Save(ScrFlag *arg0, const s32 *arg1, T_ScrFlag_Save_arg2 *arg2, u32 
                 b = ((words.second << 8) & 0xFF0000) | (b & ~0xFF0000);
                 b = ((words.second >> 8) & 0xFF00) | (b & ~0xFF00);
                 b = (words.second >> 24) | (b & ~0xFF);
+#ifdef TARGET_PC
+                a = words.first; b = words.second; /* PC: the data is little-endian, no swap */
+#endif
                 size = b + a;
                 arg3 -= size;
                 p += size;
@@ -751,14 +867,14 @@ s32 ScrFlag_Save(ScrFlag *arg0, const s32 *arg1, T_ScrFlag_Save_arg2 *arg2, u32 
                 u = vfn_800A3568_p->f8;
                 vfn_800A3568_p = (T_ScrFlag_Save_p *)p;
                 t = vfn_800A3568_p->f4;
-                p = (u8 *)((((u >> 24) | ((u >> 8) & 0xFF00)) | ((u << 24) | ((u << 8) & 0xFF0000)))
-                    + ((((t >> 24) | ((t >> 8) & 0xFF00)) | ((t << 24) | ((t << 8) & 0xFF0000))) + (u32)p));
+                p = (u8 *)(SWV_SWAP32(u, (((u >> 24) | ((u >> 8) & 0xFF00)) | ((u << 24) | ((u << 8) & 0xFF0000))))
+                    + (SWV_SWAP32(t, (((t >> 24) | ((t >> 8) & 0xFF00)) | ((t << 24) | ((t << 8) & 0xFF0000)))) + (u32)p));
             }
             size = (u32)(p - ((u8 *)arg2)) - sizeof(*arg2);
-            arg2->f4 = ((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000));
+            arg2->f4 = SWV_SWAP32(size, ((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000)));
             size = arg2->f4;
-            return (((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000)))
-                 + (((arg2->f8 >> 24) | ((arg2->f8 >> 8) & 0xFF00)) | ((arg2->f8 << 24) | ((arg2->f8 << 8) & 0xFF0000)));
+            return SWV_SWAP32(size, (((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000))))
+                 + SWV_SWAP32(arg2->f8, (((arg2->f8 >> 24) | ((arg2->f8 >> 8) & 0xFF00)) | ((arg2->f8 << 24) | ((arg2->f8 << 8) & 0xFF0000))));
         }
     }
 fail:
@@ -773,23 +889,30 @@ s32 ScrMesMark_Load(void*,void*);
 u32 b,a;
 T_ScrFlag_Save_p *p;
 a=arg2->f8;
-p=(T_ScrFlag_Save_p *)(((s32)arg2)+(((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000))));
+p=(T_ScrFlag_Save_p *)(((s32)arg2)+SWV_SWAP32(a, (((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))));
 if(!ScrFlagStore_Load(&arg0->f34,p)) return 0;
 b=p->f8; a=p->f4;
-p=(T_ScrFlag_Save_p *)((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((u32)p)));
+p=(T_ScrFlag_Save_p *)(SWV_SWAP32(b, (((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000))))+(SWV_SWAP32(a, (((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000))))+((u32)p)));
 if(arg1->f8) {
 if(!ScrBitArray_Load(&arg0->f4C,p)) return 0;
 b=p->f8; a=p->f4;
-p=(T_ScrFlag_Save_p *)((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((u32)p)));
+p=(T_ScrFlag_Save_p *)(SWV_SWAP32(b, (((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000))))+(SWV_SWAP32(a, (((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000))))+((u32)p)));
 }
 if(arg1->fC && !ScrMesMark_Load(arg0->f44,p)) return 0;
 return 1;
 }
 
+#ifdef TARGET_PC
+void ScrFlag_InitMesMark(ScrFlag *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK ScrMesMark_Init(void *, s32, s32);
+    ScrMesMark_Init(arg0->f44, arg1, arg2); /* PC: tail call forwards r4, r5 */
+}
+#else
 void ScrFlag_InitMesMark(ScrFlag *arg0) {
     M2C_UNK ScrMesMark_Init(void *);
     ScrMesMark_Init(arg0->f44);
 }
+#endif
 
 void ScrFlag_AddMesMark(ScrFlag *arg0, s32 arg1) {
     M2C_UNK ScrMesMark_Add(void *, s32);
@@ -801,17 +924,28 @@ void ScrFlag_SetMesMark(ScrFlag *arg0, s32 arg1, s32 arg2) {
     ScrMesMark_Set(arg0->f44, arg1, arg2, 1);
 }
 
+#ifdef TARGET_PC
+s32 ScrFlag_GetMesMark(ScrFlag *arg0, s32 arg1, s32 arg2) {
+    s32 ScrMesMark_IsSet(void *, s32, s32);
+    return ScrMesMark_IsSet(arg0->f44, arg1, arg2); /* PC: tail call forwards r4, r5 and the result */
+}
+#else
 void ScrFlag_GetMesMark(ScrFlag *arg0) {
     M2C_UNK ScrMesMark_IsSet(void *);
     ScrMesMark_IsSet(arg0->f44);
 }
+#endif
 
 M2C_UNK ScrSystem_ctor(ScrSystem *arg0,s32 arg1) {
 M2C_UNK GnkTask_ctor2(void *,s32);
 void *GnkNew(s32);
 void *ScrBinaryList_ctor(void *,void *);
 void *ScrModuleTable_ctor(void *);
+#ifdef TARGET_PC
+M2C_UNK ScrModuleTable_Add(void *,s32,s32,s32,s32);
+#else
 void ScrModuleTable_Add(void *,s32,s32,s32,s32);
+#endif
 void ScrSystem_InitProcesses(ScrSystem *);
 void ScrSystem_ClearFlagsW(ScrSystem *);
 
@@ -823,13 +957,13 @@ arg0->f10=ScrSystem_vtbl;
 ScrSystem_InitProcesses(arg0);
 arg0->f40=0;
 arg0->f44=0;
-p=GnkTask_New(0x3C);
-if(p) p=ScrBinaryList_ctor(p,arg0);
+p=PC_CAST(ScrSystem_f48 *) GnkTask_New(0x3C);
+if(p) p=PC_CAST(ScrSystem_f48 *) ScrBinaryList_ctor(p,arg0);
 arg0->f48=p;
-p=GnkNew(0x10);
-if(p) p=ScrModuleTable_ctor(p);
+p=PC_CAST(ScrSystem_f48 *) GnkNew(0x10);
+if(p) p=PC_CAST(ScrSystem_f48 *) ScrModuleTable_ctor(p);
 arg0->f34=p;
-p=GnkNew(4);
+p=PC_CAST(ScrSystem_f48 *) GnkNew(4);
 if(p) p->f0=ScrCoreModule_vtbl;
 ScrModuleTable_Add(arg0->f34,(s32)p,0x100,0x7FFE,0);
 arg0->f58=0;
@@ -856,7 +990,7 @@ extern "C" void *ScrSystem_dtor(ScrSystem *arg0, s32 arg1) {
             arg0->f34 = NULL;
         }
         if (arg0->f58 != NULL) {
-            delete (DelObj0 *)arg0->f58;
+            SWV_VDELETE((DelObj0 *)arg0->f58);
             arg0->f58 = NULL;
         }
         ScrSystem_ClearFlagsW(arg0);
@@ -879,7 +1013,7 @@ extern "C" void ScrSystem_DeleteAllProcesses(ScrSystem *arg0) {
     while (node != NULL) {
         next = node->f44;
         if (node != NULL) {
-            delete (GnkTaskV *)node;
+            SWV_VDELETE((GnkTaskV *)node);
         }
         node = next;
     }
@@ -893,19 +1027,35 @@ void ScrSystem_InitProcesses(ScrSystem *arg0) {
     arg0->f3C = 1;
 }
 
+#ifdef TARGET_PC
+s32 ScrSystem_AddBinary(ScrSystem *arg0, s32 arg1, s32 arg2, void *arg3) {
+    s32 ScrBinaryList_Add(void *, s32, s32, void *);
+#else
 s32 ScrSystem_AddBinary(ScrSystem *arg0) {
     s32 ScrBinaryList_Add(void *);
+#endif
     ScrFlag *ScrFlag_Get(void);
     s32 temp_r31;
 
+#ifdef TARGET_PC
+    temp_r31 = ScrBinaryList_Add(arg0->f48, arg1, arg2, arg3); /* PC: r4-r6 passed through */
+#else
     temp_r31 = ScrBinaryList_Add(arg0->f48);
+#endif
     ScrFlag_AddMesMark(ScrFlag_Get(), temp_r31);
     return temp_r31;
 }
+#ifdef TARGET_PC
+void ScrSystem_ReleaseBinary(ScrSystem *arg0, u32 arg1) {
+    M2C_UNK ScrBinaryList_Release(void *, u32);
+    ScrBinaryList_Release(arg0->f48, arg1); /* PC: tail call forwards r4 */
+}
+#else
 void ScrSystem_ReleaseBinary(ScrSystem *arg0) {
     M2C_UNK ScrBinaryList_Release(void *);
     ScrBinaryList_Release(arg0->f48);
 }
+#endif
 
 s32 ScrSystem_CreateProcess(void *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4) {
 void *ScrSystem_FindProcess(ScrSystem *, u32);
@@ -917,13 +1067,13 @@ extern const Str803B8C60 lbl_803B8C60;
 void *context;
 ScrProcess *obj;
 if (arg2 == 0) { GnkErrorf((char *)lbl_803B8C60.s42); return 0; }
-context = ScrSystem_FindProcess(arg0, arg4);
-obj = GnkNew(0x48);
-if (obj != NULL) obj = ScrProcess_ctor(obj, arg1, arg2, context);
+context = ScrSystem_FindProcess(PC_CAST(ScrSystem *) arg0, arg4);
+obj = PC_CAST(ScrProcess *) GnkNew(0x48);
+if (obj != NULL) obj = PC_CAST(ScrProcess *) ScrProcess_ctor(obj, arg1, arg2, context);
 if (obj == NULL) { GnkErrorf((char *)lbl_803B8C60.s5D); return 0; }
 if (arg3) obj->f4 |= 0x4000;
 else obj->f4 &= ~0x4000;
-return ScrSystem_AddProcess(arg0,obj);
+return ScrSystem_AddProcess(PC_CAST(ScrSystem *) arg0,obj);
 }
 
 s32 ScrSystem_AddProcess(ScrSystem *arg0, ScrProcess *arg1) {
@@ -936,12 +1086,12 @@ s32 ScrSystem_AddProcess(ScrSystem *arg0, ScrProcess *arg1) {
         GnkErrorf((char *) lbl_803B8C60.s6F);
         return 0;
     }
-    cur = arg0->f38;
+    cur = PC_CAST(ScrProcess *) arg0->f38;
     if (cur == NULL) {
         arg0->f38 = arg1;
     } else {
         while ((next = cur->f44) != NULL) {
-            cur = next;
+            cur = PC_CAST(ScrProcess *) next;
         }
         cur->f44 = arg1;
     }
@@ -951,7 +1101,7 @@ s32 ScrSystem_AddProcess(ScrSystem *arg0, ScrProcess *arg1) {
 void *ScrSystem_FindProcess(ScrSystem *arg0, u32 arg1) {
     ScrProcess *p;
 
-    p = arg0->f38;
+    p = PC_CAST(ScrProcess *) arg0->f38;
     while (p != NULL) {
         if (arg1 == p->f14) {
             return p;
@@ -974,10 +1124,10 @@ extern "C" M2C_UNK ScrSystem_DeleteProcess(ScrSystem *arg0, s32 arg1) {
         if (arg1 == node->f14) {
             if (prev == 0) {
                 arg0->f38 = node->f44;
-                delete (GnkTaskV *)node;
+                SWV_VDELETE((GnkTaskV *)node);
             } else {
                 prev->f44 = node->f44;
-                delete (GnkTaskV *)node;
+                SWV_VDELETE((GnkTaskV *)node);
             }
             ScrSystem_DeleteChildProcesses(arg0, node);
             break;
@@ -998,10 +1148,10 @@ extern "C" void ScrSystem_DeleteChildProcesses(ScrSystem *arg0, void *arg1) {
         if (node->f40 == arg1) {
             if (prev == 0) {
                 arg0->f38 = node->f44;
-                delete (GnkTaskV *)node;
+                SWV_VDELETE((GnkTaskV *)node);
             } else {
                 prev->f44 = node->f44;
-                delete (GnkTaskV *)node;
+                SWV_VDELETE((GnkTaskV *)node);
             }
             ScrSystem_DeleteChildProcesses(arg0, node);
             ScrSystem_DeleteChildProcesses(arg0, arg1);
@@ -1021,17 +1171,17 @@ void ScrSystem_Phase1Pre(ScrSystem *arg0) {
     ScrProcess *node;
 
     if (!(((s32)arg0->f4) & 0x8000)) {
-        node = arg0->f38;
+        node = PC_CAST(ScrProcess *) arg0->f38;
         if (node != NULL) {
             while (node != NULL) {
                 ScrProcess_Run(node);
                 node = node->f44;
             }
-            node = arg0->f38;
+            node = PC_CAST(ScrProcess *) arg0->f38;
             while (node != NULL) {
                 if (ScrSystem_IsProcessFinished(arg0, node) != 0) {
                     ScrSystem_DeleteProcess(arg0, node->f14);
-                    node = arg0->f38;
+                    node = PC_CAST(ScrProcess *) arg0->f38;
                 } else {
                     node = node->f44;
                 }
@@ -1055,7 +1205,7 @@ s32 ScrSystem_AreChildrenFinished(ScrSystem *arg0, ScrProcess *arg1) {
     s32 ScrSystem_IsProcessFinished(ScrSystem *, ScrProcess *);
     ScrProcess *node;
 
-    node = arg0->f38;
+    node = PC_CAST(ScrProcess *) arg0->f38;
     while (node != NULL) {
         if (node->f40 == arg1 && ScrSystem_IsProcessFinished(arg0, node) == 0) {
             return 0;
@@ -1097,16 +1247,36 @@ void ScrSystem_ClearFlagsW(ScrSystem *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void * ScrSystem_RegisterModule(ScrSystem *arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void ScrSystem_RegisterModule(ScrSystem *arg0, s32 arg1) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK ScrModuleTable_Add(void *, s32, s32, s32, s32); /* PC: its r3 result is returned */
+#else
     void ScrModuleTable_Add(void *, s32, s32, s32, s32);
+#endif
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)ScrModuleTable_Add(arg0->f34, arg1, 0x7FFF, 0x7FFF, 1); /* PC: the PPC returned its r3 */
+#else
     ScrModuleTable_Add(arg0->f34, arg1, 0x7FFF, 0x7FFF, 1);
+#endif
 }
 
+#ifdef TARGET_PC
+void ScrSystem_UnregisterModule(ScrSystem *arg0, u32 arg1) {
+    M2C_UNK ScrModuleTable_Remove(void *, u32);
+    ScrModuleTable_Remove(arg0->f34, arg1); /* PC: tail call forwards r4 */
+}
+#else
 void ScrSystem_UnregisterModule(ScrSystem *arg0) {
     M2C_UNK ScrModuleTable_Remove(void *);
     ScrModuleTable_Remove(arg0->f34);
 }
+#endif
 
 void ScrSystem_Log(ScrSystem *arg0, s32 arg1) {
     void printf(const char *, ...);
@@ -1129,7 +1299,7 @@ u32 ScrSystem_NewProcessId(ScrSystem *arg0) {
     head = ((void *)arg0->f38);
 
 retry:
-    for (node = head; node != NULL; node = node->f44) {
+    for (node = PC_CAST(ScrProcess *) head; node != NULL; node = node->f44) {
         if (id == node->f14) {
             if (id == 0xFFFFFFFF) {
                 id = 1;
@@ -1152,10 +1322,10 @@ void *ScrSystem_GetBinaryData(ScrSystem *arg0, s32 arg1) {
     T_ScrFlag_CheckSaveData_arg1 *temp_r3;
     u32 x;
 
-    temp_r3 = ScrSystem_GetBinary(arg0, arg1);
+    temp_r3 = PC_CAST(T_ScrFlag_CheckSaveData_arg1 *) ScrSystem_GetBinary(arg0, arg1);
     if (temp_r3 != NULL) {
         x = temp_r3->f8;
-        return (u8 *) temp_r3 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
+        return (u8 *) temp_r3 + SWV_SWAP32(x, (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
     }
     return NULL;
 }
@@ -1167,13 +1337,25 @@ void *ScrSystem_GetBinary(ScrSystem *arg0, s32 arg1) {
     s32 *temp_r3;
 
     temp_r3 = ScrBinaryList_FindData(arg0->f48, arg1);
-    if (temp_r3 == NULL || *temp_r3 != 0x4D534352) {
+    if (temp_r3 == NULL || *temp_r3 != SWV_FOURCC(0x4D534352)) {
         GnkErrorf((char *) lbl_803B8C60.s89);
         return NULL;
     }
     return temp_r3;
 }
 
+#ifdef TARGET_PC
+/* PC: tail calls on the target: the u32 id stays in r4 and callers use the result. */
+void **ScrSystem_GetBinaryName(ScrSystem *arg0, u32 arg1) {
+    void **ScrBinaryList_GetName(void *, u32);
+    return ScrBinaryList_GetName(arg0->f48, arg1);
+}
+
+s32 ScrSystem_GetBinarySignature(ScrSystem *arg0, u32 arg1) {
+    s32 ScrBinaryList_GetSignature(s32, s32);
+    return ScrBinaryList_GetSignature((s32) arg0->f48, arg1);
+}
+#else
 void ScrSystem_GetBinaryName(ScrSystem *arg0) {
     M2C_UNK ScrBinaryList_GetName(void *);
     ScrBinaryList_GetName(arg0->f48);
@@ -1183,14 +1365,15 @@ void ScrSystem_GetBinarySignature(ScrSystem *arg0) {
     M2C_UNK ScrBinaryList_GetSignature();
     ScrBinaryList_GetSignature(arg0->f48);
 }
+#endif
 
 #pragma cplusplus on
 extern "C" void *ScrSystem_SaveHsl(GnuFileCache *);
 extern "C" s32 ScrSystem_BeginSave(ScrFlag *arg0, ScrFlag_f5C *arg1, u32 arg2) {
 arg0->f4&=0xBFFFFFFF;
 if(arg2>=16){
-arg1->f0=0x53535645;
-arg1->f8=0x10000000;
+arg1->f0= SWV_FOURCC(0x53535645);
+arg1->f8=SWV_FOURCC(0x10000000);
 arg1->fE=0;
 arg1->fC=0;
 arg0->f4C= (s32)(arg1+1); /* the data after the 0x10-byte header */
@@ -1202,14 +1385,18 @@ if(!(arg0->f4&0x40000000)) return 1;
 }
 GnkTagErrorf((s32)arg0,(void*)(lbl_803B8C60.s9D));
 if(arg0->f58){
-delete (DelObj0*)arg0->f58;
+SWV_VDELETE((DelObj0*)arg0->f58);
 arg0->f58=0;
 }
 return 0;
 }
 
 extern "C" M2C_UNK IzHslWriter_Build(void *,void *,s32,s32);
+#ifdef TARGET_PC
+extern "C" M2C_UNK IzMemCopy(void *,void *,s32);
+#else
 extern "C" M2C_UNK IzMemCopy(s32,s32,s32);
+#endif
 extern "C" s32 ScrSystem_EndSave(ScrFlag *arg0) {
 s32 buffer[0x44];
 u32 a,b,x;
@@ -1217,23 +1404,27 @@ ScrFlag_f5C *header;
 if(!arg0->f58) return -1;
 IzHslWriter_Build(buffer,arg0->f58,0,0x40000);
 if(arg0->f58) {
-delete (DelObj0 *)arg0->f58;
+SWV_VDELETE((DelObj0 *)arg0->f58);
 arg0->f58=0;
 }
 if(((s32)arg0->f50)<buffer[1]) {
 GnkTagErrorf((s32)arg0,(void *)(lbl_803B8C60.s9D),buffer[1]);
 GnkDeleteArray(buffer[0]); return -1;
 }
+#ifdef TARGET_PC
+IzMemCopy((void *)arg0->f4C,(void *)buffer[0],buffer[1]);
+#else
 IzMemCopy(arg0->f4C,buffer[0],buffer[1]);
+#endif
 header=arg0->f5C;
 arg0->f4C+=buffer[1];
 x=((u32)arg0->f4C)-((u32)((void *)header)+16);
-header->f4=(((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
+header->f4=SWV_SWAP32(x, (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
 header=arg0->f5C;
 b=header->f8;
 a=header->f4;
 GnkDeleteArray(buffer[0]);
-return (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))+(((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000)));
+return SWV_SWAP32(a, (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000))))+SWV_SWAP32(b, (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000))));
 }
 
 extern "C" s32 ScrSystem_Resume(ScrSystem *arg0, T_ScrSystem_Resume_arg1 *arg1) {
@@ -1268,21 +1459,21 @@ extern "C" s32 ScrSystem_Resume(ScrSystem *arg0, T_ScrSystem_Resume_arg1 *arg1) 
     u32 size;
     ScrProcess *p;
 
-    if (arg1->f0 != 0x53535645) {
+    if (arg1->f0 != SWV_FOURCC(0x53535645)) {
         return 0;
     }
     p = (ScrProcess *)arg0->f38;
     size = arg1->f8;
-    arg0->f4C = (u8 *) arg1 + (((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000)));
+    arg0->f4C = (u8 *) arg1 + SWV_SWAP32(size, (((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000))));
     while (p != NULL) {
         obj = (ScrProcess *)p->f44;
         if (p != NULL) {
-            delete (IzBaseV *)p;
+            SWV_VDELETE((IzBaseV *)p);
         }
         p = obj;
     }
     raw = arg1->f4;
-    obj = (ScrProcess *)((void *(*)(void *, u32, u32, u32)) GnuChunk_Find)(arg0->f4C, 0x4748534C, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)), raw);
+    obj = (ScrProcess *)((void *(*)(void *, u32, u32, u32)) GnuChunk_Find)(arg0->f4C, 0x4748534C, SWV_SWAP32(raw, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))), raw);
     if (obj == NULL) {
         return 0;
     }
@@ -1338,9 +1529,9 @@ extern u8 lbl_803E7A88[];
 ScrProcess *it; void *group; IzHslElement *root;
 const char *name;
 s32 key, value;
-root=GnkNew(0x30);
+root=PC_CAST(IzHslElement *) GnkNew(0x30);
 if((s32)root) {IzHslElement_ctorRoot(root); root->f0=lbl_803E7A88;}
-for(it=((void *)arg0->f38);(s32)it;it=it->f44) ScrProcess_Save(it,root);
+for(it=PC_CAST(ScrProcess *) ((void *)arg0->f38);(s32)it;it=it->f44) ScrProcess_Save(it,root);
 key=ScrBinaryList_GetFirstId(arg0->f48);
 if(key) {
 name=lbl_803B8C60.sB3;
@@ -1360,7 +1551,11 @@ return root;
 #pragma cplusplus reset
 
 s32 ScrSystem_AddSaveChunk(ScrSystem *arg0, T_ScrFlag_Save_p *arg1) {
+#ifdef TARGET_PC
+    M2C_UNK IzMemCopy(void *, void *, s32);
+#else
     M2C_UNK IzMemCopy(s32, s32, s32);
+#endif
     u32 a;
     u32 b;
     u32 size;
@@ -1368,13 +1563,17 @@ s32 ScrSystem_AddSaveChunk(ScrSystem *arg0, T_ScrFlag_Save_p *arg1) {
 
     b = arg1->f8;
     a = arg1->f4;
-    size = (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
-         + (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000)));
+    size = SWV_SWAP32(a, (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000))))
+         + SWV_SWAP32(b, (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000))));
     if (arg0->f50 < size) {
         arg0->f4 |= 0x40000000;
         return 0;
     }
+#ifdef TARGET_PC
+    IzMemCopy((void *)arg0->f4C, (void *) arg1, size);
+#else
     IzMemCopy((s32)arg0->f4C, (s32) arg1, size);
+#endif
     temp_r3 = arg0->f54;
     arg0->f4C += size;
     arg0->f50 -= size;
@@ -1414,7 +1613,7 @@ ref=arg0->f640;
 if(ref && --ref->f8==0) IzFree(ref,0);
 arg0->f640=0;arg0->f660=0;
 count=ScrFlag_GetCount(ScrFlag_Get(),5);
-arg0->f658=__construct_new_array(GnkNewArray(count*20+16),(s32)Variant_ctor,(s32)Variant_dtor,20,count);
+arg0->f658=PC_CAST(struct Variant *) __construct_new_array(GnkNewArray(count*20+16),(s32)Variant_ctor,(s32)Variant_dtor,20,count);
 arg0->f6A4=0;
 if(!arg3) {GnkErrorf((char *)lbl_803B8C60.sF3);arg0->f4|=0x40000000;return arg0;}
 if(!arg2) {GnkErrorf((char *)lbl_803B8C60.s42);arg0->f4|=0x40000000;return arg0;}
@@ -1511,7 +1710,7 @@ t20.value=IzHslNode_GetNext(&it2);it2.words[0]=t20.words[0];it2.words[1]=t20.wor
 t18.value=IzHslNode_GetChildNamed(arg1,(s32)(lbl_803B8C60.s158),0);extra.words[0]=t18.words[0];extra.words[1]=t18.words[1];
 if(IzHslNode_GetKind(&extra)!=0xc0){t10.words[0]=extra.words[0];t10.words[1]=extra.words[1];arg0->f1C=ScrModuleTable_LoadInstHsl(ScrSystem_Get()->f34,&t10,arg0);}
 firstCount=ScrFlag_GetCount(ScrFlag_Get(),5);
-arg0->f658=__construct_new_array(GnkNewArray(firstCount*20+16),(s32)Variant_ctor,(s32)Variant_dtor,20,firstCount);
+arg0->f658=PC_CAST(struct Variant *) __construct_new_array(GnkNewArray(firstCount*20+16),(s32)Variant_ctor,(s32)Variant_dtor,20,firstCount);
 count=ScrFlag_GetCount(ScrFlag_Get(),5);range[0]=(*lbl_80571C88);range[1]=count;
 collection[0]=0;collection[2]=0;collection[1]=0;collection[3]=0;
 CipherStore_Setup(collection,range,1,0);ScrFlagStore_ClearStrings(collection);
@@ -1544,12 +1743,12 @@ T_ReleaseEntryA5C9C_ptr *ref;
 if(arg0) {
 p=(GnkTaskV *)arg0->f654;
 arg0->f10=ScrHandle_vtbl;
-if(p) {delete p; arg0->f654=0;}
+if(p) {SWV_VDELETE(p); arg0->f654=0;}
 q=((DelObj0*)arg0->f1C);
-if(q && !(((ScriptCommand5720 *)q)->f2BC&1)) delete q;
+if(q && !(((ScriptCommand5720 *)q)->f2BC&1)) SWV_VDELETE(q);
 for(i=0,offset=0;i<arg0->f6A4;offset+=8,i++) {
 q=(DelObj0 *)HandleShift800A(arg0,offset)->f664[0].f4;
-if(q) {delete q; HandleShift800A(arg0,offset)->f664[0].f4=0;}
+if(q) {SWV_VDELETE(q); HandleShift800A(arg0,offset)->f664[0].f4=0;}
 }
 if(arg0->f658) {
 __destroy_new_array(arg0->f658,Variant_dtor);
@@ -1623,7 +1822,7 @@ if(child && --child->f8==0) IzFree(child,0);
 text=str?&str->fC:gIzEmptyString;
 ScrSystem_Log(ScrSystem_Get(),(s32)text);
 if(arg0->f654) {
-delete ((GnkTaskV *)arg0->f654);
+SWV_VDELETE(((GnkTaskV *)arg0->f654));
 arg0->f654=0;
 }
 child=str;
@@ -1715,7 +1914,12 @@ default: GnkErrorf((char *)lbl_803B8C60.s19); return;
 }
 
 #pragma opt_loop_invariants off /* hack: needed for the target's code (pmin-verified); no natural form found */
+#ifdef TARGET_PC
+#pragma cplusplus on
+extern "C" void ScrHandle_ExecInstruction(ScrHandle *arg0, s32 arg1) {
+#else
 void ScrHandle_ExecInstruction(ScrHandle *arg0, s32 arg1) {
+#endif
 M2C_UNK ScrValue_Assign(void *, Elem14 *);
 #pragma cplusplus on
     u16 code;
@@ -1739,7 +1943,11 @@ again:
         p=arg0->f1C_cmd;
         if(p) {
             if(arg0->f650->f1C<=0 || (p->f2BC&0x1000))
+#ifdef TARGET_PC
+                swv_pmf<void()>::call(p, p->state);
+#else
                 (p->*p->state)();
+#endif
             { ScriptCommand5720 *cmd=arg0->f1C_cmd; if(cmd->f2BC&0x40) arg0->f4|=0x08000000; }
             p=arg0->f1C_cmd;
             if(p->f2BC&0x80) {
@@ -1761,7 +1969,12 @@ again:
             }
         }
 #pragma cplusplus reset
+#ifdef TARGET_PC
 }
+#pragma cplusplus reset
+#else
+}
+#endif
 
 #pragma cplusplus on
 extern "C" void *ScrHandle_CreateChild(ScrHandle *arg0,s32 arg1) {
@@ -1775,7 +1988,7 @@ struct {s32 unk0; void *unk4; s32 pad8[2]; s32 unk10;} entry;
 p=(ScrHandle *)GnkNew(0x6A8);
 if(p) p=(ScrHandle *)ScrHandle_ctor(p,arg0->f14,arg1,((s32)arg0->f650));
 if(!p) {GnkErrorf((char *)lbl_803B8C60.s5D); arg0->f4|=0x40000000; return NULL;}
-if(p->f4&0x40000000) {if(p) delete (GnkTaskV *)p; return NULL;}
+if(p->f4&0x40000000) {if(p) SWV_VDELETE((GnkTaskV *)p); return NULL;}
 count=ScrFlag_GetCount(ScrFlag_Get(),5);
 i=0;
 if(count>0) {
@@ -1797,7 +2010,7 @@ void *ScrHandle_GetFunction(T_ScrHandle_GetFunction_arg0 *arg0, s32 arg1) {
     T_ScrHandle_GetFunction_temp_r3 *temp_r3;
 
     mgr = ScrSystem_Get();
-    temp_r3 = ScrSystem_GetBinaryData(mgr, arg0->f14);
+    temp_r3 = PC_CAST(T_ScrHandle_GetFunction_temp_r3 *) ScrSystem_GetBinaryData(mgr, arg0->f14);
     if (temp_r3 == NULL) {
         return NULL;
     }
@@ -1814,7 +2027,12 @@ void *ScrHandle_GetBinaryData(ScrHandle *arg0) {
     return ScrSystem_GetBinaryData(mgr, arg0->f14);
 }
 
+#ifdef TARGET_PC
+#pragma cplusplus on
+extern "C" void *ScrProcess_ctor(ScrProcess *arg0,s32 arg1,s32 arg2,void *arg3) {
+#else
 void *ScrProcess_ctor(ScrProcess *arg0,s32 arg1,s32 arg2,void *arg3) {
+#endif
 void *GnkNew(s32);
 s32 GnkNewArray(s32);
 void *__construct_new_array(s32,s32,s32,s32,s32);
@@ -1842,16 +2060,16 @@ arg0->f34=0;
 arg0->f38=0;
 arg0->f40=arg3;
 count=ScrFlag_GetCount(ScrFlag_Get(),6);
-arg0->f3C=__construct_new_array(GnkNewArray(count*20+16),(s32)Variant_ctor,(s32)Variant_dtor,20,count);
-p=GnkNew(0x6A8);
-if(p) p=ScrHandle_ctor(p,arg1,arg2,(s32)arg0);
+arg0->f3C=PC_CAST(struct Variant *) __construct_new_array(GnkNewArray(count*20+16),(s32)Variant_ctor,(s32)Variant_dtor,20,count);
+p=PC_CAST(ScrHandle *) GnkNew(0x6A8);
+if(p) p=PC_CAST(ScrHandle *) ScrHandle_ctor(p,arg1,arg2,(s32)arg0);
 arg0->f18=p;
 if(p->f4&0x40000000) {
 GnkErrorf((char *)lbl_803B8C60.s1D6);
 p=arg0->f18;
 if(p) {
 #pragma cplusplus on
-delete (GnkTaskV *)p;
+SWV_VDELETE((GnkTaskV *)p);
 #pragma cplusplus reset
 arg0->f18=0;
 }
@@ -1860,7 +2078,12 @@ return arg0;
 }
 arg0->f4|=0x20000000;
 return arg0;
+#ifdef TARGET_PC
 }
+#pragma cplusplus reset
+#else
+}
+#endif
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
@@ -1885,7 +2108,7 @@ void *ScrProcess_ctor2(ScrProcess *arg0,ScriptValue *arg1){
  t40.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s205);arg0->f38=t40.words[1];
  t38.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s20C);arg0->f4|=(u16)t38.words[1];
  firstCount=ScrFlag_GetCount(ScrFlag_Get(),6);
- arg0->f3C=__construct_new_array(GnkNewArray(firstCount*20+16),(s32)Variant_ctor,(s32)Variant_dtor,20,firstCount);
+ arg0->f3C=PC_CAST(struct Variant *) __construct_new_array(GnkNewArray(firstCount*20+16),(s32)Variant_ctor,(s32)Variant_dtor,20,firstCount);
  arg0->f18=0;arg0->f44=0;arg0->f34=0;arg0->f40=0;
  t30.value=IzHslNode_GetChildNamed(arg1,(s32)(lbl_803B8C60.s13E),0);value.words[0]=t30.words[0];value.words[1]=t30.words[1];
  t28.words[0]=value.words[0];t28.words[1]=value.words[1];ScrValue_LoadHsl(&arg0->f20,&t28);
@@ -1893,9 +2116,9 @@ void *ScrProcess_ctor2(ScrProcess *arg0,ScriptValue *arg1){
  previous=0;
  while(IzHslNode_GetKind(&it)!=0xc0){
  node=GnkNew(0x6a8);
- if(node){t18.words[0]=it.words[0];t18.words[1]=it.words[1];node=ScrHandle_ctor2(node,&t18,arg0);}
- if(previous==0)arg0->f18=node;else previous->f654=node;
- previous=node;t10.value=IzHslNode_GetNextNamed(&it,(s32)(lbl_803B8C60.s213));it.words[0]=t10.words[0];it.words[1]=t10.words[1];
+ if(node){t18.words[0]=it.words[0];t18.words[1]=it.words[1];node=ScrHandle_ctor2(PC_CAST(ScrHandle *) node,&t18,arg0);}
+ if(previous==0)arg0->f18=PC_CAST(struct ScrHandle *) node;else previous->f654=PC_CAST(struct ScrHandle *) node;
+ previous=PC_CAST(ScrHandle *) node;t10.value=IzHslNode_GetNextNamed(&it,(s32)(lbl_803B8C60.s213));it.words[0]=t10.words[0];it.words[1]=t10.words[1];
  }
  count=ScrFlag_GetCount(ScrFlag_Get(),6);range[0]=(*lbl_80571C90);range[1]=count;
  collection[0]=0;collection[2]=0;collection[1]=0;collection[3]=0;
@@ -2029,7 +2252,7 @@ Val t1f0,t1fa,t205,t20c,t160;
 s32 range[2];
 T_ScrFlag_Save_p *buf;
 T_ReleaseEntryA5C9C_ptr *ref;
-ev=IzHslElement_AddChild(arg1);
+ev=PC_CAST(IzHslElement *) IzHslElement_AddChild(arg1);
 ev->f4=1;
 ev->f10=2;
 name=(s8*)(lbl_803B8C60.sE8);
@@ -2037,26 +2260,26 @@ str=ev->f8;
 if(str && --str->f8==0) IzFree(str,0);
 if(name && *name) {
 len=strlen((s32)name);
-if(!name || len<=0) str=NULL;
+if(!name || len<=0) str=PC_CAST(S803AF2B4_f8 *) NULL;
 else str=(S803AF2B4_f8*)IzStringRep_Create((void *)&ev->f8,(char*)name,len,0);
 ev->f8=str;
-} else ev->f8=NULL;
+} else ev->f8=PC_CAST(struct S803AF2B4_f8 *) NULL;
 t1f0.value=arg0->f14; t1f0.str=NULL; t1f0.flags=0;
 IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s1F0),&t1f0);
-if((u32)&t1f0.str != 0) { ref=t1f0.str; if(ref && --ref->f8==0) IzFree(ref,0); }
+if((u32)&t1f0.str != 0) { ref=PC_CAST(T_ReleaseEntryA5C9C_ptr *) t1f0.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 t1fa.value=arg0->f1C; t1fa.str=NULL; t1fa.flags=0;
 IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s1FA),&t1fa);
-if((u32)&t1fa.str != 0) { ref=t1fa.str; if(ref && --ref->f8==0) IzFree(ref,0); }
+if((u32)&t1fa.str != 0) { ref=PC_CAST(T_ReleaseEntryA5C9C_ptr *) t1fa.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 t205.value=arg0->f38; t205.str=NULL; t205.flags=0;
 IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s205),&t205);
-if((u32)&t205.str != 0) { ref=t205.str; if(ref && --ref->f8==0) IzFree(ref,0); }
+if((u32)&t205.str != 0) { ref=PC_CAST(T_ReleaseEntryA5C9C_ptr *) t205.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 {
 Hdr *vHdr = (Hdr *)arg0;
 idx=vHdr->lo;
 }
 t20c.str=NULL; t20c.value=idx; t20c.flags=0;
 IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s20C),&t20c);
-if((u32)&t20c.str != 0) { ref=t20c.str; if(ref && --ref->f8==0) IzFree(ref,0); }
+if((u32)&t20c.str != 0) { ref=PC_CAST(T_ReleaseEntryA5C9C_ptr *) t20c.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 ScrValue_SaveHsl(&arg0->f20,ev,lbl_803B8C60.s13E);
 for(p=arg0->f18;p;p=p->f654) ScrHandle_Save(p,ev);
 count=ScrFlag_GetCount(ScrFlag_Get(),6);
@@ -2072,7 +2295,7 @@ ScrFlagStore_Save(collection,(s32*)&lbl_80571CA0,1,buf,n);
 idx=ScrSystem_AddSaveChunk(ScrSystem_Get(),buf);
 t160.value=idx; t160.str=NULL; t160.flags=0;
 IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s160),&t160);
-if((u32)&t160.str != 0) { ref=t160.str; if(ref && --ref->f8==0) IzFree(ref,0); }
+if((u32)&t160.str != 0) { ref=PC_CAST(T_ReleaseEntryA5C9C_ptr *) t160.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 cleanup=(u8*)collection;
 CipherStore_Release(cleanup); ScrFlagStore_ClearStrings(cleanup); if(cleanup) CipherStore_Release(cleanup);
 }
@@ -2113,7 +2336,7 @@ s32 range[2];
 T_ScrFlag_Save_p *buf;
 T_ReleaseEntryA5C9C_ptr *ref;
 s32 j;
-ev=IzHslElement_AddChild(arg1);
+ev=PC_CAST(IzHslElement *) IzHslElement_AddChild(arg1);
 ev->f4=1;
 ev->f10=2;
 name=(s8*)(lbl_803B8C60.s213);
@@ -2121,25 +2344,25 @@ str=ev->f8;
 if(str && --str->f8==0) IzFree(str,0);
 if(name && *name) {
 len=strlen((s32)name);
-if(!name || len<=0) str=NULL;
+if(!name || len<=0) str=PC_CAST(S803AF2B4_f8 *) NULL;
 else str=(S803AF2B4_f8*)IzStringRep_Create((void *)&ev->f8,(char*)name,len,0);
 ev->f8=str;
-} else ev->f8=NULL;
+} else ev->f8=PC_CAST(struct S803AF2B4_f8 *) NULL;
 t14.value=arg0->f14; t14.str=NULL; t14.flags=0;
 IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s11E),&t14);
-if((u32)&t14.str != 0) { ref=t14.str; if(ref && --ref->f8==0) IzFree(ref,0); }
+if((u32)&t14.str != 0) { ref=PC_CAST(T_ReleaseEntryA5C9C_ptr *) t14.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 t18.value=((s32)arg0->f18); t18.str=NULL; t18.flags=0;
 IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s127),&t18);
-if((u32)&t18.str != 0) { ref=t18.str; if(ref && --ref->f8==0) IzFree(ref,0); }
+if((u32)&t18.str != 0) { ref=PC_CAST(T_ReleaseEntryA5C9C_ptr *) t18.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 t660.value=arg0->f660; t660.str=NULL; t660.flags=0;
 IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s130),&t660);
-if((u32)&t660.str != 0) { ref=t660.str; if(ref && --ref->f8==0) IzFree(ref,0); }
+if((u32)&t660.str != 0) { ref=PC_CAST(T_ReleaseEntryA5C9C_ptr *) t660.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 t628.value=((s32)arg0->f628); t628.str=NULL; t628.flags=0;
 IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s137),&t628);
-if((u32)&t628.str != 0) { ref=t628.str; if(ref && --ref->f8==0) IzFree(ref,0); }
+if((u32)&t628.str != 0) { ref=PC_CAST(T_ReleaseEntryA5C9C_ptr *) t628.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 ScrValue_SaveHsl((void*)(&arg0->f63C),ev,lbl_803B8C60.s13E);
 if(arg0->f524>0) {
-ev2=IzHslElement_AddChild(ev);
+ev2=PC_CAST(IzHslElement *) IzHslElement_AddChild(ev);
 ev2->f4=1;
 ev2->f10=2;
 name=(s8*)(lbl_803B8C60.s14E);
@@ -2147,23 +2370,23 @@ str=ev2->f8;
 if(str && --str->f8==0) IzFree(str,0);
 if(name && *name) {
 len=strlen((s32)name);
-if(!name || len<=0) str=NULL;
+if(!name || len<=0) str=PC_CAST(S803AF2B4_f8 *) NULL;
 else str=(S803AF2B4_f8*)IzStringRep_Create((void *)&ev2->f8,(char*)name,len,0);
 ev2->f8=str;
-} else ev2->f8=NULL;
+} else ev2->f8=PC_CAST(struct S803AF2B4_f8 *) NULL;
 for(i=0,cursor=arg0;i<arg0->f524;cursor = (ScrHandle *)&cursor->f4,i++) {
-node=IzHslElement_AddChild(ev2);
+node=PC_CAST(IzHslElement *) IzHslElement_AddChild(ev2);
 v=cursor->f528;
 node->f4=0;
 node->f10=0;
 node->fC=v;
 str=node->f8;
 if(str && --str->f8==0) IzFree(str,0);
-node->f8=NULL;
+node->f8=PC_CAST(struct S803AF2B4_f8 *) NULL;
 }
 }
 if(arg0->f20>0) {
-ev3=IzHslElement_AddChild(ev);
+ev3=PC_CAST(IzHslElement *) IzHslElement_AddChild(ev);
 ev3->f4=1;
 ev3->f10=2;
 name=(s8*)(lbl_803B8C60.s145);
@@ -2171,13 +2394,13 @@ str=ev3->f8;
 if(str && --str->f8==0) IzFree(str,0);
 if(name && *name) {
 len=strlen((s32)name);
-if(!name || len<=0) str=NULL;
+if(!name || len<=0) str=PC_CAST(S803AF2B4_f8 *) NULL;
 else str=(S803AF2B4_f8*)IzStringRep_Create((void *)&ev3->f8,(char*)name,len,0);
 ev3->f8=str;
-} else ev3->f8=NULL;
+} else ev3->f8=PC_CAST(struct S803AF2B4_f8 *) NULL;
 for(i=0;i<arg0->f20;i++) ScrValue_SaveHsl(&arg0->f24[i],ev3,lbl_803B8C60.s21D);
 }
-ref=((void*)arg0->f1C);
+ref=PC_CAST(T_ReleaseEntryA5C9C_ptr *) ((void*)arg0->f1C);
 if(ref) ScrInst_Save(ref,ev);
 n=ScrFlag_GetCount(ScrFlag_Get(),5);
 range[0]=(*lbl_80571CA8); range[1]=n;
@@ -2192,20 +2415,27 @@ ScrFlagStore_Save(collection,(s32*)&lbl_80571CB0,1,buf,m);
 idx=ScrSystem_AddSaveChunk(ScrSystem_Get(),buf);
 t160.value=idx; t160.str=NULL; t160.flags=0;
 IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s160),&t160);
-if((u32)&t160.str != 0) { ref=t160.str; if(ref && --ref->f8==0) IzFree(ref,0); }
+if((u32)&t160.str != 0) { ref=PC_CAST(T_ReleaseEntryA5C9C_ptr *) t160.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 cleanup=(u8*)collection;
 CipherStore_Release(cleanup); ScrFlagStore_ClearStrings(cleanup); if(cleanup) CipherStore_Release(cleanup);
 }
 
+#ifdef TARGET_PC
+void * ScrFlag_Create(s32 arg0) {
+#else
 void ScrFlag_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     void *ScrFlag_ctor(ScrFlag *, s32);
     void *temp_r3;
 
     temp_r3 = GnkTask_New(0x68);
     if (temp_r3 != NULL) {
-        ScrFlag_ctor(temp_r3, arg0);
+        ScrFlag_ctor(PC_CAST(ScrFlag *) temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 ScrFlag *ScrFlag_Get(void) {
@@ -2213,15 +2443,22 @@ ScrFlag *ScrFlag_Get(void) {
     return gScrFlag;
 }
 
+#ifdef TARGET_PC
+void * ScrSystem_Create(s32 arg0) {
+#else
 void ScrSystem_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK ScrSystem_ctor(ScrSystem *, s32);
     void *temp_r3;
 
     temp_r3 = GnkTask_New(0x60);
     if (temp_r3 != 0) {
-        ScrSystem_ctor(temp_r3, arg0);
+        ScrSystem_ctor(PC_CAST(ScrSystem *) temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 ScrSystem *ScrSystem_Get(void) {
@@ -2231,7 +2468,11 @@ ScrSystem *ScrSystem_Get(void) {
 
 void ScrReadFlag(ScrHandle *arg0, s32 arg1, s32 arg2) {
     ScrFlag *ScrFlag_Get(void);
+#ifdef TARGET_PC
+    M2C_UNK ScrFlag_Read(ScrHandle *, ScrFlag *, s32, s32);
+#else
     M2C_UNK ScrFlag_Read();
+#endif
     ScrFlag *temp;
 
     temp = ScrFlag_Get();
@@ -2284,7 +2525,7 @@ void *GnuFileCache_dtor(GnuFileCache *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = GnuFileCache_vtbl;
         if ((u32) gGnuFileCache == (u32) arg0) {
-            gGnuFileCache = NULL;
+            gGnuFileCache = PC_CAST(GnuFileCache *) NULL;
         }
         node = arg0->f40;
         while (node != NULL) {
@@ -2306,35 +2547,51 @@ void GnuFileCache_Phase2Pre(GnuFileCache *arg0) {
 void *GnuFileCache_FindRequest(GnuFileCache *,GnuFileCacheReq*,s32,GnuFileCacheReq*);
 void GnuFileCache_StartRequest(GnuFileCache *,GnuFileCacheReq *);
 M2C_UNK GnuFileCache_FailRequest(s32,GnuFileCacheReq *);
+#ifdef TARGET_PC
+M2C_UNK GnuFileCache_RemoveRequest(GnuFileCache *,GnuFileCacheReq*);
+#else
 M2C_UNK GnuFileCache_RemoveRequest(GnuFileCache *,void*);
+#endif
 void *GnuFileCache_FindEntry(GnuFileCache *,GnuFileCacheReq*);
+#ifdef TARGET_PC
+void GnuFileCache_ExecStore(GnuFileCache *,GnuFileCacheReq *);
+#else
 void GnuFileCache_ExecStore(s32,GnuFileCacheReq *);
+#endif
+#ifdef TARGET_PC
+void fn_800A73C4(GnuFileCache *,GnuFileCacheReq *);
+#else
 void fn_800A73C4(s32,GnuFileCacheReq *);
+#endif
 void GnuFileCache_ExecFetch(s32,GnuFileCacheReq *);
+#ifdef TARGET_PC
+void GnuFileCache_ExecSetBuffer(GnuFileCache *,T800A6D68_cur*);
+#else
 void GnuFileCache_ExecSetBuffer(GnuFileCache *,void*);
+#endif
 void GnuFileCache_ExecFind(s32,GnuFileCacheReq *);
 GnuFileCacheReq *p;
 GnuFileCacheReq *cur;
 for(;;) {
 if(arg0->f44==NULL && arg0->f40!=NULL) {
-p=GnuFileCache_FindRequest(arg0,(arg0->f40),3,NULL);
+p=PC_CAST(GnuFileCacheReq *) GnuFileCache_FindRequest(arg0,(arg0->f40),3,PC_CAST(GnuFileCacheReq *) NULL);
 if(p) GnuFileCache_StartRequest(arg0,p);
 else {
-p=GnuFileCache_FindRequest(arg0,(arg0->f40),4,NULL);
+p=PC_CAST(GnuFileCacheReq *) GnuFileCache_FindRequest(arg0,(arg0->f40),4,PC_CAST(GnuFileCacheReq *) NULL);
 while(p) {
 if(GnuFileCache_FindEntry(arg0,p)) { GnuFileCache_StartRequest(arg0,p); goto selected; }
 if(!GnuFileCache_FindRequest(arg0,(arg0->f40),1,p)) {
 GnuFileCache_FailRequest((s32)arg0,p);
-p=GnuFileCache_FindRequest(arg0,(GnuFileCacheReq*)GnuFileCache_RemoveRequest(arg0,p),4,NULL);
-} else p=GnuFileCache_FindRequest(arg0,(p->f144),4,NULL);
+p=PC_CAST(GnuFileCacheReq *) GnuFileCache_FindRequest(arg0,(GnuFileCacheReq*)GnuFileCache_RemoveRequest(arg0,p),4,PC_CAST(GnuFileCacheReq *) NULL);
+} else p=PC_CAST(GnuFileCacheReq *) GnuFileCache_FindRequest(arg0,(p->f144),4,PC_CAST(GnuFileCacheReq *) NULL);
 }
-p=GnuFileCache_FindRequest(arg0,(arg0->f40),2,NULL);
+p=PC_CAST(GnuFileCacheReq *) GnuFileCache_FindRequest(arg0,(arg0->f40),2,PC_CAST(GnuFileCacheReq *) NULL);
 while(p) {
 if(GnuFileCache_FindEntry(arg0,p)) { GnuFileCache_StartRequest(arg0,p); goto selected; }
 if(!GnuFileCache_FindRequest(arg0,(arg0->f40),1,p)) {
 GnuFileCache_FailRequest((s32)arg0,p);
-p=GnuFileCache_FindRequest(arg0,(GnuFileCacheReq*)GnuFileCache_RemoveRequest(arg0,p),2,NULL);
-} else p=GnuFileCache_FindRequest(arg0,(p->f144),2,NULL);
+p=PC_CAST(GnuFileCacheReq *) GnuFileCache_FindRequest(arg0,(GnuFileCacheReq*)GnuFileCache_RemoveRequest(arg0,p),2,PC_CAST(GnuFileCacheReq *) NULL);
+} else p=PC_CAST(GnuFileCacheReq *) GnuFileCache_FindRequest(arg0,(p->f144),2,PC_CAST(GnuFileCacheReq *) NULL);
 }
 GnuFileCache_StartRequest(arg0,arg0->f40);
 }
@@ -2343,14 +2600,26 @@ selected:
 cur=arg0->f44;
 if(!cur) break;
 switch(cur->f13C) {
+#ifdef TARGET_PC
+case 1: GnuFileCache_ExecStore(arg0,cur); break;
+#else
 case 1: GnuFileCache_ExecStore((s32)arg0,cur); break;
+#endif
 case 2: GnuFileCache_ExecFetch((s32)arg0,cur); break;
+#ifdef TARGET_PC
+case 3: GnuFileCache_ExecSetBuffer(arg0,(T800A6D68_cur *)cur); break;
+#else
 case 3: GnuFileCache_ExecSetBuffer(arg0,cur); break;
+#endif
 case 4: GnuFileCache_ExecFind((s32)arg0,cur); break;
+#ifdef TARGET_PC
+case 5: fn_800A73C4(arg0,cur); break;
+#else
 case 5: fn_800A73C4((s32)arg0,cur); break;
+#endif
 }
 if(arg0->f44->f4&0x80000000) break;
-arg0->f44=NULL;
+arg0->f44=PC_CAST(struct GnuFileCacheReq *) NULL;
 }
 }
 
@@ -2386,7 +2655,11 @@ if(state==2)goto state2;
 return;
 state0:
 if(!((void*)arg0->f34)){GnuFileCache_FailRequest((s32)arg0,arg1);return;}
+#ifdef TARGET_PC
+if(GnuFileCache_FindEntry(arg0,arg1)){((M2C_UNK (*)(s32,void*, s32))GnuFileCache_FinishRequest)((s32)arg0,arg1, 0);return;} /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
 if(GnuFileCache_FindEntry(arg0,arg1)){((M2C_UNK(*)(s32,void*))GnuFileCache_FinishRequest)((s32)arg0,arg1);return;}
+#endif
 arg1->f140++;
 state1:
 tail=(T_GnuFileCacheReq_Find_p *)arg0->f3C;
@@ -2429,13 +2702,17 @@ p=arg1->f150;
 if(p && (p->f4&0x80000000))return;
 if(arg1->f154 && (arg1->f154->f4&0x80000000))return;
 if(p){
-delete (GnkTaskV*)p;
+SWV_VDELETE((GnkTaskV*)p);
 arg1->f150=0;}
 p=arg1->f154;
 if(p){
-delete (GnkTaskV*)p;
+SWV_VDELETE((GnkTaskV*)p);
 arg1->f154=0;}
+#ifdef TARGET_PC
+((M2C_UNK (*)(s32,void*, s32))GnuFileCache_FinishRequest)((s32)arg0,arg1, 0);return; /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
 ((M2C_UNK(*)(s32,void*))GnuFileCache_FinishRequest)((s32)arg0,arg1);return;
+#endif
 }
 #pragma global_optimizer reset
 
@@ -2542,20 +2819,34 @@ p=arg1->f150;
 if(p && (p->f4&0x80000000))return;
 if(arg1->f154 && (arg1->f154->f4&0x80000000))return;
 if(p){
-delete (GnkTaskV*)p;
+SWV_VDELETE((GnkTaskV*)p);
 arg1->f150=0;}
 p=arg1->f154;
 if(p){
-delete (GnkTaskV*)p;
+SWV_VDELETE((GnkTaskV*)p);
 arg1->f154=0;}
+#ifdef TARGET_PC
+((M2C_UNK (*)(s32,void*, s32))GnuFileCache_FinishRequest)((s32)arg0,arg1, 0);return; /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
 ((M2C_UNK(*)(s32,void*))GnuFileCache_FinishRequest)((s32)arg0,arg1);return;
+#endif
+#ifdef TARGET_PC
+#pragma cplusplus on
+#endif
 #pragma cplusplus reset
 }
+#ifdef TARGET_PC
+#pragma cplusplus reset
+#endif
 #pragma global_optimizer reset
 
 #pragma cplusplus on
 extern "C" void GnuFileCache_ExecFetch(s32 arg0, GnuFileCacheReq *arg1) {
+#ifdef TARGET_PC
+    void *GnuFileCache_FindEntry(GnuFileCache *, GnuFileCacheReq *);
+#else
     void *GnuFileCache_FindEntry();
+#endif
     M2C_UNK GnuFileCache_FailRequest(s32, GnuFileCacheReq *);
     M2C_UNK GnuFileCache_FinishRequest(s32, GnuFileCacheReq *, s32);
     void *GnkNew(s32);
@@ -2569,7 +2860,11 @@ extern "C" void GnuFileCache_ExecFetch(s32 arg0, GnuFileCacheReq *arg1) {
 
     switch (arg1->f140) {
     case 0:
+#ifdef TARGET_PC
+        data = (T_GnuFileCacheReq_Find_p *)GnuFileCache_FindEntry((GnuFileCache *)arg0, arg1);
+#else
         data = (T_GnuFileCacheReq_Find_p *)GnuFileCache_FindEntry();
+#endif
         if (data == 0) {
             GnuFileCache_FailRequest(arg0, arg1);
             break;
@@ -2601,15 +2896,19 @@ extern "C" void GnuFileCache_ExecFetch(s32 arg0, GnuFileCacheReq *arg1) {
             break;
         }
         if (o != 0) {
-            delete o;
+            SWV_VDELETE(o);
             arg1->f150 = 0;
         }
         o = (GnkTaskV *)arg1->f154;
         if (o != 0) {
-            delete o;
+            SWV_VDELETE(o);
             arg1->f154 = 0;
         }
+#ifdef TARGET_PC
+        ((M2C_UNK (*)(s32, void *, s32))GnuFileCache_FinishRequest)(arg0, arg1, 0); /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
         ((M2C_UNK (*)(s32, void *))GnuFileCache_FinishRequest)(arg0, arg1);
+#endif
         break;
     }
 }
@@ -2630,13 +2929,21 @@ case 0:
 newSize=((u32)arg1->f14C);
 if(!newSize || !(newBase=((u32)arg1->f148))){
 arg0->f34=0;arg0->f38=0;arg0->f3C=0;
+#ifdef TARGET_PC
+((M2C_UNK (*)(s32,void*, s32))GnuFileCache_FinishRequest)(((s32)arg0),arg1, 0); break; /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
 ((M2C_UNK (*)(s32,void*))GnuFileCache_FinishRequest)(((s32)arg0),arg1); break;
+#endif
 }
 if(!arg0->f3C){
 arg0->f34=newBase;
 arg0->f38=((u32)arg1->f14C);
 arg0->f3C=0;
+#ifdef TARGET_PC
+((M2C_UNK (*)(s32,void*, s32))GnuFileCache_FinishRequest)(((s32)arg0),arg1, 0); break; /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
 ((M2C_UNK (*)(s32,void*))GnuFileCache_FinishRequest)(((s32)arg0),arg1); break;
+#endif
 }
 if(newSize<((u32)arg0->f38))goto shrink;
 case 1:
@@ -2653,8 +2960,12 @@ arg1->f140++;
 case 2:
 obj=((GnkTaskV*)arg1->f150);
 if(!obj || !(obj->f4&0x80000000)){
-if(obj){delete obj;arg1->f150=0;}
+if(obj){SWV_VDELETE(obj);arg1->f150=0;}
+#ifdef TARGET_PC
+((M2C_UNK (*)(s32,void*, s32))GnuFileCache_FinishRequest)(((s32)arg0),arg1, 0); /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
 ((M2C_UNK (*)(s32,void*))GnuFileCache_FinishRequest)(((s32)arg0),arg1);
+#endif
 }break;
 case 10:
 shrink:
@@ -2688,8 +2999,12 @@ arg1->f140++;
 case 11:
 obj=((GnkTaskV*)arg1->f150);
 if(!obj || !(obj->f4&0x80000000)){
-if(obj){delete obj;arg1->f150=0;}
+if(obj){SWV_VDELETE(obj);arg1->f150=0;}
+#ifdef TARGET_PC
+((M2C_UNK (*)(s32,void*, s32))GnuFileCache_FinishRequest)(((s32)arg0),arg1, 0); /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
 ((M2C_UNK (*)(s32,void*))GnuFileCache_FinishRequest)(((s32)arg0),arg1);
+#endif
 }break;
 }
 }
@@ -2699,11 +3014,19 @@ if(obj){delete obj;arg1->f150=0;}
 void GnuFileCache_ExecFind(s32 arg0, GnuFileCacheReq *arg1) {
     M2C_UNK GnuFileCache_FailRequest(s32, GnuFileCacheReq *);
     M2C_UNK GnuFileCache_FinishRequest(s32, GnuFileCacheReq *, s32);
+#ifdef TARGET_PC
+    void *GnuFileCache_FindEntry(GnuFileCache *, GnuFileCacheReq *);
+#else
     void *GnuFileCache_FindEntry();
+#endif
     s32 temp_r5;
     T_GnuFileCacheReq_Find_p *temp_r3;
 
+#ifdef TARGET_PC
+    temp_r3 = PC_CAST(T_GnuFileCacheReq_Find_p *) GnuFileCache_FindEntry((GnuFileCache *)arg0, arg1);
+#else
     temp_r3 = GnuFileCache_FindEntry();
+#endif
     if (temp_r3 != NULL) {
         temp_r5 = temp_r3->f4;
         arg1->f14C = (s32) (temp_r5 + temp_r3->f8);
@@ -2772,9 +3095,17 @@ void *GnuFileCache_FindRequest(GnuFileCache *arg0, GnuFileCacheReq *arg1, s32 ar
 }
 
 void GnuFileCache_StartRequest(GnuFileCache *arg0, GnuFileCacheReq *arg1) {
+#ifdef TARGET_PC
+    M2C_UNK GnuFileCache_RemoveRequest(GnuFileCache *, GnuFileCacheReq *);
+#else
     M2C_UNK GnuFileCache_RemoveRequest();
+#endif
     if (((void *) arg0->f44 == NULL) && (arg1 != NULL)) {
+#ifdef TARGET_PC
+        GnuFileCache_RemoveRequest(arg0, arg1);
+#else
         GnuFileCache_RemoveRequest();
+#endif
         arg1->f4 = (s32) (((s32)arg1->f4) | 0x8000);
         arg0->f44 = arg1;
     }
@@ -2782,10 +3113,16 @@ void GnuFileCache_StartRequest(GnuFileCache *arg0, GnuFileCacheReq *arg1) {
 
 M2C_UNK GnuFileCache_FailRequest(s32 arg0, GnuFileCacheReq *arg1) {
     arg1->f4 = (s32) (((((s32)arg1->f4) & 0x7FFFFFFF) | 0x40000000) & 0xFFFF7FFF);
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 M2C_UNK GnuFileCache_FinishRequest(s32 arg0, GnuFileCacheReq *arg1, s32 arg2) {
     arg1->f4 = (s32) (((((s32)arg1->f4) & 0x7FFFFFFF) | 0x20000000) & 0xFFFF7FFF);
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void GnuFileCache_AddRequest(GnuFileCache *arg0, GnuFileCacheReq *arg1) {
@@ -2822,7 +3159,7 @@ M2C_UNK GnuFileCache_RemoveRequest(GnuFileCache *arg0, GnuFileCacheReq *arg1) {
         }
     }
     next = arg1->f144;
-    arg1->f144 = NULL;
+    arg1->f144 = PC_CAST(struct GnuFileCacheReq *) NULL;
     return (M2C_UNK) next;
 }
 
@@ -2878,9 +3215,9 @@ GnkTaskV *p;
 if(arg0) {
 p=((GnkTaskV *)arg0->f150);
 arg0->f10=GnuFileCacheReq_vtbl;
-if(p) {delete p;arg0->f150=0;}
+if(p) {SWV_VDELETE(p);arg0->f150=0;}
 p=((GnkTaskV *)arg0->f154);
-if(p) {delete p;arg0->f154=0;}
+if(p) {SWV_VDELETE(p);arg0->f154=0;}
 if(gGnuFileCache) GnuFileCache_RemoveRequest((GnuFileCache *)gGnuFileCache,arg0);
 GnkTask_dtor(arg0,0);
 if(arg1>0) GnkTask_Delete(arg0);
@@ -2982,7 +3319,7 @@ arg0->f14C=0;
 arg0->f150=0;
 arg0->f154=0;
 if(((s32)gGnuFileCache->f44)==0) {
-p=GnuFileCache_FindEntry(gGnuFileCache,arg0);
+p=PC_CAST(T_GnuFileCacheReq_Find_p *) GnuFileCache_FindEntry(gGnuFileCache,arg0);
 if(p) {
 arg0->f4=(arg0->f4_1&0x7FFFFFFF)|0x20000000;
 arg0->f14C=p->f4+p->f8;
@@ -3015,15 +3352,22 @@ extern "C" s32 GnuFileCacheReq_CanDelete(T_GnuFileCacheReq_CanDelete_arg0 *arg0)
 }
 #pragma cplusplus reset
 
+#ifdef TARGET_PC
+void * GnuFileCache_Create(s32 arg0) {
+#else
 void GnuFileCache_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK GnuFileCache_ctor(GnuFileCache *, s32);
     void *temp_r3;
 
     temp_r3 = GnkTask_New(0x4C);
     if (temp_r3 != 0) {
-        GnuFileCache_ctor(temp_r3, arg0);
+        GnuFileCache_ctor(PC_CAST(GnuFileCache *) temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 void *GnuCcol_ctor(GnuCcol *arg0) {
@@ -3043,7 +3387,11 @@ void *GnuCcol_ctor(GnuCcol *arg0) {
 
 void *GnuCcol_dtor(GnuCcol *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
+#ifdef TARGET_PC
+    void *GnuCcol_Clear(GnuCcol *);
+#else
     void GnuCcol_Clear(GnuCcol *);
+#endif
 
     extern u8 IzBase_vtbl[];
 
@@ -3062,9 +3410,21 @@ void *GnuCcol_dtor(GnuCcol *arg0, s32 arg1) {
 }
 
 s32 GnuCcol_Setup(GnuCcol *arg0,s32 arg1) {
+#ifdef TARGET_PC
+void *GnuCcol_Clear(GnuCcol *);
+#else
 void GnuCcol_Clear(GnuCcol *);
+#endif
+#ifdef TARGET_PC
+s32 GnuCcol_SelectGroup(ScrProcess *, u32);
+#else
 s32 GnuCcol_SelectGroup();
+#endif
+#ifdef TARGET_PC
+s32 IzCcol_Setup(s32); s32 IzCcol_GetGroupCount(s32); s32 IzCcol_GetGroup(s32, u32);
+#else
 s32 IzCcol_Setup(s32); s32 IzCcol_GetGroupCount(s32); s32 IzCcol_GetGroup();
+#endif
 void *IzCcol_GetGroupItem(s32,s32); void *IzCcol_GetItemEntry(void *,s32);
 u32 a,b,c,d;
 f32 f;
@@ -3078,11 +3438,15 @@ if(!IzCcol_Setup(arg1))return 0;
 arg0->count=IzCcol_GetGroupCount(arg1);
 if(!arg0->count) arg0->f24=0;
 else arg0->f24=IzCcol_GetGroup(arg1,0);
+#ifdef TARGET_PC
+GnuCcol_SelectGroup((ScrProcess *)arg0,0);
+#else
 GnuCcol_SelectGroup(arg0,0);
+#endif
 for(i=0;i<arg0->f1C;i++) {
-p=IzCcol_GetGroupItem(arg0->f24,i);
+p=PC_CAST(IzTask *) IzCcol_GetGroupItem(arg0->f24,i);
 if(p) {
-p=IzCcol_GetItemEntry(p,0);
+p=PC_CAST(IzTask *) IzCcol_GetItemEntry(p,0);
 a=((u32)p->f0); p->f0=__lwbrx(&a,0);
 b=p->f4; p->f4=__lwbrx(&b,0);
 c=((u32)p->f8); p->f8=__lwbrx(&c,0);
@@ -3099,25 +3463,52 @@ arg0->f4|=0x20000000;
 return 1;
 }
 
+#ifdef TARGET_PC
+void * GnuCcol_Clear(GnuCcol *arg0) { /* PC: callers read r3 */
+#else
 void GnuCcol_Clear(GnuCcol *arg0) {
+#endif
     arg0->f14 = 0;
     arg0->f24 = 0;
     arg0->f18 = 0;
     arg0->f1C = 0;
+#ifdef TARGET_PC
+    return (void *)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
+#ifdef TARGET_PC
+s32 GnuCcol_SelectGroup(ScrProcess *arg0, u32 arg1) {
+#else
 s32 GnuCcol_SelectGroup(ScrProcess *arg0) {
+#endif
+#ifdef TARGET_PC
+    s32 IzCcol_GetGroup(s32, u32);
+#else
     s32 IzCcol_GetGroup();
+#endif
+#ifdef TARGET_PC
+    s32 IzCcol_GetGroupItemCount(s32);
+#else
     s32 IzCcol_GetGroupItemCount();
+#endif
     s32 temp_r0;
     s32 temp_r3;
 
     temp_r0 = ((s32)arg0->f14);
     if (temp_r0 != 0) {
+#ifdef TARGET_PC
+        temp_r3 = IzCcol_GetGroup(temp_r0, arg1);
+#else
         temp_r3 = IzCcol_GetGroup(temp_r0);
+#endif
         arg0->f24 = temp_r3;
         if (temp_r3 != 0) {
+#ifdef TARGET_PC
+            arg0->f1C = IzCcol_GetGroupItemCount(temp_r3);
+#else
             arg0->f1C = IzCcol_GetGroupItemCount();
+#endif
             return 1;
         }
     }
@@ -3127,8 +3518,16 @@ s32 GnuCcol_SelectGroup(ScrProcess *arg0) {
 }
 
 s32 GnuCcol_SelectGroupById(ScrProcess *arg0, u32 arg1) {
+#ifdef TARGET_PC
+    s32 IzCcol_GetGroup(s32, u32);
+#else
     s32 IzCcol_GetGroup();
+#endif
+#ifdef TARGET_PC
+    s32 IzCcol_GetGroupItemCount(s32);
+#else
     s32 IzCcol_GetGroupItemCount();
+#endif
     u32 *temp_r3;
     u32 i;
 
@@ -3137,7 +3536,11 @@ s32 GnuCcol_SelectGroupById(ScrProcess *arg0, u32 arg1) {
             temp_r3 = (u32 *) IzCcol_GetGroup(((s32)arg0->f14), i);
             arg0->f24 = (s32)(temp_r3);
             if (*temp_r3 == arg1) {
+#ifdef TARGET_PC
+                arg0->f1C = IzCcol_GetGroupItemCount((s32) temp_r3);
+#else
                 arg0->f1C = IzCcol_GetGroupItemCount(temp_r3);
+#endif
                 return 1;
             }
         }
@@ -3152,15 +3555,15 @@ s32 GnuCcol_GetShapeAttr(const T_GnuCcol_GetShapeAttr_arg0 *arg0, s32 arg1) {
     void *IzCcol_GetItemEntry(void *, s32);
     IzTask *temp_r3;
 
-    temp_r3 = (void *) arg0->f24;
+    temp_r3 = PC_CAST(IzTask *) (void *) arg0->f24;
     if (temp_r3 == NULL) {
         return 0;
     }
-    temp_r3 = IzCcol_GetGroupItem((s32) temp_r3, arg1);
+    temp_r3 = PC_CAST(IzTask *) IzCcol_GetGroupItem((s32) temp_r3, arg1);
     if (temp_r3 == NULL) {
         return 0;
     }
-    temp_r3 = IzCcol_GetItemEntry(temp_r3, 0);
+    temp_r3 = PC_CAST(IzTask *) IzCcol_GetItemEntry(temp_r3, 0);
     if (temp_r3 != NULL) {
         return temp_r3->fC;
     }
@@ -3177,9 +3580,9 @@ void IzMtx_MultVec(f32*,void*,f32*);
 f32 matrix[12]; IzTask *p; s32 resource;
 resource=arg0->f24;
 if(!resource) return 0;
-p=IzCcol_GetGroupItem(resource,arg2);
+p=PC_CAST(IzTask *) IzCcol_GetGroupItem(resource,arg2);
 if(!p) return 0;
-p=IzCcol_GetItemEntry(p,0);
+p=PC_CAST(IzTask *) IzCcol_GetItemEntry(p,0);
 if(!p) return 0;
 if(p->f4!=2) return 0;
 if(!IzCcol_GetEntryBounds(arg1,p)) return 0;
@@ -3201,9 +3604,9 @@ s32 GnuCcol_FindShapeByNode(const ScrProcess *arg0, u32 arg1, s32 arg2) {
         return -1;
     }
     for (i = 0; i < arg0->f1C; i++) {
-        temp_r3 = IzCcol_GetGroupItem(arg0->f24, i);
+        temp_r3 = PC_CAST(IzTask *) IzCcol_GetGroupItem(arg0->f24, i);
         if (temp_r3 != NULL) {
-            temp_r3 = IzCcol_GetItemEntry(temp_r3, 0);
+            temp_r3 = PC_CAST(IzTask *) IzCcol_GetItemEntry(temp_r3, 0);
             if (temp_r3 != NULL && ((u32)temp_r3->f8) == arg1) {
                 if (arg2 != 0) {
                     arg2--;
@@ -3231,17 +3634,24 @@ void *GnuChunk_Find(u32 *arg0, u32 arg1) {
         size = ((raw << 8) & 0xFF0000) | (raw << 24);
         size = (size & ~0xFF00) | ((raw >> 8) & 0xFF00);
         size = (size & ~0xFF) | (raw >> 24);
+#ifdef TARGET_PC
+        size = raw; /* PC: the data is little-endian, no swap */
+#endif
         if (size < 0x10) {
             GnkErrorf(lbl_803B8E88);
             break;
         }
         tag = arg0[0];
+#ifdef TARGET_PC
+        if (tag == SWV_FOURCC(arg1)) { /* PC: callers pass the tag as a BE-order constant; the chunk holds its bytes */
+#else
         if (tag == arg1) {
+#endif
             return arg0;
         }
         raw = arg0[1];
-        arg0 = (u32 *) ((u8 *) arg0 + size + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)));
-    } while (tag != 0x454F4643);
+        arg0 = (u32 *) ((u8 *) arg0 + size + SWV_SWAP32(raw, ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24))));
+    } while (tag != SWV_FOURCC(0x454F4643));
     return NULL;
 }
 
@@ -3260,20 +3670,27 @@ void *GnuChunk_FindNth(u32 *arg0, u32 arg1, s32 arg2, s32 arg3) {
         size = ((raw << 8) & 0xFF0000) | (raw << 24);
         size = (size & ~0xFF00) | ((raw >> 8) & 0xFF00);
         size = (size & ~0xFF) | (raw >> 24);
+#ifdef TARGET_PC
+        size = raw; /* PC: the data is little-endian, no swap */
+#endif
         if (size < 0x10) {
             GnkErrorf(lbl_803B8E88);
             break;
         }
         tag = arg0[0];
+#ifdef TARGET_PC
+        if (tag == SWV_FOURCC(arg1)) { /* PC: callers pass the tag as a BE-order constant; the chunk holds its bytes */
+#else
         if (tag == arg1) {
+#endif
             if (arg2 == 0) {
                 return arg0;
             }
             arg2--;
         }
         raw = arg0[1];
-        arg0 = (u32 *) ((u8 *) arg0 + size + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)));
-    } while (tag != 0x454F4643);
+        arg0 = (u32 *) ((u8 *) arg0 + size + SWV_SWAP32(raw, ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24))));
+    } while (tag != SWV_FOURCC(0x454F4643));
     return NULL;
 }
 
@@ -3281,17 +3698,29 @@ M2C_UNK CipherStore_Setup(void *arg0, s32 * __restrict arg1, s32 arg2, s32 arg3)
 
 void CipherStore_Release(void *arg0);
 
+#ifdef TARGET_PC
+s32 CipherStore_GetCount(void *, s32);
+#else
 s32 CipherStore_GetCount(void);
+#endif
 
 void *GnkNew(s32);
 
+#ifdef TARGET_PC
+extern u8 DivCg_vtbl[];
+#else
 u8 DivCg_vtbl[];
+#endif
 
 M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 void * GnuMemCopyTask_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
+#ifdef TARGET_PC
+extern u8 GnuMovie_vtbl[];
+#else
 u8 GnuMovie_vtbl[];
+#endif
 
 /* .data 803EBFB0-803EC0D0 */
 void IzTask_Kill();

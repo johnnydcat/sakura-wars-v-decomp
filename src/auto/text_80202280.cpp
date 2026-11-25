@@ -420,7 +420,7 @@ M2C_UNK AdvLogWin_Release(Obj8040A4C4 *arg0) {
         for (j = 0; j < 3; j++) {
             p = cur->fB0.p;
             if (p) {
-                delete p;
+                SWV_VDELETE(p);
                 cur->fB0.p2 = NULL;
             }
             cur = (V_AdvLogWin_Release_cur *)(&cur->f4);
@@ -638,7 +638,7 @@ void AdvLogWin_SetLine(Obj8040A4C4 *arg0, s32 arg1) {
     for (i = 0; i < 3; i++, pp++) {
         o = (GnkTaskV *)pp[3];
         if (o != NULL) {
-            delete o;
+            SWV_VDELETE(o);
             pp[3] = NULL;
         }
     }
@@ -1178,7 +1178,11 @@ void AdvLogWin_CmdDisplay(Obj8040A4C4 *arg0) {
     void SysRequestAdvSE(s32, s32, s32);
     s32 MrsResSlot_GetParts(s32);
     s32 MrsMesLog_GetCount(s32);
+#ifdef TARGET_PC
+    s32 __cvt_fp2unsigned(f64);
+#else
     s32 __cvt_fp2unsigned(f32);
+#endif
         
     extern T_lbl_8043B210 gGnkSequenceParam;
     void GnuTextBuf_Clear(void*);
@@ -1555,7 +1559,11 @@ void AdvLogMessage(s16 arg0, s32 arg1, s32 arg2) {
 extern const Vec3u32 lbl_803C9750;
 
 static inline u32 swap32(u32 v) {
+#ifdef TARGET_PC
+    return SWV_FOURCC(v); /* PC: only called with tag constants: a real byte swap of the value */
+#else
     return __lwbrx(&v, 0);
+#endif
 }
 
 void AdvLogWin_SInit(void) {

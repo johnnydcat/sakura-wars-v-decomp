@@ -45,7 +45,11 @@ extern void *gSlgMain;
 void *ScrSystem_Get(void);
 
 s32 SlgUnit_IsAbkFinished(const void *, s32);
+#ifdef TARGET_PC
+void SlgUnitStateBeginTurn_dtor_thunk(s32, s32);
+#else
 void SlgUnitStateBeginTurn_dtor_thunk(s32);
+#endif
 
 M2C_UNK IzTask_Phase1Pre(void *);
 void fn_801BFC14(s32);
@@ -83,11 +87,19 @@ s32 SlgPadSys_IsAnyInput(void);
 
 M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
 
+#ifdef TARGET_PC
+void *SlgUnitStateBeginTurn_ctor(SlgUnitStateBeginTurn *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: ctor args forwarded to SlgUnitStateBase_ctor */
+#else
 void *SlgUnitStateBeginTurn_ctor(SlgUnitStateBeginTurn *arg0) {
+#endif
     extern void *SlgUnitStateBeginTurn_vtbl[];
     R_fn_800A6B60 *obj;
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
+#endif
     arg0->f10 = SlgUnitStateBeginTurn_vtbl;
     arg0->f34.f0 = &SlgUnitStateBeginTurn_vtbl[14];
     arg0->f0 = 0x4E544742;
@@ -170,15 +182,26 @@ void SlgUnitStateBeginTurn_Phase3Pre(void *arg0) {
  if (arg0) return;
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateBeginTurn_dtor_thunk(s32 arg0, s32 arg1) {
+    void *SlgUnitStateBeginTurn_dtor(void *, s32);
+    SlgUnitStateBeginTurn_dtor((void *)(arg0 - offsetof(SlgUnitStateBeginTurn, f34)), arg1);
+}
+#else
 void SlgUnitStateBeginTurn_dtor_thunk(s32 arg0) {
     M2C_UNK SlgUnitStateBeginTurn_dtor(s32);
     SlgUnitStateBeginTurn_dtor(arg0 - offsetof(SlgUnitStateBeginTurn, f34));
 }
+#endif
 
 static void fn_80197728(S_fn_80197728_801913E0 *arg0) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+#endif
     arg0->f60 = 1;
-    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(PC_CAST(void *)arg0->f4C, 0x2A94);
 }
 
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
@@ -190,7 +213,11 @@ void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 s32 fn_801C113C(void *);
 
 /* data (moved from auto_data/data_804055EC.c) */
+#ifdef TARGET_PC
+    void *SlgUnitStateBeginTurn_dtor(void *, s32);
+#else
     M2C_UNK SlgUnitStateBeginTurn_dtor(s32);
+#endif
 
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();

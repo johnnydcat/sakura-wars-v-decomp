@@ -2,6 +2,13 @@
 #include "common.h"
 #include "cls/S80362BB0.h"
 #include "cls/S80362C34.h"
+#ifdef TARGET_PC
+#ifdef __cplusplus
+#undef NULL
+#define NULL 0 /* PC: common.h's ((void*)0) does not convert to T* in C++ */
+#endif
+M2C_UNK HyError(s32, s32);
+#endif
 /* structs of this unit (struct conversion, hgen) */
 /* a list of 30-item chunks: the link is the chunk's first member */
 typedef struct ItemChunk {
@@ -384,7 +391,11 @@ typedef struct SortEntry803634 { u64 key; u32 value; u32 extra; } SortEntry80363
 s32 lbl_8056FAB0 = 1;
 u8 lbl_8056FAB4 = 1;
 
+#ifdef TARGET_PC
+extern volatile u32 __IPCRegs[8]; /* PC: Hollywood IPC registers, emulated by the platform layer */
+#else
 volatile u32 __IPCRegs[8] : 0xCD000000;
+#endif
 
 typedef struct IdEntry_803631E4 {
     u32 flags;
@@ -400,7 +411,12 @@ struct ObjBase {
     u8 pad[0x10];
 };
 struct DelObj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj();
+#endif
 };
 
 extern "C" void HyEnv_StackFree(struct Obj80362 *, void *);
@@ -526,7 +542,11 @@ void HyEnv_PrepareModelDraw(T_fn_803610E8_c *arg0, void *arg1) {
 }
 
 void HyEnv_PrepareBspDraw(T_fn_803610E8_c *arg0, void *arg1) {
+#ifdef TARGET_PC
+    s32 HyTexture_Load(void *, s32);
+#else
     void HyTexture_Load();
+#endif
     M2C_UNK HyTexUnit_Load(s32, s32);
     M2C_UNK IzRender_SetModelMtx(void *);
     extern T_lbl_80570998 *gHyEnvCurTexture;
@@ -598,8 +618,8 @@ s32 HyEnv_DrawModelCallback(V_fn_803610E8_s32_arg0 *arg0,S80362DC8 *arg1) {
     s32 idx;
     f32 x, y, z, w;
 
-    p = *self->f8;
-    HyEnv_ApplyModelAttr((void *)context, p->f88);
+    p = PC_CAST(T_fn_803610E8_p *) *self->f8;
+    HyEnv_ApplyModelAttr(PC_CAST(S80362CB8 *) (void *)context, p->f88);
     none = -1;
     while ((s32)p != 0) {
         if (p->f4->f90 == 0) {
@@ -647,7 +667,7 @@ s32 HyEnv_DrawModelCallback(V_fn_803610E8_s32_arg0 *arg0,S80362DC8 *arg1) {
                 } else {
                     a.v = p->f98;
                     if (a.v != 0) {
-                        arg0 = (void *)(((s32)p->f9C));
+                        arg0 = PC_CAST(V_fn_803610E8_s32_arg0 *) (void *)(((s32)p->f9C));
                         HyEnv_PrepareBspDraw(c, self->fC->f30);
                         IzModel_DrawCulledMtx((s32)&c->f3C, a.v, (s32)arg0);
                     } else {
@@ -661,13 +681,13 @@ s32 HyEnv_DrawModelCallback(V_fn_803610E8_s32_arg0 *arg0,S80362DC8 *arg1) {
                     HyEnv_PrepareModelDraw(c, (u8 *)&self->fC->f30);
                     IzModel_DrawLod((s32)c->f40, a.v);
                 } else {
-                    arg0 = (void *)(((s32)p->f94));
+                    arg0 = PC_CAST(V_fn_803610E8_s32_arg0 *) (void *)(((s32)p->f94));
                     if ((s32)arg0 == 0) {
-                        arg0 = (void *)(((s32)p->fC));
+                        arg0 = PC_CAST(V_fn_803610E8_s32_arg0 *) (void *)(((s32)p->fC));
                         if ((s32)arg0 == 0) {
                             a.v = p->f98;
                             if (a.v != 0) {
-                                arg0 = (void *)(((s32)p->f9C));
+                                arg0 = PC_CAST(V_fn_803610E8_s32_arg0 *) (void *)(((s32)p->f9C));
                                 HyEnv_PrepareModelDraw(c, (u8 *)&self->fC->f30);
                                 IzModel_DrawStaticMtx((s32)c->f40, a.v, (s32)arg0);
                             } else {
@@ -694,7 +714,7 @@ s32 HyEnv_DrawModelCallback(V_fn_803610E8_s32_arg0 *arg0,S80362DC8 *arg1) {
                     }
                 }
             } else {
-                arg0 = (void *)(((s32)p->f1C));
+                arg0 = PC_CAST(V_fn_803610E8_s32_arg0 *) (void *)(((s32)p->f1C));
                 if ((s32)arg0 != 0) {
                     c = (T_fn_803610E8_c *)p->f94;
                     if (c == 0) {
@@ -729,25 +749,25 @@ s32 HyEnv_DrawModelCallback(V_fn_803610E8_s32_arg0 *arg0,S80362DC8 *arg1) {
                         IzMorph_DrawPose((s32)a.c->f40, (s32)c, (s32)arg0->f3C, w);
                     }
                 } else {
-                    arg0 = (void *)(((s32)p->f94));
+                    arg0 = PC_CAST(V_fn_803610E8_s32_arg0 *) (void *)(((s32)p->f94));
                     if ((s32)arg0 == 0) {
                         c = (T_fn_803610E8_c *)p->fC;
                         if (c == 0) {
                             a.c = p->f4;
-                            arg0 = (void *)(((s32)p->f18));
+                            arg0 = PC_CAST(V_fn_803610E8_s32_arg0 *) (void *)(((s32)p->f18));
                             HyEnv_PrepareModelDraw(a.c, (u8 *)&self->fC->f30);
                             IzModel_DrawStaticMorphed((s32)a.c->f40, (s32)arg0->f3C);
                         } else {
                             e = (s32)p->f24;
                             if (e == 0) {
                                 a.c = p->f4;
-                                arg0 = (void *)(((s32)p->f18));
+                                arg0 = PC_CAST(V_fn_803610E8_s32_arg0 *) (void *)(((s32)p->f18));
                                 w = p->f10;
                                 HyEnv_PrepareModelDraw(a.c, (u8 *)&self->fC->f30);
                                 IzModel_DrawMotionMorphed((s32)a.c->f40, (s32)arg0->f3C, (s32)&c->f3C, w);
                             } else {
                                 a.c = p->f4;
-                                arg0 = (void *)(((s32)p->f18));
+                                arg0 = PC_CAST(V_fn_803610E8_s32_arg0 *) (void *)(((s32)p->f18));
                                 y = p->f2C;
                                 z = p->f10;
                                 w = p->f28;
@@ -785,7 +805,7 @@ s32 fn_80361698(S80361698 *arg0) {
  s32 d; T_fn_803610E8_c *c3,*c4,*c5;
  s32 a,b; Node3C_80361024 *b2;
  T_fn_80361698_p *p;
- p=*arg0->f8;
+ p=PC_CAST(T_fn_80361698_p *) *arg0->f8;
  fn_8039B944(p->fA4,p->fA8);
  a=p->f94;
  if(a==0) {
@@ -837,7 +857,7 @@ s32 fn_80361814(S80361698 *arg0) {
  s32 a,b; Node3C_80361024 *b2;
  T_fn_80361814_p *p;
  void *q;
- p=*arg0->f8;
+ p=PC_CAST(T_fn_80361814_p *) *arg0->f8;
  q=p->f40;
  fn_8039B944(p->fA4,p->fA8);
  a=p->f94;
@@ -895,9 +915,9 @@ s32 HyEnv_DrawModelCallback2(S80361698 *arg0,S80362DC8 *arg1) {
  s32 d; T_fn_803610E8_c *c1,*c3,*c4,*c5;
  s32 a,b; Node3C_80361024 *b2;
  T_fn_803619AC_p *p;
- p=*arg0->f8;
+ p=PC_CAST(T_fn_803619AC_p *) *arg0->f8;
  fn_8039B944(p->fA4,p->fA8);
- HyEnv_ApplyModelAttr((void*)arg1,p->f88);
+ HyEnv_ApplyModelAttr(PC_CAST(S80362CB8 *) (void*)arg1,p->f88);
  HyEnv_LoadLightSet(arg1,p->f8C,p->f0);
  if(p->fA0==0) {
  a=p->f94;
@@ -939,14 +959,18 @@ s32 HyEnv_DrawModelCallback2(S80361698 *arg0,S80362DC8 *arg1) {
 #pragma pop
 
 s32 HyEnv_PrimCallback(S80361B54 *arg0,S80362DC8 *arg1) {
+#ifdef TARGET_PC
+    s32 HyEnv_ApplyPrimAttr(S80362DC8 *, void *);
+#else
     M2C_UNK HyEnv_ApplyPrimAttr();
+#endif
     M2C_UNK HyEnv_LoadLightSet(S80362DC8 *, s32, s32);
     M2C_UNK HyTexUnit_Load(s32, s32);
     M2C_UNK HyPrimList_Draw(void *, s32);
     S8039290C *temp_r31;
 
-    temp_r31 = *arg0->f8;
-    HyEnv_ApplyPrimAttr(arg1, temp_r31->f48);
+    temp_r31 = PC_CAST(S8039290C *) *arg0->f8;
+    HyEnv_ApplyPrimAttr(arg1, PC_CAST(void *)temp_r31->f48);
     if (temp_r31->f50 != 0) {
         HyEnv_LoadLightSet(arg1, temp_r31->f50, 0x3FF);
     }
@@ -1200,9 +1224,18 @@ return 1;
 }
 #pragma pop
 
+#ifdef TARGET_PC
+void * HyDrawColorStrip(s32 arg0, s32 arg1, s32 arg2) { /* PC: callers read r3 */
+#else
 void HyDrawColorStrip(s32 arg0, s32 arg1, s32 arg2) {
+#endif
     s32 HyDrawColorStripImpl(s32, s32, s32, s32, s32);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)HyDrawColorStripImpl(arg0, arg1, arg1, arg2, 1); /* PC: the PPC returned its r3 */
+#else
     HyDrawColorStripImpl(arg0, arg1, arg1, arg2, 1);
+#endif
 }
 
 void HyDrawTexStrip(s32 arg0, s32 arg1, s32 arg2) {
@@ -1230,14 +1263,32 @@ void HyDrawTexStripProj(s32 arg0, s32 arg1, s32 arg2) {
     HyDrawTexStripProjImpl(arg0, arg1, arg1, arg2, 9);
 }
 
+#ifdef TARGET_PC
+void * HyDrawLinesEx(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void HyDrawLinesEx(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     M2C_UNK HyDrawLinesImpl(s32, s32, s32, s32, s32);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)HyDrawLinesImpl(arg0, arg1, arg2, arg3, 0xA); /* PC: the PPC returned its r3 */
+#else
     HyDrawLinesImpl(arg0, arg1, arg2, arg3, 0xA);
+#endif
 }
 
+#ifdef TARGET_PC
+void * HyDrawLines(s32 arg0, s32 arg1, s32 arg2) { /* PC: callers read r3 */
+#else
 void HyDrawLines(s32 arg0, s32 arg1, s32 arg2) {
+#endif
     M2C_UNK HyDrawLinesImpl(s32, s32, s32, s32, s32);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)HyDrawLinesImpl(arg0, arg1, arg1, arg2, 0xB); /* PC: the PPC returned its r3 */
+#else
     HyDrawLinesImpl(arg0, arg1, arg1, arg2, 0xB);
+#endif
 }
 
 void HyDrawColorLinesEx(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1250,9 +1301,18 @@ void HyDrawColorLines(s32 arg0, s32 arg1, s32 arg2) {
     HyDrawColorLinesImpl(arg0, arg1, arg1, arg2, 0xD);
 }
 
+#ifdef TARGET_PC
+void * fn_80362468(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void fn_80362468(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     s32 fn_80361E14(s32, s32, s32, s32, s32);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)fn_80361E14(arg0, arg1, arg2, arg3, 0x1E); /* PC: the PPC returned its r3 */
+#else
     fn_80361E14(arg0, arg1, arg2, arg3, 0x1E);
+#endif
 }
 
 s32 HyEnv_InitSystem(void) {
@@ -1276,7 +1336,7 @@ void HyEnv_ResetAll(void) {
     extern s32 gHyEnvList;
     T_lbl_805709A4 *var_r31;
 
-    var_r31 = (void *) gHyEnvList;
+    var_r31 = PC_CAST(T_lbl_805709A4 *) (void *) gHyEnvList;
     while (var_r31 != NULL) {
         HyEnv_EndFrame(var_r31);
         var_r31 = var_r31->f18;
@@ -1402,7 +1462,7 @@ M2C_UNK HyEnv_Setup(Obj80362 *arg0, s32 arg1) {
     if (temp != 0) {
         temp = HyMatrixStack_ctor(temp, 0x40, HySystem_GetHeap());
     }
-    arg0->unk190 = (void *) temp;
+    arg0->unk190 = PC_CAST(struct S80362980_f190 *) (void *) temp;
     if (temp == 0) {
         HyError(3, 0x57);
         obj->f4 |= 0x40000000;
@@ -1456,7 +1516,7 @@ extern "C" s32 HyEnv_FreeBuffers(Obj80362 *arg0) {
     }
     owned = (DelObj *) arg0->unk190;
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->unk190 = (S80362980_f190 *)NULL;
     }
     if (arg0->unk19C != 0) {
@@ -1497,8 +1557,12 @@ s32 HyEnv_GetMatrix(S80362980 *arg0) {
 }
 
 void HyEnv_SetMatrix(S80362980 *arg0, u32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK IzMtx_Copy(void *, void *);
+#else
     M2C_UNK IzMtx_Copy(s32, u32);
-    IzMtx_Copy(arg0->f190->f1C, arg1);
+#endif
+    IzMtx_Copy(PC_CAST(void *)arg0->f190->f1C, PC_CAST(void *)arg1);
 }
 
 s32 HyEnv_SetDrawTexture(S80362998 *arg0, T_fn_80362998_arg1 *arg1) {
@@ -1516,19 +1580,55 @@ void HyEnv_LoadTextureUnit(s32 arg0, s32 arg1) {
     HyTexUnit_Load(arg1, 1);
 }
 
+#ifdef TARGET_PC
+void HyEnv_Clear2(s32 arg0, s32 arg1) {
+#else
 void HyEnv_Clear2(void) {
+#endif
+#ifdef TARGET_PC
+    s32 HyEnv_AddClear2Entry(s32, s32);
+#else
     M2C_UNK HyEnv_AddClear2Entry();
+#endif
+#ifdef TARGET_PC
+    HyEnv_AddClear2Entry(arg0, arg1);
+#else
     HyEnv_AddClear2Entry();
+#endif
 }
 
+#ifdef TARGET_PC
+void HyEnv_AddGlareFilter(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void HyEnv_AddGlareFilter(void) {
+#endif
+#ifdef TARGET_PC
+    s32 HyEnv_AddGlareFilterEntry(s32, s32, s32, s32, s32);
+#else
     M2C_UNK HyEnv_AddGlareFilterEntry();
+#endif
+#ifdef TARGET_PC
+    HyEnv_AddGlareFilterEntry(arg0, arg1, arg2, arg3, arg4);
+#else
     HyEnv_AddGlareFilterEntry();
+#endif
 }
 
+#ifdef TARGET_PC
+void HyEnv_Clear(s32 arg0, s32 arg1) {
+#else
 void HyEnv_Clear(void) {
+#endif
+#ifdef TARGET_PC
+    s32 HyEnv_AddClearEntry(s32, s32);
+#else
     M2C_UNK HyEnv_AddClearEntry();
+#endif
+#ifdef TARGET_PC
+    HyEnv_AddClearEntry(arg0, arg1);
+#else
     HyEnv_AddClearEntry();
+#endif
 }
 
 s32 HyEnv_EndFrame(void *arg0);
@@ -1536,7 +1636,7 @@ s32 HyEnv_EndFrame(void *arg0) {
     void IzObjWarning(void *, const char *, ...);
     void IzMemCopy(s32, s32, s32);
     M2C_UNK IzMemSet(void *, s32, s32);
-    T_lbl_805709A4 *self = arg0;
+    T_lbl_805709A4 *self = PC_CAST(T_lbl_805709A4 *) arg0;
 
     IzMemCopy((s32)self->fD0, self->f120, 0x50);
     self->f120 = (s32)self->fD0;
@@ -1561,20 +1661,24 @@ typedef struct { u32 v; } W1_2AA4;
 static inline W1_2AA4 Mask2AA4(void) { W1_2AA4 w; w.v = 0xFFFF; return w; }
 s32 HyEnv_AddEntry(Obj80362 *arg,s32 arg1,s32 arg2) {
  Obj80362 *arg0=arg;
+#ifdef TARGET_PC
+ M2C_UNK IzMtx_Copy(void *, void *);
+#else
  M2C_UNK IzMtx_Copy();
+#endif
  T_fn_80362AA4_p *p;
  s32 m;
  struct Word { u32 value; } flags;
  T_fn_80362AA4_p_f8 *child;
  u32 bits;
  if(arg0->unk1B0>=arg0->unk1A0) {HyError(3,0x58);return 0;}
- p=(void*)(arg0->unk1A4+arg0->unk1B0*16);
+ p=PC_CAST(T_fn_80362AA4_p *) (void*)(arg0->unk1A4+arg0->unk1B0*16);
  p->f4=0;
  p->f0=0;
  m=arg0->unk1AC+(arg0->unk1B0<<1)*0x30;
  p->fC=m;
  p->f8= (T_fn_80362AA4_p_f8 *)(arg0->unk1A8+arg0->unk1B0*16);
- IzMtx_Copy(m,arg0->unk190->f1C);
+ IzMtx_Copy(PC_CAST(void *)m,PC_CAST(void *)arg0->unk190->f1C);
  arg0->unk1B0++;
  p->f8->f8=0;
  child=p->f8;
@@ -1599,7 +1703,7 @@ void HyEnv_CommitAttr(S80362BB0 *arg0) {
         temp_r3 = HyFrameAlloc(0x50);
         if (temp_r3 != 0) {
             IzMemCopy(temp_r3, ((s32)arg0->f120), 0x50);
-            arg0->f120 = (void *)(temp_r3);
+            arg0->f120 = PC_CAST(struct S80362BB0_f120 *) (void *)(temp_r3);
             return;
         }
         IzObjWarning(arg0, "prim buffer full.");
@@ -1691,7 +1795,7 @@ void *HyAlloc(s32);
 s32 HyEnv_StackPush(void *arg0, ItemChunk **list, s32 item) {
  if (*list == NULL) {
  alloc:
- *list = HyAlloc(0x80);
+ *list = PC_CAST(ItemChunk *) HyAlloc(0x80);
  if (*list == NULL) return 0;
  (*list)->next = NULL;
  (*list)->count = 0;
@@ -1743,7 +1847,7 @@ s32 HyEnv_PushAttr(void *arg0) {
         return 0;
     }
     obj->f124 = 1;
-    HyEnv_CommitAttr(arg0);
+    HyEnv_CommitAttr(PC_CAST(S80362BB0 *)arg0);
     return 1;
 }
 
@@ -1822,7 +1926,7 @@ s32 fn_803632F4(Obj80362 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 flags;
 
     id = arg0->unk120->f42;
-    slot = HyEnv_AllocVolumeSlot(arg0);
+    slot = PC_CAST(s32 *) HyEnv_AllocVolumeSlot(arg0);
     if (slot == NULL) {
         HyError(3, 0x5C);
         return 0;
@@ -1858,7 +1962,7 @@ s32 fn_803633CC(Obj80362 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 flags;
 
     id = arg0->unk120->f42;
-    slot = HyEnv_AllocVolumeSlot(arg0);
+    slot = PC_CAST(s32 *) HyEnv_AllocVolumeSlot(arg0);
     if (slot == NULL) {
         HyError(2, 0x5C);
         return 0;
@@ -1884,25 +1988,55 @@ s32 fn_803633CC(Obj80362 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return result;
 }
 
+#ifdef TARGET_PC
+s32 HyEnv_GetVolumeFlags(IdTable_803631E4 *arg0, u32 arg1) {
+#else
 s32 HyEnv_GetVolumeFlags(void) {
+#endif
+#ifdef TARGET_PC
+    s32 *HyEnv_FindVolume(IdTable_803631E4 *, u32);
+#else
     s32 *HyEnv_FindVolume();
+#endif
     s32 *temp_r3;
 
+#ifdef TARGET_PC
+    temp_r3 = HyEnv_FindVolume(arg0, arg1);
+#else
     temp_r3 = HyEnv_FindVolume();
+#endif
     if (temp_r3 != NULL) {
         return *temp_r3 & 0x7FFFFFFF;
     }
     return 0;
 }
 
+#ifdef TARGET_PC
+void * fn_803634D8(Obj80362 *arg0) { /* PC: callers read r3 */
+#else
 void fn_803634D8(Obj80362 *arg0) {
+#endif
     M2C_UNK HyEnv_AddEntry(Obj80362 *, s32, s32);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)HyEnv_AddEntry(arg0, 7, 6); /* PC: the PPC returned its r3 */
+#else
     HyEnv_AddEntry(arg0, 7, 6);
+#endif
 }
 
+#ifdef TARGET_PC
+void * fn_803634E4(Obj80362 *arg0) { /* PC: callers read r3 */
+#else
 void fn_803634E4(Obj80362 *arg0) {
+#endif
     M2C_UNK HyEnv_AddEntry(Obj80362 *, s32, s32);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)HyEnv_AddEntry(arg0, 7, 0xA); /* PC: the PPC returned its r3 */
+#else
     HyEnv_AddEntry(arg0, 7, 0xA);
+#endif
 }
 
 void HyEnv_QuickSort(SortEntry803634 *arg0,s32 low,s32 high) {
@@ -1937,9 +2071,13 @@ void HyEnv_SortEntries(SortEntry803634 *arg0, s32 arg1) {
 }
 
 void HyEnv_Render(M2C_UNK arg0, M2C_UNK arg1) {
+#ifdef TARGET_PC
+    M2C_UNK HyEnv_RenderEntries(u8 *, s32, s32);
+#else
     M2C_UNK HyEnv_RenderEntries();
+#endif
 
-    HyEnv_RenderEntries(arg0, arg1, 0);
+    HyEnv_RenderEntries(PC_CAST(u8 *)arg0, arg1, 0);
 }
 
 s32 HyEnv_RenderEntries(u8 *arg0, s32 arg1, s32 arg2);
@@ -1962,7 +2100,11 @@ s32 HyEnv_RenderEntries(u8 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK IzMtx_CopyTrans(void *, void *);
     M2C_UNK IzRender_SetViewMtx(void *);
     M2C_UNK IzGx_ClearEfbIfPass(M2C_UNK);
+#ifdef TARGET_PC
+    u32 IzFtoU(f64);
+#else
     f32 IzFtoU(f32);
+#endif
     s32 n;
     S80363674_f19C *ent;
     S80363674_f19C_fC *obj;
@@ -2012,6 +2154,20 @@ s32 HyEnv_RenderEntries(u8 *arg0, s32 arg1, s32 arg2) {
             }
         }
         f = ent->fC->f5C;
+#ifdef TARGET_PC
+        if (f > lbl_8057566C) {
+            if (f > lbl_80575670) {
+                v = (0x7FFFFFFULL - (u64)((u32 (*)(f64))IzFtoU)(lbl_80575668 * (lbl_80575670 / f))) << 12;
+            } else {
+                v = ((u32 (*)(f64))IzFtoU)(lbl_80575674 * f);
+            }
+            v |= 0x8000000000ULL;
+        } else if (f <= lbl_80575678) {
+            v = ((u32 (*)(f64))IzFtoU)(lbl_80575668 * (lbl_80575678 / f));
+        } else {
+            v = (0xFFFULL - (u64)((u32 (*)(f64))IzFtoU)(lbl_80575674 * -f)) << 27;
+        }
+#else
         if (f > lbl_8057566C) {
             if (f > lbl_80575670) {
                 v = (0x7FFFFFFULL - (u64)((u32 (*)(f32))IzFtoU)(lbl_80575668 * (lbl_80575670 / f))) << 12;
@@ -2024,6 +2180,7 @@ s32 HyEnv_RenderEntries(u8 *arg0, s32 arg1, s32 arg2) {
         } else {
             v = (0xFFFULL - (u64)((u32 (*)(f32))IzFtoU)(lbl_80575674 * -f)) << 27;
         }
+#endif
         ent->f0 = (ent->f0 & 0xFFFFFF0000000000ULL) | v;
         ent++;
     }
@@ -2047,7 +2204,7 @@ s32 HyEnv_RenderEntries(u8 *arg0, s32 arg1, s32 arg2) {
         HySetRenderPass(pass);
         ent = self->f19C;
         for (n = self->f1B0; n > 0; n--) {
-            cb = ent->f8->f4;
+            cb = PC_CAST(s32 (*)(void *, void *)) ent->f8->f4;
             if (cb != NULL) {
                 r = cb(ent, (void *)arg0);
             } else {
@@ -2071,7 +2228,11 @@ const f32 lbl_80575678 = -1.0f;  /* 0x80575678 */
 #pragma pop
 
 s32 HyEnv_RenderToTexture(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+#ifdef TARGET_PC
+    M2C_UNK HyEnv_RenderEntries(u8 *, s32, s32);
+#else
     M2C_UNK HyEnv_RenderEntries();
+#endif
     s32 HySystem_BeginRenderTexture(s32, s32, s32, s32);
     M2C_UNK HySystem_EndRenderTexture();
     s32 ret;
@@ -2080,7 +2241,7 @@ s32 HyEnv_RenderToTexture(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
         HyError(3, 0x5E);
         return 0;
     }
-    ret = HyEnv_RenderEntries(arg0, arg5, 1);
+    ret = HyEnv_RenderEntries(PC_CAST(u8 *)arg0, arg5, 1);
     HySystem_EndRenderTexture();
     return ret;
 }
@@ -2102,7 +2263,7 @@ s32 HyEnv_AddClear2Entry(s32 arg0, s32 arg1) {
     T_fn_80361D00_node *obj;
 
     buf = HyFrameAlloc(0x10);
-    obj = (void *) HyEnv_AddEntry((Obj80362 *)arg0, 8, 1);
+    obj = PC_CAST(T_fn_80361D00_node *) (void *) HyEnv_AddEntry((Obj80362 *)arg0, 8, 1);
     if (buf == 0 || obj == NULL) {
         return 0;
     }
@@ -2143,13 +2304,17 @@ s32 HyEnv_AddGlareFilterEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
     void IzMemCopy(s32, s32, s32);
     s32 HyIsRenderPass(s32);
     M2C_UNK GXSetDither(u8);
+#ifdef TARGET_PC
+    s32 HyEnv_GlareFilterCallback(S80363B04 *);
+#else
     M2C_UNK HyEnv_GlareFilterCallback();
+#endif
     extern u8 lbl_805709A8;
     T_fn_80363C18_buf *buf;
     T_fn_80361D00_node *obj;
 
     buf = (T_fn_80363C18_buf *)(HyFrameAlloc(0x2C));
-    obj = (void *) HyEnv_AddEntry((Obj80362 *)arg0, 8, 8);
+    obj = PC_CAST(T_fn_80361D00_node *) (void *) HyEnv_AddEntry((Obj80362 *)arg0, 8, 8);
     if (buf == 0 || obj == NULL) {
         return 0;
     }
@@ -2190,7 +2355,7 @@ s32 HyEnv_AddClearEntry(s32 arg0, s32 arg1) {
     T_fn_80361D00_node *obj;
 
     buf = HyFrameAlloc(0x10);
-    obj = (void *) HyEnv_AddEntry((Obj80362 *)arg0, 8, 0xE);
+    obj = PC_CAST(T_fn_80361D00_node *) (void *) HyEnv_AddEntry((Obj80362 *)arg0, 8, 0xE);
     if (buf == 0 || obj == NULL) {
         return 0;
     }

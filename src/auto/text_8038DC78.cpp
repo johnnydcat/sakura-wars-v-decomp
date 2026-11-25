@@ -83,9 +83,9 @@ s16 h0,h1;
 u16 h2;
 s16 h3;
 *(void**)arg0=0; arg0->f4=0;
-if(IzChunk_GetMagic((s32*)arg1)==0x484D4F54) {
+if(IzChunk_GetMagic((s32*)arg1)==SWV_FOURCC(0x484D4F54)) {
 chunk=(T_fn_8038DC78_chunk *)(IzChunk_GetData(arg1));
-if(IzChunk_GetMagic((s32*)chunk)==0x4B464D4F) {
+if(IzChunk_GetMagic((s32*)chunk)==SWV_FOURCC(0x4B464D4F)) {
 data=(T_fn_8038DC78_data *)(IzChunk_GetData((u8 *)chunk));
 w0=data->f0; data->f0=__lwbrx(&w0,0);
 if(!(chunk->fC&0x100)) IzChunk_Relocate((u8 *)chunk,1);

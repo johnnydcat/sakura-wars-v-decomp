@@ -137,15 +137,27 @@ s32 SlgUnit_RemapResId(void *, s32);
 M2C_UNK IzTask_Phase1Pre();
 
 M2C_UNK SlgUnitStateBase_Kill(void *);
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_Phase4Pre(void *);
+#else
 M2C_UNK SlgUnitStateBase_Phase4Pre();
+#endif
 
 struct Quat {
     union { s32 v[4]; f32 f[4]; }; /* cleared as words, then the y set as a float */
 };
 
 static inline void Actor_fn_801B3A84(SlgFreeCursorUnit *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+#endif
+#ifdef TARGET_PC
+    SlgUnit_DeleteAbk(arg0, arg1);
+#else
     SlgUnit_DeleteAbk((s32) arg0, arg1);
+#endif
 }
 
 void *SlgUnit_FindFirstAbk(void *, s32);
@@ -164,7 +176,12 @@ struct ObjBase4 {
 };
 
 struct DelObj4 : ObjBase4 {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 s32 SlgGetCharCategory(s32);
@@ -176,13 +193,21 @@ M2C_UNK IzFree(void *, M2C_UNK);
 M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
+#ifdef TARGET_PC
+void *SlgUnitStateDestroy_ctor(SlgUnitStateDestroy *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitStateDestroy_ctor(SlgUnitStateDestroy *arg0) {
+#endif
 extern void *SlgUnitStateDestroy_vtbl[];
 extern T_lbl_8056FF48 *gSlgUnitStateDestroy;
 extern const f32 lbl_80573420;
 SlgUnit *obj;
 Obj80406E20V *child;
+#ifdef TARGET_PC
+SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through */
+#else
 ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
+#endif
 arg0->f10 = SlgUnitStateDestroy_vtbl;
 arg0->f34.f0 = &SlgUnitStateDestroy_vtbl[14];
 arg0->f0=0x59525344;
@@ -226,13 +251,21 @@ void SlgUnitStateDestroy_ReleaseResource(SlgUnitStateDestroy *arg0) {
     Actor_fn_801B3A84(arg0->f4C, 4);
     owned = (GnkTaskV *)arg0->f4C->f228;
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
+#ifdef TARGET_PC
+        arg0->f4C->f228 = NULL;
+#else
         arg0->f4C->f228 = (s32)NULL;
+#endif
     }
     owned4 = (DelObj4 *)arg0->f4C->f234;
     if (owned4 != NULL) {
-        delete owned4;
+        SWV_VDELETE(owned4);
+#ifdef TARGET_PC
+        arg0->f4C->f234 = NULL;
+#else
         arg0->f4C->f234 = (s32)NULL;
+#endif
     }
     if (arg0->f68 != NULL) {
         IzFree(arg0->f68, 0);
@@ -592,13 +625,21 @@ done6:
 void SlgUnitStateDestroy_Phase3Pre(s32 arg0) { SlgUnitStateBase_Phase3Pre(arg0); if (arg0) return; }
 
 void SlgUnitStateDestroy_Phase4Pre(T_fn_801937C8_arg0 *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateBase_Phase4Pre(void *);
+#else
     M2C_UNK SlgUnitStateBase_Phase4Pre();
+#endif
     extern T_lbl_8056FFC8 *gSlgRoot;
     extern const f32 lbl_80573420;
     f32 v;
     T_lbl_8056FFC8 *p;
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_Phase4Pre(arg0); /* PC: r3 = arg0 */
+#else
     SlgUnitStateBase_Phase4Pre();
+#endif
     if ((arg0->f48 & 3) == 0) {
         p = gSlgRoot;
         if ((p->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
@@ -678,15 +719,35 @@ void fn_80193AB0(SlgUnit *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateDestroy_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitStateDestroy_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDestroy_dtor(s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_dtor(s32);
+#endif
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_dtor(arg0 - offsetof(SlgUnitStateDestroy, f34), arg1); /* PC: tail call forwards r4 */
+#else
     SlgUnitStateDestroy_dtor(arg0 - offsetof(SlgUnitStateDestroy, f34));
+#endif
 }
 
 static void fn_80197728(SlgUnitStateDestroy *arg0) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+#endif
     arg0->f60 = 1;
+#ifdef TARGET_PC
+    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
+#else
     SlgUnit_DeleteAbk((s32)arg0->f4C, 0x2A94);
+#endif
 }
 
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
@@ -726,7 +787,11 @@ extern void IzTask_Phase3Post();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateDestroy_dtor(s32, s32);  /* as declared above */
+#else
 M2C_UNK SlgUnitStateDestroy_dtor(s32);  /* as declared above */
+#endif
 void *SlgUnitStateDestroy_vtbl[21] = {
     0, 0, &SlgUnitStateDestroy_dtor, &SlgUnitStateDestroy_Phase1Pre,
     &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateDestroy_Phase3Pre,

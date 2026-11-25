@@ -7,7 +7,11 @@
 #include "cpp/SlgUnit.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* MrsScript: first parameter of MrsScript_loadhsl */
@@ -190,8 +194,8 @@ s32 MrsScript_InitDefine(MrsScript *arg0, T_MrsScript_InitDefine_arg1 *arg1) {
     }
     b = arg1->f8;
     a = arg1->f4;
-    size = (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
-         + (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000)));
+    size = SWV_SWAP32(a, (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000))))
+         + SWV_SWAP32(b, (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000))));
     buf = GnkMainHeapAlloc(size, 0);
     arg0->fA0 = buf;
     if (buf == NULL) {
@@ -322,6 +326,24 @@ char lbl_803EA354[] = "Fail Melt";
 char lbl_803EA360[] = "No Script System";
 #pragma force_active reset
 
+#ifdef TARGET_PC
+/* PC: the code addresses the file's strings as MrsScript_CommandTable + ROM offset; the PC
+   linker does not keep that .data layout, so rebuild the pool with the strings at those offsets. */
+extern char lbl_803EA2C0[], lbl_803EA2D8[], lbl_803EA2E4[], lbl_803EA300[], lbl_803EA318[], lbl_803EA354[],
+    lbl_803EA360[], lbl_803EA3CC[], lbl_803EA3E0[], lbl_803EA3F4[];
+static const char *swv_MrsScript_msgs(void) {
+    static char pool[0x1E0];
+    if (pool[0x90] == 0) {
+        static const struct { u32 off; const char *s; } k[] = {
+            { 0x90, lbl_803EA2C0 }, { 0xA8, lbl_803EA2D8 }, { 0xB4, lbl_803EA2E4 }, { 0xD0, lbl_803EA300 },
+            { 0xE8, lbl_803EA318 }, { 0x124, lbl_803EA354 }, { 0x130, lbl_803EA360 }, { 0x19C, lbl_803EA3CC },
+            { 0x1B0, lbl_803EA3E0 }, { 0x1C4, lbl_803EA3F4 } };
+        for (u32 i = 0; i < sizeof(k) / sizeof(k[0]); i++) { char *d = pool + k[i].off; const char *t = k[i].s; while ((*d++ = *t++) != 0) {} }
+    }
+    return pool;
+}
+#endif
+
 void MrsScript_load(MrsScript *arg0) {
     GnuDebugConsole *self;
     typedef struct Pair { s32 a, b; } Pair;
@@ -334,7 +356,11 @@ void MrsScript_load(MrsScript *arg0) {
     void IzHsl_Setup(Pair *, void *);
     void IzHsl_GetRoot(Pair *, void *);
     u64 IzHslNode_GetChildNamed(Pair *, const char *, s32);
+#ifdef TARGET_PC
+    u64 IzHslNode_GetAttr(void *, const char *);
+#else
     u64 IzHslNode_GetAttr(Pair *, const char *);
+#endif
     u64 IzHslNode_GetNextNamed(Pair *, const char *);
     s32 IzHslNode_GetKind(Pair *);
     void IzFree(void *, s32);
@@ -360,7 +386,11 @@ void MrsScript_load(MrsScript *arg0) {
     MrsScript_fB0 *tmp;
     s32 handle;
     u32 h0, h1, h2, h3, h4, h5, h6, h7, e1, e2, e3, e0, q0;
+#ifdef TARGET_PC
+    const char *msg = swv_MrsScript_msgs();
+#else
     const char *msg = (const char *)MrsScript_CommandTable;
+#endif
     switch (arg0->f58) {
     case -1:
     fail:
@@ -473,8 +503,8 @@ void MrsScript_load(MrsScript *arg0) {
         u32 b = src[2];
         u32 a = src[1];
         IzMemCopy(MrsMemory_GetAreaAddr(0), src,
-            (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
-          + (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000))));
+            SWV_SWAP32(a, (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000))))
+          + SWV_SWAP32(b, (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000)))));
     }
     case 20:
     load: {
@@ -505,7 +535,7 @@ void MrsScript_load(MrsScript *arg0) {
         }
         hdr = (T_MrsScript_load_hdr *)(MrsMemory_GetAreaAddr(0));
         off = hdr->f8;
-        off = ((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000));
+        off = SWV_SWAP32(off, ((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000)));
         h = (HslHeader8D8F0 *)((u8 *)hdr + off);
         h0 = h->f0; h->f0 = __lwbrx(&h0, 0);
         h1 = h->f4; h->f4 = __lwbrx(&h1, 0);
@@ -548,13 +578,21 @@ void MrsScript_run(MrsScript *arg0) {
     typedef union Wide { u64 v; s32 w[2]; } Wide;
     void GnkTagErrorf(void *, const char *, ...);
     void MrsUnit_SetResult(void *, s32 *);
+#ifdef TARGET_PC
+    u64 IzHslNode_GetAttr(void *, const char *);
+#else
     u64 IzHslNode_GetAttr(Pair *, const char *);
+#endif
     void *ScrSystem_CreateProcess(void *, s32, s32, s32, s32);
     s32 ScrSystem_FindProcess(s32, s32);
     struct MrsDebugFlagEditor *MrsDebugFlagEditor_Get(void);
     
     extern char lbl_8056F360[7];
+#ifdef TARGET_PC
+    const char *msg = swv_MrsScript_msgs();
+#else
     const char *msg = (const char *) MrsScript_CommandTable;
+#endif
     Wide sp18;
     s32 sp14, sp10, spC, sp8;
     S800A3B68 *obj;
@@ -608,10 +646,18 @@ void MrsScript_run(MrsScript *arg0) {
 s32 MrsIsScriptRunning(void) {
     s32 MrsScript_IsRunning(MrsScript *arg0);
     s32 MrsGetUnit(M2C_UNK);
+#ifdef TARGET_PC
+    s32 unit = MrsGetUnit(0x115); /* r3 = the unit, passed on to MrsScript_IsRunning */
+    if (unit == 0) {
+        return 0;
+    }
+    return MrsScript_IsRunning((MrsScript *)unit);
+#else
     if (MrsGetUnit(0x115) == 0) {
         return 0;
     }
     return ((s32 (*)(void))MrsScript_IsRunning)();
+#endif
 }
 
 /* ---- the file's static initialiser (was auto/text_8008E15C.c) ---- */

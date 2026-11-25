@@ -138,10 +138,22 @@ void *SlgWorkRef_vtbl[4] = {
 };  /* 0x80406178 size 0x10 */
   /* 0x80406188 size 0x38 */
 
+#ifdef TARGET_PC
+void *SlgMovie_ctor(SlgMovie *arg0, void *arg1) { /* PC: r4 (parent) forwarded to GnkTask_ctor2 */
+#else
 void *SlgMovie_ctor(SlgMovie *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2();
+#endif
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1);
+#else
     GnkTask_ctor2(arg0);
+#endif
     arg0->f10 = SlgMovie_vtbl;
     arg0->f34 = 0;
     arg0->f4C = 1.0f;
@@ -167,7 +179,11 @@ void SlgMovie_Phase2Pre(SlgMovie *arg0) {
     M2C_UNK GnkEnvGetLast();
     M2C_UNK GnkMsPlayMovie(s32, s32, s32);
     M2C_UNK GnkMsPauseMovie(s32);
+#ifdef TARGET_PC
+    void GnkMsSetMovieEnv(s32);
+#else
     M2C_UNK GnkMsSetMovieEnv();
+#endif
     s32 GnkMsGetMovie();
     M2C_UNK MlSfdDraw_SetColor(s32, s32);
     M2C_UNK MlSfdDraw_SetAlpha(s32, s32);
@@ -185,8 +201,16 @@ void SlgMovie_Phase2Pre(SlgMovie *arg0) {
             break;
         }
         GnkMsPlayMovie(arg0->f44, flags & 1, 0);
+#ifdef TARGET_PC
+        GnkMsSetMovieEnv(GnkEnvGetLast()); /* PC: r3 = GnkEnvGetLast result per asm */
+#else
         GnkEnvGetLast();
+#endif
+#ifdef TARGET_PC
+
+#else
         GnkMsSetMovieEnv();
+#endif
         p = GnkMsGetMovie();
         if (p != 0) {
             MlSfdDraw_SetAlpha(p, 0);
@@ -211,7 +235,11 @@ void SlgMovie_Phase4Pre(SlgMovie *arg0) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     void SlgMovie_Stop(SlgMovie *);
+#ifdef TARGET_PC
+    u32 IzColor_Lerp(s32, u32, f32);
+#else
     u32 IzColor_Lerp(f32, s32, u32);
+#endif
     extern T_lbl_8056FFC8 *gSlgRoot;
 
     Variant v;
@@ -295,7 +323,11 @@ void SlgMovie_Phase4Pre(SlgMovie *arg0) {
                 arg0->f4C = 1.0f;
                 arg0->f50 = 0.0f;
             }
+#ifdef TARGET_PC
+            arg0->f38 = IzColor_Lerp(arg0->f54, ((u32)arg0->f58), arg0->f4C);
+#else
             arg0->f38 = IzColor_Lerp(arg0->f4C, arg0->f54, ((u32)arg0->f58));
+#endif
         }
         break;
     }
@@ -688,7 +720,11 @@ s32 fn_8019F648(S8019F284 *arg0, u32 arg1) {
 }
 
 void fn_8019F690(s32 arg0, void *arg1, s32 *arg2) {
+#ifdef TARGET_PC
+f32 IzPointSegmentDistance(void *,void *,void *); /* PC: returns f32 (x87 st0) */
+#else
 M2C_UNK IzPointSegmentDistance(void *,void *,void *);
+#endif
 M2C_UNK IzVec_Sub(struct Quat *,s32,s32);
 M2C_UNK IzVec_Cross(f32 *,void *,void *);
 M2C_UNK IzVec_Normalize(struct Quat *,struct Quat *);
@@ -697,7 +733,11 @@ M2C_UNK IzMtx_MultVecRot(void *,void *,void *);
 void IzMtx_CopyTranslate(void *,void *,void *);
 void IzMtx_MultVec(void *,void *,void *);
 void IzMtx_CopyRotZ(void *,void *,s32);
+#ifdef TARGET_PC
+f64 atan2(f64, f64);
+#else
 f64 asin(f32,f32);
+#endif
 s32 IzFtoI(f32);
 
 f32 m[12];
@@ -730,7 +770,11 @@ out=*(struct Quat*)&neg2;
 IzMtx_Inverse(m,obj->fA0);
 IzMtx_MultVecRot(&out,m,&out);
 y=out.f.y; x=out.f.x;
+#ifdef TARGET_PC
+angle=-IzFtoI(10430.3779f*(f32)atan2(x,y));
+#else
 angle=-IzFtoI(10430.3779f*(f32)asin(x,y));
+#endif
 *arg2=angle;
 IzMtx_CopyRotZ(m,obj->fA0,angle);
 height=obj->f6C;

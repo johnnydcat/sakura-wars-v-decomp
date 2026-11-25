@@ -195,7 +195,11 @@ s32 MrsShakeEntry_dtor(s32 arg0, s32 arg1) {
     M2C_UNK GnkDelete(s32);
     M2C_UNK MrsShakeEntry_Restore();
     if (arg0 != 0) {
+#ifdef TARGET_PC
+        MrsShakeEntry_Restore(arg0);
+#else
         MrsShakeEntry_Restore();
+#endif
         if (arg1 > 0) {
             GnkDelete(arg0);
         }

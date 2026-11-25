@@ -32,7 +32,12 @@ s32 GnkGetSequenceId(void);
 
 struct DelObj10 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj10, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj10();
+#endif
 };
 
 s32 fn_8000D5A4(void);
@@ -131,7 +136,7 @@ return 0;
 #pragma push
 void GnkEffectHeapDestroy(void) {
  extern s32 gGnkEffectHeap;
- if(gGnkEffectHeap) { delete (DelObj10 *)gGnkEffectHeap; gGnkEffectHeap=0; }
+ if(gGnkEffectHeap) { SWV_VDELETE((DelObj10 *)gGnkEffectHeap); gGnkEffectHeap=0; }
 }
 #pragma pop
 

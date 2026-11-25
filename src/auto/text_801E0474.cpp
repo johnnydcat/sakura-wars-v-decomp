@@ -88,9 +88,15 @@ void *AmvCTron_ctor(AmvCTron *arg0, s32 arg1) {
     union {
         s32 raw;
         struct {
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+            u32 lo : 2;
+            u32 bit2 : 1;
+            u32 hi : 29;
+#else
             u32 hi : 29;
             u32 bit2 : 1;
             u32 lo : 2;
+#endif
         } b;
     } flag;
 
@@ -435,7 +441,11 @@ M2C_UNK AmvCTron_SetupParts(AmvCTron *arg0) {
  void AmvCTron_SetPartsPos(AmvCTron *,f32,f32);
  M2C_UNK GnuSpriteParts_SetAction(void*,s32);
  M2C_UNK GnuSpriteParts_SetFrame(void *, f32);
+#ifdef TARGET_PC
+ f32 HySprite_GetAnimEndOf(s32,s32);
+#else
  M2C_UNK HySprite_GetAnimEndOf(s32,s32);
+#endif
  M2C_UNK HySprite_SetAnim(s32,s32);
  s32 HySprite_FindNode(s32,s32,u32);
  M2C_UNK GnuParts_SetParent(void*,void*);
@@ -458,15 +468,23 @@ arg0->f9C->fE8=arg0->fD4;
 arg0->f9C->f11C=1.0f;
 arg0->f9C->f128&=0x7FFF;
 arg0->f9C->f128&=0xBFFF;
+#ifdef TARGET_PC
+GnuSpriteParts_SetFrame(arg0->f9C,HySprite_GetAnimEndOf(model,7)); /* PC: f1 = the end frame HySprite_GetAnimEndOf returned */
+#else
 HySprite_GetAnimEndOf(model,7);
 ((M2C_UNK (*)(void *))GnuSpriteParts_SetFrame)(arg0->f9C);
+#endif
 GnuSpriteParts_SetAction(arg0->f98,22);
 arg0->f98->fE8=arg0->fD0;
 arg0->f98->f11C=1.0f;
 arg0->f98->f128&=0x7FFF;
 arg0->f98->f128&=0xBFFF;
+#ifdef TARGET_PC
+GnuSpriteParts_SetFrame(arg0->f98,HySprite_GetAnimEndOf(model,22)); /* PC: f1 = the end frame HySprite_GetAnimEndOf returned */
+#else
 HySprite_GetAnimEndOf(model,22);
 ((M2C_UNK (*)(void *))GnuSpriteParts_SetFrame)(arg0->f98);
+#endif
 GnuSpriteParts_SetAction(arg0->fA0,8);
 self = arg0->fA0;
 self->fE8=arg0->fD8;
@@ -475,8 +493,12 @@ arg0->fAC->fE8=arg0->fE4;
 arg0->fAC->f11C=1.0f;
 arg0->fAC->f128&=0x7FFF;
 arg0->fAC->f128&=0xBFFF;
+#ifdef TARGET_PC
+GnuSpriteParts_SetFrame(arg0->fAC,HySprite_GetAnimEndOf(model,12)); /* PC: f1 = the end frame HySprite_GetAnimEndOf returned */
+#else
 HySprite_GetAnimEndOf(model,12);
 ((M2C_UNK (*)(void *))GnuSpriteParts_SetFrame)(arg0->fAC);
+#endif
 obj = (T_AmvCTron_Release_child *)arg0->f94;
 model=obj->f48;
 HySprite_SetAnim(model,8);tag=0x41444341;
@@ -780,7 +802,11 @@ else GnkTagErrorf(arg0,"[AMV] Can't Get AmConductor");
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void AmvCTron_UpdateInput(AmvCTron *arg0) {
     s32 MrsGetUnit(s32); s32 SysStartMenu_IsOpen(void); s32 AmvCTron_IsInputEnable(AmvCTron *); s32 AmvConductor_IsFreeMove(void*); s32 AmvCTron_CanUseCamera(void);
+#ifdef TARGET_PC
+    M2C_UNK SysRequestAdvSE(s32, s32, s32); M2C_UNK GnuSpriteParts_SetAction(void *, s32); M2C_UNK GnuSpriteParts_SetFrame(void *, f32);
+#else
     M2C_UNK SysRequestAdvSE(s32, s32, s32); M2C_UNK GnuSpriteParts_SetAction(void *, s32); M2C_UNK GnuSpriteParts_SetFrame();
+#endif
     extern void *gGnkPads[];  
     s32 temp_r0;
     s32 temp_r0_2;
@@ -796,7 +822,7 @@ void AmvCTron_UpdateInput(AmvCTron *arg0) {
     if ((s32)temp_r3 == 0 || temp_r3->f5C==2 || SysStartMenu_IsOpen()!=0) return;
     {
         if (((s32) self->fBC == 2) || ((s32) self->fB8 == 6)) {
-            if (temp_r31->f4C & 0x440) {
+            if (SWV_U64_LO(temp_r31->f4C) & 0x440) {
                 self->fE8 = (s32) (self->fE8 | 0x20);
             } else {
                 self->fE8 = (s32) (self->fE8 & 0xFFFFFFDF);
@@ -827,7 +853,7 @@ if ((u32)temp_r0 <= 1) goto idle;
                         self->fBC = 4;
                         return;
                     }
-                    if (temp_r31->f4C & 0x440) {
+                    if (SWV_U64_LO(temp_r31->f4C) & 0x440) {
                         self->fE8 = (s32) (self->fE8 | 0x20);
                         return;
                     }
@@ -905,7 +931,11 @@ void AmvCTron_SetPartsAction(AmvCTron *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     GnuSpriteParts_SetAction(p->f98, arg2);
     p->f98->f11C = arg0->fEC;
+#ifdef TARGET_PC
+    GnuSpriteParts_SetFrame(p->f98, 0.0f); /* PC: (f32, void *) only matched the PPC registers; i386 passes by position */
+#else
     ((M2C_UNK (*)(f32, void *)) GnuSpriteParts_SetFrame)(0.0f, p->f98);
+#endif
     if (arg3 != 0) {
         p->f98->f128 |= 0x8000;
     } else {
@@ -920,12 +950,12 @@ void AmvCTron_Release(AmvCTron *arg0) {
     GnkTaskV *child;
 
     if (arg0->fB0 != NULL) {
-        delete ((GnkTaskV *)arg0->fB0);
+        SWV_VDELETE(((GnkTaskV *)arg0->fB0));
         arg0->fB0 = 0;
     }
     for (i = 0; i < 6; i++) {
         if (arg0->f98_child[i] != 0) {
-            delete (GnkTaskV *)arg0->f98_child[i];
+            SWV_VDELETE((GnkTaskV *)arg0->f98_child[i]);
             arg0->f98_child[i] = 0;
         }
     }

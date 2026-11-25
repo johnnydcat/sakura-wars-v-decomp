@@ -13,7 +13,11 @@ M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
 
+#ifdef TARGET_PC
+M2C_UNK IzMtx_Identity(void *);
+#else
 M2C_UNK IzMtx_Identity();
+#endif
 
 typedef struct Triple {
     s32 unk0;
@@ -29,7 +33,11 @@ u8 DivCg_vtbl[];
 
 M2C_UNK GnuDrawHeapMeter(s32 arg0, s32 arg1, f32 ax, f32 ay, f32 height) {
 M2C_UNK HyEnv_PushMatrix(void*); M2C_UNK HyEnv_PushAttr(void*); M2C_UNK HyEnv_CommitAttr(void*); M2C_UNK HyEnv_GetMatrix(void*); M2C_UNK HyEnv_PopAttr(void*); M2C_UNK HyEnv_PopMatrix(void*);
+#ifdef TARGET_PC
+M2C_UNK HyAttr_SetFlags(void*,s32,s32); M2C_UNK IzMtx_Identity(void *);
+#else
 M2C_UNK HyAttr_SetFlags(void*,s32,s32); M2C_UNK IzMtx_Identity();
+#endif
 void HyDbgPrint_Push(void); void HyDbgPrint_SetSize(s32); void HyDbgPrint_Pop(void);
 void IzDbgPrint(const char*,...);
 M2C_UNK HyPrim_Begin(); M2C_UNK HyPrim_End(); s32 HyPrim_BeginPacket(s32,u32);
@@ -49,7 +57,11 @@ HyEnv_PushMatrix(mgr); HyEnv_PushAttr(mgr); HyEnv_CommitAttr(mgr);
 mgr->f120->f10&=~0x40;
 HyEnv_CommitAttr(mgr); HyAttr_SetFlags(mgr->f120,0,0x800);
 HyEnv_CommitAttr(mgr); mgr->f120->f42=0xffff;
+#ifdef TARGET_PC
+IzMtx_Identity((void *)HyEnv_GetMatrix(mgr)); /* PC: r3 = HyEnv_GetMatrix result per asm */ HyDbgPrint_Push(); HyDbgPrint_SetSize(10);
+#else
 HyEnv_GetMatrix(mgr); IzMtx_Identity(); HyDbgPrint_Push(); HyDbgPrint_SetSize(10);
+#endif
 (void)0.0f; /* pool order: the original creates 0.0f before 2.0f */
 IzDbgPrint(lbl_803B9118,(s8)arg1,x-5.0f,2.0f+y);
 HyDbgPrint_Pop(); HyPrim_Begin(); HyPrim_BeginPacket(4,0);

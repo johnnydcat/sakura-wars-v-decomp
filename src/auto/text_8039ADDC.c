@@ -17,10 +17,17 @@ s32 IzF32ToS32(f32 farg0) {
     return (s32) farg0;
 }
 
+#ifdef TARGET_PC
+u32 IzF32ToU32(f32 farg0) {
+    M2C_UNK __cvt_fp2unsigned(f64);
+    return (u32)__cvt_fp2unsigned(farg0); /* PC: f1 passed through, r3 returned (tail call) */
+}
+#else
 void IzF32ToU32(void) {
     M2C_UNK __cvt_fp2unsigned();
     __cvt_fp2unsigned();
 }
+#endif
 
 f32 IzS32ToF32(s32 arg0) {
     return (f32) arg0;

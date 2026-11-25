@@ -237,7 +237,7 @@ s32 HyTexSystem_Destroy(void) {
 
     result = HyPaletteSystem_Destroy();
     if (gHyTexSystem != NULL) {
-        delete (IzBaseV *)gHyTexSystem;
+        SWV_VDELETE((IzBaseV *)gHyTexSystem);
         gHyTexSystem = 0;
     } else {
         HyError(3, 0x18);
@@ -318,7 +318,7 @@ void *HyTexSystem_dtor(HyTexSystem *arg0, s32 arg1) {
         child = arg0->f34;
         arg0->f10 = HyTexSystem_vtbl;
         if (child != NULL) {
-            delete child;
+            SWV_VDELETE(child);
             arg0->f34 = 0;
         }
         if (arg0->f1C != 0 || arg0->f24 != 0 || (s32)arg0->f18 != 0) {
@@ -335,6 +335,20 @@ void *HyTexSystem_dtor(HyTexSystem *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void *HyTexSystem_Alloc(S80373AEC *arg0, s32 arg1) { /* PC: callers read r3 (the tail calls' result) */
+    M2C_UNK IzHeap_Alloc(s32, s32, s32);
+    void *IzMalloc(s32, s32);
+    s32 temp_r3;
+
+    temp_r3 = arg0->f14;
+    if (temp_r3 != 0) {
+        return (void *)IzHeap_Alloc(temp_r3, arg1, 0);
+    } else {
+        return IzMalloc(arg1, 0);
+    }
+}
+#else
 void HyTexSystem_Alloc(S80373AEC *arg0, s32 arg1) {
     M2C_UNK IzHeap_Alloc(s32, s32, s32);
     void *IzMalloc(s32, s32);
@@ -347,6 +361,7 @@ void HyTexSystem_Alloc(S80373AEC *arg0, s32 arg1) {
         IzMalloc(arg1, 0);
     }
 }
+#endif
 
 void HyTexSystem_Free(s32 arg0, s32 arg1) {
     void IzFree(s32, s32);
@@ -354,10 +369,23 @@ void HyTexSystem_Free(s32 arg0, s32 arg1) {
     IzFree(arg1, 0);
 }
 
+#ifdef TARGET_PC
+void * HyTexUnit_AddMemRef(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void HyTexUnit_AddMemRef(s32 arg0, s32 arg1) {
+#endif
+#ifdef TARGET_PC
+    void *IzMemAddRef(void *, s32); /* PC: its r3 result is returned */
+#else
     void IzMemAddRef(void *, s32);
+#endif
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzMemAddRef((void *) arg1, 0); /* PC: the PPC returned its r3 */
+#else
     IzMemAddRef((void *) arg1, 0);
+#endif
 }
 
 s32 HyTexture_Load(HyTexUnit *arg0, s32 arg1) {
@@ -758,8 +786,13 @@ s32 HyTexUnit_SetPalette(Vfn_80374E8C_arg0 *arg0, S80375028_obj *arg1) {
 
 void IzClutInfo_Clear(void *);
 
+#ifdef TARGET_PC
+u8 *IzChunk_GetData(void *);
+u32 IzChunk_GetMagic(void *);
+#else
 void IzChunk_GetData(void *);
 u32 IzChunk_GetMagic(void);
+#endif
 void IzStdMemcpyStore(void *, void *, s32);
 
 void * HyTexUnit_ctor2(HyTexUnit *arg0, Obj80439390_f3C *arg1, S803745D0_p2 *arg2, s32 arg3);
@@ -769,7 +802,9 @@ M2C_UNK HyError(s32,s32);
 void IzTexInfo_Clear(void*);void IzClutInfo_Clear(void*);
 void HyTexUnit_LinkOwner(void*);void HyTexUnit_Link(HyTexUnit *);
 
+#ifndef TARGET_PC
 void IzChunk_GetData(void*);u32 IzChunk_GetMagic(void);
+#endif
 void IzStdMemcpyStore(void*,void*,s32);
 M2C_UNK IzMemCopy(void*,void*,s32);
 extern void * HyTexUnit_vtbl[];
@@ -800,13 +835,17 @@ IzTexInfo_Clear(arg0->f68_o);IzClutInfo_Clear(arg0->fC4);
 HyTexUnit_LinkOwner(arg0);HyTexUnit_Link(arg0);
 obj->f24=&arg0->f14;
 magic=arg2->f0;
-if(magic!=IzFourCC(0x48545346)) {
+if(magic!=IzFourCC(SWV_FOURCC(0x48545346))) {
 HyError(3,0x1D);arg0->f4|=0x40000000;return arg0;
 }
+#ifdef TARGET_PC
+if(IzChunk_GetMagic(IzChunk_GetData((void*)arg2))==SWV_FOURCC(0x47424958)) { /* PC: r3 = IzChunk_GetData() */
+#else
 IzChunk_GetData((void*)arg2);
 if(IzChunk_GetMagic()==0x47424958) {
+#endif
 b=arg2->f8;a=arg2->f4;
-size=(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)))+32;
+size=SWV_SWAP32(a, (((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000))))+SWV_SWAP32(b, (((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000))))+32;
 p=((void*(*)(void*,s32))HyTexSystem_Alloc)((void *)arg0->f3C,size);
 obj->f48=p;
 if(!p){HyError(3,0x20);arg0->f4|=0x40000000;return arg0;}
@@ -814,7 +853,7 @@ p=(u8*)p+16;obj->f48=p;arg0->f58=16;
 IzStdMemcpyStore(p,(void*)arg2,size-16);
 } else {
 b2=arg2->f8;a2=arg2->f4;
-size=(((a2>>24)|((a2>>8)&0xFF00))|((a2<<24)|((a2<<8)&0xFF0000)))+(((b2>>24)|((b2>>8)&0xFF00))|((b2<<24)|((b2<<8)&0xFF0000)));
+size=SWV_SWAP32(a2, (((a2>>24)|((a2>>8)&0xFF00))|((a2<<24)|((a2<<8)&0xFF0000))))+SWV_SWAP32(b2, (((b2>>24)|((b2>>8)&0xFF00))|((b2<<24)|((b2<<8)&0xFF0000))));
 p=((void*(*)(void*,s32))HyTexSystem_Alloc)((void *)arg0->f3C,size);
 obj->f48=p;
 if(!p){HyError(3,0x20);arg0->f4|=0x40000000;return arg0;}
@@ -835,7 +874,9 @@ return arg0;
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void *HyTexUnit_ctor3(HyTexUnit *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
  void IzTexInfo_Clear(void*);void IzClutInfo_Clear(void*);void HyTexUnit_LinkOwner(void*);void HyTexUnit_Link(HyTexUnit *);
+#ifndef TARGET_PC
  s32 HyTexUnit_DecodeFormat(s32,s32*,s32*,s32*,s32*);
+#endif
  void IzTexInfo_InitFromFrameBuffer(void*);
  s32 IzTexInfo_InitBuffer(void*,s32,s32,s32,s32);
  s32 IzTexInfo_InitFromPs2(void*,s32,s32,s32,s32,s32);
@@ -1067,7 +1108,11 @@ void *HyTexUnit_SetupChunk(S80375028_arg *arg0) {
     return obj;
 }
 
+#ifdef TARGET_PC
+void *IzMemAddRef(void *arg0, s32 arg1);
+#else
 void IzMemAddRef(void *arg0, s32 arg1);
+#endif
 
 M2C_UNK IzMemCopy(void *arg0, void *arg1, s32 n);
 

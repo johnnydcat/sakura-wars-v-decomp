@@ -25,8 +25,16 @@ void SlgUnitEntTank_OnMessage(SlgUnitEntTank *arg0, s32 arg1);
 s32 SlgUnitEntTank_dtor(SlgUnitEntTank *arg0, s32 arg1);
 M2C_UNK SlgUnitEntTankStateDestroy_dtor(SlgUnitStateDestroy *arg0, s32 arg1);
 void SlgUnitEntTank_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitEntTank_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitEntTank_OnMessageThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitEntTankStateDestroy_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitEntTankStateDestroy_dtorThunk(s32 arg0);
+#endif
 M2C_UNK SlgUnit_SlotB0(void *);
 M2C_UNK IzTask_Phase2Pre(void *);
 extern void SlgUnitStateDestroy_Kill();
@@ -92,9 +100,20 @@ void *GnkTask_New(s32);
 
 struct UnkSelection {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_UnkSelection; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_UnkSelection, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_UnkSelection, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_UnkSelection, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_UnkSelection, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_UnkSelection, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_UnkSelection, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_UnkSelection, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02();
     virtual void v03(s32, s32); virtual void v04(); virtual void v05();
     virtual void v06(s32);
+#endif
 };
 struct UnkSelectionOwner {
     u8 pad[0x14];
@@ -110,9 +129,14 @@ M2C_UNK SlgUnit_Kill(s32);
 
 M2C_UNK SlgUnit_DeleteAbk(s32, s32);
 
+#ifdef TARGET_PC
+void *SlgUnitEntTank_ctor(SlgUnitEntTank *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+    M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 void *SlgUnitEntTank_ctor(SlgUnitEntTank *arg0) {
     
     M2C_UNK SlgUnit_ctor(void *a);
+#endif
     u32 SlgUnit_RemapResId(void *, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
     GnuMdlInfo *temp_r5;
@@ -122,7 +146,11 @@ void *SlgUnitEntTank_ctor(SlgUnitEntTank *arg0) {
     void *p;
     M2C_UNK SlgUnitAbk_AttachToUnit(void *,s32,s32);
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through per asm */
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitEntTank_vtbl);
     arg0->f34 = ((u8 *)SlgUnitEntTank_vtbl) + 0x38;
     arg0->f4CC = 0;
@@ -260,16 +288,36 @@ void SlgUnitEntTank_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitEntTank_dtor((SlgUnitEntTank *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitEntTank_OnMessageThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitEntTank_OnMessageThunk(s32 arg0) {
+#endif
     void SlgUnitEntTank_OnMessage(SlgUnitEntTank *, s32);
+#ifdef TARGET_PC
+    ((void (*)(s32, s32))SlgUnitEntTank_OnMessage)(arg0 - 0x34, arg1);
+#else
     ((void (*)(s32))SlgUnitEntTank_OnMessage)(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitEntTankStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitEntTankStateDestroy_dtorThunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitEntTankStateDestroy_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitEntTankStateDestroy_dtor)(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitGaran_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitGaran_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *GnkTask_New(s32);
     void *SlgUnitGaran_ctor(void *arg0);
     void *temp_r3;
@@ -278,11 +326,18 @@ void SlgUnitGaran_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, s32, s32, s32, s32))SlgUnitGaran_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitGaran_ctor(void *arg0);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 extern const s32 lbl_803BCA40[];
 

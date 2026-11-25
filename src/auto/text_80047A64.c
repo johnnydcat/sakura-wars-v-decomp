@@ -40,7 +40,11 @@ SetVec4_80046DF0(&self->f30,t*SwapF32Pair_8005F35C(src)+1.0f,t*SwapF32Pair_8005F
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -69,7 +73,11 @@ void AbkAction_AddParam(void);
 M2C_UNK AbkAction41_ctor(AbkAction41 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 forwarded */
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4 = AbkAction41_vtbl;
     arg0->f30 = 1.0f;
     arg0->f34 = 1.0f;
@@ -80,7 +88,11 @@ M2C_UNK AbkAction41_ctor(AbkAction41 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
 
 M2C_UNK AbkAction41_dtor(AbkAction41 *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         arg0->f4 = AbkAction41_vtbl;
@@ -93,7 +105,11 @@ M2C_UNK AbkAction41_dtor(AbkAction41 *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction41_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction41_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction41_ctor(AbkAction41 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -101,6 +117,9 @@ void AbkAction41_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction41_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction41_GetType(void) {
@@ -118,7 +137,7 @@ f32 t;
 ScaleData8004 *data;
 data=arg0->f2C;
 raw=data->fC;
-t=AbkAction_GetTime(arg0,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
+t=AbkAction_GetTime(arg0,SWV_SWAP32(raw, ((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000))));
 SetScaledVec80047B9C(arg0,arg0->f2C,t);
 }
 

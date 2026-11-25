@@ -38,7 +38,7 @@ extern S80362BB0 *gHyCurrentEnv;
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -81,7 +81,11 @@ static inline void LoadVec3_8005F2E4(AbkAction300 *self, f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -124,15 +128,19 @@ M2C_UNK AbkAction300_ctor(AbkAction300 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
     u32 raw2;
     S8005F184_data *data;
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3);
+#else
     AbkAction_ctor(arg0);
+#endif
     data = arg0->f2C;
     arg0->f4 = AbkAction300_vtbl;
     raw = data->f10[0]->f0;
-    if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
+    if (SWV_SWAP32(raw, (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) == 0) {
         goto fail;
     }
     raw2 = data->f10[1]->f0;
-    if ((((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000))) == 0) {
+    if (SWV_SWAP32(raw2, (((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)))) == 0) {
 fail:
         arg0->f0 |= 0x40000000;
         return (M2C_UNK) arg0;
@@ -144,7 +152,11 @@ fail:
 
 void *AbkAction300_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -155,7 +167,11 @@ void *AbkAction300_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction300_Create(void *arg0, void *arg1, M2C_UNK arg2) {
+#else
 void AbkAction300_Create(void *arg0, void *arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction300_ctor(AbkAction300 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -163,6 +179,9 @@ void AbkAction300_Create(void *arg0, void *arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction300_ctor(ptr, arg0, (M2C_UNK) arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction300_GetType(void) {
@@ -254,7 +273,11 @@ void AbkAction300_CalcHold(AbkAction300 *arg0) {
 void AbkAction300_CalcPost(void *arg0)
 {
   int new_var3;
+#ifdef TARGET_PC
+  void fn_8036B2B4(s32, s32, f32, f32);
+#else
   s32 fn_8036B2B4(s32, s32, u32, f32, f32, f32);
+#endif
   char *new_var;
   s32 fn_8036B2EC(s32, s32, f32 *, f32 *, u32);
   f32 spC;
@@ -289,10 +312,14 @@ void AbkAction300_CalcPost(void *arg0)
       temp_r7 = *((u32 *) (((char *) (*((void **) (((char *) arg0) + 0x2C)))) + 0xC));
       new_var3 = 4;
       new_var4 = 0xFF00;
-      fn_8036B2EC(temp_r0, ((((temp_r7 >> 8U) & new_var4) & (~0xFF)) | (temp_r7 >> 0x18U)) | (((((temp_r7 << new_var3) << new_var3) & 0xFF0000) & (~0xFF000000)) | (temp_r7 << 0x18)), &spC, &sp8, temp_r7);
+      fn_8036B2EC(temp_r0, SWV_SWAP32(temp_r7, ((((temp_r7 >> 8U) & new_var4) & (~0xFF)) | (temp_r7 >> 0x18U)) | (((((temp_r7 << new_var3) << new_var3) & 0xFF0000) & (~0xFF000000)) | (temp_r7 << 0x18))), &spC, &sp8, temp_r7);
       new_var2 = ~0xFF000000;
       temp_r5 = *((u32 *) (((char *) (*((void **) (((char *) arg0) + 0x2C)))) + 0xC));
-      fn_8036B2B4(*((s32 *) (((char *) (*((void **) (((char *) arg0) + 0x28)))) + 0x20)), ((((temp_r5 >> 8U) & new_var4) & (~0xFF)) | (temp_r5 >> 0x18U)) | ((((temp_r5 << 8) & 0xFF0000) & new_var2) | (temp_r5 << 0x18)), temp_r5, spC + (*((f32 *) (((char *) arg0) + 0x30))), sp8 + (*((f32 *) (((char *) arg0) + 0x34))), spC);
+#ifdef TARGET_PC
+      fn_8036B2B4(*((s32 *) (((char *) (*((void **) (((char *) arg0) + 0x28)))) + 0x20)), SWV_SWAP32(temp_r5, ((((temp_r5 >> 8U) & new_var4) & (~0xFF)) | (temp_r5 >> 0x18U)) | ((((temp_r5 << 8) & 0xFF0000) & new_var2) | (temp_r5 << 0x18))), spC + (*((f32 *) (((char *) arg0) + 0x30))), sp8 + (*((f32 *) (((char *) arg0) + 0x34))));
+#else
+      fn_8036B2B4(*((s32 *) (((char *) (*((void **) (((char *) arg0) + 0x28)))) + 0x20)), SWV_SWAP32(temp_r5, ((((temp_r5 >> 8U) & new_var4) & (~0xFF)) | (temp_r5 >> 0x18U)) | ((((temp_r5 << 8) & 0xFF0000) & new_var2) | (temp_r5 << 0x18))), temp_r5, spC + (*((f32 *) (((char *) arg0) + 0x30))), sp8 + (*((f32 *) (((char *) arg0) + 0x34))), spC);
+#endif
     }
   }
 }

@@ -51,16 +51,44 @@ static void fn_80197728(S_fn_80197728_801A21C8 *arg0) {
 
 M2C_UNK SlgRoot_Create(s32 arg0);
 
+#ifdef TARGET_PC
+extern const char SlgSoundStrings[];
+#else
 const char SlgSoundStrings[];
+#endif
 
+#ifdef TARGET_PC
+s32 fn_801A21C8(s32 arg0) { /* PC: callers use the r3 the tail call returns */
+#else
 void fn_801A21C8(void) {
+#endif
+#ifdef TARGET_PC
+    s32 fn_8000798C(s32);
+#else
     M2C_UNK fn_8000798C();
+#endif
+#ifdef TARGET_PC
+    return fn_8000798C(arg0);
+#else
     fn_8000798C();
+#endif
 }
 
+#ifdef TARGET_PC
+s32 SlgGetTrust(s32 arg0) { /* PC: callers use the r3 the tail call returns */
+#else
 void SlgGetTrust(void) {
+#endif
+#ifdef TARGET_PC
+    s32 SysGetTrust(s32);
+#else
     M2C_UNK SysGetTrust();
+#endif
+#ifdef TARGET_PC
+    return SysGetTrust(arg0);
+#else
     SysGetTrust();
+#endif
 }
 
 s32 fn_801A21D0(s32 arg0) {
@@ -188,9 +216,21 @@ if(count==0) IzFree(obj,0);
 }
 }
 
+#ifdef TARGET_PC
+void SlgSeq_Create(s32 arg0) {
+#else
 void SlgSeq_Create(void) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgRoot_Create(s32);
+#else
     M2C_UNK SlgRoot_Create();
+#endif
+#ifdef TARGET_PC
+    SlgRoot_Create(arg0); /* PC: r3 passed through */
+#else
     SlgRoot_Create();
+#endif
 }
 
 void SlgVibration_Kill(SlgVibration *arg0);

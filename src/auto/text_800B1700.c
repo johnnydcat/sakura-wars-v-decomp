@@ -210,7 +210,11 @@ M2C_UNK GnuNand_EndAccess(GnuNand *arg0) {
         arg0->f4 &= ~0x8000;
     }
     lbl_8056FCE8 = 0;
+#ifdef TARGET_PC
+    return (M2C_UNK)(GnkHbmEnable()); /* PC: the PPC returned its r3 */
+#else
     GnkHbmEnable();
+#endif
 }
 
 u32 GnuNand_IsBusy(T_GnuNand_IsBusy_arg0 *arg0) {
@@ -403,7 +407,11 @@ if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 arg0->f3C++;
 case 22:
 gGnuNandResult=-128;gGnuNandDone=0;
+#ifdef TARGET_PC
+if(GnuNand_HandleResult(arg0,NANDReadAsync(arg0->f40,(s32)gGnuNandBanner,(s32)(arg0->f34)->f18 /* PC: low word of the s64 */,GnuNand_ReadCallback,arg0->fD0)))goto close;
+#else
 if(GnuNand_HandleResult(arg0,NANDReadAsync(arg0->f40,(s32)gGnuNandBanner,(arg0->f34)->f18_w.f1C,GnuNand_ReadCallback,arg0->fD0)))goto close;
+#endif
 arg0->f3C++;
 case 23:
 if(gGnuNandDone!=1)break;
@@ -629,7 +637,11 @@ case 131: if(gGnuNandDone!=1)break;if(GnuNand_HandleResult(arg0,gGnuNandResult))
 case 140: arg0->f3C=140;
 gGnuNandResult=-128;gGnuNandDone=0;
 GnuNand_MakeBanner((GnuNandBanner *)gGnuNandBanner,arg0->f34,(void**)(arg0->f194));
+#ifdef TARGET_PC
+if(GnuNand_HandleResult(arg0,NANDWriteAsync(arg0->f40,gGnuNandBanner,(s32)(arg0->f34)->f18 /* PC: low word of the s64 */,GnuNand_WriteCloseCallback,arg0->fD0)))goto closeError;
+#else
 if(GnuNand_HandleResult(arg0,NANDWriteAsync(arg0->f40,gGnuNandBanner,(arg0->f34)->f18_w.f1C,GnuNand_WriteCloseCallback,arg0->fD0)))goto closeError;
+#endif
 arg0->f3C++;
 
 case 141: if(gGnuNandDone!=1)break;if(GnuNand_HandleResult(arg0,gGnuNandResult))goto closeError;
@@ -825,10 +837,18 @@ void GnuNand_FinishCommand(GnuNand *arg0, s32 arg1) {
     }
     arg0->f38 = 0;
     arg0->f3C = 0;
+#ifdef TARGET_PC
+    GnuNand_EndAccess(arg0); /* PC: tail call, r3 = arg0 */
+#else
     GnuNand_EndAccess();
+#endif
 }
 
+#ifdef TARGET_PC
+void * GnuNand_Create(s32 arg0) {
+#else
 void GnuNand_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK GnuNand_ctor(GnuNand *, s32);
     void *temp_r3;
@@ -837,6 +857,9 @@ void GnuNand_Create(s32 arg0) {
     if (temp_r3 != 0) {
         GnuNand_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 s32 GnuNand_Get(void) {

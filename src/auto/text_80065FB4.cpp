@@ -75,12 +75,18 @@ void GnkDebugMenuBase_Kill(void *arg0);
 
 void * GnkDebugMenuGauge_ctor(void *arg0,void *arg1,s32 arg2,const u8 *arg3,const u8 *arg4,s32 arg5,f32 farg0,f32 farg1,f32 farg2,f32 farg3);
 
+#ifdef TARGET_PC
+void *GnkDebugBgColor_ctor(GnkDebugBgColor *arg0, s32 a1, s32 a2, s32 a3) { /* PC: r4-r6 (parent, id, name) are passed through to GnkDebugMenu_ctor */
+#else
 void *GnkDebugBgColor_ctor(GnkDebugBgColor *arg0) {
+#endif
 void *GnkTask_New(s32);
 void *GnkDebugMenuGauge_ctor(void *,void *,s32,const u8 *,const u8 *,s32,f32,f32,f32,f32);
 
 void *p;
+#ifndef TARGET_PC
 s32 a1, a2, a3;
+#endif
 GnkDebugMenu_ctor(arg0, a1, a2, a3);
 arg0->f10=GnkDebugBgColor_vtbl;
 arg0->f0 = 0x43424447;

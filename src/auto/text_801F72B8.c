@@ -269,9 +269,17 @@ void *AmvRoute_vtbl[14] = {
 };  /* 0x80409738 size 0x38 */
 
 void *AmvRoute_ctor(AmvRoute *arg0,Obj80409738_f34 *arg1) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1); /* PC: r4 = arg1 per asm */
+#else
     GnkTask_ctor2(arg0);
+#endif
     arg0->f10 = AmvRoute_vtbl;
     arg0->f0 = 0x54524D41;
     arg0->f34 = arg1;
@@ -715,15 +723,27 @@ if(obj) {count=obj->f8-1; obj->f8=count; if(count==0)IzFree(obj,0);}
 
 void AmvScrInst_MvStart(S801F7ACC *arg0) {
     M2C_UNK MrsGetUnit(s32);
+#ifdef TARGET_PC
+    M2C_UNK AmvConductor_Start(void *);
+#else
     M2C_UNK AmvConductor_Start();
+#endif
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T_AmvScrInst_MvReady_obj *obj;
     s32 count;
 
+#ifdef TARGET_PC
+    AmvConductor_Start((void *)MrsGetUnit(0x1014)); /* PC: r3 = MrsGetUnit result per asm */
+#else
     MrsGetUnit(0x1014);
+#endif
+#ifdef TARGET_PC
+
+#else
     AmvConductor_Start();
+#endif
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
@@ -743,7 +763,11 @@ void AmvScrInst_MvStart(S801F7ACC *arg0) {
 
 void AmvScrInst_MvCheckExit(S801F7ACC *arg0) {
     M2C_UNK MrsGetUnit(s32);
+#ifdef TARGET_PC
+    s32 AmvConductor_IsExit(void *);
+#else
     s32 AmvConductor_IsExit();
+#endif
     M2C_UNK AmvConductor_EndEvent(void *);
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
@@ -753,7 +777,11 @@ void AmvScrInst_MvCheckExit(S801F7ACC *arg0) {
     s32 count;
 
     mgr = (AmvConductor *) MrsGetUnit(0x1014);
+#ifdef TARGET_PC
+    if (AmvConductor_IsExit(mgr) != 0) { /* PC: r3 = mgr (MrsGetUnit result) per asm */
+#else
     if (AmvConductor_IsExit() != 0) {
+#endif
         AmvConductor_EndEvent(mgr);
         mgr->f18 |= 0xF00000;
         v.obj = NULL;
@@ -1059,15 +1087,27 @@ void AmvScrInst_MvGetModuleCount(S801F7ACC *arg0) {
 
 void AmvScrInst_MvGetModulePlace(S801F7ACC *arg0) {
     M2C_UNK MrsGetUnit(s32);
+#ifdef TARGET_PC
+    s32 AmvConductor_GetModulePlace(void *);
+#else
     s32 AmvConductor_GetModulePlace();
+#endif
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T_AmvScrInst_MvReady_obj *obj;
     s32 count;
 
+#ifdef TARGET_PC
+    v.value.i = AmvConductor_GetModulePlace((void *)MrsGetUnit(0x1014)); /* PC: r3 = MrsGetUnit result per asm */
+#else
     MrsGetUnit(0x1014);
+#endif
+#ifdef TARGET_PC
+
+#else
     v.value.i = AmvConductor_GetModulePlace();
+#endif
     v.obj = NULL;
     v.type = 0;
     arg0->f2BC |= 0x80;

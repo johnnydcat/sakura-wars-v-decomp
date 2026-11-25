@@ -98,10 +98,18 @@ M2C_UNK GnkLogPuts(M2C_UNK arg0, s32 arg1);
 s32 GnkEnvGetLastIndex(void);
 
 M2C_UNK HyDbgPrint_Push();
+#ifdef TARGET_PC
+M2C_UNK HyDbgPrint_SetSize(s32);
+#else
 M2C_UNK HyDbgPrint_SetSize();
+#endif
 M2C_UNK HyDbgPrint_Pop();
 
+#ifdef TARGET_PC
+M2C_UNK GnkTask_ctor2(void *arg0, void *arg1);
+#else
 M2C_UNK GnkTask_ctor2(void *arg0);
+#endif
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -112,7 +120,11 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
+#ifdef TARGET_PC
+void * MrsMemory_Create(void *arg0) {
+#else
 void MrsMemory_Create(void *arg0) {
+#endif
     void MrsMemory_ctor(void *, void *);
     void *ptr;
 
@@ -120,9 +132,16 @@ void MrsMemory_Create(void *arg0) {
     if (ptr != NULL) {
         MrsMemory_ctor(ptr, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsScript_Create(void *arg0) {
+#else
 void MrsScript_Create(void *arg0) {
+#endif
     M2C_UNK MrsScript_ctor(void *, void *);
     void *obj;
 
@@ -130,9 +149,16 @@ void MrsScript_Create(void *arg0) {
     if (obj != NULL) {
         MrsScript_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsPartsMgr_Create(s32 arg0) {
+#else
 void MrsPartsMgr_Create(s32 arg0) {
+#endif
     M2C_UNK MrsPartsMgr_ctor(void *, s32);
     void *obj;
 
@@ -140,9 +166,16 @@ void MrsPartsMgr_Create(s32 arg0) {
     if (obj != NULL) {
         MrsPartsMgr_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsScene_Create(s32 arg0) {
+#else
 void MrsScene_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK MrsScene_ctor(void *, s32);
     void *temp_r3;
@@ -151,9 +184,16 @@ void MrsScene_Create(s32 arg0) {
     if (temp_r3 != 0) {
         MrsScene_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsMesLog_Create(s32 arg0) {
+#else
 void MrsMesLog_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK MrsMesLog_ctor(void *, s32);
     void *obj;
@@ -162,9 +202,16 @@ void MrsMesLog_Create(s32 arg0) {
     if (obj != NULL) {
         MrsMesLog_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsPlnAction_Create(s32 arg0) {
+#else
 void MrsPlnAction_Create(s32 arg0) {
+#endif
     M2C_UNK MrsPlnAction_ctor(void *, s32);
     void *obj;
 
@@ -172,9 +219,16 @@ void MrsPlnAction_Create(s32 arg0) {
     if (obj != NULL) {
         MrsPlnAction_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsLipsync_Create(s32 arg0) {
+#else
 void MrsLipsync_Create(s32 arg0) {
+#endif
     M2C_UNK MrsLipsync_ctor(void *, s32);
     void *obj;
 
@@ -182,9 +236,16 @@ void MrsLipsync_Create(s32 arg0) {
     if (obj != NULL) {
         MrsLipsync_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsBlur_Create(void *arg0) {
+#else
 void MrsBlur_Create(void *arg0) {
+#endif
     M2C_UNK MrsBlur_ctor(void *, void *);
     void *obj;
 
@@ -192,9 +253,16 @@ void MrsBlur_Create(void *arg0) {
     if (obj != NULL) {
         MrsBlur_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsSlideNc_Create(void *arg0) {
+#else
 void MrsSlideNc_Create(void *arg0) {
+#endif
     void *GnkTask_New(s32);
     void *MrsSlideNc_ctor(void *, void *);
     void *ptr;
@@ -203,9 +271,16 @@ void MrsSlideNc_Create(void *arg0) {
     if (ptr != NULL) {
         MrsSlideNc_ctor(ptr, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsWipe_Create(s32 arg0) {
+#else
 void MrsWipe_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK MrsWipe_ctor(void *, s32);
     void *temp_r3;
@@ -214,9 +289,16 @@ void MrsWipe_Create(s32 arg0) {
     if (temp_r3 != 0) {
         MrsWipe_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsEnvFade_Create(void *arg0) {
+#else
 void MrsEnvFade_Create(void *arg0) {
+#endif
     M2C_UNK MrsEnvFade_ctor(void *, void *);
     void *obj;
 
@@ -224,9 +306,16 @@ void MrsEnvFade_Create(void *arg0) {
     if (obj != NULL) {
         MrsEnvFade_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsRender_Create(s32 arg0) {
+#else
 void MrsRender_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK MrsRender_ctor(void *, s32);
     void *temp_r3;
@@ -235,9 +324,16 @@ void MrsRender_Create(s32 arg0) {
     if (temp_r3 != 0) {
         MrsRender_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsMosaic_Create(s32 arg0) {
+#else
 void MrsMosaic_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK MrsMosaic_ctor(void *, s32);
     void *obj;
@@ -246,9 +342,16 @@ void MrsMosaic_Create(s32 arg0) {
     if (obj != NULL) {
         MrsMosaic_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsShake_Create(s32 arg0) {
+#else
 void MrsShake_Create(s32 arg0) {
+#endif
     M2C_UNK MrsShake_ctor(void *, s32);
     void *obj;
 
@@ -256,9 +359,16 @@ void MrsShake_Create(s32 arg0) {
     if (obj != NULL) {
         MrsShake_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsEffMgr_Create(s32 arg0) {
+#else
 void MrsEffMgr_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK MrsEffMgr_ctor(void *, s32);
     void *temp_r3;
@@ -267,9 +377,16 @@ void MrsEffMgr_Create(s32 arg0) {
     if (temp_r3 != 0) {
         MrsEffMgr_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsBgm_Create(void *arg0) {
+#else
 void MrsBgm_Create(void *arg0) {
+#endif
     M2C_UNK MrsBgm_ctor(void *, void *);
     void *ptr;
 
@@ -277,9 +394,16 @@ void MrsBgm_Create(void *arg0) {
     if (ptr != NULL) {
         MrsBgm_ctor(ptr, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsMovie_Create(void *arg0) {
+#else
 void MrsMovie_Create(void *arg0) {
+#endif
     void *GnkTask_New(s32);
     void *MrsMovie_ctor(void *, void *);
     void *ptr;
@@ -288,9 +412,16 @@ void MrsMovie_Create(void *arg0) {
     if (ptr != NULL) {
         MrsMovie_ctor(ptr, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsWait_Create(void *arg0) {
+#else
 void MrsWait_Create(void *arg0) {
+#endif
     void *GnkTask_New(s32);
     void *MrsWait_ctor(void *, void *);
     void *ptr;
@@ -299,20 +430,34 @@ void MrsWait_Create(void *arg0) {
     if (ptr != NULL) {
         MrsWait_ctor(ptr, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsFlagLog_Create(void *arg0) {
+#else
 void MrsFlagLog_Create(void *arg0) {
+#endif
     void *GnkTask_New(s32);
     void *MrsFlagLog_ctor(MrsFlagLog *, void *);
     void *ptr;
 
     ptr = (void *) GnkTask_New(0x98);
     if (ptr != NULL) {
-        MrsFlagLog_ctor(ptr, arg0);
+        MrsFlagLog_ctor(PC_CAST(MrsFlagLog *) ptr, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsSmooth_Create(void *arg0) {
+#else
 void MrsSmooth_Create(void *arg0) {
+#endif
     void *MrsSmooth_ctor(void *, void *);
     void *ptr;
 
@@ -320,6 +465,9 @@ void MrsSmooth_Create(void *arg0) {
     if (ptr != NULL) {
         MrsSmooth_ctor(ptr, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 void MrsScriptSystem_LogCallback(s32 arg0) {
@@ -369,19 +517,31 @@ char lbl_8056ED54[3] = "%f";
 char lbl_8056ED58[5] = "\"%s\"";
 #pragma explicit_zero_data on
 char lbl_8056ED60[8] = ""; /* the game's shared empty string (other units use it) */
-const u32 MrsUnitCreateTable[63] = { 0x1010000, (u32)MrsPad_Create, (u32)&lbl_8056EC80, 0x1030000, (u32)MrsMemory_Create, (u32)&lbl_8056EC84, 0x1150000, (u32)MrsScript_Create, (u32)&lbl_8056EC8C, 0x1050000, (u32)MrsScene_Create, (u32)&lbl_8056EC94, 0x1140000, (u32)MrsMesLog_Create, (u32)&lbl_8056EC9C, 0x1170000, (u32)MrsLipsync_Create, (u32)&lbl_8056ECA8, 0x1180000, (u32)MrsBlur_Create, (u32)&lbl_8056ECB0, 0x1190000, (u32)MrsSlideNc_Create, (u32)&lbl_8056ECB8, 0x11A0000, (u32)MrsWipe_Create, (u32)&lbl_8056ECC0, 0x11B0000, (u32)MrsEnvFade_Create, (u32)&lbl_8056ECC8, 0x11C0000, (u32)MrsRender_Create, (u32)&lbl_8056ECD0, 0x11D0000, (u32)MrsMosaic_Create, (u32)&lbl_8056ECD8, 0x11E0000, (u32)MrsShake_Create, (u32)&lbl_8056ECE0, 0x1200000, (u32)MrsBgm_Create, (u32)&lbl_8056ECE8, 0x1210000, (u32)MrsMovie_Create, (u32)&lbl_8056ECF0, 0x11F0000, (u32)MrsEffMgr_Create, (u32)&lbl_8056ECF8, 0x1220000, (u32)MrsWait_Create, (u32)&lbl_8056ED00, 0x1230000, (u32)MrsFlagLog_Create, (u32)&lbl_8056ED08, 0x10A0000, (u32)MrsPartsMgr_Create, (u32)&lbl_8056ED10, 0x1240000, (u32)MrsSmooth_Create, (u32)&lbl_8056ED18, 0x1080000, (u32)MrsPlnAction_Create, (u32)"plnaction" };
-const u32 MrsPauseUnitIds[11] = { 0x1010103, 0x1150105, 0x1140117, 0x1180119, 0x11A011B, 0x11D011E, 0x120011F, 0x1220123, 0x10A0124, 0x1080000, 0x0 };
+const u32 MrsUnitCreateTable[63] = { SWV_U16PAIR(0x1010000), (u32)MrsPad_Create, (u32)&lbl_8056EC80, SWV_U16PAIR(0x1030000), (u32)MrsMemory_Create, (u32)&lbl_8056EC84, SWV_U16PAIR(0x1150000), (u32)MrsScript_Create, (u32)&lbl_8056EC8C, SWV_U16PAIR(0x1050000), (u32)MrsScene_Create, (u32)&lbl_8056EC94, SWV_U16PAIR(0x1140000), (u32)MrsMesLog_Create, (u32)&lbl_8056EC9C, SWV_U16PAIR(0x1170000), (u32)MrsLipsync_Create, (u32)&lbl_8056ECA8, SWV_U16PAIR(0x1180000), (u32)MrsBlur_Create, (u32)&lbl_8056ECB0, SWV_U16PAIR(0x1190000), (u32)MrsSlideNc_Create, (u32)&lbl_8056ECB8, SWV_U16PAIR(0x11A0000), (u32)MrsWipe_Create, (u32)&lbl_8056ECC0, SWV_U16PAIR(0x11B0000), (u32)MrsEnvFade_Create, (u32)&lbl_8056ECC8, SWV_U16PAIR(0x11C0000), (u32)MrsRender_Create, (u32)&lbl_8056ECD0, SWV_U16PAIR(0x11D0000), (u32)MrsMosaic_Create, (u32)&lbl_8056ECD8, SWV_U16PAIR(0x11E0000), (u32)MrsShake_Create, (u32)&lbl_8056ECE0, SWV_U16PAIR(0x1200000), (u32)MrsBgm_Create, (u32)&lbl_8056ECE8, SWV_U16PAIR(0x1210000), (u32)MrsMovie_Create, (u32)&lbl_8056ECF0, SWV_U16PAIR(0x11F0000), (u32)MrsEffMgr_Create, (u32)&lbl_8056ECF8, SWV_U16PAIR(0x1220000), (u32)MrsWait_Create, (u32)&lbl_8056ED00, SWV_U16PAIR(0x1230000), (u32)MrsFlagLog_Create, (u32)&lbl_8056ED08, SWV_U16PAIR(0x10A0000), (u32)MrsPartsMgr_Create, (u32)&lbl_8056ED10, SWV_U16PAIR(0x1240000), (u32)MrsSmooth_Create, (u32)&lbl_8056ED18, SWV_U16PAIR(0x1080000), (u32)MrsPlnAction_Create, (u32)"plnaction" };
+const u32 MrsPauseUnitIds[11] = { SWV_U16PAIR(0x1010103), SWV_U16PAIR(0x1150105), SWV_U16PAIR(0x1140117), SWV_U16PAIR(0x1180119), SWV_U16PAIR(0x11A011B), SWV_U16PAIR(0x11D011E), SWV_U16PAIR(0x120011F), SWV_U16PAIR(0x1220123), SWV_U16PAIR(0x10A0124), SWV_U16PAIR(0x1080000), SWV_U16PAIR(0x0) };
 const ColorVertex lbl_803B8420[4] = { {0.0f,0.0f,0.0f,0x80000000}, {0.0f,0.0f,0.0f,0x80000000}, {0.0f,0.0f,0.0f,0x80000000}, {0.0f,0.0f,0.0f,0x80000000} };
 extern void *MrsScriptSystem_vtbl[];
 extern void *MrsCore_vtbl[];
 extern void *MrsFlagLog_vtbl[];
 extern void *MrsFlagLogView_vtbl[];
 
+#ifdef TARGET_PC
+void *MrsCore_ctor(MrsCore *arg0, void *arg1) {
+#else
 void *MrsCore_ctor(MrsCore *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
     M2C_UNK GnkTagErrorf(void *, void *, ...);
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1);
+#else
     GnkTask_ctor2(arg0);
+#endif
     arg0->f10 = (u8 *)MrsCore_vtbl;
     arg0->f0 = 0x524F434D;
     arg0->f34 = 0;
@@ -390,7 +550,7 @@ void *MrsCore_ctor(MrsCore *arg0) {
         gMrsCore = (s32) arg0;
         arg0->f4 |= 0x80000000;
     } else {
-        GnkTagErrorf(arg0, "Don't Create Multiple");
+        GnkTagErrorf(arg0, PC_CAST(void *) "Don't Create Multiple");
         arg0->f4 |= 0x40000000;
         arg0->f18 |= 0x0EF08000;
     }
@@ -443,12 +603,20 @@ if(MrsUnitManager_Get()!=0) MrsUnitManager_ResumeUnits(MrsUnitManager_Get(),MrsP
 
 void MrsCore_Phase2Pre(MrsCore *arg0) {
     M2C_UNK MrsUnitManager_CreateUnits(s32, const void *, s32);
+#ifdef TARGET_PC
+    s32 MrsUnitManager_Create(void *);
+#else
     s32 MrsUnitManager_Create();
+#endif
     s32 MrsUnitManager_Get();
 
     switch (arg0->f38) {
     case 0:
+#ifdef TARGET_PC
+        arg0->f34 = MrsUnitManager_Create(arg0); /* PC: r3 = arg0 (parent) per asm */
+#else
         arg0->f34 = MrsUnitManager_Create();
+#endif
         MrsUnitManager_CreateUnits(MrsUnitManager_Get(), MrsUnitCreateTable, 0x15);
         arg0->f38 += 1;
     case 1:
@@ -470,16 +638,28 @@ typedef struct ScriptSystem {
 void *MrsCore_Create(s32 arg0) {
  void *GnkTask_New(s32);
  s32 GnkNew(s32);
+#ifdef TARGET_PC
+ void *MrsCore_ctor(MrsCore *, void *);
+#else
  void *MrsCore_ctor();
+#endif
+#ifdef TARGET_PC
+ M2C_UNK GnkTask_ctor2(void *, void *);
+#else
  M2C_UNK GnkTask_ctor2();
+#endif
  ScriptSystem *ScrSystem_Get(void);
  s32 ScrSystem_RegisterModule(void *,void *);
  M2C_UNK GnkTagErrorf(void *, void *, ...);
  extern u8 MrsScriptModule_vtbl[];
  MrsCore *obj; ScriptSystem *manager; MrsCore *result,*p;
- result=GnkTask_New(0x3C);
+ result=PC_CAST(MrsCore *) GnkTask_New(0x3C);
+#ifdef TARGET_PC
+ if(result) result=(MrsCore *)MrsCore_ctor(result,(void *)arg0);
+#else
  if(result) result=MrsCore_ctor(result,arg0);
- obj=GnkTask_New(0x38);
+#endif
+ obj=PC_CAST(MrsCore *) GnkTask_New(0x38);
  if(obj) {
  GnkTask_ctor2(obj,result);
  obj->f10=MrsScriptSystem_vtbl;
@@ -487,7 +667,7 @@ void *MrsCore_Create(s32 arg0) {
  manager=ScrSystem_Get();
  if(manager) {
  manager->f40=MrsScriptSystem_LogCallback;
- p=(void*)GnkNew(4);
+ p=PC_CAST(MrsCore *)(void*)GnkNew(4);
  if(p) p->f0=(s32)MrsScriptModule_vtbl;
  obj->f34=ScrSystem_RegisterModule(manager,p);
  } else {
@@ -527,7 +707,7 @@ void MrsPause(void) {
     void MrsCore_Pause(T_MrsCore_Pause_arg0 *);
 
     if (gMrsCore != 0) {
-        MrsCore_Pause((void *) gMrsCore);
+        MrsCore_Pause(PC_CAST(T_MrsCore_Pause_arg0 *)(void *) gMrsCore);
     }
 }
 
@@ -535,7 +715,7 @@ void MrsResume(void) {
     void MrsCore_Resume(T_MrsCore_Pause_arg0 *);
 
     if (gMrsCore != 0) {
-        MrsCore_Resume((void *) gMrsCore);
+        MrsCore_Resume(PC_CAST(T_MrsCore_Pause_arg0 *)(void *) gMrsCore);
     }
 }
 
@@ -569,9 +749,17 @@ void MrsFlagLogCallback(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void *MrsFlagLogView_ctor(MrsFlagLogView *arg0, MrsFlagLog *parent) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2();
+#endif
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, parent);
+#else
     GnkTask_ctor2(arg0);
+#endif
     arg0->f10 = MrsFlagLogView_vtbl;
     arg0->f0 = 0x474C444D;
     arg0->f34 = 0;
@@ -614,7 +802,7 @@ void *MrsFlagLogLine_dtor(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            obj = self->f0;
+            obj = PC_CAST(T8006B308_ref *) self->f0;
             if (obj != NULL) {
                 if (--obj->f8 == 0) {
                     IzFree(obj, 0);
@@ -674,13 +862,13 @@ void MrsFlagLogView_AddLine(MrsFlagLogView *arg0, void **arg1, s32 arg2) {
     base = ((u8 *)arg0->f34);
     if (base != NULL) {
         off = arg0->f40 * 8;
-        old = *(void **)(base + off);
+        old = PC_CAST(T8006B308_ref *) *(void **)(base + off);
         if (old != NULL) {
             if (--old->f8 == 0) {
                 IzFree(old, 0);
             }
         }
-        obj = *arg1;
+        obj = PC_CAST(T8006B308_ref *) *arg1;
         if (obj != NULL) {
             obj->f8++;
         }
@@ -703,8 +891,16 @@ typedef struct V_fn_8006AEE4_arg0_f34_i_8 {
 } V_fn_8006AEE4_arg0_f34_i_8;
 void MrsFlagLogView_Phase3Pre(MrsFlagLogView *arg0) {
 M2C_UNK HyDbgPrint_Push();
+#ifdef TARGET_PC
+M2C_UNK HyDbgPrint_SetSize(s32);
+#else
 M2C_UNK HyDbgPrint_SetSize();
+#endif
+#ifdef TARGET_PC
+M2C_UNK HyDbgPrint_SetColor(s32);
+#else
 M2C_UNK HyDbgPrint_SetColor();
+#endif
 M2C_UNK HyDbgPrint_Pop();
 void IzDbgPrint(f32,f32,const char *,...);
 s32 GnkEnvGetLastIndex();
@@ -765,12 +961,12 @@ arg0->f10=MrsFlagLog_vtbl;
 arg0->f0=0x474c464d;
 gMrsFlagLog=(s32)arg0;
 manager=ScrSystem_Get();
-if(!manager) GnkTagErrorf(arg0,"Script System Not Exist!");
-else {manager->f44=MrsFlagLogCallback; GnkTagPrintf(arg0,"Flag Log Callback Initialized");}
+if(!manager) GnkTagErrorf(arg0,PC_CAST(void *)"Script System Not Exist!");
+else {manager->f44=MrsFlagLogCallback; GnkTagPrintf(arg0,PC_CAST(void *)"Flag Log Callback Initialized");}
 p=GnkTask_New(0x54);
-if(p) p=MrsFlagLogView_ctor(p,arg0);
+if(p) p=MrsFlagLogView_ctor(PC_CAST(MrsFlagLogView *) p,arg0);
 arg0->f94=p;
-MrsFlagLogView_Setup(p,8,0x140,0x3c,0xe,0x17);
+MrsFlagLogView_Setup(PC_CAST(MrsFlagLogView *) p,8,0x140,0x3c,0xe,0x17);
 return arg0;
 }
 
@@ -788,10 +984,10 @@ void *MrsFlagLog_dtor(MrsFlagLog *arg0, s32 arg1) {
         zero = 0;
         gMrsFlagLog = zero;
         if (system == 0) {
-            GnkTagErrorf(arg0, "Script System Not Exist!");
+            GnkTagErrorf(arg0, PC_CAST(void *) "Script System Not Exist!");
         } else {
             ScrSystem_Get()->f44_1 = zero;
-            GnkTagPrintf(arg0, "Flag Log Callback Released");
+            GnkTagPrintf(arg0, PC_CAST(void *) "Flag Log Callback Released");
         }
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -813,7 +1009,7 @@ goto formatDefault;
 format0:IzString_Format(&text,lbl_8056ED20,arg2);goto leftValue;
 format1:IzString_Format(&text,lbl_8056ED28,arg2);goto leftValue;
 format4:IzString_Format(&text,lbl_8056ED30,arg2);goto leftValue;
-formatDefault:ref=text;if(ref && --ref->f8==0)IzFree(ref,0);return;
+formatDefault:ref=PC_CAST(T8006B308_ref *) text;if(ref && --ref->f8==0)IzFree(ref,0);return;
 leftValue:
 if(arg3->f10==0)goto left0; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg3->f10==1)goto left1;
@@ -829,10 +1025,10 @@ else if(arg3->f10==1)fv=arg3->f0_1;else fv=0.0f;
 IzString_AppendFormat(&text,lbl_8056ED40,fv);goto rightValue;
 left2:
 if(arg3->f10!=2)str=lbl_8056ED60;
-else {ref=arg3->f4;if(ref)str=(char*)ref+12;else str=gIzEmptyString;}
+else {ref=PC_CAST(T8006B308_ref *) arg3->f4;if(ref)str=(char*)ref+12;else str=gIzEmptyString;}
 IzString_AppendFormat(&text,lbl_8056ED48,str);goto rightValue;
 
-leftDefault:ref=text;if(ref && --ref->f8==0)IzFree(ref,0);return;
+leftDefault:ref=PC_CAST(T8006B308_ref *) text;if(ref && --ref->f8==0)IzFree(ref,0);return;
 rightValue:
 
 if(arg4->f10==0)goto right0; /* goto ladder: a switch compiles to a different compare sequence */
@@ -849,14 +1045,14 @@ else if(arg4->f10==1)fv=arg4->f0_1;else fv=0.0f;
 IzString_AppendFormat(&text,lbl_8056ED54,fv);goto append;
 right2:
 if(arg4->f10!=2)str=lbl_8056ED60;
-else {ref=arg4->f4;if(ref)str=(char*)ref+12;else str=gIzEmptyString;}
+else {ref=PC_CAST(T8006B308_ref *) arg4->f4;if(ref)str=(char*)ref+12;else str=gIzEmptyString;}
 IzString_AppendFormat(&text,lbl_8056ED58,str);goto append;
 
-rightDefault:ref=text;if(ref && --ref->f8==0)IzFree(ref,0);return;
+rightDefault:ref=PC_CAST(T8006B308_ref *) text;if(ref && --ref->f8==0)IzFree(ref,0);return;
 append:
 
-MrsFlagLogView_AddLine(arg0->f94,&text,-1);
-ref=text;if(ref && --ref->f8==0)IzFree(ref,0);
+MrsFlagLogView_AddLine(PC_CAST(MrsFlagLogView *) arg0->f94,&text,-1);
+ref=PC_CAST(T8006B308_ref *) text;if(ref && --ref->f8==0)IzFree(ref,0);
 }
 
 void MrsUnit_SaveHsl(void) {

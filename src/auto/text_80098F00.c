@@ -253,7 +253,7 @@ s32 ScrFuncRef_GetLabel(const MrsDebugFlagEditor *arg0, s32 arg1) {
         return -1;
     }
     value = ((u32 *) ((u8 *) temp_r3 + temp_r3->f4))[arg1];
-    return (value << 24) | ((value << 8) & 0xFF0000) | ((value >> 8) & 0xFF00) | (value >> 24);
+    return SWV_SWAP32(value, (value << 24) | ((value << 8) & 0xFF0000) | ((value >> 8) & 0xFF00) | (value >> 24));
 }
 
 void ScrBinRef_ctor(s32 *arg0) {
@@ -325,19 +325,35 @@ void ScrMesMark_ctor(MrsDebugFlagEditor *arg0) {
 }
 
 void *ScrMesMark_dtor(void *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void GnkDelete(void *);
+#else
     void GnkDelete(void);
+#endif
 
     if ((arg0 != NULL) && (arg1 > 0)) {
+#ifdef TARGET_PC
+        GnkDelete(arg0);
+#else
         GnkDelete();
+#endif
     }
     return arg0;
 }
 
 void ScrMesMark_Init(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    M2C_UNK ScrMesMark_ClearEntry(s32, s32);
+#else
     M2C_UNK ScrMesMark_ClearEntry();
+#endif
     arg0->f0 = arg1;
     arg0->f4 = arg2;
+#ifdef TARGET_PC
+    ScrMesMark_ClearEntry((s32)arg0, arg1);
+#else
     ScrMesMark_ClearEntry();
+#endif
 }
 
 s32 ScrMesMark_Add(T_ScrMesMark_Add_arg0 *arg0,s32 arg1) {
@@ -430,8 +446,16 @@ ref=sp10; if (ref != NULL && --ref->f8==0) IzFree(ref,0); return result;
 }
 
 s32 ScrMesMark_GetSaveSize(s32 *arg0) {
+#ifdef TARGET_PC
+    s32 ScrMesMark_GetEnd(void **);
+#else
     s32 ScrMesMark_GetEnd();
+#endif
+#ifdef TARGET_PC
+    return ((ScrMesMark_GetEnd((void **)arg0) - *arg0) + 0x43) & 0xFFFFFFF0;
+#else
     return ((ScrMesMark_GetEnd() - *arg0) + 0x43) & 0xFFFFFFF0;
+#endif
 }
 
 s32 ScrMesMark_Save(s32 *arg0, T_ScrMesMark_Save_arg1 *arg1, s32 arg2) {
@@ -447,13 +471,13 @@ s32 ScrMesMark_Save(s32 *arg0, T_ScrMesMark_Save_arg1 *arg1, s32 arg2) {
     }
     IzMemSet((s32) arg1, 0, size);
     len = size - 0x10;
-    arg1->f0 = 0x534D4D4B;
-    arg1->f4 = ((len >> 24) | ((len >> 8) & 0xFF00)) | ((len << 24) | ((len << 8) & 0xFF0000));
-    arg1->f8 = 0x10000000;
+    arg1->f0 = SWV_FOURCC(0x534D4D4B);
+    arg1->f4 = SWV_SWAP32(len, ((len >> 24) | ((len >> 8) & 0xFF00)) | ((len << 24) | ((len << 8) & 0xFF0000)));
+    arg1->f8 = SWV_FOURCC(0x10000000);
     arg1->fE = 0;
     arg1->fC = 0;
     off = arg1->f8;
-    IzMemCopy((s32) ((u8 *) arg1 + (((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000)))), (void *) *arg0, len);
+    IzMemCopy((s32) ((u8 *) arg1 + SWV_SWAP32(off, (((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000))))), (void *) *arg0, len);
     return size;
 }
 s32 ScrMesMark_Load(MrsDebugFlagEditor *arg0, T_ScrMesMark_Load_arg1 *arg1) {
@@ -464,7 +488,7 @@ s32 ScrMesMark_Load(MrsDebugFlagEditor *arg0, T_ScrMesMark_Load_arg1 *arg1) {
     u32 size;
     u32 offset;
 
-    if (arg1 == NULL || arg1->f0 != 0x534D4D4B) {
+    if (arg1 == NULL || arg1->f0 != SWV_FOURCC(0x534D4D4B)) {
         GnkErrorf(lbl_803B8960.s80);
         return 0;
     }
@@ -472,12 +496,15 @@ s32 ScrMesMark_Load(MrsDebugFlagEditor *arg0, T_ScrMesMark_Load_arg1 *arg1) {
     size = ((raw << 8) & 0xFF0000) | (raw << 24);
     size = (size & ~0xFF00) | ((raw >> 8) & 0xFF00);
     size = (size & ~0xFF) | (raw >> 24);
+#ifdef TARGET_PC
+    size = raw; /* PC: the data is little-endian, no swap */
+#endif
     if (size > arg0->f4) {
         GnkErrorf(lbl_803B8960.s8E);
         return 0;
     }
     raw = arg1->f8;
-    offset = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24);
+    offset = SWV_SWAP32(raw, (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24));
     IzMemCopy(arg0->f0, (u8 *) arg1 + offset, size);
     return 1;
 }
@@ -502,7 +529,7 @@ void *ScrMesMark_GetBinaryInfo(s32 arg0) {
         return NULL;
     }
     raw = obj->f8;
-    return (u8 *) obj + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24));
+    return (u8 *) obj + SWV_SWAP32(raw, ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)));
 }
 
 void ScrMesMark_GetBinaryName(void **arg0, s32 arg1) {
@@ -560,7 +587,11 @@ u32 ScrMesMark_GetBinarySignature(s32 arg0) {
 s32 ScrMesMark_ClearEntry(s32 arg0, s32 arg1) {
     M2C_UNK IzMemSet(s32, s32, s32);
 
+#ifdef TARGET_PC
+    return (s32)(IzMemSet(arg1, 0, 0x24)); /* PC: the PPC returned its r3 */
+#else
     IzMemSet(arg1, 0, 0x24);
+#endif
 }
 
 void *ScrMesMark_Check(void **arg0,s32 arg1) {
@@ -713,13 +744,13 @@ s32 ScrBitArray_Save(s32 *arg0, T_ScrMesMark_Save_arg1 *arg1, s32 arg2) {
     }
     IzMemSet((s32) arg1, 0, size);
     len = size - 0x10;
-    arg1->f0 = 0x53424152;
-    arg1->f4 = ((len >> 24) | ((len >> 8) & 0xFF00)) | ((len << 24) | ((len << 8) & 0xFF0000));
-    arg1->f8 = 0x10000000;
+    arg1->f0 = SWV_FOURCC(0x53424152);
+    arg1->f4 = SWV_SWAP32(len, ((len >> 24) | ((len >> 8) & 0xFF00)) | ((len << 24) | ((len << 8) & 0xFF0000)));
+    arg1->f8 = SWV_FOURCC(0x10000000);
     arg1->fE = 0;
     arg1->fC = 0;
     off = arg1->f8;
-    body = (s32 *) ((u8 *) arg1 + (((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000))));
+    body = (s32 *) ((u8 *) arg1 + SWV_SWAP32(off, (((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000)))));
     body[0] = arg0[1];
     body[1] = arg0[2];
     IzMemCopy((s32) (body + 2), (void *) arg0[0], arg0[2]);
@@ -742,12 +773,12 @@ s32 ScrBitArray_Load(s32 *arg0, s32 *arg1) {
         GnkDeleteArray(arg0[0]);
         arg0[0] = 0;
     }
-    if (arg1 == NULL || *(u32 *) arg1 != 0x53424152) {
+    if (arg1 == NULL || *(u32 *) arg1 != SWV_FOURCC(0x53424152)) {
         GnkErrorf(lbl_803B8960.s80);
         return 0;
     }
     x = arg1[2];
-    p = (s32 *) ((u8 *) arg1 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
+    p = (s32 *) ((u8 *) arg1 + SWV_SWAP32(x, (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))));
     size = p[0];
     if (size <= 0) {
         return 1;

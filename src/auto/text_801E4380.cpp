@@ -227,6 +227,21 @@ M2C_UNK IzFree(void *, s32);
 
 struct VChild {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VChild; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_VChild, 0x8, void (*)(void *))((void *)this); }
+    void v1() { return SWV_VFN(swv_vt_VChild, 0xC, void (*)(void *))((void *)this); }
+    void v2() { return SWV_VFN(swv_vt_VChild, 0x10, void (*)(void *))((void *)this); }
+    void v3() { return SWV_VFN(swv_vt_VChild, 0x14, void (*)(void *))((void *)this); }
+    void v4() { return SWV_VFN(swv_vt_VChild, 0x18, void (*)(void *))((void *)this); }
+    void v5() { return SWV_VFN(swv_vt_VChild, 0x1C, void (*)(void *))((void *)this); }
+    void v6() { return SWV_VFN(swv_vt_VChild, 0x20, void (*)(void *))((void *)this); }
+    void v7() { return SWV_VFN(swv_vt_VChild, 0x24, void (*)(void *))((void *)this); }
+    void v8() { return SWV_VFN(swv_vt_VChild, 0x28, void (*)(void *))((void *)this); }
+    void v9() { return SWV_VFN(swv_vt_VChild, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_VChild, 0x30, void (*)(void *))((void *)this); }
+    void destroy() { return SWV_VFN(swv_vt_VChild, 0x34, void (*)(void *))((void *)this); }
+#else
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -239,6 +254,7 @@ struct VChild {
     virtual void v9();
     virtual void v10();
     virtual void destroy();
+#endif
 };
 
 void AmvConductor_SetFlag(Obj80408900_801E4380 *arg0, s32 arg1, s32 arg2);
@@ -437,7 +453,7 @@ arg0->fB4=NULL;
 }
 p=arg0->fB0; if(p) {
 p->destroy();
-arg0->fB0=(s32)NULL;
+arg0->fB0=PC_CAST(VChild *) (s32)NULL;
 }
 p=(VChild *)arg0->fAC; if(p) {
 p->destroy();
@@ -479,7 +495,11 @@ s32 AmvFile_IsIniLoaded(void*);
 s32 AmvConductor_CreateTags(Obj80408900_801E4380 *);
 void AmvFile_LoadPuppet(void*,s32,s32);
 s32 AmvFile_IsPuppetLoaded(void*);
+#ifdef TARGET_PC
+void *AmvConductor_CreatePuppets(Obj80408900_801E4380 *);
+#else
 void AmvConductor_CreatePuppets(Obj80408900_801E4380 *);
+#endif
 s32 AmvPuppet_TestFlag(void*,s32);
 void AmvFile_ReleasePuppets(void*);
 s32 AmvConductor_ChangeArea(Obj80408900_801E4380 *,s32,s32);
@@ -488,7 +508,11 @@ void fn_801EC6F0(Obj80408900_801E4380 *);
 M2C_UNK AmvFile_LoadMap(s32, s32);
 s32 AmvFile_IsMapLoaded(void*);
 void AmvConductor_StartWipe(Obj80408900_801E4380 *);
+#ifdef TARGET_PC
+void *AmvConductor_CreateMap(Obj80408900_801E4380 *);
+#else
 void AmvConductor_CreateMap(Obj80408900_801E4380 *);
+#endif
 s32 MrsGetUnit(s32);
 M2C_UNK MrsUnit_PostCommand1(s32,s32,s32*);
 void fn_801FB8AC(void*);
@@ -746,7 +770,7 @@ void AmvConductor_Ready(Obj80408900_801E4380 *arg0, s32 arg1, s32 arg2) {
     arg0->f45C = arg2;
     if (child != NULL) {
         child->destroy();
-        arg0->fB0 = (s32)NULL;
+        arg0->fB0 = PC_CAST(VChild *) (s32)NULL;
     }
     obj = (VChild *)GnkTask_New(0x68);
     if (obj != NULL) {
@@ -942,7 +966,7 @@ void AmvConductor_EndEvent(Obj80408900_801E4380 *arg0) {
         child = arg0->fB0;
         if (child != NULL) {
             child->destroy();
-            arg0->fB0 = (s32)NULL;
+            arg0->fB0 = PC_CAST(VChild *) (s32)NULL;
         }
         arg0->f500 = 1;
         AmvConductor_SetFlag(arg0, 7, 0);
@@ -1289,12 +1313,23 @@ void AmvConductor_GetHostPos(Obj80408900_801E4380 *arg0, T_AmvConductor_GetHostP
     arg1->fC = 1.0f;
 }
 
+#ifdef TARGET_PC
+s32 AmvConductor_GetHostCharID(Obj80408900_801E4380 *arg0) { /* PC: r3 = this, passed through */
+#else
 s32 AmvConductor_GetHostCharID(void) {
+#endif
     s32 AmvConductor_GetHostPuppet(Obj80408900_801E4380 *);
     s32 AmvPuppet_GetCharID(void *);
+#ifdef TARGET_PC
+    s32 puppet = AmvConductor_GetHostPuppet(arg0); /* PC: r3 = arg0 */
+    if (puppet != 0) {
+        return AmvPuppet_GetCharID((void *)puppet); /* PC: r3 = the puppet just returned, per asm */
+    }
+#else
     if (((s32 (*)(void))AmvConductor_GetHostPuppet)() != 0) {
         return ((s32 (*)(void))AmvPuppet_GetCharID)();
     }
+#endif
     return -1;
 }
 
@@ -1386,8 +1421,16 @@ s32 fn_801E6AE8(Obj80408900_801E4380 *arg0) {
 }
 
 extern const s32 lbl_803C5C98[6] = { 0x00000032, 0x0000003C, 0x0000001E, 0x0000012C, 0x00000000, 0x000000FA };
+#ifdef TARGET_PC
+extern const u8 lbl_803C5CB0[0x60] = { 0x00, 0x00, 0xA0, 0xC1, 0x00, 0x00, 0xD8, 0xC1, 0x00, 0x00, 0xA0, 0xC1, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0xC1, 0x00, 0x00, 0xF0, 0xC1, 0x00, 0x00, 0xA0, 0x41, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0xC1, 0x00, 0x00, 0xF0, 0xC1, 0x00, 0x00, 0xC8, 0x41, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0xC1, 0x00, 0x00, 0xF0, 0xC1, 0x00, 0x00, 0xF0, 0xC1, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x70, 0x41, 0x00, 0x00, 0x00, 0xC2, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0x41, 0x00, 0x00, 0x0C, 0xC2, 0x00, 0x00, 0xA0, 0xC1, 0x00, 0x00, 0x00, 0x00 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 lbl_803C5CB0[0x60] = { 0xC1, 0xA0, 0x00, 0x00, 0xC1, 0xD8, 0x00, 0x00, 0xC1, 0xA0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0xA0, 0x00, 0x00, 0xC1, 0xF0, 0x00, 0x00, 0x41, 0xA0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0xA0, 0x00, 0x00, 0xC1, 0xF0, 0x00, 0x00, 0x41, 0xC8, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0xA0, 0x00, 0x00, 0xC1, 0xF0, 0x00, 0x00, 0xC1, 0xF0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x41, 0x70, 0x00, 0x00, 0xC2, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x41, 0xA0, 0x00, 0x00, 0xC2, 0x0C, 0x00, 0x00, 0xC1, 0xA0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+#endif
+#ifdef TARGET_PC
+extern const u8 lbl_803C5D10[0x60] = { 0x00, 0x00, 0xA0, 0xC1, 0x00, 0x00, 0x58, 0xC2, 0x00, 0x00, 0xA0, 0xC1, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0xC1, 0x00, 0x00, 0x70, 0xC2, 0x00, 0x00, 0xA0, 0x41, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0xC1, 0x00, 0x00, 0x70, 0xC2, 0x00, 0x00, 0xC8, 0x41, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0xC1, 0x00, 0x00, 0x70, 0xC2, 0x00, 0x00, 0xF0, 0xC1, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x70, 0x41, 0x00, 0x00, 0x00, 0xC2, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0x41, 0x00, 0x00, 0x8C, 0xC2, 0x00, 0x00, 0xA0, 0xC1, 0x00, 0x00, 0x00, 0x00 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 lbl_803C5D10[0x60] = { 0xC1, 0xA0, 0x00, 0x00, 0xC2, 0x58, 0x00, 0x00, 0xC1, 0xA0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0xA0, 0x00, 0x00, 0xC2, 0x70, 0x00, 0x00, 0x41, 0xA0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0xA0, 0x00, 0x00, 0xC2, 0x70, 0x00, 0x00, 0x41, 0xC8, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0xA0, 0x00, 0x00, 0xC2, 0x70, 0x00, 0x00, 0xC1, 0xF0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x41, 0x70, 0x00, 0x00, 0xC2, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x41, 0xA0, 0x00, 0x00, 0xC2, 0x8C, 0x00, 0x00, 0xC1, 0xA0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+#endif
 extern const f32 AmvAreaLightTable[18][12] = {
     { 1.0f, 0.62f, 0.7f, 0.75f, 1.0f, 0.45f, 0.55f, 0.6f, 1.0f, -1.85f, -1.45f, -0.35f },
     { 1.0f, 0.6f, 0.62f, 0.75f, 1.0f, 0.82f, 0.83f, 0.77f, 1.0f, -1.0f, -0.8f, 0.86f },
@@ -1897,12 +1940,20 @@ s32 AmvConductor_SetEventPuppet(Obj80408900_801E4380 *arg0, s32 arg1, s32 arg2) 
     return 1;
 }
 
+#ifdef TARGET_PC
+s32 AmvConductor_GetMapCollisionNo(Obj80408900_801E4380 *arg0, void *arg1) { /* PC: r4 passed through (tail call) */
+#else
 s32 AmvConductor_GetMapCollisionNo(Obj80408900_801E4380 *arg0) {
+#endif
     s32 AmvMap_GetCollisionNo(void *, void *);
     Scene801E4380 *temp = arg0->f98;
 
     if (temp != NULL) {
+#ifdef TARGET_PC
+        return AmvMap_GetCollisionNo(temp, arg1); /* PC: r4 = arg1 untouched per asm */
+#else
         return ((s32 (*)(void *))AmvMap_GetCollisionNo)(temp);
+#endif
     }
     return -1;
 }
@@ -2611,7 +2662,11 @@ void fn_801E96B8(Obj80408900_801E4380 *arg0, s32 arg1, s32 arg2) {
 
 void fn_801E9850(Obj80408900_801E4380 *arg0, f32 *arg1) {
     s32 AmvConductor_GetMapType(Obj80408900_801E4380 *);
+#ifdef TARGET_PC
+    M2C_UNK IzVec_Copy(s32, s32);
+#else
     M2C_UNK IzVec_Copy(s32, s32, s32);
+#endif
     extern const u8 lbl_803C5CB0[];
     extern const u8 lbl_803C5D10[];
 
@@ -2620,10 +2675,18 @@ void fn_801E9850(Obj80408900_801E4380 *arg0, f32 *arg1) {
     if (arg0->f98 != NULL) {
         if (AmvConductor_GetMapType(arg0) == 0) {
             p = arg0->f98;
+#ifdef TARGET_PC
+            IzVec_Copy((s32) arg1, (s32) (lbl_803C5CB0 + p->f1B4 * 0x10)); /* PC: the callee takes two args */
+#else
             IzVec_Copy((s32) arg1, (s32) (lbl_803C5CB0 + p->f1B4 * 0x10), (s32) p);
+#endif
         } else {
             p = arg0->f98;
+#ifdef TARGET_PC
+            IzVec_Copy((s32) arg1, (s32) (lbl_803C5D10 + p->f1B4 * 0x10));
+#else
             IzVec_Copy((s32) arg1, (s32) (lbl_803C5D10 + p->f1B4 * 0x10), (s32) p);
+#endif
         }
     } else {
         arg1[0] = 0.0f;
@@ -2735,9 +2798,18 @@ void AmvConductor_StopCatchVoice(Obj80408900_801E4380 *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void * AmvConductor_IsCatchVoiceEnd(Obj80408900_801E4380 *arg0) { /* PC: callers read r3 */
+#else
 void AmvConductor_IsCatchVoiceEnd(Obj80408900_801E4380 *arg0) {
+#endif
     M2C_UNK GnkMsIsVoicePlayEnd(s32);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkMsIsVoicePlayEnd(arg0->fF8); /* PC: the PPC returned its r3 */
+#else
     GnkMsIsVoicePlayEnd(arg0->fF8);
+#endif
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
@@ -3045,7 +3117,11 @@ AmvConductor_SetFlag(arg0,24,0);
 void *AmvFile_GetMapFile(void *);
 void *AmvWorld_ctor(void *, void *, void *, s32, s32);
 void *AmvMap_ctor(void *, void *, void *, s32);
+#ifdef TARGET_PC
+void * AmvConductor_CreateMap(Obj80408900_801E4380 *arg0) {
+#else
 void AmvConductor_CreateMap(Obj80408900_801E4380 *arg0) {
+#endif
     MrsUnit *obj;
 
     if (arg0->f468 == 6) {
@@ -3065,9 +3141,16 @@ void AmvConductor_CreateMap(Obj80408900_801E4380 *arg0) {
         }
         arg0->f9C = (Scene801E4380 *)obj;
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AmvConductor_CreatePuppets(Obj80408900_801E4380 *arg0) {
+#else
 void AmvConductor_CreatePuppets(Obj80408900_801E4380 *arg0) {
+#endif
     s32 GnkTask_New(s32);
     s32 AmvFile_GetPuppetFile(s32, s32);
     s32 AmvPuppet_ctor(s32, void *, s32, void *, s32);
@@ -3094,6 +3177,9 @@ void AmvConductor_CreatePuppets(Obj80408900_801E4380 *arg0) {
         entry=(Obj80408900_801E4380 *)&entry->f24;
         info += 0x24;
     } while (i < 3);
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 void AmvConductor_StartWipe(Obj80408900_801E4380 *arg0) {
@@ -3327,7 +3413,11 @@ void AmvConductor_ReleaseMap(Obj80408900_801E4380 *arg0) {
                 arg0->f48C[i].f0 = -1;
                 if (((VChild *)arg0->fA0[i]) != 0) {
                     ((VChild *)arg0->fA0[i])->destroy();
+#ifdef TARGET_PC
+                    arg0->fA0[i] = 0;
+#else
                     ((VChild *)arg0->fA0[i]) = 0;
+#endif
                 }
             }
         }
@@ -3346,7 +3436,7 @@ p=base->fE4; if(p) {p->v3(); base->fE4=0;}
 p=base->fE8; if(p) {p->v3(); base->fE8=0;}
 p=((VChild *)base->f98); if(p) {p->destroy(); base->f98=0;}
 p=((VChild *)base->f94); if(p) {p->destroy(); base->f94=0;}
-p=base->fB0; if(p) {p->destroy(); base->fB0=(s32)NULL;}
+p=base->fB0; if(p) {p->destroy(); base->fB0=PC_CAST(VChild *) (s32)NULL;}
 AmvConductor_InitFlags(base);
 for(i=0;i<3;i++) {
 p=(VChild *)base->fA0[i]; if(p) {p->destroy(); base->fA0[i]=0;}
@@ -3354,7 +3444,7 @@ p=(VChild *)base->fA0[i]; if(p) {p->destroy(); base->fA0[i]=0;}
 AmvConductor_ClearPuppetInfo(base,-1);
 for(j=0;j<0x36;j++) {
 owned=((GnkTaskV *)base->fFC[j].f0);
-if(owned) {delete owned; base->fFC[j].f0=0;}
+if(owned) {SWV_VDELETE(owned); base->fFC[j].f0=0;}
 if(base->fFC[j].f4) {GnkMainHeapFree(base->fFC[j].f4,0); base->fFC[j].f4=NULL;}
 }
 }
@@ -3942,7 +4032,11 @@ typedef struct{
     s32 unk8;
 } S3_data;
 struct PmfClass_S3;
+#ifdef TARGET_PC
+typedef swv_ptmf S3; /* {0, -1, fn}: a pointer to member function */
+#else
 typedef void (PmfClass_S3::*S3)(); /* {0, -1, fn}: a pointer to member function */
+#endif
 
 S3_data AmvConductor_LoadPtmf = { 0, -1, (s32)&AmvConductor_CmdLoad };  /* 0x80408940 size 0x10 */
 

@@ -152,8 +152,14 @@ static inline void ActorVt_v44(Obj80406E20V *obj, s32 a, s32 b) { obj->m801BE074
 /* The small notifier embedded at +0x14 of an actor: its vtable sits at the
    start of the object and slot 1 takes the event id. */
 struct VtNotifier {
+#ifdef TARGET_PC
+    void *swv_vt_VtNotifier; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VtNotifier, 0x8, void (*)(void *))((void *)this); }
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VtNotifier, 0xC, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01(s32 arg);
+#endif
 };
 static inline void NotifyV14(VtNotifier *obj, s32 arg) { obj->v01(arg); }
 
@@ -206,20 +212,36 @@ s32 SlgUnit_ResumeChar(void);
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
 
 void IzMtx_CopyRotY(void *a, void *b, s32 c);
 
 /* T_fn_80108880_arg0: what arg0 of SlgUnitKusakageTail_ctor points to */
 typedef struct T_fn_80108880_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x494]; s32 f4CC; } T_fn_80108880_arg0;
+#ifdef TARGET_PC
+void *SlgUnitKusakageTail_ctor(T_fn_80108880_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+#else
 void *SlgUnitKusakageTail_ctor(T_fn_80108880_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *a);
+#endif
     extern T_lbl_8056FF68 *gSlgFlag;
     extern s32 lbl_8056FF6C;
     extern void *SlgUnitKusakageTail_vtbl[];
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitKusakageTail_vtbl;
     arg0->f34 = &SlgUnitKusakageTail_vtbl[0xE];
     arg0->f4CC = -1;
@@ -315,14 +337,22 @@ s32 SlgUnitKusakageTail_CreateState(SlgUnitKusakageTail *arg0, s32 arg1, s32 arg
 }
 
 void *SlgUnitKusakageTailStateDestroy_ctor(SlgUnitKusakageTailStateDestroy *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDestroy_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor(void *);
+#endif
     M2C_UNK SlgUnit_Vibrate(s32, s32, void *);
     extern void *SlgUnitKusakageTailStateDestroy_vtbl[];
 
     f32 v;
     u8 *p;
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, (s32)unused1, unused2, unused3, unused4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateDestroy_ctor(arg0);
+#endif
     p = (u8 *)SlgUnitKusakageTailStateDestroy_vtbl;
     v = lbl_805726D0;
     arg0->f10 = p;
@@ -815,7 +845,11 @@ if(p && arg0->fF0){
 work.offset.x=lbl_805726E4;work.offset.y=lbl_805726E8;work.offset.z=lbl_805726EC;work.offset.w=lbl_805726DC;
 o=(SlgUnitSys *)(gSlgMain?gSlgMain->f80:NULL);
 o=(SlgUnitSys *)SlgMapSys_GetFieldGrid(o,4);
+#ifdef TARGET_PC
+((s32 (*)(void*,void*,void*,void*,s32,s32,s32,s32,s32,s32,f32))SlgGrid_FindFreePos)(o,&work.position,&p->f238_p->f294,&work.offset,0,2,0,0,0,0,lbl_805726F0); /* PC: arg6..arg9 (r9/r10/stack) are unused by the callee (asm reads r3..r8, f1); the f32 must land in the 11th slot */
+#else
 ((s32 (*)(void*,void*,void*,void*,s32,s32,f32))SlgGrid_FindFreePos)(o,&work.position,&p->f238_p->f294,&work.offset,0,2,lbl_805726F0);
+#endif
 work.position.x+=lbl_805726F4;
 p->fBC=work.position.x;
 p->fC0=work.position.y;
@@ -828,7 +862,11 @@ if(p && arg0->fF4){
 work.offset.x=lbl_805726F8;work.offset.y=lbl_805726FC;work.offset.z=lbl_80572700;work.offset.w=lbl_805726DC;
 o=(SlgUnitSys *)(gSlgMain?gSlgMain->f80:NULL);
 o=(SlgUnitSys *)SlgMapSys_GetFieldGrid(o,4);
+#ifdef TARGET_PC
+((s32 (*)(void*,void*,void*,void*,s32,s32,s32,s32,s32,s32,f32))SlgGrid_FindFreePos)(o,&work.position,&p->f238_p->f294,&work.offset,0,2,0,0,0,0,lbl_805726F0); /* PC: arg6..arg9 (r9/r10/stack) are unused by the callee (asm reads r3..r8, f1); the f32 must land in the 11th slot */
+#else
 ((s32 (*)(void*,void*,void*,void*,s32,s32,f32))SlgGrid_FindFreePos)(o,&work.position,&p->f238_p->f294,&work.offset,0,2,lbl_805726F0);
+#endif
 work.position.x+=lbl_805726F4;
 p->fBC=work.position.x;
 p->fC0=work.position.y;
@@ -841,7 +879,11 @@ if(p && arg0->fF8){
 work.offset.x=lbl_80572704;work.offset.y=lbl_80572708;work.offset.z=lbl_8057270C;work.offset.w=lbl_805726DC;
 o=(SlgUnitSys *)(gSlgMain?gSlgMain->f80:NULL);
 o=(SlgUnitSys *)SlgMapSys_GetFieldGrid(o,4);
+#ifdef TARGET_PC
+((s32 (*)(void*,void*,void*,void*,s32,s32,s32,s32,s32,s32,f32))SlgGrid_FindFreePos)(o,&work.position,&p->f238_p->f294,&work.offset,0,2,0,0,0,0,lbl_805726F0); /* PC: arg6..arg9 (r9/r10/stack) are unused by the callee (asm reads r3..r8, f1); the f32 must land in the 11th slot */
+#else
 ((s32 (*)(void*,void*,void*,void*,s32,s32,f32))SlgGrid_FindFreePos)(o,&work.position,&p->f238_p->f294,&work.offset,0,2,lbl_805726F0);
+#endif
 work.position.x+=lbl_805726F4;
 p->fBC=work.position.x;
 p->fC0=work.position.y;
@@ -913,12 +955,20 @@ break;
 }
 
 s32 SlgUnitKusakageTailThinker_GetThinkCost(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s16 SlgThinkCtrl_GetThinkCost(void *, s32);
+#else
     M2C_UNK SlgThinkCtrl_GetThinkCost();
+#endif
 
     if (arg1 == 0xA) {
         return 1;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_GetThinkCost((void *)arg0, arg1); /* PC: r3-r4 passed through */
+#else
     return SlgThinkCtrl_GetThinkCost();
+#endif
 }
 
 s32 SlgUnitKusakageTailThinker_IsThinkEnabled(SlgUnitKusakageTailThinker *arg0, s32 arg1) {
@@ -1031,7 +1081,11 @@ void SlgUnitKusakageTailThinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitKusakageTailThinker_dtor((SlgUnitKusakageTailThinker *)(arg0 - offsetof(SlgUnitKusakageTailThinker, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitTn1Te_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitTn1Te_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitTn1Te_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -1040,6 +1094,9 @@ void SlgUnitTn1Te_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitTn1Te_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitTn1Te_ctor(void *arg0);

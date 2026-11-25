@@ -235,13 +235,29 @@ s32 ScrBitArray_Save(s32 *arg0, u32 *arg1, s32 arg2);
 s32 ScrBitArray_Load(s32 *arg0, s32 *arg1);
 
 #pragma cplusplus off
+#ifdef TARGET_PC
+void * ScrBinaryList_ctor(ScrBinaryList *arg0, void *arg1);
+#else
 void * ScrBinaryList_ctor(ScrBinaryList *arg0);
+#endif
 #pragma cplusplus reset
+#ifdef TARGET_PC
+void *ScrBinaryList_ctor(ScrBinaryList *arg0, void *arg1) {
+#else
 void *ScrBinaryList_ctor(ScrBinaryList *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
     extern void *ScrBinaryList_vtbl[];
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1); /* PC: r4 = parent passed through */
+#else
     GnkTask_ctor2(arg0);
+#endif
     arg0->f10 = ScrBinaryList_vtbl;
     arg0->f34 = 0;
     arg0->f38 = 0x80000000;
@@ -468,24 +484,40 @@ u32 ScrBinaryList_GetNextId(T_ScrBinaryList_FindData_arg0 *arg0, u32 arg1) {
 }
 
 #pragma cplusplus off
+#ifdef TARGET_PC
+s32 ScrBinaryList_GetSignature(T_ScrBinaryList_FindData_arg0 *, u32);
+#else
 s32 ScrBinaryList_GetSignature(void);
+#endif
 #pragma cplusplus reset
 typedef struct V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000 {
     u8 p0[0x4];
     s32 f4;
 } V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000;
+#ifdef TARGET_PC
+s32 ScrBinaryList_GetSignature(T_ScrBinaryList_FindData_arg0 *arg0, u32 arg1) {
+#else
 s32 ScrBinaryList_GetSignature(void) {
+#endif
+#ifdef TARGET_PC
+    void *ScrBinaryList_FindData(T_ScrBinaryList_FindData_arg0 *, u32);
+#else
     void *ScrBinaryList_FindData();
+#endif
     T_ScrBinaryList_FindData_p_f4 *temp_r3;
     u32 x;
 
+#ifdef TARGET_PC
+    temp_r3 = PC_CAST(T_ScrBinaryList_FindData_p_f4 *) ScrBinaryList_FindData(arg0, arg1);
+#else
     temp_r3 = ScrBinaryList_FindData();
+#endif
     if (temp_r3 == NULL) {
         return 0;
     }
     x = temp_r3->f8;
     {
-    V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000 *vV_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000 = (V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000 *)((u8 *) temp_r3 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
+    V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000 *vV_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000 = (V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000 *)((u8 *) temp_r3 + SWV_SWAP32(x, (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))));
     return vV_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000->f4;
     }
 }
@@ -494,7 +526,11 @@ s32 ScrBinaryList_GetSignature(void) {
 s32 ScrBinaryList_CheckSignature(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 s32 ScrBinaryList_CheckSignature(s32 arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    return ScrBinaryList_GetSignature((T_ScrBinaryList_FindData_arg0 *)arg0, arg1) == arg2;
+#else
     return ScrBinaryList_GetSignature() == arg2;
+#endif
 }
 
 #pragma cplusplus off

@@ -50,7 +50,7 @@ extern T_lbl_805709A0 *gHyCurrentEnv;
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -80,7 +80,11 @@ static inline f32 SwapF32Pair_8005F35C(f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -109,14 +113,22 @@ void AbkAction_AddParam(void);
 M2C_UNK AbkAction206_ctor(AbkAction206 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 passed through */
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4 = AbkAction206_vtbl;
     return (M2C_UNK) arg0;
 }
 
 void *AbkAction206_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -127,7 +139,11 @@ void *AbkAction206_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction206_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction206_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction206_ctor(AbkAction206 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -135,6 +151,9 @@ void AbkAction206_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction206_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction206_GetType(void) {
@@ -200,13 +219,13 @@ void AbkAction206_CalcPost(AbkAction206 *arg0) {
     if ((s32)arg0->f0 & 0x10000000) {
         obj = arg0->f2C;
         raw = obj->f0;
-        if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
+        if ((s32) SWV_SWAP32(raw, (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) == 0) {
             raw2 = obj->f4;
-            AbkAction_ApplyVec4Op(arg0, arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), arg0->f30, 0);
+            AbkAction_ApplyVec4Op(arg0, arg0->f28, SWV_SWAP32(raw2, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000))), arg0->f30, 0);
             arg0->f28->f58 |= 2;
         } else {
             raw2 = obj->f4;
-            AbkAction_ApplyVec4Op(arg0, arg0->f28->f10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), arg0->f30, 0);
+            AbkAction_ApplyVec4Op(arg0, arg0->f28->f10, SWV_SWAP32(raw2, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000))), arg0->f30, 0);
         }
     }
 }

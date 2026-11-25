@@ -1,5 +1,8 @@
 /* Functions from 0x80399D0C to 0x8039AA1C, a part of text_80395B64.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#ifdef TARGET_PC
+#include "revolution/gx_wgpipe.h"
+#endif
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056DF70 T_lbl_8056DF70;
@@ -170,6 +173,15 @@ s32 IzScreenFx_DrawPose(void *arg0, void *arg1) {
 }
 
 static inline void Pos3f_8039A08C(f32 x, f32 y, f32 z) {
+#ifdef TARGET_PC
+    SWV_WGP_F32(x);
+    SWV_WGP_F32(y);
+    SWV_WGP_F32(z);
+}
+static inline void Tex2f_8039A08C(f32 s, f32 t) {
+    SWV_WGP_F32(s);
+    SWV_WGP_F32(t);
+#else
     *(volatile f32 *)0xCC008000 = x;
     *(volatile f32 *)0xCC008000 = y;
     *(volatile f32 *)0xCC008000 = z;
@@ -177,6 +189,7 @@ static inline void Pos3f_8039A08C(f32 x, f32 y, f32 z) {
 static inline void Tex2f_8039A08C(f32 s, f32 t) {
     *(volatile f32 *)0xCC008000 = s;
     *(volatile f32 *)0xCC008000 = t;
+#endif
 }
 /* (f32)v + *ofs: the int-to-float conversion temp is released when the inline returns */
 static inline f32 AddOfs_8039A08C(s32 v, const f32 *ofs) { return (f32)v + *ofs; }
@@ -196,6 +209,10 @@ void GXSetColorUpdate(s32); void GXSetAlphaUpdate(s32); void GXSetZMode(s32,s32,
 void GXSetChanMatColor(s32,Color4b);
 M2C_UNK C_MTXOrtho(u8*,f32,f32,f32,f32,f32,f32);
 M2C_UNK GXSetProjection(u8*,s32);
+#ifdef TARGET_PC
+void GXClearVtxDesc(void); void GXSetVtxAttrFmt(s32,s32,s32,s32,u8); void GXBegin(s32,s32,u16); /* SDK: GXAttr.h / GXGeometry.h (enums are int) */
+void GXSetVtxDesc(s32,s32); void GXLoadPosMtxImm(const void *,u32); void GXSetCurrentMtx(u32); /* SDK: GXAttr.h / GXTransform.h */
+#endif
 extern u8 gIzScreenFxTexObj[];
 extern s32 lbl_8056FBD0;
 /* Only this function references these six objects (DOL scan: no other r13-relative access, never written, address

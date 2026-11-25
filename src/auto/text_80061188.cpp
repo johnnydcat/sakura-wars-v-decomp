@@ -5,7 +5,11 @@
 #include "cls/Obj803EC830.h"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T80061C28_arg2: object behind CollResult_Swap:arg2 (inferred from its accesses, s51) */
@@ -89,24 +93,48 @@ struct PmfObj {
     u8 pad[0x40];
     s32 id;
 };
+#ifdef TARGET_PC
+typedef swv_ptmf PmfFn;
+#else
 typedef void (PmfObj::*PmfFn)(void *);
+#endif
+#ifdef TARGET_PC
+typedef swv_ptmf PmfFn3;
+#else
 typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
+#endif
 typedef struct { s32 delta; s32 slot; void *fn; } PmfRaw_80061188;
 
 f32 IzPointSegmentDistance(void *, void *, void *);
 
 s32 GnkDelete(void *arg0);
 
+#ifdef TARGET_PC
+s32 CollHitLineLine(void *p0, void *p1, s32 p2, s32 p3) { /* PC: tail-call forwarder, args and result passed through */
+#else
 void CollHitLineLine(void) {
+#endif
     M2C_UNK CollLineLine(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3);
+#ifdef TARGET_PC
+    return CollLineLine(p0, (s32)p1, p2, (void *)p3);
+#else
     ((M2C_UNK (*)(void))CollLineLine)();
+#endif
 }
 
 s32 CollHitLineBox(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
+#ifdef TARGET_PC
+    M2C_UNK CollBoxLine(void);
+#else
     M2C_UNK CollBoxLine(s32, s32);
+#endif
     void CollFlipResult(s32, S80060C20 *, T_fn_80061574_arg3 *);
 
+#ifdef TARGET_PC
+    if (CollBoxLine() == 0) {
+#else
     if (CollBoxLine((s32)arg1, arg0) == 0) {
+#endif
         return 0;
     }
     if (arg3 != 0) {
@@ -116,10 +144,18 @@ s32 CollHitLineBox(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *a
 }
 
 s32 CollHitLineMesh(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
+#ifdef TARGET_PC
+    M2C_UNK CollMeshLine(void *, void *, s32, void *);
+#else
     M2C_UNK CollMeshLine(s32, s32);
+#endif
     void CollFlipResult(s32, S80060C20 *, T_fn_80061574_arg3 *);
 
+#ifdef TARGET_PC
+    if (CollMeshLine((void *)arg1, (void *)arg0, arg2, (void *)arg3) == 0) {
+#else
     if (CollMeshLine((s32)arg1, arg0) == 0) {
+#endif
         return 0;
     }
     if (arg3 != 0) {
@@ -129,10 +165,18 @@ s32 CollHitLineMesh(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *
 }
 
 s32 CollHitLineCapsule(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
+#ifdef TARGET_PC
+    M2C_UNK CollCapsuleLine(f32 *, s32, void *, void *);
+#else
     M2C_UNK CollCapsuleLine(s32, s32);
+#endif
     void CollFlipResult(s32, S80060C20 *, T_fn_80061574_arg3 *);
 
+#ifdef TARGET_PC
+    if (CollCapsuleLine((f32 *)arg1, arg0, (void *)arg2, (void *)arg3) == 0) {
+#else
     if (CollCapsuleLine((s32)arg1, arg0) == 0) {
+#endif
         return 0;
     }
     if (arg3 != 0) {
@@ -141,26 +185,58 @@ s32 CollHitLineCapsule(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg
     return 1;
 }
 
+#ifdef TARGET_PC
+s32 CollHitLineSphere(void *p0, void *p1, s32 p2, s32 p3) { /* PC: tail-call forwarder, args and result passed through */
+#else
 void CollHitLineSphere(void) {
+#endif
     M2C_UNK CollLineSphere(void *arg0,void *arg1,void *arg2,void *arg3);
+#ifdef TARGET_PC
+    return CollLineSphere(p0, p1, (void *)p2, (void *)p3);
+#else
     ((M2C_UNK (*)(void))CollLineSphere)();
+#endif
 }
 
+#ifdef TARGET_PC
+s32 CollHitBoxLine(void *p0, void *p1, s32 p2, s32 p3) { /* PC: tail-call forwarder, args and result passed through */
+#else
 void CollHitBoxLine(void) {
+#endif
     M2C_UNK CollBoxLine();
+#ifdef TARGET_PC
+    return CollBoxLine();
+#else
     CollBoxLine();
+#endif
 }
 
+#ifdef TARGET_PC
+s32 CollHitBoxBox(void *p0, void *p1, s32 p2, s32 p3) { /* PC: tail-call forwarder, args and result passed through */
+#else
 void CollHitBoxBox(void) {
+#endif
     M2C_UNK CollBoxBox();
+#ifdef TARGET_PC
+    return CollBoxBox();
+#else
     CollBoxBox();
+#endif
 }
 
 s32 CollHitBoxMesh(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
+#ifdef TARGET_PC
+    M2C_UNK CollMeshBox(void);
+#else
     M2C_UNK CollMeshBox(s32, s32);
+#endif
     void CollFlipResult(s32, S80060C20 *, T_fn_80061574_arg3 *);
 
+#ifdef TARGET_PC
+    if (CollMeshBox() == 0) {
+#else
     if (CollMeshBox((s32)arg1, arg0) == 0) {
+#endif
         return 0;
     }
     if (arg3 != 0) {
@@ -195,26 +271,58 @@ s32 CollHitBoxSphere(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 
     return 1;
 }
 
+#ifdef TARGET_PC
+s32 CollHitMeshLine(void *p0, void *p1, s32 p2, s32 p3) { /* PC: tail-call forwarder, args and result passed through */
+#else
 void CollHitMeshLine(void) {
+#endif
     M2C_UNK CollMeshLine(void *arg0, void *arg1, s32 arg2, void *arg3);
+#ifdef TARGET_PC
+    return CollMeshLine(p0, p1, p2, (void *)p3);
+#else
     ((M2C_UNK (*)(void))CollMeshLine)();
+#endif
 }
 
+#ifdef TARGET_PC
+s32 CollHitMeshBox(void *p0, void *p1, s32 p2, s32 p3) { /* PC: tail-call forwarder, args and result passed through */
+#else
 void CollHitMeshBox(void) {
+#endif
     M2C_UNK CollMeshBox();
+#ifdef TARGET_PC
+    return CollMeshBox();
+#else
     CollMeshBox();
+#endif
 }
 
+#ifdef TARGET_PC
+s32 CollHitMeshMesh(void *p0, void *p1, s32 p2, s32 p3) { /* PC: tail-call forwarder, args and result passed through */
+#else
 void CollHitMeshMesh(void) {
+#endif
     M2C_UNK CollMeshMesh();
+#ifdef TARGET_PC
+    return CollMeshMesh();
+#else
     CollMeshMesh();
+#endif
 }
 
 s32 CollHitMeshCapsule(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
+#ifdef TARGET_PC
+    M2C_UNK CollCapsuleMesh(void *, void *, s32, void *);
+#else
     M2C_UNK CollCapsuleMesh(s32, s32);
+#endif
     void CollFlipResult(s32, S80060C20 *, T_fn_80061574_arg3 *);
 
+#ifdef TARGET_PC
+    if (CollCapsuleMesh((void *)arg1, (void *)arg0, arg2, (void *)arg3) == 0) {
+#else
     if (CollCapsuleMesh((s32)arg1, arg0) == 0) {
+#endif
         return 0;
     }
     if (arg3 != 0) {
@@ -236,31 +344,75 @@ s32 CollHitMeshSphere(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3
     return 1;
 }
 
+#ifdef TARGET_PC
+s32 CollHitCapsuleLine(void *p0, void *p1, s32 p2, s32 p3) { /* PC: tail-call forwarder, args and result passed through */
+#else
 void CollHitCapsuleLine(void) {
+#endif
     M2C_UNK CollCapsuleLine(f32 *arg0, s32 arg1, void *arg2, void *arg3);
+#ifdef TARGET_PC
+    return CollCapsuleLine((f32 *)p0, (s32)p1, (void *)p2, (void *)p3);
+#else
     ((M2C_UNK (*)(void))CollCapsuleLine)();
+#endif
 }
 
+#ifdef TARGET_PC
+s32 CollHitCapsuleBox(void *p0, void *p1, s32 p2, s32 p3) { /* PC: tail-call forwarder, args and result passed through */
+#else
 void CollHitCapsuleBox(void) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK CollCapsuleBox(s32, s32);
+#else
     M2C_UNK CollCapsuleBox();
+#endif
+#ifdef TARGET_PC
+    return CollCapsuleBox((s32)p0, (s32)p1);
+#else
     CollCapsuleBox();
+#endif
 }
 
+#ifdef TARGET_PC
+s32 CollHitCapsuleMesh(void *p0, void *p1, s32 p2, s32 p3) { /* PC: tail-call forwarder, args and result passed through */
+#else
 void CollHitCapsuleMesh(void) {
+#endif
     M2C_UNK CollCapsuleMesh(void *arg0,void *arg1,s32 arg2,void *arg3);
+#ifdef TARGET_PC
+    return CollCapsuleMesh(p0, p1, p2, (void *)p3);
+#else
     ((M2C_UNK (*)(void))CollCapsuleMesh)();
+#endif
 }
 
+#ifdef TARGET_PC
+s32 CollHitCapsuleCapsule(void *p0, void *p1, s32 p2, s32 p3) { /* PC: tail-call forwarder, args and result passed through */
+#else
 void CollHitCapsuleCapsule(void) {
+#endif
     M2C_UNK CollCapsuleCapsule(void *arg0, void *arg1, void *arg2, void *arg3);
+#ifdef TARGET_PC
+    return CollCapsuleCapsule(p0, p1, (void *)p2, (void *)p3);
+#else
     ((M2C_UNK (*)(void))CollCapsuleCapsule)();
+#endif
 }
 
 s32 CollHitCapsuleSphere(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_arg3 *arg3) {
+#ifdef TARGET_PC
+    M2C_UNK CollSphereCapsule(S80060C20 *, S80060C20 *, void *, T_fn_80061F68_arg3 *);
+#else
     M2C_UNK CollSphereCapsule(S80060C20 *, s32);
+#endif
     void CollFlipResult(s32, S80060C20 *, T_fn_80061574_arg3 *);
 
+#ifdef TARGET_PC
+    if (CollSphereCapsule(arg1, (S80060C20 *)arg0, (void *)arg2, (T_fn_80061F68_arg3 *)arg3) == 0) {
+#else
     if (CollSphereCapsule(arg1, arg0) == 0) {
+#endif
         return 0;
     }
     if (arg3 != 0) {
@@ -269,24 +421,60 @@ s32 CollHitCapsuleSphere(s32 arg0,S80060C20 *arg1, M2C_UNK arg2, T_fn_80061574_a
     return 1;
 }
 
+#ifdef TARGET_PC
+s32 CollHitSphereLine(void *p0, void *p1, s32 p2, s32 p3) { /* PC: tail-call forwarder, args and result passed through */
+#else
 void CollHitSphereLine(void) {
+#endif
     M2C_UNK CollSphereLine(void *arg0, s32 arg1, s32 arg2, void *arg3);
+#ifdef TARGET_PC
+    return CollSphereLine(p0, (s32)p1, p2, (void *)p3);
+#else
     ((M2C_UNK (*)(void))CollSphereLine)();
+#endif
 }
 
+#ifdef TARGET_PC
+s32 CollHitSphereBox(void *p0, void *p1, s32 p2, s32 p3) { /* PC: tail-call forwarder, args and result passed through */
+#else
 void CollHitSphereBox(void) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK CollSphereBox(s32, s32);
+#else
     M2C_UNK CollSphereBox();
+#endif
+#ifdef TARGET_PC
+    return CollSphereBox((s32)p0, (s32)p1);
+#else
     CollSphereBox();
+#endif
 }
 
+#ifdef TARGET_PC
+s32 CollHitSphereMesh(void *p0, void *p1, s32 p2, s32 p3) { /* PC: tail-call forwarder, args and result passed through */
+#else
 void CollHitSphereMesh(void) {
+#endif
     M2C_UNK CollSphereMesh(void *arg0,void *arg1,s32 arg2,void *arg3);
+#ifdef TARGET_PC
+    return CollSphereMesh(p0, p1, p2, (void *)p3);
+#else
     ((M2C_UNK (*)(void))CollSphereMesh)();
+#endif
 }
 
+#ifdef TARGET_PC
+s32 CollHitSphereCapsule(void *p0, void *p1, s32 p2, s32 p3) { /* PC: tail-call forwarder, args and result passed through */
+#else
 void CollHitSphereCapsule(void) {
+#endif
     M2C_UNK CollSphereCapsule(S80060C20 *arg0, S80060C20 *arg1, void *arg2, T_fn_80061F68_arg3 *arg3);
+#ifdef TARGET_PC
+    return CollSphereCapsule((S80060C20 *)p0, (S80060C20 *)p1, (void *)p2, (T_fn_80061F68_arg3 *)p3);
+#else
     ((M2C_UNK (*)(void))CollSphereCapsule)();
+#endif
 }
 
 s32 CollHitSphereSphere(S80060C20 *arg0, S80060C20 *arg1, void *arg2, T_fn_800615FC_arg3 *arg3) {
@@ -308,9 +496,21 @@ void CollSetPositionBox(S80061600 *arg0, const S80061600 *arg1) {
     arg0->fC = arg1->fC;
 }
 
+#ifdef TARGET_PC
+void CollSetPositionMesh(void *arg0, const void *arg1) {
+#else
 void CollSetPositionMesh(void) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK IzMtx_SetTrans(void *, const void *);
+#else
     M2C_UNK IzMtx_SetTrans();
+#endif
+#ifdef TARGET_PC
+    IzMtx_SetTrans(arg0, arg1); /* PC: tail call forwards r3, r4 */
+#else
     IzMtx_SetTrans();
+#endif
 }
 
 typedef struct { f32 x, y, z, w; } Q8006164C;
@@ -346,6 +546,9 @@ M2C_UNK CollResult_Init(S80061720 *arg0) {
     arg0->f78 = 0;
     arg0->f7C = 0;
     arg0->f80 = 0;
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void *CollResult_Copy(S80061750 *arg0, S80060C20 *arg1) {
@@ -399,7 +602,11 @@ void CollMeshHitsBegin(S80060C20 *arg0) {
     void CollResult_FreeChain(S80060C20 *);
     M2C_UNK fn_8035F1A0(s32);
     M2C_UNK HyColl_SetHitCallback(M2C_UNK);
+#ifdef TARGET_PC
+    s32 CollMeshHitCallback(void *);
+#else
     extern u8 CollMeshHitCallback[];
+#endif
     extern S80060C20 *lbl_8056FDD0;
     extern S80060C20 *lbl_8056FDD4;
 
@@ -443,7 +650,11 @@ s32 CollMeshHitCallback(void *arg0) {
 }
 
 void fn_800619A4(S80060C20 *arg0) {
+#ifdef TARGET_PC
+ void CollResult_Swap(S80060C20 *,struct S80060C20 *,T80061C28_arg2 *);
+#else
  void CollResult_Swap(S80060C20 *,struct S80060C20 *,void *);
+#endif
  f32 IzFAbs(f32);
  f32 IzVec_Dot(void *,void *);
  
@@ -475,7 +686,11 @@ void fn_800619A4(S80060C20 *arg0) {
  while(candidate2) {
  next2=candidate2->f80;
  if(IzFAbs(height2-candidate2->f70)<epsilon) {
+#ifdef TARGET_PC
+ if(cur->f74<candidate2->f74) CollResult_Swap(arg0, cur, (T80061C28_arg2 *)candidate2);
+#else
  if(cur->f74<candidate2->f74) CollResult_Swap(arg0, cur, (void *)candidate2);
+#endif
  CollResult_dtor(candidate2,1);
  previous2->f80 = next2;
  if(next2) next2->f7C = previous2;
@@ -487,7 +702,11 @@ void fn_800619A4(S80060C20 *arg0) {
 }
 
 void CollResult_SortList(S80060C20 *arg0) {
+#ifdef TARGET_PC
+    void CollResult_Swap(S80060C20 *,struct S80060C20 *,T80061C28_arg2 *);
+#else
     void CollResult_Swap(S80060C20 *,struct S80060C20 *,void *);
+#endif
    f32 IzFAbs(f32);
    
    f32 threshold;
@@ -500,8 +719,16 @@ void CollResult_SortList(S80060C20 *arg0) {
    while(cur!=(void *)end) {
    next=cur->f80;
    if(IzFAbs(next->f70-cur->f70)<threshold) {
+#ifdef TARGET_PC
+   if(next->f74>cur->f74) CollResult_Swap(arg0, cur, (T80061C28_arg2 *)next);
+#else
    if(next->f74>cur->f74) CollResult_Swap(arg0, cur, (void *)next);
+#endif
+#ifdef TARGET_PC
+   } else if(cur->f70<next->f70) CollResult_Swap(arg0, cur, (T80061C28_arg2 *)next);
+#else
    } else if(cur->f70<next->f70) CollResult_Swap(arg0, cur, (void *)next);
+#endif
    cur=next;
    }
    end=end->f7C;
@@ -564,11 +791,19 @@ void CollFlipResult(s32 arg0,S80060C20 *arg1, T_fn_80061574_arg3 *arg2) {
 
 s32 CollTest(PmfObj *arg0, PmfObj *arg1, s32 arg2, s32 arg3) {
     extern const PmfRaw_80061188 CollHitTable[];
+#ifdef TARGET_PC
+    return swv_pmf<s32(void *, s32, s32)>::call(arg0, ((const PmfFn3 (*)[5])CollHitTable)[arg0->id][arg1->id], arg1, arg2, arg3);
+#else
     return (arg0->*((const PmfFn3 (*)[5])CollHitTable)[arg0->id][arg1->id])(arg1, arg2, arg3);
+#endif
 }
 void CollSetPosition(PmfObj *arg0, void *arg1) {
     extern const PmfRaw_80061188 CollSetPositionTable[];
+#ifdef TARGET_PC
+    swv_pmf<void(void *)>::call(arg0, ((const PmfFn *)CollSetPositionTable)[arg0->id], arg1);
+#else
     (arg0->*((const PmfFn *)CollSetPositionTable)[arg0->id])(arg1);
+#endif
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */

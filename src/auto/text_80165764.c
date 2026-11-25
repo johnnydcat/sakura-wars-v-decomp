@@ -5,6 +5,10 @@
 #include "cls/S801663DC.h"
 #include "cls/S8014B3B8.h"
 #include "cls/SlgUnitStateBase.h"
+#if defined(TARGET_PC) && defined(__cplusplus)
+#undef NULL
+#define NULL 0 /* PC: ((void *)0) does not convert to T * in C++ */
+#endif
 struct Pool_lbl_803C0978 {
     char s0[34];
     char s22[30];
@@ -169,6 +173,35 @@ struct DelBase10 { u8 pad[0x10]; };
 extern "C" M2C_UNK GnkPrintf(const char *, ...);
 
 struct VChild : DelBase10 {
+#ifdef TARGET_PC
+    void *swv_vt_VChild; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_VChild, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_VChild, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_VChild, 0x10, void (*)(void *))((void *)this); }
+    void slot3() { return SWV_VFN(swv_vt_VChild, 0x14, void (*)(void *))((void *)this); }
+    void slot4() { return SWV_VFN(swv_vt_VChild, 0x18, void (*)(void *))((void *)this); }
+    void slot5() { return SWV_VFN(swv_vt_VChild, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_VChild, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_VChild, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_VChild, 0x28, void (*)(void *))((void *)this); }
+    void slot9() { return SWV_VFN(swv_vt_VChild, 0x2C, void (*)(void *))((void *)this); }
+    void slot10() { return SWV_VFN(swv_vt_VChild, 0x30, void (*)(void *))((void *)this); }
+    void destroy() { return SWV_VFN(swv_vt_VChild, 0x34, void (*)(void *))((void *)this); }
+    void slot12() { return SWV_VFN(swv_vt_VChild, 0x38, void (*)(void *))((void *)this); }
+    void slot13() { return SWV_VFN(swv_vt_VChild, 0x3C, void (*)(void *))((void *)this); }
+    void slot14() { return SWV_VFN(swv_vt_VChild, 0x40, void (*)(void *))((void *)this); }
+    void slot15() { return SWV_VFN(swv_vt_VChild, 0x44, void (*)(void *))((void *)this); }
+    void slot16() { return SWV_VFN(swv_vt_VChild, 0x48, void (*)(void *))((void *)this); }
+    void slot17() { return SWV_VFN(swv_vt_VChild, 0x4C, void (*)(void *))((void *)this); }
+    void slot18() { return SWV_VFN(swv_vt_VChild, 0x50, void (*)(void *))((void *)this); }
+    void slot19() { return SWV_VFN(swv_vt_VChild, 0x54, void (*)(void *))((void *)this); }
+    void slot20() { return SWV_VFN(swv_vt_VChild, 0x58, void (*)(void *))((void *)this); }
+    void slot21() { return SWV_VFN(swv_vt_VChild, 0x5C, void (*)(void *))((void *)this); }
+    void slot22() { return SWV_VFN(swv_vt_VChild, 0x60, void (*)(void *))((void *)this); }
+    void slot23() { return SWV_VFN(swv_vt_VChild, 0x64, void (*)(void *))((void *)this); }
+    void slot24() { return SWV_VFN(swv_vt_VChild, 0x68, void (*)(void *))((void *)this); }
+    s32 slot25() { return SWV_VFN(swv_vt_VChild, 0x6C, s32 (*)(void *))((void *)this); }
+#else
     virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
     virtual void slot4(); virtual void slot5(); virtual void slot6(); virtual void slot7();
     virtual void slot8(); virtual void slot9(); virtual void slot10();
@@ -178,15 +211,24 @@ struct VChild : DelBase10 {
     virtual void slot20(); virtual void slot21(); virtual void slot22(); virtual void slot23();
     virtual void slot24();
     virtual s32 slot25();
+#endif
 };
 
+#ifdef TARGET_PC
+extern "C" T_lbl_8056FF88 *gSlgMain;
+#else
 extern T_lbl_8056FF88 *gSlgMain;
+#endif
 
 static inline T_lbl_8056FF88 *Mgr_get(void) {
     return gSlgMain;
 }
 
+#ifdef TARGET_PC
+static inline T_lbl_8056FF88_f90 *Mgr_getSub2(void) {
+#else
 static inline void *Mgr_getSub2(void) {
+#endif
     if (Mgr_get() != NULL) {
         return Mgr_get()->f90;
     }
@@ -211,7 +253,11 @@ typedef struct T_fn_8000FBB0_ret {
     union { void *f28; s32 f28_s; };
 } T_fn_8000FBB0_ret;
 void *SlgArmsSystem_ctor(SlgArmsSystem *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     M2C_UNK IzMemSet(s32, s32, s32);
     T_fn_8000FBB0_ret *GnkEnvGet(s32);
@@ -220,7 +266,11 @@ void *SlgArmsSystem_ctor(SlgArmsSystem *arg0, s32 arg1, s32 arg2) {
     extern void *SlgArmsSystem_vtbl[];
     extern const struct Pool_lbl_803C0978 SlgArmsSystemStrings;
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, (void *)arg1); /* PC: r4 = arg1 (parent) */
+#else
     GnkTask_ctor2(arg0);
+#endif
     SlgMsgNode_ctor((s32)&arg0->f34, arg2);
     arg0->f10 = ((u8 *)SlgArmsSystem_vtbl);
     arg0->f34 = &SlgArmsSystem_vtbl[14];
@@ -311,7 +361,11 @@ extern "C" s32 SlgArmsSystem_CreateResourceInGarden(S80165A94 *arg0,const T_GetA
     void *SlgArmsRes_ctor2(void *, void *, s32, s32);
     void *HyTexture_ctor(void *, s32, s32);
     s32 HyTexture_IsReady(void *);
+#ifdef TARGET_PC
+    void OSSleepTicks(s64);
+#else
     M2C_UNK OSSleepTicks(s32, u32);
+#endif
     extern const struct Pool_lbl_803C0978 SlgArmsSystemStrings;
     S80165A94 *p;
     s32 i;
@@ -357,7 +411,11 @@ extern "C" s32 SlgArmsSystem_CreateResourceInGarden(S80165A94 *arg0,const T_GetA
     }
     arg0->f74 = obj;
     while (HyTexture_IsReady(arg0->f74) == 0) {
+#ifdef TARGET_PC
+        OSSleepTicks((s64)((*(u32 *)0x800000F8 / 4) / 1000000)); /* PC: (hi, lo) halves of one OSTime on PPC */
+#else
         OSSleepTicks(0, (*(u32 *)0x800000F8 / 4) / 1000000);
+#endif
     }
     obj = GnkTask_New(0x5C);
     if (obj != NULL) {
@@ -378,7 +436,7 @@ extern "C" s32 SlgArmsSystem_CreateResourceInGarden(S80165A94 *arg0,const T_GetA
 }
 #pragma cplusplus off
 
-s32 SlgArmsSystem_IsResourceReady(S80165DB8 *arg0) { s32 i; for(i=0;i<5;i++){ T_fn_80165DB8_p *p=arg0->f48; u32 flags; if(p==NULL)return 0; flags=p->f4; if(flags&0x40000000)return 0; if(!(flags&0x20000000))return 0; arg0=(S80165DB8 *)arg0->f4; } return 1; }
+s32 SlgArmsSystem_IsResourceReady(S80165DB8 *arg0) { s32 i; for(i=0;i<5;i++){ T_fn_80165DB8_p *p=PC_CAST(T_fn_80165DB8_p *)arg0->f48; u32 flags; if(p==NULL)return 0; flags=p->f4; if(flags&0x40000000)return 0; if(!(flags&0x20000000))return 0; arg0=(S80165DB8 *)arg0->f4; } return 1; }
 
 M2C_UNK SlgArmsSystem_CreateResourcePreLoad(s32 arg0, s32 arg1) {    SlgArmsSystem *arg0_s;
 
@@ -592,7 +650,11 @@ typedef struct T_fn_801C116C_ret {
 } T_fn_801C116C_ret;
 void ArmsSysSetScreenCenterTypeCoop(S801663DC *arg0) {
 T_fn_801C116C_ret *SlgUnit_GetFieldData(void *);
+#ifdef TARGET_PC
+f64 atan2(f64, f64);
+#else
 f64 asin(f32,f32);
+#endif
 s32 IzFtoI(f32);
 f32 IzItoF(s32);
 M2C_UNK IzMtx_Inverse(void*,void*);
@@ -616,7 +678,11 @@ sub=(T_lbl_8056FF88_f90 *)SlgUnit_GetFieldData(arg0)->fA0;
 IzMtx_Inverse(mat,sub);
 IzMtx_MultVecRot(&q,mat,&q);
 y=q.y; x=q.x;
+#ifdef TARGET_PC
+dir=IzFtoI(10430.378f*(f32)atan2(x,y));
+#else
 dir=IzFtoI(10430.378f*(f32)asin(x,y));
+#endif
 angle=(s32)(0.005493164f*IzItoF(arg0->fF0));
 if(-dir<0) { if((u32)(angle-90)<=179) flag=1;else flag=0; }
 else if((u32)(angle-90)<=179 || angle<=-90) flag=0;else flag=1;
@@ -636,9 +702,9 @@ void ArmsSysResetScreenCenter(void) {
     f32 a;
     f32 b;
 
-    sub = mgr ? mgr->f90 : NULL;
+    sub = PC_CAST(T_fn_801666F4_sub *)(mgr ? mgr->f90 : NULL);
     if (sub == NULL) return;
-    sub = mgr ? gSlgMain->f90 : NULL;
+    sub = PC_CAST(T_fn_801666F4_sub *)(mgr ? gSlgMain->f90 : NULL);
     a = sub->fA8;
     b = sub->fB0;
     Ramp_set(&sub->f78[0], a, b, 0.0f, 0.25f);
@@ -649,7 +715,7 @@ void ArmsSysResetScreenCenter(void) {
 
 void SlgArmsSystem_dtor_thunk(s32 arg0, s32 arg1) {
     void *SlgArmsSystem_dtor(SlgUnitStateBase *, s32);
-    SlgArmsSystem_dtor((void *) (arg0 - 0x34), arg1);
+    SlgArmsSystem_dtor(PC_CAST(SlgUnitStateBase *)(void *) (arg0 - 0x34), arg1);
 }
 
 void *GnkTask_New(s32);

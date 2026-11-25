@@ -178,9 +178,20 @@ s32 SlgUnit_FindFirstAbk(s32, s32);
 
 struct UnkSelection {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_UnkSelection; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_UnkSelection, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_UnkSelection, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_UnkSelection, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_UnkSelection, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_UnkSelection, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_UnkSelection, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_UnkSelection, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02();
     virtual void v03(s32, s32); virtual void v04(); virtual void v05();
     virtual void v06(s32);
+#endif
 };
 struct UnkSelectionOwner {
     u8 p0[0x14];
@@ -232,7 +243,11 @@ s32 SlgUnit_ResumeChar(void);
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *, void *, s32, s32, s32);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 /* The actor's placement tail: keep the previous rotation, zero the offset and
    mark the transform dirty. */
@@ -245,8 +260,16 @@ M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
 M2C_UNK SlgThinkBase_ctor(void *, s32, s32, s32);
 
+#ifdef TARGET_PC
+void *SlgUnitTn2God_ctor(SlgUnitTn2God *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitTn2God_ctor(SlgUnitTn2God *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnit_ctor(void*);
+#endif
     u32 SlgUnit_RemapResId(void *, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
     M2C_UNK SlgUnit_UpdateTransform(void*);
@@ -259,7 +282,11 @@ void *SlgUnitTn2God_ctor(SlgUnitTn2God *arg0) {
     T_fn_8010F954_obj *obj;
     SlgFreeCursorUnit *owner;
     void *pos;
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10=((u8 *)SlgUnitTn2God_vtbl);
     arg0->f34=&SlgUnitTn2God_vtbl[14];
     if(arg0->f21C==NULL) value=0;
@@ -361,13 +388,21 @@ typedef struct T_fn_8010FE50_lbl_803BCCB0_e0 {
     f32 f0;
     f32 f4[4];
 } T_fn_8010FE50_lbl_803BCCB0_e0;
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateGenerate_ctor(void *, void *, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateGenerate_ctor(void *);
+#endif
 M2C_UNK SlgVoiceMan_Play(s32, s32, s32, f32);
 void *SlgUnitTn2GodStateGenerate_ctor(SlgUnitTn2GodStateGenerate *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern void *SlgUnitTn2GodStateGenerate_vtbl[];
     extern const T_fn_8010FE50_lbl_803BCCB0_e0 SlgUnitTn2GodGenerateOffsets[];
 
+#ifdef TARGET_PC
+    SlgUnitStateGenerate_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through */
+#else
     SlgUnitStateGenerate_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitTn2GodStateGenerate_vtbl);
     arg0->f34.f0 = &SlgUnitTn2GodStateGenerate_vtbl[14];
     arg0->f64 = 0;
@@ -570,7 +605,11 @@ void *SlgUnitTn2GodStateGenerate_GenerateUnit(const SlgUnitTn2GodStateGenerate *
 }
 
 s32 SlgUnitTn2GodThinker_IsThinkEnabled(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 SlgUnits_FindByCharId(s32, s32, s32);
+#else
     M2C_UNK SlgUnits_FindByCharId(s32, s32, M2C_UNK, s32);
+#endif
     s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
     s32 SlgGetCharCategory(s32);
     extern T_lbl_8056FFBC *gSlgWork;
@@ -908,12 +947,20 @@ void SlgThinkGodExplode_Phase2(SlgThinkGodExplode *arg0) {
 }
 
 s32 SlgUnitTn2GodThinker_GetThinkCost(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s16 SlgThinkCtrl_GetThinkCost(s32, s32);
+#else
     M2C_UNK SlgThinkCtrl_GetThinkCost();
+#endif
 
     if (arg1 == 0xA) {
         return 0;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_GetThinkCost(arg0, arg1); /* PC: r3/r4 passed through */
+#else
     return SlgThinkCtrl_GetThinkCost();
+#endif
 }
 
 s32 SlgUnitTn2GodThinker_CreateThink(SlgUnitTn2GodThinker *arg0, s32 arg1) {
@@ -1013,8 +1060,16 @@ void SlgUnitTn2GodStateGenerate_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitTn2GodStateGenerate_dtor((T_fn_80110F48_arg0 *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgThinkGodExplode_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgThinkGodExplode_dtorThunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    ((void *(*)(s32, s32))SlgThinkGodExplode_dtor)(arg0 - offsetof(SlgThinkGodExplode, f14), arg1);
+#else
     ((void *(*)(s32))SlgThinkGodExplode_dtor)(arg0 - offsetof(SlgThinkGodExplode, f14));
+#endif
 }
 
 void SlgUnitTn2GodThinker_dtorThunk(s32 arg0, s32 arg1) {
@@ -1022,7 +1077,11 @@ void SlgUnitTn2GodThinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitTn2GodThinker_dtor((T_fn_80110FB8_arg0 *)(arg0 - offsetof(T_fn_80110FB8_arg0, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitTn2Hoe_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitTn2Hoe_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitTn2Hoe_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -1031,6 +1090,9 @@ void SlgUnitTn2Hoe_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitTn2Hoe_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitTn2Hoe_ctor(void *arg0);

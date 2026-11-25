@@ -135,13 +135,24 @@ void HyLight_SetAmbient(HyLight *arg0, const f32 *arg1) {
 
 s32 HyLight_ApplyMotion(S8036A1C8 *arg0, S8036A1C8 *arg1) {
     f32 HyLightMotion_GetFrame(void *);
+#ifdef TARGET_PC
+    M2C_UNK HyLightMotionData_Eval(void *, void *, f32);
+#else
     M2C_UNK HyLightMotionData_Eval(void *, void *);
+#endif
     s32 result;
 
     result = 0;
     if ((arg0->f4 & 0x20000000) && (arg1->f4 & 0x20000000)) {
+#ifdef TARGET_PC
+        {
+            f32 frame = HyLightMotion_GetFrame(arg1); /* f1 = frame, left for Eval */
+            HyLightMotionData_Eval(arg0->f3C, arg1->f3C, frame);
+        }
+#else
         HyLightMotion_GetFrame(arg1);
         HyLightMotionData_Eval(arg0->f3C, arg1->f3C);
+#endif
         result = 1;
     }
     return result;
@@ -248,10 +259,18 @@ void HyLight_SetRangeNear(s32 arg0, f32 farg0) {
     HyLightData_SetRangeNear(arg0 + 0x3C, var_f1);
 }
 
+#ifdef TARGET_PC
+/* PC: a tail call whose f1 result the callers read; on i386 it must be returned (x87 st0) */
+f32 HyLight_GetRangeNear(s32 arg0) {
+    f32 HyLightData_GetRangeNear(s32);
+    return HyLightData_GetRangeNear(arg0 + 0x3C);
+}
+#else
 void HyLight_GetRangeNear(s32 arg0) {
     f32 HyLightData_GetRangeNear(s32);
     HyLightData_GetRangeNear(arg0 + 0x3C);
 }
+#endif
 
 void HyLight_SetRangeFar(s32 arg0, f32 farg0) {
     M2C_UNK HyLightData_SetRangeFar(s32, f32);
@@ -265,10 +284,18 @@ void HyLight_SetRangeFar(s32 arg0, f32 farg0) {
     HyLightData_SetRangeFar(arg0 + 0x3C, var_f1);
 }
 
+#ifdef TARGET_PC
+/* PC: a tail call whose f1 result the callers read; on i386 it must be returned (x87 st0) */
+f32 HyLight_GetRangeFar(s32 arg0) {
+    f32 HyLightData_GetRangeFar(s32);
+    return HyLightData_GetRangeFar(arg0 + 0x3C);
+}
+#else
 void HyLight_GetRangeFar(s32 arg0) {
     f32 HyLightData_GetRangeFar(s32);
     HyLightData_GetRangeFar(arg0 + 0x3C);
 }
+#endif
 
 void HyLight_SetType(HyLight *arg0, s32 arg1);
 void HyLight_SetType(HyLight *arg0, s32 arg1) {

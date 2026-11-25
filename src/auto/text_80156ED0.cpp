@@ -108,7 +108,11 @@ extern void *SlgArmsMainGauge_vtbl[];
 void SlgArmsMainGauge_Phase2Post(SlgArmsMainGauge *arg0);
 void SlgArmsMainGauge_Phase3Pre(SlgArmsMainGauge *arg0);
 void SlgArmsMainGauge_Phase3Post(SlgArmsMainGauge *arg0);
+#ifdef TARGET_PC
+extern void SlgArmsMainGauge_dtor_thunk(s32 arg0, s32 arg1);
+#else
 extern void SlgArmsMainGauge_dtor_thunk(s32 arg0);
+#endif
 extern void SlgArmsMainGauge_Procedure_thunk(s32 arg0, s32 arg1);
 extern void SlgArmsMainGauge_Procedure();
 extern void SlgMsgNode_BroadcastMessage();
@@ -288,7 +292,11 @@ void SlgArmsMainGauge_Phase2Pre(SlgArmsMainGauge *arg0) {
     void SlgArmsMainGauge_Expand(void *);
     void fn_80159660(void *, s32);
     void fn_8015AAB8(void *, s32);
+#ifdef TARGET_PC
+    f32 fn_8015A540(void *, f32); /* PC: returns f32 (x87 st0) */
+#else
     void fn_8015A540(void *, f32);
+#endif
     void fn_8015A98C(void *, s32);
     void fn_80158664(void *);
     void SlgArmsMainGauge_SetTargetGauge(void *, s32, f32);
@@ -296,7 +304,11 @@ void SlgArmsMainGauge_Phase2Pre(SlgArmsMainGauge *arg0) {
     void fn_8015B1E0(void *, void *);
     void fn_8015B60C(void *);
     void fn_8015B0A8(void *);
+#ifdef TARGET_PC
+    void fn_8015A0F0(void *, s32, s32, f32);
+#else
     void fn_8015A0F0(void *, s32, f32, s32);
+#endif
     void fn_8015A74C(void *);
     extern S80157160_world *gSlgWork;
     extern S80157160_world *gSlgRoot;
@@ -464,7 +476,11 @@ void SlgArmsMainGauge_Phase2Pre(SlgArmsMainGauge *arg0) {
             }
             break;
         case 1:
+#ifdef TARGET_PC
+            fn_8015A0F0(arg0, arg0->f21C, 1, 0.5f);
+#else
             fn_8015A0F0(arg0, arg0->f21C, 0.5f, 1);
+#endif
             arg0->f214 = 2;
             break;
         case 2:
@@ -473,7 +489,11 @@ void SlgArmsMainGauge_Phase2Pre(SlgArmsMainGauge *arg0) {
                 flag = 1;
             } else { flag = 0; }
             if (flag != 0) {
+#ifdef TARGET_PC
+                fn_8015A0F0(arg0, -arg0->f21C, 1, 0.5f);
+#else
                 fn_8015A0F0(arg0, -arg0->f21C, 0.5f, 1);
+#endif
                 arg0->f214 = 3;
             }
             break;
@@ -610,26 +630,34 @@ static inline s32 SwapTag(s32 tag) {
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void SlgArmsMainGauge_InitTables(void) {
 
-    SlgArmsMainGaugeLayout[4].tag = SwapTag(0x41474741);
-    SlgArmsMainGaugeLayout[5].tag = SwapTag(0x41474742);
-    SlgArmsMainGaugeLayout[7].tag = SwapTag(0x41474741);
-    SlgArmsMainGaugeLayout[8].tag = SwapTag(0x41474742);
-    SlgArmsMainGaugeLayout[10].tag = SwapTag(0x41474252);
-    SlgArmsMainGaugeLayout[11].tag = SwapTag(0x41474252);
-    SlgArmsMainGaugeLayout[13].tag = SwapTag(0x4147424D);
-    SlgArmsMainGaugeLayout[14].tag = SwapTag(0x41474252);
-    SlgArmsMainGaugeLayout[15].tag = SwapTag(0x41474252);
-    SlgArmsMainGaugeLayout[16].tag = SwapTag(0x41474252);
-    SlgArmsMainGaugeLayout[17].tag = SwapTag(0x41474252);
-    SlgArmsMainGaugeLayout[18].tag = SwapTag(0x41474252);
-    SlgArmsMainGaugeLayout[19].tag = SwapTag(0x41474252);
-    SlgArmsMainGaugeLayout[20].tag = SwapTag(0x41474252);
-    SlgArmsMainGaugeLayout[21].tag = SwapTag(0x41474252);
-    SlgArmsMainGaugeLayout[24].tag = SwapTag(0x41474252);
+    SlgArmsMainGaugeLayout[4].tag = SwapTag(SWV_FOURCC(0x41474741));
+    SlgArmsMainGaugeLayout[5].tag = SwapTag(SWV_FOURCC(0x41474742));
+    SlgArmsMainGaugeLayout[7].tag = SwapTag(SWV_FOURCC(0x41474741));
+    SlgArmsMainGaugeLayout[8].tag = SwapTag(SWV_FOURCC(0x41474742));
+    SlgArmsMainGaugeLayout[10].tag = SwapTag(SWV_FOURCC(0x41474252));
+    SlgArmsMainGaugeLayout[11].tag = SwapTag(SWV_FOURCC(0x41474252));
+    SlgArmsMainGaugeLayout[13].tag = SwapTag(SWV_FOURCC(0x4147424D));
+    SlgArmsMainGaugeLayout[14].tag = SwapTag(SWV_FOURCC(0x41474252));
+    SlgArmsMainGaugeLayout[15].tag = SwapTag(SWV_FOURCC(0x41474252));
+    SlgArmsMainGaugeLayout[16].tag = SwapTag(SWV_FOURCC(0x41474252));
+    SlgArmsMainGaugeLayout[17].tag = SwapTag(SWV_FOURCC(0x41474252));
+    SlgArmsMainGaugeLayout[18].tag = SwapTag(SWV_FOURCC(0x41474252));
+    SlgArmsMainGaugeLayout[19].tag = SwapTag(SWV_FOURCC(0x41474252));
+    SlgArmsMainGaugeLayout[20].tag = SwapTag(SWV_FOURCC(0x41474252));
+    SlgArmsMainGaugeLayout[21].tag = SwapTag(SWV_FOURCC(0x41474252));
+    SlgArmsMainGaugeLayout[24].tag = SwapTag(SWV_FOURCC(0x41474252));
 }
 /* ---- moved from auto/text_80157C6C.c (functions 0x80157C6C-0x80157C7C: same original file) ---- */
+#ifdef TARGET_PC
+void SlgArmsMainGauge_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgArmsMainGauge_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgArmsMainGauge_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgArmsMainGauge_dtor)(arg0 - 0x34);
+#endif
 }
 
 void SlgArmsMainGauge_Procedure_thunk(s32 arg0, s32 arg1) {

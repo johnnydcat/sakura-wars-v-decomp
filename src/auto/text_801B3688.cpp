@@ -192,6 +192,16 @@ static inline void *Manager951B4(s32 offset) { return gSlgMain ? ((void **)gSlgM
 
 struct ChildVt {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_ChildVt; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void s0() { return SWV_VFN(swv_vt_ChildVt, 0x8, void (*)(void *))((void *)this); }
+    void s1(s32 a0) { return SWV_VFN(swv_vt_ChildVt, 0xC, void (*)(void *, s32))((void *)this, a0); }
+    void s2() { return SWV_VFN(swv_vt_ChildVt, 0x10, void (*)(void *))((void *)this); }
+    void s3(s32 a0, s32 a1) { return SWV_VFN(swv_vt_ChildVt, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void s4() { return SWV_VFN(swv_vt_ChildVt, 0x18, void (*)(void *))((void *)this); }
+    void s5() { return SWV_VFN(swv_vt_ChildVt, 0x1C, void (*)(void *))((void *)this); }
+    void s6(s32 a0) { return SWV_VFN(swv_vt_ChildVt, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void s0();
     virtual void s1(s32 arg);
     virtual void s2();
@@ -199,18 +209,35 @@ struct ChildVt {
     virtual void s4();
     virtual void s5();
     virtual void s6(s32 arg);
+#endif
 };
 
 M2C_UNK IzMtx_Copy(void *, s32);
 
 struct ListObj {
+#ifdef TARGET_PC
+    void *swv_vt_ListObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_ListObj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~ListObj();
+#endif
 };
 
 struct SubObj {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_SubObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_SubObj, 0x8, void (*)(void *))((void *)this); }
+    void v01(s32 a0) { return SWV_VFN(swv_vt_SubObj, 0xC, void (*)(void *, s32))((void *)this, a0); }
+    void v02() { return SWV_VFN(swv_vt_SubObj, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_SubObj, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_SubObj, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_SubObj, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_SubObj, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(s32 arg); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(s32 arg);
+#endif
 };
 
 struct SubNode {
@@ -301,7 +328,7 @@ else value=data[index];
 fn_801B3608(p,value);
 return p;
 }
-if(p) delete (ListObj*)p;
+if(p) SWV_VDELETE((ListObj*)p);
 return 0;
 }
 
@@ -356,7 +383,7 @@ void SlgUnit_DeleteAbks(S801A5624 *arg0, s32 arg1) {
             } else {
                 arg0->f3E0 = next;
             }
-            delete (ListObj *) e;
+            SWV_VDELETE((ListObj *) e);
             e = (N_fn_801B39C0_e *)next;
         }
     }
@@ -383,7 +410,7 @@ void SlgUnit_DeleteAbk(S801A67E0 *arg0, s32 arg1) {
             } else {
                 arg0->f3E0 = next;
             }
-            delete (ListObj *) e;
+            SWV_VDELETE((ListObj *) e);
         } else {
             prev = (N_fn_801B3780_cur *)e;
         }
@@ -412,7 +439,7 @@ void SlgUnit_DeleteAbkByOwner(S801A67E0 *arg0, void *arg1) {
             } else {
                 arg0->f3E0 = next;
             }
-            delete (ListObj *) e;
+            SWV_VDELETE((ListObj *) e);
         } else {
             prev = (N_fn_801B3780_cur *)e;
         }
@@ -433,7 +460,7 @@ void SlgUnit_DeleteAllAbk(S801A5624 *arg0) {
     e = (N_fn_801B3780_cur *)arg0->f3E0;
     while (e != NULL) {
         next = (N_fn_801B3780_cur *)e->fF4;
-        delete (ListObj *) e;
+        SWV_VDELETE((ListObj *) e);
         e = next;
     }
     arg0->f3E0 = 0;
@@ -474,7 +501,7 @@ remove:
 next=(SlgUnitAbk *)e->fF4;
 Vfn_801B3C70_0 *vVfn_801B3C70_0 = (Vfn_801B3C70_0 *)(level.value);
 if(prev) prev->fF4=next; else vVfn_801B3C70_0->f3E0=next;
-delete (ListObj*)e;
+SWV_VDELETE((ListObj*)e);
 e=next;
 }
 if((u32)arg1!=GnkEnvGetCurrent()) GnkEnvSelect(arg1);
@@ -489,9 +516,17 @@ HyEnv_CommitAttr(mgr);
 /* unit-local structs (m2 fork A) */
 M2C_UNK SlgUnit_DrawAbk(S801A5624 *arg0) {
 u32 GnkEnvGetCurrent(void);
+#ifdef TARGET_PC
+M2C_UNK GnkEnvSelect(M2C_UNK);
+#else
 void GnkEnvSelect(u32);
+#endif
 void SlgUnitAbk_Draw(void *,f32);
+#ifdef TARGET_PC
+M2C_UNK HyEnv_CommitAttr(s32);
+#else
 void HyEnv_CommitAttr(void *);
+#endif
 extern s32 gHyCurrentEnv;
 u32 saved[4];
 f32 values[4];
@@ -517,13 +552,13 @@ GnkEnvSelect(i);
 sv=saved[i];
 p=(S80362BB0 *)gHyCurrentEnv;
 if(sv!=p->f120->f42) {
-HyEnv_CommitAttr(p);
+HyEnv_CommitAttr(PC_CAST(s32)p);
 p->f120->f42=(u64)saved[i]&0xFFFF;
 }
 p=(S80362BB0 *)gHyCurrentEnv;
 value=values[i];
 if(value!=p->f120->f3C) {
-HyEnv_CommitAttr(p);
+HyEnv_CommitAttr(PC_CAST(s32)p);
 p->f120->f3C=value;
 }
 }

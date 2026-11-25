@@ -43,7 +43,11 @@ extern T_lbl_8043B210 gGnkSequenceParam;
 
 struct StateObj34 {
     u8 pad[0x34];
+#ifdef TARGET_PC
+    swv_ptmf state;
+#else
     void (StateObj34::*state)();
+#endif
     void StateA();
     void StateB();
     void StateC();
@@ -61,6 +65,16 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct VMotion {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VMotion; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VMotion, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VMotion, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VMotion, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VMotion, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_VMotion, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VMotion, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VMotion, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -68,12 +82,18 @@ struct VMotion {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg1);
+#endif
 };
 
 
 struct DelObjC {
     u8 pad[0xC];
+#ifdef TARGET_PC
+    void *swv_vt_DelObjC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObjC, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObjC();
+#endif
 };
 
 M2C_UNK GnkBufferHeapFree(void *);
@@ -96,7 +116,11 @@ typedef struct Vec12Words { u32 w[sizeof(Vec12) / 4]; } Vec12Words;
 typedef Obj803ED438_Ptmf BteLblType[];
 /* a Obj803ED438_Ptmf {0, -1, fn} is a pointer-to-member-function constant; C++ copies a PMF the way C copies the struct */
 struct PmfClass800CA060;
+#ifdef TARGET_PC
+typedef swv_ptmf Pmf800CA060;
+#else
 typedef void (PmfClass800CA060::*Pmf800CA060)();
+#endif
 void SysContinue_StateLoad(SysContinue *arg0);
 void SysContinue_State1(SysContinue *arg0);
 void SysContinue_State2(SysContinue *arg0);
@@ -157,7 +181,7 @@ void *SysContinue_ctor(SysContinue *arg0,s32 arg1,s32 arg2,s32 arg3) {
  arg0->f68=0;
  fn_800CAABC(arg0);
  p=arg0->f54;
- if(p) { delete (GnkTaskV *)p; arg0->f54 = 0; }
+ if(p) { SWV_VDELETE((GnkTaskV *)p); arg0->f54 = 0; }
  p=(GnkPadClient *)GnkNew(0x218);
  if(p) p=(GnkPadClient *)GnkPadClient_ctor(p,0);
  arg0->f54 = p;
@@ -177,7 +201,7 @@ void *SysContinue_dtor(SysContinue *arg0, s32 arg1) {
         child = (GnkTaskV *)arg0->f54;
         arg0->f10 = SysContinue_vtbl;
         if (child != NULL) {
-            delete child;
+            SWV_VDELETE(child);
             arg0->f54 = 0;
         }
         if (arg0 != NULL) {
@@ -301,17 +325,33 @@ break;
 case 1:
 switch(SysCaution_GetResult(arg0->f5C)) {
 case 1:
+#ifdef TARGET_PC
+obj->state=*(swv_ptmf *)&ptmf_StateA;
+#else
 obj->state=*(void (StateObj34::**)())&ptmf_StateA;
+#endif
 obj->unk4C=0; break;
 case 3:
+#ifdef TARGET_PC
+obj->state=*(swv_ptmf *)&ptmf_StateB;
+#else
 obj->state=*(void (StateObj34::**)())&ptmf_StateB;
+#endif
 obj->unk4C=0; break;
 case 2:
+#ifdef TARGET_PC
+obj->state=*(swv_ptmf *)&ptmf_StateC;
+#else
 obj->state=*(void (StateObj34::**)())&ptmf_StateC;
+#endif
 obj->unk4C=0; break;
 default:
 if(fn_8000C308()) {
+#ifdef TARGET_PC
+obj->state=*(swv_ptmf *)&ptmf_StateD;
+#else
 obj->state=*(void (StateObj34::**)())&ptmf_StateD;
+#endif
 obj->unk4C=0;
 } break;
 } break;
@@ -342,11 +382,19 @@ void SysContinue_State4(SysContinue *arg0) {
     typedef union {
         u32 word;
         struct {
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+            u32 rest : 28;
+            u32 b3 : 1;
+            u32 b2 : 1;
+            u32 b1 : 1;
+            u32 b0 : 1;
+#else
             u32 b0 : 1;
             u32 b1 : 1;
             u32 b2 : 1;
             u32 b3 : 1;
             u32 rest : 28;
+#endif
         } bits;
     } Flags;
     extern Obj803ED438_Ptmf SysContinue_State3_pmf;
@@ -586,7 +634,7 @@ void *SysCoop_ctor(SysCoop *arg0,void *arg1,s32 arg2,s32 arg3) {
  fn_800CB04C(arg0);
  p=arg0->f40;
  if(p) {
- delete (GnkTaskV*)p;
+ SWV_VDELETE((GnkTaskV*)p);
  arg0->f40=0;
  }
  p=(GnkPadClient *)GnkNew(0x218);
@@ -608,9 +656,9 @@ DelObjC *q;
 if(arg0) {
 p=(GnkTaskV *)arg0->f40;
 arg0->f10=SysCoop_vtbl;
-if(p) {delete p; arg0->f40=0;}
+if(p) {SWV_VDELETE(p); arg0->f40=0;}
 q=(DelObjC *)arg0->f58;
-if(q) {delete q; arg0->f58 = 0;}
+if(q) {SWV_VDELETE(q); arg0->f58 = 0;}
 if(arg0->f60) {
 GnkBufferHeapFree(arg0->f60);
 arg0->f60=0;
@@ -675,7 +723,7 @@ void SysCoop_Phase2Pre(T_SysCoop_Phase2Pre_input *input) {
         if (!(p->f4 & 0x20000000)) break;
         arg0->f50 = p->f64;
         q = ((DelObjC *)arg0->f58);
-        if (q) { delete q; arg0->f58 = 0; }
+        if (q) { SWV_VDELETE(q); arg0->f58 = 0; }
         p = (IzFile *)GnkNew(0x10);
         if (p) p = (IzFile *)IzFile_ctor(p, lbl_803B9CB0.s0, (s32)(lbl_803B9CB0.s17), 0);
         arg0->f58 = p;
@@ -721,7 +769,7 @@ void SysCoop_Phase2Pre(T_SysCoop_Phase2Pre_input *input) {
             IzFile *qo = (IzFile *)q;
             if ((qo->f0 ? qo->f0->f4 & 0x80000000 : 0) != 0) break;
         }
-        if (q) { delete q; arg0->f58 = 0; }
+        if (q) { SWV_VDELETE(q); arg0->f58 = 0; }
         arg0->f4 &= ~0x80000000;
         arg0->f4 &= ~0x10000000;
         arg0->f4 |= 0x20000000;

@@ -78,11 +78,15 @@ void *AdvExtra_ctor(AdvExtra *arg0, M2C_UNK arg1) {
 void *AdvExtra_dtor(AdvExtra *arg0, s32 arg1) {
     M2C_UNK MrsUnit_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
+#ifdef TARGET_PC
+    void AdvExtra_Release(Obj80409F7C *);
+#else
     void AdvExtra_Release(void *);
+#endif
 
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)AdvExtra_vtbl);
-        AdvExtra_Release(arg0);
+        AdvExtra_Release(PC_CAST(Obj80409F7C *)arg0);
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -256,7 +260,11 @@ break;
 
 /* {0, -1, fn}: a pointer-to-member-function constant (C++ copies it the way the game did) */
 struct PmfClass_1FF768;
+#ifdef TARGET_PC
+typedef swv_ptmf V3_1FF768;
+#else
 typedef void (PmfClass_1FF768::*V3_1FF768)();
+#endif
 typedef struct { u8 pad[8]; V3_1FF768 v; } Ent_1FF768;
 typedef struct { Ent_1FF768 entries[5]; u8 pad[0x44]; } Tbl_1FF768;
 

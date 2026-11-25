@@ -31,7 +31,11 @@ void SysNowLoading_Exec(SysNowLoading *arg0) {
  else {SysNowLoading_Update(arg0); SysNowLoading_Draw(arg0);}
 }
 
+#ifdef TARGET_PC
+void * SysNowLoadingCreate(void) {
+#else
 void SysNowLoadingCreate(void) {
+#endif
     void *GnkNew(s32);
     s32 *SysNowLoading_ctor(void *);
     extern s32 *gSysNowLoading;
@@ -44,6 +48,9 @@ void SysNowLoadingCreate(void) {
         }
         gSysNowLoading = var_r3;
     }
+#ifdef TARGET_PC
+    return (void *)var_r3; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 void SysNowLoadingExec(void) {

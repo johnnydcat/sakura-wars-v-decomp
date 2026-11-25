@@ -29,14 +29,18 @@ s32 IzFtoI(f32);
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -65,7 +69,11 @@ void AbkAction_AddParam(void);
 M2C_UNK AbkAction22_ctor(AbkAction22 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3);
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4 = AbkAction22_vtbl;
     arg0->f30 = arg0->f34 = arg0->f38 = 0;
     arg0->f40 = arg0->f44 = arg0->f48 = 0;
@@ -74,7 +82,11 @@ M2C_UNK AbkAction22_ctor(AbkAction22 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
 
 void *AbkAction22_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -85,7 +97,11 @@ void *AbkAction22_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction22_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction22_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction22_ctor(AbkAction22 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -93,6 +109,9 @@ void AbkAction22_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction22_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction22_GetType(void) {
@@ -128,7 +147,11 @@ void AbkAction22_CalcEnter(AbkAction22 *arg0) {
  arg0->f0|=0x10000000;
 }
 
+#ifdef TARGET_PC
+void AbkAction22_CalcUpdate(AbkAction22 *arg0, s32 swv_r4, f32 dt) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction22_CalcUpdate(AbkAction22 *arg0, f32 dt) {
+#endif
  s32 IzFtoI(f32);
  f32 AbkAction_GetTime(void*,u32);
 

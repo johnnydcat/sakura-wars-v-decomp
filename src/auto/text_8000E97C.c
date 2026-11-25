@@ -658,12 +658,12 @@ void fn_8000E998(void) {
  void *p;
  if(GnkIsDebugMode()) {
  if(gGnkPads[1]) {
- if(lbl_8056FC58==0 && (gGnkPads[1]->f4C&0x41000LL)) {
+ if(lbl_8056FC58==0 && (SWV_U64_LO(gGnkPads[1]->f4C)&0x41000LL)) {
  timer=lbl_8056FC64;
  if(timer>0) lbl_8056FC64=--timer;
  if(timer==0) fn_8000EA84(1);
  else { fn_8000EA84(0); active=1; }
- } else if(lbl_8056FC58!=0 && (gGnkPads[1]->f54&0x82000LL)) {
+ } else if(lbl_8056FC58!=0 && (SWV_U64_LO(gGnkPads[1]->f54)&0x82000LL)) {
  fn_8000EA88(); lbl_8056FC64=3;
  } else lbl_8056FC64=3;
  }

@@ -162,7 +162,11 @@ void SysMemCard_StateDelete(SysMemCard *arg0);
 void SysTaskBase_Phase4Pre(T_fn_8000C3FC_arg0 *arg0);
 void SysTaskBase_Phase3Pre(T_fn_8000C3FC_arg0 *arg0);
 void SysTaskBase_Phase2Pre(void *arg0);
+#ifdef TARGET_PC
+void SysSaveLoadBase_Phase1Pre(void *arg0);
+#else
 void SysSaveLoadBase_Phase1Pre(void);
+#endif
 void *SysSoundManager_dtor(SysSoundManager *arg0, s32 arg1);
 void SysSoundManager_Phase2Pre(SysSoundManager *arg0);
 void *SysSoundGroupLoader_dtor(SysSoundGroupLoader *arg0, s32 arg1);
@@ -185,6 +189,15 @@ typedef struct {
     void *z;
 } S;
 
+#ifdef TARGET_PC
+void *lbl_803DDBE8[18] = { /* PC: the u64 save size (+8) and s64 banner size (+0x18) are {lo, hi} word pairs on LE */
+    0, (void *)2, (void *)0x00053100, 0,
+    lbl_803DDBD8, (void *)1, (void *)0x000072A0, 0,
+    0, 0, (void *)3, 0,
+    0, 0, 0, 0,
+    0, 0
+};
+#else
 void *lbl_803DDBE8[18] = {
     0, (void *)2, 0, (void *)0x00053100,
     lbl_803DDBD8, (void *)1, 0, (void *)0x000072A0,
@@ -192,6 +205,7 @@ void *lbl_803DDBE8[18] = {
     0, 0, 0, 0,
     0, 0
 };
+#endif
 S SysMemCard_StateCheckCard_pmf = { 0, -1, SysMemCard_StateCheckCard };
 S SysMemCard_StateRecheckCard_pmf = { 0, -1, SysMemCard_StateRecheckCard };
 S SysMemCard_StateCheckFile_pmf = { 0, -1, SysMemCard_StateCheckFile };
@@ -552,7 +566,12 @@ void *SysMemCard_dtor(void *arg0, s32 arg1) {
 s32 SysMemCard_CanDelete(void) {
     s32 GnuNand_IsBusy();
     s32 GnuNand_Get();
+#ifdef TARGET_PC
+    s32 nand;
+    if (((nand = GnuNand_Get()) != 0) && (GnuNand_IsBusy(nand) != 0)) { /* PC: r3 = GnuNand_Get() */
+#else
     if ((GnuNand_Get() != 0) && (GnuNand_IsBusy() != 0)) {
+#endif
         return 0;
     }
     return 1;
@@ -768,7 +787,11 @@ GnkSequenceUnlock();SysSaveLoadBase_EndCmd(arg0,0);
 }
 }
 
+#ifdef TARGET_PC
+void * SysMemCard_Create(s32 arg0) {
+#else
 void SysMemCard_Create(s32 arg0) {
+#endif
     s32 GnuNand_Get();
     M2C_UNK GnkPrintf(const void *, ...);
     M2C_UNK GnkErrorf(void *, ...);
@@ -793,6 +816,9 @@ void SysMemCard_Create(s32 arg0) {
     if (temp != NULL) {
         SysMemCard_ctor(temp, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 M2C_UNK SysSaveLoadBase_StartCmd(void *, S *, s32, s32, s32, S *);
@@ -810,7 +836,11 @@ M2C_UNK SysMemCardRequestRecheckCard(void) {
  S sp8[2];
  sp8[1]=SysMemCard_StateRecheckCard_pmf;
  sp8[0]=sp8[1];
+#ifdef TARGET_PC
+ return (M2C_UNK)(SysSaveLoadBase_StartCmd(gSysMemCard,&sp8[0],0,sp8[1].y,sp8[1].x,&SysMemCard_StateRecheckCard_pmf)); /* PC: the PPC returned its r3 */
+#else
  SysSaveLoadBase_StartCmd(gSysMemCard,&sp8[0],0,sp8[1].y,sp8[1].x,&SysMemCard_StateRecheckCard_pmf);
+#endif
 }
 
 void SysMemCardRequestCheckFile(void) {
@@ -1010,10 +1040,17 @@ void SysTaskBase_Phase2Pre(void *arg0) {
     SysTaskBase_RunState(arg0);
 }
 
+#ifdef TARGET_PC
+void SysSaveLoadBase_Phase1Pre(void *arg0) {
+    void SysSaveLoadBase_RunCmd(void *);
+    SysSaveLoadBase_RunCmd(arg0); /* PC: tail call forwards r3 */
+}
+#else
 void SysSaveLoadBase_Phase1Pre(void) {
     M2C_UNK SysSaveLoadBase_RunCmd();
     SysSaveLoadBase_RunCmd();
 }
+#endif
 
 #pragma opt_unroll_loops off
 s32 SysSaveCalcChecksum(S8000C4E0 *arg0) {
@@ -1242,7 +1279,11 @@ return 1;
 
 s32 SysSaveSetChecksum(S8000CB44 *arg0) {
     s32 SysSaveCalcChecksum();
+#ifdef TARGET_PC
+    arg0->fC = SysSaveCalcChecksum((S8000C4E0 *)arg0);
+#else
     arg0->fC = SysSaveCalcChecksum();
+#endif
     return 1;
 }
 

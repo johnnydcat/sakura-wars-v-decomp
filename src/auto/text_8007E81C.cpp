@@ -4,7 +4,11 @@
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T8007EF44_p: object behind PushFloatArg8007EF44:list, PushIntArg8007EF44:list, PushIntArg8007EF44:q, MrsRender_SaveHsl:p (inferred from its accesses, s51) */
@@ -56,7 +60,7 @@ s32 strlen(s32);
 /* ---- types and data of the file's static initialiser (defined at the end; merged from auto/text_8007F3BC.c) ---- */
 typedef struct { u32 a, b, c; } Ptmf_8007F3BC;
 typedef struct { u32 id; u32 name; Ptmf_8007F3BC fn; } Ent_8007F3BC;
-extern const Ent_8007F3BC MrsRender_CommandTable[4];
+extern SWV_DATA_CONST Ent_8007F3BC MrsRender_CommandTable[4];
 extern u32 MrsRender_vtbl[0x10];
 
 static inline void PushIntArg8007EF44(T8007EF44_p *list, s32 v) {
@@ -81,9 +85,16 @@ struct ObjBase {
 };
 
 struct RenderObj7ECAC : ObjBase {
+#ifdef TARGET_PC
+ void *swv_vt_RenderObj7ECAC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+ void slot0() { return SWV_VFN(swv_vt_RenderObj7ECAC, 0x8, void (*)(void *))((void *)this); }
+ void slot1() { return SWV_VFN(swv_vt_RenderObj7ECAC, 0xC, void (*)(void *))((void *)this); }
+ void render(void *a0, void *a1, s32 a2, s32 a3, s32 a4) { return SWV_VFN(swv_vt_RenderObj7ECAC, 0x10, void (*)(void *, void *, void *, s32, s32, s32))((void *)this, a0, a1, a2, a3, a4); }
+#else
  virtual void slot0() = 0;
  virtual void slot1() = 0;
  virtual void render(void *,void *,s32,s32,s32) = 0;
+#endif
 };
 void MrsRender_Stop(MrsRender *arg0);
 void GnkEnvEntry_Release(void *);
@@ -118,11 +129,19 @@ void MrsRender_Clear(MrsRender *arg0) {
 void *MrsRender_dtor(MrsRender *arg0, s32 arg1) {
     M2C_UNK MrsUnit_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
+#ifdef TARGET_PC
+    void MrsRender_Release(MrsRender *);
+#else
     void MrsRender_Release(void *, void *);
+#endif
 
     if (arg0 != NULL) {
         arg0->f10 = MrsRender_vtbl;
+#ifdef TARGET_PC
+        MrsRender_Release(arg0); /* PC: 2nd arg unused by callee */
+#else
         MrsRender_Release(arg0, MrsRender_vtbl);
+#endif
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -131,13 +150,24 @@ void *MrsRender_dtor(MrsRender *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void MrsRender_Release(MrsRender *arg0) {
+    void MrsRender_Stop(MrsRender *arg0);
+    MrsRender_Stop(arg0);
+}
+#else
 void MrsRender_Release(void) {
     void MrsRender_Stop(MrsRender *arg0);
     ((void (*)(void))MrsRender_Stop)();
 }
+#endif
 
 void MrsRender_Start(MrsRender *arg0, s32 arg1, f32 farg0, f32 farg1) {
+#ifdef TARGET_PC
+    u32 __cvt_fp2unsigned(f64);
+#else
     u32 __cvt_fp2unsigned(f32);
+#endif
     s32 temp_r0;
     s32 var_r30;
     s32 var_r30_2;
@@ -268,7 +298,11 @@ void MrsRender_Phase3Pre(void) {
 #pragma push
 s32 MrsRender_Render(MrsRender *arg0) {
  void GnkEnvPush(void);void GnkEnvPop(void);
+#ifdef TARGET_PC
+ s32 HyEnv_GetMatrix(void*);void IzMtx_Identity(void *);
+#else
  void HyEnv_GetMatrix(void*);void IzMtx_Identity(void);
+#endif
  void GnuGetScreenRect(void*,s32);void HyEnv_CommitAttr(void*);
  void HyDrawColorStripProjEx(void*,s32,s32,s32);
  void *MrsGetUnit(s32);void MrsScene_LinkPlanes(void*);void GnuParts_DrawRoot(void*);
@@ -281,8 +315,13 @@ s32 MrsRender_Render(MrsRender *arg0) {
  if(!(arg0->f4&0x80) && !MrsRender_CreateTarget(arg0)){MrsRender_Stop(arg0);return 0;}
  if(!(arg0->f4&0x40)){
  GnkEnvPush();
+#ifdef TARGET_PC
+ gHyCurrentEnv=(T8007EF44_str *)arg0->fAC;
+ IzMtx_Identity((void *)HyEnv_GetMatrix(gHyCurrentEnv));GnuGetScreenRect(rect,0); /* PC: r3 = the matrix */
+#else
  gHyCurrentEnv=(T8007EF44_str *)arg0->fAC;HyEnv_GetMatrix(gHyCurrentEnv);
  IzMtx_Identity();GnuGetScreenRect(rect,0);
+#endif
  quad=lbl_803B85B8;
  quad.v[0][0]=rect[0];quad.v[0][1]=rect[1];
  quad.v[1][0]=rect[0];quad.v[1][1]=rect[3];
@@ -385,7 +424,11 @@ void MrsRender_loadhsl(MrsRender *arg0) {
     s32 sp8;
     Pair *p;
 
+#ifdef TARGET_PC
+    MrsRender_Release(arg0);
+#else
     MrsRender_Release();
+#endif
     MrsRender_Clear(arg0);
     p = ((Pair *)arg0->f38);
     src.hi = p->hi;
@@ -433,7 +476,7 @@ extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 extern void IzTask_Kill();
 extern void MrsUnit_PrintStatus();
-__declspec(section ".data") const Ent_8007F3BC MrsRender_CommandTable[4] = { { 0x1, (u32)&lbl_8056F140, { 0x0, 0x0, 0x0 } }, { 0x2, (u32)&lbl_8056F148, { 0x0, 0x0, 0x0 } }, { 0x3, (u32)&lbl_8056F150, { 0x0, 0x0, 0x0 } }, { 0x0, (u32)&lbl_8056F158, { 0x0, 0x0, 0x0 } } };
+__declspec(section ".data") SWV_DATA_CONST Ent_8007F3BC MrsRender_CommandTable[4] = { { 0x1, (u32)&lbl_8056F140, { 0x0, 0x0, 0x0 } }, { 0x2, (u32)&lbl_8056F148, { 0x0, 0x0, 0x0 } }, { 0x3, (u32)&lbl_8056F150, { 0x0, 0x0, 0x0 } }, { 0x0, (u32)&lbl_8056F158, { 0x0, 0x0, 0x0 } } };
 u32 MrsRender_vtbl[0x10] = { 0x0, 0x0, (u32)MrsRender_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)MrsRender_Phase2Pre, (u32)IzTask_Phase2Post, (u32)MrsRender_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsRender_SaveHsl, (u32)MrsUnit_PrintStatus };
 static Ptmf_8007F3BC lbl_803E8D50 = { 0x0, 0xFFFFFFFF, (u32)MrsRender_start };
 static Ptmf_8007F3BC lbl_803E8D5C = { 0x0, 0xFFFFFFFF, (u32)MrsRender_stop };

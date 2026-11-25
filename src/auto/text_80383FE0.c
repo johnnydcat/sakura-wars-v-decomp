@@ -105,7 +105,14 @@ extern void *gIzAfsPartitionList;
 typedef struct { u8 pad0[0x28]; s32 unk28, unk2C; u8 data[0x30]; } Entry60;
 typedef struct HitRecord60 HitRecord60;
 #pragma cplusplus on
-class HitTest { public: virtual s32 test(void *); };
+class HitTest { public: 
+#ifdef TARGET_PC
+    void *swv_vt_HitTest; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    s32 test(void *a0) { return SWV_VFN(swv_vt_HitTest, 0x8, s32 (*)(void *, void *))((void *)this, a0); }
+#else
+    virtual s32 test(void *);
+#endif
+     };
 #pragma cplusplus reset
 
 
@@ -152,7 +159,11 @@ typedef struct S80383FE0 {
     struct S80383FE0_f74 *f74;
 } S80383FE0;
 
+#ifdef TARGET_PC
+extern u8 HyTexCapture_vtbl[];
+#else
 u8 HyTexCapture_vtbl[];
+#endif
 
 #pragma use_lmw_stmw on
 
@@ -340,9 +351,9 @@ void IzColl_TestNodes(S80383FE0 *arg0,const S80384504_p1 *arg1, s32 arg2, s32 ar
  arg0->f6C=value;
  filter=(unsigned long *)arg0->f74;
  if(filter[1]==(value&filter[0])) {
- if(!(node->f4&0x800000)) result=IzColl_TestMeshGroup((void*)arg0,&node->f20[0],arg2);
- if(!(node->f4&0x400000)) result=IzColl_TestMeshGroup((void*)arg0,&node->f20[1],arg2);
- if(!(node->f4&0x200000)) result=IzColl_TestMeshGroup((void*)arg0,&node->f20[2],arg2);
+ if(!(node->f4&0x800000)) result=IzColl_TestMeshGroup(PC_CAST(S80383FE0 *)(void*)arg0,&node->f20[0],arg2);
+ if(!(node->f4&0x400000)) result=IzColl_TestMeshGroup(PC_CAST(S80383FE0 *)(void*)arg0,&node->f20[1],arg2);
+ if(!(node->f4&0x200000)) result=IzColl_TestMeshGroup(PC_CAST(S80383FE0 *)(void*)arg0,&node->f20[2],arg2);
  if(result != 0) { if(IzColl_IsFirstHitOnly()!=0) return; }
  }
  }
@@ -353,11 +364,19 @@ void IzColl_TestNodes(S80383FE0 *arg0,const S80384504_p1 *arg1, s32 arg2, s32 ar
 
 void IzColl_TestModelNodes(S80383FE0 *arg0, const S80384504_p1 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void IzColl_TestNodes(S80383FE0 *, const S80384504_p1 *, s32, s32, s32);
+#ifdef TARGET_PC
+    void IzPose_ApplyNodeLinks(u8 *, const u8 *, u8 *);
+#else
     M2C_UNK IzPose_ApplyNodeLinks(s32);
+#endif
 
     if ((arg1->f0 & 0xF0000000u) >> 28 == 3) {
         if (arg1->f14 != 0) {
+#ifdef TARGET_PC
+            IzPose_ApplyNodeLinks((u8 *)arg3, (const u8 *)arg1, (u8 *)arg2);
+#else
             IzPose_ApplyNodeLinks(arg3);
+#endif
         }
         IzColl_TestNodes(arg0, arg1, arg2, arg3, arg4);
     }
@@ -376,17 +395,17 @@ s32 IzColl_TestModel(s32 *arg0, S80383FE0 *arg1, void *arg2, s32 *arg3, s32 *arg
     S80384504_p1 *p;
     T_fn_803846C0_q *q;
 
-    p = (void *) *arg0;
+    p = PC_CAST(S80384504_p1 *) (void *) *arg0;
     arg1->f68 = NULL;
     gIzCollHitCount = 0;
     IzScratch_Reset();
     n = p->f4 + p->f14;
-    buf = IzScratch_Alloc(n * 0x60);
+    buf = PC_CAST(u8 *) IzScratch_Alloc(n * 0x60);
     idx = IzScratch_Alloc(p->f4 * 2);
-    IzNodeFlags_Copy(idx, p->f8, p->f4);
+    IzNodeFlags_Copy(PC_CAST(u16 *) idx, p->f8, p->f4);
     IzPose_CalcWorldMatrices((s32) buf, p->f10, (s32)p->fC, (s32) idx, p->f4, (s32 *) gIzModelMtx);
     IzColl_TestModelNodes(arg1, p, (s32) buf, (s32) (buf + n * 0x30), (s32) idx);
-    q = arg1->f68;
+    q = PC_CAST(T_fn_803846C0_q *) arg1->f68;
     if (q != NULL) {
         q->f20 = gIzCollHitCount;
     }
@@ -635,8 +654,16 @@ void fn_803861A0(void) {
 
 }
 
+#ifdef TARGET_PC
+void IzGx_ClearEfbIfPass(s32 arg0) {
+#else
 void IzGx_ClearEfbIfPass(void) {
+#endif
+#ifdef TARGET_PC
+    s32 HyIsRenderPass(s32);
+#else
     s32 HyIsRenderPass();
+#endif
     void GXSetColorUpdate(s32);
     void GXSetAlphaUpdate(s32);
     void GXSetZMode(s32, s32, s32);
@@ -647,12 +674,16 @@ void IzGx_ClearEfbIfPass(void) {
     S803861A4_temp_r30 *temp_r30;
     T_fn_803861A4_temp_r31 *temp_r31;
 
+#ifdef TARGET_PC
+    if (HyIsRenderPass(arg0) != 0) {
+#else
     if (HyIsRenderPass() != 0) {
+#endif
         GXSetColorUpdate(0);
         GXSetAlphaUpdate(0);
         GXSetZMode(1, 7, 1);
-        temp_r30 = IzVideo_GetRenderMode();
-        temp_r31 = IzFrame_GetState();
+        temp_r30 = PC_CAST(S803861A4_temp_r30 *) IzVideo_GetRenderMode();
+        temp_r31 = PC_CAST(T_fn_803861A4_temp_r31 *) IzFrame_GetState();
         GXSetDispCopyDst(0, 0);
         GXCopyDisp(((s32 *)temp_r31)[temp_r31->f8], 1);
         GXSetDispCopyDst(temp_r30->f4, temp_r30->f8);
@@ -676,8 +707,8 @@ void IzGx_ClearEfb(void) {
     GXSetColorUpdate(0);
     GXSetAlphaUpdate(1);
     GXSetZMode(0, 7, 0);
-    temp_r30 = IzVideo_GetRenderMode();
-    temp_r31 = IzFrame_GetState();
+    temp_r30 = PC_CAST(S803861A4_temp_r30 *) IzVideo_GetRenderMode();
+    temp_r31 = PC_CAST(T_fn_803861A4_temp_r31 *) IzFrame_GetState();
     GXSetDispCopyDst(0, 0);
     GXCopyDisp(((s32 *)temp_r31)[temp_r31->f8], 1);
     GXSetDispCopyDst(temp_r30->f4, temp_r30->f8);

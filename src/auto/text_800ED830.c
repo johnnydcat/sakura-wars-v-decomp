@@ -137,7 +137,11 @@ s32 LdPotPassword_LettersToBytesPadded(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
     s32 LdPotPassword_LettersToBytes();
     s32 temp_r3;
 
+#ifdef TARGET_PC
+    temp_r3 = LdPotPassword_LettersToBytes(arg0, arg1, arg2); /* PC: r5 = arg2 */
+#else
     temp_r3 = LdPotPassword_LettersToBytes(arg0, arg1);
+#endif
     if (temp_r3 == 0) {
         return 0;
     }

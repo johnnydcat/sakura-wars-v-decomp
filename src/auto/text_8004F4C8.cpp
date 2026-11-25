@@ -49,7 +49,7 @@ s32 IzFtoI(f32);
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 f32 IzSinIdx(s32);
 
@@ -133,7 +133,11 @@ void *AbkAction703_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction703_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction703_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction703_ctor(AbkAction703 *, void *, M2C_UNK, M2C_UNK);
     AbkAction703 *ptr;
 
@@ -141,6 +145,9 @@ void AbkAction703_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction703_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction703_GetType(void) {
@@ -175,7 +182,7 @@ void AbkAction703_CalcUpdate(AbkAction703 *arg0) {
 
     if (!((s32)arg0->f0 & 0x40000000)) {
         raw = arg0->f2C->f14;
-        temp_f1 = AbkAction_GetTime(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        temp_f1 = AbkAction_GetTime(arg0, SWV_SWAP32(raw, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
         sp8 = arg0->f2C->f10;
         spC = __lwbrx(&sp8, 0);
         temp_f2 = arg0->f38;
@@ -210,13 +217,13 @@ void AbkAction703_CalcPost(AbkAction703 *arg0) {
     i = 0;
     off = 0;
     raw = ((Obj803E6778_f2C_f0 *)((u32 *)arg0->f2C->f0))->f0;
-    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    count = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     while (i < count) {
         p = (S8004F828_p *)(*(void **)((u8 *) ((Obj803E6778_f2C_f0 *)((u32 *)arg0->f2C->f0))->f4 + off));
         p = p->f4;
         val = p->f0;
         obj = (Obj803E5180V *)arg0->f30;
-        obj->m800233D8( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), arg0->f34);
+        obj->m800233D8( SWV_SWAP32(val, ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF)), arg0->f34);
         off += 4;
         i += 1;
     }

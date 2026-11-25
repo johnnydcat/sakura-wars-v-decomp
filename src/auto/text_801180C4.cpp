@@ -146,7 +146,11 @@ s32 SlgPadSys_IsInputEnabled(void);
 
 u32 SlgUnit_RemapResId(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateAtkNormal_Kill(void *);
+#else
 M2C_UNK SlgUnitStateAtkNormal_Kill();
+#endif
 
 void SlgUnitStateAtkNormal_Phase1Pre();
 
@@ -215,7 +219,11 @@ void SlgUnitStateLockon_OnMessageThunk(s32 arg0);
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+void *SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
 
 void SlgUnitStateAtkSpecial_Slot7C(void);
@@ -245,7 +253,11 @@ extern const s32 lbl_803BCA40[];
 
 M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateGenerate_ctor(void *, void *, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateGenerate_ctor(void *);
+#endif
 
 M2C_UNK SlgUnitStateGenerate_Slot4C(s32);
 
@@ -257,10 +269,18 @@ typedef struct Obj803FCFE0_801180C4 {
     u8 p0[0x4D4];
     s32 f4D4;
 } Obj803FCFE0_801180C4;
+#ifdef TARGET_PC
+void *SlgUnitUkikumo4001_ctor(SlgUnitUkikumo4001 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+#else
 void *SlgUnitUkikumo4001_ctor(SlgUnitUkikumo4001 *arg0) {
+#endif
     Obj803FCFE0_801180C4 *self = (Obj803FCFE0_801180C4 *)arg0;
     
+#ifdef TARGET_PC
+    void *SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *a);
+#endif
     s32 GnkNew(s32);
     s32 HyObject_ctor4(s32, s32, s32);
     Obj80406E20_f220 *temp_r5;
@@ -268,7 +288,11 @@ void *SlgUnitUkikumo4001_ctor(SlgUnitUkikumo4001 *arg0) {
     s32 var_r30;
     s32 var_r3;
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitUkikumo4001_vtbl);
     temp_r5 = (Obj80406E20_f220 *)arg0->f220;
     arg0->f34 = ((u8 *)SlgUnitUkikumo4001_vtbl) + 0x38;
@@ -320,14 +344,36 @@ void SlgUnitUkikumo4001_Kill(SlgUnitUkikumo4001 *arg0) {
     }
     SlgUnit_Kill((s32) arg0);
 }
+#ifdef TARGET_PC
+struct T_fn_8011871C_arg0;
+struct T_fn_80118A9C_arg0;
 
+#else
+
+#endif
 s32 SlgUnitUkikumo4001_CreateState(SlgUnitUkikumo4001 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkTask_New(s32);
+#ifdef TARGET_PC
+    void *SlgUnitUkikumo4001StateLockon_ctor(SlgUnitUkikumo4001StateLockon *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
     void *SlgUnitUkikumo4001StateLockon_ctor(SlgUnitUkikumo4001StateLockon *arg0);
+#endif
+#ifdef TARGET_PC
+void *SlgUnitUkikumo4001StateAtkSpecial_ctor(SlgUnitUkikumo4001StateAtkSpecial *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
 void *SlgUnitUkikumo4001StateAtkSpecial_ctor(SlgUnitUkikumo4001StateAtkSpecial *arg0);
+#endif
 void *SlgUnitUkikumo4001StateGenerate_ctor(SlgUnitUkikumo4001StateGenerate *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4);
+#ifdef TARGET_PC
+    void *SlgUnitUkikumo4001StateAtkNormal_ctor(struct T_fn_8011871C_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
     void *SlgUnitUkikumo4001StateAtkNormal_ctor(struct T_fn_8011871C_arg0 *arg0);
+#endif
+#ifdef TARGET_PC
+    void *SlgUnitUkikumo4001StateDestroy_ctor(struct T_fn_80118A9C_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
     void *SlgUnitUkikumo4001StateDestroy_ctor(struct T_fn_80118A9C_arg0 *arg0);
+#endif
     u32 SlgUnit_RemapResId(void *, s32);
     M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
@@ -435,8 +481,12 @@ void SlgUnitUkikumo4001_Phase3Pre(SlgUnitUkikumo4001 *arg0) {
             }
         }
         HyEnv_PushMatrix(gHyCurrentEnv);
+#ifdef TARGET_PC
+        ((void (*)(void *))IzMtx_Identity)((void *)HyEnv_GetMatrix(gHyCurrentEnv));
+#else
         HyEnv_GetMatrix(gHyCurrentEnv);
         ((void (*)(void))IzMtx_Identity)();
+#endif
         obj=(SlgUnit *)arg0->f46C;
         bone=HyObject_GetNodeMatrixPtr(obj->f1A8,6);
         SlgUnit_UpdateTransform(obj);
@@ -447,10 +497,22 @@ void SlgUnitUkikumo4001_Phase3Pre(SlgUnitUkikumo4001 *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void *SlgUnitUkikumo4001StateLockon_ctor(SlgUnitUkikumo4001StateLockon *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitUkikumo4001StateLockon_ctor(SlgUnitUkikumo4001StateLockon *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateLockon_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateLockon_ctor(void *);
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateLockon_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnitStateLockon_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitUkikumo4001StateLockon_vtbl);
     arg0->f34.f0 = ((u8 *)SlgUnitUkikumo4001StateLockon_vtbl) + 0x38;
     arg0->f70 = 0;
@@ -492,10 +554,22 @@ void SlgUnitUkikumo4001StateLockon_Phase2Pre(SlgUnitUkikumo4001StateLockon *arg0
 
 /* T_fn_8011871C_arg0: what arg0 of SlgUnitUkikumo4001StateAtkNormal_ctor points to */
 typedef struct T_fn_8011871C_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x50]; s32 f88; } T_fn_8011871C_arg0;
+#ifdef TARGET_PC
+void *SlgUnitUkikumo4001StateAtkNormal_ctor(T_fn_8011871C_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitUkikumo4001StateAtkNormal_ctor(T_fn_8011871C_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnitStateAtkNormal_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitUkikumo4001StateAtkNormal_vtbl);
     arg0->f34 = ((u8 *)SlgUnitUkikumo4001StateAtkNormal_vtbl) + 0x38;
     arg0->f88 = -1;
@@ -503,10 +577,18 @@ void *SlgUnitUkikumo4001StateAtkNormal_ctor(T_fn_8011871C_arg0 *arg0) {
 }
 
 void SlgUnitUkikumo4001StateAtkNormal_Kill(SlgUnitUkikumo4001StateAtkNormal *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_Kill(void *);
+#else
     M2C_UNK SlgUnitStateAtkNormal_Kill();
+#endif
     M2C_UNK SlgUnit_StopVibration(s32);
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_Kill(arg0);
+#else
     SlgUnitStateAtkNormal_Kill();
+#endif
     if (arg0->f4C != 0) {
         SlgUnit_StopVibration((s32)arg0->f4C);
     }
@@ -560,15 +642,27 @@ self->f88 = zero;
 }
 }
 #pragma global_optimizer reset
+#ifdef TARGET_PC
+void *SlgUnitUkikumo4001StateAtkSpecial_ctor(SlgUnitUkikumo4001StateAtkSpecial *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitUkikumo4001StateAtkSpecial_ctor(SlgUnitUkikumo4001StateAtkSpecial *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkSpecial_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkSpecial_ctor();
+#endif
     M2C_UNK HyObject_SetNodeOverride(void *, s32, s32, s32);
     M2C_UNK IzMtx_Copy(void *, void *);
     M2C_UNK IzMtx_Identity(void *);
     
     void *temp_r31;
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkSpecial_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnitStateAtkSpecial_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitUkikumo4001StateAtkSpecial_vtbl);
     arg0->f34 = ((u8 *)SlgUnitUkikumo4001StateAtkSpecial_vtbl) + 0x38;
     temp_r31 = (void *) HyObject_SetNodeOverride((void *)arg0->f4C->f46C->f1A8, 0x48, 0, 0);
@@ -577,10 +671,18 @@ void *SlgUnitUkikumo4001StateAtkSpecial_ctor(SlgUnitUkikumo4001StateAtkSpecial *
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitUkikumo4001StateAtkSpecial_Kill(void *arg0) {
+#else
 void SlgUnitUkikumo4001StateAtkSpecial_Kill(void) {
+#endif
     M2C_UNK SlgUnitStateAtkSpecial_Kill(void *);
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkSpecial_Kill(arg0);
+#else
     ((M2C_UNK (*)(void))SlgUnitStateAtkSpecial_Kill)();
+#endif
 }
 
 void SlgUnitUkikumo4001StateAtkSpecial_Exit(SlgUnitUkikumo4001StateAtkSpecial *arg0) {
@@ -597,10 +699,22 @@ void SlgUnitUkikumo4001StateAtkSpecial_Exit(SlgUnitUkikumo4001StateAtkSpecial *a
 
 /* T_fn_80118A9C_arg0: what arg0 of SlgUnitUkikumo4001StateDestroy_ctor points to */
 typedef struct T_fn_80118A9C_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x3C]; s32 f74; s32 f78; } T_fn_80118A9C_arg0;
+#ifdef TARGET_PC
+void *SlgUnitUkikumo4001StateDestroy_ctor(T_fn_80118A9C_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitUkikumo4001StateDestroy_ctor(T_fn_80118A9C_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnitStateDestroy_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor(void *);
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnitStateDestroy_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitUkikumo4001StateDestroy_vtbl);
     arg0->f34 = ((u8 *)SlgUnitUkikumo4001StateDestroy_vtbl) + 0x38;
     arg0->f78 = 0;
@@ -622,7 +736,11 @@ void SlgUnitUkikumo4001StateDestroy_Phase2Pre(SlgUnitUkikumo4001StateDestroy *ar
 }
 
 void *SlgUnitUkikumo4001StateGenerate_ctor(SlgUnitUkikumo4001StateGenerate *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateGenerate_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateGenerate_ctor(void *);
+#endif
     s32 SlgUnits_FindByCharId(s32, s32, s32);
     s32 IzIRand(s32);
     void *SlgUnitSys_GenerateUnit(s32, s32, s32, s32, void *, void *, s32);
@@ -638,7 +756,11 @@ void *SlgUnitUkikumo4001StateGenerate_ctor(SlgUnitUkikumo4001StateGenerate *arg0
     s32 count;
     s32 manager;
 
+#ifdef TARGET_PC
+    SlgUnitStateGenerate_ctor(arg0, unused1, unused2, unused3, unused4); /* PC: r4-r7 passed through */
+#else
     SlgUnitStateGenerate_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitUkikumo4001StateGenerate_vtbl);
     arg0->f34.f0 = ((u8 *)SlgUnitUkikumo4001StateGenerate_vtbl) + 0x38;
     arg0->f64 = 0;
@@ -807,7 +929,11 @@ void * SlgUnitUkikumo4001Thinker_dtor(SlgUnitStateBase *arg0, s32 arg1);
 void SlgUnitUkikumo4001_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitUkikumo4001StateLockon_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitUkikumo4001StateAtkNormal_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitUkikumo4001StateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitUkikumo4001StateAtkNormal_OnMessageThunk(s32 arg0);
+#endif
 void SlgUnitUkikumo4001StateAtkSpecial_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitUkikumo4001StateDestroy_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitUkikumo4001StateGenerate_dtorThunk(s32 arg0, s32 arg1);
@@ -1039,46 +1165,88 @@ void *SlgUnitUkikumo4001Thinker_dtor(SlgUnitStateBase *arg0, s32 arg1) {
 }
 
 void SlgUnitUkikumo4001_dtorThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitUkikumo4001_dtor(SlgUnitUkikumo4001 *, s32);
+#else
     M2C_UNK SlgUnitUkikumo4001_dtor(void *, s32);
+#endif
     SlgUnitUkikumo4001_dtor((SlgUnitUkikumo4001 *)(arg0 - 0x34), arg1);
 }
 
 void SlgUnitUkikumo4001StateLockon_dtorThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitUkikumo4001StateLockon_dtor(SlgUnitStateBase *, s32);
+#else
     M2C_UNK SlgUnitUkikumo4001StateLockon_dtor(void *, s32);
+#endif
     SlgUnitUkikumo4001StateLockon_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
 }
 
 void SlgUnitUkikumo4001StateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitUkikumo4001StateAtkNormal_dtor(SlgUnitStateBase *, s32);
+#else
     M2C_UNK SlgUnitUkikumo4001StateAtkNormal_dtor(void *, s32);
+#endif
     SlgUnitUkikumo4001StateAtkNormal_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitUkikumo4001StateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
+    void SlgUnitUkikumo4001StateAtkNormal_OnMessage(SlgUnitUkikumo4001StateAtkNormal *arg0, s32 arg1);
+    SlgUnitUkikumo4001StateAtkNormal_OnMessage((SlgUnitUkikumo4001StateAtkNormal *)(arg0 - 0x34), arg1);
+#else
 void SlgUnitUkikumo4001StateAtkNormal_OnMessageThunk(s32 arg0) {
     void SlgUnitUkikumo4001StateAtkNormal_OnMessage(SlgUnitUkikumo4001StateAtkNormal *arg0, s32 arg1);
     ((void (*)(s32))SlgUnitUkikumo4001StateAtkNormal_OnMessage)(arg0 - 0x34);
+#endif
 }
 
 void SlgUnitUkikumo4001StateAtkSpecial_dtorThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitUkikumo4001StateAtkSpecial_dtor(SlgUnitStateBase *, s32);
+#else
     M2C_UNK SlgUnitUkikumo4001StateAtkSpecial_dtor(void *, s32);
+#endif
     SlgUnitUkikumo4001StateAtkSpecial_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
 }
 
 void SlgUnitUkikumo4001StateDestroy_dtorThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitUkikumo4001StateDestroy_dtor(SlgUnitStateBase *, s32);
+#else
     M2C_UNK SlgUnitUkikumo4001StateDestroy_dtor(void *, s32);
+#endif
     SlgUnitUkikumo4001StateDestroy_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
 }
 
 void SlgUnitUkikumo4001StateGenerate_dtorThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitUkikumo4001StateGenerate_dtor(SlgUnitStateBase *, s32);
+#else
     M2C_UNK SlgUnitUkikumo4001StateGenerate_dtor(void *, s32);
+#endif
     SlgUnitUkikumo4001StateGenerate_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
 }
 
 void SlgUnitUkikumo4001Thinker_dtorThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void *SlgUnitUkikumo4001Thinker_dtor(SlgUnitStateBase *, s32);
+#else
     void *SlgUnitUkikumo4001Thinker_dtor(void *, s32);
+#endif
+#ifdef TARGET_PC
+    SlgUnitUkikumo4001Thinker_dtor((SlgUnitStateBase *)((char *) arg0 - 0x34), arg1);
+#else
     SlgUnitUkikumo4001Thinker_dtor((char *) arg0 - 0x34, arg1);
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitUkikumo4002_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitUkikumo4002_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitUkikumo4002_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -1087,6 +1255,9 @@ void SlgUnitUkikumo4002_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitUkikumo4002_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitUkikumo4002_ctor(void *arg0);

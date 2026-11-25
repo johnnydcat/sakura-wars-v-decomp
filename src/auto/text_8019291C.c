@@ -31,19 +31,43 @@ void SlgUnitStateBase_Phase3Pre();
 
 M2C_UNK SlgUnitStateBase_ctor();
 
+#ifdef TARGET_PC
+void *SlgUnitStateCounterattacked_ctor(SlgUnitStateCounterattacked *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: state ctor args r4-r7 forwarded */
+#else
 void *SlgUnitStateCounterattacked_ctor(SlgUnitStateCounterattacked *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateBase_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateBase_ctor();
+#endif
     extern void *SlgUnitStateCounterattacked_vtbl[];
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnitStateBase_ctor();
+#endif
     arg0->f10 = SlgUnitStateCounterattacked_vtbl;
     arg0->f34 = &SlgUnitStateCounterattacked_vtbl[14];
     arg0->f0 = 0x44544143;
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateCounterattacked_Kill(void *arg0) { /* PC: r3 forwarded (tail call) */
+#else
 void SlgUnitStateCounterattacked_Kill(void) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateBase_Kill(void *);
+#else
     M2C_UNK SlgUnitStateBase_Kill();
+#endif
+#ifdef TARGET_PC
+    SlgUnitStateBase_Kill(arg0);
+#else
     SlgUnitStateBase_Kill();
+#endif
 }
 
 void SlgUnitStateCounterattacked_Slot4C(void) {

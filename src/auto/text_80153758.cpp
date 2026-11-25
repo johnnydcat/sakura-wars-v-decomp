@@ -22,13 +22,25 @@ struct ObjBase {
 void GnkDeleteArray(void *);
 
 M2C_UNK GnkPrintf(const char *, ...);
+#ifdef TARGET_PC
+M2C_UNK SlgArmsBase_Phase3Pre(void *);
+#else
 M2C_UNK SlgArmsBase_Phase3Pre(void);
+#endif
 M2C_UNK SlgArmsSprite_Draw(s32);
 struct TagObj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_TagObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_TagObj, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_TagObj, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_TagObj, 0x10, void (*)(void *))((void *)this); }
+    void *find(u32 a0) { return SWV_VFN(swv_vt_TagObj, 0x14, void * (*)(void *, u32))((void *)this, a0); }
+#else
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
     virtual void *find(u32);
+#endif
 };
 
 typedef struct V_fn_80153768_arg0_a4_e {
@@ -126,7 +138,11 @@ void SlgArmsInfoActionOrder_Phase2Pre(V_fn_801539C8_arg0 *arg0) {
     f32 IzUtoF(s32);
     M2C_UNK IzMemCopy(void *, void *, s32);
     void *GnuSpriteParts_GetNode(void *, s32);
+#ifdef TARGET_PC
+    s32 __cvt_fp2unsigned(f64);
+#else
     s32 __cvt_fp2unsigned(f32);
+#endif
     extern const f32 lbl_80572F98; extern const f32 lbl_80572F9C; extern const f32 lbl_80572FA0; extern const f32 lbl_80572FA4; extern const f32 lbl_80572FA8; extern const f32 lbl_80572FAC;
     extern const f32 lbl_80572FB0; extern const f32 lbl_80572FB4; extern const f32 lbl_80572FB8; extern const f32 lbl_80572FBC; extern const f32 lbl_80572FC0; extern const f32 lbl_80572FC4;
     extern const f32 lbl_80572FC8; extern const f32 lbl_80572FCC; extern const f32 lbl_80572FD0;
@@ -246,7 +262,11 @@ void SlgArmsInfoActionOrder_Phase3Pre(V_fn_801539C8_arg0 *arg0) {
     s32 off;
     u32 i;
     if ((arg0->f4 & 0x40000000) || arg0->f4C == 8 || arg0->f4C == 0) return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+#ifdef TARGET_PC
+    SlgArmsBase_Phase3Pre(arg0);
+#else
     SlgArmsBase_Phase3Pre();
+#endif
     for (i = 0, off = 0; i < arg0->f1A0; off += 4, i++) {
         if (arg0->f334[i] != 0) {
             SlgArmsSprite_Draw(arg0->f334[i]);
@@ -255,9 +275,17 @@ void SlgArmsInfoActionOrder_Phase3Pre(V_fn_801539C8_arg0 *arg0) {
 }
 
 void SlgArmsInfoActionOrder_Phase3Post(V_fn_801539C8_arg0 *arg0) {
+#ifdef TARGET_PC
+M2C_UNK SlgArmsBase_Phase3Post(void *);
+#else
 M2C_UNK SlgArmsBase_Phase3Post();
+#endif
 if ((arg0->f4&0x40000000) || arg0->f4C==8 || arg0->f4C==0) return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+#ifdef TARGET_PC
+SlgArmsBase_Phase3Post(arg0);
+#else
 SlgArmsBase_Phase3Post();
+#endif
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
@@ -470,10 +498,10 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
                     o->f340 = i + 1;
                     SlgArmsSprite_SetAction(o->f60[i + 1], 0xB, 0, -1, lbl_80572F98, lbl_80572F98);
                     o->f60[i + 1]->f128 |= 0x4000;
-                    if (o->f60[i + 2]) { delete (GnkTaskV *)o->f60[i + 2]; o->f60[i + 2] = 0; }
-                    if (o->f60[i + 3]) { delete (GnkTaskV *)o->f60[i + 3]; o->f60[i + 3] = 0; }
-                    if (o->f60[i + 4]) { delete (GnkTaskV *)o->f60[i + 4]; o->f60[i + 4] = 0; }
-                    if (o->f60[i + 5]) { delete (GnkTaskV *)o->f60[i + 5]; o->f60[i + 5] = 0; }
+                    if (o->f60[i + 2]) { SWV_VDELETE((GnkTaskV *)o->f60[i + 2]); o->f60[i + 2] = 0; }
+                    if (o->f60[i + 3]) { SWV_VDELETE((GnkTaskV *)o->f60[i + 3]); o->f60[i + 3] = 0; }
+                    if (o->f60[i + 4]) { SWV_VDELETE((GnkTaskV *)o->f60[i + 4]); o->f60[i + 4] = 0; }
+                    if (o->f60[i + 5]) { SWV_VDELETE((GnkTaskV *)o->f60[i + 5]); o->f60[i + 5] = 0; }
                 }
                 grp++;
             }
@@ -681,7 +709,7 @@ void SlgArmsInfoActionOrder_releaseNC(V_fn_801539C8_arg0 *arg0) {
     if ((GnkTaskV * *)arg0->f334 != NULL) {
         for (i = 0; i < arg0->f1A0; i++) {
             if (((GnkTaskV * *)arg0->f334)[i] != NULL) {
-                delete ((GnkTaskV * *)arg0->f334)[i];
+                SWV_VDELETE(((GnkTaskV * *)arg0->f334)[i]);
                 arg0->f334[i] = zero;
             }
         }

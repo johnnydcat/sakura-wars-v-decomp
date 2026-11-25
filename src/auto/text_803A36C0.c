@@ -228,7 +228,7 @@ struct T_fn_803A8EA8_arg1 { T_fn_803A8EA8_arg1_MEMBERS };
     u32 fC;
 struct T_fn_803A9610_arg1 { T_fn_803A9610_arg1_MEMBERS };
 
-extern const s32 lbl_80570C2C;
+extern SWV_DATA_CONST s32 lbl_80570C2C;
 
 typedef struct VifStateA9C20 { s32 cl,wl,cycleSet,mode,modeSet; u32 mask; u8 selectors[16]; s32 maskSet; u32 row[4]; s32 rowSet; u32 col[4]; s32 colSet; const u8 *data; u32 size; const u8 *current,*next; s32 kind,num; u32 immediate; } VifStateA9C20;
 
@@ -333,6 +333,10 @@ static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
 }
 
+#ifdef TARGET_PC
+/* PC: the data is native little-endian; the Wii swapped both words and exchanged them */
+static inline u64 SwapU64(u64 v) { return v; }
+#else
 static inline u64 SwapU64(u64 v) {
     union {
         u64 q;
@@ -347,7 +351,12 @@ static inline u64 SwapU64(u64 v) {
     r.w[0] = __lwbrx(&b, 0);
     return r.q;
 }
+#endif
 
+#ifdef TARGET_PC
+/* PC: the data is native little-endian; the Wii swapped both words and exchanged them */
+static inline u64 SwapU64Tmp(u64 v) { return v; }
+#else
 static inline u64 SwapU64Tmp(u64 v) {
     union {
         u64 q;
@@ -366,10 +375,15 @@ static inline u64 SwapU64Tmp(u64 v) {
     r.w[0] = hi;
     return r.q;
 }
+#endif
 
 M2C_UNK IzStdMemZero(M2C_UNK arg0, M2C_UNK arg1);
 
+#ifdef TARGET_PC
+void IzStdMemcpy(void *, const void *, u32);
+#else
 void IzStdMemcpy(void);
+#endif
 
 s32 IzAlloc32(s32 arg0);
 
@@ -626,32 +640,68 @@ s32 IzVu_RegCmd15Impl(void *arg0, T_fn_803A4160_arg1 *arg1) {
     return 1;
 }
 
+#ifdef TARGET_PC
+void * IzVu_RegCmd03(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzVu_RegCmd03(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
     s32 IzVu_SetGsAlpha(u64 *, void *);
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_SetGsAlpha); /* PC: the PPC returned its r3 */
+#else
     IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_SetGsAlpha);
+#endif
 }
 
+#ifdef TARGET_PC
+void * IzVu_RegCmd04(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzVu_RegCmd04(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
     s32 IzVu_SetGsClamp(u64 *, T_fn_803A3CF4_arg1 *);
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_SetGsClamp); /* PC: the PPC returned its r3 */
+#else
     IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_SetGsClamp);
+#endif
 }
 
+#ifdef TARGET_PC
+void * IzVu_RegCmd05(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzVu_RegCmd05(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
     s32 IzVu_RegCmd05Impl(u16 *, T_fn_803A3D7C_arg1 *);
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd05Impl); /* PC: the PPC returned its r3 */
+#else
     IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd05Impl);
+#endif
 }
 
+#ifdef TARGET_PC
+void * IzVu_RegCmd06(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzVu_RegCmd06(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
     s32 IzVu_SetUvRegion(void *, T_fn_803A3DBC_arg1 *);
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_SetUvRegion); /* PC: the PPC returned its r3 */
+#else
     IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_SetUvRegion);
+#endif
 }
 
 s32 IzVu_RegCmd07(S803A31D4 *arg0, const u16 *arg1) {
@@ -714,67 +764,148 @@ s32 IzVu_RegCmd18Impl(u16 *arg0, T_fn_803A437C_arg1 *arg1) {
     return 1;
 }
 
+#ifdef TARGET_PC
+void * IzVu_RegCmd08(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzVu_RegCmd08(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
     s32 IzVu_RegCmd08Impl(u16 *, T_fn_803A3E4C_arg1 *);
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd08Impl); /* PC: the PPC returned its r3 */
+#else
     IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd08Impl);
+#endif
 }
 
+#ifdef TARGET_PC
+void * IzVu_RegCmd09(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzVu_RegCmd09(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
     s32 IzVu_RegCmd09Impl(u16 *, T_fn_803A3EA0_arg1 *);
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd09Impl); /* PC: the PPC returned its r3 */
+#else
     IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd09Impl);
+#endif
 }
 
+#ifdef TARGET_PC
+void * IzVu_RegCmd10(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzVu_RegCmd10(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
     s32 IzVu_RegCmd10Impl(u16 *, T_fn_803A3F08_arg1 *);
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd10Impl); /* PC: the PPC returned its r3 */
+#else
     IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd10Impl);
+#endif
 }
 
+#ifdef TARGET_PC
+void * IzVu_RegCmd11(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzVu_RegCmd11(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
     s32 IzVu_RegCmd11Impl();
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd11Impl); /* PC: the PPC returned its r3 */
+#else
     IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd11Impl);
+#endif
 }
 
+#ifdef TARGET_PC
+void * IzVu_RegCmd12(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzVu_RegCmd12(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
     s32 IzVu_RegCmd12Impl();
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd12Impl); /* PC: the PPC returned its r3 */
+#else
     IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd12Impl);
+#endif
 }
 
+#ifdef TARGET_PC
+void * IzVu_RegCmd13(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzVu_RegCmd13(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
     s32 IzVu_RegCmd13Impl();
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd13Impl); /* PC: the PPC returned its r3 */
+#else
     IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd13Impl);
+#endif
 }
 
+#ifdef TARGET_PC
+void * IzVu_RegCmd14(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzVu_RegCmd14(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
     s32 IzVu_RegCmd14Impl();
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd14Impl); /* PC: the PPC returned its r3 */
+#else
     IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd14Impl);
+#endif
 }
 
+#ifdef TARGET_PC
+void * IzVu_RegCmd15(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzVu_RegCmd15(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
     s32 IzVu_RegCmd15Impl();
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd15Impl); /* PC: the PPC returned its r3 */
+#else
     IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd15Impl);
+#endif
 }
 
+#ifdef TARGET_PC
+void * IzVu_RegCmd16(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzVu_RegCmd16(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
     s32 IzVu_RegCmd16Impl();
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd16Impl); /* PC: the PPC returned its r3 */
+#else
     IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd16Impl);
+#endif
 }
 
 u32 IzVu_AlignUp(u32 arg0, u32 arg1) {
@@ -830,7 +961,11 @@ typedef struct T803A444C_a_elem_7 {
 } T803A444C_a_elem_7;
 s32 IzVu_BuildMesh(S803A444C *arg0,u32 count,s32 indices) {
 M2C_UNK IzStdMemZero(M2C_UNK,M2C_UNK);
+#ifdef TARGET_PC
+void IzStdMemcpy(void *, const void *, u32); int memcmp(const void *, const void *, __SIZE_TYPE__); void DCFlushRange(void*,u32);
+#else
 void IzStdMemcpy(); s32 memcmp(); void DCFlushRange(void*,u32);
+#endif
 u32 h[14]; u32 unique=0,i; T_fn_803A444C_out *out; T803A444C_a_elem *b;
     T803A444C_a_elem *a; u32 offset,k,j; u32 c; u32 *colors;
 IzStdMemZero((s32)h,56);
@@ -876,7 +1011,7 @@ if(i&&out->f8[i-1].fC!=out->f8[i].fC)(out)->f4++;
 colors=out->fC;
 if(colors){
 c=arg0->f4[i].f3C;
-colors[i]=((c>>24)|((c>>8)&0xFF00))|((c<<24)|((c<<8)&0xFF0000));
+colors[i]=SWV_SWAP32(c, ((c>>24)|((c>>8)&0xFF00))|((c<<24)|((c<<8)&0xFF0000)));
 }
 if(out->f10){
 out->f10[i].f0=arg0->f4[i].f40;
@@ -922,18 +1057,36 @@ s32 IzVu_FlushMesh(S803A444C *arg0) {
     return result;
 }
 
+#ifdef TARGET_PC
+void * IzVu_RegCmd17(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzVu_RegCmd17(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
     s32 IzVu_RegCmd17Impl();
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd17Impl); /* PC: the PPC returned its r3 */
+#else
     IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd17Impl);
+#endif
 }
 
+#ifdef TARGET_PC
+void * IzVu_RegCmd18(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzVu_RegCmd18(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzVu_CallRecordHandler(s32, s32, void (*)());
     s32 IzVu_RegCmd18Impl();
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd18Impl); /* PC: the PPC returned its r3 */
+#else
     IzVu_CallRecordHandler(arg0, arg1, (void (*)()) IzVu_RegCmd18Impl);
+#endif
 }
 
 s32 IzVu_FindIndex(u32 arg0, const u16 *arg1, s32 arg2) {
@@ -992,7 +1145,11 @@ s32 IzVu_SplitBatch(S803A31D4 *arg0) {
 }
 
 s32 IzVu_AddVertex(S803A31D4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#ifdef TARGET_PC
+    s32 IzVu_IsValid(void *arg0);
+#else
     s32 IzVu_IsValid();
+#endif
     s32 n;
 
     if (IzVu_IsValid(arg0) == 0 || arg1 == 0) {
@@ -1010,13 +1167,21 @@ s32 IzVu_AddVertex(S803A31D4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 s32 IzVu_EndStrip(S803A31D4 *arg0) {
+#ifdef TARGET_PC
+    s32 IzVu_FlushBatch(S803A31D4 *);
+#else
     s32 IzVu_FlushBatch();
+#endif
     s32 var_r0;
 
     var_r0 = 0;
     if (arg0 != NULL) {
         if ((s32) arg0->f10 >= 0xFFF9) {
+#ifdef TARGET_PC
+            var_r0 = IzVu_FlushBatch(arg0); /* PC: r3 still holds arg0 */
+#else
             var_r0 = IzVu_FlushBatch();
+#endif
         } else {
             arg0->f20 = 1;
             var_r0 = 1;
@@ -1048,11 +1213,19 @@ return 1;
 }
 
 s32 IzVu_ProcessVertex(S803A31D4 *arg0,s32 arg1,s32 arg2,s32 arg3) {
+#ifdef TARGET_PC
+s32 IzVu_IsValid(void *arg0);
+#else
 s32 IzVu_IsValid();
+#endif
 s32 IzVu_SplitBatch(S803A31D4 *);
 s32 IzVu_AddVertex(S803A31D4 *,s32,s32,s32);
 s32 IzVu_RestartStrip(S803A31D4 *,s32,s32,s32);
+#ifdef TARGET_PC
+if(!IzVu_IsValid(arg0) || !arg1) return 0; /* PC: r3 still holds arg0 */
+#else
 if(!IzVu_IsValid() || !arg1) return 0;
+#endif
 if(arg0->f20) {
 arg0->f20=0;
 if(arg0->f8>0) {
@@ -1192,7 +1365,11 @@ void IzVu_ClearTexCoord(T803A5454_a *arg0) {
     arg0->f48 = (f32) 0.0f;
 }
 
+#ifdef TARGET_PC
+void fn_803A580C(void *arg0) { /* PC: callers pass r3 (unused) */
+#else
 void fn_803A580C(void) {
+#endif
 }
 
 void fn_803A5810(T803A5454_a *arg0) {
@@ -1243,9 +1420,17 @@ f32 IzVu_Fixed12ToF32(s32 arg0, s32 arg1) {
 /* ---- merged from text_803A5904.c ---- */
 
 M2C_UNK IzVu_ProcPrimType01_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
+#ifdef TARGET_PC
+    void fn_803A580C(void *);
+#else
     void fn_803A580C();
+#endif
     void IzVu_ClearTexCoord();
     void IzVu_CountVertexStats();
     u32 x;
@@ -1292,8 +1477,16 @@ M2C_UNK IzVu_ProcPrimType01_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
 }
 
 M2C_UNK IzVu_ProcPrimType01_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
+#ifdef TARGET_PC
+    void fn_803A580C(void *);
+#else
     void fn_803A580C();
+#endif
     void IzVu_ClearTexCoord();
     void IzVu_CountVertexStats();
     u32 x;
@@ -1359,9 +1552,17 @@ s32 IzVu_ProcPrimType01(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 /* ---- merged from text_803A5CBC.c ---- */
 
 M2C_UNK IzVu_ProcPrimType10_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
+#ifdef TARGET_PC
+    void fn_803A580C(void *);
+#else
     void fn_803A580C();
+#endif
     void IzVu_ClearTexCoord();
     void IzVu_CountVertexStats();
     f32 IzVu_Fixed12ToF32();
@@ -1393,8 +1594,16 @@ M2C_UNK IzVu_ProcPrimType10_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
 }
 
 M2C_UNK IzVu_ProcPrimType10_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
+#ifdef TARGET_PC
+    void fn_803A580C(void *);
+#else
     void fn_803A580C();
+#endif
     void IzVu_ClearTexCoord();
     void IzVu_CountVertexStats();
     f32 IzVu_Fixed12ToF32();
@@ -1450,9 +1659,17 @@ s32 IzVu_ProcPrimType10(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 M2C_UNK IzVu_ProcPrimType2_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
+#ifdef TARGET_PC
+    void fn_803A580C(void *);
+#else
     void fn_803A580C();
+#endif
     void IzVu_ClearTexCoord();
     void IzVu_CountVertexStats();
     u32 x;
@@ -1488,8 +1705,16 @@ M2C_UNK IzVu_ProcPrimType2_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
 }
 
 M2C_UNK IzVu_ProcPrimType2_Rigid(T803A5454_a *arg0,s32 arg1,s32 arg2) {
+#ifdef TARGET_PC
+ void IzStdMemcpy(void *, const void *, u32);
+#else
  void IzStdMemcpy();
+#endif
+#ifdef TARGET_PC
+ void fn_803A580C(void *);
+#else
  void fn_803A580C();
+#endif
  void IzVu_ClearTexCoord();
  void IzVu_CountVertexStats();
  u32 x,t[12],*p;
@@ -1536,10 +1761,18 @@ s32 IzVu_ProcPrimType2(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void IzVu_ProcPrimType3_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
     void fn_803A5810();
+#ifdef TARGET_PC
+    void fn_803A580C(void *);
+#else
     void fn_803A580C();
+#endif
     void IzVu_ClearTexCoord();
     void IzVu_CountVertexStats();
     u32 x;
@@ -1585,9 +1818,17 @@ void IzVu_ProcPrimType3_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
 }
 
 M2C_UNK IzVu_ProcPrimType3_Rigid(T803A5454_a *arg0,s32 arg1,s32 arg2) {
+#ifdef TARGET_PC
+void IzStdMemcpy(void *, const void *, u32);
+#else
 void IzStdMemcpy();
+#endif
 void fn_803A5810();
+#ifdef TARGET_PC
+void fn_803A580C(void *);
+#else
 void fn_803A580C();
+#endif
 void IzVu_ClearTexCoord();
 void IzVu_CountVertexStats();
 u32 t[12];
@@ -1644,10 +1885,18 @@ s32 IzVu_ProcPrimType3(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 M2C_UNK IzVu_ProcPrimType11_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
     void fn_803A5810();
+#ifdef TARGET_PC
+    void fn_803A580C(void *);
+#else
     void fn_803A580C();
+#endif
     void IzVu_ClearTexCoord();
     void IzVu_CountVertexStats();
     f32 IzVu_Fixed12ToF32();
@@ -1677,9 +1926,17 @@ M2C_UNK IzVu_ProcPrimType11_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
 }
 
 M2C_UNK IzVu_ProcPrimType11_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     void fn_803A5810();
+#ifdef TARGET_PC
+    void fn_803A580C(void *);
+#else
     void fn_803A580C();
+#endif
     void IzVu_ClearTexCoord();
     void IzVu_CountVertexStats();
     f32 IzVu_Fixed12ToF32();
@@ -1732,10 +1989,18 @@ s32 IzVu_ProcPrimType11(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 M2C_UNK IzVu_ProcPrimType4_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
     void fn_803A5810();
+#ifdef TARGET_PC
+    void fn_803A580C(void *);
+#else
     void fn_803A580C();
+#endif
     void IzVu_ClearTexCoord();
     void IzVu_CountVertexStats();
     u32 x;
@@ -1769,9 +2034,17 @@ M2C_UNK IzVu_ProcPrimType4_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
 }
 
 M2C_UNK IzVu_ProcPrimType4_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     void fn_803A5810();
+#ifdef TARGET_PC
+    void fn_803A580C(void *);
+#else
     void fn_803A580C();
+#endif
     void IzVu_ClearTexCoord();
     void IzVu_CountVertexStats();
     u32 x;
@@ -1823,9 +2096,17 @@ s32 IzVu_ProcPrimType4(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 M2C_UNK IzVu_ProcPrimType5_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
+#ifdef TARGET_PC
+    void fn_803A580C(void *);
+#else
     void fn_803A580C();
+#endif
     void IzVu_ClearTexCoord();
     u32 x;
     u32 t[12];
@@ -1855,8 +2136,16 @@ M2C_UNK IzVu_ProcPrimType5_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
 }
 
 M2C_UNK IzVu_ProcPrimType5_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
+#ifdef TARGET_PC
+    void fn_803A580C(void *);
+#else
     void fn_803A580C();
+#endif
     void IzVu_ClearTexCoord();
     u32 x;
     u32 t[8];
@@ -1904,10 +2193,18 @@ s32 IzVu_ProcPrimType5(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 M2C_UNK IzVu_ProcPrimType6_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
     void fn_803A5810();
+#ifdef TARGET_PC
+    void fn_803A580C(void *);
+#else
     void fn_803A580C();
+#endif
     void IzVu_ClearTexCoord();
     u32 x;
     u32 t[8];
@@ -1935,9 +2232,17 @@ M2C_UNK IzVu_ProcPrimType6_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
 }
 
 M2C_UNK IzVu_ProcPrimType6_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     void fn_803A5810();
+#ifdef TARGET_PC
+    void fn_803A580C(void *);
+#else
     void fn_803A580C();
+#endif
     void IzVu_ClearTexCoord();
     u32 x;
     u32 t[4];
@@ -1989,7 +2294,11 @@ s32 IzVu_ProcPrimType6(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma opt_strength_reduction off
 
 void IzVu_ProcPrimType7_Vertex(T803A5454_a *arg0, const T_fn_803A73D0_p *arg1, T_fn_803A7214_arg2 *arg2) {
+#ifdef TARGET_PC
+void fn_803A580C(void *);
+#else
 void fn_803A580C();
+#endif
 f32 IzVu_Fixed12ToF32();
 f32 uv[4];
 u32 count;
@@ -2025,7 +2334,11 @@ arg0->f4C=arg1->fC;IzVu_CountVertexStats((void*)arg0);
 /* ---- merged from text_803A73D0.c ---- */
 
 M2C_UNK IzVu_ProcPrimType7_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     void IzVu_ProcPrimType7_Vertex();
     M2C_UNK IzVu_ParseSkinWeights(T803A5454_a *, T803A922C_arg0 *, u8, f32 (*)(s32));
     u32 x;
@@ -2048,7 +2361,11 @@ M2C_UNK IzVu_ProcPrimType7_Skinned(T803A5454_a *arg0, s32 arg1, s32 arg2) {
 #pragma pop
 
 M2C_UNK IzVu_ProcPrimType7_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     void IzVu_ProcPrimType7_Vertex();
     u32 x;
     u32 t[24];
@@ -2089,7 +2406,11 @@ s32 IzVu_ProcPrimType7(T803A5C04_obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 /* ---- merged from text_803A75E4.c ---- */
 
 M2C_UNK IzVu_ProcPrimType13_Rigid(T803A5454_a *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     void IzVu_ClearTexCoord();
     void IzVu_CountVertexStats();
     f32 IzVu_Fixed12ToF32();
@@ -2819,7 +3140,11 @@ void IzVuPkt_StoreSkinned(Light803A966C *arg0, s32 arg1) {
 
 void IzVuPkt_InitVertex(Light803A966C *d, const LightSrc803A966C *s)
 {
+#ifdef TARGET_PC
+    void fn_803A580C(void *);
+#else
     void fn_803A580C();
+#endif
     void IzVu_ClearTexCoord();
     s32 i;
 
@@ -2833,12 +3158,20 @@ void IzVuPkt_InitVertex(Light803A966C *d, const LightSrc803A966C *s)
     }
 }
 
+#ifdef TARGET_PC
+extern u8 IzTaskSystem_vtbl[];
+#else
 u8 IzTaskSystem_vtbl[];
+#endif
+#ifdef TARGET_PC
+extern u8 IzBase_vtbl[];
+#else
 u8 IzBase_vtbl[];
+#endif
 
 #pragma force_active on
 /* tentative definitions (mwcc emits them in reverse order); lbl_80570C2C is read as a const object */
-__declspec(section ".sdata") const s32 lbl_80570C2C;  /* 0x80570C2C */
+__declspec(section ".sdata") SWV_DATA_CONST s32 lbl_80570C2C;  /* 0x80570C2C */
 s32 gIzVuVertexStats;  /* 0x80570C28 */
 
 const u32 lbl_803DB968[4] = {

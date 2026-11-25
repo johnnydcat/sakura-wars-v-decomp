@@ -113,7 +113,12 @@ typedef struct Unk8001D20CWords { u32 w[2]; } Unk8001D20CWords;
 
 struct DelObj4 {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
@@ -295,7 +300,7 @@ void AbkScene_DeleteObjectTree(void *arg0, DelObj4 *arg1, s32 arg2) {
             AbkScene_DeleteObjectTree(arg0, vT_fn_8001BFA0_arg1->fA4, arg2 + 1);
         }
         next = vT_fn_8001BFA0_arg1->f9C;
-        delete arg1;
+        SWV_VDELETE(arg1);
         arg1 = next;
     }
 }
@@ -494,7 +499,11 @@ return result;
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void AbkScene_CreateObjectTree(AbkScene *arg0,AbkObject *arg1,s32 arg2,AbkObject *arg3){
+#ifdef TARGET_PC
+u32 AbkScene_GetCreateCount(AbkScene *,Obj803E5148_f14*);s32 AbkData_HasObjectResources(void*,void*);
+#else
 u32 AbkScene_GetCreateCount(AbkScene *,void*);s32 AbkData_HasObjectResources(void*,void*);
+#endif
 void *AbkObject_ctor(void*,void*,void*,void*);M2C_UNK AbkObject_SetMomlist(void*,s32);
 void HyObject_AddChild(void*,void*);
 u32 count; Obj803E5148_f14 *desc; AbkObject *node;u32 offset,i;AbkObject *parent; T_fn_8001C848_entry *entry; T_fn_8001C848_first *first; AbkObject *next; AbkObject *tail;u32 id;
@@ -666,7 +675,7 @@ void AbkScene_RemoveDeadObjects(AbkScene *arg0, AbkObject **arg1) {
  old->fA8=0;
  }
  }
- delete (DelObj4 *)old;
+ SWV_VDELETE((DelObj4 *)old);
  } else cur=cur->f9C;
  }
 }

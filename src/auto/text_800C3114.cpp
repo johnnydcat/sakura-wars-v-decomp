@@ -466,9 +466,23 @@ void AbsPlaySceneRequest(AbsManager *);
 
 void IzFree(void *, s32);
 
-struct VAt10 { u8 pad[0x10]; virtual void v01(s32); };
+struct VAt10 { u8 pad[0x10]; 
+#ifdef TARGET_PC
+    void *swv_vt_VAt10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VAt10, 0x8, void (*)(void *, s32))((void *)this, a0); }
+#else
+    virtual void v01(s32);
+#endif
+     };
 
-struct ScnOwnedResource { u8 pad[4]; virtual ~ScnOwnedResource(); };
+struct ScnOwnedResource { u8 pad[4]; 
+#ifdef TARGET_PC
+    void *swv_vt_ScnOwnedResource; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_ScnOwnedResource, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
+    virtual ~ScnOwnedResource();
+#endif
+     };
 typedef struct ScnPair { s32 a, b; } ScnPair;
 
 static inline u32 SwapWordAD508(u32 value) { return __lwbrx(&value,0); }
@@ -521,6 +535,17 @@ M2C_UNK IzInfo(const char *, ...);
 void AbsMakeAbdName(void *, s32);
 
 typedef struct TaskFlags {
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+    u32 b31 : 1;
+    u32 b30 : 1;
+    u32 b29 : 1;
+    u32 pad : 24;
+    u32 b4 : 1;
+    u32 b3 : 1;
+    u32 b2 : 1;
+    u32 b1 : 1;
+    u32 b0 : 1;
+#else
     u32 b0 : 1;
     u32 b1 : 1;
     u32 b2 : 1;
@@ -530,11 +555,17 @@ typedef struct TaskFlags {
     u32 b29 : 1;
     u32 b30 : 1;
     u32 b31 : 1;
+#endif
 } TaskFlags;
 
 struct DelObjC {
     u8 pad[0xC];
+#ifdef TARGET_PC
+    void *swv_vt_DelObjC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObjC, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObjC();
+#endif
 };
 
 M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
@@ -798,7 +829,7 @@ M2C_UNK AbsFile_ClearRequests(AbsFile *arg0) {
     while (node != end) {
         Vfn_800C3548_node *vVfn_800C3548_node = (Vfn_800C3548_node *)node;
         next = vVfn_800C3548_node->f28;
-        delete node;
+        SWV_VDELETE(node);
         node = next;
     }
     arg0->f50 = (T_AbsFile_AddRequest_p *)end;
@@ -873,10 +904,22 @@ case 2:arg0->fC4->f2C[sel->f18*2]=arg0->fCC;break;
 case 3:index=sel->f18*2+1;arg0->fC4->f2C[index]=arg0->fCC;break;
 }
 arg0->fCC=0;
+#ifdef TARGET_PC
+S800C4224_node *vS800C4224_node; vS800C4224_node = (S800C4224_node *)(arg0->fC0);
+#else
 S800C4224_node *vS800C4224_node = (S800C4224_node *)(arg0->fC0);
+#endif
 (vS800C4224_node->f24)->f28=(arg0->fC0)->f28;
+#ifdef TARGET_PC
+Vfn_800C35D4_1_1 *vVfn_800C35D4_1_1; vVfn_800C35D4_1_1 = (Vfn_800C35D4_1_1 *)((arg0->fC0)->f28);
+#else
 Vfn_800C35D4_1_1 *vVfn_800C35D4_1_1 = (Vfn_800C35D4_1_1 *)((arg0->fC0)->f28);
+#endif
+#ifdef TARGET_PC
+S800C4224_node *vS800C4224_node2; vS800C4224_node2 = (S800C4224_node *)(arg0->fC0);
+#else
 S800C4224_node *vS800C4224_node2 = (S800C4224_node *)(arg0->fC0);
+#endif
 vVfn_800C35D4_1_1->f24=vS800C4224_node2->f24;
 p=arg0->fC0;
 if(p){
@@ -908,7 +951,11 @@ if(i>=o->f14->f18) return 0;
 return (S800C3A38_p *)o->f1C_v[i];
 }
 s32 AbsLoadScene(AbsFile *arg0, Vfn_800C685C_root *arg1, u32 arg2) {
+#ifdef TARGET_PC
+M2C_UNK AbsFile_RequestScene(AbsFile *, S800C3A38_entry *, s32);
+#else
 M2C_UNK AbsFile_RequestScene(AbsFile *, s32, s32);
+#endif
 
 S800C3A38_p *p; S800C6158_a *q; S800C3A38_t *t;
 u32 i, idx;
@@ -923,13 +970,21 @@ idx=t->f10;
 value=t->f14;
 if(idx>=arg1->f14->f10) entry=0;
 else entry=arg1->f18_w[idx];
+#ifdef TARGET_PC
+AbsFile_RequestScene(arg0,PC_CAST(S800C3A38_entry *)entry,value);
+#else
 AbsFile_RequestScene(arg0,entry,value);
+#endif
 }
 return 1;
 }
 
 s32 AbsPreLoadScene(AbsFile *arg0, Vfn_800C685C_root *arg1, u32 arg2, s32 arg3) {
+#ifdef TARGET_PC
+M2C_UNK AbsFile_RequestPreLoadScene(AbsFile *, S800C3A38_entry *, s32, s32);
+#else
 M2C_UNK AbsFile_RequestPreLoadScene(AbsFile *, s32, s32, s32);
+#endif
 
 S800C3A38_p *p; S800C6158_a *q; S800C3A38_t *t;
 u32 i, idx;
@@ -944,7 +999,11 @@ idx=t->f10;
 value=t->f14;
 if(idx>=arg1->f14->f10) entry=0;
 else entry=arg1->f18_w[idx];
+#ifdef TARGET_PC
+AbsFile_RequestPreLoadScene(arg0,PC_CAST(S800C3A38_entry *)entry,value,arg3);
+#else
 AbsFile_RequestPreLoadScene(arg0,entry,value,arg3);
+#endif
 }
 return 1;
 }
@@ -1094,7 +1153,7 @@ void AbsFile_RemoveRequest(s32 arg0, S800C4170_p1 *arg1, s32 arg2, s32 arg3, s32
             ((node->f24))->f28 = node->f28;
             ((node->f28))->f24 = node->f24;
             if (list->fC0 == (void *)node) list->f14_1 = 6;
-            delete (GnkTaskV *)node;
+            SWV_VDELETE((GnkTaskV *)node);
             return;
         }
     }
@@ -1122,7 +1181,7 @@ void AbsFile_ReleaseBuffer(AbsFile *arg0, s32 arg1) {
 
     owned = arg0->f18_2;
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->f18 = 0;
     }
     if (arg1 != 0) {
@@ -1515,7 +1574,7 @@ void *AbsManager_dtor(AbsManager *arg0, s32 arg1) {
         AbsReleaseAst(arg0);
         child = (IzBaseV *)arg0->f7C;
         if (child != NULL) {
-            delete child;
+            SWV_VDELETE(child);
         }
         node = arg0->f6C;
         while (node != NULL) {
@@ -1546,7 +1605,11 @@ void AbsPhase1Pre(AbsManager *arg0, f32 farg0) {
     void AbsManager_ReleaseResource(AbsManager *);
     s32 AbsManager_LoadNextSceneResources(AbsManager *);
     s32 AbsPlayScene(AbsManager *);
+#ifdef TARGET_PC
+    void AbsManager_ReleaseSceneResources(AbsManager *, u32, s32, s32);
+#else
     void AbsManager_ReleaseSceneResources(AbsManager *, M2C_UNK, M2C_UNK, M2C_UNK);
+#endif
     s32 fn_800C6CBC(AbsManager *);
     s32 fn_800C6EC8(AbsManager *);
     M2C_UNK IzMtx_Copy(s32, s32);
@@ -1609,7 +1672,7 @@ void AbsPhase1Pre(AbsManager *arg0, f32 farg0) {
                 if (idx != 0) {
                     own->f20[idx]--;
                 }
-                delete (GnkTaskV *)obj;
+                SWV_VDELETE((GnkTaskV *)obj);
                 Vfn_800C53A8_0 *vVfn_800C53A8_02 = (Vfn_800C53A8_0 *)(arg0->f74 + off);
                 vVfn_800C53A8_02->f0 = 0;
                 continue;
@@ -1851,7 +1914,7 @@ void AbsReleaseAst(AbsManager *arg0) {
     AbsManager_DeletePlayers(arg0);
     if (arg0->f14 != NULL) {
         AbsManager_ReleaseResource(arg0);
-        delete self->f14;
+        SWV_VDELETE(self->f14);
         arg0->f14 = 0;
         self->f4.b2 = 0;
         self->f4.b30 = 0;
@@ -1865,7 +1928,11 @@ void AbsReleaseAst(AbsManager *arg0) {
 
 void AbsManager_ReleaseResource(AbsManager *arg0) {
     M2C_UNK AbsManager_DeletePlayers(AbsManager *);
+#ifdef TARGET_PC
+    void AbsManager_ReleaseSceneResources(AbsManager *, u32, s32, s32);
+#else
     void AbsManager_ReleaseSceneResources(AbsManager *, M2C_UNK, M2C_UNK, M2C_UNK);
+#endif
     AbsManager_DeletePlayers(arg0);
     AbsManager_ReleaseSceneResources(arg0, 1, 1, 1);
     arg0->f4 = (s32) ((s32)arg0->f4 & 0xFFFFFFFB);
@@ -1877,7 +1944,7 @@ M2C_UNK AbsManager_DeletePlayers(AbsManager *arg0) {
     if ((GnkTaskV * *)arg0->f74 != NULL) {
         for (i = 0; i < (u32)arg0->f78; i++) {
             if (((GnkTaskV * *)arg0->f74)[i] != NULL) {
-                delete ((GnkTaskV * *)arg0->f74)[i];
+                SWV_VDELETE(((GnkTaskV * *)arg0->f74)[i]);
             }
         }
         GnkDeleteArray(arg0->f74);
@@ -1887,7 +1954,11 @@ M2C_UNK AbsManager_DeletePlayers(AbsManager *arg0) {
 }
 
 void AbsManager_ReleasePreLoadResource(AbsManager *arg0) {
+#ifdef TARGET_PC
+    void AbsManager_ReleaseSceneResources(AbsManager *, u32, s32, s32);
+#else
     void AbsManager_ReleaseSceneResources(AbsManager *, M2C_UNK, M2C_UNK, M2C_UNK);
+#endif
 
     AbsManager_ReleaseSceneResources(arg0, 0, 1, 0);
     arg0->f4 &= ~4;
@@ -2082,7 +2153,11 @@ s32 AbsPlayScene(AbsManager *arg0) {
 
     M2C_UNK IzInfo(const char *, ...);
     s32 AbsManager_CreatePlayers(AbsManager *);
+#ifdef TARGET_PC
+    void AbsManager_ReleaseSceneResources(AbsManager *, u32, s32, s32);
+#else
     void AbsManager_ReleaseSceneResources(AbsManager *, M2C_UNK, M2C_UNK, M2C_UNK);
+#endif
     u32 idx;
     Vfn_800C685C_root *obj;
     T_AbsDrawDebug_t *entry;
@@ -2090,9 +2165,15 @@ s32 AbsPlayScene(AbsManager *arg0) {
     union {
         u32 word;
         struct {
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+            u32 c : 2;
+            u32 b : 1;
+            u32 a : 29;
+#else
             u32 a : 29;
             u32 b : 1;
             u32 c : 2;
+#endif
         } bits;
     } flags;
 
@@ -2238,7 +2319,7 @@ void AbsManager_ReleaseSceneResources(AbsManager *arg0, u32 arg1, s32 arg2, s32 
             if (flag26 == 0) {
                 ScnOwnedResource *resource=elem2->f18;
                 if (resource) {
-                    delete resource;
+                    SWV_VDELETE(resource);
                     elem2->f18 = 0;
                 }
             }
@@ -2281,7 +2362,11 @@ s32 fn_800C6CBC(AbsManager *arg0) {
  switch(data->f10) {
  case 0:
  index=data->f18;
+#ifdef TARGET_PC
+ T_fn_800C6CBC_group_f14 *vT_fn_800C6CBC_group_f142; vT_fn_800C6CBC_group_f142 = header;
+#else
  T_fn_800C6CBC_group_f14 *vT_fn_800C6CBC_group_f142 = header;
+#endif
  if((u32)index>=vT_fn_800C6CBC_group_f142->f14) key=0;
  else key=(S800C79B4_old_f18 *)group->f18[index];
  index=AbsManager_FindPlayer((Vfn_800C7494_arg0 *)arg0,key);
@@ -2312,6 +2397,16 @@ s32 fn_800C6CBC(AbsManager *arg0) {
 
 struct Vobj6EC8 {
     s32 pad0;
+#ifdef TARGET_PC
+    void *swv_vt_Vobj6EC8; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v08() { return SWV_VFN(swv_vt_Vobj6EC8, 0x8, void (*)(void *))((void *)this); }
+    void v0C(s32 a0) { return SWV_VFN(swv_vt_Vobj6EC8, 0xC, void (*)(void *, s32))((void *)this, a0); }
+    void v10(s32 a0) { return SWV_VFN(swv_vt_Vobj6EC8, 0x10, void (*)(void *, s32))((void *)this, a0); }
+    void v14(s32 a0, s32 a1) { return SWV_VFN(swv_vt_Vobj6EC8, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v18() { return SWV_VFN(swv_vt_Vobj6EC8, 0x18, void (*)(void *))((void *)this); }
+    void v1C() { return SWV_VFN(swv_vt_Vobj6EC8, 0x1C, void (*)(void *))((void *)this); }
+    void v20(s32 a0) { return SWV_VFN(swv_vt_Vobj6EC8, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v08();
     virtual void v0C(s32);
     virtual void v10(s32);
@@ -2319,13 +2414,18 @@ struct Vobj6EC8 {
     virtual void v18();
     virtual void v1C();
     virtual void v20(s32);
+#endif
 };
 s32 AbsManager_FindPlayer(Vfn_800C7494_arg0 *, S800C79B4_old_f18 *);
 s32 fn_800C7CFC(AbsManager *, s32);
 s32 AbkPlayer_IsFinished(s32);
 
 M2C_UNK AbkPlayer_SendMessage(s32, s32, s32, s32, s32);
+#ifdef TARGET_PC
+void AbsMessageCallback(s32, s32, s32, f32); /* PC: f1 passes through to the callback (SlgEvent_SimpleNoticeCallback(s32, s32, s32, f32)) */
+#else
 void AbsMessageCallback(s32, s32, s32);
+#endif
 M2C_UNK HyObjManager_RequestGarbageCollect();
 M2C_UNK HyTexSystem_RequestGarbageCollect();
 
@@ -2435,7 +2535,11 @@ s32 fn_800C6EC8(AbsManager *arg0) {
             break;
         case 11:
             if (!(arg0->f4_1 & 0x80)) {
+#ifdef TARGET_PC
+                AbsMessageCallback(data->f14, data->f1C, data->f20, data->f18_1); /* PC: (r3, r4, r5, f1) */
+#else
                 ((void (*)(s32, f32, s32, s32))AbsMessageCallback)(data->f14, data->f18_1, data->f1C, data->f20);
+#endif
             } else {
                 arg0->f4 &= ~0x80;
                 flag = 1;
@@ -2529,7 +2633,11 @@ void fn_800C7504(AbsManager *arg0, s32 arg1, u32 arg2) {
  }
 }
 
+#ifdef TARGET_PC
+void AbsMessageCallback(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
+#else
 void AbsMessageCallback(s32 arg0, s32 arg1, s32 arg2) {
+#endif
     extern void (*gAbsMessageCallback)(s32, s32, s32);
     extern s32 gAbsMessageArg1;
     extern s32 gAbsMessageArg2;
@@ -2539,7 +2647,11 @@ void AbsMessageCallback(s32 arg0, s32 arg1, s32 arg2) {
     gAbsMessageArg2 = arg2;
     gAbsMessageFlag = 1;
     if (gAbsMessageCallback != NULL) {
+#ifdef TARGET_PC
+        ((void (*)(s32, s32, s32, f32))gAbsMessageCallback)(arg0, arg1, arg2, farg0); /* bctr: f1 rides along */
+#else
         gAbsMessageCallback(arg0, arg1, arg2);
+#endif
     }
 }
 

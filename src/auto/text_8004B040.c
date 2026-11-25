@@ -64,7 +64,11 @@ static inline f32 SwapF32Pair_8005F35C(f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -93,7 +97,11 @@ void AbkAction_AddParam(void);
 void *AbkAction46_ctor(AbkAction46 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 forwarded */
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4_1 = AbkAction46_vtbl;
     arg0->f30 = 1.0f;
     arg0->f34 = 1.0f;
@@ -104,7 +112,11 @@ void *AbkAction46_ctor(AbkAction46 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3
 
 void *AbkAction46_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -115,13 +127,20 @@ void *AbkAction46_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction46_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction46_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *ptr;
 
     ptr = (void *) AbkNew(0x64);
     if (ptr != NULL) {
         AbkAction46_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction46_GetType(void) {
@@ -169,13 +188,17 @@ void AbkAction46_CalcUpdate(AbkAction46 *arg0) {
     f32 temp_f3;
 
     raw = arg0->f2C->f20;
-    temp_f1 = AbkAction_GetTime(arg0, ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
+    temp_f1 = AbkAction_GetTime(arg0, SWV_SWAP32(raw, ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)));
     sp8 = arg0->f2C->f1C;
     spC = __lwbrx(&sp8, 0);
     temp_f2 = arg0->f40;
     temp_f3 = *(f32 *) &spC;
+#ifdef TARGET_PC
+    IzVec_Scale(&sp20, (char *)&arg0->f54, IzSinIdx(IzFtoI(182.04445f * (temp_f2 * temp_f1 + temp_f3)))); /* PC: f1 = IzSinIdx result per asm */
+#else
     IzSinIdx(IzFtoI(182.04445f * (temp_f2 * temp_f1 + temp_f3)));
     ((void (*)(void *, void *)) IzVec_Scale)(&sp20, (char *)&arg0->f54);
+#endif
     sp30.v = sp20;
     IzVec_Add(&sp10, (char *)&arg0->f44, &sp30.v, sp30.w[2], sp30.w[1], sp30.w[0]);
     sp40 = sp10;

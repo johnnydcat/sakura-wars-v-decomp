@@ -26,6 +26,9 @@ struct T_fn_8039099C_data { T_fn_8039099C_data_MEMBERS };
     u32 fC;
 struct T_fn_8039099C_data_f14 { T_fn_8039099C_data_f14_MEMBERS };
 
+#ifdef TARGET_PC
+void IzCurve_EvalChannels(s32, s32, f32, f32); /* PC: f32 *dst, const AnimTrack8039EF84 *track, f32 time, f32 scale (text_8039EC84.c) */
+#endif
 s32 HyMorphMotion_EvalNodes(S8036FA80 *arg0, void *const *arg1, S8036FA80 *arg2, f32 t) {
     void IzStdMemcpy();
     void IzQuat_FromEuler(f32 *, f32 *);

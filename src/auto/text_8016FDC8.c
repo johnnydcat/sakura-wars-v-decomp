@@ -507,7 +507,11 @@ void fn_80170570(SlgCameraSys *arg0, SlgUnitTn2 *arg1) { SlgCameraSys *obj = arg
     s32 IzFtoI(f32);
     M2C_UNK GnuCameraCtrl_SetTarget(GnuCameraCtrl *, void *);
     M2C_UNK GnuCameraCtrl_SetEye(GnuCameraCtrl *, void *);
+#ifdef TARGET_PC
+    f64 atan2(f64, f64);
+#else
     f64 asin(f32, f32);
+#endif
     u32 flags;
     T_fn_80170570_res *res;
     T_lbl_8056FFBC_f60 *w; void *p;
@@ -624,7 +628,11 @@ void fn_80170570(SlgCameraSys *arg0, SlgUnitTn2 *arg1) { SlgCameraSys *obj = arg
     GnuCameraCtrl_SetEye(arg0->f50, &pos);
     dz = pos.z - rot.z;
     dx = pos.x - rot.x;
+#ifdef TARGET_PC
+    arg0->f70 = IzFtoI(10430.3779f * (f32)atan2(dx, dz));
+#else
     arg0->f70 = IzFtoI(10430.3779f * (f32)asin(dx, dz));
+#endif
     SlgCollisionObj_ctor2(&shape, -1);
 }
 
@@ -796,7 +804,11 @@ void fn_801711A0(SlgCameraSys *arg0) {
     void fn_80171E40(SlgCameraSys *, SlgUnitTn2 *, void *, void *);
     void fn_80171EE4(SlgCameraSys *, SlgUnitTn2 *, void *, S8039E528 *);
     M2C_UNK SlgUnit_UpdateTransform(void *);
+#ifdef TARGET_PC
+    f64 atan2(f64, f64);
+#else
     double asin(f32, f32);
+#endif
     s32 IzFtoI(f32);
     extern T_lbl_8056FF68 *gSlgFlag;
     extern T_lbl_8056FFBC *gSlgWork;
@@ -848,7 +860,11 @@ void fn_801711A0(SlgCameraSys *arg0) {
         f32 dz, dx;
         dz = b[2] - a[2];
         dx = b[0] - a[0];
+#ifdef TARGET_PC
+        arg0->f70 = IzFtoI(10430.3779f * (f32)atan2(dx, dz));
+#else
         arg0->f70 = IzFtoI(10430.3779f * (f32)asin(dx, dz));
+#endif
     }
 }
 
@@ -1654,27 +1670,51 @@ void fn_80175364(s32 *arg0, u32 arg1);
 s32 fn_80175DA4(s32 arg0, s32 arg1);
 
 /* data (moved from auto_data/data_804034CC.c) */
+#ifdef TARGET_PC
+u8 lbl_804035A0[16] = { 0, 0, 0, 0, 0, 0, 0x70, 0x41, 0, 0, 0, 0, 0, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 u8 lbl_804035A0[16] = {
     0, 0, 0, 0, 0x41, 0x70, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0
 };
+#endif
+#ifdef TARGET_PC
+u8 lbl_804035B0[16] = { 0, 0, 0, 0, 0, 0, 0x86, 0x42, 0, 0, 0xB6, 0x42, 0, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 u8 lbl_804035B0[16] = {
     0, 0, 0, 0, 0x42, 0x86, 0, 0,
     0x42, 0xB6, 0, 0, 0, 0, 0, 0
 };
+#endif
+#ifdef TARGET_PC
+u8 lbl_804035C0[16] = { 0, 0, 0, 0, 0, 0, 0xF0, 0x41, 0, 0, 0xDC, 0x42, 0, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 u8 lbl_804035C0[16] = {
     0, 0, 0, 0, 0x41, 0xF0, 0, 0,
     0x42, 0xDC, 0, 0, 0, 0, 0, 0
 };
+#endif
+#ifdef TARGET_PC
+u8 lbl_804035D0[16] = { 0, 0, 0, 0, 0, 0, 0x70, 0x41, 0, 0, 0, 0, 0, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 u8 lbl_804035D0[16] = {
     0, 0, 0, 0, 0x41, 0x70, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0
 };
+#endif
+#ifdef TARGET_PC
+u8 lbl_804035E0[16] = { 0, 0, 0, 0, 0, 0, 0x86, 0x42, 0, 0, 0xB6, 0x42, 0, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 u8 lbl_804035E0[16] = {
     0, 0, 0, 0, 0x42, 0x86, 0, 0,
     0x42, 0xB6, 0, 0, 0, 0, 0, 0
 };
+#endif
+#ifdef TARGET_PC
+u8 lbl_804035F0[16] = { 0, 0, 0, 0, 0, 0, 0xF0, 0x41, 0, 0, 0xDC, 0x42, 0, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 u8 lbl_804035F0[16] = {
     0, 0, 0, 0, 0x41, 0xF0, 0, 0,
     0x42, 0xDC, 0, 0, 0, 0, 0, 0
 };
+#endif

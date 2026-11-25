@@ -52,7 +52,7 @@ extern S80362C34 *gHyCurrentEnv;
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
@@ -136,7 +136,11 @@ void *AbkAction353_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction353_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction353_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction353_ctor(AbkAction353 *, void *, M2C_UNK, M2C_UNK);
     AbkAction353 *ptr;
 
@@ -144,6 +148,9 @@ void AbkAction353_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction353_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction353_GetType(void) {
@@ -187,7 +194,7 @@ void *AbkAction350_ctor(AbkAction350 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
     arg0->f38 = -1;
     arg0->f14 |= 0x40;
     raw = arg0->f2C->f4;
-    if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) >= 8) {
+    if ((s32) SWV_SWAP32(raw, (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) >= 8) {
         arg0->f0 |= 0x40000000;
         return arg0;
     }
@@ -214,7 +221,11 @@ void *AbkAction350_dtor(AbkAction350 *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction350_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction350_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction350_ctor(AbkAction350 *, void *, M2C_UNK, M2C_UNK);
     AbkAction350 *ptr;
 
@@ -222,6 +233,9 @@ void AbkAction350_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction350_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction350_GetType(void) {
@@ -295,7 +309,7 @@ void AbkAction350_AcquireLight(AbkAction350 *arg0) {
     s32 n;
 
     hdr = self->unk2C;
-    if (((hdr[0] << 24) | ((hdr[0] << 8) & 0xFF0000) | ((hdr[0] >> 8) & 0xFF00) | (hdr[0] >> 24)) == 0) {
+    if (SWV_SWAP32(hdr[0], ((hdr[0] << 24) | ((hdr[0] << 8) & 0xFF0000) | ((hdr[0] >> 8) & 0xFF00) | (hdr[0] >> 24))) == 0) {
         if (AbkLightServer_IsAmbientFree(self->unk20[0x19]) != 0) {
             self->unk28[0x13] = 9;
         } else {
@@ -303,10 +317,10 @@ void AbkAction350_AcquireLight(AbkAction350 *arg0) {
         }
     } else {
         n = hdr[1];
-        if (((((n >> 24) & 0xFF) | ((n >> 8) & 0xFF00)) | ((n << 24) | ((n << 8) & 0xFF0000))) < 0) {
+        if (SWV_SWAP32(n, ((((n >> 24) & 0xFF) | ((n >> 8) & 0xFF00)) | ((n << 24) | ((n << 8) & 0xFF0000)))) < 0) {
             self->unk28[0x13] = AbkLightServer_AllocLight(self->unk20[0x19]);
         } else {
-            self->unk28[0x13] = (hdr[1] << 24) | ((hdr[1] << 8) & 0xFF0000) | ((hdr[1] >> 8) & 0xFF00) | (hdr[1] >> 24);
+            self->unk28[0x13] = SWV_SWAP32(hdr[1], (hdr[1] << 24) | ((hdr[1] << 8) & 0xFF0000) | ((hdr[1] >> 8) & 0xFF00) | (hdr[1] >> 24));
         }
     }
     AbkLightServer_ApplyLight(self->unk20[0x19], self->unk28[0x13]);
@@ -335,7 +349,11 @@ void *AbkAction351_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction351_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction351_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction351_ctor(AbkAction351 *, void *, M2C_UNK, M2C_UNK);
     AbkAction351 *ptr;
 
@@ -343,6 +361,9 @@ void AbkAction351_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction351_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction351_GetType(void) {

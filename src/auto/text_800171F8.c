@@ -42,6 +42,13 @@ s32 GnkMiyakoInit(s32 arg0) {
     s32 HySystem_Init(void *, s32);
     void HyPerfMeter_SetScale(f32);
     void HyDbgPrint_SetScale(f32, f32);
+#ifdef TARGET_PC
+    void IzMemSetDebugFlags(s32);
+    void IzMemSetFillPattern(s8, s8);
+    s32 HyPerfMeter_Create(s32);
+    void HyPerfMeter_SetPosition(s32, s32);
+    void HyPerfMeter_SetBarHeight(s32);
+#endif
 
     u8 buf[0x40];
     T_lbl_8043B210 *p = &gGnkSequenceParam;

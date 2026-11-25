@@ -166,7 +166,11 @@ struct T_MrsPalette_Setup_dst {
 /* pointee structs (pointer analysis, s58) */
 extern u8 lbl_803EAAD8[];
 #pragma cplusplus on
+#ifdef TARGET_PC
+struct EventMachine93E54 { u8 pad[0x70]; swv_ptmf handler; };
+#else
 struct EventMachine93E54 { u8 pad[0x70]; void (EventMachine93E54::*handler)(); };
+#endif
 #pragma cplusplus reset
 
 typedef struct Event80093760 {
@@ -186,16 +190,16 @@ static inline void AssignEvent80093760(Event80093760 *node, Value80093760 *value
     node->unk4 = 0;
     node->unk10 = value->type;
     node->unkC = value->value.i;
-    obj = node->str;
+    obj = PC_CAST(T_AssignEvent80093760_obj *) node->str;
     if (obj && --obj->f8==0) IzFree(obj,0);
-    obj = value->obj;
+    obj = PC_CAST(T_AssignEvent80093760_obj *) value->obj;
     if (obj) obj->f8++;
     node->str = obj;
 }
 static inline void ReleaseValue80093760(Value80093760 *value) {
     T_AssignEvent80093760_obj *obj;
     if (value != NULL) {
-        obj = value->obj;
+        obj = PC_CAST(T_AssignEvent80093760_obj *) value->obj;
         if (obj && --obj->f8 == 0) IzFree(obj, 0);
     }
 }
@@ -254,7 +258,11 @@ void MrsUnit_RemoveQueuedMessage(u8 *arg0, u8 *arg1);
 void MrsPalette_Setup(s32 arg0,T_MrsPalette_LoadHsl_p *arg1) {
 void *IzMemCopy(void *,const void *,u32);
 void *IzMemSet(void *,s32,u32);
+#ifdef TARGET_PC
+f64 pow(f64, f64);
+#else
 f64 pow(f32,f32);
+#endif
 
 T_MrsPalette_Setup_dst *dst=(T_MrsPalette_Setup_dst*)arg0;
 u8 *table;
@@ -295,7 +303,11 @@ break;
 
 void MrsPalette_Apply(T_MrsPalette_Apply_arg0 *arg0, u32 *dst, const u32 *src, s32 n) {
     void *IzMemCopy(void *, const void *, u32);
+#ifdef TARGET_PC
+    s32 __cvt_fp2unsigned(f64);
+#else
     s32 __cvt_fp2unsigned(f32);
+#endif
     void GnkErrorf(const char *, ...);
     extern char lbl_803EAA48[];
     u32 kg, kr, kb, ka;
@@ -416,12 +428,12 @@ s32 len,i;
 root=IzHslElement_AddChild(arg1);
 root->unk4=1;root->unk10=2;
 str=lbl_8056F430;
-obj=root->str;
+obj=PC_CAST(T80095428_prev *) root->str;
 if(obj && --obj->f8==0) IzFree(obj,0);
 if(str && *str) {
 len=strlen((char *)str);
-if(!str || len<=0) obj=NULL;
-else obj=IzStringRep_Create(&root->str,str,len,0);
+if(!str || len<=0) obj=PC_CAST(T80095428_prev *) NULL;
+else obj=PC_CAST(T80095428_prev *) IzStringRep_Create(&root->str,str,len,0);
 root->str=obj;
 } else root->str=NULL;
 node=IzHslElement_AddChild(root);
@@ -476,7 +488,7 @@ M2C_UNK MrsMsg_Init(T_MrsMsg_Init_arg0 *arg0) {
         s32 id;
         s32 count;
         s32 args[8];
-    } *msg = (void *) arg0;
+    } *msg = PC_CAST(__typeof__(msg)) (void *) arg0;
     s32 *p;
 
     msg->args[0] = 0;
@@ -501,6 +513,9 @@ M2C_UNK MrsMsg_Init(T_MrsMsg_Init_arg0 *arg0) {
     arg0->f38 = 0;
     arg0->f3C = 0;
     arg0->f40 = 0;
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void *MrsMsg_ctorCopy(T_MrsMsg_ctorCopy_arg0 *arg0, T80093B40_arg1 *arg1) {
@@ -508,7 +523,7 @@ void *MrsMsg_ctorCopy(T_MrsMsg_ctorCopy_arg0 *arg0, T80093B40_arg1 *arg1) {
         s32 id;
         s32 count;
         s32 args[8];
-    } *msg = ((void *)arg0);
+    } *msg = PC_CAST(__typeof__(msg)) ((void *)arg0);
     s32 *p;
 
     msg->args[0] = 0;
@@ -549,7 +564,7 @@ M2C_UNK MrsMsg_dtor(MrsUnit_f60 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         if (arg0->f30 != NULL) {
-            MrsUnit_RemoveWaitMessage(arg0->f30, (T80095428_prev *)arg0);
+            MrsUnit_RemoveWaitMessage(PC_CAST(MrsFace *) arg0->f30, (T80095428_prev *)arg0);
         }
         if (((u8 *)arg0->f34) != NULL) {
             MrsUnit_RemoveQueuedMessage(((u8 *)arg0->f34), (u8 *) arg0);
@@ -571,7 +586,7 @@ void *MrsUnit_ctor(MrsUnit *arg0, s32 arg1, s32 arg2) {
     struct {
         u8 pad[0x3C];
         u32 f[7];
-    } *s = ((void *)arg0);
+    } *s = PC_CAST(__typeof__(s)) ((void *)arg0);
     u32 *p;
 
     GnkTask_ctor2(arg0, arg1);
@@ -606,14 +621,14 @@ void *MrsUnit_dtor(MrsUnit *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = MrsUnit_vtbl;
         MrsUnit_ClearMessages(arg0);
-        p = arg0->f6C;
+        p = PC_CAST(T80095428_prev *) arg0->f6C;
         while (p != NULL) {
             next = p->f4;
             GnkDelete(p);
             p = next;
         }
         if ((&arg0->f7C != NULL) && (arg0->f7C != NULL)) {
-            temp_r3 = arg0->f7C;
+            temp_r3 = PC_CAST(T80095428_prev *) arg0->f7C;
             temp_r0 = temp_r3->f8 - 1;
             temp_r3->f8 = temp_r0;
             if (temp_r0 == 0) {
@@ -631,15 +646,15 @@ void *MrsUnit_dtor(MrsUnit *arg0, s32 arg1) {
 void MrsUnit_PrintStatus(AdvFace *arg0, s32 arg1) {
     M2C_UNK GnkPrintf(const char *, ...);
     s32 MrsUnit_IsWaiting(AdvFace *);
-    extern const char lbl_803EAAC0[24];
-    extern const char lbl_8056F454[5];
-    extern const char lbl_8056F45C[5];
+    extern SWV_DATA_CONST char lbl_803EAAC0[24];
+    extern SWV_DATA_CONST char lbl_8056F454[5];
+    extern SWV_DATA_CONST char lbl_8056F45C[5];
     extern char *gIzEmptyString;
     char *name;
     char *entry;
 
     if (arg0->f4 & 0x80000000) {
-        entry = arg0->f7C;
+        entry = PC_CAST(char *) arg0->f7C;
         if (entry != NULL) {
             name = entry + 0xC;
         } else {
@@ -667,7 +682,7 @@ s32 strlen(const char*);
 struct { s8 *p; } str;
 MrsUnit_f60 *node;
 MrsUnit_f60 *walk;
-AdvFace *arg0 = self;
+AdvFace *arg0 = PC_CAST(AdvFace *) self;
 T80093E54_entry *entry;
 u32 stateFlags;
 s32 handlerWord;
@@ -708,7 +723,7 @@ MrsUnit_RemoveQueuedMessage(((u8 *)arg0),((u8 *)node));
 if(node->f34==0 && !(node->f40&0x80) && !(node->f40&0x10))MrsMsg_dtor(node,1);
 }
 lookup:
-walk=arg0->f6C;
+walk=PC_CAST(MrsUnit_f60 *) arg0->f6C;
 entry=0;
 while(walk && !entry){
 entry=(T80093E54_entry *)MrsUnit_FindCommand(arg0,((u32 *)walk->f0),arg0->f60->f0);
@@ -723,7 +738,7 @@ goto next;
 }
 handlerWord=entry->f8;
 arg0->f74=entry->fC;
-obj=arg0->f7C;
+obj=PC_CAST(T80095428_prev *) arg0->f7C;
 arg0->f70=handlerWord;
 arg0->f78=entry->f10;
 str.p=entry->f4;
@@ -731,7 +746,7 @@ if(obj && --obj->f8==0)IzFree(obj,0);
 if(str.p && *str.p){
 len=strlen((char*)str.p);
 if(!str.p || len<=0)obj=0;
-else obj=IzStringRep_Create(&arg0->f7C,str.p,len,0);
+else obj=PC_CAST(T80095428_prev *) IzStringRep_Create(&arg0->f7C,str.p,len,0);
 arg0->f7C=obj;
 }else arg0->f7C=0;
 node=arg0->f60;
@@ -750,9 +765,22 @@ case 2:
 arg0->f5C=2;
 arg0->f4|=0xa0000000;
 arg0->f64=(unsigned char *)arg0->f60;
-#pragma cplusplus on
+#ifdef TARGET_PC
+/* PC: same statement; the cplusplus pragmas are kept out of pc_xform (it cannot leave extern "C" inside a function) */
+#ifdef TARGET_PC
+{ EventMachine93E54 *m = (EventMachine93E54*)arg0; swv_pmf<void()>::call(m, m->handler); }
+#else
 { EventMachine93E54 *m = (EventMachine93E54*)arg0; (m->*m->handler)(); }
+#endif
+#else
+#pragma cplusplus on
+#ifdef TARGET_PC
+{ EventMachine93E54 *m = (EventMachine93E54*)arg0; swv_pmf<void()>::call(m, m->handler); }
+#else
+{ EventMachine93E54 *m = (EventMachine93E54*)arg0; (m->*m->handler)(); }
+#endif
 #pragma cplusplus reset
+#endif
 flags=arg0->f90;
 if(flags&0x40){
 flags&=0xbf;
@@ -826,16 +854,16 @@ s32 MrsUnit_PostMessage(Obj8040A4D0 *arg0, T80093B40_arg1 *arg1) {
 
     item = GnkNew(0x44);
     if (item != NULL) {
-        item = MrsMsg_ctorCopy(item, arg1);
+        item = MrsMsg_ctorCopy(PC_CAST(T_MrsMsg_ctorCopy_arg0 *) item, arg1);
     }
     if (item == NULL) {
         return 0;
     }
-    node = arg0->f60;
+    node = PC_CAST(T80095428_prev *) arg0->f60;
     if (node == NULL) {
         arg0->f60 = item;
     } else {
-        for (; (next = node->f3C) != NULL; node = next) {
+        for (; (next = node->f3C) != NULL; node = PC_CAST(T80095428_prev *) next) {
         }
         node->f3C = item;
     }
@@ -1018,7 +1046,7 @@ s32 MrsUnit_PostMessageWait(s32 arg0, Obj8040A4D0 *arg1, T80093B40_arg1 *arg2) {
     s32 MrsUnit_PostMessage(Obj8040A4D0 *, T80093B40_arg1 *);
     void GnkErrorf(const char *, ...);
     void MrsUnit_AddWaitMessage(MrsFace *, T80095428_prev *, s32);
-    extern const char lbl_803EAAF4[];
+    extern SWV_DATA_CONST char lbl_803EAAF4[];
     s32 temp_r3;
 
     if (arg1 == 0 || arg2 == NULL) {
@@ -1026,7 +1054,7 @@ s32 MrsUnit_PostMessageWait(s32 arg0, Obj8040A4D0 *arg1, T80093B40_arg1 *arg2) {
         return 0;
     }
     temp_r3 = MrsUnit_PostMessage(arg1, arg2);
-    MrsUnit_AddWaitMessage((void *) arg0, (void *) temp_r3, 1);
+    MrsUnit_AddWaitMessage(PC_CAST(MrsFace *) (void *) arg0, PC_CAST(T80095428_prev *) (void *) temp_r3, 1);
     return temp_r3;
 }
 
@@ -1162,7 +1190,7 @@ s32 MrsUnit_IsWaiting(AdvFace *arg0) {
     u8 flags;
     T80095428_prev *p;
 
-    for (p = arg0->f68; p != NULL; p = p->f38) {
+    for (p = PC_CAST(T80095428_prev *) arg0->f68; p != NULL; p = p->f38) {
         flags = p->f40;
         if ((flags & 0x40) && !(flags & 0x20)) {
             return 1;
@@ -1178,25 +1206,25 @@ s32 MrsUnit_InsertMessage(Obj80407660 *arg0, T80093B40_arg1 *arg1) {
     void *end;
     T80095428_prev *cur;
 
-    var_r3 = GnkNew(0x44);
+    var_r3 = PC_CAST(T_MrsMsg_ctorCopy_arg0 *) GnkNew(0x44);
     if (var_r3 != NULL) {
-        var_r3 = MrsMsg_ctorCopy(var_r3, arg1);
+        var_r3 = PC_CAST(T_MrsMsg_ctorCopy_arg0 *) MrsMsg_ctorCopy(var_r3, arg1);
     }
     if (var_r3 == NULL) {
         return 0;
     }
     end = arg0->f64;
-    cur = arg0->f60;
+    cur = PC_CAST(T80095428_prev *) arg0->f60;
     arg0->f90 |= 0x40;
     if (cur == end) {
         var_r3->f3C = cur;
         arg0->f60 = var_r3;
     } else {
         while (cur->f3C != end) {
-            cur = cur->f3C;
+            cur = PC_CAST(T80095428_prev *) cur->f3C;
         }
         cur->f3C = var_r3;
-        var_r3->f3C = arg0->f64;
+        var_r3->f3C = PC_CAST(T80095428_prev *) arg0->f64;
     }
     return (s32) var_r3;
 }
@@ -1311,14 +1339,14 @@ void MrsUnit_DefaultCommand(void *arg0) {
     s32 sp8;
 
     sp8 = 0;
-    MrsUnit_SetResult(arg0, &sp8);
+    MrsUnit_SetResult(PC_CAST(T8009429C_arg0 *) arg0, &sp8);
 }
 
 void MrsUnit_AddWaitMessage(MrsFace *arg0, T80095428_prev *arg1, s32 arg2) {
     T80095428_prev *next;
     T80095428_prev *node;
 
-    node = arg0->f68;
+    node = PC_CAST(T80095428_prev *) arg0->f68;
     if (node == NULL) {
         arg0->f68 = arg1;
     } else {
@@ -1336,10 +1364,10 @@ void MrsUnit_AddCommandTable(MrsUnit *arg0, s32 arg1) {
     void *GnkNew(M2C_UNK);
     T80095428_prev *temp_r3;
 
-    temp_r3 = GnkNew(8);
+    temp_r3 = PC_CAST(T80095428_prev *) GnkNew(8);
     if (temp_r3 != NULL) {
         temp_r3->f0 = arg1;
-        temp_r3->f4 = arg0->f6C;
+        temp_r3->f4 = PC_CAST(T80095428_prev *) arg0->f6C;
         arg0->f6C = temp_r3;
     }
 }
@@ -1367,7 +1395,7 @@ s32 MrsUnit_DetachMessage(void *arg0, MrsUnit_f60 *arg1) {
     if (arg1->f30 != arg0) {
         return 0;
     }
-    MrsUnit_RemoveWaitMessage(arg0, (T80095428_prev *)arg1);
+    MrsUnit_RemoveWaitMessage(PC_CAST(MrsFace *) arg0, (T80095428_prev *)arg1);
     flags = arg1->f40 & 0x7F;
     arg1->f40 = flags;
     if (arg1->f34 == 0 && !(flags & 0x80) && !(flags & 0x10)) {
@@ -1381,9 +1409,9 @@ void *MrsMsg_New(s32 arg0) {
     M2C_UNK MrsMsg_Init(T_MrsMsg_Init_arg0 *);
     T_MrsMsg_Init_arg0 *var_r3;
 
-    var_r3 = GnkNew(0x44);
+    var_r3 = PC_CAST(T_MrsMsg_Init_arg0 *) GnkNew(0x44);
     if (var_r3 != NULL) {
-        var_r3 = (void *) MrsMsg_Init(var_r3);
+        var_r3 = PC_CAST(T_MrsMsg_Init_arg0 *) (void *) MrsMsg_Init(var_r3);
     }
     if (var_r3 == NULL) {
         return NULL;
@@ -1400,7 +1428,7 @@ u32 *MrsUnit_FindCommand(AdvFace *arg0, u32 *arg1, u32 arg2) {
         }
         arg1 += 5;
     }
-    return NULL;
+    return PC_CAST(u32 *) NULL;
 }
 
 typedef struct Pair80095324 { s32 x, y; } Pair80095324;
@@ -1431,7 +1459,7 @@ p->f3C=0;
 p->f40&=0xEF;
 if(p->f34==0 && !(p->f40&0x80) && !(p->f40&0x10)) MrsMsg_dtor(p,1);
 }
-while((p=arg0->f68) != NULL) {
+while((p=PC_CAST(MrsUnit_f60 *) arg0->f68) != NULL) {
 arg0->f68=p->f38;
 p->f30=0;
 p->f38=0;
@@ -1444,8 +1472,8 @@ void MrsUnit_RemoveWaitMessage(MrsFace *arg0, T80095428_prev *arg1) {
     T80095428_prev *node;
     T80095428_prev *prev;
 
-    node = arg0->f68;
-    prev = NULL;
+    node = PC_CAST(T80095428_prev *) arg0->f68;
+    prev = PC_CAST(T80095428_prev *) NULL;
     while (node != NULL) {
         if (node == arg1) {
             if (prev == NULL) {
@@ -1459,14 +1487,14 @@ void MrsUnit_RemoveWaitMessage(MrsFace *arg0, T80095428_prev *arg1) {
         node = node->f38;
     }
     if (node != NULL) {
-        arg1->f30 = NULL;
-        arg1->f38 = NULL;
+        arg1->f30 = PC_CAST(struct MrsFace *) NULL;
+        arg1->f38 = PC_CAST(struct T80095428_prev *) NULL;
     }
 }
 
 void MrsUnit_RemoveQueuedMessage(u8 *arg0, u8 *arg1) {
     u8 *cur = *(u8 **)(arg0 + 0x60);
-    u8 *prev = NULL;
+    u8 *prev = PC_CAST(u8 *) NULL;
     while (cur != NULL) {
         if (cur == arg1) {
             if (prev == NULL) {
@@ -1525,9 +1553,9 @@ void *MrsUnit_CommandTable[20] = {
     0, (void *)0xFFFFFFFF, (void *)MrsUnit_DefaultCommand, 0,
     &lbl_8056F450, 0, 0, 0
 };
-__declspec(section ".data") const char lbl_803EAAC0[24] = " [UNIT]%s:%s:mode=%d:%s";
+__declspec(section ".data") SWV_DATA_CONST char lbl_803EAAC0[24] = " [UNIT]%s:%s:mode=%d:%s";
 u8 lbl_803EAAD8[] = "[Unit]:Command Not Found.";
-__attribute__((aligned(4))) __declspec(section ".data") const char lbl_803EAAF4[] = "Null Pointer";
+__attribute__((aligned(4))) __declspec(section ".data") SWV_DATA_CONST char lbl_803EAAF4[] = "Null Pointer";
 __attribute__((aligned(8))) void *MrsUnit_vtbl[16] = {
     0, 0, (void *)MrsUnit_dtor, (void *)MrsUnit_Phase1Pre,
     (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre,
@@ -1541,5 +1569,5 @@ u8 lbl_8056F438[6] = "start";
 u8 lbl_8056F440[5] = "stop";
 u8 lbl_8056F448[5] = "load";
 u8 lbl_8056F450[4] = "\0\0\0";
-__declspec(section ".sdata") const char lbl_8056F454[5] = "Wait";
-__declspec(section ".sdata") const char lbl_8056F45C[5] = "Exec";
+__declspec(section ".sdata") SWV_DATA_CONST char lbl_8056F454[5] = "Wait";
+__declspec(section ".sdata") SWV_DATA_CONST char lbl_8056F45C[5] = "Exec";

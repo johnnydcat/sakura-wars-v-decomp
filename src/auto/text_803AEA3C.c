@@ -11,19 +11,42 @@ static inline void ReleaseRefAEFF4(S803AF2B4_f8 **slot) {
 }
 static inline void ReleaseStringAEFF4(S803AF2B4_f8 **slot) { if(slot) ReleaseRefAEFF4(slot); }
 #pragma cplusplus on
-struct ChildAEFF4 { virtual ~ChildAEFF4(); };
+struct ChildAEFF4 { 
+#ifdef TARGET_PC
+    void *swv_vt_ChildAEFF4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_ChildAEFF4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
+    virtual ~ChildAEFF4();
+#endif
+     };
 #pragma cplusplus reset
 
 
 M2C_UNK GnkDelete(void *);
+#ifdef TARGET_PC
+extern u8 IzTaskSystem_vtbl[];
+#else
 u8 IzTaskSystem_vtbl[];
+#endif
+#ifdef TARGET_PC
+extern u8 IzBase_vtbl[];
+#else
 u8 IzBase_vtbl[];
+#endif
 
 void IzString_Format(s32 arg0, s32 arg1, ...);
 
+#ifdef TARGET_PC
+s32 IzStringRep_Create(void *arg0, const char *data, s32 size, s32 reserve);
+#else
 s32 IzStringRep_Create(s32 arg0, const void *data, s32 size, s32 reserve);
+#endif
 
+#ifdef TARGET_PC
+
+#else
 s32 IzStringRep_Create();
+#endif
 
 s32 IzHslWriter_InternString(void *arg0, void *arg1);
 
@@ -214,7 +237,7 @@ void *IzHslElement_ctorRoot(void *arg0) {
     extern void *IzHslElement_vtbl[4];
     extern const StrPool_803DBE28 lbl_803DBE28;
     const char *s;
-    IzHslElement *self = arg0;
+    IzHslElement *self = PC_CAST(IzHslElement *) arg0;
     S803AF2B4_f8 *obj;
     s32 len;
     s32 ret;
@@ -271,7 +294,12 @@ void *IzHslElement_ctor(IzHslElement *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+#pragma cplusplus on
+extern "C" void *IzHslElement_dtor(IzHslElement *arg0,s32 arg1) {
+#else
 void *IzHslElement_dtor(IzHslElement *arg0,s32 arg1) {
+#endif
 M2C_UNK GnkDelete(void *);
 M2C_UNK IzFree(s32,M2C_UNK);
 extern void *IzHslElement_vtbl[4];
@@ -282,7 +310,7 @@ child=arg0->f24;
 while(child) {
 next=child->f18;
 #pragma cplusplus on
-delete (ChildAEFF4 *)child;
+SWV_VDELETE((ChildAEFF4 *)child);
 #pragma cplusplus reset
 child=next;
 }
@@ -300,9 +328,9 @@ parent=arg0->f20;
 if(parent->f28==arg0) parent->f28=following;
 }
 }
-next=(void *)arg0->f2C;
+next=PC_CAST(IzHslElement *)(void *)arg0->f2C;
 while(next) {
-node=(IzHslAttr *)next; next=(void *)node->f14; /* one cursor for the child and attribute lists (a second variable changes the allocation) */
+node=(IzHslAttr *)next; next=PC_CAST(IzHslElement *)(void *)node->f14; /* one cursor for the child and attribute lists (a second variable changes the allocation) */
 if(node) {
 if(&node->f10) { S803AF2B4_f8 *ref = node->f10; if(ref && --ref->f8==0) IzFree((s32)ref,0); }
 { S803AF2B4_f8 **slot = &node->f4.f0; ReleaseStringAEFF4(slot); } /* a named slot: &node->f4 passed directly would be folded into the loads */
@@ -315,7 +343,12 @@ if(&arg0->f14) { S803AF2B4_f8 *ref = arg0->f14; if(ref && --ref->f8==0) IzFree((
 if(arg1>0) GnkDelete(arg0);
 }
 return arg0;
+#ifdef TARGET_PC
 }
+#pragma cplusplus reset
+#else
+}
+#endif
 
 s32 IzHslElement_CountChildrenNamed(IzHslElement *arg0, s32 arg1) {
     M2C_UNK IzHslValue_ToString(IzHslValue *);
@@ -348,11 +381,11 @@ IzHslElement *IzHslElement_GetChild(IzHslElement *arg0, s32 arg1) {
 
     p = arg0->f24;
     if (arg1 < 0) {
-        return NULL;
+        return PC_CAST(IzHslElement *) NULL;
     }
     for (i = 0; i < arg1; i++) {
         if (p == NULL) {
-            return NULL;
+            return PC_CAST(IzHslElement *) NULL;
         }
         p = p->f18;
     }
@@ -370,7 +403,7 @@ IzHslElement *IzHslElement_GetChildNamed(IzHslElement *arg0, s32 arg1, s32 arg2)
     count = arg2;
     p = arg0->f24;
     if (count < 0) {
-        return NULL;
+        return PC_CAST(IzHslElement *) NULL;
     }
     for (; p != NULL; p = p->f18) {
         s = p->f8;
@@ -411,14 +444,18 @@ IzHslElement *IzHslElement_GetNextNamed(IzHslElement *arg0, s32 arg1) {
     return p;
 }
 
+#ifdef TARGET_PC
+IzHslElement *IzHslElement_AddChild(IzHslElement *arg0) {
+#else
 void IzHslElement_AddChild(IzHslElement *arg0) {
+#endif
     void *GnkNew(s32);
     IzHslElement *temp_r4;
     IzHslElement *var_r3;
 
-    var_r3 = GnkNew(0x30);
+    var_r3 = PC_CAST(IzHslElement *) GnkNew(0x30);
     if (var_r3 != NULL) {
-        var_r3 = IzHslElement_ctor(var_r3, -2);
+        var_r3 = PC_CAST(IzHslElement *) IzHslElement_ctor(var_r3, -2);
     }
     var_r3->f20 = arg0;
     temp_r4 = arg0->f28;
@@ -430,6 +467,9 @@ void IzHslElement_AddChild(IzHslElement *arg0) {
         var_r3->f1C = arg0->f28;
         arg0->f28 = var_r3;
     }
+#ifdef TARGET_PC
+    return var_r3; /* PC: the target returns the new child in r3; callers use it */
+#endif
 }
 
 IzHslValue *IzHslElement_GetAttr(IzHslElement *arg0, s32 arg1) {
@@ -460,7 +500,7 @@ void IzHslElement_SetAttr(IzHslElement *arg0, const char *arg1, IzHslValue *arg2
     u32 strlen(const char *);
     extern u8 *gIzEmptyString;
     u8 *empty;
-    IzHslAttr *prev = NULL;
+    IzHslAttr *prev = PC_CAST(IzHslAttr *) NULL;
     IzHslAttr *node;
     IzHslAttr *p;
     S803AF2B4_f8 *rep;
@@ -479,7 +519,7 @@ void IzHslElement_SetAttr(IzHslElement *arg0, const char *arg1, IzHslValue *arg2
     }
     if (node == NULL) {
         if (prev == NULL) {
-            p = GnkNew(0x18);
+            p = PC_CAST(IzHslAttr *) GnkNew(0x18);
             if (p != NULL) {
                 p->f0 = 0; p->f4.f0 = 0; p->f4.f4 = 0;
                 p->f4.f8 = 0; p->f10 = 0; p->f14 = 0;
@@ -487,7 +527,7 @@ void IzHslElement_SetAttr(IzHslElement *arg0, const char *arg1, IzHslValue *arg2
             arg0->f2C = p;
             node = p;
         } else {
-            p = GnkNew(0x18);
+            p = PC_CAST(IzHslAttr *) GnkNew(0x18);
             if (p != NULL) {
                 p->f0 = 0; p->f4.f0 = 0; p->f4.f4 = 0;
                 p->f4.f8 = 0; p->f10 = 0; p->f14 = 0;

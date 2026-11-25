@@ -98,7 +98,11 @@ void *HyObject_ctor(void *);
 M2C_UNK HyObject_SetTextureSlot(void *, s32, s32);
 /* T_fn_801C116C_ret: the unit's data block SlgUnit_GetFieldData returns */
 typedef struct T_fn_801C116C_ret { s32 f0; u8 p4[0x138]; u32 f13C; } T_fn_801C116C_ret;
+#ifdef TARGET_PC
+T_fn_801C116C_ret *SlgUnit_GetFieldData(void *unit);
+#else
 T_fn_801C116C_ret *SlgUnit_GetFieldData(void);
+#endif
 M2C_UNK IzMemCopy(s32, s32, s32);
 s32 GnkNew(s32);
 M2C_UNK GnkDeleteArray(s32);
@@ -125,7 +129,11 @@ M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 M2C_UNK SlgUnit_Vibrate(void *, s32);
 
 void *SlgUnitShot_ctor(SlgUnitShot *arg0, s32 arg1, SlgUnitDoukokuI *arg2, s32 arg3, s32 arg4, s32 arg5) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     M2C_UNK IzMtx_Identity(void *);
     M2C_UNK SlgUnit_UpdateTransform(void *);
@@ -135,7 +143,11 @@ void *SlgUnitShot_ctor(SlgUnitShot *arg0, s32 arg1, SlgUnitDoukokuI *arg2, s32 a
     Vec4f_ED64 sp38, sp28, sp18, sp8;
     s32 base;
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, (void *) arg1); /* PC: r4 = arg1 (parent) per asm */
+#else
     GnkTask_ctor2(arg0);
+#endif
     base = arg1;
     if (arg1 != 0) {
         base = arg1 + 0x34;
@@ -244,7 +256,11 @@ void SlgUnitShot_SetSteps(SlgUnitShot *arg0, void *arg1, s32 arg2) {
         if (p != NULL) {
             cfg = arg0->f48->f238;
             if (cfg->f39C == 3) {
+#ifdef TARGET_PC
+                u32 idx = SlgUnit_GetFieldData(arg0->f48) /* PC: r3 = arg0->f48 per asm */->f13C;
+#else
                 u32 idx = SlgUnit_GetFieldData()->f13C;
+#endif
 
                 T_lbl_8056FFBC *vT_lbl_8056FFBC = (T_lbl_8056FFBC *)((void *) gSlgWork);
                 T_lbl_8056FFBC_f54 *list = vT_lbl_8056FFBC->f54;
@@ -644,7 +660,11 @@ void SlgUnitShot_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitShot_dtor((SlgUnitShot *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitDiana_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitDiana_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitDiana_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -653,6 +673,9 @@ void SlgUnitDiana_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitDiana_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitDiana_ctor(void *arg0);

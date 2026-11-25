@@ -64,7 +64,11 @@ static inline f32 SwapF32Pair_8005F35C(f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -93,14 +97,22 @@ void AbkAction_AddParam(void);
 M2C_UNK AbkAction61_ctor(AbkAction61 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: PPC passed r4..r6 through */
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4 = (void *) AbkAction61_vtbl;
     return (M2C_UNK) arg0;
 }
 
 void *AbkAction61_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -111,7 +123,11 @@ void *AbkAction61_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction61_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction61_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction61_ctor(AbkAction61 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -119,6 +135,9 @@ void AbkAction61_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction61_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction61_GetType(void) {
@@ -128,7 +147,11 @@ s32 AbkAction61_GetType(void) {
 void AbkAction61_CalcEnter(AbkAction61 *arg0) {
     M2C_UNK IzVec_Add();
     void IzVec_Scale(void *, void *, f32);
+#ifdef TARGET_PC
+    void IzVec_Lerp(f32 *, const f32 *, const f32 *, f32); /* PC: the f32 must not be promoted to double */
+#else
     M2C_UNK IzVec_Lerp();
+#endif
     f32 IzUtoF(u32);
     
     Vec4_80048EF0 a;

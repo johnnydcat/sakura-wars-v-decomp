@@ -210,8 +210,16 @@ void IzMemSet(void *, s32, s32);
 
 M2C_UNK fn_801BFED8(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_Kill(void *);
+#else
 M2C_UNK SlgUnitStateBase_Kill();
+#endif
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_Phase4Pre(void *);
+#else
 M2C_UNK SlgUnitStateBase_Phase4Pre();
+#endif
 
 struct Quat {
     s32 v[4];
@@ -249,10 +257,21 @@ extern "C" { static inline s32 Actor_v36(Obj80406E20V *p) { return (p)->m801A857
 
 struct ClipObj {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_ClipObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_ClipObj, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_ClipObj, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_ClipObj, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_ClipObj, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_ClipObj, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_ClipObj, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_ClipObj, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02();
     virtual void v03(s32 arg0, s32 arg1);
     virtual void v04(); virtual void v05();
     virtual void v06(s32 arg0);
+#endif
 };
 
 extern "C" M2C_UNK IzMtx_Copy(void *, s32);
@@ -268,7 +287,12 @@ struct ObjBase {
 };
 
 struct DelObj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj();
+#endif
 };
 
 struct ObjBase4 {
@@ -276,12 +300,23 @@ struct ObjBase4 {
 };
 
 struct DelObj4 : ObjBase4 {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 struct StateObj {
+#ifdef TARGET_PC
+    void *swv_vt_StateObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_StateObj, 0x8, void (*)(void *))((void *)this); }
+    void SetState(s32 a0) { return SWV_VFN(swv_vt_StateObj, 0xC, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void SetState(s32 state);
+#endif
 };
 
 struct StateHolder {
@@ -303,18 +338,35 @@ static inline void LoaderDestroy191A08(SlgFile *p) { { GnkTaskV *vObj803DFE00V =
 static inline void VariantRelease(void **slot) {
 M2C_UNK IzFree(void *,M2C_UNK);
 if(slot) {
-T_VariantRelease_obj *obj=*slot;
+T_VariantRelease_obj *obj=PC_CAST(T_VariantRelease_obj *) *slot;
 if(obj && --obj->f8==0) IzFree(obj,0);
 }
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateBase_Phase3Pre(s32);
+#else
 void SlgUnitStateBase_Phase3Pre();
+#endif
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
+#ifdef TARGET_PC
+/* PC: pc_xform only: the C++ switches inside this C function stay out of its body */
+#pragma cplusplus on
+extern "C" {
+#endif
+#ifdef TARGET_PC
+void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateBase_ctor();
+#endif
     void *fn_8019F630(void *, s32);
     s32 fn_801C3EDC(void *, s32, void *);
     s32 SlgGetCooperationId(s32, s32);
@@ -347,23 +399,27 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
     u32 count;
     u32 i;
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateBase_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitStateAtkCoop_vtbl);
     arg0->f34.f0 = &SlgUnitStateAtkCoop_vtbl[14];
     arg0->f0 = 0x434B5441;
     arg0->f60 = 0;
     arg0->f64 = 0;
     arg0->f6C = &gSlgWork->f50->fBC;
-    arg0->f70 = (void *)(((s32)gSlgWork->f2FBC));
+    arg0->f70 = PC_CAST(struct Obj804053F0_f70 *)(void *)(((s32)gSlgWork->f2FBC));
     arg0->f74 = 0;
     arg0->f78 = 0;
     IzMemSet(&arg0->f7C, 0, 0xC);
     IzMemSet(&arg0->f88, 0, 0xC);
     IzMemSet(arg0->f94, 0, 0xC);
-    obj = ScrSystem_Get();
+    obj = PC_CAST(R_fn_800A6B60 *) ScrSystem_Get();
     obj->f18 |= 0x0EF08000;
     arg0->f88 = (Obj804053F0_f88 *)arg0->f4C;
-    arg0->f8C = fn_8019F630(&gSlgWork->f64, 0);
+    arg0->f8C = PC_CAST(struct Obj804053F0_f8C *) fn_8019F630(&gSlgWork->f64, 0);
     arg0->f90 = 0;
 #pragma cplusplus on
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0xC);
@@ -386,10 +442,10 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
                 base = stage->f17C;
                 ScrReadFlag(&a, 1, result);
                 if (a.type == 0) value = a.value.i; else if (a.type == 1) value = (s32) a.value.f; else value = 0;
-                if (&a.obj != 0) { released = a.obj; if (released && --released->f8 == 0) IzFree(released, 0); }
+                if (&a.obj != 0) { released = PC_CAST(T_VariantRelease_obj *) a.obj; if (released && --released->f8 == 0) IzFree(released, 0); }
                 b.obj = 0; b.value.i = base + value; b.type = 0;
                 ScrWriteFlag(1, result, &b);
-                if (&b.obj != 0) { released = b.obj; if (released && --released->f8 == 0) IzFree(released, 0); }
+                if (&b.obj != 0) { released = PC_CAST(T_VariantRelease_obj *) b.obj; if (released && --released->f8 == 0) IzFree(released, 0); }
                 idx = arg0->f4C->f94;
                 if (!lbl_8056FF6C) gSlgFlag->w[(idx * 16) + 4]++;
             }
@@ -400,9 +456,9 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
     list = ids;
     for (i = 0; i < count; list++, i++) {
         actor = (void *) SlgUnits_FindById(&gSlgWork->f64, *list);
-        if (actor && Actor_v36(actor)) {
+        if (actor && Actor_v36(PC_CAST(Obj80406E20V *) actor)) {
             arg0->f74 = 1;
-            arg0->f90 = actor;
+            arg0->f90 = PC_CAST(struct Obj804053F0_f90 *) actor;
             break;
         }
     }
@@ -414,11 +470,11 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
     body = arg0->f4C;
     motion = arg0->f6C;
     body->f3DC += (f32) (-motion->f0);
-    SlgUnit_ApplyPendingDeltas((void *)arg0->f4C);
-    sel = fn_8019F630(&gSlgWork->f64, 0);
+    SlgUnit_ApplyPendingDeltas(PC_CAST(Obj80406E20V *)(void *)arg0->f4C);
+    sel = PC_CAST(SlgUnit *) fn_8019F630(&gSlgWork->f64, 0);
     motion = arg0->f6C; sel->f3DC += (f32) (-motion->f2);
 
-    SlgUnit_ApplyPendingDeltas(((void *)sel));
+    SlgUnit_ApplyPendingDeltas(PC_CAST(Obj80406E20V *)((void *)sel));
     fn_801BFED8(arg0->f4C,
                 (s16) (arg0->f70->f1A * arg0->f4C->f7E));
     SlgUnit_SavePosition(arg0->f4C);
@@ -428,6 +484,10 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x39);
     return arg0;
 }
+#ifdef TARGET_PC
+}
+#pragma cplusplus reset
+#endif
 #pragma pop
 
 void SlgUnitStateAtkCoop_Kill(void *arg0) {
@@ -436,8 +496,8 @@ void SlgUnitStateAtkCoop_Kill(void *arg0) {
     
     R_fn_800A6B60 *obj;
 
-    SlgUnitStateAtkCoop_ReleaseResource(arg0);
-    obj = ScrSystem_Get();
+    SlgUnitStateAtkCoop_ReleaseResource(PC_CAST(SlgUnitStateAtkCoop *) arg0);
+    obj = PC_CAST(R_fn_800A6B60 *) ScrSystem_Get();
     obj->f18 = (s32) (obj->f18 & 0xF10F7FFF);
     SlgUnitStateBase_Kill(arg0);
 }
@@ -520,14 +580,14 @@ extern "C" void SlgUnitStateAtkCoop_ReleaseResource(SlgUnitStateAtkCoop *arg0) {
             {
                 DelObj *p228 = ((DelObj *)temp_r28->f228);
                 if (p228) {
-                    delete p228;
+                    SWV_VDELETE(p228);
                     temp_r28->f228 = 0;
                 }
             }
             {
                 DelObj4 *p234 = ((DelObj4 *)temp_r28->f234);
                 if (p234) {
-                    delete p234;
+                    SWV_VDELETE(p234);
                     temp_r28->f234 = 0;
                 }
             }
@@ -585,6 +645,11 @@ void SlgUnitStateAtkCoop_DeleteAbks(SlgUnitStateAtkCoop *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+/* PC: pc_xform only: the C++ switches inside this C function stay out of its body */
+#pragma cplusplus on
+extern "C" {
+#endif
 void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
     extern s32 lbl_8056FF6C;
     extern T_lbl_8056FF68 *gSlgFlag;
@@ -610,7 +675,11 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
     f32 fn_8018C6A8();
     void SlgUnitStateAtkCoop_DeleteAbks(SlgUnitStateAtkCoop *);
     void SlgUnit_PauseAbk(void *,s32);
+#ifdef TARGET_PC
+    void fn_801C0CC0(void *arg0);
+#else
     void fn_801C0CC0();
+#endif
     void SlgVibration_Request(void *,s32,f32); void SlgUnitSys_UnholdDamage(void *);
     f32 matBase[12], matEffect[12], matFinal[12], matAnim[12], matOffset[12];
     Variant b, a, d, c;
@@ -643,12 +712,12 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
     }
     switch ((u32)arg0->f60) {
     case 0:
-        v = SlgUnit_AddAbk(arg0->f4C, gSlgWork->f64->f70, 0xE, 0x28A0, 0);
+        v = PC_CAST(S801CBC9C *) SlgUnit_AddAbk(arg0->f4C, gSlgWork->f64->f70, 0xE, 0x28A0, 0);
         if (v) v->f10C = 2;
         if (!(arg0->f48 & 0x11))
             SlgSound_Play(GetUnk9C()->f48, 0x25, 0, 1, -1, 0.0f);
         arg0->f68 = 0.0f;
-        Actor_v19(((void *)arg0));
+        Actor_v19(PC_CAST(Obj80406E20V *)((void *)arg0));
         arg0->f60++;
     case 1:
         if (!SlgUnitStateAtkCoop_OpenUnitFile(arg0, 0)) break;
@@ -658,7 +727,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         if (!SlgUnitStateAtkCoop_LoadResource(arg0, 0)) break;
         if (arg0->f64) {
             LoaderDestroy191A08(arg0->f64);
-            arg0->f64 = NULL;
+            arg0->f64 = PC_CAST(struct SlgFile *) NULL;
         }
         arg0->f60++;
     case 3:
@@ -685,7 +754,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         if (!SlgUnitStateAtkCoop_LoadResource(arg0, 1)) break;
         if (arg0->f64) {
             LoaderDestroy191A08(arg0->f64);
-            arg0->f64 = NULL;
+            arg0->f64 = PC_CAST(struct SlgFile *) NULL;
         }
         arg0->f60++;
     case 6:
@@ -710,7 +779,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         if (!SlgUnitStateAtkCoop_LoadResource(arg0, 2)) break;
         if (arg0->f64) {
             LoaderDestroy191A08(arg0->f64);
-            arg0->f64 = NULL;
+            arg0->f64 = PC_CAST(struct SlgFile *) NULL;
         }
         arg0->f60++;
     case 9: {
@@ -719,7 +788,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         s32 kind9a, base9a, value9a, kind9b, base9b, value9b;
         arg0->f60 = 9;
         if (!(arg0->f4 & 4) && arg0->f68 >= 100.0f) {
-            v = SlgUnit_CreateAbkFromDesc(arg0->f4C, Actor_SubResource(arg0->f4C, 0x23), 0x28A1, 0);
+            v = PC_CAST(S801CBC9C *) SlgUnit_CreateAbkFromDesc(arg0->f4C, Actor_SubResource(arg0->f4C, 0x23), 0x28A1, 0);
             if (v) {
                 v->f10C = 2;
 #pragma cplusplus on
@@ -778,7 +847,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
             if (!lbl_8056FF6C) gSlgFlag->w[(s32)(value*16+5)]
 ++;
             }
-            LoaderSetState191A08(((void *)arg0),0x3A);
+            LoaderSetState191A08(PC_CAST(StateHolder *)((void *)arg0),0x3A);
         }
         if (arg0->f68 < 100.0f) break;
         if (!fn_8018C560(arg0, 2)) break;
@@ -793,7 +862,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         arg0->f60 = 10;
         if (!(arg0->f4 & 1) && arg0->f68 >= 90.0f) {
             mgr10 = arg0->f4C;
-            v = SlgUnit_CreateAbkFromDesc(arg0->f4C, Actor_SubResource(mgr10, 0x23), 0x28A1, 0);
+            v = PC_CAST(S801CBC9C *) SlgUnit_CreateAbkFromDesc(arg0->f4C, Actor_SubResource(mgr10, 0x23), 0x28A1, 0);
             if (v) {
                 v->f10C = 2;
 #pragma cplusplus on
@@ -813,7 +882,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         arg0->f60 = 11;
         if (!(arg0->f4 & 1) && arg0->f68 >= 140.0f) {
             mgr = arg0->f4C;
-            v = SlgUnit_CreateAbkFromDesc(arg0->f4C, Actor_SubResource(mgr, 0x23), 0x28A1, 0);
+            v = PC_CAST(S801CBC9C *) SlgUnit_CreateAbkFromDesc(arg0->f4C, Actor_SubResource(mgr, 0x23), 0x28A1, 0);
             if (v) {
                 v->f10C = 2;
 #pragma cplusplus on
@@ -848,7 +917,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
             } else if(arg0->f68>=150.0f) ready=1;
             if(ready) {
                 mgr=arg0->f4C;
-                v=SlgUnit_CreateAbkFromDesc(arg0->f4C,Actor_SubResource(mgr,0x23),0x28A1,0);
+                v=PC_CAST(S801CBC9C *) SlgUnit_CreateAbkFromDesc(arg0->f4C,Actor_SubResource(mgr,0x23),0x28A1,0);
                 if(v) {
                     v->f10C=2;
 #pragma cplusplus on
@@ -863,12 +932,12 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
             if(arg0->f68<115.0f) break;
         } else if(arg0->f68<165.0f) break;
         mgr=arg0->f4C;
-        ActorCommand951B4(((void *)mgr),0x3B);
+        ActorCommand951B4(PC_CAST(Obj80406E20V *)((void *)mgr),0x3B);
         SlgMain_StartFade(gSlgMain,1.0f,0.0f);
         SlgUnitStateAtkCoop_DeleteAbks(arg0);
         mgr=arg0->f4C;
         if(mgr->fA4&0x80000000) {
-            ActorCommand951B4(((void *)mgr),0x10);
+            ActorCommand951B4(PC_CAST(Obj80406E20V *)((void *)mgr),0x10);
             arg0->f78=1;
         }
         if(Actor_IsOne(arg0->f4C)) {
@@ -877,7 +946,11 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
             facing[1]=arg0->f4C->f438;
             facing[2]=arg0->f4C->f43C;
             {f32 t0=-facing[0];f32 t2=-facing[2];facing[0]=t0;facing[1]=0.0f;facing[2]=t2;}facing[3]=1.0f;
+#ifdef TARGET_PC
+            ((void (*)(void *, void *))HyVecToAnglesV)(&angles, facing); /* PC: explicit out pointer (i386 sret ABI differs) */
+#else
             angles=HyVecToAnglesV(facing);
+#endif
             IzMtx_Identity((s32)matBase);
             IzMtx_SetTrans((s32)matBase,&actor->fBC);
             IzMtx_CopyRotZYX((s32)matBase,(s32)matBase,angles.a,angles.b,angles.c);
@@ -899,19 +972,19 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
                     arg0->f94_a[i2]=(GnkTask *)p;
                     if(p) {
                         index=i2+(arg0->f74?3:0);
-                        if (!actor2->f21C) resource = NULL;
+                        if (!actor2->f21C) resource = PC_CAST(GnuMdlInfo_item *) NULL;
                         else {
                             GnuMdlInfo *table;
                             u32 slot;
                             slot = SlgUnit_RemapResId(actor2, 0x25);
                             table = actor2->f21C;
-                            if (slot >= table->f18->f8) entry = NULL;
+                            if (slot >= table->f18->f8) entry = PC_CAST(GnuMdlInfo_entry *) NULL;
                             else entry = &table->f1C[slot];
                             if (entry) {
-                                if ((u8)index >= entry->f8) resource = NULL;
+                                if ((u8)index >= entry->f8) resource = PC_CAST(GnuMdlInfo_item *) NULL;
                                 else resource = &entry->f0[(u8)index];
                             }
-                            else resource = NULL;
+                            else resource = PC_CAST(GnuMdlInfo_item *) NULL;
                         }
                         HyObject_SetModel(arg0->f94_a[i2],resource->f0);
                         HyObject_SetMotion(arg0->f94_a[i2],resource->f4);
@@ -923,13 +996,17 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         if(Actor_IsOne(arg0->f4C)) {
             index=(gSlgWork->f2F74==0)?1:2;
             mgr3=arg0->f4C;
-            resource=Actor_PartRes(mgr3,0x25,(u8)index);
-            effect=SlgUnit_CreateAbkFromDesc(arg0->f4C,resource,0x28A3,1);
+            resource=PC_CAST(GnuMdlInfo_item *) Actor_PartRes(mgr3,0x25,(u8)index);
+            effect=PC_CAST(S801CBC9C *) SlgUnit_CreateAbkFromDesc(arg0->f4C,resource,0x28A3,1);
             if(effect) {
                 actor3=arg0->f4C;linked=actor3->f46C_p;
                 if(linked){SlgUnit_UpdateTransform(linked);transform=linked->f150;}
                 else {SlgUnit_UpdateTransform(actor3);transform=actor3->f150;}
+#ifdef TARGET_PC
+                {f32 h=fn_8018C6A8(); /* PC: callee takes no args */
+#else
                 {f32 h=fn_8018C6A8(arg0);
+#endif
                 offset1.i[0]=0;offset1.i[1]=0;offset1.i[2]=0;offset1.i[3]=0;offset1.f[1]=h;}
                 IzMtx_CopyTranslate(matEffect,transform,offset1.f);
                 IzMtx_Copy(effect->f114,(s32)matEffect);
@@ -943,7 +1020,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         } else if(!(arg0->f48&0x11))
             SlgSound_Play(GetUnk9C()->f48,0x27,0,1,-1,0.0f);
         mgr4=arg0->f4C;
-        effect2=SlgUnit_CreateAbkFromDesc(arg0->f4C,Actor_SubResource(mgr4,0x25),0x28A3,0); effect2 = (S801CBC9C *)((u8 *)(u32)effect2); /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
+        effect2=PC_CAST(S801CBC9C *) SlgUnit_CreateAbkFromDesc(arg0->f4C,Actor_SubResource(mgr4,0x25),0x28A3,0); effect2 = (S801CBC9C *)((u8 *)(u32)effect2); /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
         p=(void*)(gSlgMain ? gSlgMain->fB4 : 0);
         ready2=gSlgWork->f2F74==0;
         if(p && gSlgVibration) SlgVibration_Request((void*)gSlgVibration,0x5E,30.0f);
@@ -952,7 +1029,11 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
             if(linked4){SlgUnit_UpdateTransform(linked4);transform4=linked4->f150;}
 
             else {SlgUnit_UpdateTransform(actor4);transform4=actor4->f150;}
+#ifdef TARGET_PC
+            {f32 h=fn_8018C6A8(); /* PC: callee takes no args */
+#else
             {f32 h=fn_8018C6A8(arg0);
+#endif
             offset2.i[0]=0;offset2.i[1]=0;offset2.i[2]=0;offset2.i[3]=0;offset2.f[1]=h;}
             IzMtx_CopyTranslate(matFinal,transform4,offset2.f);
             IzMtx_Copy(effect2->f114,(s32)matFinal);
@@ -982,7 +1063,11 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
                     p=gSlgWork->fBB4;linked=p->f46C;
                     if(linked){SlgUnit_UpdateTransform(linked);transform=linked->f150;}
                     else{SlgUnit_UpdateTransform(p);transform=p->f150;}
+#ifdef TARGET_PC
+                    {f32 h=fn_8018C6A8(); /* PC: callee takes no args */
+#else
                     {f32 h=fn_8018C6A8(arg0);
+#endif
                     offset3.i[0]=0;offset3.i[1]=0;offset3.i[2]=0;offset3.i[3]=0;offset3.f[1]=h;}
                     IzMtx_CopyTranslate(matOffset,transform,offset3.f);
                     IzMtx_Concat((s32)matAnim,(s32)matOffset,matAnim);
@@ -1025,9 +1110,17 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
     }
     }
 }
+#ifdef TARGET_PC
+}
+#pragma cplusplus reset
+#endif
 
 void SlgUnitStateAtkCoop_Phase3Pre(void *arg0) {
+#ifdef TARGET_PC
+ SlgUnitStateBase_Phase3Pre((s32)arg0);
+#else
  SlgUnitStateBase_Phase3Pre(arg0);
+#endif
  if (arg0) return;
 }
 
@@ -1098,7 +1191,7 @@ pos=*(struct Quat*)&world->fBB4->fBC;
 
 scale=0.04f;
 for(i=0;i<count;list++,i++) {
-actor=*list;
+actor=PC_CAST(S801A67E0 *) *list;
 distance=scale*IzVecDistance(&pos,&actor->fBC)+base;
 SlgUnitSys_AddDamage(obj,arg0->f4C->f90,actor->f90,1,1,distance,fn_801AFD10(obj,arg0->f4C,actor,5,0,1),0.0f);
 }
@@ -1111,7 +1204,11 @@ s32 SlgUnitStateAtkCoop_OpenUnitFile(SlgUnitStateAtkCoop *arg0, s32 arg1) {
     void *GnkTask_New(s32);
     void *SlgFile_ctor(void *, void *, const char *, s32);
     void SlgFile_Read(void *, s32, s32);
+#ifdef TARGET_PC
+    s32 SlgMakeUnitResPath(Arg801CD344, s32);
+#else
     s32 SlgMakeUnitResPath();
+#endif
     extern const char lbl_803C2210[];
     s32 temp_r31;
     void *var_r3;
@@ -1121,7 +1218,7 @@ s32 SlgUnitStateAtkCoop_OpenUnitFile(SlgUnitStateAtkCoop *arg0, s32 arg1) {
     if (var_r3 != NULL) {
         var_r3 = SlgFile_ctor(var_r3, arg0, lbl_803C2210, temp_r31);
     }
-    arg0->f64 = var_r3;
+    arg0->f64 = PC_CAST(struct SlgFile *) var_r3;
     if (var_r3 == NULL) {
         return 0;
     }
@@ -1302,7 +1399,11 @@ void SlgUnit_PauseAbk(void *arg0, s32 arg1);
 
 void fn_801C04AC(void *arg0, s32 arg1, s32 arg2);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateBase_ctor();
+#endif
 
 void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
@@ -1312,7 +1413,11 @@ void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
 void * fn_8019F630(void *arg0, s32 arg1);
 
+#ifdef TARGET_PC
+extern const char SlgSoundStrings[];
+#else
 const char SlgSoundStrings[];
+#endif
 
 s32 SlgGetCooperationId(s32 arg0, s32 arg1);
 

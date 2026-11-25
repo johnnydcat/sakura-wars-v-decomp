@@ -25,7 +25,11 @@ typedef struct {
     u32 func;
 } Ptmf801D406C_data;
 struct PmfClass_Ptmf801D406C;
+#ifdef TARGET_PC
+typedef swv_ptmf Ptmf801D406C; /* {0, -1, fn}: a pointer to member function */
+#else
 typedef void (PmfClass_Ptmf801D406C::*Ptmf801D406C)(); /* {0, -1, fn}: a pointer to member function */
+#endif
 typedef struct Entry801D406C {
     s32 id;
     const char *name;
@@ -126,7 +130,7 @@ typedef struct T_AdvCameraPicture_CmdRestore_obj {
     ScriptWord f88;
 } T_AdvCameraPicture_CmdRestore_obj;
 
-#define BSWAP32(x) ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define BSWAP32(x) SWV_SWAP32(x, ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 extern const s32 AdvCameraPictureSlotCount[3];
 
@@ -135,13 +139,35 @@ struct ObjBase {
 };
 
 struct DelObjAt0 {
+#ifdef TARGET_PC
+    void *swv_vt_DelObjAt0; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObjAt0, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObjAt0();
+#endif
 };
 struct ScriptMgr : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_ScriptMgr; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_ScriptMgr, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_ScriptMgr, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_ScriptMgr, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_ScriptMgr, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_ScriptMgr, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_ScriptMgr, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_ScriptMgr, 0x20, void (*)(void *))((void *)this); }
+    void v07() { return SWV_VFN(swv_vt_ScriptMgr, 0x24, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_ScriptMgr, 0x28, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_ScriptMgr, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_ScriptMgr, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_ScriptMgr, 0x34, void (*)(void *))((void *)this); }
+    void v12(void *a0, const char *a1) { return SWV_VFN(swv_vt_ScriptMgr, 0x38, void (*)(void *, void *, const char *))((void *)this, a0, a1); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(void *, const char *);
+#endif
 };
 s32 *AdvCameraPicture_GetSlot(void *, u32, s32);
 void AdvCameraPicture_ClearPhoto(void *, s32, s32);
@@ -149,7 +175,7 @@ void AdvCameraPicture_EndCapture(AdvCameraPicture *);
 void GnkTagErrorf(void *, const char *, ...);
 u8 *SysReservedGetAddr(s32);
 extern const Str803C4F40 lbl_803C4F40;
-extern const s32 AdvCameraPictureSlotBase[];
+extern SWV_DATA_CONST s32 AdvCameraPictureSlotBase[];
 extern s32 lbl_8056FDF0;
 
 s32 MrsRender_Render(void);
@@ -217,7 +243,7 @@ void AdvCameraPicture_Release(AdvCameraPicture *arg0) {
 
     owned = ((GnkTaskV *)arg0->f94);
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->f94 = (s32)NULL;
     }
     for (i = 0; i < 8; i++) {
@@ -242,7 +268,7 @@ void AdvCameraPicture_SetPhoto(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
 
     AdvCameraPicture_ClearPhoto(arg0, arg1, arg2);
     if (arg3 != NULL) {
-        if (arg3[0] != 0x4748534C) {
+        if (arg3[0] != SWV_FOURCC(0x4748534C)) {
             GnkTagErrorf(arg0, lbl_803C4F40.s0);
             return;
         }
@@ -341,7 +367,11 @@ HyDrawTexStripProj(v,4,1);
 
 void fn_801D2CA8(void *arg0,void * __restrict arg1,f32 width,f32 height,f32 spread) {
 void HyDrawTexStripProj(Vert*,s32,s32);
+#ifdef TARGET_PC
+u32 __cvt_fp2unsigned(f64);void HyDrawTexStripProjEx(Vert*,s32,s32,s32);
+#else
 u32 __cvt_fp2unsigned(f32);void HyDrawTexStripProjEx(Vert*,s32,s32,s32);
+#endif
 void HyEnv_PushAttr(s32);void HyEnv_CommitAttr(s32);void HyEnv_PopAttr(s32);
 extern s32 gHyCurrentEnv;
 Vert vertices[64];Vert *v=vertices;S80362BB0 *mgr;u8 *state;s32 count,x,y; T_AdvCameraPicture_CmdCapture_rect *obj1 = (T_AdvCameraPicture_CmdCapture_rect *)arg1;
@@ -471,9 +501,9 @@ s32 AdvCameraPicture_SaveFilm(void *arg0, T_AdvCameraPicture_SaveFilm_arg1 *arg1
     count=0;
     for(arg3=0;arg3<n;arg3++) if(AdvCameraPicture_GetPhoto(arg0,arg2,arg3)) count++;
 
-    arg1->f0=0x41504943;
+    arg1->f0= SWV_FOURCC(0x41504943);
     
-    arg1->f8=0x10000000;
+    arg1->f8=SWV_FOURCC(0x10000000);
     arg1->fE=0;
     arg1->fC=0;
     table=(T_AdvCameraPicture_LoadFilm_table *)((u8 *)arg1+BSWAP32(arg1->f8));
@@ -515,7 +545,7 @@ s32 AdvCameraPicture_LoadFilm(void *arg0, T_AdvCameraPicture_LoadFilm_arg1 *arg1
  u32 a,b;
  T_AdvCameraPicture_LoadFilm_table *table;
  AdvCameraPicture_ReleasePhoto(arg0,arg2,-1);
- if(arg1->f0!=0x41504943) return 0;
+ if(arg1->f0!=SWV_FOURCC(0x41504943)) return 0;
  table=(T_AdvCameraPicture_LoadFilm_table *)((u8 *)arg1+BSWAP32(arg1->f8));
  p=(IzHslFile *)((u8 *)table+table->f0);
  i=0;
@@ -672,9 +702,15 @@ void AdvCameraPicture_CmdCapture(S801D3A10 *arg0) {
     void IzHslElement_SetAttr(void *, const char *, void *);
     void *IzStringRep_Create(void *, const char *, s32, s32);
     void IzHslWriter_Build(s32 **, void *, s32, s32);
+#ifdef TARGET_PC
+    s32 HyEnv_GetMatrix(s32);
+    void HyEnv_CommitAttr(s32);
+    void IzMtx_Identity(void *);
+#else
     void HyEnv_GetMatrix(s32);
     void HyEnv_CommitAttr(s32);
     void IzMtx_Identity(void);
+#endif
     void OSSleepTicks(s64);
     void fn_801D2CA8(void *, void *, f32, f32, f32);
     s32 strlen(const char *);
@@ -768,7 +804,7 @@ void AdvCameraPicture_CmdCapture(S801D3A10 *arg0) {
             }
             mgr->v12(str, lbl_803C4F40.s7F);
             IzHslWriter_Build(data, obj, 0, 0x40000);
-            delete (DelObjAt0 *)obj;
+            SWV_VDELETE((DelObjAt0 *)obj);
             AdvCameraPicture_SetPhoto(arg0, 0, idx, data[0]);
             GnkDeleteArray(data[0]);
         }
@@ -784,15 +820,19 @@ void AdvCameraPicture_CmdCapture(S801D3A10 *arg0) {
         break;
     case 4:
         if (arg0->f94 != NULL) {
-            delete ((GnkTaskV *)arg0->f94);
+            SWV_VDELETE(((GnkTaskV *)arg0->f94));
             arg0->f94 = 0;
         }
         ctx->f4 = (ctx->f4 | 0x2000) & ~0x4000;
         GnkEnvPush();
         ctx->f4 &= ~0x40;
         gHyCurrentEnv = ctx->fAC;
+#ifdef TARGET_PC
+        IzMtx_Identity((void *)HyEnv_GetMatrix(gHyCurrentEnv)); /* PC: r3 = the HyEnv_GetMatrix result */
+#else
         HyEnv_GetMatrix(gHyCurrentEnv);
         IzMtx_Identity();
+#endif
         m = (S80362BB0 *)gHyCurrentEnv;
         HyEnv_CommitAttr((s32)m);
         zero = 0;
@@ -829,7 +869,11 @@ void AdvCameraPicture_CmdCapture(S801D3A10 *arg0) {
         }
         r = (GnkTaskV *)GnkNew(0x48);
         if (r != NULL) {
+#ifdef TARGET_PC
+            r = (GnkTaskV *)HyTexture_ctor2(r, (void **)&sp10, 1);
+#else
             r = (GnkTaskV *)HyTexture_ctor2(r, &(void *)sp10, 1);
+#endif
         }
         arg0->f98[idx] = r;
         while (!HyTexture_IsReady(arg0->f98[idx])) {
@@ -837,7 +881,7 @@ void AdvCameraPicture_CmdCapture(S801D3A10 *arg0) {
         }
         sp10->m803ABC68();
         if (arg0->f94 != NULL) {
-            delete ((GnkTaskV *)arg0->f94);
+            SWV_VDELETE(((GnkTaskV *)arg0->f94));
             arg0->f94 = 0;
         }
         ctx->f4 = ((ctx->f4 & ~0x2000) | 0x4000) & ~0x40;
@@ -917,6 +961,6 @@ extern const Str803C4F40 lbl_803C4F40 = {
     "Render not Prepared"
 };
 
-__declspec(section ".data") const s32 AdvCameraPictureSlotBase[4] = {0}; /* read-only to this file */
+__declspec(section ".data") SWV_DATA_CONST s32 AdvCameraPictureSlotBase[4] = {0}; /* read-only to this file */
 
 } /* extern "C" */

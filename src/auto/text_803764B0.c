@@ -45,7 +45,7 @@ u32 raw;
 sprintf(buf,lbl_803D9FB8+2,0);
 IzOutput((s32)(buf+strlen((s32)buf)-9));
 raw=*arg0;
-IzFormatTag(buf,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
+IzFormatTag(buf,SWV_SWAP32(raw, ((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000))));
 IzOutput((s32)buf);
 __builtin_va_info(&ap);
 vsprintf(buf,fmt,ap);
@@ -66,7 +66,7 @@ u32 v;
 sprintf(buf,lbl_803D9FB8+2,0);
 IzOutput((s32)(buf+strlen((s32)buf)-9));
 v=*arg0;
-IzFormatTag(buf,__rlwimi((v>>8)&0xff00,v,8,24,31)|__rlwimi((v<<8)&0xff0000,v,24,0,7));
+IzFormatTag(buf,SWV_SWAP32(v, __rlwimi((v>>8)&0xff00,v,8,24,31)|__rlwimi((v<<8)&0xff0000,v,24,0,7)));
 IzOutput((s32)buf);
 IzGetErrorCodeText(buf,arg1);
 IzOutput((s32)buf);
@@ -90,7 +90,7 @@ M2C_UNK IzPof0Relocate(void *arg0, void *arg1, s32 arg2) {
     v = *(u32 *)arg1;
     p = (u8 *)arg1 + 4;
     offset = 0;
-    remaining = ((v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24)) - 4;
+    remaining = SWV_SWAP32(v, ((v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24))) - 4;
     while (remaining != 0 && (c = *p) != 0) {
         switch (c & 0xC0) {
         case 0x40:
@@ -113,7 +113,7 @@ M2C_UNK IzPof0Relocate(void *arg0, void *arg1, s32 arg2) {
         }
         offset += delta << 2;
         v = *(u32 *)((u8 *)arg0 + offset);
-        v = (v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24);
+        v = SWV_SWAP32(v, (v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24));
         if (arg2 != 0) {
             *(u32 *)((u8 *)arg0 + offset) = v + (u32)arg0;
         } else {

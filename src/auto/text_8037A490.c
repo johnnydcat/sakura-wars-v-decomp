@@ -17,7 +17,11 @@ extern void *gIzAfsPartitionList;
 
 #pragma cplusplus on
 class StreamTarget;
+#ifdef TARGET_PC
+typedef swv_ptmf StreamMethod;
+#else
 typedef s32 (StreamTarget::*StreamMethod)();
+#endif
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
 
@@ -73,7 +77,11 @@ Cmd12 IzFileBase_DoLoadSync_pmfGetSizeSync = {0, 0x34, 0x10};
 Cmd12 IzFileBase_DoLoadSync_pmfSeekSync = {0, 0x40, 0x10};
 Cmd12 IzFileBase_DoLoadSync_pmfReadSync = {0, 0x38, 0x10};
 
+#ifdef TARGET_PC
+extern u8 HyTexCapture_vtbl[];
+#else
 u8 HyTexCapture_vtbl[];
+#endif
 
 void *IzMalloc(s32,s32);
 M2C_UNK IzHeap_Alloc(s32,s32,s32);
@@ -89,7 +97,11 @@ typedef struct StreamMsgs8037A490 {
 void *IzFileBase_ctor(IzFileBase *arg0, s32 arg1, s32 arg2) {
 extern void * IzFileBase_vtbl[]; extern const StreamMsgs8037A490 lbl_803DA160;
 void *IzFileServer_Get(void);
+#ifdef TARGET_PC
+s32 IzFileServer_ResolvePath(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+#else
 s32 IzFileServer_ResolvePath();
+#endif
 void IzFileServer_AddFile(void*,void*);
 M2C_UNK IzWarning(void*,...);
 void *ctx; s32 result;
@@ -114,7 +126,7 @@ IzWarning((u8 *)lbl_803DA160.noServer);
 arg0->f4|=0x40000000;
 return arg0;
 }
-result=IzFileServer_ResolvePath(ctx,(s32)&arg0->f20,arg1,arg2);
+result=IzFileServer_ResolvePath(PC_CAST(s32) ctx,(s32)&arg0->f20,arg1,arg2);
 arg0->f2C=result;
 if(result==-1) {
 arg0->f4|=0x40000000;
@@ -165,17 +177,17 @@ s32 IzFileBase_PushRequest(void *arg0, Cmd12 *arg1, s32 arg2, s32 arg3, s32 arg4
     M2C_UNK IzWarning(void *, ...);
     void *IzMalloc(s32, s32);
     extern const StreamMsgs8037A490 lbl_803DA160;
-    IzFileBase *self = arg0;
+    IzFileBase *self = PC_CAST(IzFileBase *) arg0;
     StreamCmd **link;
 
     for (link = &self->f34; *link != NULL; link = &(*link)->next) {
     }
-    *link = IzMalloc(0x20, 0);
+    *link = PC_CAST(StreamCmd *) IzMalloc(0x20, 0);
     if (*link == NULL) {
         IzWarning((u8 *)lbl_803DA160.allocFail);
         return 0;
     }
-    (*link)->next = NULL;
+    (*link)->next = PC_CAST(StreamCmd *) NULL;
     (*link)->head = *arg1;
     (*link)->fC = arg2;
     (*link)->f10 = arg3;
@@ -243,7 +255,11 @@ arg0->f4|=0x80000000;
 run:
 arg0->f14_h=2;
 depth=arg0->f5C;
+#ifdef TARGET_PC
+if (!swv_pmf<s32()>::call(obj, obj->method)) {
+#else
 if (!(obj->*obj->method)()) {
+#endif
 if(depth!=arg0->f5C) goto run;
 goto done;
 }
@@ -267,7 +283,7 @@ done: return 1;
 #pragma cplusplus reset
 
 s32 IzFileBase_CallOp(void *arg0,StreamCmdHead *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    IzFileBase *s = arg0;
+    IzFileBase *s = PC_CAST(IzFileBase *) arg0;
     IzFileBaseFrame *top;
 
     if (s->f5C >= 1) {
@@ -292,10 +308,18 @@ s32 IzFileBase_CallOp(void *arg0,StreamCmdHead *arg1, s32 arg2, s32 arg3, s32 ar
 }
 
 s32 IzFileBase_Fail(IzFileBase *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 IzFileBase_ClearRequests(void *);
+#else
     M2C_UNK IzFileBase_ClearRequests();
+#endif
     arg0->f8 = arg1;
     arg0->f4 |= 0x40000000;
+#ifdef TARGET_PC
+    IzFileBase_ClearRequests(arg0); /* PC: r3 still holds arg0 */
+#else
     IzFileBase_ClearRequests();
+#endif
     arg0->f5C = 0;
     return 1;
 }
@@ -512,7 +536,7 @@ two:
  obj=arg0->f24_p;
  arg0->f38=2;
  if(obj) {IzFree((s32)obj,0); arg0->f24= 0;}
- obj=IzMalloc(arg0->f54+0x44,0);
+ obj=PC_CAST(Obj804393A0_f24 *) IzMalloc(arg0->f54+0x44,0);
  arg0->f24_p=obj;
  if(!obj) {IzWarning((u8 *)lbl_803DA160.bufAlloc); return IzFileBase_Fail(arg0,4);}
  obj->f0=arg0->f28;

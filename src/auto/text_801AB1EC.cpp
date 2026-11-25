@@ -230,16 +230,32 @@ struct ObjBase4 {
 };
 
 struct DelObj4 : ObjBase4 {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 struct TrackObj {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_TrackObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_TrackObj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+    void v01() { return SWV_VFN(swv_vt_TrackObj, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_TrackObj, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_TrackObj, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_TrackObj, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_TrackObj, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_TrackObj, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual ~TrackObj();
     virtual void v01(); virtual void v02();
     virtual void v03(s32 arg0, s32 arg1);
     virtual void v04(); virtual void v05();
     virtual void v06(s32 arg);
+#endif
 };
 
 M2C_UNK GnkPrintf(const char *, ...);
@@ -372,7 +388,7 @@ void SlgUnitCursorBase_Kill(T_fn_801AB3E8_arg0 *arg0) {
     GnkPrintf(SlgUnitCursorBaseStrings.s26);
     owned = arg0->fD0;
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->fD0 = (DelObj4 *)NULL;
     }
     a = arg0->f4 | 0x08000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
@@ -522,7 +538,7 @@ void SlgUnitCursorBase_StartTrunk(SlgUnitCursorBase *arg0, s32 arg1, s32 arg2, s
     }
     obj = arg0->fD0;
     if (obj) {
-        delete (DelObj4 *)obj;
+        SWV_VDELETE((DelObj4 *)obj);
         arg0->fD0 = 0;
     }
     obj = (AbkPlayer *)AbkNew(0xD0);
@@ -549,7 +565,7 @@ void SlgUnitCursorBase_StartTrunk(SlgUnitCursorBase *arg0, s32 arg1, s32 arg2, s
         if (!data) {
             obj = arg0->fD0;
             if (obj) {
-                delete (DelObj4 *)obj;
+                SWV_VDELETE((DelObj4 *)obj);
                 arg0->fD0 = 0;
             }
             return;
@@ -831,8 +847,12 @@ s32 fn_801AC0AC(SlgUnitCursorBase *arg0,T_fn_801AC0AC_arg1 *arg1) {
         IzVec_Scale(&v8, &v8, 0.5f);
         v8.f.y = 0.0f;
         ctx.pos.y = 0.0f;
+#ifdef TARGET_PC
+        d = IzFAbs(IzVecDistance(&ctx, &v8)) / (2.0f * base->f6C); /* PC: f1 = IzVecDistance result per asm */
+#else
         IzVecDistance(&ctx, &v8);
         d = ((f32 (*)()) IzFAbs)() / (2.0f * base->f6C);
+#endif
         if (d > 1.0f) {
             d = 1.0f;
         }
@@ -963,7 +983,11 @@ void fn_801AC474(void *arg0, struct V4 *arg1, T_lbl_8056FFBC_f68 *arg2) {
         q.z = arg2->f2A4;
         q.w = arg2->f2A8;
     } else {
+#ifdef TARGET_PC
+        ((void (*)(void *, void *)) IzVec_Copy)(&q, arg1); /* PC: r4 = arg1 per asm */
+#else
         IzVec_Copy(&q);
+#endif
     }
     temp_r31 = GnkEnvGet(1)->f24;
     IzVec_Sub(&v, (s32) &q, (s32)&temp_r31->fC0);
@@ -1076,7 +1100,11 @@ void SlgUnitCursorBase_Procedure_thunk(s32 arg0, s32 arg1) {
 
 M2C_UNK AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
 
+#ifdef TARGET_PC
+extern const u8 lbl_803C3208[288] = { 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 128, 63, 0, 0, 128, 63, 11, 0, 0, 0, 1, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 128, 63, 0, 0, 128, 63, 3, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 255, 255, 255, 255, 0, 0, 128, 63, 0, 0, 128, 63, 10, 0, 0, 0, 3, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 128, 63, 0, 0, 128, 63, 10, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 128, 63, 0, 0, 128, 63, 11, 0, 0, 0, 5, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 128, 63, 0, 0, 128, 63, 11, 0, 0, 0, 6, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 128, 63, 205, 204, 76, 63, 6, 0, 0, 0, 7, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 128, 63, 0, 0, 128, 63, 7, 0, 0, 0, 8, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 2, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 63, 10, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 lbl_803C3208[288] = { 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 11, 0, 0, 0, 1, 255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 3, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 2, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 10, 0, 0, 0, 3, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 10, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 2, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 11, 0, 0, 0, 5, 0, 0, 0, 2, 0, 0, 0, 2, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 11, 0, 0, 0, 6, 0, 0, 0, 1, 0, 0, 0, 3, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 76, 204, 205, 0, 0, 0, 6, 0, 0, 0, 7, 255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 7, 0, 0, 0, 8, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 2, 63, 128, 0, 0, 63, 0, 0, 0, 0, 0, 0, 10 };
+#endif
 extern const Str803C3328 SlgUnitCursorBaseStrings = {
     "[SLG][SlgUnitCursorBase] Initialized.",
     "[SLG][SlgUnitCursorBase] Released.",

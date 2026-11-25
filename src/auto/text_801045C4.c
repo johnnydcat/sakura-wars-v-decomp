@@ -133,7 +133,11 @@ M2C_UNK SlgUnitIwaCanStateLockon_dtor(SlgUnitStateBase *arg0, s32 arg1);
 M2C_UNK SlgUnitIwaCanStateAtkNormal_dtor(SlgUnitStateBase *arg0, s32 arg1);
 s32 SlgUnitIwaCanStateDestroy_dtor(SlgUnitIwaCanStateDestroy *arg0, s32 arg1);
 void SlgUnitIwaCan_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+M2C_UNK SlgUnitIwaCan_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitIwaCan_OnMessageThunk(s32 arg0);
+#endif
 void SlgUnitIwaCanStateLockon_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitIwaCanStateAtkNormal_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitIwaCanStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1);
@@ -215,7 +219,12 @@ typedef struct { f32 x, y, z, w; } UnkVec4_1045;
 
 void *GnkTask_New(s32);
 
+#ifdef TARGET_PC
+struct Obj80406E20_f240;
+void *SlgUnit_ctor(void *a, s32, s32, s32, struct Obj80406E20_f240 *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 s32 SlgDirToYaw(f32 *arg0) {
     M2C_UNK IzVec_Cross(f32 *, f32 *, f32 *);
@@ -244,9 +253,21 @@ s32 SlgDirToYaw(f32 *arg0) {
 
 /* T_fn_801046A4_arg0: what arg0 of SlgUnitIwaCan_ctor points to */
 typedef struct T_fn_801046A4_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_801046A4_arg0;
+#ifdef TARGET_PC
+void *SlgUnitIwaCan_ctor(T_fn_801046A4_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, struct Obj80406E20_f240 *arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+#else
 void *SlgUnitIwaCan_ctor(T_fn_801046A4_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnit_ctor(void *a, s32, s32, s32, struct Obj80406E20_f240 *);
+#else
     M2C_UNK SlgUnit_ctor();
+#endif
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitIwaCan_vtbl);
     arg0->f34 = &SlgUnitIwaCan_vtbl[14];
     return arg0;
@@ -322,8 +343,13 @@ M2C_UNK SlgUnitIwaCan_OnMessage(SlgUnitIwaCan *arg0, s32 arg1) {
 
 void * SlgUnitIwaCanStateLockon_ctor(SlgUnitIwaCanStateLockon *arg0, SlgUnitIwaCan *arg1, s32 arg2, s32 arg3, s32 arg4);
 void *SlgUnitIwaCanStateLockon_ctor(SlgUnitIwaCanStateLockon *arg0, SlgUnitIwaCan *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateLockon_ctor(void *, void *, s32, s32, s32);
+    SlgUnitStateLockon_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through per asm */
+#else
     M2C_UNK SlgUnitStateLockon_ctor();
     SlgUnitStateLockon_ctor();
+#endif
     arg0->f10 = SlgUnitIwaCanStateLockon_vtbl;
     arg0->f34 = &SlgUnitIwaCanStateLockon_vtbl[14];
     return arg0;
@@ -334,7 +360,11 @@ void *SlgUnitIwaCanStateLockon_ctor(SlgUnitIwaCanStateLockon *arg0, SlgUnitIwaCa
 
 void SlgUnitIwaCanStateLockon_Phase2Pre(SlgUnitIwaCanStateLockon *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateLockon_Phase2Pre(void *);
+#else
     M2C_UNK SlgUnitStateLockon_Phase2Pre();
+#endif
     M2C_UNK IzVec_Sub(void *, void *, void *);
     M2C_UNK IzVec_Normalize(void *, void *);
     s32 SlgDirToYaw(f32 *);
@@ -343,7 +373,11 @@ void SlgUnitIwaCanStateLockon_Phase2Pre(SlgUnitIwaCanStateLockon *arg0) {
     Obj803FAA60_f4C_f46C *q;
     Obj803FAA60_f4C_f46C *r;
 
+#ifdef TARGET_PC
+    SlgUnitStateLockon_Phase2Pre(arg0); /* PC: r3 = arg0 per asm */
+#else
     SlgUnitStateLockon_Phase2Pre();
+#endif
     q = gSlgWork->fBB4;
     r = arg0->f4C->f46C;
     if (q == 0 || r == 0) {
@@ -373,8 +407,13 @@ void SlgUnitIwaCanStateLockon_Phase2Pre(SlgUnitIwaCanStateLockon *arg0) {
 
 void * SlgUnitIwaCanStateAtkNormal_ctor(SlgUnitIwaCanStateAtkNormal *arg0, SlgUnitIwaCan *arg1, s32 arg2, s32 arg3, s32 arg4);
 void *SlgUnitIwaCanStateAtkNormal_ctor(SlgUnitIwaCanStateAtkNormal *arg0, SlgUnitIwaCan *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, void *, s32, s32, s32);
+    SlgUnitStateAtkNormal_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through per asm */
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor();
     SlgUnitStateAtkNormal_ctor();
+#endif
     arg0->f10 = SlgUnitIwaCanStateAtkNormal_vtbl;
     arg0->f34 = &SlgUnitIwaCanStateAtkNormal_vtbl[14];
     return arg0;
@@ -403,12 +442,20 @@ void SlgUnitIwaCanStateAtkNormal_OnMessage(SlgUnitIwaCanStateAtkNormal *arg0, s3
 
 void * SlgUnitIwaCanStateDestroy_ctor(SlgUnitIwaCanStateDestroy *arg0, SlgUnitIwaCan *arg1, s32 arg2, s32 arg3, s32 arg4);
 void *SlgUnitIwaCanStateDestroy_ctor(SlgUnitIwaCanStateDestroy *arg0, SlgUnitIwaCan *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDestroy_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor(void *);
+#endif
 
     f32 v;
     u8 *p;
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through */
+#else
     SlgUnitStateDestroy_ctor(arg0);
+#endif
     p = ((u8 *)SlgUnitIwaCanStateDestroy_vtbl);
     v = lbl_80572624;
     arg0->f10 = p;
@@ -519,9 +566,21 @@ void SlgUnitIwaCan_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitIwaCan_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitIwaCan_OnMessageThunk(s32 arg0, s32 arg1) { /* PC: thunk forwards arg1 and the result */
+#else
 void SlgUnitIwaCan_OnMessageThunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitIwaCan_OnMessage(SlgUnitIwaCan *, s32);
+#else
     M2C_UNK SlgUnitIwaCan_OnMessage();
+#endif
+#ifdef TARGET_PC
+    return SlgUnitIwaCan_OnMessage((SlgUnitIwaCan *)(arg0 - offsetof(SlgUnit, f34)), arg1);
+#else
     SlgUnitIwaCan_OnMessage(arg0 - offsetof(SlgUnit, f34));
+#endif
 }
 
 void SlgUnitIwaCanStateLockon_dtorThunk(s32 arg0, s32 arg1) {
@@ -544,7 +603,11 @@ void SlgUnitIwaCanStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitIwaCanStateDestroy_dtor((SlgUnitIwaCanStateDestroy *)(arg0 - offsetof(SlgUnitIwaCanStateDestroy, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitKusakage_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitKusakage_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitKusakage_ctor();
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -553,6 +616,9 @@ void SlgUnitKusakage_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitKusakage_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitKusakage_ctor(void *arg0);

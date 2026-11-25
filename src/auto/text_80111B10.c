@@ -67,7 +67,11 @@ s32 SlgUnitTn2TailStateAtkNormal_dtor(SlgUnitTn2TailStateAtkNormal *arg0, s32 ar
 void SlgUnitTn2Tail_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitTn2TailStateLockon_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitTn2TailStateAtkNormal_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitTn2TailStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitTn2TailStateAtkNormal_OnMessageThunk(s32 arg0);
+#endif
 M2C_UNK SlgUnitStateAtkNormal_Kill();
 M2C_UNK SlgUnitStateAtkNormal_Slot4C(void *);
 M2C_UNK SlgUnit_SlotB0(void *);
@@ -152,15 +156,31 @@ M2C_UNK SlgUnit_Kill(s32);
 
 M2C_UNK SlgUnit_DeleteAbk(s32, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
 
 /* T_fn_80111B10_arg0: what arg0 of SlgUnitTn2Tail_ctor points to */
 typedef struct T_fn_80111B10_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_80111B10_arg0;
+#ifdef TARGET_PC
+void *SlgUnitTn2Tail_ctor(T_fn_80111B10_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+#else
 void *SlgUnitTn2Tail_ctor(T_fn_80111B10_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor();
+#endif
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnit_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitTn2Tail_vtbl);
     arg0->f34 = ((u8 *)SlgUnitTn2Tail_vtbl) + 0x38;
     return arg0;
@@ -257,14 +277,30 @@ s32 SlgUnitTn2Tail_SlotB4(void *arg0, T_fn_80111D70_arg1 *arg1) {
     s32 SlgUnit_SlotB4();
 
     if (arg1->f454 == 1) {
+#ifdef TARGET_PC
+        return SlgUnit_SlotB4(arg0, arg1); /* PC: r3/r4 passed through */
+#else
         return SlgUnit_SlotB4();
+#endif
     }
     return 0;
 }
 
+#ifdef TARGET_PC
+void * SlgUnitTn2TailStateLockon_ctor(SlgUnitTn2TailStateLockon *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
 void * SlgUnitTn2TailStateLockon_ctor(SlgUnitTn2TailStateLockon *arg0);
+#endif
+#ifdef TARGET_PC
+void *SlgUnitTn2TailStateLockon_ctor(SlgUnitTn2TailStateLockon *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitTn2TailStateLockon_ctor(SlgUnitTn2TailStateLockon *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateLockon_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateLockon_ctor(void *);
+#endif
     M2C_UNK IzVec_Sub(void *, void *, void *);
     M2C_UNK HyVecToAnglesV(void *, void *);
     M2C_UNK IzMtx_ClearRot(void *);
@@ -291,7 +327,11 @@ void *SlgUnitTn2TailStateLockon_ctor(SlgUnitTn2TailStateLockon *arg0) {
     u32 index;
     s32 value;
 
+#ifdef TARGET_PC
+    SlgUnitStateLockon_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateLockon_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitTn2TailStateLockon_vtbl);
     arg0->f34.f0 = ((u8 *)SlgUnitTn2TailStateLockon_vtbl) + 0x38;
     cam = gSlgWork->fBB4[0];
@@ -380,13 +420,29 @@ void SlgUnitTn2TailStateLockon_Kill(SlgUnitTn2TailStateLockon *arg0) {
     SlgUnitStateLockon_Kill(arg0);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitTn2TailStateAtkNormal_ctor(SlgUnitTn2TailStateAtkNormal *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
 void * SlgUnitTn2TailStateAtkNormal_ctor(SlgUnitTn2TailStateAtkNormal *arg0);
+#endif
+#ifdef TARGET_PC
+void *SlgUnitTn2TailStateAtkNormal_ctor(SlgUnitTn2TailStateAtkNormal *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitTn2TailStateAtkNormal_ctor(SlgUnitTn2TailStateAtkNormal *arg0) {
+#endif
+#ifdef TARGET_PC
+ M2C_UNK SlgUnitStateAtkNormal_ctor(void *, s32, s32, s32, s32);
+#else
  M2C_UNK SlgUnitStateAtkNormal_ctor(void *);
+#endif
  struct { SlgUnit **p; } items;
  struct { s32 n; } count;
  u32 i;
+#ifdef TARGET_PC
+ SlgUnitStateAtkNormal_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
  SlgUnitStateAtkNormal_ctor(arg0);
+#endif
  arg0->f10 = ((u8 *)SlgUnitTn2TailStateAtkNormal_vtbl);
  arg0->f34.f0 = ((u8 *)SlgUnitTn2TailStateAtkNormal_vtbl) + 0x38;
  arg0->f88 = 0;
@@ -411,7 +467,11 @@ void SlgUnitTn2TailStateAtkNormal_Phase1Pre(SlgUnitTn2TailStateAtkNormal *arg0) 
  f32 dt;
  u32 index;
  SlgFreeCursorUnit *obj; GnuMdlInfo *table; GnuMdlInfo_entry *entry; GnuMdlInfo_item *value;
+#ifdef TARGET_PC
+ SlgUnitStateAtkNormal_Phase1Pre(arg0); /* PC: r3 passed through */
+#else
  SlgUnitStateAtkNormal_Phase1Pre();
+#endif
  if (!(arg0->f4&0x40000000)) {
  if (arg0->f88==1 && !(arg0->f8C<lbl_805727E4)) {
  obj=arg0->f4C;
@@ -512,12 +572,28 @@ void SlgUnitTn2TailStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitTn2TailStateAtkNormal_dtor((SlgUnitTn2TailStateAtkNormal *)((char *)arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitTn2TailStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitTn2TailStateAtkNormal_OnMessageThunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitTn2TailStateAtkNormal_OnMessage(SlgUnitTn2TailStateAtkNormal *arg0, s32 arg1);
+#else
     M2C_UNK SlgUnitTn2TailStateAtkNormal_OnMessage();
+#endif
+#ifdef TARGET_PC
+    SlgUnitTn2TailStateAtkNormal_OnMessage((SlgUnitTn2TailStateAtkNormal *)(arg0 - 0x34), arg1); /* PC: r4 passed through */
+#else
     SlgUnitTn2TailStateAtkNormal_OnMessage(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitTenkafubu_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitTenkafubu_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK SlgUnitTenkafubu_ctor();
     void *temp_r3;
@@ -526,6 +602,9 @@ void SlgUnitTenkafubu_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitTenkafubu_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 M2C_UNK SlgUnitTenkafubu_ctor(void *arg0);

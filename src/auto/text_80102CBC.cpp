@@ -169,15 +169,27 @@ void SlgUnitStateAtkNormal_BeginStep(void);
 
 s32 SlgUnits_FindById(s32, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *, void *, s32, s32, s32);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 #pragma push
 
 void *SlgUnitIwaB_ctor(SlgUnitIwaB *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnit_ctor(void *);
+#endif
     M2C_UNK IzMemSet(s32, s32, s32);
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitIwaB_vtbl;
     arg0->f34 = &SlgUnitIwaB_vtbl[0xE];
     arg0->f4F4 = -1;
@@ -206,7 +218,11 @@ s32 SlgUnitIwaB_CreateState(SlgUnitIwaB *arg0,s32 arg1,s32 arg2,s32 arg3) {
 void *GnkTask_New(s32);
 void *SlgUnitIwaBStateAtkNormal_ctor(SlgUnitIwaBStateAtkNormal *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4);
 void *SlgUnitIwaBStateAtkSpecial_ctor(SlgUnitIwaBStateAtkSpecial *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4);
+#ifdef TARGET_PC
+void SlgUnitIwaB_ReleaseUnit(SlgUnitIwaB *,SlgUnit *);
+#else
 void SlgUnitIwaB_ReleaseUnit(SlgUnitIwaB *,void *);
+#endif
 s32 SlgUnits_FindByCharId(void *, s32, s32);
 extern T_lbl_8056FFBC *gSlgWork;
 extern s32 lbl_8056FF6C;
@@ -235,7 +251,7 @@ s32 sum=(1<<i)+gSlgFlag->f248;
 if(lbl_8056FF6C==0) gSlgFlag->f248=sum;
 }
 }
-if(arg0->f4CC[i]==0) SlgUnitIwaB_ReleaseUnit(arg0,obj);
+if(arg0->f4CC[i]==0) SlgUnitIwaB_ReleaseUnit(arg0,PC_CAST(SlgUnit *) obj);
 if(arg0->f4CC[i]>=0) arg0->f4CC[i]--;
 }
 }
@@ -455,9 +471,17 @@ void SlgUnitIwaB_Phase2Pre(SlgUnitIwaB *arg0) {
 void SlgUnitIwaB_OnMessage(SlgUnitIwaB *arg0, s32 arg1) {
     M2C_UNK SlgUnit_OnMessage(void *, s32);
     s32 SlgUnits_FindById(s32, s32);
+#ifdef TARGET_PC
+    s32 SlgUnits_FindByCharId(void *, s32, s32);
+#else
     M2C_UNK SlgUnits_FindByCharId(s32, s32, s32);
+#endif
     M2C_UNK SlgCameraSysSetMode(s32);
+#ifdef TARGET_PC
+    void SlgUnitIwaB_ReleaseUnit(SlgUnitIwaB *, SlgUnit *);
+#else
     void SlgUnitIwaB_ReleaseUnit(SlgUnitIwaB *, void *);
+#endif
     extern T_lbl_8056FFBC *gSlgWork;
     extern T_lbl_8056FF68 *gSlgFlag;
     extern T_lbl_8056FF88 *gSlgMain;
@@ -518,7 +542,11 @@ void SlgUnitIwaB_OnMessage(SlgUnitIwaB *arg0, s32 arg1) {
         break;
     case 0x4E:
         idx = gSlgFlag->f2A0;
+#ifdef TARGET_PC
+        obj = (SlgUnit *)SlgUnits_FindByCharId((void *)&gSlgWork->f64, idx, 0);
+#else
         obj = (SlgUnit *)SlgUnits_FindByCharId((s32)&gSlgWork->f64, idx, 0);
+#endif
         if (obj->fAC & 0x800) {
             arg0->f4CC[idx] = -1;
             obj->fAC &= ~0x20;
@@ -561,7 +589,11 @@ s32 SlgUnitIwaB_CheckCollisionAt(s32 self,SlgUnit *arg1, s32 arg2) {
     M2C_UNK SlgCollisionObj_ctor(void *, s8);
     M2C_UNK fn_80175364(void *, u32);
     M2C_UNK SlgUnit_UpdateTransform(void *);
+#ifdef TARGET_PC
+    M2C_UNK IzMemCopy(s32, s32, s32);
+#else
     M2C_UNK IzMemCopy(void *, void *, s32);
+#endif
     M2C_UNK CollCalcBounds(void *, void *);
     s32 CollQuery_Begin(void *, s32, s32, s32, s32);
     M2C_UNK SlgCollisionObj_ctor2(void *, s32);
@@ -614,7 +646,11 @@ s32 SlgUnitIwaB_CheckCollisionAt(s32 self,SlgUnit *arg1, s32 arg2) {
     }
     fn_80175364(sp1C, 6);
     SlgUnit_UpdateTransform((void *)arg1);
+#ifdef TARGET_PC
+    IzMemCopy((s32)(&tmp), (s32)(&arg1->f244), 0x24);
+#else
     IzMemCopy((void *)(&tmp), (void *)((s32)(&arg1->f244)), 0x24);
+#endif
     IzVec_Add((f32 *) &tmp, (f32 *) &tmp, arg2);
     IzVec_Add((f32 *) &(&tmp)->f10, (f32 *) &(&tmp)->f10, arg2);
     info.f00 = tmp.f00;
@@ -700,8 +736,13 @@ void *SlgUnitIwaBStateAtkNormal_ctor(SlgUnitIwaBStateAtkNormal *arg0, void *unus
 
     extern T_lbl_8056FFBC *gSlgWork;
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, (s32)unused1, unused2, unused3, unused4); /* PC: r4..r7 passed through per asm */
+    arg0->f10 = SlgUnitIwaBStateAtkNormal_vtbl;
+#else
     ((M2C_UNK (*)(void *))SlgUnitStateAtkNormal_ctor)(arg0);
     arg0->f10 = SlgUnitIwaBStateAtkNormal_vtbl;
+#endif
     arg0->f34.f0 = &SlgUnitIwaBStateAtkNormal_vtbl[0xE];
     arg0->f8C = gSlgWork->f64.fB4C;
     arg0->f88 = (SlgUnit **)gSlgWork->f64.fB50;
@@ -764,7 +805,7 @@ void SlgUnitIwaBStateAtkNormal_Phase2Pre(SlgUnitIwaBStateAtkNormal *arg0) {
         } else {
             value = data->f0;
         }
-        AbkData_SetResource(handle, value, 0x484D444C, i, 0, 0);
+        AbkData_SetResource(handle, value, SWV_FOURCC(0x484D444C), i, 0, 0);
         table = (T_fn_80103C40_table *)item->f220;
         data = table->f48;
         if (data == NULL || table->f44 == 0) {
@@ -772,7 +813,7 @@ void SlgUnitIwaBStateAtkNormal_Phase2Pre(SlgUnitIwaBStateAtkNormal *arg0) {
         } else {
             value = data->f0;
         }
-        AbkData_SetResource(handle, value, 0x48544558, i + 10, 0, 0);
+        AbkData_SetResource(handle, value, SWV_FOURCC(0x48544558), i + 10, 0, 0);
         item->fB0 |= 1;
     }
     arg0->f90 = 1;
@@ -791,11 +832,19 @@ void SlgUnitIwaBStateAtkNormal_OnMessage(void *arg0, s32 arg1) {
 }
 
 void *SlgUnitIwaBStateAtkSpecial_ctor(SlgUnitIwaBStateAtkSpecial *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkSpecial_ctor(void *, s32, s32, s32, s32);
+
+    extern T_lbl_8056FFBC *gSlgWork;
+
+    SlgUnitStateAtkSpecial_ctor(arg0, (s32)unused1, unused2, unused3, unused4); /* PC: r4..r7 passed through per asm */
+#else
     M2C_UNK SlgUnitStateAtkSpecial_ctor(void *);
 
     extern T_lbl_8056FFBC *gSlgWork;
 
     SlgUnitStateAtkSpecial_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitIwaBStateAtkSpecial_vtbl;
     arg0->f34.f0 = &SlgUnitIwaBStateAtkSpecial_vtbl[0xE];
     arg0->fAC = gSlgWork->f64.fB4C;
@@ -851,7 +900,11 @@ void SlgUnitIwaBStateAtkSpecial_Slot78(SlgUnitIwaBStateAtkSpecial *arg0) {
     void *SlgUnit_FindNextAbk(s32);
     M2C_UNK fn_801B4074(s32, s32, s32, s32);
     M2C_UNK AbkData_SetResource(s32, s32, s32, s32, s32, s32);
+#ifdef TARGET_PC
+    s32 SlgUnits_FindByCharId(void *, s32, s32);
+#else
     M2C_UNK SlgUnits_FindByCharId(s32, s32, M2C_UNK, s32);
+#endif
     extern T_lbl_8056FF68 *gSlgFlag;
     extern T_lbl_8056FFBC *gSlgWork;
     extern const f32 lbl_80572600;
@@ -904,7 +957,7 @@ void SlgUnitIwaBStateAtkSpecial_Slot78(SlgUnitIwaBStateAtkSpecial *arg0) {
             } else {
                 value = data->f0;
             }
-            AbkData_SetResource(handle, value, 0x484D444C, i, 0, 0);
+            AbkData_SetResource(handle, value, SWV_FOURCC(0x484D444C), i, 0, 0);
             table = (T_fn_80103C40_table *)item->f220;
             data = table->f48;
             if (data == NULL || table->f44 == 0) {
@@ -912,13 +965,17 @@ void SlgUnitIwaBStateAtkSpecial_Slot78(SlgUnitIwaBStateAtkSpecial *arg0) {
             } else {
                 value = data->f0;
             }
-            AbkData_SetResource(handle, value, 0x48544558, i + 10, 0, 0);
+            AbkData_SetResource(handle, value, SWV_FOURCC(0x48544558), i + 10, 0, 0);
             item->fB0 |= 1;
             arg0->fB4 = 1;
         }
         arg0->fB0 = 1;
     }
+#ifdef TARGET_PC
+    obj = (SlgUnit *)SlgUnits_FindByCharId((void *)&gSlgWork->f64, gSlgFlag->f284, 0); /* PC: callee takes 3 args */
+#else
     obj = (SlgUnit *)SlgUnits_FindByCharId((s32)&gSlgWork->f64, gSlgFlag->f284, 0, (s32)gSlgWork);
+#endif
     if (obj != NULL) {
         obj->fB0 &= ~1;
     }
@@ -1027,14 +1084,30 @@ void SlgUnitIwaB_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitIwaB_dtor((char *)(arg0 - offsetof(SlgUnitIwaB, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitIwaB_OnMessageThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitIwaB_OnMessageThunk(s32 arg0) {
+#endif
     void SlgUnitIwaB_OnMessage(SlgUnitIwaB *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((void (*)(s32, s32))SlgUnitIwaB_OnMessage)(arg0 - offsetof(SlgUnitIwaB, f34), arg1);
+#else
     ((void (*)(s32))SlgUnitIwaB_OnMessage)(arg0 - offsetof(SlgUnitIwaB, f34));
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitIwaBStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitIwaBStateAtkNormal_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitIwaBStateAtkNormal_dtor(void *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitIwaBStateAtkNormal_dtor)(arg0 - offsetof(SlgUnitIwaBStateAtkNormal, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitIwaBStateAtkNormal_dtor)(arg0 - offsetof(SlgUnitIwaBStateAtkNormal, f34));
+#endif
 }
 
 void SlgUnitIwaBStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
@@ -1047,7 +1120,11 @@ void SlgUnitIwaBStateAtkSpecial_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitIwaBStateAtkSpecial_dtor((void *)(arg0 - offsetof(SlgUnitIwaBStateAtkSpecial, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitIwaC_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitIwaC_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitIwaC_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -1056,6 +1133,9 @@ void SlgUnitIwaC_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitIwaC_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitIwaC_ctor(void *arg0);

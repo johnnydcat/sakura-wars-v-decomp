@@ -49,7 +49,11 @@ void *fn_800D88EC(void);
 s32 SysMemCardIsBusy(void);
 
 s32 MrsGetUnit(s32);
+#ifdef TARGET_PC
+void AdvSound_SetBgmVolume(void *, f32);
+#else
 void AdvSound_SetBgmVolume(f32);
+#endif
 void GnkMsSetBGMMasterVolume(f32);
 void SysOption_Release(SysOption *);
 void SysOption_CreateMenu(SysOption *);
@@ -63,6 +67,16 @@ M2C_UNK IzHeap_Free(s32, s32, s32);
 
 struct VObj4 {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VObj4, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VObj4, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VObj4, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_VObj4, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_VObj4, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VObj4, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VObj4, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -70,10 +84,16 @@ struct VObj4 {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32);
+#endif
 };
 struct VSlot10Arg {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VSlot10Arg; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00(s32 a0) { return SWV_VFN(swv_vt_VSlot10Arg, 0x8, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(s32);
+#endif
 };
 
 Vfn_800D1594_0 *SysMenuItem_GetChild(void *, s32);
@@ -87,6 +107,17 @@ M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
 
 typedef struct TaskFlags {
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+    u32 b31 : 1;
+    u32 b30 : 1;
+    u32 b29 : 1;
+    u32 pad : 24;
+    u32 b4 : 1;
+    u32 b3 : 1;
+    u32 b2 : 1;
+    u32 b1 : 1;
+    u32 b0 : 1;
+#else
     u32 b0 : 1;
     u32 b1 : 1;
     u32 b2 : 1;
@@ -96,10 +127,21 @@ typedef struct TaskFlags {
     u32 b29 : 1;
     u32 b30 : 1;
     u32 b31 : 1;
+#endif
 } TaskFlags;
 
 struct VEntry {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VEntry; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VEntry, 0x8, void (*)(void *))((void *)this); }
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0xC, void (*)(void *, s32))((void *)this, a0); }
+    void v02(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0x10, void (*)(void *, s32))((void *)this, a0); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VEntry, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_VEntry, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VEntry, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01(s32 arg);
     virtual void v02(s32 arg);
@@ -107,6 +149,7 @@ struct VEntry {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg);
+#endif
 };
 
 M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
@@ -176,7 +219,7 @@ void *SysOption_ctor(SysOption *arg0,void *arg1,s32 arg2) {
  arg0->f70=0;
  SysOption_Release(arg0);
  p=arg0->f58;
- if(p) { delete (GnkTaskV *)p; arg0->f58=0; }
+ if(p) { SWV_VDELETE((GnkTaskV *)p); arg0->f58=0; }
  p=(GnkPadClient *)GnkNew(0x218);
  if(p) p=(GnkPadClient *)GnkPadClient_ctor(p,0);
  arg0->f58=p;
@@ -198,9 +241,9 @@ void *SysOption_dtor(SysOption *arg0, s32 arg1) {
  if(arg0) {
  p=((GnkTaskV*)arg0->f58);
  arg0->f10=SysOption_vtbl;
- if(p) { delete p; arg0->f58=0; }
+ if(p) { SWV_VDELETE(p); arg0->f58=0; }
  p=((GnkTaskV*)arg0->f50);
- if(p) { delete p; arg0->f50=0; }
+ if(p) { SWV_VDELETE(p); arg0->f50=0; }
  arg0->f70=AbkGetHeap();
  AbkSetHeap(arg0->f5C);
  q=(GnkTaskV *)arg0->f60;
@@ -267,7 +310,11 @@ extern Obj803ED438_Ptmf SysOption_StateTable;
 VEntry *p;
 switch(arg0->f4C) {
 case 0:
+#ifdef TARGET_PC
+AdvSound_SetBgmVolume((void *)MrsGetUnit(0x100f), 0.5f); GnkMsSetBGMMasterVolume(0.5f); /* PC: r3 = the MrsGetUnit result */
+#else
 MrsGetUnit(0x100f); AdvSound_SetBgmVolume(0.5f); GnkMsSetBGMMasterVolume(0.5f);
+#endif
 SysOption_Release(arg0);SysOption_CreateMenu(arg0);SysOption_LoadSettings(arg0);
 p=(VEntry*)SysDiamantePlayer_CreatePlayer((s32)arg0->f60,0);
 arg0->f68 = p;
@@ -569,8 +616,13 @@ switch(arg0->f4C) {
 case 0:
 AbkPlayer_SetCurrentMomlistId((s32)arg0->f68,1,1,1);
 AbkPlayer_SetCurrentMomlistId((s32)arg0->f68,5,1,1);
+#ifdef TARGET_PC
+fn_800D0A24(arg0,4); SysOption_SetItemsState((S800D125C *)arg0,4);
+AdvSound_SetBgmVolume((void *)MrsGetUnit(0x100f), 1.0f); GnkMsSetBGMMasterVolume(1.0f); /* PC: r3 = the MrsGetUnit result */
+#else
 fn_800D0A24(arg0,4); SysOption_SetItemsState((S800D125C *)arg0,4); MrsGetUnit(0x100f);
 AdvSound_SetBgmVolume(1.0f); GnkMsSetBGMMasterVolume(1.0f);
+#endif
 arg0->f44=30.0f;
 arg0->f4C++;
 break;
@@ -594,7 +646,7 @@ void SysOption_Release(SysOption *arg0) {
     GnkTaskV *child = ((GnkTaskV*)arg0->f50);
 
     if (child != NULL) {
-        delete child;
+        SWV_VDELETE(child);
         arg0->f50 = 0;
     }
     if (arg0->f60 != 0) {

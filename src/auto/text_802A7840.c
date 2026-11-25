@@ -56,8 +56,12 @@ void InitSoundSystem__Q34nw4r3snd11SoundSystemFRCQ44nw4r3snd11SoundSystem16Sound
     if (!lbl_805701B0) {
         lbl_805701B0 = 1;
         OSRegisterVersion(lbl_8056F5C8);
+#ifdef TARGET_PC
+        Init__Q44nw4r3snd6detail9AxManagerFv(GetInstance__Q44nw4r3snd6detail9AxManagerFv()); /* PC: r3 = GetInstance() */
+#else
         GetInstance__Q44nw4r3snd6detail9AxManagerFv();
         Init__Q44nw4r3snd6detail9AxManagerFv();
+#endif
         SCInit();
         while (SCCheckStatus() == 1U) {}
         mode = SCGetSoundMode();
@@ -67,8 +71,12 @@ void InitSoundSystem__Q34nw4r3snd11SoundSystemFRCQ44nw4r3snd11SoundSystem16Sound
         case 2: SetOutputMode__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd10OutputMode(GetInstance__Q44nw4r3snd6detail9AxManagerFv(), 2); break;
         default: SetOutputMode__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd10OutputMode(GetInstance__Q44nw4r3snd6detail9AxManagerFv(), 0); break;
         }
+#ifdef TARGET_PC
+        Setup__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(GetInstance__Q44nw4r3snd6detail20RemoteSpeakerManagerFv()); /* PC: r3 = GetInstance() */
+#else
         GetInstance__Q44nw4r3snd6detail20RemoteSpeakerManagerFv();
         Setup__Q44nw4r3snd6detail20RemoteSpeakerManagerFv();
+#endif
         cursor = arg1 + arg0[3];
         base = cursor;
         cursor += arg0[1];

@@ -159,7 +159,11 @@ void *AmvGetPlacePos(s32 arg0, s32 arg1) {
 
     idx = arg0;
     if (idx >= 0x64) {
+#ifdef TARGET_PC
+        idx = AmvGetPlaceIndex(arg0); /* PC: r3 = arg0 */
+#else
         idx = AmvGetPlaceIndex();
+#endif
     }
     return AmvPlacePosTable[idx][arg1];
 }
@@ -171,7 +175,11 @@ s32 AmvGetPlaceAngle(s32 arg0) {
 
     idx = arg0;
     if (idx >= 0x64) {
+#ifdef TARGET_PC
+        idx = AmvGetPlaceIndex(arg0); /* PC: r3 = arg0 */
+#else
         idx = AmvGetPlaceIndex();
+#endif
     }
     return AmvPlaceAngleTable[idx];
 }
@@ -183,7 +191,11 @@ s32 AmvGetPlaceEventPuppetAngle(s32 arg0) {
 
     idx = arg0;
     if (idx >= 0x64) {
+#ifdef TARGET_PC
+        idx = AmvGetPlaceIndex(arg0); /* PC: r3 = arg0 */
+#else
         idx = AmvGetPlaceIndex();
+#endif
     }
     return AmvPlaceEventPuppetAngleTable[idx];
 }

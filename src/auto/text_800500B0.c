@@ -53,7 +53,7 @@ const f32 lbl_805714C8[1] = {0.0f};
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -66,7 +66,11 @@ static inline f32 ReadSwapF32(f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -104,10 +108,10 @@ M2C_UNK AbkAction606_ctor(AbkAction606 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
     arg0->f4 = AbkAction606_vtbl;
     arg0->f0 = 0;
     raw = arg0->f2C->f0;
-    arg0->f30 = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
+    arg0->f30 = SWV_SWAP32(raw, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     arg0->f34 = 0;
     raw = *(u32 *)arg0->f2C->f4;
-    count = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
+    count = SWV_SWAP32(raw, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     arg0->f38 = count;
     arg0->f3C = lbl_805714C8[0];
     arg0->f40 = lbl_805714C8[0];
@@ -121,7 +125,11 @@ M2C_UNK AbkAction606_ctor(AbkAction606 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
 
 void *AbkAction606_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -132,7 +140,11 @@ void *AbkAction606_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction606_Create(void *arg0, void *arg1, M2C_UNK arg2) {
+#else
 void AbkAction606_Create(void *arg0, void *arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction606_ctor(AbkAction606 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -140,6 +152,9 @@ void AbkAction606_Create(void *arg0, void *arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction606_ctor(ptr, arg0, (M2C_UNK) arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction606_GetType(void) {
@@ -159,7 +174,7 @@ void AbkAction606_CalcEnter(AbkAction606 *arg0) {
     key = arg0->f2C->f4->f4[0]->f4;
     arg0->f3C = ReadSwapF32(&key->f0);
     raw = key->fC;
-    arg0->f44 = AbkAction_GetTime(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+    arg0->f44 = AbkAction_GetTime(arg0, SWV_SWAP32(raw, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
 }
 
 void AbkAction606_CalcUpdate(AbkAction606 *arg0) {

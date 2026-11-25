@@ -99,7 +99,11 @@ void *AbkAction601_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction601_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction601_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction601_ctor(AbkAction601 *, void *, M2C_UNK, M2C_UNK);
     AbkAction601 *ptr;
 
@@ -107,6 +111,9 @@ void AbkAction601_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction601_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction601_GetType(void) {
@@ -146,7 +153,7 @@ void AbkAction601_CalcUpdate(AbkAction601 *arg0) {
     q2->fB4 = z;
     q2->fB8 = w;
     raw = *arg0->f2C;
-    if (((raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 0) {
+    if (SWV_SWAP32(raw, ((raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) != 0) {
         (arg0->f28)->f58 |= 1;
     }
 }

@@ -68,7 +68,11 @@ s32 SlgUnitGaranRevolveThinker_CreateThink(SlgUnitGaranRevolveThinker *arg0, s32
 s32 SlgUnitGaranRevolve_dtor(SlgUnitGaranRevolve *arg0, s32 arg1);
 void * SlgUnitGaranRevolveThinker_dtor(SlgUnitGaranRevolveThinker *arg0, s32 arg1);
 void SlgUnitGaranRevolve_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgThinkGaranRevolveCustom1_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgThinkGaranRevolveCustom1_dtorThunk(s32 arg0);
+#endif
 void SlgUnitGaranRevolveThinker_dtorThunk(s32 arg0, s32 arg1);
 M2C_UNK SlgUnit_Kill(s32);
 M2C_UNK SlgUnit_SlotB0(void *);
@@ -154,14 +158,30 @@ M2C_UNK SlgUnit_DeleteAbk(s32, s32);
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, s32);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 void IzMtx_CopyRotY(void *a, void *b, s32 c);
 
+#ifdef TARGET_PC
+void *SlgUnitGaranRevolve_ctor(SlgUnitGaranRevolve *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+#else
 void *SlgUnitGaranRevolve_ctor(SlgUnitGaranRevolve *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnit_ctor(void *);
+#endif
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitGaranRevolve_vtbl);
     arg0->f34 = &SlgUnitGaranRevolve_vtbl[14];
     arg0->f4CC = 0;
@@ -251,13 +271,19 @@ s32 SlgUnitGaranRevolve_SuspendChar(s32 arg0, s32 arg1) {
 }
 
 s32 SlgUnitGaranRevolve_ResumeChar(SlgUnitGaranRevolve *arg0, void *arg1) {
+#ifndef TARGET_PC
     M2C_UNK IzMemCopy(void *, void *, s32);
+#endif
     s32 HyObject_SetNodeOverride(s32, s32, s32, s32);
     M2C_UNK IzMtx_CopyRotX(s32, s32, s32);
     T_fn_801012B8_p *p;
     s32 h;
 
+#ifdef TARGET_PC
+    IzMemCopy((s32)&arg0->f4CC, (s32)arg1, 4);
+#else
     IzMemCopy((void *)((s32)&arg0->f4CC), arg1, (long)4);
+#endif
     p = (T_fn_801012B8_p *)(arg0)->f46C;
     if (p != NULL) {
         h = HyObject_SetNodeOverride(p->f1A8, 7, 0, 0);
@@ -387,12 +413,20 @@ void SlgThinkGaranRevolveCustom1_Phase2(SlgThinkGaranRevolveCustom1 *arg0) {
 }
 
 s32 SlgUnitGaranRevolveThinker_GetThinkCost(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s16 SlgThinkCtrl_GetThinkCost(s32, s32);
+#else
     M2C_UNK SlgThinkCtrl_GetThinkCost();
+#endif
 
     if (arg1 == 0xA) {
         return 1;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_GetThinkCost(arg0, arg1); /* PC: tail call forwards r3, r4 */
+#else
     return SlgThinkCtrl_GetThinkCost();
+#endif
 }
 
 s32 SlgUnitGaranRevolveThinker_IsThinkEnabled(s32 arg0, s32 arg1) {
@@ -461,16 +495,27 @@ void SlgUnitGaranRevolve_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitGaranRevolve_dtor((SlgUnitGaranRevolve *)(arg0 - offsetof(SlgUnitGaranRevolve, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgThinkGaranRevolveCustom1_dtorThunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgThinkGaranRevolveCustom1_dtor(SlgThinkGaranRevolveCustom1 *arg0, s32 arg1);
+    SlgThinkGaranRevolveCustom1_dtor((SlgThinkGaranRevolveCustom1 *)(arg0 - offsetof(SlgThinkGaranRevolveCustom1, f14)), arg1);
+}
+#else
 void SlgThinkGaranRevolveCustom1_dtorThunk(s32 arg0) {
     M2C_UNK SlgThinkGaranRevolveCustom1_dtor(SlgThinkGaranRevolveCustom1 *arg0, s32 arg1);
     ((M2C_UNK (*)(s32))SlgThinkGaranRevolveCustom1_dtor)(arg0 - offsetof(SlgThinkGaranRevolveCustom1, f14));
 }
+#endif
 
 void SlgUnitGaranRevolveThinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitGaranRevolveThinker_dtor((SlgUnitGaranRevolveThinker *)((char *)arg0 - offsetof(SlgUnitGaranRevolveThinker, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitGaran1004_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitGaran1004_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitGaran1004_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -479,6 +524,9 @@ void SlgUnitGaran1004_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitGaran1004_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitGaran1004_ctor(void *arg0);

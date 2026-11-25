@@ -307,7 +307,7 @@ void IzFog_SetColorRGB(s32 arg0, s32 arg1, s32 arg2) {
 
 void IzFog_Apply(void) {
 void GXSetFog(s32, Color4b, f32,f32,f32,f32);
-extern const s32 lbl_8056FC00;
+extern SWV_DATA_CONST s32 lbl_8056FC00;
 extern s32 lbl_8056FC04;
 extern f32 lbl_8056FC08;
 extern f32 lbl_80570BC4;
@@ -786,6 +786,6 @@ const f32 lbl_80575B40[2] = { 200000.0f, 0.0f };
 s32 lbl_80570BC0 = 0;  /* 0x80570BC0 */
 f32 lbl_80570BC4 = 0;  /* 0x80570BC4 */
 
-__declspec(section ".sdata") const s32 lbl_8056FC00 = 1;  /* 0x8056FC00 */
+__declspec(section ".sdata") SWV_DATA_CONST s32 lbl_8056FC00 = 1;  /* 0x8056FC00 */
 s32 lbl_8056FC04 = 1;  /* 0x8056FC04 */
 f32 lbl_8056FC08 = 1024.0f;  /* 0x8056FC08 size 0x8 */

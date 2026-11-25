@@ -51,7 +51,7 @@ extern T_lbl_805709A0 *gHyCurrentEnv;
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
@@ -123,7 +123,7 @@ arg0->f40 = (u8 *)0;
 a=data->f4;
 c=data->f10;
 b=data->f8;
-count=((((c>>24)&0xFF)|((c>>8)&0xFF00))|((c<<24)|((c<<8)&0xFF0000)))*(((((a>>24)&0xFF)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+((((b>>24)&0xFF)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000))));
+count=SWV_SWAP32(c, ((((c>>24)&0xFF)|((c>>8)&0xFF00))|((c<<24)|((c<<8)&0xFF0000))))*(SWV_SWAP32(a, ((((a>>24)&0xFF)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000))))+SWV_SWAP32(b, ((((b>>24)&0xFF)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)))));
 arg0->f34=count;
 if(count>=1) {
 mem=IzHeap_Alloc(gAbkWorkHeap,count*16,0);
@@ -183,7 +183,11 @@ M2C_UNK AbkAction605_dtor(AbkAction605 *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction605_Create(s32 arg0, s32 arg1, s32 arg2) {
+#else
 void AbkAction605_Create(s32 arg0, s32 arg1, s32 arg2) {
+#endif
     M2C_UNK AbkAction605_ctor(AbkAction605 *, s32, s32, s32);
     AbkAction605 *ptr;
 
@@ -191,6 +195,9 @@ void AbkAction605_Create(s32 arg0, s32 arg1, s32 arg2) {
     if (ptr != NULL) {
         AbkAction605_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction605_GetType(void) {
@@ -212,7 +219,7 @@ void AbkAction605_CalcEnter(AbkAction605 *arg0) {
     p = (V_fn_800244E8_p *)((unsigned char *)arg0);
     do {
         raw = arg0->f2C->f28;
-        p->f70 = AbkAction_GetTime(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        p->f70 = AbkAction_GetTime(arg0, SWV_SWAP32(raw, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
         i++;
         p = (V_fn_800244E8_p *)((u8 *)p->f24);
     } while (i < 4);
@@ -390,7 +397,11 @@ void *AbkAction607_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction607_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction607_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction607_ctor(AbkAction607 *, void *, M2C_UNK, M2C_UNK);
     AbkAction607 *ptr;
 
@@ -398,6 +409,9 @@ void AbkAction607_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction607_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction607_GetType(void) {
@@ -405,8 +419,16 @@ s32 AbkAction607_GetType(void) {
 }
 
 void AbkAction607_CalcUpdate(AbkAction607 *arg0) {
+#ifdef TARGET_PC
+    void HySystem_SetClearColor(void *);
+#else
     M2C_UNK HySystem_SetClearColor(s32);
+#endif
+#ifdef TARGET_PC
+    HySystem_SetClearColor((void *) arg0->f28);
+#else
     HySystem_SetClearColor(arg0->f28);
+#endif
 }
 
 static f32 fn_80059F90(f32 arg0) {

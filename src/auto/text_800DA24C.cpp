@@ -124,6 +124,16 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct VMotion {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VMotion; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VMotion, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VMotion, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VMotion, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VMotion, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_VMotion, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VMotion, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VMotion, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -131,9 +141,14 @@ struct VMotion {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg1);
+#endif
 };
 
+#ifdef TARGET_PC
+M2C_UNK IzMtx_Identity(void *);
+#else
 M2C_UNK IzMtx_Identity();
+#endif
 
 M2C_UNK GnkTagErrorf(s32, void *, ...);
 
@@ -221,7 +236,7 @@ arg0->fA8=arg4;
 arg0->fC4=0;
 arg0->fC8=0;
 p=arg0->f50;
-if(p) { delete (GnkTaskV *)p; arg0->f50=0; }
+if(p) { SWV_VDELETE((GnkTaskV *)p); arg0->f50=0; }
 p=(GnkPadClient *)(GnkNew(0x218));
 if(p) p=(GnkPadClient *)(GnkPadClient_ctor(p,0));
 arg0->f50=p;
@@ -247,7 +262,7 @@ void *SysStartMenu_dtor(SysStartMenu *arg0, s32 arg1) {
     if (arg0) {
         p = arg0->f50;
         arg0->f10 = SysStartMenu_vtbl;
-        if (p) { delete p; arg0->f50 = 0; }
+        if (p) { SWV_VDELETE(p); arg0->f50 = 0; }
         q = arg0->fC8;
         if (q) { q->m800074F8(); arg0->fC8 = 0; }
         arg0->fC4 = AbkGetHeap();
@@ -257,7 +272,7 @@ void *SysStartMenu_dtor(SysStartMenu *arg0, s32 arg1) {
         AbkSetHeap(arg0->fC4);
         arg0->fC4 = 0;
         for (i = 0, offset = 0; i < 12; i++, offset += 4) {
-            if (*(GnkTaskV **)((u8 *)arg0->f70 + offset)) { delete *(GnkTaskV **)((u8 *)arg0->f70 + offset); *(GnkTaskV **)((u8 *)arg0->f70 + offset) = 0; }
+            if (*(GnkTaskV **)((u8 *)arg0->f70 + offset)) { SWV_VDELETE(*(GnkTaskV **)((u8 *)arg0->f70 + offset)); *(GnkTaskV **)((u8 *)arg0->f70 + offset) = 0; }
         }
         if ((u32)gSysStartMenu == (u32)arg0) gSysStartMenu = 0;
         if (arg0) GnkTask_dtor(arg0, 0);
@@ -664,7 +679,11 @@ void SysStartMenu_Draw(SysStartMenu *arg0) {
     M2C_UNK HyEnv_PushAttr(void *);
     M2C_UNK HyEnv_CommitAttr(void *);
     M2C_UNK HyEnv_GetMatrix(void *);
+#ifdef TARGET_PC
+    M2C_UNK IzMtx_Identity(void *);
+#else
     M2C_UNK IzMtx_Identity();
+#endif
     M2C_UNK HyEnv_PopAttr(void *);
     M2C_UNK HyEnv_PopMatrix(void *);
     M2C_UNK GnuTextBuf_Draw(void *);
@@ -685,8 +704,12 @@ void SysStartMenu_Draw(SysStartMenu *arg0) {
     HyEnv_CommitAttr(mgr);
     obj = mgr->f120;
     obj->f42 = 0xFFFF;
+#ifdef TARGET_PC
+    IzMtx_Identity((void *)HyEnv_GetMatrix(mgr));
+#else
     HyEnv_GetMatrix(mgr);
     IzMtx_Identity();
+#endif
     p = (SysStartMenu *)((u8 *) arg0);
     for (i = 0; i < 12; i++) {
         if (p->f70[0] != NULL) {

@@ -160,7 +160,11 @@ void SlgUnitStateAtkNormal_Phase1Pre(void *);
 
 M2C_UNK IzMtx_Copy(void *, void *);
 
+#ifdef TARGET_PC
+void *SlgUnit_FindFirstAbk(void *, s32);
+#else
 s32 SlgUnit_FindFirstAbk(s32, s32);
+#endif
 
 s32 fn_801C113C(void *);
 
@@ -175,7 +179,11 @@ M2C_UNK SlgUnitStateAtkSpecial_Slot4C(void *);
 M2C_UNK SlgUnitStateAtkSpecial_Phase4Pre(void *);
 M2C_UNK SlgUnitStateAtkNormal_Slot4C(void *);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_DeleteAbk(void *, s32);
+#else
 M2C_UNK SlgUnit_DeleteAbk(s32, s32);
+#endif
 M2C_UNK IzTask_Phase2Pre(void *);
 M2C_UNK SlgUnitStateAtkSpecial_Kill(void *);
 M2C_UNK SlgUnit_StopVibration(s32);
@@ -218,7 +226,11 @@ s32 SlgUnit_CreateThinker(void);
 
 void SlgUnitStateAtkNormal_BeginStep(void);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *, void *, s32, s32, s32);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
 
 void SlgUnitStateAtkSpecial_Slot7C(void);
@@ -256,24 +268,55 @@ void SlgUnitShot_ScatterTarget(void *arg0, f32 arg1);
 
 /* T_fn_80128CFC_arg0: what arg0 of SlgUnitTaiga_ctor points to */
 typedef struct T_fn_80128CFC_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_80128CFC_arg0;
+#ifdef TARGET_PC
+void *SlgUnitTaiga_ctor(T_fn_80128CFC_arg0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitTaiga_ctor(T_fn_80128CFC_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnit_ctor(void *a);
+#endif
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitTaiga_vtbl);
     arg0->f34 = &SlgUnitTaiga_vtbl[14];
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitTaiga_Kill(void *arg0) {
+#else
 void SlgUnitTaiga_Kill(void) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_Kill(void *);
+#else
     M2C_UNK SlgUnit_Kill();
+#endif
+#ifdef TARGET_PC
+    SlgUnit_Kill(arg0); /* PC: r3 passed through */
+#else
     SlgUnit_Kill();
+#endif
 }
 
+#ifdef TARGET_PC
+struct T_fn_80129214_arg0;
+#endif
 s32 SlgUnitTaiga_CreateState(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkTask_New(s32);
     void *SlgUnitTaigaStateAtkNormal2_ctor(struct T_fn_80129214_arg0 *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4);
     void *SlgUnitTaigaStateAtkNormal_ctor(SlgUnitTaigaStateAtkNormal *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4);
+#ifdef TARGET_PC
+    void *SlgUnitTaigaStateAtkSpecial_ctor(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
     void *SlgUnitTaigaStateAtkSpecial_ctor(void *arg0);
+#endif
     void *p;
     s32 flag;
 
@@ -307,9 +350,21 @@ void SlgUnitTaiga_Phase2Pre(void) {
     ((M2C_UNK (*)(void))IzTask_Phase2Pre)();
 }
 
+#ifdef TARGET_PC
+void SlgUnitTaiga_Phase3Pre(void *arg0) {
+#else
 void SlgUnitTaiga_Phase3Pre(void) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_Phase3Pre(void *);
+#else
     M2C_UNK SlgUnit_Phase3Pre();
+#endif
+#ifdef TARGET_PC
+    SlgUnit_Phase3Pre(arg0); /* PC: r3 passed through */
+#else
     SlgUnit_Phase3Pre();
+#endif
 }
 
 void SlgUnitTaiga_Phase4Pre(void) {
@@ -371,16 +426,32 @@ if(entry) { if(entry->f8<=1) value=0; else value=entry->f0 + 1; } else value=0;
 /* T_fn_80129214_arg0: what arg0 of SlgUnitTaigaStateAtkNormal2_ctor points to */
 typedef struct T_fn_80129214_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_80129214_arg0;
 void *SlgUnitTaigaStateAtkNormal2_ctor(T_fn_80129214_arg0 *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor(void *);
+#endif
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, unused1, unused2, unused3, unused4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateAtkNormal_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitTaigaStateAtkNormal2_vtbl);
     arg0->f34 = &SlgUnitTaigaStateAtkNormal2_vtbl[14];
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitTaigaStateAtkNormal2_Kill(void *arg0) {
+#else
 void SlgUnitTaigaStateAtkNormal2_Kill(void) {
+#endif
     M2C_UNK SlgUnitStateAtkNormal_Kill(void *);
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_Kill(arg0); /* PC: r3 passed through */
+#else
     ((M2C_UNK (*)(void))SlgUnitStateAtkNormal_Kill)();
+#endif
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
@@ -406,10 +477,18 @@ M2C_UNK SlgUnitTaigaStateAtkNormal2_OnMessage(SlgUnitTaigaStateAtkNormal2 *arg0,
 #pragma global_optimizer reset
 
 void *SlgUnitTaigaStateAtkNormal_ctor(SlgUnitTaigaStateAtkNormal *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor(void *);
+#endif
     M2C_UNK IzMemSet(s32, s32, s32);
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, unused1, unused2, unused3, unused4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateAtkNormal_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitTaigaStateAtkNormal_vtbl);
     arg0->f34.f0 = &SlgUnitTaigaStateAtkNormal_vtbl[14];
     IzMemSet((s32)arg0->f88, 0, 0x14);
@@ -426,12 +505,12 @@ void SlgUnitTaigaStateAtkNormal_Kill(SlgUnitTaigaStateAtkNormal *arg0) {
     V_fn_80129370_p *p;
     s32 i;
 
-    SlgUnit_DeleteAbk((s32)arg0->f4C, 0x2710);
-    SlgUnit_DeleteAbk((s32)arg0->f4C, 0x271A);
-    SlgUnit_DeleteAbk((s32)arg0->f4C, 0x2724);
-    SlgUnit_DeleteAbk((s32)arg0->f4C, 0x272E);
-    SlgUnit_DeleteAbk((s32)arg0->f4C, 0x2738);
-    SlgUnit_DeleteAbk((s32)arg0->f4C, 0xC350);
+    SlgUnit_DeleteAbk(PC_CAST(void *)(s32)arg0->f4C, 0x2710);
+    SlgUnit_DeleteAbk(PC_CAST(void *)(s32)arg0->f4C, 0x271A);
+    SlgUnit_DeleteAbk(PC_CAST(void *)(s32)arg0->f4C, 0x2724);
+    SlgUnit_DeleteAbk(PC_CAST(void *)(s32)arg0->f4C, 0x272E);
+    SlgUnit_DeleteAbk(PC_CAST(void *)(s32)arg0->f4C, 0x2738);
+    SlgUnit_DeleteAbk(PC_CAST(void *)(s32)arg0->f4C, 0xC350);
     p = (V_fn_80129370_p *)arg0;
     for (i = 0; i < 5; i++) {
         if (p->f88 != 0) {
@@ -1339,7 +1418,11 @@ GnuMdlInfo_entry *var_r4_8;
 typedef struct Vec4Words { u32 w[sizeof(Vec4) / 4]; } Vec4Words; /* Vec4 as words: C++ would copy it member by member */
 void SlgUnitTaigaStateAtkNormal_GetTargetOffset(M2C_UNK arg0, Vec4 *arg1) {
     M2C_UNK SlgUnit_UpdateTransform(void *);
+#ifdef TARGET_PC
+    f32 IzPointSegmentDistance(void *, void *, void *); /* PC: returns f32 (x87 st0) */
+#else
     M2C_UNK IzPointSegmentDistance(void *, void *, void *);
+#endif
     M2C_UNK IzVec_Sub(void *, void *, void *);
     extern T_lbl_8056FFBC *gSlgWork;
     extern const f32 lbl_80572B04;
@@ -1429,7 +1512,11 @@ void SlgUnitTaigaStateAtkNormal_BeginStep(SlgUnitTaigaStateAtkNormal *arg0) {
 }
 
 M2C_UNK SlgUnitTaigaStateAtkNormal_PlaceEffect(SlgUnitTaigaStateAtkNormal *arg0) {
+#ifdef TARGET_PC
+void *SlgUnit_FindFirstAbk(void *, s32);
+#else
 s32 SlgUnit_FindFirstAbk(s32, s32);
+#endif
 M2C_UNK IzMtx_Identity(void *);
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
 M2C_UNK IzMtx_Copy(void *, void *);
@@ -1442,7 +1529,7 @@ f32 mat[12];
 S8012A9F4_b a, b, c, d;
 R_fn_801B4334 *obj;
 s32 type;
-obj = (R_fn_801B4334 *)SlgUnit_FindFirstAbk((s32)arg0->f4C,0x3D);
+obj = (R_fn_801B4334 *)SlgUnit_FindFirstAbk(PC_CAST(void *)(s32)arg0->f4C,0x3D);
 if (obj != NULL) {
 IzMtx_Identity(mat);
 type = gSlgWork->fBB4[0]->f94;
@@ -1486,7 +1573,11 @@ obj->fE8 |= 2;
 }
 }
 
+#ifdef TARGET_PC
+void * SlgUnitTaigaStateAtkSpecial_ctor(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
 void * SlgUnitTaigaStateAtkSpecial_ctor(void *arg0);
+#endif
 
 void SlgUnitTaigaStateAtkSpecial_Kill(SlgUnitTaigaStateAtkSpecial *arg0);
 
@@ -1504,13 +1595,29 @@ M2C_UNK SlgUnitTaigaStateAtkNormal2_dtor(SlgUnitStateBase *arg0, s32 arg1);
 
 M2C_UNK SlgUnitTaigaStateAtkNormal_dtor(SlgUnitTaigaStateAtkNormal *arg0, s32 arg1);
 
+#ifdef TARGET_PC
+void SlgUnitTaiga_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitTaiga_dtorThunk(s32 arg0);
+#endif
 
+#ifdef TARGET_PC
+void SlgUnitTaigaStateAtkNormal2_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitTaigaStateAtkNormal2_dtorThunk(s32 arg0);
+#endif
 
+#ifdef TARGET_PC
+void SlgUnitTaigaStateAtkNormal2_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitTaigaStateAtkNormal2_OnMessageThunk(s32 arg0);
+#endif
 
+#ifdef TARGET_PC
+void SlgUnitTaigaStateAtkNormal_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitTaigaStateAtkNormal_dtorThunk(s32 arg0);
+#endif
 
 void SlgUnitTaigaStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1);
 
@@ -1582,7 +1689,11 @@ void *SlgUnitTaigaStateAtkNormal_vtbl[0x18] = { (void *)0x00000000, (void *)0x00
 void *SlgUnitTaigaStateAtkNormal2_vtbl[0x18] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTaigaStateAtkNormal2_dtor, (void *)SlgUnitStateAtkNormal_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateAtkNormal_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateAtkNormal_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitTaigaStateAtkNormal2_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTaigaStateAtkNormal2_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgUnitTaigaStateAtkNormal2_OnMessageThunk, (void *)SlgUnitStateAtkNormal_Slot4C, (void *)SlgUnitStateBase_CanChangeState, (void *)SlgUnitStateAtkNormal_BeginStep, (void *)SlgUnitStateAtkNormal_Slot58, (void *)SlgUnitTaigaStateAtkNormal2_OnMessage };
 void *SlgUnitTaiga_vtbl[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTaiga_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)SlgUnitTaiga_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnitTaiga_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)SlgUnitTaiga_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitTaiga_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTaiga_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnit_OnMessageThunk, (void *)SlgUnit_OnMessage, (void *)SlgUnit_BroadcastMessage, (void *)SlgUnit_Draw, (void *)SlgUnit_PreDraw, (void *)SlgUnitTaiga_CreateState, (void *)SlgUnitTaiga_Slot60, (void *)SlgUnit_Slot64, (void *)SlgUnit_IsTurnSide, (void *)SlgUnit_Slot6C, (void *)SlgUnit_Slot70, (void *)SlgUnit_Slot74, (void *)SlgUnit_Slot78, (void *)SlgUnit_Slot7C, (void *)SlgUnit_Slot80, (void *)SlgUnit_Slot84, (void *)SlgUnit_Slot88, (void *)SlgUnit_Slot8C, (void *)SlgUnit_Slot90, (void *)SlgUnit_Slot94, (void *)SlgUnit_Slot98, (void *)SlgUnit_Slot9C, (void *)SlgUnit_SlotA0, (void *)SlgUnit_SlotA4, (void *)SlgUnit_SlotA8, (void *)SlgUnit_SlotAC, (void *)SlgUnit_SlotB0, (void *)SlgUnit_SlotB4, (void *)SlgUnit_PlaySe, (void *)SlgUnit_StopSe, (void *)SlgUnit_CreateThinker, (void *)SlgUnit_ScriptCommand, (void *)SlgUnit_EnableCollision, (void *)SlgUnit_DisableCollision, (void *)SlgUnit_SlotD0, (void *)SlgUnit_SaveState, (void *)SlgUnit_LoadState, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar, (void *)0x00000000 };
 
+#ifdef TARGET_PC
+void *SlgUnitTaigaStateAtkSpecial_ctor(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitTaigaStateAtkSpecial_ctor(void *arg0) {
+#endif
     static const ActorPreset tbl0[5] = {
         {1000, 0, 0.0f, 0.0f, 550.0f, 0, 0},
         {2000, 0, 0.0f, 0.0f, 200.0f, 0, 0},
@@ -1651,10 +1762,18 @@ void *SlgUnitTaigaStateAtkSpecial_ctor(void *arg0) {
     static const ActorPreset tbl3[1] = {
         {0, 0, 0.0f, 10.0f, 0.0f, 0, 0},
     };
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkSpecial_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkSpecial_ctor();
+#endif
     SlgUnitTaigaStateAtkSpecial *self = (SlgUnitTaigaStateAtkSpecial *)arg0;
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkSpecial_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateAtkSpecial_ctor();
+#endif
     self->f10 = ((u8 *)SlgUnitTaigaStateAtkSpecial_vtbl);
     self->f34 = &SlgUnitTaigaStateAtkSpecial_vtbl[14];
     self->fA4 = -1;
@@ -1740,8 +1859,16 @@ void SlgUnitTaigaStateAtkSpecial_Slot78(SlgUnitTaigaStateAtkSpecial *arg0) {
  void SlgMapSys_StartFade(s32,f32,f32);
  void fn_801C3994(s32,f32,f32);
  s32 fn_801C113C(void*);
+#ifdef TARGET_PC
+ f32 IzFRand(f32);
+#else
  f32 IzFRand(void*,f32);
+#endif
+#ifdef TARGET_PC
+ M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
+#else
  void SlgUnitSys_AddDamage(s32,s32,s32,s32,s32,f32,f32,f32);
+#endif
  void *SlgUnit_FindFirstAbk(void*,s32);
  M2C_UNK SlgUnit_UpdateTransform(void*);
  M2C_UNK IzMtx_Copy(void*,void*);
@@ -1786,7 +1913,11 @@ void SlgUnitTaigaStateAtkSpecial_Slot78(SlgUnitTaigaStateAtkSpecial *arg0) {
    obj=arg0->f4C;
    b=first->f90;
    a=obj->f90;
+#ifdef TARGET_PC
+   SlgUnitSys_AddDamage((void *)id,a,b,0,1,((f27*f26+f28)+IzFRand(lbl_80572B54))-f29,lbl_80572B04,lbl_80572B04); /* PC: IzFRand takes only the f32 */
+#else
    SlgUnitSys_AddDamage(id,a,b,0,1,((f27*f26+f28)+IzFRand(obj,lbl_80572B54))-f29,lbl_80572B04,lbl_80572B04);
+#endif
    f26+=f30;
   }
   obj=arg0->f4C;
@@ -1807,7 +1938,7 @@ void SlgUnitTaigaStateAtkSpecial_Slot78(SlgUnitTaigaStateAtkSpecial *arg0) {
  } else {
   count=((u32)gSlgWork->fBB0);
   table=gSlgWork->fBB4;
-  for(i=0;i<count;table++,i++) SlgUnitSys_AddDamage(id,arg0->f4C->f90,(*table)->f90,0,1,lbl_80572B60,lbl_80572B04,lbl_80572B04);
+  for(i=0;i<count;table++,i++) SlgUnitSys_AddDamage(PC_CAST(void *) id,arg0->f4C->f90,(*table)->f90,0,1,lbl_80572B60,lbl_80572B04,lbl_80572B04);
   obj=arg0->f4C;
   ((Obj80406E20V *)obj)->m801BE074(0x19,1,-1);
   obj=arg0->f4C;
@@ -1911,32 +2042,76 @@ M2C_UNK SlgUnitTaigaStateAtkSpecial_dtor(SlgUnitTaigaStateAtkSpecial *arg0, s32 
     }
     return (M2C_UNK) arg0;
 }
+#ifdef TARGET_PC
+void SlgUnitTaiga_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitTaiga_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitTaiga_dtor(SlgUnit *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitTaiga_dtor)(arg0 - offsetof(SlgUnit, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitTaiga_dtor)(arg0 - offsetof(SlgUnit, f34));
+#endif
 }
+#ifdef TARGET_PC
+void SlgUnitTaigaStateAtkNormal2_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitTaigaStateAtkNormal2_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitTaigaStateAtkNormal2_dtor(SlgUnitStateBase *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitTaigaStateAtkNormal2_dtor)(arg0 - offsetof(SlgUnit, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitTaigaStateAtkNormal2_dtor)(arg0 - offsetof(SlgUnit, f34));
+#endif
 }
+#ifdef TARGET_PC
+void SlgUnitTaigaStateAtkNormal2_OnMessageThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitTaigaStateAtkNormal2_OnMessageThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitTaigaStateAtkNormal2_OnMessage(SlgUnitTaigaStateAtkNormal2 *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitTaigaStateAtkNormal2_OnMessage)(arg0 - offsetof(SlgUnit, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitTaigaStateAtkNormal2_OnMessage)(arg0 - offsetof(SlgUnit, f34));
+#endif
 }
+#ifdef TARGET_PC
+void SlgUnitTaigaStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitTaigaStateAtkNormal_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitTaigaStateAtkNormal_dtor(SlgUnitTaigaStateAtkNormal *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitTaigaStateAtkNormal_dtor)(arg0 - offsetof(SlgUnit, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitTaigaStateAtkNormal_dtor)(arg0 - offsetof(SlgUnit, f34));
+#endif
 }
 void SlgUnitTaigaStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitTaigaStateAtkNormal_OnMessage(SlgUnitTaigaStateAtkNormal *, s32);
     SlgUnitTaigaStateAtkNormal_OnMessage((SlgUnitTaigaStateAtkNormal *)(arg0 - offsetof(SlgUnitTaigaStateAtkNormal, f34)), arg1);
 }
 void SlgUnitTaigaStateAtkSpecial_dtorThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitTaigaStateAtkSpecial_dtor(SlgUnitTaigaStateAtkSpecial *, s32);
+#else
     M2C_UNK SlgUnitTaigaStateAtkSpecial_dtor(void *, s32);
+#endif
+#ifdef TARGET_PC
+    SlgUnitTaigaStateAtkSpecial_dtor((SlgUnitTaigaStateAtkSpecial *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
+#else
     SlgUnitTaigaStateAtkSpecial_dtor((void *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitChar30005_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitChar30005_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK SlgUnitChar30005_ctor(void *, s32, s32, s32, s32);
     void *temp_r3;
@@ -1945,6 +2120,9 @@ void SlgUnitChar30005_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitChar30005_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 static inline s32 SelValue8013AC4C(SlgUnit *owner, s32 id, s32 variant) {

@@ -35,7 +35,11 @@ M2C_UNK IzHeap_Free(s32, s32, s32);
 
 M2C_UNK GnkTask_Delete(void *);
 
+#ifdef TARGET_PC
+s32 MrsPad_IsTrigger(u64);
+#else
 s32 MrsPad_IsTrigger(s32, s32);
+#endif
 
 M2C_UNK MrsUnit_dtor(void *, s32);
 
@@ -77,10 +81,18 @@ s32 GnuWipeManager_Get(void);
 
 void * LdCatalog_ctor(void *arg0, void *arg1, const char *arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11);
 
+#ifdef TARGET_PC
+void *LdMovieViewer_ctor(LdMovieViewer *arg0, void *arg1) { /* PC: r4 forwarded to LdViewerBase_ctor */
+#else
 void *LdMovieViewer_ctor(LdMovieViewer *arg0) {
+#endif
     M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
 
+#ifdef TARGET_PC
+    LdViewerBase_ctor(arg0, (M2C_UNK)arg1);
+#else
     ((M2C_UNK (*)(void *))LdViewerBase_ctor)(arg0);
+#endif
     arg0->f10 = ((u8 *)LdMovieViewer_vtbl);
     arg0->f94 = 0;
     arg0->f320 = 0;
@@ -145,6 +157,11 @@ void LdMovieViewer_WipeOut(LdMovieViewer *unused0) {
     GnuWipeManager_StartOut((void *) GnuWipeManager_Get());
 }
 
+#ifdef TARGET_PC
+s32 LdMovieViewer_IsWipeBusy(void) { /* PC: r3 = GnuWipeManager_Get() passed on and IsBusy's r3 returned, per asm */
+    return GnuWipeManager_IsBusy((void *)GnuWipeManager_Get());
+}
+#else
 void LdMovieViewer_IsWipeBusy(void) {
     M2C_UNK GnuWipeManager_Get(void);
     M2C_UNK GnuWipeManager_IsBusy(void *arg0);
@@ -152,6 +169,7 @@ void LdMovieViewer_IsWipeBusy(void) {
     GnuWipeManager_Get();
     ((s32 (*)(void))GnuWipeManager_IsBusy)();
 }
+#endif
 
 s32 LdMovieViewer_IsItemUnlocked(LdMovieViewer *arg0, const s8 *arg1) {
     void IzFree(void *, s32);
@@ -254,7 +272,11 @@ void LdMovieViewer_CmdExecute(LdMovieViewer *arg0) {
     void LdMovieViewer_SetWipe(LdMovieViewer *);
     void AdvSystemPause(void);
     void AdvSystemResume(void);
+#ifdef TARGET_PC
+    s32 MrsPad_IsTrigger(u64);
+#else
     s32 MrsPad_IsTrigger(s32, s32);
+#endif
     s32 GnuWipeManager_Get(void);
     void MrsUnit_SetResult(void *, s32 *);
     
@@ -329,7 +351,11 @@ void LdMovieViewer_CmdExecute(LdMovieViewer *arg0) {
         AdvSystemPause();
         arg0->f58++;
     case 22:
+#ifdef TARGET_PC
+        if (MrsPad_IsTrigger(0x41000ULL) != 0) { /* PC: u64 mask, PPC hi:lo = 0:0x41000 */
+#else
         if (MrsPad_IsTrigger(0, 0x41000) != 0) {
+#endif
             obj121->f4 |= 0x1000;
             arg0->f4 |= 0x8000;
             goto close;

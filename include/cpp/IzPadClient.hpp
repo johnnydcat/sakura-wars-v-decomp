@@ -12,10 +12,18 @@ struct Obj80439668V {
     s32 f4;
     s32 f8;
     s32 fC;
+#ifdef TARGET_PC
+    void *swv_vt_Obj80439668V; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_Obj80439668V, 0x8, void (*)(void *, s32))((void *)this, flag); }
+    s32 m8037F260() { return SWV_VFN(swv_vt_Obj80439668V, 0xC, s32 (*)(void *))((void *)this); }
+    void m8037F8F8() { return SWV_VFN(swv_vt_Obj80439668V, 0x10, void (*)(void *))((void *)this); }
+    s16 m8037F914(s32 a0) { return SWV_VFN(swv_vt_Obj80439668V, 0x14, s16 (*)(void *, s32))((void *)this, a0); }
+#else
     virtual ~Obj80439668V();                                /*  0: deleting dtor IzPadClient_dtor */
     virtual s32 m8037F260();                                /*  1 */
     virtual void m8037F8F8();                               /*  2 */
     virtual s16 m8037F914(s32);                             /*  3 */
+#endif
 };
 #endif
 #endif

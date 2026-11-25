@@ -432,7 +432,11 @@ void AbkAction_ApplyLightTranslation(void *arg0, void *arg1, s32 arg2, void *arg
 }
 
 f32 AbkCalcEase(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
+#ifdef TARGET_PC
+    f64 pow(f64, f64);
+#else
     f64 pow(f32, f32);
+#endif
     s32 IzFtoI(f32);
     f32 IzCosIdx(s32);
 

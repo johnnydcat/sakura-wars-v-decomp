@@ -142,7 +142,11 @@ s32 HyDrawEllipse_CurColor(const f32 *arg0, s32 arg1, s32 arg2) {
     params.unk10 = 0.0f;
     params.unk8 = gHyCurrentEnv->f120->f20;
     params.unk18 = arg1;
+#ifdef TARGET_PC
+    return (s32)(HyDrawEllipse((S8036D664 *)(&params), arg2)); /* PC: the PPC returned its r3 */
+#else
     HyDrawEllipse((S8036D664 *)(&params), arg2);
+#endif
 }
 
 s32 HyDrawBox(S8036D84C *arg0,s32 arg1) {

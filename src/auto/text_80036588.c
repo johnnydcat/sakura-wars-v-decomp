@@ -53,7 +53,11 @@ typedef struct Vec80036E70 { f32 x,y,z,w; } Vec80036E70;
 
 void IzVec_Scale(void*,void*,f32);
 
+#ifdef TARGET_PC
+u8 __cvt_fp2unsigned(f64);
+#else
 u8 __cvt_fp2unsigned(f32);
+#endif
 
 typedef struct T_lbl_805709A0 {
     u8 pad0[0x24];
@@ -71,7 +75,7 @@ static inline void SetSlot_800373F4(S_SetSlot_800373F4_80036588 *ctx, s32 slot) 
  ctx->f120->f4C=slot;
 }
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -96,7 +100,11 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 s32 IzHeap_Alloc(s32, s32, s32);
 
@@ -142,7 +150,11 @@ void fn_80036588(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 *arg4) {
 
 M2C_UNK AbkAction121_ctor(AbkAction121 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3);
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f34 = 0;
     arg0->f4 = AbkAction121_vtbl;
     arg0->f3C = 0;
@@ -154,7 +166,11 @@ M2C_UNK AbkAction121_ctor(AbkAction121 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
 
 void *AbkAction121_dtor(AbkAction121 *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         arg0->f4 = AbkAction121_vtbl;
@@ -175,7 +191,11 @@ void *AbkAction121_dtor(AbkAction121 *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction121_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction121_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction121_ctor(AbkAction121 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -183,6 +203,9 @@ void AbkAction121_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction121_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction121_GetType(void) {
@@ -335,7 +358,11 @@ f32 step=1.0f/(f32)arg0->f50,t,w;
 s32 cam;
 s32 j,k,i,next,model,mode,first; u32 color,hi,lo; Obj803E5B60_pt *entry;
     Obj803E5B60_pt *entry2;
+#ifdef TARGET_PC
+((void (*)(void*, void*))IzMtx_Inverse)(m, (void*)arg1); /* r4 = arg1 untouched per asm */
+#else
 ((void (*)(void*))IzMtx_Inverse)(m);
+#endif
 cam=gHyCurrentEnv->f24;
 IzVec_Sub(tmp,(void*)(cam+0xd0),(void*)(cam+0xc0));
 *(Vec80036E70*)view=*(Vec80036E70*)tmp;

@@ -72,7 +72,7 @@ extern void *AbkAction204_vtbl[16];
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -95,7 +95,11 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -130,7 +134,11 @@ M2C_UNK AbkAction204_ctor(AbkAction204 *arg0, s32 arg1, s32 arg2, s32 arg3) {
  f32 one, zero;
  s32 off, i;
  T_fn_8002F1E0_p **p;
+#ifdef TARGET_PC
+ AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: PPC passed r4..r6 through */
+#else
  AbkAction_ctor(arg0);
+#endif
  p=arg0->f2C->f0;
  arg0->f4=AbkAction204_vtbl;
  if (!SwapU32_80048E44(p[0]->f0) || !SwapU32_80048E44(p[1]->f0) || !SwapU32_80048E44(p[2]->f0) || !SwapU32_80048E44(p[3]->f0)) {
@@ -158,7 +166,11 @@ M2C_UNK AbkAction204_ctor(AbkAction204 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void *AbkAction204_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -169,7 +181,11 @@ void *AbkAction204_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction204_Create(s32 arg0, s32 arg1, s32 arg2) {
+#else
 void AbkAction204_Create(s32 arg0, s32 arg1, s32 arg2) {
+#endif
     M2C_UNK AbkAction204_ctor(AbkAction204 *, s32, s32, s32);
     void *ptr;
 
@@ -177,6 +193,9 @@ void AbkAction204_Create(s32 arg0, s32 arg1, s32 arg2) {
     if (ptr != NULL) {
         AbkAction204_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction204_GetType(void) {
@@ -185,7 +204,11 @@ s32 AbkAction204_GetType(void) {
 
 void AbkAction204_CalcEnter(AbkAction204 *arg0) {
 f32 AbkAction_GetTime(void*,u32);
+#ifdef TARGET_PC
+f64 atan2(f64, f64); f64 fmod(f64, f64); /* the game's "atan2" symbol is fmod (b __ieee754_fmod) */
+#else
 f64 atan2(f32,f32);
+#endif
 
 u32 u0; f32 v0;
 f32 sum;
@@ -212,7 +235,11 @@ if(ABDA_SWAP32(raw)==0) {ok=0;break;}
 v0=obj->f8; u0=__lwbrx(&v0,0); sum+=*(f32*)&u0; off+=4;
 }
 if(ok && !(dst->f18<=sum)) {
+#ifdef TARGET_PC
+v0=fmod(dst->f18,sum);
+#else
 v0=atan2(dst->f18,sum);
+#endif
 dst->f18=v0+sum;
 }
 i++;dst++;offset+=4;
@@ -220,7 +247,11 @@ i++;dst++;offset+=4;
 arg0->f0|=0x10000000;
 }
 
+#ifdef TARGET_PC
+void AbkAction204_CalcUpdate(AbkAction204 *arg0, s32 swv_r4, f32 dt) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction204_CalcUpdate(AbkAction204 *arg0, f32 dt) {
+#endif
 
  T_fn_8002F328_state *state;
  s32 off,i;
@@ -294,13 +325,13 @@ if ((arg0->f0&0x40000000) || !(arg0->f0&0x10000000)) return;
 {
 obj=arg0->f2C;
 raw=obj->f14;
-if ((((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)))==0) {
+if (SWV_SWAP32(raw, (((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000))))==0) {
 raw2=obj->f18;
-AbkAction_ApplyVec4Op(arg0,arg0->f28,((raw2>>24)|((raw2>>8)&0xFF00))|((raw2<<24)|((raw2<<8)&0xFF0000)),&arg0->f30,0);
+AbkAction_ApplyVec4Op(arg0,arg0->f28,SWV_SWAP32(raw2, ((raw2>>24)|((raw2>>8)&0xFF00))|((raw2<<24)|((raw2<<8)&0xFF0000))),&arg0->f30,0);
 arg0->f28->f58|=2;
 } else {
 raw2=obj->f18;
-AbkAction_ApplyVec4Op(arg0,((s32)arg0->f28)+0x10,((raw2>>24)|((raw2>>8)&0xFF00))|((raw2<<24)|((raw2<<8)&0xFF0000)),&arg0->f30,0);
+AbkAction_ApplyVec4Op(arg0,((s32)arg0->f28)+0x10,SWV_SWAP32(raw2, ((raw2>>24)|((raw2>>8)&0xFF00))|((raw2<<24)|((raw2<<8)&0xFF0000))),&arg0->f30,0);
 }
 }
 }

@@ -95,7 +95,11 @@ s32 SlgPadSys_IsInputEnabled(void);
 M2C_UNK fn_801BFED8(void *, s32);
 
 M2C_UNK SlgUnitStateBase_Kill(void *);
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_Phase4Pre(void *);
+#else
 M2C_UNK SlgUnitStateBase_Phase4Pre();
+#endif
 M2C_UNK fn_801B43D8(void *, s32);
 
 extern ;;
@@ -113,6 +117,55 @@ s32 SlgGetCharCategory(s32);
 
 struct VtStageUnit {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VtStageUnit; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VtStageUnit, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VtStageUnit, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VtStageUnit, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_VtStageUnit, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_VtStageUnit, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VtStageUnit, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_VtStageUnit, 0x20, void (*)(void *))((void *)this); }
+    void v07() { return SWV_VFN(swv_vt_VtStageUnit, 0x24, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_VtStageUnit, 0x28, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_VtStageUnit, 0x2C, void (*)(void *))((void *)this); }
+    void v0A() { return SWV_VFN(swv_vt_VtStageUnit, 0x30, void (*)(void *))((void *)this); }
+    void v0B() { return SWV_VFN(swv_vt_VtStageUnit, 0x34, void (*)(void *))((void *)this); }
+    void v0C() { return SWV_VFN(swv_vt_VtStageUnit, 0x38, void (*)(void *))((void *)this); }
+    void v0D() { return SWV_VFN(swv_vt_VtStageUnit, 0x3C, void (*)(void *))((void *)this); }
+    void v0E() { return SWV_VFN(swv_vt_VtStageUnit, 0x40, void (*)(void *))((void *)this); }
+    void v0F() { return SWV_VFN(swv_vt_VtStageUnit, 0x44, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_VtStageUnit, 0x48, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_VtStageUnit, 0x4C, void (*)(void *))((void *)this); }
+    void v12(s32 a0) { return SWV_VFN(swv_vt_VtStageUnit, 0x50, void (*)(void *, s32))((void *)this, a0); }
+    void v13() { return SWV_VFN(swv_vt_VtStageUnit, 0x54, void (*)(void *))((void *)this); }
+    void v14() { return SWV_VFN(swv_vt_VtStageUnit, 0x58, void (*)(void *))((void *)this); }
+    void v15() { return SWV_VFN(swv_vt_VtStageUnit, 0x5C, void (*)(void *))((void *)this); }
+    void v16() { return SWV_VFN(swv_vt_VtStageUnit, 0x60, void (*)(void *))((void *)this); }
+    void v17() { return SWV_VFN(swv_vt_VtStageUnit, 0x64, void (*)(void *))((void *)this); }
+    void v18() { return SWV_VFN(swv_vt_VtStageUnit, 0x68, void (*)(void *))((void *)this); }
+    void v19() { return SWV_VFN(swv_vt_VtStageUnit, 0x6C, void (*)(void *))((void *)this); }
+    void v1A() { return SWV_VFN(swv_vt_VtStageUnit, 0x70, void (*)(void *))((void *)this); }
+    void v1B() { return SWV_VFN(swv_vt_VtStageUnit, 0x74, void (*)(void *))((void *)this); }
+    void v1C() { return SWV_VFN(swv_vt_VtStageUnit, 0x78, void (*)(void *))((void *)this); }
+    void v1D() { return SWV_VFN(swv_vt_VtStageUnit, 0x7C, void (*)(void *))((void *)this); }
+    void v1E() { return SWV_VFN(swv_vt_VtStageUnit, 0x80, void (*)(void *))((void *)this); }
+    void v1F() { return SWV_VFN(swv_vt_VtStageUnit, 0x84, void (*)(void *))((void *)this); }
+    s32 v20(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VtStageUnit, 0x88, s32 (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v21() { return SWV_VFN(swv_vt_VtStageUnit, 0x8C, void (*)(void *))((void *)this); }
+    void v22() { return SWV_VFN(swv_vt_VtStageUnit, 0x90, void (*)(void *))((void *)this); }
+    void v23() { return SWV_VFN(swv_vt_VtStageUnit, 0x94, void (*)(void *))((void *)this); }
+    void v24() { return SWV_VFN(swv_vt_VtStageUnit, 0x98, void (*)(void *))((void *)this); }
+    void v25() { return SWV_VFN(swv_vt_VtStageUnit, 0x9C, void (*)(void *))((void *)this); }
+    void v26() { return SWV_VFN(swv_vt_VtStageUnit, 0xA0, void (*)(void *))((void *)this); }
+    void v27() { return SWV_VFN(swv_vt_VtStageUnit, 0xA4, void (*)(void *))((void *)this); }
+    void v28() { return SWV_VFN(swv_vt_VtStageUnit, 0xA8, void (*)(void *))((void *)this); }
+    void v29() { return SWV_VFN(swv_vt_VtStageUnit, 0xAC, void (*)(void *))((void *)this); }
+    void v2A() { return SWV_VFN(swv_vt_VtStageUnit, 0xB0, void (*)(void *))((void *)this); }
+    void v2B() { return SWV_VFN(swv_vt_VtStageUnit, 0xB4, void (*)(void *))((void *)this); }
+    void v2C(s32 a0, s32 a1, s32 a2) { return SWV_VFN(swv_vt_VtStageUnit, 0xB8, void (*)(void *, s32, s32, s32))((void *)this, a0, a1, a2); }
+    void v2D(s32 a0) { return SWV_VFN(swv_vt_VtStageUnit, 0xBC, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
@@ -130,6 +183,7 @@ struct VtStageUnit {
     virtual void v28(); virtual void v29(); virtual void v2A(); virtual void v2B();
     virtual void v2C(s32 arg0, s32 arg1, s32 arg2);
     virtual void v2D(s32 arg0);
+#endif
 };
 
 void SlgUnitStateBase_Phase3Pre(s32);
@@ -442,13 +496,21 @@ void SlgUnitStateAtkNormal_Phase3Pre(void *arg0) {
 }
 
 void SlgUnitStateAtkNormal_Phase4Pre(SlgUnitChar10002StateAtkNormal *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateBase_Phase4Pre(void *);
+#else
     M2C_UNK SlgUnitStateBase_Phase4Pre();
+#endif
     extern T_lbl_8056FFC8 *gSlgRoot;
 
     f32 v;
     T_lbl_8056FFC8 *p;
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_Phase4Pre(arg0); /* PC: r3 passed through */
+#else
     SlgUnitStateBase_Phase4Pre();
+#endif
     if ((arg0->f48 & 3) == 0) {
         p = gSlgRoot;
         if ((p->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
@@ -526,7 +588,11 @@ if(p) p->fFC=scale;
 void SlgUnitStateAtkNormal_PlayVoice(SlgUnitStateAtkNormal *self) {
     void SlgVoiceMan_Stop(void*,s32);
     s32 SlgVoiceMan_Play(void*,s32,s32,f32);
+#ifdef TARGET_PC
+    f32 IzFRand(f32);
+#else
     f32 IzFRand(s32);
+#endif
     extern T_lbl_8056FF88 *gSlgMain;
     
     S801A67E0_f238_snd *b;
@@ -570,9 +636,21 @@ void SlgUnitStateAtkNormal_PlayVoice(SlgUnitStateAtkNormal *self) {
     }
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateAtkNormal_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitStateAtkNormal_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_dtor(s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkNormal_dtor(s32);
+#endif
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_dtor(arg0 - offsetof(SlgUnitStateAtkNormal, f34), arg1); /* PC: r4 passed through */
+#else
     SlgUnitStateAtkNormal_dtor(arg0 - offsetof(SlgUnitStateAtkNormal, f34));
+#endif
 }
 
 void SlgUnitStateBase_RequestState(void *arg0);
@@ -614,7 +692,11 @@ s32 fn_801C113C(void *);
 s32 fn_801C1A10(void *arg0);
 
 /* data (moved from auto_data/data_804053F0.c) */
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateAtkNormal_dtor(s32, s32);
+#else
 M2C_UNK SlgUnitStateAtkNormal_dtor(s32);
+#endif
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();

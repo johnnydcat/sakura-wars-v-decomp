@@ -58,7 +58,7 @@ static inline void SRTDraw_80050C8C(S_SRTDraw_80050C8C_80050900 *arg0, u8 *mtx, 
     SetVec4W_80050C8C(s, SwapF32p_8004747C(&p[8]), SwapF32p_8004747C(&p[9]), SwapF32p_8004747C(&p[10]));
     IzMtx_CopyScale((s32)mtx, (s32)mtx, s);
     id = ((u32 *)p)[1];
-    arg0->f20->f74(3, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24), SwapF32p_8004747C(&p[0]));
+    arg0->f20->f74(3, mtx, SWV_SWAP32(id, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24)), SwapF32p_8004747C(&p[0]));
 }
 
 static inline f32 ReadSwapF32(f32 *p) {
@@ -69,7 +69,11 @@ static inline f32 ReadSwapF32(f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 s32 IzHeap_Alloc(s32, s32, s32);
 
@@ -114,7 +118,7 @@ M2C_UNK AbkAction604_ctor(AbkAction604 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
     v = **(u32 **)arg0->f2C;
     arg0->f34 = 0.0f;
     arg0->f38 = 0.0f;
-    arg0->f30 = (v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24);
+    arg0->f30 = SWV_SWAP32(v, (v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24));
     arg0->f3C = 0;
     if (arg0->f30 != 0) {
         arg0->f3C = (s32 *)IzHeap_Alloc(gAbkWorkHeap, arg0->f30 * 4, 0);
@@ -132,7 +136,11 @@ M2C_UNK AbkAction604_ctor(AbkAction604 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
 
 void *AbkAction604_dtor(AbkAction604 *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         arg0->f4 = AbkAction604_vtbl;
@@ -147,7 +155,11 @@ void *AbkAction604_dtor(AbkAction604 *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction604_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction604_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction604_ctor(AbkAction604 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -155,6 +167,9 @@ void AbkAction604_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction604_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction604_GetType(void) {
@@ -225,7 +240,7 @@ void fn_80050C8C(void *arg0, void *arg1, Obj803E6878_motion *arg2) {
         ((M2C_UNK (*)(void *, f32))HyObject_SetFrame)(arg2, SwapF32p_8004747C(&p[0]));
     }
     id = ((u32 *)p)[1];
-    HyObject_GetNodeMatrix(arg2, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24));
+    HyObject_GetNodeMatrix(arg2, mtx, SWV_SWAP32(id, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24)));
     SRTDraw_80050C8C(arg0, mtx, p, &t, &s, SwapAngle_80050C8C(SwapF32p_8004747C(&p[5])), SwapAngle_80050C8C(SwapF32p_8004747C(&p[6])), SwapAngle_80050C8C(SwapF32p_8004747C(&p[7])));
 }
 

@@ -63,14 +63,26 @@ extern s32 gSlgWork;
 
 void *GnkTask_New(s32);
 
+#ifdef TARGET_PC
+void *SlgUnitGaran1013_ctor(SlgUnitGaran1013 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: r4-r7 passed through to SlgUnit_ctor */
+#else
 void *SlgUnitGaran1013_ctor(SlgUnitGaran1013 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *);
+#endif
     M2C_UNK fn_801C1B48(void *, u8 *);
     void IzMtx_CopyRotY(void *, void *, s32);
     
     void *temp_r3;
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitGaran1013_vtbl);
     arg0->f34 = &SlgUnitGaran1013_vtbl[14];
     fn_801C1B48(arg0, ((u8 *)SlgUnitGaran1013_vtbl));
@@ -106,7 +118,11 @@ void SlgUnitGaran1013_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitGaran1013_dtor((void *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitGaran1007_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitGaran1007_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitGaran1007_ctor();
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -115,9 +131,16 @@ void SlgUnitGaran1007_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitGaran1007_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 M2C_UNK fn_801C1B48(void *a, u8 *b);
 void IzMtx_CopyRotY(void *a, void *b, s32 c);

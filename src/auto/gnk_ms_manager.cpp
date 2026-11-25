@@ -190,7 +190,11 @@ s32 GnkEffectHeapCreate(s32 arg0);
 
 #pragma push
 
+#ifdef TARGET_PC
+void * GnkMsManager_Create(s32 arg0) {
+#else
 void GnkMsManager_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     s32 GnkMsManager_ctor(GnkMsManager *arg0, s32 arg1);
     extern GnkMsManager *gGnkMsManager;
@@ -201,6 +205,9 @@ void GnkMsManager_Create(s32 arg0) {
         var_r3 = (GnkMsManager *)GnkMsManager_ctor(var_r3, arg0);
     }
     gGnkMsManager = var_r3;
+#ifdef TARGET_PC
+    return (void *)var_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 void GnkMsSetupVoice(s32 arg0, s32 arg1, s32 *arg2) {
@@ -214,6 +221,9 @@ s32 GnkMsIsVoiceReady(void) {
     return (gGnkMsManager)->f48 != 0;
 }
 
+#ifdef TARGET_PC
+struct S80012CC4;
+#endif
 void GnkMsSetOutputMode(s32 arg0) {
     M2C_UNK GnkMsManager_SetOutputMode(struct S80012CC4 *arg0, s32 arg1);
     extern GnkMsManager *gGnkMsManager;
@@ -238,16 +248,34 @@ void GnkMsSetAdxList(s32 arg0) {
     GnkMsManager_SetAdxList((S80012F2C *)gGnkMsManager, arg0);
 }
 
+#ifdef TARGET_PC
+void * GnkMsPlayVoice(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void GnkMsPlayVoice(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     s32 GnkMsManager_PlayVoice(struct S80012CC4 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
     extern GnkMsManager *gGnkMsManager;
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkMsManager_PlayVoice((S80012CC4 *)gGnkMsManager, arg0, arg1, arg2, arg3); /* PC: the PPC returned its r3 */
+#else
     GnkMsManager_PlayVoice((S80012CC4 *)gGnkMsManager, arg0, arg1, arg2, arg3);
+#endif
 }
 
+#ifdef TARGET_PC
+void * GnkMsPlayVoiceById(s32 arg0, s32 arg1, s32 arg2) { /* PC: callers read r3 */
+#else
 void GnkMsPlayVoiceById(s32 arg0, s32 arg1, s32 arg2) {
+#endif
     s32 GnkMsManager_PlayVoiceById(GnkMsManager *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
     extern GnkMsManager *gGnkMsManager;
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkMsManager_PlayVoiceById(gGnkMsManager, arg0, arg1, arg2, arg0); /* PC: the PPC returned its r3 */
+#else
     GnkMsManager_PlayVoiceById(gGnkMsManager, arg0, arg1, arg2, arg0);
+#endif
 }
 
 void GnkMsStopVoice(s32 arg0) {
@@ -265,16 +293,34 @@ void GnkMsPauseVoice(s32 arg0, s32 arg1) {
     }
 }
 
+#ifdef TARGET_PC
+void * GnkMsIsVoicePlaying(s32 arg0) { /* PC: callers read r3 */
+#else
 void GnkMsIsVoicePlaying(s32 arg0) {
+#endif
     M2C_UNK GnkMsManager_IsVoicePlaying(GnkMsManager *arg0, s32 arg1);
     extern GnkMsManager *gGnkMsManager;
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkMsManager_IsVoicePlaying(gGnkMsManager, arg0); /* PC: the PPC returned its r3 */
+#else
     GnkMsManager_IsVoicePlaying(gGnkMsManager, arg0);
+#endif
 }
 
+#ifdef TARGET_PC
+void * GnkMsIsVoicePlayEnd(s32 arg0) { /* PC: callers read r3 */
+#else
 void GnkMsIsVoicePlayEnd(s32 arg0) {
+#endif
     M2C_UNK GnkMsManager_IsVoicePlayEnd(GnkMsManager *arg0, s32 arg1);
     extern GnkMsManager *gGnkMsManager;
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkMsManager_IsVoicePlayEnd(gGnkMsManager, arg0); /* PC: the PPC returned its r3 */
+#else
     GnkMsManager_IsVoicePlayEnd(gGnkMsManager, arg0);
+#endif
 }
 
 void GnkMsSetVoiceVolume(s32 arg0, f32 farg0) {
@@ -301,16 +347,34 @@ s32 GnkMsSetMovieTable(s32 arg0, s32 arg1) {
     return 0;
 }
 
+#ifdef TARGET_PC
+void * GnkMsPlayMovie(s32 arg0, s32 arg1, s32 arg2) { /* PC: callers read r3 */
+#else
 void GnkMsPlayMovie(s32 arg0, s32 arg1, s32 arg2) {
+#endif
     M2C_UNK GnkMsManager_PlayMovie(GnkMsManager *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
     extern GnkMsManager *gGnkMsManager;
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkMsManager_PlayMovie(gGnkMsManager, arg0, arg1, arg2, arg0); /* PC: the PPC returned its r3 */
+#else
     GnkMsManager_PlayMovie(gGnkMsManager, arg0, arg1, arg2, arg0);
+#endif
 }
 
+#ifdef TARGET_PC
+void * GnkMsAddMovie(s32 arg0) { /* PC: callers read r3 */
+#else
 void GnkMsAddMovie(s32 arg0) {
+#endif
     M2C_UNK GnkMsManager_AddMovie(GnkMsManager *arg0, s32 arg1);
     extern GnkMsManager *gGnkMsManager;
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkMsManager_AddMovie(gGnkMsManager, arg0); /* PC: the PPC returned its r3 */
+#else
     GnkMsManager_AddMovie(gGnkMsManager, arg0);
+#endif
 }
 
 void GnkMsSystemResumeMovie(void) {
@@ -337,16 +401,34 @@ void GnkMsSystemPauseMovie(void) {
     GnkMsManager_SystemPauseMovie(gGnkMsManager);
 }
 
+#ifdef TARGET_PC
+void * GnkMsIsMovieReady(void) { /* PC: callers read r3 */
+#else
 void GnkMsIsMovieReady(void) {
+#endif
     s32 GnkMsManager_IsMovieReady(GnkMsManager *arg0);
     extern GnkMsManager *gGnkMsManager;
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkMsManager_IsMovieReady(gGnkMsManager); /* PC: the PPC returned its r3 */
+#else
     GnkMsManager_IsMovieReady(gGnkMsManager);
+#endif
 }
 
+#ifdef TARGET_PC
+void * GnkMsIsMoviePlayEnd(void) { /* PC: callers read r3 */
+#else
 void GnkMsIsMoviePlayEnd(void) {
+#endif
     s32 GnkMsManager_IsMoviePlayEnd(GnkMsManager *arg0);
     extern GnkMsManager *gGnkMsManager;
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkMsManager_IsMoviePlayEnd(gGnkMsManager); /* PC: the PPC returned its r3 */
+#else
     GnkMsManager_IsMoviePlayEnd(gGnkMsManager);
+#endif
 }
 
 void GnkMsSetMovieEnv(s32 arg0) {
@@ -355,11 +437,20 @@ void GnkMsSetMovieEnv(s32 arg0) {
     GnkMsManager_SetMovieEnv(gGnkMsManager, arg0);
 }
 
+#ifdef TARGET_PC
+void * GnkMsGetMovie(void) { /* PC: callers read r3 */
+#else
 void GnkMsGetMovie(void) {
+#endif
     s32 GnkMsManager_GetMovie(GnkMsManager *arg0);
     extern GnkMsManager *gGnkMsManager;
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkMsManager_GetMovie(gGnkMsManager); /* PC: the PPC returned its r3 */
+#else
     GnkMsManager_GetMovie(gGnkMsManager);
+#endif
 }
 
 void GnkMsSetMovieVolume(s32 arg0, f32 farg0) {
@@ -408,7 +499,11 @@ typedef struct S80013DC4 { S80013DC4_MEMBERS } S80013DC4;
     u32 f3F8;
 typedef struct S80014264 { S80014264_MEMBERS } S80014264;
 
+#ifdef TARGET_PC
+s32 IzFtoU(f64);  /* PC: IzFtoU is u32(f64) (b __cvt_fp2unsigned); only f1 is an argument */
+#else
 s32 IzFtoU(f32);
+#endif
 
 M2C_UNK HyScreen_GetViewportSize(s32,f32*,f32*);
 
@@ -422,7 +517,11 @@ M2C_UNK Update__Q34nw4r3snd18SoundArchivePlayerFv(s32);
 void __dt__Q34nw4r3snd18SoundArchivePlayerFv(void *, s32);
 
 void *IzAfsPartition_ctor(void *, s32, s32, void *);
+#ifdef TARGET_PC
+void IzAfsPartitionLoadNw(void *);
+#else
 void IzAfsPartitionLoadNw(void);
+#endif
 s32 IzAfsPartition_IsNotLoading(void *);
 M2C_UNK MlSfdWork_RegistHeap(s32, s32, u32, u32, s32, u32);
 s32 HyTexSystem_GetHeap(void);
@@ -845,7 +944,15 @@ struct ObjBase {
     u8 pad[0x10];
 };
 struct Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_Obj, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_Obj, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_Obj, 0x10, void (*)(void *))((void *)this); }
+    void destroy() { return SWV_VFN(swv_vt_Obj, 0x14, void (*)(void *))((void *)this); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void destroy();
+#endif
 };
 
 void GnkMsManager_StopBGM(GnkMsManager *, s32);
@@ -856,11 +963,22 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct VBase48 {
     u8 pad[0x48];
+#ifdef TARGET_PC
+    void *swv_vt_VBase48; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VBase48, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VBase48, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VBase48, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_VBase48, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_VBase48, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VBase48, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_VBase48, 0x20, void (*)(void *))((void *)this); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06();
+#endif
 };
 
-static inline void DeleteObj10(IzBaseV *p) { delete p; } 
+static inline void DeleteObj10(IzBaseV *p) { SWV_VDELETE(p); } 
 static inline void CallObjV01(Obj *p) { p->v01(); } 
 static inline void CallVTask11(GnkTaskV *p) { p->m800074F8(); } 
 
@@ -874,14 +992,23 @@ void GnkDeleteArray(s32 arg0);
 
 s32 GnkEnvGetLast(void);
 
+#ifdef TARGET_PC
+void * GnkMsPlayBGM(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void GnkMsPlayBGM(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void OSReport(const char *, ...);
     s32 GnkMsManager_PlayBGM(GnkMsManager *, s32, s32, s32);
     extern Str803B6F6C lbl_803B6F6C;
     extern GnkMsManager *gGnkMsManager;
 
     OSReport(lbl_803B6F6C.s15, arg0, arg1, arg2, arg3);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkMsManager_PlayBGM(gGnkMsManager, arg0, arg2, arg3); /* PC: the PPC returned its r3 */
+#else
     GnkMsManager_PlayBGM(gGnkMsManager, arg0, arg2, arg3);
+#endif
 }
 
 void GnkMsStopBGM(s32 arg0) {
@@ -922,10 +1049,19 @@ s32 GnkMsIsBGMPaused(s32 arg0) {
     return 0;
 }
 
+#ifdef TARGET_PC
+void * GnkMsIsBGMPausedPlaying(s32 arg0) { /* PC: callers read r3 */
+#else
 void GnkMsIsBGMPausedPlaying(s32 arg0) {
+#endif
     M2C_UNK GnkMsManager_IsBGMPausedPlaying(GnkMsManager *, s32);
     extern GnkMsManager *gGnkMsManager;
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkMsManager_IsBGMPausedPlaying(gGnkMsManager, arg0); /* PC: the PPC returned its r3 */
+#else
     GnkMsManager_IsBGMPausedPlaying(gGnkMsManager, arg0);
+#endif
 }
 
 void GnkMsSetBGMVolume(s32 arg0, f32 farg0) {
@@ -934,11 +1070,20 @@ void GnkMsSetBGMVolume(s32 arg0, f32 farg0) {
     GnkMsManager_SetBGMVolume(gGnkMsManager, arg0, farg0);
 }
 
+#ifdef TARGET_PC
+/* PC: a tail call whose f1 result the callers read; on i386 it must be returned (x87 st0) */
+f32 GnkMsGetBGMVolume(s32 arg0) {
+    f32 GnkMsManager_GetBGMVolume(s32, s32);
+    extern GnkMsManager *gGnkMsManager;
+    return GnkMsManager_GetBGMVolume((s32)gGnkMsManager, arg0);
+}
+#else
 void GnkMsGetBGMVolume(s32 arg0) {
     f32 GnkMsManager_GetBGMVolume(s32, s32);
     extern GnkMsManager *gGnkMsManager;
     GnkMsManager_GetBGMVolume((s32)gGnkMsManager, arg0);
 }
+#endif
 
 void GnkMsFadeBGM(s32 arg0, f32 farg0, f32 farg1) {
     void GnkMsManager_FadeBGM(S80013DC4 *, s32, f32, f32);
@@ -959,10 +1104,19 @@ s32 GnkMsLoadGroup(s32 arg0, s32 arg1) {
     return GnkMsManager_LoadGroup((s32)gGnkMsManager, arg0, arg1);
 }
 
+#ifdef TARGET_PC
+void * GnkMsStartSound(s32 arg0, s32 arg1, s32 arg2) { /* PC: callers read r3 */
+#else
 void GnkMsStartSound(s32 arg0, s32 arg1, s32 arg2) {
+#endif
     M2C_UNK GnkMsManager_StartSound(GnkMsManager *, s32, s32, s32);
     extern GnkMsManager *gGnkMsManager;
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkMsManager_StartSound(gGnkMsManager, arg0, arg1, arg2); /* PC: the PPC returned its r3 */
+#else
     GnkMsManager_StartSound(gGnkMsManager, arg0, arg1, arg2);
+#endif
 }
 
 void GnkMsStopSound(s32 arg0) {
@@ -980,10 +1134,19 @@ void GnkMsPauseAllSounds(s32 arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void * GnkMsIsSoundFree(s32 arg0) { /* PC: callers read r3 */
+#else
 void GnkMsIsSoundFree(s32 arg0) {
+#endif
     M2C_UNK GnkMsManager_IsSoundFree(s32, s32);
     extern GnkMsManager *gGnkMsManager;
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkMsManager_IsSoundFree((s32)gGnkMsManager, arg0); /* PC: the PPC returned its r3 */
+#else
     GnkMsManager_IsSoundFree((s32)gGnkMsManager, arg0);
+#endif
 }
 
 void fn_80011FAC(s32 arg0, f32 farg0) {
@@ -1011,18 +1174,36 @@ void fn_80011FAC(s32 arg0, f32 farg0) {
     GnkMsManager_StartSound(gGnkMsManager, arg0, var_r5, 0);
 }
 
+#ifdef TARGET_PC
+/* PC: the volume (f1) passes through to BasicSound::SetVolume(frames, volume) */
+void GnkMsSetSoundVolumeNow(s32 arg0, f32 farg0) {
+    void GnkMsManager_SetSoundVolumeNow(s32, s32, f32);
+    extern GnkMsManager *gGnkMsManager;
+    GnkMsManager_SetSoundVolumeNow((s32)gGnkMsManager, arg0, farg0);
+}
+#else
 void GnkMsSetSoundVolumeNow(s32 arg0) {
     void GnkMsManager_SetSoundVolumeNow(s32, s32);
     extern GnkMsManager *gGnkMsManager;
     GnkMsManager_SetSoundVolumeNow((s32)gGnkMsManager, arg0);
 }
+#endif
 
+#ifdef TARGET_PC
+void GnkMsSetSoundVolume(s32 arg0, s32 arg1, f32 farg0) {
+    void GnkMsManager_SetSoundVolume(s32, s32, s32, f32);
+    extern GnkMsManager *gGnkMsManager;
+
+    GnkMsManager_SetSoundVolume((s32)gGnkMsManager, arg0, arg1, farg0);
+}
+#else
 void GnkMsSetSoundVolume(s32 arg0, s32 arg1) {
     void GnkMsManager_SetSoundVolume(s32, s32, s32);
     extern GnkMsManager *gGnkMsManager;
 
     GnkMsManager_SetSoundVolume((s32)gGnkMsManager, arg0, arg1);
 }
+#endif
 
 s32 GnkMsGetBankGroup(s32 arg0) {
     u32 GnkCalcStringCrc(char *);
@@ -1095,10 +1276,19 @@ s32 GnkMsGetGroupBaseId(u32 arg0) {
     return ret;
 }
 
+#ifdef TARGET_PC
+void * GnkMsSaveSoundHeap(void) { /* PC: callers read r3 */
+#else
 void GnkMsSaveSoundHeap(void) {
+#endif
     M2C_UNK GnkMsManager_SaveSoundHeap(GnkMsManager *);
     extern GnkMsManager *gGnkMsManager;
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkMsManager_SaveSoundHeap(gGnkMsManager); /* PC: the PPC returned its r3 */
+#else
     GnkMsManager_SaveSoundHeap(gGnkMsManager);
+#endif
 }
 
 void GnkMsLoadSoundHeap(s32 arg0) {
@@ -1110,6 +1300,7 @@ void GnkMsLoadSoundHeap(s32 arg0) {
 void GnkMsReleaseSoundHandle(s32 arg0) {
     void GnkMsManager_ReleaseSoundHandle(GnkMsManager *, s32);
     extern GnkMsManager *gGnkMsManager;
+    
     GnkMsManager_ReleaseSoundHandle(gGnkMsManager, arg0);
 }
 
@@ -1118,7 +1309,11 @@ void GnkMsReleaseSoundHandle(s32 arg0) {
 s32 GnkMsManager_ctor(GnkMsManager *arg0, s32 arg1) {
  u32 GnkCalcStringCrc(char *);
  void GnkSoundHandle_ctor(s32 *); s32 GnkSoundHandle_dtor(s32,s32);
+#ifdef TARGET_PC
+ M2C_UNK GnkTask_ctor2(void *, s32);
+#else
  M2C_UNK GnkTask_ctor2(void *);
+#endif
  void __ct__Q34nw4r3snd15DvdSoundArchiveFv(void *); void __ct__Q34nw4r3snd18SoundArchivePlayerFv(void *); void __ct__Q34nw4r3snd9SoundHeapFv(void *);
  void __construct_array(void *,void *,void *,s32,s32);
  void AIInit(s32); void AXInit(void); void MIXInit(void);
@@ -1132,7 +1327,11 @@ s32 GnkMsManager_ctor(GnkMsManager *arg0, s32 arg1) {
  s32 base, base2; const Unk803B5D08 *table; u32 *out; s32 off; Vfn_80012208_p *p;
     u8 *buf; u32 size, size2; s32 i,k; u32 j;
  u8 *buf2; f32 zero;
+#ifdef TARGET_PC
+ GnkTask_ctor2(arg0, arg1);
+#else
  GnkTask_ctor2(arg0);
+#endif
  arg0->f10=GnkMsManager_vtbl;
  __ct__Q34nw4r3snd15DvdSoundArchiveFv(arg0->f154); __ct__Q34nw4r3snd18SoundArchivePlayerFv(arg0->f2E0); __ct__Q34nw4r3snd9SoundHeapFv(arg0->f3CC);
  __construct_array(arg0->f418,GnkSoundHandle_ctor,GnkSoundHandle_dtor,4,8);
@@ -1257,7 +1456,7 @@ obj->m803ABC68();
 obj->m803ABC78();
 if(arg0->f38 && MlSfdSystem_IsBusy()==0) {
 if(arg0->f44) {
-delete (IzBaseV *)arg0->f44;
+SWV_VDELETE((IzBaseV *)arg0->f44);
 arg0->f44=0;
 }
 arg0->f34++;
@@ -1287,7 +1486,11 @@ void GnkMsManager_Phase2Pre(GnkMsManager *arg0) {
             o = (IzBaseV *)GnkNew(0x38);
             if (o) o = (IzBaseV *)(IzAfsPartition_ctor(o, arg0->f50, arg0->f54, &arg0->f58));
             arg0->f44 = (T_Obj803DFC78_44 *)o;
+#ifdef TARGET_PC
+            IzAfsPartitionLoadNw(o); /* PC: PPC passed the new partition (r3) */
+#else
             IzAfsPartitionLoadNw();
+#endif
             arg0->f64 = arg0->f64 + 1;
             break;
         case 1:
@@ -1589,15 +1792,15 @@ s32 GnkMsManager_FindAdxList(S8001307C *arg0, u32 arg1) {
     GnkAdxListChunk *chunk;
 
     magic = *arg0->f4C;
-    if (magic != IzFourCC(0x414C5354)) {
+    if (magic != IzFourCC(SWV_FOURCC(0x414C5354))) {
         return -1;
     }
     header = (Obj803DFC78_f4C *)arg0->f4C;
     raw = header->f8;
-    offset = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
+    offset = SWV_SWAP32(raw, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     chunk = (GnkAdxListChunk *)((u8 *)header + offset);
     raw = chunk->count;
-    return GnkMsManager_SearchAdxList(arg0, chunk->entries, 0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)), arg1);
+    return GnkMsManager_SearchAdxList(arg0, chunk->entries, 0, SWV_SWAP32(raw, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))), arg1);
 }
 
 s32 GnkMsManager_SearchAdxList(void *arg0, u32 *table, s32 base, s32 count, u32 key) {
@@ -1613,13 +1816,13 @@ s32 GnkMsManager_SearchAdxList(void *arg0, u32 *table, s32 base, s32 count, u32 
         return key == table[base] ? base : -1;
     }
     raw = table[base];
-    if (key == (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) {
+    if (key == SWV_SWAP32(raw, (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))))) {
         return base;
     }
     half = count / 2;
     mid = base + half;
     raw = table[mid];
-    value = ((raw << 8) & 0xFF0000) | (raw << 24) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    value = SWV_SWAP32(raw, ((raw << 8) & 0xFF0000) | (raw << 24) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     if (key < value) {
         return GnkMsManager_SearchAdxList(arg0, table, base, half, key);
     }
@@ -1772,7 +1975,11 @@ s32 GnkMsManager_OpenMovie(GnkMsManager *arg0, s32 arg1, s32 arg2, s32 arg3, s32
     M2C_UNK GnuMovie_AddMovie(s32, s32);
     void MlSfdControl_SetDir(void *, s32);
     void MlSfdControl_Analyze(void *);
+#ifdef TARGET_PC
+    M2C_UNK MlSfdDraw_SetDrawHeight(T_Obj803DFC78_6C *, f32);
+#else
     M2C_UNK MlSfdDraw_SetDrawHeight(s32, f32);
+#endif
     s32 new_var;
     M2C_UNK GnkMsManager_StopMovie(GnkMsManager *);
     void GnkMsManager_SetMovieEnv(GnkMsManager *, s32);
@@ -1812,7 +2019,7 @@ s32 GnkMsManager_OpenMovie(GnkMsManager *arg0, s32 arg1, s32 arg2, s32 arg3, s32
     arg0->fC0 = arg4;
     arg0->fC4 = id;
     arg0->fC8 = arg5;
-    MlSfdDraw_SetDrawHeight((s32)arg0->f6C, lbl_80570E7C);
+    MlSfdDraw_SetDrawHeight(PC_CAST(T_Obj803DFC78_6C *)(s32)arg0->f6C, lbl_80570E7C);
     GnkMsManager_SetMovieEnv((GnkMsManager *)arg0, GnkEnvGetLast());
     tbl = *(Tbl7 *) lbl_803B6F50;
     {
@@ -1915,10 +2122,16 @@ void GnkMsManager_PauseMovie(GnkMsManager *arg0, s32 arg1) {
 
 M2C_UNK GnkMsManager_SystemPauseMovie(GnkMsManager *arg0) {
     arg0->fC4 = 1;
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 M2C_UNK GnkMsManager_SystemResumeMovie(GnkMsManager *arg0) {
     arg0->fC4 = 0;
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 s32 GnkMsManager_IsMovieReady(GnkMsManager *arg0) {
@@ -2203,11 +2416,19 @@ M2C_UNK GnkMsManager_SetBGMMasterVolume(s32 arg0, f32 farg0) {
 
 s32 GnkMsManager_LoadGroup(s32 arg0, s32 arg1, s32 arg2) {
     s32 LoadGroup__Q34nw4r3snd18SoundArchivePlayerFUlPQ34nw4r3snd22SoundMemoryAllocatableUl(s32, s32, s32, s32);
+#ifdef TARGET_PC
+    s32 IsLoadedGroup__Q34nw4r3snd18SoundArchivePlayerCFUl(s32, s32);
+    s32 var_r31;
+
+    var_r31 = 1;
+    if (IsLoadedGroup__Q34nw4r3snd18SoundArchivePlayerCFUl(arg0 + 0x2E0, arg1) == 0) { /* PC: r4 = the group id */
+#else
     s32 IsLoadedGroup__Q34nw4r3snd18SoundArchivePlayerCFUl(s32);
     s32 var_r31;
 
     var_r31 = 1;
     if (IsLoadedGroup__Q34nw4r3snd18SoundArchivePlayerCFUl(arg0 + 0x2E0) == 0) {
+#endif
         var_r31 = LoadGroup__Q34nw4r3snd18SoundArchivePlayerFUlPQ34nw4r3snd22SoundMemoryAllocatableUl(arg0 + 0x2E0, arg1, arg0 + 0x3CC, arg2);
     }
     return var_r31;
@@ -2268,13 +2489,26 @@ M2C_UNK GnkMsManager_PauseAllSounds(GnkMsManager *arg0, s32 arg1) {
         }
         i++;
     } while (i < 8);
+#ifdef TARGET_PC
+    return (M2C_UNK)(Update__Q34nw4r3snd18SoundArchivePlayerFv((s32)arg0->f2E0)); /* PC: the PPC returned its r3 */
+#else
     Update__Q34nw4r3snd18SoundArchivePlayerFv((s32)arg0->f2E0);
+#endif
 }
 
 s32 GnkMsManager_IsSoundFree(s32 arg0, s32 arg1) {
     return *(s32 *) arg1 == 0;
 }
 
+#ifdef TARGET_PC
+void GnkMsManager_SetSoundVolumeNow(s32 arg0, s32 arg1, f32 farg0) {
+    void SetVolume__Q44nw4r3snd6detail10BasicSoundFfi(void *, s32, f32);
+
+    if ((void **) arg1 != NULL && *(void **) arg1 != NULL) {
+        SetVolume__Q44nw4r3snd6detail10BasicSoundFfi(*(void **) arg1, 0, farg0);
+    }
+}
+#else
 void GnkMsManager_SetSoundVolumeNow(s32 arg0, s32 arg1) {
     M2C_UNK SetVolume__Q44nw4r3snd6detail10BasicSoundFfi(void *, s32);
 
@@ -2282,7 +2516,17 @@ void GnkMsManager_SetSoundVolumeNow(s32 arg0, s32 arg1) {
         SetVolume__Q44nw4r3snd6detail10BasicSoundFfi(*(void **) arg1, 0);
     }
 }
+#endif
 
+#ifdef TARGET_PC
+void GnkMsManager_SetSoundVolume(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
+    void SetVolume__Q44nw4r3snd6detail10BasicSoundFfi(void *, s32, f32);
+
+    if ((void **) arg1 != NULL && *(void **) arg1 != NULL) {
+        SetVolume__Q44nw4r3snd6detail10BasicSoundFfi(*(void **) arg1, arg2, farg0);
+    }
+}
+#else
 void GnkMsManager_SetSoundVolume(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK SetVolume__Q44nw4r3snd6detail10BasicSoundFfi(void *, s32);
 
@@ -2290,6 +2534,7 @@ void GnkMsManager_SetSoundVolume(s32 arg0, s32 arg1, s32 arg2) {
         SetVolume__Q44nw4r3snd6detail10BasicSoundFfi(*(void **) arg1, arg2);
     }
 }
+#endif
 
 M2C_UNK GnkMsManager_SaveSoundHeap(GnkMsManager *arg0) {
     s32 SaveState__Q34nw4r3snd9SoundHeapFv(s32);
@@ -2298,11 +2543,19 @@ M2C_UNK GnkMsManager_SaveSoundHeap(GnkMsManager *arg0) {
 }
 
 M2C_UNK GnkMsManager_LoadSoundHeap(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK LoadState__Q34nw4r3snd9SoundHeapFi(s32, s32);
+#else
     M2C_UNK LoadState__Q34nw4r3snd9SoundHeapFi(s32);
+#endif
     GnkMsManager *obj = (GnkMsManager *)arg0;
 
     if (arg1 <= obj->fD8) {
+#ifdef TARGET_PC
+        LoadState__Q34nw4r3snd9SoundHeapFi(arg0 + 0x3CC, arg1); /* PC: PPC passed r4 through */
+#else
         LoadState__Q34nw4r3snd9SoundHeapFi(arg0 + 0x3CC);
+#endif
         obj->fD8 = arg1;
     }
 }
@@ -2375,7 +2628,11 @@ void GnkMsManager_SetupSoundArchive(GnkMsManager *arg0) {
 
 u32 GnkCalcStringCrc(char *arg0);
 
+#ifdef TARGET_PC
+M2C_UNK GnkTask_ctor2(void *arg0, s32 arg1);
+#else
 M2C_UNK GnkTask_ctor2(void *arg0);
+#endif
 
 /* this file's last .sdata2 constants (named; defined at the end so references stay named) */
 extern const f32 lbl_80570E78 = 60.0f;

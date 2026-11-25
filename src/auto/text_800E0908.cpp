@@ -1,5 +1,8 @@
 /* Functions from 0x800E0908 to 0x800E15CC, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#ifdef TARGET_PC
+#include "revolution/gx_wgpipe.h"
+#endif
 #include "cls/SysStrap.h"
 #include "cls/IzPadClient.h"
 #include "cls/IzFile.h"
@@ -38,6 +41,18 @@ extern void *SysStrap_vtbl[];
 
 static inline void DrawVertexE1084(s16 x, s16 y, u8 *alpha) {
 u8 a;
+#ifdef TARGET_PC
+SWV_WGP_S16(x);
+SWV_WGP_S16(y);
+SWV_WGP_S16(0);
+a=*alpha;
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(a);
+SWV_WGP_S16(x);
+SWV_WGP_S16(y);
+#else
 *(volatile s16*)0xCC008000=x;
 *(volatile s16*)0xCC008000=y;
 *(volatile s16*)0xCC008000=0;
@@ -48,11 +63,19 @@ a=*alpha;
 *(volatile u8*)0xCC008000=a;
 *(volatile s16*)0xCC008000=x;
 *(volatile s16*)0xCC008000=y;
+#endif
 }
 
 void DCFlushRange(void *, u32);
 
-struct VAtC { u8 pad[0xC]; virtual void v01(s32); };
+struct VAtC { u8 pad[0xC]; 
+#ifdef TARGET_PC
+    void *swv_vt_VAtC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VAtC, 0x8, void (*)(void *, s32))((void *)this, a0); }
+#else
+    virtual void v01(s32);
+#endif
+     };
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -119,7 +142,7 @@ void *SysStrap_dtor(SysStrap *arg0, s32 arg1) {
     if (arg0 != 0) {
         child = (GnkTaskV *)arg0->f48;
         arg0->f10 = ((M2C_UNK *)SysStrap_vtbl);
-        delete child;
+        SWV_VDELETE(child);
         GnkMainHeapFree(arg0->f58, 0);
         GnkMainHeapFree(arg0->f5C, 0);
         GnkTask_dtor(arg0, 0);
@@ -137,7 +160,11 @@ typedef struct V_SysStrap_Phase2Pre_input {
 } V_SysStrap_Phase2Pre_input;
 void SysStrap_Phase2Pre(SysStrap *arg0) {
     void *GnkNew(s32);
+#ifdef TARGET_PC
+    void SysStrap_MakeTplName(s32, s32);
+#else
     M2C_UNK SysStrap_MakeTplName(void *, s32);
+#endif
     void *IzFile_ctor(void *, const char *, s32, s32);
     s32 IzFile_IsError(void *);
     void IzFile_Open(void *);
@@ -156,7 +183,7 @@ void SysStrap_Phase2Pre(SysStrap *arg0) {
 
     switch (arg0->f34) {
     case 0:
-        SysStrap_MakeTplName(buf, 0);
+        SysStrap_MakeTplName(PC_CAST(s32)buf, 0);
         p = (IzFile *)GnkNew(0x10);
         if (p != 0) p = (IzFile *)IzFile_ctor(p, lbl_803BA6D8.f0, (s32)buf, 0);
         arg0->f4C = p;
@@ -195,7 +222,7 @@ void SysStrap_Phase2Pre(SysStrap *arg0) {
         arg0->f34 = 5;
         break;
     case 5:
-        SysStrap_MakeTplName(buf2, 1);
+        SysStrap_MakeTplName(PC_CAST(s32)buf2, 1);
         p = (IzFile *)GnkNew(0x10);
         if (p != 0) p = (IzFile *)IzFile_ctor(p, lbl_803BA6D8.f0, (s32)buf2, 0);
         arg0->f4C = p;
@@ -312,7 +339,11 @@ M2C_UNK SysStrap_InitTexObj(M2C_UNK *arg0, S802B8B90 *arg1, M2C_UNK arg2) {
     void *TPLGet(void *, u32);
     M2C_UNK GXInitTexObj(void *, s32, u16, u16, s32, s32, s32, M2C_UNK);
     M2C_UNK GXInitTexObjCI(void *, s32, u16, u16, s32, s32, s32, M2C_UNK, M2C_UNK);
+#ifdef TARGET_PC
+    M2C_UNK GXInitTexObjLOD(void *, s32, s32, f32, f32, f32, u8, u8, s32); /* (obj, min, mag, min_lod, max_lod, bias, bias_clamp, edge_lod, aniso) */
+#else
     M2C_UNK GXInitTexObjLOD(void *, s32, s32, s32, f32, f32, f32, u8, s32);
+#endif
     M2C_UNK GXInitTlutObj(void *, s32, s32, u16);
     M2C_UNK GXLoadTlut(void *, s32);
     s32 sp10[4];
@@ -341,7 +372,11 @@ M2C_UNK SysStrap_InitTexObj(M2C_UNK *arg0, S802B8B90 *arg1, M2C_UNK arg2) {
         GXInitTexObj(arg0, temp_r9->f8, temp_r9->f2, temp_r9->f0, type, temp_r9->fC, temp_r9->f10, flag);
     }
     temp_r7 = temp_r3->f0;
+#ifdef TARGET_PC
+    GXInitTexObjLOD(arg0, temp_r7->f14, temp_r7->f18, (f32) temp_r7->f21, (f32) temp_r7->f22, temp_r7->f1C, 0, temp_r7->f20, 0); /* r6 = 0 bias_clamp, r7 edge_lod, r8 aniso */
+#else
     GXInitTexObjLOD(arg0, temp_r7->f14, temp_r7->f18, 0, (f32) temp_r7->f21, (f32) temp_r7->f22, temp_r7->f1C, temp_r7->f20, 0);
+#endif
 }
 
 M2C_UNK SysStrap_SetupGX(void) {
@@ -389,7 +424,11 @@ M2C_UNK SysStrap_SetupGX(void) {
     PSMTXScale(sp8, 0.00156250002f, 0.00208333344f, 1.0f);
     GXLoadTexMtxImm(sp8, 0x1E, 1);
     GXSetNumTexGens(1);
+#ifdef TARGET_PC
+    return (M2C_UNK)(GXSetTexCoordGen2(0, 1, 4, 0x1E, 0, 0x7D)); /* PC: the PPC returned its r3 */
+#else
     GXSetTexCoordGen2(0, 1, 4, 0x1E, 0, 0x7D);
+#endif
 }
 void SysStrap_MakeTplName(s32 arg0,s32 arg1) {
 M2C_UNK strcpy(s32,s32);

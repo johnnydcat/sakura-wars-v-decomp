@@ -11,11 +11,20 @@
 #include "cls/GnkDebugMenuBase.h"
 #ifdef __cplusplus
 struct Obj803E71D0V : GnkTaskV {
+#ifdef TARGET_PC
+    void slot12() { return SWV_VFN(swv_vt_GnkTaskV, 0x38, void (*)(void *))((void *)this); }
+    u64 m80063C40() { return SWV_VFN(swv_vt_GnkTaskV, 0x3C, u64 (*)(void *))((void *)this); }
+    void m80063C2C(void *a0) { return SWV_VFN(swv_vt_GnkTaskV, 0x40, void (*)(void *, void *))((void *)this, a0); }
+    s32 m80063C24(void *a0) { return SWV_VFN(swv_vt_GnkTaskV, 0x44, s32 (*)(void *, void *))((void *)this, a0); }
+    void m80063A90() { return SWV_VFN(swv_vt_GnkTaskV, 0x48, void (*)(void *))((void *)this); }
+#else
     virtual void slot12();                                  /* 12: null in GnkDebugMenuBase_vtbl (pure virtual) */
     virtual u64 m80063C40();                                /* 13: the node's value (8 bytes, returned in r3:r4) */
     virtual void m80063C2C(void *);                         /* 14: set the value from a variant */
     virtual s32 m80063C24(void *);                          /* 15 */
-    virtual void m80063A90();                               /* 16: not in GnkDebugMenuBase_vtbl itself; every derived
+    virtual void m80063A90();
+#endif
+                                   /* 16: not in GnkDebugMenuBase_vtbl itself; every derived
                                                                vtable (MrsDebugGamma_vtbl, ...) has GnkDebugMenu_OnActivate here */
 };
 #endif

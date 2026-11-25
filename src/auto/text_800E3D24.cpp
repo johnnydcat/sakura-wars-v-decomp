@@ -57,7 +57,7 @@ static inline void MenuClearFlags63AC(LdCatalog *p,u32 mask) { p->f4&=~mask; }
 
 void IzFree(void *, s32);
 
-static inline u32 Swap32_B071C(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
+static inline u32 Swap32_B071C(u32 x) { return SWV_SWAP32(x, (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))); }
 
 extern s32 lbl_8044AE00[4];
 
@@ -72,6 +72,16 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct VMotion {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VMotion; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VMotion, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VMotion, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VMotion, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VMotion, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_VMotion, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VMotion, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VMotion, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -79,12 +89,17 @@ struct VMotion {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg1);
+#endif
 };
 
 static inline void MotionCall03(VMotion *p, s32 a, s32 b) { p->v03(a,b); } 
 static inline void MotionCall06(VMotion *p, s32 a) { p->v06(a); } 
 
+#ifdef TARGET_PC
+M2C_UNK IzMtx_Identity(void *);
+#else
 M2C_UNK IzMtx_Identity();
+#endif
 
 
 M2C_UNK GnkTagErrorf(s32, void *, ...);
@@ -312,7 +327,7 @@ void LdCatalog_Release(LdCatalog *arg0) {
     GnkTaskV *p;
     s32 i, j;
     if (arg0->f98) {
-        delete ((GnkTaskV *)arg0->f98);
+        SWV_VDELETE(((GnkTaskV *)arg0->f98));
         arg0->f98 = 0;
     }
     p = ((GnkTaskV *)arg0->f94);
@@ -517,13 +532,21 @@ void LdCatalog_Phase3Pre(LdCatalog *arg0) {
     M2C_UNK GnuEnvChange_dtor(void *, s32);
     M2C_UNK GnuTextBuf_Draw(void *);
     M2C_UNK HyEnv_GetMatrix(void *);
+#ifdef TARGET_PC
+    M2C_UNK IzMtx_Identity(void *);
+#else
     M2C_UNK IzMtx_Identity();
+#endif
     extern void *gHyCurrentEnv;
     u8 sp8[0x20];
 
     GnuEnvChange_ctor(sp8, 3, 0x64, 1, 1);
+#ifdef TARGET_PC
+    IzMtx_Identity((void *)HyEnv_GetMatrix(gHyCurrentEnv)); /* PC: r3 = the HyEnv_GetMatrix result */
+#else
     HyEnv_GetMatrix(gHyCurrentEnv);
     IzMtx_Identity();
+#endif
     if (arg0->f4 & 0x4000) {
         GnuTextBuf_Draw(&arg0->fCC[0]);
     }
@@ -575,7 +598,7 @@ void LdCatalog_SetPageThumbnails(LdCatalog *arg0, s32 arg1) {
             index = j + nine;
             entry = *(s32 *)(((u8 *)arg0->fBC) + rowoff + column);
             if (entry != 0) {
-                AbkData_SetResource(res, entry, 0x48544558, index, 0, 0);
+                AbkData_SetResource(res, entry, SWV_FOURCC(0x48544558), index, 0, 0);
                 obj = ((arg0->f98)->f120);
                 if (obj != NULL) {
                     MotionCall03(obj, id, 1);
@@ -705,7 +728,11 @@ s32 i, busy, old, result0, result1; T_LdCatalog_CmdExecute_value *value;
 s32 idx;
 
 void *GnkTask_New(s32);
+#ifdef TARGET_PC
+s32 MrsPad_IsHold(u64);s32 MrsPad_IsTrigger(u64);
+#else
 s32 MrsPad_IsHold(u64);s32 MrsPad_IsTrigger(s32,s32);
+#endif
 M2C_UNK GnuWipeManager_StartOut(void*);s32 GnuWipeManager_IsBusy(void*);void GnuWipeManager_SetVisible(void*,s32);
 M2C_UNK SysCaution_ReqCmdClose(s32);
 void MrsUnit_SetResult(void*,s32*);
@@ -770,11 +797,19 @@ if(MrsPad_IsHold(0x20000000)){SysRequestAdvSE(8,0,0);goto down;}
 if(MrsPad_IsHold(0x80000000)){SysRequestAdvSE(8,0,0);goto next;}
 if(MrsPad_IsHold(0x40000000)){SysRequestAdvSE(8,0,0);goto prev;}
 }
+#ifdef TARGET_PC
+if(MrsPad_IsTrigger(0x100010ULL)){ /* PC: (r3:r4) = one u64 mask */
+#else
 if(MrsPad_IsTrigger(0,0x100010)){
+#endif
 if(arg0->fAC_p[arg0->fA0+arg0->f9C*9].f8!=0)SysRequestAdvSE(3,0,0);
 else{SysRequestAdvSE(1,0,0);goto accept;}
 }
+#ifdef TARGET_PC
+if(MrsPad_IsTrigger(0x200020ULL)){SysRequestAdvSE(2,0,0);goto cancel;}break; /* PC: (r3:r4) = one u64 mask */
+#else
 if(MrsPad_IsTrigger(0,0x200020)){SysRequestAdvSE(2,0,0);goto cancel;}break;
+#endif
 case 15:prevpage:
 arg0->f58=15;LdCatalog_DeselectItem(arg0,arg0->f9C,arg0->fA0);LdCatalog_SetPageThumbnails(arg0,arg0->f9C);
 if(--arg0->f9C<0)arg0->f9C=arg0->fB8-1;
@@ -838,7 +873,7 @@ arg0->fA4=20.0f;arg0->f58++;break;
 case 61:
 arg0->fA4-=((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);if(arg0->fA4>0.0f)break;
 GnuWipeManager_SetVisible((void*)GnuWipeManager_Get(),1);
-if(arg0->f98){delete (GnkTaskV*)arg0->f98;arg0->f98=0;}
+if(arg0->f98){SWV_VDELETE((GnkTaskV*)arg0->f98);arg0->f98=0;}
 result0=-1;MrsUnit_SetResult(arg0,&result0);break;
 case 70:accept:
 arg0->f58=70;if(arg0->f98->f120)AbkPlayer_SetCurrentMomlistId((s32)arg0->f98->f120,1,0,10);
@@ -846,7 +881,7 @@ arg0->fA4=40.0f;arg0->f58++;break;
 case 71:
 arg0->fA4-=((f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44);if(arg0->fA4>0.0f)break;
 MenuClearFlags63AC(arg0,0x6000);GnuWipeManager_SetVisible((void*)GnuWipeManager_Get(),1);
-if(arg0->f98){delete (GnkTaskV*)arg0->f98;arg0->f98=0;}
+if(arg0->f98){SWV_VDELETE((GnkTaskV*)arg0->f98);arg0->f98=0;}
 result1=arg0->fA0+arg0->f9C*9;MrsUnit_SetResult(arg0,&result1);break;
 }
 }

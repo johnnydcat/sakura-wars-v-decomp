@@ -145,13 +145,26 @@ struct ObjBase {
     u8 pad[0x10];
 };
 struct DelObj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj();
+#endif
 };
 struct Slot3Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Slot3Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Slot3Obj, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_Slot3Obj, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Slot3Obj, 0x10, void (*)(void *))((void *)this); }
+    void slot3() { return SWV_VFN(swv_vt_Slot3Obj, 0x14, void (*)(void *))((void *)this); }
+#else
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
     virtual void slot3();
+#endif
 };
 
 #pragma cplusplus reset
@@ -170,9 +183,9 @@ void *HyFont_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3,T_fn_80365220_arg1 *a
     HyFont *obj;
 
     if (gHyFont == NULL) {
-        obj = (void *)GnkNew(0xE60);
+        obj = PC_CAST(HyFont *) (void *)GnkNew(0xE60);
         if (obj != NULL) {
-            obj = HyFont_ctor(obj, arg0, arg1, arg2, arg3, arg4);
+            obj = PC_CAST(HyFont *) HyFont_ctor(obj, arg0, arg1, arg2, arg3, arg4);
         }
         gHyFont = obj;
         if (obj->f4 & 0x20000000) {
@@ -188,7 +201,7 @@ extern "C" void HyFont_Destroy(void) {
     extern s32 gHyFontReady;
 
     if (gHyFont != 0) {
-        delete (DelObj *)gHyFont;
+        SWV_VDELETE((DelObj *)gHyFont);
         gHyFont = 0;
         gHyFontReady = 0;
     }
@@ -208,30 +221,46 @@ s32 HyFont_Reload(void) {
     if (obj == NULL) {
         return 0;
     }
-    HyFont_ReloadCacheTexture(obj);
+    HyFont_ReloadCacheTexture(PC_CAST(HyFont *) obj);
     return 1;
 }
 
 s32 HyFont_NextFrame(void) {
+#ifdef TARGET_PC
+    void HyGlyphCache_NextFrame(void *);
+#else
     M2C_UNK HyGlyphCache_NextFrame();
+#endif
 
     if (HyFont_Get() == 0) {
         return 0;
     }
+#ifdef TARGET_PC
+    HyGlyphCache_NextFrame((void *) HyFont_Get()); /* PC: r3 = the HyFont_Get result */
+#else
     HyGlyphCache_NextFrame();
+#endif
     return 1;
 }
 
 u8 HyFont_Expand2bpp(s32 arg0) {
 extern const s32 lbl_80575680;
 s32 table=lbl_80575680;
+#ifdef TARGET_PC
+return (u8)(table >> (24 - 8 * (arg0 & 3))); /* PC: byte arg0&3 of the big-endian word */
+#else
 return ((u8*)&table)[arg0&3];
+#endif
 }
 
 u8 HyFont_Expand2To4(s32 arg0) {
 extern const s32 lbl_80575684;
 s32 table=lbl_80575684;
+#ifdef TARGET_PC
+return (u8)(table >> (24 - 8 * (arg0 & 3))); /* PC: byte arg0&3 of the big-endian word */
+#else
 return ((u8*)&table)[arg0&3];
+#endif
 }
 
 u8 HyFont_Expand3To4(s32 arg0) {
@@ -258,7 +287,11 @@ void * HyFont_ctor(HyFont *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, T_fn_80
 void *HyFont_ctor(HyFont *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,T_fn_80365220_arg1 *arg5) {
     HyFont *self = arg0;
     s32 HyFont_Setup(HyFont *, s32, s32, s32, s32, T_fn_80365220_arg1 *);
+#ifdef TARGET_PC
+    void *HyFont_CreatePalette(HyFont *);
+#else
     void HyFont_CreatePalette(HyFont *);
+#endif
     void HyFont_SetPalette(HyFont *, s32);
     void HyGlyphCache_ctor(void *);
     extern void *HyFont_vtbl[4];
@@ -351,11 +384,23 @@ s32 HyFont_Setup(HyFont *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, T_fn_8036
 s32 HyFont_Setup(HyFont *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,T_fn_80365220_arg1 *arg5) {
     M2C_UNK HyFont_BuildAsciiTexture(HyFont *);
     M2C_UNK HyFont_CreateCacheTexture(HyFont *);
+#ifdef TARGET_PC
+    s32 HyFont_ParseAsciiHeader(HyFont *, s32);
+#else
     M2C_UNK HyFont_ParseAsciiHeader();
+#endif
+#ifdef TARGET_PC
+    s32 HyFont_ParseKanjiHeader(HyFont *, s32);
+#else
     s32 HyFont_ParseKanjiHeader();
+#endif
     M2C_UNK HyFont_ParseCodeTable(T_fn_803650D4_self *, s32, s32);
     M2C_UNK HyFont_ParseWidthTable(HyFont *, T_fn_80365220_arg1 *);
+#ifdef TARGET_PC
+    HyFont_ParseAsciiHeader(arg0, arg1); /* PC: r3/r4 still hold arg0/arg1 */
+#else
     HyFont_ParseAsciiHeader();
+#endif
     HyFont_ParseWidthTable(arg0, arg5);
     HyFont_ParseKanjiHeader(arg0, arg2);
     HyFont_ParseCodeTable((T_fn_803650D4_self *)arg0, arg3, arg4);
@@ -372,7 +417,11 @@ s32 HyFont_Setup(HyFont *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,T_fn_80365
 extern "C" s32 HyFont_BuildAsciiTexture(HyFont *arg0) {
 s32 HyRoundUpPow2(s32);
 M2C_UNK IzMemSet(void*,s32,s32);
+#ifdef TARGET_PC
+void *HyFont_CreatePalette(HyFont *);
+#else
 void HyFont_CreatePalette(HyFont *);
+#endif
 s32 HyFont_IsExtendedAscii(HyFont *); s32 HyFont_IsProportional(HyFont *);
 void HyFont_BlitGlyph(HyFont *,u8*,s32,u32,u32,u8*,s32,s32,u32);
 s32 HyFont_NextGlyphData(void*,s32,s32,s32,s32);
@@ -430,7 +479,11 @@ self->active=1;return 1;
 extern "C" void *HyTexSurface_ctor2(void *, s32, s32, u32, s32, s32, s32);
 extern "C" void *IzMalloc(s32, s32);
 extern "C" M2C_UNK IzMemSet(void *, s32, s32);
+#ifdef TARGET_PC
+extern "C" void *HyFont_CreatePalette(HyFont *);
+#else
 extern "C" void HyFont_CreatePalette(HyFont *);
+#endif
 extern "C" M2C_UNK HyTexUnit_SetPalette(s32, s32);
 extern "C" s32 HyFont_CreateCacheTexture(HyFont *arg0) {
     void *buf;
@@ -465,7 +518,11 @@ extern "C" s32 HyFont_CreateCacheTexture(HyFont *arg0) {
 }
 #pragma cplusplus reset
 
+#ifdef TARGET_PC
+void * HyFont_CreatePalette(HyFont *arg0) {
+#else
 void HyFont_CreatePalette(HyFont *arg0) {
+#endif
     HyFont *self = arg0;
     s32 GnkNew(s32);
     s32 HyPalette_ctor(s32, s32, s32, u8 *);
@@ -479,12 +536,19 @@ void HyFont_CreatePalette(HyFont *arg0) {
         }
         self->fE48 = var_r3;
     }
+#ifdef TARGET_PC
+    return (void *)var_r3; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 void HyFont_SetPalette(HyFont *arg0, s32 arg1);
 
 void HyFont_SetPalette(HyFont *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 HyPaletteUnit_SetColors(s32 /* S8036CDEC *, held as s32 in f3C */, void *);
+#else
     M2C_UNK HyPaletteUnit_SetColors();
+#endif
     void IzMemCopy(s32, s32, s32);
     extern u32 gHyFontPalettes[256];
     HyTexSurface *obj;
@@ -540,7 +604,7 @@ s32 HyFont_CacheGlyph(void *arg0, s32 arg1, u16 arg2, u32 arg3)
   u32 off;
   u32 a;
   u32 b;
-  self=arg0;
+  self=PC_CAST(HyFont *) arg0;
   if (!(self->fE3C_1))
     return 0;
   pixel = 0;
@@ -641,7 +705,7 @@ void HyFont_ReloadCacheTexture(HyFont *arg0) {
 s32 HyFont_FindGlyph(HyFont *arg0, u16 code);
 
 s32 HyFont_FindGlyph(HyFont *arg0, u16 code) {
-u8 *ret = NULL;
+u8 *ret = PC_CAST(u8 *) NULL;
 s32 div;
 s32 size;
 s32 c;
@@ -696,10 +760,10 @@ a=arg0->fDDE;
 b=arg0->fDDC;
 d=arg0->fDD4;
 c=arg0->fE56;
-a=(a>>8)|(a<<8);
-b=(b>>8)|(b<<8);
-d=((d>>24)|((d>>8)&0xFF00))|((d<<24)|((d<<8)&0xFF0000));
-c=(c>>8)|(c<<8);
+a=SWV_SWAP16(a, (a>>8)|(a<<8));
+b=SWV_SWAP16(b, (b>>8)|(b<<8));
+d=SWV_SWAP32(d, ((d>>24)|((d>>8)&0xFF00))|((d<<24)|((d<<8)&0xFF0000)));
+c=SWV_SWAP16(c, (c>>8)|(c<<8));
 arg0->fDDE=a;
 arg0->fDDC=b;
 arg0->fDD4=d;
@@ -736,11 +800,11 @@ s32 HyFont_ParseKanjiHeader(HyFont *arg0, s32 arg1) {
     c = arg0->fDC0;
     d = arg0->fDC4;
     e = arg0->fDD8;
-    wc = ((c >> 24) | ((c >> 8) & 0xFF00)) | ((c << 24) | ((c << 8) & 0xFF0000));
-    wd = ((d >> 24) | ((d >> 8) & 0xFF00)) | ((d << 24) | ((d << 8) & 0xFF0000));
-    ca = (a >> 8) | (a << 8);
-    cb = (b >> 8) | (b << 8);
-    we = ((e >> 24) | ((e >> 8) & 0xFF00)) | ((e << 24) | ((e << 8) & 0xFF0000));
+    wc = SWV_SWAP32(c, ((c >> 24) | ((c >> 8) & 0xFF00)) | ((c << 24) | ((c << 8) & 0xFF0000)));
+    wd = SWV_SWAP32(d, ((d >> 24) | ((d >> 8) & 0xFF00)) | ((d << 24) | ((d << 8) & 0xFF0000)));
+    ca = SWV_SWAP16(a, (a >> 8) | (a << 8));
+    cb = SWV_SWAP16(b, (b >> 8) | (b << 8));
+    we = SWV_SWAP32(e, ((e >> 24) | ((e >> 8) & 0xFF00)) | ((e << 24) | ((e << 8) & 0xFF0000)));
     arg0->fDC0 = wc;
     arg0->fDC4 = wd;
     arg0->fDE2 = ca;
@@ -772,10 +836,10 @@ s32 HyFont_ParseCodeTable(T_fn_803650D4_self *arg0, s32 arg1, s32 arg2) {
  self->fDA8=arg2;
  IzMemCopy((s32)&sp8,arg2+4,4);
  v=sp8;
- sp8=(((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)));
+ sp8=SWV_SWAP32(v, (((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000))));
  count=(s32)sp8/8;
  self->fDC8=count;
- allocated=IzMalloc(count*8,0);
+ allocated=PC_CAST(u32 *) IzMalloc(count*8,0);
  self->fDB4=allocated;
  if(!allocated)return 0;
  p=allocated; i=0; offset=0;
@@ -783,9 +847,9 @@ s32 HyFont_ParseCodeTable(T_fn_803650D4_self *arg0, s32 arg1, s32 arg2) {
  IzMemCopy((s32)p,(s32)(arg0->fDA8+offset+0x10),4);
  IzMemCopy((s32)(p+1),(s32)(arg0->fDA8+offset+0x14),4);
  v=p[0]; offset+=8; i++;
- p[0]=(((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)));
+ p[0]=SWV_SWAP32(v, (((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000))));
  w=p[1];
- p[1]=(((w>>24)|((w>>8)&0xFF00))|((w<<24)|((w<<8)&0xFF0000)));
+ p[1]=SWV_SWAP32(w, (((w>>24)|((w>>8)&0xFF00))|((w<<24)|((w<<8)&0xFF0000))));
  p+=2;
  }
  return 1;
@@ -807,7 +871,7 @@ s32 HyFont_ParseWidthTable(HyFont *arg0, T_fn_80365220_arg1 *arg1) {
  s32 mode;
  if(arg1!=0) {
  tag=arg1->f0;
- if(tag==IzFourCC(0x48465052)) goto valid;
+ if(tag==IzFourCC(SWV_FOURCC(0x48465052))) goto valid;
  }
  {
  if(self->fE4C) {IzFree(self->fE4C,0);self->fE4C=NULL;}
@@ -815,11 +879,11 @@ s32 HyFont_ParseWidthTable(HyFont *arg0, T_fn_80365220_arg1 *arg1) {
  return 0;
  }
  valid:
- mode=HyFont_IsExtendedAscii((void*)arg0); size=0x60; if(mode) size=0xE0;
+ mode=HyFont_IsExtendedAscii(PC_CAST(HyFont *) (void*)arg0); size=0x60; if(mode) size=0xE0;
  if(!self->fE4C) self->fE4C=IzMalloc(size,0);
  if(!self->fE50) self->fE50=IzMalloc(size*16,0);
  v=arg1->f8;
- IzMemCopy(arg0->fE4C_1,(s32)arg1+(((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000))),size);
+ IzMemCopy(arg0->fE4C_1,(s32)arg1+SWV_SWAP32(v, (((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)))),size);
  IzMemSet(self->fE50,0,size*16);
  return 1;
 }
@@ -836,9 +900,9 @@ u8 *HyFont_FindGlyphHashed(HyFont *arg0, u32 arg1) {
     u32 key;
 
     if (base == NULL || self->fDB0 == 0) {
-        return NULL;
+        return PC_CAST(u8 *) NULL;
     }
-    ret = NULL;
+    ret = PC_CAST(u8 *) NULL;
     entry = arg0->fDB8_1 + arg0->fDBC_1[arg1 % arg0->fDD0_1] * 2;
     for (;;) {
         key = entry[0];

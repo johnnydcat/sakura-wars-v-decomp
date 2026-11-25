@@ -154,7 +154,7 @@ extern void IzTask_Slot30();
 
 extern char *lbl_8056EFB0;
 extern char *lbl_8056EFBC;
-extern const char lbl_8056EFC0;
+extern SWV_DATA_CONST char lbl_8056EFC0;
 
 extern T_lbl_8043B210 gGnkSequenceParam;
 
@@ -166,7 +166,7 @@ void GnuTextBuf_Print(void *,char *);
 /* ---- types and data of the file's static initialiser (defined at the end; merged from auto/text_800746D4.c) ---- */
 typedef struct { u32 a, b, c; } Ptmf_800746D4;
 typedef struct { u32 id; u32 name; Ptmf_800746D4 fn; } Ent_800746D4;
-extern const Ent_800746D4 MrsMessage_CommandTable[7];
+extern SWV_DATA_CONST Ent_800746D4 MrsMessage_CommandTable[7];
 extern u32 lbl_803E804C[0x9];
 extern u32 lbl_803E8070[0x13];
 extern u32 lbl_803E80BC[0x1];
@@ -310,7 +310,7 @@ void MrsMessage_Clear(void *arg0) {
     M2C_UNK IzFree(void *, s32);
     s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     u32 strlen(const char *);
-    extern const char lbl_8056EFC0;
+    extern SWV_DATA_CONST char lbl_8056EFC0;
     const char *s = &lbl_8056EFC0;
     MrsMessage *self = arg0;
     MrsUnit_Str *obj;
@@ -556,15 +556,15 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
     void Variant_dtor();
     extern char *gIzEmptyString;
     
-    extern const char lbl_8056EFC4[6];
-    extern const char lbl_8056EFCC[2];
-    extern const char lbl_8056EFD0[2];
-    extern const char lbl_8056EFD4[3];
-    extern const char lbl_8056EFD8[4];
-    extern const char lbl_8056EFDC[4];
-    extern const char lbl_8056EFE0[2];
-    extern const char lbl_8056EFE4[2];
-    extern const char lbl_8056EFE8[3];
+    extern SWV_DATA_CONST char lbl_8056EFC4[6];
+    extern SWV_DATA_CONST char lbl_8056EFCC[2];
+    extern SWV_DATA_CONST char lbl_8056EFD0[2];
+    extern SWV_DATA_CONST char lbl_8056EFD4[3];
+    extern SWV_DATA_CONST char lbl_8056EFD8[4];
+    extern SWV_DATA_CONST char lbl_8056EFDC[4];
+    extern SWV_DATA_CONST char lbl_8056EFE0[2];
+    extern SWV_DATA_CONST char lbl_8056EFE4[2];
+    extern SWV_DATA_CONST char lbl_8056EFE8[3];
     u8 table[0x280];
     Iter80073 it;
     u8 list[0x14];
@@ -594,7 +594,11 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
     T_MrsMessage_Parse_entry *entry;
     f32 k2, k1, fz, fw, fh; IzStrIter *itemT = (IzStrIter *)item; MrsMessage *obj = (MrsMessage *)arg0; T_MrsMessageSpan_dtor_arg0 *listT = (T_MrsMessageSpan_dtor_arg0 *)list;
 
+#ifdef TARGET_PC
+    base = (char *)lbl_803E81D0 - 0x210; /* PC: the strings at CommandTable+0x228.. are in lbl_803E81D0 (ROM 0x803E81D0 = table + 0x210); the PC .data layout differs */
+#else
     base = (char *)MrsMessage_CommandTable;
+#endif
     MrsMessage_ClearCells(arg0);
     MrsMessage_ReleaseProcesses(obj);
     MrsMessage_ClearProcesses(obj);
@@ -1296,12 +1300,20 @@ void MrsMessage_start(void *arg0) {
 }
 
 void MrsMessage_stop(void *arg0) {
+#ifdef TARGET_PC
+    void MrsMessage_Release(MrsMessage *);
+#else
     void MrsMessage_Release();
+#endif
     void MrsMessage_Clear(void *);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
+#ifdef TARGET_PC
+    MrsMessage_Release((MrsMessage *)arg0); /* PC: PPC passed arg0 in r3 */
+#else
     MrsMessage_Release();
+#endif
     MrsMessage_Clear(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
@@ -1348,8 +1360,8 @@ void MrsMessage_init(T_MrsMessage_init_arg0 *arg0) {
  data=arg0->f48;
  b=data->f8;
  a=data->f4;
- size=(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+
- (((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)));
+ size=SWV_SWAP32(a, (((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000))))+
+ SWV_SWAP32(b, (((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000))));
  arg0->f37C=GnkMainHeapAlloc(size,0);
  IzMemCopy(arg0->f37C,data,size);
  height=arg0->f370;
@@ -1544,19 +1556,19 @@ extern char lbl_8056EF94[];
 extern char lbl_8056EF9C[];
 extern char lbl_8056EFA4[];
 
-__declspec(section ".data") const Ent_800746D4 MrsMessage_CommandTable[7] = { { 0x1, (u32)&lbl_8056EF78, { 0x0, 0x0, 0x0 } }, { 0x2, (u32)&lbl_8056EF80, { 0x0, 0x0, 0x0 } }, { 0x1121000, (u32)&lbl_8056EF88, { 0x0, 0x0, 0x0 } }, { 0x1121001, (u32)&lbl_8056EF90, { 0x0, 0x0, 0x0 } }, { 0x1121002, (u32)&lbl_8056EF94, { 0x0, 0x0, 0x0 } }, { 0x1121003, (u32)&lbl_8056EF9C, { 0x0, 0x0, 0x0 } }, { 0x0, (u32)&lbl_8056EFA4, { 0x0, 0x0, 0x0 } } };
-__declspec(section ".data") u32 lbl_803E804C[0x9] = { 0x82F18140, 0x81428141, 0x81B881AC, 0x81498148, 0x81458164, 0x81638169, 0x816A8175, 0x81768177, 0x81780000 };
-__declspec(section ".data") u32 lbl_803E8070[0x13] = { 0x829F82A0, 0x82A982AA, 0x82B382B4, 0x82BD82BE, 0x82C882CD, 0x82CE82CF, 0x82DC82E1, 0x82E282E7, 0x82EC82ED, 0x83408341, 0x834A834B, 0x83548355, 0x835E835F, 0x8369836E, 0x836F8370, 0x837D8383, 0x83848389, 0x838E838F, 0x83950000 };
-__declspec(section ".data") u32 lbl_803E80BC[0x1] = { 0x82A182A2 };
-__declspec(section ".data") u32 lbl_803E80C0_part[0xF] = { 0x82AB82AC, 0x82B582B6, 0x82BF82C0, 0x82C982D0, 0x82D182D2, 0x82DD82E8, 0x82EE8342, 0x8343834C, 0x834D8356, 0x83578360, 0x8361836A, 0x83718372, 0x8373837E, 0x838A8390, 0x0 };
-__declspec(section ".data") u32 lbl_803E80FC[0x1] = { 0x82A382A4 };
-__declspec(section ".data") u32 lbl_803E8100_part[0x11] = { 0x82AD82AE, 0x82B782B8, 0x82C182C2, 0x82C382CA, 0x82D382D4, 0x82D582DE, 0x82E382E4, 0x82E98344, 0x8345834E, 0x834F8358, 0x83598362, 0x83638364, 0x836B8374, 0x83758376, 0x83808385, 0x8386838B, 0x83940000 };
-__declspec(section ".data") u32 lbl_803E8144[0x1] = { 0x82A582A6 };
-__declspec(section ".data") u32 lbl_803E8148_part[0xF] = { 0x82AF82B0, 0x82B982BA, 0x82C482C5, 0x82CB82D6, 0x82D782D8, 0x82DF82EA, 0x82EF8346, 0x83478350, 0x8351835A, 0x835B8365, 0x8366836C, 0x83778378, 0x83798381, 0x838C8391, 0x83960000 };
-__declspec(section ".data") u32 lbl_803E8184[0x13] = { 0x82A782A8, 0x82B182B2, 0x82BB82BC, 0x82C682C7, 0x82CC82D9, 0x82DA82DB, 0x82E082E5, 0x82E682EB, 0x82F08348, 0x83498352, 0x8353835C, 0x835D8367, 0x8368836D, 0x837A837B, 0x837C8382, 0x83878388, 0x838D8392, 0x0, 0x0 };
-__declspec(section ".data") u32 lbl_803E81D0[0x40] = { (u32)&lbl_803E804C, (u32)&lbl_803E8070, (u32)&lbl_803E80BC, (u32)&lbl_803E80FC, (u32)&lbl_803E8144, (u32)&lbl_803E8184, 0x6D657373, 0x61676520, 0x746F6F20, 0x6C6F6E67, 0x0, 0x83818362, 0x835A815B, 0x835782AA, 0x92B789DF, 0x82AC82DC, 0x82B78142, 0x0, 0x666F726D, 0x61742069, 0x6E76616C, 0x69640000, 0x835E834F, 0x82CC8F91, 0x8EAE82AA, 0x957390B3, 0x82C582B7, 0x0, 0x746F6F20, 0x6D616E79, 0x20737562, 0x6D6F6475, 0x6C650000, 0x83548375, 0x83828357, 0x8385815B, 0x838B82AA, 0x91BD82B7, 0x82AC82DC, 0x82B78142, 0x0, 0x835E834F, 0x82CC8F91, 0x8EAE82AA, 0x957390B3, 0x82C582B7, 0x81420000, 0x6D6F6475, 0x6C65206E, 0x6F742066, 0x6F756E64, 0x0, 0x83828357, 0x8385815B, 0x838B8B4E, 0x93AE8EB8, 0x94730000, 0x957390B3, 0x82C895B6, 0x8E9A82AA, 0x93FC82C1, 0x82C482A2, 0x82DC82B7, 0x81420000 };
-__declspec(section ".data") u32 lbl_803E82D0[0x6] = { 0x6D657373, 0x61676520, 0x62756666, 0x65722066, 0x756C6C00, 0x0 };
-__declspec(section ".data") u32 lbl_803E82E8[0x4] = { 0x6E6F7420, 0x496E6974, 0x69616C69, 0x7A656400 };
+__declspec(section ".data") SWV_DATA_CONST Ent_800746D4 MrsMessage_CommandTable[7] = { { 0x1, (u32)&lbl_8056EF78, { 0x0, 0x0, 0x0 } }, { 0x2, (u32)&lbl_8056EF80, { 0x0, 0x0, 0x0 } }, { 0x1121000, (u32)&lbl_8056EF88, { 0x0, 0x0, 0x0 } }, { 0x1121001, (u32)&lbl_8056EF90, { 0x0, 0x0, 0x0 } }, { 0x1121002, (u32)&lbl_8056EF94, { 0x0, 0x0, 0x0 } }, { 0x1121003, (u32)&lbl_8056EF9C, { 0x0, 0x0, 0x0 } }, { 0x0, (u32)&lbl_8056EFA4, { 0x0, 0x0, 0x0 } } };
+__declspec(section ".data") u32 lbl_803E804C[0x9] = { SWV_FOURCC(0x82F18140), SWV_FOURCC(0x81428141), SWV_FOURCC(0x81B881AC), SWV_FOURCC(0x81498148), SWV_FOURCC(0x81458164), SWV_FOURCC(0x81638169), SWV_FOURCC(0x816A8175), SWV_FOURCC(0x81768177), SWV_FOURCC(0x81780000) };
+__declspec(section ".data") u32 lbl_803E8070[0x13] = { SWV_FOURCC(0x829F82A0), SWV_FOURCC(0x82A982AA), SWV_FOURCC(0x82B382B4), SWV_FOURCC(0x82BD82BE), SWV_FOURCC(0x82C882CD), SWV_FOURCC(0x82CE82CF), SWV_FOURCC(0x82DC82E1), SWV_FOURCC(0x82E282E7), SWV_FOURCC(0x82EC82ED), SWV_FOURCC(0x83408341), SWV_FOURCC(0x834A834B), SWV_FOURCC(0x83548355), SWV_FOURCC(0x835E835F), SWV_FOURCC(0x8369836E), SWV_FOURCC(0x836F8370), SWV_FOURCC(0x837D8383), SWV_FOURCC(0x83848389), SWV_FOURCC(0x838E838F), SWV_FOURCC(0x83950000) };
+__declspec(section ".data") u32 lbl_803E80BC[0x1] = { SWV_FOURCC(0x82A182A2) };
+__declspec(section ".data") u32 lbl_803E80C0_part[0xF] = { SWV_FOURCC(0x82AB82AC), SWV_FOURCC(0x82B582B6), SWV_FOURCC(0x82BF82C0), SWV_FOURCC(0x82C982D0), SWV_FOURCC(0x82D182D2), SWV_FOURCC(0x82DD82E8), SWV_FOURCC(0x82EE8342), SWV_FOURCC(0x8343834C), SWV_FOURCC(0x834D8356), SWV_FOURCC(0x83578360), SWV_FOURCC(0x8361836A), SWV_FOURCC(0x83718372), SWV_FOURCC(0x8373837E), SWV_FOURCC(0x838A8390), SWV_FOURCC(0x0) };
+__declspec(section ".data") u32 lbl_803E80FC[0x1] = { SWV_FOURCC(0x82A382A4) };
+__declspec(section ".data") u32 lbl_803E8100_part[0x11] = { SWV_FOURCC(0x82AD82AE), SWV_FOURCC(0x82B782B8), SWV_FOURCC(0x82C182C2), SWV_FOURCC(0x82C382CA), SWV_FOURCC(0x82D382D4), SWV_FOURCC(0x82D582DE), SWV_FOURCC(0x82E382E4), SWV_FOURCC(0x82E98344), SWV_FOURCC(0x8345834E), SWV_FOURCC(0x834F8358), SWV_FOURCC(0x83598362), SWV_FOURCC(0x83638364), SWV_FOURCC(0x836B8374), SWV_FOURCC(0x83758376), SWV_FOURCC(0x83808385), SWV_FOURCC(0x8386838B), SWV_FOURCC(0x83940000) };
+__declspec(section ".data") u32 lbl_803E8144[0x1] = { SWV_FOURCC(0x82A582A6) };
+__declspec(section ".data") u32 lbl_803E8148_part[0xF] = { SWV_FOURCC(0x82AF82B0), SWV_FOURCC(0x82B982BA), SWV_FOURCC(0x82C482C5), SWV_FOURCC(0x82CB82D6), SWV_FOURCC(0x82D782D8), SWV_FOURCC(0x82DF82EA), SWV_FOURCC(0x82EF8346), SWV_FOURCC(0x83478350), SWV_FOURCC(0x8351835A), SWV_FOURCC(0x835B8365), SWV_FOURCC(0x8366836C), SWV_FOURCC(0x83778378), SWV_FOURCC(0x83798381), SWV_FOURCC(0x838C8391), SWV_FOURCC(0x83960000) };
+__declspec(section ".data") u32 lbl_803E8184[0x13] = { SWV_FOURCC(0x82A782A8), SWV_FOURCC(0x82B182B2), SWV_FOURCC(0x82BB82BC), SWV_FOURCC(0x82C682C7), SWV_FOURCC(0x82CC82D9), SWV_FOURCC(0x82DA82DB), SWV_FOURCC(0x82E082E5), SWV_FOURCC(0x82E682EB), SWV_FOURCC(0x82F08348), SWV_FOURCC(0x83498352), SWV_FOURCC(0x8353835C), SWV_FOURCC(0x835D8367), SWV_FOURCC(0x8368836D), SWV_FOURCC(0x837A837B), SWV_FOURCC(0x837C8382), SWV_FOURCC(0x83878388), SWV_FOURCC(0x838D8392), SWV_FOURCC(0x0), SWV_FOURCC(0x0) };
+__declspec(section ".data") u32 lbl_803E81D0[0x40] = { (u32)&lbl_803E804C, (u32)&lbl_803E8070, (u32)&lbl_803E80BC, (u32)&lbl_803E80FC, (u32)&lbl_803E8144, (u32)&lbl_803E8184, SWV_FOURCC(0x6D657373), SWV_FOURCC(0x61676520), SWV_FOURCC(0x746F6F20), SWV_FOURCC(0x6C6F6E67), SWV_FOURCC(0x0), SWV_FOURCC(0x83818362), SWV_FOURCC(0x835A815B), SWV_FOURCC(0x835782AA), SWV_FOURCC(0x92B789DF), SWV_FOURCC(0x82AC82DC), SWV_FOURCC(0x82B78142), SWV_FOURCC(0x0), SWV_FOURCC(0x666F726D), SWV_FOURCC(0x61742069), SWV_FOURCC(0x6E76616C), SWV_FOURCC(0x69640000), SWV_FOURCC(0x835E834F), SWV_FOURCC(0x82CC8F91), SWV_FOURCC(0x8EAE82AA), SWV_FOURCC(0x957390B3), SWV_FOURCC(0x82C582B7), SWV_FOURCC(0x0), SWV_FOURCC(0x746F6F20), SWV_FOURCC(0x6D616E79), SWV_FOURCC(0x20737562), SWV_FOURCC(0x6D6F6475), SWV_FOURCC(0x6C650000), SWV_FOURCC(0x83548375), SWV_FOURCC(0x83828357), SWV_FOURCC(0x8385815B), SWV_FOURCC(0x838B82AA), SWV_FOURCC(0x91BD82B7), SWV_FOURCC(0x82AC82DC), SWV_FOURCC(0x82B78142), SWV_FOURCC(0x0), SWV_FOURCC(0x835E834F), SWV_FOURCC(0x82CC8F91), SWV_FOURCC(0x8EAE82AA), SWV_FOURCC(0x957390B3), SWV_FOURCC(0x82C582B7), SWV_FOURCC(0x81420000), SWV_FOURCC(0x6D6F6475), SWV_FOURCC(0x6C65206E), SWV_FOURCC(0x6F742066), SWV_FOURCC(0x6F756E64), SWV_FOURCC(0x0), SWV_FOURCC(0x83828357), SWV_FOURCC(0x8385815B), SWV_FOURCC(0x838B8B4E), SWV_FOURCC(0x93AE8EB8), SWV_FOURCC(0x94730000), SWV_FOURCC(0x957390B3), SWV_FOURCC(0x82C895B6), SWV_FOURCC(0x8E9A82AA), SWV_FOURCC(0x93FC82C1), SWV_FOURCC(0x82C482A2), SWV_FOURCC(0x82DC82B7), SWV_FOURCC(0x81420000) };
+__declspec(section ".data") u32 lbl_803E82D0[0x6] = { SWV_FOURCC(0x6D657373), SWV_FOURCC(0x61676520), SWV_FOURCC(0x62756666), SWV_FOURCC(0x65722066), SWV_FOURCC(0x756C6C00), SWV_FOURCC(0x0) };
+__declspec(section ".data") u32 lbl_803E82E8[0x4] = { SWV_FOURCC(0x6E6F7420), SWV_FOURCC(0x496E6974), SWV_FOURCC(0x69616C69), SWV_FOURCC(0x7A656400) };
 __declspec(section ".data") u32 MrsMessage_vtbl[0x10] = { 0x0, 0x0, (u32)MrsMessage_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)MrsMessage_Phase2Pre, (u32)IzTask_Phase2Post, (u32)MrsMessage_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsUnit_SaveHsl, (u32)MrsUnit_PrintStatus };
 static Ptmf_800746D4 lbl_803E8338 = { 0x0, 0xFFFFFFFF, (u32)MrsMessage_start };
 static Ptmf_800746D4 lbl_803E8344 = { 0x0, 0xFFFFFFFF, (u32)MrsMessage_stop };
@@ -1592,13 +1604,13 @@ char lbl_8056EFA8[8] = "\201i\201j()";  /* Shift-JIS */
 char *lbl_8056EFB0 = (char *)&lbl_8056EFA8;
 char lbl_8056EFB4[5] = "\201\133\201\140";  /* Shift-JIS */
 char *lbl_8056EFBC = (char *)&lbl_8056EFB4;
-__declspec(section ".sdata") const char lbl_8056EFC0 = 0;
-__declspec(section ".sdata") const char lbl_8056EFC4[6] = "<SPD=";
-__declspec(section ".sdata") const char lbl_8056EFCC[2] = "-";
-__declspec(section ".sdata") const char lbl_8056EFD0[2] = ">";
-__declspec(section ".sdata") const char lbl_8056EFD4[3] = "<!";
-__declspec(section ".sdata") const char lbl_8056EFD8[4] = "<*>";
-__declspec(section ".sdata") const char lbl_8056EFDC[4] = "<o>";
-__declspec(section ".sdata") const char lbl_8056EFE0[2] = "@";
-__declspec(section ".sdata") const char lbl_8056EFE4[2] = ":";
-__declspec(section ".sdata") const char lbl_8056EFE8[3] = "//";
+__declspec(section ".sdata") SWV_DATA_CONST char lbl_8056EFC0 = 0;
+__declspec(section ".sdata") SWV_DATA_CONST char lbl_8056EFC4[6] = "<SPD=";
+__declspec(section ".sdata") SWV_DATA_CONST char lbl_8056EFCC[2] = "-";
+__declspec(section ".sdata") SWV_DATA_CONST char lbl_8056EFD0[2] = ">";
+__declspec(section ".sdata") SWV_DATA_CONST char lbl_8056EFD4[3] = "<!";
+__declspec(section ".sdata") SWV_DATA_CONST char lbl_8056EFD8[4] = "<*>";
+__declspec(section ".sdata") SWV_DATA_CONST char lbl_8056EFDC[4] = "<o>";
+__declspec(section ".sdata") SWV_DATA_CONST char lbl_8056EFE0[2] = "@";
+__declspec(section ".sdata") SWV_DATA_CONST char lbl_8056EFE4[2] = ":";
+__declspec(section ".sdata") SWV_DATA_CONST char lbl_8056EFE8[3] = "//";

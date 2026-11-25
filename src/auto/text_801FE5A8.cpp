@@ -95,7 +95,27 @@ typedef struct CriSub801FED8C { u8 pad10[0x10]; s32 unk10; s32 unk14; u8 pad18[0
 typedef struct CriWork801FED8C { u8 pad18[0x18]; u32 unk18; u8 pad1C[0x1C]; struct V_AdvDebug_Phase1Pre_w_unk38 * unk38; } CriWork801FED8C;
 extern T_lbl_8043B948_f4 *gGnkPads[4]; /* the controllers (text_80016F70.c) */
 extern Str803C8DD8 lbl_803C8DD8;
-struct VChild { u8 pad[0x10]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual u64 get(); };
+struct VChild { u8 pad[0x10]; 
+#ifdef TARGET_PC
+    void *swv_vt_VChild; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_VChild, 0x8, void (*)(void *))((void *)this); }
+    void v1() { return SWV_VFN(swv_vt_VChild, 0xC, void (*)(void *))((void *)this); }
+    void v2() { return SWV_VFN(swv_vt_VChild, 0x10, void (*)(void *))((void *)this); }
+    void v3() { return SWV_VFN(swv_vt_VChild, 0x14, void (*)(void *))((void *)this); }
+    void v4() { return SWV_VFN(swv_vt_VChild, 0x18, void (*)(void *))((void *)this); }
+    void v5() { return SWV_VFN(swv_vt_VChild, 0x1C, void (*)(void *))((void *)this); }
+    void v6() { return SWV_VFN(swv_vt_VChild, 0x20, void (*)(void *))((void *)this); }
+    void v7() { return SWV_VFN(swv_vt_VChild, 0x24, void (*)(void *))((void *)this); }
+    void v8() { return SWV_VFN(swv_vt_VChild, 0x28, void (*)(void *))((void *)this); }
+    void v9() { return SWV_VFN(swv_vt_VChild, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_VChild, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_VChild, 0x34, void (*)(void *))((void *)this); }
+    void v12() { return SWV_VFN(swv_vt_VChild, 0x38, void (*)(void *))((void *)this); }
+    u64 get() { return SWV_VFN(swv_vt_VChild, 0x3C, u64 (*)(void *))((void *)this); }
+#else
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual u64 get();
+#endif
+     };
 
 M2C_UNK GnkTask_dtor(void*,M2C_UNK);
 M2C_UNK GnkTask_Delete(void*);
@@ -104,13 +124,23 @@ void HyDbgPrint_Push(void);
 void HyDbgPrint_SetSize(s32);
 void HyDbgPrint_Pop(void);
 void IzDbgPrint(f32, f32, const char *, ...);
+#ifdef TARGET_PC
+void *MrsUnitManager_Get(void);
+void MrsUnitManager_PrintStatus(void *);
+#else
 void MrsUnitManager_Get(void);
 void MrsUnitManager_PrintStatus(void);
+#endif
 s32 MrsGetUnit(s32);
 void AdvClick_ShowDebugLayer(s32);
 void AdvClick_HideDebugLayer(s32);
+#ifdef TARGET_PC
+void GnkFileChangeDisk(u32);
+void LdEbgPrintDebug(s32);
+#else
 void GnkFileChangeDisk(void);
 void LdEbgPrintDebug(void);
+#endif
 s32 GnkGetMainHeap(void);
 s32 GnkGetTaskHeap(void);
 s32 GnkGetEffectHeap(void);
@@ -125,7 +155,11 @@ void fn_801FF160(AdvDebug *);
 u32 SysBportControlGetMode(void);
 s32 GnkIsDebugMode(void);
 
+#ifdef TARGET_PC
+M2C_UNK GnkTask_ctor2(void *, void *);
+#else
 M2C_UNK GnkTask_ctor2(void *);
+#endif
 void *GnkTask_New(u32);
 void *GnkDebugMenu_ctor(void *, void *, s32, const char *);
 void *GnkDebugBgColor_ctor(void *, void *, s32, const char *);
@@ -138,7 +172,11 @@ void *GnkDebugMenuSelect_ctor2(void *, void *, s32, const char *, void *, s32, s
 void *GnkDebugMenuFloat_ctor(void *, void *, s32, const char *, const char *, s32, f32, f32, f32, f32);
 s32 GnkFileGetDiskNo(void);
 M2C_UNK GnkPrintf(const char *, ...);
+#ifdef TARGET_PC
+void *AdvDebug_ctor(AdvDebug *arg0, void *arg1) { /* PC: r4 (parent) forwarded to GnkTask_ctor2 */
+#else
 void *AdvDebug_ctor(AdvDebug *arg0) {
+#endif
 
     extern s32 lbl_80570020;
     extern s32 lbl_80570024;
@@ -154,7 +192,11 @@ void *AdvDebug_ctor(AdvDebug *arg0) {
     void *grp3;
     void *grp4;
     void *grp5;
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1);
+#else
     GnkTask_ctor2(arg0);
+#endif
     arg0->f10 = ((u8 *)AdvDebug_vtbl);
     arg0->f0 = 0x47424441;
     p = (GnkDebugMenuBase *)GnkTask_New(0xF4);
@@ -286,8 +328,8 @@ void AdvDebug_Phase1Pre(AdvDebug *arg0) {
         return;
     }
     (self->f88)->f18 &= 0xF10F7FFF;
-    if ((gGnkPads[1]->f4C & 0x200)
-        && (gGnkPads[1]->f54 & 0x400)) {
+    if ((SWV_U64_LO(gGnkPads[1]->f4C) & 0x200)
+        && (SWV_U64_LO(gGnkPads[1]->f54) & 0x400)) {
         (self->f88)->f38->f48 =
             (s32) ((u32) __cntlzw((*(Obj803E71D0_f38 * volatile *)&self->f88->f38) /* hack: volatile load keeps the target's load/store order */->f48) >> 5);
         (self->f88)->f38->f4C =
@@ -300,7 +342,7 @@ void AdvDebug_Phase1Pre(AdvDebug *arg0) {
         return;
     }
     (self->f88)->f38->f28 = (s32) gGnkPads[1];
-    if (gGnkPads[1]->f4C & 0x200) {
+    if (SWV_U64_LO(gGnkPads[1]->f4C) & 0x200) {
         a = (s32) (-20.0f * IzPadClient_GetAxisRawF(gGnkPads[1], 0));
         b = (s32) (20.0f * IzPadClient_GetAxisRawF(gGnkPads[1], 1));
         w = ((CriWork801FED8C *)self->f88);
@@ -324,8 +366,12 @@ void AdvDebug_Phase1Pre(AdvDebug *arg0) {
     switch ((self->f88)->f38->f34) {
     case 6:
         if ((self->f88)->f38->f38 == 1) {
+#ifdef TARGET_PC
+            MrsUnitManager_PrintStatus(MrsUnitManager_Get());
+#else
             MrsUnitManager_Get();
             MrsUnitManager_PrintStatus();
+#endif
         }
         break;
     case 10:
@@ -344,16 +390,24 @@ void AdvDebug_Phase1Pre(AdvDebug *arg0) {
         if ((self->f88)->f38->f38 == 1) {
             u64 v;
             v = ((VChild *)self->f50)->get();
+#ifdef TARGET_PC
+            GnkFileChangeDisk(GnuValue_GetInt(&v));
+#else
             GnuValue_GetInt(&v);
             GnkFileChangeDisk();
+#endif
         }
         break;
     case 8:
         if ((self->f88)->f38->f38 == 1) {
             u64 v;
             v = ((VChild *)self->f54)->get();
+#ifdef TARGET_PC
+            LdEbgPrintDebug(GnuValue_GetInt(&v));
+#else
             GnuValue_GetInt(&v);
             LdEbgPrintDebug();
+#endif
         }
         break;
     case 13:

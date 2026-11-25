@@ -59,7 +59,11 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -99,14 +103,22 @@ static f32 fn_80059F90(f32 arg0) {
 void *AbkAction150_ctor(AbkAction150 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3);
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4 = (void *) AbkAction150_vtbl;
     return arg0;
 }
 
 void *AbkAction150_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -117,7 +129,11 @@ void *AbkAction150_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction150_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction150_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction150_ctor(AbkAction150 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -125,6 +141,9 @@ void AbkAction150_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction150_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction150_GetType(void) {
@@ -141,7 +160,7 @@ void AbkAction150_CalcUpdate(AbkAction150 *arg0, void *arg1) {
 
     if (((s32)gHyCurrentEnv->f24) != 0) {
         raw = arg0->f2C->f0;
-        type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+        type = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
         if (type == 0) {
             fn_8005EB34(arg0, arg1);
         } else if (type == 1) {
@@ -273,7 +292,12 @@ void IzMtx_CopyRotY(void*,void*,s32);
 void IzMtx_CopyRotZ(void*,void*,s32);
 void IzVec_Normalize(s32,s32);
 void IzVec_Scale(void *,void *,f32);
+#ifdef TARGET_PC
+f64 atan2(f64, f64); f64 fmod(f64, f64); /* the game's "atan2" symbol is fmod (b __ieee754_fmod) */
+#define asin(y, x) atan2((y), (x)) /* PC: the game's "asin" symbol is a two-argument tail call to __ieee754_atan2 */
+#else
 f64 asin(f32,f32);
+#endif
 s32 IzFtoI(f32);
 extern T_lbl_805709A0 *gHyCurrentEnv;
 
@@ -284,7 +308,11 @@ u32 n;
 s32 axis,angle;
 f32 x,y;
 Obj803E6F38_f2C *p;
+#ifdef TARGET_PC
+IzMtx_Inverse(sp80, arg1); /* PC: r4 = arg1 per asm */
+#else
 IzMtx_Inverse(sp80);
+#endif
 IzMtx_GetTrans((f32 *)&sp50,arg1);
 IzVec_Sub(&sp20,gHyCurrentEnv->f24+0xC0,&sp50);
 sp40=sp20;
@@ -293,10 +321,22 @@ IzMtx_MultVecRot(&sp60,sp80,&sp70);
 p=arg0->f2C;
 scale=SwapF32p_8004747C(&p->f4);
 n=p->f8;
-axis=__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7);
+axis=SWV_SWAP32(n, __rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7));
+#ifdef TARGET_PC
+if(axis==0) { y=sp60.z; x=sp60.y; angle=IzFtoI(10430.378f*(f32)atan2(x,y)); IzMtx_CopyRotX(arg1,arg1,-angle); }
+#else
 if(axis==0) { y=sp60.z; x=sp60.y; angle=IzFtoI(10430.378f*(f32)asin(x,y)); IzMtx_CopyRotX(arg1,arg1,-angle); }
+#endif
+#ifdef TARGET_PC
+else if(axis==1) { y=sp60.z; x=sp60.x; IzMtx_CopyRotY(arg1,arg1,IzFtoI(10430.378f*(f32)atan2(x,y))); }
+#else
 else if(axis==1) { y=sp60.z; x=sp60.x; IzMtx_CopyRotY(arg1,arg1,IzFtoI(10430.378f*(f32)asin(x,y))); }
+#endif
+#ifdef TARGET_PC
+else { y=sp60.x; x=sp60.y; IzMtx_CopyRotZ(arg1,arg1,IzFtoI(10430.378f*(f32)atan2(x,y))); }
+#else
 else { y=sp60.x; x=sp60.y; IzMtx_CopyRotZ(arg1,arg1,IzFtoI(10430.378f*(f32)asin(x,y))); }
+#endif
 if(0.0f!=scale) {
 IzVec_Normalize((s32)&sp70,(s32)&sp70);
 IzVec_Scale(&sp10,&sp70,scale);

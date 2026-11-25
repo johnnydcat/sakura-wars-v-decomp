@@ -23,7 +23,11 @@ extern void *AbkAction400_vtbl[16];
 
 M2C_UNK HyEnv_CommitAttr(void*);
 
+#ifdef TARGET_PC
+u8 __cvt_fp2unsigned(f64);
+#else
 u8 __cvt_fp2unsigned(f32);
+#endif
 
 extern void *gHyCurrentEnv;
 
@@ -80,7 +84,11 @@ void *AbkAction400_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction400_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction400_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction400_ctor(AbkAction400 *, void *, M2C_UNK, M2C_UNK);
     AbkAction400 *ptr;
 
@@ -88,6 +96,9 @@ void AbkAction400_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction400_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction400_GetType(void) {
@@ -97,7 +108,11 @@ s32 AbkAction400_GetType(void) {
 void AbkAction400_DrawUpdate(AbkAction400 *arg0) {
     extern void *gHyCurrentEnv;
     
+#ifdef TARGET_PC
+    u8 __cvt_fp2unsigned(f64);
+#else
     u8 __cvt_fp2unsigned(f32);
+#endif
     M2C_UNK HyEnv_CommitAttr(void *);
     S80362BB0_f120 *p;
     f32 e, d, b, a;

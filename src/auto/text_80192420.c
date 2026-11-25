@@ -55,9 +55,17 @@ extern T_lbl_8056FF88 *gSlgMain;
 extern const s32 lbl_803C22B0[16][7];
 extern const char SlgUnitStateCaptainCommandStrings[];
 
+#ifdef TARGET_PC
+void IzTask_Phase1Pre(void);
+#else
 M2C_UNK IzTask_Phase1Pre();
+#endif
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_Kill(void *);
+#else
 M2C_UNK SlgUnitStateBase_Kill();
+#endif
 M2C_UNK SlgUnitStateBase_Phase4Pre();
 
 s32 SlgGetBattleIndex(void *);
@@ -66,8 +74,14 @@ s32 SlgGetBattleIndex(void *);
 
 
 struct StateObj {
+#ifdef TARGET_PC
+    void *swv_vt_StateObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_StateObj, 0x8, void (*)(void *))((void *)this); }
+    void SetState(s32 a0) { return SWV_VFN(swv_vt_StateObj, 0xC, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void SetState(s32 state);
+#endif
 };
 
 struct StateHolder {
@@ -79,19 +93,35 @@ extern "C" M2C_UNK GnkPrintf(const char *, ...);
 
 #pragma cplusplus reset
 
+#ifdef TARGET_PC
+void SlgUnitStateBase_Phase3Pre(s32);
+#else
 void SlgUnitStateBase_Phase3Pre();
+#endif
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_ctor(void *, void *, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateBase_ctor();
+#endif
 
 #pragma cplusplus on
+#ifdef TARGET_PC
+extern "C" void *SlgUnitStateCaptainCommand_ctor(SlgUnitStateCaptainCommand *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 extern "C" void *SlgUnitStateCaptainCommand_ctor(SlgUnitStateCaptainCommand *arg0) {
+#endif
     extern void *SlgUnitStateCaptainCommand_vtbl[];
 
     extern T_lbl_8056FFBC *gSlgWork;
     T_lbl_8056FFBC_f50 *obj;
     s32 val;
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnitStateBase_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitStateCaptainCommand_vtbl);
     arg0->f34.f0 = &SlgUnitStateCaptainCommand_vtbl[0xE];
     arg0->f0 = 0x4D435043;
@@ -109,9 +139,15 @@ extern "C" void *SlgUnitStateCaptainCommand_ctor(SlgUnitStateCaptainCommand *arg
 }
 #pragma cplusplus reset
 
+#ifdef TARGET_PC
+void SlgUnitStateCaptainCommand_Kill(void *arg0) {
+    M2C_UNK SlgUnitStateBase_Kill(void *);
+    SlgUnitStateBase_Kill(arg0); /* PC: r3 passed through (tail call) */
+#else
 void SlgUnitStateCaptainCommand_Kill(void) {
     M2C_UNK SlgUnitStateBase_Kill();
     SlgUnitStateBase_Kill();
+#endif
 }
 
 #pragma cplusplus on
@@ -127,7 +163,11 @@ extern "C" void SlgUnitStateCaptainCommand_Slot4C(SlgUnitStateCaptainCommand *ar
 #pragma cplusplus reset
 
 void SlgUnitStateCaptainCommand_Phase1Pre(SlgUnitStateCaptainCommand *arg0) {
+#ifdef TARGET_PC
+    void IzTask_Phase1Pre(void);
+#else
     M2C_UNK IzTask_Phase1Pre();
+#endif
     M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
     extern T_lbl_8056FFC8 *gSlgRoot;
 
@@ -135,7 +175,11 @@ void SlgUnitStateCaptainCommand_Phase1Pre(SlgUnitStateCaptainCommand *arg0) {
     u32 masked;
     s32 state;
 
+#ifdef TARGET_PC
+    IzTask_Phase1Pre();
+#else
     IzTask_Phase1Pre(arg0);
+#endif
     if ((arg0->f48 & 3) == 0 && arg0->f60 == 0) {
         if (arg0->f64 > 0.0f) {
             masked = gSlgRoot->f5C->f18 & 0x0ED00000;
@@ -151,7 +195,7 @@ void SlgUnitStateCaptainCommand_Phase1Pre(SlgUnitStateCaptainCommand *arg0) {
 }
 
 void SlgUnitStateCaptainCommand_Phase3Pre(void *arg0) {
- SlgUnitStateBase_Phase3Pre(arg0);
+ SlgUnitStateBase_Phase3Pre(PC_CAST(s32)arg0);
  if (arg0) return;
 }
 
@@ -247,7 +291,11 @@ M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 
+#ifdef TARGET_PC
+extern const char SlgSoundStrings[];
+#else
 const char SlgSoundStrings[];
+#endif
 
 /* data (moved from auto_data/data_804056D0.c) */
 extern void IzTask_Phase1Post();

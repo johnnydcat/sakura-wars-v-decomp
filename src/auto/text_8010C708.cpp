@@ -192,12 +192,33 @@ M2C_UNK IzMtx_Copy(void *, void *);
 s32 SlgUnit_FindFirstAbk(s32, s32);
 
 void *GnkTask_New(s32);
-struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
+struct V4 { s32 pad; 
+#ifdef TARGET_PC
+    void *swv_vt_V4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_V4, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_V4, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_V4, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_V4, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+#else
+    virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0;
+#endif
+     };
 struct UnkSelection {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_UnkSelection; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_UnkSelection, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_UnkSelection, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_UnkSelection, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_UnkSelection, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_UnkSelection, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_UnkSelection, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_UnkSelection, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02();
     virtual void v03(s32, s32); virtual void v04(); virtual void v05();
     virtual void v06(s32);
+#endif
 };
 struct UnkSelectionOwner {
     u8 pad[0x14];
@@ -209,9 +230,22 @@ static inline void SelectionSet(UnkSelectionOwner *obj, s32 value) {
 
 struct Unk4CC {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_Unk4CC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_Unk4CC, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_Unk4CC, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_Unk4CC, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_Unk4CC, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_Unk4CC, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_Unk4CC, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_Unk4CC, 0x20, void (*)(void *, s32))((void *)this, a0); }
+    void v07() { return SWV_VFN(swv_vt_Unk4CC, 0x24, void (*)(void *))((void *)this); }
+    void v08(s32 a0) { return SWV_VFN(swv_vt_Unk4CC, 0x28, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(s32 arg); virtual void v07();
     virtual void v08(s32 arg);
+#endif
 };
 
 M2C_UNK SlgUnit_Kill(s32);
@@ -290,7 +324,11 @@ void SlgUnitStateLockon_OnMessageThunk(s32 arg0);
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 void SlgUnitStateAtkSpecial_Slot7C(void);
 
@@ -410,7 +448,11 @@ void SlgThinkTn2Zugatakai_MoveToFreePos(SlgFreeCursorUnit *arg0) {
         if (saved != (u32) arg0->f454) {
             SlgMain_ChangeField((void *) gSlgMain, arg0->f454, 0);
         }
+#ifdef TARGET_PC
+        ret = ((s32 (*)(s32, f32 *, s32, Vec4 *, s32, s32, s32, s32, s32, s32, f32)) SlgGrid_FindFreePos)(ret, sp8, arg0->f238 + 0x294, (Vec4 *) (&arg0->fBC), 0, arg0->f45C, 0, 0, 0, 0, lbl_80572788); /* PC: arg6..arg9 (r9/r10/stack) are unused by the callee (asm reads r3..r8, f1); the f32 must land in the 11th slot */
+#else
         ret = ((s32 (*)(s32, f32 *, s32, Vec4 *, s32, s32, f32)) SlgGrid_FindFreePos)(ret, sp8, arg0->f238 + 0x294, (Vec4 *) (&arg0->fBC), 0, arg0->f45C, lbl_80572788);
+#endif
         if (saved != (u32) arg0->f454) {
             SlgMain_ChangeField((void *) gSlgMain, saved, 0);
         }
@@ -428,10 +470,18 @@ void SlgThinkTn2Zugatakai_MoveToFreePos(SlgFreeCursorUnit *arg0) {
 #pragma global_optimizer reset
 
 s32 SlgUnitTn2_ctor(SlgUnitTn2 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#ifdef TARGET_PC
+u32 SlgUnit_RemapResId(void *,s32);
+#else
 M2C_UNK SlgUnit_ctor(void *a); u32 SlgUnit_RemapResId(void *,s32);
+#endif
 s32 GnkNew(s32); s32 HyObject_ctor4(s32,s32,s32);
 extern void *SlgUnitTn2_vtbl[];GnuMdlInfo *table; u32 index; GnuMdlInfo_entry *entry; GnuMdlInfo_item *value; void *obj;
+#ifdef TARGET_PC
+SlgUnit_ctor(arg0, arg1, arg2, arg3, (void *)arg4); /* PC: PPC passed r3..r7 through */
+#else
 SlgUnit_ctor(arg0);
+#endif
 arg0->f10=SlgUnitTn2_vtbl;
 arg0->f34=&SlgUnitTn2_vtbl[14];
 arg0->f4CC=0;
@@ -501,8 +551,16 @@ void SlgUnitTn2_Phase2Pre(SlgUnitTn2 *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void *SlgUnitTn2StateLockon_ctor(SlgUnitTn2StateLockon *, void *, s32, s32, s32);
+#else
 void *SlgUnitTn2StateLockon_ctor(SlgUnitTn2StateLockon *);
+#endif
+#ifdef TARGET_PC
+void *SlgUnitTn2StateAtkSpecial_ctor(SlgUnitTn2StateAtkSpecial *, void *, s32, s32, s32);
+#else
 void *SlgUnitTn2StateAtkSpecial_ctor(SlgUnitTn2StateAtkSpecial *);
+#endif
 s32 SlgUnitTn2_CreateState(SlgUnitTn2 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef void *(*CtorFn)(void *, void *, s32, s32, s32);
     void *p;
@@ -613,7 +671,11 @@ void SlgUnitTn2_PreDraw(SlgUnitTn2 *arg0) {
 
 void SlgUnitTn2_OnMessage(SlgUnitTn2 *arg0, s32 arg1) {
     void SlgUnitTn2_OnMsg00(SlgUnitTn2 *);
+#ifdef TARGET_PC
+    void SlgUnitTn2_OnMsg43(SlgUnitTn2 *);
+#else
     void SlgUnitTn2_OnMsg43(void *);
+#endif
     void SlgUnitTn2_OnMsg14(SlgUnitTn2 *);
     void SlgUnitTn2_OnMsg15(s32);
     void SlgUnitTn2_OnMsg10(SlgUnitTn2 *arg0);
@@ -962,8 +1024,13 @@ s32 fn_8010DA0C(void) {
     return 1;
 }
 
+#ifdef TARGET_PC
+void *SlgUnitTn2StateLockon_ctor(SlgUnitTn2StateLockon *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK SlgUnitStateLockon_ctor(void *, void *, s32, s32, s32);
+#else
 void *SlgUnitTn2StateLockon_ctor(SlgUnitTn2StateLockon *arg0) {
     M2C_UNK SlgUnitStateLockon_ctor(void *);
+#endif
     u32 SlgUnit_RemapResId(void *, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
     M2C_UNK SlgUnit_UpdateTransform(void *);
@@ -978,7 +1045,11 @@ void *SlgUnitTn2StateLockon_ctor(SlgUnitTn2StateLockon *arg0) {
     SlgUnit *owner;
     void *pos;
 
+#ifdef TARGET_PC
+    SlgUnitStateLockon_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: PPC passed r3..r7 through */
+#else
     SlgUnitStateLockon_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitTn2StateLockon_vtbl;
     arg0->f34.f0 = &SlgUnitTn2StateLockon_vtbl[14];
     obj = (Obj803FBBA0_f4C *)arg0->f4C;
@@ -1030,11 +1101,23 @@ void SlgUnitTn2StateLockon_Kill(SlgUnitStateLockon *arg0) {
     SlgUnitStateLockon_Kill(arg0);
 }
 
+#ifdef TARGET_PC
+void *SlgUnitTn2StateAtkSpecial_ctor(SlgUnitTn2StateAtkSpecial *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: r4..r7 passed through to the base ctor */
+#else
 void *SlgUnitTn2StateAtkSpecial_ctor(SlgUnitTn2StateAtkSpecial *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkSpecial_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkSpecial_ctor();
+#endif
     extern void *SlgUnitTn2StateAtkSpecial_vtbl[];
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkSpecial_ctor(arg0, (s32)arg1, arg2, arg3, arg4); /* PC: r3..r7 passed through per asm */
+#else
     SlgUnitStateAtkSpecial_ctor();
+#endif
     arg0->f10 = SlgUnitTn2StateAtkSpecial_vtbl;
     arg0->f34 = &SlgUnitTn2StateAtkSpecial_vtbl[14];
     arg0->fA4 = 0;
@@ -1043,7 +1126,11 @@ void *SlgUnitTn2StateAtkSpecial_ctor(SlgUnitTn2StateAtkSpecial *arg0) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitTn2StateAtkSpecial_Exit(void *arg0) {
+#else
 void SlgUnitTn2StateAtkSpecial_Exit(void) {
+#endif
     M2C_UNK SlgUnitStateAtkSpecial_Slot4C(void *);
     s32 fn_801CC724(s32);
     extern T_lbl_8056FFBC *gSlgWork;
@@ -1053,7 +1140,11 @@ void SlgUnitTn2StateAtkSpecial_Exit(void) {
     SlgUnit *temp_r28;
     SlgUnit *temp_r3;
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkSpecial_Slot4C(arg0); /* PC: PPC passed r3 through */
+#else
     ((M2C_UNK (*)(void))SlgUnitStateAtkSpecial_Slot4C)();
+#endif
     var_r29 = 0;
     temp_r30 = gSlgWork->f3B4;
     var_r31 = &gSlgWork->f228;
@@ -1072,7 +1163,11 @@ void SlgUnitTn2StateAtkSpecial_Exit(void) {
 }
 
 void SlgUnitTn2StateAtkSpecial_Phase1Pre(SlgUnitTn2StateAtkSpecial *arg0) {
+#ifdef TARGET_PC
+    void SlgUnitStateAtkSpecial_Phase1Pre(void *);
+#else
     void SlgUnitStateAtkSpecial_Phase1Pre(void);
+#endif
     void fn_8010DFFC(volatile SlgUnitTn2StateAtkSpecial *);
     s32 fn_801CC724(s32);
     void SlgMapSys_StartFade(s32, f32, f32);
@@ -1089,7 +1184,11 @@ void SlgUnitTn2StateAtkSpecial_Phase1Pre(SlgUnitTn2StateAtkSpecial *arg0) {
     void **base;
     f32 f1, f2;
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkSpecial_Phase1Pre(arg0); /* PC: PPC passed arg0 in r3 */
+#else
     SlgUnitStateAtkSpecial_Phase1Pre();
+#endif
     if (!(arg0->f4 & 0x40000000)) {
         if (arg0->fA4 == 1) {
             f1 = arg0->fA8;
@@ -1284,29 +1383,60 @@ s32 SlgUnitTn2Thinker_IsThinkEnabled(SlgUnitTn2Thinker *arg0, s32 arg1) {
    (SlgThinkTn2Zugazen_vtbl at 0x10, +0xC at 0x14), then the body. */
 struct TaskA801474CC {
     u8 pad00[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_TaskA801474CC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void a00() { return SWV_VFN(swv_vt_TaskA801474CC, 0x8, void (*)(void *))((void *)this); }
+#else
     virtual void a00();
+#endif
 };
 struct TaskB801474CC {
+#ifdef TARGET_PC
+    void *swv_vt_TaskB801474CC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_TaskB801474CC, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~TaskB801474CC();
+#endif
 };
 struct Task801474CC : TaskA801474CC, TaskB801474CC {
     u8 pad18[0x2C - 0x18];
     void *unk2C;
     u8 pad30[0x34 - 0x30];
+#ifdef TARGET_PC
+    /* ldscript.tpl: __ct__12Task801474CCFPvll = SlgThinkBase_ctor */
+    Task801474CC(void *arg1, s32 kind, s32 arg2) {
+        void *swv_SlgThinkBase_ctor(void *, void *, s32, s32) SWV_CSYM("SlgThinkBase_ctor");
+        swv_SlgThinkBase_ctor(this, arg1, kind, arg2);
+    }
+#else
     Task801474CC(void *arg1, s32 kind, s32 arg2);
+#endif
 };
 struct Task8010E278 : Task801474CC {
     s32 unk34;
     f32 unk38;
     Task8010E278(void *arg1, s32 arg2);
+#ifdef TARGET_PC
+    void a00() { return SWV_VFN(swv_vt_TaskA801474CC, 0x8, void (*)(void *))((void *)this); }
+#else
     virtual void a00();
+#endif
 };
 extern T_lbl_8056FF68 *gSlgFlag;
 
 
 
 
-Task8010E278::Task8010E278(void *arg1, s32 arg2) : Task801474CC(arg1, 0xA, arg2) {    Obj80406E20V *unk2C_s;
+#ifdef TARGET_PC
+/* ldscript.tpl: SlgThinkTn2Zugazen_ctor = __ct__12Task8010E278FPvl (an mwcc constructor returns this) */
+extern "C" s32 SlgThinkTn2Zugazen_ctor(s32 p, void *arg1, s32 arg2) { return (s32)SWV_PLACE(p) Task8010E278(arg1, arg2); }
+#endif
+Task8010E278::Task8010E278(void *arg1, s32 arg2) : Task801474CC(arg1, 0xA, arg2) {
+#ifdef TARGET_PC
+    swv_vt_TaskA801474CC = SlgThinkTn2Zugazen_vtbl; /* __vt__12Task8010E278 = SlgThinkTn2Zugazen_vtbl */
+    swv_vt_TaskB801474CC = (u8 *)SlgThinkTn2Zugazen_vtbl + 0xC;
+#endif
+    Obj80406E20V *unk2C_s;
 
     GnuMdlInfo *table;
     u32 index;
@@ -1667,19 +1797,37 @@ void SlgUnitTn2_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitTn2_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitTn2_OnMessageThunk(s32 arg0, s32 arg1) {
+    void SlgUnitTn2_OnMessage(SlgUnitTn2 *arg0, s32 arg1);
+    SlgUnitTn2_OnMessage((SlgUnitTn2 *)(arg0 - offsetof(SlgUnit, f34)), arg1); /* PC: PPC passed r4 through */
+#else
 void SlgUnitTn2_OnMessageThunk(s32 arg0) {
     void SlgUnitTn2_OnMessage(SlgUnitTn2 *arg0, s32 arg1);
     ((void (*)(s32))SlgUnitTn2_OnMessage)(arg0 - offsetof(SlgUnit, f34));
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitTn2StateLockon_dtorThunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgUnitTn2StateLockon_dtor(SlgUnitStateBase *, s32);
+    SlgUnitTn2StateLockon_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnit, f34)), arg1); /* PC: PPC passed r4 through */
+#else
 void SlgUnitTn2StateLockon_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitTn2StateLockon_dtor(SlgUnitStateBase *, s32);
     ((M2C_UNK (*)(s32))SlgUnitTn2StateLockon_dtor)(arg0 - offsetof(SlgUnit, f34));
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitTn2StateAtkSpecial_dtorThunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgUnitTn2StateAtkSpecial_dtor(SlgUnitStateBase *, s32);
+    SlgUnitTn2StateAtkSpecial_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnit, f34)), arg1); /* PC: PPC passed r4 through */
+#else
 void SlgUnitTn2StateAtkSpecial_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitTn2StateAtkSpecial_dtor(SlgUnitStateBase *, s32);
     ((M2C_UNK (*)(s32))SlgUnitTn2StateAtkSpecial_dtor)(arg0 - offsetof(SlgUnit, f34));
+#endif
 }
 
 void SlgThinkTn2Zugazen_dtorThunk(s32 arg0, s32 arg1) {
@@ -1697,7 +1845,11 @@ void SlgUnitTn2Thinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitTn2Thinker_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitTn2Arm_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitTn2Arm_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitTn2Arm_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -1706,6 +1858,9 @@ void SlgUnitTn2Arm_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitTn2Arm_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitTn2Arm_ctor(void *arg0);

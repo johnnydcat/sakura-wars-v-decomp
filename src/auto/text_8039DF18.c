@@ -20,10 +20,18 @@ f32 IzFSqrt(f32 farg0) {
     return farg0 * fn_802932D0(farg0);
 }
 
+#ifdef TARGET_PC
+/* PC: a tail call whose f1 result the callers read; on i386 it must be returned (x87 st0) */
+f32 IzVec2_Length(f32 farg0, f32 farg1) {
+    f32 IzFSqrt(f32);
+    return IzFSqrt((farg0 * farg0) + (farg1 * farg1));
+}
+#else
 void IzVec2_Length(f32 farg0, f32 farg1) {
     f32 IzFSqrt(f32);
     IzFSqrt((farg0 * farg0) + (farg1 * farg1));
 }
+#endif
 
 f32 IzSinIdx(s32 arg0) {
     f32 SinFIdx__Q24nw4r4mathFf(f32, f32);
@@ -48,7 +56,11 @@ M2C_UNK IzSinCosIdx(f32 *arg0, f32 *arg1, s32 arg2) {
     f32 temp_f2;
 
     temp_f2 = (f32) arg2;
+#ifdef TARGET_PC
+    return (M2C_UNK)(Lock__Q34nw4r2ut2LCFv(arg0, arg1, 40.7436638f * (9.58738019e-05f * temp_f2), temp_f2)); /* PC: the PPC returned its r3 */
+#else
     Lock__Q34nw4r2ut2LCFv(arg0, arg1, 40.7436638f * (9.58738019e-05f * temp_f2), temp_f2);
+#endif
 }
 
 f32 IzTanIdx(s32 arg0) {
@@ -60,10 +72,18 @@ f32 IzTanIdx(s32 arg0) {
     return spC / sp8;
 }
 
+#ifdef TARGET_PC
+/* PC: the game's "asin" symbol is a 2-argument tail call to __ieee754_atan2; f1/f2 (y, x) were forwarded */
+s32 IzAtan2Idx(f32 arg0, f32 arg1) {
+    f64 atan2(f64, f64); f64 fmod(f64, f64); /* the game's "atan2" symbol is fmod (b __ieee754_fmod) */
+    return (s32) ((10430.3779f) * (f32) atan2(arg0, arg1));
+}
+#else
 s32 IzAtan2Idx(void) {
     f64 asin();
     return (s32) ((10430.3779f) * (f32) asin());
 }
+#endif
 
 s32 IzRandSetSeed(s32 arg0) {
     extern s32 lbl_80570BC8;

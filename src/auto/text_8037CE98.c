@@ -221,7 +221,11 @@ void IzFree(s32 arg0, s32 arg1) {
     IzMemUnlock();
 }
 
+#ifdef TARGET_PC
+void * IzMemAddRef(void *arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzMemAddRef(void *arg0, s32 arg1) {
+#endif
     M2C_UNK IzHeapBlock_AddRef(void *, s32);
     s32 var_r4;
 
@@ -229,7 +233,12 @@ void IzMemAddRef(void *arg0, s32 arg1) {
     if (var_r4 == 0) {
         var_r4 = 0;
     }
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzHeapBlock_AddRef(arg0, var_r4); /* PC: the PPC returned its r3 */
+#else
     IzHeapBlock_AddRef(arg0, var_r4);
+#endif
 }
 
 s32 IzMemGetSize(void *arg0, s32 arg1);
@@ -245,7 +254,11 @@ s32 IzMemGetSize(void *arg0, s32 arg1) {
     return IzHeapBlock_GetSize(arg0, var_r4);
 }
 
+#ifdef TARGET_PC
+void * IzMemGetTag(void *arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzMemGetTag(void *arg0, s32 arg1) {
+#endif
     M2C_UNK IzHeapBlock_GetTag(void *, s32);
     s32 var_r4;
 
@@ -253,10 +266,19 @@ void IzMemGetTag(void *arg0, s32 arg1) {
     if (var_r4 == 0) {
         var_r4 = 0;
     }
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzHeapBlock_GetTag(arg0, var_r4); /* PC: the PPC returned its r3 */
+#else
     IzHeapBlock_GetTag(arg0, var_r4);
+#endif
 }
 
+#ifdef TARGET_PC
+void * IzMemGetNextBlock(void *arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzMemGetNextBlock(void *arg0, s32 arg1) {
+#endif
     M2C_UNK IzHeapBlock_GetNext(void *, s32);
     s32 var_r4;
 
@@ -264,7 +286,12 @@ void IzMemGetNextBlock(void *arg0, s32 arg1) {
     if (var_r4 == 0) {
         var_r4 = 0;
     }
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzHeapBlock_GetNext(arg0, var_r4); /* PC: the PPC returned its r3 */
+#else
     IzHeapBlock_GetNext(arg0, var_r4);
+#endif
 }
 
 void *IzHeap_ctor(IzHeap *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -368,7 +395,11 @@ void IzHeap_GetInfo(S80065DF8 *arg0, s32 *arg1, s32 arg2) {
     arg1[7] = tmp[7];
 }
 
+#ifdef TARGET_PC
+void * IzHeap_GetSize(S8037D48C *arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzHeap_GetSize(S8037D48C *arg0, s32 arg1) {
+#endif
     M2C_UNK IzHeapArea_GetSize(s32, s32);
     s32 var_r4;
 
@@ -376,10 +407,19 @@ void IzHeap_GetSize(S8037D48C *arg0, s32 arg1) {
     if (var_r4 == 0) {
         var_r4 = 0;
     }
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzHeapArea_GetSize(arg0->f14, var_r4); /* PC: the PPC returned its r3 */
+#else
     IzHeapArea_GetSize(arg0->f14, var_r4);
+#endif
 }
 
+#ifdef TARGET_PC
+void * IzHeap_GetAlign(S80065DF8 *arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzHeap_GetAlign(S80065DF8 *arg0, s32 arg1) {
+#endif
     M2C_UNK IzHeapArea_GetAlign(s32, s32);
     s32 var_r4;
 
@@ -387,10 +427,19 @@ void IzHeap_GetAlign(S80065DF8 *arg0, s32 arg1) {
     if (var_r4 == 0) {
         var_r4 = 0;
     }
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzHeapArea_GetAlign(arg0->f14, var_r4); /* PC: the PPC returned its r3 */
+#else
     IzHeapArea_GetAlign(arg0->f14, var_r4);
+#endif
 }
 
+#ifdef TARGET_PC
+void * IzHeap_GetFirstBlock(S80065DF8 *arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzHeap_GetFirstBlock(S80065DF8 *arg0, s32 arg1) {
+#endif
     M2C_UNK IzHeapArea_GetFirstBlock(s32, s32);
     s32 var_r4;
 
@@ -398,7 +447,12 @@ void IzHeap_GetFirstBlock(S80065DF8 *arg0, s32 arg1) {
     if (var_r4 == 0) {
         var_r4 = 0;
     }
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzHeapArea_GetFirstBlock(arg0->f14, var_r4); /* PC: the PPC returned its r3 */
+#else
     IzHeapArea_GetFirstBlock(arg0->f14, var_r4);
+#endif
 }
 
 s32 IzHeapArea_Init(void *arg0, s32 arg1, s32 arg2, s32 name);

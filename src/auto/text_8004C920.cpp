@@ -79,7 +79,7 @@ extern void *AbkAction708_vtbl[16];
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
@@ -171,7 +171,11 @@ void *AbkAction708_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction708_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction708_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction708_ctor(AbkAction708 *, void *, M2C_UNK, M2C_UNK);
     AbkAction708 *ptr;
 
@@ -179,6 +183,9 @@ void AbkAction708_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction708_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction708_GetType(void) {
@@ -188,7 +195,11 @@ s32 AbkAction708_GetType(void) {
 void AbkAction708_CalcEnter(AbkAction708 *arg0) {
     f32 AbkAction_GetTime(void *, u32);
     s32 fn_80022E70(void *);
+#ifdef TARGET_PC
+    f64 fmod(f64, f64);
+#else
     f64 atan2(f32, f32);
+#endif
     
     S8004CAB8_p *p; S8004C920_p *q;
     u32 i; u32 count;
@@ -214,7 +225,11 @@ void AbkAction708_CalcEnter(AbkAction708 *arg0) {
     }
     if (ok != 0) {
         if (!(arg0->f4C <= sum)) {
+#ifdef TARGET_PC
+            v0 = fmod(arg0->f4C, sum);
+#else
             v0 = atan2(arg0->f4C, sum);
+#endif
             arg0->f4C = v0 + sum;
         }
     }
@@ -222,7 +237,11 @@ void AbkAction708_CalcEnter(AbkAction708 *arg0) {
     } else { arg0->f0 |= 0x40000000; }
 }
 
+#ifdef TARGET_PC
+void AbkAction708_CalcUpdate(AbkAction708 *arg0, s32 swv_r4, f32 farg0) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction708_CalcUpdate(AbkAction708 *arg0, f32 farg0) {
+#endif
     f32 AbkCalcEase(void *, s32, s32, f32, f32, f32);
     s32 AbkAction708_LoadKey(AbkAction708 *);
     
@@ -302,13 +321,13 @@ void AbkAction708_CalcPost(AbkAction708 *arg0) {
     i = 0;
     off = 0;
     raw = (arg0->f2C->f0)->f0;
-    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    count = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     while (i < count) {
         p = (S8004CEB0_p *)(*(void **)((u8 *) ((S8004CAB8_p *)((u32 *)arg0->f2C->f0))->f4 + off));
         p = p->f4;
         val = p->f0;
         obj = (Obj803E5180V *)arg0->f30;
-        obj->m800233D8( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), arg0->f34);
+        obj->m800233D8( SWV_SWAP32(val, ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF)), arg0->f34);
         off += 4;
         i += 1;
     }

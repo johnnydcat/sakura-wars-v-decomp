@@ -110,7 +110,13 @@ extern "C" M2C_UNK GnkDebugMenuBase_dtor(void *, s32);
 
 struct VTransform67390 {
  u8 pad[0x10];
+#ifdef TARGET_PC
+ void *swv_vt_VTransform67390; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+ void v00() { return SWV_VFN(swv_vt_VTransform67390, 0x8, void (*)(void *))((void *)this); }
+ void v01(void *a0) { return SWV_VFN(swv_vt_VTransform67390, 0xC, void (*)(void *, void *))((void *)this, a0); }
+#else
  virtual void v00(); virtual void v01(void *);
+#endif
 };
 extern "C" void GnkDebugMenu_Phase2Pre(void *);
 
@@ -437,7 +443,7 @@ GnkDebugLight_slot *GnkDebugLight_FindSlot(GnkDebugLight *arg0, s32 arg1) {
     if (arg1 == p[8].id) {
         return &p[8];
     }
-    return NULL;
+    return PC_CAST(GnkDebugLight_slot *) NULL;
 }
 
 #pragma cplusplus on
@@ -622,7 +628,7 @@ if(p!=NULL) p=GnkDebugMenuGauge_ctor(p,arg0,-10296,lbl_803B8170.s5B,lbl_803B8170
 arg0->f104=p;
 p=GnkTask_New(0xF0);
 if(p!=NULL) p=GnkDebugMenuGauge_ctor(p,arg0,-10295,lbl_803B8170.s5D,lbl_803B8170.s54,0,0.0f,10000.0f,v[2],0.01f);
-arg0->f108=p;
+arg0->f108=PC_CAST(struct GnkDebugMenuBase *) p;
 p=GnkTask_New(0xF0);
 if(p!=NULL) p=GnkDebugMenuGauge_ctor(p,arg0,-10294,lbl_803B8170.s5F,lbl_803B8170.s54,0,0.0f,10000.0f,v[3],0.01f);
 arg0->f10C=p;
@@ -711,13 +717,21 @@ void GnkDebugLight_AddDistanceItems(GnkDebugLight *arg0, s32 arg1) {
 }
 
 void GnkDebugLight_ChangeType(GnkDebugLight *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#ifdef TARGET_PC
+    void *GnkDebugLight_GetLight(GnkDebugLight *, s32);
+#else
     void *GnkDebugLight_GetLight();
+#endif
     M2C_UNK GnkDebugLight_BuildParamItems(GnkDebugLight *, void *);
     void *HyLight_ctor(void *);
     M2C_UNK HyLight_SetType(void *, M2C_UNK);
     void *obj;
 
+#ifdef TARGET_PC
+    obj = GnkDebugLight_GetLight(arg0, arg1);
+#else
     obj = GnkDebugLight_GetLight();
+#endif
     if (arg2 < 0) {
         GnkDebugLight_RemoveLight(arg0, arg1);
         obj = NULL;
@@ -739,10 +753,18 @@ void GnkDebugLight_ChangeType(GnkDebugLight *arg0, s32 arg1, s32 arg2, s32 arg3)
 
 void GnkDebugLight_SetType(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK HyLight_SetType(void *, M2C_UNK);
+#ifdef TARGET_PC
+    void *GnkDebugLight_GetLight(GnkDebugLight *, s32);
+#else
     void *GnkDebugLight_GetLight();
+#endif
     void *obj;
 
+#ifdef TARGET_PC
+    obj = GnkDebugLight_GetLight(arg0, arg1);
+#else
     obj = GnkDebugLight_GetLight();
+#endif
     if (obj != NULL) {
         HyLight_SetType(obj, arg2);
     }
@@ -753,17 +775,25 @@ void GnkDebugLight_SetIntensity(GnkDebugLight *arg0, f32 farg0) {
     extern S80362BB0 *gHyCurrentEnv;
     S80362BB0 *obj;
 
-    obj = (void *) gHyCurrentEnv;
+    obj = PC_CAST(S80362BB0 *) (void *) gHyCurrentEnv;
     HyEnv_CommitAttr(obj);
     obj->f120->f3C = farg0;
 }
 
 void GnkDebugLight_SetColor(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK HyLight_SetColor(void *, M2C_UNK);
+#ifdef TARGET_PC
+    void *GnkDebugLight_GetLight(GnkDebugLight *, s32);
+#else
     void *GnkDebugLight_GetLight();
+#endif
     void *obj;
 
+#ifdef TARGET_PC
+    obj = GnkDebugLight_GetLight(arg0, arg1);
+#else
     obj = GnkDebugLight_GetLight();
+#endif
     if (obj != NULL) {
         HyLight_SetColor(obj, arg2);
     }
@@ -771,10 +801,18 @@ void GnkDebugLight_SetColor(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 void GnkDebugLight_SetPos(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK HyLight_SetDirection(void *, M2C_UNK);
+#ifdef TARGET_PC
+    void *GnkDebugLight_GetLight(GnkDebugLight *, s32);
+#else
     void *GnkDebugLight_GetLight();
+#endif
     void *obj;
 
+#ifdef TARGET_PC
+    obj = GnkDebugLight_GetLight(arg0, arg1);
+#else
     obj = GnkDebugLight_GetLight();
+#endif
     if (obj != NULL) {
         HyLight_SetDirection(obj, arg2);
     }
@@ -782,22 +820,38 @@ void GnkDebugLight_SetPos(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 void GnkDebugLight_SetVec(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK HyLight_SetPosition(void *, M2C_UNK);
+#ifdef TARGET_PC
+    void *GnkDebugLight_GetLight(GnkDebugLight *, s32);
+#else
     void *GnkDebugLight_GetLight();
+#endif
     void *obj;
 
+#ifdef TARGET_PC
+    obj = GnkDebugLight_GetLight(arg0, arg1);
+#else
     obj = GnkDebugLight_GetLight();
+#endif
     if (obj != NULL) {
         HyLight_SetPosition(obj, arg2);
     }
 }
 
 void GnkDebugLight_SetRange(GnkDebugLight *arg0, s32 arg1, f32 farg0, f32 farg1) {
+#ifdef TARGET_PC
+    void *GnkDebugLight_GetLight(GnkDebugLight *, s32);
+#else
     void *GnkDebugLight_GetLight();
+#endif
     M2C_UNK HyLight_SetRangeNear(void *, f32);
     M2C_UNK HyLight_SetRangeFar(void *, f32);
     void *obj;
 
+#ifdef TARGET_PC
+    obj = GnkDebugLight_GetLight(arg0, arg1);
+#else
     obj = GnkDebugLight_GetLight();
+#endif
     if (obj != NULL) {
         HyLight_SetRangeNear(obj, farg0);
         HyLight_SetRangeFar(obj, farg1);

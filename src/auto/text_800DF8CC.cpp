@@ -92,11 +92,26 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct DelObjC {
     u8 pad[0xC];
+#ifdef TARGET_PC
+    void *swv_vt_DelObjC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObjC, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObjC();
+#endif
 };
 
 struct VEntry {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VEntry; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VEntry, 0x8, void (*)(void *))((void *)this); }
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0xC, void (*)(void *, s32))((void *)this, a0); }
+    void v02(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0x10, void (*)(void *, s32))((void *)this, a0); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VEntry, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_VEntry, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VEntry, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01(s32 arg);
     virtual void v02(s32 arg);
@@ -104,6 +119,7 @@ struct VEntry {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg);
+#endif
 };
 
 M2C_UNK GnkBufferHeapFree(void *);
@@ -216,13 +232,41 @@ void *SysTrustChart_ctor(SysTrustChart *arg0, void *arg1, s32 arg2,T_800DF8CC_2 
     s32 SysIsHeroineStatePositive(s32);
     s32 SysIsLastPartOfEpisode(void);
     s32 fn_80007BA4(s32);
+#ifdef TARGET_PC
+    void *fn_800DFD18(void *, s32);
+#else
     void fn_800DFD18(void *, s32);
+#endif
+#ifdef TARGET_PC
+    void *fn_800DFD4C(void *, s32);
+#else
     void fn_800DFD4C(void *, s32);
+#endif
+#ifdef TARGET_PC
+    void *fn_800DFD80(void *, s32);
+#else
     void fn_800DFD80(void *, s32);
+#endif
+#ifdef TARGET_PC
+    s32 fn_800DFDB4(void);
+#else
     void fn_800DFDB4(void);
+#endif
+#ifdef TARGET_PC
+    void *fn_800DFDD8(s32);
+#else
     void fn_800DFDD8(s32);
+#endif
+#ifdef TARGET_PC
+    void *fn_800DFDE0(s32);
+#else
     void fn_800DFDE0(s32);
+#endif
+#ifdef TARGET_PC
+    void *fn_800DFDE8(s32);
+#else
     void fn_800DFDE8(s32);
+#endif
     void fn_800DFDF0(SysTrustChart *);
 
     u8 *obj = (u8 *)arg0;
@@ -305,9 +349,9 @@ DelObjC *q;
 if(arg0) {
 p=(GnkTaskV *)arg0->f3C;
 arg0->f10=SysTrustChart_vtbl;
-if(p) {delete p; arg0->f3C=0;}
+if(p) {SWV_VDELETE(p); arg0->f3C=0;}
 q=((DelObjC *)arg0->f40);
-if(q) {delete q; arg0->f40=0;}
+if(q) {SWV_VDELETE(q); arg0->f40=0;}
 if(((void *)arg0->f48)) {
 GnkBufferHeapFree(((void *)arg0->f48));
 arg0->f48=0;
@@ -320,68 +364,170 @@ if(arg1>0) GnkTask_Delete(arg0);
 return arg0;
 }
 
+#ifdef TARGET_PC
+void *fn_800DFD18(void *arg0, s32 arg1);
+#else
 void fn_800DFD18(void *arg0, s32 arg1);
+#endif
 
+#ifdef TARGET_PC
+void * fn_800DFD18(void *arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void fn_800DFD18(void *arg0, s32 arg1) {
+#endif
     M2C_UNK fn_80169420(M2C_UNK, s32);
     M2C_UNK tmp;
 
     tmp = SysGameInfo_GetData();
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)fn_80169420(tmp, arg1); /* PC: the PPC returned its r3 */
+#else
     fn_80169420(tmp, arg1);
+#endif
 }
 
+#ifdef TARGET_PC
+void *fn_800DFD4C(void *arg0, s32 arg1);
+#else
 void fn_800DFD4C(void *arg0, s32 arg1);
+#endif
 
+#ifdef TARGET_PC
+void * fn_800DFD4C(void *arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void fn_800DFD4C(void *arg0, s32 arg1) {
+#endif
     M2C_UNK fn_8016951C(M2C_UNK, s32);
     M2C_UNK tmp;
 
     tmp = SysGameInfo_GetData();
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)fn_8016951C(tmp, arg1); /* PC: the PPC returned its r3 */
+#else
     fn_8016951C(tmp, arg1);
+#endif
 }
 
+#ifdef TARGET_PC
+void *fn_800DFD80(void *arg0, s32 arg1);
+#else
 void fn_800DFD80(void *arg0, s32 arg1);
+#endif
 
+#ifdef TARGET_PC
+void * fn_800DFD80(void *arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void fn_800DFD80(void *arg0, s32 arg1) {
+#endif
     M2C_UNK fn_80169618(M2C_UNK, s32);
     M2C_UNK tmp;
 
     tmp = SysGameInfo_GetData();
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)fn_80169618(tmp, arg1); /* PC: the PPC returned its r3 */
+#else
     fn_80169618(tmp, arg1);
+#endif
 }
 
+#ifdef TARGET_PC
+s32 fn_800DFDB4(void);
+s32 fn_800DFDB4(void) {
+#else
 void fn_800DFDB4(void);
 
 void fn_800DFDB4(void) {
+#endif
+#ifdef TARGET_PC
+    s32 SysGameInfo_GetData(void);
+    M2C_UNK fn_80169F08(void *);
+
+    return fn_80169F08((void *) SysGameInfo_GetData()); /* PC: r3 = SysGameInfo_GetData(); callers read the result */
+#else
     M2C_UNK SysGameInfo_GetData(void);
     M2C_UNK fn_80169F08(void);
 
     SysGameInfo_GetData();
     fn_80169F08();
+#endif
 }
 
+#ifdef TARGET_PC
+void *fn_800DFDD8(s32 arg0);
+#else
 void fn_800DFDD8(s32 arg0);
+#endif
 
+#ifdef TARGET_PC
+void * fn_800DFDD8(s32 arg0) { /* PC: callers read r3 */
+#else
 void fn_800DFDD8(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    void *fn_800DFD18(void *, s32);
+#else
     void fn_800DFD18(void *, s32);
+#endif
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)fn_800DFD18((void *)arg0, 1); /* PC: the PPC returned its r3 */
+#else
     fn_800DFD18((void *)arg0, 1);
+#endif
 }
 
+#ifdef TARGET_PC
+void *fn_800DFDE0(s32 arg0);
+#else
 void fn_800DFDE0(s32 arg0);
+#endif
 
+#ifdef TARGET_PC
+void * fn_800DFDE0(s32 arg0) { /* PC: callers read r3 */
+#else
 void fn_800DFDE0(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    void *fn_800DFD4C(void *, s32);
+#else
     void fn_800DFD4C(void *, s32);
+#endif
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)fn_800DFD4C((void *)arg0, 1); /* PC: the PPC returned its r3 */
+#else
     fn_800DFD4C((void *)arg0, 1);
+#endif
 }
 
+#ifdef TARGET_PC
+void *fn_800DFDE8(s32 arg0);
+#else
 void fn_800DFDE8(s32 arg0);
+#endif
 
+#ifdef TARGET_PC
+void * fn_800DFDE8(s32 arg0) { /* PC: callers read r3 */
+#else
 void fn_800DFDE8(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    void *fn_800DFD80(void *, s32);
+#else
     void fn_800DFD80(void *, s32);
+#endif
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)fn_800DFD80((void *)arg0, 1); /* PC: the PPC returned its r3 */
+#else
     fn_800DFD80((void *)arg0, 1);
+#endif
 }
 
 void fn_800DFDF0(SysTrustChart *arg0);
@@ -420,7 +566,7 @@ void SysTrustChart_Phase2Pre(SysTrustChart *arg0) {
         p = (IzFile *)(((void *)arg0->f54));
         if (!(p->f4 & 0x20000000)) break;
         arg0->f58 = p->f64;
-        if (((DelObjC *)arg0->f40)) { delete ((DelObjC *)arg0->f40); arg0->f40 = 0; }
+        if (((DelObjC *)arg0->f40)) { SWV_VDELETE(((DelObjC *)arg0->f40)); arg0->f40 = 0; }
         p = (IzFile *)GnkNew(0x10);
         if (p) p = (IzFile *)IzFile_ctor(p, lbl_803BA6AC.s0, (s32)lbl_803BA6AC.s1D, 0);
         arg0->f40 = p;
@@ -445,7 +591,7 @@ void SysTrustChart_Phase2Pre(SysTrustChart *arg0) {
         h = p->f0;
         w = (h != 0) ? (h->f4 & 0x80000000) : 0;
         if (w != 0) break;
-        if (p) { delete (DelObjC *)p; arg0->f40 = 0; }
+        if (p) { SWV_VDELETE((DelObjC *)p); arg0->f40 = 0; }
         arg0->f4 &= ~0x80000000;
         arg0->f34 = 4;
         arg0->f4 &= ~0x10000000;

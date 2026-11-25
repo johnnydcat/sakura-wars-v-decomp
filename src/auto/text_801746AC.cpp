@@ -373,9 +373,17 @@ void SlgCameraSys_dtor_thunk(s32 arg0, s32 arg1) {
     SlgCameraSys_dtor((T_fn_80174D88_arg0 *)((void *) (arg0 - 0x34)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgCameraSys_Procedure_thunk(s32 arg0, u32 arg1) { /* PC: r4 passed through */
+#else
 void SlgCameraSys_Procedure_thunk(s32 arg0) {
+#endif
     void SlgCameraSys_Procedure(void *arg0, u32 arg1);
+#ifdef TARGET_PC
+    SlgCameraSys_Procedure((void *)(arg0 - 0x34), arg1);
+#else
     ((void (*)(s32))SlgCameraSys_Procedure)(arg0 - 0x34);
+#endif
 }
 
 /* data (moved from auto_data/data_804037E8.c) */

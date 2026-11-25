@@ -122,12 +122,24 @@ extern "C" s32 GnkNew(s32);
 
 extern "C" void *GnkTask_New(s32);
 
+#ifdef TARGET_PC
+extern "C" { static inline void ActorVt_v44_19(Obj80406E20V *obj) { obj->m801BE074(0x19, 1, -1); } }
+#else
 extern "C" static inline void ActorVt_v44_19(Obj80406E20V *obj) { obj->m801BE074(0x19, 1, -1); }
+#endif
 
+#ifdef TARGET_PC
+extern "C" { static inline void ActorVt_v18(Obj80406E20V *obj, s32 value) { obj->m8019A3D0(value); } }
+#else
 extern "C" static inline void ActorVt_v18(Obj80406E20V *obj, s32 value) { obj->m8019A3D0(value); }
+#endif
 
 extern "C" M2C_UNK SlgUnit_Kill(s32);
+#ifdef TARGET_PC
+extern "C" M2C_UNK GnkPrintf(const void *, ...);
+#else
 extern "C" M2C_UNK GnkPrintf(void *, ...);
+#endif
 extern "C" M2C_UNK SlgThinkBase_dtor(void *, s32);
 extern "C" M2C_UNK GnkDelete(void *);
 
@@ -173,9 +185,17 @@ s32 SlgUnit_CreateState(void);
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, void *, s32, s32, s32);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
+#ifdef TARGET_PC
+extern const s32 lbl_803BCA40[];
+#else
 const s32 lbl_803BCA40[];
+#endif
 
 M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
@@ -192,8 +212,16 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013E738 *owner, s32 id, s
 
     if (owner->f21C == NULL) return 0;
     index = SlgUnit_RemapResId(owner, id);
+#ifdef TARGET_PC
+    table = (GnuMdlInfo *)owner->f21C;
+#else
     table = owner->f21C;
+#endif
+#ifdef TARGET_PC
+    if (index >= table->f18->f8) entry = 0;
+#else
     if (index >= table->f18->f8) entry = NULL;
+#endif
     else entry = &table->f1C[index];
     if (entry == NULL) return 0;
     if (variant != 0) {
@@ -204,13 +232,25 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013E738 *owner, s32 id, s
     return entry->f4;
 }
 
+#ifdef TARGET_PC
+void *SlgUnitQuickSand_ctor(SlgUnitQuickSand *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitQuickSand_ctor(SlgUnitQuickSand *arg0) {
+#endif
+#ifdef TARGET_PC
+ M2C_UNK SlgUnit_ctor(void *, void *, s32, s32, s32);
+#else
  M2C_UNK SlgUnit_ctor(void *);
+#endif
  f32 GnuValue_GetFloat(s32);
  extern void *SlgUnitQuickSand_vtbl[];
  f32 value;
  f64 dbl;
+#ifdef TARGET_PC
+ SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
  SlgUnit_ctor(arg0);
+#endif
  arg0->f10 = ((u8 *)SlgUnitQuickSand_vtbl);
  arg0->f34 = &SlgUnitQuickSand_vtbl[14];
  value = GnuValue_GetFloat(((s32)arg0->f238) + 0x7AC);
@@ -226,7 +266,11 @@ void *SlgUnitQuickSand_CreateThinker(s32 arg0) {
     extern void *SlgUnitQuickSandThinker_vtbl[];
     SlgThinkCtrl *temp_r3;
 
+#ifdef TARGET_PC
+    temp_r3 = (SlgThinkCtrl *)GnkTask_New(0x294);
+#else
     temp_r3 = GnkTask_New(0x294);
+#endif
     if (temp_r3 != NULL) {
         SlgThinkCtrl_ctor(temp_r3, arg0);
         temp_r3->f10 = ((u8 *)SlgUnitQuickSandThinker_vtbl);
@@ -237,7 +281,11 @@ void *SlgUnitQuickSand_CreateThinker(s32 arg0) {
 
 void *SlgThinkQuickSand_ctor(SlgThinkQuickSand *arg0, void *arg1, s32 arg2) {
     M2C_UNK SlgThinkBase_ctor(void *, s32, s32, s32);
+#ifdef TARGET_PC
+    M2C_UNK GnkPrintf(const void *, ...);
+#else
     M2C_UNK GnkPrintf(void *, ...);
+#endif
     extern void *SlgThinkQuickSand_vtbl[];
 
     SlgThinkBase_ctor(arg0, (s32) arg1, 0xA, arg2);
@@ -274,6 +322,9 @@ extern "C" M2C_UNK SlgThinkQuickSand_dtor(SlgThinkQuickSand *arg0, s32 arg1) {
 extern "C" s32 SlgThinkQuickSand_CheckCollision(SlgThinkQuickSand *arg0, SlgFreeCursorUnit *arg1);
 extern "C" s32 fn_8013F544(SlgThinkQuickSand *arg0, SlgFreeCursorUnit *arg1);
 
+#ifdef TARGET_PC
+extern "C" T_lbl_8056FF68 *gSlgFlag; /* PC: one (C) language linkage for the block-scope declarations below */
+#endif
 static inline void AddBit8013E914(s32 bit) {
     extern T_lbl_8056FF68 *gSlgFlag;
     if (lbl_8056FF6C == 0) {
@@ -528,13 +579,41 @@ extern "C" void SlgThinkQuickSand_Phase2(SlgThinkQuickSand *arg0) {
 #pragma cplusplus reset
 
 s32 SlgThinkQuickSand_CheckCollision(SlgThinkQuickSand *arg0, SlgFreeCursorUnit *arg1) {
+#ifdef TARGET_PC
+    void *SlgCollisionObj_ctor(void *, s8);
+#else
     M2C_UNK SlgCollisionObj_ctor();
+#endif
+#ifdef TARGET_PC
+    void fn_80175364(s32 *, u32);
+#else
     M2C_UNK fn_80175364();
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_UpdateTransform(void *);
+#else
     M2C_UNK SlgUnit_UpdateTransform();
+#endif
+#ifdef TARGET_PC
+    M2C_UNK IzMemCopy(s32, s32, s32);
+#else
     M2C_UNK IzMemCopy();
+#endif
+#ifdef TARGET_PC
+    void CollCalcBounds(void *, void *);
+#else
     M2C_UNK CollCalcBounds();
+#endif
+#ifdef TARGET_PC
+    s32 CollQuery_Begin(void *, void *, void *, void *, s32);
+#else
     s32 CollQuery_Begin();
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgCollisionObj_ctor2(void *, s32);
+#else
     M2C_UNK SlgCollisionObj_ctor2();
+#endif
     extern T_lbl_8056FFBC *gSlgWork;
     s32 sp8[5];
     Blob24 info;
@@ -554,7 +633,11 @@ s32 SlgThinkQuickSand_CheckCollision(SlgThinkQuickSand *arg0, SlgFreeCursorUnit 
     SlgCollisionObj_ctor(&info, 0);
     fn_80175364(sp8, 6);
     SlgUnit_UpdateTransform(arg1);
+#ifdef TARGET_PC
+    IzMemCopy((s32)&tmp, (s32)&arg1->f244, 0x24);
+#else
     IzMemCopy(&tmp, &arg1->f244, 0x24);
+#endif
     info.f00 = tmp.f00;
     info.f04 = tmp.f04;
     info.f08 = tmp.f08;
@@ -603,21 +686,37 @@ s32 fn_8013F544(SlgThinkQuickSand *arg0, SlgFreeCursorUnit *arg1) {
 }
 
 s32 SlgUnitQuickSandThinker_GetThinkCost(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s16 SlgThinkCtrl_GetThinkCost(s32, s32);
+#else
     M2C_UNK SlgThinkCtrl_GetThinkCost();
+#endif
 
     if (arg1 == 0xA) {
         return 1;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_GetThinkCost(arg0, arg1); /* PC: r3/r4 passed through */
+#else
     return SlgThinkCtrl_GetThinkCost();
+#endif
 }
 
 s32 SlgUnitQuickSandThinker_IsThinkEnabled(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
+#else
     M2C_UNK SlgThinkCtrl_IsThinkEnabled();
+#endif
 
     if (arg1 == 0xA) {
         return 1;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_IsThinkEnabled((void *)arg0, arg1); /* PC: r3/r4 passed through */
+#else
     return SlgThinkCtrl_IsThinkEnabled();
+#endif
 }
 
 s32 SlgUnitQuickSandThinker_CreateThink(SlgUnitQuickSandThinker *arg0, s32 arg1) {
@@ -631,7 +730,11 @@ s32 SlgUnitQuickSandThinker_CreateThink(SlgUnitQuickSandThinker *arg0, s32 arg1)
         if (arg0 != NULL) {
             temp_r4 = arg0->f34;
         }
+#ifdef TARGET_PC
+        return (s32) SlgThinkQuickSand_ctor((SlgThinkQuickSand *)temp_r3, temp_r4, arg0->f4C);
+#else
         return (s32) SlgThinkQuickSand_ctor(temp_r3, temp_r4, arg0->f4C);
+#endif
     }
     return 0;
 out:
@@ -672,23 +775,67 @@ M2C_UNK SlgUnitQuickSandThinker_dtor(SlgUnit *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitQuickSand_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitQuickSand_dtorThunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitQuickSand_dtor(SlgUnit *, s32);
+#else
     M2C_UNK SlgUnitQuickSand_dtor();
+#endif
+#ifdef TARGET_PC
+    SlgUnitQuickSand_dtor((SlgUnit *)(arg0 - 0x34), arg1); /* PC: r4 passed through */
+#else
     SlgUnitQuickSand_dtor(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgThinkQuickSand_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgThinkQuickSand_dtorThunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgThinkQuickSand_dtor(SlgThinkQuickSand *, s32);
+#else
     M2C_UNK SlgThinkQuickSand_dtor();
+#endif
+#ifdef TARGET_PC
+    SlgThinkQuickSand_dtor((SlgThinkQuickSand *)(arg0 - 0x14), arg1); /* PC: r4 passed through */
+#else
     SlgThinkQuickSand_dtor(arg0 - 0x14);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitQuickSandThinker_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitQuickSandThinker_dtorThunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitQuickSandThinker_dtor(SlgUnit *, s32);
+#else
     M2C_UNK SlgUnitQuickSandThinker_dtor();
+#endif
+#ifdef TARGET_PC
+    SlgUnitQuickSandThinker_dtor((SlgUnit *)(arg0 - 0x34), arg1); /* PC: r4 passed through */
+#else
     SlgUnitQuickSandThinker_dtor(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitAhab_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitAhab_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnitAhab_ctor(void *, void *, s32, s32, s32);
+#else
     void *SlgUnitAhab_ctor();
+#endif
     void *GnkTask_New(s32);
     void *temp_r3;
 
@@ -696,9 +843,16 @@ void SlgUnitAhab_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitAhab_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitAhab_ctor(void *, void *, s32, s32, s32);
+#else
 void * SlgUnitAhab_ctor(void *arg0);
+#endif
 
 /* named .sdata2 pool of this file, defined at its end so references stay named */
 extern const f32 lbl_80572E80 = 34.0f;

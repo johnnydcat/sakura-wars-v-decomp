@@ -279,9 +279,13 @@ M2C_UNK HyEnv_PushMatrix(s32);
 M2C_UNK HyEnv_PopMatrix(s32);
 
 static void fn_80197728(S_fn_80197728_801B5E54 *arg0) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+#endif
     arg0->f60 = 1;
-    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(PC_CAST(void *)(arg0->f4C), 0x2A94);
 }
 
 M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
@@ -467,19 +471,19 @@ if(arg0->f48->f3F8!=12&&(!((void *)other)||other->f3F8!=12)&&((n=arg0->f60)!=0||
 switch(arg0->fA4){
 case 0: n-=n*2;
 case 1:
-a=0x44544141;tag=__lwbrx(&a,0);fn_801B6D88(arg0,((u32)arg0->fA4),n%10,tag);
+a=SWV_FOURCC(0x44544141);tag=__lwbrx(&a,0);fn_801B6D88(arg0,((u32)arg0->fA4),n%10,tag);
 break;
 case 2: n-=n*2;
 case 3:
-b=0x44544241;tag=__lwbrx(&b,0);fn_801B6D88(arg0,((u32)arg0->fA4),n%10,tag);
-c=0x44544242;tag=__lwbrx(&c,0);fn_801B6D88(arg0,((u32)arg0->fA4),(n%100)/10,tag);
+b=SWV_FOURCC(0x44544241);tag=__lwbrx(&b,0);fn_801B6D88(arg0,((u32)arg0->fA4),n%10,tag);
+c=SWV_FOURCC(0x44544242);tag=__lwbrx(&c,0);fn_801B6D88(arg0,((u32)arg0->fA4),(n%100)/10,tag);
 break;
 case 4: n-=n*2;
 case 5:
 if(n>999)n=999;else if(n<0)n=0;
-d=0x44544341;tag=__lwbrx(&d,0);fn_801B6D88(arg0,((u32)arg0->fA4),n%10,tag);
-e=0x44544342;tag=__lwbrx(&e,0);fn_801B6D88(arg0,((u32)arg0->fA4),(n%100)/10,tag);
-f=0x44544343;tag=__lwbrx(&f,0);fn_801B6D88(arg0,((u32)arg0->fA4),n/100,tag);
+d=SWV_FOURCC(0x44544341);tag=__lwbrx(&d,0);fn_801B6D88(arg0,((u32)arg0->fA4),n%10,tag);
+e=SWV_FOURCC(0x44544342);tag=__lwbrx(&e,0);fn_801B6D88(arg0,((u32)arg0->fA4),(n%100)/10,tag);
+f=SWV_FOURCC(0x44544343);tag=__lwbrx(&f,0);fn_801B6D88(arg0,((u32)arg0->fA4),n/100,tag);
 break;
 
 }}
@@ -487,17 +491,17 @@ if(arg0->f60==0){
 n=arg0->f78;
 if(n>0){switch(((s32)arg0->fA8)){
 case 6:
-g=0x444b4141;tag=__lwbrx(&g,0);fn_801B6D88(arg0,arg0->fA8,n%10,tag);
+g=SWV_FOURCC(0x444b4141);tag=__lwbrx(&g,0);fn_801B6D88(arg0,arg0->fA8,n%10,tag);
 break;
 case 7:
-h=0x444b4241;tag=__lwbrx(&h,0);fn_801B6D88(arg0,arg0->fA8,n%10,tag);
-j=0x444b4242;tag=__lwbrx(&j,0);fn_801B6D88(arg0,arg0->fA8,(n%100)/10,tag);
+h=SWV_FOURCC(0x444b4241);tag=__lwbrx(&h,0);fn_801B6D88(arg0,arg0->fA8,n%10,tag);
+j=SWV_FOURCC(0x444b4242);tag=__lwbrx(&j,0);fn_801B6D88(arg0,arg0->fA8,(n%100)/10,tag);
 break;
 case 8:
 if(n>999)n=999;else if(n<0)n=0;
-k=0x444b4341;tag=__lwbrx(&k,0);fn_801B6D88(arg0,arg0->fA8,n%10,tag);
-l=0x444b4342;tag=__lwbrx(&l,0);fn_801B6D88(arg0,arg0->fA8,(n%100)/10,tag);
-m=0x444b4343;tag=__lwbrx(&m,0);fn_801B6D88(arg0,arg0->fA8,n/100,tag);
+k=SWV_FOURCC(0x444b4341);tag=__lwbrx(&k,0);fn_801B6D88(arg0,arg0->fA8,n%10,tag);
+l=SWV_FOURCC(0x444b4342);tag=__lwbrx(&l,0);fn_801B6D88(arg0,arg0->fA8,(n%100)/10,tag);
+m=SWV_FOURCC(0x444b4343);tag=__lwbrx(&m,0);fn_801B6D88(arg0,arg0->fA8,n/100,tag);
 break;
 
 }}}

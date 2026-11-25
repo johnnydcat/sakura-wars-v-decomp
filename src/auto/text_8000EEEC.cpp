@@ -32,7 +32,12 @@ extern s32 gAbkWorkHeap;
 
 struct DelObj10 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj10, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj10();
+#endif
 };
 
 M2C_UNK GnkTask_dtor(void *, s32);
@@ -40,7 +45,11 @@ M2C_UNK GnkTask_Delete(void *);
 
 void *GnkTask_New(s32);
 
+#ifdef TARGET_PC
+void * SysBportControl_Create(s32 arg0) {
+#else
 void SysBportControl_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK SysBportControl_ctor(SysBportControl *, s32);
     SysBportControl *temp_r3;
@@ -49,6 +58,9 @@ void SysBportControl_Create(s32 arg0) {
     if (temp_r3 != 0) {
         SysBportControl_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 void SysBportControlSetModeNames(s32 arg0, s32 arg1) {
@@ -87,14 +99,22 @@ void *SysBportControl_vtbl[14] = {
     IzTask_Slot30, IzTask_Kill
 };
 M2C_UNK SysBportControl_ctor(SysBportControl *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, s32);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
     s32 GnkNew(s32);
     void *GnkPadClient_ctor(void *, s32);
     extern void *gSysBportControl;
     DelObj10 *temp_r3;
     DelObj10 *var_r3;
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1); /* PC: r4 = arg1 per asm */
+#else
     GnkTask_ctor2(arg0);
+#endif
     arg0->f10 = (u8 *)SysBportControl_vtbl;
     arg0->f34 = 0;
     arg0->f38 = 0x3C;
@@ -117,7 +137,7 @@ void *SysBportControl_dtor(SysBportControl *arg0, s32 arg1) {
     if (arg0 != NULL) {
         child = arg0->f40;
         arg0->f10 = (u8 *)SysBportControl_vtbl;
-        delete child;
+        SWV_VDELETE(child);
         arg0->f40 = 0;
         if (gSysBportControl == arg0) {
             gSysBportControl = NULL;
@@ -202,7 +222,11 @@ M2C_UNK HyDbgPrint_Push();
 M2C_UNK HyDbgPrint_SetSize(s32);
 M2C_UNK HyDbgPrint_Pop();
 
+#ifdef TARGET_PC
+M2C_UNK GnkTask_ctor2(void *arg0, s32 arg1);
+#else
 M2C_UNK GnkTask_ctor2(void *arg0);
+#endif
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;

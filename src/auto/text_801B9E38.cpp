@@ -187,7 +187,12 @@ struct ObjBase {
 };
 
 struct DelObj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj();
+#endif
 };
 
 struct ObjBase4 {
@@ -195,12 +200,23 @@ struct ObjBase4 {
 };
 
 struct DelObj4 : ObjBase4 {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 struct StateObj {
+#ifdef TARGET_PC
+    void *swv_vt_StateObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_StateObj, 0x8, void (*)(void *))((void *)this); }
+    void SetState(s32 a0) { return SWV_VFN(swv_vt_StateObj, 0xC, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void SetState(s32 state);
+#endif
 };
 
 M2C_UNK GnkPrintf(const char *, ...);
@@ -212,9 +228,13 @@ s32 SlgPadSys_IsAnyInput(void);
 M2C_UNK IzFree(void *, M2C_UNK);
 
 static void fn_80197728(S_fn_80197728_801B9E38 *arg0) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+#endif
     arg0->f60 = 1;
-    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(PC_CAST(void *)arg0->f4C, 0x2A94);
 }
 
 M2C_UNK SlgMsgNode_ctor(void *arg0, void *arg1);
@@ -290,7 +310,17 @@ void SlgMyTurnNc_Phase1Pre(SlgMyTurnNc *arg0) {
 
     extern const StrPool_803C3550 SlgMyTurnNcStrings;
     extern SlgMain *gSlgMain;
-    struct Sub14Vt { u8 pad[4]; virtual void v00()=0; virtual void v01()=0; virtual void v02()=0; virtual void v03(s32,s32)=0; };
+    struct Sub14Vt { u8 pad[4]; 
+#ifdef TARGET_PC
+    void *swv_vt_Sub14Vt; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_Sub14Vt, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_Sub14Vt, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_Sub14Vt, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_Sub14Vt, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+#else
+    virtual void v00()=0; virtual void v01()=0; virtual void v02()=0; virtual void v03(s32,s32)=0;
+#endif
+     };
     void *actor;
     void *cfg;
     T_fn_801BA068_obj *obj;
@@ -384,7 +414,11 @@ void SlgMyTurnNc_Phase1Pre(SlgMyTurnNc *arg0) {
                 }
             }
         }
+#ifdef TARGET_PC
+        Sub14Vt *vSub14Vt; vSub14Vt = (Sub14Vt *)(obj->f14);
+#else
         Sub14Vt *vSub14Vt = (Sub14Vt *)(obj->f14);
+#endif
         vSub14Vt->v03(mode, 1);
         if (arg0->f4C == 1 && slot >= 0) {
             s32 st;
@@ -394,7 +428,11 @@ void SlgMyTurnNc_Phase1Pre(SlgMyTurnNc *arg0) {
                 SlgVoiceMan_Play(gSlgMain ? gSlgMain->fA8 : 0, p.voice->f0, 0, p.voice->f4);
             }
         }
+#ifdef TARGET_PC
+        StateObj *vStateObj; vStateObj = (StateObj *)(&arg0->f34);
+#else
         StateObj *vStateObj = (StateObj *)(&arg0->f34);
+#endif
         vStateObj->SetState(0x5C);
         {
             s32 s = arg0->f50;
@@ -405,7 +443,11 @@ void SlgMyTurnNc_Phase1Pre(SlgMyTurnNc *arg0) {
         if (SlgPadSys_IsAnyInput()) { fn_801BACF8(arg0); break; }
         if (arg0->f58 > 0.0f) break;
         arg0->f58 = 80.0f;
+#ifdef TARGET_PC
+        StateObj *vStateObj2; vStateObj2 = (StateObj *)(&arg0->f34);
+#else
         StateObj *vStateObj2 = (StateObj *)(&arg0->f34);
+#endif
         vStateObj2->SetState(0x5D);
         arg0->f50++;
     case 5:
@@ -413,7 +455,11 @@ void SlgMyTurnNc_Phase1Pre(SlgMyTurnNc *arg0) {
         break;
     case 6:
         if (arg0->f58 > 0.0f) break;
+#ifdef TARGET_PC
+        StateObj *vStateObj3; vStateObj3 = (StateObj *)(&arg0->f34);
+#else
         StateObj *vStateObj3 = (StateObj *)(&arg0->f34);
+#endif
         vStateObj3->SetState(0x5F);
         arg0->f4 |= 0x08000000;
         arg0->f50++;
@@ -571,14 +617,14 @@ p=arg0->f48;
 SlgUnit_DeleteAbkByOwner(p,p->f234);
 GnuMdlInfo_DetachData((void*)arg0->f48->f21C,7);
 p=arg0->f48->f234;
-if(p) { delete (DelObj4*)p; arg0->f48->f234=0; }
+if(p) { SWV_VDELETE((DelObj4*)p); arg0->f48->f234=0; }
 }
 if(arg0->f48->f228) {
 while(!GnuGro3_IsReady((s32)arg0->f48->f228))
 OSSleepTicks(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
 GnuMdlInfo_DetachGro3((void*)arg0->f48->f21C,7);
 p=arg0->f48->f228;
-if(p) { delete (DelObj*)p; arg0->f48->f228=0; }
+if(p) { SWV_VDELETE((DelObj*)p); arg0->f48->f228=0; }
 }
 p=(S_Actor_SetPosFrom_801B9E38 *)arg0->f54;
 if(p) { Obj80406E20V *vObj80406E20V2 = (Obj80406E20V *)p; vObj80406E20V2->m800074F8(); arg0->f54=0; }

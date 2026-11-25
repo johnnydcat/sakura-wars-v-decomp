@@ -28,7 +28,7 @@ void IzVec_Scale(void*,void*,f32);
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 f32 IzSinIdx(s32);
 
@@ -50,7 +50,11 @@ static inline u32 SwapU32_80048E44(u32 x) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 s32 IzHeap_Alloc(s32, s32, s32);
 
@@ -81,7 +85,11 @@ void AbkAction_AddParam(void);
 void *AbkAction63_ctor(AbkAction63 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3);
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4 = AbkAction63_vtbl;
     arg0->f38 = 0.0f;
     arg0->f34 = 0.0f;
@@ -106,7 +114,11 @@ void *AbkAction63_ctor(AbkAction63 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3
 void *AbkAction63_dtor(AbkAction63 *arg0, s32 arg1) {
     M2C_UNK IzHeap_Free(s32, s32, s32);
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
     extern s32 gAbkWorkHeap;
 
     if (arg0 != NULL) {
@@ -122,7 +134,11 @@ void *AbkAction63_dtor(AbkAction63 *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction63_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction63_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction63_ctor(AbkAction63 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -130,6 +146,9 @@ void AbkAction63_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction63_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction63_GetType(void) {

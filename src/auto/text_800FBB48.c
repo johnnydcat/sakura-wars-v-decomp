@@ -75,10 +75,17 @@ u32 SlgUnit_RemapResId(void *, s32);
 void *GnkTask_New(s32);
 
 /* T_fn_800FBB48_arg0: what arg0 of SlgUnitGaran1001_ctor points to */
+#ifdef TARGET_PC
+void *SlgUnitGaran1001_ctor(SlgUnitGaran1001 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+    
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3..r7 forwarded */
+#else
 void *SlgUnitGaran1001_ctor(SlgUnitGaran1001 *arg0) {
     M2C_UNK SlgUnit_ctor();
     
     SlgUnit_ctor();
+#endif
     arg0->f10 = SlgUnitGaran1001_vtbl;
     arg0->f34 = &SlgUnitGaran1001_vtbl[14];
     arg0->f4CC = -1;
@@ -145,7 +152,11 @@ void SlgUnitGaran1001_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitGaran1001_dtor((SlgUnitGaran1001 *)(arg0 - offsetof(SlgUnitGaran1001, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitGaran1013_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitGaran1013_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitGaran1013_ctor();
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -154,11 +165,18 @@ void SlgUnitGaran1013_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitGaran1013_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitGaran1013_ctor(void *arg0);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 const s32 lbl_803BCA40[];
 

@@ -89,7 +89,11 @@ void *GnuChunk_GetChild(void *,u32);
 
 f32 IzItoF(s32);
 
+#ifdef TARGET_PC
+static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==0; }
+#else
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==0; }
+#endif
 
 
 
@@ -114,16 +118,29 @@ struct V4 {
     f32 x, y, z, w;
 };
 
+#ifdef TARGET_PC
+void IzVec_Add(f32 *, const f32 *, const f32 *);
+#else
 struct V4 IzVec_Add(const struct V4 *, s32);
+#endif
 M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
 
 static inline struct V4 V4_NegateXYZ(const struct V4 *v) { struct V4 r; r.x=-v->x; r.y=-v->y; r.z=-v->z; r.w=v->w; return r; }
 static inline void V4_CopyFloats(struct V4 *d, const struct V4 *s) { f32 x,y,z,w; x=s->x;y=s->y;z=s->z;w=s->w;d->x=x;d->y=y;d->z=z;d->w=w; }
 
+#ifdef TARGET_PC
+/* PC: on PPC the struct-returning casts pass the hidden result pointer in r3 = the callee's dst; on i386 the
+   hidden sret pointer is popped by the callee (ret $4), which these void functions do not do. Call them
+   with an explicit dst instead. */
+static inline struct V4 V4_Scale(const struct V4 *a, f32 f) { M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32); struct V4 r; ((void (*)(void *, const void *, f32))IzVec_Scale)(&r, a, f); return r; }
+static inline struct V4 V4_Add(const struct V4 *a, const struct V4 *b) { struct V4 r; IzVec_Add((f32 *)&r, (const f32 *)a, (const f32 *)b); return r; }
+static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { struct V4 r; ((void (*)(void *, const void *, const void *))IzVec_Sub)(&r, a, b); return r; }
+#else
 static inline struct V4 V4_Scale(const struct V4 *a, f32 f) { M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32); return ((struct V4 (*)(const struct V4 *, f32))IzVec_Scale)(a, f); }
 
 static inline struct V4 V4_Add(const struct V4 *a, const struct V4 *b) { return IzVec_Add(a, (s32)b); }
 static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { return ((struct V4 (*)(const void *, const void *))IzVec_Sub)(a, b); }
+#endif
 
 static inline s32 WrapAngleSplit(s32 v) {
     s32 a = (v >= 0) ? (s32)(u16)v : (s32)((u16)v | 0xFFFF0000);
@@ -151,7 +168,11 @@ void fn_80197728(S_fn_80197728_801C8D28 *arg0);
 void fn_801B8538(s32);
 void fn_801B7C8C(s32);
 
+#ifdef TARGET_PC
+extern const char SlgSoundStrings[];
+#else
 const char SlgSoundStrings[];
+#endif
 
 M2C_UNK SlgCollisionObj_ctor2(void *, s32);
 
@@ -165,7 +186,11 @@ s32 fn_801BB434(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s32 
 
 s16 fn_801BEDF0(void *arg0, f32 *arg1);
 
+#ifdef TARGET_PC
+s32 fn_801C113C(void *);
+#else
 s32 fn_801C113C();
+#endif
 
 s32 fn_801C1198(void *arg0);
 
@@ -294,14 +319,14 @@ s32 fn_801CCFB4(ResFile_801CCFB4 *arg0, u32 arg1) {
 
     a = arg0->f8;
     i = 0;
-    result = ((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000));
+    result = SWV_SWAP32(a, ((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)));
     for (; i <= arg1; i++) {
         if (GnuChunk_GetChild(arg0, i) != NULL) {
-            p = GnuChunk_GetChild(arg0, i);
+            p = PC_CAST(T_fn_801CCFB4_p *) GnuChunk_GetChild(arg0, i);
             a = p->f4;
             b = p->f8;
-            result = (((u8 *)p - (u8 *) arg0) + (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
-                      + (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000))) + 0xF) & ~0xF;
+            result = (((u8 *)p - (u8 *) arg0) + SWV_SWAP32(a, (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000))))
+                      + SWV_SWAP32(b, (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000)))) + 0xF) & ~0xF;
         }
     }
     return result;
@@ -380,7 +405,7 @@ char *SlgMakeMapPath(s32 arg0, s32 arg1, s32 arg2) {
         snprintf(gSlgPathBuf3, 0xFF, SlgMakePathStrings.s43, arg0, arg1);
         return gSlgPathBuf3;
     }
-    return NULL;
+    return PC_CAST(char *) NULL;
 }
 
 #pragma cplusplus off
@@ -403,7 +428,7 @@ char *SlgMakeGardenPath(s32 arg0, s32 arg1, s32 arg2) {
         snprintf(gSlgPathBuf3, 0xFF, SlgMakePathStrings.s8B, arg0, arg1);
         return gSlgPathBuf3;
     }
-    return NULL;
+    return PC_CAST(char *) NULL;
 }
 
 #pragma cplusplus off
@@ -458,7 +483,7 @@ char *SlgMakeArmsPath(s32 arg0) {
         snprintf(gSlgPathBuf2, 0xFF, SlgMakePathStrings.sC3, gSlgFlag->f0, gSlgFlag->f200);
         return gSlgPathBuf2;
     default:
-        return SlgArmsFileNames[arg0];
+        return PC_CAST(char *) SlgArmsFileNames[arg0];
     }
 }
 
@@ -506,7 +531,7 @@ char *SlgMakeUnitStaticPath(s32 arg0, s32 arg1) {
     extern T_lbl_8056FF68 *gSlgFlag;
 
     if (SlgGetCharCategory(arg0) != 0) {
-        return NULL;
+        return PC_CAST(char *) NULL;
     }
     if (arg1 == 0) {
         snprintf(gSlgPathBuf2, 0xFF, SlgMakePathStrings.s107, SlgCharPathNames[arg0]);

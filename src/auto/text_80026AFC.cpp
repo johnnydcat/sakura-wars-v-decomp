@@ -148,11 +148,11 @@ static inline void Vec3Set_80025B28(Vec3_80025B28 *d, const Vec3_80025B28 *s) {
 }
 
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
-static inline void DeleteObj10(GnkTaskV *p) { delete p; } 
+static inline void DeleteObj10(GnkTaskV *p) { SWV_VDELETE(p); } 
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
@@ -297,7 +297,11 @@ void AbkAction120_FreeWork(AbkAction120 *arg0, void *unused1) {
  if((s32)arg0->f30!=0){IzHeap_Free(gAbkWorkHeap,(s32)arg0->f30,0);arg0->f30 = 0;}
 }
 
+#ifdef TARGET_PC
+void * AbkAction120_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction120_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction120_ctor(AbkAction120 *, void *, M2C_UNK, M2C_UNK);
     AbkAction120 *ptr;
 
@@ -305,6 +309,9 @@ void AbkAction120_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction120_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction120_GetType(void) {
@@ -378,9 +385,17 @@ void AbkAction120_CalcUpdate(AbkAction120 *arg0,s32 arg1,f32 dt) {
 }
 #pragma opt_lifetimes reset
 
+#ifdef TARGET_PC
+void AbkAction120_CalcExit(AbkAction120 *arg0, void *arg1) { /* PC: b AbkAction120_FreeWork passes r3/r4 */
+#else
 void AbkAction120_CalcExit(void) {
+#endif
     void AbkAction120_FreeWork(AbkAction120 *arg0, void *unused1);
+#ifdef TARGET_PC
+    AbkAction120_FreeWork(arg0, arg1);
+#else
     ((void (*)(void))AbkAction120_FreeWork)();
+#endif
 }
 
 void AbkAction120_CalcHold(void) {

@@ -310,7 +310,11 @@ return arg1->radius*arg1->radius >= distances.z*distances.z+(distances.x*distanc
 s32 IzCollBoxCapsule(CollVec4 *arg0, CollCapsule *arg1) {
 f32 IzVecDistance(S8037686C *,S8037686C *);
 void IzTriangleCross(s32,s32);
+#ifdef TARGET_PC
+s32 IzLineTriangleIntersect(const S803767F0 *,T8037860C_arg1 *,f32*);
+#else
 s32 IzLineTriangleIntersect(S803767F0 *,T8037860C_arg1 *,f32*);
+#endif
 void IzTriangleFromPoints(S803767F0 *,S8037686C *,S8037686C *,S8037686C *);
 M2C_UNK IzStdMemcpy(void*,s32,s32);
 f32 IzVec_Dot(f32*,f32*);
@@ -377,10 +381,18 @@ if(IzVec_Dot(&normal2->x,&delta[1].x)<lbl_805757B0)return 0;
 return 1;
 }
 
+#ifdef TARGET_PC
+/* PC: a tail call whose r3 result the callers test */
+s32 IzLineIsParallel(s32 arg0, s32 arg1) {
+    s32 IzVecIsParallel(const f32 *arg0, const f32 *arg1);
+    return IzVecIsParallel((const float *)(arg0 + 0x10), (const float *)(arg1 + 0x10));
+}
+#else
 void IzLineIsParallel(s32 arg0, s32 arg1) {
     s32 IzVecIsParallel(const f32 *arg0, const f32 *arg1);
     IzVecIsParallel((const float *)(arg0 + 0x10), (const float *)(arg1 + 0x10));
 }
+#endif
 
 f32 IzVecDistance(S8037686C *arg0, S8037686C *arg1) {
     f32 dx, dy, dz;
@@ -402,7 +414,12 @@ f32 IzVecDistanceSq(S803767F0 *arg0, S8037686C *arg1) {
 
 #pragma push
 
+#ifdef TARGET_PC
+f32 IzPointLineDistance(void *pc_p,void *pc_q,f32 *arg2) {
+ const f32 *p=(const f32 *)pc_p; const f32 *q=(const f32 *)pc_q;
+#else
 f32 IzPointLineDistance(const f32 *p,const f32 *q,f32 *arg2) {
+#endif
  M2C_UNK IzVec_Normalize(f32 *,f32 *);
  f32 IzVec_Dot(f32 *,f32 *);
  extern const f32 lbl_805757B4;
@@ -883,7 +900,11 @@ M2C_UNK IzLineFromSegment(void *arg0, void *arg1) {
     T8037872C_arg1 *dst = (T8037872C_arg1 *)arg0;
 
     IzVec_Copy(dst, src);
+#ifdef TARGET_PC
+    return (M2C_UNK)(IzVec_Sub(&dst->f10, (s32)&src->f10, (s32)src)); /* PC: the PPC returned its r3 */
+#else
     IzVec_Sub(&dst->f10, (s32)&src->f10, (s32)src);
+#endif
 }
 
 s32 IzPointInTriangle(void *p0, void *p1) {

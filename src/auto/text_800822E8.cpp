@@ -5,7 +5,11 @@
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T_MrsWipe_prepare_arg0: first parameter of MrsWipe_prepare, MrsWipe_wipe */
@@ -106,7 +110,11 @@ void MrsWipe_Clear(void *arg0) {
 
 }
 
+#ifdef TARGET_PC
+void MrsWipe_Release(void *arg0, void *arg1) {
+#else
 void MrsWipe_Release(void) {
+#endif
 
 }
 
@@ -124,7 +132,11 @@ void MrsWipe_stop(void *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
+#ifdef TARGET_PC
+    MrsWipe_Release(arg0, 0); /* r3 passes through; the PC body is empty */
+#else
     ((void (*)(void))MrsWipe_Release)();
+#endif
     MrsWipe_Clear(arg0);
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
@@ -134,7 +146,11 @@ void MrsWipe_prepare(T_MrsWipe_prepare_arg0 *arg0) {
  s32 GnuWipeManager_Get(void); s32 GnkEnvGetLastIndex(void); void *GnkTask_New(u32);
  void *GnuWipeFade_ctor(void*,s32,s32,u32); void *GnuWipeLine_ctor(void*,s32,s32,u32); void *GnuWipeCircle_ctor(void*,s32,s32,u32); void *GnuWipeColorFade_ctor(void*,s32,s32,u32); void *GnuWipeTexture_ctor(void*,s32,s32,u32);
  void GnuWipeFade_SetParam(void*,f32); void GnuWipeLine_SetParam(void*,s32,s32,s32);
+#ifdef TARGET_PC
+ void GnuWipeCircle_SetParam(void*,u32,s32,f32,f32,f32); void GnuWipeColorFade_SetParam(void*,u32,f32,f32,f32);
+#else
  void GnuWipeCircle_SetParam(void*,u32,s32,f32,f32,f32); void GnuWipeColorFade_SetParam(void*,f32,f32,f32,u32);
+#endif
  void MrsGetPathname(T_MrsWipe_prepare_str1**,s32); void MrsMakePath(T_MrsWipe_prepare_str1**,s32,...);
  void GnuWipeTexture_SetParam(void*,void*,void*,f32,f32); void IzFree(void*,s32);
  s32 GnuWipeManager_SetWipe(s32,void*); void GnuWipeManager_Start(s32); s32 GnuWipeManager_IsBusy(s32); void MrsUnit_SetResult(void*,s32*);
@@ -154,7 +170,11 @@ void MrsWipe_prepare(T_MrsWipe_prepare_arg0 *arg0) {
  GnuWipeCircle_SetParam(obj,arg0->f48,arg0->f4C,(f32)arg0->f3C,(f32)arg0->f40,(f32)arg0->f44);break;
  case 4: obj=(GnkTaskV *)GnkTask_New(0x94);if(obj) obj=(GnkTaskV *)GnuWipeColorFade_ctor(obj,manager,GnkEnvGetLastIndex(),0xFFFF);
  color=arg0->f48;
+#ifdef TARGET_PC
+ GnuWipeColorFade_SetParam(obj,0xFF000000|(color&0xFF00)|((color<<16)&0xFF0000)|((color>>16)&0xFF),(f32)arg0->f3C,(f32)arg0->f40,(f32)arg0->f44);break;
+#else
  GnuWipeColorFade_SetParam(obj,(f32)arg0->f3C,(f32)arg0->f40,(f32)arg0->f44,0xFF000000|(color&0xFF00)|((color<<16)&0xFF0000)|((color>>16)&0xFF));break;
+#endif
  case 5: obj=(GnkTaskV *)GnkTask_New(0x694);if(obj) obj=(GnkTaskV *)GnuWipeTexture_ctor(obj,manager,GnkEnvGetLastIndex(),0xFFFF);
  MrsGetPathname(&sp10,6);MrsMakePath(&spC,6,arg0->f3C);
  str2=spC?spC->fC:gIzEmptyString;
@@ -175,9 +195,21 @@ void MrsWipe_prepare(T_MrsWipe_prepare_arg0 *arg0) {
 
 void MrsWipe_wipe(T_MrsWipe_prepare_arg0 *arg0) {
     s32 GnuWipeManager_Get(void);
+#ifdef TARGET_PC
+    M2C_UNK GnuWipeManager_StartOut(s32);
+#else
     M2C_UNK GnuWipeManager_StartOut(void);
+#endif
+#ifdef TARGET_PC
+    f32 MrsGetFadeSpeed(void);
+#else
     M2C_UNK MrsGetFadeSpeed(void);
+#endif
+#ifdef TARGET_PC
+    M2C_UNK GnuWipeManager_SetSpeed(s32, f32);
+#else
     M2C_UNK GnuWipeManager_SetSpeed(s32);
+#endif
     s32 GnuWipeManager_IsBusy(s32);
     void *ScrSystem_Get(void);
     void *ScrSystem_FindProcess(void *, s32);
@@ -189,12 +221,24 @@ void MrsWipe_wipe(T_MrsWipe_prepare_arg0 *arg0) {
     temp_r31 = GnuWipeManager_Get();
     switch (arg0->f58) {
     case 0:
+#ifdef TARGET_PC
+        GnuWipeManager_StartOut(temp_r31); /* PC: r3 = GnuWipeManager_Get() */
+#else
         GnuWipeManager_StartOut();
+#endif
         arg0->f58 = arg0->f58 + 1;
         /* fallthrough */
     case 1:
+#ifdef TARGET_PC
+        /* PC: f1 = MrsGetFadeSpeed(), passed below */
+#else
         MrsGetFadeSpeed();
+#endif
+#ifdef TARGET_PC
+        GnuWipeManager_SetSpeed(temp_r31, MrsGetFadeSpeed());
+#else
         GnuWipeManager_SetSpeed(temp_r31);
+#endif
         if (GnuWipeManager_IsBusy(temp_r31) == 0) {
             if (arg0->f34 >= 1) {
                 temp_r3 = (T_MrsWipe_wipe_temp_r3 *)ScrSystem_FindProcess(ScrSystem_Get(), arg0->f38);

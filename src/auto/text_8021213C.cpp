@@ -103,7 +103,7 @@ void *AdvSequence_dtor(AdvSequence *arg0, s32 arg1) {
         child = arg0->f38;
         arg0->f10 = (u8 *)AdvSequence_vtbl;
         if (child != NULL) {
-            delete child;
+            SWV_VDELETE(child);
             arg0->f38 = 0;
         }
         lbl_8044AE00.fC = 0;
@@ -207,7 +207,11 @@ u32 AdvSequence_vtbl[14] = {
     (u32)IzTask_Kill,
 };
 
+#ifdef TARGET_PC
+void * AdvSequence_Create(s32 arg0) {
+#else
 void AdvSequence_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvSequence_ctor(AdvSequence *, s32);
     AdvSequence *temp_r3;
@@ -216,6 +220,9 @@ void AdvSequence_Create(s32 arg0) {
     if (temp_r3 != 0) {
         AdvSequence_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 } /* extern "C" */

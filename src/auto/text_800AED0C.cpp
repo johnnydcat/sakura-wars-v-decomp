@@ -17,7 +17,11 @@ typedef struct GnuEnvChange { GnuEnvChange_MEMBERS } GnuEnvChange;
 extern const StrPool_803B9168 GnuFileStrings;
 extern void *GnuFile_vtbl[];
 
+#ifdef TARGET_PC
+s32 strlen(s32);
+#else
 s32 strlen();
+#endif
 
 M2C_UNK GnkEnvPush();
 
@@ -39,7 +43,12 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct DelObjC {
     u8 pad[0xC];
+#ifdef TARGET_PC
+    void *swv_vt_DelObjC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObjC, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObjC();
+#endif
 };
 
 M2C_UNK GnkBufferHeapFree(void *);
@@ -152,9 +161,15 @@ void *GnuFile_ctor(GnuFile *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     union {
         u32 word;
         struct {
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+            u32 rest : 29;
+            u32 b : 2;
+            u32 valid : 1;
+#else
             u32 valid : 1;
             u32 b : 2;
             u32 rest : 29;
+#endif
         } bits;
     } flags;
 
@@ -213,7 +228,7 @@ void *GnuFile_dtor(GnuFile *arg0, s32 arg1) {
         }
         p = (DelObjC *)arg0->f5C;
         if (p != NULL) {
-            delete p;
+            SWV_VDELETE(p);
             arg0->f5C = 0;
         }
         if (arg0->f58 != 0) {
@@ -382,7 +397,7 @@ void GnuFile_RetryRead(GnuFile *arg0) {
     void *p;
 
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->f5C = 0;
     }
     p = (void *)arg0->f48;

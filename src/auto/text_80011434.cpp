@@ -25,7 +25,12 @@ s32 GnkGetSequenceId(void);
 
 struct DelObj10 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj10, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj10();
+#endif
 };
 
 s32 fn_8000D5A4(void);
@@ -137,7 +142,7 @@ fail:
 #pragma push
 void GnkReservedHeapDestroy(void) {
  extern s32 gGnkReservedHeap;
- if(gGnkReservedHeap) { delete (DelObj10 *)gGnkReservedHeap; gGnkReservedHeap=0; }
+ if(gGnkReservedHeap) { SWV_VDELETE((DelObj10 *)gGnkReservedHeap); gGnkReservedHeap=0; }
 }
 #pragma pop
 

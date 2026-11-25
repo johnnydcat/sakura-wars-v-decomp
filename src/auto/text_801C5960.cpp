@@ -81,8 +81,14 @@ s32 SlgGetBattleIndex(void *);
 
 
 struct StateObj {
+#ifdef TARGET_PC
+    void *swv_vt_StateObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_StateObj, 0x8, void (*)(void *))((void *)this); }
+    void SetState(s32 a0) { return SWV_VFN(swv_vt_StateObj, 0xC, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void SetState(s32 state);
+#endif
 };
 
 void *SlgUnits_FindByCharId(void *, s32, s32);
@@ -92,14 +98,22 @@ void *SlgUnits_FindByCharId(void *, s32, s32);
 M2C_UNK IzFree(void *, M2C_UNK);
 
 typedef void VisibilityUpdateReturn;
+#ifdef TARGET_PC
+VisibilityUpdateReturn fn_801C355C(void *);
+#else
 VisibilityUpdateReturn fn_801C355C();
+#endif
 
 void fn_801C04AC(void *arg0, s32 arg1, s32 arg2);
 
 M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
 s32 GnuValue_GetInt(void *);
+#ifdef TARGET_PC
+s32 fn_801A64EC(Arg801A64EC, s32);
+#else
 M2C_UNK fn_801A64EC(Arg801A64EC, s32);
+#endif
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
@@ -133,7 +147,11 @@ static inline void Body801C4808(SlgUnitSys *arg0) {
     s32 fn_801C0C48(void *);
     s32 GnuValue_GetInt(void *);
     s32 fn_801C128C(void *);
+#ifdef TARGET_PC
+    s32 fn_801A64EC(Arg801A64EC, s32);
+#else
     s32 fn_801A64EC(void *, s32);
+#endif
     s32 fn_801C6614(void *);
     void SlgUnitSys_SetActive(void *, s32, s32);
     void fn_801C319C(void *);
@@ -310,10 +328,18 @@ void fn_801C5D58(void) {
 
 void SlgUnitSys_Procedure(SlgUnitSys *arg0, s32 arg1) {
     void SlgUnitSys_OnMsg1(SlgUnitSys *);
+#ifdef TARGET_PC
+    void SlgUnitSys_OnMsg3(SlgUnitSys *);
+#else
     void SlgUnitSys_OnMsg3(void);
+#endif
     void SlgUnitSys_OnMsg6(SlgUnitSys *);
     void SlgUnitSys_OnMsg7(void);
+#ifdef TARGET_PC
+    void SlgUnitSys_OnMsg8(SlgUnitSys *);
+#else
     void SlgUnitSys_OnMsg8(void);
+#endif
     void SlgUnitSys_OnMsg12(SlgUnitSys *);
     void SlgUnitSys_OnMsg13(void);
     void SlgUnitSys_OnMsg14(SlgUnitSys *);
@@ -333,7 +359,11 @@ void SlgUnitSys_Procedure(SlgUnitSys *arg0, s32 arg1) {
         SlgUnitSys_OnMsg7();
         break;
     case 3:
+#ifdef TARGET_PC
+        SlgUnitSys_OnMsg3(arg0);
+#else
         SlgUnitSys_OnMsg3();
+#endif
         break;
     case 0xC:
         SlgUnitSys_OnMsg12(arg0);
@@ -348,7 +378,11 @@ void SlgUnitSys_Procedure(SlgUnitSys *arg0, s32 arg1) {
         SlgUnitSys_OnMsg15(arg0);
         break;
     case 8:
+#ifdef TARGET_PC
+        SlgUnitSys_OnMsg8(arg0);
+#else
         SlgUnitSys_OnMsg8();
+#endif
         break;
     case 0x10:
         SlgUnitSys_OnMsg16(arg0);
@@ -448,27 +482,59 @@ void SlgUnitSys_OnMsg15(SlgUnitSys *arg0) {
     temp_r4->f18 = (s32) (((s32)temp_r4->f18) & 0xF10F7FFF);
 }
 
+#ifdef TARGET_PC
+void SlgUnitSys_OnMsg3(SlgUnitSys *arg0);
+#else
 void SlgUnitSys_OnMsg3(void);
+#endif
 
+#ifdef TARGET_PC
+void SlgUnitSys_OnMsg3(SlgUnitSys *arg0) {
+#else
 void SlgUnitSys_OnMsg3(void) {
+#endif
     Ret801C3E70 fn_801C3E70(void *);
+#ifdef TARGET_PC
+    fn_801C3E70(arg0);
+#else
     ((Ret801C3E70 (*)(void))fn_801C3E70)();
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitSys_OnMsg8(SlgUnitSys *arg0);
+#else
 void SlgUnitSys_OnMsg8(void);
+#endif
 
+#ifdef TARGET_PC
+void SlgUnitSys_OnMsg8(SlgUnitSys *arg0) {
+#else
 void SlgUnitSys_OnMsg8(void) {
+#endif
     Ret801C3E70 fn_801C3E70(void *);
 
+#ifdef TARGET_PC
+    fn_801C3E70(arg0);
+#else
     ((Ret801C3E70 (*)(void))fn_801C3E70)();
+#endif
 }
 
 void SlgUnitSys_OnMsg16(SlgUnitSys *arg0);
 
 void SlgUnitSys_OnMsg16(SlgUnitSys *arg0) {
+#ifdef TARGET_PC
+    VisibilityUpdateReturn fn_801C355C(void *);
+#else
     VisibilityUpdateReturn fn_801C355C();
+#endif
     arg0->f4 = (s32) (((s32)arg0->f4) | 1);
+#ifdef TARGET_PC
+    fn_801C355C(arg0);
+#else
     fn_801C355C();
+#endif
 }
 
 void SlgUnitSys_OnMsg17(SlgUnitSys *arg0);

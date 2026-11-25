@@ -423,7 +423,11 @@ void SlgUnitCursor_OnMsg29(SlgUnitCursor *arg0);
 
 void SlgUnitCursor_OnMsg30(SlgUnitCursor *arg0);
 
+#ifdef TARGET_PC
+void SlgUnitCursor_OnMsg32(SlgUnitCursor *arg0); /* PC: b fn_801AA2C8 passes r3 */
+#else
 void SlgUnitCursor_OnMsg32(void);
+#endif
 
 void SlgUnitCursor_OnMsg111(SlgUnitCursor *arg0);
 
@@ -932,7 +936,11 @@ void SlgUnitCursor_EndUnitTurn(SlgUnitCursor *);
 void SlgUnitCursor_OnMsg28(SlgUnitCursor *);
 void SlgUnitCursor_OnMsg29(SlgUnitCursor *);
 void SlgUnitCursor_OnMsg30(SlgUnitCursor *);
+#ifdef TARGET_PC
+void SlgUnitCursor_OnMsg32(SlgUnitCursor *arg0); /* PC: b fn_801AA2C8 passes r3 */
+#else
 void SlgUnitCursor_OnMsg32(void);
+#endif
 void SlgUnitCursor_OnMsg111(SlgUnitCursor *);
 void SlgUnitCursor_OnMsg114(SlgUnitCursor *);
 extern T_lbl_8056FFBC *gSlgWork;
@@ -942,7 +950,11 @@ case 9: SlgUnitCursor_EndUnitTurn(arg0); break;
 case 28: SlgUnitCursor_OnMsg28(arg0); break;
 case 29: SlgUnitCursor_OnMsg29(arg0); break;
 case 30: SlgUnitCursor_OnMsg30(arg0); break;
+#ifdef TARGET_PC
+case 32: SlgUnitCursor_OnMsg32(arg0); break;
+#else
 case 32: SlgUnitCursor_OnMsg32(); break;
+#endif
 case 2: case 67: case 73: case 87: case 92: SlgUnitCursor_PauseCursors(arg0, (long)1); break;
 case 3: case 68: case 91: case 94: SlgUnitCursor_PauseCursors(arg0, (long)0); break;
 case 74: SlgUnitCursor_PauseCursors(arg0, (long)0); if(p->f3B4==1) fn_801AA2C8(arg0); break;
@@ -1153,9 +1165,17 @@ void SlgUnitCursor_OnMsg30(SlgUnitCursor *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void SlgUnitCursor_OnMsg32(SlgUnitCursor *arg0) {
+#else
 void SlgUnitCursor_OnMsg32(void) {
+#endif
     M2C_UNK fn_801AA2C8(SlgUnitCursor *arg0);
+#ifdef TARGET_PC
+    fn_801AA2C8(arg0);
+#else
     ((M2C_UNK (*)(void))fn_801AA2C8)();
+#endif
 }
 
 void SlgUnitCursor_OnMsg111(SlgUnitCursor *arg0) {

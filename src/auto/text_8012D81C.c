@@ -170,7 +170,11 @@ extern T_lbl_8056FF88 *gSlgMain;
 
 s32 SlgUnits_FindById(s32, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 const s32 lbl_803BCA40[];
 
@@ -181,9 +185,21 @@ M2C_UNK SlgUnitSys_AddKill(s32, s32, s32, f32);
 
 /* T_fn_8012D81C_arg0: what arg0 of SlgUnitChar10023_ctor points to */
 typedef struct T_fn_8012D81C_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_8012D81C_arg0;
+#ifdef TARGET_PC
+void *SlgUnitChar10023_ctor(T_fn_8012D81C_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+#else
 void *SlgUnitChar10023_ctor(T_fn_8012D81C_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor();
+#endif
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitChar10023_vtbl);
     arg0->f34 = &SlgUnitChar10023_vtbl[14];
     return arg0;
@@ -235,10 +251,17 @@ void *SlgUnitChar10023_CreateThinker(s32 arg0) {
     return temp_r3;
 }
 
+#ifdef TARGET_PC
+void * SlgUnitChar10023StateAtkNormal_ctor(SlgUnitStateDestroy *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+void *SlgUnitChar10023StateAtkNormal_ctor(SlgUnitStateDestroy *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, void *, s32, s32, s32);
+    SlgUnitStateAtkNormal_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3..r7 forwarded */
+#else
 void * SlgUnitChar10023StateAtkNormal_ctor(SlgUnitStateDestroy *arg0);
 void *SlgUnitChar10023StateAtkNormal_ctor(SlgUnitStateDestroy *arg0) {
     M2C_UNK SlgUnitStateAtkNormal_ctor();
     SlgUnitStateAtkNormal_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitChar10023StateAtkNormal_vtbl);
     arg0->f34.f0 = &SlgUnitChar10023StateAtkNormal_vtbl[14];
     return arg0;
@@ -435,7 +458,11 @@ void SlgUnitChar10023Thinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitChar10023Thinker_dtor(arg0 - 0x34, arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitMeteorite_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitMeteorite_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitMeteorite_ctor();
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -444,6 +471,9 @@ void SlgUnitMeteorite_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitMeteorite_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitMeteorite_ctor(void *arg0);

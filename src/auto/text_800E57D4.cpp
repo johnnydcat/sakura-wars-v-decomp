@@ -84,10 +84,18 @@ s32 GnuWipeManager_Get(void);
 
 void * LdCatalog_ctor(void *arg0, void *arg1, const char *arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11);
 
+#ifdef TARGET_PC
+void *LdEbg_ctor(Obj803F7328 *arg0, s32 arg1) {
+#else
 void *LdEbg_ctor(Obj803F7328 *arg0) {
+#endif
     M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
 
+#ifdef TARGET_PC
+    LdViewerBase_ctor(arg0, arg1); /* r4 passed through per asm */
+#else
     ((M2C_UNK (*)(void *))LdViewerBase_ctor)(arg0);
+#endif
     arg0->f10 = LdEbg_vtbl;
     arg0->f598 = 0;
     arg0->f59C = 0;

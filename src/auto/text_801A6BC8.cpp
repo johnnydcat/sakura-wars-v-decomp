@@ -144,11 +144,22 @@ extern s32 gHyCurrentEnv;
 
 struct TrackObj {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_TrackObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_TrackObj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+    void v01() { return SWV_VFN(swv_vt_TrackObj, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_TrackObj, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_TrackObj, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_TrackObj, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_TrackObj, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_TrackObj, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual ~TrackObj();
     virtual void v01(); virtual void v02();
     virtual void v03(s32 arg0, s32 arg1);
     virtual void v04(); virtual void v05();
     virtual void v06(s32 arg);
+#endif
     u32 f8;
     void *fC;
     f32 f10[3][4];
@@ -260,7 +271,7 @@ void fn_801A6D88(Obj80406490_801A6BC8 *arg0) {
     zero = 0;
     for (i = 0; i < 3; i++) {
         if (arg0->track[i] != NULL) {
-            delete arg0->track[i];
+            SWV_VDELETE(arg0->track[i]);
             arg0->track[i] = zero;
         }
         if (arg0->model[i] != NULL) {
@@ -480,7 +491,11 @@ void HyPrim_BeginBatch(s32);
 void HyPrim_EndBatch(void);
 void HyPrim_AddBatchVertex(u32,f32,f32,f32,f32,f32);
 void HyPrim_AddBatchVertexMtx(u32,void*,f32,f32,f32,f32,f32);
+#ifdef TARGET_PC
+u32 IzColor_Lerp(s32,u32,f32); /* PC: real parameter order (text_8039FE3C.c) */
+#else
 u32 IzColor_Lerp(f32,s32,u32);
+#endif
 u64 saved;
 f32 *normal;
 u32 color1;
@@ -545,7 +560,11 @@ HyPrim_SetTextureUnit(arg0->f48,1);
 HyPrim_SetBlendMode(4);HyPrim_BeginBatch(4);
 right=spacing+width;left=-spacing-width;step=0.06666667f;
 for(i=0;i<15;i++){
+#ifdef TARGET_PC
+color=IzColor_Lerp(color1,color2,alpha); /* PC: r3, r4, f1 per asm */
+#else
 color=IzColor_Lerp(alpha,color1,color2);
+#endif
 HyPrim_AddBatchVertexMtx(color,normal,pos*left,width,z,0.0f,0.0f);
 HyPrim_AddBatchVertexMtx(color,normal,pos*left,-width,z,0.0f,1.0f);
 HyPrim_AddBatchVertexMtx(color,normal,pos*right,width,z,1.0f,0.0f);
@@ -577,6 +596,9 @@ M2C_UNK fn_801A77C0(Obj80406490_801A6BC8 *arg0) {
             arg0->f104 = 0.0f;
         }
     }
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void *Obj80406490_dtor(Obj80406490_801A6BC8 *arg0, s32 arg1) {

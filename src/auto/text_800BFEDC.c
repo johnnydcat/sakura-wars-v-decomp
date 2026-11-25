@@ -77,13 +77,24 @@ void GnuWipeFade_SetParam(T_GnuWipeFade_SetParam_arg0 *arg0, f32 farg0) {
     arg0->f7C = farg0;
 }
 
+#ifdef TARGET_PC
+void GnuWipeFade_Prepare(void *arg0) {
+    M2C_UNK GnuWipe_NextState(void *);
+    GnuWipe_NextState(arg0);
+}
+#else
 void GnuWipeFade_Prepare(void) {
     M2C_UNK GnuWipe_NextState();
     GnuWipe_NextState();
 }
+#endif
 
 void GnuWipeFade_Update(GnuWipeFade *arg0) {
+#ifdef TARGET_PC
+u32 __cvt_fp2unsigned(f64);
+#else
 u32 __cvt_fp2unsigned(f32);
+#endif
 extern T_lbl_8043B210 gGnkSequenceParam;
 
 s32 state;

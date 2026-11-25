@@ -44,6 +44,9 @@ extern const f32 lbl_80571F4C;
 static inline void CopyQuadC0658(QuadVertex *d,const QuadVertex *s) { d->x=s->x;d->y=s->y;d->z=s->z;d->u=s->u;d->v=s->v;d->color=s->color; }
 
 extern T_lbl_8043B210 gGnkSequenceParam;
+#ifdef TARGET_PC
+#define __cvt_fp2unsigned(x) ((u32)(x))
+#endif
 
 #pragma cplusplus on
 #include "cpp/GnkTask.hpp"
@@ -61,7 +64,11 @@ typedef struct Triple {
 
 extern Triple SysOption_State1_pmf;
 
+#ifdef TARGET_PC
+extern u8 GnuMovie_vtbl[];
+#else
 u8 GnuMovie_vtbl[];
+#endif
 
 #pragma cplusplus on
 
@@ -69,7 +76,11 @@ u8 GnuMovie_vtbl[];
 M2C_UNK GnuWipe_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 
+#ifdef TARGET_PC
+extern "C" u8 lbl_803B9758[];
+#else
 extern u8 lbl_803B9758[];
+#endif
 extern "C" void GnuWipe_Phase2Pre(GnkTaskV *arg0);
 
 #pragma cplusplus off
@@ -92,10 +103,15 @@ M2C_UNK GnuWipe_NextState(void *arg0);
 
 u32 GnuWipe_ScaleAlpha(void *arg0, u32 arg1, u32 arg2, u32 arg3);
 
+#ifdef TARGET_PC
+void *GnuWipeLine_ctor(GnuWipeLine *arg0, s32 arg1, s32 arg2, u32 arg3) {
+    GnuWipe_ctor(arg0, arg1, arg2, arg3); /* PC: PPC passed r3..r6 through */
+#else
 void *GnuWipeLine_ctor(GnuWipeLine *arg0) {
     M2C_UNK GnuWipe_ctor();
 
     GnuWipe_ctor();
+#endif
     arg0->f10 = GnuWipeLine_vtbl;
     arg0->f80 = 0;
     return arg0;
@@ -364,7 +380,9 @@ M2C_UNK GnuWipeManager_ctor(GnuWipeManager *arg0, s32 arg1) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     void *GnkTask_New(s32);
     s32 GnkEnvGetLastIndex();
+#ifndef TARGET_PC
     M2C_UNK GnuWipe_ctor();
+#endif
 
     extern s32 gGnuWipeManager;
     void *temp_r3;
@@ -378,7 +396,7 @@ M2C_UNK GnuWipeManager_ctor(GnuWipeManager *arg0, s32 arg1) {
     if (temp_r3 != NULL) {
         var_r31 = (void *) GnuWipe_ctor(temp_r3, arg1, GnkEnvGetLastIndex(), 0);
     }
-    arg0->f38 = var_r31;
+    arg0->f38 = PC_CAST(GnuWipe *)var_r31;
     if (gGnuWipeManager == 0) {
         gGnuWipeManager = (s32) arg0;
     }
@@ -491,21 +509,28 @@ extern "C" void GnuWipeManager_Phase2Pre(GnuWipeManager *arg0) {
 void GnuWipeManager_SetSpeed(T_GnuWipeManager_IsBusy_arg0 *arg0, f32 farg0) {
     GnuWipe *temp_r3;
 
-    temp_r3 = arg0->f34;
+    temp_r3 = PC_CAST(GnuWipe *)arg0->f34;
     if (temp_r3 != NULL) {
         temp_r3->speed = farg0;
     }
 }
 
+#ifdef TARGET_PC
+void * GnuWipeManager_Create(s32 arg0) {
+#else
 void GnuWipeManager_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK GnuWipeManager_ctor(GnuWipeManager *, s32);
     void *temp_r3;
 
     temp_r3 = GnkTask_New(0x3C);
     if (temp_r3 != 0) {
-        GnuWipeManager_ctor(temp_r3, arg0);
+        GnuWipeManager_ctor(PC_CAST(GnuWipeManager *)temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 s32 GnuWipeManager_Get(void) {

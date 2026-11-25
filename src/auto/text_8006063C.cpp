@@ -110,7 +110,11 @@ extern s32 gAbkWorkHeap;
 
 
 struct PmfObj_8006063C;
+#ifdef TARGET_PC
+typedef swv_ptmf PmfFn_8006063C;
+#else
 typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
+#endif
 typedef struct { s32 delta; s32 slot; void *fn; } PmfRaw_8006063C;
 extern const PmfRaw_8006063C CollCalcBoundsTable[];
 
@@ -140,7 +144,11 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 void CollCalcBounds(PmfObj_8006063C *arg0,T_fn_8006063C_arg1 *arg1) {
+#ifdef TARGET_PC
+    swv_pmf<void(void *)>::call(arg0, ((const PmfFn_8006063C *)CollCalcBoundsTable)[arg1->f40], arg1);
+#else
     (arg0->*((const PmfFn_8006063C *)CollCalcBoundsTable)[arg1->f40])(arg1);
+#endif
 }
 
 void CollCalcBoundsSphere(S80060674 *arg0,const S80060674_p1 *arg1) {
@@ -247,7 +255,14 @@ arg0[6]=z;
 arg0[7]=1.0f;
 }
 
-struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
+struct CollisionNode80060E50 { u8 pad[0x6C]; 
+#ifdef TARGET_PC
+    void *swv_vt_CollisionNode80060E50; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    s32 test(void *a0, s32 a1) { return SWV_VFN(swv_vt_CollisionNode80060E50, 0x8, s32 (*)(void *, void *, s32))((void *)this, a0, a1); }
+#else
+    virtual s32 test(void *,s32)=0;
+#endif
+     };
 static inline s32 TestCollision80060E50(CollisionNode80060E50 *a,S_SavedNode80060E50_node *b,s32 c) { return a->test(b,c); } 
 
 s32 fn_80060A8C(void *a, void *b) {
@@ -369,7 +384,11 @@ void *CollQuery_NewResult(Obj803E70D0 *arg0) {
     return var_r31;
 }
 
+#ifdef TARGET_PC
+void * CollQuery_Begin(Obj803E70D0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: callers read r3 */
+#else
 void CollQuery_Begin(Obj803E70D0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#endif
     M2C_UNK CollQuery_FreeResults(Obj803E70D0 *arg0);
     void *CollQuery_Next(Obj803E70D0 *);
     arg0->f0 = arg4;
@@ -379,7 +398,12 @@ void CollQuery_Begin(Obj803E70D0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
     arg0->f10_1 = 0;
     arg0->f14_1 = 0;
     CollQuery_FreeResults(arg0);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)CollQuery_Next(arg0); /* PC: the PPC returned its r3 */
+#else
     CollQuery_Next(arg0);
+#endif
 }
 
 static inline void *SavedNode80060E50(Obj803E70D0 *self,T_SavedNode80060E50_group *group, u32 i) {

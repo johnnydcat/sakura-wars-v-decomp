@@ -127,7 +127,11 @@ extern s32 gIzAdxOpenCount;
 extern s32 lbl_8056FAC0;
 extern void *gIzAfsPartitionList;
 
+#ifdef TARGET_PC
+void IzMtx_MultVec(f32 *, s32, f32 *);
+#else
 void IzMtx_MultVec(f32 *);
+#endif
 
 void HyPrimList_Init(s32, s32, s32);
 
@@ -283,10 +287,16 @@ s32 HyPrim_NewPacket(s32 arg0, s32 arg1) {
 }
 #pragma global_optimizer reset
 
+#ifdef TARGET_PC
+s32 HyPrim_BeginPacket(s32 arg0, s32 arg1) {
+    return HyPrim_NewPacket(arg0, arg1);
+}
+#else
 void HyPrim_BeginPacket(void) {
     M2C_UNK HyPrim_NewPacket();
     HyPrim_NewPacket();
 }
+#endif
 
 s32 HyPrim_SetTextureUnit(S8036E4D0 *arg0, s32 arg1) {
     M2C_UNK HyPrim_NewPacket();
@@ -466,6 +476,26 @@ void HyPrim_EndBatchNoSize(void) {
     fn_803937F8();
 }
 
+#ifdef TARGET_PC
+/* PC: these are tail-call wrappers; r3../f1.. pass through. Parameter lists follow the callers
+   (text_801A6BC8.cpp, text_80051248.cpp, text_8003C6F8.cpp): on x86 the stack order matters, and the
+   sprite wrapper's callers pass the 9 floats first, then the 3 ints (r3-r5 on PPC). */
+void HyPrim_AddBatchVertex(s32 arg0, f32 a, f32 b, f32 c, f32 d, f32 e) {
+    M2C_UNK HyPrimBatch_AddVertex(s32, f32, f32, f32, f32, f32);
+    HyPrimBatch_AddVertex(arg0, a, b, c, d, e);
+}
+
+void HyPrim_AddBatchVertexMtx(s32 arg0, s32 arg1, f32 a, f32 b, f32 c, f32 d, f32 e) {
+    void HyPrimBatch_AddVertexMtx(s32, s32, f32, f32, f32, f32, f32);
+    HyPrimBatch_AddVertexMtx(arg0, arg1, a, b, c, d, e);
+}
+
+void HyPrim_AddBatchSprite(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i, s32 r3, s32 r4, s32 r5) {
+    M2C_UNK HyPrimBatch_AddSprite(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+
+    HyPrimBatch_AddSprite(r3, r4, r5, a, b, c, d, e, f, g, h, i);
+}
+#else
 void HyPrim_AddBatchVertex(void) {
     M2C_UNK HyPrimBatch_AddVertex();
     HyPrimBatch_AddVertex();
@@ -481,6 +511,7 @@ void HyPrim_AddBatchSprite(void *arg0, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f,
 
     HyPrimBatch_AddSprite(arg0, a, b, c, d, e, f, g, h, i);
 }
+#endif
 
 typedef struct V_fn_8036F064_arg0 {
     u8 p0[0x4];
@@ -772,10 +803,19 @@ void HyScreen_ProjectToVec(T_fn_8036ED9C_arg0 *arg0, s32 arg1, s32 arg2, f32 *ar
     arg3[3] = 1.0f;
 }
 
+#ifdef TARGET_PC
+/* PC: real signature per callers (text_801B0EA0.cpp, text_8001A024.cpp, ...): r4 = view matrix, r5 = centre, f1 = radius;
+   r4/r5 pass through to IzMtx_MultVec(p, mtx, centre) */
+s32 HyScreen_IsSphereVisible(HyScreen *arg0, s32 arg1, f32 *arg2, f32 farg0) {
+ f32 p[3]; f32 inv, xs, ys, z;
+ T_fn_8036ED9C_arg0 *obj = (T_fn_8036ED9C_arg0 *)arg0;
+ IzMtx_MultVec(p, arg1, arg2);
+#else
 s32 HyScreen_IsSphereVisible(HyScreen *arg0, f32 farg0) {
  f32 p[3]; f32 inv, xs, ys, z;
  T_fn_8036ED9C_arg0 *obj = (T_fn_8036ED9C_arg0 *)arg0;
  IzMtx_MultVec(p);
+#endif
  z = p[2]-farg0;
  if(z > -obj->f60 || p[2]+farg0 < -arg0->f64) return 0;
  inv=-1.0f/z;

@@ -255,8 +255,13 @@ typedef struct T_fn_80063A78_f38 {
 } T_fn_80063A78_f38;
 void GnkDebugMenu_Activate(Obj803E71D0V *arg0) {
     GnkDebugMenuBase *vObj803E71D0;
+#ifdef TARGET_PC
+    vObj803E71D0 = (GnkDebugMenuBase *)arg0; /* PC: the PPC read f38 from arg0 (r3); the m2c order read an unset local */
+    T_fn_80063A78_f38 *self = (T_fn_80063A78_f38 *)vObj803E71D0->f38;
+#else
     T_fn_80063A78_f38 *self = (T_fn_80063A78_f38 *)vObj803E71D0->f38;
     vObj803E71D0 = (GnkDebugMenuBase *)arg0;
+#endif
     self->f8 = arg0;
     arg0->m80063A90();
 }
@@ -311,12 +316,12 @@ void GnkDebugMenu_Input(GnkDebugMenuBase *arg0) {
  flags=q->f64;
  if(flags&1) { GnkDebugMenu_SelectItem(arg0,arg0->fF0-1); return; }
  if(flags&2) { GnkDebugMenu_SelectItem(arg0,arg0->fF0+1); return; }
- if(((u64)q->f54&0x200020) && arg0->f34) {
+ if(((u64)SWV_U64_LO(q->f54)&0x200020) && arg0->f34) {
  GnkDebugMenuBase *parent=arg0->fE0;
  GnkDebugMenu_SelectItem(parent,parent->fF0);
  GnkDebugMenu_Activate((struct Obj803E71D0V *)parent);
  }
- } else if(((u64)p->f28->f54&0x100010) && arg0->f34) {
+ } else if(((u64)SWV_U64_LO(p->f28->f54)&0x100010) && arg0->f34) {
  GnkDebugMenu_SelectItem(arg0,0);
  GnkDebugMenu_Activate((struct Obj803E71D0V *)arg0);
  }

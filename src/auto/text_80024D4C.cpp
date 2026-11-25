@@ -106,16 +106,20 @@ static inline void Vec3Set_80025B28(Vec3_80025B28 *d, const Vec3_80025B28 *s) {
 
 static inline void Vec3Values_80025B28(Vec3_80025B28 *d, f32 x, f32 y, f32 z) { d->x=x; d->y=y; d->z=z; }
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
 M2C_UNK IzHeap_Free(s32, void *, s32);
 
-static inline void DeleteObj10(GnkTaskV *p) { delete p; } 
+static inline void DeleteObj10(GnkTaskV *p) { SWV_VDELETE(p); } 
 
 typedef void *Ret80022978;
+#ifdef TARGET_PC
+Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
+#else
 Ret80022978 AbkAction_ctor(void *);
+#endif
 
 static inline void SetVec4_80031B38(T_fn_800265B4_v *p, f32 x, f32 y, f32 z, f32 w) {
     p->f0 = x;
@@ -192,7 +196,11 @@ s32 fn_800241D8(void *arg0);
 
 M2C_UNK AbkAction122_ctor(AbkAction122 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 forwarded per asm */
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4 = AbkAction122_vtbl;
     arg0->f14 |= 0x40;
     arg0->f74 = 0;
@@ -243,7 +251,11 @@ M2C_UNK AbkAction122_FreeWork(AbkAction122 *arg0, void *unused1) {
  if(arg0->f74!=0){IzHeap_Free(gAbkWorkHeap,arg0->f74,0);arg0->f74 = 0;}
 }
 
+#ifdef TARGET_PC
+void * AbkAction122_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction122_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction122_ctor(AbkAction122 *, void *, M2C_UNK, M2C_UNK);
     AbkAction122 *ptr;
 
@@ -251,6 +263,9 @@ void AbkAction122_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction122_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction122_GetType(void) {
@@ -371,9 +386,17 @@ fn_800264C8(arg0);
 self->f4C+=dt;
 }
 
+#ifdef TARGET_PC
+void AbkAction122_CalcExit(AbkAction122 *arg0, void *arg1) { /* PC: b AbkAction122_FreeWork passes r3/r4 */
+#else
 void AbkAction122_CalcExit(void) {
+#endif
     M2C_UNK AbkAction122_FreeWork(AbkAction122 *arg0, void *unused1);
+#ifdef TARGET_PC
+    AbkAction122_FreeWork(arg0, arg1);
+#else
     ((M2C_UNK (*)(void))AbkAction122_FreeWork)();
+#endif
 }
 
 void AbkAction122_CalcHold(void) {
@@ -489,7 +512,11 @@ void fn_80025B28(AbkAction122 *arg0, s32 arg1, f32 arg2) {
     M2C_UNK HyCamera_GetPosition(s32, f32 *);
     f32 IzVecDistance(void *, void *);
     void IzKeyCurve_SetKeys(s32, void *, u32);
+#ifdef TARGET_PC
+    M2C_UNK IzKeyCurve_Eval(void *, void *, f32);
+#else
     M2C_UNK IzKeyCurve_Eval(s32, void *, f32);
+#endif
     void IzKeyCurve_SetKey(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
     f32 IzItoF(s32);
     f32 IzFAbs(f32);
@@ -607,7 +634,11 @@ void fn_80025B28(AbkAction122 *arg0, s32 arg1, f32 arg2) {
     zero = 0.0f;
     for (j = 0; j < t->f38; j++) {
         if (t->f6C != 0) {
+#ifdef TARGET_PC
+            IzKeyCurve_Eval((void *) t->f90, t->f88 + j * 0x10, alpha);
+#else
             IzKeyCurve_Eval(t->f90, t->f88 + j * 0x10, alpha);
+#endif
         } else if (j == 0) {
             IzStdMemcpy((s32)(t->f88 + j * 0x10), (s32)&t->f84_f[t->f3C * 4], 0x10);
         } else {
@@ -809,7 +840,11 @@ void fn_80026868(AbkAction122 *arg0, s32 arg1, s32 arg2) {
  f64 ceil(f64);
  f64 floor(f64);
  f32 IzItoF(s32);
+#ifdef TARGET_PC
+ M2C_UNK IzStdMemcpy(M2C_UNK, M2C_UNK, s32);
+#else
  M2C_UNK IzStdMemcpy(s32, void *, s32);
+#endif
  M2C_UNK IzVec_Add(void *, void *, void *);
  void IzVec_Scale(void *,void *,f32);
  extern const f32 lbl_80571008;
@@ -820,7 +855,7 @@ void fn_80026868(AbkAction122 *arg0, s32 arg1, s32 arg2) {
  first=IzItoF(arg0->f38);
  ratio=IzItoF(arg0->f3C)/first;
  t=(f32)arg0->f3C-ratio*(f32)arg2;
- if(t<0.0f) { IzStdMemcpy(arg1,arg0->f84,0x10); return; }
+ if(t<0.0f) { IzStdMemcpy(arg1,PC_CAST(s32)arg0->f84,0x10); return; }
  index=(s32)(f32)floor(t);
  next=index+1;
  if(t<0.0f) t=t-(f32)ceil(t);

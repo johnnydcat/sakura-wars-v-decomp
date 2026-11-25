@@ -88,9 +88,17 @@ void SlgUnitKusakage2004StateAtkNormal_OnMessage(SlgUnitKusakage2004StateAtkNorm
 M2C_UNK SlgUnitKusakage2004_dtor(SlgUnitKusakage2004 *arg0, s32 arg1);
 M2C_UNK SlgUnitKusakage2004StateLockon_dtor(SlgUnitKusakage2004StateLockon *arg0, s32 arg1);
 s32 SlgUnitKusakage2004StateAtkNormal_dtor(SlgUnitKusakage2004StateAtkNormal *arg0, s32 arg1);
+#ifdef TARGET_PC
+M2C_UNK SlgUnitKusakage2004_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitKusakage2004_dtorThunk(s32 arg0);
+#endif
 void SlgUnitKusakage2004_OnMessageThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+M2C_UNK SlgUnitKusakage2004StateLockon_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitKusakage2004StateLockon_dtorThunk(s32 arg0);
+#endif
 void SlgUnitKusakage2004StateAtkNormal_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitKusakage2004StateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1);
 M2C_UNK SlgUnitStateAtkNormal_Kill();
@@ -185,14 +193,31 @@ M2C_UNK SlgUnit_DeleteAbk(s32, s32);
 
 extern T_lbl_8056FF88 *gSlgMain;
 
+#ifdef TARGET_PC
+struct Obj80406E20_f240;
+void *SlgUnit_ctor(void *a, s32, s32, s32, struct Obj80406E20_f240 *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 /* T_fn_801078EC_arg0: what arg0 of SlgUnitKusakage2004_ctor points to */
 typedef struct T_fn_801078EC_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x494]; s32 f4CC; } T_fn_801078EC_arg0;
+#ifdef TARGET_PC
+void *SlgUnitKusakage2004_ctor(T_fn_801078EC_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, struct Obj80406E20_f240 *arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+#else
 void *SlgUnitKusakage2004_ctor(T_fn_801078EC_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnit_ctor(void *a, s32, s32, s32, struct Obj80406E20_f240 *);
+#else
     M2C_UNK SlgUnit_ctor();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitKusakage2004_vtbl);
     arg0->f34 = &SlgUnitKusakage2004_vtbl[14];
     arg0->f4CC = -1;
@@ -323,11 +348,19 @@ void SlgUnitKusakage2004_UpdatePartNodes(SlgUnitKusakage2004 *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void * SlgUnitKusakage2004StateLockon_ctor(SlgUnitKusakage2004StateLockon *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void *SlgUnitKusakage2004StateLockon_ctor(SlgUnitKusakage2004StateLockon *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK SlgUnitStateLockon_ctor(void *, s32, s32, s32, s32);
+
+    SlgUnitStateLockon_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through */
+#else
 void * SlgUnitKusakage2004StateLockon_ctor(SlgUnitKusakage2004StateLockon *arg0);
 void *SlgUnitKusakage2004StateLockon_ctor(SlgUnitKusakage2004StateLockon *arg0) {
     M2C_UNK SlgUnitStateLockon_ctor(void *);
 
     SlgUnitStateLockon_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitKusakage2004StateLockon_vtbl;
     arg0->f34.f0 = &SlgUnitKusakage2004StateLockon_vtbl[14];
     arg0->f70 = 0;
@@ -353,19 +386,35 @@ void SlgUnitKusakage2004StateLockon_Phase2Pre(SlgUnitKusakage2004StateLockon *ar
     }
 }
 
+#ifdef TARGET_PC
+void * SlgUnitKusakage2004StateAtkNormal_ctor(SlgUnitKusakage2004StateAtkNormal *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void *SlgUnitKusakage2004StateAtkNormal_ctor(SlgUnitKusakage2004StateAtkNormal *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, s32, s32, s32, s32);
+
+    SlgUnitStateAtkNormal_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through */
+#else
 void * SlgUnitKusakage2004StateAtkNormal_ctor(SlgUnitKusakage2004StateAtkNormal *arg0);
 void *SlgUnitKusakage2004StateAtkNormal_ctor(SlgUnitKusakage2004StateAtkNormal *arg0) {
     M2C_UNK SlgUnitStateAtkNormal_ctor();
     SlgUnitStateAtkNormal_ctor();
+#endif
     arg0->f10 = SlgUnitKusakage2004StateAtkNormal_vtbl;
     arg0->f34 = &SlgUnitKusakage2004StateAtkNormal_vtbl[14];
     return arg0;
 }
 
 void SlgUnitKusakage2004StateAtkNormal_Phase2Pre(void) {
+#ifdef TARGET_PC
+    M2C_UNK IzTask_Phase2Pre(void *);
+#else
     M2C_UNK IzTask_Phase2Pre();
+#endif
 
+#ifdef TARGET_PC
+    IzTask_Phase2Pre(0); /* PC: the callee is empty and ignores its this */
+#else
     IzTask_Phase2Pre();
+#endif
 }
 
 void SlgUnitKusakage2004StateAtkNormal_OnMessage(SlgUnitKusakage2004StateAtkNormal *arg0,s32 arg1) {
@@ -457,9 +506,21 @@ s32 SlgUnitKusakage2004StateAtkNormal_dtor(SlgUnitKusakage2004StateAtkNormal *ar
     return (s32)arg0;
 }
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitKusakage2004_dtorThunk(s32 arg0, s32 arg1) { /* PC: thunk forwards arg1 and the result */
+#else
 void SlgUnitKusakage2004_dtorThunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitKusakage2004_dtor(SlgUnitKusakage2004 *, s32);
+#else
     M2C_UNK SlgUnitKusakage2004_dtor();
+#endif
+#ifdef TARGET_PC
+    return SlgUnitKusakage2004_dtor((SlgUnitKusakage2004 *)(arg0 - 0x34), arg1);
+#else
     SlgUnitKusakage2004_dtor(arg0 - 0x34);
+#endif
 }
 
 void SlgUnitKusakage2004_OnMessageThunk(s32 arg0, s32 arg1) {
@@ -467,9 +528,21 @@ void SlgUnitKusakage2004_OnMessageThunk(s32 arg0, s32 arg1) {
     SlgUnitKusakage2004_OnMessage((SlgUnitKusakage2004 *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitKusakage2004StateLockon_dtorThunk(s32 arg0, s32 arg1) { /* PC: thunk forwards arg1 and the result */
+#else
 void SlgUnitKusakage2004StateLockon_dtorThunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitKusakage2004StateLockon_dtor(SlgUnitKusakage2004StateLockon *, s32);
+#else
     M2C_UNK SlgUnitKusakage2004StateLockon_dtor();
+#endif
+#ifdef TARGET_PC
+    return SlgUnitKusakage2004StateLockon_dtor((SlgUnitKusakage2004StateLockon *)(arg0 - 0x34), arg1);
+#else
     SlgUnitKusakage2004StateLockon_dtor(arg0 - 0x34);
+#endif
 }
 
 void SlgUnitKusakage2004StateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
@@ -482,7 +555,11 @@ void SlgUnitKusakage2004StateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
     SlgUnitKusakage2004StateAtkNormal_OnMessage((SlgUnitKusakage2004StateAtkNormal *)((u8 *)arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitKusakageScale_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitKusakageScale_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitKusakageScale_ctor();
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -491,6 +568,9 @@ void SlgUnitKusakageScale_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitKusakageScale_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitKusakageScale_ctor(void *arg0);

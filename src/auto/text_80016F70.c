@@ -106,7 +106,11 @@ s32 GnkInit(S80010514 *arg0) {
     void GnkVSyncInit(void);
     s32 GnkMiyakoInit(s32);
     s32 IzSystemInit(s32);
+#ifdef TARGET_PC
+    M2C_UNK IzMemSetDefaultHeap(s32);
+#else
     M2C_UNK IzMemSetDefaultHeap();
+#endif
     s32 GnkFileInit();
     void IzThreadManager_Init(void);
     s32 IzThreadManager_Create(void *);
@@ -122,8 +126,12 @@ s32 GnkInit(S80010514 *arg0) {
         }
         if (fn_800173AC(arg0) != 0 && IzSystemInit(0) != 0) {
             GnkLogInit();
+#ifdef TARGET_PC
+            IzMemSetDefaultHeap(GnkGetMainHeap());
+#else
             GnkGetMainHeap();
             IzMemSetDefaultHeap();
+#endif
             if (GnkApplySequenceParam(arg0->f4) != 0
                 && GnkTaskHeapCreate(arg0->fC) != 0
                 && GnkEffectHeapCreate(arg0->f14) != 0

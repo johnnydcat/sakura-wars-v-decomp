@@ -292,15 +292,23 @@ void AmvScrInst_MvSetNextBGM(S801F99C4 *arg0) {
 
 void AmvScrInst_MvGetMapType(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
+#ifdef TARGET_PC
+    s32 AmvConductor_GetMapType(s32);
+#else
     s32 AmvConductor_GetMapType();
+#endif
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T_AmvScrInst_MvSetPupPos_obj *obj;
     s32 count;
 
+#ifdef TARGET_PC
+    v.value.i = AmvConductor_GetMapType(MrsGetUnit(0x1014)); /* PC: r3 = the MrsGetUnit result */
+#else
     MrsGetUnit(0x1014);
     v.value.i = AmvConductor_GetMapType();
+#endif
     v.obj = NULL;
     v.type = 0;
     arg0->f2BC |= 0x80;
@@ -460,15 +468,23 @@ void AmvScrInst_MvSetTagText(S801F99C4 *arg0) {
 
 void AmvScrInst_InitCTron(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
+#ifdef TARGET_PC
+    void AmvCTron_Load(s32);
+#else
     void AmvCTron_Load();
+#endif
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T_AmvScrInst_MvSetPupPos_obj *obj;
     s32 count;
 
+#ifdef TARGET_PC
+    AmvCTron_Load(MrsGetUnit(0x1013)); /* PC: r3 = the MrsGetUnit result */
+#else
     MrsGetUnit(0x1013);
     AmvCTron_Load();
+#endif
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
@@ -488,15 +504,23 @@ void AmvScrInst_InitCTron(S801F99C4 *arg0) {
 
 void AmvScrInst_ReleaseCTron(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
+#ifdef TARGET_PC
+    void AmvCTron_Unload(s32);
+#else
     void AmvCTron_Unload();
+#endif
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T_AmvScrInst_MvSetPupPos_obj *obj;
     s32 count;
 
+#ifdef TARGET_PC
+    AmvCTron_Unload(MrsGetUnit(0x1013)); /* PC: r3 = the MrsGetUnit result */
+#else
     MrsGetUnit(0x1013);
     AmvCTron_Unload();
+#endif
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
@@ -516,7 +540,11 @@ void AmvScrInst_ReleaseCTron(S801F99C4 *arg0) {
 
 void AmvScrInst_SetCTron(S801F99C4 *arg0) {
 s32 MrsGetUnit(s32);
+#ifdef TARGET_PC
+s32 AmvCTron_IsLoaded(s32);
+#else
 s32 AmvCTron_IsLoaded(void);
+#endif
 s32 AmvCTron_IsCreated(s32);
 void AmvCTron_Load(s32);
 void AmvCTron_SetMode(s32,s32);
@@ -530,7 +558,11 @@ s32 count, value, type;
 s32 p = MrsGetUnit(0x1013);
 switch (arg0->f2C0) {
 case 0:
+#ifdef TARGET_PC
+if (!AmvCTron_IsLoaded(p)) AmvCTron_Load(p); /* PC: r3 = p */
+#else
 if (!AmvCTron_IsLoaded()) AmvCTron_Load(p);
+#endif
 if (!AmvCTron_IsCreated(p)) break;
 arg0->f2C0++;
 case 1:
@@ -619,15 +651,23 @@ break;
 
 void AmvScrInst_MvGetAreaID(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
+#ifdef TARGET_PC
+    s32 AmvConductor_GetAreaID(s32);
+#else
     s32 AmvConductor_GetAreaID();
+#endif
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T_AmvScrInst_MvSetPupPos_obj *obj;
     s32 count;
 
+#ifdef TARGET_PC
+    v.value.i = AmvConductor_GetAreaID(MrsGetUnit(0x1014)); /* PC: r3 = the MrsGetUnit result */
+#else
     MrsGetUnit(0x1014);
     v.value.i = AmvConductor_GetAreaID();
+#endif
     v.obj = NULL;
     v.type = 0;
     arg0->f2BC |= 0x80;
@@ -685,7 +725,11 @@ void *AmvScrInstSet_Create(void) {
     M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     void *GnkNew(s32);
     extern M2C_UNK Variant_ctor[];
+#ifdef TARGET_PC
+    void *Variant_dtor(void *, s32);
+#else
     extern M2C_UNK Variant_dtor[];
+#endif
     extern M2C_UNK ScrInst_vtbl[7];
     T_AmvScrInstSet_Create_temp_r3 *temp_r3;
 
@@ -715,7 +759,11 @@ void *AmvScrInst_dtor(Obj *arg0, s32 arg1) {
     M2C_UNK IzFree(void *, M2C_UNK);
     void GnkDelete();
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
+#ifdef TARGET_PC
+    void *Variant_dtor(void *, s32);
+#else
     M2C_UNK Variant_dtor();
+#endif
     T_AmvScrInst_MvSetPupPos_obj *obj;
     s32 count;
     void **temp;
@@ -753,10 +801,18 @@ void *AmvScrInst_dtor(Obj *arg0, s32 arg1) {
 }
 
 void *AmvScrInstSet_dtor(void *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void GnkDelete(void *);
+#else
     void GnkDelete(void);
+#endif
 
     if ((arg0 != NULL) && (arg1 > 0)) {
+#ifdef TARGET_PC
+        GnkDelete(arg0); /* PC: r3 = arg0 */
+#else
         GnkDelete();
+#endif
     }
     return arg0;
 }
@@ -807,40 +863,40 @@ const char lbl_805745B8[8] = "MvReady";  /* 0x805745B8 */
 const char lbl_805745C0[8] = "MvStart";  /* 0x805745C0 */
 
 ScriptCmd801F AmvScrCmdTable[34] = {
-    { 0x30010000, 1, { 0, 0, 0 }, lbl_805745B8, 0 },
-    { 0x30020800, 7, { 0, 0, 0 }, lbl_803C8AF8, 0 },
-    { 0x30030000, 0, { 0, 0, 0 }, lbl_805745C0, 0 },
-    { 0x30040000, 0, { 0, 0, 0 }, lbl_803C8B04, 0 },
-    { 0x30050000, 0, { 0, 0, 0 }, lbl_803C8B10, 0 },
-    { 0x30060000, 0, { 0, 0, 0 }, lbl_803C8B20, 0 },
-    { 0x30070000, 1, { 0, 0, 0 }, lbl_803C8B2C, 0 },
-    { 0x30080000, 0, { 0, 0, 0 }, lbl_803C8B38, 0 },
-    { 0x30090000, 1, { 0, 0, 0 }, lbl_803C8B44, 0 },
-    { 0x300A0000, 1, { 0, 0, 0 }, lbl_803C8B50, 0 },
-    { 0x300B0000, 1, { 0, 0, 0 }, lbl_803C8B60, 0 },
-    { 0x300C0800, 2, { 0, 0, 0 }, lbl_803C8B74, 0 },
-    { 0x300D0000, 2, { 0, 0, 0 }, lbl_803C8B80, 0 },
-    { 0x300E0800, 7, { 0, 0, 0 }, lbl_803C8B90, 0 },
-    { 0x300F0000, 1, { 0, 0, 0 }, lbl_803C8B9C, 0 },
-    { 0x30100800, 4, { 0, 0, 0 }, lbl_803C8BA8, 0 },
-    { 0x30110000, 3, { 0, 0, 0 }, lbl_803C8BB8, 0 },
-    { 0x30120000, 2, { 0, 0, 0 }, lbl_803C8BC4, 0 },
-    { 0x30130000, 1, { 0, 0, 0 }, lbl_803C8BD0, 0 },
-    { 0x30140000, 1, { 0, 0, 0 }, lbl_803C8BDC, 0 },
-    { 0x30150000, 0, { 0, 0, 0 }, lbl_803C8BEC, 0 },
-    { 0x30160000, 1, { 0, 0, 0 }, lbl_803C8C00, 0 },
-    { 0x30170000, 0, { 0, 0, 0 }, lbl_803C8C10, 0 },
-    { 0x30180000, 1, { 0, 0, 0 }, lbl_803C8C20, 0 },
-    { 0x30190000, 1, { 0, 0, 0 }, lbl_803C8C30, 0 },
-    { 0x301A0000, 1, { 0, 0, 0 }, lbl_803C8C3C, 0 },
-    { 0x301B0000, 0, { 0, 0, 0 }, lbl_803C8C4C, 0 },
-    { 0x301C0000, 0, { 0, 0, 0 }, lbl_803C8C58, 0 },
-    { 0x301D0000, 1, { 0, 0, 0 }, lbl_803C8C68, 0 },
-    { 0x301E0000, 1, { 0, 0, 0 }, lbl_803C8C74, 0 },
-    { 0x301F0800, 2, { 0, 0, 0 }, lbl_803C8C88, 0 },
-    { 0x30200000, 0, { 0, 0, 0 }, lbl_803C8C98, 0 },
-    { 0x30210000, 2, { 0, 0, 0 }, lbl_803C8CA4, 0 },
-    { 0x7FFF0000, 0, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0x30010000), 1, { 0, 0, 0 }, lbl_805745B8, 0 },
+    { SWV_U16PAIR(0x30020800), 7, { 0, 0, 0 }, lbl_803C8AF8, 0 },
+    { SWV_U16PAIR(0x30030000), 0, { 0, 0, 0 }, lbl_805745C0, 0 },
+    { SWV_U16PAIR(0x30040000), 0, { 0, 0, 0 }, lbl_803C8B04, 0 },
+    { SWV_U16PAIR(0x30050000), 0, { 0, 0, 0 }, lbl_803C8B10, 0 },
+    { SWV_U16PAIR(0x30060000), 0, { 0, 0, 0 }, lbl_803C8B20, 0 },
+    { SWV_U16PAIR(0x30070000), 1, { 0, 0, 0 }, lbl_803C8B2C, 0 },
+    { SWV_U16PAIR(0x30080000), 0, { 0, 0, 0 }, lbl_803C8B38, 0 },
+    { SWV_U16PAIR(0x30090000), 1, { 0, 0, 0 }, lbl_803C8B44, 0 },
+    { SWV_U16PAIR(0x300A0000), 1, { 0, 0, 0 }, lbl_803C8B50, 0 },
+    { SWV_U16PAIR(0x300B0000), 1, { 0, 0, 0 }, lbl_803C8B60, 0 },
+    { SWV_U16PAIR(0x300C0800), 2, { 0, 0, 0 }, lbl_803C8B74, 0 },
+    { SWV_U16PAIR(0x300D0000), 2, { 0, 0, 0 }, lbl_803C8B80, 0 },
+    { SWV_U16PAIR(0x300E0800), 7, { 0, 0, 0 }, lbl_803C8B90, 0 },
+    { SWV_U16PAIR(0x300F0000), 1, { 0, 0, 0 }, lbl_803C8B9C, 0 },
+    { SWV_U16PAIR(0x30100800), 4, { 0, 0, 0 }, lbl_803C8BA8, 0 },
+    { SWV_U16PAIR(0x30110000), 3, { 0, 0, 0 }, lbl_803C8BB8, 0 },
+    { SWV_U16PAIR(0x30120000), 2, { 0, 0, 0 }, lbl_803C8BC4, 0 },
+    { SWV_U16PAIR(0x30130000), 1, { 0, 0, 0 }, lbl_803C8BD0, 0 },
+    { SWV_U16PAIR(0x30140000), 1, { 0, 0, 0 }, lbl_803C8BDC, 0 },
+    { SWV_U16PAIR(0x30150000), 0, { 0, 0, 0 }, lbl_803C8BEC, 0 },
+    { SWV_U16PAIR(0x30160000), 1, { 0, 0, 0 }, lbl_803C8C00, 0 },
+    { SWV_U16PAIR(0x30170000), 0, { 0, 0, 0 }, lbl_803C8C10, 0 },
+    { SWV_U16PAIR(0x30180000), 1, { 0, 0, 0 }, lbl_803C8C20, 0 },
+    { SWV_U16PAIR(0x30190000), 1, { 0, 0, 0 }, lbl_803C8C30, 0 },
+    { SWV_U16PAIR(0x301A0000), 1, { 0, 0, 0 }, lbl_803C8C3C, 0 },
+    { SWV_U16PAIR(0x301B0000), 0, { 0, 0, 0 }, lbl_803C8C4C, 0 },
+    { SWV_U16PAIR(0x301C0000), 0, { 0, 0, 0 }, lbl_803C8C58, 0 },
+    { SWV_U16PAIR(0x301D0000), 1, { 0, 0, 0 }, lbl_803C8C68, 0 },
+    { SWV_U16PAIR(0x301E0000), 1, { 0, 0, 0 }, lbl_803C8C74, 0 },
+    { SWV_U16PAIR(0x301F0800), 2, { 0, 0, 0 }, lbl_803C8C88, 0 },
+    { SWV_U16PAIR(0x30200000), 0, { 0, 0, 0 }, lbl_803C8C98, 0 },
+    { SWV_U16PAIR(0x30210000), 2, { 0, 0, 0 }, lbl_803C8CA4, 0 },
+    { SWV_U16PAIR(0x7FFF0000), 0, { 0, 0, 0 }, 0, 0 },
 };
 void *AmvScrInstSet_vtbl[0x5] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())AmvScrInstSet_dtor), (void *)((void (*)())AmvScrInstSet_GetCmdTable), (void *)((void (*)())AmvScrInstSet_Create) };
 void *AmvScrInst_vtbl[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())AmvScrInst_dtor), (void *)AmvScrInst_Init, (void *)AmvScrInst_Uninit, (void *)ScrInst_LogCall, (void *)ScrInst_LogResult };

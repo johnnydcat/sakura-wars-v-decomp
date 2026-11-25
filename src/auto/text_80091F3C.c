@@ -146,8 +146,16 @@ void GnkMsPauseMovie(s32);
 s32 GnkMsIsMoviePlayEnd(void);
 s32 GnkMsGetMovie(void);
 s32 MrsGetDebugSkip(void);
+#ifdef TARGET_PC
+s32 MrsPad_IsTrigger(u64);
+#else
 s32 MrsPad_IsTrigger(s32,s32);
+#endif
+#ifdef TARGET_PC
+s32 __cvt_fp2unsigned(f64);
+#else
 s32 __cvt_fp2unsigned(f32);
+#endif
 void MlSfdDraw_SetColor(s32,s32);
 
 extern T_lbl_8043B210 gGnkSequenceParam;
@@ -211,7 +219,11 @@ extern T_lbl_8043B210 gGnkSequenceParam;
         }
         break;
     case 3:
+#ifdef TARGET_PC
+        if ((GnkMsIsMoviePlayEnd() != 0) || ((MrsGetDebugSkip() != 0) && (MrsPad_IsTrigger(0x41000ULL) != 0)) || (arg0->f4 & 0x1000)) { /* PC: u64 mask, PPC passed hi:lo = 0:0x41000 in r3:r4 */
+#else
         if ((GnkMsIsMoviePlayEnd() != 0) || ((MrsGetDebugSkip() != 0) && (MrsPad_IsTrigger(0, 0x41000) != 0)) || (arg0->f4 & 0x1000)) {
+#endif
             arg0->f94 = (f32) 0.0f;
             arg0->f4 = (s32) (arg0->f4 | 0x400);
             arg0->f58 = (s32) (arg0->f58 + 1);

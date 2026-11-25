@@ -71,7 +71,11 @@ void *SysBlackout_ctor(SysBlackout *arg0, s32 arg1, s32 arg2, s32 arg3) {
     GnkPadClient *temp_r3;
     GnkPadClient *var_r6;
     GnkPadClient *zero;
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+    struct { u32 rest : 31; u32 hi : 1; } flags;
+#else
     struct { u32 hi : 1; u32 rest : 31; } flags;
+#endif
 
     GnkTask_ctor2(arg0, arg1);
     arg0->f10 = ((M2C_UNK *)SysBlackout_vtbl);
@@ -104,7 +108,7 @@ void *SysBlackout_dtor(SysBlackout *arg0, s32 arg1) {
     if (arg0 != NULL) {
         temp_r0 = (GnkTaskV *)arg0->f3C;
         arg0->f10 = ((M2C_UNK *)SysBlackout_vtbl);
-        delete temp_r0;
+        SWV_VDELETE(temp_r0);
         GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);

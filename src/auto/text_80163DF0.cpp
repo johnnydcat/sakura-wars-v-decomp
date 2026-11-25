@@ -91,13 +91,21 @@ void *SlgArmsSmallNCCreateInst(S80163DF0 *arg0, s32 arg1) {
 }
 
 void *SlgArmsSmallNC_ctor(SlgArmsSmallNC *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, s32);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
     void fn_801644C4(SlgArmsSmallNC *, s32);
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     extern void *SlgArmsSmallNC_vtbl[];
     extern void *gSlgArmsSmallNC;
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1); /* PC: r4 = arg1 forwarded */
+#else
     GnkTask_ctor2(arg0);
+#endif
     SlgMsgNode_ctor((s32)&arg0->f34, arg2);
     arg0->f10 = SlgArmsSmallNC_vtbl;
     arg0->f34 = &SlgArmsSmallNC_vtbl[14]; /* the SlgMsgNode base's vtable */
@@ -211,7 +219,7 @@ void SlgArmsSmallNC_Phase2Pre(ResourceUpdate64154 *arg0) {
  if(child->f4&0x80000000) break;
  data=(Obj803EC830 *)child->f3C;
  flags=((u32)data->f10);
- count=__rlwimi((flags>>8)&0xFF00,flags,8,24,31)|__rlwimi((flags<<8)&0xFF0000,flags,24,0,7);
+ count=SWV_SWAP32(flags, __rlwimi((flags>>8)&0xFF00,flags,8,24,31)|__rlwimi((flags<<8)&0xFF0000,flags,24,0,7));
  arg0->count=count>>1;
  arg0->items=(void**)GnkNewArray((count*2)&~3);
  if(!((s32)arg0->items)) goto error;
@@ -326,8 +334,12 @@ void SlgArmsSmallNC_Procedure(SlgArmsSmallNC *arg0, s32 arg1) {
 }
 
 void SlgArmsSmallNC_dtor_thunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    SlgArmsSmallNC_dtor((S_fn_80163FB0_arg0 *) (arg0 - offsetof(SlgArmsSmallNC, f34)), arg1);
+#else
     void *SlgArmsSmallNC_dtor(void *, s32);
     SlgArmsSmallNC_dtor((void *) (arg0 - offsetof(SlgArmsSmallNC, f34)), arg1);
+#endif
 }
 
 void SlgArmsSmallNC_Procedure_thunk(s32 arg0, s32 arg1) {

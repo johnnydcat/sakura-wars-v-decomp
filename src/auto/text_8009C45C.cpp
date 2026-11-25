@@ -109,15 +109,29 @@ typedef struct {
 } ScrKey;
 
 struct ScriptDispatch {
+#ifdef TARGET_PC
+ void *swv_vt_ScriptDispatch; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+ void v0() { return SWV_VFN(swv_vt_ScriptDispatch, 0x8, void (*)(void *))((void *)this); }
+ void finish() { return SWV_VFN(swv_vt_ScriptDispatch, 0xC, void (*)(void *))((void *)this); }
+ ScriptDispatch *create() { return SWV_VFN(swv_vt_ScriptDispatch, 0x10, ScriptDispatch * (*)(void *))((void *)this); }
+#else
  virtual void v0();
  virtual void finish();
  virtual ScriptDispatch *create();
+#endif
 };
 /* a script table: its command data and the factory for its dispatch objects */
 struct ScrTable {
+#ifdef TARGET_PC
+    void *swv_vt_ScrTable; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_ScrTable, 0x8, void (*)(void *, s32))((void *)this, flag); }
+    u16 *data() { return SWV_VFN(swv_vt_ScrTable, 0xC, u16 * (*)(void *))((void *)this); }
+    ScriptDispatch *create() { return SWV_VFN(swv_vt_ScrTable, 0x10, ScriptDispatch * (*)(void *))((void *)this); }
+#else
     virtual ~ScrTable();
     virtual u16 *data();
     virtual ScriptDispatch *create();
+#endif
 };
 void GnkDelete();
 
@@ -273,15 +287,29 @@ void ScrInst_Init(ScriptDispatch *arg0, T_ScrInst_Init_arg1 *arg1, ScrHandle *ar
 }
 
 void ScrInst_ReadFlag(void *arg0, T_ScrInst_WriteFlag_arg0 *arg1, s32 arg2, u32 arg3) {
+#ifdef TARGET_PC
+    M2C_UNK ScrHandle_ReadFlag(void *, s32, u32, s32);
+
+    ScrHandle_ReadFlag(arg0, arg1->f294, arg2, arg3); /* PC: r5/r6 = arg2/arg3 passed through per asm */
+#else
     M2C_UNK ScrHandle_ReadFlag(void *, s32);
 
     ScrHandle_ReadFlag(arg0, arg1->f294);
+#endif
 }
 
+#ifdef TARGET_PC
+/* PC: r4-r6 pass through to ScrHandle_WriteFlag (callers in text_8009D888.c pass 4 args through a cast) */
+void ScrInst_WriteFlag(T_ScrInst_WriteFlag_arg0 *arg0, u32 arg1, s32 arg2, void *arg3) {
+    M2C_UNK ScrHandle_WriteFlag(void *, u32, s32, void *);
+    ScrHandle_WriteFlag((void *)arg0->f294, arg1, arg2, arg3);
+}
+#else
 void ScrInst_WriteFlag(T_ScrInst_WriteFlag_arg0 *arg0) {
     M2C_UNK ScrHandle_WriteFlag(void *, u32, s32, void *);
     ((M2C_UNK (*)(s32))ScrHandle_WriteFlag)(arg0->f294);
 }
+#endif
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
@@ -423,7 +451,11 @@ extern const s32 lbl_80575CA0[2] = { 0, 0 };
 extern const s32 lbl_80575CA8[2] = { 0, 0 };
 #pragma force_active reset
 
+#ifdef TARGET_PC
+extern const u8 lbl_80571B80[8] = { 0, 0, 0, 0, 0x20, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 lbl_80571B80[8] = { 0, 0, 0, 0, 0, 0, 0, 0x20 };
+#endif
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
@@ -483,7 +515,11 @@ cleanup=context;CipherStore_Release(cleanup);ScrFlagStore_ClearStrings(cleanup);
 
 /* ---- functions from auto/text_8009D0A4.c (same original file: merged) ---- */
 #include "common.h"
+#ifdef TARGET_PC
+extern const u8 lbl_80571B88[8] = { 0, 0, 0, 0, 0x20, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 lbl_80571B88[8] = { 0, 0, 0, 0, 0, 0, 0, 0x20 };
+#endif
 
 void ScrInst_Load(ScrCoreInst *arg0,ScrKey *arg1) {
 u64 IzHslNode_GetAttr(ScrKey*,const char*);
@@ -552,7 +588,7 @@ void *ScrModuleTable_dtor(T_ScrModuleTable_dtor_arg0 *arg0, s32 arg1) {
         zero = 0;
         for (i = 0; i < arg0->f4; i++) {
             if (arg0->f0[i].f50 != NULL) {
-                delete arg0->f0[i].f50;
+                SWV_VDELETE(arg0->f0[i].f50);
                 arg0->f0[i].f50 = zero;
             }
         }
@@ -574,7 +610,7 @@ void ScrModuleTable_Remove(T_ScrModuleTable_dtor_arg0 *arg0, u32 arg1) {
         if (arg1 == arg0->f0[i].f8) {
             arg0->f0[i].f8 = 0;
             if (arg0->f0[i].f50 != NULL) {
-                delete arg0->f0[i].f50;
+                SWV_VDELETE(arg0->f0[i].f50);
                 arg0->f0[i].f50 = 0;
             }
             return;

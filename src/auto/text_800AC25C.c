@@ -195,10 +195,29 @@ s32 rotation[3];
 
 struct VTask {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VTask; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VTask, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VTask, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VTask, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_VTask, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_VTask, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VTask, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_VTask, 0x20, void (*)(void *))((void *)this); }
+    void v07() { return SWV_VFN(swv_vt_VTask, 0x24, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_VTask, 0x28, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_VTask, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_VTask, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_VTask, 0x34, void (*)(void *))((void *)this); }
+    void v12() { return SWV_VFN(swv_vt_VTask, 0x38, void (*)(void *))((void *)this); }
+    void v13() { return SWV_VFN(swv_vt_VTask, 0x3C, void (*)(void *))((void *)this); }
+    void v14() { return SWV_VFN(swv_vt_VTask, 0x40, void (*)(void *))((void *)this); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14();
+#endif
 };
 
 extern "C" M2C_UNK GnkDelete(void *);
@@ -286,7 +305,7 @@ extern "C" void DivCgData_Phase2Pre(DivCgData *arg0) {
     case 0:
         p = *(u8**)(&arg0->f34);
         { DivCgFile_800AC25C *file = (DivCgFile_800AC25C *)p; v = file->f8; }
-        DivCgData_Setup(arg0, (T_DivCgData_Setup_arg1 *)(p + ((v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24))));
+        DivCgData_Setup(arg0, (T_DivCgData_Setup_arg1 *)(p + SWV_SWAP32(v, ((v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24)))));
         (arg0->f4C)++;
     case 1:
         v = *(u32*)(*(u8**)(&arg0->f3C) + 4);
@@ -327,8 +346,8 @@ void *DivCg_ctor(DivCg *arg0, s32 arg1, s32 arg2) {
     arg0->f11C = 0;
     arg0->f120 = 0;
     arg0->f124 = 0;
-    arg0->f110 = (void *)(arg1);
-    child = arg0->f114;
+    arg0->f110 = PC_CAST(struct DivCg_f110 *)(void *)(arg1);
+    child = PC_CAST(T_DivCg_ctor_child *) arg0->f114;
     if (child != NULL) {
         child->f10[5](child); /* the destructor slot */
         arg0->f114 = NULL;
@@ -371,8 +390,16 @@ void fn_800AC630(DivCgData *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+u16 IzTexInfo_GetWidth(void *);
+#else
 s32 IzTexInfo_GetWidth();
+#endif
+#ifdef TARGET_PC
+u16 IzTexInfo_GetHeight(void *);
+#else
 s32 IzTexInfo_GetHeight();
+#endif
 static inline u32 TexGetW_800AC6A4(T_DivCg_Draw_tex *t) { return IzTexInfo_GetWidth(&t->f68); }
 static inline u32 TexGetH_800AC6A4(T_DivCg_Draw_tex *t) { return IzTexInfo_GetHeight(&t->f68); }
 static inline u32 TexW_800AC6A4(DivCgData *o, s32 idx) {
@@ -397,18 +424,50 @@ void DivCg_Draw(DivCg *arg0) {
     M2C_UNK HyPrim_Begin();
     M2C_UNK HyPrim_End();
     M2C_UNK HyPrim_BeginPacket(s32, u32);
+#ifdef TARGET_PC
+    M2C_UNK HyPrim_SetTextureUnit(void *, s32);
+#else
     M2C_UNK HyPrim_SetTextureUnit();
+#endif
+#ifdef TARGET_PC
+    M2C_UNK HyPrim_SetTexFilter(s32);
+#else
     M2C_UNK HyPrim_SetTexFilter();
+#endif
     M2C_UNK HyPrim_SetBlendMode(s32);
+#ifdef TARGET_PC
+    M2C_UNK HyPrim_SetTexWrap(s32);
+#else
     M2C_UNK HyPrim_SetTexWrap();
+#endif
     M2C_UNK HyPrim_AddTexVerts(s32, s32, s32);
+#ifdef TARGET_PC
+    M2C_UNK HyPrim_AddFlatVerts(void *, s32, s32, s32);
+#else
     M2C_UNK HyPrim_AddFlatVerts();
+#endif
+#ifdef TARGET_PC
+    void *HyTexture_ctor3(void *, void *);
+#else
     void *HyTexture_ctor3();
+#endif
     void HyTexUnit_SetPalette(s32, s32);
+#ifdef TARGET_PC
+    u16 IzTexInfo_GetWidth(void *);
+#else
     s32 IzTexInfo_GetWidth();
+#endif
+#ifdef TARGET_PC
+    u16 IzTexInfo_GetHeight(void *);
+#else
     s32 IzTexInfo_GetHeight();
+#endif
     void IzMtx_MultVec(s32, void *, s32);
+#ifdef TARGET_PC
+    M2C_UNK IzMtx_MultVecArray(void *, void *, void *, s32);
+#else
     M2C_UNK IzMtx_MultVecArray();
+#endif
     extern C16 lbl_803B9088;
 
     extern s32 lbl_8056FE58;
@@ -443,7 +502,7 @@ void DivCg_Draw(DivCg *arg0) {
     colors = lbl_803B9088;
     if (arg0->f110 == NULL || !(arg0->f110->f4 & 0x20000000)) return;
     idx = arg0->f11C;
-    data = arg0->f110->f38;
+    data = PC_CAST(T_DivCg_Draw_data *) arg0->f110->f38;
     if (idx < 0 || idx >= data->fC) return;
     if (arg0->f124 == 0) {
         T_DivCg_Draw_hdr *s = (T_DivCg_Draw_hdr *)((u8 *)data + data->f10);
@@ -476,7 +535,7 @@ void DivCg_Draw(DivCg *arg0) {
             s32 ii;
             s32 off;
             s32 t = arg0->f118;
-            o = arg0->f114;
+            o = PC_CAST(DivCgData *) arg0->f114;
             ii = 0;
             off = 0;
             while (ii < o->f3C) {
@@ -490,7 +549,7 @@ void DivCg_Draw(DivCg *arg0) {
     h = arg0->f110->f48;
     GnuGetScreenRect(rect, 0);
     mtx = (u8 *)&arg0->f14;
-    scale = MtxScale_800AC6A4(mtx);
+    scale = MtxScale_800AC6A4(PC_CAST(const f32 *) mtx);
     vis = 1;
     if ((arg0->f84 >> 24) == 0 && (arg0->f88 >> 24) == 0 &&
         (arg0->f8C >> 24) == 0 && (arg0->f90 >> 24) == 0) {
@@ -563,8 +622,8 @@ void DivCg_Draw(DivCg *arg0) {
             }
             HyPrim_SetTexWrap(3);
             HyPrim_SetTexFilter(colors.c[lbl_8056FE58]);
-            texWidth = TexW_800AC6A4(arg0->f114, strip->f0);
-            texHeight = TexH_800AC6A4(arg0->f114, strip->f0);
+            texWidth = TexW_800AC6A4(PC_CAST(DivCgData *) arg0->f114, strip->f0);
+            texHeight = TexH_800AC6A4(PC_CAST(DivCgData *) arg0->f114, strip->f0);
             q20.p = &strip->vtx[0];
             q30.p = &strip->vtx[1];
             q40.p = &strip->vtx[2];
@@ -1023,7 +1082,11 @@ void GnuParts_GetNodeMatrix(void *arg0, void *arg1);
 
 s32 GnuParts_GetNodeIndex(void);
 
+#ifdef TARGET_PC
+extern u8 GnuMovie_vtbl[];
+#else
 u8 GnuMovie_vtbl[];
+#endif
 
 /* .data 803EC1D8-803EC230 */
 void IzTask_Kill();

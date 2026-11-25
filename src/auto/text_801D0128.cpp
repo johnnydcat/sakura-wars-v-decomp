@@ -321,7 +321,11 @@ void AdvCamera_Init(AdvCamera *arg0) {
 }
 
 M2C_UNK GnkMsStopSound(s32);
+#ifdef TARGET_PC
+M2C_UNK AdvCameraPicture_EndCapture(void *);
+#else
 M2C_UNK AdvCameraPicture_EndCapture();
+#endif
 
 M2C_UNK AdvCamera_Release(Obj804074C8 *arg0) {
     Obj80406E20V *a;
@@ -351,9 +355,16 @@ M2C_UNK AdvCamera_Release(Obj804074C8 *arg0) {
     }
     GnkMsStopSound((s32)&arg0->fD4);
     GnkMsReleaseSoundHandle(arg0->fD4);
+#ifdef TARGET_PC
+    { void *cam_pc = MrsGetUnit(0x100D); /* PC: r3 = MrsGetUnit result per asm */
+    if (cam_pc != NULL) {
+        AdvCameraPicture_EndCapture(cam_pc);
+    } }
+#else
     if (MrsGetUnit(0x100D) != NULL) {
         AdvCameraPicture_EndCapture();
     }
+#endif
     arg0->f4 &= 0xFFFF0007;
 }
 
@@ -974,7 +985,11 @@ extern const f32 lbl_80573A60;
 extern const f32 lbl_80573A64;
 void AdvCamera_CmdBegin(Obj804074F8 *arg0){
     volatile Obj804074F8 *varg0 = arg0;
+#ifdef TARGET_PC
+ void *MrsResSlot_GetParts(void*); s32 __cvt_fp2unsigned(f64);
+#else
  void *MrsResSlot_GetParts(void*); s32 __cvt_fp2unsigned(f32);
+#endif
  M2C_UNK MrsUnit_SetResult(void*,s32*); M2C_UNK MrsUnit_InsertCommand1(void*,s32,s32*);
  M2C_UNK SysRequestAdvSE(s32,s32,s32); void AdvCameraPicture_BeginCapture(void*);
  f32 IzFRand(f32);
@@ -1063,7 +1078,11 @@ extern const f32 lbl_80573A64 = 0.4f;
 /* ---- the file's static initialiser (was auto/text_801D1B10.c) ---- */
 
 struct PmfClass_Vec3u32;
+#ifdef TARGET_PC
+typedef swv_ptmf Vec3u32; /* {0, -1, fn}: a pointer to member function */
+#else
 typedef void (PmfClass_Vec3u32::*Vec3u32)(); /* {0, -1, fn}: a pointer to member function */
+#endif
 
 typedef struct Unk801D1B10Entry {
     u8 pad0[0x8];

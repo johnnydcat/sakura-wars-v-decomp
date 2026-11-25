@@ -10,7 +10,11 @@
 
 extern "C" {
 typedef struct Str803BA658 { char s0[0xD]; char sD[0x13]; } Str803BA658; /* lbl_803BA658: string pool, one object */
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 /* the state handler (pointer to member function) every object of this unit keeps at 0x34 */
 typedef struct PmfState800DCE94 {
     u8 p0[0x4];
@@ -202,7 +206,12 @@ M2C_UNK IzHeap_Free(s32, s32, s32);
 
 struct VSlot10Arg {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VSlot10Arg; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00(s32 a0) { return SWV_VFN(swv_vt_VSlot10Arg, 0x8, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(s32);
+#endif
 };
 
 T_SysMainMenu_State2_node *SysMenuItem_GetChild(void *, s32);
@@ -212,7 +221,11 @@ extern T_lbl_8043B210 gGnkSequenceParam;
 
 struct StateObj34 {
     u8 pad[0x34];
+#ifdef TARGET_PC
+    swv_ptmf state;
+#else
     void (StateObj34::*state)();
+#endif
     void StateA();
     void StateB();
     void StateC();
@@ -231,16 +244,36 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct VSwitch {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VSwitch; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VSwitch, 0x8, void (*)(void *))((void *)this); }
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VSwitch, 0xC, void (*)(void *, s32))((void *)this, a0); }
+    void v02(s32 a0) { return SWV_VFN(swv_vt_VSwitch, 0x10, void (*)(void *, s32))((void *)this, a0); }
+    void v03() { return SWV_VFN(swv_vt_VSwitch, 0x14, void (*)(void *))((void *)this); }
+    void v04(s32 a0) { return SWV_VFN(swv_vt_VSwitch, 0x18, void (*)(void *, s32))((void *)this, a0); }
+    void v05(s32 a0) { return SWV_VFN(swv_vt_VSwitch, 0x1C, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01(s32 arg);
     virtual void v02(s32 arg);
     virtual void v03();
     virtual void v04(s32 arg);
     virtual void v05(s32 arg);
+#endif
 };
 
 struct VEntry {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VEntry; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VEntry, 0x8, void (*)(void *))((void *)this); }
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0xC, void (*)(void *, s32))((void *)this, a0); }
+    void v02(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0x10, void (*)(void *, s32))((void *)this, a0); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VEntry, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_VEntry, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VEntry, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01(s32 arg);
     virtual void v02(s32 arg);
@@ -248,6 +281,7 @@ struct VEntry {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg);
+#endif
 };
 
 M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
@@ -378,9 +412,9 @@ GnkTaskV *p;
 if(arg0) {
 p=(GnkTaskV *)arg0->f5C;
 arg0->f10=((u8 *)SysMainMenu_vtbl);
-if(p) {delete p;arg0->f5C=0;}
+if(p) {SWV_VDELETE(p);arg0->f5C=0;}
 p=(GnkTaskV *)arg0->f60;
-if(p) {delete p;arg0->f60=0;}
+if(p) {SWV_VDELETE(p);arg0->f60=0;}
 if(arg0) GnkTask_dtor(arg0,0);
 if(arg1>0) GnkTask_Delete(arg0);
 }
@@ -575,16 +609,24 @@ void SysMainMenu_State3(T_SysMainMenu_State3_arg0 *arg0) {
     case 6:
         if (SysSaveLoadManager_IsSystemFileLoaded() != 0) {
             if (fn_8000C308() != 0) {
+#ifdef TARGET_PC
+                {typedef swv_ptmf State;const State &next=*reinterpret_cast<const State*>(((u8 *)SysMainMenu_State4_pmf));StateObj34 *self=obj;self->state=next;self->unk4C=0;}
+#else
                 {typedef void (StateObj34::*State)();const State &next=*reinterpret_cast<const State*>(((u8 *)SysMainMenu_State4_pmf));StateObj34 *self=obj;self->state=next;self->unk4C=0;}
+#endif
                 break;
             }
         } else if (fn_8000C3A8() != 0) {
+#ifdef TARGET_PC
+            {typedef swv_ptmf State;const State &next=*reinterpret_cast<const State*>(((u8 *)SysMainMenu_State5_pmf));StateObj34 *self=obj;self->state=next;self->unk4C=0;}
+#else
             {typedef void (StateObj34::*State)();const State &next=*reinterpret_cast<const State*>(((u8 *)SysMainMenu_State5_pmf));StateObj34 *self=obj;self->state=next;self->unk4C=0;}
+#endif
             break;
         }
         delta = 0;
-        if (arg0->f5C->f64 & 0x20000000) delta = 1;
-        if (arg0->f5C->f64 & 0x10000000) delta--;
+        if (SWV_U64_LO(arg0->f5C->f64) & 0x20000000) delta = 1;
+        if (SWV_U64_LO(arg0->f5C->f64) & 0x10000000) delta--;
         if (delta != 0) {
             s32 k;
             list = arg0->f60;
@@ -643,7 +685,7 @@ void SysMainMenu_State3(T_SysMainMenu_State3_arg0 *arg0) {
                 }
             }
             arg0->f44 = 8.0f;
-        } else if (arg0->f5C->f54 & 0x01000000) {
+        } else if (SWV_U64_LO(arg0->f5C->f54) & 0x01000000) {
             list = arg0->f60;
             cur = (((s32)list->f34) <= 0 ? 0 : SysMenuItem_GetChild(list, list->f1C));
             if (cur->f18 != 0) {
@@ -653,23 +695,43 @@ void SysMainMenu_State3(T_SysMainMenu_State3_arg0 *arg0) {
                 switch (id) {
                 case 0:
                     SysRequestAdvSE(1, 0, 0);
+#ifdef TARGET_PC
+                    {typedef swv_ptmf State;const State &next=*reinterpret_cast<const State*>(((u8 *)SysMainMenu_State6_pmf));StateObj34 *self=obj;self->state=next;self->unk4C=0;}
+#else
                     {typedef void (StateObj34::*State)();const State &next=*reinterpret_cast<const State*>(((u8 *)SysMainMenu_State6_pmf));StateObj34 *self=obj;self->state=next;self->unk4C=0;}
+#endif
                     break;
                 case 1:
                     SysRequestAdvSE(1, 0, 0);
+#ifdef TARGET_PC
+                    {typedef swv_ptmf State;const State &next=*reinterpret_cast<const State*>(((u8 *)SysMainMenu_State7_pmf));StateObj34 *self=obj;self->state=next;self->unk4C=0;}
+#else
                     {typedef void (StateObj34::*State)();const State &next=*reinterpret_cast<const State*>(((u8 *)SysMainMenu_State7_pmf));StateObj34 *self=obj;self->state=next;self->unk4C=0;}
+#endif
                     break;
                 case 2:
                     SysRequestAdvSE(1, 0, 0);
+#ifdef TARGET_PC
+                    {typedef swv_ptmf State;const State &next=*reinterpret_cast<const State*>(((u8 *)SysMainMenu_State8_pmf));StateObj34 *self=obj;self->state=next;self->unk4C=0;}
+#else
                     {typedef void (StateObj34::*State)();const State &next=*reinterpret_cast<const State*>(((u8 *)SysMainMenu_State8_pmf));StateObj34 *self=obj;self->state=next;self->unk4C=0;}
+#endif
                     break;
                 case 3:
                     SysRequestAdvSE(1, 0, 0);
+#ifdef TARGET_PC
+                    {typedef swv_ptmf State;const State &next=*reinterpret_cast<const State*>(((u8 *)SysMainMenu_State9_pmf));StateObj34 *self=obj;self->state=next;self->unk4C=0;}
+#else
                     {typedef void (StateObj34::*State)();const State &next=*reinterpret_cast<const State*>(((u8 *)SysMainMenu_State9_pmf));StateObj34 *self=obj;self->state=next;self->unk4C=0;}
+#endif
                     break;
                 case 4:
                     SysRequestAdvSE(1, 0, 0);
+#ifdef TARGET_PC
+                    {typedef swv_ptmf State;const State &next=*reinterpret_cast<const State*>(((u8 *)SysMainMenu_State10_pmf));StateObj34 *self=obj;self->state=next;self->unk4C=0;}
+#else
                     {typedef void (StateObj34::*State)();const State &next=*reinterpret_cast<const State*>(((u8 *)SysMainMenu_State10_pmf));StateObj34 *self=obj;self->state=next;self->unk4C=0;}
+#endif
                     break;
                 }
             } else {
@@ -1288,7 +1350,11 @@ SysMenuItem_AddChild(parent,p);
 parent=arg0->f60;
 p=(SysMenuItem *)(GnkNew(0x40));
 if(p) p=(SysMenuItem *)(SysMenuItem_ctor(p,4));
+#ifdef TARGET_PC
+return (s32)(SysMenuItem_AddChild(parent,p)); /* PC: the PPC returned its r3 */
+#else
 SysMenuItem_AddChild(parent,p);
+#endif
 }
 
 typedef struct V_SysMainMenu_UpdateLoadItems_fn_800D63E4_i {

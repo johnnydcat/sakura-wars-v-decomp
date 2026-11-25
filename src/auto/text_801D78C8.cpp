@@ -143,7 +143,11 @@ struct T_AdvNLips_CmdLips_next { T_AdvNLips_CmdLips_next_MEMBERS };
 struct T_AdvNLips_PadChoiceText_value { T_AdvNLips_PadChoiceText_value_MEMBERS };
 /* {0, -1, fn}: a pointer-to-member-function constant (C++ copies it the way the game did) */
 struct PmfClass_801D9B80;
+#ifdef TARGET_PC
+typedef swv_ptmf InitTriple;
+#else
 typedef void (PmfClass_801D9B80::*InitTriple)();
+#endif
 typedef struct { u32 id; char *name; InitTriple action; } InitRecord;
 extern InitRecord AdvNLips_CommandTable[];
 #pragma pool_strings on
@@ -1157,15 +1161,15 @@ extern InitTriple lbl_803C9750;
 static inline u32 SwapInitTag(u32 tag) { return __lwbrx(&tag,0); }
 
 void AdvNLips_SInit(void) {
-lbl_8044B848[0][0]=SwapInitTag(0x4E464142);
-lbl_8044B848[0][1]=SwapInitTag(0x58585858);
-lbl_8044B848[0][2]=SwapInitTag(0x58585858);
-lbl_8044B848[1][0]=SwapInitTag(0x4E464241);
-lbl_8044B848[1][1]=SwapInitTag(0x4E464242);
-lbl_8044B848[1][2]=SwapInitTag(0x58585858);
-lbl_8044B848[2][0]=SwapInitTag(0x4E464141);
-lbl_8044B848[2][1]=SwapInitTag(0x4E464142);
-lbl_8044B848[2][2]=SwapInitTag(0x4E464143);
+lbl_8044B848[0][0]=SwapInitTag(SWV_FOURCC(0x4E464142));
+lbl_8044B848[0][1]=SwapInitTag(SWV_FOURCC(0x58585858));
+lbl_8044B848[0][2]=SwapInitTag(SWV_FOURCC(0x58585858));
+lbl_8044B848[1][0]=SwapInitTag(SWV_FOURCC(0x4E464241));
+lbl_8044B848[1][1]=SwapInitTag(SWV_FOURCC(0x4E464242));
+lbl_8044B848[1][2]=SwapInitTag(SWV_FOURCC(0x58585858));
+lbl_8044B848[2][0]=SwapInitTag(SWV_FOURCC(0x4E464141));
+lbl_8044B848[2][1]=SwapInitTag(SWV_FOURCC(0x4E464142));
+lbl_8044B848[2][2]=SwapInitTag(SWV_FOURCC(0x4E464143));
 AdvNLips_CommandTable[0].action=(*(InitTriple *)AdvNLips_CmdStart_pmf);
 AdvNLips_CommandTable[1].action=(*(InitTriple *)AdvNLips_CmdStop_pmf);
 AdvNLips_CommandTable[2].action=(*(InitTriple *)AdvNLips_CmdLips_pmf);

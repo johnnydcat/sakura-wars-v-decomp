@@ -1,5 +1,8 @@
 /* Functions from 0x80019544 to 0x8001A024, a part of text_80017464.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#ifdef TARGET_PC
+#include "revolution/gx_wgpipe.h"
+#endif
 #include "cls/HySysParam.h"
 #include "cls/S802B8B90.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -174,7 +177,11 @@ void WdcError_Draw(S800195F0 *);
 s32 DVDGetDriveStatus(void);
 s32 GnuVibIsPlaying(void);
 void GnuVibSetPause(s32);
+#ifdef TARGET_PC
+void GXSetCopyClear(swv_gxcolor, u32); /* GXColor by value */
+#else
 void GXSetCopyClear(void *, u32);
+#endif
 void OSReport(const char *, ...);
 u8 color[4];
 u32 packed;
@@ -191,7 +198,11 @@ switch(arg0->f10) {
 case 0:
 color[3]=255; color[0]=0; color[1]=0; color[2]=0;
 packed=*(u32*)color;
+#ifdef TARGET_PC
+GXSetCopyClear(swv_gxcolor_mem(&packed),0xFFFFFF);
+#else
 GXSetCopyClear(&packed,0xFFFFFF);
+#endif
 if(GnkMsIsBGMPaused(0)) arg0->f34=1;
 else { GnkMsPauseBGM(0); arg0->f34=0; }
 GnkMsPauseVoice(0,1); GnkMsPauseVoice(1,1); GnkMsPauseAllSounds(1);
@@ -245,6 +256,48 @@ GXLoadTexObj(tex,0);
 halfw=width/2; left=320-halfw; right=320+halfw;
 halfh=height/2; top=240-halfh; bottom=240+halfh;
 GXBegin(0x80,0,4);
+#ifdef TARGET_PC
+SWV_WGP_S16(left);
+SWV_WGP_S16(top);
+SWV_WGP_S16(0);
+alpha=arg0->fD;
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(alpha);
+SWV_WGP_S16(0);
+SWV_WGP_S16(0);
+SWV_WGP_S16(right);
+SWV_WGP_S16(top);
+SWV_WGP_S16(0);
+alpha=arg0->fD;
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(alpha);
+SWV_WGP_S16(width);
+SWV_WGP_S16(0);
+SWV_WGP_S16(right);
+SWV_WGP_S16(bottom);
+SWV_WGP_S16(0);
+alpha=arg0->fD;
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(alpha);
+SWV_WGP_S16(width);
+SWV_WGP_S16(height);
+SWV_WGP_S16(left);
+SWV_WGP_S16(bottom);
+SWV_WGP_S16(0);
+alpha=arg0->fD;
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(alpha);
+SWV_WGP_S16(0);
+SWV_WGP_S16(height);
+#else
 *(volatile s16*)0xCC008000=left;
 *(volatile s16*)0xCC008000=top;
 *(volatile s16*)0xCC008000=0;
@@ -285,6 +338,7 @@ alpha=arg0->fD;
 *(volatile u8*)0xCC008000=alpha;
 *(volatile s16*)0xCC008000=0;
 *(volatile s16*)0xCC008000=height;
+#endif
 }
 }
 void WdcError_InitTexObj(void *arg0, S802B8B90 *arg1, u32 arg2);
@@ -293,7 +347,11 @@ void WdcError_InitTexObj(void *arg0,S802B8B90 *arg1, u32 arg2) {
     void *TPLGet(void *, u32);
     M2C_UNK GXInitTexObj(void *, s32, u16, u16, s32, s32, s32, M2C_UNK);
     M2C_UNK GXInitTexObjCI(void *, s32, u16, u16, s32, s32, s32, M2C_UNK, M2C_UNK);
+#ifdef TARGET_PC
+    M2C_UNK GXInitTexObjLOD(void *, s32, s32, f32, f32, f32, u8, u8, s32); /* (obj, min, mag, min_lod, max_lod, bias, bias_clamp, edge_lod, aniso) */
+#else
     M2C_UNK GXInitTexObjLOD(void *, s32, s32, s32, f32, f32, f32, u8, s32);
+#endif
     M2C_UNK GXInitTlutObj(void *, s32, s32, u16);
     M2C_UNK GXLoadTlut(void *, s32);
     s32 sp10[4];
@@ -322,7 +380,11 @@ void WdcError_InitTexObj(void *arg0,S802B8B90 *arg1, u32 arg2) {
         GXInitTexObj(arg0, temp_r9->f8, temp_r9->f2, temp_r9->f0, type, temp_r9->fC, temp_r9->f10, flag);
     }
     temp_r7 = temp_r3->f0;
+#ifdef TARGET_PC
+    GXInitTexObjLOD(arg0, temp_r7->f14, temp_r7->f18, (f32) temp_r7->f21, (f32) temp_r7->f22, temp_r7->f1C, 0, temp_r7->f20, 0); /* r6 = 0 bias_clamp, r7 edge_lod, r8 aniso */
+#else
     GXInitTexObjLOD(arg0, temp_r7->f14, temp_r7->f18, 0, (f32) temp_r7->f21, (f32) temp_r7->f22, temp_r7->f1C, temp_r7->f20, 0);
+#endif
 }
 
 void WdcError_SetupGX(f32 farg0, f32 farg1);
@@ -383,7 +445,11 @@ void WdcError_SetupGX(f32 farg0, f32 farg1) {
     GXSetCullMode(0);
 }
 
+#ifdef TARGET_PC
+void * WdcCreate(void) {
+#else
 void WdcCreate(void) {
+#endif
     extern S800195F0 *gWdcError;
     s32 temp_r3;
     void *var_r3;
@@ -394,6 +460,9 @@ void WdcCreate(void) {
         var_r3 = (void *) WdcError_ctor((void *) temp_r3);
     }
     gWdcError = var_r3;
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 WdcUpdate(void) {

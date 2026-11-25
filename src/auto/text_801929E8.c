@@ -35,12 +35,23 @@ void SlgUnitStateBase_Phase3Pre();
 
 void SlgUnitStateBase_RequestState(void *arg0);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_ctor(void *, void *, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateBase_ctor();
+#endif
 
+#ifdef TARGET_PC
+void *SlgUnitStateDamage_ctor(SlgUnitStateDamage *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: ctor args forwarded to SlgUnitStateBase_ctor */
+    M2C_UNK SlgUnitStateBase_ctor(void *, void *, s32, s32, s32);
+    extern void *SlgUnitStateDamage_vtbl[];
+    SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
 void *SlgUnitStateDamage_ctor(SlgUnitStateDamage *arg0) {
     M2C_UNK SlgUnitStateBase_ctor();
     extern void *SlgUnitStateDamage_vtbl[];
     SlgUnitStateBase_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitStateDamage_vtbl);
     arg0->f34.f0 = &SlgUnitStateDamage_vtbl[0xE];
     arg0->f0 = 0x474D4144;
@@ -97,10 +108,17 @@ void SlgUnitStateDamage_Phase3Pre(void *arg0) {
  if (arg0) return;
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateDamage_dtor_thunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgUnitStateDamage_dtor(s32, s32);
+    SlgUnitStateDamage_dtor(arg0 - 0x34, arg1); /* r4 passed through */
+}
+#else
 void SlgUnitStateDamage_dtor_thunk(s32 arg0) {
     M2C_UNK SlgUnitStateDamage_dtor(s32);
     SlgUnitStateDamage_dtor(arg0 - 0x34);
 }
+#endif
 
 static void fn_80197728(S_fn_80197728_801929E8 *arg0) {
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
@@ -113,7 +131,11 @@ void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 const char SlgSoundStrings[];
 
 /* data (moved from auto_data/data_804056D0.c) */
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateDamage_dtor(s32, s32);
+#else
 M2C_UNK SlgUnitStateDamage_dtor(s32);
+#endif
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();

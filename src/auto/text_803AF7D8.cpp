@@ -33,7 +33,7 @@ void *MlSfdAnalyze_ctor(MlSfdAnalyze *arg0, void *arg1, s32 arg2) {
     arg0->fC = zero;
     arg0->f10 = ((u8 *)MlSfdAnalyze_vtbl);
     x = IzFourCC(0x53464441);
-    arg0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    arg0->f0 = SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
     MlSfdAnalyze_Clear(arg0);
     if (arg2 == 0) {
         arg0->f4 |= 0x40000000;
@@ -57,7 +57,7 @@ void *MlSfdAnalyze_ctor2(MlSfdAnalyze *arg0, s32 arg1, s32 arg2) {
     arg0->fC = 0;
     arg0->f10 = ((u8 *)MlSfdAnalyze_vtbl);
     x = IzFourCC(0x53464441);
-    arg0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    arg0->f0 = SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
     MlSfdAnalyze_Clear(arg0);
     if (arg1 == 0) {
         arg0->f4 |= 0x40000000;
@@ -81,7 +81,7 @@ void *MlSfdAnalyze_ctor3(MlSfdAnalyze *arg0, s32 arg1, u32 arg2) {
     arg0->fC = 0;
     arg0->f10 = ((u8 *)MlSfdAnalyze_vtbl);
     x = IzFourCC(0x53464441);
-    arg0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    arg0->f0 = SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
     MlSfdAnalyze_Clear(arg0);
     if (arg1 == 0 || arg2 < (u32) MlSfdAnalyze_GetHeaderSize()) {
         arg0->f4 |= 0x40000000;
@@ -104,7 +104,7 @@ void *MlSfdAnalyze_dtor(MlSfdAnalyze *arg0, s32 arg1) {
         child = (IzBaseV *)arg0->f28;
         arg0->f10 = ((u8 *)MlSfdAnalyze_vtbl);
         if (child != NULL) {
-            delete child;
+            SWV_VDELETE(child);
             arg0->f28 = 0;
         }
         MlSfdAnalyze_FreeBuffer(arg0);
@@ -213,7 +213,7 @@ void MlSfdAnalyze_Update(MlSfdAnalyze *arg0) {
                 if (child->f4 & 0x40000000) {
                     do {
                         child = (IzBaseV *)arg0->f28;
-                        delete child;
+                        SWV_VDELETE(child);
                         arg0->f28 = 0;
                         arg0->f4 &= ~0x80000000;
                     } while (MlSfdAnalyze_Start(arg0) == 0);
@@ -222,7 +222,7 @@ void MlSfdAnalyze_Update(MlSfdAnalyze *arg0) {
                 if (child->f4 & 0x80000000) {
                     return;
                 }
-                delete child;
+                SWV_VDELETE(child);
                 arg0->f28 = 0;
             }
             arg0->f4 = (arg0->f4 & ~0x80000000) | 2;
@@ -275,7 +275,7 @@ void *MlSfdBase_ctor(MlSfdBase *arg0) {
     arg0->f10 = ((u8 *)MlSfdBase_vtbl);
     x = IzFourCC(0x53464442);
     arg0->f14 = (void *)zero;
-    arg0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    arg0->f0 = SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
     arg0->f18 = (void *)-1;
     arg0->f1C = zero;
     if (MlSfdSystem_Regist((s32) arg0) == 0) {
@@ -330,13 +330,13 @@ void *MlSfdBase_vtbl[8] = {
 };  /* 0x80439FB0 size 0x20 */
 
 extern const u32 lbl_803DBE38[14] = {
-    0x005B6D6C, 0x7366645D, 0x6572723A, 0x204D6C53, 0x6664416E, 0x616C797A, 0x6520756E, 0x6B6E6F77,
-    0x6E206D6F, 0x64652E3C, 0x6D6F6465, 0x3D25643E, 0x0A000000, 0
+    SWV_FOURCC(0x005B6D6C), SWV_FOURCC(0x7366645D), SWV_FOURCC(0x6572723A), SWV_FOURCC(0x204D6C53), SWV_FOURCC(0x6664416E), SWV_FOURCC(0x616C797A), SWV_FOURCC(0x6520756E), SWV_FOURCC(0x6B6E6F77),
+    SWV_FOURCC(0x6E206D6F), SWV_FOURCC(0x64652E3C), SWV_FOURCC(0x6D6F6465), SWV_FOURCC(0x3D25643E), SWV_FOURCC(0x0A000000), 0
 };  /* 0x803DBE38 size 0x38 */
 extern const u32 lbl_803DBE70[20] = {
-    0x5B6D6C73, 0x66645D77, 0x61723A20, 0x54544C20, 0x646F6573, 0x6E277420, 0x70617373, 0x2E3C2564,
-    0x3E0A000A, 0x5B6D6C73, 0x66645D2D, 0x2D206261, 0x73652E0A, 0x00094944, 0x20202E2E, 0x2E202575,
-    0x00095454, 0x4C202E2E, 0x2E202564, 0x002D2D00
+    SWV_FOURCC(0x5B6D6C73), SWV_FOURCC(0x66645D77), SWV_FOURCC(0x61723A20), SWV_FOURCC(0x54544C20), SWV_FOURCC(0x646F6573), SWV_FOURCC(0x6E277420), SWV_FOURCC(0x70617373), SWV_FOURCC(0x2E3C2564),
+    SWV_FOURCC(0x3E0A000A), SWV_FOURCC(0x5B6D6C73), SWV_FOURCC(0x66645D2D), SWV_FOURCC(0x2D206261), SWV_FOURCC(0x73652E0A), SWV_FOURCC(0x00094944), SWV_FOURCC(0x20202E2E), SWV_FOURCC(0x2E202575),
+    SWV_FOURCC(0x00095454), SWV_FOURCC(0x4C202E2E), SWV_FOURCC(0x2E202564), SWV_FOURCC(0x002D2D00)
 };  /* 0x803DBE70 size 0x50 */
 
 } /* extern "C" */

@@ -65,7 +65,7 @@ void IzVec_Scale(void*,void*,f32);
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -93,7 +93,11 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -126,7 +130,7 @@ u32 raw;
 AbkAction_ctor(arg0,arg1,arg2,arg3);
 arg0->f4=AbkAction50_vtbl;
 raw=arg0->f2C->f0->f0;
-if((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))==0) { arg0->f0|=0x40000000; return arg0; }
+if(SWV_SWAP32(raw, (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))))==0) { arg0->f0|=0x40000000; return arg0; }
 arg0->f60=1.0f;
 arg0->f64=1.0f;
 arg0->f68=1.0f;
@@ -141,7 +145,11 @@ arg0->f74=0;
 
 void *AbkAction50_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -152,7 +160,11 @@ void *AbkAction50_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction50_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction50_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction50_ctor(AbkAction50 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -160,6 +172,9 @@ void AbkAction50_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction50_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction50_GetType(void) {
@@ -168,7 +183,11 @@ s32 AbkAction50_GetType(void) {
 
 void AbkAction50_CalcEnter(AbkAction50 *arg0) {
     f32 AbkAction_GetTime(void *, u32);
+#ifdef TARGET_PC
+    f64 fmod(f64, f64);
+#else
     f64 atan2(f32, f32);
+#endif
     
     S80047E24_p *p; S80047E24_q *q;
     u32 i; u32 raw; u32 count;
@@ -176,31 +195,43 @@ void AbkAction50_CalcEnter(AbkAction50 *arg0) {
     q = arg0->f2C;
     raw = q->f4;
     p = q->f0;
-    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    count = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     arg0->f7C = AbkAction_GetTime(arg0, count);
     sum = 0.0f; ok = 1;
     raw = p->f0;
-    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    count = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     for (i = 0; i < count; i++) {
         obj = p->f4[i]->f4;
         u0 = obj->f1C;
-        if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) { ok = 0; break; }
+        if (SWV_SWAP32(u0, (((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF))) == 0) { ok = 0; break; }
         v0 = obj->f10;
         u0 = __lwbrx(&v0, 0);
         sum += *(f32 *) &u0;
     }
     if (ok != 0) {
         if (!(arg0->f7C <= sum)) {
+#ifdef TARGET_PC
+            v0 = fmod(arg0->f7C, sum);
+#else
             v0 = atan2(arg0->f7C, sum);
+#endif
             arg0->f7C = v0 + sum;
         }
     }
     arg0->f0 |= 0x10000000;
 }
 
+#ifdef TARGET_PC
+void AbkAction50_CalcUpdate(AbkAction50 *arg0, s32 swv_r4, f32 farg0) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction50_CalcUpdate(AbkAction50 *arg0, f32 farg0) {
+#endif
 void IzVec_Scale(void *, void *, f32);
+#ifdef TARGET_PC
+void IzVec_Lerp(void *, const void *, const void *, f32);
+#else
 M2C_UNK IzVec_Lerp(void *,void *,void *);
+#endif
 s32 AbkAction50_LoadKey(AbkAction50 *);
 
 Vec4_80048EF0 w, v;
@@ -249,8 +280,12 @@ mode=arg0->f74->f18;
 v2=rawf; index=__lwbrx(&v2,0); u2=index; duration=*(f32*)&u2;
 v1=rawf; u1=__lwbrx(&v1,0);
 n=arg0->f74->fC;
+#ifdef TARGET_PC
+IzVec_Lerp(&arg0->f40,&arg0->f50,&arg0->f60, AbkCalcEase(arg0,ABDA_SWAP32(n),ABDA_SWAP32(mode),*(f32*)&u1-remain,duration,curve)); /* PC: t is f1, the AbkCalcEase result */
+#else
 AbkCalcEase(arg0,ABDA_SWAP32(n),ABDA_SWAP32(mode),*(f32*)&u1-remain,duration,curve);
 IzVec_Lerp(&arg0->f40,&arg0->f50,&arg0->f60);
+#endif
 }
 apply:
 IzVec_Scale(&v,&arg0->f40,farg0);
@@ -302,6 +337,9 @@ s32 AbkAction50_LoadKey(AbkAction50 *arg0) {
                          arg0->f60, arg0->f64,
                          arg0->f68, arg0->f6C);
     }
+#ifdef TARGET_PC
+    return (s32)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void AbkAction50_OnMessage(AbkAction50 *arg0,s32 arg1,u32 arg2) {

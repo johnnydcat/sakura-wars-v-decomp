@@ -24,7 +24,11 @@ typedef struct S8035F120_f3C S8035F120_f3C;
     f32 f4;
 struct S8035F120_f3C { S8035F120_f3C_MEMBERS };
 
+#ifdef TARGET_PC
+extern volatile u32 __IPCRegs[8]; /* PC: Hollywood IPC registers, emulated by the platform layer */
+#else
 volatile u32 __IPCRegs[8] : 0xCD000000;
+#endif
 
 M2C_UNK HyBase_dtor(void *, s32);
 
@@ -33,6 +37,11 @@ void HyBase_Release(s32);
 s32 HyBase_Slot1C(void);
 
 s32 HyBase_Slot18(void *arg0);
+
+#ifdef TARGET_PC
+M2C_UNK HyError(s32, s32);
+void HyCamMotionData_Clear(void *);
+#endif
 
 void *HyCameraMotion_ctor(HyCameraMotion *arg0, s32 arg1) {
     M2C_UNK HyBase_ctor(void *, s32);
@@ -111,42 +120,88 @@ void HyCameraMotion_Init(HyCameraMotion *arg0) {
     self->f44 = 0.0f;
 }
 
+#ifdef TARGET_PC
+void HyColl_SetFirstHitOnly(s32 arg0) {
+    void IzColl_SetFirstHitOnly(s32);
+    IzColl_SetFirstHitOnly(arg0);
+}
+#else
 void HyColl_SetFirstHitOnly(void) {
     M2C_UNK IzColl_SetFirstHitOnly();
     IzColl_SetFirstHitOnly();
 }
+#endif
 
+#ifdef TARGET_PC
+s32 HyColl_IsFirstHitOnly(void) {
+    s32 IzColl_IsFirstHitOnly(void);
+    return IzColl_IsFirstHitOnly();
+}
+#else
 void HyColl_IsFirstHitOnly(void) {
     M2C_UNK IzColl_IsFirstHitOnly();
     IzColl_IsFirstHitOnly();
 }
+#endif
 
+#ifdef TARGET_PC
+void HyColl_SetBackfaceCull(s32 arg0) {
+    void IzColl_SetBackfaceCull(s32);
+    IzColl_SetBackfaceCull(arg0);
+}
+#else
 void HyColl_SetBackfaceCull(void) {
     M2C_UNK IzColl_SetBackfaceCull();
     IzColl_SetBackfaceCull();
 }
+#endif
 
+#ifdef TARGET_PC
+s32 HyColl_GetBackfaceCull(void) {
+    s32 IzColl_GetBackfaceCull(void);
+    return IzColl_GetBackfaceCull();
+}
+#else
 void HyColl_GetBackfaceCull(void) {
     M2C_UNK IzColl_GetBackfaceCull();
     IzColl_GetBackfaceCull();
 }
+#endif
 
+#ifdef TARGET_PC
+void HyColl_SetMargin(f32 farg0) {
+    void IzColl_SetMargin(f32);
+    IzColl_SetMargin(farg0);
+}
+#else
 void HyColl_SetMargin(void) {
     M2C_UNK IzColl_SetMargin();
     IzColl_SetMargin();
 }
+#endif
 
+#ifdef TARGET_PC
+void fn_8035F1A0(s32 arg0) {
+    void fn_80383FBC(s32);
+    fn_80383FBC(arg0);
+}
+#else
 void fn_8035F1A0(void) {
     M2C_UNK fn_80383FBC();
     fn_80383FBC();
 }
+#endif
 
 void HyColl_SetHitCallback(s32 arg0) {
     extern s32 gIzCollHitCallback;
     gIzCollHitCallback = arg0;
 }
 
+#ifdef TARGET_PC
+void * HyColl_QuerySegment(s32 arg0, void *arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void HyColl_QuerySegment(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+#endif
     M2C_UNK IzColl_QuerySegment(s32, s32, s32);
     M2C_UNK IzRender_SetModelMtx(void *);
     extern u8 gIzIdentityMtx[48];
@@ -155,10 +210,19 @@ void HyColl_QuerySegment(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
         arg1 = gIzIdentityMtx;
     }
     IzRender_SetModelMtx(arg1);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzColl_QuerySegment(arg0 + 0x40, arg2, arg3); /* PC: the PPC returned its r3 */
+#else
     IzColl_QuerySegment(arg0 + 0x40, arg2, arg3);
+#endif
 }
 
+#ifdef TARGET_PC
+void * HyColl_QuerySphere(s32 arg0, void *arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void HyColl_QuerySphere(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+#endif
     M2C_UNK IzColl_QuerySphere(s32, s32, s32);
     M2C_UNK IzRender_SetModelMtx(void *);
     extern u8 gIzIdentityMtx[48];
@@ -167,10 +231,19 @@ void HyColl_QuerySphere(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
         arg1 = gIzIdentityMtx;
     }
     IzRender_SetModelMtx(arg1);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzColl_QuerySphere(arg0 + 0x40, arg2, arg3); /* PC: the PPC returned its r3 */
+#else
     IzColl_QuerySphere(arg0 + 0x40, arg2, arg3);
+#endif
 }
 
+#ifdef TARGET_PC
+void * HyColl_QueryCapsule(s32 arg0, void *arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void HyColl_QueryCapsule(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+#endif
     M2C_UNK IzColl_QueryCapsule(s32, s32, s32);
     M2C_UNK IzRender_SetModelMtx(void *);
     extern u8 gIzIdentityMtx[48];
@@ -179,7 +252,12 @@ void HyColl_QueryCapsule(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
         arg1 = gIzIdentityMtx;
     }
     IzRender_SetModelMtx(arg1);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzColl_QueryCapsule(arg0 + 0x40, arg2, arg3); /* PC: the PPC returned its r3 */
+#else
     IzColl_QueryCapsule(arg0 + 0x40, arg2, arg3);
+#endif
 }
 
 M2C_UNK HyBase_ctor(void *arg0, s32 arg1);

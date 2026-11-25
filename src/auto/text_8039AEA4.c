@@ -61,14 +61,14 @@ void IzChunk_ApplyPof0(S8039AFEC *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
         if(type==0x40) {
             index+=value;
             slot=&words[index];
-            if(swap) { u32 v=*slot; *slot=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
+            if(swap) { u32 v=*slot; *slot=SWV_SWAP32(v, (v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000))); }
             if(*slot) *slot+=base;
         } else if(type==0x80) {
             value=(value<<8)|*p++;
             index+=value;
             size--;
             slot=&words[index];
-            if(swap) { u32 v=*slot; *slot=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
+            if(swap) { u32 v=*slot; *slot=SWV_SWAP32(v, (v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000))); }
             if(*slot) *slot+=base;
         } else if(type==0xC0) {
             value=(value<<24)|(p[0]<<16)|(p[1]<<8)|p[2];
@@ -76,7 +76,7 @@ void IzChunk_ApplyPof0(S8039AFEC *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
             size-=3;
             index+=value;
             slot=&words[index];
-            if(swap) { u32 v=*slot; *slot=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
+            if(swap) { u32 v=*slot; *slot=SWV_SWAP32(v, (v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000))); }
             if(*slot) *slot+=base;
         }
     }
@@ -96,12 +96,12 @@ void IzChunk_Relocate(S8039AFEC *arg0, s32 arg1) {
     if (!(arg0->fC & 0x100)) {
         a = arg0->f4;
         b = arg0->f8;
-        p = (S8038F81C *)(((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) + (u32) arg0
-                    + ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))));
-        if (p != NULL && IzChunk_GetMagic((s32 *) p) == 0x504F4630) {
+        p = (S8038F81C *)(SWV_SWAP32(a, ((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000)))) + (u32) arg0
+                    + SWV_SWAP32(b, ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000)))));
+        if (p != NULL && IzChunk_GetMagic((s32 *) p) == SWV_FOURCC(0x504F4630)) {
             q = (u32 *) IzChunk_GetData(p);
             c = *q;
-            IzChunk_ApplyPof0(arg0, (u8 *) (q + 1), ((c >> 24) | ((c >> 8) & 0xFF00) | ((c << 24) | ((c << 8) & 0xFF0000))) - 4, 0, arg1);
+            IzChunk_ApplyPof0(arg0, (u8 *) (q + 1), SWV_SWAP32(c, ((c >> 24) | ((c >> 8) & 0xFF00) | ((c << 24) | ((c << 8) & 0xFF0000)))) - 4, 0, arg1);
             arg0->fC |= 0x100;
         } else {
             HyReportError(2, 0x1D);
@@ -125,9 +125,9 @@ void IzChunk_RelocateTo(S8039AFEC *arg0, s64 arg1, s32 arg2) {
     if (arg0->fC & 0x100) {
         a = arg0->f4;
         b = arg0->f8;
-        p = (S8038F81C *)(((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) + (u32) arg0
-                    + ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))));
-        if (p != NULL && IzChunk_GetMagic((s32 *) p) == 0x504F4630) {
+        p = (S8038F81C *)(SWV_SWAP32(a, ((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000)))) + (u32) arg0
+                    + SWV_SWAP32(b, ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000)))));
+        if (p != NULL && IzChunk_GetMagic((s32 *) p) == SWV_FOURCC(0x504F4630)) {
             q = (s32 *) IzChunk_GetData(p);
             IzChunk_ApplyPof0(arg0, (u8 *) (q + 1), *q - 4, arg1 - (u32) arg0, arg2);
         } else {
@@ -162,6 +162,27 @@ typedef struct SakensB2_8039AEA4 { u8 p0[0xC]; u32 fC; u8 p10[0x50]; } SakensB2_
 typedef struct SakensB4_8039AEA4 { u8 p0[0x38]; u32 f38; u8 p3C[0x24]; } SakensB4_8039AEA4;
 /* IzRState_Init's buffers; their game labels (lbl_8056E020...) are linker aliases (ldscript.tpl): functions below
    that use the labels address them as separate externs */
+#ifdef TARGET_PC
+/* PC: real definitions (not common symbols) so that the labels can alias them; the PC link has no ldscript.tpl, whose
+   `lbl_8056E020 = sakens_8039B1FC_b0; ...` become the alias definitions below (sizes per symbols.txt) */
+/* in address order (0x8056E020..0x8056E9F0), as clang emits them */
+SakensB0_8039AEA4 sakens_8039B1FC_b0 = {{0}};
+u8 sakens_8039B1FC_b1[0x80] = {0};
+SakensB2_8039AEA4 sakens_8039B1FC_b2 = {{0}};
+u8 sakens_8039B1FC_b3[0x58] = {0};
+SakensB4_8039AEA4 sakens_8039B1FC_b4 = {{0}};
+u8 sakens_8039B1FC_b5[0xC0] = {0};
+u8 sakens_8039B1FC_b6[0x378] = {0};
+extern s32 lbl_8056E020[0x100] __attribute__((alias("sakens_8039B1FC_b0")));
+extern u8 lbl_8056E420[0x80] __attribute__((alias("sakens_8039B1FC_b1")));
+extern T_lbl_8056E4A0 lbl_8056E4A0 __attribute__((alias("sakens_8039B1FC_b2")));
+extern u8 lbl_8056E500[0x58] __attribute__((alias("sakens_8039B1FC_b3")));
+extern T_lbl_8056E558 lbl_8056E558 __attribute__((alias("sakens_8039B1FC_b4")));
+extern u8 lbl_8056E5B8[0xC0] __attribute__((alias("sakens_8039B1FC_b5")));
+extern u8 lbl_8056E678[0x378] __attribute__((alias("sakens_8039B1FC_b6")));
+_Static_assert(sizeof(SakensB0_8039AEA4) == 0x400 && sizeof(SakensB2_8039AEA4) == 0x60 && sizeof(SakensB4_8039AEA4) == 0x60,
+               "IzRState blocks: sizes per symbols.txt");
+#else
 u8 sakens_8039B1FC_b6[0x378];
 u8 sakens_8039B1FC_b5[0xC0];
 SakensB4_8039AEA4 sakens_8039B1FC_b4;
@@ -169,6 +190,7 @@ u8 sakens_8039B1FC_b3[0x58];
 SakensB2_8039AEA4 sakens_8039B1FC_b2;
 u8 sakens_8039B1FC_b1[0x80];
 SakensB0_8039AEA4 sakens_8039B1FC_b0;
+#endif
 
 M2C_UNK IzRState_Init(void) {
     M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
@@ -213,6 +235,9 @@ void IzRState_ClearValid(void) {
 M2C_UNK IzRState_Invalidate(M2C_UNK arg0) {
     extern s32 lbl_8056E020[];
     lbl_8056E020[0] &= ~arg0;
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void IzRState_SetValid(s32 arg0) {

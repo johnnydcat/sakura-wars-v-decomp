@@ -1,5 +1,8 @@
 /* Functions from 0x800E1BD0 to 0x800E21C8, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#ifdef TARGET_PC
+#include "revolution/gx_wgpipe.h"
+#endif
 #include "cls/SysNowLoading.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S800E1BD0: first parameter of SysNowLoading_ctor */
@@ -236,6 +239,48 @@ SysStrap_InitTexObj(tex,((s32 *)SysNowLoadingTplTable)[arg0->f28*3+2],0);
 SysStrap_SetupGX();
 GXLoadTexObj(tex,0);
 GXBegin(0x80,0,4);
+#ifdef TARGET_PC
+SWV_WGP_S16(416);
+SWV_WGP_S16(393);
+SWV_WGP_S16(0);
+alpha=arg0->f2C;
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(alpha);
+SWV_WGP_S16(0);
+SWV_WGP_S16(0);
+SWV_WGP_S16(576);
+SWV_WGP_S16(393);
+SWV_WGP_S16(0);
+alpha=arg0->f2C;
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(alpha);
+SWV_WGP_S16(640);
+SWV_WGP_S16(0);
+SWV_WGP_S16(576);
+SWV_WGP_S16(425);
+SWV_WGP_S16(0);
+alpha=arg0->f2C;
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(alpha);
+SWV_WGP_S16(640);
+SWV_WGP_S16(480);
+SWV_WGP_S16(416);
+SWV_WGP_S16(425);
+SWV_WGP_S16(0);
+alpha=arg0->f2C;
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(255);
+SWV_WGP_U8(alpha);
+SWV_WGP_S16(0);
+SWV_WGP_S16(480);
+#else
 *(volatile s16 *)0xCC008000=416;
 *(volatile s16 *)0xCC008000=393;
 *(volatile s16 *)0xCC008000=0;
@@ -276,6 +321,7 @@ alpha=arg0->f2C;
 *(volatile u8 *)0xCC008000=alpha;
 *(volatile s16 *)0xCC008000=0;
 *(volatile s16 *)0xCC008000=480;
+#endif
 }
 }
 

@@ -4,7 +4,11 @@
 #include "cpp/SlgUnit.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 #include "cls/GnuFile.h"
@@ -186,9 +190,9 @@ void MrsLipsync_load(MrsLipsync *arg0) {
  if(flags&0x80000000)break;
  if(!(flags&0x20000000)||(flags&0x40000000)) {GnkTagErrorf(arg0,base->s64,arg0->f38);goto fail;}
  hdr=(GnuFile_f48 *)((p->f48));
- if(!hdr || hdr->f0!=0x474C4950) {GnkTagErrorf(arg0,base->s80);goto fail;}
+ if(!hdr || hdr->f0!=SWV_FOURCC(0x474C4950)) {GnkTagErrorf(arg0,base->s80);goto fail;}
  q=hdr->f8;
- hdr=(GnuFile_f48 *)((u8*)hdr+(((u32)q>>24)|(((u32)q>>8)&0xFF00)|(((u32)q<<24)|(((u32)q<<8)&0xFF0000))));
+ hdr=(GnuFile_f48 *)((u8*)hdr+SWV_SWAP32((u32)q, (((u32)q>>24)|(((u32)q>>8)&0xFF00)|(((u32)q<<24)|(((u32)q<<8)&0xFF0000)))));
  sp14=hdr->f0;hdr->f0=__lwbrx(&sp14,0);
  sp10=hdr->f4;raw=__lwbrx(&sp10,0);hdr->f4=raw;
  p=(GnuFile *)((u8*)hdr+raw);
@@ -295,7 +299,7 @@ s32 MrsLipsync_OpenHandle(MrsLipsync *arg0, T_MrsLipsync_OpenHandle_arg1 *arg1, 
     s32 id;
     u32 raw;
 
-    if (arg1 == NULL || arg1->f0 != 0x474C4950) {
+    if (arg1 == NULL || arg1->f0 != SWV_FOURCC(0x474C4950)) {
         GnkErrorf(&lbl_803E7BE0);
         arg0->f0 = (s32)NULL;
         arg0->f4 = 0;
@@ -303,7 +307,7 @@ s32 MrsLipsync_OpenHandle(MrsLipsync *arg0, T_MrsLipsync_OpenHandle_arg1 *arg1, 
     }
     raw = arg1->f8;
     lo = 0;
-    base = (T_MrsLipsync_OpenHandle_base *)((u8 *) arg1 + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
+    base = (T_MrsLipsync_OpenHandle_base *)((u8 *) arg1 + SWV_SWAP32(raw, (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))));
     table = (MrsLipsyncEntry *) (((u8 *)base) + base->f4);
     hi = base->f0 - 1;
     mid = (hi + lo) / 2;

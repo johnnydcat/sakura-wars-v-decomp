@@ -88,9 +88,17 @@ s32 GnkMsIsVoicePlaying(s32);
 M2C_UNK GnkMsPauseVoice(s32, s32);
 
 static void fn_80197728(S_fn_80197728_801A27D4 *arg0) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+#endif
     arg0->f60 = 1;
+#ifdef TARGET_PC
+    SlgUnit_DeleteAbk((void *) arg0->f4C, 0x2A94);
+#else
     SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
+#endif
 }
 
 extern const char SlgSoundStrings[];
@@ -242,24 +250,41 @@ void SlgVoice_Stop(SlgVoice *arg0);
 void SlgVoice_Stop(SlgVoice *arg0) {
     M2C_UNK GnkMsStopVoice(s32);
     s32 temp;
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+    struct { u32 rest : 28; u32 bit3 : 1; u32 pad : 2; u32 hi : 1; } flags;
+#else
     struct { u32 hi : 1; u32 pad : 2; u32 bit3 : 1; u32 rest : 28; } flags;
+#endif
 
     temp = arg0->f144;
     if (temp != -1) {
         GnkMsStopVoice(temp);
     }
     arg0->f144 = -1;
+#ifdef TARGET_PC
+    arg0->f34 = 0;
+    arg0->f4 &= ~0x90000000; /* PC: the big-endian bit-fields 'hi' (bit 31) and 'bit3' (bit 28) */
+#else
     *(u32 *) &flags = arg0->f4;
     flags.bit3 = 0;
     flags.hi = 0;
     arg0->f34 = 0;
     arg0->f4 = *(u32 *) &flags;
+#endif
 }
 
+#ifdef TARGET_PC
+void *SlgVoiceMan_ctor(SlgVoiceMan *arg0, s32 arg1) { /* PC: r4 (owner) forwarded to GnkTask_ctor2 */
+#else
 void *SlgVoiceMan_ctor(SlgVoiceMan *arg0) {
+#endif
     M2C_UNK GnkTask_ctor2(void *, s32);
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1);
+#else
     ((M2C_UNK (*)(void *))GnkTask_ctor2)(arg0);
+#endif
     arg0->f10 = SlgVoiceMan_vtbl;
     arg0->f34 = 0;
     arg0->f38 = 0;

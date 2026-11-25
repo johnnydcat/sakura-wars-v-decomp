@@ -22,7 +22,11 @@ void SlgThinkBase_Phase4(void);
 void SlgThinkBase_Phase3(void);
 void SlgThinkBase_Phase2(void);
 M2C_UNK SlgThinkBase_dtor(IzBase *, s32);
+#ifdef TARGET_PC
+void SlgThinkBase_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgThinkBase_dtor_thunk(s32 arg0);
+#endif
 extern void SlgMsgNode_BroadcastMessage();
 void *SlgThinkBase_vtbl[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkBase_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkBase_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgThinkBase_Phase2, (void *)SlgThinkBase_Phase3, (void *)SlgThinkBase_Phase4, (void *)0x00000000 };
 
@@ -94,8 +98,20 @@ M2C_UNK SlgThinkBase_dtor(IzBase *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+#ifdef TARGET_PC
+void SlgThinkBase_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgThinkBase_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgThinkBase_dtor(IzBase *, s32);
+#else
     M2C_UNK SlgThinkBase_dtor();
+#endif
+#ifdef TARGET_PC
+    SlgThinkBase_dtor((IzBase *)(arg0 - 0x14), arg1); /* PC: r4 passed through */
+#else
     SlgThinkBase_dtor(arg0 - 0x14);
+#endif
 }
 

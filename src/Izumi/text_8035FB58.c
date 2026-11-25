@@ -46,24 +46,47 @@ typedef struct PerfInfo8035 { u64 f0; u8 p8[0x14]; s32 f1C; } PerfInfo8035;
 
 typedef struct ColorVertex { f32 x, y, z; s32 color; } ColorVertex;
 
+#ifdef TARGET_PC
+extern volatile u32 __IPCRegs[8]; /* PC: Hollywood IPC registers, emulated by the platform layer */
+#else
 volatile u32 __IPCRegs[8] : 0xCD000000;
+#endif
 
 #pragma cplusplus on
 struct ObjBase {
     u8 pad[0x10];
 };
 struct DelObj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj();
+#endif
 };
 struct Slot3Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Slot3Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Slot3Obj, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_Slot3Obj, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Slot3Obj, 0x10, void (*)(void *))((void *)this); }
+    void slot3() { return SWV_VFN(swv_vt_Slot3Obj, 0x14, void (*)(void *))((void *)this); }
+#else
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
     virtual void slot3();
+#endif
 };
 struct Slot1Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Slot1Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Slot1Obj, 0x8, void (*)(void *))((void *)this); }
+    void slot1(s32 a0) { return SWV_VFN(swv_vt_Slot1Obj, 0xC, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void slot0();
     virtual void slot1(s32);
+#endif
 };
 
 extern "C" s32 HyPerfMeter_DrawAll(HyPerfMeter *);
@@ -137,7 +160,7 @@ extern "C" s32 HyPerfMeter_Create(s32 arg0) {
     gHyPerfMeterScreen = p;
     if (p == NULL) {
         if (gHyPerfMeter != NULL) {
-            delete (DelObj *) gHyPerfMeter;
+            SWV_VDELETE((DelObj *) gHyPerfMeter);
             gHyPerfMeter = (HyPerfMeter *)NULL;
         }
         return 0;
@@ -150,7 +173,7 @@ extern "C" s32 HyPerfMeter_Destroy(void) {
     extern void *gHyPerfMeterScreen;
 
     if (gHyPerfMeter != 0) {
-        delete (DelObj *)gHyPerfMeter;
+        SWV_VDELETE((DelObj *)gHyPerfMeter);
         gHyPerfMeter = 0;
     }
     if (gHyPerfMeterScreen != 0) {
@@ -234,15 +257,19 @@ void HyPerfMeter_Enable(void) {
 }
 
 s32 HyPerfMeter_PrimCallback(S8035FE1C *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 HyEnv_ApplyPrimAttr(void *, void *);
+#else
     M2C_UNK HyEnv_ApplyPrimAttr();
+#endif
     M2C_UNK HyPrimList_Draw(void *, void *);
     S8039290C *temp_r31;
 
-    temp_r31 = *arg0->f8;
+    temp_r31 = PC_CAST(S8039290C *) *arg0->f8;
     if (temp_r31 == NULL) {
         return 0;
     }
-    HyEnv_ApplyPrimAttr(arg1, temp_r31->f48);
+    HyEnv_ApplyPrimAttr(PC_CAST(void *)arg1, PC_CAST(void *)temp_r31->f48);
     HyPrimList_Draw(temp_r31, arg0->fC->f30);
     return 1;
 }
@@ -277,14 +304,18 @@ s32 HyPerfMeter_NewPrim(s32 *arg0, S8039289C **arg1) {
 }
 
 void *HyPerfMeter_ctor(HyPerfMeter *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK HyEnv_ctor(Obj80362 *, s32);
+#else
     M2C_UNK HyEnv_ctor();
+#endif
     void HyPerfMeter_ResetTimer(HyPerfMeter *);
     void HyPerfMeter_CalcScale(HyPerfMeter *);
     void HyPerfMeter_SetLayout(HyPerfMeter *, s32);
     s32 HySystem_GetFrameInterval(void);
     extern void *HyPerfMeter_vtbl[6];
 
-    HyEnv_ctor(arg0, 0x40);
+    HyEnv_ctor(PC_CAST(Obj80362 *)arg0, 0x40);
     arg0->f10 = ((u8 *)HyPerfMeter_vtbl);
     arg0->f1F8 = 1;
     arg0->f208 = 0;
@@ -305,11 +336,15 @@ void *HyPerfMeter_ctor(HyPerfMeter *arg0, s32 arg1) {
 }
 
 void *HyPerfMeter_dtor(void *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK HyEnv_dtor(Obj80362 *, s32);
+#else
     M2C_UNK HyEnv_dtor();
+#endif
     M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
-        HyEnv_dtor(arg0, 0);
+        HyEnv_dtor(PC_CAST(Obj80362 *)arg0, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
         }
@@ -326,10 +361,18 @@ s32 HyPerfMeter_Reset(HyPerfMeter *arg0) {
 }
 
 s32 HyPerfMeter_DrawAll(HyPerfMeter *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK HyPerfMeter_DrawScale(HyPerfMeter *);
+#else
     M2C_UNK HyPerfMeter_DrawScale();
+#endif
     s32 HyPerfMeter_DrawBar(HyPerfMeter *, M2C_UNK, M2C_UNK);
     if ((s32) arg0->f1F8 != 0) {
+#ifdef TARGET_PC
+        HyPerfMeter_DrawScale(arg0);
+#else
         HyPerfMeter_DrawScale();
+#endif
         arg0->f230 = HyPerfMeter_DrawBar(arg0, 0xFF0000FF, 0);
         HyPerfMeter_DrawBar(arg0, 0xFF00FFFF, 1);
     }
@@ -358,8 +401,12 @@ void HyPerfMeter_CalcScale(HyPerfMeter *arg0) {
     temp_f30 = IzItoF(arg0->f224);
     temp_f31 = IzItoF(arg0->f20C);
     temp_f30_2 = HySystem_GetFrameRate() / temp_f30;
+#ifdef TARGET_PC
+    arg0->f22C = (f32) ((f32) IzGetTimerClock() / (temp_f31 * temp_f30_2));
+#else
     IzGetTimerClock();
     arg0->f22C = (f32) (__cvt_ull_flt() / (temp_f31 * temp_f30_2));
+#endif
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
@@ -383,9 +430,17 @@ else if(arg0->f1F4&12)arg0->f218=arg0->f20C/2;
 }
 #pragma global_optimizer reset
 
+#ifdef TARGET_PC
+u32 HyPerfMeter_GetElapsed(HyPerfMeter *arg0, s32 arg1) { /* PC: really returns IzFtoU's u32 in r3 */
+#else
 f32 HyPerfMeter_GetElapsed(HyPerfMeter *arg0, s32 arg1) {
+#endif
     PerfInfo8035 *HySystem_GetPerfInfo(void);
+#ifdef TARGET_PC
+    u32 IzFtoU(f64);
+#else
     f32 IzFtoU(f32);
+#endif
     f32 IzUtoF(u32);
     u64 IzGetTimerClock(void);
     u64 IzGetTime(void);

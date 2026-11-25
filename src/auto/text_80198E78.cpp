@@ -92,7 +92,12 @@ struct ObjBase4 {
 };
 
 struct DelObj4 : ObjBase4 {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 void *SlgUnits_FindByCharId(void *, s32, s32);
@@ -137,7 +142,11 @@ void *SlgUnitStateProtect_vtbl[22] = {
     &SlgUnitStateBase_CanChangeState, &SlgUnitStateProtect_Procedure
 };  /* 0x80405C78 size 0x58 */
 
+#ifdef TARGET_PC
+void *SlgUnitStateProtect_ctor(SlgUnitStateProtect *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4){ /* PC: ctor args forwarded to SlgUnitStateBase_ctor */
+#else
 void *SlgUnitStateProtect_ctor(SlgUnitStateProtect *arg0){
+#endif
 M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);M2C_UNK ScrReadFlag(void*,s32,s32);M2C_UNK ScrWriteFlag(s32,s32,void*);
 M2C_UNK IzFree(void*,s32);
 void *GnkNew(s32);s32 AbkNew(s32);
@@ -147,7 +156,11 @@ void SlgUnit_PauseAbk(void*,s32);
 extern s32 lbl_8056FF6C;
 Variant a,b;
 s32 value,key; T_fn_80198E78_released *released; SlgFreeCursorUnit *actor; u32 id; SlgFreeCursorUnit *obj; void *resource; void *part; void *q; void *p;
+#ifdef TARGET_PC
+SlgUnitStateBase_ctor(arg0, (s32)arg1, arg2, arg3, arg4);
+#else
 ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
+#endif
 arg0->f10=SlgUnitStateProtect_vtbl;arg0->f34.f0=&SlgUnitStateProtect_vtbl[14];
 arg0->f0 = 0x434B5441;arg0->f68 = 0;
 value=gSlgFlag->f288;
@@ -194,13 +207,13 @@ void SlgUnitStateProtect_Kill(SlgUnitStateProtect *arg0) {
     GnuMdlInfo_DetachData(arg0->f4C->f21C, 4);
     owned = (GnkTaskV *)arg0->f4C->f228;
     if (owned != NULL) {
-        delete owned;
-        arg0->f4C->f228 = (s32)NULL;
+        SWV_VDELETE(owned);
+        arg0->f4C->f228 = PC_CAST(void *) (s32)NULL;
     }
     owned4 = (DelObj4 *)arg0->f4C->f234;
     if (owned4 != NULL) {
-        delete owned4;
-        arg0->f4C->f234 = (s32)NULL;
+        SWV_VDELETE(owned4);
+        arg0->f4C->f234 = PC_CAST(void *) (s32)NULL;
     }
     fn_801BD2D4(arg0->f4C);
     ((void (*)(void *)) SlgUnitStateBase_Kill)(arg0);

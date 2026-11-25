@@ -54,7 +54,7 @@ extern T_lbl_805709A0 *gHyCurrentEnv;
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -149,7 +149,11 @@ void *AbkAction617_dtor(AbkAction617 *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction617_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction617_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction617_ctor(AbkAction617 *, void *, M2C_UNK, M2C_UNK);
     AbkAction617 *ptr;
 
@@ -157,6 +161,9 @@ void AbkAction617_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction617_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction617_GetType(void) {
@@ -266,7 +273,7 @@ void AbkAction617_DrawPost(AbkAction617 *arg0) {
         return;
     }
     raw = **(u32 **)arg0->f2C;
-    size = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    size = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     HyObject_DrawEx(arg0->f34, arg0->f30, size);
 }
 
@@ -307,7 +314,11 @@ void *AbkAction614_dtor(AbkAction614 *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction614_Create(void *arg0, M2C_UNK arg1,T_fn_80032A50_arg2 *arg2) {
+#else
 void AbkAction614_Create(void *arg0, M2C_UNK arg1,T_fn_80032A50_arg2 *arg2) {
+#endif
     M2C_UNK AbkAction614_ctor(AbkAction614 *, void *, M2C_UNK, T_fn_80032A50_arg2 *);
     AbkAction614 *ptr;
 
@@ -315,6 +326,9 @@ void AbkAction614_Create(void *arg0, M2C_UNK arg1,T_fn_80032A50_arg2 *arg2) {
     if (ptr != NULL) {
         AbkAction614_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction614_GetType(void) {

@@ -6,7 +6,11 @@
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T80074BE0_p: object behind PushFloatArg80074BE0:list, PushIntArg80074BE0:list, PushIntArg80074BE0:q, MrsBlur_SaveHsl:p (inferred from its accesses, s51) */

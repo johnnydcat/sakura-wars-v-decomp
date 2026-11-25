@@ -7,7 +7,11 @@
 #include "cls/GnuParts.h"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T_MrsDebugGamma_ResetEntry_arg0: first parameter of MrsDebugGamma_ResetEntry */
@@ -122,35 +126,103 @@ typedef struct Unk80065930 {
     Unk80065930Pair unk4;
 } Unk80065930;
 
-struct DelObj0 { virtual ~DelObj0(); };
+struct DelObj0 { 
+#ifdef TARGET_PC
+    void *swv_vt_DelObj0; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj0, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
+    virtual ~DelObj0();
+#endif
+     };
 
 M2C_UNK GnkDebugMenuBase_dtor(void *, s32);
 extern void *MrsDebugGamma_vtbl[];
 
 struct VTask {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VTask; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VTask, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VTask, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VTask, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_VTask, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_VTask, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VTask, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_VTask, 0x20, void (*)(void *))((void *)this); }
+    void v07() { return SWV_VFN(swv_vt_VTask, 0x24, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_VTask, 0x28, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_VTask, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_VTask, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_VTask, 0x34, void (*)(void *))((void *)this); }
+    void v12() { return SWV_VFN(swv_vt_VTask, 0x38, void (*)(void *))((void *)this); }
+    void v13() { return SWV_VFN(swv_vt_VTask, 0x3C, void (*)(void *))((void *)this); }
+    void v14(void *a0) { return SWV_VFN(swv_vt_VTask, 0x40, void (*)(void *, void *))((void *)this, a0); }
+    void v15() { return SWV_VFN(swv_vt_VTask, 0x44, void (*)(void *))((void *)this); }
+    void v16() { return SWV_VFN(swv_vt_VTask, 0x48, void (*)(void *))((void *)this); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(void *); virtual void v15();
     virtual void v16();
+#endif
 };
 
 struct VAt10_8006CD08 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VAt10_8006CD08; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VAt10_8006CD08, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VAt10_8006CD08, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VAt10_8006CD08, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_VAt10_8006CD08, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_VAt10_8006CD08, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VAt10_8006CD08, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_VAt10_8006CD08, 0x20, void (*)(void *))((void *)this); }
+    void v07() { return SWV_VFN(swv_vt_VAt10_8006CD08, 0x24, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_VAt10_8006CD08, 0x28, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_VAt10_8006CD08, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_VAt10_8006CD08, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_VAt10_8006CD08, 0x34, void (*)(void *))((void *)this); }
+    void v12() { return SWV_VFN(swv_vt_VAt10_8006CD08, 0x38, void (*)(void *))((void *)this); }
+    void v13() { return SWV_VFN(swv_vt_VAt10_8006CD08, 0x3C, void (*)(void *))((void *)this); }
+    void v16(void *a0) { return SWV_VFN(swv_vt_VAt10_8006CD08, 0x40, void (*)(void *, void *))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v16(void *);
+#endif
 };
 
 struct VValue {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VValue; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VValue, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VValue, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VValue, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_VValue, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_VValue, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VValue, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_VValue, 0x20, void (*)(void *))((void *)this); }
+    void v07() { return SWV_VFN(swv_vt_VValue, 0x24, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_VValue, 0x28, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_VValue, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_VValue, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_VValue, 0x34, void (*)(void *))((void *)this); }
+    void v12() { return SWV_VFN(swv_vt_VValue, 0x38, void (*)(void *))((void *)this); }
+    u64 v13() { return SWV_VFN(swv_vt_VValue, 0x3C, u64 (*)(void *))((void *)this); }
+    void v14(void *a0) { return SWV_VFN(swv_vt_VValue, 0x40, void (*)(void *, void *))((void *)this, a0); }
+    void v15() { return SWV_VFN(swv_vt_VValue, 0x44, void (*)(void *))((void *)this); }
+    void v16(void *a0) { return SWV_VFN(swv_vt_VValue, 0x48, void (*)(void *, void *))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual u64 v13();
     virtual void v14(void *); virtual void v15(); virtual void v16(void *);
+#endif
 };
 
 void GnkDebugMenu_Phase2Pre(void *);
@@ -463,9 +535,9 @@ DelObj0 *p;
 if(arg0) {
 p=((DelObj0*)arg0->f11C);
 arg0->f10=MrsDebugGamma_vtbl;
-if(p) {delete p;arg0->f11C=0;}
+if(p) {SWV_VDELETE(p);arg0->f11C=0;}
 p=((DelObj0*)arg0->f120);
-if(p) {delete p;arg0->f120=0;}
+if(p) {SWV_VDELETE(p);arg0->f120=0;}
 if(arg0) GnkDebugMenuBase_dtor(arg0,0);
 if(arg1>0) GnkTask_Delete(arg0);
 }
@@ -556,7 +628,11 @@ o=((VValue*)arg0->f110);e7.value_f=1.0f;e7.type=2;o->v14(&e7);
 MrsScene_SetPalette((void*)handle,&params2);
 break;
 case 9:
+#ifdef TARGET_PC
+((void (*)(void *, s32, M2C_UNK))MrsDebugGamma_ResetEntry)(arg0, arg0->f124, 0); /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
 ((void (*)(void *, s32))MrsDebugGamma_ResetEntry)(arg0, arg0->f124);
+#endif
 break;
 }
 }
@@ -1214,34 +1290,34 @@ IzPadClient *pad=arg0->f38->f28;
 if(!pad) return;
 switch((u8)IzPadClient_GetDeviceType(pad)) {
 case 0:
-if(pad->f48_w[1]&0x200) {
+if(pad->f48_w[SWV_W64LO]&0x200) {
  {f32 base=obj->fAC;obj->fAC=(s32)(base+(s16)IzPadClient_GetAxis(pad,1)/48.0f);}obj->fF0|=0x80000000;
  {f32 base=obj->fB0;obj->fB0=(s32)(base-(s16)IzPadClient_GetAxis(pad,0)/48.0f);}obj->fF0|=0x80000000;
  }else {
  {f32 base=obj->f9C;obj->f9C=base+(s16)IzPadClient_GetAxis(pad,1)/48.0f;}obj->fF0|=0x80000000;
  {f32 base=obj->fA0;obj->fA0=(s32)(base-(s16)IzPadClient_GetAxis(pad,0)/48.0f);}obj->fF0|=0x80000000;
  }
-if(pad->f48_w[1]&0x10000) {obj->fD4+=128;obj->fF0|=0x80000000;}if(pad->f48_w[1]&0x20000) {obj->fD4-=128;obj->fF0|=0x80000000;}break;case 1:
-if(pad->f48_w[1]&0x200) {
+if(pad->f48_w[SWV_W64LO]&0x10000) {obj->fD4+=128;obj->fF0|=0x80000000;}if(pad->f48_w[SWV_W64LO]&0x20000) {obj->fD4-=128;obj->fF0|=0x80000000;}break;case 1:
+if(pad->f48_w[SWV_W64LO]&0x200) {
  {f32 base=obj->fAC;obj->fAC=(s32)(base+(s16)IzPadClient_GetAxis(pad,1)/48.0f);}obj->fF0|=0x80000000;
  {f32 base=obj->fB0;obj->fB0=(s32)(base-(s16)IzPadClient_GetAxis(pad,0)/48.0f);}obj->fF0|=0x80000000;
  }else {
  {f32 base=obj->f9C;obj->f9C=base+(s16)IzPadClient_GetAxis(pad,1)/48.0f;}obj->fF0|=0x80000000;
  {f32 base=obj->fA0;obj->fA0=(s32)(base-(s16)IzPadClient_GetAxis(pad,0)/48.0f);}obj->fF0|=0x80000000;
  }
-if((pad->f48_w[1]&0x200)&&(pad->f50_w[1]&0x40)) {{f32 base=obj->fBC;obj->fBC=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,1),0.015625f);}obj->fF0|=0x80000000;
+if((pad->f48_w[SWV_W64LO]&0x200)&&(pad->f50_w[SWV_W64LO]&0x40)) {{f32 base=obj->fBC;obj->fBC=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,1),0.015625f);}obj->fF0|=0x80000000;
 {f32 base=obj->fC0;obj->fC0=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,0),0.015625f);}obj->fF0|=0x80000000;}else {{f32 base=obj->fBC;obj->fBC=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,1),0.015625f);}obj->fF0|=0x80000000;
-{f32 base=obj->fC0;obj->fC0=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,0),0.015625f);}obj->fF0|=0x80000000;}if(pad->f48_w[1]&0x10000) {obj->fD4+=128;obj->fF0|=0x80000000;}if(pad->f48_w[1]&0x20000) {obj->fD4-=128;obj->fF0|=0x80000000;}break;case 2:
-if(pad->f48_w[1]&0x80) {
+{f32 base=obj->fC0;obj->fC0=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,0),0.015625f);}obj->fF0|=0x80000000;}if(pad->f48_w[SWV_W64LO]&0x10000) {obj->fD4+=128;obj->fF0|=0x80000000;}if(pad->f48_w[SWV_W64LO]&0x20000) {obj->fD4-=128;obj->fF0|=0x80000000;}break;case 2:
+if(pad->f48_w[SWV_W64LO]&0x80) {
  {f32 base=obj->fAC;obj->fAC=(s32)(base+(s16)IzPadClient_GetAxis(pad,3)/48.0f);}obj->fF0|=0x80000000;
  {f32 base=obj->fB0;obj->fB0=(s32)(base-(s16)IzPadClient_GetAxis(pad,2)/48.0f);}obj->fF0|=0x80000000;
  }else {
  {f32 base=obj->f9C;obj->f9C=base+(s16)IzPadClient_GetAxis(pad,3)/48.0f;}obj->fF0|=0x80000000;
  {f32 base=obj->fA0;obj->fA0=(s32)(base-(s16)IzPadClient_GetAxis(pad,2)/48.0f);}obj->fF0|=0x80000000;
  }
-if(pad->f48_w[1]&0x80) {{f32 base=obj->fBC;obj->fBC=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,5),0.015625f);}obj->fF0|=0x80000000;
+if(pad->f48_w[SWV_W64LO]&0x80) {{f32 base=obj->fBC;obj->fBC=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,5),0.015625f);}obj->fF0|=0x80000000;
 {f32 base=obj->fC0;obj->fC0=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,4),0.015625f);}obj->fF0|=0x80000000;}else {{f32 base=obj->fBC;obj->fBC=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,5),0.015625f);}obj->fF0|=0x80000000;
-{f32 base=obj->fC0;obj->fC0=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,4),0.015625f);}obj->fF0|=0x80000000;}if(pad->f48_w[1]&0x800) {obj->fD4+=128;obj->fF0|=0x80000000;}if(pad->f48_w[1]&0x400) {obj->fD4-=128;obj->fF0|=0x80000000;}break;
+{f32 base=obj->fC0;obj->fC0=AddScaledD4F8(base,0.01f*(s16)IzPadClient_GetAxis(pad,4),0.015625f);}obj->fF0|=0x80000000;}if(pad->f48_w[SWV_W64LO]&0x800) {obj->fD4+=128;obj->fF0|=0x80000000;}if(pad->f48_w[SWV_W64LO]&0x400) {obj->fD4-=128;obj->fF0|=0x80000000;}break;
 }
 
 }

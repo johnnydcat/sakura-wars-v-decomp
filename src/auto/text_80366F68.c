@@ -59,11 +59,23 @@ struct T_fn_8036888C_info { T_fn_8036888C_info_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 
 typedef struct TexturedQuadVertex { f32 x,y,z,u,v; u32 color; } TexturedQuadVertex;
+#ifdef TARGET_PC
+void IzDbgPrint(f32, f32, const char *, ...);
+#else
 M2C_UNK IzDbgPrint(void *, ...);
+#endif
 
 #pragma cplusplus on
 
-class HashCache { public: u8 pad[16]; virtual void v0(); virtual s32 load(u32, u32, u32); };
+class HashCache { public: u8 pad[16]; 
+#ifdef TARGET_PC
+    void *swv_vt_HashCache; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_HashCache, 0x8, void (*)(void *))((void *)this); }
+    s32 load(u32 a0, u32 a1, u32 a2) { return SWV_VFN(swv_vt_HashCache, 0xC, s32 (*)(void *, u32, u32, u32))((void *)this, a0, a1, a2); }
+#else
+    virtual void v0(); virtual s32 load(u32, u32, u32);
+#endif
+     };
 static inline s32 HashCacheLoad(void *cache, u32 id, u32 key, u32 value) {
     HashCache *self = (HashCache *)cache; return self->load(id,key,value); }
 #pragma cplusplus reset
@@ -95,10 +107,29 @@ typedef struct DisplayObj {
 
 #pragma cplusplus on
 struct ObjBase { u8 pad[0x10]; };
-struct DelObj10 : ObjBase { virtual ~DelObj10(); };
+struct DelObj10 : ObjBase { 
+#ifdef TARGET_PC
+    void *swv_vt_DelObj10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj10, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
+    virtual ~DelObj10();
+#endif
+     };
 
 
 struct Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Obj, 0x8, void (*)(void *))((void *)this); }
+    s32 slot1() { return SWV_VFN(swv_vt_Obj, 0xC, s32 (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Obj, 0x10, void (*)(void *))((void *)this); }
+    void slot3() { return SWV_VFN(swv_vt_Obj, 0x14, void (*)(void *))((void *)this); }
+    void slot4(void *a0) { return SWV_VFN(swv_vt_Obj, 0x18, void (*)(void *, void *))((void *)this, a0); }
+    void slot5() { return SWV_VFN(swv_vt_Obj, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_Obj, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_Obj, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_Obj, 0x28, void (*)(void *))((void *)this); }
+#else
     virtual void slot0();
     virtual s32 slot1();
     virtual void slot2();
@@ -108,10 +139,17 @@ struct Obj : ObjBase {
     virtual void slot6();
     virtual void slot7();
     virtual void slot8();
+#endif
 };
 struct DrawObj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_DrawObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_DrawObj, 0x8, void (*)(void *))((void *)this); }
+    void draw(s32 a0) { return SWV_VFN(swv_vt_DrawObj, 0xC, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void slot0();
     virtual void draw(s32);
+#endif
 };
 
 
@@ -155,7 +193,7 @@ void HyGlyphCache_Reset(Pool66 *pool) {
     for (k = 0, j.v = 0; k < 32; k++, j.v += 8) {
         i = j.v;
         pool->bkt[k].a = pool->bkt[k].b = pool->bkt[k].c = &pool->ent[i];
-        pool->ent[i + 7].next = NULL;
+        pool->ent[i + 7].next = PC_CAST(struct Ent66 *)NULL;
     }
     pool->flag = 1;
 }
@@ -250,15 +288,15 @@ s32 HyDebugViewer_Create(s32 arg0) {
 
     obj = GnkNew(0x228);
     if (obj != NULL) {
-        obj = HyDebugViewer_ctor(obj, arg0);
+        obj = HyDebugViewer_ctor(PC_CAST(HyDebugViewer *)obj, arg0);
     }
-    gHyDebugViewer = obj;
+    gHyDebugViewer = PC_CAST(HyDebugViewer *)obj;
     if (gHyDebugViewerScreen == NULL) {
         obj = GnkNew(0x88);
         if (obj != NULL) {
             obj = HyScreen_ctor(obj);
         }
-        gHyDebugViewerScreen = obj;
+        gHyDebugViewerScreen = PC_CAST(struct Obj *)obj;
     }
     if (gHyDebugViewer == NULL) {
         return 0;
@@ -272,7 +310,7 @@ extern "C" void HyDebugViewer_Destroy(void) {
     extern Obj *gHyDebugViewerScreen;
 
     if (gHyDebugViewer != NULL) {
-        delete (DelObj10 *)gHyDebugViewer;
+        SWV_VDELETE((DelObj10 *)gHyDebugViewer);
         gHyDebugViewer = 0;
     }
     if (gHyDebugViewerScreen != 0) {
@@ -545,7 +583,7 @@ void *HyDebugViewer_ctor(HyDebugViewer *arg0, s32 arg1) {
     arg0->f224 = 3;
     arg0->f218 = 1.0f;
     if (!(arg0->f4 & 0x40000000)) {
-        arg0->f1F4 = (void *)arg1;
+        arg0->f1F4 = PC_CAST(struct IzPadClient *)(void *)arg1;
     }
     return arg0;
 }
@@ -569,7 +607,11 @@ s32 HyDebugViewer_GetTextureInfo(void *arg0, s32 *arg1, s32 arg2) {
     s32 IzTexInfo_GetWidth(void *);
     s32 IzTexInfo_GetHeight(void *);
     s32 HyTexUnit_GetSize(void *);
+#ifdef TARGET_PC
+    s32 HyTexUnit_GetFormat(const s32 *);
+#else
     s32 HyTexUnit_GetFormat();
+#endif
     DisplayObj *obj;
 
     arg1[1] = arg2;
@@ -583,7 +625,7 @@ s32 HyDebugViewer_GetTextureInfo(void *arg0, s32 *arg1, s32 arg2) {
     arg1[3] = IzTexInfo_GetWidth(obj->unk68);
     arg1[4] = IzTexInfo_GetHeight(obj->unk68);
     arg1[5] = HyTexUnit_GetSize(obj);
-    arg1[6] = HyTexUnit_GetFormat(obj);
+    arg1[6] = HyTexUnit_GetFormat(PC_CAST(const s32 *)obj);
     arg1[7] = 0;
     return 1;
 }
@@ -643,35 +685,87 @@ s32 indent;
 s32 xpos;
 rect[0]=x; rect[1]=y; rect[2]=width; rect[3]=height;
 indent=arg0->f204*3;
+#ifdef TARGET_PC
+IzDbgPrint((f32)x, (f32)y, "[ Key ]"); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("[ Key ]",(f32)x,(f32)y);
+#endif
 xpos=x+indent;
 y+=arg0->f204;
+#ifdef TARGET_PC
+IzDbgPrint((f32)xpos, (f32)y, "On / Off  : L1 + L2"); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("On / Off  : L1 + L2",(f32)xpos,(f32)y);
+#endif
 y+=arg0->f204;
+#ifdef TARGET_PC
+IzDbgPrint((f32)xpos, (f32)y, "Prev Page : L1 + R1"); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("Prev Page : L1 + R1",(f32)xpos,(f32)y);
+#endif
 y+=arg0->f204;
+#ifdef TARGET_PC
+IzDbgPrint((f32)xpos, (f32)y, "Next Page : L1 + R2"); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("Next Page : L1 + R2",(f32)xpos,(f32)y);
+#endif
 y+=arg0->f204;
+#ifdef TARGET_PC
+IzDbgPrint((f32)xpos, (f32)y, "Move      : L1 + U,D,L,R"); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("Move      : L1 + U,D,L,R",(f32)xpos,(f32)y);
+#endif
 y+=arg0->f204;
+#ifdef TARGET_PC
+IzDbgPrint((f32)xpos, (f32)y, "Scale     : L1 + X,Y"); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("Scale     : L1 + X,Y",(f32)xpos,(f32)y);
+#endif
 y+=arg0->f204;
+#ifdef TARGET_PC
+IzDbgPrint((f32)xpos, (f32)y, "Reset     : L1 + A"); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("Reset     : L1 + A",(f32)xpos,(f32)y);
+#endif
 y+=arg0->f204;
+#ifdef TARGET_PC
+IzDbgPrint((f32)xpos, (f32)y, "Prev Tex  : R1"); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("Prev Tex  : R1",(f32)xpos,(f32)y);
+#endif
 y+=arg0->f204;
+#ifdef TARGET_PC
+IzDbgPrint((f32)xpos, (f32)y, "Next Tex  : R2"); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("Next Tex  : R2",(f32)xpos,(f32)y);
+#endif
 y+=arg0->f204;
+#ifdef TARGET_PC
+IzDbgPrint((f32)xpos, (f32)y, "Trans     : A"); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("Trans     : A",(f32)xpos,(f32)y);
+#endif
 y+=arg0->f204;
+#ifdef TARGET_PC
+IzDbgPrint((f32)xpos, (f32)y, "Filter & Blend : B"); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("Filter & Blend : B",(f32)xpos,(f32)y);
+#endif
 y+=arg0->f204;
+#ifdef TARGET_PC
+IzDbgPrint((f32)xpos, (f32)y, "Texture Scale  : X,Y"); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("Texture Scale  : X,Y",(f32)xpos,(f32)y);
+#endif
 }
 
 void HyDebugViewer_DrawPerformancePage(HyDebugViewer *arg0, s32 x, s32 y, s32 *rect) {
 void *HySystem_GetPerfInfo(void);
+#ifdef TARGET_PC
+void IzDbgPrint(f32, f32, const char *, ...);
+#else
 M2C_UNK IzDbgPrint(void *, ...);
+#endif
 extern u32 gHyDebugViewerInfoUs;
 s32 h = arg0->f204;
 s32 width = h*24;
@@ -679,20 +773,40 @@ s32 height = h*4;
 s32 indent, offset;
 T_fn_80368424_info *info;
 rect[0]=x; rect[1]=y; rect[2]=width; rect[3]=height;
-info=(void *)HySystem_GetPerfInfo();
+info=PC_CAST(T_fn_80368424_info *)(void *)HySystem_GetPerfInfo();
 offset=arg0->f204*4;
+#ifdef TARGET_PC
+IzDbgPrint((f32)x, (f32)y, "[ Performance ]"); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("[ Performance ]",(f32)x,(f32)y);
+#endif
 indent=x+offset;
 y+=arg0->f204;
+#ifdef TARGET_PC
+IzDbgPrint((f32)indent, (f32)y, "INFO   : %6d [us]",gHyDebugViewerInfoUs); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("INFO   : %6d [us]",(f32)indent,(f32)y,gHyDebugViewerInfoUs);
+#endif
 y+=arg0->f204;
+#ifdef TARGET_PC
+IzDbgPrint((f32)indent, (f32)y, "CPU    : %6d [us]",info->f0); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("CPU    : %6d [us]",(f32)indent,(f32)y,info->f0);
+#endif
 y+=arg0->f204;
+#ifdef TARGET_PC
+IzDbgPrint((f32)indent, (f32)y, "RENDER : %6d [us]",info->f18); /* PC: real order is (x, y, fmt, ...) */
+#else
 IzDbgPrint("RENDER : %6d [us]",(f32)indent,(f32)y,info->f18);
+#endif
 }
 void HyDebugViewer_DrawDrawBufferPage(HyDebugViewer *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     void *HySystem_GetPerfInfo(void);
+#ifdef TARGET_PC
+    void IzDbgPrint(f32, f32, const char *, ...);
+#else
     M2C_UNK IzDbgPrint(void *, ...);
+#endif
     s32 scale;
 
     scale = arg0->f204;
@@ -701,12 +815,20 @@ void HyDebugViewer_DrawDrawBufferPage(HyDebugViewer *arg0, s32 arg1, s32 arg2, s
     arg3[2] = scale * 0x2F;
     arg3[3] = scale * 6;
     HySystem_GetPerfInfo();
+#ifdef TARGET_PC
+    IzDbgPrint((f32)arg1, (f32)arg2, "[ Draw Buffer ]  Current     Peak      Max"); /* PC: real order is (x, y, fmt, ...) */
+#else
     IzDbgPrint("[ Draw Buffer ]  Current     Peak      Max", (f32)arg1, (f32)arg2);
+#endif
 }
 
 void HyDebugViewer_DrawTextureManagePage(HyDebugViewer *arg0, s32 x, s32 y, s32 *rect) {
     void *HySystem_GetPerfInfo(void);
+#ifdef TARGET_PC
+    void IzDbgPrint(f32, f32, const char *, ...);
+#else
     M2C_UNK IzDbgPrint(void *, ...);
+#endif
     s32 h;
     int x2;
     T_fn_80368624_info *info;
@@ -716,25 +838,57 @@ void HyDebugViewer_DrawTextureManagePage(HyDebugViewer *arg0, s32 x, s32 y, s32 
     rect[1] = y;
     rect[2] = h * 25;
     rect[3] = h * 8;
-    info = HySystem_GetPerfInfo();
+    info = PC_CAST(T_fn_80368624_info *)HySystem_GetPerfInfo();
     h = arg0->f204;
     x2 = h * 4;
+#ifdef TARGET_PC
+    IzDbgPrint((f32)x, (f32)y, "[   Texture Manage  ]", h); /* PC: real order is (x, y, fmt, ...) */
+#else
     IzDbgPrint("[   Texture Manage  ]", (f32)x, (f32)y, h);
+#endif
     x2 = x + x2;
     y += arg0->f204;
+#ifdef TARGET_PC
+    IzDbgPrint((f32)x2, (f32)y, "FreeMax   : %9d", info->f84); /* PC: real order is (x, y, fmt, ...) */
+#else
     IzDbgPrint("FreeMax   : %9d", (f32)x2, (f32)y, info->f84);
+#endif
     y += arg0->f204;
+#ifdef TARGET_PC
+    IzDbgPrint((f32)x2, (f32)y, "FreeTotal : %9d", info->f80); /* PC: real order is (x, y, fmt, ...) */
+#else
     IzDbgPrint("FreeTotal : %9d", (f32)x2, (f32)y, info->f80);
+#endif
     y += arg0->f204;
+#ifdef TARGET_PC
+    IzDbgPrint((f32)x2, (f32)y, "FreeMAX   : %9d", info->f7C); /* PC: real order is (x, y, fmt, ...) */
+#else
     IzDbgPrint("FreeMAX   : %9d", (f32)x2, (f32)y, info->f7C);
+#endif
     y += arg0->f204;
+#ifdef TARGET_PC
+    IzDbgPrint((f32)x, (f32)y, "Texture count : %9d", info->f88); /* PC: real order is (x, y, fmt, ...) */
+#else
     IzDbgPrint("Texture count : %9d", (f32)x, (f32)y, info->f88);
+#endif
     y += arg0->f204;
+#ifdef TARGET_PC
+    IzDbgPrint((f32)x, (f32)y, "Auto Reload   : %9s", info->f94 ? "Enable" : "Disable"); /* PC: real order is (x, y, fmt, ...) */
+#else
     IzDbgPrint("Auto Reload   : %9s", (f32)x, (f32)y, info->f94 ? "Enable" : "Disable");
+#endif
     y += arg0->f204;
+#ifdef TARGET_PC
+    IzDbgPrint((f32)x, (f32)y, "LoadCount/Frm : %9d", info->f8C); /* PC: real order is (x, y, fmt, ...) */
+#else
     IzDbgPrint("LoadCount/Frm : %9d", (f32)x, (f32)y, info->f8C);
+#endif
     y += arg0->f204;
+#ifdef TARGET_PC
+    IzDbgPrint((f32)x, (f32)y, "LoadSize/Frm  : %9d", info->f90); /* PC: real order is (x, y, fmt, ...) */
+#else
     IzDbgPrint("LoadSize/Frm  : %9d", (f32)x, (f32)y, info->f90);
+#endif
 }
 
 void HyDebugViewer_DrawTextureInfoPage(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
@@ -743,7 +897,11 @@ void HyDebugViewer_DrawTextureInfoPage(void *arg0, s32 arg1, s32 arg2, s32 *arg3
     static s32 lbl_805709D4;
     static s32 lbl_805709D8;
     s32 HyTexSystem_GetUnitCount(void);
+#ifdef TARGET_PC
+    void HyDebugViewer_DrawTexture(HyDebugViewer *, s32, s32, s32, s32, T_fn_8036888C_info *);
+#else
     void HyDebugViewer_DrawTexture();
+#endif
     u32 info[10];
     s32 count;
     s32 cx;
@@ -751,7 +909,7 @@ void HyDebugViewer_DrawTextureInfoPage(void *arg0, s32 arg1, s32 arg2, s32 *arg3
     s32 v;
     f32 f;
     s32 reset;
-    HyDebugViewer *self = arg0;
+    HyDebugViewer *self = PC_CAST(HyDebugViewer *)arg0;
 #define PRINT ((void (*)(f32, f32, const char *, ...))IzDbgPrint)
 
     count = self->f204;
@@ -867,7 +1025,7 @@ void HyDebugViewer_DrawTextureInfoPage(void *arg0, s32 arg1, s32 arg2, s32 *arg3
         PRINT((f32) arg1, (f32) arg2, "[ Other Info ]");
         arg2 += self->f204;
         PRINT((f32) cx, (f32) arg2, "Resident : %-14s", HyDebugViewer_ResidentName(info[8]));
-        HyDebugViewer_DrawTexture(arg0, arg3[0] + arg3[2] + 0xA, arg3[1], lbl_805709D4, lbl_805709D8, info);
+        HyDebugViewer_DrawTexture(PC_CAST(HyDebugViewer *)arg0, arg3[0] + arg3[2] + 0xA, arg3[1], lbl_805709D4, lbl_805709D8, PC_CAST(T_fn_8036888C_info *)info);
     }
 #undef PRINT
 }
@@ -935,7 +1093,11 @@ s32 HyDebugViewer_Draw(HyDebugViewer *arg0) {
     void HyDebugViewer_DrawKeyPage(HyDebugViewer *, s32, s32, s32 *);
     void HyDebugViewer_DrawTextureManagePage(HyDebugViewer *, s32, s32, s32 *);
     void HyDebugViewer_DrawTextureInfoPage(void *, s32, s32, s32 *);
+#ifdef TARGET_PC
+    void IzDbgPrint(f32, f32, const char *, ...);
+#else
     M2C_UNK IzDbgPrint(void *, ...);
+#endif
     extern s32 gHyCurrentEnv;
     extern struct Obj *gHyDebugViewerScreen;
     s32 rect[4];
@@ -946,7 +1108,7 @@ s32 HyDebugViewer_Draw(HyDebugViewer *arg0) {
     s32 top;
 
     if (((u32)arg0->f4) & 0x40000000) return 0;
-    if (arg0->f1F4->f48_w[1] & 0x440) {
+    if (arg0->f1F4->f48_w[SWV_W64LO] & 0x440) {
         arg0->f1F8 = arg0->f1F8 == 0;
     }
     if (arg0->f1F8 != 0) {
@@ -960,7 +1122,11 @@ s32 HyDebugViewer_Draw(HyDebugViewer *arg0) {
         HyDbgPrint_SetColor(arg0->f208);
         x = arg0->f1FC;
         y = arg0->f200;
+#ifdef TARGET_PC
+        IzDbgPrint((f32)x, (f32)y, "[ Page ] %2d / %2d", arg0->f210 + 1, 5); /* PC: real order is (x, y, fmt, ...) */
+#else
         IzDbgPrint("[ Page ] %2d / %2d", arg0->f210 + 1, 5, (f32)x, (f32)y);
+#endif
         top = y + arg0->f204;
         switch (arg0->f210) {
         case 0: HyDebugViewer_DrawKeyPage(arg0, x, top, rect); break;
@@ -1101,7 +1267,11 @@ M2C_UNK HyBase_dtor(void *, s32);
 
 void * HyScreen_ctor(void *arg0);
 
+#ifdef TARGET_PC
+extern u8 HyTexCapture_vtbl[];
+#else
 u8 HyTexCapture_vtbl[];
+#endif
 
 s32 HyTexSystem_GetUnitCount(void);
 

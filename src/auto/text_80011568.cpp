@@ -25,7 +25,12 @@ s32 GnkGetSequenceId(void);
 
 struct DelObj10 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj10, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj10();
+#endif
 };
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
@@ -124,7 +129,7 @@ s32 GnkBufferHeapCreate(s32 arg0) {
 #pragma push
 void GnkBufferHeapDestroy(void) {
  extern s32 gGnkBufferHeap;
- if(gGnkBufferHeap) { delete (DelObj10 *)gGnkBufferHeap; gGnkBufferHeap=0; }
+ if(gGnkBufferHeap) { SWV_VDELETE((DelObj10 *)gGnkBufferHeap); gGnkBufferHeap=0; }
 }
 #pragma pop
 

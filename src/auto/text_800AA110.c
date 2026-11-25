@@ -76,15 +76,15 @@ s32 GnuCod_Load(T_GnuCod_Load_arg0 *arg0,const T_GnuCod_Load_arg1 *arg1) {
  T_GnuCod_Load_record *record;
  s32 j;
  GnuCod_Release(arg0);
- if(arg1->f0==0x47434F44){
+ if(arg1->f0==SWV_FOURCC(0x47434F44)){
  v=arg1->f4;
- v=__rlwimi((v>>8)&0xFF00,v,8,24,31)|__rlwimi((v<<8)&0xFF0000,v,24,0,7);
+ v=SWV_SWAP32(v, __rlwimi((v>>8)&0xFF00,v,8,24,31)|__rlwimi((v<<8)&0xFF0000,v,24,0,7));
  arg0->f14=v>>6;
  if(!arg0->f14)return 1;
  arg0->f18=GnkNewArray(arg0->f14<<7);
  if(!arg0->f18)goto error;
  v=arg1->f8;
- v=__rlwimi((v>>8)&0xFF00,v,8,24,31)|__rlwimi((v<<8)&0xFF0000,v,24,0,7);
+ v=SWV_SWAP32(v, __rlwimi((v>>8)&0xFF00,v,8,24,31)|__rlwimi((v<<8)&0xFF0000,v,24,0,7));
  source=(T_GnuCod_Load_source *)((u8*)arg1+v);
  for(i=0,offset=0;i<arg0->f14;offset+=128,i++,source++){
  record=(T_GnuCod_Load_record *)(((u8 *)arg0->f18)+offset);

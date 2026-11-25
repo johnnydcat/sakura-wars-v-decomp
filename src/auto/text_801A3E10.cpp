@@ -228,7 +228,12 @@ struct ObjBase4 {
 };
 
 struct DelObj4 : ObjBase4 {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 void *SlgUnits_FindByCharId(void *, s32, s32);
@@ -779,10 +784,10 @@ SlgUnit_DeleteAllAbk(arg0);
 p400=(Obj80406E20V *)arg0->f400;if(p400){p400->m800074F8();arg0->f400=0;}
 p464=(Obj80406E20V *)arg0->f464;if(p464){p464->m800074F8();arg0->f464=0;}
 p460=(Obj80406E20V *)arg0->f460;if(p460){p460->m800074F8();arg0->f460=0;}
-{d=(GnkTaskV *)arg0->f3F4;if(d){delete d;arg0->f3F4=0;}}
-{d=(GnkTaskV *)arg0->f3F0;if(d){delete d;arg0->f3F0=0;}}
-{d=(GnkTaskV *)arg0->f3EC;if(d){delete d;arg0->f3EC=0;}}
-{d=(GnkTaskV *)arg0->f21C;if(d){delete d;arg0->f21C=0;}}
+{d=(GnkTaskV *)arg0->f3F4;if(d){SWV_VDELETE(d);arg0->f3F4=0;}}
+{d=(GnkTaskV *)arg0->f3F0;if(d){SWV_VDELETE(d);arg0->f3F0=0;}}
+{d=(GnkTaskV *)arg0->f3EC;if(d){SWV_VDELETE(d);arg0->f3EC=0;}}
+{d=(GnkTaskV *)arg0->f21C;if(d){SWV_VDELETE(d);arg0->f21C=0;}}
 if(arg0->f1AC){
 for(i=0,offset=0;i<((u32)arg0->f1B0);offset+=12,i++){
 p1ac=(Obj80406E20V *)((SlgUnit_res *)((u8 *)arg0->f1AC+offset))->f0;
@@ -792,10 +797,10 @@ if(arg0->f1AC){GnkDeleteArray(arg0->f1AC);arg0->f1AC=0;}
 }
 fn_801B2E58(arg0);SlgUnit_ClearResRemap(arg0);self->m801C01AC();
 p1a8=(Obj80406E20V *)arg0->f1A8;if(p1a8){p1a8->m803ABC68();arg0->f1A8=0;}
-{d=(GnkTaskV *)arg0->f224;if(d){delete d;arg0->f224=0;}}
-{d=(GnkTaskV *)arg0->f228;if(d){delete d;arg0->f228=0;}}
-{d4=(DelObj4 *)arg0->f230;if(d4){delete d4;arg0->f230=0;}}
-{d4=(DelObj4 *)arg0->f234;if(d4){delete d4;arg0->f234=0;}}
+{d=(GnkTaskV *)arg0->f224;if(d){SWV_VDELETE(d);arg0->f224=0;}}
+{d=(GnkTaskV *)arg0->f228;if(d){SWV_VDELETE(d);arg0->f228=0;}}
+{d4=(DelObj4 *)arg0->f230;if(d4){SWV_VDELETE(d4);arg0->f230=0;}}
+{d4=(DelObj4 *)arg0->f234;if(d4){SWV_VDELETE(d4);arg0->f234=0;}}
 walk=arg0;i=0;
 do{p1f0=(Obj80406E20V *)walk->f1F0[0];if(p1f0){p1f0->m803ABC68();walk->f1F0[0]=0;}i++;walk = (SlgUnit *)((void **)walk + 1);}while(i<10);
 if(arg0->f184){IzFree(arg0->f184,0);arg0->f184=0;}
@@ -1317,14 +1322,14 @@ s32 fn_801A5D48(SlgUnit *arg0, Obj803EC830 *arg1, s32 arg2, s32 arg3, s32 arg4) 
     arg0->f22C = 0;
     abd = NULL;
     n = ((u32)arg1->f10);
-    n = ((n >> 24) | ((n >> 8) & 0xFF00)) | ((n << 24) | ((n << 8) & 0xFF0000));
+    n = SWV_SWAP32(n, ((n >> 24) | ((n >> 8) & 0xFF00)) | ((n << 24) | ((n << 8) & 0xFF0000)));
     for (i = 0; i < n; i++) {
         chunk = GnuChunk_GetChild(arg1, i);
         if (chunk != NULL) {
             switch (*(u32 *)chunk) {
-            case 'MDLI': if (mdl == NULL) mdl = chunk; break;
-            case 'GRO3': if (gro == NULL) gro = chunk; break;
-            case 'ABDA': if (abd == NULL) abd = chunk; break;
+            case SWV_FOURCC('MDLI'): if (mdl == NULL) mdl = chunk; break;
+            case SWV_FOURCC('GRO3'): if (gro == NULL) gro = chunk; break;
+            case SWV_FOURCC('ABDA'): if (abd == NULL) abd = chunk; break;
             }
         }
     }
@@ -1339,7 +1344,14 @@ s32 fn_801A5D48(SlgUnit *arg0, Obj803EC830 *arg1, s32 arg2, s32 arg3, s32 arg4) 
         return 0;
     }
     if (mdl != NULL) {
-        struct Obj21C { u8 pad[0x10]; virtual void Destroy(s32) = 0; };
+        struct Obj21C { u8 pad[0x10]; 
+#ifdef TARGET_PC
+        void *swv_vt_Obj21C; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+        void Destroy(s32 a0) { return SWV_VFN(swv_vt_Obj21C, 0x8, void (*)(void *, s32))((void *)this, a0); }
+#else
+        virtual void Destroy(s32) = 0;
+#endif
+         };
         struct Obj21C *o = (struct Obj21C *)arg0->f21C;
         if (o != NULL) {
             if (o != NULL) {
@@ -1364,12 +1376,12 @@ s32 fn_801A5D48(SlgUnit *arg0, Obj803EC830 *arg1, s32 arg2, s32 arg3, s32 arg4) 
         u32 m;
         void *c;
         m = ((u32)arg1->f10);
-        m = ((m >> 24) | ((m >> 8) & 0xFF00)) | ((m << 24) | ((m << 8) & 0xFF0000));
+        m = SWV_SWAP32(m, ((m >> 24) | ((m >> 8) & 0xFF00)) | ((m << 24) | ((m << 8) & 0xFF0000)));
         for (j = 0; j < m; j++) {
             c = GnuChunk_GetChild(arg1, j);
             if (c != NULL) {
                 switch (*(u32 *)c) {
-                case 'GRO3':
+                case SWV_FOURCC('GRO3'):
                     if (c != gro && spC != NULL) {
                         GnuGro3_Setup(spC, (s32)c, 0);
                         for (;;) {
@@ -1378,7 +1390,7 @@ s32 fn_801A5D48(SlgUnit *arg0, Obj803EC830 *arg1, s32 arg2, s32 arg3, s32 arg4) 
                         }
                     }
                     break;
-                case 'ABRS':
+                case SWV_FOURCC('ABRS'):
                     if (sp8 != NULL) {
                         AbkLoadResource((s32)sp8, (s32)c, 0);
                         for (;;) {

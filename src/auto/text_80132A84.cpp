@@ -39,7 +39,11 @@ extern void *SlgUnitChar10019Thinker_vtbl[];
 extern void *SlgUnitChar10019StateAtkNormal_vtbl[];
 extern void *SlgUnitChar10019_vtbl[];
 M2C_UNK SlgUnit_Vibrate(void *, s32);
+#ifdef TARGET_PC
+M2C_UNK SlgUnits_FindByCharId(void *, s32, s32);
+#else
 s32 SlgUnits_FindByCharId(s32, s32, s32);
+#endif
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -115,7 +119,11 @@ s32 SlgThinkCtrl_CreateThink(void);
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, s32);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 extern const s32 lbl_803BCA40[];
 
@@ -125,10 +133,22 @@ M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
 
 f32 GnuValue_GetFloat(s32);
 
+#ifdef TARGET_PC
+void *SlgUnitChar10019_ctor(SlgUnitChar10019 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+#else
 void *SlgUnitChar10019_ctor(SlgUnitChar10019 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnit_ctor(void *);
+#endif
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitChar10019_vtbl);
     arg0->f34 = &SlgUnitChar10019_vtbl[14];
     arg0->f4CC = 0;
@@ -172,6 +192,9 @@ void *SlgUnitChar10019_CreateThinker(s32 arg0) {
     return temp_r3;
 }
 
+#ifdef TARGET_PC
+struct T_fn_80133930_arg0;
+#endif
 void *SlgUnitChar10019_CreateState(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkTask_New(s32);
     void *SlgUnitChar10019StateAtkNormal_ctor(struct T_fn_80133930_arg0 *arg0, s32 unused1, s32 unused2, s32 unused3, s32 unused4);
@@ -323,9 +346,21 @@ void SlgUnitChar10019StateAtkNormal_Phase2Pre(SlgUnitChar10019StateAtkNormal *ar
 M2C_UNK SlgUnitChar10019_dtor(SlgUnit *arg0, s32 arg1);
 M2C_UNK SlgUnitChar10019StateAtkNormal_dtor(SlgUnitChar10019StateAtkNormal *arg0, s32 arg1);
 M2C_UNK SlgUnitChar10019Thinker_dtor(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitChar10019_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitChar10019_dtorThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitChar10019_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitChar10019_OnMessageThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitChar10019StateAtkNormal_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitChar10019StateAtkNormal_dtorThunk(s32 arg0);
+#endif
 void SlgUnitChar10019Thinker_dtorThunk(s32 arg0, s32 arg1);
 
 M2C_UNK SlgUnit_SlotB0(void *);
@@ -638,9 +673,17 @@ void fn_8013381C(SlgUnitChar10019 *arg0) {
 /* T_fn_80133930_arg0: what arg0 of SlgUnitChar10019StateAtkNormal_ctor points to */
 typedef struct T_fn_80133930_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x50]; s32 f88; } T_fn_80133930_arg0;
 void *SlgUnitChar10019StateAtkNormal_ctor(T_fn_80133930_arg0 *arg0, s32 unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, unused1, unused2, unused3, unused4);
+#else
     SlgUnitStateAtkNormal_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitChar10019StateAtkNormal_vtbl);
     arg0->f34 = &SlgUnitChar10019StateAtkNormal_vtbl[14];
     arg0->f88 = 0;
@@ -723,27 +766,52 @@ M2C_UNK SlgUnitChar10019Thinker_dtor(s32 arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitChar10019_dtorThunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgUnitChar10019_dtor(SlgUnit *arg0, s32 arg1);
+    SlgUnitChar10019_dtor((SlgUnit *)(arg0 - offsetof(SlgUnitChar10019, f34)), arg1);
+}
+#else
 void SlgUnitChar10019_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitChar10019_dtor(SlgUnit *arg0, s32 arg1);
     ((M2C_UNK (*)(s32))SlgUnitChar10019_dtor)(arg0 - offsetof(SlgUnitChar10019, f34));
 }
+#endif
 
+#ifdef TARGET_PC
+void SlgUnitChar10019_OnMessageThunk(s32 arg0, s32 arg1) {
+    void SlgUnitChar10019_OnMessage(SlgUnitChar10019 *arg0, s32 arg1);
+    SlgUnitChar10019_OnMessage((SlgUnitChar10019 *)(arg0 - offsetof(SlgUnitChar10019, f34)), arg1);
+}
+#else
 void SlgUnitChar10019_OnMessageThunk(s32 arg0) {
     void SlgUnitChar10019_OnMessage(SlgUnitChar10019 *arg0, s32 arg1);
     ((void (*)(s32))SlgUnitChar10019_OnMessage)(arg0 - offsetof(SlgUnitChar10019, f34));
 }
+#endif
 
+#ifdef TARGET_PC
+void SlgUnitChar10019StateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgUnitChar10019StateAtkNormal_dtor(SlgUnitChar10019StateAtkNormal *arg0, s32 arg1);
+    SlgUnitChar10019StateAtkNormal_dtor((SlgUnitChar10019StateAtkNormal *)(arg0 - offsetof(SlgUnitChar10019StateAtkNormal, f34)), arg1);
+}
+#else
 void SlgUnitChar10019StateAtkNormal_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitChar10019StateAtkNormal_dtor(SlgUnitChar10019StateAtkNormal *arg0, s32 arg1);
     ((M2C_UNK (*)(s32))SlgUnitChar10019StateAtkNormal_dtor)(arg0 - offsetof(SlgUnitChar10019StateAtkNormal, f34));
 }
+#endif
 
 void SlgUnitChar10019Thinker_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitChar10019Thinker_dtor(s32, s32);
     SlgUnitChar10019Thinker_dtor(arg0 - offsetof(SlgUnit, f34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitChar10010_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitChar10010_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitChar10010_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -752,6 +820,9 @@ void SlgUnitChar10010_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitChar10010_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitChar10010_ctor(void *arg0);

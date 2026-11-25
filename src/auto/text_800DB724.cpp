@@ -47,6 +47,16 @@ extern T_lbl_8043B210 gGnkSequenceParam;
 
 struct VEntry {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VEntry; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VEntry, 0x8, void (*)(void *))((void *)this); }
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0xC, void (*)(void *, s32))((void *)this, a0); }
+    void v02(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0x10, void (*)(void *, s32))((void *)this, a0); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VEntry, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_VEntry, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VEntry, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01(s32 arg);
     virtual void v02(s32 arg);
@@ -54,6 +64,7 @@ struct VEntry {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg);
+#endif
 };
 
 void *GnkTask_New(s32);
@@ -108,7 +119,11 @@ s32 SysSE_IsLoading(void);
 
 void * Obj803ED380_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
+#ifdef TARGET_PC
+void * SysMainTitle_Create(s32 arg0) {
+#else
 void SysMainTitle_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK SysMainTitle_ctor(Obj803ED728 *, s32);
     Obj803ED728 *obj;
@@ -117,6 +132,9 @@ void SysMainTitle_Create(s32 arg0) {
     if (obj != NULL) {
         SysMainTitle_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 void fn_800DB764(void) {
@@ -177,7 +195,7 @@ M2C_UNK SysMainTitle_ctor(Obj803ED728 *arg0, s32 arg1) {
  GnkEnvSetEnable(0,0);
  GnkEnvSetEnable(1,0);
  p=(GnkPadClient *)arg0->f6C;
- if(p) { delete (GnkTaskV *)p; arg0->f6C=0; }
+ if(p) { SWV_VDELETE((GnkTaskV *)p); arg0->f6C=0; }
  obj=(IzHeap *)GnkNew(0x24);
  if(obj) { b=GnkGetMiyakoWorkSize(); obj=(IzHeap *)IzHeap_ctor(obj,GnkMemMapGetAddr(1),b,0x40); }
  arg0->f6C=obj;
@@ -194,7 +212,7 @@ M2C_UNK SysMainTitle_ctor(Obj803ED728 *arg0, s32 arg1) {
  if(p) p=(GnkPadClient *)SysBlackout_ctor(p,(s32)arg0,0,2);
  arg0->f58=p;
  p=(GnkPadClient *)arg0->f80;
- if(p) { delete (GnkTaskV *)p; arg0->f80=0; }
+ if(p) { SWV_VDELETE((GnkTaskV *)p); arg0->f80=0; }
  p=(GnkPadClient *)GnkTask_New(0x54);
  if(p) p=(GnkPadClient *)SysWpadCheck_ctor(p,(s32)arg0,3);
  arg0->f80=(Obj803ED728_f80 *)p;
@@ -211,10 +229,10 @@ arg0->f10=SysMainTitle_vtbl;
 GnkMsStopBGM(arg0->f74);
 arg0->f74=0;
 GnkMsLoadSoundHeap(arg0->f98);
-p=((GnkTaskV*)arg0->f80); if(p) { delete p; arg0->f80=0; }
+p=((GnkTaskV*)arg0->f80); if(p) { SWV_VDELETE(p); arg0->f80=0; }
 lbl_8044AE00[1]=0;
-p=((GnkTaskV*)arg0->f70); if(p) { delete p; arg0->f70=0; }
-p=((GnkTaskV*)arg0->f6C); if(p) { delete p; arg0->f6C=0; }
+p=((GnkTaskV*)arg0->f70); if(p) { SWV_VDELETE(p); arg0->f70=0; }
+p=((GnkTaskV*)arg0->f6C); if(p) { SWV_VDELETE(p); arg0->f6C=0; }
 if(arg0) GnkTask_dtor(arg0,0);
 if(arg1>0) GnkTask_Delete(arg0);
 } return arg0;
@@ -349,7 +367,12 @@ void SysMainTitle_StateLoad(Vfn_800DB784_arg0 *arg0) {
         arg0->f4C++;
         break;
     case 1:
+#ifdef TARGET_PC
+        Vfn_800DBD68_0 *vVfn_800DBD68_0;
+        vVfn_800DBD68_0 = (Vfn_800DBD68_0 *)(arg0->f54);
+#else
         Vfn_800DBD68_0 *vVfn_800DBD68_0 = (Vfn_800DBD68_0 *)(arg0->f54);
+#endif
         if (vVfn_800DBD68_0->f4 & 0x20000000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             arg0->f54->f4 |= 0x10000000;
             arg0->f4C = 10;

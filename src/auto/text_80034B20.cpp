@@ -26,7 +26,11 @@ extern "C" {
 
 extern void *AbkAction500_vtbl[16];
 
+#ifdef TARGET_PC
+s32 IzFtoU(f64);  /* PC: IzFtoU is u32(f64) (b __cvt_fp2unsigned); only f1 is an argument */
+#else
 s32 IzFtoU(void *, void *, f64);
+#endif
 
     M2C_UNK IzMtx_MultVec(f32 *, void *, f32 *);
 
@@ -38,7 +42,7 @@ extern S80362C34 *gHyCurrentEnv;
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
@@ -141,12 +145,20 @@ M2C_UNK AbkAction500_ctor(AbkAction500 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
 
 void *AbkAction500_dtor(AbkAction500 *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void fn_80035AAC(AbkAction500 *);
+#else
     void fn_80035AAC(s32 *);
+#endif
     void AbkDelete(void *);
 
     if (arg0 != NULL) {
         arg0->f4 = AbkAction500_vtbl;
+#ifdef TARGET_PC
+        fn_80035AAC(arg0);
+#else
         fn_80035AAC((s32 *) arg0);
+#endif
         AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {
             AbkDelete(arg0);
@@ -155,7 +167,11 @@ void *AbkAction500_dtor(AbkAction500 *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction500_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction500_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction500_ctor(AbkAction500 *, void *, M2C_UNK, M2C_UNK);
     AbkAction500 *ptr;
 
@@ -163,6 +179,9 @@ void AbkAction500_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction500_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction500_GetType(void) {
@@ -376,7 +395,11 @@ void AbkAction500_CalcUpdate(AbkAction500 *arg0, void *arg1, f32 farg0) {
 
 void AbkAction500_CalcHold(s32 *arg0) {
     M2C_UNK fn_80022D84(void *);
+#ifdef TARGET_PC
+    void fn_80035AAC(AbkAction500 *);
+#else
     void fn_80035AAC(s32 *);
+#endif
     u32 flags;
 
     flags = *arg0;
@@ -384,7 +407,11 @@ void AbkAction500_CalcHold(s32 *arg0) {
         return;
     }
     if (fn_80022D84(arg0) == 0) {
+#ifdef TARGET_PC
+        fn_80035AAC((AbkAction500 *) arg0);
+#else
         fn_80035AAC(arg0);
+#endif
         *arg0 |= 0x08000000;
     }
 }
@@ -400,14 +427,18 @@ void fn_80035290(AbkAction500 *arg0) {
     s32 off;
 
     raw = arg0->f2C->f8;
-    kind = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    kind = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     switch (kind) {
     case 0: {
         s32 v;
         obj = arg0->f28;
         off = obj->f56;
+#ifdef TARGET_PC
+        v = IzFtoU(AbkAction_GetLocalTime(arg0)); /* PC: f1 = the local time */
+#else
         AbkAction_GetLocalTime(arg0);
         v = ((s32 (*)(void))IzFtoU)();
+#endif
         arg0->f30 = AbkGetRandomByte(v + off) % arg0->f34;
         break;
     }
@@ -416,7 +447,11 @@ void fn_80035290(AbkAction500 *arg0) {
         other = arg0->f24;
         obj = arg0->f28;
         off = obj->f56;
+#ifdef TARGET_PC
+        v = IzFtoU(other->f30);  /* PC: IzFtoU is u32(f64) (b __cvt_fp2unsigned); only f1 is an argument */
+#else
         v = IzFtoU(obj, other, other->f30);
+#endif
         arg0->f30 = AbkGetRandomByte(v + off) % arg0->f34;
         break;
     }
@@ -484,7 +519,11 @@ M2C_UNK HyCamera_SetTarget(s32, void *);
 void HyCamera_ApplyMotion(void *, void *);
 void HyCamera_ApplyMotionMatrix(void *, void *);
 void HyCameraMotion_SetFrame(void *, f32);
+#ifdef TARGET_PC
+void fn_8038C79C(f32, f32, f32);
+#else
 void fn_8038C79C(void *, f32, f32, f32);
+#endif
 M2C_UNK IzMtx_MultVec(f32 *, void *, f32 *);
 extern S80362C34 *gHyCurrentEnv;
 HyCamera *obj;
@@ -496,7 +535,11 @@ f32 b[4];
 f32 a[4];
 HyCameraMotion_SetFrame(arg0->f70,arg0->f40);
 obj=gHyCurrentEnv->f24;
+#ifdef TARGET_PC
+fn_8038C79C(obj->fC0,obj->fC4,obj->fC8);
+#else
 fn_8038C79C((void *)gHyCurrentEnv,obj->fC0,obj->fC4,obj->fC8);
+#endif
 if(!obj) {
 raw=*(u32 *)arg0->f3C;
 table=arg0->f54;
@@ -694,7 +737,11 @@ void fn_80035C10(AbkAction500 *arg0, s32 arg1) {
     f32 HyMotion_GetFrameCount(void *); f32 HyMorphMotion_GetFrameCount(void *); f32 HySprite_GetAnimEnd(void *);
     f32 HyCameraMotion_GetFrameCount(void *); f32 HyScreenMotion_GetFrameCount(void *);
     f32 IzFAbs(f32); f32 AbkAction_GetTime(void *,u32);
+#ifdef TARGET_PC
+    f64 fmod(f64, f64); f64 floor(f64);
+#else
     f64 atan2(f32,f32); f64 floor(f64);
+#endif
 
     f32 length, end, advance;
     f32 start;
@@ -791,7 +838,11 @@ void fn_80035C10(AbkAction500 *arg0, s32 arg1) {
     advance=0.0f;
     if(SwapU32_80048E44(arg0->f3C->f18)) {
         advance=arg0->f4C*AbkAction_GetTime(arg0,SwapU32_80048E44(arg0->f3C->f18));
+#ifdef TARGET_PC
+        arg0->f40+=(f32)fmod(advance,length);
+#else
         arg0->f40+=(f32)atan2(advance,length);
+#endif
     }
     if(SwapU32_80048E44(arg0->f3C->f1C)) {
 #define CYC IzFtoI(advance/length<0.0f ? -(f32)floor(-(advance/length)) : (f32)floor(advance/length))
@@ -815,7 +866,7 @@ void fn_8003649C(AbkAction500 *arg0) {
         arg0->f0 &= ~2;
     }
     raw = arg0->f2C->fC;
-    swapped = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
+    swapped = SWV_SWAP32(raw, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     if (swapped != 0) {
         const AbkAction500 *self = arg0;
         if (self->f0 & 1) {

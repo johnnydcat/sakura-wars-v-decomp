@@ -159,7 +159,11 @@ s32 SlgThinkCtrl_CreateThink(void);
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 M2C_UNK fn_801C1B48(void *a, u8 *b);
 void IzMtx_CopyRotY(void *a, void *b, s32 c);
@@ -167,19 +171,36 @@ void IzMtx_CopyRotY(void *a, void *b, s32 c);
 extern const s32 lbl_803BCA40[];
 
 M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
+#ifdef TARGET_PC
+
+M2C_UNK SlgUnitStateGenerate_ctor(void *, s32, s32, s32, s32);
+#else
 
 M2C_UNK SlgUnitStateGenerate_ctor(void *);
+#endif
 
 M2C_UNK SlgUnitStateGenerate_Slot4C(s32);
 
 s32 SlgUnits_FindByCharId(s32, s32, s32);
 
+#ifdef TARGET_PC
+void *SlgUnitUkikumo4014_ctor(SlgUnitUkikumo4014 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: r4-r7 passed through to SlgUnit_ctor */
+#else
 void *SlgUnitUkikumo4014_ctor(SlgUnitUkikumo4014 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *);
+#endif
     M2C_UNK fn_801C1B48(void *, u8 *);
     M2C_UNK SlgUnitUkikumo4014_SnapYawToOctant(SlgUnitUkikumo4014 *);
     s32 id;
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitUkikumo4014_vtbl;
     arg0->f34 = &SlgUnitUkikumo4014_vtbl[14];
     fn_801C1B48(arg0, ((u8 *)SlgUnitUkikumo4014_vtbl));
@@ -302,14 +323,22 @@ s32 SlgUnitUkikumo4014_CreateState(SlgUnitUkikumo4014 *arg0, s32 arg1, s32 arg2,
 
 void SlgUnitUkikumo4014_Phase2Pre(SlgUnitUkikumo4014 *arg0) {
     M2C_UNK SlgUnitUkikumo4014_SnapYawToOctant(SlgUnitUkikumo4014 *);
+#ifdef TARGET_PC
+    M2C_UNK SlgUnits_FindByCharId(s32, s32, s32);
+#else
     M2C_UNK SlgUnits_FindByCharId(void *, s32, s32);
+#endif
     M2C_UNK IzTask_Phase2Pre(void *);
     extern T_lbl_8056FFBC *gSlgWork;
 
     IzTask_Phase2Pre(arg0);
     if (!(arg0->f4 & 0x40000000)) {
         SlgUnitUkikumo4014_SnapYawToOctant(arg0);
+#ifdef TARGET_PC
+        if (SlgUnits_FindByCharId((s32)&gSlgWork->f64_s, arg0->f4D0 + 0xFA6, 0) != 0) {
+#else
         if (SlgUnits_FindByCharId((void *)((s32)&gSlgWork->f64_s), arg0->f4D0 + 0xFA6, 0) != 0) {
+#endif
             arg0->f48 = 2;
             arg0->fAC |= 0x200;
             arg0->f54 &= 0xFFFFDFFF;
@@ -385,16 +414,28 @@ M2C_UNK SlgUnitUkikumo4014_SnapYawToOctant(SlgUnitUkikumo4014 *arg0) {
         arg0->fA4 |= 0x2000000;
         arg0->fB0 |= 0x40;
     }
+#ifdef TARGET_PC
+    return (M2C_UNK)(fn_801CAC58(arg0)); /* PC: the PPC returned its r3 */
+#else
     fn_801CAC58(arg0);
+#endif
 }
 
 void *SlgUnitUkikumo4014StateDestroy_ctor(SlgUnitUkikumo4014StateDestroy *arg0, SlgUnitUkikumo4014 *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDestroy_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor(void *);
+#endif
 
     f32 v;
     u8 *p;
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, unused1, unused2, unused3, unused4); /* PC: r3-r7 passed through per asm */
+#else
     SlgUnitStateDestroy_ctor(arg0);
+#endif
     p = ((u8 *)SlgUnitUkikumo4014StateDestroy_vtbl);
     v = lbl_8057287C;
     arg0->f10 = p;
@@ -459,7 +500,11 @@ void *SlgUnitUkikumo4014StateGenerate_ctor(SlgUnitUkikumo4014StateGenerate *arg0
     s32 SlgMapSys_GetFieldGrid(void *, s32);
     s32 SlgGrid_FindFreePos(void *, Vec4 *, void *, s32, s32, s32, s32, s32, s32, s32, f32);
     void *SlgUnitSys_GenerateUnit(s32, s32, s32, s32, void *, void *, s32);
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateGenerate_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateGenerate_ctor(void *);
+#endif
     M2C_UNK IzMtx_Identity(void *);
     
     extern const Vec4 lbl_803BD008;
@@ -474,8 +519,13 @@ void *SlgUnitUkikumo4014StateGenerate_ctor(SlgUnitUkikumo4014StateGenerate *arg0
     s32 var_r3;
     s32 var_r3_2;
 
+#ifdef TARGET_PC
+    SlgUnitStateGenerate_ctor(arg0, (s32)unused1, unused2, unused3, unused4); /* PC: r4..r7 passed through per asm */
+    arg0->f10 = SlgUnitUkikumo4014StateGenerate_vtbl;
+#else
     SlgUnitStateGenerate_ctor(arg0);
     arg0->f10 = SlgUnitUkikumo4014StateGenerate_vtbl;
+#endif
     arg0->f34.f0 = &SlgUnitUkikumo4014StateGenerate_vtbl[14];
     arg0->f4C->f84 = 0xF;
     arg0->f94 = -1;
@@ -498,8 +548,13 @@ void *SlgUnitUkikumo4014StateGenerate_ctor(SlgUnitUkikumo4014StateGenerate *arg0
     } else {
         var_r3 = 0;
     }
+#ifdef TARGET_PC
+    ((s32 (*)(void *, Vec4 *, f32 *, Vec4 *, s32, s32, s32, s32, s32, s32, f32)) SlgGrid_FindFreePos)(
+        (void *) SlgMapSys_GetFieldGrid((void *) var_r3, 2), &res, m, &q, 1, 1, 0, 0, 0, 0, lbl_805728A8); /* PC: arg6..arg9 (r9/r10/stack) are unused by the callee (asm reads r3..r8, f1); the f32 must land in the 11th slot */
+#else
     ((s32 (*)(void *, Vec4 *, f32 *, Vec4 *, s32, s32, f32)) SlgGrid_FindFreePos)(
         (void *) SlgMapSys_GetFieldGrid((void *) var_r3, 2), &res, m, &q, 1, 1, lbl_805728A8);
+#endif
     *(Vec4Words *)&q2 = *(Vec4Words *)&lbl_803BD018;
     IzMtx_MultVecRot(&q2, arg0->f4C->f184, &q2);
     dir[2] = 0;
@@ -645,9 +700,17 @@ M2C_UNK SlgUnitUkikumo4014_dtor(SlgUnit *arg0, s32 arg1);
 M2C_UNK SlgUnitUkikumo4014StateDestroy_dtor(SlgUnit *arg0, s32 arg1);
 M2C_UNK SlgUnitUkikumo4014StateGenerate_dtor(SlgUnit *arg0, s32 arg1);
 void * SlgUnitUkikumo4014Thinker_dtor(SlgUnit *arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitUkikumo4014_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitUkikumo4014_dtorThunk(s32 arg0);
+#endif
 void SlgUnitUkikumo4014StateDestroy_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitUkikumo4014StateGenerate_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitUkikumo4014StateGenerate_dtorThunk(s32 arg0);
+#endif
 void SlgUnitUkikumo4014Thinker_dtorThunk(s32 arg0, s32 arg1);
 
 M2C_UNK SlgUnit_SlotB0(void *);
@@ -797,9 +860,17 @@ void *SlgUnitUkikumo4014Thinker_dtor(SlgUnit *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitUkikumo4014_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitUkikumo4014_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitUkikumo4014_dtor(SlgUnit *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitUkikumo4014_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitUkikumo4014_dtor)(arg0 - 0x34);
+#endif
 }
 
 void SlgUnitUkikumo4014StateDestroy_dtorThunk(s32 arg0, s32 arg1) {
@@ -807,9 +878,17 @@ void SlgUnitUkikumo4014StateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitUkikumo4014StateDestroy_dtor((SlgUnit *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitUkikumo4014StateGenerate_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitUkikumo4014StateGenerate_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitUkikumo4014StateGenerate_dtor(SlgUnit *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitUkikumo4014StateGenerate_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitUkikumo4014StateGenerate_dtor)(arg0 - 0x34);
+#endif
 }
 
 void SlgUnitUkikumo4014Thinker_dtorThunk(s32 arg0, s32 arg1) {
@@ -817,7 +896,11 @@ void SlgUnitUkikumo4014Thinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitUkikumo4014Thinker_dtor((SlgUnit *)((char *)arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitUkikumo4001_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitUkikumo4001_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitUkikumo4001_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -827,6 +910,9 @@ void SlgUnitUkikumo4001_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitUkikumo4001_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitUkikumo4001_ctor(void *arg0);

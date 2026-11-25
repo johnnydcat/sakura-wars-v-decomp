@@ -4,13 +4,22 @@
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T_MrsEffLayer_load_arg0: first parameter of MrsEffLayer_load, MrsEffLayer_CmdPut, MrsEffLayer_CmdErase */
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+#define SWV_MrsEffLayerFlags struct { u32 : 15; u32 loaded : 1; u32 pad0 : 16; }
+#else
+#define SWV_MrsEffLayerFlags struct { u32 pad0 : 16; u32 loaded : 1; }
+#endif
 #define T_MrsEffLayer_load_arg0_MEMBERS \
     u32 f0; \
-    struct { u32 pad0 : 16; u32 loaded : 1; } f4; /* the task flags word */ \
+    SWV_MrsEffLayerFlags f4; /* the task flags word */ \
     u8 p8[0x2C]; \
     s32 f34; \
     void *f38; \
@@ -95,9 +104,19 @@ static PmfConst803E9360 lbl_803E9360_ptmfC4 = { { 0x00000000, 0xFFFFFFFF, (u32)M
 static PmfConst803E9360 lbl_803E9360_ptmfD0 = { { 0x00000000, 0xFFFFFFFF, (u32)MrsEffLayer_load } };
 static PmfConst803E9360 lbl_803E9360_ptmfDC = { { 0x00000000, 0xFFFFFFFF, (u32)MrsEffLayer_command } };
 
-static inline void DeleteChild83D58(GnkTaskV *p) { delete p; }
+static inline void DeleteChild83D58(GnkTaskV *p) { SWV_VDELETE(p); }
 struct ObjBase84190 { u8 pad[4]; };
-struct Obj84190 : ObjBase84190 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(s32, s32); };
+struct Obj84190 : ObjBase84190 { 
+#ifdef TARGET_PC
+    void *swv_vt_Obj84190; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_Obj84190, 0x8, void (*)(void *))((void *)this); }
+    void v1() { return SWV_VFN(swv_vt_Obj84190, 0xC, void (*)(void *))((void *)this); }
+    void v2() { return SWV_VFN(swv_vt_Obj84190, 0x10, void (*)(void *))((void *)this); }
+    void v3(s32 a0, s32 a1) { return SWV_VFN(swv_vt_Obj84190, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+#else
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(s32, s32);
+#endif
+     };
 static inline void CallV3_84190(Obj84190 *p, s32 a) { p->v3(a, 1); }
 
 void *MrsEffLayer_ctor(MrsEffLayer *arg0, M2C_UNK arg1) {
@@ -379,7 +398,7 @@ return 1;
 #pragma push
 s32 MrsEffLayer_DeleteEffect(MrsEffLayer *arg0) {
 GnkTaskV *child=((GnkTaskV *)arg0->fB8);
-if(child) { delete child; arg0->fB8=NULL; }
+if(child) { SWV_VDELETE(child); arg0->fB8=NULL; }
 return 1;
 }
 #pragma pop

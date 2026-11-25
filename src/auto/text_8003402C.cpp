@@ -67,7 +67,7 @@ extern void *AbkAction628_vtbl[16];
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
@@ -141,7 +141,11 @@ void *AbkAction628_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction628_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction628_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction628_ctor(AbkAction628 *, void *, M2C_UNK, M2C_UNK);
     AbkAction628 *ptr;
 
@@ -149,6 +153,9 @@ void AbkAction628_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction628_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction628_GetType(void) {
@@ -167,7 +174,11 @@ void AbkAction628_CalcHold(AbkAction628 *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void AbkAction628_CalcPost(AbkAction628 *arg0, s32 swv_r4, f32 dt) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction628_CalcPost(AbkAction628 *arg0, f32 dt) {
+#endif
 void *AbkData_GetResource(void *,s32);
 void HyObject_SetTextureSlot(void *,u32,void *,u32);
 

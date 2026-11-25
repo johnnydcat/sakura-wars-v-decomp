@@ -113,7 +113,11 @@ s32 SlgVoiceMan_PlayFile(void *, const char *, s32, f32);
 
 void SlgUnitStateBase_RequestState(void *arg0);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateBase_ctor();
+#endif
 
 extern void SlgMsgNode_OnMessage();
 extern void SlgUnitStateBase_CanChangeState();
@@ -122,7 +126,11 @@ void SlgUnitStateHelpMe_Slot4C(SlgUnitStateHelpMe *arg0);
 void SlgUnitStateHelpMe_Phase1Pre(SlgUnitStateHelpMe *arg0);
 void SlgUnitStateHelpMe_Phase2Pre(SlgUnitStateHelpMe *arg0);
 M2C_UNK SlgUnitStateHelpMe_dtor(SlgUnitStateHelpMe *arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitStateHelpMe_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitStateHelpMe_dtor_thunk(s32 arg0);
+#endif
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -139,10 +147,22 @@ void *SlgUnitStateHelpMe_vtbl[22] = {
     &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405A60 size 0x58 */
 
+#ifdef TARGET_PC
+void *SlgUnitStateHelpMe_ctor(SlgUnitStateHelpMe *arg0, s32 arg1, s32 arg2, SlgFreeCursorUnit *arg3, s32 arg4) {
+#else
 void *SlgUnitStateHelpMe_ctor(SlgUnitStateHelpMe *arg0, s32 arg1, s32 arg2, SlgFreeCursorUnit *arg3) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateBase_ctor();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0, arg1, arg2, (s32) arg3, arg4); /* PC: r4-r7 passed through */
+#else
     SlgUnitStateBase_ctor();
+#endif
     arg0->f10 = SlgUnitStateHelpMe_vtbl;
     arg0->f34 = &SlgUnitStateHelpMe_vtbl[14];
     arg0->f0 = 0x454D4548;
@@ -396,9 +416,17 @@ M2C_UNK SlgUnitStateHelpMe_dtor(SlgUnitStateHelpMe *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateHelpMe_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitStateHelpMe_dtor_thunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitStateHelpMe_dtor(SlgUnitStateHelpMe *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitStateHelpMe_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitStateHelpMe_dtor)(arg0 - 0x34);
+#endif
 }
 
 static void fn_80197728(SlgUnitStateHelpMe *arg0) {

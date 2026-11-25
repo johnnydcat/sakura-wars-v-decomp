@@ -81,11 +81,19 @@ s32 SlgUnit_IsAbkFinished(const void *, s32);
 M2C_UNK IzTask_Phase1Pre(void *);
 
 M2C_UNK SlgUnitStateBase_Kill(void *);
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_Phase4Pre(void *);
+#else
 M2C_UNK SlgUnitStateBase_Phase4Pre();
+#endif
 
 static inline void Actor_fn_801B3A84(Obj80406F80_f4C *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
-    SlgUnit_DeleteAbk((s32) arg0, arg1);
+#endif
+    SlgUnit_DeleteAbk(PC_CAST(void *)(s32) arg0, arg1);
 }
 
 void fn_801C02F0(void *,s32);
@@ -96,8 +104,14 @@ void SlgUnit_Vibrate(void *,s32);
 M2C_UNK SlgUnit_StopVibration(s32);
 
 struct StateObj {
+#ifdef TARGET_PC
+    void *swv_vt_StateObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_StateObj, 0x8, void (*)(void *))((void *)this); }
+    void SetState(s32 a0) { return SWV_VFN(swv_vt_StateObj, 0xC, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void SetState(s32 state);
+#endif
 };
 
 s32 SlgGetCharCategory(s32);
@@ -108,13 +122,21 @@ M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
 
 extern void SlgMsgNode_OnMessage();
 extern void SlgUnitStateBase_CanChangeState();
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateEndTurn_dtor(s32, s32);
+#else
 M2C_UNK SlgUnitStateEndTurn_dtor(s32);
+#endif
 void SlgUnitStateEndTurn_Kill(SlgUnitStateBase *arg0);
 void SlgUnitStateEndTurn_Slot4C(T_fn_80193BA8_arg0 *arg0);
 void SlgUnitStateEndTurn_Phase1Pre(SlgUnitStateEndTurn *arg0);
 void SlgUnitStateEndTurn_Phase3Pre(void *arg0);
 void SlgUnitStateEndTurn_Phase4Pre(T_fn_80193E88_arg0 *arg0);
+#ifdef TARGET_PC
+void SlgUnitStateEndTurn_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitStateEndTurn_dtor_thunk(s32 arg0);
+#endif
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -131,12 +153,20 @@ void *SlgUnitStateEndTurn_vtbl[22] = {
     &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x804058A8 size 0x58 */
 
+#ifdef TARGET_PC
+void *SlgUnitStateEndTurn_ctor(Obj80193AF0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitStateEndTurn_ctor(Obj80193AF0 *arg0) {
+#endif
  
  Obj80193AF0 *obj = arg0;
  u8 *p;
  f32 v;
+#ifdef TARGET_PC
+ SlgUnitStateBase_ctor(arg0, (s32)arg1, arg2, arg3, arg4); /* PC: PPC passed r3..r7 through */
+#else
  ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
+#endif
  p=(u8 *)SlgUnitStateEndTurn_vtbl;
  v=0.0f;
  obj->vptr=p;
@@ -286,13 +316,19 @@ void SlgUnitStateEndTurn_Phase3Pre(void *arg0) {
 }
 
 void SlgUnitStateEndTurn_Phase4Pre(T_fn_80193E88_arg0 *arg0) {
+#ifndef TARGET_PC
     M2C_UNK SlgUnitStateBase_Phase4Pre();
+#endif
     extern T_lbl_8056FFC8 *gSlgRoot;
     
     f32 v;
     T_lbl_8056FFC8 *p;
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_Phase4Pre(arg0); /* PC: PPC passed arg0 in r3 */
+#else
     SlgUnitStateBase_Phase4Pre();
+#endif
     if ((arg0->f48 & 3) == 0) {
         p = gSlgRoot;
         if ((p->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
@@ -304,15 +340,24 @@ void SlgUnitStateEndTurn_Phase4Pre(T_fn_80193E88_arg0 *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateEndTurn_dtor_thunk(s32 arg0, s32 arg1) {
+    SlgUnitStateEndTurn_dtor(arg0 - 0x34, arg1); /* PC: PPC passed r4 through */
+#else
 void SlgUnitStateEndTurn_dtor_thunk(s32 arg0) {
     M2C_UNK SlgUnitStateEndTurn_dtor(s32);
     SlgUnitStateEndTurn_dtor(arg0 - 0x34);
+#endif
 }
 
 static void fn_80197728(SlgUnitStateEndTurn *arg0) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+#endif
     arg0->f60 = 1;
-    SlgUnit_DeleteAbk(((s32)arg0->f4C), 0x2A94);
+    SlgUnit_DeleteAbk(PC_CAST(void *)((s32)arg0->f4C), 0x2A94);
 }
 
 extern const char SlgSoundStrings[];

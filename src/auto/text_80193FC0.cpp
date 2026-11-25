@@ -156,7 +156,11 @@ static inline BOOL isUnset(s32 arg0) {
 }
 
 M2C_UNK SlgUnitStateBase_Kill(void *);
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_Phase4Pre(void *);
+#else
 M2C_UNK SlgUnitStateBase_Phase4Pre();
+#endif
 
 static inline void Actor_fn_801B3A84(SlgFreeCursorUnit *arg0, s32 arg1) {
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
@@ -174,7 +178,12 @@ struct ObjBase4 {
 };
 
 struct DelObj4 : ObjBase4 {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 s32 SlgGetCharCategory(s32);
@@ -211,7 +220,11 @@ void *SlgUnitStateFriendCounter_vtbl[22] = {
     &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405958 size 0x58 */
 
+#ifdef TARGET_PC
+void *SlgUnitStateFriendCounter_ctor(SlgUnitStateFriendCounter *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitStateFriendCounter_ctor(SlgUnitStateFriendCounter *arg0) {
+#endif
     
     extern T_lbl_8056FFBC *gSlgWork;
     T_lbl_8056FFBC_f50 *obj;
@@ -219,7 +232,11 @@ void *SlgUnitStateFriendCounter_ctor(SlgUnitStateFriendCounter *arg0) {
     u8 *vt;
     f32 f;
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4..r7 passed through */
+#else
     ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
+#endif
     vt = (u8 *)SlgUnitStateFriendCounter_vtbl;
     f = 0.0f;
     arg0->f10 = vt;
@@ -269,12 +286,12 @@ GnuMdlInfo_DetachGro3(arg0->f4C->f21C,4);
 GnuMdlInfo_DetachData(arg0->f4C->f21C,4);
 p=(SlgFile *)arg0->f4C->f228;
 if(p) {
-delete (GnkTaskV*)p;
+SWV_VDELETE((GnkTaskV*)p);
 arg0->f4C->f228 = 0;
 }
 p=(SlgFile *)arg0->f4C->f234;
 if(p) {
-delete (DelObj4*)p;
+SWV_VDELETE((DelObj4*)p);
 arg0->f4C->f234 = 0;
 }
 p=arg0->f64;
@@ -379,13 +396,21 @@ end:;
 #pragma pop
 
 void SlgUnitStateFriendCounter_Phase4Pre(SlgUnitStateFriendCounter *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateBase_Phase4Pre(void *);
+#else
     M2C_UNK SlgUnitStateBase_Phase4Pre();
+#endif
     extern T_lbl_8056FFC8 *gSlgRoot;
     
     f32 v;
     T_lbl_8056FFC8 *p;
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_Phase4Pre(arg0);
+#else
     SlgUnitStateBase_Phase4Pre();
+#endif
     if ((arg0->f48 & 3) == 0) {
         p = gSlgRoot;
         if ((p->f5C->f18 & 0x0ED00000) == 0x0ED00000) {

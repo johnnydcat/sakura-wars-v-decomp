@@ -1,5 +1,8 @@
 /* Functions from 0x803866D0 to 0x80387FCC, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#ifdef TARGET_PC
+#include "revolution/gx_wgpipe.h"
+#endif
 /* structs of this unit (struct conversion, hgen) */
 /* S803866D0: first parameter of IzGlare_GetViewport, IzGxSetViewportScissor */
 #define S803866D0_MEMBERS \
@@ -142,6 +145,13 @@ void IzGxSetMatColor(const Color4f *arg0) {
     GXSetChanMatColor(4, sp8);
 }
 
+#ifdef TARGET_PC
+/* PC: SDK prototypes (GX enums are int-sized) */
+void GXClearVtxDesc(void);
+void GXSetVtxDesc(s32, s32);
+void GXSetVtxAttrFmt(s32, s32, s32, s32, u8);
+void GXBegin(s32, s32, u16);
+#endif
 void IzGlare_DrawTexQuad(Color4f *arg0, f32 x, f32 y, s32 width, s32 height) {
 #pragma dont_inline on
 
@@ -153,6 +163,28 @@ void IzGlare_DrawTexQuad(Color4f *arg0, f32 x, f32 y, s32 width, s32 height) {
     GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
     GXBegin(0x80, 0, 4);
 
+#ifdef TARGET_PC
+    SWV_WGP_F32(x);
+    SWV_WGP_F32(y);
+    SWV_WGP_F32(1.0f);
+    SWV_WGP_F32(0.0f);
+    SWV_WGP_F32(0.0f);
+    SWV_WGP_F32((f32)width + x);
+    SWV_WGP_F32(y);
+    SWV_WGP_F32(1.0f);
+    SWV_WGP_F32(1.0f);
+    SWV_WGP_F32(0.0f);
+    SWV_WGP_F32((f32)width + x);
+    SWV_WGP_F32((f32)height + y);
+    SWV_WGP_F32(1.0f);
+    SWV_WGP_F32(1.0f);
+    SWV_WGP_F32(1.0f);
+    SWV_WGP_F32(x);
+    SWV_WGP_F32((f32)height + y);
+    SWV_WGP_F32(1.0f);
+    SWV_WGP_F32(0.0f);
+    SWV_WGP_F32(1.0f);
+#else
     *(volatile f32 *)0xCC008000 = x;
     *(volatile f32 *)0xCC008000 = y;
     *(volatile f32 *)0xCC008000 = 1.0f;
@@ -173,6 +205,7 @@ void IzGlare_DrawTexQuad(Color4f *arg0, f32 x, f32 y, s32 width, s32 height) {
     *(volatile f32 *)0xCC008000 = 1.0f;
     *(volatile f32 *)0xCC008000 = 0.0f;
     *(volatile f32 *)0xCC008000 = 1.0f;
+#endif
 }
 
 void IzGlare_DrawQuad(Color4f *arg0, f32 x, f32 y, s32 width, s32 height) {
@@ -183,6 +216,20 @@ void IzGlare_DrawQuad(Color4f *arg0, f32 x, f32 y, s32 width, s32 height) {
     GXSetVtxAttrFmt(0, 9, 1, 4, 0);
     GXBegin(0x80, 0, 4);
 
+#ifdef TARGET_PC
+    SWV_WGP_F32(x);
+    SWV_WGP_F32(y);
+    SWV_WGP_F32(1.0f);
+    SWV_WGP_F32((f32)width + x);
+    SWV_WGP_F32(y);
+    SWV_WGP_F32(1.0f);
+    SWV_WGP_F32((f32)width + x);
+    SWV_WGP_F32((f32)height + y);
+    SWV_WGP_F32(1.0f);
+    SWV_WGP_F32(x);
+    SWV_WGP_F32((f32)height + y);
+    SWV_WGP_F32(1.0f);
+#else
     *(volatile f32 *)0xCC008000 = x;
     *(volatile f32 *)0xCC008000 = y;
     *(volatile f32 *)0xCC008000 = 1.0f;
@@ -195,6 +242,7 @@ void IzGlare_DrawQuad(Color4f *arg0, f32 x, f32 y, s32 width, s32 height) {
     *(volatile f32 *)0xCC008000 = x;
     *(volatile f32 *)0xCC008000 = (f32)height + y;
     *(volatile f32 *)0xCC008000 = 1.0f;
+#endif
 }
 
 Color4f lbl_80439B68 = {1.0f, 1.0f, 1.0f, 1.0f};
@@ -584,7 +632,11 @@ void IzStdMemcpy(void);
 u8 IzTaskSystem_vtbl[];
 u8 IzBase_vtbl[];
 
+#ifdef TARGET_PC
+const u8 lbl_803DAFB8[0x10] = { 0x00, 0x00, 0x80, 0x3F, 0x00, 0x00, 0x80, 0x3F, 0x00, 0x00, 0x80, 0x3F, 0x00, 0x00, 0x80, 0x3F }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 const u8 lbl_803DAFB8[0x10] = { 0x3F, 0x80, 0x00, 0x00, 0x3F, 0x80, 0x00, 0x00, 0x3F, 0x80, 0x00, 0x00, 0x3F, 0x80, 0x00, 0x00 };
+#endif
 
 #pragma force_active on
 s32 lbl_80570AD0 = 0;  /* 0x80570AD0 */

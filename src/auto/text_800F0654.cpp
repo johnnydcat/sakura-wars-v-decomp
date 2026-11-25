@@ -116,9 +116,21 @@ void *GnkTask_New(s32);
 
 extern SlgMain *gSlgMain;
 
+#ifdef TARGET_PC
+void *SlgUnitDoukokuB_ctor(SlgUnit *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: r4-r7 passed through to SlgUnit_ctor */
+#else
 void *SlgUnitDoukokuB_ctor(SlgUnit *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *a);
+#endif
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitDoukokuB_vtbl);
     arg0->f34 = &SlgUnitDoukokuB_vtbl[14];
     return arg0;
@@ -147,9 +159,17 @@ void SlgUnitDoukokuB_SlotD0(void *arg0) {
 }
 
 void *SlgUnitDoukokuBStateAtkNormal_ctor(SlgUnitDoukokuBStateAtkNormal *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through per asm */
+#else
     SlgUnitStateAtkNormal_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitDoukokuBStateAtkNormal_vtbl);
     arg0->f34 = &SlgUnitDoukokuBStateAtkNormal_vtbl[14];
     arg0->f48 = arg0->f48 | 0x20;
@@ -289,7 +309,11 @@ void SlgUnitDoukokuBStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitDoukokuBStateAtkNormal_dtor((SlgUnitDoukokuBStateAtkNormal *)((char *) arg0 - offsetof(SlgUnitDoukokuBStateAtkNormal, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitDoukokuC_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitDoukokuC_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitDoukokuC_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -298,11 +322,18 @@ void SlgUnitDoukokuC_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitDoukokuC_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitDoukokuC_ctor(void *arg0);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 extern const s32 lbl_803BCA40[];
 

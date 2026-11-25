@@ -14,7 +14,11 @@ typedef struct MrsLayer_fA4 MrsLayer_fA4;
 struct MrsLayer_fA4 { MrsLayer_fA4_MEMBERS };
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 void *MrsLayer_dtor(MrsLayer *arg0, s32 arg1);
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
@@ -141,7 +145,7 @@ void *MrsLayer_dtor(MrsLayer *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)MrsLayer_vtbl);
         MrsLayer_Release();
-        delete ((GnkTaskV *)arg0->fA8);
+        SWV_VDELETE(((GnkTaskV *)arg0->fA8));
         MrsPlane_RemoveLayer(arg0->fA4, arg0);
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {

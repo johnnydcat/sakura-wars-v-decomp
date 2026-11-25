@@ -67,7 +67,7 @@ extern void *AbkAction254_vtbl[16];
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
@@ -98,7 +98,11 @@ static inline f32 ReadSwapF32(f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void * AbkData_GetResource(void *arg0, s32 arg1);
 
@@ -139,7 +143,11 @@ void *AbkAction254_ctor(AbkAction254 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
   s32 count;
   u32 end;
   u32 start;
+#ifdef TARGET_PC
+  AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 passed through */
+#else
   AbkAction_ctor(arg0);
+#endif
   arg0->f4 = AbkAction254_vtbl;
   new_var = arg0;
   arg2 = fn_80056F2C(arg0);
@@ -216,7 +224,11 @@ void *AbkAction254_ctor(AbkAction254 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
 
 void *AbkAction254_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -227,7 +239,11 @@ void *AbkAction254_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction254_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction254_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction254_ctor(AbkAction254 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -235,6 +251,9 @@ void AbkAction254_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction254_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction254_GetType(void) {
@@ -244,12 +263,20 @@ s32 AbkAction254_GetType(void) {
 void AbkAction254_CalcEnter(AbkAction254 *arg0) {
     void fn_80056CC4();
     if (!(((s32)arg0->f0) & 0x40000000)) {
+#ifdef TARGET_PC
+        fn_80056CC4(arg0); /* PC: r3 = arg0 */
+#else
         fn_80056CC4();
+#endif
         arg0->f48 = (f32) (arg0->f48 - AbkAction_GetLocalTime(arg0));
     }
 }
 
+#ifdef TARGET_PC
+void AbkAction254_CalcUpdate(AbkAction254 *arg0, s32 swv_r4, f32 dt) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction254_CalcUpdate(AbkAction254 *arg0, f32 dt) {
+#endif
     void fn_80056CC4(AbkAction254 *);
     Obj803E6AB8_f2C *data;
     f32 remaining;
@@ -313,7 +340,7 @@ void AbkAction254_CalcHold(AbkAction254 *arg0) {
         arg0->f58 = 1.0f;
         arg0->f54 = 1.0f;
         raw = (arg0->f2C)->f14;
-        arg0->f34 = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
+        arg0->f34 = SWV_SWAP32(raw, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     }
 }
 
@@ -397,11 +424,11 @@ s32 fn_80056F2C(AbkAction254 *arg0) {
     switch (type) {
     case 8:
         raw = obj->f30->f0;
-        result = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24);
+        result = SWV_SWAP32(raw, (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24));
         break;
     case 0:
         raw = obj->f30->f18;
-        result = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24);
+        result = SWV_SWAP32(raw, (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24));
         break;
     }
     return result;

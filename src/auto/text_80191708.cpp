@@ -184,7 +184,11 @@ void SlgUnitStateBase_RequestState(void *arg0);
 
 M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
 
+#ifdef TARGET_PC
+void *SlgUnitStateBoot_ctor(SlgUnitStateBoot *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: r4..r7 passed through to the base ctor */
+#else
 void *SlgUnitStateBoot_ctor(SlgUnitStateBoot *arg0) {
+#endif
     M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
     s32 SlgMakeUnitResPath(Arg801CD344, s32);
     s32 SlgUnit_RemapResId(void *, s32);
@@ -197,8 +201,13 @@ void *SlgUnitStateBoot_ctor(SlgUnitStateBoot *arg0) {
     u32 temp_r3;
     s32 var_r0;
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4..r7 untouched per asm */
+    arg0->f10 = ((u8 *)SlgUnitStateBoot_vtbl);
+#else
     ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
     arg0->f10 = ((u8 *)SlgUnitStateBoot_vtbl);
+#endif
     arg0->f34.f0 = ((u8 *)SlgUnitStateBoot_vtbl) + 0x38;
     arg0->f0 = 0x544F4F42;
     arg0->f4 = arg0->f4 | 0x80000000;

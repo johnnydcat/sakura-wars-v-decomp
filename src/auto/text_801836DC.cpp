@@ -99,8 +99,14 @@ static inline Obj80405F50_f9C *GetUnk9C(void) {
 }
 
 struct StateObj {
+#ifdef TARGET_PC
+    void *swv_vt_StateObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_StateObj, 0x8, void (*)(void *))((void *)this); }
+    void SetState(s32 a0) { return SWV_VFN(swv_vt_StateObj, 0xC, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void SetState(s32 state);
+#endif
 };
 
 M2C_UNK GnkPrintf(const char *, ...);
@@ -232,11 +238,11 @@ SlgEvent *p;
 S800A40AC *manager;
 s32 i;
 obj=arg0->f58_v;
-if(obj) {delete obj;arg0->f58=0;}
+if(obj) {SWV_VDELETE(obj);arg0->f58=0;}
 obj=arg0->f70;
-if(obj) {delete obj;arg0->f70=0;}
+if(obj) {SWV_VDELETE(obj);arg0->f70=0;}
 obj=arg0->f74;
-if(obj) {delete obj;arg0->f74=0;}
+if(obj) {SWV_VDELETE(obj);arg0->f74=0;}
 handle=arg0->f78;
 if(handle) {IzHeap_Free(HyObjManager_GetHeap(),handle,0);arg0->f78=0;}
 handle=arg0->f7C;
@@ -260,13 +266,21 @@ void *SlgFile_ctor(void *,void *,const char *,s32);
 void SlgFile_Read(void *,s32,s32);
 char *SlgMakeStageEventDir(u32);
 s32 GnkGetMainHeap();
+#ifdef TARGET_PC
+void SlgEvent_SwapScriptHeader(SlgEvent *,T_fn_80184E94_arg1 *);
+#else
 void SlgEvent_SwapScriptHeader(SlgEvent *,void *);
+#endif
 s32 SlgEvent_LoadEventScript(SlgEvent *,s32,s32);
 s32 AbsSetStreamingFile(void *,s32);
 void AbsManager_PlayStart(void *,s32);
 void SlgMovie_Resume(void *);
 void *MrsGetUnit(s32);
+#ifdef TARGET_PC
+void AdvLogWin_ResetLog(void *);
+#else
 void AdvLogWin_ResetLog();
+#endif
 void AbsPhase1Pre(void *,f32);
 void *ScrSystem_FindProcess(void *,s32);
 extern s32 gSlgEvtHeap;
@@ -289,7 +303,11 @@ case 2:
 p=arg0->loader;
 if(!(p->f4&0x80000000)) {
 arg0->f50=p->f3C;
+#ifdef TARGET_PC
+SlgEvent_SwapScriptHeader(arg0,(T_fn_80184E94_arg1*)arg0->f50);
+#else
 SlgEvent_SwapScriptHeader(arg0,(void*)arg0->f50);
+#endif
 SlgEvent_LoadEventScript(arg0,arg0->f50,(s32)gSlgWork->f1C);
 p=arg0->loader;
 if(p) {
@@ -329,7 +347,11 @@ gSlgWork->fC=0;
 SlgEvent_ReleaseEventScript(arg0);
 arg0->f64=0;
 SlgMovie_Resume(gSlgRoot->f64);
+#ifdef TARGET_PC
+{ void *logwin = MrsGetUnit(0x1003); if(logwin) AdvLogWin_ResetLog(logwin); }
+#else
 if(MrsGetUnit(0x1003)) AdvLogWin_ResetLog();
+#endif
 arg0->state=0;
 break;
 }
@@ -627,7 +649,7 @@ void SlgEvent_AbsPlayEnd(SlgEvent *arg0) {
     }
     obj = arg0->f58_v;
     if (obj != NULL) {
-        delete obj;
+        SWV_VDELETE(obj);
         arg0->f58 = 0;
     }
     temp = arg0->f54;
@@ -637,12 +659,12 @@ void SlgEvent_AbsPlayEnd(SlgEvent *arg0) {
     }
     obj = arg0->f70;
     if (obj != NULL) {
-        delete obj;
+        SWV_VDELETE(obj);
         arg0->f70 = 0;
     }
     obj = arg0->f74;
     if (obj != NULL) {
-        delete obj;
+        SWV_VDELETE(obj);
         arg0->f74 = 0;
     }
     temp2 = arg0->f78;
@@ -875,7 +897,7 @@ s32 SlgEvent_AllocAbrHeaps(SlgEvent *arg0, s32 arg1) {
 void SlgEvent_SwapScriptHeader(SlgEvent *arg0, T_fn_80184E94_arg1 *arg1) {
  u32 a,b,c,d,e,f,g,h,i,j,k,l,m;
  u32 x=arg1->f8;
- u32 *p=(u32*)((u8*)arg1+(__rlwimi((x>>8)&0xFF00,x,8,24,31)|__rlwimi((x<<8)&0xFF0000,x,24,0,7)));
+ u32 *p=(u32*)((u8*)arg1+(SWV_SWAP32(x, __rlwimi((x>>8)&0xFF00,x,8,24,31)|__rlwimi((x<<8)&0xFF0000,x,24,0,7))));
  u32 *q;
  s32 n;
 a=p[0]; p[0]=__lwbrx(&a,0);

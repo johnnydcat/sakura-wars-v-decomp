@@ -229,7 +229,14 @@ s32 SlgUnit_CreateThinker(void);
 
 M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
+#ifdef TARGET_PC
+struct T_fn_800F8378_arg0;
+#endif
+#ifdef TARGET_PC
+void * SlgUnitEntHead_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitEntHead_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitEntHead_ctor(struct T_fn_800F8378_arg0 *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4);
     void *GnkTask_New(s32);
     T_fn_800F8378_arg0 *temp_r3;
@@ -238,6 +245,9 @@ void SlgUnitEntHead_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitEntHead_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 typedef struct UnkVec4_1045Words { u32 w[sizeof(UnkVec4_1045) / 4]; } UnkVec4_1045Words; /* UnkVec4_1045 as words: C++ would copy it member by member */
@@ -356,11 +366,19 @@ void * SlgUnitEntHeadStateLockon_ctor(SlgUnitEntHeadStateLockon *arg0, SlgUnitEn
 
 void * SlgUnitEntHeadStateAtkNormal_ctor(SlgUnitEntHeadStateAtkNormal *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
+#ifdef TARGET_PC
+void * SlgUnitEntHeadStateDestroy_ctor(struct T_fn_800F8E98_arg0 *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4);
+#else
 void * SlgUnitEntHeadStateDestroy_ctor(struct T_fn_800F8E98_arg0 *arg0);
+#endif
 
 void * SlgUnitEntSteam_ctor(void *arg0);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
 
 void IzMtx_CopyRotY(void *a, void *b, s32 c);
@@ -402,9 +420,17 @@ extern void *SlgUnitEntHead_vtbl[];
 /* T_fn_800F8378_arg0: what arg0 of SlgUnitEntHead_ctor points to */
 typedef struct T_fn_800F8378_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x494]; s32 f4CC; } T_fn_800F8378_arg0;
 void *SlgUnitEntHead_ctor(T_fn_800F8378_arg0 *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, (s32)unused1, unused2, unused3, (void *)unused4); /* PC: r4..r7 forwarded */
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitEntHead_vtbl;
     arg0->f34 = &SlgUnitEntHead_vtbl[14];
     arg0->f4CC = 0;
@@ -423,7 +449,11 @@ void *SlgUnitEntHead_CreateState(SlgUnitEntHead *arg0, s32 arg1, s32 arg2, s32 a
     M2C_UNK SlgUnit_DeleteAbk(s32, s32);
     M2C_UNK SlgUnitEntHead_UpdateSpiralNodes(SlgUnitEntHead *);
     void *SlgUnitEntHeadStateAtkNormal_ctor(SlgUnitEntHeadStateAtkNormal *, s32, s32, s32, s32, s32);
+#ifdef TARGET_PC
+    void *SlgUnitEntHeadStateDestroy_ctor(struct T_fn_800F8E98_arg0 *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4);
+#else
     void *SlgUnitEntHeadStateDestroy_ctor(struct T_fn_800F8E98_arg0 *);
+#endif
     void *SlgUnitEntHeadStateLockon_ctor(SlgUnitEntHeadStateLockon *, SlgUnitEntHead *, s32, s32, s32, void *);
     extern T_lbl_8056FFBC *gSlgWork;
 
@@ -568,7 +598,11 @@ void SlgUnitEntHead_OnMessage(SlgUnitEntHead *arg0, s32 arg1) {
 
     M2C_UNK SlgUnitEntHead_UpdateSpiralNodes(SlgUnitEntHead *);
 
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(void *, s32))SlgUnit_OnMessage)(arg0, arg1); /* PC: r3/r4 passed through per asm */
+#else
     ((M2C_UNK (*)())SlgUnit_OnMessage)();
+#endif
     if (arg1 == 0x3F && (arg0->f8C)->f4 == arg0) {
         SlgUnitEntHead_UpdateSpiralNodes(arg0);
     }
@@ -604,7 +638,11 @@ M2C_UNK SlgUnitEntHead_UpdateSpiralNodes(SlgUnitEntHead *arg0) {
 #pragma global_optimizer reset
 
 void *SlgUnitEntHeadStateLockon_ctor(SlgUnitEntHeadStateLockon *arg0, SlgUnitEntHead *arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateLockon_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateLockon_ctor(void *);
+#endif
     s32 IzFtoI(f32);
     u32 SlgUnit_RemapResId(void *, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
@@ -630,7 +668,11 @@ void *SlgUnitEntHeadStateLockon_ctor(SlgUnitEntHeadStateLockon *arg0, SlgUnitEnt
     s32 value;
     S801CBC9C *p;
 
+#ifdef TARGET_PC
+    SlgUnitStateLockon_ctor(arg0, (s32)arg1, arg2, arg3, arg4); /* PC: r4..r7 forwarded */
+#else
     SlgUnitStateLockon_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitEntHeadStateLockon_vtbl;
     arg0->f34.f0 = &SlgUnitEntHeadStateLockon_vtbl[14];
     arg0->f78 = 0;
@@ -739,9 +781,15 @@ void SlgUnitEntHeadStateLockon_Exit(SlgUnitEntHeadStateLockon *arg0) {
 }
 
 void *SlgUnitEntHeadStateAtkNormal_ctor(SlgUnitEntHeadStateAtkNormal *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, s32, s32, s32, s32);
+
+    SlgUnitStateAtkNormal_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3..r7 forwarded */
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor();
 
     SlgUnitStateAtkNormal_ctor();
+#endif
     arg0->f10 = SlgUnitEntHeadStateAtkNormal_vtbl;
     arg0->f34 = &SlgUnitEntHeadStateAtkNormal_vtbl[14];
     arg0->f88 = 0;
@@ -818,10 +866,20 @@ void SlgUnitEntHeadStateAtkNormal_OnMessage(SlgUnitEntHeadStateAtkNormal *arg0, 
 
 /* T_fn_800F8E98_arg0: what arg0 of SlgUnitEntHeadStateDestroy_ctor points to */
 typedef struct T_fn_800F8E98_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x10]; s32 f48; u8 p4C[0x28]; s32 f74; } T_fn_800F8E98_arg0;
+#ifdef TARGET_PC
+void *SlgUnitEntHeadStateDestroy_ctor(T_fn_800F8E98_arg0 *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4) {
+#else
 void *SlgUnitEntHeadStateDestroy_ctor(T_fn_800F8E98_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDestroy_ctor(void *, void *, s32, s32, s32);
+
+    SlgUnitStateDestroy_ctor(arg0, pc_a1, pc_a2, pc_a3, pc_a4); /* PC: r3 = arg0 */
+#else
     M2C_UNK SlgUnitStateDestroy_ctor();
 
     SlgUnitStateDestroy_ctor();
+#endif
     arg0->f10 = SlgUnitEntHeadStateDestroy_vtbl;
     arg0->f34 = &SlgUnitEntHeadStateDestroy_vtbl[14];
     arg0->f74 = 0;
@@ -988,7 +1046,11 @@ void SlgUnitEntHeadStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitEntHeadStateDestroy_dtor((SlgUnitEntHeadStateDestroy *)((char *)arg0 - offsetof(SlgUnitEntHeadStateDestroy, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitEntSteam_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitEntSteam_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitEntSteam_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -997,6 +1059,9 @@ void SlgUnitEntSteam_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitEntSteam_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 /* .data 803F8F18-803F9168 */

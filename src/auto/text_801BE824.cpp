@@ -333,7 +333,11 @@ typedef struct V4Words { u32 w[sizeof(struct V4) / 4]; } V4Words; /* V4 as words
 
 M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
 
+#ifdef TARGET_PC
+static inline V4Words V4_Sub(const struct V4 *a, const void *b) { V4Words pc_r; ((void (*)(void *, const void *, const void *))IzVec_Sub)(&pc_r, (const void *)(a), (const void *)(b)); return pc_r; } /* PC: struct return of a void out-pointer function (PPC: hidden r3); i386 sret would not match */
+#else
 static inline V4Words V4_Sub(const struct V4 *a, const void *b) { return ((V4Words (*)(const void *, const void *))IzVec_Sub)(a, b); }
+#endif
  static inline f32 AngleToDeg801BEDF0(s32 a) { return 0.00549316406f * IzItoF(a); }
 static inline s32 WrapAngle801BEDF0(s32 v) {
     s32 lo = v & 0xFFFF;
@@ -371,10 +375,21 @@ static inline s16 RoundUpToMultiple(s16 value, s16 unit) {
 
 struct ClipObj {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_ClipObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_ClipObj, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_ClipObj, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_ClipObj, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_ClipObj, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_ClipObj, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_ClipObj, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_ClipObj, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02();
     virtual void v03(s32 arg0, s32 arg1);
     virtual void v04(); virtual void v05();
     virtual void v06(s32 arg0);
+#endif
 };
 
 M2C_UNK SlgCollision_AddObject(s32, void *, s32, s32);
@@ -396,7 +411,12 @@ struct ObjBase4 {
 };
 
 struct DelObj4 : ObjBase4 {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 void *SlgUnits_FindByCharId(void *, s32, s32);
@@ -543,13 +563,13 @@ if(value) SlgUnit_DeleteAbkByOwner(arg0,value);
 GnuMdlInfo_DetachGro3(arg0->f21C,2);
 GnuMdlInfo_DetachData(arg0->f21C,2);
 p=(Obj80406E20V *)arg0->f224;
-if(p) { delete p; arg0->f224=0; }
+if(p) { SWV_VDELETE(p); arg0->f224=0; }
 p=(Obj80406E20V *)arg0->f228;
-if(p) { delete p; arg0->f228=0; }
+if(p) { SWV_VDELETE(p); arg0->f228=0; }
 p=(Obj80406E20V *)arg0->f230;
-if(p) { delete (DelObj4*)p; arg0->f230=0; }
+if(p) { SWV_VDELETE((DelObj4*)p); arg0->f230=0; }
 p=(Obj80406E20V *)arg0->f234;
-if(p) { delete (DelObj4*)p; arg0->f234=0; }
+if(p) { SWV_VDELETE((DelObj4*)p); arg0->f234=0; }
 SlgUnit_ReleaseAreaMoveRes(arg0); fn_801BD2D4(arg0);
 p=(Obj80406E20V *)arg0->f4BC;
 if(p) { p->m800074F8(); arg0->f4BC=0; }
@@ -675,9 +695,17 @@ s16 fn_801BEDF0(SlgUnitTn2 *arg0,V4 *arg1) {
 }
 #pragma pop
 
+#ifdef TARGET_PC
+s32 fn_801BF10C(SlgUnit *arg0, V4 *arg1) { /* PC: r3/r4 pass through to fn_801BEDF0 */
+#else
 s32 fn_801BF10C(SlgUnit *arg0) {
+#endif
     s16 fn_801BEDF0(SlgUnitTn2 *arg0, V4 *arg1);
+#ifdef TARGET_PC
+    return fn_801BEDF0((SlgUnitTn2 *)arg0, arg1) < arg0->f7A;
+#else
     return ((s16 (*)(void))fn_801BEDF0)() < arg0->f7A;
+#endif
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
@@ -1279,7 +1307,11 @@ ActorDeltaReturn SlgUnit_ApplyPendingDeltas(T_fn_801C0774_arg0 *actor) {
     void *linked;
     settings = gSlgWork->f50;
     
+#ifdef TARGET_PC
+    f64 floor(f64);
+#else
     f64 floor(f32);
+#endif
     s32 SlgGetCharCategory(s32);
     s32 fn_801CC724(s32);
     if (arg0->f3D8 < 0.0f) {
@@ -1899,7 +1931,11 @@ static inline void Body801C4808(S_Body801C4808_801BE824 *arg0) {
     s32 fn_801C0C48(S801A67E0 *);
     s32 GnuValue_GetInt(void *);
     s32 fn_801C128C(SlgUnitTn2 *);
+#ifdef TARGET_PC
+    s32 fn_801A64EC(Arg801A64EC, s32);
+#else
     s32 fn_801A64EC(void *, s32);
+#endif
     s32 fn_801C6614(void *);
     void SlgUnitSys_SetActive(void *, s32, s32);
     void fn_801C319C(void *);

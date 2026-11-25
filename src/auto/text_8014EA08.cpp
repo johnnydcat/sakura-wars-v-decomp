@@ -45,8 +45,16 @@ M2C_UNK SlgUnit_RequestState(void*,s32,s32,s32,s32,f32);
 M2C_UNK fn_801CC03C(void *, s32);
 s32 fn_801CC49C(void *, void *);
 
+#ifdef TARGET_PC
+void *SlgArmsHelpMe_ctor(SlgArmsHelpMe *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: ctor args forwarded to SlgArmsProtectsHelpMeBase_ctor */
+#else
 void *SlgArmsHelpMe_ctor(SlgArmsHelpMe *arg0) {
+#endif
+#ifdef TARGET_PC
+    void SlgArmsProtectsHelpMeBase_ctor(void *, s32, s32, s32, s32);
+#else
     void SlgArmsProtectsHelpMeBase_ctor(void *);
+#endif
     M2C_UNK fn_801CC03C(void *, s32);
     s32 fn_801CC49C(void *, void *);
     extern void *SlgArmsHelpMe_vtbl[];
@@ -54,7 +62,11 @@ void *SlgArmsHelpMe_ctor(SlgArmsHelpMe *arg0) {
     s32 buf[8];
     s32 temp_r0;
 
+#ifdef TARGET_PC
+    SlgArmsProtectsHelpMeBase_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgArmsProtectsHelpMeBase_ctor(arg0);
+#endif
     arg0->f10 = ((s32 *)SlgArmsHelpMe_vtbl);
     arg0->f34 = &SlgArmsHelpMe_vtbl[14];
     arg0->f0 = 0x4D484153;
@@ -91,11 +103,19 @@ M2C_UNK SlgArmsHelpMe_dtor(void *arg0, s32 arg1) {
 }
 
 void SlgArmsHelpMe_Phase2Pre(SlgArmsHelpMe *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsProtectsHelpMeBase_Phase2Pre(void *);
+#else
     M2C_UNK SlgArmsProtectsHelpMeBase_Phase2Pre(void);
+#endif
     M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
     extern T_lbl_8056FFBC *gSlgWork;
 
+#ifdef TARGET_PC
+    SlgArmsProtectsHelpMeBase_Phase2Pre(arg0); /* PC: r3 = arg0 */
+#else
     SlgArmsProtectsHelpMeBase_Phase2Pre();
+#endif
     if (arg0->f4C == 9 && SlgArmsBase_CountDown(arg0) != 0) {
         SlgUnit_RequestState(gSlgWork->f68, 0x19,
                     (s32)arg0->f1A8[arg0->f1C8], 0, 1, 0.0f);
@@ -171,10 +191,16 @@ void SlgArmsProtectsHelpMeBase_Slot50(void) {
 
 }
 
+#ifdef TARGET_PC
+void SlgArmsHelpMe_dtor_thunk(s32 arg0, s32 arg1) {
+    SlgArmsHelpMe_dtor((void *)(arg0 - offsetof(SlgArmsHelpMe, f34)), arg1);
+}
+#else
 void SlgArmsHelpMe_dtor_thunk(s32 arg0) {
     M2C_UNK SlgArmsHelpMe_dtor(s32);
     SlgArmsHelpMe_dtor(arg0 - offsetof(SlgArmsHelpMe, f34));
 }
+#endif
 
 /* data (moved from auto_data/data_80401CA0.c) */
 extern void SlgArmsProtectsHelpMeBase_Phase1Pre();

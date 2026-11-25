@@ -34,7 +34,12 @@ s32 AbkData_SelectObject(void *, u32);
 
 struct VSlot4 {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VSlot4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00(s32 a0) { return SWV_VFN(swv_vt_VSlot4, 0x8, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(s32);
+#endif
 };
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
@@ -49,7 +54,11 @@ typedef struct UnkStack80021FC4 {
 } UnkStack80021FC4;
 
 void *AbkPlayer_ctor(AbkPlayer *arg0,f32 farg0) {
+#ifdef TARGET_PC
+void AbkBase_ctor(AbkBase *); M2C_UNK IzMtx_Identity(void *);
+#else
 void AbkBase_ctor(AbkBase *); M2C_UNK IzMtx_Identity();
+#endif
  
 AbkBase_ctor((AbkBase *)arg0);
 arg0->f0=0;
@@ -721,21 +730,37 @@ void AbkPlayer_SendMessage(AbkPlayer *arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
     }
 }
 
+#ifdef TARGET_PC
+s32 AbkPlayer_GetSceneRootMatrix(s32 *arg0, s32 arg1) { /* PC: r4 (the scene id) passes through to FindScene */
+#else
 s32 AbkPlayer_GetSceneRootMatrix(s32 *arg0) {
+#endif
     s32 AbkPlayer_FindScene(AbkPlayer *arg0, s32 arg1);
     s32 AbkScene_GetRootMatrix(void *arg0);
     s32 r;
+#ifdef TARGET_PC
+    if (!(*arg0 & 0x40000000) && ((r = AbkPlayer_FindScene((AbkPlayer *)arg0, arg1)) != 0)) {
+#else
     if (!(*arg0 & 0x40000000) && ((r = ((s32 (*)(s32 *))AbkPlayer_FindScene)(arg0)) != 0)) {
+#endif
         return AbkScene_GetRootMatrix((void *)r);
     }
     return 0;
 }
 
+#ifdef TARGET_PC
+s32 AbkPlayer_GetSceneRootHyObject(s32 *arg0, s32 arg1) { /* PC: r4 (the scene id) passes through to FindScene */
+#else
 s32 AbkPlayer_GetSceneRootHyObject(s32 *arg0) {
+#endif
     s32 AbkPlayer_FindScene(AbkPlayer *arg0, s32 arg1);
     s32 AbkScene_GetRootHyObject(void *arg0);
     s32 r;
+#ifdef TARGET_PC
+    if (!(*arg0 & 0x40000000) && ((r = AbkPlayer_FindScene((AbkPlayer *)arg0, arg1)) != 0)) {
+#else
     if (!(*arg0 & 0x40000000) && ((r = ((s32 (*)(s32 *))AbkPlayer_FindScene)(arg0)) != 0)) {
+#endif
         return AbkScene_GetRootHyObject((void *)r);
     }
     return 0;

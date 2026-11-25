@@ -100,7 +100,11 @@ void *SlgEventScrInstSys2Set_Create(s32 arg0) {
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     void *GnkNew(s32);
     extern M2C_UNK Variant_ctor[];
+#ifdef TARGET_PC
+    M2C_UNK Variant_dtor();
+#else
     extern M2C_UNK Variant_dtor[];
+#endif
     extern M2C_UNK ScrInst_vtbl[7];
     SlgEventScrInstSys2 *temp_r3;
 
@@ -1024,7 +1028,7 @@ extern void SlgMsgNode_BroadcastMessage();
    0x80403FD8, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 #pragma readonly_strings on
-void *SlgEventScrSys2CmdTable[0x9A] = { (void *)0x43000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysBgmLoadStart", (void *)0x00000000, (void *)0x43010000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysBgmWaitLoad", (void *)0x00000000, (void *)0x43020000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysBgmCancelPause", (void *)0x00000000, (void *)0x43030000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysBgmStop", (void *)0x00000000, (void *)0x43040800, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysBgmVolumeSet", (void *)0x00000000, (void *)0x43050000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeLoad", (void *)0x00000000, (void *)0x43060000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeRelease", (void *)0x00000000, (void *)0x43070800, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSePlay", (void *)0x00000000, (void *)0x43080000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeStop", (void *)0x00000000, (void *)0x43090000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeStopAll", (void *)0x00000000, (void *)0x430A0800, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMovieLoadStart", (void *)0x00000000, (void *)0x430B0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMovieWaitLoad", (void *)0x00000000, (void *)0x430C0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMoviePause", (void *)0x00000000, (void *)0x430D0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMovieStop", (void *)0x00000000, (void *)0x430E0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMovieWaitPlayEnd", (void *)0x00000000, (void *)0x430F0000, (void *)0x00000005, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMovieFade", (void *)0x00000000, (void *)0x43100000, (void *)0x00000003, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeLinkSimpleNotice", (void *)0x00000000, (void *)0x43110800, (void *)0x00000003, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeVolumeSet", (void *)0x00000000, (void *)0x43120800, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysVibrationPlay", (void *)0x00000000, (void *)0x43130000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysVibrationStop", (void *)0x00000000, (void *)0x43140000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeUnLinkSimpleNotice", (void *)0x00000000, (void *)0x7FFF0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+void *SlgEventScrSys2CmdTable[0x9A] = { (void *)SWV_U16PAIR(0x43000000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysBgmLoadStart", (void *)0x00000000, (void *)SWV_U16PAIR(0x43010000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysBgmWaitLoad", (void *)0x00000000, (void *)SWV_U16PAIR(0x43020000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysBgmCancelPause", (void *)0x00000000, (void *)SWV_U16PAIR(0x43030000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysBgmStop", (void *)0x00000000, (void *)SWV_U16PAIR(0x43040800), (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysBgmVolumeSet", (void *)0x00000000, (void *)SWV_U16PAIR(0x43050000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeLoad", (void *)0x00000000, (void *)SWV_U16PAIR(0x43060000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeRelease", (void *)0x00000000, (void *)SWV_U16PAIR(0x43070800), (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSePlay", (void *)0x00000000, (void *)SWV_U16PAIR(0x43080000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeStop", (void *)0x00000000, (void *)SWV_U16PAIR(0x43090000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeStopAll", (void *)0x00000000, (void *)SWV_U16PAIR(0x430A0800), (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMovieLoadStart", (void *)0x00000000, (void *)SWV_U16PAIR(0x430B0000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMovieWaitLoad", (void *)0x00000000, (void *)SWV_U16PAIR(0x430C0000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMoviePause", (void *)0x00000000, (void *)SWV_U16PAIR(0x430D0000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMovieStop", (void *)0x00000000, (void *)SWV_U16PAIR(0x430E0000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMovieWaitPlayEnd", (void *)0x00000000, (void *)SWV_U16PAIR(0x430F0000), (void *)0x00000005, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMovieFade", (void *)0x00000000, (void *)SWV_U16PAIR(0x43100000), (void *)0x00000003, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeLinkSimpleNotice", (void *)0x00000000, (void *)SWV_U16PAIR(0x43110800), (void *)0x00000003, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeVolumeSet", (void *)0x00000000, (void *)SWV_U16PAIR(0x43120800), (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysVibrationPlay", (void *)0x00000000, (void *)SWV_U16PAIR(0x43130000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysVibrationStop", (void *)0x00000000, (void *)SWV_U16PAIR(0x43140000), (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeUnLinkSimpleNotice", (void *)0x00000000, (void *)SWV_U16PAIR(0x7FFF0000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 void *SlgEventScrInstSys2_vtbl[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())SlgEventScrInstSys2_dtor), (void *)SlgEventScrInstSys2_Init, (void *)ScrInst_Slot10, (void *)ScrInst_LogCall, (void *)ScrInst_LogResult, (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstSys2_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
 void *SlgEventScrInstSys2Set_vtbl[0xA] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())SlgEventScrInstSys2Set_dtor), (void *)((void (*)())SlgEventScrInstSys2Set_GetCmdTable), (void *)((void (*)())SlgEventScrInstSys2Set_Create), (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstSys2Set_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
 static PtmfConst lbl_80403FD8_ptmf2C0 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstSys2_slgSysBgmLoadStart };
@@ -1074,12 +1078,28 @@ void SlgEventScrInstSys2_SInit(void) {
 }
 
 /* ---- moved from auto/text_8017C100.c (functions 0x8017C100-0x8017C110: same original file) ---- */
+#ifdef TARGET_PC
+void SlgEventScrInstSys2Set_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgEventScrInstSys2Set_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgEventScrInstSys2Set_dtor)(arg0 - 4, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgEventScrInstSys2Set_dtor)(arg0 - 4);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgEventScrInstSys2_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgEventScrInstSys2_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgEventScrInstSys2_dtor)(arg0 - 0x2C0, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgEventScrInstSys2_dtor)(arg0 - 0x2C0);
+#endif
 }
 /* ---- end of moved functions (pragma state balanced) ---- */
 

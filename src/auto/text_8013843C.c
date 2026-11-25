@@ -111,7 +111,11 @@ void * SlgUnitKodokuThinker_dtor(SlgUnitStateBase *arg0, s32 arg1);
 void SlgUnitKodoku_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitKodoku_OnMessageThunk(s32 arg0, s32 arg1);
 void SlgUnitKodokuStateDestroy_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgThinkKodokuOsen_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgThinkKodokuOsen_dtorThunk(s32 arg0);
+#endif
 void SlgUnitKodokuThinker_dtorThunk(s32 arg0, s32 arg1);
 M2C_UNK SlgUnit_SlotB0(void *);
 M2C_UNK IzTask_Phase2Pre(void *);
@@ -203,24 +207,52 @@ extern "C" void *GnkTask_New(s32);
 
 struct UnkSelection {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_UnkSelection; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_UnkSelection, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_UnkSelection, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_UnkSelection, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_UnkSelection, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_UnkSelection, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_UnkSelection, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_UnkSelection, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02();
     virtual void v03(s32, s32); virtual void v04(); virtual void v05();
     virtual void v06(s32);
+#endif
 };
 struct UnkSelectionOwner {
     u8 pad[0x14];
     UnkSelection selection;
 };
+#ifdef TARGET_PC
+static inline void SelectionSet(T_fn_801388CC_obj *obj, s32 value) {
+#else
 extern "C" static inline void SelectionSet(T_fn_801388CC_obj *obj, s32 value) {
+#endif
     UnkSelectionOwner *obj_s = (UnkSelectionOwner *)obj;
     obj_s->selection.v03(value, 1);
 }
 
 struct Unk4CC {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_Unk4CC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_Unk4CC, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_Unk4CC, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_Unk4CC, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_Unk4CC, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_Unk4CC, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_Unk4CC, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_Unk4CC, 0x20, void (*)(void *, s32))((void *)this, a0); }
+    void v07() { return SWV_VFN(swv_vt_Unk4CC, 0x24, void (*)(void *))((void *)this); }
+    void v08(s32 a0) { return SWV_VFN(swv_vt_Unk4CC, 0x28, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(s32 arg); virtual void v07();
     virtual void v08(s32 arg);
+#endif
 };
 
 static inline void CallUnk4CCV06(void *obj, s32 arg) {
@@ -241,9 +273,17 @@ extern T_lbl_8056FF88 *gSlgMain;
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+void *SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
+#ifdef TARGET_PC
+extern const s32 lbl_803BCA40[];
+#else
 const s32 lbl_803BCA40[];
+#endif
 
 M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
@@ -251,9 +291,17 @@ M2C_UNK SlgThinkBase_ctor(void *, s32, s32, s32);
 
 f32 GnuValue_GetFloat(s32);
 
+#ifdef TARGET_PC
+void *SlgUnitKodoku_ctor(SlgUnitKodoku *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+#else
 void *SlgUnitKodoku_ctor(SlgUnitKodoku *arg0) {
+#endif
     
+#ifdef TARGET_PC
+    void *SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor();
+#endif
     u32 SlgUnit_RemapResId(void *, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
     GnuMdlInfo *temp_r5;
@@ -262,7 +310,11 @@ void *SlgUnitKodoku_ctor(SlgUnitKodoku *arg0) {
     GnuMdlInfo_entry *var_r3;
     T_fn_8013843C_obj *obj;
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitKodoku_vtbl);
     arg0->f34 = &SlgUnitKodoku_vtbl[14];
     if (arg0->f21C == NULL) {
@@ -285,7 +337,7 @@ void *SlgUnitKodoku_ctor(SlgUnitKodoku *arg0) {
             var_r4 = 0;
         }
     }
-    obj = SlgUnit_CreateAbkFromDesc(arg0, var_r4, 0x2710, 0);
+    obj = PC_CAST(T_fn_8013843C_obj *) SlgUnit_CreateAbkFromDesc(arg0, var_r4, 0x2710, 0);
     obj->f110 = 0xBB8;
     return arg0;
 }
@@ -300,7 +352,11 @@ void SlgUnitKodoku_Kill(s32 arg0) {
 
 void SlgUnitKodoku_Phase2Pre(s32 arg0) {
     M2C_UNK SlgUnit_FindFirstAbk(s32, s32);
+#ifdef TARGET_PC
+    s32 fn_801385D8(void);
+#else
     s32 fn_801385D8();
+#endif
     M2C_UNK SlgUnit_UpdateTransform(void *);
     M2C_UNK IzMtx_Copy(void *, void *);
     M2C_UNK IzTask_Phase2Pre(void *);
@@ -308,7 +364,11 @@ void SlgUnitKodoku_Phase2Pre(s32 arg0) {
 
     p = (T_fn_80138540_p *)(SlgUnit_FindFirstAbk(arg0, 0x2710));
     if (p != 0) {
+#ifdef TARGET_PC
+        if (fn_801385D8() == 0) {
+#else
         if (fn_801385D8(arg0) == 0) {
+#endif
             p->fE8 |= 8;
             return;
         }
@@ -346,12 +406,20 @@ s32 fn_801385D8(void) {
 }
 
 void SlgUnitKodoku_OnMessage(SlgUnitKodoku *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_OnMessage(s32, s32);
+#else
     M2C_UNK SlgUnit_OnMessage(s32);
+#endif
     void fn_801386A0(SlgUnitKodoku *);
     extern T_lbl_8056FF68 *gSlgFlag;
     extern s32 lbl_8056FF6C;
 
+#ifdef TARGET_PC
+    SlgUnit_OnMessage((s32)arg0, arg1);
+#else
     SlgUnit_OnMessage((s32)arg0);
+#endif
     switch (arg1) {
     case 0:
         fn_801386A0(arg0);
@@ -368,7 +436,11 @@ void fn_801386A0(SlgUnitKodoku *arg0);
 void fn_801386A0(SlgUnitKodoku *arg0) {
     s32 SlgUnit_FindFirstAbk(s32, s32);
     M2C_UNK SlgUnit_DeleteAbk(s32, s32);
+#ifdef TARGET_PC
+    void AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
+#else
     M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
+#endif
     S801CBC9C *temp_r3;
     u32 count;
     s32 scaled;
@@ -384,8 +456,8 @@ void fn_801386A0(SlgUnitKodoku *arg0) {
                     count = 3;
                 }
                 scaled = count * 2;
-                AbkPlayer_SetCurrentMomlistId((s32)temp_r3->f14, 0x3E8, 0x64, scaled);
-                AbkPlayer_SetCurrentMomlistId((s32)temp_r3->f14, 0x3EA, 0x64, scaled);
+                AbkPlayer_SetCurrentMomlistId(PC_CAST(void *)(s32)temp_r3->f14, 0x3E8, 0x64, scaled);
+                AbkPlayer_SetCurrentMomlistId(PC_CAST(void *)(s32)temp_r3->f14, 0x3EA, 0x64, scaled);
             }
         }
     }
@@ -411,7 +483,7 @@ s32 SlgUnitKodoku_CreateState(SlgUnitKodoku *arg0, s32 arg1, s32 arg2, s32 arg3)
         }
         p = GnkTask_New(0x80);
         if (p != NULL) {
-            p = SlgUnitKodokuStateDestroy_ctor(p, arg0, arg1, arg2, arg3);
+            p = SlgUnitKodokuStateDestroy_ctor(PC_CAST(SlgUnitKodokuStateDestroy *) p, arg0, arg1, arg2, arg3);
         }
         return (s32) p;
     }
@@ -424,7 +496,7 @@ void *SlgUnitKodoku_CreateThinker(s32 arg0) {
     
     SlgThinkCtrl *temp_r3;
 
-    temp_r3 = GnkTask_New(0x294);
+    temp_r3 = PC_CAST(SlgThinkCtrl *) GnkTask_New(0x294);
     if (temp_r3 != NULL) {
         SlgThinkCtrl_ctor(temp_r3, arg0);
         temp_r3->f10 = ((u8 *)SlgUnitKodokuThinker_vtbl);
@@ -435,7 +507,11 @@ void *SlgUnitKodoku_CreateThinker(s32 arg0) {
 
 void * SlgUnitKodokuStateDestroy_ctor(SlgUnitKodokuStateDestroy *arg0, SlgUnitKodoku *arg1, s32 arg2, s32 arg3, s32 arg4);
 void *SlgUnitKodokuStateDestroy_ctor(SlgUnitKodokuStateDestroy *arg0, SlgUnitKodoku *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDestroy_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor();
+#endif
     
     extern const f32 lbl_80572D58;
 
@@ -452,7 +528,11 @@ void *SlgUnitKodokuStateDestroy_ctor(SlgUnitKodokuStateDestroy *arg0, SlgUnitKod
 void SlgUnitKodokuStateDestroy_Phase1Pre(SlgUnitKodokuStateDestroy *arg0) {
     typedef struct { f32 x, y, z, w; } Vec4f;
     s32 AbkPlayer_IsScenePlaying(void *, s32);
+#ifdef TARGET_PC
+    void AbkPlayer_SetCurrentMomlistId(void *, s32, s32, s32);
+#else
     M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
+#endif
     M2C_UNK SlgUnitStateDestroy_Phase1Pre(void *);
     M2C_UNK SlgSePlay(s32, s32, s32, s32, f32);
     extern T_lbl_8056FFC8 *gSlgRoot;
@@ -481,7 +561,7 @@ void SlgUnitKodokuStateDestroy_Phase1Pre(SlgUnitKodokuStateDestroy *arg0) {
         n = (arg0->f4C)->f9C;
         if (n > 3) n = 3;
         if (n < 0) n = 0;
-        AbkPlayer_SetCurrentMomlistId((s32)((u8 *)&obj->f14), 0x3E9, 0x64, n);
+        AbkPlayer_SetCurrentMomlistId(PC_CAST(void *)(s32)((u8 *)&obj->f14), 0x3E9, 0x64, n);
         SlgSePlay(0x1F, 0, 1, -1, lbl_80572D58);
         arg0->f74++;
         break;
@@ -519,7 +599,11 @@ void SlgUnitKodokuStateDestroy_Phase1Pre(SlgUnitKodokuStateDestroy *arg0) {
 }
 
 s32 SlgUnitKodokuThinker_IsThinkEnabled(SlgUnitKodokuThinker *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
+#else
     M2C_UNK SlgThinkCtrl_IsThinkEnabled();
+#endif
 
     if (arg1 == 10) {
         return arg0->f4C->f9C <= 3;
@@ -650,12 +734,20 @@ extern "C" void SlgThinkKodokuOsen_Phase2(SlgThinkKodokuOsen *arg0) {
 #pragma pop
 
 s32 SlgUnitKodokuThinker_GetThinkCost(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s16 SlgThinkCtrl_GetThinkCost(void *, s32);
+#else
     M2C_UNK SlgThinkCtrl_GetThinkCost();
+#endif
 
     if (arg1 == 0xA) {
         return 0;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_GetThinkCost((void *)arg0, arg1);
+#else
     return SlgThinkCtrl_GetThinkCost();
+#endif
 }
 
 s32 SlgUnitKodokuThinker_CreateThink(T_lbl_8056FF88_f80 *arg0, s32 arg1) {
@@ -671,7 +763,7 @@ s32 SlgUnitKodokuThinker_CreateThink(T_lbl_8056FF88_f80 *arg0, s32 arg1) {
         if (arg0 != NULL) {
             temp_r4 = (char *)arg0->f34;
         }
-        return (s32) SlgThinkKodokuOsen_ctor(temp_r3, temp_r4, arg0->f4C);
+        return (s32) SlgThinkKodokuOsen_ctor(PC_CAST(SlgThinkKodokuOsen *) temp_r3, temp_r4, arg0->f4C);
     }
     return 0;
 out:
@@ -742,9 +834,15 @@ void SlgUnitKodokuStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitKodokuStateDestroy_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgThinkKodokuOsen_dtorThunk(s32 arg0, s32 arg1) {
+    void *SlgThinkKodokuOsen_dtor(SlgThinkKodokuOsen *, s32);
+    SlgThinkKodokuOsen_dtor((SlgThinkKodokuOsen *)(arg0 - 0x14), arg1);
+#else
 void SlgThinkKodokuOsen_dtorThunk(s32 arg0) {
     void *SlgThinkKodokuOsen_dtor();
     SlgThinkKodokuOsen_dtor(arg0 - 0x14);
+#endif
 }
 
 void SlgUnitKodokuThinker_dtorThunk(s32 arg0, s32 arg1) {
@@ -752,18 +850,37 @@ void SlgUnitKodokuThinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitKodokuThinker_dtor((SlgUnitStateBase *)((char *)arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitKodokuGene_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitKodokuGene_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnitKodokuGene_ctor(void *, s32, s32, s32, void *);
+#else
     void *SlgUnitKodokuGene_ctor();
+#endif
     void *GnkTask_New(s32);
     void *temp_r3;
 
     temp_r3 = GnkTask_New(0x520);
     if (temp_r3 != NULL) {
+#ifdef TARGET_PC
+        SlgUnitKodokuGene_ctor(temp_r3, (s32)arg0, arg1, arg2, (void *)arg3);
+#else
         SlgUnitKodokuGene_ctor(temp_r3, arg0, arg1, arg2, arg3);
+#endif
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitKodokuGene_ctor(void *arg0, s32, s32, s32, void *);
+#else
 void * SlgUnitKodokuGene_ctor(void *arg0);
+#endif
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013843C *owner, s32 id, s32 variant) {
     GnuMdlInfo_entry *entry;
@@ -772,7 +889,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013843C *owner, s32 id, s
 
     if (owner->f21C == NULL) return 0;
     index = SlgUnit_RemapResId(owner, id);
-    table = owner->f21C;
+    table = PC_CAST(GnuMdlInfo *) owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
     else entry = &table->f1C[index];
     if (entry == NULL) return 0;

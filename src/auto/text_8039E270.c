@@ -54,11 +54,18 @@ u32 arg1;
     }
 }
 
+#ifdef TARGET_PC
+void *IzMtx_Identity(void *arg0) {
+    M2C_UNK PSMTXIdentity();
+    PSMTXIdentity(arg0); /* PC: callers pass the matrix in r3 */
+    return arg0; /* PC: r3 is preserved by PSMTXIdentity; callers read it */
+#else
 void IzMtx_Identity(void);
 void IzMtx_Identity(void);
 void IzMtx_Identity(void) {
     M2C_UNK PSMTXIdentity();
     PSMTXIdentity();
+#endif
 }
 
 void IzMtx_ClearTrans(void *arg0) {
@@ -80,7 +87,11 @@ void IzMtx_Concat(s32 arg0, s32 arg1, s32 arg2) {
 
 #pragma scheduling off /* kept (removing it changes the object): instruction scheduling setting for this code; no C form reproduces it */
 
+#ifdef TARGET_PC
+void * IzMtx_Translate(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzMtx_Translate(s32 arg0, s32 arg1) {
+#endif
 f32 *m=(f32*)arg0, *v=(f32*)arg1;
 f32 t2,c,t1,b,t0,a,y,x;
 y=v[1];
@@ -111,15 +122,35 @@ t0=t0+a;
 t1=t1+b;
 t2=t2+c;
 m[3]=t0; m[7]=t1; m[11]=t2;
+#ifdef TARGET_PC
+    return (void *)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 #pragma scheduling reset
 
+#ifdef TARGET_PC
+void * IzMtx_CopyTranslate(s32 arg0, s32 arg1, s32 arg2) { /* PC: callers read r3 */
+#else
 void IzMtx_CopyTranslate(s32 arg0, s32 arg1, s32 arg2) {
+#endif
+#ifdef TARGET_PC
+    void *IzMtx_Translate(s32, s32); /* PC: its r3 result is returned */
+#else
     void IzMtx_Translate(s32, s32);
+#endif
+#ifdef TARGET_PC
+    IzMtx_Copy(arg0, arg1); /* PC: PPC passed r3/r4 through */
+#else
     void IzMtx_Copy(void);
 
     IzMtx_Copy();
+#endif
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzMtx_Translate(arg0, arg2); /* PC: the PPC returned its r3 */
+#else
     IzMtx_Translate(arg0, arg2);
+#endif
 }
 
 M2C_UNK IzMtx_Scale(s32 arg0, T_fn_8039E37C_arg1 *arg1) {
@@ -141,9 +172,13 @@ M2C_UNK IzMtx_Scale(s32 arg0, T_fn_8039E37C_arg1 *arg1) {
 
 void IzMtx_CopyScale(s32 arg0, s32 arg1, T_fn_8039E37C_arg1 *arg2) {
     M2C_UNK IzMtx_Scale(s32, T_fn_8039E37C_arg1 *);
+#ifdef TARGET_PC
+    IzMtx_Copy(arg0, arg1); /* PC: PPC passed r3/r4 through */
+#else
     void IzMtx_Copy(void);
 
     IzMtx_Copy();
+#endif
     IzMtx_Scale(arg0, arg2);
 }
 
@@ -208,10 +243,17 @@ void IzMtx_GetTrans(S8039E528 *arg0,const T_fn_8039E528_arg1 *arg1) {
     arg0->f8 = arg1->f2C;
 }
 
+#ifdef TARGET_PC
+void * IzMtx_SetTrans(S801CDD3C *arg0,const T_fn_8039E37C_arg1 *arg1) { /* PC: callers read r3 */
+#else
 void IzMtx_SetTrans(S801CDD3C *arg0,const T_fn_8039E37C_arg1 *arg1) {
+#endif
     arg0->fC = arg1->f0;
     arg0->f1C = arg1->f4;
     arg0->f2C = arg1->f8;
+#ifdef TARGET_PC
+    return (void *)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void IzMtx_CopyRot(S801CDD3C *arg0, const S801CDD3C *arg1);
@@ -311,7 +353,11 @@ M2C_UNK IzMtx_RotX(s32 arg0, s32 arg1) {
 
     temp_f4 = (f32) arg1;
     MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(sp8, 40.7436638f * (9.58738019e-05f * temp_f4), 0.0f, 0.0f, temp_f4);
+#ifdef TARGET_PC
+    return (M2C_UNK)(PSMTXConcat(arg0, (M2C_UNK) sp8, arg0)); /* PC: the PPC returned its r3 */
+#else
     PSMTXConcat(arg0, (M2C_UNK) sp8, arg0);
+#endif
 }
 
 M2C_UNK IzMtx_RotY(s32 arg0, s32 arg1) {
@@ -323,7 +369,11 @@ M2C_UNK IzMtx_RotY(s32 arg0, s32 arg1) {
 
     temp_f4 = (f32) arg1;
     MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(sp8, 0.0f, 40.7436638f * (9.58738019e-05f * temp_f4), 0.0f, temp_f4);
+#ifdef TARGET_PC
+    return (M2C_UNK)(PSMTXConcat(arg0, (M2C_UNK) sp8, arg0)); /* PC: the PPC returned its r3 */
+#else
     PSMTXConcat(arg0, (M2C_UNK) sp8, arg0);
+#endif
 }
 
 M2C_UNK IzMtx_RotZ(s32 arg0, s32 arg1) {
@@ -335,30 +385,46 @@ M2C_UNK IzMtx_RotZ(s32 arg0, s32 arg1) {
 
     temp_f4 = (f32) arg1;
     MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(sp8, 0.0f, 0.0f, 40.7436638f * (9.58738019e-05f * temp_f4), temp_f4);
+#ifdef TARGET_PC
+    return (M2C_UNK)(PSMTXConcat(arg0, (M2C_UNK) sp8, arg0)); /* PC: the PPC returned its r3 */
+#else
     PSMTXConcat(arg0, (M2C_UNK) sp8, arg0);
+#endif
 }
 
 void IzMtx_CopyRotX(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK IzMtx_RotX(s32, s32);
+#ifdef TARGET_PC
+    IzMtx_Copy(arg0, arg1); /* PC: PPC passed r3/r4 through */
+#else
     void IzMtx_Copy(void);
 
     IzMtx_Copy();
+#endif
     IzMtx_RotX(arg0, arg2);
 }
 
 void IzMtx_CopyRotY(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK IzMtx_RotY(s32, s32);
+#ifdef TARGET_PC
+    IzMtx_Copy(arg0, arg1); /* PC: PPC passed r3/r4 through */
+#else
     void IzMtx_Copy(void);
 
     IzMtx_Copy();
+#endif
     IzMtx_RotY(arg0, arg2);
 }
 
 void IzMtx_CopyRotZ(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK IzMtx_RotZ(s32, s32);
+#ifdef TARGET_PC
+    IzMtx_Copy(arg0, arg1); /* PC: PPC passed r3/r4 through */
+#else
     void IzMtx_Copy(void);
 
     IzMtx_Copy();
+#endif
     IzMtx_RotZ(arg0, arg2);
 }
 
@@ -401,9 +467,15 @@ void IzMtx_Copy34(S801CDD3C *arg0,const S801CDD3C *arg1) {
     arg0->f2C = arg1->f2C;
 }
 
+#ifdef TARGET_PC
+void IzMtx_SetIdentity(void *arg0) {
+    IzMtx_Identity(arg0); /* PC: PPC passed r3 through */
+}
+#else
 void IzMtx_SetIdentity(void) {
     IzMtx_Identity();
 }
+#endif
 
 void IzMtx_GetColumn(f32 *arg0, const f32 *arg1, s32 arg2) {
 
@@ -426,10 +498,16 @@ M2C_UNK IzStdMemZero(M2C_UNK arg0, M2C_UNK arg1) {
     return memset(arg0, 0, arg1);
 }
 
+#ifdef TARGET_PC
+void *IzStdMemcpy(void *arg0, const void *arg1, u32 arg2) { /* PC: r3-r5 forwarded to memcpy (tail call) per asm */
+    return __builtin_memcpy(arg0, arg1, arg2);
+}
+#else
 void IzStdMemcpy(void) {
     M2C_UNK memcpy();
     memcpy();
 }
+#endif
 
 void IzStdCopyWords(s32 *arg0, const s32 *arg1, s32 arg2) {
     for (; arg2 > 0; arg2--) {
@@ -437,6 +515,14 @@ void IzStdCopyWords(s32 *arg0, const s32 *arg1, s32 arg2) {
     }
 }
 
+#ifdef TARGET_PC
+extern u8 IzTaskSystem_vtbl[]; /* PC: a tentative definition would define it here */
+#else
 u8 IzTaskSystem_vtbl[];
+#endif
+#ifdef TARGET_PC
+extern u8 IzBase_vtbl[]; /* PC: a tentative definition would define it here */
+#else
 u8 IzBase_vtbl[];
+#endif
 

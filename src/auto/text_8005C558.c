@@ -108,7 +108,7 @@ struct T_8005C558_8 { T_8005C558_8_MEMBERS };
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -134,7 +134,11 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -178,7 +182,7 @@ void *AbkAction11_ctor(AbkAction11 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3
     AbkAction_ctor(arg0, arg1, arg2, arg3);
     arg0->f4_1 = AbkAction11_vtbl;
     raw = **((u32 **)arg0->f2C);
-    if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
+    if (SWV_SWAP32(raw, (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) == 0) {
         arg0->f0 |= 0x40000000;
         return arg0;
     }
@@ -196,7 +200,11 @@ void *AbkAction11_ctor(AbkAction11 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3
 
 void *AbkAction11_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -207,7 +215,11 @@ void *AbkAction11_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction11_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction11_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction11_ctor(AbkAction11 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -215,6 +227,9 @@ void AbkAction11_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction11_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction11_GetType(void) {
@@ -223,7 +238,11 @@ s32 AbkAction11_GetType(void) {
 
 void AbkAction11_CalcEnter(AbkAction11 *arg0) {
     f32 AbkAction_GetTime(void *, u32);
+#ifdef TARGET_PC
+    f64 fmod(f64, f64);
+#else
     f64 atan2(f32, f32);
+#endif
     
     Obj803E6DF8_f2C_f0 *p; Obj803E6DF8_f2C *q;
     u32 i; u32 raw; u32 count;
@@ -231,22 +250,26 @@ void AbkAction11_CalcEnter(AbkAction11 *arg0) {
     q = arg0->f2C;
     raw = q->f8;
     p = q->f0;
-    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    count = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     arg0->f74 = AbkAction_GetTime(arg0, count);
     sum = 0.0f; ok = 1;
     raw = p->f0;
-    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    count = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     for (i = 0; i < count; i++) {
         obj = p->f4[i]->f4;
         u0 = obj->f38;
-        if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) { ok = 0; break; }
+        if (SWV_SWAP32(u0, (((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF))) == 0) { ok = 0; break; }
         v0 = obj->f20;
         u0 = __lwbrx(&v0, 0);
         sum += *(f32 *) &u0;
     }
     if (ok != 0) {
         if (!(arg0->f74 <= sum)) {
+#ifdef TARGET_PC
+            v0 = fmod(arg0->f74, sum);
+#else
             v0 = atan2(arg0->f74, sum);
+#endif
             arg0->f74 = v0 + sum;
         }
     }
@@ -257,7 +280,11 @@ void AbkAction11_CalcUpdate(AbkAction11 *arg0, s32 arg1, f32 delta) {
 s32 AbkAction11_LoadKey(AbkAction11 *,s32);
 void fn_8005CF6C(AbkAction11 *,T_fn_8005CF6C_arg1 *,void *,f32 *);
 void fn_8005D03C();
+#ifdef TARGET_PC
+void IzVec_Lerp(f32 *, const f32 *, const f32 *, f32);
+#else
 M2C_UNK IzVec_Lerp();
+#endif
 
 Vec4_8003EB0C a,b;
 u32 start; s32 changed; u32 raw,flags,kind,mode; Obj803E6DF8_f68 *data;
@@ -271,7 +298,7 @@ start=arg0->f64;
 arg0->f0|=1;
 while(arg0->f74>=arg0->f70) {
 raw=arg0->f68->f38;
-if((__rlwimi((raw>>8)&0xFF00,raw,8,24,31)|__rlwimi((raw<<8)&0xFF0000,raw,24,0,7))==0) {
+if((SWV_SWAP32(raw, __rlwimi((raw>>8)&0xFF00,raw,8,24,31)|__rlwimi((raw<<8)&0xFF0000,raw,24,0,7)))==0) {
 fn_8005D03C(arg0,(Vec4_8003EB0C*)(&arg0->f30),arg1,(Vec4_8003EB0C*)(&arg0->f50));
 return;
 }
@@ -321,7 +348,7 @@ void AbkAction11_CalcPost(AbkAction11 *arg0, s32 arg1) {
         return;
     }
     raw = arg0->f68->f30;
-    if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
+    if (SWV_SWAP32(raw, (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) == 0) {
         IzMtx_CopyTranslate(arg1, arg1, (s32) &arg0->f30);
     } else {
         IzMtx_SetTrans(arg1, (s32) &arg0->f30);
@@ -331,7 +358,11 @@ void AbkAction11_CalcPost(AbkAction11 *arg0, s32 arg1) {
 s32 AbkAction11_LoadKey(AbkAction11 *arg0,s32 arg1);
 s32 AbkAction11_LoadKey(AbkAction11 *arg0,s32 arg1) {
 f32 AbkAction11_RandRange(AbkAction11 *,s32,f32,f32);
+#ifdef TARGET_PC
+s32 IzFtoU(f64); f32 AbkAction_GetLocalTime(void *);
+#else
 s32 IzFtoU();
+#endif
 
 s32 off=0,result;
 u16 base;
@@ -339,8 +370,13 @@ Obj803E6DF8_f2C_f0 *table; Obj803E6DF8_f24 *other; Obj803E6DF8_f68 *obj;
 
 f32 z,y,t;
 switch((s32)ABDA_SWAP32(arg0->f2C->f4)) {
+#ifdef TARGET_PC
+case 0:base=arg0->f28->f56;result=IzFtoU(AbkAction_GetLocalTime(arg0));off=result+base;break; /* PC: f1 = local time */
+case 1:other=arg0->f24;obj=arg0->f28;base=obj->f56;result=IzFtoU(other->f30);off=result+base;break; /* PC: only f1 is read */
+#else
 case 0:base=arg0->f28->f56;AbkAction_GetLocalTime(arg0);result=IzFtoU();off=result+base;break;
 case 1:other=arg0->f24;obj=arg0->f28;base=obj->f56;result=IzFtoU(obj,other,other->f30);off=result+base;break;
+#endif
 }
 table=arg0->f2C->f0;
 obj=arg0->f68;
@@ -377,7 +413,7 @@ f32 AbkAction11_RandRange(AbkAction11 *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
     obj = arg0->f2C;
     raw = obj->f4;
-    type = ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    type = SWV_SWAP32(raw, ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     diff = farg1 - farg0;
     switch (type) {
     case 0:
@@ -401,17 +437,17 @@ return;
 {
  from_data:
  raw=arg0->f68->f3C;
- if((s32)(((raw>>24)|((raw>>8)&0xFF00)) | ((raw<<24)|((raw<<8)&0xFF0000)))<0)return;
+ if((s32)SWV_SWAP32(raw, (((raw>>24)|((raw>>8)&0xFF00)) | ((raw<<24)|((raw<<8)&0xFF0000))))<0)return;
  count=arg0->f2C->f0->f0;
- if((((raw>>24)|((raw>>8)&0xFF00)) | ((raw<<24)|((raw<<8)&0xFF0000)))>=(((count>>24)|((count>>8)&0xFF00)) | ((count<<24)|((count<<8)&0xFF0000))))return;
- arg0->f64=(((raw>>24)|((raw>>8)&0xFF00)) | ((raw<<24)|((raw<<8)&0xFF0000)));
+ if(SWV_SWAP32(raw, (((raw>>24)|((raw>>8)&0xFF00)) | ((raw<<24)|((raw<<8)&0xFF0000))))>=SWV_SWAP32(count, (((count>>24)|((count>>8)&0xFF00)) | ((count<<24)|((count<<8)&0xFF0000)))))return;
+ arg0->f64=SWV_SWAP32(raw, (((raw>>24)|((raw>>8)&0xFF00)) | ((raw<<24)|((raw<<8)&0xFF0000))));
  { f32 w,z,y,x; x=arg0->f30; y=arg0->f34; z=arg0->f38; w=arg0->f3C; arg0->f50=x; arg0->f54=y; arg0->f58=z; arg0->f5C=w; }
  AbkAction11_LoadKey(arg0,1);
  return;
  from_argument:
  if(arg2<0)return;
  count=arg0->f2C->f0->f0;
- if((u32)arg2>=(((count>>24)|((count>>8)&0xFF00)) | ((count<<24)|((count<<8)&0xFF0000))))return;
+ if((u32)arg2>=SWV_SWAP32(count, (((count>>24)|((count>>8)&0xFF00)) | ((count<<24)|((count<<8)&0xFF0000)))))return;
  arg0->f64=arg2;
  { f32 w,z,y,x; x=arg0->f30; y=arg0->f34; z=arg0->f38; w=arg0->f3C; arg0->f50=x; arg0->f54=y; arg0->f58=z; arg0->f5C=w; }
  AbkAction11_LoadKey(arg0,1);
@@ -430,7 +466,7 @@ void fn_8005CF6C(AbkAction11 *arg0, T_fn_8005CF6C_arg1 *arg1, void *arg2, f32 *a
     f32 w, z, y, x;
 
     raw = arg0->f68->f30;
-    if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
+    if (SWV_SWAP32(raw, (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) == 0) {
         cond = arg0->f60 == 0;
     } else {
         cond = arg0->f60;

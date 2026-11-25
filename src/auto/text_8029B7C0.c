@@ -36,6 +36,26 @@ static inline s32 GetPriority(BasicSound *obj) {
 }
 
 struct FxObj {
+#ifdef TARGET_PC
+    void *swv_vt_FxObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void destroy(s32 a0) { return SWV_VFN(swv_vt_FxObj, 0x8, void (*)(void *, s32))((void *)this, a0); }
+    void slot1() { return SWV_VFN(swv_vt_FxObj, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_FxObj, 0x10, void (*)(void *))((void *)this); }
+    void slot3() { return SWV_VFN(swv_vt_FxObj, 0x14, void (*)(void *))((void *)this); }
+    void slot4() { return SWV_VFN(swv_vt_FxObj, 0x18, void (*)(void *))((void *)this); }
+    void slot5() { return SWV_VFN(swv_vt_FxObj, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_FxObj, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_FxObj, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_FxObj, 0x28, void (*)(void *))((void *)this); }
+    void slot9() { return SWV_VFN(swv_vt_FxObj, 0x2C, void (*)(void *))((void *)this); }
+    void slot10() { return SWV_VFN(swv_vt_FxObj, 0x30, void (*)(void *))((void *)this); }
+    void slot11() { return SWV_VFN(swv_vt_FxObj, 0x34, void (*)(void *))((void *)this); }
+    void slot12() { return SWV_VFN(swv_vt_FxObj, 0x38, void (*)(void *))((void *)this); }
+    void slot13() { return SWV_VFN(swv_vt_FxObj, 0x3C, void (*)(void *))((void *)this); }
+    void slot14() { return SWV_VFN(swv_vt_FxObj, 0x40, void (*)(void *))((void *)this); }
+    void slot15() { return SWV_VFN(swv_vt_FxObj, 0x44, void (*)(void *))((void *)this); }
+    void slot16() { return SWV_VFN(swv_vt_FxObj, 0x48, void (*)(void *))((void *)this); }
+#else
     virtual void destroy(s32 flag);
     virtual void slot1();
     virtual void slot2();
@@ -53,6 +73,7 @@ struct FxObj {
     virtual void slot14();
     virtual void slot15();
     virtual void slot16();
+#endif
 };
 
 extern "C" inline void UpdatePriorityObj(void *obj) { ((FxObj*)obj)->slot2(); }
@@ -599,7 +620,7 @@ s32 detail_CanPlaySound__Q44nw4r3snd6detail19ExternalSoundPlayerFi(ExternalSound
     }
     if ((s32)arg0->mSoundList.mSize >= arg0->mPlayableCount) {
         bestPriority = 0x80;
-        best = NULL;
+        best = PC_CAST(BasicSound *) NULL;
         list = arg0;
         node = arg0->mSoundList.mNode.mNext;
         while (node != &list->mSoundList.mNode) {

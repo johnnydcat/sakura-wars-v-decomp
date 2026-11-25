@@ -65,12 +65,16 @@ extern void *AbkAction608_vtbl[16];
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 static inline void VBase4_v13(Obj803E5180V *obj) { obj->m80021C54(); }
 
 typedef void *Ret80022978;
+#ifdef TARGET_PC
+Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
+#else
 Ret80022978 AbkAction_ctor(void *);
+#endif
 
 M2C_UNK AbkNew(s32 arg0);
 
@@ -105,11 +109,19 @@ void AbkAction_DrawPost(void);
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 M2C_UNK AbkAction608_ctor(AbkAction608 *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
+#ifdef TARGET_PC
+ void *AbkAction_ctor(void *, void *, s32, s32);
+#else
  void *AbkAction_ctor(void *);
+#endif
  void *AbkData_GetResource(void *,s32);
  Obj803E5E38_f28 *data; u32 count; R_fn_8001FE80 *found;
  u32 index; Obj803E5E38_f28_f30 *table; u32 raw;
+#ifdef TARGET_PC
+ AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 passed through per asm */
+#else
  AbkAction_ctor(arg0);
+#endif
  data=arg0->f28;
  arg0->f4=AbkAction608_vtbl;
  if(data->f2C==0) {
@@ -143,7 +155,11 @@ void *AbkAction608_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction608_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction608_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction608_ctor(AbkAction608 *, void *, M2C_UNK, M2C_UNK);
     AbkAction608 *ptr;
 
@@ -151,6 +167,9 @@ void AbkAction608_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction608_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction608_GetType(void) {

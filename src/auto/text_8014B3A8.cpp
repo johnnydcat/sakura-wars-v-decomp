@@ -8,11 +8,24 @@ extern "C" {
 
 struct AttachObj8014 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_AttachObj8014; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_AttachObj8014, 0x8, void (*)(void *))((void *)this); }
+    void v1() { return SWV_VFN(swv_vt_AttachObj8014, 0xC, void (*)(void *))((void *)this); }
+    void v2() { return SWV_VFN(swv_vt_AttachObj8014, 0x10, void (*)(void *))((void *)this); }
+    s32 getAttach(s32 a0) { return SWV_VFN(swv_vt_AttachObj8014, 0x14, s32 (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual s32 getAttach(s32);
+#endif
 };
+#ifdef TARGET_PC
+/* PC: the definition is (sprite, s32 action, s32, s32 node, f32, f32); PPC passed ints in r3..r6 and floats in f1/f2
+   independently, so the decomp's (void *, s32, f32, s32, s32, f32) order is re-sorted here (decls and calls alike) */
+#define SlgArmsSprite_SetAction(o, a, f0, b, c, f1) SlgArmsSprite_SetAction(o, a, b, c, f0, f1)
+#endif
 M2C_UNK SlgArmsSprite_SetAction(void *, s32, f32, s32, s32, f32);
 void SlgArmsSprite_AttachSpriteToBone(void *, void *, s32);
 void SlgArmsSprite_AttachSprite(void *, void *);
@@ -444,7 +457,11 @@ void fn_8014BD4C(SlgArmsProtectsHelpMeBase *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void * SlgArmsBase_CreatePrimitiveGauge(SlgArmsSimpleWindow *arg0, s32 arg1) {
+#else
 void SlgArmsBase_CreatePrimitiveGauge(SlgArmsSimpleWindow *arg0, s32 arg1) {
+#endif
     s32 GnkNew(s32);
     s32 GnkNewArray(s32);
     void SlgArmsBase_DeletePrimitiveGauge(SlgArmsBase *);
@@ -462,6 +479,9 @@ void SlgArmsBase_CreatePrimitiveGauge(SlgArmsSimpleWindow *arg0, s32 arg1) {
         }
         ((s32 *)arg0->f68)[i] = obj;
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 void fn_8014BE10(SlgArmsSimpleWindow *arg0, s32 arg1) {
@@ -510,7 +530,11 @@ M2C_UNK vsprintf(M2C_UNK *,s32,void*);
 M2C_UNK GnkErrorf(void*,...);
 va_list ap;
 char buf[0x200];
+#ifdef TARGET_PC
+__builtin_va_start(ap, arg1);
+#else
 __builtin_va_info(&ap);
+#endif
 vsprintf((M2C_UNK*)buf,arg1,ap);
 GnkErrorf(buf);
 arg0->f4|=0x40000000;
@@ -544,7 +568,7 @@ void SlgArmsBase_DeleteSpr(SlgArmsBase *arg0) {
     zero = 0;
     for (i = 0; i < arg0->f64; i++) {
         if (arg0->f60[i] != NULL) {
-            delete (GnkTaskV *)arg0->f60[i];
+            SWV_VDELETE((GnkTaskV *)arg0->f60[i]);
             arg0->f60[i] = (SlgArmsSprite *)zero;
         }
     }
@@ -563,7 +587,7 @@ void SlgArmsBase_DeleteText(SlgArmsBase *arg0) {
     zero = 0;
     for (i = 0, off = 0; i < arg0->f5C; off += 4, i++) {
         if (*(GnkTaskV **)(arg0->f58 + off) != NULL) {
-            delete *(GnkTaskV **)(arg0->f58 + off);
+            SWV_VDELETE(*(GnkTaskV **)(arg0->f58 + off));
             *(s32 *)(arg0->f58 + off) = zero;
         }
     }
@@ -583,7 +607,7 @@ void SlgArmsBase_DeletePrimitiveGauge(SlgArmsBase *arg0) {
     zero = 0;
     for (i = 0, off = 0; i < arg0->f6C; off += 4, i++) {
         if (*(GnkTaskV **)(arg0->f68 + off) != NULL) {
-            delete *(GnkTaskV **)(arg0->f68 + off);
+            SWV_VDELETE(*(GnkTaskV **)(arg0->f68 + off));
             *(s32 *)(arg0->f68 + off) = zero;
         }
     }
@@ -603,7 +627,7 @@ void fn_8014C264(SlgArmsBase *arg0) {
     zero = 0;
     for (i = 0, off = 0; i < arg0->f74; off += 4, i++) {
         if (*(GnkTaskV **)(arg0->f70 + off) != NULL) {
-            delete *(GnkTaskV **)(arg0->f70 + off);
+            SWV_VDELETE(*(GnkTaskV **)(arg0->f70 + off));
             *(s32 *)(arg0->f70 + off) = zero;
         }
     }
@@ -614,9 +638,17 @@ void fn_8014C264(SlgArmsBase *arg0) {
     arg0->f74 = 0;
 }
 
+#ifdef TARGET_PC
+void SlgArmsBase_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgArmsBase_dtor_thunk(s32 arg0) {
+#endif
     M2C_UNK SlgArmsBase_dtor(struct SlgArmsBase *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((s32 (*)(s32, s32))SlgArmsBase_dtor)(arg0 - 0x34, arg1);
+#else
     ((s32 (*)(s32))SlgArmsBase_dtor)(arg0 - 0x34);
+#endif
 }
 
 extern void IzTask_Phase1Pre();

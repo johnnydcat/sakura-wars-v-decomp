@@ -247,7 +247,7 @@ void SlgPadSys_Kill(SlgPadSys *arg0) {
 
     owned = ((GnkTaskV *)arg0->f4C);
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->f4C = 0;
     }
     arg0->f48 = 0;
@@ -488,7 +488,7 @@ extern const f32 lbl_8057331C;
 
  goto mode_done;
  mode1:
-            if (arg0->f4C->f48_w[1] & 0x20) {
+            if (arg0->f4C->f48_w[SWV_W64LO] & 0x20) {
                 temp_f31_2 = IzPadClient_GetAxisF(arg0->f4C,0);
                 temp_r30->f0 = IzPadClient_GetAxisF(arg0->f4C, 1);
                 temp_r30->f4 = temp_f31_2;
@@ -645,9 +645,13 @@ void SlgPadSys_Procedure_thunk(s32 arg0, u32 arg1) {
 M2C_UNK IzMtx_CopyRotY(s32, s32, s32);
 
 static void fn_80197728(T_fn_80197728_arg0 *arg0) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+#endif
     arg0->f60 = 1;
-    SlgUnit_DeleteAbk(((s32)arg0->f4C), 0x2A94);
+    SlgUnit_DeleteAbk(PC_CAST(void *)((s32)arg0->f4C), 0x2A94);
 }
 
 M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);

@@ -210,7 +210,11 @@ extern T_lbl_8056FFC8 *gSlgRoot;
 u32 SlgUnit_RemapResId(void *, s32);
 
 M2C_UNK SlgUnitStateAtkNormal_Kill(void *);
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateMove_ctor(void *, void *, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateMove_ctor();
+#endif
 void SlgUnitStateAtkNormal_Phase1Pre(void *);
 
 void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
@@ -227,7 +231,11 @@ M2C_UNK SlgUnitStateAtkSpecial_Slot4C(void *);
 M2C_UNK SlgUnitStateAtkSpecial_Phase4Pre(void *);
 M2C_UNK SlgUnitStateAtkNormal_Slot4C(void *);
 M2C_UNK SlgUnitStateMove_Kill(void *);
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_DeleteAbk(void *, s32);
+#else
 M2C_UNK SlgUnit_DeleteAbk(s32, s32);
+#endif
 M2C_UNK IzTask_Phase2Pre(void *);
 M2C_UNK SlgUnitStateAtkSpecial_Kill(void *);
 
@@ -268,7 +276,12 @@ void SlgUnitStateAtkNormal_BeginStep(void);
 
 M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
+#ifdef TARGET_PC
+struct Obj80406E20_f240;
+void *SlgUnit_ctor(void *a, s32, s32, s32, struct Obj80406E20_f240 *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
 
 void SlgUnitStateAtkSpecial_Slot7C(void);
@@ -306,9 +319,21 @@ extern void *SlgUnitGemini_vtbl[];
 
 /* T_fn_8011D700_arg0: what arg0 of SlgUnitGemini_ctor points to */
 typedef struct T_fn_8011D700_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_8011D700_arg0;
+#ifdef TARGET_PC
+void *SlgUnitGemini_ctor(T_fn_8011D700_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, struct Obj80406E20_f240 *arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+#else
 void *SlgUnitGemini_ctor(T_fn_8011D700_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnit_ctor(void *a, s32, s32, s32, struct Obj80406E20_f240 *);
+#else
     M2C_UNK SlgUnit_ctor(void *a);
+#endif
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitGemini_vtbl);
     arg0->f34 = &SlgUnitGemini_vtbl[0xE];
     return arg0;
@@ -336,10 +361,19 @@ void SlgUnitGemini_Phase4Pre(void) {
 s32 SlgUnitGemini_CreateState(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkTask_New(s32);
     void *SlgUnitGeminiStateDamage_ctor(SlgUnitStateAtkNormal *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4);
+#ifdef TARGET_PC
+    void *SlgUnitGeminiStateMove_ctor(struct T_fn_8011D700_arg0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+    void *SlgUnitGeminiStateAtkNormal2_ctor(struct T_fn_8011D700_arg0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
     void *SlgUnitGeminiStateMove_ctor(struct T_fn_8011D700_arg0 *arg0);
     void *SlgUnitGeminiStateAtkNormal2_ctor(struct T_fn_8011D700_arg0 *arg0);
+#endif
     void *SlgUnitGeminiStateAtkNormal_ctor(SlgUnitGeminiStateAtkNormal *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4);
+#ifdef TARGET_PC
+    void *SlgUnitGeminiStateAtkSpecial_ctor(void *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4);
+#else
     void *SlgUnitGeminiStateAtkSpecial_ctor(void *arg0);
+#endif
     s32 flag;
     SlgUnitStateAtkNormal *p;
 
@@ -385,9 +419,15 @@ s32 SlgUnitGemini_CreateState(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void *SlgUnitGeminiStateDamage_ctor(SlgUnitStateAtkNormal *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDamage_ctor(void *, void *, s32, s32, s32);
+    extern void *SlgUnitGeminiStateDamage_vtbl[];
+    SlgUnitStateDamage_ctor(arg0, unused1, unused2, unused3, unused4); /* PC: r3 = arg0 */
+#else
     M2C_UNK SlgUnitStateDamage_ctor();
     extern void *SlgUnitGeminiStateDamage_vtbl[];
     SlgUnitStateDamage_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitGeminiStateDamage_vtbl);
     arg0->f34.f0 = &SlgUnitGeminiStateDamage_vtbl[0xE];
     arg0->f48 = arg0->f48 | 2;
@@ -426,7 +466,11 @@ void SlgUnitGeminiStateDamage_Phase1Pre(SlgUnitGeminiStateDamage *arg0) {
         SlgUnit_SetMdlNumber((s32)arg0->f4C, 3, 0, -1);
         fn_801C02F0((s32)arg0->f4C, 5);
         SlgUnit_ResetMotionFrame((s32)arg0->f4C);
+#ifdef TARGET_PC
+        SlgUnit_DeleteAbk(arg0->f4C,
+#else
         SlgUnit_DeleteAbk((s32)arg0->f4C,
+#endif
                     arg0->f4C->f1B4);
         arg0->f58++;
         /* fallthrough */
@@ -455,26 +499,46 @@ void SlgUnitGeminiStateDamage_Phase1Pre(SlgUnitGeminiStateDamage *arg0) {
 }
 
 void SlgUnitGeminiStateDamage_Kill(SlgUnitGeminiStateDamage *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDamage_Kill(void *);
+    arg0->f48 = (s32) (arg0->f48 & 0xFFFFFFFD);
+    SlgUnitStateDamage_Kill(arg0); /* PC: r3 = arg0 (tail call) */
+#else
     M2C_UNK SlgUnitStateDamage_Kill();
     arg0->f48 = (s32) (arg0->f48 & 0xFFFFFFFD);
     SlgUnitStateDamage_Kill();
+#endif
 }
 
 extern void *SlgUnitGeminiStateMove_vtbl[];
+#ifdef TARGET_PC
+void *SlgUnitGeminiStateMove_ctor(T_fn_8011D700_arg0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK SlgUnitStateMove_ctor(void *, void *, s32, s32, s32);
+    SlgUnitStateMove_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3..r7 forwarded */
+#else
 void *SlgUnitGeminiStateMove_ctor(T_fn_8011D700_arg0 *arg0) {
     M2C_UNK SlgUnitStateMove_ctor();
     SlgUnitStateMove_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitGeminiStateMove_vtbl);
     arg0->f34 = &SlgUnitGeminiStateMove_vtbl[0xE];
     return arg0;
 }
 
 void SlgUnitGeminiStateMove_Phase2Pre(SlgUnitGeminiStateMove *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateMove_Phase2Pre(void *);
+#else
     M2C_UNK SlgUnitStateMove_Phase2Pre();
+#endif
     S801A67E0_f238 *temp_r3;
     Obj803FD7E0_f4C *temp_r4;
 
+#ifdef TARGET_PC
+    SlgUnitStateMove_Phase2Pre(arg0); /* PC: r3 = arg0 */
+#else
     SlgUnitStateMove_Phase2Pre();
+#endif
     temp_r4 = arg0->f4C;
     if ((s32) temp_r4->f1B4 == 0xC) {
         temp_r3 = temp_r4->f238;
@@ -483,9 +547,15 @@ void SlgUnitGeminiStateMove_Phase2Pre(SlgUnitGeminiStateMove *arg0) {
 }
 
 extern void *SlgUnitGeminiStateAtkNormal2_vtbl[];
+#ifdef TARGET_PC
+void *SlgUnitGeminiStateAtkNormal2_ctor(T_fn_8011D700_arg0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, void *, s32, s32, s32);
+    SlgUnitStateAtkNormal_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3..r7 forwarded */
+#else
 void *SlgUnitGeminiStateAtkNormal2_ctor(T_fn_8011D700_arg0 *arg0) {
     M2C_UNK SlgUnitStateAtkNormal_ctor(void *);
     SlgUnitStateAtkNormal_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitGeminiStateAtkNormal2_vtbl);
     arg0->f34 = &SlgUnitGeminiStateAtkNormal2_vtbl[0xE];
     return arg0;
@@ -520,11 +590,19 @@ SlgUnitSys_AddDamage(owner,arg0->f4C->f90,other->f90,0,1,96.0f,0.0f,0.0f);
 }
 #pragma global_optimizer reset
 void *SlgUnitGeminiStateAtkNormal_ctor(SlgUnitGeminiStateAtkNormal *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, void *, s32, s32, s32);
+    M2C_UNK IzMemSet(s32, s32, s32);
+    extern void *SlgUnitGeminiStateAtkNormal_vtbl[];
+
+    SlgUnitStateAtkNormal_ctor(arg0, unused1, unused2, unused3, unused4); /* PC: r3..r7 forwarded */
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor(void *);
     M2C_UNK IzMemSet(s32, s32, s32);
     extern void *SlgUnitGeminiStateAtkNormal_vtbl[];
 
     SlgUnitStateAtkNormal_ctor(arg0);
+#endif
     arg0->f10 = (void *)SlgUnitGeminiStateAtkNormal_vtbl;
     arg0->f34 = (void *)(&SlgUnitGeminiStateAtkNormal_vtbl[0xE]);
     IzMemSet((s32) arg0->f88, 0, sizeof(arg0->f88));
@@ -534,12 +612,21 @@ void *SlgUnitGeminiStateAtkNormal_ctor(SlgUnitGeminiStateAtkNormal *arg0, void *
 void SlgUnitGeminiStateAtkNormal_Kill(SlgUnitGeminiStateAtkNormal *arg0) {
     s32 i;
 
+#ifdef TARGET_PC
+    SlgUnit_DeleteAbk((arg0->f4C), 0x2710);
+    SlgUnit_DeleteAbk((arg0->f4C), 0x271A);
+    SlgUnit_DeleteAbk((arg0->f4C), 0x2724);
+    SlgUnit_DeleteAbk((arg0->f4C), 0x272E);
+    SlgUnit_DeleteAbk((arg0->f4C), 0x2738);
+    SlgUnit_DeleteAbk((arg0->f4C), 0xC350);
+#else
     SlgUnit_DeleteAbk(((s32)arg0->f4C), 0x2710);
     SlgUnit_DeleteAbk(((s32)arg0->f4C), 0x271A);
     SlgUnit_DeleteAbk(((s32)arg0->f4C), 0x2724);
     SlgUnit_DeleteAbk(((s32)arg0->f4C), 0x272E);
     SlgUnit_DeleteAbk(((s32)arg0->f4C), 0x2738);
     SlgUnit_DeleteAbk(((s32)arg0->f4C), 0xC350);
+#endif
     for (i = 0; i < 5; i++) {
         if (arg0->f88[i] != 0) {
             Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0->f88[i];
@@ -802,7 +889,11 @@ break;
 typedef struct Vec4Words { u32 w[sizeof(Vec4) / 4]; } Vec4Words; /* Vec4 as words: C++ would copy it member by member */
 void SlgUnitGeminiStateAtkNormal_GetTargetOffset(SlgUnitGeminiStateAtkNormal *arg0, Vec4 *arg1) {
     M2C_UNK SlgUnit_UpdateTransform(void *);
+#ifdef TARGET_PC
+    f32 IzPointSegmentDistance(void *, void *, void *); /* PC: returns f32 (x87 st0) */
+#else
     M2C_UNK IzPointSegmentDistance(void *, void *, void *);
+#endif
     M2C_UNK IzVec_Sub(void *, void *, void *);
     extern T_lbl_8056FFBC *gSlgWork;
 
@@ -883,9 +974,17 @@ void SlgUnitGeminiStateAtkNormal_BeginStep(void) {
 
 }
 
+#ifdef TARGET_PC
+void * SlgUnitGeminiStateAtkSpecial_ctor(void *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4);
+#else
 void * SlgUnitGeminiStateAtkSpecial_ctor(void *arg0);
+#endif
 typedef struct { s32 id; s32 flag; f32 x, y, z; s32 a; s32 b; } Ent8011EEE8;
+#ifdef TARGET_PC
+void *SlgUnitGeminiStateAtkSpecial_ctor(void *arg0, void *pc_a1, s32 pc_a2, s32 pc_a3, s32 pc_a4) {
+#else
 void *SlgUnitGeminiStateAtkSpecial_ctor(void *arg0) {
+#endif
     static const Ent8011EEE8 lbl_8011EEE8_A[2] = {
         {1000, 0, 0.0f, 0.0f, 550.0f, 0, 0},
         {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0},
@@ -922,10 +1021,18 @@ void *SlgUnitGeminiStateAtkSpecial_ctor(void *arg0) {
     static const Ent8011EEE8 lbl_8011EEE8_D[1] = {
         {0, 0, 0.0f, -10.0f, 0.0f, 0, 0},
     };
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkSpecial_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkSpecial_ctor();
+#endif
     extern void *SlgUnitGeminiStateAtkSpecial_vtbl[]; SlgUnitGeminiStateAtkSpecial *obj = (SlgUnitGeminiStateAtkSpecial *)arg0;
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkSpecial_ctor(arg0, pc_a1, pc_a2, pc_a3, pc_a4); /* PC: r3 = arg0 */ /* PC: r4-r7 passed through */
+#else
     SlgUnitStateAtkSpecial_ctor();
+#endif
     obj->f10 = ((u8 *)SlgUnitGeminiStateAtkSpecial_vtbl);
     obj->f34.f0 = &SlgUnitGeminiStateAtkSpecial_vtbl[0xE];
     obj->fA4 = 0;
@@ -1206,23 +1313,55 @@ M2C_UNK SlgUnitGeminiStateAtkSpecial_dtor(SlgUnitStateBase *arg0, s32 arg1) {
 }
 
 void SlgUnitGemini_dtorThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 SlgUnitGemini_dtor(SlgUnit *, s32);
+#else
     M2C_UNK SlgUnitGemini_dtor(void *, s32);
+#endif
+#ifdef TARGET_PC
+    SlgUnitGemini_dtor((SlgUnit *)((char *)arg0 - offsetof(SlgUnit, f34)), arg1);
+#else
     SlgUnitGemini_dtor((char *)arg0 - offsetof(SlgUnit, f34), arg1);
+#endif
 }
 
 void SlgUnitGeminiStateDamage_dtorThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitGeminiStateDamage_dtor(SlgUnitStateBase *arg0, s32 arg1);
+#else
     M2C_UNK SlgUnitGeminiStateDamage_dtor(void *arg0, s32 arg1);
+#endif
+#ifdef TARGET_PC
+    SlgUnitGeminiStateDamage_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
+#else
     SlgUnitGeminiStateDamage_dtor((void *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
+#endif
 }
 
 void SlgUnitGeminiStateMove_dtorThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitGeminiStateMove_dtor(SlgUnitStateBase *, s32);
+#else
     M2C_UNK SlgUnitGeminiStateMove_dtor(void *, s32);
+#endif
+#ifdef TARGET_PC
+    SlgUnitGeminiStateMove_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
+#else
     SlgUnitGeminiStateMove_dtor((void *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
+#endif
 }
 
 void SlgUnitGeminiStateAtkNormal2_dtorThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitGeminiStateAtkNormal2_dtor(SlgUnitStateBase *, s32);
+#else
     M2C_UNK SlgUnitGeminiStateAtkNormal2_dtor(void *, s32);
+#endif
+#ifdef TARGET_PC
+    SlgUnitGeminiStateAtkNormal2_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
+#else
     SlgUnitGeminiStateAtkNormal2_dtor((void *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
+#endif
 }
 
 void SlgUnitGeminiStateAtkNormal2_OnMessageThunk(s32 arg0, s32 arg1) {
@@ -1231,8 +1370,16 @@ void SlgUnitGeminiStateAtkNormal2_OnMessageThunk(s32 arg0, s32 arg1) {
 }
 
 void SlgUnitGeminiStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitGeminiStateAtkNormal_dtor(SlgUnitStateBase *arg0, s32 arg1);
+#else
     M2C_UNK SlgUnitGeminiStateAtkNormal_dtor(void *arg0, s32 arg1);
+#endif
+#ifdef TARGET_PC
+    SlgUnitGeminiStateAtkNormal_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitGeminiStateAtkNormal, f34)), arg1);
+#else
     SlgUnitGeminiStateAtkNormal_dtor((void *)(arg0 - offsetof(SlgUnitGeminiStateAtkNormal, f34)), arg1);
+#endif
 }
 
 void SlgUnitGeminiStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
@@ -1240,11 +1387,23 @@ void SlgUnitGeminiStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
 }
 
 void SlgUnitGeminiStateAtkSpecial_dtorThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitGeminiStateAtkSpecial_dtor(SlgUnitStateBase *arg0, s32 arg1);
+#else
     M2C_UNK SlgUnitGeminiStateAtkSpecial_dtor(void *arg0, s32 arg1);
+#endif
+#ifdef TARGET_PC
+    SlgUnitGeminiStateAtkSpecial_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitGeminiStateAtkSpecial, f34)), arg1);
+#else
     SlgUnitGeminiStateAtkSpecial_dtor((void *)(arg0 - offsetof(SlgUnitGeminiStateAtkSpecial, f34)), arg1);
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitRatchet_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitRatchet_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK SlgUnitRatchet_ctor(void *, s32, s32, s32, s32);
     void *temp_r3;
@@ -1253,6 +1412,9 @@ void SlgUnitRatchet_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitRatchet_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 M2C_UNK SlgUnitRatchet_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -1381,9 +1543,13 @@ void *SlgUnitGemini_vtbl[58] = {
 };
 
 /* data (moved from auto_data/rodata_803BD4A0.c) */
+#ifdef TARGET_PC
+extern const u8 lbl_803BD4A0[16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x80, 0xA7, 0x43, 0, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 lbl_803BD4A0[16] = {
     0, 0, 0, 0, 0, 0, 0, 0,
     0x43, 0xA7, 0x80, 0, 0, 0, 0, 0
 };
+#endif
 
 } /* extern "C" */

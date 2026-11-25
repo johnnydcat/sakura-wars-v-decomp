@@ -232,8 +232,16 @@ typedef struct V4Words { u32 w[sizeof(struct V4) / 4]; } V4Words; /* V4 as words
 struct V4 IzVec_Add(const struct V4 *, s32);
 M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
 
+#ifdef TARGET_PC
+static inline V4Words V4_Add(const struct V4 *a, const struct V4 *b) { V4Words pc_r; ((void (*)(void *, const void *, const void *))IzVec_Add)(&pc_r, (const void *)(a), (const void *)((s32)b)); return pc_r; } /* PC: struct return of a void out-pointer function (PPC: hidden r3); i386 sret would not match */
+#else
 static inline V4Words V4_Add(const struct V4 *a, const struct V4 *b) { return ((V4Words (*)(const struct V4 *, s32))IzVec_Add)(a, (s32)b); }
+#endif
+#ifdef TARGET_PC
+static inline V4Words V4_Sub(const struct V4 *a, const void *b) { V4Words pc_r; ((void (*)(void *, const void *, const void *))IzVec_Sub)(&pc_r, (const void *)(a), (const void *)(b)); return pc_r; } /* PC: struct return of a void out-pointer function (PPC: hidden r3); i386 sret would not match */
+#else
 static inline V4Words V4_Sub(const struct V4 *a, const void *b) { return ((V4Words (*)(const void *, const void *))IzVec_Sub)(a, b); }
+#endif
 
 s32 SlgUnit_LoadState();
 
@@ -327,12 +335,27 @@ struct Actor801AC8C0 : Actor801A3E10 {
     s32 unk4E0;
     f32 unk4E4;
     Actor801AC8C0(s32 arg1, s32 arg2, u32 arg3, const Param801AC8C0 *arg4);
+#ifdef TARGET_PC
+    void v00() { return SWV_VFN(swv_vt_ActorA801A3E10, 0x8, void (*)(void *))((void *)this); }
+#else
     virtual void v00();
+#endif
 };
+#ifdef TARGET_PC
+extern void *swv_SlgFreeCursorUnit_vtbl[] SWV_CSYM("SlgFreeCursorUnit_vtbl");
+/* ldscript.tpl: SlgFreeCursorUnit_ctor = the C++ constructor (an mwcc constructor returns this) */
+extern "C" void *SlgFreeCursorUnit_ctor(void *p, void *arg1, void *arg2, u32 arg3, void *arg4) {
+    return SWV_PLACE(p) Actor801AC8C0((s32)arg1, (s32)arg2, arg3, (const Param801AC8C0 *)arg4);
+}
+#endif
 /* SlgFreeCursorUnit_ctor (ldscript.tpl alias) */
 Actor801AC8C0::Actor801AC8C0(s32 arg1, s32 arg2, u32 arg3, const Param801AC8C0 *arg4)
     : Actor801A3E10(arg1, arg2, arg3, (void *)arg4), unk4CC(0), unk4D0(0.0f), unk4D4(0), unk4D8(0), unk4DC(0), unk4E0(0),
       unk4E4(arg4->unk54) {
+#ifdef TARGET_PC
+    swv_vt_ActorA801A3E10 = swv_SlgFreeCursorUnit_vtbl;               /* __vt__13Actor801AC8C0 = SlgFreeCursorUnit_vtbl */
+    swv_vt_ActorB801A3E10 = (u8 *)swv_SlgFreeCursorUnit_vtbl + 0x38;
+#endif
     SlgFreeCursorUnit *self = (SlgFreeCursorUnit *)this; /* the C view of this actor (cls/SlgFreeCursorUnit.h) */
     /* SyncFromSrcAC8C0 with this->unk240 re-read instead of held in a local (register order) */
     self->fBC = self->f240->f18;
@@ -599,7 +622,11 @@ extern void SlgUnit_CreateState();
 void SlgFreeCursor_Kill(SlgFreeCursor *arg0);
 void SlgFreeCursor_Procedure(SlgFreeCursor *arg0, s32 arg1);
 void SlgFreeCursor_Phase2Pre(SlgFreeCursor *arg0);
+#ifdef TARGET_PC
+void SlgFreeCursor_Phase3Pre(void *arg0);
+#else
 void SlgFreeCursor_Phase3Pre(void);
+#endif
 M2C_UNK SlgFreeCursor_dtor(s32 arg0, s32 arg1);
 void SlgFreeCursorUnit_Phase3Pre(void);
 void SlgFreeCursorUnit_Phase2Post(void);
@@ -653,7 +680,11 @@ void *SlgFreeCursorUnit_vtbl[58] = {
     &SlgUnit_ResumeChar, 0
 };  /* 0x80406808 size 0xE8 */
 
+#ifdef TARGET_PC
+void *SlgFreeCursor_ctor(SlgFreeCursor *arg0, void *arg1) {
+#else
 void *SlgFreeCursor_ctor(SlgFreeCursor *arg0) {
+#endif
     M2C_UNK SlgUnitCursorBase_ctor(void *arg0, void *arg1);
     void *GnkNewArray(s32);
     void *GnkNew(s32);
@@ -667,7 +698,11 @@ void *SlgFreeCursor_ctor(SlgFreeCursor *arg0) {
     u32 k;
     s32 count;
 
+#ifdef TARGET_PC
+    SlgUnitCursorBase_ctor(arg0, arg1); /* r3 = this, r4 passed through per asm */
+#else
     ((s32 (*)(void))SlgUnitCursorBase_ctor)();
+#endif
     arg0->f10 = SlgFreeCursor_vtbl;
     arg0->f34 = &SlgFreeCursor_vtbl[14];
     gSlgFreeCursor = arg0;
@@ -831,7 +866,11 @@ void SlgFreeCursor_Procedure(SlgFreeCursor *arg0, s32 arg1) {
             struct Quat a;
             IzVec_Scale(&a, (struct Quat *)&p->f434, -mode->f6C);
             *(QuatWords *)&b = *(QuatWords *)&a;
+#ifdef TARGET_PC
+            ((void (*)(void *, const void *, const void *))IzVec_Add)(&*(V4Words *)&d, (const void *)((struct V4 *)&p->f444), (const void *)((s32)&b)); /* PC: struct return of a void out-pointer function (PPC: hidden r3); i386 sret would not match */
+#else
             *(V4Words *)&d = ((V4Words (*)(const struct V4 *, s32))IzVec_Add)((struct V4 *)&p->f444, (s32)&b);
+#endif
             arg0->f100 = d.x;
             arg0->f104 = d.y;
             arg0->f108 = d.z;
@@ -1035,10 +1074,17 @@ void SlgFreeCursor_Phase2Pre(SlgFreeCursor *arg0) {
     SlgUnitCursorBase_Phase2Pre((s32) arg0);
 }
 
+#ifdef TARGET_PC
+void SlgFreeCursor_Phase3Pre(void *arg0) {
+    M2C_UNK SlgUnitCursorBase_Phase3Pre(void *arg0);
+    SlgUnitCursorBase_Phase3Pre(arg0); /* tail call, r3 passed through */
+}
+#else
 void SlgFreeCursor_Phase3Pre(void) {
     M2C_UNK SlgUnitCursorBase_Phase3Pre(void *arg0);
     ((M2C_UNK (*)(void))SlgUnitCursorBase_Phase3Pre)();
 }
+#endif
 
 s32 fn_801ADCD8(S801ADCD8 *arg0) {
     f32 GnuValue_GetFloat(s32);

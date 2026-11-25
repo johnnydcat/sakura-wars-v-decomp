@@ -1,5 +1,8 @@
 /* Functions from 0x803926FC to 0x8039593C, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#ifdef TARGET_PC
+#include "revolution/gx_wgpipe.h"
+#endif
 /* Tex80392E38: the texture header IzTex_Split4x4 detiles (format bits at 0x20, image at 0x2C, done flag at 0x58) */
 typedef struct Tex80392E38 {
     u8 p0[0x4];
@@ -20,6 +23,15 @@ struct VtxC8039544C { f32 x, y, z; u32 color; };
 struct Sprite80395690 { f32 x, y, z, w, h, u0, v0, u1, v1; u32 color; s32 angle; };
 #include "cls/S8039289C.h"
 #include "cls/S8039290C.h"
+#ifdef TARGET_PC
+/* PC: real GX prototypes (enum parameters as s32, u8/u16 as in the SDK) instead of implicit int declarations */
+void GXLoadPosMtxImm(const f32 mtx[3][4], u32 id);
+void GXSetCurrentMtx(u32 id);
+void GXClearVtxDesc(void);
+void GXSetVtxAttrFmt(s32 fmt, s32 attr, s32 compCnt, s32 compType, u8 shift);
+void GXSetVtxDesc(s32 name, s32 type);
+void GXBegin(s32 prim, s32 fmt, u16 verts);
+#endif
 /* structs of this unit (struct conversion, hgen) */
 /* S80392C3C: first parameter of HyPrimList_Append */
 typedef struct S80392C3C {
@@ -387,7 +399,7 @@ void HyPrimList_Draw(S8039290C *arg0, void *arg1) {
     void IzTex_SelectTile(S80392D14 *, void **, s32);
     void IzTex_RestoreTile(S80392D14 *, void **);
     s32 IzTex_Split4x4(Tex80392E38 *);
-    extern const s32 lbl_8056FB94;
+    extern SWV_DATA_CONST s32 lbl_8056FB94;
     extern s32 lbl_80570B74;
     
     u8 sp8[8];
@@ -507,10 +519,19 @@ void HyPrimList_Draw(S8039290C *arg0, void *arg1) {
     }
 }
 
+#ifdef TARGET_PC
+void * HyPrimList_AllocMem(s32 arg0) { /* PC: callers read r3 */
+#else
 void HyPrimList_AllocMem(s32 arg0) {
+#endif
     void *IzDispBuf_Alloc(s32, s32);
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzDispBuf_Alloc(arg0, 0); /* PC: the PPC returned its r3 */
+#else
     IzDispBuf_Alloc(arg0, 0);
+#endif
 }
 
 void *HyPrimList_NewCmd(s32 arg0) {
@@ -1199,7 +1220,7 @@ void fn_803940E4(void) {
     M2C_UNK GXSetTevSwapMode(s32, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevOrder(s32, M2C_UNK, M2C_UNK, M2C_UNK);
     extern T_lbl_8056DE54 lbl_8056DE54;
-    extern const s32 lbl_80570B7C;
+    extern SWV_DATA_CONST s32 lbl_80570B7C;
     extern s32 lbl_80570B80;
     s32 temp_r30;
     T_lbl_8056DE54 *base;
@@ -1225,9 +1246,13 @@ void fn_803941C8(void) {
     M2C_UNK GXSetTevSwapMode(s32, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevOrder(s32, M2C_UNK, M2C_UNK, M2C_UNK);
     extern T_lbl_8056DE54 lbl_8056DE54;
-    extern const s32 lbl_8056FBA8;
+    extern SWV_DATA_CONST s32 lbl_8056FBA8;
     extern Color4b lbl_80570B00;
+#ifdef TARGET_PC
+    M2C_UNK GXSetTevColor(M2C_UNK, Color4b); /* GXColor by value */
+#else
     M2C_UNK GXSetTevColor(M2C_UNK, Color4b *);
+#endif
     Color4b sp8;
     T_lbl_8056DE54 *base;
     s32 temp_r30;
@@ -1236,7 +1261,11 @@ void fn_803941C8(void) {
         base = &lbl_8056DE54;
         temp_r30 = fn_80393BFC(0, base->f94);
         sp8 = lbl_80570B00;
+#ifdef TARGET_PC
+        GXSetTevColor(2, sp8);
+#else
         GXSetTevColor(2, &sp8);
+#endif
         GXSetTevSwapMode(temp_r30, 0, 0);
         GXSetTevOrder(temp_r30, 0xFF, 0xFF, 0xFF);
         GXSetTevColorIn(temp_r30, 0xF, 4, 0, 0xF);
@@ -1287,7 +1316,11 @@ void IzMtx_CopyRotZ(s32 arg0, s32 arg1, s32 arg2);
 
 M2C_UNK IzStdMemZero(M2C_UNK arg0, M2C_UNK arg1);
 
+#ifdef TARGET_PC
+void IzStdMemcpy(void *, const void *, u32);
+#else
 void IzStdMemcpy(void);
+#endif
 
 s32 IzRender_GetTexListEntry(u32 arg0);
 
@@ -1693,6 +1726,19 @@ void HyPrimList_DrawTexVertsProj(s32 arg0, struct Vtx80395254 *arg1, u32 arg2) {
         if(arg0) HyPrim_ProjectVertex(v,&arg1->x);
         else {v[0]=arg1->x; v[1]=arg1->y; v[2]=arg1->z;}
         z=v[2]; y=v[1]; x=v[0];
+#ifdef TARGET_PC
+        SWV_WGP_F32(x);
+        SWV_WGP_F32(y);
+        SWV_WGP_F32(z);
+        color=arg1->color;
+        SWV_WGP_U8(color);
+        SWV_WGP_U8(color>>8);
+        SWV_WGP_U8(color>>16);
+        SWV_WGP_U8(alpha);
+        t=arg1->v; u=arg1->u;
+        SWV_WGP_F32(u);
+        SWV_WGP_F32(t);
+#else
         *(volatile f32 *)0xCC008000=x;
         *(volatile f32 *)0xCC008000=y;
         *(volatile f32 *)0xCC008000=z;
@@ -1704,6 +1750,7 @@ void HyPrimList_DrawTexVertsProj(s32 arg0, struct Vtx80395254 *arg1, u32 arg2) {
         t=arg1->v; u=arg1->u;
         *(volatile f32 *)0xCC008000=u;
         *(volatile f32 *)0xCC008000=t;
+#endif
     }
 }
 
@@ -1718,10 +1765,17 @@ if(arg0->f8==5)GXBegin(0xB0,0,(u16)arg2);else GXBegin(0x98,0,(u16)arg2);
 for(i=0;i<(u32)arg2;i++,vertices++){
 alpha=vertices->color>>24;
 z=vertices->z;y=vertices->y;x=vertices->x;
+#ifdef TARGET_PC
+SWV_WGP_F32(x);SWV_WGP_F32(y);SWV_WGP_F32(z);
+color=vertices->color;
+SWV_WGP_U8(color);SWV_WGP_U8(color>>8);SWV_WGP_U8(color>>16);SWV_WGP_U8(alpha);
+t=vertices->v;u=vertices->u;SWV_WGP_F32(u);SWV_WGP_F32(t);
+#else
 *(volatile f32*)0xCC008000=x;*(volatile f32*)0xCC008000=y;*(volatile f32*)0xCC008000=z;
 color=vertices->color;
 *(volatile u8*)0xCC008000=color;*(volatile u8*)0xCC008000=color>>8;*(volatile u8*)0xCC008000=color>>16;*(volatile u8*)0xCC008000=alpha;
 t=vertices->v;u=vertices->u;*(volatile f32*)0xCC008000=u;*(volatile f32*)0xCC008000=t;
+#endif
 }}
 
 void HyPrimList_DrawColorVertsProj(S8039290C *arg0, struct VtxC8039544C *arg1, u32 arg2) {
@@ -1736,6 +1790,17 @@ void HyPrimList_DrawColorVertsProj(S8039290C *arg0, struct VtxC8039544C *arg1, u
         z = v[2];
         y = v[1];
         x = v[0];
+#ifdef TARGET_PC
+        SWV_WGP_F32(x);
+        SWV_WGP_F32(y);
+        SWV_WGP_F32(z);
+        color = arg1->color;
+        arg1++;
+        SWV_WGP_U8(color);
+        SWV_WGP_U8(color >> 8);
+        SWV_WGP_U8(color >> 16);
+        SWV_WGP_U8(color >> 24);
+#else
         *(volatile f32 *)0xCC008000 = x;
         *(volatile f32 *)0xCC008000 = y;
         *(volatile f32 *)0xCC008000 = z;
@@ -1745,6 +1810,7 @@ void HyPrimList_DrawColorVertsProj(S8039290C *arg0, struct VtxC8039544C *arg1, u
         *(volatile u8 *)0xCC008000 = color >> 8;
         *(volatile u8 *)0xCC008000 = color >> 16;
         *(volatile u8 *)0xCC008000 = color >> 24;
+#endif
     }
 }
 
@@ -1753,6 +1819,16 @@ s32 i; u32 color; f32 x,y,z;
 GXBegin(0x98,0,(u16)arg2);
 for(i=0;i<arg2;i++) {
 z=arg1->z; y=arg1->y; x=arg1->x;
+#ifdef TARGET_PC
+SWV_WGP_F32(x);
+SWV_WGP_F32(y);
+SWV_WGP_F32(z);
+color=arg1->color; arg1++;
+SWV_WGP_U8(color);
+SWV_WGP_U8(color>>8);
+SWV_WGP_U8(color>>16);
+SWV_WGP_U8(color>>24);
+#else
 *(volatile f32*)0xCC008000=x;
 *(volatile f32*)0xCC008000=y;
 *(volatile f32*)0xCC008000=z;
@@ -1761,6 +1837,7 @@ color=arg1->color; arg1++;
 *(volatile u8*)0xCC008000=color>>8;
 *(volatile u8*)0xCC008000=color>>16;
 *(volatile u8*)0xCC008000=color>>24;
+#endif
 }
 }
 
@@ -1800,7 +1877,11 @@ HyPrimList_DrawTexVerts(arg0,v,4);
 
 s32 HyScreenData_Copy(S80395830 *arg0, void *arg1) {
     M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
 
     if (arg1 != NULL) {
         IzStdMemcpy(arg0, arg1, 0x20);
@@ -1813,16 +1894,20 @@ s32 HyScreenData_Copy(S80395830 *arg0, void *arg1) {
 
 s32 HyScreenData_LoadChunk(S80395880 *arg0, u8 *arg1) {
     M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     s32 IzChunk_GetMagic(s32 *);
     u8 *IzChunk_GetData(u8 *);
     void HyReportError(s32, s32);
     u8 *var_r31;
 
     IzStdMemZero((M2C_UNK) arg0, 0x20);
-    if (IzChunk_GetMagic((s32 *) arg1) == 0x48534352) {
+    if (IzChunk_GetMagic((s32 *) arg1) == SWV_FOURCC(0x48534352)) {
         var_r31 = IzChunk_GetData(arg1);
-        if (IzChunk_GetMagic((s32 *) var_r31) == 0x4B465343) {
+        if (IzChunk_GetMagic((s32 *) var_r31) == SWV_FOURCC(0x4B465343)) {
             IzStdMemcpy(arg0, IzChunk_GetData(var_r31), 0x20);
             arg0->f20 = arg1;
             return 1;
@@ -1856,12 +1941,12 @@ const f32 lbl_805759D0[2] = { -200.0f, 0.0f };
 
 #pragma force_active on
 s32 lbl_8056FB90 = 1;  /* 0x8056FB90 */
-__declspec(section ".sdata") const s32 lbl_8056FB94 = 1;  /* 0x8056FB94 */
+__declspec(section ".sdata") SWV_DATA_CONST s32 lbl_8056FB94 = 1;  /* 0x8056FB94 */
 s32 lbl_8056FB98 = 3;  /* 0x8056FB98 */
 s32 lbl_8056FB9C = 3;  /* 0x8056FB9C */
 u8 lbl_8056FBA0 = 1;  /* 0x8056FBA0 */
 s32 lbl_8056FBA4 = 1;  /* 0x8056FBA4 */
-__declspec(section ".sdata") const s32 lbl_8056FBA8 = 1;  /* 0x8056FBA8 */
+__declspec(section ".sdata") SWV_DATA_CONST s32 lbl_8056FBA8 = 1;  /* 0x8056FBA8 */
 u8 lbl_8056FBAC = 1;  /* 0x8056FBAC */
 f32 lbl_8056FBB0 = -1.0f;  /* 0x8056FBB0 */
 f32 lbl_8056FBB4 = 1.0f;  /* 0x8056FBB4 */
@@ -1876,7 +1961,7 @@ f32 lbl_8056FBC8 = 480.0f;  /* 0x8056FBC8 size 0x8 */
 f32 lbl_80570B88;  /* 0x80570B88 */
 f32 lbl_80570B84;  /* 0x80570B84 */
 s32 lbl_80570B80;  /* 0x80570B80 */
-__declspec(section ".sdata") const s32 lbl_80570B7C;  /* 0x80570B7C */
+__declspec(section ".sdata") SWV_DATA_CONST s32 lbl_80570B7C;  /* 0x80570B7C */
 s32 lbl_80570B78;  /* 0x80570B78 */
 s32 lbl_80570B74;  /* 0x80570B74 */
 s32 lbl_80570B70;  /* 0x80570B70 */

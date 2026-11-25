@@ -68,7 +68,11 @@ extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 void *SysWpadCheck_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)SysWpadCheck_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SysWpadCheck_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
 
+#ifdef TARGET_PC
+extern const u8 lbl_805721B0[4] = { 0x10, 0x10, 0x00, 0x00 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 lbl_805721B0[4] = { 0x10, 0x10, 0x00, 0x00 };
+#endif
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 

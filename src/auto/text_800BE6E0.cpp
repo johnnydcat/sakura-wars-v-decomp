@@ -16,7 +16,11 @@ extern void *GnuWipeTexture_vtbl[];
 
 void *IzStringRep_Create(void *, char *, s32, s32);
 void IzFree(void *, s32);
+#ifdef TARGET_PC
+__SIZE_TYPE__ strlen(const char *);
+#else
 s32 strlen();
+#endif
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -51,10 +55,18 @@ M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 extern u8 GnuMovie_vtbl[];
 
+#ifdef TARGET_PC
+void *GnuWipeTexture_ctor(GnuWipeTexture *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#else
 void *GnuWipeTexture_ctor(GnuWipeTexture *arg0) {
+#endif
     M2C_UNK GnuWipe_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
+#ifdef TARGET_PC
+    GnuWipe_ctor(arg0, arg1, arg2, arg3); /* PC: r4..r6 passed through */
+#else
     ((M2C_UNK (*)(void *))GnuWipe_ctor)(arg0);
+#endif
     arg0->f10 = GnuWipeTexture_vtbl;
     arg0->f68C = 0;
     arg0->f690 = 0;
@@ -97,7 +109,11 @@ void *GnuWipeTexture_dtor(GnuWipeTexture *arg0, s32 arg1) {
 void GnuWipeTexture_SetParam(GnuWipeTexture *arg0, char *arg1, char *arg2, f32 a, f32 b) {
     void IzFree(void *, s32);
     void *IzStringRep_Create(void *, char *, s32, s32);
+#ifdef TARGET_PC
+
+#else
     s32 strlen(s32);
+#endif
     S803AF2B4_f8 *s;
     S803AF2B4_f8 *r;
     S803AF2B4_f8 *t;
@@ -112,7 +128,7 @@ void GnuWipeTexture_SetParam(GnuWipeTexture *arg0, char *arg1, char *arg2, f32 a
         IzFree(s, 0);
     }
     if (arg1 != 0 && *arg1 != 0) {
-        len = strlen((s32)arg1);
+        len = strlen(PC_CAST(const char *)(s32)arg1);
         if (arg1 == 0 || len <= 0) {
             r = 0;
         } else {
@@ -127,7 +143,7 @@ void GnuWipeTexture_SetParam(GnuWipeTexture *arg0, char *arg1, char *arg2, f32 a
         IzFree(t, 0);
     }
     if (arg2 != 0 && *arg2 != 0) {
-        len = strlen((s32)arg2);
+        len = strlen(PC_CAST(const char *)(s32)arg2);
         if (arg2 == 0 || len <= 0) {
             r = 0;
         } else {

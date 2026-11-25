@@ -1,5 +1,8 @@
 /* Functions from 0x803AA360 to 0x803AE7C4, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#ifdef TARGET_PC
+#include "revolution/gx_wgpipe.h"
+#endif
 typedef struct StrPool803DBC58 { char s0[0x1C]; char s1C[0x1C]; } StrPool803DBC58; /* IzTask_ctor / IzTask_SetParent messages */
 typedef struct StrPool803DBE00 { char s0[0xF]; char sF[0x19]; } StrPool803DBE00; /* IzHslNode_GetValue / IzHslNode_GetNext messages */
 #include "cls/IzBase.h"
@@ -231,11 +234,19 @@ typedef struct StringRep803AC148 { s32 capacity, length, refcount; u8 data[1]; }
 extern void *IzTask_vtbl[14];
 
 static inline s32 StrAppendBuffer(s32 *out, s32 rep, char *data, s32 length) {
+#ifdef TARGET_PC
+    s32 IzStringRep_Create(s32, const void *, s32, s32);
+#else
     s32 IzStringRep_Create();
+#endif
+#ifdef TARGET_PC
+    s32 IzStringRep_Append(void *, S803AF2B4_f8 *, void *, s32);
+#else
     s32 IzStringRep_Append();
+#endif
     if (data == NULL || length <= 0) return rep;
-    if (rep == 0) return IzStringRep_Create(out, data, length, 0);
-    return IzStringRep_Append(out, rep, data, length);
+    if (rep == 0) return IzStringRep_Create(PC_CAST(s32)out, data, length, 0);
+    return IzStringRep_Append(out, PC_CAST(S803AF2B4_f8 *)rep, data, length);
 }
 
 #include "stdarg.h"
@@ -267,6 +278,21 @@ struct VNodeBase {
     u8 pad0[0x10];
 };
 struct VNode : VNodeBase {
+#ifdef TARGET_PC
+    void *swv_vt_VNode; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_VNode, 0x8, void (*)(void *, s32))((void *)this, flag); }
+    void vfunc1() { return SWV_VFN(swv_vt_VNode, 0xC, void (*)(void *))((void *)this); }
+    void vfunc2() { return SWV_VFN(swv_vt_VNode, 0x10, void (*)(void *))((void *)this); }
+    void vfunc3() { return SWV_VFN(swv_vt_VNode, 0x14, void (*)(void *))((void *)this); }
+    void vfunc4() { return SWV_VFN(swv_vt_VNode, 0x18, void (*)(void *))((void *)this); }
+    void vfunc5() { return SWV_VFN(swv_vt_VNode, 0x1C, void (*)(void *))((void *)this); }
+    void vfunc6() { return SWV_VFN(swv_vt_VNode, 0x20, void (*)(void *))((void *)this); }
+    void vfunc7() { return SWV_VFN(swv_vt_VNode, 0x24, void (*)(void *))((void *)this); }
+    void vfunc8() { return SWV_VFN(swv_vt_VNode, 0x28, void (*)(void *))((void *)this); }
+    s32 check() { return SWV_VFN(swv_vt_VNode, 0x2C, s32 (*)(void *))((void *)this); }
+    void vfunc10() { return SWV_VFN(swv_vt_VNode, 0x30, void (*)(void *))((void *)this); }
+    void onRemove() { return SWV_VFN(swv_vt_VNode, 0x34, void (*)(void *))((void *)this); }
+#else
     virtual ~VNode();
     virtual void vfunc1();
     virtual void vfunc2();
@@ -279,6 +305,7 @@ struct VNode : VNodeBase {
     virtual s32 check();
     virtual void vfunc10();
     virtual void onRemove();
+#endif
 };
 
 #pragma cplusplus reset
@@ -305,7 +332,11 @@ static inline void StrIter_Set(StrIter *it, s8 c) {
 
 typedef struct { s32 x; s32 y; } SwPair;
 
+#ifdef TARGET_PC
+void IzStdMemcpy(void *, const void *, s32);
+#else
 void IzStdMemcpy(void);
+#endif
 
 void IzVu_GetWorkBase(void);
 
@@ -330,7 +361,11 @@ s32 IzVif_ConvertEntry(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 s32 IzVif_ExecuteConvert(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count);
 
 s32 IzVif_ConvertPacket(s32 arg0, s32 arg1, s32 arg2, const u8 *data, s32 size) {
+#ifdef TARGET_PC
+    s32 IzVif_ExecuteConvert(s32, s32, s32, const u8 *, s32);
+#else
     s32 IzVif_ExecuteConvert();
+#endif
     u32 kind;
     u32 v;
 
@@ -355,7 +390,11 @@ s32 IzVif_ConvertPacket(s32 arg0, s32 arg1, s32 arg2, const u8 *data, s32 size) 
 
 s32 IzVif_ConvertChain(IzStrIter *arg0, const T803AA400_arg1 *arg1) {
 #pragma dont_inline on
+#ifdef TARGET_PC
+s32 IzVif_ExecuteConvert(s32, s32, s32, const u8 *, s32);
+#else
 s32 IzVif_ExecuteConvert();
+#endif
 u8 buffer[0x4000];
 T803AA400_state state;
 s32 i;
@@ -406,7 +445,11 @@ return IzVif_ExecuteConvert((s32)arg0,(s32)buffer,(s32)&state,arg1->f10,arg1->fC
 }
 
 s32 HyModelData_CompileMesh(IzStrIter *arg0, u32 arg1, void *arg2) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, s32);
+#else
     void IzStdMemcpy();
+#endif
     s32 IzAlloc32(s32);
     void IzDma_ExecuteChain(void *, void *);
     s32 temp_r31;
@@ -426,7 +469,7 @@ s32 HyModelData_CompileMesh(IzStrIter *arg0, u32 arg1, void *arg2) {
     if (arg2 != NULL) {
         IzDma_ExecuteChain(arg0, arg2);
         temp_r31 = IzAlloc32(0xB4);
-        IzStdMemcpy(temp_r31, arg0->f64, sizeof(IzStrIter_f64));
+        IzStdMemcpy(PC_CAST(void *)temp_r31, arg0->f64, sizeof(IzStrIter_f64));
         return temp_r31;
     }
     return 0;
@@ -462,7 +505,7 @@ s32 HyModelData_CompilePrim(IzStrIter *arg0, u32 arg1, s32 arg2) {
     case 0xFFFFFFFF:
         if (arg2) {
             arg0->f1D8 = 0;
-            IzVif_ConvertChain(arg0, (void *) arg2);
+            IzVif_ConvertChain(arg0, PC_CAST(const T803AA400_arg1 *)(void *) arg2);
             if (arg0->f10 >= 3) {
                 return IzVu_FlushMesh(arg0);
             }
@@ -474,12 +517,23 @@ s32 HyModelData_CompilePrim(IzStrIter *arg0, u32 arg1, s32 arg2) {
     return 0;
 }
 
+#ifdef TARGET_PC
+/* GX (revolution/gx/GXGeometry.h); the enum parameters are passed as int */
+void GXClearVtxDesc(void);
+void GXSetVtxDesc(int, int);
+void GXSetVtxAttrFmt(int, int, int, int, u8);
+void GXBegin(int, int, u16);
+#endif
 s32 IzDList_BuildIndexed(T_fn_803AA760_arg0 *arg0, s32 arg1, s32 arg2) {
     void DCInvalidateRange(void *, u32);
     M2C_UNK GXBeginDisplayList(void *, u32);
     s32 GXEndDisplayList();
     s32 IzAlloc32(s32);
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, s32);
+#else
     void IzStdMemcpy();
+#endif
     void DCFlushRange(void *, u32);
     u32 count;
     u32 i;
@@ -517,6 +571,21 @@ s32 IzDList_BuildIndexed(T_fn_803AA760_arg0 *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < count; i++) {
         v = arg0->f20[i];
         if (arg0->f8 != 0) {
+#ifdef TARGET_PC
+            SWV_WGP_U16(v);
+        }
+        if (arg0->f14 != 0) {
+            SWV_WGP_U16(v);
+        }
+        if (arg0->fC != 0) {
+            SWV_WGP_U16(v);
+        }
+        if (arg0->f10 != 0) {
+            SWV_WGP_U16(v);
+        }
+        if (arg0->f18 != 0) {
+            SWV_WGP_U16(v);
+#else
             *(volatile u16 *)0xCC008000 = v;
         }
         if (arg0->f14 != 0) {
@@ -530,6 +599,7 @@ s32 IzDList_BuildIndexed(T_fn_803AA760_arg0 *arg0, s32 arg1, s32 arg2) {
         }
         if (arg0->f18 != 0) {
             *(volatile u16 *)0xCC008000 = v;
+#endif
         }
     }
     rv = GXEndDisplayList();
@@ -616,7 +686,7 @@ void HyModelData_Compile(T_fn_803AA9CC_arg0 *arg0) {
                         }
                         ctx.f64[m].f4 = obj->f34;
                     }
-                    res = (void *)HyModelData_CompileMesh(&ctx, kind, el->fC);
+                    res = PC_CAST(T_fn_803AA9CC_res *) (void *)HyModelData_CompileMesh(&ctx, kind, el->fC);
                     el->fC = res;
                     if (res != NULL) {
                         res->f4 = fn_803A3048(ctx.f2C, m);
@@ -724,7 +794,7 @@ void HyBspData_Compile(T_fn_803AA9CC_arg0 *arg0) {
                         }
                         ctx.f64[m].f4 = obj->f34;
                     }
-                    res = (void *)HyModelData_CompileMesh(&ctx, kind, el->fC);
+                    res = PC_CAST(T_fn_803AA9CC_res *) (void *)HyModelData_CompileMesh(&ctx, kind, el->fC);
                     el->fC = res;
                     if (res != NULL) {
                         res->f4 = fn_803A3048(ctx.f2C, m);
@@ -850,15 +920,15 @@ s32 IzCcol_Setup(S803AB124 *arg0) {
     if (arg0 == NULL) {
         return 0;
     }
-    if (arg0->f0 != 0x43434F4C) {
+    if (arg0->f0 != SWV_FOURCC(0x43434F4C)) {
         return 0;
     }
     v = arg0->fC;
-    if (((v >> 8) | (v << 8)) & 0x100) {
+    if (SWV_SWAP16(v, ((v >> 8) | (v << 8))) & 0x100) {
         return 1;
     }
     off = arg0->f8;
-    off = ((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000));
+    off = SWV_SWAP32(off, ((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000)));
     p = (T803AB124_q *)((u8 *)arg0 + off);
     sp44 = p->f0;
     p->f0 = __lwbrx(&sp44, 0);
@@ -920,8 +990,8 @@ s32 IzCcol_Setup(S803AB124 *arg0) {
         pd += IZCCOL_REC_WORDS;
     }
     v = arg0->fC;
-    v = (u16)((v >> 8) | (v << 8)) | 0x100;
-    arg0->fC = (v >> 8) | (v << 8);
+    v = (u16)SWV_SWAP16(v, ((v >> 8) | (v << 8))) | 0x100;
+    arg0->fC = SWV_SWAP16(v, (v >> 8) | (v << 8));
     return 1;
 }
 
@@ -941,11 +1011,11 @@ s32 IzCcol_GetGroupCount(u8 *arg0) {
     if (arg0 == NULL) {
         return 0;
     }
-    if (IzCcolHeaderAt(arg0)->f0 != 0x43434F4C) {
+    if (IzCcolHeaderAt(arg0)->f0 != SWV_FOURCC(0x43434F4C)) {
         return 0;
     }
     x = IzCcolHeaderAt(arg0)->f8;
-    off = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    off = SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
     return IzCcolGroupsAt(arg0 + off)->f0;
 }
 
@@ -956,11 +1026,11 @@ void *IzCcol_GetGroup(u8 *arg0, u32 arg1) {
     if (arg0 == NULL) {
         return NULL;
     }
-    if (IzCcolHeaderAt(arg0)->f0 != 0x43434F4C) {
+    if (IzCcolHeaderAt(arg0)->f0 != SWV_FOURCC(0x43434F4C)) {
         return NULL;
     }
     x = IzCcolHeaderAt(arg0)->f8;
-    off = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    off = SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
     arg0 += off;
     if (arg1 > IzCcolGroupsAt(arg0)->f0) {
         return NULL;
@@ -973,7 +1043,7 @@ s32 IzCcol_GetGroupItemCount(void *arg0) {
     s32 IzCcol_GetGroupItems(S803AB440 *);
     s32 *temp_r3;
 
-    temp_r3 = (s32 *) IzCcol_GetGroupItems(arg0);
+    temp_r3 = (s32 *) IzCcol_GetGroupItems(PC_CAST(S803AB440 *) arg0);
     if (temp_r3 != NULL) {
         return *temp_r3;
     }
@@ -998,12 +1068,21 @@ s32 IzCcol_GetItem(S803AB48C *arg0, s32 arg1) {
 
 #pragma dont_inline off
 
+#ifdef TARGET_PC
+void * IzCcol_GetGroupItem(void *arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void IzCcol_GetGroupItem(void *arg0, s32 arg1) {
+#endif
     M2C_UNK IzCcol_GetItem(S803AB48C *, s32);
     S803AB48C *tmp;
 
-    tmp = (S803AB48C *)IzCcol_GetGroupItems(arg0);
+    tmp = (S803AB48C *)IzCcol_GetGroupItems(PC_CAST(S803AB440 *)arg0);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzCcol_GetItem(tmp, arg1); /* PC: the PPC returned its r3 */
+#else
     IzCcol_GetItem(tmp, arg1);
+#endif
 }
 
 s32 IzCcol_GetItemEntry(IzCcolItem803AA360 *arg0, u32 arg1) {
@@ -1048,7 +1127,11 @@ s32 IzCcol_GetEntryBounds(T_fn_803AB520_arg0 *arg0, T803AB520_arg1 *arg1) {
     return 1;
 }
 
+#ifdef TARGET_PC
+void * IzTaskSystem_ctor(IzTaskSystem *arg0) { /* PC: callers read r3 */
+#else
 void IzTaskSystem_ctor(IzTaskSystem *arg0) {
+#endif
     extern void *IzTaskSystem_vtbl[4];
 
     arg0->f0 = 0x45534142;
@@ -1060,6 +1143,9 @@ void IzTaskSystem_ctor(IzTaskSystem *arg0) {
     arg0->f14 = 0;
     arg0->f1C = 0;
     arg0->f20 = 0;
+#ifdef TARGET_PC
+    return (void *)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 #pragma cplusplus on
@@ -1078,7 +1164,7 @@ extern "C" void *IzTaskSystem_dtor(IzTaskSystem *arg0, s32 arg1) {
             if ((node->f18 & 0x80000000) == 0) {
                 ((VNode *) node)->onRemove();
             }
-            delete (VNode *) node;
+            SWV_VDELETE((VNode *) node);
             node = next;
         }
         if (arg0 != NULL) {
@@ -1189,7 +1275,7 @@ u8 *IzTask_ctor(IzTask *arg0, IzTaskSystem *arg1) {
     owner = arg0->f30;
     tail = owner->f18;
     if (tail == NULL) {
-        arg0->f28 = NULL;
+        arg0->f28 = PC_CAST(struct IzTask *) NULL;
         owner->f18 = arg0;
     } else {
         for (; tail->f24 != NULL; tail = tail->f24) {
@@ -1249,7 +1335,7 @@ extern "C" void *IzTask_dtor(IzTask *arg0, s32 arg1) {
  while(node != 0) {
  next=node->f24;
  if (!(node->f18&0x80000000)) ((VNode *)node)->onRemove();
- delete (VNode *)node; node=next;
+ SWV_VDELETE((VNode *)node); node=next;
  }
  prev=arg0->f28;
  arg0->f20=0;
@@ -1304,7 +1390,7 @@ void *IzTask_Find(IzTask *arg0, u32 arg1, void *arg2) {
             node = node->f24;
         }
     } else {
-        return IzTask_FindById(arg2, arg1);
+        return IzTask_FindById(PC_CAST(IzTask *)arg2, arg1);
     }
     return NULL;
 }
@@ -1373,7 +1459,7 @@ extern "C" void IzTask_WalkCleanup(IzTask *arg0) {
                 if ((node->f18 & 0x80000000) == 0) {
                     ((VNode *) node)->onRemove();
                 }
-                delete (VNode *) node;
+                SWV_VDELETE((VNode *) node);
             }
             node = next;
         }
@@ -1508,18 +1594,26 @@ extern "C" void IzTask_WalkPhase4(IzTask *arg0) {
 #pragma cplusplus reset
 
 void IzString_AppendChars(StringRep803AC148 **arg0, s32 arg1, s8 arg2) {
+#ifdef TARGET_PC
+ s32 IzStringRep_Alloc(s32, s32); s32 IzStringRep_Unshare(void *, void *, s32);
+#else
  s32 IzStringRep_Alloc(); s32 IzStringRep_Unshare();
+#endif
  s32 old, i;
  if (arg1 > 0) {
  S803AF2B4_f8 *p =(S803AF2B4_f8 *)(*arg0); old=0;
- if(p) {old=p->f4; *arg0=(void*)IzStringRep_Unshare(arg0,p,old+arg1);} else *arg0=(void*)IzStringRep_Alloc(arg0,arg1);
+ if(p) {old=p->f4; *arg0=PC_CAST(StringRep803AC148 *) (void*)IzStringRep_Unshare(arg0,p,old+arg1);} else *arg0=PC_CAST(StringRep803AC148 *) (void*)IzStringRep_Alloc(PC_CAST(s32)arg0,arg1);
  if(*arg0) { for(i=0;i<arg1;i++) (*arg0)->data[i+old]=arg2;
  (*arg0)->data[(u32)(old+arg1)]=0; (*arg0)->length=old+arg1; }
  }
 }
 
 void IzString_Right(s32 *out, s32 *src, s32 size) {
+#ifdef TARGET_PC
+    s32 IzStringRep_Create(s32, const void *, s32, s32);
+#else
     s32 IzStringRep_Create();
+#endif
     extern u8 *gIzEmptyString;
     struct StrRep {
         s32 capacity;
@@ -1558,7 +1652,7 @@ void IzString_Right(s32 *out, s32 *src, s32 size) {
         if (ptr == NULL || (size = total - size) <= 0) {
             res = 0;
         } else {
-            res = IzStringRep_Create(out, ptr, size, 0);
+            res = IzStringRep_Create(PC_CAST(s32)out, ptr, size, 0);
         }
         *out = res;
     } else {
@@ -1570,7 +1664,11 @@ void IzString_Right(s32 *out, s32 *src, s32 size) {
 }
 
 void IzString_Left(s32 *out, s32 *src, s32 size) {
+#ifdef TARGET_PC
+    s32 IzStringRep_Create(s32, const void *, s32, s32);
+#else
     s32 IzStringRep_Create();
+#endif
     extern u8 *gIzEmptyString;
     struct StrRep {
         s32 capacity;
@@ -1600,7 +1698,7 @@ void IzString_Left(s32 *out, s32 *src, s32 size) {
         if (data == NULL || size <= 0) {
             res = 0;
         } else {
-            res = IzStringRep_Create(out, data, size, 0);
+            res = IzStringRep_Create(PC_CAST(s32)out, data, size, 0);
         }
         *out = res;
     } else {
@@ -1613,7 +1711,11 @@ void IzString_Left(s32 *out, s32 *src, s32 size) {
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-typedef struct StrIter16 { void *vt; StringRep803AC148 **str; s32 pos; u32 ch; } StrIter16; /* the 16-byte iterator IzString_Find keeps on the stack */
+#ifdef TARGET_PC
+typedef struct StrIter16 { void *vt; StringRep803AC148 **str; s32 pos; u32 ch; s32 kind; } StrIter16; /* PC: the reader writes f10 (kind), past the 16 bytes the PPC frame kept (it overwrote a dead slot there) */
+#else
+typedef struct StrIter16 { void *vt; StringRep803AC148 **str; s32 pos; u32 ch; } StrIter16;
+#endif /* the 16-byte iterator IzString_Find keeps on the stack */
 s32 IzString_Find(s32 arg0, char *arg1, s32 arg2) {
  StrIter16 it; s32 pos; s32 len; u8 *data; StringRep803AC148 *rep;
  extern void *IzSjisStrIter_vtbl[3]; extern u8 *gIzEmptyString;
@@ -1629,8 +1731,16 @@ s32 IzString_Find(s32 arg0, char *arg1, s32 arg2) {
 #pragma global_optimizer reset
 
 void IzString_Concat(s32 *out, const s32 *src, const s32 *other) {
+#ifdef TARGET_PC
+    s32 IzStringRep_Create(s32, const void *, s32, s32);
+#else
     s32 IzStringRep_Create();
+#endif
+#ifdef TARGET_PC
+    s32 IzStringRep_Append(void *, S803AF2B4_f8 *, void *, s32);
+#else
     s32 IzStringRep_Append();
+#endif
     extern u8 *gIzEmptyString;
     struct StrRep {
         s32 capacity;
@@ -1662,9 +1772,9 @@ void IzString_Concat(s32 *out, const s32 *src, const s32 *other) {
         if (data == NULL || length <= 0) {
             res = (s32)rep;
         } else if (rep == NULL) {
-            res = IzStringRep_Create(out, data, length, 0);
+            res = IzStringRep_Create(PC_CAST(s32)out, data, length, 0);
         } else {
-            res = IzStringRep_Append(out, rep, data, length);
+            res = IzStringRep_Append(out, PC_CAST(S803AF2B4_f8 *)rep, data, length);
         }
         *out = res;
     } else {
@@ -1680,7 +1790,11 @@ void IzString_Format(s32 arg0, s32 arg1, ...) {
     void IzString_FormatV(s32, s32, void *);
     va_list ap;
 
+#ifdef TARGET_PC
+    __builtin_va_start(ap, arg1);
+#else
     __builtin_va_info(&ap);
+#endif
     IzString_FormatV(arg0, arg1, ap);
 }
 
@@ -1692,7 +1806,11 @@ void IzString_FormatV(s32 self, s32 fmt, void *args) {
  M2C_UNK IzMalloc(s32,M2C_UNK);
  M2C_UNK IzFree(s32,M2C_UNK);
  void IzWarning(const char *,...);
+#ifdef TARGET_PC
+ s32 IzStringRep_Create(s32, const void *, s32, s32);
+#else
  s32 IzStringRep_Create();
+#endif
  extern const char *lbl_8056FC14;
  char buffer[512];
  s32 size;
@@ -1700,7 +1818,7 @@ void IzString_FormatV(s32 self, s32 fmt, void *args) {
  char *heap;
  S803AF2B4_f8 *rep;
  s32 result;
- length=IzString_VSNPrintf(self,(s32)buffer,512,(const char *)fmt,args);
+ length=IzString_VSNPrintf(self,(s32)buffer,512,(const char *)fmt,PC_CAST(va_list) args);
  if(length>=0) {
  rep=(S803AF2B4_f8 *)(*(s32 *)self);
  if((s32)rep && --rep->f8==0) IzFree((s32)rep,0);
@@ -1718,7 +1836,7 @@ void IzString_FormatV(s32 self, s32 fmt, void *args) {
  if((s32)rep && --rep->f8==0) IzFree((s32)rep,0);
  *(s32 *)self=0; return;
  }
- length=IzString_VSNPrintf(self,(s32)heap,size,(const char *)fmt,args);
+ length=IzString_VSNPrintf(self,(s32)heap,size,(const char *)fmt,PC_CAST(va_list) args);
  if(length>=0) {
  rep=(S803AF2B4_f8 *)(*(s32 *)self);
  if((s32)rep && --rep->f8==0) IzFree((s32)rep,0);
@@ -1747,7 +1865,11 @@ void IzString_AppendFormat(s32 arg0, s32 arg1, ...) {
     void IzString_AppendFormatV(s32 *, const char *, va_list);
     va_list ap;
 
+#ifdef TARGET_PC
+    __builtin_va_start(ap, arg1);
+#else
     __builtin_va_info(&ap);
+#endif
     IzString_AppendFormatV((s32 *) arg0, (const char *) arg1, ap);
 }
 
@@ -1759,8 +1881,16 @@ void IzString_AppendFormatV(s32 *arg0, const char *arg1, va_list arg2) {
  M2C_UNK IzMalloc(s32,M2C_UNK);
  M2C_UNK IzFree(s32,M2C_UNK);
  void IzWarning(const char *,...);
+#ifdef TARGET_PC
+ s32 IzStringRep_Create(s32, const void *, s32, s32);
+#else
  s32 IzStringRep_Create();
+#endif
+#ifdef TARGET_PC
+ s32 IzStringRep_Append(void *, S803AF2B4_f8 *, void *, s32);
+#else
  s32 IzStringRep_Append();
+#endif
  extern const char *lbl_8056FC14;
  char buffer[512];
  s32 size;
@@ -2024,7 +2154,12 @@ typedef struct V_fn_803AD110_reader_unk4 {
     struct S803AF2B4_f8 *f0;
 } V_fn_803AD110_reader_unk4;
 struct VReader {
+#ifdef TARGET_PC
+    void *swv_vt_VReader; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    s32 read(u8 *a0) { return SWV_VFN(swv_vt_VReader, 0x8, s32 (*)(void *, u8 *))((void *)this, a0); }
+#else
     virtual s32 read(u8 *data);
+#endif
     struct V_fn_803AD110_reader_unk4 *unk4;
     s32 unk8;
     u8 pC[0x4];
@@ -2032,28 +2167,40 @@ struct VReader {
 };
 #pragma cplusplus reset
 
+#ifdef TARGET_PC
+s32 IzStringRep_Alloc(s32, s32);
+#else
 s32 IzStringRep_Alloc();
+#endif
+#ifdef TARGET_PC
+s32 IzStringRep_Create(s32, const void *, s32, s32);
+#else
 s32 IzStringRep_Create();
+#endif
 
 static inline s32 fn_803ACF94_alloc(void *arg0, s32 size) {
     if (size <= 0) {
         return 0;
     }
-    return IzStringRep_Alloc(arg0, size);
+    return IzStringRep_Alloc(PC_CAST(s32)arg0, size);
 }
 
 static inline s32 fn_803ACF94_copy4(void *arg0, void *data, s32 size, s32 flag) {
     if (data == NULL || size <= 0) {
         return 0;
     }
-    return IzStringRep_Create(arg0, data, size, flag);
+    return IzStringRep_Create(PC_CAST(s32)arg0, data, size, flag);
 }
 
 s32 IzStringRep_Unshare(void *arg0, void *arg1, s32 arg2);
 
 s32 IzStringRep_Unshare(void *arg0, void *arg1, s32 arg2) {
+#ifdef TARGET_PC
+    s32 IzStringRep_Reserve(s32, s32, s32);
+#else
     s32 IzStringRep_Reserve();
-    S803AF2B4_f8 *p = arg1;
+#endif
+    S803AF2B4_f8 *p = PC_CAST(S803AF2B4_f8 *) arg1;
 
     if (p == NULL) {
         return fn_803ACF94_alloc(arg0, arg2);
@@ -2062,7 +2209,7 @@ s32 IzStringRep_Unshare(void *arg0, void *arg1, s32 arg2) {
         p->f8--;
         return fn_803ACF94_copy4(arg0, p->fC, p->f4, arg2);
     }
-    return IzStringRep_Reserve(arg0, p, arg2);
+    return IzStringRep_Reserve(PC_CAST(s32)arg0, PC_CAST(s32)p, arg2);
 }
 
 void IzStrIter_ctor(IzStrIter *arg0);
@@ -2094,7 +2241,11 @@ void IzStrIter_Attach(StrIter *arg0, s32 arg1) {
 }
 
 void IzStrIter_Copy(IzStrIter *arg0, T803AD064_arg1 *arg1) {
+#ifdef TARGET_PC
+    M2C_UNK IzMemCopy(void *, void *, s32);
+#else
     M2C_UNK IzMemCopy();
+#endif
     arg0->f4 = arg1->f4;
     arg0->f8 = arg1->f8;
     IzMemCopy(&arg0->fC, arg1->fC, 3);
@@ -2210,11 +2361,11 @@ s32 IzHsl_Setup(s32 arg0,const IzHslFile *arg1) {
     u32 *p;
     IzHslStrTab803AA360 *q;
 
-    if (arg1->f0 != 0x4748534C) {
+    if (arg1->f0 != SWV_FOURCC(0x4748534C)) {
         return 0;
     }
     v = arg1->f8;
-    p = (u32 *) ((const u8 *)arg1 + (((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000))));
+    p = (u32 *) ((const u8 *)arg1 + SWV_SWAP32(v, (((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000)))));
     sp10 = *p;
     x = __lwbrx(&sp10, 0);
     *p = x;
@@ -2240,11 +2391,11 @@ s32 IzHsl_GetRoot(S803AD450 *arg0, u8 *arg1) {
     u32 off;
     u8 *p;
 
-    if (IzHslHdr(arg1)->f0 != 0x4748534C) {
+    if (IzHslHdr(arg1)->f0 != SWV_FOURCC(0x4748534C)) {
         return 0;
     }
     x = IzHslHdr(arg1)->f8;
-    off = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    off = SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
     p = arg1 + off;
     arg0->f4 = p + IzHslBlockAt(p)->f0;
     arg0->f0 = IzHslBlockAt(p)->f4;
@@ -2552,7 +2703,7 @@ s64 IzHslNode_GetAttr(S803AD450 *arg0, s32 arg1) {
             break;
         }
         {
-            s32 match = strcmp(IzHsl_GetString(arg0, entry.name), arg1) == 0;
+            s32 match = strcmp(PC_CAST(u8 *) IzHsl_GetString(arg0, entry.name), arg1) == 0;
 
             if (match) {
                 IzHsl_MakeValue(arg0, &ret, entry.type, entry.value);
@@ -2582,7 +2733,7 @@ s32 IzHslNode_HasAttr(S803AD450 *arg0, s32 arg1) {
             return 0;
         }
         {
-            s32 match = strcmp(IzHsl_GetString(arg0, entry.name), arg1) == 0;
+            s32 match = strcmp(PC_CAST(u8 *) IzHsl_GetString(arg0, entry.name), arg1) == 0;
 
             if (match) {
                 return 1;
@@ -2596,7 +2747,7 @@ void IzHsl_MakeValue(S803AD450 *arg0, void *arg1, s32 type, u8 *value);
 
 void IzHsl_MakeValue(S803AD450 *arg0, void *arg1, s32 type, u8 *value) {
     void *IzHsl_GetString(S803AD450 *, u32);
-    IzHslValueOut *out = arg1;
+    IzHslValueOut *out = PC_CAST(IzHslValueOut *) arg1;
 
     out->type = type;
     switch (type) {
@@ -2732,7 +2883,7 @@ void * IzHsl_GetString(S803AD450 *arg0, u32 arg1);
 void *IzHsl_GetString(S803AD450 *arg0, u32 arg1) {
     IzHslStrTab803AA360 *temp_r5;
 
-    temp_r5 = (void *)arg0->f4;
+    temp_r5 = PC_CAST(IzHslStrTab803AA360 *) (void *)arg0->f4;
     if (temp_r5 == NULL || arg1 >= temp_r5->count) {
         return NULL;
     }
@@ -2777,7 +2928,11 @@ s32 IzHslWriter_WriteStringTable(StringBucketTable *,u8 *);
 M2C_UNK GnkDelete(void *);
 void GnkDeleteArray(void *);
 M2C_UNK memset(void *,s32,M2C_UNK);
+#ifdef TARGET_PC
+void *memcpy(void *, const void *, __SIZE_TYPE__);
+#else
 M2C_UNK memcpy();
+#endif
 T803AE0A4_base *base; u8 *out; u8 *section; IzHslStrNode803AA360 *node; IzHslStrNode803AA360 *next; u8 *padding;
 s32 i, size;
 
@@ -2789,9 +2944,9 @@ for(i=0;i<64;i++) obj->buckets[i]=0;
 base=buffer;
 if(!buffer) base=(T803AE0A4_base *)GnkNewArray(capacity);
 section=base->f10;
-base->f0=0x4748534C;
+base->f0= SWV_FOURCC(0x4748534C);
 out=section+4;
-base->f8=0x10000000;
+base->f8=SWV_FOURCC(0x10000000);
 base->fE=0;
 base->fC=0;
 size=IzHslWriter_WriteNode((s32)self,(s32)out,input);
@@ -2810,7 +2965,7 @@ while(node) { next=node->f4; if(node) { ReleaseRefAEFF4(&node->f0); GnkDelete(no
 size=out-(u8 *)base;
 self->unk4=(size+15)&~15;
 v=self->unk4-16;
-base->f4=((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000));
+base->f4=SWV_SWAP32(v, ((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)));
 self->unk0=(void *)GnkNewArray(self->unk4);
 memset(self->unk0,0,self->unk4);
 memcpy(self->unk0,base,size);
@@ -2822,7 +2977,11 @@ s32 IzHslWriter_WriteNode(s32 arg0,s32 arg1,IzHslElement *arg2);
 
 s32 IzHslWriter_WriteNode(s32 arg0,s32 arg1,IzHslElement *arg2) {
  s32 IzHslWriter_WriteValue(s32,s32,IzHslValue *);
+#ifdef TARGET_PC
+ s32 IzHslWriter_WriteElement(s32, s32, IzHslElement *);
+#else
  s32 IzHslWriter_WriteElement();
+#endif
  s32 t;
  s32 ret;
  t=arg2->f4;
@@ -2838,7 +2997,11 @@ s32 IzHslWriter_WriteStringTable(StringBucketTable *arg0, u8 *arg1);
 s32 IzHslWriter_WriteStringTable(StringBucketTable *arg0, u8 *arg1) {
     s32 GnkNewArray(s32);
     void GnkDeleteArray(void *);
+#ifdef TARGET_PC
+    M2C_UNK IzMemCopy(void *, void *, s32);
+#else
     M2C_UNK IzMemCopy();
+#endif
     extern u8 *gIzEmptyString;
     u8 *out;
     u8 *p;
@@ -2896,7 +3059,7 @@ s32 IzHslWriter_InternString(StringBucketTable *arg0, void *arg1) {
     slot = &arg0->buckets[hash];
     node = *slot;
     if (node == NULL) {
-        node = GnkNew(0xC);
+        node = PC_CAST(IzHslStrNode803AA360 *) GnkNew(0xC);
         if (node != NULL) {
             s32 idx = arg0->count;
             u32 flag;
@@ -2920,7 +3083,7 @@ s32 IzHslWriter_InternString(StringBucketTable *arg0, void *arg1) {
         u8 *empty = gIzEmptyString;
         while (p = node->f0, StrNodeDifferent(p ? p->fC : empty, (s32)str)) {
             if (node->f4 == 0) {
-                IzHslStrNode803AA360 *nn = GnkNew(0xC);
+                IzHslStrNode803AA360 *nn = PC_CAST(IzHslStrNode803AA360 *) GnkNew(0xC);
                 if (nn != NULL) {
                     s32 idx = arg0->count;
                     u32 flag;
@@ -2979,7 +3142,7 @@ p=arg2->f0;
 type=2;
 if((p?p->f4:0)==0) IzHslValue_ToString(arg2);
 p=arg2->f0;
-arg2=(IzHslValue *)IzHslWriter_InternString((void *)arg0,p?p->fC:gIzEmptyString);
+arg2=(IzHslValue *)IzHslWriter_InternString(PC_CAST(StringBucketTable *) (void *)arg0,p?p->fC:gIzEmptyString);
 break;
 }
 len=IzHslWriter_IntSize((void *)arg0,(s32)arg2);
@@ -2991,7 +3154,11 @@ out+=len;
 return out-arg1;
 }
 
+#ifdef TARGET_PC
+s32 IzHslWriter_WriteElement(s32 arg0,s32 arg1,IzHslElement *arg2);
+#else
 s32 IzHslWriter_WriteElement(s32 arg0,s32 arg1,u8 *arg2);
+#endif
 
 s32 IzHslWriter_IntSize(void *arg0, s32 arg1);
 
@@ -3032,19 +3199,19 @@ void *IzStrIter_vtbl[3] = {
 
 const StrPool803DBC58 lbl_803DBC58 = { "task system must not be 0.\n", "task parent must not be 0.\n" };  /* 0x803DBC58 size 0x38 */
 const u32 IzZenkakuAsciiTable[49] = {
-    0x81408149, 0x81688194, 0x81908193, 0x81958166, 0x8169816A, 0x8196817B, 0x8143817C, 0x8144815E,
-    0x824F8250, 0x82518252, 0x82538254, 0x82558256, 0x82578258, 0x81468147, 0x81838181, 0x81848148,
-    0x81978260, 0x82618262, 0x82638264, 0x82658266, 0x82678268, 0x8269826A, 0x826B826C, 0x826D826E,
-    0x826F8270, 0x82718272, 0x82738274, 0x82758276, 0x82778278, 0x8279816D, 0x818F816E, 0x814F8151,
-    0x81658281, 0x82828283, 0x82848285, 0x82868287, 0x82888289, 0x828A828B, 0x828C828D, 0x828E828F,
-    0x82908291, 0x82928293, 0x82948295, 0x82968297, 0x82988299, 0x829A816F, 0x81628170, 0x8160815F,
+    SWV_FOURCC(0x81408149), SWV_FOURCC(0x81688194), SWV_FOURCC(0x81908193), SWV_FOURCC(0x81958166), SWV_FOURCC(0x8169816A), SWV_FOURCC(0x8196817B), SWV_FOURCC(0x8143817C), SWV_FOURCC(0x8144815E),
+    SWV_FOURCC(0x824F8250), SWV_FOURCC(0x82518252), SWV_FOURCC(0x82538254), SWV_FOURCC(0x82558256), SWV_FOURCC(0x82578258), SWV_FOURCC(0x81468147), SWV_FOURCC(0x81838181), SWV_FOURCC(0x81848148),
+    SWV_FOURCC(0x81978260), SWV_FOURCC(0x82618262), SWV_FOURCC(0x82638264), SWV_FOURCC(0x82658266), SWV_FOURCC(0x82678268), SWV_FOURCC(0x8269826A), SWV_FOURCC(0x826B826C), SWV_FOURCC(0x826D826E),
+    SWV_FOURCC(0x826F8270), SWV_FOURCC(0x82718272), SWV_FOURCC(0x82738274), SWV_FOURCC(0x82758276), SWV_FOURCC(0x82778278), SWV_FOURCC(0x8279816D), SWV_FOURCC(0x818F816E), SWV_FOURCC(0x814F8151),
+    SWV_FOURCC(0x81658281), SWV_FOURCC(0x82828283), SWV_FOURCC(0x82848285), SWV_FOURCC(0x82868287), SWV_FOURCC(0x82888289), SWV_FOURCC(0x828A828B), SWV_FOURCC(0x828C828D), SWV_FOURCC(0x828E828F),
+    SWV_FOURCC(0x82908291), SWV_FOURCC(0x82928293), SWV_FOURCC(0x82948295), SWV_FOURCC(0x82968297), SWV_FOURCC(0x82988299), SWV_FOURCC(0x829A816F), SWV_FOURCC(0x81628170), SWV_FOURCC(0x8160815F),
     0
 };  /* 0x803DBC90 size 0xC4 */
 const u32 IzZenkakuKanaTable[33] = {
-    0x81408142, 0x81758176, 0x81418145, 0x83928340, 0x83428344, 0x83468348, 0x83838385, 0x83878362,
-    0x815B8341, 0x83438345, 0x83478349, 0x834A834C, 0x834E8350, 0x83528354, 0x83568358, 0x835A835C,
-    0x835E8360, 0x83638365, 0x83678369, 0x836A836B, 0x836C836D, 0x836E8371, 0x83748377, 0x837A837D,
-    0x837E8380, 0x83818382, 0x83848386, 0x83888389, 0x838A838B, 0x838C838D, 0x838F8393, 0x814A814B,
+    SWV_FOURCC(0x81408142), SWV_FOURCC(0x81758176), SWV_FOURCC(0x81418145), SWV_FOURCC(0x83928340), SWV_FOURCC(0x83428344), SWV_FOURCC(0x83468348), SWV_FOURCC(0x83838385), SWV_FOURCC(0x83878362),
+    SWV_FOURCC(0x815B8341), SWV_FOURCC(0x83438345), SWV_FOURCC(0x83478349), SWV_FOURCC(0x834A834C), SWV_FOURCC(0x834E8350), SWV_FOURCC(0x83528354), SWV_FOURCC(0x83568358), SWV_FOURCC(0x835A835C),
+    SWV_FOURCC(0x835E8360), SWV_FOURCC(0x83638365), SWV_FOURCC(0x83678369), SWV_FOURCC(0x836A836B), SWV_FOURCC(0x836C836D), SWV_FOURCC(0x836E8371), SWV_FOURCC(0x83748377), SWV_FOURCC(0x837A837D),
+    SWV_FOURCC(0x837E8380), SWV_FOURCC(0x83818382), SWV_FOURCC(0x83848386), SWV_FOURCC(0x83888389), SWV_FOURCC(0x838A838B), SWV_FOURCC(0x838C838D), SWV_FOURCC(0x838F8393), SWV_FOURCC(0x814A814B),
     0
 };  /* 0x803DBD54 size 0x84 */
 const char lbl_803DBDD8[36] = "[MlString] String Buffer Alloc Fail";  /* 0x803DBDD8 */

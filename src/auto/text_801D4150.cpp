@@ -1247,7 +1247,11 @@ else if(arg0->f4&0x80)HyDrawColorStripProjEx(&v[4],4,4,1);
 /* ---- the file's static initialiser (was auto/text_801D6D70.c) ---- */
 
 struct PmfClass_S3;
+#ifdef TARGET_PC
+typedef swv_ptmf S3; /* {0, -1, fn}: a pointer to member function */
+#else
 typedef void (PmfClass_S3::*S3)(); /* {0, -1, fn}: a pointer to member function */
+#endif
 
 typedef struct Unk801D6D70Entry {
     u8 pad0[0x8];
@@ -1262,7 +1266,11 @@ typedef struct Unk801D6D70Table {
 extern const S3 lbl_803C9750;
 
 static inline u32 swap32(u32 v) {
+#ifdef TARGET_PC
+    return SWV_FOURCC(v); /* PC: only called with tag constants: a real byte swap of the value */
+#else
     return __lwbrx(&v, 0);
+#endif
 }
 
 void AdvAnalogLips_SInit(void) {

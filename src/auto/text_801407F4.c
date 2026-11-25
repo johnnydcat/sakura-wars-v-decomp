@@ -28,7 +28,11 @@ void SlgUnitChar20027_OnMessage(void *arg0, s32 arg1);
 s32 SlgUnitChar20027_CreateState(void);
 M2C_UNK SlgUnitChar20027_dtor(SlgUnit *arg0, s32 arg1);
 void SlgUnitChar20027_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitChar20027_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitChar20027_OnMessageThunk(s32 arg0);
+#endif
 M2C_UNK SlgUnit_Kill(s32);
 M2C_UNK SlgUnit_SlotB0(void *);
 M2C_UNK IzTask_Phase2Pre(void *);
@@ -83,7 +87,11 @@ u32 SlgUnit_RemapResId(void *, s32);
 void *GnkTask_New(s32);
 
 
+#ifdef TARGET_PC
+void *SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 const s32 lbl_803BCA40[];
 
@@ -93,10 +101,22 @@ f32 GnuValue_GetFloat(s32);
 
 /* T_fn_801407F4_arg0: what arg0 of SlgUnitChar20027_ctor points to */
 typedef struct T_fn_801407F4_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x5C]; s32 f94; u8 p98[0x18]; s32 fB0; } T_fn_801407F4_arg0;
+#ifdef TARGET_PC
+void *SlgUnitChar20027_ctor(T_fn_801407F4_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+#else
 void *SlgUnitChar20027_ctor(T_fn_801407F4_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor();
+#endif
     
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitChar20027_vtbl);
     arg0->f34 = &SlgUnitChar20027_vtbl[14];
     if (arg0->f94 == 0x4E3F) {
@@ -172,12 +192,22 @@ void SlgUnitChar20027_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitChar20027_dtor((SlgUnit *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitChar20027_OnMessageThunk(s32 arg0, s32 arg1) {
+    void SlgUnitChar20027_OnMessage(void *, s32);
+    SlgUnitChar20027_OnMessage(PC_CAST(void *) (arg0 - 0x34), arg1);
+#else
 void SlgUnitChar20027_OnMessageThunk(s32 arg0) {
     void SlgUnitChar20027_OnMessage();
     SlgUnitChar20027_OnMessage(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitChar80003_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitChar80003_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitChar80003_ctor();
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -186,6 +216,9 @@ void SlgUnitChar80003_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitChar80003_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitChar80003_ctor(void *arg0);

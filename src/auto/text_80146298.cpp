@@ -419,13 +419,29 @@ void * SlgThinkGenerateUnit_dtor(SlgThinkGenerateUnit *arg0, s32 arg1);
 void SlgThinkGenerateUnit_Phase2(SlgThinkGenerateUnit *arg0);
 void * SlgThinkCannonForceAttack_dtor(SlgThinkCannonForceAttack *arg0, s32 arg1);
 void SlgThinkCannonForceAttack_Phase2(SlgThinkCannonForceAttack *arg0);
+#ifdef TARGET_PC
+void SlgThinkBeginTurn_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgThinkBeginTurn_dtor_thunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgThinkMove_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgThinkMove_dtor_thunk(s32 arg0);
+#endif
 void SlgThinkAttackNormal_dtor_thunk(s32 arg0, s32 arg1);
 void SlgThinkGuard_dtor_thunk(s32 arg0, s32 arg1);
 void SlgThinkYell_dtor_thunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgThinkEndTurn_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgThinkEndTurn_dtor_thunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgThinkGenerateUnit_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgThinkGenerateUnit_dtor_thunk(s32 arg0);
+#endif
 void SlgThinkCannonForceAttack_dtor_thunk(s32 arg0, s32 arg1);
 extern void SlgMsgNode_BroadcastMessage();
 void *SlgThinkCannonForceAttack_vtbl[0xB] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkCannonForceAttack_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkCannonForceAttack_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgThinkCannonForceAttack_Phase2, (void *)SlgThinkBase_Phase3, (void *)SlgThinkBase_Phase4 };
@@ -740,14 +756,30 @@ extern T_lbl_8056FF68 *gSlgFlag;
     }
 }
 
+#ifdef TARGET_PC
+void SlgThinkBeginTurn_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgThinkBeginTurn_dtor_thunk(s32 arg0) {
+#endif
     M2C_UNK SlgThinkBeginTurn_dtor(SlgThinkBeginTurn *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgThinkBeginTurn_dtor)(arg0 - offsetof(SlgThinkBeginTurn, f14), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgThinkBeginTurn_dtor)(arg0 - offsetof(SlgThinkBeginTurn, f14));
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgThinkMove_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgThinkMove_dtor_thunk(s32 arg0) {
+#endif
     M2C_UNK SlgThinkMove_dtor(SlgThinkMove *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgThinkMove_dtor)(arg0 - offsetof(SlgThinkMove, f14), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgThinkMove_dtor)(arg0 - offsetof(SlgThinkMove, f14));
+#endif
 }
 
 void SlgThinkAttackNormal_dtor_thunk(s32 arg0, s32 arg1) {
@@ -765,14 +797,30 @@ void SlgThinkYell_dtor_thunk(s32 arg0, s32 arg1) {
     SlgThinkYell_dtor((SlgThinkYell *)(arg0 - offsetof(SlgThinkYell, f14)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgThinkEndTurn_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgThinkEndTurn_dtor_thunk(s32 arg0) {
+#endif
     void *SlgThinkEndTurn_dtor(SlgThinkEndTurn *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((void * (*)(s32, s32))SlgThinkEndTurn_dtor)(arg0 - offsetof(SlgThinkEndTurn, f14), arg1);
+#else
     ((void * (*)(s32))SlgThinkEndTurn_dtor)(arg0 - offsetof(SlgThinkEndTurn, f14));
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgThinkGenerateUnit_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgThinkGenerateUnit_dtor_thunk(s32 arg0) {
+#endif
     void *SlgThinkGenerateUnit_dtor(SlgThinkGenerateUnit *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((void * (*)(s32, s32))SlgThinkGenerateUnit_dtor)(arg0 - offsetof(SlgThinkGenerateUnit, f14), arg1);
+#else
     ((void * (*)(s32))SlgThinkGenerateUnit_dtor)(arg0 - offsetof(SlgThinkGenerateUnit, f14));
+#endif
 }
 
 void SlgThinkCannonForceAttack_dtor_thunk(s32 arg0, s32 arg1) {

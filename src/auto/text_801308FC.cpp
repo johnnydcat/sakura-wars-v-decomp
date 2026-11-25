@@ -238,8 +238,12 @@ M2C_UNK IzTask_Phase2Pre(void *);
 
 static inline void *FindObject(s32 id) {
     extern Vfn_801318CC_lbl_8056FFBC *gSlgWork;
+#ifdef TARGET_PC
+    M2C_UNK SlgUnits_FindByCharId(s32, s32, s32);
+#else
     M2C_UNK SlgUnits_FindByCharId(void *, s32, s32);
-    return (void *) SlgUnits_FindByCharId(&gSlgWork->f64_s, id, 0);
+#endif
+    return (void *) SlgUnits_FindByCharId(PC_CAST(s32)&gSlgWork->f64_s, id, 0);
 }
 
 extern T_lbl_8056FF88 *gSlgMain;
@@ -264,7 +268,11 @@ M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 s32 IzIRand(s32);
 extern const s32 lbl_803BCA40[];
@@ -292,13 +300,22 @@ extern const f32 lbl_80572C68 = 2.0f;
 extern const f32 lbl_80572C6C = 242.5f;
 
 /* unit-local structs (m2 fork A) */
+#ifdef TARGET_PC
+void *SlgUnitAkagi_ctor(SlgUnitAkagi *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
 void *SlgUnitAkagi_ctor(SlgUnitAkagi *arg0) {
     M2C_UNK SlgUnit_ctor(void *);
+#endif
     
     extern const f32 lbl_80572C38;
     extern const f32 lbl_80572C3C;
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3..r7 forwarded */
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitAkagi_vtbl);
     arg0->f34 = &SlgUnitAkagi_vtbl[14];
     arg0->f4CC = 0;
@@ -310,6 +327,9 @@ void *SlgUnitAkagi_ctor(SlgUnitAkagi *arg0) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+typedef struct T_fn_80131B0C_arg0 T_fn_80131B0C_arg0;
+#endif
 s32 SlgUnitAkagi_CreateState(SlgUnitAkagi *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkTask_New(s32);
     void *SlgUnitAkagiStateAtkNormal_ctor(struct T_fn_80131B0C_arg0 *arg0, SlgUnitAkagi *unused1, s32 unused2, s32 unused3, s32 unused4);
@@ -485,7 +505,11 @@ s32 SlgUnitAkagi_ResumeChar(SlgUnitAkagi *arg0, T_fn_80130D54_arg1 *arg1) {
 void fn_80130DD8(SlgUnitAkagi *arg0) {
  extern const f32 lbl_80572C38; extern const f32 lbl_80572C3C; extern const f32 lbl_80572C40;
  extern T_lbl_8056FF88 *gSlgMain;
+#ifdef TARGET_PC
+ M2C_UNK SlgUnits_FindByCharId(s32, s32, s32);
+#else
  M2C_UNK SlgUnits_FindByCharId(void *, s32, s32);
+#endif
  Vec4f_ED64 a;
  Vec4f_ED64 b;
  T_fn_80130DD8_g_f50 *dst;
@@ -494,7 +518,7 @@ void fn_80130DD8(SlgUnitAkagi *arg0) {
  if (arg0->f94 == 0x271D) {
  g = (T_fn_80130DD8_g *)(gSlgMain ? gSlgMain->f8C : NULL);
  dst = g->f50;
- obj = (T_fn_80130DD8_obj *)SlgUnits_FindByCharId(&gSlgWork->f64_s, 0x44C, 0);
+ obj = (T_fn_80130DD8_obj *)SlgUnits_FindByCharId(PC_CAST(s32)&gSlgWork->f64_s, 0x44C, 0);
  if(obj) {
  SlgUnit_UpdateTransform(obj);
  a.v[0] = obj->f4AC;
@@ -837,8 +861,16 @@ typedef struct T_fn_80132064_p {
     char f34;
 } T_fn_80132064_p;
 M2C_UNK SlgUnitAkagiThinker_dtor(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitAkagi_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitAkagi_dtorThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitAkagi_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitAkagi_OnMessageThunk(s32 arg0);
+#endif
 void SlgUnitAkagiStateAtkNormal_dtorThunk(s32 arg0, s32 arg1);
 void SlgThinkAkagi_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitAkagiThinker_dtorThunk(s32 arg0, s32 arg1);
@@ -970,9 +1002,15 @@ SlgCollisionObj_ctor2(&query,-1);return 1;
 /* T_fn_80131B0C_arg0: what arg0 of SlgUnitAkagiStateAtkNormal_ctor points to */
 typedef struct T_fn_80131B0C_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x50]; s32 f88; } T_fn_80131B0C_arg0;
 void *SlgUnitAkagiStateAtkNormal_ctor(T_fn_80131B0C_arg0 *arg0, SlgUnitAkagi *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, void *, s32, s32, s32);
+
+    SlgUnitStateAtkNormal_ctor(arg0, unused1, unused2, unused3, unused4); /* PC: r3..r7 forwarded */
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor();
 
     SlgUnitStateAtkNormal_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitAkagiStateAtkNormal_vtbl);
     arg0->f34 = &SlgUnitAkagiStateAtkNormal_vtbl[14];
     arg0->f88 = 0;
@@ -1059,12 +1097,20 @@ if(result){
 }
 
 s32 SlgUnitAkagiThinker_GetThinkCost(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s16 SlgThinkCtrl_GetThinkCost(s32, s32);
+#else
     M2C_UNK SlgThinkCtrl_GetThinkCost();
+#endif
 
     if (arg1 == 0xA) {
         return 1;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_GetThinkCost(arg0, arg1); /* PC: r3/r4 passed through (tail call) */
+#else
     return SlgThinkCtrl_GetThinkCost();
+#endif
 }
 
 s32 SlgUnitAkagiThinker_IsThinkEnabled(s32 arg0, s32 arg1) {
@@ -1151,14 +1197,30 @@ M2C_UNK SlgUnitAkagiThinker_dtor(s32 arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitAkagi_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitAkagi_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitAkagi_dtor(T_fn_80131F7C_arg0 *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitAkagi_dtor)(arg0 - offsetof(SlgUnitAkagi, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitAkagi_dtor)(arg0 - offsetof(SlgUnitAkagi, f34));
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitAkagi_OnMessageThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitAkagi_OnMessageThunk(s32 arg0) {
+#endif
     void SlgUnitAkagi_OnMessage(SlgUnitAkagi *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((void (*)(s32, s32))SlgUnitAkagi_OnMessage)(arg0 - offsetof(SlgUnitAkagi, f34), arg1);
+#else
     ((void (*)(s32))SlgUnitAkagi_OnMessage)(arg0 - offsetof(SlgUnitAkagi, f34));
+#endif
 }
 
 void SlgUnitAkagiStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
@@ -1176,7 +1238,11 @@ void SlgUnitAkagiThinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitAkagiThinker_dtor(arg0 - offsetof(SlgUnitAkagiThinker, f34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitChar10001_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitChar10001_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitChar10001_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -1185,6 +1251,9 @@ void SlgUnitChar10001_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitChar10001_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitChar10001_ctor(void *arg0);

@@ -88,7 +88,11 @@ M2C_UNK IzVec_Copy(s32, s32);
 
 void IzVec_Scale(void*,void*,f32);
 
+#ifdef TARGET_PC
+u8 __cvt_fp2unsigned(f64);
+#else
 u8 __cvt_fp2unsigned(f32);
+#endif
 
 extern T_lbl_805709A0 *gHyCurrentEnv;
 
@@ -97,14 +101,18 @@ extern s32 gAbkWorkHeap;
 /* Vec4_8003EB0C as words: C copies it with integer loads, C++ member by member */
 typedef struct Vec4_8003EB0CWords { u32 w[sizeof(Vec4_8003EB0C) / 4]; } Vec4_8003EB0CWords;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef void *Ret80022978;
+#ifdef TARGET_PC
+Ret80022978 AbkAction_ctor(void *, void *, M2C_UNK, M2C_UNK);
+#else
 Ret80022978 AbkAction_ctor(void *);
+#endif
 
 static inline u32 SwapU32_80048E44(u32 x) {
     return ABDA_SWAP32(x);
@@ -123,7 +131,11 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 }
 
 static inline u32 PackColor8002EB20(f32 r,f32 g,f32 a,f32 b) {
+#ifdef TARGET_PC
+u8 __cvt_fp2unsigned(f64);
+#else
 u8 __cvt_fp2unsigned(f32);
+#endif
 
 return __cvt_fp2unsigned(255.0f*r) | (__cvt_fp2unsigned(255.0f*g)<<8) | ((__cvt_fp2unsigned(255.0f*a)<<24) | (__cvt_fp2unsigned(255.0f*b)<<16));
 }
@@ -148,7 +160,11 @@ static inline f32 SubHalfP_8002DC58(const f32 *base, f32 half) {
 f32 fn_8002EAE4(f32, f32);
 
 static inline f32 RandRange_8002DC58(AbkAction102 *obj, f32 lo, f32 hi) {
+#ifdef TARGET_PC
+    return fn_8002EAE4(lo, hi); /* PC: obj in r3 was never read */
+#else
     return ((f32 (*)(void *, f32, f32))fn_8002EAE4)(obj, lo, hi);
+#endif
 }
 
 static inline void SetVec4_80046DF0(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -331,9 +347,17 @@ void fn_8002D068(S8002CD4C *arg0, Obj803E56E0_vtx *arg1, s32 arg2, s32 arg3) {
 #pragma global_optimizer reset
 
 M2C_UNK AbkAction102_ctor(AbkAction102 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+#ifdef TARGET_PC
+    void *AbkAction_ctor(void *, void *, M2C_UNK, M2C_UNK);
+#else
     void *AbkAction_ctor(void *);
+#endif
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 forwarded */
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4 = AbkAction102_vtbl;
     arg0->f14 |= 0x40;
     arg0->f30 = 0;
@@ -379,7 +403,11 @@ M2C_UNK AbkAction102_FreeWork(AbkAction102 *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void * AbkAction102_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction102_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction102_ctor(AbkAction102 *, void *, M2C_UNK, M2C_UNK);
     AbkAction102 *ptr;
 
@@ -387,6 +415,9 @@ void AbkAction102_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction102_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction102_GetType(void) {
@@ -399,9 +430,16 @@ struct Obj_8002D3C4_Base {
     u32 flags;
 };
 struct Obj_8002D3C4 : Obj_8002D3C4_Base {
+#ifdef TARGET_PC
+    void *swv_vt_Obj_8002D3C4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void vf0() { return SWV_VFN(swv_vt_Obj_8002D3C4, 0x8, void (*)(void *))((void *)this); }
+    void vf1() { return SWV_VFN(swv_vt_Obj_8002D3C4, 0xC, void (*)(void *))((void *)this); }
+    void vf2(s32 a0, f32 a1) { return SWV_VFN(swv_vt_Obj_8002D3C4, 0x10, void (*)(void *, s32, f32))((void *)this, a0, a1); }
+#else
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(s32, f32);
+#endif
 };
 void AbkAction102_CalcEnter(AbkAction102 *arg0) {
     AbkAction102 **new_var;
@@ -430,7 +468,7 @@ void AbkAction102_CalcEnter(AbkAction102 *arg0) {
         if (r == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
         raw = arg0->f2C->f4;
         outer = total / (s32)SwapU32_80048E44(raw);
-        step = 1.0f / (f32)(s32)(((((s32)raw >> 24) & 0xFF) | (((s32)raw >> 8) & 0xFF00)) | (((s32)raw << 24) | (((s32)raw << 8) & 0xFF0000)));
+        step = 1.0f / (f32)(s32)SWV_SWAP32((s32)raw, (((((s32)raw >> 24) & 0xFF) | (((s32)raw >> 8) & 0xFF00)) | (((s32)raw << 24) | (((s32)raw << 8) & 0xFF0000))));
         for (i = 0; i < outer; i++) {
             for (j = 0; j < (s32)SwapU32_80048E44(raw = arg0->f2C->f4); j++) {
                 arg0->f34[i * (s32)SwapU32_80048E44(raw) + j].fC = 0.5f;
@@ -444,7 +482,7 @@ void AbkAction102_CalcEnter(AbkAction102 *arg0) {
         if (r == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
         raw = arg0->f2C->f4;
         outer = total / ((s32)SwapU32_80048E44(raw) * 2);
-        step = 1.0f / (f32)((s32)(((((s32)raw >> 24) & 0xFF) | (((s32)raw >> 8) & 0xFF00)) | (((s32)raw << 24) | (((s32)raw << 8) & 0xFF0000))) - 1);
+        step = 1.0f / (f32)((s32)SWV_SWAP32((s32)raw, (((((s32)raw >> 24) & 0xFF) | (((s32)raw >> 8) & 0xFF00)) | (((s32)raw << 24) | (((s32)raw << 8) & 0xFF0000)))) - 1);
         for (i = 0; i < outer; i++) {
             base = i * (s32)SwapU32_80048E44(raw) * 2;
             column=0;
@@ -583,7 +621,11 @@ static inline void SetVec4RandX_8002DC58(f32 *dst, const f32 *base, f32 half, f3
 }
 static inline void Add3(f32 *d, f32 x, f32 y, f32 z) { d[0] += x; d[1] += y; d[2] += z; }
 s32 fn_8002DC58(AbkAction102 *arg0) {
+#ifdef TARGET_PC
+M2C_UNK HyCamera_GetTarget(s32, void *);M2C_UNK IzVec_Add(void*,void*,void*);M2C_UNK IzVec_Cross(void *, void *, void *);
+#else
 M2C_UNK HyCamera_GetTarget(s32, void *);M2C_UNK IzVec_Add(void*,void*,void*);M2C_UNK IzVec_Cross(f32 *, f32 *, f32 *);
+#endif
 M2C_UNK IzStdMemcpy(M2C_UNK, M2C_UNK, s32);f32 IzFRand(f32);s32 IzIRand(s32);
 s32 IzHeap_Alloc(s32, s32, s32);M2C_UNK IzHeap_Free(s32, s32, s32);
 f32 acc[4],vel[4],res[4],pos[4],dir[4],eye[4],cam[4],fwd[4],side[4],up[4];
@@ -787,7 +829,11 @@ f32 fn_8002EAE4(f32 farg0, f32 farg1) {
 }
 
 s32 fn_8002EB20(T_fn_8002EB20_arg0 *handle,f32 time) {
+#ifdef TARGET_PC
+u8 __cvt_fp2unsigned(f64);
+#else
 u8 __cvt_fp2unsigned(f32);
+#endif
 
 T_fn_8002EB20_arg0 *arg0 =handle;
 T_fn_8002EB20_arg0_f2C *owner;

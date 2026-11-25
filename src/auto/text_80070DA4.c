@@ -260,12 +260,12 @@ s32 MrsMesLog_SaveBinary(MrsMesLog *arg0, MesLogChunk *arg1) {
     s32 off;
     T_MrsMesLog_LoadBinary_hdr *hdr;
 
-    arg1->tag = 0x4D4C4F47;
-    arg1->dataOfs = 0x10000000;
+    arg1->tag = SWV_FOURCC(0x4D4C4F47);
+    arg1->dataOfs = SWV_FOURCC(0x10000000);
     arg1->fE = 0;
     arg1->fC = 0;
     v = arg1->dataOfs;
-    hdr = (T_MrsMesLog_LoadBinary_hdr *)((u8 *)arg1 + (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000))));
+    hdr = (T_MrsMesLog_LoadBinary_hdr *)((u8 *)arg1 + SWV_SWAP32(v, (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000)))));
     hdr->f0 = MrsMesLog_GetCount(arg0);
     ent = (MrsMesLog_f94 *)(hdr + 1);
     off = sizeof(T_MrsMesLog_LoadBinary_hdr);
@@ -291,12 +291,12 @@ s32 MrsMesLog_SaveBinary(MrsMesLog *arg0, MesLogChunk *arg1) {
         ((u8 *)hdr)[i] = 0;
     }
     v = end;
-    arg1->size = ((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000));
+    arg1->size = SWV_SWAP32(v, ((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000)));
     v = arg1->size;
     {
         u32 w = arg1->dataOfs;
-        return (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000))) +
-               (((w >> 24) & 0xFF) | ((w >> 8) & 0xFF00) | ((w << 24) | ((w << 8) & 0xFF0000)));
+        return SWV_SWAP32(v, (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000)))) +
+               SWV_SWAP32(w, (((w >> 24) & 0xFF) | ((w >> 8) & 0xFF00) | ((w << 24) | ((w << 8) & 0xFF0000))));
     }
     }
 }
@@ -310,12 +310,12 @@ s32 MrsMesLog_LoadBinary(void *arg0, MesLogChunk *arg1) {
     s32 i;
     s32 *p;
 
-    if (arg1 == NULL || arg1->tag != 0x4D4C4F47) {
+    if (arg1 == NULL || arg1->tag != SWV_FOURCC(0x4D4C4F47)) {
         GnkTagErrorf(arg0, lbl_803E7F68);
         return 0;
     }
     v = arg1->dataOfs;
-    hdr = (T_MrsMesLog_LoadBinary_hdr *)((u8 *)arg1 + (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000))));
+    hdr = (T_MrsMesLog_LoadBinary_hdr *)((u8 *)arg1 + SWV_SWAP32(v, (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000)))));
     MrsMesLog_Reset(arg0);
     p = (s32 *)((u8 *)hdr + hdr->f8);
     for (i = 0; i < hdr->f0; i++) {

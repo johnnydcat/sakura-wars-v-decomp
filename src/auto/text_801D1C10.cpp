@@ -154,7 +154,7 @@ void AdvPhoto_Release(VOwner *arg0) {
     }
     owned = ((GnkTaskV *)arg0->child2);
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->f98 = NULL;
     }
     child = ((GnkTaskV *)arg0->child3);
@@ -210,14 +210,23 @@ void AdvPhoto_SaveHsl(AdvPhoto *arg0, void *arg1, char *arg2) {
 }
 
 void AdvPhoto_Phase2Pre(AdvPhoto *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK MrsGetUnit(M2C_UNK);
+    s32 fn_802065C0(void *);
+#else
     M2C_UNK MrsGetUnit(M2C_UNK);
     s32 fn_802065C0();
+#endif
     Obj80407608_f98 *temp_r3;
     Obj80407608_f98 *temp_r3_2;
 
     if (arg0->f98 != NULL) {
+#ifdef TARGET_PC
+        if (fn_802065C0((void *)MrsGetUnit(0x1000)) != 0) { /* r3 = MrsGetUnit result */
+#else
         MrsGetUnit(0x1000);
         if (fn_802065C0() != 0) {
+#endif
             temp_r3 = (Obj80407608_f98 *)arg0->f98;
             temp_r3->fF0 = (s32) (temp_r3->fF0 & 0xFFFF7FFF);
             return;
@@ -374,7 +383,7 @@ p=arg0->f98;p->fF0|=0x2000;
 arg0->f98->fE8=0xffff;
 p=arg0->f98;p->fF0|=0x1000;
 p=arg0->f94;
-AbkData_SetResource((p->f4&0x20000000)?p->f34:0,arg0->fA0,0x48544558,1,0,0);
+AbkData_SetResource((p->f4&0x20000000)?p->f34:0,arg0->fA0,SWV_FOURCC(0x48544558),1,0,0);
 p=arg0->f98->f120;if(p)AbkPlayer_SetCurrentMomlistId(p,0,0,0);
 arg0->fA8=60.0f;arg0->f58++;break;
 case 21:
@@ -400,7 +409,11 @@ void *AdvPhoto_CmdDisplay_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (
 /* ---- the file's static initialiser (was auto/text_801D25BC.c) ---- */
 
 struct PmfClass_S3;
+#ifdef TARGET_PC
+typedef swv_ptmf S3; /* {0, -1, fn}: a pointer to member function */
+#else
 typedef void (PmfClass_S3::*S3)(); /* {0, -1, fn}: a pointer to member function */
+#endif
 
 typedef struct {
     u8 pad[8];

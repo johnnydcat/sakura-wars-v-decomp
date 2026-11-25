@@ -46,49 +46,137 @@ typedef struct T_AdvInit_ctor_p2 T_AdvInit_ctor_p2;
     s32 f8;
 struct T_AdvInit_ctor_p2 { T_AdvInit_ctor_p2_MEMBERS };
 /* the command table: id, handler, name (names <= 8 bytes are .sdata2 literals, longer ones .rodata) */
+#ifdef TARGET_PC
+void *AdvMessage_Create(s32 arg0);
+#else
 void AdvMessage_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvLogWin_Create(s32 arg0);
+#else
 void AdvLogWin_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvNLips_Create(s32 arg0);
+#else
 void AdvNLips_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvAnalogLips_Create(s32 arg0);
+#else
 void AdvAnalogLips_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvSuspend_Create(s32 arg0);
+#else
 void AdvSuspend_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvSelect_Create(s32 arg0);
+#else
 void AdvSelect_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvStick_Create(s32 arg0);
+#else
 void AdvStick_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvWLips_Create(s32 arg0);
+#else
 void AdvWLips_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvClick_Create(s32 arg0);
+#else
 void AdvClick_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvStickLips_Create(s32 arg0);
+#else
 void AdvStickLips_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvFace_Create(s32 arg0);
+#else
 void AdvFace_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvCameraPicture_Create(s32 arg0);
+#else
 void AdvCameraPicture_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvCamera_Create(s32 arg0);
+#else
 void AdvCamera_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvPhoto_Create(s32 arg0);
+#else
 void AdvPhoto_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvSound_Create(s32 arg0);
+#else
 void AdvSound_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvExtra_Create(s32 arg0);
+#else
 void AdvExtra_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvTrustLog_Create(void *arg0);
+#else
 void AdvTrustLog_Create(void *arg0);
+#endif
+#ifdef TARGET_PC
+void *AdvFuro_Create(s32 arg0);
+#else
 void AdvFuro_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AmvCTron_Create(s32 arg0);
+#else
 void AmvCTron_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void *AmvConductor_Create(s32 arg0);
+#else
 void AmvConductor_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+typedef struct { u32 id; void *(*fn)(s32); const char *name; } Cmd80200D74; /* PC: the Create functions return the task (r3) */
+#else
 typedef struct { u32 id; void (*fn)(s32); const char *name; } Cmd80200D74;
+#endif
 #pragma readonly_strings on
 extern const Cmd80200D74 AdvModuleTable[20] = {
-    { 0x10000000, AdvMessage_Create, "message" },
-    { 0x10030000, AdvLogWin_Create, "logwin" },
-    { 0x10040000, AdvNLips_Create, "nlips" },
-    { 0x10050000, AdvAnalogLips_Create, "alips" },
-    { 0x100B0000, AdvSuspend_Create, "suspend" },
-    { 0x10070000, AdvSelect_Create, "select" },
-    { 0x10080000, AdvStick_Create, "stick" },
-    { 0x10060000, AdvWLips_Create, "wlips" },
-    { 0x100A0000, AdvClick_Create, "click" },
-    { 0x100C0000, AdvStickLips_Create, "slips" },
-    { 0x10020000, AdvFace_Create, "face" },
-    { 0x100D0000, AdvCameraPicture_Create, "cpicture" },
-    { 0x10090000, AdvCamera_Create, "camera" },
-    { 0x100E0000, AdvPhoto_Create, "cviewer" },
-    { 0x100F0000, AdvSound_Create, "sound" },
-    { 0x10100000, AdvExtra_Create, "extra" },
-    { 0x10110000, (void (*)(s32))AdvTrustLog_Create, "trustlog" },
-    { 0x10120000, AdvFuro_Create, "furo" },
-    { 0x10130000, AmvCTron_Create, "ctron" },
-    { 0x10140000, AmvConductor_Create, "move" },
+    { SWV_U16PAIR(0x10000000), AdvMessage_Create, "message" },
+    { SWV_U16PAIR(0x10030000), AdvLogWin_Create, "logwin" },
+    { SWV_U16PAIR(0x10040000), AdvNLips_Create, "nlips" },
+    { SWV_U16PAIR(0x10050000), AdvAnalogLips_Create, "alips" },
+    { SWV_U16PAIR(0x100B0000), AdvSuspend_Create, "suspend" },
+    { SWV_U16PAIR(0x10070000), AdvSelect_Create, "select" },
+    { SWV_U16PAIR(0x10080000), AdvStick_Create, "stick" },
+    { SWV_U16PAIR(0x10060000), AdvWLips_Create, "wlips" },
+    { SWV_U16PAIR(0x100A0000), AdvClick_Create, "click" },
+    { SWV_U16PAIR(0x100C0000), AdvStickLips_Create, "slips" },
+    { SWV_U16PAIR(0x10020000), AdvFace_Create, "face" },
+    { SWV_U16PAIR(0x100D0000), AdvCameraPicture_Create, "cpicture" },
+    { SWV_U16PAIR(0x10090000), AdvCamera_Create, "camera" },
+    { SWV_U16PAIR(0x100E0000), AdvPhoto_Create, "cviewer" },
+    { SWV_U16PAIR(0x100F0000), AdvSound_Create, "sound" },
+    { SWV_U16PAIR(0x10100000), AdvExtra_Create, "extra" },
+#ifdef TARGET_PC
+    { SWV_U16PAIR(0x10110000), (void *(*)(s32))AdvTrustLog_Create, "trustlog" },
+#else
+    { SWV_U16PAIR(0x10110000), (void (*)(s32))AdvTrustLog_Create, "trustlog" },
+#endif
+    { SWV_U16PAIR(0x10120000), AdvFuro_Create, "furo" },
+    { SWV_U16PAIR(0x10130000), AmvCTron_Create, "ctron" },
+    { SWV_U16PAIR(0x10140000), AmvConductor_Create, "move" },
 };
 extern const u16 AdvModuleIdList[20] = { 0x1000, 0x1003, 0x1004, 0x1005, 0x100B, 0x1007, 0x1008, 0x1006, 0x100A, 0x100C, 0x1002, 0x100D, 0x1009, 0x100E, 0x100F, 0x1011, 0x1012, 0x1013, 0x1014, 0x0 };
 extern const u16 lbl_80574830[4] = { 0x1000, 0x1002, 0x0, 0x0 };
@@ -96,7 +184,12 @@ extern const u16 lbl_80574830[4] = { 0x1000, 0x1002, 0x0, 0x0 };
 #include "cls/Variant.h"
 
 struct VObj {
+#ifdef TARGET_PC
+    void *swv_vt_VObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_VObj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~VObj();
+#endif
 };
 void *AdvInit_dtor(AdvInit *arg0, s32 arg1);
 M2C_UNK GnkTask_dtor(void *, s32);
@@ -107,7 +200,11 @@ s32 MrsGetUnit(s32);
 
 M2C_UNK IzFree(void *, s32);
 
+#ifdef TARGET_PC
+void * AdvMessage_Create(s32 arg0) {
+#else
 void AdvMessage_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvMessage_ctor(void *, s32);
     void *temp_r3;
@@ -116,9 +213,16 @@ void AdvMessage_Create(s32 arg0) {
     if (temp_r3 != 0) {
         AdvMessage_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvLogWin_Create(s32 arg0) {
+#else
 void AdvLogWin_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     void *AdvLogWin_ctor(void *, s32);
     void *temp_r3;
@@ -127,9 +231,16 @@ void AdvLogWin_Create(s32 arg0) {
     if (temp_r3 != 0) {
         AdvLogWin_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvNLips_Create(s32 arg0) {
+#else
 void AdvNLips_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvNLips_ctor(void *, s32);
     void *temp_r3;
@@ -138,9 +249,16 @@ void AdvNLips_Create(s32 arg0) {
     if (temp_r3 != 0) {
         AdvNLips_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvAnalogLips_Create(s32 arg0) {
+#else
 void AdvAnalogLips_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvAnalogLips_ctor(void *, s32);
     void *temp_r3;
@@ -149,9 +267,16 @@ void AdvAnalogLips_Create(s32 arg0) {
     if (temp_r3 != 0) {
         AdvAnalogLips_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvSuspend_Create(s32 arg0) {
+#else
 void AdvSuspend_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvSuspend_ctor(void *, s32);
     void *obj;
@@ -160,9 +285,16 @@ void AdvSuspend_Create(s32 arg0) {
     if (obj != NULL) {
         AdvSuspend_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvSelect_Create(s32 arg0) {
+#else
 void AdvSelect_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvSelect_ctor(void *, s32);
     void *temp_r3;
@@ -171,9 +303,16 @@ void AdvSelect_Create(s32 arg0) {
     if (temp_r3 != 0) {
         AdvSelect_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvStick_Create(s32 arg0) {
+#else
 void AdvStick_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvStick_ctor(void *, s32);
     void *temp_r3;
@@ -182,9 +321,16 @@ void AdvStick_Create(s32 arg0) {
     if (temp_r3 != 0) {
         AdvStick_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvWLips_Create(s32 arg0) {
+#else
 void AdvWLips_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvWLips_ctor(void *, s32);
     void *obj;
@@ -193,9 +339,16 @@ void AdvWLips_Create(s32 arg0) {
     if (obj != NULL) {
         AdvWLips_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvClick_Create(s32 arg0) {
+#else
 void AdvClick_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvClick_ctor(void *, s32);
     void *temp_r3;
@@ -204,9 +357,16 @@ void AdvClick_Create(s32 arg0) {
     if (temp_r3 != 0) {
         AdvClick_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvStickLips_Create(s32 arg0) {
+#else
 void AdvStickLips_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvStickLips_ctor(void *, s32);
     void *temp_r3;
@@ -215,9 +375,16 @@ void AdvStickLips_Create(s32 arg0) {
     if (temp_r3 != 0) {
         AdvStickLips_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvFace_Create(s32 arg0) {
+#else
 void AdvFace_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvFace_ctor(void *, s32);
     void *obj;
@@ -226,9 +393,16 @@ void AdvFace_Create(s32 arg0) {
     if (obj != NULL) {
         AdvFace_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvCameraPicture_Create(s32 arg0) {
+#else
 void AdvCameraPicture_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvCameraPicture_ctor(void *, s32);
     void *obj;
@@ -237,9 +411,16 @@ void AdvCameraPicture_Create(s32 arg0) {
     if (obj != NULL) {
         AdvCameraPicture_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvCamera_Create(s32 arg0) {
+#else
 void AdvCamera_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvCamera_ctor(void *, s32);
     void *temp_r3;
@@ -248,9 +429,16 @@ void AdvCamera_Create(s32 arg0) {
     if (temp_r3 != 0) {
         AdvCamera_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvPhoto_Create(s32 arg0) {
+#else
 void AdvPhoto_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvPhoto_ctor(void *, s32);
     void *temp_r3;
@@ -259,9 +447,16 @@ void AdvPhoto_Create(s32 arg0) {
     if (temp_r3 != 0) {
         AdvPhoto_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvSound_Create(s32 arg0) {
+#else
 void AdvSound_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvSound_ctor(void *, s32);
     void *obj;
@@ -270,9 +465,16 @@ void AdvSound_Create(s32 arg0) {
     if (obj != NULL) {
         AdvSound_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvExtra_Create(s32 arg0) {
+#else
 void AdvExtra_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvExtra_ctor(void *, s32);
     void *obj;
@@ -281,9 +483,16 @@ void AdvExtra_Create(s32 arg0) {
     if (obj != NULL) {
         AdvExtra_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvTrustLog_Create(void *arg0) {
+#else
 void AdvTrustLog_Create(void *arg0) {
+#endif
     void *GnkTask_New(s32);
     void *AdvTrustLog_ctor(void *, void *);
     void *ptr;
@@ -292,9 +501,16 @@ void AdvTrustLog_Create(void *arg0) {
     if (ptr != NULL) {
         AdvTrustLog_ctor(ptr, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvFuro_Create(s32 arg0) {
+#else
 void AdvFuro_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvFuro_ctor(void *, s32);
     void *obj;
@@ -303,9 +519,16 @@ void AdvFuro_Create(s32 arg0) {
     if (obj != NULL) {
         AdvFuro_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AmvCTron_Create(s32 arg0) {
+#else
 void AmvCTron_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AmvCTron_ctor(void *, s32);
     void *obj;
@@ -314,9 +537,16 @@ void AmvCTron_Create(s32 arg0) {
     if (obj != NULL) {
         AmvCTron_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AmvConductor_Create(s32 arg0) {
+#else
 void AmvConductor_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AmvConductor_ctor(void *, s32);
     void *obj;
@@ -325,6 +555,9 @@ void AmvConductor_Create(s32 arg0) {
     if (obj != NULL) {
         AmvConductor_ctor(obj, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 extern void IzTask_Kill();
@@ -362,14 +595,22 @@ void ScrFlag_InitMesMark(void *, s32, s32);
 void ScrFlag_Setup(void *, s32, s32, s32, s32, s32, s32);
 M2C_UNK ScrWriteFlag(s32, s32, void *);
 void *GnkNew(s32);
+#ifdef TARGET_PC
+s32 MrsResObjFactory_ctor(void *);
+#else
 s32 MrsResObjFactory_ctor();
+#endif
 void MrsResObjFactory_Register(void *, s32, void *);
 void MrsResObjFactory_SetDefault(s32);
 void MrsGrClearEbgFlags();
 void AdvCameraPicture_ClearAll();
 void GnuVibSetData(void *, u32, u32);
 void GnuMovie_SetHsl(void *, u32, u32);
+#ifdef TARGET_PC
+void *AdvInit_CreateFaceObj(s32);
+#else
 void AdvInit_CreateFaceObj(s32);
+#endif
 
 extern void *gMrsGrMgrtTable;
 s32 r;
@@ -557,7 +798,11 @@ ScrWriteFlag(3,0x1E,&v);
 if(&v.obj!=NULL){o=(T_AdvInit_ctor_o *)v.obj;if(o!=NULL){if(--o->f8==0)IzFree(o,0);}}
 }
 r=(s32)GnkNew(0x10);
+#ifdef TARGET_PC
+if(r!=0)r=MrsResObjFactory_ctor((void *)r); /* PC: r3 = GnkNew() result */
+#else
 if(r!=0)r=MrsResObjFactory_ctor();
+#endif
 arg0->f34=(VObj *)r;
 MrsResObjFactory_Register((void *)r, (long)0x101, (void *)AdvInit_CreateFaceObj);
 MrsResObjFactory_SetDefault((long)arg0->f34);
@@ -570,6 +815,9 @@ lo=__rlwinm(x,24,16,23);
 lo=__rlwimi(lo,x,8,24,31);
 hi=__rlwinm(x,8,8,15);
 hi=__rlwimi(hi,x,24,0,7);
+#ifdef TARGET_PC
+lo=x&0xFFFF; hi=x&0xFFFF0000; /* PC: the data is little-endian, no swap */
+#endif
 p2=(T_AdvInit_ctor_p2 *)((u8*)p+(lo|hi));
 z=p2->f8;
 r=p2->f4;
@@ -579,17 +827,26 @@ lo=__rlwinm(x,24,16,23);
 lo=__rlwimi(lo,x,8,24,31);
 hi=__rlwinm(x,8,8,15);
 hi=__rlwimi(hi,x,24,0,7);
+#ifdef TARGET_PC
+lo=x&0xFFFF; hi=x&0xFFFF0000; /* PC: the data is little-endian, no swap */
+#endif
 GnuVibSetData((u8*)p3+(lo|hi),lo,x);
 b8=__rlwinm(z,24,16,23);
 b8=__rlwimi(b8,z,8,24,31);
 hi=__rlwinm(z,8,8,15);
 hi=__rlwimi(hi,z,24,0,7);
 b8=b8|hi;
+#ifdef TARGET_PC
+b8=z; /* PC: the data is little-endian, no swap */
+#endif
 b4=__rlwinm(r,24,16,23);
 b4=__rlwimi(b4,r,8,24,31);
 hi=__rlwinm(r,8,8,15);
 hi=__rlwimi(hi,r,24,0,7);
 b4=b4|hi;
+#ifdef TARGET_PC
+b4=r; /* PC: the data is little-endian, no swap */
+#endif
 GnuMovie_SetHsl(p2,b4+(u32)((s32)b8+(s32)p2),b8);
 gMrsGrMgrtTable=(void*)SysReservedGetAddr(6);
 arg0->f0=0x494E4941;
@@ -597,7 +854,11 @@ arg0->f4|=0x20000000;
 return (M2C_UNK)arg0;
 }
 
+#ifdef TARGET_PC
+void * AdvInit_CreateFaceObj(s32 arg0) {
+#else
 void AdvInit_CreateFaceObj(s32 arg0) {
+#endif
     void *GnkNew(s32);
     M2C_UNK MrsFaceObj_ctor(void *, s32);
     void *temp_r3;
@@ -606,6 +867,9 @@ void AdvInit_CreateFaceObj(s32 arg0) {
     if (temp_r3 != 0) {
         MrsFaceObj_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 void *AdvInit_dtor(AdvInit *arg0, s32 arg1) {
@@ -616,7 +880,7 @@ void *AdvInit_dtor(AdvInit *arg0, s32 arg1) {
         child = arg0->f34;
         arg0->f10 = AdvInit_vtbl;
         if (child != 0) {
-            delete child;
+            SWV_VDELETE(child);
             arg0->f34 = 0;
         }
         MrsResObjFactory_ClearDefault();
@@ -771,7 +1035,11 @@ child=arg0->f3C;
 if(child != NULL) child->f18&=0xF10F7FFF;
 }
 }
+#ifdef TARGET_PC
+void * AdvInit_Create(s32 arg0) {
+#else
 void AdvInit_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvInit_ctor(AdvInit *, s32);
     AdvInit *temp_r3;
@@ -780,9 +1048,16 @@ void AdvInit_Create(s32 arg0) {
     if (temp_r3 != 0) {
         AdvInit_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * AdvSystem_Create(s32 arg0) {
+#else
 void AdvSystem_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK AdvSystem_ctor(AdvSystem *, s32);
     AdvSystem *temp_r3;
@@ -791,6 +1066,9 @@ void AdvSystem_Create(s32 arg0) {
     if (temp_r3 != 0) {
         AdvSystem_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 void AdvSystemPause(void) {

@@ -179,7 +179,12 @@ M2C_UNK IzHeap_Free(s32, s32, s32);
 
 struct VSlot10Arg {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VSlot10Arg; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00(s32 a0) { return SWV_VFN(swv_vt_VSlot10Arg, 0x8, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00(s32);
+#endif
 };
 
 M2C_UNK GnkDelete(void *);
@@ -190,12 +195,22 @@ M2C_UNK IzInfo(const char *, ...);
 
 struct VRelease {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VRelease; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void release(s32 a0) { return SWV_VFN(swv_vt_VRelease, 0x8, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void release(s32 arg);
+#endif
 };
 
 struct DelObj4 {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 void AbsHeap_Free(s32, s32);
@@ -300,7 +315,11 @@ void AbsPlayer_Update(AbsPlayer *arg0) {
 }
 
 s32 AbsPlayer_Start(AbsPlayer *arg0) {
+#ifdef TARGET_PC
+void *AbkPlayer_ctor(void *, f32);
+#else
 void *AbkPlayer_ctor(f32);
+#endif
 M2C_UNK AbkPlayer_Start(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
 M2C_UNK AbkPlayer_SetCallback(void *,s32);
 void *AbkNew(M2C_UNK);
@@ -312,10 +331,14 @@ arg0->f4&=~0x20000000;
 if(AbsAsad_IsResourceAttached(arg0->f14,(arg0->f18->f14)->f14)==0) return 0;
 {
 DelObj4 *owned=(DelObj4 *)arg0->f1C;
-if(owned) delete owned;
+if(owned) SWV_VDELETE(owned);
 }
 p=AbkNew(0xD0);
+#ifdef TARGET_PC
+if(p) p=AbkPlayer_ctor(p,1.0f);
+#else
 if(p) p=AbkPlayer_ctor(1.0f);
+#endif
 arg0->f1C = (s32)p;
 if(p==NULL) return 0;
 AbkPlayer_SetCallback(p,arg0->f20);
@@ -471,7 +494,7 @@ if(p)GnkDeleteArray(p);
 if(arg0->f24)GnkDeleteArray(arg0->f24);
 if(arg0->f20)GnkDeleteArray(arg0->f20);
 if((s32)arg0->f2C)GnkDeleteArray((s32)arg0->f2C);
-if(arg0->f18)delete (DelObj4*)arg0->f18;
+if(arg0->f18)SWV_VDELETE((DelObj4*)arg0->f18);
 if(arg0){arg0->f10=IzBase_vtbl;arg0->f0 = 0x44414544;}
 if(arg1>0)GnkDelete(arg0);
 }

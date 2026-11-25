@@ -218,7 +218,11 @@ void HySprData_EvalTracks(s32 arg0, s32 arg1, T_fn_8039722C_obj *obj, f32 time) 
     void IzF32ToU32Ptr(s32 *, const f32 *);
     void IzU32ToF32Ptr(f32 *, const u32 *);
     void IzStdMemcpy();
+#ifdef TARGET_PC
+    f64 fmod(f64, f64);
+#else
     f64 atan2(f64, f64);
+#endif
     s32 frame;
     u32 duration;
     f32 length;
@@ -256,7 +260,11 @@ void HySprData_EvalTracks(s32 arg0, s32 arg1, T_fn_8039722C_obj *obj, f32 time) 
                     IzU32ToF32Ptr(&length,&duration);
                     cycle = length;
                     index=(u32)frame%duration;
+#ifdef TARGET_PC
+                    t=fmod(time,cycle);
+#else
                     t=atan2(time,cycle);
+#endif
                 }
                 switch(channel) {
                 case 0: case 1: case 2: case 3: case 4: *dst=HyKey_EvalFloat(track,index,t); break;

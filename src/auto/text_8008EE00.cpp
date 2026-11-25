@@ -114,8 +114,16 @@ if((s32)arg1==7) goto type7;
 if((s32)arg1==8) goto type8;
 goto invalid;
 small:
+#ifdef TARGET_PC
+__builtin_va_start(ap, arg1);
+#else
 __builtin_va_info(ap);
+#endif
+#ifdef TARGET_PC
+index=__builtin_va_arg(ap, s32);
+#else
 index=*(s32*)__va_arg(ap,1);
+#endif
 IzString_FormatV(&temp,*(const char **)((u8*)MrsGrFileNameTable[arg1]+index*4),ap);
 goto finish;
 
@@ -132,9 +140,21 @@ else result=IzStringRep_Create(arg0,str,len,0);
 ref=temp;
 if(ref && --ref->f8==0) IzFree(ref,0);
 return;
+#ifdef TARGET_PC
+type6: __builtin_va_start(ap, arg1); IzString_FormatV(&temp,lbl_8056F3B0,ap); goto finish;
+#else
 type6: __builtin_va_info(ap); IzString_FormatV(&temp,lbl_8056F3B0,ap); goto finish;
+#endif
+#ifdef TARGET_PC
+type7: __builtin_va_start(ap, arg1); IzString_FormatV(&temp,lbl_8056F3B4,ap); goto finish;
+#else
 type7: __builtin_va_info(ap); IzString_FormatV(&temp,lbl_8056F3B4,ap); goto finish;
+#endif
+#ifdef TARGET_PC
+type8: __builtin_va_start(ap, arg1); IzString_FormatV(&temp,lbl_8056F3B8,ap); goto finish;
+#else
 type8: __builtin_va_info(ap); IzString_FormatV(&temp,lbl_8056F3B8,ap); goto finish;
+#endif
 invalid: GnkErrorf(lbl_803EA7A4); goto finish;
 finish:
 copy=temp;
@@ -246,8 +266,15 @@ s32 off; char *base; char **names; s32 i; T_MrsMemory_PrintArea_q *q; s32 count;
 base=lbl_803EA7D8;i=0;off=0;names=(char**)(base+0x48);
 do {
 q=(T_MrsMemory_PrintArea_q *)((char*)arg0+off);count=q->fAC;
+#ifdef TARGET_PC
+/* PC: base+0x48/0x88/0xA8 are ROM-layout offsets into MrsMemoryAreaNames and MrsMemory_CommandTable */
+if(i==0) names=(char**)&MrsMemoryAreaNames[3];
+if(count!=0) GnkTagPrintf(arg0,MrsMemory_CommandTable.fmt0,*names,q->f94,q->f94+count-1,count);
+else GnkTagPrintf(arg0,MrsMemory_CommandTable.fmt1,*names);
+#else
 if(count!=0) GnkTagPrintf(arg0,base+0x88,*names,q->f94,q->f94+count-1,count);
 else GnkTagPrintf(arg0,base+0xA8,*names);
+#endif
 i++;names++;off+=4;
 }while(i<6);
 }
@@ -439,7 +466,7 @@ char lbl_803EA7FC[11] = "Save Area ";
 char lbl_803EA808[11] = "File Cache";
 #pragma force_active on
 void *MrsMemoryAreaNames[9] = {
-    (void *)0x46726565, (void *)0x20417265, (void *)0x61200000, &lbl_803EA7D8,
+    (void *)SWV_FOURCC(0x46726565), (void *)SWV_FOURCC(0x20417265), (void *)SWV_FOURCC(0x61200000), &lbl_803EA7D8,
     &lbl_803EA7E4, &lbl_803EA7F0, &lbl_803EA7FC, &lbl_803EA808,
     &MrsMemoryAreaNames
 };

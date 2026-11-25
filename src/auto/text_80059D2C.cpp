@@ -71,7 +71,11 @@ void *AbkAction650_dtor(AbkAction650 *arg0, s32 arg1) {
     }
     return arg0;
 }
+#ifdef TARGET_PC
+void * AbkAction650_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction650_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction650_ctor(AbkAction650 *, void *, M2C_UNK, M2C_UNK);
     AbkAction650 *ptr;
 
@@ -79,6 +83,9 @@ void AbkAction650_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction650_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction650_GetType(void) {

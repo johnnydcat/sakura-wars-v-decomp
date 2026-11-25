@@ -105,9 +105,16 @@ extern const u32 lbl_803B3E58[4];
 
 
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
-struct DelObjC { u8 pad[0xC]; virtual ~DelObjC(); };
+struct DelObjC { u8 pad[0xC]; 
+#ifdef TARGET_PC
+    void *swv_vt_DelObjC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObjC, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
+    virtual ~DelObjC();
+#endif
+     };
 
 M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
@@ -231,7 +238,11 @@ s32 GnkFileInit(const S80010514 *arg0) {
  void IzAdxInit(void *, s32);
  void MlSfdSystem_Create(s32, f32);
  void IzFileServer_Create(void);
+#ifdef TARGET_PC
+ void fn_8037C1B8(s32);
+#else
  void fn_8037C1B8(void);
+#endif
  extern const struct Pool_lbl_803B3F30 lbl_803B3F30;
  extern s32 lbl_8056FC90;
  extern s32 lbl_8056FC94;
@@ -261,8 +272,12 @@ s32 GnkFileInit(const S80010514 *arg0) {
  MlSfdSystem_Create(2, 59.94f);
  fn_8001067C();
  IzFileServer_Create();
+#ifdef TARGET_PC
+ fn_8037C1B8((s32)fn_8000D6C8());
+#else
  fn_8000D6C8();
  fn_8037C1B8();
+#endif
  while (!GnkFileAssignDisk(lbl_803B3F30.s5D, lbl_8056FC90, lbl_8056FC94, lbl_8056FC98, lbl_8056FC9C)) {
   fn_800106B4();
  }
@@ -357,15 +372,35 @@ M2C_UNK GnkFileUnassignDisk(const u8 *arg0);
 M2C_UNK GnkFileUnassignDisk(const u8 *arg0);
 M2C_UNK GnkFileUnassignDisk(const u8 *arg0) {
     M2C_UNK GnkPrintf(const void *, ...);
+#ifdef TARGET_PC
+    M2C_UNK IzFileServer_Unassign(s32);
+#else
     M2C_UNK IzFileServer_Unassign();
+#endif
     extern const struct Pool_lbl_803B3F30 lbl_803B3F30;
 
+#ifdef TARGET_PC
+    IzFileServer_Unassign((s32)arg0);
+#else
     IzFileServer_Unassign();
+#endif
+#ifdef TARGET_PC
+    return (M2C_UNK)(GnkPrintf(lbl_803B3F30.sEF, arg0)); /* PC: the PPC returned its r3 */
+#else
     GnkPrintf(lbl_803B3F30.sEF, arg0);
+#endif
 }
 
+#ifdef TARGET_PC
+void *GnkFirstRead_Create(s32 arg0);
+#else
 void GnkFirstRead_Create(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void * GnkFirstRead_Create(s32 arg0) {
+#else
 void GnkFirstRead_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     void *GnkFirstRead_ctor(Obj803DFC40 *, s32);
     extern void *lbl_8056FCA0;
@@ -376,15 +411,26 @@ void GnkFirstRead_Create(s32 arg0) {
         var_r3 = (Obj803DFC40 *)(GnkFirstRead_ctor(var_r3, arg0));
     }
     lbl_8056FCA0 = var_r3;
+#ifdef TARGET_PC
+    return (void *)var_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 void * GnkFirstRead_ctor(Obj803DFC40 *arg0, s32 arg1);
 void * GnkFirstRead_ctor(Obj803DFC40 *arg0, s32 arg1);
 void *GnkFirstRead_ctor(Obj803DFC40 *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, s32);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
     extern void *GnkFirstRead_vtbl[];
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1);
+#else
     GnkTask_ctor2(arg0);
+#endif
     arg0->f10 = GnkFirstRead_vtbl;
     arg0->f34 = 0;
     arg0->f38 = 0;
@@ -464,7 +510,7 @@ void GnkFirstRead_Phase2Pre(Obj803DFC40 *arg0) {
             break;
         }
         arg0->f34 = 1;
-        delete arg0->f3C;
+        SWV_VDELETE(arg0->f3C);
         arg0->f3C = (DelObjC *)NULL;
     case 1:
     state1:
@@ -478,7 +524,7 @@ void GnkFirstRead_Phase2Pre(Obj803DFC40 *arg0) {
                 hdr = (T_fn_800109EC_hdr *)(GnuChunk_GetChild(base, i));
                 if (hdr) {
                     size = hdr->f4;
-                    size = ((size << 8) & 0xFF0000) | (size << 24) | ((size >> 8) & 0xFF00) | ((size >> 24) & 0xFF);
+                    size = SWV_SWAP32(size, ((size << 8) & 0xFF0000) | (size << 24) | ((size >> 8) & 0xFF00) | ((size >> 24) & 0xFF));
                     if (size <= (u32) entry[1]) {
                         IzMemCopy(entry[0], hdr, size + ABDA_SWAP32(hdr->f8));
                     } else {
@@ -534,7 +580,11 @@ extern T_lbl_8043B210 gGnkSequenceParam;
 extern u8 GnkSystemMonitor_vtbl[];
 extern void *gGnkSystemMonitor;
 
+#ifdef TARGET_PC
+M2C_UNK GnkTask_ctor2(void *arg0, s32 arg1);
+#else
 M2C_UNK GnkTask_ctor2(void *arg0);
+#endif
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;

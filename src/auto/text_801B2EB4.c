@@ -68,6 +68,10 @@ typedef struct EmbeddedAt14 {
 
 M2C_UNK IzMtx_Identity(s32);
 void IzMtx_CopyTranslate(void *,void *,void *);
+#ifdef TARGET_PC
+void IzMtx_Copy(void *, void *);
+void IzMtx_Concat(void *, void *, void *);
+#endif
 
 
 M2C_UNK HyEnv_PushMatrix(s32);
@@ -362,7 +366,7 @@ void fn_801B3608(S801B3608 *arg0, s32 arg1) {
     void AbkData_SetResource(s32, s32, s32, s32, s32, s32);
 
     if (arg1 != 0) {
-        AbkData_SetResource(arg0->fE4, arg1, 0x48544558, 0, 0, 0);
+        AbkData_SetResource(arg0->fE4, arg1, SWV_FOURCC(0x48544558), 0, 0, 0);
     }
 }
 

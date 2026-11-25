@@ -104,11 +104,33 @@ typedef struct ScriptPair16D1F8 { s32 hi, lo; } ScriptPair16D1F8;
 
 M2C_UNK GnkDeleteArray(s32);
 struct DelBase4 { u8 pad[4]; };
-struct DelObj4 : DelBase4 { virtual ~DelObj4(); };
+struct DelObj4 : DelBase4 { 
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
+    virtual ~DelObj4();
+#endif
+     };
 struct DelBase10 { u8 pad[0x10]; };
-struct DelObj10 : DelBase10 { virtual ~DelObj10(); };
+struct DelObj10 : DelBase10 { 
+#ifdef TARGET_PC
+    void *swv_vt_DelObj10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj10, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
+    virtual ~DelObj10();
+#endif
+     };
 struct VObj10 : DelBase10 {
+#ifdef TARGET_PC
+    void *swv_vt_VObj10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void s0() { return SWV_VFN(swv_vt_VObj10, 0x8, void (*)(void *))((void *)this); }
+    void s1() { return SWV_VFN(swv_vt_VObj10, 0xC, void (*)(void *))((void *)this); }
+    void s2() { return SWV_VFN(swv_vt_VObj10, 0x10, void (*)(void *))((void *)this); }
+    void destroy() { return SWV_VFN(swv_vt_VObj10, 0x14, void (*)(void *))((void *)this); }
+#else
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void destroy();
+#endif
 };
 M2C_UNK GnkErrorf(const char *, ...);
 void *AbkNew(s32);
@@ -120,6 +142,35 @@ void *GnuGro3_ctor(void *, s32, s32);
 M2C_UNK GnkPrintf(const char *, ...);
 
 struct VChild : DelBase10 {
+#ifdef TARGET_PC
+    void *swv_vt_VChild; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_VChild, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_VChild, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_VChild, 0x10, void (*)(void *))((void *)this); }
+    void slot3() { return SWV_VFN(swv_vt_VChild, 0x14, void (*)(void *))((void *)this); }
+    void slot4() { return SWV_VFN(swv_vt_VChild, 0x18, void (*)(void *))((void *)this); }
+    void slot5() { return SWV_VFN(swv_vt_VChild, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_VChild, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_VChild, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_VChild, 0x28, void (*)(void *))((void *)this); }
+    void slot9() { return SWV_VFN(swv_vt_VChild, 0x2C, void (*)(void *))((void *)this); }
+    void slot10() { return SWV_VFN(swv_vt_VChild, 0x30, void (*)(void *))((void *)this); }
+    void destroy() { return SWV_VFN(swv_vt_VChild, 0x34, void (*)(void *))((void *)this); }
+    void slot12() { return SWV_VFN(swv_vt_VChild, 0x38, void (*)(void *))((void *)this); }
+    void slot13() { return SWV_VFN(swv_vt_VChild, 0x3C, void (*)(void *))((void *)this); }
+    void slot14() { return SWV_VFN(swv_vt_VChild, 0x40, void (*)(void *))((void *)this); }
+    void slot15() { return SWV_VFN(swv_vt_VChild, 0x44, void (*)(void *))((void *)this); }
+    void slot16() { return SWV_VFN(swv_vt_VChild, 0x48, void (*)(void *))((void *)this); }
+    void slot17() { return SWV_VFN(swv_vt_VChild, 0x4C, void (*)(void *))((void *)this); }
+    void slot18() { return SWV_VFN(swv_vt_VChild, 0x50, void (*)(void *))((void *)this); }
+    void slot19() { return SWV_VFN(swv_vt_VChild, 0x54, void (*)(void *))((void *)this); }
+    void slot20() { return SWV_VFN(swv_vt_VChild, 0x58, void (*)(void *))((void *)this); }
+    void slot21() { return SWV_VFN(swv_vt_VChild, 0x5C, void (*)(void *))((void *)this); }
+    void slot22() { return SWV_VFN(swv_vt_VChild, 0x60, void (*)(void *))((void *)this); }
+    void slot23() { return SWV_VFN(swv_vt_VChild, 0x64, void (*)(void *))((void *)this); }
+    void slot24() { return SWV_VFN(swv_vt_VChild, 0x68, void (*)(void *))((void *)this); }
+    s32 slot25() { return SWV_VFN(swv_vt_VChild, 0x6C, s32 (*)(void *))((void *)this); }
+#else
     virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
     virtual void slot4(); virtual void slot5(); virtual void slot6(); virtual void slot7();
     virtual void slot8(); virtual void slot9(); virtual void slot10();
@@ -129,6 +180,7 @@ struct VChild : DelBase10 {
     virtual void slot20(); virtual void slot21(); virtual void slot22(); virtual void slot23();
     virtual void slot24();
     virtual s32 slot25();
+#endif
 };
 
 M2C_UNK IzFree(void *,M2C_UNK);
@@ -198,13 +250,13 @@ void SlgGarden_Release(SlgGarden *arg0, void *unused1) {
     Obj80403590_row *row;
 
     if (arg0->f40) {
-        delete (DelObj10 *) arg0->f40;
+        SWV_VDELETE((DelObj10 *) arg0->f40);
         arg0->f40 = 0;
     }
     if (arg0->f44) {
         for (k = 0; k < arg0->f48; k++) {
             if (arg0->f44[k]) {
-                delete (DelObj10 *) arg0->f44[k];
+                SWV_VDELETE((DelObj10 *) arg0->f44[k]);
                 arg0->f44[k] = 0;
             }
         }
@@ -217,7 +269,7 @@ void SlgGarden_Release(SlgGarden *arg0, void *unused1) {
     if (arg0->f38) {
         for (k = 0; k < arg0->f3C; k++) {
             if (arg0->f38_p[k]) {
-                delete arg0->f38_p[k];
+                SWV_VDELETE(arg0->f38_p[k]);
                 arg0->f38_p[k] = 0;
             }
         }
@@ -274,7 +326,7 @@ void SlgGarden_Release(SlgGarden *arg0, void *unused1) {
         u32 m;
         for (m = 0; m < ((u32)arg0->f34); m++) {
             if (arg0->f24_p[m]) {
-                delete arg0->f24_p[m];
+                SWV_VDELETE(arg0->f24_p[m]);
                 arg0->f24_p[m] = 0;
             }
         }
@@ -300,7 +352,7 @@ void SlgGarden_Release(SlgGarden *arg0, void *unused1) {
         u32 m;
         for (m = 0; m < ((u32)arg0->f34); m++) {
             if (arg0->f2C_p[m]) {
-                delete arg0->f2C_p[m];
+                SWV_VDELETE(arg0->f2C_p[m]);
                 arg0->f2C_p[m] = 0;
             }
         }
@@ -340,15 +392,15 @@ void SlgGarden_Release(SlgGarden *arg0, void *unused1) {
         arg0->f88 = 0;
     }
     if (arg0->f74) {
-        delete (DelObj4 *) arg0->f74;
+        SWV_VDELETE((DelObj4 *) arg0->f74);
         arg0->f74 = 0;
     }
     if (arg0->f70) {
-        delete (DelObj4 *) arg0->f70;
+        SWV_VDELETE((DelObj4 *) arg0->f70);
         arg0->f70 = 0;
     }
     if (arg0->f6C) {
-        delete (DelObj10 *) arg0->f6C;
+        SWV_VDELETE((DelObj10 *) arg0->f6C);
         arg0->f6C = 0;
     }
     if (arg0->f68) {
@@ -356,7 +408,7 @@ void SlgGarden_Release(SlgGarden *arg0, void *unused1) {
         arg0->f68 = 0;
     }
     if (arg0->f78) {
-        delete (DelObj10 *) arg0->f78;
+        SWV_VDELETE((DelObj10 *) arg0->f78);
         arg0->f78 = 0;
     }
     if (arg0->f64) {
@@ -375,7 +427,7 @@ extern s32 gSlgGdrHeap;
 DelObj10 *x;
 if ((arg0->f24) != 0 && arg0->f24_p[arg1] != 0) {
 if (arg0->f24_p[arg1] != 0) {
-delete arg0->f24_p[arg1];
+SWV_VDELETE(arg0->f24_p[arg1]);
 arg0->f24_p[arg1]=0;
 }
 }
@@ -387,7 +439,7 @@ arg0->f20[arg1]=0;
 }
 if ((arg0->f2C) != 0 && arg0->f2C_p[arg1] != 0) {
 if (arg0->f2C_p[arg1] != 0) {
-delete arg0->f2C_p[arg1];
+SWV_VDELETE(arg0->f2C_p[arg1]);
 arg0->f2C_p[arg1]=0;
 }
 }
@@ -404,7 +456,7 @@ GnkDelete(arg0->f30[arg1]);
 arg0->f30[arg1]=0;
 }
 b2=arg2->f8; a2=arg2->f4;
-s2=(((((a2>>24)|((a2>>8)&0xFF00))|((a2<<24)|((a2<<8)&0xFF0000)))+(((b2>>24)|((b2>>8)&0xFF00))|((b2<<24)|((b2<<8)&0xFF0000))))+15)&~15;
+s2=((SWV_SWAP32(a2, (((a2>>24)|((a2>>8)&0xFF00))|((a2<<24)|((a2<<8)&0xFF0000))))+SWV_SWAP32(b2, (((b2>>24)|((b2>>8)&0xFF00))|((b2<<24)|((b2<<8)&0xFF0000)))))+15)&~15;
 arg0->f30[arg1]=IzHeap_Alloc(gSlgGdrHeap,s2,0);
 if(!arg0->f30[arg1]) return 0;
 IzMemCopy((s32)arg0->f30[arg1],(s32)arg2,s2);
@@ -414,7 +466,7 @@ u32 a3,b3,s3;
 s32 off3;
 off3=arg1<<2;
 b3=arg3->f8; a3=arg3->f4;
-s3=(((((a3>>24)|((a3>>8)&0xFF00))|((a3<<24)|((a3<<8)&0xFF0000)))+(((b3>>24)|((b3>>8)&0xFF00))|((b3<<24)|((b3<<8)&0xFF0000))))+15)&~15;
+s3=((SWV_SWAP32(a3, (((a3>>24)|((a3>>8)&0xFF00))|((a3<<24)|((a3<<8)&0xFF0000))))+SWV_SWAP32(b3, (((b3>>24)|((b3>>8)&0xFF00))|((b3<<24)|((b3<<8)&0xFF0000)))))+15)&~15;
 *(void**)((u8*)arg0->f20+off3)=IzHeap_Alloc(gSlgGdrHeap,s3,0);
 if(!*(void**)((u8*)arg0->f20+off3)) return 0;
 IzMemCopy(*(s32*)((u8*)arg0->f20+off3),(s32)arg3,s3);
@@ -429,7 +481,7 @@ if(arg5) *arg5=(s32)arg0->f24_p[arg1];
 if (arg4 != 0 && (arg0->f28) != 0) {
 u32 a4,b4,s4;
 b4=arg4->f8; a4=arg4->f4;
-s4=(((((a4>>24)|((a4>>8)&0xFF00))|((a4<<24)|((a4<<8)&0xFF0000)))+(((b4>>24)|((b4>>8)&0xFF00))|((b4<<24)|((b4<<8)&0xFF0000))))+15)&~15;
+s4=((SWV_SWAP32(a4, (((a4>>24)|((a4>>8)&0xFF00))|((a4<<24)|((a4<<8)&0xFF0000))))+SWV_SWAP32(b4, (((b4>>24)|((b4>>8)&0xFF00))|((b4<<24)|((b4<<8)&0xFF0000)))))+15)&~15;
 arg0->f28[arg1]=IzHeap_Alloc(gSlgGdrHeap,s4,0);
 if(!arg0->f28[arg1]) return 0;
 IzMemCopy((s32)arg0->f28[arg1],(s32)arg4,s4);
@@ -501,7 +553,7 @@ s32 SlgGarden_ResidentMemcpy(SlgGarden *arg0, void *arg1) {
             if (SlgGarden_solveUnitCursorR(arg0, handle) != 0) {
                 handle = (Obj803EC830 *)GnuChunk_Next((s32 *)handle);
                 buf = GnuChunk_Next(buf);
-                if (handle->f0 == 0x47545041) {
+                if (handle->f0 == SWV_FOURCC(0x47545041)) {
                     arg0->f60 = handle;
                     if (handle != NULL) {
                         temp = GnkNew(8);
@@ -585,8 +637,13 @@ fail:
 s32 SlgGarden_solveUnitChunksN(s32 arg0, s32 *arg1);
 s32 SlgGarden_solveUnitChunksN(s32 arg0, s32 *arg1) {
     s32 *GnuChunk_Next(s32 *);
+#ifdef TARGET_PC
+    s32 SlgGarden_solveUnitGro3N(SlgGarden *, Obj803EC830 *);
+    s32 SlgGarden_solveUnitAcrobataN(SlgGarden *, Obj803EC830 *);
+#else
     s32 SlgGarden_solveUnitGro3N(s32, Obj803EC830 *);
     s32 SlgGarden_solveUnitAcrobataN(s32, Obj803EC830 *);
+#endif
     s32 SlgGarden_solveUnitCommonGro3N(T_fn_8016E9B4_arg0 *, Obj803EC830 *);
     s32 SlgGarden_solveUnitCommonAcrobataN(T_fn_8016EB3C_arg0 *, Obj803EC830 *);
     s32 SlgGarden_solveUnitCursorN(T_fn_8016ECBC_arg0 *, Obj803EC830 *);
@@ -596,23 +653,23 @@ s32 SlgGarden_solveUnitChunksN(s32 arg0, s32 *arg1) {
     while (arg1 != NULL) {
         result = 0;
         switch (*arg1) {
-        case 0x55434F47:
+        case SWV_FOURCC(0x55434F47):
             result = SlgGarden_solveUnitCommonGro3N((T_fn_8016E9B4_arg0 *)arg0, (Obj803EC830 *)arg1);
             break;
-        case 0x55434F41:
+        case SWV_FOURCC(0x55434F41):
             result = SlgGarden_solveUnitCommonAcrobataN((T_fn_8016EB3C_arg0 *)arg0, (Obj803EC830 *)arg1);
             break;
-        case 0x55435552:
+        case SWV_FOURCC(0x55435552):
             result = SlgGarden_solveUnitCursorN((T_fn_8016ECBC_arg0 *)arg0, (Obj803EC830 *)arg1);
             break;
-        case 0x55534741:
+        case SWV_FOURCC(0x55534741):
             result = SlgGarden_solveUnitSimpleGauge((SlgGarden *)arg0, (Obj803EC830 *)arg1);
             break;
-        case 0x55475233:
-            result = SlgGarden_solveUnitGro3N(arg0, (Obj803EC830 *)arg1);
+        case SWV_FOURCC(0x55475233):
+            result = SlgGarden_solveUnitGro3N(PC_CAST(SlgGarden *)arg0, (Obj803EC830 *)arg1);
             break;
-        case 0x55414352:
-            result = SlgGarden_solveUnitAcrobataN(arg0, (Obj803EC830 *)arg1);
+        case SWV_FOURCC(0x55414352):
+            result = SlgGarden_solveUnitAcrobataN(PC_CAST(SlgGarden *)arg0, (Obj803EC830 *)arg1);
             break;
         }
         if (result == 0) {
@@ -884,13 +941,13 @@ s32 SlgGarden_solveGardenScript(S8016CFC0 *arg0, Obj803EC830 *arg1) {
     u32 a;
 
     buf = NULL;
-    if (arg1->f0 == 0x47534350) {
+    if (arg1->f0 == SWV_FOURCC(0x47534350)) {
         raw = arg1->f8;
-        p = (Obj803EC830 *)((u8 *) arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)));
+        p = (Obj803EC830 *)((u8 *) arg1 + SWV_SWAP32(raw, ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24))));
         a = p->f4;
         b = p->f8;
-        size = (((b << 24) | ((b << 8) & 0xFF0000) | ((b >> 8) & 0xFF00) | (b >> 24)))
-             + (((a << 24) | ((a << 8) & 0xFF0000) | ((a >> 8) & 0xFF00) | (a >> 24)));
+        size = SWV_SWAP32(b, (((b << 24) | ((b << 8) & 0xFF0000) | ((b >> 8) & 0xFF00) | (b >> 24))))
+             + SWV_SWAP32(a, (((a << 24) | ((a << 8) & 0xFF0000) | ((a >> 8) & 0xFF00) | (a >> 24))));
         if (size != 0) {
             buf = IzMalloc(size, 0);
             if (buf != NULL) {
@@ -929,22 +986,22 @@ extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
 u32 a,b,size,i;
 s32 offset;
 u8 *end;
-if(arg1->f0==0x554D444C) {
+if(arg1->f0==SWV_FOURCC(0x554D444C)) {
 arg0->f34=GnuChunk_CountChildren(arg1);
 if(!arg0->f34) return 1;
 a=arg1->f4; b=arg1->f8;
-a=(((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)));
-b=((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000));
+a=SWV_SWAP32(a, (((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000))));
+b=SWV_SWAP32(b, ((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000)));
 end=(u8*)(b+((u32)arg1+a));
 arg0->f30=(void **)(GnkNewArray(arg0->f34*4));
 if(arg0->f30) {
 IzMemSet((s32)arg0->f30,0,arg0->f34*4);
 b=arg1->f8;
-arg1=(Obj803EC830 *)((u8*)arg1+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000))));
+arg1=(Obj803EC830 *)((u8*)arg1+SWV_SWAP32(b, (((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000)))));
 offset=0;
 while((void *)arg1 && (void *)arg1<end) {
 b=arg1->f8; a=arg1->f4;
-size=(((((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000))))+15)&~15;
+size=((SWV_SWAP32(a, (((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000))))+SWV_SWAP32(b, (((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000)))))+15)&~15;
 *(void**)((u8*)arg0->f30+offset)=IzHeap_Alloc(gSlgGdrHeap,size,0);
 if(!*(void**)((u8*)arg0->f30+offset)) goto fail;
 IzMemCopy(*(s32*)((u8*)arg0->f30+offset),(s32)arg1,size);
@@ -990,12 +1047,12 @@ DelObj10 *obj;
 Obj803EC830 *chunk;
 u32 chunkSize;
 u32 j;
-if(arg1->f0!=0x41434946 || ((u32)arg2->f0)!=0x41494E46) goto fail;
+if(arg1->f0!=SWV_FOURCC(0x41434946) || ((u32)arg2->f0)!=SWV_FOURCC(0x41494E46)) goto fail;
 IzHslNode_Init(sp18);IzHslNode_Init(sp10);IzHslNode_Init(sp8);
 c=arg1->f8;
-p=(Obj803EC830 *)((u8*)arg1+(((c>>24)|((c>>8)&0xFF00))|((c<<24)|((c<<8)&0xFF0000))));
+p=(Obj803EC830 *)((u8*)arg1+SWV_SWAP32(c, (((c>>24)|((c>>8)&0xFF00))|((c<<24)|((c<<8)&0xFF0000)))));
 a=p->f4;b=p->f8;
-size=(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)))+(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)));
+size=SWV_SWAP32(b, (((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000))))+SWV_SWAP32(a, (((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000))));
 if(!size) goto fail;
 buf=IzMalloc(size,0);
 if(!buf) goto fail;
@@ -1006,7 +1063,7 @@ arg0->f40=obj;
 if(!obj)goto fail;
 if(!SlgAiCommonInfo_Create(obj,buf,sp18,sp10,sp8))goto fail;
 c=((u32)arg2->f10);
-arg0->f48=(((c>>24)|((c>>8)&0xFF00))|((c<<24)|((c<<8)&0xFF0000)));
+arg0->f48=SWV_SWAP32(c, (((c>>24)|((c>>8)&0xFF00))|((c<<24)|((c<<8)&0xFF0000))));
 if(!arg0->f48)return 1;
 arg0->f44=(void **)(GnkNewArray(arg0->f48*4));
 if(!arg0->f44)goto fail;
@@ -1014,7 +1071,7 @@ IzMemSet((s32)arg0->f44,0,arg0->f48*4);
 for(i=0;i<arg0->f48;i++){
 chunk=(Obj803EC830 *)GnuChunk_GetChild((s32)arg2,i);
 e=chunk->f8;d=chunk->f4;
-chunkSize=(((e>>24)|((e>>8)&0xFF00))|((e<<24)|((e<<8)&0xFF0000)))+(((d>>24)|((d>>8)&0xFF00))|((d<<24)|((d<<8)&0xFF0000)));
+chunkSize=SWV_SWAP32(e, (((e>>24)|((e>>8)&0xFF00))|((e<<24)|((e<<8)&0xFF0000))))+SWV_SWAP32(d, (((d>>24)|((d>>8)&0xFF00))|((d<<24)|((d<<8)&0xFF0000))));
 if(!chunkSize)goto fail;
 anim=IzMalloc(chunkSize,0);
 if(!anim)goto fail;
@@ -1034,7 +1091,7 @@ if(arg0->f44){
 for(j=0;j<arg0->f48;j++){
 obj=(DelObj10 *)arg0->f44[j];
 if(obj){
-delete obj;
+SWV_VDELETE(obj);
 arg0->f44[j]=0;
 }
 }
@@ -1043,7 +1100,7 @@ if(arg0->f44){GnkDeleteArray((s32)arg0->f44);arg0->f44=0;}
 obj=(DelObj10 *)arg0->f40;
 arg0->f48=0;
 if(obj){
-delete obj;
+SWV_VDELETE(obj);
 arg0->f40=0;
 }
 if(buf)IzFree(buf,0);
@@ -1071,10 +1128,10 @@ u32 i;
 Obj803EC830 *p;
 DelObj10 *obj;
 u32 size,j;
-if(arg1->f0==0x55494E46) {
+if(arg1->f0==SWV_FOURCC(0x55494E46)) {
 input=(void*)arg1;
 a=arg1->f10;
-a=((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000));
+a=SWV_SWAP32(a, ((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)));
 arg0->f3C=a;
 if(!a) return 1;
 arg0->f38=GnkNewArray(a*4);
@@ -1087,7 +1144,7 @@ if(obj) obj=(DelObj10 *)SlgUnitInfo_ctor(obj);
 if(!*(void**)(arg0->f38+offset)) goto fail;
 p=(Obj803EC830 *)GnuChunk_GetChild((s32)input,i);
 a=p->f8; b=p->f4;
-size=(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)));
+size=SWV_SWAP32(a, (((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000))))+SWV_SWAP32(b, (((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000))));
 if(!size) goto fail;
 buf=IzMalloc(size,0);
 if(!buf) goto fail;
@@ -1105,7 +1162,7 @@ if(arg0->f38) {
 for(j=0;j<arg0->f3C;j++) {
 obj=arg0->f38_p[j];
 if(obj) {
-delete obj;
+SWV_VDELETE(obj);
 arg0->f38_p[j]=0;
 }
 }
@@ -1128,11 +1185,11 @@ u32 a,b,size,i;
 s32 slot;
 u8 *end;
 void *mem;
-if(arg1->f0==0x55475233) {
+if(arg1->f0==SWV_FOURCC(0x55475233)) {
 if(!arg0->f34) return 1;
 a=arg1->f4; b=arg1->f8;
-a=(((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)));
-b=((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000));
+a=SWV_SWAP32(a, (((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000))));
+b=SWV_SWAP32(b, ((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000)));
 end=(u8*)(b+((u32)arg1+a));
 arg0->f20=(void **)(GnkNewArray(arg0->f34*4));
 if(arg0->f20) {
@@ -1141,11 +1198,11 @@ arg0->f24=GnkNewArray(arg0->f34*4);
 if(arg0->f24) {
 IzMemSet(arg0->f24,0,arg0->f34*4);
 b=arg1->f8;
-arg1=(Obj803EC830 *)((u8*)arg1+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000))));
+arg1=(Obj803EC830 *)((u8*)arg1+SWV_SWAP32(b, (((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000)))));
 slot=0;
 while((void *)arg1 && (void *)arg1<end) {
 b=arg1->f8; a=arg1->f4;
-size=(((((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000))))+15)&~15;
+size=((SWV_SWAP32(a, (((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000))))+SWV_SWAP32(b, (((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000)))))+15)&~15;
 arg0->f20[slot]=IzHeap_Alloc(gSlgGdrHeap,size,0);
 if(!arg0->f20[slot]) goto fail;
 IzMemCopy((s32)arg0->f20[slot],(s32)arg1,size);
@@ -1164,7 +1221,7 @@ fail:
 GnkErrorf(SlgGardenStrings.s18B);
 if(arg0->f38) {
 for(i=0;i<((u32)arg0->f34);i++){
-if(arg0->f24_p[i]) { delete arg0->f24_p[i]; arg0->f24_p[i]=0; }
+if(arg0->f24_p[i]) { SWV_VDELETE(arg0->f24_p[i]); arg0->f24_p[i]=0; }
 }
 if(arg0->f24) {GnkDeleteArray(arg0->f24);arg0->f24=0;}
 }
@@ -1178,11 +1235,11 @@ u32 end;
 u8 *p;
 u32 i;
 struct {u32 value;} off,size;
-if(arg1->f0==0x55475233){
+if(arg1->f0==SWV_FOURCC(0x55475233)){
 size.value=arg1->f4;
 off.value=arg1->f8;
-off.value=((((((off.value<<8)&0xFF0000U)|(off.value<<24))&0xFFFF00FFU)|((off.value>>8)&0xFF00U))&0xFFFFFF00U | (off.value>>24));
-size.value=(((size.value>>24)|((size.value>>8)&0xFF00U))|((size.value<<24)|((size.value<<8)&0xFF0000U))); 
+off.value=SWV_SWAP32(off.value, ((((((off.value<<8)&0xFF0000U)|(off.value<<24))&0xFFFF00FFU)|((off.value>>8)&0xFF00U))&0xFFFFFF00U | (off.value>>24)));
+size.value=SWV_SWAP32(size.value, (((size.value>>24)|((size.value>>8)&0xFF00U))|((size.value<<24)|((size.value<<8)&0xFF0000U)))); 
 p=(u8*)arg1+off.value;
 end=size.value+(u32)p;
 if(arg0->f24){
@@ -1202,7 +1259,7 @@ GnkErrorf(SlgGardenStrings.s1B7);
 if(arg0->f38){
 for(i=0;i<((u32)arg0->f34);i++){
 DelObj10 *obj=arg0->f24_p[i];
-if(obj){delete obj;arg0->f24_p[i]=0;}
+if(obj){SWV_VDELETE(obj);arg0->f24_p[i]=0;}
 }
 if(arg0->f24){GnkDeleteArray(arg0->f24); arg0->f24=0;}
 }
@@ -1220,10 +1277,10 @@ u32 a,b,size,i;
 s32 slot;
 u8 *end;
 void *mem;
-if(arg1->f0==0x55414352) {
+if(arg1->f0==SWV_FOURCC(0x55414352)) {
 a=arg1->f4; b=arg1->f8;
-a=(((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)));
-b=((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000));
+a=SWV_SWAP32(a, (((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000))));
+b=SWV_SWAP32(b, ((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000)));
 end=(u8*)(b+((u32)arg1+a));
 arg0->f28=(void **)(GnkNewArray(arg0->f34*4));
 if(arg0->f28) {
@@ -1232,11 +1289,11 @@ arg0->f2C=GnkNewArray(arg0->f34*4);
 if(arg0->f2C) {
 IzMemSet(arg0->f2C,0,arg0->f34*4);
 b=arg1->f8;
-arg1=(Obj803EC830 *)((u8*)arg1+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000))));
+arg1=(Obj803EC830 *)((u8*)arg1+SWV_SWAP32(b, (((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000)))));
 slot=0;
 while((void *)arg1 && (void *)arg1<end) {
 b=arg1->f8; a=arg1->f4;
-size=(((((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000))))+15)&~15;
+size=((SWV_SWAP32(a, (((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000))))+SWV_SWAP32(b, (((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000)))))+15)&~15;
 arg0->f28[slot]=IzHeap_Alloc(gSlgGdrHeap,size,0);
 if(!arg0->f28[slot]) goto fail;
 IzMemCopy((s32)arg0->f28[slot],(s32)arg1,size);
@@ -1254,7 +1311,7 @@ fail:
 GnkErrorf(SlgGardenStrings.s1E3);
 if(arg0->f38) {
 for(i=0;i<((u32)arg0->f34);i++){
-if(arg0->f2C_p[i]) { delete arg0->f2C_p[i]; arg0->f2C_p[i]=0; }
+if(arg0->f2C_p[i]) { SWV_VDELETE(arg0->f2C_p[i]); arg0->f2C_p[i]=0; }
 }
 if(arg0->f2C) {GnkDeleteArray(arg0->f2C);arg0->f2C=0;}
 }
@@ -1269,11 +1326,11 @@ u32 end;
 u8 *p;
 u32 i;
 struct {u32 value;} off,size;
-if(arg1->f0==0x55414352){
+if(arg1->f0==SWV_FOURCC(0x55414352)){
 size.value=arg1->f4;
 off.value=arg1->f8;
-off.value=((((((off.value<<8)&0xFF0000U)|(off.value<<24))&0xFFFF00FFU)|((off.value>>8)&0xFF00U))&0xFFFFFF00U | (off.value>>24));
-size.value=(((size.value>>24)|((size.value>>8)&0xFF00U))|((size.value<<24)|((size.value<<8)&0xFF0000U))); 
+off.value=SWV_SWAP32(off.value, ((((((off.value<<8)&0xFF0000U)|(off.value<<24))&0xFFFF00FFU)|((off.value>>8)&0xFF00U))&0xFFFFFF00U | (off.value>>24)));
+size.value=SWV_SWAP32(size.value, (((size.value>>24)|((size.value>>8)&0xFF00U))|((size.value<<24)|((size.value<<8)&0xFF0000U)))); 
 p=(u8*)arg1+off.value;
 end=size.value+(u32)p;
 if(arg0->f2C){
@@ -1293,7 +1350,7 @@ GnkErrorf(SlgGardenStrings.s213);
 if(arg0->f38){
 for(i=0;i<((u32)arg0->f34);i++){
 DelObj4 *obj=arg0->f2C_p[i];
-if(obj){delete obj;arg0->f2C_p[i]=0;}
+if(obj){SWV_VDELETE(obj);arg0->f2C_p[i]=0;}
 }
 if(arg0->f2C){GnkDeleteArray(arg0->f2C); arg0->f2C=0;}
 }
@@ -1304,7 +1361,7 @@ s32 SlgGarden_solveUnitCommonGro3R(SlgGarden *arg0, Obj803EC830 *arg1) {
     u32 raw;
     DelObj10 *mem;
 
-    if (arg1->f0 == 0x55434F47) {
+    if (arg1->f0 == SWV_FOURCC(0x55434F47)) {
         mem = (DelObj10 *)GnkNew(0x7C);
         if (mem != NULL) {
             mem = (DelObj10 *)GnuGro3_ctor(mem, 0, 0);
@@ -1312,14 +1369,14 @@ s32 SlgGarden_solveUnitCommonGro3R(SlgGarden *arg0, Obj803EC830 *arg1) {
         arg0->f6C = mem;
         if (mem != NULL) {
             raw = arg1->f8;
-            if (GnuGro3_Setup(mem, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0) != 0) {
+            if (GnuGro3_Setup(mem, (u8 *)arg1 + SWV_SWAP32(raw, ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24))), 0) != 0) {
                 return 1;
             }
         }
     }
     GnkErrorf(SlgGardenStrings.s243);
     if ((arg0->f6C) != 0) {
-        delete ((DelObj10 *)arg0->f6C);
+        SWV_VDELETE(((DelObj10 *)arg0->f6C));
         arg0->f6C = 0;
     }
     return 0;
@@ -1328,15 +1385,15 @@ s32 SlgGarden_solveUnitCommonGro3N(T_fn_8016E9B4_arg0 *arg0, Obj803EC830 *arg1) 
     extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     u32 raw;
 
-    if (arg1->f0 == 0x55434F47 && arg0->f6C != 0) {
+    if (arg1->f0 == SWV_FOURCC(0x55434F47) && arg0->f6C != 0) {
         raw = arg1->f8;
-        if (GnuGro3_Setup(arg0->f6C, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0) != 0) {
+        if (GnuGro3_Setup(arg0->f6C, (u8 *)arg1 + SWV_SWAP32(raw, ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24))), 0) != 0) {
             return 1;
         }
     }
     GnkErrorf(SlgGardenStrings.s275);
     if (arg0->f6C != 0) {
-        delete arg0->f6C;
+        SWV_VDELETE(arg0->f6C);
         arg0->f6C = 0;
     }
     return 0;
@@ -1347,11 +1404,11 @@ s32 SlgGarden_solveUnitCommonAcrobataR(SlgGarden *arg0, Obj803EC830 *arg1) {
     u32 raw;
     DelObj4 *mem;
 
-    if (arg1->f0 == 0x55434F41) {
+    if (arg1->f0 == SWV_FOURCC(0x55434F41)) {
         mem = (DelObj4 *)AbkNew(0x3C);
         if (mem != NULL) {
             raw = arg1->f8;
-            mem = (DelObj4 *)(AbkData_ctor(mem, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24))));
+            mem = (DelObj4 *)(AbkData_ctor(mem, (u8 *)arg1 + SWV_SWAP32(raw, ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)))));
         }
         arg0->f70 = mem;
         if (mem != NULL) {
@@ -1360,7 +1417,7 @@ s32 SlgGarden_solveUnitCommonAcrobataR(SlgGarden *arg0, Obj803EC830 *arg1) {
     }
     GnkErrorf(SlgGardenStrings.s2A7);
     if ((arg0->f70) != 0) {
-        delete ((DelObj4 *)arg0->f70);
+        SWV_VDELETE(((DelObj4 *)arg0->f70));
         arg0->f70 = 0;
     }
     return 0;
@@ -1370,14 +1427,14 @@ s32 SlgGarden_solveUnitCommonAcrobataN(T_fn_8016EB3C_arg0 *arg0, Obj803EC830 *ar
     extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     u32 raw;
 
-    if (arg1->f0 == 0x55434F41 && arg0->f70 != 0) {
+    if (arg1->f0 == SWV_FOURCC(0x55434F41) && arg0->f70 != 0) {
         raw = arg1->f8;
-        AbkLoadResource(arg0->f70, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0);
+        AbkLoadResource(arg0->f70, (u8 *)arg1 + SWV_SWAP32(raw, ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24))), 0);
         return 1;
     }
     GnkErrorf(SlgGardenStrings.s2DD);
     if (arg0->f70 != 0) {
-        delete arg0->f70;
+        SWV_VDELETE(arg0->f70);
         arg0->f70 = 0;
     }
     return 0;
@@ -1388,11 +1445,11 @@ s32 SlgGarden_solveUnitCursorR(SlgGarden *arg0, Obj803EC830 *arg1) {
     u32 raw;
     DelObj4 *mem;
 
-    if (arg1->f0 == 0x55435552) {
+    if (arg1->f0 == SWV_FOURCC(0x55435552)) {
         mem = (DelObj4 *)AbkNew(0x3C);
         if (mem != NULL) {
             raw = arg1->f8;
-            mem = (DelObj4 *)(AbkData_ctor(mem, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24))));
+            mem = (DelObj4 *)(AbkData_ctor(mem, (u8 *)arg1 + SWV_SWAP32(raw, ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)))));
         }
         arg0->f74 = mem;
         if (mem != NULL) {
@@ -1401,7 +1458,7 @@ s32 SlgGarden_solveUnitCursorR(SlgGarden *arg0, Obj803EC830 *arg1) {
     }
     GnkErrorf(SlgGardenStrings.s313);
     if ((arg0->f74) != 0) {
-        delete ((DelObj4 *)arg0->f74);
+        SWV_VDELETE(((DelObj4 *)arg0->f74));
         arg0->f74 = 0;
     }
     return 0;
@@ -1411,14 +1468,14 @@ s32 SlgGarden_solveUnitCursorN(T_fn_8016ECBC_arg0 *arg0, Obj803EC830 *arg1) {
     extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     u32 raw;
 
-    if (arg1->f0 == 0x55435552 && arg0->f74 != 0) {
+    if (arg1->f0 == SWV_FOURCC(0x55435552) && arg0->f74 != 0) {
         raw = arg1->f8;
-        AbkLoadResource(arg0->f74, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0);
+        AbkLoadResource(arg0->f74, (u8 *)arg1 + SWV_SWAP32(raw, ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24))), 0);
         return 1;
     }
     GnkErrorf(SlgGardenStrings.s341);
     if (arg0->f74 != 0) {
-        delete arg0->f74;
+        SWV_VDELETE(arg0->f74);
         arg0->f74 = 0;
     }
     return 0;
@@ -1437,23 +1494,23 @@ s32 SlgGarden_solveUnitSimpleGauge(SlgGarden *arg0, Obj803EC830 *arg1) {
     u8 *p5;
     VChild *mem;
 
-    if (arg1->f0 == 0x55534741) {
+    if (arg1->f0 == SWV_FOURCC(0x55534741)) {
         raw = arg1->f8;
-        p1 = (T_fn_8016ED70_p1 *)((u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)));
+        p1 = (T_fn_8016ED70_p1 *)((u8 *)arg1 + SWV_SWAP32(raw, ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24))));
         raw = p1->f8;
-        p2 = (Obj803EC830 *)(((u8 *)p1) + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)));
+        p2 = (Obj803EC830 *)(((u8 *)p1) + SWV_SWAP32(raw, ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24))));
         e1 = p2->f8;
         f1 = p2->f4;
-        p3 = (Obj803EC830 *)((((e1 << 24) | ((e1 << 8) & 0xFF0000) | ((e1 >> 8) & 0xFF00) | (e1 >> 24))) + (u32)p2
-                  + (((f1 << 24) | ((f1 << 8) & 0xFF0000) | ((f1 >> 8) & 0xFF00) | (f1 >> 24))));
+        p3 = (Obj803EC830 *)(SWV_SWAP32(e1, (((e1 << 24) | ((e1 << 8) & 0xFF0000) | ((e1 >> 8) & 0xFF00) | (e1 >> 24)))) + (u32)p2
+                  + SWV_SWAP32(f1, (((f1 << 24) | ((f1 << 8) & 0xFF0000) | ((f1 >> 8) & 0xFF00) | (f1 >> 24)))));
         e2 = p3->f8;
         f2 = p3->f4;
-        p4 = (Obj803EC830 *)((((e2 << 24) | ((e2 << 8) & 0xFF0000) | ((e2 >> 8) & 0xFF00) | (e2 >> 24))) + (u32)p3
-                  + (((f2 << 24) | ((f2 << 8) & 0xFF0000) | ((f2 >> 8) & 0xFF00) | (f2 >> 24))));
+        p4 = (Obj803EC830 *)(SWV_SWAP32(e2, (((e2 << 24) | ((e2 << 8) & 0xFF0000) | ((e2 >> 8) & 0xFF00) | (e2 >> 24)))) + (u32)p3
+                  + SWV_SWAP32(f2, (((f2 << 24) | ((f2 << 8) & 0xFF0000) | ((f2 >> 8) & 0xFF00) | (f2 >> 24)))));
         e3 = p4->f8;
         f3 = p4->f4;
-        p5 = (u8 *)((((e3 << 24) | ((e3 << 8) & 0xFF0000) | ((e3 >> 8) & 0xFF00) | (e3 >> 24))) + (u32)p4
-                  + (((f3 << 24) | ((f3 << 8) & 0xFF0000) | ((f3 >> 8) & 0xFF00) | (f3 >> 24))));
+        p5 = (u8 *)(SWV_SWAP32(e3, (((e3 << 24) | ((e3 << 8) & 0xFF0000) | ((e3 >> 8) & 0xFF00) | (e3 >> 24)))) + (u32)p4
+                  + SWV_SWAP32(f3, (((f3 << 24) | ((f3 << 8) & 0xFF0000) | ((f3 >> 8) & 0xFF00) | (f3 >> 24)))));
         mem = (VChild *)GnkNew(0x48);
         if (mem != NULL) {
             mem = (VChild *)HyTexture_ctor(mem, p3, 0);
@@ -1501,7 +1558,7 @@ s32 SlgGarden_solveArmsR(SlgGarden *arg0, Obj803EC830 *arg1) {
     u32 raw;
     DelObj10 *mem;
 
-    if (arg1->f0 == 0x41524D53) {
+    if (arg1->f0 == SWV_FOURCC(0x41524D53)) {
         mem = (DelObj10 *)GnkNew(0x7C);
         if (mem != NULL) {
             mem = (DelObj10 *)GnuGro3_ctor(mem, 0, 0);
@@ -1509,14 +1566,14 @@ s32 SlgGarden_solveArmsR(SlgGarden *arg0, Obj803EC830 *arg1) {
         arg0->f78 = mem;
         if (mem != NULL) {
             raw = arg1->f8;
-            if (GnuGro3_Setup(mem, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0) != 0) {
+            if (GnuGro3_Setup(mem, (u8 *)arg1 + SWV_SWAP32(raw, ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24))), 0) != 0) {
                 return 1;
             }
         }
     }
     GnkErrorf(SlgGardenStrings.s3A1);
     if ((arg0->f78) != 0) {
-        delete ((DelObj10 *)arg0->f78);
+        SWV_VDELETE(((DelObj10 *)arg0->f78));
         arg0->f78 = 0;
     }
     return 0;
@@ -1526,9 +1583,9 @@ s32 SlgGarden_solveArmsN(S8016CFC0 *arg0, Obj803EC830 *arg1) {
     extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     u32 raw;
 
-    if (arg1->f0 == 0x41524D53 && arg0->f78 != 0) {
+    if (arg1->f0 == SWV_FOURCC(0x41524D53) && arg0->f78 != 0) {
         raw = arg1->f8;
-        if (GnuGro3_Setup(arg0->f78, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0) != 0) {
+        if (GnuGro3_Setup(arg0->f78, (u8 *)arg1 + SWV_SWAP32(raw, ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24))), 0) != 0) {
             if (arg0->f78_g->g3enCount != 0xB) {
                 GnkErrorf(SlgGardenStrings.s3C9, arg0->f78_g->g3enCount, 0xB);
             } else {
@@ -1538,7 +1595,7 @@ s32 SlgGarden_solveArmsN(S8016CFC0 *arg0, Obj803EC830 *arg1) {
     }
     GnkErrorf(SlgGardenStrings.s41B);
     if (arg0->f78 != 0) {
-        delete arg0->f78;
+        SWV_VDELETE(arg0->f78);
         arg0->f78 = 0;
     }
     return 0;

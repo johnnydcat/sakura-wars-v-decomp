@@ -183,7 +183,12 @@ void fn_801BFED8(void *, s16);
 u32 SlgUnit_RemapResId(void *, s32);
 
 struct DelObj0 {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj0; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj0, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj0();
+#endif
     u8 p4[0x14];
     s32 f18;
 };
@@ -221,12 +226,20 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8014233C *owner, s32 id, s
 }
 
 void *SlgGrid_ctor(SlgGrid *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, s32);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     M2C_UNK GnkPrintf(const void *, ...);
     extern void *SlgGrid_vtbl[];
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1);
+#else
     GnkTask_ctor2(arg0);
+#endif
     SlgMsgNode_ctor((s32)&arg0->f34, arg2);
     arg0->f10 = ((u8 *)SlgGrid_vtbl);
     arg0->f34 = &SlgGrid_vtbl[14];
@@ -270,7 +283,7 @@ s32 SlgGrid_CanDelete(SlgGrid *arg0) {
             return 0;
         }
         if (child != NULL) {
-            delete child;
+            SWV_VDELETE(child);
             arg0->f50 = 0;
         }
     }
@@ -299,8 +312,8 @@ void SlgGrid_ReleaseCells(SlgGrid *arg0) {
 
 #pragma push
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
-#define SWU(v) (((v)<<24)|(((v)<<8)&0xFF0000)|(((v)>>8)&0xFF00)|((v)>>24))
-#define SWS(v) ((((v)<<8)&0xFF0000)|((v)<<24)|(((v)>>8)&0xFF00)|(((v)>>24)&0xFF))
+#define SWU(v) SWV_SWAP32(v, (((v)<<24)|(((v)<<8)&0xFF0000)|(((v)>>8)&0xFF00)|((v)>>24)))
+#define SWS(v) SWV_SWAP32(v, ((((v)<<8)&0xFF0000)|((v)<<24)|(((v)>>8)&0xFF00)|(((v)>>24)&0xFF)))
 typedef struct V_fn_80142588_obj {
     u8 p0[0x20];
     struct T_fn_80142AF8_row *f20;
@@ -329,16 +342,16 @@ V_fn_80142588_obj *obj;
 T_fn_80142AF8_row *row;
 f32 scale;
 arg0->f4&=~0x20000000;
-if (!arg1 || arg1->f0!=0x47524944) goto fail;
+if (!arg1 || arg1->f0!=SWV_FOURCC(0x47524944)) goto fail;
 x=arg1->f8;
 off=SWU(x);
 hdr=(T_fn_80142588_hdr *)((u8*)arg1+off);
-if (hdr->f0!=0x47444946) goto fail;
+if (hdr->f0!=SWV_FOURCC(0x47444946)) goto fail;
 offset=hdr->f4; y=hdr->f8;
 size=SWS(y); data=(T_fn_80142588_data *)((u32)hdr+size);
 off=SWU(offset);
 src=(T_fn_80142588_arg1 *)(off+(u8 *)data);
-if(src->f0!=0x4744434c) goto fail;
+if(src->f0!=SWV_FOURCC(0x4744434c)) goto fail;
 a=data->f0; data->f0_1=__lwbrx(&a,0);
 b=data->f4; data->f4_1=__lwbrx(&b,0);
 c=data->f8; data->f8_1=__lwbrx(&c,0);
@@ -883,9 +896,17 @@ void SlgGrid_MarkCellRange(SlgGrid *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
                         e->f4 &= ~arg4;
                     }
                 } else if (arg2 != 0) {
+#ifdef TARGET_PC
+                    SlgCollisionObj_AddToCell((void *)arg1, (s32)e); /* PC: r4 = cell pointer e per asm */
+#else
                     ((s32 (*)(void *))SlgCollisionObj_AddToCell)((void *)arg1);
+#endif
                 } else {
+#ifdef TARGET_PC
+                    SlgCollisionObj_RemoveFromCell((void *)arg1, (u32)e); /* PC: r4 = cell pointer e per asm */
+#else
                     ((void (*)(void *))SlgCollisionObj_RemoveFromCell)((void *)arg1);
+#endif
                 }
             }
         }
@@ -943,7 +964,7 @@ void SlgGrid_ReleaseCalcDist(S801441C0 *arg0) {
 
     if (child != NULL && (child->f18 & 0x08000000)) {
         if (child != NULL) {
-            delete child;
+            SWV_VDELETE(child);
             arg0->f50 = 0;
         }
     }

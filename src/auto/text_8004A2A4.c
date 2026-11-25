@@ -42,7 +42,7 @@ void IzVec_Scale(void*,void*,f32);
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -74,7 +74,11 @@ f32 IzFRand(f32);
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -105,7 +109,11 @@ f32 AbkGetRandom(s32 arg0);
 M2C_UNK AbkAction43_ctor(AbkAction43 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3);
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4_1 = AbkAction43_vtbl;
     arg0->f30 = 1.0f;
     arg0->f34 = 1.0f;
@@ -116,7 +124,11 @@ M2C_UNK AbkAction43_ctor(AbkAction43 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
 
 void *AbkAction43_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -127,7 +139,11 @@ void *AbkAction43_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction43_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction43_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction43_ctor(AbkAction43 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -135,6 +151,9 @@ void AbkAction43_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction43_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction43_GetType(void) {
@@ -142,12 +161,21 @@ s32 AbkAction43_GetType(void) {
 }
 
 void AbkAction43_CalcEnter(s32 *arg0) {
+#ifdef TARGET_PC
+    void AbkAction43_RandomizeParams(AbkAction43 *);
+    AbkAction43_RandomizeParams((AbkAction43 *)arg0);
+#else
     void AbkAction43_RandomizeParams();
     AbkAction43_RandomizeParams();
+#endif
     *arg0 |= 0x10000000;
 }
 
+#ifdef TARGET_PC
+void AbkAction43_CalcUpdate(AbkAction43 *arg0, s32 swv_r4, f32 farg0) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction43_CalcUpdate(AbkAction43 *arg0, f32 farg0) {
+#endif
     void AbkAction43_RandomizeParams(AbkAction43 *);
     void IzVec_Scale(void *, void *, f32);
     
@@ -162,7 +190,7 @@ void AbkAction43_CalcUpdate(AbkAction43 *arg0, f32 farg0) {
     u32 raw;
 
     raw = arg0->f2C->f18;
-    if (((s32) (((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3) && (0.0f != farg0) && ((arg0->f0 & 1) != 0)) {
+    if (((s32) SWV_SWAP32(raw, (((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF))) == 3) && (0.0f != farg0) && ((arg0->f0 & 1) != 0)) {
         AbkAction43_RandomizeParams(arg0);
     }
     IzVec_Scale(&sp8, (char *)arg0->f40, farg0);
@@ -193,12 +221,24 @@ void AbkAction43_CalcPost(AbkAction43 *arg0, s32 arg1) {
 void AbkAction43_RandomizeParams(AbkAction43 *arg0);
 void AbkAction43_RandomizeParams(AbkAction43 *arg0) {
 f32 AbkAction43_RandRange(AbkAction43 *,s32,f32,f32);
+#ifdef TARGET_PC
+s32 IzFtoU(f64);
+#else
 s32 IzFtoU();
+#endif
 
 s32 off=0,result; u16 base; Obj803E63B8_f28 *obj; Obj803E63B8_f24 *other; f32 t;
 switch((s32)SwapU32_80048E44(arg0->f2C->f18)) {
+#ifdef TARGET_PC
+case 0: base=(arg0->f28)->f56; result=IzFtoU(AbkAction_GetLocalTime(arg0)); /* PC: f1 = local time */  off=result+base; break;
+#else
 case 0: base=(arg0->f28)->f56; AbkAction_GetLocalTime(arg0); result=IzFtoU(); off=result+base; break;
+#endif
+#ifdef TARGET_PC
+case 1: other=arg0->f24; obj=arg0->f28; base=obj->f56; result=IzFtoU(other->f30); off=result+base; break;
+#else
 case 1: other=arg0->f24; obj=arg0->f28; base=obj->f56; result=IzFtoU(obj,other,other->f30); off=result+base; break;
+#endif
 }
 if(SwapU32_80048E44(arg0->f2C->f1C)) {
 t=AbkAction43_RandRange(arg0,off,SwapF32p_8004747C((float *)arg0->f2C+0),SwapF32p_8004747C((float *)arg0->f2C+3));
@@ -217,7 +257,7 @@ f32 AbkAction43_RandRange(AbkAction43 *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
     obj = ((void*)arg0->f2C);
     raw = obj->f18;
-    type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    type = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     diff = farg1 - farg0;
     switch (type) {
     case 0:

@@ -2,7 +2,9 @@
 #include "common.h"
 #include "nw4r/snd_SoundThread.h"
 
+#ifndef TARGET_PC
 void fn_802A2530(void *arg0);
+#endif
 
 /* a sound and the handle that points at it (the sound points back from +8 / +0xC) */
 typedef struct SoundHandle802A6AB0 SoundHandle802A6AB0;
@@ -22,6 +24,22 @@ typedef struct TaskList802A6B50 {
     u8 list;
 } TaskList802A6B50;
 
+#ifdef TARGET_PC
+/* PC: these this-adjusting thunks (subi r3, r3, 0xC; b target) forward r4.. and the target's r3 result */
+u32 fn_802A6A80(void *arg0, const char *arg1) {
+    u32 fn_802A2530(void *, const char *);
+    return fn_802A2530((s8 *) arg0 - 0xC, arg1);
+}
+s32 fn_802A6A90(s32 arg0, void *arg1, u32 arg2, int arg3, const void *arg4) {
+    s32 detail_SetupSound__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlbPCQ44nw4r3snd14SoundStartable9StartInfo(s32, void *, u32, int, const void *);
+    return detail_SetupSound__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlbPCQ44nw4r3snd14SoundStartable9StartInfo(arg0 - 0xC, arg1, arg2, arg3, arg4);
+}
+
+void *fn_802A6AA0(s32 arg0, int arg1) {
+    void *__dt__Q34nw4r3snd18SoundArchivePlayerFv(s32, int);
+    return __dt__Q34nw4r3snd18SoundArchivePlayerFv(arg0 - 0xC, arg1);
+}
+#else
 void fn_802A6A80(void *arg0) {
     fn_802A2530((s8 *) arg0 - 0xC);
 }
@@ -34,6 +52,7 @@ void fn_802A6AA0(s32 arg0) {
     void *__dt__Q34nw4r3snd18SoundArchivePlayerFv();
     __dt__Q34nw4r3snd18SoundArchivePlayerFv(arg0 - 0xC);
 }
+#endif
 
 void detail_AttachSound__Q34nw4r3snd11SoundHandleFPQ44nw4r3snd6detail10BasicSound(SoundHandle802A6AB0 *arg0, Sound802A6AB0 *arg1) {
     s32 IsAttachedGeneralHandle__Q44nw4r3snd6detail10BasicSoundFv(void *);

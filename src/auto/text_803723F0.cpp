@@ -99,7 +99,7 @@ s32 HyPaletteSystem_Destroy(void) {
     extern s32 gHyPaletteSystem;
 
     if (gHyPaletteSystem != 0) {
-        delete (IzBaseV *)gHyPaletteSystem;
+        SWV_VDELETE((IzBaseV *)gHyPaletteSystem);
         gHyPaletteSystem = 0;
         return 1;
     }

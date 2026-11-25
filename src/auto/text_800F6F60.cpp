@@ -99,8 +99,16 @@ M2C_UNK SlgUnitEntGunThinker_dtor(s32 arg0, s32 arg1);
 void SlgUnitEntGun_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitEntGun_BroadcastMessageThunk(s32 arg0, s32 arg1);
 void SlgUnitEntGunStateStay_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitEntGunStateLockon_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitEntGunStateLockon_dtorThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitEntGunStateAtkNormal_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitEntGunStateAtkNormal_dtorThunk(s32 arg0);
+#endif
 void SlgUnitEntGunStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1);
 void SlgUnitEntGunStateDestroy_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitEntGunThinker_dtorThunk(s32 arg0, s32 arg1);
@@ -205,7 +213,17 @@ M2C_UNK IzMtx_Copy(void *, void *);
 s32 SlgUnit_FindFirstAbk(s32, s32);
 
 void *GnkTask_New(s32);
-struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
+struct V4 { s32 pad; 
+#ifdef TARGET_PC
+    void *swv_vt_V4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_V4, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_V4, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_V4, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_V4, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+#else
+    virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0;
+#endif
+     };
 
 M2C_UNK SlgUnit_Kill(s32);
 
@@ -219,11 +237,23 @@ M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 s32 SlgUnitEntGun_GetSpiralIndex(void *arg0);
 
+#ifdef TARGET_PC
+void *SlgUnitEntGun_ctor(SlgUnit *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+#else
 void *SlgUnitEntGun_ctor(SlgUnit *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *);
+#endif
     M2C_UNK fn_801C1B48(void *, u8 *);
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitEntGun_vtbl);
     arg0->f34 = &SlgUnitEntGun_vtbl[14];
     fn_801C1B48(arg0, ((u8 *)SlgUnitEntGun_vtbl));
@@ -233,7 +263,11 @@ void *SlgUnitEntGun_ctor(SlgUnit *arg0) {
 void *SlgUnitEntGun_CreateState(SlgUnitEntGun *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkTask_New(s32);
     s32 SlgUnitEntGun_GetSpiralIndex(void *);
+#ifdef TARGET_PC
+    void *SlgUnitEntGunStateLockon_ctor(SlgUnitEntGunStateLockon *arg0, s32, s32, s32, s32);
+#else
     void *SlgUnitEntGunStateLockon_ctor(SlgUnitEntGunStateLockon *arg0);
+#endif
     void *SlgUnitEntGunStateAtkNormal_ctor(SlgUnitStateStay *arg0, SlgUnitEntGun *unused1, s32 unused2, s32 unused3, s32 unused4);
     void *SlgUnitEntGunStateDestroy_ctor(SlgUnitStateStay *arg0, SlgUnitEntGun *unused1, s32 unused2, s32 unused3, s32 unused4);
     M2C_UNK SlgUnitStateStay_ctor(void *, void *, s32, s32, s32);
@@ -437,8 +471,16 @@ void SlgUnitEntGun_SlotB0(SlgUnitEntGun *arg0) {
 }
 
 typedef struct UnkVec4_1045Words { u32 w[sizeof(UnkVec4_1045) / 4]; } UnkVec4_1045Words; /* UnkVec4_1045 as words: C++ would copy it member by member */
+#ifdef TARGET_PC
+void *SlgUnitEntGunStateLockon_ctor(SlgUnitEntGunStateLockon *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitEntGunStateLockon_ctor(SlgUnitEntGunStateLockon *arg0) {
+#endif
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateLockon_ctor(void *, s32, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateLockon_ctor(void *);
+#endif
 M2C_UNK IzVec_Sub(void *,void *,void *);
 M2C_UNK HyVecToAnglesV(void *,void *);
 M2C_UNK IzMtx_ClearRot(void *);
@@ -451,7 +493,11 @@ UnkVec4_1045 copy,delta;
 T_lbl_8056FFBC_fBB4 *p; SlgFreeCursorUnit *obj; GnuMdlInfo *table; GnuMdlInfo_entry *entry; SlgFreeCursorUnit *other;
 u32 index;
 s32 value;
+#ifdef TARGET_PC
+SlgUnitStateLockon_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
 SlgUnitStateLockon_ctor(arg0);
+#endif
 arg0->f10=((u8 *)SlgUnitEntGunStateLockon_vtbl);
 arg0->f34.f0 = &SlgUnitEntGunStateLockon_vtbl[14];
 p=gSlgWork->fBB4[0];
@@ -507,8 +553,16 @@ void SlgUnitEntGunStateLockon_Kill(SlgUnitStateLockon *arg0) {
 }
 
 void *SlgUnitEntGunStateAtkNormal_ctor(SlgUnitStateStay *arg0, SlgUnitEntGun *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor();
+#endif
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, (s32)unused1, unused2, unused3, unused4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateAtkNormal_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitEntGunStateAtkNormal_vtbl);
     arg0->f34.f0 = &SlgUnitEntGunStateAtkNormal_vtbl[14];
     return arg0;
@@ -582,9 +636,17 @@ SlgUnitAbk_AttachToUnit(effect,owner->f90,-1);
 #pragma pop
 
 void *SlgUnitEntGunStateDestroy_ctor(SlgUnitStateStay *arg0, SlgUnitEntGun *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDestroy_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, (s32)unused1, unused2, unused3, unused4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateDestroy_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitEntGunStateDestroy_vtbl);
     arg0->f34.f0 = &SlgUnitEntGunStateDestroy_vtbl[14];
     arg0->f74 = 0;
@@ -771,14 +833,30 @@ void SlgUnitEntGunStateStay_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitEntGunStateStay_dtor((void *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitEntGunStateLockon_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitEntGunStateLockon_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitEntGunStateLockon_dtor(void *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitEntGunStateLockon_dtor)(arg0 - offsetof(SlgUnitStateBase, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitEntGunStateLockon_dtor)(arg0 - offsetof(SlgUnitStateBase, f34));
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitEntGunStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitEntGunStateAtkNormal_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitEntGunStateAtkNormal_dtor(void *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitEntGunStateAtkNormal_dtor)(arg0 - offsetof(SlgUnitStateBase, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitEntGunStateAtkNormal_dtor)(arg0 - offsetof(SlgUnitStateBase, f34));
+#endif
 }
 
 void SlgUnitEntGunStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
@@ -798,7 +876,11 @@ void SlgUnitEntGunThinker_dtorThunk(s32 arg0, s32 arg1) {
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 M2C_UNK fn_801C1B48(void *a, u8 *b);
 void IzMtx_CopyRotY(void *a, void *b, s32 c);

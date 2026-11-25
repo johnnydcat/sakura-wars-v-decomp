@@ -16,6 +16,19 @@ struct VStreamBase {
     u8 pad[0x10];
 };
 struct VStream : VStreamBase {
+#ifdef TARGET_PC
+    void *swv_vt_VStream; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_VStream, 0x8, void (*)(void *))((void *)this); }
+    void v1() { return SWV_VFN(swv_vt_VStream, 0xC, void (*)(void *))((void *)this); }
+    void v2() { return SWV_VFN(swv_vt_VStream, 0x10, void (*)(void *))((void *)this); }
+    void v3() { return SWV_VFN(swv_vt_VStream, 0x14, void (*)(void *))((void *)this); }
+    void v4() { return SWV_VFN(swv_vt_VStream, 0x18, void (*)(void *))((void *)this); }
+    void v5() { return SWV_VFN(swv_vt_VStream, 0x1C, void (*)(void *))((void *)this); }
+    void *v6() { return SWV_VFN(swv_vt_VStream, 0x20, void * (*)(void *))((void *)this); }
+    s32 slot24(void *a0) { return SWV_VFN(swv_vt_VStream, 0x24, s32 (*)(void *, void *))((void *)this, a0); }
+    s32 slot28(void *a0, s32 a1) { return SWV_VFN(swv_vt_VStream, 0x28, s32 (*)(void *, void *, s32))((void *)this, a0, a1); }
+    void slot2C(void *a0) { return SWV_VFN(swv_vt_VStream, 0x2C, void (*)(void *, void *))((void *)this, a0); }
+#else
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -26,6 +39,7 @@ struct VStream : VStreamBase {
     virtual s32 slot24(void *);
     virtual s32 slot28(void *, s32);
     virtual void slot2C(void *);
+#endif
     u8 pad14[0x40];
     s32 state;
     u8 pad58[0x24];
@@ -36,6 +50,16 @@ struct VStream : VStreamBase {
 
 typedef struct {
     u32 unk0;
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+    u32 unk4_18 : 14;
+    u32 unk4_17 : 1;
+    u32 unk4_5 : 12;
+    u32 unk4_4 : 1;
+    u32 unk4_3 : 1;
+    u32 unk4_2 : 1;
+    u32 unk4_1 : 1;
+    u32 unk4_0 : 1;
+#else
     u32 unk4_0 : 1;
     u32 unk4_1 : 1;
     u32 unk4_2 : 1;
@@ -44,13 +68,21 @@ typedef struct {
     u32 unk4_5 : 12;
     u32 unk4_17 : 1;
     u32 unk4_18 : 14;
+#endif
 } FlagObj;
 
 struct VInit {
     u8 pad[0x48];
+#ifdef TARGET_PC
+    void *swv_vt_VInit; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_VInit, 0x8, void (*)(void *))((void *)this); }
+    void v1() { return SWV_VFN(swv_vt_VInit, 0xC, void (*)(void *))((void *)this); }
+    void init() { return SWV_VFN(swv_vt_VInit, 0x10, void (*)(void *))((void *)this); }
+#else
     virtual void v0();
     virtual void v1();
     virtual void init();
+#endif
 };
 M2C_UNK GnkDelete(void *);
 
@@ -72,7 +104,11 @@ void *MlSfdPlayer_ctor(MlSfdPlayer *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK MlSfdDraw_ctor(void *, s32);
     M2C_UNK MlSfdControl_ctor(void *);
     void *MlSfdWork_ctor(void *, s32);
+#ifdef TARGET_PC
+    s32 MlSfdControl_AddFile(void *, char *, char *);
+#else
     s32 MlSfdControl_AddFile(void *, s32, s32);
+#endif
     u32 IzFourCC(u32);
     extern void *MlSfdPlayer_vtbl[26];
     u32 x;
@@ -89,8 +125,8 @@ void *MlSfdPlayer_ctor(MlSfdPlayer *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f60 = &MlSfdPlayer_vtbl[7];
     arg0->f0->f160 = (u8 *)&arg0->f68 - (u8 *)arg0->f0;
     x = IzFourCC(0x53464457);
-    arg0->f0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
-    if (MlSfdControl_AddFile(arg0->f0, arg2, arg3) == 0) {
+    arg0->f0->f0 = SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
+    if (MlSfdControl_AddFile(arg0->f0, PC_CAST(char *)arg2, PC_CAST(char *)arg3) == 0) {
         arg0->f0->f1C = 1;
     }
     return arg0;
@@ -123,8 +159,10 @@ void *MlSfdPlayer_dtor(MlSfdPlayer *arg0, s32 arg1) {
 
 /* MlSfdPlayer_ReleaseTextureThunk..MlSfdPlayer_dtorThunk2: Obj803B0BC0's virtual-base thunks and its non-virtual destructor thunk (for the
    Obj803B0DFC base at 0x50), emitted by the compiler (see VBase803B.h) */
+#ifndef TARGET_PC /* PC: the thunks are PORT/platform/compat/src/swv_cxx_aliases.c (mwcc's object model) */
 #include "VBase803B.h"
 void Obj803B0BC0::key2() {}
+#endif
 
 s32 MlSfdWork_Alloc(void *arg0,u32 arg1,u32 arg2);
 

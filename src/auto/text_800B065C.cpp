@@ -81,30 +81,34 @@ u32 flags,flags2;
 arg0->f0=(s32)arg1;
 zero=0;
 arg0->f4=zero;
-if(arg1 && arg1->f0==0x47545041){
+if(arg1 && arg1->f0==SWV_FOURCC(0x47545041)){
 flags=arg1->fC;
-if((((s32)flags>>8)|(flags<<8))&0x100){
+if(SWV_SWAP16(flags, (((s32)flags>>8)|(flags<<8)))&0x100){
 x=arg1->f8;
-arg0->f4=(s32)arg1+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
+arg0->f4=(s32)arg1+SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))));
 } else {
 x=arg1->f8;
-arg0->f4=(s32)arg1+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
+arg0->f4=(s32)arg1+SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))));
 x=*arg0->f4_p;
-count=(x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000));
+count=SWV_SWAP32(x, (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
 for(i=0,n=0;i<count;i++,n+=4){
 base=arg0->f4_p;
 entry=(u32*)((u8*)base+n);
 x=entry[1];
-entry[1]=(u32)base+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
+entry[1]=(u32)base+SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))));
 }
 flags2=arg1->fE;
-if((((s32)flags2>>8)|(flags2<<8))&1){
+if(SWV_SWAP16(flags2, (((s32)flags2>>8)|(flags2<<8)))&1){
 for(i=0;i<count;i++){
 p=(s8*)GnuGtpa_GetString(arg0,i);
 while(*p){(*p)--;p++;}
 }
 }
+#ifdef TARGET_PC
+arg1->fC=0x100; /* PC: the PPC stored u16 1, i.e. the LE file flag 0x100 ("relocated") */
+#else
 arg1->fC=1;
+#endif
 }
 }
 return (s32)arg0;
@@ -118,7 +122,7 @@ u32 GnuGtpa_GetCount(T_GnuGtpa_GetCount_arg0 *arg0) {
 
     if (p != NULL) {
         x = *p;
-        result = (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000));
+        result = SWV_SWAP32(x, (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
     }
     return result;
 }
@@ -147,7 +151,7 @@ void *GnuGtpa_GetString(GnuCameraCtrl *arg0, u32 arg1) {
     p = (u32 *) GnuGtpa_GetEntry(arg0, arg1);
     if (p != NULL) {
         x = *p;
-        return &p[((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))) + 1];
+        return &p[SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)))) + 1];
     }
     return def;
 }
@@ -161,9 +165,9 @@ s32 GnuGtpa_GetParamInt(GnuCameraCtrl *arg0, u32 arg1, s32 arg2, s32 arg3) {
     if (p != NULL) {
         x = *p;
         items = p + 1;
-        if (arg2 < (s32) ((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
+        if (arg2 < (s32) SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))))) {
             x = items[arg2];
-            arg3 = (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000));
+            arg3 = SWV_SWAP32(x, (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
         }
     }
     return arg3;
@@ -180,7 +184,7 @@ f32 GnuGtpa_GetParamFloat(GnuCameraCtrl *arg0, u32 arg1, s32 arg2, f32 arg3) {
     if (p != NULL) {
         x = *p;
         items = (f32 *) (p + 1);
-        if (arg2 < (s32) ((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
+        if (arg2 < (s32) SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))))) {
             v = items[arg2];
             u = __lwbrx(&v, 0);
             arg3 = *(f32 *) &u;
@@ -219,7 +223,11 @@ b=blue+IzFtoI(delta*f);
 return (b&255)|((g<<8)&0xFF00)|((a<<24)|((r<<16)&0xFF0000));
 }
 
+#ifdef TARGET_PC
+void * GnuCameraCtrl_ctor(GnuCameraCtrl *arg0,s32 arg1,s32 arg2) { /* PC: callers read r3 */
+#else
 void GnuCameraCtrl_ctor(GnuCameraCtrl *arg0,s32 arg1,s32 arg2) {
+#endif
 
 extern const f32 lbl_80571DAC;
 extern const f32 lbl_80571DB0;
@@ -303,6 +311,9 @@ arg0->f134=1.0f;
 arg0->f140=0;
 arg0->f13C=0;
 arg0->f138=0;
+#ifdef TARGET_PC
+    return (void *)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void *GnuCameraCtrl_dtor(GnuCameraCtrl *arg0, s32 arg1) {

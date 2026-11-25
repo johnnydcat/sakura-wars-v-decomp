@@ -8,7 +8,11 @@
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* SlgArmsSituation: first parameter of GetResource2816 */
@@ -222,8 +226,16 @@ M2C_UNK GnkPrintf(const char *, ...);
 M2C_UNK SlgMain_ChangeField(void *, s32, s32);
 
 struct VMotion4 : DelBase4 {
+#ifdef TARGET_PC
+    void *swv_vt_VMotion4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_VMotion4, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_VMotion4, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_VMotion4, 0x10, void (*)(void *))((void *)this); }
+    void set(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VMotion4, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+#else
     virtual void slot0(); virtual void slot1(); virtual void slot2();
     virtual void set(s32, s32);
+#endif
 };
 
 M2C_UNK IzMtx_Concat(void *, void *, void *);
@@ -244,8 +256,13 @@ void SlgArmsSimpleWindow_Procedure_thunk(s32 arg0, u32 arg1) {
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
+#ifdef TARGET_PC
+void *SlgArmsSituation_ctor(SlgArmsSituation *arg0, s32 arg1, s32 arg2) { /* PC: r4/r5 forwarded to SlgArmsBase_ctor */
+ void SlgArmsBase_ctor(void*, s32, s32);M2C_UNK IzMemSet(s32,s32,s32);
+#else
 void *SlgArmsSituation_ctor(SlgArmsSituation *arg0) {
  void SlgArmsBase_ctor(void*);M2C_UNK IzMemSet(s32,s32,s32);
+#endif
  void *GnkTask_New(s32);void *SlgArmsAreaCorDiagram_ctor(void*,void*,void*);
  void fn_8014BD4C(void*);void SlgMapSys_StartFade(void*,f32,f32);void fn_801C3994(void*,f32,f32);
  void fn_801CBF44(void*);s32 fn_801CC6C0(s32);s32 fn_801CC724(s32);
@@ -253,7 +270,11 @@ void *SlgArmsSituation_ctor(SlgArmsSituation *arg0) {
  extern const f32 lbl_80573120; extern const f32 lbl_80573124;
  extern T_lbl_8056FF68 *gSlgFlag;
  S801A67E0 *entry; s32 id,off; u32 count,i; s32 type,zero; void *obj; void *p; S8019C7D0 *mgr;
+#ifdef TARGET_PC
+ SlgArmsBase_ctor(arg0, arg1, arg2); /* PC: r4/r5 passed through per asm */
+#else
  SlgArmsBase_ctor(arg0);
+#endif
  zero=0;
  arg0->f10=((u8 *)SlgArmsSituation_vtbl);
  arg0->f34=&SlgArmsSituation_vtbl[0xE];
@@ -450,7 +471,11 @@ arg0->f4|=0x40000000;
 
 void SlgArmsSituation_Phase2Pre(SlgArmsSituation *arg0) {
 #pragma global_optimizer reset
+#ifdef TARGET_PC
+    void SlgArmsSituation_UpdateView(SlgArmsSituation *);
+#else
     void SlgArmsSituation_UpdateView(void *);
+#endif
     M2C_UNK IzTask_Phase2Pre(void *);
     s32 temp_r4;
 

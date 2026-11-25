@@ -78,10 +78,18 @@ static inline s32 VariantInt2E3C(const Variant *v) {
 extern void *AmvEvent_vtbl[14];
 
 void *AmvEvent_ctor(AmvEvent *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2();
+#endif
     M2C_UNK IzHslNode_Init(void *);
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, (void *)arg1); /* PC: r3/r4 passed through */
+#else
     GnkTask_ctor2();
+#endif
     arg0->f10 = AmvEvent_vtbl;
     IzHslNode_Init(arg0->f48);
     arg0->f34 = arg1;
@@ -115,7 +123,11 @@ void *AmvEvent_dtor(AmvEvent *arg0, s32 arg1) {
         child = (GnkTaskV *)arg0->f38;
         if (child != NULL) {
             child->m800074F8();
+#ifdef TARGET_PC
+            arg0->f38 = 0;
+#else
             arg0->f38 = (s32)NULL;
+#endif
         }
         if (arg0->f3C != 0) {
             GnkMainHeapFree(((s32)arg0->f3C), 0);
@@ -214,7 +226,7 @@ void AmvEvent_Phase2Pre(AmvEvent *arg0) {
  case 1:
  if(fn_801E61B4(arg0->f34)){
  p=(GnuFile *)arg0->f64;a=p->f4;b=((u32)p->f8);
- copySize=(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)));
+ copySize=SWV_SWAP32(a, (((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000))))+SWV_SWAP32(b, (((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000))));
  p=(GnuFile *)GnkMainHeapAlloc(copySize,0);arg0->f3C=(Obj80408A00_f3C *)p;
  if(!p) goto error;
  IzMemCopy((s32)p,arg0->f64,copySize);
@@ -223,7 +235,7 @@ void AmvEvent_Phase2Pre(AmvEvent *arg0) {
  p=(GnuFile *)arg0->f38;
  if(p->f4&0x80000000) break;
  p=(GnuFile *)p->f48;a=p->f4;b=((u32)p->f8);
- copySize2=(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)));
+ copySize2=SWV_SWAP32(a, (((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000))))+SWV_SWAP32(b, (((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000))));
  p=(GnuFile *)GnkMainHeapAlloc(copySize2,0);arg0->f3C=(Obj80408A00_f3C *)p;
  if(!p) goto error;
  IzMemCopy((s32)p,arg0->f38->f48,copySize2);
@@ -233,7 +245,7 @@ void AmvEvent_Phase2Pre(AmvEvent *arg0) {
  arg0->f38=0;
  }
  }
- if(arg0->f3C->f0==0x4748534C){
+ if(arg0->f3C->f0==SWV_FOURCC(0x4748534C)){
  IzHsl_Setup((void *)&arg0->f48,((s32)arg0->f3C));IzHsl_GetRoot((void *)&arg0->f48,((s32)arg0->f3C));
  }else{arg0->f50=-1;GnkTagErrorf(arg0,lbl_803C6B18.s3B);}
  p=(GnuFile *)GnkMainHeapAlloc(AmvEventGetEvent((s32)arg0),0);arg0->f40=(s32)p;

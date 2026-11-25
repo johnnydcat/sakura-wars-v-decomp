@@ -5,7 +5,11 @@
 #include "cls/S8019F284.h"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* SlgArmsAreaCorDiagram (vtable SlgArmsAreaCorDiagram_vtbl, ctor SlgArmsAreaCorDiagram_ctor, 0x1A4 bytes): the shared cls/SlgArmsAreaCorDiagram.h layout
@@ -96,7 +100,17 @@ extern s32 lbl_8056F4D8;
 
 static inline u32 SwapId48220(u32 id) {return __lwbrx(&id,0);}
 
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
+struct UiNode48220 { u8 pad[0x10]; 
+#ifdef TARGET_PC
+    void *swv_vt_UiNode48220; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_UiNode48220, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_UiNode48220, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_UiNode48220, 0x10, void (*)(void *))((void *)this); }
+    s32 v03(s32 a0) { return SWV_VFN(swv_vt_UiNode48220, 0x14, s32 (*)(void *, s32))((void *)this, a0); }
+#else
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32);
+#endif
+     };
 static inline s32 ResolveNode48220(UiNode48220 *p,s32 id) { return p->v03(id); } 
 static inline s32 IsMiddle48220(s32 i,s32 start,s32 count) { s32 result=0; if(start+count<=i && i<start+count*2)result=1;return result; }
 static inline s32 IsLast48220(s32 i,s32 start,s32 count,const s32 *e) { s32 base=e[7]+start; s32 result=0; s32 first=count*2+base; if(first<=i && i<e[8]+first)result=1;return result; }
@@ -119,25 +133,25 @@ struct Tag80147DFC { u32 v; Tag80147DFC(u32 x) : v(x) {} };
 static inline u32 SwapTag80147DFC(Tag80147DFC t) { return __lwbrx(&t.v, 0); }
 #define SwapTag(x) SwapTag80147DFC(Tag80147DFC(x))
 extern const Entry SlgArmsAreaCorDiagramLayouts[10] = {
-    { { 0x1A, 0xD, SwapTag('IEAA'), 1, 0, 0, 0, 0, 0, 0 },
+    { { 0x1A, 0xD, SwapTag(SWV_FOURCC('IEAA')), 1, 0, 0, 0, 0, 0, 0 },
       { { -1, -1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, -1 }, { 0, 0 }, { 0, 0 } } },
-    { { 3, 5, SwapTag('AEAA'), 3, SwapTag('ARAA'), 3, 0, 0, 0, 0 },
+    { { 3, 5, SwapTag(SWV_FOURCC('AEAA')), 3, SwapTag(SWV_FOURCC('ARAA')), 3, 0, 0, 0, 0 },
       { { 2, 1 }, { 2, 0 }, { 1, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 2, 1 }, { 0, -1 }, { 0, 0 } } },
-    { { 4, 6, SwapTag('BEAA'), 2, SwapTag('BRAA'), 1, 0, 0, 0, 0 },
+    { { 4, 6, SwapTag(SWV_FOURCC('BEAA')), 2, SwapTag(SWV_FOURCC('BRAA')), 1, 0, 0, 0, 0 },
       { { 3, 4 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 4, 3 }, { -1, 0 }, { 0, 0 } } },
-    { { 6, 7, SwapTag('CEAA'), 6, SwapTag('CRAA'), 7, SwapTag('CHAA'), 4, 4, 1 },
+    { { 6, 7, SwapTag(SWV_FOURCC('CEAA')), 6, SwapTag(SWV_FOURCC('CRAA')), 7, SwapTag(SWV_FOURCC('CHAA')), 4, 4, 1 },
       { { 5, 4 }, { 3, 4 }, { 3, 2 }, { 5, 1 }, { 0, 1 }, { 1, 3 }, { 0, 2 }, { 5, 4 }, { 3, 2 }, { 0, 1 } } },
-    { { 8, 8, SwapTag('DEAA'), 2, SwapTag('DRAA'), 1, 0, 0, 0, 0 },
+    { { 8, 8, SwapTag(SWV_FOURCC('DEAA')), 2, SwapTag(SWV_FOURCC('DRAA')), 1, 0, 0, 0, 0 },
       { { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { -1, 0 }, { 0, 0 } } },
-    { { 0xE, 9, SwapTag('EEAA'), 5, SwapTag('ERAA'), 4, 0, 0, 0, 0 },
+    { { 0xE, 9, SwapTag(SWV_FOURCC('EEAA')), 5, SwapTag(SWV_FOURCC('ERAA')), 4, 0, 0, 0, 0 },
       { { 2, 0 }, { 3, 0 }, { 4, 0 }, { 1, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 2 }, { 3, 4 }, { 1, -1 } } },
-    { { 0x11, 9, SwapTag('EEAA'), 5, SwapTag('ERAA'), 4, 0, 0, 0, 0 },
+    { { 0x11, 9, SwapTag(SWV_FOURCC('EEAA')), 5, SwapTag(SWV_FOURCC('ERAA')), 4, 0, 0, 0, 0 },
       { { 2, 0 }, { 3, 0 }, { 4, 0 }, { 1, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 2 }, { 3, 4 }, { 1, -1 } } },
-    { { 0x12, 0xB, SwapTag('GEAA'), 4, SwapTag('GRAA'), 6, 0, 0, 0, 1 },
+    { { 0x12, 0xB, SwapTag(SWV_FOURCC('GEAA')), 4, SwapTag(SWV_FOURCC('GRAA')), 6, 0, 0, 0, 1 },
       { { 0, 1 }, { 0, 1 }, { 0, 2 }, { 1, 2 }, { 0, 3 }, { 1, 3 }, { 0, 0 }, { 0, 1 }, { 2, 3 }, { -1, 0 } } },
-    { { 0x15, 0x12, SwapTag('IEAA'), 5, 0, 0, 0, 0, 0, 0 },
+    { { 0x15, 0x12, SwapTag(SWV_FOURCC('IEAA')), 5, 0, 0, 0, 0, 0, 0 },
       { { -1, -1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 2, 3 }, { 4, -1 } } },
-    { { 0x18, 0xC, SwapTag('HEAA'), 3, SwapTag('HRAA'), 2, 0, 0, 0, 0 },
+    { { 0x18, 0xC, SwapTag(SWV_FOURCC('HEAA')), 3, SwapTag(SWV_FOURCC('HRAA')), 2, 0, 0, 0, 0 },
       { { 0, 1 }, { 1, 2 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 2, -1 }, { 0, 0 } } },
 };
 
@@ -155,12 +169,24 @@ M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
 f32 GnuValue_GetFloat(s32);
 
+#ifdef TARGET_PC
+void *SlgArmsAreaCorDiagram_ctor(SlgArmsAreaCorDiagram *arg0, s32 arg1, s32 arg2) {
+#else
 void *SlgArmsAreaCorDiagram_ctor(SlgArmsAreaCorDiagram *arg0) {
+#endif
+#ifdef TARGET_PC
+    void SlgArmsBase_ctor(void *, s32, s32);
+#else
     void SlgArmsBase_ctor(void *);
+#endif
     M2C_UNK GnkPrintf(const void *, ...);
     extern u32 SlgArmsAreaCorDiagram_vtbl[];
 
+#ifdef TARGET_PC
+    SlgArmsBase_ctor(arg0, arg1, arg2); /* PC: r3-r5 passed through */
+#else
     SlgArmsBase_ctor(arg0);
+#endif
     arg0->f10 = SlgArmsAreaCorDiagram_vtbl;
     arg0->f34 = &SlgArmsAreaCorDiagram_vtbl[14];
     arg0->f0 = 0x44414153;
@@ -197,14 +223,22 @@ void SlgArmsAreaCorDiagram_Kill(SlgArmsAreaCorDiagram *arg0) {
 void SlgArmsAreaCorDiagram_Phase2Pre(SlgArmsAreaCorDiagram *arg0) {
     M2C_UNK SlgArmsAreaCorDiagram_FadeIn(SlgArmsAreaCorDiagram *);
     void SlgArmsAreaCorDiagram_UpdateArea(void *);
+#ifdef TARGET_PC
+    s32 SlgArmsBase_CountDown(void *);
+#else
     s32 SlgArmsBase_CountDown();
+#endif
     s32 temp_r0;
 
     if (!(((s32)arg0->f4) & 0x40000000)) {
         temp_r0 = arg0->f4C;
         switch (temp_r0) {                          /* irregular */
         case 1:
+#ifdef TARGET_PC
+            if (SlgArmsBase_CountDown(arg0) != 0) {
+#else
             if (SlgArmsBase_CountDown() != 0) {
+#endif
                 SlgArmsAreaCorDiagram_FadeIn(arg0);
                 arg0->f4C = 2;
                 return;
@@ -214,7 +248,11 @@ void SlgArmsAreaCorDiagram_Phase2Pre(SlgArmsAreaCorDiagram *arg0) {
             SlgArmsAreaCorDiagram_UpdateArea(arg0);
             return;
         case 3:
+#ifdef TARGET_PC
+            if (SlgArmsBase_CountDown(arg0) != 0) {
+#else
             if (SlgArmsBase_CountDown() != 0) {
+#endif
                 arg0->f4C = 4;
             }
             break;
@@ -223,24 +261,48 @@ void SlgArmsAreaCorDiagram_Phase2Pre(SlgArmsAreaCorDiagram *arg0) {
 }
 
 void SlgArmsAreaCorDiagram_Phase2Post(SlgArmsAreaCorDiagram *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsBase_Phase2Post(void *);
+#else
     M2C_UNK SlgArmsBase_Phase2Post();
+#endif
 
     if ((arg0->f4 & 0x40000000) || arg0->f4C == 4) return;
+#ifdef TARGET_PC
+    SlgArmsBase_Phase2Post(arg0);
+#else
     SlgArmsBase_Phase2Post();
+#endif
 }
 
 void SlgArmsAreaCorDiagram_Phase3Pre(SlgArmsAreaCorDiagram *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsBase_Phase3Pre(void *);
+#else
     M2C_UNK SlgArmsBase_Phase3Pre();
+#endif
 
     if ((arg0->f4 & 0x40000000) || arg0->f4C == 4) return;
+#ifdef TARGET_PC
+    SlgArmsBase_Phase3Pre(arg0);
+#else
     SlgArmsBase_Phase3Pre();
+#endif
 }
 
 void SlgArmsAreaCorDiagram_Phase3Post(SlgArmsAreaCorDiagram *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsBase_Phase3Post(void *);
+#else
     M2C_UNK SlgArmsBase_Phase3Post();
+#endif
 
     if ((arg0->f4 & 0x40000000) || arg0->f4C == 4) return;
+#ifdef TARGET_PC
+    SlgArmsBase_Phase3Post(arg0);
+#else
     SlgArmsBase_Phase3Post();
+#endif
 }
 
 void SlgArmsAreaCorDiagram_Procedure(void) {
@@ -288,10 +350,18 @@ void SlgArmsAreaCorDiagram_SetUnit(SlgArmsAreaCorDiagram *arg0, SlgUnitView *arg
     }
 }
 
+#ifdef TARGET_PC
+/* `b SlgArmsAreaCorDiagram_SelectArea`: r3/r4 pass through */
+M2C_UNK SlgArmsAreaCorDiagram_SelectArea_thunk(SlgArmsAreaCorDiagram *arg0, s32 arg1) {
+    M2C_UNK SlgArmsAreaCorDiagram_SelectArea(SlgArmsAreaCorDiagram *, s32);
+    return SlgArmsAreaCorDiagram_SelectArea(arg0, arg1);
+}
+#else
 void SlgArmsAreaCorDiagram_SelectArea_thunk(void) {
     M2C_UNK SlgArmsAreaCorDiagram_SelectArea(SlgArmsAreaCorDiagram *, s32);
     ((M2C_UNK (*)(void))SlgArmsAreaCorDiagram_SelectArea)();
 }
+#endif
 
 void SlgArmsAreaCorDiagram_Close(SlgArmsAreaCorDiagram *arg0) {
 M2C_UNK IzMemCopy(void *, void *, s32);
@@ -405,7 +475,7 @@ for(offset=baseCount*4;baseCount<start+count+1;offset+=4,baseCount++){SlgArmsSpr
 if(self->f48==2){
 n3=start+count*2+1;k3=e->w[6];
 for(offset=n3*4;n3<e->w[7]+(1+e->w[3]+e->w[5]*2);offset+=4,n3++){SlgArmsSprite_AttachSpriteToBone(root,*(SlgArmsSprite **)((u8 *)self->f60+offset),ResolveNode48220(root,k3));k3+=0x1000000;}
-ids[0]=SwapId48220(0x43524144);ids[1]=SwapId48220(0x43524142);ids[2]=SwapId48220(0x43524145);ids[3]=SwapId48220(0x43524143);
+ids[0]=SwapId48220(SWV_FOURCC(0x43524144));ids[1]=SwapId48220(SWV_FOURCC(0x43524142));ids[2]=SwapId48220(SWV_FOURCC(0x43524145));ids[3]=SwapId48220(SWV_FOURCC(0x43524143));
 for(j=0,i=(s32)ids,end=e->w[7]+(1+e->w[3]+e->w[5]*2);end<(e->w[8]+e->w[7])+(1+e->w[3]+e->w[5]*2);end++,i+=4,j++){if((u32)j>=4)break;SlgArmsSprite_AttachSpriteToBone(root,self->f60[end],ResolveNode48220(root,*(u32*)i));}
 }
 switch(self->f48){

@@ -4,7 +4,11 @@
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T8008462C_temp_r3: object behind MrsFace_Phase2Pre:temp_r3 (inferred from its accesses, s51) */
@@ -150,7 +154,7 @@ void MrsFace_Release(MrsFace *arg0) {
 
     a = ((GnkTaskV *)arg0->fDC);
     if (a != NULL) {
-        delete a;
+        SWV_VDELETE(a);
         arg0->fDC = NULL;
     }
     b = ((GnkTaskV *)arg0->fE4);
@@ -290,6 +294,9 @@ void MrsFace_load(MrsFace *arg0) {
  MrsFace_entry *scan;
  s32 i,n;
  MrsFace_entry *table; MrsFace_entry *entry;
+#ifdef TARGET_PC
+ MrsFaceOwner800847F0 *vOwner; MrsFace_motion *motion;
+#endif
  switch(arg0->f58) {
  case 0:
  MrsFace_Release(arg0);
@@ -316,7 +323,11 @@ void MrsFace_load(MrsFace *arg0) {
  break;
  }
  }
+#ifdef TARGET_PC
+ vOwner = (MrsFaceOwner800847F0 *)arg0->fE0;
+#else
  MrsFaceOwner800847F0 *vOwner = (MrsFaceOwner800847F0 *)arg0->fE0;
+#endif
  if(vOwner->f4&0x4000)
  { arg0->fC8=arg0->fD0->f2; }
  n=arg0->fCC;
@@ -329,7 +340,11 @@ void MrsFace_load(MrsFace *arg0) {
  arg0->fC8=arg0->fD0->f2;
  arg0->f4|=0x2000;
  }
+#ifdef TARGET_PC
+ motion=&arg0->fD0[i];
+#else
  MrsFace_motion *motion=&arg0->fD0[i];
+#endif
  if(motion->f0==1) {
  arg0->fD4=motion->f4;
  arg0->fD6=motion->f6;

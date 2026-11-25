@@ -185,7 +185,7 @@ void *HyTexSurface_ctor(HyTexSurface *arg0, s32 arg1, s32 arg2) {
 
     HyBase_ctor(arg0, 0);
     arg0->f10 = HyTexSurface_vtbl;
-    arg0->f0 = 0x46535448;
+    arg0->f0 = SWV_FOURCC(0x46535448);
     arg0->f3C = 0;
     if (arg0->f4 & 0x40000000) {
         return arg0;
@@ -208,7 +208,7 @@ void *HyTexSurface_ctor(HyTexSurface *arg0, s32 arg1, s32 arg2) {
     }
     if (child->f4 & 0x40000000) {
         HyError(3, 0x24);
-        delete ((IzBaseV *)arg0->f3C);
+        SWV_VDELETE(((IzBaseV *)arg0->f3C));
         arg0->f3C = 0;
         arg0->f4 |= 0x40000000;
         return arg0;
@@ -230,7 +230,7 @@ S80370FD8 *resource;
 HyTexUnit *child;
 HyBase_ctor(arg0,0);
 arg0->f10=HyTexSurface_vtbl;
-arg0->f0=0x46535448;
+arg0->f0= SWV_FOURCC(0x46535448);
 arg0->f3C=0;
 if(arg0->f4&0x40000000)return arg0;
 resource=gHyTexSystem;
@@ -241,7 +241,7 @@ arg0->f3C= (s32)(child);
 if(!child){HyError(3,0x24);arg0->f4|=0x40000000;return arg0;}
 if(child->f4&0x40000000){
 HyError(3,0x24);
-delete ((IzBaseV *)arg0->f3C);
+SWV_VDELETE(((IzBaseV *)arg0->f3C));
 arg0->f3C=0;
 arg0->f4|=0x40000000;return arg0;
 }
@@ -263,7 +263,7 @@ void *HyTexSurface_ctor3(HyTexSurface *arg0, s32 arg1) {
 
     HyBase_ctor(arg0, 0);
     arg0->f10 = HyTexSurface_vtbl;
-    arg0->f0 = 0x46535448;
+    arg0->f0 = SWV_FOURCC(0x46535448);
     arg0->f3C = 0;
     if (arg0->f4 & 0x40000000) {
         return arg0;
@@ -286,7 +286,7 @@ void *HyTexSurface_ctor3(HyTexSurface *arg0, s32 arg1) {
     }
     if (obj->f4 & 0x40000000) {
         HyError(3, 0x24);
-        delete ((IzBaseV *)arg0->f3C);
+        SWV_VDELETE(((IzBaseV *)arg0->f3C));
         arg0->f3C = 0;
         arg0->f4 |= 0x40000000;
         return arg0;
@@ -308,7 +308,7 @@ void *HyTexSurface_dtor(HyTexSurface *arg0, s32 arg1) {
             count = ref->f38 - 1;
             ref->f38 = count;
             if (count <= 0) {
-                delete ((IzBaseV *)arg0->f3C);
+                SWV_VDELETE(((IzBaseV *)arg0->f3C));
             }
             arg0->f3C = 0;
         }
@@ -398,7 +398,7 @@ s32 HyTexSystem_GetUnitByIndex(S80370FD8 *arg0, s32 arg1) {
 }
 
 #pragma push
-static inline u32 SwapU32_80370FFC(u32 x) { return ((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000)); }
+static inline u32 SwapU32_80370FFC(u32 x) { return SWV_SWAP32(x, ((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000))); }
 static inline u32 SwapU32p_80370FFC(u32 *p) { return SwapU32_80370FFC(*p); }
 
 void *HyTexture_ctor(HyTexture *arg0,T_fn_80370FFC_arg1 *arg1,s32 arg2){
@@ -417,9 +417,9 @@ void *HyTexture_ctor(HyTexture *arg0,T_fn_80370FFC_arg1 *arg1,s32 arg2){
  arg0->f40=zero;arg0->f44=zero;
  if(arg0->f4&0x40000000)return arg0;
  magic=arg1->f0;
- if(magic!=IzFourCC(0x48544558)){HyError(3,0x1C);arg0->f4|=0x40000000;return arg0;}
+ if(magic!=IzFourCC(SWV_FOURCC(0x48544558))){HyError(3,0x1C);arg0->f4|=0x40000000;return arg0;}
  n=0;source.value=(u8*)arg1+SwapU32_80370FFC(arg1->f8);scan=(T_fn_80370FFC_arg1 *)source.value;remaining=SwapU32_80370FFC(arg1->f4);
- while(remaining>0 && (chunk=scan->f0,chunk==IzFourCC(0x48545346))){
+ while(remaining>0 && (chunk=scan->f0,chunk==IzFourCC(SWV_FOURCC(0x48545346)))){
  n++; headerSize=scan->f8; dataSize=scan->f4; remaining-=SwapU32_80370FFC(dataSize)+SwapU32_80370FFC(headerSize);
  scan=(T_fn_80370FFC_arg1 *)(u8*)(SwapU32p_80370FFC(&scan->f4)+(SwapU32p_80370FFC((u32*)(((u8 *)scan)+8))+(u32)scan));
  }
@@ -436,7 +436,7 @@ void *HyTexture_ctor(HyTexture *arg0,T_fn_80370FFC_arg1 *arg1,s32 arg2){
  if(!obj){HyError(3,0x21);arg0->f4|=0x40000000;return arg0;}
  if(obj->f4&0x40000000){
  HyError(3,0x24);
- delete (IzBaseV*)*p;
+ SWV_VDELETE((IzBaseV*)*p);
  *p=0;
  arg0->f4|=0x40000000;return arg0;
  }
@@ -500,7 +500,7 @@ void *HyTexture_ctor3(HyTexture *arg0,T_fn_8037158C_arg1 *arg1){
  *p=obj;
  if(!obj){HyError(3,0x21);arg0->f4|=0x40000000;return arg0;}
  if(obj->f4&0x40000000){
- HyError(3,0x24);delete (IzBaseV*)*p;*p=0;
+ HyError(3,0x24);SWV_VDELETE((IzBaseV*)*p);*p=0;
  arg0->f4|=0x40000000;return arg0;
  }
  obj->f38++;
@@ -524,7 +524,7 @@ void *HyTexture_dtor(HyTexture *arg0, s32 arg1) {
                     count = ((Vfn_803717DC_0 *)(*p))->f38 - 1;
                     ((Vfn_803717DC_0 *)(*p))->f38 = count;
                     if (count <= 0) {
-                        delete *p;
+                        SWV_VDELETE(*p);
                     }
                 }
                 p++;

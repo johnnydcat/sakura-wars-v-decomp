@@ -84,7 +84,11 @@ s32 SlgUnit_CreateThinker(void);
 
 s32 SlgUnit_CreateState(void);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 extern const s32 lbl_803BCA40[];
 
@@ -92,9 +96,15 @@ M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
 f32 GnuValue_GetFloat(s32);
 
+#ifdef TARGET_PC
+void *SlgUnitChar30001_ctor(SlgUnitChar30001 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+    extern void *SlgUnitChar30001_vtbl[];
+    M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 void *SlgUnitChar30001_ctor(SlgUnitChar30001 *arg0) {
     extern void *SlgUnitChar30001_vtbl[];
     M2C_UNK SlgUnit_ctor(void *a);
+#endif
     u32 SlgUnit_RemapResId(void *, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
     GnuMdlInfo *temp_r5;
@@ -103,7 +113,11 @@ void *SlgUnitChar30001_ctor(SlgUnitChar30001 *arg0) {
     GnuMdlInfo_entry *var_r3;
     T_fn_8012C060_p *p;
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through per asm */
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitChar30001_vtbl;
     arg0->f34 = &SlgUnitChar30001_vtbl[14];
     if (arg0->f21C == NULL) {
@@ -270,7 +284,11 @@ void SlgUnitChar30001_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitChar30001_dtor((SlgUnit *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitChar10009_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitChar10009_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitChar10009_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -279,6 +297,9 @@ void SlgUnitChar10009_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitChar10009_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitChar10009_ctor(void *arg0);

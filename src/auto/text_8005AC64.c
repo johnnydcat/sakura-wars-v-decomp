@@ -107,7 +107,7 @@ extern s32 gAbkWorkHeap;
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -133,7 +133,11 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -183,7 +187,7 @@ M2C_UNK AbkAction8_ctor(AbkAction8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3
     arg0_s = (T_fn_8005AC64_arg0 *)arg0;
     arg0_s->f4 = AbkAction8_vtbl;
     raw = **arg0->f2C;
-    if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
+    if (SWV_SWAP32(raw, (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) == 0) {
         arg0->f0 |= 0x40000000;
         return (M2C_UNK) arg0;
     }
@@ -201,7 +205,11 @@ M2C_UNK AbkAction8_ctor(AbkAction8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3
 
 void *AbkAction8_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -212,7 +220,11 @@ void *AbkAction8_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction8_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction8_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction8_ctor(AbkAction8 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -220,6 +232,9 @@ void AbkAction8_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction8_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction8_GetType(void) {
@@ -228,7 +243,11 @@ s32 AbkAction8_GetType(void) {
 
 void AbkAction8_CalcEnter(AbkAction8 *arg0) {
     f32 AbkAction_GetTime(void *, u32);
+#ifdef TARGET_PC
+    f64 fmod(f64, f64);
+#else
     f64 atan2(f32, f32);
+#endif
     
     Obj803E6CF8_f2C_f0 *p;
     Obj803E6CF8_f2C *q;
@@ -244,16 +263,16 @@ void AbkAction8_CalcEnter(AbkAction8 *arg0) {
     q = (void *)arg0->f2C;
     raw = q->f4;
     p = q->f0;
-    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    count = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     arg0->f70 = AbkAction_GetTime(arg0, count);
     sum = 0.0f;
     ok = 1;
     raw = p->f0;
-    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    count = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     for (i = 0; i < count; i++) {
         obj = ((T_8005AC64_9 *)((void **) p->f4)[i])->f4;
         u0 = obj->f24;
-        if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) {
+        if (SWV_SWAP32(u0, (((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF))) == 0) {
             ok = 0;
             break;
         }
@@ -263,7 +282,11 @@ void AbkAction8_CalcEnter(AbkAction8 *arg0) {
     }
     if (ok != 0) {
         if (!(arg0->f70 <= sum)) {
+#ifdef TARGET_PC
+            v0 = fmod(arg0->f70, sum);
+#else
             v0 = atan2(arg0->f70, sum);
+#endif
             arg0->f70 = v0 + sum;
         }
     }
@@ -275,7 +298,11 @@ typedef const Vec4_8003EB0C Arg8005B4CC;
 void AbkAction8_CalcUpdate(AbkAction8 *arg0,s32 arg1,f32 dt) {
 s32 AbkAction8_LoadKey(AbkAction8 *, f32);
 f32 AbkCalcEase(void *,s32,s32,f32,f32,f32);
+#ifdef TARGET_PC
+void IzVec_Lerp(void *, const void *, const void *, f32);
+#else
 M2C_UNK IzVec_Lerp();
+#endif
 void fn_8005B3FC(AbkAction8 *, T_fn_8005B3FC_arg1 *, M2C_UNK *, T_fn_8005B3FC_arg3 *);
 void fn_8005B4CC(AbkAction8 *, Vec4_8003EB0C *, s32, Arg8005B4CC *);
 
@@ -302,7 +329,11 @@ arg0->f70-=arg0->f6C;
 raw=**(u32**)(void*)arg0->f2C;
 if(arg0->f64==ABDA_SWAP32(raw)-1) arg0->f64=0;
 else arg0->f64++;
+#ifdef TARGET_PC
+changed|=((s32 (*)(void *, f32))AbkAction8_LoadKey)(arg0, 0.0f); /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
 changed|=((s32 (*)(void *))AbkAction8_LoadKey)(arg0);
+#endif
 if(initial==arg0->f64 && !changed) {
 arg0->f0|=0x40000000;
 return;
@@ -325,8 +356,16 @@ mode=arg0->f68->f18;
 v2=rawf; index=__lwbrx(&v2,0); u2=index; t2=*(f32*)&u2;
 v1=rawf; u1=__lwbrx(&v1,0); t1=*(f32*)&u1;
 raw=arg0->f68->fC;
+#ifdef TARGET_PC
+{ f32 t_pc=AbkCalcEase(arg0,ABDA_SWAP32(raw),ABDA_SWAP32(mode),t1-arg0->f6C,t2,t3); /* PC: f1 = ease result is IzVec_Lerp t per asm */
+#else
 AbkCalcEase(arg0,ABDA_SWAP32(raw),ABDA_SWAP32(mode),t1-arg0->f6C,t2,t3);
+#endif
+#ifdef TARGET_PC
+IzVec_Lerp(&arg0->f30,&a,&b,t_pc); }
+#else
 IzVec_Lerp(&arg0->f30,&a,&b);
+#endif
 }
 }
 
@@ -349,7 +388,7 @@ void AbkAction8_CalcPost(AbkAction8 *arg0, s32 arg1) {
         return;
     }
     raw = arg0->f68->f1C;
-    if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
+    if (SWV_SWAP32(raw, (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) == 0) {
         IzMtx_CopyTranslate(arg1, arg1, (s32)&arg0->f30);
     } else {
         IzMtx_SetTrans(arg1, &arg0->f30);
@@ -417,7 +456,11 @@ void AbkAction8_OnMessage(AbkAction8 *arg0, s32 arg1, s32 arg2) {
         arg0->f54 = arg0->f34;
         arg0->f58 = arg0->f38;
         arg0->f5C = arg0->f3C;
+#ifdef TARGET_PC
+        ((void (*)(void *, f32))AbkAction8_LoadKey)(arg0, 0.0f); /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
         ((void (*)(void *))AbkAction8_LoadKey)(arg0);
+#endif
         return;
     case 1:
         if (arg2 < 0) {
@@ -432,7 +475,11 @@ void AbkAction8_OnMessage(AbkAction8 *arg0, s32 arg1, s32 arg2) {
         arg0->f54 = arg0->f34;
         arg0->f58 = arg0->f38;
         arg0->f5C = arg0->f3C;
+#ifdef TARGET_PC
+        ((void (*)(void *, f32))AbkAction8_LoadKey)(arg0, 0.0f); /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
         ((void (*)(void *))AbkAction8_LoadKey)(arg0);
+#endif
         return;
     }
 }

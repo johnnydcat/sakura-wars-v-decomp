@@ -41,7 +41,12 @@ extern s32 gAbkWorkHeap;
 
 struct DelObjE0 {
     u8 pad[0xE0];
+#ifdef TARGET_PC
+    void *swv_vt_DelObjE0; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObjE0, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObjE0();
+#endif
 };
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
@@ -185,7 +190,7 @@ void *Obj803E70E0_dtor(Obj803E70E0 *arg0,s32 arg1){
  zero=0;
  for(i=0;i<arg0->f0;i++){
  if(((DelObjE0 **)arg0->f4)[i]){
- delete ((DelObjE0 **)arg0->f4)[i];
+ SWV_VDELETE(((DelObjE0 **)arg0->f4)[i]);
  ((s32 *)arg0->f4)[i]=zero;
  }
  }

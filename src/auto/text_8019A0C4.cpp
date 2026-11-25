@@ -43,13 +43,25 @@ struct ObjBase {
 };
 
 struct DelObj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj();
+#endif
 };
 
 struct UpdateObj {
+#ifdef TARGET_PC
+    void *swv_vt_UpdateObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_UpdateObj, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_UpdateObj, 0xC, void (*)(void *))((void *)this); }
+    void v02(s32 a0) { return SWV_VFN(swv_vt_UpdateObj, 0x10, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01();
     virtual void v02(s32 arg);
+#endif
 };
 
 void SlgUnitStateBase_Phase3Pre(s32);
@@ -113,9 +125,15 @@ void SlgUnitStateYell_Phase3Pre(void *arg0) {
  if (arg0) return;
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateYell_dtor_thunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgUnitStateYell_dtor(s32, s32);
+    SlgUnitStateYell_dtor(arg0 - offsetof(SlgUnitStateYell, f34), arg1); /* PC: r4 passed through */
+#else
 void SlgUnitStateYell_dtor_thunk(s32 arg0) {
     M2C_UNK SlgUnitStateYell_dtor(s32);
     SlgUnitStateYell_dtor(arg0 - offsetof(SlgUnitStateYell, f34));
+#endif
 }
 
 extern void SlgMsgNode_OnMessage();
@@ -304,7 +322,7 @@ void SlgEnvCtrl_Kill(SlgEnvCtrl *arg0) {
 
     owned = (DelObj *)arg0->f64;
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->f64 = (s32)NULL;
     }
     child = (Obj80406E20V *)arg0->f50;

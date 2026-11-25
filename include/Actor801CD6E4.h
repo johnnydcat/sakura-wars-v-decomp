@@ -8,12 +8,25 @@
 #pragma cplusplus on
 struct Base801CD6E4 {
     u8 pad00[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_Base801CD6E4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_Base801CD6E4, 0x8, void (*)(void *))((void *)this); }
+#else
     virtual void v00();
+#endif
     u8 pad14[0x98 - 0x14];
     u8 f98[0xF0];  /* cleared by SlgUnitInfo_ctor */
     u8 f188[0xF0]; /* cleared by SlgUnitInfo_ctor */
     u8 pad278[0x7AC - 0x278];
+#ifdef TARGET_PC
+    /* ldscript.tpl: __ct__12Base801CD6E4Fv = SlgHsl_ctor (stores SlgHsl's vtable; the derived constructor stores its own) */
+    Base801CD6E4() {
+        void *swv_SlgHsl_ctor(void *) SWV_CSYM("SlgHsl_ctor");
+        swv_SlgHsl_ctor(this);
+    }
+#else
     Base801CD6E4();
+#endif
 };
 struct Pair801CD6E4 {
     s32 a;

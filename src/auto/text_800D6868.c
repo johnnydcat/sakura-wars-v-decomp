@@ -717,7 +717,11 @@ void SysMemcardCheck_StateDataCreateCheck(S800D74F0 *arg0) {
     M2C_UNK GnkSequenceLockHold();
     M2C_UNK GnkHbmDisable(M2C_UNK);
     s32 GnkGetBufferHeap();
+#ifdef TARGET_PC
+    void SysSaveLoadManager_McSave(s32);
+#else
     void SysSaveLoadManager_McSave();
+#endif
     s32 SysSaveLoadManager_IsBusy(void);
     M2C_UNK GnkSequenceUnlock();
     M2C_UNK GnkHbmEnable();
@@ -738,8 +742,12 @@ void SysMemcardCheck_StateDataCreateCheck(S800D74F0 *arg0) {
         break;
     case 2:
         if (SysMemCardIsBusy() == 0) {
+#ifdef TARGET_PC
+            SysSaveLoadManager_McSave(GnkGetBufferHeap());
+#else
             GnkGetBufferHeap();
             SysSaveLoadManager_McSave();
+#endif
             arg0->f6C++;
         }
         break;

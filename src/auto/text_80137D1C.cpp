@@ -155,7 +155,11 @@ M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 extern const s32 lbl_803BCA40[];
 
@@ -167,9 +171,15 @@ f32 GnuValue_GetFloat(s32);
 
 /* T_fn_80137D1C_arg0: what arg0 of SlgUnitHell_ctor points to */
 typedef struct T_fn_80137D1C_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_80137D1C_arg0;
+#ifdef TARGET_PC
+void *SlgUnitHell_ctor(T_fn_80137D1C_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
 void *SlgUnitHell_ctor(T_fn_80137D1C_arg0 *arg0) {
     M2C_UNK SlgUnit_ctor(void *a);
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitHell_vtbl);
     arg0->f34 = &SlgUnitHell_vtbl[0xE];
     return arg0;
@@ -306,12 +316,21 @@ arg0->f38_f+=delta;
 #pragma pop
 
 s32 SlgUnitHellThinker_GetThinkCost(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s16 SlgThinkCtrl_GetThinkCost(void *, s32);
+
+    if (arg1 == 0xA) {
+        return 0;
+    }
+    return SlgThinkCtrl_GetThinkCost((void *)arg0, arg1); /* tail call, r3/r4 unchanged */
+#else
     M2C_UNK SlgThinkCtrl_GetThinkCost();
 
     if (arg1 == 0xA) {
         return 0;
     }
     return SlgThinkCtrl_GetThinkCost();
+#endif
 }
 
 s32 SlgUnitHellThinker_IsThinkEnabled(s32 arg0, s32 arg1) {
@@ -390,7 +409,11 @@ void SlgUnitHellThinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitHellThinker_dtor((SlgUnitHellThinker *)(arg0 - offsetof(SlgUnitHellThinker, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitKodoku_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitKodoku_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitKodoku_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -399,6 +422,9 @@ void SlgUnitKodoku_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitKodoku_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitKodoku_ctor(void *arg0);

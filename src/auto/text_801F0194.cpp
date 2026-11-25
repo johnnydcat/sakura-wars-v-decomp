@@ -84,9 +84,15 @@ extern void *AmvPuppetFiles[10];
 extern void *AmvFile_vtbl[14];
 
 void *AmvFile_ctor(AmvFile *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, s32);
+
+    GnkTask_ctor2(arg0, arg1); /* PC: r3 = arg0, r4 = arg1 (parent) per asm */
+#else
     M2C_UNK GnkTask_ctor2();
 
     GnkTask_ctor2();
+#endif
     arg0->f10 = AmvFile_vtbl;
     arg0->f0 = 0x4C464D41;
     arg0->f34 = arg1;

@@ -53,14 +53,18 @@ struct T_80032E5C_8 { T_80032E5C_8_MEMBERS };
 extern void *AbkAction501_vtbl[16];
 extern void *AbkAction618_vtbl[16];
 
+#ifdef TARGET_PC
+s32 IzFtoU(f64);  /* PC: IzFtoU is u32(f64) (b __cvt_fp2unsigned); only f1 is an argument */
+#else
 s32 IzFtoU(void *, void *, f64);
+#endif
 
     M2C_UNK IzMtx_Copy(u32, u32);
 
 extern s32 gAbkWorkHeap;
 
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 static inline void VBase4_v13(Obj803E5180V *obj) { obj->m80021C54(); }
 
@@ -166,7 +170,11 @@ void *AbkAction501_dtor(AbkAction501 *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction501_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction501_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction501_ctor(AbkAction501 *, void *, M2C_UNK, M2C_UNK);
     AbkAction501 *ptr;
 
@@ -174,6 +182,9 @@ void AbkAction501_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction501_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction501_GetType(void) {
@@ -206,7 +217,11 @@ void AbkAction501_CalcEnter(AbkAction501 *arg0) {
  arg0->f0 |= 0x10000000;
 }
 
+#ifdef TARGET_PC
+void AbkAction501_CalcUpdate(AbkAction501 *arg0, s32 swv_r4, f32 farg1) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction501_CalcUpdate(AbkAction501 *arg0, f32 farg1) {
+#endif
     void AbkAction501_SetFrame(AbkAction501 *);
     void AbkAction501_SetMorphFrame(AbkAction501 *);
     void fn_80033738(AbkAction501 *);
@@ -357,14 +372,18 @@ void fn_8003362C(AbkAction501 *arg0) {
     s32 off;
 
     raw = arg0->f2C->f8;
-    kind = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    kind = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     switch (kind) {
     case 0: {
         s32 v;
         obj = arg0->f28;
         off = obj->f56;
+#ifdef TARGET_PC
+        v = IzFtoU(AbkAction_GetLocalTime(arg0)); /* PC: f1 = the local time */
+#else
         AbkAction_GetLocalTime(arg0);
         v = ((s32 (*)(void))IzFtoU)();
+#endif
         arg0->f30 = AbkGetRandomByte(v + off) % arg0->f34;
         break;
     }
@@ -373,7 +392,11 @@ void fn_8003362C(AbkAction501 *arg0) {
         other = arg0->f24;
         obj = arg0->f28;
         off = obj->f56;
+#ifdef TARGET_PC
+        v = IzFtoU(other->f30);  /* PC: IzFtoU is u32(f64) (b __cvt_fp2unsigned); only f1 is an argument */
+#else
         v = IzFtoU(obj, other, other->f30);
+#endif
         arg0->f30 = AbkGetRandomByte(v + off) % arg0->f34;
         break;
     }
@@ -390,7 +413,11 @@ void AbkAction501_SetFrame(AbkAction501 *arg0) {
     T_Obj803E59E0_28 *temp_r4;
 
     temp_r4 = arg0->f28;
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, f32))HyObject_SetFrame)(temp_r4->f20, arg0->f40); /* r4 is stale; callee takes (obj, f1) */
+#else
     HyObject_SetFrame(temp_r4->f20, temp_r4, arg0->f40);
+#endif
 }
 
 void AbkAction501_SetMorphFrame(AbkAction501 *arg0);
@@ -400,7 +427,11 @@ void AbkAction501_SetMorphFrame(AbkAction501 *arg0) {
     T_Obj803E59E0_28 *temp_r4;
 
     temp_r4 = arg0->f28;
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, f32))HyObject_SetMorphFrame)(temp_r4->f20, arg0->f40); /* r4 is stale; callee takes (obj, f1) */
+#else
     HyObject_SetMorphFrame(temp_r4->f20, temp_r4, arg0->f40);
+#endif
 }
 
 void fn_80033728(s32 *arg0);
@@ -564,7 +595,7 @@ void fn_80033C74(AbkAction501 *arg0) {
         arg0->f0 &= ~2;
     }
     raw = arg0->f2C->fC;
-    swapped = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
+    swapped = SWV_SWAP32(raw, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     if (swapped != 0) {
         if (((volatile AbkAction501 *)arg0)->f0 & 1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             arg0->f54 = 0.0f;
@@ -630,7 +661,11 @@ void *AbkAction618_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction618_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction618_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction618_ctor(AbkAction618 *, void *, M2C_UNK, M2C_UNK);
     AbkAction618 *ptr;
 
@@ -638,6 +673,9 @@ void AbkAction618_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction618_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction618_GetType(void) {
@@ -661,14 +699,14 @@ void AbkAction618_CalcPost(AbkAction618 *arg0) {
 
     if (!(arg0->f0 & 1)) {
         temp_r5 = arg0->f2C->fC;
-        temp_f1 = AbkAction_GetTime(arg0, (((u32)temp_r5 >> 24) | (((u32)temp_r5 >> 8) & 0xFF00)) | (((u32)temp_r5 << 24) | (((u32)temp_r5 << 8) & 0xFF0000)));
+        temp_f1 = AbkAction_GetTime(arg0, SWV_SWAP32((u32)temp_r5, (((u32)temp_r5 >> 24) | (((u32)temp_r5 >> 8) & 0xFF00)) | (((u32)temp_r5 << 24) | (((u32)temp_r5 << 8) & 0xFF0000))));
         temp_r5 = (T_fn_80033F1C_temp_r5 *)arg0->f2C;
         sp8 = temp_r5->f0;
         spC = __lwbrx(&sp8, 0);
         if (!(temp_f1 < *(f32 *) &spC)) {
             temp_r6 = temp_r5->f10;
             var_r3 = 0;
-            temp_r0 = (s32) (((temp_r6 >> 24) | ((temp_r6 >> 8) & 0xFF00)) | ((temp_r6 << 24) | ((temp_r6 << 8) & 0xFF0000)));
+            temp_r0 = (s32) SWV_SWAP32(temp_r6, (((temp_r6 >> 24) | ((temp_r6 >> 8) & 0xFF00)) | ((temp_r6 << 24) | ((temp_r6 << 8) & 0xFF0000))));
             if (temp_r0 == 0) {
                 var_r3 = arg0->f28->f20;
             } else if (temp_r0 == 1) {
@@ -679,8 +717,8 @@ void AbkAction618_CalcPost(AbkAction618 *arg0) {
             if (var_r3 != 0) {
                 temp_r7 = temp_r5->f4;
                 temp_r8 = temp_r5->f8;
-                temp_s4 = ((temp_r7 >> 24) | ((temp_r7 >> 8) & 0xFF00)) | ((temp_r7 << 24) | ((temp_r7 << 8) & 0xFF0000));
-                temp_s8 = ((temp_r8 >> 24) | ((temp_r8 >> 8) & 0xFF00)) | ((temp_r8 << 24) | ((temp_r8 << 8) & 0xFF0000));
+                temp_s4 = SWV_SWAP32(temp_r7, ((temp_r7 >> 24) | ((temp_r7 >> 8) & 0xFF00)) | ((temp_r7 << 24) | ((temp_r7 << 8) & 0xFF0000)));
+                temp_s8 = SWV_SWAP32(temp_r8, ((temp_r8 >> 24) | ((temp_r8 >> 8) & 0xFF00)) | ((temp_r8 << 24) | ((temp_r8 << 8) & 0xFF0000)));
                 HyObject_SetNodeFlag(var_r3, temp_s4, temp_s8);
                 arg0->f0 |= 1;
             }

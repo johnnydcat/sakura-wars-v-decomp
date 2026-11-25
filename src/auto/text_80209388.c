@@ -476,7 +476,7 @@ if(obj) {s32 count=obj->f8-1; obj->f8=count;if(count==0)IzFree(obj,0);}
 }
 static inline void VariantClear09AF4(Variant *v) {
 M2C_UNK IzFree(void *,M2C_UNK);
-S_ReleaseObject09AF4_80209388 *obj=v->obj;
+S_ReleaseObject09AF4_80209388 *obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) v->obj;
 v->value.i=0;v->type=0;
 if(obj && --obj->f8==0)IzFree(obj,0);
 v->obj=0;
@@ -510,9 +510,16 @@ static inline const char *VariantStr80209388(S_VariantStr80209388_80209388 *self
 #include "cpp/GnkTask.hpp"
 typedef struct StrPool_803C962C { char s0[23]; char s17[10]; char s21[1]; char s22[26]; } StrPool_803C962C;
 struct VInit {
+#ifdef TARGET_PC
+    void *swv_vt_VInit; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_VInit, 0x8, void (*)(void *))((void *)this); }
+    void init() { return SWV_VFN(swv_vt_VInit, 0xC, void (*)(void *))((void *)this); }
+    void uninit() { return SWV_VFN(swv_vt_VInit, 0x10, void (*)(void *))((void *)this); }
+#else
     virtual void v0();
     virtual void init();
     virtual void uninit();
+#endif
 };
 extern "C" void *GnkTask_New(s32);
 extern "C" s32 ScrSystem_Get(void);
@@ -591,12 +598,12 @@ void AdvScrInst_Print(S_VariantStr80209388_80209388 *arg0) {
             info.value = VariantInt((Variant *)&arg0->f28);
             info.a = arg0->f1C;
             info.b = arg0->f20;
-            s2C = NewString8020E2E4(&s2C, VariantStr80209388(arg0));
+            s2C = PC_CAST(S_ReleaseObject09AF4_80209388 *) NewString8020E2E4(&s2C, VariantStr80209388(arg0));
             x = MrsMesHasFlagTag(&s2C);
             ReleaseObject09AF4(s2C);
             if (x != 0) {
                 info.a = 0;
-                s28 = NewString8020E2E4(&s28, VariantStr80209388(arg0));
+                s28 = PC_CAST(S_ReleaseObject09AF4_80209388 *) NewString8020E2E4(&s28, VariantStr80209388(arg0));
                 MrsMesExpandTextPlain(&s24, &s28, arg0->f294);
                 info.b = MrsMesLog_AddString(t, s24 != NULL ? (char *)s24->fC : (char *)gIzEmptyString);
                 ReleaseObject09AF4(s24);
@@ -604,7 +611,7 @@ void AdvScrInst_Print(S_VariantStr80209388_80209388 *arg0) {
             }
             AdvLogWin_AddLog(r, &info);
         }
-        s20 = NewString8020E2E4(&s20, VariantStr80209388(arg0));
+        s20 = PC_CAST(S_ReleaseObject09AF4_80209388 *) NewString8020E2E4(&s20, VariantStr80209388(arg0));
         MrsMesExpandText(&s30, &s20, arg0->f294);
         ReleaseObject09AF4(s20);
         {
@@ -646,7 +653,7 @@ void AdvScrInst_Print(S_VariantStr80209388_80209388 *arg0) {
                 w.type = 0;
                 arg0->f2BC |= 0x80;
                 ScrValue_Assign((s32)&arg0->f29C, &w);
-                if (&w.obj != 0) {obj = w.obj; if (obj) {count = obj->f8 - 1; obj->f8 = count; if (!count) IzFree(obj, 0);}}
+                if (&w.obj != 0) {obj = PC_CAST(S80209388_obj *) w.obj; if (obj) {count = obj->f8 - 1; obj->f8 = count; if (!count) IzFree(obj, 0);}}
                 ReleaseObject09AF4(s30);
                 break;
             }
@@ -661,7 +668,7 @@ void AdvScrInst_Print(S_VariantStr80209388_80209388 *arg0) {
             v.type = 0;
             arg0->f2BC |= 0x80;
             ScrValue_Assign((s32)&arg0->f29C, &v);
-            if (&v.obj != 0) {obj = v.obj; if (obj) {count = obj->f8 - 1; obj->f8 = count; if (!count) IzFree(obj, 0);}}
+            if (&v.obj != 0) {obj = PC_CAST(S80209388_obj *) v.obj; if (obj) {count = obj->f8 - 1; obj->f8 = count; if (!count) IzFree(obj, 0);}}
         }
         break;
     }
@@ -703,13 +710,13 @@ void AdvScrInst_Face(S80209AF4 *arg0)
   S80209AF4_p *p = (S80209AF4_p *)MrsGetUnit(0x1002);
   S80209AF4_manager *manager;
   q = MrsGetUnit(0x1000);
-  manager = ((p->f98))->f38;
+  manager = PC_CAST(S80209AF4_manager *) ((p->f98))->f38;
   switch (arg0->f2C0)
   {
     case 0:
       if ((arg0->f10) < 4)
     {
-      obj = arg0->f50.obj;
+      obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) arg0->f50.obj;
       arg0->f50.value.i = 0;
       arg0->f50.type = 0;
       if (obj)
@@ -725,7 +732,7 @@ void AdvScrInst_Face(S80209AF4 *arg0)
     }
       if ((arg0->f10) < 5)
     {
-      obj = arg0->f64.obj;
+      obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) arg0->f64.obj;
       arg0->f64.value.i = 0;
       arg0->f64.type = 0;
       if (obj)
@@ -774,7 +781,7 @@ void AdvScrInst_Face(S80209AF4 *arg0)
       ScrValue_Assign((s32)&arg0->f29C, &v);
       if ((&v.obj) != 0)
       {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj)
         {
           count = (obj->f8) - 1;
@@ -819,7 +826,7 @@ void AdvScrInst_Face(S80209AF4 *arg0)
         ScrValue_Assign((s32)&arg0->f29C, &w);
         if ((&w.obj) != 0)
         {
-          obj = w.obj;
+          obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) w.obj;
           if (obj)
           {
             count = (obj->f8) - 1;
@@ -861,7 +868,7 @@ void AdvScrInst_FaceOff(S80209FC4 *arg0) {
             arg0->f2BC |= 0x80;
             ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
-                obj = v.obj;
+                obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
@@ -878,7 +885,11 @@ void AdvScrInst_FaceOff(S80209FC4 *arg0) {
 void AdvScrInst_Meswin(S8020B724 *arg0) {
 s32 MrsGetUnit(s32);
 M2C_UNK MrsUnit_PostCommand2(s32,s32,s32*,s32*);
+#ifdef TARGET_PC
+void ScrReadFlag(Variant *, s32, s32);
+#else
 Variant ScrReadFlag(s32,s32);
+#endif
 
 Variant a,t,b;
 s32 n;
@@ -892,8 +903,12 @@ case 0:
 if(arg0->f24==0) x=arg0->f14;
 else if(arg0->f24==1) x=(s32)arg0->f14_1;
 else x=0;
-if(x!=0) {a.obj=0;a.value.i=0;a.type=0; arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&a);if(&a.obj!=NULL) { obj=a.obj; if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}return;}
+if(x!=0) {a.obj=0;a.value.i=0;a.type=0; arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&a);if(&a.obj!=NULL) { obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) a.obj; if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}return;}
+#ifdef TARGET_PC
+ScrReadFlag(&t, 2,1); /* PC: ScrReadFlag(out, ...) writes the result through r3 */
+#else
 t=ScrReadFlag(2,1);
+#endif
 if(arg0->f24==0) x=arg0->f14;
 else if(arg0->f24==1) x=(s32)arg0->f14_1;
 else x=0;
@@ -902,11 +917,11 @@ else if(t.type==1) value=t.value.f;
 else value=0.0f;
 f=value;n=x;
 MrsUnit_PostCommand2((s32)p,0x10001001,&n,(s32*)&f);
-if(&t.obj!=NULL) { obj=t.obj; if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
+if(&t.obj!=NULL) { obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) t.obj; if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 arg0->f2C0++;
 return;
 case 1:
-if(!(p->f4&0x80000000)) {b.obj=0;b.value.i=0;b.type=0; arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&b);if(&b.obj!=NULL) { obj=b.obj; if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}}
+if(!(p->f4&0x80000000)) {b.obj=0;b.value.i=0;b.type=0; arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&b);if(&b.obj!=NULL) { obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) b.obj; if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}}
 break;
 }
 }
@@ -937,7 +952,7 @@ void AdvScrInst_LipChara(S8020B724 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -973,13 +988,13 @@ void AdvScrInst_Voice(S8020A370 *arg0) {
  a.obj=NULL;a.value.i=0;a.type=0;
  arg0->f2BC|=0x80;
  ScrValue_Assign((s32)&arg0->f29C,&a);
- if(&a.obj!=NULL){obj=a.obj;if(obj!=NULL){ref=obj->f8-1;obj->f8=ref;if(ref==0)IzFree(obj,0);}}
+ if(&a.obj!=NULL){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) a.obj;if(obj!=NULL){ref=obj->f8-1;obj->f8=ref;if(ref==0)IzFree(obj,0);}}
  break;
  }
  if(arg0->f10>=3)AdvMessage_SetLipChara((s32)handle,VariantInt(&arg0->f3C));
  t=VariantInt(&arg0->f14);
  if(arg0->f28.type!=2)str=lbl_8056ED60;
- else {o=arg0->f28.obj;if(o)str=o->fC;else str=gIzEmptyString;}
+ else {o=PC_CAST(S_ReleaseObject09AF4_80209388 *) arg0->f28.obj;if(o)str=o->fC;else str=gIzEmptyString;}
  name=str;w=0;z=t;
  MrsUnit_PostCommand3((s32)handle,0x10001003,&z,&w,(s32*)&name);
  arg0->f2C0++;
@@ -988,21 +1003,37 @@ void AdvScrInst_Voice(S8020A370 *arg0) {
  b.obj=NULL;b.value.i=0;b.type=0;
  arg0->f2BC|=0x80;
  ScrValue_Assign((s32)&arg0->f29C,&b);
- if(&b.obj!=NULL){obj=b.obj;if(obj!=NULL){ref=obj->f8-1;obj->f8=ref;if(ref==0)IzFree(obj,0);}}
+ if(&b.obj!=NULL){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) b.obj;if(obj!=NULL){ref=obj->f8-1;obj->f8=ref;if(ref==0)IzFree(obj,0);}}
  }break;
  }
 }
 
 void AdvScrInst_Lips(s32 arg0) {
+#ifdef TARGET_PC
+    void AdvScrInst_ExecLips(S8020B724 *, s32);
+#else
     void AdvScrInst_ExecLips(s32, s32);
+#endif
 
+#ifdef TARGET_PC
+    AdvScrInst_ExecLips((S8020B724 *)arg0, 0);
+#else
     AdvScrInst_ExecLips(arg0, 0);
+#endif
 }
 
 void AdvScrInst_OnlyLips(s32 arg0) {
+#ifdef TARGET_PC
+    void AdvScrInst_ExecLips(S8020B724 *, s32);
+#else
     void AdvScrInst_ExecLips();
+#endif
 
+#ifdef TARGET_PC
+    AdvScrInst_ExecLips((S8020B724 *)arg0, 1);
+#else
     AdvScrInst_ExecLips(arg0, 1);
+#endif
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
@@ -1013,7 +1044,11 @@ M2C_UNK MrsUnit_PostCommand2(s32,s32,s32*,s32*);
 M2C_UNK MrsUnit_PostCommand4(s32,s32,s32*,s32*,s32*,s32*);
 M2C_UNK MrsUnit_PostCommand6(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*);
 M2C_UNK MrsUnit_PostCommand8(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*,s32*,s32*);
+#ifdef TARGET_PC
+void ScrReadFlag(Variant *, s32, s32);
+#else
 Variant ScrReadFlag(s32,s32);
+#endif
 
 extern u32 lbl_8056ED60[2];
 extern void *gIzEmptyString;
@@ -1046,11 +1081,15 @@ switch(arg0->f2C0){
 case 0:MrsUnit_PostCommand0((s32)r,1);arg0->f2C0++;
 case 1:if(r->f4&0x80000000)break;arg0->f2C0++;
 case 2:if(arg0->f294->f650->f1C>0)break;arg0->f2C0++;
+#ifdef TARGET_PC
+case 3:ScrReadFlag(&t, 2,1);
+#else
 case 3:t=ScrReadFlag(2,1);
+#endif
 if(t.type==0)converted=(f32)t.value.i;else if(t.type==1)converted=t.value.f;else converted=0.0f;
 f=converted;
 n=1;MrsUnit_PostCommand2((s32)q,0x10001001,&n,(s32*)&f);
-if(&t.obj!=NULL){obj=t.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+if(&t.obj!=NULL){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) t.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 q->f4|=0x8000;arg0->f2C0++;
 case 4:if(q->f4&0x80000000)break;
 ok=0;if(q->f4&0x40){if(q->f94*q->f98>=1.0f)ok=1;}if(!ok)break;
@@ -1069,7 +1108,7 @@ case 6:if(r->f4&0x80000000)break;
 value=r->f80;
 MrsUnit_PostCommand0(p,0x10021003);q->f4&=~0x8000;
 MrsUnit_PostCommand0((s32)r,2);
-b.obj=0;b.value.i=value;b.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&b);if(&b.obj!=NULL){obj=b.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+b.obj=0;b.value.i=value;b.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&b);if(&b.obj!=NULL){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) b.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 }
 #pragma opt_common_subs reset
@@ -1080,7 +1119,11 @@ void AdvScrInst_ALips(S8020AC54 *arg0) {
     M2C_UNK MrsUnit_PostCommand2(s32, s32, s32 *, s32 *);
     M2C_UNK MrsUnit_PostCommand5(s32, s32, f32 *, s32 *, s32 *, s32 *, s32 *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
+#ifdef TARGET_PC
+    void ScrReadFlag(Variant *, s32, s32);
+#else
     Variant ScrReadFlag(s32, s32);
+#endif
     M2C_UNK AdvAnalogLips_SetTexts(s32, void *, void *, void *, void *, void *, void *);
     M2C_UNK AdvAnalogLips_ResetParam(s32);
     M2C_UNK IzFree(void *, M2C_UNK);
@@ -1124,7 +1167,11 @@ void AdvScrInst_ALips(S8020AC54 *arg0) {
         }
         arg0->f2C0 += 1;
     case 3:
+#ifdef TARGET_PC
+        ScrReadFlag(&t, 2, 1);
+#else
         t = ScrReadFlag(2, 1);
+#endif
         if (t.type == 0) x = (f32)t.value.i;
         else if (t.type == 1) x = t.value.f;
         else x = 0.0f;
@@ -1132,7 +1179,7 @@ void AdvScrInst_ALips(S8020AC54 *arg0) {
         n = 1;
         MrsUnit_PostCommand2((s32)q, 0x10001001, &n, (s32 *)&f);
         if (&t.obj != NULL) {
-            obj = t.obj;
+            obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) t.obj;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -1189,7 +1236,7 @@ void AdvScrInst_ALips(S8020AC54 *arg0) {
             arg0->f2BC |= 0x80;
             ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
-                obj = v.obj;
+                obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
@@ -1207,7 +1254,11 @@ void AdvScrInst_ALips2(S8020B080 *arg0) {
     M2C_UNK MrsUnit_PostCommand2(s32, s32, s32 *, s32 *);
     M2C_UNK MrsUnit_PostCommand5(s32, s32, f32 *, s32 *, s32 *, s32 *, s32 *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
+#ifdef TARGET_PC
+    void ScrReadFlag(Variant *, s32, s32);
+#else
     Variant ScrReadFlag(s32, s32);
+#endif
     M2C_UNK AdvAnalogLips_SetTexts(s32, void *, void *, void *, void *, void *, void *);
     M2C_UNK AdvAnalogLips_ResetParam(s32);
     M2C_UNK IzFree(void *, M2C_UNK);
@@ -1251,7 +1302,11 @@ void AdvScrInst_ALips2(S8020B080 *arg0) {
         }
         arg0->f2C0 += 1;
     case 3:
+#ifdef TARGET_PC
+        ScrReadFlag(&t, 2, 1);
+#else
         t = ScrReadFlag(2, 1);
+#endif
         if (t.type == 0) x = (f32)t.value.i;
         else if (t.type == 1) x = t.value.f;
         else x = 0.0f;
@@ -1259,7 +1314,7 @@ void AdvScrInst_ALips2(S8020B080 *arg0) {
         n = 1;
         MrsUnit_PostCommand2((s32)q, 0x10001001, &n, (s32 *)&f);
         if (&t.obj != NULL) {
-            obj = t.obj;
+            obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) t.obj;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -1324,7 +1379,7 @@ AdvAnalogLips_SetTexts((s32)p, arg0->f294, str, str2, str3, str4, str5);
             arg0->f2BC |= 0x80;
             ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
-                obj = v.obj;
+                obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
@@ -1369,7 +1424,7 @@ void AdvScrInst_ALipsParam(S8020B54C *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -1417,7 +1472,7 @@ void AdvScrInst_ALipsScroll(S8020B724 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -1434,7 +1489,11 @@ M2C_UNK MrsUnit_PostCommand0(s32,s32);
 M2C_UNK MrsUnit_PostCommand2(s32,s32,s32*,s32*);
 M2C_UNK MrsUnit_PostCommand3(s32,s32,s32*,s32*,s32*);
 M2C_UNK MrsUnit_PostCommand4(s32,s32,s32*,s32*,s32*,s32*);
+#ifdef TARGET_PC
+void ScrReadFlag(Variant *, s32, s32);
+#else
 Variant ScrReadFlag(s32,s32);
+#endif
 
 extern u32 lbl_8056ED60[2];
 extern void *gIzEmptyString;
@@ -1452,26 +1511,30 @@ switch(arg0->f2C0){
 case 0:MrsUnit_PostCommand0((s32)r,1);arg0->f2C0++;
 case 1:if(r->f4&0x80000000)break;arg0->f2C0++;
 case 2:if(arg0->f294->f650->f1C>0)break;arg0->f2C0++;
+#ifdef TARGET_PC
+case 3:ScrReadFlag(&t, 2,1);
+#else
 case 3:t=ScrReadFlag(2,1);
+#endif
 if(t.type==0)converted=(f32)t.value.i;else if(t.type==1)converted=t.value.f;else converted=0.0f;
 f=converted;
 n=1;MrsUnit_PostCommand2((s32)q,0x10001001,&n,(s32*)&f);
-if(&t.obj!=NULL){obj=t.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+if(&t.obj!=NULL){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) t.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 q->f4|=0x8000;arg0->f2C0++;
 case 4:if(q->f4&0x80000000)break;
 ok=0;if(q->f4&0x40){if(q->f94*q->f98>=1.0f)ok=1;}if(!ok)break;
 arg0->f2C0++;
 case 5:num=0;if(arg0->f24==2)num=1;if(arg0->f38==2)num++;if(arg0->f4C==2)num++;
 switch(num){
-case 1:if(arg0->f24!=2) x=lbl_8056ED60; else {S_ReleaseObject09AF4_80209388 *o=arg0->f18;if(o)x=o->fC;else x=gIzEmptyString;}a1=x;z1=0;MrsUnit_PostCommand2((s32)r,0x10071000,&z1,(s32*)&a1);break;
-case 2:if(arg0->f24!=2) x=lbl_8056ED60; else {S_ReleaseObject09AF4_80209388 *o=arg0->f18;if(o)x=o->fC;else x=gIzEmptyString;}if(arg0->f38!=2) y=lbl_8056ED60; else {S_ReleaseObject09AF4_80209388 *o=arg0->f2C;if(o)y=o->fC;else y=gIzEmptyString;}b2=y;a2=x;z2=0;MrsUnit_PostCommand3((s32)r,0x10071000,&z2,(s32*)&a2,(s32*)&b2);break;
-case 3:if(arg0->f24!=2) x=lbl_8056ED60; else {S_ReleaseObject09AF4_80209388 *o=arg0->f18;if(o)x=o->fC;else x=gIzEmptyString;}if(arg0->f38!=2) y=lbl_8056ED60; else {S_ReleaseObject09AF4_80209388 *o=arg0->f2C;if(o)y=o->fC;else y=gIzEmptyString;}if(arg0->f4C!=2) z=lbl_8056ED60; else {S_ReleaseObject09AF4_80209388 *o=arg0->f40;if(o)z=o->fC;else z=gIzEmptyString;}c3=z;b3=y;a3=x;z3=0;MrsUnit_PostCommand4((s32)r,0x10071000,&z3,(s32*)&a3,(s32*)&b3,(s32*)&c3);break;
+case 1:if(arg0->f24!=2) x=lbl_8056ED60; else {S_ReleaseObject09AF4_80209388 *o=PC_CAST(S_ReleaseObject09AF4_80209388 *) arg0->f18;if(o)x=o->fC;else x=gIzEmptyString;}a1=x;z1=0;MrsUnit_PostCommand2((s32)r,0x10071000,&z1,(s32*)&a1);break;
+case 2:if(arg0->f24!=2) x=lbl_8056ED60; else {S_ReleaseObject09AF4_80209388 *o=PC_CAST(S_ReleaseObject09AF4_80209388 *) arg0->f18;if(o)x=o->fC;else x=gIzEmptyString;}if(arg0->f38!=2) y=lbl_8056ED60; else {S_ReleaseObject09AF4_80209388 *o=arg0->f2C;if(o)y=o->fC;else y=gIzEmptyString;}b2=y;a2=x;z2=0;MrsUnit_PostCommand3((s32)r,0x10071000,&z2,(s32*)&a2,(s32*)&b2);break;
+case 3:if(arg0->f24!=2) x=lbl_8056ED60; else {S_ReleaseObject09AF4_80209388 *o=PC_CAST(S_ReleaseObject09AF4_80209388 *) arg0->f18;if(o)x=o->fC;else x=gIzEmptyString;}if(arg0->f38!=2) y=lbl_8056ED60; else {S_ReleaseObject09AF4_80209388 *o=arg0->f2C;if(o)y=o->fC;else y=gIzEmptyString;}if(arg0->f4C!=2) z=lbl_8056ED60; else {S_ReleaseObject09AF4_80209388 *o=arg0->f40;if(o)z=o->fC;else z=gIzEmptyString;}c3=z;b3=y;a3=x;z3=0;MrsUnit_PostCommand4((s32)r,0x10071000,&z3,(s32*)&a3,(s32*)&b3,(s32*)&c3);break;
 }
 arg0->f2C0++;
 case 6:if(r->f4&0x80000000)break;
 MrsUnit_PostCommand0(p,0x10021003);q->f4&=~0x8000;
 value=r->f80;MrsUnit_PostCommand0((s32)r,2);
-b.obj=0;b.value.i=value;b.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&b);if(&b.obj!=NULL){obj=b.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+b.obj=0;b.value.i=value;b.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&b);if(&b.obj!=NULL){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) b.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 }
 
@@ -1481,7 +1544,11 @@ M2C_UNK MrsUnit_PostCommand0(s32,s32);
 M2C_UNK MrsUnit_PostCommand2(s32,s32,s32*,s32*);
 M2C_UNK MrsUnit_PostCommand4(s32,s32,s32*,s32*,s32*,s32*);
 M2C_UNK MrsUnit_PostCommand8(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*,s32*,s32*);
+#ifdef TARGET_PC
+void ScrReadFlag(Variant *, s32, s32);
+#else
 Variant ScrReadFlag(s32,s32);
+#endif
 
 extern u32 lbl_8056ED60[2];
 extern void *gIzEmptyString;
@@ -1503,10 +1570,14 @@ switch(arg0->f2C0){
 case 0:MrsUnit_PostCommand0((s32)r,1);arg0->f2C0++;
 case 1:if(r->f4&0x80000000)break;arg0->f2C0++;
 case 2:if(arg0->f294->f650->f1C>0)break;arg0->f2C0++;
+#ifdef TARGET_PC
+case 3:ScrReadFlag(&t, 2,1);
+#else
 case 3:t=ScrReadFlag(2,1);
+#endif
 if(t.type==0)converted=(f32)t.value.i;else if(t.type==1)converted=t.value.f;else converted=0.0f;
 f=converted;n=1;MrsUnit_PostCommand2((s32)q,0x10001001,&n,(s32*)&f);
-if(&t.obj!=NULL){obj=t.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+if(&t.obj!=NULL){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) t.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 q->f4|=0x8000;arg0->f2C0++;
 case 4:if(q->f4&0x80000000)break;
 ok=0;if(q->f4&0x40){if(q->f94*q->f98>=1.0f)ok=1;}if(ok==0)break;
@@ -1525,7 +1596,7 @@ arg0->f2C0++;
 case 6:if(r->f4&0x80000000)break;
 MrsUnit_PostCommand0(p,0x10021003);q->f4&=~0x8000;
 value=r->f80;MrsUnit_PostCommand0((s32)r,2);
-b.obj=0;b.value.i=value;b.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&b);if(&b.obj!=NULL){obj=b.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+b.obj=0;b.value.i=value;b.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&b);if(&b.obj!=NULL){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) b.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 }else{
 s32 p;
@@ -1536,10 +1607,14 @@ switch(arg0->f2C0){
 case 0:MrsUnit_PostCommand0((s32)r,1);arg0->f2C0++;
 case 1:if(r->f4&0x80000000)break;arg0->f2C0++;
 case 2:if(arg0->f294->f650->f1C>0)break;arg0->f2C0++;
+#ifdef TARGET_PC
+case 3:ScrReadFlag(&u, 2,1);
+#else
 case 3:u=ScrReadFlag(2,1);
+#endif
 if(u.type==0)converted=(f32)u.value.i;else if(u.type==1)converted=u.value.f;else converted=0.0f;
 f6=converted;n2=1;MrsUnit_PostCommand2((s32)q,0x10001001,&n2,(s32*)&f6);
-if(&u.obj!=NULL){obj=u.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+if(&u.obj!=NULL){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) u.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 q->f4|=0x8000;arg0->f2C0++;
 case 4:if(q->f4&0x80000000)break;
 ok=0;if(q->f4&0x40){if(q->f94*q->f98>=1.0f)ok=1;}if(ok==0)break;
@@ -1548,13 +1623,13 @@ case 5:
 if(arg0->f24==0) converted=(f32)arg0->f14;else if(arg0->f24==1)converted=arg0->f14_1;else converted=0.0f;
 if(arg0->f38!=2)first.value=lbl_8056ED60;else {S_ReleaseObject09AF4_80209388 *o=arg0->f2C;if(o)first.value=o->fC;else first.value=gIzEmptyString;}
 if(arg0->f4C!=2)second.value=lbl_8056ED60;else {S_ReleaseObject09AF4_80209388 *o=arg0->f40;if(o)second.value=o->fC;else second.value=gIzEmptyString;}
-if(arg0->f60!=2)third.value=lbl_8056ED60;else {S_ReleaseObject09AF4_80209388 *o=arg0->f54;if(o)third.value=o->fC;else third.value=gIzEmptyString;}
+if(arg0->f60!=2)third.value=lbl_8056ED60;else {S_ReleaseObject09AF4_80209388 *o=PC_CAST(S_ReleaseObject09AF4_80209388 *) arg0->f54;if(o)third.value=o->fC;else third.value=gIzEmptyString;}
 c2=third.value;b2=second.value;a2=first.value;f7=converted;MrsUnit_PostCommand4((s32)r,0x10081000,(s32*)&f7,(s32*)&a2,(s32*)&b2,(s32*)&c2);
 arg0->f2C0++;
 case 6:if(r->f4&0x80000000)break;
 MrsUnit_PostCommand0(p,0x10021003);q->f4&=~0x8000;
 value=r->f80;MrsUnit_PostCommand0((s32)r,2);
-c.obj=0;c.value.i=value;c.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&c);if(&c.obj!=NULL){obj=c.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+c.obj=0;c.value.i=value;c.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&c);if(&c.obj!=NULL){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) c.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 }}
 
@@ -1589,7 +1664,7 @@ v.obj=NULL; v.value.i=0; v.type=0;
 arg0->f2BC|=0x80;
 ScrValue_Assign((s32)&arg0->f29C,&v);
 if(&v.obj!=NULL) {
-obj=v.obj;
+obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
 if(obj!=NULL) {
 count=obj->f8-1;
 obj->f8=count;
@@ -1603,7 +1678,11 @@ break;
 extern StrPool_803C962C lbl_803C962C;
 void AdvScrInst_CheckDl(S8020C704 *arg0) {
     s32 MrsGetUnit(s32);
+#ifdef TARGET_PC
+    s32 AdvWLips_CheckDl(s32);
+#else
     s32 AdvWLips_CheckDl(void);
+#endif
     s32 ScrFuncRef_GetLabel(s32, s32);
     void IzWarning(const char *, ...);
     M2C_UNK ScrValue_Assign(s32, Variant *);
@@ -1614,8 +1693,16 @@ void AdvScrInst_CheckDl(S8020C704 *arg0) {
     s32 value;
     s32 result;
 
+#ifdef TARGET_PC
+    s32 lips_pc = MrsGetUnit(0x1006); /* PC: r3 = MrsGetUnit result per asm */
+#else
     MrsGetUnit(0x1006);
+#endif
+#ifdef TARGET_PC
+    if (AdvWLips_CheckDl(lips_pc) == 0) {
+#else
     if (AdvWLips_CheckDl() == 0) {
+#endif
         if (arg0->f24 == 0) {
             value = arg0->f14;
         } else if (arg0->f24 == 1) {
@@ -1636,7 +1723,7 @@ void AdvScrInst_CheckDl(S8020C704 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -1678,7 +1765,7 @@ void AdvScrInst_EndDl(S8020B724 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -1705,14 +1792,14 @@ obj=arg0->f68;
 arg0->f64=0;
 arg0->f74=0;
 if(obj) { count=obj->f8-1; obj->f8=count; if(count==0)IzFree(obj,0); }
-arg0->f68=NULL;
+arg0->f68=PC_CAST(struct S_ReleaseObject09AF4_80209388 *) NULL;
 }
 if(arg0->f10<6) {
 obj=arg0->f7C;
 arg0->f78=0;
 arg0->f88=0;
 if(obj) { count=obj->f8-1; obj->f8=count; if(count==0)IzFree(obj,0); }
-arg0->f7C=NULL;
+arg0->f7C=PC_CAST(struct S_ReleaseObject09AF4_80209388 *) NULL;
 }
 ta=VariantInt(&arg0->f14);
 tb=VariantInt(&arg0->f28);
@@ -1730,7 +1817,7 @@ v.obj=NULL;v.value.i=0;v.type=0;
 arg0->f2BC|=0x80;
 ScrValue_Assign((s32)&arg0->f29C,&v);
 if(&v.obj!=NULL) {
-obj=v.obj;
+obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
 if(obj) {count=obj->f8-1; obj->f8=count; if(count==0)IzFree(obj,0);}
 }
 }
@@ -1754,7 +1841,7 @@ void AdvScrInst_ClrClick(S8020CB90 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -1791,7 +1878,7 @@ v.obj=NULL; v.value.i=0; v.type=0;
 arg0->f2BC|=0x80;
 ScrValue_Assign((s32)&arg0->f29C,&v);
 if(&v.obj!=NULL) {
-obj=v.obj;
+obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
 if(obj!=NULL) {
 count=obj->f8-1;
 obj->f8=count;
@@ -1894,7 +1981,7 @@ void AdvScrInst_SetClickCount(S8020B724 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -1930,7 +2017,7 @@ void AdvScrInst_GetClickCount(S8020B724 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -1970,7 +2057,7 @@ void AdvScrInst_SetClickSize(S8020B724 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -1983,7 +2070,11 @@ void AdvScrInst_Click(S80209FC4 *arg0) {
     s32 MrsGetUnit(s32);
     M2C_UNK MrsUnit_PostCommand0(s32, s32);
     M2C_UNK MrsUnit_PostCommand2(s32, s32, s32 *, s32 *);
+#ifdef TARGET_PC
+    void ScrReadFlag(Variant *, s32, s32);
+#else
     Variant ScrReadFlag(s32, s32);
+#endif
     
     Variant t;
     Variant v;
@@ -1998,7 +2089,11 @@ void AdvScrInst_Click(S80209FC4 *arg0) {
     q = (S8020D5B0_p *)MrsGetUnit(0x1000);
     switch (arg0->f2C0) {
     case 0:
+#ifdef TARGET_PC
+        ScrReadFlag(&t, 2, 1);
+#else
         t = ScrReadFlag(2, 1);
+#endif
         if (t.type == 0) x = (f32)t.value.i;
         else if (t.type == 1) x = t.value.f;
         else x = 0.0f;
@@ -2006,7 +2101,7 @@ void AdvScrInst_Click(S80209FC4 *arg0) {
         n = 0;
         MrsUnit_PostCommand2((s32)q, 0x10001001, &n, (s32 *)&f);
         if (&t.obj != NULL) {
-            obj = t.obj;
+            obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) t.obj;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -2029,7 +2124,7 @@ void AdvScrInst_Click(S80209FC4 *arg0) {
             arg0->f2BC |= 0x80;
             ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
-                obj = v.obj;
+                obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
@@ -2064,7 +2159,7 @@ void AdvScrInst_EndClick(S80209FC4 *arg0) {
             arg0->f2BC |= 0x80;
             ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
-                obj = v.obj;
+                obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
@@ -2082,7 +2177,11 @@ void AdvScrInst_EndClick(S80209FC4 *arg0) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void AdvScrInst_CameraBegin(S8020D5B0 *arg0){
 s32 MrsGetUnit(s32);M2C_UNK MrsUnit_PostCommand0(s32,s32);M2C_UNK MrsUnit_PostCommand1(s32,s32,s32*);M2C_UNK MrsUnit_PostCommand2(s32,s32,s32*,s32*);M2C_UNK MrsUnit_PostCommand3(s32,s32,s32*,s32*,s32*);M2C_UNK MrsUnit_PostCommand4(s32,s32,s32*,s32*,s32*,s32*);
+#ifdef TARGET_PC
+void ScrReadFlag(Variant *, s32, s32);s32 GnuWipeManager_Get(void);M2C_UNK GnuWipeManager_SetVisible(s32,s32);
+#else
 Variant ScrReadFlag(s32,s32);s32 GnuWipeManager_Get(void);M2C_UNK GnuWipeManager_SetVisible(s32,s32);
+#endif
 
 Variant t,v;
 s32 a,b,c,d,e;f32 f;s32 g;f32 k;s32 h;
@@ -2101,9 +2200,13 @@ stage1:
 if(r->f4&0x80000000)goto end;if(q->f4&0x80000000)goto end;if(p->f4&0x80000000)goto end;
 if(VariantInt(&arg0->f28))(r)->f4|=0x800;else r->f4&=~0x800;
 if(arg0->f294->f650->f1C>0)goto end;
+#ifdef TARGET_PC
+ScrReadFlag(&t, 2,1);
+#else
 t=ScrReadFlag(2,1);
+#endif
 if(t.type==0)tmp=(f32)t.value.i;else if(t.type==1)tmp=t.value.f;else tmp=0.0f;
-f=tmp;e=0;MrsUnit_PostCommand2((s32)base,0x10001001,&e,(s32*)&f);if((s32)&t.obj!=0){obj=t.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}arg0->f2C0++;
+f=tmp;e=0;MrsUnit_PostCommand2((s32)base,0x10001001,&e,(s32*)&f);if((s32)&t.obj!=0){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) t.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}arg0->f2C0++;
 stage2:
 if(base->f4&0x80000000)goto end;
 g=1;MrsUnit_PostCommand1((s32)p,0x1051006,&g);arg0->f2C0++;goto end;
@@ -2122,7 +2225,7 @@ else{if(arg0->f4C==0)x=(f32)arg0->f3C;else if(arg0->f4C==1)x=arg0->f3C_1;else x=
 MrsUnit_PostCommand0((s32)q,0x11A1001);arg0->f2C0++;
 stage5:
 if(q->f4&0x80000000)goto end;
-v.obj=0;v.value.i=0;v.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&v);if((s32)&v.obj!=0){obj=v.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
+v.obj=0;v.value.i=0;v.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&v);if((s32)&v.obj!=0){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
 end:;
 }
 #pragma pop
@@ -2131,7 +2234,11 @@ void AdvScrInst_CameraEnd(S80209FC4 *arg0) {
 s32 MrsGetUnit(s32);
 M2C_UNK MrsUnit_PostCommand0(s32,s32);
 M2C_UNK MrsUnit_PostCommand2(s32,s32,s32 *,s32 *);
+#ifdef TARGET_PC
+void ScrReadFlag(Variant *, s32, s32);
+#else
 Variant ScrReadFlag(s32,s32);
+#endif
 s32 GnuWipeManager_Get(void);
 M2C_UNK GnuWipeManager_SetVisible(s32,s32);
 Variant a;
@@ -2145,14 +2252,18 @@ MrsGetUnit(0x100D);
 q=(S8020D5B0_p *)MrsGetUnit(0x1000);
 switch(arg0->f2C0) {
 case 0:
+#ifdef TARGET_PC
+ScrReadFlag(&a, 2,1);
+#else
 a=ScrReadFlag(2,1);
+#endif
 if(a.type==0) temp=(f32)a.value.i;
 else if(a.type==1) temp=a.value.f;
 else temp=0.0f;
 value=temp;
 zero=0;
 MrsUnit_PostCommand2((s32)q,0x10001001,&zero,(s32 *)&value);
-if (&a.obj != NULL) { S_ReleaseObject09AF4_80209388 *obj =a.obj; if(obj) { s32 count=obj->f8-1; obj->f8=count; if(!count) IzFree(obj,0); } }
+if (&a.obj != NULL) { S_ReleaseObject09AF4_80209388 *obj =PC_CAST(S_ReleaseObject09AF4_80209388 *) a.obj; if(obj) { s32 count=obj->f8-1; obj->f8=count; if(!count) IzFree(obj,0); } }
 arg0->f2C0++;
 case 1:
 if(!(q->f4&0x80000000)) {
@@ -2165,7 +2276,7 @@ MrsUnit_PostCommand0(p,2);
 b.obj=NULL; b.value.i=0; b.type=0;
 arg0->f2BC|=0x80;
 ScrValue_Assign((s32)&arg0->f29C,&b);
-if (&b.obj != NULL) { S_ReleaseObject09AF4_80209388 *obj =b.obj; if(obj) { s32 count=obj->f8-1; obj->f8=count; if(!count) IzFree(obj,0); } }
+if (&b.obj != NULL) { S_ReleaseObject09AF4_80209388 *obj =PC_CAST(S_ReleaseObject09AF4_80209388 *) b.obj; if(obj) { s32 count=obj->f8-1; obj->f8=count; if(!count) IzFree(obj,0); } }
 break;
 }
 }
@@ -2191,7 +2302,7 @@ case 0:
 if(!found) {
 a.obj=0;a.value.i=0;a.type=0;arg0->f2BC|=0x80;
 ScrValue_Assign((s32)&arg0->f29C,&a);
-if(&a.obj!=0){obj=a.obj;if(obj&&--obj->f8==0)IzFree(obj,0);}break;
+if(&a.obj!=0){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) a.obj;if(obj&&--obj->f8==0)IzFree(obj,0);}break;
 }
 if(arg0->f10<6) {
 if(arg0->f24==0)n=arg0->f14;
@@ -2225,7 +2336,7 @@ case 1:
 if(!(manager->f4&0x80000000)){
 b.obj=0;b.value.i=0;b.type=0;arg0->f2BC|=0x80;
 ScrValue_Assign((s32)&arg0->f29C,&b);
-if(&b.obj!=0){obj=b.obj;if(obj&&--obj->f8==0)IzFree(obj,0);}
+if(&b.obj!=0){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) b.obj;if(obj&&--obj->f8==0)IzFree(obj,0);}
 }break;
 }
 }
@@ -2275,14 +2386,14 @@ void AdvScrInst_Camera(S8020E2E4 *arg0) {
             arg0->f28 = -1.0f;
             arg0->f38 = 1;
             if (obj) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); }
-            arg0->f2C = NULL;
+            arg0->f2C = PC_CAST(struct S_ReleaseObject09AF4_80209388 *) NULL;
         }
         if (arg0->f10 < 3) {
             obj = arg0->f40;
             arg0->f3C = 0;
             arg0->f4C = 0;
             if (obj) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); }
-            arg0->f40 = NULL;
+            arg0->f40 = PC_CAST(struct S_ReleaseObject09AF4_80209388 *) NULL;
         }
         if (arg0->f10 < 4) {
             arg.name = lbl_803C962C.s21;
@@ -2296,13 +2407,13 @@ void AdvScrInst_Camera(S8020E2E4 *arg0) {
             str = ret;
             obj = arg0->f54;
             if (obj) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); }
-            obj = str;
+            obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) str;
             if (obj) obj->f8++;
             arg0->f54 = obj;
             arg0->f58 = 0;
             arg0->f5C = 0;
             arg0->f60 = 2;
-            obj = str;
+            obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) str;
             if (obj) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); }
         }
         arg.value = VariantInt(&arg0->f14);
@@ -2332,7 +2443,7 @@ void AdvScrInst_Camera(S8020E2E4 *arg0) {
         arg0->f2BC |= 0x80;
         ScrValue_Assign((s32)&arg0->f29C, &v);
         if (&v.obj != NULL) {
-            obj = v.obj;
+            obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
             if (obj) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); }
         }
         break;
@@ -2360,7 +2471,7 @@ v.obj=NULL; v.value.f=value; v.type=1;
 arg0->f2BC|=0x80;
 ScrValue_Assign((s32)&arg0->f29C,&v);
 if(&v.obj!=NULL) {
-obj=v.obj;
+obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
 if(obj!=NULL) {
 count=obj->f8-1;
 obj->f8=count;
@@ -2384,7 +2495,7 @@ void AdvScrInst_CameraGetFocus(S8020CB90 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -2412,7 +2523,7 @@ void AdvScrInst_CameraGetPosition(S8020CB90 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -2439,7 +2550,7 @@ void AdvScrInst_CameraGetPositionX(S8020CB90 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -2466,7 +2577,7 @@ void AdvScrInst_CameraGetPositionY(S8020CB90 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -2494,7 +2605,7 @@ void AdvScrInst_CameraGetPositionZ(S8020CB90 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -2533,7 +2644,7 @@ void AdvScrInst_CameraSetRange(S8020B724 *arg0) {
  arg0->f2BC|=0x80;
  ScrValue_Assign((s32)&arg0->f29C,&v);
  if(&v.obj!=NULL) {
- obj=v.obj;
+ obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
  if(obj!=NULL) {
  count=obj->f8-1;
  obj->f8=count;
@@ -2574,7 +2685,7 @@ void AdvScrInst_CameraSetMoveSpeed(S8020B724 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -2590,7 +2701,11 @@ void AdvScrInst_CameraDisplay(S80209FC4 *arg0) {
  s32 MrsGetUnit(s32);
  M2C_UNK MrsUnit_PostCommand0(s32,s32);
  M2C_UNK MrsUnit_PostCommand2(s32,s32,s32 *,s32 *);
+#ifdef TARGET_PC
+ void ScrReadFlag(Variant *, s32, s32);
+#else
  Variant ScrReadFlag(s32,s32);
+#endif
  
  Variant t,v;
  Obj8040A4D0 *p; S8020D5B0_p *q; s32 n;
@@ -2603,13 +2718,17 @@ void AdvScrInst_CameraDisplay(S80209FC4 *arg0) {
  q=(S8020D5B0_p *)MrsGetUnit(0x1000);
  switch(arg0->f2C0) {
  case 0:
+#ifdef TARGET_PC
+ ScrReadFlag(&t, 2,1);
+#else
  t=ScrReadFlag(2,1);
+#endif
  if(t.type==0) x=(f32)t.value.i;
  else if(t.type==1) x=t.value.f;
  else x=0.0f;
  f=x;n=0;
  MrsUnit_PostCommand2((s32)q,0x10001001,&n,(s32 *)&f);
- if(&t.obj!=NULL) {obj=t.obj;if(obj!=NULL) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
+ if(&t.obj!=NULL) {obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) t.obj;if(obj!=NULL) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
  arg0->f2C0++;
  case 1:
  if(q->f4&0x80000000) break;
@@ -2624,7 +2743,7 @@ void AdvScrInst_CameraDisplay(S80209FC4 *arg0) {
  v.obj=NULL;v.value.i=0;v.type=0;
  arg0->f2BC|=0x80;
  ScrValue_Assign((s32)&arg0->f29C,&v);
- if(&v.obj!=NULL) {obj=v.obj;if(obj!=NULL) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
+ if(&v.obj!=NULL) {obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;if(obj!=NULL) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
  break;
  }
 }
@@ -2666,7 +2785,7 @@ void AdvScrInst_CameraReleasePhoto(S8020B724 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -2694,7 +2813,7 @@ void AdvScrInst_CameraFilmToAlbum(S8020B724 *arg0) {
             obj->f8 = count;
             if (count == 0) IzFree(obj,0);
         }
-        arg0->f40 = NULL;
+        arg0->f40 = PC_CAST(struct S_ReleaseObject09AF4_80209388 *) NULL;
     }
     if(arg0->f24==0) a=arg0->f14;
     else if(arg0->f24==1) a=(s32)arg0->f14_1;
@@ -2710,7 +2829,7 @@ void AdvScrInst_CameraFilmToAlbum(S8020B724 *arg0) {
     arg0->f2BC|=0x80;
     ScrValue_Assign((s32)&arg0->f29C,&v);
     if(&v.obj!=NULL){
-        obj=v.obj;
+        obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if(obj!=NULL){
             count=obj->f8-1;
             obj->f8=count;
@@ -2744,7 +2863,7 @@ void AdvScrInst_CameraAlbumToFilm(S8020F200 *arg0) {
                     IzFree(obj, 0);
                 }
             }
-            arg0->f40 = NULL;
+            arg0->f40 = PC_CAST(struct S_ReleaseObject09AF4_80209388 *) NULL;
         }
         ta = VariantInt(&arg0->f14);
         tb = VariantInt((Variant *) &arg0->f3C);
@@ -2762,7 +2881,7 @@ void AdvScrInst_CameraAlbumToFilm(S8020F200 *arg0) {
             arg0->f2BC |= 0x80;
             ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
-                obj = v.obj;
+                obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
@@ -2795,7 +2914,7 @@ v.obj=NULL; v.value.i=0; v.type=0;
 arg0->f2BC|=0x80;
 ScrValue_Assign((s32)&arg0->f29C,&v);
 if(&v.obj!=NULL) {
-obj=v.obj;
+obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
 if(obj!=NULL) {
 count=obj->f8-1;
 obj->f8=count;
@@ -2822,7 +2941,7 @@ case 3:if(VariantInt((Variant*)(arg0->f28))==0)(p)->f4|=16;else p->f4&=~16;break
 v.obj=0;v.value.i=0;v.type=0;
 arg0->f2BC|=0x80;
 ScrValue_Assign((s32)&arg0->f29C,&v);
-if(&v.obj!=NULL){obj=v.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
+if(&v.obj!=NULL){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
 }break;
 }
 }
@@ -2855,7 +2974,7 @@ void AdvScrInst_Se(S8020B724 *arg0) {
             arg0->f2BC |= 0x80;
             ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
-                obj = v.obj;
+                obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
@@ -2897,7 +3016,7 @@ void AdvScrInst_SeOff(S8020B724 *arg0) {
             arg0->f2BC |= 0x80;
             ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
-                obj = v.obj;
+                obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
@@ -2943,7 +3062,7 @@ void AdvScrInst_SeWait(S_VariantStr80209388_80209388 *arg0) {
         arg0->f2BC |= 0x80;
         ScrValue_Assign((s32)&arg0->f29C, &v);
         if (&v.obj != NULL) {
-            obj = v.obj;
+            obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -2983,7 +3102,7 @@ void AdvScrInst_SeLoadBank(S8020B724 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -3019,7 +3138,7 @@ void AdvScrInst_AdxBgm(S8020B724 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -3046,7 +3165,7 @@ void AdvScrInst_AdxBgmStop(S8020CB90 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -3065,8 +3184,16 @@ void AdvScrInst_Movie(S8020FCAC *arg0) {
     M2C_UNK MrsUnit_PostCommand5(s32, s32, f32 *, s32 *, s32 *, s32 *, s32 *);
     M2C_UNK MrsUnit_PostCommand1(s32, s32, s32 *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
+#ifdef TARGET_PC
+    void ScrReadFlag(Variant *, s32, s32);
+#else
     Variant ScrReadFlag(s32, s32);
+#endif
+#ifdef TARGET_PC
+    s32 MrsPad_IsTrigger(u64);
+#else
     s32 MrsPad_IsTrigger(s32, s32);
+#endif
     void AdvSystemPause(void);
     void AdvSystemResume(void);
     M2C_UNK IzFree(void *, M2C_UNK);
@@ -3098,7 +3225,7 @@ void AdvScrInst_Movie(S8020FCAC *arg0) {
         for (i = arg0->f10; i < 8; i++) {
             arg0->args[i].value.i = -1;
             arg0->args[i].type = 0;
-            obj = arg0->args[i].obj;
+            obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) arg0->args[i].obj;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -3132,7 +3259,11 @@ void AdvScrInst_Movie(S8020FCAC *arg0) {
         break;
     case 2:
         if (arg0->f294->f650->f1C > 0) break;
+#ifdef TARGET_PC
+        ScrReadFlag(&t, 2, 1);
+#else
         t = ScrReadFlag(2, 1);
+#endif
         if (t.type == 0) x = (f32)t.value.i;
         else if (t.type == 1) x = t.value.f;
         else x = 0.0f;
@@ -3140,7 +3271,7 @@ void AdvScrInst_Movie(S8020FCAC *arg0) {
         n = 0;
         MrsUnit_PostCommand2((s32)q, 0x10001001, &n, (s32 *)&f);
         if (&t.obj != NULL) {
-            obj = t.obj;
+            obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) t.obj;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -3154,7 +3285,11 @@ void AdvScrInst_Movie(S8020FCAC *arg0) {
         if (q->f4 & 0x80000000) break;
         rel = 0;
         if (VariantInt(&arg0->args[2])) {
+#ifdef TARGET_PC
+            ScrReadFlag(&u, 2, 0x1D);
+#else
             u = ScrReadFlag(2, 0x1D);
+#endif
             rel = 1;
             if (u.type == 0) fa = (f32)u.value.i;
             else if (u.type == 1) fa = u.value.f;
@@ -3163,7 +3298,7 @@ void AdvScrInst_Movie(S8020FCAC *arg0) {
             fa = 0.0f;
         }
         if (rel && &u.obj != NULL) {
-            obj = u.obj;
+            obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) u.obj;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -3172,7 +3307,11 @@ void AdvScrInst_Movie(S8020FCAC *arg0) {
         }
         rel = 0;
         if (VariantInt(&arg0->args[3])) {
+#ifdef TARGET_PC
+            ScrReadFlag(&w, 2, 0x1E);
+#else
             w = ScrReadFlag(2, 0x1E);
+#endif
             rel = 1;
             if (w.type == 0) fb = (f32)w.value.i;
             else if (w.type == 1) fb = w.value.f;
@@ -3181,7 +3320,7 @@ void AdvScrInst_Movie(S8020FCAC *arg0) {
             fb = 0.0f;
         }
         if (rel && &w.obj != NULL) {
-            obj = w.obj;
+            obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) w.obj;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -3198,7 +3337,11 @@ void AdvScrInst_Movie(S8020FCAC *arg0) {
         AdvSystemPause();
         arg0->f2C0 += 1;
     case 5:
+#ifdef TARGET_PC
+        if (!(VariantInt(&arg0->args[1]) && MrsPad_IsTrigger(0x41000ULL))) { /* PC: (r3:r4) = one u64 mask */
+#else
         if (!(VariantInt(&arg0->args[1]) && MrsPad_IsTrigger(0, 0x41000))) {
+#endif
             if (!(p->f4 & 0x400)) break;
         }
     case 10:
@@ -3221,7 +3364,7 @@ void AdvScrInst_Movie(S8020FCAC *arg0) {
         arg0->f2BC |= 0x80;
         ScrValue_Assign((s32)&arg0->f29C, &v);
         if (&v.obj != NULL) {
-            obj = v.obj;
+            obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -3256,7 +3399,7 @@ void AdvScrInst_FuroSubaruBegin(S80209FC4 *arg0) {
             arg0->f2BC |= 0x80;
             ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
-                obj = v.obj;
+                obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
@@ -3293,7 +3436,7 @@ void AdvScrInst_FuroSubaruDestroy(S80209FC4 *arg0) {
             arg0->f2BC |= 0x80;
             ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
-                obj = v.obj;
+                obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
@@ -3330,7 +3473,7 @@ void AdvScrInst_FuroSubaruEnd(S80209FC4 *arg0) {
             arg0->f2BC |= 0x80;
             ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
-                obj = v.obj;
+                obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
@@ -3347,7 +3490,11 @@ void AdvScrInst_FuroSubaruEnd(S80209FC4 *arg0) {
 void AdvScrInst_Trust(VarObj802105AC *arg0) {
     M2C_UNK GnkErrorf(const char *, ...);
     extern StrPool_803C962C lbl_803C962C;
+#ifdef TARGET_PC
+    void ScrReadFlag(Variant *, s32, s32);
+#else
     Variant ScrReadFlag(s32, s32);
+#endif
     void ScrWriteFlag(s32, s32, Variant *);
     s32 MrsGetUnit(s32);
     void SysRequestAdvSE(s32, s32, s32);
@@ -3381,14 +3528,22 @@ ok:
 skip:
     id1.value = VariantInt(&arg0->a) * 16;
     id2.value = VariantInt(&arg0->a) * 16 + 1;
+#ifdef TARGET_PC
+    ScrReadFlag(&value1, 1, id1.value);
+#else
     value1 = ScrReadFlag(1, id1.value);
+#endif
     a = VariantInt(&value1);
     b = VariantInt(&arg0->b);
     out1.obj = 0; out1.value.i = a + b; out1.type = 0;
     ScrWriteFlag(1, id1.value, &out1);
     REL(out1)
     REL(value1)
+#ifdef TARGET_PC
+    ScrReadFlag(&value2, 1, id2.value);
+#else
     value2 = ScrReadFlag(1, id2.value);
+#endif
     a = VariantInt(&value2);
     b = VariantInt(&arg0->b);
     out2.obj = 0; out2.value.i = a + b; out2.type = 0;
@@ -3406,7 +3561,11 @@ skip:
 
 void AdvScrInst_Cooperation(S8020B724 *arg0) {
  s32 GnkGetSequenceId(void); s32 AdvGetCooperationId(s32,s32);
+#ifdef TARGET_PC
+ void ScrReadFlag(Variant *, s32, s32); void ScrWriteFlag(s32,s32,Variant*);
+#else
  Variant ScrReadFlag(s32,s32); void ScrWriteFlag(s32,s32,Variant*);
+#endif
  s32 MrsGetUnit(s32); void AdvTrustLog_AddCooperation(s32,s32,s32,s32); void SysRequestAdvSE(s32,s32,s32);
  Variant value,out,empty;
  s32 a,b,c,id,total,handle,count;
@@ -3419,14 +3578,18 @@ void AdvScrInst_Cooperation(S8020B724 *arg0) {
  if(arg0->f24==0)a=arg0->f14;else if(arg0->f24==1)a=(s32)arg0->f14_1;else a=0;if(arg0->f38==0)b=arg0->f28;else if(arg0->f38==1)b=(s32)arg0->f28_1;else b=0;
  id=AdvGetCooperationId(a,b);
  if(id>=0) {
+#ifdef TARGET_PC
+ ScrReadFlag(&value, 1,id);
+#else
  value=ScrReadFlag(1,id);
+#endif
  a=VariantInt(&value);if(arg0->f4C==0)b=arg0->f3C;else if(arg0->f4C==1)b=(s32)arg0->f3C_1;else b=0;
  total=a+b;
- if(&value.obj!=NULL){obj=value.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+ if(&value.obj!=NULL){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) value.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
  if(total>=1000)total=999;
  out.obj=0;out.value.i=total;out.type=0;
  ScrWriteFlag(1,id,&out);
- if(&out.obj!=NULL){obj=out.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+ if(&out.obj!=NULL){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) out.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
  handle=MrsGetUnit(0x1011);
  if(arg0->f24==0)a=arg0->f14;else if(arg0->f24==1)a=(s32)arg0->f14_1;else a=0;if(arg0->f38==0)b=arg0->f28;else if(arg0->f38==1)b=(s32)arg0->f28_1;else b=0;if(arg0->f4C==0)c=arg0->f3C;else if(arg0->f4C==1)c=(s32)arg0->f3C_1;else c=0;
  AdvTrustLog_AddCooperation(handle,a,b,c);
@@ -3435,7 +3598,7 @@ void AdvScrInst_Cooperation(S8020B724 *arg0) {
  empty.obj=0;empty.value.i=0;empty.type=0;
  arg0->f2BC|=0x80;
  ScrValue_Assign((s32)&arg0->f29C,&empty);
- if(&empty.obj!=NULL){obj=empty.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+ if(&empty.obj!=NULL){obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) empty.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 
 void AdvScrInst_TagMessage(S_VariantStr80209388_80209388 *arg0) {
@@ -3453,7 +3616,7 @@ void AdvScrInst_TagMessage(S_VariantStr80209388_80209388 *arg0) {
     if (arg0->f24 != 2) {
         p = lbl_8056ED60;
     } else {
-        o = arg0->f18;
+        o = PC_CAST(S_ReleaseObject09AF4_80209388 *) arg0->f18;
         if (o != NULL) {
             p = o->fC;
         } else {
@@ -3467,7 +3630,7 @@ void AdvScrInst_TagMessage(S_VariantStr80209388_80209388 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -3509,7 +3672,7 @@ void AdvScrInst_LogMessage(S8020B724 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -3538,7 +3701,7 @@ void AdvScrInst_ReplaceLogName(S8020CB90 *arg0) {
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -3576,7 +3739,7 @@ void AdvScrInst_Extra(S80209FC4 *arg0) {
             arg0->f2BC |= 0x80;
             ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
-                obj = v.obj;
+                obj = PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
@@ -3610,7 +3773,7 @@ void AdvScrInst_SetupExtra(S802112E8 *arg0) {
  v.obj=NULL; v.value.i=0; v.type=0;
  arg0->f2BC|=0x80;
  ScrValue_Assign((s32)&arg0->f29C,&v);
- if(&v.obj!=NULL) { obj=v.obj; if(obj!=NULL) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); }}
+ if(&v.obj!=NULL) { obj=PC_CAST(S_ReleaseObject09AF4_80209388 *) v.obj; if(obj!=NULL) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); }}
 }
 
 #pragma cplusplus on
@@ -3864,72 +4027,72 @@ extern const char lbl_805749F4[7];
 extern const char lbl_805749FC[6];
 
 CmdEntry8040A800 AdvScrCmdTable[66] __attribute__((aligned(8))) = {
-    { 0x20000C00, 2, { 0, 0, 0 }, (void *)&lbl_80574960, 0 },
-    { 0x20011800, 5, { 0, 0, 0 }, (void *)&lbl_80574968, 0 },
-    { 0x20020000, 0, { 0, 0, 0 }, (void *)&lbl_80574970, 0 },
-    { 0x20030000, 1, { 0, 0, 0 }, (void *)&lbl_80574978, 0 },
-    { 0x20040000, 1, { 0, 0, 0 }, (void *)&lbl_803C9398, 0 },
-    { 0x20050800, 3, { 0, 0, 0 }, (void *)&lbl_80574980, 0 },
-    { 0x21001000, 5, { 0, 0, 0 }, (void *)&lbl_80574988, 0 },
-    { 0x21011000, 8, { 0, 0, 0 }, (void *)&lbl_803C93A4, 0 },
-    { 0x21021000, 3, { 0, 0, 0 }, (void *)&lbl_80574990, 0 },
-    { 0x21031800, 8, { 0, 0, 0 }, (void *)&lbl_803C93B0, 0 },
-    { 0x21041000, 1, { 0, 0, 0 }, (void *)&lbl_80574998, 0 },
-    { 0x21050000, 1, { 0, 0, 0 }, (void *)&lbl_805749A0, 0 },
-    { 0x21060000, 1, { 0, 0, 0 }, (void *)&lbl_805749A8, 0 },
-    { 0x21071000, 6, { 0, 0, 0 }, (void *)&lbl_805749B0, 0 },
-    { 0x21081000, 0xA, { 0, 0, 0 }, (void *)&lbl_805749B8, 0 },
-    { 0x21091800, 3, { 0, 0, 0 }, (void *)&lbl_803C93BC, 0 },
-    { 0x210A1000, 7, { 0, 0, 0 }, (void *)&lbl_803C93C8, 0 },
-    { 0x21F01800, 6, { 0, 0, 0 }, (void *)&lbl_803C93D4, 0 },
-    { 0x22001000, 0, { 0, 0, 0 }, (void *)&lbl_803C93E0, 0 },
-    { 0x22011000, 2, { 0, 0, 0 }, (void *)&lbl_803C93EC, 0 },
-    { 0x22021000, 2, { 0, 0, 0 }, (void *)&lbl_803C93F8, 0 },
-    { 0x22031000, 1, { 0, 0, 0 }, (void *)&lbl_803C9404, 0 },
-    { 0x22041000, 2, { 0, 0, 0 }, (void *)&lbl_803C9410, 0 },
-    { 0x22051000, 1, { 0, 0, 0 }, (void *)&lbl_803C9420, 0 },
-    { 0x22061000, 4, { 0, 0, 0 }, (void *)&lbl_803C9430, 0 },
-    { 0x22070000, 0, { 0, 0, 0 }, (void *)&lbl_805749C0, 0 },
-    { 0x22080000, 0, { 0, 0, 0 }, (void *)&lbl_803C9440, 0 },
-    { 0x23000000, 1, { 0, 0, 0 }, (void *)&lbl_805749C8, 0 },
-    { 0x23010000, 1, { 0, 0, 0 }, (void *)&lbl_805749CC, 0 },
-    { 0x23020000, 1, { 0, 0, 0 }, (void *)&lbl_805749D4, 0 },
-    { 0x23030000, 1, { 0, 0, 0 }, (void *)&lbl_803C944C, 0 },
-    { 0x23030000, 1, { 0, 0, 0 }, (void *)&lbl_803C944C, 0 },
-    { 0x23040800, 8, { 0, 0, 0 }, (void *)&lbl_805749DC, 0 },
-    { 0x23050000, 1, { 0, 0, 0 }, (void *)&lbl_805749E4, 0 },
-    { 0x23060000, 0, { 0, 0, 0 }, (void *)&lbl_803C9458, 0 },
-    { 0x24000000, 0, { 0, 0, 0 }, (void *)&lbl_803C9468, 0 },
-    { 0x24010000, 0, { 0, 0, 0 }, (void *)&lbl_803C9478, 0 },
-    { 0x24020000, 0, { 0, 0, 0 }, (void *)&lbl_803C948C, 0 },
-    { 0x28000800, 3, { 0, 0, 0 }, (void *)&lbl_805749EC, 0 },
-    { 0x28010800, 4, { 0, 0, 0 }, (void *)&lbl_803C949C, 0 },
-    { 0x28021000, 1, { 0, 0, 0 }, (void *)&lbl_803C94A8, 0 },
-    { 0x28031000, 2, { 0, 0, 0 }, (void *)&lbl_803C94B4, 0 },
-    { 0x28041000, 3, { 0, 0, 0 }, (void *)&lbl_803C94C4, 0 },
-    { 0x28800000, 0, { 0, 0, 0 }, (void *)&lbl_803C94D0, 0 },
-    { 0x28810000, 0, { 0, 0, 0 }, (void *)&lbl_803C94DC, 0 },
-    { 0x2F000800, 6, { 0, 0, 0 }, (void *)&lbl_803C94EC, 0 },
-    { 0x2F010800, 4, { 0, 0, 0 }, (void *)&lbl_805749F4, 0 },
-    { 0x2F021000, 2, { 0, 0, 0 }, (void *)&lbl_803C94F8, 0 },
-    { 0x2F031000, 0, { 0, 0, 0 }, (void *)&lbl_803C9508, 0 },
-    { 0x2F041000, 0, { 0, 0, 0 }, (void *)&lbl_803C9518, 0 },
-    { 0x2F051800, 2, { 0, 0, 0 }, (void *)&lbl_803C952C, 0 },
-    { 0x2F060000, 0, { 0, 0, 0 }, (void *)&lbl_803C9538, 0 },
-    { 0x2F070000, 2, { 0, 0, 0 }, (void *)&lbl_803C9544, 0 },
-    { 0x2F080000, 2, { 0, 0, 0 }, (void *)&lbl_803C9554, 0 },
-    { 0x2F090800, 3, { 0, 0, 0 }, (void *)&lbl_803C9568, 0 },
-    { 0x2F0A0800, 3, { 0, 0, 0 }, (void *)&lbl_803C957C, 0 },
-    { 0x2F0B0000, 2, { 0, 0, 0 }, (void *)&lbl_803C9590, 0 },
-    { 0x2F0C0000, 2, { 0, 0, 0 }, (void *)&lbl_803C95A0, 0 },
-    { 0x2F0D1000, 4, { 0, 0, 0 }, (void *)&lbl_803C95B4, 0 },
-    { 0x2F0E1000, 0, { 0, 0, 0 }, (void *)&lbl_803C95C8, 0 },
-    { 0x2F0F1000, 2, { 0, 0, 0 }, (void *)&lbl_803C95DC, 0 },
-    { 0x2F101000, 0, { 0, 0, 0 }, (void *)&lbl_803C95F8, 0 },
-    { 0x2F111000, 0, { 0, 0, 0 }, (void *)&lbl_803C960C, 0 },
-    { 0x2F800000, 0, { 0, 0, 0 }, (void *)&lbl_805749FC, 0 },
-    { 0x2F810800, 2, { 0, 0, 0 }, (void *)&lbl_803C9620, 0 },
-    { 0x7FFF0000, 0, { 0, 0, 0 }, 0, 0 },
+    { SWV_U16PAIR(0x20000C00), 2, { 0, 0, 0 }, (void *)&lbl_80574960, 0 },
+    { SWV_U16PAIR(0x20011800), 5, { 0, 0, 0 }, (void *)&lbl_80574968, 0 },
+    { SWV_U16PAIR(0x20020000), 0, { 0, 0, 0 }, (void *)&lbl_80574970, 0 },
+    { SWV_U16PAIR(0x20030000), 1, { 0, 0, 0 }, (void *)&lbl_80574978, 0 },
+    { SWV_U16PAIR(0x20040000), 1, { 0, 0, 0 }, (void *)&lbl_803C9398, 0 },
+    { SWV_U16PAIR(0x20050800), 3, { 0, 0, 0 }, (void *)&lbl_80574980, 0 },
+    { SWV_U16PAIR(0x21001000), 5, { 0, 0, 0 }, (void *)&lbl_80574988, 0 },
+    { SWV_U16PAIR(0x21011000), 8, { 0, 0, 0 }, (void *)&lbl_803C93A4, 0 },
+    { SWV_U16PAIR(0x21021000), 3, { 0, 0, 0 }, (void *)&lbl_80574990, 0 },
+    { SWV_U16PAIR(0x21031800), 8, { 0, 0, 0 }, (void *)&lbl_803C93B0, 0 },
+    { SWV_U16PAIR(0x21041000), 1, { 0, 0, 0 }, (void *)&lbl_80574998, 0 },
+    { SWV_U16PAIR(0x21050000), 1, { 0, 0, 0 }, (void *)&lbl_805749A0, 0 },
+    { SWV_U16PAIR(0x21060000), 1, { 0, 0, 0 }, (void *)&lbl_805749A8, 0 },
+    { SWV_U16PAIR(0x21071000), 6, { 0, 0, 0 }, (void *)&lbl_805749B0, 0 },
+    { SWV_U16PAIR(0x21081000), 0xA, { 0, 0, 0 }, (void *)&lbl_805749B8, 0 },
+    { SWV_U16PAIR(0x21091800), 3, { 0, 0, 0 }, (void *)&lbl_803C93BC, 0 },
+    { SWV_U16PAIR(0x210A1000), 7, { 0, 0, 0 }, (void *)&lbl_803C93C8, 0 },
+    { SWV_U16PAIR(0x21F01800), 6, { 0, 0, 0 }, (void *)&lbl_803C93D4, 0 },
+    { SWV_U16PAIR(0x22001000), 0, { 0, 0, 0 }, (void *)&lbl_803C93E0, 0 },
+    { SWV_U16PAIR(0x22011000), 2, { 0, 0, 0 }, (void *)&lbl_803C93EC, 0 },
+    { SWV_U16PAIR(0x22021000), 2, { 0, 0, 0 }, (void *)&lbl_803C93F8, 0 },
+    { SWV_U16PAIR(0x22031000), 1, { 0, 0, 0 }, (void *)&lbl_803C9404, 0 },
+    { SWV_U16PAIR(0x22041000), 2, { 0, 0, 0 }, (void *)&lbl_803C9410, 0 },
+    { SWV_U16PAIR(0x22051000), 1, { 0, 0, 0 }, (void *)&lbl_803C9420, 0 },
+    { SWV_U16PAIR(0x22061000), 4, { 0, 0, 0 }, (void *)&lbl_803C9430, 0 },
+    { SWV_U16PAIR(0x22070000), 0, { 0, 0, 0 }, (void *)&lbl_805749C0, 0 },
+    { SWV_U16PAIR(0x22080000), 0, { 0, 0, 0 }, (void *)&lbl_803C9440, 0 },
+    { SWV_U16PAIR(0x23000000), 1, { 0, 0, 0 }, (void *)&lbl_805749C8, 0 },
+    { SWV_U16PAIR(0x23010000), 1, { 0, 0, 0 }, (void *)&lbl_805749CC, 0 },
+    { SWV_U16PAIR(0x23020000), 1, { 0, 0, 0 }, (void *)&lbl_805749D4, 0 },
+    { SWV_U16PAIR(0x23030000), 1, { 0, 0, 0 }, (void *)&lbl_803C944C, 0 },
+    { SWV_U16PAIR(0x23030000), 1, { 0, 0, 0 }, (void *)&lbl_803C944C, 0 },
+    { SWV_U16PAIR(0x23040800), 8, { 0, 0, 0 }, (void *)&lbl_805749DC, 0 },
+    { SWV_U16PAIR(0x23050000), 1, { 0, 0, 0 }, (void *)&lbl_805749E4, 0 },
+    { SWV_U16PAIR(0x23060000), 0, { 0, 0, 0 }, (void *)&lbl_803C9458, 0 },
+    { SWV_U16PAIR(0x24000000), 0, { 0, 0, 0 }, (void *)&lbl_803C9468, 0 },
+    { SWV_U16PAIR(0x24010000), 0, { 0, 0, 0 }, (void *)&lbl_803C9478, 0 },
+    { SWV_U16PAIR(0x24020000), 0, { 0, 0, 0 }, (void *)&lbl_803C948C, 0 },
+    { SWV_U16PAIR(0x28000800), 3, { 0, 0, 0 }, (void *)&lbl_805749EC, 0 },
+    { SWV_U16PAIR(0x28010800), 4, { 0, 0, 0 }, (void *)&lbl_803C949C, 0 },
+    { SWV_U16PAIR(0x28021000), 1, { 0, 0, 0 }, (void *)&lbl_803C94A8, 0 },
+    { SWV_U16PAIR(0x28031000), 2, { 0, 0, 0 }, (void *)&lbl_803C94B4, 0 },
+    { SWV_U16PAIR(0x28041000), 3, { 0, 0, 0 }, (void *)&lbl_803C94C4, 0 },
+    { SWV_U16PAIR(0x28800000), 0, { 0, 0, 0 }, (void *)&lbl_803C94D0, 0 },
+    { SWV_U16PAIR(0x28810000), 0, { 0, 0, 0 }, (void *)&lbl_803C94DC, 0 },
+    { SWV_U16PAIR(0x2F000800), 6, { 0, 0, 0 }, (void *)&lbl_803C94EC, 0 },
+    { SWV_U16PAIR(0x2F010800), 4, { 0, 0, 0 }, (void *)&lbl_805749F4, 0 },
+    { SWV_U16PAIR(0x2F021000), 2, { 0, 0, 0 }, (void *)&lbl_803C94F8, 0 },
+    { SWV_U16PAIR(0x2F031000), 0, { 0, 0, 0 }, (void *)&lbl_803C9508, 0 },
+    { SWV_U16PAIR(0x2F041000), 0, { 0, 0, 0 }, (void *)&lbl_803C9518, 0 },
+    { SWV_U16PAIR(0x2F051800), 2, { 0, 0, 0 }, (void *)&lbl_803C952C, 0 },
+    { SWV_U16PAIR(0x2F060000), 0, { 0, 0, 0 }, (void *)&lbl_803C9538, 0 },
+    { SWV_U16PAIR(0x2F070000), 2, { 0, 0, 0 }, (void *)&lbl_803C9544, 0 },
+    { SWV_U16PAIR(0x2F080000), 2, { 0, 0, 0 }, (void *)&lbl_803C9554, 0 },
+    { SWV_U16PAIR(0x2F090800), 3, { 0, 0, 0 }, (void *)&lbl_803C9568, 0 },
+    { SWV_U16PAIR(0x2F0A0800), 3, { 0, 0, 0 }, (void *)&lbl_803C957C, 0 },
+    { SWV_U16PAIR(0x2F0B0000), 2, { 0, 0, 0 }, (void *)&lbl_803C9590, 0 },
+    { SWV_U16PAIR(0x2F0C0000), 2, { 0, 0, 0 }, (void *)&lbl_803C95A0, 0 },
+    { SWV_U16PAIR(0x2F0D1000), 4, { 0, 0, 0 }, (void *)&lbl_803C95B4, 0 },
+    { SWV_U16PAIR(0x2F0E1000), 0, { 0, 0, 0 }, (void *)&lbl_803C95C8, 0 },
+    { SWV_U16PAIR(0x2F0F1000), 2, { 0, 0, 0 }, (void *)&lbl_803C95DC, 0 },
+    { SWV_U16PAIR(0x2F101000), 0, { 0, 0, 0 }, (void *)&lbl_803C95F8, 0 },
+    { SWV_U16PAIR(0x2F111000), 0, { 0, 0, 0 }, (void *)&lbl_803C960C, 0 },
+    { SWV_U16PAIR(0x2F800000), 0, { 0, 0, 0 }, (void *)&lbl_805749FC, 0 },
+    { SWV_U16PAIR(0x2F810800), 2, { 0, 0, 0 }, (void *)&lbl_803C9620, 0 },
+    { SWV_U16PAIR(0x7FFF0000), 0, { 0, 0, 0 }, 0, 0 },
 };
 void *AdvScrInstSet_vtbl[0x5] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvScrInstSet_dtor, (void *)AdvScrInstSet_GetCmdTable, (void *)AdvScrInstSet_Create };
 void *AdvScrInst_vtbl[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvScrInst_dtor, (void *)AdvScrInst_Init, (void *)AdvScrInst_Uninit, (void *)ScrInst_LogCall, (void *)ScrInst_LogResult };

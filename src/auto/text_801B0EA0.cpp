@@ -315,10 +315,22 @@ M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
 
 static inline void V4_CopyFloats(struct V4 *d, const struct V4 *s) { f32 x,y,z,w; x=s->x;y=s->y;z=s->z;w=s->w;d->x=x;d->y=y;d->z=z;d->w=w; }
 
+#ifdef TARGET_PC
+static inline V4Words V4_Scale(const struct V4 *a, f32 f) { M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32); V4Words pc_r; ((void (*)(void *, const void *, f32))IzVec_Scale)(&pc_r, (const void *)(a), f); return pc_r; } /* PC: struct return of a void out-pointer function (PPC: hidden r3); i386 sret would not match */
+#else
 static inline V4Words V4_Scale(const struct V4 *a, f32 f) { M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32); return ((V4Words (*)(const struct V4 *, f32))IzVec_Scale)(a, f); }
+#endif
 
+#ifdef TARGET_PC
+static inline V4Words V4_Add(const struct V4 *a, const struct V4 *b) { V4Words pc_r; ((void (*)(void *, const void *, const void *))IzVec_Add)(&pc_r, (const void *)(a), (const void *)((s32)b)); return pc_r; } /* PC: struct return of a void out-pointer function (PPC: hidden r3); i386 sret would not match */
+#else
 static inline V4Words V4_Add(const struct V4 *a, const struct V4 *b) { return ((V4Words (*)(const struct V4 *, s32))IzVec_Add)(a, (s32)b); }
+#endif
+#ifdef TARGET_PC
+static inline V4Words V4_Sub(const struct V4 *a, V4 *b) { V4Words pc_r; ((void (*)(void *, const void *, const void *))IzVec_Sub)(&pc_r, (const void *)(a), (const void *)(b)); return pc_r; } /* PC: struct return of a void out-pointer function (PPC: hidden r3); i386 sret would not match */
+#else
 static inline V4Words V4_Sub(const struct V4 *a, V4 *b) { return ((V4Words (*)(const void *, const void *))IzVec_Sub)(a, b); }
+#endif
 
 static inline BOOL Actor_fn_801C113C_Is0(void *arg0) {
     s32 fn_801C113C(void *);
@@ -802,7 +814,7 @@ else goto alternate;
 }else{alternate:resource=arg0->f3F4;}
 
 if(!resource){SlgCollisionObj_ctor2(&query,-1);return;}
-tag=0x53484457;GnuCcol_SelectGroupById(resource,IzFourCC(__lwbrx(&tag,0)));
+tag=SWV_FOURCC(0x53484457);GnuCcol_SelectGroupById(resource,IzFourCC(__lwbrx(&tag,0)));
 count=((u32)resource->f1C);
 if(!count){SlgCollisionObj_ctor2(&query,-1);return;}
 vertices[0].u=0.0f;vertices[0].v=0.0f;

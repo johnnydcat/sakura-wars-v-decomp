@@ -54,7 +54,11 @@ s32 SlgUnit_CreateThinker(void);
 
 s32 SlgUnit_CreateState(void);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 extern const s32 lbl_803BCA40[];
 
@@ -85,9 +89,21 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80140A2C *owner, s32 id, s
 
 extern void *SlgUnitChar80003_vtbl[];
 
+#ifdef TARGET_PC
+void *SlgUnitChar80003_ctor(SlgUnitChar80003 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: r4-r7 passed through to SlgUnit_ctor */
+#else
 void *SlgUnitChar80003_ctor(SlgUnitChar80003 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *a);
+#endif
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitChar80003_vtbl;
     arg0->f34 = &SlgUnitChar80003_vtbl[14];
     return arg0;
@@ -169,9 +185,17 @@ M2C_UNK SlgUnitChar80003_dtor(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitChar80003_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitChar80003_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitChar80003_dtor(void *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitChar80003_dtor)(arg0 - offsetof(SlgUnit, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitChar80003_dtor)(arg0 - offsetof(SlgUnit, f34));
+#endif
 }
 
 s32 SlgGrid_UpdateCollisionObj(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);

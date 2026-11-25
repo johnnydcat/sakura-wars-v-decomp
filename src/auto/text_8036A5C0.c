@@ -382,13 +382,29 @@ void HyObject_FreeBuffers(s32 arg0) {
 
 s32 HyObject_AllocPose(HyObject *arg0) {
     void HyObject_FreePose(HyObject *);
+#ifdef TARGET_PC
+    s32 HyPose_GetSize(s32); /* PC: returns the size (tail call to IzPose_CalcSize) */
+#else
     void HyPose_GetSize(s32);
+#endif
+#ifdef TARGET_PC
+    s32 HyAlloc(s32);
+#else
     s32 HyAlloc();
+#endif
 
     if (arg0->f40 != 0) {
         HyObject_FreePose(arg0);
+#ifdef TARGET_PC
+        /* PC: r3 = HyPose_GetSize(), passed below */
+#else
         HyPose_GetSize(arg0->f40);
+#endif
+#ifdef TARGET_PC
+        arg0->fF0 = HyAlloc(HyPose_GetSize(arg0->f40));
+#else
         arg0->fF0 = HyAlloc();
+#endif
         if (arg0->fF0 != 0) {
             return 1;
         }
@@ -668,7 +684,11 @@ s32 HyObject_GetNodeMatrix(HyObject *arg0, u8 *arg1, s32 arg2) {
     Obj80439240_f40 *temp_r6;
 
     temp_r6 = ((void *)arg0->f40);
+#ifdef TARGET_PC
+    if ((temp_r6 != NULL) && (arg2 >= 0) && (temp_r6->f7C > arg2) && (HyObject_UpdatePose(arg0) /* PC: r3 = arg0 */ != 0)) {
+#else
     if ((temp_r6 != NULL) && (arg2 >= 0) && (temp_r6->f7C > arg2) && (HyObject_UpdatePose() != 0)) {
+#endif
         if (arg1 != NULL) {
             IzMtx_Copy((s32) arg1, HyPose_GetNodeMatrix(arg0->fF0, arg2));
         }
@@ -686,7 +706,11 @@ s32 HyObject_GetNodeMatrixPtr(HyObject *arg0, s32 arg1) {
     Obj80439240_f40 *temp_r5;
 
     temp_r5 = ((void *)arg0->f40);
+#ifdef TARGET_PC
+    if ((temp_r5 != NULL) && (arg1 >= 0) && ((s32) temp_r5->f7C > arg1) && (HyObject_UpdatePose(arg0) /* PC: r3 = arg0 */ != 0)) {
+#else
     if ((temp_r5 != NULL) && (arg1 >= 0) && ((s32) temp_r5->f7C > arg1) && (HyObject_UpdatePose() != 0)) {
+#endif
         return HyPose_GetNodeMatrix(arg0->fF0, arg1);
     }
     return 0;
@@ -698,7 +722,11 @@ s32 HyObject_SetNodeMatrix(HyObject *arg0, s32 arg1, s32 arg2) {
     Obj80439240_f40 *temp_r6;
 
     temp_r6 = ((void *)arg0->f40);
+#ifdef TARGET_PC
+    if ((temp_r6 != NULL) && (arg1 >= 0) && ((s32) temp_r6->f7C > arg1) && (HyObject_UpdatePose(arg0) /* PC: r3 = arg0 */ != 0)) {
+#else
     if ((temp_r6 != NULL) && (arg1 >= 0) && ((s32) temp_r6->f7C > arg1) && (HyObject_UpdatePose() != 0)) {
+#endif
         return HyPose_SetNodeMatrix(arg0->fF0, ((void *)arg0->f40), arg1, arg2);
     }
     return 0;
@@ -1333,9 +1361,17 @@ extern void *gHyNodeCallbackRootMtx;
             obj->f10C = 0;
         } else if ((s32) obj->f10C == 0) {
             if (HyObject_HasBlendPose(arg0) == 0) {
+#ifdef TARGET_PC
+                ((void (*)(s32,s32,s32,s32,f32,f32,f32))HyPose_CalcMotionBlend)(obj->fF0, obj->f40, obj->f60, obj->f48, obj->f64, self->f4C, obj->f68);
+#else
                 ((void (*)(s32,s32,s32,f32,s32,f32,f32))HyPose_CalcMotionBlend)(obj->fF0, obj->f40, obj->f60, obj->f64, obj->f48, self->f4C, obj->f68);
+#endif
             } else {
+#ifdef TARGET_PC
+                ((void (*)(s32,s32,s32,s32,f32,f32,f32))HyPose_CalcLocalMotionBlend)(obj->f100, obj->f40, obj->f60, obj->f48, obj->f64, self->f4C, obj->f68);
+#else
                 ((void (*)(s32,s32,s32,f32,s32,f32,f32))HyPose_CalcLocalMotionBlend)(obj->f100, obj->f40, obj->f60, obj->f64, obj->f48, self->f4C, obj->f68);
+#endif
                 obj->f108 = (s32) obj->f48;
                 HyPose_LocalToWorld(obj->fF0, obj->f40, obj->f100);
             }
@@ -1398,7 +1434,11 @@ M2C_UNK HyBase_dtor(void *, s32);
 
 f32 HyMorphMotion_GetFrameCount(void *arg0);
 
+#ifdef TARGET_PC
+s32 HyPose_GetSize(s32 arg0);
+#else
 void HyPose_GetSize(s32 arg0);
+#endif
 
 void HyPose_SetBindPose(s32 arg0, s32 arg1);
 

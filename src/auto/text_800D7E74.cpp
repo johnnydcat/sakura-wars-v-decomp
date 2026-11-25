@@ -15,7 +15,11 @@ typedef struct Str803BA568 {
     /* 0x01B */ u8 pad1B[0x5];
 } Str803BA568;
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T800D8F24_temp_r4_2: object behind SysSuspendSave_StateStart:temp_r3, SysSuspendSave_StateStart:temp_r3_2, SysSuspendSave_StateStart:temp_r3_3, SysSuspendSave_StateStart:temp_r3_4 (+1 more) (inferred from its accesses, s51) */
@@ -186,7 +190,11 @@ SysMenuItem *SysMenuItem_GetChild(SysMenuItem *, s32);
 
 struct StateObj34 {
     u8 pad[0x34];
+#ifdef TARGET_PC
+    swv_ptmf state;
+#else
     void (StateObj34::*state)();
+#endif
     void StateA();
     void StateB();
     void StateC();
@@ -198,7 +206,11 @@ struct StateObj34 {
 };
 struct StateObj {
     u8 pad[0x50];
+#ifdef TARGET_PC
+    swv_ptmf state;
+#else
     void (StateObj::*state)();
+#endif
     u8 pad5C[0xC];
     s32 unk68;
     s32 unk6C;
@@ -334,6 +346,9 @@ M2C_UNK SysTaskBase_DecWait(SysOption *arg0, void *arg1, f32 farg0) {
     if (lbl_80572090 < arg0->f44) {
         arg0->f44 -= farg0;
     }
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 M2C_UNK SysTaskBase_RunState(StateObj34 *ptr) {
@@ -344,9 +359,17 @@ if(arg0->unk48>0) arg0->unk48--;
 while(arg0->state) {
 if(arg0->unk48>0) break;
 if(arg0->unk40 && lbl_80572090 < arg0->unk44) break;
+#ifdef TARGET_PC
+swv_ptmf prev=arg0->state;
+#else
 void (StateObj34::*prev)()=arg0->state;
+#endif
 prev4C=arg0->unk4C;
+#ifdef TARGET_PC
+swv_pmf<void()>::call(arg0, arg0->state);
+#else
 (arg0->*arg0->state)();
+#endif
 if(prev==arg0->state && prev4C==arg0->unk4C) break;
 }
 }
@@ -410,9 +433,17 @@ void SysSaveLoadBase_RunCmd(StateObj *arg0) {
         if (arg0->unk68 > 0) {
             break;
         }
+#ifdef TARGET_PC
+        swv_ptmf prev = arg0->state;
+#else
         void (StateObj::*prev)() = arg0->state;
+#endif
         s32 prev6C = arg0->unk6C;
+#ifdef TARGET_PC
+        swv_pmf<void()>::call(arg0, arg0->state);
+#else
         (arg0->*arg0->state)();
+#endif
         if (prev == arg0->state && prev6C == arg0->unk6C) {
             break;
         }
@@ -689,7 +720,7 @@ void SysMenuItem_RemoveChild(SysMenuItem *arg0, SysMenuItem *arg1) {
 
 void SysMenuItem_DeleteChildren(SysMenuItem *arg0) {
     while ((arg0->f30) != 0) {
-        delete ((GnkTaskV *)arg0->f30);
+        SWV_VDELETE(((GnkTaskV *)arg0->f30));
     }
 }
 
@@ -1147,7 +1178,11 @@ M2C_UNK SysCaution_ReqCmdClose(s32);
 M2C_UNK GnkSequenceLockHold();
 M2C_UNK GnkHbmDisable(M2C_UNK);
 void SysSaveLoadManager_BuildSystemFile();
+#ifdef TARGET_PC
+void SysSaveLoadManager_McSave(s32);
+#else
 void SysSaveLoadManager_McSave();
+#endif
 s32 SysSaveLoadManager_IsBusy(void);
 s32 SysSaveLoadManager_GetResult();
 M2C_UNK SysSaveLoadBase_EndCmd(Obj803ED49C *,M2C_UNK);
@@ -1164,7 +1199,11 @@ case 1:
 SysSaveLoadManager_BuildSystemFile(); SysSaveLoadManager_SaveSuspendFile();
 arg0->f6C++; break;
 case 2:
+#ifdef TARGET_PC
+SysSaveLoadManager_McSave(GnkGetBufferHeap((s32 *)arg0)); /* PC: r3 = the heap GnkGetBufferHeap returned */
+#else
 GnkGetBufferHeap((s32 *)arg0); SysSaveLoadManager_McSave();
+#endif
 arg0->f6C++; break;
 case 3:
 if(SysSaveLoadManager_IsBusy()==0) {
@@ -1258,7 +1297,11 @@ void SysSuspendWork_Phase2Pre(SysSuspendWork *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void * SysSuspendWork_Create(s32 arg0) {
+#else
 void SysSuspendWork_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     SysSuspendWork *temp_r3;
 
@@ -1266,6 +1309,9 @@ void SysSuspendWork_Create(s32 arg0) {
     if (temp_r3 != 0) {
         SysSuspendWork_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 SysSuspendWork_Get(void) {
@@ -1344,11 +1390,20 @@ s32 SysSuspendWork_SaveAdvGame(void) {
 
 s32 SysSuspendWork_LoadAdvGame(void) {
     s32 SysSuspendWork_GetAdvGameWork();
+#ifdef TARGET_PC
+    s32 AdvSuspend_LoadGame(void *);
+    s32 work = SysSuspendWork_GetAdvGameWork();
+    if (work == 0) {
+        return 0;
+    }
+    return AdvSuspend_LoadGame((void *)work) != 0; /* r3 = GetAdvGameWork() result */
+#else
     s32 AdvSuspend_LoadGame();
     if (SysSuspendWork_GetAdvGameWork() == 0) {
         return 0;
     }
     return AdvSuspend_LoadGame() != 0;
+#endif
 }
 
 void *SysOverwriteConfirm_ctor(SysSaveLoadBase *arg0, s32 arg1, s32 arg2) {
@@ -1370,9 +1425,15 @@ void SysOverwriteConfirm_StateStart(SysOverwriteConfirm *arg0) {
     union {
         u32 word;
         struct {
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+            u32 rest : 30;
+            u32 b : 1;
+            u32 a : 1;
+#else
             u32 a : 1;
             u32 b : 1;
             u32 rest : 30;
+#endif
         } bits;
     } flags;
 
@@ -1488,7 +1549,11 @@ void SysPlayTime_Phase1Pre(SysPlayTime *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void * SysPlayTime_Create(s32 arg0) {
+#else
 void SysPlayTime_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     SysPlayTime *temp_r3;
 
@@ -1496,6 +1561,9 @@ void SysPlayTime_Create(s32 arg0) {
     if (temp_r3 != 0) {
         SysPlayTime_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 SysPlayTime_Get(void) {
@@ -1580,7 +1648,7 @@ IzHeap_Free(arg0->f54,arg0->f58,0);
 arg0->f58=0;
 }
 q=arg0->f5C;
-if(q) {delete q; arg0->f5C=0;}
+if(q) {SWV_VDELETE(q); arg0->f5C=0;}
 if(gSysGameInfo==(T_lbl_8056FED0 *)arg0) gSysGameInfo=0;
 if(arg0) GnkTask_dtor(arg0,0);
 if(arg1>0) GnkTask_Delete(arg0);
@@ -1634,7 +1702,7 @@ arg0->f4C++;
 break;
 } case 4: {
 p=(GnkTaskV *)arg0->f5C;
-if(p) { delete p; arg0->f5C=0; }
+if(p) { SWV_VDELETE(p); arg0->f5C=0; }
 p=(GnkTaskV *)GnkNew(0xB9C);
 if(p) p=(GnkTaskV *)SlgGameInfo_ctor(p);
 arg0->f5C=(GnuFile *)p;
@@ -1644,7 +1712,7 @@ IzHeap_Free(arg0->f54,arg0->f58,0);
 arg0->f58=0;
 }
 p=(GnkTaskV *)arg0->f5C;
-if(p) { delete p; arg0->f5C=0; }
+if(p) { SWV_VDELETE(p); arg0->f5C=0; }
 arg0->f34 = *(Pmf *)&SysGameInfo_StateLoad_pmf3;
 arg0->f4C=0;
 } else {
@@ -1666,7 +1734,11 @@ break;
 
 #pragma pop
 
+#ifdef TARGET_PC
+void * SysGameInfo_Create(s32 arg0) {
+#else
 void SysGameInfo_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     Obj803ED598 *temp_r3;
 
@@ -1674,6 +1746,9 @@ void SysGameInfo_Create(s32 arg0) {
     if (temp_r3 != 0) {
         SysGameInfo_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 SysGameInfo_IsLoading(void) {
@@ -1788,6 +1863,9 @@ void *SysGameInfo_vtbl[14] = {
 };
 
 /* .rodata 803BA128-803BA588 */
+#ifdef TARGET_PC
+extern const u8 lbl_803BA4C0[144] = { 0x10, 0, 0x10, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0x20, 0, 0x20, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0x10, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0x20, 0, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0x40, 0, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 lbl_803BA4C0[144] = {
     0, 0, 0, 0, 0, 0x10, 0, 0x10, 0, 0, 0, 0, 1, 0, 0, 0,
     0, 0, 0, 0, 0, 0x20, 0, 0x20, 0, 0, 0, 0, 2, 0, 0, 0,
@@ -1799,6 +1877,7 @@ extern const u8 lbl_803BA4C0[144] = {
     0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 0, 0x80, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
+#endif
 extern const char lbl_803BA550[24] = "Suspend Work Alloc Fail";
 extern const Str803BA568 lbl_803BA568 = {
     "def+IF/ECATCH",

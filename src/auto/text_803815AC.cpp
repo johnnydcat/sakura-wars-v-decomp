@@ -44,11 +44,20 @@ typedef struct ChainObj {
 struct ObjBase { u8 pad[0x10]; };
 
 struct ObjVt18 : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_ObjVt18; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void s0() { return SWV_VFN(swv_vt_ObjVt18, 0x8, void (*)(void *))((void *)this); }
+    void s1() { return SWV_VFN(swv_vt_ObjVt18, 0xC, void (*)(void *))((void *)this); }
+    void s2() { return SWV_VFN(swv_vt_ObjVt18, 0x10, void (*)(void *))((void *)this); }
+    void s3() { return SWV_VFN(swv_vt_ObjVt18, 0x14, void (*)(void *))((void *)this); }
+    void s4() { return SWV_VFN(swv_vt_ObjVt18, 0x18, void (*)(void *))((void *)this); }
+#else
     virtual void s0();
     virtual void s1();
     virtual void s2();
     virtual void s3();
     virtual void s4();
+#endif
 };
 
 M2C_UNK GnkDelete(void *);
@@ -69,11 +78,19 @@ void IzfsFile_ReadCallback(void) {
     lbl_80570AA0 = 2;
 }
 
+#ifdef TARGET_PC
+void *IzfsFile_ctor(IzfsFile *arg0, s32 arg1, s32 arg2) {
+#else
 void *IzfsFile_ctor(IzfsFile *arg0) {
+#endif
     void *IzFileBase_ctor(void *arg0, s32 arg1, s32 arg2);
     extern void * IzfsFile_vtbl[];
 
+#ifdef TARGET_PC
+    IzFileBase_ctor(arg0, arg1, arg2); /* r4, r5 passed through per asm */
+#else
     ((void * (*)(void *))IzFileBase_ctor)(arg0);
+#endif
     arg0->f10 = IzfsFile_vtbl;
     arg0->fC0 = -1;
     return arg0;
@@ -245,7 +262,11 @@ s32 fn_803819B0(void) {
 }
 
 f32 IzPowI(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    f64 pow(f64, f64);
+#else
     f64 pow(f32, f32);
+#endif
     return (f32) pow((f32) arg0, (f32) arg1);
 }
 

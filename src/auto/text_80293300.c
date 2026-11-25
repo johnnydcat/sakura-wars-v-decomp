@@ -66,6 +66,23 @@ f32 CosFIdx__Q24nw4r4mathFf(f32 fidx) {
 
 /* nw4r::math::SinCosFIdx (paired-single asm block in nw4r itself) */
 
+#ifdef TARGET_PC
+/* PC: the paired-single SinCosFIdx block in C (GQR3 = u16 quantiser: truncating cast) */
+void Lock__Q34nw4r2ut2LCFv(f32 *pSin, f32 *pCos, f32 fidx) {
+    f32 abs_fidx = __builtin_fabsf(fidx);
+    u16 idx;
+    f32 r;
+    const SinCosSample802932CC *e;
+    while (abs_fidx > lbl_80574F80) {
+        abs_fidx -= lbl_80574F80;
+    }
+    idx = nw4r_F32ToU16(abs_fidx);
+    r = abs_fidx - nw4r_U16ToF32(idx);
+    e = &lbl_803D2EC8[idx & 0xff];
+    *pCos = e->cos_val + r * e->cos_delta;
+    *pSin = (fidx >= 0.0f) ? (e->sin_val + r * e->sin_delta) : -(e->sin_val + r * e->sin_delta);
+}
+#else
 void Lock__Q34nw4r2ut2LCFv(register f32 *pSin, register f32 *pCos, register f32 fidx) {
     register u32 idx;
     register f32 abs_fidx;
@@ -105,6 +122,7 @@ void Lock__Q34nw4r2ut2LCFv(register f32 *pSin, register f32 *pCos, register f32 
         psq_st result, 0(pSin), 1, 0
     }
 }
+#endif
 
 /* nw4r::math::AtanFIdx with its inline AtanFIdx_ */
 static inline f32 AtanFIdx_802932CC(f32 x) {

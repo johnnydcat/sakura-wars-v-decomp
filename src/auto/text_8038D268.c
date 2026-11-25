@@ -343,16 +343,37 @@ if(previous) *previous|=0xB800;
 }
 }
 
+#ifdef TARGET_PC
+void * HyModelData_Create(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void HyModelData_Create(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
     M2C_UNK HyModelData_Bind(s32, s32);
     IzStdMemZero(arg0, 0x30);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)HyModelData_Bind(arg0, arg1); /* PC: the PPC returned its r3 */
+#else
     HyModelData_Bind(arg0, arg1);
+#endif
 }
 
+#ifdef TARGET_PC
+void HyModelData_Destroy(void *arg0) {
+#else
 void HyModelData_Destroy(void) {
+#endif
+#ifdef TARGET_PC
+    void HyModelData_Release(void *);
+#else
     void HyModelData_Release();
+#endif
+#ifdef TARGET_PC
+    HyModelData_Release(arg0);
+#else
     HyModelData_Release();
+#endif
 }
 
 s32 HyModelData_GetKind(u32 **arg0) {

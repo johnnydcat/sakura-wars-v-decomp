@@ -127,21 +127,46 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct VSwitch {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VSwitch; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VSwitch, 0x8, void (*)(void *))((void *)this); }
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VSwitch, 0xC, void (*)(void *, s32))((void *)this, a0); }
+    void v02(s32 a0) { return SWV_VFN(swv_vt_VSwitch, 0x10, void (*)(void *, s32))((void *)this, a0); }
+    void v03() { return SWV_VFN(swv_vt_VSwitch, 0x14, void (*)(void *))((void *)this); }
+    void v04(s32 a0) { return SWV_VFN(swv_vt_VSwitch, 0x18, void (*)(void *, s32))((void *)this, a0); }
+    void v05(s32 a0) { return SWV_VFN(swv_vt_VSwitch, 0x1C, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01(s32 arg);
     virtual void v02(s32 arg);
     virtual void v03();
     virtual void v04(s32 arg);
     virtual void v05(s32 arg);
+#endif
 };
 
 struct DelObjC {
     u8 pad[0xC];
+#ifdef TARGET_PC
+    void *swv_vt_DelObjC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObjC, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObjC();
+#endif
 };
 
 struct VEntry {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VEntry; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VEntry, 0x8, void (*)(void *))((void *)this); }
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0xC, void (*)(void *, s32))((void *)this, a0); }
+    void v02(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0x10, void (*)(void *, s32))((void *)this, a0); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VEntry, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_VEntry, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VEntry, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01(s32 arg);
     virtual void v02(s32 arg);
@@ -149,6 +174,7 @@ struct VEntry {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg);
+#endif
 };
 
 M2C_UNK GnkTagErrorf(s32, void *, ...);
@@ -270,7 +296,7 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
     Obj803ED380_Create((s32) arg0, 1, 0x80, 0x80);
     p = ((GnkTaskV*)arg0->f5C);
     if (p != NULL) {
-        delete p;
+        SWV_VDELETE(p);
         arg0->f5C = (s32)NULL;
     }
     obj = (GnkPadClient *)GnkNew(0x24);
@@ -282,7 +308,7 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
     obj->f18 = 0;
     p = ((GnkTaskV*)arg0->f58);
     if (p != NULL) {
-        delete p;
+        SWV_VDELETE(p);
         arg0->f58 = 0;
     }
     obj = (GnkPadClient *)GnkNew(0x218);
@@ -295,7 +321,7 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
     arg0->f58->f1B0 = fn_800D88EC();
     p = ((GnkTaskV*)arg0->f90);
     if (p != NULL) {
-        delete p;
+        SWV_VDELETE(p);
         arg0->f90 = 0;
     }
     obj = (GnkPadClient *)GnkTask_New(0x54);
@@ -322,10 +348,10 @@ if(arg0) {
 arg0->f10=SysEyecatch_vtbl;
 GnkMsStopBGM(((void*)arg0->f50));
 arg0->f50 = 0;
-p=((GnkTaskV*)arg0->f90); if(p) { delete p; arg0->f90=0; }
+p=((GnkTaskV*)arg0->f90); if(p) { SWV_VDELETE(p); arg0->f90=0; }
 lbl_8044AE00[2]=0;
-p=((GnkTaskV*)arg0->f58); if(p) { delete p; arg0->f58=0; }
-p=((GnkTaskV*)arg0->f5C); if(p) { delete p; arg0->f5C = 0; }
+p=((GnkTaskV*)arg0->f58); if(p) { SWV_VDELETE(p); arg0->f58=0; }
+p=((GnkTaskV*)arg0->f5C); if(p) { SWV_VDELETE(p); arg0->f5C = 0; }
 GnkMsLoadSoundHeap(((void*)arg0->f98));
 r=SysPlayTime_Get();
 r->f18=r->f18&0xF10F7FFF;
@@ -437,7 +463,7 @@ SysEyecatch *arg0 = ptr;
 void fn_800CEAB0(SysEyecatch *); 
 s32 delta; T_SysEyecatch_State2_input *input; u32 flags;
 if(arg0->f4C==0){
-input=(T_SysEyecatch_State2_input *)(arg0->f58);delta=0;flags=input->f64;
+input=(T_SysEyecatch_State2_input *)(arg0->f58);delta=0;flags=SWV_U64_LO(input->f64);
 if(flags&0x20000000)delta=1;
 if(flags&0x10000000)delta--;
 if(delta){SysSE_Play(0x9C42,0,0);
@@ -446,7 +472,7 @@ arg0->f68+=delta;
 if(arg0->f68>5)(arg0)->f68=0;
 if(arg0->f68<0)(arg0)->f68=5;
 fn_800CEAB0(arg0);arg0->f44=8.0f;
-}else if(input->f54&0x01000000){
+}else if(SWV_U64_LO(input->f54)&0x01000000){
 switch(arg0->f68){
 case 0:
 if(arg0->f54==0){
@@ -715,7 +741,17 @@ void SysEyecatch_State7(Obj803ECECC *arg0) {
     case 0x12C:
         GnkMsFadeBGM(arg0->f50, 0.0f, 1.5f);
         {
-            struct VObj64 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
+            struct VObj64 { s32 pad; 
+#ifdef TARGET_PC
+            void *swv_vt_VObj64; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+            void v00() { return SWV_VFN(swv_vt_VObj64, 0x8, void (*)(void *))((void *)this); }
+            void v01() { return SWV_VFN(swv_vt_VObj64, 0xC, void (*)(void *))((void *)this); }
+            void v02() { return SWV_VFN(swv_vt_VObj64, 0x10, void (*)(void *))((void *)this); }
+            void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VObj64, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+#else
+            virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0;
+#endif
+             };
             ((VObj64 *)arg0->f64)->v03(0x33, 1);
         }
         arg0->f44 = 150.0f;
@@ -796,7 +832,12 @@ void SysEyecatch_CreateSubTasks(SysEyecatch *arg0) {
             arg0->f74 = 1;
             break;
         }
+#ifdef TARGET_PC
+        Obj803ECF08_f78 *vObj803ECF08_f78;
+        vObj803ECF08_f78 = (Obj803ECF08_f78 *)(arg0->f78);
+#else
         Obj803ECF08_f78 *vObj803ECF08_f78 = (Obj803ECF08_f78 *)(arg0->f78);
+#endif
         if (vObj803ECF08_f78->f4 & 0x80000000) break;
         arg0->f74 = 3;
     case 3:
@@ -1151,7 +1192,7 @@ void SysMcIcon_Phase2Pre(SysMcIcon *arg0) {
  obj=(IzFile *)arg0->f38;p=obj->f0;
  busy=p?p->f4&0x80000000:0;
  if(!busy){
- delete (DelObjC*)obj;
+ SWV_VDELETE((DelObjC*)obj);
  arg0->f38=NULL;arg0->f34++;
  case 4:
  TPLBind(arg0->f40);

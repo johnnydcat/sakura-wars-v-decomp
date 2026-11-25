@@ -28,7 +28,11 @@ Ret80022978 AbkAction_ctor();
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -55,7 +59,11 @@ void AbkAction_AddParam(void);
 M2C_UNK AbkAction20_ctor(AbkAction20 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 passed through */
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4 = AbkAction20_vtbl;
     arg0->f38 = 0;
     arg0->f34 = 0;
@@ -65,7 +73,11 @@ M2C_UNK AbkAction20_ctor(AbkAction20 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
 
 void *AbkAction20_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -76,7 +88,11 @@ void *AbkAction20_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction20_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction20_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction20_ctor(AbkAction20 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -84,6 +100,9 @@ void AbkAction20_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction20_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction20_GetType(void) {
@@ -94,7 +113,11 @@ void AbkAction20_CalcEnter(s32 *arg0) {
     *arg0 |= 0x10000000;
 }
 
+#ifdef TARGET_PC
+void AbkAction20_CalcUpdate(AbkAction20 *arg0, s32 swv_r4, f32 farg0) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction20_CalcUpdate(AbkAction20 *arg0, f32 farg0) {
+#endif
     s32 IzFtoI(f32);
     
     u32 b0;

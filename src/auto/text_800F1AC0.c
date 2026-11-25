@@ -65,9 +65,21 @@ void *GnkTask_New(s32);
 
 /* T_fn_800F1AC0_arg0: what arg0 of SlgUnitDoukokuF_ctor points to */
 typedef struct T_fn_800F1AC0_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_800F1AC0_arg0;
+#ifdef TARGET_PC
+void *SlgUnitDoukokuF_ctor(T_fn_800F1AC0_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+#else
 void *SlgUnitDoukokuF_ctor(T_fn_800F1AC0_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor();
+#endif
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnit_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitDoukokuF_vtbl);
     arg0->f34 = ((u8 *)SlgUnitDoukokuF_vtbl) + 0x38;
     return arg0;
@@ -99,7 +111,11 @@ void SlgUnitDoukokuF_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitDoukokuF_dtor((char *) arg0 - 0x34, arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitDoukokuG_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitDoukokuG_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitDoukokuG_ctor();
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -108,11 +124,18 @@ void SlgUnitDoukokuG_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitDoukokuG_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitDoukokuG_ctor(void *arg0);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 const s32 lbl_803BCA40[];
 

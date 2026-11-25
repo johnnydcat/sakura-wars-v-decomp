@@ -129,10 +129,18 @@ void SlgArmsText_Print(void*,void*,s32);
 void SlgArmsSprite_SetupCoordinateText(void*,void*);
 struct Actor801499A8 { /* the entries of SlgArmsAreaView::f60 (class not identified): only slot 3 is called */
  u8 pad[0x10];
+#ifdef TARGET_PC
+ void *swv_vt_Actor801499A8; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+ void v0() { return SWV_VFN(swv_vt_Actor801499A8, 0x8, void (*)(void *))((void *)this); }
+ void v1() { return SWV_VFN(swv_vt_Actor801499A8, 0xC, void (*)(void *))((void *)this); }
+ void v2() { return SWV_VFN(swv_vt_Actor801499A8, 0x10, void (*)(void *))((void *)this); }
+ s32 v3(s32 a0) { return SWV_VFN(swv_vt_Actor801499A8, 0x14, s32 (*)(void *, s32))((void *)this, a0); }
+#else
  virtual void v0();
  virtual void v1();
  virtual void v2();
  virtual s32 v3(s32);
+#endif
 };
 extern T_lbl_8056FF40 *gSlgPadSys;
 s32 SlgGetCharCategory(s32);
@@ -241,9 +249,15 @@ static inline void *actor_items(SlgArmsAreaView *arg0, s32 slot) {
     return arg0->f60[slot];
 }
 
+#ifdef TARGET_PC
+void SlgArmsAreaCorDiagram_dtor_thunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgArmsAreaCorDiagram_dtor(s32, s32);
+    SlgArmsAreaCorDiagram_dtor(arg0 - offsetof(Obj804018F0, f34), arg1); /* PC: r4 passed through */
+#else
 void SlgArmsAreaCorDiagram_dtor_thunk(s32 arg0) {
     M2C_UNK SlgArmsAreaCorDiagram_dtor(s32);
     SlgArmsAreaCorDiagram_dtor(arg0 - offsetof(Obj804018F0, f34));
+#endif
 }
 
 void SlgArmsAreaCorDiagram_Procedure_thunk(s32 arg0) {
@@ -251,11 +265,19 @@ void SlgArmsAreaCorDiagram_Procedure_thunk(s32 arg0) {
     SlgArmsAreaCorDiagram_Procedure(arg0 - offsetof(Obj804018F0, f34));
 }
 
+#ifdef TARGET_PC
+void *SlgArmsAreaView_ctor(SlgArmsAreaView *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK GnkPrintf(const char *, ...);
+    M2C_UNK SlgArmsBase_ctor(void *, s32, s32);
+
+    SlgArmsBase_ctor(arg0, arg1, arg2); /* PC: r3..r5 forwarded */
+#else
 void *SlgArmsAreaView_ctor(SlgArmsAreaView *arg0) {
     M2C_UNK GnkPrintf(const char *, ...);
     M2C_UNK SlgArmsBase_ctor();
 
     SlgArmsBase_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgArmsAreaView_vtbl);
     arg0->f34 = &SlgArmsAreaView_vtbl[14];
     arg0->f0 = 0x56414153;

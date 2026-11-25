@@ -30,7 +30,11 @@ struct T_fn_8006560C_value { T_fn_8006560C_value_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 extern StrPool_803B7D78 lbl_803B7D78;
 

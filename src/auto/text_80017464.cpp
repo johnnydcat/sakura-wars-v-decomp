@@ -56,7 +56,7 @@ typedef struct Obj803DFDC8_f48 Obj803DFDC8_f48;
     u32 f54;
 struct Obj803DFDC8_f48 { Obj803DFDC8_f48_MEMBERS };
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 extern s32 gGnkSequenceUnlocked;
 extern s32 gGnkSequenceEndRequest;
@@ -87,7 +87,11 @@ s32 GnkIsSequenceEnd(void) {
     return 0;
 }
 
+#ifdef TARGET_PC
+void * GnkSystemMonitor_Create(s32 arg0) {
+#else
 void GnkSystemMonitor_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK GnkSystemMonitor_ctor(GnkSystemMonitor *, s32);
     GnkSystemMonitor *temp_r3;
@@ -96,6 +100,9 @@ void GnkSystemMonitor_Create(s32 arg0) {
     if (temp_r3 != 0) {
         GnkSystemMonitor_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 void GnkSystemMonitor_Enable(void) {
@@ -113,8 +120,16 @@ void GnkSystemMonitor_Disable(void) {
 
 M2C_UNK GnkSystemMonitor_ctor(GnkSystemMonitor *arg0, s32 arg1) {
     void *GnkPadClient_ctor(void *, s32);
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(GnkTask *, void *);
+#else
     M2C_UNK GnkTask_ctor2(GnkTask *);
+#endif
+#ifdef TARGET_PC
+    M2C_UNK HyDebugViewer_Create(s32);
+#else
     M2C_UNK HyDebugViewer_Create();
+#endif
     M2C_UNK HyDebugViewer_SetEnable(s32);
     M2C_UNK HyDebugViewer_SetTextSize(s32);
     M2C_UNK HyDebugViewer_SetTextColor(s32);
@@ -124,7 +139,11 @@ M2C_UNK GnkSystemMonitor_ctor(GnkSystemMonitor *arg0, s32 arg1) {
     Obj803DFDC8_f48 *temp_r3;
     Obj803DFDC8_f48 *var_r3;
 
+#ifdef TARGET_PC
+    GnkTask_ctor2((GnkTask *)arg0, (void *)arg1);
+#else
     GnkTask_ctor2((GnkTask *)arg0);
+#endif
     arg0->f10 = GnkSystemMonitor_vtbl;
     arg0->f34 = 0;
     arg0->f38 = 0x3C;
@@ -137,7 +156,11 @@ M2C_UNK GnkSystemMonitor_ctor(GnkSystemMonitor *arg0, s32 arg1) {
         var_r3 = (Obj803DFDC8_f48 *)GnkPadClient_ctor((void *) temp_r3, 1);
     }
     arg0->f48 = var_r3;
+#ifdef TARGET_PC
+    HyDebugViewer_Create((s32)var_r3) /* PC: r3 held var_r3 here */;
+#else
     HyDebugViewer_Create();
+#endif
     HyDebugViewer_SetEnable(1);
     HyDebugViewer_SetTextSize(0xC);
     HyDebugViewer_SetTextColor(-1);
@@ -157,7 +180,7 @@ void *GnkSystemMonitor_dtor(GnkSystemMonitor *arg0, s32 arg1) {
     if (arg0 != NULL) {
         child = ((GnkTaskV *)arg0->f48);
         arg0->f10 = GnkSystemMonitor_vtbl;
-        delete child;
+        SWV_VDELETE(child);
         arg0->f48 = 0;
         HyDebugViewer_Destroy();
         if (gGnkSystemMonitor == arg0) {
@@ -182,15 +205,15 @@ case 1:
 if(arg0->f3C) arg0->f34=2;
 break;
 case 2:
-if(arg0->f48->f54&0x100) {
+if(SWV_U64_LO(arg0->f48->f54)&0x100) {
 if(arg0->f40) arg0->f40=0;
 else arg0->f40=1;
 }
 if(arg0->f40) HyDebugViewer_Update(1);
-if(arg0->f48->f54&0x80) {
+if(SWV_U64_LO(arg0->f48->f54)&0x80) {
 if(GnkIsPerfMeter()) GnkSetPerfMeter(0); else GnkSetPerfMeter(1);
 }
-if(arg0->f48->f4C&0x80) {
+if(SWV_U64_LO(arg0->f48->f4C)&0x80) {
 if(++arg0->f44>60) {
 fn_80015D90();
 arg0->f44=0;
@@ -204,18 +227,42 @@ void GnkSystemMonitor_Phase3Pre(void) {
 
 }
 
+#ifdef TARGET_PC
+void *GnkTask_ctor(GnkTask *arg0, void *arg1) {
+#else
 void *GnkTask_ctor(GnkTask *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK IzTask_ctor(void *, void *);
+#else
     M2C_UNK IzTask_ctor();
+#endif
 
+#ifdef TARGET_PC
+    IzTask_ctor(arg0, arg1);
+#else
     IzTask_ctor();
+#endif
     arg0->f10 = GnkTask_vtbl;
     return arg0;
 }
 
+#ifdef TARGET_PC
+M2C_UNK GnkTask_ctor2(GnkTask *arg0, void *arg1) {
+#else
 M2C_UNK GnkTask_ctor2(GnkTask *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK IzTask_ctor2(void *, void *);
+#else
     M2C_UNK IzTask_ctor2();
+#endif
 
+#ifdef TARGET_PC
+    IzTask_ctor2(arg0, arg1);
+#else
     IzTask_ctor2();
+#endif
     arg0->f10 = GnkTask_vtbl;
     return (M2C_UNK) arg0;
 }
@@ -236,7 +283,11 @@ M2C_UNK GnkTask_dtor(GnkSystemMonitor *arg0, s32 arg1) {
 void *GnkTask_New(s32 arg0) {
     s32 GnkMainHeapAlloc(s32, s32);
 
+#ifdef TARGET_PC
+    return (void *)(GnkMainHeapAlloc(arg0, 0)); /* PC: the PPC returned its r3 */
+#else
     GnkMainHeapAlloc(arg0, 0);
+#endif
 }
 
 M2C_UNK GnkTask_Delete(GnkSystemMonitor *arg0) {
@@ -265,14 +316,22 @@ c4=ABDA_SWAP32(raw);
 buffer[1]=c1;buffer[2]=c2;buffer[3]=c3;buffer[4]=c4;
 buffer[5]=')';buffer[6]='/';buffer[7]=0;
 len=strlen(buffer);
+#ifdef TARGET_PC
+__builtin_va_start(list, fmt);
+#else
 __builtin_va_info(&list);
+#endif
 vsnprintf(buffer+len,510-len,(const char*)fmt,list);
 len=strlen(buffer);
 buffer[len]='\n';
 end=buffer;
 end=(char*)((s32)len+(s32)end);
 end[1]=0;
+#ifdef TARGET_PC
+return (M2C_UNK)(GnkLogPuts(1,(s32)buffer)); /* PC: the PPC returned its r3 */
+#else
 GnkLogPuts(1,(s32)buffer);
+#endif
 }
 
 M2C_UNK GnkTagErrorf(void *arg0,void *fmt,...) {
@@ -305,13 +364,21 @@ c4=ABDA_SWAP32(raw);
 end[1]=c1; end[2]=c2; end[3]=c3; end[4]=c4;
 end[5]=')'; end[6]='/'; end[7]=zero;
 len=strlen(buffer);
+#ifdef TARGET_PC
+__builtin_va_start(list, fmt);
+#else
 __builtin_va_info(&list);
+#endif
 vsnprintf(buffer+len,511-len,(const char *)fmt,list);
 tail=(char *)strlen(buffer);
 buffer[(u32)tail]='\n';
 tail+=(u32)base;
 tail[1]=zero;
+#ifdef TARGET_PC
+return (M2C_UNK)(GnkLogPuts(0,(s32)buffer)); /* PC: the PPC returned its r3 */
+#else
 GnkLogPuts(0,(s32)buffer);
+#endif
 }
 
 /* .data 0x803DFDC8-0x803DFE38 */

@@ -97,7 +97,11 @@ void *GnuChunk_GetChild(void *,u32);
 void OSSleepTicks(s64);
 
 M2C_UNK IzTask_Phase1Pre();
+#ifdef TARGET_PC
+void fn_801BFC14(void *);
+#else
 void fn_801BFC14(s32);
+#endif
 
 void GnuMdlInfo_DetachGro3(void *, u32);
 void GnuMdlInfo_DetachData(void *, u32);
@@ -169,23 +173,43 @@ struct ObjBase4 {
 };
 
 struct DelObj4 : ObjBase4 {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 struct TrackObj {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_TrackObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_TrackObj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+    void v01() { return SWV_VFN(swv_vt_TrackObj, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_TrackObj, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_TrackObj, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_TrackObj, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_TrackObj, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_TrackObj, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual ~TrackObj();
     virtual void v01(); virtual void v02();
     virtual void v03(s32 arg0, s32 arg1);
     virtual void v04(); virtual void v05();
     virtual void v06(s32 arg);
+#endif
 };
 
 s32 SlgGetCharCategory(s32);
 
 void SlgUnitStateBase_Phase3Pre(s32);
 
+#ifdef TARGET_PC
+void *SlgUnitStateAreaMove_ctor(SlgUnitStateAreaMove *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: ctor args forwarded to SlgUnitStateBase_ctor */
+#else
 void *SlgUnitStateAreaMove_ctor(SlgUnitStateAreaMove *arg0) {
+#endif
     extern void *SlgUnitStateAreaMove_vtbl[];
     M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
     void *ScrSystem_Get(void);
@@ -193,7 +217,11 @@ void *SlgUnitStateAreaMove_ctor(SlgUnitStateAreaMove *arg0) {
     void SlgUnit_RestartAbk(void *, s32);
     SlgUnit *obj;
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0, (s32)arg1, arg2, arg3, arg4);
+#else
     ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
+#endif
     arg0->f10 = SlgUnitStateAreaMove_vtbl;
     arg0->f34 = &SlgUnitStateAreaMove_vtbl[14];
     arg0->f0 = 0x41455241;
@@ -241,12 +269,12 @@ void SlgUnitStateAreaMove_ReleaseResource(SlgUnitStateAreaMove *arg0) {
     GnuMdlInfo_DetachData(arg0->f4C->f21C, 8);
     owned = (GnkTaskV *)(arg0->f4C)->f228;
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->f4C->f228 = (s32)NULL;
     }
     owned4 = (DelObj4 *)(arg0->f4C)->f234;
     if (owned4 != NULL) {
-        delete owned4;
+        SWV_VDELETE(owned4);
         arg0->f4C->f234 = (s32)NULL;
     }
     SlgUnit_RestartAbk(arg0->f4C, 0x29CC);
@@ -274,7 +302,11 @@ zero=isUnset(arg0->f4C->f94);
 if(zero) SlgUnit_RestartAbk(arg0->f4C,0x29CC);
 }
 
+#ifdef TARGET_PC
+s32 SlgUnit_IsAreaMoveResLoaded(void *);
+#else
 s32 SlgUnit_IsAreaMoveResLoaded();
+#endif
 void SlgUnitStateAreaMove_Phase1Pre(SlgUnitStateAreaMove *arg0) {
     s32 SlgUnit_GetAreaEntry(void *);
     void SlgUnitStateAreaMove_LoadResource(SlgUnitStateAreaMove *);
@@ -283,7 +315,11 @@ void SlgUnitStateAreaMove_Phase1Pre(SlgUnitStateAreaMove *arg0) {
     void fn_80189C38(SlgUnitStateAreaMove *);
     void fn_80189EBC(SlgUnitStateAreaMove *);
     s32 SlgPadSys_IsInputEnabled();
+#ifdef TARGET_PC
+    s32 SlgUnit_IsAbkFinished(const void *, s32);
+#else
     s32 SlgUnit_IsAbkFinished(void *, s32);
+#endif
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     void SlgUnit_SetSeVolume(void *, s32, f32, f32);
     void SlgUnitStateBase_RequestState(void *, s32, s32, s32, s32, f32);
@@ -315,13 +351,21 @@ void SlgUnitStateAreaMove_Phase1Pre(SlgUnitStateAreaMove *arg0) {
         switch (arg0->f60) {
         case 0:
             if (arg0->f4C->f3D4 == 0) {
+#ifdef TARGET_PC
+                arg0->f4C->f3D4 = SlgUnit_GetAreaEntry(arg0->f4C); /* PC: r3 = arg0->f4C per asm */
+#else
                 arg0->f4C->f3D4 = ((M2C_UNK (*)(void))SlgUnit_GetAreaEntry)();
+#endif
                 if (arg0->f4C->f3D4 == 0) {
                     SlgUnitStateBase_RequestState(arg0, 5, 0, 0, 0, lbl_80573320);
                     return;
                 }
             }
+#ifdef TARGET_PC
+            if (SlgUnit_IsAreaMoveResLoaded(arg0->f4C) != 0) { /* PC: r3 = arg0->f4C per asm (both paths reload it) */
+#else
             if (SlgUnit_IsAreaMoveResLoaded() != 0) {
+#endif
                 SlgUnitStateAreaMove_LoadResource(arg0);
                 r3 = (SlgUnitSys *)arg0->f4C;
                 if (r3->fAC_u & 0x20) {
@@ -693,7 +737,17 @@ void fn_80189BD0(SlgUnitStateAreaMove *arg0) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80189C38(SlgUnitStateAreaMove *arg0) {
-struct Sub14Vt { u8 pad[4]; virtual void v00()=0; virtual void v01()=0; virtual void v02()=0; virtual void v03(s32,s32)=0; };
+struct Sub14Vt { u8 pad[4]; 
+#ifdef TARGET_PC
+    void *swv_vt_Sub14Vt; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_Sub14Vt, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_Sub14Vt, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_Sub14Vt, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_Sub14Vt, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+#else
+    virtual void v00()=0; virtual void v01()=0; virtual void v02()=0; virtual void v03(s32,s32)=0;
+#endif
+     };
 void SlgMain_ChangeField(void *, s32, s32);
 s32 SlgUnit_AreaMove(void *, void *);
 M2C_UNK fn_801BE754(s32);

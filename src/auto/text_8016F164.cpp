@@ -110,7 +110,11 @@ void IzVec_Scale(void *, void *, f32);
 M2C_UNK IzVec_Sub(void *, void *, void *);
 
 void *SlgCameraSys_ctor(SlgCameraSys *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, s32);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     M2C_UNK GnuCameraCtrl_ctor(void *, s32, s32);
     void fn_8016F920(SlgCameraSys *, s32);
@@ -123,7 +127,11 @@ void *SlgCameraSys_ctor(SlgCameraSys *arg0, s32 arg1, s32 arg2) {
     void *temp;
     GnuCameraCtrl *mem;
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1);
+#else
     GnkTask_ctor2(arg0);
+#endif
     SlgMsgNode_ctor((s32) &arg0->f34, arg2);
     arg0->f10 = SlgCameraSys_vtbl;
     arg0->f34.f0 = SlgCameraSys_vtbl + 0x38;
@@ -166,7 +174,7 @@ void SlgCameraSys_Kill(SlgCameraSys *arg0) {
 
     owned = ((GnkTaskV*)arg0->f50);
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->f50 = 0;
     }
     gSlgCameraSys = (SlgCameraSys *)NULL;
@@ -341,7 +349,11 @@ void fn_8016F948(SlgCameraSys *arg0, s32 arg1, f32 farg0) {
 
 void SlgCameraSysSetTargetUnit(s32 arg0) {
  M2C_UNK fn_80173150(void*);M2C_UNK SlgUnit_UpdateTransform(void*);
+#ifdef TARGET_PC
+ void HyCamera_GetTarget(void*,void*);
+#else
  void HyCamera_GetTarget(void*,void*); M2C_UNK IzVec_Sub();
+#endif
  void *SlgCollisionObj_ctor(void*,s8);void *SlgCollisionObj_ctor2(void*,s32);
  void CollCalcBounds(void*,void*);
  s32 CollQuery_Begin(s32,void*,s32,s32,s32);

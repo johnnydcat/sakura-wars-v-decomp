@@ -227,7 +227,11 @@ typedef struct { f32 x, y, z, w; } UnkVec4_1045;
 u32 SlgUnit_RemapResId(void *, s32);
 
 M2C_UNK SlgUnitStateAtkNormal_Kill(void *);
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateMove_ctor(void *, void *, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateMove_ctor();
+#endif
 void SlgUnitStateAtkNormal_Phase1Pre(void *);
 
 void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
@@ -337,7 +341,11 @@ s32 SlgUnitStateLockon_Slot58(void);
 
 void SlgUnitStateLockon_OnMessageThunk(s32 arg0);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
 
 void SlgUnitStateAtkSpecial_Slot7C(void);
@@ -374,20 +382,53 @@ void SlgUnitShot_ScatterTarget(void *arg0, f32 arg1);
 
 /* T_fn_801228C0_arg0: what arg0 of SlgUnitSubaru_ctor points to */
 typedef struct T_fn_801228C0_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_801228C0_arg0;
+#ifdef TARGET_PC
+void *SlgUnitSubaru_ctor(T_fn_801228C0_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+#else
 void *SlgUnitSubaru_ctor(T_fn_801228C0_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *a);
+#endif
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through */
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitSubaru_vtbl;
     arg0->f34 = &SlgUnitSubaru_vtbl[14];
     return arg0;
 }
 
+#ifdef TARGET_PC
+struct T_fn_80122AB0_arg0;
+struct T_fn_80122B4C_arg0;
+struct T_fn_80122BE0_arg0;
+#endif
 s32 SlgUnitSubaru_CreateState(SlgUnitSubaru *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkTask_New(s32);
+#ifdef TARGET_PC
+    void *SlgUnitSubaruStateMove_ctor(struct T_fn_80122AB0_arg0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
     void *SlgUnitSubaruStateMove_ctor(struct T_fn_80122AB0_arg0 *arg0);
+#endif
+#ifdef TARGET_PC
+    void *SlgUnitSubaruStateLockon_ctor(struct T_fn_80122B4C_arg0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
     void *SlgUnitSubaruStateLockon_ctor(struct T_fn_80122B4C_arg0 *arg0);
+#endif
+#ifdef TARGET_PC
+    void *SlgUnitSubaruStateAtkNormal2_ctor(struct T_fn_80122BE0_arg0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
     void *SlgUnitSubaruStateAtkNormal2_ctor(struct T_fn_80122BE0_arg0 *arg0);
+#endif
+#ifdef TARGET_PC
+    void *SlgUnitSubaruStateAtkNormal_ctor(SlgUnitSubaruStateAtkNormal *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
     void *SlgUnitSubaruStateAtkNormal_ctor(SlgUnitSubaruStateAtkNormal *arg0);
+#endif
     void *SlgUnitSubaruStateAtkSpecial_ctor(SlgUnitSubaruStateAtkSpecial *arg0, SlgUnitSubaru *unused1, s32 unused2, s32 unused3, s32 unused4);
     s32 fn_801C113C(void *);
     M2C_UNK SlgUnit_PauseAbk(s32, s32);
@@ -430,27 +471,54 @@ s32 SlgUnitSubaru_CreateState(SlgUnitSubaru *arg0, s32 arg1, s32 arg2, s32 arg3)
     return 0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitSubaru_OnMessage(void *arg0, s32 arg1) {
+    void SlgUnit_OnMessage(void *, s32);
+    SlgUnit_OnMessage(arg0, arg1);
+}
+#else
 void SlgUnitSubaru_OnMessage(void) {
     M2C_UNK SlgUnit_OnMessage();
     SlgUnit_OnMessage();
 }
+#endif
 
 /* T_fn_80122AB0_arg0: what arg0 of SlgUnitSubaruStateMove_ctor points to */
 typedef struct T_fn_80122AB0_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_80122AB0_arg0;
+#ifdef TARGET_PC
+void *SlgUnitSubaruStateMove_ctor(T_fn_80122AB0_arg0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitSubaruStateMove_ctor(T_fn_80122AB0_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateMove_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateMove_ctor();
+#endif
+#ifdef TARGET_PC
+    SlgUnitStateMove_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through */
+#else
     SlgUnitStateMove_ctor();
+#endif
     arg0->f10 = SlgUnitSubaruStateMove_vtbl;
     arg0->f34 = &SlgUnitSubaruStateMove_vtbl[14];
     return arg0;
 }
 
 void SlgUnitSubaruStateMove_Phase2Pre(SlgUnitSubaruStateMove *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateMove_Phase2Pre(void *);
+#else
     M2C_UNK SlgUnitStateMove_Phase2Pre();
+#endif
     Obj803FDEB0_f4C_f238 *temp_r3;
     Obj803FDEB0_f4C *temp_r4;
 
+#ifdef TARGET_PC
+    SlgUnitStateMove_Phase2Pre(arg0); /* PC: r3 = arg0 */
+#else
     SlgUnitStateMove_Phase2Pre();
+#endif
     temp_r4 = arg0->f4C;
     if ((s32) temp_r4->f1B4 == 0xC) {
         temp_r3 = temp_r4->f238;
@@ -460,19 +528,39 @@ void SlgUnitSubaruStateMove_Phase2Pre(SlgUnitSubaruStateMove *arg0) {
 
 /* T_fn_80122B4C_arg0: what arg0 of SlgUnitSubaruStateLockon_ctor points to */
 typedef struct T_fn_80122B4C_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_80122B4C_arg0;
+#ifdef TARGET_PC
+void *SlgUnitSubaruStateLockon_ctor(T_fn_80122B4C_arg0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitSubaruStateLockon_ctor(T_fn_80122B4C_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateLockon_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateLockon_ctor();
+#endif
+#ifdef TARGET_PC
+    SlgUnitStateLockon_ctor(arg0, (s32) arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through */
+#else
     SlgUnitStateLockon_ctor();
+#endif
     arg0->f10 = SlgUnitSubaruStateLockon_vtbl;
     arg0->f34 = &SlgUnitSubaruStateLockon_vtbl[14];
     return arg0;
 }
 
 void SlgUnitSubaruStateLockon_Phase2Pre(SlgUnitSubaruStateLockon *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateLockon_Phase2Pre(void *);
+#else
     M2C_UNK SlgUnitStateLockon_Phase2Pre();
+#endif
     Obj803FDF08_f4C *temp_r3;
 
+#ifdef TARGET_PC
+    SlgUnitStateLockon_Phase2Pre(arg0); /* PC: r3 = arg0 */
+#else
     SlgUnitStateLockon_Phase2Pre();
+#endif
     if (Actor_IsKind(arg0, 0)) {
         temp_r3 = arg0->f4C;
         temp_r3->fB0 = (s32) (temp_r3->fB0 | 0x08000000);
@@ -481,10 +569,22 @@ void SlgUnitSubaruStateLockon_Phase2Pre(SlgUnitSubaruStateLockon *arg0) {
 
 /* T_fn_80122BE0_arg0: what arg0 of SlgUnitSubaruStateAtkNormal2_ctor points to */
 typedef struct T_fn_80122BE0_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x50]; s32 f88; } T_fn_80122BE0_arg0;
+#ifdef TARGET_PC
+void *SlgUnitSubaruStateAtkNormal2_ctor(T_fn_80122BE0_arg0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitSubaruStateAtkNormal2_ctor(T_fn_80122BE0_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor(void *);
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, (s32) arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through */
+#else
     SlgUnitStateAtkNormal_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitSubaruStateAtkNormal2_vtbl;
     arg0->f34 = &SlgUnitSubaruStateAtkNormal2_vtbl[14];
     arg0->f88 = 0;
@@ -497,7 +597,11 @@ void SlgUnitSubaruStateAtkNormal2_Kill(SlgUnitSubaruStateAtkNormal2 *arg0) {
     SlgUnitStateAtkNormal_Kill(arg0);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitSubaruStateAtkNormal_ctor(SlgUnitSubaruStateAtkNormal *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
 void * SlgUnitSubaruStateAtkNormal_ctor(SlgUnitSubaruStateAtkNormal *arg0);
+#endif
 
 void SlgUnitSubaruStateAtkNormal_GetTargetOffset(M2C_UNK arg0, Vec4 *arg1);
 
@@ -682,9 +786,15 @@ effect->fE8|=2;
 #pragma fp_contract reset
 #pragma global_optimizer reset
 
+#ifdef TARGET_PC
+void SlgUnitSubaruStateAtkNormal2_Phase1Pre(void *arg0) {
+    SlgUnitStateAtkNormal_Phase1Pre(arg0); /* tail call, r3 passed through */
+}
+#else
 void SlgUnitSubaruStateAtkNormal2_Phase1Pre(void) {
     ((void (*)(void))SlgUnitStateAtkNormal_Phase1Pre)();
 }
+#endif
 
 void SlgUnitSubaruStateAtkNormal2_OnMessage(SlgUnitSubaruStateAtkNormal2 *arg0, s32 arg1) {
     if (arg1 == 0x30) {
@@ -693,11 +803,23 @@ void SlgUnitSubaruStateAtkNormal2_OnMessage(SlgUnitSubaruStateAtkNormal2 *arg0, 
     }
 }
 
+#ifdef TARGET_PC
+void *SlgUnitSubaruStateAtkNormal_ctor(SlgUnitSubaruStateAtkNormal *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitSubaruStateAtkNormal_ctor(SlgUnitSubaruStateAtkNormal *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor(void *);
+#endif
     M2C_UNK IzMemSet(s32, s32, s32);
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, (s32) arg1, arg2, arg3, arg4); /* PC: r4-r7 passed through */
+#else
     SlgUnitStateAtkNormal_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitSubaruStateAtkNormal_vtbl;
     arg0->f34.f0 = &SlgUnitSubaruStateAtkNormal_vtbl[14];
     IzMemSet((s32) arg0->f88, 0, 0x14);
@@ -941,7 +1063,11 @@ SlgUnit_RestartAbk(((s32)self->f4C),0x29cc);
 typedef struct Vec4Words { u32 w[sizeof(Vec4) / 4]; } Vec4Words; /* Vec4 as words: C++ would copy it member by member */
 void SlgUnitSubaruStateAtkNormal_GetTargetOffset(M2C_UNK arg0, Vec4 *arg1) {
     M2C_UNK SlgUnit_UpdateTransform(void *);
+#ifdef TARGET_PC
+    f32 IzPointSegmentDistance(void *, void *, void *); /* PC: returns f32 (x87 st0) */
+#else
     M2C_UNK IzPointSegmentDistance(void *, void *, void *);
+#endif
     M2C_UNK IzVec_Sub(void *, void *, void *);
     extern T_lbl_8056FFBC *gSlgWork;
 
@@ -1082,11 +1208,19 @@ void SlgUnitSubaruStateAtkNormal_BeginStep(void) {
 }
 
 void *SlgUnitSubaruStateAtkSpecial_ctor(SlgUnitSubaruStateAtkSpecial *arg0, SlgUnitSubaru *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkSpecial_ctor(void *, void *, s32, s32, s32);
+    s32 fn_801C113C(void *);
+    BOOL one;
+
+    SlgUnitStateAtkSpecial_ctor(arg0, unused1, unused2, unused3, unused4); /* r4..r7 passed through per asm */
+#else
     M2C_UNK SlgUnitStateAtkSpecial_ctor(void *);
     s32 fn_801C113C(void *);
     BOOL one;
 
     SlgUnitStateAtkSpecial_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitSubaruStateAtkSpecial_vtbl;
     arg0->f34.f0 = &SlgUnitSubaruStateAtkSpecial_vtbl[14];
     one = fn_801C113C(arg0->f4C) == 1;
@@ -1323,10 +1457,17 @@ void SlgUnitSubaru_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitSubaru_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitSubaru_OnMessageThunk(s32 arg0, s32 arg1) {
+    void SlgUnitSubaru_OnMessage(void *, s32);
+    SlgUnitSubaru_OnMessage((void *)(arg0 - offsetof(SlgUnit, f34)), arg1);
+}
+#else
 void SlgUnitSubaru_OnMessageThunk(s32 arg0) {
     void SlgUnitSubaru_OnMessage(s32);
     SlgUnitSubaru_OnMessage(arg0 - offsetof(SlgUnit, f34));
 }
+#endif
 
 void SlgUnitSubaruStateLockon_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitSubaruStateLockon_dtor(SlgUnitStateBase *, s32);
@@ -1344,8 +1485,13 @@ void SlgUnitSubaruStateAtkNormal2_dtorThunk(s32 arg0, s32 arg1) {
 }
 
 void SlgUnitSubaruStateAtkNormal2_OnMessageThunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void SlgUnitSubaruStateAtkNormal2_OnMessage(SlgUnitSubaruStateAtkNormal2 *, s32);
+    SlgUnitSubaruStateAtkNormal2_OnMessage((SlgUnitSubaruStateAtkNormal2 *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
+#else
     void SlgUnitSubaruStateAtkNormal2_OnMessage(void *, s32);
     SlgUnitSubaruStateAtkNormal2_OnMessage((void *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
+#endif
 }
 
 void SlgUnitSubaruStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
@@ -1353,9 +1499,17 @@ void SlgUnitSubaruStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitSubaruStateAtkNormal_dtor((SlgUnitSubaruStateAtkNormal *)(arg0 - offsetof(SlgUnitSubaruStateAtkNormal, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitSubaruStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitSubaruStateAtkNormal_OnMessageThunk(s32 arg0) {
+#endif
     void SlgUnitSubaruStateAtkNormal_OnMessage(T_fn_801232D4_self *arg0,s32 event);
+#ifdef TARGET_PC
+    ((void (*)(s32, s32))SlgUnitSubaruStateAtkNormal_OnMessage)(arg0 - offsetof(SlgUnitStateBase, f34), arg1);
+#else
     ((void (*)(s32))SlgUnitSubaruStateAtkNormal_OnMessage)(arg0 - offsetof(SlgUnitStateBase, f34));
+#endif
 }
 
 void SlgUnitSubaruStateAtkSpecial_dtorThunk(s32 arg0, s32 arg1) {
@@ -1363,7 +1517,11 @@ void SlgUnitSubaruStateAtkSpecial_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitSubaruStateAtkSpecial_dtor((SlgUnitSubaruStateAtkSpecial *)(arg0 - offsetof(SlgUnitSubaruStateAtkSpecial, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitSagiitta_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitSagiitta_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitSagiitta_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -1372,6 +1530,9 @@ void SlgUnitSagiitta_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitSagiitta_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 #pragma push

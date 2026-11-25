@@ -73,6 +73,16 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct VMotion {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VMotion; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VMotion, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VMotion, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VMotion, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VMotion, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_VMotion, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VMotion, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VMotion, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -80,6 +90,7 @@ struct VMotion {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg1);
+#endif
 };
 
 M2C_UNK MrsUnit_dtor(void *, s32);
@@ -170,7 +181,7 @@ GnkTaskV *q;
 if(arg0) {
 p=((GnkTaskV *)arg0->f98);
 arg0->f10=((u8 *)LdEbgViewer_vtbl);
-if(p) {delete p; arg0->f98=0;}
+if(p) {SWV_VDELETE(p); arg0->f98=0;}
 q=((GnkTaskV *)arg0->f94);
 if(q) {q->m800074F8(); arg0->f94=0;}
 q=(GnkTaskV *)arg0->fBC;
@@ -389,7 +400,7 @@ if(arg0->fBC->f4&0x80000000)break;
 if(arg0->fBC){((GnkTaskV *)arg0->fBC)->m800074F8();arg0->fBC=0;}
 arg0->f4|=0x8000;goto state10;
 case 50:state50:arg0->f58=50;GnuWipeManager_SetVisible((void*)GnuWipeManager_Get(),1);
-if(arg0->f98){delete ((GnkTaskV *)arg0->f98);arg0->f98=0;}
+if(arg0->f98){SWV_VDELETE(((GnkTaskV *)arg0->f98));arg0->f98=0;}
 arg0->f4&=~0x8000;zero=0.0f;MrsUnit_PostCommandWait1(arg0,arg0->fA0,0x1051002,&zero);
 MrsUnit_PostCommandWait0(arg0,arg0->fA0,0x1051005);arg0->f58++;break;
 case 51:result=arg0->fAC;MrsUnit_SetResult(arg0,&result);break;

@@ -56,7 +56,11 @@ M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 M2C_UNK HyEnv_CommitAttr(void*);
 M2C_UNK IzMtx_Identity(void*);
 
+#ifdef TARGET_PC
+u8 __cvt_fp2unsigned(f64);
+#else
 u8 __cvt_fp2unsigned(f32);
+#endif
 
 f32 IzUtoF(u32);
 
@@ -68,13 +72,17 @@ extern s32 gAbkWorkHeap;
 f32 HySystem_GetScreenWidth(void);
 f32 HySystem_GetScreenHeight(void);
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 s32 IzHeap_Alloc(s32, s32, s32);
 
@@ -103,6 +111,9 @@ f32 AbkAction_GetLocalTime(void *arg0);
 void AbkAction_AddParam(void);
 
 s32 fn_800241D8(void *arg0);
+#ifdef TARGET_PC
+void *AbkAction_ctor(void *, void *, s32, s32);
+#endif
 
 void fn_80054184(Obj803E69B8_track *arg0) {
     s32 temp_r0;
@@ -167,7 +178,11 @@ void fn_80054214(Obj803E69B8_track *arg0, s32 arg1, f32 farg0) {
 
 M2C_UNK AbkAction611_ctor(AbkAction611 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 passed through */
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4 = AbkAction611_vtbl;
     arg0->f14 |= 0x40;
     arg0->f30 = 0;
@@ -179,7 +194,11 @@ M2C_UNK AbkAction611_ctor(AbkAction611 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
 
 void *AbkAction611_dtor(AbkAction611 *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         arg0->f4 = AbkAction611_vtbl;
@@ -200,7 +219,11 @@ void *AbkAction611_dtor(AbkAction611 *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction611_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction611_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction611_ctor(AbkAction611 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -208,6 +231,9 @@ void AbkAction611_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction611_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction611_GetType(void) {
@@ -477,7 +503,11 @@ typedef struct V_fn_80054C94_colorData {
     f32 f30;
 } V_fn_80054C94_colorData;
 void fn_80054C94(AbkAction611 *arg0,s32 arg1,s32 arg2) {
+#ifdef TARGET_PC
+u8 __cvt_fp2unsigned(f64);
+#else
 u8 __cvt_fp2unsigned(f32);
+#endif
 s32 HyCamera_GetViewMatrixPtr(s32);
 M2C_UNK HyObject_ConcatNodeMatrix();
 M2C_UNK HyScreen_GetViewportSize(s32,f32*,f32*);

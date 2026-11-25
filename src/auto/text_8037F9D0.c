@@ -67,8 +67,13 @@ typedef struct S8038068C {
     u8 f3;
     s16 f4;
     u8 p6[0xA];
+#ifdef TARGET_PC
+    s32 f14; /* PC: f10/f14 are the high/low words of the u64 button state at 0x10 (read as u64 by IzPadClient) */
+    s32 f10;
+#else
     s32 f10;
     s32 f14;
+#endif
     s16 f18;
     s16 f1A;
     s16 f1C;
@@ -390,7 +395,15 @@ extern void *gIzAfsPartitionList;
 #pragma cplusplus on
 #include "cpp/IzBase.hpp"
 
-class LinkNode { public: u8 pad[16]; virtual void v0(); virtual s32 check(); };
+class LinkNode { public: u8 pad[16]; 
+#ifdef TARGET_PC
+    void *swv_vt_LinkNode; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_LinkNode, 0x8, void (*)(void *))((void *)this); }
+    s32 check() { return SWV_VFN(swv_vt_LinkNode, 0xC, s32 (*)(void *))((void *)this); }
+#else
+    virtual void v0(); virtual s32 check();
+#endif
+     };
 static inline s32 LinkNodeCheck(T_fn_8037FF10_node *node) {
     LinkNode *self = (LinkNode *)node; return self->check(); }
 #pragma cplusplus reset
@@ -418,7 +431,11 @@ void *GnkNew(s32);
 
 M2C_UNK GnkDelete(void *);
 
+#ifdef TARGET_PC
+extern u8 HyTexCapture_vtbl[];
+#else
 u8 HyTexCapture_vtbl[];
+#endif
 
 void *IzMalloc(s32,s32);
 
@@ -464,7 +481,7 @@ s32 IzPadServer_Create(void) {
         IzWarning((u8 *)lbl_803DA708.s0);
         return 0;
     }
-    temp_r3 = GnkNew(0x30B8);
+    temp_r3 = PC_CAST(IzPadServer *) GnkNew(0x30B8);
     var_r3 = (s32) temp_r3;
     if (temp_r3 != NULL) {
         var_r3 = IzPadServer_ctor(temp_r3);
@@ -479,7 +496,7 @@ extern "C" s32 IzPadServer_Destroy(void) {
  extern s32 gIzPadServer;
  extern const Str803DA708 lbl_803DA708;
  if (gIzPadServer != 0) {
- delete (IzBaseV *)gIzPadServer;
+ SWV_VDELETE((IzBaseV *)gIzPadServer);
  gIzPadServer=0;
  return 1;
  }
@@ -495,7 +512,7 @@ s32 IzPadServer_Update(void) {
     extern const Str803DA708 lbl_803DA708;
 
     if (gIzPadServer != 0) {
-        return IzPadServer_Process((void*)gIzPadServer);
+        return IzPadServer_Process(PC_CAST(IzPadServer *) (void*)gIzPadServer);
     }
     IzWarning((u8 *)lbl_803DA708.s1B);
     return 0;
@@ -593,7 +610,11 @@ void *IzPadServer_dtor(IzPadServer *arg0, s32 arg1) {
     extern u8 IzBase_vtbl[];
     M2C_UNK GnkDelete(void *);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
+#ifdef TARGET_PC
+    void *IzPadServer_DeleteRecord(void *, s32);
+#else
     extern u8 IzPadServer_DeleteRecord[];
+#endif
     s32 i;
 
     if (arg0 != NULL) {
@@ -696,7 +717,7 @@ s32 IzPadServer_Process(IzPadServer *arg0) {
  result=IzPadServer_CheckDevice(&arg0->f18[i]);all=all&&result;
  }
  if(!all)IzWarning((u8 *)lbl_803DA708.sA3);
- node=((void *)arg0->f488);linked=1;
+ node=PC_CAST(T_fn_8037FF10_node *) ((void *)arg0->f488);linked=1;
  while(node){
  result=LinkNodeCheck(node);
  linked=linked&&result;node=node->f18;

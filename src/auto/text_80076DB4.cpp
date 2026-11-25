@@ -76,12 +76,21 @@ void *MrsBlink_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)Mrs
 
 typedef struct ObjBits {
     u32 unk0;
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+    u32 pad2 : 13;
+    u32 flag13 : 1;
+    u32 flag14 : 1;
+    u32 flag15 : 1;
+    u32 pad1 : 15;
+    u32 flag31 : 1;
+#else
     u32 flag31 : 1;
     u32 pad1 : 15;
     u32 flag15 : 1;
     u32 flag14 : 1;
     u32 flag13 : 1;
     u32 pad2 : 13;
+#endif
 } ObjBits;
 
 M2C_UNK IzFree(void *, s32);
@@ -94,31 +103,51 @@ extern void *gIzEmptyString;
 
 extern u8 *gMrsGrMgrtTable;
 static inline u32 Swap32_8007823C(u32 x) {
-return ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+return SWV_SWAP32(x, ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
 }
 
 #include "cls/Variant.h"
 
 void *MrsBlink_ctor(MrsGrLoader *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2();
+#endif
     void MrsBlink_SetMode(MrsGrLoader *, s32);
+#ifdef TARGET_PC
+    f32 MrsBlink_GetRandomInterval(void);
+#else
     f32 MrsBlink_GetRandomInterval(void *);
+#endif
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, (void *)arg1);
+#else
     GnkTask_ctor2();
+#endif
     arg0->f3C = farg0;
     arg0->f10 = ((u8 *)MrsBlink_vtbl);
     arg0->f0 = 0x4B4C424D;
     if (farg0 > 0.0f) {
         arg0->f4_1 = (s32) ((s32)arg0->f4_1 | 0x8000);
     }
+#ifdef TARGET_PC
+    arg0->f38_1 = MrsBlink_GetRandomInterval();
+#else
     arg0->f38_1 = MrsBlink_GetRandomInterval(arg0);
+#endif
     arg0->f40 = arg2;
     MrsBlink_SetMode(arg0, arg3);
     return arg0;
 }
 
 void MrsBlink_Phase1Pre(MrsGrLoader *arg0) {
+#ifdef TARGET_PC
+f32 MrsBlink_GetDeltaTime(void); f32 MrsBlink_GetRandomInterval(void); f32 MrsBlink_GetBlinkTime(MrsGrLoader *); f32 MrsBlink_GetCloseTime(MrsGrLoader *);
+#else
 f32 MrsBlink_GetDeltaTime(void *); f32 MrsBlink_GetRandomInterval(); f32 MrsBlink_GetBlinkTime(MrsGrLoader *); f32 MrsBlink_GetCloseTime(MrsGrLoader *);
+#endif
 
 s32 flags, mode;
 f32 value;
@@ -126,7 +155,11 @@ flags=(s32)arg0->f4_1;
 if(!(flags&0x8000) && !(flags&0x4000)) {
 mode=arg0->f34;
 if(mode==3 || mode==0) {
+#ifdef TARGET_PC
+value=arg0->f38_1-MrsBlink_GetDeltaTime();
+#else
 value=arg0->f38_1-MrsBlink_GetDeltaTime(arg0);
+#endif
 arg0->f38_1=value;
 if(value<0.0f) {
 arg0->f3C=4.0f;
@@ -137,7 +170,11 @@ arg0->f4_1|=0x8000;
 if(arg0->f4_1&0x8000) {
 switch(arg0->f34) {
 case 3: case 0:
+#ifdef TARGET_PC
+arg0->f3C+=MrsBlink_GetDeltaTime();
+#else
 arg0->f3C+=MrsBlink_GetDeltaTime(arg0);
+#endif
 if(arg0->f3C>=MrsBlink_GetBlinkTime(arg0)) {
 arg0->f38_1=((f32 (*)(void *))MrsBlink_GetRandomInterval)(arg0);
 arg0->f3C=0.0f;
@@ -146,7 +183,11 @@ arg0->f4_1&=~0x8000;
 }
 break;
 case 1:
+#ifdef TARGET_PC
+arg0->f3C+=MrsBlink_GetDeltaTime();
+#else
 arg0->f3C+=MrsBlink_GetDeltaTime(arg0);
+#endif
 if(arg0->f3C>=MrsBlink_GetBlinkTime(arg0)) arg0->f3C=0.0f;
 if(arg0->f3C>=MrsBlink_GetCloseTime(arg0)) {
 arg0->f38_1=0.0f;
@@ -156,7 +197,11 @@ arg0->f4_1&=~0x8000;
 }
 break;
 case 2:
+#ifdef TARGET_PC
+arg0->f3C+=MrsBlink_GetDeltaTime();
+#else
 arg0->f3C+=MrsBlink_GetDeltaTime(arg0);
+#endif
 if(arg0->f3C>=MrsBlink_GetBlinkTime(arg0)) {
 arg0->f3C=0.0f;
 arg0->f34=5;
@@ -173,31 +218,59 @@ if((flags&0x4000) && !(flags&0x8000)) arg0->f4_1|=0x2000; /* hack: volatile keep
 
 s32 MrsBlink_GetFrame(MrsGrLoader *arg0) {
     extern s32 lbl_8056FDF0;
+#ifdef TARGET_PC
+    f32 MrsBlink_GetFrameTime(void);
+#else
     f32 MrsBlink_GetFrameTime(void *);
+#endif
 
     if (lbl_8056FDF0 != 0) {
         return 0;
     }
+#ifdef TARGET_PC
+    if (arg0->f3C < (f32) arg0->f40 * MrsBlink_GetFrameTime()) {
+#else
     if (arg0->f3C < (f32) arg0->f40 * MrsBlink_GetFrameTime(arg0)) {
+#endif
+#ifdef TARGET_PC
+        return (s32) (arg0->f3C / MrsBlink_GetFrameTime());
+#else
         return (s32) (arg0->f3C / MrsBlink_GetFrameTime(arg0));
+#endif
     }
+#ifdef TARGET_PC
+    return (arg0->f40 - 1) * 2 - (s32) (arg0->f3C / MrsBlink_GetFrameTime());
+#else
     return (arg0->f40 - 1) * 2 - (s32) (arg0->f3C / MrsBlink_GetFrameTime(arg0));
+#endif
 }
 
 void MrsBlink_SetMode(MrsGrLoader *arg0, s32 arg1) {
+#ifdef TARGET_PC
+ f32 MrsBlink_GetFrameTime(void); f32 MrsBlink_GetCloseTime(MrsGrLoader *); f32 MrsBlink_GetRandomInterval(void);
+#else
  f32 MrsBlink_GetFrameTime(void *); f32 MrsBlink_GetCloseTime(); f32 MrsBlink_GetRandomInterval();
+#endif
  
  s32 n; f32 step;
  arg0->f34=arg1;
  switch(arg1) {
  case 3:
+#ifdef TARGET_PC
+ if(arg0->f3C>=MrsBlink_GetFrameTime()) { arg0->f4_1|=0x8000; return; }
+#else
  if(arg0->f3C>=MrsBlink_GetFrameTime(arg0)) { arg0->f4_1|=0x8000; return; }
+#endif
  arg0->f38_1=((f32 (*)(void *))MrsBlink_GetRandomInterval)(arg0);
  arg0->f3C=0.0f;
  arg0->f4_1&=~0x8000;
  return;
  case 0:
+#ifdef TARGET_PC
+ if(arg0->f3C>=MrsBlink_GetFrameTime()) { arg0->f4_1|=0x8000; return; }
+#else
  if(arg0->f3C>=MrsBlink_GetFrameTime(arg0)) { arg0->f4_1|=0x8000; return; }
+#endif
  arg0->f38_1=0.0f;
  arg0->f3C=0.0f;
  arg0->f4_1|=0x8000;
@@ -217,7 +290,11 @@ void MrsBlink_SetMode(MrsGrLoader *arg0, s32 arg1) {
  default:
  n=arg1-5;
  if(n+2>arg0->f40) n=arg0->f40-2;
+#ifdef TARGET_PC
+ step=MrsBlink_GetFrameTime();
+#else
  step=MrsBlink_GetFrameTime(arg0);
+#endif
  arg0->f4_1&=~0x8000;
  arg0->f3C=(f32)n*step;
  return;
@@ -289,10 +366,18 @@ void *MrsBlink_dtor(void *arg0, s32 arg1) {
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void *MrsGrLoader_ctor(MrsGrLoader *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2();
+#endif
     ObjBits *obj = (ObjBits *)arg0;
     
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, (void *)arg1);
+#else
     GnkTask_ctor2();
+#endif
     arg0->f10 = ((u8 *)MrsGrLoader_vtbl);
     arg0->f4C = (void *)0;
     arg0->f50 = (void *)0;
@@ -315,7 +400,11 @@ void *MrsGrLoader_ctor(MrsGrLoader *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
 #pragma opt_common_subs reset
 
 void *MrsGrLoader_dtor(MrsGrLoader *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void MrsGrLoader_Release(MrsGrLoader *);
+#else
     void MrsGrLoader_Release(void *);
+#endif
     M2C_UNK IzFree(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
@@ -485,7 +574,7 @@ void MrsGrLoader_Phase2Pre(MrsGrLoader *arg0) {
             goto done;
         }
         if (child != NULL) {
-            delete (GnkTaskV *)child;
+            SWV_VDELETE((GnkTaskV *)child);
             arg0->f44 = 0;
         }
     case 20:
@@ -503,6 +592,9 @@ void MrsGrLoader_Phase2Pre(MrsGrLoader *arg0) {
         v = ((raw << 8) & 0xFF0000) | (raw << 24);
         v = (v & 0xFFFF00FF) | ((raw >> 8) & 0xFF00);
         v = (v & 0xFFFFFF00) | (raw >> 24);
+#ifdef TARGET_PC
+        v = raw; /* PC: the data is little-endian, no swap */
+#endif
         SetupChild776B4(arg0, v, &t3, &t4);
         }
         arg0->f34++;
@@ -518,7 +610,7 @@ void MrsGrLoader_Phase2Pre(MrsGrLoader *arg0) {
             goto done;
         }
         if (child != NULL) {
-            delete (GnkTaskV *)child;
+            SWV_VDELETE((GnkTaskV *)child);
             arg0->f44 = 0;
         }
     case 30:
@@ -673,7 +765,7 @@ s32 mid,low;
 u32 count,offset;
 T_MrsGrLoader_FindMgrtEntry_table *table;
 T_gMrsGrMgrtTable *vT_lbl_8056FE00 = (T_gMrsGrMgrtTable *)gMrsGrMgrtTable;
-if(gMrsGrMgrtTable==NULL || vT_lbl_8056FE00->f0!=0x4D475254) return NULL;
+if(gMrsGrMgrtTable==NULL || vT_lbl_8056FE00->f0!=SWV_FOURCC(0x4D475254)) return NULL;
 if(!MrsGrLoader_MakeMgrtKey(arg0,&key,arg1,arg2,arg3)) return NULL;
 low=0;
 searchKey=key;
@@ -686,7 +778,7 @@ high=Swap32_8007823C(count)-1;
 while(low<=high) {
 mid=(low+high)/2;
 raw=entries[mid].a[0];
-value=(raw>>8)|(raw<<8);
+value=SWV_SWAP16(raw, (raw>>8)|(raw<<8));
 if(searchKey==(u16)value) return (u8 *)entries + mid * 8;
 if((u16)value<searchKey) low=mid+1;
 if((u16)value>=searchKey) high=mid-1;

@@ -186,11 +186,19 @@ return arg0;
 }
 
 void GnuSprite_SetAnim(GnuSprite *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK HySprite_SetAnim(s32, s32);
+#else
     M2C_UNK HySprite_SetAnim(s32);
+#endif
     M2C_UNK HySprite_SetFrame(s32, f32);
 
     if ((arg1 != arg0->f54) && (arg0->f48 != 0)) {
+#ifdef TARGET_PC
+        HySprite_SetAnim((s32)arg0->f48, arg1);
+#else
         HySprite_SetAnim((s32)arg0->f48);
+#endif
         HySprite_SetFrame((s32)arg0->f48, arg0->f58);
         arg0->f54 = arg1;
     }
@@ -275,7 +283,11 @@ switch(arg0->f44) {
 default:
 error:
 arg0->f44=-1;
+#ifdef TARGET_PC
+((void (*)(void*, void *))GnuSprite_Release)(arg0, 0); /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
 ((void(*)(void*))GnuSprite_Release)(arg0);
+#endif
 arg0->f4=(arg0->f4&0x7fffffff)|0x40000000;
 return;
 case 0:
@@ -295,7 +307,7 @@ case 2:
 stage2:
 arg0->f44=2;
 p=(HySprite *)arg0->f38;
-if(!p||!(q=(V_fn_800B8598_q *)arg0->f3C)||((u32)p->f0)!=0x48535052||q->f0!=0x48544558){
+if(!p||!(q=(V_fn_800B8598_q *)arg0->f3C)||((u32)p->f0)!=SWV_FOURCC(0x48535052)||q->f0!=SWV_FOURCC(0x48544558)){
 GnkTagErrorf((s32)arg0,(char *)lbl_803B9520.chunk);goto error;
 }
 if(!GnuChunk_IsCompressed(p)) goto stage4;
@@ -339,7 +351,7 @@ arg0->f34->m800074F8();
 arg0->f34=0;
 }
 if(arg0->f40) {
-delete arg0->f40;
+SWV_VDELETE(arg0->f40);
 arg0->f40=0;
 }
 arg0->f4=(arg0->f4&0x7fffffff)|0x20000000;

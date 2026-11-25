@@ -44,9 +44,9 @@ s32 HyLightData_LoadChunk(S80387FCC *arg0, u8 *arg1) {
 
     IzStdMemZero((M2C_UNK) arg0, 0x50);
     arg0->f50 = NULL;
-    if (IzChunk_GetMagic((s32 *) arg1) == 0x484C4954) {
+    if (IzChunk_GetMagic((s32 *) arg1) == SWV_FOURCC(0x484C4954)) {
         var_r31 = IzChunk_GetData(arg1);
-        if (IzChunk_GetMagic((s32 *) var_r31) == 0x4B464C49) {
+        if (IzChunk_GetMagic((s32 *) var_r31) == SWV_FOURCC(0x4B464C49)) {
             IzStdMemcpy(arg0, IzChunk_GetData(var_r31), 0x50);
             type = arg0->fC & 0xFF;
             if (type == 1) {
@@ -104,7 +104,11 @@ void HyLightData_SetDirection(S80388134 *arg0,const T_fn_80388134_arg1 *arg1) {
     arg0->f18 = arg1->f8;
 }
 
+#ifdef TARGET_PC
+void * HyLightData_SetRange(S80387FCC *arg0, f32 farg0, f32 farg1) { /* PC: callers read r3 */
+#else
 void HyLightData_SetRange(S80387FCC *arg0, f32 farg0, f32 farg1) {
+#endif
     f32 y2 = farg1 * farg1;
     f32 x2;
     f32 one = (1.0f);
@@ -117,6 +121,9 @@ void HyLightData_SetRange(S80387FCC *arg0, f32 farg0, f32 farg1) {
     arg0->f20 = ix;
     farg1 = one / farg1;
     arg0->f24 = farg1;
+#ifdef TARGET_PC
+    return (void *)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void HyLightData_SetRangeNear(S80387FCC *arg0, f32 farg0) {

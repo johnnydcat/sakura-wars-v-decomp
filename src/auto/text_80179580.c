@@ -129,7 +129,7 @@ extern void SlgMsgNode_BroadcastMessage();
    0x80403E70, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 #pragma readonly_strings on
-void *SlgEventScrCamCmdTable[0x32] = { (void *)0x44000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgCamSetFollowUnit", (void *)0x00000000, (void *)0x44010000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgCamSetUnitPosGround", (void *)0x00000000, (void *)0x44020000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgCamSetType", (void *)0x00000000, (void *)0x44030000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgCamSetMoveTime", (void *)0x00000000, (void *)0x44040000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgCamSetMoveType", (void *)0x00000000, (void *)0x44050800, (void *)0x00000008, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgCamMove", (void *)0x00000000, (void *)0x7FFF0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+void *SlgEventScrCamCmdTable[0x32] = { (void *)SWV_U16PAIR(0x44000000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgCamSetFollowUnit", (void *)0x00000000, (void *)SWV_U16PAIR(0x44010000), (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgCamSetUnitPosGround", (void *)0x00000000, (void *)SWV_U16PAIR(0x44020000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgCamSetType", (void *)0x00000000, (void *)SWV_U16PAIR(0x44030000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgCamSetMoveTime", (void *)0x00000000, (void *)SWV_U16PAIR(0x44040000), (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgCamSetMoveType", (void *)0x00000000, (void *)SWV_U16PAIR(0x44050800), (void *)0x00000008, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgCamMove", (void *)0x00000000, (void *)SWV_U16PAIR(0x7FFF0000), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)SWV_U16PAIR(0x00000000) };
 void *SlgEventScrInstCam_vtbl[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstCam_dtor, (void *)SlgEventScrInstCam_Init, (void *)ScrInst_Slot10, (void *)ScrInst_LogCall, (void *)ScrInst_LogResult, (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstCam_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
 void *SlgEventScrInstCamSet_vtbl[0xA] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstCamSet_dtor, (void *)SlgEventScrInstCamSet_GetCmdTable, (void *)SlgEventScrInstCamSet_Create, (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstCamSet_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
 static PtmfConst lbl_80403E70_ptmf120 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstCam_slgCamSetFollowUnit };
@@ -225,7 +225,11 @@ void *SlgEventScrInstCamSet_Create(s32 arg0) {
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     void *GnkNew(s32);
     extern M2C_UNK Variant_ctor[];
+#ifdef TARGET_PC
+    void *Variant_dtor(void *, s32);
+#else
     extern M2C_UNK Variant_dtor[];
+#endif
     extern M2C_UNK ScrInst_vtbl[7];
     
     T_fn_80179580_temp_r3 *temp_r3;
@@ -456,7 +460,11 @@ void SlgEventScrInstCam_slgCamMove(void *arg0){
  M2C_UNK SlgCameraSysSetMode(s32);
  M2C_UNK SlgCameraSys_SetMoveFrames(u32,s32);
  M2C_UNK fn_8016F920(u32,s32);
+#ifdef TARGET_PC
+ s32 __cvt_fp2unsigned(f64);
+#else
  s32 __cvt_fp2unsigned(f32);
+#endif
  extern S8019C7D0 *gSlgMain;
 extern T_lbl_8056FFC8 *gSlgRoot;
  
@@ -519,7 +527,11 @@ void *SlgEventScrInstCam_dtor(SlgEventScrInstCam *arg0, s32 arg1) {
     M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK GnkDelete(void *);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
+#ifdef TARGET_PC
+    void *Variant_dtor(void *, s32);
+#else
     M2C_UNK Variant_dtor();
+#endif
     T_lbl_8056FFBC_f68 *obj;
     s32 count;
     Variant *temp;
@@ -594,12 +606,28 @@ void SlgEventScrInstCam_SInit(void) {
 }
 
 /* ---- moved from auto/text_8017A33C.c (functions 0x8017A33C-0x8017A34C: same original file) ---- */
+#ifdef TARGET_PC
+void SlgEventScrInstCamSet_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgEventScrInstCamSet_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgEventScrInstCamSet_dtor)(arg0 - 4, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgEventScrInstCamSet_dtor)(arg0 - 4);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgEventScrInstCam_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgEventScrInstCam_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgEventScrInstCam_dtor)(arg0 - 0x2C0, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgEventScrInstCam_dtor)(arg0 - 0x2C0);
+#endif
 }
 /* ---- end of moved functions ---- */
 

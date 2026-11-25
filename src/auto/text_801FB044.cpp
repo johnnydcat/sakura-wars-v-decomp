@@ -49,11 +49,21 @@ typedef struct Holder801F {
 
 struct DelObj801F10 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj801F10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj801F10, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj801F10();
+#endif
 };
 struct DelObj801F4 {
     u8 pad[0x4];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj801F4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj801F4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj801F4();
+#endif
 };
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_common_subs off
@@ -67,9 +77,22 @@ struct Base800177E8 {
     s32 unk0;
     u32 unk4;
     u8 pad08[0x8];
+#ifdef TARGET_PC
+    void *swv_vt_Base800177E8; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_Base800177E8, 0x8, void (*)(void *))((void *)this); }
+#else
     virtual void v00();
+#endif
     u8 pad14[0x34 - 0x14];
+#ifdef TARGET_PC
+    /* GnkTask_ctor2 (ldscript.tpl alias); mwcc passes the derived constructor's arg1 on in r4 (the parent) */
+    Base800177E8(s32 parent) {
+        void *swv_GnkTask_ctor2(void *, void *) SWV_CSYM("GnkTask_ctor2");
+        swv_GnkTask_ctor2(this, (void *)parent);
+    }
+#else
     Base800177E8();
+#endif
 };
 struct Lwma801FB044 : Base800177E8 {
     s32 unk34;
@@ -86,7 +109,11 @@ struct Lwma801FB044 : Base800177E8 {
     f32 unkB0;
     s32 unkB4;
     Lwma801FB044(s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#ifdef TARGET_PC
+    void v00() { return SWV_VFN(swv_vt_Base800177E8, 0x8, void (*)(void *))((void *)this); }
+#else
     virtual void v00();
+#endif
 };
 /* AmvWorld_ctor (ldscript.tpl alias): a real C++ constructor; the 21 zeroed words are a loop mwcc unrolls */
 #pragma push
@@ -116,8 +143,14 @@ void *AmvWorld_vtbl[14] = {
 };  /* 0x80409D10 size 0x38 */
 #pragma pop
 
+#ifdef TARGET_PC
+Lwma801FB044::Lwma801FB044(s32 arg1, s32 arg2, s32 arg3, s32 arg4) : Base800177E8(arg1) {
+    s32 i;
+    swv_vt_Base800177E8 = AmvWorld_vtbl; /* the compiler's vtable store (__vt__12Lwma801FB044 = AmvWorld_vtbl) */
+#else
 Lwma801FB044::Lwma801FB044(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 i;
+#endif
     if (arg3 == 6) arg3 = 4;
     unk0 = 0x4C574D41;
     unk34 = arg1;
@@ -143,6 +176,12 @@ Lwma801FB044::Lwma801FB044(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     GnkTagErrorf(this, lbl_803C8CD8.s0);
     unk4 |= 0x40000000;
 }
+#ifdef TARGET_PC
+/* ldscript.tpl: AmvWorld_ctor = __ct__12Lwma801FB044Fllll (an mwcc constructor returns this) */
+extern "C" void *AmvWorld_ctor(void *p, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    return SWV_PLACE(p) Lwma801FB044(arg1, arg2, arg3, arg4);
+}
+#endif
 
 void *AmvWorld_dtor(AmvWorld *arg0, s32 arg1) {
     
@@ -156,16 +195,16 @@ void *AmvWorld_dtor(AmvWorld *arg0, s32 arg1) {
         arg0->f10 = AmvWorld_vtbl;
         for (i = 0, off = 0; i < 0x15; i++, off += 4) {
             if (*(DelObj801F10 **)((u8 *)&arg0->f3C + off)) {
-                delete *(DelObj801F10 **)((u8 *)&arg0->f3C + off);
+                SWV_VDELETE(*(DelObj801F10 **)((u8 *)&arg0->f3C + off));
                 *(DelObj801F10 **)((u8 *)&arg0->f3C + off) = 0;
             }
         }
         if (arg0->f9C) {
-            delete (DelObj801F4 *)arg0->f9C;
+            SWV_VDELETE((DelObj801F4 *)arg0->f9C);
             arg0->f9C = 0;
         }
         if (arg0->f94) {
-            delete (DelObj801F4 *)arg0->f94;
+            SWV_VDELETE((DelObj801F4 *)arg0->f94);
             arg0->f94 = 0;
         }
         if (arg0->f98) {
@@ -222,8 +261,8 @@ if(obj){part=GnuChunk_GetChild(resource,1);obj=(GnuSpriteParts *)GnuSprite_ctor2
 arg0->f38=(T_Obj80409D10_38 *)obj;if(!obj)goto error;
 a=GnuChunk_GetChild(resource,3)->f8;
 b=GnuChunk_GetChild(resource,3)->f4;
-sa=(((a<<8)&0xFF0000)|(a<<24)|((a>>8)&0xFF00)|((a>>24)&0xFF));
-sb=(((b<<8)&0xFF0000)|(b<<24)|((b>>8)&0xFF00)|((b>>24)&0xFF));
+sa=SWV_SWAP32(a, (((a<<8)&0xFF0000)|(a<<24)|((a>>8)&0xFF00)|((a>>24)&0xFF)));
+sb=SWV_SWAP32(b, (((b<<8)&0xFF0000)|(b<<24)|((b>>8)&0xFF00)|((b>>24)&0xFF)));
 size=sb+sa;
 obj=(GnuSpriteParts *)GnkMainHeapAlloc(size,0);arg0->f98=obj;if(!obj)goto error;
 IzMemCopy(arg0->f98,GnuChunk_GetChild(resource,3),size);
@@ -275,7 +314,11 @@ void AmvWorld_Phase3Pre(AmvWorld *arg0) {
     M2C_UNK GnuParts_DrawRoot(s32);
     M2C_UNK HyEnv_GetMatrix(s32);
     M2C_UNK HyEnv_CommitAttr(void *);
+#ifdef TARGET_PC
+    M2C_UNK IzMtx_Identity(void *);
+#else
     M2C_UNK IzMtx_Identity();
+#endif
     extern s32 gHyCurrentEnv;
     S80362BB0 *temp_r31;
     S80362BB0_f120 *temp_r4;
@@ -285,8 +328,16 @@ void AmvWorld_Phase3Pre(AmvWorld *arg0) {
         temp_r31 = (S80362BB0 *)GnkEnvGet(2);
         GnkEnvPush();
         GnkEnvSelect(2);
+#ifdef TARGET_PC
+        IzMtx_Identity((void *)HyEnv_GetMatrix(gHyCurrentEnv)); /* PC: r3 = HyEnv_GetMatrix result per asm */
+#else
         HyEnv_GetMatrix(gHyCurrentEnv);
+#endif
+#ifdef TARGET_PC
+
+#else
         IzMtx_Identity();
+#endif
         HyEnv_CommitAttr(temp_r31);
         temp_r31->f120->f42 = 0x96;
         temp_r3 = ((s32)arg0->f9C);
@@ -338,8 +389,8 @@ GnuSpriteParts_SetAction(arg0->f3C,0);
 arg0->f3C->fE8=0x97;
 arg0->f3C->f128|=0x8000;
 arg0->f3C->f128|=0x4000;
-a=0x574D4141;codes[0]=__lwbrx(&a,0);b=0x574D4142;codes[1]=__lwbrx(&b,0);c=0x574D4143;codes[2]=__lwbrx(&c,0);d=0x574D4144;codes[3]=__lwbrx(&d,0);e=0x574D4145;codes[4]=__lwbrx(&e,0);
-f=0x574D4147;other[0]=__lwbrx(&f,0);g=0x574D4148;other[1]=__lwbrx(&g,0);h=0x574D4149;other[2]=__lwbrx(&h,0);j=0x574D414A;other[3]=__lwbrx(&j,0);k=0x574D414B;other[4]=__lwbrx(&k,0);
+a=SWV_FOURCC(0x574D4141);codes[0]=__lwbrx(&a,0);b=SWV_FOURCC(0x574D4142);codes[1]=__lwbrx(&b,0);c=SWV_FOURCC(0x574D4143);codes[2]=__lwbrx(&c,0);d=SWV_FOURCC(0x574D4144);codes[3]=__lwbrx(&d,0);e=SWV_FOURCC(0x574D4145);codes[4]=__lwbrx(&e,0);
+f=SWV_FOURCC(0x574D4147);other[0]=__lwbrx(&f,0);g=SWV_FOURCC(0x574D4148);other[1]=__lwbrx(&g,0);h=SWV_FOURCC(0x574D4149);other[2]=__lwbrx(&h,0);j=SWV_FOURCC(0x574D414A);other[3]=__lwbrx(&j,0);k=SWV_FOURCC(0x574D414B);other[4]=__lwbrx(&k,0);
 p=obj;speed=1.0f;bits=lbl_80409CFC;cp=codes;op=other;i=0;anim=3;
 do{
 if(arg0->fB4&(1<<*bits)){
@@ -358,8 +409,8 @@ GnuSpriteParts_SetAction(arg0->f88,15);arg0->f88->f11C=1.0f;obj->items[19]->fE8=
 GnuSpriteParts_SetAction(arg0->f8C,19);arg0->f8C->f11C=1.0f;obj->items[20]->fE8=0x9D;arg0->f8C->f128|=0x4000;
 GnuParts_SetParent(arg0->f8C,0);
 GnuSpriteParts_SetAction(arg0->f40,1);obj->items[1]->fE8=0x9A;
-GnuSpriteParts_SetAction(arg0->f44,22);l=0x574D4146;swapped=__lwbrx(&l,0);fn_801FC23C(obj,1,swapped,2,1,0x9B);
-GnuSpriteParts_SetAction(arg0->f48,25);m=0x574D414C;swapped=__lwbrx(&m,0);fn_801FC23C(obj,1,swapped,3,1,0x9C);
+GnuSpriteParts_SetAction(arg0->f44,22);l=SWV_FOURCC(0x574D4146);swapped=__lwbrx(&l,0);fn_801FC23C(obj,1,swapped,2,1,0x9B);
+GnuSpriteParts_SetAction(arg0->f48,25);m=SWV_FOURCC(0x574D414C);swapped=__lwbrx(&m,0);fn_801FC23C(obj,1,swapped,3,1,0x9C);
 arg0->f88->f11C=1.0f;
 result=(s32)MrsGetUnit(0x1013);if(result){AmvCTron_SetOpen(result,2);AmvCTron_SetPriority(result,0x9E);}
 }
@@ -399,11 +450,11 @@ void AmvWorld_UpdatePad(AmvWorld *arg0) {
  selected=arg0->fA4;
  if(selected!=previous)GnuSpriteParts_SetFrame(self->items[selected+4],0.0f);
  if(pad->f50&0x100010){
- a=0x574D4147;swapped=__lwbrx(&a,0);codes[0]=swapped;
- b=0x574D4148;swapped=__lwbrx(&b,0);codes[1]=swapped;
- c=0x574D4149;swapped=__lwbrx(&c,0);codes[2]=swapped;
- d=0x574D414A;swapped=__lwbrx(&d,0);codes[3]=swapped;
- e=0x574D414B;codes[4]=__lwbrx(&e,0);
+ a=SWV_FOURCC(0x574D4147);swapped=__lwbrx(&a,0);codes[0]=swapped;
+ b=SWV_FOURCC(0x574D4148);swapped=__lwbrx(&b,0);codes[1]=swapped;
+ c=SWV_FOURCC(0x574D4149);swapped=__lwbrx(&c,0);codes[2]=swapped;
+ d=SWV_FOURCC(0x574D414A);swapped=__lwbrx(&d,0);codes[3]=swapped;
+ e=SWV_FOURCC(0x574D414B);codes[4]=__lwbrx(&e,0);
  mask=arg0->fB4;current=arg0->fA4;choice=current;
  if(!(mask&4))choice=current-1;
  if(!(mask&0x10) && (current==lbl_80409CE8[0] || current==lbl_80409CE8[3]))choice--;
@@ -504,11 +555,11 @@ s32 fn_801FC2F8(AmvWorld *arg0, s32 arg1) {
  s32 HySprite_FindNode(s32,M2C_UNK,M2C_UNK);
  s32 sp18,sp14,sp10,spC,sp8; u32 value;
  switch(arg0->fA4) {
- case 0: sp18=0x574D4141; value=__lwbrx(&sp18,0); return HySprite_FindNode(arg1,0,value);
- case 1: sp14=0x574D4142; value=__lwbrx(&sp14,0); return HySprite_FindNode(arg1,0,value);
- case 2: sp10=0x574D4143; value=__lwbrx(&sp10,0); return HySprite_FindNode(arg1,0,value);
- case 3: spC=0x574D4144; value=__lwbrx(&spC,0); return HySprite_FindNode(arg1,0,value);
- case 4: sp8=0x574D4145; value=__lwbrx(&sp8,0); return HySprite_FindNode(arg1,0,value);
+ case 0: sp18=SWV_FOURCC(0x574D4141); value=__lwbrx(&sp18,0); return HySprite_FindNode(arg1,0,value);
+ case 1: sp14=SWV_FOURCC(0x574D4142); value=__lwbrx(&sp14,0); return HySprite_FindNode(arg1,0,value);
+ case 2: sp10=SWV_FOURCC(0x574D4143); value=__lwbrx(&sp10,0); return HySprite_FindNode(arg1,0,value);
+ case 3: spC=SWV_FOURCC(0x574D4144); value=__lwbrx(&spC,0); return HySprite_FindNode(arg1,0,value);
+ case 4: sp8=SWV_FOURCC(0x574D4145); value=__lwbrx(&sp8,0); return HySprite_FindNode(arg1,0,value);
  default: return 0;
  }
 }

@@ -215,7 +215,12 @@ struct ObjBase4 {
 };
 
 struct DelObj4 : ObjBase4 {
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 s32 SlgGetCharCategory(s32);
@@ -239,7 +244,11 @@ s32 fn_801C13A8(void *);
 void fn_801C12AC(void *arg0);
 void fn_801C04AC(void *arg0, s32 arg1, s32 arg2);
 
+#ifdef TARGET_PC
+void *SlgUnitStateAtkUnion_ctor(SlgUnitStateAtkUnion *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitStateAtkUnion_ctor(SlgUnitStateAtkUnion *arg0) {
+#endif
     extern void *SlgUnitStateAtkUnion_vtbl[];
     
     extern s32 lbl_8056FF6C;
@@ -253,7 +262,11 @@ void *SlgUnitStateAtkUnion_ctor(SlgUnitStateAtkUnion *arg0) {
     s32 v;
     f32 d;
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r4..r7 passed through */
+#else
     ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
+#endif
     arg0->f10 = SlgUnitStateAtkUnion_vtbl;
     arg0->f34.f0 = &SlgUnitStateAtkUnion_vtbl[14];
     arg0->f0 = 0x554B5441;
@@ -374,12 +387,12 @@ GnuMdlInfo_DetachGro3(arg0->f74->f21C,9);
 GnuMdlInfo_DetachData(arg0->f74->f21C,9);
 p=(GnkTaskV *)(arg0->f74->f228);
 if(p){
-delete p;
+SWV_VDELETE(p);
 arg0->f74->f228 = 0;
 }
 p=(GnkTaskV *)(arg0->f74->f234);
 if(p){
-delete (DelObj4*)p;
+SWV_VDELETE((DelObj4*)p);
 arg0->f74->f234 = 0;
 }
 if(arg0->f78){
@@ -388,12 +401,12 @@ GnuMdlInfo_DetachGro3(arg0->f78->f21C,9);
 GnuMdlInfo_DetachData(arg0->f78->f21C,9);
 p=(GnkTaskV *)(arg0->f78->f228);
 if(p){
-delete p;
+SWV_VDELETE(p);
 arg0->f78->f228 = 0;
 }
 p=(GnkTaskV *)(arg0->f78->f234);
 if(p){
-delete (DelObj4*)p;
+SWV_VDELETE((DelObj4*)p);
 arg0->f78->f234 = 0;
 }
 }
@@ -882,7 +895,11 @@ void fn_80190DF4(SlgUnitStateAtkUnion *arg0)
     p = arg0->f74;
     SlgUnit_CreateAbkAttached(p, sub, 0x48, p);
   }
+#ifdef TARGET_PC
+  new_var2 = (void **)&mgr;
+#else
   new_var2 = &(void *)mgr;
+#endif
   if ((p = arg0->f78) != NULL)
   {
     SlgUnit_SetMdlNumber((s32) p, 0x26, 0, -1);
@@ -939,8 +956,16 @@ void *SlgUnitStateAtkUnion_dtor(SlgUnitStateAtkUnion *arg0, s32 arg1) {
 }
 
 void SlgUnitStateAtkUnion_dtor_thunk(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void *SlgUnitStateAtkUnion_dtor(SlgUnitStateAtkUnion *, s32);
+#else
     void *SlgUnitStateAtkUnion_dtor(void *, s32);
+#endif
+#ifdef TARGET_PC
+    SlgUnitStateAtkUnion_dtor((SlgUnitStateAtkUnion *)((char *) arg0 - offsetof(SlgUnitStateAtkUnion, f34)), arg1);
+#else
     SlgUnitStateAtkUnion_dtor((char *) arg0 - offsetof(SlgUnitStateAtkUnion, f34), arg1);
+#endif
 }
 
 M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);

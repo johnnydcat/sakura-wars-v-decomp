@@ -37,8 +37,16 @@ void * SlgUnitChar500_CreateState(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void SlgUnitChar500StateMove_Kill(SlgUnitStateBase *arg0);
 M2C_UNK SlgUnitChar500_dtor(SlgUnit *arg0, s32 arg1);
 M2C_UNK SlgUnitChar500StateMove_dtor(SlgUnitStateBase *arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitChar500_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitChar500_dtorThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitChar500StateMove_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitChar500StateMove_dtorThunk(s32 arg0);
+#endif
 M2C_UNK SlgUnit_Kill(s32);
 M2C_UNK SlgUnit_SlotB0(void *);
 M2C_UNK IzTask_Phase2Pre(void *);
@@ -100,14 +108,22 @@ f32 IzFRand(f32);
 
 extern T_lbl_8056FFC8 *gSlgRoot;
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateMove_ctor(void *, s32, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateMove_ctor();
+#endif
 
 void *GnkTask_New(s32);
 
 M2C_UNK SlgUnitStateMove_Kill(void *);
 
 void *SlgUnitChar500_ctor(SlgUnitChar500 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnit_ctor(void *);
+#endif
     M2C_UNK IzIRand(M2C_UNK);
     f32 IzFRand(f32);
     
@@ -115,7 +131,11 @@ void *SlgUnitChar500_ctor(SlgUnitChar500 *arg0, s32 arg1, s32 arg2, s32 arg3, s3
     extern const f32 lbl_805723F0;
     f32 temp_f1;
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitChar500_vtbl;
     arg0->f34 = &SlgUnitChar500_vtbl[14];
     arg0->f4CC = ((s32 (*)(s32, u8 *)) IzIRand)(0x10000, ((u8 *)SlgUnitChar500_vtbl));
@@ -175,9 +195,18 @@ typedef struct T_fn_800F2DD8_arg0 {
     s32 f48;
     Obj80406E20V * f4C;
 } T_fn_800F2DD8_arg0;
+#ifdef TARGET_PC
+void *SlgUnitChar500StateMove_ctor(void *arg0_pc, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    T_fn_800F2DD8_arg0 *arg0 = (T_fn_800F2DD8_arg0 *)arg0_pc;
+#else
 void *SlgUnitChar500StateMove_ctor(T_fn_800F2DD8_arg0 *arg0) {
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateMove_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateMove_ctor();
+#endif
     arg0->f10 = SlgUnitChar500StateMove_vtbl;
     arg0->f34 = &SlgUnitChar500StateMove_vtbl[14];
     arg0->f48 |= 8;
@@ -226,17 +255,37 @@ M2C_UNK SlgUnitChar500StateMove_dtor(SlgUnitStateBase *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitChar500_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitChar500_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitChar500_dtor(SlgUnit *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitChar500_dtor)(arg0 - offsetof(SlgUnit, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitChar500_dtor)(arg0 - offsetof(SlgUnit, f34));
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitChar500StateMove_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitChar500StateMove_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitChar500StateMove_dtor(SlgUnitStateBase *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitChar500StateMove_dtor)(arg0 - offsetof(SlgUnitStateBase, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitChar500StateMove_dtor)(arg0 - offsetof(SlgUnitStateBase, f34));
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitEnt_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitEnt_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitEnt_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -245,11 +294,18 @@ void SlgUnitEnt_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitEnt_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitEnt_ctor(void *arg0);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, s32);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 void IzMtx_CopyRotY(void *a, void *b, s32 c);
 

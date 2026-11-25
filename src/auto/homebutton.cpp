@@ -1,5 +1,8 @@
 /* Functions from 0x80017BB8 to 0x80019338, a part of text_80017464.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#ifdef TARGET_PC
+#include "revolution/gx_wgpipe.h"
+#endif
 #include "cls/HySysParam.h"
 #include "cls/S80019320.h"
 #include "cls/IzFile.h"
@@ -137,7 +140,14 @@ extern s32 gAbkWorkHeap;
 
 void *memset(void *, int, unsigned long);
 
-struct DelObjC { u8 pad[0xC]; virtual ~DelObjC(); };
+struct DelObjC { u8 pad[0xC]; 
+#ifdef TARGET_PC
+    void *swv_vt_DelObjC; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObjC, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
+    virtual ~DelObjC();
+#endif
+     };
 
 void OSReport(const char *,...);
 
@@ -323,7 +333,7 @@ void GnkHbm_Load(S80017D64 *arg0) {
     p=(S80017DB8_p *)obj->f0;
     busy=p?p->f4&0x80000000:0;
     if(!busy) {
-     delete (DelObjC*)obj;
+     SWV_VDELETE((DelObjC*)obj);
      arg0->f2F9C=0;
      arg0->f2F98=4;
  case 4:
@@ -425,7 +435,7 @@ void GnkHbm_Calc(S80017D64 *arg0) {
     S800182E4_temp_r3 *temp_r3;
 
     var_r30 = 0;
-    if (((s32) arg0->f2F68 == 0) && (WdcIsActive() == 0) && (gGnkPads[0]->f50_w[0] & 0x100)) {
+    if (((s32) arg0->f2F68 == 0) && (WdcIsActive() == 0) && (gGnkPads[0]->f50_w[SWV_W64HI] & 0x100)) {
         var_r30 = 1;
     }
     var_r3 = 0;
@@ -891,7 +901,11 @@ GXSetTevOrder(0,255,255,4);
 GXSetTevOp(0,4);
 GXSetBlendMode(0,0,0,0);
 GXSetZMode(1,3,1);
+#ifdef TARGET_PC
+return (M2C_UNK)(GXSetCurrentMtx(3)); /* PC: the PPC returned its r3 */
+#else
 GXSetCurrentMtx(3);
+#endif
 }
 
 extern const u32 lbl_80570F50;
@@ -916,7 +930,11 @@ M2C_UNK GXSetZMode(s32,s32,s32);
 M2C_UNK GXSetCurrentMtx(s32);
 void GXBegin(u32,u32,u32);
 void GXLoadTexObj(void *,u32);
+#ifdef TARGET_PC
+M2C_UNK GXSetTevColor(s32, swv_gxcolor); /* GXColor by value */
+#else
 M2C_UNK GXSetTevColor(s32,void *);
+#endif
 M2C_UNK TPLGetGXTexObjFromPalette(s32,void *,s32);
 u8 texture[32];
 u32 copy;
@@ -932,9 +950,17 @@ GXSetNumTexGens(1);
 GXSetTexCoordGen2(0,1,4,60,0,125);
 GXSetNumTevStages(1);
 color=lbl_80570F50;
+#ifdef TARGET_PC
+color=(color&0xFFFFFF00)|(u8)arg1; /* PC: the alpha byte of the word 0xRRGGBBAA */
+#else
 ((u8*)&color)[3]=arg1;
+#endif
 copy=color;
+#ifdef TARGET_PC
+GXSetTevColor(1,swv_gxcolor_be(copy));
+#else
 GXSetTevColor(1,&copy);
+#endif
 GXSetTevOrder(0,0,0,255);
 GXSetTevColorIn(0,15,15,15,8);
 GXSetTevColorOp(0,0,0,0,1,0);
@@ -946,6 +972,24 @@ GXSetCurrentMtx(3);
 TPLGetGXTexObjFromPalette(arg0->f2FB0,texture,0);
 GXLoadTexObj(texture,0);
 GXBegin(0x80,5,4);
+#ifdef TARGET_PC
+SWV_WGP_S16(-256);
+SWV_WGP_S16(132);
+SWV_WGP_S16(0);
+SWV_WGP_S16(1);
+SWV_WGP_S16(-256);
+SWV_WGP_S16(188);
+SWV_WGP_S16(0);
+SWV_WGP_S16(0);
+SWV_WGP_S16(-200);
+SWV_WGP_S16(188);
+SWV_WGP_S16(1);
+SWV_WGP_S16(0);
+SWV_WGP_S16(-200);
+SWV_WGP_S16(132);
+SWV_WGP_S16(1);
+SWV_WGP_S16(1);
+#else
 *(volatile s16*)0xCC008000=-256;
 *(volatile s16*)0xCC008000=132;
 *(volatile s16*)0xCC008000=0;
@@ -962,6 +1006,7 @@ GXBegin(0x80,5,4);
 *(volatile s16*)0xCC008000=132;
 *(volatile s16*)0xCC008000=1;
 *(volatile s16*)0xCC008000=1;
+#endif
 }
 
 extern const u32 lbl_80570F50 = 0xFFFFFF00;

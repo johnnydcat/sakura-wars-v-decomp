@@ -235,7 +235,7 @@ s32 IzTexInfo_InitFromHtsf(S8039828C *arg0, s32 arg1, u8 *arg2) {
     s32 IzTexInfo_InitFromHtsfImage(void *, s32, void *);
     u8 *p;
 
-    if (IzChunk_GetMagic((s32 *) arg2) != 'HTSF') {
+    if (IzChunk_GetMagic((s32 *) arg2) != SWV_FOURCC('HTSF')) {
         HyReportError(3, 8);
         return 0;
     }
@@ -243,12 +243,12 @@ s32 IzTexInfo_InitFromHtsf(S8039828C *arg0, s32 arg1, u8 *arg2) {
     p = IzChunk_GetData(arg2);
     while (1) {
         switch (IzChunk_GetMagic((s32 *) p)) {
-        case 'GBIX':
+        case SWV_FOURCC('GBIX'):
             p += 0x10;
             break;
-        case 'PVRT':
+        case SWV_FOURCC('PVRT'):
             return IzTexInfo_InitFromPvrt(arg0, arg1, p);
-        case 'HTSF':
+        case SWV_FOURCC('HTSF'):
             return IzTexInfo_InitFromHtsfImage(arg0, arg1, p);
         default:
             HyReportError(3, 0x1B);
@@ -293,9 +293,17 @@ u16 IzTexInfo_GetHeight(S803983C0 *arg0) {
 
 void IzStdMemcpyStore(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK DCStoreRange(s32, s32);
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy(void);
+#endif
 
+#ifdef TARGET_PC
+    IzStdMemcpy((void *)arg0, (const void *)arg1, arg2); /* PC: r3-r5 passed through */
+#else
     IzStdMemcpy();
+#endif
     DCStoreRange(arg0, arg2);
 }
 
@@ -351,11 +359,19 @@ s32 IzTexInfo_InitFromPs2(TextureInfo8F60 *arg0, u32 arg1, s32 arg2, s32 arg3, s
     return 1;
 }
 
+#ifdef TARGET_PC
+s32 IzClutInfo_InitFromPs2(S80398588 *arg0, s32 arg1, u8 *arg2) { /* PC: r5 (clut data) passes through; caller text_8036C1D8.cpp passes 3 args */
+    M2C_UNK IzTexConv_ConvertClut(S80398588 *, s32, u8 *);
+
+    arg0->f8 = 0;
+    IzTexConv_ConvertClut(arg0, arg1 & 0xF, arg2);
+#else
 s32 IzClutInfo_InitFromPs2(S80398588 *arg0, s32 arg1) {
     M2C_UNK IzTexConv_ConvertClut();
 
     arg0->f8 = 0;
     IzTexConv_ConvertClut(arg0, arg1 & 0xF);
+#endif
     return 1;
 }
 
@@ -406,7 +422,11 @@ void IzTexConv_PutRGB5A3(u16 *arg0, s32 arg1, u16 *arg2, s32 arg3) {
     } else {
         out = ((((b << 4) & 0xF00) | (g & 0xF0)) | ((r >> 4) & 15)) | ((a << 7) & 0x7000);
     }
+#ifdef TARGET_PC
+    arg0[arg1] = __builtin_bswap16(out); /* PC: GX texels are big-endian */
+#else
     arg0[arg1] = out;
+#endif
 }
 
 void IzTexConv_PutRGBA8(u32 *arg0, s32 arg1, u32 *arg2, s32 arg3) {
@@ -414,13 +434,21 @@ void IzTexConv_PutRGBA8(u32 *arg0, s32 arg1, u32 *arg2, s32 arg3) {
     u8 a;
     u32 v;
 
+#ifdef TARGET_PC
+    c = __builtin_bswap32(arg2[arg3]); /* PC: the Wii read the PS2 bytes R,G,B,A as a big-endian word */
+#else
     c = arg2[arg3];
+#endif
     a = c;
     v = (s32) (255.0f * (f32) a / 128.0f) << 24;
     v = __rlwimi(v, c, 24, 8, 15);
     v = __rlwimi(v, c, 24, 16, 23);
     v = __rlwimi(v, c, 24, 24, 31);
+#ifdef TARGET_PC
+    arg0[arg1] = __builtin_bswap32(v);
+#else
     arg0[arg1] = v;
+#endif
 }
 
 
@@ -618,7 +646,11 @@ s32 IzTexConv_ConvertClut(S80398588 *arg0, s32 arg1, u8 *arg2);
 
 s32 IzTexConv_ConvertClut(S80398588 *arg0, s32 arg1, u8 *arg2)
 {
+#ifdef TARGET_PC
+  void IzStdMemcpy(void *, const void *, u32);
+#else
   void IzStdMemcpy();
+#endif
   void DCFlushRange(void *, u32);
   u8 second[512];
   u8 first[512];
@@ -707,7 +739,11 @@ s32 IzTexConv_ConvertClut(S80398588 *arg0, s32 arg1, u8 *arg2)
         {
           out = ((((b << 4) & 0xF00) | (g & 0xF0)) | ((r >> 4) & 15)) | ((a << 7) & 0x7000);
         }
+#ifdef TARGET_PC
+        *dest = __builtin_bswap16(out); /* PC: TLUT entries are big-endian */
+#else
         *dest = out;
+#endif
       }
     }
 
@@ -733,14 +769,26 @@ f32 IzVideo_GetFbHeight(void);
 
 M2C_UNK IzStdMemZero(M2C_UNK arg0, M2C_UNK arg1);
 
+#ifdef TARGET_PC
+void IzStdMemcpy(void *, const void *, u32);
+#else
 void IzStdMemcpy(void);
+#endif
 
 s32 IzTexInfo_InitFromHtsfImage(void *arg0, s32 arg1, void *arg2);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
+#ifdef TARGET_PC
+extern u8 IzTaskSystem_vtbl[];
+#else
 u8 IzTaskSystem_vtbl[];
+#endif
+#ifdef TARGET_PC
+extern u8 IzBase_vtbl[];
+#else
 u8 IzBase_vtbl[];
+#endif
 
 #pragma push
 #pragma force_active on
@@ -761,7 +809,11 @@ extern const u16 lbl_803DB770[0x10];
 M2C_UNK IzTexConv_ConvertImage(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip){
 s32 n;u32 x;u32 y;u32 row,group,col,tile;u32 pos;
 u8 *src;u8 *q;u32 width=widthArg;u8 *data=(u8*)dataArg;
+#ifdef TARGET_PC
+void DCFlushRange(void*,u32);void IzStdMemcpy(void *, const void *, u32);
+#else
 void DCFlushRange(void*,u32);void IzStdMemcpy();
+#endif
 
 u16 plane1[16],plane2[16];
 u32 bytes;u32 i;s32 offset;

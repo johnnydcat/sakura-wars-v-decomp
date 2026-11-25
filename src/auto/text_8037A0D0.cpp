@@ -29,7 +29,11 @@ extern s32 lbl_8056FAC0;
 extern void *gIzAfsPartitionList;
 
 extern class StreamTarget;;
+#ifdef TARGET_PC
+typedef swv_ptmf StreamMethod;
+#else
 typedef s32 (StreamTarget::*StreamMethod)();
+#endif
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 
 ;
@@ -104,9 +108,9 @@ void *IzFile_dtor(IzFile *arg0, s32 arg1) {
         if (child != NULL) {
             kind = arg0->f4 - 1;
             if (kind > 1) {
-                delete child;
+                SWV_VDELETE(child);
             } else {
-                delete child;
+                SWV_VDELETE(child);
             }
         }
         if (arg1 > 0) {

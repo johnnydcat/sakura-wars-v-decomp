@@ -45,11 +45,19 @@ M2C_UNK SlgUnitStateBase_ctor();
 
 extern void SlgMsgNode_OnMessage();
 extern void SlgUnitStateBase_CanChangeState();
+#ifdef TARGET_PC
+void Obj80405AB8_Kill(void *);
+#else
 void Obj80405AB8_Kill(void);
+#endif
 void Obj80405AB8_Slot4C(void);
 void Obj80405AB8_Phase1Pre(Obj80405AB8 *arg0);
 M2C_UNK Obj80405AB8_dtor(void *arg0, s32 arg1);
+#ifdef TARGET_PC
+M2C_UNK Obj80405AB8_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void Obj80405AB8_dtor_thunk(s32 arg0);
+#endif
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -66,14 +74,28 @@ void *Obj80405AB8_vtbl[22] = {
     &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405AB8 size 0x58 */
 
+#ifdef TARGET_PC
+void *Obj80405AB8_ctor(Obj80405AB8 *arg0, void *owner, s32 arg2, s32 arg3, s32 arg4) { /* PC: ctor args forwarded */
+#else
 void *Obj80405AB8_ctor(Obj80405AB8 *arg0) {
+#endif
     M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
     M2C_UNK SlgUnitStateBase_ctor();
+#ifdef TARGET_PC
+    f32 HyObject_GetFrameCount(s32); /* PC: both return f32 (f1 -> IzFRand f1 per asm; text_8036A5C0.c) */
+    f32 HyObject_GetMorphFrameCount(s32);
+    f32 IzFRand(f32);
+#else
     s32 HyObject_GetFrameCount(s32);
     s32 HyObject_GetMorphFrameCount(s32);
     f32 IzFRand(s32);
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0, owner, arg2, arg3, arg4); /* PC: r4-r7 passed through per asm */
+#else
     SlgUnitStateBase_ctor(arg0);
+#endif
     arg0->f10 = Obj80405AB8_vtbl;
     arg0->f34.f0 = &Obj80405AB8_vtbl[14];
     arg0->f0 = 0x59415453;
@@ -85,11 +107,19 @@ void *Obj80405AB8_ctor(Obj80405AB8 *arg0) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void Obj80405AB8_Kill(void *arg0) {
+    M2C_UNK SlgUnitStateBase_Kill();
+
+    SlgUnitStateBase_Kill(arg0); /* PC: tail call, r3 = arg0 */
+}
+#else
 void Obj80405AB8_Kill(void) {
     M2C_UNK SlgUnitStateBase_Kill();
 
     SlgUnitStateBase_Kill();
 }
+#endif
 
 void Obj80405AB8_Slot4C(void) {
 
@@ -149,10 +179,17 @@ M2C_UNK Obj80405AB8_dtor(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+#ifdef TARGET_PC
+M2C_UNK Obj80405AB8_dtor_thunk(s32 arg0, s32 arg1) {
+    M2C_UNK Obj80405AB8_dtor(void *, s32);
+    return Obj80405AB8_dtor((void *)(arg0 - 0x34), arg1);
+}
+#else
 void Obj80405AB8_dtor_thunk(s32 arg0) {
     M2C_UNK Obj80405AB8_dtor();
     Obj80405AB8_dtor(arg0 - 0x34);
 }
+#endif
 
 static void fn_80197728(S_fn_80197728_80195B7C *arg0) {
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);

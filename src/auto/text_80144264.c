@@ -61,7 +61,11 @@ void SlgMsgNode_OnMessage(void);
 
 s32 SlgUnits_FindById(S8019F284 *, s32);
 
+#ifdef TARGET_PC
+extern const s32 lbl_803BCA40[];
+#else
 const s32 lbl_803BCA40[];
+#endif
 
 M2C_UNK SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
@@ -74,8 +78,8 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80144264 *owner, s32 id, s
 
     if (owner->f21C == NULL) return 0;
     index = SlgUnit_RemapResId(owner, id);
-    table = owner->f21C;
-    if (index >= table->f18->f8) entry = NULL;
+    table = PC_CAST(GnuMdlInfo *) owner->f21C;
+    if (index >= table->f18->f8) entry = PC_CAST(GnuMdlInfo_entry *) NULL;
     else entry = &table->f1C[index];
     if (entry == NULL) return 0;
     if (variant != 0) {
@@ -115,17 +119,28 @@ s32 SlgGridDistCalc_ctor(SlgGridDistCalc *arg0, Obj80401200_f34 *arg1) {
     arg0->f0 = ((u8 *)SlgGridDistCalc_vtbl);
     arg0->f24 = &SlgGridDistCalc_vtbl[5];
     arg0->f34 = arg1;
+#ifdef TARGET_PC
+    arg0->f186A54 = (void *)(arg0->f186A64 =
+        arg0->f186A60 = arg0->f186A5C =
+        arg0->f186A58 = (SlgGridDistCalc_work *)(arg0->f44 =
+        arg0->f38 = 0));
+#else
     arg0->f186A54 = (void *)(arg0->f186A64 =
         arg0->f186A60 = arg0->f186A5C =
         arg0->f186A58 = arg0->f44 =
         arg0->f38 = 0);
+#endif
     GnkPrintf((void *)SlgGridDistCalcStrings.s0);
     return (s32) arg0;
 }
 
 void *SlgGridDistCalc_dtor(SlgGridDistCalc *arg0, s32 arg1) {
     M2C_UNK GnkPrintf(void *, ...);
+#ifdef TARGET_PC
+    M2C_UNK GnkBatch_dtor(void *, s32);
+#else
     M2C_UNK GnkBatch_dtor();
+#endif
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     void SlgGridDistCalc_delete(SlgGridDistCalc *);
     extern void *SlgGridDistCalc_vtbl[];
@@ -144,24 +159,54 @@ void *SlgGridDistCalc_dtor(SlgGridDistCalc *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * SlgGridDistCalc_new(s32 arg0) { /* PC: callers read r3 */
+#else
 void SlgGridDistCalc_new(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK GnkBufferHeapAlloc(s32, s32); /* PC: its r3 result is returned */
+#else
     void GnkBufferHeapAlloc(s32, s32);
+#endif
 
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)GnkBufferHeapAlloc(arg0, 0); /* PC: the PPC returned its r3 */
+#else
     GnkBufferHeapAlloc(arg0, 0);
+#endif
 }
 
 void SlgGridDistCalc_delete(SlgGridDistCalc *arg0);
 void SlgGridDistCalc_delete(SlgGridDistCalc *arg0) {
+#ifdef TARGET_PC
+    void GnkBufferHeapFree(s32);
+#else
     M2C_UNK GnkBufferHeapFree();
+#endif
+#ifdef TARGET_PC
+    GnkBufferHeapFree((s32) arg0);
+#else
     GnkBufferHeapFree(arg0);
+#endif
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
+#ifdef TARGET_PC
+#pragma cplusplus on
+extern "C" void SlgGridDistCalc_Run(SlgGridDistCalc *arg0) {
+#else
 void SlgGridDistCalc_Run(SlgGridDistCalc *arg0) {
+#endif
  s32 GnkNew(s32); void *IzHeap_ctor(void *,void *,s32,s32);
  s32 fn_801BFF68(s32,s32); void SlgGrid_ClearDist(void *);
+#ifdef TARGET_PC
+ void SlgGridDistCalc_GetUnitCellSize(const SlgGridDistCalc *,const SlgUnit *,s16 *,s16 *); M2C_UNK SlgUnit_UpdateTransform(void *);
+#else
  void SlgGridDistCalc_GetUnitCellSize(SlgGridDistCalc *,SlgUnit *,s16 *,s16 *); M2C_UNK SlgUnit_UpdateTransform(void *);
+#endif
  
  s32 SlgGridDistCalc_AllocExamineWork(SlgGridDistCalc *,s16,s16,s8,s32,s16,s32);
  void SlgGridDistCalc_Examine(SlgGridDistCalc *,SlgGridDistCalc_work *);
@@ -169,11 +214,11 @@ void SlgGridDistCalc_Run(SlgGridDistCalc *arg0) {
  SlgUnit *actor; Obj80401200_f44 *data; void *heap; SlgUnit *obj; SlgGridDistCalc_work *work; u32 count; void **list,**cursor; void *owner; u32 i; void *owner2; u32 j; SlgUnit *currentActor;
     SlgUnit *self;
     SlgUnit *p;
- obj=gSlgWork->f64_s.f4; arg0->f38=obj;
- data=((void *)obj->f23C); arg0->f44=data;
+ obj=PC_CAST(SlgUnit *) gSlgWork->f64_s.f4; arg0->f38=obj;
+ data=PC_CAST(Obj80401200_f44 *)((void *)obj->f23C); arg0->f44=data;
  arg0->f48=data->f1C;
  arg0->f4C=data->f20;
- arg0->f50 = (void *)data->f24;
+ arg0->f50 = PC_CAST(struct Obj80401200_f50 *)(void *)data->f24;
  heap=(void *)GnkNew(0x24); if(heap) heap=IzHeap_ctor(heap,arg0->f54,0x186A00,4);
  arg0->f186A54=heap;
  if(heap) {
@@ -203,10 +248,15 @@ void SlgGridDistCalc_Run(SlgGridDistCalc *arg0) {
  }
  }
  heap=arg0->f186A54;
- if(heap) { delete (GnkTaskV *)heap; arg0->f186A54=NULL; }
+ if(heap) { SWV_VDELETE((GnkTaskV *)heap); arg0->f186A54=NULL; }
  #pragma cplusplus reset
  }
+#ifdef TARGET_PC
 }
+#pragma cplusplus reset
+#else
+}
+#endif
 
 #pragma cplusplus on
 struct TileVec {
@@ -230,12 +280,37 @@ struct TileSphere {
 /* the object at actor+0x468 (class not identified): only slot 20 is called */
 struct TileActor {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_TileActor; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_TileActor, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_TileActor, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_TileActor, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_TileActor, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_TileActor, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_TileActor, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_TileActor, 0x20, void (*)(void *))((void *)this); }
+    void v07() { return SWV_VFN(swv_vt_TileActor, 0x24, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_TileActor, 0x28, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_TileActor, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_TileActor, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_TileActor, 0x34, void (*)(void *))((void *)this); }
+    void v12() { return SWV_VFN(swv_vt_TileActor, 0x38, void (*)(void *))((void *)this); }
+    void v13() { return SWV_VFN(swv_vt_TileActor, 0x3C, void (*)(void *))((void *)this); }
+    void v14() { return SWV_VFN(swv_vt_TileActor, 0x40, void (*)(void *))((void *)this); }
+    void v15() { return SWV_VFN(swv_vt_TileActor, 0x44, void (*)(void *))((void *)this); }
+    void v16() { return SWV_VFN(swv_vt_TileActor, 0x48, void (*)(void *))((void *)this); }
+    void v17() { return SWV_VFN(swv_vt_TileActor, 0x4C, void (*)(void *))((void *)this); }
+    void v18() { return SWV_VFN(swv_vt_TileActor, 0x50, void (*)(void *))((void *)this); }
+    void v19() { return SWV_VFN(swv_vt_TileActor, 0x54, void (*)(void *))((void *)this); }
+    s32 v20(void *a0, s32 a1) { return SWV_VFN(swv_vt_TileActor, 0x58, s32 (*)(void *, void *, s32))((void *)this, a0, a1); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual s32 v20(void *obj, s32 kind);
+#endif
 };
 extern "C" {
 M2C_UNK IzVec_Add(f32 *, f32 *, s32);
@@ -291,7 +366,11 @@ struct W80144624 { s32 v; }; static inline W80144624 One80144624() { W80144624 w
 extern "C" void SlgGridDistCalc_Examine(SlgGridDistCalc *arg0, SlgGridDistCalc_work *arg1){
 s32 SlgGrid_GetCellIndex(void*,s16,s32);
 void SlgGrid_CellToPos(void*,void*,s16,s32,s32);
+#ifdef TARGET_PC
+s32 SlgGridDistCalc_IsAreaBlocked(const SlgGridDistCalc *,s32,s32,s32,s32,s32);
+#else
 s32 SlgGridDistCalc_IsAreaBlocked(SlgGridDistCalc *,s16,s16,s16,s16,s32);
+#endif
 s32 SlgGridDistCalc_HitUnitInArea(SlgGridDistCalc *,s32,s32,s32,s32,s32);
 f32 IzFAbs(f32);
 s32 SlgUnits_FindById(S8019F284 *,s32);
@@ -563,7 +642,7 @@ s32 SlgGridDistCalc_AllocExamineWork(SlgGridDistCalc *arg0, s16 arg1, s16 arg2, 
         GnkErrorf((char *)SlgGridDistCalcStrings.s38);
         return 0;
     }
-    node->f0 = NULL;
+    node->f0 = PC_CAST(struct SlgGridDistCalc_work *) NULL;
     node->f8 = arg1;
     node->fA = arg2;
     node->f4 = arg4;

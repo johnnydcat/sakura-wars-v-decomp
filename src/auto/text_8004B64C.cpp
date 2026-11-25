@@ -41,7 +41,7 @@ extern void *AbkAction702_vtbl[16];
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
@@ -50,7 +50,11 @@ static inline u32 SwapU32p_8004747C(void *p) {
     return __lwbrx(p, 0);
 }
 
+#ifdef TARGET_PC
+f32 fn_80023768(s32 mode, f32 value, f32 min, f32 max);
+#else
 f32 fn_80023768(f32 value, s32 mode, f32 min, f32 max);
+#endif
 
 M2C_UNK AbkNew(s32 arg0);
 
@@ -113,7 +117,11 @@ void *AbkAction702_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction702_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction702_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction702_ctor(AbkAction702 *, void *, M2C_UNK, M2C_UNK);
     AbkAction702 *ptr;
 
@@ -121,6 +129,9 @@ void AbkAction702_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction702_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction702_GetType(void) {
@@ -190,7 +201,11 @@ void AbkAction702_CalcPost(AbkAction702 *arg0) {
  vb=data->f10;
  ub=SwapU32p_8004747C(&vb);
  vb=*(f32 *)&ub;
+#ifdef TARGET_PC
+ value=fn_80023768(ABDA_SWAP32(raw),arg0->f34,vb,va);
+#else
  value=fn_80023768(arg0->f34,ABDA_SWAP32(raw),vb,va);
+#endif
  i = 0;
  val = arg0->f2C->f0->f0;
  count = ABDA_SWAP32(val);

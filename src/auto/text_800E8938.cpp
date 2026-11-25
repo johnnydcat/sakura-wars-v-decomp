@@ -73,6 +73,16 @@ M2C_UNK IzHeap_Free(s32, s32, s32);
 
 struct VObj4 {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VObj4, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VObj4, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VObj4, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_VObj4, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_VObj4, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VObj4, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VObj4, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -80,6 +90,7 @@ struct VObj4 {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32);
+#endif
 };
 
 extern T_lbl_8043B210 gGnkSequenceParam;
@@ -88,7 +99,11 @@ struct PotPage {
     u32 unk0;
     union {
         u32 flags;
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+        struct { u32 rest : 30; u32 dead : 1; u32 bit31 : 1; } fb;
+#else
         struct { u32 bit31 : 1; u32 dead : 1; u32 rest : 30; } fb;
+#endif
     };
     u8 pad8[0x2C];
     s32 state;
@@ -105,6 +120,16 @@ struct PotPage {
 
 struct VMotion {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VMotion; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VMotion, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VMotion, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VMotion, 0x10, void (*)(void *))((void *)this); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VMotion, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_VMotion, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VMotion, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VMotion, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -112,11 +137,17 @@ struct VMotion {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg1);
+#endif
 };
 
 struct DelObj4 {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
@@ -195,15 +226,15 @@ void *LdPotHelp_dtor(void *arg0, s32 arg1) {
 
 void LdPotHelp_Kill(LdPotHelp *arg0) {
     if (arg0->f44 != NULL) {
-        delete arg0->f44;
+        SWV_VDELETE(arg0->f44);
         arg0->f44 = 0;
     }
     if (arg0->f3C != NULL) {
-        delete arg0->f3C;
+        SWV_VDELETE(arg0->f3C);
         arg0->f3C = 0;
     }
     if (arg0->f40 != NULL) {
-        delete arg0->f40;
+        SWV_VDELETE(arg0->f40);
         arg0->f40 = 0;
     }
     if (arg0->f50 != NULL) {
@@ -233,7 +264,11 @@ typedef struct T_LdPotHelp_Phase2Pre_e_3 {
 void LdPotHelp_Phase2Pre(PotPage *arg0)
 {
   void *AbkNew(s32);
+#ifdef TARGET_PC
+  void *AbkPlayer_ctor(void *, f32);
+#else
   void *AbkPlayer_ctor(f32);
+#endif
   M2C_UNK AbkPlayer_Start(void *, s32, s32, s32, s32, s32);
   void fn_800E918C(LdPotHelp *);
   void LdPotHelp_ShowPage(LdPotHelp *);
@@ -260,7 +295,11 @@ void LdPotHelp_Phase2Pre(PotPage *arg0)
       p = (GnkTaskV *)(AbkNew(0xD0));
       if (p)
       {
+#ifdef TARGET_PC
+        p = (GnkTaskV *)(AbkPlayer_ctor(p, 1.0f));
+#else
         p = (GnkTaskV *)(AbkPlayer_ctor(1.0f));
+#endif
       }
       arg0->unk3C = p;
       if ((!(arg0->unk38->f44)) || ((arg0->unk38->f48) <= 3))
@@ -416,9 +455,17 @@ void LdPotHelp_Phase3Pre(LdPotHelp *arg0) {
 
 void LdPotHelp_ShowPage(LdPotHelp *arg0) {
 void *AbkNew(s32);
+#ifdef TARGET_PC
+void *AbkPlayer_ctor(void *, f32);
+#else
 void *AbkPlayer_ctor(f32);
+#endif
 M2C_UNK AbkPlayer_Start(void *,s32,s32,s32,s32,s32);
+#ifdef TARGET_PC
+M2C_UNK AbkPlayer_SetCurrentMomlistId(s32,s32,s32,s32);
+#else
 M2C_UNK AbkPlayer_SetCurrentMomlistId(void *,s32,s32,s32);
+#endif
 M2C_UNK AbkData_RebindResource(s32,s32,s32,s32);
 
 s32 value;
@@ -429,18 +476,22 @@ AbkPlayer *p =q->f44;
 if(!p || q->f48<=4) value=0;
 else value=p->f10;
 DelObj4 *owned=arg0->f40;
-if(owned) { delete owned; arg0->f40=0; }
+if(owned) { SWV_VDELETE(owned); arg0->f40=0; }
 p=(AbkPlayer *)AbkNew(0xD0);
+#ifdef TARGET_PC
+if(p) p=(AbkPlayer *)AbkPlayer_ctor(p, 1.0f);
+#else
 if(p) p=(AbkPlayer *)AbkPlayer_ctor(1.0f);
+#endif
 arg0->f40=(DelObj4 *)p;
 AbkPlayer_Start(p,value,0,0,0,0);
-if(arg0->f4&1) AbkPlayer_SetCurrentMomlistId(arg0->f40,0,1,2);
+if(arg0->f4&1) AbkPlayer_SetCurrentMomlistId(PC_CAST(s32) arg0->f40,0,1,2);
     self = (Obj803F76B0_f50 *)arg0->f54;
 AbkData_RebindResource(value,self->f48,100,0);
 if(arg0->f50) {
 p=(AbkPlayer *)(arg0->f40);
 ((VMotion *)p)->v03(1,1);
-AbkPlayer_SetCurrentMomlistId(arg0->f40,1,1,2);
+AbkPlayer_SetCurrentMomlistId(PC_CAST(s32) arg0->f40,1,1,2);
     obj = (Obj803F76B0_f50 *)arg0->f50;
 AbkData_RebindResource(value,obj->f48,101,0);
 }

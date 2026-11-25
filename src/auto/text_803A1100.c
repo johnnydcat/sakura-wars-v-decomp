@@ -202,6 +202,10 @@ static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
 
+#ifdef TARGET_PC
+/* PC: the data is native little-endian; the Wii swapped both words and exchanged them */
+static inline u64 SwapU64LocalA(u64 v) { return v; }
+#else
 static inline u64 SwapU64LocalA(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
@@ -213,6 +217,7 @@ static inline u64 SwapU64LocalA(u64 v) {
     r.w[0] = __lwbrx(pb, 0);
     return r.q;
 }
+#endif
 
 s32 IzScratch_GetBase(void);
 
@@ -224,7 +229,11 @@ s32 IzChunk_GetMagic(s32 *arg0);
 
 u8 * IzChunk_GetData(u8 *arg0);
 
+#ifdef TARGET_PC
+void IzMtx_Identity(void *);
+#else
 void IzMtx_Identity(void);
+#endif
 
 void IzMtx_Concat(s32 arg0, s32 arg1, s32 arg2);
 
@@ -232,7 +241,11 @@ void IzMtx_RotRadZYX(s32 arg0, f32 arg1, f32 arg2, f32 arg3);
 
 M2C_UNK IzStdMemZero(M2C_UNK arg0, M2C_UNK arg1);
 
+#ifdef TARGET_PC
+void IzStdMemcpy(void *, const void *, u32);
+#else
 void IzStdMemcpy(void);
+#endif
 
 void IzStdCopyWords(s32 *arg0, const s32 *arg1, s32 arg2);
 
@@ -259,6 +272,10 @@ M2C_UNK IzVec_Normalize(Vec8039318C *arg0, const f32 *arg1) {
     tmp.y = y;
     tmp.z = z;
     {
+#ifdef TARGET_PC
+        /* PC: nw4r VEC3LenSq (paired-single block) in C */
+        f32 work2 = z * z + tmp.x * tmp.x + tmp.y * tmp.y;
+#else
         register Vec8039318C *p = &tmp;
         register f32 work2, work0;
         register f32 rz = z;
@@ -269,6 +286,7 @@ M2C_UNK IzVec_Normalize(Vec8039318C *arg0, const f32 *arg1) {
             ps_madd work2, rz, rz, work0
             ps_sum0 work2, work2, work0, work0
         }
+#endif
         if (work2 > lbl_80575C10) {
             Vec8039318C out;
             PSVECNormalize((f32 *)&tmp, (f32 *)&out);
@@ -284,7 +302,11 @@ M2C_UNK IzVec_Normalize(Vec8039318C *arg0, const f32 *arg1) {
 }
 
 f32 IzVec_Length(const f32 *arg0) {
+#ifdef TARGET_PC
+    f64 sqrt(f64);
+#else
     f64 sqrt(f32);
+#endif
 
     return sqrt(arg0[0] * arg0[0] + arg0[1] * arg0[1] + arg0[2] * arg0[2]);
 }
@@ -311,7 +333,11 @@ void IzVec_Add(f32 *arg0, const f32 *arg1, const f32 *arg2) {
     arg0[2] = z;
 }
 
+#ifdef TARGET_PC
+void * IzVec_Sub(f32 *arg0, const f32 *arg1, const f32 *arg2) { /* PC: callers read r3 */
+#else
 void IzVec_Sub(f32 *arg0, const f32 *arg1, const f32 *arg2) {
+#endif
     f32 x;
     f32 y;
     f32 z;
@@ -331,6 +357,9 @@ void IzVec_Sub(f32 *arg0, const f32 *arg1, const f32 *arg2) {
     arg0[0] = x;
     arg0[1] = y;
     arg0[2] = z;
+#ifdef TARGET_PC
+    return (void *)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void IzVec_Scale(f32 *arg0, const f32 *arg1, f32 s) {
@@ -385,7 +414,11 @@ void HyCamData_Clear(M2C_UNK arg0) {
 
 s32 HyCamData_Init(S803A1360 *arg0, s32 arg1) {
     M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
 
     arg0->f50 = 0;
     if (arg1 != 0) {
@@ -398,7 +431,11 @@ s32 HyCamData_Init(S803A1360 *arg0, s32 arg1) {
 
 s32 HyCamData_Bind(S803A13A4 *arg0, u8 *arg1) {
     M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     s32 IzChunk_GetMagic(s32 *);
     u8 *IzChunk_GetData(u8 *);
     void HyReportError(s32, s32);
@@ -406,9 +443,9 @@ s32 HyCamData_Bind(S803A13A4 *arg0, u8 *arg1) {
 
     IzStdMemZero((M2C_UNK) arg0, 0x50);
     arg0->f50 = NULL;
-    if (IzChunk_GetMagic((s32 *) arg1) == 0x4843414D) {
+    if (IzChunk_GetMagic((s32 *) arg1) == SWV_FOURCC(0x4843414D)) {
         var_r31 = IzChunk_GetData(arg1);
-        if (IzChunk_GetMagic((s32 *) var_r31) == 0x4B464341) {
+        if (IzChunk_GetMagic((s32 *) var_r31) == SWV_FOURCC(0x4B464341)) {
             IzStdMemcpy(arg0, IzChunk_GetData(var_r31), 0x50);
             arg0->f50 = arg1;
             return 1;
@@ -424,7 +461,11 @@ void HyCamData_Release(void) {
 
 void HyCamData_CalcViewMtx(f32 *arg0, const f32 *arg1) {
     M2C_UNK IzVec_Normalize(Vec8039318C *, const f32 *);
+#ifdef TARGET_PC
+    void IzMtx_Identity(void *);
+#else
     void IzMtx_Identity();
+#endif
     f32 m[12];
     f32 *y;
     f32 *z;
@@ -452,44 +493,76 @@ void HyCamData_CalcViewMtx(f32 *arg0, const f32 *arg1) {
 }
 
 void HyCamData_SetPos(M2C_UNK arg0, M2C_UNK arg1) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
 
     IzStdMemcpy(arg0, arg1, 0x10);
 }
 
 void HyCamData_SetTarget(f32 (*arg0)[4], void *arg1) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     IzStdMemcpy(arg0[1], arg1, 0x10);
 }
 
 void HyCamData_SetUp(f32 (*arg0)[4], void *arg1) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     IzStdMemcpy(arg0[2], arg1, 0x10);
 }
 
 void HyCamData_SetRot(f32 (*arg0)[4], s32 arg1) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     IzStdMemcpy(arg0[3], arg1, 0x10);
 }
 
 void HyCamData_GetPos(M2C_UNK arg0, M2C_UNK arg1) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
 
     IzStdMemcpy(arg0, arg1, 0x10);
 }
 
 void HyCamData_GetTarget(void *arg0, f32 (*arg1)[4]) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     IzStdMemcpy(arg0, arg1[1], 0x10);
 }
 
 void HyCamData_GetUp(void *arg0, f32 (*arg1)[4]) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     IzStdMemcpy(arg0, arg1[2], 0x10);
 }
 
 void HyCamData_GetRot(s32 arg0, f32 (*arg1)[4]) {
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     IzStdMemcpy(arg0, arg1[3], 0x10);
 }
 
@@ -506,9 +579,9 @@ s32 HyCamMotionData_Bind(u32 *arg0, u8 *arg1) {
  s32 IzChunk_GetMagic(s32 *); u8 *IzChunk_GetData(u8 *); void IzChunk_Relocate(u8 *, s32); void HyReportError(s32,s32);
  T803A1608_header *header; T_fn_803A1608_data *data; u32 x; f32 y; u64 *p;
  arg0[1]=0;
- if(IzChunk_GetMagic((s32 *)arg1)==0x48434D54) {
+ if(IzChunk_GetMagic((s32 *)arg1)==SWV_FOURCC(0x48434D54)) {
  header=(T803A1608_header *)IzChunk_GetData(arg1);
- if(IzChunk_GetMagic((s32 *)header)==0x4B46434D) {
+ if(IzChunk_GetMagic((s32 *)header)==SWV_FOURCC(0x4B46434D)) {
  data=(T_fn_803A1608_data *)IzChunk_GetData(((u8 *)header));
  if(!(header->fC&0x100)) IzChunk_Relocate(((u8 *)header),1);
  x=data->f0; data->f0=__lwbrx(&x,0);
@@ -534,7 +607,11 @@ void HyCamMotionData_Eval(s32 arg0, void **arg1, f32 farg2) {
 
 void IzDispBuf_Init(void *arg0) {
     void *IzDispBuf_GetState(void);
+#ifdef TARGET_PC
+    void IzStdMemcpy(void *, const void *, u32);
+#else
     void IzStdMemcpy();
+#endif
     extern s32 gIzDispBufCurrent;
     s32 *temp_r31;
     s32 *p;
@@ -564,8 +641,16 @@ void *IzDispBuf_GetState(void) {
     return &gIzDispBuf;
 }
 
+#ifdef TARGET_PC
+void IzDispBuf_Reset(void) {void IzStdMemcpy(void *, const void *, u32);
+#else
 void IzDispBuf_Reset(void) {void IzStdMemcpy();
+#endif
+#ifdef TARGET_PC
+    void *IzDispBuf_GetState(void); void DCInvalidateRange(void *, u32); /* PC: SDK prototype */
+#else
     void *IzDispBuf_GetState(void);
+#endif
     s32 i;
     s32 *p;
 
@@ -667,21 +752,21 @@ s32 HyModelData_Bind(S8038DA18 *arg0, s32 arg1) {
     u32 a, b;
     s16 count;
     T803A19DC_p *hdr = (T803A19DC_p *)arg1;
-    if (IzChunk_GetMagic((s32 *)arg1) == 0x484D444C) {
+    if (IzChunk_GetMagic((s32 *)arg1) == SWV_FOURCC(0x484D444C)) {
         p = (T803A19DC_p *)IzChunk_GetData((u8 *)arg1);
         a = hdr->f4;
         b = hdr->f8;
         arg0->f4 = (u8 *)arg1;
-        end = (u8 *)(((((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24)) + (u32)arg1) + (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24)));
-        while (((u8 *)p) < end && IzChunk_GetMagic((s32 *)p) == 0x4B464D44 && arg0->fC < 4) {
+        end = (u8 *)((SWV_SWAP32(a, (((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24))) + (u32)arg1) + SWV_SWAP32(b, (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24))));
+        while (((u8 *)p) < end && IzChunk_GetMagic((s32 *)p) == SWV_FOURCC(0x4B464D44) && arg0->fC < 4) {
             if (!(p->fC & 0x100)) IzChunk_Relocate(((u8 *)p),1);
             arg0->f10[arg0->fC] = HyModelData_SetupObject((S8038D90C *)IzChunk_GetData(((u8 *)p)));
             arg0->fC++;
             do {
                 a = p->f4;
                 b = p->f8;
-                p = (T803A19DC_p *)(((((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24)) + (u32)p) + (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24)));
-            } while (IzChunk_GetMagic((s32 *)p) == 0x504F4630);
+                p = (T803A19DC_p *)((SWV_SWAP32(a, (((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24))) + (u32)p) + SWV_SWAP32(b, (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24))));
+            } while (IzChunk_GetMagic((s32 *)p) == SWV_FOURCC(0x504F4630));
         }
         count = arg0->fC;
         if (count > 0) {
@@ -723,14 +808,22 @@ void HyModelData_Release(S803A15F8 *arg0) {
  }
 }
 
+#ifdef TARGET_PC
+void fn_803A1BF8(void *arg0) {
+#else
 void fn_803A1BF8(void) {
+#endif
 
 }
 
 void *HyBspData_Setup(S803A1BFC *arg0) {
     M2C_UNK HyBspData_SwapObject(void *, s32);
     void HyBspData_Compile(void *);
+#ifdef TARGET_PC
+    void fn_803A1BF8(void *);
+#else
     void fn_803A1BF8();
+#endif
     u32 temp_r3;
 
     HyBspData_SwapObject(arg0, 1);
@@ -748,9 +841,9 @@ s32 HyBspData_Bind(s32 *arg0, u8 *arg1) {
     u8 *IzChunk_GetData(u8 *);
     u8 *p;
 
-    if (IzChunk_GetMagic((s32 *)arg1) == 'HBSP') {
+    if (IzChunk_GetMagic((s32 *)arg1) == SWV_FOURCC('HBSP')) {
         p = IzChunk_GetData(arg1);
-        if (IzChunk_GetMagic((s32 *)p) == 'KFBS') {
+        if (IzChunk_GetMagic((s32 *)p) == SWV_FOURCC('KFBS')) {
             if (!(*(u16 *)(p + 0xC) & 0x100)) {
                 IzChunk_Relocate(p, 1);
             }
@@ -1089,9 +1182,18 @@ f=p->f3C; p->f3C_u=__lwbrx(&f,0);
 }
 }
 
+#ifdef TARGET_PC
+void * IzVu_GetWorkBase(void) { /* PC: callers read r3 */
+#else
 void IzVu_GetWorkBase(void) {
+#endif
     M2C_UNK IzScratch_GetBase();
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)IzScratch_GetBase(); /* PC: the PPC returned its r3 */
+#else
     IzScratch_GetBase();
+#endif
 }
 
 s32 IzAlloc32(s32 arg0) {

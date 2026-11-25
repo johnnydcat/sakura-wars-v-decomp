@@ -85,19 +85,38 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct VSwitch {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VSwitch; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VSwitch, 0x8, void (*)(void *))((void *)this); }
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VSwitch, 0xC, void (*)(void *, s32))((void *)this, a0); }
+    void v02(s32 a0) { return SWV_VFN(swv_vt_VSwitch, 0x10, void (*)(void *, s32))((void *)this, a0); }
+    void v03() { return SWV_VFN(swv_vt_VSwitch, 0x14, void (*)(void *))((void *)this); }
+    void v04(s32 a0) { return SWV_VFN(swv_vt_VSwitch, 0x18, void (*)(void *, s32))((void *)this, a0); }
+    void v05(s32 a0) { return SWV_VFN(swv_vt_VSwitch, 0x1C, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01(s32 arg);
     virtual void v02(s32 arg);
     virtual void v03();
     virtual void v04(s32 arg);
     virtual void v05(s32 arg);
+#endif
 };
 
+#ifdef TARGET_PC
+M2C_UNK IzMtx_Identity(void *);
+#else
 M2C_UNK IzMtx_Identity();
+#endif
 
 struct DelObj4 {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
@@ -172,12 +191,12 @@ void *LdPot_dtor(void *arg0, s32 arg1) {
 }
 
 void LdPot_Kill(LdPot *arg0) {
-GnkTaskV *p0=((GnkTaskV *)arg0->f48); if(p0) {delete p0; arg0->f48=NULL;}
-GnkTaskV *p1=(GnkTaskV *)arg0->f50; if(p1) {delete p1; arg0->f50= 0;}
+GnkTaskV *p0=((GnkTaskV *)arg0->f48); if(p0) {SWV_VDELETE(p0); arg0->f48=NULL;}
+GnkTaskV *p1=(GnkTaskV *)arg0->f50; if(p1) {SWV_VDELETE(p1); arg0->f50= 0;}
 GnkTaskV *q0=((GnkTaskV *)arg0->f54); if(q0) {q0->m800074F8(); arg0->f54=NULL;}
 GnkTaskV *q1=((GnkTaskV *)arg0->f58); if(q1) {q1->m800074F8(); arg0->f58=NULL;}
 GnkTaskV *q2=((GnkTaskV *)arg0->f5C); if(q2) {q2->m800074F8(); arg0->f5C=NULL;}
-DelObj4 *r=(DelObj4 *)arg0->f44; if(r) {delete r; arg0->f44= 0;}
+DelObj4 *r=(DelObj4 *)arg0->f44; if(r) {SWV_VDELETE(r); arg0->f44= 0;}
 arg0->f18|=0x80000000;
 }
 
@@ -187,7 +206,11 @@ void LdPot_SetCursor(void *,s32);
 s32 LdPot_MoveCursor(void *,s32);
 void LdPot_Phase2Pre(LdPot *arg0) {
 void *AbkNew(s32);
+#ifdef TARGET_PC
+void *AbkPlayer_ctor(void *, f32);
+#else
 void *AbkPlayer_ctor(f32);
+#endif
 void *GnkTask_New(s32);
 M2C_UNK AbkPlayer_Start(void *,s32,s32,s32,s32,s32);
 M2C_UNK AbkPlayer_Calc(s32,f32);
@@ -197,7 +220,11 @@ u32 flags; s32 v; GnkPadClient *q;
 switch (arg0->f34) {
 case 1:
 LdPotInput_ResetPasswordFlags();
+#ifdef TARGET_PC
+p=(T_LdPot_Phase2Pre_p *)AbkNew(0xD0); if(p) p=(T_LdPot_Phase2Pre_p *)AbkPlayer_ctor(p,1.0f);
+#else
 p=(T_LdPot_Phase2Pre_p *)AbkNew(0xD0); if(p) p=(T_LdPot_Phase2Pre_p *)AbkPlayer_ctor(1.0f);
+#endif
 arg0->f44= (s32)(p);
 p=(T_LdPot_Phase2Pre_p *)arg0->f40;
 q=(GnkPadClient *)(((void *)p->f44));
@@ -295,7 +322,11 @@ void LdPot_Phase3Pre(LdPot *arg0) {
     M2C_UNK HyEnv_PushMatrix(void *);
     s32 HyEnv_GetMatrix(void *);
     M2C_UNK HyEnv_PopMatrix(void *);
+#ifdef TARGET_PC
+    M2C_UNK IzMtx_Identity(void *);
+#else
     M2C_UNK IzMtx_Identity();
+#endif
     M2C_UNK IzMtx_CopyTranslate(void *, void *, void *);
     T_LdPot_Phase3Pre_sp8 sp8;
     void *m;
@@ -315,8 +346,12 @@ void LdPot_Phase3Pre(LdPot *arg0) {
         HyEnv_CommitAttr(temp_r31, temp_r4);
         temp_r31->f120->f42 = 0xFFFF;
         HyEnv_PushMatrix(gHyCurrentEnv);
+#ifdef TARGET_PC
+        IzMtx_Identity((void *)HyEnv_GetMatrix(gHyCurrentEnv)); /* PC: r3 = HyEnv_GetMatrix() result */
+#else
         HyEnv_GetMatrix(gHyCurrentEnv);
         IzMtx_Identity();
+#endif
         m = (void *) HyEnv_GetMatrix(gHyCurrentEnv);
         sp8.f8_1 = 0;
         sp8.f0 = 0;

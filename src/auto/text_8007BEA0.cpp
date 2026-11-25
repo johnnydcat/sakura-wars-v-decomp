@@ -4,7 +4,11 @@
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T8007C038_p: object behind MrsPlnAction_CreateInfo:p (inferred from its accesses, s51) */
@@ -209,7 +213,11 @@ void MrsPlnAction_Clear(T_MrsPlnAction_loadhsl_arg0 *arg0) {
 }
 
 void MrsPlnAction_DeleteAll(T_MrsPlnAction_wait_arg0 *arg0) {
+#ifdef TARGET_PC
+    void MrsPlnAction_KillInfo(s32, T8007C374_node *);
+#else
     void MrsPlnAction_KillInfo(s32, void *);
+#endif
     M2C_UNK GnkDelete(void *);
     T8007C374_node *p;
     T8007C374_node *next;
@@ -302,11 +310,19 @@ s32 MrsPlnAction_AddAction(T_MrsPlnAction_wait_arg0 *arg0, u32 arg1, s32 arg2, s
     return 1;
 }
 
+#ifdef TARGET_PC
+s32 MrsPlnAction_GetAction(T_MrsPlnAction_wait_arg0 *arg0, u32 arg1) { /* PC: r3/r4 pass through to FindInfo */
+#else
 s32 MrsPlnAction_GetAction(void) {
+#endif
     void *MrsPlnAction_FindInfo(T_MrsPlnAction_wait_arg0 *arg0, u32 arg1);
     T8007CA54_temp_r31 *temp_r3;
 
+#ifdef TARGET_PC
+    temp_r3 = (T8007CA54_temp_r31 *)MrsPlnAction_FindInfo(arg0, arg1);
+#else
     temp_r3 = (T8007CA54_temp_r31 *)((void * (*)(void))MrsPlnAction_FindInfo)();
+#endif
     if (temp_r3 == NULL) {
         return 0;
     }
@@ -427,11 +443,19 @@ s32 MrsPlnAction_PostWait(T_MrsPlnAction_wait_arg0 *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
+#ifdef TARGET_PC
+s32 MrsPlnAction_IsWaitPending(T_MrsPlnAction_wait_arg0 *arg0, u32 arg1) { /* PC: r3/r4 pass through to FindInfo */
+#else
 s32 MrsPlnAction_IsWaitPending(void) {
+#endif
     void *MrsPlnAction_FindInfo(T_MrsPlnAction_wait_arg0 *arg0, u32 arg1);
     T8007CA54_temp_r31 *temp_r3;
 
+#ifdef TARGET_PC
+    temp_r3 = (T8007CA54_temp_r31 *)MrsPlnAction_FindInfo(arg0, arg1);
+#else
     temp_r3 = (T8007CA54_temp_r31 *)((void * (*)(void))MrsPlnAction_FindInfo)();
+#endif
     if (temp_r3 == NULL) {
         return 0;
     }

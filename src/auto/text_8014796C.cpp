@@ -63,7 +63,12 @@ u32 SlgUnit_RemapResId(void *, s32);
 
 struct DelObj {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj();
+#endif
 };
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8014796C *owner, s32 id, s32 variant) {
@@ -85,14 +90,26 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8014796C *owner, s32 id, s
     return entry->f4;
 }
 
+#ifdef TARGET_PC
+void *SlgArmsAcrobata_ctor(SlgArmsAcrobata *arg0, void *arg1) {
+#else
 void *SlgArmsAcrobata_ctor(SlgArmsAcrobata *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
     void *AbkNew(s32);
     void *AbkPlayer_ctor(void *, f32);
 
     void *p;
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1); /* PC: r4 passed through (parent) */
+#else
     GnkTask_ctor2(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgArmsAcrobata_vtbl);
     arg0->f0 = 0x43414153;
     arg0->f38 = 0.0f;
@@ -131,7 +148,7 @@ void SlgArmsAcrobata_Kill(SlgArmsAcrobata *arg0) {
     DelObj *child = (DelObj *)arg0->f34;
 
     if (child != NULL) {
-        delete child;
+        SWV_VDELETE(child);
         arg0->f34 = 0;
     }
     arg0->f18 = (s32) ((s32)arg0->f18 | 0x80000000);

@@ -95,8 +95,14 @@ s32 SlgPadSys_IsInputEnabled(void);
 
 
 struct StateObj {
+#ifdef TARGET_PC
+    void *swv_vt_StateObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_StateObj, 0x8, void (*)(void *))((void *)this); }
+    void SetState(s32 a0) { return SWV_VFN(swv_vt_StateObj, 0xC, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void SetState(s32 state);
+#endif
 };
 
 struct StateHolder {
@@ -111,9 +117,13 @@ s32 SlgGetCharCategory(s32);
 void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
 static void fn_80197728(S_fn_80197728_801A1A18 *arg0) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+#endif
     arg0->f60 = 1;
-    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(PC_CAST(void *)arg0->f4C, 0x2A94);
 }
 
 M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);

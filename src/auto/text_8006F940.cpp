@@ -7,7 +7,11 @@
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* T8006FB40_arg1: object behind MrsFaceResource_ClearEntry:arg1 (inferred from its accesses, s51) */
@@ -180,10 +184,10 @@ typedef struct { u32 id; u32 name; Ptmf_80070C78 fn; } Ent_80070C78;
  * file's error messages */
 typedef struct { Ent_80070C78 ent[7]; char msg0[24]; char msg1[16]; char msg2[16]; char msg3[20]; } Tbl_803E7C98;
 typedef struct { Ent_80070C78 ent[3]; } Tbl_803E7D98;
-extern const Tbl_803E7C98 MrsFaceResource_CommandTable;
+extern SWV_DATA_CONST Tbl_803E7C98 MrsFaceResource_CommandTable;
 extern u32 lbl_803E7D70[0x6];
 extern u32 lbl_803E7D88[0x4];
-extern const Tbl_803E7D98 MrsFaceObj_CommandTable;
+extern SWV_DATA_CONST Tbl_803E7D98 MrsFaceObj_CommandTable;
 extern u32 lbl_803E7DD4[0x5];
 extern u32 lbl_803E7DE8[0x6];
 extern u32 MrsFaceRes_vtbl[0x10];
@@ -498,12 +502,12 @@ void MrsFaceResource_load(T_MrsFaceResource_load_arg0 *arg0) {
         arg0->f58++;
     case 3:
         hdr = MrsGrLoader_GetData(arg0->fB4->f4);
-        if (hdr[0] != 0x41464345) {
+        if (hdr[0] != SWV_FOURCC(0x41464345)) {
             GnkTagErrorf(arg0, (char *)base->msg2);
             goto fail;
         }
         off = hdr[2];
-        off = (off >> 24) | ((off >> 8) & 0xFF00) | ((off << 24) | ((off << 8) & 0xFF0000));
+        off = SWV_SWAP32(off, (off >> 24) | ((off >> 8) & 0xFF00) | ((off << 24) | ((off << 8) & 0xFF0000)));
         sec = (T_MrsFaceResource_load_cur *)((u8 *)hdr + off);
         t32a = sec->f0;
         count = __lwbrx(&t32a, 0);
@@ -513,7 +517,7 @@ void MrsFaceResource_load(T_MrsFaceResource_load_arg0 *arg0) {
         cur = (T_MrsFaceResource_load_cur *)(((u8 *)sec));
         chunk = (T_MrsFaceResource_load_chunk *)(((u8 *)sec) + hsize);
         for (i = 0; i < count; i++) {
-            if (chunk->f0 != 0x48544558) {
+            if (chunk->f0 != SWV_FOURCC(0x48544558)) {
                 GnkTagErrorf(arg0, (char *)base->msg2);
                 goto fail;
             }
@@ -527,8 +531,8 @@ void MrsFaceResource_load(T_MrsFaceResource_load_arg0 *arg0) {
             {
                 b = chunk->f4;
                 a = chunk->f8;
-                chunk = (T_MrsFaceResource_load_chunk *)((u8 *)(((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) +
-                        (((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))) + (u32)chunk)));
+                chunk = (T_MrsFaceResource_load_chunk *)((u8 *)(SWV_SWAP32(a, ((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000)))) +
+                        (SWV_SWAP32(b, ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000)))) + (u32)chunk)));
             }
             cur = (T_MrsFaceResource_load_cur *)&cur->f4;
         }
@@ -754,12 +758,24 @@ void MrsFaceObjParts_Draw(MrsFaceObjParts *arg0)
   }
 }
 
+#ifdef TARGET_PC
+void *MrsFaceObj_ctor(MrsFaceObj *arg0, s32 arg1) { /* PC: r4 passed through to MrsResObject_ctor */
+#else
 void *MrsFaceObj_ctor(MrsFaceObj *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK MrsResObject_ctor(void *, s32);
+#else
     M2C_UNK MrsResObject_ctor(void *);
+#endif
     M2C_UNK GnuParts_ctor(void *);
     MrsFaceObjParts *p;
 
+#ifdef TARGET_PC
+    MrsResObject_ctor(arg0, arg1);
+#else
     MrsResObject_ctor(arg0);
+#endif
     arg0->f10 = MrsFaceObj_vtbl;
     p = &arg0->f1C;
     GnuParts_ctor(p);
@@ -924,12 +940,12 @@ extern void GnuParts_CalcMatrix();
 extern void MrsUnit_Phase1Pre();
 extern void IzTask_Phase2Pre();
 extern void MrsUnit_PrintStatus();
-extern __declspec(section ".data") const Tbl_803E7C98 MrsFaceResource_CommandTable = { { { 0x1, (u32)&lbl_8056EF30 }, { 0x2, (u32)&lbl_8056EF38 }, { 0x3, (u32)&lbl_8056EF40 }, { 0x1131000, (u32)&lbl_8056EF48 }, { 0x1131001, (u32)&lbl_8056EF50 }, { 0x1131002, (u32)&lbl_8056EF58 }, { 0x0, (u32)&lbl_8056EF60 } }, "face load out of range", "Fail Read Face", "Not Face File", "Fail Read Face Tex" };
-__declspec(section ".data") u32 lbl_803E7D70[0x6] = { 0x66616365, 0x20696420, 0x6F757420, 0x6F662072, 0x616E6765, 0x0 };
-__declspec(section ".data") u32 lbl_803E7D88[0x4] = { 0x66616365, 0x206E6F74, 0x206C6F61, 0x64656400 };
-extern __declspec(section ".data") const Tbl_803E7D98 MrsFaceObj_CommandTable = { { { 0x1, (u32)&lbl_8056EF68 }, { 0x3, (u32)&lbl_8056EF70 }, { 0x0, 0x0 } } };
-__declspec(section ".data") u32 lbl_803E7DD4[0x5] = { 0x5B537072, 0x6974655D, 0x4E6F2052, 0x65736F75, 0x72636500 };
-__declspec(section ".data") u32 lbl_803E7DE8[0x6] = { 0x5B537072, 0x6974655D, 0x556E6B6E, 0x6F776E20, 0x53746174, 0x75730000 };
+extern __declspec(section ".data") SWV_DATA_CONST Tbl_803E7C98 MrsFaceResource_CommandTable = { { { 0x1, (u32)&lbl_8056EF30 }, { 0x2, (u32)&lbl_8056EF38 }, { 0x3, (u32)&lbl_8056EF40 }, { 0x1131000, (u32)&lbl_8056EF48 }, { 0x1131001, (u32)&lbl_8056EF50 }, { 0x1131002, (u32)&lbl_8056EF58 }, { 0x0, (u32)&lbl_8056EF60 } }, "face load out of range", "Fail Read Face", "Not Face File", "Fail Read Face Tex" };
+__declspec(section ".data") u32 lbl_803E7D70[0x6] = { SWV_FOURCC(0x66616365), SWV_FOURCC(0x20696420), SWV_FOURCC(0x6F757420), SWV_FOURCC(0x6F662072), SWV_FOURCC(0x616E6765), SWV_FOURCC(0x0) };
+__declspec(section ".data") u32 lbl_803E7D88[0x4] = { SWV_FOURCC(0x66616365), SWV_FOURCC(0x206E6F74), SWV_FOURCC(0x206C6F61), SWV_FOURCC(0x64656400) };
+extern __declspec(section ".data") SWV_DATA_CONST Tbl_803E7D98 MrsFaceObj_CommandTable = { { { 0x1, (u32)&lbl_8056EF68 }, { 0x3, (u32)&lbl_8056EF70 }, { 0x0, 0x0 } } };
+__declspec(section ".data") u32 lbl_803E7DD4[0x5] = { SWV_FOURCC(0x5B537072), SWV_FOURCC(0x6974655D), SWV_FOURCC(0x4E6F2052), SWV_FOURCC(0x65736F75), SWV_FOURCC(0x72636500) };
+__declspec(section ".data") u32 lbl_803E7DE8[0x6] = { SWV_FOURCC(0x5B537072), SWV_FOURCC(0x6974655D), SWV_FOURCC(0x556E6B6E), SWV_FOURCC(0x6F776E20), SWV_FOURCC(0x53746174), SWV_FOURCC(0x75730000) };
 __declspec(section ".data") u32 MrsFaceRes_vtbl[0x10] = { 0x0, 0x0, (u32)MrsFaceRes_dtor, (u32)IzTask_Phase1Pre, (u32)IzTask_Phase1Post, (u32)MrsFaceRes_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsFaceRes_IsType, 0x0 };
 __declspec(section ".data") u32 MrsFaceObj_vtbl[0x4] = { 0x0, 0x0, (u32)MrsFaceObj_dtor, (u32)MrsFaceObj_GetParts };
 __declspec(section ".data") u32 MrsFaceObjParts_vtbl[0x8] = { 0x0, 0x0, (u32)MrsFaceObjParts_dtor, (u32)MrsFaceObjParts_Draw, (u32)GnuParts_GetNodeMatrix, (u32)GnuParts_GetNodeIndex, (u32)GnuParts_CalcMatrix, 0x0 };

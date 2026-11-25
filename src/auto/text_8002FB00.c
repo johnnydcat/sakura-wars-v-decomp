@@ -82,11 +82,15 @@ struct T_8002FB00_14 { T_8002FB00_14_MEMBERS };
 struct T_8002FB00_15 { T_8002FB00_15_MEMBERS };
 extern void *AbkAction205_vtbl[16];
 
+#ifdef TARGET_PC
+s32 IzFtoU(f64); /* PC: f1 -> r3 (tail call to __cvt_fp2unsigned) */
+#else
 s32 IzFtoU();
+#endif
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -111,7 +115,11 @@ f32 IzFRand(f32);
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -152,7 +160,11 @@ void *AbkAction205_ctor(AbkAction205 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
     s32 off, i;
     u32 **p;
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 forwarded */
+#else
     AbkAction_ctor(arg0);
+#endif
     p = ((u32**)arg0->f2C);
     arg0->f4 = AbkAction205_vtbl;
     if (ABDA_SWAP32(*p[0]) == 0 || ABDA_SWAP32(*p[1]) == 0 || ABDA_SWAP32(*p[2]) == 0 || ABDA_SWAP32(*p[3]) == 0) {
@@ -179,7 +191,11 @@ void *AbkAction205_ctor(AbkAction205 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
 
 void *AbkAction205_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -190,7 +206,11 @@ void *AbkAction205_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction205_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction205_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction205_ctor(AbkAction205 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -198,6 +218,9 @@ void AbkAction205_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction205_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction205_GetType(void) {
@@ -206,7 +229,11 @@ s32 AbkAction205_GetType(void) {
 
 void AbkAction205_CalcEnter(AbkAction205 *arg0) {
 f32 AbkAction_GetTime(void*,u32);
+#ifdef TARGET_PC
+f64 atan2(f64, f64); f64 fmod(f64, f64); /* the game's "atan2" symbol is fmod (b __ieee754_fmod) */
+#else
 f64 atan2(f32,f32);
+#endif
 
 u32 u0; f32 v0;
 f32 sum;
@@ -234,7 +261,11 @@ if(ABDA_SWAP32(raw)==0) {ok=0;break;}
 v0=obj->f10; u0=__lwbrx(&v0,0); sum+=*(f32*)&u0; off+=4;
 }
 if(ok && !(dst->f1C<=sum)) {
+#ifdef TARGET_PC
+v0=fmod(dst->f1C,sum);
+#else
 v0=atan2(dst->f1C,sum);
+#endif
 dst->f1C=v0+sum;
 }
 i++;dst++;offset+=4;
@@ -242,7 +273,11 @@ i++;dst++;offset+=4;
 arg0->f0|=0x10000000;
 }
 
+#ifdef TARGET_PC
+void AbkAction205_CalcUpdate(AbkAction205 *arg0, s32 swv_r4, f32 delta) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction205_CalcUpdate(AbkAction205 *arg0, f32 delta) {
+#endif
 s32 AbkAction205_LoadKey();
 T_fn_8002FE7C_p *p;
 s32 offset,i;
@@ -259,11 +294,15 @@ i=0; offset=0;
 do {
 if(p->f0) {
 raw=arg0->f2C->f10;
+#ifdef TARGET_PC
+if((s32)ABDA_SWAP32(raw)==3 && zero!=delta && (arg0->f0&1)) ((s32 (*)(void *,s32,s32, void *))AbkAction205_LoadKey)(arg0,i,0, 0); /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
 if((s32)ABDA_SWAP32(raw)==3 && zero!=delta && (arg0->f0&1)) ((s32(*)(void *,s32,s32))AbkAction205_LoadKey)(arg0,i,0);
+#endif
 start=p->f10; changed=0;
 while(p->f1C>=p->f18) {
 raw=p->f0->f20;
-if((__rlwimi((raw>>8)&0xFF00,raw,8,24,31)|__rlwimi((raw<<8)&0xFF0000,raw,24,0,7))==0) {
+if((SWV_SWAP32(raw, __rlwimi((raw>>8)&0xFF00,raw,8,24,31)|__rlwimi((raw<<8)&0xFF0000,raw,24,0,7)))==0) {
 p->f4=p->fC; goto next;
 }
 p->f1C-=p->f18;
@@ -271,7 +310,11 @@ rawCount=(*(T_fn_8002FD28_p **)(offset+(u32)arg0->f2C->f0))->f0;
 index=p->f10;
 if(index==ABDA_SWAP32(rawCount)-1) p->f10=0;
 else p->f10=index+1;
+#ifdef TARGET_PC
+changed|=((s32 (*)(void *,s32,s32, void *))AbkAction205_LoadKey)(arg0,i,1, 0); /* PC: unused by the callee (i386: every declared argument is a stack slot) */
+#else
 changed|=((s32(*)(void *,s32,s32))AbkAction205_LoadKey)(arg0,i,1);
+#endif
 if(start==p->f10 && changed==0) {
 p->f0=0;
 p->f4=p->fC; goto next;
@@ -321,13 +364,13 @@ void AbkAction205_CalcPost(AbkAction205 *arg0) {
 {
         obj = arg0->f2C;
         raw = obj->f18;
-        if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
+        if ((s32) SWV_SWAP32(raw, (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) == 0) {
             raw2 = obj->f1C;
-            AbkAction_ApplyVec4Op(arg0, ((s32)arg0->f28), ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)&arg0->f30, 0);
+            AbkAction_ApplyVec4Op(arg0, ((s32)arg0->f28), SWV_SWAP32(raw2, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000))), (u8 *)&arg0->f30, 0);
             (arg0->f28)->f58 |= 2;
         } else {
             raw2 = obj->f1C;
-            AbkAction_ApplyVec4Op(arg0, ((s32)arg0->f28) + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)&arg0->f30, 0);
+            AbkAction_ApplyVec4Op(arg0, ((s32)arg0->f28) + 0x10, SWV_SWAP32(raw2, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000))), (u8 *)&arg0->f30, 0);
         }
     }
 }
@@ -369,7 +412,7 @@ f32 AbkAction205_RandRange(AbkAction205 *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
     obj = arg0->f2C;
     raw = obj->f10;
-    type = ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    type = SWV_SWAP32(raw, ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     diff = farg1 - farg0;
     switch (type) {
     case 0:

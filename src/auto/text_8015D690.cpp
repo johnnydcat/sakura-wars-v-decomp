@@ -14,7 +14,11 @@ typedef struct Str803C0540 {
     /* 0x059 */ u8 pad59[0x7];
 } Str803C0540;
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 #include "cls/GnuParts.h"
@@ -82,8 +86,14 @@ s32 SlgPadSys_IsInputEnabled();
 extern T_lbl_8056FF40 *gSlgPadSys;
 
 struct EventSink8015 {
+#ifdef TARGET_PC
+ void *swv_vt_EventSink8015; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+ void slot0() { return SWV_VFN(swv_vt_EventSink8015, 0x8, void (*)(void *))((void *)this); }
+ void send(s32 a0) { return SWV_VFN(swv_vt_EventSink8015, 0xC, void (*)(void *, s32))((void *)this, a0); }
+#else
  virtual void slot0();
  virtual void send(s32);
+#endif
 };
 M2C_UNK GnkDeleteArray(void *);
 
@@ -92,6 +102,50 @@ struct ModelBase {
 };
 
 struct Model : ModelBase {
+#ifdef TARGET_PC
+    void *swv_vt_Model; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Model, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_Model, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Model, 0x10, void (*)(void *))((void *)this); }
+    s32 find(u32 a0) { return SWV_VFN(swv_vt_Model, 0x14, s32 (*)(void *, u32))((void *)this, a0); }
+    void update() { return SWV_VFN(swv_vt_Model, 0x18, void (*)(void *))((void *)this); }
+    void slot5() { return SWV_VFN(swv_vt_Model, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_Model, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_Model, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_Model, 0x28, void (*)(void *))((void *)this); }
+    void slot9() { return SWV_VFN(swv_vt_Model, 0x2C, void (*)(void *))((void *)this); }
+    void slot10() { return SWV_VFN(swv_vt_Model, 0x30, void (*)(void *))((void *)this); }
+    void slot11() { return SWV_VFN(swv_vt_Model, 0x34, void (*)(void *))((void *)this); }
+    void slot12() { return SWV_VFN(swv_vt_Model, 0x38, void (*)(void *))((void *)this); }
+    void slot13() { return SWV_VFN(swv_vt_Model, 0x3C, void (*)(void *))((void *)this); }
+    void slot14() { return SWV_VFN(swv_vt_Model, 0x40, void (*)(void *))((void *)this); }
+    void slot15() { return SWV_VFN(swv_vt_Model, 0x44, void (*)(void *))((void *)this); }
+    void slot16() { return SWV_VFN(swv_vt_Model, 0x48, void (*)(void *))((void *)this); }
+    void slot17() { return SWV_VFN(swv_vt_Model, 0x4C, void (*)(void *))((void *)this); }
+    void slot18() { return SWV_VFN(swv_vt_Model, 0x50, void (*)(void *))((void *)this); }
+    void slot19() { return SWV_VFN(swv_vt_Model, 0x54, void (*)(void *))((void *)this); }
+    void slot20() { return SWV_VFN(swv_vt_Model, 0x58, void (*)(void *))((void *)this); }
+    void slot21() { return SWV_VFN(swv_vt_Model, 0x5C, void (*)(void *))((void *)this); }
+    void slot22() { return SWV_VFN(swv_vt_Model, 0x60, void (*)(void *))((void *)this); }
+    void slot23() { return SWV_VFN(swv_vt_Model, 0x64, void (*)(void *))((void *)this); }
+    void slot24() { return SWV_VFN(swv_vt_Model, 0x68, void (*)(void *))((void *)this); }
+    void slot25() { return SWV_VFN(swv_vt_Model, 0x6C, void (*)(void *))((void *)this); }
+    void slot26() { return SWV_VFN(swv_vt_Model, 0x70, void (*)(void *))((void *)this); }
+    void slot27() { return SWV_VFN(swv_vt_Model, 0x74, void (*)(void *))((void *)this); }
+    void slot28() { return SWV_VFN(swv_vt_Model, 0x78, void (*)(void *))((void *)this); }
+    void slot29() { return SWV_VFN(swv_vt_Model, 0x7C, void (*)(void *))((void *)this); }
+    void slot30() { return SWV_VFN(swv_vt_Model, 0x80, void (*)(void *))((void *)this); }
+    void slot31() { return SWV_VFN(swv_vt_Model, 0x84, void (*)(void *))((void *)this); }
+    void slot32() { return SWV_VFN(swv_vt_Model, 0x88, void (*)(void *))((void *)this); }
+    void slot33() { return SWV_VFN(swv_vt_Model, 0x8C, void (*)(void *))((void *)this); }
+    void slot34() { return SWV_VFN(swv_vt_Model, 0x90, void (*)(void *))((void *)this); }
+    void slot35() { return SWV_VFN(swv_vt_Model, 0x94, void (*)(void *))((void *)this); }
+    void slot36() { return SWV_VFN(swv_vt_Model, 0x98, void (*)(void *))((void *)this); }
+    void slot37() { return SWV_VFN(swv_vt_Model, 0x9C, void (*)(void *))((void *)this); }
+    s32 slot38(s32 a0, s32 a1, s32 a2) { return SWV_VFN(swv_vt_Model, 0xA0, s32 (*)(void *, s32, s32, s32))((void *)this, a0, a1, a2); }
+    void slot39() { return SWV_VFN(swv_vt_Model, 0xA4, void (*)(void *))((void *)this); }
+    s32 check(s32 a0) { return SWV_VFN(swv_vt_Model, 0xA8, s32 (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -133,6 +187,7 @@ struct Model : ModelBase {
     virtual s32 slot38(s32, s32, s32);
     virtual void slot39();
     virtual s32 check(s32);
+#endif
 };
 
 M2C_UNK SlgArmsSprite_AttachSpriteToBone(Model *, void *, s32);
@@ -151,6 +206,30 @@ struct ActorBase {
 };
 
 struct Actor : ActorBase {
+#ifdef TARGET_PC
+    void *swv_vt_Actor; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Actor, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_Actor, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Actor, 0x10, void (*)(void *))((void *)this); }
+    void slot3() { return SWV_VFN(swv_vt_Actor, 0x14, void (*)(void *))((void *)this); }
+    void slot4() { return SWV_VFN(swv_vt_Actor, 0x18, void (*)(void *))((void *)this); }
+    void slot5() { return SWV_VFN(swv_vt_Actor, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_Actor, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_Actor, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_Actor, 0x28, void (*)(void *))((void *)this); }
+    void slot9() { return SWV_VFN(swv_vt_Actor, 0x2C, void (*)(void *))((void *)this); }
+    void slot10() { return SWV_VFN(swv_vt_Actor, 0x30, void (*)(void *))((void *)this); }
+    void slot11() { return SWV_VFN(swv_vt_Actor, 0x34, void (*)(void *))((void *)this); }
+    void slot12() { return SWV_VFN(swv_vt_Actor, 0x38, void (*)(void *))((void *)this); }
+    void slot13() { return SWV_VFN(swv_vt_Actor, 0x3C, void (*)(void *))((void *)this); }
+    void slot14() { return SWV_VFN(swv_vt_Actor, 0x40, void (*)(void *))((void *)this); }
+    void slot15() { return SWV_VFN(swv_vt_Actor, 0x44, void (*)(void *))((void *)this); }
+    void slot16() { return SWV_VFN(swv_vt_Actor, 0x48, void (*)(void *))((void *)this); }
+    void slot17() { return SWV_VFN(swv_vt_Actor, 0x4C, void (*)(void *))((void *)this); }
+    void slot18() { return SWV_VFN(swv_vt_Actor, 0x50, void (*)(void *))((void *)this); }
+    void slot19() { return SWV_VFN(swv_vt_Actor, 0x54, void (*)(void *))((void *)this); }
+    void slot20() { return SWV_VFN(swv_vt_Actor, 0x58, void (*)(void *))((void *)this); }
+#else
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -172,6 +251,7 @@ struct Actor : ActorBase {
     virtual void slot18();
     virtual void slot19();
     virtual void slot20();
+#endif
 };
 
 static inline void Actor_Slot19(Actor *actor) {
@@ -182,15 +262,24 @@ s32 SlgArmsPrimitiveGauge_SetupHp(void *arg0, s32 arg1, s32 arg2, f32 farg0);
 
 s32 fn_8015D498(void *arg0, s32 arg1, s32 arg2, f32 arg3);
 
+#ifdef TARGET_PC
+void *SlgArmsProtectsHelpMeBase_ctor(SlgArmsProtectsHelpMeBase *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: ctor args forwarded to SlgArmsBase_ctor */
+    M2C_UNK SlgArmsBase_ctor(void *, s32, s32);
+#else
 void *SlgArmsProtectsHelpMeBase_ctor(SlgArmsProtectsHelpMeBase *arg0) {
     M2C_UNK SlgArmsBase_ctor(void *);
+#endif
     M2C_UNK IzMemSet(void *, s32, s32);
     M2C_UNK GnkPrintf(const char *, ...);
     extern void *SlgArmsProtectsHelpMeBase_vtbl[];
     extern const Str803C0540 SlgArmsProtectsHelpMeBaseStrings;
     s32 zero;
 
+#ifdef TARGET_PC
+    SlgArmsBase_ctor(arg0, arg1, arg2); /* r4/r5 passed through */
+#else
     SlgArmsBase_ctor(arg0);
+#endif
     zero = 0;
     arg0->f10 = ((u8 *)SlgArmsProtectsHelpMeBase_vtbl);
     arg0->f34 = &SlgArmsProtectsHelpMeBase_vtbl[14];
@@ -343,7 +432,11 @@ void SlgArmsProtectsHelpMeBase_Phase2Pre(SlgArmsProtectsHelpMeBase *arg0) {
 }
 
 void SlgArmsProtectsHelpMeBase_Phase3Pre(SlgArmsProtectsHelpMeBase *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsBase_Phase3Pre(void *);
+#else
     M2C_UNK SlgArmsBase_Phase3Pre();
+#endif
     M2C_UNK SlgArmsSprite_Draw(s32);
     u32 i;
     s32 v;
@@ -351,7 +444,11 @@ void SlgArmsProtectsHelpMeBase_Phase3Pre(SlgArmsProtectsHelpMeBase *arg0) {
     if ((arg0->f4 & 0x40000000) || (v = arg0->f4C) == 7 || (u32) v <= 1) {
         return;
     }
+#ifdef TARGET_PC
+    SlgArmsBase_Phase3Pre(arg0);
+#else
     SlgArmsBase_Phase3Pre();
+#endif
     if (arg0->f1A4 != 0) {
         for (i = 0; i < (u32)arg0->f1C4; i++) {
             if (arg0->f1A4[i] != 0) {
@@ -362,7 +459,11 @@ void SlgArmsProtectsHelpMeBase_Phase3Pre(SlgArmsProtectsHelpMeBase *arg0) {
 }
 
 void SlgArmsProtectsHelpMeBase_Phase3Post(SlgArmsProtectsHelpMeBase *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsBase_Phase3Post(void *);
+#else
     M2C_UNK SlgArmsBase_Phase3Post();
+#endif
     s32 v;
 
     if (!(arg0->f4 & 0x40000000)) {
@@ -379,7 +480,11 @@ void SlgArmsProtectsHelpMeBase_Phase3Post(SlgArmsProtectsHelpMeBase *arg0) {
     }
     return;
 call:
+#ifdef TARGET_PC
+    SlgArmsBase_Phase3Post(arg0);
+#else
     SlgArmsBase_Phase3Post();
+#endif
 }
 
 void SlgArmsProtectsHelpMeBase_ReleaseNC(SlgArmsProtectsHelpMeBase *arg0) {
@@ -390,7 +495,7 @@ void SlgArmsProtectsHelpMeBase_ReleaseNC(SlgArmsProtectsHelpMeBase *arg0) {
     if ((GnkTaskV **)arg0->f1A4 != 0) {
         for (i = 0; i < (u32)arg0->f1C4; i++) {
             if (((GnkTaskV **)arg0->f1A4)[i] != 0) {
-                delete ((GnkTaskV **)arg0->f1A4)[i];
+                SWV_VDELETE(((GnkTaskV **)arg0->f1A4)[i]);
                 arg0->f1A4[i] = zero;
             }
         }
@@ -407,7 +512,7 @@ typedef struct V_fn_8015DD94_entry {
     void *f1A8;
 } V_fn_8015DD94_entry;
 void SlgArmsProtectsHelpMeBase_Setup(SlgArmsProtectsHelpMeBase *arg0) {
-extern const Table8015 SlgArmsProtectsHelpMeBaseLayout[];
+extern SWV_DATA_CONST Table8015 SlgArmsProtectsHelpMeBaseLayout[];
 
 Motion8015 first,second;
 s32 i,idx,key,j,count;
@@ -818,7 +923,11 @@ void SlgArmsProtectsHelpMeBase_FocusSelected(const void *arg0) {
     SlgCameraSysSetTargetUnit(self->f90);
 }
 
+#ifdef TARGET_PC
+void *SlgArmsProtects_ctor(SlgArmsProtects *arg0, s32 arg1, s32 arg2) { /* PC: ctor args forwarded to the base ctor (callers pass 3) */
+#else
 void *SlgArmsProtects_ctor(SlgArmsProtects *arg0) {
+#endif
     M2C_UNK fn_801CC03C(void *, s32);
     s32 fn_801CC49C(void *, void *);
     extern void *SlgArmsProtects_vtbl[];
@@ -826,7 +935,11 @@ void *SlgArmsProtects_ctor(SlgArmsProtects *arg0) {
     s32 buf[8];
     u32 temp_r0;
 
+#ifdef TARGET_PC
+    SlgArmsProtectsHelpMeBase_ctor((SlgArmsProtectsHelpMeBase *)arg0, arg1, arg2, 0, 0); /* r6/r7 unused by the base */
+#else
     SlgArmsProtectsHelpMeBase_ctor((SlgArmsProtectsHelpMeBase *)arg0);
+#endif
     arg0->f10 = ((s32 *)SlgArmsProtects_vtbl);
     arg0->f34 = (s32 *)&SlgArmsProtects_vtbl[14];
     arg0->f0 = 0x52504153;
@@ -1008,13 +1121,21 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
+#ifdef TARGET_PC
+extern void SlgArmsProtects_dtor_thunk(s32, s32 arg1);
+#else
 extern void SlgArmsProtects_dtor_thunk(s32);
+#endif
 extern void SlgMsgNode_BroadcastMessage();
 extern void SlgMsgNode_OnMessage();
 
 extern void SlgArmsProtectsHelpMeBase_Slot5C();
 
+#ifdef TARGET_PC
+extern void SlgArmsProtectsHelpMeBase_dtor_thunk(s32, s32 arg1);
+#else
 extern void SlgArmsProtectsHelpMeBase_dtor_thunk(s32);
+#endif
 extern void SlgArmsProtectsHelpMeBase_Slot50();
 extern void SlgArmsRes_dtor();
 extern void IzTask_Phase1Pre();
@@ -1023,7 +1144,7 @@ extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Pre();
 extern void IzTask_Phase3Post();
 extern void SlgArmsRes_Kill();
-extern __declspec(section ".data") const Table8015 SlgArmsProtectsHelpMeBaseLayout[10] = {
+extern __declspec(section ".data") SWV_DATA_CONST Table8015 SlgArmsProtectsHelpMeBaseLayout[10] = {
     { 100, 8, -1, 0 },
     { 101, 10, 0, 0 },
     { 102, 13, 1, 0 },
@@ -1072,12 +1193,28 @@ const_cast<Table8015 *>(SlgArmsProtectsHelpMeBaseLayout)[1].d=value;
 const_cast<Table8015 *>(SlgArmsProtectsHelpMeBaseLayout)[2].d=__lwbrx(&sp8,0);
 }
 /* ---- moved from auto/text_8015EFD8.c (functions 0x8015EFD8-0x8015EFE8: same original file) ---- */
+#ifdef TARGET_PC
+void SlgArmsProtectsHelpMeBase_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgArmsProtectsHelpMeBase_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgArmsProtectsHelpMeBase_dtor)(arg0 - offsetof(SlgArmsProtectsHelpMeBase, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgArmsProtectsHelpMeBase_dtor)(arg0 - offsetof(SlgArmsProtectsHelpMeBase, f34));
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgArmsProtects_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgArmsProtects_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgArmsProtects_dtor)(arg0 - offsetof(SlgArmsProtects, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgArmsProtects_dtor)(arg0 - offsetof(SlgArmsProtects, f34));
+#endif
 }
 /* ---- end of moved functions (pragma state balanced) ---- */
 

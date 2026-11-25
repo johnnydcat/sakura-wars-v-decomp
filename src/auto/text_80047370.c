@@ -68,7 +68,11 @@ static inline s32 Angle_80047690(f32 v) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -97,7 +101,11 @@ void AbkAction_AddParam(void);
 M2C_UNK AbkAction26_ctor(AbkAction26 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: PPC passed r4..r6 through */
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4_1 = AbkAction26_vtbl;
     arg0->f38 = 0;
     arg0->f34 = 0;
@@ -107,7 +115,11 @@ M2C_UNK AbkAction26_ctor(AbkAction26 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
 
 void *AbkAction26_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -118,13 +130,20 @@ void *AbkAction26_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction26_Create(void *arg0, void *arg1, M2C_UNK arg2) {
+#else
 void AbkAction26_Create(void *arg0, void *arg1, M2C_UNK arg2) {
+#endif
     void *ptr;
 
     ptr = (void *) AbkNew(0x64);
     if (ptr != NULL) {
         AbkAction26_ctor(ptr, arg0, (M2C_UNK) arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction26_GetType(void) {
@@ -159,7 +178,7 @@ static inline void SetI3_80047690(s32 *p, s32 x, s32 y, s32 z) { p[0] = x; p[1] 
 void AbkAction26_CalcUpdate(AbkAction26 *self) {
     f32 AbkAction_GetTime(void *, u32);
     u32 raw = (self->f2C)->f20;
-    f32 t = AbkAction_GetTime(self, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
+    f32 t = AbkAction_GetTime(self, SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)));
     f32 base = SwapF_80047690(&(self->f2C)->f1C);
     f32 s = IzSinIdx(Angle_80047690(self->f40 * t + base));
     V4_80047690 v = Add_80047690(((u8 *)self) + 0x44, Scale_80047690(((u8 *)self) + 0x54, s));

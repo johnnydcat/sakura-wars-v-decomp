@@ -194,9 +194,18 @@ void SlgArmsTactics_CreateEffect(SlgArmsTactics *);
 void SlgArmsTactics_Open(SlgArmsTactics *);
 void SlgArmsTactics_Close(SlgArmsTactics *);
 struct VModel : DelBase10 {
+#ifdef TARGET_PC
+    void *swv_vt_VModel; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_VModel, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_VModel, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_VModel, 0x10, void (*)(void *))((void *)this); }
+    s32 slot3(s32 a0) { return SWV_VFN(swv_vt_VModel, 0x14, s32 (*)(void *, s32))((void *)this, a0); }
+    void slot4() { return SWV_VFN(swv_vt_VModel, 0x18, void (*)(void *))((void *)this); }
+#else
     virtual void slot0(); virtual void slot1(); virtual void slot2();
     virtual s32 slot3(s32);
     virtual void slot4();
+#endif
 };
 
 extern T_lbl_8056FF88 *gSlgMain;
@@ -211,13 +220,22 @@ s32 ArmsSysIsResourcePreLoadReady(s32 arg0);
 
 s32 ArmsSysGetResourcePreLoad(s32 arg0);
 
+#ifdef TARGET_PC
+void *SlgArmsTactics_ctor(SlgArmsTactics *arg0, s32 arg1, s32 arg2) { /* PC: r4/r5 forwarded to SlgArmsBase_ctor */
+void SlgArmsBase_ctor(void *, s32, s32);
+#else
 void *SlgArmsTactics_ctor(SlgArmsTactics *arg0) {
 void SlgArmsBase_ctor(void *);
+#endif
 void SlgMesWin_StartDisplayText(void *, void *);
 s32 fn_801C0B18(s32);
 Event6678C a, b, c;
 s32 owner;
+#ifdef TARGET_PC
+SlgArmsBase_ctor(arg0, arg1, arg2); /* PC: r4/r5 passed through per asm */
+#else
 SlgArmsBase_ctor(arg0);
+#endif
 arg0->f10 = ((u8 *)SlgArmsTactics_vtbl);
 arg0->f34 = &SlgArmsTactics_vtbl[14];
 arg0->f0 = 0x43544153;
@@ -441,7 +459,11 @@ if (held) {
 }
 
 void SlgArmsTactics_Phase2Post(SlgArmsTactics *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsBase_Phase2Post(void *);
+#else
     M2C_UNK SlgArmsBase_Phase2Post();
+#endif
     s32 v;
 
     if (arg0->f4 & 0x40000000) {
@@ -453,12 +475,20 @@ void SlgArmsTactics_Phase2Post(SlgArmsTactics *arg0) {
     case 0:
         return;
     default:
+#ifdef TARGET_PC
+        SlgArmsBase_Phase2Post(arg0); /* PC: tail call, r3 = arg0 */
+#else
         SlgArmsBase_Phase2Post();
+#endif
     }
 }
 
 void SlgArmsTactics_Phase3Pre(SlgArmsTactics *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsBase_Phase3Pre(void *);
+#else
     M2C_UNK SlgArmsBase_Phase3Pre();
+#endif
     s32 v;
 
     if (arg0->f4 & 0x40000000) {
@@ -470,12 +500,20 @@ void SlgArmsTactics_Phase3Pre(SlgArmsTactics *arg0) {
     case 0:
         return;
     default:
+#ifdef TARGET_PC
+        SlgArmsBase_Phase3Pre(arg0); /* PC: tail call, r3 = arg0 */
+#else
         SlgArmsBase_Phase3Pre();
+#endif
     }
 }
 
 void SlgArmsTactics_Phase3Post(SlgArmsTactics *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsBase_Phase3Post(void *);
+#else
     M2C_UNK SlgArmsBase_Phase3Post();
+#endif
     s32 v;
 
     if (arg0->f4 & 0x40000000) {
@@ -487,7 +525,11 @@ void SlgArmsTactics_Phase3Post(SlgArmsTactics *arg0) {
     case 0:
         return;
     default:
+#ifdef TARGET_PC
+        SlgArmsBase_Phase3Post(arg0); /* PC: tail call, r3 = arg0 */
+#else
         SlgArmsBase_Phase3Post();
+#endif
     }
 }
 
@@ -667,7 +709,7 @@ quotient=arg2/divisor;
 if((u16)((s32)quotient-1)>9U) { obj->fF0&=~0x8000; return; }
 SlgArmsSprite_SetAction(obj,arg4,0,-1,0.0f,0.0f);
 switch(arg1) {case 0:index=0;break;case 1:index=1;break;case 2:index=2;break;}
-tag=index*2+0x534C5341;
+tag=SWV_FOURCC(index*2+0x534C5341);
 u32 swapped=__lwbrx(&tag,0);
 VModel *vVModel2 = (VModel *)arg0->f60[0];
 s32 id=vVModel2->slot3(swapped);

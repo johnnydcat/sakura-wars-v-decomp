@@ -55,7 +55,7 @@ s32 GnkPadInit(void) {
     return 1;
 fail:
     for (j = 0; j < 4 && gGnkPads[j] != NULL; j++) {
-        delete (Obj80439668V *) gGnkPads[j];
+        SWV_VDELETE((Obj80439668V *) gGnkPads[j]);
         gGnkPads[j] = NULL;
     }
     return 0;
@@ -67,7 +67,7 @@ void GnkPadRelease(void) {
     s32 i;
 
     for (i = 0; i < 4 && gGnkPads[i] != NULL; i++) {
-        delete (Obj80439668V *) gGnkPads[i];
+        SWV_VDELETE((Obj80439668V *) gGnkPads[i]);
         gGnkPads[i] = NULL;
     }
     IzPadServer_Destroy();

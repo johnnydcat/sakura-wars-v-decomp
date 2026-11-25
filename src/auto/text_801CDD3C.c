@@ -38,7 +38,11 @@ typedef struct S801CDF04_f120 { S801CDF04_f120_MEMBERS } S801CDF04_f120;
 
 extern void *gSlgMain;
 
+#ifdef TARGET_PC
+void HyEnv_CommitAttr(void *);
+#else
 M2C_UNK HyEnv_CommitAttr();
+#endif
 
 typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
 
@@ -119,14 +123,26 @@ void fn_801CDD3C(Mtx34_801CDD3C *arg0, void *arg1, s32 arg2, s32 arg3) {
 }
 
 void fn_801CDF04(S801CDF04 *arg0, f32 arg1) {
+#ifdef TARGET_PC
+    void HyEnv_CommitAttr(void *);
+#else
     M2C_UNK HyEnv_CommitAttr();
+#endif
+#ifdef TARGET_PC
+    u32 IzColor_Lerp(s32, u32, f32);
+#else
     u32 IzColor_Lerp(f32, s32, u32);
+#endif
     u32 temp;
 
     if (arg1 != arg0->f120->f3C) {
         HyEnv_CommitAttr(arg0);
         arg0->f120->f3C = arg1;
+#ifdef TARGET_PC
+        temp = IzColor_Lerp(0, arg0->f120->f34, arg1);
+#else
         temp = IzColor_Lerp(arg1, 0, arg0->f120->f34);
+#endif
         HyEnv_CommitAttr(arg0);
         arg0->f120->f34 = temp;
     }

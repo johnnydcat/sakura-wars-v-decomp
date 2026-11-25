@@ -3,6 +3,17 @@
 #include "cls/GnkTask.h"
 /* Obj803ECCA0_flags: the GnkTask f4 task flags as bits (b0 = 0x80000000) */
 typedef struct Obj803ECCA0_flags {
+#ifdef TARGET_PC /* bitfields: mwcc order is MSB-first (tools/bitfield_reverse.py) */
+    u32 b31 : 1;
+    u32 b30 : 1;
+    u32 b29 : 1;
+    u32 pad : 24;
+    u32 b4 : 1;
+    u32 b3 : 1;
+    u32 b2 : 1;
+    u32 b1 : 1;
+    u32 b0 : 1;
+#else
     u32 b0 : 1;
     u32 b1 : 1;
     u32 b2 : 1;
@@ -12,6 +23,7 @@ typedef struct Obj803ECCA0_flags {
     u32 b29 : 1;
     u32 b30 : 1;
     u32 b31 : 1;
+#endif
 } Obj803ECCA0_flags;
 /* Obj803ECCA0_BASE_MEMBERS: the GnkTask members, with f4 also as bits (shared by SysContinue and SysCoop) */
 #define Obj803ECCA0_BASE_MEMBERS \

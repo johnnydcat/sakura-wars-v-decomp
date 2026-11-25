@@ -24,7 +24,11 @@ void AbkBase_ctor(void *arg0);
 
 void * AbkBase_dtor(void *arg0, s32 arg1);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void *AbkSprite_ctor(AbkSprite *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void AbkBase_ctor(void *);
@@ -46,7 +50,11 @@ void *AbkSprite_ctor(AbkSprite *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void *AbkSprite_dtor(void *arg0, s32 arg1) {
     void *AbkBase_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkBase_dtor(arg0, 0);

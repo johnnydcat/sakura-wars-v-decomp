@@ -177,12 +177,17 @@ extern s32 gAbkWorkHeap;
 
 extern void *AbkData_vtbl[];
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
-#define ABDA_SWAP16(x) ((u16) (((x) >> 8) | ((x) << 8)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
+#define ABDA_SWAP16(x) SWV_SWAP16(x, ((u16) (((x) >> 8) | ((x) << 8))))
 
 struct DelObj4 {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 static inline void CallVTask03(GnkTaskV *p) { p->m803ABC68(); } 
@@ -267,7 +272,7 @@ M2C_UNK AbkGetABDASubChunkId(T_fn_8001E134_arg0 *arg0, u32 arg1) {
     s32 flags;
     u32 x;
 
-    if (arg0 != 0 && arg0->f0 == 0x41424441) {
+    if (arg0 != 0 && arg0->f0 == SWV_FOURCC(0x41424441)) {
         flags = arg0->fC;
         if (!(!ABDA_SWAP16(flags) & 0x100)) {
             x = arg0->f14;
@@ -283,7 +288,7 @@ M2C_UNK AbkGetABDASubChunkId(T_fn_8001E134_arg0 *arg0, u32 arg1) {
 u32 AbkGetABDAChunkCount(AbkData *arg0) {
     u32 x;
 
-    if (arg0 != 0 && arg0->f0 == 0x41424441) {
+    if (arg0 != 0 && arg0->f0 == SWV_FOURCC(0x41424441)) {
         x = arg0->f14;
         return ABDA_SWAP32(x);
     }
@@ -363,94 +368,94 @@ void AbkData_BindResources(void *arg0, s32 *res, s32 index, s32 arg3) {
 
     if (res != NULL && !(set->flags & 0x40000000)) {
         switch (IzFourCC(*res)) {
-        case 0x484D444C:
-        case 0x48425350:
+        case SWV_FOURCC(0x484D444C):
+        case SWV_FOURCC(0x48425350):
             obj = (GnkTask *)GnkNew(0x98);
             if (obj != NULL) {
                 obj = HyModel_ctor(obj, res);
             }
             set->objs[index] = obj;
-            set->types[index] = 0x484D444C;
+            set->types[index] = SWV_FOURCC(0x484D444C);
             break;
-        case 0x484D4F54:
+        case SWV_FOURCC(0x484D4F54):
             obj = (GnkTask *)GnkNew(0x48);
             if (obj != NULL) {
                 obj = HyMotion_ctor(obj, res);
             }
             set->objs[index] = obj;
-            set->types[index] = 0x484D4F54;
+            set->types[index] = SWV_FOURCC(0x484D4F54);
             break;
-        case 0x484D5250:
+        case SWV_FOURCC(0x484D5250):
             obj = (GnkTask *)GnkNew(0x150);
             if (obj != NULL) {
                 obj = HyMorphMotion_ctor(obj, res);
             }
             set->objs[index] = obj;
-            set->types[index] = 0x484D5254;
+            set->types[index] = SWV_FOURCC(0x484D5254);
             break;
-        case 0x48544558:
+        case SWV_FOURCC(0x48544558):
             obj = (GnkTask *)GnkNew(0x48);
             if (obj != NULL) {
                 obj = HyTexture_ctor(obj, res, arg3);
             }
             set->objs[index] = obj;
-            set->types[index] = 0x48544558;
+            set->types[index] = SWV_FOURCC(0x48544558);
             break;
-        case 0x48535052:
+        case SWV_FOURCC(0x48535052):
             obj = (GnkTask *)GnkNew(0x80);
             if (obj != NULL) {
                 obj = HySprite_ctor(obj, res);
             }
             set->objs[index] = obj;
-            set->types[index] = 0x48535052;
+            set->types[index] = SWV_FOURCC(0x48535052);
             break;
-        case 0x4843414D:
+        case SWV_FOURCC(0x4843414D):
             obj = (GnkTask *)GnkNew(0xF8);
             if (obj != NULL) {
                 obj = HyCamera_ctor3(obj, res);
             }
             set->objs[index] = obj;
-            set->types[index] = 0x4843414D;
+            set->types[index] = SWV_FOURCC(0x4843414D);
             break;
-        case 0x48434D54:
+        case SWV_FOURCC(0x48434D54):
             obj = (GnkTask *)GnkNew(0x48);
             if (obj != NULL) {
                 obj = HyCameraMotion_ctor(obj, res);
             }
             set->objs[index] = obj;
-            set->types[index] = 0x48434D54;
+            set->types[index] = SWV_FOURCC(0x48434D54);
             break;
-        case 0x484C4954:
+        case SWV_FOURCC(0x484C4954):
             obj = (GnkTask *)GnkNew(0x98);
             if (obj != NULL) {
                 obj = HyLight_ctor2(obj, res, 2);
             }
             set->objs[index] = obj;
-            set->types[index] = 0x484C4954;
+            set->types[index] = SWV_FOURCC(0x484C4954);
             break;
-        case 0x484C4D54:
+        case SWV_FOURCC(0x484C4D54):
             obj = (GnkTask *)GnkNew(0x48);
             if (obj != NULL) {
                 obj = HyLightMotion_ctor(obj, res);
             }
             set->objs[index] = obj;
-            set->types[index] = 0x484C4D54;
+            set->types[index] = SWV_FOURCC(0x484C4D54);
             break;
-        case 0x48534352:
+        case SWV_FOURCC(0x48534352):
             obj = (GnkTask *)GnkNew(0x88);
             if (obj != NULL) {
                 obj = HyScreen_ctor2(obj, res);
             }
             set->objs[index] = obj;
-            set->types[index] = 0x48534352;
+            set->types[index] = SWV_FOURCC(0x48534352);
             break;
-        case 0x4853434D:
+        case SWV_FOURCC(0x4853434D):
             obj = (GnkTask *)GnkNew(0x48);
             if (obj != NULL) {
                 obj = HyScreenMotion_ctor(obj, res);
             }
             set->objs[index] = obj;
-            set->types[index] = 0x4853434D;
+            set->types[index] = SWV_FOURCC(0x4853434D);
             break;
         default:
             set->objs[index] = 0;
@@ -473,38 +478,38 @@ void AbkData_UnbindResources(AbkData *arg0, s32 arg1) {
         obj = (GnkTaskV *)(arg0->f1C_v[arg1]);
         if (obj != NULL && !(arg0->f2C[arg1] & 1)) {
             switch (arg0->f20[arg1]) {
-            case 0x484D444C:
-            case 0x48425350:
+            case SWV_FOURCC(0x484D444C):
+            case SWV_FOURCC(0x48425350):
                 CallVTask03(obj);
                 break;
-            case 0x484D4F54:
+            case SWV_FOURCC(0x484D4F54):
                 CallVTask03(obj);
                 break;
-            case 0x484D5254:
+            case SWV_FOURCC(0x484D5254):
                 CallVTask03(obj);
                 break;
-            case 0x48544558:
+            case SWV_FOURCC(0x48544558):
                 CallVTask03(obj);
                 break;
-            case 0x48535052:
+            case SWV_FOURCC(0x48535052):
                 CallVTask03(obj);
                 break;
-            case 0x4843414D:
+            case SWV_FOURCC(0x4843414D):
                 CallVTask03(obj);
                 break;
-            case 0x48434D54:
+            case SWV_FOURCC(0x48434D54):
                 CallVTask03(obj);
                 break;
-            case 0x484C4954:
+            case SWV_FOURCC(0x484C4954):
                 CallVTask03(obj);
                 break;
-            case 0x484C4D54:
+            case SWV_FOURCC(0x484C4D54):
                 CallVTask03(obj);
                 break;
-            case 0x48534352:
+            case SWV_FOURCC(0x48534352):
                 CallVTask03(obj);
                 break;
-            case 0x4853434D:
+            case SWV_FOURCC(0x4853434D):
                 CallVTask03(obj);
                 break;
             }
@@ -567,9 +572,15 @@ return 1;
 return 0;
 }
 
+#ifdef TARGET_PC
+s32 AbkData_HasChunk(AbkData *arg0, u32 arg1) {
+    s32 AbkGetABDASubChunk(s32, u32);
+    return AbkGetABDASubChunk((s32)arg0->f8, arg1) != 0; /* PC: PPC passed r4 through */
+#else
 s32 AbkData_HasChunk(AbkData *arg0) {
     s32 AbkGetABDASubChunk(s32, u32);
     return ((s32 (*)(s32))AbkGetABDASubChunk)(arg0->f8) != 0;
+#endif
 }
 
 u32 AbkData_GetChunkCount(AbkData *arg0) {
@@ -958,9 +969,15 @@ void *AbkData_GetResource(AbkData *arg0, s32 arg1) {
     return arg0->f1C_v[arg1];
 }
 
+#ifdef TARGET_PC
+u32 AbkData_GetChunkId(AbkData *arg0, u32 arg1) {
+    M2C_UNK AbkGetABDASubChunkId(T_fn_8001E134_arg0 *, u32);
+    return AbkGetABDASubChunkId((T_fn_8001E134_arg0 *)arg0->f8, arg1); /* PC: PPC passed r4 through, returned r3 */
+#else
 void AbkData_GetChunkId(AbkData *arg0) {
     M2C_UNK AbkGetABDASubChunkId(T_fn_8001E134_arg0 *, u32);
     ((M2C_UNK (*)(s32))AbkGetABDASubChunkId)(arg0->f8);
+#endif
 }
 
 s32 AbkData_RebindResource(AbkData *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1046,14 +1063,14 @@ s32 HyTexture_IsReady(void *);
 u32 i;
 for(i=0;i<arg0->f30;i++) {
 switch((u32)arg0->f20[i]) {
-case 0x484d444c:
-case 0x48425350:
+case SWV_FOURCC(0x484d444c):
+case SWV_FOURCC(0x48425350):
 {
 T_fn_80020AB4_first *vT_fn_80020AB4_first = (T_fn_80020AB4_first *)arg0->f1C_v[i];
 if(vT_fn_80020AB4_first->f90==0) return 0;
 }
 break;
-case 0x48544558:
+case SWV_FOURCC(0x48544558):
 if(HyTexture_IsReady(arg0->f1C_v[i])==0) return 0;
 break;
 }
@@ -1156,8 +1173,16 @@ if(arg1>0)AbkDelete(arg0);
 }
 
 void AbkObject_CreateBody(AbkObject *arg0, s8 arg1, s8 arg2) {
+#ifdef TARGET_PC
+    void *AbkObject_CreateModel(AbkObject *, s8, s8);
+#else
     void AbkObject_CreateModel(AbkObject *, s8, s8);
+#endif
+#ifdef TARGET_PC
+    void *AbkObject_CreateSprite(AbkObject *, s8);
+#else
     void AbkObject_CreateSprite(AbkObject *, s8);
+#endif
     void fn_80020FC8(AbkObject *, s8);
 
     switch (arg0->f94->f80) {
@@ -1176,7 +1201,11 @@ void AbkObject_CreateBody(AbkObject *arg0, s8 arg1, s8 arg2) {
     }
 }
 
+#ifdef TARGET_PC
+void * AbkObject_CreateModel(AbkObject *arg0,s8 arg1,s8 arg2) {
+#else
 void AbkObject_CreateModel(AbkObject *arg0,s8 arg1,s8 arg2) {
+#endif
 void OSSleepTicks(u64);
 void AbkObject_DeleteModel(AbkObject *);
 void *HyObject_ctor4(void *,void *,void *);
@@ -1208,6 +1237,9 @@ obj=(Obj803E5160_f58 *)GnkNew(0x150);
 if(obj)obj=(Obj803E5160_f58 *)HyObject_ctor4(obj,first,second);
 arg0->f58=obj;
 }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 void AbkObject_DeleteModel(AbkObject *arg0) {
@@ -1244,7 +1276,11 @@ void AbkObject_DrawModel(AbkObject *arg0) {
 }
 /* AbkObject_CreateSprite at its address position (was defined last); the second cplusplus off survives the prototype's reset */
 #pragma push
+#ifdef TARGET_PC
+void * AbkObject_CreateSprite(AbkObject *arg0,s8 arg1) {
+#else
 void AbkObject_CreateSprite(AbkObject *arg0,s8 arg1) {
+#endif
 void OSSleepTicks(u64);
 void AbkObject_DeleteSprite(AbkObject *);
 AbkSprite *AbkSprite_ctor(void *,s32,s32,s32);
@@ -1278,13 +1314,16 @@ obj=(AbkSprite *)AbkNew(0x34);
 if(obj) obj=AbkSprite_ctor(obj,(s32)first,(s32)second,value);
 arg0->f60=obj;
 }
+#ifdef TARGET_PC
+    return (void *)obj; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 #pragma pop
 void AbkObject_DeleteSprite(AbkObject *arg0) {
     DelObj4 *child = ((DelObj4 *)arg0->f60);
 
     if (child != NULL) {
-        delete child;
+        SWV_VDELETE(child);
     }
     arg0->f60 = 0;
 }
@@ -1368,7 +1407,7 @@ void AbkObject_DeleteActions(AbkObject *arg0) {
     while (node != NULL) {
         Obj803E5160_fC8 *vObj803E5160_fC8 = (Obj803E5160_fC8 *)node;
         next = ((DelObj4 *)vObj803E5160_fC8->f1C);
-        delete node;
+        SWV_VDELETE(node);
         node = next;
     }
     arg0->fC8 = 0;
@@ -1510,7 +1549,11 @@ typedef struct T_fn_80021654_f4C {
 void AbkObject_Draw(AbkObject *arg0, void *arg1) {
 extern T80021654_ctx *gHyCurrentEnv;
 M2C_UNK HyEnv_PushMatrix(void*);M2C_UNK HyEnv_PopMatrix(void*);s32 HyEnv_GetMatrix(void*);
+#ifdef TARGET_PC
+M2C_UNK HyEnv_CommitAttr(void*);M2C_UNK IzMtx_Copy(u32, u32);M2C_UNK IzMtx_Concat(s32,s32,s32);
+#else
 M2C_UNK HyEnv_CommitAttr(void*);M2C_UNK IzMtx_Copy();M2C_UNK IzMtx_Concat(s32,s32,void*);
+#endif
 M2C_UNK fn_80398158(s32,s32);M2C_UNK fn_80398168(s32,s32);
 M2C_UNK HyAttr_SetFlags(s32,s32,s32);M2C_UNK HyCamera_GetPosition(s32,f32*);M2C_UNK IzMtx_GetTrans(f32*,void*);
 f32 IzVecDistanceSq(f32*,f32*);void AbkAction_RunDraw(void*,s32,f32);
@@ -1523,7 +1566,7 @@ if((bits&8)&&(arg0->fDA&1))return;
 if((bits&0x20)&&(arg0->fDA&2))return;
 HyEnv_PushMatrix(ctx);matrix=HyEnv_GetMatrix(ctx);
 if(!arg0->fB8->f94)((M2C_UNK (*)(u32, u32))IzMtx_Copy)(matrix,(u32)arg0->f8);
-else IzMtx_Concat(matrix,matrix,arg0->f8);
+else IzMtx_Concat(matrix,matrix,PC_CAST(s32)arg0->f8);
 flags=0x400000;oldFlags=(ctx->f120)->f10;
 if(arg0->fB8->f80||(arg0->f90&2)){
 flags|=0x10000001;

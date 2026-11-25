@@ -45,7 +45,11 @@ M2C_UNK GnkTask_Delete(void *);
 
 s32 GnkDelete(void *arg0);
 
+#ifdef TARGET_PC
+M2C_UNK GnkTask_ctor2(void *arg0, void *arg1);
+#else
 M2C_UNK GnkTask_ctor2(void *arg0);
+#endif
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -88,14 +92,22 @@ struct Obj803E71D0_f38 {
     s32 f54;
 };
 void *GnkDebugMenuBase_ctor(GnkDebugMenuBase *arg0, GnkDebugMenuBase *arg1, s32 arg2, s32 arg3, char *arg4) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
     void *IzMemSet(void *, s32, u32);
     void *strncpy(void *, const void *, u32);
     void fn_800643CC(GnkDebugMenuBase *);
     
     GnkDebugMenuBase *p;
     Obj803E71D0_f38 *blk;
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1); /* PC: r4 = arg1 (parent) per asm */
+#else
     GnkTask_ctor2(arg0);
+#endif
     arg0->current.value = 0;
     arg0->f10 = GnkDebugMenuBase_vtbl;
     arg0->current.type = 0;
@@ -191,6 +203,9 @@ M2C_UNK GnkDebugMenuBase_DrawName(GnkDebugMenuBase *arg0) {
 }
 
 void GnkDebugMenuBase_Printf(GnkDebugMenuBase *arg0, void *fmt, ...) {
+#ifdef TARGET_PC
+    typedef __builtin_va_list va_list_t;
+#else
     typedef struct {
         char gpr;
         char fpr;
@@ -198,6 +213,7 @@ void GnkDebugMenuBase_Printf(GnkDebugMenuBase *arg0, void *fmt, ...) {
         char *input_arg_area;
         char *reg_save_area;
     } va_list_t[1];
+#endif
     void GnkDebugMenuBase_DrawText(GnkDebugMenuBase *, s32, s32, void *);
     M2C_UNK vsnprintf(char *, M2C_UNK, const char *, void *);
     char buf[0x40];
@@ -206,7 +222,11 @@ void GnkDebugMenuBase_Printf(GnkDebugMenuBase *arg0, void *fmt, ...) {
     s32 x;
 
     buf[0x3F] = 0;
+#ifdef TARGET_PC
+    __builtin_va_start(list, fmt);
+#else
     __builtin_va_info(&list);
+#endif
     vsnprintf(buf, 0x3F, (const char *)fmt, list);
     blk = arg0->f38;
     x = blk->f18;

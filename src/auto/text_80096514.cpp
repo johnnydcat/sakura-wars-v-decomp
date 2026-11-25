@@ -112,6 +112,22 @@ struct ObjBase {
     u8 pad[0x10];
 };
 struct Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Obj, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_Obj, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Obj, 0x10, void (*)(void *))((void *)this); }
+    void slot3() { return SWV_VFN(swv_vt_Obj, 0x14, void (*)(void *))((void *)this); }
+    void slot4() { return SWV_VFN(swv_vt_Obj, 0x18, void (*)(void *))((void *)this); }
+    void slot5() { return SWV_VFN(swv_vt_Obj, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_Obj, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_Obj, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_Obj, 0x28, void (*)(void *))((void *)this); }
+    void slot9() { return SWV_VFN(swv_vt_Obj, 0x2C, void (*)(void *))((void *)this); }
+    void slot10() { return SWV_VFN(swv_vt_Obj, 0x30, void (*)(void *))((void *)this); }
+    void destroy() { return SWV_VFN(swv_vt_Obj, 0x34, void (*)(void *))((void *)this); }
+    s32 accepts(s32 a0) { return SWV_VFN(swv_vt_Obj, 0x38, s32 (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -125,10 +141,17 @@ struct Obj : ObjBase {
     virtual void slot10();
     virtual void destroy();
     virtual s32 accepts(s32);
+#endif
 };
 struct GetObj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_GetObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_GetObj, 0x8, void (*)(void *))((void *)this); }
+    s32 get() { return SWV_VFN(swv_vt_GetObj, 0xC, s32 (*)(void *))((void *)this); }
+#else
     virtual void v0();
     virtual s32 get();
+#endif
 };
 struct Msg {
     s32 id;
@@ -140,7 +163,11 @@ struct MsgTarget;
 struct MsgEntry {
     u32 id;
     s32 unk4;
+#ifdef TARGET_PC
+    swv_ptmf handler;
+#else
     s32 (MsgTarget::*handler)(Msg *);
+#endif
 };
 
 M2C_UNK GnkDelete(void *);
@@ -158,11 +185,31 @@ void *MrsSpriteObj_ctor(void *, s32);
 M2C_UNK GnkDeleteArray(s32);
 
 void MrsResObjFactory_RegisterDefaults(MrsResObjFactory *);
+#ifdef TARGET_PC
+void *MrsResObjFactory_CreateSprite(s32);
+#else
 void MrsResObjFactory_CreateSprite(s32);
+#endif
+#ifdef TARGET_PC
+void *MrsResObjFactory_CreateEffect(s32);
+#else
 void MrsResObjFactory_CreateEffect(s32);
+#endif
+#ifdef TARGET_PC
+void *MrsResObjFactory_CreateCallback(s32);
+#else
 void MrsResObjFactory_CreateCallback(s32);
+#endif
+#ifdef TARGET_PC
+void *MrsResObjFactory_CreateText(s32);
+#else
 void MrsResObjFactory_CreateText(s32);
+#endif
+#ifdef TARGET_PC
+void *MrsResObjFactory_CreateSprite2(s32);
+#else
 void MrsResObjFactory_CreateSprite2(s32);
+#endif
 
 void * MrsResList_ctor(void *arg0, s32 arg1);
 
@@ -235,51 +282,103 @@ void MrsResObjFactory_Register(MrsResObjFactory *arg0, s32 arg1, void (*arg2)(s3
 }
 
 void MrsResObjFactory_RegisterDefaults(MrsResObjFactory *arg0) {
+#ifdef TARGET_PC
+    MrsResObjFactory_Register(arg0, 1, (void (*)(s32))MrsResObjFactory_CreateSprite); /* PC: the creators return the object */
+#else
     MrsResObjFactory_Register(arg0, 1, MrsResObjFactory_CreateSprite);
+#endif
+#ifdef TARGET_PC
+    MrsResObjFactory_Register(arg0, 2, (void (*)(s32))MrsResObjFactory_CreateEffect); /* PC: the creators return the object */
+#else
     MrsResObjFactory_Register(arg0, 2, MrsResObjFactory_CreateEffect);
+#endif
+#ifdef TARGET_PC
+    MrsResObjFactory_Register(arg0, 5, (void (*)(s32))MrsResObjFactory_CreateCallback); /* PC: the creators return the object */
+#else
     MrsResObjFactory_Register(arg0, 5, MrsResObjFactory_CreateCallback);
+#endif
+#ifdef TARGET_PC
+    MrsResObjFactory_Register(arg0, 3, (void (*)(s32))MrsResObjFactory_CreateText); /* PC: the creators return the object */
+#else
     MrsResObjFactory_Register(arg0, 3, MrsResObjFactory_CreateText);
+#endif
+#ifdef TARGET_PC
+    MrsResObjFactory_Register(arg0, 4, (void (*)(s32))MrsResObjFactory_CreateSprite2); /* PC: the creators return the object */
+#else
     MrsResObjFactory_Register(arg0, 4, MrsResObjFactory_CreateSprite2);
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsResObjFactory_CreateSprite(s32 arg0) {
+#else
 void MrsResObjFactory_CreateSprite(s32 arg0) {
+#endif
     void *temp_r3;
 
     temp_r3 = GnkNew(0x20);
     if (temp_r3 != NULL) {
         MrsSpriteObj_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 void *MrsEffectObj_ctor(void *, s32);
+#ifdef TARGET_PC
+void * MrsResObjFactory_CreateEffect(s32 arg0) {
+#else
 void MrsResObjFactory_CreateEffect(s32 arg0) {
+#endif
     void *temp_r3;
 
     temp_r3 = GnkNew(0x2C);
     if (temp_r3 != NULL) {
         MrsEffectObj_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsResObjFactory_CreateCallback(s32 arg0) {
+#else
 void MrsResObjFactory_CreateCallback(s32 arg0) {
+#endif
     void *temp_r3;
 
     temp_r3 = GnkNew(0x134);
     if (temp_r3 != 0) {
         MrsCallbackObj_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsResObjFactory_CreateText(s32 arg0) {
+#else
 void MrsResObjFactory_CreateText(s32 arg0) {
+#endif
     void *temp_r3;
 
     temp_r3 = GnkNew(0x1D4);
     if (temp_r3 != 0) {
         MrsTextObj_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
+#ifdef TARGET_PC
+void * MrsResObjFactory_CreateSprite2(s32 arg0) {
+#else
 void MrsResObjFactory_CreateSprite2(s32 arg0) {
+#endif
     MrsSpriteObj *var_r3;
 
     var_r3 = (MrsSpriteObj *)GnkNew(0x20);
@@ -287,6 +386,9 @@ void MrsResObjFactory_CreateSprite2(s32 arg0) {
         var_r3 = (MrsSpriteObj *)MrsSpriteObj_ctor(var_r3, arg0);
     }
     var_r3->f4 = (s32) (var_r3->f4 | 0x8000);
+#ifdef TARGET_PC
+    return (void *)var_r3; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 void MrsResObjFactory_SetDefault(s32 arg0) {
@@ -353,7 +455,7 @@ void *MrsResSlot_dtor(MrsResSlot *arg0, s32 arg1) {
         child = (GnkTaskV *)arg0->f4;
         arg0->f0 = (u8 *)MrsResSlot_vtbl;
         if (child != NULL) {
-            delete child;
+            SWV_VDELETE(child);
             arg0->f4 = 0;
         }
         if (arg1 > 0) {
@@ -367,7 +469,7 @@ void MrsResSlot_Release(T_MrsResSlot_Release_arg0 *arg0) {
     GnkTaskV *child = arg0->f4;
 
     if (child != NULL) {
-        delete child;
+        SWV_VDELETE(child);
         arg0->f4 = 0;
     }
 }
@@ -390,7 +492,7 @@ void MrsResSlot_Setup(MrsResSlot *arg0, MrsResSet *arg1, T_MrsResSlot_Setup_arg2
 
     child = (GnkTaskV *)arg0->f4;
     if (child != 0) {
-        delete child;
+        SWV_VDELETE(child);
         arg0->f4 = 0;
     }
     arg0->f8 = (T_80096514_4 *)arg1;
@@ -403,7 +505,7 @@ void MrsResSlot_Setup(MrsResSlot *arg0, MrsResSet *arg1, T_MrsResSlot_Setup_arg2
             }
         }
         ret = arg0->f8->f44;
-        ret = (V_fn_80096F90_arg0 *)(MrsResObjFactory_Create((FactoryTable *) (ret != 0 ? ret : MrsResObjFactory_GetDefault()), (s32) arg0, ((u32)arg2->f0)));
+        ret = (V_fn_80096F90_arg0 *)(MrsResObjFactory_Create((FactoryTable *) (ret != 0 ? ret : PC_CAST(V_fn_80096F90_arg0 *) MrsResObjFactory_GetDefault()), (s32) arg0, ((u32)arg2->f0)));
         if (ret == 0) {
             goto fail;
         }
@@ -548,7 +650,11 @@ s32 MrsResObject_Command(V_fn_80096F90_arg0 *arg0, Msg *msg) {
 
     while (e->unk4 != 0) {
         if (e->id == msg->id) {
+#ifdef TARGET_PC
+            return swv_pmf<s32(Msg *)>::call(self, e->handler, msg);
+#else
             return (self->*e->handler)(msg);
+#endif
         }
         e++;
     }
@@ -659,7 +765,11 @@ void MrsResSet_Phase4Pre(MrsResSet *arg0) {
 }
 
 void MrsResSet_LinkParent(MrsResSet *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 MrsResSlot_GetParts(MrsResSlot *);
+#else
     s32 MrsResSlot_GetParts(void *);
+#endif
     M2C_UNK GnuParts_SetParent(s32, void *);
     MrsResSlot **list;
     s32 next;
@@ -683,7 +793,11 @@ void MrsResSet_LinkParent(MrsResSet *arg0, s32 arg1) {
 }
 
 void MrsResSet_SetPriorities(MrsResSet *arg0) {
+#ifdef TARGET_PC
+    s32 MrsResSlot_GetParts(MrsResSlot *);
+#else
     s32 MrsResSlot_GetParts(void *);
+#endif
     s32 i = 0;
     s32 value = arg0->f48;
     T_MrsResSet_SetPriorities_item *item;

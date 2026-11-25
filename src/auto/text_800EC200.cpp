@@ -82,7 +82,12 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct DelObj4 {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 
 M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
@@ -231,10 +236,16 @@ M2C_UNK LdPotPassword_GetDataSize(s32 arg0) {
 
 s32 LdPotPassword_GetCodeLength(s32 arg0) {
     M2C_UNK LdPotPassword_GetDataSize(s32);
+#ifdef TARGET_PC
+    s32 LdPotPassword_GetDigitCount(s32);
+
+    return LdPotPassword_GetDigitCount(LdPotPassword_GetDataSize(arg0)); /* PC: r3 = GetDataSize result */
+#else
     M2C_UNK LdPotPassword_GetDigitCount(void);
 
     LdPotPassword_GetDataSize(arg0);
     return LdPotPassword_GetDigitCount();
+#endif
 }
 
 s32 LdPotPassword_GetLength(s32 arg0) {
@@ -248,7 +259,11 @@ s32 LdPotPassword_GetLength(s32 arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void * LdPotPassword_GetField(s32 arg0, s32 arg1, s32 arg2) { /* PC: callers read r3 */
+#else
 void LdPotPassword_GetField(s32 arg0, s32 arg1, s32 arg2) {
+#endif
     M2C_UNK LdPotPassword_GetDataSize(s32);
     M2C_UNK LdPotPassword_GetFieldValue(s32, M2C_UNK, const void *, s32, s32);
     const void *temp_r31;
@@ -256,7 +271,12 @@ void LdPotPassword_GetField(s32 arg0, s32 arg1, s32 arg2) {
 
     temp_r31 = LdPotPassword_GetLayout(arg1);
     temp_r30 = LdPotPassword_GetFieldCount(arg1);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)LdPotPassword_GetFieldValue(arg0, LdPotPassword_GetDataSize(arg1), temp_r31, temp_r30, arg2); /* PC: the PPC returned its r3 */
+#else
     LdPotPassword_GetFieldValue(arg0, LdPotPassword_GetDataSize(arg1), temp_r31, temp_r30, arg2);
+#endif
 }
 
 void LdPotPassword_SetField(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
@@ -282,7 +302,11 @@ void LdPotPassword_WriteChecksum(s32 arg0, s32 arg1) {
     LdPotPassword_SetChecksum(arg0, temp_r31, (S800EC740_sp8 *)sp8);
 }
 
+#ifdef TARGET_PC
+void * LdPotPassword_CheckChecksum(s32 arg0, s32 arg1) { /* PC: callers read r3 */
+#else
 void LdPotPassword_CheckChecksum(s32 arg0, s32 arg1) {
+#endif
     M2C_UNK LdPotPassword_GetDataSize(s32);
     M2C_UNK LdPotPassword_FindField(s32, s32, s32, void *);
     M2C_UNK LdPotPassword_VerifyChecksum(s32, M2C_UNK, S800EC740_sp8 *);
@@ -291,7 +315,12 @@ void LdPotPassword_CheckChecksum(s32 arg0, s32 arg1) {
 
     temp_r31 = LdPotPassword_GetDataSize(arg1);
     LdPotPassword_FindField(arg1, 2, 0, sp8);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)LdPotPassword_VerifyChecksum(arg0, temp_r31, (S800EC740_sp8 *)sp8); /* PC: the PPC returned its r3 */
+#else
     LdPotPassword_VerifyChecksum(arg0, temp_r31, (S800EC740_sp8 *)sp8);
+#endif
 }
 
 s32 LdPotPassword_InitMarker(s32 arg0, s32 arg1) {
@@ -371,7 +400,7 @@ DelObj4 *obj;
 if((void *)arg0->f44) {
 for(i=0;i<(u32)arg0->f48;i++){
 obj=((DelObj4 * *)arg0->f44)[i];
-if(obj){delete obj; ((DelObj4 * *)arg0->f44)[i]=0;}
+if(obj){SWV_VDELETE(obj); ((DelObj4 * *)arg0->f44)[i]=0;}
 }
 if((void *)arg0->f44){
 GnkDeleteArray(arg0->f44); arg0->f44=0;
@@ -442,7 +471,7 @@ GnuFile *vGnuFile = (GnuFile *)p;
 arg0->f58=((s32 *)vGnuFile->f48);
 }
 while((chunk=arg0->f58)!=0) {
-if((u32)*chunk==0x47545041) break;
+if((u32)*chunk==SWV_FOURCC(0x47545041)) break;
 arg0->f58=GnuChunk_Next((s32*)arg0->f58_u);
 }
     self = (GnuFile *)arg0->f38;
@@ -474,8 +503,8 @@ s32 *p; s32 *next; s32 i; s32 j; S800ECD8C_obj *obj; s32 k;
 p=(s32*)arg1;
 while(p) {
 switch(*p) {
-case 0x41424441: p=GnuChunk_Next(p); arg0->f48++; break;
-case 0x47545041: arg0->f50++; break;
+case SWV_FOURCC(0x41424441): p=GnuChunk_Next(p); arg0->f48++; break;
+case SWV_FOURCC(0x47545041): arg0->f50++; break;
 }
 p=GnuChunk_Next(p);
 }
@@ -490,7 +519,7 @@ IzMemSet(arg0->f4C,0,arg0->f50*4);
 p=(s32*)arg1; i=0; j=0;
 while(p) {
 switch(*p) {
-case 0x41424441:
+case SWV_FOURCC(0x41424441):
 next=GnuChunk_Next(p);
 obj=(S800ECD8C_obj *)(AbkNew(0x3C));
 if(obj) obj=(S800ECD8C_obj *)(AbkData_ctor(obj,(u32*)p));
@@ -499,7 +528,7 @@ if(!((s32 * *)arg0->f44)[i]) goto fail;
 AbkLoadResource(((s32 * *)arg0->f44)[i],(u32*)next,0);
 p=next; i++;
 break;
-case 0x47545041:
+case SWV_FOURCC(0x47545041):
 ((s32 * *)arg0->f4C)[j]=p; j++;
 break;
 }
@@ -523,7 +552,7 @@ s32 *GnuChunk_Next(s32 *);
 s32 AbkData_IsResourceReady(s32 *,s32,s32);
 s32 i=0; void *next;
 while(p) {
-if(*p==0x41424441) {
+if(*p==SWV_FOURCC(0x41424441)) {
 next=GnuChunk_Next(p);
 if(!AbkData_IsResourceReady(((s32 **)arg0->f44)[i],(s32)next,1)) return 0;
 p=(long *)next; ++i;
@@ -815,9 +844,16 @@ s32 LdPotPassword_VerifyChecksum(s32 arg0, s32 arg1,S800EC740_sp8 *arg2) {
     return temp_r31 == LdPotPassword_CalcChecksum(arg0, arg1, arg2);
 }
 
+#ifdef TARGET_PC
+s32 LdPotPassword_GetDigitCount(s32);
+#else
 s32 LdPotPassword_GetDigitCount();
+#endif
 
 /* .rodata 803BBA80-803BBD18 */
+#ifdef TARGET_PC
+extern const u8 LdPotPasswordLayout0[336] = { 0, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 5, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 6, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 8, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 8, 0, 0, 0, 1, 0, 0, 0, 9, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0x0A, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0x0B, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0x0C, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0x0D, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0x0E, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0x0F, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 LdPotPasswordLayout0[336] = {
     0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 1,
     0, 0, 0, 5, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1,
@@ -841,6 +877,10 @@ extern const u8 LdPotPasswordLayout0[336] = {
     0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1,
     0, 0, 0, 0x0F, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2
 };
+#endif
+#ifdef TARGET_PC
+extern const u8 LdPotPasswordLayout1[176] = { 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0x10, 0, 0, 0, 5, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0x11, 0, 0, 0, 1, 0, 0, 0, 0x12, 0, 0, 0, 1, 0, 0, 0, 0x13, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0x14, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 8, 0, 0, 0, 0x15, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0x16, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0x17, 0, 0, 0, 1, 0, 0, 0, 0x18, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0x19, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0x1A, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 LdPotPasswordLayout1[176] = {
     0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1,
     0, 0, 0, 0x10, 0, 0, 0, 5, 0, 0, 0, 1, 0, 0, 0, 1,
@@ -854,9 +894,14 @@ extern const u8 LdPotPasswordLayout1[176] = {
     0, 0, 0, 0x19, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2,
     0, 0, 0, 0x1A, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2
 };
+#endif
+#ifdef TARGET_PC
+extern const u8 LdPotPasswordKey[16] = { 7, 0, 0, 0, 0x0B, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 LdPotPasswordKey[16] = {
     0, 0, 0, 7, 0, 0, 0, 0x0B, 0, 0, 0, 3, 0, 0, 0, 0
 };
+#endif
 extern const Str803BBC90 lbl_803BBC90 = {
     "[Ld][Pot][Res] Retry!! A memory is insufficient.",
     "[Ld][Pot][Res] Retry!! Read error.",

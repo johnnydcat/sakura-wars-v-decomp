@@ -10,7 +10,7 @@ extern void *GnuMdlInfo_vtbl[];
 
 /* GnuMdlInfo_obj: one of the 2 * f18->fC 32-byte objects after the f18 header tables (f18->f0[i] / f18->f4[i] point to them) */
 typedef struct GnuMdlInfo_obj { u8 data[0x20]; } GnuMdlInfo_obj;
-static inline u32 Swap32_B071C(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
+static inline u32 Swap32_B071C(u32 x) { return SWV_SWAP32(x, (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))); }
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -32,7 +32,11 @@ M2C_UNK GnkDelete(void *);
 
 M2C_UNK IzMemCopy(s32,s32,s32);
 
+#ifdef TARGET_PC
+void * GnuMdlInfo_ctor(GnuMdlInfo *arg0) { /* PC: callers read r3 */
+#else
 void GnuMdlInfo_ctor(GnuMdlInfo *arg0) {
+#endif
 
     arg0->f4 = 0;
     arg0->f8 = 0;
@@ -44,6 +48,9 @@ void GnuMdlInfo_ctor(GnuMdlInfo *arg0) {
     arg0->f1C = 0;
     arg0->f20 = 0;
     arg0->f24 = 0;
+#ifdef TARGET_PC
+    return (void *)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void *GnuMdlInfo_dtor(GnuMdlInfo *arg0, s32 arg1) {
@@ -94,7 +101,7 @@ s32 GnuMdlInfo_Load(GnuMdlInfo *arg0, GnuMdlInfo_f14 *arg1) {
     if (arg1 == 0) {
         return 0;
     }
-    if (arg1->f0 != 0x4D444C49) {
+    if (arg1->f0 != SWV_FOURCC(0x4D444C49)) {
         goto fail;
     }
     size = Swap32_B071C(arg1->f4) + Swap32_B071C(arg1->f8);
@@ -375,9 +382,21 @@ s32 GnuValue_Equals(GnuValue *arg0, GnuValue *arg1) {
     return 0;
 }
 
+#ifdef TARGET_PC
+s32 GnuValue_NotEquals(GnuValue *arg0, GnuValue *arg1) { /* PC: args passed through to GnuValue_Equals */
+#else
 s32 GnuValue_NotEquals(void) {
+#endif
+#ifdef TARGET_PC
+    s32 GnuValue_Equals(GnuValue *, GnuValue *);
+#else
     s32 GnuValue_Equals();
+#endif
+#ifdef TARGET_PC
+    return GnuValue_Equals(arg0, arg1) == 0;
+#else
     return GnuValue_Equals() == 0;
+#endif
 }
 
 void *GnuValue_Add(GnuValue *arg0, GnuValue *arg1) {

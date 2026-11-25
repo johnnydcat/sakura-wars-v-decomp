@@ -158,7 +158,7 @@ return 0;
 extern u8 lbl_8056ED60[8];
 
 static inline u32 Swap32(u32 v) {
-    return ((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000));
+    return SWV_SWAP32(v, ((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000)));
 }
 
 static inline s32 ScriptEntryName(T_ScrValue_SaveHsl_obj *entry) {
@@ -551,8 +551,8 @@ s32 ScrFlagStore_Save(T_ScrFlagStore_Save_arg0 *arg0, const s32 *arg1, s32 arg2,
     s32 aligned;
     u8 *q;
 
-    base->f0 = 0x53464C47;
-    base->f8 = 0x10000000;
+    base->f0 = SWV_FOURCC(0x53464C47);
+    base->f8 = SWV_FOURCC(0x10000000);
     base->fE = 0;
     base->fC = 0;
     hdr->f0 = ((u8 *)p) - ((u8 *)hdr);
@@ -614,7 +614,7 @@ s32 ScrFlagStore_Load(Vfn_8009B8D8_arg0 *arg0,T_ScrFlagStore_Load_p1 *arg1) {
  T_ScrFlagStore_Save_hdr *base; T_ScrFlagStore_Save_end *item; T_ScrFlagStore_Load_entry *entry;
  s32 i;
  T_ScrValue_SaveHsl_obj *obj;
- if(arg1->f0!=0x53464C47) {GnkErrorf(lbl_803B8A98.s21);return 0;}
+ if(arg1->f0!=SWV_FOURCC(0x53464C47)) {GnkErrorf(lbl_803B8A98.s21);return 0;}
  base=(T_ScrFlagStore_Save_hdr *)((u8 *)arg1+Swap32(arg1->f8));
  item=(T_ScrFlagStore_Save_end *)(((u8 *)base)+base->f8);
  entry=(T_ScrFlagStore_Load_entry *)(((u8 *)base)+base->f0);
@@ -649,12 +649,12 @@ s32 ScrFlagStore_Verify(void *arg0, u32 *arg1) {
     s32 i;
     T_ScrFlagStore_GetSaveSize_node_f8 *hdr;
 
-    if (*arg1 != 0x53464C47) {
+    if (*arg1 != SWV_FOURCC(0x53464C47)) {
         GnkErrorf(lbl_803B8A98.s21);
         return 0;
     }
     v = arg1[2];
-    hdr = (T_ScrFlagStore_GetSaveSize_node_f8 *)((u8 *)arg1 + (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000))));
+    hdr = (T_ScrFlagStore_GetSaveSize_node_f8 *)((u8 *)arg1 + SWV_SWAP32(v, (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000)))));
     p = (T_ScrFlagStore_Load_entry *)(((u8 *)hdr) + hdr->f0);
     for (i = 0; i < hdr->f4; i++) {
         if (CipherStore_Verify(arg0, ((u8 *)hdr) + p->f0) == 0) {

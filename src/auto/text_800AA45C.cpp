@@ -21,7 +21,11 @@ typedef struct Str803B9050 {
     /* 0x036 */ u8 pad36[0x2];
 } Str803B9050;
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 /* structs of this unit (struct conversion, hgen) */
 /* GnuChunkDecoder_f50_2: object pointed to by GnuChunkDecoder.f50 (pointee struct, s52); merged with 1 other struct of this unit with a compatible layout (s52) */
@@ -90,7 +94,7 @@ return bit.value;
 }
 
 static inline u16 GetFlagU16_ABB80(GnuChunkDecoder_f50_2 *p) { return p->fC; }
-static inline u32 Swap32_B071C(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
+static inline u32 Swap32_B071C(u32 x) { return SWV_SWAP32(x, (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))); }
 
 M2C_UNK GnkErrorf(char *, ...);
 
@@ -118,6 +122,21 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct GnuDebugConsole_f5C {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_GnuDebugConsole_f5C; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_GnuDebugConsole_f5C, 0x8, void (*)(void *))((void *)this); }
+    void v01(s32 a0) { return SWV_VFN(swv_vt_GnuDebugConsole_f5C, 0xC, void (*)(void *, s32))((void *)this, a0); }
+    void v02() { return SWV_VFN(swv_vt_GnuDebugConsole_f5C, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_GnuDebugConsole_f5C, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_GnuDebugConsole_f5C, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_GnuDebugConsole_f5C, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_GnuDebugConsole_f5C, 0x20, void (*)(void *))((void *)this); }
+    void v07() { return SWV_VFN(swv_vt_GnuDebugConsole_f5C, 0x24, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_GnuDebugConsole_f5C, 0x28, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_GnuDebugConsole_f5C, 0x2C, void (*)(void *))((void *)this); }
+    void v0A() { return SWV_VFN(swv_vt_GnuDebugConsole_f5C, 0x30, void (*)(void *))((void *)this); }
+    void v0B() { return SWV_VFN(swv_vt_GnuDebugConsole_f5C, 0x34, void (*)(void *))((void *)this); }
+#else
     virtual void v00();
     virtual void v01(s32 arg);
     virtual void v02();
@@ -130,6 +149,7 @@ struct GnuDebugConsole_f5C {
     virtual void v09();
     virtual void v0A();
     virtual void v0B();
+#endif
 };
 
 M2C_UNK GnkBufferHeapFree(void *);
@@ -196,7 +216,11 @@ return (s32)(p->f30);
 
 void GnuCod_CopyNodeMatrix(GnuCodData *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 GnuCod_GetNodeMatrix(GnuCodData *, s32, s32);
+#ifdef TARGET_PC
+    M2C_UNK IzMtx_Copy(u32, u32);
+#else
     M2C_UNK IzMtx_Copy(s32, s32);
+#endif
     s32 temp_r3;
 
     temp_r3 = GnuCod_GetNodeMatrix(arg0, arg2, arg3);
@@ -205,11 +229,19 @@ void GnuCod_CopyNodeMatrix(GnuCodData *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+#ifdef TARGET_PC
+void GnuCod_SetBaseMatrix(GnuCodData *arg0, void *arg1) {
+    M2C_UNK IzMtx_Copy(u32, u32);
+    u32 i;
+
+    IzMtx_Copy((u32)&arg0->f20, (u32)arg1); /* PC: callers pass the source matrix in r4 */
+#else
 void GnuCod_SetBaseMatrix(GnuCodData *arg0) {
     M2C_UNK IzMtx_Copy(u32, u32);
     u32 i;
 
     ((M2C_UNK (*)(void *))IzMtx_Copy)(&arg0->f20);
+#endif
     for (i = 0; i < arg0->f14; i++) {
         arg0->f18[i].f6C |= 8;
     }
@@ -272,7 +304,11 @@ M2C_UNK GnuDebugConsole_ctor(GnuDebugConsole *arg0, s32 arg1) {
     void GnuDebugConsole_CreateParts(GnuDebugConsole *);
     void GnuDebugConsole_SelectChannel(GnuDebugConsole *, s32);
     void GnkLogSetCallback(void (*)());
+#ifdef TARGET_PC
+    void GnuDebugConsole_PrintHook(s32, s32);
+#else
     void GnuDebugConsole_PrintHook();
+#endif
 
     extern s32 gGnuDebugConsole;
     GnuDebugConsole_f5C *temp_r3;
@@ -297,7 +333,7 @@ M2C_UNK GnuDebugConsole_ctor(GnuDebugConsole *arg0, s32 arg1) {
     arg0->f58 = 0;
     GnuDebugConsole_SelectChannel(arg0, 0);
     if ((u32) gGnuDebugConsole == (u32) arg0) {
-        GnkLogSetCallback(GnuDebugConsole_PrintHook);
+        GnkLogSetCallback(PC_CAST(void (*)())GnuDebugConsole_PrintHook);
     }
     arg0->f4 |= 0x20000000;
     return (M2C_UNK) arg0;
@@ -318,7 +354,7 @@ if((void *)gGnuDebugConsole==arg0) {gGnuDebugConsole=0;GnkLogSetCallback(0);}
 GnuDebugConsole_DeleteParts(arg0);
 GnuDebugConsole_Unlock(arg0);
 p=(GnkTaskV *)arg0->f5C;
-if(p) {delete p;arg0->f5C=0;}
+if(p) {SWV_VDELETE(p);arg0->f5C=0;}
 GnkTask_dtor(arg0,0);
 if(arg1>0) GnkTask_Delete(arg0);
 }
@@ -328,11 +364,11 @@ return arg0;
 void GnuDebugConsole_DeleteParts(GnuDebugConsole *arg0) {
 extern s32 gGnuDebugConsoleChannelCount;
 s32 i;
-if(arg0->f34) { delete (GnkTaskV *)arg0->f34; arg0->f34=0; }
-if(arg0->f38) { delete (GnkTaskV *)arg0->f38; arg0->f38=0; }
-if(arg0->f3C) { delete (GnkTaskV *)arg0->f3C; arg0->f3C=0; }
-if(arg0->f4C) { delete (GnkTaskV *)arg0->f4C; arg0->f4C=0; }
-if(arg0->f50) { delete (GnkTaskV *)arg0->f50; arg0->f50=0; }
+if(arg0->f34) { SWV_VDELETE((GnkTaskV *)arg0->f34); arg0->f34=0; }
+if(arg0->f38) { SWV_VDELETE((GnkTaskV *)arg0->f38); arg0->f38=0; }
+if(arg0->f3C) { SWV_VDELETE((GnkTaskV *)arg0->f3C); arg0->f3C=0; }
+if(arg0->f4C) { SWV_VDELETE((GnkTaskV *)arg0->f4C); arg0->f4C=0; }
+if(arg0->f50) { SWV_VDELETE((GnkTaskV *)arg0->f50); arg0->f50=0; }
 if(arg0->f40) {
 for(i=0;i<gGnuDebugConsoleChannelCount;i++) GnkDeleteArray((s32)arg0->f40[i].f0);
 GnkDeleteArray((s32)arg0->f40);
@@ -685,7 +721,11 @@ void GnuDebugConsole_Phase3Pre(GnuDebugConsole *arg0) {
     GnuDebugConsole_Unlock(arg0);
 }
 
+#ifdef TARGET_PC
+void * GnuDebugConsole_Create(s32 arg0) {
+#else
 void GnuDebugConsole_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK GnuDebugConsole_ctor(GnuDebugConsole *, s32);
     GnuDebugConsole *temp_r3;
@@ -694,6 +734,9 @@ void GnuDebugConsole_Create(s32 arg0) {
     if (temp_r3 != 0) {
         GnuDebugConsole_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 void GnuDebugConsole_PrintHook(s32 arg0, s32 arg1) {
@@ -871,7 +914,7 @@ void GnuChunkDecoder_Phase2Pre(GnuChunkDecoder *arg0) {
             rawOffset = chunk->f8;
             rawSize = chunk->f4;
             chunk = (GnuChunkDecoder_f50_2 *)(Swap32_B071C(rawOffset) + (u32)chunk + Swap32_B071C(rawSize));
-            if (magic == IzFourCC(0x454F4643)) {
+            if (magic == IzFourCC(SWV_FOURCC(0x454F4643))) {
                 break;
             }
             if (arg0->f4C >= 0 && (u32) ((u8 *)chunk - (u8 *)arg0->f34) >= (u32)arg0->f4C) {
@@ -919,16 +962,20 @@ void GnuChunkDecoder_Phase2Pre(GnuChunkDecoder *arg0) {
         IzMemCopy(arg0->f54, (s32)arg0->f50, Swap32_B071C(arg0->f50->f8));
         p = (GnuChunkDecoder_f50_2 *)arg0->f54;
         v = GetFlagU16_ABB80(p);
-        swapped = (u16) ((v >> 8) | (v << 8));
+        swapped = (u16) SWV_SWAP16(v, ((v >> 8) | (v << 8)));
         swapped &= ~0x400;
-        p->fC = (swapped >> 8) | (swapped << 8);
+        p->fC = SWV_SWAP16(swapped, (swapped >> 8) | (swapped << 8));
+#ifdef TARGET_PC
+        Obj803EC830 *vObj803EC830; vObj803EC830 = (Obj803EC830 *)arg0->f54;
+#else
         Obj803EC830 *vObj803EC830 = (Obj803EC830 *)arg0->f54;
+#endif
         vObj803EC830->f4 = Swap32_B071C(hdr[0]);
         arg0->f38++;
     case 11:
         obj = arg0->f48;
         if (obj != 0) {
-            delete (GnkTaskV *)obj;
+            SWV_VDELETE((GnkTaskV *)obj);
         }
         obj = (GnuLzDecoder *)GnkNew(0x2038);
         if (obj != 0) {
@@ -1019,7 +1066,7 @@ void GnuChunkDecoder_Release(GnuChunkDecoder *arg0, void *unused1) {
     GnkTaskV *child = (GnkTaskV *)arg0->f48;
 
     if (child != 0) {
-        delete child;
+        SWV_VDELETE(child);
         arg0->f48 = 0;
     }
     if (arg0->f4 & 0x8000) {
@@ -1035,22 +1082,31 @@ s32 GnuChunk_IsCompressed(GnuChunkDecoder_f50_2 *arg0) {
     u16 temp_r3;
 
     temp_r3 = arg0->fC;
-    return ((((s32) temp_r3 >> 8) & ~0xFFFF00) | ((temp_r3 << 8) & 0xFFFF00)) & 0x400;
+    return SWV_SWAP16(temp_r3, ((((s32) temp_r3 >> 8) & ~0xFFFF00) | ((temp_r3 << 8) & 0xFFFF00))) & 0x400;
 }
 
 u32 GnuChunk_GetDecodedSize(GnuChunkDecoder_f50_2 *arg0) {
 s32 GnuChunk_IsCompressed(GnuChunkDecoder_f50_2 *);
 M2C_UNK IzBitReader_Read4Words(s32 *,s32);
-s32 size; u32 b,a; u32 c;
+#ifdef TARGET_PC
+s32 size_buf[4]; /* PC: IzBitReader_Read4Words writes 4 words (the PPC frame had room for them) */
+#define size size_buf[0]
+#else
+s32 size;
+#endif
+u32 b,a; u32 c;
 if(GnuChunk_IsCompressed(arg0)) {
 a=arg0->f8;
-IzBitReader_Read4Words(&size,(s32)arg0+((a>>24)|((a>>8)&0xff00)|((a<<24)|((a<<8)&0xff0000))));
+IzBitReader_Read4Words(&size,(s32)arg0+SWV_SWAP32(a, ((a>>24)|((a>>8)&0xff00)|((a<<24)|((a<<8)&0xff0000)))));
 a=arg0->f8;
-return size+((a>>24)|((a>>8)&0xff00)|((a<<24)|((a<<8)&0xff0000)));
+return size+SWV_SWAP32(a, ((a>>24)|((a>>8)&0xff00)|((a<<24)|((a<<8)&0xff0000))));
 }
 c=arg0->f4; b=arg0->f8;
-return ((b>>24)|((b>>8)&0xff00)|((b<<24)|((b<<8)&0xff0000)))+((c>>24)|((c>>8)&0xff00)|((c<<24)|((c<<8)&0xff0000)));
+return SWV_SWAP32(b, ((b>>24)|((b>>8)&0xff00)|((b<<24)|((b<<8)&0xff0000))))+SWV_SWAP32(c, ((c>>24)|((c>>8)&0xff00)|((c<<24)|((c<<8)&0xff0000))));
 }
+#ifdef TARGET_PC
+#undef size
+#endif
 
 void *GnuChunkDecoder_dtor(GnuChunkDecoder *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);

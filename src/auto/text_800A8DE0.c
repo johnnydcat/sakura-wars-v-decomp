@@ -105,7 +105,11 @@ void CipherValue_Init(void *arg0) {
 void CipherValue_InitKey(T_CipherValue_Init_arg0 *arg0, u16 arg1);
 void CipherValue_InitKey(T_CipherValue_Init_arg0 *arg0, u16 arg1) {
     s32 Cipher_Encode();
+#ifdef TARGET_PC
+    u32 __cvt_fp2unsigned(f64);
+#else
     u32 __cvt_fp2unsigned(f32);
+#endif
     f32 IzFRand(f32);
     extern s32 gCipherKey;
 
@@ -140,9 +144,15 @@ void CipherValue_SetFloat(T_CipherValue_Init_arg0 *arg0, f32 farg0) {
     arg0->f4 = 0xEFE8;
 }
 
+#ifdef TARGET_PC
+void CipherValue_SetRaw(T_CipherValue_SetRaw_arg0 *arg0, s32 arg1) {
+    s32 Cipher_Encode();
+    arg0->f0 = Cipher_Encode(arg0, arg1); /* PC: r3 = arg0, r4 = the caller's raw value, passed through */
+#else
 void CipherValue_SetRaw(T_CipherValue_SetRaw_arg0 *arg0) {
     s32 Cipher_Encode();
     arg0->f0 = Cipher_Encode();
+#endif
     arg0->f4 = 0x59EF;
 }
 
@@ -200,7 +210,11 @@ s32 *CipherValue_Copy(s32 *arg0, s32 *arg1) {
 s32 Cipher_Encode(const void *arg0, s32 arg1);
 s32 Cipher_Encode(const void *arg0, s32 arg1) {
     T_CipherValue_Init_arg0 *self = (T_CipherValue_Init_arg0 *)arg0;
+#ifdef TARGET_PC
+    u32 __cvt_fp2unsigned(f64);
+#else
     u32 __cvt_fp2unsigned(f32);
+#endif
     extern s32 gCipherKey;
     
     u32 temp_r3;
@@ -218,7 +232,11 @@ s32 Cipher_Encode(const void *arg0, s32 arg1) {
 s32 Cipher_Decode(const void *arg0, s32 arg1);
 s32 Cipher_Decode(const void *arg0, s32 arg1) {
     T_CipherValue_Init_arg0 *self = (T_CipherValue_Init_arg0 *)arg0;
+#ifdef TARGET_PC
+    u32 __cvt_fp2unsigned(f64);
+#else
     u32 __cvt_fp2unsigned(f32);
+#endif
     extern s32 gCipherKey;
     
     u32 temp_r3;
@@ -287,8 +305,16 @@ M2C_UNK CipherStore_Setup(T_CipherStore_Setup_arg0 *arg0, s32 * __restrict arg1,
 
 s32 CipherValue_ArrayCtor(s32 arg0);
 s32 CipherValue_ArrayCtor(s32 arg0) {
+#ifdef TARGET_PC
+    void CipherValue_Init(void *arg0);
+#else
     void CipherValue_Init();
+#endif
+#ifdef TARGET_PC
+    CipherValue_Init((void *) arg0);
+#else
     CipherValue_Init();
+#endif
     return arg0;
 }
 
@@ -402,11 +428,23 @@ void *CipherStore_FindId2(T_CipherStore_Setup_arg0 *arg0, s32 arg1) {
     return NULL;
 }
 
+#ifdef TARGET_PC
+s32 CipherStore_GetCount(T_CipherStore_Setup_arg0 *arg0, s32 arg1) {
+#else
 s32 CipherStore_GetCount(void) {
+#endif
+#ifdef TARGET_PC
+    void *CipherStore_FindId2(T_CipherStore_Setup_arg0 *arg0, s32 arg1);
+#else
     void *CipherStore_FindId2();
+#endif
     T_CipherStore_Verify_p *temp_r3;
 
+#ifdef TARGET_PC
+    temp_r3 = PC_CAST(T_CipherStore_Verify_p *) CipherStore_FindId2(arg0, arg1);
+#else
     temp_r3 = CipherStore_FindId2();
+#endif
     if (temp_r3 != NULL) {
         return temp_r3->f4;
     }
@@ -465,9 +503,9 @@ s32 CipherStore_Save(void **arg0, s32 arg1, T_CipherStore_Save_arg2 *arg2, s32 a
     }
     IzMemSet((s32)arg2, 0, size);
     len = size - 0x10;
-    arg2->f0 = 0x47434152;
-    arg2->f8 = 0x10000000;
-    arg2->f4 = ((len >> 24) | ((len >> 8) & 0xFF00)) | ((len << 24) | ((len << 8) & 0xFF0000));
+    arg2->f0 = SWV_FOURCC(0x47434152);
+    arg2->f8 = SWV_FOURCC(0x10000000);
+    arg2->f4 = SWV_SWAP32(len, ((len >> 24) | ((len >> 8) & 0xFF00)) | ((len << 24) | ((len << 8) & 0xFF0000)));
     arg2->fC = 0;
     arg2->fE = 0;
     arg2->f10 = arg1;
@@ -485,7 +523,7 @@ extern struct Pool_lbl_803B8E98 CipherErrorStrings;
 s32 i;
 s32 j;
 T_CipherStore_Verify_p *entry;
-if(!arg1 || arg1->f0!=0x47434152) {
+if(!arg1 || arg1->f0!=SWV_FOURCC(0x47434152)) {
 GnkErrorf(CipherErrorStrings.s6B); return 0;
 }
 entry=CipherStore_FindId(arg0,arg1->f10);
@@ -512,7 +550,7 @@ T_CipherStore_Verify_p *p;
 s32 i;
 u32 *entries;
 u32 sum;
-if(!arg1 || arg1[0]!=0x47434152) { GnkErrorf(CipherErrorStrings.s6B); return 0; }
+if(!arg1 || arg1[0]!=SWV_FOURCC(0x47434152)) { GnkErrorf(CipherErrorStrings.s6B); return 0; }
 p=CipherStore_FindId2(arg0,arg1[4]);
 if(!p || p->f4!=(s32)arg1[5]) { GnkErrorf(CipherErrorStrings.s26,arg1[4]); return 0; }
 entries=arg1+8;

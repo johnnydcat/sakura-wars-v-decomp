@@ -160,15 +160,27 @@ void MrsMosaic_Phase2Pre(MrsMosaic *arg0) {
 void MrsMosaic_Phase3Pre(MrsMosaic *arg0) {
     typedef struct { f32 v[24]; } Quad78D50;
     void *MrsGetUnit(M2C_UNK);
+#ifdef TARGET_PC
+    s32 MrsRender_Render(void *);
+#else
     s32 MrsRender_Render(void);
+#endif
     M2C_UNK GnuEnvChange_ctor(void *, s32, s32, s32, s32);
     M2C_UNK GnuEnvChange_dtor(void *, s32);
     M2C_UNK GnuGetScreenRect(f32 *, s32);
     M2C_UNK HyDrawTexStripProj(void *, s32, s32);
+#ifdef TARGET_PC
+    void *HyEnv_GetMatrix(void *);
+#else
     M2C_UNK HyEnv_GetMatrix(void *);
+#endif
     M2C_UNK HyEnv_SetDrawTexture(void *, s32);
     M2C_UNK HyEnv_CommitAttr(void *);
+#ifdef TARGET_PC
+    void IzMtx_Identity(void *);
+#else
     M2C_UNK IzMtx_Identity(void);
+#endif
     extern const u32 lbl_803B8558[24]; /* 4 vertices {x, y, z, u, v, colour} */
     extern void *gHyCurrentEnv;
     
@@ -190,7 +202,11 @@ void MrsMosaic_Phase3Pre(MrsMosaic *arg0) {
     p->scale = scale;
     u = (p->width * scale) / (f32)p->texWidth;
     v = (p->height * p->scale) / (f32)p->texHeight;
+#ifdef TARGET_PC
+    tex = MrsRender_Render(p); /* PC: r3 = p (MrsGetUnit result) per asm */
+#else
     tex = MrsRender_Render();
+#endif
     if (tex != 0) {
         GnuEnvChange_ctor(obj, arg0->f94, arg0->f98, 1, 1);
         GnuGetScreenRect(col, 0);
@@ -198,8 +214,16 @@ void MrsMosaic_Phase3Pre(MrsMosaic *arg0) {
         HyEnv_SetDrawTexture(gfx, tex);
         HyEnv_CommitAttr(gfx);
         gfx->f120->f4D &= 0xF8;
+#ifdef TARGET_PC
+        IzMtx_Identity(HyEnv_GetMatrix(gHyCurrentEnv)); /* PC: r3 = HyEnv_GetMatrix result per asm */
+#else
         HyEnv_GetMatrix(gHyCurrentEnv);
+#endif
+#ifdef TARGET_PC
+
+#else
         IzMtx_Identity();
+#endif
         quad = *(const Quad78D50 *)lbl_803B8558;
         quad.v[0] = col[0];
         quad.v[1] = col[1];

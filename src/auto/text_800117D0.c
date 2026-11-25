@@ -362,7 +362,13 @@ M2C_UNK GnkPrepareReset() {
     void VIFlush(void);
     void VIWaitForRetrace(void);
     s32 GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
+#ifdef TARGET_PC
+    void PrepareReset__Q44nw4r3snd6detail9AxManagerFv(s32);
+    void WPADControlMotor(s32, u32);
+    void (*AIRegisterDMACallback(void (*)(void)))(void);
+#else
     void PrepareReset__Q44nw4r3snd6detail9AxManagerFv(void);
+#endif
     void WaitForResetReady__Q34nw4r3snd11SoundSystemFv(void);
     void AXQuit(void);
     s32 i;
@@ -371,8 +377,12 @@ M2C_UNK GnkPrepareReset() {
     VISetBlack(1);
     VIFlush();
     VIWaitForRetrace();
+#ifdef TARGET_PC
+    PrepareReset__Q44nw4r3snd6detail9AxManagerFv(GetInstance__Q44nw4r3snd6detail9AxManagerFv());
+#else
     GetInstance__Q44nw4r3snd6detail9AxManagerFv();
     PrepareReset__Q44nw4r3snd6detail9AxManagerFv();
+#endif
     WaitForResetReady__Q34nw4r3snd11SoundSystemFv();
     for (i = 0; i < 4; i++) {
         WPADControlMotor(i, 0);

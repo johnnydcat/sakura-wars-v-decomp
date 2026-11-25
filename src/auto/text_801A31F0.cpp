@@ -165,14 +165,27 @@ M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
 
 static inline void V4_CopyFloats(struct V4 *d, const struct V4 *s) { f32 x,y,z,w; x=s->x;y=s->y;z=s->z;w=s->w;d->x=x;d->y=y;d->z=z;d->w=w; }
 
+#ifdef TARGET_PC
+static inline V4Words V4_Sub(const struct V4 *a, const void *b) { V4Words pc_r; ((void (*)(void *, const void *, const void *))IzVec_Sub)(&pc_r, (const void *)(a), (const void *)(b)); return pc_r; } /* PC: struct return of a void out-pointer function (PPC: hidden r3); i386 sret would not match */
+#else
 static inline V4Words V4_Sub(const struct V4 *a, const void *b) { return ((V4Words (*)(const void *, const void *))IzVec_Sub)(a, b); }
+#endif
 
 M2C_UNK SlgCollision_RemoveObject(struct T_lbl_8056FFBC_f60 *, u8 *, s32);
+#ifdef TARGET_PC
+s32 SlgUnit_LoadState(void *, void *);
+#else
 s32 SlgUnit_LoadState();
+#endif
 
 static inline void Actor_fn_801B3A84(SlgMassUnit *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+    SlgUnit_DeleteAbk(arg0, arg1);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     SlgUnit_DeleteAbk((s32) arg0, arg1);
+#endif
 }
 
 Ret801C8D28 SlgUnit_UpdateTransform(void *);
@@ -316,10 +329,25 @@ struct Actor801A3494 : Actor801A3E10 {
     void **mItems;
     u32 mCount;
     Actor801A3494(s32 arg1, s32 arg2, s32 arg3, const Param801A3494 & arg4);
+#ifdef TARGET_PC
+    void v00() { return SWV_VFN(swv_vt_ActorA801A3E10, 0x8, void (*)(void *))((void *)this); }
+#else
     virtual void v00();
+#endif
 };
+#ifdef TARGET_PC
+extern void *swv_SlgMassUnit_vtbl[] SWV_CSYM("SlgMassUnit_vtbl");
+/* ldscript.tpl: SlgMassUnit_ctor = the C++ constructor (an mwcc constructor returns this) */
+extern "C" void *SlgMassUnit_ctor(void *p, s32 arg1, s32 arg2, s32 arg3, const Param801A3494 *arg4) {
+    return SWV_PLACE(p) Actor801A3494(arg1, arg2, arg3, *arg4);
+}
+#endif
 Actor801A3494::Actor801A3494(s32 arg1, s32 arg2, s32 arg3, const Param801A3494 & arg4)
     : Actor801A3E10(arg1, arg2, arg3, (void *)&arg4)  {
+#ifdef TARGET_PC
+    swv_vt_ActorA801A3E10 = swv_SlgMassUnit_vtbl;               /* __vt__13Actor801A3494 = SlgMassUnit_vtbl */
+    swv_vt_ActorB801A3E10 = (u8 *)swv_SlgMassUnit_vtbl + 0x38;
+#endif
     u32 i;
     void *obj;
     SlgMassUnit *self = (SlgMassUnit *)this;
@@ -540,7 +568,11 @@ s32 SlgMassUnit_LoadState(SlgMassUnit *arg0, u8 *arg1) {
     S801A33A8 *temp_r27;
     u8 temp_r3_2;
 
+#ifdef TARGET_PC
+    temp_r3 = SlgUnit_LoadState(arg0, arg1);
+#else
     temp_r3 = SlgUnit_LoadState();
+#endif
     var_r29 = arg1 + temp_r3;
     for (i = 0; i < arg0->f4D0; i++, var_r29++) {
         temp_r27 = arg0->f4CC[i];

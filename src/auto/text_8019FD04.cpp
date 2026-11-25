@@ -270,7 +270,7 @@ if(p) { p->m800074F8(); arg0->f64=0; }
 p=(Obj80406E20V*)arg0->f68;
 if(p) { p->m800074F8(); arg0->f68=0; }
 owned=(GnkTaskV*)arg0->f78;
-if(owned) { delete owned; arg0->f78=0; }
+if(owned) { SWV_VDELETE(owned); arg0->f78=0; }
 lbl_8044AE00[0]=0;
 SlgMem_Release();
 }
@@ -279,7 +279,11 @@ void SlgRoot_Phase1Pre(SlgRoot *arg0) {
     M2C_UNK GnkEnvSelect(M2C_UNK);
     M2C_UNK GnkEnvPush();
     void *MrsGetUnit(M2C_UNK);
+#ifdef TARGET_PC
+    s32 fn_802065C0(void *);
+#else
     s32 fn_802065C0();
+#endif
     M2C_UNK HyDbgPrint_SetSize(M2C_UNK);
     M2C_UNK HyDbgPrint_Push();
     T_fn_801A0048_temp_r31 *temp_r31;
@@ -291,7 +295,11 @@ void SlgRoot_Phase1Pre(SlgRoot *arg0) {
     HyDbgPrint_SetSize(0xC);
     temp_r31 = (T_fn_801A0048_temp_r31 *)MrsGetUnit(0x1003);
     temp_r3 = MrsGetUnit(0x1000);
+#ifdef TARGET_PC
+    if (((temp_r31 != NULL) && (temp_r31->f4 & 0x1000)) || ((temp_r3 != NULL) && (fn_802065C0(temp_r3) != 0))) { /* PC: r3 = MrsGetUnit(0x1000) result per asm */
+#else
     if (((temp_r31 != NULL) && (temp_r31->f4 & 0x1000)) || ((temp_r3 != NULL) && (fn_802065C0() != 0))) {
+#endif
         arg0->f18 = (s32) (((s32)arg0->f18) | 0xF00000);
         return;
     }

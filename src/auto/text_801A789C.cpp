@@ -375,6 +375,36 @@ s32 fn_801C0B18(const void *);
 
 struct PartnerVt {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_PartnerVt; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_PartnerVt, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_PartnerVt, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_PartnerVt, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_PartnerVt, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_PartnerVt, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_PartnerVt, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_PartnerVt, 0x20, void (*)(void *))((void *)this); }
+    void v07() { return SWV_VFN(swv_vt_PartnerVt, 0x24, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_PartnerVt, 0x28, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_PartnerVt, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_PartnerVt, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_PartnerVt, 0x34, void (*)(void *))((void *)this); }
+    void v12() { return SWV_VFN(swv_vt_PartnerVt, 0x38, void (*)(void *))((void *)this); }
+    void v13() { return SWV_VFN(swv_vt_PartnerVt, 0x3C, void (*)(void *))((void *)this); }
+    void v14() { return SWV_VFN(swv_vt_PartnerVt, 0x40, void (*)(void *))((void *)this); }
+    void v15() { return SWV_VFN(swv_vt_PartnerVt, 0x44, void (*)(void *))((void *)this); }
+    void v16() { return SWV_VFN(swv_vt_PartnerVt, 0x48, void (*)(void *))((void *)this); }
+    void v17() { return SWV_VFN(swv_vt_PartnerVt, 0x4C, void (*)(void *))((void *)this); }
+    void v18() { return SWV_VFN(swv_vt_PartnerVt, 0x50, void (*)(void *))((void *)this); }
+    void v19() { return SWV_VFN(swv_vt_PartnerVt, 0x54, void (*)(void *))((void *)this); }
+    void v20() { return SWV_VFN(swv_vt_PartnerVt, 0x58, void (*)(void *))((void *)this); }
+    void v21() { return SWV_VFN(swv_vt_PartnerVt, 0x5C, void (*)(void *))((void *)this); }
+    void v22() { return SWV_VFN(swv_vt_PartnerVt, 0x60, void (*)(void *))((void *)this); }
+    void v23() { return SWV_VFN(swv_vt_PartnerVt, 0x64, void (*)(void *))((void *)this); }
+    void v24() { return SWV_VFN(swv_vt_PartnerVt, 0x68, void (*)(void *))((void *)this); }
+    void v25() { return SWV_VFN(swv_vt_PartnerVt, 0x6C, void (*)(void *))((void *)this); }
+    s32 CanPair(void *a0, s32 a1, s32 a2) { return SWV_VFN(swv_vt_PartnerVt, 0x70, s32 (*)(void *, void *, s32, s32))((void *)this, a0, a1, a2); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
@@ -382,6 +412,7 @@ struct PartnerVt {
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual s32 CanPair(void *other, s32 a, s32 b);
+#endif
 };
 static inline s32 Actor_CanPair(PartnerVt *p, T_lbl_8056FFBC_f68 *other) { return p->CanPair(other, 0, 0); } 
 
@@ -389,6 +420,45 @@ void *SlgUnits_FindByCharId(void *, s32, s32);
 
 struct Vt10Actor {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_Vt10Actor; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_Vt10Actor, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_Vt10Actor, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_Vt10Actor, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_Vt10Actor, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_Vt10Actor, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_Vt10Actor, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_Vt10Actor, 0x20, void (*)(void *))((void *)this); }
+    void v07() { return SWV_VFN(swv_vt_Vt10Actor, 0x24, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_Vt10Actor, 0x28, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_Vt10Actor, 0x2C, void (*)(void *))((void *)this); }
+    void v0A() { return SWV_VFN(swv_vt_Vt10Actor, 0x30, void (*)(void *))((void *)this); }
+    void v0B() { return SWV_VFN(swv_vt_Vt10Actor, 0x34, void (*)(void *))((void *)this); }
+    void v0C() { return SWV_VFN(swv_vt_Vt10Actor, 0x38, void (*)(void *))((void *)this); }
+    void v0D() { return SWV_VFN(swv_vt_Vt10Actor, 0x3C, void (*)(void *))((void *)this); }
+    void v0E() { return SWV_VFN(swv_vt_Vt10Actor, 0x40, void (*)(void *))((void *)this); }
+    void v0F() { return SWV_VFN(swv_vt_Vt10Actor, 0x44, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_Vt10Actor, 0x48, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_Vt10Actor, 0x4C, void (*)(void *))((void *)this); }
+    void v12() { return SWV_VFN(swv_vt_Vt10Actor, 0x50, void (*)(void *))((void *)this); }
+    void v13() { return SWV_VFN(swv_vt_Vt10Actor, 0x54, void (*)(void *))((void *)this); }
+    void v14() { return SWV_VFN(swv_vt_Vt10Actor, 0x58, void (*)(void *))((void *)this); }
+    void v15() { return SWV_VFN(swv_vt_Vt10Actor, 0x5C, void (*)(void *))((void *)this); }
+    void v16() { return SWV_VFN(swv_vt_Vt10Actor, 0x60, void (*)(void *))((void *)this); }
+    void v17() { return SWV_VFN(swv_vt_Vt10Actor, 0x64, void (*)(void *))((void *)this); }
+    void v18() { return SWV_VFN(swv_vt_Vt10Actor, 0x68, void (*)(void *))((void *)this); }
+    void v19() { return SWV_VFN(swv_vt_Vt10Actor, 0x6C, void (*)(void *))((void *)this); }
+    void v1A() { return SWV_VFN(swv_vt_Vt10Actor, 0x70, void (*)(void *))((void *)this); }
+    void v1B() { return SWV_VFN(swv_vt_Vt10Actor, 0x74, void (*)(void *))((void *)this); }
+    void v1C() { return SWV_VFN(swv_vt_Vt10Actor, 0x78, void (*)(void *))((void *)this); }
+    void v1D() { return SWV_VFN(swv_vt_Vt10Actor, 0x7C, void (*)(void *))((void *)this); }
+    s32 v1E(s32 a0, s32 a1) { return SWV_VFN(swv_vt_Vt10Actor, 0x80, s32 (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v1F() { return SWV_VFN(swv_vt_Vt10Actor, 0x84, void (*)(void *))((void *)this); }
+    s32 v20(s32 a0, s32 a1) { return SWV_VFN(swv_vt_Vt10Actor, 0x88, s32 (*)(void *, s32, s32))((void *)this, a0, a1); }
+    s32 v21(s32 a0, s32 a1, s32 a2) { return SWV_VFN(swv_vt_Vt10Actor, 0x8C, s32 (*)(void *, s32, s32, s32))((void *)this, a0, a1, a2); }
+    void v22() { return SWV_VFN(swv_vt_Vt10Actor, 0x90, void (*)(void *))((void *)this); }
+    s32 v23(s32 a0, s32 a1) { return SWV_VFN(swv_vt_Vt10Actor, 0x94, s32 (*)(void *, s32, s32))((void *)this, a0, a1); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
@@ -403,6 +473,7 @@ struct Vt10Actor {
     virtual s32 v21(s32 arg0, s32 arg1, s32 arg2);
     virtual void v22();
     virtual s32 v23(s32 arg0, s32 arg1);
+#endif
 };
 
 #include "cls/Variant.h"

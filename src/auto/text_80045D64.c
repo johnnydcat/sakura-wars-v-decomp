@@ -34,7 +34,11 @@ extern void *AbkAction29_vtbl[16];
 
 typedef void Ret803A0F2C;
 
+#ifdef TARGET_PC
+s32 IzFtoU(f64); /* PC: f1 -> r3 */
+#else
 s32 IzFtoU();
+#endif
 
 s32 IzFtoI(f32);
 
@@ -42,7 +46,7 @@ extern s32 gAbkWorkHeap;
 
 static inline void SetInt3_80044D10(s32 *p,s32 x,s32 y,s32 z) { p[0]=x; p[1]=y; p[2]=z; }
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -68,7 +72,11 @@ f32 IzFRand(f32);
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -100,10 +108,14 @@ M2C_UNK AbkAction29_ctor(AbkAction29 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
 
     u32 raw;
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3);
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4 = AbkAction29_vtbl;
     raw = **(u32 **)arg0->f2C;
-    if (((raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
+    if (SWV_SWAP32(raw, ((raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) == 0) {
         arg0->f0 |= 0x40000000;
         return (M2C_UNK) arg0;
     }
@@ -118,7 +130,11 @@ M2C_UNK AbkAction29_ctor(AbkAction29 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
 
 void *AbkAction29_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -129,7 +145,11 @@ void *AbkAction29_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction29_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction29_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction29_ctor(AbkAction29 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -137,6 +157,9 @@ void AbkAction29_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction29_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction29_GetType(void) {
@@ -145,7 +168,11 @@ s32 AbkAction29_GetType(void) {
 
 void AbkAction29_CalcEnter(AbkAction29 *arg0) {
     f32 AbkAction_GetTime(void *, u32);
+#ifdef TARGET_PC
+    f64 fmod(f64, f64);
+#else
     f64 atan2(f32, f32);
+#endif
     
     T_T_Obj803E60B8_2C_0 *p;
     T_Obj803E60B8_2C *q;
@@ -161,16 +188,16 @@ void AbkAction29_CalcEnter(AbkAction29 *arg0) {
     q = arg0->f2C;
     raw = q->f8;
     p = q->f0;
-    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    count = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     arg0->f70 = AbkAction_GetTime(arg0, count);
     sum = 0.0f;
     ok = 1;
     raw = p->f0;
-    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    count = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     for (i = 0; i < count; i++) {
         obj = ((T_80045D64_3 *)((void **) p->f4)[i])->f4;
         u0 = obj->f30;
-        if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) {
+        if (SWV_SWAP32(u0, (((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF))) == 0) {
             ok = 0;
             break;
         }
@@ -180,14 +207,22 @@ void AbkAction29_CalcEnter(AbkAction29 *arg0) {
     }
     if (ok != 0) {
         if (!(arg0->f70 <= sum)) {
+#ifdef TARGET_PC
+            v0 = fmod(arg0->f70, sum);
+#else
             v0 = atan2(arg0->f70, sum);
+#endif
             arg0->f70 = v0 + sum;
         }
     }
     arg0->f0 |= 0x10000000;
 }
 
+#ifdef TARGET_PC
+void AbkAction29_CalcUpdate(AbkAction29 *arg0, s32 swv_r4, f32 farg0) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction29_CalcUpdate(AbkAction29 *arg0,f32 farg0) {
+#endif
 s32 AbkAction29_LoadKey(AbkAction29 *,s32);
 Ret803A0F2C IzVec3i_Lerp(void *,void *,void *);
 
@@ -256,7 +291,11 @@ void AbkAction29_CalcPost(AbkAction29 *arg0, s32 arg1) {
 
 s32 AbkAction29_LoadKey(AbkAction29 *arg0, s32 arg1);
 s32 AbkAction29_LoadKey(AbkAction29 *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 IzFtoU(f64); f32 AbkAction_GetLocalTime(void *); /* PC: real prototypes */
+#else
     s32 IzFtoU();
+#endif
     f32 AbkAction29_RandRange(AbkAction29 *, s32, f32, f32);
     T_fn_80046294_root *root;
     T_Obj803E60B8_28 *obj;
@@ -277,15 +316,27 @@ s32 AbkAction29_LoadKey(AbkAction29 *arg0, s32 arg1) {
     case 0:
         obj = arg0->f28;
         base = obj->f56;
+#ifdef TARGET_PC
+        /* PC: f1 = AbkAction_GetLocalTime() result, see next line */
+#else
         AbkAction_GetLocalTime(arg0);
+#endif
+#ifdef TARGET_PC
+        result = IzFtoU(AbkAction_GetLocalTime(arg0));
+#else
         result = IzFtoU();
+#endif
         off = result + base;
         break;
     case 1:
         other = arg0->f24;
         obj = arg0->f28;
         base = obj->f56;
+#ifdef TARGET_PC
+        result = IzFtoU(other->f30) /* PC: f1 = other->f30 per asm */;
+#else
         result = IzFtoU(obj, other, other->f30);
+#endif
         off = result + base;
         break;
     }
@@ -329,7 +380,7 @@ f32 AbkAction29_RandRange(AbkAction29 *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
     obj = arg0->f2C;
     raw = obj->f4;
-    type = ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    type = SWV_SWAP32(raw, ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     diff = farg1 - farg0;
     switch (type) {
     case 0:

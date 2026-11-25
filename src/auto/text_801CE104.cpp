@@ -106,9 +106,17 @@ extern s32 gHyCurrentEnv;
 M2C_UNK GnkDelete(void *);
 
 static void fn_80197728(S_fn_80197728_801CE104 *arg0) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *, s32);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+#endif
     arg0->f60 = 1;
+#ifdef TARGET_PC
+    SlgUnit_DeleteAbk((void *) arg0->f4C, 0x2A94);
+#else
     SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
+#endif
 }
 
 extern const char SlgSoundStrings[];
@@ -453,7 +461,11 @@ area+=AdvCameraCollision_CalcOverlapArea(arg0,rect,arg2+(i+1)*4,arg3-i-1,inverse
 return area;
 }
 
+#ifdef TARGET_PC
+s32 GnuChunkDecoder_GetSize(void *);
+#else
 s32 GnuChunkDecoder_GetSize(void);
+#endif
 s32 GnkMainHeapAlloc(s32, s32);
 s32 GnuChunkDecoder_GetBuffer(void *);
 
@@ -474,7 +486,11 @@ void AdvCameraCollision_Phase2Pre(AdvCameraCollision *arg0) {
         if (self->f4 & 0x80000000) {
             return;
         }
+#ifdef TARGET_PC
+        size = GnuChunkDecoder_GetSize(self); /* PC: r3 = arg0->f4C */
+#else
         size = GnuChunkDecoder_GetSize();
+#endif
         arg0->f38 = GnkMainHeapAlloc(size, 0);
         IzMemCopy(arg0->f38, GnuChunkDecoder_GetBuffer(arg0->f4C), size);
         IzHslNode_Init(sp8);

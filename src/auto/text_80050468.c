@@ -7,7 +7,7 @@ extern void *AbkAction603_vtbl[16];
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -28,7 +28,11 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 s32 IzHeap_Alloc(s32, s32, s32);
 
@@ -64,7 +68,11 @@ void *AbkAction603_ctor(AbkAction603 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
 
     s32 count;
     s32 i;
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: PPC passed r4..r6 through */
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4 = AbkAction603_vtbl;
     count = ABDA_SWAP32(**(u32 **)arg0->f2C);
     arg0->f38 = 0.0f;
@@ -86,7 +94,11 @@ void *AbkAction603_ctor(AbkAction603 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
 
 void *AbkAction603_dtor(AbkAction603 *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         arg0->f4 = AbkAction603_vtbl;
@@ -101,7 +113,11 @@ void *AbkAction603_dtor(AbkAction603 *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction603_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction603_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction603_ctor(AbkAction603 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -109,6 +125,9 @@ void AbkAction603_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction603_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction603_GetType(void) {

@@ -79,13 +79,13 @@ typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
 typedef struct Unk8003EB0C { Vec4_8003EB0C pos, vel, acc; f32 unk30, unk34; u8 pad38[0x18]; s32 unk50; } Unk8003EB0C;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-static inline void DeleteObj10(GnkTaskV *p) { delete p; } 
+static inline void DeleteObj10(GnkTaskV *p) { SWV_VDELETE(p); } 
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
@@ -275,7 +275,11 @@ M2C_UNK AbkAction103_FreeWork(AbkAction103 *arg0, void *unused1) {
     }
 }
 
+#ifdef TARGET_PC
+void * AbkAction103_Create(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction103_Create(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction103_ctor(AbkAction103 *, M2C_UNK, M2C_UNK, M2C_UNK);
     AbkAction103 *ptr;
 
@@ -283,6 +287,9 @@ void AbkAction103_Create(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction103_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction103_GetType(void) {
@@ -468,9 +475,17 @@ done:
 }
 #pragma opt_common_subs reset
 
+#ifdef TARGET_PC
+void AbkAction103_CalcExit(AbkAction103 *arg0, void *arg1) { /* PC: b AbkAction103_FreeWork passes r3/r4 */
+#else
 void AbkAction103_CalcExit(void) {
+#endif
     M2C_UNK AbkAction103_FreeWork(AbkAction103 *arg0, void *unused1);
+#ifdef TARGET_PC
+    AbkAction103_FreeWork(arg0, arg1);
+#else
     ((M2C_UNK (*)(void))AbkAction103_FreeWork)();
+#endif
 }
 
 void AbkAction103_DrawUpdate(AbkAction103 *arg0, void *arg1) {
@@ -822,14 +837,18 @@ void fn_8003E8BC(AbkAction103 *arg0, Obj803E5C58_f9C *arg1, f32 *arg2, f32 *arg3
 }
 
 void fn_8003EB0C(AbkAction103 *arg0, Unk8003EB0C *arg1, f32 dt) {
+#ifdef TARGET_PC
+void fn_8003EFA8(AbkAction103 *, Obj803E5C58_f9C *, f32); void IzVec_Scale(void *, void *, f32); M2C_UNK IzVec_Add(void *, void *, void *);
+#else
 void fn_8003EFA8(AbkAction103 *, Obj803E5C58_f9C *, f32); void IzVec_Scale(void *, void *, f32); M2C_UNK IzVec_Add();
+#endif
 Vec4_8003EB0C a; Vec4_8003EB0C b; f32 x; u32 raw;
 fn_8003EFA8(arg0, (Obj803E5C58_f9C *)arg1, dt);
 if (arg1->unk50 == 0) {
 arg1->unk34 += dt;
 x = arg1->unk30 += dt;
 raw = arg0->f2C->f44;
-if ((s32)(((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000))) == 1 && x >= arg0->f5C) {
+if ((s32)SWV_SWAP32(raw, (((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)))) == 1 && x >= arg0->f5C) {
 arg1->unk30 = x - arg0->f5C;
 } else {
 arg1->unk30 = arg0->f5C;
@@ -952,7 +971,11 @@ s32 fn_8003F26C(AbkAction103 *arg0, f32 *arg1) {
     void IzVec_Normalize(s32, s32);
     s32 IzFtoI(f32);
     f32 IzFAbs(f32);
+#ifdef TARGET_PC
+    f64 acos(f64);
+#else
     f64 acos(f32);
+#endif
     void fn_802930B4(const char *, s32, const char *, ...);
     
     extern const char lbl_803E5C48[];

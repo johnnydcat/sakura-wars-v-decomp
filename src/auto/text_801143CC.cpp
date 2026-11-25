@@ -133,7 +133,11 @@ void SlgUnit_BroadcastMessageThunk(s32 arg0);
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
 M2C_UNK fn_801C1B48(void *a, u8 *b);
 void IzMtx_CopyRotY(void *a, void *b, s32 c);
@@ -144,16 +148,32 @@ extern const s32 lbl_803BCA40[];
 M2C_UNK SlgThinkBase_ctor(void *, s32, s32, s32);
 M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
 
+#ifdef TARGET_PC
+s32 SlgUnits_FindByCharId(void *, s32, s32);
+#else
 s32 SlgUnits_FindByCharId(s32, s32, s32);
+#endif
 
+#ifdef TARGET_PC
+void *SlgUnitUkikumo_ctor(SlgUnitUkikumo *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: r4-r7 passed through to SlgUnit_ctor */
+#else
 void *SlgUnitUkikumo_ctor(SlgUnitUkikumo *arg0) {
+#endif
     Vfn_801147B0_arg0 *self = (Vfn_801147B0_arg0 *)arg0;
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *);
+#endif
     M2C_UNK fn_801C1B48(void *, u8 *);
     M2C_UNK fn_801B2D98(s32, s32, s32);
     M2C_UNK HyObject_SetNodeFlag(s32, s32, s32);
     s32 IzIRand(s32);
+#ifdef TARGET_PC
+    s32 HyObject_SetNodeOverride(void *, s32, s32, s32);
+#else
     s32 HyObject_SetNodeOverride(s32, s32, s32, s32);
+#endif
     M2C_UNK IzMtx_Identity(void *);
     void IzMtx_CopyRotY(void *, void *, s32);
     M2C_UNK SlgUnitUkikumo_SnapYawToOctant(SlgUnitUkikumo *);
@@ -162,7 +182,11 @@ void *SlgUnitUkikumo_ctor(SlgUnitUkikumo *arg0) {
     extern s32 lbl_8056FF6C;
     s32 temp_r31;
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitUkikumo_vtbl);
     arg0->f34 = &SlgUnitUkikumo_vtbl[14];
     arg0->f4D0 = -1;
@@ -182,7 +206,7 @@ void *SlgUnitUkikumo_ctor(SlgUnitUkikumo *arg0) {
     HyObject_SetNodeFlag(arg0->f1A8, 0x5B, 1);
     HyObject_SetNodeFlag(arg0->f1A8, 0x5E, 1);
     arg0->f4CC = IzIRand(8) << 0xD;
-    temp_r31 = HyObject_SetNodeOverride(arg0->f1A8, 0x48, 0, 0);
+    temp_r31 = HyObject_SetNodeOverride(PC_CAST(void *) arg0->f1A8, 0x48, 0, 0);
     IzMtx_Identity((void *) temp_r31);
     IzMtx_CopyRotY((void *) temp_r31, (void *) temp_r31, arg0->f4CC);
     SlgUnitUkikumo_SnapYawToOctant(arg0);
@@ -375,7 +399,11 @@ case 7: IzMtx_CopyRotY(arg0->f184,arg0->f184,40960); break;
 arg0->fA4|=0x2000000;
 arg0->fB0|=0x40;
 }
+#ifdef TARGET_PC
+return (M2C_UNK)(fn_801CAC58(arg0)); /* PC: the PPC returned its r3 */
+#else
 fn_801CAC58(arg0);
+#endif
 }
 
 void SlgUnitUkikumoStateDestroy_Phase2Pre(SlgUnitUkikumoStateDestroy *arg0);
@@ -388,7 +416,11 @@ M2C_UNK SlgUnitUkikumo_dtor(struct SlgUnitUkikumoThinker *arg0, s32 arg1);
 M2C_UNK SlgUnitUkikumoStateDestroy_dtor(struct SlgUnitUkikumoThinker *arg0, s32 arg1);
 M2C_UNK SlgUnitUkikumoThinker_dtor(s32 arg0, s32 arg1);
 void SlgUnitUkikumo_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitUkikumoStateDestroy_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitUkikumoStateDestroy_dtorThunk(s32 arg0);
+#endif
 void SlgThinkUkikumoCustom1_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitUkikumoThinker_dtorThunk(s32 arg0, s32 arg1);
 
@@ -456,9 +488,17 @@ void *SlgUnitUkikumo_vtbl[0x39] = { (void *)0x00000000, (void *)0x00000000, (voi
 #pragma global_optimizer reset
 
 void *SlgUnitUkikumoStateDestroy_ctor(SlgUnitUkikumoStateDestroy *arg0, SlgUnitUkikumo *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDestroy_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor(void *);
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, unused1, unused2, unused3, unused4); /* PC: r3-r7 passed through per asm */
+#else
     SlgUnitStateDestroy_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitUkikumoStateDestroy_vtbl);
     arg0->f34.f0 = &SlgUnitUkikumoStateDestroy_vtbl[14];
     arg0->f74 = 0;
@@ -664,7 +704,11 @@ void SlgThinkUkikumoCustom1_Phase2(SlgThinkUkikumoCustom1 *arg0) {
   if(abk==0) return;
   SlgUnit_SetMotion(arg0->f2C,name);
   SlgUnit_DeleteAbk((s32)arg0->f2C,0x2B5C);
+#ifdef TARGET_PC
+  SlgUnit *vObj80406E20; vObj80406E20 = (SlgUnit *)arg0->f2C;
+#else
   SlgUnit *vObj80406E20 = (SlgUnit *)arg0->f2C;
+#endif
   SlgUnitAbk_AttachToUnit(abk,vObj80406E20->f90,-1);
   arg0->f38=0;
   obj1=(SlgFreeCursorUnit *)arg0->f2C;
@@ -715,12 +759,20 @@ void SlgThinkUkikumoCustom1_RandomYaw(SlgThinkUkikumoCustom1 *arg0) {
 }
 
 s32 SlgUnitUkikumoThinker_GetThinkCost(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s16 SlgThinkCtrl_GetThinkCost(s32, s32);
+#else
     M2C_UNK SlgThinkCtrl_GetThinkCost();
+#endif
 
     if (arg1 == 0xA) {
         return 1;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_GetThinkCost(arg0, arg1); /* PC: r3-r4 passed through (tail call) per asm */
+#else
     return SlgThinkCtrl_GetThinkCost();
+#endif
 }
 
 s32 SlgUnitUkikumoThinker_IsThinkEnabled(s32 arg0, s32 arg1) {
@@ -810,9 +862,17 @@ void SlgUnitUkikumo_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitUkikumo_dtor((SlgUnitUkikumoThinker *)((void *)(arg0 - 0x34)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitUkikumoStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitUkikumoStateDestroy_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitUkikumoStateDestroy_dtor(struct SlgUnitUkikumoThinker *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitUkikumoStateDestroy_dtor)(arg0 - 0x34, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitUkikumoStateDestroy_dtor)(arg0 - 0x34);
+#endif
 }
 
 void SlgThinkUkikumoCustom1_dtorThunk(s32 arg0, s32 arg1) {
@@ -825,7 +885,11 @@ void SlgUnitUkikumoThinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitUkikumoThinker_dtor(arg0 - 0x34, arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitUkikumo4006_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitUkikumo4006_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitUkikumo4006_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -834,6 +898,9 @@ void SlgUnitUkikumo4006_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitUkikumo4006_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitUkikumo4006_ctor(void *arg0);

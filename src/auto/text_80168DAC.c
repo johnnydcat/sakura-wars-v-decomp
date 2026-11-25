@@ -486,7 +486,11 @@ struct Owner80168DAC : Base801CD6E4 {
     s32 unkB7C;
     s32 unkB80;
     Owner80168DAC();
+#ifdef TARGET_PC
+    void v00() { return SWV_VFN(swv_vt_Base801CD6E4, 0x8, void (*)(void *))((void *)this); }
+#else
     virtual void v00();
+#endif
 };
 /* the base fields the derived constructor clears (Base801CD6E4 keeps them as padding) */
 struct Base801CD6E4Fields {
@@ -502,8 +506,16 @@ struct Base801CD6E4Fields {
     s32 f214;
     s32 f218;
 };
+#ifdef TARGET_PC
+extern void *swv_SlgGameInfo_vtbl[] SWV_CSYM("SlgGameInfo_vtbl");
+/* ldscript.tpl: SlgGameInfo_ctor = __ct__13Owner80168DACFv (an mwcc constructor returns this) */
+extern "C" void *SlgGameInfo_ctor(void *p) { return SWV_PLACE(p) Owner80168DAC(); }
+#endif
 /* SlgGameInfo_ctor (ldscript.tpl alias) */
 Owner80168DAC::Owner80168DAC() {
+#ifdef TARGET_PC
+    swv_vt_Base801CD6E4 = swv_SlgGameInfo_vtbl; /* __vt__13Owner80168DAC = SlgGameInfo_vtbl */
+#endif
     Base801CD6E4Fields *base = (Base801CD6E4Fields *)this;
     base->f1C = 0;
     base->f20 = 0;
@@ -522,12 +534,20 @@ Owner80168DAC::Owner80168DAC() {
 void *SlgGameInfo_dtor(SlgGameInfo *arg0, s32 arg1) {
     M2C_UNK SlgHsl_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
+#ifdef TARGET_PC
+    void SlgGameInfo_Release(SlgGameInfo *);
+#else
     void SlgGameInfo_Release();
+#endif
     extern void *SlgGameInfo_vtbl[];
 
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)SlgGameInfo_vtbl);
+#ifdef TARGET_PC
+        SlgGameInfo_Release(arg0); /* PC: the callee takes only arg0 */
+#else
         SlgGameInfo_Release(arg0, ((M2C_UNK *)SlgGameInfo_vtbl));
+#endif
         SlgHsl_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -537,7 +557,11 @@ void *SlgGameInfo_dtor(SlgGameInfo *arg0, s32 arg1) {
 }
 
 s32 SlgGameInfo_Create(s32 arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    s32 SlgGameInfo_Load(void *, void *, void *);
+#else
     s32 SlgGameInfo_Load();
+#endif
     M2C_UNK IzHslNode_Init(void *);
     M2C_UNK IzHsl_Setup(void *, s32);
     s32 IzHsl_GetRoot(void *, s32);
@@ -550,12 +574,20 @@ s32 SlgGameInfo_Create(s32 arg0, s32 arg1, s32 arg2) {
     IzHsl_Setup(sp10, arg1);
     if (IzHsl_GetRoot(sp10, arg1) != 0) {
         if (arg2 == 0) {
+#ifdef TARGET_PC
+            if (SlgGameInfo_Load((void *) arg0, sp10, NULL) != 0) {
+#else
             if (SlgGameInfo_Load(arg0, sp10, NULL) != 0) {
+#endif
                 return 1;
             }
         } else {
             IzHsl_Setup(sp8, arg2);
+#ifdef TARGET_PC
+            if (IzHsl_GetRoot(sp8, arg2) != 0 && SlgGameInfo_Load((void *) arg0, sp10, sp8) != 0) {
+#else
             if (IzHsl_GetRoot(sp8, arg2) != 0 && SlgGameInfo_Load(arg0, sp10, sp8) != 0) {
+#endif
                 return 1;
             }
         }
@@ -625,7 +657,7 @@ T_fn_801691DC_ret *fn_801691DC(RecordTables *arg0, s32 arg1) {
     else if (v.type == 1) value = (s32) v.value.f;
     else value = 0;
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(T801692F4_obj *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -653,7 +685,7 @@ T_fn_801692F4_ret *fn_801692F4(RecordTables *arg0) {
     else if (v.type == 1) value = (s32) v.value.f;
     else value = 0;
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(T801692F4_obj *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -666,7 +698,7 @@ T_fn_801692F4_ret *fn_801692F4(RecordTables *arg0) {
         else if (v2.type == 1) value = (s32) v2.value.f;
         else value = 0;
         if (&v2.obj != NULL) {
-            obj = v2.obj;
+            obj = PC_CAST(T801692F4_obj *) v2.obj;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -697,7 +729,7 @@ s32 fn_80169420(RecordTables *arg0, s32 arg1) {
         result = 0;
     }
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(T801692F4_obj *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -736,7 +768,7 @@ s32 fn_8016951C(RecordTables *arg0, s32 arg1) {
         result = 0;
     }
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(T801692F4_obj *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -775,7 +807,7 @@ s32 fn_80169618(RecordTables *arg0, s32 arg1) {
         result = 0;
     }
     if (&v.obj != NULL) {
-        obj = v.obj;
+        obj = PC_CAST(T801692F4_obj *) v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -911,7 +943,7 @@ s32 fn_80169A2C(S80169C08 *arg0, s32 arg1, s32 arg2) {
             value = 0;
         }
         if (&v.obj != NULL) {
-            obj = v.obj;
+            obj = PC_CAST(T801692F4_obj *) v.obj;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -942,13 +974,13 @@ ScrReadFlag(&v,1,7);
 if(v.type==0) first.n=v.value.i;
 else if(v.type==1) first.n=(s32)v.value.f;
 else first.n=0;
-if(&v.obj!=NULL) { obj=v.obj; if(obj) {if(--obj->f8==0) IzFree(obj,0);} }
+if(&v.obj!=NULL) { obj=PC_CAST(T801692F4_obj *) v.obj; if(obj) {if(--obj->f8==0) IzFree(obj,0);} }
 if(first.n==0) return 0;
 ScrReadFlag(&v2,1,3);
 if(v2.type==0) second.n=v2.value.i;
 else if(v2.type==1) second.n=(s32)v2.value.f;
 else second.n=0;
-if(&v2.obj!=NULL) { obj=v2.obj; if(obj) {if(--obj->f8==0) IzFree(obj,0);} }
+if(&v2.obj!=NULL) { obj=PC_CAST(T801692F4_obj *) v2.obj; if(obj) {if(--obj->f8==0) IzFree(obj,0);} }
 if((u32)(second.n/100) < arg0->f784) return 0;
 for(i=2;i<7;i++) {
 if(SlgGetTrust(i) < arg0->f788) return 0;
@@ -958,7 +990,7 @@ ScrReadFlag(&v3,1,i);
 if(v3.type==0) result.n=v3.value.i;
 else if(v3.type==1) result.n=(s32)v3.value.f;
 else result.n=0;
-if(&v3.obj!=NULL) { obj=v3.obj; if(obj) {if(--obj->f8==0) IzFree(obj,0);} }
+if(&v3.obj!=NULL) { obj=PC_CAST(T801692F4_obj *) v3.obj; if(obj) {if(--obj->f8==0) IzFree(obj,0);} }
 if(result.n < arg0->f78C) return 0;
 }
 for(k=2;k<6;k++) {
@@ -971,20 +1003,28 @@ ScrReadFlag(&v4,1,0x15);
 if(v4.type==0) final.n=v4.value.i;
 else if(v4.type==1) final.n=(s32)v4.value.f;
 else final.n=0;
-if(&v4.obj!=NULL) { obj=v4.obj; if(obj) {if(--obj->f8==0) IzFree(obj,0);} }
+if(&v4.obj!=NULL) { obj=PC_CAST(T801692F4_obj *) v4.obj; if(obj) {if(--obj->f8==0) IzFree(obj,0);} }
 if(!(final.n & (1<<m))) return 0;
 }
 return 1;
 }
 
 s32 fn_80169F08(S80169F08 *arg0) {
+#ifdef TARGET_PC
+    s32 fn_80169C08(S80169C08 *);
+#else
     s32 fn_80169C08();
+#endif
     s32 SlgGetTrust(s32);
     s32 sum;
     s32 i;
     s32 rank;
 
+#ifdef TARGET_PC
+    if (fn_80169C08((S80169C08 *) arg0) != 0) { /* PC: r3 = arg0 */
+#else
     if (fn_80169C08() != 0) {
+#endif
         return 9;
     }
     sum = 0;
@@ -1028,8 +1068,16 @@ s32 fn_8016A01C(RecordTables *arg0) {
 }
 
 M2C_UNK fn_8016A040(const S8016A040 *arg0, s32 *arg1, s32 arg2) {
+#ifdef TARGET_PC
+ f32 IzPointSegmentDistance(void*,void*,const void*); /* PC: returns f32 (x87 st0) */
+#else
  void IzPointSegmentDistance(void*,void*,const void*);
+#endif
+#ifdef TARGET_PC
+ M2C_UNK IzVec_Sub(void *, void *, void *);
+#else
  M2C_UNK IzVec_Sub();
+#endif
  void IzVec_Cross(void*,const void*,const void*);
  void IzVec_Normalize(void*,void*);
  s32 IzAtan2Idx(f32,f32);
@@ -2001,7 +2049,7 @@ if (arg2 == 0) {
 GnkPrintf(SlgGameInfoStrings2.s0);
 return 1;
 }
-temp_ret_64.v = IzHslNode_GetChild(arg2, 0);
+temp_ret_64.v = IzHslNode_GetChild(PC_CAST(ScriptPair16D1F8 *) arg2, 0);
 
 arg0->f18 = temp_ret_64.i.lo;
 arg0->f14 = temp_ret_64.i.hi;
@@ -2178,13 +2226,13 @@ GnkErrorf(SlgGameInfoStrings2.s39);
 goto block_197;
 }
 temp_r4_81 = arg0->f214;
-temp_r27->f140 = (void *) (temp_r4_81 + (temp_r3_97 * 0xE4));
+temp_r27->f140 = PC_CAST(struct T8016A260_temp_r5_2 *) (void *) (temp_r4_81 + (temp_r3_97 * 0xE4));
 temp_r3_98 = SlgHsl_FindSymbol(arg0, &stack298[0], SlgHsl_NextValue(arg0));
 if ((temp_r3_98 < 0) || ((u32) temp_r3_98 >= (u32) arg0->f218)) {
 GnkErrorf(SlgGameInfoStrings2.s39);
 goto block_197;
 }
-temp_r27->f144 = (void *) (arg0->f214 + (temp_r3_98 * 0xE4));
+temp_r27->f144 = PC_CAST(struct T8016A260_temp_r5_2 *) (void *) (arg0->f214 + (temp_r3_98 * 0xE4));
 temp_f1_6 = HyScreen_GetFocalLength(gHyCurrentEnv->f28);
 temp_r5_2 = (T8016A260_temp_r5_2 *)(((s32)temp_r27->f140));
 temp_f3_2 = temp_r27->f6C - temp_r27->f48;

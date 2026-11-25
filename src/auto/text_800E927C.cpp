@@ -76,15 +76,35 @@ extern T_lbl_8043B210 gGnkSequenceParam;
 
 struct DelObj4 {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 struct DelObj10 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj10, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj10();
+#endif
 };
 
 struct VEntry {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VEntry; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VEntry, 0x8, void (*)(void *))((void *)this); }
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0xC, void (*)(void *, s32))((void *)this, a0); }
+    void v02(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0x10, void (*)(void *, s32))((void *)this, a0); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VEntry, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_VEntry, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VEntry, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01(s32 arg);
     virtual void v02(s32 arg);
@@ -92,6 +112,7 @@ struct VEntry {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg);
+#endif
 };
 
 M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
@@ -186,15 +207,15 @@ void *LdPotInput_dtor(void *arg0, s32 arg1) {
 
 void LdPotInput_Kill(LdPotInput *arg0) {
     if (arg0->f4C != NULL) {
-        delete ((DelObj10 *)arg0->f4C);
+        SWV_VDELETE(((DelObj10 *)arg0->f4C));
         arg0->f4C = 0;
     }
     if (((DelObj4 *)arg0->f48) != NULL) {
-        delete ((DelObj4 *)arg0->f48);
+        SWV_VDELETE(((DelObj4 *)arg0->f48));
         arg0->f48 = 0;
     }
     if (arg0->f64 != NULL) {
-        delete arg0->f64;
+        SWV_VDELETE(arg0->f64);
         arg0->f64 = (DelObj10 *)NULL;
     }
     arg0->f18 |= 0x80000000;
@@ -211,7 +232,11 @@ s32 fn_800E9BBC(LdPotInput *);
 void fn_800E9CA8(LdPotInput *,s32);
 void fn_800E9D58(LdPotInput *,u32,s32);
 void *AbkNew(M2C_UNK);
+#ifdef TARGET_PC
+void *AbkPlayer_ctor(void *, f32);
+#else
 void *AbkPlayer_ctor(f32);
+#endif
 void *GnkNew(s32);
 M2C_UNK AbkPlayer_Start(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
 M2C_UNK AbkPlayer_Calc(s32,f32);
@@ -230,7 +255,11 @@ case 1:
 if(SysSaveLoadManager_IsBusy()!=0 || !(arg0->f4&0x10000000)) break;
 arg0->f6C=SysSaveLoadManager_GetCaution();
 p=(DelObj10 *)(AbkNew(0xD0));
+#ifdef TARGET_PC
+if(p) p=(DelObj10 *)(AbkPlayer_ctor(p, 1.0f)); /* PC: r3 = AbkNew result per asm */
+#else
 if(p) p=(DelObj10 *)(AbkPlayer_ctor(1.0f));
+#endif
 arg0->f48= (VEntry *)(s32)(p);
 o=arg0->f44;
 v=o->f44;
@@ -307,7 +336,7 @@ case 9:
 if(arg0->f50>0) {arg0->f50--;break;}
 owned=((DelObj4*)arg0->f48);
 arg0->f4=self->f4|0x08000000; /* read through the const alias: the target reloads f4 here */
-if(owned) {delete owned;arg0->f48=0;}
+if(owned) {SWV_VDELETE(owned);arg0->f48=0;}
 arg0->f34=0;break;
 }
 if(-1.0f!=arg0->f38) {
@@ -577,7 +606,11 @@ return;
 }
 accept: {
 if(arg0->f54<=12){SysRequestAdvSE(3,0,0);LdPotInput_SetHelpText(arg0,9);return;}
+#ifdef TARGET_PC
+if(LdPotInput_ApplyPassword((u8 *)arg0)==0){SysRequestAdvSE(1,0,0);arg0->f34=7;arg0->f50=0;return;} /* PC: r3 = arg0 */
+#else
 if(((s32 (*)(void))LdPotInput_ApplyPassword)()==0){SysRequestAdvSE(1,0,0);arg0->f34=7;arg0->f50=0;return;}
+#endif
 SysRequestAdvSE(15,0,0);
 arg0->f4|=0x20000000;
 AbkPlayer_SetCurrentMomlistId((s32)arg0->f48,2,1,16);

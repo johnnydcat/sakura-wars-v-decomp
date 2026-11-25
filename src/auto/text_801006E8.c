@@ -237,14 +237,31 @@ typedef struct {
     f32 f20;
 } Blob24;
 
+#ifdef TARGET_PC
+struct Obj80406E20_f240;
+void *SlgUnit_ctor(void *a, s32, s32, s32, struct Obj80406E20_f240 *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 /* T_fn_801006E8_arg0: what arg0 of SlgUnitGaran1005_ctor points to */
 typedef struct T_fn_801006E8_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x494]; s32 f4CC; } T_fn_801006E8_arg0;
+#ifdef TARGET_PC
+void *SlgUnitGaran1005_ctor(T_fn_801006E8_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, struct Obj80406E20_f240 *arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+#else
 void *SlgUnitGaran1005_ctor(T_fn_801006E8_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnit_ctor(void *a, s32, s32, s32, struct Obj80406E20_f240 *);
+#else
     M2C_UNK SlgUnit_ctor();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitGaran1005_vtbl);
     arg0->f34 = (u8 *)&SlgUnitGaran1005_vtbl[14];
     arg0->f4CC = -1;
@@ -330,7 +347,11 @@ void SlgUnitGaran1005_OnMessage(SlgUnitGaran1005 *arg0, s32 arg1) {
 
 M2C_UNK SlgUnitGaran1005StateAtkNormal_ctor(SlgUnitGaran1005StateAtkNormal *arg0, SlgUnitGaran1005 *arg1, s32 arg2, s32 arg3, s32 arg4);
 M2C_UNK SlgUnitGaran1005StateAtkNormal_ctor(SlgUnitGaran1005StateAtkNormal *arg0, SlgUnitGaran1005 *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor();
+#endif
     f32 GnuValue_GetFloat(s32);
     M2C_UNK SlgUnits_FindByCharId(s32, s32, s32);
     M2C_UNK IzVec_Add(f32 *, f32 *, s32);
@@ -352,7 +373,11 @@ M2C_UNK SlgUnitGaran1005StateAtkNormal_ctor(SlgUnitGaran1005StateAtkNormal *arg0
     f32 vec[4];
     T_fn_80100944_vec *vecT = (T_fn_80100944_vec *)vec;
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, (s32)arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateAtkNormal_ctor();
+#endif
     temp_r30 = arg0->f4C;
     arg0->f10 = SlgUnitGaran1005StateAtkNormal_vtbl;
     arg0->f34 = &SlgUnitGaran1005StateAtkNormal_vtbl[14];
@@ -609,7 +634,11 @@ void SlgUnitGaran1005StateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitGaran1005StateAtkNormal_dtor((void *)(arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitGaranRevolve_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitGaranRevolve_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitGaranRevolve_ctor();
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -618,6 +647,9 @@ void SlgUnitGaranRevolve_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitGaranRevolve_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitGaranRevolve_ctor(void *arg0);

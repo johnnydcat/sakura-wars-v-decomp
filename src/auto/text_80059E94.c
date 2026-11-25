@@ -61,7 +61,11 @@ static inline void LoadVec3_8005A324(AbkAction2 *self, f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -98,7 +102,11 @@ M2C_UNK AbkAction2_ctor(AbkAction2 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3
     f32 f0;
     f32 f1;
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 forwarded */
+#else
     AbkAction_ctor(arg0);
+#endif
     f1 = 0.0f;
     f0 = 1.0f;
     arg0->f4 = AbkAction2_vtbl;
@@ -108,7 +116,7 @@ M2C_UNK AbkAction2_ctor(AbkAction2 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3
     arg0->f3C = f0;
     obj = arg0->f2C;
     raw = obj->f10;
-    type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    type = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     switch (type) {
     case 5:
     case 6:
@@ -121,7 +129,11 @@ M2C_UNK AbkAction2_ctor(AbkAction2 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3
 
 void *AbkAction2_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -132,7 +144,11 @@ void *AbkAction2_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction2_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction2_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction2_ctor(AbkAction2 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -140,6 +156,9 @@ void AbkAction2_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction2_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction2_GetType(void) {
@@ -171,7 +190,7 @@ void AbkAction2_CalcUpdate(AbkAction2 *arg0) {
 
     obj = arg0->f2C;
     raw = obj->fC;
-    temp_f1 = AbkAction_GetTime(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
+    temp_f1 = AbkAction_GetTime(arg0, SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)));
     IzVec_Scale(&sp8, &arg0->f40, 0.5f * (temp_f1 * temp_f1));
     sp18 = sp8;
     arg0->f30 = sp18.x;
@@ -197,7 +216,7 @@ void AbkAction2_CalcPost(AbkAction2 *arg0, void *arg1) {
         return;
     }
     raw = arg0->f2C->f10;
-    type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    type = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     AbkAction_ApplyTranslation(arg0, arg1, type, (void *)&arg0->f30, 0);
 }
 
@@ -214,9 +233,9 @@ void AbkAction2_DrawPost(AbkAction2 *arg0, void *arg1) {
     }
     obj = arg0->f2C;
     raw = obj->f10;
-    type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    type = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     raw2 = obj->f14;
-    type2 = ((raw2 << 24) & 0xFF000000) | ((raw2 << 8) & 0xFF0000) | ((raw2 >> 8) & 0xFF00) | ((raw2 >> 24) & 0xFF);
+    type2 = SWV_SWAP32(raw2, ((raw2 << 24) & 0xFF000000) | ((raw2 << 8) & 0xFF0000) | ((raw2 >> 8) & 0xFF00) | ((raw2 >> 24) & 0xFF));
     AbkAction_ApplyLightTranslation(arg0, arg1, type, (void *)&arg0->f30, type2);
 }
 

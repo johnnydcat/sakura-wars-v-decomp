@@ -133,10 +133,22 @@ M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
 static inline struct V4 V4_NegateXYZ(const struct V4 *v) { struct V4 r; r.x=-v->x; r.y=-v->y; r.z=-v->z; r.w=v->w; return r; }
 static inline void V4_CopyFloats(struct V4 *d, const struct V4 *s) { f32 x,y,z,w; x=s->x;y=s->y;z=s->z;w=s->w;d->x=x;d->y=y;d->z=z;d->w=w; }
 
+#ifdef TARGET_PC
+static inline struct V4 V4_Scale(const struct V4 *a, f32 f) { M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32); struct V4 r; IzVec_Scale((struct Quat *)&r, (struct Quat *)a, f); return r; } /* PC: explicit out pointer (i386 sret ABI differs) */
+#else
 static inline struct V4 V4_Scale(const struct V4 *a, f32 f) { M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32); return ((struct V4 (*)(const struct V4 *, f32))IzVec_Scale)(a, f); }
+#endif
 
+#ifdef TARGET_PC
+static inline struct V4 V4_Add(const struct V4 *a, const struct V4 *b) { struct V4 r; ((void (*)(void *, const void *, const void *))IzVec_Add)(&r, a, b); return r; } /* PC: explicit out pointer (i386 sret ABI differs) */
+#else
 static inline struct V4 V4_Add(const struct V4 *a, const struct V4 *b) { return IzVec_Add(a, (s32)b); }
+#endif
+#ifdef TARGET_PC
+static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { struct V4 r; ((void (*)(void *, const void *, const void *))IzVec_Sub)(&r, a, b); return r; } /* PC: explicit out pointer (i386 sret ABI differs) */
+#else
 static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { return ((struct V4 (*)(const void *, const void *))IzVec_Sub)(a, b); }
+#endif
 
 #pragma cplusplus on
 #include "cpp/SlgUnit.hpp"
@@ -163,9 +175,13 @@ M2C_UNK IzMtx_CopyRotY(s32, s32, s32);
 void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
 static void fn_80197728(S_fn_80197728_801BC2B8 *arg0) {
+#ifdef TARGET_PC
+    void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
+#else
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+#endif
     arg0->f60 = 1;
-    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(PC_CAST(void *) arg0->f4C, 0x2A94);
 }
 
 #pragma cplusplus on
@@ -188,7 +204,11 @@ Ret801BC2B8 SlgUnit_OnMessage(S801A67E0 *arg0, s32 arg1) {
     void SlgUnit_OnMsg8(S801A67E0 *);
     void SlgUnit_OnMsg16(S801A67E0 *);
     void SlgUnit_OnMsg17(S801A67E0 *);
+#ifdef TARGET_PC
+    void SlgUnit_OnMsg3(S801A67E0 *);
+#else
     void SlgUnit_OnMsg3(void);
+#endif
     void SlgUnit_OnMsg73(S801A67E0 *);
     void SlgUnit_OnMsg74(S801A67E0 *);
     void SlgUnit_OnMsg11(struct Obj80406E20V *);
@@ -221,7 +241,11 @@ if (arg0->f3F8 == 9) {
         }
         break;
     case 3:
+#ifdef TARGET_PC
+SlgUnit_OnMsg3(arg0); /* PC: r3 still holds arg0 (tail branch) */
+#else
 SlgUnit_OnMsg3();
+#endif
         break;
     case 73:
 SlgUnit_OnMsg73(arg0);
@@ -473,11 +497,27 @@ void SlgUnit_OnMsg17(S801A67E0 *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void SlgUnit_OnMsg3(S801A67E0 *);
+#else
 void SlgUnit_OnMsg3(void);
+#endif
 
+#ifdef TARGET_PC
+void SlgUnit_OnMsg3(S801A67E0 *arg0) {
+#else
 void SlgUnit_OnMsg3(void) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK fn_801BF154(u8 *);
+#else
     M2C_UNK fn_801BF154();
+#endif
+#ifdef TARGET_PC
+    fn_801BF154((u8 *)arg0); /* PC: r3 passed through */
+#else
     fn_801BF154();
+#endif
 }
 
 void SlgUnit_OnMsg73(S801A67E0 *arg0);
@@ -570,10 +610,18 @@ extern "C" void fn_801BCDCC(S_Actor_SetPosFrom_801BC2B8 *arg0) {
 }
 
 void fn_801BCFC8(void) {
+#ifdef TARGET_PC
+/* PC: for pc_xform only (keeps its C/C++ switch out of this function body) */
+#pragma cplusplus on
+#endif
 #pragma cplusplus reset
     extern T_lbl_8056FFBC *gSlgWork;
     gSlgWork->f44 = 0;
 }
+#ifdef TARGET_PC
+/* PC: for pc_xform only: the C/C++ switch of the reset above */
+#pragma cplusplus reset
+#endif
 
 #pragma cplusplus on
 extern "C" void SlgUnit_OnMsg11(Obj80406E20V *arg0) {
@@ -644,8 +692,16 @@ void SlgUnit_OnMsg96(S801A67E0 *arg0) {
 void SlgUnit_OnMsg97(S801A67E0 *arg0);
 
 void SlgUnit_OnMsg97(S801A67E0 *arg0) {
+#ifdef TARGET_PC
+    s32 SlgGetCharCategory(s32);
+#else
     s32 SlgGetCharCategory();
+#endif
+#ifdef TARGET_PC
+    s32 fn_801C113C(void*);
+#else
     s32 fn_801C113C();
+#endif
     void *SlgUnit_AddAbk(void *, s32, s32, s32, s32);
     extern T_lbl_8056FFBC *gSlgWork;
     s32 check;
@@ -665,12 +721,28 @@ void SlgUnit_OnMsg97(S801A67E0 *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void SlgUnit_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnit_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_dtor(s32, s32);
+#else
     M2C_UNK SlgUnit_dtor(s32);
+#endif
+#ifdef TARGET_PC
+    SlgUnit_dtor(arg0 - offsetof(SlgUnit, f34), arg1); /* PC: r4 passed through */
+#else
     SlgUnit_dtor(arg0 - offsetof(SlgUnit, f34));
+#endif
 }
 
+#ifdef TARGET_PC
+s32 fn_801C113C(void*);
+#else
 s32 fn_801C113C();
+#endif
 
 M2C_UNK SlgUnit_DeleteStatusGauge(void *arg0);
 

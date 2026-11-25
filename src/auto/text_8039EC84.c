@@ -148,7 +148,11 @@ void IzCurve_EvalChannels(f32 *dst, const AnimTrack8039EF84 *track, f32 time, f3
   swap2.i=__lwbrx(&temp2,0);
   *arg0=swap2.f;
   {s32 curve=*curves;
+#ifdef TARGET_PC
+  if(curve) { *arg0 += IzCurve_Eval((CurveArg8039EDB4)curve,index,time,scale); } /* PC: (r3, r4 index, f1 time, f2 scale) in the order of the definition */
+#else
   if(curve) { *arg0 += ((f32(*)(CurveArg8039EDB4,f32,s32,f32))IzCurve_Eval)((CurveArg8039EDB4)curve,time,index,scale); }
+#endif
   }
   curves++; values++;
   }

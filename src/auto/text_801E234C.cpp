@@ -254,9 +254,17 @@ void *AmvCamera_vtbl[14] = {
 };  /* 0x80408820 size 0x38 */
 
 void *AmvCamera_ctor(AmvCamera *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, void *);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, (void *) arg1); /* PC: r4 = arg1 (parent) per asm */
+#else
     GnkTask_ctor2(arg0);
+#endif
     arg0->f10 = AmvCamera_vtbl;
     arg0->f0 = 0x4D434D41;
     arg0->f34 = arg1;
@@ -305,9 +313,9 @@ if(arg0) {
 arg0->f10=AmvCamera_vtbl;
 GnkMainHeapFree(arg0->f48,0);
 GnkMainHeapFree(arg0->f4C,0);
-p=arg0->f40; if(p) { delete p; arg0->f40=0; }
-p=arg0->f44; if(p) { delete p; arg0->f44=0; }
-p=arg0->f38; if(p) { delete p; arg0->f38=0; }
+p=arg0->f40; if(p) { SWV_VDELETE(p); arg0->f40=0; }
+p=arg0->f44; if(p) { SWV_VDELETE(p); arg0->f44=0; }
+p=arg0->f38; if(p) { SWV_VDELETE(p); arg0->f38=0; }
 GnkTask_dtor(arg0,0);
 if(arg1>0) GnkTask_Delete(arg0);
 } return arg0;
@@ -548,41 +556,97 @@ AmvCamera_ClearLookAt(arg0);
 }
 
 void AmvCamera_UpdateFollow(AmvCamera *arg0) {
+#ifdef TARGET_PC
+    void AmvCamera_CalcType0(AmvCamera *, S801E3710_p1 *);
+#else
     void AmvCamera_CalcType0(AmvCamera *, M2C_UNK *);
+#endif
+#ifdef TARGET_PC
+    void AmvCamera_CalcType1(AmvCamera *, S801E3710_p1 *);
+#else
     void AmvCamera_CalcType1(AmvCamera *, M2C_UNK *);
+#endif
+#ifdef TARGET_PC
+    void AmvCamera_CalcType2(AmvCamera *, S801E3710_p1 *);
+#else
     void AmvCamera_CalcType2(AmvCamera *, M2C_UNK *);
+#endif
+#ifdef TARGET_PC
+    void AmvCamera_CalcType3(AmvCamera *, S801E3710_p1 *);
+#else
     void AmvCamera_CalcType3(AmvCamera *, M2C_UNK *);
+#endif
+#ifdef TARGET_PC
+    void AmvCamera_CalcType4(AmvCamera *, S801E3710_p1 *);
+#else
     void AmvCamera_CalcType4(AmvCamera *, M2C_UNK *);
+#endif
+#ifdef TARGET_PC
+    M2C_UNK AmvCamera_CalcType5(AmvCamera *, S801E3710_p1 *);
+#else
     M2C_UNK AmvCamera_CalcType5(AmvCamera *, M2C_UNK *);
+#endif
     void AmvConductor_GetHostPos(s32, M2C_UNK *);
     void fn_801E7A54(s32);
     
+#ifdef TARGET_PC
+    f32 sp8[4]; /* PC: AmvConductor_GetHostPos writes a 16-byte vector here (0x8..0x18 of the PPC frame) */
+#else
     M2C_UNK sp8;
+#endif
     s32 temp_r0;
     GnuCameraCtrl *temp_r3;
     GnuCameraCtrl *temp_r3_2;
 
     if ((s32) arg0->f74 != -1) {
+#ifdef TARGET_PC
+        AmvConductor_GetHostPos(arg0->f34, (M2C_UNK *)sp8);
+#else
         AmvConductor_GetHostPos(arg0->f34, &sp8);
+#endif
         temp_r0 = arg0->f74;
         switch (temp_r0) {                          /* irregular */
         case 0:
+#ifdef TARGET_PC
+            AmvCamera_CalcType0(arg0, (S801E3710_p1 *)sp8);
+#else
             AmvCamera_CalcType0(arg0, &sp8);
+#endif
             break;
         case 1:
+#ifdef TARGET_PC
+            AmvCamera_CalcType1(arg0, (S801E3710_p1 *)sp8);
+#else
             AmvCamera_CalcType1(arg0, &sp8);
+#endif
             break;
         case 2:
+#ifdef TARGET_PC
+            AmvCamera_CalcType2(arg0, (S801E3710_p1 *)sp8);
+#else
             AmvCamera_CalcType2(arg0, &sp8);
+#endif
             break;
         case 3:
+#ifdef TARGET_PC
+            AmvCamera_CalcType3(arg0, (S801E3710_p1 *)sp8);
+#else
             AmvCamera_CalcType3(arg0, &sp8);
+#endif
             break;
         case 4:
+#ifdef TARGET_PC
+            AmvCamera_CalcType4(arg0, (S801E3710_p1 *)sp8);
+#else
             AmvCamera_CalcType4(arg0, &sp8);
+#endif
             break;
         case 5:
+#ifdef TARGET_PC
+            AmvCamera_CalcType5(arg0, (S801E3710_p1 *)sp8);
+#else
             AmvCamera_CalcType5(arg0, &sp8);
+#endif
             break;
         }
         if (arg0->f54 < lbl_80573F54) {
@@ -1094,6 +1158,9 @@ M2C_UNK AmvCamera_CalcType5(AmvCamera *arg0, S801E3710_p1 *arg1) {
         arg0->f58 = (lbl_80574124 * temp_f4_2) + arg0->f58;
         arg0->f68 = (lbl_80574118 * temp_f4_2) + arg0->f68;
     }
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void *GnkNew(s32);

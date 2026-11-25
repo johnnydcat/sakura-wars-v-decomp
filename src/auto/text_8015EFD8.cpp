@@ -138,22 +138,22 @@ struct Tag8015EFD8 { u32 v; Tag8015EFD8(u32 x) : v(x) {} };
 static inline u32 SwapTag8015EFD8(Tag8015EFD8 t) { return __lwbrx(&t.v, 0); }
 #define SwapTag(x) SwapTag8015EFD8(Tag8015EFD8(x))
 TagEntry8015EFD8 SlgArmsSimpleWindowLayout[10] = {
-    { 1, 0xC, 1, 0, SwapTag('SLHB') }, { 2, 0xC, 1, 0, SwapTag('SLHC') }, { 3, 0xC, 1, 0, SwapTag('SLHD') },
-    { 4, 0xC, 1, 0, SwapTag('SLHE') }, { 5, 0x20, 1, 0, SwapTag('SLHF') }, { 6, 0x1A, 1, 0, SwapTag('SLHR') },
-    { 7, 0x1A, 1, 0, SwapTag('SLHU') }, { 8, 0xC, 1, 0, SwapTag('SLHO') }, { 9, 0xD, 1, 0, SwapTag('SLHP') },
+    { 1, 0xC, 1, 0, SwapTag(SWV_FOURCC('SLHB')) }, { 2, 0xC, 1, 0, SwapTag(SWV_FOURCC('SLHC')) }, { 3, 0xC, 1, 0, SwapTag(SWV_FOURCC('SLHD')) },
+    { 4, 0xC, 1, 0, SwapTag(SWV_FOURCC('SLHE')) }, { 5, 0x20, 1, 0, SwapTag(SWV_FOURCC('SLHF')) }, { 6, 0x1A, 1, 0, SwapTag(SWV_FOURCC('SLHR')) },
+    { 7, 0x1A, 1, 0, SwapTag(SWV_FOURCC('SLHU')) }, { 8, 0xC, 1, 0, SwapTag(SWV_FOURCC('SLHO')) }, { 9, 0xD, 1, 0, SwapTag(SWV_FOURCC('SLHP')) },
     { -1 },
 };
 TagEntry8015EFD8 lbl_80403020[6] = {
-    { 0xA, 0x1C, 1, 0, SwapTag('SLHH') }, { 0xB, 0x1C, 1, 0, SwapTag('SLHI') }, { 0xC, 0x1C, 1, 0, SwapTag('SLHJ') },
-    { 0xD, 0x1C, 1, 0, SwapTag('SLHK') }, { 0xE, 0x1C, 1, 0, SwapTag('SLHL') },
+    { 0xA, 0x1C, 1, 0, SwapTag(SWV_FOURCC('SLHH')) }, { 0xB, 0x1C, 1, 0, SwapTag(SWV_FOURCC('SLHI')) }, { 0xC, 0x1C, 1, 0, SwapTag(SWV_FOURCC('SLHJ')) },
+    { 0xD, 0x1C, 1, 0, SwapTag(SWV_FOURCC('SLHK')) }, { 0xE, 0x1C, 1, 0, SwapTag(SWV_FOURCC('SLHL')) },
     { -1 },
 };
 TagEntry8015EFD8 lbl_804030C8[4] = {
-    { 0xF, 0xC, 1, 0, SwapTag('SLHM') }, { 0x10, 0xC, 1, 0, SwapTag('SLHN') }, { 0x11, 0x21, 1, 0, SwapTag('SLHU') },
+    { 0xF, 0xC, 1, 0, SwapTag(SWV_FOURCC('SLHM')) }, { 0x10, 0xC, 1, 0, SwapTag(SWV_FOURCC('SLHN')) }, { 0x11, 0x21, 1, 0, SwapTag(SWV_FOURCC('SLHU')) },
     { -1 },
 };
 TagEntry8015EFD8 lbl_80403138[2] = {
-    { 0x12, 0x1B, 1, 0, SwapTag('SLHG') },
+    { 0x12, 0x1B, 1, 0, SwapTag(SWV_FOURCC('SLHG')) },
     { -1 },
 };
 extern UIInitVec lbl_8056B6A0;
@@ -163,15 +163,39 @@ struct ObjBase {
     u8 pad[0x10];
 };
 struct TaskObj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_TaskObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_TaskObj, 0x8, void (*)(void *))((void *)this); }
+    void v1() { return SWV_VFN(swv_vt_TaskObj, 0xC, void (*)(void *))((void *)this); }
+    void v2() { return SWV_VFN(swv_vt_TaskObj, 0x10, void (*)(void *))((void *)this); }
+    void v3() { return SWV_VFN(swv_vt_TaskObj, 0x14, void (*)(void *))((void *)this); }
+    void v4() { return SWV_VFN(swv_vt_TaskObj, 0x18, void (*)(void *))((void *)this); }
+    void v5() { return SWV_VFN(swv_vt_TaskObj, 0x1C, void (*)(void *))((void *)this); }
+    void v6() { return SWV_VFN(swv_vt_TaskObj, 0x20, void (*)(void *))((void *)this); }
+    void v7() { return SWV_VFN(swv_vt_TaskObj, 0x24, void (*)(void *))((void *)this); }
+    void v8() { return SWV_VFN(swv_vt_TaskObj, 0x28, void (*)(void *))((void *)this); }
+    void v9() { return SWV_VFN(swv_vt_TaskObj, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_TaskObj, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_TaskObj, 0x34, void (*)(void *))((void *)this); }
+#else
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+#endif
 };
 s32 SlgArmsRes_Load(SlgArmsRes *, void *);
 void GnkErrorf(const char *, ...);
 extern const StrPool_803C05A0 SlgArmsResStrings;
 struct UIInitObj : ObjBase {
+#ifdef TARGET_PC
+ void *swv_vt_UIInitObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+ void v0() { return SWV_VFN(swv_vt_UIInitObj, 0x8, void (*)(void *))((void *)this); }
+ void v1() { return SWV_VFN(swv_vt_UIInitObj, 0xC, void (*)(void *))((void *)this); }
+ void v2() { return SWV_VFN(swv_vt_UIInitObj, 0x10, void (*)(void *))((void *)this); }
+ s32 find(u32 a0) { return SWV_VFN(swv_vt_UIInitObj, 0x14, s32 (*)(void *, u32))((void *)this, a0); }
+#else
  virtual void v0(); virtual void v1(); virtual void v2(); virtual s32 find(u32);
+#endif
 };
 void *GnkEnvGet(s32);
 void SlgUnit_UpdateTransform(void *);
@@ -208,7 +232,14 @@ extern T_lbl_8056FFBC *gSlgWork;
 
 void SlgArmsSimpleWindow_open(SlgArmsSimpleWindow *);
 
-struct SmallDelObj { u8 pad[4]; virtual ~SmallDelObj(); };
+struct SmallDelObj { u8 pad[4]; 
+#ifdef TARGET_PC
+    void *swv_vt_SmallDelObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_SmallDelObj, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
+    virtual ~SmallDelObj();
+#endif
+     };
 void GnkDeleteArray(void *);
 void GnkPrintf(const char *, ...);
 extern const StrPool_803C0628 SlgArmsSimpleWindowStrings;
@@ -297,7 +328,7 @@ arg0->f40=0;
 if(arg0->f44) {
 for(u32 i=0;i<((u32)arg0->f48);i++) {
 IzBaseV *p=((IzBaseV **)arg0->f44)[i];
-if(p) {delete p;arg0->f44[i]=0;}
+if(p) {SWV_VDELETE(p);arg0->f44[i]=0;}
 }
 if(arg0->f44) {GnkDeleteArray(arg0->f44);arg0->f44=0;}
 arg0->f48=0;
@@ -305,7 +336,7 @@ arg0->f48=0;
 if(((SmallDelObj**)arg0->f4C)) {
 for(u32 i=0;i<((u32)arg0->f50);i++) {
 SmallDelObj *p=((SmallDelObj**)arg0->f4C)[i];
-if(p) {delete p;((SmallDelObj**)arg0->f4C)[i]=0;}
+if(p) {SWV_VDELETE(p);((SmallDelObj**)arg0->f4C)[i]=0;}
 }
 if(arg0->f4C) {GnkDeleteArray(arg0->f4C);arg0->f4C=0;}
 arg0->f50=0;
@@ -374,9 +405,9 @@ void *p=arg1, *next; AbkData *obj; void *scan;
 s32 a,b,c,d;
 for(scan=p;scan;scan=GnuChunk_Next(scan)) {
 switch(*(u32*)scan) {
-case 0x48535052:scan=GnuChunk_Next(scan);arg0->f40++;break;
-case 0x47524F33:arg0->f48++;break;
-case 0x41424441:scan=GnuChunk_Next(scan);arg0->f50++;break;
+case SWV_FOURCC(0x48535052):scan=GnuChunk_Next(scan);arg0->f40++;break;
+case SWV_FOURCC(0x47524F33):arg0->f48++;break;
+case SWV_FOURCC(0x41424441):scan=GnuChunk_Next(scan);arg0->f50++;break;
 default:arg0->f58++;break;
 }
 }
@@ -407,20 +438,20 @@ IzMemSet(obj,0,arg0->f58*4);
 a=0;b=0;c=0;d=0;
 while(p) {
 switch(*(u32*)p) {
-case 0x48535052:
+case SWV_FOURCC(0x48535052):
 next=GnuChunk_Next(p);
 obj=(AbkData *)GnkTask_New(0x5C);
 if(obj)obj=(AbkData *)GnuSprite_ctor2(obj,arg0,(s32)p,(s32)next);
 arg0->f3C[a]=obj;
 if(!arg0->f3C[a])goto fail;
 p=next;a++;break;
-case 0x47524F33:
+case SWV_FOURCC(0x47524F33):
 obj=(AbkData *)GnkNew(0x7C);
 if(obj)obj=(AbkData *)GnuGro3_ctor(obj,(s32)p,0);
 arg0->f44[b]=obj;
 while(!GnuGro3_IsReady(arg0->f44[b]))OSSleepTicks((s64)((*(u32*)0x800000F8/4)/125000)*5/8);
 b++;break;
-case 0x41424441:
+case SWV_FOURCC(0x41424441):
 next=GnuChunk_Next(p);
 obj=(AbkData *)AbkNew(0x3C);
 if(obj)obj=(AbkData *)AbkData_ctor(obj,(s32)p);
@@ -445,14 +476,14 @@ void *GnuSprite_ctor2(void*,void*,s32,s32);void *GnuGro3_ctor(void*,s32,s32);voi
 void AbkLoadResource(void*,s32,s32);s32 AbkData_IsResourceReady(void*,s32,s32);s32 GnuGro3_IsReady(void*);void OSSleepTicks(s64);
 AbkData *obj;
 u32 tag=*(u32*)arg1;
-switch(tag) {case 0x48535052:
+switch(tag) {case SWV_FOURCC(0x48535052):
 arg0->f40=1;
 arg0->f3C=(void **)GnkNewArray(4);
 if(!arg0->f3C)goto fail;
 obj=(AbkData *)GnkTask_New(0x5C);if(obj)obj=(AbkData *)GnuSprite_ctor2(obj,arg0,arg1,arg2);
 *arg0->f3C=obj;
 if(!*arg0->f3C)goto fail;
-break;case 0x47524F33:
+break;case SWV_FOURCC(0x47524F33):
 arg0->f48=1;
 arg0->f44=(void **)GnkNewArray(4);
 if(!arg0->f44)goto fail;
@@ -460,7 +491,7 @@ obj=(AbkData *)GnkNew(0x7C);if(obj)obj=(AbkData *)GnuGro3_ctor(obj,arg1,arg2);
 *arg0->f44=obj;
 if(!*arg0->f44)goto fail;
 while(!GnuGro3_IsReady(*arg0->f44))OSSleepTicks((s64)((*(u32*)0x800000F8/4)/125000)*5/8);
-break;case 0x41424441:
+break;case SWV_FOURCC(0x41424441):
 arg0->f50=1;
 arg0->f4C=(AbkData **)GnkNewArray(4);
 if(!arg0->f4C)goto fail;
@@ -481,10 +512,17 @@ return 1;
 fail:GnkErrorf(SlgArmsResStrings.s33);return 0;
 }
 
+#ifdef TARGET_PC
+void *SlgArmsSimpleWindow_ctor(SlgArmsSimpleWindow *arg0, s32 arg1, s32 arg2) {
+    void SlgArmsBase_ctor(void *, s32, s32);
+
+    SlgArmsBase_ctor(arg0, arg1, arg2); /* PC: PPC passed r3..r5 through */
+#else
 void *SlgArmsSimpleWindow_ctor(SlgArmsSimpleWindow *arg0) {
     void SlgArmsBase_ctor(void *);
 
     SlgArmsBase_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgArmsSimpleWindow_vtbl);
     arg0->f34 = &SlgArmsSimpleWindow_vtbl[14];
     arg0->f0 = 0x57534153;
@@ -518,7 +556,7 @@ void SlgArmsSimpleWindow_Kill(SlgArmsSimpleWindow *arg0) {
     GnkPrintf(SlgArmsSimpleWindowStrings.s28);
     owned = ((IzBaseV *)arg0->f194);
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->f194 = NULL;
     }
     arg0->f18 |= 0x80000000;
@@ -537,7 +575,7 @@ if((((u32)arg0->f4)&0x40000000)||arg0->f4C==5)return;
 state=*(State*)(&arg0->f4C); switch(state.value){
 case 0:
 owned=((IzBaseV *)arg0->f194);
-if(owned!=NULL){delete owned;arg0->f194=NULL;}
+if(owned!=NULL){SWV_VDELETE(owned);arg0->f194=NULL;}
 arg0->f194=SlgArmsSmallNCCreateInst(arg0->f198,0xC9);
 SlgArmsBase_ClearSprCoordinates(arg0);
 for(i=0;i<arg0->f64;i++)arg0->f60->items[i]->fF0&=~0x8000;
@@ -745,7 +783,11 @@ arg0->f198=arg1; arg0->f4C=0; arg0->f19C=arg2;
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
+#ifdef TARGET_PC
+void SlgArmsSimpleWindow_UpdateTargets(SlgArmsSimpleWindow *arg0, SlgUnit **arg1, s32 arg2) {
+#else
 void SlgArmsSimpleWindow_UpdateTargets(SlgArmsSimpleWindow *arg0) {
+#endif
     void SlgArmsSimpleWindow_SetTargets(SlgArmsSimpleWindow *,SlgUnit **,s32);
     void SlgArmsSimpleWindow_UpdateTargetNum(SlgArmsSimpleWindow *);
     void SlgArmsSimpleWindow_UpdateDefeatNum(SlgArmsSimpleWindow *);
@@ -754,7 +796,11 @@ void SlgArmsSimpleWindow_UpdateTargets(SlgArmsSimpleWindow *arg0) {
     if (arg0->f48 == 2) {
         temp_r0 = arg0->f4C;
         if (temp_r0 < 3 || temp_r0 > 5) {
+#ifdef TARGET_PC
+            SlgArmsSimpleWindow_SetTargets(arg0, arg1, arg2); /* PC: PPC passed r4/r5 through */
+#else
             ((void (*)(void *))SlgArmsSimpleWindow_SetTargets)(arg0);
+#endif
             SlgArmsSimpleWindow_UpdateTargetNum(arg0);
             SlgArmsSimpleWindow_UpdateDefeatNum(arg0);
         }
@@ -797,7 +843,11 @@ switch(n) {
 case 0:
 GnkPrintf(SlgArmsSimpleWindowStrings.s87);
 SlgArmsBase_SetupSprLayout(arg0,lbl_80403020);
+#ifdef TARGET_PC
+bool valid; valid=SlgGetCharCategory(current->f94)==0;
+#else
 bool valid=SlgGetCharCategory(current->f94)==0;
+#endif
 if(valid) {
 n=SlgArmsSimpleWindow_CalcDefeatHits(arg0,arg0->f198_u);
 if(n<0) {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {SlgArmsSprite_SetAction(*(SlgArmsSprite **)((u8 *)arg0->f60->f28 + off), 0x1C, 0, -1, 0.0f, 0.0f);}}
@@ -867,7 +917,7 @@ tag2=0x534C4853;
 key=__lwbrx(&tag2,0);p=(arg0->f60->f0);
 index=((UIInitObj*)p)->find(key);
 SlgArmsSprite_SetupCoordinatePrim(arg0->f60->f0,arg0->f68_a[0],index);
-tag3=0x534C4855;
+tag3=SWV_FOURCC(0x534C4855);
 key=__lwbrx(&tag3,0);p=(arg0->f60->f0);
 index=((UIInitObj*)p)->find(key);
 SlgArmsSprite_SetupCoordinatePrim(arg0->f60->f0,arg0->f68_a[1],index);

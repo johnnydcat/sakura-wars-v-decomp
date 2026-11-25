@@ -90,7 +90,7 @@ extern void *AbkAction620_vtbl[16];
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -122,7 +122,11 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void * AbkData_GetResource(void *arg0, s32 arg1);
 
@@ -156,7 +160,11 @@ void AbkAction_AddParam(void);
 
 void *AbkAction629_ctor(AbkAction629 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 passed through */
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4_1 = AbkAction629_vtbl;
     if (arg0->f28->f2C == 0) {
         arg0->f30 = 0.0f;
@@ -169,7 +177,11 @@ void *AbkAction629_ctor(AbkAction629 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK ar
 
 void *AbkAction629_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -180,7 +192,11 @@ void *AbkAction629_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction629_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction629_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction629_ctor(AbkAction629 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -188,6 +204,9 @@ void AbkAction629_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction629_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction629_GetType(void) {
@@ -207,7 +226,11 @@ void AbkAction629_CalcHold(AbkAction629 *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void AbkAction629_CalcPost(AbkAction629 *arg0, s32 swv_r4, f32 dt) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction629_CalcPost(AbkAction629 *arg0, f32 dt) {
+#endif
     void *AbkData_GetResource(void *,s32);
     void HyObject_SetTextureSlot(void *,u32,void *,u32);
 
@@ -259,7 +282,11 @@ void AbkAction629_CalcPost(AbkAction629 *arg0, f32 dt) {
 
 M2C_UNK AbkAction620_ctor(AbkAction620 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 passed through */
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4 = AbkAction620_vtbl;
     arg0->f30 = 0;
     arg0->f34 = 0;
@@ -269,7 +296,11 @@ M2C_UNK AbkAction620_ctor(AbkAction620 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
 
 void *AbkAction620_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -280,7 +311,11 @@ void *AbkAction620_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction620_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction620_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction620_ctor(AbkAction620 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -288,6 +323,9 @@ void AbkAction620_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction620_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction620_GetType(void) {
@@ -306,7 +344,7 @@ M2C_UNK AbkAction620_CalcEnter(AbkAction620 *arg0) {
         arg0->f34 = count;
         if (count >= 1) {
             raw = *arg0->f2C;
-            index = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000));
+            index = SWV_SWAP32(raw, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
             arg0->f38 = index;
             if (index <= count) {
                 fn_80034A10(arg0);
@@ -335,7 +373,7 @@ M2C_UNK fn_80034A10(AbkAction620 *arg0) {
     data = arg0->f28;
     if (data->f2C == 0) {
         raw = *data->f30->f4[arg0->f38];
-        arg0->f30_1 = AbkData_GetResource(arg0->f8, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        arg0->f30_1 = AbkData_GetResource(arg0->f8, SWV_SWAP32(raw, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
     } else {
         arg0->f0 |= 0x40000000;
     }
@@ -351,7 +389,7 @@ s32 fn_80034A90(AbkAction620 *arg0) {
     result = 0;
     if (data->f2C == 0) {
         raw = *((u32 *)data->f30);
-        result = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000));
+        result = SWV_SWAP32(raw, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     } else {
         arg0->f0 |= 0x40000000;
     }
@@ -371,13 +409,21 @@ M2C_UNK AbkAction620_SetModel(AbkAction620 *arg0) {
 }
 
 void AbkAction620_OnMessage(AbkAction620 *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK fn_80034A10(AbkAction620 *);
+#else
     M2C_UNK fn_80034A10();
+#endif
     if ((arg1 >= (s32) arg0->f34) || (arg1 < 0)) {
         arg0->f38 = 0;
     } else {
         arg0->f38 = arg1;
     }
+#ifdef TARGET_PC
+    fn_80034A10(arg0);
+#else
     fn_80034A10();
+#endif
 }
 
 static f32 fn_80059F90(f32 arg0) {

@@ -30,7 +30,14 @@ typedef struct SysLogo {
 #include "cls/IzPadClient.h"
 extern const char lbl_803BA640[];
 
-struct VAt10 { u8 pad[0x10]; virtual void v01(s32); };
+struct VAt10 { u8 pad[0x10]; 
+#ifdef TARGET_PC
+    void *swv_vt_VAt10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VAt10, 0x8, void (*)(void *, s32))((void *)this, a0); }
+#else
+    virtual void v01(s32);
+#endif
+     };
 
 extern s32 lbl_8056FEE8;
 
@@ -41,6 +48,16 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct VEntry {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_VEntry; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VEntry, 0x8, void (*)(void *))((void *)this); }
+    void v01(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0xC, void (*)(void *, s32))((void *)this, a0); }
+    void v02(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0x10, void (*)(void *, s32))((void *)this, a0); }
+    void v03(s32 a0, s32 a1) { return SWV_VFN(swv_vt_VEntry, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+    void v04() { return SWV_VFN(swv_vt_VEntry, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VEntry, 0x1C, void (*)(void *))((void *)this); }
+    void v06(s32 a0) { return SWV_VFN(swv_vt_VEntry, 0x20, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v00();
     virtual void v01(s32 arg);
     virtual void v02(s32 arg);
@@ -48,6 +65,7 @@ struct VEntry {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg);
+#endif
 };
 
 s32 SysDiamantePlayer_CreatePlayer(s32, s32);

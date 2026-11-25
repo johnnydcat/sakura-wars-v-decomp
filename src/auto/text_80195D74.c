@@ -57,7 +57,11 @@ static inline void *Actor_SubResource(SlgFreeCursorUnit *p, s32 id) {
 M2C_UNK IzTask_Phase1Pre();
 void fn_801BFC14(s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_Kill(void *);
+#else
 M2C_UNK SlgUnitStateBase_Kill();
+#endif
 M2C_UNK SlgUnitStateBase_Phase4Pre();
 M2C_UNK fn_801B43D8(void *, s32);
 struct Quat {
@@ -70,7 +74,11 @@ struct V4 {
 
 M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
 
+#ifdef TARGET_PC
+static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { struct V4 r; ((void (*)(void *, const void *, const void *))IzVec_Sub)(&r, a, b); return r; } /* PC: explicit out pointer (i386 sret ABI differs) */
+#else
 static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { return ((struct V4 (*)(const void *, const void *))IzVec_Sub)(a, b); }
+#endif
 
 static inline void Actor_fn_801B3A84(SlgFreeCursorUnit *arg0, s32 arg1) {
     M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
@@ -87,21 +95,41 @@ extern "C" { static inline void Actor_v44(Obj80406E20V *p, s32 a, s32 b, s32 c) 
 
 #pragma cplusplus reset
 
+#ifdef TARGET_PC
+void SlgUnitStateBase_Phase3Pre(s32);
+#else
 void SlgUnitStateBase_Phase3Pre();
+#endif
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
+#else
 M2C_UNK SlgUnitStateBase_ctor();
+#endif
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern void SlgMsgNode_OnMessage();
 extern void SlgUnitStateBase_CanChangeState();
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateJump_dtor(s32, s32);
+#else
 M2C_UNK SlgUnitStateJump_dtor(s32);
+#endif
+#ifdef TARGET_PC
+void SlgUnitStateJump_Kill(void *arg0);
+#else
 void SlgUnitStateJump_Kill(void);
+#endif
 void SlgUnitStateJump_Slot4C(SlgUnitStateJump *arg0);
 void SlgUnitStateJump_Phase1Pre(SlgUnitStateJump *arg0);
 void SlgUnitStateJump_Phase2Pre(SlgUnitStateJump *arg0);
 void SlgUnitStateJump_Phase3Pre(void *arg0);
+#ifdef TARGET_PC
+void SlgUnitStateJump_dtor_thunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitStateJump_dtor_thunk(s32 arg0);
+#endif
 void SlgMsgNode_BroadcastMessage(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -177,17 +205,37 @@ if(resource)effect=SlgUnit_CreateAbkFromDesc(arg0->f4C,resource,12,0);
 }
 if(effect)SlgUnitAbk_AttachToUnit(effect,arg0->f4C->f90,-1);
 if(!(arg0->f48&0x11)){
+#ifdef TARGET_PC
+if(delta.y>=lbl_80573470)Actor_v44((Obj80406E20V *)arg0->f4C,4,1,-1);
+#else
 if(delta.y>=lbl_80573470)Actor_v44((void *)arg0->f4C,4,1,-1);
+#endif
+#ifdef TARGET_PC
+else Actor_v44((Obj80406E20V *)arg0->f4C,5,1,-1);
+#else
 else Actor_v44((void *)arg0->f4C,5,1,-1);
+#endif
 }
 return arg0;
 }
 #pragma pop
 
+#ifdef TARGET_PC
+void SlgUnitStateJump_Kill(void *arg0) {
+#else
 void SlgUnitStateJump_Kill(void) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateBase_Kill(void *);
+#else
     M2C_UNK SlgUnitStateBase_Kill();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_Kill(arg0); /* PC: r3 passed through */
+#else
     SlgUnitStateBase_Kill();
+#endif
 }
 
 void SlgUnitStateJump_Slot4C(SlgUnitStateJump *arg0) {
@@ -238,13 +286,29 @@ void SlgUnitStateJump_Phase2Pre(SlgUnitStateJump *arg0) {
 }
 
 void SlgUnitStateJump_Phase3Pre(void *arg0) {
+#ifdef TARGET_PC
+ SlgUnitStateBase_Phase3Pre((s32)arg0);
+#else
  SlgUnitStateBase_Phase3Pre(arg0);
+#endif
  if (arg0) return;
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateJump_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitStateJump_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateJump_dtor(s32, s32);
+#else
     M2C_UNK SlgUnitStateJump_dtor(s32);
+#endif
+#ifdef TARGET_PC
+    SlgUnitStateJump_dtor(arg0 - 0x34, arg1); /* PC: r4 passed through */
+#else
     SlgUnitStateJump_dtor(arg0 - 0x34);
+#endif
 }
 
 static void fn_80197728(S_fn_80197728_80195D74 *arg0) {
@@ -253,7 +317,11 @@ static void fn_80197728(S_fn_80197728_80195D74 *arg0) {
     SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
+#ifdef TARGET_PC
+extern const char SlgSoundStrings[];
+#else
 const char SlgSoundStrings[];
+#endif
 
 void * SlgUnit_CreateAbkFromDesc(void *arg0, void *arg1, s32 arg2, s32 arg3);
 

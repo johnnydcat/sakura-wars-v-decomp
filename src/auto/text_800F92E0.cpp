@@ -145,8 +145,16 @@ void SlgUnitEntSteam_OnMessageThunk(s32 arg0, s32 arg1);
 void SlgUnitEntSteamStateBeginTurn_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitEntSteamStateStay_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitEntSteamStateRecover_dtorThunk(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitEntSteamStateYell_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitEntSteamStateYell_dtorThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitEntSteamStateDestroy_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitEntSteamStateDestroy_dtorThunk(s32 arg0);
+#endif
 void SlgUnitEntSteamThinker_dtorThunk(s32 arg0, s32 arg1);
 M2C_UNK SlgUnitStateBeginTurn_Slot4C(void *);
 M2C_UNK SlgUnit_SlotB0(void *);
@@ -255,7 +263,11 @@ extern T_lbl_8056FF88 *gSlgMain;
 
 M2C_UNK fn_801BFC14(s32);
 
+#ifdef TARGET_PC
+void *SlgUnitStateBeginTurn_ctor(void *, s32, s32, s32, s32);
+#else
 void *SlgUnitStateBeginTurn_ctor(void *);
+#endif
 M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 static inline f32 F92E0Ratio(SlgUnitEntSteam *actor, f32 fallback) {
@@ -401,11 +413,23 @@ s32 SlgUnitEntSteam_GetRecoverAbkIndex(S800F96A4 *arg0) {
     return ofs + SlgUnitEntSteamRecoverAbkIndices[idx];
 }
 
+#ifdef TARGET_PC
+void *SlgUnitEntSteam_ctor(SlgUnitEntSteam *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+#else
 void *SlgUnitEntSteam_ctor(SlgUnitEntSteam *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *);
+#endif
     M2C_UNK fn_801C1B48(void *, u8 *);
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitEntSteam_vtbl);
     arg0->f34 = &SlgUnitEntSteam_vtbl[14];
     fn_801C1B48(arg0, ((u8 *)SlgUnitEntSteam_vtbl));
@@ -422,8 +446,16 @@ void SlgUnitEntSteam_Kill(s32 arg0) {
 
 void *SlgUnitEntSteam_CreateState(SlgUnitEntSteam *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkTask_New(s32);
+#ifdef TARGET_PC
+    void *SlgUnitEntSteamStateBeginTurn_ctor(SlgUnitEntSteamStateBeginTurn *arg0, s32, s32, s32, s32);
+#else
     void *SlgUnitEntSteamStateBeginTurn_ctor(SlgUnitEntSteamStateBeginTurn *arg0);
+#endif
+#ifdef TARGET_PC
+    void *SlgUnitEntSteamStateRecover_ctor(SlgUnitEntSteamStateRecover *arg0, void *, s32, s32, s32);
+#else
     void *SlgUnitEntSteamStateRecover_ctor(SlgUnitEntSteamStateRecover *arg0);
+#endif
     void *SlgUnitEntSteamStateYell_ctor(SlgUnitEntSteamStateYell *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4);
     void *SlgUnitEntSteamStateDestroy_ctor(T800F97D4_p *arg0, SlgUnitEntSteam *unused1, s32 unused2, s32 unused3, s32 unused4);
     M2C_UNK SlgUnitStateStay_ctor(void *, void *, s32, s32, s32);
@@ -584,7 +616,11 @@ void SlgUnitEntSteam_OnMessage(SlgUnitEntSteam *arg0, s32 arg1) {
     }
 }
 
+#ifdef TARGET_PC
+void *SlgUnitEntSteamStateBeginTurn_ctor(SlgUnitEntSteamStateBeginTurn *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitEntSteamStateBeginTurn_ctor(SlgUnitEntSteamStateBeginTurn *arg0) {
+#endif
     
     s32 SlgUnit_FindFirstAbk(s32, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
@@ -594,7 +630,11 @@ void *SlgUnitEntSteamStateBeginTurn_ctor(SlgUnitEntSteamStateBeginTurn *arg0) {
     s32 var_r4_2;
     void *result;
 
+#ifdef TARGET_PC
+    SlgUnitStateBeginTurn_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateBeginTurn_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitEntSteamStateBeginTurn_vtbl);
     arg0->f34.f0 = &SlgUnitEntSteamStateBeginTurn_vtbl[14];
     if (SlgUnit_FindFirstAbk((s32)arg0->f4C, 7) != 0) {
@@ -622,10 +662,22 @@ void *SlgUnitEntSteamStateBeginTurn_ctor(SlgUnitEntSteamStateBeginTurn *arg0) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void *SlgUnitEntSteamStateRecover_ctor(SlgUnitEntSteamStateRecover *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitEntSteamStateRecover_ctor(SlgUnitEntSteamStateRecover *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateRecover_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateRecover_ctor(void *);
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateRecover_ctor(arg0, arg1, arg2, arg3, arg4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateRecover_ctor(arg0);
+#endif
     arg0->f10 = (u8 *)SlgUnitEntSteamStateRecover_vtbl;
     arg0->f34 = (u8 *)&SlgUnitEntSteamStateRecover_vtbl[14];
     arg0->f70 = 0;
@@ -748,7 +800,11 @@ arg0->f74+=delta;
 }
 
 void *SlgUnitEntSteamStateYell_ctor(SlgUnitEntSteamStateYell *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateYell_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateYell_ctor(void *);
+#endif
     s32 fn_800F95D4(void);
     u32 SlgUnit_RemapResId(void *, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
@@ -766,7 +822,11 @@ void *SlgUnitEntSteamStateYell_ctor(SlgUnitEntSteamStateYell *arg0, void *unused
     S801C8D28 *owner;
     void *pos;
 
+#ifdef TARGET_PC
+    SlgUnitStateYell_ctor(arg0, (s32)unused1, unused2, unused3, unused4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateYell_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitEntSteamStateYell_vtbl);
     arg0->f34.f0 = &SlgUnitEntSteamStateYell_vtbl[14];
     arg0->f60 = 0;
@@ -897,9 +957,17 @@ void SlgUnitEntSteamStateYell_Phase1Pre(SlgUnitEntSteamStateYell *arg0) {
 }
 
 void *SlgUnitEntSteamStateDestroy_ctor(T800F97D4_p *arg0, SlgUnitEntSteam *unused1, s32 unused2, s32 unused3, s32 unused4) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateDestroy_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, (s32)unused1, unused2, unused3, unused4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateDestroy_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitEntSteamStateDestroy_vtbl);
     arg0->f34 = &SlgUnitEntSteamStateDestroy_vtbl[14];
     arg0->f74 = 0;
@@ -965,14 +1033,22 @@ s32 SlgUnitEntSteamThinker_IsThinkEnabled(SlgUnitEntSteamThinker *arg0, s32 arg1
 
 s32 SlgUnitEntSteamThinker_EvaluateTarget(s32 arg0, s32 arg1, s32 arg2) {
     s32 SlgUnitEntSteam_SelectRecoverTarget();
+#ifdef TARGET_PC
+    s32 SlgThinkCtrl_EvaluateTarget(void *, void *, s32);
+#else
     s32 SlgThinkCtrl_EvaluateTarget();
+#endif
     s32 temp_r3;
 
     if (arg2 == 0) {
         temp_r3 = SlgUnitEntSteam_SelectRecoverTarget();
         return ((s32) ~((temp_r3 - arg1) | (arg1 - temp_r3)) >> 0x1F) & 0x64;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_EvaluateTarget((void *)arg0, (void *)arg1, arg2); /* PC: r3-r5 passed through */
+#else
     return SlgThinkCtrl_EvaluateTarget();
+#endif
 }
 
 void SlgUnitEntSteam_Phase2Post(SlgUnitEntSteam *arg0) {
@@ -1136,14 +1212,30 @@ void SlgUnitEntSteamStateRecover_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitEntSteamStateRecover_dtor((SlgUnitEntSteamStateRecover *)(arg0 - offsetof(SlgUnitEntSteamStateRecover, f34)), arg1);
 }
 
+#ifdef TARGET_PC
+void SlgUnitEntSteamStateYell_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitEntSteamStateYell_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitEntSteamStateYell_dtor(SlgUnitEntSteamStateYell *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitEntSteamStateYell_dtor)(arg0 - offsetof(SlgUnitEntSteamStateYell, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitEntSteamStateYell_dtor)(arg0 - offsetof(SlgUnitEntSteamStateYell, f34));
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitEntSteamStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
+#else
 void SlgUnitEntSteamStateDestroy_dtorThunk(s32 arg0) {
+#endif
     M2C_UNK SlgUnitEntSteamStateDestroy_dtor(SlgUnitEntSteamStateDestroy *arg0, s32 arg1);
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgUnitEntSteamStateDestroy_dtor)(arg0 - offsetof(SlgUnitEntSteamStateDestroy, f34), arg1);
+#else
     ((M2C_UNK (*)(s32))SlgUnitEntSteamStateDestroy_dtor)(arg0 - offsetof(SlgUnitEntSteamStateDestroy, f34));
+#endif
 }
 
 void SlgUnitEntSteamThinker_dtorThunk(s32 arg0, s32 arg1) {
@@ -1151,7 +1243,11 @@ void SlgUnitEntSteamThinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitEntSteamThinker_dtor(arg0 - offsetof(SlgUnit, f34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitEntTank_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitEntTank_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitEntTank_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -1160,11 +1256,18 @@ void SlgUnitEntTank_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitEntTank_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitEntTank_ctor(void *arg0);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 M2C_UNK fn_801C1B48(void *a, u8 *b);
 

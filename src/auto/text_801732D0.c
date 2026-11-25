@@ -319,7 +319,11 @@ void fn_80170D1C(void*);
 void fn_80170FD4(void*,s32);
 s32 IzPadClient_GetDeviceType(s32);
 s32 IzFtoI(f32);
+#ifdef TARGET_PC
+f32 IzPointSegmentDistance(void*,void*,void*); /* PC: returns f32 (x87 st0) */
+#else
 void IzPointSegmentDistance(void*,void*,void*);
+#endif
 void IzVec_Normalize(void*,void*);
 void IzVec_Add(void*,void*,void*);
 void IzVec_Scale(void*,void*,f32);

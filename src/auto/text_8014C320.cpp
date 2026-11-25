@@ -145,7 +145,11 @@ static inline void releaseRef(RefObj8014 **slot) {
 }
 
 static inline u32 swap32(s32 tag) {
+#ifdef TARGET_PC
+    return SWV_FOURCC(tag); /* PC: only called with tag constants: a real byte swap of the value */
+#else
     return __lwbrx(&tag, 0);
+#endif
 }
 
 static inline BOOL isMgrBusy(T_lbl_8056FFBC *mgr) {
@@ -168,11 +172,24 @@ static inline BOOL isObjStateValid(SlgArmsCommandMenu *obj) {
 
 struct AttachObj8014 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_AttachObj8014; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_AttachObj8014, 0x8, void (*)(void *))((void *)this); }
+    void v1() { return SWV_VFN(swv_vt_AttachObj8014, 0xC, void (*)(void *))((void *)this); }
+    void v2() { return SWV_VFN(swv_vt_AttachObj8014, 0x10, void (*)(void *))((void *)this); }
+    s32 getAttach(s32 a0) { return SWV_VFN(swv_vt_AttachObj8014, 0x14, s32 (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual s32 getAttach(s32);
+#endif
 };
+#ifdef TARGET_PC
+/* PC: the definition is (sprite, s32 action, s32, s32 node, f32, f32); PPC passed ints in r3..r6 and floats in f1/f2
+   independently, so the decomp's (void *, s32, f32, s32, s32, f32) order is re-sorted here (decls and calls alike) */
+#define SlgArmsSprite_SetAction(o, a, f0, b, c, f1) SlgArmsSprite_SetAction(o, a, b, c, f0, f1)
+#endif
 M2C_UNK SlgArmsSprite_SetAction(void *, s32, f32, s32, s32, f32);
 
 struct VObjB4FC {
@@ -415,7 +432,11 @@ if(p->f1DC){p->f1DC->m800074F8();p->f1DC=0;}
  child=(MenuWindow8014 *)GnkTask_New(0x1D8);if(child){parent=arg0;if(arg0)parent=&p->f34;child=(MenuWindow8014 *)((Ctor3_8014C320)SlgArmsProtects_ctor)(child,arg0,parent);}p->f1DC=child;break;
 case 7:
 if(p->f1E4){p->f1E4->m800074F8();p->f1E4=0;}
+#ifdef TARGET_PC
+ child=(MenuWindow8014 *)GnkTask_New(0x1D4);if(child){parent=arg0;if(arg0)parent=&p->f34;child=(MenuWindow8014 *)((void *(*)(void *, void *, void *, s32, s32))SlgArmsHelpMe_ctor)(child,arg0,parent,0,0);}p->f1E4=child;break; /* PC: the PC def takes 5; r6/r7 reach only SlgArmsBase_ctor(this, r4, r5), which ignores them */
+#else
  child=(MenuWindow8014 *)GnkTask_New(0x1D4);if(child){parent=arg0;if(arg0)parent=&p->f34;child=(MenuWindow8014 *)((Ctor3_8014C320)SlgArmsHelpMe_ctor)(child,arg0,parent);}p->f1E4=child;break;
+#endif
 default:a=0;b=1;break;}
 if(a){SlgArmsCommandMenu_SaveScrFlags(arg0); first.obj_r=0;first.value.i=1;first.type=0;ScrWriteFlag(2,6,&first);releaseRef(&first.obj_r);second.obj_r=0;second.value.i=1;second.type=0;ScrWriteFlag(2,7,&second);releaseRef(&second.obj_r);}
                 if (b != 0) SlgArmsCommandMenu_RestoreScrFlags(arg0);
@@ -768,6 +789,50 @@ void SlgArmsCommandMenu_SetupSpr(SlgArmsCommandMenu *arg0) {
 
 struct SceneObj8014 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_SceneObj8014; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_SceneObj8014, 0x8, void (*)(void *))((void *)this); }
+    void v1() { return SWV_VFN(swv_vt_SceneObj8014, 0xC, void (*)(void *))((void *)this); }
+    void v2() { return SWV_VFN(swv_vt_SceneObj8014, 0x10, void (*)(void *))((void *)this); }
+    void v3() { return SWV_VFN(swv_vt_SceneObj8014, 0x14, void (*)(void *))((void *)this); }
+    void v4() { return SWV_VFN(swv_vt_SceneObj8014, 0x18, void (*)(void *))((void *)this); }
+    void v5() { return SWV_VFN(swv_vt_SceneObj8014, 0x1C, void (*)(void *))((void *)this); }
+    void v6() { return SWV_VFN(swv_vt_SceneObj8014, 0x20, void (*)(void *))((void *)this); }
+    void v7() { return SWV_VFN(swv_vt_SceneObj8014, 0x24, void (*)(void *))((void *)this); }
+    void v8() { return SWV_VFN(swv_vt_SceneObj8014, 0x28, void (*)(void *))((void *)this); }
+    void v9() { return SWV_VFN(swv_vt_SceneObj8014, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_SceneObj8014, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_SceneObj8014, 0x34, void (*)(void *))((void *)this); }
+    void v12() { return SWV_VFN(swv_vt_SceneObj8014, 0x38, void (*)(void *))((void *)this); }
+    void v13() { return SWV_VFN(swv_vt_SceneObj8014, 0x3C, void (*)(void *))((void *)this); }
+    void v14() { return SWV_VFN(swv_vt_SceneObj8014, 0x40, void (*)(void *))((void *)this); }
+    void v15() { return SWV_VFN(swv_vt_SceneObj8014, 0x44, void (*)(void *))((void *)this); }
+    void v16() { return SWV_VFN(swv_vt_SceneObj8014, 0x48, void (*)(void *))((void *)this); }
+    void v17() { return SWV_VFN(swv_vt_SceneObj8014, 0x4C, void (*)(void *))((void *)this); }
+    void v18() { return SWV_VFN(swv_vt_SceneObj8014, 0x50, void (*)(void *))((void *)this); }
+    void v19() { return SWV_VFN(swv_vt_SceneObj8014, 0x54, void (*)(void *))((void *)this); }
+    void v20() { return SWV_VFN(swv_vt_SceneObj8014, 0x58, void (*)(void *))((void *)this); }
+    void v21() { return SWV_VFN(swv_vt_SceneObj8014, 0x5C, void (*)(void *))((void *)this); }
+    void v22() { return SWV_VFN(swv_vt_SceneObj8014, 0x60, void (*)(void *))((void *)this); }
+    void v23() { return SWV_VFN(swv_vt_SceneObj8014, 0x64, void (*)(void *))((void *)this); }
+    void v24() { return SWV_VFN(swv_vt_SceneObj8014, 0x68, void (*)(void *))((void *)this); }
+    void v25() { return SWV_VFN(swv_vt_SceneObj8014, 0x6C, void (*)(void *))((void *)this); }
+    void v26() { return SWV_VFN(swv_vt_SceneObj8014, 0x70, void (*)(void *))((void *)this); }
+    void v27() { return SWV_VFN(swv_vt_SceneObj8014, 0x74, void (*)(void *))((void *)this); }
+    void v28() { return SWV_VFN(swv_vt_SceneObj8014, 0x78, void (*)(void *))((void *)this); }
+    void v29() { return SWV_VFN(swv_vt_SceneObj8014, 0x7C, void (*)(void *))((void *)this); }
+    void v30() { return SWV_VFN(swv_vt_SceneObj8014, 0x80, void (*)(void *))((void *)this); }
+    void v31() { return SWV_VFN(swv_vt_SceneObj8014, 0x84, void (*)(void *))((void *)this); }
+    void v32() { return SWV_VFN(swv_vt_SceneObj8014, 0x88, void (*)(void *))((void *)this); }
+    void v33() { return SWV_VFN(swv_vt_SceneObj8014, 0x8C, void (*)(void *))((void *)this); }
+    void v34() { return SWV_VFN(swv_vt_SceneObj8014, 0x90, void (*)(void *))((void *)this); }
+    void v35() { return SWV_VFN(swv_vt_SceneObj8014, 0x94, void (*)(void *))((void *)this); }
+    void v36() { return SWV_VFN(swv_vt_SceneObj8014, 0x98, void (*)(void *))((void *)this); }
+    void v37() { return SWV_VFN(swv_vt_SceneObj8014, 0x9C, void (*)(void *))((void *)this); }
+    void v38() { return SWV_VFN(swv_vt_SceneObj8014, 0xA0, void (*)(void *))((void *)this); }
+    void v39() { return SWV_VFN(swv_vt_SceneObj8014, 0xA4, void (*)(void *))((void *)this); }
+    s32 v40(s32 a0) { return SWV_VFN(swv_vt_SceneObj8014, 0xA8, s32 (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
@@ -779,6 +844,7 @@ struct SceneObj8014 {
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
     virtual s32 v40(s32);
+#endif
     /* the S801A67E0 members this file reads through the scene */
     u8 p14[0x66];
     s16 f7A;
@@ -1366,9 +1432,15 @@ void SlgArmsCommandMenu_RestoreScrFlags(SlgArmsCommandMenu *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void SlgArmsCommandMenu_dtor_thunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgArmsCommandMenu_dtor(void *, s32);
+    SlgArmsCommandMenu_dtor((void *)(arg0 - offsetof(SlgArmsCommandMenu, f34)), arg1);
+#else
 void SlgArmsCommandMenu_dtor_thunk(s32 arg0) {
     M2C_UNK SlgArmsCommandMenu_dtor(s32);
     SlgArmsCommandMenu_dtor(arg0 - offsetof(SlgArmsCommandMenu, f34));
+#endif
 }
 
 void SlgArmsCommandMenu_Procedure_thunk(s32 arg0, s32 arg1) {

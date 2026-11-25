@@ -146,15 +146,28 @@ struct ObjBase {
     u8 pad[0x10];
 };
 struct Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_Obj, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_Obj, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_Obj, 0x10, void (*)(void *))((void *)this); }
+    void destroy() { return SWV_VFN(swv_vt_Obj, 0x14, void (*)(void *))((void *)this); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void destroy();
+#endif
 };
 
 struct DelObj10 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj10; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj10, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj10();
+#endif
 };
 
-static inline void DeleteObj10(DelObj10 *p) { delete p; } 
+static inline void DeleteObj10(DelObj10 *p) { SWV_VDELETE(p); } 
 
 void IzTask_Kill(void *);
 void IzTask_Phase1Pre(); void IzTask_Phase1Post(); void IzTask_Phase2Post(); void IzTask_Phase3Pre(); void IzTask_Phase3Post();
@@ -876,7 +889,7 @@ void GnkBatchQueue_Clear(GnkBatchQueue *arg0) {
         }
         IzThread_Finish(arg0->f18);
         obj = ((DelObj10*)arg0->f18);
-        delete obj;
+        SWV_VDELETE(obj);
         arg0->f18 = NULL;
     }
     node = (GnkBatchQueue *)arg0->f14;
@@ -1013,7 +1026,7 @@ void GnkBatchInit(s32 arg0, s32 arg1) {
 
 void GnkBatchRelease(void) {
  extern s32 gGnkBatchQueue;
- if(gGnkBatchQueue) { delete (DelObj10 *)gGnkBatchQueue; gGnkBatchQueue=0; }
+ if(gGnkBatchQueue) { SWV_VDELETE((DelObj10 *)gGnkBatchQueue); gGnkBatchQueue=0; }
 }
 void GnkBatchUpdate(void) {
     void GnkBatchQueue_Update(GnkBatch *);
@@ -1063,6 +1076,9 @@ M2C_UNK GnkDecrypt(u8 arg0, s32 arg1, s32 arg2) {
  u32 i; u8 *p=(u8*)arg1;
  for(i=0;i<(u32)arg2;i++) p[i]=GnkDecryptTable[i%3][p[i]];
  for(i=arg2-1;i!=0;i--) p[i]-=(u8)(arg0+(u8)i+p[i-1]);
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 void GnkDecryptChunk(u8 arg0, T_fn_8000E67C_arg1 *arg1) {
@@ -1072,13 +1088,13 @@ void GnkDecryptChunk(u8 arg0, T_fn_8000E67C_arg1 *arg1) {
     u32 size;
 
     flags = arg1->fC;
-    if ((u16)((flags >> 8) | (flags << 8)) & 0x200) {
+    if ((u16)SWV_SWAP16(flags, ((flags >> 8) | (flags << 8))) & 0x200) {
         offset = arg1->f8;
         size = arg1->f4;
-        GnkDecrypt(arg0, (s32)arg1 + (((offset << 24) & 0xFF000000) | ((offset << 8) & 0xFF0000) | ((offset >> 8) & 0xFF00) | ((offset >> 24) & 0xFF)),
-                    ((size << 24) & 0xFF000000) | ((size << 8) & 0xFF0000) | ((size >> 8) & 0xFF00) | ((size >> 24) & 0xFF));
+        GnkDecrypt(arg0, (s32)arg1 + SWV_SWAP32(offset, (((offset << 24) & 0xFF000000) | ((offset << 8) & 0xFF0000) | ((offset >> 8) & 0xFF00) | ((offset >> 24) & 0xFF))),
+                    SWV_SWAP32(size, ((size << 24) & 0xFF000000) | ((size << 8) & 0xFF0000) | ((size >> 8) & 0xFF00) | ((size >> 24) & 0xFF)));
         flags = arg1->fC;
-        arg1->fC = (u16)((flags >> 8) | (flags << 8)) & ~0x200;
+        arg1->fC = (u16)SWV_SWAP16(flags, ((flags >> 8) | (flags << 8))) & ~0x200;
     }
 }
 

@@ -45,6 +45,10 @@ extern T_lbl_8056E020 lbl_8056E020;
 
 /* .rodata 0x803DB500-0x803DB588 of HyTev_SetupTexture's file */
 
+#ifdef TARGET_PC
+/* PC: the data is native little-endian; the Wii swapped both words and exchanged them */
+static inline u64 SwapU64LocalA(u64 v) { return v; }
+#else
 static inline u64 SwapU64LocalA(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
@@ -56,6 +60,7 @@ static inline u64 SwapU64LocalA(u64 v) {
     r.w[0] = __lwbrx(pb, 0);
     return r.q;
 }
+#endif
 
 void HyScrParam_SetCenter(S8039593C *arg0, f32 farg0, f32 farg1) {
     extern T_lbl_8056E020 lbl_8056E020;
@@ -115,9 +120,9 @@ s32 HyScmData_Bind(u32 *arg0, u8 *arg1) {
     u32 x;
     f32 y;
     u64 *p;
-    if (IzChunk_GetMagic((s32 *)arg1) == 0x4853434D) {
+    if (IzChunk_GetMagic((s32 *)arg1) == SWV_FOURCC(0x4853434D)) {
         header = (T803959E0_header *)IzChunk_GetData(arg1);
-        if (IzChunk_GetMagic((s32 *)header) == 0x4B46534D) {
+        if (IzChunk_GetMagic((s32 *)header) == SWV_FOURCC(0x4B46534D)) {
             data = (T_fn_803959E0_data *)IzChunk_GetData((u8 *)header);
             if (!(header->fC & 0x100)) IzChunk_Relocate((u8 *)header,1);
             x = data->f0;
@@ -143,6 +148,9 @@ void HyScmData_Release(s32 *arg0) {
     *arg0 = 0;
 }
 
+#ifdef TARGET_PC
+void IzCurve_EvalChannels(s32, s32, f32, f32); /* f32 *dst, const AnimTrack8039EF84 *track, f32 time, f32 scale (text_8039EC84.c) */
+#endif
 void HyScmData_Eval(s32 arg0, void **arg1, f32 farg2) {
 
     T_fn_80395B10_temp_r5 *temp_r5;

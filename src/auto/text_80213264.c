@@ -119,14 +119,40 @@ CmdEntry80213264 AdvSuspend_CommandTable[5] = {
 };
 #pragma cplusplus on
 #include "cpp/GnkTask.hpp"
-struct VSaveManager { u8 pad[0x10]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(void *, const char *); };
+struct VSaveManager { u8 pad[0x10]; 
+#ifdef TARGET_PC
+    void *swv_vt_VSaveManager; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_VSaveManager, 0x8, void (*)(void *))((void *)this); }
+    void v1() { return SWV_VFN(swv_vt_VSaveManager, 0xC, void (*)(void *))((void *)this); }
+    void v2() { return SWV_VFN(swv_vt_VSaveManager, 0x10, void (*)(void *))((void *)this); }
+    void v3() { return SWV_VFN(swv_vt_VSaveManager, 0x14, void (*)(void *))((void *)this); }
+    void v4() { return SWV_VFN(swv_vt_VSaveManager, 0x18, void (*)(void *))((void *)this); }
+    void v5() { return SWV_VFN(swv_vt_VSaveManager, 0x1C, void (*)(void *))((void *)this); }
+    void v6() { return SWV_VFN(swv_vt_VSaveManager, 0x20, void (*)(void *))((void *)this); }
+    void v7() { return SWV_VFN(swv_vt_VSaveManager, 0x24, void (*)(void *))((void *)this); }
+    void v8() { return SWV_VFN(swv_vt_VSaveManager, 0x28, void (*)(void *))((void *)this); }
+    void v9() { return SWV_VFN(swv_vt_VSaveManager, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_VSaveManager, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_VSaveManager, 0x34, void (*)(void *))((void *)this); }
+    void v12(void *a0, const char *a1) { return SWV_VFN(swv_vt_VSaveManager, 0x38, void (*)(void *, void *, const char *))((void *)this, a0, a1); }
+#else
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(void *, const char *);
+#endif
+     };
+#ifdef TARGET_PC
+static inline void SaveManagerPath(VSaveManager *self, void *path, const char *name) { self->v12(path,name); }
+#else
 extern "C" static inline void SaveManagerPath(VSaveManager *self, void *path, const char *name) { self->v12(path,name); }
+#endif
 
 static inline u32 swapSaveWord(u32 v) {
  u32 a = (v >> 8) & 0xff00;
  u32 b = (v << 8) & 0xff0000;
  a = __rlwimi(a, v, 8, 24, 31);
  b = __rlwimi(b, v, 24, 0, 7);
+#ifdef TARGET_PC
+ return v; /* PC: the data is little-endian, no swap */
+#endif
  return a | b;
 }
 
@@ -230,11 +256,11 @@ arg0->f58=1;
 GnkTagErrorf(arg0,lbl_803C96B0.s0);
 arg0->f9C=-1;error=-1;MrsUnit_SetResult(arg0,&error);return;
 case 0:
-arg0->f94=(MrsMemory_GetAreaAddr(3));
+arg0->f94=PC_CAST(S80213CA4 *)(MrsMemory_GetAreaAddr(3));
 capacity=MrsMemory_GetAreaSize(3);data=arg0->f94;
 arg0->f98=capacity;arg0->f9C=0;
 if(!((u8 *)data) || (u32)capacity<=0x20) {invalid=-1;MrsUnit_SetResult(arg0,&invalid);return;}
-data->f0=0x41535650;data->f4=0;data->f8=0x10000000;
+data->f0=SWV_FOURCC(0x41535650);data->f4=0;data->f8=SWV_FOURCC(0x10000000);
 data->fE=0;data->fC=0;
 arg0->f9C=0x10;
 chunk=(T_AdvSuspend_CmdMemSave_chunk *)(((u8 *)data)+swapSaveWord(data->f8));
@@ -268,7 +294,7 @@ if(position>arg0->f98||result<=0)goto fail;
 arg0->f58++;return;
 case 3:
 IzHslElement_ctorRoot(&path);path.f0=lbl_803E7A88;
-SaveManagerPath(MrsUnitManager_Get(),&path,lbl_803C96B0.s14);
+SaveManagerPath(PC_CAST(VSaveManager *)MrsUnitManager_Get(),&path,lbl_803C96B0.s14);
 IzHslWriter_Build(&buffer,&path,0,0x40000);
 copy=(S80213CA4 *)(arg0->f94_b+arg0->f9C);
 bytes=buffer.f4;
@@ -278,7 +304,7 @@ IzMemCopy(copy,buffer.f0,buffer.f4);
 GnkDeleteArray(buffer.f0);IzHslElement_dtor(&path,0);
 copy=(S80213CA4 *)(arg0->f94_b+arg0->f9C);
 if((arg0->f9C+=0x10)>arg0->f98)goto fail;
-copy->f0=0x454f4643;copy->f4=0;copy->f8=0x10000000;
+copy->f0=SWV_FOURCC(0x454f4643);copy->f4=0;copy->f8=SWV_FOURCC(0x10000000);
 copy->fE=0;copy->fC=0;
 arg0->f94->f4=swapSaveWord(arg0->f9C-0x10);
 capacity=SysSuspendWork_GetAdvWorkSize();dest=SysSuspendWork_GetAdvWork();
@@ -389,8 +415,8 @@ s32 total=0;
 T_AdvSuspend_SaveGame_data *data =&arg0->f10;
 s32 result;
 s32 manager;
-arg0->f0=0x41535647;
-arg0->f8=0x10000000;
+arg0->f0=SWV_FOURCC(0x41535647);
+arg0->f8=SWV_FOURCC(0x10000000);
 arg0->fE=0;
 arg0->fC=0;
 result=ScrFlag_SaveGame(ScrFlag_Get(),data,arg1-0x10);
@@ -414,7 +440,7 @@ s32 AdvSuspend_LoadGame(const S80213CA4 *arg0) {
     u32 b;
     s32 h;
 
-    if (arg0->f0 != 'ASVG') {
+    if (arg0->f0 != SWV_FOURCC('ASVG')) {
         return 0;
     }
     data = &arg0->f10;
@@ -424,20 +450,32 @@ s32 AdvSuspend_LoadGame(const S80213CA4 *arg0) {
     h = MrsGetUnit(0x100D);
     a = data->f4;
     b = data->f8;
-    return AdvCameraPicture_LoadFilm(h, (u8 *)((((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24)) + (u32)data + (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24))), 2) != 0;
+    return AdvCameraPicture_LoadFilm(h, (u8 *)(SWV_SWAP32(a, (((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24))) + (u32)data + SWV_SWAP32(b, (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24)))), 2) != 0;
 }
 
 s32 AdvSuspend_CalcGameSize(void) {
     s32 MrsGetUnit(s32);
+#ifdef TARGET_PC
+    s32 ScrFlag_GetGameSaveSize(s32);
+#else
     s32 ScrFlag_GetGameSaveSize();
+#endif
     s32 ScrFlag_Get();
     s32 AdvCameraPicture_CalcFilmSize(s32, s32);
     s32 temp_r30;
     s32 temp_r31;
 
     temp_r30 = MrsGetUnit(0x100D);
+#ifdef TARGET_PC
+    /* PC: r3 = ScrFlag_Get(), passed below */
+#else
     ScrFlag_Get();
+#endif
+#ifdef TARGET_PC
+    temp_r31 = (0, ScrFlag_GetGameSaveSize(ScrFlag_Get()) + 0x10);
+#else
     temp_r31 = (0, ScrFlag_GetGameSaveSize() + 0x10);
+#endif
     return temp_r31 + AdvCameraPicture_CalcFilmSize(temp_r30, 2);
 }
 
@@ -453,8 +491,8 @@ s32 total=0;
 T_AdvSuspend_SaveGame_data *data =&arg0->f10;
 s32 result;
 s32 manager;
-arg0->f0=0x41535653;
-arg0->f8=0x10000000;
+arg0->f0=SWV_FOURCC(0x41535653);
+arg0->f8=SWV_FOURCC(0x10000000);
 arg0->fE=0;
 arg0->fC=0;
 result=ScrFlag_SaveSystem(ScrFlag_Get(),data,arg1-0x10);
@@ -478,7 +516,7 @@ s32 AdvSuspend_LoadSystem(const S80213CA4 *arg0) {
     u32 b;
     s32 h;
 
-    if (arg0->f0 != 'ASVS') {
+    if (arg0->f0 != SWV_FOURCC('ASVS')) {
         return 0;
     }
     data = &arg0->f10;
@@ -488,20 +526,32 @@ s32 AdvSuspend_LoadSystem(const S80213CA4 *arg0) {
     h = MrsGetUnit(0x100D);
     a = data->f4;
     b = data->f8;
-    return AdvCameraPicture_LoadFilm(h, (u8 *)((((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24)) + (u32)data + (((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24))), 1) != 0;
+    return AdvCameraPicture_LoadFilm(h, (u8 *)(SWV_SWAP32(b, (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24))) + (u32)data + SWV_SWAP32(a, (((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24)))), 1) != 0;
 }
 
 s32 AdvSuspend_CalcSystemSize(void)
 {
   s32 MrsGetUnit(s32);
+#ifdef TARGET_PC
+  s32 ScrFlag_GetSystemSaveSize(s32);
+#else
   s32 ScrFlag_GetSystemSaveSize();
+#endif
   s32 ScrFlag_Get();
   s32 AdvCameraPicture_CalcFilmSize(s32, s32);
   s32 temp_r30;
   s32 temp_r31;
   temp_r30 = MrsGetUnit(0x100D);
+#ifdef TARGET_PC
+  /* PC: r3 = ScrFlag_Get(), passed below */
+#else
   ScrFlag_Get();
+#endif
+#ifdef TARGET_PC
+  temp_r31 = (0, ScrFlag_GetSystemSaveSize(ScrFlag_Get()) + 0x10);
+#else
   temp_r31 = (0, ScrFlag_GetSystemSaveSize() + 0x10);
+#endif
   return temp_r31 + AdvCameraPicture_CalcFilmSize(temp_r30, 1);
 }
 
@@ -509,7 +559,7 @@ s32 AdvSuspend_CheckGame(const S80213CA4 *arg0) {
     s32 ScrFlag_CheckSaveData(s32, const void *);
     s32 ScrFlag_Get();
 
-    if (arg0->f0 != 'ASVG') {
+    if (arg0->f0 != SWV_FOURCC('ASVG')) {
         return 0;
     }
     return ScrFlag_CheckSaveData(ScrFlag_Get(), &arg0->f10) != 0;
@@ -519,7 +569,7 @@ s32 AdvSuspend_CheckSystem(const S80213CA4 *arg0) {
     s32 ScrFlag_CheckSaveData(s32, const void *);
     s32 ScrFlag_Get();
 
-    if (arg0->f0 != 'ASVS') {
+    if (arg0->f0 != SWV_FOURCC('ASVS')) {
         return 0;
     }
     return ScrFlag_CheckSaveData(ScrFlag_Get(), &arg0->f10) != 0;
@@ -536,6 +586,9 @@ s32 fn_802141F4(const S80213CA4 *arg0) {
     size = arg0->f8;
     lo = (size >> 24) | ((size >> 8) & 0xFF00);
     hi = (size << 24) | ((size << 8) & 0xFF0000);
+#ifdef TARGET_PC
+    lo = size; hi = 0; /* PC: the data is little-endian, no swap */
+#endif
     {
         T_AdvSuspend_CmdMemSave_chunk *chunk = (T_AdvSuspend_CmdMemSave_chunk *)((u8 *)arg0 + (lo | hi));
         temp_r31 = GnuChunk_Find(chunk->f10, 0x53504552, 0);

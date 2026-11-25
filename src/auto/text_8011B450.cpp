@@ -408,9 +408,17 @@ typedef struct {
     f32 w;
 } Vec4;
 
+#ifdef TARGET_PC
+void *SlgUnitStateBeginTurn_ctor(void *, s32, s32, s32, s32);
+#else
 void *SlgUnitStateBeginTurn_ctor(void *);
+#endif
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *a, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
 
 s32 IzIRand(s32);
@@ -425,9 +433,21 @@ void SlgUnitShot_ScatterTarget(void *arg0, f32 arg1);
 
 /* T_fn_8011B450_arg0: what arg0 of SlgUnitDiana_ctor points to */
 typedef struct T_fn_8011B450_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_8011B450_arg0;
+#ifdef TARGET_PC
+void *SlgUnitDiana_ctor(T_fn_8011B450_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: r4-r7 forwarded to SlgUnit_ctor */
+#else
 void *SlgUnitDiana_ctor(T_fn_8011B450_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor(void *a);
+#endif
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitDiana_vtbl);
     arg0->f34 = &SlgUnitDiana_vtbl[14];
     return arg0;
@@ -435,7 +455,11 @@ void *SlgUnitDiana_ctor(T_fn_8011B450_arg0 *arg0) {
 
 s32 SlgUnitDiana_CreateState(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
  void *GnkTask_New(s32);
+#ifdef TARGET_PC
+ void *SlgUnitDianaStateBeginTurn_ctor(T_fn_8011D3D0_arg0 *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4); void *SlgUnitDianaStateAtkNormal_ctor(S8011B6F0 *, void *, s32, s32, s32); void *SlgUnitDianaStateAtkSpecial2_ctor(T_fn_8011D3D0_arg0 *, void *, s32, s32, s32); void *SlgUnitDianaStateAtkSpecial_ctor(T_fn_8011D3D0_arg0 *, void *, s32, s32, s32);
+#else
  void *SlgUnitDianaStateBeginTurn_ctor(T_fn_8011D3D0_arg0 *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4); void *SlgUnitDianaStateAtkNormal_ctor(void *, void *, s32, s32, s32); void *SlgUnitDianaStateAtkSpecial2_ctor(T_fn_8011D3D0_arg0 *, void *, s32, s32, s32); void *SlgUnitDianaStateAtkSpecial_ctor(T_fn_8011D3D0_arg0 *, void *, s32, s32, s32);
+#endif
  s32 fn_801C113C(void *);
  T_fn_8011D3D0_arg0 *p;
  s32 flag;
@@ -452,7 +476,11 @@ s32 SlgUnitDiana_CreateState(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
  flag=fn_801C113C(arg0)==1;
  if(flag) {
  p=(T_fn_8011D3D0_arg0 *)(GnkTask_New(0x1C4));
+#ifdef TARGET_PC
+ if(p) p=(T_fn_8011D3D0_arg0 *)(SlgUnitDianaStateAtkNormal_ctor((S8011B6F0 *)p,arg0,arg1,arg2,arg3));
+#else
  if(p) p=(T_fn_8011D3D0_arg0 *)(SlgUnitDianaStateAtkNormal_ctor(p,arg0,arg1,arg2,arg3));
+#endif
  return (s32)p;
  }
  break;
@@ -471,8 +499,13 @@ s32 SlgUnitDiana_CreateState(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 }
 
 void SlgUnitDiana_Slot60(SlgUnitDiana *arg0) {
+#ifdef TARGET_PC
+    void SlgUnit_Slot60(void *);
+    SlgUnit_Slot60(arg0); /* PC: r3 = arg0 */
+#else
     M2C_UNK SlgUnit_Slot60();
     SlgUnit_Slot60();
+#endif
     if ((s32) arg0->f3B4 == 2) {
         arg0->fA4 = (s32) (arg0->fA4 & 0xBFFFFFFF);
     }
@@ -480,7 +513,11 @@ void SlgUnitDiana_Slot60(SlgUnitDiana *arg0) {
 
 void *SlgUnitDianaStateBeginTurn_ctor(T_fn_8011D3D0_arg0 *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
 
+#ifdef TARGET_PC
+    SlgUnitStateBeginTurn_ctor(arg0, (s32)unused1, unused2, unused3, unused4); /* PC: r3-r7 passed through */
+#else
     SlgUnitStateBeginTurn_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitDianaStateBeginTurn_vtbl);
     arg0->f34 = &SlgUnitDianaStateBeginTurn_vtbl[14];
     arg0->f60 = 0;
@@ -505,11 +542,20 @@ void SlgUnitDianaStateBeginTurn_Phase2Pre(SlgUnitDianaStateBeginTurn *arg0) {
     IzTask_Phase2Pre(arg0);
 }
 
+#ifdef TARGET_PC
+void *SlgUnitDianaStateAtkNormal_ctor(S8011B6F0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: r4-r7 forwarded */
+    void *SlgUnitStateAtkNormal_ctor(void *, s32, s32, s32, s32);
+#else
 void *SlgUnitDianaStateAtkNormal_ctor(S8011B6F0 *arg0) {
     M2C_UNK SlgUnitStateAtkNormal_ctor(void *);
+#endif
     M2C_UNK IzMemSet(s32, s32, s32);
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, (s32) arg1, arg2, arg3, arg4);
+#else
     SlgUnitStateAtkNormal_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitDianaStateAtkNormal_vtbl;
     arg0->f34 = &SlgUnitDianaStateAtkNormal_vtbl[14];
     IzMemSet((s32) arg0->f88, 0, 0x18);
@@ -774,7 +820,11 @@ SlgUnit_RestartAbk((s32)self->f4C,0x29cc);
 typedef struct Vec4Words { u32 w[sizeof(Vec4) / 4]; } Vec4Words; /* Vec4 as words: C++ would copy it member by member */
 void SlgUnitDianaStateAtkNormal_GetTargetOffset(M2C_UNK arg0, Vec4 *arg1) {
     M2C_UNK SlgUnit_UpdateTransform(void *);
+#ifdef TARGET_PC
+    f32 IzPointSegmentDistance(void *, void *, void *); /* PC: returns f32 (x87 st0) */
+#else
     M2C_UNK IzPointSegmentDistance(void *, void *, void *);
+#endif
     M2C_UNK IzVec_Sub(void *, void *, void *);
     extern T_lbl_8056FFBC *gSlgWork;
     f32 v[8];
@@ -851,9 +901,15 @@ void SlgUnitDianaStateAtkNormal_BeginStep(void) {
 
 }
 
+#ifdef TARGET_PC
+void *SlgUnitDianaStateAtkSpecial2_ctor(T_fn_8011D3D0_arg0 *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
+    void *SlgUnitStateAtkSpecial_ctor(void *, void *, s32, s32, s32);
+    SlgUnitStateAtkSpecial_ctor(arg0, unused1, unused2, unused3, unused4); /* PC: r3 = arg0 */ /* PC: r4-r7 passed through */
+#else
 void *SlgUnitDianaStateAtkSpecial2_ctor(T_fn_8011D3D0_arg0 *arg0) {
     M2C_UNK SlgUnitStateAtkSpecial_ctor();
     SlgUnitStateAtkSpecial_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitDianaStateAtkSpecial2_vtbl);
     arg0->f34 = &SlgUnitDianaStateAtkSpecial2_vtbl[14];
     return arg0;
@@ -904,10 +960,17 @@ void SlgUnitDianaStateAtkSpecial2_OnMessage(void *arg0, s32 arg1) {
     }
 }
 
+#ifdef TARGET_PC
+void *SlgUnitDianaStateAtkSpecial_ctor(T_fn_8011D3D0_arg0 *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
+    void *SlgUnitStateAtkSpecial_ctor(void *, void *, s32, s32, s32);
+
+    SlgUnitStateAtkSpecial_ctor(arg0, unused1, unused2, unused3, unused4); /* PC: r3 = arg0 */ /* PC: r4-r7 passed through */
+#else
 void *SlgUnitDianaStateAtkSpecial_ctor(T_fn_8011D3D0_arg0 *arg0) {
     M2C_UNK SlgUnitStateAtkSpecial_ctor();
     
     SlgUnitStateAtkSpecial_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitDianaStateAtkSpecial_vtbl);
     arg0->f34 = &SlgUnitDianaStateAtkSpecial_vtbl[14];
     arg0->f78 = lbl_803BD090;
@@ -1059,7 +1122,11 @@ void SlgUnitDianaStateAtkSpecial_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitDianaStateAtkSpecial_dtor((S_fn_8011D5E8_arg0 *)((void *)(arg0 - offsetof(S_fn_8011D5E8_arg0, f34))), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitGemini_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitGemini_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitGemini_ctor(void *arg0);
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -1068,6 +1135,9 @@ void SlgUnitGemini_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         ((void * (*)(void *, void *, s32, s32, s32))SlgUnitGemini_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitGemini_ctor(void *arg0);
@@ -1098,8 +1168,20 @@ extern const f32 lbl_80572934 = 30.0f;  /* 0x80572934 */
 extern const f32 lbl_80572938 = 500.0f;
 
 /* data (moved from auto_data/rodata_803BC810.c) */
+#ifdef TARGET_PC
+extern const u8 lbl_803BD090[32] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x09, 0x44, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 lbl_803BD090[32] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x44, 0x09, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+#endif
+#ifdef TARGET_PC
+extern const u8 lbl_803BD0B0[176] = { 0x00, 0x00, 0x20, 0xC2, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0x41, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x42, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0x41, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x70, 0xC2, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, 0xC2, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xE0, 0xC1, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, 0x42, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xE0, 0xC1, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x70, 0xC2, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x70, 0x42, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0x41, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0xC2, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0xC1, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0xC2, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0xC1, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x48, 0x42, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x41, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x48, 0x42, 0x00, 0x00, 0x00, 0x00 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 lbl_803BD0B0[176] = { 0xC2, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x41, 0xF0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x42, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x41, 0xF0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC2, 0x70, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC2, 0x40, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0xE0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x42, 0x40, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0xE0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC2, 0x70, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x42, 0x70, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x41, 0xA0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC2, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0xA0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC2, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x42, 0x48, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x41, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x42, 0x48, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+#endif
+#ifdef TARGET_PC
+extern const u8 lbl_803BD160[48] = { 0x71, 0x5C, 0x00, 0x00, 0x8F, 0xA3, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x1C, 0x27, 0x00, 0x00, 0xE4, 0xD8, 0xFF, 0xFF, 0x00, 0x40, 0x00, 0x00, 0x00, 0xC0, 0xFF, 0xFF, 0xC8, 0xF1, 0xFF, 0xFF, 0x38, 0x0E, 0x00, 0x00, 0x55, 0x75, 0x00, 0x00, 0xAB, 0x8A, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00 }; /* PC: fields byte-reversed (tools/be_tables.py) */
+#else
 extern const u8 lbl_803BD160[48] = { 0x00, 0x00, 0x5C, 0x71, 0xFF, 0xFF, 0xA3, 0x8F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x27, 0x1C, 0xFF, 0xFF, 0xD8, 0xE4, 0x00, 0x00, 0x40, 0x00, 0xFF, 0xFF, 0xC0, 0x00, 0xFF, 0xFF, 0xF1, 0xC8, 0x00, 0x00, 0x0E, 0x38, 0x00, 0x00, 0x75, 0x55, 0xFF, 0xFF, 0x8A, 0xAB, 0x00, 0x00, 0x00, 0x00 };
+#endif
 
 } /* extern "C" */

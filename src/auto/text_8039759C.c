@@ -143,14 +143,18 @@ s32 HySprData_Bind(u32 *arg0, u8 *arg1) {
     arg0[4] = 3;
     arg0[5] = 2;
     arg0[6] = 3;
-    if (IzChunk_GetMagic((s32 *) arg1) == 0x48535052) {
+    if (IzChunk_GetMagic((s32 *) arg1) == SWV_FOURCC(0x48535052)) {
         var_r31 = (T80397640_var_r31 *)IzChunk_GetData(arg1);
-        if (IzChunk_GetMagic((s32 *) var_r31) == 0x4B535052) {
+        if (IzChunk_GetMagic((s32 *) var_r31) == SWV_FOURCC(0x4B535052)) {
             if (!(var_r31->fC & 0x100)) {
                 IzChunk_Relocate(((u8 *)var_r31), 1);
             }
             arg0[0] = (u32) IzChunk_GetData(((u8 *)var_r31));
+#ifdef TARGET_PC
+            HySprData_SwapData((void *) arg0[0]); /* PC: r3 = IzChunk_GetData() result */
+#else
             HySprData_SwapData();
+#endif
             arg0[1] = (u32) arg1;
             return 1;
         }

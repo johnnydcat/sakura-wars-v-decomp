@@ -26,15 +26,42 @@ char lbl_80415A08[] = "#%08x[%d]: printvar %sVAR_%d(%d) = %d\n";
 #pragma cplusplus on
 /* nw4r::snd::detail::MmlParser: its vtable is CommandProc, NoteOnCommandProc */
 struct MmlParser {
+#ifdef TARGET_PC
+ void *swv_vt_MmlParser; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+ void command(MmlSeqTrack *a0, s32 a1, s32 a2, s32 a3) const { return SWV_VFN(swv_vt_MmlParser, 0x8, void (*)(void *, MmlSeqTrack *, s32, s32, s32))((void *)this, a0, a1, a2, a3); }
+ void note(MmlSeqTrack *a0, s32 a1, s32 a2, s32 a3, s32 a4) const { return SWV_VFN(swv_vt_MmlParser, 0xC, void (*)(void *, MmlSeqTrack *, s32, s32, s32, s32))((void *)this, a0, a1, a2, a3, a4); }
+ s32 slot2() { return SWV_VFN(swv_vt_MmlParser, 0x10, s32 (*)(void *))((void *)this); }
+#else
  virtual void command(MmlSeqTrack *, s32, s32, s32) const;
  virtual void note(MmlSeqTrack *, s32, s32, s32, s32) const;
  virtual s32 slot2();
+#endif
 };
 
 
 
 
 struct FxObj {
+#ifdef TARGET_PC
+    void *swv_vt_FxObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void destroy(s32 a0) { return SWV_VFN(swv_vt_FxObj, 0x8, void (*)(void *, s32))((void *)this, a0); }
+    void slot1() { return SWV_VFN(swv_vt_FxObj, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_FxObj, 0x10, void (*)(void *))((void *)this); }
+    void slot3() { return SWV_VFN(swv_vt_FxObj, 0x14, void (*)(void *))((void *)this); }
+    void slot4() { return SWV_VFN(swv_vt_FxObj, 0x18, void (*)(void *))((void *)this); }
+    void slot5() { return SWV_VFN(swv_vt_FxObj, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_FxObj, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_FxObj, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_FxObj, 0x28, void (*)(void *))((void *)this); }
+    void slot9() { return SWV_VFN(swv_vt_FxObj, 0x2C, void (*)(void *))((void *)this); }
+    void slot10() { return SWV_VFN(swv_vt_FxObj, 0x30, void (*)(void *))((void *)this); }
+    void slot11() { return SWV_VFN(swv_vt_FxObj, 0x34, void (*)(void *))((void *)this); }
+    void slot12() { return SWV_VFN(swv_vt_FxObj, 0x38, void (*)(void *))((void *)this); }
+    void slot13() { return SWV_VFN(swv_vt_FxObj, 0x3C, void (*)(void *))((void *)this); }
+    void slot14() { return SWV_VFN(swv_vt_FxObj, 0x40, void (*)(void *))((void *)this); }
+    void slot15() { return SWV_VFN(swv_vt_FxObj, 0x44, void (*)(void *))((void *)this); }
+    void slot16() { return SWV_VFN(swv_vt_FxObj, 0x48, void (*)(void *))((void *)this); }
+#else
     virtual void destroy(s32 flag);
     virtual void slot1();
     virtual void slot2();
@@ -52,6 +79,7 @@ struct FxObj {
     virtual void slot14();
     virtual void slot15();
     virtual void slot16();
+#endif
 };
 
 extern "C" void FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(PoolImpl *, void *);
@@ -68,12 +96,21 @@ s32 CountImpl__Q44nw4r3snd6detail8PoolImplCFv(PoolImpl *arg0);
 
 void * AllocImpl__Q44nw4r3snd6detail8PoolImplFv(PoolImpl *arg0);
 
+#ifdef TARGET_PC
+void OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv(void *arg0);
+
+void OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv(void *arg0) {
+    void Update__Q44nw4r3snd6detail9SeqPlayerFv(void *arg0);
+    Update__Q44nw4r3snd6detail9SeqPlayerFv(arg0);
+}
+#else
 void OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv(void);
 
 void OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv(void) {
     void Update__Q44nw4r3snd6detail9SeqPlayerFv();
     Update__Q44nw4r3snd6detail9SeqPlayerFv();
 }
+#endif
 
 #pragma cplusplus on
 extern "C" M2C_UNK OnShutdownSoundThread__Q44nw4r3snd6detail9SeqPlayerFv(s32 arg0) {
@@ -116,12 +153,21 @@ void fn_8029D190(s32 arg0) {
     InvalidateWaveData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(arg0 - offsetof(SeqPlayer, mDisposeCallback));
 }
 
+#ifdef TARGET_PC
+void fn_8029D1A0(s32 arg0, u32 arg1, u32 arg2);
+
+void fn_8029D1A0(s32 arg0, u32 arg1, u32 arg2) { /* PC: thunk, r4/r5 (start, end) pass through */
+    M2C_UNK InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(s32, u32, u32);
+    InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(arg0 - offsetof(SeqPlayer, mDisposeCallback), arg1, arg2);
+}
+#else
 void fn_8029D1A0(s32 arg0);
 
 void fn_8029D1A0(s32 arg0) {
     M2C_UNK InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(s32);
     InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(arg0 - offsetof(SeqPlayer, mDisposeCallback));
 }
+#endif
 
 void fn_8029D1B0(s32 arg0);
 
@@ -133,8 +179,12 @@ void fn_8029D1B0(s32 arg0) {
 void fn_8029D1C0(s32 arg0);
 
 void fn_8029D1C0(s32 arg0) {
+#ifdef TARGET_PC
+    OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv((void *)(arg0 - offsetof(SeqPlayer, mPlayerCallback)));
+#else
     void OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv();
     OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv(arg0 - offsetof(SeqPlayer, mPlayerCallback));
+#endif
 }
 
 s32 ReadArg__Q44nw4r3snd6detail9MmlParserCFPPCUcPQ44nw4r3snd6detail9SeqPlayerPQ44nw4r3snd6detail8SeqTrackQ54nw4r3snd6detail9MmlParser10SeqArgType(const struct MmlParser *, const u8 **, SeqPlayer *, SeqTrack *, s32);
@@ -383,7 +433,7 @@ s32 ReadArg__Q44nw4r3snd6detail9MmlParserCFPPCUcPQ44nw4r3snd6detail9SeqPlayerPQ4
         } else if (idx < 0x30) {
             p = (s16 *)GetVariablePtr__Q44nw4r3snd6detail8SeqTrackFi(arg3, idx - 0x20);
         } else {
-            p = NULL;
+            p = PC_CAST(s16 *)NULL;
         }
         if (p != NULL) {
             return *p;
@@ -463,9 +513,9 @@ void AllocTrack__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPQ44nw4r3snd6detail9Se
     void *AllocImpl__Q44nw4r3snd6detail8PoolImplFv(PoolImpl *);
     MmlSeqTrack *p;
 
-    p = AllocImpl__Q44nw4r3snd6detail8PoolImplFv(&arg0->mTrackPool);
+    p = PC_CAST(MmlSeqTrack *)AllocImpl__Q44nw4r3snd6detail8PoolImplFv(&arg0->mTrackPool);
     if (p == NULL) {
-        p = NULL;
+        p = PC_CAST(MmlSeqTrack *)NULL;
     } else if (p != NULL) {
         p = __ct__Q44nw4r3snd6detail11MmlSeqTrackFv(p);
     }
@@ -837,7 +887,7 @@ void SpeakerOnCallback__Q34nw4r3snd13RemoteSpeakerFll(s32 arg0, s32 arg1) {
         callback = entry->mWpadCallback;
         if (callback != NULL) {
             callback(arg0, arg1);
-            entry->mWpadCallback = NULL;
+            entry->mWpadCallback = PC_CAST(void (*)(s32, s32))NULL;
         }
     }
     entry->mCommandBusyFlag = 0;
@@ -873,7 +923,7 @@ void SpeakerPlayCallback__Q34nw4r3snd13RemoteSpeakerFll(s32 arg0, s32 arg1) {
         callback = info->mWpadCallback;
         if (callback != NULL) {
             callback(arg0, arg1);
-            info->mWpadCallback = NULL;
+            info->mWpadCallback = PC_CAST(void (*)(s32, s32))NULL;
         }
     }
     info->mCommandBusyFlag = 0;
@@ -909,7 +959,7 @@ void SpeakerOffCallback__Q34nw4r3snd13RemoteSpeakerFll(s32 arg0, s32 arg1) {
         callback = entry->mWpadCallback;
         if (callback != NULL) {
             callback(arg0, arg1);
-            entry->mWpadCallback = NULL;
+            entry->mWpadCallback = PC_CAST(void (*)(s32, s32))NULL;
         }
     }
     entry->mCommandBusyFlag = 0;

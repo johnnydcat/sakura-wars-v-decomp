@@ -1,9 +1,15 @@
 /* Functions from 0x8029F370 to 0x802A0888, a part of text_8029D120.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "nw4r/snd_SoundThread.h"
+#ifdef TARGET_PC
+#pragma cplusplus on
+#include "nw4r/snd_SeqPlayer.h"
+#pragma cplusplus reset
+#else
 #pragma cplusplus on /* SeqTrackAllocator and NoteOnCallback are C++ classes */
 #include "nw4r/snd_SeqPlayer.h"
 #pragma cplusplus reset
+#endif
 
 extern s8 lbl_80570188;
 
@@ -23,16 +29,30 @@ SndSoundThread *GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
 
 /* nw4r::snd::detail::NoteOnCallback */
 struct NoteOnCallback {
+#ifdef TARGET_PC
+    void *swv_vt_NoteOnCallback; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_NoteOnCallback, 0x8, void (*)(void *))((void *)this); }
+    void NoteOn(SeqPlayer *a0, s32 a1, s32 a2) { return SWV_VFN(swv_vt_NoteOnCallback, 0xC, void (*)(void *, SeqPlayer *, s32, s32))((void *)this, a0, a1, a2); }
+#else
     virtual void v0();
     virtual void NoteOn(SeqPlayer *player, s32 bankNo, s32 noteOnInfo);
+#endif
 };
 
 /* nw4r::snd::detail::SeqTrackAllocator */
 struct SeqTrackAllocator {
+#ifdef TARGET_PC
+    void *swv_vt_SeqTrackAllocator; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_SeqTrackAllocator, 0x8, void (*)(void *))((void *)this); }
+    SeqTrack *AllocTrack(SeqPlayer *a0) { return SWV_VFN(swv_vt_SeqTrackAllocator, 0xC, SeqTrack * (*)(void *, SeqPlayer *))((void *)this, a0); }
+    void FreeTrack(SeqTrack *a0) { return SWV_VFN(swv_vt_SeqTrackAllocator, 0x10, void (*)(void *, SeqTrack *))((void *)this, a0); }
+    s32 GetAllocatableTrackCount() { return SWV_VFN(swv_vt_SeqTrackAllocator, 0x14, s32 (*)(void *))((void *)this); }
+#else
     virtual void v0();
     virtual SeqTrack *AllocTrack(SeqPlayer *player);
     virtual void FreeTrack(SeqTrack *track);
     virtual s32 GetAllocatableTrackCount();
+#endif
 };
 
 typedef struct AlarmOwner {
@@ -425,7 +445,7 @@ void Pause__Q44nw4r3snd6detail9SeqPlayerFb(SeqPlayer *arg0, u8 arg1) {
     OSLockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
     arg0->mPauseFlag = arg1;
     for (i = 0; i < 0x10; i++) {
-        SeqTrack *t = i > 15 ? NULL : arg0->mTracks[i];
+        SeqTrack *t = i > 15 ? PC_CAST(SeqTrack *) NULL : arg0->mTracks[i];
         if (t != 0) {
             PauseAllChannel__Q44nw4r3snd6detail8SeqTrackFb(t, arg1);
         }
@@ -596,7 +616,7 @@ s16 *GetVariablePtr__Q44nw4r3snd6detail9SeqPlayerFi(SeqPlayer *arg0, s32 arg1) {
     if (arg1 < 0x20) {
         return &lbl_8048C208[arg1 - 0x10];
     }
-    return NULL;
+    return PC_CAST(s16 *) NULL;
 }
 
 void Update__Q44nw4r3snd6detail9SeqPlayerFv(SeqPlayer *arg0) {
@@ -631,7 +651,11 @@ extern "C" void UpdateTick__Q44nw4r3snd6detail9SeqPlayerFi(SeqPlayer *arg0, s32 
 
  M2C_UNK UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(SndSoundThread *,void *);
  
+#ifdef TARGET_PC
+ s32 ParseNextTick__Q44nw4r3snd6detail9SeqPlayerFb(SeqPlayer *, bool);
+#else
  s32 ParseNextTick__Q44nw4r3snd6detail9SeqPlayerFb(void *, s32);
+#endif
  
  s32 i;
  void *part;
@@ -697,7 +721,11 @@ SndSoundThread *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 
 M2C_UNK UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(SndSoundThread *,void *);
 
+#ifdef TARGET_PC
+s32 ParseNextTick__Q44nw4r3snd6detail9SeqPlayerFb(SeqPlayer *, bool);
+#else
 s32 ParseNextTick__Q44nw4r3snd6detail9SeqPlayerFb(void *,s32);
+#endif
 
 M2C_UNK ReleaseAllChannel__Q44nw4r3snd6detail8SeqTrackFi(void *,s32);
 M2C_UNK FreeAllChannel__Q44nw4r3snd6detail8SeqTrackFv(void *);

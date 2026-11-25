@@ -24,12 +24,20 @@ M2C_UNK SlgUnitStateBase_Phase4Pre();
 
 void SlgUnitStateBase_Phase3Pre();
 
+#ifdef TARGET_PC
+void *SlgUnitStateAtkCooped_ctor(SlgUnitStateAtkCooped *arg0, void *owner, s32 arg2, s32 arg3, s32 arg4) { /* PC: ctor args forwarded */
+#else
 void *SlgUnitStateAtkCooped_ctor(SlgUnitStateAtkCooped *arg0) {
+#endif
     M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
     M2C_UNK SlgUnitStateBase_ctor();
     extern void *SlgUnitStateAtkCooped_vtbl[];
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0, owner, arg2, arg3, arg4); /* PC: r4-r7 passed through per asm */
+#else
     SlgUnitStateBase_ctor(arg0);
+#endif
     arg0->f10 = ((u8 *)SlgUnitStateAtkCooped_vtbl);
     arg0->f34.f0 = &SlgUnitStateAtkCooped_vtbl[14];
     arg0->f0 = 0x434B5441;
@@ -37,10 +45,17 @@ void *SlgUnitStateAtkCooped_ctor(SlgUnitStateAtkCooped *arg0) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitStateAtkCooped_Kill(void *arg0) {
+    M2C_UNK SlgUnitStateBase_Kill();
+    SlgUnitStateBase_Kill(arg0); /* PC: tail call, r3 = arg0 */
+}
+#else
 void SlgUnitStateAtkCooped_Kill(void) {
     M2C_UNK SlgUnitStateBase_Kill();
     SlgUnitStateBase_Kill();
 }
+#endif
 
 void SlgUnitStateAtkCooped_Slot4C(s32 arg0) {
     void SlgUnitStateBase_RequestState(void *arg0);

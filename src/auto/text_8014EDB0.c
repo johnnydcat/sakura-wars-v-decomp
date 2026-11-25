@@ -307,7 +307,11 @@ extern const u32 lbl_803BFF80[]; extern const u32 lbl_803BFF90[];
 extern void *gHyCurrentEnv;
 
 static inline u32 swap32(s32 tag) {
+#ifdef TARGET_PC
+    return SWV_FOURCC(tag); /* PC: only called with tag constants: a real byte swap of the value */
+#else
     return __lwbrx(&tag, 0);
+#endif
 }
 
 static inline void *getScene88(S_getScene88_8014EDB0 *scene) {
@@ -330,10 +334,18 @@ static inline BOOL isNotReady(s32 arg0) {
 #include "cpp/GnkTask.hpp"
 struct ModelPose152F {
  u8 pad[4];
+#ifdef TARGET_PC
+ void *swv_vt_ModelPose152F; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+ void v0() { return SWV_VFN(swv_vt_ModelPose152F, 0x8, void (*)(void *))((void *)this); }
+ void v1() { return SWV_VFN(swv_vt_ModelPose152F, 0xC, void (*)(void *))((void *)this); }
+ void v2() { return SWV_VFN(swv_vt_ModelPose152F, 0x10, void (*)(void *))((void *)this); }
+ void pose(s32 a0, s32 a1) { return SWV_VFN(swv_vt_ModelPose152F, 0x14, void (*)(void *, s32, s32))((void *)this, a0, a1); }
+#else
  virtual void v0();
  virtual void v1();
  virtual void v2();
  virtual void pose(s32,s32);
+#endif
  u8 p8[0x8];
  f32 f10[3][4]; /* the model matrix the pose is built in */
 };
@@ -344,21 +356,44 @@ extern "C" void IzMtx_Concat(void*,void*,void*);
 extern "C" void IzMtx_CopyRotY(void*,void*,s32);
 struct AttachObj8014 {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_AttachObj8014; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v0() { return SWV_VFN(swv_vt_AttachObj8014, 0x8, void (*)(void *))((void *)this); }
+    void v1() { return SWV_VFN(swv_vt_AttachObj8014, 0xC, void (*)(void *))((void *)this); }
+    void v2() { return SWV_VFN(swv_vt_AttachObj8014, 0x10, void (*)(void *))((void *)this); }
+    s32 getAttach(s32 a0) { return SWV_VFN(swv_vt_AttachObj8014, 0x14, s32 (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual s32 getAttach(s32);
+#endif
 };
+#ifdef TARGET_PC
+extern "C" M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
+#else
 extern "C" M2C_UNK SlgArmsSprite_SetAction(void *, s32, f32, s32, s32, f32);
+#endif
 extern "C" void SlgArmsSprite_AttachSpriteToBone(void *, void *, s32);
 
 struct DelChild {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_DelChild; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelChild, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelChild();
+#endif
 };
 struct SoundIface {
+#ifdef TARGET_PC
+    void *swv_vt_SoundIface; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_SoundIface, 0x8, void (*)(void *))((void *)this); }
+    s32 play(s32 a0) { return SWV_VFN(swv_vt_SoundIface, 0xC, s32 (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void slot0();
     virtual s32 play(s32 id);
+#endif
 };
 #pragma cplusplus off
 
@@ -414,6 +449,9 @@ typedef struct Rec8015 {
     f32 f14;
     u32 f18;
 } Rec8015;
+#ifdef TARGET_PC
+extern "C" /* PC: the C-mode code below declares it extern (C linkage) */
+#endif
 Rec8015 SlgArmsInformationStatusLayout[36] = {
     { 9, 0, 0, -1, 0, 0.0f, 0 },
     { 0xA, 0x14, 1, 9, 0, 0.0f, 0 },
@@ -452,6 +490,9 @@ Rec8015 SlgArmsInformationStatusLayout[36] = {
     { 0x2B, 0x14, 2, 0x26, 0, 128.0f, 0 },
     { -1, 0, 0, 0, 0, 0.0f, 0 }
 };
+#ifdef TARGET_PC
+extern "C"
+#endif
 Rec8015 SlgArmsInformationFaceLayout[8] = {
     { 2, 4, 0, -1, 0, 0.0f, 0 },
     { 5, 0x14, 1, 2, 0, 0.0f, 0 },
@@ -477,7 +518,11 @@ extern "C" void *SlgArmsInformation_ctor(SlgArmsInformation *arg0, s32 arg1, s32
     s32 SlgUnits_FindById(void *, s32);
     s32 SlgPadSys_IsInputEnabled(void);
     void SlgArmsInformation_selectUnit(SlgArmsInformation *, T_fn_8015351C_elem *);
+#ifdef TARGET_PC
+    M2C_UNK GnkPrintf(const void *, ...); /* PC: as defined in text_8000EBB0.c */
+#else
     M2C_UNK GnkPrintf(const char *, ...);
+#endif
     extern T_lbl_8056FFBC *gSlgWork;
     extern T_lbl_8056FF40 *gSlgPadSys;
 
@@ -628,11 +673,19 @@ extern "C" void *SlgArmsInformation_ctor(SlgArmsInformation *arg0, s32 arg1, s32
 #pragma cplusplus off
 
 void *SlgArmsInformation_dtor(void *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 SlgArmsBase_dtor(struct SlgArmsInformation *, s32);
+#else
     M2C_UNK SlgArmsBase_dtor();
+#endif
     M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
+#ifdef TARGET_PC
+        SlgArmsBase_dtor((struct SlgArmsInformation *) arg0, 0);
+#else
         SlgArmsBase_dtor(arg0, 0);
+#endif
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
         }
@@ -644,7 +697,11 @@ void *SlgArmsInformation_dtor(void *arg0, s32 arg1) {
 extern "C" void GnkDelete(void *);
 extern "C" Ret80153488 SlgArmsInformation_broadcastPageLeaveMsg(SlgArmsInformation *, s32);
 
+#ifdef TARGET_PC
+extern "C" M2C_UNK GnkPrintf(const void *, ...);
+#else
 extern "C" void GnkPrintf(void *, ...);
+#endif
 extern "C" void SlgArmsInformation_Kill(SlgArmsInformation *arg0) {
  extern T_lbl_8056FF40 *gSlgPadSys;
  extern const StrPool_803BFFA0 SlgArmsInformationStrings;
@@ -656,7 +713,7 @@ extern "C" void SlgArmsInformation_Kill(SlgArmsInformation *arg0) {
  p=((GnkTaskV *)arg0->f368);
  if(p){p->m803ABC68();arg0->f368=0;}
  d=((DelChild *)arg0->f36C);
- if(d){delete d;arg0->f36C=0;}
+ if(d){SWV_VDELETE(d);arg0->f36C=0;}
  state=arg0->f1B0;
  if(state){GnkDelete(state);arg0->f1B0=0;}
  value=arg0->f358;
@@ -666,7 +723,7 @@ extern "C" void SlgArmsInformation_Kill(SlgArmsInformation *arg0) {
  state->f34=value;
  }
  q=((GnkTaskV *)arg0->f198);
- if(q){delete q;arg0->f198=0;}
+ if(q){SWV_VDELETE(q);arg0->f198=0;}
  p=((GnkTaskV *)arg0->f350);if(p){p->m800074F8();arg0->f350=0;}
 p=((GnkTaskV *)arg0->f354);if(p){p->m800074F8();arg0->f354=0;}
 p=((GnkTaskV *)arg0->f364);if(p){p->m803ABC68();arg0->f364=0;}
@@ -718,7 +775,11 @@ s32 SlgArmsInformation_PadProc(SlgArmsInformation *arg0) {
     M2C_UNK SlgArmsInformation_releaseTexture(s32);
     M2C_UNK SlgArmsInformation_releaseAbk(s32);
     M2C_UNK SlgSePlay(s32, s32, s32, s32, f32);
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
+#else
     M2C_UNK SlgArmsSprite_SetAction(void *, s32, f32, s32, s32, f32);
+#endif
     extern T_lbl_8056FF40 *gSlgPadSys;
     extern T_lbl_8056FF68 *gSlgFlag;
     extern T_lbl_8056FF88 *gSlgMain;
@@ -844,7 +905,7 @@ s32 SlgArmsInformation_PadProc(SlgArmsInformation *arg0) {
         }
         if (var_r0 != 0) {
             obj = (T_fn_8014F5EC_obj *)arg0->f354;
-            if (fn_80153260(arg0, obj->f1A4[obj->f338]) != 0) {
+            if (fn_80153260(arg0, PC_CAST(T_fn_80153260_arg1 *) obj->f1A4[obj->f338]) != 0) {
                 SlgArmsInformation_changePage(arg0, 7, 0, 0.0f);
                 motion = 14;
                 ret = 1;
@@ -860,7 +921,7 @@ s32 SlgArmsInformation_PadProc(SlgArmsInformation *arg0) {
         }
         if (var_r0 != 0) {
             obj = (T_fn_8014F5EC_obj *)arg0->f354;
-            if (fn_80153260(arg0, obj->f1A4[obj->f338]) != 0) {
+            if (fn_80153260(arg0, PC_CAST(T_fn_80153260_arg1 *) obj->f1A4[obj->f338]) != 0) {
                 SlgArmsInformation_changePage(arg0, 7, 3, 0.0f);
                 motion = 15;
                 ret = 1;
@@ -964,7 +1025,11 @@ s32 SlgArmsInformation_PadProc(SlgArmsInformation *arg0) {
         }
     }
     if (motion >= 0) {
+#ifdef TARGET_PC
+        SlgArmsSprite_SetAction(*((void **)arg0->f60), motion, 0, -1, 0.0f, 0.0f); /* PC: args in definition order (r3,r4,r5,r6,f1,f2) */
+#else
         SlgArmsSprite_SetAction(*((void **)arg0->f60), motion, 0.0f, 0, -1, 0.0f);
+#endif
     }
     return ret;
 }
@@ -979,7 +1044,11 @@ s32 SlgArmsInformation_Change(SlgArmsInformation *arg0) {
     s32 SlgGetCharCategory(s32);s32 SlgPadSys_IsInputEnabled(void);void SlgArmsInfoActionOrder_CharChange(void*,s32);void SlgArmsInfoCoop_SetUnit(void*,void*);
     void ArmsSysSetScreenCenterTypeCoop(void*);s32 fn_801CE0D8(s32);void SlgMain_ChangeField(void*,u32,s32);
     M2C_UNK SlgSePlay(s32,s32,s32,s32,f32);
+#ifdef TARGET_PC
+    M2C_UNK GnkPrintf(const void *, ...);void SlgArmsInformation_selectUnit(SlgArmsInformation *,T_fn_8015351C_elem *);void fn_8014BD4C(void*);
+#else
     void GnkPrintf(void*,...);void SlgArmsInformation_selectUnit(SlgArmsInformation *,T_fn_8015351C_elem *);void fn_8014BD4C(void*);
+#endif
     void SlgArmsInformation_setupView(SlgArmsInformation *);M2C_UNK fn_80151E18(SlgArmsInformation *,s32);void fn_80151FD4(SlgArmsInformation *,S801A67E0 *);void SlgArmsInformation_setupStatus(SlgArmsInformation *,S801A67E0 *);void fn_80152358(SlgArmsInformation *,s32);
     extern T_lbl_8056FF40 *gSlgPadSys;
     extern T_lbl_8056FF68 *gSlgFlag;
@@ -1002,7 +1071,7 @@ s32 SlgArmsInformation_Change(SlgArmsInformation *arg0) {
  
     var_r31 = 0;
     var_r30 = 0;
-    var_r28 = NULL;
+    var_r28 = PC_CAST(S801A67E0 *) NULL;
     if ((gSlgPadSys == NULL) || (SlgPadSys_IsInputEnabled() == 0)) {
         var_r0 = 0;
     } else {
@@ -1028,7 +1097,7 @@ s32 SlgArmsInformation_Change(SlgArmsInformation *arg0) {
         if ((void *) arg0->f354 != NULL) {
             SlgArmsInfoActionOrder_CharChange(arg0->f354,var_r30);
             temp_r3 = (T_fn_8014FE34_temp_r3 *)arg0->f354;
-            var_r28 = temp_r3->f1A4[temp_r3->f338];
+            var_r28 = PC_CAST(S801A67E0 *) temp_r3->f1A4[temp_r3->f338];
         }
     } else {
         var_r27 = arg0->f344;
@@ -1047,8 +1116,8 @@ s32 SlgArmsInformation_Change(SlgArmsInformation *arg0) {
                     }
                     var_r27 = var_r0_3;
                 }
-                if ((((s32) arg0->f48 != 1) || ((temp_r25 = (S801A67E0 **)&arg0->f1B8[var_r27], isUnset((*temp_r25)->f94)) && ((*temp_r25)->f60 & 8))) && (temp_r3_3 = arg0->f1B8[var_r27], (((temp_r3_3->f54 & 0x2000) == 0) == 0))) {
-                    var_r28 = ((void *)temp_r3_3);
+                if ((((s32) arg0->f48 != 1) || ((temp_r25 = (S801A67E0 **)&arg0->f1B8[var_r27], isUnset((*temp_r25)->f94)) && ((*temp_r25)->f60 & 8))) && (temp_r3_3 = PC_CAST(S801A67E0 *) arg0->f1B8[var_r27], (((temp_r3_3->f54 & 0x2000) == 0) == 0))) {
+                    var_r28 = PC_CAST(S801A67E0 *) ((void *)temp_r3_3);
                     break;
                 } else {
                     var_r29 += 1;
@@ -1403,14 +1472,14 @@ void SlgArmsInformation_setupPriority(SlgArmsInformation *);
  default: goto cleanup;
  case 0: {
  if(ArmsSysIsResourcePreLoadReady(0)){
- mgr=ArmsSysGetResourcePreLoad(0);
+ mgr=PC_CAST(T_fn_801508C0_mgr *) ArmsSysGetResourcePreLoad(0);
  SlgArmsBase_CreateSpr(arg0,45,(s32)mgr,0);
  data=mgr->f54;
  if(data==NULL || mgr->f58==0)value=0;else value=*data;
  arg0->f1B4=value;
  alloc=GnkNew(8);
  if(alloc)alloc=GnuGtpa_Init(alloc,arg0->f1B4);
- arg0->f1B0= (void *)(alloc);
+ arg0->f1B0= PC_CAST(struct T_lbl_8056FF40_f4C *) (void *)(alloc);
  SlgArmsInformation_setupPriority(arg0);
  if(varg0->f4&1){flags=arg0->f4;arg0->f4C=6;arg0->f4=flags&~1U;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  else arg0->f4C=1;
@@ -1439,13 +1508,13 @@ void SlgArmsInformation_setupPriority(SlgArmsInformation *);
 #pragma cplusplus on
  ((GnkTaskV*)child)->m800074F8();
 #pragma cplusplus reset
-arg0->f350=NULL;}
+arg0->f350=PC_CAST(struct SlgArmsInfoCoop *) NULL;}
  child=arg0->f354;
  if(child){
 #pragma cplusplus on
  ((GnkTaskV*)child)->m800074F8();
 #pragma cplusplus reset
-arg0->f354=NULL;}
+arg0->f354=PC_CAST(struct SlgArmsInfoCoop *) NULL;}
  }
  }goto cleanup;
  case 4: {
@@ -1459,13 +1528,13 @@ arg0->f354=NULL;}
 #pragma cplusplus on
  ((GnkTaskV*)child)->m800074F8();
 #pragma cplusplus reset
-arg0->f350=NULL;}}
+arg0->f350=PC_CAST(struct SlgArmsInfoCoop *) NULL;}}
  child=arg0->f354;
  if(child && child->f4C==8){if(child){
 #pragma cplusplus on
  ((GnkTaskV*)child)->m800074F8();
 #pragma cplusplus reset
-arg0->f354=NULL;}}
+arg0->f354=PC_CAST(struct SlgArmsInfoCoop *) NULL;}}
  if((u32)(arg0->f48-3)<=1 && (arg0->f4&2) && ((s32)arg0->f1B8[arg0->f344])){
  GnkEnvPush();GnkEnvSelect(1);
  if(arg0->f36C){
@@ -1492,12 +1561,12 @@ if (arg0->f198) SlgArmsSprite_Draw(arg0->f198);
 if ((u32)(arg0->f48-3)<=1 && (arg0->f4&2)) {
 s32 state=arg0->f4C;
 if(state!=2 && state!=3) {
-obj=arg0->f1B8[arg0->f344];
+obj=PC_CAST(SlgFreeCursorUnit *) arg0->f1B8[arg0->f344];
 if(obj) {
 GnkEnvPush(); GnkEnvSelect(1);
-v=arg0->f368;
+v=PC_CAST(Obj80402300_f368 *) arg0->f368;
 if(v && v->f40) {
-mgr=gHyCurrentEnv;
+mgr=PC_CAST(S80362BB0 *) gHyCurrentEnv;
 saved=mgr->f120->f42;
 HyEnv_CommitAttr(mgr);
 mgr->f120->f42=6000;
@@ -1507,11 +1576,11 @@ if(child) { SlgUnit_UpdateTransform(child); v=(Obj80402300_f368 *)child->f150; }
 else { SlgUnit_UpdateTransform(obj); v=(Obj80402300_f368 *)(obj->f150); }
 HyEnv_SetMatrix(gHyCurrentEnv,v);
 if(obj->f94==6001) {
-v=HyEnv_GetMatrix(gHyCurrentEnv); a=(*(const Vec4_150C *)lbl_803BFF80); a.x=-1.0f; IzMtx_CopyScale(v,v,&a);
+v=PC_CAST(Obj80402300_f368 *) HyEnv_GetMatrix(gHyCurrentEnv); a=(*(const Vec4_150C *)lbl_803BFF80); a.x=-1.0f; IzMtx_CopyScale(v,v,&a);
 }
 state=obj->f94;
 if(state!=10013 && state!=10014 && state!=2001) {
-v=HyEnv_GetMatrix(gHyCurrentEnv); b=(*(const Vec4_150C *)lbl_803BFF90); b.y=100.0f; IzMtx_CopyScale(v,v,&b);
+v=PC_CAST(Obj80402300_f368 *) HyEnv_GetMatrix(gHyCurrentEnv); b=(*(const Vec4_150C *)lbl_803BFF90); b.y=100.0f; IzMtx_CopyScale(v,v,&b);
 }
 HyObject_DrawFx(arg0->f368);
 HyEnv_PopMatrix(gHyCurrentEnv);
@@ -1563,7 +1632,7 @@ void SlgArmsInformation_open(SlgArmsInformation *arg0) {
  case 1: obj=arg0->f350; if(obj)obj->f4C=3; break;
  case 2: obj=arg0->f354; if(obj)obj->f4C=6; break;
  }
- if(gSlgMain)scene=gSlgMain->f88;else scene=0;
+ if(gSlgMain)scene=PC_CAST(T_fn_80150E80_scene *) gSlgMain->f88;else scene=0;
  status=scene->f8C;
  SlgArmsInformation_playPageAction(arg0);
  switch(arg0->f48) {
@@ -1582,23 +1651,23 @@ void SlgArmsInformation_open(SlgArmsInformation *arg0) {
  #pragma cplusplus reset
  arg0->f350=0;
  }
- obj=GnkTask_New(0x1ec);
+ obj=PC_CAST(SlgArmsInfoCoop *) GnkTask_New(0x1ec);
  if(obj) {
  sub=arg0; if(arg0)sub=&arg0->vt34;
- obj=SlgArmsInfoCoop_ctor(obj,arg0,sub,arg0->f1B8[arg0->f344]);
+ obj=PC_CAST(SlgArmsInfoCoop *) SlgArmsInfoCoop_ctor(obj,arg0,sub,arg0->f1B8[arg0->f344]);
  }
  arg0->f350=obj;
  ArmsSysSetScreenCenterTypeCoop(arg0->f1B8[arg0->f344]);
  status->f4|=0x10;
  break;
  case 2:
- obj=arg0->f1B8[arg0->f344];
+ obj=PC_CAST(SlgArmsInfoCoop *) arg0->f1B8[arg0->f344];
  state=obj->f94;
  if(state>=0x7d5 && obj->f94<=0x7d9) {
  SlgArmsInformation_selectUnit(arg0,(T_fn_8015351C_elem *)SlgUnits_FindByCharId(&gSlgWork->f64_s,0x7d4,0));
- obj=arg0->f1B8[arg0->f344];
+ obj=PC_CAST(SlgArmsInfoCoop *) arg0->f1B8[arg0->f344];
  SlgCameraSysSetTargetUnit(obj->f90);
- obj=arg0->f1B8[arg0->f344];
+ obj=PC_CAST(SlgArmsInfoCoop *) arg0->f1B8[arg0->f344];
  if(gSlgFreeCursor && obj)gSlgFreeCursor->fD8=obj->f90;
  }
  obj=arg0->f354;
@@ -1608,10 +1677,10 @@ void SlgArmsInformation_open(SlgArmsInformation *arg0) {
  #pragma cplusplus reset
  arg0->f354=0;
  }
- obj=GnkTask_New(0x348);
+ obj=PC_CAST(SlgArmsInfoCoop *) GnkTask_New(0x348);
  if(obj) {
  sub=arg0; if(arg0)sub=&arg0->vt34;
- obj=SlgArmsInfoActionOrder_ctor(obj,arg0,sub,&arg0->f1B8[0],((s32)arg0->f34C),arg0->f1B8[arg0->f344]);
+ obj=PC_CAST(SlgArmsInfoCoop *) SlgArmsInfoActionOrder_ctor(obj,arg0,sub,&arg0->f1B8[0],((s32)arg0->f34C),arg0->f1B8[arg0->f344]);
  }
  arg0->f354=obj;
  ArmsSysResetScreenCenter(); status->f4|=0x10;
@@ -1640,42 +1709,42 @@ SlgArmsSprite *obj;
 if(arg0->f19C==1)return;
 switch(arg0->f48) {
 case 0:
-obj=*((void **)arg0->f60);
+obj=PC_CAST(SlgArmsSprite *) *((void **)arg0->f60);
 GnuSpriteParts_SetAction(obj,9);
 fn_80165600(obj,9,obj->f124);
 obj->f13C=(obj->f13C|1)&~2;
 break;
 case 1:
-obj=*((void **)arg0->f60);
+obj=PC_CAST(SlgArmsSprite *) *((void **)arg0->f60);
 GnuSpriteParts_SetAction(obj,10);
 fn_80165600(obj,10,obj->f124);
 obj->f13C=(obj->f13C|1)&~2;
 break;
 case 3:
-obj=*((void **)arg0->f60);
+obj=PC_CAST(SlgArmsSprite *) *((void **)arg0->f60);
 GnuSpriteParts_SetAction(obj,19);
 fn_80165600(obj,19,obj->f124);
 obj->f13C=(obj->f13C|1)&~2;
 break;
 case 4:
-obj=*((void **)arg0->f60);
+obj=PC_CAST(SlgArmsSprite *) *((void **)arg0->f60);
 GnuSpriteParts_SetAction(obj,18);
 fn_80165600(obj,18,obj->f124);
 obj->f13C=(obj->f13C|1)&~2;
 break;
 case 2:
-obj=*((void **)arg0->f60);
+obj=PC_CAST(SlgArmsSprite *) *((void **)arg0->f60);
 GnuSpriteParts_SetAction(obj,12);
 fn_80165600(obj,12,obj->f124);
 obj->f13C=(obj->f13C|1)&~2;
 break;
 }
-obj=*((void **)arg0->f60);
+obj=PC_CAST(SlgArmsSprite *) *((void **)arg0->f60);
 obj->f128|=0x8000;
-obj=*((void **)arg0->f60);
+obj=PC_CAST(SlgArmsSprite *) *((void **)arg0->f60);
 obj->f9C=-700.0f;
 obj->fF0|=0x80000000;
-obj=*((void **)arg0->f60);
+obj=PC_CAST(SlgArmsSprite *) *((void **)arg0->f60);
 params.e=obj->f9C;
 params.b=0.0f;
 params.a=1;
@@ -1690,7 +1759,11 @@ void fn_801513D4(SlgArmsInformation *arg0);
 void fn_801513D4(SlgArmsInformation *arg0) {
     void SlgArmsBase_SetupSprLayout(void *, void *);
     M2C_UNK fn_80151E18(SlgArmsInformation *, s32);
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
+#else
     M2C_UNK SlgArmsSprite_SetAction(void *, s32, f32, s32, s32, f32);
+#endif
     extern Rec8015 SlgArmsInformationFaceLayout[];
     
     s32 state;
@@ -1702,7 +1775,11 @@ void fn_801513D4(SlgArmsInformation *arg0) {
             SlgArmsBase_SetupSprLayout(arg0, SlgArmsInformationFaceLayout);
         } else {
             f = 0.0f;
+#ifdef TARGET_PC
+            SlgArmsSprite_SetAction(((void **)arg0->f60)[2], 4, 0, -1, f, f); /* PC: args in definition order (r3,r4,r5,r6,f1,f2) */
+#else
             SlgArmsSprite_SetAction(((void **)arg0->f60)[2], 4, f, 0, -1, f);
+#endif
         }
         fn_80151E18(arg0, ((s32)arg0->f1B8[arg0->f344]));
         arg0->f1A8 = 1;
@@ -1712,13 +1789,21 @@ void fn_801513D4(SlgArmsInformation *arg0) {
 void fn_80151460(SlgArmsInformation *arg0);
 void fn_80151460(SlgArmsInformation *arg0) {
     void fn_80151FD4(SlgArmsInformation *, S801A67E0 *);
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
+#else
     M2C_UNK SlgArmsSprite_SetAction(void *, s32, f32, s32, s32, f32);
+#endif
     
     f32 f;
 
     if (arg0->f1A4 != 1) {
         f = 0.0f;
+#ifdef TARGET_PC
+        SlgArmsSprite_SetAction(((void **)arg0->f60)[1], 2, 0, -1, f, f); /* PC: args in definition order (r3,r4,r5,r6,f1,f2) */
+#else
         SlgArmsSprite_SetAction(((void **)arg0->f60)[1], 2, f, 0, -1, f);
+#endif
         fn_80151FD4(arg0, (S801A67E0 *)(((s32)arg0->f1B8[arg0->f344])));
         arg0->f1A4 = 1;
     }
@@ -1728,7 +1813,11 @@ void SlgArmsInformation_openStatusPanel(SlgArmsInformation *arg0);
 void SlgArmsInformation_openStatusPanel(SlgArmsInformation *arg0) {
     void SlgArmsBase_SetupSprLayout(void *, void *);
     void SlgArmsInformation_setupStatus(SlgArmsInformation *, S801A67E0 *);
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
+#else
     M2C_UNK SlgArmsSprite_SetAction(void *, s32, f32, s32, s32, f32);
+#endif
     extern Rec8015 SlgArmsInformationStatusLayout[];
     
     s32 state;
@@ -1740,7 +1829,11 @@ void SlgArmsInformation_openStatusPanel(SlgArmsInformation *arg0) {
             SlgArmsBase_SetupSprLayout(arg0, SlgArmsInformationStatusLayout);
         } else {
             f = 0.0f;
+#ifdef TARGET_PC
+            SlgArmsSprite_SetAction(((void **)arg0->f60)[9], 0, 0, -1, f, f); /* PC: args in definition order (r3,r4,r5,r6,f1,f2) */
+#else
             SlgArmsSprite_SetAction(((void **)arg0->f60)[9], 0, f, 0, -1, f);
+#endif
         }
         SlgArmsInformation_setupStatus(arg0, (S801A67E0 *)arg0->f1B8[arg0->f344]);
         arg0->f1A0 = 1;
@@ -1749,11 +1842,19 @@ void SlgArmsInformation_openStatusPanel(SlgArmsInformation *arg0) {
 
 void fn_80151560(SlgArmsInformation *arg0);
 void fn_80151560(SlgArmsInformation *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
+#else
     M2C_UNK SlgArmsSprite_SetAction(void *, s32, f32, s32, s32, f32);
+#endif
     void fn_80152358(SlgArmsInformation *, s32);
 
     if (arg0->f1AC != 1) {
+#ifdef TARGET_PC
+        SlgArmsSprite_SetAction(arg0->f60->fB0, 0x22, 0, -1, 0.0f, 0.0f); /* PC: args in definition order (r3,r4,r5,r6,f1,f2) */
+#else
         SlgArmsSprite_SetAction(arg0->f60->fB0, 0x22, 0.0f, 0, -1, 0.0f);
+#endif
         fn_80152358(arg0, ((s32)arg0->f1B8[arg0->f344]));
         arg0->f1AC = 1;
     }
@@ -1847,8 +1948,8 @@ void SlgArmsInformation_closeAll(SlgArmsInformation *arg0) {
     fn_80151944(arg0);
     mgr = gSlgWork;
     if (mgr->f90 == 0) {
-        p = getScene88(((void *)gSlgMain));
-        obj = p->f8C;
+        p = PC_CAST(SlgArmsInfoCoop *) getScene88(PC_CAST(S_getScene88_8014EDB0 *) ((void *)gSlgMain));
+        obj = PC_CAST(T_fn_80150E80_scene_f8C *) p->f8C;
         busy = (mgr->f4 != 0 || mgr->f8 != 0);
         if (!busy) {
             obj->f4 &= ~0x10;
@@ -1868,7 +1969,7 @@ void SlgArmsInformation_slideOut(SlgArmsInformation *arg0) {
 
     if (arg0->f19C == 1) {
         arg0->f19C = 0;
-        obj = *((void **)arg0->f60);
+        obj = PC_CAST(T_fn_80151828_obj *) *((void **)arg0->f60);
         v = obj->f9C;
         params.b = 0.0f;
         params.a = 1;
@@ -1882,7 +1983,11 @@ void SlgArmsInformation_slideOut(SlgArmsInformation *arg0) {
 
 void fn_8015189C(SlgArmsInformation *arg0);
 void fn_8015189C(SlgArmsInformation *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
+#else
     M2C_UNK SlgArmsSprite_SetAction(void *, s32, f32, s32, s32, f32);
+#endif
     
     f32 f;
 
@@ -1891,12 +1996,20 @@ void fn_8015189C(SlgArmsInformation *arg0) {
     }
     f = 0.0f;
     arg0->f1A8 = 0;
+#ifdef TARGET_PC
+    SlgArmsSprite_SetAction(((void **)arg0->f60)[2], 5, 1, -1, f, f); /* PC: args in definition order (r3,r4,r5,r6,f1,f2) */
+#else
     SlgArmsSprite_SetAction(((void **)arg0->f60)[2], 5, f, 1, -1, f);
+#endif
 }
 
 void fn_801518D4(SlgArmsInformation *arg0);
 void fn_801518D4(SlgArmsInformation *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
+#else
     M2C_UNK SlgArmsSprite_SetAction(void *, s32, f32, s32, s32, f32);
+#endif
     
     T_fn_801518D4_obj *obj;
     f32 f;
@@ -1904,14 +2017,22 @@ void fn_801518D4(SlgArmsInformation *arg0) {
     if (arg0->f1A4 == 1) {
         f = 0.0f;
         arg0->f1A4 = 0;
-        obj = ((void *)arg0->f60);
+        obj = PC_CAST(T_fn_801518D4_obj *) ((void *)arg0->f60);
+#ifdef TARGET_PC
+        SlgArmsSprite_SetAction(obj->f4, 3, 1, -1, f, f); /* PC: args in definition order (r3,r4,r5,r6,f1,f2) */
+#else
         SlgArmsSprite_SetAction(obj->f4, 3, f, 1, -1, f);
+#endif
     }
 }
 
 void SlgArmsInformation_closeStatusPanel(SlgArmsInformation *arg0);
 void SlgArmsInformation_closeStatusPanel(SlgArmsInformation *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
+#else
     M2C_UNK SlgArmsSprite_SetAction(void *, s32, f32, s32, s32, f32);
+#endif
     
     T_fn_801518D4_obj *obj;
     f32 f;
@@ -1919,14 +2040,22 @@ void SlgArmsInformation_closeStatusPanel(SlgArmsInformation *arg0) {
     if (arg0->f1A0 == 1) {
         f = 0.0f;
         arg0->f1A0 = 0;
-        obj = ((void *)arg0->f60);
+        obj = PC_CAST(T_fn_801518D4_obj *) ((void *)arg0->f60);
+#ifdef TARGET_PC
+        SlgArmsSprite_SetAction(obj->f24, 1, 1, -1, f, f); /* PC: args in definition order (r3,r4,r5,r6,f1,f2) */
+#else
         SlgArmsSprite_SetAction(obj->f24, 1, f, 1, -1, f);
+#endif
     }
 }
 
 void fn_80151944(SlgArmsInformation *arg0);
 void fn_80151944(SlgArmsInformation *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
+#else
     M2C_UNK SlgArmsSprite_SetAction(void *, s32, f32, s32, s32, f32);
+#endif
     
     T_fn_801518D4_obj *obj;
     f32 f;
@@ -1934,8 +2063,12 @@ void fn_80151944(SlgArmsInformation *arg0) {
     if (arg0->f1AC == 1) {
         f = 0.0f;
         arg0->f1AC = 0;
-        obj = ((void *)arg0->f60);
+        obj = PC_CAST(T_fn_801518D4_obj *) ((void *)arg0->f60);
+#ifdef TARGET_PC
+        SlgArmsSprite_SetAction(obj->fB0, 0x23, 1, -1, f, f); /* PC: args in definition order (r3,r4,r5,r6,f1,f2) */
+#else
         SlgArmsSprite_SetAction(obj->fB0, 0x23, f, 1, -1, f);
+#endif
     }
 }
 
@@ -1944,7 +2077,11 @@ typedef struct V_fn_8015197C_u8_arg0_f60_off_index {
 } V_fn_8015197C_u8_arg0_f60_off_index;
 void SlgArmsInformation_setNum(SlgArmsInformation *arg0,s32 arg1,s32 arg2,s32 arg3) {
 void SlgArmsInformation_getBeamNum(SlgArmsInformation *,s16*,s32,s32);
+#ifdef TARGET_PC
+M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
+#else
 M2C_UNK SlgArmsSprite_SetAction(void*,s32,f32,s32,s32,f32);
+#endif
 extern const StrPool_803BFFA0 SlgArmsInformationStrings;
 
 s16 digits[4]={0,0,0,0};
@@ -2113,7 +2250,12 @@ void SlgArmsInformation_setText(SlgArmsInformation *arg0, s32 arg1, s32 arg2) {
 extern "C" s32 SlgArmsInformation_getUnitIndex(SlgArmsInformation *, T_fn_8015351C_elem *);
 extern "C" void *SlgArmsSmallNCCreateInst(void *, s32);
 extern "C" void SlgArmsSprite_RemoveChildSprite(void *, void *);
+#ifdef TARGET_PC
+extern "C" M2C_UNK fn_80151E18(SlgArmsInformation *arg0, s32 arg1_) { /* PC: the type this TU's callers declare */
+    void *arg1 = (void *) arg1_;
+#else
 extern "C" void fn_80151E18(SlgArmsInformation *arg0, void *arg1) {
+#endif
     S80163DF0 *obj = (S80163DF0 *)arg1;
     
     s32 idx;
@@ -2128,20 +2270,28 @@ extern "C" void fn_80151E18(SlgArmsInformation *arg0, void *arg1) {
         SlgArmsInformation_setNum(arg0, 7, (s16)arg0->f34C, 0);
     }
     if (obj->fAC & 0x180D) {
+#ifdef TARGET_PC
+        SlgArmsSprite_SetAction(arg0->f60_a[3], 7, 0, -1, 0.0f, 0.0f); /* PC: args in definition order (r3,r4,r5,r6,f1,f2) */
+#else
         SlgArmsSprite_SetAction(arg0->f60_a[3], 7, 0.0f, 0, -1, 0.0f);
+#endif
     } else {
         p = (T_fn_80151E18_p *)arg0->f60_a[3];
         p->fF0 &= ~0x8000;
     }
     if (obj->fA4 & 4) {
+#ifdef TARGET_PC
+        SlgArmsSprite_SetAction(arg0->f60_a[4], 8, 0, -1, 0.0f, 0.0f); /* PC: args in definition order (r3,r4,r5,r6,f1,f2) */
+#else
         SlgArmsSprite_SetAction(arg0->f60_a[4], 8, 0.0f, 0, -1, 0.0f);
+#endif
     } else {
         p = (T_fn_80151E18_p *)arg0->f60_a[4];
         p->fF0 &= ~0x8000;
     }
     SlgArmsSprite_RemoveChildSprite(arg0->f60_a[2], arg0->f198);
     if (((GnkTaskV *)arg0->f198) != NULL) {
-        delete ((GnkTaskV *)arg0->f198);
+        SWV_VDELETE(((GnkTaskV *)arg0->f198));
         arg0->f198 = 0;
     }
     arg0->f198 = (SlgArmsInfoCoop *)(SlgArmsSmallNCCreateInst(arg1, 0x81));
@@ -2235,7 +2385,7 @@ s32 SlgArmsInformation_getTextId(SlgArmsInformation *arg0,S801A67E0 *arg1,s32 ar
  s32 ordinal=fn_801CC1D4(last);
  s32 n;
  s32 found,result;
- if((u32)(arg2-4)<=1){if(fn_801535BC(arg0,(void*)arg1))return 17;if(fn_80153604(arg0,(void*)arg1))return 16;}
+ if((u32)(arg2-4)<=1){if(fn_801535BC(arg0,PC_CAST(S801C0EEC *) (void*)arg1))return 17;if(fn_80153604(arg0,PC_CAST(S801C0EEC *) (void*)arg1))return 16;}
  if(ordinal==0)return -1;
  switch(SlgGetCharCategory(last)){
  case 0:n=ordinal;first=10;last=52;break;
@@ -2285,7 +2435,7 @@ void SlgArmsInformation_setupView(SlgArmsInformation *arg0) {
  }else{
  if(!SlgArmsInformation_createTexture((SlgArmsInformation *)(((s32)arg0))) && !SlgArmsInformation_createAbk((SlgArmsInformation *)(((s32)arg0)))) {SlgArmsInformation_releaseTexture(((s32)arg0));SlgArmsInformation_releaseAbk(((s32)arg0));}
  if(gSlgFlag->f248!=0 && obj->f94==0x7D1 && SlgArmsInformation_createModel((SlgArmsInformation *)(((s32)arg0)))) {
- if(gSlgRoot) p=(T_fn_801525B4_p *)(gSlgRoot->f6C); else p=NULL;
+ if(gSlgRoot) p=(T_fn_801525B4_p *)(gSlgRoot->f6C); else p=PC_CAST(T_fn_801525B4_p *) NULL;
  p->f48|=8;
  }
  }
@@ -2297,36 +2447,49 @@ s32 SlgArmsInformation_createModel(SlgArmsInformation *arg0) {
 M2C_UNK SlgArmsInformation_releaseModel(s32);s32 fn_801535BC(SlgArmsInformation *,S801C0EEC *);s32 fn_80153604(SlgArmsInformation *,S801C0EEC *);u32 SlgUnit_RemapResId(void*,s32);s32 fn_801C0EEC(void*,s32);s32 GnkNew(s32);s32 HyObject_ctor(s32);M2C_UNK HyObject_SetModel(s32,s32);
 extern T_lbl_8056FF88 *gSlgMain;
 S801C0EEC *obj; s32 mode=0; GnuMdlInfo_entry *entry; GnuMdlInfo_item *data; u32 index; GnuMdlInfo *table; T_fn_801526FC_scene *scene; s32 result; s32 value=0;
-obj=arg0->f1B8[arg0->f344];
+obj=PC_CAST(S801C0EEC *) arg0->f1B8[arg0->f344];
 SlgArmsInformation_releaseModel(((s32)arg0));
 if(obj->fAC&0x190B)return 0;
 if(arg0->f48==3)value=fn_801C0EEC(obj,0);
 else if(fn_801535BC(arg0,obj))mode=3;
 else if(fn_80153604(arg0,obj)){
-if(obj->f21C==NULL)data=NULL;
+if(obj->f21C==NULL)data=PC_CAST(GnuMdlInfo_item *) NULL;
 else {
 index=SlgUnit_RemapResId(obj,0x2E);
 table=obj->f21C;
-if(index>=table->f18->f8)entry=NULL;
+if(index>=table->f18->f8)entry=PC_CAST(GnuMdlInfo_entry *) NULL;
 else entry=&table->f1C[index];
-if(entry!=NULL){if(entry->f8==0)data=NULL;else data=entry->f0;}
-else data=NULL;
+if(entry!=NULL){if(entry->f8==0)data=PC_CAST(GnuMdlInfo_item *) NULL;else data=entry->f0;}
+else data=PC_CAST(GnuMdlInfo_item *) NULL;
 }
 if(data)value=data->f0;mode=2;
 
 }else{value=fn_801C0EEC(obj,3);mode=1;}
 if(value==0 && mode!=3)return 0;
+#ifdef TARGET_PC
+scene=gSlgMain ? (T_fn_801526FC_scene *)gSlgMain->f80 : (T_fn_801526FC_scene *)NULL;
+#else
 scene=gSlgMain ? gSlgMain->f80:NULL;
+#endif
 scene->f64=mode;
 result=GnkNew(0x150);if(result)result=HyObject_ctor(result);
 arg0->f368= (void *)(result);if(!result)return 0;
 HyObject_SetModel(result,value);arg0->f4|=2;
+#ifdef TARGET_PC
+scene=gSlgMain ? (T_fn_801526FC_scene *)gSlgMain->f80 : (T_fn_801526FC_scene *)NULL;
+#else
 scene=gSlgMain ? gSlgMain->f80:NULL;
+#endif
 scene->f4C|=4;return 1;
 }
 
 #pragma cplusplus on
+#ifdef TARGET_PC
+extern "C" M2C_UNK SlgArmsInformation_releaseModel(s32 arg0_) { /* PC: the type this TU's callers declare */
+    SlgArmsInformation *arg0 = (SlgArmsInformation *) arg0_;
+#else
 extern "C" void SlgArmsInformation_releaseModel(SlgArmsInformation *arg0) {
+#endif
     extern T_lbl_8056FF88 *gSlgMain;
     extern T_lbl_8056FFC8 *gSlgRoot;
     GnkTaskV *child;
@@ -2354,7 +2517,11 @@ extern "C" void SlgArmsInformation_releaseModel(SlgArmsInformation *arg0) {
 
 extern "C" s32 GnkNew(s32);
 extern "C" s32 SlgGetCharCategory(s32);
+#ifdef TARGET_PC
+extern "C" M2C_UNK SlgArmsInformation_releaseTexture(s32);
+#else
 extern "C" void SlgArmsInformation_releaseTexture(void*);
+#endif
 extern "C" s32 fn_801535BC(SlgArmsInformation *,S801C0EEC *);
 extern "C" s32 fn_80153604(SlgArmsInformation *,S801C0EEC *);
 extern "C" s32 HyTexture_ctor(s32,void*,s32);
@@ -2376,7 +2543,11 @@ s32 SlgArmsInformation_createTexture(SlgArmsInformation *arg0) {
  Obj804023C0 *obj;
  Obj804023C0 *child;
  s32 mode;
+#ifdef TARGET_PC
+ SlgArmsInformation_releaseTexture((s32)arg0);
+#else
  SlgArmsInformation_releaseTexture((void*)arg0);
+#endif
  if(item->fAC&0x190B)return 0;
  if(arg0->f48==4 && (fn_801535BC(arg0,item)||fn_80153604(arg0,item)))return 0;
  {s32 test=(SlgGetCharCategory(item->f94)==3);if(test)return 0;}
@@ -2407,7 +2578,12 @@ s32 SlgArmsInformation_createTexture(SlgArmsInformation *arg0) {
  arg0->f4|=2;return 1;
 }
 
+#ifdef TARGET_PC
+extern "C" M2C_UNK SlgArmsInformation_releaseTexture(s32 arg0_) { /* PC: the type this TU's callers declare */
+    void *arg0 = (void *) arg0_;
+#else
 extern "C" void SlgArmsInformation_releaseTexture(void *arg0) {
+#endif
     SlgArmsInformation *self = (SlgArmsInformation *)arg0;
     GnkTaskV *child;
 
@@ -2424,7 +2600,11 @@ extern "C" void SlgArmsInformation_releaseTexture(void *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+extern "C" M2C_UNK SlgArmsInformation_releaseAbk(s32);
+#else
 extern "C" void SlgArmsInformation_releaseAbk(void*);
+#endif
 extern "C" s32 fn_801C113C(s32);
 
 extern "C" void *AbkNew(s32);
@@ -2452,7 +2632,11 @@ if(!mgr->f4C||!mgr->f50)list=0;
 else list=*mgr->f4C;
 done=0;
 item=(S_UnitPosition_8014EDB0 *)arg0->f1B8[arg0->f344];
+#ifdef TARGET_PC
+SlgArmsInformation_releaseAbk((s32)arg0);
+#else
 SlgArmsInformation_releaseAbk((void*)arg0);
+#endif
 if(item->fAC&0x190B)return 0;
 { s32 test=fn_801C113C((s32)item)==1;
 if(test && arg0->f48==4 && fn_80153604(arg0,(S801C0EEC *)item) && !fn_801535BC(arg0,(S801C0EEC *)item)){
@@ -2481,14 +2665,19 @@ SlgArmsInformation_setupAbk(arg0,(ModelPose152F *)arg0->f36C,kind.v,high.v);done
 if(!done)return 0;arg0->f4|=2;return 1;
 }
 #pragma pop
+#ifdef TARGET_PC
+extern "C" M2C_UNK SlgArmsInformation_releaseAbk(s32 arg0_) { /* PC: the type this TU's callers declare */
+    void *arg0 = (void *) arg0_;
+#else
 extern "C" void SlgArmsInformation_releaseAbk(void *arg0) {
+#endif
     SlgArmsInformation *self = (SlgArmsInformation *)arg0;
     DelChild *child;
 
     child = ((DelChild *)self->f36C);
     self->f4 &= ~2;
     if (child != NULL) {
-        delete child;
+        SWV_VDELETE(child);
         self->f36C = 0;
     }
 }
@@ -2645,7 +2834,7 @@ void SlgArmsInformation_selectUnit(SlgArmsInformation *arg0, T_fn_8015351C_elem 
         return;
     }
     for (i = 0; i < arg0->f348; i++) {
-        elem = arg0->f1B8[i];
+        elem = PC_CAST(T_fn_8015351C_elem *) arg0->f1B8[i];
         if (elem->f90 == arg1->f90) {
             arg0->f344 = i;
             return;
@@ -2661,7 +2850,7 @@ s32 SlgArmsInformation_getUnitIndex(SlgArmsInformation *arg0, T_fn_8015351C_elem
         return -1;
     }
     for (i = 0; i < arg0->f34C; i++) {
-        elem = arg0->f1B8[i];
+        elem = PC_CAST(T_fn_8015351C_elem *) arg0->f1B8[i];
         if (elem->f90 == arg1->f90) {
             return i;
         }
@@ -2698,9 +2887,17 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 
+#ifdef TARGET_PC
+extern void SlgArmsInformation_dtor_thunk(s32, s32);
+#else
 extern void SlgArmsInformation_dtor_thunk();
+#endif
 extern void SlgMsgNode_BroadcastMessage();
+#ifdef TARGET_PC
+extern void SlgArmsInformation_Procedure_thunk(s32, s32);
+#else
 extern void SlgArmsInformation_Procedure_thunk();
+#endif
 void *SlgArmsInformation_vtbl[20] = {
     0, 0, &SlgArmsInformation_dtor, &SlgArmsInformation_Phase1Pre,
     &IzTask_Phase1Post, &SlgArmsInformation_Phase2Pre, &SlgArmsBase_Phase2Post, &SlgArmsInformation_Phase3Pre,
@@ -2763,6 +2960,15 @@ void SlgArmsInformation_InitTables(void) {
     base2[6].f10 = value;
 }
 /* ---- moved from auto/text_80153758.c (functions 0x80153758-0x80153768: same original file) ---- */
+#ifdef TARGET_PC
+void SlgArmsInformation_dtor_thunk(s32 arg0, s32 arg1) { /* PC: thunks forward r4 */
+    SlgArmsInformation_dtor((void *) (arg0 - offsetof(SlgArmsInformation, vt34)), arg1);
+}
+
+void SlgArmsInformation_Procedure_thunk(s32 arg0, s32 arg1) {
+    SlgArmsInformation_Procedure((SlgArmsInformation *) (arg0 - offsetof(SlgArmsInformation, vt34)), arg1);
+}
+#else
 void SlgArmsInformation_dtor_thunk(s32 arg0) {
     ((M2C_UNK (*)(s32))SlgArmsInformation_dtor)(arg0 - offsetof(SlgArmsInformation, vt34));
 }
@@ -2770,6 +2976,7 @@ void SlgArmsInformation_dtor_thunk(s32 arg0) {
 void SlgArmsInformation_Procedure_thunk(s32 arg0) {
     ((M2C_UNK (*)(s32))SlgArmsInformation_Procedure)(arg0 - offsetof(SlgArmsInformation, vt34));
 }
+#endif
 /* ---- end of moved functions (pragma state balanced) ---- */
 
 #pragma force_active on

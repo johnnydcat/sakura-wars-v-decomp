@@ -74,7 +74,11 @@ void IzFrame_Begin(void) {
     void HyReportError(s32, s32);
     void GXInvalidateVtxCache(void);
     void GXInvalidateTexAll(void);
+#ifdef TARGET_PC
+    void GXSetTevKColor(s32, swv_gxcolor); /* GXColor by value; the colours are words 0xRRGGBBAA */
+#else
     void GXSetTevKColor(s32, s32 *);
+#endif
     extern T_lbl_8056E008 gIzFrame;
     extern s32 lbl_8056FBE8;
     extern s32 lbl_8056FBEC;
@@ -91,11 +95,23 @@ void IzFrame_Begin(void) {
     GXInvalidateVtxCache();
     GXInvalidateTexAll();
     sp10 = lbl_8056FBEC;
+#ifdef TARGET_PC
+    GXSetTevKColor(0, swv_gxcolor_be(sp10));
+#else
     GXSetTevKColor(0, &sp10);
+#endif
     spC = lbl_8056FBF0;
+#ifdef TARGET_PC
+    GXSetTevKColor(1, swv_gxcolor_be(spC));
+#else
     GXSetTevKColor(1, &spC);
+#endif
     sp8 = lbl_8056FBE8;
+#ifdef TARGET_PC
+    GXSetTevKColor(3, swv_gxcolor_be(sp8));
+#else
     GXSetTevKColor(3, &sp8);
+#endif
     p->f10 = 1;
 }
 

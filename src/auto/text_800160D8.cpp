@@ -78,7 +78,7 @@ typedef struct GnkAssistPermanence {
     u8 p0[0x50]; \
     u64 f50; \
     u8 p58[0x8]; \
-    union { s64 f60; struct { u32 f60_hi; u32 f64; }; };
+    union { s64 f60; struct { u32 SWV_U64_HALVES(f60_hi, f64); }; };
 struct T_fn_80016A00_pad { T_fn_80016A00_pad_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -229,14 +229,22 @@ s32 GnkPermanence_SetTable(void *arg0, s32 arg1, s32 *arg2);
 s32 GnkPermanence_GetState(void *arg0);
 
 void *GnkAssistPermanence_ctor(GnkAssistPermanence *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+ M2C_UNK GnkTask_ctor2(void*, s32);
+#else
  M2C_UNK GnkTask_ctor2(void*);
+#endif
  void *GnkLeakChecker_ctor(void*);
  
  extern const Str803B7400 lbl_803B7400;
  extern s32 gGnkSequenceId;
  extern s32 gGnkReinitRequest;
  s32 p;
+#ifdef TARGET_PC
+ GnkTask_ctor2(arg0, arg1); /* PC: r4 = arg1 (parent) per asm */
+#else
  GnkTask_ctor2(arg0);
+#endif
  arg0->f10=GnkAssistPermanence_vtbl;
  arg0->f34=0;
  arg0->f38=0;
@@ -671,8 +679,12 @@ void GnkAssistPermanence_Phase2Pre(void *arg0) {
                 obj->f68 = GnkGetDefaultFrameRate();
             }
             if (obj->f6C != 0 && GnkIsSequenceUnlocked()) {
+#ifdef TARGET_PC
+                GnkSetNextSequence(fn_8000D5A4()); /* r3 = fn_8000D5A4's result */
+#else
                 fn_8000D5A4();
                 ((void (*)(void))GnkSetNextSequence)();
+#endif
                 GnkAssistPermanence_RequestChange(obj);
             }
         }
@@ -768,7 +780,11 @@ void GnkSequenceLockHold(void);
 
 s32 GnkIsSequenceLockHeld(void);
 
+#ifdef TARGET_PC
+M2C_UNK GnkTask_ctor2(void *arg0, s32 arg1);
+#else
 M2C_UNK GnkTask_ctor2(void *arg0);
+#endif
 
 s32 GnkHbmGetState(void);
 

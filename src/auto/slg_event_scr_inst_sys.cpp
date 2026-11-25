@@ -18,7 +18,11 @@ typedef struct Str803C1AC0 {
     /* 0x149 */ u8 pad149[0x7];
 } Str803C1AC0;
 extern "C" {
+#ifdef TARGET_PC
+struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#else
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
+#endif
 
 typedef VariantObj RefObj;
 /* script value: an int or a float, with an optional reference-counted object */
@@ -112,8 +116,14 @@ void *SlgUnitSys_ctor(void *,s32,void *);
 void SlgMain_ChangeField(void *,s32,s32);
 void ScrWriteFlag(s32,s32,Variant *);
 struct VSlotObj {
+#ifdef TARGET_PC
+    void *swv_vt_VSlotObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v08() { return SWV_VFN(swv_vt_VSlotObj, 0x8, void (*)(void *))((void *)this); }
+    void v0C(s32 a0) { return SWV_VFN(swv_vt_VSlotObj, 0xC, void (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void v08();
     virtual void v0C(s32);
+#endif
 };
 
 typedef struct Inner_80178FB4 {
@@ -139,7 +149,11 @@ void *SlgEventScrInstSysSet_Create(s32 arg0) {
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     void *GnkNew(s32);
     extern M2C_UNK Variant_ctor[];
+#ifdef TARGET_PC
+    void *Variant_dtor(void *, s32);
+#else
     extern M2C_UNK Variant_dtor[];
+#endif
     extern M2C_UNK ScrInst_vtbl[7];
     SlgEventScrInstSys *temp_r3;
 
@@ -1498,7 +1512,11 @@ M2C_UNK SlgMsgNode_dtor(void *, s32);
 M2C_UNK IzFree(void *, M2C_UNK);
 M2C_UNK GnkDelete(void *);
 M2C_UNK __destroy_arr(void *, void *, s32, s32);
+#ifdef TARGET_PC
+void *Variant_dtor(void *, s32);
+#else
 M2C_UNK Variant_dtor();
+#endif
 void *SlgEventScrInstSys_dtor(SlgEventScrInstSys *arg0, s32 arg1) {
     Obj_80178FB4 *arg0_s = (Obj_80178FB4 *)arg0;
     Obj_8017E8B0 *p = (Obj_8017E8B0 *) arg0;
@@ -1580,8 +1598,16 @@ extern void ScrInst_LogCall();
 extern void ScrInst_LogResult();
 extern void SlgMsgNode_OnMessage();
 
+#ifdef TARGET_PC
+extern void SlgEventScrInstSysSet_dtor_thunk(s32, s32);
+#else
 extern void SlgEventScrInstSysSet_dtor_thunk(s32);
+#endif
+#ifdef TARGET_PC
+extern void SlgEventScrInstSys_dtor_thunk(s32, s32);
+#else
 extern void SlgEventScrInstSys_dtor_thunk(s32);
+#endif
 extern void SlgMsgNode_BroadcastMessage();
 /* SlgEventScrInstSys_SInit is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table SlgEventScrSysCmdTable
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
@@ -1589,40 +1615,40 @@ extern void SlgMsgNode_BroadcastMessage();
 
 #pragma readonly_strings on
 SlgCommand8017C100 SlgEventScrSysCmdTable[34] = { /* 34 records {tag, argument count, method (filled by SlgEventScrInstSys_SInit), name, 0} */
-    { 0x40000000, 1, { { 0, 0, 0 } }, "slgSysEndSlg", 0 },
-    { 0x40010000, 0, { { 0, 0, 0 } }, "slgSysIsOpenSelectStartMenu", 0 },
-    { 0x40020800, 10, { { 0, 0, 0 } }, "slgSysSelectStartPoint", 0 },
-    { 0x40030800, 1, { { 0, 0, 0 } }, "slgSysStartBattle", 0 },
-    { 0x40040000, 0, { { 0, 0, 0 } }, "slgSysEndBattle", 0 },
-    { 0x40050000, 2, { { 0, 0, 0 } }, "slgSysExecEvent", 0 },
-    { 0x40060000, 0, { { 0, 0, 0 } }, "slgSysStartEvent", 0 },
-    { 0x40070000, 0, { { 0, 0, 0 } }, "slgSysEndEvent", 0 },
-    { 0x40080000, 0, { { 0, 0, 0 } }, "slgSysIsEvent", 0 },
-    { 0x40090000, 1, { { 0, 0, 0 } }, "slgSysGetEventExecNum", 0 },
-    { 0x400A0000, 1, { { 0, 0, 0 } }, "slgSysCheckState", 0 },
-    { 0x400B0000, 1, { { 0, 0, 0 } }, "slgSysSwitchMemoryPattern", 0 },
-    { 0x400C0000, 6, { { 0, 0, 0 } }, "slgSysRealSwap", 0 },
-    { 0x400D0000, 1, { { 0, 0, 0 } }, "slgSysHotSwapGarden", 0 },
-    { 0x400E0000, 1, { { 0, 0, 0 } }, "slgSysHotSwapMap", 0 },
-    { 0x400F0000, 1, { { 0, 0, 0 } }, "slgSysHotSwapCollision", 0 },
-    { 0x40100000, 0, { { 0, 0, 0 } }, "slgSysGetGlobalTurnNum", 0 },
-    { 0x40110000, 1, { { 0, 0, 0 } }, "slgSysFadeOut", 0 },
-    { 0x40120000, 1, { { 0, 0, 0 } }, "slgSysFadeIn", 0 },
-    { 0x40130000, 1, { { 0, 0, 0 } }, "slgSysWaitTime", 0 },
-    { 0x40140000, 0, { { 0, 0, 0 } }, "slgSysGarbageCollect", 0 },
-    { 0x40150000, 0, { { 0, 0, 0 } }, "slgSysGetBattleCategory", 0 },
-    { 0x40160000, 1, { { 0, 0, 0 } }, "slgSysSetBattleCategory", 0 },
-    { 0x40170000, 1, { { 0, 0, 0 } }, "slgSysAddEventExecNum", 0 },
-    { 0x40180000, 1, { { 0, 0, 0 } }, "slgSysFlagGet", 0 },
-    { 0x40190000, 2, { { 0, 0, 0 } }, "slgSysFlagSet", 0 },
-    { 0x401A0800, 6, { { 0, 0, 0 } }, "slgSysPolyFade", 0 },
-    { 0x401B0000, 0, { { 0, 0, 0 } }, "slgSysGetFieldNo", 0 },
-    { 0x401C0000, 0, { { 0, 0, 0 } }, "slgSysDisableEventBoot", 0 },
-    { 0x401D0000, 0, { { 0, 0, 0 } }, "slgSysContinue", 0 },
-    { 0x401E0000, 0, { { 0, 0, 0 } }, "slgSysSaveUnitSysSuspendParam", 0 },
-    { 0x401F0000, 0, { { 0, 0, 0 } }, "slgSysLoadUnitSysSuspendParam", 0 },
-    { 0x40200000, 0, { { 0, 0, 0 } }, "slgSysStartEventBootCheck", 0 },
-    { 0x7FFF0000, 0, { { 0, 0, 0 } }, 0, 0 },
+    { SWV_U16PAIR(0x40000000), 1, { { 0, 0, 0 } }, "slgSysEndSlg", 0 },
+    { SWV_U16PAIR(0x40010000), 0, { { 0, 0, 0 } }, "slgSysIsOpenSelectStartMenu", 0 },
+    { SWV_U16PAIR(0x40020800), 10, { { 0, 0, 0 } }, "slgSysSelectStartPoint", 0 },
+    { SWV_U16PAIR(0x40030800), 1, { { 0, 0, 0 } }, "slgSysStartBattle", 0 },
+    { SWV_U16PAIR(0x40040000), 0, { { 0, 0, 0 } }, "slgSysEndBattle", 0 },
+    { SWV_U16PAIR(0x40050000), 2, { { 0, 0, 0 } }, "slgSysExecEvent", 0 },
+    { SWV_U16PAIR(0x40060000), 0, { { 0, 0, 0 } }, "slgSysStartEvent", 0 },
+    { SWV_U16PAIR(0x40070000), 0, { { 0, 0, 0 } }, "slgSysEndEvent", 0 },
+    { SWV_U16PAIR(0x40080000), 0, { { 0, 0, 0 } }, "slgSysIsEvent", 0 },
+    { SWV_U16PAIR(0x40090000), 1, { { 0, 0, 0 } }, "slgSysGetEventExecNum", 0 },
+    { SWV_U16PAIR(0x400A0000), 1, { { 0, 0, 0 } }, "slgSysCheckState", 0 },
+    { SWV_U16PAIR(0x400B0000), 1, { { 0, 0, 0 } }, "slgSysSwitchMemoryPattern", 0 },
+    { SWV_U16PAIR(0x400C0000), 6, { { 0, 0, 0 } }, "slgSysRealSwap", 0 },
+    { SWV_U16PAIR(0x400D0000), 1, { { 0, 0, 0 } }, "slgSysHotSwapGarden", 0 },
+    { SWV_U16PAIR(0x400E0000), 1, { { 0, 0, 0 } }, "slgSysHotSwapMap", 0 },
+    { SWV_U16PAIR(0x400F0000), 1, { { 0, 0, 0 } }, "slgSysHotSwapCollision", 0 },
+    { SWV_U16PAIR(0x40100000), 0, { { 0, 0, 0 } }, "slgSysGetGlobalTurnNum", 0 },
+    { SWV_U16PAIR(0x40110000), 1, { { 0, 0, 0 } }, "slgSysFadeOut", 0 },
+    { SWV_U16PAIR(0x40120000), 1, { { 0, 0, 0 } }, "slgSysFadeIn", 0 },
+    { SWV_U16PAIR(0x40130000), 1, { { 0, 0, 0 } }, "slgSysWaitTime", 0 },
+    { SWV_U16PAIR(0x40140000), 0, { { 0, 0, 0 } }, "slgSysGarbageCollect", 0 },
+    { SWV_U16PAIR(0x40150000), 0, { { 0, 0, 0 } }, "slgSysGetBattleCategory", 0 },
+    { SWV_U16PAIR(0x40160000), 1, { { 0, 0, 0 } }, "slgSysSetBattleCategory", 0 },
+    { SWV_U16PAIR(0x40170000), 1, { { 0, 0, 0 } }, "slgSysAddEventExecNum", 0 },
+    { SWV_U16PAIR(0x40180000), 1, { { 0, 0, 0 } }, "slgSysFlagGet", 0 },
+    { SWV_U16PAIR(0x40190000), 2, { { 0, 0, 0 } }, "slgSysFlagSet", 0 },
+    { SWV_U16PAIR(0x401A0800), 6, { { 0, 0, 0 } }, "slgSysPolyFade", 0 },
+    { SWV_U16PAIR(0x401B0000), 0, { { 0, 0, 0 } }, "slgSysGetFieldNo", 0 },
+    { SWV_U16PAIR(0x401C0000), 0, { { 0, 0, 0 } }, "slgSysDisableEventBoot", 0 },
+    { SWV_U16PAIR(0x401D0000), 0, { { 0, 0, 0 } }, "slgSysContinue", 0 },
+    { SWV_U16PAIR(0x401E0000), 0, { { 0, 0, 0 } }, "slgSysSaveUnitSysSuspendParam", 0 },
+    { SWV_U16PAIR(0x401F0000), 0, { { 0, 0, 0 } }, "slgSysLoadUnitSysSuspendParam", 0 },
+    { SWV_U16PAIR(0x40200000), 0, { { 0, 0, 0 } }, "slgSysStartEventBootCheck", 0 },
+    { SWV_U16PAIR(0x7FFF0000), 0, { { 0, 0, 0 } }, 0, 0 },
 };
 void *SlgEventScrInstSys_vtbl[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())SlgEventScrInstSys_dtor), (void *)SlgEventScrInstSys_Init, (void *)ScrInst_Slot10, (void *)ScrInst_LogCall, (void *)ScrInst_LogResult, (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstSys_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
 void *SlgEventScrInstSysSet_vtbl[0xA] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())SlgEventScrInstSysSet_dtor), (void *)((void (*)())SlgEventScrInstSysSet_GetCmdTable), (void *)((void (*)())SlgEventScrInstSysSet_Create), (void *)0x00000000, (void *)0x00000000, (void *)SlgEventScrInstSysSet_dtor_thunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage };
@@ -1697,12 +1723,28 @@ void SlgEventScrInstSys_SInit(void) {
 }
 
 /* ---- moved from auto/text_8017EEB0.c (functions 0x8017EEB0-0x8017EEC0: same original file) ---- */
+#ifdef TARGET_PC
+void SlgEventScrInstSysSet_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgEventScrInstSysSet_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgEventScrInstSysSet_dtor)(arg0 - 4, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgEventScrInstSysSet_dtor)(arg0 - 4);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgEventScrInstSys_dtor_thunk(s32 arg0, s32 arg1) {
+#else
 void SlgEventScrInstSys_dtor_thunk(s32 arg0) {
+#endif
+#ifdef TARGET_PC
+    ((M2C_UNK (*)(s32, s32))SlgEventScrInstSys_dtor)(arg0 - 0x2C0, arg1);
+#else
     ((M2C_UNK (*)(s32))SlgEventScrInstSys_dtor)(arg0 - 0x2C0);
+#endif
 }
 /* ---- end of moved functions (pragma state balanced) ---- */
 

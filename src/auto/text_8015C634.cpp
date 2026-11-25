@@ -174,6 +174,50 @@ struct ModelBase {
 };
 
 struct Model : ModelBase {
+#ifdef TARGET_PC
+    void *swv_vt_Model; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Model, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_Model, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Model, 0x10, void (*)(void *))((void *)this); }
+    s32 find(u32 a0) { return SWV_VFN(swv_vt_Model, 0x14, s32 (*)(void *, u32))((void *)this, a0); }
+    void update() { return SWV_VFN(swv_vt_Model, 0x18, void (*)(void *))((void *)this); }
+    void slot5() { return SWV_VFN(swv_vt_Model, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_Model, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_Model, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_Model, 0x28, void (*)(void *))((void *)this); }
+    void slot9() { return SWV_VFN(swv_vt_Model, 0x2C, void (*)(void *))((void *)this); }
+    void slot10() { return SWV_VFN(swv_vt_Model, 0x30, void (*)(void *))((void *)this); }
+    void slot11() { return SWV_VFN(swv_vt_Model, 0x34, void (*)(void *))((void *)this); }
+    void slot12() { return SWV_VFN(swv_vt_Model, 0x38, void (*)(void *))((void *)this); }
+    void slot13() { return SWV_VFN(swv_vt_Model, 0x3C, void (*)(void *))((void *)this); }
+    void slot14() { return SWV_VFN(swv_vt_Model, 0x40, void (*)(void *))((void *)this); }
+    void slot15() { return SWV_VFN(swv_vt_Model, 0x44, void (*)(void *))((void *)this); }
+    void slot16() { return SWV_VFN(swv_vt_Model, 0x48, void (*)(void *))((void *)this); }
+    void slot17() { return SWV_VFN(swv_vt_Model, 0x4C, void (*)(void *))((void *)this); }
+    void slot18() { return SWV_VFN(swv_vt_Model, 0x50, void (*)(void *))((void *)this); }
+    void slot19() { return SWV_VFN(swv_vt_Model, 0x54, void (*)(void *))((void *)this); }
+    void slot20() { return SWV_VFN(swv_vt_Model, 0x58, void (*)(void *))((void *)this); }
+    void slot21() { return SWV_VFN(swv_vt_Model, 0x5C, void (*)(void *))((void *)this); }
+    void slot22() { return SWV_VFN(swv_vt_Model, 0x60, void (*)(void *))((void *)this); }
+    void slot23() { return SWV_VFN(swv_vt_Model, 0x64, void (*)(void *))((void *)this); }
+    void slot24() { return SWV_VFN(swv_vt_Model, 0x68, void (*)(void *))((void *)this); }
+    void slot25() { return SWV_VFN(swv_vt_Model, 0x6C, void (*)(void *))((void *)this); }
+    void slot26() { return SWV_VFN(swv_vt_Model, 0x70, void (*)(void *))((void *)this); }
+    void slot27() { return SWV_VFN(swv_vt_Model, 0x74, void (*)(void *))((void *)this); }
+    void slot28() { return SWV_VFN(swv_vt_Model, 0x78, void (*)(void *))((void *)this); }
+    void slot29() { return SWV_VFN(swv_vt_Model, 0x7C, void (*)(void *))((void *)this); }
+    void slot30() { return SWV_VFN(swv_vt_Model, 0x80, void (*)(void *))((void *)this); }
+    void slot31() { return SWV_VFN(swv_vt_Model, 0x84, void (*)(void *))((void *)this); }
+    void slot32() { return SWV_VFN(swv_vt_Model, 0x88, void (*)(void *))((void *)this); }
+    void slot33() { return SWV_VFN(swv_vt_Model, 0x8C, void (*)(void *))((void *)this); }
+    void slot34() { return SWV_VFN(swv_vt_Model, 0x90, void (*)(void *))((void *)this); }
+    void slot35() { return SWV_VFN(swv_vt_Model, 0x94, void (*)(void *))((void *)this); }
+    void slot36() { return SWV_VFN(swv_vt_Model, 0x98, void (*)(void *))((void *)this); }
+    void slot37() { return SWV_VFN(swv_vt_Model, 0x9C, void (*)(void *))((void *)this); }
+    s32 slot38(s32 a0, s32 a1, s32 a2) { return SWV_VFN(swv_vt_Model, 0xA0, s32 (*)(void *, s32, s32, s32))((void *)this, a0, a1, a2); }
+    void slot39() { return SWV_VFN(swv_vt_Model, 0xA4, void (*)(void *))((void *)this); }
+    s32 check(s32 a0) { return SWV_VFN(swv_vt_Model, 0xA8, s32 (*)(void *, s32))((void *)this, a0); }
+#else
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -215,6 +259,7 @@ struct Model : ModelBase {
     virtual s32 slot38(s32, s32, s32);
     virtual void slot39();
     virtual s32 check(s32);
+#endif
     u8 p14[0x30];
     f32 f44[12]; /* the world matrix */
 };
@@ -392,6 +437,11 @@ void SlgArmsPrimitiveGauge_Update(SlgArmsPrimitiveGauge *arg0) {
 
 void SlgArmsPrimitiveGauge_Draw(SlgArmsPrimitiveGauge *arg0) {
 extern T8015CD40_g *gHyCurrentEnv;
+#ifdef TARGET_PC
+/* PC: the definition is (obj, s32, s32, s32, ptr, f32, f32, f32); PPC passed ints in r3..r7 and floats in f1..f3
+   independently, so the decomp's interleaved order is re-sorted here (decl and calls alike) */
+#define Obj803EC4A8_DrawRange(a, f0, f1, b, c, d, e, f2) Obj803EC4A8_DrawRange(a, b, c, d, e, f0, f1, f2)
+#endif
 void Obj803EC4A8_DrawRange(s32, f32, f32, s32, s32, s32, void *, f32);
 void HyEnv_PushMatrix(void *);
 void HyEnv_PopMatrix(void *);
@@ -512,7 +562,7 @@ void SlgArmsPrimitiveGauge_releaseRect(SlgArmsPrimitiveGauge *arg0) {
     zero = 0;
     for (i = 0, off = 0; i < arg0->f54; off += 4, i++) {
         if (*(GnkTaskV **)(arg0->f50 + off) != NULL) {
-            delete *(GnkTaskV **)(arg0->f50 + off);
+            SWV_VDELETE(*(GnkTaskV **)(arg0->f50 + off));
             *(s32 *)(arg0->f50 + off) = zero;
         }
     }
@@ -565,7 +615,11 @@ s32 SlgArmsPrimitiveGauge_SetupHp(SlgArmsPrimitiveGauge *arg0, s32 arg1, s32 arg
 }
 
 void SlgArmsPrimitiveGauge_SetHpColor(SlgArmsPrimitiveGauge *arg0, T8015D1F0_arg2 *arg1) {
+#ifdef TARGET_PC
+s32 SlgArmsPrimitiveGauge_IsAlly(SlgArmsPrimitiveGauge *, T8015D1F0_arg2 *);
+#else
 s32 SlgArmsPrimitiveGauge_IsAlly(SlgArmsPrimitiveGauge *,void *);
+#endif
 
 SlgArmsPrimitiveRect *a,*b,*c;
 SlgArmsPrimitiveRect **base=arg0->f50_a;
@@ -573,7 +627,7 @@ a=base[0];
 b=base[1];
 c=base[2];
 if(arg1!=0 && ((s32)arg0->f18)==1) {
-if(SlgArmsPrimitiveGauge_IsAlly(arg0,(void *)arg1)) {
+if(SlgArmsPrimitiveGauge_IsAlly(arg0,PC_CAST(T8015D1F0_arg2 *)(void *)arg1)) {
 a->f38=0xFF16291C;
 a->f3C=0xFF16291C;
 {s32 low;
@@ -652,7 +706,11 @@ s32 fn_8015D498(SlgArmsPrimitiveGauge *arg0, s32 arg1, s32 arg2, f32 arg3) {
 }
 
 void fn_8015D550(SlgArmsPrimitiveGauge *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 SlgArmsPrimitiveGauge_IsAlly(SlgArmsPrimitiveGauge *, T8015D1F0_arg2 *);
+#else
     s32 SlgArmsPrimitiveGauge_IsAlly(SlgArmsPrimitiveGauge *, void *);
+#endif
     SlgArmsPrimitiveRect *c;
     SlgArmsPrimitiveRect *d;
     SlgArmsPrimitiveRect *a;
@@ -665,7 +723,7 @@ void fn_8015D550(SlgArmsPrimitiveGauge *arg0, s32 arg1) {
     c = base[2];
     d = base[3];
     if (arg1 != 0 && ((s32)arg0->f18) == 2) {
-        if (SlgArmsPrimitiveGauge_IsAlly(arg0, (void *) arg1) != 0) {
+        if (SlgArmsPrimitiveGauge_IsAlly(arg0, PC_CAST(T8015D1F0_arg2 *)(void *) arg1) != 0) {
             a->f38 = 0xFF1B1B3E;
             a->f3C = 0xFF1B1B3E;
             b->f38 = 0xFF4D438D;

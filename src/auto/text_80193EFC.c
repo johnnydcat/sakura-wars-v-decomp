@@ -45,10 +45,22 @@ void *SlgUnitStateExternOperated_vtbl[22] = {
     &SlgUnitStateBase_CanChangeState, 0
 };  /* 0x80405900 size 0x58 */
 
+#ifdef TARGET_PC
+void *SlgUnitStateExternOperated_ctor(SlgUnitStateExternOperated *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: state ctor args r4-r7 forwarded */
+#else
 void *SlgUnitStateExternOperated_ctor(SlgUnitStateExternOperated *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateBase_ctor(void *, void *, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateBase_ctor();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnitStateBase_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitStateExternOperated_vtbl;
     arg0->f34.f0 = &SlgUnitStateExternOperated_vtbl[14];
     arg0->f0 = 0x4F584553;

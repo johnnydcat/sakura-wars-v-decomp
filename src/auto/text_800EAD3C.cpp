@@ -96,7 +96,12 @@ M2C_UNK GnkTask_Delete(void *);
 
 struct DelObj4 {
     u8 pad[4];
+#ifdef TARGET_PC
+    void *swv_vt_DelObj4; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void swv_vdtor(s32 flag) { SWV_VFN(swv_vt_DelObj4, 0x8, void (*)(void *, s32))((void *)this, flag); }
+#else
     virtual ~DelObj4();
+#endif
 };
 M2C_UNK AbkPlayer_SetCurrentMomlistId(s32, s32, s32, s32);
 
@@ -178,15 +183,15 @@ void *LdPotIssue_dtor(void *arg0, s32 arg1) {
 
 void LdPotIssue_Kill(LdPotIssue *arg0) {
     if (arg0->f40 != NULL) {
-        delete ((GnkTaskV *)arg0->f40);
+        SWV_VDELETE(((GnkTaskV *)arg0->f40));
         arg0->f40 = 0;
     }
     if (arg0->f3C != NULL) {
-        delete arg0->f3C;
+        SWV_VDELETE(arg0->f3C);
         arg0->f3C = 0;
     }
     if (arg0->f48 != NULL) {
-        delete (arg0->f48);
+        SWV_VDELETE((arg0->f48));
         arg0->f48 = 0;
     }
     arg0->f18 |= 0x80000000;
@@ -194,7 +199,11 @@ void LdPotIssue_Kill(LdPotIssue *arg0) {
 
 void LdPotIssue_Phase2Pre(LdPotIssue *arg0) {    volatile LdPotIssue *varg0 = arg0;
 
+#ifdef TARGET_PC
+void *AbkPlayer_ctor(void *, f32);
+#else
 void *AbkPlayer_ctor(f32);
+#endif
 M2C_UNK AbkPlayer_Start(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
 void *AbkNew(M2C_UNK);
 void *GnkNew(s32);
@@ -217,7 +226,11 @@ if(!(varg0->f4&0x40000000)) { /* hack: volatile keeps the target's load/store or
 switch(arg0->f34) {
 case 1:
 p=AbkNew(0xD0);
+#ifdef TARGET_PC
+if(p) p=AbkPlayer_ctor(p,1.0f); /* r3 = AbkNew result */
+#else
 if(p) p=AbkPlayer_ctor(1.0f);
+#endif
 arg0->f3C= (DelObj4 *)((s32)(p));
 o=arg0->f38;
 v=o->f44;
@@ -243,7 +256,7 @@ case 2:
 if(arg0->f44>0) {
 arg0->f44-=1;
 } else {
-bits=arg0->f40->f50_w[1];
+bits=arg0->f40->f50_w[SWV_W64LO];
 if((bits&0x01000000) || (bits&0x02000000)) {
 SysRequestAdvSE(1,0,0);
 AbkPlayer_SetCurrentMomlistId(((s32)arg0->f3C),1,1,1);
@@ -264,7 +277,7 @@ arg0->f44-=1;
 } else {
 owned=arg0->f3C;
 arg0->f4|=0x08000000;
-if(owned) { delete owned; arg0->f3C= 0; }
+if(owned) { SWV_VDELETE(owned); arg0->f3C= 0; }
 arg0->f34=0;
 }
 break;

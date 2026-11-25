@@ -52,7 +52,7 @@ extern void *AbkAction253_vtbl[16];
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -71,7 +71,11 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void * AbkData_GetResource(void *arg0, s32 arg1);
 
@@ -119,7 +123,11 @@ M2C_UNK AbkAction253_ctor(AbkAction253 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
     s32 current;
     u32 end2, first2;
     Obj803E6B78_f2C *p2; Obj803E6B78_f2C *p3;
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 passed through */
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4=AbkAction253_vtbl;
     count=fn_8005828C(arg0);
     arg0->f30=count;
@@ -169,7 +177,11 @@ M2C_UNK AbkAction253_ctor(AbkAction253 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
 
 void *AbkAction253_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -180,7 +192,11 @@ void *AbkAction253_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction253_Create(void *arg0, void *arg1, M2C_UNK arg2) {
+#else
 void AbkAction253_Create(void *arg0, void *arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction253_ctor(AbkAction253 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -188,6 +204,9 @@ void AbkAction253_Create(void *arg0, void *arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction253_ctor(ptr, arg0, (M2C_UNK) arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction253_GetType(void) {
@@ -197,12 +216,20 @@ s32 AbkAction253_GetType(void) {
 void AbkAction253_CalcEnter(AbkAction253 *arg0) {
     void fn_80058134();
     if (!(((s32)arg0->f0) & 0x40000000)) {
+#ifdef TARGET_PC
+        fn_80058134(arg0); /* PC: r3 still holds arg0 */
+#else
         fn_80058134();
+#endif
         arg0->f44 = (f32) (arg0->f44 - AbkAction_GetLocalTime(arg0));
     }
 }
 
+#ifdef TARGET_PC
+void AbkAction253_CalcUpdate(AbkAction253 *arg0, s32 swv_r4, f32 dt) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction253_CalcUpdate(AbkAction253 *arg0, f32 dt) {
+#endif
  void fn_80058134(AbkAction253 *);
  M2C_UNK fn_800581C8(AbkAction253 *);
  u32 bits; f32 raw;
@@ -270,11 +297,11 @@ M2C_UNK fn_800581C8(AbkAction253 *arg0) {
     switch (data->f2C) {
     case 8:
         raw = *data->f30->f4[arg0->f38];
-        arg0->f34 = AbkData_GetResource(arg0->f8, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        arg0->f34 = AbkData_GetResource(arg0->f8, SWV_SWAP32(raw, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
         break;
     case 0:
         raw = *data->f30->f1C[arg0->f38];
-        arg0->f34 = AbkData_GetResource(arg0->f8, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        arg0->f34 = AbkData_GetResource(arg0->f8, SWV_SWAP32(raw, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
         break;
     }
     data = arg0->f34;
@@ -296,11 +323,11 @@ s32 fn_8005828C(AbkAction253 *arg0) {
     switch (type) {
     case 8:
         raw = obj->f30->f0;
-        result = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24);
+        result = SWV_SWAP32(raw, (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24));
         break;
     case 0:
         raw = obj->f30->f18;
-        result = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24);
+        result = SWV_SWAP32(raw, (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24));
         break;
     }
     return result;

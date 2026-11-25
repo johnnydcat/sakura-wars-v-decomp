@@ -46,7 +46,11 @@ static inline void SetVec4_80046DF0(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -72,10 +76,18 @@ f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
 void AbkAction_AddParam(void);
 
+#ifdef TARGET_PC
+void *AbkAction42_ctor(AbkAction42 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) { /* PC: r4-r6 forwarded to AbkAction_ctor */
+#else
 void *AbkAction42_ctor(AbkAction42 *arg0) {
+#endif
     void *AbkAction_ctor();
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3);
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4 = AbkAction42_vtbl;
     arg0->f30 = 1.0f;
     arg0->f34 = 1.0f;
@@ -86,7 +98,11 @@ void *AbkAction42_ctor(AbkAction42 *arg0) {
 
 void *AbkAction42_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -97,7 +113,11 @@ void *AbkAction42_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction42_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction42_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction42_ctor();
     void *ptr;
 
@@ -105,6 +125,9 @@ void AbkAction42_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction42_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction42_GetType(void) {
@@ -122,7 +145,7 @@ void AbkAction42_CalcUpdate(AbkAction42 *arg0) {
     f32 scale;
     f32 t;
     raw = arg0->f2C->fC;
-    t = AbkAction_GetTime(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+    t = AbkAction_GetTime(arg0, SWV_SWAP32(raw, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
     scale = 0.5f * (t * t);
     SetVec4_80046DF0(&arg0->f30, scale * SwapF32Pair_8005F35C(&arg0->f2C->f0[0]) + 1.0f, scale * SwapF32Pair_8005F35C(&arg0->f2C->f0[1]) + 1.0f, scale * SwapF32Pair_8005F35C(&arg0->f2C->f0[2]) + 1.0f, 1.0f);
 }

@@ -642,7 +642,11 @@ M2C_UNK AdvStickLips_Release(Obj804083E0 *arg0) {
         arg0->fA4_1 = 0;
     }
     GnkMsStopSound((u8 *)&arg0->f1B4);
+#ifdef TARGET_PC
+    return (M2C_UNK)(GnkMsReleaseSoundHandle(&arg0->f1B4)); /* PC: the PPC returned its r3 */
+#else
     GnkMsReleaseSoundHandle(&arg0->f1B4);
+#endif
 }
 
 void AdvStickLips_SetShakeOffset(Obj804083E0 *arg0, f32 farg0, f32 farg1) {

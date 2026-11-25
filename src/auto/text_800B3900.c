@@ -283,13 +283,25 @@ void GnuGetScreenRect(T_GnuGetScreenRect_arg0 *arg0, s32 arg1) {
 }
 
 void GnuVecToAngles(GnuMemCopyTask *arg0, f32 farg0, f32 farg1, f32 farg2) {
+#ifdef TARGET_PC
+    f64 atan2(f64, f64);
+#else
     f64 asin(f32, f32);
+#endif
     s32 IzFtoI(f32);
     f32 IzFSqrt(f32);
     extern const f32 lbl_80571DC4;
 
+#ifdef TARGET_PC
+    arg0->f4 = IzFtoI(lbl_80571DC4 * (f32) atan2(farg0, farg2));
+#else
     arg0->f4 = IzFtoI(lbl_80571DC4 * (f32) asin(farg0, farg2));
+#endif
+#ifdef TARGET_PC
+    arg0->f0 = -IzFtoI(lbl_80571DC4 * (f32) atan2(farg1, IzFSqrt(farg0 * farg0 + farg2 * farg2)));
+#else
     arg0->f0 = -IzFtoI(lbl_80571DC4 * (f32) asin(farg1, IzFSqrt(farg0 * farg0 + farg2 * farg2)));
+#endif
     arg0->f8 = 0;
 }
 

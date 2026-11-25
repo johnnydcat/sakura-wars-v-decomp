@@ -22,10 +22,29 @@ static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32
 
 struct VTask {
     u8 pad[0x10];
+#ifdef TARGET_PC
+    void *swv_vt_VTask; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void v00() { return SWV_VFN(swv_vt_VTask, 0x8, void (*)(void *))((void *)this); }
+    void v01() { return SWV_VFN(swv_vt_VTask, 0xC, void (*)(void *))((void *)this); }
+    void v02() { return SWV_VFN(swv_vt_VTask, 0x10, void (*)(void *))((void *)this); }
+    void v03() { return SWV_VFN(swv_vt_VTask, 0x14, void (*)(void *))((void *)this); }
+    void v04() { return SWV_VFN(swv_vt_VTask, 0x18, void (*)(void *))((void *)this); }
+    void v05() { return SWV_VFN(swv_vt_VTask, 0x1C, void (*)(void *))((void *)this); }
+    void v06() { return SWV_VFN(swv_vt_VTask, 0x20, void (*)(void *))((void *)this); }
+    void v07() { return SWV_VFN(swv_vt_VTask, 0x24, void (*)(void *))((void *)this); }
+    void v08() { return SWV_VFN(swv_vt_VTask, 0x28, void (*)(void *))((void *)this); }
+    void v09() { return SWV_VFN(swv_vt_VTask, 0x2C, void (*)(void *))((void *)this); }
+    void v10() { return SWV_VFN(swv_vt_VTask, 0x30, void (*)(void *))((void *)this); }
+    void v11() { return SWV_VFN(swv_vt_VTask, 0x34, void (*)(void *))((void *)this); }
+    void v12() { return SWV_VFN(swv_vt_VTask, 0x38, void (*)(void *))((void *)this); }
+    void v13() { return SWV_VFN(swv_vt_VTask, 0x3C, void (*)(void *))((void *)this); }
+    void v14() { return SWV_VFN(swv_vt_VTask, 0x40, void (*)(void *))((void *)this); }
+#else
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14();
+#endif
 };
 
 static inline void TaskCall14(VTask *p) { p->v14(); } 
@@ -129,14 +148,30 @@ void GnuWipe_Phase2Pre(VTask *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void GnuWipe_Prepare(GnuWipe *arg0) { /* PC: b GnuWipe_NextState passes r3 */
+#else
 void GnuWipe_Prepare(void) {
+#endif
     M2C_UNK GnuWipe_NextState(GnuWipe *arg0);
+#ifdef TARGET_PC
+    GnuWipe_NextState(arg0);
+#else
     ((M2C_UNK (*)(void))GnuWipe_NextState)();
+#endif
 }
 
+#ifdef TARGET_PC
+void GnuWipe_Update(GnuWipe *arg0) { /* PC: b GnuWipe_NextState passes r3 */
+#else
 void GnuWipe_Update(void) {
+#endif
     M2C_UNK GnuWipe_NextState(GnuWipe *arg0);
+#ifdef TARGET_PC
+    GnuWipe_NextState(arg0);
+#else
     ((M2C_UNK (*)(void))GnuWipe_NextState)();
+#endif
 }
 
 void GnuWipe_Phase3Pre(GnuWipe *arg0) {
@@ -144,7 +179,11 @@ M2C_UNK GnkEnvPush(void); M2C_UNK GnkEnvPop(void); M2C_UNK GnkEnvSelect(s32);
 M2C_UNK HyEnv_PushAttr(void *); M2C_UNK HyEnv_PopAttr(void *);
 M2C_UNK HyEnv_CommitAttr(void *); M2C_UNK HyEnv_SetDrawTexture(void *,s32);
 M2C_UNK HyEnv_PushMatrix(void *); M2C_UNK fn_80362988(void *);
+#ifdef TARGET_PC
+M2C_UNK IzMtx_Identity(void *);
+#else
 M2C_UNK IzMtx_Identity(void);
+#endif
 M2C_UNK HyDrawTexStripProjEx(QuadVertex *,s32,s32,s32);
 extern S80362BB0 *gHyCurrentEnv;
 QuadVertex v[4];
@@ -166,8 +205,12 @@ restore->f120->f4D&=0xf8;
 }
 HyEnv_SetDrawTexture(gHyCurrentEnv,arg0->f34);
 HyEnv_PushMatrix(gHyCurrentEnv);
+#ifdef TARGET_PC
+IzMtx_Identity((void *)HyEnv_GetMatrix(gHyCurrentEnv)); /* PC: r3 = the HyEnv_GetMatrix result */
+#else
 HyEnv_GetMatrix(gHyCurrentEnv);
 IzMtx_Identity();
+#endif
 switch(arg0->phase) {
 case 0: case 1: case 2: case 3:
 if(arg0->visible!=0) {
@@ -246,6 +289,9 @@ M2C_UNK GnuWipe_NextState(GnuWipe *arg0) {
         arg0->phase = 5;
         break;
     }
+#ifdef TARGET_PC
+    return (M2C_UNK)arg0; /* PC: r3 (arg0) was preserved on the PPC */
+#endif
 }
 
 #pragma push

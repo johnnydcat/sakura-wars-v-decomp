@@ -551,7 +551,11 @@ typedef union KeyPtr8037E0B4 { u8 *b; T8037E640_a_elem *e; f32 *f; } KeyPtr8037E
 static inline T8037E640_a_elem *KeyAt8037E0B4(u8 *base, s32 off) { KeyPtr8037E0B4 u; u.b = base + off; return u.e; }
 static inline f32 *F32At8037E0B4(f32 *p, s32 off) { KeyPtr8037E0B4 u; u.f = p; u.b += off; return u.f; }
 void IzKeyCurve_EvalAt(IzKeyCurve *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
+#ifdef TARGET_PC
+ f64 fmod(f64, f64);
+#else
  f64 atan2(f32,f32);
+#endif
  f32 h[4],t2,t3,threeT2,startTime,endTime;
  
  f32 *pos; struct { f32 v; } numerator; f32 denominator;
@@ -561,7 +565,11 @@ void IzKeyCurve_EvalAt(IzKeyCurve *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  if(arg0->f20||arg0->f24) {
  struct { T8037E640_a_elem *v; } wrapBase;
  wrapBase.v=arg0->f14;
+#ifdef TARGET_PC
+ t=wrapBase.v->f0+(f32)fmod(t,wrapBase.v[arg0->f1C].f0-wrapBase.v->f0);
+#else
  t=wrapBase.v->f0+(f32)atan2(t,wrapBase.v[arg0->f1C].f0-wrapBase.v->f0);
+#endif
  }
  {T8037E640_a_elem *first=arg0->f14;
  base=(u8*)first;
@@ -581,7 +589,11 @@ void IzKeyCurve_EvalAt(IzKeyCurve *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  startTime=((T8037E640_a_elem *)((s8 *)base+off.v))->f0;
  endTime=((T8037E640_a_elem *)((s8 *)base+next.v))->f0;
  numerator.v=t-startTime; denominator=endTime-startTime;
+#ifdef TARGET_PC
+ t=IzKeyCurve_EaseTime(numerator.v/denominator,KeyAt8037E0B4(base,off.v)->f54,KeyAt8037E0B4(base,next.v)->f50); /* PC: callee reads f1..f3 only (asm) */
+#else
  t=((f32(*)(void*,void*,void*,f32,f32,f32,f32))IzKeyCurve_EaseTime)(arg0,base+next.v,base+off.v,numerator.v/denominator,KeyAt8037E0B4(base,off.v)->f54,KeyAt8037E0B4(base,next.v)->f50,endTime);
+#endif
  t2=t*t;t3=t2*t;threeT2=3.0f*t2;
  h[0]=1.0f+(2.0f*t3-threeT2);
  h[1]=(-2.0f)*t3+threeT2;

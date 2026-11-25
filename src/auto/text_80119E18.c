@@ -355,16 +355,27 @@ M2C_UNK SlgUnit_RestoreMotion(s32);
 
 M2C_UNK SlgUnit_SetResRemap(s32, s32, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 const s32 lbl_803BCA40[];
 
 s32 SlgUnits_FindByCharId(s32, s32, s32);
 
+#ifdef TARGET_PC
+void *SlgUnitUkikumo4003_ctor(SlgUnitUkikumo4003 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* PC: ctor args forwarded to SlgUnit_ctor */
+    M2C_UNK SlgUnit_ctor(void *, s32, s32, s32, void *);
+
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
 void *SlgUnitUkikumo4003_ctor(SlgUnitUkikumo4003 *arg0) {
     M2C_UNK SlgUnit_ctor();
     
     SlgUnit_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitUkikumo4003_vtbl);
     arg0->f34 = &SlgUnitUkikumo4003_vtbl[14];
     arg0->fA4 = arg0->fA4 | 0x200000;
@@ -407,14 +418,24 @@ s32 SlgUnitUkikumo4003_CreateState(SlgUnitUkikumo4003 *arg0, s32 arg1, s32 arg2,
     return 0;
 }
 
+#ifdef TARGET_PC
+void * SlgUnitUkikumo4003StateDestroy_ctor(SlgUnitUkikumo4003StateDestroy *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void *SlgUnitUkikumo4003StateDestroy_ctor(SlgUnitUkikumo4003StateDestroy *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { /* PC: ctor args forwarded to SlgUnitStateDestroy_ctor */
+    M2C_UNK SlgUnitStateDestroy_ctor(void *, s32, s32, s32, s32);
+#else
 void * SlgUnitUkikumo4003StateDestroy_ctor(SlgUnitUkikumo4003StateDestroy *arg0);
 void *SlgUnitUkikumo4003StateDestroy_ctor(SlgUnitUkikumo4003StateDestroy *arg0) {
     M2C_UNK SlgUnitStateDestroy_ctor(void *);
+#endif
 
     f32 v;
     u8 *p;
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnitStateDestroy_ctor(arg0);
+#endif
     p = ((u8 *)SlgUnitUkikumo4003StateDestroy_vtbl);
     v = lbl_805728C8;
     arg0->f10 = p;

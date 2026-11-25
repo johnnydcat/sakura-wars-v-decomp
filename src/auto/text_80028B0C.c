@@ -36,7 +36,11 @@ typedef struct Unk80028C20 {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void AbkAction_ResetParams(void);
 
@@ -67,7 +71,11 @@ void AbkAction_AddParam(void);
 M2C_UNK AbkAction450_ctor(AbkAction450 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *AbkAction_ctor();
 
+#ifdef TARGET_PC
+    AbkAction_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 forwarded */
+#else
     AbkAction_ctor(arg0);
+#endif
     arg0->f4 = AbkAction450_vtbl;
     arg0->f48 = 0.0f;
     arg0->f44 = 0.0f;
@@ -78,7 +86,11 @@ M2C_UNK AbkAction450_ctor(AbkAction450 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK 
 
 void *AbkAction450_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -89,7 +101,11 @@ void *AbkAction450_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction450_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction450_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction450_ctor(AbkAction450 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -97,6 +113,9 @@ void AbkAction450_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction450_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction450_GetType(void) {
@@ -114,7 +133,7 @@ void AbkAction450_CalcUpdate(Unk80028C20 *arg0, void *arg1) {
 
     ctx = gHyCurrentEnv->f24;
     raw = *(u32 *) arg0->unk2C;
-    if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 0) {
+    if (SWV_SWAP32(raw, (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) != 0) {
         HyCamera_GetPosition(ctx, arg0->unk30);
         IzMtx_MultVec(arg0->unk40, arg1, arg0->unk30);
     } else {

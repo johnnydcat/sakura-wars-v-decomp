@@ -118,10 +118,26 @@ M2C_UNK SlgUnitKusakageRightArm_dtor(struct S_fn_8010768C_arg0 *arg0, s32 arg1);
 M2C_UNK SlgUnitKusakageRightArmStateLockon_dtor(struct S_fn_8010768C_arg0 *arg0, s32 arg1);
 M2C_UNK SlgUnitKusakageRightArmStateAtkNormal_dtor(struct S_fn_8010768C_arg0 *arg0, s32 arg1);
 s32 SlgUnitKusakageRightArmStateDestroy_dtor(struct S_fn_8010768C_arg0 *arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitKusakageRightArm_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitKusakageRightArm_dtorThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitKusakageRightArmStateLockon_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitKusakageRightArmStateLockon_dtorThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitKusakageRightArmStateAtkNormal_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitKusakageRightArmStateAtkNormal_dtorThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitKusakageRightArmStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitKusakageRightArmStateAtkNormal_OnMessageThunk(s32 arg0);
+#endif
 void SlgUnitKusakageRightArmStateDestroy_dtorThunk(s32 arg0, s32 arg1);
 M2C_UNK SlgUnitStateAtkNormal_Slot4C(void *);
 void SlgUnitStateAtkNormal_Phase1Pre();
@@ -229,14 +245,30 @@ typedef struct {
     f32 w;
 } Vec4;
 
+#ifdef TARGET_PC
+void *SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
 /* T_fn_80106F00_arg0: what arg0 of SlgUnitKusakageRightArm_ctor points to */
 typedef struct T_fn_80106F00_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x494]; s32 f4CC; } T_fn_80106F00_arg0;
+#ifdef TARGET_PC
+void *SlgUnitKusakageRightArm_ctor(T_fn_80106F00_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+#else
 void *SlgUnitKusakageRightArm_ctor(T_fn_80106F00_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor();
+#endif
     
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitKusakageRightArm_vtbl);
     arg0->f34 = &SlgUnitKusakageRightArm_vtbl[0xE];
     arg0->f4CC = -1;
@@ -330,17 +362,37 @@ s32 SlgUnitKusakageRightArm_CreateState(SlgUnitKusakageRightArm *arg0, s32 arg1,
     }
 }
 
+#ifdef TARGET_PC
+void * SlgUnitKusakageRightArmStateLockon_ctor(struct T_fn_80106F00_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
 void * SlgUnitKusakageRightArmStateLockon_ctor(struct T_fn_80106F00_arg0 *arg0);
+#endif
+#ifdef TARGET_PC
+void *SlgUnitKusakageRightArmStateLockon_ctor(T_fn_80106F00_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitKusakageRightArmStateLockon_ctor(T_fn_80106F00_arg0 *arg0) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnitStateLockon_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateLockon_ctor();
+#endif
+#ifdef TARGET_PC
+    SlgUnitStateLockon_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnitStateLockon_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitKusakageRightArmStateLockon_vtbl);
     arg0->f34 = &SlgUnitKusakageRightArmStateLockon_vtbl[0xE];
     return arg0;
 }
 
 void SlgUnitKusakageRightArmStateLockon_Phase2Pre(SlgUnitKusakageRightArmStateLockon *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateLockon_Phase2Pre(void *);
+#else
     M2C_UNK SlgUnitStateLockon_Phase2Pre();
+#endif
     s32 SlgUnit_FindFirstAbk(s32, s32);
     M2C_UNK IzMtx_SetIdentity(void *);
     M2C_UNK IzMtx_Copy(void *, void *);
@@ -349,7 +401,11 @@ void SlgUnitKusakageRightArmStateLockon_Phase2Pre(SlgUnitKusakageRightArmStateLo
     u8 sp8[0x2c];
     S801B3040 *temp_r3;
 
+#ifdef TARGET_PC
+    SlgUnitStateLockon_Phase2Pre(arg0);
+#else
     SlgUnitStateLockon_Phase2Pre();
+#endif
     if (!(arg0->f4 & 0x40000000)) {
         temp_r3 = (void *) SlgUnit_FindFirstAbk(arg0->f4C, 0x2A94);
         if (temp_r3 != NULL) {
@@ -361,11 +417,27 @@ void SlgUnitKusakageRightArmStateLockon_Phase2Pre(SlgUnitKusakageRightArmStateLo
     }
 }
 
+#ifdef TARGET_PC
+void * SlgUnitKusakageRightArmStateAtkNormal_ctor(struct SlgUnitKusakageRightArmStateAtkNormal *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
 void * SlgUnitKusakageRightArmStateAtkNormal_ctor(struct SlgUnitKusakageRightArmStateAtkNormal *arg0);
+#endif
+#ifdef TARGET_PC
+void *SlgUnitKusakageRightArmStateAtkNormal_ctor(SlgUnitKusakageRightArmStateAtkNormal *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitKusakageRightArmStateAtkNormal_ctor(SlgUnitKusakageRightArmStateAtkNormal *arg0) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnitStateAtkNormal_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnitStateAtkNormal_ctor();
+#endif
     arg0->f10 = ((u8 *)SlgUnitKusakageRightArmStateAtkNormal_vtbl);
     arg0->f34 = &SlgUnitKusakageRightArmStateAtkNormal_vtbl[0xE];
     arg0->f88 = -1;
@@ -373,10 +445,18 @@ void *SlgUnitKusakageRightArmStateAtkNormal_ctor(SlgUnitKusakageRightArmStateAtk
 }
 
 void SlgUnitKusakageRightArmStateAtkNormal_Kill(SlgUnitKusakageRightArmStateAtkNormal *arg0) {
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_Kill(void *);
+#else
     M2C_UNK SlgUnitStateAtkNormal_Kill();
+#endif
     M2C_UNK SlgUnit_StopVibration(s32);
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_Kill(arg0);
+#else
     SlgUnitStateAtkNormal_Kill();
+#endif
     if (arg0->f4C != 0) {
         SlgUnit_StopVibration((s32)arg0->f4C);
     }
@@ -481,15 +561,31 @@ void SlgUnitKusakageRightArmStateAtkNormal_OnMessage(SlgUnitKusakageRightArmStat
     arg0->f88 = 0;
 }
 
+#ifdef TARGET_PC
+void * SlgUnitKusakageRightArmStateDestroy_ctor(SlgUnitKusakageRightArmStateDestroy *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
 void * SlgUnitKusakageRightArmStateDestroy_ctor(SlgUnitKusakageRightArmStateDestroy *arg0);
+#endif
+#ifdef TARGET_PC
+void *SlgUnitKusakageRightArmStateDestroy_ctor(SlgUnitKusakageRightArmStateDestroy *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitKusakageRightArmStateDestroy_ctor(SlgUnitKusakageRightArmStateDestroy *arg0) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnitStateDestroy_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor(void *);
+#endif
     M2C_UNK SlgUnit_Vibrate(s32, s32, void *);
 
     f32 v;
     u8 *p;
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnitStateDestroy_ctor(arg0);
+#endif
     p = ((u8 *)SlgUnitKusakageRightArmStateDestroy_vtbl);
     v = lbl_805726A8;
     arg0->f10 = p;
@@ -591,24 +687,48 @@ s32 SlgUnitKusakageRightArmStateDestroy_dtor(S_fn_8010768C_arg0 *arg0, s32 arg1)
     return (s32)arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitKusakageRightArm_dtorThunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgUnitKusakageRightArm_dtor(S_fn_8010768C_arg0 *, s32);
+    SlgUnitKusakageRightArm_dtor(PC_CAST(S_fn_8010768C_arg0 *) (arg0 - 0x34), arg1);
+#else
 void SlgUnitKusakageRightArm_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitKusakageRightArm_dtor();
     SlgUnitKusakageRightArm_dtor(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitKusakageRightArmStateLockon_dtorThunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgUnitKusakageRightArmStateLockon_dtor(S_fn_8010768C_arg0 *, s32);
+    SlgUnitKusakageRightArmStateLockon_dtor(PC_CAST(S_fn_8010768C_arg0 *) (arg0 - 0x34), arg1);
+#else
 void SlgUnitKusakageRightArmStateLockon_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitKusakageRightArmStateLockon_dtor();
     SlgUnitKusakageRightArmStateLockon_dtor(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitKusakageRightArmStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgUnitKusakageRightArmStateAtkNormal_dtor(S_fn_8010768C_arg0 *, s32);
+    SlgUnitKusakageRightArmStateAtkNormal_dtor(PC_CAST(S_fn_8010768C_arg0 *) (arg0 - 0x34), arg1);
+#else
 void SlgUnitKusakageRightArmStateAtkNormal_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitKusakageRightArmStateAtkNormal_dtor();
     SlgUnitKusakageRightArmStateAtkNormal_dtor(arg0 - 0x34);
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitKusakageRightArmStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
+    void SlgUnitKusakageRightArmStateAtkNormal_OnMessage(SlgUnitKusakageRightArmStateAtkNormal *, s32);
+    SlgUnitKusakageRightArmStateAtkNormal_OnMessage(PC_CAST(SlgUnitKusakageRightArmStateAtkNormal *) (arg0 - 0x34), arg1);
+#else
 void SlgUnitKusakageRightArmStateAtkNormal_OnMessageThunk(s32 arg0) {
     void SlgUnitKusakageRightArmStateAtkNormal_OnMessage();
     SlgUnitKusakageRightArmStateAtkNormal_OnMessage(arg0 - 0x34);
+#endif
 }
 
 void SlgUnitKusakageRightArmStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
@@ -616,7 +736,11 @@ void SlgUnitKusakageRightArmStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitKusakageRightArmStateDestroy_dtor((S_fn_8010768C_arg0 *)((char *)arg0 - 0x34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitKusakage2004_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitKusakage2004_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
     void *SlgUnitKusakage2004_ctor();
     void *GnkTask_New(s32);
     void *temp_r3;
@@ -625,6 +749,9 @@ void SlgUnitKusakage2004_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         SlgUnitKusakage2004_ctor(temp_r3, arg0, arg1, arg2, arg3);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
 void * SlgUnitKusakage2004_ctor(void *arg0);

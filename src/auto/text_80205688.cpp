@@ -331,7 +331,11 @@ M2C_UNK GnkMainHeapFree(void *, s32);
 M2C_UNK GnkMsStopVoice(s32);
 /* a class derived from GnkTask (not identified) with a first own virtual at slot 12 */
 struct ScriptObject : GnkTaskV {
+#ifdef TARGET_PC
+    void m12(void *a0, const u8 *a1) { return SWV_VFN(swv_vt_GnkTaskV, 0x38, void (*)(void *, void *, const u8 *))((void *)this, a0, a1); }
+#else
     virtual void m12(void *, const u8 *);
+#endif
 };
 extern T_lbl_8043B210 gGnkSequenceParam;
 
@@ -471,7 +475,11 @@ void AdvMessage_Init(Obj8040A770 *arg0) {
         IzFree(s, 0);
     }
     if (str != NULL && *str != 0) {
+#ifdef TARGET_PC
+        register int len = strlen(str);
+#else
         register len = strlen(str);
+#endif
         if (str == NULL || len <= 0) {
             s = (T8020923C_temp_r3 *)NULL;
         } else {
@@ -487,7 +495,11 @@ void AdvMessage_Init(Obj8040A770 *arg0) {
         IzFree(s, 0);
     }
     if (str != NULL && *str != 0) {
+#ifdef TARGET_PC
+        register int len = strlen(str);
+#else
         register len = strlen(str);
+#endif
         if (str == NULL || len <= 0) {
             s = (T8020923C_temp_r3 *)NULL;
         } else {
@@ -510,7 +522,11 @@ void AdvMessage_Init(Obj8040A770 *arg0) {
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
 
+#ifdef TARGET_PC
+void AdvMessage_Release(void *arg0_) { T_AdvMessage_dtor_arg0 *arg0 = (T_AdvMessage_dtor_arg0 *)arg0_;
+#else
 void AdvMessage_Release(T_AdvMessage_dtor_arg0 *arg0) {
+#endif
     ScriptObject *p;
     GnkTaskV *owned;
     p=arg0->fA4;
@@ -526,7 +542,7 @@ void AdvMessage_Release(T_AdvMessage_dtor_arg0 *arg0) {
     p=arg0->f108;
     if(p) { p->m800074F8(); arg0->f108=0; }
     owned=arg0->fC0;
-    if(owned) { delete owned; arg0->fC0=0; }
+    if(owned) { SWV_VDELETE(owned); arg0->fC0=0; }
     if(arg0->fAC) {
         GnkMainHeapFree(arg0->fAC,0);
         arg0->fAC=NULL;
@@ -604,7 +620,11 @@ arg0->f98 = f;
 
 void AdvMessage_Phase3Pre(AdvMessage *arg0) {
 M2C_UNK MrsResSlot_GetParts(s32);
+#ifdef TARGET_PC
+s32 __cvt_fp2unsigned(f64);
+#else
 s32 __cvt_fp2unsigned(f32);
+#endif
 
 T_AdvMessage_Phase3Pre_obj *obj;
 u32 alpha;
@@ -674,9 +694,18 @@ obj=(T8020923C_temp_r3 *)obj->f38;
 ((ScriptObject *)obj)->m12(p,lbl_803C92E8.s1);
 }
 }
+#ifdef TARGET_PC
+void * fn_802061C0(T_AdvSetFaceEffect_self *arg0) { /* PC: callers read r3 */
+#else
 void fn_802061C0(T_AdvSetFaceEffect_self *arg0) {
+#endif
     M2C_UNK MrsResSlot_GetParts(s32);
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)MrsResSlot_GetParts(arg0->fA4->f38->f1C); /* PC: the PPC returned its r3 */
+#else
     MrsResSlot_GetParts(arg0->fA4->f38->f1C);
+#endif
 }
 
 void AdvMessage_SetLipShape(AdvMessage *arg0) {
@@ -744,7 +773,11 @@ AdvMessage_SetLipShape(arg0);
 }
 #pragma fp_contract reset
 
+#ifdef TARGET_PC
+void AdvMessage_ResetLipShape(void *arg0_) { Obj8040A7A0 *arg0 = (Obj8040A7A0 *)arg0_;
+#else
 void AdvMessage_ResetLipShape(Obj8040A7A0 *arg0) {
+#endif
     void *MrsGetUnit(M2C_UNK);
     M2C_UNK MrsScene_SetMouth(void *, s32, s32);
     void *mgr;
@@ -766,7 +799,11 @@ void AdvMessage_ResetLipShape(Obj8040A7A0 *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+void AdvMessage_StopVoice(void *arg0_) { Obj8040A7A0 *arg0 = (Obj8040A7A0 *)arg0_;
+#else
 void AdvMessage_StopVoice(Obj8040A7A0 *arg0) {
+#endif
     M2C_UNK GnkMsStopVoice(s32);
     s32 temp_r0;
 
@@ -944,8 +981,8 @@ MrsUnit_PostCommandWait5(arg0,arg0->fB4,0x01121000,&sp1C,&sp18,&sp14,&sp10,&spC)
 ghsl=(T_AdvMessage_CmdStart_ghsl *)GnuChunk_Find(GnuChunkDecoder_GetBuffer(arg0->f100),0x4748534C,GnuChunkDecoder_GetSize(arg0->f100));
 w0=ghsl->f4;
 w1=ghsl->f8;
-b0=((w0&0xFF)<<24)|((w0&0xFF00)<<8)|((w0&0xFF0000)>>8)|((w0&0xFF000000)>>24);
-b1=((w1&0xFF)<<24)|((w1&0xFF00)<<8)|((w1&0xFF0000)>>8)|((w1&0xFF000000)>>24);
+b0=SWV_SWAP32(w0, ((w0&0xFF)<<24)|((w0&0xFF00)<<8)|((w0&0xFF0000)>>8)|((w0&0xFF000000)>>24));
+b1=SWV_SWAP32(w1, ((w1&0xFF)<<24)|((w1&0xFF00)<<8)|((w1&0xFF0000)>>8)|((w1&0xFF000000)>>24));
 size=b0+b1;
 p=(ScriptObject *)GnkMainHeapAlloc(size,0);
 arg0->fAC=(T_AdvMessage_CmdStart_p *)p;
@@ -1117,7 +1154,11 @@ void AdvMessage_CmdPrint(Obj8040A7A0 *arg0) {
     void *ScrSystem_Get(void);
     void *ScrSystem_FindProcess(void *, s32);
     void ScrReadFlag(void *, s32, s32);
+#ifdef TARGET_PC
+    s32 __cvt_fp2unsigned(f64);
+#else
     s32 __cvt_fp2unsigned(f32);
+#endif
     s32 MrsGetMesAutoMode(void);
     s32 MrsPad_IsTrigger(s32, u32);
     void MrsUnit_InsertCommand1(void *, u32, void *);

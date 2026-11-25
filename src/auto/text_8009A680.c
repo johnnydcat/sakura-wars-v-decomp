@@ -243,15 +243,27 @@ u32 ScrBinaryList_NewId(void *arg0);
 M2C_UNK MrsDebugFlagEditor_ctor(MrsDebugFlagEditor *arg0, s32 arg1);
 #pragma cplusplus reset
 M2C_UNK MrsDebugFlagEditor_ctor(MrsDebugFlagEditor *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    M2C_UNK GnkTask_ctor2(void *, s32);
+#else
     M2C_UNK GnkTask_ctor2(void *);
+#endif
     M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     void MrsDebugFlagEditor_InitLayout(MrsDebugFlagEditor *);
     extern void *MrsDebugFlagEditor_vtbl[];
     extern s32 gMrsDebugFlagEditor;
     extern M2C_UNK Variant_ctor[];
+#ifdef TARGET_PC
+    void *Variant_dtor(void *, s32);
+#else
     extern M2C_UNK Variant_dtor[];
+#endif
 
+#ifdef TARGET_PC
+    GnkTask_ctor2(arg0, arg1);
+#else
     GnkTask_ctor2(arg0);
+#endif
     arg0->f10 = (M2C_UNK *)MrsDebugFlagEditor_vtbl;
     __construct_array(arg0->fF0, Variant_ctor, Variant_dtor, 0x14, 0xA);
     arg0->f1F4 = 0;
@@ -284,7 +296,11 @@ void *MrsDebugFlagEditor_dtor(MrsDebugFlagEditor *arg0, s32 arg1) {
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
     M2C_UNK IzFree(void *, M2C_UNK);
+#ifdef TARGET_PC
+    void *Variant_dtor(void *, s32);
+#else
     M2C_UNK Variant_dtor();
+#endif
     extern void *MrsDebugFlagEditor_vtbl[];
     extern s32 gMrsDebugFlagEditor;
     T_MrsDebugFlagEditor_dtor_inner *inner;
@@ -388,7 +404,11 @@ void MrsDebugFlagEditor_Phase3Pre(MrsDebugFlagEditor *arg0) {
     M2C_UNK MrsDebugFlagEditor_UpdateHandle();
     M2C_UNK MrsDebugFlagEditor_DrawBackground(MrsDebugFlagEditor *);
     if (((s32)arg0->f4) & 0x8000) {
+#ifdef TARGET_PC
+        MrsDebugFlagEditor_UpdateHandle(arg0);
+#else
         MrsDebugFlagEditor_UpdateHandle();
+#endif
         if ((s32) arg0->f34 != 0) {
             MrsDebugFlagEditor_DrawBackground(arg0);
         }
@@ -442,7 +462,11 @@ void MrsDebugFlagEditor_ReadFlag(MrsDebugFlagEditor *arg0,MrsDebugFlagEditor *ar
 
     temp = arg1->f1E8;
     if (temp != 0) {
+#ifdef TARGET_PC
+        ScrHandle_ReadFlag(arg0, temp, arg2, arg3);
+#else
         ScrHandle_ReadFlag(arg0, temp);
+#endif
     } else if (arg1->f38 <= 4) {
         ScrFlag_Read(arg0, ScrFlag_Get(), arg2, arg3);
     } else {
@@ -532,8 +556,16 @@ s32 HyEnv_GetMatrix(void *);
 void HyEnv_CommitAttr(void *);
 void HyEnv_PushAttr(void *);
 void HyEnv_PopAttr(void *);
+#ifdef TARGET_PC
+s32 IzFtoU(f64);  /* PC: IzFtoU is u32(f64) (b __cvt_fp2unsigned); only f1 is an argument */
+#else
 s32 IzFtoU(f32);
+#endif
+#ifdef TARGET_PC
+void IzMtx_Identity(void *);
+#else
 void IzMtx_Identity(void);
+#endif
 void IzMtx_CopyTranslate(s32, s32, void *);
 struct { f32 x, y, z; u32 color; } v[4];
 struct { s32 a, b; s32 z; s32 d; } m;
@@ -560,8 +592,12 @@ v[1].x=left; v[2].x=right; v[3].x=right;
 v[1].y=bottom; v[2].y=top; v[3].y=bottom;
 v[0].z=one; v[1].z=one; v[2].z=one; v[3].z=one;
 v[3].color=color; v[2].color=color; v[1].color=color; v[0].color=color;
+#ifdef TARGET_PC
+IzMtx_Identity((void *)HyEnv_GetMatrix(gHyCurrentEnv));
+#else
 HyEnv_GetMatrix(gHyCurrentEnv);
 IzMtx_Identity();
+#endif
 r=HyEnv_GetMatrix(gHyCurrentEnv);
 m.z=0; m.a=0; m.b=0; m.d=0;
 *(f32*)&m.z=one;
@@ -576,9 +612,17 @@ GnkEnvPop();
 }
 
 #pragma cplusplus off
+#ifdef TARGET_PC
+void *MrsDebugFlagEditor_Create(s32 arg0);
+#else
 void MrsDebugFlagEditor_Create(s32 arg0);
+#endif
 #pragma cplusplus reset
+#ifdef TARGET_PC
+void * MrsDebugFlagEditor_Create(s32 arg0) {
+#else
 void MrsDebugFlagEditor_Create(s32 arg0) {
+#endif
     void *GnkTask_New(s32);
     M2C_UNK MrsDebugFlagEditor_ctor(MrsDebugFlagEditor *, s32);
     void *temp_r3;
@@ -587,6 +631,9 @@ void MrsDebugFlagEditor_Create(s32 arg0) {
     if (temp_r3 != 0) {
         MrsDebugFlagEditor_ctor(temp_r3, arg0);
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers (function tables) read r3 = the new task or NULL */
+#endif
 }
 
 #pragma cplusplus off

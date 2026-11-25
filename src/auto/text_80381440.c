@@ -30,26 +30,52 @@ s32 fn_803760F0(void);
 
 M2C_UNK IzMemSet(void *arg0, s32 arg1, s32 arg2);
 
+#ifdef TARGET_PC
+u32 IzStrLen(const char *arg0) {
+    __SIZE_TYPE__ strlen(const char *);
+    return (u32)strlen(arg0); /* PC: r3 returned (tail call) */
+}
+#else
 void IzStrLen(s32 arg0) {
     s32 strlen(s32);
     strlen(arg0);
 }
+#endif
 
+#ifdef TARGET_PC
+char *IzStrCpy(char *arg0, const char *arg1) {
+    char *strcpy(char *, const char *);
+    return strcpy(arg0, arg1); /* PC: r3 returned (tail call) */
+}
+#else
 void IzStrCpy(void *arg0, s32 arg1) {
     M2C_UNK strcpy(void *, s32);
     strcpy(arg0, arg1);
 }
+#endif
 
+#ifdef TARGET_PC
+s32 IzStrCmp(const char *arg0, const char *arg1) {
+    int strcmp(const char *, const char *);
+    return strcmp(arg0, arg1); /* PC: r3/r4 passed through, r3 returned (tail call) */
+}
+#else
 void IzStrCmp(void) {
     M2C_UNK strcmp();
     strcmp();
 }
+#endif
 
 void IzSys_Init(void *, u32);
 extern u8 lbl_8055B6A0[65536];
 extern u32 lbl_8056FAC8[2];
 /* The SDK's OSInitFastCast() (OSFastCast.h, as in the SS decomp, CC0): GQR2-5 for u8/u16/s8/s16 fast casts.
    mtspr of a GQR has no C form; the SDK itself writes it as inline asm. */
+#ifdef TARGET_PC
+/* PC: the GQR2-5 quantiser set-up has no host meaning (paired-single code is rewritten in C) */
+static inline void OSInitFastCast(void) {
+}
+#else
 static inline void OSInitFastCast(void) {
     asm {
         li r3, 4
@@ -66,6 +92,7 @@ static inline void OSInitFastCast(void) {
         mtspr 0x395, r3
     }
 }
+#endif
 
 s32 IzSystemInit(void) {
     OSInitFastCast();
@@ -97,19 +124,35 @@ void fn_803814D0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+#ifdef TARGET_PC
+void * fn_80381540(void) { /* PC: callers read r3 */
+#else
 void fn_80381540(void) {
+#endif
     M2C_UNK fn_803760F0();
+    
+#ifdef TARGET_PC
+    return (void *)(M2C_UNK)fn_803760F0(); /* PC: the PPC returned its r3 */
+#else
     fn_803760F0();
+#endif
 }
 
 s32 IzFtoI(f32 farg0) {
     return (s32) farg0;
 }
 
+#ifdef TARGET_PC
+u32 IzFtoU(f64 farg0) {
+    u32 __cvt_fp2unsigned(f64);
+    return __cvt_fp2unsigned(farg0); /* PC: f1 passed through, r3 returned (tail call) */
+}
+#else
 void IzFtoU(void) {
     M2C_UNK __cvt_fp2unsigned();
     __cvt_fp2unsigned();
 }
+#endif
 
 f32 IzItoF(s32 arg0) {
     return (f32) arg0;

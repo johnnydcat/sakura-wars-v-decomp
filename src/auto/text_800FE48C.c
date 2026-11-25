@@ -100,8 +100,16 @@ s32 SlgUnitGaranLeftArm2_dtor(struct SlgUnitGaranLeftArm2Thinker *arg0, s32 arg1
 s32 SlgUnitGaranLeftArm2StateAtkNormal_dtor(struct SlgUnitGaranLeftArm2Thinker *arg0, s32 arg1);
 s32 SlgUnitGaranLeftArm2StateDestroy_dtor(struct SlgUnitGaranLeftArm2Thinker *arg0, s32 arg1);
 M2C_UNK SlgUnitGaranLeftArm2Thinker_dtor(s32 arg0, s32 arg1);
+#ifdef TARGET_PC
+void SlgUnitGaranLeftArm2_dtorThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitGaranLeftArm2_dtorThunk(s32 arg0);
+#endif
+#ifdef TARGET_PC
+void SlgUnitGaranLeftArm2_OnMessageThunk(s32 arg0, s32 arg1);
+#else
 void SlgUnitGaranLeftArm2_OnMessageThunk(s32 arg0);
+#endif
 void SlgUnitGaranLeftArm2StateAtkNormal_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitGaranLeftArm2StateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1);
 void SlgUnitGaranLeftArm2StateDestroy_dtorThunk(s32 arg0, s32 arg1);
@@ -189,7 +197,11 @@ void fn_801BFED8(void *, s16);
 
 u32 SlgUnit_RemapResId(void *, s32);
 
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateAtkNormal_Kill(void *);
+#else
 M2C_UNK SlgUnitStateAtkNormal_Kill();
+#endif
 
 #pragma cplusplus on
 #include "cpp/SlgUnit.hpp"
@@ -221,14 +233,30 @@ typedef struct {
 
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 
+#ifdef TARGET_PC
+void *SlgUnit_ctor(void *a, s32, s32, s32, void *);
+#else
 M2C_UNK SlgUnit_ctor(void *a);
+#endif
 
+#ifdef TARGET_PC
+void *SlgUnitGaranLeftArm2_ctor(SlgUnitGaranLeftArm2 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+#else
 void *SlgUnitGaranLeftArm2_ctor(SlgUnitGaranLeftArm2 *arg0) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnit_ctor(void *, s32, s32, s32, void *);
+#else
     M2C_UNK SlgUnit_ctor();
+#endif
     f32 GnuValue_GetFloat(s32);
     f32 IzFAbs(f32);
 
+#ifdef TARGET_PC
+    SlgUnit_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnit_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitGaranLeftArm2_vtbl;
     arg0->f34 = &SlgUnitGaranLeftArm2_vtbl[14];
     arg0->f4D0 = 0;
@@ -247,7 +275,7 @@ void *SlgUnitGaranLeftArm2_CreateThinker(s32 arg0) {
     
     SlgThinkCtrl *temp_r3;
 
-    temp_r3 = GnkTask_New(0x294);
+    temp_r3 = PC_CAST(SlgThinkCtrl *) GnkTask_New(0x294);
     if (temp_r3 != NULL) {
         SlgThinkCtrl_ctor(temp_r3, arg0);
         temp_r3->f10 = SlgUnitGaranLeftArm2Thinker_vtbl;
@@ -257,7 +285,11 @@ void *SlgUnitGaranLeftArm2_CreateThinker(s32 arg0) {
 }
 
 s32 SlgUnitGaranLeftArm2_CreateState(SlgUnitGaranLeftArm2 *arg0,s32 arg1,s32 arg2,s32 arg3) {
+#ifdef TARGET_PC
+void *SlgUnitGaranLeftArm2StateAtkNormal_ctor(SlgUnitGaranLeftArm2StateAtkNormal *, s32, s32, s32, s32);void *SlgUnitGaranLeftArm2StateDestroy_ctor(SlgUnitGaranLeftArm2StateDestroy *, s32, s32, s32, s32);
+#else
 void *SlgUnitGaranLeftArm2StateAtkNormal_ctor();void *SlgUnitGaranLeftArm2StateDestroy_ctor();
+#endif
 M2C_UNK SlgUnitAbk_AttachToUnit(void*,s32,s32);
 extern T_lbl_8056FFBC *gSlgWork;
 s32 old,value,allocated;u32 index;GnuMdlInfo_entry *entry; void *result; GnuMdlInfo *table;
@@ -292,8 +324,16 @@ SlgUnitAbk_AttachToUnit(result,arg0->f46C->f90,-1);
 break;
 case 14:
 if(arg0->f4D0) {SlgUnit_DeleteAbk((s32)arg0,0x4e20);arg0->f4D0=0;}
+#ifdef TARGET_PC
+allocated=(s32)GnkTask_New(0x94);if(allocated)allocated=(s32)SlgUnitGaranLeftArm2StateAtkNormal_ctor((SlgUnitGaranLeftArm2StateAtkNormal *)allocated,(s32)arg0,arg1,arg2,arg3);return allocated;
+#else
 allocated=(s32)GnkTask_New(0x94);if(allocated)allocated=(s32)SlgUnitGaranLeftArm2StateAtkNormal_ctor(allocated,arg0,arg1,arg2,arg3);return allocated;
+#endif
+#ifdef TARGET_PC
+case 21:allocated=(s32)GnkTask_New(0x84);if(allocated)return (s32)SlgUnitGaranLeftArm2StateDestroy_ctor((SlgUnitGaranLeftArm2StateDestroy *)allocated,(s32)arg0,arg1,arg2,arg3);return allocated;
+#else
 case 21:allocated=(s32)GnkTask_New(0x84);if(allocated)return (s32)SlgUnitGaranLeftArm2StateDestroy_ctor(allocated,arg0,arg1,arg2,arg3);return allocated;
+#endif
 }
 return 0;
 }
@@ -364,7 +404,11 @@ void SlgUnitGaranLeftArm2_Phase2Pre(SlgUnitGaranLeftArm2 *arg0) {
 }
 
 void SlgUnitGaranLeftArm2_OnMessage(SlgUnitGaranLeftArm2 *arg0, s32 arg1) {
+#ifdef TARGET_PC
+M2C_UNK SlgUnit_OnMessage(void *, s32);
+#else
 M2C_UNK SlgUnit_OnMessage();
+#endif
 void SlgUnitGaranLeftArm2_PlaceHeldUnit(SlgUnitGaranLeftArm2 *);
 s32 SlgUnitGaranLeftArm2_GetHeldUnit(SlgUnitGaranLeftArm2 *);
 void SlgUnitGaranLeftArm2_ReleaseHeldUnit(SlgUnitGaranLeftArm2 *, s32);
@@ -427,10 +471,14 @@ void SlgUnitGaranLeftArm2_PlaceHeldUnit(SlgUnitGaranLeftArm2 *arg0) {
     u32 temp;
     s32 obj;
     s32 var_r30;
+#ifdef TARGET_PC
+    S801B27DC *temp_r3 = (S801B27DC *) SlgUnitGaranLeftArm2_GetHeldUnit(arg0);
+#else
     S801B27DC *temp_r3 = (void *) SlgUnitGaranLeftArm2_GetHeldUnit(arg0);
+#endif
 
     if (temp_r3 != NULL) {
-        list = arg0->f220;
+        list = PC_CAST(T_fn_800FEBF4_list *) arg0->f220;
         q = list->f28;
         if (q == NULL || list->f24 <= 1) {
             var_r30 = 0;
@@ -491,7 +539,11 @@ void SlgUnitGaranLeftArm2_ReleaseHeldUnit(SlgUnitGaranLeftArm2 *arg0, s32 arg1) 
     s32 SlgMapSys_GetFieldGrid(void *, s32);
     s32 SlgGrid_FindFreePos(void *, Vec4 *, void *, s32, s32, s32, s32, s32, s32, s32, f32);
     M2C_UNK SlgUnit_RequestState(void *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32);
+#ifdef TARGET_PC
+    M2C_UNK SlgUnit_RestoreMotion(s32);
+#else
     M2C_UNK SlgUnit_RestoreMotion();
+#endif
     M2C_UNK SlgUnit_UpdateTransform(void *);
     M2C_UNK fn_801CAC58(void *);
     M2C_UNK SlgUnit_SavePosition(s32);
@@ -506,7 +558,11 @@ void SlgUnitGaranLeftArm2_ReleaseHeldUnit(SlgUnitGaranLeftArm2 *arg0, s32 arg1) 
 
     obj = (SlgUnit *)SlgUnitGaranLeftArm2_GetHeldUnit(arg0);
     if (obj != 0) {
+#ifdef TARGET_PC
+        SlgUnit_RestoreMotion((s32)obj);
+#else
         SlgUnit_RestoreMotion();
+#endif
         SlgUnit_RequestState((void *)obj, 2, 0, 0, 1, 0.0f);
         obj->fB0 &= ~8;
         if (arg1 != 0) {
@@ -517,9 +573,15 @@ void SlgUnitGaranLeftArm2_ReleaseHeldUnit(SlgUnitGaranLeftArm2 *arg0, s32 arg1) 
             } else {
                 p = NULL;
             }
+#ifdef TARGET_PC
+            ((s32 (*)(s32, void *, void *, void *, s32, s32, s32, s32, s32, s32, f32))SlgGrid_FindFreePos)(
+                SlgMapSys_GetFieldGrid(p, arg0->f454),
+                &out, &obj->f238_p->f294, &a, 0, 2, 0, 0, 0, 0, 1.10000002f); /* PC: arg6..arg9 (r9/r10/stack) are unused by the callee (asm reads r3..r8, f1); the f32 must land in the 11th slot */
+#else
             ((s32 (*)(s32, void *, void *, void *, s32, s32, f32))SlgGrid_FindFreePos)(
                 SlgMapSys_GetFieldGrid(p, arg0->f454),
                 &out, &obj->f238_p->f294, &a, 0, 2, 1.10000002f);
+#endif
             obj->fBC = out.v[0];
             obj->fC0 = out.v[1];
             obj->fC4 = out.v[2];
@@ -545,11 +607,27 @@ void SlgUnitGaranLeftArm2_ReleaseHeldUnit(SlgUnitGaranLeftArm2 *arg0, s32 arg1) 
     }
 }
 #pragma pop
+#ifdef TARGET_PC
+void * SlgUnitGaranLeftArm2StateAtkNormal_ctor(SlgUnitGaranLeftArm2StateAtkNormal *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#else
 void * SlgUnitGaranLeftArm2StateAtkNormal_ctor(SlgUnitGaranLeftArm2StateAtkNormal *arg0);
+#endif
+#ifdef TARGET_PC
+void *SlgUnitGaranLeftArm2StateAtkNormal_ctor(SlgUnitGaranLeftArm2StateAtkNormal *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitGaranLeftArm2StateAtkNormal_ctor(SlgUnitGaranLeftArm2StateAtkNormal *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK SlgUnitStateAtkNormal_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateAtkNormal_ctor();
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateAtkNormal_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnitStateAtkNormal_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitGaranLeftArm2StateAtkNormal_vtbl;
     arg0->f34.f0 = &SlgUnitGaranLeftArm2StateAtkNormal_vtbl[14];
     arg0->f8C = 0;
@@ -559,7 +637,11 @@ void *SlgUnitGaranLeftArm2StateAtkNormal_ctor(SlgUnitGaranLeftArm2StateAtkNormal
 }
 
 void SlgUnitGaranLeftArm2StateAtkNormal_Kill(SlgUnitGaranLeftArm2StateAtkNormal *arg0) {
+#ifdef TARGET_PC
+M2C_UNK SlgUnitStateAtkNormal_Kill(void *);
+#else
 M2C_UNK SlgUnitStateAtkNormal_Kill();
+#endif
 M2C_UNK SlgUnit_SavePosition(s32);
 M2C_UNK SlgUnit_UpdateTransform(void *);
 M2C_UNK SlgUnit_RestoreMotion(s32);
@@ -645,10 +727,22 @@ void SlgUnitGaranLeftArm2StateAtkNormal_OnMessage(SlgUnitGaranLeftArm2StateAtkNo
 }
 #pragma pop
 
+#ifdef TARGET_PC
+void *SlgUnitGaranLeftArm2StateDestroy_ctor(SlgUnitGaranLeftArm2StateDestroy *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#else
 void *SlgUnitGaranLeftArm2StateDestroy_ctor(SlgUnitGaranLeftArm2StateDestroy *arg0) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnitStateDestroy_ctor(void *, s32, s32, s32, s32);
+#else
     M2C_UNK SlgUnitStateDestroy_ctor(void *);
+#endif
 
+#ifdef TARGET_PC
+    SlgUnitStateDestroy_ctor(arg0, arg1, arg2, arg3, arg4);
+#else
     SlgUnitStateDestroy_ctor(arg0);
+#endif
     arg0->f10 = SlgUnitGaranLeftArm2StateDestroy_vtbl;
     arg0->f34.f0 = &SlgUnitGaranLeftArm2StateDestroy_vtbl[14];
     arg0->f74 = 0.0f;
@@ -699,7 +793,7 @@ void SlgUnitGaranLeftArm2StateDestroy_Phase2Pre(SlgUnitGaranLeftArm2StateDestroy
         else {
             index = SlgUnit_RemapResId(obj, 0x43);
             table = obj->f21C;
-            if (index >= table->f18->f8) entry = NULL;
+            if (index >= table->f18->f8) entry = PC_CAST(GnuMdlInfo_entry *) NULL;
             else entry = &table->f1C[index];
             if (entry) {
                 if (entry->f9 <= 1) value = 0;
@@ -734,7 +828,7 @@ M2C_UNK SlgThinkGaranLeftArm2Custom1_ctor(SlgThinkGaranLeftArm2Custom1 *arg0, vo
     arg0->f0 = 0x414C4742;
     arg0->f34 = 0;
     arg0->f38 = 0;
-    arg0->f3C = SlgUnitGaranLeftArm2_GetHeldUnit(arg0->f2C);
+    arg0->f3C = SlgUnitGaranLeftArm2_GetHeldUnit(PC_CAST(SlgUnitGaranLeftArm2 *) arg0->f2C);
     GnkPrintf(SlgThinkGaranLeftArm2Custom1_strings.s0);
     return (M2C_UNK) arg0;
 }
@@ -742,7 +836,11 @@ M2C_UNK SlgThinkGaranLeftArm2Custom1_ctor(SlgThinkGaranLeftArm2Custom1 *arg0, vo
 M2C_UNK SlgThinkGaranLeftArm2Custom1_dtor(SlgThinkGaranLeftArm2Custom1 *arg0, s32 arg1) {
     M2C_UNK SlgUnit_DeleteAbk(s32, s32);
     M2C_UNK GnkPrintf(const void *, ...);
+#ifdef TARGET_PC
+    M2C_UNK SlgThinkBase_dtor(void *, s32);
+#else
     M2C_UNK SlgThinkBase_dtor();
+#endif
     M2C_UNK GnkDelete(void *);
     
     extern Str803BC880 SlgThinkGaranLeftArm2Custom1_strings;
@@ -786,12 +884,12 @@ void SlgThinkGaranLeftArm2Custom1_Phase2(SlgThinkGaranLeftArm2Custom1 *arg0) {
 
     switch (arg0->f34) {
     case 0:
-        owner = arg0->f2C;
+        owner = PC_CAST(T800FF550_owner *) arg0->f2C;
         if (owner->f21C == NULL) value = 0;
         else {
             index = SlgUnit_RemapResId(owner, 0x43);
-            table = owner->f21C;
-            if (index >= table->f18->f8) entry = NULL;
+            table = PC_CAST(GnuMdlInfo *) owner->f21C;
+            if (index >= table->f18->f8) entry = PC_CAST(GnuMdlInfo_entry *) NULL;
             else entry = &table->f1C[index];
             if (entry) {
                 if (entry->f9 <= 2) value = 0;
@@ -799,12 +897,12 @@ void SlgThinkGaranLeftArm2Custom1_Phase2(SlgThinkGaranLeftArm2Custom1 *arg0) {
             } else value = 0;
         }
         obj1 = SlgUnit_CreateAbkFromDesc(arg0->f2C, value, 0x4E21, 1);
-        owner = arg0->f2C;
+        owner = PC_CAST(T800FF550_owner *) arg0->f2C;
         if (owner->f21C == NULL) value = 0;
         else {
             index = SlgUnit_RemapResId(owner, 0x45);
-            table = owner->f21C;
-            if (index >= table->f18->f8) entry = NULL;
+            table = PC_CAST(GnuMdlInfo *) owner->f21C;
+            if (index >= table->f18->f8) entry = PC_CAST(GnuMdlInfo_entry *) NULL;
             else entry = &table->f1C[index];
             if (entry) {
                 if (entry->f9 == 0) value = 0;
@@ -826,7 +924,7 @@ void SlgThinkGaranLeftArm2Custom1_Phase2(SlgThinkGaranLeftArm2Custom1 *arg0) {
 #pragma cplusplus on
         ((Obj80406E20V *)arg0->f2C)->m801BE074(0x1A, 1, -1);
 #pragma cplusplus reset
-        t = arg0->f2C;
+        t = PC_CAST(SlgFreeCursorUnit *) arg0->f2C;
         fn_801BFED8(t, t->f7E);
         arg0->f34 = 1;
     case 1:
@@ -866,7 +964,7 @@ void SlgThinkGaranLeftArm2Custom1_Phase2(SlgThinkGaranLeftArm2Custom1 *arg0) {
         ((Obj80406E20V *)arg0->f2C)->m8019A3D0(0xE);
         }
 #pragma cplusplus reset
-        t = (void *)arg0->f3C;
+        t = PC_CAST(SlgFreeCursorUnit *) (void *)arg0->f3C;
         if ((f32)t->f6E <= -angle) {
             t->fB0 |= 4;
             {
@@ -897,7 +995,11 @@ typedef struct V_fn_800FF940_s32_arg0_arg1 {
     s32 f60;
 } V_fn_800FF940_s32_arg0_arg1;
 s32 SlgUnitGaranLeftArm2Thinker_IsThinkEnabled(SlgUnitGaranLeftArm2Thinker *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
+#else
     M2C_UNK SlgThinkCtrl_IsThinkEnabled();
+#endif
     extern T_lbl_8056FF68 *gSlgFlag;
     s32 x;
  s16 a,b,rem;
@@ -910,7 +1012,7 @@ s32 SlgUnitGaranLeftArm2Thinker_IsThinkEnabled(SlgUnitGaranLeftArm2Thinker *arg0
     switch (arg1) {
     case 3:
         if (x == 0) {
-            arg0=arg0->f4C;
+            arg0=PC_CAST(SlgUnitGaranLeftArm2Thinker *) arg0->f4C;
             b=arg0->f7E;
             a=arg0->f7C;
             rem=a%b;
@@ -922,7 +1024,7 @@ s32 SlgUnitGaranLeftArm2Thinker_IsThinkEnabled(SlgUnitGaranLeftArm2Thinker *arg0
         s16 a,b,rem;
         s32 v;
         if (x > 0) {
-            arg0=arg0->f4C;
+            arg0=PC_CAST(SlgUnitGaranLeftArm2Thinker *) arg0->f4C;
             b=arg0->f7E;
             a=arg0->f7C;
             rem=a%b;
@@ -932,16 +1034,28 @@ s32 SlgUnitGaranLeftArm2Thinker_IsThinkEnabled(SlgUnitGaranLeftArm2Thinker *arg0
         return 0;
     }
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_IsThinkEnabled(arg0, arg1);
+#else
     return SlgThinkCtrl_IsThinkEnabled();
+#endif
 }
 
 s32 SlgUnitGaranLeftArm2Thinker_GetThinkCost(s32 arg0, s32 arg1) {
+#ifdef TARGET_PC
+    s16 SlgThinkCtrl_GetThinkCost(void *, s32);
+#else
     M2C_UNK SlgThinkCtrl_GetThinkCost();
+#endif
 
     if (arg1 == 0xA) {
         return 1;
     }
+#ifdef TARGET_PC
+    return SlgThinkCtrl_GetThinkCost((void *)arg0, arg1);
+#else
     return SlgThinkCtrl_GetThinkCost();
+#endif
 }
 
 s32 SlgUnitGaranLeftArm2Thinker_CreateThink(SlgUnitGaranLeftArm2Thinker *arg0, s32 arg1) {
@@ -957,7 +1071,7 @@ s32 SlgUnitGaranLeftArm2Thinker_CreateThink(SlgUnitGaranLeftArm2Thinker *arg0, s
         if (arg0 != NULL) {
             temp_r4 = arg0->f34;
         }
-        return SlgThinkGaranLeftArm2Custom1_ctor(temp_r3, temp_r4, ((s32)arg0->f4C));
+        return SlgThinkGaranLeftArm2Custom1_ctor(PC_CAST(SlgThinkGaranLeftArm2Custom1 *) temp_r3, temp_r4, ((s32)arg0->f4C));
     }
     return 0;
 out:
@@ -1037,14 +1151,26 @@ M2C_UNK SlgUnitGaranLeftArm2Thinker_dtor(s32 arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void SlgUnitGaranLeftArm2_dtorThunk(s32 arg0, s32 arg1) {
+    s32 SlgUnitGaranLeftArm2_dtor(struct SlgUnitGaranLeftArm2Thinker *, s32);
+    SlgUnitGaranLeftArm2_dtor((struct SlgUnitGaranLeftArm2Thinker *)(arg0 - offsetof(SlgUnit, f34)), arg1);
+#else
 void SlgUnitGaranLeftArm2_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitGaranLeftArm2_dtor();
     SlgUnitGaranLeftArm2_dtor(arg0 - offsetof(SlgUnit, f34));
+#endif
 }
 
+#ifdef TARGET_PC
+void SlgUnitGaranLeftArm2_OnMessageThunk(s32 arg0, s32 arg1) {
+    void SlgUnitGaranLeftArm2_OnMessage(SlgUnitGaranLeftArm2 *, s32);
+    SlgUnitGaranLeftArm2_OnMessage((SlgUnitGaranLeftArm2 *)(arg0 - offsetof(SlgUnit, f34)), arg1);
+#else
 void SlgUnitGaranLeftArm2_OnMessageThunk(s32 arg0) {
     void SlgUnitGaranLeftArm2_OnMessage();
     SlgUnitGaranLeftArm2_OnMessage(arg0 - offsetof(SlgUnit, f34));
+#endif
 }
 
 void SlgUnitGaranLeftArm2StateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
@@ -1072,18 +1198,37 @@ void SlgUnitGaranLeftArm2Thinker_dtorThunk(s32 arg0, s32 arg1) {
     SlgUnitGaranLeftArm2Thinker_dtor(arg0 - offsetof(SlgUnit, f34), arg1);
 }
 
+#ifdef TARGET_PC
+void * SlgUnitGaran1003_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) { /* PC: callers read r3 */
+#else
 void SlgUnitGaran1003_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#endif
+#ifdef TARGET_PC
+    void *SlgUnitGaran1003_ctor(void *, s32, s32, s32, void *);
+#else
     void *SlgUnitGaran1003_ctor();
+#endif
     void *GnkTask_New(s32);
     void *temp_r3;
 
     temp_r3 = GnkTask_New(0x4D4);
     if (temp_r3 != NULL) {
+#ifdef TARGET_PC
+        SlgUnitGaran1003_ctor(temp_r3, (s32)arg0, arg1, arg2, (void *)arg3);
+#else
         SlgUnitGaran1003_ctor(temp_r3, arg0, arg1, arg2, arg3);
+#endif
     }
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: r3 = the new object (or NULL) on the PPC */
+#endif
 }
 
+#ifdef TARGET_PC
+void * SlgUnitGaran1003_ctor(void *arg0, s32, s32, s32, void *);
+#else
 void * SlgUnitGaran1003_ctor(void *arg0);
+#endif
 
 s32 SlgGrid_FindFreePos(void *arg0, Vec4 *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, f32 angle);
 

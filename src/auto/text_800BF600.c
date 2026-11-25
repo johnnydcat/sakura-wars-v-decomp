@@ -35,7 +35,11 @@ extern Triple SysOption_State1_pmf;
 
 
 
+#ifdef TARGET_PC
+extern u8 GnuMovie_vtbl[];
+#else
 u8 GnuMovie_vtbl[];
+#endif
 
 M2C_UNK GnuWipe_dtor(void *, s32);
 
@@ -46,15 +50,27 @@ void GnuWipe_Phase2Pre(void *arg0);
 
 void GnuWipe_Phase3Pre(void *arg0);
 
+#ifdef TARGET_PC
+extern u8 lbl_803B9758[];
+#else
 u8 lbl_803B9758[];
+#endif
 
 M2C_UNK GnuWipe_NextState(void *arg0);
 
 u32 GnuWipe_ScaleAlpha(void *arg0, u32 arg1, u32 arg2, u32 arg3);
 
 const f32 lbl_80571EE0[1] = {0.5f};
+#ifdef TARGET_PC
+void *GnuWipeCircle_ctor(GnuWipeCircle *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#else
 void *GnuWipeCircle_ctor(GnuWipeCircle *arg0) {
+#endif
+#ifdef TARGET_PC
+    M2C_UNK GnuWipe_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+#else
     M2C_UNK GnuWipe_ctor();
+#endif
     f32 IzFSqrt(f32);
 
     f32 len;
@@ -62,7 +78,11 @@ void *GnuWipeCircle_ctor(GnuWipeCircle *arg0) {
     f32 k;
     f32 dx;
     f32 x;
+#ifdef TARGET_PC
+    GnuWipe_ctor(arg0, arg1, arg2, arg3); /* PC: r4-r6 passed through */
+#else
     GnuWipe_ctor(arg0);
+#endif
     arg0->f10 = GnuWipeCircle_vtbl;
     dx = arg0->x1 - arg0->x0;
     dy = arg0->y1 - arg0->y0;
@@ -192,7 +212,11 @@ s32 next;
 #pragma global_optimizer reset
 
 void GnuWipeCircle_Update(GnuWipeCircle *arg0) {
+#ifdef TARGET_PC
+u32 __cvt_fp2unsigned(f64);
+#else
 u32 __cvt_fp2unsigned(f32);
+#endif
 f32 IzUtoF(s32);
 s32 a,b,done,i;
 f32 x,y,denom;

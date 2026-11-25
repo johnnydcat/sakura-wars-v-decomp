@@ -120,14 +120,22 @@ void SlgFade_Kill(T_fn_8019F978_arg0 *arg0) {
 }
 
 void SlgFade_Phase2Pre(SlgFade *arg0) {
+#ifdef TARGET_PC
+    u32 IzColor_Lerp(s32, u32, f32);
+#else
     u32 IzColor_Lerp(f32, s32, u32);
+#endif
     SlgFadeEntry *p;
     s32 i;
 
     p = arg0->f34;
     for (i = 0; i < 4; i++) {
         if (p->fC != p->f10) {
+#ifdef TARGET_PC
+            p->f10 = IzColor_Lerp(p->f8, p->fC, p->f0);
+#else
             p->f10 = IzColor_Lerp(p->f0, p->f8, p->fC);
+#endif
         }
         p++;
     }
@@ -141,7 +149,11 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
   M2C_UNK HyEnv_PushMatrix(s32);
   M2C_UNK HyEnv_GetMatrix(s32);
   M2C_UNK HyEnv_PopMatrix(s32);
+#ifdef TARGET_PC
+  M2C_UNK IzMtx_Identity(s32);
+#else
   M2C_UNK IzMtx_Identity();
+#endif
   extern s32 gHyCurrentEnv;
   DrawQuad v;
   f32 rect[4];
@@ -186,8 +198,12 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
     (ctx->f120)->f4C = 3;
   }
   HyEnv_PushMatrix(gHyCurrentEnv);
+#ifdef TARGET_PC
+  IzMtx_Identity(HyEnv_GetMatrix(gHyCurrentEnv)); /* PC: r3 = the matrix HyEnv_GetMatrix returned */
+#else
   HyEnv_GetMatrix(gHyCurrentEnv);
   IzMtx_Identity();
+#endif
   HyDrawColorStripProj(&v, 4, 1);
   HyEnv_PopMatrix(gHyCurrentEnv);
   if (mode != 3)

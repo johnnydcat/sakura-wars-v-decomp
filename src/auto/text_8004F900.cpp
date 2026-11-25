@@ -59,7 +59,7 @@ M2C_UNK IzKeyCurve_Eval(void*,void*,f32);
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
@@ -149,13 +149,20 @@ void *AbkAction710_dtor(AbkAction710 *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction710_Create(void *arg0, void *arg1, M2C_UNK arg2) {
+#else
 void AbkAction710_Create(void *arg0, void *arg1, M2C_UNK arg2) {
+#endif
     AbkAction710 *ptr;
 
     ptr = (AbkAction710 *)AbkNew(0x64);
     if (ptr != NULL) {
         AbkAction710_ctor(ptr, arg0, (M2C_UNK) arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction710_GetType(void) {
@@ -209,7 +216,7 @@ void AbkAction710_CalcUpdate(AbkAction710 *arg0) {
 
     if ((arg0->f0 & 0x40000000) == 0) {
         raw = arg0->f2C->f8;
-        IzKeyCurve_Eval(arg0->f38, sp8, AbkAction_GetTime(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
+        IzKeyCurve_Eval(arg0->f38, sp8, AbkAction_GetTime(arg0, SWV_SWAP32(raw, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))));
         arg0->f34 = sp8[0];
     }
 }
@@ -239,13 +246,13 @@ void AbkAction710_CalcPost(AbkAction710 *arg0) {
     i = 0;
     off = 0;
     raw = arg0->f2C->f0->f0;
-    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    count = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     while (i < count) {
         p = (T_fn_8004FD2C_p *)(*(void **)((u8 *) arg0->f2C->f0->f4 + off));
         p = p->f4;
         val = p->f0;
         obj = (Obj803E5180V *)arg0->f30;
-        obj->m800233D8( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), arg0->f34);
+        obj->m800233D8( SWV_SWAP32(val, ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF)), arg0->f34);
         off += 4;
         i += 1;
     }

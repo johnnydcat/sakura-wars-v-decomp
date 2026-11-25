@@ -17,7 +17,11 @@ void GnkHbm_Reset(void *arg0);
 
 void GnkHbm_SetIconEnable(void *arg0, s32 arg1);
 
+#ifdef TARGET_PC
+void * GnkHbmCreate(void) {
+#else
 void GnkHbmCreate(void) {
+#endif
     void *GnkHbm_ctor(s32);
     extern S80019320 *gGnkHbm;
     s32 temp_r3;
@@ -29,6 +33,9 @@ void GnkHbmCreate(void) {
         var_r3 = GnkHbm_ctor(temp_r3);
     }
     gGnkHbm = var_r3;
+#ifdef TARGET_PC
+    return (void *)temp_r3; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 GnkHbmUpdate(void) {

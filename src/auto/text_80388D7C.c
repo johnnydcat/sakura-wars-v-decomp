@@ -1,5 +1,8 @@
 /* Functions from 0x80388D7C to 0x8038D268, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#ifdef TARGET_PC
+#include "revolution/gx_wgpipe.h"
+#endif
 /* structs of this unit (struct conversion, hgen) */
 /* S803893C8: first parameter of fn_803893C8 */
 #define S803893C8_MEMBERS \
@@ -296,7 +299,12 @@ extern f32 lbl_805758F4;
 extern s32 lbl_80570AFC;
 
 extern u8 lbl_8056FB1C[4];
+#ifdef TARGET_PC
+void GXInitLightColor(void *, swv_gxcolor); /* GXColor by value; the calls below pass &Color4b */
+#define GXInitLightColor(o, c) GXInitLightColor((o), swv_gxcolor_mem(c))
+#else
 void GXInitLightColor(void *,void *);
+#endif
 void GXInitLightPos(void *,f32,f32,f32);
 void GXInitLightDir(void *,f32,f32,f32);
 void GXInitLightAttn(void *,f32,f32,f32,f32,f32,f32);
@@ -392,7 +400,7 @@ extern f32 lbl_8056FB4C;
 extern f32 lbl_8056FB50;
 extern f32 lbl_8056FB58;
 extern f32 lbl_8056FB5C;
-extern const s32 lbl_8056FB54;
+extern SWV_DATA_CONST s32 lbl_8056FB54;
 
 extern u8 lbl_8056E420[128];
 
@@ -1355,6 +1363,21 @@ void C_MTXLightPerspective(f32 *,f32,f32,f32,f32,f32,f32);
 #pragma pop
 
 void IzMesh_EmitPosIndex16(s32 arg0, s16 arg1) {
+#ifdef TARGET_PC
+    SWV_WGP_S16(arg1);
+}
+
+void IzMesh_EmitNrmIndex16(s32 arg0, s16 arg1) {
+    SWV_WGP_S16(arg1);
+}
+
+void IzMesh_EmitClr0Index16(s32 arg0, s16 arg1) {
+    SWV_WGP_S16(arg1);
+}
+
+void IzMesh_EmitTexIndex16(s32 arg0, s16 arg1) {
+    SWV_WGP_S16(arg1);
+#else
     *(s16 *) 0xCC008000 = arg1;
 }
 
@@ -1368,6 +1391,7 @@ void IzMesh_EmitClr0Index16(s32 arg0, s16 arg1) {
 
 void IzMesh_EmitTexIndex16(s32 arg0, s16 arg1) {
     *(s16 *) 0xCC008000 = arg1;
+#endif
 }
 
 void IzMesh_Submit(Mesh803898D0 *arg0, Mesh803898D0 *arg1) {
@@ -1405,12 +1429,23 @@ void IzMesh_Submit(Mesh803898D0 *arg0, Mesh803898D0 *arg1) {
 }
 
 void IzMesh_SubmitThunk(void *arg0, void *arg1) {
+#ifdef TARGET_PC
+    void IzMesh_Submit(Mesh803898D0 *, Mesh803898D0 *);
+#else
     void IzMesh_Submit();
+#endif
+#ifdef TARGET_PC
+    IzMesh_Submit((Mesh803898D0 *)arg0, (Mesh803898D0 *)arg1); /* PC: r3/r4 passed through */
+#else
     IzMesh_Submit();
+#endif
 }
 
 void fn_8038BBFC(S8038BBFC *arg0, Mesh803898D0 *original) {
     M2C_UNK GXSetCullMode(s32);
+#ifdef TARGET_PC
+    int GXClearVtxDesc(); int GXSetVtxAttrFmt(s32,s32,s32,s32,s32); int GXSetVtxDesc(s32,s32); /* PC: same decls as the function above (SDK: void, int-sized args) */
+#endif
     int GXBegin(s32, s32, s32);
     T_fn_8038BBFC_v *v;
     u32 *col;
@@ -1443,6 +1478,24 @@ void fn_8038BBFC(S8038BBFC *arg0, Mesh803898D0 *original) {
         z0 = v->f8;
         y0 = v->f4;
         x0 = v->f0;
+#ifdef TARGET_PC
+        SWV_WGP_F32(x0);
+        col = arg0->fC;
+        SWV_WGP_F32(y0);
+        SWV_WGP_F32(z0);
+        z1 = w->f8;
+        y1 = w->f4;
+        x1 = w->f0;
+        SWV_WGP_F32(x1);
+        SWV_WGP_F32(y1);
+        SWV_WGP_F32(z1);
+        SWV_WGP_U32_MEM(col[idx]);
+        if (uv != NULL) {
+            u = uv[idx * 2];
+            t = uv[idx * 2 + 1];
+            SWV_WGP_F32(u);
+            SWV_WGP_F32(t);
+#else
         *(volatile f32 *)0xCC008000 = x0;
         col = arg0->fC;
         *(volatile f32 *)0xCC008000 = y0;
@@ -1459,6 +1512,7 @@ void fn_8038BBFC(S8038BBFC *arg0, Mesh803898D0 *original) {
             t = uv[idx * 2 + 1];
             *(volatile f32 *)0xCC008000 = u;
             *(volatile f32 *)0xCC008000 = t;
+#endif
         }
     }
 }
@@ -2030,8 +2084,16 @@ void IzModel_BeginDraw(void *arg0) {
     void HyLoadLights();
     M2C_UNK HySetProjection(M2C_UNK);
     M2C_UNK IzRState_Flush();
+#ifdef TARGET_PC
+    M2C_UNK IzLight_SetViewMtx(s32);
+#else
     M2C_UNK IzLight_SetViewMtx();
+#endif
+#ifdef TARGET_PC
+    IzLight_SetViewMtx((s32)arg0); /* PC: r3 passed through */
+#else
     IzLight_SetViewMtx();
+#endif
     IzRState_Flush();
     HyLoadLights();
     HySetProjection(1);
@@ -2149,8 +2211,16 @@ s32 IzRender_GetTexSlot(s32 arg0);
 void IzVec_Cross(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2);
 f32 IzVec_Dot(const f32 *arg0, const f32 *arg1);
 
+#ifdef TARGET_PC
+extern u8 IzTaskSystem_vtbl[];
+#else
 u8 IzTaskSystem_vtbl[];
+#endif
+#ifdef TARGET_PC
+extern u8 IzBase_vtbl[];
+#else
 u8 IzBase_vtbl[];
+#endif
 
 #pragma force_active on
 u32 lbl_80570AF0 = 0;  /* 0x80570AF0 */
@@ -2189,7 +2259,7 @@ f32 lbl_8056FB44 = 0.5f;  /* 0x8056FB44 */
 f32 lbl_8056FB48 = 0.5f;  /* 0x8056FB48 */
 f32 lbl_8056FB4C = 0.5f;  /* 0x8056FB4C */
 f32 lbl_8056FB50 = 0.5f;  /* 0x8056FB50 */
-__declspec(section ".sdata") const s32 lbl_8056FB54 = 1;  /* 0x8056FB54 */
+__declspec(section ".sdata") SWV_DATA_CONST s32 lbl_8056FB54 = 1;  /* 0x8056FB54 */
 f32 lbl_8056FB58 = 1.0f;  /* 0x8056FB58 */
 f32 lbl_8056FB5C = -1.0f;  /* 0x8056FB5C */
 s32 lbl_8056FB60 = 152;  /* 0x8056FB60 */

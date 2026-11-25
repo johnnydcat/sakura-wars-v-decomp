@@ -161,7 +161,11 @@ extern const f32 lbl_805746C8[2] = {
 };  /* 0x805746C8 size 0x8 */
 
 struct PmfClass_UnkVec3;
+#ifdef TARGET_PC
+typedef swv_ptmf UnkVec3; /* {0, -1, fn}: a pointer to member function */
+#else
 typedef void (PmfClass_UnkVec3::*UnkVec3)(); /* {0, -1, fn}: a pointer to member function */
+#endif
 /* CmdEntry_801FF814: one row of the command table AdvFace_CommandTable (id, name, handler; the handlers are set by the static initialiser) */
 typedef struct CmdEntry_801FF814 { u32 id; const char *name; UnkVec3 v; } CmdEntry_801FF814;
 extern CmdEntry_801FF814 AdvFace_CommandTable[];
@@ -180,6 +184,23 @@ struct ObjBase {
     u8 pad[0x10];
 };
 struct Obj : ObjBase {
+#ifdef TARGET_PC
+    void *swv_vt_Obj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_Obj, 0x8, void (*)(void *))((void *)this); }
+    void slot1() { return SWV_VFN(swv_vt_Obj, 0xC, void (*)(void *))((void *)this); }
+    void slot2() { return SWV_VFN(swv_vt_Obj, 0x10, void (*)(void *))((void *)this); }
+    void destroy() { return SWV_VFN(swv_vt_Obj, 0x14, void (*)(void *))((void *)this); }
+    void slot4() { return SWV_VFN(swv_vt_Obj, 0x18, void (*)(void *))((void *)this); }
+    void slot5() { return SWV_VFN(swv_vt_Obj, 0x1C, void (*)(void *))((void *)this); }
+    void slot6() { return SWV_VFN(swv_vt_Obj, 0x20, void (*)(void *))((void *)this); }
+    void slot7() { return SWV_VFN(swv_vt_Obj, 0x24, void (*)(void *))((void *)this); }
+    void slot8() { return SWV_VFN(swv_vt_Obj, 0x28, void (*)(void *))((void *)this); }
+    void slot9() { return SWV_VFN(swv_vt_Obj, 0x2C, void (*)(void *))((void *)this); }
+    void slot10() { return SWV_VFN(swv_vt_Obj, 0x30, void (*)(void *))((void *)this); }
+    void slot11() { return SWV_VFN(swv_vt_Obj, 0x34, void (*)(void *))((void *)this); }
+    void slot12() { return SWV_VFN(swv_vt_Obj, 0x38, void (*)(void *))((void *)this); }
+    void load(const char *a0) { return SWV_VFN(swv_vt_Obj, 0x3C, void (*)(void *, const char *))((void *)this, a0); }
+#else
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -194,9 +215,14 @@ struct Obj : ObjBase {
     virtual void slot11();
     virtual void slot12();
     virtual void load(const char *);
+#endif
 };
 
+#ifdef TARGET_PC
+void MrsUnit_PrintStatus(void *, s32);
+#else
 void MrsUnit_PrintStatus(void *);
+#endif
 extern const struct Pool_lbl_803C9024 lbl_803C9024;
 
 void AdvFace_Release(T_AdvFace_Release_arg0 *);
@@ -273,12 +299,12 @@ void AdvFace_Release(T_AdvFace_Release_arg0 *arg0) {
     }
     owned = arg0->fAC;
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->fAC = 0;
     }
     owned = arg0->fB0;
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->fB0 = 0;
     }
     arg0->f4 &= 0xFFFF0000;
@@ -314,21 +340,29 @@ void AdvFace_ReleaseFaces(AdvFace *arg0) {
 
     owned = ((GnkTaskV *)arg0->fAC);
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->fAC = 0;
     }
     owned = ((GnkTaskV *)arg0->fB0);
     if (owned != NULL) {
-        delete owned;
+        SWV_VDELETE(owned);
         arg0->fB0 = 0;
     }
 }
 
+#ifdef TARGET_PC
+void AdvFace_PrintStatus(AdvFace *arg0, s32 arg1) {
+#else
 void AdvFace_PrintStatus(AdvFace *arg0) {
+#endif
     T_AdvFace_CmdLipsFace_p *p;
     Obj *child;
 
+#ifdef TARGET_PC
+    MrsUnit_PrintStatus(arg0, arg1); /* PC: r4 passed through */
+#else
     MrsUnit_PrintStatus(arg0);
+#endif
     p = (T_AdvFace_CmdLipsFace_p *)((arg0->f98));
     if (p != NULL) {
         child = (Obj *)p->f38;
@@ -676,7 +710,11 @@ void AdvFace_CmdFacePurge(Obj8040A0F4 *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+s32 __cvt_fp2unsigned(f64);
+#else
 s32 __cvt_fp2unsigned(f32);
+#endif
 f32 IzSinIdx(s32);
 f32 IzCosIdx(s32);
 void HyEnv_SetDrawTexture(s32, s32);

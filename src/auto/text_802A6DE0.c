@@ -22,15 +22,28 @@ static inline s32 GetPriority(BasicSound *obj) {
 
 #pragma cplusplus on
 struct VOpen {
+#ifdef TARGET_PC
+    void *swv_vt_VOpen; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_VOpen, 0x8, void (*)(void *))((void *)this); }
+    s32 open(s32 *a0, s32 a1, s32 a2, s32 a3) { return SWV_VFN(swv_vt_VOpen, 0xC, s32 (*)(void *, s32 *, s32, s32, s32))((void *)this, a0, a1, a2, a3); }
+#else
     virtual void slot0();
     virtual s32 open(s32 *, s32, s32, s32);
+#endif
 };
 extern "C" M2C_UNK StartPrepared__Q44nw4r3snd6detail10BasicSoundFv(s32);
 
 struct TaskObj {
+#ifdef TARGET_PC
+    void *swv_vt_TaskObj; /* mwcc vptr: vtable {0, 0, slot0, ...} */
+    void slot0() { return SWV_VFN(swv_vt_TaskObj, 0x8, void (*)(void *))((void *)this); }
+    s32 slot1(s32 a0) { return SWV_VFN(swv_vt_TaskObj, 0xC, s32 (*)(void *, s32))((void *)this, a0); }
+    void update() { return SWV_VFN(swv_vt_TaskObj, 0x10, void (*)(void *))((void *)this); }
+#else
     virtual void slot0();
     virtual s32 slot1(s32);
     virtual void update();
+#endif
 };
 
 extern "C" M2C_UNK Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(SndLinkList *, SndLinkListIterator *, SndLinkListNode *);
@@ -363,7 +376,7 @@ void detail_FreePlayerHeap__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicS
     PlayerHeap *temp_r31;
 
     OSLockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
-    temp_r31 = arg1->mPlayerHeap;
+    temp_r31 = PC_CAST(PlayerHeap *) arg1->mPlayerHeap;
     if (temp_r31 == NULL) {
         OSUnlockMutex(&GetInstance__Q44nw4r3snd6detail11SoundThreadFv()->mMutex);
         return;

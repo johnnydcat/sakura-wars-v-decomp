@@ -81,6 +81,10 @@ typedef struct EntryList {
     u8 *entries;
 } EntryList;
 
+#ifdef TARGET_PC
+/* PC: the data is native little-endian; the Wii swapped both words and exchanged them */
+static inline u64 SwapU64LocalA(u64 v) { return v; }
+#else
 static inline u64 SwapU64LocalA(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
@@ -92,6 +96,7 @@ static inline u64 SwapU64LocalA(u64 v) {
     r.w[0] = __lwbrx(pb, 0);
     return r.q;
 }
+#endif
 
 s32 HyLightData_GetType(S80388290 *arg0) {
     s32 result;
@@ -132,9 +137,9 @@ s32 HyLightMotionData_LoadChunk(u32 *arg0, u8 *arg1) {
     f32 y;
     u64 *p;
     arg0[1] = 0;
-    if (IzChunk_GetMagic((s32 *)arg1) == 0x484C4D54) {
+    if (IzChunk_GetMagic((s32 *)arg1) == SWV_FOURCC(0x484C4D54)) {
         header = (T803882DC_header *)(IzChunk_GetData(arg1));
-        if (IzChunk_GetMagic((s32 *)header) == 0x4B464C4D) {
+        if (IzChunk_GetMagic((s32 *)header) == SWV_FOURCC(0x4B464C4D)) {
             data = (T_fn_803882DC_data *)(IzChunk_GetData((u8 *)header));
             if (!(header->fC & 0x100)) IzChunk_Relocate((u8 *)header,1);
             x = data->f0;
@@ -162,6 +167,9 @@ void HyLightMotionData_Release(S803882CC *arg0) {
     arg0->f4 = 0;
 }
 
+#ifdef TARGET_PC
+void IzCurve_EvalChannels(void *dst, const void *track, f32 time, f32 scale);
+#endif
 void HyLightMotionData_Eval(S80388418 *arg0, void *const *arg1, f32 farg2) {
     M2C_UNK IzVec_Normalize(f32 *, f32 *);
     T_fn_80388418_temp_r5 *temp_r5 = *arg1;
@@ -194,11 +202,19 @@ void HyLightMotionData_Eval(S80388418 *arg0, void *const *arg1, f32 farg2) {
     }
 }
 
+#ifdef TARGET_PC
+s32 HyModelData_BindBsp(s32 *arg0, u8 *arg1) { /* PC: r3/r4 and the result forwarded (tail call) per asm */
+    s32 HyBspData_Bind(s32 *, u8 *);
+    *arg0 = 0;
+    return HyBspData_Bind(arg0, arg1);
+}
+#else
 void HyModelData_BindBsp(s32 *arg0) {
     M2C_UNK HyBspData_Bind();
     *arg0 = 0;
     HyBspData_Bind();
 }
+#endif
 
 void HyModelData_ReleaseBsp(s32 *arg0) {
     void HyBspData_Release(s32 *);

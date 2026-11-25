@@ -40,7 +40,7 @@ f32 IzUtoF(u32);
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
@@ -97,7 +97,11 @@ void *AbkAction712_ctor(AbkAction712 *arg0, void *unused1, s32 unused2, s32 unus
 
  u32 x;
  u32 **p;
+#ifdef TARGET_PC
+ AbkAction_ctor(arg0, unused1, unused2, unused3); /* PC: r4..r6 passed through */
+#else
  ((Ret80022978 (*)(void *))AbkAction_ctor)(arg0);
+#endif
  arg0->f4=AbkAction712_vtbl;
  fn_80022E60(arg0);
  p=((u32**)arg0->f2C);
@@ -121,7 +125,11 @@ void *AbkAction712_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction712_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction712_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     void *AbkAction712_ctor(AbkAction712 *arg0, void *unused1, s32 unused2, s32 unused3);
     AbkAction712 *ptr;
 
@@ -129,6 +137,9 @@ void AbkAction712_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction712_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction712_GetType(void) {
@@ -175,7 +186,11 @@ typedef struct T8004C830_e {
 typedef struct T8004C830_e_2 {
     struct T8004C830_e *f0;
 } T8004C830_e_2;
+#ifdef TARGET_PC
+void AbkAction712_CalcPost(AbkAction712 *arg0, s32 swv_r4, f32 farg0) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction712_CalcPost(AbkAction712 *arg0, f32 farg0) {
+#endif
     u32 raw;
     u32 flags;
     u32 off;
@@ -194,12 +209,12 @@ void AbkAction712_CalcPost(AbkAction712 *arg0, f32 farg0) {
     off = 0;
     scaled = arg0->f34 * farg0;
     raw = arg0->f2C->f0->f0;
-    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    count = SWV_SWAP32(raw, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     while (i < count) {
         val = ((T8004C830_e *)((u8 *) ((Obj803E6578_f2C_f0 *)((u32 *)arg0->f2C->f0))->f4 + off))->f0;
         val = ((T8004C830_e_2 *)((u8 *) val + 4))->f0->f0;
         obj = (Obj803E5180V *)arg0->f30;
-        obj->m800233D8( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), scaled);
+        obj->m800233D8( SWV_SWAP32(val, ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF)), scaled);
         off += 4;
         i += 1;
     }

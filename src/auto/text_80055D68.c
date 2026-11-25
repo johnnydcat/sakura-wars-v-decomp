@@ -69,7 +69,7 @@ extern void *AbkAction251_vtbl[16];
 
 extern s32 gAbkWorkHeap;
 
-#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+#define ABDA_SWAP32(x) SWV_SWAP32(x, ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000))))
 
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
@@ -80,7 +80,11 @@ static inline u32 SwapU32_80048E44(u32 x) {
 
 M2C_UNK AbkNew(s32 arg0);
 
+#ifdef TARGET_PC
+void AbkDelete(void *);
+#else
 void AbkDelete(void);
+#endif
 
 void * AbkData_GetResource(void *arg0, s32 arg1);
 
@@ -116,7 +120,11 @@ s32 IzIRand(s32);
 Obj803E6A78_f2C *data;
 u32 kind;
 u32 raw;
+#ifdef TARGET_PC
+AbkAction_ctor(arg0, arg1, arg2, arg3);
+#else
 AbkAction_ctor(arg0);
+#endif
 data = arg0->f2C;
 arg0->f4 = AbkAction251_vtbl;
 raw = **(u32 **)data;
@@ -139,7 +147,11 @@ return (M2C_UNK)arg0;
 
 void *AbkAction251_dtor(void *arg0, s32 arg1) {
     M2C_UNK AbkAction_dtor(void *, s32);
+#ifdef TARGET_PC
+    void AbkDelete(void *);
+#else
     void AbkDelete();
+#endif
 
     if (arg0 != NULL) {
         AbkAction_dtor(arg0, 0);
@@ -150,7 +162,11 @@ void *AbkAction251_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#ifdef TARGET_PC
+void * AbkAction251_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#else
 void AbkAction251_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+#endif
     M2C_UNK AbkAction251_ctor(AbkAction251 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
@@ -158,6 +174,9 @@ void AbkAction251_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (ptr != NULL) {
         AbkAction251_ctor(ptr, arg0, arg1, arg2);
     }
+#ifdef TARGET_PC
+    return (void *)ptr; /* PC: callers read r3 = the new object or NULL */
+#endif
 }
 
 s32 AbkAction251_GetType(void) {
@@ -168,11 +187,19 @@ void AbkAction251_CalcEnter(AbkAction251 *arg0) {
     M2C_UNK fn_800560E0();
     f32 AbkAction_GetLocalTime(void *);
 
+#ifdef TARGET_PC
+    fn_800560E0(arg0);
+#else
     fn_800560E0();
+#endif
     arg0->f3C = AbkAction_GetLocalTime(arg0);
 }
 
+#ifdef TARGET_PC
+void AbkAction251_CalcUpdate(AbkAction251 *arg0, s32 swv_r4, f32 dt) { /* PC: callers pass r4 (the matrix) too */
+#else
 void AbkAction251_CalcUpdate(AbkAction251 *arg0, f32 dt) {
+#endif
  M2C_UNK fn_800560E0();
  void fn_8036B2A0(s32, f32, f32);
  Obj803E6A78_f2C *data;
