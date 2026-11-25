@@ -677,14 +677,27 @@ s32 GnuMovie_SetHsl(s32 *arg0, s32 arg1) {
     M2C_UNK IzHsl_Setup(M2C_UNK *, s32 *);
     extern s32 *gGnuMovieHsl;
     extern s32 gGnuMovieGtpa;
+#ifdef TARGET_PC
+    M2C_UNK sp8[2]; /* PC: an HSL node is two words (the PPC frame had the second slot free) */
+#else
     M2C_UNK sp8;
+#endif
 
+#ifdef TARGET_PC
+    if ((arg0 == NULL) || ((u32) *arg0 != SWV_FOURCC(0x4748534C))) { /* PC: the loaded tag is BE bytes */
+#else
     if ((arg0 == NULL) || ((u32) (*arg0 + 0xB8B80000) != 0x534CU)) {
+#endif
         return 0;
     }
     gGnuMovieHsl = arg0;
+#ifdef TARGET_PC
+    IzHslNode_Init(sp8);
+    IzHsl_Setup(sp8, gGnuMovieHsl);
+#else
     IzHslNode_Init(&sp8);
     IzHsl_Setup(&sp8, gGnuMovieHsl);
+#endif
     gGnuMovieGtpa = arg1;
     return 1;
 }

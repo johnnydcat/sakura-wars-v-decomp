@@ -700,7 +700,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
     IzTask_Phase1Pre();
     if (arg0->f48 & 3) return;
     if (gSlgPadSys == 0 || SlgPadSys_IsInputEnabled() == 0) kind=0;
-    else kind = ((u64)gSlgPadSys->f84 & 0x200020ULL) > 0ULL;
+    else kind = ((u64)SWV_U64_LO(gSlgPadSys->f84) & 0x200020ULL) > 0ULL;
     if (kind) {
         SlgUnit_RequestState(arg0->f8C, 2, 0, 0, 1, 0.0f);
         if (arg0->f90) SlgUnit_RequestState(arg0->f90, 2, 0, 0, 1, 0.0f);

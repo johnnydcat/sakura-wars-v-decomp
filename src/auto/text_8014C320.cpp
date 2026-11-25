@@ -116,7 +116,7 @@ static inline bool MenuTrigger8014(u64 mask) {
  extern T_lbl_8056FF40 *gSlgPadSys;
  s32 SlgPadSys_IsInputEnabled(void);
  if (!gSlgPadSys || !SlgPadSys_IsInputEnabled()) return 0;
- return (gSlgPadSys->f84&mask)>0;
+ return (SWV_U64_LO(gSlgPadSys->f84)&mask)>0;
 }
 static inline bool MenuRepeat8014(u64 mask) {
  extern T_lbl_8056FF40 *gSlgPadSys;

@@ -580,7 +580,7 @@ void SysSaveLoad_State3(Obj803ED060 *arg0) {
    return;
   }
   obj=(Obj803ECB10 *)(arg0->f50);
-  flags=((u32)obj->f64);
+  flags=((u32)SWV_U64_LO(obj->f64));
   delta=0;
   if(flags&0x10000000)delta=-1;
   if(flags&0x20000000)delta+=1;
@@ -607,7 +607,7 @@ void SysSaveLoad_State3(Obj803ED060 *arg0) {
    arg0->f44=12.0f;
    return;
   }
-  if(obj->f54&0x01000000){
+  if(SWV_U64_LO(obj->f54)&0x01000000){
    nz=(arg0->f150[arg0->f58][arg0->f54].f0!=0);
    arg0->f45C=nz;
    if(arg0->f458!=0||nz!=0){
@@ -619,7 +619,7 @@ void SysSaveLoad_State3(Obj803ED060 *arg0) {
    arg0->f44=12.0f;
    return;
   }
-  if(obj->f54&0x02000000){
+  if(SWV_U64_LO(obj->f54)&0x02000000){
    SysRequestAdvSE(2,0,0);
    fn_800D3F94(arg0);
    arg0->f44=30.0f;

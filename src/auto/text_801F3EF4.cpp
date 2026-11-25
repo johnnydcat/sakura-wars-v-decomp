@@ -1092,7 +1092,11 @@ void fn_801F5408(AmvPuppet *arg0, s32 arg1) {
     M2C_UNK IzVec_Normalize(f32 *, f32 *);
     s32 AmvVecToAngle(f32 *);
     s32 IzIRand(s32);
+#ifdef TARGET_PC
+    f32 v[4]; /* PC: AmvConductor_GetHostPos writes a 4-word vector */
+#else
     f32 v[3];
+#endif
     s32 angle;
 
     if (AmvPuppet_TestFlag(arg0, 7) == 0) {

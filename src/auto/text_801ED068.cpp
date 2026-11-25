@@ -335,7 +335,7 @@ void AmvDebug_Phase1Pre(AmvDebug *arg0) {
     objs = gGnkPads;
     temp_b = temp_r4->f38;
     temp_b->f28 = objs[1];
-    if (objs[1]->f4C & 0x400000) {
+    if (SWV_U64_LO(objs[1]->f4C) & 0x400000) {
         v0 = (s32) (-20.0f * IzPadClient_GetAxisRawF(objs[1], 0));
         v1 = (s32) (20.0f * IzPadClient_GetAxisRawF(objs[1], 1));
         a2 = arg0->f34;
@@ -354,7 +354,7 @@ void AmvDebug_Phase2Pre(AmvDebug *arg0) {
  void *obj;
  T_AmvDebug_Phase2Pre_child *child;
  if(AmvDebug_IsActive(arg0)!=0) {
-  if(((u32)gGnkPads[1]->f54)&0x800000) {
+  if(((u32)SWV_U64_LO(gGnkPads[1]->f54))&0x800000) {
    child=(T_AmvDebug_Phase2Pre_child *)GnkDebugMenuBase_FindById(arg0->f34,1);
    if(child->f38->f4==child) {
     a=GnkDebugMenuBase_FindById(arg0->f34,1)->get();

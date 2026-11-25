@@ -424,7 +424,7 @@ extern "C" void SlgUnitStateMove_Phase1Pre(struct Obj80406E20V *arg0) {
         if(ACT->f1B4==10) speed=cfg->f2DC; else speed=cfg->f2E0;
         tScale=V4_Scale((const struct V4 *)gSlgWork->f30AC,speed*DT); V4_CopyFloats(&direction,&tScale);
     } else {
-        if(!gSlgPadSys || !SlgPadSys_IsInputEnabled()) pressed=0; else pressed=((u64)gSlgPadSys->f7C&0x200020ULL)!=0;
+        if(!gSlgPadSys || !SlgPadSys_IsInputEnabled()) pressed=0; else pressed=((u64)SWV_U64_LO(gSlgPadSys->f7C)&0x200020ULL)!=0;
         if(pressed){
             running=1; speed=gSlgWork->f50->f1D0;
         } else speed=1.0f;

@@ -423,7 +423,7 @@ extern const f32 lbl_8057331C;
     temp_r5 = (T_fn_801882C0_temp_r5 *)arg0->f4C;
     temp_r31 = gSlgWork->f50;
     temp_r30 = arg0->f48;
-    if (!(temp_r5->f4C & 0x20)) {
+    if (!(SWV_U64_LO(temp_r5->f4C) & 0x20)) {
         temp_f31 = IzPadClient_GetAxisF(temp_r5, 0);
         temp_r30->f0 = IzPadClient_GetAxisF(arg0->f4C, 1);
         temp_r30->f4 = temp_f31;

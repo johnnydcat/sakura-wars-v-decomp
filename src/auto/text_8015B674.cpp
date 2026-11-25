@@ -146,7 +146,7 @@ static inline bool isFlagged84Mask(u64 mask) {
     if (!gSlgPadSys || !SlgPadSys_IsInputEnabled()) {
         return 0;
     }
-    return (gSlgPadSys->f84 & mask) > 0;
+    return (SWV_U64_LO(gSlgPadSys->f84) & mask) > 0;
 }
 
 static inline BOOL isUnset(s32 arg0) {

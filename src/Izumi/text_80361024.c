@@ -1683,12 +1683,23 @@ s32 HyEnv_AddEntry(Obj80362 *arg,s32 arg1,s32 arg2) {
  p->f8->f8=0;
  child=p->f8;
  child->f8|=arg0->unk120->f10;
+#ifdef TARGET_PC
+ /* PC: f0/f4 are the high/low words of the u64 sort key HyEnv_RenderEntries completes and sorts; the high
+    word (type, depth layer, pass) is the second u32 on a LE host */
+ flags.value=Mask2AA4().v&arg0->unk120->f42;
+ bits=p->f4;
+ flags.value=bits|(flags.value<<12);
+ flags.value|=arg1<<28;
+ p->f4=flags.value|((arg2&15)<<8);
+ return (s32)p;
+#else
  flags.value=Mask2AA4().v&arg0->unk120->f42;
  bits=p->f0;
  flags.value=bits|(flags.value<<12);
  flags.value|=arg1<<28;
  p->f0=flags.value|((arg2&15)<<8);
  return (s32)p;
+#endif
 }
 #pragma global_optimizer reset
 

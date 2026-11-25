@@ -175,7 +175,11 @@ extern T_lbl_805709A0 *gHyCurrentEnv;
     f32 z;
     s32 src;
     s32 packed;
+#ifdef TARGET_PC
+    union { s32 w; struct { u32 lo : 16; u32 b : 8; u32 a : 8; } f; } color; /* PC: mwcc allocates bitfields from the MSB */
+#else
     union { s32 w; struct { u32 a : 8; u32 b : 8; u32 lo : 16; } f; } color;
+#endif
     s32 var_r31;
 
     if (!(arg0->f9C <= 0.0f)) {

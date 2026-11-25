@@ -329,7 +329,11 @@ void fn_801F73D8(AmvRoute *arg0,s32 arg1){
  M2C_UNK IzVec_Scale(s32,f32);
  
  extern const f32 lbl_803C7AF8[];
+#ifdef TARGET_PC
+ f32 pos[4],delta[4]; /* PC: AmvPuppet_GetPos writes a 4-word vector */
+#else
  f32 pos[3],delta[4];
+#endif
  if(arg0->f4&0x40000000)return;
  AmvPuppet_GetPos(arg0->f34,pos);pos[1]=0.0f;
  fn_801F7ADC(arg0,arg1);
@@ -371,7 +375,11 @@ void fn_801F7FE8(AmvRoute *);
 void AmvRoute_Reset(AmvRoute *);
 
 void fn_801F7588(AmvRoute *arg0, s32 arg1, s32 arg2) {
+#ifdef TARGET_PC
+    f32 pos[4]; /* PC: AmvPuppet_GetPos copies a 4-word vector */
+#else
     f32 pos[3];
+#endif
 
     AmvRoute_Reset((void *)arg0);
     arg0->f5C = arg1;

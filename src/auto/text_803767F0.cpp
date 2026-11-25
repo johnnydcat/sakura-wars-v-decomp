@@ -877,7 +877,11 @@ f32 IzPointSegmentDistance(void *arg0,S8037686C *arg1,T8037872C_arg1 *arg2) {
     M2C_UNK IzVec_Add(f32 *, void *, void *);
     extern const f32 lbl_805757B0;
     extern const f32 lbl_805757B4;
+#ifdef TARGET_PC
+    f32 sp8[4]; /* PC: the IzStdMemcpy below copies 16 bytes (the PPC frame had the slot after it free) */
+#else
     f32 sp8[3];
+#endif
     f32 temp_f1;
 
     IzPointLineDistance(arg1, arg2, sp8);

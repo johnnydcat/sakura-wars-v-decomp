@@ -2031,7 +2031,11 @@ s32 AmvConductor_IsPuppetNear(Obj80408900_801E4380 *arg0, s32 arg1, void *arg2) 
     M2C_UNK AmvPuppet_GetPos(s32, M2C_UNK *);
     f32 IzVecDistance(void *, s32);
 
+#ifdef TARGET_PC
+    s32 sp8[4]; /* PC: AmvPuppet_GetPos copies a 4-word vector (the PPC frame had the slot after it free) */
+#else
     s32 sp8[3];
+#endif
     f32 limit;
     s32 i;
 

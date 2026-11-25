@@ -293,7 +293,11 @@ s32 *AdvCameraPicture_GetPhoto(void *arg0, u32 arg1, s32 arg2) {
     if (var_r3 == NULL) {
         return (s32 *) NULL;
     }
+#ifdef TARGET_PC
+    if ((u32) *var_r3 != SWV_FOURCC(0x4748534C)) { /* PC: the loaded tag is BE bytes */
+#else
     if ((u32) (*var_r3 + 0xB8B80000) != 0x534CU) {
+#endif
         var_r3 = (s32 *)NULL;
     }
     return var_r3;
