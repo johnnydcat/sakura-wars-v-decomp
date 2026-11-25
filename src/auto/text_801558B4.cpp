@@ -572,7 +572,7 @@ void SlgArmsInfoCoop_SetupGauge(Obj804026CC_801558B4 *arg0, Chara801558B4 *arg1,
             key = __lwbrx(&tagA, 0);
             res = ((TagObj *)arg0->f60[21])->find(key);
             SlgArmsSprite_SetupCoordinatePrim(arg0->f60[21], arg0->f68[i], res);
-            tagB = 0x534C4C4B;
+            tagB = SWV_FOURCC(0x534C4C4B);
             key = __lwbrx(&tagB, 0);
             res = ((TagObj *)arg0->f60[21])->find(key);
             SlgArmsSprite_SetupCoordinatePrim(arg0->f60[21], arg0->f68[i + 1], res);
@@ -607,7 +607,7 @@ void SlgArmsInfoCoop_SetupGauge(Obj804026CC_801558B4 *arg0, Chara801558B4 *arg1,
                 key = __lwbrx(&tagC, 0);
                 res = ((TagObj *)arg0->f60[idx])->find(key);
                 SlgArmsSprite_SetupCoordinatePrim(arg0->f60[idx], arg0->f68[i], res);
-                tagD = 0x534C4C45;
+                tagD = SWV_FOURCC(0x534C4C45);
                 key = __lwbrx(&tagD, 0);
                 res = ((TagObj *)arg0->f60[idx])->find(key);
                 SlgArmsSprite_SetupCoordinatePrim(arg0->f60[idx], arg0->f68[i + 1], res);

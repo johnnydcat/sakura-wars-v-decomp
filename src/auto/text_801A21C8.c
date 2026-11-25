@@ -217,7 +217,7 @@ if(count==0) IzFree(obj,0);
 }
 
 #ifdef TARGET_PC
-void SlgSeq_Create(s32 arg0) {
+void *SlgSeq_Create(s32 arg0) { /* PC: the sequence table's callers read r3 (the PPC tail call returned SlgRoot_Create's) */
 #else
 void SlgSeq_Create(void) {
 #endif
@@ -227,7 +227,7 @@ void SlgSeq_Create(void) {
     M2C_UNK SlgRoot_Create();
 #endif
 #ifdef TARGET_PC
-    SlgRoot_Create(arg0); /* PC: r3 passed through */
+    return (void *)(M2C_UNK)SlgRoot_Create(arg0); /* PC: r3 passed through */
 #else
     SlgRoot_Create();
 #endif

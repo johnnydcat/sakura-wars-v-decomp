@@ -210,13 +210,13 @@ const s32 lbl_803DB9B8[8] = {
     3, 0, 0, 0, 0, 0, 0, 0
 };  /* 0x803DB9B8 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DB9D8[8] = {
-    0x00000064, 0x00000010, 0x00400000, 0, 0, 0, 0, 0
+    0x00000064, 0x00000010, SWV_U16PAIR(0x00400000), 0, 0, 0, 0, 0
 };  /* 0x803DB9D8 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DB9F8[8] = {
     0x0000000A, 0, 0, 0, 0, 0, 0, 0
 };  /* 0x803DB9F8 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DBA18[8] = {
-    0x0000006E, 0x00000010, 0x00400000, 0, 0, 0, 0, 0
+    0x0000006E, 0x00000010, SWV_U16PAIR(0x00400000), 0, 0, 0, 0, 0
 };  /* 0x803DBA18 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DBA38[8] = {
     0x0000000B, 0, 0, 0, 0, 0, 0, 0
@@ -225,43 +225,43 @@ const s32 lbl_803DBA58[8] = {
     0x0000000C, 0, 0, 0, 0, 0, 0, 0
 };  /* 0x803DBA58 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DBA78[8] = {
-    0x00000014, 0, 1, 1, 0, 0, 0, 0
+    0x00000014, 0, SWV_U16PAIR(1), 1, 0, 0, 0, 0
 };  /* 0x803DBA78 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DBA98[8] = {
-    0x00000015, 0, 2, 2, 0, 0, 0, 0
+    0x00000015, 0, SWV_U16PAIR(2), 2, 0, 0, 0, 0
 };  /* 0x803DBA98 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DBAB8[8] = {
-    0x00000016, 0, 2, 2, 0, 0x00000080, 0, 0
+    0x00000016, 0, SWV_U16PAIR(2), 2, 0, 0x00000080, 0, 0
 };  /* 0x803DBAB8 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DBAD8[8] = {
-    0x00000017, 0, 3, 3, 0, 0, 0x00000080, 0
+    0x00000017, 0, SWV_U16PAIR(3), 3, 0, 0, 0x00000080, 0
 };  /* 0x803DBAD8 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DBAF8[8] = {
-    0x00000018, 2, 1, 1, 0x00000020, 0, 0, 0
+    0x00000018, 2, SWV_U16PAIR(1), 1, 0x00000020, 0, 0, 0
 };  /* 0x803DBAF8 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DBB18[8] = {
-    0x0000001E, 0x00000010, 0x00800001, 2, 0, 0x00000080, 0, 0
+    0x0000001E, 0x00000010, SWV_U16PAIR(0x00800001), 2, 0, 0x00000080, 0, 0
 };  /* 0x803DBB18 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DBB38[8] = {
-    0x00000028, 0x00000010, 0x00400001, 2, 0, 0x00000040, 0, 0
+    0x00000028, 0x00000010, SWV_U16PAIR(0x00400001), 2, 0, 0x00000040, 0, 0
 };  /* 0x803DBB38 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DBB58[8] = {
-    0x00000032, 0x00000020, 0x00200001, 2, 0, 0x00000020, 0, 0
+    0x00000032, 0x00000020, SWV_U16PAIR(0x00200001), 2, 0, 0x00000020, 0, 0
 };  /* 0x803DBB58 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DBB78[8] = {
-    0x00000033, 0x00000200, 0x00200002, 3, 0, 0, 0x00000020, 0
+    0x00000033, 0x00000200, SWV_U16PAIR(0x00200002), 3, 0, 0, 0x00000020, 0
 };  /* 0x803DBB78 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DBB98[8] = {
-    0x00000034, 0x00000200, 0x00200002, 3, 0, 0x00000080, 0x00000020, 0
+    0x00000034, 0x00000200, SWV_U16PAIR(0x00200002), 3, 0, 0x00000080, 0x00000020, 0
 };  /* 0x803DBB98 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DBBB8[8] = {
-    0x0000003C, 0, 0x00100001, 1, 0, 0, 0, 0
+    0x0000003C, 0, SWV_U16PAIR(0x00100001), 1, 0, 0, 0, 0
 };  /* 0x803DBBB8 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DBBD8[8] = {
-    0x0000003D, 0, 0x00100002, 1, 0, 0, 0, 0
+    0x0000003D, 0, SWV_U16PAIR(0x00100002), 1, 0, 0, 0, 0
 };  /* 0x803DBBD8 size 0x20 */  /* no declaration in owner */
 const s32 lbl_803DBBF8[8] = {
-    0x00000046, 2, 0x00200001, 1, 0, 0, 0, 0
+    0x00000046, 2, SWV_U16PAIR(0x00200001), 1, 0, 0, 0, 0
 };  /* 0x803DBBF8 size 0x20 */  /* no declaration in owner */
 const u32 lbl_803DBC18[8] = {
     0x00000050, 0x00000010, 0x00400000, 0, 0, 0, 0, 0

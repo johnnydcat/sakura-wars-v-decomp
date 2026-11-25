@@ -887,7 +887,7 @@ obj=arg0->f58_a[1];
 if((u32)(arg0->f48-1)<=1) {SlgArmsText_Print(obj,resource2,11);obj->fA4&=~1;}else GnuTextBuf_Clear(obj);
 }
 SlgArmsBase_CoordinateTexts(arg0);
-tag1=0x534C4841;
+tag1=SWV_FOURCC(0x534C4841);
 key=__lwbrx(&tag1,0);
 p=(arg0->f60->f0);
 index=((UIInitObj*)p)->find(key);
@@ -913,7 +913,7 @@ if(ratio>1.0f)ratio=1.0f;
 if(ratio<0.0f)ratio=0.0f;
 }
 fn_8015D498(arg0->f68_a[1],0xC9,arg0->f198_u,ratio);
-tag2=0x534C4853;
+tag2=SWV_FOURCC(0x534C4853);
 key=__lwbrx(&tag2,0);p=(arg0->f60->f0);
 index=((UIInitObj*)p)->find(key);
 SlgArmsSprite_SetupCoordinatePrim(arg0->f60->f0,arg0->f68_a[0],index);

@@ -547,16 +547,16 @@ void SlgArmsMainGauge_Bootup(SlgArmsMainGauge *arg0)
   s32 i;
   SlgArmsBase_ClearSprCoordinates(arg0);
   SlgArmsBase_SetupSprLayout(arg0, SlgArmsMainGaugeLayout);
-  sp14 = 0x41475041;
+  sp14 = SWV_FOURCC(0x41475041);
   key = __lwbrx(&sp14, 0);
   index = (((Model *)(arg0->f60_p)->f0))->find(key);
   SlgArmsSprite_SetupCoordinatePrim((arg0->f60_p)->f0, (arg0->f68_p)->f8, index);
-  sp10 = 0x41475041;
+  sp10 = SWV_FOURCC(0x41475041);
   key = __lwbrx(&sp10, 0);
   group = (T_fn_80157C7C_group *)arg0->f60_p;
   index = (group->f0)->find(key);
   SlgArmsSprite_AttachSpriteToBone(group->f0, group->f4, index);
-  spC = 0x41475453;
+  spC = SWV_FOURCC(0x41475453);
   key = __lwbrx(&spC, 0);
   index = (((Model *)(arg0->f60_p)->f68))->find(key);
   SlgArmsSprite_SetupCoordinatePrim((arg0->f60_p)->f68, (arg0->f68_p)->f0, index);
@@ -571,7 +571,7 @@ void SlgArmsMainGauge_Bootup(SlgArmsMainGauge *arg0)
     node->fF0 |= 0x80000000;
   }
   SlgArmsAreaCorDiagram_OpenForUnit(arg0->f224, (s32)gSlgWork->f68);
-  sp8 = 0x4147534B;
+  sp8 = SWV_FOURCC(0x4147534B);
   key = __lwbrx(&sp8, 0);
   T80157C7C_e *vT80157C7C_e = (T80157C7C_e *)arg0->f60_p;
   index = (vT80157C7C_e->f58)->find(key);

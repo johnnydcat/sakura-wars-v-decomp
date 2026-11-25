@@ -113,7 +113,11 @@ f32 HyLight_GetRangeNear(void *);
 M2C_UNK HyLight_SetRange(s32,f32,f32);
 void HyEnv_PushLight(s32);
 extern s32 gHyCurrentEnv;
+#ifdef TARGET_PC
+f32 vec[4]; /* PC: HyLight_GetColor/GetColor2 copy 16 bytes (RGBA) */
+#else
 f32 vec[3];
+#endif
 f32 rot[4];
 f32 scale;
 s32 i;
@@ -156,7 +160,11 @@ f32 HyLight_GetRangeNear(void *);
 M2C_UNK HyLight_SetRange(s32,f32,f32);
 void HyEnv_PopLight(s32);
 extern s32 gHyCurrentEnv;
+#ifdef TARGET_PC
+f32 vec[4]; /* PC: HyLight_GetColor/GetColor2 copy 16 bytes (RGBA) */
+#else
 f32 vec[3];
+#endif
 f32 rot[4];
 f32 scale;
 s32 i;

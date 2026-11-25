@@ -198,7 +198,7 @@ void SlgArmsInfoActionOrder_Phase2Pre(V_fn_801539C8_arg0 *arg0) {
         first = (TagObj *)arg0->f60[5];
         last = (TagObj *)arg0->f60[idx];
         if (arg0->f4C == 4) {
-            tagA = 0x534C5443;
+            tagA = SWV_FOURCC(0x534C5443);
             key = __lwbrx(&tagA, 0);
             res = last->find(key);
             SlgArmsSprite_AttachSpriteToBone(last, arg0->f60[4], res);
@@ -212,7 +212,7 @@ void SlgArmsInfoActionOrder_Phase2Pre(V_fn_801539C8_arg0 *arg0) {
             m.b = lbl_80572FBC;
             m.c = lbl_80572F98;
         } else {
-            tagB = 0x534C5443;
+            tagB = SWV_FOURCC(0x534C5443);
             key = __lwbrx(&tagB, 0);
             res = first->find(key);
             SlgArmsSprite_AttachSpriteToBone(first, arg0->f60[4], res);
@@ -520,7 +520,7 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
         switch (idx) {
         case 1:
             d = o->f194 * 6 + 5;
-            tag1 = 0x534C5442;
+            tag1 = SWV_FOURCC(0x534C5442);
             key = __lwbrx(&tag1, 0);
             j = d * 4;
             obj = (SlgArmsSprite *)(*(void **)((u8 *)arrays.p + j));
@@ -528,7 +528,7 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
             SlgArmsSprite_AttachSpriteToBone(*(void **)((u8 *)arrays.p + j), arrays.p[idx], res);
             break;
         case 2:
-            tag2 = 0x534C5443;
+            tag2 = SWV_FOURCC(0x534C5443);
             key = __lwbrx(&tag2, 0);
             obj = (SlgArmsSprite *)arrays.p[5];
             res = ((TagObj *)obj)->find(key);
@@ -538,7 +538,7 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
             obj->f1EC = fB;
             break;
         case 4:
-            tag3 = 0x534C5443;
+            tag3 = SWV_FOURCC(0x534C5443);
             key = __lwbrx(&tag3, 0);
             obj = (SlgArmsSprite *)(arrays.p[(s32)(o->f338 * 6) + 5]);
             res = ((TagObj *)obj)->find(key);
@@ -548,7 +548,7 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
             obj->f1EC = fB;
             break;
         case 3:
-            tag4 = 0x534C5443;
+            tag4 = SWV_FOURCC(0x534C5443);
             key = __lwbrx(&tag4, 0);
             obj = (SlgArmsSprite *)((*(SlgArmsSprite ** const *)&o->f60)[sel]);
             res = ((TagObj *)obj)->find(key);
@@ -560,13 +560,13 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
         default:
             if ((idx - 5) % 6 != 0) break;
             if (idx == 5) {
-                tag5 = 0x534C5441;
+                tag5 = SWV_FOURCC(0x534C5441);
                 key = __lwbrx(&tag5, 0);
                 obj = (SlgArmsSprite *)arrays.p[0];
                 res = ((TagObj *)obj)->find(key);
                 SlgArmsSprite_AttachSpriteToBone(arrays.p[0], arrays.p[idx], res);
             } else {
-                tag6 = 0x534C5442;
+                tag6 = SWV_FOURCC(0x534C5442);
                 key = __lwbrx(&tag6, 0);
                 j = (idx - 6) * 4;
                 obj = (SlgArmsSprite *)(*(void **)((u8 *)arrays.p + j));
@@ -574,7 +574,7 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
                 SlgArmsSprite_AttachSpriteToBone(*(void **)((u8 *)arrays.p + j), arrays.p[idx], res);
             }
             if (o->f334_o[k]) {
-                tag7 = 0x534C5443;
+                tag7 = SWV_FOURCC(0x534C5443);
                 key = __lwbrx(&tag7, 0);
                 obj = (SlgArmsSprite *)o->f60[idx];
                 res = ((TagObj *)obj)->find(key);
@@ -582,33 +582,33 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
             }
             k++;
             if (group != o->f344) {
-                tag8 = 0x534C5444;
+                tag8 = SWV_FOURCC(0x534C5444);
                 key = __lwbrx(&tag8, 0);
                 arrays.p = o->f60 + idx;
                 res = ((TagObj *)arrays.p[0])->find(key);
                 SlgArmsSprite_AttachSpriteToBone(arrays.p[0], arrays.p[1], res);
-                tag9 = 0x534C5445;
+                tag9 = SWV_FOURCC(0x534C5445);
                 key = __lwbrx(&tag9, 0);
                 arrays.p = o->f60 + idx;
                 res = ((TagObj *)arrays.p[0])->find(key);
                 SlgArmsSprite_AttachSpriteToBone(arrays.p[0], arrays.p[2], res);
-                tag10 = 0x534C5446;
+                tag10 = SWV_FOURCC(0x534C5446);
                 key = __lwbrx(&tag10, 0);
                 arrays.p = o->f60 + idx;
                 res = ((TagObj *)arrays.p[0])->find(key);
                 SlgArmsSprite_AttachSpriteToBone(arrays.p[0], arrays.p[3], res);
-                tag11 = 0x534C5447;
+                tag11 = SWV_FOURCC(0x534C5447);
                 key = __lwbrx(&tag11, 0);
                 arrays.p = o->f60 + idx;
                 res = ((TagObj *)arrays.p[0])->find(key);
                 SlgArmsSprite_AttachSpriteToBone(arrays.p[0], arrays.p[4], res);
-                tag12 = 0x534C5448;
+                tag12 = SWV_FOURCC(0x534C5448);
                 key = __lwbrx(&tag12, 0);
                 arrays.p = o->f60 + idx;
                 res = ((TagObj *)arrays.p[0])->find(key);
                 SlgArmsSprite_AttachSpriteToBone(arrays.p[0], arrays.p[5], res);
             } else {
-                tag13 = 0x534C5444;
+                tag13 = SWV_FOURCC(0x534C5444);
                 key = __lwbrx(&tag13, 0);
                 arrays.p = o->f60 + idx;
                 res = ((TagObj *)arrays.p[0])->find(key);

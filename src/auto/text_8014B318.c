@@ -10,22 +10,22 @@ void SlgArmsAreaView_InitTables(void) {
     Group80401940 *base = SlgArmsAreaViewPanels;
     u32 a, b, c, d, e, f;
     u32 value;
-    a = 0x41524346;
+    a = SWV_FOURCC(0x41524346);
     value = __lwbrx(&a, 0);
     base[0].base = value;
-    b = 0x41524347;
+    b = SWV_FOURCC(0x41524347);
     value = __lwbrx(&b, 0);
     base[0].attach = value;
-    c = 0x41524246;
+    c = SWV_FOURCC(0x41524246);
     value = __lwbrx(&c, 0);
     base[1].base = value;
-    d = 0x41524247;
+    d = SWV_FOURCC(0x41524247);
     value = __lwbrx(&d, 0);
     base[1].attach = value;
-    e = 0x41524146;
+    e = SWV_FOURCC(0x41524146);
     value = __lwbrx(&e, 0);
     base[2].base = value;
-    f = 0x41524147;
+    f = SWV_FOURCC(0x41524147);
     value = __lwbrx(&f, 0);
     base[2].attach = value;
 }

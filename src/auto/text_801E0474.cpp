@@ -501,7 +501,7 @@ HySprite_GetAnimEndOf(model,12);
 #endif
 obj = (T_AmvCTron_Release_child *)arg0->f94;
 model=obj->f48;
-HySprite_SetAnim(model,8);tag=0x41444341;
+HySprite_SetAnim(model,8);tag=SWV_FOURCC(0x41444341);
 key=__lwbrx(&tag,0);
 result=HySprite_FindNode(model,8,key);
 arg0->fA4->fDC=result;

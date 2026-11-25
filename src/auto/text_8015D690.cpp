@@ -542,7 +542,7 @@ if(i<7){
 idx=SlgArmsProtectsHelpMeBaseLayout[i].c;
 key=SlgArmsProtectsHelpMeBaseLayout[i].d;
 if(i==4){
-s32 tag=0x534C4B42;
+s32 tag=SWV_FOURCC(0x534C4B42);
 idx=count-3;
 key=__lwbrx(&tag,0);
 }
@@ -553,7 +553,7 @@ key=vModel->find(key);
 SlgArmsSprite_AttachSpriteToBone((Model *)node,arg0->f60[i],key);
 }
 }else if(i==7){
-s32 tag=0x534C4B41;
+s32 tag=SWV_FOURCC(0x534C4B41);
 key=__lwbrx(&tag,0);
 list=arg0->f60;
 obj = (Model *)list[3];
@@ -562,7 +562,7 @@ SlgArmsSprite_AttachSpriteToBone((Model *)list[3],list[i],key);
 }else{
 switch((i-7)%3){
 case 0:{
-s32 tag=0x534C4B42;
+s32 tag=SWV_FOURCC(0x534C4B42);
 key=__lwbrx(&tag,0);
 list=arg0->f60+i;
     p = (Model *)list[-3];
@@ -570,7 +570,7 @@ key=p->find(key);
 SlgArmsSprite_AttachSpriteToBone((Model *)list[-3],list[0],key);
 }break;
 case 1:{
-s32 tag=0x534C4B44;
+s32 tag=SWV_FOURCC(0x534C4B44);
 key=__lwbrx(&tag,0);
 list=arg0->f60+i;
     q = (Model *)list[-1];
@@ -580,7 +580,7 @@ SlgArmsSprite_AttachSpriteToBone((Model *)list[-1],list[0],key);
 case 2:
 Obj80402E70_part *item = arg0->f1A8[j];
 if(item->fA4&4){
-s32 tag=0x534C4B4A;
+s32 tag=SWV_FOURCC(0x534C4B4A);
 key=__lwbrx(&tag,0);
 list=arg0->f60+i;
 vT = (Model *)list[-2];
@@ -613,7 +613,7 @@ arg0->f4|=0x40000000;
 return;
 }
 {
-s32 tag=0x534C4B43;
+s32 tag=SWV_FOURCC(0x534C4B43);
 key=__lwbrx(&tag,0);
 }
 part=7+k*3;
@@ -735,14 +735,14 @@ fn_8015D498((&arg0->f68_a[i])[1],0x69,(s32)arg0->f1A8[k],ratio);
 }
 {
 s32 key;
-tagD=0x534C4B44;
+tagD=SWV_FOURCC(0x534C4B44);
 key=__lwbrx(&tagD,0);
 key=((Model *)arg0->f60[modelIndex])->find(key);
 SlgArmsSprite_SetupCoordinatePrim(arg0->f60[modelIndex],arg0->f68_a[i],key);
 }
 {
 s32 key;
-tagF=0x534C4B46;
+tagF=SWV_FOURCC(0x534C4B46);
 key=__lwbrx(&tagF,0);
 key=((Model *)arg0->f60[modelIndex])->find(key);
 SlgArmsSprite_SetupCoordinatePrim(arg0->f60[modelIndex],(&arg0->f68_a[i])[1],key);
@@ -1056,7 +1056,7 @@ void SlgArmsProtects_Slot50(SlgArmsProtects *arg0) {
 
     idx = arg0->f1C8 * 3 + 7;
     model = ((Model **)arg0->f60)[idx];
-    tag = 0x534C4B43;
+    tag = SWV_FOURCC(0x534C4B43);
     key = __lwbrx(&tag, 0);
     SlgArmsSprite_AttachSpriteToBone(model, arg0->f60[6], model->find(key));
     SlgArmsSprite_SetAction(arg0->f60[6], 0x16, 0, -1, 0.0f, 0.0f);
@@ -1105,7 +1105,7 @@ void SlgArmsProtects_Decide(SlgArmsProtects *arg0) {
     SlgArmsSprite_RemoveChildSprite(arg0->f60[idx], arg0->f60[6]);
     idx2 = arg0->f1C8 * 3 + 7;
     model = (Model *) arg0->f60[idx2];
-    sp8 = 0x534C4B43;
+    sp8 = SWV_FOURCC(0x534C4B43);
     key = __lwbrx(&sp8, 0);
     SlgArmsSprite_AttachSpriteToBone(model, arg0->f60[6], model->find(key));
     arg0->f4C = 9;
@@ -1186,9 +1186,9 @@ void SlgArmsProtectsHelpMeBase_InitTables(void) {
 s32 spC;
 s32 sp8;
 u32 value;
-spC=0x534C4B48;
+spC=SWV_FOURCC(0x534C4B48);
 value=__lwbrx(&spC,0);
-sp8=0x534C4B49;
+sp8=SWV_FOURCC(0x534C4B49);
 const_cast<Table8015 *>(SlgArmsProtectsHelpMeBaseLayout)[1].d=value;
 const_cast<Table8015 *>(SlgArmsProtectsHelpMeBaseLayout)[2].d=__lwbrx(&sp8,0);
 }

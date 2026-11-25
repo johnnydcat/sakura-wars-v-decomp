@@ -978,7 +978,7 @@ void SlgArmsCommandMenu_Open(SlgArmsCommandMenu *arg0, s32 arg1) {
         }
     }
     count = SlgArmsCommandMenu_GetSprNum(arg0);
-    tag = 0x534C4342;
+    tag = SWV_FOURCC(0x534C4342);
     id = __lwbrx(&tag, 0);
     i = 0;
     k = 0;
