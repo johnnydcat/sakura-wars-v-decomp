@@ -617,7 +617,7 @@ self->f1C_p=arg0->f70[0];
 p=arg0->f68[i];
 p->f4|=2;
 SlgArmsPrimitiveGauge_resetRect(arg0->f68[i],3);
-tag=id;
+tag=SWV_FOURCC(id); /* the tag ids count in the last byte: swap the BE-order value, as at the other SLSA site */
 { u32 swapped=__lwbrx(&tag,0);
 VModel *vVModel = (VModel *)arg0->f60[0];
 result=vVModel->slot3(swapped);

@@ -517,7 +517,11 @@ void *Obj80406A30_ctor(Obj80406A30 *arg0) {
 void Obj80406A30_Phase2Pre(Obj80406A30 *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     
+#ifdef TARGET_PC
+    void HyVecToAnglesV(void *, void *); /* PC: the struct return was the hidden r3 out-pointer; declared sret, i386 callers expect the callee to pop it */
+#else
     S3_801AE0DC HyVecToAnglesV(void *);
+#endif
     s32 fn_801AE55C(Obj80406A30 *);
     void fn_801AE640(Obj80406A30 *);
     void fn_801AE6F4(Obj80406A30 *);
@@ -1050,7 +1054,11 @@ M2C_UNK IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
 M2C_UNK IzMtx_MultVecRot(void*,void*,void*);
 void IzMtx_MultVec(void*,void*,void*);
 void SlgUnitCursorBase_Phase2Pre(s32);
+#ifdef TARGET_PC
+void HyVecToAnglesV(void *, void *); /* PC: the struct return was the hidden r3 out-pointer; declared sret, i386 callers expect the callee to pop it */
+#else
 S3_801AE0DC HyVecToAnglesV(void*);
+#endif
 f32 m[12]; struct V4 d; S3_801AE0DC angles; struct Quat b,a; struct V4 c;
 S801A67E0 *actor; S801A67E0 *other; void *p; void *source; S8019F284 *manager; T_lbl_8056FFBC_f50 *config; T_fn_801AE0DC_p *rec; void **ref; s32 active,check;
 f32 y1,x1,z1,high,y2,z2,z3,x4,y4,z4,scale;

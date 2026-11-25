@@ -671,7 +671,11 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
     M2C_UNK HyObject_GetNodeMatrix(void *,void *,s32);
     M2C_UNK IzMtx_Identity(s32); M2C_UNK IzMtx_SetTrans(s32,void *);
     M2C_UNK IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
+#ifdef TARGET_PC
+    void HyVecToAnglesV(void *, void *); /* PC: the struct return was the hidden r3 out-pointer; declared sret, i386 callers expect the callee to pop it */
+#else
     S3_801AE0DC HyVecToAnglesV(void *);
+#endif
     f32 fn_8018C6A8();
     void SlgUnitStateAtkCoop_DeleteAbks(SlgUnitStateAtkCoop *);
     void SlgUnit_PauseAbk(void *,s32);

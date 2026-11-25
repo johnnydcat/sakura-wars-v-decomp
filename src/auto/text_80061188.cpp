@@ -842,7 +842,14 @@ void IzVec_Normalize(s32,s32);
 f32 IzPointSegmentDistance(void *, void *, void *);
 void IzVec_Scale(void *,void *,f32);
 M2C_UNK IzVec_Add(void *,void *,void *);
+#ifdef TARGET_PC
+Vec4_8003EB0C swv_seg[2]; /* PC: IzPointSegmentDistance reads {start, direction} as one block; sp98 and spA8 were adjacent in the PPC frame */
+#define sp98 swv_seg[0]
+#define spA8 swv_seg[1]
+Vec4_8003EB0C sp88,sp78,sp68,sp58,sp48,sp38,sp28,sp18,sp8;
+#else
 Vec4_8003EB0C spA8,sp98,sp88,sp78,sp68,sp58,sp48,sp38,sp28,sp18,sp8;
+#endif
 f32 distance,radii;
 S80060C20 *self=arg0;
 sp98.x=arg1->f0;sp98.y=arg1->f4;sp98.z=arg1->f8;sp98.w=arg1->fC;
@@ -865,6 +872,10 @@ arg3->f78=arg1;
 arg3->f70=radii-distance;
 }
 return 1;
+#ifdef TARGET_PC
+#undef sp98
+#undef spA8
+#endif
 }
 
 s32 CollSphereMesh(void *arg0,void *arg1,s32 arg2,void *arg3);

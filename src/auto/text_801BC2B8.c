@@ -361,7 +361,11 @@ void SlgUnit_OnMsg16(S801A67E0 *arg0) {
 extern f32 lbl_8057379C;
 s32 SlgGetCharCategory(s32);
 void IzMtx_MultVec(void*,void*,void*);
+#ifdef TARGET_PC
+void HyVecToAnglesV(void *, void *); /* PC: the struct return was the hidden r3 out-pointer; declared sret, i386 callers expect the callee to pop it */
+#else
 S3_801AE0DC HyVecToAnglesV(void*);
+#endif
 s32 fn_801C113C(void*);
 
 M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);
