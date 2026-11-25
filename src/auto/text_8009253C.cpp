@@ -80,10 +80,18 @@ M2C_UNK MrsPad_ctor(MrsPad *arg0, s32 arg1) {
             dst->slots[0].e.v[1] = src->e.v[1];
             dst->slots[0].e.v[2] = src->e.v[2];
             dst->slots[0].e.v[3] = src->e.v[3];
+#ifdef TARGET_PC
+            /* PC: a/b are u64 axis masks read as one u64; the table holds {hi, lo} words */
+            dst->slots[0].e.a.y = src->e.a.x;
+            dst->slots[0].e.a.x = src->e.a.y;
+            dst->slots[0].e.b.y = src->e.b.x;
+            dst->slots[0].e.b.x = src->e.b.y;
+#else
             dst->slots[0].e.a.y = src->e.a.y;
             dst->slots[0].e.a.x = src->e.a.x;
             dst->slots[0].e.b.y = src->e.b.y;
             dst->slots[0].e.b.x = src->e.b.x;
+#endif
         }
         p->f94_a[0].f4 = 2;
         p->f94_a[0].f8 = 2;
@@ -388,6 +396,10 @@ void *MrsPad_vtbl[16] = {
 };
 
 /* .rodata 803B86E8-803B8838 (moved from auto_data/rodata_803B86E8.c) */
+#ifdef TARGET_PC
+/* PC: {source u64, mapped u64} button-map pairs; each u64 is stored {lo, hi} */
+extern const u32 lbl_803B86E8[36] = { 0x00100010, 0, 0x01000000, 0, 0x00200020, 0, 0x02000000, 0, 0x00000400, 0, 0x04000000, 0, 0x00000800, 0, 0x08000000, 0, 1, 1, 0x10000000, 0, 2, 2, 0x20000000, 0, 4, 4, 0x40000000, 0, 8, 8, 0x80000000, 0, 0, 0, 0, 0 };
+#else
 extern const u32 lbl_803B86E8[36] = {
     0, 0x00100010, 0, 0x01000000, 0, 0x00200020, 0, 0x02000000,
     0, 0x00000400, 0, 0x04000000, 0, 0x00000800, 0, 0x08000000,
@@ -395,6 +407,7 @@ extern const u32 lbl_803B86E8[36] = {
     4, 4, 0, 0x40000000, 8, 8, 0, 0x80000000,
     0, 0, 0, 0
 };
+#endif
 extern const Init8009 lbl_803B8778[6] = {
     { { { 0, 0, 1, 0x40 }, { 8, 0 }, { 4, 0 } }, 1 },
     { { { 0, 0, 1, 0x40 }, { 1, 0 }, { 2, 0 } }, 0 },

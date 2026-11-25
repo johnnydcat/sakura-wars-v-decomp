@@ -153,10 +153,10 @@ arg0->f48=zero;
 arg0->f70[i].deadZone=lbl_803DA528[i].f2;
 arg0->f70[i].hysteresis=lbl_803DA528[i].f4;
 arg0->f70[i].threshold=lbl_803DA528[i].f6;
-arg0->f70[i].maskPos_w[1]=lbl_803DA528[i].fC;
-arg0->f70[i].maskPos_w[0]=lbl_803DA528[i].f8;
-arg0->f70[i].maskNeg_w[1]=lbl_803DA528[i].f14;
-arg0->f70[i].maskNeg_w[0]=lbl_803DA528[i].f10;
+arg0->f70[i].maskPos_w[SWV_W64LO]=lbl_803DA528[i].fC;
+arg0->f70[i].maskPos_w[SWV_W64HI]=lbl_803DA528[i].f8;
+arg0->f70[i].maskNeg_w[SWV_W64LO]=lbl_803DA528[i].f14;
+arg0->f70[i].maskNeg_w[SWV_W64HI]=lbl_803DA528[i].f10;
  }
  arg0->f1B0=(u8  *)lbl_803DA5E8;
  if(((u32)arg0->f20)>3){IzWarning((u8  *)lbl_803DA6D8.s0);arg0->f4|=0x40000000;return arg0;}
