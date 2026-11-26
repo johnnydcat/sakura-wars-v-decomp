@@ -338,7 +338,12 @@ M2C_UNK SlgUnit_ctor(void *a);
 extern const s32 lbl_803BCA40[];
 
 /* .rodata 803BC268-803BC2A0 */
+#ifdef TARGET_PC
+/* PC: a big-endian f32 vector kept as bytes; little-endian byte order here */
+extern const char lbl_803BC268[16] = "\0\0\0\0\0\0\0\0\0\0\x12" "C"; /* {0, 0, 146.0f, 0} */
+#else
 extern const char lbl_803BC268[16] = "\0\0\0\0\0\0\0\0" "C\x12";
+#endif
 extern const f32 lbl_803BC278[4] = {
     20.0f, 21.0f, 20.0f, 21.0f
 };

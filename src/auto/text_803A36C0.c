@@ -473,7 +473,7 @@ s32 IzVu_SetGsAlpha(u64 *arg0, void *arg1) {
         return 0;
     }
     v.q = SwapU64(*arg0);
-    IzVu_ConvertGsAlpha(v.w[0], v.w[1], arg1);
+    IzVu_ConvertGsAlpha(v.w[SWV_W64HI], v.w[SWV_W64LO], arg1); /* PC: word order of the u64 (high word first on the Wii) */
     return 1;
 }
 
@@ -489,7 +489,7 @@ s32 IzVu_SetGsClamp(u64 *arg0, T_fn_803A3CF4_arg1 *arg1) {
     }
     v.q = SwapU64Tmp(*arg0);
     arg1->f80 = ((const s32 *)lbl_803DB968)[v.q & 3];
-    arg1->f84 = ((const s32 *)lbl_803DB968)[(((u64)v.w[0] << 32 | v.w[1]) >> 2) & 3];
+    arg1->f84 = ((const s32 *)lbl_803DB968)[(((u64)v.w[SWV_W64HI] << 32 | v.w[SWV_W64LO]) >> 2) & 3]; /* PC: word order, as above */
     return 1;
 }
 

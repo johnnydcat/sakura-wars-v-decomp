@@ -301,6 +301,12 @@ break;
 #pragma push
 #pragma opt_propagation off
 
+#ifdef TARGET_PC
+/* PC: palette entries are R,G,B,A bytes in memory; the Wii's big-endian word load put R in the top byte */
+#define MRSPAL_BE(x) __builtin_bswap32(x)
+#else
+#define MRSPAL_BE(x) (x)
+#endif
 void MrsPalette_Apply(T_MrsPalette_Apply_arg0 *arg0, u32 *dst, const u32 *src, s32 n) {
     void *IzMemCopy(void *, const void *, u32);
 #ifdef TARGET_PC
@@ -326,10 +332,10 @@ void MrsPalette_Apply(T_MrsPalette_Apply_arg0 *arg0, u32 *dst, const u32 *src, s
         kg = (u32)(arg0->f1C);
         kb = (u32)(arg0->f20);
         for (i = 0; i < n; i++) {
-            c = *src++;
+            c = MRSPAL_BE(*src++);
             gray = (((c >> 24) * 0x4C + 0xFF) >> 8) + ((((c >> 16) & 0xFF) * 0x96 + 0xFF) >> 8) + ((((c >> 8) & 0xFF) * 0x1D + 0xFF) >> 8);
-            *dst++ = (((u8)((gray * kb + 0xFF) >> 8) << 8) | (c & 0xFF)) |
-                     (((u8)((gray * kr + 0xFF) >> 8) << 24) | ((u8)((gray * kg + 0xFF) >> 8) << 16));
+            *dst++ = MRSPAL_BE((((u8)((gray * kb + 0xFF) >> 8) << 8) | (c & 0xFF)) |
+                     (((u8)((gray * kr + 0xFF) >> 8) << 24) | ((u8)((gray * kg + 0xFF) >> 8) << 16)));
         }
         break;
     }
@@ -341,10 +347,10 @@ void MrsPalette_Apply(T_MrsPalette_Apply_arg0 *arg0, u32 *dst, const u32 *src, s
         kg = (u32)(arg0->f1C);
         kb = (u32)(arg0->f20);
         for (i = 0; i < n; i++) {
-            c = *src++;
+            c = MRSPAL_BE(*src++);
             gray = 0xFF - ((((c >> 24) * 0x4C + 0xFF) >> 8) + ((((c >> 16) & 0xFF) * 0x96 + 0xFF) >> 8) + ((((c >> 8) & 0xFF) * 0x1D + 0xFF) >> 8));
-            *dst++ = (((u8)((gray * kb + 0xFF) >> 8) << 8) | (c & 0xFF)) |
-                     (((u8)((gray * kr + 0xFF) >> 8) << 24) | ((u8)((gray * kg + 0xFF) >> 8) << 16));
+            *dst++ = MRSPAL_BE((((u8)((gray * kb + 0xFF) >> 8) << 8) | (c & 0xFF)) |
+                     (((u8)((gray * kr + 0xFF) >> 8) << 24) | ((u8)((gray * kg + 0xFF) >> 8) << 16)));
         }
         break;
     }
@@ -366,7 +372,7 @@ void MrsPalette_Apply(T_MrsPalette_Apply_arg0 *arg0, u32 *dst, const u32 *src, s
         ka = (u32)(arg0->f24);
         inv = 0xFF - ka;
         for (i = 0; i < n; i++) {
-            c = *src;
+            c = MRSPAL_BE(*src);
             b = (c & 0xFF00) >> 8;
             g = (c >> 16) & 0xFF;
             r = c >> 24;
@@ -391,7 +397,7 @@ void MrsPalette_Apply(T_MrsPalette_Apply_arg0 *arg0, u32 *dst, const u32 *src, s
             g = s + xx + ((t * ka + 0xFF) >> 8);
             if (g > 0xFF) g = 0xFF;
             if (g < 0) g = 0;
-            *dst++ = ((u8)c | ((u8)b << 8)) | (((u8)r << 24) | ((u8)g << 16));
+            *dst++ = MRSPAL_BE(((u8)c | ((u8)b << 8)) | (((u8)r << 24) | ((u8)g << 16)));
             src++;
         }
         break;
@@ -402,9 +408,9 @@ void MrsPalette_Apply(T_MrsPalette_Apply_arg0 *arg0, u32 *dst, const u32 *src, s
         u32 c;
         s32 i;
         for (i = 0; i < n; i++) {
-            c = *src++;
-            *dst++ = ((((u8 *)arg0)[0x234 + ((c >> 8) & 0xFF)] << 8) | (c & 0xFF)) |
-                     ((((u8 *)arg0)[0x34 + (c >> 24)] << 24) | (((u8 *)arg0)[0x134 + ((c >> 16) & 0xFF)] << 16));
+            c = MRSPAL_BE(*src++);
+            *dst++ = MRSPAL_BE(((((u8 *)arg0)[0x234 + ((c >> 8) & 0xFF)] << 8) | (c & 0xFF)) |
+                     ((((u8 *)arg0)[0x34 + (c >> 24)] << 24) | (((u8 *)arg0)[0x134 + ((c >> 16) & 0xFF)] << 16)));
         }
         break;
     }

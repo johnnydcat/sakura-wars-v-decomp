@@ -355,5 +355,10 @@ void *AbkAction150_vtbl[16] = {
 };
 
 /* .rodata 0x803B7BA8-0x803B7BB8 */
+#ifdef TARGET_PC
+/* PC: a big-endian f32 vector kept as bytes; little-endian byte order here */
+u8 lbl_803B7BA8[0x10] = "\0\0\0\0\0\0\0\0\0\0\200?"; /* {0, 0, 1.0f, 0}: the billboard's forward axis */
+#else
 __declspec(section ".rodata") u8 lbl_803B7BA8[0x10] =
     "\0\0\0\0\0\0\0\0?\200";
+#endif

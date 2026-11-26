@@ -1380,8 +1380,13 @@ __declspec(section ".rodata") f32 lbl_803B7B38[4] = {
 __declspec(section ".rodata") f32 lbl_803B7B48[4] = {
     0.0f, 1.0f, 0.0f, 0.0f
 };
+#ifdef TARGET_PC
+/* PC: a big-endian f32 vector kept as bytes; little-endian byte order here */
+__declspec(section ".rodata") u8 lbl_803B7B58[0x10] = "\0\0\0\0\0\0\200?"; /* {0, 1.0f, 0, 0} */
+#else
 __declspec(section ".rodata") u8 lbl_803B7B58[0x10] =
     "\0\0\0\0?\200";
+#endif
 __declspec(section ".rodata") f32 lbl_803B7B68[4] = {
     0.0f, 1.0f, 0.0f, 0.0f
 };

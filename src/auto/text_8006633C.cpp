@@ -458,8 +458,13 @@ const f32 GnkDebugCameraPresetPositions[2][4] = {
 const f32 GnkDebugCameraPresetTargets[2][4] = {
     0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f
 };
+#ifdef TARGET_PC
+/* PC: a big-endian f32 vector kept as bytes; little-endian byte order here */
+extern const u8 GnkDebugCameraUpVector[0x10] = "\0\0\0\0\0\0\200?"; /* {0, 1.0f, 0, 0} */
+#else
 extern const u8 GnkDebugCameraUpVector[0x10] =
     "\0\0\0\0?\200";
+#endif
 __declspec(section ".rodata") StrPool_803B8108 GnkDebugCameraStrings = { "Operate Camera", "Force Set", "Init(Z=200)", "Init(Z=500)", "Pos(%.2f, %.2f, %.2f)", "Int(%.2f, %.2f, %.2f)", "Roll(%.2f)" };
 
 } /* extern "C" */

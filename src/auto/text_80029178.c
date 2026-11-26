@@ -394,7 +394,13 @@ void *AbkAction612_vtbl[16] = {
 };
 
 /* .rodata 0x803B7AF8-0x803B7B18 */
+#ifdef TARGET_PC
+/* PC: a big-endian f32 vector kept as bytes; little-endian byte order here */
+u8 lbl_803B7AF8[0x10] = "\0\0\0\0\0\0\0\0\0\0\200?"; /* {0, 0, 1.0f, 0} */
+u8 lbl_803B7B08[0x10] = "\0\0\0\0\0\0\0\0\0\0\200?"; /* {0, 0, 1.0f, 0} */
+#else
 __declspec(section ".rodata") u8 lbl_803B7AF8[0x10] =
     "\0\0\0\0\0\0\0\0?\200";
 __declspec(section ".rodata") u8 lbl_803B7B08[0x10] =
     "\0\0\0\0\0\0\0\0?\200";
+#endif
