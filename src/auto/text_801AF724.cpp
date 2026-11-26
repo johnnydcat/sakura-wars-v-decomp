@@ -242,6 +242,9 @@ f32 IzFRand(f32);
 
 s32 fn_80169A2C(s32, s32, s32);
 
+#ifdef TARGET_PC
+f32 swv_dev_damage(s32 attacker, s32 target, f32 hpChange, s32 kill);
+#endif
 void *SlgUnitSys_AddDamage(S801AF724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1, f32 farg2) {
     void *GnkNew(s32);
     M2C_UNK GnkDelete(void *);
@@ -251,6 +254,10 @@ void *SlgUnitSys_AddDamage(S801AF724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
     extern s32 lbl_8056FF6C;
     S801AF724_f88 *p;
     T_fn_801AF724_q *q;
+#ifdef TARGET_PC
+    /* dev cheats (--god / --attack, port src/main/dev_cheats.cpp): scale the HP change of this hit */
+    farg1 = swv_dev_damage(arg1, arg2, farg1, 0);
+#endif
     p = (S801AF724_f88 *)GnkNew(0x20);
     if (p != 0) {
         p->f4=arg1;
@@ -300,6 +307,10 @@ void *SlgUnitSys_AddKill(S801AF86C *arg0, s32 arg1, s32 arg2, f32 farg0) {
         if (q != NULL) {
             p->f8 = q->f94;
         }
+#ifdef TARGET_PC
+        /* dev cheat --god: an instant kill of a player unit becomes a hit for 0 */
+        if (swv_dev_damage(arg1, arg2, -1.0f, 1) == 0.0f) p->f18 &= ~4; else
+#endif
         p->f18 |= 4;
         p->f1C = arg0->f88;
         arg0->f88 = p;

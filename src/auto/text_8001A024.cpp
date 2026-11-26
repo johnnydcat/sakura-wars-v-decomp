@@ -195,7 +195,11 @@ void AbkPlayer_CreateScene(AbkPlayer *arg0, u32 arg1, s32 arg2) {
     cb = arg0->f84;
     obj = arg0->f70->f10;
     if (cb != NULL && (((s32)obj->f0) & 0x20)) {
+#ifdef TARGET_PC
+        ((void (*)(s32, s32, s32, f32))cb)(1, obj->f28, obj->f2C, arg0->fC4); /* PC: (r3, r4, r5, f1), the order of AbsMessageCallback(s32, s32, s32, f32); the int-only callbacks ignore the float */
+#else
         cb(1, obj->f28, arg0->fC4, obj->f2C);
+#endif
     }
 }
 
@@ -422,7 +426,11 @@ void AbkPlayer_Update(AbkPlayer *arg0) {
             for (i = arg0->fC8; i < arg0->fC->f1C; i++) {
                 if (arg0->fC4 >= arg0->fC->f20[arg0->fC8]->f0) {
                     p = arg0->fC->f20[i];
+#ifdef TARGET_PC
+                    ((M2C_UNK (*)(s32, s32, s32, f32)) arg0->f84)(0, p->f4, p->f8, arg0->fC4); /* PC: f1 still holds the player time (lfs f1, 0xc4(r31) before the compare); AbsMessageCallback passes it on as the notice time */
+#else
                     ((M2C_UNK (*)(s32, s32, s32)) arg0->f84)(0, p->f4, p->f8);
+#endif
                     arg0->fC8++;
                 } else {
                     break;

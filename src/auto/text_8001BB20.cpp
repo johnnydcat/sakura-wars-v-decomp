@@ -516,7 +516,11 @@ tail=(AbkObject *)(*(void**)arg1);
 if(tail)while((next=tail->f9C)!=0)tail=next;
 if(desc->f0&1){
 callback=arg0->f88->f74;
+#ifdef TARGET_PC
+if(callback)((void (*)(s32,s32,s32,f32))callback)(2,desc->f44,desc->f48,arg0->f68); /* PC: the player callback is (r3, r4, r5, f1) = AbsMessageCallback(s32, s32, s32, f32) */
+#else
 if(callback)callback(arg0->f68,2,desc->f44,desc->f48);
+#endif
 }
 count=AbkScene_GetCreateCount(arg0,desc);
 offset=arg2*12;

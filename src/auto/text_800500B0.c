@@ -198,9 +198,15 @@ void AbkAction606_CalcUpdate(AbkAction606 *arg0) {
         && (f32) (f64) val >= arg0->f3C) {
         cb = arg0->f20->f74;
         if (cb != NULL) {
+#ifdef TARGET_PC
+            /* PC: the player callback is (r3, r4, r5, f1) = AbsMessageCallback(s32, s32, s32, f32) / AmvMap_AbkCallback(u32, s32) */
+            ((void (*)(s32, s32, s32, f32))cb)(3, (s32) ReadSwapF32(&obj->f4), (s32) ReadSwapF32(&obj->f8),
+                                               ReadSwapF32(&obj->f0));
+#else
             cb(ReadSwapF32(&obj->f0), 3,
                (s32) ReadSwapF32(&obj->f4),
                (s32) ReadSwapF32(&obj->f8));
+#endif
         }
         if (++arg0->f34 >= arg0->f38) {
             if (arg0->f30 != -1) {
