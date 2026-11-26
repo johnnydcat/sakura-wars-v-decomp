@@ -378,7 +378,11 @@ f32 IzPadClient_GetAxisF(IzPadClient *arg0, s32 arg1) {
 }
 
 s32 IzPadClient_MapAxis(IzPadClient *arg0, s32 arg1) {
+#ifdef TARGET_PC
+    u32 IzPadClient_GetDeviceType(IzPadClient *);
+#else
     u8 IzPadClient_GetDeviceType(IzPadClient *);
+#endif
 
     if (IzPadClient_GetDeviceType(arg0) != 2) {
         return arg1;
@@ -424,7 +428,12 @@ s64 IzPadClient_GetRawButtons(IzPadClient *arg0) {
     return arg0->f14_s->f18[arg0->f20].f10;
 }
 
+#ifdef TARGET_PC
+/* PC: some callers read the full word; i386 only defines the low part of eax for a narrow result */
+s32 IzPadClient_GetRawAxis(IzPadClient *arg0, s32 arg1) {
+#else
 s16 IzPadClient_GetRawAxis(IzPadClient *arg0, s32 arg1) {
+#endif
     return arg0->f14_s->f18[arg0->f20].f18[arg1];
 }
 
@@ -442,7 +451,12 @@ s32 IzPadClient_IsPointerValid(IzPadClient *arg0) {
     return server->f18[arg0->f20].f108;
 }
 
+#ifdef TARGET_PC
+/* PC: some callers read the full word; i386 only defines the low part of eax for a narrow result */
+u32 IzPadClient_GetDeviceType(IzPadClient *arg0) {
+#else
 u8 IzPadClient_GetDeviceType(IzPadClient *arg0) {
+#endif
     return arg0->f14_s->f18[arg0->f20].fAC;
 }
 

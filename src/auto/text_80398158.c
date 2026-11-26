@@ -283,11 +283,21 @@ s32 IzTexInfo_GetDataSize(S803983B0 *arg0) {
     return arg0->fC;
 }
 
+#ifdef TARGET_PC
+/* PC: some callers read the full word; i386 only defines the low part of eax for a narrow result */
+u32 IzTexInfo_GetWidth(S803983B8 *arg0) {
+#else
 u16 IzTexInfo_GetWidth(S803983B8 *arg0) {
+#endif
     return arg0->f4;
 }
 
+#ifdef TARGET_PC
+/* PC: some callers read the full word; i386 only defines the low part of eax for a narrow result */
+u32 IzTexInfo_GetHeight(S803983C0 *arg0) {
+#else
 u16 IzTexInfo_GetHeight(S803983C0 *arg0) {
+#endif
     return arg0->f6;
 }
 

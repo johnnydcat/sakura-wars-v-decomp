@@ -592,7 +592,12 @@ t2.v=IzHslNode_GetAttr(&x.v,lbl_803C6B18.s96);
 return arg0->f40_1[t2.i.lo];
 }
 
+#ifdef TARGET_PC
+/* PC: some callers read the full word; i386 only defines the low part of eax for a narrow result */
+u32 AmvEvent_GetEventCount(S801EE7A8 *arg0, s32 arg1) {
+#else
 u8 AmvEvent_GetEventCount(S801EE7A8 *arg0, s32 arg1) {
+#endif
     u8 *p;
 
     p = arg0->f40;

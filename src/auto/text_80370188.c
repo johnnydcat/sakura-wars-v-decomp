@@ -167,7 +167,12 @@ void HyCallback_FreeNode(PoolNode *node) {
     node->state = 0;
 }
 
+#ifdef TARGET_PC
+/* PC: some callers read the full word; i386 only defines the low part of eax for a narrow result */
+u32 HyCallback_RegisterRetrace(s32 arg0) {
+#else
 u16 HyCallback_RegisterRetrace(s32 arg0) {
+#endif
     PoolNode *HyCallback_AllocNode(u32);
     u16 var_r31;
     S80370348_node *temp_r3;

@@ -1546,7 +1546,14 @@ s32 SlgThinkCtrl_IsThinkEnabled(T_fn_801C8110_arg0 *arg0, s32 arg1) {
     }
 }
 
+#ifdef TARGET_PC
+/* PC: every caller reads the full word (vtable slot 0x54 as u32 in fn_801C6F0C, the Thinker overrides that
+   forward here as s32). mwcc returns the s16 sign-extended in r3; i386 clang only sets ax (`mov $1, %ax`), so the
+   cost of an attack came back as garbage in the high half and `value >= cost` never held: no unit ever attacked. */
+s32 SlgThinkCtrl_GetThinkCost(T_fn_801C8284_arg0 *arg0, s32 arg1) {
+#else
 s16 SlgThinkCtrl_GetThinkCost(T_fn_801C8284_arg0 *arg0, s32 arg1) {
+#endif
     extern T_lbl_8056FFBC *gSlgWork;
     T_fn_801C8284_arg0_f4C *temp;
     s32 idx;
