@@ -832,7 +832,7 @@ void AmvCTron_UpdateInput(AmvCTron *arg0) {
         if (AmvCTron_IsInputEnable(self)==0 || AmvConductor_IsFreeMove(temp_r29)==0) return;
         {
             if ((s32) self->fB8 == 6) {
-                temp_r4=temp_r31->f54; mask=0x10080; if ((temp_r4 & mask) && (self->fF4 > 63.0f) && ((s32) self->fBC == 0)) {
+                temp_r4=SWV_U64_LO(temp_r31->f54); mask=0x10080; if ((temp_r4 & mask) && (self->fF4 > 63.0f) && ((s32) self->fBC == 0)) {
                     self->fBC = 1;
                 }
             } else {
@@ -841,7 +841,7 @@ if ((u32)temp_r0 <= 1) goto idle;
  if(temp_r0==4) goto active; /* goto ladder: a switch compiles to a different compare sequence */
  return;
  idle: {
-                    temp_r4=temp_r31->f54; mask=0x10080; if ((temp_r4 & mask) && (self->fF4 > 63.0f)) {
+                    temp_r4=SWV_U64_LO(temp_r31->f54); mask=0x10080; if ((temp_r4 & mask) && (self->fF4 > 63.0f)) {
                         if (((s32(*)(void*))AmvCTron_CanUseCamera)(self) != 0) {
                             self->fCC = 1;
                             AmvCTron_SetPartsAction(self, 1, 0, 1);
@@ -887,7 +887,7 @@ if ((u32)temp_r0 <= 1) goto idle;
                             self->fCC = 2;
                             GnuSpriteParts_SetAction(self->f9C, 0x10);
                         }
-                        temp_r4 = temp_r31->f54;
+                        temp_r4 = SWV_U64_LO(temp_r31->f54);
                         if ((mask=0x200020, temp_r4 & mask) || (mask=0x10080, temp_r4 & mask)) {
                             if (((s32(*)(void*))AmvCTron_CanUseCamera)(self) != 0) {
                                 AmvCTron_SetPartsAction(self, 1, 6, 1);

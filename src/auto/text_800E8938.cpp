@@ -326,7 +326,7 @@ void LdPotHelp_Phase2Pre(PotPage *arg0)
         break;
       if (arg0->sub != 0)
         break;
-      bits = arg0->unk44->f64;
+      bits = SWV_U64_LO(arg0->unk44->f64);
       if (((u64) bits) & 0x200020)
       {
         SysRequestAdvSE(2, 0, 0);
@@ -336,7 +336,7 @@ void LdPotHelp_Phase2Pre(PotPage *arg0)
       if ((bits & 0x40000000) && (((u64) bits) & 0x80000000))
         break;
       SysRequestAdvSE(9, 0, 0);
-      bits = arg0->unk44->f64;
+      bits = SWV_U64_LO(arg0->unk44->f64);
       if (bits & 0x40000000)
       {
         arg0->sub = 1;

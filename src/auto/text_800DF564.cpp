@@ -160,7 +160,7 @@ void SysBlackout_Phase2Pre(SysBlackout *arg0) {
  if(arg0->f40) arg0->f40=0; else arg0->f40=1;
  arg0->f34=4;
  case 4:
- inputFlags=arg0->f3C->f54;
+ inputFlags=SWV_U64_LO(arg0->f3C->f54);
  if(inputFlags&0x1000000) goto cancel;
  inputMask=0x41000;
  if(!(inputFlags&inputMask)) goto normal;

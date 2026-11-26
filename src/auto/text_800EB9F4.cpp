@@ -256,10 +256,10 @@ if(--arg0->f4C==0) {
 { GnkTaskV *child=((GnkTaskV *)arg0->f5C); if(child) { child->m800074F8(); arg0->f5C=NULL; } }
 }
 } else {
-p=(T_LdPot_Phase2Pre_p *)arg0->f48; flags=p->f54;
+p=(T_LdPot_Phase2Pre_p *)arg0->f48; flags=SWV_U64_LO(p->f54);
 if(flags&0x1000000) { SysRequestAdvSE(1,0,0); fn_800EC310(arg0); }
 else if(flags&0x2000000) fn_800EC334(arg0);
-else {u32 input=p->f64; u32 left=input&0x20000000;
+else {u32 input=SWV_U64_LO(p->f64); u32 left=input&0x20000000;
 if(!left || !(input&0x10000000)) {
 if(left) LdPot_SetCursor(arg0,LdPot_MoveCursor(arg0,0));
 else if(input&0x10000000) LdPot_SetCursor(arg0,LdPot_MoveCursor(arg0,1));

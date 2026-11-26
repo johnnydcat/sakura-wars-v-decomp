@@ -410,7 +410,7 @@ void SysOption_State3(SysOption *arg0) {
             }
         }
         Vfn_800CFB4C_1 *vVfn_800CFB4C_1 = (Vfn_800CFB4C_1 *)(arg0->f58);
-        flags = vVfn_800CFB4C_1->f64;
+        flags = SWV_U64_LO(vVfn_800CFB4C_1->f64); /* the low word of the pad client's u64 repeat mask */
         dir = 0;
         if (flags & 0x20000000) {
             dir = 1;
@@ -570,7 +570,7 @@ void SysOption_State3(SysOption *arg0) {
             }
         }
         Vfn_800CFB4C_1 *vVfn_800CFB4C_12 = (Vfn_800CFB4C_1 *)(arg0->f58);
-        flags = vVfn_800CFB4C_12->f54;
+        flags = SWV_U64_LO(vVfn_800CFB4C_12->f54); /* ... and of its trigger mask */
         if (flags & 0x01000000) {
             node = (SysMenuItemView *)arg0->f50;
             if (__rlwnm(1, __cntlzw(node->f34), 31, 31)) {

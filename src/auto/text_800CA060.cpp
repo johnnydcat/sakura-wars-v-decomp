@@ -830,7 +830,7 @@ void SysCoop_Phase2Pre(T_SysCoop_Phase2Pre_input *input) {
         if (arg0->f38 > 0) { arg0->f38--; break; }
         IzFile *in;
         in = (IzFile *)arg0->f40;
-        pad = in->f64;
+        pad = SWV_U64_LO(in->f64); /* the low word of the pad client's u64 repeat mask */
         if (arg0->f40->f60 & 0x200020) {
             SysSE_Play(0x9C45, 0, 0);
             arg0->f34 = 9;

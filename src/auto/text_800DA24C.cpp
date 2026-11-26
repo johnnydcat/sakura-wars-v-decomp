@@ -381,7 +381,7 @@ void SysStartMenu_CursorPrev(Obj803ED658 *);void SysStartMenu_CursorNext(Obj803E
     if ((s32) arg0->f4C == 0) {
         temp_r4 = arg0->f50;
         var_r29 = 0;
-        temp_r5 = temp_r4->f64;
+        temp_r5 = SWV_U64_LO(temp_r4->f64);
         if (temp_r5 & 0x20000000) {
             var_r29 = 1;
         }
@@ -398,7 +398,7 @@ void SysStartMenu_CursorPrev(Obj803ED658 *);void SysStartMenu_CursorNext(Obj803E
             arg0->f44 = (f32) 8.0f;
             return;
         }
-        temp_r5_2 = temp_r4->f54;
+        temp_r5_2 = SWV_U64_LO(temp_r4->f54);
         if ((temp_r5_2 & 0x02000000) || ((mask=0x41000), (temp_r5_2 & mask))) {
             SysRequestAdvSE(2, 0, 0);
             arg0->f34=stateDA7B8_0;

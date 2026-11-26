@@ -294,7 +294,7 @@ void SysStrap_Phase2Pre(SysStrap *arg0) {
         if(arg0->f38<=1200.0f/arg0->f44-60.0f/arg0->f44) {
           input=(V_SysStrap_Phase2Pre_input *)arg0->f48;
           mask=0xFF3FFF;
-          buttons=input->f54;
+          buttons=SWV_U64_LO(input->f54);
           if(buttons&mask) {
             arg0->f34=0xD;
             arg0->f40=30.0f/arg0->f44;
