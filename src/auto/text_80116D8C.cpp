@@ -514,7 +514,11 @@ void *SlgUnitUkikumo4014StateGenerate_ctor(SlgUnitUkikumo4014StateGenerate *arg0
     Vec4 q;
     Vec4 res;
     Vec4 q2;
+#ifdef TARGET_PC
+    s32 dir[4]; /* PC: SlgUnitSys_GenerateUnit reads a 16-byte vector */
+#else
     s32 dir[3];
+#endif
     SlgFreeCursorUnit *obj;
     s32 var_r3;
     s32 var_r3_2;

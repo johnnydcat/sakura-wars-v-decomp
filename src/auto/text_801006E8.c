@@ -539,9 +539,17 @@ s32 SlgUnitGaran1005_CheckCollision(void *arg0, SlgFreeCursorUnit *arg1) {
     M2C_UNK SlgCollisionObj_ctor2();
     extern T_lbl_8056FFBC *gSlgWork;
     s32 sp8[5];
+#ifdef TARGET_PC
+    struct { Blob24 info; T_fn_80100D98_work work; } swv_obj; /* PC: the SlgCollisionObj spans info and work (adjacent in the PPC frame); the ctor/dtor and queries use all 0x88 bytes */
+#define info swv_obj.info
+#define work swv_obj.work
+#else
     Blob24 info;
+#endif
     Blob24 tmp;
+#ifndef TARGET_PC
     T_fn_80100D98_work work;
+#endif
     T_lbl_8056FFBC_f60 *obj;
     void *var;
 
@@ -581,6 +589,10 @@ s32 SlgUnitGaran1005_CheckCollision(void *arg0, SlgFreeCursorUnit *arg1) {
     }
     SlgCollisionObj_ctor2(&info, -1);
     return 0;
+#ifdef TARGET_PC
+#undef info
+#undef work
+#endif
 }
 
 s32 SlgUnitGaran1005_dtor(S_fn_80100EFC_arg0 *arg0, s32 arg1) {

@@ -672,9 +672,17 @@ s32 SlgUnitSagiitta_CheckCollision(S_ActorSubResFDC48_80125270 *arg0) {
 #endif
     extern T_lbl_8056FFBC *gSlgWork;
     s32 sp8[5];
+#ifdef TARGET_PC
+    struct { Blob24 info; s32 work[25]; } swv_obj; /* PC: the SlgCollisionObj spans info and work (adjacent in the PPC frame); the ctor/dtor and queries use all 0x88 bytes */
+#define info swv_obj.info
+#define work swv_obj.work
+#else
     Blob24 info;
+#endif
     Blob24 tmp;
+#ifndef TARGET_PC
     s32 work[25];
+#endif
     T_lbl_8056FFBC_f60 *obj;
     void *var; T_fn_801253E4_work *workT = (T_fn_801253E4_work *)work;
 
@@ -711,6 +719,10 @@ s32 SlgUnitSagiitta_CheckCollision(S_ActorSubResFDC48_80125270 *arg0) {
     }
     SlgCollisionObj_ctor2(&info, -1);
     return 0;
+#ifdef TARGET_PC
+#undef info
+#undef work
+#endif
 }
 
 #ifdef TARGET_PC

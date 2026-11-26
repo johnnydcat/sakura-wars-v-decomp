@@ -107,7 +107,11 @@ r.w[1]=__lwbrx(&a,0);
 b=value.w[1];
 hi=__lwbrx(&b,0);
 r.w[0]=hi;
+#ifdef TARGET_PC
+p->f0=value.q; /* PC: the channel mask is a little-endian u64 in the file: native already (the halves above are swapped) */
+#else
 p->f0=r.q;
+#endif
 { u16 *hw=(u16 *)(data->f10+half); h2=*hw; *hw=__lhbrx(&h2,0); }
 }
 }

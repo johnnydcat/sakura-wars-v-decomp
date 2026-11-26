@@ -574,7 +574,11 @@ void *SlgUnitTn2GodStateGenerate_GenerateUnit(const SlgUnitTn2GodStateGenerate *
     extern const T_fn_8010FE50_lbl_803BCCB0_e0 SlgUnitTn2GodGenerateOffsets[];
     extern T_lbl_8056FFBC *gSlgMain;
     UnkVec4_1045 vec;
+#ifdef TARGET_PC
+    s32 rot[4]; /* PC: SlgUnitSys_GenerateUnit reads a 16-byte vector */
+#else
     s32 rot[3];
+#endif
     UnkVec4_1045 tmp;
     s32 manager;
  SlgFreeCursorUnit *p;

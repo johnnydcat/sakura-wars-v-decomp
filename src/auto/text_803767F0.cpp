@@ -149,8 +149,14 @@ s32 IzCollObbCapsule(const f32 *arg0, const f32 *arg1)
   M2C_UNK IzVec_Sub(void *, s32, s32);
   f32 IzFAbs(f32);
   extern const f32 lbl_805757B4;
+#ifdef TARGET_PC
+  f32 swv_line[2][4]; /* PC: IzPointLineDistance reads {copy1, copy2} as one line; they were adjacent in the PPC frame */
+#define copy1 swv_line[0]
+#define copy2 swv_line[1]
+#else
   f32 copy2[4];
   f32 copy1[4];
+#endif
   f32 center[4];
   f32 mid[4];
   f32 delta[4];
@@ -218,6 +224,10 @@ s32 IzCollObbCapsule(const f32 *arg0, const f32 *arg1)
   IzVec_Normalize(axis1, axis1);
   d = IzFAbs((axis1[2] * delta[2]) + ((axis1[0] * delta[0]) + (axis1[1] * delta[1])));
   return !(d > (arg1[8] + (IzVecAbsDot((S803767F0 *)edge3, (S8037686C *)axis1) + (IzVecAbsDot((S803767F0 *)edge1, (S8037686C *)axis1) + IzVecAbsDot((S803767F0 *)edge2, (S8037686C *)axis1)))));
+#ifdef TARGET_PC
+#undef copy1
+#undef copy2
+#endif
 }
 #pragma pop
 

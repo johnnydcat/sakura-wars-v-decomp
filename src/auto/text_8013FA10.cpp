@@ -335,7 +335,11 @@ void fn_8013F7CC(void) {
     extern s32 lbl_8056FF6C;
     extern const f32 lbl_80572E98;
     extern const f32 lbl_80572E9C;
+#ifdef TARGET_PC
+    struct { s32 a; f32 b; f32 c; } buf; /* PC: IzMtx_GetTrans/SetTrans use 3 words (the PPC frame had the next slot free) */
+#else
     struct { s32 a; f32 b; } buf;
+#endif
     u32 index;
     u32 *list;
     T_fn_8013F7CC_p *p;

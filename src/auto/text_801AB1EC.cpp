@@ -629,8 +629,14 @@ void fn_801ABB94(SlgCursorInvol *arg0) {
     
     u8 ctx[0x84];
     f32 box[9];
+#ifdef TARGET_PC
+    struct V4 swv_line[2]; /* PC: fn_801AC2D0 reads {q2, v} as one 32-byte line; they were adjacent in the PPC frame */
+#define q2 swv_line[0]
+#define v swv_line[1]
+#else
     struct V4 v;
     struct V4 q2;
+#endif
     struct V4 q1;
     struct V4 tx;
     struct V4 w;
@@ -723,6 +729,10 @@ void fn_801ABB94(SlgCursorInvol *arg0) {
             CollResult_dtor(ctx, -1);
         }
     }
+#ifdef TARGET_PC
+#undef q2
+#undef v
+#endif
 }
 #pragma global_optimizer reset
 
@@ -803,8 +813,14 @@ s32 fn_801AC0AC(SlgUnitCursorBase *arg0,T_fn_801AC0AC_arg1 *arg1) {
     extern T_lbl_8056FF68 *gSlgFlag;
     
     struct { struct V4 pos; u8 rest[0x74]; } ctx; /* CollResult_Init's work area, the hit position first */
+#ifdef TARGET_PC
+    struct Quat swv_line[2]; /* PC: fn_801AC2D0 reads {m18, m28} as one 32-byte line; they were adjacent in the PPC frame */
+#define m18 swv_line[0]
+#define m28 swv_line[1]
+#else
     struct Quat m28;
     struct Quat m18;
+#endif
     struct Quat v8;
     T_fn_801ABB94_p *p;
     T_fn_801AB478_row *q;
@@ -867,6 +883,10 @@ s32 fn_801AC0AC(SlgUnitCursorBase *arg0,T_fn_801AC0AC_arg1 *arg1) {
     }
     CollResult_dtor(&ctx, -1);
     return result;
+#ifdef TARGET_PC
+#undef m18
+#undef m28
+#endif
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */

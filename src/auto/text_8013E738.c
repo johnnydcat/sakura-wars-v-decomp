@@ -616,9 +616,17 @@ s32 SlgThinkQuickSand_CheckCollision(SlgThinkQuickSand *arg0, SlgFreeCursorUnit 
 #endif
     extern T_lbl_8056FFBC *gSlgWork;
     s32 sp8[5];
+#ifdef TARGET_PC
+    struct { Blob24 info; T_fn_8013F3E0_work work; } swv_obj; /* PC: the SlgCollisionObj spans info and work (adjacent in the PPC frame); the ctor/dtor and queries use all 0x88 bytes */
+#define info swv_obj.info
+#define work swv_obj.work
+#else
     Blob24 info;
+#endif
     Blob24 tmp;
+#ifndef TARGET_PC
     T_fn_8013F3E0_work work;
+#endif
     T_lbl_8056FFBC_f60 *obj;
     void *var;
 
@@ -662,6 +670,10 @@ s32 SlgThinkQuickSand_CheckCollision(SlgThinkQuickSand *arg0, SlgFreeCursorUnit 
     }
     SlgCollisionObj_ctor2(&info, -1);
     return 0;
+#ifdef TARGET_PC
+#undef info
+#undef work
+#endif
 }
 
 s32 fn_8013F544(SlgThinkQuickSand *arg0, SlgFreeCursorUnit *arg1) {

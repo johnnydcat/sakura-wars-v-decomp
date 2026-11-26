@@ -1351,9 +1351,17 @@ s32 SlgThinkMeteorite_CheckCollision(SlgThinkMeteorite *arg0, T_Cam8CSub50_c_f50
     M2C_UNK SlgCollisionObj_ctor2(void *, s32);
     extern T_lbl_8056FFBC *gSlgWork;
     s32 sp8[5];
+#ifdef TARGET_PC
+    struct { Blob24 info; T_fn_8012FD78_work work; } swv_obj; /* PC: the SlgCollisionObj spans info and work (adjacent in the PPC frame); the ctor/dtor and queries use all 0x88 bytes */
+#define info swv_obj.info
+#define work swv_obj.work
+#else
     Blob24 info;
+#endif
     Blob24 tmp;
+#ifndef TARGET_PC
     T_fn_8012FD78_work work;
+#endif
     T_lbl_8056FFBC_f60 *obj;
     void *var;
 
@@ -1394,6 +1402,10 @@ s32 SlgThinkMeteorite_CheckCollision(SlgThinkMeteorite *arg0, T_Cam8CSub50_c_f50
     }
     SlgCollisionObj_ctor2(&info, -1);
     return 0;
+#ifdef TARGET_PC
+#undef info
+#undef work
+#endif
 }
 
 s32 SlgUnitMeteoriteThinker_GetThinkCost(s32 arg0, s32 arg1) {

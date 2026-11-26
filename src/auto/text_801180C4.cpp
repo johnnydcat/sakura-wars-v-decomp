@@ -750,7 +750,11 @@ void *SlgUnitUkikumo4001StateGenerate_ctor(SlgUnitUkikumo4001StateGenerate *arg0
     s32 list[8];
     s32 sel[2];
     f32 vec[4];
+#ifdef TARGET_PC
+    s32 rot[4]; /* PC: SlgUnitSys_GenerateUnit reads a 16-byte vector */
+#else
     s32 rot[3];
+#endif
     s32 i;
     s32 *p;
     s32 count;

@@ -245,7 +245,11 @@ return 1;
 void HyDrawArrowDir(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK HyDrawArrow(s32, S8036D230 *, s32);
     void HyPointAlongDir(M2C_UNK *, s32, s32, f32);
+#ifdef TARGET_PC
+    f32 sp8[3]; /* PC: HyPointAlongDir writes and HyDrawArrow reads a 3-float point */
+#else
     M2C_UNK sp8;
+#endif
 
     HyPointAlongDir(&sp8, arg0, arg1, farg0);
     HyDrawArrow(arg0, (S8036D230 *)&sp8, arg2);

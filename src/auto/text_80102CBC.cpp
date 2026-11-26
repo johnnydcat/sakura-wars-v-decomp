@@ -603,10 +603,18 @@ s32 SlgUnitIwaB_CheckCollisionAt(s32 self,SlgUnit *arg1, s32 arg2) {
     extern T_lbl_8056FFBC *gSlgWork;
     s32 sp1C[5];
     Sphere80103810 sp8;
+#ifdef TARGET_PC
+    struct { Blob24 info; T_fn_80103810_work work; } swv_obj; /* PC: the SlgCollisionObj spans info and work (adjacent in the PPC frame); the ctor/dtor and queries use all 0x88 bytes */
+#define info swv_obj.info
+#define work swv_obj.work
+#else
     Blob24 info;
+#endif
     Blob24 cur;
     Blob24 tmp;
+#ifndef TARGET_PC
     T_fn_80103810_work work;
+#endif
     T_lbl_8056FFBC *base;
     SlgUnit *actor;
     SlgUnit **list;
@@ -677,6 +685,10 @@ s32 SlgUnitIwaB_CheckCollisionAt(s32 self,SlgUnit *arg1, s32 arg2) {
     }
     SlgCollisionObj_ctor2(&info, -1);
     return 0;
+#ifdef TARGET_PC
+#undef info
+#undef work
+#endif
 }
 
 s32 SlgUnitIwaB_IsInArea(SlgUnitIwaB *arg0,SlgUnit *arg1) {

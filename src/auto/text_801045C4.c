@@ -312,7 +312,11 @@ M2C_UNK SlgUnitIwaCan_OnMessage(SlgUnitIwaCan *arg0, s32 arg1) {
     M2C_UNK IzVec_Sub(void *, void *, void *);
     M2C_UNK IzVec_Normalize(void *, void *);
     s32 SlgDirToYaw(float *);
+#ifdef TARGET_PC
+    f32 sp8[3]; /* PC: IzVec_Sub writes and SlgDirToYaw reads 3 floats */
+#else
     f32 sp8[2];
+#endif
     s32 temp_r3;
     Obj803FAA60_f4C_f46C *p;
     Obj803FAA60_f4C_f46C *q;
@@ -368,7 +372,11 @@ void SlgUnitIwaCanStateLockon_Phase2Pre(SlgUnitIwaCanStateLockon *arg0) {
     M2C_UNK IzVec_Sub(void *, void *, void *);
     M2C_UNK IzVec_Normalize(void *, void *);
     s32 SlgDirToYaw(f32 *);
+#ifdef TARGET_PC
+    f32 sp8[3]; /* PC: IzVec_Sub writes and SlgDirToYaw reads 3 floats */
+#else
     f32 sp8[2];
+#endif
     s32 temp_r3;
     Obj803FAA60_f4C_f46C *q;
     Obj803FAA60_f4C_f46C *r;

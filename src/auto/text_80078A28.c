@@ -185,7 +185,11 @@ void MrsMosaic_Phase3Pre(MrsMosaic *arg0) {
     extern void *gHyCurrentEnv;
     
     f32 col[4];
+#ifdef TARGET_PC
+    u8 obj[0x18]; /* PC: GnuEnvChange_ctor/_dtor use f14 (the object is 0x18 bytes) */
+#else
     u8 obj[0x14];
+#endif
     Quad78D50 quad;
     Screen80078D50 *p;
     S80362BB0 *gfx;
