@@ -158,6 +158,41 @@ static inline f32 MtxScale_800AC6A4(const f32 *m) {
     return IzFSqrt(sx * sy);
 }
 typedef struct Vtx18_800AC6A4 { f32 x, y, z, u, v; u32 c; } Vtx18_800AC6A4;
+#ifdef TARGET_PC
+/* PC: an event CG is drawn as 64-texel cells of 256x256 atlases; neighbouring cells of an atlas are unrelated
+   parts of the picture. At the Wii's resolution a cell's edge pixels are sampled (almost) at texel centres. When
+   the picture is rendered larger, the linear filter reaches across the cell border into the neighbouring cell
+   and draws a line along every cell edge. Pull the cell's texture coordinates in by just as much as the edge
+   pixel centre has moved outwards (nothing at 640x480). */
+f32 swv_gfx_content_scale(void); /* PORT platform/gfx: render target width / 640 */
+static void DivCg_InsetCellUV_PC(Vtx18_800AC6A4 *v, s32 nprims, s32 nper, f32 texW, f32 texH, f32 mtxScale) {
+    f32 s = swv_gfx_content_scale() * mtxScale;
+    s32 q, i;
+    if (!(s > 1.0f) || texW <= 0.0f || texH <= 0.0f) return;
+    for (q = 0; q < nprims; q++, v += nper) {
+        f32 x0 = v[0].x, x1 = v[0].x, y0 = v[0].y, y1 = v[0].y;
+        f32 u0 = v[0].u, u1 = v[0].u, t0 = v[0].v, t1 = v[0].v;
+        f32 du, dv, kx, ky;
+        for (i = 1; i < nper; i++) {
+            if (v[i].x < x0) x0 = v[i].x; if (v[i].x > x1) x1 = v[i].x;
+            if (v[i].y < y0) y0 = v[i].y; if (v[i].y > y1) y1 = v[i].y;
+            if (v[i].u < u0) u0 = v[i].u; if (v[i].u > u1) u1 = v[i].u;
+            if (v[i].v < t0) t0 = v[i].v; if (v[i].v > t1) t1 = v[i].v;
+        }
+        if (!(x1 > x0) || !(y1 > y0) || !(u1 > u0) || !(t1 > t0)) continue;
+        kx = (u1 - u0) * texW / (x1 - x0); /* texels per logical pixel */
+        ky = (t1 - t0) * texH / (y1 - y0);
+        du = (0.5f - 0.5f * kx / s) / texW; /* inset, in texture coordinates */
+        dv = (0.5f - 0.5f * ky / s) / texH;
+        if (du < 0.0f) du = 0.0f;
+        if (dv < 0.0f) dv = 0.0f;
+        for (i = 0; i < nper; i++) {
+            v[i].u += (v[i].u - u0 < u1 - v[i].u) ? du : -du;
+            v[i].v += (v[i].v - t0 < t1 - v[i].v) ? dv : -dv;
+        }
+    }
+}
+#endif
 u32 DivCg_BilerpColor(DivCg *, s32, s32);
 static inline void SetColors_800AC6A4(DivCg *obj, Vtx18_800AC6A4 *v, s32 count, f32 w, f32 h) {
     s32 i;
@@ -679,6 +714,9 @@ void DivCg_Draw(DivCg *arg0) {
                 SetColors_800AC6A4(arg0, verts, nquads * 4, w, h);
             }
             if (flag) {
+#ifdef TARGET_PC
+                DivCg_InsetCellUV_PC(verts, nquads, 4, texWidth, texHeight, scale);
+#endif
                 HyPrim_AddTexVerts((s32)verts, nquads * 4, 4);
             }
             if (ntris > 0) {
@@ -706,6 +744,9 @@ void DivCg_Draw(DivCg *arg0) {
                 if (multi) {
                     SetColors_800AC6A4(arg0, verts, nquads * 4, w, h);
                 }
+#ifdef TARGET_PC
+                DivCg_InsetCellUV_PC(verts, ntris, 3, texWidth, texHeight, scale);
+#endif
                 HyPrim_AddTexVerts((s32)verts, ntris * 3, 3);
             }
             strip = (T_DivCg_Draw_strip *)(&strip->vtx[1] + (strip->f4 - 1));

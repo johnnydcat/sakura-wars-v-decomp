@@ -422,7 +422,14 @@ void fn_8039B674(s32 arg0, s32 arg1) {
 
     if (arg0 != 0) {
         q->fC |= 2;
+#ifdef TARGET_PC
+        /* PC: the s64 is read back as its low word at 0x2C (IzMaterial_Apply: renderOptions->f2C, the big-endian
+           low half); keep the Wii's word order */
+        ((s32 *)&r->f28)[0] = arg1 < 0 ? -1 : 0;
+        ((s32 *)&r->f28)[1] = arg1;
+#else
         r->f28 = arg1;
+#endif
         IzRState_Invalidate(4);
     } else {
         q->fC &= ~2;
