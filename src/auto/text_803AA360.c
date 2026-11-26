@@ -395,8 +395,17 @@ s32 IzVif_ExecuteConvert(s32, s32, s32, const u8 *, s32);
 #else
 s32 IzVif_ExecuteConvert();
 #endif
+#ifdef TARGET_PC
+/* PC: the unpack code addresses the 0x4000-byte VU memory image as `state + 0x70` (IzVif_ExecuteConvert,
+   VifBufA9C20): in the original the two locals are adjacent, the state first. Only one object guarantees that
+   layout here (with separate locals the writes land wherever the compiler put the next stack slot). */
+struct { T803AA400_state state; u8 buffer[0x4000]; } vifwork;
+#define state vifwork.state
+#define buffer vifwork.buffer
+#else
 u8 buffer[0x4000];
 T803AA400_state state;
+#endif
 s32 i;
 T_fn_803AA400_entry *entry;
 T803AA400_state *context;
@@ -442,6 +451,10 @@ if(!IzVif_ExecuteConvert((s32)arg0,(s32)buffer,(s32)&state,entry->fC,entry->f4))
 if(!IzVif_ConvertEntry((s32)arg0,(s32)buffer,(s32)&state,entry)) return 0;
 }
 return IzVif_ExecuteConvert((s32)arg0,(s32)buffer,(s32)&state,arg1->f10,arg1->fC) != 0;
+#ifdef TARGET_PC
+#undef state
+#undef buffer
+#endif
 }
 
 s32 HyModelData_CompileMesh(IzStrIter *arg0, u32 arg1, void *arg2) {

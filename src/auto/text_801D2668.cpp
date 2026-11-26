@@ -823,6 +823,15 @@ void AdvCameraPicture_CmdCapture(S801D3A10 *arg0) {
         arg0->f58++;
         break;
     case 4:
+#ifdef TARGET_PC
+        /* PC: the snapshot's texture was queued for the loader thread one frame ago (case 3). The Wii's loader
+           always gets its turn during the retrace wait; with the frame limiter off or fast-forward on it may not
+           have run yet, and the photo would be composed from an unloaded texture (black). Wait for it. */
+        if (arg0->fB8 != NULL && *(void **)((u8 *)arg0->fB8 + 0x3C) != NULL &&
+            *(s32 *)(*(u8 **)((u8 *)arg0->fB8 + 0x3C) + 0xE4) == 0) {
+            break;
+        }
+#endif
         if (arg0->f94 != NULL) {
             SWV_VDELETE(((GnkTaskV *)arg0->f94));
             arg0->f94 = 0;

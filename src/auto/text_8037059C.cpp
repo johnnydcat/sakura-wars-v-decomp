@@ -203,6 +203,17 @@ u32 flags=self->flags;
 if((flags&0x40000000) || (flags&0x20000000)) return;
 {
 if(--self->timer<=0) {
+#ifdef TARGET_PC
+/* PC: the render target's texels are on the GPU (the Wii's GXCopyTex wrote them to this buffer). Ask the
+   platform to read them back, and stay queued (busy) until they have arrived, a few frames later. */
+{
+int swv_gfx_copy_readback(void *dest); /* PORT platform/gfx: 0 pending, 1 done, -1 not available */
+if(swv_gfx_copy_readback(*(void **)((u8 *)arg0->f28->f3C_tex->f68_o+0x2C))==0) {
+self->timer=1;
+return;
+}
+}
+#endif
 HyTexCapture_Unlink(arg0);
 self->flags&=0x7FFFFFFF;
 if(self->heap==0) {

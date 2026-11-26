@@ -1029,7 +1029,13 @@ void MrsPlane_ResetPalette(void *);
     M2C_UNK IzFree(void *, M2C_UNK);
     
     extern const s32 lbl_803B85F8[];
+#ifdef TARGET_PC
+    /* PC: MrsPalette_Setup copies 0x20 bytes of this (the original copies one stack word past the 0x1C-byte
+       record); give the copy its last word */
+    struct {s32 type; f32 values[6]; u32 tail_pc;} params = {0};
+#else
     struct {s32 type; f32 values[6];} params;
+#endif
 Variant v;
     Variant v2;
     struct { s32 value; } x;

@@ -581,13 +581,23 @@ s32 IzHtsf_Build(u32 *destination, const Texture05B4 *input) {
         return 0;
     }
     IzHtsf_CopyImage(out+8,format,data,width,height,0,4);
+#ifdef TARGET_PC
+    /* PC: the chunk is little-endian data ("HTSF", "PVRT" as bytes); __lwbrx is a plain load here, so the Wii's
+       byte-reversed constants are stored as they are (SWV_FOURCC would reverse them a second time) */
+    a=0x46535448; out[0]=__lwbrx(&a,0);
+#else
     a=SWV_FOURCC(0x46535448); out[0]=__lwbrx(&a,0);
+#endif
     size=width*height*4;
     b=size+0x10; out[1]=__lwbrx(&b,0);
     c=0x10; out[2]=__lwbrx(&c,0);
     zero=0;
     d=zero; out[3]=__lwbrx(&d,0);
+#ifdef TARGET_PC
+    e=0x54525650; out[4]=__lwbrx(&e,0);
+#else
     e=SWV_FOURCC(0x54525650); out[4]=__lwbrx(&e,0);
+#endif
     f=size+8; out[5]=__lwbrx(&f,0);
     g=0x6010; out[6]=__lwbrx(&g,0);
     h=width+(height<<16); out[7]=__lwbrx(&h,0);

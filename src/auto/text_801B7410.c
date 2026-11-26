@@ -801,8 +801,16 @@ s32 fn_801B8264(void *arg, s32 arg1, void *arg2) {
     extern T_lbl_8044AEE8 lbl_8044AEE8;
     
     f32 box[12];
+#ifdef TARGET_PC
+    /* PC: HyColl_QuerySegment(&p0) reads the segment {p0, p1}: two points in a row. The original's stack has
+       p1 right after p0; one array guarantees it here. */
+    struct V4 seg_pc[2];
+#define p0 seg_pc[0]
+#define p1 seg_pc[1]
+#else
     struct V4 p1;
     struct V4 p0;
+#endif
     union { struct Quat q; struct V4 v; } n;
     SlgUnit *arg0 = PC_CAST(SlgUnit *) arg;
     struct V4 v2;
@@ -882,6 +890,10 @@ s32 fn_801B8264(void *arg, s32 arg1, void *arg2) {
         return (s32)result;
     }
     return 0;
+#ifdef TARGET_PC
+#undef p0
+#undef p1
+#endif
 }
 
 /* V4Bits: a vector cleared through its integer image (stores of integer 0) */
