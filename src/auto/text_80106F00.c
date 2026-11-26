@@ -398,7 +398,11 @@ void SlgUnitKusakageRightArmStateLockon_Phase2Pre(SlgUnitKusakageRightArmStateLo
     M2C_UNK IzMtx_Copy(void *, void *);
     M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
     extern T_lbl_8056FFBC *gSlgWork;
+#ifdef TARGET_PC
+    u8 sp8[0x30]; /* PC: a 3x4 matrix (IzMtx_SetIdentity writes 0x30 bytes; the original frame has the room) */
+#else
     u8 sp8[0x2c];
+#endif
     S801B3040 *temp_r3;
 
 #ifdef TARGET_PC

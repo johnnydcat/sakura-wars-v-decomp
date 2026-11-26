@@ -1392,9 +1392,11 @@ return total;
 M2C_UNK SlgThinkCtrl_CreateThinkNode(S801C7EB0 *, s32);
 #ifdef TARGET_PC
 s32 fn_801C7EB0(ActorVt *arg0, s32 arg1) { /* PC: callers read r3: 0, or the new think node */
-    s32 ret = arg0->v17();
+    /* slot 0x4C is CreateThink(this, id): r3/r4 are passed through, and its result (a think made by the
+       unit's own thinker class) is returned as it is; only when it is 0 the common think is created */
+    s32 ret = SWV_VFN(arg0->swv_vt_ActorVt, 0x4C, s32 (*)(void *, s32))((void *)arg0, arg1);
     if (ret != 0) {
-        return 0;
+        return ret;
     }
     return (s32)SlgThinkCtrl_CreateThinkNode((S801C7EB0 *)arg0, arg1);
 }

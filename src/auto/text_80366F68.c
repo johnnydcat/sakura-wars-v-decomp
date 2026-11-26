@@ -48,7 +48,12 @@ struct T_fn_80368424_info { T_fn_80368424_info_MEMBERS };
     s32 f90; \
     s32 f94;
 struct T_fn_80368624_info { T_fn_80368624_info_MEMBERS };
+#ifdef TARGET_PC
+/* PC: bitfields reversed (mwcc allocates from the MSB): mode is the low 3 bits of f4D */
+typedef struct T_fn_80369160_state { u8 p0[0x4C]; s8 f4C; union { u8 f4D; struct { u8 mode:3; u8 upper:5; } f4D_b; }; } T_fn_80369160_state;
+#else
 typedef struct T_fn_80369160_state { u8 p0[0x4C]; s8 f4C; union { u8 f4D; struct { u8 upper:5; u8 mode:3; } f4D_b; }; } T_fn_80369160_state;
+#endif
 #define T_fn_8036888C_info_MEMBERS \
     u8 p0[0xC]; \
     u32 fC; \

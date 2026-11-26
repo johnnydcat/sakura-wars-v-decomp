@@ -2221,7 +2221,11 @@ void *ScrProcess_GetCurrentHandle(ScrProcess *arg0) {
 
 void ScrProcess_Save(ScrProcess *arg0, IzHslElement *arg1) {
 typedef struct { void *str; s32 value; s32 flags; } Val;
+#ifdef TARGET_PC
+typedef struct { s32 pad; u32 lo:16; u32 hi:16; } Hdr; /* PC: bitfields reversed (mwcc allocates from the MSB) */
+#else
 typedef struct { s32 pad; u32 hi:16; u32 lo:16; } Hdr;
+#endif
 void *IzHslElement_AddChild(void *);
 void IzHslElement_SetAttr(void *, s32, void *);
 void ScrValue_SaveHsl(void *, void *, const char *);

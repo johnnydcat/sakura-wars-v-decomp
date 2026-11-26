@@ -158,7 +158,12 @@ struct T_fn_80142AF8_row { T_fn_80142AF8_row_MEMBERS };
     u8 f10[0x10]; \
     f32 f20;
 struct T_fn_80142D94_arg2 { T_fn_80142D94_arg2_MEMBERS };
+#ifdef TARGET_PC
+/* PC: bitfields reversed (mwcc allocates from the MSB): visited is 0x00040000 of f4 */
+typedef struct T_fn_8014342C_cell { u8 p0[0x4]; union { volatile s32 f4; struct { u32 lowFlags:18; u32 visited:1; u32 highFlags:13; } bits; }; } T_fn_8014342C_cell;
+#else
 typedef struct T_fn_8014342C_cell { u8 p0[0x4]; union { volatile s32 f4; struct { u32 highFlags:13; u32 visited:1; u32 lowFlags:18; } bits; }; } T_fn_8014342C_cell;
+#endif
 #define T_fn_80143794_obj_MEMBERS \
     u8 p0[0x45C]; \
     s32 f45C;
