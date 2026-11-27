@@ -157,8 +157,18 @@ CRI's ADX / stream / file layers) carries its real function, data and file names
 decompilations and from other games' debug symbols. Game code keeps generated names (`fn_<address>`,
 `lbl_<address>`, struct fields `f<offset>`); names don't affect the build.
 
+## PC port (branch `pc-port`)
+
+The branch `pc-port` is this decompilation plus the source changes that a native PC port (a separate
+repository, which compiles the game code from here) needs. Every one of them is guarded by `TARGET_PC`,
+which the CodeWarrior build never defines, so the branch still builds a `main.dol` identical to the retail
+one (SHA-1 `bcac2ab28662d7cb7460a520d5e90cf8e5d4aa60`); `ninja` checks that as on `main`. The convention,
+the helper macros (`SWV_FOURCC`, `SWV_SWAP32`, `SWV_U64_LO`, ...) and where the port expects this
+checkout are described in [docs/pc_port.md](docs/pc_port.md).
+
 ## Documentation
 
 See [docs/](docs/) for the dtk-template background: [getting started](docs/getting_started.md),
 [splits](docs/splits.md), [symbols](docs/symbols.md), [.comment section](docs/comment_section.md),
 [common BSS](docs/common_bss.md).
+The PC port branch: [docs/pc_port.md](docs/pc_port.md).
