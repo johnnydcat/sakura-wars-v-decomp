@@ -715,7 +715,11 @@ void fn_801490C0(SlgArmsAreaCorDiagram *arg0, s32 arg1) {
     target->f128 |= 0x4000;
     SlgArmsSprite_RemoveChildSprite(obj, target);
     sp8 = result;
+#ifdef TARGET_PC
+    result = (s32)__builtin_bswap32((u32)sp8); /* PC: a computed index, not file data: it goes to the tag's top byte ("GEAA" + n) as on the Wii */
+#else
     result = __lwbrx(&sp8,0);
+#endif
     SlgArmsSprite_AttachSpriteToBone(obj, target, ResolveNode48220(obj, e->w[2] + result));
 }
 

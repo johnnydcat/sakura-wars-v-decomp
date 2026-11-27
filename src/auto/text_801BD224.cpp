@@ -620,7 +620,9 @@ void fn_801BD908(SlgUnit *arg0, s32 arg1) {
         owner = arg0->f8C;
         ent = (struct V4 *)owner->f4EC[i];
 #ifdef TARGET_PC
-        ((void (*)(void *, const struct V4 *, s32))IzVec_Add)(&ret, &lbl_803C3628[owner->fB4C - 1][i], arg1); /* PC: explicit out pointer (i386 sret ABI differs) */
+        /* PC: explicit out pointer (i386 sret ABI differs). The cast's last parameter must not be s32: the IR type
+           would equal the declaration's above and the call would inherit its sret (callee-pop) attribute. */
+        ((void (*)(void *, const void *, const void *))IzVec_Add)(&ret, &lbl_803C3628[owner->fB4C - 1][i], (const void *)arg1);
 #else
         ret = ((struct V4Words (*)(const struct V4 *, s32))IzVec_Add)(&lbl_803C3628[owner->fB4C - 1][i], arg1);
 #endif

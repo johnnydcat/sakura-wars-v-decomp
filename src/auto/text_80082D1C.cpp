@@ -473,7 +473,7 @@ s32 MrsClickLayer_GetMapId(s32 arg0, s32 arg1, T80083914_arg2 *arg2) {
     u8 c;
     u8 cnt;
 
-    if (arg2 == NULL || arg2->f0 != 0x4D434349U) {
+    if (arg2 == NULL || arg2->f0 != SWV_FOURCC(0x4D434349U)) { /* PC: "MCCI" chunk magic, bytes in file order */
         return 0xFF;
     }
     v = arg2->f8;

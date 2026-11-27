@@ -1655,7 +1655,11 @@ HyPrim_End();
 
 
 static inline u32 swap32(u32 value) {
+#ifdef TARGET_PC
+    return SWV_FOURCC(value); /* PC: only called with tag constants: a real byte swap of the value */
+#else
     return __lwbrx(&value, 0);
+#endif
 }
 
 extern const Vec3Words lbl_803C9750;
