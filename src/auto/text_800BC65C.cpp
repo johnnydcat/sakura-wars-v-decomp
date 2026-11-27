@@ -644,9 +644,63 @@ void GnuMovie_Phase2Pre(GnuMovie *arg0) {
     }
 }
 
+#ifdef TARGET_PC
+/* PC: movie subtitles, the equivalent of the fan undub's main.dol patch (sakura-wars-v-wii-undub, dolpatch.py).
+ * The Wii program keeps the PS2 movie-subtitle runner (GnuMovie_Phase2Pre picks the line by movie frame from
+ * firstread.bin's GSTR chunk and fills the text buffer f108, flag 0x2000 = a line is showing), but this draw
+ * slot is empty and the retail text table has no text. The undub brings the PS2 Japanese-voice disc's English
+ * subtitle text and repoints this vtable slot to a routine it adds to the dol, which is the body below (the same
+ * as LdPhotoViewer_Phase3Pre, with this object's flag and text buffer).
+ * Enabled by the data: only when the movie text table has text (GnuMovie_SetHsl), so retail data draws nothing,
+ * as on the Wii. */
+static s32 sGnuMovieHasSubtitleText = 0;
+
+static s32 GnuMovie_PcTextTableHasText(u32 *gtpa) {
+    u32 *body;
+    u32 *entry;
+    u32 count;
+    u32 i;
+    s32 relocated;
+
+    if (gtpa == NULL || gtpa[0] != SWV_FOURCC(0x47545041)) {
+        return 0;
+    }
+    relocated = (*(u16 *)((u8 *)gtpa + 0xC) & 0x100) != 0; /* GnuGtpa_Init has turned the offsets into pointers */
+    body = (u32 *)((u8 *)gtpa + gtpa[2]);
+    count = body[0];
+    if (count > 0x10000) {
+        return 0;
+    }
+    for (i = 0; i < count; i++) {
+        entry = relocated ? (u32 *)body[1 + i] : (u32 *)((u8 *)body + body[1 + i]);
+        if (*(s8 *)&entry[entry[0] + 1] != 0) { /* the string follows the entry's parameter words */
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void GnuMovie_Phase3Pre(GnuMovie *arg0) {
+    M2C_UNK GnuEnvChange_ctor(void *, s32, s32, s32, s32);
+    M2C_UNK GnuEnvChange_dtor(void *, s32);
+    M2C_UNK GnuTextBuf_Draw(void *);
+    M2C_UNK HyEnv_GetMatrix(void *);
+    M2C_UNK IzMtx_Identity(void *);
+    extern void *gHyCurrentEnv;
+    u8 sp8[0x20];
+
+    if (sGnuMovieHasSubtitleText && (arg0->f4 & 0x2000) && arg0->f108 != NULL) {
+        GnuEnvChange_ctor(sp8, 3, 0x64, 1, 1);
+        IzMtx_Identity((void *)HyEnv_GetMatrix(gHyCurrentEnv));
+        GnuTextBuf_Draw(arg0->f108);
+        GnuEnvChange_dtor(sp8, -1);
+    }
+}
+#else
 void GnuMovie_Phase3Pre(void) {
 
 }
+#endif
 
 s32 GnuMovie_FindFrameIndex(GnuMovie *arg0,s32 arg1,u32 arg2,s32 arg3) {
  s32 IzHslNode_GetKind(void *);
@@ -699,6 +753,14 @@ s32 GnuMovie_SetHsl(s32 *arg0, s32 arg1) {
     IzHsl_Setup(&sp8, gGnuMovieHsl);
 #endif
     gGnuMovieGtpa = arg1;
+#ifdef TARGET_PC
+    sGnuMovieHasSubtitleText = GnuMovie_PcTextTableHasText((u32 *)arg1);
+    if (sGnuMovieHasSubtitleText) {
+        M2C_UNK GnkPrintf(const char *, ...);
+
+        GnkPrintf("[GnuMovie] the movie text table has subtitle text: movie subtitles are drawn\n");
+    }
+#endif
     return 1;
 }
 
