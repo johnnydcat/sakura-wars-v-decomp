@@ -813,7 +813,11 @@ s32 ScrFlag_Save(ScrFlag *arg0, const s32 *arg1, T_ScrFlag_Save_arg2 *arg2, u32 
     u32 size, t, u, a, b;
 
     if (arg3 >= 0x10) {
+#ifdef TARGET_PC
+        arg2->f0 = SWV_FOURCC(0x53504552); /* PC: the chunk tag "SPER" as bytes; GnuChunk_Find compares bytes */
+#else
         arg2->f0 = 0x53504552;
+#endif
         u = arg2->f8 = SWV_FOURCC(0x10000000);
         arg2->fE = 0;
         arg2->fC = 0;
@@ -2106,7 +2110,18 @@ void *ScrProcess_ctor2(ScrProcess *arg0,ScriptValue *arg1){
  t50.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s1F0);arg0->f14=t50.words[1];
  t48.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s1FA);arg0->f1C=t48.words[1];
  t40.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s205);arg0->f38=t40.words[1];
+#ifdef TARGET_PC
+ /* PC: "status" is the low half of the process flags (0x1000 started, 0x2000 stop requested, 0x4000 delete when
+    finished). PC builds before the ScrProcess_Save bitfield fix wrote the HIGH half instead (0x2000 = the
+    task's "active" bit, never 0x1000): read back as low flags that is a thread that was never started with a
+    stop request pending, and ScrProcess_Run never runs it. A started thread always has 0x1000, so 0x2000
+    without 0x1000 marks such a save; the lost flags of a saved (= running) thread are 0x1000 | 0x4000. */
+ {u32 st=(u16)(t38.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s20C),t38.words[1]);
+  if((st&0x2000)&&!(st&0x1000))st=0x5000;
+  arg0->f4|=st;}
+#else
  t38.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s20C);arg0->f4|=(u16)t38.words[1];
+#endif
  firstCount=ScrFlag_GetCount(ScrFlag_Get(),6);
  arg0->f3C=PC_CAST(struct Variant *) __construct_new_array(GnkNewArray(firstCount*20+16),(s32)Variant_ctor,(s32)Variant_dtor,20,firstCount);
  arg0->f18=0;arg0->f44=0;arg0->f34=0;arg0->f40=0;

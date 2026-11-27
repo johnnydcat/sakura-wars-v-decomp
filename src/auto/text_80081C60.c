@@ -146,11 +146,25 @@ void MrsSmooth_Phase3Pre(MrsSmooth *arg0) {
     }
     GnkEnvSelect(MrsGetUnit(0x105)->f3D0);
     temp_f1 = arg0->f94;
+#ifdef TARGET_PC
+    /* PC: HyEnv_Clear copies 0x10 bytes (four floats) from its argument; the two locals are adjacent only in the
+       PPC frame (sp+8 .. sp+0x18 = {f94, 1, f94, 1}). One object here (ASan: stack-buffer-overflow, battle 2008). */
+    {
+        f32 clear_pc[4];
+        clear_pc[0] = temp_f1;
+        clear_pc[1] = 1.0f;
+        clear_pc[2] = temp_f1;
+        clear_pc[3] = 1.0f;
+        (void)sp10; (void)sp8;
+        HyEnv_Clear(gHyCurrentEnv, clear_pc);
+    }
+#else
     sp10.x = temp_f1;
     sp8.x = sp10.x;
     sp10.y = 1.0f;
     sp8.y = sp10.y;
     HyEnv_Clear(gHyCurrentEnv, &sp8);
+#endif
 }
 
 void MrsSmooth_SaveHsl(MrsSmooth *arg0, void *arg1, s8 *arg2) {

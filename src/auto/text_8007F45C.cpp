@@ -529,7 +529,13 @@ void MrsScene_loadhsl(MrsScene *arg0) {
  t8.v=IzHslNode_GetChildNamed(&src,lbl_8056F1AC,0);y=t8;
  while(IzHslNode_GetKind(&y)!=0xc0) {
  node=(T8007F658_found *)(MrsScene_FindPlane(arg0,MrsScene_CreatePlane(arg0,0,0,0)));
+#ifdef TARGET_PC
+ /* PC: the HSL node is two pointers in memory order {node, string table}; the u64 view's ">> 32" is the first
+    word only on a big-endian host (the plane got {string table, node}: "[HSL] Not Data", then a crash, on Continue) */
+ copy2.i.hi=y.i.hi;copy2.i.lo=y.i.lo;{s32 *word=&node->f88;*word=copy2.i.hi;node->f8C=copy2.i.lo;handle=word;}
+#else
  copy2.i.hi=y.i.hi;copy2.i.lo=y.i.lo;{s32 *word=&node->f88;*word=copy2.v>>32;node->f8C=(u32)copy2.v;handle=word;}
+#endif
  MrsUnit_PostCommandWait1(arg0,node,3,(s32*)&handle);
  t9.v=IzHslNode_GetNextNamed(&y,lbl_8056F1AC);y=t9;
  }

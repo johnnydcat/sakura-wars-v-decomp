@@ -354,7 +354,12 @@ case 2:
 if(camera->f4&0x80000000)break;}
 {S80213CA4 *data=arg0->f94;
 T_AdvSuspend_CmdMemSave_chunk *base=(T_AdvSuspend_CmdMemSave_chunk *)(swapSaveWord(data->f8)+(u8 *)data);
-p=GnuChunk_Find(base->f10,0x53504552,0);}
+p=GnuChunk_Find(base->f10,0x53504552,0);
+#ifdef TARGET_PC
+/* PC: suspend data written by PC builds before the ScrFlag_Save tag fix carries the tag byte-reversed ("REPS") */
+if(!p)p=GnuChunk_Find(base->f10,0x52455053,0);
+#endif
+}
 if(!ScrFlag_LoadSuspend(ScrFlag_Get(),p))goto failed;
 {S80213CA4 *data=arg0->f94;
 chunk=((T_AdvSuspend_CmdMemSave_chunk *)(swapSaveWord(data->f8)+(u8 *)data))->f10;}
@@ -592,6 +597,12 @@ s32 fn_802141F4(const S80213CA4 *arg0) {
     {
         T_AdvSuspend_CmdMemSave_chunk *chunk = (T_AdvSuspend_CmdMemSave_chunk *)((u8 *)arg0 + (lo | hi));
         temp_r31 = GnuChunk_Find(chunk->f10, 0x53504552, 0);
+#ifdef TARGET_PC
+        /* PC: suspend data written by PC builds before the ScrFlag_Save tag fix carries the tag byte-reversed
+           ("REPS"): the lookup failed and the check below read through NULL at every boot with such a save */
+        if (temp_r31 == NULL) temp_r31 = GnuChunk_Find(chunk->f10, 0x52455053, 0);
+        if (temp_r31 == NULL) return 0;
+#endif
     }
     return ScrFlag_CheckSaveData(ScrFlag_Get(), temp_r31) != 0;
 }
