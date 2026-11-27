@@ -679,7 +679,15 @@ case -1:
  if(entry) { if(entry->f8==0) value=0; else value=entry->f0; } else value=0;
  }
  if(value) {
+#ifdef TARGET_PC
+ /* PC: gSlgUnitStateDestroy is the single "current DESTROY state" pointer and is cleared by whichever DESTROY
+    state ends first. With several units in DESTROY at once this callback then read through NULL (SIGSEGV).
+    Seen only with kills queued for many units in one frame from a debugger (dev "kill all" hook); the game's own
+    damage review destroys one unit at a time. What the Wii does in that case was not established. */
+ if(gSlgUnitStateDestroy && (gSlgUnitStateDestroy->f4&2)) {
+#else
  if(gSlgUnitStateDestroy->f4&2) {
+#endif
  fn_801A5D48(obj,gSlgUnitStateDestroy->f6C,fn_801C113C(obj),1,6);
  GnkBufferHeapFree(gSlgUnitStateDestroy->f6C);
  gSlgUnitStateDestroy->f6C=0;
