@@ -438,6 +438,13 @@ void GnkHbm_Calc(S80017D64 *arg0) {
     if (((s32) arg0->f2F68 == 0) && (WdcIsActive() == 0) && (gGnkPads[0]->f50_w[SWV_W64HI] & 0x100)) {
         var_r30 = 1;
     }
+#ifdef TARGET_PC
+    /* PC port: there is no HOME Button Menu, and the port takes the HOME button for its own settings screen
+       (src/main/pc_options.cpp reads the button itself). The game therefore never acts on it: neither the menu
+       (allowed case) nor the "HOME not available" icon (forbidden case: saving, movies, ...) is started. The
+       state the game keeps about allowed / forbidden is left alone; nothing else reads it. */
+    var_r30 = 0;
+#endif
     var_r3 = 0;
     if (((s32) arg0->f2F64 != 0) && ((s32) arg0->f2F8C == 0)) {
         var_r3 = 1;
@@ -446,17 +453,6 @@ void GnkHbm_Calc(S80017D64 *arg0) {
         temp_r0 = arg0->f2F6C;
         switch (temp_r0) {                          /* switch 1; irregular */
         case 0:                                     /* switch 1 */
-#ifdef TARGET_PC
-            if (var_r30 != 0) {
-                /* PC port: there is no HOME Button Menu. Where the Wii would open it (HOME pressed on pad 0, the menu
-                   allowed and not prohibited), the port opens its settings screen instead and the game does none of
-                   the menu's preparation (pausing and muting sound, pointer on). The prohibited case below, with
-                   its icon, is unchanged. (port: src/main/pc_options.cpp) */
-                extern void swv_pc_home_button(void);
-                swv_pc_home_button();
-                break;
-            }
-#endif
             if (var_r30 != 0) {
                 if (GnuVibIsPlaying() != 0) {
                     GnuVibStop();
