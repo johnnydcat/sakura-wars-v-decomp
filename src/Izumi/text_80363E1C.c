@@ -2,6 +2,11 @@
 #include "common.h"
 #include "cls/HyBase.h"
 #include "cls/HyTexUnit.h"
+#ifdef TARGET_PC
+/* PORT platform/gfx: the texel buffers of the font (ASCII atlas, glyph cache), so that their alpha edges can be
+   drawn sharp above 640x480 (port setting "Text edges"); bytes 0 = the buffer is freed */
+void swv_gfx_glyph_texture(const void *data, u32 bytes);
+#endif
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80439330_f3C Obj80439330_f3C;
@@ -369,8 +374,13 @@ arg0->f10=((u8 *)HyFont_vtbl);
 if(q) { q->slot3(); arg0->fE40=0; }
 q=(Slot3Obj *)arg0->fE44; if(q) { q->slot3(); arg0->fE44=0; }
 q=(Slot3Obj *)arg0->fE48; if(q) { q->slot3(); arg0->fE48=0; }
+#ifdef TARGET_PC
+if(arg0->fE38) { swv_gfx_glyph_texture(arg0->fE38,0); IzFree(arg0->fE38,0); arg0->fE38=0; }
+if(arg0->fE3C) { swv_gfx_glyph_texture(arg0->fE3C,0); IzFree(arg0->fE3C,0); arg0->fE3C=0; }
+#else
 if(arg0->fE38) { IzFree(arg0->fE38,0); arg0->fE38=0; }
 if(arg0->fE3C) { IzFree(arg0->fE3C,0); arg0->fE3C=0; }
+#endif
 if(arg0->fDB4) { IzFree(arg0->fDB4,0); arg0->fDB4=0; }
 if(arg0->fDB8) { IzFree(arg0->fDB8,0); arg0->fDB8=0; }
 if(arg0->fDBC) { IzFree(arg0->fDBC,0); arg0->fDBC=0; }
@@ -450,6 +460,9 @@ self->scaleY=1.0f/height;
 self->pixels=(u8*)IzMalloc(bytes,0);
 if(!self->pixels)return 0;
 IzMemSet(self->pixels,0,self->atlasWidth*self->atlasHeight/2);
+#ifdef TARGET_PC
+swv_gfx_glyph_texture(self->pixels, (u32)(self->atlasWidth*self->atlasHeight/2));
+#endif
 src=self->data+32;
 if(!HyFont_IsProportional(arg0)) {
 for(i=0;i<count;i++){
@@ -471,7 +484,11 @@ src=(u8*)HyFont_NextGlyphData((void*)arg0,(s32)src,self->mode,self->width,self->
 obj=(FontAtlas643B4_texture *)GnkNew(64);
 if(obj)obj=(FontAtlas643B4_texture *)(HyTexSurface_ctor2(obj,self->atlasWidth,self->atlasHeight,0x2800,(s32)self->pixels,0,0));
 self->texture=obj;
+#ifdef TARGET_PC
+if(!obj){swv_gfx_glyph_texture(self->pixels,0);IzFree(self->pixels,0);return 0;}
+#else
 if(!obj){IzFree(self->pixels,0);return 0;}
+#endif
 HyFont_CreatePalette(arg0);
 HyTexUnit_SetPalette(self->texture->f3C,self->material);
 self->active=1;return 1;
@@ -498,6 +515,9 @@ extern "C" s32 HyFont_CreateCacheTexture(HyFont *arg0) {
         return 0;
     }
     IzMemSet(buf, 0, arg0->fDE6 * arg0->fDE6 / 2);
+#ifdef TARGET_PC
+    swv_gfx_glyph_texture(buf, (u32)(arg0->fDE6 * arg0->fDE6 / 2));
+#endif
     obj = (Slot3Obj *)arg0->fE44_2;
     if (obj != NULL) {
         obj->slot3();

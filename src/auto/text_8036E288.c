@@ -397,6 +397,16 @@ s32 HyPrim_AddTexVerts(s32 arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
+#ifdef TARGET_PC
+/* PC: see HyPrimList_AddTextEdge_PC */
+s32 HyPrim_AddTextEdge_PC(s32 outline) {
+    s32 HyPrimList_AddTextEdge_PC(s32, s32);
+    extern S8039289C *gHyPrimCurrent;
+
+    return HyPrimList_AddTextEdge_PC((s32)gHyPrimCurrent, outline);
+}
+#endif
+
 s32 HyPrim_AddColorVerts(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK HyPrimList_AddColorVerts(s32, s32, s32, s32, s32);
     extern S8039289C *gHyPrimCurrent;

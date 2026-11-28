@@ -761,6 +761,47 @@ if(i>0) return sum-arg0->f18[(u32)(i-1)].f4;
 return sum;
 }
 
+#ifdef TARGET_PC
+/* PORT platform/gfx, text edges (sharp text above 640x480): GnuTextBuf_DrawText notes for every quad it puts out
+   whether it is a copy of an outline style (two or more copies round the glyph; a single shadow copy is not), in
+   the order of the vertex buffer. GnuText_AddQuads_PC hands the quads to HyPrim as the game does, but in runs of
+   one kind, each run after a list node that tells the GX bridge (HyPrim_AddTextEdge_PC): the bridge puts the
+   alpha edge of outline copies lower, so that they join. Vertices and draw order are unchanged; nothing of this
+   happens while the bridge does not treat text (640x480, or the setting off). */
+int swv_gfx_text_edges_active(void);
+static u8 sGnuTextQuadOutline_PC[0x1000];
+static s32 sGnuTextQuadCount_PC;
+static void GnuText_ClassPut_PC(s32 outline) {
+    if (sGnuTextQuadCount_PC < (s32)sizeof(sGnuTextQuadOutline_PC)) {
+        sGnuTextQuadOutline_PC[sGnuTextQuadCount_PC] = (u8)outline;
+    }
+    sGnuTextQuadCount_PC++;
+}
+static void GnuText_AddQuads_PC(s32 buf, s32 verts, s32 mtx) {
+    M2C_UNK HyPrim_AddTexVerts(s32, s32, s32);
+    s32 HyPrim_AddTexVertsMtx(s32, s32, s32, s32);
+    s32 HyPrim_AddTextEdge_PC(s32);
+    s32 nq = verts / 4, q, e, any = 0;
+
+    if (swv_gfx_text_edges_active() && nq == sGnuTextQuadCount_PC && nq <= (s32)sizeof(sGnuTextQuadOutline_PC)) {
+        for (q = 0; q < nq; q++) any |= sGnuTextQuadOutline_PC[q];
+    }
+    if (!any) {
+        if (mtx != 0) HyPrim_AddTexVertsMtx(buf, verts, 4, mtx);
+        else HyPrim_AddTexVerts(buf, verts, 4);
+        return;
+    }
+    for (q = 0; q < nq; q = e) {
+        for (e = q + 1; e < nq && sGnuTextQuadOutline_PC[e] == sGnuTextQuadOutline_PC[q]; e++) {
+        }
+        HyPrim_AddTextEdge_PC(sGnuTextQuadOutline_PC[q]);
+        if (mtx != 0) HyPrim_AddTexVertsMtx(buf + q * 4 * 0x18, (e - q) * 4, 4, mtx);
+        else HyPrim_AddTexVerts(buf + q * 4 * 0x18, (e - q) * 4, 4);
+    }
+    HyPrim_AddTextEdge_PC(0);
+}
+#endif
+
 M2C_UNK GnuTextBuf_Draw(GnuTextBuf *arg0) {
     s32 GnkNewArray(s32);
     M2C_UNK GnkDeleteArray(s32);
@@ -797,16 +838,30 @@ M2C_UNK GnuTextBuf_Draw(GnuTextBuf *arg0) {
     sp8 = 0;
     HyPrim_Begin();
     HyPrim_BeginPacket(3, 1);
+#ifdef TARGET_PC
+    sGnuTextQuadCount_PC = 0;
+#endif
     temp_r3 = GnuTextBuf_DrawText(arg0, 0, var_r30, var_r31, &sp8);
     if (temp_r3 > 0 && sp8 != 0) {
         HyPrim_SetTexture(sp8);
+#ifdef TARGET_PC
+        GnuText_AddQuads_PC(var_r30, temp_r3, 0);
+#else
         HyPrim_AddTexVerts(var_r30, temp_r3, 4);
+#endif
     }
     sp8 = 0;
+#ifdef TARGET_PC
+    sGnuTextQuadCount_PC = 0;
+#endif
     var_r31 = GnuTextBuf_DrawText(arg0, 1, var_r30, var_r31, &sp8);
     if (var_r31 > 0 && sp8 != 0) {
         HyPrim_SetTexture(sp8);
+#ifdef TARGET_PC
+        GnuText_AddQuads_PC(var_r30, var_r31, 0);
+#else
         HyPrim_AddTexVerts(var_r30, var_r31, 4);
+#endif
     }
     HyPrim_End();
     if (var_r29 != 0) {
@@ -970,6 +1025,9 @@ s32 GnuTextBuf_DrawText(GnuTextBuf *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg
                                             sp8[0], sp8[1], sp8[2], sp8[3]) != 0) {
                                         arg2 = (s32) ((GlyphQuad800BA7E8 *) arg2 + 1);
                                         count += 4;
+#ifdef TARGET_PC
+                                        GnuText_ClassPut_PC(tbl[0] >= 3); /* the glyph and two copies or more */
+#endif
                                     }
                                 }
                             }
@@ -994,6 +1052,9 @@ s32 GnuTextBuf_DrawText(GnuTextBuf *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg
                             sp8[0], sp8[1], sp8[2], sp8[3]) != 0) {
                         arg2 = (s32) ((GlyphQuad800BA7E8 *) arg2 + 1);
                         count += 4;
+#ifdef TARGET_PC
+                        GnuText_ClassPut_PC(0);
+#endif
                     }
                 }
             }
@@ -1792,6 +1853,9 @@ void GnuTextParts_Draw(void *arg0) {
         p = buf;
         left = count;
         node = ((void*)self->f110);
+#ifdef TARGET_PC
+        sGnuTextQuadCount_PC = 0;
+#endif
         while ((s32) node != 0) {
             n = GnuTextBuf_DrawText(node, (u16) i, (s32) p, left, &sp8);
             node = node->f64;
@@ -1816,13 +1880,17 @@ void GnuTextParts_Draw(void *arg0) {
             HyPrim_SetBlendMode(self->f98);
 #ifdef TARGET_PC
             if (GnuParts_IsBatching() != 0) {
+                GnuText_AddQuads_PC((s32) buf, used, (s32)&self->f14);
+            } else {
+                GnuText_AddQuads_PC((s32) buf, used, 0);
+            }
 #else
             if (GnuParts_IsBatching(self) != 0) {
-#endif
                 HyPrim_AddTexVertsMtx((s32) buf, used, 4, (s32)&self->f14);
             } else {
                 HyPrim_AddTexVerts((s32) buf, used, 4);
             }
+#endif
         }
     }
     if (alloced != 0) {

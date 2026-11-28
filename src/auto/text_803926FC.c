@@ -399,6 +399,9 @@ void HyPrimList_Draw(S8039290C *arg0, void *arg1) {
     void IzTex_SelectTile(S80392D14 *, void **, s32);
     void IzTex_RestoreTile(S80392D14 *, void **);
     s32 IzTex_Split4x4(Tex80392E38 *);
+#ifdef TARGET_PC
+    void swv_gfx_text_outline(int); /* PORT platform/gfx: text edges */
+#endif
     extern SWV_DATA_CONST s32 lbl_8056FB94;
     extern s32 lbl_80570B74;
     
@@ -514,6 +517,9 @@ void HyPrimList_Draw(S8039290C *arg0, void *arg1) {
                 active = 1;
                 break;
 #ifdef TARGET_PC
+            case 0x59: /* PC (HyPrimList_AddTextEdge_PC): the text quads that follow are outline copies, or not */
+                swv_gfx_text_outline(node->f8);
+                break;
             case 0x58: { /* PC (HyPrimList_AddStitchTile_PC): like case 8, with a stitched copy of the tile as the image */
                 T_fn_80392D14_p *img;
                 s32 data;
@@ -615,6 +621,18 @@ s32 HyPrimList_AddStitchTile_PC(s32 arg0, const u8 *image, s32 w, s32 h) {
     p = HyPrimList_NewCmd(0x58);
     p->fC = (s32) image;
     p->f8 = (w << 16) | h;
+    HyPrimList_Append((void *)arg0, p);
+    return 1;
+}
+
+/* PC: a node that tells the port's GX bridge whether the text quads after it are copies of an outline style
+   (1) or not (0) (PORT platform/gfx: text edges; made by GnuText_AddQuads_PC). Draws nothing. */
+s32 HyPrimList_AddTextEdge_PC(s32 arg0, s32 outline) {
+    void *HyPrimList_NewCmd(s32);
+    S80392C3C_f4 *p;
+
+    p = HyPrimList_NewCmd(0x59);
+    p->f8 = outline;
     HyPrimList_Append((void *)arg0, p);
     return 1;
 }
