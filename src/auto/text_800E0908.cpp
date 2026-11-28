@@ -158,6 +158,9 @@ typedef struct V_SysStrap_Phase2Pre_input {
     u8 p0[0x54];
     u32 f54;
 } V_SysStrap_Phase2Pre_input;
+#ifdef TARGET_PC
+extern "C" int swv_pc_skip_strap_screen(void);
+#endif
 void SysStrap_Phase2Pre(SysStrap *arg0) {
     void *GnkNew(s32);
 #ifdef TARGET_PC
@@ -263,6 +266,11 @@ void SysStrap_Phase2Pre(SysStrap *arg0) {
         break;
     case 10:
         if ((arg0->f4 & 0x10000000) == 0) break;
+#ifdef TARGET_PC
+        /* PC: the Wii Remote wrist-strap screen is not shown (port deviation; SWV_STRAP_SCREEN=1 shows it).
+           The pictures are loaded as before; the task goes straight to its end state without drawing. */
+        if (swv_pc_skip_strap_screen()) { arg0->f68 = 0; arg0->f34 = 0xE; break; }
+#endif
         arg0->f34 = 0xB;
         arg0->f60 = 1;
         arg0->f40 = 30.0f / arg0->f44;
