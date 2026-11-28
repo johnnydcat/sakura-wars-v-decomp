@@ -1589,6 +1589,36 @@ check:
     return 0;
 }
 #pragma global_optimizer reset
+#ifdef TARGET_PC
+int swv_input_map_walk_free(void); /* PORT platform/gfx (swv/gfx.h): the setting, 1 = free */
+s32 IzPadClient_MapAxis(void *arg0, s32 arg1);
+/* One axis of the pad client (cls/IzPadClient.h, Obj80439668_axis, 0x28 bytes from +0x70): center, dead zone,
+ * and the raw value before the dead zone that IzPadClient_Update keeps on PC (+0x24). */
+typedef struct AmvPadAxis_PC {
+    s16 center;
+    s16 deadZone;
+    u8 p4[0x20];
+    s16 rawPC;
+    u8 p26[0x2];
+} AmvPadAxis_PC;
+/* x = axis 1, y = axis 0 of pad client `pad` as IzPadClient_GetAxisRawF would give them (raw / 128), but with a
+ * round dead zone: zero while the vector's length is at most the axes' dead zone (48 of 128), else unchanged. */
+static void AmvPuppet_FreeStick_PC(void *pad, f32 *x, f32 *y) {
+    AmvPadAxis_PC *axes = (AmvPadAxis_PC *)((u8 *)pad + 0x70);
+    AmvPadAxis_PC *ax = &axes[IzPadClient_MapAxis(pad, 1)];
+    AmvPadAxis_PC *ay = &axes[IzPadClient_MapAxis(pad, 0)];
+    s32 rx = ax->rawPC - ax->center;
+    s32 ry = ay->rawPC - ay->center;
+    s32 dz = ay->deadZone;
+    if (rx * rx + ry * ry <= dz * dz) {
+        *x = 0.0f;
+        *y = 0.0f;
+        return;
+    }
+    *x = (f32) rx / 128.0f;
+    *y = (f32) ry / 128.0f;
+}
+#endif
 void AmvPuppet_UpdatePad(AmvPuppet *self) {
     M2C_UNK SysRequestAdvSE(M2C_UNK, M2C_UNK, M2C_UNK);
     s32 AmvConductor_RunModule(s32, M2C_UNK);
@@ -1621,8 +1651,24 @@ AmvPuppet *arg0=self;
     if (temp_r31->w.f4C & 2) {
         arg0->fB0 = (f32) lbl_80574494;
     }
+#ifdef TARGET_PC
+    if (swv_input_map_walk_free()) {
+        /* PC setting "Map walking: Free" (port docs/deviations, entry 12): the stick before the pad client's
+         * per-axis dead zone (48 of 128 on each axis, which snaps the walk to the axes), with one round dead
+         * zone of the same 48 instead. Angle and length are kept (no rescale), so walk / run (0.2 / 0.93)
+         * and the threshold along the axes are as before. */
+        f32 x, y;
+        AmvPuppet_FreeStick_PC(temp_r31, &x, &y);
+        arg0->fAC = (f32) (arg0->fAC + x);
+        arg0->fB0 = (f32) (arg0->fB0 + y);
+    } else {
+        arg0->fAC = (f32) (arg0->fAC + IzPadClient_GetAxisRawF(temp_r31, 1));
+        arg0->fB0 = (f32) (arg0->fB0 + IzPadClient_GetAxisRawF(temp_r31, 0));
+    }
+#else
     arg0->fAC = (f32) (arg0->fAC + IzPadClient_GetAxisRawF(temp_r31, 1));
     arg0->fB0 = (f32) (arg0->fB0 + IzPadClient_GetAxisRawF(temp_r31, 0));
+#endif
     if ((s32) arg0->f74 == 1) {
         if ((temp_r31->f50 & 0x100010) && (AmvConductor_RunModule(arg0->f34, -1) != 0)) {
             SysRequestAdvSE(0xF, 0, 0);

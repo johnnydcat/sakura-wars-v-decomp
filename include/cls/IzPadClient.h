@@ -13,7 +13,12 @@ typedef struct Obj80439668_axis {
     s16 value;
     f32 rawScaled;  /* IzPadAxis_CalcFloat: raw and value scaled by the axis's lbl_803DA678 entry */
     f32 valueScaled;
+#ifdef TARGET_PC
+    s16 rawPC;      /* PC: raw before IzPadAxis_ToButtons' dead zone (center when the axis is off); AmvPuppet_UpdatePad */
+    u8 p26[0x2];
+#else
     u8 p24[0x4];
+#endif
 } Obj80439668_axis;
 /* PadChan8037: one 0x118-byte channel record of the pad server (four of them from 0x18; IzPadClient.f14_s->f18[f20] is the client's) */
 typedef struct PadChan8037 {

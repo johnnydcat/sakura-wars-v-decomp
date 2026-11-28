@@ -234,11 +234,17 @@ axis=arg0->f70;mask=0;table=lbl_803DA678;
 for(i=0;i<8;i++,axis++,table+=12) {
 if(config->f30[i] && active) {
 arg0->f70[i].raw=obj->axis(i);
+#ifdef TARGET_PC
+arg0->f70[i].rawPC=arg0->f70[i].raw;
+#endif
 mask|=IzPadAxis_ToButtons(axis);
 } else {
 neutral=arg0->f70[i].center;
 arg0->f70[i].value=neutral;
 arg0->f70[i].raw=neutral;
+#ifdef TARGET_PC
+arg0->f70[i].rawPC=neutral;
+#endif
 }
 IzPadAxis_CalcFloat(axis,(s32)table);
 }
@@ -298,6 +304,9 @@ void IzPadAxis_Reset(Obj80439668_axis *arg0) {
     arg0->value = izero;
     arg0->rawScaled = zero;
     arg0->valueScaled = zero;
+#ifdef TARGET_PC
+    arg0->rawPC = izero;
+#endif
 }
 
 u64 IzPadAxis_ToButtons(Obj80439668_axis *arg0) {
