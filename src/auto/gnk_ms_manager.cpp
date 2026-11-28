@@ -1392,6 +1392,16 @@ s32 GnkMsManager_ctor(GnkMsManager *arg0, s32 arg1) {
  arg0->f0=0x4D534D47;
  for(i=0,off=0;i<2;i++,off+=sizeof(Obj803DFC78_Stream)) { ((GnkMsManager *)((u8*)arg0+off))->f450[0].f0=ADXT_Create(2,((GnkMsManager *)((u8*)arg0+off))->f450[0].f4,((GnkMsManager *)((u8*)arg0+off))->f450[0].f8); }
  arg0->f680[0].f0=ADXT_Create(2,arg0->f680[0].f4,arg0->f680[0].f8);
+#ifdef TARGET_PC
+ {
+  /* PC port: tell the CRI replacement which of these players are the game's voice players (f450[0..1]) and
+     which is its BGM player (f680), for the port's separate volume settings (1 = voice, 2 = music; port:
+     platform/cri/include/swv/cri.h). */
+  extern void swv_cri_adxt_set_category(void *, int);
+  for(i=0,off=0;i<2;i++,off+=sizeof(Obj803DFC78_Stream)) { swv_cri_adxt_set_category((void *)((GnkMsManager *)((u8*)arg0+off))->f450[0].f0,1); }
+  swv_cri_adxt_set_category((void *)arg0->f680[0].f0,2);
+ }
+#endif
  table=GnkMsSoundBankTable; out=GnkMsSoundBankCrcs;
  for(j=0;j<0x180;j++) { *out=GnkCalcStringCrc((char*)table->a); table++; out++; }
  arg0->f4=(arg0->f4|0x20000000)&0x7FFFFFFF;

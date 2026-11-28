@@ -409,6 +409,17 @@ void SysOption_State3(SysOption *arg0) {
                 return;
             }
         }
+#ifdef TARGET_PC
+        {
+            /* PC port: this screen's rows are pre-rendered art, so the port's own settings are a screen of their
+               own, reached from here (Minus, or a click on the label the port draws). Non-zero: it was asked
+               for; this screen then takes no input this frame. (port: src/main/pc_options.cpp) */
+            extern int swv_pc_options_screen(void);
+            if (swv_pc_options_screen() != 0) {
+                return;
+            }
+        }
+#endif
         Vfn_800CFB4C_1 *vVfn_800CFB4C_1 = (Vfn_800CFB4C_1 *)(arg0->f58);
         flags = SWV_U64_LO(vVfn_800CFB4C_1->f64); /* the low word of the pad client's u64 repeat mask */
         dir = 0;
