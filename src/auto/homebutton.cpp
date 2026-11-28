@@ -446,6 +446,17 @@ void GnkHbm_Calc(S80017D64 *arg0) {
         temp_r0 = arg0->f2F6C;
         switch (temp_r0) {                          /* switch 1; irregular */
         case 0:                                     /* switch 1 */
+#ifdef TARGET_PC
+            if (var_r30 != 0) {
+                /* PC port: there is no HOME Button Menu. Where the Wii would open it (HOME pressed on pad 0, the menu
+                   allowed and not prohibited), the port opens its settings screen instead and the game does none of
+                   the menu's preparation (pausing and muting sound, pointer on). The prohibited case below, with
+                   its icon, is unchanged. (port: src/main/pc_options.cpp) */
+                extern void swv_pc_home_button(void);
+                swv_pc_home_button();
+                break;
+            }
+#endif
             if (var_r30 != 0) {
                 if (GnuVibIsPlaying() != 0) {
                     GnuVibStop();
