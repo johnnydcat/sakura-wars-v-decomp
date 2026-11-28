@@ -513,6 +513,34 @@ void HyPrimList_Draw(S8039290C *arg0, void *arg1) {
                 HyPrimList_ApplyState((s32 *) node);
                 active = 1;
                 break;
+#ifdef TARGET_PC
+            case 0x58: { /* PC (HyPrimList_AddStitchTile_PC): like case 8, with a stitched copy of the tile as the image */
+                T_fn_80392D14_p *img;
+                s32 data;
+                u16 w, h;
+                if (active != 0) {
+                    last = current;
+                    active = 0;
+                }
+                if (last == 0) break;
+                if (node->fC == NULL) { /* back to the texture's own image */
+                    HyPrim_SetupTev((T_fn_803942C4_arg1_2 *)last);
+                    break;
+                }
+                img = *(T_fn_80392D14_p **) last;
+                data = img->f2C;
+                w = img->f4;
+                h = img->f6;
+                img->f2C = (s32) node->fC;
+                img->f4 = (u16) ((u32) node->f8 >> 16);
+                img->f6 = (u16) node->f8;
+                HyPrim_SetupTev((T_fn_803942C4_arg1_2 *)last);
+                img->f2C = data;
+                img->f4 = w;
+                img->f6 = h;
+                break;
+            }
+#endif
             }
             node = node->f4;
         }
@@ -575,6 +603,22 @@ s32 HyPrimList_AddTextureTile(s32 arg0, s32 arg1, s32 arg2) {
     HyPrimList_Append((void *)arg0, p);
     return 1;
 }
+
+#ifdef TARGET_PC
+/* PC: binds `image`, a w x h copy of a tile of the current texture that carries a border of the neighbouring
+   tiles' texels (PORT platform/gfx/src/stitch.cpp; made by DivCg_Draw), in place of HyPrimList_AddTextureTile.
+   image = NULL binds the texture's own image again. */
+s32 HyPrimList_AddStitchTile_PC(s32 arg0, const u8 *image, s32 w, s32 h) {
+    void *HyPrimList_NewCmd(s32);
+    S80392C3C_f4 *p;
+
+    p = HyPrimList_NewCmd(0x58);
+    p->fC = (s32) image;
+    p->f8 = (w << 16) | h;
+    HyPrimList_Append((void *)arg0, p);
+    return 1;
+}
+#endif
 
 void IzTex_SelectTile(S80392D14 *arg0, void **arg1, s32 arg2);
 void IzTex_SelectTile(S80392D14 *arg0, void **arg1, s32 arg2) {

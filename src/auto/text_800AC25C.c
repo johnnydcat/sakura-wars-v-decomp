@@ -163,7 +163,8 @@ typedef struct Vtx18_800AC6A4 { f32 x, y, z, u, v; u32 c; } Vtx18_800AC6A4;
    parts of the picture. At the Wii's resolution a cell's edge pixels are sampled (almost) at texel centres. When
    the picture is rendered larger, the linear filter reaches across the cell border into the neighbouring cell
    and draws a line along every cell edge. Pull the cell's texture coordinates in by just as much as the edge
-   pixel centre has moved outwards (nothing at 640x480). */
+   pixel centre has moved outwards (nothing at 640x480). Since the tile stitching below, this is what is left
+   for the strips that it does not take. */
 f32 swv_gfx_content_scale(void); /* PORT platform/gfx: render target width / 640 */
 static void DivCg_InsetCellUV_PC(Vtx18_800AC6A4 *v, s32 nprims, s32 nper, f32 texW, f32 texH, f32 mtxScale) {
     f32 s = swv_gfx_content_scale() * mtxScale;
@@ -191,6 +192,375 @@ static void DivCg_InsetCellUV_PC(Vtx18_800AC6A4 *v, s32 nprims, s32 nper, f32 te
             v[i].v += (v[i].v - t0 < t1 - v[i].v) ? dv : -dv;
         }
     }
+}
+#endif
+#ifdef TARGET_PC
+/* PC: tile stitching. A picture whose strips are all quads is drawn tile by tile (DivCg_DrawGrid): every
+   64-texel tile is bound as a texture of its own, clamped, with the linear filter. The filter cannot blend
+   across a tile border, so above the Wii's resolution the outer half texel of every tile is flat and the
+   picture shows the tile grid. On PC, when the picture is rendered larger than 640x480, each tile is replaced by
+   a copy with a one-texel border of its neighbours in the picture (PORT platform/gfx/src/stitch.cpp) and drawn
+   with texture coordinates that leave the border out: the same texels in the same places, but the filter sees
+   the neighbouring tile. Nothing changes at 640x480 (the copies are not used).
+   A picture with any other strip (an odd number of corners) is drawn strip by strip out of the whole pages,
+   where the neighbouring cell of the page is some other part of the picture. Its strips whose corners sit where
+   their texture coordinates say (rectangles, and the fans round a cell's centre with one more corner on an
+   edge) get the same copies, made from the rectangle of texels around the strip; any other strip keeps
+   DivCg_InsetCellUV_PC. */
+typedef struct swv_stitch_tile { const u8 *data; u16 sw, sx, sy, w, h; s32 group; f32 x0, y0, x1, y1; s32 backdrop; const u8 *opaque; const f32 *poly; s32 npoly; } swv_stitch_tile;
+int swv_gfx_stitch_enabled(void);
+void *swv_gfx_stitch_build(const swv_stitch_tile *tiles, int n);
+int swv_gfx_stitch_refresh(void *handle, const swv_stitch_tile *tiles, int n);
+const u8 *const *swv_gfx_stitch_images(void *handle);
+void swv_gfx_stitch_free(void *handle);
+unsigned swv_gfx_stitch_frame(void);
+s32 HyPrimList_AddStitchTile_PC(s32, const u8 *, s32, s32);
+struct S8039289C;
+extern struct S8039289C *gHyPrimCurrent; /* the prim list being filled */
+s32 DivCg_GetGridIndex(DivCg *obj, f32 arg0, f32 arg1, u16 w, u16 h);
+/* the image header and the palette record of a texture unit, as HyTev_SetupTexture reads them */
+typedef struct DivCgTexHdr_PC { u8 p0[4]; u16 w, h; u8 p8[0xC]; s32 fmt; u8 p18[8]; u8 bpp; u8 p21[0xB]; u8 *data; u8 p30[0x28]; s32 split; } DivCgTexHdr_PC;
+typedef struct DivCgClut_PC { u8 p0[0xC]; u8 *lut0; u8 *lut1; u8 mode; u8 p15; u16 count; } DivCgClut_PC;
+typedef struct DivCgStitch_PC { DivCg *owner; void *src; void *tex; s32 idx; void *handle; const u8 *const *images; u32 used, frame, sig; } DivCgStitch_PC;
+static DivCgStitch_PC sDivCgStitch_PC[192];
+static u32 sDivCgStitchClock_PC;
+static swv_stitch_tile sDivCgStitchTiles_PC[2048];
+static f32 sDivCgStitchPoly_PC[4096]; /* corners (x, y) of the tiles that are polygons */
+static s32 sDivCgStitchPolyUsed_PC;
+/* the stitched copies of the strip DivCg_DrawGrid is about to draw (row by row), and their tile size */
+static const u8 *const *sDivCgGridImages_PC;
+static s32 sDivCgGridW_PC, sDivCgGridH_PC;
+
+static s32 DivCg_StripCols_PC(const T_DivCg_Draw_strip *s) {
+    s32 n = s->f4 >= 4 ? (s32)(4.0f * (s->vtx[2].u - s->vtx[0].u)) : 0;
+    return n > 0 ? n : 0;
+}
+static s32 DivCg_StripRows_PC(const T_DivCg_Draw_strip *s) {
+    s32 n = s->f4 >= 4 ? (s32)(4.0f * (s->vtx[2].v - s->vtx[0].v)) : 0;
+    return n > 0 ? n : 0;
+}
+static T_DivCg_Draw_strip *DivCg_NextStrip_PC(T_DivCg_Draw_strip *s) {
+    return (T_DivCg_Draw_strip *)(&s->vtx[1] + (s->f4 - 1));
+}
+/* index of the strip's first tile in the picture's tile list */
+static s32 DivCg_StripTileBase_PC(T_DivCg_Draw_strip *first, T_DivCg_Draw_strip *strip) {
+    s32 n = 0;
+    while (first != strip) {
+        n += DivCg_StripCols_PC(first) * DivCg_StripRows_PC(first);
+        first = DivCg_NextStrip_PC(first);
+    }
+    return n;
+}
+/* The palette record a texture unit is drawn with (the choice HyTexUnit_InitTexObj makes): its own, or the one of
+   the palette object given to it (HyTexUnit_SetPalette). */
+static const DivCgClut_PC *DivCg_UnitClut_PC(const u8 *un) {
+    u32 flags = *(const u32 *)(un + 0x4), format = *(const u32 *)(un + 0x40);
+    const u8 *pal = *(const u8 *const *)(un + 0x64);
+    if ((format & 0xFF000000) == 0xF3000000) return (flags & 0x400) ? (const DivCgClut_PC *)(un + 0xC4) : NULL;
+    if ((flags & 0x800) && !(flags & 0x400) && *(const s32 *)(un + 0x78) <= 1 && pal != NULL) {
+        const u8 *palUnit = *(const u8 *const *)(pal + 0x3C);
+        return palUnit != NULL ? (const DivCgClut_PC *)(palUnit + 0x3C) : NULL;
+    }
+    return (flags & 0x400) ? (const DivCgClut_PC *)(un + 0xC4) : NULL;
+}
+/* a, b: texture units. Equal palette contents = the units' texels mean the same. */
+static s32 DivCg_SamePalette_PC(const u8 *a, const u8 *b) {
+    const DivCgClut_PC *ca = DivCg_UnitClut_PC(a), *cb = DivCg_UnitClut_PC(b);
+    s32 i, n;
+    if (ca == cb) return 1;
+    if (ca == NULL || cb == NULL) return 0;
+    if (ca->mode != cb->mode || ca->count != cb->count) return 0;
+    if (ca->lut0 == cb->lut0 && ca->lut1 == cb->lut1) return 1;
+    if (ca->lut0 == NULL || cb->lut0 == NULL) return 0;
+    n = ca->count * 2;
+    for (i = 0; i < n; i++) if (ca->lut0[i] != cb->lut0[i]) return 0;
+    if (ca->mode == 0x20) {
+        if (ca->lut1 == NULL || cb->lut1 == NULL) return 0;
+        for (i = 0; i < n; i++) if (ca->lut1[i] != cb->lut1[i]) return 0;
+    }
+    return 1;
+}
+static void DivCg_StitchDrop_PC(DivCg *obj) {
+    s32 i;
+    for (i = 0; i < (s32)(sizeof(sDivCgStitch_PC) / sizeof(sDivCgStitch_PC[0])); i++) {
+        DivCgStitch_PC *e = &sDivCgStitch_PC[i];
+        if (e->owner == obj) {
+            swv_gfx_stitch_free(e->handle);
+            e->owner = NULL;
+            e->handle = NULL;
+            e->images = NULL;
+        }
+    }
+}
+/* opaque[v] = texels of value v are opaque with this palette record (NULL: not known) */
+static const u8 *DivCg_OpaqueTable_PC(const DivCgClut_PC *c, u8 *table) {
+    s32 i;
+    if (c == NULL || c->count == 0 || c->count > 256) return NULL;
+    for (i = 0; i < 256; i++) table[i] = 0;
+    if (c->mode == 0x20) { /* two IA8 tables, alpha is the first byte of the second one's entries */
+        if (c->lut1 == NULL) return NULL;
+        for (i = 0; i < c->count; i++) table[i] = c->lut1[i * 2] >= 0xF0;
+    } else { /* RGB5A3: top bit = opaque */
+        if (c->lut0 == NULL) return NULL;
+        for (i = 0; i < c->count; i++) table[i] = (c->lut0[i * 2] & 0x80) != 0;
+    }
+    return table;
+}
+/* palette groups of the tile list being made: one texture unit per distinct palette, and its opacity table */
+static const u8 *sDivCgGroupUnit_PC[48];
+static u8 sDivCgGroupOpaque_PC[48][256];
+static const u8 *sDivCgGroupOpaquePtr_PC[48];
+static s32 sDivCgGroups_PC;
+static s32 DivCg_PaletteGroup_PC(const u8 *unit) {
+    s32 g;
+    for (g = 0; g < sDivCgGroups_PC; g++) {
+        if (DivCg_SamePalette_PC(sDivCgGroupUnit_PC[g], unit)) return g;
+    }
+    if (g >= (s32)(sizeof(sDivCgGroupUnit_PC) / sizeof(sDivCgGroupUnit_PC[0]))) return -1;
+    sDivCgGroupUnit_PC[g] = unit;
+    sDivCgGroupOpaquePtr_PC[g] = DivCg_OpaqueTable_PC(DivCg_UnitClut_PC(unit), sDivCgGroupOpaque_PC[g]);
+    sDivCgGroups_PC = g + 1;
+    return g;
+}
+static T_DivCg_Draw_hdr *DivCg_PictureHdr_PC(DivCg *obj) {
+    T_DivCg_Draw_data *data = PC_CAST(T_DivCg_Draw_data *) obj->f110->f38;
+    return (T_DivCg_Draw_hdr *)((u8 *)data + data->f10 + obj->f11C * 8);
+}
+/* Where picture `other` lies in the coordinates of picture `obj`: x' = x + rel[0], y' = y + rel[1]. 0 unless both are
+   drawn upright at the same size. */
+static s32 DivCg_RelativePlace_PC(DivCg *obj, DivCg *other, f32 *rel) {
+    const f32 *a = (const f32 *)&obj->f14, *b = (const f32 *)&other->f14;
+    f32 d;
+    if (a[1] != 0.0f || a[4] != 0.0f || b[1] != 0.0f || b[4] != 0.0f || a[0] == 0.0f || a[5] == 0.0f) return 0;
+    d = b[0] / a[0] - 1.0f; if (d > 1e-4f || d < -1e-4f) return 0;
+    d = b[5] / a[5] - 1.0f; if (d > 1e-4f || d < -1e-4f) return 0;
+    rel[0] = (b[3] - a[3]) / a[0];
+    rel[1] = (b[7] - a[7]) / a[5];
+    return 1;
+}
+static s32 DivCg_Near_PC(f32 a, f32 b) {
+    f32 d = a - b;
+    return d < 0.001f && d > -0.001f;
+}
+/* A strip of a picture drawn out of the whole pages (texW x texH texels): the rectangle of whole texels around
+   its texture coordinates (sx, sy, w, h) and where that rectangle's first texel (x0, y0) and far corner (x1, y1)
+   lie in the picture. 0 unless the strip shows its texels upright and evenly (x goes with u, y with v). */
+static s32 DivCg_StripRect_PC(const T_DivCg_Draw_strip *s, f32 texW, f32 texH, swv_stitch_tile *t) {
+    f32 u0, u1, v0, v1, xu0, xu1, yv0, yv1, px, py, f;
+    s32 i, sx, sy, w, h;
+    if (s->f4 < 3 || s->f4 > 64 || texW < 4.0f || texH < 4.0f) return 0;
+    u0 = u1 = s->vtx[0].u; xu0 = xu1 = s->vtx[0].x;
+    v0 = v1 = s->vtx[0].v; yv0 = yv1 = s->vtx[0].y;
+    for (i = 1; i < s->f4; i++) {
+        const StripVtx *p = &s->vtx[i];
+        if (p->u < u0) { u0 = p->u; xu0 = p->x; }
+        if (p->u > u1) { u1 = p->u; xu1 = p->x; }
+        if (p->v < v0) { v0 = p->v; yv0 = p->y; }
+        if (p->v > v1) { v1 = p->v; yv1 = p->y; }
+    }
+    f = u0 * texW; sx = (s32)(f + 0.5f); if (!DivCg_Near_PC(f, (f32)sx)) return 0;
+    f = v0 * texH; sy = (s32)(f + 0.5f); if (!DivCg_Near_PC(f, (f32)sy)) return 0;
+    f = (u1 - u0) * texW; w = (s32)(f + 0.5f); if (!DivCg_Near_PC(f, (f32)w)) return 0;
+    f = (v1 - v0) * texH; h = (s32)(f + 0.5f); if (!DivCg_Near_PC(f, (f32)h)) return 0;
+    if (sx < 0 || sy < 0 || w < 4 || h < 4 || sx + w > (s32)texW || sy + h > (s32)texH) return 0;
+    px = (xu1 - xu0) / (f32)w; /* picture units per texel */
+    py = (yv1 - yv0) / (f32)h;
+    if (DivCg_Near_PC(px, 0.0f) || DivCg_Near_PC(py, 0.0f)) return 0;
+    for (i = 0; i < s->f4; i++) { /* every corner where its texture coordinate says */
+        const StripVtx *p = &s->vtx[i];
+        if (!DivCg_Near_PC(p->x, xu0 + (p->u - u0) * texW * px) || !DivCg_Near_PC(p->y, yv0 + (p->v - v0) * texH * py)) return 0;
+    }
+    t->sx = sx; t->sy = sy; t->w = w; t->h = h;
+    t->x0 = xu0; t->x1 = xu0 + (f32)w * px; t->y0 = yv0; t->y1 = yv0 + (f32)h * py;
+    return 1;
+}
+/* Texture coordinates of the page -> of the copy of the rectangle r (one texel of border all round). */
+static void DivCg_StitchUV_PC(Vtx18_800AC6A4 *v, s32 n, const swv_stitch_tile *r, f32 texW, f32 texH) {
+    s32 i;
+    for (i = 0; i < n; i++) {
+        v[i].u = (1.0f + v[i].u * texW - (f32)r->sx) / (f32)(r->w + 2);
+        v[i].v = (1.0f + v[i].v * texH - (f32)r->sy) / (f32)(r->h + 2);
+    }
+}
+/* Is the strip the whole rectangle (a quad on its corners)? Else it is a polygon inside it. */
+static s32 DivCg_StripIsRect_PC(const T_DivCg_Draw_strip *s, const swv_stitch_tile *t) {
+    s32 i;
+    if (s->f4 != 4) return 0;
+    for (i = 0; i < 4; i++) {
+        const StripVtx *p = &s->vtx[i];
+        if (!(DivCg_Near_PC(p->x, t->x0) || DivCg_Near_PC(p->x, t->x1)) || !(DivCg_Near_PC(p->y, t->y0) || DivCg_Near_PC(p->y, t->y1))) return 0;
+    }
+    /* four corners on the rectangle's corners, as a fan: v0, v1, v2, v3 go round it if no two neighbours coincide */
+    for (i = 0; i < 4; i++) {
+        const StripVtx *p = &s->vtx[i], *q = &s->vtx[(i + 1) & 3];
+        if (DivCg_Near_PC(p->x, q->x) == DivCg_Near_PC(p->y, q->y)) return 0;
+    }
+    return 1;
+}
+/* Appends the tiles of obj's picture to sDivCgStitchTiles_PC[n...], moved by (dx, dy); returns the new count, -1 if
+   they do not fit. A picture drawn tile by tile: its tiles, strips in file order, each strip row by row. A picture
+   drawn out of the whole pages: one entry per strip (the rectangle of texels it is cut from, with the strip's
+   outline if it is not that rectangle). */
+static s32 DivCg_StitchAddTiles_PC(DivCg *obj, s32 n, s32 backdrop, f32 dx, f32 dy) {
+    DivCgData *tex = PC_CAST(DivCgData *) obj->f114;
+    T_DivCg_Draw_hdr *h = DivCg_PictureHdr_PC(obj);
+    T_DivCg_Draw_strip *s = (T_DivCg_Draw_strip *)((u8 *)h + h->f4);
+    s32 k;
+
+    if (obj->f124 != 1) {
+        for (k = 0; k < h->f2; k++, s = DivCg_NextStrip_PC(s)) {
+            swv_stitch_tile *t;
+            s32 unit = s->f0;
+            if (n + 1 > (s32)(sizeof(sDivCgStitchTiles_PC) / sizeof(sDivCgStitchTiles_PC[0]))) return -1;
+            t = &sDivCgStitchTiles_PC[n++];
+            t->data = NULL;
+            t->sw = t->sx = t->sy = t->w = t->h = 0;
+            t->group = -1;
+            t->backdrop = backdrop;
+            t->opaque = NULL;
+            t->poly = NULL;
+            t->npoly = 0;
+            t->x0 = t->y0 = t->x1 = t->y1 = 0.0f;
+            if (unit >= 0 && unit < tex->f3C) {
+                DivCgTexHdr_PC *hd = (DivCgTexHdr_PC *)&tex->f44_2[unit]->f68;
+                if (hd->split == 0 && hd->bpp == 8 && hd->fmt == 9 && hd->data != NULL &&
+                    DivCg_StripRect_PC(s, (f32)hd->w, (f32)hd->h, t)) {
+                    s32 group = DivCg_PaletteGroup_PC((const u8 *)tex->f44_2[unit]);
+                    if (group >= 0) {
+                        t->data = hd->data;
+                        t->sw = hd->w;
+                        t->group = group;
+                        t->opaque = sDivCgGroupOpaquePtr_PC[group];
+                        if (!DivCg_StripIsRect_PC(s, t)) { /* the strip is drawn as a fan round its first corner: pass that fan */
+                            s32 z, room = (s32)(sizeof(sDivCgStitchPoly_PC) / sizeof(sDivCgStitchPoly_PC[0])) - sDivCgStitchPolyUsed_PC;
+                            if (s->f4 * 2 <= room) {
+                                f32 *q = &sDivCgStitchPoly_PC[sDivCgStitchPolyUsed_PC];
+                                for (z = 0; z < s->f4; z++) { q[z * 2] = s->vtx[z].x + dx; q[z * 2 + 1] = s->vtx[z].y + dy; }
+                                t->poly = q;
+                                t->npoly = s->f4;
+                                sDivCgStitchPolyUsed_PC += s->f4 * 2;
+                            } else {
+                                t->group = -1; /* no room for the outline: leave the strip out */
+                                t->data = NULL;
+                            }
+                        }
+                        t->x0 += dx; t->x1 += dx; t->y0 += dy; t->y1 += dy;
+                    }
+                }
+            }
+        }
+        return n;
+    }
+    for (k = 0; k < h->f2; k++, s = DivCg_NextStrip_PC(s)) {
+        s32 cols = DivCg_StripCols_PC(s), rows = DivCg_StripRows_PC(s), c, r, a, unit = s->f0, group = -1;
+        DivCgTexHdr_PC *hd = NULL;
+        f32 cw, ch;
+        if (cols * rows == 0) continue;
+        if (n + cols * rows > (s32)(sizeof(sDivCgStitchTiles_PC) / sizeof(sDivCgStitchTiles_PC[0]))) return -1;
+        if (unit >= 0 && unit < tex->f3C) {
+            hd = (DivCgTexHdr_PC *)&tex->f44_2[unit]->f68;
+            if (hd->split == 1 && hd->bpp == 8 && hd->fmt == 9 && hd->data != NULL) {
+                group = DivCg_PaletteGroup_PC((const u8 *)tex->f44_2[unit]); /* tiles continue each other only with equal palettes */
+            }
+            if (group < 0) hd = NULL;
+        }
+        a = hd != NULL ? DivCg_GetGridIndex(obj, s->vtx[0].u, s->vtx[0].v, hd->w, hd->h) : 0;
+        cw = (s->vtx[1].x - s->vtx[0].x) / (f32)cols;
+        ch = (s->vtx[2].y - s->vtx[1].y) / (f32)rows;
+        for (r = 0; r < rows; r++) {
+            for (c = 0; c < cols; c++) {
+                swv_stitch_tile *t = &sDivCgStitchTiles_PC[n++];
+                s32 ti = a + r * 4 + c;
+                t->data = NULL;
+                t->sw = t->sx = t->sy = t->w = t->h = 0;
+                t->group = -1;
+                t->backdrop = backdrop;
+                t->opaque = NULL;
+                t->poly = NULL;
+                t->npoly = 0;
+                if (hd != NULL && ti >= 0 && ti < 16 && ((hd->w >> 2) & 7) == 0 && ((hd->h >> 2) & 3) == 0) {
+                    t->sw = t->w = hd->w >> 2;
+                    t->h = hd->h >> 2;
+                    t->data = hd->data + ti * (t->w * t->h);
+                    t->group = group;
+                    t->opaque = sDivCgGroupOpaquePtr_PC[group];
+                }
+                t->x0 = s->vtx[0].x + cw * (f32)c + dx;
+                t->y0 = s->vtx[0].y + ch * (f32)r + dy;
+                t->x1 = t->x0 + cw;
+                t->y1 = t->y0 + ch;
+            }
+        }
+    }
+    return n;
+}
+/* The stitched copies of the tiles of picture obj->f11C (one pointer per entry of DivCg_StitchAddTiles_PC; NULL
+   where a tile has none), or NULL. Built at the first use and kept until the object dies.
+   Pictures continue each other: an event CG has holes where the faces are, and every face (one picture per
+   expression, a separate object with the same palette drawn in the same place) is set into its hole; the same
+   goes for the faces of the standing characters. The tiles of the other pictures with this palette that were
+   drawn in the last few presented frames (the battle's story scenes draw every second one) are therefore
+   passed along as backdrop, and the border texels that come from them are redone when that set or its
+   placement changes. */
+static const u8 *const *DivCg_Stitch_PC(DivCg *obj) {
+    enum { N = sizeof(sDivCgStitch_PC) / sizeof(sDivCgStitch_PC[0]) };
+    DivCgStitch_PC *e, *own = NULL, *slot = NULL, *back[8];
+    f32 rel[8][2];
+    u32 now = swv_gfx_stitch_frame(), sig = 2166136261u;
+    s32 i, n, all, nback = 0;
+
+    for (i = 0; i < N; i++) {
+        e = &sDivCgStitch_PC[i];
+        if (e->owner == obj && e->idx == obj->f11C && e->tex == obj->f114 && e->src == (void *)obj->f110) {
+            own = e;
+        } else if (e->owner != NULL && e->owner != obj && now - e->frame <= 4 && nback < 8 &&
+                   e->owner->f10 == (void *)DivCg_vtbl && /* still the object that was drawn */
+                   obj->f118 != 0 && e->owner->f118 == obj->f118 && e->owner->f11C == e->idx &&
+                   e->owner->f114 == e->tex && e->owner->f124 != 0 && (void *)e->owner->f110 == e->src &&
+                   e->src != NULL && DivCg_RelativePlace_PC(obj, e->owner, rel[nback])) {
+            sig = (sig ^ (u32)e->owner) * 16777619u;
+            sig = (sig ^ (u32)e->idx) * 16777619u;
+            sig = (sig ^ (u32)e->tex) * 16777619u;
+            sig = (sig ^ (u32)(s32)(rel[nback][0] * 16.0f)) * 16777619u;
+            sig = (sig ^ (u32)(s32)(rel[nback][1] * 16.0f)) * 16777619u;
+            back[nback++] = e;
+        }
+        if (slot == NULL || (slot->owner != NULL && (e->owner == NULL || e->used < slot->used))) slot = e;
+    }
+    if (own != NULL) {
+        own->used = ++sDivCgStitchClock_PC;
+        own->frame = now;
+        if (own->sig == sig) return own->images;
+        slot = own;
+    } else {
+        if (slot->owner != NULL) swv_gfx_stitch_free(slot->handle); /* the table is full: the least recently drawn picture goes */
+        slot->owner = obj;
+        slot->src = (void *)obj->f110;
+        slot->tex = obj->f114;
+        slot->idx = obj->f11C;
+        slot->handle = NULL;
+        slot->images = NULL;
+        slot->used = ++sDivCgStitchClock_PC;
+        slot->frame = now;
+    }
+    slot->sig = sig;
+    sDivCgGroups_PC = 0;
+    sDivCgStitchPolyUsed_PC = 0;
+    n = DivCg_StitchAddTiles_PC(obj, 0, 0, 0.0f, 0.0f);
+    if (n <= 0) return slot->images;
+    all = n;
+    for (i = 0; i < nback; i++) {
+        s32 m = DivCg_StitchAddTiles_PC(back[i]->owner, all, 1, rel[i][0], rel[i][1]);
+        if (m < 0) break;
+        all = m;
+    }
+    if (slot->handle != NULL) { /* other backdrops than before: only the border texels that come from them change */
+        if (swv_gfx_stitch_refresh(slot->handle, sDivCgStitchTiles_PC, all)) return slot->images;
+        swv_gfx_stitch_free(slot->handle);
+    }
+    slot->handle = swv_gfx_stitch_build(sDivCgStitchTiles_PC, all);
+    slot->images = swv_gfx_stitch_images(slot->handle);
+    return slot->images;
 }
 #endif
 u32 DivCg_BilerpColor(DivCg *, s32, s32);
@@ -399,6 +769,9 @@ extern "C" void *DivCg_dtor(DivCg *arg0, s32 arg1) {
     if (arg0 != NULL) {
         child = ((VTask *)arg0->f114);
         arg0->f10 = DivCg_vtbl;
+#ifdef TARGET_PC
+        DivCg_StitchDrop_PC(arg0);
+#endif
         if (child != NULL) {
             child->v03();
             arg0->f114 = NULL;
@@ -596,6 +969,16 @@ void DivCg_Draw(DivCg *arg0) {
     hdr += arg0->f11C * 8;
     {
     T_DivCg_Draw_hdr *vS800AC6A4_hdr = (T_DivCg_Draw_hdr *)hdr;
+#ifdef TARGET_PC
+    const u8 *const *pcStitch = NULL;
+    T_DivCg_Draw_strip *pcFirst = (T_DivCg_Draw_strip *)(hdr + vS800AC6A4_hdr->f4);
+    const u8 *pcBound = NULL; /* the stitched copy that is bound in place of the page's own image */
+    const u8 *pcImage = NULL; /* the copy for the strip being drawn (picture drawn out of the whole pages) */
+    swv_stitch_tile pcRect;
+    if (vis && arg0->f124 != 0 && swv_gfx_stitch_enabled()) {
+        pcStitch = DivCg_Stitch_PC(arg0);
+    }
+#endif
     strip = (T_DivCg_Draw_strip *)(hdr + vS800AC6A4_hdr->f4);
     HyPrim_Begin();
     HyPrim_BeginPacket(3, 1);
@@ -654,11 +1037,19 @@ void DivCg_Draw(DivCg *arg0) {
                 HyPrim_SetTextureUnit(arg0->f114, strip->f0);
                 HyPrim_SetBlendMode(arg0->f98);
                 lastTex = strip->f0;
+#ifdef TARGET_PC
+                pcBound = NULL; /* a new packet binds its texture itself */
+#endif
             }
             HyPrim_SetTexWrap(3);
             HyPrim_SetTexFilter(colors.c[lbl_8056FE58]);
             texWidth = TexW_800AC6A4(PC_CAST(DivCgData *) arg0->f114, strip->f0);
             texHeight = TexH_800AC6A4(PC_CAST(DivCgData *) arg0->f114, strip->f0);
+#ifdef TARGET_PC
+            pcImage = (pcStitch != NULL && arg0->f124 != 1) ? pcStitch[k] : NULL;
+            pcRect.w = pcRect.h = 0;
+            if (pcImage != NULL && !DivCg_StripRect_PC(strip, texWidth, texHeight, &pcRect)) pcImage = NULL;
+#endif
             q20.p = &strip->vtx[0];
             q30.p = &strip->vtx[1];
             q40.p = &strip->vtx[2];
@@ -674,6 +1065,11 @@ void DivCg_Draw(DivCg *arg0) {
                 a = DivCg_GetGridIndex(arg0, strip->vtx[0].u, strip->vtx[0].v, tex->f68.w, tex->f68.h);
                 b = DivCg_GetGridIndex(arg0, strip->vtx[2].u, strip->vtx[2].v, tex->f68.w, tex->f68.h);
                 j = 1;
+#ifdef TARGET_PC
+                sDivCgGridImages_PC = pcStitch != NULL ? pcStitch + DivCg_StripTileBase_PC(pcFirst, strip) : NULL;
+                sDivCgGridW_PC = tex->f68.w >> 2;
+                sDivCgGridH_PC = tex->f68.h >> 2;
+#endif
             }
             v = verts;
             flag = 0;
@@ -710,12 +1106,23 @@ void DivCg_Draw(DivCg *arg0) {
                 q40.p += 2;
                 q50.p += 2;
             }
+#ifdef TARGET_PC
+            sDivCgGridImages_PC = NULL;
+#endif
             if (multi) {
                 SetColors_800AC6A4(arg0, verts, nquads * 4, w, h);
             }
             if (flag) {
 #ifdef TARGET_PC
-                DivCg_InsetCellUV_PC(verts, nquads, 4, texWidth, texHeight, scale);
+                if (pcImage != NULL) { /* the copy with the neighbours around it, the same texels inside */
+                    DivCg_StitchUV_PC(verts, nquads * 4, &pcRect, texWidth, texHeight);
+                } else {
+                    DivCg_InsetCellUV_PC(verts, nquads, 4, texWidth, texHeight, scale);
+                }
+                if (pcBound != pcImage) { /* NULL: the page's own image again */
+                    HyPrimList_AddStitchTile_PC((s32)gHyPrimCurrent, pcImage, pcRect.w + 2, pcRect.h + 2);
+                    pcBound = pcImage;
+                }
 #endif
                 HyPrim_AddTexVerts((s32)verts, nquads * 4, 4);
             }
@@ -745,7 +1152,15 @@ void DivCg_Draw(DivCg *arg0) {
                     SetColors_800AC6A4(arg0, verts, nquads * 4, w, h);
                 }
 #ifdef TARGET_PC
-                DivCg_InsetCellUV_PC(verts, ntris, 3, texWidth, texHeight, scale);
+                if (pcImage != NULL) {
+                    DivCg_StitchUV_PC(verts, ntris * 3, &pcRect, texWidth, texHeight);
+                } else {
+                    DivCg_InsetCellUV_PC(verts, ntris, 3, texWidth, texHeight, scale);
+                }
+                if (pcBound != pcImage) {
+                    HyPrimList_AddStitchTile_PC((s32)gHyPrimCurrent, pcImage, pcRect.w + 2, pcRect.h + 2);
+                    pcBound = pcImage;
+                }
 #endif
                 HyPrim_AddTexVerts((s32)verts, ntris * 3, 3);
             }
@@ -1046,6 +1461,12 @@ loop_5:
         goto check3;
 loop_3:
         {
+#ifdef TARGET_PC
+            const u8 *pcImage = sDivCgGridImages_PC != NULL ? sDivCgGridImages_PC[var_r31 * arg0 + var_r30] : NULL;
+            if (pcImage != NULL) {
+                HyPrimList_AddStitchTile_PC((s32)gHyPrimCurrent, pcImage, sDivCgGridW_PC + 2, sDivCgGridH_PC + 2);
+            } else
+#endif
             HyPrim_AddTextureTile(arg2, arg3);
             {
                 f32 y = arg4[1].y + b;
@@ -1087,6 +1508,16 @@ loop_3:
             arg5->f54 = temp_f27;
             arg5->f58 = temp_f29;
             arg5->f5C = arg6;
+#ifdef TARGET_PC
+            if (pcImage != NULL) { /* the tile's own texels are inside the one-texel border */
+                f32 u0 = 1.0f / (f32)(sDivCgGridW_PC + 2), u1 = 1.0f - u0;
+                f32 v0 = 1.0f / (f32)(sDivCgGridH_PC + 2), v1 = 1.0f - v0;
+                arg5->fC = u1; arg5->f10 = v0;
+                arg5->f24 = u0; arg5->f28 = v0;
+                arg5->f3C = u1; arg5->f40 = v1;
+                arg5->f54 = u0; arg5->f58 = v1;
+            }
+#endif
             HyPrim_AddTexVerts((s32)arg5,4,4);
             arg2 += 1;
             var_r30 += 1;
