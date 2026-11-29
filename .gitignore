@@ -36,3 +36,6 @@ compile_commands.json
 
 # decompdecomp
 .decomp-wtf/
+
+# machine-local decomp.wtf state (tool paths)
+.decomp.wtf.json
