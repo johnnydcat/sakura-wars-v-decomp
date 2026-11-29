@@ -647,7 +647,14 @@ for(i=0;i<(count=arg0->f52);i++){
 if(count>16)index=(i&0xE7)|((i<<1)&0x10)|((i>>1)&8);else index=i;
 pixel=base+index*4;alpha=lbl_805756F8*(f32)pixel[3];
 p[0]=pixel[1];p[1]=pixel[0];p+=2;
+#ifdef TARGET_PC
+/* PC: the Wii converts with fctiwz and stores the low byte of the integer (alpha 0x80 -> 0xFF). A float -> s8
+   conversion of 128..255 is undefined in C: the Windows build (clang-cl) vectorises this loop with saturating packs
+   and got 0x7F, so the font's alpha ramp stopped at half (text faint, broken with sharp edges). */
+q[0]=(u8)(s32)(alpha*lbl_805756FC);q[1]=pixel[2];q+=2;
+#else
 q[0]=(s8)(alpha*lbl_805756FC);q[1]=pixel[2];q+=2;
+#endif
 }
 IzStdMemcpy(arg0->f48,(s32)first,(s32)(((u32)arg0->f50>>3)*arg0->f52)/2);
 IzStdMemcpy(arg0->f4C,(s32)second,(s32)(((u32)arg0->f50>>3)*arg0->f52)/2);
