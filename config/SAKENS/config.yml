@@ -79,3 +79,9 @@ extract:
   binary: assets/Loading_01_tpl.tpl
   header: assets/Loading_01_tpl.inc
   header_type: raw
+# nw4r EnvGenerator attack table (128 big-endian f32): the PC port's sound player takes it from here (TARGET_PC
+# only; the Wii build keeps the initialiser in src/auto/text_8029B7C0.c)
+- symbol: lbl_803D5410
+  binary: assets/lbl_803D5410.bin
+  header: assets/lbl_803D5410.inc
+  header_type: raw
