@@ -605,12 +605,19 @@ void fn_801F7FE8(AmvRoute *arg0){
  if(mode==4)goto stage4;
  if(mode==5)goto stage5;
  goto invalid;
- stage0:p=table->area0;n=14;goto selected;
- stage1:p=table->area1;n=15;goto selected;
- stage2:p=table->area2;n=16;goto selected;
- stage3:p=table->area3;n=20;goto selected;
- stage4:p=table->area4;n=18;goto selected;
- stage5:p=table->area5;n=19;goto selected;
+#ifdef TARGET_PC
+ /* the six route tables are separate objects on PC; their place after lbl_803C7AF8 is only the order clang
+    happens to emit them in. By name. */
+#define ROUTE_AREA(k) sRoute##k##_801F7ADC
+#else
+#define ROUTE_AREA(k) table->area##k
+#endif
+ stage0:p=ROUTE_AREA(0);n=14;goto selected;
+ stage1:p=ROUTE_AREA(1);n=15;goto selected;
+ stage2:p=ROUTE_AREA(2);n=16;goto selected;
+ stage3:p=ROUTE_AREA(3);n=20;goto selected;
+ stage4:p=ROUTE_AREA(4);n=18;goto selected;
+ stage5:p=ROUTE_AREA(5);n=19;goto selected;
  invalid:arg0->f4|=0x40000000;return;
  selected:
  entry=&p[arg0->f60];
@@ -631,6 +638,7 @@ void fn_801F7FE8(AmvRoute *arg0){
  adjust5: {if(arg0->f60==17 && (u32)(arg0->f68-4)<=1)arg0->f68=3;}
  
  adjusted:
+#undef ROUTE_AREA
  arg0->f6C=arg0->f68;
  arg0->f70=arg0->f68;
 }
