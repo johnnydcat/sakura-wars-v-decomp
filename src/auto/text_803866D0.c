@@ -3,6 +3,7 @@
 #ifdef TARGET_PC
 #include "revolution/gx_wgpipe.h"
 int swv_gfx_ps2_glare_active(void); /* the port's platform/gfx (swv/gfx.h) */
+float swv_gfx_content_scale(void);
 void swv_gfx_ps2_copy_alpha(void);
 #endif
 /* structs of this unit (struct conversion, hgen) */
@@ -256,6 +257,24 @@ Color4f lbl_80439B88 = {1.0f, 1.0f, 1.0f, 1.0f};
 Color4f lbl_80439B98 = {1.0f, 1.0f, 1.0f, 1.0f};
 Color4f lbl_80439BA8 = {1.0f, 1.0f, 1.0f, 1.0f};
 
+#ifdef TARGET_PC
+/* PC: sum over the taps i = 0, 1, ... <= n of (1 - i/n), divided by that sum with the taps `step` apart (each
+   weighted by step): the factor that gives the finer blur the weights' total of the PS2's (IzGlare_Draw) */
+static f32 IzGlare_PcTapGain(f32 n, f32 step) {
+    f32 whole = 0.0f, fine = 0.0f, i;
+    if (n <= 0.0f || step >= 1.0f) {
+        return 1.0f;
+    }
+    for (i = 0.0f; i <= n; i += 1.0f) {
+        whole += 1.0f - i / n;
+    }
+    for (i = 0.0f; i <= n; i += step) {
+        fine += step * (1.0f - i / n);
+    }
+    return fine > 0.0f ? whole / fine : 1.0f;
+}
+#endif
+
 s32 IzGlare_Draw(void *arg0, Tex6D80 *arg1, Tex6D80 *arg2, const Tex6D80 *arg3, void * __restrict arg4, s32 arg5) {
 M2C_UNK __cvt_fp2unsigned();
 M2C_UNK GXSetTexCoordGen2(s32,s32,s32,s32,s32,s32); M2C_UNK GXSetNumTexGens(u8);
@@ -317,6 +336,8 @@ extern f32 lbl_8056FAF0[2]; extern u8 lbl_80570AD8;
     u32 var_r23; T_fn_80386D80_arg4 *obj4 = (T_fn_80386D80_arg4 *)arg4;
 #ifdef TARGET_PC
     s32 pcPs2;
+    f32 pcStep = 1.0f; /* PS2 factors: the blur's tap step in logical pixels (below) */
+    f32 pcGainV = 1.0f, pcGainH = 1.0f; /* and what keeps the blur's sum of weights that of 1x */
 #endif
 
     if (HyIsRenderPass(arg5) == 0) {
@@ -335,6 +356,12 @@ extern f32 lbl_8056FAF0[2]; extern u8 lbl_80570AD8;
         return 0;
     }
     pcPs2 = (s32) obj4->f0 == 0;
+    /* PC, PS2 factors: the glare's 128 x 128 region is rendered at the internal resolution like the rest of the
+       EFB. The blur taps are one logical pixel apart; above 1x that leaves gaps between the shifted copies, so the
+       taps are made 1/scale apart with their weights divided by the same (the same blur, continuous) */
+    if (pcPs2 && swv_gfx_content_scale() > 1.0f) {
+        pcStep = 1.0f / swv_gfx_content_scale();
+    }
 #else
     if ((s32) obj4->f0 == 0) {
         return 0;
@@ -471,12 +498,17 @@ zero=0.0f;view[0]=zero;view[1]=zero;view[2]=temp_f1_3;view[3]=temp_f2_2;
         color.a = temp_f31;
         var_f29 = 0.0f;
         temp_f30 = (obj4->f4 * (f32) arg1->h) / (f32) var_r23;
+#ifdef TARGET_PC
+        pcGainV = IzGlare_PcTapGain(temp_f30, pcStep);
+for (; var_f29 <= temp_f30; var_f29 += pcStep) {
+#else
 for (; var_f29 <= temp_f30; var_f29 += temp_f31) {
+#endif
             temp_f28 = var_f29 * render->f34;
             temp_f28 *= lbl_8056FAF0[1];
             temp_f3 = obj4->f8 * (temp_f31 - (var_f29 / temp_f30));
 #ifdef TARGET_PC
-            temp_f0 = (pcPs2 ? 1.0f : lbl_8056FAE8) * temp_f3;
+            temp_f0 = (pcPs2 ? pcStep * pcGainV : lbl_8056FAE8) * temp_f3;
 #else
             temp_f0 = lbl_8056FAE8 * temp_f3;
 #endif
@@ -506,12 +538,17 @@ zero=0.0f;view[0]=zero;view[1]=zero;view[2]=temp_f1_4;view[3]=temp_f2_3;
         var_f30 = 0.0f;
         temp_f29 = 1.0f;
         temp_f31_2 = (obj4->f4 * (f32) arg1->w) / (f32) temp_r31;
+#ifdef TARGET_PC
+        pcGainH = IzGlare_PcTapGain(temp_f31_2, pcStep);
+for (; var_f30 <= temp_f31_2; var_f30 += pcStep) {
+#else
 for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
+#endif
             temp_f28_2 = var_f30 * render->f30;
             temp_f28_2 *= lbl_8056FAF0[0];
             temp_f4_2 = obj4->f8 * (temp_f29 - (var_f30 / temp_f31_2));
 #ifdef TARGET_PC
-            temp_f0_2 = (pcPs2 ? 1.0f : lbl_8056FAE8) * temp_f4_2;
+            temp_f0_2 = (pcPs2 ? pcStep * pcGainH : lbl_8056FAE8) * temp_f4_2;
 #else
             temp_f0_2 = lbl_8056FAE8 * temp_f4_2;
 #endif
