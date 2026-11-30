@@ -2,6 +2,8 @@
 #include "common.h"
 #ifdef TARGET_PC
 #include "revolution/gx_wgpipe.h"
+int swv_gfx_ps2_glare_active(void); /* the port's platform/gfx (swv/gfx.h) */
+void swv_gfx_ps2_copy_alpha(void);
 #endif
 /* structs of this unit (struct conversion, hgen) */
 /* S803866D0: first parameter of IzGlare_GetViewport, IzGxSetViewportScissor */
@@ -105,6 +107,9 @@ s32 IzGlare_CaptureEfb(u8 *arg0, s32 arg1) {
  IzGlare_GetViewport((S803866D0 *)v);
  GXSetTexCopySrc((u16)v[0],(u16)v[1],(u16)v[2],(u16)v[3]);
  GXSetTexCopyDst((u16)v[2],(u16)v[3],6,0);
+#ifdef TARGET_PC
+ swv_gfx_ps2_copy_alpha(); /* PC: with the PS2 frame alpha recorded, this capture keeps it (glare mode 0) */
+#endif
  GXCopyTex(tex,arg1); GXPixModeSync();
  GXInitTexObj(arg0,tex,(u16)v[2],(u16)v[3],6,0,0,0);
  GXInitTexObjLOD(arg0,1,1,0.0f,0.0f,0.0f,0,0,0);
@@ -310,6 +315,9 @@ extern f32 lbl_8056FAF0[2]; extern u8 lbl_80570AD8;
     u32 temp_r31;
     u32 temp_r3;
     u32 var_r23; T_fn_80386D80_arg4 *obj4 = (T_fn_80386D80_arg4 *)arg4;
+#ifdef TARGET_PC
+    s32 pcPs2;
+#endif
 
     if (HyIsRenderPass(arg5) == 0) {
         return 0;
@@ -317,9 +325,21 @@ extern f32 lbl_8056FAF0[2]; extern u8 lbl_80570AD8;
     if ((s32) lbl_8056FAD8 == 0) {
         return 0;
     }
+#ifdef TARGET_PC
+    /* PC ("Lighting: Corrected"): mode 0 takes its glow sources from the frame alpha, which the Wii's EFB does not
+       have; the port records the PS2's frame alpha for it (swv_gfx_ps2_glare_active), and the mode runs. It runs
+       with the PS2's factors (pcPs2), measured in a GS dump of the PS2's main menu: alpha threshold fC, blur weights
+       f8 * (1 - i/n) with n from the full frame height, the previous glow at full strength, the glow added at 1.0;
+       the Wii's factors (lbl_8056FADC, lbl_8056FAE8, lbl_80570AD4, half height) are those of its modes 1 and 2 */
+    if ((s32) obj4->f0 == 0 && !swv_gfx_ps2_glare_active()) {
+        return 0;
+    }
+    pcPs2 = (s32) obj4->f0 == 0;
+#else
     if ((s32) obj4->f0 == 0) {
         return 0;
     }
+#endif
     color = *(const Color4f*)lbl_803DAFB8;
     GXGetDither(&cull);
     GXSetDither(0);
@@ -353,7 +373,11 @@ extern f32 lbl_8056FAF0[2]; extern u8 lbl_80570AD8;
     temp_r0 = obj4->f0;
     if(temp_r0==0) {
         var_f1 = 255.0f * obj4->fC;
+#ifdef TARGET_PC
+        var_f1 *= pcPs2 ? 1.0f : lbl_8056FADC;
+#else
         var_f1 *= lbl_8056FADC;
+#endif
         if (var_f1 > 255.0f) {
             var_f1 = 255.0f;
         }
@@ -437,6 +461,9 @@ zero=0.0f;view[0]=zero;view[1]=zero;view[2]=temp_f1_3;view[3]=temp_f2_2;
         temp_r3 = __cvt_fp2unsigned(render->fC);
         var_r23 = temp_r3;
         if ((s32) lbl_8056E020.f64 == 0) {
+#ifdef TARGET_PC
+            if (!pcPs2)
+#endif
             var_r23 = temp_r3 >> 1U;
         }
         GXLoadTexObj(tex1,0);
@@ -448,7 +475,11 @@ for (; var_f29 <= temp_f30; var_f29 += temp_f31) {
             temp_f28 = var_f29 * render->f34;
             temp_f28 *= lbl_8056FAF0[1];
             temp_f3 = obj4->f8 * (temp_f31 - (var_f29 / temp_f30));
+#ifdef TARGET_PC
+            temp_f0 = (pcPs2 ? 1.0f : lbl_8056FAE8) * temp_f3;
+#else
             temp_f0 = lbl_8056FAE8 * temp_f3;
+#endif
             color.r = temp_f0;
             color.g = temp_f0;
             color.b = temp_f0;
@@ -479,7 +510,11 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             temp_f28_2 = var_f30 * render->f30;
             temp_f28_2 *= lbl_8056FAF0[0];
             temp_f4_2 = obj4->f8 * (temp_f29 - (var_f30 / temp_f31_2));
+#ifdef TARGET_PC
+            temp_f0_2 = (pcPs2 ? 1.0f : lbl_8056FAE8) * temp_f4_2;
+#else
             temp_f0_2 = lbl_8056FAE8 * temp_f4_2;
+#endif
             color.r = temp_f0_2;
             color.g = temp_f0_2;
             color.b = temp_f0_2;
@@ -497,9 +532,15 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             color.r = lbl_80439B88.r;
             color.g = lbl_80439B88.g;
             color.b = lbl_80439B88.b;
+#ifdef TARGET_PC
+            if (!pcPs2) {
+#endif
             color.r *= lbl_80570AD4;
             color.g *= lbl_80570AD4;
             color.b *= lbl_80570AD4;
+#ifdef TARGET_PC
+            }
+#endif
             color.a = obj4->f10;
             GXLoadTexObj(tex3,0);
             GXSetBlendMode(1, 4, 5, 0);
@@ -567,9 +608,15 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
     color.g = lbl_80439BA8.g;
     color.b = lbl_80439BA8.b;
     color.a = lbl_80439BA8.a;
+#ifdef TARGET_PC
+    if (!pcPs2) {
+#endif
     color.r *= lbl_8056FAE8;
     color.g *= lbl_8056FAE8;
     color.b *= lbl_8056FAE8;
+#ifdef TARGET_PC
+    }
+#endif
     c30 = color;
     IzGlare_DrawTexQuad(&c30, 0.0f, 0.0f, (s32) view[2], (s32) view[3]);
     if ((s32) lbl_80570AE0 != 0) {

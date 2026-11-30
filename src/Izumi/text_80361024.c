@@ -8,6 +8,9 @@
 #define NULL 0 /* PC: common.h's ((void*)0) does not convert to T* in C++ */
 #endif
 M2C_UNK HyError(s32, s32);
+/* the port's platform/gfx (swv/gfx.h): the PS2 glare of "Lighting: Corrected" */
+void swv_gfx_ps2_glare_request(void);
+void swv_gfx_ps2_fba(int fba);
 #endif
 /* structs of this unit (struct conversion, hgen) */
 /* a list of 30-item chunks: the link is the chunk's first member */
@@ -2211,6 +2214,9 @@ s32 HyEnv_RenderEntries(u8 *arg0, s32 arg1, s32 arg2) {
     if (arg1 != 0) {
         IzGx_ClearEfbIfPass(0);
     }
+#ifdef TARGET_PC
+    swv_gfx_ps2_fba(1); /* PC: the PS2's FBA (fn_8039D3AC) until an attribute sets it */
+#endif
     for (pass = 0; pass < 3; pass++) {
         HySetRenderPass(pass);
         ent = self->f19C;
@@ -2225,6 +2231,9 @@ s32 HyEnv_RenderEntries(u8 *arg0, s32 arg1, s32 arg2) {
             ent++;
         }
     }
+#ifdef TARGET_PC
+    swv_gfx_ps2_fba(1);
+#endif
     HySystem_Flush();
     return ok;
 }
@@ -2333,6 +2342,11 @@ s32 HyEnv_AddGlareFilterEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
     buf->f4 = arg2;
     buf->f8 = arg3;
     IzMemCopy((s32)buf->fC, arg4, sizeof(buf->fC));
+#ifdef TARGET_PC
+    if (*(s32 *)arg4 == 0) {
+        swv_gfx_ps2_glare_request(); /* PC: a glare of mode 0 this frame (IzGlare_Draw; the port's swv/gfx.h) */
+    }
+#endif
     if (HyIsRenderPass(2) != 0) {
         if (lbl_8056FAB0 != 0) {
             GXSetDither(lbl_805709A8);

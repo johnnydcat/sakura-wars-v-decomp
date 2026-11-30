@@ -1,5 +1,8 @@
 /* Functions from 0x8039CDAC to 0x8039DF18, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#ifdef TARGET_PC
+void swv_gfx_ps2_fba(int fba); /* the port's platform/gfx (swv/gfx.h) */
+#endif
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_8039D3AC_lbl_8056E4A0 { u8 p0[0x58]; s32 f58; } Vfn_8039D3AC_lbl_8056E4A0;
@@ -442,6 +445,12 @@ void fn_8039D3AC(s32 arg0) {
     ((Vfn_8039D3AC_lbl_8056E4A0 *)((u8 *)&lbl_8056E4A0))->f58 = arg0;
     lbl_8056E020.fA8 = arg0;
     IzRState_Invalidate(1);
+#ifdef TARGET_PC
+    /* PC: this flag (attribute bit 22) went to the PS2's VU1 with the render state block (fn_8039B314, empty on the
+       Wii) and was the FBA of the draws: set, their frame alpha was 0x80 or more, no glow source of glare mode 0.
+       The port records that alpha for the glare ("Lighting: Corrected", the port's swv/gfx.h) */
+    swv_gfx_ps2_fba(arg0);
+#endif
 }
 
 void IzFog_SetSlgSeqRange(s32 sel, f32 a, f32 b, f32 c, f32 d);
