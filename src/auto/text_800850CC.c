@@ -3096,6 +3096,14 @@ if(&result.obj!=NULL) {obj=result.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(
 }
 }
 
+#ifdef TARGET_PC
+/* MrsScrCmd_SlideNcScroll addresses three messages from the "Blend Mode %d Invalid" literal: on the Wii the
+   file's .data from lbl_803E9570 holds them at +0x104/+0x120/+0x144 (lbl_803E9674). PC: the strings themselves. */
+#define SLIDENC_MSG(base, off) ((off) == 0x104 ? (u8 *)"Plane not found : ncId=%d" \
+    : (off) == 0x120 ? (u8 *)"SlideNcScroll::Fail Create Plane" : (u8 *)"SlideNcScroll::Fail Search Plane")
+#else
+#define SLIDENC_MSG(base, off) ((base) + (off))
+#endif
 void MrsScrCmd_SlideNcScroll(T_MrsScrCmd_PlaneLoad_arg0 *arg0){
 s32 MrsGetUnit(s32);void *MrsScene_GetFirstPlane(s32,s32);void *MrsScene_GetNextPlane(s32,void*,s32);
 s32 MrsScene_CreatePlane(s32,s32,s32,s32);void *MrsScene_FindPlane(s32,s32);
@@ -3119,7 +3127,7 @@ if(arg0->f24==0)v=arg0->f14;else if(arg0->f24==1)v=(s32)arg0->f14_f;else v=0;
 if(node->f94==v&&node->f9C==1&&!(node->f4&0x40))break;
 node=MrsScene_GetNextPlane(manager,node,-1);
 }
-if(!node){if(arg0->f24==0)v=arg0->f14;else if(arg0->f24==1)v=(s32)arg0->f14_f;else v=0;GnkErrorf(strings+0x104,v);error.obj=NULL;error.value.i=-1;error.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&error);if(&error.obj!=NULL){obj=error.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}break;}
+if(!node){if(arg0->f24==0)v=arg0->f14;else if(arg0->f24==1)v=(s32)arg0->f14_f;else v=0;GnkErrorf(SLIDENC_MSG(strings,0x104),v);error.obj=NULL;error.value.i=-1;error.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&error);if(&error.obj!=NULL){obj=error.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}break;}
 arg0->f2CC=node->fA0;
 if(arg0->f24==0)t0=arg0->f14;else if(arg0->f24==1)t0=(s32)arg0->f14_f;else t0=0;if(arg0->f38==0)t1=arg0->f28;else if(arg0->f38==1)t1=(s32)arg0->f28_f;else t1=0;
 v=MrsScene_CreatePlane(manager,t0,t1,1);arg0->f2D0=v;
@@ -3130,10 +3138,10 @@ if(arg0->f74==0)v=arg0->f64;else if(arg0->f74==1)v=(s32)arg0->f64_f;else v=0;if(
 arg0->f2C0++;
 case 1:
 created=MrsScene_FindPlane(manager,arg0->f2D0);
-if(!created){GnkErrorf(strings+0x120);error2.obj=NULL;error2.value.i=0;error2.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&error2);if(&error2.obj!=NULL){obj=error2.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}break;}
+if(!created){GnkErrorf(SLIDENC_MSG(strings,0x120));error2.obj=NULL;error2.value.i=0;error2.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&error2);if(&error2.obj!=NULL){obj=error2.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}break;}
 if(!(created->f4&0x8000))break;
 original=MrsScene_FindPlane(manager,arg0->f2CC);
-if(!original){GnkErrorf(strings+0x144);error3.obj=NULL;error3.value.i=0;error3.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&error3);if(&error3.obj!=NULL){obj=error3.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}break;}
+if(!original){GnkErrorf(SLIDENC_MSG(strings,0x144));error3.obj=NULL;error3.value.i=0;error3.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&error3);if(&error3.obj!=NULL){obj=error3.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}break;}
 sign=0;base=original->fB8;from=original->fC0;to=created->fC0;
 v=VariantInt((Variant *)&arg0->f78);if(v<0){
 sign=1;v=VariantInt((Variant *)&arg0->f78);arg0->f78=-v;arg0->f88=0;
