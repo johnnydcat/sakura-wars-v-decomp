@@ -9,6 +9,9 @@
 #include "cpp/GnkTask.hpp"
 
 extern "C" {
+#ifdef TARGET_PC
+void swv_gfx_ps2_glare_allow(int on); /* the port's platform/gfx (swv/gfx.h) */
+#endif
 typedef struct Str803BA658 { char s0[0xD]; char sD[0x13]; } Str803BA658; /* lbl_803BA658: string pool, one object */
 #ifdef TARGET_PC
 struct PmfObj; typedef swv_ptmf Pmf; /* pointer to member function: lbl_803C9750 is __ptmf_null */
@@ -403,10 +406,16 @@ void *SysMainMenu_ctor(Obj803ED8F8 *arg0, s32 arg1) {
     arg0->f4C = 0;
     arg0->f4 |= 0x80000000;
     arg0->f4 &= ~0x30000000;
+#ifdef TARGET_PC
+    swv_gfx_ps2_glare_allow(1); /* PC: the PS2's glare of the menu's ring of lights ("Lighting: Corrected") */
+#endif
     return arg0;
 }
 
 void *SysMainMenu_dtor(SysMainMenu *arg0,s32 arg1) {
+#ifdef TARGET_PC
+if(arg0) swv_gfx_ps2_glare_allow(0);
+#endif
 
 GnkTaskV *p;
 if(arg0) {
