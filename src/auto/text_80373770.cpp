@@ -142,6 +142,20 @@ typedef struct T_fn_8037486C_slot_2 T_fn_8037486C_slot_2;
 struct T_fn_8037486C_slot_2 { T_fn_8037486C_slot_2_MEMBERS };
 
 typedef s64 Counter80570A20;
+#ifdef TARGET_PC
+/* The texture unit serial: on the Wii one big-endian s64 over two .sbss words, gHyTexUnitSerial (high) and
+   lbl_80570A24 (low, 0xA after HyTex_InitSystem). The PC link keeps them as two separate s32 objects (not in
+   this order); the counter from the two words by name. Returns the old value, as gHyTexUnitSerial++ does. */
+extern Counter80570A20 gHyTexUnitSerial;
+extern s32 lbl_80570A24;
+static s64 swv_HyTexUnitSerial_PostInc(void) {
+    s32 *hi = (s32 *)&gHyTexUnitSerial; /* defined as an s32 (text_803709B8) */
+    u64 v = ((u64)(u32)*hi << 32) | (u32)lbl_80570A24;
+    *hi = (s32)((v + 1) >> 32);
+    lbl_80570A24 = (s32)(u32)(v + 1);
+    return (s64)v;
+}
+#endif
 
 M2C_UNK IzWarning(void *, ...);
 
@@ -519,7 +533,11 @@ void *HyTexUnit_ctor(HyTexUnit *arg0, void *arg1,T_fn_80373D78_src *arg2) {
     arg0->fDE = arg2->fDE;
     arg0->fE0 = arg2->fE0;
     arg0->fE4 = 1;
+#ifdef TARGET_PC
+    id = swv_HyTexUnitSerial_PostInc();
+#else
     id = gHyTexUnitSerial++;
+#endif
     arg0->f54 = (s32)id;
     arg0->f50 = (s32)(id >> 32);
     if (arg2->f64 != 0) {
@@ -861,7 +879,11 @@ IzMemCopy(p,(void*)arg2,size);
 }
 arg0->fE4=0;
 HyLoader_QueueTexture((s32)arg0,arg0->f48);
+#ifdef TARGET_PC
+id=swv_HyTexUnitSerial_PostInc();
+#else
 id=gHyTexUnitSerial++;
+#endif
 arg0->f54=(u32)id;arg0->f50=id>>32;
 if(arg3)arg0->f4|=0x2000;
 else arg0->f4&=~0x2000;
@@ -926,7 +948,11 @@ void *HyTexUnit_ctor3(HyTexUnit *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 
  if(!HyTexUnit_DecodeFormat(arg4,&a,&c,&b,&d)){
  IzWarning((u8 *)HyTexUnitMessages.badFormat);arg0->f4|=0x40000000;return arg0;
  }
+#ifdef TARGET_PC
+ id=swv_HyTexUnitSerial_PostInc();
+#else
  id=gHyTexUnitSerial++;
+#endif
  arg0->f54=(s32)id;arg0->f50=(s32)(id>>32);
  arg0->fDC=d;arg0->fDE=c;arg0->fE0=b;
  if(!IzTexInfo_InitBuffer(arg0->f68_o,a,arg2,arg3,0)){
@@ -959,7 +985,11 @@ void *HyTexUnit_ctor3(HyTexUnit *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 
  }
  if(type==0xF4000000)p->f10=0;
  }
+#ifdef TARGET_PC
+ id=swv_HyTexUnitSerial_PostInc();
+#else
  id=gHyTexUnitSerial++;
+#endif
  arg0->f54=(s32)id;arg0->f50=(s32)(id>>32);
  arg0->fDC=d;arg0->fDE=c;arg0->fE0=b;
  if(!IzTexInfo_InitFromPs2(arg0->f68_o,a,arg2,arg3,0,arg5)){
