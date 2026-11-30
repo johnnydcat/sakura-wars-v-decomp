@@ -273,8 +273,8 @@ static f32 IzGlare_PcTapGain(f32 n, f32 step) {
     }
     return fine > 0.0f ? whole / fine : 1.0f;
 }
-#endif
 
+#endif
 s32 IzGlare_Draw(void *arg0, Tex6D80 *arg1, Tex6D80 *arg2, const Tex6D80 *arg3, void * __restrict arg4, s32 arg5) {
 M2C_UNK __cvt_fp2unsigned();
 M2C_UNK GXSetTexCoordGen2(s32,s32,s32,s32,s32,s32); M2C_UNK GXSetNumTexGens(u8);
