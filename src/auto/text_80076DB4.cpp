@@ -697,6 +697,14 @@ s32 MrsGrLoader_GetData(MrsGrLoader *arg0) {
     return 0;
 }
 
+#ifdef TARGET_PC
+/* MrsGrLoader_ReadFile addresses its three messages from the "file read error" literal: on the Wii the file's
+   .data runs literal, jump table, lbl_803E8658 (+0x98), lbl_803E866C (+0xAC), lbl_803E8688 (+0xC8). PC: by name. */
+extern char lbl_803E8658[], lbl_803E866C[], lbl_803E8688[];
+#define MRSGR_MSG(base, off) ((off) == 0x98 ? (u8 *)lbl_803E8658 : (off) == 0xAC ? (u8 *)lbl_803E866C : (u8 *)lbl_803E8688)
+#else
+#define MRSGR_MSG(base, off) ((base) + (off))
+#endif
 s32 MrsGrLoader_ReadFile(s32 arg0, s32 arg1) {
 s32 fn_8000EB9C(void *); s32 GnkDebugHstFileLoad(void *,s32);
 s32 GnkBufferHeapAlloc(s32,s32); void GnkBufferHeapFree(s32);
@@ -707,11 +715,11 @@ T_MrsGrLoader_dtor_temp_r3 *sp8; T_MrsGrLoader_dtor_temp_r3 *obj; s32 size; u8 *
 sp8=0;
 IzString_Format((void **)&sp8,lbl_8056F048,gMrsGrLoaderHostDir,arg1);
 size=fn_8000EB9C(sp8 ? (void *)sp8->fC : gIzEmptyString);
-if(size<0) {GnkTagErrorf(arg0,base+0x98); obj=sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return 0;}
+if(size<0) {GnkTagErrorf(arg0,MRSGR_MSG(base,0x98)); obj=sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return 0;}
 result=GnkBufferHeapAlloc(size,0);
-if(result==0) {GnkTagErrorf(arg0,base+0xAC); obj=sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return 0;}
+if(result==0) {GnkTagErrorf(arg0,MRSGR_MSG(base,0xAC)); obj=sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return 0;}
 if(!GnkDebugHstFileLoad(sp8 ? (void *)sp8->fC : gIzEmptyString,result)) {
-GnkTagErrorf(arg0,base+0xC8); GnkBufferHeapFree(result); obj=sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return 0;}
+GnkTagErrorf(arg0,MRSGR_MSG(base,0xC8)); GnkBufferHeapFree(result); obj=sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return 0;}
 obj=sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return result;
 }
 
