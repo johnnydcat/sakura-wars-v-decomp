@@ -746,16 +746,25 @@ else entry=&table->f1C[index];
 if(entry) {if(!entry->f9)resource=0;else resource=entry->f4;} else resource=0;
 }
 SlgUnitSys_FlushDamage(manager,0);
+#ifdef TARGET_PC
+/* the PC link does not keep this file's .rodata pool in Wii order (the unnamed tables are separate objects):
+   the tables by name. S158 below likewise. */
+points=lbl_803BE168[0]; weights=(T_fn_80122C74_weights *)&lbl_803BE118;
+#define S158 lbl_803BE158
+#else
 points=base->pts[0]; weights=(T_fn_80122C74_weights *)&base->w;
+#define S158 base->v158
+#endif
 s32 p0=2,p1=6,p2=10;
 c21=0.0700000003f;c24=0.5f;c22=points[p0];c23=points[p1];c26=points[p2];
 nearLimit=lbl_8056FF00;farLimit=lbl_8056FF08;c28=0.0500000007f;c21=0.0700000003f;c29=0.0f;c30=20.0f;c31=170.0f;
 for(i=0;i<count;list++,i++){
 actor=(S801B444C *)(*list);
 if((u32)arg0->f60==1){
-IzVecDistance((void*)base->v158,&actor->fBC);
+IzVecDistance((void*)S158,&actor->fBC);
 value=(weights->f0[arg0->f60].f0);
-value+=c21*IzVecDistance(&actor->fBC,(void*)base->v158);
+value+=c21*IzVecDistance(&actor->fBC,(void*)S158);
+#undef S158
 }else{
 if((s8)lbl_8056FF04==0){lbl_8056FF04=1;lbl_8056FF00=nearLimit=c24*(c22+c23);}
 if((s8)lbl_8056FF0C==0){lbl_8056FF0C=1;lbl_8056FF08=farLimit=c24*(c23+c26);}
