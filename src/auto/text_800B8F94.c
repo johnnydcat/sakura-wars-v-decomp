@@ -769,6 +769,7 @@ return sum;
    alpha edge of outline copies lower, so that they join. Vertices and draw order are unchanged; nothing of this
    happens while the bridge does not treat text (640x480, or the setting off). */
 int swv_gfx_text_edges_active(void);
+int swv_gfx_text_outline_solid(void);
 static u8 sGnuTextQuadOutline_PC[0x1000];
 static s32 sGnuTextQuadCount_PC;
 static void GnuText_ClassPut_PC(s32 outline) {
@@ -828,6 +829,11 @@ M2C_UNK GnuTextBuf_Draw(GnuTextBuf *arg0) {
     if (temp_r0 > temp_r4) {
         var_r31 = temp_r0 * 4;
     }
+#ifdef TARGET_PC
+    if (swv_gfx_text_outline_solid()) {
+        var_r31 *= 2; /* room for the sixteen copies of a solid outline */
+    }
+#endif
     if (var_r31 != 0) {
         var_r30 = GnkNewArray(var_r31 * 0x18);
         var_r29 = 1;
@@ -891,6 +897,9 @@ s32 GnuTextBuf_DrawText(GnuTextBuf *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg
     f32 x, y, h;
     f32 sp8[4];
     s32 c, t;
+#ifdef TARGET_PC
+    s32 pcOutline;
+#endif
     u32 flags;
     u8 *p;
     s32 lineIndex;
@@ -1001,6 +1010,43 @@ s32 GnuTextBuf_DrawText(GnuTextBuf *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg
                         tbl = lbl_803B9588.rec[glyph->f11];
                         color = glyph->f18;
                         color = (color & 0xFFFFFF) | ((((color >> 24) * alpha + 0xFF) << 16) & 0xFF000000);
+#ifdef TARGET_PC
+                        /* PORT text edges "Sharp, solid outline" (docs/deviations/README.md entry 11): the copies
+                           of an outline are opaque, so that their overlaps do not show, and the eight copies of
+                           the square (style 2: movie subtitles) become sixteen on a circle of the same radius,
+                           for an even rim. Only above 640x480 with that setting. */
+                        pcOutline = tbl[0] >= 3 && swv_gfx_text_outline_solid();
+                        if (pcOutline != 0) {
+                            color = (color & 0xFFFFFF) | ((u32) alpha << 24);
+                        }
+                        if (pcOutline != 0 && tbl[0] == 9) {
+                            static const f32 ring[16][2] = {
+                                { 1.0f, 0.0f }, { 0.92388f, 0.382683f }, { 0.707107f, 0.707107f }, { 0.382683f, 0.92388f },
+                                { 0.0f, 1.0f }, { -0.382683f, 0.92388f }, { -0.707107f, 0.707107f }, { -0.92388f, 0.382683f },
+                                { -1.0f, 0.0f }, { -0.92388f, -0.382683f }, { -0.707107f, -0.707107f }, { -0.382683f, -0.92388f },
+                                { 0.0f, -1.0f }, { 0.382683f, -0.92388f }, { 0.707107f, -0.707107f }, { 0.92388f, -0.382683f } };
+                            s32 k;
+                            for (k = 0; k < 16; k++) {
+                                if (count + 4 > arg3) {
+                                    GnkErrorf((char *) (lbl_803B9640.s70));
+                                    return count;
+                                }
+                                if (arg0->f4 & 0x8000) {
+                                    x = ring[k][0] * glyph->f14 + ((arg0->f24 + arg0->f2C) - lineAdvance) - offsetY - glyph->f4;
+                                    y = ring[k][1] * glyph->f14 + (arg0->f28 + advance);
+                                } else {
+                                    x = ring[k][0] * glyph->f14 + (arg0->f24 + advance);
+                                    y = offsetY + (ring[k][1] * glyph->f14 + (arg0->f28 + lineAdvance));
+                                }
+                                if (GnuTextBuf_PutGlyphQuad(arg0, (void *) arg2, color, x, y, glyph->f4, glyph->f0,
+                                        sp8[0], sp8[1], sp8[2], sp8[3]) != 0) {
+                                    arg2 = (s32) ((GlyphQuad800BA7E8 *) arg2 + 1);
+                                    count += 4;
+                                    GnuText_ClassPut_PC(1);
+                                }
+                            }
+                        } else
+#endif
                         for (col = 0; col < 3; col++) {
                             for (row = 0; row < 3; row++) {
                                 if (tbl[col + row * 3 + 1] != 0) {
@@ -1833,6 +1879,11 @@ void GnuTextParts_Draw(void *arg0) {
         count += size;
         cur = cur->f64;
     }
+#ifdef TARGET_PC
+    if (swv_gfx_text_outline_solid()) {
+        count *= 2; /* room for the sixteen copies of a solid outline */
+    }
+#endif
     if (count != 0) {
         buf = (void *) GnkNewArray(count * 0x18);
         alloced = 1;
