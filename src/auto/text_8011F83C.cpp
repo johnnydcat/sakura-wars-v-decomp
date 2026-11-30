@@ -251,6 +251,14 @@ void SlgUnitRatchet_Phase3Pre(SlgUnitRatchet *arg0) {
  M2C_UNK HyEnv_SetMatrix(s32,s32); M2C_UNK HyObject_Draw(s32);
  M2C_UNK GnuCod_CopyNodeMatrix(s32,void*,s32,s32);
  extern s32 gHyCurrentEnv;
+#ifdef TARGET_PC
+ /* PC: a record without a node (index -1 in the file, as in battle 2001) gives no matrix, and the original draws
+    with the unset stack matrix all the same (undefined, on the Wii too). Such a draw is skipped. */
+ s32 GnuCod_GetNodeMatrix(s32,s32,s32);
+#define PC_SKIP_NO_NODE(n) if(!GnuCod_GetNodeMatrix(arg0->f3EC,(n),0)) continue;
+#else
+#define PC_SKIP_NO_NODE(n)
+#endif
  f32 matrixA[3][4],matrixB[3][4];
  Vec4f_ED64 color;
  V_fn_8011FA84_mgr *mgr;
@@ -285,6 +293,7 @@ void SlgUnitRatchet_Phase3Pre(SlgUnitRatchet *arg0) {
  drawSix:
  HyEnv_PushMatrix(gHyCurrentEnv);
  for(count=0;count<6;count++) {
+ PC_SKIP_NO_NODE(count)
  GnuCod_CopyNodeMatrix(arg0->f3EC,matrixA,count,0);
  HyEnv_SetMatrix(gHyCurrentEnv,(s32)matrixA);
  HyObject_Draw(arg0->f4D4);
@@ -296,6 +305,7 @@ void SlgUnitRatchet_Phase3Pre(SlgUnitRatchet *arg0) {
  else count=0;
  HyEnv_PushMatrix(gHyCurrentEnv);
  for(i=0;i<count;i++) {
+ PC_SKIP_NO_NODE(i)
  GnuCod_CopyNodeMatrix(arg0->f3EC,matrixB,i,0);
  HyEnv_SetMatrix(gHyCurrentEnv,(s32)matrixB);
  HyObject_Draw(arg0->f4D4);
@@ -306,6 +316,7 @@ void SlgUnitRatchet_Phase3Pre(SlgUnitRatchet *arg0) {
  HyEnv_PopAttr(mgr);GnkEnvPop();
  }
 }
+#undef PC_SKIP_NO_NODE
 
 void *SlgUnitRatchetStateMove_ctor(SlgUnitRatchet *arg0, s32 unused1, s32 unused2, s32 unused3, s32 unused4) {
 #ifdef TARGET_PC
