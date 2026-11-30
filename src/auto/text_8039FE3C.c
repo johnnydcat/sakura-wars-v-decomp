@@ -456,7 +456,12 @@ void IzVideo_Init(const s32 *arg0, u8 *arg1, s32 arg2) {
     s.size[1] = arg0[4];
     s.size[2] = arg0[5];
     IzDispBuf_Init(&s);
+#ifdef TARGET_PC
+    /* the Wii clears the whole .sbss word; on PC lbl_80570B6C is a one-byte object (the word store went past it) */
+    lbl_80570B6C = 0;
+#else
     *(s32 *)&lbl_80570B6C = 0;
+#endif
 }
 
 s32 IzSys_Init(s32 arg0, s32 arg1) {
