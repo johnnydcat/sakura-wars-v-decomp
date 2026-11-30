@@ -77,6 +77,24 @@ u8 gIzScreenFxTexObj[0x20];
 s32 lbl_8056FBD0 = 3;
 static s32 lbl_80570B98 = 0;
 static s32 lbl_80570B9C = 0;
+#ifdef TARGET_PC
+/* PC ("Lighting: Corrected", the PS2's glare of mode 0; the port's swv/gfx.h): the stencil volume (HyEnv_AddStencilVolume)
+   uses the EFB alpha as its stencil: IzScreenFx_Begin clears it to 0. The PS2 build saves the frame alpha before this
+   effect and copies it back after it (a GS dump of battle 2008: alpha-only copies frame -> spare byte of the Z buffer
+   and back around the effect), so the frame alpha the glare reads afterwards is the scene's. The Wii build has no use
+   for the alpha afterwards and does neither; with the frame alpha recorded for the glare, the cleared alpha made the
+   whole picture a glow source. Here: the alpha is saved into an EFB copy at IzScreenFx_Begin and written back at
+   IzScreenFx_EndMask (colour unchanged), only while the frame alpha is recorded. */
+int swv_gfx_ps2_glare_active(void);
+void swv_gfx_ps2_copy_alpha(void);
+void swv_gfx_ps2_fba(int fba);
+static u8 sPcPs2AlphaSave[640 * 528 * 4] __attribute__((aligned(32)));
+static u8 sPcPs2AlphaTexObj[0x20] __attribute__((aligned(32)));
+static s32 sPcPs2AlphaSaved = 0;
+static u16 sPcPs2AlphaW, sPcPs2AlphaH;
+static void IzScreenFx_PcPs2SaveAlpha(void);
+static void IzScreenFx_PcPs2RestoreAlpha(void);
+#endif
 
 void fn_80399D0C(const f32 *arg0) {
     void IzMtx_MultVecRot();
@@ -328,6 +346,9 @@ void IzScreenFx_Begin(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         t[1] = 0;
         t[2] = 0;
         t[3] = 0;
+#ifdef TARGET_PC
+        IzScreenFx_PcPs2SaveAlpha();
+#endif
         IzGxSetCopyClear(t);
         IzGx_ClearEfb(gIzScreenFx.fC);
         GXSetColorUpdate(lbl_80570BA8);
@@ -392,6 +413,11 @@ void IzScreenFx_EndMask(void) {
         GXSetZMode(1, lbl_8056FBD0, 1);
         lbl_8056E020[0x58 / 4] = 0;
         lbl_8056E020[0x5C / 4] = 0;
+#ifdef TARGET_PC
+        if (sPcPs2AlphaSaved) {
+            IzScreenFx_PcPs2RestoreAlpha();
+        }
+#endif
     }
 }
 
@@ -449,3 +475,92 @@ void IzMtx_MultVecRot(f32 *arg0, f32 *arg1, f32 *arg2);
 u8 IzTaskSystem_vtbl[];
 u8 IzBase_vtbl[];
 
+#ifdef TARGET_PC
+/* PC: IzScreenFx_PcPs2SaveAlpha / IzScreenFx_PcPs2RestoreAlpha (see sPcPs2AlphaSave above). The GX calls use the
+   prototypes this file already declares (IzScreenFx_DrawQuad, IzScreenFx_CopyEfb, IzScreenFx_Begin). */
+static void IzScreenFx_PcPs2SaveAlpha(void) {
+    M2C_UNK GXPixModeSync(void);
+    M2C_UNK GXSetTexCopySrc(u16, u16, u16, u16);
+    M2C_UNK GXSetTexCopyDst(u16, u16, s32, s32);
+    M2C_UNK GXCopyTex(s32, u8);
+    f32 v[6];
+    sPcPs2AlphaSaved = 0;
+    if (!swv_gfx_ps2_glare_active()) {
+        return;
+    }
+    IzGetViewport(v);
+    if (v[2] < 1.0f || v[3] < 1.0f || v[2] * v[3] > 640.0f * 528.0f) {
+        return;
+    }
+    sPcPs2AlphaW = (u16) v[2];
+    sPcPs2AlphaH = (u16) v[3];
+    GXSetTexCopySrc((u16) v[0], (u16) v[1], sPcPs2AlphaW, sPcPs2AlphaH);
+    GXSetTexCopyDst(sPcPs2AlphaW, sPcPs2AlphaH, 6 /* GX_TF_RGBA8 */, 0);
+    swv_gfx_ps2_copy_alpha(); /* this copy keeps the recorded frame alpha */
+    GXCopyTex((s32) sPcPs2AlphaSave, 0);
+    GXPixModeSync();
+    sPcPs2AlphaSaved = 1;
+}
+
+static void IzScreenFx_PcPs2RestoreAlpha(void) {
+    M2C_UNK GXSetNumTexGens(u8); M2C_UNK GXSetNumChans(s32); M2C_UNK GXSetNumTevStages(u8);
+    M2C_UNK GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);
+    M2C_UNK PSMTXIdentity();
+    M2C_UNK GXSetCullMode(s32); M2C_UNK GXSetChanCtrl();
+    M2C_UNK GXSetBlendMode(s32, s32, s32, s32); M2C_UNK GXLoadTexObj(u8 *, M2C_UNK);
+    M2C_UNK GXSetTevColorIn(s32, s32, s32, s32, s32); M2C_UNK GXSetTevAlphaIn(s32, s32, s32, s32, s32);
+    M2C_UNK GXSetTevColorOp(s32, s32, s32, s32, s32, s32); M2C_UNK GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
+    M2C_UNK GXSetTevSwapMode(s32, s32, s32); M2C_UNK GXSetTevOrder(s32, s32, s32, s32);
+    void GXSetColorUpdate(s32); void GXSetAlphaUpdate(s32); void GXSetZMode(s32, s32, s32);
+    void GXSetAlphaCompare(s32, s32, s32, s32, s32);
+    M2C_UNK C_MTXOrtho(u8 *, f32, f32, f32, f32, f32, f32);
+    M2C_UNK GXSetProjection(u8 *, s32);
+    M2C_UNK GXInitTexObj(u8 *, s32, u16, u16, s32, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXInitTexObjLOD(u8 *, M2C_UNK, M2C_UNK, f32, f32, f32, M2C_UNK, M2C_UNK, M2C_UNK);
+    u8 projection[64], matrix[48];
+    f32 w, h;
+    sPcPs2AlphaSaved = 0;
+    w = (f32) sPcPs2AlphaW;
+    h = (f32) sPcPs2AlphaH;
+    GXInitTexObj(sPcPs2AlphaTexObj, (s32) sPcPs2AlphaSave, sPcPs2AlphaW, sPcPs2AlphaH, 6 /* GX_TF_RGBA8 */, 0, 0, 0);
+    GXInitTexObjLOD(sPcPs2AlphaTexObj, 0 /* GX_NEAR */, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    GXSetCullMode(0);
+    GXSetColorUpdate(1);
+    GXSetAlphaUpdate(1);
+    GXSetZMode(0, lbl_8056FBD0, 0);
+    GXSetAlphaCompare(7, 0, 1, 7, 0);
+    GXSetNumTexGens(1);
+    GXSetNumChans(1);
+    GXSetNumTevStages(1);
+    GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
+    GXSetTevSwapMode(0, 0, 0);
+    GXSetTevOrder(0, 0, 0, 4);
+    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+    GXLoadTexObj(sPcPs2AlphaTexObj, 0);
+    GXSetTevColorIn(0, 0xF, 0xF, 0xF, 8);  /* colour: the texel (blended away below) */
+    GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+    GXSetTevAlphaIn(0, 7, 7, 7, 4);        /* alpha: the saved frame alpha */
+    GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+    GXSetBlendMode(1, 0, 1, 5);            /* colour: 0 x source + 1 x destination, unchanged */
+    C_MTXOrtho(projection, 0.0f, h, 0.0f, w, 0.0f, -16777215.0f);
+    GXSetProjection(projection, 1);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(13, 1);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(0, 13, 1, 4, 0);
+    PSMTXIdentity(matrix);
+    GXLoadPosMtxImm(matrix, 0);
+    GXSetCurrentMtx(0);
+    swv_gfx_ps2_fba(0); /* the frame alpha takes the source alpha (the port's PS2 frame alpha without FBA) */
+    GXBegin(0x80, 0, 4);
+    SWV_WGP_F32(0.0f); SWV_WGP_F32(0.0f); SWV_WGP_F32(1.0f); SWV_WGP_F32(0.0f); SWV_WGP_F32(0.0f);
+    SWV_WGP_F32(w);    SWV_WGP_F32(0.0f); SWV_WGP_F32(1.0f); SWV_WGP_F32(1.0f); SWV_WGP_F32(0.0f);
+    SWV_WGP_F32(w);    SWV_WGP_F32(h);    SWV_WGP_F32(1.0f); SWV_WGP_F32(1.0f); SWV_WGP_F32(1.0f);
+    SWV_WGP_F32(0.0f); SWV_WGP_F32(h);    SWV_WGP_F32(1.0f); SWV_WGP_F32(0.0f); SWV_WGP_F32(1.0f);
+    swv_gfx_ps2_fba(lbl_8056E020[0xA8 / 4]); /* back to the FBA of the current attribute (fn_8039D3AC) */
+    GXSetColorUpdate(1);
+    GXSetAlphaUpdate(1);
+    GXSetZMode(1, lbl_8056FBD0, 1);
+}
+#endif
